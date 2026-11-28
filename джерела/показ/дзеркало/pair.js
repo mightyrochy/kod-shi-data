@@ -160,6 +160,7 @@ window.createMirrorPair = function(R) {
     if(art&&!reveal){
       const start=Number(art.dataset.started)||buildStarted||Date.now();
       reveal=M.reveal(art,{startedAt:start,expectedSeconds:buildExpected});
+      if(mode==='образи')R.refresh();
     }
   }
   function pieceImage(p,j,cls=''){
@@ -184,6 +185,10 @@ window.createMirrorPair = function(R) {
     const tiles=pieces.map((p,j)=>'<button type="button" data-ux="pair-piece" data-value="'+i+'|'+j+'" aria-label="'+e(p.назва||'Річ')+'">'+pieceImage(p,j)+'</button>').join('');
     const fitState=показПриміркиП(i),fitMessage=node('прм-'+i)?.textContent||'';
     const fitting=fitState.іде||(!testing&&pendingBuild&&automaticFittingCard(c));
+    // Готовий кадр не обриває останні прорізи видимого малюнка.
+    if(reveal&&!reveal.done&&target.contains(reveal.host)&&(fitted||(!fitting&&!pendingBuild))){
+      reveal.finish(()=>R.refresh());return;
+    }
     const picture=fitted?'<div class="pair-image pair-fitted">'+image(fitted,'Приміряний образ')+'</div>':
       '<div class="pair-fitting-placeholder">'+(fitting?'<div class="pair-making-art" data-reveal-art data-started="'+(buildStarted||fitState.почато||Date.now())+'"></div><p role="status">Приміряю образ…</p>':
         '<p>'+(e(fitMessage)||'Примірка ще не готова')+'</p>'+action(fitState.код==='нема_фото'&&!bodyPhoto()?'pair-photo':'pair-fit',fitState.код==='нема_фото'&&!bodyPhoto()?'Додати фото':'Приміряти образ',String(i),true))+'</div>';
