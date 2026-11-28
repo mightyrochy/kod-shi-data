@@ -8,8 +8,8 @@
 """
 
 НЕВІДОМО = "невідомо"
-ВОВНА = ("вовна", "кашемір", "альпака", "мохер", "ангора")
-ТКАНІ = ("тканина", "мереживо", "сітка", "нетканий", "плетіння")
+ВОВНА = ("wool", "cashmere", "alpaca", "mohair", "angora")
+ТКАНІ = ("woven", "lace", "mesh", "nonwoven", "braided")
 
 
 def зн(код, поле):
@@ -22,8 +22,8 @@ def зн(код, поле):
 
 def основа(код):
     """Волокна основи [(волокно, частка чи None)]; одне волокно без частки — 100 %."""
-    в = [(x["волокно"], x.get("частка")) for x in код.get("волокно") or [] if isinstance(x, dict)
-         and x.get("де", "основа") == "основа" and x.get("волокно") not in (None, НЕВІДОМО)]
+    в = [(x["fiber"], x.get("share")) for x in код.get("fiber") or [] if isinstance(x, dict)
+         and x.get("part", "shell") == "shell" and x.get("fiber") not in (None, НЕВІДОМО)]
     if len(в) == 1 and в[0][1] is None:
         return [(в[0][0], 100)]
     return в
@@ -56,7 +56,7 @@ def між(П, шкала, з, від, до):
 
 def каблук(код, поріг):
     """True — каблук ≥ поріг; False — нижче; None — невідомо чи інтервал навколо порогу."""
-    в = код.get("каблук_см")
+    в = код.get("heel_cm")
     if isinstance(в, (int, float)) and not isinstance(в, bool):
         return в >= поріг
     if isinstance(в, dict) and "не_певний" in в:
@@ -69,7 +69,7 @@ def каблук(код, поріг):
     return None
 
 
-def є(код, поле, що, ключ="що"):
+def є(код, поле, що, ключ="what"):
     """Чи складене поле має частину зі значенням `що` (рядок чи кортеж)."""
     що = (що,) if isinstance(що, str) else що
     return any(isinstance(x, dict) and x.get(ключ) in що for x in код.get(поле) or [])
@@ -77,63 +77,63 @@ def є(код, поле, що, ключ="що"):
 
 # ---------------------------------------------------------------- місце
 def місце(пр, П):
-    вид = зн(пр["код"], "вид")
+    вид = зн(пр["код"], "kind")
     if not вид:
         return НЕВІДОМО, "вид невідомо"
-    де = [м for м, зн_ in П["поля"]["вид"]["значення_за_місцем"].items() if вид in зн_]
+    де = [м for м, зн_ in П["поля"]["kind"]["значення_за_місцем"].items() if вид in зн_]
     if len(де) == 1:
         return де[0], "вид %s — у переліку місця %s" % (вид, де[0])
-    if "кольє" in де and пр["код"].get("довжина_на_тілі") not in (None, НЕВІДОМО):
+    if "кольє" in де and пр["код"].get("drop") not in (None, НЕВІДОМО):
         return "кольє", "вид %s — у %s; довжина на тілі відома → кольє" % (вид, " і ".join(де))
     return {"не_певний": де}, "вид %s — у %s, довжина на тілі невідома" % (вид, " і ".join(де))
 
 
 # ---------------------------------------------------------------- прізвисько
 def умови_прізвиська(к, П, м):
-    вид = зн(к, "вид")
-    різн = зн(к, "різновид_полотна")
-    мат = зн(к, "матеріал")
-    засіб = lambda що: є(к, "застібка", що, "засіб")
+    вид = зн(к, "kind")
+    різн = зн(к, "fabric_type")
+    мат = зн(к, "material")
+    засіб = lambda що: є(к, "fastening", що, "means")
     def костюм():
-        ч = к.get("склад") or []
-        if not ч or not any(x.get("вид") in ("жакет", "жилет") for x in ч):
+        ч = к.get("parts") or []
+        if not ч or not any(x.get("kind") in ("jacket", "vest") for x in ч):
             return False
-        р = {x.get("різновид_полотна", різн) for x in ч}
-        кл = {str(x.get("колір", к.get("колір"))) for x in ч}
+        р = {x.get("fabric_type", різн) for x in ч}
+        кл = {str(x.get("colour", к.get("colour"))) for x in ч}
         return None not in р and len(р) == 1 and len(кл) == 1
     return {
-        "костюм": lambda: вид == "комплект" and костюм(),
-        "джинси": lambda: вид == "штани" and різн == "денім",
-        "легінси": lambda: вид == "штани" and зн(к, "прилягання") == "облягає" and зн(к, "полотно") == "трикотаж",
-        "лонгслів": lambda: вид == "футболка" and зн(к, "довжина_рукава") in ("зап'ястя", "кисть"),
-        "поло": lambda: вид == "футболка" and зн(к, "комір") == "відкладний" and any(
-            isinstance(x, dict) and x.get("засіб") == "ґудзики" and x.get("де") == "горловина" for x in к.get("застібка") or []),
-        "худі": lambda: вид == "пуловер" and зн(к, "капюшон") in ("є", "знімний"),
-        "світшот": lambda: вид == "пуловер" and різн == "футер",
-        "водолазка": lambda: вид == "пуловер" and зн(к, "комір") == "гольф",
-        "футляр": lambda: вид == "сукня" and зн(к, "силует") in ("прямий", "приталений")
-                          and зн(к, "прилягання") in ("облягає", "по_фігурі")
-                          and між(П, "тіло", зн(к, "довжина"), "вище_коліна", "нижче_коліна"),
-        "тренч": lambda: вид == "пальто" and різн == "плащова" and зн(к, "бортність") == "двобортна"
-                         and є(к, "додані_частини", "пасок"),
-        "пуховик": lambda: вид in ("куртка", "пальто") and (зн(к, "утеплення") or {}).get("наповнювач") == "пух",
-        "шуба": lambda: вид in ("пальто", "куртка") and мат in ("хутро", "штучне_хутро"),
-        "дублянка": lambda: вид in ("пальто", "куртка") and мат == "овчина",
-        "ботфорти": lambda: вид == "чоботи" and між(П, "тіло", зн(к, "висота_взуття"), "мочка", "вище_коліна"),
-        "челсі": lambda: вид == "черевики" and засіб("гумки"),
-        "угги": lambda: вид in ("черевики", "чоботи") and мат == "овчина" and зн(к, "форма_каблука") == "немає",
-        "ботильйони": lambda: вид == "черевики" and каблук(к, 4) is True,
-        "босоніжки": lambda: вид == "сандалі" and каблук(к, 3) is True,
-        "човники": lambda: вид == "туфлі" and зн(к, "застібка") == "немає" and каблук(к, 3) is True,
-        "палантин": lambda: вид == "шарф" and зн(к, "ширина_шарфа") == "широкий",
-        "бейсболка": lambda: вид == "кепка" and зн(к, "структура") == "м'яка",
-        "картуз": lambda: вид == "кепка" and зн(к, "структура") == "жорстка",
+        "suit": lambda: вид == "set" and костюм(),
+        "jeans": lambda: вид == "trousers" and різн == "denim",
+        "leggings": lambda: вид == "trousers" and зн(к, "fit") == "tight" and зн(к, "construction") == "jersey",
+        "longsleeve": lambda: вид == "t_shirt" and зн(к, "sleeve_length") in ("wrist", "hand"),
+        "polo": lambda: вид == "t_shirt" and зн(к, "collar") == "shirt_collar" and any(
+            isinstance(x, dict) and x.get("means") == "buttons" and x.get("where") == "neckline" for x in к.get("fastening") or []),
+        "hoodie": lambda: вид == "pullover" and зн(к, "hood") in ("yes", "detachable"),
+        "sweatshirt": lambda: вид == "pullover" and різн == "french_terry",
+        "turtleneck": lambda: вид == "pullover" and зн(к, "collar") == "turtleneck",
+        "sheath": lambda: вид == "dress" and зн(к, "silhouette") in ("straight", "fitted")
+                          and зн(к, "fit") in ("tight", "regular")
+                          and між(П, "тіло", зн(к, "length"), "above_knee", "below_knee"),
+        "trench": lambda: вид == "coat" and різн == "raincoat_fabric" and зн(к, "front_closure") == "double_breasted"
+                         and є(к, "extras", "belt"),
+        "puffer": lambda: вид in ("outer_jacket", "coat") and (зн(к, "insulation") or {}).get("filling") == "down",
+        "fur_coat": lambda: вид in ("coat", "outer_jacket") and мат in ("fur", "faux_fur"),
+        "sheepskin_coat": lambda: вид in ("coat", "outer_jacket") and мат == "shearling",
+        "over_knee_boots": lambda: вид == "boots" and між(П, "тіло", зн(к, "shoe_height"), "earlobe", "above_knee"),
+        "chelsea": lambda: вид == "ankle_boots" and засіб("elastic_gores"),
+        "uggs": lambda: вид in ("ankle_boots", "boots") and мат == "shearling" and зн(к, "heel_shape") == "none",
+        "heeled_ankle_boots": lambda: вид == "ankle_boots" and каблук(к, 4) is True,
+        "heeled_sandals": lambda: вид == "sandals" and каблук(к, 3) is True,
+        "pumps": lambda: вид == "shoes" and зн(к, "fastening") == "none" and каблук(к, 3) is True,
+        "wrap_scarf": lambda: вид == "scarf" and зн(к, "scarf_width") == "wide",
+        "baseball_cap": lambda: вид == "cap" and зн(к, "structure") == "soft",
+        "flat_cap": lambda: вид == "cap" and зн(к, "structure") == "rigid",
     }
 
 
 def прізвисько(пр, П):
     умови = умови_прізвиська(пр["код"], П, пр["місце"])
-    for назва in П["поля"]["прізвисько"]["виведено"]:
+    for назва in П["поля"]["nickname"]["виведено"]:
         if умови[назва]():
             return назва, "умова «%s» збіглась" % назва
     return None, "жодна умова не збіглась — у рядку вид"
@@ -142,33 +142,33 @@ def прізвисько(пр, П):
 # ---------------------------------------------------------------- розтяжність, як носять
 def розтяжність(пр, П):
     к = пр["код"]
-    пол, мат = зн(к, "полотно"), зн(к, "матеріал")
-    ел = [ч for в, ч in основа(к) if в == "еластан"]
-    if пол in ("трикотаж", "в'язане"):
-        return "тягнеться", "полотно %s" % пол
+    пол, мат = зн(к, "construction"), зн(к, "material")
+    ел = [ч for в, ч in основа(к) if в == "elastane"]
+    if пол in ("jersey", "knit"):
+        return "stretch", "полотно %s" % пол
     if ел and ел[0] is not None and ел[0] >= 2:
-        return "тягнеться", "еластан %g %% ≥ 2" % ел[0]
-    if мат and мат != "текстиль":
-        return "не_тягнеться", "матеріал %s" % мат
+        return "stretch", "еластан %g %% ≥ 2" % ел[0]
+    if мат and мат != "textile":
+        return "no_stretch", "матеріал %s" % мат
     в = основа(к)
     if пол in ТКАНІ and в and all(ч is not None for _, ч in в):
-        return "не_тягнеться", "полотно %s, склад відомий, еластану < 2 %%" % пол
+        return "no_stretch", "полотно %s, склад відомий, еластану < 2 %%" % пол
     return НЕВІДОМО, "полотно %s, склад %s" % (пол or НЕВІДОМО, "без часток" if в else НЕВІДОМО)
 
 
 def як_носять(пр, П):
     к = пр["код"]
-    вид = зн(к, "вид")
-    if вид == "рюкзак":
-        return ["на_спині"], "рюкзак"
-    if вид == "поясна":
-        return ["на_поясі"], "поясна"
-    способи = {"коротка": ["у_руці"], "плечова": ["на_плечі"], "довга": ["через_плече"],
-               "ланцюжок": ["на_плечі", "через_плече"]}
-    вих = ["у_руці"] if вид == "клатч" else []
-    for р in к.get("ручки") or []:
+    вид = зн(к, "kind")
+    if вид == "backpack":
+        return ["on_back"], "backpack"
+    if вид == "belt_bag":
+        return ["on_waist"], "belt_bag"
+    способи = {"top_handle": ["in_hand"], "shoulder": ["on_shoulder"], "crossbody": ["crossbody"],
+               "chain": ["on_shoulder", "crossbody"]}
+    вих = ["in_hand"] if вид == "clutch" else []
+    for р in к.get("handles") or []:
         if isinstance(р, dict):
-            вих += [с for с in способи.get(р.get("вид"), []) if с not in вих]
+            вих += [с for с in способи.get(р.get("kind"), []) if с not in вих]
     if not вих:
         return НЕВІДОМО, "ручки невідомі"
     return вих, "ручки: " + ", ".join(вих)
@@ -178,12 +178,12 @@ def як_носять(пр, П):
 def вивести(пр, П, місця_поля):
     вих = {}
     з, с = місце(пр, П)
-    вих["місце"] = (з, с)
+    вих["slot"] = (з, с)
     прізв, с = прізвисько(пр, П)
     if прізв:
-        вих["прізвисько"] = (прізв, с)
-    if пр["місце"] in місця_поля("розтяжність"):
-        вих["розтяжність"] = розтяжність(пр, П)
-    if пр["місце"] in місця_поля("як_носять"):
-        вих["як_носять"] = як_носять(пр, П)
+        вих["nickname"] = (прізв, с)
+    if пр["місце"] in місця_поля("stretch"):
+        вих["stretch"] = розтяжність(пр, П)
+    if пр["місце"] in місця_поля("carry"):
+        вих["carry"] = як_носять(пр, П)
     return вих
