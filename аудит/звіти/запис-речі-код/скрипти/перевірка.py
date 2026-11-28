@@ -178,10 +178,18 @@ def мірило_в():
 
 
 # ---------------------------------------------------------------- (г) перехід
+# 16 міток і поля Річ до переходу (`мітки_речі.json` і `поняття.ПОЛЯ_РЕЧІ` на `main` b9005841c): перехід їх замінює,
+# тож перелік заморожено тут, а не читається з ядра.
+СТАРІ_МІТКИ = ("опис", "слот", "тип", "крій", "довжина", "тканина", "візерунок", "колір", "ошатність", "сезон_тканини",
+               "каблук", "підошва", "водостійкість", "утеплення", "метал", "тепло_шару")
+СТАРІ_ПОЛЯ_РЕЧІ = ("тип", "довжина", "довжина_виробу", "тканина", "сезон_тканини", "крій", "візерунок", "блиск",
+                   "ошатність", "колір", "колір_другий", "каблук", "підошва", "рукав", "виріз", "посадка", "реєстр",
+                   "ярус_крою", "метал", "комір", "водостійкість", "утеплення", "тепло_шару", "мірки_крамниці")
+
+
 def мірило_г():
-    мітки = json.load(open(КОРІНЬ / "джерела/ядро/дані/мітки_речі.json", encoding="utf-8"))["мітки"]
-    from ядро import поняття
-    потрібні = list(мітки) + [п for п in поняття.ПОЛЯ_РЕЧІ if п not in мітки] + ["назва", "крамниця", "ціна", "фото", "url"]
+    мітки = СТАРІ_МІТКИ
+    потрібні = list(мітки) + [п for п in СТАРІ_ПОЛЯ_РЕЧІ if п not in мітки] + ["назва", "крамниця", "ціна", "фото", "url"]
     пер = П["переходи"]
     вади = ["нема переходу для «%s»" % к for к in потрібні if к not in пер]
     for к, з in пер.items():
@@ -324,115 +332,12 @@ def мірило_б(приклади):
 
 
 # ---------------------------------------------------------------- стислий рядок
-# Порядок рядка: що це → як сидить на тілі → з чого й як виглядає поверхня → оздоба → взуття, сумка, прикраса → тепло й нагода.
-ПОРЯДОК = ["nickname", "kind", "parts", "length", "shoe_height", "drop", "worn_at", "silhouette", "fit",
-           "rise", "waistline", "front_closure", "neckline", "collar", "hood", "sleeve_length", "sleeve_shape", "armhole",
-           "material", "fabric_type", "construction", "fiber", "surface", "shine", "sheerness", "thickness", "structure",
-           "print", "trim", "details", "metal", "plating", "metal_tone", "settings", "jewellery_motif",
-           "jewellery_scale", "heel_cm", "heel_shape", "sole_thickness", "tread", "toe_shape", "heel_back",
-           "shoe_straps", "vamp", "bag_shape", "bag_size", "carry", "brim", "scarf_width",
-           "belt_width", "insulation", "water_resistance", "extras", "dressiness", "warmth", "stretch"]
-# Частини складеного поля, що йдуть у рядок, і значення, які там не пишуть (звичні).
-ЧАСТИНИ_РЯДКА = {"print": ("motif", "scale", "direction", "contrast"), "trim": ("what", "scale", "motif"),
-                 "neckline": ("shape",), "insulation": ("degree", "filling"), "settings": ("what",), "details": ("what",),
-                 "extras": ("what",), "fiber": ("fiber",), "vamp": ("depth", "shape")}
-ЗВИЧНІ = {"print": {"medium", "moderate", "all_over"}, "trim": {"medium"}, "neckline": {"collar"}}
-ШАБЛОН = {"length": "to {}", "shoe_height": "to {}", "drop": "to {}", "worn_at": "at {}",
-          "sleeve_length": "{} sleeve", "sleeve_shape": "{} sleeve", "heel_cm": "heel {} cm", "heel_shape": "{} heel",
-          "sole_thickness": "{} sole", "tread": "{} tread", "toe_shape": "{} toe", "heel_back": "{} back",
-          "neckline": "{} neckline", "collar": "{} collar", "hood": "hood", "insulation": "{} insulation",
-          "brim": "{} brim", "metal_tone": "{} metal", "jewellery_scale": "{} size", "rise": "{} rise",
-          "waistline": "{} waist", "vamp": "{} vamp", "extras": "+ {}", "dressiness": "dressiness {}",
-          "warmth": "warmth {}", "silhouette": "{}", "jewellery_motif": "{}", "scarf_width": "{}",
-          "belt_width": "{}", "bag_size": "{}", "bag_shape": "{}", "water_resistance": "{}"}
-
-
-def назва_en(з):
-    """Код значення словами стислого рядка: англійський код без підкреслень; «не певний» — «a or b»."""
-    if isinstance(з, dict) and "не_певний" in з:
-        return " or ".join(назва_en(к) for к in з["не_певний"])
-    if isinstance(з, (int, float)):
-        return "%g" % з
-    return str(з).replace("_", " ")
-
-
-def назва_значення(поле, частина, з, місце=None):
-    if isinstance(з, dict) and "не_певний" in з:
-        return " чи ".join(назва_значення(поле, частина, к, місце) for к in з["не_певний"])
-    if поле == "kind":
-        return розібрати(переліки_вид()[місце][з])[0]
-    if isinstance(з, (int, float)):
-        return ("%g" % з).replace(".", ",")
-    п = частини(поле)[частина]
-    if isinstance(з, str) and "–" in з and isinstance(п, dict) and all(к in п for к in з.split("–")):
-        return "–".join(розібрати(п[к])[0] for к in з.split("–"))
-    if isinstance(п, dict) and з in п:
-        return розібрати(п[з])[0]
-    return str(з)
-
-
-def у_рядку(поле, з, місце=None):
-    правило = str(ПОЛЯ[поле].get("у_рядку", "ні"))
-    if правило.startswith("ні") or з in СТАНИ or з in ("none", "none", []):
-        return False
-    if isinstance(з, dict) and list(з.values())[:1] == ["none"]:
-        return False
-    м = re.search(r"лише місця ([^—]+)", правило)
-    if м and місце not in [x.strip() for x in м.group(1).split(",")] and \
-            not (місце in ГРУПИ["прикраси"] and "прикраси" in м.group(1)):
-        return False
-    if isinstance(з, str):
-        try:
-            імена = (з, назва_значення(поле, None, з))
-        except (KeyError, TypeError):
-            імена = (з,)
-        м = re.search(r"якщо не ([^,;\s]+)(?: чи ([^,;\s(]+))?", правило)
-        if м and (м.group(1) in імена or м.group(2) in імена):
-            return False
-        м = re.search(r"якщо (?!не |є)([^,;\s]+)(?: чи ([^,;\s—]+))?", правило)
-        if м and м.group(1) not in імена and м.group(2) not in імена:
-            return False
-    return True
-
-
 def рядок(пр):
+    """Стислий рядок прикладу — тією самою функцією, що й продукт (`ядро/запис.py`, `рядок`), з виведеними полями."""
+    from ядро import запис as З
     код = dict(пр["код"])
-    виведено = пр.get("виведено") or {}
-    місце = пр["місце"]
-    шматки = []
-    for поле in ПОРЯДОК:
-        if поле == "kind" and "nickname" in виведено:
-            continue
-        if поле == "construction" and "fabric_type" in код:
-            continue
-        з = виведено.get(поле, код.get(поле))
-        if з is None or (поле in виведено and з in (ВИВ.НЕВІДОМО, "усі")):
-            continue
-        if поле == "parts":
-            шматки.append(" + ".join(рядок({"код": ч, "місце": ч["slot"]}) for ч in з))
-            continue
-        if поле not in виведено and not у_рядку(поле, з, місце):
-            continue
-        if поле == "stretch" and з != "stretch":
-            continue
-        ч = частини(поле)
-        текст = []
-        for в in (з if isinstance(з, list) else [з]):
-            if None in ч or (isinstance(в, dict) and "не_певний" in в):
-                текст.append(назва_en(в))
-            elif isinstance(в, dict):
-                if поле == "fiber" and (в.get("part", "shell") != "shell" or текст):
-                    continue
-                назви = [назва_en(вв) for к, вв in в.items()
-                         if к in ЧАСТИНИ_РЯДКА.get(поле, (к,)) and вв not in ЗВИЧНІ.get(поле, ()) and вв not in СТАНИ]
-                if назви and " ".join(назви) not in текст:
-                    текст.append(" ".join(назви))
-        текст = [т for т in текст if т]
-        if поле == "sleeve_length" and з in ("sleeveless", "straps"):
-            шматки.append(", ".join(текст))
-        elif текст:
-            шматки.append(ШАБЛОН.get(поле, "{}").format(", ".join(текст)))
-    return "; ".join(шматки)
+    код.update({п: з for п, з in (пр.get("виведено") or {}).items() if з not in (ВИВ.НЕВІДОМО, "усі")})
+    return З.рядок(код, пр["місце"])
 
 
 # Колонки пулу с5, які нині несуть мітки й їхні джерела (решта — номер, ціна, колір, палітра, причина).
@@ -835,6 +740,10 @@ def головна():
     пар_а, вади_а = мірило_а()
     лік_ґ, вади_ґ = мірило_ґ()
     вади_б = мірило_б(приклади)
+    # Визначення ядра (`джерела/ядро/дані/мітки_речі.json`) — з цього проєкту: ручна правка JSON — вада.
+    import визначення as В
+    вади_б += [] if В.ФАЙЛ.read_text(encoding="utf-8") == В.текст() else [
+        "мітки_речі.json ядра не збігається з проєктом: python3 -I аудит/звіти/запис-речі-код/скрипти/визначення.py"]
     проєкт = (Т / "ПРОЄКТ.md").read_text(encoding="utf-8") if (Т / "ПРОЄКТ.md").exists() else ""
     перша = проєкт.split("<!-- кінець першої сторінки -->")[0].rstrip("\n").count("\n") + 1 if проєкт else 0
     ряд_нові = [токенів(рядок(пр)) for пр in приклади]
