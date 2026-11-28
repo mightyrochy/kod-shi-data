@@ -1930,13 +1930,11 @@ console.log(JSON.stringify(результат));
 
 
 class БарвиЗаДрапуванням(unittest.TestCase):
-    def setUp(self):
-        with open("стенд_вх.json", encoding="utf-8") as файл:
-            self.профіль = json.load(файл)
-
     def _палітра(self, драп, гама=None):
+        with open("стенд_вх.json", encoding="utf-8") as файл:
+            профіль = json.load(файл)
         вибір = {"насиченість": гама} if гама else {}
-        return виклик("палітри", dict(self.профіль, драп_сирий=драп, вибір_кольору=вибір))
+        return виклик("палітри", dict(профіль, драп_сирий=драп, вибір_кольору=вибір))
 
     def test_одна_відповідь_міняє_ряд_нейтралей(self):
         from colorspace import hx
