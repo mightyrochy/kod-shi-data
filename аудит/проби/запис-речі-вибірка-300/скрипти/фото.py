@@ -1,7 +1,9 @@
 #!/usr/bin/env python3
 """Фото 300 речей: до двох кадрів з каталогу (для моделей — 640 px, поза репозиторієм у /tmp/запис300/модель), один кадр 480 px для сторінки огляду
 (`ohliad-zapysu/foto/<ід>.jpg`). Запуск з кореня репозиторію."""
-import gzip, json, io, os, urllib.request
+import gzip, json, io, os, sys, urllib.request
+sys.path.insert(0, "аудит/звіти/запис-речі-код/скрипти")
+from кадри_спільні import власні  # чужі кадри (логотип, банер) моделі не даємо — рядок дошки 16874
 from concurrent.futures import ThreadPoolExecutor
 from PIL import Image
 ВИБ = json.load(open("аудит/проби/запис-речі-вибірка-300/дані/вибірка.json", encoding="utf-8"))
@@ -18,7 +20,7 @@ def взяти(url):
 def зменшити(І, п):
     І = І.copy(); І.thumbnail((п, п)); return І
 def одна(в):
-    ід = в["ід"]; кадри = [к for к in R[ід]["кадри"] if к.startswith("http")]; готово = []
+    ід = в["ід"]; кадри = [к for к in власні(R[ід]["кадри"]) if к.startswith("http")]; готово = []
     for к in кадри[:5]:
         if len(готово) == 2: break
         try:
