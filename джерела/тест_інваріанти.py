@@ -1159,15 +1159,15 @@ class Річ_ОзнакиОбличчяОчі(unittest.TestCase):
     `measured`); відповідь без кольору очей дає «невідомо», а не типову сім'ю."""
 
     @staticmethod
-    def очі_в_запиті(eye_colour, hex_очей):
-        поле = {} if eye_colour is None else {"eye_colour": eye_colour}
-        відповідь = json.dumps(dict({"photo": "usable", "skin": ["#d9ab8f", "#dcb096"], "hair": ["#6b4a30"],
-                                     "eyes": hex_очей, "limbal_ring": None, "light_cast": "none",
-                                     "light_correction": "none", "zones": None}, **поле))
+    def очі_в_запиті(eye_family):
+        відповідь = json.dumps(dict(photo="usable", skin_depth="mid_light", skin_undertone="warm", hair_depth="mid_deep",
+                                    hair_tone="neutral", hair_grey="none", eye_family=eye_family, eye_depth="mid_lightness",
+                                    clarity="mid_chroma"))
         из = виклик("колір", {"відповідь_моделі": відповідь})
         with open("стенд_вх.json", encoding="utf-8") as ф:
             вх = json.load(ф)
-        вх.update(шкіра=из["шкіра"], волосся=из["волосся"], очі=из["очі"], колір_очей=из.get("колір_очей"),
+        вх.update(шкіра=[из["зразки"]["шкіра"]], волосся=[из["зразки"]["волосся"]], очі=из["зразки"]["очі"],
+                  колір_очей=из["колорит"]["поля"]["eye_family"], колорит=из["колорит"],
                   каталог=feed.каталог_на_диску(КАТАЛОГ))
         вибір = виклик("вибір_палітри", вх)
         запит = json.loads(вибір["промпт"])
@@ -1176,15 +1176,15 @@ class Річ_ОзнакиОбличчяОчі(unittest.TestCase):
         return особи[0]["eyes"] if особи else None
 
     def test_сім_я_очей_від_моделі_доходить_до_запиту_палітри(self):
-        for код, hex_очей in (("blue", "#6f93b5"), ("brown", "#3b2418")):
-            очі = self.очі_в_запиті(код, hex_очей)
+        for код in ("blue", "brown"):
+            очі = self.очі_в_запиті(код)
             self.assertIsNotNone(очі, "у запиті палітри нема person.eyes")
             self.assertEqual(очі.get("family"), код, "сім'я очей у запиті — не та, що назвала модель: %s" % очі)
             self.assertEqual((очі.get("source"), очі.get("status")), ("model_hex", "estimate"),
                              "оцінку моделі названо інакше, ніж оцінкою: %s" % очі)
 
     def test_без_кольору_очей_сім_я_невідома(self):
-        очі = self.очі_в_запиті(None, "#6f93b5")
+        очі = self.очі_в_запиті(None)
         self.assertIsNotNone(очі, "у запиті палітри нема person.eyes")
         self.assertIsNone(очі.get("family"), "без кольору очей від моделі запит дістав сім'ю: %s" % очі)
         self.assertEqual(очі.get("yellow_blue"), "none", "без кольору очей названо бік очей: %s" % очі)
