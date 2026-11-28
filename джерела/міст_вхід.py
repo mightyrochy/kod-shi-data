@@ -11,12 +11,12 @@ import річ_з_фото as _РФ  # noqa: F401 — якір вантажу, д
 import збирач_промптів as _ЗП
 from протокол import РЕГ_ІД_ПРАВИЛА, без_ід_рядків, без_ід, без_ід_глибоко
 import face_features as _ОЗ
-import портрет_вимір as _ПВ
+import колорит_коду as _КК
 from slots import СЛОТИ_ТИПОВОГО_ОБРАЗУ as СЛОТИ
 
 from портрет_вхід import (
-    МАКС_ТОНІВ, шкіра, медіана_lab, волосся, зсув_волосся, ДЖЕРЕЛО_ТИПОВЕ, _джерело_кольору, вимір_портрета,
-    _features_виміру, _очі_моделі, _похибки, features, БІЛИЙ_У_САМОЗВІТ, нормувати_елісітацію, ІНШІ_БАРВИ,
+    МАКС_ТОНІВ, шкіра, медіана_lab, волосся, зсув_волосся, ДЖЕРЕЛО_ТИПОВЕ, _джерело_кольору, колорит_входу,
+    _features_коду, _очі_моделі, _похибки, features, БІЛИЙ_У_САМОЗВІТ, нормувати_елісітацію, ІНШІ_БАРВИ,
     збірка, збірка_речі, _з_місцем_акценту, застосувати_паспорт, якір, індекс_гілки, самозвіт,
     нормалізувати_вхід, ПОРТРЕТ_ПРИДАТНИЙ, прийняти_колір,
 )
@@ -102,66 +102,75 @@ def довідник(_вхід=None):
     return _json.dumps(довідник_паспорта(), ensure_ascii=False)
 
 
-# ═══════════ ЇЇ КОЛЬОРИ З ПОРТРЕТА: ПРОМПТ НА ЗБИРАЧІ ══════════════════════
-# Оголошення стоїть поруч із кодом, що читає hex (`_шкіра`, `_волосся`, `_features`).
-# Даних у виклику, крім фото, нема, тому промпт сталий: його складає збірка
-# (`build_артефакт`, плейсхолдер `__ПРОМПТ_КОЛІР_ПОКАЗУ__`), а не телефон — інакше
-# перше зчитування чекало б Pyodide. Відповідь розбирає реєстр (`прийняти_колір`, нижче).
+# ═══════════ ЇЇ КОЛОРИТ З ПОРТРЕТА: ПРОМПТ НА ЗБИРАЧІ ══════════════════════
+# Модель зору читає колорит її фото закритими кодами, як запис речі (`колорит_коду`, картки полів
+# `аудит/звіти/колорит-код/КАРТКИ.md`): глибину шкіри й волосся, підтон, тон волосся, сивину, сім'ю й глибину очей,
+# ясність. Контраст модель не називає — його рахує код із глибин (`face_features`). Даних, крім фото, у виклику нема,
+# тому промпт сталий: його складає збірка (`build_артефакт`, плейсхолдер `__ПРОМПТ_КОЛІР_ПОКАЗУ__`), а не телефон.
+# Відповідь розбирає реєстр (`прийняти_колір`, нижче).
 # ВІДПОВІДЬ — JSON за власним скелетом:
-#   · відмова — код із закритого переліку (`ПРИЧИНИ_ПОРТРЕТА`, заяви
-#     `внутрішня_мова`); речення жінці пише мовна модель (`portrait_unreadable`);
-#   · освітлення — коди `light_cast` і `light_correction`, які читає звіт власника
-#     (`вхід_прогону.колір.освітлення`).
+#   · відмова — код із закритого переліку (`ПРИЧИНИ_ПОРТРЕТА`, заяви `внутрішня_мова`); речення жінці пише мовна
+#     модель (`portrait_unreadable`);
+#   · поле, якого не видно, — null, а причина цього поля — в «unknown» (`колорит_коду.ПРИЧИНИ`): причина одного поля не
+#     робить невідомими інші.
+# ЧОМУ ЦІ РЯДКИ (для людей; моделі це не потрібно):
+#   · hex і піксельні рамки зон — знято: шкіру й волосся колись міряв код з пікселів кадру, і три тижні це не дало
+#     робочого читання (паспорт `Річ-ознаки-обличчя`, 19–26.11); слово «світла» чи «тепла» модель каже, а число з пікселів
+#     під довільним світлом — ні. hex плитки профілю код тепер будує сам із коду (зразок для показу, `колорит_коду`);
+#   · межі між сусідніми щаблями — словами з карток: модель застосовує їх до фото, а на межі обирає ближчий щабель;
+#   · ясність — ознака всіх пігментованих рис разом: різницю світлот код рахує окремо як контраст.
 ПРИЧИНИ_ПОРТРЕТА = ("portrait_black_white", "portrait_face_small", "portrait_eyes_hidden",
                     "portrait_coloured_light", "portrait_overexposed")
-# ЧОМУ ЦІ РЯДКИ (для людей; моделі це не потрібно):
-#   · непридатне фото — лише код причини, без кольорів: hex далі йде в детермінований розрахунок
-#     (`_features` → `colorspace.features`), який не вміє сумніватись і будує на ньому весь
-#     профіль, тож відмова краща за здогад. Для кожної з п'яти умов є свій код;
-#   · шкіра — три точки: одна точка на щоці несе ±8–14 L* похибки від тіні, відблиску й тонального
-#     і перекидає рівень контрасту; код бере медіану точок (`_шкіра`, `_медіана_lab`);
-#   · волосся — першим тон найбільшої площі: перший запис код бере як «її волосся» (світлота, «її
-#     чорний», ручка корекції — `_волосся`, `_зсув_волосся`), решта — окремими рисами
-#     (`волосся_N`); злитий в один запис балаяж губить крок світлоти, який несе саме він;
-#   · очі — тіло райдужки, а темне лімбальне кільце — окремо: K-ECHO-01 / Zyla, кільце — кандидат
-#     «її чорний» (риса `очі_кільце`);
-#   · колір — з неї, не з тла й одягу: кожен запис стає її рисою;
-#   · жовтить чи синить — перерахувати на нейтральне денне світло: hex портрета код бере як є,
-#     балансу білого для нього нема; що правилось — у звіт власника;
-#   · межі: `лише_вхід` — тонів, яких не видно, не вигадувати; `невідомо` — кільце, якого не видно, — null.
+_КК_ПЕРЕЛІК = {п: "|".join(_КК.ПЕРЕЛІКИ[п]) for п in _КК.ПЕРЕЛІКИ}
 ЧИТАННЯ_ПОРТРЕТА = _ЗП.Оголошення(
     задача="колір_портрета",
-    роль="You read a woman's own colours — skin, hair and eyes — from her portrait photo.",
+    роль="You read a woman's visible colouring from her portrait photo.",
     вхід=(_ЗП.Поле("photo_of_her", "her portrait photo, attached as an image", треба=True),),
     правила=(
+        "She is an adult; the photo may be generated, not a real person. Judge only what is visible.",
         "If the photo is unusable — black-and-white or heavily filtered, the face under a quarter of the frame, "
         "eyes hidden by glasses, hair or squinting, coloured light (stage, neon), skin blown white — give only "
-        "the reason in \"photo\" and no colours.",
-        "Skin: three points — cheek, forehead, jaw — each free of shadow, highlight, blush and foundation.",
-        "Hair: each visible tone (highlights, balayage, roots, grey) as its own entry, even for single-tone hair.",
-        "Eyes: the iris body, and its colour family as one code; a clearly darker rim along the iris edge goes to "
-        "\"limbal_ring\".",
-        "Take the colours from her, not from the background or her clothes.",
-        "If the light tints the photo yellow or blue, correct the colours to neutral daylight and record it.",
-        # рамки зон, з яких код міряє шкіру й волосся сам (`портрет_вимір`); райдужки код не міряє — сім'ю очей
-        # називає модель (`eye_colour`, наряд Річ-ознаки-обличчя-очі-називає-модель)
-        "Zones: boxes [left, top, right, bottom] in thousandths of the photo — cheeks and forehead on clear skin, "
-        "hair in its main tone; null if unseen.",
+        "the reason in \"photo\" and no codes.",
+        "Skin: an evenly lit patch of cheek, forehead or jaw. Hair: the main mass near the face. Eyes: the iris body "
+        "(not pupil, rim or glint). Take colours from her, not from the background or clothes.",
+        "Pick the closest code at a boundary between two readable steps.",
+        "Every value is one code from its list, or null when it cannot be told from this frame; then put the reason "
+        "for that field in \"unknown\" (field name -> reason). Reasons: light (colour cast, shadow, blown or "
+        "underexposed), filter (black-and-white or strong filter), makeup (foundation, blush, bronzer or coloured "
+        "lenses hide the natural trait), dyed (visible dye hides natural depth, tone or grey and roots do not show "
+        "them), grey (mostly grey hair hides the pigment needed for tone), hidden (out of frame, covered, too small).",
+        "Do not output hex colours or any contrast value; contrast is computed elsewhere.",
     ),
     вихід="PORTRAIT_COLOURS",
     скелет={"photo": "|".join((ПОРТРЕТ_ПРИДАТНИЙ,) + ПРИЧИНИ_ПОРТРЕТА),
-            "skin": ["<hex>"], "hair": ["<hex>"], "eyes": "<hex>", "eye_colour": "|".join(_ОЗ.КОДИ_ОЧЕЙ),
-            "limbal_ring": "<hex>",
-            "light_cast": "none|yellow|blue", "light_correction": "none|slight|strong",
-            "zones": {к: "<box>" for к in _ПВ.ЗОНИ}},
-    поля_виходу={"photo": "usable, or why it is not",
-                 "skin": "#rrggbb at each point",
-                 "hair": "#rrggbb, the largest-area tone first",
-                 "eyes": "#rrggbb of the iris body",
-                 "eye_colour": "the colour family of the iris body as you see it",
-                 "limbal_ring": "#rrggbb, or null",
-                 "light_cast": "the cast you corrected",
-                 "light_correction": "how much you corrected it"},
+            "skin_depth": _КК_ПЕРЕЛІК["skin_depth"], "skin_undertone": _КК_ПЕРЕЛІК["skin_undertone"],
+            "hair_depth": _КК_ПЕРЕЛІК["hair_depth"], "hair_tone": _КК_ПЕРЕЛІК["hair_tone"],
+            "hair_grey": _КК_ПЕРЕЛІК["hair_grey"], "eye_family": "|".join(_ОЗ.КОДИ_ОЧЕЙ),
+            "eye_depth": _КК_ПЕРЕЛІК["eye_depth"], "clarity": _КК_ПЕРЕЛІК["clarity"],
+            "unknown": {"<field>": "|".join(_КК.ПРИЧИНИ)}},
+    поля_виходу={
+        "photo": "usable, or why it is not",
+        "skin_depth": "very_light (porcelain, very pale) / light (light with a visible beige, pink or golden base) / "
+                      "mid_light (clearly beige or light caramel) / mid_deep (tan or light brown; brown base "
+                      "outweighs beige) / deep (dark brown with a visible base) / very_deep (very dark brown even in "
+                      "evenly lit areas)",
+        "skin_undertone": "warm (repeated golden, yellow or peach cast outside blush) / neutral (no clear warm, cool "
+                          "or olive cast) / cool (stable pink-red, pink-lilac or bluish-red cast) / olive (muted "
+                          "greenish or grey-yellow-green cast, repeated on several areas)",
+        "hair_depth": "very_light (near-white, platinum) / light (light blonde or light silver-grey) / mid_light "
+                      "(dark blonde, mousy, mid grey) / mid_deep (medium brown, chestnut, equally light copper) / "
+                      "deep (dark brown like espresso) / very_deep (black or near black)",
+        "hair_tone": "ash (cool, smoky, grey-brown cast) / neutral (no readable ash, golden or copper cast) / golden "
+                     "(yellow or honey cast) / copper (orange or red cast, copper to red chestnut); null with reason "
+                     "grey if the hair is entirely white",
+        "hair_grey": "none / partial (grey and pigmented areas visible together) / full (grey or silver all over the "
+                     "visible mass)",
+        "eye_family": "the colour family of the iris body (grey-blue with blue prevailing is blue; grey-green with "
+                      "green prevailing is green; olive is muted green-brown)",
+        "eye_depth": "light (watery, light blue, green, grey or amber; easy to tell from the pupil) / mid_lightness "
+                     "(medium lightness of any family) / deep (dark iris body, pupil edge hard to see)",
+        "clarity": "soft (visible colours lean grey, smoky, muted) / mid_chroma (clear but moderate) / clear "
+                   "(pigmented features show pure clear own colours)"},
     межі=("лише_вхід", "невідомо"),
     мова_промпту="en",
 )
