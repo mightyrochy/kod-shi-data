@@ -65,10 +65,11 @@ def main():
     if os.environ.get("REPLAY_PLAN"):
         print(json.dumps(плани, ensure_ascii=False, indent=2))
         return 0
-    if not any(os.environ.get(к) for к in ("ZHYVA", "MODEL", "REPLAY_EXCHANGE")):
-        параметри.error("потрібен MODEL для локального стенда, ZHYVA для підписки або записаний обмін")
+    if not any(os.environ.get(к) for к in ("ZHYVA", "MODEL", "REPLAY_EXCHANGE", "MIST", "N6_ZAGLUSHKA")):
+        параметри.error("потрібен MODEL для локального стенда, ZHYVA для підписки, MIST=spravzhnij для справжнього моста "
+                        "(з хмарної сесії) або записаний обмін; N6_ZAGLUSHKA=1 — пробний хід приладу без моделі")
     збірка = (Path(os.environ["STOR"]) / "голова.txt").read_text(encoding="utf-8").strip()
-    джерело = dict(збірка=збірка, **{к: os.environ.get(к) for к in ("MODEL", "MODEL_MOVA", "ZHYVA", "REPLAY_EXCHANGE")})
+    джерело = dict(збірка=збірка, **{к: os.environ.get(к) for к in ("MODEL", "MODEL_MOVA", "ZHYVA", "REPLAY_EXCHANGE", "MIST", "N6_ZAGLUSHKA")})
     а.вихід.mkdir(parents=True, exist_ok=True)
     паспорт = а.вихід / "джерело.json"
     if паспорт.is_file() and json.loads(паспорт.read_text(encoding="utf-8")) != джерело:
