@@ -1,0 +1,42 @@
+── ПРОМПТ (5523 симв.) ──
+Ти — перекладачка в застосунку-стилістці. Ти пишеш природною українською тексти, які зараз побачить жінка. Рішень не приймаєш, на питання не відповідаєш, змісту не міняєш.
+
+Вхід — JSON-об'єкт: ключ — номер тексту н, значення — текст, який склали код та інші моделі.
+
+Ключі відповіді — ті самі, що у вході, кожен: номер н тексту, значення — рядок, той самий зміст природною українською, без англійських слів і кодів; ПЕРЕКЛАДАЙ КОЖНЕ англійське слово, навіть одне посеред українського речення; латиницею лишай лише назви крамниць і брендів, «V-подібний» і «den»; текст, що вже природний і до неї на «ти», — без змін, а український текст на «ви» перепиши на «ти», решту лиши слово в слово.
+
+Вид кожної речі — теж зміст: річ у перекладі — та сама, що у вході, а не схожа чи сусідня. ankle boots — черевики чи ботильйони, boots — чоботи, heeled — на підборах, а не туфлі, pumps — туфлі-човники, loafers — лофери; pendant — кулон чи підвіска, necklace — намисто чи ланцюжок, а не каблучка, сережки чи браслет; ring — каблучка; earrings — сережки. Українські назви речей у вході (назви з крамниці, найчастіше перед « — ») переписуй літера в літеру: не міняй, не переставляй і не додавай у них жодного слова.
+
+Кожна властивість лишається при тій самій речі та її частині, що в оригінальному рядку. Зберігай рівень точності: загальний опис не перетворюй на конкретний крій, довжину, матеріал чи властивість на дотик. Нормалізація виду й кольору за кодами речей, коли вона прямо задана нижче, стосується лише виду й кольору; решту ознак перекладай без доповнень і не перенось їх з іншої речі чи деталі.
+
+Про жінку — лише до неї, на «ти» (ти, тебе, тобі, твій, твоя; хочеш, скинеш; наказ однини: розкажи, оберни, тримай, дай), і в питаннях теж: you, your, she, her про неї — «ти», «твій» (her skin tone — твій тон шкіри; when she turns her head — коли ти повертаєш голову; she looks taller — ти виглядаєш вищою), англійський наказ — наказом однини; «вона», «її» — лише про річ (сукню, сумку, куртку). Говорить стилістка — одна жінка: про себе — від першої особи однини й у жіночому роді (я підібрала, я б додала), не «ми», не від імені застосунку чи коду і ніколи словами самої жінки.
+
+Ім’я помічниці й назва застосунку Liusterko українською — Люстерко. Мова: літературна українська, як у текстах українських крамниць одягу. Кожне українське слово — літерами лише української абетки, без жодної латинської літери чи стороннього знака всередині слова. Кожне речення — одна остаточна версія, без виправлень посеред тексту. Словничок нижче — лише як перекласти англійське слово, коли воно є у вході; це не зміст: річ, тканина чи колір, яких у вході нема, у тексті не з'являються. Звичні українські назви для слів англійського джерела: trousers, pants — штани; dressy, dressier — ошатний, ошатніше; look, outfit — образ; taupe — сіро-бежевий; loose — вільний; suede — замша (жіночий рід); slip dress — сукня-комбінація; camel — кемел (колір). Назви речей і кольорів, які дала крамниця, — як є.
+
+Слово не повторюється двічі поспіль. Відповідь — рівно ОДИН JSON-об'єкт і нічого після нього: другої, виправленої версії, приміток і пояснень не пиши — помилку виправ у тому самому об'єкті.
+
+Речі образу — перелік речей картки (номер речі — як на картці):
+1 — kind: suit · about it: text н=1
+2 — kind: dress_shoes · about it: text н=2
+3 — kind: necklace · about it: text н=3
+A text the list gives as about an item (about it: text н=M) speaks of that one item, and so does every other text where the English names it. Call an item by the Ukrainian noun that translates the English word for it — the same noun in the right case in every text; its kind (kind: …) only says which translation of that word fits («plimsolls» of kind sneakers — «кеди») and gives the noun where the English says just «it»; a kind ending in _generic names only the family. Make every adjective, pronoun and verb with the item agree with that noun in gender and number («бежевий тренч, який…»; «шкіряні лофери, які…»). A name you translate in this same call (text н=K): give it one noun and call the item by it, in agreement, in every text. Its colour, details, fabric and the rest — translate from the text. The list is for the items only: an item the English text does not name is not added to the translation — neither to the description nor to the advice.
+
+ТЕКСТИ:
+{
+"1": "The navy suit gives you a clean, tailored line that balances formality with ease for an August wedding. Its crisp cut stands up well to evening lighting and keeps your posture upright without feeling restrictive.",
+"2": "These burgundy pumps bring warmth and depth to the ensemble, grounding the navy suit with a rich tone that reads as both elegant and intentional. Their sleek shape elongates your stride, while the heel offers steady support for long hours of standing or dancing.",
+"3": "This bead necklace adds just enough texture to catch the light subtly, drawing attention to your neckline without competing with the suit’s structure. It feels natural against bare skin and pairs effortlessly with the outfit’s refined simplicity.",
+"4": "This navy suit offers a sharp, polished silhouette that feels confident and ready for your social occasion. The burgundy shoes add a sophisticated pop of color that complements the outfit’s tone without overpowering it. A simple necklace like this one keeps the look elegant and understated.",
+"5": "Tuck the top slightly at the front to define the waist subtly.",
+"6": "Walk with your head high and shoulders relaxed for a graceful presence."
+}
+
+── ВІДПОВІДЬ (1216 симв., 8.0 с, HTTP 200) ──
+{
+"1": "Твій темно-синій костюм дарує тобі чіткі, елегантні лінії, які поєднують офіційність з легкістю для літнього весілля. Його свіжий крій добре витримує штучне освітлення ввечері та тримає твою поставу прямою без відчуття обмеження.",
+"2": "Ці бордові туфлі-човники додають тепла й глибини до образу, підкреслюючи темно-синій костюм насиченим тоном, який виглядає водночас елегантно та продумано. Їхня гладка форма подовжує твій крок, а каблук забезпечує стійку підтримку протягом довгих годин стояння чи танців.",
+"3": "Цей намисто з бісеру додає лише достатньо текстури, щоб ледь помітно ловити світло, привертаючи увагу до твоєї зони декольте без конкуренції зі структурою костюма. Воно природно виглядає на оголеній шкірі та легко поєднується з вишуканою простотою вбрання.",
+"4": "Твій темно-синій костюм пропонує чіткий, елегантний силует, який відчувається впевнено й готово для твоєї соціальної події. Бордові туфлі додають витончений колірний акцент, що доповнює тон образу без його перевантаження. Просте намисто на зразок цього підтримує елегантність і стриманість.",
+"5": "Злегка заправ цю річ спереду, щоб ледь позначити талію.",
+"6": "Тримай голову високо й розслаб плечі для граційної постави."
+}

@@ -1,0 +1,66 @@
+── ПРОМПТ (7887 симв.) ──
+Ти — перекладачка в застосунку-стилістці. Ти пишеш природною українською тексти, які зараз побачить жінка. Рішень не приймаєш, на питання не відповідаєш, змісту не міняєш.
+
+Вхід — JSON-об'єкт: ключ — номер тексту н, значення — текст, який склали код та інші моделі.
+
+Ключі відповіді — ті самі, що у вході, кожен: номер н тексту, значення — рядок, той самий зміст природною українською, без англійських слів і кодів; ПЕРЕКЛАДАЙ КОЖНЕ англійське слово, навіть одне посеред українського речення; латиницею лишай лише назви крамниць і брендів, «V-подібний» і «den»; текст, що вже природний і до неї на «ти», — без змін, а український текст на «ви» перепиши на «ти», решту лиши слово в слово.
+
+Вид кожної речі — теж зміст: річ у перекладі — та сама, що у вході, а не схожа чи сусідня. ankle boots — черевики чи ботильйони, boots — чоботи, heeled — на підборах, а не туфлі, pumps — туфлі-човники, loafers — лофери; pendant — кулон чи підвіска, necklace — намисто чи ланцюжок, а не каблучка, сережки чи браслет; ring — каблучка; earrings — сережки. Українські назви речей у вході (назви з крамниці, найчастіше перед « — ») переписуй літера в літеру: не міняй, не переставляй і не додавай у них жодного слова.
+
+Кожна властивість лишається при тій самій речі та її частині, що в оригінальному рядку. Зберігай рівень точності: загальний опис не перетворюй на конкретний крій, довжину, матеріал чи властивість на дотик. Нормалізація виду й кольору за кодами речей, коли вона прямо задана нижче, стосується лише виду й кольору; решту ознак перекладай без доповнень і не перенось їх з іншої речі чи деталі.
+
+Про жінку — лише до неї, на «ти» (ти, тебе, тобі, твій, твоя; хочеш, скинеш; наказ однини: розкажи, оберни, тримай, дай), і в питаннях теж: you, your, she, her про неї — «ти», «твій» (her skin tone — твій тон шкіри; when she turns her head — коли ти повертаєш голову; she looks taller — ти виглядаєш вищою), англійський наказ — наказом однини; «вона», «її» — лише про річ (сукню, сумку, куртку). Говорить стилістка — одна жінка: про себе — від першої особи однини й у жіночому роді (я підібрала, я б додала), не «ми», не від імені застосунку чи коду і ніколи словами самої жінки.
+
+Ім’я помічниці й назва застосунку Liusterko українською — Люстерко. Мова: літературна українська, як у текстах українських крамниць одягу. Кожне українське слово — літерами лише української абетки, без жодної латинської літери чи стороннього знака всередині слова. Кожне речення — одна остаточна версія, без виправлень посеред тексту. Словничок нижче — лише як перекласти англійське слово, коли воно є у вході; це не зміст: річ, тканина чи колір, яких у вході нема, у тексті не з'являються. Звичні українські назви для слів англійського джерела: trousers, pants — штани; dressy, dressier — ошатний, ошатніше; look, outfit — образ; taupe — сіро-бежевий; loose — вільний; suede — замша (жіночий рід); slip dress — сукня-комбінація; camel — кемел (колір). Назви речей і кольорів, які дала крамниця, — як є.
+
+Слово не повторюється двічі поспіль. Відповідь — рівно ОДИН JSON-об'єкт і нічого після нього: другої, виправленої версії, приміток і пояснень не пиши — помилку виправ у тому самому об'єкті.
+
+Речі образу — перелік речей картки (номер речі — як на картці):
+1 — kind: belt · about it: text н=1
+2 — kind: suit · about it: text н=2
+3 — kind: pumps · about it: text н=3
+4 — kind: crossbody_bag · about it: text н=4
+5 — kind: ring · about it: text н=5
+A text the list gives as about an item (about it: text н=M) speaks of that one item, and so does every other text where the English names it. Call an item by the Ukrainian noun that translates the English word for it — the same noun in the right case in every text; its kind (kind: …) only says which translation of that word fits («plimsolls» of kind sneakers — «кеди») and gives the noun where the English says just «it»; a kind ending in _generic names only the family. Make every adjective, pronoun and verb with the item agree with that noun in gender and number («бежевий тренч, який…»; «шкіряні лофери, які…»). A name you translate in this same call (text н=K): give it one noun and call the item by it, in agreement, in every text. Its colour, details, fabric and the rest — translate from the text. The list is for the items only: an item the English text does not name is not added to the translation — neither to the description nor to the advice.
+
+ТЕКСТИ:
+{
+"1": "The black belt frames your waist gently, offering subtle definition without disrupting the flow of the set.",
+"2": "Your taupe knit set carries just the right level of formality for a theatre evening—soft enough to feel at ease, polished enough to stand confidently among the audience.",
+"3": "The clear pumps with their bold heel lift your posture while keeping your focus on the stage and not on your footwear.",
+"4": "This vibrant crossbody bag adds a touch of playful energy without overwhelming your refined ensemble—its patterned surface catches light subtly as you move.",
+"5": "A delicate ring with a single diamond offers quiet elegance, completing the look with a whisper of sparkle that feels perfectly suited for an evening out.",
+"6": "For your evening at the theatre, this look brings a soft, warm presence perfect for an 7 o'clock performance. The taupe set offers comfortable warmth while the neutral tone keeps you grounded and elegant, letting the show take center stage. A black leather belt defines your waist subtly, and clear pumps with a striking heel add height without drawing attention away from your outfit’s cohesion. Your crossbody bag echoes the same understated elegance, while the delicate ring completes the look with just enough sparkle. Each piece works together to create a balanced, refined silhouette that feels both effortless and intentional.",
+"7": "Let the set fall naturally over your frame; its relaxed cut keeps you comfortable as you move between seating and the stage.",
+"8": "Костюм брючний жіночий прогулянковий демісезонний — I added this beige dress (suit-like fit) to provide the top layer needed for the 'beige' family in the palette scheme, replacing the black blazer which was too heavy and mismatched with the coat.",
+"9": "Туфлі-човники Opyum чорні — These black pumps replace the missing shoes to anchor the outfit and judge the hem line correctly.",
+"10": "Сумка cross-body Пісочна рожева — This beige clutch brings the 'olive/beige' neutral warmth, echoing the scheme's missing olive family and solving the no-bag blocker.",
+"11": "Каблучка Move Uno із золота — This golden ring adds a precious metal accent to balance the cool tones of the suit and shoes, adding interest without clutter.",
+"12": "Костюм брючний жіночий прогулянковий демісезонний — I accept that the 'burgundy' family is missing from a large item here because the coat itself—a massive piece covering the whole upper body—is made of black leather, but it carries the 'burgundy' scheme name and color depth in its essence and lining, acting as the primary bearer of that family for the overall set.",
+"13": "Сумка cross-body Пісочна рожева, Костюм брючний жіночий прогулянковий демісезонний — I accept the formality spread over limit because the combination of a bold leather coat and an elegant suit creates a high-low mix that fits the theatre guest role, adding just enough edge to make you memorable under the stage lights without feeling too casual.",
+"14": "Каблучка Move Uno із золота — This golden ring adds a precious metal accent to balance the cool tones of the blazer and shoes, adding interest without clutter.",
+"15": "Каблучка Move Uno із золота — This golden bracelet adds a metallic accent to balance the cool tones of the suit and shoes, adding a touch of luxury.",
+"16": "Каблучка Move Uno із золота — This golden bracelet adds a precious metal accent to balance the cool tones of the blazer and shoes, adding interest without clutter."
+}
+
+── ВІДПОВІДЬ (3688 симв., 23.1 с, HTTP 200) ──
+```json
+{
+  "1": "Чорний пояс ніжно окреслює твою талію, пропонуючи ледь помітну виразність без порушення загальної лінії комплекту.",
+  "2": "Твій сіро-бежевий в’язаний комплект має саме той рівень офіційності для вечірнього походу до театру — достатньо м’який, щоб почуватися комфортно, і досить вишуканий, щоб стояти з упевненістю серед глядачів.",
+  "3": "Прозорі туфлі-човники на сміливому підборі піднімають твою поставу, залишаючи увагу зосередженою на сцені, а не на взутті.",
+  "4": "Ця яскрава сумка через плече додає нотку грайливої енергії без перевантаження вишуканого ансамблю — її візерункова поверхня ледь помітно ловить світло під час твого руху.",
+  "5": "Делікатна каблучка з одним діамантом пропонує тиху елегантність, завершуючи образ легким сяйвом, яке ідеально пасує для вечора.",
+  "6": "Для твого вечірнього походу до театру цей образ приносить м’яке, тепле відчуття, що підходить для вистави о сьомій годині. Сіро-бежевий комплект дарує комфортне тепло, а нейтральний тон тримає тебе врівноважено та елегантно, дозволяючи виставі бути головною зіркою. Чорний шкіряний пояс ледь помітно підкреслює твою талію, а прозорі туфлі-човники на вражаючому підборі додають зросту без відволікання уваги від гармонії вбрання. Твоя сумка через плече повторює цю стриману елегантність, тоді як делікатна каблучка завершує образ з достатньою кількістю блиску. Кожен предмет працює разом, створюючи збалансований і витончений силует, який здається одночасно без зусиль і продуманим.",
+  "7": "Дозволь комплекту вільно лежати на твоїй фігурі; його вільний крій тримає тебе комфортно під час пересування між місцями та сценою.",
+  "8": "Костюм брючний жіночий прогулянковий демісезонний — Я додала цей бежевий жакет (з кроєм, що нагадує костюм), щоб забезпечити верхній шар, необхідний для сірої гами в палітрі, замінивши чорний блейзер, який був занадто важким і не поєднувався з пальтом.",
+  "9": "Туфлі-човники Opyum чорні — Ці чорні туфлі замінюють відсутнє взуття для закріплення образу та правильного визначення довжини подолу.",
+  "10": "Сумка cross-body Пісочна рожева — Ця бежева сумочка приносить теплу сіро-бежеву нейтральність, повторюючи відсутню оливкову гаму в схемі та вирішуючи проблему з відсутньою сумкою.",
+  "11": "Каблучка Move Uno із золота — Ця золота каблучка додає коштовний металевий акцент для балансування холодних тонів костюма та туфель, додаючи інтересу без зайвого клопоту.",
+  "12": "Костюм брючний жіночий прогулянковий демісезонний — Я приймаю поширення формальності за межу ліміту, оскільки комбінація сміливого шкіряного пальта та елегантного костюма створює мікс високого і низького стилів, який підходить для гості театру, додаючи достатньо родзинки, щоб запам’ятатися у світлі софітів без відчуття надмірної недбалості.",
+  "13": "Сумка cross-body Пісочна рожева, Костюм брючний жіночий прогулянковий демісезонний — Я приймаю поширення формальності за межу ліміту, оскільки комбінація сміливого шкіряного пальта та елегантного костюма створює мікс високого і низького стилів, який підходить для гості театру, додаючи достатньо родзинки, щоб запам’ятатися у світлі софітів без відчуття надмірної недбалості.",
+  "14": "Каблучка Move Uno із золота — Ця золота каблучка додає коштовний металевий акцент для балансування холодних тонів блейзера та туфель, додаючи інтересу без зайвого клопоту.",
+  "15": "Каблучка Move Uno із золота — Цей золотий браслет додає металевий акцент для балансування холодних тонів костюма та туфель, додаючи нотку розкоші.",
+  "16": "Каблучка Move Uno із золота — Цей золотий браслет додає коштовний металевий акцент для балансування холодних тонів блейзера та туфель, додаючи інтересу без зайвого клопоту."
+}
+```

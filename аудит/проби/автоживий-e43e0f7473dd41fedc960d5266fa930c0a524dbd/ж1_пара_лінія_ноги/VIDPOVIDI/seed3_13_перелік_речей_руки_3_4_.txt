@@ -1,0 +1,25 @@
+── ПРОМПТ (2213 симв.) ──
+{"task": {"role": "You read the description of an outfit and list its items as data.", "rules": ["One object per item — garment, shoes, bag, accessory, jewelry — in the order of the description, with its words and hex.", "One item carries one thing — of two alternatives list the first; a note in brackets is not an item.", "Slot \"accessory\" is for an item no other slot fits.", "\"is_outfit\" says whether the description is an outfit: no — when in place of items it has a refusal, a question or a note."], "limits": ["Rely only on the input: do not invent what it does not contain.", "The answer is one JSON object following \"answer_schema\", without explanations and without ```."], "language": "English", "answer": "ITEM_LIST", "answer_schema": {"is_outfit": "yes|no", "items": [{"name": "<what the item is>", "details": "<its cut, length and fabric>", "slot": "top|bottom|dress|set|outerwear|shoes|bag|scarf|headwear|belt|tights|socks|jewelry|earrings|collar_necklace|necklace|brooch|bracelet|ring|glasses|gloves|watch|swimwear|underwear|accessory", "color_hex": "<#rrggbb or null>", "own": "<id from her_items or null>", "worn": "<true, or false when the description says the outfit goes without it>"}]}, "input": ["\"description\" — the outfit description", "\"her_items\" — her own items; an item of the description that is one of them gets its id in \"own\""]}, "description": "Grey velvet midi dress VMMA, A-line silhouette with a relaxed fit to the mid-calf length, muted grey shade (#9e9e9e), soft velvet fabric that catches the evening artificial light.\nBrown velvet ankle boots Giardini, pointed toe with a low block heel, deep chocolate brown hue (#5d4037), plush velvet material matching the dress texture.\n\nThis outfit works because it honors your wish to wear the brown velvet ankle boots Giardini as the focal point of your ensemble. The grey velvet midi dress VMMA provides a sophisticated, monochromatic harmony that elevates the look for an evening coffee date at 20:00. Both pieces share a luxurious texture that feels intimate and stylish for a social gathering with friends.", "her_items": [{"id": "її-с1", "name": "сукня-міді сіра"}, {"id": "її-с2", "name": "черевики коричневі"}]}
+
+── ВІДПОВІДЬ (564 симв., 2.7 с, HTTP 200) ──
+{
+  "is_outfit": "yes",
+  "items": [
+    {
+      "name": "Grey velvet midi dress VMMA",
+      "details": "A-line silhouette with a relaxed fit, mid-calf length, muted grey shade soft velvet fabric",
+      "slot": "dress",
+      "color_hex": "#9e9e9e",
+      "own": "її-с1",
+      "worn": true
+    },
+    {
+      "name": "Brown velvet ankle boots Giardini",
+      "details": "Pointed toe with a low block heel, deep chocolate brown hue plush velvet material",
+      "slot": "shoes",
+      "color_hex": "#5d4037",
+      "own": "її-с2",
+      "worn": true
+    }
+  ]
+}

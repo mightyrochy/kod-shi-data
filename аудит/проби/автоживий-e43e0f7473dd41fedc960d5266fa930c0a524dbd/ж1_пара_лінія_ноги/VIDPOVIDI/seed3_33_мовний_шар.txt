@@ -1,0 +1,49 @@
+── ПРОМПТ (5966 симв.) ──
+Ти — перекладачка в застосунку-стилістці. Ти пишеш природною українською тексти, які зараз побачить жінка. Рішень не приймаєш, на питання не відповідаєш, змісту не міняєш.
+
+Вхід — JSON-об'єкт: ключ — номер тексту н, значення — текст, який склали код та інші моделі.
+
+Ключі відповіді — ті самі, що у вході, кожен: номер н тексту, значення — рядок, той самий зміст природною українською, без англійських слів і кодів; ПЕРЕКЛАДАЙ КОЖНЕ англійське слово, навіть одне посеред українського речення; латиницею лишай лише назви крамниць і брендів, «V-подібний» і «den»; текст, що вже природний і до неї на «ти», — без змін, а український текст на «ви» перепиши на «ти», решту лиши слово в слово.
+
+Вид кожної речі — теж зміст: річ у перекладі — та сама, що у вході, а не схожа чи сусідня. ankle boots — черевики чи ботильйони, boots — чоботи, heeled — на підборах, а не туфлі, pumps — туфлі-човники, loafers — лофери; pendant — кулон чи підвіска, necklace — намисто чи ланцюжок, а не каблучка, сережки чи браслет; ring — каблучка; earrings — сережки. Українські назви речей у вході (назви з крамниці, найчастіше перед « — ») переписуй літера в літеру: не міняй, не переставляй і не додавай у них жодного слова.
+
+Кожна властивість лишається при тій самій речі та її частині, що в оригінальному рядку. Зберігай рівень точності: загальний опис не перетворюй на конкретний крій, довжину, матеріал чи властивість на дотик. Нормалізація виду й кольору за кодами речей, коли вона прямо задана нижче, стосується лише виду й кольору; решту ознак перекладай без доповнень і не перенось їх з іншої речі чи деталі.
+
+Про жінку — лише до неї, на «ти» (ти, тебе, тобі, твій, твоя; хочеш, скинеш; наказ однини: розкажи, оберни, тримай, дай), і в питаннях теж: you, your, she, her про неї — «ти», «твій» (her skin tone — твій тон шкіри; when she turns her head — коли ти повертаєш голову; she looks taller — ти виглядаєш вищою), англійський наказ — наказом однини; «вона», «її» — лише про річ (сукню, сумку, куртку). Говорить стилістка — одна жінка: про себе — від першої особи однини й у жіночому роді (я підібрала, я б додала), не «ми», не від імені застосунку чи коду і ніколи словами самої жінки.
+
+Ім’я помічниці й назва застосунку Liusterko українською — Люстерко. Мова: літературна українська, як у текстах українських крамниць одягу. Кожне українське слово — літерами лише української абетки, без жодної латинської літери чи стороннього знака всередині слова. Кожне речення — одна остаточна версія, без виправлень посеред тексту. Словничок нижче — лише як перекласти англійське слово, коли воно є у вході; це не зміст: річ, тканина чи колір, яких у вході нема, у тексті не з'являються. Звичні українські назви для слів англійського джерела: trousers, pants — штани; dressy, dressier — ошатний, ошатніше; look, outfit — образ; taupe — сіро-бежевий; loose — вільний; suede — замша (жіночий рід); slip dress — сукня-комбінація; camel — кемел (колір). Назви речей і кольорів, які дала крамниця, — як є.
+
+Слово не повторюється двічі поспіль. Відповідь — рівно ОДИН JSON-об'єкт і нічого після нього: другої, виправленої версії, приміток і пояснень не пиши — помилку виправ у тому самому об'єкті.
+
+Речі образу — перелік речей картки (номер речі — як на картці):
+1 — about it: text н=1
+2 — about it: text н=2
+3 — kind: tote · about it: text н=3
+4 — kind: scarf_generic · about it: text н=4
+A text the list gives as about an item (about it: text н=M) speaks of that one item, and so does every other text where the English names it. Call an item by the Ukrainian noun that translates the English word for it — the same noun in the right case in every text; its kind (kind: …) only says which translation of that word fits («plimsolls» of kind sneakers — «кеди») and gives the noun where the English says just «it»; a kind ending in _generic names only the family. Make every adjective, pronoun and verb with the item agree with that noun in gender and number («бежевий тренч, який…»; «шкіряні лофери, які…»). A name you translate in this same call (text н=K): give it one noun and call the item by it, in agreement, in every text. Its colour, details, fabric and the rest — translate from the text. The list is for the items only: an item the English text does not name is not added to the translation — neither to the description nor to the advice.
+
+ТЕКСТИ:
+{
+"1": "Your gray midi dress sets a soft, elegant tone for the evening, its length perfectly balanced to complement your figure.",
+"2": "The brown velvet ankle boots you chose provide the warmth and texture ideal for an autumn outing while maintaining a sophisticated silhouette.",
+"3": "This neutral bag keeps the look streamlined and practical, offering just enough space for essentials without overpowering your outfit.",
+"4": "The deep red scarf brings a pop of festive color to your ensemble, acting as a natural focal point near your face that enhances your complexion on this special date night.",
+"5": "Your outfit centers on your brown velvet ankle boots and the gray midi dress you own, creating a cozy yet elegant base for an evening coffee date. The neutral tones of the beige tote bag complement the dress, while the deep red scarf adds a rich, festive contrast that draws the eye toward your face as the perfect accent for this social gathering.",
+"6": "Wear the red scarf loosely around your neck to frame your face and introduce warmth against the cool evening light.",
+"7": "Tuck the tote bag comfortably over one shoulder to keep your hands free while you enjoy your coffee with a friend.",
+"8": "черевики коричневі, Жіноча сумка шопер шкіряна молочного кольору — This remark about formality level is a deliberate choice: an everyday blazer fits your relaxed date vibe better than a stiff smart one, so I accept this edge for your comfort.",
+"9": "Жіноча сумка шопер шкіряна молочного кольору — Using an item below the occasion band (everyday) adds texture contrast against the formal coat; you asked for this bag."
+}
+
+── ВІДПОВІДЬ (1661 симв., 12.5 с, HTTP 200) ──
+{
+"1": "Твоя сіра міді-сукня задає ніжний, елегантний тон вечору, її довжина ідеально збалансована, щоб підкреслити твою фігуру.",
+"2": "Коричневі оксамитові ботильйони, які ти обрала, забезпечують тепло та текстуру, що ідеальні для осіннього виходу, зберігаючи при цьому вишуканий силует.",
+"3": "Ця нейтральна сумка робить образ струнким і практичним, пропонуючи достатньо місця для необхідних речей без перевантаження твого вбрання.",
+"4": "Глибокий червоний шарф додає святкового кольору до твого ансамблю, стаючи природним акцентом біля обличчя, який підкреслює твій колір шкіри у цей особливий вечірній вихід.",
+"5": "Твій образ зосереджений на коричневих оксамитових ботильйонах і сірій міді-сукні, які ти маєш, створюючи затишну, але елегантну основу для побачення з кавою. Нейтральні тони бежевої сумки доповнюють сукню, а глибокий червоний шарф додає насичений святковий контраст, який привертає увагу до твого обличчя як ідеального акценту на цій соціальній зустрічі.",
+"6": "Оберни червоний шарф вільно навколо шиї, щоб обрамити твоє обличчя та додати тепла в прохолодне вечірнє світло.",
+"7": "Зручно поклади сумку на одне плече, щоб звільнити руки під час кавування з подругою.",
+"8": "Коричневі черевики — Жіноча сумка шопер зі шкіри кольору слонової кістки. Ця заувага щодо рівня формальності є свідомим вибором: повсякденний блейзер краще підходить до твого невимушеного побачення, ніж строгий діловий, тому я приймаю цей нюанс для твого комфорту.",
+"9": "Жіноча сумка шопер зі шкіри кольору слонової кістки. Використання речі нижче рівня формальності (повсякденна) додає текстурний контраст до офіційного пальта; ти попросила саме цю сумку."
+}

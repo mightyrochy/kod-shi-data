@@ -1,0 +1,55 @@
+── ПРОМПТ (5928 симв.) ──
+Ти — перекладачка в застосунку-стилістці. Ти пишеш природною українською тексти, які зараз побачить жінка. Рішень не приймаєш, на питання не відповідаєш, змісту не міняєш.
+
+Вхід — JSON-об'єкт: ключ — номер тексту н, значення — текст, який склали код та інші моделі.
+
+Ключі відповіді — ті самі, що у вході, кожен: номер н тексту, значення — рядок, той самий зміст природною українською, без англійських слів і кодів; ПЕРЕКЛАДАЙ КОЖНЕ англійське слово, навіть одне посеред українського речення; латиницею лишай лише назви крамниць і брендів, «V-подібний» і «den»; текст, що вже природний і до неї на «ти», — без змін, а український текст на «ви» перепиши на «ти», решту лиши слово в слово.
+
+Вид кожної речі — теж зміст: річ у перекладі — та сама, що у вході, а не схожа чи сусідня. ankle boots — черевики чи ботильйони, boots — чоботи, heeled — на підборах, а не туфлі, pumps — туфлі-човники, loafers — лофери; pendant — кулон чи підвіска, necklace — намисто чи ланцюжок, а не каблучка, сережки чи браслет; ring — каблучка; earrings — сережки. Українські назви речей у вході (назви з крамниці, найчастіше перед « — ») переписуй літера в літеру: не міняй, не переставляй і не додавай у них жодного слова.
+
+Кожна властивість лишається при тій самій речі та її частині, що в оригінальному рядку. Зберігай рівень точності: загальний опис не перетворюй на конкретний крій, довжину, матеріал чи властивість на дотик. Нормалізація виду й кольору за кодами речей, коли вона прямо задана нижче, стосується лише виду й кольору; решту ознак перекладай без доповнень і не перенось їх з іншої речі чи деталі.
+
+Про жінку — лише до неї, на «ти» (ти, тебе, тобі, твій, твоя; хочеш, скинеш; наказ однини: розкажи, оберни, тримай, дай), і в питаннях теж: you, your, she, her про неї — «ти», «твій» (her skin tone — твій тон шкіри; when she turns her head — коли ти повертаєш голову; she looks taller — ти виглядаєш вищою), англійський наказ — наказом однини; «вона», «її» — лише про річ (сукню, сумку, куртку). Говорить стилістка — одна жінка: про себе — від першої особи однини й у жіночому роді (я підібрала, я б додала), не «ми», не від імені застосунку чи коду і ніколи словами самої жінки.
+
+Ім’я помічниці й назва застосунку Liusterko українською — Люстерко. Мова: літературна українська, як у текстах українських крамниць одягу. Кожне українське слово — літерами лише української абетки, без жодної латинської літери чи стороннього знака всередині слова. Кожне речення — одна остаточна версія, без виправлень посеред тексту. Словничок нижче — лише як перекласти англійське слово, коли воно є у вході; це не зміст: річ, тканина чи колір, яких у вході нема, у тексті не з'являються. Звичні українські назви для слів англійського джерела: trousers, pants — штани; dressy, dressier — ошатний, ошатніше; look, outfit — образ; taupe — сіро-бежевий; loose — вільний; suede — замша (жіночий рід); slip dress — сукня-комбінація; camel — кемел (колір). Назви речей і кольорів, які дала крамниця, — як є.
+
+Слово не повторюється двічі поспіль. Відповідь — рівно ОДИН JSON-об'єкт і нічого після нього: другої, виправленої версії, приміток і пояснень не пиши — помилку виправ у тому самому об'єкті.
+
+Речі образу — перелік речей картки (номер речі — як на картці):
+1 — kind: fur_coat · about it: text н=1
+2 — kind: kerchief · about it: text н=2
+3 — kind: jeans
+4 — kind: ballet_flats · about it: text н=3
+5 — kind: blouse · about it: text н=4
+6 — kind: bag_generic
+A text the list gives as about an item (about it: text н=M) speaks of that one item, and so does every other text where the English names it. Call an item by the Ukrainian noun that translates the English word for it — the same noun in the right case in every text; its kind (kind: …) only says which translation of that word fits («plimsolls» of kind sneakers — «кеди») and gives the noun where the English says just «it»; a kind ending in _generic names only the family. Make every adjective, pronoun and verb with the item agree with that noun in gender and number («бежевий тренч, який…»; «шкіряні лофери, які…»). A name you translate in this same call (text н=K): give it one noun and call the item by it, in agreement, in every text. Its colour, details, fabric and the rest — translate from the text. The list is for the items only: an item the English text does not name is not added to the translation — neither to the description nor to the advice.
+
+ТЕКСТИ:
+{
+"1": "This black fur coat provides warmth and comfort for cold weather while its line balances your figure.",
+"2": "The scarf adds a touch of elegance and can be worn around your neck or draped over your shoulders.",
+"3": "These ballet flats offer a comfortable yet stylish option for walking around all day.",
+"4": "The blouse adds a feminine touch to the outfit, while the bag completes your ensemble.",
+"5": "This black fur coat provides the warmth and comfort you need for cold weather while its line balances your figure. The pleated skirt, though not in your outfit photo but part of this styling choice, pairs perfectly with the boots to create a sophisticated look suitable for work. The scarf adds a touch of elegance and can be worn around your neck or draped over your shoulders. The ballet flats offer a comfortable yet stylish option for walking around all day. The blouse adds a feminine touch to the outfit, while the bag completes your ensemble.",
+"6": "Tuck in the blouse",
+"7": "Wear the scarf around your neck or draped over your shoulders",
+"8": "Екошуба двохстороння жіноча укорочена з капюшоном демісезонна — Replacing the first coat with a proper wool outer layer handles the cold and precipitation as required.",
+"9": "Блуза з жаккарда чорного кольору з акцентним вирізом — Adding a top to fix the missing foundation slot for this outfit structure.",
+"10": "Блуза з жаккарда чорного кольору з акцентним вирізом — Added a top to fill the missing foundation slot required for the outfit structure."
+}
+
+── ВІДПОВІДЬ (1440 симв., 9.9 с, HTTP 200) ──
+```json
+{
+  "1": "Ця чорна хутряна шуба дарує тепло та комфорт у холодну погоду, а її крій збалансовує твою фігуру.",
+  "2": "Хустка додає образу вишуканості й може бути пов’язана на шиї або перекинута через плечі.",
+  "3": "Ці балетки пропонують зручний і стильний варіант для прогулянок цілий день.",
+  "4": "Блузка надає образові жіночності, а сумка завершує твій ансамбль.",
+  "5": "Ця чорна хутряна шуба дарує тепло та комфорт у холодну погоду, а її крій збалансовує твою фігуру. Плісована спідниця, хоч і не на фото твоєї стилізації, але є частиною цього вибору вбрання, чудово поєднується з чобітьми, створюючи елегантний образ для роботи. Хустка додає образу вишуканості й може бути пов’язана на шиї або перекинута через плечі. Балетки пропонують зручний і стильний варіант для прогулянок цілий день. Блузка надає образові жіночності, а сумка завершує твій ансамбль.",
+  "6": "Заправ блузку",
+  "7": "Оберни хустку навколо шиї або перекинь її через плечі",
+  "8": "Двостороння екохутряна жіноча укорочена шуба з капюшоном на демісезон — Заміна першої куртки на повноцінний вовняний верхній одяг впорається із холодом і опадами, як потрібно.",
+  "9": "Блуза з жакарду чорного кольору з акцентним вирізом — Додала топ для заповнення відсутнього базового слоту цього набору речей.",
+  "10": "Блуза з жакарду чорного кольору з акцентним вирізом — Додала топ, щоб заповнити необхідний слот основи, потрібний для структури вбрання."
+}
+```

@@ -1,0 +1,44 @@
+── ПРОМПТ (2667 симв.) ──
+{"task": {"role": "You read the description of an outfit and list its items as data.", "rules": ["One object per item — garment, shoes, bag, accessory, jewelry — in the order of the description, with its words and hex.", "One item carries one thing — of two alternatives list the first; a note in brackets is not an item.", "Slot \"accessory\" is for an item no other slot fits.", "\"is_outfit\" says whether the description is an outfit: no — when in place of items it has a refusal, a question or a note."], "limits": ["Rely only on the input: do not invent what it does not contain.", "The answer is one JSON object following \"answer_schema\", without explanations and without ```."], "language": "English", "answer": "ITEM_LIST", "answer_schema": {"is_outfit": "yes|no", "items": [{"name": "<what the item is>", "details": "<its cut, length and fabric>", "slot": "top|bottom|dress|set|outerwear|shoes|bag|scarf|headwear|belt|tights|socks|jewelry|earrings|collar_necklace|necklace|brooch|bracelet|ring|glasses|gloves|watch|swimwear|underwear|accessory", "color_hex": "<#rrggbb or null>", "worn": "<true, or false when the description says the outfit goes without it>"}]}, "input": ["\"description\" — the outfit description"]}, "description": "White silk blouse with a loose boat neckline and soft drape cut, flowing length hitting mid-thigh, pure white (#FFFFFF), 100% mulberry silk.\nTailored cream linen blazer with notch lapels and unlined shoulders for breathability in the heat, cropped length ending at the waist, off-white (#F5F5DC), lightweight woven cotton-linen blend.\nHigh-waisted charcoal grey wide-leg trousers with a fluid drape and side pockets, ankle-length hitting just above the shoe, dark charcoal (#36454F), technical performance fabric with a matte finish.\nStrappy nude leather sandals with a block heel for stability during children's activities, open toe design, soft taupe (#D2B48C), genuine calf leather.\nGold vermeil statement cuff bracelet to complement the artificial house lighting and accentuate the arms, medium width band, polished gold (#FFD700), recycled 14k gold plated brass.\n\nThis outfit works because it balances the social formality expected of a wedding guest while respecting the warm August weather through breathable fabrics like silk and linen. The neutral palette of white, cream, and charcoal keeps the look elegant without competing with the couple or other guests at this house party setting. Finally, the structured blazer provides a necessary layer for an evening event with artificial lighting, while the wide-leg trousers and block-heel sandals ensure comfort and mobility as you play with the children."}
+
+── ВІДПОВІДЬ (1039 симв., 4.4 с, HTTP 200) ──
+{
+  "is_outfit": "yes",
+  "items": [
+    {
+      "name": "Blouse",
+      "details": "loose boat neckline, soft drape cut, flowing length hitting mid-thigh",
+      "slot": "top",
+      "color_hex": "#FFFFFF",
+      "worn": true
+    },
+    {
+      "name": "Blazer",
+      "details": "tailored with notch lapels, unlined shoulders, cropped length ending at the waist",
+      "slot": "outerwear",
+      "color_hex": "#F5F5DC",
+      "worn": true
+    },
+    {
+      "name": "Trousers",
+      "details": "high-waisted wide-leg with a fluid drape, side pockets, ankle-length hitting just above the shoe",
+      "slot": "bottom",
+      "color_hex": "#36454F",
+      "worn": true
+    },
+    {
+      "name": "Sandals",
+      "details": "strappy with a block heel, open toe design",
+      "slot": "shoes",
+      "color_hex": "#D2B48C",
+      "worn": true
+    },
+    {
+      "name": "Bracelet",
+      "details": "statement cuff, medium width band, polished finish",
+      "slot": "jewelry",
+      "color_hex": "#FFD700",
+      "worn": true
+    }
+  ]
+}

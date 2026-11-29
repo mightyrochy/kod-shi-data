@@ -1,0 +1,37 @@
+── ПРОМПТ (2242 симв.) ──
+{"task": {"role": "You read the description of an outfit and list its items as data.", "rules": ["One object per item — garment, shoes, bag, accessory, jewelry — in the order of the description, with its words and hex.", "One item carries one thing — of two alternatives list the first; a note in brackets is not an item.", "Slot \"accessory\" is for an item no other slot fits.", "\"is_outfit\" says whether the description is an outfit: no — when in place of items it has a refusal, a question or a note."], "limits": ["Rely only on the input: do not invent what it does not contain.", "The answer is one JSON object following \"answer_schema\", without explanations and without ```."], "language": "English", "answer": "ITEM_LIST", "answer_schema": {"is_outfit": "yes|no", "items": [{"name": "<what the item is>", "details": "<its cut, length and fabric>", "slot": "top|bottom|dress|set|outerwear|shoes|bag|scarf|headwear|belt|tights|socks|jewelry|earrings|collar_necklace|necklace|brooch|bracelet|ring|glasses|gloves|watch|swimwear|underwear|accessory", "color_hex": "<#rrggbb or null>", "worn": "<true, or false when the description says the outfit goes without it>"}]}, "input": ["\"description\" — the outfit description"]}, "description": "Wool-blend tweed blazer in forest green (#2F4F4F), tailored fit with notched lapels and single-breasted closure, knee-length cut. Silk-blend blouse in cream (#FFFDD0), classic collar with button-front placket and slightly dropped shoulders, hip-length hemline. Wool crepe trousers in charcoal gray (#36454F), straight leg with a slight taper at the ankle, full length resting just above a low heel. Leather ankle boots in chestnut brown (#8B4513), block heel for stability on snow, rounded toe, shaft reaching mid-calf. This outfit works because the structured tweed blazer elevates the look to meet the neat business dress code while keeping warmth against cold autumn weather. The dark charcoal trousers and forest green blazer create a sophisticated, monochromatic palette that feels professional yet stylish for a work setting. The silk blouse adds a soft textural contrast to the heavier outer layers, balancing the outfit's formality with comfort during your twenty-minute walk in snow."}
+
+── ВІДПОВІДЬ (944 симв., 4.2 с, HTTP 200) ──
+{
+  "is_outfit": "yes",
+  "items": [
+    {
+      "name": "Wool-blend tweed blazer",
+      "details": "tailored fit with notched lapels and single-breasted closure, knee-length cut",
+      "slot": "outerwear",
+      "color_hex": "#2F4F4F",
+      "worn": true
+    },
+    {
+      "name": "Silk-blend blouse",
+      "details": "classic collar with button-front placket and slightly dropped shoulders, hip-length hemline",
+      "slot": "top",
+      "color_hex": "#FFFDD0",
+      "worn": true
+    },
+    {
+      "name": "Wool crepe trousers",
+      "details": "straight leg with a slight taper at the ankle, full length resting just above a low heel",
+      "slot": "bottom",
+      "color_hex": "#36454F",
+      "worn": true
+    },
+    {
+      "name": "Leather ankle boots",
+      "details": "block heel for stability on snow, rounded toe, shaft reaching mid-calf",
+      "slot": "shoes",
+      "color_hex": "#8B4513",
+      "worn": true
+    }
+  ]
+}

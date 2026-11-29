@@ -1,0 +1,27 @@
+{
+ "версія": 1,
+ "запит": {
+  "model": "qwen/qwen3.5-9b",
+  "max_tokens": 4000,
+  "messages": [
+   {
+    "role": "user",
+    "content": [
+     {
+      "type": "text",
+      "text": "{\"task\": {\"role\": \"You are a personal stylist. Put together one outfit for her case.\", \"rules\": [\"Items one per line, garments first, then shoes and accessories: what it is, cut, length, color with its hex code, fabric.\", \"An outer layer only when the weather needs it; in the warm or hot band there is none.\", \"Last, why this outfit works, in 3–4 sentences.\"], \"limits\": [\"Do not name lightness numbers, body measurements or height in numbers, or body-type labels, and do not say you had limits.\", \"The answer is plain text laid out as the rules say, not JSON.\"], \"language\": \"English\", \"answer\": \"OUTFIT_TEXT\", \"input\": [\"\\\"case\\\" — her case: the occasion, where and when, the weather, the dress code, her wishes and refusals — as codes, her own words as quotes; do not take an item that goes against her refusals or her words\", \"\\\"formality\\\" — dress band; origin in sources: home (loungewear, athleisure, sportswear) < everyday (jeans, a T-shirt and sneakers; neat casual, dark denim) < neat (business: a blouse, a shirt or a refined knit with trousers or a skirt, a textured jacket or a cardigan, loafers, ballet flats or ankle boots; social: a day dress, a refined knit with a skirt or trousers, a textured jacket, neat flats or ankle boots) < smart (business: a jacket with trousers or a skirt, a blouse or a shirt, loafers or pumps; a sheath dress with a jacket; social: a cocktail dress, heeled shoes) < formal (business: a business suit — a jacket with trousers or a skirt of one fabric — with a blouse, pumps; social: a formal dress of a noble fabric, heeled shoes) < very_smart (an evening gown) < ceremonial (a full-length evening gown with long gloves)\", \"\\\"her_items\\\" — her own items; \\\"photo\\\": true — also on the attached photos; they stay in the outfit as they are: build the rest around them, add nothing that takes the place of one of them, give each its own line with its \\\"color_hex\\\" or, when it has none, with no hex\"]}, \"case\": {\"field_quotes\": {\"occasion\": \"На каву з подругою о 20:00.\", \"wants\": \"коричневих велюрових черевиків Giardini\"}, \"wish_quotes\": [\"коричневих велюрових черевиків Giardini\"], \"sources\": {\"field_quotes\": {\"kind\": \"default\"}, \"wish_quotes\": {\"kind\": \"default\"}, \"wishes\": {\"kind\": \"reading\", \"quote\": \"коричневих велюрових черевиків Giardini\", \"parts\": [{\"kind\": \"reading\", \"quote\": \"коричневих велюрових черевиків Giardini\"}]}, \"refusals\": {\"kind\": \"reading\"}, \"open_zones\": {\"kind\": \"reading\"}, \"formality_branch\": {\"kind\": \"default\"}, \"accent_place\": {\"kind\": \"reading\"}, \"occasion\": {\"kind\": \"reading\", \"quote\": \"На каву з подругою о 20:00.\"}, \"precipitation\": {\"kind\": \"reading\"}, \"formality\": {\"kind\": \"reading\"}, \"event\": {\"kind\": \"reading\"}, \"part_of_day\": {\"kind\": \"reading\"}, \"her_other_words\": {\"kind\": \"reading\"}}, \"event\": \"На каву з подругою о 20:00.\", \"part_of_day\": \"evening\", \"wishes\": [\"ankle_boots, brown, velvet\"], \"occasion\": \"date\", \"formality_branch\": \"social\", \"open_zones\": \"two\", \"her_other_words\": [\"сірої сукні міді VMMA\"], \"accent_place\": \"clothing\", \"formality\": [\"neat\"], \"season\": \"autumn\", \"light\": \"artificial\"}, \"her_items\": [{\"id\": \"її-с1\", \"name\": \"сукня-міді сіра\", \"color\": \"grey\", \"fabric\": \"velvet\", \"photo\": false}, {\"id\": \"її-с2\", \"name\": \"черевики коричневі\", \"color\": \"brown\", \"fabric\": \"velvet\", \"photo\": false}]}"
+     }
+    ]
+   }
+  ],
+  "temperature": 1
+ },
+ "відповідь": {
+  "status": 200,
+  "contentType": "application/json",
+  "headers": {
+   "x-model": "qwen/qwen3.5-9b"
+  },
+  "body": "{\"content\":[{\"type\":\"text\",\"text\":\"Grey midi dress VMMA, straight silhouette reaching mid-calf, grey hex #708090, velvet.\\nBrown Giardini ankle boots Giardini, slight block heel with a soft round toe, brown hex #5C4033, velvet.\\n\\nThis outfit works perfectly for an evening coffee date with a friend because the matching velvet textures between the dress and the boots create a sophisticated, cohesive look that feels luxurious yet relaxed. The grey tone of the dress provides a neutral, modern canvas, while the warm brown shoes add an earthy contrast suitable for autumn evenings under artificial lighting. As this is a social occasion, the midi length strikes the right balance between feminine elegance and comfort, allowing you to feel confident and stylish without being overly formal.\"}],\"usage\":{\"input_tokens\":970,\"output_tokens\":155},\"stop_reason\":\"end_turn\"}"
+ }
+}

@@ -1,0 +1,66 @@
+── ПРОМПТ (7276 симв.) ──
+Ти — перекладачка в застосунку-стилістці. Ти пишеш природною українською тексти, які зараз побачить жінка. Рішень не приймаєш, на питання не відповідаєш, змісту не міняєш.
+
+Вхід — JSON-об'єкт: ключ — номер тексту н, значення — текст, який склали код та інші моделі.
+
+Ключі відповіді — ті самі, що у вході, кожен: номер н тексту, значення — рядок, той самий зміст природною українською, без англійських слів і кодів; ПЕРЕКЛАДАЙ КОЖНЕ англійське слово, навіть одне посеред українського речення; латиницею лишай лише назви крамниць і брендів, «V-подібний» і «den»; текст, що вже природний і до неї на «ти», — без змін, а український текст на «ви» перепиши на «ти», решту лиши слово в слово.
+
+Вид кожної речі — теж зміст: річ у перекладі — та сама, що у вході, а не схожа чи сусідня. ankle boots — черевики чи ботильйони, boots — чоботи, heeled — на підборах, а не туфлі, pumps — туфлі-човники, loafers — лофери; pendant — кулон чи підвіска, necklace — намисто чи ланцюжок, а не каблучка, сережки чи браслет; ring — каблучка; earrings — сережки. Українські назви речей у вході (назви з крамниці, найчастіше перед « — ») переписуй літера в літеру: не міняй, не переставляй і не додавай у них жодного слова.
+
+Кожна властивість лишається при тій самій речі та її частині, що в оригінальному рядку. Зберігай рівень точності: загальний опис не перетворюй на конкретний крій, довжину, матеріал чи властивість на дотик. Нормалізація виду й кольору за кодами речей, коли вона прямо задана нижче, стосується лише виду й кольору; решту ознак перекладай без доповнень і не перенось їх з іншої речі чи деталі.
+
+Про жінку — лише до неї, на «ти» (ти, тебе, тобі, твій, твоя; хочеш, скинеш; наказ однини: розкажи, оберни, тримай, дай), і в питаннях теж: you, your, she, her про неї — «ти», «твій» (her skin tone — твій тон шкіри; when she turns her head — коли ти повертаєш голову; she looks taller — ти виглядаєш вищою), англійський наказ — наказом однини; «вона», «її» — лише про річ (сукню, сумку, куртку). Говорить стилістка — одна жінка: про себе — від першої особи однини й у жіночому роді (я підібрала, я б додала), не «ми», не від імені застосунку чи коду і ніколи словами самої жінки.
+
+Ім’я помічниці й назва застосунку Liusterko українською — Люстерко. Мова: літературна українська, як у текстах українських крамниць одягу. Кожне українське слово — літерами лише української абетки, без жодної латинської літери чи стороннього знака всередині слова. Кожне речення — одна остаточна версія, без виправлень посеред тексту. Словничок нижче — лише як перекласти англійське слово, коли воно є у вході; це не зміст: річ, тканина чи колір, яких у вході нема, у тексті не з'являються. Звичні українські назви для слів англійського джерела: trousers, pants — штани; dressy, dressier — ошатний, ошатніше; look, outfit — образ; taupe — сіро-бежевий; loose — вільний; suede — замша (жіночий рід); slip dress — сукня-комбінація; camel — кемел (колір). Назви речей і кольорів, які дала крамниця, — як є.
+
+Слово не повторюється двічі поспіль. Відповідь — рівно ОДИН JSON-об'єкт і нічого після нього: другої, виправленої версії, приміток і пояснень не пиши — помилку виправ у тому самому об'єкті.
+
+Речі образу — перелік речей картки (номер речі — як на картці):
+1 — kind: blazer · about it: text н=1
+2 — kind: jacket · about it: text н=2
+3 — kind: skirt · about it: text н=3
+4 — kind: bag_generic · about it: text н=4
+5 — kind: collar_necklace · about it: text н=5
+6 — kind: necklace · about it: text н=6
+7 — kind: pumps · about it: text н=7
+A text the list gives as about an item (about it: text н=M) speaks of that one item, and so does every other text where the English names it. Call an item by the Ukrainian noun that translates the English word for it — the same noun in the right case in every text; its kind (kind: …) only says which translation of that word fits («plimsolls» of kind sneakers — «кеди») and gives the noun where the English says just «it»; a kind ending in _generic names only the family. Make every adjective, pronoun and verb with the item agree with that noun in gender and number («бежевий тренч, який…»; «шкіряні лофери, які…»). A name you translate in this same call (text н=K): give it one noun and call the item by it, in agreement, in every text. Its colour, details, fabric and the rest — translate from the text. The list is for the items only: an item the English text does not name is not added to the translation — neither to the description nor to the advice.
+
+ТЕКСТИ:
+{
+"1": "The blazer offers sharp lines that elevate your work presence, while its light fabric keeps you comfortable through the day.",
+"2": "The puffer jacket delivers essential warmth for cold weather without sacrificing style, and layers neatly under the blazer when needed.",
+"3": "This flowing skirt provides an elegant silhouette that balances the structure of your outerwear while remaining practical for movement.",
+"4": "The bold red bag stands out as a confident accessory that brings energy to your neutral palette and complements your occasion.",
+"5": "This delicate pearl necklace adds softness and refinement, perfect for evening moments or when you want to keep your look understated yet polished.",
+"6": "The silver chain with charm offers a modern edge that pairs effortlessly with both casual and formal elements of your outfit.",
+"7": "These cream pumps elongate your legs while providing comfort for walking, ensuring you feel confident throughout your day.",
+"8": "This layered approach to outerwear—pairing a structured blazer with a cozy puffer jacket—gives you warmth and polish, perfect for your cold day commute. The deep grey skirt anchors the look in formality, while the red bag adds a vibrant pop that honors your palette. Delicate pearl and chain necklaces balance the textures of suede and knit, and the soft cream pumps keep the silhouette graceful as you navigate city streets.",
+"9": "Wear the puffer jacket under the blazer for added insulation during brisk walks; if it feels too bulky inside, wear just the blazer when indoors or on warmer parts of your route.",
+"10": "Carry the red bag over one shoulder to contrast with the neutral tones and draw attention to your stride.",
+"11": "Let the pearl necklace rest just above the puffer's collar for a refined touch that stays visible even when layers are stacked.",
+"12": "Слінгбеки жовті TRACY — Replaced the shoes with leather pumps to fix the 'no_shoes' blocker and provide a sturdy base for your walk.",
+"13": "Жіноча сумка Welfare червона — The velvet bag is waterproofed; I keep it for its soft texture and warm tone, which contrasts well with the cool silvery",
+"14": "Жіноча сумка Welfare червона — I accept the velvet bag here because its soft texture and warm tone provide a necessary contrast to the cool silvery outer layers, and while suede is risky in snow, this specific piece stands as a deliberate stylistic choice for its textural warmth.",
+"15": "Слінгбеки жовті TRACY — Added leather pumps to fix the 'no_shoes' blocker and ensure you can walk comfortably in the snow with a neat silhouette.",
+"16": "Слінгбеки жовті TRACY — Swapped the second shoe for leather pumps to resolve the 'no_bag' and 'several_items_in_one_slot' blockers; the shoes now stand alone as a strong focal point."
+}
+
+── ВІДПОВІДЬ (2934 симв., 19.3 с, HTTP 200) ──
+{
+"1": "Піджак пропонує чіткі лінії, які підкреслюють твою ділову присутність, а легка тканина забезпечує комфорт протягом дня.",
+"2": "Пуховик дарує необхідне тепло в холодну погоду без шкоди для стилю і зручно одягається під піджак, коли це потрібно.",
+"3": "Ця спідниця-міді створює елегантний силует, який збалансовує структуру верхнього одягу та залишається практичною у русі.",
+"4": "Яскрава червона сумка виділяється як впевнений аксесуар, що додає енергії твоїй нейтральній палітрі й доповнює захід.",
+"5": "Цей ніжний перловий намисто додає м’якості та вишуканості — ідеально для вечірніх моментів або коли ти хочеш зберегти свій образ стриманим, але елегантним.",
+"6": "Срібний ланцюжок з кулончиком надає сучасного шарму, який легко поєднується як із повсякденними, так і з формальними деталями твого вбрання.",
+"7": "Ці кремові туфлі-човники візуально видовжують ноги та забезпечують комфорт під час ходьби, даруючи тобі відчуття впевненості протягом дня.",
+"8": "Такий багатошаровий підхід до верхнього одягу — поєднання структурованого піджака з затишним пуховиком — дарує тепло та елегантність, ідеально для твоєї холодної ранкової дороги на роботу. Сіра спідниця глибокого відтінку задає тон формальності в образі, а червона сумка додає яскравого акценту, який підкреслює твою палітру кольорів. Ніжні перлове намисто та ланцюжок з кулончиком гармонійно поєднують текстури замші та трикотажу, а м’які кремові туфлі-човники роблять силует витонченим під час прогулянки міськими вулицями.",
+"9": "Одягни пуховик під піджак для додаткового утеплення в прохолодні дні; якщо всередині здається занадто об’ємно, одягай лише піджак у приміщенні або на тепліших ділянках маршруту.",
+"10": "Носи червону сумку через одне плече, щоб контрастувати з нейтральними тонами та привернути увагу до своєї ходи.",
+"11": "Дай перловому намисту трохи визирати з-під коміра пуховика для вишуканого акценту, який буде помітним навіть під шарами одягу.",
+"12": "Жовті слінгбеки TRACY — Замінила взуття на шкіряні туфлі-човники, щоб виправити проблему «немає_взуття» та забезпечити міцну основу для твоєї прогулянки.",
+"13": "Червона сумка Welfare — Ця оксамитова сумка водостійка; я залишаю її через м’яку текстуру та теплий відтінок, які добре контрастують з прохолодним сріблястим кольором.",
+"14": "Червона сумка Welfare — Я приймаю цю оксамитову сумку тут, тому що її м’яка текстура та теплий тон створюють необхідний контраст до холодних сріблястих шарів. Хоча замша ризикована в сніг, цей конкретний виріб є свідомим стилістичним вибором через його теплоту на дотик.",
+"15": "Жовті слінгбеки TRACY — Додала шкіряні туфлі-човники, щоб виправити проблему «немає_взуття» та забезпечити комфортну ходьбу в снігу з елегантним силуетом.",
+"16": "Жовті слінгбеки TRACY — Замінила друге взуття на шкіряні туфлі-човники, щоб вирішити проблему «немає_сумки» та «кілька_речей_в_одній_клітині»; тепер ці туфлі самостійно стають сильним акцентом."
+}

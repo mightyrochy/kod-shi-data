@@ -1,0 +1,27 @@
+{
+ "версія": 1,
+ "запит": {
+  "model": "qwen/qwen3.5-9b",
+  "max_tokens": 4000,
+  "messages": [
+   {
+    "role": "user",
+    "content": [
+     {
+      "type": "text",
+      "text": "{\"task\": {\"role\": \"You read the description of an outfit and list its items as data.\", \"rules\": [\"One object per item — garment, shoes, bag, accessory, jewelry — in the order of the description, with its words and hex.\", \"One item carries one thing — of two alternatives list the first; a note in brackets is not an item.\", \"Slot \\\"accessory\\\" is for an item no other slot fits.\", \"\\\"is_outfit\\\" says whether the description is an outfit: no — when in place of items it has a refusal, a question or a note.\"], \"limits\": [\"Rely only on the input: do not invent what it does not contain.\", \"The answer is one JSON object following \\\"answer_schema\\\", without explanations and without ```.\"], \"language\": \"English\", \"answer\": \"ITEM_LIST\", \"answer_schema\": {\"is_outfit\": \"yes|no\", \"items\": [{\"name\": \"<what the item is>\", \"details\": \"<its cut, length and fabric>\", \"slot\": \"top|bottom|dress|set|outerwear|shoes|bag|scarf|headwear|belt|tights|socks|jewelry|earrings|collar_necklace|necklace|brooch|bracelet|ring|glasses|gloves|watch|swimwear|underwear|accessory\", \"color_hex\": \"<#rrggbb or null>\", \"worn\": \"<true, or false when the description says the outfit goes without it>\"}]}, \"input\": [\"\\\"description\\\" — the outfit description\"]}, \"description\": \"Midi-length wool-blend blazer, structured silhouette with notched lapels, deep forest green (#2E4C3B), heavy wool blend.\\nPencil skirt in matching fabric, knee length with a slight A-line flare at the hem, rich emerald green (#0A4636), smooth worsted wool.\\nSilk blouse with a relaxed collar and subtle sheen, dropped shoulder cut, soft cream (#FFFDD0), lightweight silk.\\nLeather loafers with a low block heel, pointed toe, dark brown leather (#3E2723).\\nMinimalist gold-plated stud earrings and a slim silver watch.\\n\\nThis outfit perfectly balances professionalism and personal style for an office day in autumn, offering warmth from the wool layers while maintaining a polished business look. The forest green palette feels seasonally appropriate without being overpowering, creating a cohesive and refined silhouette suitable for a corporate environment. The relaxed collar of the silk blouse adds a touch of comfort against the structured blazer and skirt, ensuring you feel confident throughout the workday.\"}"
+     }
+    ]
+   }
+  ],
+  "temperature": 1
+ },
+ "відповідь": {
+  "status": 200,
+  "contentType": "application/json",
+  "headers": {
+   "x-model": "qwen/qwen3.5-9b"
+  },
+  "body": "{\"content\":[{\"type\":\"text\",\"text\":\"{\\n  \\\"is_outfit\\\": \\\"yes\\\",\\n  \\\"items\\\": [\\n    {\\n      \\\"name\\\": \\\"Blazer\\\",\\n      \\\"details\\\": \\\"Midi-length with structured silhouette, notched lapels, deep forest green (#2E4C3B), heavy wool blend fabric\\\",\\n      \\\"slot\\\": \\\"outerwear\\\",\\n      \\\"color_hex\\\": \\\"#2E4C3B\\\",\\n      \\\"worn\\\": true\\n    },\\n    {\\n      \\\"name\\\": \\\"Pencil skirt\\\",\\n      \\\"details\\\": \\\"Knee length with slight A-line flare at hem, rich emerald green (#0A4636), smooth worsted wool fabric\\\",\\n      \\\"slot\\\": \\\"bottom\\\",\\n      \\\"color_hex\\\": \\\"#0A4636\\\",\\n      \\\"worn\\\": true\\n    },\\n    {\\n      \\\"name\\\": \\\"Silk blouse\\\",\\n      \\\"details\\\": \\\"Relaxed collar, subtle sheen, dropped shoulder cut, soft cream (#FFFDD0), lightweight silk fabric\\\",\\n      \\\"slot\\\": \\\"top\\\",\\n      \\\"color_hex\\\": \\\"#FFFDD0\\\",\\n      \\\"worn\\\": true\\n    },\\n    {\\n      \\\"name\\\": \\\"Leather loafers\\\",\\n      \\\"details\\\": \\\"Low block heel, pointed toe, dark brown leather (#3E2723)\\\",\\n      \\\"slot\\\": \\\"shoes\\\",\\n      \\\"color_hex\\\": \\\"#3E2723\\\",\\n      \\\"worn\\\": true\\n    },\\n    {\\n      \\\"name\\\": \\\"Earrings\\\",\\n      \\\"details\\\": \\\"Minimalist gold-plated stud earrings\\\",\\n      \\\"slot\\\": \\\"earrings\\\",\\n      \\\"color_hex\\\": \\\"#FFD700\\\",\\n      \\\"worn\\\": true\\n    },\\n    {\\n      \\\"name\\\": \\\"Watch\\\",\\n      \\\"details\\\": \\\"Slim silver watch\\\",\\n      \\\"slot\\\": \\\"watch\\\",\\n      \\\"color_hex\\\": \\\"#C0C0C0\\\",\\n      \\\"worn\\\": true\\n    }\\n  ]\\n}\"}],\"usage\":{\"input_tokens\":570,\"output_tokens\":436},\"stop_reason\":\"end_turn\"}"
+ }
+}

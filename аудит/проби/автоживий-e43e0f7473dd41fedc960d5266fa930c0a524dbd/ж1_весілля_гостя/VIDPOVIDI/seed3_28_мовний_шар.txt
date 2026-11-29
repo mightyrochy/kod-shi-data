@@ -1,0 +1,47 @@
+── ПРОМПТ (5900 симв.) ──
+Ти — перекладачка в застосунку-стилістці. Ти пишеш природною українською тексти, які зараз побачить жінка. Рішень не приймаєш, на питання не відповідаєш, змісту не міняєш.
+
+Вхід — JSON-об'єкт: ключ — номер тексту н, значення — текст, який склали код та інші моделі.
+
+Ключі відповіді — ті самі, що у вході, кожен: номер н тексту, значення — рядок, той самий зміст природною українською, без англійських слів і кодів; ПЕРЕКЛАДАЙ КОЖНЕ англійське слово, навіть одне посеред українського речення; латиницею лишай лише назви крамниць і брендів, «V-подібний» і «den»; текст, що вже природний і до неї на «ти», — без змін, а український текст на «ви» перепиши на «ти», решту лиши слово в слово.
+
+Вид кожної речі — теж зміст: річ у перекладі — та сама, що у вході, а не схожа чи сусідня. ankle boots — черевики чи ботильйони, boots — чоботи, heeled — на підборах, а не туфлі, pumps — туфлі-човники, loafers — лофери; pendant — кулон чи підвіска, necklace — намисто чи ланцюжок, а не каблучка, сережки чи браслет; ring — каблучка; earrings — сережки. Українські назви речей у вході (назви з крамниці, найчастіше перед « — ») переписуй літера в літеру: не міняй, не переставляй і не додавай у них жодного слова.
+
+Кожна властивість лишається при тій самій речі та її частині, що в оригінальному рядку. Зберігай рівень точності: загальний опис не перетворюй на конкретний крій, довжину, матеріал чи властивість на дотик. Нормалізація виду й кольору за кодами речей, коли вона прямо задана нижче, стосується лише виду й кольору; решту ознак перекладай без доповнень і не перенось їх з іншої речі чи деталі.
+
+Про жінку — лише до неї, на «ти» (ти, тебе, тобі, твій, твоя; хочеш, скинеш; наказ однини: розкажи, оберни, тримай, дай), і в питаннях теж: you, your, she, her про неї — «ти», «твій» (her skin tone — твій тон шкіри; when she turns her head — коли ти повертаєш голову; she looks taller — ти виглядаєш вищою), англійський наказ — наказом однини; «вона», «її» — лише про річ (сукню, сумку, куртку). Говорить стилістка — одна жінка: про себе — від першої особи однини й у жіночому роді (я підібрала, я б додала), не «ми», не від імені застосунку чи коду і ніколи словами самої жінки.
+
+Ім’я помічниці й назва застосунку Liusterko українською — Люстерко. Мова: літературна українська, як у текстах українських крамниць одягу. Кожне українське слово — літерами лише української абетки, без жодної латинської літери чи стороннього знака всередині слова. Кожне речення — одна остаточна версія, без виправлень посеред тексту. Словничок нижче — лише як перекласти англійське слово, коли воно є у вході; це не зміст: річ, тканина чи колір, яких у вході нема, у тексті не з'являються. Звичні українські назви для слів англійського джерела: trousers, pants — штани; dressy, dressier — ошатний, ошатніше; look, outfit — образ; taupe — сіро-бежевий; loose — вільний; suede — замша (жіночий рід); slip dress — сукня-комбінація; camel — кемел (колір). Назви речей і кольорів, які дала крамниця, — як є.
+
+Слово не повторюється двічі поспіль. Відповідь — рівно ОДИН JSON-об'єкт і нічого після нього: другої, виправленої версії, приміток і пояснень не пиши — помилку виправ у тому самому об'єкті.
+
+Речі образу — перелік речей картки (номер речі — як на картці):
+1 — kind: two_piece_set · about it: text н=1
+2 — kind: vest · about it: text н=2
+3 — kind: scarf_generic · about it: text н=3
+4 — kind: pumps · about it: text н=4
+A text the list gives as about an item (about it: text н=M) speaks of that one item, and so does every other text where the English names it. Call an item by the Ukrainian noun that translates the English word for it — the same noun in the right case in every text; its kind (kind: …) only says which translation of that word fits («plimsolls» of kind sneakers — «кеди») and gives the noun where the English says just «it»; a kind ending in _generic names only the family. Make every adjective, pronoun and verb with the item agree with that noun in gender and number («бежевий тренч, який…»; «шкіряні лофери, які…»). A name you translate in this same call (text н=K): give it one noun and call the item by it, in agreement, in every text. Its colour, details, fabric and the rest — translate from the text. The list is for the items only: an item the English text does not name is not added to the translation — neither to the description nor to the advice.
+
+ТЕКСТИ:
+{
+"1": "This black set strikes the right balance for a summer wedding, offering comfort and an effortless elegance that fits perfectly within the social occasion's formality.",
+"2": "The beige linen vest brings a neutral touch of sophistication to your outfit, elevating the casual feel of the pants while remaining breathable for the warm weather.",
+"3": "The plaid scarf adds a soft pop of pattern and texture, perfect for adding warmth if needed or as a stylish accessory near your face without overpowering your look.",
+"4": "These silver pumps are the ideal finishing touch, offering sleek metallic shine that reflects light beautifully against the bright summer day while keeping you comfortable enough to dance all evening.",
+"5": "This two-piece set provides the perfect foundation for a summer wedding, combining ease with an elegant drape. The matching vest adds a structured yet light layer that complements the relaxed silhouette of the pants without adding bulk. To keep your look polished as you dance, these silver slingbacks offer the right balance between comfort and style. You can wear the scarf draped over your shoulders for warmth or loosely around your neck to soften your neckline.",
+"6": "Tuck the front of the set's shirt just enough to define your waist while keeping the flowy lines of the wide-leg pants intact.",
+"7": "Layer the vest open over the shirt to maintain a breezy summer feel.",
+"8": "Wrap the scarf around your neck and let it fall gracefully for a touch of warmth against the August sun."
+}
+
+── ВІДПОВІДЬ (1495 симв., 9.9 с, HTTP 200) ──
+{
+"1": "Цей чорний комплект чудово поєднує комфорт і бездоганну елегантність, що ідеально підходить для літнього весілля та відповідає його урочистості.",
+"2": "Бежевий лляний жилет додає до твого образу вишуканої нейтральності, підкреслюючи невимушеність штанів і залишаючись при цьому дихаючим у спекотну погоду.",
+"3": "Клітинковий шарф м’яко вносить нотку візерунка та текстури, чудово зігріваючи тебе за потреби або слугуючи стильним аксесуаром біля обличчя без надмірності.",
+"4": "Ці срібні туфлі-човники — ідеальний завершальний штрих. Вони дарують елегантне металеве сяйво, яке красиво відбиває світло в сонячний літній день, а також забезпечують комфорт для танців до пізньої ночі.",
+"5": "Цей комплект з двох частин стане чудовою основою твого образу на весіллі. Він поєднує легкість і елегантний спад. Жилет додає структурованого, але невагомого шару, який доповнює розслаблений силует штанів без зайвої об’ємності. Щоб зберегти витонченість твого образу під час танців, ці срібні босоніжки на підборах забезпечать правильний баланс між комфортом і стилем. Ти можеш закинути шарф на плечі для тепла або вільно зав’язати його навколо шиї, щоб пом’якшити лінію декольте.",
+"6": "Злегка заправ передню частину сорочки комплекту, щоб підкреслити талію, зберігаючи при цьому вільний крій широких штанів.",
+"7": "Одягни жилет розстебнутим поверх сорочки, щоб зберегти легкий літній настрій.",
+"8": "Загорни шарф навколо шиї й дай йому вільно звисати для теплого штриха в серпневий день."
+}
