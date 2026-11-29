@@ -11,7 +11,7 @@ function записН6(файл){
   const додати = (ім, дані) => fs.appendFileSync(path.join(тека, ім), JSON.stringify(дані) + '\n');
   const хід = (текст) => fs.appendFileSync(path.join(тека, 'хід.md'), текст + '\n');
   const лічба = {шлях: план.шлях, прохід: план.прохід, ситуація: план.номер, ід: план.ід, репліки: []};
-  let репліка = null, обмінів = 0, початокЗбору = null, позиція = 0, доЗбору = null;
+  let репліка = null, обмінів = 0, початокЗбору = null, позиція = 0, доЗбору = null, знімокПершоїЗроблено = false;
 
   for (const файл of ['обміни.jsonl', 'руки.jsonl']) fs.writeFileSync(path.join(тека, файл), '');
   хід('# Хід ' + план.номер + ', прохід ' + план.прохід + ', шлях ' + план.шлях);
@@ -105,6 +105,17 @@ function записН6(файл){
     async function збір(кнопка, під_час = null){
       const перша = чекатиЗбір(стор, доЗбору, 'перша', таймаут);
       перша.catch(() => {});
+      /* CHASY_ZNIMOK=<файл.png>: знімок екрана в мить першої картки першого збору, поки решта ще збирається
+         (мірило (г) наряду Ядро-час-до-карток; без змінної — нічого). */
+      if (process.env.CHASY_ZNIMOK && !знімокПершоїЗроблено){
+        знімокПершоїЗроблено = true;
+        перша.then(async () => {
+          await стор.screenshot({path: process.env.CHASY_ZNIMOK});
+          const текст = await стор.evaluate(() => document.body.innerText);
+          fs.writeFileSync(process.env.CHASY_ZNIMOK + '.txt', текст);
+          хід('\n- Знімок першої картки: `' + process.env.CHASY_ZNIMOK + '` (текст екрана — `.txt` поруч)');
+        }).catch(() => {});
+      }
       const дотик = async () => {
         if (кнопка === кнопкаЗбору) await відкритиУмови();
         if (!новийЗбір(доЗбору, await станЗбору(стор)))
