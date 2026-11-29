@@ -47,6 +47,9 @@ function сторінка(без, помилки) {
       w.Blob = Blob; w.Response = Response; w.TextEncoder = TextEncoder; w.TextDecoder = TextDecoder;
       w.CompressionStream = CompressionStream; w.DecompressionStream = DecompressionStream;
       w.Element.prototype.scrollIntoView = () => {};
+      // jsdom не має `dialog.showModal` (вступ дзеркала викликає його), як і в `тест_показу.js`.
+      w.HTMLDialogElement.prototype.showModal = function () { this.setAttribute('open', ''); };
+      w.HTMLDialogElement.prototype.close = function () { this.removeAttribute('open'); };
     }});
   return {w: дом.window, помилки};
 }
@@ -57,7 +60,9 @@ const ПРОБИ = {
     const виклики = [];
     містП = async (ім, д) => {
       виклики.push(ім + ':' + д.дія);
-      return {кінець: true, картки: [{рука: 1, речі: [{ід:'d1', слот:'сукня', назва:'Сукня'}]}]};
+      // ядро кладе картку на місце за позицією; чотири руки, як у справжній відповіді
+      return {кінець: true, картки: [1, 2, 3, 4].map(р => ({рука: р, позиція: р - 1,
+        речі: [{ід: 'd' + р, слот: 'сукня', назва: 'Сукня'}]}))};
     };
     await зібратиОбразиП();
     if (!ЗБ?.готово) throw new Error(ЗБ?.діагноз.join(' / ') || 'збір не дійшов до картки');
