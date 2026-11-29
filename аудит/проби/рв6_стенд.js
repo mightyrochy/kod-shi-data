@@ -205,6 +205,8 @@ let провалів = 0;
      FOTO_STEND=1 — намальоване фото речі в чаті тим самим входом, що FOTO_RECHI (без файлу ззовні);
      DO=kartky     — завершити після знімка і запису виданих карток; YADRO=0 — явно обрати старе складання до Н7.
      SMUGA_POGODY=<код> — вибрати смугу поля «Надворі» в аркуші нагоди перед розмовою.
+     SMUGA_VITRU=<0|1|2>, REAGENTY=<0|1> — плитки «Вітер» і «Реагенти на дорогах» того самого аркуша (наряд
+       Ядро-поля-форми-в-ситуації: «чи на вітер і сіль образ інший, ніж без них»).
      OTSINKA=0     — пропустити сцену 6 (Л-6, «Оціни мій образ»: два фото → оцінка → картка);
      OTSINKA=poroznia — сцена 6, коли модель відповіла `{"items": []}` (рядок 239): чесне повідомлення замість картки;
      OTSINKA=bezfoto — сцена 6, коли модель назвала речі без `photo` (рядок 4201): повтор формату, а не «нема речей»;
@@ -3780,7 +3782,7 @@ function підсумокМоделі(){
   }
   const доЗбору = await станЗбору(стор);
   await ЧАСИ.обгорнути(стор);
-  if (process.env.SMUGA_POGODY){
+  if (process.env.SMUGA_POGODY || process.env.SMUGA_VITRU || process.env.REAGENTY){
     if (ПАРА){
       await діяПари('pair-summary');
       const умови = стор.locator('.pair-conditions');
@@ -3789,10 +3791,13 @@ function підсумокМоделі(){
     } else {
       await стор.locator('[data-редактор="ред-коли"]:visible').click();
     }
-    await стор.locator('#сц-смуга').selectOption(process.env.SMUGA_POGODY);
+    if (process.env.SMUGA_POGODY) await стор.locator('#сц-смуга').selectOption(process.env.SMUGA_POGODY);
+    if (process.env.SMUGA_VITRU) await стор.locator('#сц-вітер').selectOption(process.env.SMUGA_VITRU);
+    if (process.env.REAGENTY) await стор.locator('#сц-реагенти').selectOption(process.env.REAGENTY);
     await стор.click('#аркуш-готово');
     if (ПАРА && !await стор.locator('#чат-поле').isVisible()) await стор.click('#pair-handle');
-    console.log('   СМУГА ПОГОДИ:', await стор.locator('#сц-смуга').inputValue());
+    console.log('   СМУГА ПОГОДИ:', await стор.locator('#сц-смуга').inputValue(), '· ВІТЕР:',
+                await стор.locator('#сц-вітер').inputValue(), '· РЕАГЕНТИ:', await стор.locator('#сц-реагенти').inputValue());
   }
   /* 1. чат заповнює плитки і рядок «Я зрозуміла так» */
   /* з HOLOS=1 текст уже в полі — його продиктували сценою 1д вище */
