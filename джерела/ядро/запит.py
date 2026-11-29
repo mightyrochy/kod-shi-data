@@ -20,7 +20,7 @@ with Path(__file__).with_name("дані").joinpath("запити.json").open(enc
 
 _ПОЛЯ_ДНЯ = {
     "подія": "occasion", "роль": "role", "місяць": "month", "день_тижня": "weekday",
-    "смуга_погоди": "weather_band", "опади": "precipitation", "ошатність": "formality",
+    "смуга_погоди": "weather_band", "смуга_вітру": "wind_band", "опади": "precipitation", "ошатність": "formality",
     "рух": "movement", "пішки_хв": "walk_min", "поверхня": "surface", "тривалість": "duration_hours",
     "пора_року": "season", "смуга_ошатності": "formality_range", "світло": "light", "сіль": "salt",
 }
@@ -84,6 +84,7 @@ def _колонки_з_фактом(колонки, рядки):
 
 
 _ПОЛЯ_ДЖЕРЕЛ = {**_ПОЛЯ_ДНЯ, **_ПОЛЯ_РЕЧІ, "чужий_колір": "reserved_color", "названі_речі": "named_items",
+               "реагенти": "road_salt",
                "етапи.частина_дня": "stages.part_of_day", "подія": "occasion", "профіль.колір": "profile.color",
                "профіль.палітра": "profile.palette"}
 
@@ -132,6 +133,7 @@ def _випадок(ситуація):
     return {"goal": _поле(сказала["мета"]), "goal_priorities": _поле(сказала["мета_важливо"]),
             "goal_zones": _поле(сказала["мета_зони"]), "intent": [] if наміри == НЕВІДОМО else [_поле(ф) for ф in наміри],
             "wishes": _поле(сказала["бажання"]), "refusals": _поле(сказала["відмови"]),
+            "jewelry": _поле(сказала["прикраси"]),
             "palette_scheme": _поле(сказала["схема"]),
             "named_items": [] if названі == НЕВІДОМО else [
                 {"type": _значення(р.що), "name": _значення(р.назва), "shop": _значення(р.крамниця),
