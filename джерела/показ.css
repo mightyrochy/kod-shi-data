@@ -2054,8 +2054,6 @@ html[data-pair-looks=product] .pair-app #картки .картка>:is(.к-ша
 /* Збирання — один великий малюнок; готовий образ починається з примірки. */
 .pair-making-art { width:100%; height:clamp(300px,58svh,620px); display:grid; place-items:center; overflow:hidden; }
 .pair-making-art .hand-art { display:block; width:100%; height:100%; max-height:none; }
-.hand-building .vt-pr { transform-box:fill-box; transform-origin:center; }
-.hand-building .vt-p { transform-origin:627px 627px; }
 @media (prefers-reduced-motion:no-preference) {
   .hand-building :is(.vt-pr,.vt-p,.sh,.pl,.pol,.kl-ch,.shar.zhov path,.shar.zel path) { transition:opacity .55s linear,transform .55s linear,stroke-dashoffset .55s linear; }
 }
@@ -2068,3 +2066,14 @@ html[data-pair-looks=product] .pair-app #картки .картка>:is(.к-ша
 .pair-result-record .hand-seal { width:64px; height:64px; }
 html[data-pair-looks=product] .pair-app #картки .полотно { display:none; }
 html[data-pair-looks=product] .pair-app #е-образи:not(:has(.pair-fitted)) #картки :is(.ряд:has([id^="прмк-"]),[id^="прм-"]) { display:none; }
+.кол-ознака{display:grid;grid-template-columns:104px 1fr auto;gap:8px 12px;align-items:center;margin-top:8px}
+.кол-ознака-назва{font-size:13px;color:var(--олівець);line-height:1.3}
+.кол-ознака select{min-width:0;width:100%;border:0;border-bottom:1px solid var(--олівець);padding:4px 24px 4px 0;background-color:transparent;font:500 15px/1.3 var(--текст)}
+.кол-ознака-хто{font-size:11px;color:var(--олівець);white-space:nowrap}
+@media (max-width:420px){.кол-ознака{grid-template-columns:96px 1fr}.кол-ознака-хто{grid-column:2}}
+
+
+/* Вибір схеми — плитками, без дубльованого переліку пояснень під ними. */
+.pair-app :is(#пал-рідші,#пал-нота) { display:none; }
+
+.reveal-finishing .hand-building :is(.vt-pr,.sh,.pl,.pol,.kl-ch,.shar.zhov path,.shar.zel path) { transition-duration:.12s; }

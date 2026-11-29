@@ -1,0 +1,58 @@
+{
+ "номер": 1,
+ "модель": "gemini-nano-banana-2.1",
+ "жінка": "ж1",
+ "вид_примірки": "колір",
+ "макіяж": null,
+ "режим": "за описом",
+ "річ": {
+  "слот": "сукня",
+  "назва": "сукня",
+  "код_кольору": "burgundy",
+  "hex": "#6d1a2e",
+  "крій": "a-line",
+  "довжина_рівень": "коліно",
+  "матеріал": null,
+  "деталі": null,
+  "власна": false
+ },
+ "промпт": "{\"task\": {\"role\": \"Photo 1 is a woman. Dress her in the outfit below.\", \"rules\": [\"Change only the clothes on photo 1: her face, body, pose, hands, hair, light, background, framing and angle stay exactly as on photo 1.\", \"One image with one frame: the same single woman filling the frame, in the proportions of photo 1.\"], \"limits\": [\"Rely only on the input: do not invent what it does not contain.\", \"The answer is one image and no text.\"], \"input\": [\"\\\"items_without_photo\\\" — the outfit items that have no photo, with all that is known about them; she wears them too: draw them from this description\"]}, \"items_without_photo\": [{\"slot\": \"dress\", \"name\": \"сукня\", \"color\": \"burgundy\", \"color_hex\": \"#6d1a2e\", \"cut\": \"a-line\", \"length\": \"knee\"}]}",
+ "її_фото": "аудит/проби/набір-фото-жінок/ж1-повний-зріст.jpg",
+ "статус": 200,
+ "секунд": 17.0,
+ "заголовки": {
+  "content-type": "application/json",
+  "x-attempts": "gemini-nano-banana-2.1:as-is=200",
+  "x-cached-tokens": "0",
+  "x-images-dropped": "0",
+  "x-model": "gemini-nano-banana-2.1",
+  "x-provider": "gemini",
+  "x-route": "interactions",
+  "x-runs-left": "n/a",
+  "x-temperature": "n/a",
+  "x-thinking": "as-is"
+ },
+ "кадр": "кадр.jpg",
+ "кадр_тип": "image/jpeg",
+ "відповідь_сира": {
+  "content": [
+   {
+    "type": "image",
+    "source": {
+     "type": "base64",
+     "media_type": "image/jpeg",
+     "data": "<498448 символів base64 — у файлі кадр.jpg>"
+    }
+   }
+  ],
+  "stop_reason": "end_turn",
+  "usage": {
+   "input_tokens": 1329,
+   "cache_read_input_tokens": 0,
+   "output_tokens": 2247,
+   "thinking_tokens": 863
+  },
+  "_провайдер": "gemini",
+  "_причина_сира": "completed"
+ }
+}
