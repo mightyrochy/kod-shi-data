@@ -20,16 +20,18 @@ function черезСправжнійМіст(тіло, держак){
     п.stderr.on('data', д => { помилка += д; });
     п.stdin.on('error', () => {});
     if (держак) держак.скасувати = () => { держак.обірвано_о = Date.now(); п.kill(); };
-    п.on('close', () => {
+    п.on('close', вихід => {
       const читати = ф => { try { return fs.readFileSync(ф); } catch (_) { return Buffer.alloc(0); } };
       const тексти = читати(заг).toString('utf8').split(/\r?\n\r?\n/).filter(Boolean);
       const заголовки = {};
       for (const рядок of (тексти.at(-1) || '').split(/\r?\n/).slice(1)){
         const м = рядок.indexOf(':'); if (м > 0) заголовки[рядок.slice(0, м).trim().toLowerCase()] = рядок.slice(м + 1).trim();
       }
-      const статус = Number(код) || 599, сире = читати(відп).toString('utf8');
+      /* curl завершився з помилкою (обрив тіла — 18, таймаут — 28, …): відповідь часткова, а `-w` усе одно друкує 200;
+         такий виклик — 599 з кодом curl, а не успіх (зауваження Codex на #5072) */
+      const збій = вихід !== 0, статус = збій ? 599 : (Number(код) || 599), сире = читати(відп).toString('utf8');
       fs.rmSync(тека, {recursive: true, force: true});
-      рез({статус, сире: статус === 599 ? JSON.stringify({error: {message: 'curl: ' + помилка.trim().slice(0, 300)}}) : сире,
+      рез({статус, сире: статус === 599 ? JSON.stringify({error: {message: 'curl, код ' + вихід + (збій && Number(код) ? ', HTTP ' + код + ' (відповідь часткова)' : '') + ': ' + помилка.trim().slice(0, 300)}}) : сире,
         заголовки, с: (Date.now() - т0) / 1000});
     });
     п.stdin.end(дані);
