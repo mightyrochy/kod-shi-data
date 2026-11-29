@@ -862,6 +862,7 @@ function Get-Nudge($M, $Check, [string]$Why) {
         'mismatch' { 'Звіт не збігся з гілкою.' }
         'timeout' { 'Хід перевищив межу часу й зупинений обгорткою.' }
         'eof' { 'Процес agy перервався; це та сама розмова.' }
+        'print_timeout' { 'Хід зупинив таймер agy: ноутбук спав чи стояв без світла; процес піднято знову, це та сама розмова.' }
         default { 'Хід закінчився без звіту.' }
     }
 @"
@@ -943,7 +944,10 @@ function Start-StreamRun($M, $Run) {
     # .NET Framework створює StandardInput з AutoFlush: BOM пишеться вже під час Start.
     $Run.Proc = Invoke-WithStdinUtf8 { Start-Tree $psi }
     $Run.Stdin = New-Object System.IO.StreamWriter($Run.Proc.StandardInput.BaseStream, $script:Utf8)
-    $Run.Stderr = $Run.Proc.StandardError.ReadToEndAsync()
+    # stderr — у файл теки прогону по мірі виводу, а не з пам'яті наприкінці: зняття дерева (сторож GPU) гасить і сам
+    # процес наряду, тож Close-StreamRun не настає й текст рушія пропадає. Буфер файла 1 байт — кожен шматок одразу в ОС.
+    $Run.ErrFile = New-Object System.IO.FileStream($Run.ErrLog, [System.IO.FileMode]::Append, [System.IO.FileAccess]::Write, [System.IO.FileShare]::ReadWrite, 1)
+    $Run.Stderr = $Run.Proc.StandardError.BaseStream.CopyToAsync($Run.ErrFile)
     $Run.Pending = $null
 }
 
@@ -951,8 +955,18 @@ function Close-StreamRun($Run) {
     if ($null -eq $Run.Proc) { return }
     # Дерево — разом із фоновими завданнями агента: інакше вони тримають файли клону до наступного прогону.
     Stop-Tree $Run.Proc
-    try { [System.IO.File]::AppendAllText($Run.ErrLog, $Run.Stderr.Result, $script:Utf8) } catch { Write-Log "stderr agy: $($_.Exception.Message)" }
+    try { [void]$Run.Stderr.Wait() } catch { Write-Log "stderr agy: $($_.Exception.Message)" }
+    finally { if ($null -ne $Run.ErrFile) { $Run.ErrFile.Dispose(); $Run.ErrFile = $null } }
     $Run.Proc = $null
+}
+
+function Test-EngineTimerOut($Result) {
+    <# Хід agy закінчив його власний таймер --print-timeout (подія result з finished_reason=print_timeout).
+    agy рахує цей таймер годинником стіни, а межі обгортки — неспанням (Get-AwakeTime), тож після сну чи паузи без світла
+    таймер рушія спливає посеред ходу, який за неспанням ледь почався. Процес після цього ходів не приймає: догонка в
+    нього дала події error_message без тексту й мовчання до межі ходу. Сама пауза ознакою не є: сон без паузи (кришка на
+    мережі) розводить годинники так само, а без сну таймер рушія спливає разом із межею ходу обгортки. #>
+    [string](Get-JsonProp $Result 'finished_reason') -ceq 'print_timeout'
 }
 
 # Рушій без розмови (Codex): кожен хід — окремий процес; текст ходу — у файлі, аргумент без лапок і
@@ -1001,7 +1015,9 @@ function Invoke-Turn($M, $Run, [string]$Text, [timespan]$Deadline) {
             $Run.Stdin.Flush()
         } catch { return [pscustomobject]@{ Kind = 'eof'; Result = $null } }
         $r = Wait-StreamResult $Run $Deadline
-        if ($r.Kind -ne 'result') { Close-StreamRun $Run }
+        # Хід, закінчений таймером рушія, теж закриває процес: наступний хід — новим процесом з --conversation (Start-StreamRun),
+        # де таймер рушія знову повний, а розмова й копія задачі ті самі.
+        if ($r.Kind -ne 'result' -or (Test-EngineTimerOut $r.Result)) { Close-StreamRun $Run }
         return $r
     }
     # Режим print: кожен хід — окремий процес; текст ходу — у файлі, аргумент без лапок і метасимволів cmd.
@@ -1025,7 +1041,7 @@ function Invoke-Turn($M, $Run, [string]$Text, [timespan]$Deadline) {
 
 # Прогін до прийнятого звіту, межі часу чи межі догонок. Повертає код, вид звіту й число ходів.
 function Invoke-Agent($M, [string]$Start, [string]$Prompt, [string]$Dir, $Sel) {
-    $run = [pscustomobject]@{ Proc = $null; Stdin = $null; Stderr = $null; Pending = $null; Conversation = $(if ($Sel.Engine.Name -ne 'agy') { 'oneshot' } else { '' })
+    $run = [pscustomobject]@{ Proc = $null; Stdin = $null; Stderr = $null; ErrFile = $null; Pending = $null; Conversation = $(if ($Sel.Engine.Name -ne 'agy') { 'oneshot' } else { '' })
         Engine = $Sel.Engine; Exe = $Sel.Exe; BasePrompt = $Prompt
         Dir = $Dir; Log = (Join-Path $Dir 'agy.jsonl'); ErrLog = (Join-Path $Dir 'agy.stderr.txt'); Turn = 0
         Responses = New-Object System.Collections.Generic.List[string] }
@@ -1038,6 +1054,7 @@ function Invoke-Agent($M, [string]$Start, [string]$Prompt, [string]$Dir, $Sel) {
     $answered = ''
     $nudges = 0
     $why = ''
+    $afterTimer = $false  # попередній хід закінчив таймер рушія, цей — у новому процесі з --conversation
     $liveCorrection = $false
     $code = ''
     $engineErr = ''
@@ -1090,23 +1107,32 @@ function Invoke-Agent($M, [string]$Start, [string]$Prompt, [string]$Dir, $Sel) {
                     }
                     $code = $check.Kind; $report = $check.Kind; break
                 }
-                $why = $(if ($check.Kind -ne 'NONE') { 'mismatch' } else { 'none' })
+                $why = $(if ($check.Kind -ne 'NONE') { 'mismatch' } elseif (Test-EngineTimerOut $r.Result) { 'print_timeout' } else { 'none' })
             }
             if ($liveCorrection) {
                 $code = 'BLOCKED'; $report = 'BLOCKED'
                 $run.Responses.Add('ЗАБЛОКОВАНО: LIVE_AFTER_INVALID — хід виправлення не дав прийнятого звіту')
                 break
             }
+            # Новий процес після таймера рушія теж без result (процес упав чи мовчить до межі ходу) — розмова не продовжується;
+            # кінець AGY_ERROR, а не нові догонки: прогін, що перетнув сон, публікатор один раз повертає в чергу (Request-SleepRetry).
+            if ($afterTimer -and $r.Kind -ne 'result') {
+                $code = 'AGY_ERROR'
+                Write-Log "agy: процес з --conversation після таймера рушія закінчив хід без result ($($r.Kind)) — кінець прогону"
+                break
+            }
+            $afterTimer = ($why -eq 'print_timeout')
             # Без id розмови догонка пішла б у нову розмову без наряду.
-            if ($r.Kind -ne 'result' -and -not $run.Conversation) {
+            if (($r.Kind -ne 'result' -or $afterTimer) -and -not $run.Conversation) {
                 $code = $(if ($r.Kind -eq 'timeout') { 'TIMEOUT' } else { 'AGY_ERROR' })
-                Write-Log "agy: $($r.Kind) без id розмови — догонки нема"
+                Write-Log "agy: $why без id розмови — догонки нема"
                 break
             }
             if ((Get-AwakeTime) -ge $deadline) { $code = 'TIMEOUT'; break }
             if ($nudges -ge $MaxNudges) { $code = 'NO_REPORT'; break }
             $nudges++
             $text = Get-Nudge $M (Test-Report $M $Start '') $why
+            if ($afterTimer) { Write-Log "agy: хід закінчив таймер рушія --print-timeout (годинник стіни; сон чи пауза живлення) — процес закрито, догонка — новим процесом з --conversation" }
             Write-Log "догонка $nudges ($why)"
         }
     } finally {
