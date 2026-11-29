@@ -14,7 +14,7 @@
 import sys, pathlib
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
 import pal_вердикт as ПВ
-import palettes as PAL, pipeline as PL
+import palettes as PAL, колір_образу as PL
 
 вх, r, кат, спец = ПВ.стенд(гілка=0, самозвіт={"метал": "золото"})
 П = спец["палітра_практична"]
@@ -22,7 +22,7 @@ import palettes as PAL, pipeline as PL
 # сусідні — за відношенням на колі художника, як трійки палітри (2.14-А: `колір_відношення.сила` analogous)
 import колір_річ as КР, колір_відношення as КВ
 сім = lambda h: (PAL.сім_я_тону(h) or (None,))[0]
-кольоровий = lambda L, C, h, _: not PL._нейтральний_тон(h, C, L)
+кольоровий = lambda L, C, h, _: not PL.нейтральний_тон(h, C, L)
 верх = ПВ.взяти(r, кат, "верх", кольоровий) or ПВ.взяти(r, кат, "сукня", кольоровий)
 s1 = сім(ПВ.lch(кат, верх["id"])[2]) if верх else None
 сусід = lambda L, C, h, з: (кольоровий(L, C, h, з) and верх is not None and КВ.вердикт(КВ.сила(

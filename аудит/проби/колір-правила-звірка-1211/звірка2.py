@@ -23,7 +23,7 @@ from звірка import (профіль, кат, її, s1, s2, s3, є, СЦЕН
                     ДАЛЕКИЙ, ТЕМНЕ_ВГОРІ, СВІТЛЕ_ВГОРІ, НЕЙТР_БЕЗ_КРОКУ, НЕЙТР_З_КРОКОМ)
 from звірка import _ід
 import colorspace as cs
-import pipeline as PL
+import суд_від_моделі as PL
 import palettes as ПЛ
 import оцінка_образу as О
 import річ_з_фото as РФ

@@ -34,7 +34,7 @@ K-PAL-01 має ЯДРО — те, що система пропонує як «�
 import json, pathlib, sys
 _КОРІНЬ = pathlib.Path(__file__).resolve().parent.parent
 if str(_КОРІНЬ) not in sys.path: sys.path.insert(0, str(_КОРІНЬ))
-import bridge as B, colorspace as cs, feed as Ф, pipeline as PL, palettes as PAL
+import bridge as B, colorspace as cs, feed as Ф, palettes as PAL, колір_образу as PL
 
 
 def пул_стенда(гілка=0, **зміни):
@@ -93,7 +93,7 @@ def частка_у_вікнах(кандидати, кат, спец, запи�
             lab = _КОЛІР.точка_кольору(п)
             if not lab: continue
             L, C, h = cs.lch(lab)
-            if PL._нейтральний_тон(h, C, L): continue
+            if PL.нейтральний_тон(h, C, L): continue
             м = PAL.метал_речі(dict(п, слот=слот))
             if м and метал in (м, "обидва"): continue   # K-PAL-11 судить фурнітуру металом (код матеріалу)
             n += 1

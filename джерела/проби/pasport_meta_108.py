@@ -5,7 +5,7 @@ R-CHEV-08: вікно b* нейтралі-якоря (`palette.нейтраль_
 без поля) і ПІСЛЯ. Запуск із теки `джерела`: python3 проби/pasport_meta_108.py"""
 import json, os, sys
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
-import bridge as B, pipeline as PL, міст_основи as MO, палітра_нейтраль as PN
+import bridge as B, міст_основи as MO, палітра_нейтраль as PN, паспорт_нагоди as PL
 
 with open("стенд_вх.json", encoding="utf-8") as файл:
     вх = json.load(файл)

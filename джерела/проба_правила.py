@@ -30,7 +30,7 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import areas
 import colorspace as cs
 import fit as ПС
-import pipeline as PL
+import суд_знань as PL
 import outfit as O
 import знахідка as ЗН
 

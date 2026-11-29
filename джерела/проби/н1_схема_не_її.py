@@ -10,14 +10,14 @@ import sys, pathlib
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
 import pal_вердикт as ПВ
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent.parent))
-import pipeline as PL, колір_образу as КО, суд_від_моделі as СМ
+import колір_образу as КО, суд_від_моделі as СМ
 
 вх, r, кат, спец = ПВ.стенд(гілка=0, намір="statement")
 дуга = ((спец.get("слоти") or {}).get("сукня") or {}).get("дуга_тону")
 
 
 def поза(L, C, h, зап):
-    if PL._нейтральний_тон(h, C, L) or КО.не_вимір(зап):
+    if КО.нейтральний_тон(h, C, L) or КО.не_вимір(зап):
         return False
     lo, hi = float(дуга[0]), float(дуга[1])
     return not ((lo - 10 <= h <= hi + 10) if lo <= hi else (h >= lo - 10 or h <= hi + 10))
