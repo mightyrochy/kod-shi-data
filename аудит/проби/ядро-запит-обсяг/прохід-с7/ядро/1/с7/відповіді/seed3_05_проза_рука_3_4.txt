@@ -1,0 +1,19 @@
+── ПРОМПТ (2270 симв.) ──
+{"task": {"role": "You are a personal stylist. Put together one outfit for her case.", "rules": ["Items one per line, garments first, then shoes and accessories: what it is, cut, length, color with its hex code, fabric.", "An outer layer only when the weather needs it; in the warm or hot band there is none.", "Last, why this outfit works, in 3–4 sentences."], "limits": ["Do not name lightness numbers, body measurements or height in numbers, or body-type labels, and do not say you had limits.", "The answer is plain text laid out as the rules say, not JSON."], "language": "English", "answer": "OUTFIT_TEXT", "input": ["\"case\" — her case: the occasion, where and when, the weather, the dress code, her wishes and refusals — as codes, her own words as quotes; do not take an item that goes against her refusals or her words", "\"goal_zones\" — the body zones she wants to draw the eye away from, with any goal; keep these zones quiet; the rest of the look follows goal", "\"person\" — facts about her from her photo and measurements, without conclusions: colors in hex (one per measurement), sizes in cm"]}, "case": {"goal": "unknown", "goal_priorities": "unknown", "goal_zones": "unknown", "intent": [], "wishes": "unknown", "refusals": "unknown", "palette_scheme": {"value": "triad", "source": "форма"}, "named_items": [], "day": {"occasion": {"value": "theatre", "source": "її_слова"}, "role": "unknown", "month": "unknown", "weekday": "unknown", "weather_band": "unknown", "precipitation": "unknown", "formality": "unknown", "movement": "unknown", "walk_min": "unknown", "surface": "unknown", "duration_hours": "unknown", "season": {"value": "autumn", "source": "дата"}, "formality_range": "unknown", "light": {"value": "evening", "source": "код", "from": ["stages.part_of_day"]}, "salt": "unknown", "stages": [{"place": "theatre", "outdoors": "unknown", "part_of_day": "evening", "source": "її_слова"}], "place": "theatre", "unknown": ["role", "month", "weekday", "weather_band", "precipitation", "formality", "movement", "walk_min", "surface", "duration_hours", "formality_range", "salt"]}}, "person": {"skin_hex": "#caa38d", "hair_hex": "#221f1c", "eyes_hex": "#5d6088", "height_cm": 168, "girths_cm": {"shoulders": 98, "bust": 92, "waist": 74, "hips": 99}}}
+
+── ВІДПОВІДЬ (1233 симв., 6.2 с, HTTP 200) ──
+Dress: wrap-style midi dress, V-neckline, three-quarter sleeves, hem below the knee, deep plum (#5B2A4A), matte crepe with a soft drape
+
+Belt: slim self-tie sash at the waist, same plum (#5B2A4A), crepe
+
+Outer layer: light tailored open-front coat, hip-length, deep teal (#1F5C63), fine wool blend (an autumn evening calls for it)
+
+Shoes: pointed-toe block-heel pumps, 6 cm heel, mustard-ochre (#C79A2E), smooth leather
+
+Bag: small structured top-handle bag, deep teal (#1F5C63), leather
+
+Earrings: small drop earrings, antique gold (#B08D3C), metal
+
+Scarf: lightweight silk scarf loosely knotted at the neck, dusty slate-blue (#6A6F95) with fine plum edging, silk twill
+
+Why this outfit works: The plum, teal and ochre form a triad palette. Plum is the main color, while teal and ochre are used in smaller doses, so the look feels rich and balanced rather than busy. The deep plum suits the warm skin tone and dark hair, and the slate-blue scarf near the face echoes her eye color. The wrap dress has a soft drape and a defined waist, and it is polished enough for an evening at the theatre. The coat adds warmth for an autumn night, and the block-heel pumps keep it comfortable through a long performance and the walk to your seat.
