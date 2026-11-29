@@ -95,8 +95,8 @@ def _картка_поля(поле, місце):
                  + ") and the fields of that slot that differ from the set as a whole.")
     elif "реєстр" in сп:
         from . import відтінки
-        т.append('A list of {"shade": <code>, "share": <0..1>}, the main shade first, at most 4. Shade codes by hue '
-                 "family — " + "; ".join(f"{р}: " + ", ".join(к) for р, к in відтінки.групи().items()) + ".")
+        т.append('A list of {"shade": <code>, "share": <0..1>}, the main shade first, at most 4. Only codes from '
+                 "this register; no exact code — the nearest listed one. Shade codes by hue family — " + "; ".join(f"{р}: " + ", ".join(к) for р, к in відтінки.групи().items()) + ".")
     elif "частини" in сп:
         т.append(("A list of objects" if форма == "several" else "An object") + " with parts: "
                  + ", ".join(сп["частини"]) + ". Unknown part: \"unknown\".")
@@ -121,7 +121,7 @@ def підказка(місце):
          f"The item's slot in an outfit: {місце} — {в['місця_en'][місце]}. Code only the fields below.", "",
          "=== ANSWER ===",
          '{"code": {<field>: <value>}, "from_shop": [<fields whose value comes from the shop\'s words>], '
-         '"shop_says": {<visible field>: <the shop\'s value when it differs from the photo>}, '
+         '"shop_says": {<visible field>: <the shop\'s value in that field\'s codes, when it differs from the photo>}, '
          '"description": <text>}',
          "",
          "=== RULES ===",
@@ -133,7 +133,7 @@ def підказка(місце):
          f'- "none": {стани["none"]}.',
          "- A field of kind \"several\" takes a list; a range field takes \"from–to\" with codes of its scale "
          "(\"everyday–neat\") or one code.",
-         "- A field you cannot apply to this item: leave it out.",
+         "- A field you cannot apply to this item: leave it out. An empty list is not a value: absent — \"none\".",
          f'- "description": {в["опис_en"]}',
          "",
          "=== FIELDS ==="]
