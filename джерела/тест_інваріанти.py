@@ -55,6 +55,7 @@ import feed
     "shop_measurements": "компактні мірки крамниці у фактах запиту Ч4 (`ядро/запит.py`)",
     "needs_name": "позначка назви для речі з вигаданого складу у фактах Ч4 (`ядро/запит.py`)",
     "без_опису": "рядок збою з даних JS-картки (`показ/ядро.js`, `карткаЯдраНаЕкранП`)",
+    "вибір_виду": "замін одного виду в запиті ремонту (`ядро/дані/добір.json`)",
 }
 
 
@@ -1881,7 +1882,7 @@ class Е2_ТекстКарткиЯдра(unittest.TestCase):
                 утримано = {н: с for н, с in стан.items() if с == "held"}
                 дія = {н: с for н, с in стан.items() if с == "palette_scheme_needs_portrait"}
                 заяви = {н: с for н, с in стан.items()
-                         if с not in ("held", "item", "known", "swap_candidate") and н not in дія}
+                         if с not in ("held", "item", "known") and н not in дія}
                 текст = [{"about": речі | заяви, "says": self.ПОЯСНЕННЯ}]
                 if дія:
                     текст.append({"about": дія, "says": self.ДІЯ})

@@ -352,33 +352,6 @@
           "additionalProperties": false
         },
         "minItems": 1
-      },
-      "swap": {
-        "type": "object",
-        "properties": {
-          "item": {
-            "type": "string",
-            "minLength": 1
-          },
-          "why": {
-            "type": "string",
-            "enum": [
-              "colour",
-              "kind",
-              "occasion",
-              "day"
-            ]
-          },
-          "to": {
-            "type": "string",
-            "minLength": 1
-          }
-        },
-        "required": [
-          "item",
-          "why"
-        ],
-        "additionalProperties": false
       }
     },
     "required": [
