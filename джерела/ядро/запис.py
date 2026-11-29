@@ -250,7 +250,8 @@ def _обʼєкт(сп, в, місце):
     чужі = sorted(set(в) - set(сп["частини"]))
     if чужі:
         raise _Поза(f"частини {чужі} поза визначенням")
-    о = {ч: _значення(сп["частини"][ч], x, місце) for ч, x in в.items()}
+    о = {ч: x if x in _НЕМА and "шкала" not in сп["частини"][ч] else _значення(сп["частини"][ч], x, місце)
+         for ч, x in в.items()}
     if not о or all(x == НЕВІДОМО for x in о.values()):
         raise _Поза(f"об'єкт без жодної відомої частини: {в!r}")
     return о
@@ -313,8 +314,8 @@ def поле_запису(поле, в, місце):
         стан = _стан(в)
         if стан:
             return стан, None
-        if в in _НЕМА and ("частини" in сп or "речі" in сп or о["кратність"] == "кілька"):
-            return в, None
+        if в in _НЕМА and ("частини" in сп or "речі" in сп or о["кратність"] == "кілька" or "шкала" not in сп):
+            return в, None  # «нема такої частини»; щабель шкали «нема» не буває
         if "речі" in сп:
             return [_частина_комплекту(x) for x in (в if isinstance(в, list) else [в])], None
         if "реєстр" in сп:
@@ -323,6 +324,10 @@ def поле_запису(поле, в, місце):
                 return {НЕ_ПЕВНИЙ: [x["shade"] for x in _колір(кандидати)]}, None
             return _колір(в), None
         if "частини" in сп:
+            головна = next(iter(сп["частини"]))
+            пункти = в if isinstance(в, list) else [в]
+            if пункти and all(isinstance(x, dict) and x.get(головна) in _НЕМА for x in пункти):
+                return _НЕМА[0], None  # [{"what": "none"}] — та сама відсутність
             if о["кратність"] == "кілька":
                 return [_обʼєкт(сп, x, місце) for x in (в if isinstance(в, list) else [в])], None
             if isinstance(в, list) and len(в) == 1:  # один об'єкт у списку — ясна форма одного значення
