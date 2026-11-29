@@ -130,7 +130,10 @@ def підказка(місце):
          "No other words, no new codes, no typical or middle value.",
          f'- "unknown": {стани["unknown"]}.',
          f'- uncertain: {стани["uncertain"]}.',
-         f'- "none": {стани["none"]}.',
+         f'- "none": {стани["none"]}. Visible and absent (no print, no trim, no hood, no straps) is "none", never '
+         '"unknown"; "unknown" only when the photos do not show that part of the item and the shop is silent.',
+         '- "shop_says" values are codes of that field exactly as in its card (colour — a shade list); a shop word '
+         'with no code — leave it out.',
          "- A field of kind \"several\" takes a list; a range field takes \"from–to\" with codes of its scale "
          "(\"everyday–neat\") or one code.",
          "- A field you cannot apply to this item: leave it out. An empty list is not a value: absent — \"none\".",
@@ -246,7 +249,10 @@ def _обʼєкт(сп, в, місце):
     чужі = sorted(set(в) - set(сп["частини"]))
     if чужі:
         raise _Поза(f"частини {чужі} поза визначенням")
-    return {ч: _значення(сп["частини"][ч], x, місце) for ч, x in в.items()}
+    о = {ч: _значення(сп["частини"][ч], x, місце) for ч, x in в.items()}
+    if not о or all(x == НЕВІДОМО for x in о.values()):
+        raise _Поза(f"об'єкт без жодної відомої частини: {в!r}")
+    return о
 
 
 def _колір(в):
@@ -302,7 +308,7 @@ def поле_запису(поле, в, місце):
         стан = _стан(в)
         if стан:
             return стан, None
-        if в in _НЕМА and ("частини" in сп or "речі" in сп):
+        if в in _НЕМА and ("частини" in сп or "речі" in сп or о["кратність"] == "кілька"):
             return в, None
         if "речі" in сп:
             return [_частина_комплекту(x) for x in (в if isinstance(в, list) else [в])], None
@@ -314,6 +320,8 @@ def поле_запису(поле, в, місце):
         if "частини" in сп:
             if о["кратність"] == "кілька":
                 return [_обʼєкт(сп, x, місце) for x in (в if isinstance(в, list) else [в])], None
+            if isinstance(в, list) and len(в) == 1:  # один об'єкт у списку — ясна форма одного значення
+                в = в[0]
             return _обʼєкт(сп, в, місце), None
         if о["кратність"] == "кілька" and not _кандидати_чи_none(в):
             пункти = в if isinstance(в, list) else [в]
