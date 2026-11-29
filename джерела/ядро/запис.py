@@ -523,8 +523,9 @@ def як_носять(код):
                "chain": ["on_shoulder", "crossbody"]}
     вихід = ["in_hand"] if вид == "clutch" else []
     for р in код.get("handles") or []:
-        if isinstance(р, dict):
-            вихід += [с for с in способи.get(р.get("kind"), []) if с not in вихід]
+        к = р.get("kind") if isinstance(р, dict) else None
+        if isinstance(к, str):  # непевний вид ручки ({"uncertain": …}) способу не дає
+            вихід += [с for с in способи.get(к, []) if с not in вихід]
     return вихід or НЕВІДОМО
 
 
@@ -575,7 +576,8 @@ def рядок(код, місце_речі):
     """Стислий рядок кандидата стилістці — лише з коду (разом із виведеними полями), за правилом визначення."""
     шматки = []
     for поле in _РЯДОК["порядок"]:
-        if (поле == "kind" and код.get("nickname")) or (поле == "construction" and "fabric_type" in код):
+        if (поле == "kind" and код.get("nickname")) or (поле == "construction" and "fabric_type" in код
+                                                     and _у_рядку("fabric_type", код["fabric_type"], місце_речі)):
             continue
         з = код.get(поле)
         if з is None or (поле in ВИВЕДЕНІ and з == НЕВІДОМО):
