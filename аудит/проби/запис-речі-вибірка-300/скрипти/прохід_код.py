@@ -6,7 +6,9 @@
 
 Рушії (виклик моделі — тут, поза ядром; обгортку ```json і <think> знімає він):
   claude:<модель>  — `claude -p` за підпискою, як `прохід.py` (effort low, без інструментів);
-  lms:<модель>     — OpenAI-сумісний сервер LM Studio ноутбука (`--адреса`, типово http://127.0.0.1:1234/v1).
+  lms:<модель>     — OpenAI-сумісний сервер LM Studio ноутбука (`--адреса`, типово http://127.0.0.1:1234/v1);
+  міст:<модель>    — міст продукту (`МІСТ`, формат Anthropic Messages; токен підставляє проксі хмарної сесії), без
+                     думок, системна частина — з кешем (спільний перший рядок підказки).
 
 Запуск з кореня репозиторію:
   python3 аудит/проби/запис-речі-вибірка-300/скрипти/прохід_код.py <рушій:модель> <журнал.jsonl>
@@ -35,6 +37,7 @@ from вхід import поля_крамниці, P  # noqa: E402
 from ядро import запис as З  # noqa: E402
 from ядро.місце_речі import з_каталогу  # noqa: E402
 
+МІСТ = os.environ.get("MIST_URL", "https://lyusterko-mist.mighty-rochy.workers.dev/")
 БІН = os.environ.get("CLAUDE_BIN", "/opt/node22/bin/claude")
 ТЕКА_Ф = "/tmp/запис300/модель"
 
@@ -99,6 +102,26 @@ def lms(модель, адреса, системний, текст, фото, о
     return відп["choices"][0]["message"].get("content") or ""
 
 
+def міст(модель, системний, текст, фото, облік):
+    вміст = [{"type": "image", "source": {"type": "base64", "media_type": "image/jpeg",
+                                          "data": base64.b64encode(open(ф, "rb").read()).decode()}} for ф in фото]
+    вміст.append({"type": "text", "text": текст})
+    тіло = {"model": модель, "max_tokens": 6000, "thinking": {"type": "disabled"},
+            "system": [{"type": "text", "text": системний, "cache_control": {"type": "ephemeral"}}],
+            "messages": [{"role": "user", "content": вміст}]}
+    з = urllib.request.Request(МІСТ, data=json.dumps(тіло).encode(), headers={
+        "Content-Type": "application/json", "x-lyusterko-token": "tok-stub", "Origin": "https://mightyrochy.github.io",
+        "User-Agent": "lyusterko-zapys/1.0"})  # Cloudflare відкидає типовий агент urllib (1010)
+    with urllib.request.urlopen(з, timeout=600) as в:
+        відп = json.load(в)
+        облік["модель_моста"] = в.headers.get("x-model")
+    u = відп.get("usage") or {}
+    облік["вхід"] += u.get("input_tokens", 0) + u.get("cache_creation_input_tokens", 0) + u.get("cache_read_input_tokens", 0)
+    облік["вхід_кеш_читання"] += u.get("cache_read_input_tokens", 0)
+    облік["вихід"] += u.get("output_tokens", 0)
+    return "".join(б.get("text", "") for б in відп.get("content", []) if б.get("type") == "text")
+
+
 def головна():
     а = argparse.ArgumentParser()
     а.add_argument("рушій")
@@ -109,8 +132,8 @@ def головна():
     а.add_argument("--адреса", default="http://127.0.0.1:1234/v1")
     арг = а.parse_args()
     рушій, _, модель = арг.рушій.partition(":")
-    if рушій not in ("claude", "lms") or not модель:
-        sys.exit("рушій — claude:<модель> чи lms:<модель>")
+    if рушій not in ("claude", "lms", "міст") or not модель:
+        sys.exit("рушій — claude:<модель>, lms:<модель> чи міст:<модель>")
     виб = json.load(open(os.path.join(ТУТ, "../дані/вибірка.json"), encoding="utf-8"))
     if арг.сорок:
         import yaml
@@ -141,6 +164,7 @@ def головна():
 
         def модель_запису(системний, текст, ф):
             сире = (claude(модель, системний, текст, ф, облік) if рушій == "claude"
+                    else міст(модель, системний, текст, ф, облік) if рушій == "міст"
                     else lms(модель, арг.адреса, системний, текст, ф, облік))
             відповіді.append(сире)
             return чистий_json(сире)
