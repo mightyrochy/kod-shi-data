@@ -104,6 +104,11 @@ class Розбір(unittest.TestCase):
         self.assertEqual(к.get("details", НЕВІДОМО), НЕВІДОМО)
         self.assertEqual(к["fastening"], "none")  # головна частина «нема» — поле «нема»
         self.assertEqual(к["metal_tone"], "none")
+        # «none» поля з частинами доходить і до виведених полів (прізвисько читає утеплення й частини комплекту)
+        пальто = json.dumps({"code": {"kind": "coat", "insulation": "none", "fastening": "none"}})
+        self.assertEqual(запис.записати("верхній_шар", {}, [], lambda *а: пальто)["код"]["insulation"], "none")
+        діапазон = json.dumps({"code": {"dressiness": {"from": "neat", "to": "smart"}}})
+        self.assertEqual(запис.розібрати(діапазон, "верх")["код"]["dressiness"], "neat–smart")
         бахрома = [{"what": "fringe", "where": "hem", "motif": "none"}]  # частина «нема» — бахрома без мотиву
         self.assertEqual(запис.розібрати(json.dumps({"code": {"trim": бахрома}}), "верх")["код"]["trim"], бахрома)
         self.assertEqual(sorted(з.split(":")[0] for з in р["збої"]), ["details", "print"])

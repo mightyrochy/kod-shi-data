@@ -135,7 +135,7 @@ def підказка(місце):
          '- "shop_says" values are codes of that field exactly as in its card (colour — a shade list); a shop word '
          'with no code — leave it out.',
          "- A field of kind \"several\" takes a list; a range field takes \"from–to\" with codes of its scale "
-         "(\"everyday–neat\") or one code; one code only when the signs fit that step alone — signs of two "
+         "as one string (\"everyday–neat\") or one code; one code only when the signs fit that step alone — signs of two "
          "neighbouring steps give the range, not one guess.",
          "- Write every field of the card, each time: a code, \"none\" (the item has no such part) or \"unknown\". "
          "An empty list is not a value: absent — \"none\".",
@@ -200,6 +200,8 @@ def _шкала(сп, в):
     """Щабель шкали чи «від–до» (два щаблі, від нижчого); один щабель — без тире."""
     коди = tuple(сп["коди"])
     щаблі = _щаблі(коди)
+    if isinstance(в, dict) and set(в) == {"from", "to"}:
+        в = [в["from"], в["to"]]  # {"from": a, "to": b} — те саме «від–до»
     if isinstance(в, list) and len(в) == 2 and all(isinstance(к, str) and к in коди for к in в):
         межі = (щаблі[в[0]][0], щаблі[в[1]][0])
     elif isinstance(в, str) and в in щаблі:
@@ -251,7 +253,7 @@ def _обʼєкт(сп, в, місце):
     чужі = sorted(set(в) - set(сп["частини"]))
     if чужі:
         raise _Поза(f"частини {чужі} поза визначенням")
-    о = {ч: x if x in _НЕМА and "шкала" not in сп["частини"][ч] else _значення(сп["частини"][ч], x, місце)
+    о = {ч: x if x in _НЕМА and not {"шкала", "число"} & set(сп["частини"][ч]) else _значення(сп["частини"][ч], x, місце)
          for ч, x in в.items()}
     if not о or all(x == НЕВІДОМО for x in о.values()):
         raise _Поза(f"об'єкт без жодної відомої частини: {в!r}")
@@ -441,7 +443,7 @@ def _умови_прізвиська(к):
     вид, різн, мат = _зн(к, "kind"), _зн(к, "fabric_type"), _зн(к, "material")
 
     def костюм():
-        ч = к.get("parts") or []
+        ч = [x for x in (к.get("parts") if isinstance(к.get("parts"), list) else []) if isinstance(x, dict)]
         if not ч or not any(x.get("kind") in ("jacket", "vest") for x in ч):
             return False
         р = {x.get("fabric_type", різн) for x in ч}
@@ -463,7 +465,8 @@ def _умови_прізвиська(к):
                           and _між("тіло", _зн(к, "length"), "above_knee", "below_knee"),
         "trench": lambda: вид == "coat" and різн == "raincoat_fabric" and _зн(к, "front_closure") == "double_breasted"
                          and _є(к, "extras", "belt"),
-        "puffer": lambda: вид in ("outer_jacket", "coat") and (_зн(к, "insulation") or {}).get("filling") == "down",
+        "puffer": lambda: вид in ("outer_jacket", "coat") and isinstance(_зн(к, "insulation"), dict)
+                          and _зн(к, "insulation").get("filling") == "down",
         "fur_coat": lambda: вид in ("coat", "outer_jacket") and мат in ("fur", "faux_fur"),
         "sheepskin_coat": lambda: вид in ("coat", "outer_jacket") and мат == "shearling",
         "over_knee_boots": lambda: вид == "boots" and _між("тіло", _зн(к, "shoe_height"), "earlobe", "above_knee"),
