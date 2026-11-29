@@ -136,9 +136,11 @@ def _склад(номери, пул, поле, дозволені):
         if зайнято[вид] > пул.межі_слотів.get(вид, 1):
             raise _Невірне(поле, f"too many items of kind {вид}")
         склад.append({"н": н, "ід": річ.ід})
-    for вид in пул.обовʼязкові:
+    from .придатність import незакриті
+    for вид in незакриті([пул.записи[р["н"]] for р in склад], пул.обовʼязкові, пул.смуга_погоди):
         if вид not in зайнято:
             raise _Невірне(поле, f"missing required kind {вид}")
+        raise _Невірне(поле, f"required kind {вид} is not suitable for weather {пул.смуга_погоди}")
     види = set(зайнято)
     if not (види & {"dress", "set"} or {"top", "bottom"} <= види):
         raise _Невірне(поле, "missing dress, set, or top and bottom")
