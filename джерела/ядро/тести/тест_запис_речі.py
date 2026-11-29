@@ -90,15 +90,18 @@ class Розбір(unittest.TestCase):
 
     def test_none_для_переліку_один_обʼєкт_списком_і_обʼєкт_без_відомої_частини(self):
         # Записане з проходу 40 речей: «немає ремінців» — none простого поля «кілька»; утеплення одним об'єктом
-        # у списку; принт, чиї частини всі «невідомо», — не значення (поле невідоме, збій видно).
+        # у списку; принт, чиї частини всі «невідомо», і порожній перелік — не значення (поле невідоме, збій видно).
         р = запис.розібрати(json.dumps({"code": {
             "kind": "ankle_boots", "shoe_straps": "none", "insulation": [{"degree": "warm", "filling": "unknown"}],
-            "print": [{"motif": "unknown"}]}}), "взуття")
+            "print": [{"motif": "unknown"}], "trim": ["unknown"], "details": []}}), "взуття")
         к = р["код"]
         self.assertEqual(к["shoe_straps"], "none")
         self.assertEqual(к["insulation"], {"degree": "warm", "filling": НЕВІДОМО})
         self.assertEqual(к.get("print", НЕВІДОМО), НЕВІДОМО)
         self.assertEqual([з.split(":")[0] for з in р["збої"] if з.startswith("print")], ["print"])
+        self.assertEqual(к["trim"], НЕВІДОМО)  # ["unknown"] — той самий стан, без збою
+        self.assertEqual(к.get("details", НЕВІДОМО), НЕВІДОМО)
+        self.assertEqual(sorted(з.split(":")[0] for з in р["збої"]), ["details", "print"])
 
     def test_не_json_нічого_не_вгадує(self):
         р = запис.розібрати("вибачте, не можу", "верх")

@@ -136,7 +136,8 @@ def підказка(місце):
          'with no code — leave it out.',
          "- A field of kind \"several\" takes a list; a range field takes \"from–to\" with codes of its scale "
          "(\"everyday–neat\") or one code.",
-         "- A field you cannot apply to this item: leave it out. An empty list is not a value: absent — \"none\".",
+         "- Write every field of the card, each time: a code, \"none\" (the item has no such part) or \"unknown\". "
+         "An empty list is not a value: absent — \"none\".",
          f'- "description": {в["опис_en"]}',
          "",
          "=== FIELDS ==="]
@@ -305,6 +306,10 @@ def поле_запису(поле, в, місце):
     о = ПОЛЯ[поле]
     сп = о["значення"]
     try:
+        if isinstance(в, list) and len(в) == 1 and (_стан(в[0]) or в[0] in _НЕМА):
+            в = в[0]  # ["unknown"] чи ["none"] — той самий стан, а не перелік
+        if isinstance(в, list) and not в:
+            raise _Поза("порожній перелік")
         стан = _стан(в)
         if стан:
             return стан, None
@@ -325,8 +330,6 @@ def поле_запису(поле, в, місце):
             return _обʼєкт(сп, в, місце), None
         if о["кратність"] == "кілька" and not _кандидати_чи_none(в):
             пункти = в if isinstance(в, list) else [в]
-            if not пункти:
-                raise _Поза("порожній перелік")
             return [_значення(сп, x, місце) for x in пункти], None
         return _значення(сп, в, місце), None
     except _Поза as помилка:
