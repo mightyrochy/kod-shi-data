@@ -31,8 +31,7 @@ import внутрішня_мова as _ВМ
 import річ_з_фото as _РФ
 import brief as _БР
 from пакет_моделі import ПОЛЯ_МЕЖІ_НА_СЛОТ as _ПОЛЯ_МЕЖІ_НА_СЛОТ
-import паспорт_нагоди as _ПН
-import нагода_з_показу as _НП
+import паспорт_нагоди as _ПН, нагода_з_показу as _НП
 import паспорт_поля as _ПП
 import пакет_моделі as _ПМ
 import дріт_моделі as _Д

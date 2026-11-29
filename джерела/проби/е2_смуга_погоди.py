@@ -5,8 +5,7 @@ import sys
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent.parent))
 import внутрішня_мова as В
 import мовний_шар as М
-import паспорт_нагоди as П
-import нагода_з_показу as _НП
+import паспорт_нагоди as П, нагода_з_показу as _НП
 import сценарій as С, дріт_моделі as Д
 import пакет_моделі as ПМ
 import паспорт_поля as ПП
