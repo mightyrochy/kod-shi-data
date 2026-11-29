@@ -135,7 +135,8 @@ def підказка(місце):
          '- "shop_says" values are codes of that field exactly as in its card (colour — a shade list); a shop word '
          'with no code — leave it out.',
          "- A field of kind \"several\" takes a list; a range field takes \"from–to\" with codes of its scale "
-         "(\"everyday–neat\") or one code.",
+         "(\"everyday–neat\") or one code; one code only when the signs fit that step alone — signs of two "
+         "neighbouring steps give the range, not one guess.",
          "- Write every field of the card, each time: a code, \"none\" (the item has no such part) or \"unknown\". "
          "An empty list is not a value: absent — \"none\".",
          f'- "description": {в["опис_en"]}',
