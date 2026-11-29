@@ -1,0 +1,60 @@
+{
+ "номер": 10,
+ "модель": "gpt-image-2.6-sunburst",
+ "жінка": "ж8",
+ "вид_примірки": "крій",
+ "макіяж": null,
+ "режим": "за описом",
+ "річ": {
+  "слот": "сукня",
+  "назва": "сукня",
+  "код_кольору": "grey",
+  "hex": "#8a8d91",
+  "крій": "pleated",
+  "довжина_рівень": "максі",
+  "матеріал": null,
+  "деталі": null,
+  "власна": false
+ },
+ "промпт": "{\"task\": {\"role\": \"Photo 1 is a woman. Dress her in the outfit below.\", \"rules\": [\"Change only the clothes on photo 1: her face, body, pose, hands, hair, light, background, framing and angle stay exactly as on photo 1.\", \"One image with one frame: the same single woman filling the frame, in the proportions of photo 1.\"], \"limits\": [\"Rely only on the input: do not invent what it does not contain.\", \"The answer is one image and no text.\"], \"input\": [\"\\\"items_without_photo\\\" — the outfit items that have no photo, with all that is known about them; she wears them too: draw them from this description\"]}, \"items_without_photo\": [{\"slot\": \"dress\", \"name\": \"сукня\", \"color\": \"grey\", \"color_hex\": \"#8a8d91\", \"cut\": \"pleated\", \"length\": \"maxi\"}]}",
+ "її_фото": "аудит/проби/набір-фото-жінок/ж8-повний-зріст.jpg",
+ "статус": 200,
+ "секунд": 8.0,
+ "заголовки": {
+  "content-type": "application/json",
+  "x-attempts": "gpt-image-2.6-sunburst:as-is=200",
+  "x-cached-tokens": "0",
+  "x-cost-usd": "0.0455",
+  "x-images-dropped": "0",
+  "x-model": "gpt-image-2.6-sunburst",
+  "x-provider": "openai",
+  "x-route": "images-edits",
+  "x-runs-left": "n/a",
+  "x-temperature": "n/a",
+  "x-thinking": "as-is"
+ },
+ "кадр": "кадр.png",
+ "кадр_тип": "image/png",
+ "відповідь_сира": {
+  "content": [
+   {
+    "type": "image",
+    "source": {
+     "type": "base64",
+     "media_type": "image/png",
+     "data": "<2322868 символів base64 — у файлі кадр.png>"
+    }
+   }
+  ],
+  "stop_reason": "end_turn",
+  "usage": {
+   "input_tokens": 988,
+   "cache_read_input_tokens": 0,
+   "output_tokens": 1274,
+   "thinking_tokens": 0
+  },
+  "_провайдер": "openai",
+  "_причина_сира": null,
+  "_вартість_usd": 0.045464
+ }
+}
