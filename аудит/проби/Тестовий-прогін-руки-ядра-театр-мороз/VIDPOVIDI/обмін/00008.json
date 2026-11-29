@@ -1,0 +1,27 @@
+{
+ "версія": 1,
+ "запит": {
+  "model": "qwen/qwen3.5-9b",
+  "max_tokens": 4000,
+  "messages": [
+   {
+    "role": "user",
+    "content": [
+     {
+      "type": "text",
+      "text": "{\"task\": {\"role\": \"You are a personal stylist. Put together one outfit for her case.\", \"rules\": [\"Items one per line, garments first, then shoes and accessories: what it is, cut, length, color with its hex code, fabric.\", \"An outer layer only when the weather needs it; in the warm or hot band there is none.\", \"Last, why this outfit works, in 3–4 sentences.\"], \"limits\": [\"Do not name lightness numbers, body measurements or height in numbers, or body-type labels, and do not say you had limits.\", \"The answer is plain text laid out as the rules say, not JSON.\"], \"language\": \"English\", \"answer\": \"OUTFIT_TEXT\", \"input\": [\"\\\"case\\\" — her case: the occasion, where and when, the weather, the dress code, her wishes and refusals — as codes, her own words as quotes; do not take an item that goes against her refusals or her words\", \"\\\"goal_zones\\\" — the body zones she wants to draw the eye away from, with any goal; keep these zones quiet; the rest of the look follows goal\"]}, \"case\": {\"goal\": \"unknown\", \"goal_priorities\": \"unknown\", \"goal_zones\": \"unknown\", \"intent\": [], \"wishes\": \"unknown\", \"refusals\": \"unknown\", \"palette_scheme\": \"unknown\", \"named_items\": [], \"day\": {\"occasion\": \"unknown\", \"role\": \"unknown\", \"month\": \"unknown\", \"weekday\": \"unknown\", \"weather_band\": \"unknown\", \"precipitation\": \"unknown\", \"formality\": \"unknown\", \"movement\": \"unknown\", \"walk_min\": \"unknown\", \"surface\": \"unknown\", \"duration_hours\": \"unknown\", \"season\": {\"value\": \"autumn\", \"source\": \"дата\"}, \"formality_range\": \"unknown\", \"light\": \"unknown\", \"salt\": \"unknown\", \"stages\": [], \"unknown\": [\"occasion\", \"role\", \"month\", \"weekday\", \"weather_band\", \"precipitation\", \"formality\", \"movement\", \"walk_min\", \"surface\", \"duration_hours\", \"formality_range\", \"light\", \"salt\"]}}}"
+     }
+    ]
+   }
+  ],
+  "temperature": 1
+ },
+ "відповідь": {
+  "status": 200,
+  "contentType": "application/json",
+  "headers": {
+   "x-model": "qwen/qwen3.5-9b"
+  },
+  "body": "{\"content\":[{\"type\":\"text\",\"text\":\"A tailored wool-blend trench coat in earthy olive, featuring a relaxed A-line cut and falling to mid-calf length, Color: #556B2F, Fabric: heavy woven wool blend.\\nSilk slip dress with a subtle sheen and draped neckline, constructed from fluid jersey silk chiffon, cut straight with an empire waist that ends just below the knee, Color: #D3CCE3 (soft periwinkle), Fabric: lightweight chiffon over silk lining.\\nLeather ankle boots with a low block heel and rounded toe for easy walking on uneven autumn surfaces, Color: #4B3621 (dark espresso), Fabric: smooth full-grain leather.\\nGold hoop earrings and a structured quilted clutch in cognac brown to add polish without overwhelming the soft palette.\\nThis outfit harmonizes the crisp structure of the olive trench with the romantic flow of the periwinkle silk, creating an elegant yet comfortable look perfect for cool autumn evenings. The earthy tones of the coat ground the airy dress while the neutral boots ensure ease of movement through potentially damp or leaf-strewn streets. By keeping accessories minimal and metallic, the focus remains on the sophisticated interplay between textures and colors that suit any formal to semi-formal occasion.\"}],\"usage\":{\"input_tokens\":480,\"output_tokens\":260},\"stop_reason\":\"end_turn\"}"
+ }
+}
