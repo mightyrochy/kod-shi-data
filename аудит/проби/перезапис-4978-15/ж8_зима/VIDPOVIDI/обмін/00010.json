@@ -1,0 +1,27 @@
+{
+ "версія": 1,
+ "запит": {
+  "model": "qwen/qwen3.5-9b",
+  "max_tokens": 4000,
+  "messages": [
+   {
+    "role": "user",
+    "content": [
+     {
+      "type": "text",
+      "text": "{\"task\": {\"role\": \"You are a personal stylist. Put together one outfit for her case.\", \"rules\": [\"Items one per line, garments first, then shoes and accessories: what it is, cut, length, color with its hex code, fabric.\", \"An outer layer only when the weather needs it; in the warm or hot band there is none.\", \"Last, why this outfit works, in 3–4 sentences.\"], \"limits\": [\"Do not name lightness numbers, body measurements or height in numbers, or body-type labels, and do not say you had limits.\", \"The answer is plain text laid out as the rules say, not JSON.\"], \"language\": \"English\", \"answer\": \"OUTFIT_TEXT\", \"input\": [\"\\\"case\\\" — her case: the occasion, where and when, the weather, the dress code, her wishes and refusals — as codes, her own words as quotes; do not take an item that goes against her refusals or her words\", \"\\\"goal_zones\\\" — the body zones she wants to draw the eye away from, with any goal; keep these zones quiet; the rest of the look follows goal\"]}, \"case\": {\"goal\": \"unknown\", \"goal_priorities\": \"unknown\", \"goal_zones\": \"unknown\", \"intent\": [], \"wishes\": \"unknown\", \"refusals\": \"unknown\", \"jewelry\": \"unknown\", \"palette_scheme\": \"unknown\", \"named_items\": [], \"day\": {\"occasion\": {\"value\": \"work\", \"source\": \"форма\"}, \"role\": \"unknown\", \"month\": \"unknown\", \"weekday\": \"unknown\", \"weather_band\": {\"value\": \"frost\", \"source\": \"форма\"}, \"wind_band\": \"unknown\", \"precipitation\": {\"value\": \"snow\", \"source\": \"форма\"}, \"formality\": \"unknown\", \"movement\": \"unknown\", \"walk_min\": \"unknown\", \"surface\": \"unknown\", \"duration_hours\": \"unknown\", \"season\": {\"value\": \"autumn\", \"source\": \"дата\"}, \"formality_range\": \"unknown\", \"light\": {\"value\": \"daylight\", \"source\": \"код\", \"from\": [\"stages.part_of_day\"]}, \"salt\": {\"value\": true, \"source\": \"код\", \"from\": [\"weather_band\", \"precipitation\"]}, \"stages\": [{\"place\": \"unknown\", \"outdoors\": \"unknown\", \"part_of_day\": \"morning\", \"source\": \"форма\"}], \"unknown\": [\"role\", \"month\", \"weekday\", \"wind_band\", \"formality\", \"movement\", \"walk_min\", \"surface\", \"duration_hours\", \"formality_range\"]}}}"
+     }
+    ]
+   }
+  ],
+  "temperature": 1
+ },
+ "відповідь": {
+  "status": 200,
+  "contentType": "application/json",
+  "headers": {
+   "x-model": "qwen/qwen3.5-9b"
+  },
+  "body": "{\"content\":[{\"type\":\"text\",\"text\":\"Oversized wool blend coat, structured wide lapel, knee-length hem, charcoal gray (#36454F), heavy brushed wool for wind and snow protection.\\nMerino wool turtleneck sweater, mock neck, hip-length cut, cream white (#FAFAFA), fine-gauge knit for warmth without bulk.\\nRelaxed-fit tailored trousers, straight leg with a slight ankle opening, mid-calf visual balance, deep forest green (#225946), soft stretch wool-twill to handle slippery snowy surfaces.\\nLeather combat boots, chunky lug sole, ankle-high shaft, black matte leather (#0D0D0D), waterproof treated finish to keep feet dry in slush and snow.\\nMinimalist gold bar necklace and simple gold hoop earrings, polished metal, small scale, yellow gold vermeil, understated shine that catches daylight without distracting from the outfit's lines.\\n\\nThis ensemble works by creating a sophisticated yet protective silhouette perfectly suited for a frosty morning commute at work. The oversized coat immediately shields against the biting wind while the structured turtleneck provides essential warmth without adding unnecessary volume to the upper body. Choosing deep forest green trousers balances the neutral tones of the top and coat, drawing the eye down toward the legs rather than upward or inward, effectively quieting any specific body zones she wishes to minimize. The practical combat boots ensure stability on snow-covered surfaces while maintaining a chic aesthetic that meets professional dress codes without compromising comfort in freezing conditions.\"}],\"usage\":{\"input_tokens\":578,\"output_tokens\":303},\"stop_reason\":\"end_turn\"}"
+ }
+}

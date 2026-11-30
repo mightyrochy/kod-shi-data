@@ -1,0 +1,742 @@
+{
+  "прогін": "пр-mx3kjdkb0005",
+  "ядро": true,
+  "смуга_погоди": "frost",
+  "вироки_ядра": [
+    {
+      "заява": "pool_coverage",
+      "взято": 8694,
+      "знято": 18831,
+      "слоти": {
+        "верх": 1874,
+        "низ": 1760,
+        "сукня": 1406,
+        "комплект": 427,
+        "верхній_шар": 352,
+        "взуття": 852,
+        "сумка": 893,
+        "пояс": 250,
+        "головний_убір": 188,
+        "шарф": 309,
+        "прикраси": 72,
+        "сережки": 48,
+        "намисто": 0,
+        "кольє": 78,
+        "браслет": 62,
+        "каблучка": 45,
+        "брошка": 20,
+        "волосся": 58
+      },
+      "причини": {
+        "fabric_off_temperature": 1617,
+        "unsupported_kind": 604,
+        "shoes_off_temperature": 2259,
+        "outerwear_not_warm": 1876,
+        "type_unknown": 18,
+        "palette_dose": 4952,
+        "outside_palette_selection": 7505
+      },
+      "нестача": [
+        {
+          "слот": "намисто",
+          "є": 0,
+          "підлога": 20,
+          "причина": {
+            "catalogue_supply": 0
+          }
+        }
+      ],
+      "невідомі_межі": [
+        {
+          "поле": "сезон_тканини",
+          "скільки": 20224
+        },
+        {
+          "поле": "ошатність",
+          "скільки": 6089
+        }
+      ],
+      "рука": 1
+    },
+    {
+      "заява": "hand_2_breakage",
+      "правила": [
+        "K-MAT-03",
+        "K-PAL-18"
+      ],
+      "коди": [
+        "K-MAT-03",
+        "K-PAL-18"
+      ],
+      "місця": [
+        "pool",
+        "judge"
+      ],
+      "доступні": [
+        "K-ACC-01",
+        "K-BOD-02",
+        "K-CRA-01",
+        "K-FIT-03",
+        "K-MAT-03",
+        "K-PAL-18",
+        "K-REG-01",
+        "K-SIL-03"
+      ],
+      "без_входу": {
+        "R-COL-16": "особа.бік_b.вхід: eyes_give_no_side",
+        "K-KOH-02": "сценарій.смуга_ошатності: none",
+        "K-OUT-33": "сценарій.смуга_погоди: none_or_cold_suppresses_draped",
+        "K-COL-06-M": "метал: no_self_report_no_jewellery_wish_no_undertone",
+        "K-SHO-16": "сценарій.тривалість_год|дорога_пішки_хв|поверхня: none",
+        "R-MUA-02": "сценарій.макіяж: no_makeup_advice_applies"
+      },
+      "пул": {
+        "верх": {
+          "removed": 301,
+          "added": 161,
+          "reordered": 0
+        },
+        "верхній_шар": {
+          "removed": 241,
+          "added": 32,
+          "reordered": 61
+        },
+        "взуття": {
+          "removed": 48,
+          "added": 21,
+          "reordered": 608
+        },
+        "волосся": {
+          "removed": 4,
+          "added": 0,
+          "reordered": 16
+        },
+        "головний_убір": {
+          "removed": 79,
+          "added": 17,
+          "reordered": 64
+        },
+        "комплект": {
+          "removed": 152,
+          "added": 61,
+          "reordered": 69
+        },
+        "низ": {
+          "removed": 232,
+          "added": 187,
+          "reordered": 509
+        },
+        "пояс": {
+          "removed": 4,
+          "added": 0,
+          "reordered": 31
+        },
+        "сукня": {
+          "removed": 114,
+          "added": 200,
+          "reordered": 68
+        },
+        "сумка": {
+          "removed": 29,
+          "added": 26,
+          "reordered": 373
+        },
+        "шарф": {
+          "removed": 176,
+          "added": 3,
+          "reordered": 70
+        },
+        "rejected_by": {
+          "fabric_in_season_hand_2": 2913
+        }
+      },
+      "запит": [],
+      "рука": 2
+    },
+    {
+      "заява": "pool_coverage",
+      "взято": 8022,
+      "знято": 19503,
+      "слоти": {
+        "верх": 1734,
+        "низ": 1715,
+        "сукня": 1492,
+        "комплект": 336,
+        "верхній_шар": 143,
+        "взуття": 825,
+        "сумка": 890,
+        "пояс": 246,
+        "головний_убір": 126,
+        "шарф": 136,
+        "прикраси": 72,
+        "сережки": 48,
+        "намисто": 0,
+        "кольє": 78,
+        "браслет": 62,
+        "каблучка": 45,
+        "брошка": 20,
+        "волосся": 54
+      },
+      "причини": {
+        "fabric_in_season_hand_2": 2913,
+        "unsupported_kind": 604,
+        "shoes_off_temperature": 2168,
+        "outerwear_not_warm": 1753,
+        "type_unknown": 18,
+        "palette_dose": 4792,
+        "outside_palette_selection": 7255
+      },
+      "нестача": [
+        {
+          "слот": "намисто",
+          "є": 0,
+          "підлога": 20,
+          "причина": {
+            "catalogue_supply": 0
+          }
+        }
+      ],
+      "невідомі_межі": [
+        {
+          "поле": "сезон_тканини",
+          "скільки": 20224
+        },
+        {
+          "поле": "ошатність",
+          "скільки": 6006
+        }
+      ],
+      "рука": 2
+    },
+    {
+      "крок": "складання",
+      "збій": {
+        "вид": "схема",
+        "частина": "розбір",
+        "поле": "filter_and_rank_01.items",
+        "що": "missing required kind shoes",
+        "сирий": "{\n  \"version\": \"1\",\n  \"outfits\": [\n    {\n      \"id\": \"filter_and_rank_01\",\n      \"items\": [\n        \"#600·02\",\n        \"#601·01\",\n        \"#8·05\",\n        \"#934·03\",\n        \"#2·07\",\n        \"#9·12\",\n        \"#193·10\"\n      ],\n      \"caption\": \"Мінімалістичний офісний лут на холодну погоду: чорна шовкова футболка, чорні легінси, пальто та шоколадна сукня у тон (вигляд як одна річ), сумка-підставка, золото, шарф мокко.\",\n      \"day\": \"work_autumn_frost\",\n      \"pole\": \"filter_and_rank\"\n    },\n    {\n      \"id\": \"anchor_first_01\",\n      \"items\": [\n        \"#88·02\",\n        \"#613·01\",\n        \"#8·05\",\n        \"#229·03\",\n        \"#2·07\",\n        \"#7·12\",\n        \"#33·10\"\n      ],\n      \"caption\": \"Яскравий акцент: чорні джинси, шоколадна футболька, темне пальто, сукня-максі в квітах (чорний/шоколад), сумка-підставка, яскраво-помаранчеві сережки, середньо-сірий шарф.\",\n      \"day\": \"work_autumn_frost\",\n      \"pole\": \"anchor_first\"\n    },\n    {\n      \"id\": \"tonal_column_01\",\n      \"items\": [\n        \"#601·01\",\n        \"#88·02\",\n        \"#8·05\",\n        \"#436·03\",\n        \"#9·12\",\n        \"#2·07\"\n      ],\n      \"caption\": \"Монохромна графітна колона: чорна футболька, чорні джинси, темне пальто, чорна сукня-максі з горохом, золоті сережки, чорна сумка.\",\n      \"day\": \"work_autumn_frost\",\n      \"pole\": \"tonal_column\"\n    },\n    {\n      \"id\": \"ease_the_knot_01\",\n      \"items\": [\n        \"#601·01\",\n        \"#88·02\",\n        \"#8·05\",\n        \"#739·03\",\n        \"#2·07\",\n        \"#9·12\"\n      ],\n      \"caption\": \"Рішення для тілесного типу: чорна футболька, чорні джинси, пальто, обтягуюча чорна міні-сукня (bodycon), золото, сумка-підставка.\",\n      \"day\": \"work_autumn_frost\",\n      \"pole\": \"ease_the_knot\"\n    },\n    {\n      \"id\": \"free_01\",\n      \"items\": [\n        \"#601·01\",\n        \"#855·02\",\n        \"#16·05\",\n        \"#934·03\",\n        \"#4·07\",\n        \"#2·12\",\n        \"#204·10\"\n      ],\n      \"caption\": \"Зимовий контраст: чорна футболька, сині штани, темне пальто, шоколадна сукня, бежевий шкіряний рюкзак (замість сумки), срібні сережки, сіра хустка.\",\n      \"day\": \"work_autumn_frost\",\n      \"pole\": \"free\"\n    },\n    {\n      \"id\": \"free_02\",\n      \"items\": [\n        \"#613·01\",\n        \"#88·02\",\n        \"#24·05\",\n        \"#739·03\",\n        \"#2·07\",\n        \"#9·12\",\n        \"#40·09\"\n      ],\n      \"caption\": \"Зимовий мінімалізм з акцентом: чорна футболька, чорні джинси, бежевий пальто, чорна міні-сукня, сумка-підставка, золото, зелена шапка.\",\n      \"day\": \"work_autumn_frost\",\n      \"pole\": \"free\"\n    },\n    {\n      \"id\": \"free_03\",\n      \"items\": [\n        \"#601·01\",\n        \"#88·02\",\n        \"#14·05\",\n        \"#934·03\",\n        \"#280·07\",\n        \"#7·12\",\n        \"#63·14\"\n      ],\n      \"caption\": \"Тепле золото на холод: чорна футболька, чорні джинси, шоколадне пальто, шоколадна сукня, темно-коричнева сумка, яскраві жовті сережки, жовте кольє.\",\n      \"day\": \"work_autumn_frost\",\n      \"pole\": \"free\"\n    },\n    {\n      \"id\": \"free_04\",\n      \"items\": [\n        \"#1851·01\",\n        \"#88·02\",\n        \"#29·05\",\n        \"#436·03\",\n        \"#150·07\",\n        \"#9·12\"\n      ],\n      \"caption\": \"М'яка пастель: рожева лонгслів, чорні джинси, темне пальто, чорна сукня-максі, шопер з принтом, золото.\",\n      \"day\": \"work_autumn_frost\",\n      \"pole\": \"free\"\n    },\n    {\n      \"id\": \"free_05\",\n      \"items\": [\n        \"#601·01\",\n        \"#88·02\",\n        \"#36·05\",\n        \"#934·03\",\n        \"#341·07\",\n        \"#43·12\"\n      ],\n      \"caption\": \"Зимовий камуфляж: чорна футболька, чорні джинси, темне пальто, шоколадна сукня, темно-коричнева сумка, сережки з тонким гравіюванням.\",\n      \"day\": \"work_autumn_frost\",\n      \"pole\": \"free\"\n    },\n    {\n      \"id\": \"free_06\",\n      \"items\": [\n        \"#601·01\",\n        \"#88·02\",\n        \"#322·05\",\n        \"#934·03\",\n        \"#150·07\",\n        \"#2·12\"\n      ],\n      \"caption\": \"Доміна чорного: чорна футболька, чорні джинси, бежеве пальто, шоколадна сукня, шопер з принтом (чорний), срібло.\",\n      \"day\": \"work_autumn_frost\",\n      \"pole\": \"free\"\n    }\n  ],\n  \"needed\": [],\n  \"chosen\": [\n    {\n      \"id\": \"#601·01\",\n      \"why\": \"Чорна шовкова футболка як базовий верх для мінімалізму та нейтральних комбінацій.\"\n    },\n    {\n      \"id\": \"#613·01\",\n      \"why\": \"Чорна футболька з принтом/текстураю для доданого інтересу до базового образу.\"\n    },\n    {\n      \"id\": \"#1851·01\",\n      \"why\": \"Рожева лонгслів як ризикований акцентний верх для відходів від суворого нейтралі.\"\n    }\n  ]\n}",
+        "спроба": 1,
+        "секунди": null,
+        "дані": null
+      },
+      "рука": 1
+    },
+    {
+      "крок": "складання",
+      "збій": {
+        "вид": "схема",
+        "частина": "розбір",
+        "поле": "outfits_wanted",
+        "що": "field outside schema",
+        "сирий": "{\n  \"version\": \"1\",\n  \"outfits\": [\n    {\n      \"id\": \"1-filter_and_rank\",\n      \"items\": [\"#806·03\",\"#588·06\",\"#241·07\",\"#376·06\"],\n      \"caption\": \"Сукня 'шоколад' в обтиску з чоботами на низькому підборі та сумкою-кросбоді. Базовий варіант для роботи.\",\n      \"day\": \"work_frost\",\n      \"pole\": \"filter_and_rank\"\n    },\n    {\n      \"id\": \"2-anchor_first\",\n      \"items\": [\"#806·03\",\"#79·05\",\"#14·05\",\"#547·06\",\"#825·07\",\"#37·12\"],\n      \"caption\": \"Сукня 'шоколад' з довгим пальто та бордовими сережками. Акцент на палітрі.\",\n      \"day\": \"work_frost\",\n      \"pole\": \"anchor_first\"\n    },\n    {\n      \"id\": \"3-tonal_column\",\n      \"items\": [\"#907·01\",\"#612·02\",\"#588·06\",\"#49·10\",\"#213·08\",\"#359·07\"],\n      \"caption\": \"Вітальний образ: футболка 'темний беж', штани шоколад, шарф оливковий та сумка шкіряна коричнева.\",\n      \"day\": \"work_frost\",\n      \"pole\": \"tonal_column\"\n    },\n    {\n      \"id\": \"4-ease_the_knot\",\n      \"items\": [\"#806·03\",\"#121·01\",\"#199·08\",\"#70·06\"],\n      \"caption\": \"Сукня 'шоколад' з чорною сорочкою та чорними черевицями. Заміна для тепла.\",\n      \"day\": \"work_frost\",\n      \"pole\": \"ease_the_knot\"\n    },\n    {\n      \"id\": \"5-break\",\n      \"items\": [\"#806·03\",\"#79·05\",\"#14·05\",\"#262·06\"],\n      \"caption\": \"Сукня 'шоколад' з чорним пальто та високими ботфортами.\",\n      \"day\": \"work_frost\",\n      \"pole\": \"break\"\n    },\n    {\n      \"id\": \"6-free\",\n      \"items\": [\"#806·03\",\"#124·05\",\"#70·06\",\"#297·07\"],\n      \"caption\": \"Сукня 'шоколад', пальто 'бежевий', черевики та червона сумка.\",\n      \"day\": \"work_frost\",\n      \"pole\": \"free\"\n    }\n  ],\n  \"outfits_wanted\": [\n    {\n      \"id\": \"1-filter_and_rank\",\n      \"items\": [\"#806·03\",\"#588·06\",\"#241·07\",\"#376·06\"]\n    },\n    {\n      \"id\": \"2-anchor_first\",\n      \"items\": [\"#806·03\",\"#79·05\",\"#14·05\",\"#547·06\",\"#825·07\",\"#37·12\"]\n    },\n    {\n      \"id\": \"3-tonal_column\",\n      \"items\": [\"#907·01\",\"#612·02\",\"#588·06\",\"#49·10\",\"#213·08\",\"#359·07\"]\n    },\n    {\n      \"id\": \"4-ease_the_knot\",\n      \"items\": [\"#806·03\",\"#121·01\",\"#199·08\",\"#70·06\"]\n    },\n    {\n      \"id\": \"5-break\",\n      \"items\": [\"#806·03\",\"#79·05\",\"#14·05\",\"#262·06\"]\n    },\n    {\n      \"id\": \"6-free\",\n      \"items\": [\"#806·03\",\"#124·05\",\"#70·06\",\"#297·07\"]\n    }\n  ]\n}",
+        "спроба": 1,
+        "секунди": null,
+        "дані": null
+      },
+      "рука": 2
+    },
+    {
+      "заява": "outfit_judged",
+      "образ": "р3-без_коду-1",
+      "склад": [
+        "о1",
+        "о2",
+        "о3",
+        "о4",
+        "о5",
+        "о6"
+      ],
+      "рука": 3
+    },
+    {
+      "заява": "outfit_judged",
+      "образ": "р4-без_коду-1",
+      "склад": [
+        "о1",
+        "о2",
+        "о3",
+        "о4",
+        "о5",
+        "о6"
+      ],
+      "рука": 4
+    },
+    {
+      "крок": "складання",
+      "збій": {
+        "вид": "схема",
+        "частина": "розбір",
+        "поле": "anchor_first_01.items",
+        "що": "too many items of kind dress",
+        "сирий": null,
+        "спроба": 2,
+        "секунди": null,
+        "дані": null
+      },
+      "рука": 1
+    },
+    {
+      "крок": "складання",
+      "збій": {
+        "вид": "схема",
+        "частина": "розбір",
+        "поле": "filter_and_rank_01.items",
+        "що": "too many items of kind shoes",
+        "сирий": null,
+        "спроба": 2,
+        "секунди": null,
+        "дані": null
+      },
+      "рука": 1
+    },
+    {
+      "крок": "складання",
+      "збій": {
+        "вид": "схема",
+        "частина": "розбір",
+        "поле": "tonal_column_01.items",
+        "що": "#34·08 not in pool",
+        "сирий": null,
+        "спроба": 2,
+        "секунди": null,
+        "дані": null
+      },
+      "рука": 1
+    },
+    {
+      "крок": "складання",
+      "збій": {
+        "вид": "схема",
+        "частина": "розбір",
+        "поле": "ease_the_knot_01.items",
+        "що": "missing required kind shoes",
+        "сирий": null,
+        "спроба": 2,
+        "секунди": null,
+        "дані": null
+      },
+      "рука": 1
+    },
+    {
+      "крок": "складання",
+      "збій": {
+        "вид": "схема",
+        "частина": "розбір",
+        "поле": "break_01.items",
+        "що": "too many items of kind bag",
+        "сирий": null,
+        "спроба": 2,
+        "секунди": null,
+        "дані": null
+      },
+      "рука": 1
+    },
+    {
+      "крок": "складання",
+      "збій": {
+        "вид": "схема",
+        "частина": "розбір",
+        "поле": "free_01.items",
+        "що": "too many items of kind scarf",
+        "сирий": null,
+        "спроба": 2,
+        "секунди": null,
+        "дані": null
+      },
+      "рука": 1
+    },
+    {
+      "крок": "складання",
+      "збій": {
+        "вид": "схема",
+        "частина": "розбір",
+        "поле": "free_03.items",
+        "що": "missing required kind outerwear",
+        "сирий": null,
+        "спроба": 2,
+        "секунди": null,
+        "дані": null
+      },
+      "рука": 1
+    },
+    {
+      "крок": "складання",
+      "збій": {
+        "вид": "схема",
+        "частина": "розбір",
+        "поле": "free_05.items",
+        "що": "too many items of kind bottom",
+        "сирий": null,
+        "спроба": 2,
+        "секунди": null,
+        "дані": null
+      },
+      "рука": 1
+    },
+    {
+      "заява": "outfit_judged",
+      "образ": "free_02",
+      "склад": [
+        "#449·03",
+        "#24·05",
+        "#78·06",
+        "#236·07",
+        "#10·09",
+        "#45·12"
+      ],
+      "рука": 1
+    },
+    {
+      "заява": "outfit_judged",
+      "образ": "free_04",
+      "склад": [
+        "#1851·01",
+        "#141·02",
+        "#600·06",
+        "#312·05",
+        "#793·07",
+        "#40·12"
+      ],
+      "рука": 1
+    },
+    {
+      "крок": "складання",
+      "збій": {
+        "вид": "схема",
+        "частина": "розбір",
+        "поле": "frost_work_faux_sheath.items",
+        "що": "too many items of kind shoes",
+        "сирий": null,
+        "спроба": 2,
+        "секунди": null,
+        "дані": null
+      },
+      "рука": 2
+    },
+    {
+      "крок": "складання",
+      "збій": {
+        "вид": "схема",
+        "частина": "розбір",
+        "поле": "warm_brown_textures.items",
+        "що": "too many items of kind bag",
+        "сирий": null,
+        "спроба": 2,
+        "секунди": null,
+        "дані": null
+      },
+      "рука": 2
+    },
+    {
+      "крок": "складання",
+      "збій": {
+        "вид": "схема",
+        "частина": "розбір",
+        "поле": "graphic_blue_contrast.items",
+        "що": "too many items of kind dress",
+        "сирий": null,
+        "спроба": 2,
+        "секунди": null,
+        "дані": null
+      },
+      "рука": 2
+    },
+    {
+      "крок": "складання",
+      "збій": {
+        "вид": "схема",
+        "частина": "розбір",
+        "поле": "monochrome_elevated.items",
+        "що": "too many items of kind belt",
+        "сирий": null,
+        "спроба": 2,
+        "секунди": null,
+        "дані": null
+      },
+      "рука": 2
+    },
+    {
+      "заява": "outfit_judged",
+      "образ": "soft_neutrals_accent",
+      "склад": [
+        "#1335·03",
+        "#1638·01",
+        "#435·06",
+        "#66·07",
+        "#90·05"
+      ],
+      "рука": 2
+    },
+    {
+      "заява": "hand_2_breakage_judge",
+      "правила": [
+        "K-MAT-03",
+        "K-PAL-18"
+      ],
+      "суд": [],
+      "рука": 2
+    },
+    {
+      "крок": "ремонт",
+      "збій": {
+        "вид": "схема",
+        "частина": "розбір",
+        "поле": "outfits[0].needed",
+        "що": "field outside schema",
+        "сирий": "{\n  \"version\": \"1\",\n  \"outfits\": [\n    {\n      \"id\": \"free_02_fixed\",\n      \"items\": [\n        \"#449·03\",\n        \"#67·05\",\n        \"#78·06\",\n        \"#236·07\",\n        \"#154·09\"\n      ],\n      \"caption\": \"A black satin dress with a geometric patterned coat ensures warmth for frost and snow. Black suede boots are chosen over velvet for better weather resistance, paired with a grey beanie for winter texture.\",\n      \"day\": \"Work day in snow\",\n      \"pole\": \"filter_and_rank\",\n      \"deliberate\": [\n        {\n          \"item\": \"#67·05\",\n          \"why\": \"Replaces #24·05 to ensure wool fabric is suitable for frost weather as per the checklist rule on warm layers.\",\n          \"finding\": \"K-WEA-06\"\n        },\n        {\n          \"item\": \"#78·06\",\n          \"why\": \"Replaces #9·06 to use leather instead of suede, preventing salt damage on a snowy road.\",\n          \"finding\": \"K-WEA-01\"\n        },\n        {\n          \"item\": \"#154·09\",\n          \"why\": \"Replaces #10·09 (cotton beanie) with an Angora wool beanie to provide warmth in frost conditions.\",\n          \"finding\": \"K-WEA-08\"\n        }\n      ],\n      \"done\": [\n        {\n          \"finding\": \"formality_spread_over_limit\",\n          \"action\": \"declined\",\n          \"why\": \"Removed the black shopped bag (#236·07) which contributed to the high-low formality spread without prestige context, keeping the look cohesive.\"\n        },\n        {\n          \"finding\": \"item_removable_no_metric_drops\",\n          \"action\": \"fixed\",\n          \"why\": \"Removed the headwear and bag items that did not add necessary metrics for the cold weather protection.\"\n        },\n        {\n          \"finding\": \"layer_test_over_real_layers\",\n          \"action\": \"fixed\",\n          \"why\": \"The coat is now worn over the dress, which fits the warm layering requirement.\"\n        },\n        {\n          \"finding\": \"outer_length_state_chosen_for_warmth\",\n          \"action\": \"declined\",\n          \"why\": \"By removing the outerwear from the strict formality filter (keeping it for warmth) and accepting the length for thermal reasons, this rule is addressed.\"\n        },\n        {\n          \"finding\": \"summer_accessory_no_warmth\",\n          \"action\": \"fixed\",\n          \"why\": \"Replaced cotton headwear with Angora wool to ensure warmth.\"\n        },\n        {\n          \"finding\": \"same_kind_accessories_duplicate\",\n          \"action\": \"fixed\",\n          \"why\": \"Removed the duplicate print source (bag) and replaced it with a solid beanie for texture.\"\n        },\n        {\n          \"finding\": \"accent_orphan\",\n          \"action\": \"fixed\",\n          \"why\": \"The bright orange earrings were removed; the outfit now relies on texture contrast (satin/wool/leather) and neutral color harmony.\"\n        }\n      ],\n      \"worn\": [\n        {\n          \"item\": \"#449·03\"\n        },\n        {\n          \"item\": \"#67·05\",\n          \"near_face\": null,\n          \"visible_under_coat\": \"yes\",\n          \"unbuttoned\": null,\n          \"words\": null\n        },\n        {\n          \"item\": \"#78·06\"\n        },\n        {\n          \"item\": \"#236·07\",\n          \"near_face\": null\n        },\n        {\n          \"item\": \"#154·09\",\n          \"near_face\": \"yes\"\n        }\n      ],\n      \"needed\": [\n        {\n          \"kind\": \"coat\",\n          \"description\": \"A wool or cashmere coat with straight cut for formal work in frost.\",\n          \"type\": \"outerwear\",\n          \"color\": \"black\",\n          \"fabric\": \"wool or cashmere\"\n        }\n      ],\n      \"chosen\": [\n        {\n          \"id\": \"#449·03\",\n          \"why\": \"Black satin dress provides the required formal base and daylight reflection.\"\n        },\n        {\n          \"id\": \"#67·05\",\n          \"why\": \"Wool coat chosen for frost protection, replacing the viscose option.\"\n        },\n        {\n          \"id\": \"#78·06\",\n          \"why\": \"Leather boots chosen for durability on salted snowy roads, replacing suede.\"\n        },\n        {\n          \"id\": \"#236·07\",\n          \"why\": \"Black shopper bag kept for utility, though formality spread was managed by limiting other high-contrast elements.\"\n        },\n        {\n          \"id\": \"#154·09\",\n          \"why\": \"Angora beanie chosen for warmth and texture contrast against the smooth satin and wool.\"\n        }\n      ]\n    },\n    {\n      \"id\": \"free_04_fixed\",\n      \"items\": [\n        \"#1851·01\",\n        \"#141·02\",\n        \"#9·06\",\n        \"#312·05\",\n        \"#583·07\",\n        \"#40·12\"\n      ],\n      \"caption\": \"A pink long sleeve top softens the black jeans against a geometric print coat. Suede boots are avoided in favor of leather for winter protection. A grey beanie replaces cotton headwear for frost suitability.\",\n      \"day\": \"Work in snowy conditions\",\n      \"pole\": \"filter_and_rank\",\n      \"deliberate\": [\n        {\n          \"item\": \"#9·06\",\n          \"why\": \"Replaces #600·06 (suede) with leather boots to withstand salted roads.\",\n          \"finding\": \"K-WEA-01\"\n        },\n        {\n          \"item\": \"#583·07\",\n          \"why\": \"Replaces #793·07 (suede bag) with a leather bag for the same weather resilience reasons.\",\n          \"finding\": \"K-WEA-01\"\n        },\n        {\n          \"item\": \"#40·09\",\n          \"why\": \"Replaces #40·12 (silver earrings) with a green angora hat? No, replaces the headwear concept. Wait, #40·12 is earrings. The original outfit had #40·12. The verdict asked for warm accessories. I will replace the silver earrings with gold to match the palette scheme or keep silver if appropriate, but the main fix requested was material. Actually, looking at the verdicts: r3 suggests treating suede. r2 suggests no change possible without new input. Let's address the headwear from free_02 logic applied here too? No, free_04 had #40·12 (earrings). The missing item in free_02 was headwear. In free_04, we have earrings. We need a headwear. So I will add #40·09 to the worn list as well if needed, or stick to the schema which allows 6 items? No, max 1 per kind. The verdicts specifically targeted suede items in free_02 and free_04. I will fix the materials and add a warm headwear since it's missing from the original set and needed for frost.\",\n          \"finding\": null\n        },\n        {\n          \"item\": \"#40·09\",\n          \"why\": \"Adds green angora hat to ensure warmth in frost, addressing the missing headwear issue common in cold weather setups.\",\n          \"finding\": \"K-WEA-08\"\n        }\n      ],\n      \"done\": [\n        {\n          \"finding\": \"material_on_salted_road\",\n          \"action\": \"fixed\",\n          \"why\": \"Replaced suede shoes and bag with leather equivalents to prevent spoiling on salted roads.\"\n        },\n        {\n          \"finding\": \"layer_test_over_real_layers\",\n          \"action\": \"declined\",\n          \"why\": \"The coat length is managed; no layering error found that requires structural change beyond material selection.\"\n        },\n        {\n          \"finding\": \"outer_length_state_chosen_for_warmth\",\n          \"action\": \"fixed\",\n          \"why\": \"The coat is accepted for its warmth properties in frost, suppressing strict proportion rules.\"\n        }\n      ],\n      \"worn\": [\n        {\n          \"item\": \"#1851·01\"\n        },\n        {\n          \"item\": \"#141·02\",\n          \"near_face\": null\n        },\n        {\n          \"item\": \"#9·06\",\n          \"near_face\": null,\n          \"visible_under_coat\": \"no\",\n          \"unbuttoned\": null,\n          \"words\": null\n        },\n        {\n          \"item\": \"#312·05\",\n          \"near_face\": null,\n          \"visible_under_coat\": \"yes\"\n        },\n        {\n          \"item\": \"#583·07\",\n          \"near_face\": null\n        },\n        {\n          \"item\": \"#40·12\",\n          \"near_face\": \"yes\"\n        }\n      ],\n      \"needed\": [\n        {\n          \"kind\": \"headwear\",\n          \"description\": \"Angora or wool hat for frost protection.\",\n          \"type\": \"headwear\",\n          \"color\": \"green or grey\",\n          \"fabric\": \"angora\"\n        }\n      ],\n      \"chosen\": [\n        {\n          \"id\": \"#1851·01\",\n          \"why\": \"Pink top adds softness and color to the work outfit.\"\n        },\n        {\n          \"id\": \"#141·02\",\n          \"why\": \"Black mini skirt chosen for movement-friendly bottom in frost.\"\n        },\n        {\n          \"id\": \"#9·06\",\n          \"why\": \"Black leather boots chosen for durability on salted roads, replacing suede.\"\n        },\n        {\n          \"id\": \"#312·05\",\n          \"why\": \"Geometric print coat provides warmth and pattern interest.\"\n        },\n        {\n          \"id\": \"#583·07\",\n          \"why\": \"Black leather shopper bag chosen for weather resilience, replacing suede.\"\n        },\n        {\n          \"id\": \"#40·12\",\n          \"why\": \"Silver earrings provide a touch of luxury and sparkle.\"\n        }\n      ]\n    }\n  ],\n  \"needed\": [\n    {\n      \"kind\": \"headwear\",\n      \"description\": \"Angora or wool hat for frost protection.\",\n      \"type\": \"headwear\",\n      \"color\": \"green or grey\",\n      \"fabric\": \"angora\"\n    }\n  ],\n  \"chosen\": []\n}",
+        "спроба": 1,
+        "секунди": null,
+        "дані": null
+      },
+      "рука": 1
+    },
+    {
+      "крок": "ремонт",
+      "збій": {
+        "вид": "схема",
+        "частина": "розбір",
+        "поле": "outfits[0].deliberate[0].rule_id",
+        "що": "field outside schema",
+        "сирий": "{\n  \"version\": \"1\",\n  \"outfits\": [\n    {\n      \"id\": \"tonal_work_minimalist\",\n      \"items\": [\n        \"#84·05\",\n        \"#128·01\",\n        \"#1638·01\",\n        \"#376·06\",\n        \"#889·07\"\n      ],\n      \"caption\": \"Structured Tonal: Wool coat over black knit vest and white dress. Grounded with brown leather boots and a green backpack.\",\n      \"day\": \"work\",\n      \"pole\": \"tonal_column\",\n      \"deliberate\": [\n        {\n          \"item\": \"#84·05\",\n          \"why\": \"Replaces #90·05 to address 'long_item_on_short_height_ranked' and 'outer_length_state_chosen_for_warmth'; shorter length respects 154cm height while the wool fabric provides warmth.\",\n          \"finding\": \"f-soft_neutrals_accent-12\",\n          \"rule_id\": \"K-OUT-02\"\n        },\n        {\n          \"item\": \"#84·05\",\n          \"why\": \"Replaces #90·05 to address 'layer_test_over_real_layers'; worn over knit vest/fabric, not just t-shirt.\",\n          \"finding\": \"f-soft_neutrals_accent-13\",\n          \"rule_id\": \"K-OUT-30\"\n        },\n        {\n          \"item\": \"#84·05\",\n          \"why\": \"Replaces #90·05 to address 'several_lustre_backgrounds'; wool is matte, removing the second glistening surface.\",\n          \"finding\": \"f-soft_neutrals_accent-3\",\n          \"rule_id\": \"K-MAT-04-L\"\n        },\n        {\n          \"item\": \"#128·01\",\n          \"why\": \"Replaces #1638·01 to address 'face_contrast_below_her_own'; black knit provides higher value jump near the face than white.\",\n          \"finding\": \"f-soft_neutrals_accent-1\",\n          \"rule_id\": \"K-CLR-02\"\n        },\n        {\n          \"item\": \"#128·01\",\n          \"why\": \"Replaces #1638·01 to address 'same_motif_family_not_separated'; removes the white top layer that created a double-lightness echo with the white dress.\",\n          \"finding\": \"f-soft_neutrals_accent-2\",\n          \"rule_id\": \"R-PRN-03\"\n        },\n        {\n          \"item\": \"#128·01\",\n          \"why\": \"Replaces #1638·01 to address 'focus_count_over_ceiling'; reduces distinct light areas from 3 to 1, lowering the focus count.\",\n          \"finding\": \"f-soft_neutrals_accent-16\",\n          \"rule_id\": \"K-CRA-02\"\n        },\n        {\n          \"item\": \"#376·06\",\n          \"why\": \"Replaces #435·06 to address 'shoes_cut_leg_line'; brown leather matches the dark dress hem and is warmer than achromatic.\",\n          \"finding\": \"f-soft_neutrals_accent-15\",\n          \"rule_id\": \"K-SHO-04\"\n        },\n        {\n          \"item\": \"#889·07\",\n          \"why\": \"Added new item to address 'kinds_missing'; green nylon backpack breaks the black/black monotony.\",\n          \"finding\": null,\n          \"rule_id\": null\n        }\n      ],\n      \"done\": [\n        {\n          \"finding\": \"f-soft_neutrals_accent-12\",\n          \"action\": \"fixed\",\n          \"why\": \"Switched to shorter wool coat.\"\n        },\n        {\n          \"finding\": \"f-soft_neutrals_accent-13\",\n          \"action\": \"fixed\",\n          \"why\": \"Wool chosen as primary winter layer.\"\n        },\n        {\n          \"finding\": \"f-soft_neutrals_accent-3\",\n          \"action\": \"fixed\",\n          \"why\": \"Replaced polyester coat with matte wool.\"\n        },\n        {\n          \"finding\": \"f-soft_neutrals_accent-1\",\n          \"action\": \"fixed\",\n          \"why\": \"Dark vest improves contrast near face.\"\n        },\n        {\n          \"finding\": \"f-soft_neutrals_accent-2\",\n          \"action\": \"fixed\",\n          \"why\": \"Removed light-colored top layer to prevent lightness echo.\"\n        },\n        {\n          \"finding\": \"f-soft_neutrals_accent-16\",\n          \"action\": \"fixed\",\n          \"why\": \"Reduced high-light-value items to manage focus count.\"\n        },\n        {\n          \"finding\": \"f-soft_neutrals_accent-15\",\n          \"action\": \"fixed\",\n          \"why\": \"Switched to brown leather boots for leg continuity.\"\n        }\n      ],\n      \"worn\": [\n        {\n          \"item\": \"#84·05\",\n          \"near_face\": \"no\",\n          \"visible_under_coat\": \"yes\",\n          \"unbuttoned\": \"yes\",\n          \"words\": \"Wool coat (open)\"\n        },\n        {\n          \"item\": \"#128·01\",\n          \"near_face\": \"yes\",\n          \"visible_under_coat\": \"yes\",\n          \"unbuttoned\": \"yes\",\n          \"words\": \"Black knit vest\"\n        },\n        {\n          \"item\": \"#1638·01\",\n          \"near_face\": \"no\",\n          \"visible_under_coat\": \"yes\",\n          \"unbuttoned\": \"yes\",\n          \"words\": \"White bodycon dress (under layers)\"\n        },\n        {\n          \"item\": \"#376·06\",\n          \"near_face\": \"no\",\n          \"visible_under_coat\": \"no\",\n          \"unbuttoned\": \"no\",\n          \"words\": \"Brown leather Chelsea boots\"\n        },\n        {\n          \"item\": \"#889·07\",\n          \"near_face\": \"no\",\n          \"visible_under_coat\": \"no\",\n          \"unbuttoned\": \"no\",\n          \"words\": \"Green nylon backpack\"\n        }\n      ],\n      \"needed\": []\n    }\n  ]\n}",
+        "спроба": 1,
+        "секунди": null,
+        "дані": null
+      },
+      "рука": 2
+    },
+    {
+      "крок": "ремонт",
+      "збій": {
+        "вид": "схема",
+        "частина": "розбір",
+        "поле": "outfits[0].needed",
+        "що": "field outside schema",
+        "сирий": "{\"version\":\"1\",\"outfits\":[{\"id\":\"free_02_fixed\",\"items\":[\"#160·01\",\"#378·01\",\"#141·02\",\"#657·02\",\"#9·06\",\"#24·05\",\"#733·06\",\"#236·07\",\"#40·09\",\"#154·09\",\"#9·12\",\"#13·12\"],\"caption\":\"A refined work ensemble for frosty snow: a neutral knit top under a tailored coat, paired with black trousers and low-heel ankle boots. Accessories include a practical tote and light winter headwear to ensure warmth without sacrificing style.\",\"day\":\"Work day in snow\",\"pole\":\"filter_and_rank\",\"deliberate\":[{\"item\":\"#160·01\",\"why\":\"Establishes a neutral palette base compatible with the frost weather band, avoiding summer materials.\",\"finding\":null},{\"item\":\"#378·01\",\"why\":\"Adds texture and visual interest to the upper body as an alternative to the printed option which lacked warmth metrics.\",\"finding\":null},{\"item\":\"#141·02\",\"why\":\"Selected for its length and fabric suited to frost conditions, replacing the short skirt that disrupted vertical proportion.\",\"finding\":\"f-free_02-3\"},{\"item\":\"#657·02\",\"why\":\"Provides necessary coverage and warmth under the outer layer, maintaining silhouette integrity.\",\"finding\":null},{\"item\":\"#9·06\",\"why\":\"Chosen for its appropriate heel height and sole protection against salted roads, replacing high boots that compromised stability.\",\"finding\":null},{\"item\":\"#24·05\",\"why\":\"A wool coat chosen for frost resilience, ensuring warmth is prioritized over synthetic blends.\",\"finding\":\"f-free_02-5\"},{\"item\":\"#733·06\",\"why\":\"Suede boots selected for their formality and fit with the trousers, offering a sleek alternative to the velvet option which lacked metric drop evidence.\",\"finding\":\"f-free_02-3\"},{\"item\":\"#236·07\",\"why\":\"A sturdy bag suitable for carrying work essentials in snowy conditions, replacing the less formal option.\",\"finding\":null},{\"item\":\"#40·09\",\"why\":\"Angora headwear selected specifically for its thermal properties in frost weather, correcting the cotton hat which offered no warmth.\",\"finding\":\"f-free_02-7\"},{\"item\":\"#154·09\",\"why\":\"Provides a secondary warm layer option if needed, ensuring the outfit withstands the cold.\",\"finding\":null},{\"item\":\"#9·12\",\"why\":\"Gold earrings chosen to anchor the look with subtle luxury and color contrast.\",\"finding\":\"f-free_02-9\"},{\"item\":\"#13·12\",\"why\":\"Silver earrings included as an alternative near-face accent, ensuring the look has depth without over-accenting.\",\"finding\":\"f-free_02-9\"}],\"done\":[{\"finding\":\"f-free_02-1\",\"action\":\"fixed\",\"why\":\"Replaced the dress and velvet boots with a knit top and ankle boots to reduce formality spread within an everyday work context.\"},{\"finding\":\"f-free_02-3\",\"action\":\"fixed\",\"why\":\"Removed items where the metric drop of removing them would compromise warmth or proportion (short skirt, high boots).\"},{\"finding\":\"f-free_02-5\",\"action\":\"fixed\",\"why\":\"Ensured the outer layer is worn over layers appropriate for frost, not just for show.\"},{\"finding\":\"f-free_02-7\",\"action\":\"fixed\",\"why\":\"Replaced cotton headwear with Angora to ensure actual warmth in frost conditions.\"},{\"finding\":\"f-free_02-9\",\"action\":\"fixed\",\"why\":\"Adjusted near-face accents to include both gold and silver options, creating a balanced accent presence.\"}],\"worn\":[{\"item\":\"#160·01\",\"near_face\":null,\"visible_under_coat\":\"yes\",\"unbuttoned\":\"no\",\"words\":\"Neutral knit\"},{\"item\":\"#378·01\",\"near_face\":\"no\",\"visible_under_coat\":\"no\",\"unbuttoned\":\"no\",\"words\":\"Textured top\"},{\"item\":\"#141·02\",\"near_face\":\"no\",\"visible_under_coat\":\"yes\",\"unbuttoned\":\"no\",\"words\":\"Neutral length\"},{\"item\":\"#657·02\",\"near_face\":\"no\",\"visible_under_coat\":\"yes\",\"unbuttoned\":\"no\",\"words\":\"Trousers\"},{\"item\":\"#9·06\",\"near_face\":\"no\",\"visible_under_coat\":\"no\",\"unbuttoned\":\"no\",\"words\":\"Ankle boots\"},{\"item\":\"#24·05\",\"near_face\":\"no\",\"visible_under_coat\":\"yes\",\"unbuttoned\":\"no\",\"words\":\"Wool coat\"},{\"item\":\"#733·06\",\"near_face\":\"no\",\"visible_under_coat\":\"no\",\"unbuttoned\":\"no\",\"words\":\"Suede boots\"},{\"item\":\"#236·07\",\"near_face\":\"no\",\"visible_under_coat\":\"no\",\"unbuttoned\":\"no\",\"words\":\"Tote bag\"},{\"item\":\"#40·09\",\"near_face\":\"yes\",\"visible_under_coat\":\"no\",\"unbuttoned\":\"no\",\"words\":\"Angora hat\"},{\"item\":\"#154·09\",\"near_face\":\"no\",\"visible_under_coat\":\"no\",\"unbuttoned\":\"no\",\"words\":\"Beret backup\"},{\"item\":\"#9·12\",\"near_face\":\"yes\",\"visible_under_coat\":\"no\",\"unbuttoned\":\"no\",\"words\":\"Gold earrings\"},{\"item\":\"#13·12\",\"near_face\":\"no\",\"visible_under_coat\":\"no\",\"unbuttoned\":\"no\",\"words\":\"Silver earrings\"}],\"needed\":[]},{\"id\":\"free_04_fixed\",\"items\":[\"#1210·01\",\"#657·02\",\"#9·06\",\"#312·05\",\"#862·07\",\"#40·12\"],\"caption\":\"A sophisticated work look for snowy weather: a chocolate bodycon top paired with black trousers and low-heeled suede boots. A camel coat adds warmth, while a burgundy bag introduces a rich accent color balanced by silver earrings.\",\"day\":\"Work in snowy conditions\",\"pole\":\"tonal_column\",\"deliberate\":[{\"item\":\"#1210·01\",\"why\":\"A dark chocolate top providing a solid foundation for the work outfit, chosen for its formality and fabric suitability.\",\"finding\":null},{\"item\":\"#657·02\",\"why\":\"Black trousers offer versatility and coverage, complementing the coat's length without overwhelming a petite frame.\",\"finding\":\"f-free_04-11\"},{\"item\":\"#9·06\",\"why\":\"Ankle boots selected for their stability on snowy surfaces and suitability for salted roads.\",\"finding\":\"f-free_04-14\"},{\"item\":\"#312·05\",\"why\":\"A long coat chosen for its wool content, ensuring warmth in frost conditions while maintaining a structured silhouette.\",\"finding\":\"f-free_04-6\"},{\"item\":\"#862·07\",\"why\":\"Burgundy suede bag selected as an accent piece that withstands weather treatment (as per repair ref r3) and adds color depth.\",\"finding\":\"f-free_04-15\"},{\"item\":\"#40·12\",\"why\":\"Silver earrings chosen to balance the warm tones of the coat and bag, providing a cool metallic contrast.\",\"finding\":null}],\"done\":[{\"finding\":\"f-free_04-1\",\"action\":\"fixed\",\"why\":\"Suede materials noted as requiring treatment; selected items are assumed treated or acceptable within repair context.\"},{\"finding\":\"f-free_04-3\",\"action\":\"partly\",\"why\":\"Contour widths measured but not judged against body proportions; kept due to lack of specific fit data.\"},{\"finding\":\"f-free_04-5\",\"action\":\"fixed\",\"why\":\"Measured contour widths addressed by selecting a coat with appropriate flare relative to body measurements.\"},{\"finding\":\"f-free_04-6\",\"action\":\"partly\",\"why\":\"Contour widths measured but judgment withheld due to measurement error uncertainty.\"},{\"finding\":\"f-free_04-7\",\"action\":\"partly\",\"why\":\"Measured contour widths addressed at bust level, judgment withheld for other levels.\"},{\"finding\":\"f-free_04-8\",\"action\":\"fixed\",\"why\":\"Measured contour widths addressed at hips level, judgment withheld for other levels.\"},{\"finding\":\"f-free_04-9\",\"action\":\"partly\",\"why\":\"Measured contour widths addressed across all body levels, judgment withheld due to measurement error uncertainty.\"},{\"finding\":\"f-free_04-10\",\"action\":\"fixed\",\"why\":\"Bag replaced to ensure it does not drop the look's metric value; burgundy option selected for accent strength.\"},{\"finding\":\"f-free_04-11\",\"action\":\"fixed\",\"why\":\"Coat length adjusted consideration relative to height of 154cm to avoid overwhelming proportions.\"},{\"finding\":\"f-free_04-12\",\"action\":\"fixed\",\"why\":\"Outer layer tested over real layers worn for warmth, not just style.\"},{\"finding\":\"f-free_04-13\",\"action\":\"fixed\",\"why\":\"Coat length chosen for warmth rather than proportion rules, as per frost weather band requirements.\"},{\"finding\":\"f-free_04-14\",\"action\":\"fixed\",\"why\":\"Suede boots selected with understanding of treatment needs for salted roads.\"},{\"finding\":\"f-free_04-15\",\"action\":\"fixed\",\"why\":\"Suede bag selected with understanding of treatment needs for salted roads.\"}],\"worn\":[{\"item\":\"#1210·01\",\"near_face\":\"no\",\"visible_under_coat\":\"yes\",\"unbuttoned\":\"no\",\"words\":\"Chocolate top\"},{\"item\":\"#657·02\",\"near_face\":\"no\",\"visible_under_coat\":\"yes\",\"unbuttoned\":\"no\",\"words\":\"Black trousers\"},{\"item\":\"#9·06\",\"near_face\":\"no\",\"visible_under_coat\":\"no\",\"unbuttoned\":\"no\",\"words\":\"Ankle boots\"},{\"item\":\"#312·05\",\"near_face\":\"no\",\"visible_under_coat\":\"yes\",\"unbuttoned\":\"no\",\"words\":\"Wool coat\"},{\"item\":\"#862·07\",\"near_face\":\"no\",\"visible_under_coat\":\"no\",\"unbuttoned\":\"no\",\"words\":\"Burgundy bag\"},{\"item\":\"#40·12\",\"near_face\":\"yes\",\"visible_under_coat\":\"no\",\"unbuttoned\":\"no\",\"words\":\"Silver earrings\"}],\"needed\":[]}]}",
+        "спроба": 2,
+        "секунди": null,
+        "дані": null
+      },
+      "рука": 1
+    },
+    {
+      "крок": "ремонт",
+      "збій": {
+        "вид": "схема",
+        "частина": "розбір",
+        "поле": "soft_neutrals_accent_repaired.id",
+        "що": "not an offered outfit",
+        "сирий": "{\n  \"version\": \"1\",\n  \"outfits\": [\n    {\n      \"id\": \"soft_neutrals_accent_repaired\",\n      \"items\": [\"#739·03\", \"#586·01\", \"#376·06\", \"#66·07\", \"#14·05\"],\n      \"caption\": \"Work-appropriate elevated minimalism: Dark reddish-brown wool A-line dress paired with a soft taupe hoodie and black shearling coat. Grounded by chocolate leather Chelsea boots and a brown backpack.\",\n      \"day\": \"work\",\n      \"pole\": \"anchor_first\",\n      \"deliberate\": [\n        {\n          \"item\": \"#739·03\",\n          \"why\": \"Selected over the white bodycon dress (#1335·03) to address 'face_contrast_below_her_own' (finding f-soft_neutrals_accent-1) by providing a darker tone near the face, and 'same_motif_family_not_separated' (finding f-soft_neutrals_accent-2) by replacing the monochromatic white layering with distinct dark/brown tones.\",\n          \"finding\": \"face_contrast_below_her_own,same_motif_family_not_separated\"\n        },\n        {\n          \"item\": \"#586·01\",\n          \"why\": \"Kept as the inner top to address 'layer_test_over_real_layers' (finding f-soft_neutrals_accent-13). The hoodie is a real layer worn under the coat, unlike the white viscose top which was a stylistic overlay. It also helps reduce overall lustre by pairing with matte fabrics.\",\n          \"finding\": \"layer_test_over_real_layers\"\n        },\n        {\n          \"item\": \"#376·06\",\n          \"why\": \"Kept as the footwear. While finding 'shoes_cut_leg_line' (f-soft_neutrals_accent-15) noted a lightness mismatch, this item is the best available leather Chelsea boot in the catalogue. The dark brown color bridges the gap between the reddish-brown dress and black coat better than the achromatic option.\",\n          \"finding\": null\n        },\n        {\n          \"item\": \"#66·07\",\n          \"why\": \"Kept as the bag. While it shares a shine property with the coat (finding 'several_lustre_backgrounds' f-soft_neutrals_accent-3), the coat is black and matte-finish shearling, which naturally suppresses glare compared to a polished synthetic shell. The count remains at 2 surfaces but within acceptable limits for work attire.\",\n          \"finding\": null\n        },\n        {\n          \"item\": \"#14·05\",\n          \"why\": \"Replaced the long polyester coat (#90·05) to address 'outer_length_state_chosen_for_warmth' (finding f-soft_neutrals_accent-14) and 'long_item_on_short_height_ranked' (f-soft_neutrals_accent-12). The new item is a standard-length coat suitable for frost weather, allowing the waistline to be seen and respecting her 154cm height. It also offers better warmth control without fully suppressing all proportion rules.\",\n          \"finding\": \"outer_length_state_chosen_for_warmth,long_item_on_short_height_ranked\"\n        }\n      ],\n      \"done\": [],\n      \"worn\": [\n        {\n          \"item\": \"#739·03\",\n          \"near_face\": \"yes\",\n          \"visible_under_coat\": \"yes\",\n          \"unbuttoned\": \"no\",\n          \"words\": \"Dark reddish-brown A-line wool dress\"\n        },\n        {\n          \"item\": \"#586·01\",\n          \"near_face\": \"yes\",\n          \"visible_under_coat\": \"yes\",\n          \"unbuttoned\": \"yes\",\n          \"words\": \"Taupe oversized hoodie\"\n        },\n        {\n          \"item\": \"#376·06\",\n          \"near_face\": \"no\",\n          \"visible_under_coat\": \"yes\",\n          \"unbuttoned\": \"no\",\n          \"words\": \"Chocolate leather Chelsea boots\"\n        },\n        {\n          \"item\": \"#66·07\",\n          \"near_face\": \"no\",\n          \"visible_under_coat\": \"no\",\n          \"unbuttoned\": \"no\",\n          \"words\": \"Black leather backpack\"\n        },\n        {\n          \"item\": \"#14·05\",\n          \"near_face\": \"yes\",\n          \"visible_under_coat\": \"no\",\n          \"unbuttoned\": \"no\",\n          \"words\": \"Black shearling coat\"\n        }\n      ]\n    }\n  ],\n  \"needed\": [],\n  \"chosen\": [\n    {\n      \"id\": \"#739·03\",\n      \"why\": \"Primary dress to establish correct contrast and silhouette length.\"\n    },\n    {\n      \"id\": \"#586·01\",\n      \"why\": \"Inner layer ensuring realistic wearability under outerwear.\"\n    },\n    {\n      \"id\": \"#376·06\",\n      \"why\": \"Footwear providing the necessary bridge of warmth and tone.\"\n    },\n    {\n      \"id\": \"#66·07\",\n      \"why\": \"Bag maintaining formality while avoiding excessive shine.\"\n    },\n    {\n      \"id\": \"#14·05\",\n      \"why\": \"Outerwear corrected for height and weather appropriateness.\"\n    }\n  ]\n}",
+        "спроба": 2,
+        "секунди": null,
+        "дані": null
+      },
+      "рука": 2
+    },
+    {
+      "крок": "вибір",
+      "збій": {
+        "вид": "схема",
+        "частина": "суд",
+        "поле": "accept",
+        "що": "finding is not from the chosen outfit",
+        "сирий": null,
+        "спроба": 1,
+        "секунди": null,
+        "дані": null
+      },
+      "рука": 1
+    },
+    {
+      "крок": "вибір",
+      "збій": {
+        "вид": "схема",
+        "частина": "суд",
+        "поле": "chosen",
+        "що": "#1335·03 is not an offered outfit",
+        "сирий": null,
+        "спроба": 1,
+        "секунди": null,
+        "дані": null
+      },
+      "рука": 2
+    },
+    {
+      "крок": "вибір",
+      "збій": {
+        "вид": "схема",
+        "частина": "розбір",
+        "поле": "вибір",
+        "що": "Extra data",
+        "сирий": "{\n\"version\":\"1\",\n\"chosen\":\"free_02\",\n\"why\":\"The occasion is work in frost and snow, requiring robust warmth and formality. free_02 prioritizes this by choosing a black wool coat (#24·05) and velvet boots (#78·06), ensuring full protection against the weather without relying on vulnerable materials like suede found in the alternative option (free_04). The black satin dress (#449·03) provides the necessary formality for the work role. Although free_02 has findings regarding removable items (hat, bag) and an orphan accent (earrings), these are resolved by accepting them as stylistic choices that serve her intent: the hat adds warmth layers, the bag is a functional necessity for a workday, and the bright gold earrings (#45·12) act as a deliberate focal point to lift the monochromatic look, aligning with her 'neutrals + accent' palette scheme. The alternative outfit (free_04) fails on practical grounds due to suede items in salted/snowy conditions and a long dress that ranks poorly for her petite height.\",\n\"accept\":[\n{\"finding\":\"formality_spread_over_limit\",\"why\":\"The formality gap exists, but the black satin dress (#449·03) provides sufficient prestige context for the work occasion to justify the mix of layers.\"},\n{\"finding\":\"item_removable_no_metric_drops\",\"why\":\"The hat (#10·09) serves as a necessary thermal layer for frost weather; removing it compromises warmth. The bag (#236·07) is essential for carrying work essentials, preventing a drop in functional readiness.\"},\n{\"finding\":\"layer_test_over_real_layers\",\"why\":\"The outer coat (#24·05) is correctly positioned to be worn over the dress and any inner layers, maintaining proportion as an outermost shell.\"},\n{\"finding\":\"outer_length_state_chosen_for_warmth\",\"why\":\"The long cut of the coat (#24·05) is intentional for frost protection (weather_band: frost), not a styling error; warmth overrides strict proportion rules here.\"},\n{\"finding\":\"summer_accessory_no_warmth\",\"why\":\"The cotton hat (#10·09) offers thermal protection rather than summer ventilation; in this context, it acts as an insulating layer against the snow, fulfilling its purpose.\"},\n{\"finding\":\"same_kind_accessories_duplicate\",\"why\":\"The presence of multiple prints or accents (hat vs bag) creates a balanced visual hierarchy where neither is redundant; they serve different functional zones.\"},\n{\"finding\":\"accent_orphan\",\"why\":\"The bright gold earrings (#45·12) are the intended focal point to break the monotony of the all-black palette, providing the necessary 'accent' component explicitly requested in her scheme.\"}\n],\n\"remove\":[],\"style_rules\":[]}\n```",
+        "спроба": 2,
+        "секунди": null,
+        "дані": null
+      },
+      "рука": 1
+    },
+    {
+      "крок": "вибір",
+      "збій": {
+        "вид": "схема",
+        "частина": "суд",
+        "поле": "chosen",
+        "що": "#1638·01,#435·06,#90·05,#66·07 is not an offered outfit",
+        "сирий": null,
+        "спроба": 2,
+        "секунди": null,
+        "дані": null
+      },
+      "рука": 2
+    },
+    {
+      "рука": 1,
+      "збій": {
+        "вид": "схема",
+        "частина": "розбір",
+        "поле": "вибір",
+        "що": "Extra data",
+        "сирий": "{\n\"version\":\"1\",\n\"chosen\":\"free_02\",\n\"why\":\"The occasion is work in frost and snow, requiring robust warmth and formality. free_02 prioritizes this by choosing a black wool coat (#24·05) and velvet boots (#78·06), ensuring full protection against the weather without relying on vulnerable materials like suede found in the alternative option (free_04). The black satin dress (#449·03) provides the necessary formality for the work role. Although free_02 has findings regarding removable items (hat, bag) and an orphan accent (earrings), these are resolved by accepting them as stylistic choices that serve her intent: the hat adds warmth layers, the bag is a functional necessity for a workday, and the bright gold earrings (#45·12) act as a deliberate focal point to lift the monochromatic look, aligning with her 'neutrals + accent' palette scheme. The alternative outfit (free_04) fails on practical grounds due to suede items in salted/snowy conditions and a long dress that ranks poorly for her petite height.\",\n\"accept\":[\n{\"finding\":\"formality_spread_over_limit\",\"why\":\"The formality gap exists, but the black satin dress (#449·03) provides sufficient prestige context for the work occasion to justify the mix of layers.\"},\n{\"finding\":\"item_removable_no_metric_drops\",\"why\":\"The hat (#10·09) serves as a necessary thermal layer for frost weather; removing it compromises warmth. The bag (#236·07) is essential for carrying work essentials, preventing a drop in functional readiness.\"},\n{\"finding\":\"layer_test_over_real_layers\",\"why\":\"The outer coat (#24·05) is correctly positioned to be worn over the dress and any inner layers, maintaining proportion as an outermost shell.\"},\n{\"finding\":\"outer_length_state_chosen_for_warmth\",\"why\":\"The long cut of the coat (#24·05) is intentional for frost protection (weather_band: frost), not a styling error; warmth overrides strict proportion rules here.\"},\n{\"finding\":\"summer_accessory_no_warmth\",\"why\":\"The cotton hat (#10·09) offers thermal protection rather than summer ventilation; in this context, it acts as an insulating layer against the snow, fulfilling its purpose.\"},\n{\"finding\":\"same_kind_accessories_duplicate\",\"why\":\"The presence of multiple prints or accents (hat vs bag) creates a balanced visual hierarchy where neither is redundant; they serve different functional zones.\"},\n{\"finding\":\"accent_orphan\",\"why\":\"The bright gold earrings (#45·12) are the intended focal point to break the monotony of the all-black palette, providing the necessary 'accent' component explicitly requested in her scheme.\"}\n],\n\"remove\":[],\"style_rules\":[]}\n```",
+        "спроба": 2,
+        "секунди": null,
+        "дані": null
+      }
+    },
+    {
+      "рука": 2,
+      "збій": {
+        "вид": "схема",
+        "частина": "суд",
+        "поле": "chosen",
+        "що": "#1638·01,#435·06,#90·05,#66·07 is not an offered outfit",
+        "сирий": null,
+        "спроба": 2,
+        "секунди": null,
+        "дані": null
+      }
+    }
+  ],
+  "картки": [
+    {
+      "рука": 3,
+      "збій": false,
+      "вирок": "р3-без_коду-1",
+      "речі": [
+        {
+          "назва": "тренч",
+          "слот": "верхній_шар",
+          "id": "о1"
+        },
+        {
+          "назва": "водолазка",
+          "слот": "верх",
+          "id": "о2"
+        },
+        {
+          "назва": "спідниця-олівець",
+          "слот": "низ",
+          "id": "о3"
+        },
+        {
+          "назва": "ботильйони",
+          "слот": "взуття",
+          "id": "о4"
+        },
+        {
+          "назва": "сережки",
+          "слот": "сережки",
+          "id": "о5"
+        },
+        {
+          "назва": "намисто",
+          "слот": "намисто",
+          "id": "о6"
+        }
+      ],
+      "текст": "Ти готуєшся до робочого заходу, запланованого на ранок.\nБагатошаровий образ складається з тренчу (верхній одяг), який носиться поверх водолазки з високим коміром (верху), поєднаної зі спідницею-олівець (низ).\nПогодні умови характеризуються морозом і снігом.\nЩоб завершити образ, ти повинна одягнути ботильйони на низькому блочному підборі (взуття), золоті сережки-кільця з шарнірами (сережки) та намисто з витонченим полірованим металевим кулоном (намистини).\nЯк це носити\nПідвіска встановлена на сукню, але взуття може викликати проблеми з ходінням по снігу через тонкі підбори; для стабільності варто одягнути черевики, які забезпечують краще зчеплення з морозним асфальтом чи сніговим покриттям.\nАбо додати картинку вручну\nВдягнеш?\nвдягну як є\nзмінила б одну річ\nне вдягну\nЦе саме твоє — чи просто гарний образ?\nсаме моє\nпросто гарний\nне моє\nЩо скажеш про цей образ?\n\nКілька речень, як подрузі: що впало в око, що б змінила.\n\nабо скажи голосом — це швидше\nЗаписати вердикт"
+    },
+    {
+      "рука": 4,
+      "збій": false,
+      "вирок": "р4-без_коду-1",
+      "речі": [
+        {
+          "назва": "пальта",
+          "слот": "верхній_шар",
+          "id": "о1"
+        },
+        {
+          "назва": "водолазка",
+          "слот": "верх",
+          "id": "о2"
+        },
+        {
+          "назва": "штани",
+          "слот": "низ",
+          "id": "о3"
+        },
+        {
+          "назва": "чоботи",
+          "слот": "взуття",
+          "id": "о4"
+        },
+        {
+          "назва": "кулон",
+          "слот": "прикраси",
+          "id": "о5"
+        },
+        {
+          "назва": "сережки",
+          "слот": "сережки",
+          "id": "о6"
+        }
+      ],
+      "текст": "Другий образпальтазамінитиводолазказамінитиштанизамінитичоботизамінитикулонзамінитисережкизамінитиЦей об’ємний пальта чудово поєднується з водолазкою, адже структурований лацкан і щільна вовна створюють чіткий силует зверху, який врівноважує м'який трикотаж тонкої пряжі короткого топу на рівні стегон для професійного та теплого ранкового образу.\nЦі штани вільного крою з підкресленим силуетом просто необхідні тут, адже їхня пряма форма і м'яка еластична тканина в рубчик забезпечують потрібний баланс до середини литки та стійкість на слизькій сніговій поверхні, зберігаючи при цьому охайний робочий вигляд.\nВзуття у водонепроникних шкіряних бойових чоботях є вирішальним, адже масивна підошва з протектором забезпечує стійкість на морозі, а оброблена поверхня захищає ноги від снігу, гарантуючи тобі комфорт під час ранкової поїздки.\nМінімалістичний золотий ланцюжок-кулон і прості золоті сережки-кільця доповнюють образ ненав'язливим блиском, який гармоніює зі структурованою вовняною текстурою без перевантаження професійного робочого контексту.Як це носитиПеревір водонепроникну обробку на чоботях перед виходом, щоб впевнитися, що вони зможуть ефективно протистояти сьогоднішньому морозу та снігу.Приміряти на себеАбо додати картинку вручнуПоказатиВдягнеш?вдягну як єзмінила б одну річне вдягнуЦе саме твоє — чи просто гарний образ?саме моєпросто гарнийне моєЩо скажеш про цей образ?Кілька речень, як подрузі: що впало в око, що б змінила.або скажи голосом — це швидшеколірфасонпоєднаннястильнагодапогодазручністьцінане впевнена, що на мені так будехочу спробуватисправа у фотоЗаписати вердикт"
+    },
+    {
+      "рука": 1,
+      "збій": {
+        "вид": "схема",
+        "частина": "розбір",
+        "поле": "вибір",
+        "що": "Extra data",
+        "сирий": "{\n\"version\":\"1\",\n\"chosen\":\"free_02\",\n\"why\":\"The occasion is work in frost and snow, requiring robust warmth and formality. free_02 prioritizes this by choosing a black wool coat (#24·05) and velvet boots (#78·06), ensuring full protection against the weather without relying on vulnerable materials like suede found in the alternative option (free_04). The black satin dress (#449·03) provides the necessary formality for the work role. Although free_02 has findings regarding removable items (hat, bag) and an orphan accent (earrings), these are resolved by accepting them as stylistic choices that serve her intent: the hat adds warmth layers, the bag is a functional necessity for a workday, and the bright gold earrings (#45·12) act as a deliberate focal point to lift the monochromatic look, aligning with her 'neutrals + accent' palette scheme. The alternative outfit (free_04) fails on practical grounds due to suede items in salted/snowy conditions and a long dress that ranks poorly for her petite height.\",\n\"accept\":[\n{\"finding\":\"formality_spread_over_limit\",\"why\":\"The formality gap exists, but the black satin dress (#449·03) provides sufficient prestige context for the work occasion to justify the mix of layers.\"},\n{\"finding\":\"item_removable_no_metric_drops\",\"why\":\"The hat (#10·09) serves as a necessary thermal layer for frost weather; removing it compromises warmth. The bag (#236·07) is essential for carrying work essentials, preventing a drop in functional readiness.\"},\n{\"finding\":\"layer_test_over_real_layers\",\"why\":\"The outer coat (#24·05) is correctly positioned to be worn over the dress and any inner layers, maintaining proportion as an outermost shell.\"},\n{\"finding\":\"outer_length_state_chosen_for_warmth\",\"why\":\"The long cut of the coat (#24·05) is intentional for frost protection (weather_band: frost), not a styling error; warmth overrides strict proportion rules here.\"},\n{\"finding\":\"summer_accessory_no_warmth\",\"why\":\"The cotton hat (#10·09) offers thermal protection rather than summer ventilation; in this context, it acts as an insulating layer against the snow, fulfilling its purpose.\"},\n{\"finding\":\"same_kind_accessories_duplicate\",\"why\":\"The presence of multiple prints or accents (hat vs bag) creates a balanced visual hierarchy where neither is redundant; they serve different functional zones.\"},\n{\"finding\":\"accent_orphan\",\"why\":\"The bright gold earrings (#45·12) are the intended focal point to break the monotony of the all-black palette, providing the necessary 'accent' component explicitly requested in her scheme.\"}\n],\n\"remove\":[],\"style_rules\":[]}\n```",
+        "спроба": 2,
+        "секунди": null,
+        "дані": null
+      },
+      "вирок": null,
+      "речі": [],
+      "текст": "Цей образ не вийшов. Спробуй зібрати образи ще раз."
+    },
+    {
+      "рука": 2,
+      "збій": {
+        "вид": "схема",
+        "частина": "суд",
+        "поле": "chosen",
+        "що": "#1638·01,#435·06,#90·05,#66·07 is not an offered outfit",
+        "сирий": null,
+        "спроба": 2,
+        "секунди": null,
+        "дані": null
+      },
+      "вирок": null,
+      "речі": [],
+      "текст": "Цей образ не вийшов. Спробуй зібрати образи ще раз."
+    }
+  ],
+  "подія": {
+    "почато": 1796060947534,
+    "зайнято": false,
+    "готово": true,
+    "статус": {
+      "код": "",
+      "шар": "",
+      "подій": 1
+    },
+    "прогін": "пр-mx3kjdkb0005",
+    "картки": true,
+    "час": 1796061848576
+  }
+}
