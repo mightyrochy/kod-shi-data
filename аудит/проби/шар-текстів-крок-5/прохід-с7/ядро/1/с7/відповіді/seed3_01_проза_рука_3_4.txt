@@ -1,0 +1,21 @@
+── ПРОМПТ (2392 симв.) ──
+{"task": {"role": "You are a personal stylist. Put together one outfit for her case.", "rules": ["Items one per line, garments first, then shoes and accessories: what it is, cut, length, color with its hex code, fabric.", "An outer layer only when the weather needs it; in the warm or hot band there is none.", "Last, why this outfit works, in 3–4 sentences."], "limits": ["Do not name lightness numbers, body measurements or height in numbers, or body-type labels, and do not say you had limits.", "The answer is plain text laid out as the rules say, not JSON."], "language": "English", "answer": "OUTFIT_TEXT", "input": ["\"case\" — her case: the occasion, where and when, the weather, the dress code, her wishes and refusals — as codes, her own words as quotes; do not take an item that goes against her refusals or her words", "\"goal_zones\" — the body zones she wants to draw the eye away from, with any goal; keep these zones quiet; the rest of the look follows goal", "\"person\" — facts about her from her photo and measurements, without conclusions: colors in hex (one per measurement), sizes in cm"]}, "case": {"goal": {"value": "express", "source": "форма"}, "goal_priorities": "unknown", "goal_zones": "unknown", "intent": [], "wishes": "unknown", "refusals": "unknown", "jewelry": "unknown", "palette_scheme": "unknown", "named_items": [], "day": {"occasion": {"value": "theatre", "source": "форма"}, "role": "unknown", "month": "unknown", "weekday": "unknown", "weather_band": {"value": "frost", "source": "форма"}, "wind_band": "unknown", "precipitation": {"value": "none", "source": "форма"}, "formality": {"value": [7, 7], "source": "форма"}, "movement": "unknown", "walk_min": "unknown", "surface": "unknown", "duration_hours": "unknown", "season": {"value": "autumn", "source": "дата"}, "formality_range": {"value": [8, 8], "source": "код", "from": ["formality", "stages.part_of_day"]}, "light": {"value": "evening", "source": "код", "from": ["stages.part_of_day"]}, "salt": "unknown", "stages": [{"place": "unknown", "outdoors": "unknown", "part_of_day": "evening", "source": "форма"}], "unknown": ["role", "month", "weekday", "wind_band", "movement", "walk_min", "surface", "duration_hours", "salt"]}}, "person": {"skin_hex": "#caa38d", "hair_hex": "#221f1c", "eyes_hex": "#5d6088", "height_cm": 168, "girths_cm": {"shoulders": 98, "bust": 92, "waist": 74, "hips": 99}}}
+
+── ВІДПОВІДЬ (1465 симв., 6.5 с, HTTP 200) ──
+Black velvet midi dress, fitted bodice with a softly flared skirt, V-neckline, long sleeves, hem just below the knee, in deep midnight navy #1f2340, matte stretch velvet
+
+Tailored wool-crepe coat, single-breasted, slightly nipped waist, knee-to-mid-calf length, in charcoal plum #3d2b3e, brushed wool with a satin-lined interior
+
+Sheer opaque tights, in smoky black #1c1a1d, 50-denier microfiber
+
+Pointed-toe ankle boots, block heel about 6 cm, in black #151515, smooth leather with a lined interior for frost
+
+Structured top-handle clutch with a detachable chain, small, in antique gold #b08d57, smooth leather
+
+Drop earrings, medium length, in brushed gold #c9a45c, metal with small blue-violet glass stones echoing #5d6088
+
+Soft scarf, wide and draped loosely at the neck, in dusty periwinkle #8a8cb8, fine merino-silk blend
+
+Leather gloves, wrist length, in black #151515, cashmere-lined leather
+
+Why this outfit works: The deep midnight navy velvet suits an evening at the theatre and sets a polished, dressy tone that fits the formality of the occasion. Its rich color sits well with your dark hair and warm skin, while the periwinkle scarf and glass stones pick up the blue-violet of your eyes, which lets your personal style come through. The wool coat, lined boots, gloves and scarf cover the frost, and the tidy coat shape keeps the look elegant on the walk in and out. Gold accents add a little shine for the evening without making the outfit feel heavy.
