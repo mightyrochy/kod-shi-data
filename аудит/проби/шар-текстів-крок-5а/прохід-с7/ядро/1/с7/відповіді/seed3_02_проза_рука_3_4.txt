@@ -1,0 +1,21 @@
+── ПРОМПТ (2089 симв.) ──
+{"task": {"role": "You are a personal stylist. Put together one outfit for her case.", "rules": ["Items one per line, garments first, then shoes and accessories: what it is, cut, length, color with its hex code, fabric.", "An outer layer only when the weather needs it; in the warm or hot band there is none.", "Last, why this outfit works, in 3–4 sentences."], "limits": ["Do not name lightness numbers, body measurements or height in numbers, or body-type labels, and do not say you had limits.", "The answer is plain text laid out as the rules say, not JSON."], "language": "English", "answer": "OUTFIT_TEXT", "input": ["\"case\" — her case: the occasion, where and when, the weather, the dress code, her wishes and refusals — as codes, her own words as quotes; do not take an item that goes against her refusals or her words", "\"goal_zones\" — the body zones she wants to draw the eye away from, with any goal; keep these zones quiet; the rest of the look follows goal"]}, "case": {"goal": {"value": "express", "source": "форма"}, "goal_priorities": "unknown", "goal_zones": "unknown", "intent": [], "wishes": "unknown", "refusals": "unknown", "jewelry": "unknown", "palette_scheme": "unknown", "named_items": [], "day": {"occasion": {"value": "theatre", "source": "форма"}, "role": "unknown", "month": "unknown", "weekday": "unknown", "weather_band": {"value": "frost", "source": "форма"}, "wind_band": "unknown", "precipitation": {"value": "none", "source": "форма"}, "formality": {"value": [7, 7], "source": "форма"}, "movement": "unknown", "walk_min": "unknown", "surface": "unknown", "duration_hours": "unknown", "season": {"value": "autumn", "source": "дата"}, "formality_range": {"value": [8, 8], "source": "код", "from": ["formality", "stages.part_of_day"]}, "light": {"value": "evening", "source": "код", "from": ["stages.part_of_day"]}, "salt": "unknown", "stages": [{"place": "unknown", "outdoors": "unknown", "part_of_day": "evening", "source": "форма"}], "unknown": ["role", "month", "weekday", "wind_band", "movement", "walk_min", "surface", "duration_hours", "salt"]}}}
+
+── ВІДПОВІДЬ (1290 симв., 6.3 с, HTTP 200) ──
+Wool crepe dress, fit-and-flare, knee-length to just below the knee, deep burgundy (#6D1F2F), long sleeves with a softly draped neckline
+
+Sheer-to-opaque tights, 40 denier, close to skin in a smoky plum-black (#2B1B22), knit
+
+Heeled ankle boots, almond toe, block heel of moderate height, black (#1A1A1A), smooth leather with a soft sheen
+
+Long tailored coat, single-breasted, hem just below the knee, deep charcoal (#36393F), wool-cashmere blend
+
+Soft scarf, wide and generous, draped loosely, muted rose-taupe (#B08D94), fine merino wool
+
+Small structured clutch with a chain strap, black (#1A1A1A), smooth leather
+
+Leather gloves, wrist length, black (#1A1A1A), lined in silk
+
+Drop earrings, small and sculptural, antique gold tone (#B8913F), metal
+
+Why this outfit works: The burgundy dress carries the evening-at-the-theatre formality with richness and a clear sense of personal style, so the look expresses her without trying too hard. The flared skirt and draped neckline add movement and a touch of drama that suit a night out. The dark tights and boots keep the line continuous and polished, and the long wool coat, scarf and gloves keep her properly warm in frost while staying elegant. Gold earrings and the rose-taupe scarf give small, deliberate accents against the deep tones.
