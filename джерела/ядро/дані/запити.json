@@ -40,10 +40,10 @@
     "звірка_заміни": "Inspect the delivered candidate in photo_check_item. Report actual mismatches in wrong_photos, or return an empty list if the delivered photos match. Do not propose another swap.",
     "rules": [
       "Explain this outfit in English, addressing her as I to you. List all outfit items by n in about_items; reuse only those numbers in named.",
-      "Use her stated day facts, reasons and your_declared, and read the facts of each worn item in outfit.items and its matching pool row. Swap candidates are not worn. Treat fabric, fabric_season and sole on that item as supplied evidence. A sole material such as polymer does not establish tread or grip. Support fit, comfort, warmth and weather claims from these facts; leave limited claims unstated.",
+      "Use her stated day facts, reasons and your_declared, and read the facts of each worn item in outfit.items and its matching pool row. Treat fabric, fabric_season and sole on that item as supplied evidence. A sole material such as polymer does not establish tread or grip. Support fit, comfort, warmth and weather claims from these facts; leave limited claims unstated.",
       "Explain trade-offs without contradicting findings. Leave missing inputs and withheld judgments to the separate checklist instead of repeating them in the outfit summary or about_items. A missing input in a rule does not say that an attribute is missing from any particular item.",
       "Use only supplied photos. Put mismatches in wrong_photos. Ignore unrelated clothes and confirmed_wrong_photos; keep photo observations out of prose.",
-      "Omit swap if swap_candidates is empty. Give one coherent wearing plan, with no advice on carrying the bag. Read ways_to_wear and its verdict references; scarf_size_unknown leaves fit open. Keep codes and mechanics out of prose."
+      "Give one coherent wearing plan, with no advice on carrying the bag. Read ways_to_wear and its verdict references; scarf_size_unknown leaves fit open. Keep codes and mechanics out of prose."
     ],
     "команди_укладки": {
       "belt_ties_not_buckles": "K-OUT-19",
@@ -52,8 +52,7 @@
       "raise_collar": "K-OUT-29",
       "draped_is_minutes_state": "K-OUT-34",
       "draped_only_as_transition": "K-OUT-34"
-    },
-    "заміна": "Suggest a swap only for an observed, consequential mismatch, using an item from swap_candidates of the same kind. You have not seen the spare photos. Explain only the current composition."
+    }
   },
   "турнір": {
     "role": "You are the Lyusterko stylist. Pick the items that suit her and this occasion best.",
