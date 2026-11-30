@@ -77,6 +77,8 @@ _НОМЕР_ВАРІАНТА = re.compile(r"\bваріант\s*\d", re.I)
 # Посилання на факт у says — єдина форма: номер(и) в дужках одразу після слова, «сорочка (f1)», «речі (f1, f2)».
 ПОСИЛАННЯ = re.compile(r"\s*\(\s*(f\d+(?:\s*,\s*f\d+)*)\s*\)")
 _НОМЕР_ФАКТУ = re.compile(r"(?<![\w-])f\d+\b")
+_КОД_ВХОДУ = re.compile(r"#?(?=[\w#-]*[A-Za-z])[A-Za-z0-9][A-Za-z0-9_#-]*")
+НЕВІДОМО_ВХОДУ = "unknown"
 _ПРОБІЛ_ПЕРЕД_ЗНАКОМ = re.compile(r"\s+([,.;:!?…»)])")
 
 
@@ -284,7 +286,7 @@ class Межа:
         if not isinstance(т, str):
             return None
         видима, _, поза = зняти_посилання(т)
-        if поза:
+        if поза or self._коди_в(видима):
             return None
         try:
             перевірити_тіло(видима, self.реєстр)
@@ -354,6 +356,31 @@ class Межа:
                 вих.add(ц.lstrip("+").replace(",", "."))
         return вих
 
+    def коди_входу(self):
+        """Коди, які модель бачить у фактах виклику: ключі, стани й рядкові значення-ідентифікатори (одне слово
+        латинкою з «_», «#», «-» чи цифрою: `item_type`, `midi_proportion_decided_by_shoes`, hex, код правила) і
+        «unknown». Код у says межа впізнає звіркою з цим переліком, а не виразом над текстом (дошка 17604)."""
+        коди = set()
+
+        def обійти(x):
+            if isinstance(x, dict):
+                for к, в in x.items():
+                    обійти(к)
+                    обійти(в)
+            elif isinstance(x, (list, tuple)):
+                for в in x:
+                    обійти(в)
+            elif isinstance(x, str) and _КОД_ВХОДУ.fullmatch(x) and (
+                    x == НЕВІДОМО_ВХОДУ or set(x) & set("_#-0123456789")):
+                коди.add(x)
+        обійти(self.вхід())
+        return {к for к in коди if not _НОМЕР.match(к)}
+
+    def _коди_в(self, текст):
+        """Коди входу (`коди_входу`), що стоять у тексті окремим словом."""
+        return sorted(к for к in self.коди_входу()
+                      if re.search(r"(?<![\w#-])" + re.escape(к) + r"(?![\w-])", текст, re.I))
+
     def _речення(self, ч, де):
         """(речення {about, says} | None, причина | None) — звірка номера й стану одного речення."""
         if not (isinstance(ч, dict) and isinstance(ч.get("about"), dict) and ч["about"]
@@ -368,6 +395,7 @@ class Межа:
         поза_about = [н for н in посилання if н not in про and not (н in речі_про and н in self.факти)]
         чужі = [н for н in про if н not in self.факти]
         всупереч = [н for н, с in про.items() if н in self.факти and с != self.факти[н]["state"]]
+        коди = self._коди_в(текст)
         числа = [ц for ц in _ЧИСЛО.findall(текст) if ц.lstrip("+").replace(",", ".") not in self._числа(про)]
         без_причини = [н for н in про if н in self.факти and self.факти[н].get("because")
                        and not set(self.факти[н]["because"]) & set(про)]
@@ -377,6 +405,7 @@ class Межа:
                 else "reference_not_in_about" if поза_about
                 else "reference_form" if поза_формою or not текст
                 else "unknown_section" if self.лише_невідоме and (bool(невідомі) != (де == "unknown"))
+                else "code_in_text" if коди
                 else "unrecorded_number" if числа
                 else "question_not_allowed" if питання and (де != "text" or not any(
                     self.факти[н]["state"] == ПИТАННЯ or self.факти[н].get("ask_her") for н in про))
@@ -384,7 +413,8 @@ class Межа:
                 else "reason_missing" if без_причини else None)
         if чому:
             return None, dict(частина=де, чому=чому, зняте=сире, about=dict(про), посилання=посилання,
-                              про=чужі or всупереч or поза_about or поза_формою or числа or без_причини or невідомі
+                              про=чужі or всупереч or поза_about or поза_формою or коди or числа or без_причини
+                              or невідомі
                               or list(про))
         # річ, на яку речення послалося через факт свого about, — теж названа цим реченням
         return dict(about=dict(про, **{н: ПРЕДМЕТ for н in посилання if н not in про}), says=текст), None
@@ -451,6 +481,7 @@ _ЧОМУ = {
     "unknown_section": "факт невідомого (%s) має бути лише в unknown, а речення unknown має назвати такий факт",
     "reference_not_in_about": "посилання в дужках називає факт, якого нема в about цього речення (%s): номер у "
                               "дужках став і в about",
+    "code_in_text": "у says стоїть код із фактів (%s): скажи це словами",
     "reference_form": "номер факту в says стоїть не посиланням (%s): лише в дужках одразу після слова, «сорочка "
                       "(f1)»",
     "unrecorded_number": "у says є число, якого нема у фактах, названих у about (%s)",
