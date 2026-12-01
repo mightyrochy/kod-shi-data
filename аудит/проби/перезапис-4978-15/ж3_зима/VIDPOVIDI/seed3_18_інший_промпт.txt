@@ -1,0 +1,45 @@
+── ПРОМПТ (5368 симв.) ──
+{"task": {"role": "Ти стилістка Люстерка.", "rules": ["Write the sentences in English for the Ukrainian translator. Address her directly.", "Пояснюй цей склад як стилістка. Спирайся лише на facts. У text стисло поясни, чому ці речі разом доречні.", "У advice дай хоча б одну конкретну пораду, що робити з річчю цього складу: назви саму річ словом у says з її номером у дужках одразу після нього. Поради про носіння сумки не потрібні.", "У names дай коротку назву кожної речі з needs_name за її номером.", "Кожне says — одне завершене речення без службових заголовків. Матеріал підошви не визначає її зчеплення. Не додавай обставин дня, яких вона не назвала.", "Факти held можна назвати кілька в одному реченні; topic називає саме те, чого бракує. Речення без факту held не каже, що чогось не знаєш, не стверджуєш чи не перевірила.", "Факти виклику — під номерами f1, f2…; state — стан факту, items — номери речей, про які він; because — номери фактів, з яких він випливає: факт із because називай в about одного речення разом із хоч однією його причиною, і те саме речення каже, що відомо чи невідомо, чому і що їй зробити, коли причина це називає (без дії — лише коли жодна причина її не називає).", "Кожне речення каже лише факти, на які спирається: about — перелік їхніх номерів, [\"f3\", \"f7\"]; стан кожного межа бере з факту, повторювати його не треба. Речення без опори не показується.", "Речення, що спирається на факт held, вона бачить за кнопкою «Чого я не знаю», решту — в основному тексті: тож речення про те, чого ти не знаєш, не можеш сказати чи не перевірила, спирай на факт held, про який воно, — що саме невідомо і, коли цей чи інший факт про ту саму річ це називає, що вона може зробити, щоб це стало відомо. Коли один факт про річ каже, що чогось не можна сказати, а інший про ту саму річ — чого бракує чи що зробити, назви їх в about одного речення: що невідомо, чому і що їй зробити.", "Кожен факт, крім item і known, назви хоч в одному реченні.", "Про яку річ чи факт слово в says, познач його номером у дужках одразу після слова: «сорочка (f1)»; так позначений факт — теж опора речення, в about його можна не повторювати. Екран ці дужки знімає — вона читає лише слова. Решта says — людськими словами: стан і зміст факту — словами, а не його кодом. Числа в says — лише ті, що стоять у фактах, які речення називає, чи в речах з їхніх items.", "Питань нема: ні в text, ні в unknown.", "Поверни один JSON-об’єкт за answer_schema."], "states": ["- item — річ цього складу; назви її за типом чи слотом.", "- known — відомий факт її ситуації (field — поле, value — значення): про нього не питай; це опора, а не новина."]}, "facts": {"f1": {"state": "item", "slot": "outerwear", "label": "верхній шар", "item_type": "coated wool-blend coat", "details": "straight cut with classic collar, mid-thigh length, heavy woven fabric for warmth against the frost", "needs_name": true}, "f2": {"state": "item", "slot": "top", "label": "верх", "item_type": "slim-fit turtleneck sweater", "details": "crew neck at top and hip-length hem, fine-knit merino wool to provide core insulation without bulk", "needs_name": true}, "f3": {"state": "item", "slot": "bottom", "label": "низ", "item_type": "high-waisted tailored trousers", "details": "sharp crease, wide-leg silhouette extending to full length, stretch-wool twill that allows movement while resisting snow contact", "needs_name": true}, "f4": {"state": "item", "slot": "shoes", "label": "взуття", "item_type": "leather ankle boots", "details": "low block heel, rounded toe and straight shaft ending just below the calf, oil-tanned leather suitable for walking on slushy surfaces", "needs_name": true}, "f5": {"state": "item", "slot": "jewelry", "label": "прикраси", "item_type": "minimalist silver pendant necklace", "details": "fine chain adding a subtle focal point near the collarbone, steering attention upward toward the face while leaving the midsection streamlined", "needs_name": true}, "f6": {"state": "known", "field": "подія", "value": {"значення": "work", "джерело": "форма", "уривок": null, "з_чого": [], "межі": null}}, "f7": {"state": "known", "field": "етапи", "value": [{"уривок": "", "місце": "невідомо", "надворі": "невідомо", "частина_дня": "morning", "джерело": "форма"}]}, "f8": {"state": "known", "field": "смуга_погоди", "value": {"значення": "frost", "джерело": "форма", "уривок": null, "з_чого": [], "межі": null}}, "f9": {"state": "known", "field": "опади", "value": {"значення": "snow", "джерело": "форма", "уривок": null, "з_чого": [], "межі": null}}}, "answer_schema": {"type": "object", "properties": {"text": {"type": "array", "items": {"type": "object", "properties": {"about": {"type": "array", "items": {"type": "string", "pattern": "^f[0-9]+$"}, "minItems": 1}, "says": {"type": "string", "minLength": 1}}, "required": ["about", "says"], "additionalProperties": false}, "minItems": 0}, "advice": {"type": "array", "items": {"type": "object", "properties": {"about": {"type": "array", "items": {"type": "string", "pattern": "^f[0-9]+$"}, "minItems": 1}, "says": {"type": "string", "minLength": 1}}, "required": ["about", "says"], "additionalProperties": false}, "minItems": 0}, "names": {"type": "object", "properties": {}, "required": [], "additionalProperties": {"type": "string", "minLength": 1}}}, "required": ["text", "advice", "names"], "additionalProperties": false}}
+
+── ВІДПОВІДЬ (1518 симв., 6.4 с, HTTP 200) ──
+{
+  "text": [
+    {
+      "about": ["f6", "f8", "f9"],
+      "says": "You are going to work outside in frost with snow, which makes the weather cold and wet."
+    },
+    {
+      "about": ["f1"],
+      "says": "Your coated wool-blend coat (f1) provides heavy woven fabric for warmth against the frost."
+    },
+    {
+      "about": ["f2"],
+      "says": "The slim-fit turtleneck sweater (f2) offers fine-knit merino wool to provide core insulation without bulk."
+    },
+    {
+      "about": ["f3", "f1"],
+      "says": "Your high-waisted tailored trousers (f3) combine with the coat to create a long line of protection, as the stretch-wool twill resists snow contact."
+    },
+    {
+      "about": ["f4", "f9"],
+      "says": "The leather ankle boots (f4) are made of oil-tanned leather suitable for walking on slushy surfaces caused by the snow (f9)."
+    },
+    {
+      "about": ["f5", "f2"],
+      "says": "The minimalist silver pendant necklace (f5) adds a subtle focal point near the collarbone, steering attention upward toward the face while the fine-knit merino wool of your top leaves the midsection streamlined."
+    }
+  ],
+  "advice": [
+    {
+      "about": ["f1"],
+      "says": "Layer the coated wool-blend coat (f1) first to trap body heat effectively before adding the slim-fit turtleneck sweater (f2) on top for extra warmth."
+    }
+  ],
+  "names": {
+    "f1": "кожаная парка",
+    "f2": "улитковый джемпер",
+    "f3": "облегающие брюки",
+    "f4": "кожаные ботинки",
+    "f5": "серебряное ожерелье"
+  }
+}
