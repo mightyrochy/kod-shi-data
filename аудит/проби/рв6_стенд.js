@@ -44,29 +44,25 @@ const ЗАПИСАНИЙ_ОБМІН = process.env.REPLAY_EXCHANGE ? new Запи
   : process.env.REPLAY_RECORDINGS ? new ТекстовіВідповіді(process.env.REPLAY_RECORDINGS) : null;
 const ДАТА_ПОВТОРУ = ЗАПИСАНИЙ_ОБМІН && process.env.REPLAY_DATE;
 
-/* Записаний календар для Pyodide у воркері моста. Годинник сторінки та таймери йдуть у звичайному темпі. */
+/* Записаний календар для сторінки й Pyodide у воркері моста. Таймери йдуть у звичайному темпі. */
 function календарПовтору({час, годинник}) {
-  if (!годинник) {
-    const СправжняДата = globalThis.Date;
-    const тепер = СправжняДата.now.bind(СправжняДата);
-    const зсув = час - тепер();
-    const зараз = () => тепер() + зсув;
-    globalThis.Date = new Proxy(СправжняДата, {
-      apply: () => new СправжняДата(зараз()).toString(),
-      construct: (тип, аргументи, новий) => Reflect.construct(тип, аргументи.length ? аргументи : [зараз()], новий),
-      get: (тип, ключ, звідки) => ключ === 'now' ? зараз : Reflect.get(тип, ключ, звідки)
-    });
-    return;
-  }
-  const відлік = Date.now();
+  const СправжняДата = globalThis.Date;
+  const тепер = СправжняДата.now.bind(СправжняДата);
+  const зсув = час - тепер();
+  const зараз = () => тепер() + зсув;
+  globalThis.Date = new Proxy(СправжняДата, {
+    apply: () => new СправжняДата(зараз()).toString(),
+    construct: (тип, аргументи, новий) => Reflect.construct(тип, аргументи.length ? аргументи : [зараз()], новий),
+    get: (тип, ключ, звідки) => ключ === 'now' ? зараз : Reflect.get(тип, ключ, звідки)
+  });
+  if (!годинник) return;
   const СправжнійПрацівник = globalThis.Worker;
   // Міст запускає класичний blob-воркер. Код календаря має йти перед імпортом Pyodide й обчисленням «сьогодні».
   globalThis.Worker = new Proxy(СправжнійПрацівник, {
     construct(тип, [адреса, опції], новий) {
       if (!String(адреса).startsWith('blob:') || опції?.type === 'module')
         return Reflect.construct(тип, [адреса, опції], новий);
-      const часСтарту = час + Date.now() - відлік;
-      const запуск = `(${годинник})({час:${часСтарту}}); importScripts(${JSON.stringify(String(адреса))});`;
+      const запуск = `(${годинник})({час:${зараз()}}); importScripts(${JSON.stringify(String(адреса))});`;
       const обгортка = URL.createObjectURL(new Blob([запуск], {type: 'text/javascript'}));
       return Reflect.construct(тип, [обгортка, опції], новий);
     }
