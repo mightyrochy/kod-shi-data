@@ -134,38 +134,66 @@ window.createMirrorPair = function(R) {
     const note=chosen||strip?.classList.contains('очікує-тону')?'<small>'+e(caption)+'</small>':'<span>Ще не обрано</span>';
     place(host,relation(label('Твої барви',swatches(family())+action('my-colors','Виправити')),'·',label('Барви образу',(chosen?strip.outerHTML:'')+note),'pair-palette')+'<div class="pair-actions">'+(chosen?action('pair-build','Зібрати з цими','',true):action('my-colors','Додати барви'))+action('pair-summary','Моя нагода')+'</div>');
   }
-  let reveal=null, pendingBuild=null, buildStarted=0, buildExpected=180;
+  let reveal=null, pendingBuild=null, buildStarted=0, freshPack=null;
+  const buildingCards=new WeakSet(),withoutFitting=new WeakSet(),decodedImages=new WeakMap();
   const fittingAttempts=new WeakSet();
-  const automaticFittingCard=c=>c&&!c.збій&&c.речі?.length&&(String(c.рука)==='1'||!c.рука);
+  const automaticFittingCard=c=>c&&!c.збій&&c.речі?.length;
   function waitView(){
     const s=зрізЗбиранняП(),failed=s.готово&&!s.успіх;
     const target=node('mirror-making');if(!target)return;
     place(target,failed?'<div class="pair-making-art">'+M.error()+'</div>':'<div class="pair-making-art" data-reveal-art aria-label="Збираю образ"></div>');
   }
-  // Controller after rendering: a fresh collection gets one fitting, never all experimental hands.
+  // Свіжий збір приміряє лише відкриту картку, один раз; збережені записи й сліпий перегляд — без автозапуску.
   function advance(mode,extra){
     const s=зрізЗбиранняП();
     if(mode==='очікування'&&s.є&&!s.готово){
-      pendingBuild=Number(s.почато)||Date.now();buildStarted=pendingBuild;buildExpected=Number(s.минулий_с)||180;
+      pendingBuild=Number(s.почато)||Date.now();buildStarted=pendingBuild;freshPack=null;
     }
-    if(mode==='образи'&&!extra&&pendingBuild&&!testing){
+    if(mode==='образи'&&!extra&&(pendingBuild||freshPack===П)&&!testing){
       const pack=typeof П!=='undefined'?П:null;
-      const index=(pack?.картки||[]).findIndex(automaticFittingCard);
+      const index=Number(Екран.стан.образ?.поз||0);
       const card=pack?.картки?.[index];
-      if(card){
-        pendingBuild=null;
+      if(automaticFittingCard(card)){
+        freshPack=pack;pendingBuild=null;
         if(!кадрПоказуП(card)&&!fittingAttempts.has(card)&&!показПриміркиП(index).іде){
-          fittingAttempts.add(card);void приміряти(index);
+          buildingCards.add(card);fittingAttempts.add(card);void приміряти(index);
         }
       }
-    }else if(!['очікування','образи'].includes(mode)){pendingBuild=null;}
+    }else if(!['очікування','образи'].includes(mode)){pendingBuild=null;freshPack=null;}
     const art=!extra&&(mode==='очікування'?node('mirror-making'):mode==='образи'?node('mirror-look-sides'):null)?.querySelector('[data-reveal-art]');
     if(reveal&&(reveal.host!==art||reveal.theme!==M.get())){reveal.stop();reveal=null;}
     if(art&&!reveal){
       const start=Number(art.dataset.started)||buildStarted||Date.now();
-      reveal=M.reveal(art,{startedAt:start,expectedSeconds:buildExpected});
+      reveal=M.reveal(art,{startedAt:start,stage:workStage(mode,s)});
       if(mode==='образи')R.refresh();
     }
+    reveal?.setStage(workStage(mode,s));
+  }
+  function workStage(mode,s){
+    if(mode==='очікування'){
+      const code=(s.основна||s.спільна)?.код;
+      if(['choice','repair','completeness_repair','description','language_layer'].includes(code)||Number(s.основний_етап??s.етап)>=2)return 2;
+      return s.руки||['pool_building','item_scoring','item_tournament','assembly','assembly_by_code'].includes(code)?1:0;
+    }
+    const state=показПриміркиП(Number(Екран.стан.образ?.поз||0));
+    if(['повернення','мова','підпис','не_повернуто'].includes(state.код)||!state.іде)return 5;
+    return state.малює||['за_фото','за_описом','повтор'].includes(state.код)?4:3;
+  }
+  function imageState(card,url){
+    let entry=decodedImages.get(card);if(entry?.url===url)return entry.state;
+    entry={url,state:'loading'};decodedImages.set(card,entry);
+    const img=new Image();
+    const settle=state=>{if(decodedImages.get(card)!==entry)return;entry.state=state;R.refresh();};
+    img.onload=()=>{Promise.resolve(img.decode?.()).then(()=>settle('ready'),()=>settle('error'));};
+    img.onerror=()=>settle('error');img.src=url;
+    return entry.state;
+  }
+  function holdResult(target){
+    document.documentElement.dataset.pairBuilding='true';target._renderKey=null;
+    const old=reveal?.host;
+    place(target,'<div class="pair-making-art" data-reveal-art aria-label="Приміряю образ"></div><p role="status">Приміряю образ…</p>');
+    const placeholder=target.querySelector('[data-reveal-art]');
+    if(old?.isConnected&&old!==placeholder)placeholder.replaceWith(old);
   }
   function pieceImage(p,j,cls=''){
     return '<img class="'+cls+'" data-pair-piece-photo="'+j+'" alt="'+e(p.назва||'Річ')+'">';
@@ -183,16 +211,31 @@ window.createMirrorPair = function(R) {
     document.documentElement.dataset.pairLooks=testing?'blind':'product';
     // Відмова вже має напис на цій позиції в горталці.
     target.hidden=!c||!!c.збій;
-    if(target.hidden)return;
+    if(target.hidden){delete document.documentElement.dataset.pairBuilding;return;}
     const fitted=photoURL(кадрПоказуП(c)),pieces=речіДляПоказуП(c),key=cardKey(П,i);
     const кадрРечі=p=>кадриРечі(p,відхиленняКадруРечі(c,p)).find(photoURL);
     const tiles=pieces.map((p,j)=>'<button type="button" data-ux="pair-piece" data-value="'+i+'|'+j+'" aria-label="'+e(p.назва||'Річ')+'">'+pieceImage(p,j)+'</button>').join('');
     const fitState=показПриміркиП(i),fitMessage=node('прм-'+i)?.textContent||'';
-    const fitting=fitState.іде||(!testing&&pendingBuild&&automaticFittingCard(c));
-    // Готовий кадр не обриває останні прорізи видимого малюнка.
-    if(reveal&&!reveal.done&&target.contains(reveal.host)&&(fitted||(!fitting&&!pendingBuild))){
-      reveal.finish(()=>R.refresh());return;
+    const fitting=fitState.іде||(!testing&&(pendingBuild||freshPack===П)&&!fittingAttempts.has(c)&&!fitted&&automaticFittingCard(c));
+    if(fitting)buildingCards.add(c);
+    const gated=!testing&&!withoutFitting.has(c)&&buildingCards.has(c);
+    if(gated){
+      const frame=fitted&&!fitting?imageState(c,fitted):null;
+      if(fitting||frame==='loading'){
+        holdResult(target);return;
+      }
+      if(frame==='ready'&&reveal&&!reveal.done&&target.contains(reveal.host)){
+        document.documentElement.dataset.pairBuilding='true';reveal.finish(()=>R.refresh());return;
+      }
+      if(frame!=='ready'){
+        document.documentElement.dataset.pairBuilding='true';target._renderKey=null;
+        place(target,'<p role="alert">'+e(frame==='error'?'Не вдалося відкрити зображення.':fitMessage||'Примірка не вдалася.')+'</p>'+
+          (frame==='error'?action('pair-reload-image','Спробувати ще раз',String(i),true):action(fitState.код==='нема_фото'?'pair-photo':'pair-fit',fitState.код==='нема_фото'?'Додати фото':'Повторити примірку',String(i),true))+
+          action('pair-without-fitting','Переглянути речі',String(i)));return;
+      }
+      buildingCards.delete(c);
     }
+    delete document.documentElement.dataset.pairBuilding;
     const picture=fitted?'<div class="pair-image pair-fitted">'+image(fitted,'Приміряний образ')+'</div>':
       '<div class="pair-fitting-placeholder">'+(fitting?'<div class="pair-making-art" data-reveal-art data-started="'+(buildStarted||fitState.почато||Date.now())+'"></div><p role="status">Приміряю образ…</p>':
         '<p>'+(e(fitMessage)||'Примірка ще не готова')+'</p>'+action(fitState.код==='нема_фото'&&!bodyPhoto()?'pair-photo':'pair-fit',fitState.код==='нема_фото'&&!bodyPhoto()?'Додати фото':'Приміряти образ',String(i),true))+'</div>';
@@ -248,7 +291,7 @@ window.createMirrorPair = function(R) {
       const sig=status.код+'/'+status.подій;if(failureEvent!==sig){failureEvent=sig;page='understood';}
     }
     if(mode==='образи'&&openingBlind){testing=true;openingBlind=false;}
-    if(mode!=='образи'){testing=false;reverseKey='';}
+    if(mode!=='образи'){testing=false;reverseKey='';delete document.documentElement.dataset.pairBuilding;}
     if(mode!=='бібліотека')testingShelf=false;
     const inCase=mode==='сценарій'&&!extra;
     document.documentElement.dataset.pairPage=extra||(inCase?page:mode);
@@ -323,6 +366,8 @@ window.createMirrorPair = function(R) {
     'pair-result':showProduct,
     'pair-reverse':pos=>{if(!П?.картки?.[Number(pos)])return;const key=cardKey(П,Number(pos));reverseKey=reverseKey===key?'':key;nativeVariants();},
     'pair-worn':async key=>{if(window.Rack)await Rack.toggleNativeWorn(key);R.refresh();},
+    'pair-reload-image':value=>{const c=П?.картки?.[Number(value)];if(c){decodedImages.delete(c);R.refresh();}},
+    'pair-without-fitting':value=>{const c=П?.картки?.[Number(value)];if(c){withoutFitting.add(c);R.refresh();}},
     'pair-fit':value=>{const i=Number(value);if(П?.картки?.[i])void приміряти(i);},
     'pair-piece':value=>{const [i,j]=value.split('|').map(Number),host=node('mirror-look-sides'),p=host._pieces?.[j],html=host._itemDetails?.[j];if(П?.картки?.[i]!==host._card||!p||!html)return;R.dialog(p.назва||'Річ','<div class="pair-piece-detail">'+html+'</div>');bindPiecePhotos(node('mirror-sheet-content'),host._pieces,host._card);},
     'pair-native-replace':value=>{R.close();const [i,j]=value.split('|');node('замін-'+i+'-'+j)?.click();},

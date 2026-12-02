@@ -2078,3 +2078,7 @@ html[data-pair-looks=product] .pair-app #е-образи:not(:has(.pair-fitted))
 .pair-app :is(#пал-рідші,#пал-нота) { display:none; }
 
 .reveal-finishing .hand-building :is(.vt-pr,.sh,.pl,.pol,.kl-ch,.shar.zhov path,.shar.zel path) { transition-duration:.12s; }
+
+/* Увесь результат відкривається після готового й прочитаного браузером кадру. */
+html[data-pair-building=true] .pair-app #е-образи>:not(#mirror-look-sides) { display:none!important; }
+.hand-building .kl-ch { transform-box:fill-box; transform-origin:center; }

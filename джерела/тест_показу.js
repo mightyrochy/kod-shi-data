@@ -872,7 +872,8 @@ async function тестМоїхОбразівП(){
       const пакет = {в: "ПОКАЗ-V1", прогін: "пр-17570", картки: ядро ? картки.slice(0, 1) : картки};
       if (ядро) {
         пакет.ядро = {поступово: true};
-        w.eval("window._примірки17570 = []; приміряти = async поз => { _примірки17570.push(поз); };"
+        w.Image=class {set src(value){w.queueMicrotask(()=>this.onload?.());}decode(){return Promise.resolve();}};
+        w.eval("window._примірки17570 = []; приміряти = async поз => { _примірки17570.push(поз); П.картки[поз].картинка='https://example.com/fitted-'+поз+'.jpg'; ПОКАЗ_ПРИМІРКИ_П.set(П.картки[поз],{іде:false,код:'підпис'}); показатиПримірку(поз); };"
              + " ЗБ = {картки: Array(4).fill(null), етап: [0, 0, 0, 0], стадії: [], почато: Date.now()}; режим('очікування')");
         await відпустити();
       }
@@ -880,11 +881,14 @@ async function тестМоїхОбразівП(){
       await відпустити();
       if (ядро) {
         w.eval("почавсяЗбірПрогонуП(П.прогін, () => {}); показатиПідписОбразів()");
-        тест("ядро: перша річ з’являється одразу й видно, що збираються ще три образи",
+        тест("ядро: перша картка чекає готового кадру та завершення малюнка",!річ()&&d.documentElement.dataset.pairBuilding==='true');
+        await чекатиНа(()=>річ()===назви[0],'перша примірка не відкрилась');
+        тест("ядро: готова примірка відкриває річ і показує, що збираються ще три образи",
              річ() === назви[0] && !видно(горталка) && видно($("обр-підпис")) && /ще 3/.test($("обр-підпис").textContent),
              [річ(), $("обр-підпис").textContent]);
         тест("готова картка іншої руки не показує чужу примірку",
-             !$("mirror-look-sides").querySelector("[data-reveal-art]") && !w._примірки17570.length);
+             $("mirror-look-sides").querySelector('.pair-fitted img')?.src==='https://example.com/fitted-0.jpg'
+             && JSON.stringify(w._примірки17570)==='[0]');
         w.eval("П.картки.push(" + JSON.stringify(картки[1]) + "); дописатиОбрази(1)");
         await відпустити();
         тест("ядро: за другою карткою можна гортати, ще дві збираються",
@@ -893,15 +897,17 @@ async function тестМоїхОбразівП(){
         $("пж-далі").click();
         w.eval("П.картки.push(..." + JSON.stringify(картки.slice(2)) + "); закінчитиЗбиранняПрогонуП(); дописатиОбрази(2)");
         await відпустити();
+        await чекатиНа(()=>річ()===назви[1],"друга примірка не відкрилась");
         тест("ядро: нові картки лишають вибрану другою і прибирають рядок очікування",
              позиція() === "2 / 4" && річ() === назви[1] && !видно($("обр-підпис")), [позиція(), річ()]);
-        тест("свіжий збір автоматично приміряє лише руку 1 на її позиції",
-             JSON.stringify(w._примірки17570) === "[1]", w._примірки17570);
+        тест("свіжий збір приміряє лише відкриті картки, а не всі наперед",
+             JSON.stringify(w._примірки17570) === "[0,1]", w._примірки17570);
         $("пж-назад").click();
         await відпустити();
       }
       const показані = [];
       for (let поз = 0; поз < назви.length; поз++) {
+        await чекатиНа(()=>річ()===назви[поз],"не відкрита примірка поточної позиції");
         показані.push([позиція(), річ()]);
         if (поз < назви.length - 1) $("пж-далі").click();
         await відпустити();
@@ -2352,11 +2358,14 @@ async function тестМоїхОбразівП(){
     for(const theme of ['kahlia','vytynanka','klyny']){
       w.MirrorMaterial.set(theme);
       const snapshots=[];
-      for(const seconds of [15,45,90,180,300]){
-        const run=w.MirrorMaterial.reveal(host,{startedAt:now()-seconds*1000,expectedSeconds:216});
+      for(const stage of [0,1,2,3,4,5]){
+        const run=w.MirrorMaterial.reveal(host,{startedAt:now()-45000,stage});
         snapshots.push(host.innerHTML);run.stop();
       }
-      тест(theme+': п’ять різних станів деталей, поки етап сервера не змінюється',new Set(snapshots).size===5);
+      тест(theme+': шість різних станів за фактичними стадіями',new Set(snapshots).size===6);
+      тест(theme+': площини й полива не проявляються прозорістю',[...host.querySelectorAll('.kl-ch,.pl,.pol,.shar.zhov path,.shar.zel path')].every(p=>!p.style.opacity));
+      const long=w.MirrorMaterial.reveal(host,{startedAt:now()-3600000,stage:0});
+      тест(theme+': година очікування не випереджає стадію сервера',Number(host.dataset.reveal)<=.12);long.stop();
     }
     w.MirrorMaterial.set('vytynanka');
     const paper=w.MirrorMaterial.reveal(host,{startedAt:now()-45000,expectedSeconds:216});
@@ -2373,18 +2382,20 @@ async function тестМоїхОбразівП(){
     const still=w.MirrorMaterial.reveal(host,{startedAt:now()});still.stop();
     тест('зменшений рух показує повний малюнок одразу',host.dataset.reveal==='1');
     w.matchMedia=media;host.remove();
+    w.Image=class {set src(value){w.queueMicrotask(()=>this.onload?.());}decode(){return new Promise(resolve=>{w.finishImage=resolve;});}};
     w.eval(`window.fits=[];
       приміряти=async i=>{fits.push(i);ПОКАЗ_ПРИМІРКИ_П.set(П.картки[i],{іде:true,код:'за_фото',почато:Date.now()});показатиПримірку(i);};
       зрізЗбиранняП=()=>({є:true,готово:false,почато:Date.now()-90000,минулий_с:216,статус:{},решта:[]});
       MirrorRoom.route('очікування');`);
     await чекатиНа(()=>d.querySelector('#mirror-making [data-reveal-art]'), 'немає малюнка очікування');
     тест('під час збирання немає звичайного фото людини',!d.querySelector('#mirror-making img'));
-    w.eval(`П={ід:'примірка-проба',картки:[1,2].map(рука=>({рука,речі:[{id:'x',назва:'Сукня',фото:'https://example.com/dress.jpg'}]}))};
+    w.eval(`П={ід:'примірка-проба',картки:[2,1].map(рука=>({рука,речі:[{id:'x',назва:'Сукня',фото:'https://example.com/dress.jpg'}]}))};
       Екран.змінити({образ:{поз:0}});document.getElementById('картки').replaceChildren(рендерКартку(0));MirrorRoom.route('образи');`);
     await чекатиНа(()=>w.fits.length===1,'примірка не почалася');
-    тест('після свіжого збору приміряється лише продуктова рука',JSON.stringify(w.fits)==='[0]');
+    тест('після свіжого збору приміряється лише відкрита картка',JSON.stringify(w.fits)==='[0]');
     w.MirrorRoom.refresh();await new Promise(r=>setTimeout(r,30));
     тест('перемалювання не запускає другу генерацію',w.fits.length===1);
+    тест('під час примірки приховано весь результат і плитки речей',d.documentElement.dataset.pairBuilding==='true'&&!d.querySelector('#mirror-look-sides [data-ux=pair-piece]'));
     w.eval(`ПОКАЗ_ПРИМІРКИ_П.set(П.картки[0],{іде:false,код:'збій'});показатиПримірку(0);`);
     await чекатиНа(()=>d.querySelector('#mirror-look-sides [data-ux=pair-fit]'),'немає повтору після збою');
     тест('збій не викликає нескінченних автоматичних повторів',w.fits.length===1);
@@ -2393,6 +2404,9 @@ async function тестМоїхОбразівП(){
     await чекатиНа(()=>d.querySelector('#mirror-look-sides [data-reveal-art]'),'немає малюнка примірки');
     const lastArt=d.querySelector('#mirror-look-sides [data-reveal-art]');
     w.eval(`П.картки[0].картинка='https://example.com/fitted.jpg';ПОКАЗ_ПРИМІРКИ_П.set(П.картки[0],{іде:false,код:'підпис'});показатиПримірку(0);`);
+    await new Promise(r=>setTimeout(r,30));
+    тест('кадр чекає декодування: анімація триває, картки немає',lastArt.isConnected&&!d.querySelector('.pair-result-hero .pair-fitted img')&&d.documentElement.dataset.pairBuilding==='true');
+    w.finishImage();
     await new Promise(r=>setTimeout(r,30));
     тест('ранній готовий кадр не обриває видимий малюнок',lastArt.isConnected&&!d.querySelector('.pair-result-hero .pair-fitted img'));
     await чекатиНа(()=>d.querySelector('.pair-result-hero .pair-fitted img'),'немає готового кадру');
