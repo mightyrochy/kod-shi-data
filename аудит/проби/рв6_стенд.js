@@ -1006,13 +1006,14 @@ const АДРЕСА_МОДЕЛІ = (process.env.MODEL_URL || 'http://127.0.0.1:12
 const ТЕКА_ВІДПОВІДЕЙ = process.env.VIDPOVIDI || null;
 function записатиПаспортПовтору(ядро) {
   const змінні = {};
-  const службові = /^(?:VIDPOVIDI|ZNIMKY|ZHINKA|ZVIT_OUT|MODEL_URL|CHROMIUM|NODE_PATH|ZAPYS_VYKLYKIV|REPLAY_.*)$/;
+  const службові = /^(?:VIDPOVIDI|ZNIMKY|ZHINKA|ROZMOVA|ZVIT_OUT|MODEL_URL|CHROMIUM|NODE_PATH|ZAPYS_VYKLYKIV|REPLAY_.*)$/;
   for (const м of fs.readFileSync(__filename, 'utf8').matchAll(/process\.env\.([\p{Lu}_][\p{Lu}\d_]*)/gu))
     if (process.env[м[1]] !== undefined && !службові.test(м[1]) && !/PROXY|TOKEN|KEY|SECRET|PASS/i.test(м[1]))
       змінні[м[1]] = process.env[м[1]];
   змінні.YADRO = ядро ? '1' : '0';
-  // Профіль переноситься даними: абсолютний шлях ноутбука непридатний у CI.
-  const паспорт = {версія: 1, сід: СІД, змінні, жінка: ЖІНКА};
+  // Профіль і листи розмови переносимо даними, бо шлях ноутбука в іншій копії не існує.
+  const паспорт = {версія: 1, сід: СІД, змінні, жінка: ЖІНКА,
+    ...(РОЗМОВА_З_ФАЙЛА && {розмова: РОЗМОВА_З_ФАЙЛА})};
   fs.mkdirSync(ТЕКА_ВІДПОВІДЕЙ, {recursive: true});
   fs.writeFileSync(path.join(ТЕКА_ВІДПОВІДЕЙ, '..', 'повтор.json'), JSON.stringify(паспорт, null, 1) + '\n');
 }
