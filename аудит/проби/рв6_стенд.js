@@ -42,6 +42,36 @@ const {ЗаписанийОбмін, ТекстовіВідповіді, зап�
 const {дочитуванняВердикту} = require('./дочитування_вердикту.js');
 const ЗАПИСАНИЙ_ОБМІН = process.env.REPLAY_EXCHANGE ? new ЗаписанийОбмін(process.env.REPLAY_EXCHANGE)
   : process.env.REPLAY_RECORDINGS ? new ТекстовіВідповіді(process.env.REPLAY_RECORDINGS) : null;
+const ДАТА_ПОВТОРУ = ЗАПИСАНИЙ_ОБМІН && process.env.REPLAY_DATE;
+
+/* Записаний календар для Pyodide у воркері моста. Годинник сторінки та таймери йдуть у звичайному темпі. */
+function календарПовтору({час, годинник}) {
+  if (!годинник) {
+    const СправжняДата = globalThis.Date;
+    const тепер = СправжняДата.now.bind(СправжняДата);
+    const зсув = час - тепер();
+    const зараз = () => тепер() + зсув;
+    globalThis.Date = new Proxy(СправжняДата, {
+      apply: () => new СправжняДата(зараз()).toString(),
+      construct: (тип, аргументи, новий) => Reflect.construct(тип, аргументи.length ? аргументи : [зараз()], новий),
+      get: (тип, ключ, звідки) => ключ === 'now' ? зараз : Reflect.get(тип, ключ, звідки)
+    });
+    return;
+  }
+  const відлік = Date.now();
+  const СправжнійПрацівник = globalThis.Worker;
+  // Міст запускає класичний blob-воркер. Код календаря має йти перед імпортом Pyodide й обчисленням «сьогодні».
+  globalThis.Worker = new Proxy(СправжнійПрацівник, {
+    construct(тип, [адреса, опції], новий) {
+      if (!String(адреса).startsWith('blob:') || опції?.type === 'module')
+        return Reflect.construct(тип, [адреса, опції], новий);
+      const часСтарту = час + Date.now() - відлік;
+      const запуск = `(${годинник})({час:${часСтарту}}); importScripts(${JSON.stringify(String(адреса))});`;
+      const обгортка = URL.createObjectURL(new Blob([запуск], {type: 'text/javascript'}));
+      return Reflect.construct(тип, [обгортка, опції], новий);
+    }
+  });
+}
 let номерОбміну = 0;
 let ЗАВЕРШЕННЯ_ПОВТОРУ = null;
 const { чекатиСтан, ВИДНО_ЕЛЕМЕНТ } = require('../../джерела/проби/очікування.js');
@@ -2468,7 +2498,15 @@ function підсумокМоделі(){
   /* `acceptDownloads` — для сцени 4б (рядок 134): кнопка «Зберегти всі вердикти
      файлом» віддає справжнє завантаження, і побачити його можна лише у справжньому
      браузері. jsdom навігації не робить і цього класу поломок не бачить у принципі. */
-  const стор = await (await браузер.newContext({ ignoreHTTPSErrors: true, acceptDownloads: true })).newPage();
+  const контекст = await браузер.newContext({ignoreHTTPSErrors: true, acceptDownloads: true,
+    ...(ДАТА_ПОВТОРУ && {timezoneId: 'UTC'})});
+  const стор = await контекст.newPage();
+  if (ДАТА_ПОВТОРУ) {
+    const час = Date.parse(ДАТА_ПОВТОРУ);
+    if (!Number.isFinite(час)) throw new Error('Некоректна дата запису: ' + ДАТА_ПОВТОРУ);
+    await стор.addInitScript(календарПовтору, {час, годинник: календарПовтору.toString()});
+    console.log('ДАТА ВІДТВОРЕННЯ: ' + new Date(час).toISOString());
+  }
   /* Запис і повтор отримують ту саму послідовність id, включно з початковим профілем.
      Лічильник переживає перезавантаження сторінки, щоб новий профіль не отримав id попереднього. */
   /* DO=rozmova — «лише перший хід розмови» (рядок 213), тож і фоновий хід плиток тут один: перший. Стенд бачить сторінку лише
