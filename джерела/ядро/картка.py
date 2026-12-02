@@ -80,7 +80,8 @@ def зібрати(образ, вирок, опис, пул, фото_були, 
             якщо_бракує = поле in бракує and річ.поля[поле].значення == НЕВІДОМО
             if якщо_бракує or (поле == "колір" and річ.ід in бракує_кольору):
                 невідоме.append({"код": "item_property_unknown", "річ": річ.ід, "поле": поле})
-    ціни = [р["ціна"] for р in речі]
+    речі.extend(образ.додатки or ())
+    ціни = [р.get("ціна") for р in речі if not р.get("власна")]
     разом = sum(ціни) if all(isinstance(ц, (float, int)) and not isinstance(ц, bool) for ц in ціни) else НЕВІДОМО
     if без_фото and not фото_були and not збій_опису:
         невідоме.append({"код": "description_written_without_photos"} if без_фото == "not_delivered"
