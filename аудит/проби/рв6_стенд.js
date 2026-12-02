@@ -38,7 +38,7 @@ const fs = require('fs'), path = require('path');
 const {станЗбору, новийЗбір, чекатиЗбір, початиЗбір, згорнутиРозмовуПари} = require('./потік_стенда.js');
 const ХІД_Н6 = process.env.N6_PLAN
   ? require('../звіти/ядро-образу-наново/приймання/хід.js').записН6(process.env.N6_PLAN) : null;
-const {ЗаписанийОбмін, ТекстовіВідповіді, записатиОбмін, імТипу} = require('./записаний_обмін.js');
+const {ЗаписанийОбмін, ТекстовіВідповіді, записатиОбмін, імТипу, секундиВідповіді} = require('./записаний_обмін.js');
 const {дочитуванняВердикту} = require('./дочитування_вердикту.js');
 const ЗАПИСАНИЙ_ОБМІН = process.env.REPLAY_EXCHANGE ? new ЗаписанийОбмін(process.env.REPLAY_EXCHANGE)
   : process.env.REPLAY_RECORDINGS ? new ТекстовіВідповіді(process.env.REPLAY_RECORDINGS) : null;
@@ -203,8 +203,10 @@ let провалів = 0;
      PRODUKT=1    — профілі, збережені сценарії та помада через наявний інтерфейс (крок 9 оцінки показу);
      OTSINKA_PRAVKA=1 — редактор, кружечок, дотик по фото й виправлення словами перед «Так» у сцені 6;
      FOTO_STEND=1 — намальоване фото речі в чаті тим самим входом, що FOTO_RECHI (без файлу ззовні);
-     DO=kartky     — завершити після знімка і запису виданих карток; YADRO=1 — увімкнути шлях ядра для таких сцен.
+     DO=kartky     — завершити після знімка і запису виданих карток; YADRO=0 — явно обрати старе складання до Н7.
      SMUGA_POGODY=<код> — вибрати смугу поля «Надворі» в аркуші нагоди перед розмовою.
+     SMUGA_VITRU=<0|1|2>, REAGENTY=<0|1> — плитки «Вітер» і «Реагенти на дорогах» того самого аркуша (наряд
+       Ядро-поля-форми-в-ситуації: «чи на вітер і сіль образ інший, ніж без них»).
      OTSINKA=0     — пропустити сцену 6 (Л-6, «Оціни мій образ»: два фото → оцінка → картка);
      OTSINKA=poroznia — сцена 6, коли модель відповіла `{"items": []}` (рядок 239): чесне повідомлення замість картки;
      OTSINKA=bezfoto — сцена 6, коли модель назвала речі без `photo` (рядок 4201): повтор формату, а не «нема речей»;
@@ -248,6 +250,8 @@ const ФОТО_КРАМНИЦЬ = process.env.FOTO === '1';
 /* Стеля очікування одного кадру крамниці під `FOTO=1` — та сама, що `КАДР_ЧЕКАТИ_МС`
    у показі (Ф-143): прилад не має терпіти довше, ніж терпить сам продукт. */
 const КАДР_ТАЙМАУТ_МС = Number(process.env.FOTO_TIMEOUT || 12000);
+/* скільки чекати, поки всі `img` картки образу завантажаться перед знімком картки цілком (`знімокКартки`) */
+const ТАЙМАУТ_ФОТО_КАРТКИ_МС = Number(process.env.FOTO_KARTKA_TIMEOUT || 30000);
 /* НАМІР ПАСПОРТА — РУЧКОЮ (рядок 155, 24.09.2026). Сценарна модель писала
    `намір: 'conventional'` константою, тож стенд НІКОЛИ не ходив шляхом сміливих
    намірів (statement / fashion_forward / editorial) — а саме там `composer`
@@ -269,7 +273,10 @@ const намірСторінки = async стор => стор.evaluate(
   () => (typeof ПАСПОРТ_П !== 'undefined' && ПАСПОРТ_П && ПАСПОРТ_П.намір) || '(паспорта нема)');
 /* ЗБІЙ ЗБИРАННЯ (3.4-Б): читання стану збою виключно з ядра (ЗБ.діагноз), без парсингу тексту DOM
    та без неіснуючих полів (ЗБ.помилка не існує, вада 9482). */
-const ВИРАЗ_ЗБОЮ = "(typeof ЗБ !== 'undefined' && ЗБ && (ЗБ.діагноз || []).some(р => /^build · failed/.test(р)))";
+/* Кінцевий збій збору — з будь-якого шару: `build · failed` (збирання_образів.js), `core · failed` і
+   `core · request_limit_exceeded` (ядро.js: збір зупинено, ЗБ.готово=true). Проміжні рядки — `hand_N · failed`
+   (рука впала, збір іде далі й картки інших рук ще приходять) — сюди не входять. Одне визначення на всі очікування. */
+const ВИРАЗ_ЗБОЮ = "(typeof ЗБ !== 'undefined' && ЗБ && (ЗБ.діагноз || []).some(р => /^(build · failed|core · failed|core · request_limit_exceeded)/.test(р)))";
 const ВИРАЗ_ЗАВЕРШЕНО = "(typeof ЗБ !== 'undefined' && ЗБ && ЗБ.готово && document.querySelectorAll('#картки .картка').length >= 4)";
 /* NE_TSIA=1 — сцена 4в (рядок 149): «не ця» на картці руки 1 → «Зібрати ще
    раз» → речі руки 1 ДО/ПІСЛЯ. Коштує ще одного повного збору, тож за
@@ -413,6 +420,27 @@ const ПОРТРЕТ = process.env.PORTRET ? знайтиФайлСцени('POR
 const ПОРТРЕТ_ФАЙЛ_НАБОРУ = !!ПОРТРЕТ;
 /* РЯДОК 5987: REPLIKA_VIDMOVA=1 DO=rozmova CHAT_TEXT='…як тобі такий вихід?' — перший виклик перекладача репліки
    відмовляє (`no_text_field`), хід іде шляхом main, паспорт ходу лишається (#1110, рядок 5242). */
+/* П-4: колорит кодом — слово моделі зору за закритими переліками `колорит_коду`; стенд бере коди з hex жінки набору
+   (світлота шкіри й волосся, відтінок очей), решта полів — нейтральні. Пікселів продукт не міряє. */
+function колоритЗГекса(ж){
+  const лаб = (hx) => {
+    const c = [1, 3, 5].map(i => parseInt(hx.slice(i, i + 2), 16) / 255).map(v => v <= 0.04045 ? v / 12.92 : Math.pow((v + 0.055) / 1.055, 2.4));
+    const y = 0.2126 * c[0] + 0.7152 * c[1] + 0.0722 * c[2];
+    return y > 0.008856 ? 116 * Math.cbrt(y) - 16 : 903.3 * y;
+  };
+  const щабель = (L, межі) => { let к = 0; for (const м of межі) if (L < м) к++; return к; };
+  const ГЛИБ = ['very_light', 'light', 'mid_light', 'mid_deep', 'deep', 'very_deep'];
+  const Lш = лаб(ж.skin[0]), Lв = лаб(ж.hair[0]), Lо = лаб(ж.eyes);
+  const [r, g, b] = [1, 3, 5].map(i => parseInt(ж.eyes.slice(i, i + 2), 16));
+  const mx = Math.max(r, g, b), mn = Math.min(r, g, b), нас = mx ? (mx - mn) / mx : 0;
+  let відт = 0;
+  if (mx !== mn) відт = (mx === r ? ((g - b) / (mx - mn)) % 6 : mx === g ? (b - r) / (mx - mn) + 2 : (r - g) / (mx - mn) + 4) * 60;
+  відт = (відт + 360) % 360;
+  const сім_я = нас < 0.1 ? 'grey' : (відт < 50 || відт >= 340) ? 'brown' : відт < 90 ? 'olive' : відт < 170 ? 'green' : відт < 200 ? 'turquoise' : відт < 260 ? 'blue' : 'purple';
+  return {skin_depth: ГЛИБ[щабель(Lш, [88, 78, 68, 55, 40])], skin_undertone: 'neutral',
+    hair_depth: ГЛИБ[щабель(Lв, [85, 70, 50, 30, 15])], hair_tone: 'neutral', hair_grey: 'none',
+    eye_family: сім_я, eye_depth: Lо > 60 ? 'light' : Lо > 35 ? 'mid_lightness' : 'deep', clarity: 'mid_chroma'};
+}
 const ПОРТРЕТ_ВІДМОВА = !!process.env.PORTRET_VIDMOVA;
 const РЕПЛІКА_ВІДМОВА = !!process.env.REPLIKA_VIDMOVA && process.env.REPLIKA_VIDMOVA !== '0'; let реплікуВідмовлено = 0;   /* рядок 5987 */
 /* ZHINKA=<json> — кольори тестової жінки з файлу {skin:[3], hair:[2], eyes, ring} замість типової «Проби РВ-6»
@@ -817,6 +845,8 @@ const КЛОД_СИСТЕМНИЙ = 'You are the model behind a mobile styling a
   + 'raw JSON with no code fence when it asks for JSON, plain prose when it asks for prose. '
   + 'No preamble, no commentary, no tools, no questions back.';
 const МОДЕЛЬ_ЖИВА = process.env.MODEL || (КЛОД ? 'claude:' + КЛОД : null);
+/* MIST=spravzhnij — справжній міст замість заглушки й місцевих моделей (`справжній_міст.js`); MODEL і ZHYVA сильніші */
+const МІСТ_СПРАВЖНІЙ = process.env.MIST === 'spravzhnij' && !МОДЕЛЬ_ЖИВА;
 /* ── ЗАПИС ДОКАЗУ ПРОГОНУ (наряд 0.4, корінь Р11; `джерела/прилади/доказ_прогону.js`) ─────────────────────────
    Один запис на прогін: SHA коду (штамп `ЗБІРКА_ПОКАЗУ` зібраної сторінки й голова дерева стенда), sha256 сторінки й
    паспорта, режим (усі змінні оточення, які стенд читає, — список береться з його ж тексту), модель, `run_id`, подія
@@ -948,12 +978,13 @@ const ШАР_ВИМКНЕНО = /^(нема|вимк|off|none|0)$/i.test(String(
 const ЖИВИЙ_ШАР = !ШАР_ВИМКНЕНО && !!(МОДЕЛЬ_МОВИ_СТЕНДУ || МОДЕЛЬ_ЖИВА);
 const АДРЕСА_МОДЕЛІ = (process.env.MODEL_URL || 'http://127.0.0.1:1234/v1').replace(/\/+$/, '');
 const ТЕКА_ВІДПОВІДЕЙ = process.env.VIDPOVIDI || null;
-if (ТЕКА_ВІДПОВІДЕЙ && МОДЕЛЬ_ЖИВА && !ЗАПИСАНИЙ_ОБМІН) {
+function записатиПаспортПовтору(ядро) {
   const змінні = {};
   const службові = /^(?:VIDPOVIDI|ZNIMKY|ZHINKA|ZVIT_OUT|MODEL_URL|CHROMIUM|NODE_PATH|ZAPYS_VYKLYKIV|REPLAY_.*)$/;
   for (const м of fs.readFileSync(__filename, 'utf8').matchAll(/process\.env\.([\p{Lu}_][\p{Lu}\d_]*)/gu))
     if (process.env[м[1]] !== undefined && !службові.test(м[1]) && !/PROXY|TOKEN|KEY|SECRET|PASS/i.test(м[1]))
       змінні[м[1]] = process.env[м[1]];
+  змінні.YADRO = ядро ? '1' : '0';
   // Профіль переноситься даними: абсолютний шлях ноутбука непридатний у CI.
   const паспорт = {версія: 1, сід: СІД, змінні, жінка: ЖІНКА};
   fs.mkdirSync(ТЕКА_ВІДПОВІДЕЙ, {recursive: true});
@@ -1193,6 +1224,7 @@ const ЧЕКАЄ_JSON = т => /ОБРАЗИ_V1|ВИБІР_V1|ОЦІНКИ_V1|Т�
    рахує, стільки й чекаємо (сторінка сама має свої межі). */
 /* постЖСОН і передача обриву до моделі — `обрив_моста.js` (рядок 5813) */
 const {постЖСОН, стежитиЗаОбривом} = require(path.join(__dirname, 'обрив_моста.js'));
+const {черезСправжнійМіст} = require(path.join(__dirname, 'справжній_міст.js'));
 const ЖИВІ_ЗАПИТИ = new Map(), ОБРИВИ = [];
 /* ФОТО РЕЧЕЙ ПРИХОДЯТЬ АДРЕСОЮ, А LM STUDIO БЕРЕ ЛИШЕ BASE64 (виміряно 24.09.2026).
    Показ шле в опис `{type:'image', source:{type:'url', url:'https://крамниця…'}}` —
@@ -2263,10 +2295,8 @@ function відповісти(текст) {
      ручний шлях нижче, — решта стенда не міняється. PORTRET_VIDMOVA=1 — перший виклик відмовляє */
   if (об && об.task && відповідьЗадачі(об) === 'PORTRAIT_COLOURS') {
     if (ПОРТРЕТ_ВІДМОВА && !портретВідмовлено++)
-      return {тип: 'кольори з портрета', текст: JSON.stringify({photo: 'portrait_face_small', skin: [], hair: [], eyes: null})};
-    return {тип: 'кольори з портрета', текст: '```json\n' + JSON.stringify({photo: 'usable',
-      skin: ЖІНКА.skin, hair: ЖІНКА.hair, eyes: ЖІНКА.eyes, limbal_ring: ЖІНКА.ring,
-      light_cast: 'none', light_correction: 'none'}) + '\n```'};
+      return {тип: 'кольори з портрета', текст: JSON.stringify({photo: 'portrait_face_small'})};
+    return {тип: 'кольори з портрета', текст: '```json\n' + JSON.stringify({photo: 'usable', ...колоритЗГекса(ЖІНКА), unknown: {}}) + '\n```'};
   }
   if (/питання_людині/.test(текст) && /паспорт/i.test(текст)) return {тип: 'проза: паспорт (виклик 0)', текст: паспортМоделі(текст)};
   /* ── РУКИ 3–4 (П-1, 26.09.2026): промпти — оголошення збирача англійською ─────────
@@ -2559,6 +2589,10 @@ function підсумокМоделі(){
   });
   const консоль = [];
   стор.on('console', m => { if (m.type() === 'error' || m.type() === 'warning') консоль.push(m.type() + ': ' + m.text().slice(0, 300)); });
+  /* Консоль воркера моста — у лог стенда з часом UTC (Ядро-час-до-карток, крок 1): рядки «воркер · <дія> · почато | python N с»
+     кажуть, яка дія ядра рахувала й скільки, коли сторож сторінки скинув воркер. Playwright віддає сторінці й консоль
+     її воркерів. */
+  стор.on('console', m => { const т = m.text(); if (т.startsWith('воркер · ')) console.log('   [' + new Date().toISOString().slice(11, 19) + '] ' + т.slice(0, 400)); });
   стор.on('pageerror', e => консоль.push('pageerror: ' + String(e).slice(0, 300)));
   /* ── ЧОМУ ФОТО НЕ ПРИЙШЛО: ЛИСТИ МЕРЕЖІ ПРО КАРТИНКИ (FOTO=1) ──────────────
      Порожня мініатюра на знімку однаково читається і як «крамниця не дала», і
@@ -2582,6 +2616,7 @@ function підсумокМоделі(){
     await route.fulfill({ status: 200, contentType: ім.endsWith('.html') ? 'text/html; charset=utf-8' : 'text/plain; charset=utf-8', body: fs.readFileSync(ф_) });
   });
   const тягнув = [], зовнішнє = [], стихлі = [];
+  const ЖУРНАЛ_ФОТО = new Map();   // адреса зовнішнього запиту → що з нею сталося (для причини «фото не завантажилось»)
   await стор.route('https://cdn.jsdelivr.net/pyodide/**', async route => {
     const ім = new URL(route.request().url()).pathname.split('/').pop(); тягнув.push(ім);
     const ф_ = path.join(ТЕКА_PYODIDE, ім);
@@ -2609,10 +2644,16 @@ function підсумокМоделі(){
        ланцюгом (`показ.html: підставитиКадр`). Так прилад міряє продукт, а не
        терпіння крамниці. Число — те саме, що годинник кадру в показі. */
     if (ФОТО_КРАМНИЦЬ) {
-      try { await route.fulfill({ response: await route.fetch({ timeout: КАДР_ТАЙМАУТ_МС }) }); }
-      catch (_) { стихлі.push(route.request().url().slice(0, 100)); try { await route.abort(); } catch (__) {} }
+      try {
+        const відп = await route.fetch({ timeout: КАДР_ТАЙМАУТ_МС });
+        ЖУРНАЛ_ФОТО.set(route.request().url(), 'HTTP ' + відп.status());
+        await route.fulfill({ response: відп });
+      }
+      catch (е_) { ЖУРНАЛ_ФОТО.set(route.request().url(), 'запит не вдався: ' + String(е_.message || е_).split('\n')[0].slice(0, 120));
+        стихлі.push(route.request().url().slice(0, 100)); try { await route.abort(); } catch (__) {} }
       return;
     }
+    ЖУРНАЛ_ФОТО.set(route.request().url(), 'зовнішню мережу стенд вимкнув (FOTO не задано)');
     await route.abort();          // мережі нема: фото магазинів, шрифти
   });
   /* ТЕЛЕФОННА ШИРИНА — лише в проході знімків: власник дивиться продукт на
@@ -2717,6 +2758,105 @@ function підсумокМоделі(){
       return ш;
     } catch (e) { console.log('   знімок ' + ім + ' не вийшов:', String(e).slice(0, 120)); return null; }
   };
+  /* ── КАРТКА ОБРАЗУ ЦІЛКОМ (наряд Прилад-знімок-картки, вада з #5084) ─────────────────────────────────────────────
+     `знімок(..., вікно)` дає лише вікно 390×844 на scroll 0: опис картки (рука 3–4) лежить нижче першого екрана, а
+     фото плиток із `loading=lazy` ще не завантажені — на знімку їх не видно, і «опису нема» читалось як вада продукту.
+     Тут: прокрутка до картки `#к-<поз>`, усім її `img` знімається лінь, і доки не `complete && naturalWidth>0` — чекання
+     до `таймаутМс` (адреса перевстановлюється раз на раунд — інакше браузер лишає вже прийняте «не вантажу»);
+     потім знімок ЕЛЕМЕНТА картки (панель знизу на час знімка схована) шириною вікна. Що не завантажилось — у відповіді з
+     причиною (журнал запитів стенда, або «запит у дорозі» чи «не картинка»). Нічого, крім файлів проби, не міняє;
+     прокрутка вікна після знімка вертається, тож наступний кадр ходу бачить те саме, що й без цієї функції. */
+  const знімокКартки = async (шлях, поз, таймаутМс = ТАЙМАУТ_ФОТО_КАРТКИ_МС) => {
+    if (!ЗНІМКИ) return null;
+    const сел = '#к-' + поз, звіт = {картка: поз, файл: шлях ? path.basename(шлях) : null};
+    try {
+      const е = await стор.$(сел);
+      if (!е || !(await е.isVisible())) return {...звіт, збій: 'картки ' + сел + (е ? ' не видно' : ' нема')};
+      const прокрутка = await стор.evaluate(() => window.scrollY);
+      const стан = () => стор.evaluate(кор => [...document.querySelector(кор).querySelectorAll('img')].map(і => ({
+        src: String(і.getAttribute('src') || '').slice(0, 100), абс: і.currentSrc || і.src || '',
+        ok: !!(і.complete && і.naturalWidth > 0), завершено: !!і.complete})), сел).catch(() => []);
+      const кінець = Date.now() + таймаутМс;
+      let картинки = [], раунд = 0;
+      do {
+        await стор.evaluate(кор => {
+          const к = document.querySelector(кор); if (!к) return;
+          for (const і of к.querySelectorAll('img')) {
+            if (і.complete && і.naturalWidth > 0) continue;
+            і.loading = 'eager';
+            const адреса = і.getAttribute('src');
+            if (!і.dataset.перевстановлено && адреса && !/^data:/.test(адреса)) { і.dataset.перевстановлено = '1'; і.src = адреса; }
+            і.scrollIntoView({block: 'center'});
+          }
+        }, сел).catch(() => {});
+        await с(раунд++ === 0 ? 400 : 500);
+        картинки = await стан();
+      } while (картинки.some(і => !і.ok) && Date.now() < кінець);
+      const причина = і => {
+        if (!і.абс) return 'у img нема адреси (силует чи порожній кадр)';
+        const ж = ЖУРНАЛ_ФОТО.get(і.абс);
+        if (ж && /^HTTP [23]/.test(ж) && і.завершено) return ж + ', але браузер не показав картинку (не зображення чи помилка розкодування)';
+        if (ж) return ж;
+        return і.завершено ? 'браузер завершив без зображення (запиту стенда нема в журналі: помилка розкодування чи інший шлях)'
+          : 'запит у дорозі після ' + Math.round(таймаутМс / 1000) + ' с (лінь зняли, відповіді нема)';
+      };
+      звіт.фото = {всього: картинки.length, завантажено: картинки.filter(і => і.ok).length,
+        не_завантажено: картинки.filter(і => !і.ok).map(і => ({src: і.src, причина: причина(і)}))};
+      /* плитки колажу й рядки речей, у яких `img` нема взагалі (силует замість мертвого кадру) — теж «не фото» */
+      звіт.фото.плиток_колажу = await стор.evaluate(кор => document.querySelectorAll(кор + ' .ф').length, сел).catch(() => null);
+      звіт.фото.плиток_без_img = await стор.evaluate(кор => [...document.querySelectorAll(кор + ' .ф')].filter(ф => !ф.querySelector('img')).length, сел).catch(() => null);
+      /* опис образу: видно, коли блок є, має текст і не схований */
+      звіт.опис = await стор.evaluate(кор => { const т = document.querySelector(кор + ' .текст-образу');
+        if (!т) return {є: false, видно: false, довжина: 0};
+        const р = т.getBoundingClientRect(), с_ = getComputedStyle(т);
+        return {є: true, видно: с_.display !== 'none' && с_.visibility !== 'hidden' && р.height > 0 && р.width > 0,
+          довжина: (т.textContent || '').trim().length}; }, сел).catch(() => null);
+      /* Сторінка «пари» не прокручується: `.studio.pair-app{height:100dvh;overflow:hidden}`, картка лежить у вікні з власною
+         прокруткою, а чат — внизу. Знімок елемента такої картки обрізається краєм вікна (нижче — порожнеча, 2073 px висоти
+         лишаються за краєм). На час знімка предкам картки знімається обрізання (`overflow`, висота, `position`), а все
+         фіксоване й липке, що картки не містить, ховається; після знімка стилі предків вертаються до записаних. */
+      const розкрито = await стор.evaluate(кор => {
+        const к = document.querySelector(кор), збережено = [], ланцюг = [];
+        const тримати = (в, мітка) => { в.setAttribute('data-стенд-знімок', мітка); збережено.push([в, в.getAttribute('style')]); };
+        for (let в = к.parentElement; в && в !== document.documentElement.parentElement; в = в.parentElement) {
+          const с_ = getComputedStyle(в);
+          if (с_.overflowY !== 'visible' || с_.overflowX !== 'visible' || (в.scrollHeight > в.clientHeight + 1 && с_.height !== 'auto')) {
+            ланцюг.push((в.id ? '#' + в.id : в.tagName.toLowerCase() + (в.className && typeof в.className === 'string' ? '.' + в.className.split(' ')[0] : '')) +
+              ' overflow=' + с_.overflowY + ' h=' + Math.round(в.clientHeight) + '/' + Math.round(в.scrollHeight));
+            тримати(в, 'предок');
+            в.style.setProperty('overflow', 'visible', 'important'); в.style.setProperty('height', 'auto', 'important');
+            в.style.setProperty('max-height', 'none', 'important'); в.style.setProperty('min-height', '0', 'important');
+          }
+        }
+        const сховано = [];
+        for (const в of document.body.querySelectorAll('*')) {
+          const п = getComputedStyle(в).position;
+          if ((п === 'fixed' || п === 'sticky') && !в.contains(к) && !к.contains(в) && в.getClientRects().length) { тримати(в, 'фіксоване'); в.style.setProperty('visibility', 'hidden', 'important'); сховано.push(в.id || в.className || в.tagName); }
+        }
+        window.__стендЗбережено = збережено;
+        return {предків_розкрито: ланцюг, фіксованих_сховано: сховано.slice(0, 8)};
+      }, сел).catch(() => null);
+      звіт.розкрито = розкрито;
+      try {
+        await стор.evaluate(кор => document.querySelector(кор).scrollIntoView({block: 'start'}), сел).catch(() => {});
+        await с(200);
+        if (шлях) {
+          /* смуга на всю ширину вікна (390), висотою в картку: знімок самого елемента був би вужчий за вікно на поля сторінки */
+          const рамка = await е.boundingBox() || {}, вікно_ = стор.viewportSize() || ТЕЛЕФОН;
+          const вгору = await стор.evaluate(() => window.scrollY);
+          await (стор.знімокПосеред || стор.screenshot.bind(стор))({path: шлях, fullPage: true,
+            clip: {x: 0, y: Math.max(0, рамка.y + вгору), width: вікно_.width, height: Math.ceil(рамка.height)}});
+          звіт.розмір = {ш: вікно_.width, в: Math.ceil(рамка.height), картка_ш: Math.round(рамка.width)};
+        }
+      } finally {
+        await стор.evaluate(() => { for (const [в, ст] of window.__стендЗбережено || []) { в.removeAttribute('data-стенд-знімок'); if (ст === null) в.removeAttribute('style'); else в.setAttribute('style', ст); } delete window.__стендЗбережено; }).catch(() => {});
+        await стор.evaluate(п => window.scrollTo(0, п), прокрутка).catch(() => {});
+      }
+      console.log('   картка ' + поз + ' цілком: фото ' + звіт.фото.завантажено + ' з ' + звіт.фото.всього +
+        ', опис ' + (звіт.опис && звіт.опис.видно ? 'видно' : 'не видно') + (шлях ? ' → ' + шлях : ''));
+      return звіт;
+    } catch (е_) { console.log('   картка ' + поз + ' цілком не вийшла:', String(е_).slice(0, 120)); return {...звіт, збій: String(е_).slice(0, 160)}; }
+  };
   /* ── «ЧОГО Я НЕ ЗНАЮ» НА КАРТЦІ ОЦІНКИ: РОЗГОРНУТИ Й ЗАПИСАТИ ВМІСТ (наряд Стенд-прогону-прогалини) ───────────────
      Блок згорнутий (`details#оц-невідоме`), і слова питань стоять лише всередині: знімок згорнутої картки й
      `текст_екранів.txt` їх не несли, тож питання «є на картці оцінки питання про години на ногах словами» (#4214, #4231,
@@ -2816,6 +2956,9 @@ function підсумокМоделі(){
           фото_не_дійшло: Number((відповідь.headers || {})['x-images-dropped'] || 0)});
         console.log('   ↔ запис #' + н + ' ' + тип + ' · HTTP ' + відповідь.status);
         await дочитування.передВідповіддю(тіло, відповідь.status);
+        /* REPLAY_DELAY=<множник>: тримати відповідь стільки, скільки міст відповідав у записі (поле `секунд`); без нього — миттєво, як доти */
+        const затримкаС = Number(process.env.REPLAY_DELAY || 0) * секундиВідповіді(відповідь);
+        if (затримкаС > 0) await new Promise(р => setTimeout(р, затримкаС * 1000));
         // Миттєвий запис повертається між синхронними кроками моста.
         await стор.тишаМосту();
         return await route.fulfill(відповідь);
@@ -2877,6 +3020,36 @@ function підсумокМоделі(){
         return route.fulfill({status: 599, contentType: 'application/json',
           body: JSON.stringify({error: {message: String(e).slice(0, 300)}})});
       }
+    }
+    /* ── СПРАВЖНІЙ МІСТ (MIST=spravzhnij, наряд Н6 29.11): тіло сторінки йде на `lyusterko-mist` без змін ───────── */
+    if (МІСТ_СПРАВЖНІЙ){
+      const тип = типПромпту(текст);
+      const н = промпти.push({тип, довжина: текст.length, фото, json: (() => { try { JSON.parse(безХвостаПовтору(текст)); return true; } catch (_) { return false; } })()});
+      const держак = {}; ЖИВІ_ЗАПИТИ.set(route.request(), держак); держак.почато_о = Date.now();
+      const р = await черезСправжнійМіст(тіло, держак);
+      ЖИВІ_ЗАПИТИ.delete(route.request());
+      if (держак.обірвано_о){
+        ОБРИВИ.push({тип, після_мс: держак.обірвано_о - держак.почато_о, закрито_мс: Date.now() - держак.обірвано_о});
+        console.log('   ✂ обрив: сторінка обірвала «' + тип + '» через ' + (держак.обірвано_о - держак.почато_о) + ' мс');
+        return route.abort().catch(() => {});
+      }
+      let дані = null; try { дані = JSON.parse(р.сире); } catch (_) {}
+      const блокиВідповіді = ((дані || {}).content || []);
+      const текстВідповіді = блокиВідповіді.filter(б => б.type === 'text').map(б => б.text).join('');
+      const картинок = блокиВідповіді.filter(б => б.type === 'image').length;
+      const помилкаМоста = р.статус === 200 ? null : String(((дані || {}).error || {}).message || р.сире).replace(/\s+/g, ' ').slice(0, 400);
+      ЖУРНАЛ_МОДЕЛІ.push({тип, статус: р.статус, с: +р.с.toFixed(1), вхід: ((дані || {}).usage || {}).input_tokens || 0,
+        вихід: ((дані || {}).usage || {}).output_tokens || 0, стоп: (дані || {}).stop_reason || null, думка: 0,
+        симв: текстВідповіді.length, картинок, модель_сторінки: тіло.model, стеля: тіло.max_tokens,
+        фото_не_дійшло: Number(р.заголовки['x-images-dropped'] || 0), модель_моста: р.заголовки['x-model'] || null,
+        спроби: р.заголовки['x-attempts'] || null, помилка: помилкаМоста});
+      записатиВиклик(н, тип, промптФайлу, {текст: текстВідповіді || (картинок ? '(картинок: ' + картинок + ')' : ''), с: р.с, статус: р.статус, думка: '', помилка: помилкаМоста});
+      console.log('   ↔ міст #' + н + ' ' + тип + ' (' + текст.length + ' симв., разом ' + разом + (фото ? ', фото ' + фото : '') + ') → '
+        + р.с.toFixed(1) + ' с · HTTP ' + р.статус + ' · ' + текстВідповіді.length + ' симв.' + (картинок ? ' · картинок ' + картинок : '')
+        + (помилкаМоста ? ' · ' + помилкаМоста : ''));
+      const переслати = {};
+      for (const [к, з] of Object.entries(р.заголовки)) if (/^(x-|retry-after|anthropic-ratelimit)/.test(к)) переслати[к] = з;
+      return route.fulfill({status: р.статус, contentType: 'application/json', headers: переслати, body: р.сире});
     }
     /* ── ЖИВА ЛОКАЛЬНА МОДЕЛЬ (MODEL=…): заглушка не викликається зовсім ─────
        Виклик мовного шару йде живим і без MODEL, коли задано MODEL_MOVA (25.09.2026). */
@@ -2986,9 +3159,11 @@ function підсумокМоделі(){
   const схемаСкладання = ЗАПИСАНИЙ_ОБМІН
     ? ЗАПИСАНИЙ_ОБМІН.записи.some(з => з.запит?.response_format?.json_schema?.name === 'outfit_assembly')
     : МОДЕЛЬ_ЖИВА && !КЛОД_ШВОМ;
+  const вибірШляху = ['0', '1'].includes(process.env.YADRO) ? process.env.YADRO
+    : ХІД_Н6 ? ({ядро: '1', старий: '0'}[process.env.SHLIAKH] ?? null) : null;
   await стор.goto(БАЗА + '/index.html#міст=' + БАЗА + '/міст&т=tok-rv6'
     + (схемаСкладання ? '&схема_складання=1' : '')
-    + (process.env.YADRO === '1' || (ХІД_Н6 && process.env.SHLIAKH === 'ядро') ? '&ядро=1' : '')
+    + (вибірШляху === null ? '' : '&ядро=' + вибірШляху)
     /* РЯДОК 5985: модель складання — та, що на ноутбуці; без цього `МОДЕЛЬ_П` = типова gemini, і сторінка міряє
        промпт складання проти вікна не того рушія (`вмістити_у_вікно_П` бере вікно за `МОДЕЛЬ_П`) */
     + (МОДЕЛЬ_ЖИВА && !КЛОД_ШВОМ ? '&модель=' + encodeURIComponent(МОДЕЛЬ_ЖИВА) : '')
@@ -3005,6 +3180,8 @@ function підсумокМоделі(){
   await чекатиСтан(стор, 'стартовий екран зібрано (кнопка «Далі»)', () => typeof Екран !== 'undefined' && !!Екран.стан.режим
       && typeof Екран !== 'undefined' && Екран.стан.вхід > 0 && !!Екран.стан.запущено
       && !!document.getElementById('н-далі'), null, 180000);
+  if (ТЕКА_ВІДПОВІДЕЙ && МОДЕЛЬ_ЖИВА && !ЗАПИСАНИЙ_ОБМІН)
+    записатиПаспортПовтору(await стор.evaluate(() => typeof ЯДРО_П !== 'undefined' && ЯДРО_П));
   НАЗВИ_РОДІВ_ОПИСУ = await стор.evaluate(() => ДОВІДНИК.показ.слоти_називний);
   await ЗАПИС_ВИКЛИКІВ.встановити(стор);
   /* СІД — ОДРАЗУ ПІСЛЯ ПІДЙОМУ, А НЕ ПЕРЕД ЗБИРАННЯМ (наряд 0.4, рядок 8261): шляхи, що кінчаються раніше за збирання
@@ -3067,6 +3244,7 @@ function підсумокМоделі(){
         передЗбором: () => ЗБІЙ.передЗбиранням(стор, {знімок}),
         післяЗбору: () => ЗБІЙ.післяЗбирання(стор, {знімок}),
         показатиКартку: поз => показатиОбразСтенд(стор, поз),
+        знімокКартки,
       });
       підсумокМоделі();
     } finally { await браузер.close(); }
@@ -3140,8 +3318,7 @@ function підсумокМоделі(){
     const виклики = промпти.slice(булоП).filter(п => п.тип === 'кольори з портрета');
     console.log('\n0п. П-4 — кольори з портрета:', JSON.stringify({пк, виклики}).slice(0, 900));
     ф('П-4: кольори з фото — промпт збирача з фото, JSON розібрано: 3 точки шкіри, 2 тони волосся, очі, кільце',
-      пк.стан === 'готово' && (ПОРТРЕТ_ФАЙЛ_НАБОРУ ? !!пк.колір.шкіра && пк.свотчів > 0 : пк.колір.шкіра === ЖІНКА.skin[0] && ((пк.колір.точки || {}).шкіра || []).length === 3
-      && пк.колір.кільце === ЖІНКА.ring && пк.свотчів === 7) && виклики.length === (ПОРТРЕТ_ВІДМОВА ? 2 : 1)
+      пк.стан === 'готово' && (ПОРТРЕТ_ФАЙЛ_НАБОРУ ? !!пк.колір.шкіра && пк.свотчів > 0 : !!пк.колір.шкіра && !!(пк.колір.колорит || {}).поля && пк.свотчів > 0) && виклики.length === (ПОРТРЕТ_ВІДМОВА ? 2 : 1)
       && виклики.every(п => п.фото), {пк, виклики});
     if (ПАРА && !await стор.locator('#ф-портрет').isVisible()) await розділПрофілю('ф-блок');
     const світло = await стор.evaluate(() => {
@@ -3179,8 +3356,7 @@ function підсумокМоделі(){
     напис: document.getElementById('кол-стан').textContent}));
   ф('крок 1: кольори прозою ручним шляхом — розбіжність форми названо, рядки не прочитано',
     проза.стан === 'брак_точок' && /У відповіді немає/.test(проза.напис), проза);
-  await стор.fill('#кол-відповідь', JSON.stringify({photo: 'usable', skin: ЖІНКА.skin, hair: ЖІНКА.hair,
-    eyes: ЖІНКА.eyes, limbal_ring: ЖІНКА.ring}));
+  await стор.fill('#кол-відповідь', JSON.stringify({photo: 'usable', ...колоритЗГекса(ЖІНКА), unknown: {}}));
   const доРучний = await діяЯдра(стор);
   await стор.click('#кол-читати');
   await чекатиДіюЯдра(стор, доРучний, 'колір', 30000);
@@ -3190,7 +3366,7 @@ function підсумокМоделі(){
   await стор.check('#пр-згода');
   const кол = await стор.evaluate(() => ({стан: (typeof СТАН_КОЛЬОРУ_П !== 'undefined' && СТАН_КОЛЬОРУ_П && СТАН_КОЛЬОРУ_П.стан) || null, колір: КОЛІР}));
   ф('крок 1: кольори лягли ручним шляхом сторінки («Застосувати кольори»)',
-    кол.стан === 'готово' && (ПОРТРЕТ || кол.колір.шкіра === ЖІНКА.skin[0]) && !!кол.колір.очі, кол);  await зібратиТекст('знайомство 1 «Про тебе» (розкривач кольорів відкрито)', '#е-профіль');
+    кол.стан === 'готово' && !!кол.колір.шкіра && !!(кол.колір.колорит || {}).поля, кол);  await зібратиТекст('знайомство 1 «Про тебе» (розкривач кольорів відкрито)', '#е-профіль');
   if (ПОРТРЕТ) console.log('   ВИМІР ПОРТРЕТА після кроку 1:', JSON.stringify(await стор.evaluate(() => ({КОЛІР_вимір: (КОЛІР && КОЛІР.вимір) ? КОЛІР.вимір.стан : null, СТАН: typeof СТАН_КОЛЬОРУ_П !== 'undefined' ? СТАН_КОЛЬОРУ_П : null}))));
   if (ПАРА) await розділПрофілю('др-блок');
   else await стор.click('#н-далі');
@@ -3610,7 +3786,7 @@ function підсумокМоделі(){
   }
   const доЗбору = await станЗбору(стор);
   await ЧАСИ.обгорнути(стор);
-  if (process.env.SMUGA_POGODY){
+  if (process.env.SMUGA_POGODY || process.env.SMUGA_VITRU || process.env.REAGENTY){
     if (ПАРА){
       await діяПари('pair-summary');
       const умови = стор.locator('.pair-conditions');
@@ -3619,10 +3795,13 @@ function підсумокМоделі(){
     } else {
       await стор.locator('[data-редактор="ред-коли"]:visible').click();
     }
-    await стор.locator('#сц-смуга').selectOption(process.env.SMUGA_POGODY);
+    if (process.env.SMUGA_POGODY) await стор.locator('#сц-смуга').selectOption(process.env.SMUGA_POGODY);
+    if (process.env.SMUGA_VITRU) await стор.locator('#сц-вітер').selectOption(process.env.SMUGA_VITRU);
+    if (process.env.REAGENTY) await стор.locator('#сц-реагенти').selectOption(process.env.REAGENTY);
     await стор.click('#аркуш-готово');
     if (ПАРА && !await стор.locator('#чат-поле').isVisible()) await стор.click('#pair-handle');
-    console.log('   СМУГА ПОГОДИ:', await стор.locator('#сц-смуга').inputValue());
+    console.log('   СМУГА ПОГОДИ:', await стор.locator('#сц-смуга').inputValue(), '· ВІТЕР:',
+                await стор.locator('#сц-вітер').inputValue(), '· РЕАГЕНТИ:', await стор.locator('#сц-реагенти').inputValue());
   }
   /* 1. чат заповнює плитки і рядок «Я зрозуміла так» */
   /* з HOLOS=1 текст уже в полі — його продиктували сценою 1д вище */

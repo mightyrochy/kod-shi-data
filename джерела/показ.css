@@ -1513,7 +1513,7 @@ html.mirror-ready :is(button,input,select,textarea,h1,h2,h3){font-family:var(--b
 body>#бік,body>#правий,.mirror-ready #бік,.mirror-ready #правий,.mirror-ready #ніг,.mirror-ready .шапка,.mirror-ready #сц-лист,.mirror-ready #сц-вступ,.mirror-ready #сц-приклади,.mirror-ready #сц-рукою-ряд,.mirror-ready #ткання,.mirror-ready #службове:not([open]),.mirror-empty-case #сц-увага-місце{display:none!important}
 html.mirror-ready #колонка{max-width:none;width:100%;padding:0;margin:0;min-height:0;display:block;grid-column:auto}
 html.mirror-ready .екран{padding:0;margin:0;max-width:none;min-width:0;animation:none}
-html.mirror-ready .екран>.вступ h1,html.mirror-ready .екран>.вступ>p:empty,html.mirror-ready #е-огляд .профіль-шапка h1{display:none}html.mirror-ready .екран>.вступ{padding:0;margin:0}.mirror-ready #е-сценарії>.вступ,.mirror-ready #е-бібліотека>.вступ,.mirror-ready #е-оцінка>.вступ,.mirror-ready #е-профіль>.вступ,.mirror-ready #е-образи #обр-підпис:not(.поступ-ядра),.mirror-ready #е-образи .вступ h1{display:none}
+html.mirror-ready .екран>.вступ h1,html.mirror-ready .екран>.вступ>p:empty,html.mirror-ready #е-огляд .профіль-шапка h1{display:none}html.mirror-ready .екран>.вступ{padding:0;margin:0}.mirror-ready #е-сценарії>.вступ,.mirror-ready #е-бібліотека>.вступ,.mirror-ready #е-оцінка>.вступ,.mirror-ready #е-профіль>.вступ,.mirror-ready #е-образи #обр-підпис:not(.поступ-збору),.mirror-ready #е-образи .вступ h1{display:none}
 .mirror-ready #е-оцінка>#оц-назад,.mirror-ready #е-оцінка>.ряд:first-child,.mirror-ready #е-сценарії>.ряд:first-child,.mirror-ready #е-палітра>.ряд:first-child{display:none}
 html.mirror-ready .розділ{border-color:var(--fine);padding:14px 0;margin:0}.mirror-ready .підказка,.mirror-ready .мета{color:var(--muted)}
 html.mirror-ready .паспорт{margin:0;background:var(--surface);border:1px solid var(--hair);border-radius:var(--radius);padding:0 16px;box-shadow:none;clip-path:none}
@@ -1744,8 +1744,6 @@ html[data-room=сценарій] #mirror-native,html[data-pair-looks=compare] :i
 .pair-intent{display:flex;gap:7px;margin:16px 0}.pair-intent button{flex:1;border:1px solid var(--hair);border-radius:var(--radius);font-size:.88rem;min-height:44px}.pair-intent button[aria-pressed=true]{background:var(--wash);border-color:var(--accent);font-weight:650}
 .pair-replacement strong,.pair-replacement small,.pair-profile small{display:block;margin-top:8px}.pair-replacement .rack-photo,.pair-record .rack-photo,.pair-outfit .rack-photo{width:100%;height:clamp(130px,37vw,260px);margin:0 0 8px}.pair-piece-shelf button{background:white;min-width:46px;padding:0}
 .pair-outfit,.pair-record,.pair-palette,.pair-profile,.pair-progress{margin:0 0 16px}.pair-record .hand-seal{display:block;width:72px;max-width:100%}.pair-record p{margin:7px 0;font-size:.93rem}
-html:is([data-pair-looks=one],[data-pair-looks=preview],[data-pair-looks=waiting]) :is(#пейджер,#пейджер-низ){display:none}
-html:is([data-pair-looks=preview],[data-pair-looks=waiting]) #картки{display:none}
 [data-room=палітра] #пал-стрічка{display:none}
 .pair-hand-frame .pair-color-read{display:flex;align-items:center;justify-content:center;flex-direction:column;gap:6px}
 .pair-color-read>small,.pair-record .pair-right>small{display:block;line-height:1.45}
@@ -2050,14 +2048,13 @@ html[data-pair-page=mirror] .pair-app #mirror-input #чат-поле { min-heigh
 .pair-app .pair-outfit-grid span { padding:6px; font-size:.8rem; }
 .pair-app .pair-reverse-pieces { grid-template-columns:repeat(3,minmax(0,1fr)); margin-block:12px; }
 .pair-piece-detail .pair-swap-photo { width:100%; height:min(45vh,350px); }
-/* В основному образі речі відкриваються з плиток; сліпий перегляд лишає свій показ. */
-html[data-pair-looks=one] .pair-app #картки .картка>:is(.к-шапка,.колаж-поле,.список) { display:none; }
+/* У звичайному перегляді речі відкриваються з плиток. Ховається колаж із плитками речей (`.колаж-вн`); поле з одним описом
+   образу без фото речей (руки 3–4, `екран/картка.js`) лишається видимим. */
+html[data-pair-looks=product] .pair-app #картки .картка>:is(.к-шапка,.колаж-поле:has(.колаж-вн),.список) { display:none; }
 
 /* Збирання — один великий малюнок; готовий образ починається з примірки. */
 .pair-making-art { width:100%; height:clamp(300px,58svh,620px); display:grid; place-items:center; overflow:hidden; }
 .pair-making-art .hand-art { display:block; width:100%; height:100%; max-height:none; }
-.hand-building .vt-pr { transform-box:fill-box; transform-origin:center; }
-.hand-building .vt-p { transform-origin:627px 627px; }
 @media (prefers-reduced-motion:no-preference) {
   .hand-building :is(.vt-pr,.vt-p,.sh,.pl,.pol,.kl-ch,.shar.zhov path,.shar.zel path) { transition:opacity .55s linear,transform .55s linear,stroke-dashoffset .55s linear; }
 }
@@ -2068,5 +2065,16 @@ html[data-pair-looks=one] .pair-app #картки .картка>:is(.к-шапк
 .pair-fitting-placeholder p { margin:12px 0; }
 .pair-result-record { display:flex; align-items:center; flex-wrap:wrap; gap:14px; padding:16px; background:var(--wash); }
 .pair-result-record .hand-seal { width:64px; height:64px; }
-html[data-pair-looks=one] .pair-app #картки .полотно { display:none; }
-html[data-pair-looks=one] .pair-app #е-образи:not(:has(.pair-fitted)) #картки :is(.ряд:has([id^="прмк-"]),[id^="прм-"]) { display:none; }
+html[data-pair-looks=product] .pair-app #картки .полотно { display:none; }
+html[data-pair-looks=product] .pair-app #е-образи:not(:has(.pair-fitted)) #картки :is(.ряд:has([id^="прмк-"]),[id^="прм-"]) { display:none; }
+.кол-ознака{display:grid;grid-template-columns:104px 1fr auto;gap:8px 12px;align-items:center;margin-top:8px}
+.кол-ознака-назва{font-size:13px;color:var(--олівець);line-height:1.3}
+.кол-ознака select{min-width:0;width:100%;border:0;border-bottom:1px solid var(--олівець);padding:4px 24px 4px 0;background-color:transparent;font:500 15px/1.3 var(--текст)}
+.кол-ознака-хто{font-size:11px;color:var(--олівець);white-space:nowrap}
+@media (max-width:420px){.кол-ознака{grid-template-columns:96px 1fr}.кол-ознака-хто{grid-column:2}}
+
+
+/* Вибір схеми — плитками, без дубльованого переліку пояснень під ними. */
+.pair-app :is(#пал-рідші,#пал-нота) { display:none; }
+
+.reveal-finishing .hand-building :is(.vt-pr,.sh,.pl,.pol,.kl-ch,.shar.zhov path,.shar.zel path) { transition-duration:.12s; }

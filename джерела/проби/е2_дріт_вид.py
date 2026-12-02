@@ -2,7 +2,7 @@
 import sys, json
 from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
-import паспорт_поля as П, картка_запиту as К, мовний_шар as М, паспорт_нагоди as Н
+import паспорт_поля as П, картка_запиту as К, мовний_шар as М, паспорт_нагоди as Н, нагода_з_показу as _НП
 import пакет_моделі as Б, дріт_моделі as Д, руки_без_коду as Р, оцінка_образу as О
 import розбір_відповідей as В, сценарій as С, selection_policy as ПВ
 
@@ -22,7 +22,7 @@ def main():
     промпт = json.loads(Н.промпт_паспорта(сц, ""))
     assert промпт["обрано_джерела"]["макіяж"]["kind"] == "derived", промпт
     assert Н.макіяж_канон(Н.макіяж_канон(сц["макіяж"]))["рівень_джерело"] == "derived"
-    нагода = Н.з_показу({}, {})[0]
+    нагода = _НП.з_показу({}, {})[0]
     assert С.день_кодами(нагода)["season_source"]["kind"] == "default"
     assert О._питання_дроту("Чи пасує?")["lang_source"]["kind"] == "default"
     assert ПВ.на_дріт(ПВ.опис())["goals"]["intent_source"]["kind"] == "derived"

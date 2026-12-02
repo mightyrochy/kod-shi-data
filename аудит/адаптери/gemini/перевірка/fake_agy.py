@@ -135,6 +135,13 @@ def act(prompt):
         return 'ERROR', 'Працюю далі.', 'internal engine failure'
     if SC == 'nothing':
         return 'SUCCESS', 'ЗАБЛОКОВАНО: нема доступу', ''
+    if SC == 'print_timeout':
+        # Хід процесу, піднятого після таймера рушія; провали першого процесу — позначки в теці стану.
+        if os.path.exists(os.path.join(STATE, 'stale_nudge')):
+            return 'SUCCESS', 'ЗАБЛОКОВАНО: догонка пішла в процес, чий таймер --print-timeout вичерпано', ''
+        if os.path.exists(os.path.join(STATE, 'stderr_late')):
+            return 'SUCCESS', 'ЗАБЛОКОВАНО: stderr рушія не з’явився в agy.stderr.txt, поки процес живий', ''
+        return 'SUCCESS', done(), ''
     raise SystemExit('невідомий сценарій ' + SC)
 
 def result(status, resp, err, n):
@@ -144,6 +151,22 @@ def result(status, resp, err, n):
         r['error'] = err
     return r
 
+def stderr_live():
+    """Рядок stderr цього процесу з'являється в agy.stderr.txt теки прогону, поки процес живий (за 2 с)."""
+    import glob
+    sys.stderr.write('МІТКА-STDERR рушія\n'); sys.stderr.flush()
+    for _ in range(20):
+        for path in glob.glob(os.path.join(os.environ['FAKE_RUNS'], '*', 'agy.stderr.txt')):
+            if 'МІТКА-STDERR' in open(path, encoding='utf-8', errors='replace').read():
+                return True
+        time.sleep(0.1)
+    return False
+
+# print_timeout*: перший процес (без --conversation) — хід, який закінчує таймер рушія після сну; догонка в той самий
+# процес — як живий agy 29.11: події error_message без тексту й мовчання. print_timeout_die — новий процес теж без result.
+expired = False
+if stream and SC == 'print_timeout_die' and opt('--conversation'):
+    sys.exit(0)
 if stream:
     print(json.dumps({'event': 'init', 'conversation_id': conv, 'init': {}}), flush=True)
     for line in sys.stdin:
@@ -151,6 +174,17 @@ if stream:
         content = msg['message']['content']
         with open(os.path.join(STATE, 'prompts.log'), 'a') as f:
             f.write(content + '\n=====\n')
+        if SC.startswith('print_timeout') and not opt('--conversation'):
+            if expired:
+                open(os.path.join(STATE, 'stale_nudge'), 'w').close()
+                print(json.dumps({'event': 'step_update', 'step_update': {'step_type': 'error_message'}}), flush=True)
+                time.sleep(60); continue
+            commit('робота/т.txt')
+            if not stderr_live():
+                open(os.path.join(STATE, 'stderr_late'), 'w').close()
+            r = result('SUCCESS', '—', '', 1); r['finished_reason'] = 'print_timeout'
+            print(json.dumps({'event': 'result', 'result': r}, ensure_ascii=False), flush=True)
+            expired = True; continue
         st, resp, err = act(content)
         print(json.dumps({'event': 'step_update', 'step_update': {'conversation_id': conv}}), flush=True)
         print(json.dumps({'event': 'result', 'result': result(st, resp, err, 1)}, ensure_ascii=False), flush=True)

@@ -1,0 +1,19 @@
+── ПРОМПТ (2071 симв.) ──
+{"task": {"role": "You are a personal stylist. Put together one outfit for her case.", "rules": ["Items one per line, garments first, then shoes and accessories: what it is, cut, length, color with its hex code, fabric.", "An outer layer only when the weather needs it; in the warm or hot band there is none.", "Last, why this outfit works, in 3–4 sentences."], "limits": ["Do not name lightness numbers, body measurements or height in numbers, or body-type labels, and do not say you had limits.", "The answer is plain text laid out as the rules say, not JSON."], "language": "English", "answer": "OUTFIT_TEXT", "input": ["\"case\" — her case: the occasion, where and when, the weather, the dress code, her wishes and refusals — as codes, her own words as quotes; do not take an item that goes against her refusals or her words", "\"goal_zones\" — the body zones she wants to draw the eye away from, with any goal; keep these zones quiet; the rest of the look follows goal"]}, "case": {"goal": "unknown", "goal_priorities": "unknown", "goal_zones": "unknown", "intent": [], "wishes": "unknown", "refusals": "unknown", "palette_scheme": "unknown", "named_items": [{"type": "boots", "name": "unknown", "shop": "unknown", "color": "unknown", "fabric": "suede", "owned": true, "source": "її_слова"}], "day": {"occasion": {"value": "work", "source": "її_слова"}, "role": "unknown", "month": "unknown", "weekday": "unknown", "weather_band": "unknown", "precipitation": {"value": "rain", "source": "її_слова"}, "formality": "unknown", "movement": "unknown", "walk_min": "unknown", "surface": "unknown", "duration_hours": "unknown", "season": {"value": "autumn", "source": "дата"}, "formality_range": "unknown", "light": {"value": "daylight", "source": "код", "from": ["stages.part_of_day"]}, "salt": "unknown", "stages": [{"place": "office", "outdoors": false, "part_of_day": "day", "source": "її_слова"}], "place": "office", "unknown": ["role", "month", "weekday", "weather_band", "formality", "movement", "walk_min", "surface", "duration_hours", "formality_range", "salt"]}}}
+
+── ВІДПОВІДЬ (1159 симв., 5.0 с, HTTP 200) ──
+Outfit for a rainy autumn workday at the office
+
+Garments
+1. Fine-knit crewneck sweater, regular fit, hip length, deep burgundy (#6D2433), merino wool
+2. Straight-leg trousers, high-rise, full length to the ankle, charcoal (#3A3D42), wool-blend twill
+3. Trench coat, single-breasted with a belt, knee length, warm khaki (#B59A72), water-repellent cotton gabardine
+
+Shoes and accessories
+4. Ankle boots (the ones she already owns), classic block heel, chocolate brown (#4A3328), suede
+5. Compact umbrella, automatic, deep navy (#1F2A44), waterproof nylon
+6. Structured tote bag, medium size, shoulder straps, dark brown (#3B2A20), smooth leather
+7. Scarf, light, loosely draped, soft oatmeal (#D8CBB5), fine wool
+
+Why this outfit works
+The trench and umbrella handle the autumn rain, and the layers come off easily once she is inside the office. The burgundy, charcoal and brown tones are rich and calm, so the look reads polished and suits a workday. Her suede boots are the anchor of the outfit, and the umbrella keeps them out of the worst of the rain. A straight trouser line and an easy knit keep everything clean and comfortable for a full day at a desk.

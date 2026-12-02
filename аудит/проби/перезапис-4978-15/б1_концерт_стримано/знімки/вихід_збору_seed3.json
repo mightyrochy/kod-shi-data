@@ -1,0 +1,533 @@
+{
+  "прогін": "пр-mx3d3e410005",
+  "ядро": true,
+  "смуга_погоди": null,
+  "вироки_ядра": [
+    {
+      "заява": "pool_coverage",
+      "взято": 11348,
+      "знято": 16177,
+      "слоти": {
+        "верх": 1995,
+        "низ": 1911,
+        "сукня": 1568,
+        "комплект": 453,
+        "верхній_шар": 1161,
+        "взуття": 2236,
+        "сумка": 893,
+        "пояс": 250,
+        "головний_убір": 189,
+        "шарф": 309,
+        "прикраси": 72,
+        "сережки": 48,
+        "намисто": 0,
+        "кольє": 78,
+        "браслет": 62,
+        "каблучка": 45,
+        "брошка": 20,
+        "волосся": 58
+      },
+      "причини": {
+        "unsupported_kind": 604,
+        "palette_dose": 6161,
+        "outside_palette_selection": 9412
+      },
+      "нестача": [
+        {
+          "слот": "намисто",
+          "є": 0,
+          "підлога": 20,
+          "причина": {
+            "catalogue_supply": 0
+          }
+        }
+      ],
+      "невідомі_межі": [
+        {
+          "поле": "смуга_погоди",
+          "скільки": 26921
+        },
+        {
+          "поле": "ошатність",
+          "скільки": 6561
+        }
+      ],
+      "рука": 1
+    },
+    {
+      "заява": "hand_2_breakage",
+      "правила": [
+        "K-PAL-18",
+        "K-REG-01"
+      ],
+      "коди": [
+        "K-PAL-18",
+        "K-REG-01"
+      ],
+      "місця": [
+        "judge"
+      ],
+      "доступні": [
+        "K-ACC-01",
+        "K-BOD-02",
+        "K-CRA-01",
+        "K-FIT-03",
+        "K-PAL-18",
+        "K-REG-01",
+        "K-SIL-03"
+      ],
+      "без_входу": {
+        "R-COL-16": "особа.бік_b.вхід: eyes_give_no_side",
+        "K-KOH-02": "сценарій.смуга_ошатності: none",
+        "K-OUT-33": "сценарій.смуга_погоди: none_or_cold_suppresses_draped",
+        "K-COL-06-M": "метал: no_self_report_no_jewellery_wish_no_undertone",
+        "K-SHO-16": "сценарій.тривалість_год|дорога_пішки_хв|поверхня: none",
+        "R-MUA-02": "сценарій.макіяж: no_makeup_advice_applies",
+        "K-MAT-03": "сценарій.смуга_погоди: none"
+      },
+      "пул": {},
+      "запит": [],
+      "рука": 2
+    },
+    {
+      "заява": "pool_coverage",
+      "взято": 11348,
+      "знято": 16177,
+      "слоти": {
+        "верх": 1995,
+        "низ": 1911,
+        "сукня": 1568,
+        "комплект": 453,
+        "верхній_шар": 1161,
+        "взуття": 2236,
+        "сумка": 893,
+        "пояс": 250,
+        "головний_убір": 189,
+        "шарф": 309,
+        "прикраси": 72,
+        "сережки": 48,
+        "намисто": 0,
+        "кольє": 78,
+        "браслет": 62,
+        "каблучка": 45,
+        "брошка": 20,
+        "волосся": 58
+      },
+      "причини": {
+        "unsupported_kind": 604,
+        "palette_dose": 6161,
+        "outside_palette_selection": 9412
+      },
+      "нестача": [
+        {
+          "слот": "намисто",
+          "є": 0,
+          "підлога": 20,
+          "причина": {
+            "catalogue_supply": 0
+          }
+        }
+      ],
+      "невідомі_межі": [
+        {
+          "поле": "смуга_погоди",
+          "скільки": 26921
+        },
+        {
+          "поле": "ошатність",
+          "скільки": 6561
+        }
+      ],
+      "рука": 2
+    },
+    {
+      "крок": "складання",
+      "збій": {
+        "вид": "схема",
+        "частина": "розбір",
+        "поле": "outfits_wanted",
+        "що": "field outside schema",
+        "сирий": "{\n\"version\":\"1\",\n\"outfits\":[\n{\"id\":\"OF-01\",\"caption\":\"Evening Walk in Black: Sheath & Knit Turtleneck\",\"items\":[\"#198·01\",\"#193·01\",\"#2077·06\",\"#114·08\",\"#356·07\",\"#40·12\",\"#40·18\"],\"day\":\"autumn evening walk\",\"pole\":\"anchor_first\"},\n{\"id\":\"OF-02\",\"caption\":\"Tonal Olive & Graphite: Relaxed Knit Set\",\"items\":[\"#13·04\",\"#1892·02\",\"#776·07\",\"#32·12\",\"#218·10\",\"#45·12\",\"#195·08\"],\"day\":\"autumn evening casual\",\"pole\":\"tonal_column\"},\n{\"id\":\"OF-03\",\"caption\":\"Deep Violet Accent: Bodycon Dress & Wool Coat\",\"items\":[\"#970·03\",\"#211·05\",\"#864·06\",\"#553·07\",\"#2077·06\",\"#591·07\",\"#72·14\"],\"day\":\"autumn evening event\",\"pole\":\"anchor_first\"},\n{\"id\":\"OF-04\",\"caption\":\"Neutral Warmth: Brown Tweed & Sandals\",\"items\":[\"#825·02\",\"#175·03\",\"#771·05\",\"#152·08\",\"#2209·06\",\"#150·07\",\"#102·10\"],\"day\":\"autumn evening relaxed\",\"pole\":\"ease_the_knot\"},\n{\"id\":\"OF-05\",\"caption\":\"Cool Grey & Pink: Oversized Knit & Wide Pants\",\"items\":[\"#884·02\",\"#193·01\",\"#66·06\",\"#10·09\",\"#217·08\",\"#32·12\",\"#776·07\"],\"day\":\"autumn evening cool\",\"pole\":\"break\"}\n],\n\"outfits_wanted\":10,\n\"needed\":[],\n\"chosen\":[],\n\"deliberate\":[]\n}",
+        "спроба": 1,
+        "секунди": null,
+        "дані": null
+      },
+      "рука": 1
+    },
+    {
+      "крок": "складання",
+      "збій": {
+        "вид": "схема",
+        "частина": "розбір",
+        "поле": "001.items",
+        "що": "#79·07 not in pool",
+        "сирий": "{\n  \"version\": \"1\",\n  \"outfits\": [\n    {\n      \"id\": \"001\",\n      \"items\": [\n        \"#923·01\",\n        \"#83·02\",\n        \"#79·07\",\n        \"#196·05\",\n        \"#2225·06\"\n      ],\n      \"caption\": \"Мокап: Коричневый худи с принтом + черная джинсовая мини-юбка. Свободный крой куртки создает контраст, розовая сумка добавляет акцент в нейтральной гамме.\",\n      \"day\": \"autumn_evening_casual\",\n      \"pole\": \"filter_and_rank\",\n      \"deliberate\": [],\n      \"done\": [],\n      \"worn\": [\n        {\n          \"item\": \"#923·01\",\n          \"near_face\": \"yes\",\n          \"visible_under_coat\": null,\n          \"unbuttoned\": null,\n          \"words\": null\n        },\n        {\n          \"item\": \"#83·02\",\n          \"near_face\": \"no\",\n          \"visible_under_coat\": \"yes\",\n          \"unbuttoned\": null,\n          \"words\": null\n        },\n        {\n          \"item\": \"#79·07\",\n          \"near_face\": \"no\",\n          \"visible_under_coat\": null,\n          \"unbuttoned\": null,\n          \"words\": null\n        },\n        {\n          \"item\": \"#196·05\",\n          \"near_face\": \"yes\",\n          \"visible_under_coat\": null,\n          \"unbuttoned\": \"yes\",\n          \"words\": null\n        },\n        {\n          \"item\": \"#2225·06\",\n          \"near_face\": \"no\",\n          \"visible_under_coat\": null,\n          \"unbuttoned\": null,\n          \"words\": null\n        }\n      ]\n    },\n    {\n      \"id\": \"002\",\n      \"items\": [\n        \"#1945·01\",\n        \"#1100·02\",\n        \"#67·10\",\n        \"#361·07\",\n        \"#196·05\"\n      ],\n      \"caption\": \"Мокап: Белая футболка с принтом + черная джинсовая мини-юбка. Серый палантин мягко оттеняет лицо, коричневый рюкзак и блейзер добавляют текстуры.\",\n      \"day\": \"autumn_evening_smart_casual\",\n      \"pole\": \"filter_and_rank\",\n      \"deliberate\": [],\n      \"done\": [],\n      \"worn\": [\n        {\n          \"item\": \"#1945·01\",\n          \"near_face\": \"yes\",\n          \"visible_under_coat\": null,\n          \"unbuttoned\": null,\n          \"words\": null\n        },\n        {\n          \"item\": \"#1100·02\",\n          \"near_face\": \"no\",\n          \"visible_under_coat\": \"yes\",\n          \"unbuttoned\": null,\n          \"words\": null\n        },\n        {\n          \"item\": \"#67·10\",\n          \"near_face\": \"yes\",\n          \"visible_under_coat\": null,\n          \"unbuttoned\": null,\n          \"words\": null\n        },\n        {\n          \"item\": \"#361·07\",\n          \"near_face\": \"no\",\n          \"visible_under_coat\": \"yes\",\n          \"unbuttoned\": null,\n          \"words\": null\n        },\n        {\n          \"item\": \"#196·05\",\n          \"near_face\": \"yes\",\n          \"visible_under_coat\": null,\n          \"unbuttoned\": \"yes\",\n          \"words\": null\n        }\n      ]\n    },\n    {\n      \"id\": \"003\",\n      \"items\": [\n        \"#1573·02\",\n        \"#891·07\",\n        \"#788·03\",\n        \"#44·12\",\n        \"#533·06\"\n      ],\n      \"caption\": \"Мокап: Черные кружевные шорты + розовая сумка. Шоколадное платье создает глубину, сережки и лоферы завершают образ.\",\n      \"day\": \"autumn_evening_romantic\",\n      \"pole\": \"anchor_first\",\n      \"deliberate\": [],\n      \"done\": [],\n      \"worn\": [\n        {\n          \"item\": \"#1573·02\",\n          \"near_face\": \"yes\",\n          \"visible_under_coat\": null,\n          \"unbuttoned\": null,\n          \"words\": null\n        },\n        {\n          \"item\": \"#891·07\",\n          \"near_face\": \"no\",\n          \"visible_under_coat\": \"yes\",\n          \"unbuttoned\": null,\n          \"words\": null\n        },\n        {\n          \"item\": \"#788·03\",\n          \"near_face\": \"no\",\n          \"visible_under_coat\": null,\n          \"unbuttoned\": null,\n          \"words\": null\n        },\n        {\n          \"item\": \"#44·12\",\n          \"near_face\": \"yes\",\n          \"visible_under_coat\": null,\n          \"unbuttoned\": null,\n          \"words\": null\n        },\n        {\n          \"item\": \"#533·06\",\n          \"near_face\": \"no\",\n          \"visible_under_coat\": null,\n          \"unbuttoned\": null,\n          \"words\": null\n        }\n      ]\n    },\n    {\n      \"id\": \"004\",\n      \"items\": [\n        \"#1028·02\",\n        \"#67·10\",\n        \"#359·07\",\n        \"#708·05\",\n        \"#1207·06\"\n      ],\n      \"caption\": \"Мокап: Бежевая мини-юбка + белый палантин с цветами. Серый рюкзак и кардиган добавляют мягкости, сандалии — легкости.\",\n      \"day\": \"autumn_evening_cozy\",\n      \"pole\": \"filter_and_rank\",\n      \"deliberate\": [],\n      \"done\": [],\n      \"worn\": [\n        {\n          \"item\": \"#1028·02\",\n          \"near_face\": \"no\",\n          \"visible_under_coat\": \"yes\",\n          \"unbuttoned\": null,\n          \"words\": null\n        },\n        {\n          \"item\": \"#67·10\",\n          \"near_face\": \"yes\",\n          \"visible_under_coat\": null,\n          \"unbuttoned\": null,\n          \"words\": null\n        },\n        {\n          \"item\": \"#359·07\",\n          \"near_face\": \"no\",\n          \"visible_under_coat\": \"yes\",\n          \"unbuttoned\": null,\n          \"words\": null\n        },\n        {\n          \"item\": \"#708·05\",\n          \"near_face\": \"yes\",\n          \"visible_under_coat\": null,\n          \"unbuttoned\": \"yes\",\n          \"words\": null\n        },\n        {\n          \"item\": \"#1207·06\",\n          \"near_face\": \"no\",\n          \"visible_under_coat\": null,\n          \"unbuttoned\": null,\n          \"words\": null\n        }\n      ]\n    },\n    {\n      \"id\": \"005\",\n      \"items\": [\n        \"#1945·01\",\n        \"#163·07\",\n        \"#886·05\",\n        \"#369·05\",\n        \"#2230·06\"\n      ],\n      \"caption\": \"Мокап: Белая футболка + черный шопер. Шоколадный тренч и серый блейзер добавляют строгости, розовые кеды — свежести.\",\n      \"day\": \"autumn_evening_urban\",\n      \"pole\": \"tonal_column\",\n      \"deliberate\": [],\n      \"done\": [],\n      \"worn\": [\n        {\n          \"item\": \"#1945·01\",\n          \"near_face\": \"yes\",\n          \"visible_under_coat\": null,\n          \"unbuttoned\": null,\n          \"words\": null\n        },\n        {\n          \"item\": \"#163·07\",\n          \"near_face\": \"no\",\n          \"visible_under_coat\": \"yes\",\n          \"unbuttoned\": null,\n          \"words\": null\n        },\n        {\n          \"item\": \"#886·05\",\n          \"near_face\": \"no\",\n          \"visible_under_coat\": null,\n          \"unbuttoned\": \"yes\",\n          \"words\": null\n        },\n        {\n          \"item\": \"#369·05\",\n          \"near_face\": \"yes\",\n          \"visible_under_coat\": null,\n          \"unbuttoned\": \"yes\",\n          \"words\": null\n        },\n        {\n          \"item\": \"#2230·06\",\n          \"near_face\": \"no\",\n          \"visible_under_coat\": null,\n          \"unbuttoned\": null,\n          \"words\": null\n        }\n      ]\n    },\n    {\n      \"id\": \"006\",\n      \"items\": [\n        \"#1898·01\",\n        \"#324·07\",\n        \"#708·05\",\n        \"#31·09\",\n        \"#1207·06\"\n      ],\n      \"caption\": \"Мокап: Белое боди + зеленая сумка. Серый палантин и шапка согревают, сандалии создают баланс.\",\n      \"day\": \"autumn_evening_artistic\",\n      \"pole\": \"ease_the_knot\",\n      \"deliberate\": [],\n      \"done\": [],\n      \"worn\": [\n        {\n          \"item\": \"#1898·01\",\n          \"near_face\": \"yes\",\n          \"visible_under_coat\": null,\n          \"unbuttoned\": null,\n          \"words\": null\n        },\n        {\n          \"item\": \"#324·07\",\n          \"near_face\": \"no\",\n          \"visible_under_coat\": \"yes\",\n          \"unbuttoned\": null,\n          \"words\": null\n        },\n        {\n          \"item\": \"#708·05\",\n          \"near_face\": \"yes\",\n          \"visible_under_coat\": null,\n          \"unbuttoned\": \"yes\",\n          \"words\": null\n        },\n        {\n          \"item\": \"#31·09\",\n          \"near_face\": \"yes\",\n          \"visible_under_coat\": null,\n          \"unbuttoned\": null,\n          \"words\": null\n        },\n        {\n          \"item\": \"#1207·06\",\n          \"near_face\": \"no\",\n          \"visible_under_coat\": null,\n          \"unbuttoned\": null,\n          \"words\": null\n        }\n      ]\n    }\n  ],\n  \"needed\": [\n    {\n      \"kind\": \"dress\",\n      \"description\": \"Сукня-комбінезон (#1245·03) не вписалась в текущий сезон (фактурная база нейтраль + акцент требует более плотного полотна), поэтому выбрана альтернатива.\",\n      \"type\": \"dress\",\n      \"color\": \"yellowish_white\",\n      \"fabric\": \"bavovna\"\n    }\n  ],\n  \"chosen\": [\n    {\n      \"id\": \"#923·01\",\n      \"why\": \"High-ranked top for filter_and_rank, fits autumn palette.\"\n    },\n    {\n      \"id\": \"#79·07\",\n      \"why\": \"Striking bag for anchor_first, brings warmth to neutral base.\"\n    }\n  ]\n}",
+        "спроба": 1,
+        "секунди": null,
+        "дані": null
+      },
+      "рука": 2
+    },
+    {
+      "заява": "outfit_judged",
+      "образ": "р3-без_коду-1",
+      "склад": [
+        "о1",
+        "о2",
+        "о3",
+        "о4",
+        "о5"
+      ],
+      "рука": 3
+    },
+    {
+      "заява": "outfit_judged",
+      "образ": "р4-без_коду-1",
+      "склад": [
+        "о1",
+        "о2",
+        "о3"
+      ],
+      "рука": 4
+    },
+    {
+      "крок": "складання",
+      "збій": {
+        "вид": "схема",
+        "частина": "розбір",
+        "поле": "outfits[0].needed",
+        "що": "field outside schema",
+        "сирий": "{\n  \"version\": \"1\",\n  \"outfits\": [\n    {\n      \"id\": \"filter_and_rank\",\n      \"items\": [\n        \"#198·01\",\n        \"#319·02\",\n        \"#776·07\",\n        \"#520·06\",\n        \"#114·08\"\n      ],\n      \"caption\": \"Classic evening look: Black oversized knit top over black shorts creates a sleek silhouette; tan suede bag adds warmth as an accent; black thin heels ground the outfit.\",\n      \"day\": \"evening_autumn_urban\",\n      \"pole\": \"filter_and_rank\",\n      \"deliberate\": [],\n      \"done\": [\n        {\n          \"finding\": \"High-ranking neutral palette items selected for versatility.\",\n          \"action\": \"fixed\"\n        }\n      ],\n      \"worn\": [],\n      \"needed\": []\n    },\n    {\n      \"id\": \"anchor_first\",\n      \"items\": [\n        \"#138·05\",\n        \"#175·03\",\n        \"#236·07\",\n        \"#1741·06\",\n        \"#8·17\"\n      ],\n      \"caption\": \"Sophisticated monochrome: Charcoal tailored blazer defines the silhouette; black maxi linen dress provides texture and flow; black suede boots offer height; silver brooch adds subtle sparkle.\",\n      \"day\": \"evening_autumn_formal\",\n      \"pole\": \"anchor_first\",\n      \"deliberate\": [],\n      \"done\": [\n        {\n          \"finding\": \"Charcoal blazer anchors the look for a polished appearance.\",\n          \"action\": \"fixed\"\n        }\n      ],\n      \"worn\": [],\n      \"needed\": []\n    },\n    {\n      \"id\": \"tonal_column\",\n      \"items\": [\n        \"#1043·01\",\n        \"#1886·02\",\n        \"#179·05\",\n        \"#4·08\",\n        \"#102·10\"\n      ],\n      \"caption\": \"Deep earth tones: Fitted black blouse paired with wide beige polyester trousers creates a tonal gradient; black coat adds volume and warmth; tan belt defines the waist; brown scarf adds soft texture.\",\n      \"day\": \"evening_autumn_cozy\",\n      \"pole\": \"tonal_column\",\n      \"deliberate\": [],\n      \"done\": [\n        {\n          \"finding\": \"Achromatic black to beige transition creates visual elongation.\",\n          \"action\": \"fixed\"\n        }\n      ],\n      \"worn\": [],\n      \"needed\": []\n    },\n    {\n      \"id\": \"ease_the_knot\",\n      \"items\": [\n        \"#519·01\",\n        \"#1179·06\",\n        \"#150·07\",\n        \"#204·10\",\n        \"#35·12\"\n      ],\n      \"caption\": \"Casual chic: Black fine-knit tee with black TPR mules; black printed textile shopper bag for practicality; grey voluminous scarf adds movement; gold earrings bring sparkle.\",\n      \"day\": \"evening_autumn_casual\",\n      \"pole\": \"ease_the_knot\",\n      \"deliberate\": [],\n      \"done\": [\n        {\n          \"finding\": \"Toned down the bag choice to a simple printed shopper for everyday comfort.\",\n          \"action\": \"fixed\"\n        }\n      ],\n      \"worn\": [],\n      \"needed\": []\n    },\n    {\n      \"id\": \"break\",\n      \"items\": [\n        \"#518·01\",\n        \"#968·03\",\n        \"#446·05\",\n        \"#327·06\",\n        \"#117·08\"\n      ],\n      \"caption\": \"Layered elegance: Black viscose cardigan over black bodycon dress; grey fitted wool jacket adds structure; black leather loafers offer comfort; black belt cinches the waist.\",\n      \"day\": \"evening_autumn_smart_casual\",\n      \"pole\": \"break\",\n      \"deliberate\": [],\n      \"done\": [\n        {\n          \"finding\": \"Breaks up the all-black look with a textured grey outer layer.\",\n          \"action\": \"fixed\"\n        }\n      ],\n      \"worn\": [],\n      \"needed\": []\n    },\n    {\n      \"id\": \"free\",\n      \"items\": [\n        \"#175·03\",\n        \"#1892·02\",\n        \"#352·07\",\n        \"#66·06\",\n        \"#40·12\"\n      ],\n      \"caption\": \"Monochrome mystery: Black maxi linen dress paired with white wide-leg polyester trousers (layered or as alternative); dark grey suede tote for contrast; black leather ankle boots; silver statement earrings.\",\n      \"day\": \"evening_autumn_artistic\",\n      \"pole\": \"free\",\n      \"deliberate\": [\n        {\n          \"item\": \"#1892·02\",\n          \"why\": \"White wide-leg trousers create a striking contrast against the black dress, adding lightness and volume balance to the silhouette.\",\n          \"finding\": null\n        }\n      ],\n      \"done\": [],\n      \"worn\": [],\n      \"needed\": []\n    },\n    {\n      \"id\": \"free\",\n      \"items\": [\n        \"#519·01\",\n        \"#1493·03\",\n        \"#280·07\",\n        \"#1224·06\",\n        \"#2·12\"\n      ],\n      \"caption\": \"Soft neutral evening: Black knit tee with ivory bodycon maxi dress; olive skin-toned bag adds earthy warmth; black suede ankle boots for comfort; silver hoop earrings for minimal elegance.\",\n      \"day\": \"evening_autumn_romantic\",\n      \"pole\": \"free\",\n      \"deliberate\": [],\n      \"done\": [\n        {\n          \"finding\": \"Selected ivory dress to soften the high contrast of black knit top.\",\n          \"action\": \"fixed\"\n        }\n      ],\n      \"worn\": [],\n      \"needed\": []\n    },\n    {\n      \"id\": \"free\",\n      \"items\": [\n        \"#175·03\",\n        \"#970·03\",\n        \"#466·05\",\n        \"#121·06\",\n        \"#195·08\"\n      ],\n      \"caption\": \"Structured evening: Black linen dress under black polyester vest; grey fitted wool jacket adds warmth; black leather boots for height; beige belt to define the waistline.\",\n      \"day\": \"evening_autumn_professional\",\n      \"pole\": \"free\",\n      \"deliberate\": [],\n      \"done\": [\n        {\n          \"finding\": \"Vest layer adds structure without adding bulk.\",\n          \"action\": \"fixed\"\n        }\n      ],\n      \"worn\": [],\n      \"needed\": []\n    },\n    {\n      \"id\": \"free\",\n      \"items\": [\n        \"#215·06\",\n        \"#309·03\",\n        \"#448·04\",\n        \"#270·05\",\n        \"#451·07\"\n      ],\n      \"caption\": \"Vibrant evening: Black leather loafers with black cotton dress; pink relaxed knit suit set for color pop; black poncho with lace detail adds texture; brown suede crossbody for accent.\",\n      \"day\": \"evening_autumn_festive\",\n      \"pole\": \"free\",\n      \"deliberate\": [\n        {\n          \"item\": \"#448·04\",\n          \"why\": \"Pink relaxed knit set introduces a bold color statement suitable for evening events.\",\n          \"finding\": null\n        }\n      ],\n      \"done\": [],\n      \"worn\": [],\n      \"needed\": []\n    },\n    {\n      \"id\": \"free\",\n      \"items\": [\n        \"#518·01\",\n        \"#884·02\",\n        \"#397·05\",\n        \"#2077·06\",\n        \"#36·14\"\n      ],\n      \"caption\": \"Comfortable chic: Black maxi cardigan with beige wide-leg trousers; light greyish-brown wool relaxed jacket adds warmth; white canvas sneakers for ease; orange-yellow necklace for pop.\",\n      \"day\": \"evening_autumn_casual_outdoor\",\n      \"pole\": \"free\",\n      \"deliberate\": [\n        {\n          \"item\": \"#2077·06\",\n          \"why\": \"White canvas sneakers break the formality of the autumn palette, suitable for outdoor evening events.\",\n          \"finding\": null\n        }\n      ],\n      \"done\": [],\n      \"worn\": [],\n      \"needed\": []\n    }\n  ],\n  \"outfits_wanted\": 10,\n  \"selection_policy\": {\n    \"priority\": [\n      \"her occasion, day and intent\",\n      \"distinct outfit idea\"\n    ],\n    \"findings_are_scores\": false\n  },\n  \"pool_keys\": {\n    \"n\": \"exact item number\",\n    \"sources\": \"provenance; repeated field values and color/hex/family/L are in the same row\",\n    \"palette_branch\": \"branch for rank_facts\"\n  },\n  \"knowledge_legend\": {\n    \"unknown\": \"The value is missing. Make no claim about it.\",\n    \"uncertain\": \"Only the supplied interval or bounds are known.\",\n    \"missing_input\": \"The rule could not be applied with the available inputs.\"\n  }\n}",
+        "спроба": 2,
+        "секунди": null,
+        "дані": null
+      },
+      "рука": 1
+    },
+    {
+      "крок": "складання",
+      "збій": {
+        "вид": "схема",
+        "частина": "розбір",
+        "поле": "003.items",
+        "що": "missing required kind shoes",
+        "сирий": null,
+        "спроба": 2,
+        "секунди": null,
+        "дані": null
+      },
+      "рука": 2
+    },
+    {
+      "заява": "outfit_judged",
+      "образ": "001",
+      "склад": [
+        "#457·03",
+        "#79·06"
+      ],
+      "рука": 2
+    },
+    {
+      "заява": "outfit_judged",
+      "образ": "002",
+      "склад": [
+        "#788·03",
+        "#574·06"
+      ],
+      "рука": 2
+    },
+    {
+      "заява": "outfit_judged",
+      "образ": "004",
+      "склад": [
+        "#1968·01",
+        "#1552·02",
+        "#1307·06",
+        "#78·08"
+      ],
+      "рука": 2
+    },
+    {
+      "заява": "outfit_judged",
+      "образ": "005",
+      "склад": [
+        "#1245·03",
+        "#1602·06",
+        "#725·07"
+      ],
+      "рука": 2
+    },
+    {
+      "заява": "hand_2_breakage_judge",
+      "правила": [
+        "K-PAL-18",
+        "K-REG-01"
+      ],
+      "суд": [],
+      "рука": 2
+    },
+    {
+      "заява": "hand_2_breakage_retry",
+      "було": [
+        "K-PAL-18",
+        "K-REG-01"
+      ],
+      "стало": [
+        "K-BOD-02"
+      ],
+      "рука": 2
+    },
+    {
+      "заява": "outfit_judged",
+      "образ": "001",
+      "склад": [
+        "#457·03",
+        "#79·06"
+      ],
+      "рука": 2
+    },
+    {
+      "заява": "outfit_judged",
+      "образ": "002",
+      "склад": [
+        "#788·03",
+        "#574·06"
+      ],
+      "рука": 2
+    },
+    {
+      "заява": "outfit_judged",
+      "образ": "004",
+      "склад": [
+        "#1968·01",
+        "#1552·02",
+        "#1307·06",
+        "#78·08"
+      ],
+      "рука": 2
+    },
+    {
+      "заява": "outfit_judged",
+      "образ": "005",
+      "склад": [
+        "#1245·03",
+        "#1602·06",
+        "#725·07"
+      ],
+      "рука": 2
+    },
+    {
+      "заява": "hand_2_breakage_judge",
+      "правила": [
+        "K-BOD-02"
+      ],
+      "суд": [
+        {
+          "outfit": "004",
+          "trace": [
+            {
+              "правило": "K-BOD-02",
+              "де": "judge",
+              "сила": "утримано",
+              "блокувала": false,
+              "образ": [
+                "ж-02375@25union.com.ua",
+                "ж-05766@ricamare.com.ua",
+                "ж-08453@feelyou.com.ua",
+                "ж-09925@emmeliedelage.com"
+              ],
+              "речі": [
+                "ж-02375@25union.com.ua",
+                "ж-05766@ricamare.com.ua"
+              ],
+              "суть": "measured_waist_ease_and_contour [ж-02375@25union.com.ua, ж-05766@ricamare.com.ua]",
+              "правильна": "flattering_strategy",
+              "хибна": "worst_cuts_first",
+              "дія": "drop_correct_advice",
+              "сила_нп": 0
+            },
+            {
+              "правило": "K-BOD-02",
+              "де": "judge",
+              "сила": "утримано",
+              "блокувала": false,
+              "образ": [
+                "ж-02375@25union.com.ua",
+                "ж-05766@ricamare.com.ua",
+                "ж-08453@feelyou.com.ua",
+                "ж-09925@emmeliedelage.com"
+              ],
+              "речі": [
+                "ж-02375@25union.com.ua",
+                "ж-05766@ricamare.com.ua"
+              ],
+              "суть": "measured_contour_widths [ж-02375@25union.com.ua, ж-05766@ricamare.com.ua]",
+              "правильна": "flattering_strategy",
+              "хибна": "worst_cuts_first",
+              "дія": "drop_correct_advice",
+              "сила_нп": 0
+            }
+          ]
+        }
+      ],
+      "рука": 2
+    },
+    {
+      "крок": "вибір",
+      "збій": {
+        "вид": "схема",
+        "частина": "розбір",
+        "поле": "accept_findings_over_gate",
+        "що": "field outside schema",
+        "сирий": "{\"version\":\"1\",\"chosen\":\"#1968·01,#1552·02,#1307·06,#78·08\",\"why\":\"This complete outfit set is chosen because it strictly adheres to the client's explicit palette scheme of 'neutrals + accent' (achromatic white top and black trousers) while providing a polished, monochrome silhouette suitable for an evening occasion. The items offer structural variety—a bodycon cotton top against skinny jeans—balanced by a suede heel and a functional belt that defines the waist without adding competing patterns. This ensemble respects her refusal of unknown metrics by relying on confirmed fabric properties and known measurements, turning the lack of specific occasion data into an opportunity for versatile elegance.\",\"accept\":[{\"finding\":\"edge_not_judged_error_unknown\",\"why\":\"The hem position is secondary to the monochrome column; the outfit reads as a unified vertical line regardless of exact edge placement, and the white top's length ensures it does not disrupt the silhouette even if the exact drop is unknown.\"},{\"finding\":\"vertical_balance_not_judged\",\"why\":\"The bodycon cut of the top inherently follows the wearer's proportions without needing an explicit ratio judgment; the skinny leg elongates the lower body sufficiently to balance the torso visually.\"},{\"finding\":\"measured_contour_widths\",\"why\":\"The measurements confirm a close fit on the shoulders and bust that narrows toward the hips, creating the desired sleek column for evening wear without requiring further judgment on flare counts as the solid fabric maintains a continuous shape.\"},{\"finding\":\"item_removable_no_metric_drops\",\"why\":\"The belt is essential to define the waist in this skinny-skinny silhouette; its inclusion elevates the look from casual to polished, so retaining it ensures the intended 'evening' metric of formality is met.\"}],\"remove\":[],\"accept_findings_over_gate\":[]}",
+        "спроба": 1,
+        "секунди": null,
+        "дані": null
+      },
+      "рука": 2
+    },
+    {
+      "крок": "вибір",
+      "збій": {
+        "вид": "схема",
+        "частина": "суд",
+        "поле": "chosen",
+        "що": "#1968·01 is not an offered outfit",
+        "сирий": null,
+        "спроба": 2,
+        "секунди": null,
+        "дані": null
+      },
+      "рука": 2
+    },
+    {
+      "рука": 1,
+      "збій": {
+        "вид": "схема",
+        "частина": "розбір",
+        "поле": "outfits[0].needed",
+        "що": "field outside schema",
+        "сирий": "{\n  \"version\": \"1\",\n  \"outfits\": [\n    {\n      \"id\": \"filter_and_rank\",\n      \"items\": [\n        \"#198·01\",\n        \"#319·02\",\n        \"#776·07\",\n        \"#520·06\",\n        \"#114·08\"\n      ],\n      \"caption\": \"Classic evening look: Black oversized knit top over black shorts creates a sleek silhouette; tan suede bag adds warmth as an accent; black thin heels ground the outfit.\",\n      \"day\": \"evening_autumn_urban\",\n      \"pole\": \"filter_and_rank\",\n      \"deliberate\": [],\n      \"done\": [\n        {\n          \"finding\": \"High-ranking neutral palette items selected for versatility.\",\n          \"action\": \"fixed\"\n        }\n      ],\n      \"worn\": [],\n      \"needed\": []\n    },\n    {\n      \"id\": \"anchor_first\",\n      \"items\": [\n        \"#138·05\",\n        \"#175·03\",\n        \"#236·07\",\n        \"#1741·06\",\n        \"#8·17\"\n      ],\n      \"caption\": \"Sophisticated monochrome: Charcoal tailored blazer defines the silhouette; black maxi linen dress provides texture and flow; black suede boots offer height; silver brooch adds subtle sparkle.\",\n      \"day\": \"evening_autumn_formal\",\n      \"pole\": \"anchor_first\",\n      \"deliberate\": [],\n      \"done\": [\n        {\n          \"finding\": \"Charcoal blazer anchors the look for a polished appearance.\",\n          \"action\": \"fixed\"\n        }\n      ],\n      \"worn\": [],\n      \"needed\": []\n    },\n    {\n      \"id\": \"tonal_column\",\n      \"items\": [\n        \"#1043·01\",\n        \"#1886·02\",\n        \"#179·05\",\n        \"#4·08\",\n        \"#102·10\"\n      ],\n      \"caption\": \"Deep earth tones: Fitted black blouse paired with wide beige polyester trousers creates a tonal gradient; black coat adds volume and warmth; tan belt defines the waist; brown scarf adds soft texture.\",\n      \"day\": \"evening_autumn_cozy\",\n      \"pole\": \"tonal_column\",\n      \"deliberate\": [],\n      \"done\": [\n        {\n          \"finding\": \"Achromatic black to beige transition creates visual elongation.\",\n          \"action\": \"fixed\"\n        }\n      ],\n      \"worn\": [],\n      \"needed\": []\n    },\n    {\n      \"id\": \"ease_the_knot\",\n      \"items\": [\n        \"#519·01\",\n        \"#1179·06\",\n        \"#150·07\",\n        \"#204·10\",\n        \"#35·12\"\n      ],\n      \"caption\": \"Casual chic: Black fine-knit tee with black TPR mules; black printed textile shopper bag for practicality; grey voluminous scarf adds movement; gold earrings bring sparkle.\",\n      \"day\": \"evening_autumn_casual\",\n      \"pole\": \"ease_the_knot\",\n      \"deliberate\": [],\n      \"done\": [\n        {\n          \"finding\": \"Toned down the bag choice to a simple printed shopper for everyday comfort.\",\n          \"action\": \"fixed\"\n        }\n      ],\n      \"worn\": [],\n      \"needed\": []\n    },\n    {\n      \"id\": \"break\",\n      \"items\": [\n        \"#518·01\",\n        \"#968·03\",\n        \"#446·05\",\n        \"#327·06\",\n        \"#117·08\"\n      ],\n      \"caption\": \"Layered elegance: Black viscose cardigan over black bodycon dress; grey fitted wool jacket adds structure; black leather loafers offer comfort; black belt cinches the waist.\",\n      \"day\": \"evening_autumn_smart_casual\",\n      \"pole\": \"break\",\n      \"deliberate\": [],\n      \"done\": [\n        {\n          \"finding\": \"Breaks up the all-black look with a textured grey outer layer.\",\n          \"action\": \"fixed\"\n        }\n      ],\n      \"worn\": [],\n      \"needed\": []\n    },\n    {\n      \"id\": \"free\",\n      \"items\": [\n        \"#175·03\",\n        \"#1892·02\",\n        \"#352·07\",\n        \"#66·06\",\n        \"#40·12\"\n      ],\n      \"caption\": \"Monochrome mystery: Black maxi linen dress paired with white wide-leg polyester trousers (layered or as alternative); dark grey suede tote for contrast; black leather ankle boots; silver statement earrings.\",\n      \"day\": \"evening_autumn_artistic\",\n      \"pole\": \"free\",\n      \"deliberate\": [\n        {\n          \"item\": \"#1892·02\",\n          \"why\": \"White wide-leg trousers create a striking contrast against the black dress, adding lightness and volume balance to the silhouette.\",\n          \"finding\": null\n        }\n      ],\n      \"done\": [],\n      \"worn\": [],\n      \"needed\": []\n    },\n    {\n      \"id\": \"free\",\n      \"items\": [\n        \"#519·01\",\n        \"#1493·03\",\n        \"#280·07\",\n        \"#1224·06\",\n        \"#2·12\"\n      ],\n      \"caption\": \"Soft neutral evening: Black knit tee with ivory bodycon maxi dress; olive skin-toned bag adds earthy warmth; black suede ankle boots for comfort; silver hoop earrings for minimal elegance.\",\n      \"day\": \"evening_autumn_romantic\",\n      \"pole\": \"free\",\n      \"deliberate\": [],\n      \"done\": [\n        {\n          \"finding\": \"Selected ivory dress to soften the high contrast of black knit top.\",\n          \"action\": \"fixed\"\n        }\n      ],\n      \"worn\": [],\n      \"needed\": []\n    },\n    {\n      \"id\": \"free\",\n      \"items\": [\n        \"#175·03\",\n        \"#970·03\",\n        \"#466·05\",\n        \"#121·06\",\n        \"#195·08\"\n      ],\n      \"caption\": \"Structured evening: Black linen dress under black polyester vest; grey fitted wool jacket adds warmth; black leather boots for height; beige belt to define the waistline.\",\n      \"day\": \"evening_autumn_professional\",\n      \"pole\": \"free\",\n      \"deliberate\": [],\n      \"done\": [\n        {\n          \"finding\": \"Vest layer adds structure without adding bulk.\",\n          \"action\": \"fixed\"\n        }\n      ],\n      \"worn\": [],\n      \"needed\": []\n    },\n    {\n      \"id\": \"free\",\n      \"items\": [\n        \"#215·06\",\n        \"#309·03\",\n        \"#448·04\",\n        \"#270·05\",\n        \"#451·07\"\n      ],\n      \"caption\": \"Vibrant evening: Black leather loafers with black cotton dress; pink relaxed knit suit set for color pop; black poncho with lace detail adds texture; brown suede crossbody for accent.\",\n      \"day\": \"evening_autumn_festive\",\n      \"pole\": \"free\",\n      \"deliberate\": [\n        {\n          \"item\": \"#448·04\",\n          \"why\": \"Pink relaxed knit set introduces a bold color statement suitable for evening events.\",\n          \"finding\": null\n        }\n      ],\n      \"done\": [],\n      \"worn\": [],\n      \"needed\": []\n    },\n    {\n      \"id\": \"free\",\n      \"items\": [\n        \"#518·01\",\n        \"#884·02\",\n        \"#397·05\",\n        \"#2077·06\",\n        \"#36·14\"\n      ],\n      \"caption\": \"Comfortable chic: Black maxi cardigan with beige wide-leg trousers; light greyish-brown wool relaxed jacket adds warmth; white canvas sneakers for ease; orange-yellow necklace for pop.\",\n      \"day\": \"evening_autumn_casual_outdoor\",\n      \"pole\": \"free\",\n      \"deliberate\": [\n        {\n          \"item\": \"#2077·06\",\n          \"why\": \"White canvas sneakers break the formality of the autumn palette, suitable for outdoor evening events.\",\n          \"finding\": null\n        }\n      ],\n      \"done\": [],\n      \"worn\": [],\n      \"needed\": []\n    }\n  ],\n  \"outfits_wanted\": 10,\n  \"selection_policy\": {\n    \"priority\": [\n      \"her occasion, day and intent\",\n      \"distinct outfit idea\"\n    ],\n    \"findings_are_scores\": false\n  },\n  \"pool_keys\": {\n    \"n\": \"exact item number\",\n    \"sources\": \"provenance; repeated field values and color/hex/family/L are in the same row\",\n    \"palette_branch\": \"branch for rank_facts\"\n  },\n  \"knowledge_legend\": {\n    \"unknown\": \"The value is missing. Make no claim about it.\",\n    \"uncertain\": \"Only the supplied interval or bounds are known.\",\n    \"missing_input\": \"The rule could not be applied with the available inputs.\"\n  }\n}",
+        "спроба": 2,
+        "секунди": null,
+        "дані": null
+      }
+    },
+    {
+      "рука": 2,
+      "збій": {
+        "вид": "схема",
+        "частина": "суд",
+        "поле": "chosen",
+        "що": "#1968·01 is not an offered outfit",
+        "сирий": null,
+        "спроба": 2,
+        "секунди": null,
+        "дані": null
+      }
+    }
+  ],
+  "картки": [
+    {
+      "рука": 3,
+      "збій": false,
+      "вирок": "р3-без_коду-1",
+      "речі": [
+        {
+          "назва": "Шовковий камізоль",
+          "слот": "верх",
+          "id": "о1"
+        },
+        {
+          "назва": "Вовняне приталене пальто",
+          "слот": "верхній_шар",
+          "id": "о2"
+        },
+        {
+          "назва": "Шкіряні черевики",
+          "слот": "взуття",
+          "id": "о3"
+        },
+        {
+          "назва": "Золоті кільця у вухах",
+          "слот": "сережки",
+          "id": "о4"
+        },
+        {
+          "назва": "Перловий кулон на ланцюжку",
+          "слот": "намисто",
+          "id": "о5"
+        }
+      ],
+      "текст": "Шовковий камізоль слугує елегантною базою прямого крою, яка плавно переходить у структурований вовняний пальта, створюючи вишуканий контраст між м’якістю та чіткими формами.\nШовковий камізоль довжиною до стегон і вкорочене вовняне пальто чудово поєднуються зі шкіряними черевиками на підборах, адже каблук збалансовує верхні шари без перевантаження силуету.\nЗолоті кільця у вухах додають теплий металевий акцент, який гармонійно поєднується із класичним сяянням перлового кулона на ланцюжку, об’єднуючи обидві прикраси через спільну елегантність.\nЯк це носити\nПерловий кулон: Поєднай його з одним рядом тонкого золотого ланцюжка або заховай застібку, щоб перлина залишалася головним акцентом на шовковому вирізі.\nАбо додати картинку вручну\nВдягнеш?\nвдягну як є\nзмінила б одну річ\nне вдягну\nЦе саме твоє — чи просто гарний образ?\nсаме моє\nпросто гарний\nне моє\nЩо скажеш про цей образ?\n\nКілька речень, як подрузі: що впало в око, що б змінила.\n\nабо скажи голосом — це швидше\nЗаписати вердикт"
+    },
+    {
+      "рука": 4,
+      "збій": false,
+      "вирок": "р4-без_коду-1",
+      "речі": [
+        {
+          "назва": "шовкова сорочка",
+          "слот": "верх",
+          "id": "о1"
+        },
+        {
+          "назва": "широкі штани з вовни",
+          "слот": "низ",
+          "id": "о2"
+        },
+        {
+          "назва": "шкіряні черевики на низькому підборі",
+          "слот": "взуття",
+          "id": "о3"
+        }
+      ],
+      "текст": "Другий образшовкова сорочказамінитиширокі штани з вовнизамінитишкіряні черевики на низькому підборізамінитиТи одягнеш шовкову сорочку і широкі штани з вовни, завершивши образ шкіряними черевиками на низькому підборі.Як це носитиВідчуття гладкої сатинової тканини додає елегантності, тому не потрібно додатково поправляти лінію сукні-комбінації.Приміряти на себеАбо додати картинку вручнуПоказатиВдягнеш?вдягну як єзмінила б одну річне вдягнуЦе саме твоє — чи просто гарний образ?саме моєпросто гарнийне моєЩо скажеш про цей образ?Кілька речень, як подрузі: що впало в око, що б змінила.або скажи голосом — це швидшеколірфасонпоєднаннястильнагодапогодазручністьцінане впевнена, що на мені так будехочу спробуватисправа у фотоЗаписати вердикт"
+    },
+    {
+      "рука": 1,
+      "збій": {
+        "вид": "схема",
+        "частина": "розбір",
+        "поле": "outfits[0].needed",
+        "що": "field outside schema",
+        "сирий": "{\n  \"version\": \"1\",\n  \"outfits\": [\n    {\n      \"id\": \"filter_and_rank\",\n      \"items\": [\n        \"#198·01\",\n        \"#319·02\",\n        \"#776·07\",\n        \"#520·06\",\n        \"#114·08\"\n      ],\n      \"caption\": \"Classic evening look: Black oversized knit top over black shorts creates a sleek silhouette; tan suede bag adds warmth as an accent; black thin heels ground the outfit.\",\n      \"day\": \"evening_autumn_urban\",\n      \"pole\": \"filter_and_rank\",\n      \"deliberate\": [],\n      \"done\": [\n        {\n          \"finding\": \"High-ranking neutral palette items selected for versatility.\",\n          \"action\": \"fixed\"\n        }\n      ],\n      \"worn\": [],\n      \"needed\": []\n    },\n    {\n      \"id\": \"anchor_first\",\n      \"items\": [\n        \"#138·05\",\n        \"#175·03\",\n        \"#236·07\",\n        \"#1741·06\",\n        \"#8·17\"\n      ],\n      \"caption\": \"Sophisticated monochrome: Charcoal tailored blazer defines the silhouette; black maxi linen dress provides texture and flow; black suede boots offer height; silver brooch adds subtle sparkle.\",\n      \"day\": \"evening_autumn_formal\",\n      \"pole\": \"anchor_first\",\n      \"deliberate\": [],\n      \"done\": [\n        {\n          \"finding\": \"Charcoal blazer anchors the look for a polished appearance.\",\n          \"action\": \"fixed\"\n        }\n      ],\n      \"worn\": [],\n      \"needed\": []\n    },\n    {\n      \"id\": \"tonal_column\",\n      \"items\": [\n        \"#1043·01\",\n        \"#1886·02\",\n        \"#179·05\",\n        \"#4·08\",\n        \"#102·10\"\n      ],\n      \"caption\": \"Deep earth tones: Fitted black blouse paired with wide beige polyester trousers creates a tonal gradient; black coat adds volume and warmth; tan belt defines the waist; brown scarf adds soft texture.\",\n      \"day\": \"evening_autumn_cozy\",\n      \"pole\": \"tonal_column\",\n      \"deliberate\": [],\n      \"done\": [\n        {\n          \"finding\": \"Achromatic black to beige transition creates visual elongation.\",\n          \"action\": \"fixed\"\n        }\n      ],\n      \"worn\": [],\n      \"needed\": []\n    },\n    {\n      \"id\": \"ease_the_knot\",\n      \"items\": [\n        \"#519·01\",\n        \"#1179·06\",\n        \"#150·07\",\n        \"#204·10\",\n        \"#35·12\"\n      ],\n      \"caption\": \"Casual chic: Black fine-knit tee with black TPR mules; black printed textile shopper bag for practicality; grey voluminous scarf adds movement; gold earrings bring sparkle.\",\n      \"day\": \"evening_autumn_casual\",\n      \"pole\": \"ease_the_knot\",\n      \"deliberate\": [],\n      \"done\": [\n        {\n          \"finding\": \"Toned down the bag choice to a simple printed shopper for everyday comfort.\",\n          \"action\": \"fixed\"\n        }\n      ],\n      \"worn\": [],\n      \"needed\": []\n    },\n    {\n      \"id\": \"break\",\n      \"items\": [\n        \"#518·01\",\n        \"#968·03\",\n        \"#446·05\",\n        \"#327·06\",\n        \"#117·08\"\n      ],\n      \"caption\": \"Layered elegance: Black viscose cardigan over black bodycon dress; grey fitted wool jacket adds structure; black leather loafers offer comfort; black belt cinches the waist.\",\n      \"day\": \"evening_autumn_smart_casual\",\n      \"pole\": \"break\",\n      \"deliberate\": [],\n      \"done\": [\n        {\n          \"finding\": \"Breaks up the all-black look with a textured grey outer layer.\",\n          \"action\": \"fixed\"\n        }\n      ],\n      \"worn\": [],\n      \"needed\": []\n    },\n    {\n      \"id\": \"free\",\n      \"items\": [\n        \"#175·03\",\n        \"#1892·02\",\n        \"#352·07\",\n        \"#66·06\",\n        \"#40·12\"\n      ],\n      \"caption\": \"Monochrome mystery: Black maxi linen dress paired with white wide-leg polyester trousers (layered or as alternative); dark grey suede tote for contrast; black leather ankle boots; silver statement earrings.\",\n      \"day\": \"evening_autumn_artistic\",\n      \"pole\": \"free\",\n      \"deliberate\": [\n        {\n          \"item\": \"#1892·02\",\n          \"why\": \"White wide-leg trousers create a striking contrast against the black dress, adding lightness and volume balance to the silhouette.\",\n          \"finding\": null\n        }\n      ],\n      \"done\": [],\n      \"worn\": [],\n      \"needed\": []\n    },\n    {\n      \"id\": \"free\",\n      \"items\": [\n        \"#519·01\",\n        \"#1493·03\",\n        \"#280·07\",\n        \"#1224·06\",\n        \"#2·12\"\n      ],\n      \"caption\": \"Soft neutral evening: Black knit tee with ivory bodycon maxi dress; olive skin-toned bag adds earthy warmth; black suede ankle boots for comfort; silver hoop earrings for minimal elegance.\",\n      \"day\": \"evening_autumn_romantic\",\n      \"pole\": \"free\",\n      \"deliberate\": [],\n      \"done\": [\n        {\n          \"finding\": \"Selected ivory dress to soften the high contrast of black knit top.\",\n          \"action\": \"fixed\"\n        }\n      ],\n      \"worn\": [],\n      \"needed\": []\n    },\n    {\n      \"id\": \"free\",\n      \"items\": [\n        \"#175·03\",\n        \"#970·03\",\n        \"#466·05\",\n        \"#121·06\",\n        \"#195·08\"\n      ],\n      \"caption\": \"Structured evening: Black linen dress under black polyester vest; grey fitted wool jacket adds warmth; black leather boots for height; beige belt to define the waistline.\",\n      \"day\": \"evening_autumn_professional\",\n      \"pole\": \"free\",\n      \"deliberate\": [],\n      \"done\": [\n        {\n          \"finding\": \"Vest layer adds structure without adding bulk.\",\n          \"action\": \"fixed\"\n        }\n      ],\n      \"worn\": [],\n      \"needed\": []\n    },\n    {\n      \"id\": \"free\",\n      \"items\": [\n        \"#215·06\",\n        \"#309·03\",\n        \"#448·04\",\n        \"#270·05\",\n        \"#451·07\"\n      ],\n      \"caption\": \"Vibrant evening: Black leather loafers with black cotton dress; pink relaxed knit suit set for color pop; black poncho with lace detail adds texture; brown suede crossbody for accent.\",\n      \"day\": \"evening_autumn_festive\",\n      \"pole\": \"free\",\n      \"deliberate\": [\n        {\n          \"item\": \"#448·04\",\n          \"why\": \"Pink relaxed knit set introduces a bold color statement suitable for evening events.\",\n          \"finding\": null\n        }\n      ],\n      \"done\": [],\n      \"worn\": [],\n      \"needed\": []\n    },\n    {\n      \"id\": \"free\",\n      \"items\": [\n        \"#518·01\",\n        \"#884·02\",\n        \"#397·05\",\n        \"#2077·06\",\n        \"#36·14\"\n      ],\n      \"caption\": \"Comfortable chic: Black maxi cardigan with beige wide-leg trousers; light greyish-brown wool relaxed jacket adds warmth; white canvas sneakers for ease; orange-yellow necklace for pop.\",\n      \"day\": \"evening_autumn_casual_outdoor\",\n      \"pole\": \"free\",\n      \"deliberate\": [\n        {\n          \"item\": \"#2077·06\",\n          \"why\": \"White canvas sneakers break the formality of the autumn palette, suitable for outdoor evening events.\",\n          \"finding\": null\n        }\n      ],\n      \"done\": [],\n      \"worn\": [],\n      \"needed\": []\n    }\n  ],\n  \"outfits_wanted\": 10,\n  \"selection_policy\": {\n    \"priority\": [\n      \"her occasion, day and intent\",\n      \"distinct outfit idea\"\n    ],\n    \"findings_are_scores\": false\n  },\n  \"pool_keys\": {\n    \"n\": \"exact item number\",\n    \"sources\": \"provenance; repeated field values and color/hex/family/L are in the same row\",\n    \"palette_branch\": \"branch for rank_facts\"\n  },\n  \"knowledge_legend\": {\n    \"unknown\": \"The value is missing. Make no claim about it.\",\n    \"uncertain\": \"Only the supplied interval or bounds are known.\",\n    \"missing_input\": \"The rule could not be applied with the available inputs.\"\n  }\n}",
+        "спроба": 2,
+        "секунди": null,
+        "дані": null
+      },
+      "вирок": null,
+      "речі": [],
+      "текст": "Цей образ не вийшов. Спробуй зібрати образи ще раз."
+    },
+    {
+      "рука": 2,
+      "збій": {
+        "вид": "схема",
+        "частина": "суд",
+        "поле": "chosen",
+        "що": "#1968·01 is not an offered outfit",
+        "сирий": null,
+        "спроба": 2,
+        "секунди": null,
+        "дані": null
+      },
+      "вирок": null,
+      "речі": [],
+      "текст": "Цей образ не вийшов. Спробуй зібрати образи ще раз."
+    }
+  ],
+  "подія": {
+    "почато": 1796048561043,
+    "зайнято": false,
+    "готово": true,
+    "статус": {
+      "код": "",
+      "шар": "",
+      "подій": 1
+    },
+    "прогін": "пр-mx3d3e410005",
+    "картки": true,
+    "час": 1796049461161
+  }
+}

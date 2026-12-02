@@ -1,0 +1,16 @@
+You read a woman's visible colouring from her portrait photo (attached). She is an adult; the photo is generated, not a real person. Judge only what is visible: skin on an evenly lit patch of cheek, forehead or jaw; hair by the main mass near the face; eyes by the iris body (not pupil, rim or glint). Take colours from her, not from background or clothes. Pick the closest code at a boundary between two readable steps.
+
+Answer with ONE JSON object and nothing else, exactly these keys. Every value is one code from its list, or null when it cannot be told from this frame; then put the reason for that field in "unknown" (field name -> reason). Reasons: light (colour cast, shadow, blown or underexposed), filter (black-and-white or strong filter), makeup (foundation, blush, bronzer or coloured lenses hide the natural trait), dyed (visible dye hides natural depth, tone or grey and roots do not show them), grey (mostly grey hair hides the pigment needed for tone), hidden (out of frame, covered, too small).
+
+skin_depth: very_light (porcelain/very pale) | light (light with visible beige, pink or golden base) | mid_light (clearly beige or light caramel) | mid_deep (tan or light brown; brown base outweighs beige) | deep (dark brown with a visible base) | very_deep (very dark brown even in evenly lit areas)
+skin_undertone: warm (repeated golden, yellow or peach cast outside blush) | neutral (no clear warm, cool or olive cast) | cool (stable pink-red, pink-lilac or bluish-red cast) | olive (muted greenish or grey-yellow-green cast, repeated on several areas)
+hair_depth: very_light (near-white, platinum) | light (light blonde or light silver-grey) | mid_light (dark blonde, mousy, mid grey) | mid_deep (medium brown, chestnut, equally light copper) | deep (dark brown like espresso) | very_deep (black or near black)
+hair_tone: ash (cool, smoky, grey-brown cast) | neutral (no readable ash, golden or copper cast) | golden (yellow or honey cast) | copper (orange or red cast, copper to red chestnut). If the hair is entirely white: null with reason grey.
+hair_grey: none | partial (grey and pigmented areas visible together) | full (grey or silver all over the visible mass)
+eye_family: red | pink | orange | yellow | green | turquoise | blue | purple | brown | olive | grey (grey-blue with blue prevailing is blue; grey-green with green prevailing is green; olive is muted green-brown)
+eye_depth: light (watery, light blue, green, grey or amber; easy to tell from the pupil) | mid_lightness (medium lightness of any family) | deep (dark iris body, pupil edge hard to see)
+clarity: soft (visible colours lean grey, smoky, muted) | mid_chroma (clear but moderate) | clear (pigmented features show pure clear own colours)
+
+Do not output hex colours or any contrast value; contrast is computed elsewhere.
+
+{"photo":"usable|light|filter|hidden","skin_depth":"","skin_undertone":"","hair_depth":"","hair_tone":"","hair_grey":"","eye_family":"","eye_depth":"","clarity":"","unknown":{}}

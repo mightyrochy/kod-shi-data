@@ -1,0 +1,816 @@
+{
+ "джерело": "аудит/проби/шар-текстів-крок-5/прохід-с3|с7/ядро/1/<сцена>/обміни.jsonl, голова 48219552 (#5117): перші виклики «Ти стилістка» з фото рук 1–2, факти запиту й текст відповіді Sonnet як є",
+ "обміни": [
+  {
+   "сцена": "с3",
+   "обмін": 18,
+   "рука": 1,
+   "facts": {
+    "f1": {
+     "state": "item",
+     "slot": "top",
+     "label": "сорочка",
+     "fabric": "еластан",
+     "item_type": "shirt",
+     "color": "achromatic",
+     "cut": "relaxed",
+     "pattern": "solid",
+     "length": "стегно"
+    },
+    "f2": {
+     "state": "item",
+     "slot": "bottom",
+     "label": "спідниця",
+     "fabric": "віскоза",
+     "size_chart": {
+      "source": "крамниця",
+      "columns": [
+       [
+        "Розміри 25_Union",
+        "size"
+       ],
+       [
+        "Обхват талії, см",
+        "cm"
+       ],
+       [
+        "Обхват стегон, см",
+        "cm"
+       ],
+       [
+        "Довжина, см",
+        "cm"
+       ]
+      ],
+      "rows": [
+       [
+        "XS/S",
+        [
+         60,
+         66
+        ],
+        [
+         88,
+         94
+        ],
+        86
+       ],
+       [
+        "S/M",
+        [
+         66,
+         72
+        ],
+        [
+         94,
+         100
+        ],
+        88
+       ]
+      ]
+     },
+     "item_type": "skirt",
+     "color": "чорний",
+     "length": "литка"
+    },
+    "f3": {
+     "state": "item",
+     "slot": "outerwear",
+     "label": "блейзер",
+     "item_type": "blazer",
+     "color": "пісочний",
+     "length": "стегно"
+    },
+    "f4": {
+     "state": "item",
+     "slot": "shoes",
+     "label": "чоботи",
+     "fabric": "шкіра",
+     "size_chart": {
+      "source": "крамниця",
+      "columns": [
+       [
+        "Розмір",
+        "size"
+       ],
+       [
+        "Довжина стопи (см)",
+        "cm"
+       ]
+      ],
+      "rows": [
+       [
+        "35",
+        23
+       ],
+       [
+        "36",
+        23.5
+       ],
+       [
+        "37",
+        24
+       ],
+       [
+        "38",
+        24.5
+       ],
+       [
+        "39",
+        25
+       ],
+       [
+        "40",
+        25.5
+       ],
+       [
+        "41",
+        26
+       ]
+      ]
+     },
+     "item_type": "boots",
+     "color": "чорний"
+    },
+    "f5": {
+     "state": "item",
+     "slot": "bag",
+     "label": "кросбоді",
+     "fabric": "шкіра",
+     "item_type": "crossbody_bag",
+     "color": "brown"
+    },
+    "f6": {
+     "state": "item",
+     "slot": "earrings",
+     "label": "сережки",
+     "item_type": "earrings",
+     "color": "золотий"
+    },
+    "f7": {
+     "state": "known",
+     "field": "подія",
+     "value": {
+      "значення": "work",
+      "джерело": "її_слова",
+      "уривок": "на роботу",
+      "з_чого": [],
+      "межі": null
+     }
+    },
+    "f8": {
+     "state": "known",
+     "field": "етапи",
+     "value": [
+      {
+       "уривок": "на роботу",
+       "місце": "office",
+       "надворі": "невідомо",
+       "частина_дня": "day",
+       "джерело": "її_слова"
+      }
+     ]
+    },
+    "f9": {
+     "state": "known",
+     "field": "опади",
+     "value": {
+      "значення": "rain",
+      "джерело": "її_слова",
+      "уривок": "увесь день дощ",
+      "з_чого": [],
+      "межі": null
+     }
+    },
+    "f10": {
+     "state": "item_removable_no_metric_drops",
+     "items": [
+      "f5"
+     ]
+    },
+    "f11": {
+     "state": "outer_length_share_of_height",
+     "items": [
+      "f3"
+     ],
+     "values": {
+      "length_cm": 52,
+      "share_pct": 31
+     },
+     "label": "довжина 52 см = 31 % зросту"
+    },
+    "f12": {
+     "state": "layers_end_at_same_level",
+     "items": [
+      "f1",
+      "f3"
+     ],
+     "values": {
+      "level": "hips"
+     },
+     "label": "два шари завершуються на одному рівні («стегно») — кроку між ними нема"
+    },
+    "f13": {
+     "state": "midi_proportion_decided_by_shoes",
+     "items": [
+      "f2"
+     ],
+     "label": "міді — найризикованіша довжина, і пропорцію вирішує взуття"
+    },
+    "f14": {
+     "state": "stylist_choice",
+     "items": [
+      "f1",
+      "f3"
+     ],
+     "reason": "Сорочка й блейзер закінчуються на рівні стегон, тож між шарами немає сходинки. Це м'яке зауваження за замовчуванням, воно не псує образ. Його можна пом'якшити, якщо заправити сорочку або підкотити рукави.",
+     "finding": "f12"
+    },
+    "f15": {
+     "state": "stylist_choice",
+     "items": [
+      "f2"
+     ],
+     "reason": "Довжина міді залежить від взуття. Чоботи шкіряні, і я лише наголошую: перед виходом варто приміряти їх зі спідницею, бо їхній підйом і довжину шахти я не знаю.",
+     "finding": "f13"
+    },
+    "f16": {
+     "state": "stylist_choice",
+     "items": [
+      "f3"
+     ],
+     "reason": "Блейзер довжиною 52 см (31% зросту) — лише підказка, не перешкода.",
+     "finding": "f11"
+    },
+    "f17": {
+     "state": "stylist_choice",
+     "items": [
+      "f5"
+     ],
+     "reason": "Сумку-кросбоді можна прибрати без втрати в образі, але вона не шкодить. Її можна лишити для практичності.",
+     "finding": "f10"
+    },
+    "f18": {
+     "state": "held",
+     "code": "catalogue_slot_shortage",
+     "topic": "наявність потрібного різновиду речі в каталозі",
+     "slot": "beads"
+    }
+   },
+   "відповідь": "{\"text\":[{\"about\":{\"f7\":\"known\",\"f8\":\"known\",\"f9\":\"known\"},\"says\":\"Це добрий склад для офісного дня з дощем: білі й чорні базові речі виглядають зібрано, а закриті чоботи (f4) не бояться вологи.\"},{\"about\":{\"f12\":\"layers_end_at_same_level\",\"f14\":\"stylist_choice\"},\"says\":\"Сорочка (f1) і блейзер (f3) закінчуються на рівні стегон, тож між шарами немає сходинки, але це м'яке зауваження, яке не псує образ, і його легко пом'якшити.\"},{\"about\":{\"f11\":\"outer_length_share_of_height\",\"f16\":\"stylist_choice\"},\"says\":\"Блейзер (f3) завдовжки 52 см, це 31 % твого зросту, і це лише підказка, а не перешкода.\"},{\"about\":{\"f13\":\"midi_proportion_decided_by_shoes\",\"f15\":\"stylist_choice\"},\"says\":\"Спідниця (f2) довжиною до литки — найризикованіша довжина, і пропорцію тут вирішує взуття, тому чоботи (f4) варто приміряти з нею перед виходом.\"},{\"about\":{\"f10\":\"item_removable_no_metric_drops\",\"f17\":\"stylist_choice\"},\"says\":\"Кросбоді (f5) можна прибрати без втрати в образі, але вона не шкодить, тож лиши її заради практичності.\"}],\"advice\":[{\"about\":{\"f1\":\"item\",\"f12\":\"layers_end_at_same_level\"},\"says\":\"Заправ сорочку (f1) у спідницю або підкоти їй рукави, щоб пом'якшити однакову довжину шарів.\"}],\"unknown\":[{\"about\":{\"f18\":\"held\"},\"says\":\"Я не знаю, чи є в каталозі потрібний різновид намиста до цього складу.\"},{\"about\":{\"f4\":\"item\",\"f13\":\"midi_proportion_decided_by_shoes\",\"f15\":\"stylist_choice\"},\"says\":\"Невідомо, який у чобіт (f4) підйом і яка висота халяви, тому приміряй їх зі спідницею (f2) і подивись на пропорцію.\"}],\"names\":{\"f1\":\"Біла сорочка\",\"f2\":\"Чорна міді-спідниця\",\"f3\":\"Пісочний блейзер\",\"f4\":\"Чорні чоботи\",\"f5\":\"Сумка кросбоді\",\"f6\":\"Золоті сережки\"},\"wrong_photos\":[]}"
+  },
+  {
+   "сцена": "с7",
+   "обмін": 14,
+   "рука": 1,
+   "facts": {
+    "f1": {
+     "state": "item",
+     "slot": "set",
+     "label": "костюм",
+     "fabric": "поліестер",
+     "fabric_season": [
+      "deep_frost",
+      "frost",
+      "cold",
+      "cool"
+     ],
+     "shop_measurements": {
+      "посадка_пояса": {
+       "value": "середня",
+       "unit": "class",
+       "source": "крамниця"
+      }
+     },
+     "item_type": "suit",
+     "color": "brown",
+     "length": "міні"
+    },
+    "f2": {
+     "state": "item",
+     "slot": "outerwear",
+     "label": "пальто",
+     "fabric": "поліамід",
+     "fabric_season": [
+      "deep_frost",
+      "frost",
+      "cold",
+      "cool"
+     ],
+     "shop_measurements": {
+      "плечі_см": {
+       "value": 41,
+       "unit": "cm",
+       "source": "крамниця"
+      },
+      "рукав_см": {
+       "value": 64,
+       "unit": "cm",
+       "source": "крамниця"
+      }
+     },
+     "garment_length": {
+      "value": 78,
+      "unit": "cm",
+      "reference": "лінія_плеча",
+      "uncertainty_cm": 9.4,
+      "source": "крамниця"
+     },
+     "item_type": "coat",
+     "color": "dark_grayish_brown",
+     "cut": "straight",
+     "pattern": "solid",
+     "length": "литка"
+    },
+    "f3": {
+     "state": "item",
+     "slot": "shoes",
+     "label": "чоботи",
+     "fabric": "замша",
+     "shop_measurements": {
+      "устілка": {
+       "value": 23,
+       "unit": "cm",
+       "source": "крамниця"
+      },
+      "каблук": {
+       "value": 7,
+       "unit": "cm",
+       "source": "крамниця"
+      }
+     },
+     "item_type": "boots",
+     "color": "чорний",
+     "heel": 7.0
+    },
+    "f4": {
+     "state": "item",
+     "slot": "scarf",
+     "label": "палантин",
+     "item_type": "stole",
+     "color": "бордовий"
+    },
+    "f5": {
+     "state": "known",
+     "field": "подія",
+     "value": {
+      "значення": "theatre",
+      "джерело": "форма",
+      "уривок": null,
+      "з_чого": [],
+      "межі": null
+     }
+    },
+    "f6": {
+     "state": "known",
+     "field": "етапи",
+     "value": [
+      {
+       "уривок": "",
+       "місце": "невідомо",
+       "надворі": "невідомо",
+       "частина_дня": "evening",
+       "джерело": "форма"
+      }
+     ]
+    },
+    "f7": {
+     "state": "known",
+     "field": "смуга_погоди",
+     "value": {
+      "значення": "frost",
+      "джерело": "форма",
+      "уривок": null,
+      "з_чого": [],
+      "межі": null
+     }
+    },
+    "f8": {
+     "state": "known",
+     "field": "опади",
+     "value": {
+      "значення": "none",
+      "джерело": "форма",
+      "уривок": null,
+      "з_чого": [],
+      "межі": null
+     }
+    },
+    "f9": {
+     "state": "known",
+     "field": "ошатність",
+     "value": {
+      "значення": [
+       7,
+       7
+      ],
+      "джерело": "форма",
+      "уривок": null,
+      "з_чого": [],
+      "межі": null
+     }
+    },
+    "f10": {
+     "state": "known",
+     "field": "мета",
+     "value": {
+      "значення": "express",
+      "джерело": "форма",
+      "уривок": null,
+      "з_чого": [],
+      "межі": null
+     }
+    },
+    "f11": {
+     "state": "outfit_level_off_occasion",
+     "items": [
+      "f1",
+      "f3",
+      "f2"
+     ],
+     "values": {
+      "direction": "below",
+      "level": 6.5,
+      "target": [
+       8.0,
+       8.0
+      ],
+      "risk_posture": "neutral"
+     },
+     "label": "рівень образу нижче за те, що просить сценарій"
+    },
+    "f12": {
+     "state": "measured_dividing_line_depends_on_size",
+     "items": [
+      "f2"
+     ],
+     "values": {
+      "slot": "outerwear"
+     }
+    },
+    "f13": {
+     "state": "item_removable_no_metric_drops",
+     "items": [
+      "f4"
+     ]
+    },
+    "f14": {
+     "state": "layer_test_over_real_layers",
+     "items": [
+      "f2"
+     ],
+     "label": "layer test: міряти поверх тих шарів, які реально носитимуться"
+    },
+    "f15": {
+     "state": "outer_length_state_chosen_for_warmth",
+     "values": {
+      "weather_band": "frost",
+      "share": 1.0,
+      "suppressed_rules": []
+     },
+     "label": "довжина й стан обрані ПО ТЕПЛУ, не по пропорції"
+    },
+    "f16": {
+     "state": "shoes_cut_leg_line",
+     "items": [
+      "f3"
+     ],
+     "values": {
+      "step": 12,
+      "neighbour": "skin",
+      "to_leg": 50,
+      "to_bottom": 18
+     }
+    },
+    "f17": {
+     "state": "stylist_choice",
+     "items": [
+      "f1",
+      "f3",
+      "f2"
+     ],
+     "reason": "Formality 6.5 against a target of 8 is a soft gap. The suit is rated 7-9 and the wool coat adds weight, so the outfit still reads as evening wear.",
+     "finding": "f11"
+    },
+    "f18": {
+     "state": "stylist_choice",
+     "items": [
+      "f1",
+      "f3",
+      "f2"
+     ],
+     "reason": "The same gap is reported for the outfit with the coat. The suit and coat stay the most formal combination on offer, so I accept it.",
+     "finding": "f11"
+    },
+    "f19": {
+     "state": "stylist_choice",
+     "items": [
+      "f3"
+     ],
+     "reason": "The black boots cut the line of the leg against the skin. It is a soft remark and the heeled black boots suit the evening and the frost.",
+     "finding": "f16"
+    },
+    "f20": {
+     "state": "stylist_choice",
+     "items": [
+      "f4"
+     ],
+     "reason": "The stole adds nothing to the metrics, but I keep it for warmth near the face in frost.",
+     "finding": "f13"
+    },
+    "f21": {
+     "state": "known",
+     "items": [
+      "f4"
+     ],
+     "field": "way_to_wear",
+     "value": {
+      "statements": [
+       {
+        "code": "place_near_face_field",
+        "values": {
+         "place": "neck"
+        }
+       },
+       {
+        "code": "place_above_face",
+        "values": {
+         "place": "hair"
+        }
+       },
+       {
+        "code": "place_top_layer_asymmetry",
+        "values": {
+         "place": "shoulders"
+        }
+       },
+       {
+        "code": "place_belt_preconditions",
+        "values": {
+         "place": "waist"
+        }
+       },
+       {
+        "code": "place_on_accessory_off_face",
+        "values": {
+         "place": "bag_handle"
+        }
+       },
+       {
+        "code": "place_wrist_accent_budget",
+        "values": {
+         "place": "wrist"
+        }
+       },
+       {
+        "code": "place_becomes_garment",
+        "values": {
+         "place": "as_top"
+        }
+       },
+       {
+        "code": "scarf_size_unknown",
+        "values": {
+         "item": {
+          "item_id": "f4",
+          "kind": "stole"
+         },
+         "item_id": "f4"
+        }
+       }
+      ]
+     }
+    },
+    "f22": {
+     "state": "known",
+     "items": [
+      "f2"
+     ],
+     "field": "way_to_wear",
+     "value": {
+      "statements": [
+       {
+        "code": "raise_collar_free_state",
+        "values": {}
+       },
+       {
+        "code": "raise_collar",
+        "values": {}
+       }
+      ]
+     }
+    },
+    "f23": {
+     "state": "held",
+     "items": [
+      "f3"
+     ],
+     "code": "item_property_unknown",
+     "topic": "властивості підошви",
+     "field": "підошва"
+    },
+    "f24": {
+     "state": "held",
+     "code": "catalogue_slot_shortage",
+     "topic": "наявність потрібного різновиду речі в каталозі",
+     "slot": "beads"
+    }
+   },
+   "відповідь": "{\"text\":[{\"about\":{\"f11\":\"outfit_level_off_occasion\",\"f17\":\"stylist_choice\"},\"says\":\"Для театру ввечері образ трохи простіший, ніж потрібно, але костюм (f1) і щільне пальто (f2) додають йому ваги, тож він читається як вечірній.\"},{\"about\":{\"f16\":\"shoes_cut_leg_line\",\"f19\":\"stylist_choice\"},\"says\":\"Чорні чоботи (f3) на підборах різко відокремлюються від шкіри ноги, але це м'яке зауваження, а для вечора й морозу вони доречні.\"},{\"about\":{\"f15\":\"outer_length_state_chosen_for_warmth\"},\"says\":\"Довжину пальта (f2) я обрала для тепла, а не для пропорції, бо надворі мороз.\"},{\"about\":{\"f13\":\"item_removable_no_metric_drops\",\"f20\":\"stylist_choice\"},\"says\":\"Палантин (f4) нічого не додає до показників образу, але я залишила його, щоб було тепло біля обличчя в мороз.\"}],\"advice\":[{\"about\":{\"f14\":\"layer_test_over_real_layers\",\"f2\":\"item\"},\"says\":\"Приміряй пальто (f2) поверх піджака й жилета з костюма, бо носитимеш саме так.\"},{\"about\":{\"f22\":\"known\",\"f2\":\"item\"},\"says\":\"Підніми комір пальта (f2) на морозі, щоб захистити шию.\"},{\"about\":{\"f21\":\"known\",\"f4\":\"item\"},\"says\":\"Накинь палантин (f4) на плечі або обмотай навколо шиї поверх пальта.\"}],\"unknown\":[{\"about\":{\"f12\":\"measured_dividing_line_depends_on_size\"},\"says\":\"Я не знаю, чи лінія низу пальта (f2) поділить відстань від плечей до підлоги навпіл, бо довжина залежить від розміру, а твого розміру я не знаю.\"},{\"about\":{\"f23\":\"held\"},\"says\":\"Про властивості підошви чобіт (f3) мені нічого не відомо.\"},{\"about\":{\"f24\":\"held\"},\"says\":\"Я не знаю, чи є в каталозі потрібний різновид намиста для цього складу.\"}],\"names\":{\"f1\":\"костюм\",\"f2\":\"пальто\",\"f3\":\"чоботи\",\"f4\":\"палантин\"},\"wrong_photos\":[]}"
+  },
+  {
+   "сцена": "с7",
+   "обмін": 17,
+   "рука": 2,
+   "facts": {
+    "f1": {
+     "state": "item",
+     "slot": "dress",
+     "label": "сукня без уточнення",
+     "fabric": "мереживо",
+     "item_type": "dress_generic",
+     "color": "achromatic",
+     "cut": "bodycon",
+     "pattern": "квітковий",
+     "length": "литка"
+    },
+    "f2": {
+     "state": "item",
+     "slot": "outerwear",
+     "label": "шуба",
+     "fabric": "хутро",
+     "item_type": "fur_coat",
+     "color": "чорний"
+    },
+    "f3": {
+     "state": "item",
+     "slot": "shoes",
+     "label": "чоботи",
+     "fabric": "шкіра",
+     "sole": [
+      "tpu",
+      "polyurethane"
+     ],
+     "item_type": "boots",
+     "color": "very_dark_red",
+     "heel": 8.5
+    },
+    "f4": {
+     "state": "item",
+     "slot": "bag",
+     "label": "сумка без уточнення",
+     "fabric": "шкіра",
+     "item_type": "bag_generic",
+     "color": "deep_red"
+    },
+    "f5": {
+     "state": "item",
+     "slot": "earrings",
+     "label": "сережки",
+     "item_type": "earrings",
+     "color": "light_gray"
+    },
+    "f6": {
+     "state": "known",
+     "field": "подія",
+     "value": {
+      "значення": "theatre",
+      "джерело": "форма",
+      "уривок": null,
+      "з_чого": [],
+      "межі": null
+     }
+    },
+    "f7": {
+     "state": "known",
+     "field": "етапи",
+     "value": [
+      {
+       "уривок": "",
+       "місце": "невідомо",
+       "надворі": "невідомо",
+       "частина_дня": "evening",
+       "джерело": "форма"
+      }
+     ]
+    },
+    "f8": {
+     "state": "known",
+     "field": "смуга_погоди",
+     "value": {
+      "значення": "frost",
+      "джерело": "форма",
+      "уривок": null,
+      "з_чого": [],
+      "межі": null
+     }
+    },
+    "f9": {
+     "state": "known",
+     "field": "опади",
+     "value": {
+      "значення": "none",
+      "джерело": "форма",
+      "уривок": null,
+      "з_чого": [],
+      "межі": null
+     }
+    },
+    "f10": {
+     "state": "known",
+     "field": "ошатність",
+     "value": {
+      "значення": [
+       7,
+       7
+      ],
+      "джерело": "форма",
+      "уривок": null,
+      "з_чого": [],
+      "межі": null
+     }
+    },
+    "f11": {
+     "state": "known",
+     "field": "мета",
+     "value": {
+      "значення": "express",
+      "джерело": "форма",
+      "уривок": null,
+      "з_чого": [],
+      "межі": null
+     }
+    },
+    "f12": {
+     "state": "several_lustre_backgrounds",
+     "items": [
+      "f1",
+      "f3"
+     ],
+     "values": {
+      "count": 2
+     },
+     "label": "кілька люстрових фонів — фон перестає бути фоном"
+    },
+    "f13": {
+     "state": "item_removable_no_metric_drops",
+     "items": [
+      "f4"
+     ]
+    },
+    "f14": {
+     "state": "layer_test_over_real_layers",
+     "items": [
+      "f2"
+     ],
+     "label": "layer test: міряти поверх тих шарів, які реально носитимуться"
+    },
+    "f15": {
+     "state": "outer_length_state_chosen_for_warmth",
+     "values": {
+      "weather_band": "frost",
+      "share": 1.0,
+      "suppressed_rules": []
+     },
+     "label": "довжина й стан обрані ПО ТЕПЛУ, не по пропорції"
+    },
+    "f16": {
+     "state": "shoes_cut_leg_line",
+     "items": [
+      "f3"
+     ],
+     "values": {
+      "step": 12,
+      "neighbour": "skin",
+      "to_leg": 48,
+      "to_bottom": 67
+     }
+    },
+    "f17": {
+     "state": "stylist_choice",
+     "items": [
+      "f1",
+      "f3"
+     ],
+     "reason": "Two lustrous surfaces (lace dress and glossy boots) are only a hint. For an evening at the theatre some sheen suits the occasion, and the boots are the one deliberate accent.",
+     "finding": "f12"
+    },
+    "f18": {
+     "state": "stylist_choice",
+     "items": [
+      "f3"
+     ],
+     "reason": "The burgundy boots differ from the leg and from the dress, so they break the leg line. This is soft. The dark colour is a chosen accent and is echoed by the red bag, so the contrast reads as intentional.",
+     "finding": "f16"
+    },
+    "f19": {
+     "state": "held",
+     "code": "catalogue_slot_shortage",
+     "topic": "наявність потрібного різновиду речі в каталозі",
+     "slot": "beads"
+    }
+   },
+   "відповідь": "{\"text\":[{\"about\":{\"f6\":\"theatre\",\"f7\":\"evening\",\"f8\":\"frost\",\"f10\":\"[7,7]\"},\"says\":\"Для вечора в театр на морозі я зібрала ошатний образ: сукня (f1) дає святковість, а шуба (f2) тримає тепло.\"},{\"about\":{\"f2\":\"item\",\"f14\":\"layer_test_over_real_layers\",\"f15\":\"outer_length_state_chosen_for_warmth\",\"f8\":\"frost\"},\"says\":\"Шубу (f2) я обрала саме для тепла в мороз, а не заради пропорції, тому приміряй її поверх сукні (f1) і всього, що реально вдягнеш під неї.\"},{\"about\":{\"f12\":\"several_lustre_backgrounds\",\"f17\":\"stylist_choice\",\"f6\":\"theatre\"},\"says\":\"Мереживна сукня (f1) і глянсові чоботи (f3) обидві мають блиск, але для театру трохи сяйва доречно, а чоботи (f3) тут єдиний свідомий акцент.\"},{\"about\":{\"f16\":\"shoes_cut_leg_line\",\"f18\":\"stylist_choice\",\"f4\":\"item\"},\"says\":\"Бордові чоботи (f3) відрізняються від ноги й від сукні (f1), проте темний колір повторює червона сумка (f4), тому контраст виглядає навмисним.\"},{\"about\":{\"f5\":\"item\",\"f13\":\"item_removable_no_metric_drops\"},\"says\":\"Сережки (f5) світло-сірі й тихо підтримують блиск сукні (f1), а сумку (f4) за потреби можна прибрати, бо без неї жоден показник образу не просяде.\"}],\"advice\":[{\"about\":{\"f2\":\"item\",\"f1\":\"item\"},\"says\":\"Одягай шубу (f2) поверх сукні (f1) і перевір, чи не мнеться мереживо під хутром.\"}],\"unknown\":[{\"about\":{\"f19\":\"held\"},\"says\":\"Я не змогла перевірити, чи є в каталозі потрібні намисто чи буси, тож цього шару в образі поки немає.\"}],\"names\":{\"f1\":\"Мереживна сукня\",\"f2\":\"Хутряна шуба\",\"f3\":\"Бордові чоботи\",\"f4\":\"Червона сумка\",\"f5\":\"Сережки\"},\"wrong_photos\":[]}"
+  }
+ ]
+}

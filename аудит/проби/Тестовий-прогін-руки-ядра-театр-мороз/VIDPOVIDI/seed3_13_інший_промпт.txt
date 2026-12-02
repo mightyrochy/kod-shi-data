@@ -1,0 +1,46 @@
+── ПРОМПТ (4731 симв.) ──
+{"task": {"role": "Ти стилістка Люстерка.", "rules": ["Write the sentences in English for the Ukrainian translator. Address her directly.", "Пояснюй цей склад як стилістка. Спирайся лише на facts. У text стисло поясни, чому ці речі разом доречні.", "У advice дай хоча б одну конкретну пораду, що робити з річчю цього складу. Назви саму річ словами в says та її номер зі станом item у about. Поради про носіння сумки не потрібні.", "Назви в text або advice кожну річ зі складу, разом із її номером і станом в about. У names дай коротку назву кожної речі з needs_name за її номером.", "Кожне says — одне завершене речення. Без службових заголовків, номерів, кодів, hex і маркерів кольору. Матеріал підошви не визначає її зчеплення. Не додавай обставин дня, яких вона не назвала.", "Факти held назви лише в unknown, можна кілька в одному реченні. topic називає саме те, чого бракує. У поясненні складу й пораді не пиши, що чогось не знаєш, не стверджуєш чи не перевірила.", "Факти виклику — під номерами f1, f2…; state — стан факту, items — номери речей, про які він; because — номери фактів, з яких він випливає: факт із because називай в about одного речення разом із хоч однією його причиною, і те саме речення каже, що відомо чи невідомо, чому і що їй зробити, коли причина це називає (без дії — лише коли жодна причина її не називає).", "Кожне речення каже лише факти, які називає його about: {номер: стан} — номер факту й рівно його state. Речення без такої опори не показується.", "text — що відомо і що з цим робити; unknown — чого ти не знаєш (вона бачить це за кнопкою «Чого я не знаю»): що саме невідомо і, коли цей чи інший факт про ту саму річ це називає, що вона може зробити, щоб це стало відомо. Речення про те, чого ти не знаєш, не можеш сказати чи не перевірила, — лише в unknown, ніколи в text. Коли один факт про річ каже, що чогось не можна сказати, а інший про ту саму річ — чого бракує чи що зробити, назви їх в about одного речення: що невідомо, чому і що їй зробити.", "Кожен факт, крім item і known, назви хоч в одному реченні text чи unknown.", "У says нема номерів фактів, кодів і станів: усе — людськими словами; числа — лише ті, що стоять у фактах, які речення називає, чи в речах з їхніх items (catalogue_position — «Варіант N»).", "Питань нема: ні в text, ні в unknown.", "Розбіжність попередньої відповіді: поле response (Expecting value. Це єдиний повтор.\n\nПоверни один JSON-об’єкт за answer_schema."], "states": ["- item — річ цього складу; назви її за типом чи слотом."]}, "facts": {"f1": {"state": "item", "slot": "outerwear", "label": "блейзер", "item_type": "blazer", "details": "tailored wool-blend with structured shoulders and cropped length to skim the hips", "needs_name": true}, "f2": {"state": "item", "slot": "bottom", "label": "штани", "item_type": "trousers", "details": "matching wide-leg in same fabric at an ankle-grazing hem", "needs_name": true}, "f3": {"state": "item", "slot": "top", "label": "сорочка", "item_type": "shirt", "details": "crisp cotton with relaxed collar and straight silhouette", "needs_name": true}, "f4": {"state": "item", "slot": "shoes", "label": "лофери", "item_type": "loafers", "details": "leather with comfortable flat sole", "needs_name": true}, "f5": {"state": "item", "slot": "necklace", "label": "кольє", "item_type": "pendant necklace", "details": "minimalist gold pendant", "needs_name": true}, "f6": {"state": "item", "slot": "bag", "label": "шопер", "item_type": "tote", "details": "structured black leather", "needs_name": true}}, "answer_schema": {"type": "object", "properties": {"text": {"type": "array", "items": {"type": "object", "properties": {"about": {"type": "object", "properties": {}, "required": [], "additionalProperties": {"type": "string", "minLength": 1}}, "says": {"type": "string", "minLength": 1}}, "required": ["about", "says"], "additionalProperties": false}, "minItems": 0}, "advice": {"type": "array", "items": {"type": "object", "properties": {"about": {"type": "object", "properties": {}, "required": [], "additionalProperties": {"type": "string", "minLength": 1}}, "says": {"type": "string", "minLength": 1}}, "required": ["about", "says"], "additionalProperties": false}, "minItems": 0}, "unknown": {"type": "array", "items": {"type": "object", "properties": {"about": {"type": "object", "properties": {}, "required": [], "additionalProperties": {"type": "string", "minLength": 1}}, "says": {"type": "string", "minLength": 1}}, "required": ["about", "says"], "additionalProperties": false}, "minItems": 0}, "names": {"type": "object", "properties": {}, "required": [], "additionalProperties": {"type": "string", "minLength": 1}}}, "required": ["text", "advice", "unknown", "names"], "additionalProperties": false}}
+
+── ВІДПОВІДЬ (1403 симв., 5.3 с, HTTP 200) ──
+{
+  "text": [
+    {
+      "about": {
+        "1: tailoring fit": "Item 1 has tailored shoulders and cropped length.",
+        "2: fabric match": "Item 2 matches Item 1 in same wide-leg wool-blend fabric."
+      },
+      "says": "The blazer and matching trousers form a cohesive set because they share the same tailored fabric and silhouette, which is ideal for a polished look."
+    },
+    {
+      "about": {
+        "3: collar style": "Item 3 has a relaxed collar.",
+        "4: sole type": "Item 4 has a comfortable flat leather sole."
+      },
+      "says": "The crisp cotton shirt balances the structured blazer, while the loafers provide a grounded finish without adding height."
+    },
+    {
+      "about": {
+        "5: pendant design": "Item 5 features a minimalist gold pendant.",
+        "6: bag material": "Item 6 is made of structured black leather."
+      },
+      "says": "The simple gold necklace adds a touch of elegance that contrasts nicely with the sleek, dark surface of the structured tote."
+    }
+  ],
+  "advice": [
+    {
+      "about": {
+        "1: blazer": "Item 1 is the blazer."
+      },
+      "says": "You can pair the blazer with slim-fit jeans for a more casual outfit if you prefer comfort over strict tailoring."
+    }
+  ],
+  "unknown": [],
+  "names": {
+    "1": "блейзер",
+    "2": "штани",
+    "3": "сорочка",
+    "4": "лофери",
+    "5": "кольє",
+    "6": "шопер"
+  }
+}

@@ -1,0 +1,18 @@
+СЦЕНАРІЙ ПІДМІНЕНО (CHAT_TEXT/PASPORT): звірки офісного випадку звіряються з поданим паспортом · {"чат":"Покажи мою палітру","паспорт":null}
+C:\Users\gemini\gemini-runs\w\20261130-191647-8479fe8db541\repo\аудит\проби\рв6_стенд.js:408
+  throw new Error('ФАЙЛА СЦЕНИ НЕМА: ' + змінна + '=' + ім + ' (сцена ' + (process.env.SCENA || 'без назви') + '). Шукано: ' + кандидати.join('; ')
+  ^
+
+Error: ФАЙЛА СЦЕНИ НЕМА: ROZMOVA=C:\Users\gemini\gemini-runs\w\20261130-161053-99c270aca2f9\tmp\дерево\аудит\проби\розмови\ж1_палітра_й_образи.json (сцена ж1_палітра_й_образи_з_розмови). Шукано: C:\Users\gemini\gemini-runs\w\20261130-161053-99c270aca2f9\tmp\дерево\аудит\проби\розмови\ж1_палітра_й_образи.json; TEKA_FOTO_SCENY (запасна тека фото сцен) не задано. Стенд не поставить питання цієї сцени без цього файла: покладіть його в аудит/проби/фото_сцен/ (згенероване чи з вільною ліцензією) або в TEKA_FOTO_SCENY.
+    at знайтиФайлСцени (C:\Users\gemini\gemini-runs\w\20261130-191647-8479fe8db541\repo\аудит\проби\рв6_стенд.js:408:9)
+    at Object.<anonymous> (C:\Users\gemini\gemini-runs\w\20261130-191647-8479fe8db541\repo\аудит\проби\рв6_стенд.js:491:74)
+    at Module._compile (node:internal/modules/cjs/loader:1781:14)
+    at Object..js (node:internal/modules/cjs/loader:1913:10)
+    at Module.load (node:internal/modules/cjs/loader:1505:32)
+    at Function.<anonymous> (node:internal/modules/cjs/loader:1309:12)
+    at Module._load (C:\Users\gemini\gemini-runs\slots\agy-1-browser\browser.cjs:5:23)
+    at wrapModuleLoad (node:internal/modules/cjs/loader:254:19)
+    at Function.executeUserEntryPoint [as runMain] (node:internal/modules/run_main:171:5)
+    at node:internal/main/run_main_module:36:49
+
+Node.js v22.23.5
