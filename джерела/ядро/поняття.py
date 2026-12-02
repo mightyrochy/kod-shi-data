@@ -339,10 +339,13 @@ class Образ(_Поняття):
     попередник: str = None
     номер: str = None
     носіння: tuple = ()
+    додатки: tuple | None = field(default=None, metadata={"пропустити_none": True})
 
     def __post_init__(self):
         _версія("Образ", self.версія_ситуації)
         object.__setattr__(self, "речі", tuple(MappingProxyType(dict(річ)) for річ in self.речі))
+        if self.додатки is not None:
+            object.__setattr__(self, "додатки", tuple(MappingProxyType(dict(річ)) for річ in self.додатки))
 
 
 @dataclass(frozen=True)
