@@ -128,12 +128,24 @@ def підказка(місце):
          "",
          "=== RULES ===",
          "- " + в["фото_і_крамниця_en"],
+         "- Read the shop's title, description, attributes and size table before filling the fields. Use explicit "
+         "product type, fabric name, construction details, pockets, fastenings and trim when the photos do not "
+         "clearly contradict them. Mark the fields taken from the shop in from_shop. If a clear photo contradicts "
+         "the shop, keep the photo's code and record the shop's code in shop_says.",
+         "- In details, pockets, fastening and trim, include each explicitly stated feature of this item, even when "
+         "hidden in the photos. For shop_season, include only the seasons named by the shop. In shop_measurements, "
+         "use garment measurements, keeping model height and model size separate. Do not use the model's body "
+         "measurements or treat a half-circumference as a circumference. Copy actual size labels, not units, "
+         "and leave size unknown when the shop gives none.",
+         "- For a set, include every part explicitly sold together in the shop listing, even if hidden under another "
+         "part in the photos. Do not include items used only for styling.",
          "- A value is only one of the codes listed for its field (or a number where a number is asked). "
          "No other words, no new codes, no typical or middle value.",
          f'- "unknown": {стани["unknown"]}.',
          f'- uncertain: {стани["uncertain"]}.',
          f'- "none": {стани["none"]}. Visible and absent (no print, no trim, no hood, no straps) is "none", never '
-         '"unknown"; "unknown" only when the photos do not show that part of the item and the shop is silent.',
+         '"unknown". Use "none" only if the shop explicitly states absence or the relevant area is visible and the '
+         'feature is absent. An obscured, out-of-frame or indistinct area with no explicit shop statement is "unknown".',
          '- "shop_says" values are codes of that field exactly as in its card (colour — a shade list); a shop word '
          'with no code — leave it out.',
          "- A field of kind \"several\" takes a list; a range field takes \"from–to\" with codes of its scale "
@@ -212,7 +224,10 @@ def _шкала(сп, в):
         raise _Поза(f"{в!r} поза шкалою {сп['шкала']}")
     а, б = межі
     if а > б:
-        raise _Поза(f"«від» вище за «до»: {в!r}")
+        if сп["шкала"] != "рука" or коди[б] not in ("straps", "sleeveless"):
+            raise _Поза(f"«від» вище за «до»: {в!r}")
+        # Архівні діапазони руки могли починатися біля плеча й закінчуватися бретелями або відсутністю рукава.
+        а, б = б, а
     return коди[а] if а == б else f"{коди[а]}–{коди[б]}"
 
 
@@ -468,11 +483,11 @@ def _умови_прізвиська(к):
 
     def костюм():
         ч = [x for x in (к.get("parts") if isinstance(к.get("parts"), list) else []) if isinstance(x, dict)]
-        if not ч or not any(x.get("kind") in ("jacket", "vest") for x in ч):
+        if len(ч) < 2 or not any(x.get("kind") in ("jacket", "vest") for x in ч):
             return False
         р = {x.get("fabric_type", різн) for x in ч}
         кл = {json.dumps(x.get("colour", к.get("colour")), sort_keys=True) for x in ч}
-        return None not in р and len(р) == 1 and len(кл) == 1
+        return not р.intersection((None, НЕВІДОМО, "plain")) and len(р) == 1 and len(кл) == 1
     return {
         "suit": lambda: вид == "set" and костюм(),
         "jeans": lambda: вид == "trousers" and різн == "denim",
@@ -654,7 +669,7 @@ def записати(місце_речі, слова_крамниці, фото,
 
 # ---------------------------------------------------------------- зведення двох проходів
 # Рішення менеджера 29.11 (паспорт `аудит/корені/Річ-запис-речі.md`): один прохід Haiku в код не пишемо — у п'ятій
-# частині значень поля другий прохід дає інше. Розбіжність двох проходів і є міра певності: перелік — те саме значення;
+# частині значень поля другий прохід дає інше. Розбіжність двох проходів і є міра певності: перелік — спільні пункти;
 # шкала — той самий чи сусідній щабель, тоді «від–до»; інакше — «не певний» з обома значеннями (читач `_зн` бере його
 # як нема), а де значення дав лише один прохід — «невідомо»: одного кандидата «не певний» не має (`поняття`).
 def _ключ(в):
@@ -709,19 +724,56 @@ def _звести_обʼєкт(сп, х, у):
     return о
 
 
-def _звести_перелік(сп, х, у):
-    """Поле «кілька»: той самий перелік (порядок не важить); об'єкти з тими самими головними частинами — кожен
-    своїм зведенням; інакше — «не певний»."""
-    if sorted(map(_ключ, х)) == sorted(map(_ключ, у)):
-        return х
-    if "частини" in сп:
-        головна = next(iter(сп["частини"]))
-        гх = [_ключ(о.get(головна)) if isinstance(о, dict) else None for о in х]
-        гу = [_ключ(о.get(головна)) if isinstance(о, dict) else None for о in у]
-        if None not in гх and len(set(гх)) == len(гх) and sorted(гх) == sorted(гу):
-            за_головною = dict(zip(гу, у))
-            return [_звести_обʼєкт(сп, о, за_головною[г]) for о, г in zip(х, гх)]
-    return _не_певний(х, у)
+def _звести_частину(х, у):
+    """Спільна частина комплекту з підтвердженими полями обох проходів."""
+    вихід = {"slot": х["slot"], "kind": х["kind"]}
+    for поле in х:
+        if поле in у and поле not in вихід:
+            значення = звести_поле(поле, х[поле], у[поле])
+            if значення != НЕВІДОМО and not (isinstance(значення, dict) and НЕ_ПЕВНИЙ in значення):
+                вихід[поле] = значення
+    return вихід
+
+
+def _звести_перелік(поле, сп, х, у):
+    """Зберегти спільні пункти. Не парувати різні об'єкти з кількома можливими відповідниками."""
+    if "речі" in сп:
+        головні = ("slot", "kind")
+    elif "частини" in сп:
+        головні = (next(iter(сп["частини"])),)
+        if поле == "shop_measurements":
+            головні += ("size", "value")
+        elif поле == "fiber":
+            головні += ("part",)
+    else:
+        спільне = [в for в in х if в in у]
+        return спільне or _не_певний(х, у)
+
+    def групи(перелік):
+        """Згрупувати об'єкти за ключем, достатнім для зіставлення двох проходів."""
+        вихід = {}
+        for в in перелік:
+            значення = tuple(в.get(к, НЕВІДОМО) for к in головні)
+            if not isinstance(значення[0], str) or значення[0] in _СТАНИ:
+                continue
+            if поле == "shop_measurements" and not isinstance(значення[-1], (int, float)):
+                continue
+            вихід.setdefault(_ключ(значення), []).append(в)
+        return вихід
+
+    ліві, праві = групи(х), групи(у)
+    спільне = []
+    for ключ, записи in ліві.items():
+        інші = праві.get(ключ, [])
+        if len(записи) == len(інші) == 1:
+            а, б = записи[0], інші[0]
+            спільне.append(_звести_частину(а, б) if "речі" in сп else _звести_обʼєкт(сп, а, б))
+        else:
+            for в in записи:
+                if в in інші:
+                    спільне.append(в)
+                    інші.remove(в)
+    return спільне or _не_певний(х, у)
 
 
 def _звести_колір(х, у):
@@ -752,7 +804,9 @@ def звести_поле(поле, х, у):
     if "реєстр" in сп:
         return _звести_колір(х, у)
     if о["кратність"] == "кілька" and isinstance(х, list) and isinstance(у, list):
-        return _звести_перелік(сп, х, у)
+        if sorted(map(_ключ, х)) == sorted(map(_ключ, у)):
+            return х
+        return _звести_перелік(поле, сп, х, у)
     if "частини" in сп:
         return _звести_обʼєкт(сп, х, у)
     return _звести_значення(сп, х, у)
