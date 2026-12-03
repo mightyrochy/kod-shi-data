@@ -100,8 +100,13 @@ def _картка_поля(поле, місце):
                  + ") and the fields of that slot that differ from the set as a whole.")
     elif "реєстр" in сп:
         from . import відтінки
-        т.append('A list of {"shade": <code>, "share": <0..1>}, the main shade first, at most 4. Only codes from '
-                 "this register; no exact code — the nearest listed one. Shade codes by hue family — " + "; ".join(f"{р}: " + ", ".join(к) for р, к in відтінки.групи().items()) + ".")
+        т.append('A list of {"shade": <code>, "share": <0..1>}, the main shade first, at most 4. A shade code is a name '
+                 'built from the register\'s own words, "<modifier>_<tone>" (very_dark_blue, light_grayish_blue): the register '
+                 "lists the blocks below, but a name of this form is accepted even when that exact pair is not listed — it "
+                 "is reduced to the register block of the same tone with that lightness and saturation. Give the name that "
+                 "describes the colour you see; do not take the nearest listed block of another tone, and use no other "
+                 "words. Modifiers: " + ", ".join(відтінки.МОДИФІКАТОРИ) + ". Blocks by hue family (the tone is the code "
+                 "without its modifier) — " + "; ".join(f"{р}: " + ", ".join(к) for р, к in відтінки.групи().items()) + ".")
     elif "частини" in сп:
         т.append(("A list of objects" if форма == "several" else "An object") + " with parts: "
                  + ", ".join(сп["частини"]) + ". Unknown part: \"unknown\".")
@@ -297,9 +302,10 @@ def _колір(в):
     відп = [{"код": x.get("shade"), "частка": x.get("share")} if isinstance(x, dict) else {"код": x, "частка": None}
             for x in пункти]
     if all(x["частка"] is None for x in відп):
-        if any(x["код"] not in відтінки.КОДИ for x in відп) or len({x["код"] for x in відп}) != len(відп):
+        блоки = [відтінки.блок(x["код"]) for x in відп]
+        if None in блоки or len({відтінки.нормалізувати(x["код"]) for x in відп}) != len(відп):
             raise _Поза(f"коди відтінку поза словником чи двічі: {в!r}")
-        return [{"shade": x["код"]} for x in відп]
+        return [{"shade": б} for б in dict.fromkeys(блоки)]
     мітка, збій = відтінки.перевірити({"в": відп}, "фото")
     if збій:
         raise _Поза(збій)

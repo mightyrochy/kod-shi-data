@@ -3,7 +3,7 @@
 import json
 import unittest
 
-from ядро import запис
+from ядро import відтінки, запис
 from ядро.поняття import НЕВІДОМО, НЕ_ПЕВНИЙ
 
 
@@ -42,7 +42,67 @@ class ОднеЧитання(unittest.TestCase):
         self.assertTrue(погана["збої"][0].startswith("*: не JSON"))
 
 
-СИНІЙ = [{"shade": "very_dark_blue"}]  # назви в реєстрі нема: колір не повторюють, його лікує реєстр із синонімами
+СИНІЙ = [{"shade": "deep_grayish_blue"}]  # у сітці реєстру й синонімів нема: колір не повторюють
+
+
+class СинонімиРеєстру(unittest.TestCase):
+    """Назва «модифікатор_тон» зі слів реєстру, якої в ньому нема, читач зводить до блоку того самого тону (рішення
+    03.12 (9)); решта назв — «невідомо» зі збоєм."""
+
+    @staticmethod
+    def колір(в):
+        return запис.поле_запису("colour", в, "верх")
+
+    def test_синонім_дає_код_блоку(self):
+        for назва, блок in (("light_grayish_blue", "pale_blue"), ("very_dark_brown", "dark_brown"),
+                            ("very_dark_reddish_brown", "dark_reddish_brown"), ("very_dark_blue", "dark_blue"),
+                            ("very_dark_purplish_blue", "dark_purplish_blue"), ("light_grayish_yellow", "pale_yellow")):
+            значення, збій = self.колір([{"shade": назва, "share": 1}])
+            self.assertEqual((значення, збій), ([{"shade": блок, "share": 1}], None), назва)
+
+    def test_блок_реєстру_лишається_собою_а_форма_назви_не_міняє_змісту(self):
+        self.assertEqual(self.колір([{"shade": "dark_blue", "share": 1}])[0], [{"shade": "dark_blue", "share": 1}])
+        self.assertEqual(self.колір([{"shade": "Very Dark-Blue", "share": 1}])[0], [{"shade": "dark_blue", "share": 1}])
+
+    def test_два_синоніми_одного_блоку_чи_синонім_і_блок_зливаються_в_одну_частку(self):
+        значення, збій = self.колір([{"shade": "light_grayish_blue", "share": 0.6}, {"shade": "pale_blue", "share": 0.3}])
+        self.assertEqual((значення, збій), ([{"shade": "pale_blue", "share": 1}], None))
+
+    def test_назва_поза_сіткою_невідомо_і_збій_названо(self):
+        for назва in ("deep_grayish_blue", "greyish_blue", "very_dark_blue_placeholder", "very_dark_purplish_red_x", "shade"):
+            значення, збій = self.колір([{"shade": назва, "share": 1}])
+            self.assertEqual((значення, збій is not None), (НЕВІДОМО, True), назва)
+            self.assertIn("поза словником", збій)
+
+    def test_та_сама_назва_двічі_збій(self):
+        self.assertIsNotNone(self.колір([{"shade": "light_grayish_blue", "share": 0.5},
+                                         {"shade": "light_grayish_blue", "share": 0.5}])[1])
+
+    def test_не_певний_і_форма_без_часток_зводять_синонім_так_само(self):
+        значення, збій = self.колір({"uncertain": ["very_dark_blue", "dark_gray"]})
+        self.assertEqual((значення, збій), ({НЕ_ПЕВНИЙ: ["dark_blue", "dark_gray"]}, None))
+        self.assertEqual(self.колір(["very_dark_brown", "black"])[0], [{"shade": "dark_brown"}, {"shade": "black"}])
+
+    def test_словник_синонімів_веде_лише_на_блок_того_самого_тону(self):
+        блоки, мод = відтінки.ВІДТІНКИ, sorted(відтінки.МОДИФІКАТОРИ, key=len, reverse=True)
+
+        def тон(код):
+            for м in мод:
+                if код.startswith(м + "_"):
+                    return код[len(м) + 1:]
+            return код
+        self.assertGreater(len(відтінки.СИНОНІМИ), 150)
+        for назва, блок in відтінки.СИНОНІМИ.items():
+            self.assertNotIn(назва, блоки, назва)  # синонім — не код блоку
+            self.assertIn(блок, блоки, назва)
+            self.assertEqual(тон(назва), тон(блок), назва)  # той самий тон
+            self.assertTrue(назва.startswith(tuple(м + "_" for м in мод)), назва)  # зі слів реєстру
+
+    def test_запит_кольору_дозволяє_назву_зі_слів_реєстру_і_не_велить_брати_найближчий(self):
+        текст = запис.підказка("верх")
+        self.assertIn("<modifier>_<tone>", текст)
+        self.assertIn("very_dark", текст)
+        self.assertNotIn("nearest listed one", текст)
 
 
 class ПовторНаВідмову(unittest.TestCase):
