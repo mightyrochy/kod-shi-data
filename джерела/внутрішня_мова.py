@@ -1094,6 +1094,8 @@ def _опис_keep_by():
                                    "in mourning there is no shine near the face, and she has not said which "
                                    "jewellery she wants; once she says \"silver\" or \"gold\", it appears",
     "her_own_choice_kept_as_is": "what she named herself stayed in the selection as it is",
+    "named_owned_item_missing": "her own item named in values.name is missing from this outfit; tell her what "
+                                "was left out, and give a reason only if another supplied fact supports it",
     # ── КАРТКА ОБРАЗУ: ЦІНА НОСІННЯ ЗА ЦЕЙ ВИХІД ─────────────────
     "heel_cost_on_surface": "the heel of this pair is a noticeable cost for the feet on this surface (values: "
                             "surface — surface code)",
