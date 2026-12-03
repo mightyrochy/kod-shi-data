@@ -42,11 +42,12 @@ class ОднеЧитання(unittest.TestCase):
         self.assertTrue(погана["збої"][0].startswith("*: не JSON"))
 
 
-СИНІЙ = [{"shade": "very_dark_blue"}]  # назви в реєстрі нема: Haiku складає її тими самими словами, що й реєстр
+СИНІЙ = [{"shade": "very_dark_blue"}]  # назви в реєстрі нема: колір не повторюють, його лікує реєстр із синонімами
 
 
 class ПовторНаВідмову(unittest.TestCase):
-    """Поле, в якому читач відмовив через значення поза переліком, модель називає ще раз (рішення 03.12 (8))."""
+    """Поле, в якому читач відмовив через значення поза переліком, модель називає ще раз (рішення 03.12 (8)); колір —
+    ні (рішення 03.12 (9))."""
 
     @staticmethod
     def модель(*відповіді):
@@ -59,51 +60,73 @@ class ПовторНаВідмову(unittest.TestCase):
         return м
 
     def test_запит_повтору_називає_поле_відкинуте_значення_і_причину(self):
-        м = self.модель(відповідь({"kind": "shirt", "colour": СИНІЙ}), відповідь({"colour": [{"shade": "deep_blue"}]}))
+        м = self.модель(відповідь({"kind": "shirt", "fit": "very_baggy"}), відповідь({"fit": "oversized"}))
         запис.записати("верх", {}, [], м)
         self.assertEqual(len(м.виклики), 2)
-        for слово in ("=== CORRECTION ===", "- colour:", "very_dark_blue", "not in the shade register"):
+        for слово in ("=== CORRECTION ===", "- fit:", "very_baggy", "not one of the codes listed"):
             self.assertIn(слово, м.виклики[1])
         self.assertTrue(м.виклики[1].startswith(м.виклики[0]))  # та сама річ: слова крамниці й кадри ті самі
 
-    def test_повтор_із_кодом_реєстру_дає_колір_а_решта_запису_та_сама(self):
-        перше = відповідь({"kind": "shirt", "fit": "regular", "colour": СИНІЙ}, "A blue shirt.")
+    def test_повтор_із_кодом_переліку_дає_поле_а_решта_запису_та_сама(self):
+        перше = відповідь({"kind": "shirt", "fit": "very_baggy", "warmth": "light"}, "A shirt.")
         до = запис.записати("верх", {}, [], self.модель(перше))
-        м = self.модель(перше, відповідь({"colour": [{"shade": "deep_blue"}], "fit": "very_baggy"}))
+        м = self.модель(перше, відповідь({"fit": "oversized", "warmth": "heavy"}))
         після = запис.записати("верх", {}, [], м)
-        self.assertEqual(після["код"]["colour"], [{"shade": "deep_blue"}])
-        self.assertEqual((після["викликів"], після["опис"]), (2, "A blue shirt."))
-        self.assertFalse(any(з.startswith("colour") for з in після["збої"]), після["збої"])
-        self.assertEqual({п: в for п, в in після["код"].items() if п != "colour"},
-                         {п: в for п, в in до["код"].items() if п != "colour"})  # fit у повторі не просили — не береться
+        self.assertEqual(після["код"]["fit"], "oversized")
+        self.assertEqual((після["викликів"], після["опис"]), (2, "A shirt."))
+        self.assertFalse(any(з.startswith("fit") for з in після["збої"]), після["збої"])
+        self.assertEqual({п: в for п, в in після["код"].items() if п != "fit"},
+                         {п: в for п, в in до["код"].items() if п != "fit"})  # warmth у повторі не просили — не береться
 
-    def test_повтор_знову_поза_реєстром_лишає_невідомо_і_збій(self):
-        м = self.модель(відповідь({"kind": "shirt", "colour": СИНІЙ}), відповідь({"colour": [{"shade": "very_dark_navy"}]}))
+    def test_повтор_знову_поза_переліком_лишає_невідомо_і_збій(self):
+        м = self.модель(відповідь({"kind": "shirt", "fit": "very_baggy"}), відповідь({"fit": "very_loose"}))
         р = запис.записати("верх", {}, [], м)
-        self.assertEqual((len(м.виклики), р["код"].get("colour", НЕВІДОМО), р["викликів"]), (2, НЕВІДОМО, 2))
-        self.assertTrue(any(з.startswith("colour: повтор") for з in р["збої"]), р["збої"])
+        self.assertEqual((len(м.виклики), р["код"].get("fit", НЕВІДОМО), р["викликів"]), (2, НЕВІДОМО, 2))
+        self.assertTrue(any(з.startswith("fit: повтор") for з in р["збої"]), р["збої"])
 
     def test_повтору_нема_там_де_модель_сама_сказала_невідомо_чи_читач_відкинув_не_значення(self):
-        for код in ({"kind": "shirt", "colour": "unknown"}, {"kind": "shirt", "details": [{"what": "unknown"}]},
+        for код in ({"kind": "shirt", "fit": "unknown"}, {"kind": "shirt", "details": [{"what": "unknown"}]},
                     {"kind": "shirt", "fit": []}):
             м = self.модель(відповідь(код))
             запис.записати("верх", {}, [], м)
             self.assertEqual(len(м.виклики), 1, код)
 
-    def test_повтор_не_JSON_лишає_відкинуте_невідомим_і_не_тягне_третій_виклик(self):
-        м = self.модель(відповідь({"kind": "shirt", "colour": СИНІЙ}), "not json")
+    def test_колір_поза_реєстром_повтору_не_має(self):
+        м = self.модель(відповідь({"kind": "shirt", "colour": СИНІЙ}), відповідь({"colour": [{"shade": "deep_blue"}]}))
         р = запис.записати("верх", {}, [], м)
-        self.assertEqual((len(м.виклики), р["код"].get("colour", НЕВІДОМО)), (2, НЕВІДОМО))
+        self.assertEqual((len(м.виклики), р["код"].get("colour", НЕВІДОМО), р["викликів"]), (1, НЕВІДОМО, 1))
+        self.assertTrue(any(з.startswith("colour") for з in р["збої"]), р["збої"])
+        self.assertEqual(запис.відмови(р["збої"]), {})
+
+    def test_відмова_кольору_не_заважає_повтору_іншого_поля(self):
+        м = self.модель(відповідь({"kind": "shirt", "colour": СИНІЙ, "fit": "very_baggy"}), відповідь({"fit": "relaxed"}))
+        р = запис.записати("верх", {}, [], м)
+        self.assertEqual((len(м.виклики), р["код"]["fit"]), (2, "relaxed"))
+        self.assertNotIn("colour:", м.виклики[1].split("=== CORRECTION ===")[1].split("Your previous")[1].split("Look at")[0])
+        self.assertTrue(any(з.startswith("colour") for з in р["збої"]))
+
+    def test_повтор_не_JSON_лишає_відкинуте_невідомим_і_не_тягне_третій_виклик(self):
+        м = self.модель(відповідь({"kind": "shirt", "fit": "very_baggy"}), "not json")
+        р = запис.записати("верх", {}, [], м)
+        self.assertEqual((len(м.виклики), р["код"].get("fit", НЕВІДОМО)), (2, НЕВІДОМО))
 
     def test_дочитати_міняє_лише_відкинуті_поля_готового_запису(self):
-        готовий = запис.записати("верх", {}, [], self.модель(відповідь({"kind": "shirt", "fit": "regular", "colour": СИНІЙ}, "A shirt.")))
-        м = self.модель(відповідь({"colour": [{"shade": "deep_blue"}]}))
+        готовий = запис._скласти("верх", запис.розібрати(відповідь(
+            {"kind": "shirt", "fit": "very_baggy", "warmth": "light"}, "A shirt."), "верх"), 1)
+        м = self.модель(відповідь({"fit": "oversized"}))
         після = запис.дочитати(готовий, {}, [], м)
         self.assertEqual((len(м.виклики), після["викликів"], після["опис"]), (1, готовий["викликів"] + 1, "A shirt."))
-        self.assertEqual(після["код"]["colour"], [{"shade": "deep_blue"}])
-        self.assertEqual(після["код"]["fit"], готовий["код"]["fit"])
+        self.assertEqual(після["код"]["fit"], "oversized")
+        self.assertEqual(після["код"]["warmth"], готовий["код"]["warmth"])
+        self.assertFalse(any(з.startswith("fit") for з in після["збої"]), після["збої"])
         self.assertIs(запис.дочитати(після, {}, [], м), після)  # нема що повторювати — виклику й змін нема
         self.assertEqual(len(м.виклики), 1)
+
+    def test_відмова_самого_повтору_удруге_не_повторюється(self):
+        р = запис.записати("верх", {}, [], self.модель(відповідь({"kind": "shirt", "fit": "very_baggy"})))
+        м = self.модель(відповідь({"fit": "oversized"}))
+        self.assertIs(запис.дочитати(р, {}, [], м), р)
+        self.assertEqual(len(м.виклики), 0)
 
 
 if __name__ == "__main__":
