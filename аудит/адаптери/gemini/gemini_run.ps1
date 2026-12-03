@@ -1353,7 +1353,7 @@ $script:CauseOfCode = @{
     QUOTA = 'квота'; QUOTA_ZERO = 'квота'
     STALL = 'модель'; TIMEOUT = 'модель'; NO_REPORT = 'модель'
     BLOCKED = 'умови наряду'; STALE = 'умови наряду'; NOT_ON_MAIN = 'умови наряду'; NO_TASK_FILE = 'умови наряду'
-    TASK_TOO_LONG = 'умови наряду'; PLAN_FAILED = 'умови наряду'; EMPTY_PLAN = 'умови наряду'
+    TASK_TOO_LONG = 'умови наряду'; PLAN_FAILED = 'умови наряду'; EMPTY_PLAN = 'умови наряду'; S1_NOT_CLAUDE = 'умови наряду'
     MODEL_INVALID = 'умови наряду'; EFFORT_INVALID = 'умови наряду'; PLAN_WAIT = 'умови наряду'
     INTERRUPTED = 'ноутбук і обгортка'; CRASH = 'ноутбук і обгортка'; ENGINE_MISSING = 'ноутбук і обгортка'
     AUTH = 'ноутбук і обгортка'; NETWORK = 'ноутбук і обгортка'; REVIEW_API = 'ноутбук і обгортка'; COPY_FAILED = 'ноутбук і обгортка'
@@ -1551,6 +1551,8 @@ function Invoke-Task($M, $Job) {
         # Збій git (не вирок «нема») — відмова до старту: позначка вертається в чергу, як при збої копії.
         try { $hasTask = Test-TaskFile $M.Sha $taskPath } catch { $copyFailed = $true; throw }
         if (-not $hasTask) { $status.code = 'NO_TASK_FILE'; return }
+        $condRefusal = Get-CondLaneRefusal ([string](Get-JsonProp $M 'Cond')) ([string]$M.Model)
+        if ($condRefusal) { $status.code = $condRefusal; return }
         $taskText = (Invoke-Git @('cat-file', 'blob', "$($M.Sha):$taskPath")).Out
         $js = $Job.sel
         $eng = [pscustomobject]@{ Name = [string]$js.engine; Model = [string]$js.emodel; Effort = [string]$js.effort }
@@ -1573,7 +1575,7 @@ function Invoke-Task($M, $Job) {
         $run = Get-RunStart (Get-RefSha "refs/remotes/origin/gemini/$($M.Slug)") $main $resume
         $start = $run.Start; $base = $run.Base; $att = $run.Attempt
         if ($att -and -not $again -and $att.Mode -in @('MERGED', 'BEHIND')) { Write-Log "старт нової спроби $($M.Name): гілка $(if ($att.Mode -eq 'MERGED') { 'злита — від main' } else { 'відстала — main буде влито' })" }
-        try { $taskText = Add-AutoTaskContext $M.Slug $taskText $M.Sha }
+        try { $taskText = Add-AutoTaskContext $M.Slug $taskText $M.Sha ([string](Get-JsonProp $M 'Cond')) }
         catch {
             # Збій контексту (план живого): чекання з лічильником; на межі — PLAN_FAILED, що будить диспетчера.
             if (Enter-PlanWait $M $_.Exception.Message $resume) { $waiting = $true; $waitCode = 'PLAN_WAIT' }

@@ -91,7 +91,7 @@ $script:LastStatus = [datetime]::MinValue
 $script:FreshBoot = $false
 $script:Limits = $null
 $script:Workers = $null
-$script:MarkerRx = '^gemini-queue/[\p{L}\p{Nd}._-]{1,80}/[a-z0-9][a-z0-9.-]{1,63}/[1-9][0-9]{0,2}(?:/(?:p[0-9]|d20[0-9]{10}|gpu)(?:-(?:p[0-9]|d20[0-9]{10}|gpu)){0,2})?$'
+$script:MarkerRx = '^gemini-queue/[\p{L}\p{Nd}._-]{1,80}/[a-z0-9][a-z0-9.-]{1,63}/[1-9][0-9]{0,2}(?:/(?:p[0-9]|d20[0-9]{10}|gpu|s1)(?:-(?:p[0-9]|d20[0-9]{10}|gpu|s1)){0,3})?$'
 $script:UtcRx = '^\d{4}-\d\d-\d\dT\d\d:\d\d:\d\dZ$'
 $script:GpuBeat = $null  # знімок такту й живлення з останнього стану (Get-GpuStateLines) для heartbeat
 
@@ -1413,7 +1413,7 @@ function Invoke-Task($M, $Job) {
     if ($M.Claude -notmatch $script:ModelPattern) { return (Complete-Task $M $statePath $id 'MODEL_INVALID') }
     $exe = Find-Exe $ClaudeExe
     if (-not $exe) { return (Complete-Task $M $statePath $id 'ENGINE_MISSING') }
-    try { $taskText = Add-AutoTaskContext $M.Slug ((Invoke-Git @('cat-file', 'blob', "$($M.Sha):$taskPath")).Out) $M.Sha }
+    try { $taskText = Add-AutoTaskContext $M.Slug ((Invoke-Git @('cat-file', 'blob', "$($M.Sha):$taskPath")).Out) $M.Sha ([string](Get-JsonProp $M 'Cond')) }
     catch {
         # Збій контексту (план живого): чекання з лічильником; на межі — PLAN_FAILED, що будить диспетчера.
         if (Enter-PlanWait $M $_.Exception.Message) { Remove-Claim $statePath; return }
