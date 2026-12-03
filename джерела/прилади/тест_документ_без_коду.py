@@ -273,6 +273,14 @@ class Архіви(unittest.TestCase):
             with self.subTest(зміна=зміна):
                 self.assertFalse(д.вердикт([зміна])[0])
 
+    def test_робочі_архіви_дошки_не_переносяться(self):
+        for файл in ("закрито.md", "застаріле.md"):
+            with self.subTest(файл=файл):
+                старий = f"аудит/дошка_архів/{файл}"
+                новий = f"аудит/легасі/дошка_архів/{файл}"
+                зміни = д.з_api([{"status": "renamed", "filename": новий, "previous_filename": старий}])
+                self.assertEqual(д.вердикт(зміни)[:2], (False, старий))
+
 
 class Робочі(unittest.TestCase):
     def test_обов_язкові(self):
