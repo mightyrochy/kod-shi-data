@@ -63,8 +63,8 @@ def тепло_верху(з):
             мороз += 1
         elif до == від == поріг - 1:
             ут = р["код"].get("insulation")
-            вовна = sum(х.get("share") or 0 for х in (р["код"].get("fiber") or []) if isinstance(х, dict)
-                        and х.get("fiber") in З.ВОВНА)
+            вовна = sum(х["share"] for х in (р["код"].get("fiber") or []) if isinstance(х, dict)
+                        and х.get("fiber") in З.ВОВНА and isinstance(х.get("share"), (int, float)))
             if (ут not in (None, НЕВІДОМО, "none", "unknown")) or вовна >= 50:
                 середнє_з_теплом += 1
     print(f"\nВерхній шар: {len(верх)} речей, з теплом {із_тепло}; на мороз (warm чи medium–warm) {мороз}; «medium» з "
