@@ -149,13 +149,13 @@ function Test-NetworkFailure([string]$Text) {
     <# Чи текст збою зовнішньої програми каже про обрив мережі: одне поняття для рушіїв (Get-ErrorCode gemini_run.ps1 і
     claude_run.ps1) і ланцюга (Get-ChainCause). Ознаки — сталі рядки транспорту, не слова моделі: коди ОС Node (claude:
     ENOTFOUND, EAI_AGAIN, ECONNREFUSED, ECONNRESET, ETIMEDOUT, «Can't reach the API server»); Go net/http (agy, gh):
-    помилка транспорту `<метод> "<адреса>": …` (url.Error: відповідь сервера, зокрема 429, такою не буває), dial tcp,
-    no such host, i/o timeout, TLS handshake timeout, connection reset by peer, connection refused; agy — «There was a network
+    dial tcp, no such host, i/o timeout, TLS handshake timeout, connection reset by peer, connection refused; agy — «There was a network
     issue connecting to the server» (результат прогону 01.12 при зниклому DNS); git/libcurl — Could not resolve host,
     Failed to connect to, Could not connect to server, Connection timed out, Recv/Send failure: Connection was reset.
+    Голої форми url.Error `<метод> "<адреса>": …` нема: Go загортає в неї й збій токена (oauth2: cannot fetch token, invalid_grant) — це вхід.
     Звіряють раніше за слова квоти: `/usage` agy без мережі друкує «retrieving quota summary … Post "https://…": dial tcp». #>
     $Text -cmatch ('ENOTFOUND|EAI_AGAIN|ECONNREFUSED|ECONNRESET|ETIMEDOUT|Can''t reach the API server|network issue connecting|' +
-        '\b(?:Get|Post|Put|Patch|Delete|Head) "https?://[^"\s]+": |dial tcp|no such host|i/o timeout|TLS handshake timeout|' +
+        'dial tcp|no such host|i/o timeout|TLS handshake timeout|' +
         'connection reset by peer|connection refused|Could not resolve host|Failed to connect to |Could not connect to server|' +
         'Connection timed out|(?:Recv|Send) failure: Connection was reset')
 }

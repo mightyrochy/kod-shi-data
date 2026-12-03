@@ -70,6 +70,11 @@ try {
     Check '01.12 результат agy «network issue» — NETWORK, не AGY_ERROR' ((Get-ErrorCode 'There was a network issue connecting to the server, please try again.') -ceq 'NETWORK')
     Check '01.12 stderr agy (dial tcp … no such host) — NETWORK' ((Get-ErrorCode 'AGY_ERROR: {"short_error":"agent executor error: generating and executing: request failed: Post \"https://daily-cloudcode-pa.googleapis.com/v1internal:streamGenerateContent?alt=sse\": dial tcp: lookup daily-cloudcode-pa.googleapis.com: no such host","status":"UNKNOWN","error_code":2,"code_kind":"grpc","retryable":true}') -ceq 'NETWORK')
     Check 'вхід без вузла, але з текстом мережі — NETWORK без тривоги' ((Get-ErrorCode "authentication required: dial tcp: lookup oauth2.googleapis.com: no such host") -ceq 'NETWORK')
+    # Збій токена oauth2 Go загортає в ту саму форму url.Error `<метод> "<адреса>": …`, що й обрив мережі: форма сама мережею не є, вхід не мовчить.
+    $oauthGet = 'Get ' + [char]34 + 'https://daily-cloudcode-pa.googleapis.com/v1internal:fetchAvailableModels' + [char]34 + ': oauth2: cannot fetch token: 400 Bad Request' + "`n" + 'Response: {' + [char]34 + 'error' + [char]34 + ': ' + [char]34 + 'invalid_grant' + [char]34 + '}'
+    $oauthPost = 'Post ' + [char]34 + 'https://daily-cloudcode-pa.googleapis.com/v1internal:loadCodeAssist' + [char]34 + ': oauth2: ' + [char]34 + 'invalid_grant' + [char]34 + ' ' + [char]34 + 'Token has been expired or revoked.' + [char]34
+    Check 'oauth2 invalid_grant у формі url.Error (Get, Post) — не NETWORK за текстом' (-not (Test-NetworkFailure $oauthGet) -and -not (Test-NetworkFailure $oauthPost))
+    Check 'Get-ErrorCode: збій токена oauth2 — не NETWORK (тихої черги повторів нема)' ((Get-ErrorCode $oauthGet) -cne 'NETWORK' -and (Get-ErrorCode $oauthPost) -cne 'NETWORK')
     Check '429 без ознак мережі — QUOTA' ((Get-ErrorCode '429 RESOURCE_EXHAUSTED: quota exceeded') -ceq 'QUOTA')
     Check 'збій рушія без ознак мережі — AGY_ERROR' ((Get-ErrorCode 'internal engine failure') -ceq 'AGY_ERROR' -and (Get-ErrorCode 'Get help at https://x.test: quota') -ceq 'QUOTA')
 
