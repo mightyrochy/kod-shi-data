@@ -33,8 +33,10 @@ def факти(scene):
                 'http': response.get('status'), 'finish': body.get('stop_reason'),
                 'usage': body.get('usage'), 'початок_відповіді': text[:160]}
         try:
-            json.loads(text)
+            decoded = json.loads(text)
             call['чистий_json'] = True
+            if isinstance(decoded, dict) and isinstance(decoded.get('outfits'), list):
+                call['повернуто_образів'] = len(decoded['outfits'])
         except (ValueError, TypeError):
             call['чистий_json'] = False
         for message in request.get('messages', []):
@@ -46,6 +48,8 @@ def факти(scene):
                 continue
             if isinstance(payload, dict) and payload.get('retry'):
                 call['причина_повтору'] = payload['retry']
+            if isinstance(payload, dict) and 'outfits_wanted' in payload:
+                call['запрошено_образів'] = payload['outfits_wanted']
         calls.append(call)
     output_path = folder / 'знімки/вихід_збору_seed3.json'
     output = прочитати(output_path) if output_path.exists() else None
