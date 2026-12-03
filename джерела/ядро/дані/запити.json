@@ -75,12 +75,14 @@
       "Answer with one JSON object by answer_schema and nothing else.",
       "Every fact carries quote: her own words exactly as she wrote them, a continuous run of whole words from one of her messages. Never quote the stylist; never paraphrase.",
       "Record only what her words say. If her words do not give a value, leave the field out; never guess from the month, the event or what is usual.",
-      "Hours and degrees are never values: an hour becomes part_of_day, degrees or how it feels outside become weather_band; the number stays only inside quote.",
+      "An hour becomes part_of_day. Degrees she names become temperature_c as a signed number (minus eight is -8, plus two is 2) and also weather_band. A number becomes walk_min or duration_h only when her words say minutes or hours of walking or of the event; a number without a unit is never minutes or hours.",
+      "refusals is the whole list of her limits in force: give it only when her latest message adds, changes or takes back a limit, and then list every limit still in force with its quote; [] when she takes them all back. A heel limit with a height («heel at most 5 cm») is kind feature, value heels with max_cm, not a refusal of heels.",
+      "Her words about one outfit she sees (swap an item in this look, a dress instead of the trousers in it) are not about her day: they never become refusals or wishes.",
       "No weather words from her — no weather_band and no precipitation, even when the month suggests one.",
       "stages lists the parts of her day in order, one per place or time she names (a ceremony outdoors, then a restaurant — two stages). Leave stages out when this message does not change them; when it does, give the whole list.",
       "situation_so_far is what is already recorded. Put in facts only what her latest messages add or change; a newer word about the same field is stronger.",
       "A thing she names: hers is yes when she says it is her own, no when she wants it, and left out when her words do not tell; never turn her own thing into a wish.",
-      "unplaced lists her words that carry a fact for which answer_schema has no field; words already recorded in a field never go there."
+      "unplaced lists, in her words, everything she says about her day that no field takes: how she gets there (by taxi, by car), what is underfoot, what matters to her. Nothing she says about her day is dropped; words already recorded in a field never go there."
     ],
     "retry": "Your previous answer was rejected: fix the named field and answer again by answer_schema."
   },

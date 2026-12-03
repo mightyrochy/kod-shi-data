@@ -236,7 +236,8 @@ def _запит(оголошення, дані, сід, крок, чого, кл
     """Один запит: текст збирачем + запис порядку для етапу руки."""
     if дані.get("replacement"):
         правило = "Judge every candidate for replacing only replacement.slot in the unchanged fixed_outfit. " \
-                  "An item fits only if it suits her, the occasion and all the fixed items together."
+                  "An item fits only if it suits her, the occasion and all the fixed items together, and does " \
+                  "what replacement.her_request asks when it is given."
         правила = ((оголошення.правила[0], правило, *оголошення.правила[2:])
                    if оголошення is ОЦІНКА else (правило, *оголошення.правила))
         оголошення = _dc.replace(оголошення, вхід=оголошення.вхід + (_ПМ.ПОЛЕ_ЗАМІНИ,), правила=правила, роль=_ПМ.РОЛЬ_ЗАМІНИ)
