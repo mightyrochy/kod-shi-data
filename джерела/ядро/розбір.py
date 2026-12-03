@@ -149,12 +149,12 @@ def _склад(номери, пул, поле, дозволені):
 
 
 def _доповнення(рядок, старий, пропозиції, речі):
-    """Відокремлює названий намір складання від точного вибору в ремонті."""
-    названі = рядок.get("additions") or ()
+    """Читає названі речі зі складання, а в ремонті — вибір із уже знайдених кандидатів."""
     вибір = рядок.get("addition_choices") or {}
     if старий is None:
         if вибір:
             raise _Невірне("addition_choices", "catalogue options are available in repair")
+        названі = рядок.get("additions") or ()
         if not названі:
             return None, None
         межа = Межа(без_адрес_пулу=True)
@@ -166,8 +166,7 @@ def _доповнення(рядок, старий, пропозиції, реч
                 raise _Невірне("additions", "expected a wearable name and kind")
             очищені.append(dict(річ, name=назва, kind=вид))
         return tuple(очищені), None
-    if названі:
-        raise _Невірне("additions", "repair uses the offered additions")
+    # У спільній схемі є additions. Повтор назви в ремонті не змінює результату пошуку й не відкидає склад.
     if not (пропозиції or вибір):
         return None, старий.додатки
     try:
