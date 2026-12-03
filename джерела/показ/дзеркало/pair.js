@@ -41,14 +41,19 @@ window.createMirrorPair = function(R) {
     return '<div class="pair-fact '+css+'"><div>'+left+'</div><i aria-hidden="true">'+e(sign)+'</i><div>'+right+'</div></div>';
   }
   const fields=[['нагода','Нагода','сц-нагода'],['місце','Місце','сц-місце'],['дрес','Ошатність','сц-дрес'],['коли','Коли й погода',''],['макіяж','Макіяж','сц-макіяж'],['прикраси','Прикраси','сц-прикраси'],['мета','Мета','сц-мета']];
-  /* `#ядро=1`: «Люстерко зрозуміло» — з картки сценарію ядра (поля Ситуації, Т36), а не зі старого паспорта: її уривок
-     ліворуч, назва поля праворуч; число — з одиницею, тап — підписом плитки; «Не записано» — `сказала.без_поля` */
+  /* `#ядро=1`: «Люстерко зрозуміло» — вигляд Ситуації ядра (картка сценарію, Т36), а не старого паспорта: її уривок
+     ліворуч, назва поля й значення праворуч; виведене Люстерком (ошатність, рух, пора дня) так і підписане. Кожен рядок
+     можна виправити («Змінити» — редактор того поля) чи прибрати («Прибрати» — `правкаЯдромП(поле, null)`): правка
+     пише лише це поле з джерелом «форма» (наряд Розмова-одне-розуміння). «Твоїми словами» — сказане поза полями. */
+  const coreEditor={подія:'нагода',місце:'місце',ошатність:'дрес',частина_дня:'коли',смуга_погоди:'коли',опади:'коли',температура:'коли'};
   function coreFacts(card){
     const rows=[];
     for(const r of рядкиЯдраСловамиП(card)){
-      const left=r.уривок?'«'+e(r.уривок)+'»':r.форма&&r.значення?'Твій вибір':null;
+      const said=r.уривок?'«'+e(r.уривок)+'»':null;
+      const left=r.виведено&&said?'<small>Люстерко вивело з</small> '+said:said||(r.форма?'Твій вибір':null);
       if(!left)continue;
-      rows.push(row(left,'=','<small>'+e(r.назва)+'</small>'+(r.значення?'<strong>'+e(r.значення)+'</strong>':'')));
+      const ops='<div class="pair-inline">'+(coreEditor[r.поле]?action('pair-edit','Змінити',coreEditor[r.поле]):'')+action('pair-core-remove','Прибрати',r.поле)+'</div>';
+      rows.push(row(left,r.виведено?'≈':'=','<small>'+e(r.назва)+'</small>'+(r.значення?'<strong>'+e(r.значення)+'</strong>':'')+ops,r.виведено?'derived':''));
     }
     /* сказане поза полями — її словами окремим рядком: воно лишається в ситуації, уточнювати тут нічого */
     const said=[...new Set(card.не_записано||[])];
@@ -314,7 +319,7 @@ window.createMirrorPair = function(R) {
   function photo(){const field=node('ф-зріст')?.querySelector('input[type=file]');if(field)field.click();else{R.route('профіль',false);відкритиАркушПрофілю('ф-блок');}}
   function afterOccasion(key){if(!key)R.openDrawer(true);}
   const handlers={'pair-profile-done':async()=>{if(await завершитиОнбординг())stage('mirror');else відкритиБракПрофілюП();},'pair-name':()=>відкритиАркушПрофілю('проф-блок'),'pair-photos':()=>відкритиАркушПрофілю('ф-блок'),'pair-home':()=>stage('mirror'),'pair-occasion':()=>stage('occasion'),'pair-summary':()=>stage('understood'),'pair-photo':photo,'pair-edit':openEdit,'pair-save-case':()=>node('сц-зберегти').click(),
-    'pair-build':()=>{if(режимЕкрана()!=='сценарій')stage('understood');Екран.відЖінки('розуміння-так');node('зб-зібрати').click();},'pair-palette':()=>R.route('палітра'),'pair-agree':k=>factDecision(k,true),'pair-remove':k=>factDecision(k,false),
+    'pair-build':()=>{if(режимЕкрана()!=='сценарій')stage('understood');Екран.відЖінки('розуміння-так');node('зб-зібрати').click();},'pair-palette':()=>R.route('палітра'),'pair-agree':k=>factDecision(k,true),'pair-remove':k=>factDecision(k,false),'pair-core-remove':k=>{правкаЯдромП(k,null).then(()=>R.refresh());},
     'pair-result':showProduct,
     'pair-reverse':pos=>{if(!П?.картки?.[Number(pos)])return;const key=cardKey(П,Number(pos));reverseKey=reverseKey===key?'':key;nativeVariants();},
     'pair-worn':async key=>{if(window.Rack)await Rack.toggleNativeWorn(key);R.refresh();},

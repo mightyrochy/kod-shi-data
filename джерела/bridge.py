@@ -128,6 +128,20 @@ def _формат_складання(_вхід):
     return _json.dumps(формат_складання())
 
 
+def _ядро(вхід):
+    """Дія ядра; розмові — інструменти ходу даними з `conversation_tools` замість сирого `екран` (ядро не імпортує
+    старого модуля — `ядро/тести/тест_будова.py`; наряд Розмова-одне-розуміння)."""
+    from ядро.протокол import виклик
+    д = _json.loads(вхід) if isinstance(вхід, str) else вхід
+    в = д.get("вхід") if isinstance(д, dict) else None
+    if д.get("дія") == "розмова" and isinstance(в, dict) and "екран" in в:
+        import conversation_tools
+        в = {к: з for к, з in в.items() if к != "екран"}
+        в["інструменти"] = conversation_tools.для_ядра(д["вхід"]["екран"] or {})
+        д = {**д, "вхід": в}
+    return виклик(д)
+
+
 def _маршрут(ім):
     match ім:
         case "палітри":
@@ -185,8 +199,7 @@ def _маршрут(ім):
             from пошук_речі import пошук
             return пошук
         case "ядро":
-            from ядро.протокол import виклик
-            return виклик
+            return _ядро
         case "колір":
             return колір
         case "формат_складання":
