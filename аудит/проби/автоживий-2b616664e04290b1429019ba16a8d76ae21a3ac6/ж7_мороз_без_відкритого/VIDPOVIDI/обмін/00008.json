@@ -1,0 +1,27 @@
+{
+ "версія": 1,
+ "запит": {
+  "model": "qwen/qwen3.5-9b",
+  "max_tokens": 4000,
+  "messages": [
+   {
+    "role": "user",
+    "content": [
+     {
+      "type": "text",
+      "text": "{\"task\": {\"role\": \"You read the description of an outfit and list its items as data.\", \"rules\": [\"One object per item — garment, shoes, bag, accessory, jewelry — in the order of the description, with its words and hex.\", \"One item carries one thing — of two alternatives list the first; a note in brackets is not an item.\", \"Slot \\\"accessory\\\" is for an item no other slot fits.\", \"\\\"is_outfit\\\" says whether the description is an outfit: no — when in place of items it has a refusal, a question or a note.\"], \"limits\": [\"Rely only on the input: do not invent what it does not contain.\", \"The answer is one JSON object following \\\"answer_schema\\\", without explanations and without ```.\"], \"language\": \"English\", \"answer\": \"ITEM_LIST\", \"answer_schema\": {\"is_outfit\": \"yes|no\", \"items\": [{\"name\": \"<what the item is>\", \"details\": \"<its cut, length and fabric>\", \"slot\": \"top|bottom|dress|set|outerwear|shoes|bag|scarf|headwear|belt|tights|socks|jewelry|earrings|collar_necklace|necklace|brooch|bracelet|ring|glasses|gloves|watch|swimwear|underwear|accessory\", \"color_hex\": \"<#rrggbb or null>\", \"worn\": \"<true, or false when the description says the outfit goes without it>\"}]}, \"input\": [\"\\\"description\\\" — the outfit description\"]}, \"description\": \"A tailored wool-blend coat in charcoal gray (#3a3d42), structured silhouette with a dropped shoulder cut and hip-length hem, worn to combat the frost conditions. Underneath, a fine-gauge cashmere turtleneck sweater in cream (#fdfbf7), soft drape and relaxed fit to balance the heavier outer layer. A straight-leg wool crepe pant in deep forest green (#1a3c2f), mid-rise waist and ankle length that floats gently over footwear. Leather Chelsea boots in polished cognac brown (#8b4513), mid-calf height with a low block heel for stability on cold, potentially slick surfaces. A minimalist gold hoop earring set to draw attention upward toward the eyes without adding bulk to the shoulders. This outfit works because the monochromatic dark base of the coat and pants visually streamlines the lower body while the cream turtleneck highlights the warm skin tone around the neck and face. The structured yet soft fabric mix adds texture appropriate for winter weather without appearing bulky, keeping the focus on her facial features rather than any specific body zones. The neutral palette creates a sophisticated, timeless look that respects the frosty conditions while maintaining elegance for an undefined formal occasion.\"}"
+     }
+    ]
+   }
+  ],
+  "temperature": 1
+ },
+ "відповідь": {
+  "status": 200,
+  "contentType": "application/json",
+  "headers": {
+   "x-model": "qwen/qwen3.5-9b"
+  },
+  "body": "{\"content\":[{\"type\":\"text\",\"text\":\"{\\n  \\\"is_outfit\\\": \\\"yes\\\",\\n  \\\"items\\\": [\\n    {\\n      \\\"name\\\": \\\"wool-blend coat\\\",\\n      \\\"details\\\": \\\"structured silhouette with a dropped shoulder cut and hip-length hem\\\",\\n      \\\"slot\\\": \\\"outerwear\\\",\\n      \\\"color_hex\\\": \\\"#3a3d42\\\",\\n      \\\"worn\\\": true\\n    },\\n    {\\n      \\\"name\\\": \\\"cashmere turtleneck sweater\\\",\\n      \\\"details\\\": \\\"soft drape and relaxed fit\\\",\\n      \\\"slot\\\": \\\"top\\\",\\n      \\\"color_hex\\\": \\\"#fdfbf7\\\",\\n      \\\"worn\\\": true\\n    },\\n    {\\n      \\\"name\\\": \\\"wool crepe pant\\\",\\n      \\\"details\\\": \\\"mid-rise waist and ankle length\\\",\\n      \\\"slot\\\": \\\"bottom\\\",\\n      \\\"color_hex\\\": \\\"#1a3c2f\\\",\\n      \\\"worn\\\": true\\n    },\\n    {\\n      \\\"name\\\": \\\"Leather Chelsea boots\\\",\\n      \\\"details\\\": \\\"mid-calf height with a low block heel\\\",\\n      \\\"slot\\\": \\\"shoes\\\",\\n      \\\"color_hex\\\": \\\"#8b4513\\\",\\n      \\\"worn\\\": true\\n    },\\n    {\\n      \\\"name\\\": \\\"gold hoop earring set\\\",\\n      \\\"details\\\": \\\"minimalist design to draw attention upward\\\",\\n      \\\"slot\\\": \\\"earrings\\\",\\n      \\\"color_hex\\\": null,\\n      \\\"worn\\\": true\\n    }\\n  ]\\n}\"}],\"usage\":{\"input_tokens\":599,\"output_tokens\":327},\"stop_reason\":\"end_turn\"}"
+ }
+}

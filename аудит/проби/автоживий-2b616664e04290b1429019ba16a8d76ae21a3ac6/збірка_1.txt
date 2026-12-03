@@ -1,0 +1,12 @@
+python : C:\Users\gemini\gemini-runs\w\20261203-141049-e419027869b7\tmp\build-tree\джерела\build_артефакт.py:963: Synta
+xWarning: invalid escape sequence '\*'
+At line:2 char:162
++ ... G='повний'; python '../tmp/build-tree/джерела/build_артефакт.py' '../ ...
++                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (C:\Users\gemini...e sequence '\*':String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+  ЧОМУ СВІЙ СКАНЕР, А НЕ `re`. `/\*.*?\*/` зняв би «коментар» усередині
+нема каталог_повний.xml. У репозиторії він лежить стиснутим — розпакуйте:
+  gunzip -c ../каталог_повний.xml.gz > каталог_повний.xml
+Або візьміть інший: ЛЮСТЕРКО_КАТАЛОГ=жіночий | чоловічий | стенд
