@@ -319,6 +319,7 @@ def база_кроками(шлях_фіду, ліміт_фото, кеш):
                 шматки.append(блок)
                 yield
         т = _json.loads(b"".join(шматки).decode("utf-8"))
+        del шматки
         yield
     except Exception as e:
         СТАН.clear(); СТАН.update(стан="зіпсована", чому="%s: %s" % (type(e).__name__, str(e)[:200]))

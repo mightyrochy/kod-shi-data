@@ -366,9 +366,12 @@ def _готові_офери(z, фід_дж, імена):
     from ядро import записи_речей
 
     офери = фід.офери_фіду(фід_дж)
-    сирі = json.dumps(офери, ensure_ascii=False, separators=(",", ":")).encode("utf-8")
-    імя = записи_речей.готовий_файл(ФІД, "офери").name
-    _покласти(z, імя, gzip.compress(сирі, compresslevel=6, mtime=0), імена)
+    буф = io.BytesIO()
+    with gzip.GzipFile(fileobj=буф, mode="wb", compresslevel=6, mtime=0) as файл:
+        for офер in офери:
+            рядок = json.dumps(офер, ensure_ascii=False, separators=(",", ":")) + "\n"
+            файл.write(рядок.encode("utf-8"))
+    _покласти(z, записи_речей.файл_оферів(ФІД).name, буф.getvalue(), імена)
     return офери
 
 
