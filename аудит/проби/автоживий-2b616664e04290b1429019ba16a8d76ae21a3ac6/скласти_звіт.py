@@ -4,16 +4,16 @@ from datetime import datetime, timezone
 import json
 from pathlib import Path
 
-from зібрати_факти import OUT, факти, прочитати
+from зібрати_факти import OUT, факти, прочитати, тека_сцени, відносний
 
 
 def link(scene, file='лог.txt'):
-    return f'[{file}]({scene}/{file})'
+    return f'[{file}]({відносний(тека_сцени(scene))}/{file})'
 
 
 def main():
     plan = прочитати(OUT / 'ПЛАН.json')
-    facts = [факти(scene) for scene in plan['scenes'] if (OUT / scene / 'результат.json').exists()]
+    facts = [факти(scene) for scene in plan['scenes'] if (тека_сцени(scene) / 'результат.json').exists()]
     (OUT / 'факти.json').write_text(json.dumps(facts, ensure_ascii=False, indent=2) + '\n', encoding='utf-8')
     by_scene = {item['сцена']: item for item in facts}
     runs = прочитати(OUT / 'запуск.json')
@@ -103,6 +103,11 @@ def main():
         '`accept: finding is not from the chosen outfit`. На екрані руки 1 і 2 залишилися без речей; '
         'подальше відкриття образу завершилося тайм-аутом дії «показатиОбраз» '
         '([лог](ж3_театр_тріада/лог.txt), [доказ](ж3_театр_тріада/знімки/доказ.json)).', '',
+        'У сцені роботи під дощем [лог](ж1_робота_дощ_замша/лог.txt), рядки 26, 37–42 і 71, '
+        'фіксує смугу погоди `cool`, паспорт `null`, позитивну звірку «до збирання нічого не бракує» '
+        'та початок збирання. Отже запис дійшов до складання з незбереженою розмовою про її день. '
+        'Його завершальний доказ не доведено через `вердиктів_у_файлі 4 ≠ 2`; '
+        'руки 1–2 не мають ні речей, ні описів.', '',
         '## Питання плану', '',
         'Тут названо кожне питання й місце його запису. Відсутність карток не є перевіркою якості '
         'складу, опису, фото чи примірки: для таких питань запис фіксує обрив до їхнього кроку. '
@@ -121,6 +126,10 @@ def main():
             elif scene == 'ж1_робота_дощ_замша' and question['pr'] in (5117, 5122):
                 observation = 'Картки рук 1–2: речей 0, описів немає; обидві «Цей образ не вийшов». '
                 observation += f"{link(scene, 'знімки/картки.txt')}, {link(scene)}."
+            elif scene == 'ж7_мороз_без_відкритого' and question['pr'] == 5109:
+                observation = 'У плані виконуваного режиму немає SMUGA_VITRU=2 і REAGENTY=1. '
+                observation += 'Журнал: «СМУГА ПОГОДИ: frost · ВІТЕР: · РЕАГЕНТИ:». '
+                observation += f"Порівняння з вітром і сіллю не виміряно; {link(scene)}, {link(scene, 'результат.json')}."
             elif item:
                 observation = f"{item['подія']}; {link(scene)}, {link(scene, 'результат.json')}."
             else:
