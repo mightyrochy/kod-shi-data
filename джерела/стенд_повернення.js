@@ -7,6 +7,14 @@
                          без неї файли йдуть із мережі тими самими адресами й відбитками;
      [тека_виводу]     — куди покласти кадри примірки й повернення для очей.
 
+   Записані пари: node стенд_повернення.js --пари <JSON> [тека_медіапайп] [тека_виводу]
+     JSON — масив {назва, фото, кадр, макіяж, та_сама}; шляхи відносні до JSON, макіяж і та_сама — boolean.
+     Підставлені кадри іншої жінки позначаються та_сама=false. Невірне рішення стенд позначає кодом 1.
+     Набір з моста: node стенд_повернення.js --набір <тека_записів> [тека_медіапайп] [тека_виводу]
+     Читає метадані.json із підкаталогів, звіряє свої пари, переставляє решту фото
+     й міряє точність повернутих пікселів. У кожному записі цього режиму має бути кадр.
+     CHROMIUM_PATH — шлях до системного Chromium, коли Chromium Playwright не встановлений.
+
    Справжнього генератора тут нема: «кадр примірки» стенд робить із її фото так, як його
    псує генератор, — масштаб і зсув кадру, інші пропорції, зсув тону шкіри, — і дві примірки
    паспорта: зміна кольору (одяг іншого кольору) і зміна крою (новий рукав і комір
@@ -16,8 +24,15 @@ const fs = require('fs');
 const path = require('path');
 const {chromium} = require('playwright');
 
-const [фото, текаМП, текаВих] = process.argv.slice(2);
-if (!фото){ console.error('потрібне фото: node стенд_повернення.js <фото> [тека_медіапайп] [тека_виводу]'); process.exit(2); }
+const аргументи = process.argv.slice(2);
+const режимНабору = аргументи[0] === '--набір';
+const режимПар = аргументи[0] === '--пари' || режимНабору;
+if (режимПар) аргументи.shift();
+const [вхід, текаМП, текаВих] = аргументи;
+if (!вхід){
+  console.error('node стенд_повернення.js [--пари|--набір] <фото|JSON|тека> [тека_медіапайп] [тека_виводу]');
+  process.exit(2);
+}
 const модуль = fs.readFileSync(path.join(__dirname, 'показ', 'повернення.js'), 'utf8');
 
 /* У сторінці: синтетичний кадр примірки, повернення, лічба. */
@@ -52,7 +67,7 @@ async function проба(вид){
   кт.drawImage(дж, зх, зу, о.ш * м, о.в * м);
   const кадр = п.toDataURL('image/png');
   const р = await повернутиЛюдинуП(Promise.resolve({о}), {media_type: 'image/png', data: кадр.split(',')[1]}, false);
-  if (!р.кадр) return {вид, звіт: р.звіт};
+  if (!р.кадр) return {вид, звіт: р.звіт, кадр_примірки: кадр};
   /* лічба на рамці повернення: її частини поза новою річчю — рівні фото?; нова річ — з примірки? */
   const [рх, ру, рш, рв] = р.звіт.рамка;
   const б = await createImageBitmap(await (await fetch(р.кадр)).blob());
@@ -80,36 +95,122 @@ async function проба(вид){
   return {вид, звіт: р.звіт, лічба: л, кадр_примірки: кадр, кадр_повернення: р.кадр};
 }
 
-(async () => {
-  const б = await chromium.launch();
-  const стор = await б.newPage();
-  if (текаМП){
-    const назви = {'vision_bundle.mjs': 'vision_bundle.mjs', 'vision_wasm_internal.js': 'wasm/vision_wasm_internal.js',
-      'vision_wasm_internal.wasm': 'wasm/vision_wasm_internal.wasm', 'selfie_multiclass_256x256.tflite': 'selfie_multiclass_256x256.tflite'};
-    await стор.route(/cdn\.jsdelivr\.net|storage\.googleapis\.com/, маршрут => {
-      const ім = маршрут.request().url().split('/').pop();
-      маршрут.fulfill({path: path.join(текаМП, назви[ім] || ім),
-        headers: {'access-control-allow-origin': '*', 'content-type': ім.endsWith('.wasm') ? 'application/wasm' : 'application/octet-stream'}});
-    });
+function джерелоКадру(файл){
+  const тип = /\.png$/i.test(файл) ? 'image/png' : /\.webp$/i.test(файл) ? 'image/webp' : 'image/jpeg';
+  return {media_type: тип, data: fs.readFileSync(файл).toString('base64')};
+}
+
+function зберегтиКадр(назва, кадр){
+  if (текаВих && кадр) fs.writeFileSync(path.join(текаВих, назва + '.png'), Buffer.from(кадр.split(',')[1], 'base64'));
+}
+
+function зібратиПариНабору(тека){
+  const записи = fs.readdirSync(тека).filter(назва => /^\d+_/.test(назва)).sort().map(назва => {
+    const текаКадру = path.join(тека, назва);
+    const мета = JSON.parse(fs.readFileSync(path.join(текаКадру, 'метадані.json'), 'utf8'));
+    if (мета.статус !== 200 || !мета.кадр || !мета.жінка) throw new Error('Неповний запис ' + назва);
+    return {назва, жінка: мета.жінка, макіяж: !!мета.макіяж, фото: path.resolve(текаКадру, 'її.jpg'),
+            кадр: path.resolve(текаКадру, мета.кадр)};
+  });
+  const фото = new Map(записи.map(запис => [запис.жінка, запис.фото]));
+  if (фото.size < 2) throw new Error('Для переставлення потрібні фото різних жінок');
+  return записи.flatMap(запис => Array.from(фото, ([жінка, файл]) =>
+    ({...запис, назва: запис.назва + ' ← ' + жінка, фото: файл, та_сама: жінка === запис.жінка})));
+}
+
+/* Зіставляємо RGB вихідного кадру з початковим фото в рамці, яку повернув продукт.
+   Одяг і аксесуари кадру та обличчя в зоні макіяжу до виміру не входять. */
+function пікселіЧастин(о, г, р, макіяж){
+  const [х, у, ш, в] = р.звіт.рамка;
+  const сум = суміститиП(о, г);
+  const класиО = сум.голова ? класиСилуетуП(о, сум.голова) : о.кл;
+  const класиГ = сум.головаПримірки ? класиСилуетуП(г, сум.головаПримірки) : г.кл;
+  const маскаКадру = перенестиКадрП({...г, кл: класиГ}, сум, {х, у, ш, в}).кл;
+  const звіт = {волосся: [0, 0], обличчя: [0, 0], шкіра_тіла: [0, 0]};
+  for (let і = 0; і < маскаКадру.length; і++){
+    if (маскаКадру[і] === КЛ_П.одяг || маскаКадру[і] === КЛ_П.інше) continue;
+    const ох = х + і % ш, оу = у + Math.floor(і / ш), іо = оу * о.ш + ох, клас = класиО[іо];
+    let частина;
+    if (клас === КЛ_П.волосся) частина = 'волосся';
+    else if (клас === КЛ_П.тіло) частина = 'шкіра_тіла';
+    else if (клас === КЛ_П.обличчя){
+      const уГолові = сум.голова ? вГоловіП(о, сум.голова, ох, оу) : true;
+      if (макіяж && уГолові) continue;
+      частина = уГолові ? 'обличчя' : 'шкіра_тіла';
+    }else continue;
+    звіт[частина][1]++;
+    if ([0, 1, 2].every(к => р.пікс[і * 4 + к] === о.пікс[іо * 4 + к])) звіт[частина][0]++;
   }
-  await стор.setContent('<!doctype html><meta charset="utf-8"><body>');
-  await стор.addScriptTag({content: модуль});
-  const тип = /\.png$/i.test(фото) ? 'image/png' : 'image/jpeg';
-  await стор.evaluate(([т, д]) => { window.ФОТО = {тип: т, дані: д}; }, [тип, fs.readFileSync(фото).toString('base64')]);
-  await стор.addScriptTag({content: 'window.проба = ' + проба.toString()});
-  for (const вид of ['колір', 'крій']){
-    const р = await стор.evaluate(в => window.проба(в), вид);
-    const л = р.лічба;
-    console.log(вид + ' · звіт ' + JSON.stringify(р.звіт));
-    if (!л) continue;
-    const ч = (а, б_) => (100 * а / Math.max(1, б_)).toFixed(1) + ' %';
-    console.log(вид + ' · її частини поза новою річчю: ' + л.частин + ' px; рівні фото ДО ' + ч(л.до_рівні, л.частин)
-      + ' → ПІСЛЯ ' + ч(л.після_рівні, л.частин) + '; середнє відхилення ДО ' + (л.до_відхил / л.частин).toFixed(1)
-      + ' → ПІСЛЯ ' + (л.після_відхил / л.частин).toFixed(1) + '; нова річ із примірки ' + ч(л.нова_з_примірки, л.нової));
-    if (текаВих){
-      for (const [ім, у] of [['примірка', р.кадр_примірки], ['повернення', р.кадр_повернення]])
-        fs.writeFileSync(path.join(текаВих, вид + '_' + ім + '.png'), Buffer.from(у.split(',')[1], 'base64'));
+  return звіт;
+}
+
+async function повторитиПари(стор, пари, тека){
+  if (!Array.isArray(пари) || !пари.length) throw new Error('Потрібен непорожній масив пар');
+  await стор.evaluate(() => { window.кадриСтенда = new Map(); });
+  await стор.addScriptTag({content: 'window.пікселіЧастин = ' + пікселіЧастин.toString()});
+  const кадри = new Set();
+  for (const [і, пара] of пари.entries()){
+    const {назва, фото, кадр, макіяж, та_сама} = пара;
+    if (typeof назва !== 'string' || typeof фото !== 'string' || typeof кадр !== 'string'
+        || typeof макіяж !== 'boolean' || typeof та_сама !== 'boolean') throw new Error('Поля пари ' + (і + 1));
+    const шляхи = [path.resolve(тека, фото), path.resolve(тека, кадр)];
+    for (const файл of шляхи){
+      if (кадри.has(файл)) continue;
+      await стор.evaluate(async ([ім, д]) => кадриСтенда.set(ім, await класиКадруП(
+        await сегментаторП(), д.media_type, д.data)), [файл, джерелоКадру(файл)]);
+      кадри.add(файл);
     }
+    const дані = await стор.evaluate(([імО, імГ, зміна, міряти, записати]) => {
+      const о = кадриСтенда.get(імО), г = кадриСтенда.get(імГ), р = повернутиП(о, г, зміна);
+      return {прийнято: !!р.пікс, звіт: р.звіт || р,
+              частини: р.пікс && міряти ? пікселіЧастин(о, г, р, зміна) : null,
+              кадр: р.пікс && записати ? кадрУPNGП(р.пікс, р.ш, р.в) : null};
+    }, [...шляхи, макіяж, режимНабору && та_сама, Boolean(текаВих && та_сама)]);
+    const {прийнято, звіт, частини, кадр: повернений} = дані;
+    console.log(JSON.stringify({назва, та_сама, макіяж, прийнято, ...звіт, ...(частини ? {частини} : {})}));
+    if (прийнято !== та_сама || (частини && Object.values(частини).some(([таких, всіх]) => таких !== всіх)))
+      process.exitCode = 1;
+    зберегтиКадр((і + 1) + '_повернення', повернений);
   }
-  await б.close();
-})().catch(е => { console.error(е); process.exit(1); });
+}
+
+async function головна(){
+  const б = await chromium.launch({executablePath: process.env.CHROMIUM_PATH || undefined});
+  try {
+    const стор = await б.newPage();
+    if (текаМП){
+      const назви = {'vision_bundle.mjs': 'vision_bundle.mjs', 'vision_wasm_internal.js': 'wasm/vision_wasm_internal.js',
+        'vision_wasm_internal.wasm': 'wasm/vision_wasm_internal.wasm', 'selfie_multiclass_256x256.tflite': 'selfie_multiclass_256x256.tflite'};
+      await стор.route(/cdn\.jsdelivr\.net|storage\.googleapis\.com/, маршрут => {
+        const ім = маршрут.request().url().split('/').pop();
+        маршрут.fulfill({path: path.join(текаМП, назви[ім] || ім),
+          headers: {'access-control-allow-origin': '*', 'content-type': ім.endsWith('.wasm') ? 'application/wasm' : 'application/octet-stream'}});
+      });
+    }
+    await стор.setContent('<!doctype html><meta charset="utf-8"><body>');
+    await стор.addScriptTag({content: модуль});
+    if (режимПар){
+      const пари = режимНабору ? зібратиПариНабору(вхід) : JSON.parse(fs.readFileSync(вхід, 'utf8'));
+      return await повторитиПари(стор, пари, path.dirname(вхід));
+    }
+    const {media_type, data} = джерелоКадру(вхід);
+    await стор.evaluate(([т, д]) => { window.ФОТО = {тип: т, дані: д}; }, [media_type, data]);
+    await стор.addScriptTag({content: 'window.проба = ' + проба.toString()});
+    for (const вид of ['колір', 'крій']){
+      const р = await стор.evaluate(в => window.проба(в), вид);
+      const л = р.лічба;
+      console.log(вид + ' · звіт ' + JSON.stringify(р.звіт));
+      зберегтиКадр(вид + '_примірка', р.кадр_примірки);
+      зберегтиКадр(вид + '_повернення', р.кадр_повернення);
+      if (!л) continue;
+      const ч = (а, б_) => (100 * а / Math.max(1, б_)).toFixed(1) + ' %';
+      console.log(вид + ' · її частини поза новою річчю: ' + л.частин + ' px; рівні фото ДО ' + ч(л.до_рівні, л.частин)
+        + ' → ПІСЛЯ ' + ч(л.після_рівні, л.частин) + '; середнє відхилення ДО ' + (л.до_відхил / л.частин).toFixed(1)
+        + ' → ПІСЛЯ ' + (л.після_відхил / л.частин).toFixed(1) + '; нова річ із примірки ' + ч(л.нова_з_примірки, л.нової));
+    }
+  } finally {
+    await б.close();
+  }
+}
+
+головна().catch(е => { console.error(е); process.exitCode = 1; });

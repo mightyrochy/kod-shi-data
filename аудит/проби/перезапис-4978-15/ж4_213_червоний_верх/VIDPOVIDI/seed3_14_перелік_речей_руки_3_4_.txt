@@ -1,0 +1,37 @@
+── ПРОМПТ (2465 симв.) ──
+{"task": {"role": "You read the description of an outfit and list its items as data.", "rules": ["One object per item — garment, shoes, bag, accessory, jewelry — in the order of the description, with its words and hex.", "One item carries one thing — of two alternatives list the first; a note in brackets is not an item.", "Slot \"accessory\" is for an item no other slot fits.", "\"is_outfit\" says whether the description is an outfit: no — when in place of items it has a refusal, a question or a note."], "limits": ["Rely only on the input: do not invent what it does not contain.", "The answer is one JSON object following \"answer_schema\", without explanations and without ```."], "language": "English", "answer": "ITEM_LIST", "answer_schema": {"is_outfit": "yes|no", "items": [{"name": "<what the item is>", "details": "<its cut, length and fabric>", "slot": "top|bottom|dress|set|outerwear|shoes|bag|scarf|headwear|belt|tights|socks|jewelry|earrings|collar_necklace|necklace|brooch|bracelet|ring|glasses|gloves|watch|swimwear|underwear|accessory", "color_hex": "<#rrggbb or null>", "worn": "<true, or false when the description says the outfit goes without it>"}]}, "input": ["\"description\" — the outfit description"]}, "description": "Structured turtleneck in a deep charcoal grey (#3a3a3a) cut from fine merino wool with a slim, straight silhouette that drapes cleanly over the torso.\nWide-leg trousers in a warm camel hue (#c7a886) crafted from soft, crepe-blend fabric with a relaxed fit and a high rise to elongate the legs.\nLoafers in polished walnut leather featuring a low block heel for comfortable walking on autumn surfaces without restricting movement.\nMinimalist gold hoop earrings in 14k vermeil that add a touch of warmth to complement her deep skin tone while keeping the focus away from specific body zones.\n\nThis outfit works by combining earthy, harmonious tones that echo the autumn season while providing complete coverage and comfort for cooler weather without needing an outer layer since no wind or precipitation is present. The straight cut of the top and trousers creates a long, fluid line that balances her proportions naturally, allowing the rich gold jewelry to act as the sole focal point rather than drawing attention elsewhere. The soft textures of wool and crepe ensure ease of movement for a full day of activity while maintaining an effortlessly sophisticated silhouette appropriate for various fall occasions."}
+
+── ВІДПОВІДЬ (776 симв., 3.9 с, HTTP 200) ──
+{
+  "is_outfit": "yes",
+  "items": [
+    {
+      "name": "Turtleneck",
+      "details": "slim, straight silhouette cut from fine merino wool",
+      "slot": "top",
+      "color_hex": "#3a3a3a",
+      "worn": true
+    },
+    {
+      "name": "Wide-leg trousers",
+      "details": "relaxed fit with high rise crafted from soft, crepe-blend fabric",
+      "slot": "bottom",
+      "color_hex": "#c7a886",
+      "worn": true
+    },
+    {
+      "name": "Loafers",
+      "details": "low block heel featuring polished walnut leather",
+      "slot": "shoes",
+      "color_hex": "#3a3a3a",
+      "worn": true
+    },
+    {
+      "name": "Hoop earrings",
+      "details": "minimalist design in 14k vermeil",
+      "slot": "earrings",
+      "color_hex": null,
+      "worn": true
+    }
+  ]
+}

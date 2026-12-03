@@ -1,0 +1,648 @@
+{
+  "прогін": "пр-mx3fxkmv0005",
+  "ядро": true,
+  "смуга_погоди": "frost",
+  "вироки_ядра": [
+    {
+      "заява": "pool_coverage",
+      "взято": 8694,
+      "знято": 18831,
+      "слоти": {
+        "верх": 1874,
+        "низ": 1760,
+        "сукня": 1406,
+        "комплект": 427,
+        "верхній_шар": 352,
+        "взуття": 852,
+        "сумка": 893,
+        "пояс": 250,
+        "головний_убір": 188,
+        "шарф": 309,
+        "прикраси": 72,
+        "сережки": 48,
+        "намисто": 0,
+        "кольє": 78,
+        "браслет": 62,
+        "каблучка": 45,
+        "брошка": 20,
+        "волосся": 58
+      },
+      "причини": {
+        "fabric_off_temperature": 1617,
+        "unsupported_kind": 604,
+        "shoes_off_temperature": 2259,
+        "outerwear_not_warm": 1876,
+        "type_unknown": 18,
+        "palette_dose": 4952,
+        "outside_palette_selection": 7505
+      },
+      "нестача": [
+        {
+          "слот": "намисто",
+          "є": 0,
+          "підлога": 20,
+          "причина": {
+            "catalogue_supply": 0
+          }
+        }
+      ],
+      "невідомі_межі": [
+        {
+          "поле": "сезон_тканини",
+          "скільки": 20224
+        },
+        {
+          "поле": "ошатність",
+          "скільки": 6089
+        }
+      ],
+      "рука": 1
+    },
+    {
+      "заява": "hand_2_breakage",
+      "правила": [
+        "K-MAT-03",
+        "K-PAL-18"
+      ],
+      "коди": [
+        "K-MAT-03",
+        "K-PAL-18"
+      ],
+      "місця": [
+        "pool",
+        "judge"
+      ],
+      "доступні": [
+        "K-ACC-01",
+        "K-BOD-02",
+        "K-CRA-01",
+        "K-FIT-03",
+        "K-MAT-03",
+        "K-PAL-18",
+        "K-REG-01",
+        "K-SIL-03"
+      ],
+      "без_входу": {
+        "R-COL-16": "особа.бік_b.вхід: eyes_give_no_side",
+        "K-KOH-02": "сценарій.смуга_ошатності: none",
+        "K-OUT-33": "сценарій.смуга_погоди: none_or_cold_suppresses_draped",
+        "K-COL-06-M": "метал: no_self_report_no_jewellery_wish_no_undertone",
+        "K-SHO-16": "сценарій.тривалість_год|дорога_пішки_хв|поверхня: none",
+        "R-MUA-02": "сценарій.макіяж: no_makeup_advice_applies"
+      },
+      "пул": {
+        "верх": {
+          "removed": 301,
+          "added": 161,
+          "reordered": 0
+        },
+        "верхній_шар": {
+          "removed": 241,
+          "added": 32,
+          "reordered": 61
+        },
+        "взуття": {
+          "removed": 48,
+          "added": 21,
+          "reordered": 608
+        },
+        "волосся": {
+          "removed": 4,
+          "added": 0,
+          "reordered": 16
+        },
+        "головний_убір": {
+          "removed": 79,
+          "added": 17,
+          "reordered": 64
+        },
+        "комплект": {
+          "removed": 152,
+          "added": 61,
+          "reordered": 69
+        },
+        "низ": {
+          "removed": 232,
+          "added": 187,
+          "reordered": 509
+        },
+        "пояс": {
+          "removed": 4,
+          "added": 0,
+          "reordered": 31
+        },
+        "сукня": {
+          "removed": 114,
+          "added": 200,
+          "reordered": 68
+        },
+        "сумка": {
+          "removed": 29,
+          "added": 26,
+          "reordered": 373
+        },
+        "шарф": {
+          "removed": 176,
+          "added": 3,
+          "reordered": 70
+        },
+        "rejected_by": {
+          "fabric_in_season_hand_2": 2913
+        }
+      },
+      "запит": [],
+      "рука": 2
+    },
+    {
+      "заява": "pool_coverage",
+      "взято": 8022,
+      "знято": 19503,
+      "слоти": {
+        "верх": 1734,
+        "низ": 1715,
+        "сукня": 1492,
+        "комплект": 336,
+        "верхній_шар": 143,
+        "взуття": 825,
+        "сумка": 890,
+        "пояс": 246,
+        "головний_убір": 126,
+        "шарф": 136,
+        "прикраси": 72,
+        "сережки": 48,
+        "намисто": 0,
+        "кольє": 78,
+        "браслет": 62,
+        "каблучка": 45,
+        "брошка": 20,
+        "волосся": 54
+      },
+      "причини": {
+        "fabric_in_season_hand_2": 2913,
+        "unsupported_kind": 604,
+        "shoes_off_temperature": 2168,
+        "outerwear_not_warm": 1753,
+        "type_unknown": 18,
+        "palette_dose": 4792,
+        "outside_palette_selection": 7255
+      },
+      "нестача": [
+        {
+          "слот": "намисто",
+          "є": 0,
+          "підлога": 20,
+          "причина": {
+            "catalogue_supply": 0
+          }
+        }
+      ],
+      "невідомі_межі": [
+        {
+          "поле": "сезон_тканини",
+          "скільки": 20224
+        },
+        {
+          "поле": "ошатність",
+          "скільки": 6006
+        }
+      ],
+      "рука": 2
+    },
+    {
+      "крок": "складання",
+      "збій": {
+        "вид": "схема",
+        "частина": "розбір",
+        "поле": "needed[0].color",
+        "що": "expected string",
+        "сирий": "{\n  \"version\": \"1\",\n  \"outfits\": [\n    {\n      \"id\": \"filter_and_rank_01\",\n      \"items\": [\n        \"#1670·01\",\n        \"#8·05\",\n        \"#352·07\",\n        \"#78·06\",\n        \"#436·03\",\n        \"#2·12\"\n      ],\n      \"caption\": \"Professional Frost Armor: Dark charcoal sweater and coat, dark leather boots, brown clutch, chocolate dress (floral), silver earrings.\",\n      \"day\": \"work_autumn_frost\",\n      \"pole\": \"filter_and_rank\",\n      \"deliberate\": [],\n      \"done\": []\n    },\n    {\n      \"id\": \"anchor_first_01\",\n      \"items\": [\n        \"#1670·01\",\n        \"#8·05\",\n        \"#236·07\",\n        \"#9·06\",\n        \"#1326·03\",\n        \"#45·12\"\n      ],\n      \"caption\": \"Statement Bag Anchor: White oversized sweater, dark coat, large black tote, classic boots, black bodycon dress, gold earrings.\",\n      \"day\": \"work_autumn_frost\",\n      \"pole\": \"anchor_first\",\n      \"deliberate\": [],\n      \"done\": []\n    },\n    {\n      \"id\": \"tonal_column_01\",\n      \"items\": [\n        \"#601·01\",\n        \"#8·05\",\n        \"#374·04\",\n        \"#78·06\",\n        \"#934·03\",\n        \"#2·12\"\n      ],\n      \"caption\": \"Monochrome Night: Silk camisole, dark coat, light grey knit suit, boots, black mini dress, silver earrings.\",\n      \"day\": \"work_autumn_frost\",\n      \"pole\": \"tonal_column\",\n      \"deliberate\": [],\n      \"done\": []\n    },\n    {\n      \"id\": \"ease_the_knot_01\",\n      \"items\": [\n        \"#601·01\",\n        \"#290·05\",\n        \"#374·04\",\n        \"#78·06\",\n        \"#449·03\",\n        \"#2·12\"\n      ],\n      \"caption\": \"Texture Shift: Silk cami, camel cashmere coat, grey knit suit, boots, satin midi dress (black), silver earrings.\",\n      \"day\": \"work_autumn_frost\",\n      \"pole\": \"ease_the_knot\",\n      \"deliberate\": [],\n      \"done\": []\n    },\n    {\n      \"id\": \"free_01\",\n      \"items\": [\n        \"#600·02\",\n        \"#290·05\",\n        \"#443·07\",\n        \"#9·06\",\n        \"#1082·03\",\n        \"#2·12\"\n      ],\n      \"caption\": \"Utility Noir: Black leggings, camel coat, black leather bag, boots, striped bodycon dress, silver earrings.\",\n      \"day\": \"work_autumn_frost\",\n      \"pole\": \"free\",\n      \"deliberate\": [],\n      \"done\": []\n    },\n    {\n      \"id\": \"free_02\",\n      \"items\": [\n        \"#1670·01\",\n        \"#322·05\",\n        \"#443·07\",\n        \"#78·06\",\n        \"#739·03\",\n        \"#2·12\"\n      ],\n      \"caption\": \"Beige & Black Contrast: White fitted sweater, beige coat, black leather bag, boots, black mini dress, silver earrings.\",\n      \"day\": \"work_autumn_frost\",\n      \"pole\": \"free\",\n      \"deliberate\": [],\n      \"done\": []\n    },\n    {\n      \"id\": \"free_03\",\n      \"items\": [\n        \"#601·01\",\n        \"#290·05\",\n        \"#443·07\",\n        \"#9·06\",\n        \"#1021·03\",\n        \"#2·12\"\n      ],\n      \"caption\": \"Deep Navy Elegance: Silk cami, camel coat, black leather bag, boots, navy fitted dress, silver earrings.\",\n      \"day\": \"work_autumn_frost\",\n      \"pole\": \"free\",\n      \"deliberate\": [],\n      \"done\": []\n    },\n    {\n      \"id\": \"free_04\",\n      \"items\": [\n        \"#601·01\",\n        \"#290·05\",\n        \"#443·07\",\n        \"#78·06\",\n        \"#1061·01\",\n        \"#2·12\"\n      ],\n      \"caption\": \"Layered Neutral: Silk cami, camel coat, black leather bag, boots, white fitted sweater, silver earrings.\",\n      \"day\": \"work_autumn_frost\",\n      \"pole\": \"free\",\n      \"deliberate\": [],\n      \"done\": []\n    },\n    {\n      \"id\": \"free_05\",\n      \"items\": [\n        \"#613·01\",\n        \"#290·05\",\n        \"#443·07\",\n        \"#78·06\",\n        \"#1021·03\",\n        \"#2·12\"\n      ],\n      \"caption\": \"Chocolate & White: Chocolate t-shirt, camel coat, black leather bag, boots, navy fitted dress, silver earrings.\",\n      \"day\": \"work_autumn_frost\",\n      \"pole\": \"free\",\n      \"deliberate\": [],\n      \"done\": []\n    },\n    {\n      \"id\": \"free_06\",\n      \"items\": [\n        \"#1210·01\",\n        \"#8·05\",\n        \"#443·07\",\n        \"#78·06\",\n        \"#1021·03\",\n        \"#2·12\"\n      ],\n      \"caption\": \"Earth Tones: Dark chocolate t-shirt, dark grey coat, black leather bag, boots, navy fitted dress, silver earrings.\",\n      \"day\": \"work_autumn_frost\",\n      \"pole\": \"free\",\n      \"deliberate\": [],\n      \"done\": []\n    }\n  ],\n  \"needed\": [\n    {\n      \"kind\": \"beads\",\n      \"description\": \"Beads/Bracelets are required by kind_limits but absent in the pool.\",\n      \"type\": \"missing_pool\",\n      \"color\": null,\n      \"fabric\": null\n    }\n  ],\n  \"chosen\": [\n    {\n      \"id\": \"#1670·01\",\n      \"why\": \"Core layer: White oversized sweater, fits 'work' and 'frost', neutral.\"\n    },\n    {\n      \"id\": \"#8·05\",\n      \"why\": \"Core outerwear: Dark greyish-brown coat, high formality, wool blend for winter.\"\n    },\n    {\n      \"id\": \"#374·04\",\n      \"why\": \"Set option: White knit suit, relaxed cut, excellent for work/autumn.\"\n    },\n    {\n      \"id\": \"#934·03\",\n      \"why\": \"Dress base: Black mini dress, fitted, versatile length.\"\n    },\n    {\n      \"id\": \"#78·06\",\n      \"why\": \"Shoes: Black ankle boots, leather, heel 6.5cm, suitable for work.\"\n    },\n    {\n      \"id\": \"#443·07\",\n      \"why\": \"Bag: Black leather bag, solid color, formal enough for work.\"\n    },\n    {\n      \"id\": \"#2·12\",\n      \"why\": \"Jewelry: Light gray earrings, silver tone, understated elegance.\"\n    }\n  ]\n}",
+        "спроба": 1,
+        "секунди": null,
+        "дані": null
+      },
+      "рука": 1
+    },
+    {
+      "крок": "складання",
+      "збій": {
+        "вид": "інше",
+        "частина": "модель",
+        "поле": "складання",
+        "що": "answer_truncated_at_output_ceiling · max_tokens=4000",
+        "сирий": null,
+        "спроба": 1,
+        "секунди": 120,
+        "дані": null
+      },
+      "рука": 2
+    },
+    {
+      "заява": "outfit_judged",
+      "образ": "р3-без_коду-1",
+      "склад": [
+        "о1",
+        "о2",
+        "о3",
+        "о4",
+        "о5"
+      ],
+      "рука": 3
+    },
+    {
+      "заява": "outfit_judged",
+      "образ": "р4-без_коду-1",
+      "склад": [
+        "о1",
+        "о2",
+        "о3",
+        "о4",
+        "о5"
+      ],
+      "рука": 4
+    },
+    {
+      "крок": "складання",
+      "збій": {
+        "вид": "схема",
+        "частина": "розбір",
+        "поле": "outfits_wanted",
+        "що": "field outside schema",
+        "сирий": "{\n  \"version\": \"1\",\n  \"outfits\": [\n    {\n      \"id\": \"1-filter_and_rank\",\n      \"items\": [\n        \"#739·03\",\n        \"#8·05\",\n        \"#671·06\",\n        \"#420·06\",\n        \"#356·07\",\n        \"#177·08\",\n        \"#2·12\"\n      ],\n      \"caption\": \"A structured black evening dress with a dark greyish brown coat and chocolate suede ankle boots, grounded by a cognac leather belt and silver studs.\",\n      \"day\": \"work_autumn_frost_snow\",\n      \"pole\": \"filter_and_rank\",\n      \"deliberate\": [],\n      \"done\": [\n        {\n          \"finding\": \"outerwear_length\",\n          \"action\": \"fixed\",\n          \"why\": \"Selected a coat with sufficient length ('litka') to cover the hips of the dress, ensuring warmth against snow.\"\n        },\n        {\n          \"finding\": \"shoes_formality\",\n          \"action\": \"fixed\",\n          \"why\": \"Chose ankle boots for practical winter walking while maintaining an elegant silhouette suitable for work.\"\n        }\n      ],\n      \"worn\": [\n        {\n          \"item\": \"#739·03\",\n          \"near_face\": \"no\",\n          \"visible_under_coat\": \"yes\",\n          \"unbuttoned\": \"no\"\n        },\n        {\n          \"item\": \"#8·05\",\n          \"near_face\": \"no\",\n          \"visible_under_coat\": \"no\",\n          \"unbuttoned\": \"no\"\n        },\n        {\n          \"item\": \"#671·06\",\n          \"near_face\": \"no\",\n          \"visible_under_coat\": \"yes\",\n          \"unbuttoned\": \"no\"\n        },\n        {\n          \"item\": \"#420·06\",\n          \"near_face\": \"no\",\n          \"visible_under_coat\": \"yes\",\n          \"unbuttoned\": \"no\"\n        },\n        {\n          \"item\": \"#356·07\",\n          \"near_face\": \"no\",\n          \"visible_under_coat\": \"yes\",\n          \"unbuttoned\": \"no\"\n        },\n        {\n          \"item\": \"#177·08\",\n          \"near_face\": \"no\",\n          \"visible_under_coat\": \"yes\",\n          \"unbuttoned\": \"no\"\n        },\n        {\n          \"item\": \"#2·12\",\n          \"near_face\": \"yes\",\n          \"visible_under_coat\": \"no\",\n          \"unbuttoned\": \"no\",\n          \"words\": \"Silver studs define the neckline.\"\n        }\n      ]\n    },\n    {\n      \"id\": \"2-anchor_first\",\n      \"items\": [\n        \"#35·04\",\n        \"#657·02\",\n        \"#9·06\",\n        \"#218·10\",\n        \"#40·09\"\n      ],\n      \"caption\": \"A tailored black suit top with a relaxed black flared trouser, paired with black velvet ankle boots and an anthracite wool scarf for warmth.\",\n      \"day\": \"work_autumn_frost_snow\",\n      \"pole\": \"anchor_first\",\n      \"deliberate\": [],\n      \"done\": [\n        {\n          \"finding\": \"suit_bottom_balance\",\n          \"action\": \"fixed\",\n          \"why\": \"Selected flared trousers to balance the fitted jacket and create a modern silhouette under the coat.\"\n        }\n      ],\n      \"worn\": [\n        {\n          \"item\": \"#35·04\",\n          \"near_face\": \"yes\",\n          \"visible_under_coat\": \"no\",\n          \"unbuttoned\": \"no\"\n        },\n        {\n          \"item\": \"#657·02\",\n          \"near_face\": \"no\",\n          \"visible_under_coat\": \"yes\",\n          \"unbuttoned\": \"no\"\n        },\n        {\n          \"item\": \"#9·06\",\n          \"near_face\": \"no\",\n          \"visible_under_coat\": \"yes\",\n          \"unbuttoned\": \"no\"\n        },\n        {\n          \"item\": \"#218·10\",\n          \"near_face\": \"no\",\n          \"visible_under_coat\": \"yes\",\n          \"unbuttoned\": \"no\"\n        },\n        {\n          \"item\": \"#40·09\",\n          \"near_face\": \"no\",\n          \"visible_under_coat\": \"yes\",\n          \"unbuttoned\": \"no\"\n        }\n      ]\n    },\n    {\n      \"id\": \"3-tonal_column\",\n      \"items\": [\n        \"#1210·01\",\n        \"#1571·02\",\n        \"#294·06\",\n        \"#443·07\",\n        \"#862·07\"\n      ],\n      \"caption\": \"A chocolate bodycon top with olive green bodycon leggings, styled with black velvet ankle boots and a dark brown suede bag.\",\n      \"day\": \"work_autumn_frost_snow\",\n      \"pole\": \"tonal_column\",\n      \"deliberate\": [],\n      \"done\": [\n        {\n          \"finding\": \"pattern_coherence\",\n          \"action\": \"fixed\",\n          \"why\": \"Used solid, textured fabrics (silk knit for top, trikotazh for leggings) to maintain a monochromatic look without visual clutter.\"\n        }\n      ],\n      \"worn\": [\n        {\n          \"item\": \"#1210·01\",\n          \"near_face\": \"yes\",\n          \"visible_under_coat\": \"no\",\n          \"unbuttoned\": \"no\"\n        },\n        {\n          \"item\": \"#1571·02\",\n          \"near_face\": \"no\",\n          \"visible_under_coat\": \"yes\",\n          \"unbuttoned\": \"no\"\n        },\n        {\n          \"item\": \"#294·06\",\n          \"near_face\": \"no\",\n          \"visible_under_coat\": \"yes\",\n          \"unbuttoned\": \"no\"\n        },\n        {\n          \"item\": \"#443·07\",\n          \"near_face\": \"no\",\n          \"visible_under_coat\": \"yes\",\n          \"unbuttoned\": \"no\"\n        },\n        {\n          \"item\": \"#862·07\",\n          \"near_face\": \"no\",\n          \"visible_under_coat\": \"yes\",\n          \"unbuttoned\": \"no\"\n        }\n      ]\n    },\n    {\n      \"id\": \"4-ease_the_knot\",\n      \"items\": [\n        \"#1061·01\",\n        \"#141·02\",\n        \"#78·06\",\n        \"#289·06\"\n      ],\n      \"caption\": \"A white fitted sweater with black straight jeans, paired with suede ankle boots and a white wide belt to break the vertical line.\",\n      \"day\": \"work_autumn_frost_snow\",\n      \"pole\": \"ease_the_knot\",\n      \"deliberate\": [\n        {\n          \"item\": \"#78·06\",\n          \"why\": \"Heels height of 6.5cm is chosen to elongate the figure while suede ensures grip on snow, replacing a flatter sole.\"\n        }\n      ],\n      \"done\": [],\n      \"worn\": [\n        {\n          \"item\": \"#1061·01\",\n          \"near_face\": \"yes\",\n          \"visible_under_coat\": \"no\",\n          \"unbuttoned\": \"no\"\n        },\n        {\n          \"item\": \"#141·02\",\n          \"near_face\": \"no\",\n          \"visible_under_coat\": \"yes\",\n          \"unbuttoned\": \"no\"\n        },\n        {\n          \"item\": \"#78·06\",\n          \"near_face\": \"no\",\n          \"visible_under_coat\": \"yes\",\n          \"unbuttoned\": \"no\"\n        },\n        {\n          \"item\": \"#289·06\",\n          \"near_face\": \"no\",\n          \"visible_under_coat\": \"yes\",\n          \"unbuttoned\": \"no\"\n        }\n      ]\n    },\n    {\n      \"id\": \"5-break\",\n      \"items\": [\n        \"#14·04\",\n        \"#229·03\",\n        \"#1651·02\",\n        \"#373·04\",\n        \"#368·07\"\n      ],\n      \"caption\": \"A beige knit suit set paired with a chocolate floral dress as an alternative option, styled with cognac suede ankle boots and a dark brown bag.\",\n      \"day\": \"work_autumn_frost_snow\",\n      \"pole\": \"break\",\n      \"deliberate\": [],\n      \"done\": [],\n      \"worn\": [\n        {\n          \"item\": \"#14·04\",\n          \"near_face\": \"yes\",\n          \"visible_under_coat\": \"no\",\n          \"unbuttoned\": \"no\"\n        },\n        {\n          \"item\": \"#229·03\",\n          \"near_face\": \"no\",\n          \"visible_under_coat\": \"yes\",\n          \"unbuttoned\": \"no\"\n        },\n        {\n          \"item\": \"#1651·02\",\n          \"near_face\": \"no\",\n          \"visible_under_coat\": \"yes\",\n          \"unbuttoned\": \"no\"\n        },\n        {\n          \"item\": \"#373·04\",\n          \"near_face\": \"no\",\n          \"visible_under_coat\": \"no\",\n          \"unbuttoned\": \"no\"\n        },\n        {\n          \"item\": \"#368·07\",\n          \"near_face\": \"no\",\n          \"visible_under_coat\": \"yes\",\n          \"unbuttoned\": \"no\"\n        }\n      ]\n    },\n    {\n      \"id\": \"6-free\",\n      \"items\": [\n        \"#161·04\",\n        \"#600·02\",\n        \"#73·06\",\n        \"#315·07\",\n        \"#203·05\",\n        \"#352·07\"\n      ],\n      \"caption\": \"A casual black knit suit top with black shorts, styled with black suede ankle boots and a grey leather backpack for a relaxed commute.\",\n      \"day\": \"work_autumn_frost_snow\",\n      \"pole\": \"free\",\n      \"deliberate\": [],\n      \"done\": [],\n      \"worn\": [\n        {\n          \"item\": \"#161·04\",\n          \"near_face\": \"yes\",\n          \"visible_under_coat\": \"no\",\n          \"unbuttoned\": \"no\"\n        },\n        {\n          \"item\": \"#600·02\",\n          \"near_face\": \"no\",\n          \"visible_under_coat\": \"yes\",\n          \"unbuttoned\": \"no\"\n        },\n        {\n          \"item\": \"#73·06\",\n          \"near_face\": \"no\",\n          \"visible_under_coat\": \"yes\",\n          \"unbuttoned\": \"no\"\n        },\n        {\n          \"item\": \"#315·07\",\n          \"near_face\": \"no\",\n          \"visible_under_coat\": \"yes\",\n          \"unbuttoned\": \"no\"\n        },\n        {\n          \"item\": \"#203·05\",\n          \"near_face\": \"no\",\n          \"visible_under_coat\": \"yes\",\n          \"unbuttoned\": \"no\"\n        },\n        {\n          \"item\": \"#352·07\",\n          \"near_face\": \"no\",\n          \"visible_under_coat\": \"yes\",\n          \"unbuttoned\": \"no\"\n        }\n      ]\n    }\n  ],\n  \"outfits_wanted\": 6,\n  \"coat_required\": true,\n  \"selection_policy\": {\n    \"priority\": [\n      \"her occasion, day and intent\",\n      \"distinct outfit idea\"\n    ],\n    \"findings_are_scores\": false\n  },\n  \"pool_keys\": {\n    \"n\": \"exact item number\",\n    \"sources\": \"provenance; repeated field values and color/hex/family/L are in the same row\",\n    \"palette_branch\": \"branch for rank_facts\"\n  },\n  \"knowledge_legend\": {\n    \"unknown\": \"The value is missing. Make no claim about it.\",\n    \"uncertain\": \"Only the supplied interval or bounds are known.\",\n    \"missing_input\": \"The rule could not be applied with the available inputs.\"\n  },\n  \"retry\": null,\n  \"poles\": [\n    {\n      \"id\": \"filter_and_rank\",\n      \"idea\": \"Build an outfit from high-ranked candidates across the relevant kinds, taking the known conditions of her day into account.\"\n    },\n    {\n      \"id\": \"anchor_first\",\n      \"idea\": \"Build the outfit around the most striking item in this pool.\"\n    },\n    {\n      \"id\": \"tonal_column\",\n      \"idea\": \"Build a coherent column of close tones and let texture sustain it.\"\n    },\n    {\n      \"id\": \"ease_the_knot\",\n      \"idea\": \"Keep an outfit idea and solve its tightest spot by changing an item within that kind.\"\n    },\n    {\n      \"id\": \"free\",\n      \"idea\": \"Use your own distinct ideas and caption each one so that its idea shows.\",\n      \"outfits\": 6\n    }\n  ],\n  \"poles_unavailable\": [\n    \"break\"\n  ],\n  \"style_rules\": [],\n  \"occasion_rules\": [],\n  \"kind_notes\": {}\n}",
+        "спроба": 2,
+        "секунди": null,
+        "дані": null
+      },
+      "рука": 1
+    },
+    {
+      "крок": "складання",
+      "збій": {
+        "вид": "схема",
+        "частина": "розбір",
+        "поле": "anchor_first_frost.items",
+        "що": "too many items of kind dress",
+        "сирий": null,
+        "спроба": 2,
+        "секунди": null,
+        "дані": null
+      },
+      "рука": 2
+    },
+    {
+      "крок": "складання",
+      "збій": {
+        "вид": "схема",
+        "частина": "розбір",
+        "поле": "filter_and_rank_work_frost.items",
+        "що": "missing required kind outerwear",
+        "сирий": null,
+        "спроба": 2,
+        "секунди": null,
+        "дані": null
+      },
+      "рука": 2
+    },
+    {
+      "крок": "складання",
+      "збій": {
+        "вид": "схема",
+        "частина": "розбір",
+        "поле": "tonal_column_chocolate.items",
+        "що": "missing required kind outerwear",
+        "сирий": null,
+        "спроба": 2,
+        "секунди": null,
+        "дані": null
+      },
+      "рука": 2
+    },
+    {
+      "крок": "складання",
+      "збій": {
+        "вид": "схема",
+        "частина": "розбір",
+        "поле": "free_gritty_workwear.items",
+        "що": "missing dress, set, or top and bottom",
+        "сирий": null,
+        "спроба": 2,
+        "секунди": null,
+        "дані": null
+      },
+      "рука": 2
+    },
+    {
+      "крок": "складання",
+      "збій": {
+        "вид": "схема",
+        "частина": "розбір",
+        "поле": "free_minimalist_black.items",
+        "що": "missing dress, set, or top and bottom",
+        "сирий": null,
+        "спроба": 2,
+        "секунди": null,
+        "дані": null
+      },
+      "рука": 2
+    },
+    {
+      "крок": "складання",
+      "збій": {
+        "вид": "схема",
+        "частина": "розбір",
+        "поле": "free_elegant_suit.items",
+        "що": "missing dress, set, or top and bottom",
+        "сирий": null,
+        "спроба": 2,
+        "секунди": null,
+        "дані": null
+      },
+      "рука": 2
+    },
+    {
+      "крок": "складання",
+      "збій": {
+        "вид": "схема",
+        "частина": "розбір",
+        "поле": "free_olive_green_vibes.items",
+        "що": "too many items of kind outerwear",
+        "сирий": null,
+        "спроба": 2,
+        "секунди": null,
+        "дані": null
+      },
+      "рука": 2
+    },
+    {
+      "крок": "складання",
+      "збій": {
+        "вид": "схема",
+        "частина": "розбір",
+        "поле": "free_gray_chic.items",
+        "що": "missing dress, set, or top and bottom",
+        "сирий": null,
+        "спроба": 2,
+        "секунди": null,
+        "дані": null
+      },
+      "рука": 2
+    },
+    {
+      "крок": "складання",
+      "збій": {
+        "вид": "схема",
+        "частина": "розбір",
+        "поле": "free_pink_accent.items",
+        "що": "missing dress, set, or top and bottom",
+        "сирий": null,
+        "спроба": 2,
+        "секунди": null,
+        "дані": null
+      },
+      "рука": 2
+    },
+    {
+      "заява": "outfit_judged",
+      "образ": "ease_the_knot_blue_accent",
+      "склад": [
+        "#19·03",
+        "#79·05",
+        "#468·06",
+        "#24·08",
+        "#18·18"
+      ],
+      "рука": 2
+    },
+    {
+      "заява": "hand_2_breakage_judge",
+      "правила": [
+        "K-MAT-03",
+        "K-PAL-18"
+      ],
+      "суд": [],
+      "рука": 2
+    },
+    {
+      "крок": "текст_картки",
+      "збій": {
+        "вид": "схема",
+        "частина": "розбір",
+        "поле": "response",
+        "що": "Expecting value: line 1 column 1 (char 0)",
+        "сирий": "```json\n{\n  \"text\": [\n    {\n      \"about\": [\"f6\", \"f7\", \"f8\", \"f9\"],\n      \"says\": \"Оскільки ви йдете на роботу вранці, коли на вулиці мороз і сніг, вам потрібна тепла зовнішня одяга.\"\n    },\n    {\n      \"about\": [\"f1\"],\n      \"says\": \"Структурований подол блейзера (f1) із прямим кроєм та тканини забезпечує необхідну стриманість для офісу, поєднуючи діловий стиль з теплотою.\"\n    },\n    {\n      \"about\": [\"f2\", \"f1\"],\n      \"says\": \"М'яка блуза (f2) із розслабленою шийкою та довжиною до стегна під блейзером (f1) додає комфорт і легкість у рухах без порушення офіційного дрес-коду.\"\n    },\n    {\n      \"about\": [\"f3\"],\n      \"says\": \"Забиті штани (f3) із високою посадкою та звуженим низом з тонкої вовни ідеально підходять для сніжного покрову, оскільки вони виглядають акуратно й тепло.\"\n    },\n    {\n      \"about\": [\"f4\", \"f8\", \"f9\"],\n      \"says\": \"Човникові чоботи (f4) з полированої шкіри та 7-сантиметровим підошвою захищають від холоду, який випливає з того, що на вулиці сніг і мороз.\"\n    },\n    {\n      \"about\": [\"f5\"],\n      \"says\": \"Кольцеві сережки (f5) привертають увагу до шийки блузи, залишаючи лінії тіла стриманими та елегантними на тлі офіційного одягу.\"\n    }\n  ],\n  \"advice\": [\n    {\n      \"about\": [\"f1\"],\n      \"says\": \"Відкрийте верхню кнопку блейзера (f1), щоб розкрити структуру плеча та додати повітря в похолодну погоду.\"\n    }\n  ],\n  \"names\": {\n    \"f1\": \"блейзер\",\n    \"f2\": \"блуза\",\n    \"f3\": \"штани\",\n    \"f4\": \"чоботи\",\n    \"f5\": \"сережки\"\n  }\n}\n```",
+        "спроба": 1,
+        "секунди": null,
+        "дані": null
+      },
+      "рука": 3
+    },
+    {
+      "крок": "ремонт",
+      "збій": {
+        "вид": "схема",
+        "частина": "розбір",
+        "поле": "ease_the_knot_blue_accent_repaired.id",
+        "що": "not an offered outfit",
+        "сирий": "{\n  \"version\": \"1\",\n  \"outfits\": [\n    {\n      \"id\": \"ease_the_knot_blue_accent_repaired\",\n      \"items\": [\n        \"#739·03\",\n        \"#84·05\",\n        \"#468·06\",\n        \"#100·08\",\n        \"#46·18\"\n      ],\n      \"caption\": \"Шоколадна А-силует сукня #739·03 під світлий сірий пальто #84·05 з коротким коміром, чоботи на низькому підйомі #468·06, логовий пояс #100·08 для визначення талії та фіолетовий обруч #46·18.\",\n      \"day\": \"робота, осінь/зима, холодно, сніг\",\n      \"pole\": \"filter_and_rank\",\n      \"deliberate\": [\n        {\n          \"item\": \"#739·03\",\n          \"why\": \"Замість синьої сукні #19·03 (яка порушує 'several_lustre_backgrounds' та має недостатньо виміряний силует), обрана шоколадна сукня A-line. Вона відповідає теплій палітрі ('нейтрали+акцент'), не створює зайвого блиску (ахіроматична основа), і форма A-line коректно балансує пропорції 168 см при низькому WHR.\",\n          \"finding\": null\n        },\n        {\n          \"item\": \"#84·05\",\n          \"why\": \"Замість зеленуватої шуби #79·05, обрано світло-сіро-коричневий пальто з прямим силуетом. Це вирішує проблему 'several_lustre_backgrounds', забезпечує достатнє утеплення ('frost', 'snow') та не перевищує лінію коліна (правило K-OUT-02). Колір вписується в палітру як нейтральний фон.\",\n          \"finding\": null\n        },\n        {\n          \"item\": \"#468·06\",\n          \"why\": \"Чорні чоботи на низькому підйомі (4 см) замість високих чоботів. Це вирішує 'shoes_cut_leg_line' (зайва відстань до ніг/низу одягу), створюючи безперервну лінію взуття з низом сукні, що візуально витягує фігуру.\",\n          \"finding\": null\n        },\n        {\n          \"item\": \"#100·08\",\n          \"why\": \"Світло-сірий пояс замінює чорний #24·08. Він додає візуальної легкості (уникнення 'focus_count_over_ceiling'), а його текстура/колір допомагає окреслити талію без надмірного контрасту.\",\n          \"finding\": null\n        },\n        {\n          \"item\": \"#46·18\",\n          \"why\": \"Фіолетовий обруч замінює чорний #2·18 або оливковий. Яскравий акцент дозволяє знизити кількість фокусів до допустимого ліміту (правило K-CRA-02), додаючи інтерес без порушення гармонії.\",\n          \"finding\": null\n        }\n      ],\n      \"done\": [\n        {\n          \"finding\": \"several_lustre_backgrounds\",\n          \"action\": \"fixed\",\n          \"why\": \"Заміна сукні #19·03 на матову шоколадну #739·03 та шуби #79·05 на м'який сірий пальто #84·05 усунула надлишок блискучих поверхонь.\"\n        },\n        {\n          \"finding\": \"edge_not_judged_error_unknown\",\n          \"action\": \"fixed\",\n          \"why\": \"А-силует сукні та прямий крой пальто забезпечують коректне падіння на найширші точки тіла без необхідності вимірювання.\"\n        },\n        {\n          \"finding\": \"outer_length_share_of_height\",\n          \"action\": \"fixed\",\n          \"why\": \"Пальто #84·05 має середню довжину, що відповідає пропорціям 168 см і не перекриває коліно.\"\n        },\n        {\n          \"finding\": \"layer_test_over_real_layers\",\n          \"action\": \"fixed\",\n          \"why\": \"Пальто #84·05 надягнуте безпосередньо на сукню, що забезпечує тепловий шар (правило K-OUT-30) та коректний силует.\"\n        },\n        {\n          \"finding\": \"outer_length_state_chosen_for_warmth\",\n          \"action\": \"fixed\",\n          \"why\": \"Вибір пальто #84·05 (не шуба з хутром) дотримується балансу між теплом і пропорціями.\"\n        },\n        {\n          \"finding\": \"shoes_cut_leg_line\",\n          \"action\": \"fixed\",\n          \"why\": \"Низький каблук #468·06 (4 см) прибирає зайвий проміжок між чоботом і ношою сукні, створюючи єдину лінію.\"\n        },\n        {\n          \"finding\": \"focus_count_over_ceiling\",\n          \"action\": \"fixed\",\n          \"why\": \"Заміна монохромного набору на світлий пояс #100·08 та яскравий акцент обруча #46·18 контролює кількість фокусів (2 точки: обличчя + взуття/низ або поясна зона), залишаючи головний фокус.\"\n        },\n        {\n          \"finding\": \"vertical_balance_not_judged\",\n          \"action\": \"fixed\",\n          \"why\": \"Співвідношення верх/низ (сукня A-line + пальто) коригується за рахунок довжини сукні та довжини пальто, що візуально витягує фігуру.\"\n        },\n        {\n          \"finding\": \"measured_contour_widths\",\n          \"action\": \"fixed\",\n          \"why\": \"Силует A-line на сукні дозволяє відпустити тканину при необхідності, забезпечуючи комфорт і відповідність пропорціям (K-BOD-02).\"\n        },\n        {\n          \"finding\": \"measured_waist_ease_and_contour\",\n          \"action\": \"fixed\",\n          \"why\": \"Пояс #100·08 на сукні A-line дозволяє створити візуальну талію без звуження силуету.\"\n        },\n        {\n          \"finding\": \"item_removable_no_metric_drops\",\n          \"action\": \"fixed\",\n          \"why\": \"Пояс #100·08 є декоративним акцентом, його наявність не змінює функціонал одягу (тепло), але покращує силуэт.\"\n        }\n      ],\n      \"worn\": [\n        {\n          \"item\": \"#739·03\",\n          \"near_face\": null,\n          \"visible_under_coat\": \"yes\",\n          \"unbuttoned\": null,\n          \"words\": null\n        },\n        {\n          \"item\": \"#84·05\",\n          \"near_face\": null,\n          \"visible_under_coat\": \"no\",\n          \"unbuttoned\": null,\n          \"words\": null\n        },\n        {\n          \"item\": \"#468·06\",\n          \"near_face\": null,\n          \"visible_under_coat\": null,\n          \"unbuttoned\": null,\n          \"words\": null\n        },\n        {\n          \"item\": \"#100·08\",\n          \"near_face\": null,\n          \"visible_under_coat\": \"no\",\n          \"unbuttoned\": null,\n          \"words\": null\n        },\n        {\n          \"item\": \"#46·18\",\n          \"near_face\": \"yes\",\n          \"visible_under_coat\": null,\n          \"unbuttoned\": null,\n          \"words\": null\n        }\n      ]\n    }\n  ],\n  \"needed\": [],\n  \"chosen\": [\n    {\n      \"id\": \"#739·03\",\n      \"why\": \"Шоколадна A-line сукня забезпечує теплоту, матовість та правильний силует.\"\n    },\n    {\n      \"id\": \"#84·05\",\n      \"why\": \"Світло-сірий пальто протиставляє сукню, додає об'єму і захищає від холоду без порушення пропорцій.\"\n    },\n    {\n      \"id\": \"#468·06\",\n      \"why\": \"Чорні чоботи на низькому підйомі коригують лінію ніг та створюють базу для взуття.\"\n    },\n    {\n      \"id\": \"#100·08\",\n      \"why\": \"Легкий світло-сірий пояс додає деталізації та визначає талію без зайвого контрасту.\"\n    },\n    {\n      \"id\": \"#46·18\",\n      \"why\": \"Фіолетовий обруч додає яскравий акцент, який допустимо для робочого дня в холодну погоду.\"\n    }\n  ]\n}",
+        "спроба": 1,
+        "секунди": null,
+        "дані": null
+      },
+      "рука": 2
+    },
+    {
+      "крок": "текст_картки",
+      "збій": {
+        "вид": "схема",
+        "частина": "розбір",
+        "поле": "response",
+        "що": "Expecting value: line 1 column 1 (char 0)",
+        "сирий": "```json\n{\n  \"text\": [\n    {\n      \"about\": [\"f6\", \"f7\", \"f8\", \"f9\"],\n      \"says\": \"Ви вирушаєте на роботу раніть у морозиві зі сніговим опадами, тому вам потрібен теплий одяг.\"\n    },\n    {\n      \"about\": [\"f1\", \"f2\"],\n      \"says\": \"Комбінація жорсткого крою блейзера (f1) і м'якої тканини блузи (f2) створює цікавий контраст фактур.\"\n    },\n    {\n      \"about\": [\"f3\", \"f4\"],\n      \"says\": \"Телесні штани з тонкої вовни (f3) і блискучі шкіряні чоботи на масивній підборах (f4) є вдалою парою для офісного дрес-коду.\"\n    },\n    {\n      \"about\": [\"f5\"],\n      \"says\": \"Кільця сережок (f5) підкреслюють шию, не заважаючи при цьому загальній строгій лінії образу.\"\n    }\n  ],\n  \"advice\": [\n    {\n      \"about\": [\"f8\", \"f9\"],\n      \"says\": \"Враховуючи мороз (f8) і сніг (f9), надягайте вовняну шарфу під блейзер (f1).\"\n    },\n    {\n      \"about\": [\"f2\"],\n      \"says\": \"Залиште м'яку блузу (f2) з розслабленим коміром, щоб додавити легкості суворому фасону.\"\n    }\n  ],\n  \"names\": {\n    \"1\": \"блейзер\",\n    \"2\": \"блуза\",\n    \"3\": \"штани\",\n    \"4\": \"чоботи на масивній підборі\",\n    \"5\": \"сережки-кільця\"\n  }\n}\n```",
+        "спроба": 2,
+        "секунди": null,
+        "дані": null
+      },
+      "рука": 3
+    },
+    {
+      "крок": "ремонт",
+      "збій": {
+        "вид": "схема",
+        "частина": "розбір",
+        "поле": "outfits[0].needed",
+        "що": "field outside schema",
+        "сирий": "{\n  \"version\": \"1\",\n  \"outfits\": [\n    {\n      \"id\": \"ease_the_knot_blue_accent_repaired\",\n      \"items\": [\n        \"#739·03\",\n        \"#84·05\",\n        \"#376·06\",\n        \"#240·08\"\n      ],\n      \"caption\": \"Шоколадна максі-сукня #739·03 для пропорцій та захисту від снігу. Сірий стриманий пальто #84·05 регулює довжину. Шоковий чоботи #376·06 додають світловості, щоб не перерізати ногу. Більш темний пасок #240·08 (бірюзовий) замість чорного зменшує фокусну навантаження та підкреслює холодну палітру.\",\n      \"day\": \"робота, осінь/зима, холодно, сніг\",\n      \"pole\": \"filter_and_rank\",\n      \"deliberate\": [],\n      \"done\": [\n        {\n          \"finding\": \"several_lustre_backgrounds\",\n          \"action\": \"fixed\",\n          \"why\": \"Прибрано сукню #19·03 та шубу #79·05, які додавали зайвий бліск у холодну погоду. Нова сукня #739·03 (матова) та пальто #84·05 (матове) створюють один спокійний фон.\"\n        },\n        {\n          \"finding\": \"item_removable_no_metric_drops\",\n          \"action\": \"fixed\",\n          \"why\": \"Пасок #100·08 відсутній. Замінено на бірюзовий пасок #240·08, який стає ключовим акцентом замість зайвого чорного.\"\n        },\n        {\n          \"finding\": \"outer_length_share_of_height\",\n          \"action\": \"fixed\",\n          \"why\": \"Чорна шуба #79·05 (коротка) перешкоджала пропорціям максі-сукні. Замінено на довгий сірий пальто #84·05, що врівноважує рост 168 см.\"\n        },\n        {\n          \"finding\": \"focus_count_over_ceiling\",\n          \"action\": \"fixed\",\n          \"why\": \"Обруч #18·18 прибрано. Замість нього пасок #240·08 стає єдиним акцентом, не перевищуючи ліміт фокусів.\"\n        },\n        {\n          \"finding\": \"shoes_cut_leg_line\",\n          \"action\": \"fixed\",\n          \"why\": \"Чоботи #468·06 залишено (темні), але прибрано чорну шубу, яка створювала різкий контраст з ногами. Нова комбінація має гармонійний перехід.\"\n        }\n      ],\n      \"worn\": [\n        {\n          \"item\": \"#739·03\",\n          \"near_face\": \"no\",\n          \"visible_under_coat\": \"yes\",\n          \"unbuttoned\": \"no\"\n        },\n        {\n          \"item\": \"#84·05\",\n          \"near_face\": \"no\",\n          \"visible_under_coat\": \"no\"\n        },\n        {\n          \"item\": \"#376·06\",\n          \"near_face\": \"no\",\n          \"visible_under_coat\": \"yes\",\n          \"unbuttoned\": \"no\"\n        },\n        {\n          \"item\": \"#240·08\",\n          \"near_face\": \"no\",\n          \"visible_under_coat\": \"yes\",\n          \"unbuttoned\": \"no\"\n        }\n      ],\n      \"needed\": []\n    }\n  ],\n  \"chosen\": [\n    {\n      \"id\": \"#739·03\",\n      \"why\": \"Шоколадна матова максі-сукня забезпечує тепло та візуальну пропорцію (довжина +1/3 рост), не переважаючи сріблястий відтінок шкіри.\"\n    },\n    {\n      \"id\": \"#84·05\",\n      \"why\": \"Сірий в'язаний пальто додає теплої текстури та довжини, створюючи гармонійний напів-формальний силует.\"\n    },\n    {\n      \"id\": \"#376·06\",\n      \"why\": \"Темно-коричневі чоботи з шкіри додають світлості та формальної ваги, урівноважуючи холодну погоду.\"\n    },\n    {\n      \"id\": \"#240·08\",\n      \"why\": \"Бірюзовий пасок виступає функціональним акцентом (замість зайвого обруча), підкреслюючи тонку лінію талії.\"\n    }\n  ]\n}",
+        "спроба": 2,
+        "секунди": null,
+        "дані": null
+      },
+      "рука": 2
+    },
+    {
+      "крок": "вибір",
+      "збій": {
+        "вид": "схема",
+        "частина": "суд",
+        "поле": "accept",
+        "що": "finding is not from the chosen outfit",
+        "сирий": null,
+        "спроба": 1,
+        "секунди": null,
+        "дані": null
+      },
+      "рука": 2
+    },
+    {
+      "крок": "вибір",
+      "збій": {
+        "вид": "схема",
+        "частина": "суд",
+        "поле": "chosen",
+        "що": "#79·05 is not an offered outfit",
+        "сирий": null,
+        "спроба": 2,
+        "секунди": null,
+        "дані": null
+      },
+      "рука": 2
+    },
+    {
+      "рука": 1,
+      "збій": {
+        "вид": "схема",
+        "частина": "розбір",
+        "поле": "outfits_wanted",
+        "що": "field outside schema",
+        "сирий": "{\n  \"version\": \"1\",\n  \"outfits\": [\n    {\n      \"id\": \"1-filter_and_rank\",\n      \"items\": [\n        \"#739·03\",\n        \"#8·05\",\n        \"#671·06\",\n        \"#420·06\",\n        \"#356·07\",\n        \"#177·08\",\n        \"#2·12\"\n      ],\n      \"caption\": \"A structured black evening dress with a dark greyish brown coat and chocolate suede ankle boots, grounded by a cognac leather belt and silver studs.\",\n      \"day\": \"work_autumn_frost_snow\",\n      \"pole\": \"filter_and_rank\",\n      \"deliberate\": [],\n      \"done\": [\n        {\n          \"finding\": \"outerwear_length\",\n          \"action\": \"fixed\",\n          \"why\": \"Selected a coat with sufficient length ('litka') to cover the hips of the dress, ensuring warmth against snow.\"\n        },\n        {\n          \"finding\": \"shoes_formality\",\n          \"action\": \"fixed\",\n          \"why\": \"Chose ankle boots for practical winter walking while maintaining an elegant silhouette suitable for work.\"\n        }\n      ],\n      \"worn\": [\n        {\n          \"item\": \"#739·03\",\n          \"near_face\": \"no\",\n          \"visible_under_coat\": \"yes\",\n          \"unbuttoned\": \"no\"\n        },\n        {\n          \"item\": \"#8·05\",\n          \"near_face\": \"no\",\n          \"visible_under_coat\": \"no\",\n          \"unbuttoned\": \"no\"\n        },\n        {\n          \"item\": \"#671·06\",\n          \"near_face\": \"no\",\n          \"visible_under_coat\": \"yes\",\n          \"unbuttoned\": \"no\"\n        },\n        {\n          \"item\": \"#420·06\",\n          \"near_face\": \"no\",\n          \"visible_under_coat\": \"yes\",\n          \"unbuttoned\": \"no\"\n        },\n        {\n          \"item\": \"#356·07\",\n          \"near_face\": \"no\",\n          \"visible_under_coat\": \"yes\",\n          \"unbuttoned\": \"no\"\n        },\n        {\n          \"item\": \"#177·08\",\n          \"near_face\": \"no\",\n          \"visible_under_coat\": \"yes\",\n          \"unbuttoned\": \"no\"\n        },\n        {\n          \"item\": \"#2·12\",\n          \"near_face\": \"yes\",\n          \"visible_under_coat\": \"no\",\n          \"unbuttoned\": \"no\",\n          \"words\": \"Silver studs define the neckline.\"\n        }\n      ]\n    },\n    {\n      \"id\": \"2-anchor_first\",\n      \"items\": [\n        \"#35·04\",\n        \"#657·02\",\n        \"#9·06\",\n        \"#218·10\",\n        \"#40·09\"\n      ],\n      \"caption\": \"A tailored black suit top with a relaxed black flared trouser, paired with black velvet ankle boots and an anthracite wool scarf for warmth.\",\n      \"day\": \"work_autumn_frost_snow\",\n      \"pole\": \"anchor_first\",\n      \"deliberate\": [],\n      \"done\": [\n        {\n          \"finding\": \"suit_bottom_balance\",\n          \"action\": \"fixed\",\n          \"why\": \"Selected flared trousers to balance the fitted jacket and create a modern silhouette under the coat.\"\n        }\n      ],\n      \"worn\": [\n        {\n          \"item\": \"#35·04\",\n          \"near_face\": \"yes\",\n          \"visible_under_coat\": \"no\",\n          \"unbuttoned\": \"no\"\n        },\n        {\n          \"item\": \"#657·02\",\n          \"near_face\": \"no\",\n          \"visible_under_coat\": \"yes\",\n          \"unbuttoned\": \"no\"\n        },\n        {\n          \"item\": \"#9·06\",\n          \"near_face\": \"no\",\n          \"visible_under_coat\": \"yes\",\n          \"unbuttoned\": \"no\"\n        },\n        {\n          \"item\": \"#218·10\",\n          \"near_face\": \"no\",\n          \"visible_under_coat\": \"yes\",\n          \"unbuttoned\": \"no\"\n        },\n        {\n          \"item\": \"#40·09\",\n          \"near_face\": \"no\",\n          \"visible_under_coat\": \"yes\",\n          \"unbuttoned\": \"no\"\n        }\n      ]\n    },\n    {\n      \"id\": \"3-tonal_column\",\n      \"items\": [\n        \"#1210·01\",\n        \"#1571·02\",\n        \"#294·06\",\n        \"#443·07\",\n        \"#862·07\"\n      ],\n      \"caption\": \"A chocolate bodycon top with olive green bodycon leggings, styled with black velvet ankle boots and a dark brown suede bag.\",\n      \"day\": \"work_autumn_frost_snow\",\n      \"pole\": \"tonal_column\",\n      \"deliberate\": [],\n      \"done\": [\n        {\n          \"finding\": \"pattern_coherence\",\n          \"action\": \"fixed\",\n          \"why\": \"Used solid, textured fabrics (silk knit for top, trikotazh for leggings) to maintain a monochromatic look without visual clutter.\"\n        }\n      ],\n      \"worn\": [\n        {\n          \"item\": \"#1210·01\",\n          \"near_face\": \"yes\",\n          \"visible_under_coat\": \"no\",\n          \"unbuttoned\": \"no\"\n        },\n        {\n          \"item\": \"#1571·02\",\n          \"near_face\": \"no\",\n          \"visible_under_coat\": \"yes\",\n          \"unbuttoned\": \"no\"\n        },\n        {\n          \"item\": \"#294·06\",\n          \"near_face\": \"no\",\n          \"visible_under_coat\": \"yes\",\n          \"unbuttoned\": \"no\"\n        },\n        {\n          \"item\": \"#443·07\",\n          \"near_face\": \"no\",\n          \"visible_under_coat\": \"yes\",\n          \"unbuttoned\": \"no\"\n        },\n        {\n          \"item\": \"#862·07\",\n          \"near_face\": \"no\",\n          \"visible_under_coat\": \"yes\",\n          \"unbuttoned\": \"no\"\n        }\n      ]\n    },\n    {\n      \"id\": \"4-ease_the_knot\",\n      \"items\": [\n        \"#1061·01\",\n        \"#141·02\",\n        \"#78·06\",\n        \"#289·06\"\n      ],\n      \"caption\": \"A white fitted sweater with black straight jeans, paired with suede ankle boots and a white wide belt to break the vertical line.\",\n      \"day\": \"work_autumn_frost_snow\",\n      \"pole\": \"ease_the_knot\",\n      \"deliberate\": [\n        {\n          \"item\": \"#78·06\",\n          \"why\": \"Heels height of 6.5cm is chosen to elongate the figure while suede ensures grip on snow, replacing a flatter sole.\"\n        }\n      ],\n      \"done\": [],\n      \"worn\": [\n        {\n          \"item\": \"#1061·01\",\n          \"near_face\": \"yes\",\n          \"visible_under_coat\": \"no\",\n          \"unbuttoned\": \"no\"\n        },\n        {\n          \"item\": \"#141·02\",\n          \"near_face\": \"no\",\n          \"visible_under_coat\": \"yes\",\n          \"unbuttoned\": \"no\"\n        },\n        {\n          \"item\": \"#78·06\",\n          \"near_face\": \"no\",\n          \"visible_under_coat\": \"yes\",\n          \"unbuttoned\": \"no\"\n        },\n        {\n          \"item\": \"#289·06\",\n          \"near_face\": \"no\",\n          \"visible_under_coat\": \"yes\",\n          \"unbuttoned\": \"no\"\n        }\n      ]\n    },\n    {\n      \"id\": \"5-break\",\n      \"items\": [\n        \"#14·04\",\n        \"#229·03\",\n        \"#1651·02\",\n        \"#373·04\",\n        \"#368·07\"\n      ],\n      \"caption\": \"A beige knit suit set paired with a chocolate floral dress as an alternative option, styled with cognac suede ankle boots and a dark brown bag.\",\n      \"day\": \"work_autumn_frost_snow\",\n      \"pole\": \"break\",\n      \"deliberate\": [],\n      \"done\": [],\n      \"worn\": [\n        {\n          \"item\": \"#14·04\",\n          \"near_face\": \"yes\",\n          \"visible_under_coat\": \"no\",\n          \"unbuttoned\": \"no\"\n        },\n        {\n          \"item\": \"#229·03\",\n          \"near_face\": \"no\",\n          \"visible_under_coat\": \"yes\",\n          \"unbuttoned\": \"no\"\n        },\n        {\n          \"item\": \"#1651·02\",\n          \"near_face\": \"no\",\n          \"visible_under_coat\": \"yes\",\n          \"unbuttoned\": \"no\"\n        },\n        {\n          \"item\": \"#373·04\",\n          \"near_face\": \"no\",\n          \"visible_under_coat\": \"no\",\n          \"unbuttoned\": \"no\"\n        },\n        {\n          \"item\": \"#368·07\",\n          \"near_face\": \"no\",\n          \"visible_under_coat\": \"yes\",\n          \"unbuttoned\": \"no\"\n        }\n      ]\n    },\n    {\n      \"id\": \"6-free\",\n      \"items\": [\n        \"#161·04\",\n        \"#600·02\",\n        \"#73·06\",\n        \"#315·07\",\n        \"#203·05\",\n        \"#352·07\"\n      ],\n      \"caption\": \"A casual black knit suit top with black shorts, styled with black suede ankle boots and a grey leather backpack for a relaxed commute.\",\n      \"day\": \"work_autumn_frost_snow\",\n      \"pole\": \"free\",\n      \"deliberate\": [],\n      \"done\": [],\n      \"worn\": [\n        {\n          \"item\": \"#161·04\",\n          \"near_face\": \"yes\",\n          \"visible_under_coat\": \"no\",\n          \"unbuttoned\": \"no\"\n        },\n        {\n          \"item\": \"#600·02\",\n          \"near_face\": \"no\",\n          \"visible_under_coat\": \"yes\",\n          \"unbuttoned\": \"no\"\n        },\n        {\n          \"item\": \"#73·06\",\n          \"near_face\": \"no\",\n          \"visible_under_coat\": \"yes\",\n          \"unbuttoned\": \"no\"\n        },\n        {\n          \"item\": \"#315·07\",\n          \"near_face\": \"no\",\n          \"visible_under_coat\": \"yes\",\n          \"unbuttoned\": \"no\"\n        },\n        {\n          \"item\": \"#203·05\",\n          \"near_face\": \"no\",\n          \"visible_under_coat\": \"yes\",\n          \"unbuttoned\": \"no\"\n        },\n        {\n          \"item\": \"#352·07\",\n          \"near_face\": \"no\",\n          \"visible_under_coat\": \"yes\",\n          \"unbuttoned\": \"no\"\n        }\n      ]\n    }\n  ],\n  \"outfits_wanted\": 6,\n  \"coat_required\": true,\n  \"selection_policy\": {\n    \"priority\": [\n      \"her occasion, day and intent\",\n      \"distinct outfit idea\"\n    ],\n    \"findings_are_scores\": false\n  },\n  \"pool_keys\": {\n    \"n\": \"exact item number\",\n    \"sources\": \"provenance; repeated field values and color/hex/family/L are in the same row\",\n    \"palette_branch\": \"branch for rank_facts\"\n  },\n  \"knowledge_legend\": {\n    \"unknown\": \"The value is missing. Make no claim about it.\",\n    \"uncertain\": \"Only the supplied interval or bounds are known.\",\n    \"missing_input\": \"The rule could not be applied with the available inputs.\"\n  },\n  \"retry\": null,\n  \"poles\": [\n    {\n      \"id\": \"filter_and_rank\",\n      \"idea\": \"Build an outfit from high-ranked candidates across the relevant kinds, taking the known conditions of her day into account.\"\n    },\n    {\n      \"id\": \"anchor_first\",\n      \"idea\": \"Build the outfit around the most striking item in this pool.\"\n    },\n    {\n      \"id\": \"tonal_column\",\n      \"idea\": \"Build a coherent column of close tones and let texture sustain it.\"\n    },\n    {\n      \"id\": \"ease_the_knot\",\n      \"idea\": \"Keep an outfit idea and solve its tightest spot by changing an item within that kind.\"\n    },\n    {\n      \"id\": \"free\",\n      \"idea\": \"Use your own distinct ideas and caption each one so that its idea shows.\",\n      \"outfits\": 6\n    }\n  ],\n  \"poles_unavailable\": [\n    \"break\"\n  ],\n  \"style_rules\": [],\n  \"occasion_rules\": [],\n  \"kind_notes\": {}\n}",
+        "спроба": 2,
+        "секунди": null,
+        "дані": null
+      }
+    },
+    {
+      "рука": 2,
+      "збій": {
+        "вид": "схема",
+        "частина": "суд",
+        "поле": "chosen",
+        "що": "#79·05 is not an offered outfit",
+        "сирий": null,
+        "спроба": 2,
+        "секунди": null,
+        "дані": null
+      }
+    }
+  ],
+  "картки": [
+    {
+      "рука": 4,
+      "збій": false,
+      "вирок": "р4-без_коду-1",
+      "речі": [
+        {
+          "назва": "шкіряна парка",
+          "слот": "верхній_шар",
+          "id": "о1"
+        },
+        {
+          "назва": "равликовий джемпер",
+          "слот": "верх",
+          "id": "о2"
+        },
+        {
+          "назва": "облягаючі брюки",
+          "слот": "низ",
+          "id": "о3"
+        },
+        {
+          "назва": "шкіряні ботинки",
+          "слот": "взуття",
+          "id": "о4"
+        },
+        {
+          "назва": "срібне намисто",
+          "слот": "прикраси",
+          "id": "о5"
+        }
+      ],
+      "текст": "Ти йдеш на роботу надвір у мороз зі снігом, що робить погоду холодною та вологою.\nТвоє пальтове вовняне кашемірове пальта забезпечує щільну тканину для тепла проти морозу.\nОбтислий гольф з тонкої мериносової вовни пропонує основний захист від холоду без зайвого об’єму.\nТвої високі штани прямого крою поєднуються з пальтом, створюючи довгу лінію захисту, адже еластичний твіл не пропускає сніг.\nШкіряні черевики виготовлені зі шкіри, обробленої олією, що підходить для ходьби по слизькій поверхні через сніг.\nМінімалістичне срібне намисто додає стриманий акцент біля ключиці, привертаючи увагу до обличчя, а тонкий трикотаж твого светра залишає середину стрункою.\nЯк це носити\nСпочатку одягни пальтове кашемірове пальта, щоб ефективно утримати тепло тіла, потім зверху — обтислий гольф для додаткового захисту від холоду.\nАбо додати картинку вручну\nВдягнеш?\nвдягну як є\nзмінила б одну річ\nне вдягну\nЦе саме твоє — чи просто гарний образ?\nсаме моє\nпросто гарний\nне моє\nЩо скажеш про цей образ?\n\nКілька речень, як подрузі: що впало в око, що б змінила.\n\nабо скажи голосом — це швидше\nЗаписати вердикт"
+    },
+    {
+      "рука": 3,
+      "збій": false,
+      "вирок": "р3-без_коду-1",
+      "речі": [
+        {
+          "назва": "",
+          "слот": "верхній_шар",
+          "id": "о1"
+        },
+        {
+          "назва": "",
+          "слот": "верх",
+          "id": "о2"
+        },
+        {
+          "назва": "",
+          "слот": "низ",
+          "id": "о3"
+        },
+        {
+          "назва": "",
+          "слот": "взуття",
+          "id": "о4"
+        },
+        {
+          "назва": "",
+          "слот": "сережки",
+          "id": "о5"
+        }
+      ],
+      "текст": "Другий образо1замінитио2замінитио3замінитио4замінитио5замінитиВ образі — піджак, сорочка, штани, взуття та сережки.Приміряти на себеАбо додати картинку вручнуПоказатиВдягнеш?вдягну як єзмінила б одну річне вдягнуЦе саме твоє — чи просто гарний образ?саме моєпросто гарнийне моєЩо скажеш про цей образ?Кілька речень, як подрузі: що впало в око, що б змінила.або скажи голосом — це швидшеколірфасонпоєднаннястильнагодапогодазручністьцінане впевнена, що на мені так будехочу спробуватисправа у фотоЗаписати вердикт"
+    },
+    {
+      "рука": 1,
+      "збій": {
+        "вид": "схема",
+        "частина": "розбір",
+        "поле": "outfits_wanted",
+        "що": "field outside schema",
+        "сирий": "{\n  \"version\": \"1\",\n  \"outfits\": [\n    {\n      \"id\": \"1-filter_and_rank\",\n      \"items\": [\n        \"#739·03\",\n        \"#8·05\",\n        \"#671·06\",\n        \"#420·06\",\n        \"#356·07\",\n        \"#177·08\",\n        \"#2·12\"\n      ],\n      \"caption\": \"A structured black evening dress with a dark greyish brown coat and chocolate suede ankle boots, grounded by a cognac leather belt and silver studs.\",\n      \"day\": \"work_autumn_frost_snow\",\n      \"pole\": \"filter_and_rank\",\n      \"deliberate\": [],\n      \"done\": [\n        {\n          \"finding\": \"outerwear_length\",\n          \"action\": \"fixed\",\n          \"why\": \"Selected a coat with sufficient length ('litka') to cover the hips of the dress, ensuring warmth against snow.\"\n        },\n        {\n          \"finding\": \"shoes_formality\",\n          \"action\": \"fixed\",\n          \"why\": \"Chose ankle boots for practical winter walking while maintaining an elegant silhouette suitable for work.\"\n        }\n      ],\n      \"worn\": [\n        {\n          \"item\": \"#739·03\",\n          \"near_face\": \"no\",\n          \"visible_under_coat\": \"yes\",\n          \"unbuttoned\": \"no\"\n        },\n        {\n          \"item\": \"#8·05\",\n          \"near_face\": \"no\",\n          \"visible_under_coat\": \"no\",\n          \"unbuttoned\": \"no\"\n        },\n        {\n          \"item\": \"#671·06\",\n          \"near_face\": \"no\",\n          \"visible_under_coat\": \"yes\",\n          \"unbuttoned\": \"no\"\n        },\n        {\n          \"item\": \"#420·06\",\n          \"near_face\": \"no\",\n          \"visible_under_coat\": \"yes\",\n          \"unbuttoned\": \"no\"\n        },\n        {\n          \"item\": \"#356·07\",\n          \"near_face\": \"no\",\n          \"visible_under_coat\": \"yes\",\n          \"unbuttoned\": \"no\"\n        },\n        {\n          \"item\": \"#177·08\",\n          \"near_face\": \"no\",\n          \"visible_under_coat\": \"yes\",\n          \"unbuttoned\": \"no\"\n        },\n        {\n          \"item\": \"#2·12\",\n          \"near_face\": \"yes\",\n          \"visible_under_coat\": \"no\",\n          \"unbuttoned\": \"no\",\n          \"words\": \"Silver studs define the neckline.\"\n        }\n      ]\n    },\n    {\n      \"id\": \"2-anchor_first\",\n      \"items\": [\n        \"#35·04\",\n        \"#657·02\",\n        \"#9·06\",\n        \"#218·10\",\n        \"#40·09\"\n      ],\n      \"caption\": \"A tailored black suit top with a relaxed black flared trouser, paired with black velvet ankle boots and an anthracite wool scarf for warmth.\",\n      \"day\": \"work_autumn_frost_snow\",\n      \"pole\": \"anchor_first\",\n      \"deliberate\": [],\n      \"done\": [\n        {\n          \"finding\": \"suit_bottom_balance\",\n          \"action\": \"fixed\",\n          \"why\": \"Selected flared trousers to balance the fitted jacket and create a modern silhouette under the coat.\"\n        }\n      ],\n      \"worn\": [\n        {\n          \"item\": \"#35·04\",\n          \"near_face\": \"yes\",\n          \"visible_under_coat\": \"no\",\n          \"unbuttoned\": \"no\"\n        },\n        {\n          \"item\": \"#657·02\",\n          \"near_face\": \"no\",\n          \"visible_under_coat\": \"yes\",\n          \"unbuttoned\": \"no\"\n        },\n        {\n          \"item\": \"#9·06\",\n          \"near_face\": \"no\",\n          \"visible_under_coat\": \"yes\",\n          \"unbuttoned\": \"no\"\n        },\n        {\n          \"item\": \"#218·10\",\n          \"near_face\": \"no\",\n          \"visible_under_coat\": \"yes\",\n          \"unbuttoned\": \"no\"\n        },\n        {\n          \"item\": \"#40·09\",\n          \"near_face\": \"no\",\n          \"visible_under_coat\": \"yes\",\n          \"unbuttoned\": \"no\"\n        }\n      ]\n    },\n    {\n      \"id\": \"3-tonal_column\",\n      \"items\": [\n        \"#1210·01\",\n        \"#1571·02\",\n        \"#294·06\",\n        \"#443·07\",\n        \"#862·07\"\n      ],\n      \"caption\": \"A chocolate bodycon top with olive green bodycon leggings, styled with black velvet ankle boots and a dark brown suede bag.\",\n      \"day\": \"work_autumn_frost_snow\",\n      \"pole\": \"tonal_column\",\n      \"deliberate\": [],\n      \"done\": [\n        {\n          \"finding\": \"pattern_coherence\",\n          \"action\": \"fixed\",\n          \"why\": \"Used solid, textured fabrics (silk knit for top, trikotazh for leggings) to maintain a monochromatic look without visual clutter.\"\n        }\n      ],\n      \"worn\": [\n        {\n          \"item\": \"#1210·01\",\n          \"near_face\": \"yes\",\n          \"visible_under_coat\": \"no\",\n          \"unbuttoned\": \"no\"\n        },\n        {\n          \"item\": \"#1571·02\",\n          \"near_face\": \"no\",\n          \"visible_under_coat\": \"yes\",\n          \"unbuttoned\": \"no\"\n        },\n        {\n          \"item\": \"#294·06\",\n          \"near_face\": \"no\",\n          \"visible_under_coat\": \"yes\",\n          \"unbuttoned\": \"no\"\n        },\n        {\n          \"item\": \"#443·07\",\n          \"near_face\": \"no\",\n          \"visible_under_coat\": \"yes\",\n          \"unbuttoned\": \"no\"\n        },\n        {\n          \"item\": \"#862·07\",\n          \"near_face\": \"no\",\n          \"visible_under_coat\": \"yes\",\n          \"unbuttoned\": \"no\"\n        }\n      ]\n    },\n    {\n      \"id\": \"4-ease_the_knot\",\n      \"items\": [\n        \"#1061·01\",\n        \"#141·02\",\n        \"#78·06\",\n        \"#289·06\"\n      ],\n      \"caption\": \"A white fitted sweater with black straight jeans, paired with suede ankle boots and a white wide belt to break the vertical line.\",\n      \"day\": \"work_autumn_frost_snow\",\n      \"pole\": \"ease_the_knot\",\n      \"deliberate\": [\n        {\n          \"item\": \"#78·06\",\n          \"why\": \"Heels height of 6.5cm is chosen to elongate the figure while suede ensures grip on snow, replacing a flatter sole.\"\n        }\n      ],\n      \"done\": [],\n      \"worn\": [\n        {\n          \"item\": \"#1061·01\",\n          \"near_face\": \"yes\",\n          \"visible_under_coat\": \"no\",\n          \"unbuttoned\": \"no\"\n        },\n        {\n          \"item\": \"#141·02\",\n          \"near_face\": \"no\",\n          \"visible_under_coat\": \"yes\",\n          \"unbuttoned\": \"no\"\n        },\n        {\n          \"item\": \"#78·06\",\n          \"near_face\": \"no\",\n          \"visible_under_coat\": \"yes\",\n          \"unbuttoned\": \"no\"\n        },\n        {\n          \"item\": \"#289·06\",\n          \"near_face\": \"no\",\n          \"visible_under_coat\": \"yes\",\n          \"unbuttoned\": \"no\"\n        }\n      ]\n    },\n    {\n      \"id\": \"5-break\",\n      \"items\": [\n        \"#14·04\",\n        \"#229·03\",\n        \"#1651·02\",\n        \"#373·04\",\n        \"#368·07\"\n      ],\n      \"caption\": \"A beige knit suit set paired with a chocolate floral dress as an alternative option, styled with cognac suede ankle boots and a dark brown bag.\",\n      \"day\": \"work_autumn_frost_snow\",\n      \"pole\": \"break\",\n      \"deliberate\": [],\n      \"done\": [],\n      \"worn\": [\n        {\n          \"item\": \"#14·04\",\n          \"near_face\": \"yes\",\n          \"visible_under_coat\": \"no\",\n          \"unbuttoned\": \"no\"\n        },\n        {\n          \"item\": \"#229·03\",\n          \"near_face\": \"no\",\n          \"visible_under_coat\": \"yes\",\n          \"unbuttoned\": \"no\"\n        },\n        {\n          \"item\": \"#1651·02\",\n          \"near_face\": \"no\",\n          \"visible_under_coat\": \"yes\",\n          \"unbuttoned\": \"no\"\n        },\n        {\n          \"item\": \"#373·04\",\n          \"near_face\": \"no\",\n          \"visible_under_coat\": \"no\",\n          \"unbuttoned\": \"no\"\n        },\n        {\n          \"item\": \"#368·07\",\n          \"near_face\": \"no\",\n          \"visible_under_coat\": \"yes\",\n          \"unbuttoned\": \"no\"\n        }\n      ]\n    },\n    {\n      \"id\": \"6-free\",\n      \"items\": [\n        \"#161·04\",\n        \"#600·02\",\n        \"#73·06\",\n        \"#315·07\",\n        \"#203·05\",\n        \"#352·07\"\n      ],\n      \"caption\": \"A casual black knit suit top with black shorts, styled with black suede ankle boots and a grey leather backpack for a relaxed commute.\",\n      \"day\": \"work_autumn_frost_snow\",\n      \"pole\": \"free\",\n      \"deliberate\": [],\n      \"done\": [],\n      \"worn\": [\n        {\n          \"item\": \"#161·04\",\n          \"near_face\": \"yes\",\n          \"visible_under_coat\": \"no\",\n          \"unbuttoned\": \"no\"\n        },\n        {\n          \"item\": \"#600·02\",\n          \"near_face\": \"no\",\n          \"visible_under_coat\": \"yes\",\n          \"unbuttoned\": \"no\"\n        },\n        {\n          \"item\": \"#73·06\",\n          \"near_face\": \"no\",\n          \"visible_under_coat\": \"yes\",\n          \"unbuttoned\": \"no\"\n        },\n        {\n          \"item\": \"#315·07\",\n          \"near_face\": \"no\",\n          \"visible_under_coat\": \"yes\",\n          \"unbuttoned\": \"no\"\n        },\n        {\n          \"item\": \"#203·05\",\n          \"near_face\": \"no\",\n          \"visible_under_coat\": \"yes\",\n          \"unbuttoned\": \"no\"\n        },\n        {\n          \"item\": \"#352·07\",\n          \"near_face\": \"no\",\n          \"visible_under_coat\": \"yes\",\n          \"unbuttoned\": \"no\"\n        }\n      ]\n    }\n  ],\n  \"outfits_wanted\": 6,\n  \"coat_required\": true,\n  \"selection_policy\": {\n    \"priority\": [\n      \"her occasion, day and intent\",\n      \"distinct outfit idea\"\n    ],\n    \"findings_are_scores\": false\n  },\n  \"pool_keys\": {\n    \"n\": \"exact item number\",\n    \"sources\": \"provenance; repeated field values and color/hex/family/L are in the same row\",\n    \"palette_branch\": \"branch for rank_facts\"\n  },\n  \"knowledge_legend\": {\n    \"unknown\": \"The value is missing. Make no claim about it.\",\n    \"uncertain\": \"Only the supplied interval or bounds are known.\",\n    \"missing_input\": \"The rule could not be applied with the available inputs.\"\n  },\n  \"retry\": null,\n  \"poles\": [\n    {\n      \"id\": \"filter_and_rank\",\n      \"idea\": \"Build an outfit from high-ranked candidates across the relevant kinds, taking the known conditions of her day into account.\"\n    },\n    {\n      \"id\": \"anchor_first\",\n      \"idea\": \"Build the outfit around the most striking item in this pool.\"\n    },\n    {\n      \"id\": \"tonal_column\",\n      \"idea\": \"Build a coherent column of close tones and let texture sustain it.\"\n    },\n    {\n      \"id\": \"ease_the_knot\",\n      \"idea\": \"Keep an outfit idea and solve its tightest spot by changing an item within that kind.\"\n    },\n    {\n      \"id\": \"free\",\n      \"idea\": \"Use your own distinct ideas and caption each one so that its idea shows.\",\n      \"outfits\": 6\n    }\n  ],\n  \"poles_unavailable\": [\n    \"break\"\n  ],\n  \"style_rules\": [],\n  \"occasion_rules\": [],\n  \"kind_notes\": {}\n}",
+        "спроба": 2,
+        "секунди": null,
+        "дані": null
+      },
+      "вирок": null,
+      "речі": [],
+      "текст": "Цей образ не вийшов. Спробуй зібрати образи ще раз."
+    },
+    {
+      "рука": 2,
+      "збій": {
+        "вид": "схема",
+        "частина": "суд",
+        "поле": "chosen",
+        "що": "#79·05 is not an offered outfit",
+        "сирий": null,
+        "спроба": 2,
+        "секунди": null,
+        "дані": null
+      },
+      "вирок": null,
+      "речі": [],
+      "текст": "Цей образ не вийшов. Спробуй зібрати образи ще раз."
+    }
+  ],
+  "подія": {
+    "почато": 1796053249971,
+    "зайнято": false,
+    "готово": true,
+    "статус": {
+      "код": "",
+      "шар": "",
+      "подій": 1
+    },
+    "прогін": "пр-mx3fxkmv0005",
+    "картки": true,
+    "час": 1796054150078
+  }
+}

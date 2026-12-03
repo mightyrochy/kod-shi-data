@@ -1,0 +1,17 @@
+── ПРОМПТ (1967 симв.) ──
+{"task": {"role": "You are a personal stylist. Put together one outfit for her case.", "rules": ["Items one per line, garments first, then shoes and accessories: what it is, cut, length, color with its hex code, fabric.", "An outer layer only when the weather needs it; in the warm or hot band there is none.", "Last, why this outfit works, in 3–4 sentences."], "limits": ["Do not name lightness numbers, body measurements or height in numbers, or body-type labels, and do not say you had limits.", "The answer is plain text laid out as the rules say, not JSON."], "language": "English", "answer": "OUTFIT_TEXT", "input": ["\"case\" — her case: the occasion, where and when, the weather, the dress code, her wishes and refusals — as codes, her own words as quotes; do not take an item that goes against her refusals or her words", "\"goal_zones\" — the body zones she wants to draw the eye away from, with any goal; keep these zones quiet; the rest of the look follows goal"]}, "case": {"goal": "unknown", "goal_priorities": "unknown", "goal_zones": "unknown", "intent": [], "wishes": "unknown", "refusals": "unknown", "palette_scheme": {"value": "triad", "source": "форма"}, "named_items": [], "day": {"occasion": {"value": "theatre", "source": "її_слова"}, "role": "unknown", "month": "unknown", "weekday": "unknown", "weather_band": "unknown", "precipitation": "unknown", "formality": "unknown", "movement": "unknown", "walk_min": "unknown", "surface": "unknown", "duration_hours": "unknown", "season": {"value": "autumn", "source": "дата"}, "formality_range": "unknown", "light": {"value": "evening", "source": "код", "from": ["stages.part_of_day"]}, "salt": "unknown", "stages": [{"place": "theatre", "outdoors": "unknown", "part_of_day": "evening", "source": "її_слова"}], "place": "theatre", "unknown": ["role", "month", "weekday", "weather_band", "precipitation", "formality", "movement", "walk_min", "surface", "duration_hours", "formality_range", "salt"]}}}
+
+── ВІДПОВІДЬ (1420 симв., 5.7 с, HTTP 200) ──
+Autumn evening at the theatre, triad palette: deep teal, burnt terracotta, and mustard-gold as the three colour anchors.
+
+Weather is unknown, so I'm adding a light outer layer suited to an autumn evening.
+
+- Blouse: relaxed V-neck, long sleeves, hip-skimming tuck-in, mustard gold (#C9992E), matte crepe
+- Skirt: A-line midi skirt, falls mid-calf, deep teal (#1F5F66), fluid satin-backed crepe
+- Coat: single-breasted straight coat, knee length, soft collar, camel-taupe (#B8A58C), wool blend
+- Shoes: block-heel ankle boots, 6 cm heel, almond toe, burnt terracotta (#B5532F), smooth leather
+- Bag: small structured top-handle bag, deep teal (#1F5F66), leather
+- Scarf: lightweight square scarf worn loosely at the neck, terracotta, gold and teal print (#B5532F, #C9992E, #1F5F66), silk twill
+- Earrings: small drop earrings, warm gold (#C9A24A), polished metal
+
+Why this outfit works: The teal, terracotta and mustard form a balanced triad, so the look feels rich and deliberate for an evening at the theatre without being loud. The fluid midi skirt and softly draped blouse are comfortable for sitting through a long performance and still look polished. A neutral camel coat keeps the colours calm and adds warmth for the autumn night, while the comfortable block heel makes arriving and leaving easy. The scarf ties all three colours together near the face, and the small gold earrings add a touch of evening sparkle.

@@ -381,7 +381,9 @@ def виконати():
     sha = re.search(r'const ЗБІРКА_ПОКАЗУ = "([0-9a-f]{40})"', html)[1]
     (вихід / "код.txt").write_text(f'{sha} {сцена["назва"]} ПІСЛЯ {env["MODEL"]}+{env["MODEL_MOVA"]}\n', encoding="utf-8")
     код_проксі = (КОРІНЬ / "аудит/ноутбук_стенд_2/проксі_почергове.js").read_bytes()
-    результат = {"початок": datetime.now(timezone.utc).isoformat(), "sha": sha, "дерево": git("rev-parse", "HEAD").strip(),
+    початок_запису = datetime.now(timezone.utc)
+    результат = {"початок": початок_запису.isoformat(), "місцевий_початок": початок_запису.astimezone().isoformat(),
+        "sha": sha, "дерево": git("rev-parse", "HEAD").strip(),
         "сцена": сцена["назва"], "проксі_sha256": hashlib.sha256(код_проксі).hexdigest()}
     проксі = стенд = None
     початок = time.monotonic()

@@ -1,0 +1,44 @@
+── ПРОМПТ (2578 симв.) ──
+{"task": {"role": "You read the description of an outfit and list its items as data.", "rules": ["One object per item — garment, shoes, bag, accessory, jewelry — in the order of the description, with its words and hex.", "One item carries one thing — of two alternatives list the first; a note in brackets is not an item.", "Slot \"accessory\" is for an item no other slot fits.", "\"is_outfit\" says whether the description is an outfit: no — when in place of items it has a refusal, a question or a note."], "limits": ["Rely only on the input: do not invent what it does not contain.", "The answer is one JSON object following \"answer_schema\", without explanations and without ```."], "language": "English", "answer": "ITEM_LIST", "answer_schema": {"is_outfit": "yes|no", "items": [{"name": "<what the item is>", "details": "<its cut, length and fabric>", "slot": "top|bottom|dress|set|outerwear|shoes|bag|scarf|headwear|belt|tights|socks|jewelry|earrings|collar_necklace|necklace|brooch|bracelet|ring|glasses|gloves|watch|swimwear|underwear|accessory", "color_hex": "<#rrggbb or null>", "worn": "<true, or false when the description says the outfit goes without it>"}]}, "input": ["\"description\" — the outfit description"]}, "description": "A structured wool-blend coat, straight cut with a classic collar and mid-thigh length, charcoal gray (#36454F), heavy woven fabric for warmth against the frost. Underneath, a slim-fit turtleneck sweater in a soft drape, crew neck at the top and hip-length hem, slate blue (#2A3B4C), fine-knit merino wool to provide core insulation without bulk. High-waisted tailored trousers with a sharp crease, wide-leg silhouette extending to full length, black (#000000), stretch-wool twill that allows movement while resisting snow contact. Leather ankle boots with a low block heel, rounded toe and straight shaft ending just below the calf, polished dark brown (#4A2C2A), oil-tanned leather suitable for walking on slushy surfaces. A minimalist silver pendant necklace on a fine chain adds a subtle focal point near the collarbone, steering attention upward toward the face while leaving the midsection streamlined. This outfit works because the monochromatic base of black and slate creates a seamless vertical line that elongates the figure against the cold weather. The structured layers provide necessary protection from the frost and snow without adding unnecessary bulk or restricting movement for the workday. Subtle metallic accents break the dark palette just enough to keep the look professional yet intentionally understated."}
+
+── ВІДПОВІДЬ (1398 симв., 5.2 с, HTTP 200) ──
+{
+  "is_outfit": "yes",
+  "items": [
+    {
+      "name": "coated wool-blend coat",
+      "details": "straight cut with classic collar, mid-thigh length, heavy woven fabric for warmth against the frost",
+      "slot": "outerwear",
+      "color_hex": "#36454F",
+      "worn": true
+    },
+    {
+      "name": "slim-fit turtleneck sweater",
+      "details": "crew neck at top and hip-length hem, fine-knit merino wool to provide core insulation without bulk",
+      "slot": "top",
+      "color_hex": "#2A3B4C",
+      "worn": true
+    },
+    {
+      "name": "high-waisted tailored trousers",
+      "details": "sharp crease, wide-leg silhouette extending to full length, stretch-wool twill that allows movement while resisting snow contact",
+      "slot": "bottom",
+      "color_hex": "#000000",
+      "worn": true
+    },
+    {
+      "name": "leather ankle boots",
+      "details": "low block heel, rounded toe and straight shaft ending just below the calf, oil-tanned leather suitable for walking on slushy surfaces",
+      "slot": "shoes",
+      "color_hex": "#4A2C2A",
+      "worn": true
+    },
+    {
+      "name": "minimalist silver pendant necklace",
+      "details": "fine chain adding a subtle focal point near the collarbone, steering attention upward toward the face while leaving the midsection streamlined",
+      "slot": "jewelry",
+      "color_hex": "#C0C0C0",
+      "worn": true
+    }
+  ]
+}

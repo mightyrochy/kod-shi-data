@@ -1,0 +1,379 @@
+{
+  "прогін": "пр-mx3eoaej0005",
+  "ядро": true,
+  "смуга_погоди": null,
+  "вироки_ядра": [
+    {
+      "заява": "pool_coverage",
+      "взято": 11398,
+      "знято": 16127,
+      "слоти": {
+        "верх": 1995,
+        "низ": 1911,
+        "сукня": 1568,
+        "комплект": 453,
+        "верхній_шар": 1161,
+        "взуття": 2258,
+        "сумка": 899,
+        "пояс": 254,
+        "головний_убір": 180,
+        "шарф": 312,
+        "прикраси": 72,
+        "сережки": 72,
+        "намисто": 0,
+        "кольє": 78,
+        "браслет": 63,
+        "каблучка": 45,
+        "брошка": 20,
+        "волосся": 57
+      },
+      "причини": {
+        "unsupported_kind": 604,
+        "palette_dose": 5084,
+        "outside_palette_selection": 10439
+      },
+      "нестача": [
+        {
+          "слот": "намисто",
+          "є": 0,
+          "підлога": 20,
+          "причина": {
+            "catalogue_supply": 0
+          }
+        }
+      ],
+      "невідомі_межі": [
+        {
+          "поле": "смуга_погоди",
+          "скільки": 26921
+        },
+        {
+          "поле": "ошатність",
+          "скільки": 6561
+        }
+      ],
+      "рука": 1
+    },
+    {
+      "заява": "hand_2_breakage",
+      "правила": [
+        "K-PAL-18",
+        "K-REG-01"
+      ],
+      "коди": [
+        "K-PAL-18",
+        "K-REG-01"
+      ],
+      "місця": [
+        "judge"
+      ],
+      "доступні": [
+        "K-ACC-01",
+        "K-BOD-02",
+        "K-CRA-01",
+        "K-FIT-03",
+        "K-PAL-18",
+        "K-REG-01",
+        "K-SIL-03"
+      ],
+      "без_входу": {
+        "R-COL-16": "особа.бік_b.вхід: eyes_give_no_side",
+        "K-KOH-02": "сценарій.смуга_ошатності: none",
+        "K-OUT-33": "сценарій.смуга_погоди: none_or_cold_suppresses_draped",
+        "K-COL-06-M": "метал: no_self_report_no_jewellery_wish_no_undertone",
+        "K-SHO-16": "сценарій.тривалість_год|дорога_пішки_хв|поверхня: none",
+        "R-MUA-02": "сценарій.макіяж: no_makeup_advice_applies",
+        "K-MAT-03": "сценарій.смуга_погоди: none"
+      },
+      "пул": {},
+      "запит": [],
+      "рука": 2
+    },
+    {
+      "заява": "pool_coverage",
+      "взято": 11398,
+      "знято": 16127,
+      "слоти": {
+        "верх": 1995,
+        "низ": 1911,
+        "сукня": 1568,
+        "комплект": 453,
+        "верхній_шар": 1161,
+        "взуття": 2258,
+        "сумка": 899,
+        "пояс": 254,
+        "головний_убір": 180,
+        "шарф": 312,
+        "прикраси": 72,
+        "сережки": 72,
+        "намисто": 0,
+        "кольє": 78,
+        "браслет": 63,
+        "каблучка": 45,
+        "брошка": 20,
+        "волосся": 57
+      },
+      "причини": {
+        "unsupported_kind": 604,
+        "palette_dose": 5084,
+        "outside_palette_selection": 10439
+      },
+      "нестача": [
+        {
+          "слот": "намисто",
+          "є": 0,
+          "підлога": 20,
+          "причина": {
+            "catalogue_supply": 0
+          }
+        }
+      ],
+      "невідомі_межі": [
+        {
+          "поле": "смуга_погоди",
+          "скільки": 26921
+        },
+        {
+          "поле": "ошатність",
+          "скільки": 6561
+        }
+      ],
+      "рука": 2
+    },
+    {
+      "крок": "складання",
+      "збій": {
+        "вид": "інше",
+        "частина": "модель",
+        "поле": "складання",
+        "що": "answer_truncated_at_output_ceiling · max_tokens=4000",
+        "сирий": null,
+        "спроба": 1,
+        "секунди": 93,
+        "дані": null
+      },
+      "рука": 1
+    },
+    {
+      "крок": "складання",
+      "збій": {
+        "вид": "схема",
+        "частина": "розбір",
+        "поле": "outfits_wanted",
+        "що": "field outside schema",
+        "сирий": "{\n  \"version\": \"1\",\n  \"outfits\": [\n    {\n      \"id\": \"filter_and_rank\",\n      \"items\": [\n        \"#788·03\",\n        \"#195·06\",\n        \"#295·03\"\n      ],\n      \"caption\": \"Classic Monochrome Autumn: A bodycon black dress in stretch (slim fit, defined waist) anchors the look. Paired with a structured black jacket to add layers and formality. Finished with chunky black boots (#195·06) for stability and an urban edge.\",\n      \"day\": \"Autumn\",\n      \"pole\": \"filter_and_rank\"\n    },\n    {\n      \"id\": \"anchor_first\",\n      \"items\": [\n        \"#1244·02\",\n        \"#755·03\",\n        \"#83·02\",\n        \"#195·06\"\n      ],\n      \"caption\": \"Sharp Contrast Column: The focal point is a long black denim skirt (#1244·02). To balance the length, a cropped black sleeveless top (#755·03) reveals the waist. Tucked into the high-rise fitted skirt with a black leather belt (#37·08) for structure and definition.\",\n      \"day\": \"Autumn\",\n      \"pole\": \"anchor_first\"\n    },\n    {\n      \"id\": \"tonal_column\",\n      \"items\": [\n        \"#1945·01\",\n        \"#83·02\",\n        \"#195·06\"\n      ],\n      \"caption\": \"Soft Tonal Shift: A white bodycon viscose top (#1945·01) provides a clean, bright contrast against the deep black of the fitted knee-length skirt (#83·02). The monochrome palette is grounded by black leather boots (#195·06), creating a sophisticated, quiet aesthetic.\",\n      \"day\": \"Autumn\",\n      \"pole\": \"tonal_column\"\n    },\n    {\n      \"id\": \"ease_the_knot\",\n      \"items\": [\n        \"#788·03\",\n        \"#453·05\",\n        \"#196·05\"\n      ],\n      \"caption\": \"Layered Texture: The same black bodycon dress (#788·03) is styled with a knitted vest (#453·05) to add texture and warmth, replacing the jacket. A cropped black bomber jacket (#196·05) adds an athletic, relaxed layer for movement.\",\n      \"day\": \"Autumn\",\n      \"pole\": \"ease_the_knot\"\n    },\n    {\n      \"id\": \"break\",\n      \"items\": [\n        \"#295·03\",\n        \"#1070·05\",\n        \"#195·06\"\n      ],\n      \"caption\": \"Neutral Plus Accent: The beige dress (#295·03) acts as the neutral base. A mustard yellow cardigan (#1070·05) introduces a warm, analogous accent color for autumn. Black boots (#195·06) ground the outfit without competing.\",\n      \"day\": \"Autumn\",\n      \"pole\": \"break\"\n    },\n    {\n      \"id\": \"free\",\n      \"items\": [\n        \"#788·03\",\n        \"#453·05\",\n        \"#196·05\",\n        \"#267·07\",\n        \"#32·12\"\n      ],\n      \"caption\": \"Street Chic Night: The black bodycon dress (#788·03) is layered with a vest for texture. A cropped bomber jacket (#196·05) adds edge. An oversized black tote bag (#267·07) provides utility, and simple silver hoop earrings (#32·12) add metallic shine.\",\n      \"day\": \"Autumn\",\n      \"pole\": \"free\"\n    },\n    {\n      \"id\": \"free\",\n      \"items\": [\n        \"#1945·01\",\n        \"#83·02\",\n        \"#708·07\",\n        \"#37·08\"\n      ],\n      \"caption\": \"Effortless Elegance: A white bodycon top (#1945·01) pairs perfectly with a high-waisted black skirt (#83·02). The look is brightened by a light blue shoulder bag (#708·07) and defined by a thin black belt (#37·08).\",\n      \"day\": \"Autumn\",\n      \"pole\": \"free\"\n    },\n    {\n      \"id\": \"free\",\n      \"items\": [\n        \"#295·03\",\n        \"#453·05\",\n        \"#191·06\"\n      ],\n      \"caption\": \"Warm Autumn Transition: The beige dress (#295·03) is layered with a grey cardigan (#453·05) for warmth. Finished with black textile sneakers (#191·06) to keep the look casual and comfortable for walking.\",\n      \"day\": \"Autumn\",\n      \"pole\": \"free\"\n    },\n    {\n      \"id\": \"filter_and_rank\",\n      \"items\": [\n        \"#788·03\",\n        \"#196·05\",\n        \"#45·07\"\n      ],\n      \"caption\": \"The Ultimate Layer: Black bodycon dress (#788·03) as the base. Oversized black blazer (#196·05) for structure and warmth. Finished with a black crossbody bag (#45·07) for hands-free convenience.\",\n      \"day\": \"Autumn\",\n      \"pole\": \"filter_and_rank\"\n    }\n  ],\n  \"outfits_wanted\": 10,\n  \"selection_policy\": {\n    \"priority\": [\n      \"her occasion, day and intent\",\n      \"distinct outfit idea\"\n    ],\n    \"findings_are_scores\": false\n  },\n  \"pool_keys\": {\n    \"n\": \"exact item number\",\n    \"sources\": \"provenance; repeated field values and color/hex/family/L are in the same row\",\n    \"palette_branch\": \"branch for rank_facts\"\n  },\n  \"knowledge_legend\": {\n    \"unknown\": \"The value is missing. Make no claim about it.\",\n    \"uncertain\": \"Only the supplied interval or bounds are known.\",\n    \"missing_input\": \"The rule could not be applied with the available inputs.\"\n  },\n  \"poles\": [\n    {\n      \"id\": \"filter_and_rank\",\n      \"idea\": \"Build an outfit from high-ranked candidates across the relevant kinds, taking the known conditions of her day into account.\"\n    },\n    {\n      \"id\": \"anchor_first\",\n      \"idea\": \"Build the outfit around the most striking item in this pool.\"\n    },\n    {\n      \"id\": \"tonal_column\",\n      \"idea\": \"Build a coherent column of close tones and let texture sustain it.\"\n    },\n    {\n      \"id\": \"ease_the_knot\",\n      \"idea\": \"Keep an outfit idea and solve its tightest spot by changing an item within that kind.\"\n    },\n    {\n      \"id\": \"free\",\n      \"idea\": \"Use your own distinct ideas and caption each one so that its idea shows.\",\n      \"outfits\": 6\n    }\n  ],\n  \"poles_unavailable\": [\n    \"break\"\n  ],\n  \"style_rules\": [\n    {\n      \"id\": \"K-KOH-08\",\n      \"missing_input\": \"чужий_колір\",\n      \"origin\": \"unknown\"\n    },\n    {\n      \"id\": \"K-SHO-16\",\n      \"missing_input\": \"пішки_хв\",\n      \"origin\": \"unknown\"\n    },\n    {\n      \"id\": \"K-WEA-06\",\n      \"missing_input\": \"опади, смуга_погоди\",\n      \"origin\": \"unknown\"\n    },\n    {\n      \"id\": \"K-KOH-07\",\n      \"missing_input\": \"ошатність\",\n      \"origin\": \"unknown\"\n    },\n    {\n      \"id\": \"K-MAT-03\",\n      \"missing_input\": \"смуга_погоди\",\n      \"origin\": \"unknown\"\n    },\n    {\n      \"id\": \"K-WEA-01\",\n      \"missing_input\": \"смуга_погоди\",\n      \"origin\": \"unknown\"\n    },\n    {\n      \"id\": \"K-WEA-07\",\n      \"missing_input\": \"смуга_погоди\",\n      \"origin\": \"unknown\"\n    },\n    {\n      \"id\": \"K-BOD-02\",\n      \"missing_input\": \"крій\",\n      \"origin\": \"unknown\"\n    },\n    {\n      \"id\": \"K-BOD-05\",\n      \"rule\": \"Report supported body measurements without assuming a vertical proportion norm.\",\n      \"origin\": \"unknown\"\n    },\n    {\n      \"id\": \"R-CHEV-08\",\n      \"missing_input\": \"мета або мета_зони\",\n      \"origin\": \"unknown\"\n    },\n    {\n      \"id\": \"K-OUT-02\",\n      \"missing_input\": \"довжина_рівень або довжина_виробу\",\n      \"origin\": \"unknown\"\n    },\n    {\n      \"id\": \"K-OUT-03\",\n      \"missing_input\": \"довжина_виробу_см, довжина_виробу_точка\",\n      \"origin\": \"unknown\"\n    },\n    {\n      \"id\": \"K-OUT-04\",\n      \"missing_input\": \"довжина_виробу_см, довжина_виробу_точка\",\n      \"origin\": \"unknown\"\n    },\n    {\n      \"id\": \"K-OUT-43\",\n      \"missing_input\": \"довжина_виробу_см, довжина_виробу_точка\",\n      \"origin\": \"unknown\"\n    },\n    {\n      \"id\": \"K-SIL-01\",\n      \"missing_input\": \"крій\",\n      \"origin\": \"unknown\"\n    },\n    {\n      \"id\": \"K-COL-10\",\n      \"missing_input\": \"колір, візерунок\",\n      \"origin\": \"unknown\"\n    },\n    {\n      \"id\": \"K-COL-02\",\n      \"missing_input\": \"площа\",\n      \"origin\": \"unknown\"\n    },\n    {\n      \"id\": \"K-PAL-11\",\n      \"missing_input\": \"метал\",\n      \"origin\": \"unknown\"\n    }\n  ],\n  \"occasion_rules\": [\n    \"K-KOH-08\",\n    \"K-KOH-07\"\n  ],\n  \"kind_notes\": {\n    \"top\": 9,\n    \"bottom\": 9,\n    \"dress\": 10,\n    \"set\": 6,\n    \"outerwear\": 19,\n    \"shoes\": 22,\n    \"bag\": 20,\n    \"belt\": 8,\n    \"headwear\": 4,\n    \"scarf\": 10,\n    \"jewelry\": 4,\n    \"earrings\": 14,\n    \"necklace\": 4,\n    \"bracelet\": 3,\n    \"ring\": 4,\n    \"brooch\": 5,\n    \"hair\": 4\n  }\n}",
+        "спроба": 1,
+        "секунди": null,
+        "дані": null
+      },
+      "рука": 2
+    },
+    {
+      "заява": "outfit_judged",
+      "образ": "р3-без_коду-1",
+      "склад": [
+        "о1",
+        "о2",
+        "о3",
+        "о4"
+      ],
+      "рука": 3
+    },
+    {
+      "заява": "description_not_outfit",
+      "повтор": 1,
+      "рука": 4
+    },
+    {
+      "крок": "складання",
+      "збій": {
+        "вид": "схема",
+        "частина": "розбір",
+        "поле": "anchor_first.items",
+        "що": "missing dress, set, or top and bottom",
+        "сирий": null,
+        "спроба": 2,
+        "секунди": null,
+        "дані": null
+      },
+      "рука": 1
+    },
+    {
+      "крок": "складання",
+      "збій": {
+        "вид": "схема",
+        "частина": "розбір",
+        "поле": "tonal_column.items",
+        "що": "too many items of kind belt",
+        "сирий": null,
+        "спроба": 2,
+        "секунди": null,
+        "дані": null
+      },
+      "рука": 1
+    },
+    {
+      "крок": "складання",
+      "збій": {
+        "вид": "схема",
+        "частина": "розбір",
+        "поле": "ease_the_knot.deliberate",
+        "що": "item outside outfit",
+        "сирий": "{\n  \"version\": \"1\",\n  \"outfits\": [\n    {\n      \"id\": \"filter_and_rank\",\n      \"items\": [\"#198·01\", \"#175·03\", \"#319·06\", \"#341·07\"],\n      \"caption\": \"A sleek, monochromatic core in black viscose blouse and wool skirt, grounded by sturdy leather boots and a protective leather shoulder bag. The outfit balances the 'deep' value axis with high-quality fabrics suited for autumn.\",\n      \"day\": \"Autumn, neutral day\",\n      \"pole\": \"filter_and_rank\",\n      \"deliberate\": [],\n      \"done\": [],\n      \"worn\": []\n    },\n    {\n      \"id\": \"anchor_first\",\n      \"items\": [\"#198·01\", \"#487·06\", \"#352·07\", \"#246·08\"],\n      \"caption\": \"The black tulle top with embroidery serves as the visual anchor, paired with classic black suede ankle boots. A chocolate-brown shoulder bag adds warmth and contrast, while a dark grey belt cinches the waist to define the silhouette against the soft top.\",\n      \"day\": \"Autumn, casual/semi-formal day\",\n      \"pole\": \"anchor_first\",\n      \"deliberate\": [],\n      \"done\": [],\n      \"worn\": []\n    },\n    {\n      \"id\": \"tonal_column\",\n      \"items\": [\"#193·01\", \"#825·02\", \"#681·06\", \"#187·08\", \"#240·08\", \"#28·10\"],\n      \"caption\": \"A sophisticated tonal column of black: silk blouse, straight wool skirt, suede ankle boots, and a black leather crossbody bag. A dark grey belt adds subtle texture variation without breaking the monochrome flow.\",\n      \"day\": \"Autumn, professional day\",\n      \"pole\": \"tonal_column\",\n      \"deliberate\": [],\n      \"done\": [],\n      \"worn\": []\n    },\n    {\n      \"id\": \"ease_the_knot\",\n      \"items\": [\"#193·01\", \"#825·02\", \"#681·06\", \"#341·07\"],\n      \"caption\": \"Solving the lack of outerwear by layering a black wool blazer over the silk blouse and skirt ensemble. This adds structure and warmth, elevating the simple base into a complete office-ready look.\",\n      \"day\": \"Autumn, cool weather day\",\n      \"pole\": \"ease_the_knot\",\n      \"deliberate\": [\n        {\n          \"item\": \"#211·05\",\n          \"why\": \"Adding a structured blazer is necessary to define the 'outerwear' layer for autumn evenings or air-conditioned interiors, as the base set (top/skirt) alone feels too light.\"\n        }\n      ],\n      \"done\": [],\n      \"worn\": []\n    },\n    {\n      \"id\": \"break\",\n      \"items\": [\"#175·03\", \"#487·06\", \"#280·07\"],\n      \"caption\": \"A bold break from the strict black palette using the only available dark olive dress. This monochromatic earth-tone outfit provides a fresh, organic feel suitable for autumn walks.\",\n      \"day\": \"Autumn, outdoor day\",\n      \"pole\": \"break\",\n      \"deliberate\": [],\n      \"done\": [],\n      \"worn\": []\n    },\n    {\n      \"id\": \"free_1\",\n      \"items\": [\"#375·01\", \"#909·02\", \"#487·06\"],\n      \"caption\": \"A sophisticated 'coffee table' palette: Taupe wool sweater over black stretchy trousers. The combination of soft knit texture and sleek leather shoes creates an effortless yet polished autumn look.\",\n      \"day\": \"Autumn, weekend day\",\n      \"pole\": \"free\",\n      \"deliberate\": [],\n      \"done\": [],\n      \"worn\": []\n    },\n    {\n      \"id\": \"free_2\",\n      \"items\": [\"#193·01\", \"#41·02\", \"#681·06\"],\n      \"caption\": \"An intellectual minimalist look: Black satin blouse tucked into wide-leg grey wool trousers. The elongated silhouette and neutral tones create a timeless, sophisticated aesthetic for a city day.\",\n      \"day\": \"Autumn, creative work day\",\n      \"pole\": \"free\",\n      \"deliberate\": [],\n      \"done\": [],\n      \"worn\": []\n    },\n    {\n      \"id\": \"free_3\",\n      \"items\": [\"#175·03\", \"#487·06\", \"#280·07\"],\n      \"caption\": \"A relaxed monochrome ensemble in black. The knit sweater offers comfort for layering, paired with wide-leg trousers for ease of movement and a sleek leather bag to maintain polish.\",\n      \"day\": \"Autumn, travel day\",\n      \"pole\": \"free\",\n      \"deliberate\": [],\n      \"done\": [],\n      \"worn\": []\n    },\n    {\n      \"id\": \"free_4\",\n      \"items\": [\"#193·01\", \"#825·02\", \"#681·06\", \"#102·10\"],\n      \"caption\": \"Refining the classic black suit with a cashmere scarf in dark brown. The warm tones of the accessory soften the coolness of the wool and leather, adding depth to the monochrome outfit.\",\n      \"day\": \"Autumn, evening dinner\",\n      \"pole\": \"free\",\n      \"deliberate\": [],\n      \"done\": [],\n      \"worn\": []\n    },\n    {\n      \"id\": \"free_5\",\n      \"items\": [\"#375·01\", \"#909·02\", \"#487·06\"],\n      \"caption\": \"A warm, textured autumn look combining the taupe knit top with grey wool pants. The earthy tones complement the 'deep' value axis of the person's palette while offering practical warmth.\",\n      \"day\": \"Autumn, cool weather day\",\n      \"pole\": \"free\",\n      \"deliberate\": [],\n      \"done\": [],\n      \"worn\": []\n    }\n  ],\n  \"needed\": [\n    {\n      \"kind\": \"outerwear\",\n      \"description\": \"A long coat or parka to provide full-length coverage and maximum warmth for outdoor autumn activities.\",\n      \"type\": \"long_oversized\",\n      \"color\": \"chocolate #2e1b22\",\n      \"fabric\": \"wool blend\"\n    },\n    {\n      \"kind\": \"outerwear\",\n      \"description\": \"A lighter jacket for transitional weather moments.\",\n      \"type\": \"blazer_short\",\n      \"color\": \"chocolate #2e1b22\",\n      \"fabric\": \"wool\"\n    },\n    {\n      \"kind\": \"beads\",\n      \"description\": \"Necklace or bracelet to add subtle jewelry interest, as the category is currently empty in the pool.\",\n      \"type\": \"chain_simple\",\n      \"color\": \"gold\",\n      \"fabric\": \"metal\"\n    }\n  ],\n  \"chosen\": []\n}",
+        "спроба": 2,
+        "секунди": null,
+        "дані": null
+      },
+      "рука": 1
+    },
+    {
+      "крок": "складання",
+      "збій": {
+        "вид": "схема",
+        "частина": "розбір",
+        "поле": "needed[0].color",
+        "що": "expected string",
+        "сирий": "{\n  \"version\": \"1\",\n  \"outfits\": [\n    {\n      \"id\": \"filter_and_rank_01\",\n      \"items\": [\n        \"#1968·01\",\n        \"#1945·01\",\n        \"#83·02\",\n        \"#191·06\",\n        \"#45·07\"\n      ],\n      \"caption\": \"A monochromatic core of deep neutrals anchored by the high-ranked black top #1968·01 and black skirt #83·02, softened by the white tee for layering potential, finished with practical black sneakers and a black crossbody bag.\",\n      \"day\": \"Autumn Day (Unknown Occasion)\",\n      \"pole\": \"filter_and_rank\",\n      \"deliberate\": [],\n      \"done\": [],\n      \"worn\": []\n    },\n    {\n      \"id\": \"anchor_first_01\",\n      \"items\": [\n        \"#380·04\",\n        \"#295·03\",\n        \"#197·06\",\n        \"#129·07\"\n      ],\n      \"caption\": \"The striking pink-toned tailored suit #380·04 acts as the focal anchor, paired with a beige slip dress for an unexpected textural mix, black sneakers for grounding, and a black crossbody bag.\",\n      \"day\": \"Autumn Day (Unknown Occasion)\",\n      \"pole\": \"anchor_first\",\n      \"deliberate\": [\n        {\n          \"item\": \"#380·04\",\n          \"why\": \"Chosen as the anchor despite unknown specific color value, relying on its dominant status and formality to define the outfit's tone.\",\n          \"finding\": \"anchoring_element\"\n        }\n      ],\n      \"done\": [],\n      \"worn\": []\n    },\n    {\n      \"id\": \"tonal_column_01\",\n      \"items\": [\n        \"#788·03\",\n        \"#1945·01\",\n        \"#83·02\",\n        \"#191·06\"\n      ],\n      \"caption\": \"A tonal column built on varying shades of black: the bodycon dress #788·03 paired with the white tee for a layered look over the fitted skirt base, complemented by black sneakers and a black crossbody bag.\",\n      \"day\": \"Autumn Day (Unknown Occasion)\",\n      \"pole\": \"tonal_column\",\n      \"deliberate\": [],\n      \"done\": [],\n      \"worn\": []\n    },\n    {\n      \"id\": \"ease_the_knot_01\",\n      \"items\": [\n        \"#457·03\",\n        \"#1945·01\",\n        \"#83·02\",\n        \"#191·06\"\n      ],\n      \"caption\": \"A solution to balancing formality with comfort: the chic black satin dress #457·03 is paired with casual white tee layers and practical black sneakers, keeping the monochromatic theme intact.\",\n      \"day\": \"Autumn Day (Unknown Occasion)\",\n      \"pole\": \"ease_the_knot\",\n      \"deliberate\": [\n        {\n          \"item\": \"#457·03\",\n          \"why\": \"Satin fabric adds a formal touch suitable for the 'unknown' goal while maintaining a neutral palette.\",\n          \"finding\": \"texture_balance\"\n        }\n      ],\n      \"done\": [],\n      \"worn\": []\n    },\n    {\n      \"id\": \"free_01\",\n      \"items\": [\n        \"#755·03\",\n        \"#1945·01\",\n        \"#83·02\",\n        \"#191·06\"\n      ],\n      \"caption\": \"A sleek, all-black ensemble featuring the sleeveless fitted dress #755·03, emphasizing silhouette and structure over fabric weight, finished with black sneakers for movement.\",\n      \"day\": \"Autumn Day (Unknown Occasion)\",\n      \"pole\": \"free\",\n      \"deliberate\": [\n        {\n          \"item\": \"#755·03\",\n          \"why\": \"Selected for its distinct 'without sleeves' attribute and polyester fabric which contrasts with the wool/cotton alternatives in the pool.\",\n          \"finding\": \"attribute_distinction\"\n        }\n      ],\n      \"done\": [],\n      \"worn\": []\n    },\n    {\n      \"id\": \"free_02\",\n      \"items\": [\n        \"#1363·03\",\n        \"#1945·01\",\n        \"#83·02\",\n        \"#191·06\"\n      ],\n      \"caption\": \"An a-line silhouette approach using the white dress #1363·03 to break the monochrome dominance while keeping the surrounding items in neutral tones for harmony.\",\n      \"day\": \"Autumn Day (Unknown Occasion)\",\n      \"pole\": \"free\",\n      \"deliberate\": [\n        {\n          \"item\": \"#1363·03\",\n          \"why\": \"White dress provides a visual break from the heavy neutrals while maintaining harmony through lightness.\",\n          \"finding\": \"visual_break\"\n        }\n      ],\n      \"done\": [],\n      \"worn\": []\n    },\n    {\n      \"id\": \"free_03\",\n      \"items\": [\n        \"#197·04\",\n        \"#295·03\",\n        \"#83·02\",\n        \"#191·06\"\n      ],\n      \"caption\": \"A cozy knitset approach featuring the bodycon black sweater suit #197·04, layered with a beige slip dress underneath for texture play and warmth.\",\n      \"day\": \"Autumn Day (Unknown Occasion)\",\n      \"pole\": \"free\",\n      \"deliberate\": [\n        {\n          \"item\": \"#197·04\",\n          \"why\": \"Knit suit offers a soft, textured alternative to the slick satin and polyester options.\",\n          \"finding\": \"texture_contrast\"\n        }\n      ],\n      \"done\": [],\n      \"worn\": []\n    },\n    {\n      \"id\": \"free_04\",\n      \"items\": [\n        \"#50·04\",\n        \"#295·03\",\n        \"#83·02\",\n        \"#191·06\"\n      ],\n      \"caption\": \"A relaxed everyday look with the black casual suit #50·04, utilizing the beige slip dress for a softer silhouette and black sneakers for an effortless vibe.\",\n      \"day\": \"Autumn Day (Unknown Occasion)\",\n      \"pole\": \"free\",\n      \"deliberate\": [],\n      \"done\": [],\n      \"worn\": []\n    },\n    {\n      \"id\": \"free_05\",\n      \"items\": [\n        \"#1244·02\",\n        \"#1945·01\",\n        \"#83·02\",\n        \"#191·06\"\n      ],\n      \"caption\": \"A denim-based alternative using dark wash straight jeans #1244·02 as a bottom, paired with the white tee for a casual yet put-together autumn look.\",\n      \"day\": \"Autumn Day (Unknown Occasion)\",\n      \"pole\": \"free\",\n      \"deliberate\": [\n        {\n          \"item\": \"#1244·02\",\n          \"why\": \"Denim offers a durable, casual fabric contrast to the dresses and knits available.\",\n          \"finding\": \"fabric_alternative\"\n        }\n      ],\n      \"done\": [],\n      \"worn\": []\n    },\n    {\n      \"id\": \"free_06\",\n      \"items\": [\n        \"#1145·03\",\n        \"#1945·01\",\n        \"#83·02\",\n        \"#191·06\"\n      ],\n      \"caption\": \"An earthy-toned knit bodycon dress #1145·03 in golden/light grayish brown, offering a warm neutral alternative to the strict blacks and whites of the pool.\",\n      \"day\": \"Autumn Day (Unknown Occasion)\",\n      \"pole\": \"free\",\n      \"deliberate\": [\n        {\n          \"item\": \"#1145·03\",\n          \"why\": \"The warm brownish tones complement the autumn season and palette window.\",\n          \"finding\": \"seasonal_harmony\"\n        }\n      ],\n      \"done\": [],\n      \"worn\": []\n    }\n  ],\n  \"needed\": [\n    {\n      \"kind\": \"beads\",\n      \"description\": \"No bead items found in the pool.\",\n      \"type\": \"missing_input\",\n      \"color\": null,\n      \"fabric\": null\n    },\n    {\n      \"kind\": \"coat\",\n      \"description\": \"Outerwear is represented by coats/jackets, but no specific 'coat' kind is requested in limited list, relying on selected outerwear items.\",\n      \"type\": \"substitution\",\n      \"color\": \"black/chocolate/brown\",\n      \"fabric\": \"wool/nylon/alpaca\"\n    }\n  ],\n  \"chosen\": [\n    {\n      \"id\": \"#1968·01\",\n      \"why\": \"High-ranked black bodysuit, excellent layering piece.\"\n    },\n    {\n      \"id\": \"#788·03\",\n      \"why\": \"Black bodycon dress, fits silhouette well.\"\n    }\n  ]\n}",
+        "спроба": 2,
+        "секунди": null,
+        "дані": null
+      },
+      "рука": 2
+    },
+    {
+      "заява": "description_not_outfit",
+      "повтор": 2,
+      "рука": 4
+    },
+    {
+      "рука": 1,
+      "збій": {
+        "вид": "схема",
+        "частина": "розбір",
+        "поле": "ease_the_knot.deliberate",
+        "що": "item outside outfit",
+        "сирий": "{\n  \"version\": \"1\",\n  \"outfits\": [\n    {\n      \"id\": \"filter_and_rank\",\n      \"items\": [\"#198·01\", \"#175·03\", \"#319·06\", \"#341·07\"],\n      \"caption\": \"A sleek, monochromatic core in black viscose blouse and wool skirt, grounded by sturdy leather boots and a protective leather shoulder bag. The outfit balances the 'deep' value axis with high-quality fabrics suited for autumn.\",\n      \"day\": \"Autumn, neutral day\",\n      \"pole\": \"filter_and_rank\",\n      \"deliberate\": [],\n      \"done\": [],\n      \"worn\": []\n    },\n    {\n      \"id\": \"anchor_first\",\n      \"items\": [\"#198·01\", \"#487·06\", \"#352·07\", \"#246·08\"],\n      \"caption\": \"The black tulle top with embroidery serves as the visual anchor, paired with classic black suede ankle boots. A chocolate-brown shoulder bag adds warmth and contrast, while a dark grey belt cinches the waist to define the silhouette against the soft top.\",\n      \"day\": \"Autumn, casual/semi-formal day\",\n      \"pole\": \"anchor_first\",\n      \"deliberate\": [],\n      \"done\": [],\n      \"worn\": []\n    },\n    {\n      \"id\": \"tonal_column\",\n      \"items\": [\"#193·01\", \"#825·02\", \"#681·06\", \"#187·08\", \"#240·08\", \"#28·10\"],\n      \"caption\": \"A sophisticated tonal column of black: silk blouse, straight wool skirt, suede ankle boots, and a black leather crossbody bag. A dark grey belt adds subtle texture variation without breaking the monochrome flow.\",\n      \"day\": \"Autumn, professional day\",\n      \"pole\": \"tonal_column\",\n      \"deliberate\": [],\n      \"done\": [],\n      \"worn\": []\n    },\n    {\n      \"id\": \"ease_the_knot\",\n      \"items\": [\"#193·01\", \"#825·02\", \"#681·06\", \"#341·07\"],\n      \"caption\": \"Solving the lack of outerwear by layering a black wool blazer over the silk blouse and skirt ensemble. This adds structure and warmth, elevating the simple base into a complete office-ready look.\",\n      \"day\": \"Autumn, cool weather day\",\n      \"pole\": \"ease_the_knot\",\n      \"deliberate\": [\n        {\n          \"item\": \"#211·05\",\n          \"why\": \"Adding a structured blazer is necessary to define the 'outerwear' layer for autumn evenings or air-conditioned interiors, as the base set (top/skirt) alone feels too light.\"\n        }\n      ],\n      \"done\": [],\n      \"worn\": []\n    },\n    {\n      \"id\": \"break\",\n      \"items\": [\"#175·03\", \"#487·06\", \"#280·07\"],\n      \"caption\": \"A bold break from the strict black palette using the only available dark olive dress. This monochromatic earth-tone outfit provides a fresh, organic feel suitable for autumn walks.\",\n      \"day\": \"Autumn, outdoor day\",\n      \"pole\": \"break\",\n      \"deliberate\": [],\n      \"done\": [],\n      \"worn\": []\n    },\n    {\n      \"id\": \"free_1\",\n      \"items\": [\"#375·01\", \"#909·02\", \"#487·06\"],\n      \"caption\": \"A sophisticated 'coffee table' palette: Taupe wool sweater over black stretchy trousers. The combination of soft knit texture and sleek leather shoes creates an effortless yet polished autumn look.\",\n      \"day\": \"Autumn, weekend day\",\n      \"pole\": \"free\",\n      \"deliberate\": [],\n      \"done\": [],\n      \"worn\": []\n    },\n    {\n      \"id\": \"free_2\",\n      \"items\": [\"#193·01\", \"#41·02\", \"#681·06\"],\n      \"caption\": \"An intellectual minimalist look: Black satin blouse tucked into wide-leg grey wool trousers. The elongated silhouette and neutral tones create a timeless, sophisticated aesthetic for a city day.\",\n      \"day\": \"Autumn, creative work day\",\n      \"pole\": \"free\",\n      \"deliberate\": [],\n      \"done\": [],\n      \"worn\": []\n    },\n    {\n      \"id\": \"free_3\",\n      \"items\": [\"#175·03\", \"#487·06\", \"#280·07\"],\n      \"caption\": \"A relaxed monochrome ensemble in black. The knit sweater offers comfort for layering, paired with wide-leg trousers for ease of movement and a sleek leather bag to maintain polish.\",\n      \"day\": \"Autumn, travel day\",\n      \"pole\": \"free\",\n      \"deliberate\": [],\n      \"done\": [],\n      \"worn\": []\n    },\n    {\n      \"id\": \"free_4\",\n      \"items\": [\"#193·01\", \"#825·02\", \"#681·06\", \"#102·10\"],\n      \"caption\": \"Refining the classic black suit with a cashmere scarf in dark brown. The warm tones of the accessory soften the coolness of the wool and leather, adding depth to the monochrome outfit.\",\n      \"day\": \"Autumn, evening dinner\",\n      \"pole\": \"free\",\n      \"deliberate\": [],\n      \"done\": [],\n      \"worn\": []\n    },\n    {\n      \"id\": \"free_5\",\n      \"items\": [\"#375·01\", \"#909·02\", \"#487·06\"],\n      \"caption\": \"A warm, textured autumn look combining the taupe knit top with grey wool pants. The earthy tones complement the 'deep' value axis of the person's palette while offering practical warmth.\",\n      \"day\": \"Autumn, cool weather day\",\n      \"pole\": \"free\",\n      \"deliberate\": [],\n      \"done\": [],\n      \"worn\": []\n    }\n  ],\n  \"needed\": [\n    {\n      \"kind\": \"outerwear\",\n      \"description\": \"A long coat or parka to provide full-length coverage and maximum warmth for outdoor autumn activities.\",\n      \"type\": \"long_oversized\",\n      \"color\": \"chocolate #2e1b22\",\n      \"fabric\": \"wool blend\"\n    },\n    {\n      \"kind\": \"outerwear\",\n      \"description\": \"A lighter jacket for transitional weather moments.\",\n      \"type\": \"blazer_short\",\n      \"color\": \"chocolate #2e1b22\",\n      \"fabric\": \"wool\"\n    },\n    {\n      \"kind\": \"beads\",\n      \"description\": \"Necklace or bracelet to add subtle jewelry interest, as the category is currently empty in the pool.\",\n      \"type\": \"chain_simple\",\n      \"color\": \"gold\",\n      \"fabric\": \"metal\"\n    }\n  ],\n  \"chosen\": []\n}",
+        "спроба": 2,
+        "секунди": null,
+        "дані": null
+      }
+    },
+    {
+      "рука": 2,
+      "збій": {
+        "вид": "схема",
+        "частина": "розбір",
+        "поле": "needed[0].color",
+        "що": "expected string",
+        "сирий": "{\n  \"version\": \"1\",\n  \"outfits\": [\n    {\n      \"id\": \"filter_and_rank_01\",\n      \"items\": [\n        \"#1968·01\",\n        \"#1945·01\",\n        \"#83·02\",\n        \"#191·06\",\n        \"#45·07\"\n      ],\n      \"caption\": \"A monochromatic core of deep neutrals anchored by the high-ranked black top #1968·01 and black skirt #83·02, softened by the white tee for layering potential, finished with practical black sneakers and a black crossbody bag.\",\n      \"day\": \"Autumn Day (Unknown Occasion)\",\n      \"pole\": \"filter_and_rank\",\n      \"deliberate\": [],\n      \"done\": [],\n      \"worn\": []\n    },\n    {\n      \"id\": \"anchor_first_01\",\n      \"items\": [\n        \"#380·04\",\n        \"#295·03\",\n        \"#197·06\",\n        \"#129·07\"\n      ],\n      \"caption\": \"The striking pink-toned tailored suit #380·04 acts as the focal anchor, paired with a beige slip dress for an unexpected textural mix, black sneakers for grounding, and a black crossbody bag.\",\n      \"day\": \"Autumn Day (Unknown Occasion)\",\n      \"pole\": \"anchor_first\",\n      \"deliberate\": [\n        {\n          \"item\": \"#380·04\",\n          \"why\": \"Chosen as the anchor despite unknown specific color value, relying on its dominant status and formality to define the outfit's tone.\",\n          \"finding\": \"anchoring_element\"\n        }\n      ],\n      \"done\": [],\n      \"worn\": []\n    },\n    {\n      \"id\": \"tonal_column_01\",\n      \"items\": [\n        \"#788·03\",\n        \"#1945·01\",\n        \"#83·02\",\n        \"#191·06\"\n      ],\n      \"caption\": \"A tonal column built on varying shades of black: the bodycon dress #788·03 paired with the white tee for a layered look over the fitted skirt base, complemented by black sneakers and a black crossbody bag.\",\n      \"day\": \"Autumn Day (Unknown Occasion)\",\n      \"pole\": \"tonal_column\",\n      \"deliberate\": [],\n      \"done\": [],\n      \"worn\": []\n    },\n    {\n      \"id\": \"ease_the_knot_01\",\n      \"items\": [\n        \"#457·03\",\n        \"#1945·01\",\n        \"#83·02\",\n        \"#191·06\"\n      ],\n      \"caption\": \"A solution to balancing formality with comfort: the chic black satin dress #457·03 is paired with casual white tee layers and practical black sneakers, keeping the monochromatic theme intact.\",\n      \"day\": \"Autumn Day (Unknown Occasion)\",\n      \"pole\": \"ease_the_knot\",\n      \"deliberate\": [\n        {\n          \"item\": \"#457·03\",\n          \"why\": \"Satin fabric adds a formal touch suitable for the 'unknown' goal while maintaining a neutral palette.\",\n          \"finding\": \"texture_balance\"\n        }\n      ],\n      \"done\": [],\n      \"worn\": []\n    },\n    {\n      \"id\": \"free_01\",\n      \"items\": [\n        \"#755·03\",\n        \"#1945·01\",\n        \"#83·02\",\n        \"#191·06\"\n      ],\n      \"caption\": \"A sleek, all-black ensemble featuring the sleeveless fitted dress #755·03, emphasizing silhouette and structure over fabric weight, finished with black sneakers for movement.\",\n      \"day\": \"Autumn Day (Unknown Occasion)\",\n      \"pole\": \"free\",\n      \"deliberate\": [\n        {\n          \"item\": \"#755·03\",\n          \"why\": \"Selected for its distinct 'without sleeves' attribute and polyester fabric which contrasts with the wool/cotton alternatives in the pool.\",\n          \"finding\": \"attribute_distinction\"\n        }\n      ],\n      \"done\": [],\n      \"worn\": []\n    },\n    {\n      \"id\": \"free_02\",\n      \"items\": [\n        \"#1363·03\",\n        \"#1945·01\",\n        \"#83·02\",\n        \"#191·06\"\n      ],\n      \"caption\": \"An a-line silhouette approach using the white dress #1363·03 to break the monochrome dominance while keeping the surrounding items in neutral tones for harmony.\",\n      \"day\": \"Autumn Day (Unknown Occasion)\",\n      \"pole\": \"free\",\n      \"deliberate\": [\n        {\n          \"item\": \"#1363·03\",\n          \"why\": \"White dress provides a visual break from the heavy neutrals while maintaining harmony through lightness.\",\n          \"finding\": \"visual_break\"\n        }\n      ],\n      \"done\": [],\n      \"worn\": []\n    },\n    {\n      \"id\": \"free_03\",\n      \"items\": [\n        \"#197·04\",\n        \"#295·03\",\n        \"#83·02\",\n        \"#191·06\"\n      ],\n      \"caption\": \"A cozy knitset approach featuring the bodycon black sweater suit #197·04, layered with a beige slip dress underneath for texture play and warmth.\",\n      \"day\": \"Autumn Day (Unknown Occasion)\",\n      \"pole\": \"free\",\n      \"deliberate\": [\n        {\n          \"item\": \"#197·04\",\n          \"why\": \"Knit suit offers a soft, textured alternative to the slick satin and polyester options.\",\n          \"finding\": \"texture_contrast\"\n        }\n      ],\n      \"done\": [],\n      \"worn\": []\n    },\n    {\n      \"id\": \"free_04\",\n      \"items\": [\n        \"#50·04\",\n        \"#295·03\",\n        \"#83·02\",\n        \"#191·06\"\n      ],\n      \"caption\": \"A relaxed everyday look with the black casual suit #50·04, utilizing the beige slip dress for a softer silhouette and black sneakers for an effortless vibe.\",\n      \"day\": \"Autumn Day (Unknown Occasion)\",\n      \"pole\": \"free\",\n      \"deliberate\": [],\n      \"done\": [],\n      \"worn\": []\n    },\n    {\n      \"id\": \"free_05\",\n      \"items\": [\n        \"#1244·02\",\n        \"#1945·01\",\n        \"#83·02\",\n        \"#191·06\"\n      ],\n      \"caption\": \"A denim-based alternative using dark wash straight jeans #1244·02 as a bottom, paired with the white tee for a casual yet put-together autumn look.\",\n      \"day\": \"Autumn Day (Unknown Occasion)\",\n      \"pole\": \"free\",\n      \"deliberate\": [\n        {\n          \"item\": \"#1244·02\",\n          \"why\": \"Denim offers a durable, casual fabric contrast to the dresses and knits available.\",\n          \"finding\": \"fabric_alternative\"\n        }\n      ],\n      \"done\": [],\n      \"worn\": []\n    },\n    {\n      \"id\": \"free_06\",\n      \"items\": [\n        \"#1145·03\",\n        \"#1945·01\",\n        \"#83·02\",\n        \"#191·06\"\n      ],\n      \"caption\": \"An earthy-toned knit bodycon dress #1145·03 in golden/light grayish brown, offering a warm neutral alternative to the strict blacks and whites of the pool.\",\n      \"day\": \"Autumn Day (Unknown Occasion)\",\n      \"pole\": \"free\",\n      \"deliberate\": [\n        {\n          \"item\": \"#1145·03\",\n          \"why\": \"The warm brownish tones complement the autumn season and palette window.\",\n          \"finding\": \"seasonal_harmony\"\n        }\n      ],\n      \"done\": [],\n      \"worn\": []\n    }\n  ],\n  \"needed\": [\n    {\n      \"kind\": \"beads\",\n      \"description\": \"No bead items found in the pool.\",\n      \"type\": \"missing_input\",\n      \"color\": null,\n      \"fabric\": null\n    },\n    {\n      \"kind\": \"coat\",\n      \"description\": \"Outerwear is represented by coats/jackets, but no specific 'coat' kind is requested in limited list, relying on selected outerwear items.\",\n      \"type\": \"substitution\",\n      \"color\": \"black/chocolate/brown\",\n      \"fabric\": \"wool/nylon/alpaca\"\n    }\n  ],\n  \"chosen\": [\n    {\n      \"id\": \"#1968·01\",\n      \"why\": \"High-ranked black bodysuit, excellent layering piece.\"\n    },\n    {\n      \"id\": \"#788·03\",\n      \"why\": \"Black bodycon dress, fits silhouette well.\"\n    }\n  ]\n}",
+        "спроба": 2,
+        "секунди": null,
+        "дані": null
+      }
+    },
+    {
+      "рука": 4,
+      "збій": {
+        "вид": "не_образ",
+        "частина": "розбір",
+        "поле": "is_outfit",
+        "що": "the list model says the description is not an outfit",
+        "сирий": "{\"is_outfit\": \"no\", \"items\": []}",
+        "спроба": 1,
+        "секунди": null,
+        "дані": null
+      }
+    }
+  ],
+  "картки": [
+    {
+      "рука": 3,
+      "збій": false,
+      "вирок": "р3-без_коду-1",
+      "речі": [
+        {
+          "назва": "Гольф",
+          "слот": "верх",
+          "id": "о1"
+        },
+        {
+          "назва": "Штани вільного крою",
+          "слот": "низ",
+          "id": "о2"
+        },
+        {
+          "назва": "Лофери",
+          "слот": "взуття",
+          "id": "о3"
+        },
+        {
+          "назва": "Сережки-кільця",
+          "слот": "сережки",
+          "id": "о4"
+        }
+      ],
+      "текст": "Пояснення до цього образу недоступне: відповідь не вдалось прочитати. Спробуй зібрати ще раз.\nЯк це носити\nСпробуй трохи заправити облягаючий силует гольфу у високу талію штанів вільного крою, щоб підкреслити твою талію.\nРозглянь можливість замінити лофери з гладкої шкіри валнат на замшу або оксамит приглушеного тону, якщо ти хочеш пом’якшити загальний образ перед тим, як додати прикраси.\nАбо додати картинку вручну\nВдягнеш?\nвдягну як є\nзмінила б одну річ\nне вдягну\nЦе саме твоє — чи просто гарний образ?\nсаме моє\nпросто гарний\nне моє\nЩо скажеш про цей образ?\n\nКілька речень, як подрузі: що впало в око, що б змінила.\n\nабо скажи голосом — це швидше\nЗаписати вердикт"
+    },
+    {
+      "рука": 1,
+      "збій": {
+        "вид": "схема",
+        "частина": "розбір",
+        "поле": "ease_the_knot.deliberate",
+        "що": "item outside outfit",
+        "сирий": "{\n  \"version\": \"1\",\n  \"outfits\": [\n    {\n      \"id\": \"filter_and_rank\",\n      \"items\": [\"#198·01\", \"#175·03\", \"#319·06\", \"#341·07\"],\n      \"caption\": \"A sleek, monochromatic core in black viscose blouse and wool skirt, grounded by sturdy leather boots and a protective leather shoulder bag. The outfit balances the 'deep' value axis with high-quality fabrics suited for autumn.\",\n      \"day\": \"Autumn, neutral day\",\n      \"pole\": \"filter_and_rank\",\n      \"deliberate\": [],\n      \"done\": [],\n      \"worn\": []\n    },\n    {\n      \"id\": \"anchor_first\",\n      \"items\": [\"#198·01\", \"#487·06\", \"#352·07\", \"#246·08\"],\n      \"caption\": \"The black tulle top with embroidery serves as the visual anchor, paired with classic black suede ankle boots. A chocolate-brown shoulder bag adds warmth and contrast, while a dark grey belt cinches the waist to define the silhouette against the soft top.\",\n      \"day\": \"Autumn, casual/semi-formal day\",\n      \"pole\": \"anchor_first\",\n      \"deliberate\": [],\n      \"done\": [],\n      \"worn\": []\n    },\n    {\n      \"id\": \"tonal_column\",\n      \"items\": [\"#193·01\", \"#825·02\", \"#681·06\", \"#187·08\", \"#240·08\", \"#28·10\"],\n      \"caption\": \"A sophisticated tonal column of black: silk blouse, straight wool skirt, suede ankle boots, and a black leather crossbody bag. A dark grey belt adds subtle texture variation without breaking the monochrome flow.\",\n      \"day\": \"Autumn, professional day\",\n      \"pole\": \"tonal_column\",\n      \"deliberate\": [],\n      \"done\": [],\n      \"worn\": []\n    },\n    {\n      \"id\": \"ease_the_knot\",\n      \"items\": [\"#193·01\", \"#825·02\", \"#681·06\", \"#341·07\"],\n      \"caption\": \"Solving the lack of outerwear by layering a black wool blazer over the silk blouse and skirt ensemble. This adds structure and warmth, elevating the simple base into a complete office-ready look.\",\n      \"day\": \"Autumn, cool weather day\",\n      \"pole\": \"ease_the_knot\",\n      \"deliberate\": [\n        {\n          \"item\": \"#211·05\",\n          \"why\": \"Adding a structured blazer is necessary to define the 'outerwear' layer for autumn evenings or air-conditioned interiors, as the base set (top/skirt) alone feels too light.\"\n        }\n      ],\n      \"done\": [],\n      \"worn\": []\n    },\n    {\n      \"id\": \"break\",\n      \"items\": [\"#175·03\", \"#487·06\", \"#280·07\"],\n      \"caption\": \"A bold break from the strict black palette using the only available dark olive dress. This monochromatic earth-tone outfit provides a fresh, organic feel suitable for autumn walks.\",\n      \"day\": \"Autumn, outdoor day\",\n      \"pole\": \"break\",\n      \"deliberate\": [],\n      \"done\": [],\n      \"worn\": []\n    },\n    {\n      \"id\": \"free_1\",\n      \"items\": [\"#375·01\", \"#909·02\", \"#487·06\"],\n      \"caption\": \"A sophisticated 'coffee table' palette: Taupe wool sweater over black stretchy trousers. The combination of soft knit texture and sleek leather shoes creates an effortless yet polished autumn look.\",\n      \"day\": \"Autumn, weekend day\",\n      \"pole\": \"free\",\n      \"deliberate\": [],\n      \"done\": [],\n      \"worn\": []\n    },\n    {\n      \"id\": \"free_2\",\n      \"items\": [\"#193·01\", \"#41·02\", \"#681·06\"],\n      \"caption\": \"An intellectual minimalist look: Black satin blouse tucked into wide-leg grey wool trousers. The elongated silhouette and neutral tones create a timeless, sophisticated aesthetic for a city day.\",\n      \"day\": \"Autumn, creative work day\",\n      \"pole\": \"free\",\n      \"deliberate\": [],\n      \"done\": [],\n      \"worn\": []\n    },\n    {\n      \"id\": \"free_3\",\n      \"items\": [\"#175·03\", \"#487·06\", \"#280·07\"],\n      \"caption\": \"A relaxed monochrome ensemble in black. The knit sweater offers comfort for layering, paired with wide-leg trousers for ease of movement and a sleek leather bag to maintain polish.\",\n      \"day\": \"Autumn, travel day\",\n      \"pole\": \"free\",\n      \"deliberate\": [],\n      \"done\": [],\n      \"worn\": []\n    },\n    {\n      \"id\": \"free_4\",\n      \"items\": [\"#193·01\", \"#825·02\", \"#681·06\", \"#102·10\"],\n      \"caption\": \"Refining the classic black suit with a cashmere scarf in dark brown. The warm tones of the accessory soften the coolness of the wool and leather, adding depth to the monochrome outfit.\",\n      \"day\": \"Autumn, evening dinner\",\n      \"pole\": \"free\",\n      \"deliberate\": [],\n      \"done\": [],\n      \"worn\": []\n    },\n    {\n      \"id\": \"free_5\",\n      \"items\": [\"#375·01\", \"#909·02\", \"#487·06\"],\n      \"caption\": \"A warm, textured autumn look combining the taupe knit top with grey wool pants. The earthy tones complement the 'deep' value axis of the person's palette while offering practical warmth.\",\n      \"day\": \"Autumn, cool weather day\",\n      \"pole\": \"free\",\n      \"deliberate\": [],\n      \"done\": [],\n      \"worn\": []\n    }\n  ],\n  \"needed\": [\n    {\n      \"kind\": \"outerwear\",\n      \"description\": \"A long coat or parka to provide full-length coverage and maximum warmth for outdoor autumn activities.\",\n      \"type\": \"long_oversized\",\n      \"color\": \"chocolate #2e1b22\",\n      \"fabric\": \"wool blend\"\n    },\n    {\n      \"kind\": \"outerwear\",\n      \"description\": \"A lighter jacket for transitional weather moments.\",\n      \"type\": \"blazer_short\",\n      \"color\": \"chocolate #2e1b22\",\n      \"fabric\": \"wool\"\n    },\n    {\n      \"kind\": \"beads\",\n      \"description\": \"Necklace or bracelet to add subtle jewelry interest, as the category is currently empty in the pool.\",\n      \"type\": \"chain_simple\",\n      \"color\": \"gold\",\n      \"fabric\": \"metal\"\n    }\n  ],\n  \"chosen\": []\n}",
+        "спроба": 2,
+        "секунди": null,
+        "дані": null
+      },
+      "вирок": null,
+      "речі": [],
+      "текст": "Цей образ не вийшов. Спробуй зібрати образи ще раз."
+    },
+    {
+      "рука": 4,
+      "збій": {
+        "вид": "не_образ",
+        "частина": "розбір",
+        "поле": "is_outfit",
+        "що": "the list model says the description is not an outfit",
+        "сирий": "{\"is_outfit\": \"no\", \"items\": []}",
+        "спроба": 1,
+        "секунди": null,
+        "дані": null
+      },
+      "вирок": null,
+      "речі": [],
+      "текст": "Цей образ не вийшов. Спробуй зібрати образи ще раз."
+    },
+    {
+      "рука": 2,
+      "збій": {
+        "вид": "схема",
+        "частина": "розбір",
+        "поле": "needed[0].color",
+        "що": "expected string",
+        "сирий": "{\n  \"version\": \"1\",\n  \"outfits\": [\n    {\n      \"id\": \"filter_and_rank_01\",\n      \"items\": [\n        \"#1968·01\",\n        \"#1945·01\",\n        \"#83·02\",\n        \"#191·06\",\n        \"#45·07\"\n      ],\n      \"caption\": \"A monochromatic core of deep neutrals anchored by the high-ranked black top #1968·01 and black skirt #83·02, softened by the white tee for layering potential, finished with practical black sneakers and a black crossbody bag.\",\n      \"day\": \"Autumn Day (Unknown Occasion)\",\n      \"pole\": \"filter_and_rank\",\n      \"deliberate\": [],\n      \"done\": [],\n      \"worn\": []\n    },\n    {\n      \"id\": \"anchor_first_01\",\n      \"items\": [\n        \"#380·04\",\n        \"#295·03\",\n        \"#197·06\",\n        \"#129·07\"\n      ],\n      \"caption\": \"The striking pink-toned tailored suit #380·04 acts as the focal anchor, paired with a beige slip dress for an unexpected textural mix, black sneakers for grounding, and a black crossbody bag.\",\n      \"day\": \"Autumn Day (Unknown Occasion)\",\n      \"pole\": \"anchor_first\",\n      \"deliberate\": [\n        {\n          \"item\": \"#380·04\",\n          \"why\": \"Chosen as the anchor despite unknown specific color value, relying on its dominant status and formality to define the outfit's tone.\",\n          \"finding\": \"anchoring_element\"\n        }\n      ],\n      \"done\": [],\n      \"worn\": []\n    },\n    {\n      \"id\": \"tonal_column_01\",\n      \"items\": [\n        \"#788·03\",\n        \"#1945·01\",\n        \"#83·02\",\n        \"#191·06\"\n      ],\n      \"caption\": \"A tonal column built on varying shades of black: the bodycon dress #788·03 paired with the white tee for a layered look over the fitted skirt base, complemented by black sneakers and a black crossbody bag.\",\n      \"day\": \"Autumn Day (Unknown Occasion)\",\n      \"pole\": \"tonal_column\",\n      \"deliberate\": [],\n      \"done\": [],\n      \"worn\": []\n    },\n    {\n      \"id\": \"ease_the_knot_01\",\n      \"items\": [\n        \"#457·03\",\n        \"#1945·01\",\n        \"#83·02\",\n        \"#191·06\"\n      ],\n      \"caption\": \"A solution to balancing formality with comfort: the chic black satin dress #457·03 is paired with casual white tee layers and practical black sneakers, keeping the monochromatic theme intact.\",\n      \"day\": \"Autumn Day (Unknown Occasion)\",\n      \"pole\": \"ease_the_knot\",\n      \"deliberate\": [\n        {\n          \"item\": \"#457·03\",\n          \"why\": \"Satin fabric adds a formal touch suitable for the 'unknown' goal while maintaining a neutral palette.\",\n          \"finding\": \"texture_balance\"\n        }\n      ],\n      \"done\": [],\n      \"worn\": []\n    },\n    {\n      \"id\": \"free_01\",\n      \"items\": [\n        \"#755·03\",\n        \"#1945·01\",\n        \"#83·02\",\n        \"#191·06\"\n      ],\n      \"caption\": \"A sleek, all-black ensemble featuring the sleeveless fitted dress #755·03, emphasizing silhouette and structure over fabric weight, finished with black sneakers for movement.\",\n      \"day\": \"Autumn Day (Unknown Occasion)\",\n      \"pole\": \"free\",\n      \"deliberate\": [\n        {\n          \"item\": \"#755·03\",\n          \"why\": \"Selected for its distinct 'without sleeves' attribute and polyester fabric which contrasts with the wool/cotton alternatives in the pool.\",\n          \"finding\": \"attribute_distinction\"\n        }\n      ],\n      \"done\": [],\n      \"worn\": []\n    },\n    {\n      \"id\": \"free_02\",\n      \"items\": [\n        \"#1363·03\",\n        \"#1945·01\",\n        \"#83·02\",\n        \"#191·06\"\n      ],\n      \"caption\": \"An a-line silhouette approach using the white dress #1363·03 to break the monochrome dominance while keeping the surrounding items in neutral tones for harmony.\",\n      \"day\": \"Autumn Day (Unknown Occasion)\",\n      \"pole\": \"free\",\n      \"deliberate\": [\n        {\n          \"item\": \"#1363·03\",\n          \"why\": \"White dress provides a visual break from the heavy neutrals while maintaining harmony through lightness.\",\n          \"finding\": \"visual_break\"\n        }\n      ],\n      \"done\": [],\n      \"worn\": []\n    },\n    {\n      \"id\": \"free_03\",\n      \"items\": [\n        \"#197·04\",\n        \"#295·03\",\n        \"#83·02\",\n        \"#191·06\"\n      ],\n      \"caption\": \"A cozy knitset approach featuring the bodycon black sweater suit #197·04, layered with a beige slip dress underneath for texture play and warmth.\",\n      \"day\": \"Autumn Day (Unknown Occasion)\",\n      \"pole\": \"free\",\n      \"deliberate\": [\n        {\n          \"item\": \"#197·04\",\n          \"why\": \"Knit suit offers a soft, textured alternative to the slick satin and polyester options.\",\n          \"finding\": \"texture_contrast\"\n        }\n      ],\n      \"done\": [],\n      \"worn\": []\n    },\n    {\n      \"id\": \"free_04\",\n      \"items\": [\n        \"#50·04\",\n        \"#295·03\",\n        \"#83·02\",\n        \"#191·06\"\n      ],\n      \"caption\": \"A relaxed everyday look with the black casual suit #50·04, utilizing the beige slip dress for a softer silhouette and black sneakers for an effortless vibe.\",\n      \"day\": \"Autumn Day (Unknown Occasion)\",\n      \"pole\": \"free\",\n      \"deliberate\": [],\n      \"done\": [],\n      \"worn\": []\n    },\n    {\n      \"id\": \"free_05\",\n      \"items\": [\n        \"#1244·02\",\n        \"#1945·01\",\n        \"#83·02\",\n        \"#191·06\"\n      ],\n      \"caption\": \"A denim-based alternative using dark wash straight jeans #1244·02 as a bottom, paired with the white tee for a casual yet put-together autumn look.\",\n      \"day\": \"Autumn Day (Unknown Occasion)\",\n      \"pole\": \"free\",\n      \"deliberate\": [\n        {\n          \"item\": \"#1244·02\",\n          \"why\": \"Denim offers a durable, casual fabric contrast to the dresses and knits available.\",\n          \"finding\": \"fabric_alternative\"\n        }\n      ],\n      \"done\": [],\n      \"worn\": []\n    },\n    {\n      \"id\": \"free_06\",\n      \"items\": [\n        \"#1145·03\",\n        \"#1945·01\",\n        \"#83·02\",\n        \"#191·06\"\n      ],\n      \"caption\": \"An earthy-toned knit bodycon dress #1145·03 in golden/light grayish brown, offering a warm neutral alternative to the strict blacks and whites of the pool.\",\n      \"day\": \"Autumn Day (Unknown Occasion)\",\n      \"pole\": \"free\",\n      \"deliberate\": [\n        {\n          \"item\": \"#1145·03\",\n          \"why\": \"The warm brownish tones complement the autumn season and palette window.\",\n          \"finding\": \"seasonal_harmony\"\n        }\n      ],\n      \"done\": [],\n      \"worn\": []\n    }\n  ],\n  \"needed\": [\n    {\n      \"kind\": \"beads\",\n      \"description\": \"No bead items found in the pool.\",\n      \"type\": \"missing_input\",\n      \"color\": null,\n      \"fabric\": null\n    },\n    {\n      \"kind\": \"coat\",\n      \"description\": \"Outerwear is represented by coats/jackets, but no specific 'coat' kind is requested in limited list, relying on selected outerwear items.\",\n      \"type\": \"substitution\",\n      \"color\": \"black/chocolate/brown\",\n      \"fabric\": \"wool/nylon/alpaca\"\n    }\n  ],\n  \"chosen\": [\n    {\n      \"id\": \"#1968·01\",\n      \"why\": \"High-ranked black bodysuit, excellent layering piece.\"\n    },\n    {\n      \"id\": \"#788·03\",\n      \"why\": \"Black bodycon dress, fits silhouette well.\"\n    }\n  ]\n}",
+        "спроба": 2,
+        "секунди": null,
+        "дані": null
+      },
+      "вирок": null,
+      "речі": [],
+      "текст": "Цей образ не вийшов. Спробуй зібрати образи ще раз."
+    }
+  ],
+  "подія": {
+    "почато": 1796051189436,
+    "зайнято": false,
+    "готово": true,
+    "статус": {
+      "код": "",
+      "шар": "",
+      "подій": 1
+    },
+    "прогін": "пр-mx3eoaej0005",
+    "картки": true,
+    "час": 1796052089552
+  }
+}

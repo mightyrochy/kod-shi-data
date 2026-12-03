@@ -48,7 +48,26 @@ n abandon_then_done stream MODEL_INVALID bad-model
 o error_after_report stream ГОТОВО
 p error_after_report print ГОТОВО
 q error_plain stream AGY_ERROR
+r print_timeout stream ГОТОВО
+s print_timeout_die stream AGY_ERROR_PUBLISHED
 CASES
+  # t: обрив мережі посеред ходу agy (01.12) — не AGY_ERROR: позначка чекає мережі (інтервал проходу), повтор — той самий
+  # прогін у тій самій копії з догонкою в ту саму розмову (умови перевіряє fake_agy, інакше ЗАБЛОКОВАНО); /usage без
+  # мережі (03.12) — NETWORK, не QUOTA. Повтор бере той самий або наступний запуск планувальника (гачок).
+  LOG=$(mktemp "${TMPDIR:-/tmp}/prohin.XXXXXX")
+  FAKE_USAGE=network EXTRA='{"PollMinutes":0.05}' bash "$0" ci-t network stream gemini-3.8-flash-high \
+    'sleep 5; FAKE_USAGE=ok "$PW" -NoProfile -File "$(wp "$H/side.ps1")" -Script "$(wp "$SRC/gemini_run.ps1")" -ArgsJson "$GA"' > "$LOG" 2>&1
+  RC=$?; T="${TMPDIR:-/tmp}/gemini-obhortka/ci-t"
+  GOT=$(delivered "$T/claude.log" 2>/dev/null)
+  if [ "$RC" -eq 0 ] && [[ "$GOT" == *'GEMINI ОБГОРТКА: ГОТОВО gemini/М.2-проба-обгортки '* ]] && [[ "$GOT" != *AGY_ERROR* ]] \
+    && grep -q 'квота: agy /usage -> 1 (NETWORK)' "$T/runs/wrapper.log" && ! grep -q '/usage -> 1 (QUOTA)' "$T/runs/wrapper.log" \
+    && grep -q 'лишається: чекає мережі' "$T/runs/wrapper.log" && grep -q 'повтор після обриву мережі у копії' "$T/runs/wrapper.log" \
+    && [ "$(grep -c -- '--conversation' "$T/fake/argv.log")" -ge 1 ]; then
+    echo "  ✓ t (network, stream): NETWORK — чекання, та сама копія й розмова; /usage без мережі — NETWORK"
+  else
+    echo "  ✗ t (network, stream), код $RC"; cat "$LOG"; BAD=1
+  fi
+  rm -f "$LOG"
   exit "$BAD"
 fi
 NAME=$1; SC=$2; MODE=$3; MODEL=${4:-gemini-3.8-flash-high}; HOOK=${5:-}
@@ -67,7 +86,7 @@ echo 'on: push' > .github/workflows/x.yml; echo '#' > аудит/адаптер�
 git add -A; git commit -q -m init; git push -q origin main
 git push -q origin "main:refs/heads/gemini-queue/$SLUG/$MODEL/1"
 cd "$W"; git clone -q origin.git clone; git -C clone config user.name g; git -C clone config user.email g@x
-export FAKE_SCENARIO=$SC FAKE_STATE="$(wp "$W/fake")" FAKE_CLAUDE_LOG="$(wp "$W/claude.log")"
+export FAKE_SCENARIO=$SC FAKE_STATE="$(wp "$W/fake")" FAKE_CLAUDE_LOG="$(wp "$W/claude.log")" FAKE_RUNS="$(wp "$W/runs")"
 export CODEX_HOME="$(wp "$W/codexhome")"  # журнал сесій фальшивого Codex — у теці прогону, не в профілі
 GA=$($PY -c "import json,os;print(json.dumps({**dict(RepoDir='$(wp "$W/clone")',RunsDir='$(wp "$W/runs")',OutDir='$(wp "$W/out")',RepoUrl='$(wp "$W/origin.git")',AgyExe='$(stub fake_agy)',CodexExe='$(stub fake_codex)',Mode='$MODE',TurnMinutes=0.05,TotalMinutes=0.5,MaxNudges=3),**json.loads(os.environ.get('EXTRA','{}'))}))")
 "$PW" -NoProfile -File "$(wp "$H/side.ps1")" -Script "$(wp "$SRC/gemini_run.ps1")" -ArgsJson "$GA"; echo "gemini exit=$?"

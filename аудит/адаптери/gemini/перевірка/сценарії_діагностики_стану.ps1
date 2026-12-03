@@ -131,7 +131,8 @@ try {
     [void](Fail-ChainApi ([pscustomobject]@{Code=1;Out='';Err=$live}))
     $rec = @(Records)[-1]; $lines = @(Chain-Lines)
     Check 'CHAIN_API: живий stderr (TLS handshake timeout) — журнал повний, рядок «мережа» без адреси' ($rec.exit_code -eq 1 -and $rec.stderr -ceq $live -and $lines.Count -eq 1 -and $lines[0] -ceq 'GEMINI ОБГОРТКА: ЛАНЦЮГ CHAIN_API мережа' -and (Test-OutboxLine $lines[0]) -ceq '')
-    foreach ($go in @('dial tcp 140.82.121.6:443: i/o timeout','read tcp 10.0.0.2:5000->140.82.121.6:443: connection reset by peer','dial tcp 127.0.0.1:443: connect: connection refused','dial tcp: lookup api.github.com: no such host')) {
+    # Живий stderr gh 03.12 (state-failures.jsonl, 23 із 24 CHAIN_API з 26.11): без «i/o timeout» — раніше рядок без ознаки.
+    foreach ($go in @('dial tcp 140.82.121.5:443: connectex: A connection attempt failed because the connected party did not properly respond after a period of time, or established connection failed because connected host has failed to respond.','dial tcp 140.82.121.6:443: i/o timeout','read tcp 10.0.0.2:5000->140.82.121.6:443: connection reset by peer','dial tcp 127.0.0.1:443: connect: connection refused','dial tcp: lookup api.github.com: no such host')) {
         Reset-ChainLines
         [void](Fail-ChainApi ([pscustomobject]@{Code=1;Out='';Err="Get `"$url`": $go"}))
         $lines = @(Chain-Lines)

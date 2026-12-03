@@ -1,0 +1,51 @@
+── ПРОМПТ (2767 симв.) ──
+{"task": {"role": "You read the description of an outfit and list its items as data.", "rules": ["One object per item — garment, shoes, bag, accessory, jewelry — in the order of the description, with its words and hex.", "One item carries one thing — of two alternatives list the first; a note in brackets is not an item.", "Slot \"accessory\" is for an item no other slot fits.", "\"is_outfit\" says whether the description is an outfit: no — when in place of items it has a refusal, a question or a note."], "limits": ["Rely only on the input: do not invent what it does not contain.", "The answer is one JSON object following \"answer_schema\", without explanations and without ```."], "language": "English", "answer": "ITEM_LIST", "answer_schema": {"is_outfit": "yes|no", "items": [{"name": "<what the item is>", "details": "<its cut, length and fabric>", "slot": "top|bottom|dress|set|outerwear|shoes|bag|scarf|headwear|belt|tights|socks|jewelry|earrings|collar_necklace|necklace|brooch|bracelet|ring|glasses|gloves|watch|swimwear|underwear|accessory", "color_hex": "<#rrggbb or null>", "worn": "<true, or false when the description says the outfit goes without it>"}]}, "input": ["\"description\" — the outfit description"]}, "description": "Oversized wool blend coat, structured wide lapel, knee-length hem, charcoal gray (#36454F), heavy brushed wool for wind and snow protection.\nMerino wool turtleneck sweater, mock neck, hip-length cut, cream white (#FAFAFA), fine-gauge knit for warmth without bulk.\nRelaxed-fit tailored trousers, straight leg with a slight ankle opening, mid-calf visual balance, deep forest green (#225946), soft stretch wool-twill to handle slippery snowy surfaces.\nLeather combat boots, chunky lug sole, ankle-high shaft, black matte leather (#0D0D0D), waterproof treated finish to keep feet dry in slush and snow.\nMinimalist gold bar necklace and simple gold hoop earrings, polished metal, small scale, yellow gold vermeil, understated shine that catches daylight without distracting from the outfit's lines.\n\nThis ensemble works by creating a sophisticated yet protective silhouette perfectly suited for a frosty morning commute at work. The oversized coat immediately shields against the biting wind while the structured turtleneck provides essential warmth without adding unnecessary volume to the upper body. Choosing deep forest green trousers balances the neutral tones of the top and coat, drawing the eye down toward the legs rather than upward or inward, effectively quieting any specific body zones she wishes to minimize. The practical combat boots ensure stability on snow-covered surfaces while maintaining a chic aesthetic that meets professional dress codes without compromising comfort in freezing conditions."}
+
+── ВІДПОВІДЬ (1480 симв., 7.4 с, HTTP 200) ──
+{
+  "is_outfit": "yes",
+  "items": [
+    {
+      "name": "coat",
+      "details": "Oversized cut with structured wide lapel and knee-length hem, made of heavy brushed wool for wind and snow protection.",
+      "slot": "outerwear",
+      "color_hex": "#36454F",
+      "worn": true
+    },
+    {
+      "name": "sweater",
+      "details": "Turtleneck with mock neck, hip-length cut, made of fine-gauge merino wool knit for warmth without bulk.",
+      "slot": "top",
+      "color_hex": "#FAFAFA",
+      "worn": true
+    },
+    {
+      "name": "trousers",
+      "details": "Relaxed-fit tailored cut with straight leg and slight ankle opening, mid-calf visual balance, made of soft stretch wool-twill to handle slippery snowy surfaces.",
+      "slot": "bottom",
+      "color_hex": "#225946",
+      "worn": true
+    },
+    {
+      "name": "boots",
+      "details": "Leather combat style with chunky lug sole, ankle-high shaft, waterproof treated finish to keep feet dry in slush and snow.",
+      "slot": "shoes",
+      "color_hex": "#0D0D0D",
+      "worn": true
+    },
+    {
+      "name": "necklace",
+      "details": "Minimalist gold bar design, polished metal with small scale, understated shine.",
+      "slot": "jewelry",
+      "color_hex": null,
+      "worn": true
+    },
+    {
+      "name": "earrings",
+      "details": "Simple gold hoop style, polished metal with small scale, understated shine.",
+      "slot": "earrings",
+      "color_hex": null,
+      "worn": true
+    }
+  ]
+}

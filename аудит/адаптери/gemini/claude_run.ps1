@@ -1217,6 +1217,8 @@ function Get-ClaudeNoReportLines {
 
 function Get-ErrorCode([string]$Text) {
     if ($Text -match 'issue with the selected model|unrecognized_model|model_not_found|not_found_error.{0,80}model') { return 'MODEL_INVALID' }
+    # Обрив мережі — раніше за вхід і квоту: одне поняття для всіх рушіїв (Test-NetworkFailure, wrapper_health.ps1).
+    if (Test-NetworkFailure $Text) { return 'NETWORK' }
     if ($Text -match 'Not logged in|/login|authentication_error|Invalid API key|OAuth token|\b401\b') {
         # Без вузла оновлення входу (EngineAuthHosts: claude — platform.claude.com) claude не оновить токен і просить вхід так
         # само, як за справжнього виходу з акаунта: AUTH лише коли цей вузол досяжний просто зараз.
@@ -1224,7 +1226,6 @@ function Get-ErrorCode([string]$Text) {
         return 'AUTH'
     }
     if ($Text -match 'usage limit|hit your limit|limit reached|rate.?limit|rate_limit_error|\b429\b|quota|overloaded_error') { return 'QUOTA' }
-    if ($Text -match "ENOTFOUND|EAI_AGAIN|ECONNREFUSED|ECONNRESET|ETIMEDOUT|Can't reach the API server") { return 'NETWORK' }
     'EXIT'
 }
 
@@ -1501,10 +1502,10 @@ function Invoke-ClaudeTask($M, $Job, [string]$Exe, [string]$TaskText, [string]$C
     Complete-Task $M $statePath $id 'NO_REPORT'
 }
 
-# Обрив мережі (світло зникло разом із роутером): спроба не спалена, та сама позначка почнеться знову з гілки наряду.
-# Без мережі прохід обривається на git fetch, тож під час відключення повторів нема. Понад MaxRetakes — кінець NETWORK.
+# Обрив мережі (світло зникло разом із роутером): чекання Set-NetworkWait, та сама позначка почнеться знову з гілки наряду
+# (claude пушить сам). Понад MaxRetakes — кінець NETWORK.
 function Enter-ClaudeNetworkWait($M, [string]$Id) {
-    $n = Set-MarkerWait $M ([DateTimeOffset]::UtcNow.ToUnixTimeSeconds() + 300) @{ retake = $true; group = 'NETWORK' }
+    $n = Set-NetworkWait $M
     if ($null -eq $n) { return $false }
     [void](Add-Line "GEMINI ОБГОРТКА: ЗАБЛОКОВАНО claude/$($M.Slug) NETWORK_WAIT")
     $runDir = Join-Path (Join-Path $WorkDir 'runs') $Id

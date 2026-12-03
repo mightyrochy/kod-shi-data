@@ -17,9 +17,15 @@ if args[:1] == ['models']:
 if args[:1] == ['--version']:
     print(os.environ.get('FAKE_VERSION_OUT') or ('agy ' + os.environ.get('FAKE_VERSION', '1.1.11'))); sys.exit(0)
 if args[:2] == ['-p', '/usage']:
-    # Квота як дані (0 ходів): FAKE_USAGE — tsv | tsv_nohdr | proclaude | ok | flash0 | claude0 | all0 | used | envelope | garbage | fail; FAKE_RESET — хв до скидання.
+    # Квота як дані (0 ходів): FAKE_USAGE — tsv | tsv_nohdr | proclaude | ok | flash0 | claude0 | all0 | used | envelope | garbage | fail | network; FAKE_RESET — хв до скидання.
     import datetime
     mode = os.environ.get('FAKE_USAGE', 'ok')
+    if mode == 'network':
+        # Живий agy 03.12 без DNS: власний текст /usage несе «quota summary», а причина — транспорт Go.
+        print(json.dumps({'conversation_id': '', 'status': 'ERROR', 'response': '', 'error': '/usage failed: retrieving quota summary: '
+                          'failed to retrieve user quota summary: failed to get load code assist response: Post "https://daily-cloudcode-pa.googleapis.com/'
+                          'v1internal:loadCodeAssist": dial tcp: lookup daily-cloudcode-pa.googleapis.com: no such host'}))
+        sys.exit(1)
     if mode == 'live':
         # Формат живого agy 1.4.7 (26.10): без заголовка, «група ⇥ вікно ⇥ NN% ⇥ скидання ISO», рядок на вікно.
         # Gemini 4 Argon — 0 % до FAKE_ZERO_UNTIL (unix), далі 100 %.
@@ -133,8 +139,29 @@ def act(prompt):
         return 'ERROR', done(), 'API error (attempt 2): request failed: Post "https://daily-cloudcode-pa.googleapis.com/v1internal:streamGenerateContent?alt=sse": dial tcp: lookup daily-cloudcode-pa.googleapis.com: no such host'
     if SC == 'error_plain':
         return 'ERROR', 'Працюю далі.', 'internal engine failure'
+    if SC == 'network':
+        # Перший процес — коміт, незакомічений файл і результат живого agy 01.12 без DNS; повтор після чекання мережі мусить
+        # прийти в ту саму розмову (--conversation), у ту саму копію, з незакоміченим на місці й догонкою, а не нарядом.
+        mark = os.path.join(STATE, 'network_first')
+        if not os.path.exists(mark):
+            commit('робота/м.txt'); open('робота/незакомічене.txt', 'w').write('x')
+            open(mark, 'w').write(json.dumps([conv, os.getcwd()]))
+            return 'ERROR', '', 'There was a network issue connecting to the server, please try again.'
+        first_conv, first_cwd = json.loads(open(mark).read())
+        why = [w for w, bad in (('нова розмова', opt('--conversation') != first_conv), ('інша копія', os.getcwd() != first_cwd),
+                                ('незакомічене зникло', not os.path.exists('робота/незакомічене.txt')), ('наряд замість догонки', 'обрив мережі' not in prompt)) if bad]
+        if why:
+            return 'SUCCESS', 'ЗАБЛОКОВАНО: ' + ', '.join(why), ''
+        commit('робота/незакомічене.txt'); return 'SUCCESS', done(), ''
     if SC == 'nothing':
         return 'SUCCESS', 'ЗАБЛОКОВАНО: нема доступу', ''
+    if SC == 'print_timeout':
+        # Хід процесу, піднятого після таймера рушія; провали першого процесу — позначки в теці стану.
+        if os.path.exists(os.path.join(STATE, 'stale_nudge')):
+            return 'SUCCESS', 'ЗАБЛОКОВАНО: догонка пішла в процес, чий таймер --print-timeout вичерпано', ''
+        if os.path.exists(os.path.join(STATE, 'stderr_late')):
+            return 'SUCCESS', 'ЗАБЛОКОВАНО: stderr рушія не з’явився в agy.stderr.txt, поки процес живий', ''
+        return 'SUCCESS', done(), ''
     raise SystemExit('невідомий сценарій ' + SC)
 
 def result(status, resp, err, n):
@@ -144,6 +171,22 @@ def result(status, resp, err, n):
         r['error'] = err
     return r
 
+def stderr_live():
+    """Рядок stderr цього процесу з'являється в agy.stderr.txt теки прогону, поки процес живий (за 2 с)."""
+    import glob
+    sys.stderr.write('МІТКА-STDERR рушія\n'); sys.stderr.flush()
+    for _ in range(20):
+        for path in glob.glob(os.path.join(os.environ['FAKE_RUNS'], '*', 'agy.stderr.txt')):
+            if 'МІТКА-STDERR' in open(path, encoding='utf-8', errors='replace').read():
+                return True
+        time.sleep(0.1)
+    return False
+
+# print_timeout*: перший процес (без --conversation) — хід, який закінчує таймер рушія після сну; догонка в той самий
+# процес — як живий agy 29.11: події error_message без тексту й мовчання. print_timeout_die — новий процес теж без result.
+expired = False
+if stream and SC == 'print_timeout_die' and opt('--conversation'):
+    sys.exit(0)
 if stream:
     print(json.dumps({'event': 'init', 'conversation_id': conv, 'init': {}}), flush=True)
     for line in sys.stdin:
@@ -151,6 +194,17 @@ if stream:
         content = msg['message']['content']
         with open(os.path.join(STATE, 'prompts.log'), 'a') as f:
             f.write(content + '\n=====\n')
+        if SC.startswith('print_timeout') and not opt('--conversation'):
+            if expired:
+                open(os.path.join(STATE, 'stale_nudge'), 'w').close()
+                print(json.dumps({'event': 'step_update', 'step_update': {'step_type': 'error_message'}}), flush=True)
+                time.sleep(60); continue
+            commit('робота/т.txt')
+            if not stderr_live():
+                open(os.path.join(STATE, 'stderr_late'), 'w').close()
+            r = result('SUCCESS', '—', '', 1); r['finished_reason'] = 'print_timeout'
+            print(json.dumps({'event': 'result', 'result': r}, ensure_ascii=False), flush=True)
+            expired = True; continue
         st, resp, err = act(content)
         print(json.dumps({'event': 'step_update', 'step_update': {'conversation_id': conv}}), flush=True)
         print(json.dumps({'event': 'result', 'result': result(st, resp, err, 1)}, ensure_ascii=False), flush=True)

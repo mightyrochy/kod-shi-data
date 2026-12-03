@@ -1,0 +1,375 @@
+{
+  "прогін": "пр-mx3dvlqa0005",
+  "ядро": true,
+  "смуга_погоди": null,
+  "вироки_ядра": [
+    {
+      "заява": "pool_coverage",
+      "взято": 11105,
+      "знято": 16420,
+      "слоти": {
+        "верх": 1995,
+        "низ": 1911,
+        "сукня": 1568,
+        "комплект": 453,
+        "верхній_шар": 1161,
+        "взуття": 2129,
+        "сумка": 827,
+        "пояс": 230,
+        "головний_убір": 178,
+        "шарф": 282,
+        "прикраси": 69,
+        "сережки": 51,
+        "намисто": 0,
+        "кольє": 68,
+        "браслет": 61,
+        "каблучка": 45,
+        "брошка": 20,
+        "волосся": 57
+      },
+      "причини": {
+        "unsupported_kind": 604,
+        "palette_dose": 5150,
+        "outside_palette_selection": 10666
+      },
+      "нестача": [
+        {
+          "слот": "намисто",
+          "є": 0,
+          "підлога": 20,
+          "причина": {
+            "catalogue_supply": 0
+          }
+        }
+      ],
+      "невідомі_межі": [
+        {
+          "поле": "смуга_погоди",
+          "скільки": 26921
+        },
+        {
+          "поле": "ошатність",
+          "скільки": 6561
+        }
+      ],
+      "рука": 1
+    },
+    {
+      "заява": "hand_2_breakage",
+      "правила": [
+        "K-PAL-18",
+        "K-REG-01"
+      ],
+      "коди": [
+        "K-PAL-18",
+        "K-REG-01"
+      ],
+      "місця": [
+        "judge"
+      ],
+      "доступні": [
+        "K-ACC-01",
+        "K-BOD-02",
+        "K-CRA-01",
+        "K-FIT-03",
+        "K-PAL-18",
+        "K-REG-01",
+        "K-SIL-03"
+      ],
+      "без_входу": {
+        "R-COL-16": "особа.бік_b.вхід: eyes_give_no_side",
+        "K-KOH-02": "сценарій.смуга_ошатності: none",
+        "K-OUT-33": "сценарій.смуга_погоди: none_or_cold_suppresses_draped",
+        "K-COL-06-M": "метал: no_self_report_no_jewellery_wish_no_undertone",
+        "K-SHO-16": "сценарій.тривалість_год|дорога_пішки_хв|поверхня: none",
+        "R-MUA-02": "сценарій.макіяж: no_makeup_advice_applies",
+        "K-MAT-03": "сценарій.смуга_погоди: none"
+      },
+      "пул": {},
+      "запит": [],
+      "рука": 2
+    },
+    {
+      "заява": "pool_coverage",
+      "взято": 11105,
+      "знято": 16420,
+      "слоти": {
+        "верх": 1995,
+        "низ": 1911,
+        "сукня": 1568,
+        "комплект": 453,
+        "верхній_шар": 1161,
+        "взуття": 2129,
+        "сумка": 827,
+        "пояс": 230,
+        "головний_убір": 178,
+        "шарф": 282,
+        "прикраси": 69,
+        "сережки": 51,
+        "намисто": 0,
+        "кольє": 68,
+        "браслет": 61,
+        "каблучка": 45,
+        "брошка": 20,
+        "волосся": 57
+      },
+      "причини": {
+        "unsupported_kind": 604,
+        "palette_dose": 5150,
+        "outside_palette_selection": 10666
+      },
+      "нестача": [
+        {
+          "слот": "намисто",
+          "є": 0,
+          "підлога": 20,
+          "причина": {
+            "catalogue_supply": 0
+          }
+        }
+      ],
+      "невідомі_межі": [
+        {
+          "поле": "смуга_погоди",
+          "скільки": 26921
+        },
+        {
+          "поле": "ошатність",
+          "скільки": 6561
+        }
+      ],
+      "рука": 2
+    },
+    {
+      "крок": "складання",
+      "збій": {
+        "вид": "інше",
+        "частина": "модель",
+        "поле": "складання",
+        "що": "answer_truncated_at_output_ceiling · max_tokens=4000",
+        "сирий": null,
+        "спроба": 1,
+        "секунди": 93,
+        "дані": null
+      },
+      "рука": 1
+    },
+    {
+      "крок": "складання",
+      "збій": {
+        "вид": "інше",
+        "частина": "модель",
+        "поле": "складання",
+        "що": "answer_truncated_at_output_ceiling · max_tokens=4000",
+        "сирий": null,
+        "спроба": 1,
+        "секунди": 149,
+        "дані": null
+      },
+      "рука": 2
+    },
+    {
+      "заява": "outfit_judged",
+      "образ": "р3-без_коду-1",
+      "склад": [
+        "о1",
+        "о2",
+        "о3",
+        "о4",
+        "о5"
+      ],
+      "рука": 3
+    },
+    {
+      "заява": "outfit_judged",
+      "образ": "р4-без_коду-1",
+      "склад": [
+        "о1",
+        "о2",
+        "о3",
+        "о4"
+      ],
+      "рука": 4
+    },
+    {
+      "крок": "складання",
+      "збій": {
+        "вид": "інше",
+        "частина": "модель",
+        "поле": "складання",
+        "що": "answer_truncated_at_output_ceiling · max_tokens=4000",
+        "сирий": null,
+        "спроба": 2,
+        "секунди": 136,
+        "дані": null
+      },
+      "рука": 1
+    },
+    {
+      "крок": "складання",
+      "збій": {
+        "вид": "схема",
+        "частина": "розбір",
+        "поле": "outfits_wanted",
+        "що": "field outside schema",
+        "сирий": "{\n  \"version\": \"1\",\n  \"outfits\": [\n    {\n      \"id\": \"filter_and_rank_01\",\n      \"items\": [\n        \"#788·03\",\n        \"#297·06\",\n        \"#494·07\",\n        \"#253·05\"\n      ],\n      \"caption\": \"A versatile autumn celebration look focusing on high-ranked core items: a white mini A-line dress with solid pattern, grey loafers for a sophisticated accent, a brown leather backpack for practicality and contrast, and a black linen blazer to layer over for formality.\",\n      \"day\": \"celebration_autumn\",\n      \"pole\": \"filter_and_rank\",\n      \"deliberate\": [],\n      \"done\": [],\n      \"worn\": [\n        {\n          \"item\": \"#788·03\",\n          \"near_face\": \"no\",\n          \"visible_under_coat\": \"no\",\n          \"unbuttoned\": \"yes\",\n          \"words\": null\n        },\n        {\n          \"item\": \"#297·06\",\n          \"near_face\": \"no\",\n          \"visible_under_coat\": \"no\",\n          \"unbuttoned\": \"no\",\n          \"words\": null\n        },\n        {\n          \"item\": \"#494·07\",\n          \"near_face\": \"no\",\n          \"visible_under_coat\": \"no\",\n          \"unbuttoned\": \"no\",\n          \"words\": null\n        },\n        {\n          \"item\": \"#253·05\",\n          \"near_face\": \"yes\",\n          \"visible_under_coat\": \"yes\",\n          \"unbuttoned\": \"yes\",\n          \"words\": null\n        }\n      ]\n    },\n    {\n      \"id\": \"anchor_first_01\",\n      \"items\": [\n        \"#755·03\",\n        \"#89·06\",\n        \"#238·07\",\n        \"#415·05\"\n      ],\n      \"caption\": \"An elegant evening anchor outfit centered on a white bodycon dress with lace details. Paired with beige suede boots for warmth, a blue printed textile bag adding color, and a black leather jacket to handle wind.\",\n      \"day\": \"celebration_autumn\",\n      \"pole\": \"anchor_first\",\n      \"deliberate\": [],\n      \"done\": [],\n      \"worn\": [\n        {\n          \"item\": \"#755·03\",\n          \"near_face\": \"yes\",\n          \"visible_under_coat\": \"no\",\n          \"unbuttoned\": \"yes\",\n          \"words\": null\n        },\n        {\n          \"item\": \"#89·06\",\n          \"near_face\": \"no\",\n          \"visible_under_coat\": \"no\",\n          \"unbuttoned\": \"no\",\n          \"words\": null\n        },\n        {\n          \"item\": \"#238·07\",\n          \"near_face\": \"no\",\n          \"visible_under_coat\": \"no\",\n          \"unbuttoned\": \"no\",\n          \"words\": null\n        },\n        {\n          \"item\": \"#415·05\",\n          \"near_face\": \"yes\",\n          \"visible_under_coat\": \"no\",\n          \"unbuttoned\": \"yes\",\n          \"words\": null\n        }\n      ]\n    },\n    {\n      \"id\": \"tonal_column_01\",\n      \"items\": [\n        \"#295·03\",\n        \"#297·06\",\n        \"#471·07\",\n        \"#813·05\"\n      ],\n      \"caption\": \"A cohesive tonal column outfit using beige and brown hues. Features a beige dress, grey loafers, a cognac leather backpack for texture matching, and a beige batist vest to layer.\",\n      \"day\": \"celebration_autumn\",\n      \"pole\": \"tonal_column\",\n      \"deliberate\": [],\n      \"done\": [],\n      \"worn\": [\n        {\n          \"item\": \"#295·03\",\n          \"near_face\": \"yes\",\n          \"visible_under_coat\": \"no\",\n          \"unbuttoned\": \"yes\",\n          \"words\": null\n        },\n        {\n          \"item\": \"#297·06\",\n          \"near_face\": \"no\",\n          \"visible_under_coat\": \"no\",\n          \"unbuttoned\": \"no\",\n          \"words\": null\n        },\n        {\n          \"item\": \"#471·07\",\n          \"near_face\": \"no\",\n          \"visible_under_coat\": \"no\",\n          \"unbuttoned\": \"no\",\n          \"words\": null\n        },\n        {\n          \"item\": \"#813·05\",\n          \"near_face\": \"yes\",\n          \"visible_under_coat\": \"no\",\n          \"unbuttoned\": \"yes\",\n          \"words\": null\n        }\n      ]\n    },\n    {\n      \"id\": \"ease_the_knot_01\",\n      \"items\": [\n        \"#94·04\",\n        \"#532·06\",\n        \"#262·07\",\n        \"#825·05\"\n      ],\n      \"caption\": \"Solving the formality balance for a celebration with a black culotte set, black leather boots, and a black backpack. A camel angora coat adds warmth and softens the monochrome look.\",\n      \"day\": \"celebration_autumn\",\n      \"pole\": \"ease_the_knot\",\n      \"deliberate\": [],\n      \"done\": [],\n      \"worn\": [\n        {\n          \"item\": \"#94·04\",\n          \"near_face\": \"yes\",\n          \"visible_under_coat\": \"no\",\n          \"unbuttoned\": \"yes\",\n          \"words\": null\n        },\n        {\n          \"item\": \"#532·06\",\n          \"near_face\": \"no\",\n          \"visible_under_coat\": \"no\",\n          \"unbuttoned\": \"no\",\n          \"words\": null\n        },\n        {\n          \"item\": \"#262·07\",\n          \"near_face\": \"no\",\n          \"visible_under_coat\": \"no\",\n          \"unbuttoned\": \"no\",\n          \"words\": null\n        },\n        {\n          \"item\": \"#825·05\",\n          \"near_face\": \"yes\",\n          \"visible_under_coat\": \"no\",\n          \"unbuttoned\": \"yes\",\n          \"words\": null\n        }\n      ]\n    },\n    {\n      \"id\": \"free_01\",\n      \"items\": [\n        \"#457·03\",\n        \"#297·06\",\n        \"#195·08\",\n        \"#441·05\"\n      ],\n      \"caption\": \"A chic break-out outfit: black dress paired with a contrasting chocolate belt, grey loafers for elegance, and a warm brown polyester jacket to layer over the dark base.\",\n      \"day\": \"celebration_autumn\",\n      \"pole\": \"free\",\n      \"deliberate\": [],\n      \"done\": [],\n      \"worn\": [\n        {\n          \"item\": \"#457·03\",\n          \"near_face\": \"yes\",\n          \"visible_under_coat\": \"no\",\n          \"unbuttoned\": \"yes\",\n          \"words\": null\n        },\n        {\n          \"item\": \"#297·06\",\n          \"near_face\": \"no\",\n          \"visible_under_coat\": \"no\",\n          \"unbuttoned\": \"no\",\n          \"words\": null\n        },\n        {\n          \"item\": \"#195·08\",\n          \"near_face\": \"yes\",\n          \"visible_under_coat\": \"no\",\n          \"unbuttoned\": \"yes\",\n          \"words\": null\n        },\n        {\n          \"item\": \"#441·05\",\n          \"near_face\": \"no\",\n          \"visible_under_coat\": \"no\",\n          \"unbuttoned\": \"yes\",\n          \"words\": null\n        }\n      ]\n    },\n    {\n      \"id\": \"free_02\",\n      \"items\": [\n        \"#1573·02\",\n        \"#89·06\",\n        \"#100·10\",\n        \"#415·07\"\n      ],\n      \"caption\": \"Comfort-focused celebration outfit: chocolate knit trousers with suede boots, a light brownish-grey scarf for texture near the neck, and a black crossbody bag.\",\n      \"day\": \"celebration_autumn\",\n      \"pole\": \"free\",\n      \"deliberate\": [],\n      \"done\": [],\n      \"worn\": [\n        {\n          \"item\": \"#1573·02\",\n          \"near_face\": \"no\",\n          \"visible_under_coat\": \"no\",\n          \"unbuttoned\": \"yes\",\n          \"words\": null\n        },\n        {\n          \"item\": \"#89·06\",\n          \"near_face\": \"no\",\n          \"visible_under_coat\": \"no\",\n          \"unbuttoned\": \"no\",\n          \"words\": null\n        },\n        {\n          \"item\": \"#100·10\",\n          \"near_face\": \"yes\",\n          \"visible_under_coat\": \"no\",\n          \"unbuttoned\": \"no\",\n          \"words\": null\n        },\n        {\n          \"item\": \"#415·07\",\n          \"near_face\": \"no\",\n          \"visible_under_coat\": \"no\",\n          \"unbuttoned\": \"no\",\n          \"words\": null\n        }\n      ]\n    },\n    {\n      \"id\": \"free_03\",\n      \"items\": [\n        \"#999·03\",\n        \"#85·07\",\n        \"#195·08\",\n        \"#2128·06\"\n      ],\n      \"caption\": \"Stunning evening wear: light greyish brown bodycon dress, a white clutch for minimalism, a black linen blazer with wide cut, and black stretch boots.\",\n      \"day\": \"celebration_autumn\",\n      \"pole\": \"free\",\n      \"deliberate\": [],\n      \"done\": [],\n      \"worn\": [\n        {\n          \"item\": \"#999·03\",\n          \"near_face\": \"yes\",\n          \"visible_under_coat\": \"no\",\n          \"unbuttoned\": \"yes\",\n          \"words\": null\n        },\n        {\n          \"item\": \"#85·07\",\n          \"near_face\": \"no\",\n          \"visible_under_coat\": \"no\",\n          \"unbuttoned\": \"no\",\n          \"words\": null\n        },\n        {\n          \"item\": \"#195·08\",\n          \"near_face\": \"yes\",\n          \"visible_under_coat\": \"no\",\n          \"unbuttoned\": \"yes\",\n          \"words\": null\n        },\n        {\n          \"item\": \"#2128·06\",\n          \"near_face\": \"no\",\n          \"visible_under_coat\": \"no\",\n          \"unbuttoned\": \"no\",\n          \"words\": null\n        }\n      ]\n    }\n  ],\n  \"outfits_wanted\": 7,\n  \"selection_policy\": {\n    \"priority\": [\n      \"her occasion, day and intent\",\n      \"distinct outfit idea\"\n    ],\n    \"findings_are_scores\": false\n  },\n  \"pool_keys\": {\n    \"n\": \"exact item number\",\n    \"sources\": \"provenance; repeated field values and color/hex/family/L are in the same row\",\n    \"palette_branch\": \"branch for rank_facts\"\n  },\n  \"knowledge_legend\": {\n    \"unknown\": \"The value is missing. Make no claim about it.\",\n    \"uncertain\": \"Only the supplied interval or bounds are known.\",\n    \"missing_input\": \"The rule could not be applied with the available inputs.\"\n  }\n}",
+        "спроба": 2,
+        "секунди": null,
+        "дані": null
+      },
+      "рука": 2
+    },
+    {
+      "крок": "текст_картки",
+      "збій": {
+        "вид": "текст_картки",
+        "частина": "розбір",
+        "поле": "facts",
+        "що": "item_names_missing: f1, f2, f3, f4",
+        "сирий": null,
+        "спроба": 1,
+        "секунди": null,
+        "дані": {
+          "відхилення": {
+            "item_names_missing": 1
+          }
+        }
+      },
+      "рука": 4
+    },
+    {
+      "рука": 1,
+      "збій": {
+        "вид": "інше",
+        "частина": "модель",
+        "поле": "складання",
+        "що": "answer_truncated_at_output_ceiling · max_tokens=4000",
+        "сирий": null,
+        "спроба": 2,
+        "секунди": 136,
+        "дані": null
+      }
+    },
+    {
+      "рука": 2,
+      "збій": {
+        "вид": "схема",
+        "частина": "розбір",
+        "поле": "outfits_wanted",
+        "що": "field outside schema",
+        "сирий": "{\n  \"version\": \"1\",\n  \"outfits\": [\n    {\n      \"id\": \"filter_and_rank_01\",\n      \"items\": [\n        \"#788·03\",\n        \"#297·06\",\n        \"#494·07\",\n        \"#253·05\"\n      ],\n      \"caption\": \"A versatile autumn celebration look focusing on high-ranked core items: a white mini A-line dress with solid pattern, grey loafers for a sophisticated accent, a brown leather backpack for practicality and contrast, and a black linen blazer to layer over for formality.\",\n      \"day\": \"celebration_autumn\",\n      \"pole\": \"filter_and_rank\",\n      \"deliberate\": [],\n      \"done\": [],\n      \"worn\": [\n        {\n          \"item\": \"#788·03\",\n          \"near_face\": \"no\",\n          \"visible_under_coat\": \"no\",\n          \"unbuttoned\": \"yes\",\n          \"words\": null\n        },\n        {\n          \"item\": \"#297·06\",\n          \"near_face\": \"no\",\n          \"visible_under_coat\": \"no\",\n          \"unbuttoned\": \"no\",\n          \"words\": null\n        },\n        {\n          \"item\": \"#494·07\",\n          \"near_face\": \"no\",\n          \"visible_under_coat\": \"no\",\n          \"unbuttoned\": \"no\",\n          \"words\": null\n        },\n        {\n          \"item\": \"#253·05\",\n          \"near_face\": \"yes\",\n          \"visible_under_coat\": \"yes\",\n          \"unbuttoned\": \"yes\",\n          \"words\": null\n        }\n      ]\n    },\n    {\n      \"id\": \"anchor_first_01\",\n      \"items\": [\n        \"#755·03\",\n        \"#89·06\",\n        \"#238·07\",\n        \"#415·05\"\n      ],\n      \"caption\": \"An elegant evening anchor outfit centered on a white bodycon dress with lace details. Paired with beige suede boots for warmth, a blue printed textile bag adding color, and a black leather jacket to handle wind.\",\n      \"day\": \"celebration_autumn\",\n      \"pole\": \"anchor_first\",\n      \"deliberate\": [],\n      \"done\": [],\n      \"worn\": [\n        {\n          \"item\": \"#755·03\",\n          \"near_face\": \"yes\",\n          \"visible_under_coat\": \"no\",\n          \"unbuttoned\": \"yes\",\n          \"words\": null\n        },\n        {\n          \"item\": \"#89·06\",\n          \"near_face\": \"no\",\n          \"visible_under_coat\": \"no\",\n          \"unbuttoned\": \"no\",\n          \"words\": null\n        },\n        {\n          \"item\": \"#238·07\",\n          \"near_face\": \"no\",\n          \"visible_under_coat\": \"no\",\n          \"unbuttoned\": \"no\",\n          \"words\": null\n        },\n        {\n          \"item\": \"#415·05\",\n          \"near_face\": \"yes\",\n          \"visible_under_coat\": \"no\",\n          \"unbuttoned\": \"yes\",\n          \"words\": null\n        }\n      ]\n    },\n    {\n      \"id\": \"tonal_column_01\",\n      \"items\": [\n        \"#295·03\",\n        \"#297·06\",\n        \"#471·07\",\n        \"#813·05\"\n      ],\n      \"caption\": \"A cohesive tonal column outfit using beige and brown hues. Features a beige dress, grey loafers, a cognac leather backpack for texture matching, and a beige batist vest to layer.\",\n      \"day\": \"celebration_autumn\",\n      \"pole\": \"tonal_column\",\n      \"deliberate\": [],\n      \"done\": [],\n      \"worn\": [\n        {\n          \"item\": \"#295·03\",\n          \"near_face\": \"yes\",\n          \"visible_under_coat\": \"no\",\n          \"unbuttoned\": \"yes\",\n          \"words\": null\n        },\n        {\n          \"item\": \"#297·06\",\n          \"near_face\": \"no\",\n          \"visible_under_coat\": \"no\",\n          \"unbuttoned\": \"no\",\n          \"words\": null\n        },\n        {\n          \"item\": \"#471·07\",\n          \"near_face\": \"no\",\n          \"visible_under_coat\": \"no\",\n          \"unbuttoned\": \"no\",\n          \"words\": null\n        },\n        {\n          \"item\": \"#813·05\",\n          \"near_face\": \"yes\",\n          \"visible_under_coat\": \"no\",\n          \"unbuttoned\": \"yes\",\n          \"words\": null\n        }\n      ]\n    },\n    {\n      \"id\": \"ease_the_knot_01\",\n      \"items\": [\n        \"#94·04\",\n        \"#532·06\",\n        \"#262·07\",\n        \"#825·05\"\n      ],\n      \"caption\": \"Solving the formality balance for a celebration with a black culotte set, black leather boots, and a black backpack. A camel angora coat adds warmth and softens the monochrome look.\",\n      \"day\": \"celebration_autumn\",\n      \"pole\": \"ease_the_knot\",\n      \"deliberate\": [],\n      \"done\": [],\n      \"worn\": [\n        {\n          \"item\": \"#94·04\",\n          \"near_face\": \"yes\",\n          \"visible_under_coat\": \"no\",\n          \"unbuttoned\": \"yes\",\n          \"words\": null\n        },\n        {\n          \"item\": \"#532·06\",\n          \"near_face\": \"no\",\n          \"visible_under_coat\": \"no\",\n          \"unbuttoned\": \"no\",\n          \"words\": null\n        },\n        {\n          \"item\": \"#262·07\",\n          \"near_face\": \"no\",\n          \"visible_under_coat\": \"no\",\n          \"unbuttoned\": \"no\",\n          \"words\": null\n        },\n        {\n          \"item\": \"#825·05\",\n          \"near_face\": \"yes\",\n          \"visible_under_coat\": \"no\",\n          \"unbuttoned\": \"yes\",\n          \"words\": null\n        }\n      ]\n    },\n    {\n      \"id\": \"free_01\",\n      \"items\": [\n        \"#457·03\",\n        \"#297·06\",\n        \"#195·08\",\n        \"#441·05\"\n      ],\n      \"caption\": \"A chic break-out outfit: black dress paired with a contrasting chocolate belt, grey loafers for elegance, and a warm brown polyester jacket to layer over the dark base.\",\n      \"day\": \"celebration_autumn\",\n      \"pole\": \"free\",\n      \"deliberate\": [],\n      \"done\": [],\n      \"worn\": [\n        {\n          \"item\": \"#457·03\",\n          \"near_face\": \"yes\",\n          \"visible_under_coat\": \"no\",\n          \"unbuttoned\": \"yes\",\n          \"words\": null\n        },\n        {\n          \"item\": \"#297·06\",\n          \"near_face\": \"no\",\n          \"visible_under_coat\": \"no\",\n          \"unbuttoned\": \"no\",\n          \"words\": null\n        },\n        {\n          \"item\": \"#195·08\",\n          \"near_face\": \"yes\",\n          \"visible_under_coat\": \"no\",\n          \"unbuttoned\": \"yes\",\n          \"words\": null\n        },\n        {\n          \"item\": \"#441·05\",\n          \"near_face\": \"no\",\n          \"visible_under_coat\": \"no\",\n          \"unbuttoned\": \"yes\",\n          \"words\": null\n        }\n      ]\n    },\n    {\n      \"id\": \"free_02\",\n      \"items\": [\n        \"#1573·02\",\n        \"#89·06\",\n        \"#100·10\",\n        \"#415·07\"\n      ],\n      \"caption\": \"Comfort-focused celebration outfit: chocolate knit trousers with suede boots, a light brownish-grey scarf for texture near the neck, and a black crossbody bag.\",\n      \"day\": \"celebration_autumn\",\n      \"pole\": \"free\",\n      \"deliberate\": [],\n      \"done\": [],\n      \"worn\": [\n        {\n          \"item\": \"#1573·02\",\n          \"near_face\": \"no\",\n          \"visible_under_coat\": \"no\",\n          \"unbuttoned\": \"yes\",\n          \"words\": null\n        },\n        {\n          \"item\": \"#89·06\",\n          \"near_face\": \"no\",\n          \"visible_under_coat\": \"no\",\n          \"unbuttoned\": \"no\",\n          \"words\": null\n        },\n        {\n          \"item\": \"#100·10\",\n          \"near_face\": \"yes\",\n          \"visible_under_coat\": \"no\",\n          \"unbuttoned\": \"no\",\n          \"words\": null\n        },\n        {\n          \"item\": \"#415·07\",\n          \"near_face\": \"no\",\n          \"visible_under_coat\": \"no\",\n          \"unbuttoned\": \"no\",\n          \"words\": null\n        }\n      ]\n    },\n    {\n      \"id\": \"free_03\",\n      \"items\": [\n        \"#999·03\",\n        \"#85·07\",\n        \"#195·08\",\n        \"#2128·06\"\n      ],\n      \"caption\": \"Stunning evening wear: light greyish brown bodycon dress, a white clutch for minimalism, a black linen blazer with wide cut, and black stretch boots.\",\n      \"day\": \"celebration_autumn\",\n      \"pole\": \"free\",\n      \"deliberate\": [],\n      \"done\": [],\n      \"worn\": [\n        {\n          \"item\": \"#999·03\",\n          \"near_face\": \"yes\",\n          \"visible_under_coat\": \"no\",\n          \"unbuttoned\": \"yes\",\n          \"words\": null\n        },\n        {\n          \"item\": \"#85·07\",\n          \"near_face\": \"no\",\n          \"visible_under_coat\": \"no\",\n          \"unbuttoned\": \"no\",\n          \"words\": null\n        },\n        {\n          \"item\": \"#195·08\",\n          \"near_face\": \"yes\",\n          \"visible_under_coat\": \"no\",\n          \"unbuttoned\": \"yes\",\n          \"words\": null\n        },\n        {\n          \"item\": \"#2128·06\",\n          \"near_face\": \"no\",\n          \"visible_under_coat\": \"no\",\n          \"unbuttoned\": \"no\",\n          \"words\": null\n        }\n      ]\n    }\n  ],\n  \"outfits_wanted\": 7,\n  \"selection_policy\": {\n    \"priority\": [\n      \"her occasion, day and intent\",\n      \"distinct outfit idea\"\n    ],\n    \"findings_are_scores\": false\n  },\n  \"pool_keys\": {\n    \"n\": \"exact item number\",\n    \"sources\": \"provenance; repeated field values and color/hex/family/L are in the same row\",\n    \"palette_branch\": \"branch for rank_facts\"\n  },\n  \"knowledge_legend\": {\n    \"unknown\": \"The value is missing. Make no claim about it.\",\n    \"uncertain\": \"Only the supplied interval or bounds are known.\",\n    \"missing_input\": \"The rule could not be applied with the available inputs.\"\n  }\n}",
+        "спроба": 2,
+        "секунди": null,
+        "дані": null
+      }
+    }
+  ],
+  "картки": [
+    {
+      "рука": 3,
+      "збій": false,
+      "вирок": "р3-без_коду-1",
+      "речі": [
+        {
+          "назва": "блейзер",
+          "слот": "верхній_шар",
+          "id": "о1"
+        },
+        {
+          "назва": "штани",
+          "слот": "низ",
+          "id": "о2"
+        },
+        {
+          "назва": "лофери",
+          "слот": "взуття",
+          "id": "о3"
+        },
+        {
+          "назва": "намисто",
+          "слот": "прикраси",
+          "id": "о4"
+        },
+        {
+          "назва": "клатч",
+          "слот": "сумка",
+          "id": "о5"
+        }
+      ],
+      "текст": "Відомо, що ти маєш блайзер з м’якою структурованою вовняною сумішшю та релаксованим кроєм і штани із широкою нішкою з високозкрученої бавовно-ленової суміші, які разом створюють гармонійний вільний силует.\nЦя комбінація включає лофери з масивною шкірою та блокувальну п'ятку для стабільності й намисто з ніжним золотим підвісним елементом на ланцюжку 18 дюймів, що додає елегантності без зайвої важкості.\nКлатч виконаний зі структурованої тканини в доповнювальних земляних тонах, ідеально підходять до загального стилю для святкового заходу.\nЯк це носити\nДля того, щоб штани виглядали ще більш стилізовано, я рекомендую підібрати ремінь до пояса, якщо це можливо, або ж просто зафіксувати їх у високій посадці, оскільки вони сидять комфортно на стегнах без натягу.\nАбо додати картинку вручну\nВдягнеш?\nвдягну як є\nзмінила б одну річ\nне вдягну\nЦе саме твоє — чи просто гарний образ?\nсаме моє\nпросто гарний\nне моє\nЩо скажеш про цей образ?\n\nКілька речень, як подрузі: що впало в око, що б змінила.\n\nабо скажи голосом — це швидше\nЗаписати вердикт"
+    },
+    {
+      "рука": 4,
+      "збій": false,
+      "вирок": "р4-без_коду-1",
+      "речі": [
+        {
+          "назва": "Шовкова сорочка",
+          "слот": "верх",
+          "id": "о1"
+        },
+        {
+          "назва": "Тканинні штани з вельвету",
+          "слот": "низ",
+          "id": "о2"
+        },
+        {
+          "назва": "Черевики зі шкіри кози на плоскій підошві",
+          "слот": "взуття",
+          "id": "о3"
+        },
+        {
+          "назва": "Легке золото",
+          "слот": "намисто",
+          "id": "о4"
+        }
+      ],
+      "текст": "Другий образШовкова сорочказамінитиТканинні штани з вельветузамінитиЧеревики зі шкіри кози на плоскій підошвізамінитиЛегке золотозамінитиЦей чудовий образ складається зі шовкової блузки (верх), вовняно-оксамитових штанів (низ), шкіряних чобіт (взуття) і витонченого золотого кулона (намисто), де кожна деталь доповнює іншу за фактурою.\nПлавні складки шовкової блузки (верх) чудово поєднуються з мінімалістичним підвіскою золотого намиста (намисто), створюючи легкий візуальний баланс.\nМасивні штани з важкої вовни (низ) гармонійно контрастують із гладкою шкірою та низьким каблуком чобіт (взуття), додаючи об’єму в нижній частині.\nЯскраве поліроване жовте золото кулона (намисто) підкреслює святковий настрій заходу, роблячи акцент на шиї.Як це носитиВідкрий золоте намисто трохи ширше або додай другий шар тонкого ланцюжка, щоб підкреслити урочистість.Приміряти на себеАбо додати картинку вручнуПоказатиВдягнеш?вдягну як єзмінила б одну річне вдягнуЦе саме твоє — чи просто гарний образ?саме моєпросто гарнийне моєЩо скажеш про цей образ?Кілька речень, як подрузі: що впало в око, що б змінила.або скажи голосом — це швидшеколірфасонпоєднаннястильнагодапогодазручністьцінане впевнена, що на мені так будехочу спробуватисправа у фотоЗаписати вердикт"
+    },
+    {
+      "рука": 1,
+      "збій": {
+        "вид": "інше",
+        "частина": "модель",
+        "поле": "складання",
+        "що": "answer_truncated_at_output_ceiling · max_tokens=4000",
+        "сирий": null,
+        "спроба": 2,
+        "секунди": 136,
+        "дані": null
+      },
+      "вирок": null,
+      "речі": [],
+      "текст": "Цей образ не вийшов. Спробуй зібрати образи ще раз."
+    },
+    {
+      "рука": 2,
+      "збій": {
+        "вид": "схема",
+        "частина": "розбір",
+        "поле": "outfits_wanted",
+        "що": "field outside schema",
+        "сирий": "{\n  \"version\": \"1\",\n  \"outfits\": [\n    {\n      \"id\": \"filter_and_rank_01\",\n      \"items\": [\n        \"#788·03\",\n        \"#297·06\",\n        \"#494·07\",\n        \"#253·05\"\n      ],\n      \"caption\": \"A versatile autumn celebration look focusing on high-ranked core items: a white mini A-line dress with solid pattern, grey loafers for a sophisticated accent, a brown leather backpack for practicality and contrast, and a black linen blazer to layer over for formality.\",\n      \"day\": \"celebration_autumn\",\n      \"pole\": \"filter_and_rank\",\n      \"deliberate\": [],\n      \"done\": [],\n      \"worn\": [\n        {\n          \"item\": \"#788·03\",\n          \"near_face\": \"no\",\n          \"visible_under_coat\": \"no\",\n          \"unbuttoned\": \"yes\",\n          \"words\": null\n        },\n        {\n          \"item\": \"#297·06\",\n          \"near_face\": \"no\",\n          \"visible_under_coat\": \"no\",\n          \"unbuttoned\": \"no\",\n          \"words\": null\n        },\n        {\n          \"item\": \"#494·07\",\n          \"near_face\": \"no\",\n          \"visible_under_coat\": \"no\",\n          \"unbuttoned\": \"no\",\n          \"words\": null\n        },\n        {\n          \"item\": \"#253·05\",\n          \"near_face\": \"yes\",\n          \"visible_under_coat\": \"yes\",\n          \"unbuttoned\": \"yes\",\n          \"words\": null\n        }\n      ]\n    },\n    {\n      \"id\": \"anchor_first_01\",\n      \"items\": [\n        \"#755·03\",\n        \"#89·06\",\n        \"#238·07\",\n        \"#415·05\"\n      ],\n      \"caption\": \"An elegant evening anchor outfit centered on a white bodycon dress with lace details. Paired with beige suede boots for warmth, a blue printed textile bag adding color, and a black leather jacket to handle wind.\",\n      \"day\": \"celebration_autumn\",\n      \"pole\": \"anchor_first\",\n      \"deliberate\": [],\n      \"done\": [],\n      \"worn\": [\n        {\n          \"item\": \"#755·03\",\n          \"near_face\": \"yes\",\n          \"visible_under_coat\": \"no\",\n          \"unbuttoned\": \"yes\",\n          \"words\": null\n        },\n        {\n          \"item\": \"#89·06\",\n          \"near_face\": \"no\",\n          \"visible_under_coat\": \"no\",\n          \"unbuttoned\": \"no\",\n          \"words\": null\n        },\n        {\n          \"item\": \"#238·07\",\n          \"near_face\": \"no\",\n          \"visible_under_coat\": \"no\",\n          \"unbuttoned\": \"no\",\n          \"words\": null\n        },\n        {\n          \"item\": \"#415·05\",\n          \"near_face\": \"yes\",\n          \"visible_under_coat\": \"no\",\n          \"unbuttoned\": \"yes\",\n          \"words\": null\n        }\n      ]\n    },\n    {\n      \"id\": \"tonal_column_01\",\n      \"items\": [\n        \"#295·03\",\n        \"#297·06\",\n        \"#471·07\",\n        \"#813·05\"\n      ],\n      \"caption\": \"A cohesive tonal column outfit using beige and brown hues. Features a beige dress, grey loafers, a cognac leather backpack for texture matching, and a beige batist vest to layer.\",\n      \"day\": \"celebration_autumn\",\n      \"pole\": \"tonal_column\",\n      \"deliberate\": [],\n      \"done\": [],\n      \"worn\": [\n        {\n          \"item\": \"#295·03\",\n          \"near_face\": \"yes\",\n          \"visible_under_coat\": \"no\",\n          \"unbuttoned\": \"yes\",\n          \"words\": null\n        },\n        {\n          \"item\": \"#297·06\",\n          \"near_face\": \"no\",\n          \"visible_under_coat\": \"no\",\n          \"unbuttoned\": \"no\",\n          \"words\": null\n        },\n        {\n          \"item\": \"#471·07\",\n          \"near_face\": \"no\",\n          \"visible_under_coat\": \"no\",\n          \"unbuttoned\": \"no\",\n          \"words\": null\n        },\n        {\n          \"item\": \"#813·05\",\n          \"near_face\": \"yes\",\n          \"visible_under_coat\": \"no\",\n          \"unbuttoned\": \"yes\",\n          \"words\": null\n        }\n      ]\n    },\n    {\n      \"id\": \"ease_the_knot_01\",\n      \"items\": [\n        \"#94·04\",\n        \"#532·06\",\n        \"#262·07\",\n        \"#825·05\"\n      ],\n      \"caption\": \"Solving the formality balance for a celebration with a black culotte set, black leather boots, and a black backpack. A camel angora coat adds warmth and softens the monochrome look.\",\n      \"day\": \"celebration_autumn\",\n      \"pole\": \"ease_the_knot\",\n      \"deliberate\": [],\n      \"done\": [],\n      \"worn\": [\n        {\n          \"item\": \"#94·04\",\n          \"near_face\": \"yes\",\n          \"visible_under_coat\": \"no\",\n          \"unbuttoned\": \"yes\",\n          \"words\": null\n        },\n        {\n          \"item\": \"#532·06\",\n          \"near_face\": \"no\",\n          \"visible_under_coat\": \"no\",\n          \"unbuttoned\": \"no\",\n          \"words\": null\n        },\n        {\n          \"item\": \"#262·07\",\n          \"near_face\": \"no\",\n          \"visible_under_coat\": \"no\",\n          \"unbuttoned\": \"no\",\n          \"words\": null\n        },\n        {\n          \"item\": \"#825·05\",\n          \"near_face\": \"yes\",\n          \"visible_under_coat\": \"no\",\n          \"unbuttoned\": \"yes\",\n          \"words\": null\n        }\n      ]\n    },\n    {\n      \"id\": \"free_01\",\n      \"items\": [\n        \"#457·03\",\n        \"#297·06\",\n        \"#195·08\",\n        \"#441·05\"\n      ],\n      \"caption\": \"A chic break-out outfit: black dress paired with a contrasting chocolate belt, grey loafers for elegance, and a warm brown polyester jacket to layer over the dark base.\",\n      \"day\": \"celebration_autumn\",\n      \"pole\": \"free\",\n      \"deliberate\": [],\n      \"done\": [],\n      \"worn\": [\n        {\n          \"item\": \"#457·03\",\n          \"near_face\": \"yes\",\n          \"visible_under_coat\": \"no\",\n          \"unbuttoned\": \"yes\",\n          \"words\": null\n        },\n        {\n          \"item\": \"#297·06\",\n          \"near_face\": \"no\",\n          \"visible_under_coat\": \"no\",\n          \"unbuttoned\": \"no\",\n          \"words\": null\n        },\n        {\n          \"item\": \"#195·08\",\n          \"near_face\": \"yes\",\n          \"visible_under_coat\": \"no\",\n          \"unbuttoned\": \"yes\",\n          \"words\": null\n        },\n        {\n          \"item\": \"#441·05\",\n          \"near_face\": \"no\",\n          \"visible_under_coat\": \"no\",\n          \"unbuttoned\": \"yes\",\n          \"words\": null\n        }\n      ]\n    },\n    {\n      \"id\": \"free_02\",\n      \"items\": [\n        \"#1573·02\",\n        \"#89·06\",\n        \"#100·10\",\n        \"#415·07\"\n      ],\n      \"caption\": \"Comfort-focused celebration outfit: chocolate knit trousers with suede boots, a light brownish-grey scarf for texture near the neck, and a black crossbody bag.\",\n      \"day\": \"celebration_autumn\",\n      \"pole\": \"free\",\n      \"deliberate\": [],\n      \"done\": [],\n      \"worn\": [\n        {\n          \"item\": \"#1573·02\",\n          \"near_face\": \"no\",\n          \"visible_under_coat\": \"no\",\n          \"unbuttoned\": \"yes\",\n          \"words\": null\n        },\n        {\n          \"item\": \"#89·06\",\n          \"near_face\": \"no\",\n          \"visible_under_coat\": \"no\",\n          \"unbuttoned\": \"no\",\n          \"words\": null\n        },\n        {\n          \"item\": \"#100·10\",\n          \"near_face\": \"yes\",\n          \"visible_under_coat\": \"no\",\n          \"unbuttoned\": \"no\",\n          \"words\": null\n        },\n        {\n          \"item\": \"#415·07\",\n          \"near_face\": \"no\",\n          \"visible_under_coat\": \"no\",\n          \"unbuttoned\": \"no\",\n          \"words\": null\n        }\n      ]\n    },\n    {\n      \"id\": \"free_03\",\n      \"items\": [\n        \"#999·03\",\n        \"#85·07\",\n        \"#195·08\",\n        \"#2128·06\"\n      ],\n      \"caption\": \"Stunning evening wear: light greyish brown bodycon dress, a white clutch for minimalism, a black linen blazer with wide cut, and black stretch boots.\",\n      \"day\": \"celebration_autumn\",\n      \"pole\": \"free\",\n      \"deliberate\": [],\n      \"done\": [],\n      \"worn\": [\n        {\n          \"item\": \"#999·03\",\n          \"near_face\": \"yes\",\n          \"visible_under_coat\": \"no\",\n          \"unbuttoned\": \"yes\",\n          \"words\": null\n        },\n        {\n          \"item\": \"#85·07\",\n          \"near_face\": \"no\",\n          \"visible_under_coat\": \"no\",\n          \"unbuttoned\": \"no\",\n          \"words\": null\n        },\n        {\n          \"item\": \"#195·08\",\n          \"near_face\": \"yes\",\n          \"visible_under_coat\": \"no\",\n          \"unbuttoned\": \"yes\",\n          \"words\": null\n        },\n        {\n          \"item\": \"#2128·06\",\n          \"near_face\": \"no\",\n          \"visible_under_coat\": \"no\",\n          \"unbuttoned\": \"no\",\n          \"words\": null\n        }\n      ]\n    }\n  ],\n  \"outfits_wanted\": 7,\n  \"selection_policy\": {\n    \"priority\": [\n      \"her occasion, day and intent\",\n      \"distinct outfit idea\"\n    ],\n    \"findings_are_scores\": false\n  },\n  \"pool_keys\": {\n    \"n\": \"exact item number\",\n    \"sources\": \"provenance; repeated field values and color/hex/family/L are in the same row\",\n    \"palette_branch\": \"branch for rank_facts\"\n  },\n  \"knowledge_legend\": {\n    \"unknown\": \"The value is missing. Make no claim about it.\",\n    \"uncertain\": \"Only the supplied interval or bounds are known.\",\n    \"missing_input\": \"The rule could not be applied with the available inputs.\"\n  }\n}",
+        "спроба": 2,
+        "секунди": null,
+        "дані": null
+      },
+      "вирок": null,
+      "речі": [],
+      "текст": "Цей образ не вийшов. Спробуй зібрати образи ще раз."
+    }
+  ],
+  "подія": {
+    "почато": 1796049786809,
+    "зайнято": false,
+    "готово": true,
+    "статус": {
+      "код": "",
+      "шар": "",
+      "подій": 1
+    },
+    "прогін": "пр-mx3dvlqa0005",
+    "картки": true,
+    "час": 1796050686903
+  }
+}
