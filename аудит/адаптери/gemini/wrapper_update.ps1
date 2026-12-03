@@ -45,21 +45,23 @@ function Write-UpdatePointer([string]$Root, [string]$Sha) {
 }
 
 function Invoke-WrapperUpdate([string]$Root) {
-    <# Бере архів лише origin/main, перевіряє хеші та окремий процес проби; тоді перемикає версію. #>
-    if ($DryRun) { return }
+    <# Бере архів лише origin/main, перевіряє хеші та окремий процес проби; тоді перемикає версію.
+    Повертає $true лише коли цим викликом записано вказівник на нову версію; відмова, «вже встановлено», зайнятий замок
+    і DryRun — $false: процес, що викликав, тоді лишається на чинному коді й даних. #>
+    if ($DryRun) { return $false }
     $sha = Get-RefSha 'refs/remotes/origin/main'
     if ($sha -cnotmatch '^[0-9a-f]{40}$') { throw 'UPDATE_MAIN' }
-    $stage = ''; $lock = $null
+    $stage = ''; $lock = $null; $installed = $false
     try {
         if (-not (Test-OwnerUser) -or -not (Test-UpdateRoot $Root)) { throw 'UPDATE_ACL' }
-        try { $lock = [IO.File]::Open((Join-Path $Root 'update.lock'), 'OpenOrCreate', 'ReadWrite', 'None') } catch { return }
+        try { $lock = [IO.File]::Open((Join-Path $Root 'update.lock'), 'OpenOrCreate', 'ReadWrite', 'None') } catch { return $false }
         $active = ''; $pointer = Join-Path $Root 'active.txt'
         if (Test-Path -LiteralPath $pointer) { $active = [IO.File]::ReadAllText($pointer).Trim() }
         $prefix = 'аудит/адаптери/gemini'
         $tree = (Invoke-Git @('rev-parse', "${sha}:$prefix")).Out.Trim()
         if ($active -cmatch '^[0-9a-f]{40}$') {
             $prior = Join-Path (Join-Path (Join-Path $Root 'versions') $active) 'source-tree.txt'
-            if ((Test-Path -LiteralPath $prior) -and [IO.File]::ReadAllText($prior).Trim() -ceq $tree) { return }
+            if ((Test-Path -LiteralPath $prior) -and [IO.File]::ReadAllText($prior).Trim() -ceq $tree) { return $false }
         }
         $stage = Join-Path $Root ('.stage-' + [guid]::NewGuid().ToString('N'))
         [void][IO.Directory]::CreateDirectory($stage)
@@ -92,6 +94,7 @@ function Invoke-WrapperUpdate([string]$Root) {
             }
         } else { [IO.Directory]::Move($dest, $final) }
         Write-UpdatePointer $Root $sha
+        $installed = $true  # вказівник уже перемкнено: далі лише рядок і журнал, а збій у них версії не відкочує
         $stamp = [long](Invoke-Git @('log','--first-parent','-1','--format=%ct',$sha,'--',$prefix)).Out.Trim()
         $seconds = [Math]::Max(0, [DateTimeOffset]::UtcNow.ToUnixTimeSeconds() - $stamp)
         Add-OutboxLine ((Get-Date -Format 'yyyyMMdd-HHmmss') + '-' + (Get-Sha256Hex "update $sha").Substring(0,12) + '.txt') "GEMINI ОБГОРТКА: ОНОВЛЕНО $sha СЕКУНД $seconds"
@@ -108,4 +111,5 @@ function Invoke-WrapperUpdate([string]$Root) {
         # Лише власна випадкова тека під перевіреним коренем; чужих версій не видаляємо.
         if ($stage -and (Test-Path -LiteralPath $stage) -and (Split-Path -Parent $stage) -eq $Root -and (Split-Path -Leaf $stage) -cmatch '^\.stage-[0-9a-f]{32}$') { Remove-Item -LiteralPath $stage -Recurse -Force }
     }
+    $installed
 }

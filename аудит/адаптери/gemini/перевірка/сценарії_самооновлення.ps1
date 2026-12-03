@@ -44,32 +44,54 @@ try {
     function Test-UpdateRoot([string]$Root) { $true }
     [void](Invoke-Git @('fetch','-q','origin','+refs/heads/main:refs/remotes/origin/main'))
     $first = Get-RefSha 'refs/remotes/origin/main'
-    Invoke-WrapperUpdate $root
+    [void](Invoke-WrapperUpdate $root)
     Get-Content "$WorkDir/publish.log" -Encoding UTF8
     $pointer = Join-Path $root 'active.txt'
     Check 'перша перевірена версія взята з origin/main' ((Test-Path $pointer) -and [IO.File]::ReadAllText($pointer) -ceq $first)
     Check 'рядок містить SHA і секунди від коміту main' (@(Get-ChildItem "$OutboxDir/*.txt" | Where-Object { (Get-Content $_.FullName -Raw -Encoding UTF8) -match "ОНОВЛЕНО $first СЕКУНД [0-9]+" }).Count -eq 1)
-    Invoke-WrapperUpdate $root
+    [void](Invoke-WrapperUpdate $root)
     Check 'повтор не створює нової версії' (@(Get-ChildItem "$root/versions" -Directory).Count -eq 1)
     $queue = 'refs/remotes/origin/gemini-queue/ворожа/gpt-6.1-sol-high/1'
     [void](Invoke-Git @('update-ref',$queue,$first))
     [IO.File]::AppendAllText((Join-Path $src 'gemini_watch.ps1'), "`n# нова версія`n", $utf)
     Manifest; $second = Commit 'нова версія'
-    Invoke-WrapperUpdate $root
+    [void](Invoke-WrapperUpdate $root)
     Get-Content "$WorkDir/publish.log" -Encoding UTF8
     Check 'злиту версію увімкнено без дії власника' ([IO.File]::ReadAllText($pointer) -ceq $second)
     Check 'стару версію збережено для живих процесів' (Test-Path "$root/versions/$first/gemini_run.ps1")
+    # Прохід публікатора (Main): нова версія встановлена — старий код далі не працює, прохід повертає 0 і закінчується
+    # до ланцюга, а наступний прохід (версія вже стоїть) іде звичайно, з ланцюгом.
+    $rootMain = Join-Path $tmpRoot 'protected-main'; [void][IO.Directory]::CreateDirectory($rootMain)
+    [IO.File]::WriteAllText((Join-Path $rootMain 'selfupdate.ready'), '1', $utf)
+    [IO.File]::AppendAllText((Join-Path $src 'gemini_watch.ps1'), "`n# версія проходу`n", $utf)
+    Manifest; $third = Commit 'версія для проходу'
+    $keep = @{ Repo = $script:Repo; NoHooks = $script:NoHooks }
+    $script:Calls = @()
+    foreach ($fn in @('Update-SleepEvents','Invoke-WrapperChain','Reset-ReturnedRefusals','Confirm-PendingMarkers','Remove-FinishedMarkers','Add-PoolsLine','Receive-HealthAlerts','Receive-Outbox','Merge-BlockedLines','Write-DeliveryStatus')) {
+        Set-Item -Path "Function:$fn" -Value ([scriptblock]::Create("`$script:Calls += '$fn'"))
+    }
+    $RepoUrl = $seed; $UpdateRoot = $rootMain
+    $rc = @(Main)[-1]
+    Check 'прохід, що поставив нову версію, повертає 0' ($rc -eq 0)
+    Check 'нову версію встановлено з origin/main' ((Test-Path "$rootMain/active.txt") -and [IO.File]::ReadAllText("$rootMain/active.txt") -ceq $third)
+    Check 'після встановлення ні ланцюг, ні решта проходу не викликані' ($script:Calls.Count -eq 0)
+    Check 'прохід записав, що наступний піде з нової версії' ((Get-Content "$WorkDir/publish.log" -Raw -Encoding UTF8) -match "прохід закінчено: нова версія $third")
+    Check 'рядок ОНОВЛЕНО лежить у вихідних для наступного проходу' (@(Get-ChildItem "$OutboxDir/*.txt" | Where-Object { (Get-Content $_.FullName -Raw -Encoding UTF8) -match "ОНОВЛЕНО $third СЕКУНД" }).Count -eq 1)
+    $rc = @(Main)[-1]
+    Check 'наступний прохід (версія вже стоїть) іде звичайно, з ланцюгом, і повертає 0' ($rc -eq 0 -and $script:Calls[0] -ceq 'Update-SleepEvents' -and 'Invoke-WrapperChain' -in $script:Calls -and 'Receive-Outbox' -in $script:Calls)
+    $script:Repo = $keep.Repo; $script:NoHooks = $keep.NoHooks
+    $UpdateRoot = $root; $script:Calls = @()
     [IO.File]::AppendAllText((Join-Path $src 'gemini_run.ps1'), "`n# неузгоджені байти`n", $utf)
     $badHash = Commit 'хеш не збігається'
-    Invoke-WrapperUpdate $root
+    [void](Invoke-WrapperUpdate $root)
     Check 'незбіг хешу зберігає попередню версію' ([IO.File]::ReadAllText($pointer) -ceq $second)
     Check 'відмова хешу дала тривогу' (@(Get-ChildItem "$OutboxDir/*.txt" | Where-Object { (Get-Content $_.FullName -Raw -Encoding UTF8) -match "$badHash UPDATE_HASH" }).Count -eq 1)
     [IO.File]::WriteAllText((Join-Path $src 'wrapper_probe.ps1'), 'exit 7', $utf)
     Manifest; $badProbe = Commit 'проба відмовляє'
-    Invoke-WrapperUpdate $root
+    [void](Invoke-WrapperUpdate $root)
     Check 'проба з ненульовим кодом не перемикає pointer' ([IO.File]::ReadAllText($pointer) -ceq $second)
     Check 'відмова проби дала тривогу' (@(Get-ChildItem "$OutboxDir/*.txt" | Where-Object { (Get-Content $_.FullName -Raw -Encoding UTF8) -match "$badProbe UPDATE_PROBE" }).Count -eq 1)
-    Invoke-WrapperUpdate $root
+    [void](Invoke-WrapperUpdate $root)
     Check 'повтор відмови не дублює тривогу' (@(Get-ChildItem "$OutboxDir/*.txt" | Where-Object { (Get-Content $_.FullName -Raw -Encoding UTF8) -match "$badProbe UPDATE_PROBE" }).Count -eq 1)
     # Перевіряємо справжній алгоритм ACL на синтетичних правилах, без Set-Acl чи зміни ОС.
     $geminiSid = [Security.Principal.SecurityIdentifier]'S-1-5-21-111111111-222222222-333333333-1988'
@@ -92,7 +114,7 @@ try {
     $script:AclRules[0].IdentityReference = $missingIdentity
     Check 'неперекладний облік у правилі ACL закриває корінь' (-not [bool](& $script:RealRootCheck $root $geminiSid))
     function Test-UpdateRoot([string]$Root) { $false }
-    Invoke-WrapperUpdate $root
+    [void](Invoke-WrapperUpdate $root)
     Check 'небезпечний ACL не змінює версії' ([IO.File]::ReadAllText($pointer) -ceq $second)
     Check 'небезпечний ACL дає тривогу UPDATE_ACL' (@(Get-ChildItem "$OutboxDir/*.txt" | Where-Object { (Get-Content $_.FullName -Raw -Encoding UTF8) -match "$badProbe UPDATE_ACL" }).Count -eq 1)
     # Повертаємо справжню перевірку: відсутній облік має пройти весь шлях відмови оновлення.
@@ -101,7 +123,7 @@ try {
     $script:AclRules = @()
     [IO.File]::AppendAllText((Join-Path $src 'wrapper_probe.ps1'), "`n# кандидат без обліку gemini`n", $utf)
     Manifest; $missingAccount = Commit 'оновлення без обліку gemini'
-    Invoke-WrapperUpdate $root
+    [void](Invoke-WrapperUpdate $root)
     Check 'відсутній облік gemini не перемикає чинну версію' ([IO.File]::ReadAllText($pointer) -ceq $second)
     Check 'відсутній облік gemini дає тривогу UPDATE_ACL' (@(Get-ChildItem "$OutboxDir/*.txt" | Where-Object { (Get-Content $_.FullName -Raw -Encoding UTF8) -match "$missingAccount UPDATE_ACL" }).Count -eq 1)
     Check 'тимчасові дерева прибрано' (@(Get-ChildItem -LiteralPath $root -Directory -Filter '.stage-*').Count -eq 0)
