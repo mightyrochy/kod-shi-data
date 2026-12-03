@@ -19,6 +19,7 @@
 """
 import json
 from functools import lru_cache
+from math import isclose
 from pathlib import Path
 
 from .поняття import НЕВІДОМО, НЕ_ПЕВНИЙ, Факт
@@ -431,13 +432,17 @@ def _зн(код, поле):
     return в
 
 
+def _волокна_основи(волокна):
+    """Пункти складу лицьової тканини, включно з невідомими волокнами."""
+    return [в for в in волокна if isinstance(в, dict) and в.get("part", "shell") == "shell"]
+
+
 def _основа(код):
-    """Волокна основи [(волокно, частка чи None)]; одне волокно без частки — 100 %."""
-    в = [(x["fiber"], x.get("share")) for x in код.get("fiber") or [] if isinstance(x, dict)
-         and x.get("part", "shell") == "shell" and x.get("fiber") not in (None, НЕВІДОМО)]
-    if len(в) == 1 and в[0][1] in (None, НЕВІДОМО):
-        return [(в[0][0], 100)]
-    return [(x, None if ч == НЕВІДОМО else ч) for x, ч in в]
+    """Волокна й частки основи. Єдине волокно без указаної частки означає 100 %."""
+    волокна = _волокна_основи(код.get("fiber") or [])
+    if len(волокна) == 1 and "share" not in волокна[0]:
+        return [(волокна[0].get("fiber"), 100)]
+    return [(в.get("fiber"), в.get("share")) for в in волокна]
 
 
 def _між(шкала, з, від, до):
@@ -485,9 +490,11 @@ def _умови_прізвиська(к):
         ч = [x for x in (к.get("parts") if isinstance(к.get("parts"), list) else []) if isinstance(x, dict)]
         if len(ч) < 2 or not any(x.get("kind") in ("jacket", "vest") for x in ч):
             return False
-        р = {x.get("fabric_type", різн) for x in ч}
-        кл = {json.dumps(x.get("colour", к.get("colour")), sort_keys=True) for x in ч}
-        return not р.intersection((None, НЕВІДОМО, "plain")) and len(р) == 1 and len(кл) == 1
+        тканини = {_зн(x, "fabric_type") if "fabric_type" in x else різн for x in ч}
+        колір = _зн(к, "colour")
+        кольори = [_зн(x, "colour") if "colour" in x else колір for x in ч]
+        return (len(тканини) == 1 and not тканини.intersection((None, "plain", "none"))
+                and all(в is not None and в == кольори[0] for в in кольори))
     return {
         "suit": lambda: вид == "set" and костюм(),
         "jeans": lambda: вид == "trousers" and різн == "denim",
@@ -527,14 +534,17 @@ def прізвисько(код):
 
 
 def розтяжність(код):
+    """Вивести розтяжність з будови, матеріалу або підтвердженого складу основи."""
     пол, мат = _зн(код, "construction"), _зн(код, "material")
     основа = _основа(код)
-    ел = [ч for в, ч in основа if в == "elastane"]
-    if пол in ("jersey", "knit") or (ел and ел[0] is not None and ел[0] >= 2):
+    ел = [ч for в, ч in основа if в == "elastane" and isinstance(ч, (int, float))]
+    if пол in ("jersey", "knit") or any(ч >= 2 for ч in ел):
         return "stretch"
     if мат and мат != "textile":
         return "no_stretch"
-    if пол in ТКАНІ and основа and all(ч is not None for _, ч in основа):
+    if (пол in ТКАНІ and основа
+            and all(isinstance(в, str) and в not in (*_СТАНИ, *_НЕМА) and isinstance(ч, (int, float)) for в, ч in основа)
+            and isclose(sum(ч for _, ч in основа), 100)):
         return "no_stretch"
     return НЕВІДОМО
 
@@ -725,13 +735,11 @@ def _звести_обʼєкт(сп, х, у):
 
 
 def _звести_частину(х, у):
-    """Спільна частина комплекту з підтвердженими полями обох проходів."""
+    """Звести явні поля частини. Лише відсутнє в обох поле успадковується від комплекту."""
     вихід = {"slot": х["slot"], "kind": х["kind"]}
-    for поле in х:
-        if поле in у and поле not in вихід:
-            значення = звести_поле(поле, х[поле], у[поле])
-            if значення != НЕВІДОМО and not (isinstance(значення, dict) and НЕ_ПЕВНИЙ in значення):
-                вихід[поле] = значення
+    for поле in dict.fromkeys((*х, *у)):
+        if поле not in вихід:
+            вихід[поле] = звести_поле(поле, х.get(поле, НЕВІДОМО), у.get(поле, НЕВІДОМО))
     return вихід
 
 
@@ -773,6 +781,12 @@ def _звести_перелік(поле, сп, х, у):
                 if в in інші:
                     спільне.append(в)
                     інші.remove(в)
+    if поле == "fiber":
+        основа = _волокна_основи(спільне)
+        if (len(основа) == 1 and "share" not in основа[0]
+                and max(len(_волокна_основи(х)), len(_волокна_основи(у))) > 1):
+            # Після відсіву інших волокон відсутню частку не можна прочитати як 100 %.
+            спільне = [dict(в, share=НЕВІДОМО) if в is основа[0] else в for в in спільне]
     return спільне or _не_певний(х, у)
 
 
