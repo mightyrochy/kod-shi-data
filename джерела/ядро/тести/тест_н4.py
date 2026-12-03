@@ -15,6 +15,8 @@ from ядро.тести.ситуації import прогнати
 
 ЗАПИСИ = Path(__file__).resolve().parents[3] / "аудит" / "проби" / "Живий-через-міст" / "стенд" / "службове"
 СЦЕНИ_ЗАПИСІВ = {"с5": "с5_весілля_сестри", "с6": "с6_ювілей_свекрухи", "ж3": "ж3_кафе_20"}
+ЗАПИСИ_QWEN = ЗАПИСИ.parents[2] / "стенд-розмова-0312" / "результати.json"
+ПРОГІН_ОГОРОЖ = ЗАПИСИ.parents[2] / "автоживий-2b616664e04290b1429019ba16a8d76ae21a3ac6"
 
 
 def запис(сцена, рядок):
@@ -59,6 +61,68 @@ def без_уривків(с):
 
 
 class Н4(unittest.TestCase):
+    def test_записані_огорожі_дають_той_самий_діагноз(self):
+        def вердикт(текст, репліки):
+            try:
+                return ч1.розібрати(текст, репліки)
+            except ч1._НеЗаСхемою as збій:
+                return збій.вид, збій.поле, збій.що
+
+        відповіді = биті = 0
+        for файл in sorted(ПРОГІН_ОГОРОЖ.glob("*/VIDPOVIDI/обмін/*.json")):
+            обмін = json.loads(файл.read_text(encoding="utf-8"))
+            вміст = обмін["запит"]["messages"][0]["content"]
+            запит = вміст[0]["text"] if isinstance(вміст, list) else вміст
+            if "talking with a woman" not in запит[:500]:
+                continue
+            репліки = [{"хто": "вона" if р["who"] == "her" else "стилістка", "текст": р["text"]}
+                       for р in json.loads(запит)["conversation"]]
+            сире = json.loads(обмін["відповідь"]["body"])["content"][0]["text"]
+            рядки = сире.strip().splitlines()
+            with self.subTest(сцена=файл.parents[2].name, файл=файл.name):
+                self.assertEqual((рядки[0], рядки[-1]), ("```json", "```"))
+                гола = "\n".join(рядки[1:-1])
+                діагноз = вердикт(сире, репліки)
+                self.assertEqual(діагноз, вердикт(гола, репліки))
+                биті += len(діагноз) == 3 and діагноз[2].startswith("not JSON")
+                відповіді += 1
+        self.assertEqual((відповіді, биті), (58, 2))
+
+    def test_читач_дає_діагноз_на_записаних_відповідях_qwen(self):
+        import conversation_tools
+
+        сцени = json.loads(ЗАПИСИ_QWEN.read_text(encoding="utf-8"))["записи"]
+        відповіді = 0
+        інструменти = conversation_tools.для_ядра({})
+        for сцена in сцени:
+            for спроба in (сцена["спроба_1"], сцена["спроба_2"]):
+                if спроба is None:
+                    continue
+                відповіді += 1
+                with self.subTest(сцена=сцена["сцена"], спроба=відповіді):
+                    try:
+                        ч1.розібрати(спроба["текст"], її(сцена["репліка"]), інструменти)
+                    except ч1._НеЗаСхемою as збій:
+                        self.assertTrue(збій.поле)
+                        self.assertTrue(збій.що)
+        self.assertEqual(відповіді, 46)
+
+    def test_повтор_називає_ваду_під_огорожею(self):
+        добра = ситуації._в({"occasion": {"value": "theatre", "quote": "театр"}})
+        погана = json.dumps({**json.loads(добра), "need": {"enum": ["case"]}}, ensure_ascii=False)
+        for текст in (погана, f"```json\n{погана}\n```"):
+            с, збій, запити = прогнати(її("театр"), [{"текст": текст}, {"текст": f"```json\n{добра}\n```"}])
+            self.assertIsNone(збій)
+            self.assertEqual(с.сказала["подія"].значення, "theatre")
+            повтор = json.loads(запити[1].модель["messages"][0]["content"])["retry"]
+            self.assertEqual((повтор["field"], повтор["reason"]), ("need", "expected string"))
+
+    def test_текст_навколо_огорожі_лишається_помилкою(self):
+        огорожа = '```json\n{"reply":"Чую тебе."}\n```'
+        for текст in (f"Відповідь:\n{огорожа}", f"{огорожа}\nДякую.", f"{огорожа}\n{огорожа}"):
+            with self.subTest(текст=текст), self.assertRaisesRegex(ч1._НеЗаСхемою, "^not JSON"):
+                ч1.розібрати(текст, [])
+
     def test_година_й_градуси_лише_уривком(self):
         """Т2. Години й градуси — лише в її уривках; до запиту уривки не йдуть."""
         чужі = ("19:30", "16:00", "вісім", "-8", "−8", "+12")
