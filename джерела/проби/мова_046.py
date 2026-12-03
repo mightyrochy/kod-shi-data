@@ -5,7 +5,7 @@
 `python3 проби/мова_046.py`."""
 import json, os, sys
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
-import bridge as B, feed as Ф, pipeline as PL
+import bridge as B, feed as Ф, вердикт_моделі as PL
 
 with open("стенд_вх.json", encoding="utf-8") as файл:
     вх = json.load(файл)

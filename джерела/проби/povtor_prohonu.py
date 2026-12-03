@@ -5,7 +5,7 @@
 прогону (той самий сід), у якому K-VAR-01 бачить повтор МІЖ руками."""
 import sys, pathlib
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent.parent))
-import pipeline as PL
+import повнота_образу as PL
 
 річ = lambda і, с, н: dict(id=і, слот=с, назва=н)
 реєстр_прогону = {}

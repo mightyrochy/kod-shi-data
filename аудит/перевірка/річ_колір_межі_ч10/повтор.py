@@ -13,7 +13,7 @@ warnings.filterwarnings("ignore")
 sys.path.insert(0, str(тека)); os.chdir(тека)
 import verify as V, міст_основи as МО, surface as S, фід_добір as ФД, фід_збагачення as ФЗ
 import фід_кадр_колір as ФКК, пакет_моделі as ПМ, суд_від_моделі as СВ, colorspace as cs
-import колір_простір_перетворення as П
+import колір_простір_перетворення as П, колір_річ as КР, суд_палітри as СП
 
 точки = [(і, tuple(lab)) for і, lab, *_ in json.load(gzip.open(ТУТ.parent / "річ_колір_межі_тон_20261105"
                                                                   / "каталог_точки.json.gz")) if lab]
@@ -75,7 +75,8 @@ qs += [q_з(в, нейтраль=True) for _, в in вікна[:20]]
                                        for C in (None, 0, 3, 8, 15, 30) for L in (None, 20, 45, 70, 95)])
 вп = [dict(L=(20, 80), C=(5, 60), сім_ї={"червона": [(340.0, 20.0)], "синя": [(220.0, 270.0)]}),
       dict(L=(30, 70), C=(10, 40), сім_ї={"зелена": [(120.0, 170.0)]})]
-запис("суд_від_моделі.у_вікнах", [СВ.у_вікнах(в, L, C, h) for в in вп for L in range(10, 100, 10)
+запис("суд_від_моделі.у_вікнах", [СП._у_вікнах_палітри(КР, dict(lab=П.lab_з_lch(L, C, h)), в) == "так"
+                                  for в in вп for L in range(10, 100, 10)
                                   for C in (2, 10, 30, 70) for h in range(0, 360, 5)])
 запис("суд_від_моделі.lab_з", [list(СВ.lab_з(L, C, h)) for L in range(0, 101, 5) for C in range(0, 120, 7)
                                for h in range(0, 360, 3)])

@@ -11,7 +11,7 @@ def run(name, fn):
         print(f"  !! {name}: {type(e).__name__}: {str(e)[:220]}")
         tb = traceback.format_exc().splitlines()[-3:-1]; print("     ", ' | '.join(l.strip()[:120] for l in tb))
 
-import colorspace as cs, bridge as B, fit as ПС, hypergraph as HG, silhouette as SL, outfit as O, pipeline as PL
+import colorspace as cs, bridge as B, fit as ПС, hypergraph as HG, silhouette as SL, outfit as O, суд_від_моделі as PL
 import personal_palette as PP, palettes as PLS, palette as PAL, coordination as CO, аксесуари_суд as AC, верхнє_догляд as OU, face_contrast as FC, bases as BS, areas as AR, feed as FD
 from аксесуари_розмір import ворота_розміру
 

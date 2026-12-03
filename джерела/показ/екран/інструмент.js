@@ -5,7 +5,7 @@ const ЗБІЙ_ІНСТРУМЕНТА_П = {save_scenario: 'not_saved', list_sce
                             open_scenario: 'library_unreadable', delete_scenario: 'not_deleted', new_scenario: 'not_written',
                             switch_profile: 'profile_unreadable', confirm_case: 'not_written',
                             set_weather_feel: 'not_written', find_item: 'catalogue_search_failed',
-                            set_palette: 'palette_failed', looks: 'library_unreadable'};
+                            set_palette: 'palette_failed', looks: 'library_unreadable', change_look: 'replacement_failed'};
 /* Плитки збережених образів у картці — ті самі, що в «Усіх образах» (`плиткаБібліотеки`), за ід результату; ід кнопки
    екрана картка не бере (дотику в розмові нема — відкрити образ вона просить словами). Перелік ще не читався (після
    перезавантаження) — читається тим самим `оновитиБібліотеку`; видалений відтоді образ плитки не має. */
@@ -78,6 +78,11 @@ function карткаІнструментаП(р){
     плиткиОбразівП(к, р.looks || []);
   }
   else if (р.tool === 'looks' && р.знайдено === false) збійЖінціП(к, 'look_not_found', 'tool_failed: ' + р.tool);
+  else if (р.tool === 'change_look' && р.done)
+    текстЖінціП(к, підписЗНазвоюП(['Образ ' + р.look + ': замість «', {назва: р.old || ''}, '» тепер «',
+                                   {назва: р.new || ''}, '». Решта образу й інші образи — ті самі.']), 'replacement_failed');
+  else if (р.tool === 'change_look' && р.result === 'нема')
+    збійЖінціП(к, 'replacement_not_found', 'tool_failed: change_look not_found');
   else if (р.tool === 'switch_profile' && р.збій === 'profile_not_found')
     збійЖінціП(к, 'profile_not_found', 'tool_failed: ' + р.tool);
   else if (р.tool === 'switch_profile' && р.збій === 'profile_switch_blocked')

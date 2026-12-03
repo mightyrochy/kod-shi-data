@@ -74,7 +74,9 @@
     foot: стопа | нижче кісточки, на підйомі стопи (взуття, що не закриває щиколотку)
     floor: підлога | торкається підлоги чи закриває стопу (для одягу)
   рука:
-    shoulder: плече | закриває лише плечовий суглоб (кап, крильце); вище середини плеча
+    straps: бретелі | плечі тримають тонкі лямки
+    sleeveless: без рукава | край пройми на плечовому суглобі чи вище, тканина на руку не звисає
+    shoulder: плече | тканина звисає на руку, але не нижче середини плеча (зокрема суцільнокроєне крильце)
     above_elbow: вище ліктя | між серединою плеча й ліктем
     elbow: лікоть | на лікті, не далі як на півдолоні від нього
     below_elbow: нижче ліктя (три чверті) | між ліктем і зап'ястям, далі як на долоню від зап'ястя
@@ -113,7 +115,9 @@
     foot: below the ankle bone, on the instep (footwear that leaves the ankle bare)
     floor: touches the floor or covers the foot (clothing)
   рука:
-    shoulder: covers only the shoulder joint (cap, flutter); above mid upper arm
+    straps: thin shoulder straps
+    sleeveless: armhole edge at or above the shoulder joint, no fabric hangs over the arm
+    shoulder: fabric hangs over the arm, ending at or above mid upper arm (including a cap or cut-on flutter sleeve)
     above_elbow: between mid upper arm and elbow
     elbow: at the elbow, within half a palm of it
     below_elbow: 'three-quarter: between elbow and wrist, more than a palm above the wrist'
@@ -364,9 +368,9 @@
         drops: підвіски | елемент висить нижче мочки
         cuff_earring: каф | обхоплює край чи хрящ вуха
       кольє:
-        chain: ланцюжок | ланцюжок без підвіски чи з елементом меншим за ґудзик
+        chain: ланцюжок | ланцюжок без підвіски чи з елементом меншим за ґудзик; для намистин з проміжками — видимого ланцюжка не менше, ніж намистин
         pendant: кулон | ланцюжок чи шнур з одним помітним підвісом
-        beads: намисто | нанизані намистини, перли чи камені
+        beads: намисто | нанизані намистини, перли чи камені; на ланцюжку з проміжками намистини займають більшу довжину, ніж видимий ланцюжок
         collar: кольє | жорсткий обруч чи суцільні пластини біля шиї
       браслет:
         chain: ланцюжок | ланки
@@ -459,9 +463,9 @@
         drops: an element hangs below the lobe
         cuff_earring: wraps the edge or cartilage of the ear
       кольє:
-        chain: chain without a pendant or with an element smaller than a button
+        chain: chain without a pendant or with an element smaller than a button; for spaced beads, the visible chain takes up at least as much length as the beads
         pendant: chain or cord with one noticeable pendant
-        beads: strung beads, pearls or stones
+        beads: strung beads, pearls or stones; for spaced beads on a chain, beads take up more length than the exposed chain
         collar: rigid hoop or solid plates around the neck
       браслет:
         chain: links
@@ -516,10 +520,11 @@
     де: усі
     кратність: одне
     джерело: [фото, крамниця]
-    невідомо: металу не видно
+    невідомо: ділянку з металом закрито або тон не розгледіти
     ядро: metal — розщеплено (див. переходи)
     у_рядку: так, лише місця прикраси, сумка, пояс, взуття — тон металу підбирають до інших металів образу; на одязі ґудзики видно на фото
     значення:
+      none: металу не видно | видимі місця фурнітури й прикрас без металу
       yellow: жовтий | теплий жовтий тон (золото, латунь, позолота); від рожевого — без рожевого відливу
       white: білий | холодний сріблястий тон (срібло, біле золото, сталь, родій); від чорного — світлий
       rose: рожевий | жовтий із рожевим відливом (рожеве золото)
@@ -527,6 +532,7 @@
       black: чорний | темний метал (чорніння, гематит, чорний PVD)
       mixed: змішаний | два тони металу на одній речі
     межі_en:
+      none: the relevant areas are visible and show no metal
       yellow: 'warm yellow tone (gold, brass, gilding); vs rose: no pink cast'
       white: 'cool silvery tone (silver, white gold, steel, rhodium); vs black: light'
       rose: yellow with a pink cast (rose gold)
@@ -535,7 +541,7 @@
       mixed: two metal tones on one item
     en:
       означення: Visible tone of the metal of jewellery or hardware (buttons, buckles, zips, chains).
-      невідомо: no metal visible
+      невідомо: hardware or jewellery is obscured or its metal tone cannot be seen
   material:
     назва: матеріал основи
     означення: Речовина, з якої зроблена основна частина речі.
@@ -655,17 +661,17 @@
     ядро: fabric (knitted, jersey, woven, lace, guipure, openwork) — розщеплено
     у_рядку: так, якщо не тканина й нема різновиду полотна
     значення:
-      woven: тканина | нитки переплетені під прямим кутом, край не тягнеться; від трикотажу — не тягнеться впоперек, нема петель
+      woven: тканина | нитки переплетені; петлі на лиці букле чи тедді — поверхня looped, полотно woven, якщо крамниця не каже, що воно в’язане, і не видно рядів петель
       jersey: трикотаж | гладке петельне полотно, петлі зблизька ледь видно (джерсі, футер, кулір); від в'язаного — петель здалеку не видно
-      knit: в'язане | петлі видно на фото (светрова в'язка, косички, ажур, гачок); від трикотажу — петлі видно
+      knit: в'язане | відносять за видимими рядами петель (светрова в’язка, косички, ажур, гачок)
       lace: мереживо | ажурний візерунок із ниток з просвітами по всьому полотну; від сітки — є візерунок
       mesh: сітка чи тюль | рівномірні дрібні отвори без візерунка
       nonwoven: нетканий | фетр, валяна вовна, неопрен — без видимих ниток
       braided: плетіння | переплетені смужки шкіри, рафії чи шнура
     межі_en:
-      woven: 'threads cross at right angles, edge does not stretch; vs jersey: does not stretch crosswise, no loops'
+      woven: 'interlaced threads. Boucle or teddy face loops are a looped surface on woven fabric unless the shop says it is knitted or rows of knit stitches are visible'
       jersey: 'smooth looped fabric, loops barely visible up close (jersey, french terry); vs knit: loops not visible from afar'
-      knit: 'loops visible on the photo (sweater knit, cables, openwork, crochet); vs jersey: loops visible'
+      knit: 'visible rows of knit stitches (sweater knit, cables, openwork, crochet)'
       lace: 'openwork pattern of threads with gaps over the whole fabric; vs mesh: has a pattern'
       mesh: even small holes with no pattern (mesh, tulle)
       nonwoven: felt, boiled wool, neoprene — no visible threads
@@ -676,14 +682,15 @@
       не_певний: fine smooth jersey or woven fabric seen from afar
   fabric_type:
     назва: різновид полотна
-    означення: Назване полотно, яке не зводиться до інших полів (переплетення чи обробка).
+    означення: Різновид полотна за назвою чи впізнаваними ознаками.
     де: [текстиль]
     кратність: одне
     джерело: [крамниця, фото]
-    невідомо: полотно звичайне чи не назване
+    невідомо: полотна не розгледіти й крамниця не назвала різновид
     ядро: fabric (denim, satin, atlas, chiffon, muslin, batiste, tweed, boucle, corduroy, velvet, velour, jersey) — розщеплено
-    у_рядку: так
+    у_рядку: так, якщо не plain
     значення:
+      plain: звичайна тканина | полотно видно, окремий різновид за карткою й фото не вирізняється
       denim: денім | саржа з синьою чи кольоровою основою, видно діагональ, потертості; від костюмної — діагональ і джинсові шви
       satin: сатин чи атлас | гладке з сильним рівним відблиском на лиці; від шовковистого крепу — дзеркальний відблиск
       chiffon: шифон | тонке напівпрозоре легке, спадає; від органзи — м'яке
@@ -704,6 +711,7 @@
       suiting: костюмна | щільна гладка тканина піджаків і штанів, тримає стрілку
       shirting: сорочкова | тонка щільна гладка (поплін, батист, оксфорд)
     межі_en:
+      plain: fabric is visible without a distinctive named or recognisable type
       denim: 'twill with a blue or coloured warp, visible diagonal, fading; vs suiting: diagonal and jeans seams'
       satin: 'smooth with a strong even sheen on the face; vs silky crepe: mirror-like sheen'
       chiffon: 'thin semi-sheer light, drapes; vs organza: soft'
@@ -716,7 +724,7 @@
       velvet: 'dense short pile of a woven fabric with deep sheen; vs velour: woven, not jersey'
       velour: short pile on jersey
       fleece: fluffy synthetic brushed on both sides
-      french_terry: jersey with loops or brushing inside, dense
+      french_terry: dense jersey with loops or brushing inside, including three-thread French terry (футер 3-нитка)
       jersey_fine: thin smooth jersey
       coating_wool: dense woollen coat fabric
       raincoat_fabric: dense smooth treated fabric (trench, raincoat)
@@ -724,8 +732,8 @@
       suiting: dense smooth fabric of jackets and trousers, holds a crease
       shirting: thin dense smooth (poplin, batiste, oxford)
     en:
-      означення: Named fabric that the other fields do not cover (weave or finish).
-      невідомо: ordinary or unnamed fabric
+      означення: Fabric type named by the shop or identifiable by its visible features.
+      невідомо: the fabric is indistinct and the shop does not name its type
   surface:
     назва: поверхня
     означення: Рельєф лиця матеріалу, однаково для текстилю, шкіри й металу.
@@ -735,25 +743,25 @@
     невідомо: фото здалеку, рельєфу не розгледіти
     у_рядку: так, якщо не гладка
     значення:
-      smooth: гладка | рельєфу не видно
-      ribbed: рубчаста | рівні паралельні рубці (резинка, рубчик, рифлений метал)
+      smooth: гладка | рельєфу не видно на чіткому фото, зокрема у дрібної саржі чи меланжу
+      ribbed: рубчаста | рівні паралельні рубці (резинка, рубчик, рифлений метал, зокрема борідки пера)
       short_pile: ворсова | короткий рівний ворс (замша, нубук, оксамит, велюр)
       fluffy: ворсиста | довгий пухнастий ворс (мохер, начіс, хутро); від ворсової — ворс нерівний і довгий
       looped: петлиста | дрібні петлі чи завитки (букле, тедді)
-      textured: фактурна | нерівний рельєф без строгого повтору (жатка, крепова, молоткова)
+      textured: фактурна | нерівний рельєф без строгого повтору (жатка, крепова, дрібний нерівний рельєф металу)
       quilted: стьобана | прошиті шви утворюють опуклі секції
-      grained: зерниста | дрібне зерно (шкіра флотар, напилення, глітер-покриття)
+      grained: зерниста | дрібне зерно лише шкіри чи покриття
       embossed: тиснена | витиснений візерунок (під рептилію, крок)
       distressed: 'потерта | ефект зносу: світліші плями на згинах і краях, розмочалені нитки (варений денім); від гладкої — видно плями зносу'
     межі_en:
-      smooth: no relief visible
-      ribbed: even parallel ribs (rib knit, ribbing, ridged metal)
+      smooth: no relief in a clear photo, including fine twill or melange with no visible relief
+      ribbed: even parallel ribs (rib knit, ribbing, ridged metal such as feather barbs)
       short_pile: short even pile (suede, nubuck, velvet, velour)
       fluffy: 'long fluffy pile (mohair, brushed, fur); vs short_pile: pile uneven and long'
       looped: small loops or curls (boucle, teddy)
-      textured: uneven relief with no strict repeat (crinkled, crepe, hammered)
+      textured: uneven relief with no strict repeat (crinkled, crepe, fine uneven relief on metal)
       quilted: stitched seams form puffed sections
-      grained: fine grain (pebbled leather, coating, glitter coating)
+      grained: fine grain on leather or a coating only
       embossed: pressed-in pattern (reptile, croc)
       distressed: 'worn effect: lighter patches on folds and edges, frayed threads (washed denim); vs smooth: wear patches visible'
     en:
@@ -840,7 +848,7 @@
       невідомо: the item is shown only on the body without support and the shop is silent
   print:
     назва: малюнок
-    означення: Повторюваний чи розміщений малюнок полотна — мотив, техніка, масштаб, напрям ліній (лише для смуг і ліній), розміщення, контраст.
+    означення: Кольоровий малюнок самого полотна (друк, ткацтво, в’язання кольором або фарбування). Ажур і мереживо описує будова, смуги на нашитій вставці чи поясі — оздоба. Записуємо мотив, техніка, масштаб, напрям ліній (лише для смуг і ліній), розміщення, контраст.
     де: [текстиль]
     кратність: кілька
     джерело: [фото, крамниця]
@@ -853,12 +861,12 @@
         значення:
           printed: друк | фарба на поверхні, виворіт світліший
           woven_in: ткацтво | малюнок із переплетення (жакард, ткана клітинка), однаковий з обох боків чи інвертований
-          knitted_in: в'язання | малюнок петлями різного кольору чи рельєфу
+          knitted_in: в'язання | малюнок петлями різного кольору
           dyed: фарбування | розмиті переходи (тай-дай, градієнт, варка)
         межі_en:
           printed: paint on the surface, the reverse is lighter
           woven_in: pattern from the weave (jacquard, woven check), same or inverted on both sides
-          knitted_in: pattern of loops in another colour or relief
+          knitted_in: pattern of loops in another colour
           dyed: blurred transitions (tie-dye, gradient, wash)
       scale: {список: масштаб}
       direction:
@@ -893,7 +901,7 @@
           moderate: colour difference noticeable but not sharp
           high: light on dark or vice versa, visible from afar
     en:
-      означення: Repeated or placed pattern of the fabric — motif, technique, scale, line direction (stripes and lines only), placement, contrast.
+      означення: Pattern made with colour in the fabric itself (printed, woven, colour-knitted or dyed). Code openwork and lace under construction, and stripes on an added insert or waistband under trim. Use botanical for recognisable stylised leaf or branch shapes and abstract when the shapes cannot be recognised. Record motif, technique, scale, line direction (stripes and lines only), placement, contrast.
       невідомо: the photo is blurry or shows only a fragment
   trim:
     назва: оздоба
@@ -921,8 +929,8 @@
           fur_trim: опушка | смуга хутра по краю; від матеріалу хутро — лише край
           bow: бант | зав'язаний чи пришитий бант
           flower: квітка | об'ємна квітка з тканини
-          ribbon: стрічка | нашита стрічка
-          piping: кант | смуга по краю чи шву іншим кольором
+          ribbon: стрічка | нашита смуга ширша за 1 см
+          piping: кант | смуга завширшки до 1 см по краю чи шву
           topstitching: декоративна строчка | видимі контрастні шви
           logo: логотип чи напис | нашивка, металева табличка, тиснення, друкований знак бренду
           military_insignia: військова символіка | шеврон, погон, нашивка ЗСУ чи підрозділу; від «логотип» — знак війська, а не бренду
@@ -943,8 +951,8 @@
           fur_trim: 'a band of fur on an edge; vs fur material: only the edge'
           bow: tied or sewn-on bow
           flower: three-dimensional fabric flower
-          ribbon: sewn-on ribbon
-          piping: a band of another colour along an edge or seam
+          ribbon: sewn-on strip wider than 1 cm
+          piping: narrow strip up to 1 cm wide along an edge or seam
           topstitching: visible contrast stitching
           logo: patch, metal plate, embossing, printed brand mark or lettering
           military_insignia: 'chevron, shoulder board, patch of the Armed Forces of Ukraine or a unit; vs logo: an army mark, not a brand'
@@ -959,7 +967,7 @@
       невідомо: only part of the item is visible
   details:
     назва: деталі крою
-    означення: Конструктивні деталі крою — що й де.
+    означення: Конструктивні деталі крою — що й де. Для сумки тут лише клапан, а складки форми описує форма сумки.
     де: усі
     кратність: кілька
     джерело: [фото, крамниця]
@@ -982,7 +990,7 @@
           creases: стрілки | заглажена лінія по передку штанин
           peplum: баска | розширена коротка смуга нижче талії
           corset: корсет | кісточки чи шнурівка тримають тулуб
-          tucks: защипи чи виточки рельєфні | помітні прострочені складки
+          tucks: защипи чи виточки рельєфні | помітні прострочені складки одягу, крім стьобання (поверхня quilted)
           turn_ups: відвороти | підвернутий край рукава чи штанини
           elastic: резинка | еластичний пояс чи низ
           drawstring: кулиска | шнурок у тунелі
@@ -1003,7 +1011,7 @@
           creases: pressed line down the front of trouser legs
           peplum: a short flared band below the waist
           corset: boning or lacing holds the torso
-          tucks: visible stitched folds or raised darts
+          tucks: visible stitched garment folds or raised darts; code quilting as quilted surface
           turn_ups: turned-up edge of a sleeve or leg
           elastic: elastic waistband or hem
           drawstring: cord in a channel
@@ -1011,7 +1019,7 @@
           shoulder_pads: shaped raised shoulder
           flap: bag flap over the opening
     en:
-      означення: Construction details of the cut — what and where.
+      означення: Construction details of the cut — what and where. For bags, record only a flap here. Describe folds that shape a bag under its shape.
       невідомо: only part of the item is visible
   front_closure:
     назва: бортність
@@ -1090,25 +1098,25 @@
     у_рядку: так, якщо є
     значення:
       none: немає | горловина без коміра
-      band: стійка | вертикальна смуга навколо шиї, не відвертається
-      turtleneck: гольф | високий трикотажний комір, підвертається на шиї
+      band: стійка | вертикальна смуга не вище половини шиї
+      turtleneck: гольф | вертикальна стійка вище половини шиї, відвернута чи ні
       shirt_collar: відкладний | лежить на плечах, сорочкового типу
       peter_pan: пітер-пен | відкладний з округлими кінцями
-      lapels: лацкани | відкладний комір із лацканами (англійський, з виїмкою, шалевий без виїмки — «шалевий»)
+      lapels: лацкани | між коміром і лацканом є виїмка або є суцільний шалевий лацкан
       shawl: шалевий | лацкан суцільний, без виїмки
-      open_collar: апаш | розкритий без стійки, лежить на плечах
+      open_collar: апаш | розкритий відкладний без виїмки під лацкан (зокрема кемп)
       pussy_bow: комір-бант | зав'язується бантом
       cowl: хомут | широка труба навколо шиї
       sailor: матроський | квадратний клапан ззаду
     межі_en:
       none: neckline with no collar
-      band: upright band around the neck, does not fold
-      turtleneck: high knit collar folded on the neck
+      band: upright band covering at most half the height of the neck
+      turtleneck: upright collar covering more than half the height of the neck, folded or not
       shirt_collar: lies on the shoulders, shirt type
       peter_pan: flat collar with rounded ends
-      lapels: turn-down collar with lapels (notched, peaked; shawl without a notch is shawl)
+      lapels: visible notch between collar and lapel, or a continuous shawl lapel
       shawl: one-piece lapel with no notch
-      open_collar: open, no stand, lies on the shoulders
+      open_collar: open turn-down collar without a lapel notch (including a camp collar)
       pussy_bow: ties in a bow
       cowl: wide tube around the neck
       sailor: square flap at the back
@@ -1172,8 +1180,6 @@
     кратність: одне
     джерело: [фото, крамниця]
     шкала: рука
-    додаткові: {sleeveless: 'без рукава | пройма відкрита, широкі плечові частини', straps: бретелі | тонкі лямки}
-    додаткові_en: {sleeveless: 'armhole open, wide shoulder parts', straps: thin straps}
     невідомо: рука закрита чи за кадром
     ядро: рукав → рукав_слово
     у_рядку: так, якщо не зап'ястя — довгий рукав звичний
@@ -1207,8 +1213,8 @@
     у_рядку: так, якщо не прямий
     значення:
       slim: вузький | облягає руку
-      straight: прямий | рівна ширина
-      wide: широкий | ширший за руку по всій довжині
+      straight: прямий | рівна ширина, менша за півтори ширини руки від ліктя до краю
+      wide: широкий | від ліктя до краю не вужчий за півтори ширини руки
       flared: кльош | розширюється донизу
       lantern: ліхтарик | об'єм зібрано на манжеті
       puff: буф | об'єм біля плеча
@@ -1216,8 +1222,8 @@
       batwing: летюча миша | глибока пройма до талії
     межі_en:
       slim: hugs the arm
-      straight: even width
-      wide: wider than the arm along its length
+      straight: even width, less than one and a half arm widths from elbow to cuff
+      wide: at least one and a half arm widths from elbow to cuff
       flared: widens downwards
       lantern: volume gathered at the cuff
       puff: volume at the shoulder
@@ -1235,19 +1241,19 @@
     ядро: крій (straight, fitted, a-line, flared, full, tapered, pencil, bias-slip, shift, sheath, empire) — розщеплено
     у_рядку: так
     значення:
-      straight: прямий | бічні лінії майже паралельні; від приталеного — талію не звужено; від трапеції — поділ не ширший за стегна помітно
-      fitted: приталений | талію звужено виточками чи швами
-      a_line: трапеція | рівно розширюється донизу без хвиль
-      flared: кльош | різко розширюється, по поділу хвилі
+      straight: прямий | бічні лінії майже паралельні; талія не помітно вужча за груди й стегна, а поділ не помітно ширший за стегна
+      fitted: приталений | талія на фото помітно вужча за груди й стегна
+      a_line: трапеція | поділ рівномірно ширший за стегна, до двох-трьох м’яких хвиль
+      flared: кльош | розширюється донизу, поділ хвилями по всьому колу
       full: пишний | об'єм від талії зборками, складками чи фатином
       cocoon: кокон | найширше посередині, поділ звужено
       tapered: звужений | вужчає донизу
       mermaid: русалка | вузько до коліна, різке розширення нижче
     межі_en:
-      straight: 'side lines nearly parallel; vs fitted: waist not taken in; vs a_line: hem not clearly wider than the hips'
-      fitted: waist taken in by darts or seams
-      a_line: widens evenly downwards with no waves
-      flared: widens sharply, waves along the hem
+      straight: 'side lines nearly parallel; the waist is not visibly narrower than both bust and hips, and the hem is not clearly wider than the hips'
+      fitted: the waist is visibly narrower than both bust and hips
+      a_line: hem evenly wider than hips, with at most two or three soft waves
+      flared: widens downwards, with waves all around the hem
       full: volume from the waist by gathers, pleats or tulle
       cocoon: widest in the middle, hem narrowed
       tapered: narrows downwards
@@ -1280,7 +1286,7 @@
       невідомо: on a mannequin or flat with no measurements
   waistline:
     назва: лінія талії
-    означення: Де відрізна чи підкреслена лінія талії.
+    означення: Де лінію талії позначає шов, пасок, кулиса чи гумка.
     де: [верх, сукня, комплект, верхній_шар]
     кратність: одне
     джерело: [фото, крамниця]
@@ -1291,13 +1297,13 @@
       empire: ампір | під грудьми
       natural: на талії | на природній талії
       dropped: занижена | на стегнах
-      none: без | лінії талії нема
+      none: без | нема шва, паска, кулиси чи гумки, навіть якщо річ приталена
     межі_en:
       empire: under the bust
       natural: at the natural waist
       dropped: at the hips
-      none: no waistline
-    en: {означення: Where the seamed or marked waistline is., невідомо: the waist is not visible}
+      none: no waist seam, belt, drawstring or elastic, even if fitted
+    en: {означення: Position of a waist seam, belt, drawstring or elastic., невідомо: the waist is not visible}
   rise:
     назва: посадка
     означення: Де верхній край низу.
@@ -1437,7 +1443,7 @@
     у_рядку: ні — у рядок іде діапазон ошатності
     значення:
       everyday: щодня | «повсякденний», «casual», «на кожен день»
-      office: офіс | «діловий», «офісний», «класичний»
+      office: офіс | «діловий», «офісний»
       evening: вечір чи свято | «вечірній», «коктейльний», «свято»
       ceremony: урочистість | «весільний», «випускний», «на церемонію»
       sport: спорт | «спортивний», «для тренувань»
@@ -1445,13 +1451,13 @@
       home: дім | «домашній», «для сну», «лаунж»
     межі_en:
       everyday: '"casual", "everyday"'
-      office: '"business", "office", "classic"'
+      office: '"business", "office"'
       evening: '"evening", "cocktail", "party"'
       ceremony: '"wedding", "prom", "ceremony"'
       sport: '"sport", "training"'
       resort: '"beach", "holiday"'
       home: '"home", "sleep", "lounge"'
-    en: {означення: 'Occasion or style as the shop states it: only when the shop''s words name one (the words listed); not judged from the photo or the kind.', невідомо: the shop names no occasion}
+    en: {означення: 'Occasion explicitly named by the shop. A generic style such as classic is insufficient. Do not infer an occasion from the photo or kind.', невідомо: the shop names no occasion}
   shop_measurements:
     назва: мірки крамниці
     означення: Числа крамниці — що, скільки, одиниці, розмір.
@@ -1642,7 +1648,7 @@
     en: {означення: Sole substance as the shop says., невідомо: the shop is silent}
   toe_shape:
     назва: носок
-    означення: Форма носка взуття згори.
+    означення: Форма носка взуття згори. З фото збоку — лише за словами крамниці, інакше «невідомо».
     де: [взуття]
     кратність: одне
     джерело: [фото, крамниця]
@@ -1654,12 +1660,12 @@
       square: квадратний | прямий кінець
       open: відкритий | видно пальці
     межі_en:
-      round: semicircle
-      almond: narrowed with a rounded end
-      pointed: pointed end
+      round: semicircle, described by the shop as rounded
+      almond: narrowed with a rounded end, described by the shop as slightly tapered
+      pointed: pointed end, described by the shop as pointed
       square: straight end
       open: toes visible
-    en: {означення: Shape of the toe seen from above.}
+    en: {означення: 'Toe shape seen from above. With only side-view photos, use the shop’s explicit description or write unknown.'}
   heel_back:
     назва: п'ята
     означення: Що тримає п'яту.
@@ -1948,13 +1954,13 @@
     en: {означення: Metal plating as the shop says.}
   jewellery_motif:
     назва: мотив прикраси
-    означення: Що зображує форма прикраси.
+    означення: Що зображує форма прикраси. Перо — animals, логотип-монограма (як CC) — monogram.
     де: [прикраси]
     кратність: кілька
     джерело: [фото]
     список: мотив
     у_рядку: так
-    en: {означення: What the shape of the jewellery depicts.}
+    en: {означення: What the shape of the jewellery depicts. A feather belongs to animals. A logo in the form of a monogram (such as CC) is monogram.}
   nickname:
     назва: прізвисько
     означення: Назва для людини, яку код виводить з виду й полів.

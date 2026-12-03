@@ -5,7 +5,7 @@ hex-вводі (se_L=None) та на «профілі з фото» (se_L = по
 рахує extract.zone_stats) — ДО (стеля 0.85 без родів шуму; max(se)) і ПІСЛЯ."""
 import sys, pathlib, random
 _К = pathlib.Path(__file__).resolve().parent.parent; sys.path.insert(0, str(_К))
-import colorspace as cs, extract as X, pipeline as PL, fit as ПС, колір_простір_надійність as _Н  # поділ 20.09.2026: `gate_conclusions` читає сусідів зі СВОГО модуля — «до» патчить і фасад (через нього йдуть `outfit`, `колір_образу`), і модуль
+import colorspace as cs, extract as X, fit as ПС, колір_простір_надійність as _Н, суд_знань as PL  # поділ 20.09.2026: `gate_conclusions` читає сусідів зі СВОГО модуля — «до» патчить і фасад (через нього йдуть `outfit`, `колір_образу`), і модуль
 from стенд_знімок import _знахідки_рекурсивно
 T = ПС.тіло(168, dict(плечі=98, груди=92, талія=74, стегна=99, високе_стегно=88))
 РЕЧІ = [dict(id="a", слот="верх", hex="#1c1a1a", назва="Гольф чорний", тип="гольф", верх_см=140, низ_см=95),

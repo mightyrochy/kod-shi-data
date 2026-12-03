@@ -53,7 +53,7 @@ def _знімок(дерево):
     import колір_ремонти as KR
     import палітра_запити as PZ
     import реєстр_сила as RS
-    import pipeline as PL
+    import вердикт_моделі as PL
     import bridge as B
 
     def з(правило, слот, **вікна):

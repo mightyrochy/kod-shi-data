@@ -84,7 +84,7 @@ def _поля_без_постачальника():
     """
     import ast, inspect, re
     try:
-        import outfit, areas, feed, pipeline
+        import outfit, areas, feed, перевірка_образу, суд_знань
         import аксесуари_реєстр, аксесуари_розмір, аксесуари_край, аксесуари_взуття
         import аксесуари_носіння, аксесуари_структура, аксесуари_ціна, аксесуари_суд
         import композитор_реєстр, композитор_річ, композитор_полюси
@@ -176,7 +176,7 @@ def _поля_без_постачальника():
     # скані нижче. Критерій (реекспорт цілого модуля) лишається той самий, тож
     # `colorspace` і `колір_образу` як були залежностями, так і лишились.
     # ВИМІРЯНО до/після: модулів у скані 32 → 38, сиріт 9 → 9 (перелік той самий).
-    база = (areas, feed, pipeline)
+    база = (areas, feed, перевірка_образу, суд_знань)
     реекспортовані = _реекспортовані(база)
     виробляє = set()
     for м in (*база, *реекспортовані,
@@ -235,8 +235,8 @@ def _стиліст_не_проганяв():
     (pipeline.підготувати / перевірити_образ). Обмеження тепер в іншому: пакет
     ніхто не споживав, і бейк-оф композиторів не проводився."""
     try:
-        import pipeline
-        шов = all(hasattr(pipeline, n) for n in ("підготувати", "перевірити_образ"))
+        import перевірка_образу, суд_знань
+        шов = hasattr(перевірка_образу, "підготувати") and hasattr(суд_знань, "перевірити_образ")
     except Exception as e:
         return True, f"шва нема взагалі ({e})"
     if not шов:
@@ -270,11 +270,12 @@ def _нема_посадки():
     (згадку можна написати в коментарі), а ЧИ Є СПОЖИВАЧ і чи реалізовані ті частини,
     яких бракує. Модуль без споживача — той самий артефакт без рішення."""
     try:
-        import fit, pipeline, inspect
+        import fit, перевірка_образу, суд_знань, inspect
     except Exception as e:
         return True, str(e)
-    спожито = ("посадка" in inspect.getsource(pipeline)
-               or "import fit" in inspect.getsource(pipeline))
+    _шв = inspect.getsource(перевірка_образу) + inspect.getsource(суд_знань)
+    спожито = ("посадка" in _шв
+               or "import fit" in _шв)
     if not спожито:
         return True, "fit.py є, але його ніхто не викликає"
     # ЗМІННА `силует` НІКОЛИ НЕ ПРИСВОЮВАЛАСЬ В УСПІШНІЙ ГІЛЦІ — лише в except.
@@ -284,8 +285,8 @@ def _нема_посадки():
     try:
         import silhouette
         силует = silhouette
-        є_силует = ("силует" in inspect.getsource(pipeline)
-                    or "silhouette" in inspect.getsource(pipeline))
+        є_силует = ("силует" in _шв
+                    or "silhouette" in _шв)
     except Exception:
         силует, є_силует = None, False
     бракує = ["дефекти посадки з фото K-FIT-02", "K-FIT-06 oversized vs ill-fitting",

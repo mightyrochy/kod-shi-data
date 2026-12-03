@@ -558,21 +558,6 @@ def макіяж_канон(v):
     return вих
 
 
-def однакове_поле(a, b):
-    """Плитка і паспорт несуть те саме значення різними типами: 19, 19.0, «19»."""
-    if a in (None, "", []) or b in (None, "", []):
-        return a in (None, "", []) and b in (None, "", [])
-    if isinstance(a, dict) or isinstance(b, dict):        # макіяж: {рівень, губи?} одним каноном
-        return макіяж_канон(a) == макіяж_канон(b)
-    if isinstance(a, (list, tuple)) or isinstance(b, (list, tuple)):   # осі мети: порядок кодів не важить
-        return sorted(map(str, a if isinstance(a, (list, tuple)) else [a])) == \
-            sorted(map(str, b if isinstance(b, (list, tuple)) else [b]))
-    try:
-        return abs(float(a) - float(b)) < 1e-9
-    except (TypeError, ValueError):
-        return str(a).strip() == str(b).strip()
-
-
 def поля_рукою(сценарій, _паспорт_досі):
     """Поля явних подій `hand`; другий аргумент збережено для сумісності фасаду."""
     сц = сценарій or {}
@@ -610,14 +595,6 @@ def ключ_довідника(рядки, значення):
         if варіант in за_підписом:
             return за_підписом[варіант]
     return None
-
-
-def ключі_реєстрів():
-    """Ключі реєстрів стилю з їхніми назвами — для промпта паспорта (K-REG-02).
-
-    Береться з `реєстри.РЕЄСТРИ`, а не переписується сюди: другий список
-    розійшовся б із першим на першому ж доданому реєстрі."""
-    return "; ".join("%s — %s" % (k, д["назва"]) for k, д in _РЕ.РЕЄСТРИ.items())
 
 
 # ── Р-3 ВИРІШЕНО ВЛАСНИКОМ: ДРАПІРОВКУ ПИТАЄ ЛИШЕ ПРОФІЛЬ ──────────

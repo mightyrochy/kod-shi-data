@@ -4,7 +4,7 @@
 python3 джерела/прилади/тест_хук_дотримання_диспетчера.py [-v]      # з кореня репозиторію
 
 (а) кожна цитата хука (`ЦИТАТИ`) — підрядок названого розділу чинного файла договору на поточному дереві;
-(б) стенд: транскрипт старший за добу без листа «ДИСПЕТЧЕР ПЕРЕДАЧА» — нагадування на кожному Stop, не частіше за раз
+(б) стенд: транскрипт із добою роботи (проміжки між записами понад годину — простій — не лічаться) без листа «ДИСПЕТЧЕР ПЕРЕДАЧА» — нагадування на кожному Stop, не частіше за раз
     на годину, а не раз на транскрипт;
 (в) лист `send_message` на адресу «попередній — <id>» чи «передає: <id>» з рядка «диспетчер» хук не відхиляє.
 """
@@ -16,6 +16,7 @@ import subprocess
 import sys
 import tempfile
 import unittest
+from datetime import datetime, timedelta
 
 ТУТ = os.path.dirname(os.path.abspath(__file__))
 КОРІНЬ = os.path.normpath(os.path.join(ТУТ, "..", ".."))
@@ -63,9 +64,14 @@ class Стенд(unittest.TestCase):
             ф.write(СТАН)
         self.стан = os.path.join(self.тека, "стан")
 
-    def транскрипт(self, початок, листи=()):
+    def транскрипт(self, початок, листи=(), до="2026-11-26T10:00:00Z", крок=timedelta(minutes=30)):
+        """Записи щокроку від `початок` до `до` (крок ≤ години — сесія працює)."""
         шлях = os.path.join(self.тека, "т.jsonl")
-        записи = [{"type": "assistant", "timestamp": початок, "message": {"content": [], "stop_reason": "end_turn"}}]
+        записи, т, кінець = [], datetime.fromisoformat(початок.replace("Z", "+00:00")), datetime.fromisoformat(до.replace("Z", "+00:00"))
+        while т <= кінець:
+            записи.append({"type": "assistant", "timestamp": т.strftime("%Y-%m-%dT%H:%M:%SZ"),
+                           "message": {"content": [], "stop_reason": "end_turn"}})
+            т += крок
         for кому, текст in листи:
             записи.append({"type": "assistant", "timestamp": початок, "message": {"content": [
                 {"type": "tool_use", "name": хук.ІМ_ЛИСТ, "input": {"session_id": кому, "message": текст}}]}})
@@ -97,6 +103,20 @@ class Стенд(unittest.TestCase):
         self.assertIsNone(self.stop(self.транскрипт("2026-11-26T01:00:00Z"), "2026-11-26T10:00:00Z"))
         т = self.транскрипт("2026-11-20T00:00:00Z", [(МЕНЕДЖЕР, "ДИСПЕТЧЕР ПЕРЕДАЧА #1 гілка")])
         self.assertIsNone(self.stop(т, "2026-11-26T10:00:00Z"))
+
+    def test_простій_у_вік_не_лічиться(self):
+        перша = self.транскрипт("2026-11-20T00:00:00Z", до="2026-11-20T12:00:00Z")
+        with open(перша, encoding="utf-8") as ф:
+            стара = ф.read()
+        друга = self.транскрипт("2026-11-26T02:00:00Z", до="2026-11-26T10:00:00Z")
+        with open(друга, "a", encoding="utf-8") as ф:
+            ф.write(стара)
+        # 12 + 8 = 20 год роботи, між ними майже шість діб простою
+        self.assertIsNone(self.stop(друга, "2026-11-26T10:00:00Z"), "20 год роботи й шість діб простою — не доба")
+        третя = self.транскрипт("2026-11-25T08:00:00Z", до="2026-11-26T10:00:00Z")
+        with open(третя, "a", encoding="utf-8") as ф:
+            ф.write(стара)
+        self.assertIsNotNone(self.stop(третя, "2026-11-26T10:00:00Z"), "26 + 12 год роботи — понад добу")
 
     def test_лист_попередникові_й_наступникові_без_відмови(self):
         for кому in (ПОПЕРЕДНІЙ, ПЕРЕДАЄ):
