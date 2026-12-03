@@ -1,6 +1,7 @@
 """Запис одним читанням: те, що написала модель, лишається значенням запису; зведення двох проходів у записувачі
 нема (рішення 03.12 (6), наряд `Каталог-прохід-Haiku`). Файл лишає назву зі списку тестів CI."""
 import json
+import re
 import unittest
 
 from ядро import відтінки, запис
@@ -43,6 +44,76 @@ class ОднеЧитання(unittest.TestCase):
 
 
 СИНІЙ = [{"shade": "deep_grayish_blue"}]  # у сітці реєстру й синонімів нема: колір не повторюють
+
+
+class СинонімиВиду(unittest.TestCase):
+    """Назву виду, яку покриває один код того самого місця, читач зводить до коду (рішення 03.12 (10))."""
+
+    def test_синонім_дає_код_виду_а_решта_назв_збій(self):
+        for назва, код, місце in (("pumps", "shoes", "взуття"), ("ballet_flats", "shoes", "взуття"), ("jeans", "trousers", "низ"),
+                                  ("shirt_dress", "dress", "сукня"), ("tote", "bag", "сумка"), ("Shoulder-Bag", "bag", "сумка")):
+            self.assertEqual(запис.поле_запису("kind", назва, місце), (код, None), назва)
+        for назва in ("necklace", "leggings", "coat_jacket", "top_vest", "shirt_dress_placeholder"):
+            значення, збій = запис.поле_запису("kind", назва, "верх")
+            self.assertEqual((значення, збій is not None), (НЕВІДОМО, True), назва)
+
+    def test_вид_без_повтору_а_синонім_у_записі_не_лишає_збою(self):
+        м = lambda *_: відповідь({"kind": "pumps"})  # noqa: E731
+        р = запис.записати("взуття", {}, [], м)
+        self.assertEqual((р["код"]["kind"], р["викликів"], р["збої"]), ("shoes", 1, []))
+
+    def test_словник_синонімів_виду_веде_на_код_і_не_збігається_з_кодом(self):
+        сп = запис.ПОЛЯ["kind"]["значення"]
+        коди = {к for з in сп["за_місцем"].values() for к in з["коди"]}
+        self.assertGreater(len(сп["синоніми"]), 15)
+        for назва, код in сп["синоніми"].items():
+            self.assertNotIn(назва, коди, назва)
+            self.assertIn(код, коди, назва)
+            self.assertEqual(len(запис.місця_виду(код)), 1, назва)  # код одного місця: синонім не гадає місце
+
+    def test_кожен_вид_у_означеннях_vs_є_у_словнику(self):
+        сп = запис.ПОЛЯ["kind"]["значення"]["за_місцем"]
+        коди = {к for з in сп.values() for к in з["коди"]}
+        for місце, з in сп.items():
+            for код, текст in з["межі"].items():
+                for названий in re.findall(r"vs ([a-z_]+)(?=[:;,]|$)", текст):
+                    self.assertIn(названий, коди, f"{місце}/{код}: «vs {названий}»")
+
+
+class ПеречитатиПоле(unittest.TestCase):
+    """Поле перечитується одним викликом, решта запису лишається (рішення 03.12 (9), (10))."""
+
+    @staticmethod
+    def готовий():
+        р = запис._скласти("верх", запис.розібрати(відповідь(
+            {"kind": "shirt", "fit": "regular", "colour": [{"shade": "deep_grayish_blue"}]}, "A shirt."), "верх"), 1)
+        р.update({"картка": "abc", "фото_шт": 2})
+        return р
+
+    def test_прийняте_значення_міняє_лише_поле_і_знімає_його_збій(self):
+        до = self.готовий()
+        self.assertTrue(any(з.startswith("colour") for з in до["збої"]))
+        виклики = []
+
+        def модель(системний, текст, фото):
+            виклики.append((системний, текст))
+            return відповідь({"colour": [{"shade": "very_dark_blue", "share": 1}], "fit": "oversized"})
+        після = запис.перечитати(до, "colour", {}, [], модель)
+        self.assertEqual(після["код"]["colour"], [{"shade": "dark_blue", "share": 1}])
+        self.assertFalse(any(з.startswith("colour") for з in після["збої"]), після["збої"])
+        self.assertEqual((після["код"]["fit"], після["опис"], після["картка"], після["викликів"]), ("regular", "A shirt.", "abc", 2))
+        self.assertEqual(len(виклики), 1)
+        self.assertEqual(виклики[0][0], запис.підказка("верх"))  # той самий системний запит
+        self.assertIn("answer only the field colour", виклики[0][1])
+        self.assertNotIn("deep_grayish_blue", виклики[0][1])  # попереднє значення моделі не підказується
+
+    def test_відмова_читача_чи_не_JSON_лишають_запис_і_дописують_збій(self):
+        до = self.готовий()
+        for відп in (відповідь({"colour": [{"shade": "deep_grayish_blue"}]}), "not json", відповідь({"fit": "relaxed"})):
+            після = запис.перечитати(до, "colour", {}, [], lambda *_, в=відп: в)
+            self.assertEqual(після["код"].get("colour", НЕВІДОМО), до["код"].get("colour", НЕВІДОМО))
+            self.assertTrue(any("перечитування" in з for з in після["збої"]), після["збої"])
+            self.assertEqual(після["код"]["fit"], "regular")
 
 
 class СинонімиРеєстру(unittest.TestCase):
@@ -159,8 +230,8 @@ class ПовторНаВідмову(unittest.TestCase):
         self.assertEqual(запис.відмови(р["збої"]), {})
 
     def test_вид_поза_переліком_повтору_не_має(self):
-        м = self.модель(відповідь({"kind": "pumps"}), відповідь({"kind": "shoes"}))
-        р = запис.записати("взуття", {}, [], м)
+        м = self.модель(відповідь({"kind": "necklace"}), відповідь({"kind": "chain"}))
+        р = запис.записати("кольє", {}, [], м)
         self.assertEqual((len(м.виклики), р["код"].get("kind", НЕВІДОМО)), (1, НЕВІДОМО))
         self.assertEqual(запис.відмови(р["збої"]), {})
 
