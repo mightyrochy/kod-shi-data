@@ -1411,12 +1411,9 @@ function Invoke-Task($M, $Job) {
     if (-not $main -or (Invoke-Git @('merge-base', '--is-ancestor', $M.Sha, $main) -AllowFail).Code -ne 0) { return (Complete-Task $M $statePath $id 'NOT_ON_MAIN') }
     if (-not (Test-TaskFile $M.Sha $taskPath)) { return (Complete-Task $M $statePath $id 'NO_TASK_FILE') }
     if ($M.Claude -notmatch $script:ModelPattern) { return (Complete-Task $M $statePath $id 'MODEL_INVALID') }
-    $review = Get-AutoReviewState $M.Slug
-    if ($review -eq 'REVIEW_API') { Enter-ReviewWait $M; return }
-    if ($review -ne 'LIVE') { return (Complete-Task $M $statePath $id $review) }
     $exe = Find-Exe $ClaudeExe
     if (-not $exe) { return (Complete-Task $M $statePath $id 'ENGINE_MISSING') }
-    try { $taskText = Add-AutoTaskContext $M.Slug ((Invoke-Git @('cat-file', 'blob', "$($M.Sha):$taskPath")).Out) $M.Sha $M.Model }
+    try { $taskText = Add-AutoTaskContext $M.Slug ((Invoke-Git @('cat-file', 'blob', "$($M.Sha):$taskPath")).Out) $M.Sha }
     catch {
         # Збій контексту (план живого): чекання з лічильником; на межі — PLAN_FAILED, що будить диспетчера.
         if (Enter-PlanWait $M $_.Exception.Message) { Remove-Claim $statePath; return }
@@ -1435,7 +1432,7 @@ function Invoke-Task($M, $Job) {
     }
     $runDir = Join-Path (Join-Path $WorkDir 'runs') $id
     [void](New-Item -ItemType Directory -Force -Path $runDir)
-    # Копія задачі — лише після звірки голови: мертва позначка її не отримує; після звіту — геть.
+    # Копія задачі; після звіту — геть.
     try {
         $taskDir = Get-TaskCopyDir $id
         [void](New-TaskCopy $taskDir "$script:RemoteRoot/main" $taskText)

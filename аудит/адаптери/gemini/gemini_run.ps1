@@ -1573,15 +1573,7 @@ function Invoke-Task($M, $Job) {
         $run = Get-RunStart (Get-RefSha "refs/remotes/origin/gemini/$($M.Slug)") $main $resume
         $start = $run.Start; $base = $run.Base; $att = $run.Attempt
         if ($att -and -not $again -and $att.Mode -in @('MERGED', 'BEHIND')) { Write-Log "старт нової спроби $($M.Name): гілка $(if ($att.Mode -eq 'MERGED') { 'злита — від main' } else { 'відстала — main буде влито' })" }
-        # Звірка голови — до копії задачі: мертва позначка копії не отримує.
-        $review = Get-AutoReviewState $M.Slug
-        if ($review -eq 'REVIEW_API') {
-            Enter-ReviewWait $M $resume
-            $waiting = $true; $waitCode = 'REVIEW_API'
-            return
-        }
-        if ($review -ne 'LIVE') { $status.code = $review; return }
-        try { $taskText = Add-AutoTaskContext $M.Slug $taskText $M.Sha $M.Model }
+        try { $taskText = Add-AutoTaskContext $M.Slug $taskText $M.Sha }
         catch {
             # Збій контексту (план живого): чекання з лічильником; на межі — PLAN_FAILED, що будить диспетчера.
             if (Enter-PlanWait $M $_.Exception.Message $resume) { $waiting = $true; $waitCode = 'PLAN_WAIT' }
