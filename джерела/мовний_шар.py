@@ -1856,6 +1856,9 @@ def тримається(в, слова, виправлено=None):
             if знаків:
                 нові_цитати[к] = ф
                 виправлені.append(уривок_виправлено_рядком(к, цитати[к], ф, знаків))
+        elif к == "palette" and v == _ПП.СХЕМА_СТИЛІСТЦІ:
+            # Зняття її вибору потребує уривка з розмови.
+            рядки.append(вигадка_рядком(к, v, цитати.get(к)))
         else:
             # R1 картки запиту: невтриманий уривок знижує джерело до
             # `reading`, але не стирає прочитане значення. Чинної цитати в
@@ -2238,6 +2241,12 @@ def паспорт_з_шару(внутрішня, сценарій, вето_ч
                            словами=_її_речі(в.get("own_items")), чекати_відповідь=False, шар=True)
     if нова_ошатність and not об.get("причина_ошатності"):
         п.pop("причина_ошатності", None)
+    # Доручення діє на цьому ході. У паспорті вибір і його давній факт знімаються.
+    скинути_схему = в.get("palette") == _ПП.СХЕМА_СТИЛІСТЦІ
+    if скинути_схему:
+        об.pop("схема", None)
+        п.pop("схема", None)
+        скинуті.add("схема")
     складені = _записати_складені(п, в, досі, об)
     # МЕЖІ — ТІ, ЩО ПОЧУВ ПЕРЕКЛАДАЧ: гейт слів (`вето_тверде`) без слів мовчить і зняв би їх
     слоти = _злити_слоти(досі.get("вето_тверде"), нові_в, нові_слоти)
@@ -2497,6 +2506,7 @@ def паспорт_з_шару(внутрішня, сценарій, вето_ч
                     частково_записано=частково,
                     запрошення=str(частини.get("invite") or "") if показані else "",
                     речення_показу=речення_показу,
+                    **({"скинути_схему": True} if скинути_схему else {}),
                     **({"ремонт_поради": ремонт} if ремонт else {}))
     # ХТО ВІВ РОЗМОВУ (М-5, пункт B7 чекліста) не губиться, коли шов перезбирає паспорт без нових слів
     # (плитки перед збиранням, `паспортШаромП`): останній хід розмови склала мовна модель
@@ -3301,7 +3311,6 @@ _ПОЛЯ_EN = {
     "host_context": "whether the event has a host or stakes: yes when her words name one, no when explicitly absent; not whether she herself is the host; do not infer from the occasion type",
     "creative_environment": "whether the event is in a creative environment: yes when named, no when explicitly denied; not her wish for a bold outfit; do not infer from the occasion type",
     "direct_sun": "direct sunlight on her: yes only when her words name direct sun, no when they name shade or no sun; do not infer from temperature, precipitation or season",
-    "palette": "the palette scheme she chose for this outfit",
     # «Йду ввечері на вечірку в клуб» — `occasion` з цим уривком, `place` — ні (клас
     # 4206): правило ходу каже про місце в назві події, а опис поля, яке модель заповнює першим, — ні
     # «йду на роботу пішки» — `movement` з цим уривком, `occasion` — ні (ДО 960 — work):

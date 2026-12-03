@@ -42,6 +42,32 @@ const {ЗаписанийОбмін, ТекстовіВідповіді, зап�
 const {дочитуванняВердикту} = require('./дочитування_вердикту.js');
 const ЗАПИСАНИЙ_ОБМІН = process.env.REPLAY_EXCHANGE ? new ЗаписанийОбмін(process.env.REPLAY_EXCHANGE)
   : process.env.REPLAY_RECORDINGS ? new ТекстовіВідповіді(process.env.REPLAY_RECORDINGS) : null;
+const ДАТА_ПОВТОРУ = ЗАПИСАНИЙ_ОБМІН && process.env.REPLAY_DATE;
+
+/* Записаний календар для сторінки й Pyodide у воркері моста. Таймери йдуть у звичайному темпі. */
+function календарПовтору({час, годинник}) {
+  const СправжняДата = globalThis.Date;
+  const тепер = СправжняДата.now.bind(СправжняДата);
+  const зсув = час - тепер();
+  const зараз = () => тепер() + зсув;
+  globalThis.Date = new Proxy(СправжняДата, {
+    apply: () => new СправжняДата(зараз()).toString(),
+    construct: (тип, аргументи, новий) => Reflect.construct(тип, аргументи.length ? аргументи : [зараз()], новий),
+    get: (тип, ключ, звідки) => ключ === 'now' ? зараз : Reflect.get(тип, ключ, звідки)
+  });
+  if (!годинник) return;
+  const СправжнійПрацівник = globalThis.Worker;
+  // Міст запускає класичний blob-воркер. Код календаря має йти перед імпортом Pyodide й обчисленням «сьогодні».
+  globalThis.Worker = new Proxy(СправжнійПрацівник, {
+    construct(тип, [адреса, опції], новий) {
+      if (!String(адреса).startsWith('blob:') || опції?.type === 'module')
+        return Reflect.construct(тип, [адреса, опції], новий);
+      const запуск = `(${годинник})({час:${зараз()}}); importScripts(${JSON.stringify(String(адреса))});`;
+      const обгортка = URL.createObjectURL(new Blob([запуск], {type: 'text/javascript'}));
+      return Reflect.construct(тип, [обгортка, опції], новий);
+    }
+  });
+}
 let номерОбміну = 0;
 let ЗАВЕРШЕННЯ_ПОВТОРУ = null;
 const { чекатиСтан, ВИДНО_ЕЛЕМЕНТ } = require('../../джерела/проби/очікування.js');
@@ -980,13 +1006,14 @@ const АДРЕСА_МОДЕЛІ = (process.env.MODEL_URL || 'http://127.0.0.1:12
 const ТЕКА_ВІДПОВІДЕЙ = process.env.VIDPOVIDI || null;
 function записатиПаспортПовтору(ядро) {
   const змінні = {};
-  const службові = /^(?:VIDPOVIDI|ZNIMKY|ZHINKA|ZVIT_OUT|MODEL_URL|CHROMIUM|NODE_PATH|ZAPYS_VYKLYKIV|REPLAY_.*)$/;
+  const службові = /^(?:VIDPOVIDI|ZNIMKY|ZHINKA|ROZMOVA|ZVIT_OUT|MODEL_URL|CHROMIUM|NODE_PATH|ZAPYS_VYKLYKIV|REPLAY_.*)$/;
   for (const м of fs.readFileSync(__filename, 'utf8').matchAll(/process\.env\.([\p{Lu}_][\p{Lu}\d_]*)/gu))
     if (process.env[м[1]] !== undefined && !службові.test(м[1]) && !/PROXY|TOKEN|KEY|SECRET|PASS/i.test(м[1]))
       змінні[м[1]] = process.env[м[1]];
   змінні.YADRO = ядро ? '1' : '0';
-  // Профіль переноситься даними: абсолютний шлях ноутбука непридатний у CI.
-  const паспорт = {версія: 1, сід: СІД, змінні, жінка: ЖІНКА};
+  // Профіль і листи розмови переносимо даними, бо шлях ноутбука в іншій копії не існує.
+  const паспорт = {версія: 1, сід: СІД, змінні, жінка: ЖІНКА,
+    ...(РОЗМОВА_З_ФАЙЛА && {розмова: РОЗМОВА_З_ФАЙЛА})};
   fs.mkdirSync(ТЕКА_ВІДПОВІДЕЙ, {recursive: true});
   fs.writeFileSync(path.join(ТЕКА_ВІДПОВІДЕЙ, '..', 'повтор.json'), JSON.stringify(паспорт, null, 1) + '\n');
 }
@@ -2468,7 +2495,15 @@ function підсумокМоделі(){
   /* `acceptDownloads` — для сцени 4б (рядок 134): кнопка «Зберегти всі вердикти
      файлом» віддає справжнє завантаження, і побачити його можна лише у справжньому
      браузері. jsdom навігації не робить і цього класу поломок не бачить у принципі. */
-  const стор = await (await браузер.newContext({ ignoreHTTPSErrors: true, acceptDownloads: true })).newPage();
+  const контекст = await браузер.newContext({ignoreHTTPSErrors: true, acceptDownloads: true,
+    ...(ДАТА_ПОВТОРУ && {timezoneId: 'UTC'})});
+  const стор = await контекст.newPage();
+  if (ДАТА_ПОВТОРУ) {
+    const час = Date.parse(ДАТА_ПОВТОРУ);
+    if (!Number.isFinite(час)) throw new Error('Некоректна дата запису: ' + ДАТА_ПОВТОРУ);
+    await стор.addInitScript(календарПовтору, {час, годинник: календарПовтору.toString()});
+    console.log('ДАТА ВІДТВОРЕННЯ: ' + new Date(час).toISOString());
+  }
   /* Запис і повтор отримують ту саму послідовність id, включно з початковим профілем.
      Лічильник переживає перезавантаження сторінки, щоб новий профіль не отримав id попереднього. */
   /* DO=rozmova — «лише перший хід розмови» (рядок 213), тож і фоновий хід плиток тут один: перший. Стенд бачить сторінку лише

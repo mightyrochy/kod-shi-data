@@ -27,7 +27,8 @@ function новіЗаписи(тека) {
     if (вузол.isDirectory()) return новіЗаписи(файл);
     if (вузол.name !== 'повтор.json') return [];
     const паспорт = JSON.parse(fs.readFileSync(файл, 'utf8'));
-    if (паспорт.версія !== 1 || !паспорт.жінка || !паспорт.змінні || !Number.isInteger(паспорт.сід))
+    if (паспорт.версія !== 1 || !паспорт.жінка || !паспорт.змінні || !Number.isInteger(паспорт.сід) ||
+        (паспорт.розмова !== undefined && !Array.isArray(паспорт.розмова)))
       throw new Error('Неповний паспорт прогону: ' + файл);
     return [{назва: path.relative(корінь, тека), id: path.basename(тека), тека,
       обмін: path.join(тека, 'VIDPOVIDI/обмін'), ...паспорт}];
@@ -56,6 +57,16 @@ function перелік(архів = false) {
 
 function прочитатиJSON(файл) {
   return fs.existsSync(файл) ? JSON.parse(fs.readFileSync(файл, 'utf8')) : null;
+}
+
+/* Цивільний час запису в UTC-контексті: його календарний день не залежить від поясу машини повтору. */
+function датаЗапису(результат) {
+  const час = результат?.місцевий_початок || результат?.початок || результат?.початок_utc ||
+    результат?.кінець || результат?.кінець_utc;
+  if (!час) return null;
+  const дата = new Date(час.replace(/(?:Z|[+-]\d{2}:\d{2})?$/, 'Z'));
+  if (!Number.isFinite(дата.getTime())) throw new Error('Некоректна дата запису: ' + час);
+  return дата;
 }
 
 function результатСтенда(тека, rc) {
@@ -97,6 +108,23 @@ function записатиБазу(тека, номери) {
   console.log('База: ' + база.звірки.length + ' звірок, відомих червоних ' + червоні.length);
 }
 
+/* Давній паспорт містить абсолютний ROZMOVA. Для запису з одного дерева шлях відновлюємо з команди стенда,
+   а вміст беремо з точного коміту запису. За відсутності цих даних сам стенд пояснить, якого файла бракує. */
+function розмоваЗДереваЗапису(ім, результат, стенд) {
+  if (typeof ім !== 'string' || !ім || fs.existsSync(ім) || результат?.стенд_з_архіву !== false ||
+      !/^[0-9a-f]{40}$/.test(результат.дерево)) return;
+  const формат = path.win32.isAbsolute(ім) && !path.posix.isAbsolute(ім) ? path.win32 : path.posix;
+  const команда = результат.команда?.[1];
+  const суфікс = формат.sep + формат.join('аудит', 'проби', 'рв6_стенд.js');
+  if (typeof команда !== 'string' || !формат.isAbsolute(команда) || !команда.endsWith(суфікс) || !формат.isAbsolute(ім)) return;
+  const відносний = формат.relative(команда.slice(0, -суфікс.length), ім);
+  if (!відносний || відносний === '..' || відносний.startsWith('..' + формат.sep) || формат.isAbsolute(відносний)) return;
+  const файл = відносний.split(формат.sep).join('/');
+  const р = spawnSync('git', ['show', результат.дерево + ':' + файл], {cwd: path.resolve(path.dirname(стенд), '../..'),
+    encoding: 'utf8', env: {...process.env, GIT_NO_LAZY_FETCH: '1'}, windowsHide: true});
+  if (р.status === 0) return JSON.parse(р.stdout);
+}
+
 /* Середовище стенда для сцени: режими батьківського живого прогону не змінюють записаний сценарій, а відповіді моделі
    йдуть із запису (`REPLAY_EXCHANGE`/`REPLAY_RECORDINGS`). Одне визначення для приймання й для сторожа `нова_база.js`. */
 function середовищеСцени(сцена, тека, стенд = path.join(__dirname, 'рв6_стенд.js')) {
@@ -107,13 +135,19 @@ function середовищеСцени(сцена, тека, стенд = path.
   // Старі записи без вибору зроблено до переходу на ядро. Нові зберігають фактичний шлях сторінки.
   Object.assign(середовище, {YADRO: '0'}, сцена.змінні, {ZNIMKY: path.join(тека, 'знімки'),
     NODE_PATH: шляхМодулівСтенда(корінь, середовище.NODE_PATH)});
-  if (сцена.жінка) {
+  const результат = сцена.тека && прочитатиJSON(path.join(сцена.тека, 'результат.json'));
+  const розмова = сцена.розмова ?? розмоваЗДереваЗапису(середовище.ROZMOVA, результат, стенд);
+  for (const [змінна, ім, вміст] of [['ZHINKA', 'жінка.json', сцена.жінка], ['ROZMOVA', 'розмова.json', розмова]]) {
+    if (вміст == null) continue;
     fs.mkdirSync(тека, {recursive: true});
-    const файл = path.join(тека, 'жінка.json');
-    fs.writeFileSync(файл, JSON.stringify(сцена.жінка));
-    середовище.ZHINKA = path.resolve(файл);
+    const файл = path.resolve(тека, ім);
+    fs.writeFileSync(файл, JSON.stringify(вміст));
+    середовище[змінна] = файл;
   }
   середовище[сцена.обмін ? 'REPLAY_EXCHANGE' : 'REPLAY_RECORDINGS'] = сцена.обмін || сцена.записи;
+  delete середовище.REPLAY_DATE;
+  const дата = датаЗапису(результат);
+  if (дата) середовище.REPLAY_DATE = дата.toISOString();
   return середовище;
 }
 
@@ -240,4 +274,5 @@ function виконати() {
 if (require.main === module) {
   try { виконати(); } catch (помилка) { console.error(помилка); process.exitCode = 2; }
 }
-module.exports = {перелік, серіяДва, свіжіЗаписи, новіЗаписи, результатСтенда, записатиБазу, вікДіб, середовищеСцени, запуститиСтенд, стендБази};
+module.exports = {перелік, серіяДва, свіжіЗаписи, новіЗаписи, результатСтенда, записатиБазу, датаЗапису,
+  вікДіб, середовищеСцени, запуститиСтенд, стендБази};
