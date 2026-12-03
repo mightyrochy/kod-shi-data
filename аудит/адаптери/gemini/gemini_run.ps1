@@ -1567,7 +1567,7 @@ function Invoke-Task($M, $Job) {
         $resume = @{ head = [string]$Job.head; base = [string]$(if ($Job -is [Collections.IDictionary]) { $Job['base'] } else { Get-JsonProp $Job 'base' }) }
         # Повтор після обриву мережі (Enter-RunNetworkWait): `run` і `conversation` чекання — у тому самому прогоні й копії.
         foreach ($k in @('run', 'conversation')) { $v = [string]$(if ($Job -is [Collections.IDictionary]) { $Job[$k] } else { Get-JsonProp $Job $k }); if ($v) { $resume[$k] = $v } }
-        $again = [bool]($resume.conversation -and $resume.run -ceq $id)
+        $again = [bool]($resume['conversation'] -and $resume['run'] -ceq $id)
         $run = Get-RunStart (Get-RefSha "refs/remotes/origin/gemini/$($M.Slug)") $main $resume
         $start = $run.Start; $base = $run.Base; $att = $run.Attempt
         if ($att -and -not $again -and $att.Mode -in @('MERGED', 'BEHIND')) { Write-Log "старт нової спроби $($M.Name): гілка $(if ($att.Mode -eq 'MERGED') { 'злита — від main' } else { 'відстала — main буде влито' })" }
@@ -1597,7 +1597,7 @@ function Invoke-Task($M, $Job) {
             # Та сама копія з незакоміченою роботою й та сама розмова; основа доставки — першої спроби. Голову копії
             # чекання відв'язало від гілки (Hold-TaskCopy): гілка наряду знову на ній, незакомічене лишається. Каскад
             # віддав позначку Codex — копія та сама, а розмови agy він не має: наряд цілим.
-            $conversation = $(if ($sel.Engine.Name -eq 'agy') { $resume.conversation } else { '' }); $base = $resume.base
+            $conversation = $(if ($sel.Engine.Name -eq 'agy') { $resume['conversation'] } else { '' }); $base = $resume.base
             [void](Invoke-CopyGit @('checkout', '-q', '--ignore-other-worktrees', '-B', "gemini/$($M.Slug)"))
             Write-Log "наряд $($M.Name): повтор після обриву мережі у копії $taskDir — $(if ($conversation) { "розмова $conversation" } else { "рушій $($sel.Engine.Name), наряд цілим" })"
         } else {
@@ -1726,10 +1726,10 @@ function Enter-RunQuotaWait($M, $Sel, $Status, $Res, [string]$Dir) {
 function Enter-RunNetworkWait($M, $Status, $Res) {
     $f = Get-Facts $M $Status.start
     $resume = $(if ($f.Ahead -gt 0) { @{ head = $f.Head; base = [string]$Status.start } } else { @{ head = ''; base = '' } })
-    if ($Res.Conversation -and $script:TaskCopy) { $resume.base = [string]$Status.start; $resume.run = [string]$Status.id; $resume.conversation = $Res.Conversation }
+    if ($Res.Conversation -and $script:TaskCopy) { $resume['base'] = [string]$Status.start; $resume['run'] = [string]$Status.id; $resume['conversation'] = $Res.Conversation }
     $n = Set-NetworkWait $M $resume
     if ($null -eq $n) { Write-Log "мережа: $($M.Name) — повернень у чергу понад $script:MaxRetakes, кінець NETWORK"; return $false }
-    Write-Log "позначка $($M.Name): обрив мережі, повтор у черзі (повернення $n) — $(if ($resume.ContainsKey('run')) { "копія й розмова $($resume.conversation) лишаються" } else { 'від закоміченої голови' })"
+    Write-Log "позначка $($M.Name): обрив мережі, повтор у черзі (повернення $n) — $(if ($resume.ContainsKey('run')) { "копія й розмова $($resume['conversation']) лишаються" } else { 'від закоміченої голови' })"
     $true
 }
 
