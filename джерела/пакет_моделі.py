@@ -88,6 +88,8 @@ import verify as _V_тк
 ЗОВНІШНІ_ВХОДИ = {
  "джерело_url": "param жниварки: домен магазину (не URL картки — його жниварка не "
                 "пише). Іде в пакет для моделі як `url` лише щоб людина знала, ДЕ річ.",
+ "слот_нової": "показ (`картки.js замінитиРічП`): вид нової речі, коли вона словами попросила інший "
+               "(«сукню замість штанів»); пише заміна з розмови (`інструменти.js`, change_look).",
 }
 
 
@@ -757,12 +759,16 @@ def промпт_складання(пакет, *, прогін_руки=None):
 # ── СКЛАДАННЯ НА ОДИН СЛОТ — ЗАМІНА (4945; з `заміна_речі`, 3.3, К-4) ───────────────────────────────
 # Промпт заміни будується тим самим `СКЛАДАННЯ`, і `промпт_складання` віддає його пакету із заміною; доти він
 # жив у `заміна_речі`, і цей модуль кликав її лінивим імпортом. `заміна_речі` імпортує ті самі об'єкти звідси.
-ПОЛЕ_ЗАМІНИ = _ЗП.Поле("replacement", "one rejected item and the unchanged items of her outfit",
-    як="replace only the rejected item in its slot; fit the choice to every unchanged item; "
-       "leave all other items unchanged; do not return the rejected item")
-ПРАВИЛА_ЗАМІНИ = ("Choose exactly one different item for replacement.slot, considering the entire fixed outfit. "
-                   "Return only that item, never a rebuilt outfit. If no eligible different item exists, "
-                   "return an empty item list. Do not invent a catalogue item or reuse an item already worn.",)
+ПОЛЕ_ЗАМІНИ = _ЗП.Поле("replacement", "one rejected item, the unchanged items of her outfit and, when she said it, "
+    "her request about this item in her own words (her_request)",
+    як="replace only the rejected item with an item of kind «slot» (another kind than the rejected item's only "
+       "when her request asks for it); when her_request is given, the new item does what it asks; fit the choice "
+       "to every unchanged item; leave all other items unchanged; do not return the rejected item")
+ПРАВИЛА_ЗАМІНИ = ("Choose exactly one different item for replacement.slot, considering the entire fixed outfit "
+                   "and replacement.her_request when it is given. "
+                   "Return only that item, never a rebuilt outfit. If no eligible different item exists, or none "
+                   "does what her_request asks, return an empty item list. Do not invent a catalogue item or reuse an "
+                   "item already worn.",)
 # Роль заміни — одна на її складання й уважний вибір (`уважний_вибір._запит`).
 РОЛЬ_ЗАМІНИ = "You are the stylist choosing a replacement for one item of her current outfit."
 # ЗАМІНА — НЕ СКЛАДАННЯ ДЕСЯТИ ОБРАЗІВ: доти промпт брав роль і весь вхід `СКЛАДАННЯ` — «You put
@@ -781,16 +787,32 @@ def промпт_складання(пакет, *, прогін_руки=None):
 ПОМИЛКА_ПУЛУ_ІНШИЙ = поле_помилки(ПОМИЛКА_ПУЛУ.як, бачила=False)
 
 
+def слот_заміни(з):
+    """Слот нової речі: слот старої, а коли вона словами просить інший вид («сукню замість штанів») — той, що назвала
+    модель розмови кодом дроту (`слот_нової`, `conversation_tools.change_look`)."""
+    код = з.get("слот_нової")
+    if not код:
+        return з.get("слот")
+    слот = _ВМ_П.ТАБЛИЦЯ["slot"].get(str(код))
+    if not слот:
+        raise ValueError("replacement_unknown_target_slot")
+    return слот
+
+
 def контекст_заміни(з):
-    """Контекст слота й образу англійським дротом, без читання назв речей."""
+    """Контекст слота й образу англійським дротом, без читання назв речей; її слова про цю річ (`слова`) — дослівно,
+    як вона їх сказала: їх читає модель, не код."""
     речі = з.get("речі") or []
     ід = str(з.get("ід") or "")
     старі = [р for р in речі if str(р.get("id") or "") == ід]
     слот = з.get("слот")
     if len(старі) != 1 or not слот or старі[0].get("слот") != слот or старі[0].get("власна"):
         raise ValueError("replacement_unknown_item_or_slot")
-    return dict(slot=_ВМ_П.код("slot", слот), rejected=_Д.річ(старі[0]),
-                fixed_outfit=[_Д.річ(р) for р in речі if р is not старі[0]])
+    к = dict(slot=_ВМ_П.код("slot", слот_заміни(з)), rejected=_Д.річ(старі[0]),
+             fixed_outfit=[_Д.річ(р) for р in речі if р is not старі[0]])
+    if str(з.get("слова") or "").strip():
+        к["her_request"] = str(з["слова"]).strip()[:300]
+    return к
 
 
 def промпт_заміни(пакет, помилка=None, бачила=True):

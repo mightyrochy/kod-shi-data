@@ -1110,12 +1110,15 @@ def _схема_розмови():
     for ключ, опис in СХЕМА["факти"].items():
         значення = ({"enum": опис["значення"]} if опис["вид"] == "перелік"
                     else {"array_of": опис["значення"]} if опис["вид"] == "список"
-                    else {"number": "nonnegative"} if опис["вид"] == "число" else {"from": "1-10", "to": "1-10"})
+                    else {"number": "nonnegative"} if опис["вид"] == "число"
+                    else {"number": "signed degrees Celsius"} if опис["вид"] == "градуси"
+                    else {"from": "1-10", "to": "1-10"})
         факти[ключ] = {"value": значення, "quote": "her exact words"}
     return {"facts": факти,
             "stages": [{"place": {"enum": СХЕМА["етап"]["place"]}, "outdoors": "true | false",
                         "part_of_day": {"enum": СХЕМА["етап"]["part_of_day"]}, "quote": "her exact words"}],
             "refusals": [{"kind": {"enum": list(СХЕМА["відмови"])}, "value": "code from the list of that kind",
+                          "max_cm": "only for feature heels with a height she accepts: that height in cm",
                           "quote": "her exact words"}],
             "refusal_codes": {к: о["значення"] for к, о in СХЕМА["відмови"].items()},
             "wishes": [{"value": "item_type code", "quote": "her exact words"}],
@@ -1132,7 +1135,7 @@ def _записано(ситуація):
     сказала = ситуація.сказала
     факти = {дріт: _значення(сказала[поле].значення) for поле, дріт in
              {**_ПОЛЯ_ДНЯ, "мета": "goal", "мета_важливо": "goal_extra", "мета_зони": "goal_zones",
-              "схема": "palette", "бажання": "wishes", "відмови": "refusals"}.items()
+              "схема": "palette", "бажання": "wishes", "відмови": "refusals", "температура": "temperature_c"}.items()
              if поле in сказала and сказала[поле].значення != НЕВІДОМО}
     наміри = сказала["намір"]
     if наміри != НЕВІДОМО:
