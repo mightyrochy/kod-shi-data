@@ -4,8 +4,9 @@
 python3 джерела/прилади/тест_хук_дотримання_диспетчера.py [-v]      # з кореня репозиторію
 
 (а) кожна цитата хука (`ЦИТАТИ`) — підрядок названого розділу чинного файла договору на поточному дереві;
-(б) стенд: транскрипт старший за добу без листа «ДИСПЕТЧЕР ПЕРЕДАЧА» — нагадування на кожному Stop, не частіше за раз
-    на годину, а не раз на транскрипт;
+(б) стенд: у транскрипті є `compact_boundary` чи контекст останньої відповіді (`usage`) ≥ 0,9 × межі стиснення
+    (80 % від `autoCompactWindow` − 20 000) і листа «ДИСПЕТЧЕР ПЕРЕДАЧА» нема — нагадування на кожному Stop, не частіше за
+    раз на годину; вік сесії нічого не вирішує;
 (в) лист `send_message` на адресу «попередній — <id>» чи «передає: <id>» з рядка «диспетчер» хук не відхиляє.
 """
 import importlib
@@ -61,13 +62,25 @@ class Стенд(unittest.TestCase):
         os.makedirs(os.path.join(self.тека, "аудит"))
         with open(os.path.join(self.тека, "аудит", "СТАН.md"), "w", encoding="utf-8") as ф:
             ф.write(СТАН)
+        os.makedirs(os.path.join(self.тека, ".claude"))
+        with open(os.path.join(self.тека, ".claude", "settings.json"), "w", encoding="utf-8") as ф:
+            json.dump({"autoCompactWindow": 332500}, ф)  # межа 250000, дев'ять десятих — 225000
         self.стан = os.path.join(self.тека, "стан")
 
-    def транскрипт(self, початок, листи=()):
+    def транскрипт(self, токени=None, стиснення=False, листи=(), вік="2026-11-20T00:00:00Z"):
+        """Записи: стара відповідь (малий контекст), за потреби `compact_boundary`, відповідь з `usage` у `токени`
+        (input 10 + кеш: решта, читання й створення порівну), листи."""
         шлях = os.path.join(self.тека, "т.jsonl")
-        записи = [{"type": "assistant", "timestamp": початок, "message": {"content": [], "stop_reason": "end_turn"}}]
+        записи = [{"type": "assistant", "timestamp": вік, "message": {"content": [], "usage": {"input_tokens": 5}}}]
+        if стиснення:
+            записи.append({"type": "system", "subtype": "compact_boundary", "timestamp": вік})
+        if токени is not None:
+            решта = токени - 10
+            записи.append({"type": "assistant", "timestamp": вік, "message": {"content": [], "usage": {
+                "input_tokens": 10, "cache_read_input_tokens": решта // 2,
+                "cache_creation_input_tokens": решта - решта // 2}}})
         for кому, текст in листи:
-            записи.append({"type": "assistant", "timestamp": початок, "message": {"content": [
+            записи.append({"type": "assistant", "timestamp": вік, "message": {"content": [
                 {"type": "tool_use", "name": хук.ІМ_ЛИСТ, "input": {"session_id": кому, "message": текст}}]}})
         with open(шлях, "w", encoding="utf-8") as ф:
             ф.write("\n".join(json.dumps(з, ensure_ascii=False) for з in записи) + "\n")
@@ -84,7 +97,7 @@ class Стенд(unittest.TestCase):
         return self.запуск({"transcript_path": шлях, "cwd": self.тека}, зараз)
 
     def test_нагадування_про_передачу_щогодини_а_не_раз(self):
-        т = self.транскрипт("2026-11-20T00:00:00Z")
+        т = self.транскрипт(токени=230000)
         перший = self.stop(т, "2026-11-26T10:00:00Z")
         self.assertIsNotNone(перший)
         self.assertIn("«ДИСПЕТЧЕР ПЕРЕДАЧА»", перший["reason"])
@@ -93,9 +106,25 @@ class Стенд(unittest.TestCase):
         self.assertIsNotNone(self.stop(т, "2026-11-26T11:01:00Z"), "понад годину — знову")
         self.assertIsNotNone(self.stop(т, "2026-11-26T12:30:00Z"), "понад годину — знову")
 
-    def test_до_доби_й_після_листа_нагадування_нема(self):
-        self.assertIsNone(self.stop(self.транскрипт("2026-11-26T01:00:00Z"), "2026-11-26T10:00:00Z"))
-        т = self.транскрипт("2026-11-20T00:00:00Z", [(МЕНЕДЖЕР, "ДИСПЕТЧЕР ПЕРЕДАЧА #1 гілка")])
+    def test_стиснення_вже_було_навіть_за_малого_контексту(self):
+        self.assertIsNotNone(self.stop(self.транскрипт(токени=52600, стиснення=True), "2026-11-26T10:00:00Z"))
+
+    def test_межа_дев_ять_десятих(self):
+        self.assertIsNone(self.stop(self.транскрипт(токени=224990), "2026-11-26T10:00:00Z"), "нижче 0,9 межі")
+        self.assertIsNotNone(self.stop(self.транскрипт(токени=225000), "2026-11-26T10:00:00Z"), "рівно 0,9 межі")
+
+    def test_вік_не_передає_а_межа_береться_з_вікна_проєкту(self):
+        # сесія стара, контекст малий (вимір диспетчера 03.12: ~107 тис.) — тиша
+        self.assertIsNone(self.stop(self.транскрипт(токени=107000), "2026-12-03T10:00:00Z"))
+        with open(os.path.join(self.тека, ".claude", "settings.json"), "w", encoding="utf-8") as ф:
+            json.dump({"autoCompactWindow": 132500}, ф)  # межа 90000, дев'ять десятих — 81000
+        self.assertIsNotNone(self.stop(self.транскрипт(токени=107000), "2026-12-03T10:00:00Z"))
+
+    def test_без_usage_і_стиснення_тиша(self):
+        self.assertIsNone(self.stop(self.транскрипт(), "2026-12-03T10:00:00Z"))
+
+    def test_після_листа_нагадування_нема(self):
+        т = self.транскрипт(токени=230000, стиснення=True, листи=[(МЕНЕДЖЕР, "ДИСПЕТЧЕР ПЕРЕДАЧА #1 гілка")])
         self.assertIsNone(self.stop(т, "2026-11-26T10:00:00Z"))
 
     def test_лист_попередникові_й_наступникові_без_відмови(self):
