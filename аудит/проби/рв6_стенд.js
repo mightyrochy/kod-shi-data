@@ -1070,7 +1070,7 @@ function розібратиПромпт(текст){
      промпт і хвіст з помилками схеми; заглушка відповідає на повтор так само, як на перший виклик (рядок 2384). */
   текст = безХвостаПовтору(текст);
   try { return JSON.parse(текст); } catch (_) {}
-  const м = /^(?:Photo [^\n:]+:\s*)+/.exec(текст || '');
+  const м = /^(?:(?:Photo [^\n:]+|Catalogue photo for item f\d+):\s*)+/.exec(текст || '');
   if (м) try { return JSON.parse(текст.slice(м[0].length)); } catch (_) {}
   return null;
 }
@@ -1305,6 +1305,17 @@ async function кадрБазою(url, сире, облік){
     return кадр.url;
   } catch (е) { return втрата('отримання/декодування ' + String((е.cause && е.cause.code) || е.message).slice(0, 80)); }
 }
+/* Виклик іде до тієї моделі, яку назвав запит продукту (`тіло.model`); стенд моделі за видом підказки не вгадує
+   (наряд Стенд-розмова-модель-запиту, рядок 17632). `MODEL_MOVA` лишається лише для запитів, які продукт сам
+   адресує їй; без `MODEL` у LM Studio йдуть лише такі запити, а решта — у заглушку. */
+function модельЗапиту(тіло){
+  const м = тіло && typeof тіло.model === 'string' ? тіло.model.trim() : '';
+  const мовний = !!(МОДЕЛЬ_МОВИ_СТЕНДУ && !ШАР_ВИМКНЕНО && м === МОДЕЛЬ_МОВИ_СТЕНДУ);
+  if (мовний) return {модель: МОДЕЛЬ_МОВИ_СТЕНДУ, мовний: true};
+  if (КЛОД_ШВОМ) return {модель: МОДЕЛЬ_ЖИВА, мовний: false};
+  if (!МОДЕЛЬ_ЖИВА) return {модель: null, мовний: false};
+  return {модель: м || МОДЕЛЬ_ЖИВА, мовний: false};
+}
 async function живоюМоделлю(тіло, тип, держак){
   let фотоНеДійшло = 0; /* локально: виклики йдуть паралельно, глобальний лічильник їх мішав (КАДР-870) */
   const кадри = [];
@@ -1312,8 +1323,9 @@ async function живоюМоделлю(тіло, тип, держак){
     тіло = Object.assign({}, тіло, {messages: (тіло.messages || []).map(м => Object.assign({}, м,
       {content: Array.isArray(м.content) ? м.content.map(б => б.type === 'text' ? Object.assign({}, б, {text: правилаРеченнями(б.text || '')}) : б)
                                          : правилаРеченнями(String(м.content == null ? '' : м.content))}))});
+  const вибір = модельЗапиту(тіло);
   /* ZHYVA=… — інший транспорт, той самий шов і той самий журнал (наряд Ж-1) */
-  if (КЛОД_ШВОМ) return клодомCLI(тіло, тип);
+  if (КЛОД_ШВОМ && !вибір.мовний) return клодомCLI(тіло, тип);
   const повідомлення = [];
   for (const м of (тіло.messages || [])){
     if (!Array.isArray(м.content)){
@@ -1335,11 +1347,10 @@ async function живоюМоделлю(тіло, тип, держак){
     }
     повідомлення.push({role: м.role === 'assistant' ? 'assistant' : 'user', content: зміст});
   }
-  const мовний = /^мовний шар/.test(тип) && !!МОДЕЛЬ_МОВИ_СТЕНДУ && !ШАР_ВИМКНЕНО;
-  const запит = {model: мовний ? МОДЕЛЬ_МОВИ_СТЕНДУ : МОДЕЛЬ_ЖИВА, messages: повідомлення,
+  const запит = {model: вибір.модель, messages: повідомлення,
                  max_tokens: тіло.max_tokens || 4000, stream: false};
   /* Рядок 4108: температуру й сід мовної моделі веде `вибірка_запиту.js` (сід стенда доходить до MODEL_MOVA) */
-  Object.assign(запит, ВИБІРКА_ЗАПИТУ(тіло, мовний, {сід: СІД, темп: ТЕМПЕРАТУРА, темпМови: ТЕМПЕРАТУРА_МОВИ}));
+  Object.assign(запит, ВИБІРКА_ЗАПИТУ(тіло, вибір.мовний, {сід: СІД, темп: ТЕМПЕРАТУРА, темпМови: ТЕМПЕРАТУРА_МОВИ}));
   if (!process.env.THINK) запит.reasoning_effort = 'none';
   if (тіло.response_format) запит.response_format = тіло.response_format;
   else if (process.env.JSON_MODE && ЧЕКАЄ_JSON(тип)) запит.response_format = {type: 'json_object'};
@@ -1828,6 +1839,21 @@ function щабельЗаглушки(д, коди){
 /* НГ-5 (рядок 754): частина дня, яку подія зазвичай має без слова «вечір» у назві — заглушка грає правило
    промпту ходу плиток (театр, концерт, опера — вечір) своєю таблицею. */
 const СТЕНД_ЧАСТИНА_ДНЯ = {theatre: 'evening', opera_premiere: 'evening', club: 'night', wedding_evening: 'evening'};
+/* Офісна репліка диму. Ситуацію записує її штатний читач за `ситуація_v1.json`. */
+function ходомРозмовиЯдра(розмова){
+  const слова = розмова.findLast(р => р.who === 'her')?.text || '';
+  const робота = /робочий день/iu.exec(слова)?.[0];
+  const офіс = /офіс\p{L}*/iu.exec(слова)?.[0];
+  const ошатність = /business casual/iu.exec(слова)?.[0];
+  const безПідборів = /без підбор\p{L}*/iu.exec(слова)?.[0];
+  const відповідь = {reply: 'Записала.', need: 'none', facts: {}};
+  if (робота) відповідь.facts.occasion = {value: 'work', quote: робота};
+  if (офіс) відповідь.stages = [{place: 'office', outdoors: false, quote: офіс}];
+  if (ошатність) відповідь.facts.formality = {value: 'neat', quote: ошатність, derived: true};
+  if (безПідборів) відповідь.refusals = [{kind: 'feature', value: 'heels', quote: безПідборів}];
+  return JSON.stringify(відповідь);
+}
+
 function ходомРозмови(текст){
   const д = JSON.parse(текст), слова = String(д.her_new_message || '');
   const лист = (РОЗМОВА_СТЕНДУ || []).find(л => л.вона.trim() === слова.trim());
@@ -1960,11 +1986,53 @@ function перекладачкоюВходу(текст){
   return {тип, текст: JSON.stringify(вид === 'question' && /\?\s*$/.test(слова)
     ? {question: {free_text: слова, lang: 'uk'}, question_about: 'look'} : {})};
 }
+
+/* У запитах збирання ядра схема — JSON Schema. Речі й номери фактів заглушка бере з самого запиту. */
+function збираннямЯдра(промпт){
+  const поля = промпт?.answer_schema?.properties;
+  if (поля?.outfits && промпт?.pool && Array.isArray(промпт.required_kinds) && !промпт.verdict) {
+    const кандидати = new Map();
+    for (const річ of рядкиПулу(промпт.pool) || [])
+      if (!кандидати.has(річ.kind)) кандидати.set(річ.kind, річ.n);
+    const основа = кандидати.has('top') && кандидати.has('bottom') ? ['top', 'bottom']
+      : кандидати.has('dress') ? ['dress'] : ['set'];
+    const види = new Set([...основа, 'shoes', 'bag', ...промпт.required_kinds]);
+    const items = [...види].map(вид => кандидати.get(вид)).filter(Boolean);
+    return {тип: 'ядро: складання', текст: JSON.stringify({version: '1', outfits: [{id: 'o1', items}]})};
+  }
+  if (промпт?.version_of_day !== undefined && Array.isArray(промпт.verdict)) {
+    if (поля?.outfits) {
+      const outfits = промпт.verdict.map(({id, items}) => ({id, items}));
+      return {тип: 'ядро: ремонт', текст: JSON.stringify({version: '1', outfits})};
+    }
+    if (поля?.chosen)
+      return {тип: 'ядро: вибір', текст: JSON.stringify({version: '1', chosen: промпт.verdict[0]?.id})};
+  }
+  if (поля?.text && поля.advice && поля.names && промпт.facts) {
+    const речі = Object.entries(промпт.facts).filter(([, факт]) => факт.state === 'item');
+    const about = речі.map(([номер]) => номер);
+    const names = Object.fromEntries(речі.filter(([, факт]) => факт.needs_name)
+      .map(([номер, факт]) => [номер, факт.label]));
+    const дані = {text: about.length ? [{about, says: 'Я зібрала ці речі для твоєї нагоди.'}] : [],
+      advice: about.length ? [{about, says: 'Спробуй приміряти ці речі разом.'}] : [], names};
+    if (промпт.answer_schema.required?.includes('wrong_photos')) дані.wrong_photos = [];
+    return {тип: 'ядро: текст картки', текст: JSON.stringify(дані)};
+  }
+  return null;
+}
+
 function відповісти(текст) {
   /* Е2-межі п.4: задачу мовного шару називає форма промпта (`відповідьЗадачі`, одне визначення з кодом), не мітка
      «answer» у тексті — її промпт уже не несе (14438) */
-  const задачаШару = (о => о && о.task ? відповідьЗадачі(о) : undefined)(розібратиПромпт(текст));
-  if (задачаШару === 'ХІД_РОЗМОВИ') return {тип: 'мовний шар: хід розмови', текст: ходомРозмови(текст)};
+  const промпт = розібратиПромпт(текст);
+  const збирання = збираннямЯдра(промпт);
+  if (збирання) return збирання;
+  const задачаШару = промпт?.task ? відповідьЗадачі(промпт) : undefined;
+  if (задачаШару === 'ХІД_РОЗМОВИ') {
+    const схема = промпт.task.answer_schema;
+    const ядро = схема?.reply && схема.facts && Array.isArray(промпт.conversation);
+    return {тип: 'мовний шар: хід розмови', текст: ядро ? ходомРозмовиЯдра(промпт.conversation) : ходомРозмови(текст)};
+  }
   if (задачаШару === 'ХІД_ПЛИТОК') return {тип: 'мовний шар: хід плиток', текст: ходомПлиток(текст)};
   if (задачаШару === 'ПОРАДА_ХОДУ') return {тип: 'мовний шар: ремонт поради', текст: порадоюЗаглушки(текст)};
   if (ПЕРЕКЛАДАЧКИ_ВХОДУ[задачаШару]) return перекладачкоюВходу(текст);
@@ -2071,7 +2139,7 @@ function відповісти(текст) {
     }
     return {тип: 'мовний шар', текст: JSON.stringify(вих)};
   }
-  const об = розібратиПромпт(текст);
+  const об = промпт;
   /* PAL_DOTYK (рядок 5911): що бачила стилістка палітри (`occasion`, `day`) і що бачили руки (`case`, `day`) */
   if (process.env.PAL_DOTYK && об && об.task && відповідьЗадачі(об) === 'PALETTE_CHOICE')
     ПРОМПТИ_5911.push({хто: 'палітра', випадок: об.occasion, день: об.day});
@@ -3087,9 +3155,9 @@ function підсумокМоделі(){
       return route.fulfill({status: р.статус, contentType: 'application/json', headers: переслати, body: р.сире});
     }
     /* ── ЖИВА ЛОКАЛЬНА МОДЕЛЬ (MODEL=…): заглушка не викликається зовсім ─────
-       Виклик мовного шару йде живим і без MODEL, коли задано MODEL_MOVA (25.09.2026). */
-    const живийШар = !!(МОДЕЛЬ_МОВИ_СТЕНДУ && !ШАР_ВИМКНЕНО && /^мовний шар/.test(типПромпту(текст)));
-    if (МОДЕЛЬ_ЖИВА || живийШар){
+       Виклик мовного шару йде живим і без MODEL, коли продукт адресує його MODEL_MOVA (25.09.2026; 03.12). */
+    const вибірМоделі = модельЗапиту(тіло);
+    if (вибірМоделі.модель){
       const тип = типПромпту(текст);
       const н = промпти.push({тип, довжина: текст.length, фото, json: (() => { try { JSON.parse(безХвостаПовтору(текст)); return true; } catch (_) { return false; } })()});
       /* сюди приміряння доходить лише без COMFY — вище воно вже пішло в ComfyUI */
@@ -3120,10 +3188,10 @@ function підсумокМоделі(){
         + (р.помилка ? ' · ' + р.помилка.slice(0, 200) : ''));
       if (р.статус !== 200)
         return route.fulfill({status: р.статус, contentType: 'application/json',
-          headers: {'x-model': (живийШар ? МОДЕЛЬ_МОВИ_СТЕНДУ : МОДЕЛЬ_ЖИВА)},
+          headers: {'x-model': вибірМоделі.модель},
           body: JSON.stringify({error: {message: р.помилка || 'модель не відповіла'}})});
       return route.fulfill({status: 200, contentType: 'application/json',
-        headers: {'x-model': ((/^мовний шар/.test(тип) && МОДЕЛЬ_МОВИ_СТЕНДУ) ? МОДЕЛЬ_МОВИ_СТЕНДУ : МОДЕЛЬ_ЖИВА),
+        headers: {'x-model': вибірМоделі.модель,
                   ...(фото ? {'x-images-dropped': String(р.дропи || 0)} : {})},
         body: JSON.stringify({content: [{type: 'text', text: р.текст}],
                               usage: {input_tokens: р.вхід, output_tokens: р.вихід},
@@ -4457,7 +4525,7 @@ function підсумокМоделі(){
     await запускЗбирання(стор, браузер, 'DO=palitra', await станЗбору(стор),
       () => стор.показПідЧасМоста.evaluate(() => document.getElementById('зб-зібрати')?.click()));
     await чекатиСтан(стор, 'руки 1 і 2 зібрано чи збій', "(typeof ЗБ !== 'undefined' && ЗБ && Array.isArray(ЗБ.картки) && ['1','2'].every(р => "
-        + "ЗБ.картки.some(к => к && к.рука === р))) || " + ВИРАЗ_ЗБОЮ, null, 900000);
+        + "ЗБ.картки.some(к => к && String(к.рука) === р))) || " + ВИРАЗ_ЗБОЮ, null, 900000);
     const м = await стор.evaluate(() => ({вп: window.__вп, запити: window.__запити,
       діагноз: (ЗБ.діагноз || []).filter(р => /^palette · (choice · (same_as|rechosen)|stylist_not_asked)/.test(р))}));
     const ост = м.вп[м.вп.length - 1] || {};
@@ -4787,7 +4855,7 @@ function підсумокМоделі(){
   }, 8000) : null;
   /* РЯДОК 90(2): час РУКИ 1 ОКРЕМО від суми всіх чотирьох (§6, «межа +20% із
      #126»). `ЗБ.ключ` тасує порядок рук за сідом (`перемішатиП`), тож «рука 1»
-     не завжди перша ПОЗИЦІЯ картки — шукаємо за полем `рука==='1'` в самому
+     не завжди перша ПОЗИЦІЯ картки — шукаємо за номером руки в самому
      записі, а не за індексом 0. Не звірка (`ф(...)`) — лише вимір поруч із п.2,
      логіку п.2 нижче не займає: якщо рука 1 не вийшла за час очікування, друк
      каже «?», а прогін іде далі тим самим шляхом, що й доти. */
@@ -4801,7 +4869,7 @@ function підсумокМоделі(){
      очікування кінчаються на `ВИРАЗ_ЗБОЮ`, а звірка нижче називає ✗. */
   try {
     await чекатиСтан(стор, 'рука 1 зібрана чи збій', "(typeof ЗБ !== 'undefined' && ЗБ && Array.isArray(ЗБ.картки)"
-        + " && ЗБ.картки.some(к => к && к.рука === '1')) || " + ВИРАЗ_ЗБОЮ, null, 900000);
+        + " && ЗБ.картки.some(к => к && String(к.рука) === '1')) || " + ВИРАЗ_ЗБОЮ, null, 900000);
     рука1За = (await стор.evaluate(ВИРАЗ_ЗБОЮ))
       ? 'збирання впало — далі не чекаємо'
       : ((Date.now() - тЗапити) / 1000).toFixed(1) + ' с';
