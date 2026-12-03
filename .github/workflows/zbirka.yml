@@ -550,6 +550,8 @@ jobs:
             /каталог_маніфест_кадрів.json.gz
             /аудит/проби/*.*
             /аудит/проби/фото_сцен/
+            /аудит/проби/жінки/ж3.json
+            /аудит/проби/міст-розмова-ядро-0312/VIDPOVIDI/обмін/
             /.github/scripts/zalezhnosti-brauzera.sh
 
       - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065 # v5.6.0
@@ -576,7 +578,7 @@ jobs:
           name: pokaz-povnyi-${{ inputs.pislia || github.sha }}
           path: .
 
-      - name: стенд у браузері (Chromium + Pyodide, 20 звірок)
+      - name: стенд у браузері (Chromium + Pyodide)
         id: stend
         # Д6 (12177): блокує — сцена 6 зелена на голові PR і на `main` (20 з 20), 12158; червоний стенд зупиняє збірку.
         # 12114: крок ставить залежності браузера (apt-get); зелені 57 прогонів — медіана 187 с, макс 450 с
@@ -593,6 +595,25 @@ jobs:
           NODE_PATH=джерела/node_modules node аудит/проби/рв6_стенд.js \
             http://127.0.0.1:8765 "${RUNNER_TEMP}/стенд" "${RUNNER_TEMP}/pyodide" 3 2>&1 | tee стенд.log
           NODE_PATH=джерела/node_modules node аудит/проби/пара_чернетка.js "${RUNNER_TEMP}/стенд/index.html"
+
+      - uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5 # v4.3.1
+        name: 'збірка для відтворення запису #5239'
+        with:
+          ref: 1edc6b8797151f0c293220e9e665e6542bf28bc1
+          path: stend-zapys-5239
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /index.html
+            /build.txt
+
+      - name: 'Стенд-звірки-чинного-шляху (запис #5239)'
+        timeout-minutes: 5
+        env:
+          LYUSTERKO_PYC_PYTHON: ${{ steps.pyc_python.outputs.python-path }}
+        run: |
+          NODE_PATH=джерела/node_modules node аудит/проби/тест_стенд_звірки_чату.js \
+            stend-zapys-5239 "${RUNNER_TEMP}/pyodide"
 
       - name: числа приладів у підсумок
         if: always()
