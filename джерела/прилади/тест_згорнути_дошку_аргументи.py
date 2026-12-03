@@ -215,6 +215,44 @@ class АргументиЗгорнутиДошку(unittest.TestCase):
         self.assertEqual(р.returncode, 0, р.stderr)
         self.assertEqual(архів.read_text(encoding='utf-8'), архівоване)
 
+    def test_повернений_рядок_лишається_на_дошці(self):
+        """Явно повернений рядок переживає повторне згортання й допускає новий кінцевий стан."""
+        тека, шлях_приладу, дошка, фрагмент = створити_пісочницю(з_файлом=False)
+        self.addCleanup(shutil.rmtree, тека)
+        subprocess.run(['git', 'init', '-q'], cwd=тека, check=True)
+        subprocess.run(['git', 'add', 'джерела'], cwd=тека, check=True)
+        дошка, фрагмент = Path(дошка), Path(фрагмент)
+        архів = дошка.parent / 'дошка_архів/застаріле.md'
+        винятки = архів.with_name('залишено.md')
+        рядок = ('| 3 | джерело <!-- дошка: рід=мірило; механізм=інше --> | мала '
+                 '| **ВІДКРИТО** | — | `старий.py` | — |\n')
+        дошка.write_text(ДОШКА_ПОЧАТОК + рядок, encoding='utf-8')
+
+        def згорнути():
+            """Запускає прилад у новому процесі й звіряє код виходу."""
+            р = запустити_python([sys.executable, шлях_приладу], cwd=тека, capture_output=True, text=True)
+            self.assertEqual(р.returncode, 0, р.stderr)
+
+        згорнути()
+        self.assertIn(рядок, архів.read_text(encoding='utf-8'))
+        фрагмент.parent.mkdir()
+        фрагмент.write_text('стан! 3: **ВІДКРИТО** · Ваду відтворено в іншому приладі.\n', encoding='utf-8')
+        згорнути()
+        повернений = рядок.replace('**ВІДКРИТО**', '**ВІДКРИТО** · Ваду відтворено в іншому приладі.')
+        self.assertIn(повернений, дошка.read_text(encoding='utf-8'))
+        self.assertFalse(фрагмент.exists())
+        self.assertNotIn('| 3 |', архів.read_text(encoding='utf-8'))
+        згорнути()
+        self.assertIn(повернений, дошка.read_text(encoding='utf-8'))
+        self.assertNotIn('| 3 |', архів.read_text(encoding='utf-8'))
+        self.assertEqual(винятки.read_text(encoding='utf-8').count('- **3.**'), 1)
+
+        фрагмент.write_text('стан 3: **ЗНЯТО** · Підтверджено усунення.\n', encoding='utf-8')
+        згорнути()
+        self.assertNotIn('| 3 |', дошка.read_text(encoding='utf-8'))
+        self.assertIn('- **3.** кінцевий стан: ЗНЯТО', архів.read_text(encoding='utf-8'))
+        self.assertNotIn('- **3.**', винятки.read_text(encoding='utf-8'))
+
 
 if __name__ == '__main__':
     unittest.main()
