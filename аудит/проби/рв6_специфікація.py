@@ -9,7 +9,7 @@
 import json, os, re, sys, tempfile
 ДЖ = os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..", "джерела"))
 sys.path.insert(0, ДЖ); os.chdir(ДЖ)
-import bridge as B, feed as Ф, pipeline as PL, протокол as P
+import bridge as B, feed as Ф, протокол as P, паспорт_нагоди as PL
 
 def ф(що, умова, *деталі):
     print(("  ✔ " if умова else "  ✗ ") + що + ("  · " + " · ".join(str(d) for d in деталі) if деталі else ""))

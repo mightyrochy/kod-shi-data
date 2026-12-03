@@ -27,6 +27,7 @@ import re
 import subprocess
 import sys
 import unittest
+import urllib.parse
 from unittest import mock
 
 ТУТ = os.path.dirname(os.path.abspath(__file__))
@@ -509,8 +510,8 @@ def групи_з_yml(шлях=".github/workflows/samozlyttia.yml"):
         if к and "${{" in к.group(1):
             raise AssertionError(f"{ім_я}: група з виразом — модель її не обчислює: {к.group(1)}")
         jobs[ім_я] = (к.group(1).strip(), к.group(2) == "true") if к else None
-        у = re.search(r"^    if: (.+)$", блок, re.MULTILINE)
-        умови[ім_я] = у.group(1).strip() if у else ""
+        у = re.search(r"^    if: (?:>-\n((?: {6}[^\n]+\n?)+)|(.+)$)", блок, re.MULTILINE)
+        умови[ім_я] = " ".join((у.group(1) or у.group(2)).split()) if у else ""
     return (процесу.group(1).strip() if процесу else None), jobs, умови
 
 
@@ -703,15 +704,25 @@ class Черга(unittest.TestCase):
 class ФальшивийAPI:
     """Записані відповіді API для `злити`: PR, злиття й коміт злиття."""
 
-    def __init__(self, pr, злиття):
+    def __init__(self, pr, злиття, мітка=None):
         self.р, self.pr, self.злиття, self.виклики = "mightyrochy/kod-shi-data", pr, злиття, []
+        self.мітка = мітка or {}
+
+    def усі(self, шлях, *, повністю=False):
+        if шлях.endswith("/timeline") and повністю:
+            return self.мітка.get("події", [])
+        raise AssertionError(шлях)
 
     def запит(self, метод, шлях, тіло=None):
         self.виклики.append((метод, шлях, тіло))
         if метод == "GET" and шлях.endswith("/pulls/3584"):
             return 200, self.pr, ""
+        if метод == "GET" and "/activity?" in шлях:
+            return 200, self.мітка.get("активність", []), ""
         if метод == "PUT":
             return self.злиття
+        if метод in {"DELETE", "POST"}:
+            return 200, {}, ""
         if метод == "GET" and "/commits/" in шлях:
             return 200, {"parents": [{"sha": "b" * 40}]}, ""
         return 404, None, ""
@@ -766,12 +777,11 @@ class Мітка(unittest.TestCase):
         # Запуски CI GitHub створює із запізненням — ПІСЛЯ мітки (#4716, дошка 17101): мірилом вони не є.
         for з in п["запуски"]:
             з["created_at"] = "2026-11-25T10:05:02Z"
-        # job `мітка` (samozlyttia.yml) ставить на SHA голови статус у момент `labeled`
-        п["статуси"] = [{"context": д.КОНТЕКСТ_МІТКИ, "state": "success", "creator": {"login": д.БОТ},
-                         "created_at": "2026-11-25T10:05:03Z"}] + п["статуси"]
-        п["зараз"] = datetime.datetime(2026, 11, 25, 10, 6, tzinfo=datetime.timezone.utc)
         п["події"] = [{"id": 1, "event": "labeled", "created_at": self.МІТКА_О, "label": {"name": д.МІТКА},
                        "actor": {"login": д.АВТОР}}]
+        голова = п["pr"]["head"]
+        п["активність"] = [{"ref": f"refs/heads/{голова['ref']}", "after": голова["sha"],
+                            "timestamp": self.ГОЛОВА_З, "activity_type": "push"}]
         if зміна:
             зміна(п)
         return п
@@ -780,7 +790,8 @@ class Мітка(unittest.TestCase):
         п = self.стан(зміна)
         # код без мітки — не документ
         self.assertFalse(д.рішення_pr(п["pr"], п["файли"], п["запуски"], п["check_runs"], п["статуси"])[0])
-        return д.рішення_мітка(п["pr"], п["події"], п["запуски"], п["check_runs"], п["статуси"], зараз=п["зараз"])
+        так, чому, _ = д.рішення_мітка(ОбхідAPI(п), 3584, п["pr"], п["запуски"], п["check_runs"], п["статуси"])
+        return так, чому
 
     def злити(self, зміна=None):
         так, чому = self.рішення(зміна)
@@ -800,59 +811,45 @@ class Мітка(unittest.TestCase):
         self.assertTrue(all(з["created_at"] > self.МІТКА_О for з in п["запуски"]))
         self.злити()
 
-    def без_статуса(self, п, зараз):
-        # голова PR інша, ніж у момент мітки: статуса на ній нема (новий SHA)
-        п["статуси"] = [с for с in п["статуси"] if с.get("context") != д.КОНТЕКСТ_МІТКИ]
-        if зараз:
-            п["зараз"] = зараз
-
     def test_новий_коміт_після_мітки_знімає_мітку(self):
-        self.не_зливати(lambda п: self.без_статуса(п, datetime.datetime(2026, 11, 25, 10, 30, tzinfo=datetime.timezone.utc)), "не зафіксована")
+        self.не_зливати(lambda п: п["активність"][0].update(timestamp="2026-11-25T10:15:00Z"), "гілка змінилася")
 
     def test_коміт_до_мітки_запушений_після_не_діє(self):
-        # доробка #4718: коміт 12:00 (дата в минулому), мітка 12:05, пуш 12:10 — на новій голові статуса нема
+        # #4718: коміт 12:00, мітка 12:05, пуш 12:10. Дата коміту й позиція `committed` не посвідчують час пушу.
         def з(п):
-            п["події"][0]["created_at"] = "2026-11-25T12:05:00Z"
-            self.без_статуса(п, datetime.datetime(2026, 11, 25, 12, 30, tzinfo=datetime.timezone.utc))
-        self.не_зливати(з, "не зафіксована")
+            п["події"].insert(0, {"event": "committed", "sha": п["pr"]["head"]["sha"],
+                                 "committer": {"date": "2026-11-25T12:00:00Z"}})
+            п["події"][1]["created_at"] = "2026-11-25T12:05:00Z"
+            п["активність"][0]["timestamp"] = "2026-11-25T12:10:00Z"
+        self.не_зливати(з, "гілка змінилася")
 
-    def test_стара_мітка_стара_а_свіжа_ще_чекає(self):
-        п = self.стан(lambda п: self.без_статуса(п, datetime.datetime(2026, 11, 25, 10, 30, tzinfo=datetime.timezone.utc)))
-        self.assertTrue(д.мітка_стара(п["pr"], п["події"], п["статуси"], п["зараз"]))
-        п = self.стан(lambda п: self.без_статуса(п, datetime.datetime(2026, 11, 25, 10, 6, tzinfo=datetime.timezone.utc)))
-        self.assertFalse(д.мітка_стара(п["pr"], п["події"], п["статуси"], п["зараз"]))
-        self.assertIn("чекаю фіксації", д.мітка_діє(п["pr"], п["події"], п["статуси"], п["зараз"])[1])
+    def test_неповні_дані_не_зливають_і_не_знімають_мітку(self):
+        for зміна in (lambda п: п["активність"].clear(), lambda п: п["активність"][0].update(after="0" * 40),
+                      lambda п: п["активність"][0].update(timestamp=self.МІТКА_О),
+                      lambda п: п["активність"][0].pop("timestamp")):
+            with self.subTest(зміна=зміна):
+                п = self.стан(зміна)
+                так, чому, стара = д._мітка_з_api(ОбхідAPI(п), 3584, п["pr"])
+                self.assertFalse(так, чому)
+                self.assertFalse(стара, чому)
 
-    def test_статус_від_попередньої_мітки_не_рахується(self):
-        # мітку зняли й поставили знову на тій самій голові: статус раніший за останню мітку
+    def test_статус_не_підтверджує_мітку(self):
         def з(п):
-            п["події"].append({"id": 7, "event": "labeled", "created_at": "2026-11-25T10:20:00Z",
-                               "label": {"name": д.МІТКА}, "actor": {"login": д.АВТОР}})
-            п["зараз"] = datetime.datetime(2026, 11, 25, 10, 21, tzinfo=datetime.timezone.utc)
-        self.не_зливати(з, "чекаю фіксації")
-
-    def test_статус_не_від_бота_не_рахується(self):
-        def з(п):
-            п["статуси"][0]["creator"] = {"login": "інший"}
-            п["зараз"] = datetime.datetime(2026, 11, 25, 10, 30, tzinfo=datetime.timezone.utc)
-        self.не_зливати(з, "не зафіксована")
-
-    def test_статус_не_success_не_рахується(self):
-        def з(п):
-            п["статуси"][0]["state"] = "failure"
-            п["зараз"] = datetime.datetime(2026, 11, 25, 10, 30, tzinfo=datetime.timezone.utc)
-        self.не_зливати(з, "не зафіксована")
+            п["активність"].clear()
+            п["статуси"].append({"context": "самозлиття: мітка «злити»", "state": "success",
+                                  "creator": {"login": "github-actions[bot]"}, "created_at": self.МІТКА_О})
+        self.не_зливати(з, "журнал гілки")
 
     def test_force_push_після_мітки_знімає_мітку(self):
         def з(п):
             п["події"].append({"id": 5, "event": "head_ref_force_pushed", "created_at": "2026-11-25T10:07:00Z"})
-        self.не_зливати(з, "force-push")
+        self.не_зливати(з, "head_ref_force_pushed")
 
     def test_force_push_назад_на_старий_sha_після_мітки(self):
         # голова — старий коміт (дата раніша за мітку), але повернули її force-push після мітки
         def з(п):
             п["події"].append({"id": 6, "event": "head_ref_force_pushed", "created_at": "2026-11-25T10:20:00Z"})
-        self.не_зливати(з, "force-push")
+        self.не_зливати(з, "head_ref_force_pushed")
 
     def test_force_push_до_мітки_не_заважає(self):
         def з(п):
@@ -863,8 +860,12 @@ class Мітка(unittest.TestCase):
         # мітка через 2 с після відкриття, запуски CI пізніше — діє (статус на голові після мітки)
         def з(п):
             п["події"][0]["created_at"] = "2026-11-25T10:00:02Z"
-            п["статуси"][0]["created_at"] = "2026-11-25T10:00:04Z"
         self.злити(з)
+
+    def test_відновлення_голови_та_зміна_бази_після_мітки(self):
+        for подія in ("head_ref_restored", "base_ref_changed"):
+            with self.subTest(подія=подія):
+                self.не_зливати(lambda п: п["події"].append({"event": подія, "created_at": "2026-11-25T10:20:00Z"}), подія)
 
     def test_мітка_від_іншого_автора(self):
         self.не_зливати(lambda п: п["події"][0]["actor"].update(login="інший"), "поставив інший")
@@ -934,7 +935,7 @@ class Мітка(unittest.TestCase):
     def test_злиття_за_міткою_несе_тіло_pr(self):
         п = self.стан()
         п["pr"]["body"] = "Тіло PR\n\nЗлито: #4711"
-        api = ФальшивийAPI(п["pr"], (200, {"merged": True, "sha": "c" * 40}, ""))
+        api = ФальшивийAPI(п["pr"], (200, {"merged": True, "sha": "c" * 40}, ""), п)
         злито, _, _ = д.злити(api, [{"номер": 3584, "голова": п["pr"]["head"]["sha"], "спосіб": "мітка"}])
         self.assertEqual(злито, [(3584, "c" * 40, True)])
         put = next(в for в in api.виклики if в[0] == "PUT")
@@ -947,7 +948,7 @@ class Мітка(unittest.TestCase):
         api = ФальшивийAPI(п["pr"], (200, {"merged": True, "sha": "c" * 40}, ""))
         злито, _, рядки = д.злити(api, [{"номер": 3584, "голова": п["pr"]["head"]["sha"], "спосіб": "мітка"}])
         self.assertEqual(злито, [])
-        self.assertIn("знято", рядки[0])
+        self.assertIn("мітки «злити» нема", рядки[0])
         self.assertFalse([в for в in api.виклики if в[0] == "PUT"])
 
     def test_документ_не_несе_тіло(self):
@@ -957,58 +958,76 @@ class Мітка(unittest.TestCase):
         self.assertNotIn("commit_message", put[2])
 
 
-class МіткаБезпека(unittest.TestCase):
-    """`pull_request_target` типу `labeled` запускає прилад з `main`: коду гілки PR крок не бере й не виконує."""
+class ХронологіїМітки(unittest.TestCase):
+    """Зняті з API хронології #5170 і #5188. Моменти мітки #5188 додаємо для відтворення гонки з пушем."""
 
-    def test_безпека_workflow(self):
+    @classmethod
+    def setUpClass(cls):
+        with open(os.path.join(ТУТ, "документ_без_коду_мітка.json"), encoding="utf-8") as ф:
+            cls.записи = json.load(ф)
+
+    def стан(self, номер, події, зміна):
+        pr = {"state": "open", "user": {"login": д.АВТОР}, "labels": [{"name": д.МІТКА}],
+              "base": {"ref": "main", "repo": {"full_name": д.РЕПОЗИТОРІЙ}},
+              "head": {"ref": зміна["ref"].removeprefix("refs/heads/"), "sha": зміна["after"],
+                       "repo": {"full_name": д.РЕПОЗИТОРІЙ}}}
+        п = {"pr": pr, "події": події, "активність": [зміна]}
+        так, чому, стара = д._мітка_з_api(ОбхідAPI(п), номер, pr)
+        return так, стара, чому
+
+    def test_5170_поставлено_знято_поставлено_знову(self):
+        запис = self.записи["5170"]
+        for межа, очікувано in ((2, True), (3, False), (4, True), (5, False)):
+            with self.subTest(події=межа):
+                так, стара, чому = self.стан(5170, запис["події"][:межа], запис["активність"][0])
+                self.assertEqual((так, стара), (очікувано, False), чому)
+
+    def test_5170_остання_мітка_чужа_стару_згоду_не_повертаємо(self):
+        запис = self.записи["5170"]
+        події = copy.deepcopy(запис["події"][:4])
+        події[-1]["actor"]["login"] = "інший"
+        так, стара, чому = self.стан(5170, події, запис["активність"][0])
+        self.assertEqual((так, стара), (False, False), чому)
+        self.assertIn("поставив інший", чому)
+
+    def test_5188_коміт_перед_міткою_а_пуш_після(self):
+        запис = self.записи["5188"]
+        зміна = запис["активність"][0]
+        мітка = dict(self.записи["5170"]["події"][1], created_at="2026-12-03T05:12:00Z")
+        коміт = запис["події"][-1]
+        self.assertEqual(коміт["sha"], зміна["after"])
+        self.assertLess(коміт["committer"]["date"], мітка["created_at"])
+        self.assertLess(мітка["created_at"], зміна["timestamp"])
+        так, стара, чому = self.стан(5188, [*запис["події"], мітка], зміна)
+        self.assertEqual((так, стара), (False, True), чому)
+
+    def test_5188_force_push_після_мітки(self):
+        запис = self.записи["5188"]
+        мітка = dict(self.записи["5170"]["події"][1], created_at="2026-12-03T04:16:00Z")
+        так, стара, чому = self.стан(5188, [мітка, *запис["події"][:-1]], запис["активність"][1])
+        self.assertEqual((так, стара), (False, True), чому)
+        self.assertIn("head_ref_force_pushed", чому)
+
+
+class МіткаБезпека(unittest.TestCase):
+    """Обидва job виконують прилад з main. Тригери PR лише будять обхід через завершення штатного CI."""
+
+    def test_обхід_з_main_за_розкладом_і_після_CI(self):
         with open(os.path.join(КОРІНЬ, ".github/workflows/samozlyttia.yml"), encoding="utf-8") as ф:
-            текст = ф.read()
-        код = "\n".join(р for р in текст.splitlines() if not р.lstrip().startswith("#"))
-        self.assertRegex(код, r"(?m)^  pull_request_target:\n    branches: \[main\]\n    types: \[labeled, ready_for_review\]$")
+            код = "\n".join(р for р in ф.read().splitlines() if not р.lstrip().startswith("#"))
+        self.assertRegex(код, r"(?m)^  workflow_run:\n    workflows: \[.*\]\n    types: \[completed\]$")
+        self.assertRegex(код, r"(?m)^  schedule:\n    - cron:")
+        self.assertNotIn("pull_request_target", код)
         self.assertNotRegex(код, r"(?m)^\s+ref:", "checkout без ref — лише main, не гілка PR")
-        мітка = код.split("  mitka:", 1)[1].split("  rishennia:", 1)[0]
-        решта = код.replace(мітка, "")
-        self.assertNotIn("pull_request.head", решта, "SHA зі сніпшота події — лише в job фіксації мітки")
-        self.assertIn("SHA: ${{ github.event.pull_request.head.sha }}", мітка)
-        self.assertNotIn("checkout", мітка, "job фіксації мітки коду не бере")
-        self.assertRegex(мітка, r"(?m)^      statuses: write$")
-        self.assertNotRegex(мітка, r"(?m)^      (contents|pull-requests|issues): ")
-        self.assertIn("github.event.sender.login == 'mightyrochy'", мітка, "статус — лише за міткою власника")
-        self.assertNotIn("${{", мітка.split("run: |", 1)[1], "значення PR — через env, не в тексті команди")
+        self.assertNotIn("pull_request.head", код)
+        self.assertNotIn("download-artifact", код)
         self.assertNotIn("workflow_dispatch", код)
         self.assertNotIn("auto-merge", код.lower())
         рішення = код.split("  rishennia:", 1)[1].split("  zlyttia:", 1)[0]
-        self.assertNotRegex(рішення, r"(?m)^      (contents|pull-requests|issues): write", "запис — лише в job злиття")
-        self.assertIn("github.event.label.name == 'злити'", рішення)
-
-    def test_пропуск_предка_не_тягнеться_ланцюгом(self):
-        """Доробка #4718: пропущений job пропускає залежні, якщо вони без функції статусу (неявний `success()`).
-        `мітка` іде на кожній події, умова — на кроці, тож `рішення` → `злиття` → `збірка` не успадковують пропуск:
-        документ без мітки (подія `workflow_run`) зливається, мічена голова, чий CI закінчився після мітки, теж."""
-        _, jobs, умови = групи_з_yml()
-        self.assertEqual(умови["mitka"], "", "job `мітка` без умови: пропуск предка тягнувся б ланцюгом")
-        with open(os.path.join(КОРІНЬ, ".github/workflows/samozlyttia.yml"), encoding="utf-8") as ф:
-            код = "\n".join(р for р in ф.read().splitlines() if not р.lstrip().startswith("#"))
-        блок = код.split("  mitka:", 1)[1].split("  rishennia:", 1)[0]
-        self.assertRegex(блок, r"(?m)^        if: github.event_name == 'pull_request_target' && github.event.label.name == 'злити'"
-                               r" && github.event.sender.login == 'mightyrochy'$")
-        # модель: job запускається, коли всі його `needs` відпрацювали (success) і його `if` істинна
-        def йде(job, подія, мітка):
-            умова = умови[job]
-            if job == "mitka":
-                return True
-            if job == "rishennia":
-                return (подія == "workflow_run") or (подія == "pull_request_target" and мітка)
-            raise AssertionError(job)
-        for подія, мітка in (("workflow_run", False), ("workflow_run", True), ("pull_request_target", True)):
-            self.assertTrue(йде("mitka", подія, мітка))
-            self.assertTrue(йде("rishennia", подія, мітка), (подія, мітка))
-        self.assertNotIn("always()", код)
-        self.assertNotIn("cancelled()", код)
-        self.assertIn("needs: mitka", код)
-        # рядок умови `рішення` — на події workflow_run із pull_request (документ без мітки) і на labeled
-        self.assertIn("github.event.workflow_run.event == 'pull_request'", умови["rishennia"])
-        self.assertIn("github.event_name == 'pull_request_target' && github.event.label.name == 'злити'", умови["rishennia"])
+        self.assertNotIn("needs:", рішення)
+        self.assertNotRegex(рішення, r"(?m)^      (contents|pull-requests|issues|statuses): write")
+        self.assertNotIn("statuses: write", код)
+        self.assertIn("github.event.workflow_run.event == 'pull_request'", рішення)
 
     def test_збірка_після_злиття_коду(self):
         """Злиття токеном CI викликає збірку на `pislia`, а обидві копії бази беруть спільний SHA."""
@@ -1044,12 +1063,6 @@ class МіткаБезпека(unittest.TestCase):
         self.assertIn("BASE_REF: ${{ needs.zminy.outputs.base_sha }}", з)
         self.assertEqual(з.count("BASE_SHA: ${{ needs.zminy.outputs.base_sha }}"), 2)
 
-    def test_вихід_злиття_код_і_документ(self):
-        api = ФальшивийAPI(Мітка.стан(Мітка(), None)["pr"], (200, {"merged": True, "sha": "c" * 40}, ""))
-        злито, _, _ = д.злити(api, [{"номер": 3584, "голова": api.pr["head"]["sha"], "спосіб": "мітка"}])
-        self.assertTrue(any(з[2] for з in злито))
-
-
 class Зняття(unittest.TestCase):
     """Наряд «Погодження ЖИВИЙ ПІСЛЯ для кожного злитого PR»: мітка знімається після злиття й коли голова з'явилась
     знову; слід — коментар у PR; вихід `zlyti` — усі PR запуску."""
@@ -1064,12 +1077,15 @@ class Зняття(unittest.TestCase):
     def стан(self, зміна=None):
         return Мітка.стан(self, зміна)
 
+    def стара(self):
+        return self.стан(lambda п: п["активність"][0].update(timestamp="2026-11-25T10:15:00Z"))
+
     def test_стара_мітка_у_старих(self):
-        п = self.стан(lambda п: Мітка.без_статуса(self, п, None))
+        п = self.стара()
         старі = []
         підсумок = д.обійти(ОбхідAPI(п), "", старі)
         self.assertFalse(підсумок[0][2])
-        self.assertIn("не зафіксована", підсумок[0][3])
+        self.assertIn("гілка змінилася", підсумок[0][3])
         self.assertEqual(старі, [{"номер": 3584, "голова": п["pr"]["head"]["sha"]}])
 
     def test_чинна_мітка_не_стара(self):
@@ -1084,25 +1100,13 @@ class Зняття(unittest.TestCase):
         self.assertEqual(старі, [])
 
     def test_знімає_й_пише_коментар(self):
-        п = self.стан()
-        api = ФальшивийAPI(п["pr"], (200, {}, ""))
+        п = self.стара()
+        api = ФальшивийAPI(п["pr"], (200, {}, ""), п)
         рядки = д.прибрати_старі(api, [{"номер": 3584, "голова": п["pr"]["head"]["sha"]}])
         дії = [(м, ш) for м, ш, _ in api.виклики if м != "GET"]
         self.assertEqual(дії[0][0], "DELETE")
         self.assertTrue(дії[0][1].endswith("/issues/3584/labels/%D0%B7%D0%BB%D0%B8%D1%82%D0%B8"), дії)
         self.assertEqual(len(рядки), 1)
-
-    def test_коментар_лишає_слід(self):
-        п = self.стан()
-
-        class З(ФальшивийAPI):
-            def запит(self, метод, шлях, тіло=None):
-                if метод in ("DELETE", "POST"):
-                    self.виклики.append((метод, шлях, тіло))
-                    return 200, {}, ""
-                return super().запит(метод, шлях, тіло)
-        api = З(п["pr"], (200, {}, ""))
-        д.прибрати_старі(api, [{"номер": 3584, "голова": п["pr"]["head"]["sha"]}])
         коментар = next(в for в in api.виклики if в[0] == "POST")
         self.assertTrue(коментар[1].endswith("/issues/3584/comments"))
         self.assertIn("мітку «злити» знято", коментар[2]["body"])
@@ -1117,16 +1121,32 @@ class Зняття(unittest.TestCase):
 
     def test_злиття_знімає_мітку(self):
         п = self.стан()
-        api = ФальшивийAPI(п["pr"], (200, {"merged": True, "sha": "c" * 40}, ""))
+        api = ФальшивийAPI(п["pr"], (200, {"merged": True, "sha": "c" * 40}, ""), п)
         д.злити(api, [{"номер": 3584, "голова": п["pr"]["head"]["sha"], "спосіб": "мітка"}])
         self.assertTrue([в for в in api.виклики if в[0] == "DELETE" and "/issues/3584/labels/" in в[1]])
 
-    def test_голова_змінилась_до_злиття_знімає_мітку(self):
+    def test_голова_змінилась_до_злиття_не_чіпає_можливу_нову_мітку(self):
         п = self.стан()
-        api = ФальшивийAPI(п["pr"], (200, {"merged": True, "sha": "c" * 40}, ""))
+        api = ФальшивийAPI(п["pr"], (200, {"merged": True, "sha": "c" * 40}, ""), п)
         злито, _, рядки = д.злити(api, [{"номер": 3584, "голова": "0" * 40, "спосіб": "мітка"}])
         self.assertEqual(злито, [])
-        self.assertTrue([в for в in api.виклики if в[0] == "DELETE"])
+        self.assertIn("змінився", рядки[0])
+        self.assertFalse([в for в in api.виклики if в[0] != "GET"])
+
+    def test_не_знімає_мітку_поставлену_наново_після_рішення(self):
+        п = self.стара()
+        п["події"].append(dict(п["події"][0], id=2, created_at="2026-11-25T10:20:00Z"))
+        api = ФальшивийAPI(п["pr"], (200, {}, ""), п)
+        д.прибрати_старі(api, [{"номер": 3584, "голова": п["pr"]["head"]["sha"]}])
+        self.assertFalse([в for в in api.виклики if в[0] != "GET"])
+
+    def test_повторно_звіряє_мітку_перед_злиттям(self):
+        п = self.стара()
+        api = ФальшивийAPI(п["pr"], (200, {"merged": True, "sha": "c" * 40}, ""), п)
+        злито, _, рядки = д.злити(api, [{"номер": 3584, "голова": п["pr"]["head"]["sha"], "спосіб": "мітка"}])
+        self.assertEqual(злито, [])
+        self.assertIn("гілка змінилася", рядки[0])
+        self.assertFalse([в for в in api.виклики if в[0] == "PUT"])
 
     def test_документ_без_мітки_нічого_не_знімає(self):
         api = ФальшивийAPI(self.база["pr"], (200, {"merged": True, "sha": "c" * 40}, ""))
@@ -1140,7 +1160,7 @@ class ОбхідAPI:
     def __init__(self, п):
         self.р, self.п = "mightyrochy/kod-shi-data", п
 
-    def усі(self, шлях, ключ=None, межа=30):
+    def усі(self, шлях, ключ=None, межа=30, *, повністю=False):
         п = self.п
         if "/pulls?state=open" in шлях:
             return [{"number": 3584, "draft": False, "user": п["pr"]["user"], "head": п["pr"]["head"]}]
@@ -1152,13 +1172,17 @@ class ОбхідAPI:
             return п["check_runs"]
         if "/statuses" in шлях:
             return п["статуси"]
-        if "/events" in шлях:
+        if шлях.endswith("/timeline") and повністю:
             return п["події"]
         if шлях.endswith("/reviews"):
             return []
         raise AssertionError(шлях)
 
     def запит(self, метод, шлях, тіло=None):
+        if метод == "GET" and "/activity?" in шлях:
+            ключі = urllib.parse.parse_qs(urllib.parse.urlsplit(шлях).query)
+            assert ключі == {"ref": [f"refs/heads/{self.п['pr']['head']['ref']}"], "direction": ["desc"], "per_page": ["1"]}
+            return 200, self.п["активність"], ""
         return 200, self.п["pr"], ""
 
 
@@ -1169,12 +1193,12 @@ class ЗаписAPIКоду(ОбхідAPI):
         super().__init__(п)
         self.записи_злиття = []
 
-    def усі(self, шлях, ключ=None, межа=30):
+    def усі(self, шлях, ключ=None, межа=30, *, повністю=False):
         if шлях.endswith("/reviews"):
             return self.п["рецензії"]
         if "/pulls?state=open" in шлях:
             return [self.п["pr"]]
-        return super().усі(шлях, ключ, межа)
+        return super().усі(шлях, ключ, межа, повністю=повністю)
 
     def запит(self, метод, шлях, тіло=None):
         if метод == "POST" and шлях == "/graphql":
@@ -1421,7 +1445,11 @@ class Код(unittest.TestCase):
             self.assertIn(f"  {подія}:\n    types: [{тип}", сигнал)
             self.assertIn(f"github.event.workflow_run.event == '{подія}'", процес)
         self.assertRegex(процес, r"(?m)^    workflows: \[.*рецензія для самозлиття\]$")
-        self.assertIn("github.event.action == 'ready_for_review'", процес)
+        with open(os.path.join(тека, "zhyvyi-ryadok.yml"), encoding="utf-8") as ф:
+            рядок = ф.read()
+        self.assertRegex(рядок, r"(?m)^  pull_request:\n    branches: \[main\]\n    types: \[.*ready_for_review\]$")
+        self.assertRegex(процес, r"(?m)^    workflows: \[.*рядок ЖИВИЙ ПІСЛЯ у тілі PR.*\]$")
+        self.assertIn("github.event.workflow_run.event == 'pull_request'", процес)
 
 
 class Самоперевірка(unittest.TestCase):
@@ -1481,7 +1509,7 @@ class СкасованеЗлиття(unittest.TestCase):
     def test_імена_job_збігаються_з_процесом(self):
         with open(os.path.join(КОРІНЬ, ".github/workflows/samozlyttia.yml"), encoding="utf-8") as ф:
             імена = set(re.findall(r"^    name: (.+)$", ф.read(), re.M))
-        self.assertEqual(імена, set(д.JOB_САМОЗЛИТТЯ))
+        self.assertEqual(імена | {"мітка"}, set(д.JOB_САМОЗЛИТТЯ), "старі check runs «мітка» теж пропускаються")
 
 
 if __name__ == "__main__":

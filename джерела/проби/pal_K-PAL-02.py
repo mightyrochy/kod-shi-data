@@ -12,7 +12,7 @@
 import sys, pathlib
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
 import pal_вердикт as ПВ
-import pipeline as PL, palettes as PAL
+import palettes as PAL, колір_образу as PL
 
 вх, r, кат, спец = ПВ.стенд(гілка=0, самозвіт={"метал": "золото"})
 _, запити = __import__("bridge").спец_останнього_пакета()
@@ -21,7 +21,7 @@ _, запити = __import__("bridge").спец_останнього_пакет�
 акц = [с for с, v in (спец.get("слоти") or {}).items()
        if isinstance(v, dict) and v.get("роль") == "акцент"]
 import колір_річ as _КОЛІР
-кольоровий = lambda L, C, h, з, с: (not PL._нейтральний_тон(h, C, L)
+кольоровий = lambda L, C, h, з, с: (not PL.нейтральний_тон(h, C, L)
                                     and not PAL.метал_речі(dict(з, слот=с)))
 свої = чужі = 0
 for с in акц:

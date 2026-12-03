@@ -4,7 +4,7 @@
 Запуск: python3 проби/е3_чг_без_ремонту.py [джерела бази]; без бази — лише перевірка «ПІСЛЯ»."""
 import json, os, subprocess, sys
 sys.path.insert(0, os.getcwd())
-import colorspace as cs, fit as ПС, pipeline as PL
+import colorspace as cs, fit as ПС, суд_знань as PL
 T = ПС.тіло(168, dict(плечі=98, груди=92, талія=74, стегна=99, високе_стегно=88))
 F = cs.features(cs.hx("#deb295"), cs.hx("#f1dbaa"), cs.hx("#759087"))
 р = lambda i, с, h, н, т, **к: dict(id=i, слот=с, hex=h, назва=н, тип=т, **к)

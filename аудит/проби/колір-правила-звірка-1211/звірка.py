@@ -74,7 +74,7 @@ def код():
 import colorspace as cs
 import оцінка_образу as О
 import річ_з_фото as РФ
-import pipeline as PL
+import суд_від_моделі as PL
 import palettes as ПЛ
 import language_gate as МГ
 from колір_простір_перетворення import de00

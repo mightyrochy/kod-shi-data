@@ -6,7 +6,7 @@
 `origin/main`) і ПІСЛЯ, і що жодна не повторилась. Запуск: cd джерела && python3 проби/porady_hrupy_114.py"""
 import os, sys
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
-import pipeline as PL
+import паспорт_нагоди as PL
 from стенд_знімок import СЦЕНАРІЇ
 
 ВИПАДКИ = list(СЦЕНАРІЇ.items()) + [

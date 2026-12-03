@@ -9,7 +9,7 @@
 import json, pathlib, sys
 _К = pathlib.Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(_К))
-import bridge as B, feed as Ф, pipeline as PL
+import bridge as B, feed as Ф, пакет_моделі as PL
 
 with open(_К / "стенд_вх.json", encoding="utf-8") as файл:
     стендовий_вхід = json.load(файл)
