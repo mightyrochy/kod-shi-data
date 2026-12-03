@@ -41,12 +41,12 @@ with open(Т / "проєкт_коду.yaml", encoding="utf-8") as _ф:
             "браслет": "bracelet", "каблучка": "ring", "брошка": "brooch", "волосся": "hair accessory",
             "інше": "other accessory"}
 
-# Опис речі для стилістки (наряд `Каталог-прохід-Haiku`, п.3; слово власника 03.12 07:54): пише той самий прохід, що й
-# коди; стилістка обирає з нього й з кодів, назви крамниці й фото не бачить; код тексту не читає.
-ОПИС_EN = ("Describe in English, in two to three sentences, what makes this particular item distinctive to look at: "
-           "silhouette, texture, details, character - what the codes do not convey. Only what is visible in the "
-           "photos or said by the shop; no evaluations, no advice on what to wear it with, no guesses about what is "
-           "not shown. If the photo and the shop's words disagree, say so.")
+# Вільний опис: пише той самий прохід, читають лише крок над обраними речами й суддя (рішення 3 проєкту).
+ОПИС_EN = ("Describe in Ukrainian, in your own words, everything you can see or read about this item that a stylist "
+           "would need: print or motif and its scale, embroidery, lace, trims and decoration and where they sit, "
+           "texture, construction of a multi-part item, fastening, visible edges, details. Name a conflict between "
+           "the photo and the shop's words. Two to five sentences, no instructions to anyone, no guesses about what "
+           "is not shown.")
 
 # Стислий рядок: порядок полів, частини складених полів у рядку, звичні значення частин (у рядок не йдуть) і шаблони.
 # Порядок: що це → як сидить на тілі → з чого й як виглядає поверхня → оздоба → взуття, сумка, прикраса → тепло й нагода.
