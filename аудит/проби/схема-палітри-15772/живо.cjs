@@ -45,6 +45,7 @@ let вартість = 0, викликів = 0;
   const ходи = [];
   for (const [i, слова] of репліки.entries()) {
     await с.evaluate(async s => { $('чат-поле').value = s; await слатиЧатП(); await ЧЕРГА_РОЗМОВИ_ЯДРА_П; }, слова);
+    if (i === 0 && process.env.SETCOLOUR) await с.evaluate(() => { ВИБІР.вибір_кольору = { база: 'олива·тепла·45·середні', насиченість: 'середні' }; });
     const ст = await знімок(); ходи.push({ слова, ...ст, викликівДоЦьогоЧасу: викликів });
     await с.evaluate(() => режим('палітра')); await с.locator('#пал-схема').evaluate(e => e.scrollIntoView({ block: 'center' }));
     await с.screenshot({ path: path.join(вихід, `хід${i + 1}.png`) });
@@ -52,5 +53,5 @@ let вартість = 0, викликів = 0;
   }
   fs.writeFileSync(path.join(вихід, 'ходи.json'), JSON.stringify({ ходи, викликів, вартістьUSD: вартість, помилки }, null, 1));
   console.log(JSON.stringify({ ходи, викликів, вартістьUSD: вартість, помилки }, null, 1));
-  await б.close();
+  await с.unrouteAll({ behavior: 'ignoreErrors' }); await б.close();
 })().catch(e => { console.error(e); process.exit(1); });
