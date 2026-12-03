@@ -178,21 +178,13 @@ function Add-FinishedMarker([string]$Dir, [string]$Name, [string]$Sha) {
     Write-FileAtomic (Join-Path $Dir ((Get-Sha256Hex "$Name $Sha") + '.txt')) "$Name $Sha"
 }
 
-function Test-OldChainMarker($M) {
-    <# Позначка автоперевірки в тій формі, яку ставив ланцюг обгортки (`/p2` без `gpu` і строку): ланцюг її
-    більше не ставить (слово власника 08.11 15:47) — лишилися давні, і їх смуги не беруть. Позначка диспетчера має іншу умову
-    (p0, p1, строк): коміт, на який вказує позначка, автора не лишає — це `main` на мить постановки в обох. #>
-    $M.Slug -cmatch '^автоперевірка-[1-9][0-9]{0,8}-[0-9a-f]{40}$' -and $M.Cond -ceq 'p2'
-}
-
 function Test-ReviewBranch([string]$Branch) {
     <# Звіти перевірки й пачки вже містять вердикт і не породжують рекурсії: кирилицею й латинкою (avtoperevirka-,
     perevirka-), зокрема нова форма `<рушій>/перевірка-<ДДММ>-<N>`. #>
     $Branch -cmatch '/(?:авто(?:перевірка|живий)-|перевірка-|avtoperevirka-|perevirka-|pachka-|Е1-нічний-живий-)'
 }
 
-# Група квоти agy для моделі — одне джерело для смуги (gemini_run.ps1: чекання QUOTA0_<група>, pools.json) і ланцюга
-# (wrapper_chain.ps1: рецензент за групою саме обраної моделі).
+# Група квоти agy для моделі — одне джерело для смуг (gemini_run.ps1: чекання QUOTA0_<група>, pools.json; claude_run.ps1).
 # Родини моделей: група /usage без власних слів («Gemini Models», «Claude and GPT models») — спільна для родини.
 $script:Families = @('gemini', 'claude', 'gpt')
 

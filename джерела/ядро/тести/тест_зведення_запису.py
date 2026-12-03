@@ -1,4 +1,5 @@
-"""Зведення двох записів з частковим збігом вимірів і складу комплекту."""
+"""Запис одним читанням: те, що написала модель, лишається значенням запису; зведення двох проходів у записувачі
+нема (рішення 03.12 (6), наряд `Каталог-прохід-Haiku`). Файл лишає назву зі списку тестів CI."""
 import json
 import unittest
 
@@ -6,71 +7,40 @@ from ядро import запис
 from ядро.поняття import НЕВІДОМО, НЕ_ПЕВНИЙ
 
 
-class ЗведенняПереліків(unittest.TestCase):
-    def test_мірка_тієї_самої_величини_розміру_і_числа(self):
-        """Підтверджену мірку зберігає, розміри й різні числа не змішує."""
-        довжина = {"what": "garment_length", "size": "M", "value": 72}
-        груди = {"what": "chest", "size": "M", "value": 104}
-        перший = [довжина, груди, {"what": "waist", "size": "M", "value": 76}]
-        другий = [довжина, dict(груди, size="L"), {"what": "waist", "size": "M", "value": 77}]
-        self.assertEqual(запис.звести_поле("shop_measurements", перший, другий), [довжина])
+def відповідь(код, опис="A plain description."):
+    return json.dumps({"code": код, "description": опис})
 
-    def test_частина_комплекту_зберігає_спільний_вид_і_поля(self):
-        """Різні описи тієї самої частини зводяться, одноразові частини відкидаються."""
-        жакет = {"slot": "верхній_шар", "kind": "jacket", "silhouette": "straight"}
-        штани = {"slot": "низ", "kind": "trousers"}
-        перший = [dict(жакет, fit="relaxed"), dict(штани, rise="high"), {"slot": "верх", "kind": "top"}]
-        другий = [dict(штани, fit="relaxed"), dict(жакет, fit="regular")]
-        self.assertEqual(запис.звести_поле("parts", перший, другий),
-                         [dict(жакет, fit={НЕ_ПЕВНИЙ: ["relaxed", "regular"]}),
-                          dict(штани, fit=НЕВІДОМО, rise=НЕВІДОМО)])
 
-    def test_повторені_частини_не_паруються_навмання(self):
-        """Для однакових видів із кількома відповідниками зберігається тільки точний збіг."""
-        верх = {"slot": "верх", "kind": "top"}
-        спільний = dict(верх, fit="regular")
-        перший = [спільний, dict(верх, fit="tight")]
-        другий = [dict(верх, fit="relaxed"), спільний]
-        self.assertEqual(запис.звести_поле("parts", перший, другий), [спільний])
+class ОднеЧитання(unittest.TestCase):
+    def test_записувач_кличе_модель_раз_і_не_має_зведення(self):
+        виклики = []
+        р = запис.записати("верх", {}, [], lambda *а: виклики.append(а) or відповідь({"kind": "shirt"}))
+        self.assertEqual((len(виклики), р["викликів"]), (1, 1))
+        for ім in ("прохід", "звести", "звести_поле", "звести_опис", "ЗВЕДЕННЯ_ОПИСУ"):
+            self.assertFalse(hasattr(запис, ім), ім)
 
-    def test_довжина_рукава_сусідня_і_архівний_діапазон_читається(self):
-        """Новий сусідній щабель зводиться в діапазон, старий порядок читається."""
-        поле = "sleeve_length"
-        self.assertEqual(запис.звести_поле(поле, "sleeveless", "shoulder"), "sleeveless–shoulder")
-        self.assertEqual(запис.поле_запису(поле, "shoulder–sleeveless", "верх"), ("sleeveless–shoulder", None))
-        self.assertIn(НЕ_ПЕВНИЙ, запис.звести_поле(поле, "sleeveless", "wrist"))
+    def test_діапазон_шкали_пише_модель_і_він_лишається_значенням(self):
+        р = запис.записати("верх", {}, [], lambda *_: відповідь({"kind": "shirt", "warmth": "light–medium"}))
+        self.assertEqual(р["код"]["warmth"], "light–medium")
+        self.assertEqual(запис.межі_шкали("тепло", р["код"]["warmth"]), (0, 1))
 
-    @staticmethod
-    def _звести(перший, другий, місце):
-        """Звести записи з двох відповідей моделі через звичайний розбір."""
-        а = запис.розібрати(json.dumps({"code": перший}), місце)
-        б = запис.розібрати(json.dumps({"code": другий}), місце)
-        return запис.звести(а, б, місце)["код"]
+    def test_не_певний_з_кандидатами_від_моделі_лишається(self):
+        р = запис.записати("верх", {}, [], lambda *_: відповідь(
+            {"kind": "shirt", "colour": [{"shade": "deep_blue", "share": 1.0}], "length": {"uncertain": ["hip", "high_hip"]}}))
+        self.assertEqual(р["код"]["length"], {НЕ_ПЕВНИЙ: ["hip", "high_hip"]})
 
-    def test_неповний_склад_не_доводить_відсутність_еластану(self):
-        """У записі лишається спільне волокно, а про розтяжність даних замало."""
-        код = {"kind": "shirt", "construction": "woven", "material": "textile"}
-        еластан = {"fiber": "elastane", "share": 5}
-        поліестер = {"fiber": "polyester", "share": 5}
-        for бавовна in ({"fiber": "cotton", "share": 95}, {"fiber": "cotton"}):
-            with self.subTest(бавовна=бавовна):
-                р = self._звести(dict(код, fiber=[бавовна, еластан]), dict(код, fiber=[бавовна, поліестер]), "верх")
-                self.assertEqual([в["fiber"] for в in р["fiber"]], ["cotton"])
-                self.assertEqual(р["stretch"], НЕВІДОМО)
-                self.assertEqual(запис.розтяжність(р), НЕВІДОМО)
-        повний = dict(код, fiber=[{"fiber": "cotton", "share": 95}, поліестер])
-        self.assertEqual(self._звести(повний, повний, "верх")["stretch"], "no_stretch")
+    def test_значення_поза_переліком_не_входить_і_збій_названо(self):
+        р = запис.записати("верх", {}, [], lambda *_: відповідь({"kind": "shirt", "fit": "very_baggy"}))
+        self.assertEqual(р["код"].get("fit", НЕВІДОМО), НЕВІДОМО)
+        self.assertTrue(any(з.startswith("fit") for з in р["збої"]), р["збої"])
 
-    def test_суперечлива_тканина_жакета_не_успадковує_тканину_комплекту(self):
-        """Непевне перевизначення зберігається і не дає прізвиська «костюм»."""
-        комплект = {"kind": "set", "fabric_type": "suiting", "colour": [{"shade": "deep_blue"}]}
-        жакет, штани = {"kind": "jacket"}, {"kind": "trousers"}
-        перший = dict(комплект, parts=[dict(жакет, fabric_type="denim"), штани])
-        for тканина, стан in (({"fabric_type": "satin"}, {НЕ_ПЕВНИЙ: ["denim", "satin"]}), ({}, НЕВІДОМО)):
-            with self.subTest(тканина=тканина):
-                другий = dict(комплект, parts=[dict(жакет, **тканина), штани])
-                р = self._звести(перший, другий, "комплект")
-                self.assertEqual(р["parts"][0].get("fabric_type"), стан)
-                self.assertNotIn("nickname", р)
-        однаковий = dict(комплект, parts=[жакет, штани])
-        self.assertEqual(self._звести(однаковий, однаковий, "комплект")["nickname"], "suit")
+    def test_опис_з_того_самого_виклику_і_відповідь_не_JSON_збоєм(self):
+        р = запис.записати("верх", {}, [], lambda *_: відповідь({"kind": "shirt"}, "A blue cotton shirt."))
+        self.assertEqual(р["опис"], "A blue cotton shirt.")
+        погана = запис.записати("верх", {}, [], lambda *_: "not json")
+        self.assertEqual((погана["опис"], погана["викликів"]), (НЕВІДОМО, 1))
+        self.assertTrue(погана["збої"][0].startswith("*: не JSON"))
+
+
+if __name__ == "__main__":
+    unittest.main()

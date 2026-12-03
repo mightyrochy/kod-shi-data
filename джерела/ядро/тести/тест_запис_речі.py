@@ -133,15 +133,15 @@ class ВиведенняЙРядок(unittest.TestCase):
         self.assertNotIn("stiletto", р["рядок"])
         self.assertNotIn("замш", р["рядок"])
 
-    def test_вид_іншого_місця_проходить_ще_раз_своєю_карткою(self):
-        картки = []
+    def test_одне_читання_один_виклик_і_вид_іншого_місця_не_кличе_удруге(self):
+        виклики = []
 
         def модель(системний, користувацький, фото):
-            картки.append(системний)
-            return json.dumps({"code": {"kind": "cardigan" if len(картки) == 1 else "cardigan"}})
+            виклики.append(системний)
+            return json.dumps({"code": {"kind": "cardigan"}})
         р = запис.записати("верх", "Кардиган", ("a.jpg",), модель)
-        self.assertEqual((р["місце"], р["проходів"]), ("верхній_шар", 2))
-        self.assertIn("верхній_шар", картки[1].split("\n")[2])
+        self.assertEqual((len(виклики), р["викликів"]), (1, 1))
+        self.assertEqual((р["місце"], р["джерело_місця"]), ("верх", "каталог"))
 
     def test_розтяжність_і_як_носять(self):
         self.assertEqual(запис.розтяжність({"construction": "woven", "material": "textile",

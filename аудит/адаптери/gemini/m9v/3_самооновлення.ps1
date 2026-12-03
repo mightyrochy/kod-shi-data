@@ -13,7 +13,7 @@ $script:NoHooks = Join-Path $env:TEMP ('no-hooks-' + [guid]::NewGuid().ToString(
 $script:OutboxDir = Join-Path $env:USERPROFILE 'gemini-outbox'
 foreach ($d in @($WorkDir, (Join-Path $WorkDir 'seen'), $OutboxDir)) { [void][IO.Directory]::CreateDirectory($d) }
 [void](Invoke-Git @('fetch','-q','--no-tags','origin','+refs/heads/main:refs/remotes/origin/main'))
-Invoke-WrapperUpdate $Root
+[void](Invoke-WrapperUpdate $Root)
 $main = Get-RefSha 'refs/remotes/origin/main'
 $active = Join-Path $Root 'active.txt'
 if (-not (Test-Path -LiteralPath $active)) { throw 'UPDATE_NOT_INSTALLED' }

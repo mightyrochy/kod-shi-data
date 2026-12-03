@@ -89,38 +89,16 @@ public static class StateReader {
         Check 'повторний запуск не відновлює застарілу історію' ((Initialize-SharedMarkerState) -ceq $target -and [IO.File]::ReadAllText($dest) -ceq 'DONE новий OK')
         . (Join-Path $SourceDir 'gemini_publish.ps1') -WorkDir "$tmp/pub" -OutDir "$tmp/out" -OutboxDir "$tmp/outbox" -UpdateRoot "$tmp/update"
         foreach ($dir in @($WorkDir,"$WorkDir/seen",$OutboxDir)) { [void][IO.Directory]::CreateDirectory($dir) }
-        $state = Get-ChainMarkerState $ref $sha 'gpt-6.1-sol-high'
-        Check 'ланцюг читає чинний DONE зі спільної теки' ($state.Kind -ceq 'DONE')
-        Remove-Item -LiteralPath "$target/ready"
-        Check 'до готовності відсутній файл не стає NEW' ((Get-ChainMarkerState 'gemini-queue/відсутній/gpt-6.1-sol-high/1' $sha 'gpt-6.1-sol-high').Kind -ceq 'UNKNOWN')
-        Write-FileAtomic "$target/ready" '1'
-        Check 'після готовності відсутня позначка має NEW' ((Get-ChainMarkerState 'gemini-queue/відсутній/gpt-6.1-sol-high/1' $sha 'gpt-6.1-sol-high').Kind -ceq 'NEW')
-        $script:MarkerLines = @(); $handles = @()
-        try {
-            foreach ($n in 1..4) {
-                $r = "gemini-queue/стан/gpt-6.1-sol-high/$n"
-                $script:MarkerLines += "$sha`trefs/heads/$r"
-                $p = Join-Path $target ((Get-Sha256Hex "refs/remotes/origin/$r $sha") + '.txt')
-                Write-FileAtomic $p 'DONE'
-                $handles += [IO.File]::Open($p, 'Open', 'ReadWrite', 'None')
-            }
-            function Invoke-Git { [pscustomobject]@{Code=0;Out=($script:MarkerLines -join "`n")} }
-            $states = @(Get-ChainMarkers 'стан')
-            Check 'N зайнятих файлів: прохід завершено, усі UNKNOWN' ($states.Count -eq 4 -and @($states | Where-Object Kind -cne 'UNKNOWN').Count -eq 0)
-            Check 'N зайнятих файлів: один рядок на код і місце за годину' (@(Get-ChildItem -LiteralPath $OutboxDir -File).Count -eq 1)
-            $records = @([IO.File]::ReadAllLines("$OutDir/state-failures.jsonl") | ForEach-Object { $_ | ConvertFrom-Json })
-            Check 'N зайнятих файлів: усі шляхи й стеки збережені' ($records.Count -eq 4 -and @($records.path | Sort-Object -Unique).Count -eq 4 -and @($records | Where-Object { -not $_.script_stack }).Count -eq 0)
-        } finally { foreach ($h in $handles) { $h.Dispose() } }
         function First-FailureSite { throw 'CHAIN_REMOTE' }
         function Second-FailureSite { throw 'CHAIN_REMOTE' }
         foreach ($site in @('First-FailureSite','Second-FailureSite')) {
             try { & $site } catch { Write-ChainFailure $_ }
         }
-        Check 'однаковий код у двох місцях має два різні вихідні файли' (@(Get-ChildItem -LiteralPath $OutboxDir -File).Count -eq 3)
+        Check 'однаковий код у двох місцях має два різні вихідні файли' (@(Get-ChildItem -LiteralPath $OutboxDir -File).Count -eq 2)
         foreach ($site in @('First-FailureSite','Second-FailureSite')) {
             try { & $site } catch { Write-ChainFailure $_ }
         }
-        Check 'повтор із кожного місця приглушено в межах години' (@(Get-ChildItem -LiteralPath $OutboxDir -File).Count -eq 3)
+        Check 'повтор із кожного місця приглушено в межах години' (@(Get-ChildItem -LiteralPath $OutboxDir -File).Count -eq 2)
     }
 } catch { Check "виняток: $($_.Exception.Message) $($_.ScriptStackTrace)" $false }
 finally {
