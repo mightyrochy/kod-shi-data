@@ -1326,7 +1326,12 @@ function Main {
                 '+refs/heads/main:refs/remotes/origin/main',
                 '+refs/heads/gemini/*:refs/remotes/origin/gemini/*',
                 '+refs/heads/gemini-queue/*:refs/remotes/origin/gemini-queue/*'))
-        if (Test-Path -LiteralPath (Join-Path $UpdateRoot 'selfupdate.ready')) { Invoke-WrapperUpdate $UpdateRoot }
+        if ((Test-Path -LiteralPath (Join-Path $UpdateRoot 'selfupdate.ready')) -and (@(Invoke-WrapperUpdate $UpdateRoot) -contains $true)) {
+            # Цей процес уже завантажив старий код, а дані (ланцюг.json, смуги, формат рядків) тепер з нового origin/main: далі
+            # працює нова версія наступним проходом. Рядок ОНОВЛЕНО лежить у вихідних — його доставить той прохід.
+            Write-WrapperLog "прохід закінчено: нова версія $(Get-RefSha 'refs/remotes/origin/main') — наступний прохід з неї"
+            return 0
+        }
         Update-SleepEvents
         Invoke-WrapperChain
         if ($Retry) { Reset-State $Retry }
