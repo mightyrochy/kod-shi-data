@@ -72,7 +72,10 @@ try {
     function Invoke-ChainApi([string]$Path) { & $script:OriginalChainApi $Path }
     function Resolve-Exe([string]$Name) { $Name }
     function Invoke-Native { [pscustomobject]@{Code=0;Out='не json /секрет/шлях';Err=''} }
+    # Без запитів на чернетки прохід до GitHub не йде: збій дає лише прохід із чернеткою.
+    Save-DraftRequest 'gemini/збій' $newer
     Invoke-WrapperChain
+    Remove-Item -LiteralPath (Join-Path $WorkDir 'drafts') -Recurse -Force
     function Get-ChainPulls { $script:Pulls }
     function Invoke-ChainApi([string]$Path) {
         if ($Path -match '/files\?') { return [pscustomobject]@{filename='джерела/a.py'} }

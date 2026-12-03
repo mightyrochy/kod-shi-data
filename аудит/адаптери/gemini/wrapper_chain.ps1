@@ -117,8 +117,11 @@ function Get-ChainRemoteHeads([string]$Pattern) {
 
 function Complete-EngineDrafts {
     <# Із перевірених результатів публікатора створює PR-чернетки; повтор звіряє наявний PR. #>
+    $files = @(Get-ChildItem -LiteralPath (Join-Path $WorkDir 'drafts') -Filter '*.json' -File -ErrorAction SilentlyContinue)
+    # Запитів до GitHub без запитів на чернетки нема: проходу без роботи API не потрібне.
+    if (-not $files.Count) { return }
     $pulls = @(Get-ChainPulls)
-    foreach ($file in @(Get-ChildItem -LiteralPath (Join-Path $WorkDir 'drafts') -Filter '*.json' -File -ErrorAction SilentlyContinue)) {
+    foreach ($file in $files) {
         # Кожна гілка — окремо: збій однієї чернетки лишає її завдання на повтор і не зупиняє решти.
         try {
         $job = ConvertFrom-Json ((Read-ChainStateText $file.FullName))
@@ -325,6 +328,9 @@ function Invoke-WrapperChain {
     не ставить і не знімає: перевірки PR окремою сесією до злиття нема (слово власника 28.11, `AGENTS.md`, «Перевірка»), а
     звіт перевірки прогону приймають за `аудит/ПЕРЕВІРКА.md`. #>
     if ($DryRun) { return }
+    # Без ланцюг.json на origin/main (копія без конфігу, стенди публікатора) ланцюг вимкнено: чернетки не публікуються.
+    $main = Get-RefSha 'refs/remotes/origin/main'
+    if ((Invoke-Git @('cat-file','-e',"${main}:аудит/адаптери/gemini/ланцюг.json") -AllowFail).Code -ne 0) { return }
     try { Complete-EngineDrafts }
     catch { Write-ChainFailure $_ }
 }
