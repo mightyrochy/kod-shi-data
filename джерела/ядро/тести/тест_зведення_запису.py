@@ -74,3 +74,60 @@ class ЗведенняПереліків(unittest.TestCase):
                 self.assertNotIn("nickname", р)
         однаковий = dict(комплект, parts=[жакет, штани])
         self.assertEqual(self._звести(однаковий, однаковий, "комплект")["nickname"], "suit")
+
+
+class ЗведенняОпису(unittest.TestCase):
+    """Два описи двох проходів зводить третій текстовий виклик (наряд `Каталог-прохід-Haiku` #5206)."""
+
+    def test_два_описи_йдуть_третім_викликом_без_фото(self):
+        виклики = []
+
+        def модель(системний, користувацький, фото):
+            виклики.append((системний, користувацький, фото))
+            return " Dress to mid-calf or floor length. \n"
+
+        зведений = запис.звести_опис("Dress to the floor.", "Dress to mid-calf.", модель)
+        self.assertEqual(зведений, "Dress to mid-calf or floor length.")
+        self.assertEqual(len(виклики), 1)
+        self.assertIs(виклики[0][0], запис.ЗВЕДЕННЯ_ОПИСУ)
+        self.assertIn("Description 1:\nDress to the floor.", виклики[0][1])
+        self.assertIn("Description 2:\nDress to mid-calf.", виклики[0][1])
+        self.assertEqual(виклики[0][2], [])
+
+    def test_нема_одного_опису_виклику_нема(self):
+        def модель(*_):
+            raise AssertionError("виклику бути не мало")
+
+        self.assertEqual(запис.звести_опис("Only first.", НЕВІДОМО, модель), "Only first.")
+        self.assertEqual(запис.звести_опис(НЕВІДОМО, "Only second.", модель), "Only second.")
+        self.assertEqual(запис.звести_опис(НЕВІДОМО, НЕВІДОМО, модель), НЕВІДОМО)
+
+    def test_порожнє_зведення_збій(self):
+        with self.assertRaises(ValueError):
+            запис.звести_опис("A.", "B.", lambda *_: "  ")
+
+    def test_звести_без_моделі_бере_опис_першого_проходу(self):
+        код = {"kind": "shirt", "construction": "woven", "material": "textile"}
+        а = запис.розібрати(json.dumps({"code": код, "description": "First."}), "верх")
+        б = запис.розібрати(json.dumps({"code": код, "description": "Second."}), "верх")
+        self.assertEqual(запис.звести(а, б, "верх")["опис"], "First.")
+        з = запис.звести(а, б, "верх", lambda *_: "Merged.")
+        self.assertEqual(з["опис"], "Merged.")
+        self.assertEqual(з["викликів"], 3)
+
+    def test_зайве_у_зведенні_переписується(self):
+        відповіді = ["Dark grey in one reading and charcoal in the other, worn with a belt.",
+                     "Dark grey or charcoal."]
+        виклики = []
+
+        def модель(системний, користувацький, фото):
+            виклики.append(користувацький)
+            return відповіді[len(виклики) - 1]
+
+        self.assertEqual(запис.звести_опис("A.", "B.", модель), "Dark grey or charcoal.")
+        self.assertEqual(len(виклики), 2)
+        self.assertIn("must not appear", виклики[1])
+        self.assertIn("worn with", виклики[1])
+
+    def test_зайве_лишається_після_трьох_спроб(self):
+        self.assertEqual(запис.звести_опис("A.", "B.", lambda *_: "Casual dress."), "Casual dress.")

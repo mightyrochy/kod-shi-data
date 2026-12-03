@@ -4,7 +4,8 @@
 Визначення — `дані/мітки_речі.json`, згенероване з проєкту `проєкт_коду.yaml` звіту `запис-речі-код` (руками не
 правиться). Головне правило кореня: те, що про річ читають код і складання, — код із закритих значень; значення поза
 переліком поля в запис не входить (поле стає «невідомо», збій названо), стислий рядок кандидата складається лише з коду,
-вільний опис читають лише крок над обраними речами й суддя.
+вільний опис — повний, англійською, його читає стилістка над обраними речами й суддя (наряд `Каталог-прохід-Haiku`,
+слово власника 03.12 08:12); два описи двох проходів зводить третій текстовий виклик без фото (`звести_опис`).
 
 Запис робиться один раз: проходом каталогу окремо від продукту й під час додавання речі в гардероб (`записати`); під
 час збирання модель фото речей не читає. Запис — два незалежні проходи моделі (`прохід`), і в код іде лише те, в чому
@@ -18,6 +19,7 @@
 Модель пише `unknown` і `{"uncertain": [...]}`; читач зводить їх до станів ядра.
 """
 import json
+import re
 from functools import lru_cache
 from math import isclose
 from pathlib import Path
@@ -674,7 +676,7 @@ def записати(місце_речі, слова_крамниці, фото,
     (`звести`)."""
     а = прохід(місце_речі, слова_крамниці, фото, модель, таблиця)
     б = прохід(місце_речі, слова_крамниці, фото, модель, таблиця)
-    return звести(а, б, місце_речі)
+    return звести(а, б, місце_речі, модель)
 
 
 # ---------------------------------------------------------------- зведення двох проходів
@@ -826,10 +828,65 @@ def звести_поле(поле, х, у):
     return _звести_значення(сп, х, у)
 
 
-def звести(а, б, місце_речі):
+# Зведення двох описів (наряд `Каталог-прохід-Haiku` #5206, проба `аудит/проби/опис-речі-повний-0312`): третій виклик
+# моделі, текстовий, без фото. Спірне між двома описами — непевне кількома словами, а не одне з двох; про два описи
+# стилістка знати не має.
+ЗВЕДЕННЯ_ОПИСУ = (
+    "Two descriptions of the same catalogue item follow. They were written independently from the same photos and "
+    "the same shop text. Write one description of the item for a stylist who will know about the item only what you "
+    "write. Keep every fact that both state, and every fact that one states and the other does not contradict. Where "
+    "the two contradict each other (a length, a count, a size, a shape, a colour, whether a part is present or "
+    "attached, which side something is on), do not pick one and do not give both as separate facts: say it is "
+    "uncertain, in a few words inside the sentence (\"mid-calf to floor length\", \"one or two chest pockets\", "
+    "\"black or a very dark red\", \"a belt that may or may not be sewn on\"). Add nothing that is in neither. The "
+    "reader must not learn that there were two descriptions: never write \"description\", \"source\", \"account\", "
+    "\"version\", \"reading\", \"one says\", \"one gives ... the other\", \"varies\" or \"differs\" about them; "
+    "state the uncertainty about the item itself (\"the toe is square or slightly tapered\", \"the logo is stamped or "
+    "embossed\"). A disagreement between the photos and "
+    "the shop's words that the descriptions report stays, as what the photos show and what the shop says. Describe "
+    "only this item: leave out any other garment or accessory it is worn or shown with, without saying that it is "
+    "left out; leave out occasions, dress codes and style labels such as everyday, casual, office, business, special "
+    "occasion, party, evening, sporty, and how dressy or how warm the item is, even when they are attributed to the "
+    "shop (delete the phrase, do not report it: not \"the shop says it suits everyday wear\", not \"a sporty casual look\", \"for "
+    "special occasions\" or \"for everyday wear\"); also leave out any item that appears in a photo but is not this "
+    "item, without saying so; keep the shop's own words about lining, insulation, rain protection and season, marked "
+    "as the shop's. Plain prose, four to seven sentences. Answer with the description only.")
+
+
+# Зведення описує одну річ: модель попри підказку інколи пише про два читання («in one reading … in the other»), про речі,
+# з якими її носять, чи про нагоди й стильові ярлики — такий текст просять переписати (до трьох викликів, останній
+# лишається, як є). Перелік — слова, які до речі самої не належать; ним код не тлумачить слів крамниці.
+_ЗАЙВЕ_В_ЗВЕДЕННІ = re.compile(
+    r"\b(in one (reading|account|source|description|version)|(the )?other (reading|account|source|description|version)"
+    r"|two (descriptions|readings|accounts|sources)|both (descriptions|readings|accounts)|one source|some accounts"
+    r"|worn with|paired with|shown with|styled with|everyday|casual|office|business|occasions?|dress codes?)\b", re.I)
+
+
+def звести_опис(а, б, модель):
+    """Два описи → один третім текстовим викликом `модель(системний, користувацький, [])`; нема одного з них —
+    береться інший без виклику. Зайве в зведенні (`_ЗАЙВЕ_В_ЗВЕДЕННІ`) — переписати, до трьох викликів."""
+    if а == НЕВІДОМО or б == НЕВІДОМО:
+        return б if а == НЕВІДОМО else а
+    вхід = f"Description 1:\n{а}\n\nDescription 2:\n{б}"
+    текст = ""
+    for _ in range(3):
+        текст = модель(ЗВЕДЕННЯ_ОПИСУ, вхід, [])
+        текст = текст.strip() if isinstance(текст, str) else ""
+        if not текст:
+            raise ValueError("порожнє зведення опису")
+        зайве = sorted({м.group(0).lower() for м in _ЗАЙВЕ_В_ЗВЕДЕННІ.finditer(текст)})
+        if not зайве:
+            break
+        вхід = (f"Description 1:\n{а}\n\nDescription 2:\n{б}\n\nYour previous answer used these phrases, which "
+                f"must not appear: {', '.join(зайве)}. Write the description again without them.")
+    return текст
+
+
+def звести(а, б, місце_речі, модель=None):
     """Два проходи (`прохід`) → запис речі: у полі — те, в чому проходи зійшлися (`звести_поле`); колір — коди
     відтінку моделі (пікселів код не міряє, паспорт `Річ-колір-вимір`). Проходи в різних місцях — місце з каталогу, а
-    вид «не певний»."""
+    вид «не певний». Дано `модель` — опис зводить третій текстовий виклик (`звести_опис`), нема — береться опис
+    першого проходу (виміри проходів без нового виклику)."""
     місце_речі = а["місце"] if а["місце"] == б["місце"] else місце_речі
     код = {}
     for поле in sorted(set(а["код"]) | set(б["код"]), key=_ПОРЯДОК.__getitem__):
@@ -838,13 +895,16 @@ def звести(а, б, місце_речі):
     каже = {п: в for п, в in а["крамниця_каже"].items() if _ключ(б["крамниця_каже"].get(п)) == _ключ(в)}
     запис = {"місце": місце_речі, "код": код,
              "крамниця": [п for п in а["крамниця"] if п in б["крамниця"] and п in код],
-             "крамниця_каже": каже, "опис": а["опис"] if а["опис"] != НЕВІДОМО else б["опис"],
+             "крамниця_каже": каже,
+             "опис": звести_опис(а["опис"], б["опис"], модель) if модель else (
+                 а["опис"] if а["опис"] != НЕВІДОМО else б["опис"]),
              "збої": list(dict.fromkeys(а["збої"] + б["збої"]))}
     запис["джерело_місця"] = "код" if місце(код) == місце_речі else "каталог"
     запис["код"].update(вивести(код, місце_речі))
     запис["рядок"] = рядок(запис["код"], місце_речі)
     запис["проходів"] = 2
-    запис["викликів"] = а.get("викликів", 1) + б.get("викликів", 1)
+    запис["викликів"] = а.get("викликів", 1) + б.get("викликів", 1) + (
+        1 if модель and НЕВІДОМО not in (а["опис"], б["опис"]) else 0)
     return запис
 
 

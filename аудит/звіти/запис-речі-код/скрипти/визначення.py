@@ -41,12 +41,24 @@ with open(Т / "проєкт_коду.yaml", encoding="utf-8") as _ф:
             "браслет": "bracelet", "каблучка": "ring", "брошка": "brooch", "волосся": "hair accessory",
             "інше": "other accessory"}
 
-# Вільний опис: пише той самий прохід, читають лише крок над обраними речами й суддя (рішення 3 проєкту).
-ОПИС_EN = ("Describe in Ukrainian, in your own words, everything you can see or read about this item that a stylist "
-           "would need: print or motif and its scale, embroidery, lace, trims and decoration and where they sit, "
-           "texture, construction of a multi-part item, fastening, visible edges, details. Name a conflict between "
-           "the photo and the shop's words. Two to five sentences, no instructions to anyone, no guesses about what "
-           "is not shown.")
+# Вільний опис — повний, англійською (наряд `Каталог-прохід-Haiku` #5206, слово власника 03.12 08:12): пише той самий
+# прохід, що й коди; стилістка бачить його замість колонок, про річ більше нічого не знає. Основа —
+# `аудит/проби/опис-речі-повний-0312/дані/речення_2.txt`; додано: що сказала крамниця про підкладку, утеплення, дощ і
+# сезон — з позначкою, що це її слова.
+ОПИС_EN = ("Describe this item in English, in plain prose, for a stylist who chooses among hundreds of items and will "
+           "know about this one only what you write here: she sees no photo and no shop page. Say what the item is; "
+           "its colours, and any print or motif with its scale and where it sits; the material and the composition "
+           "the shop states, texture, weight and sheen; silhouette, fit and length; neckline or collar, sleeves, "
+           "waist or rise; fastening, pockets, trims and decoration and where they sit; for shoes the heel, sole "
+           "and toe shape; for a bag its size, shape and how it is carried; for jewellery what it is made of, its "
+           "size and finish; lining, insulation, rain protection and the season when the shop names them, saying "
+           "that these are the shop's words. Describe only this item, not what it is worn or shown with, and do not "
+           "mention other garments in the photo even to say that they are not part of the item. Write only what the "
+           "photos show or the shop says; where they disagree, say what each one shows. Do not judge how dressy or "
+           "how warm the item is and do not name occasions or dress codes, even when the shop does: those are "
+           "recorded separately (the season, lining and insulation the shop names stay). Do not mention "
+           "field names, codes or how you filled them; no advice on how to wear it, no guesses about what is not "
+           "shown. Four to seven sentences.")
 
 # Стислий рядок: порядок полів, частини складених полів у рядку, звичні значення частин (у рядок не йдуть) і шаблони.
 # Порядок: що це → як сидить на тілі → з чого й як виглядає поверхня → оздоба → взуття, сумка, прикраса → тепло й нагода.
