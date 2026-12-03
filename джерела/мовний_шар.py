@@ -97,6 +97,8 @@ U = _ВМ.UNKNOWN
 
 # Ключі, які приходять із показу (`мовоюП`, `перекластиП`, `реплікоюП`), а не з Python.
 ЗОВНІШНІ_ВХОДИ = {
+    "ситуація_ядра": "показ (`мовний_шар.js ходомРозмовиП`): рядки картки ситуації ядра [{поле, значення}] — що вже "
+                     "записано про її день у режимі ядра.",
     "тексти": "вхід із показу (`мовоюП`): готові тексти для жінки {ключ: текст}",
     "виправ": "вхід із показу (`мовоюП`, повтор картки): {ключ: [слова]} — слова не кирилицею в тексті, "
               "який модель шару вже переклала (ПРОЗА-1)",
@@ -1856,6 +1858,9 @@ def тримається(в, слова, виправлено=None):
             if знаків:
                 нові_цитати[к] = ф
                 виправлені.append(уривок_виправлено_рядком(к, цитати[к], ф, знаків))
+        elif к == "palette" and v == _ПП.СХЕМА_СТИЛІСТЦІ:
+            # Зняття її вибору потребує уривка з розмови.
+            рядки.append(вигадка_рядком(к, v, цитати.get(к)))
         else:
             # R1 картки запиту: невтриманий уривок знижує джерело до
             # `reading`, але не стирає прочитане значення. Чинної цитати в
@@ -2238,6 +2243,12 @@ def паспорт_з_шару(внутрішня, сценарій, вето_ч
                            словами=_її_речі(в.get("own_items")), чекати_відповідь=False, шар=True)
     if нова_ошатність and not об.get("причина_ошатності"):
         п.pop("причина_ошатності", None)
+    # Доручення діє на цьому ході. У паспорті вибір і його давній факт знімаються.
+    скинути_схему = в.get("palette") == _ПП.СХЕМА_СТИЛІСТЦІ
+    if скинути_схему:
+        об.pop("схема", None)
+        п.pop("схема", None)
+        скинуті.add("схема")
     складені = _записати_складені(п, в, досі, об)
     # МЕЖІ — ТІ, ЩО ПОЧУВ ПЕРЕКЛАДАЧ: гейт слів (`вето_тверде`) без слів мовчить і зняв би їх
     слоти = _злити_слоти(досі.get("вето_тверде"), нові_в, нові_слоти)
@@ -2497,6 +2508,7 @@ def паспорт_з_шару(внутрішня, сценарій, вето_ч
                     частково_записано=частково,
                     запрошення=str(частини.get("invite") or "") if показані else "",
                     речення_показу=речення_показу,
+                    **({"скинути_схему": True} if скинути_схему else {}),
                     **({"ремонт_поради": ремонт} if ремонт else {}))
     # ХТО ВІВ РОЗМОВУ (М-5, пункт B7 чекліста) не губиться, коли шов перезбирає паспорт без нових слів
     # (плитки перед збиранням, `паспортШаромП`): останній хід розмови склала мовна модель
@@ -3301,7 +3313,6 @@ _ПОЛЯ_EN = {
     "host_context": "whether the event has a host or stakes: yes when her words name one, no when explicitly absent; not whether she herself is the host; do not infer from the occasion type",
     "creative_environment": "whether the event is in a creative environment: yes when named, no when explicitly denied; not her wish for a bold outfit; do not infer from the occasion type",
     "direct_sun": "direct sunlight on her: yes only when her words name direct sun, no when they name shade or no sun; do not infer from temperature, precipitation or season",
-    "palette": "the palette scheme she chose for this outfit",
     # «Йду ввечері на вечірку в клуб» — `occasion` з цим уривком, `place` — ні (клас
     # 4206): правило ходу каже про місце в назві події, а опис поля, яке модель заповнює першим, — ні
     # «йду на роботу пішки» — `movement` з цим уривком, `occasion` — ні (ДО 960 — work):
@@ -3928,20 +3939,33 @@ _ПРАВИЛО_ПЛИТОК = (
     # «(see "codes")» і «you have not seen the check yet» — описи `app` і `look` («you answer it in your next
     # message, after the app has checked»), знято (Е2-промпти, п.1).
     "When \"need\" is not \"none\", \"text\" neither answers nor judges her question and only says what you "
-    "recorded. Whether an "
+    "recorded, except the answer to a what-if about her day while she sees looks (below). Whether an "
     "item, a material, a colour or a cut suits the weather, the event or her is never sure without the app's "
     "check: never advise or judge it in \"text\" yourself.",
     # Е2-усе-з-розмови (рішення 05.11): функцію продукту з розмови робить код за викликом моделі; що зроблено, каже
     # картка результату під реплікою, а не слова моделі, яка результату ще не бачила.
     "\"tool\" is a call of one tool from \"codes\" and only when her new message asks the app to do it; else "
     "leave it absent. \"text\" never says it is done.",
+    # Наряд Розмова-діє-на-образ (прохід як жінка 03.12): після образів «заміни черевики на водонепроникні без
+    # підборів», «хочу сукню замість штанів у цьому образі» лягали межами дня («підборів не буде», «штанів не буде»), а
+    # «а якщо дощ і плюс два?» — хвилинами пішки й відповіддю про кнопку, якої нема. Слова про образ на екрані — дія над
+    # ним (`change_look`), а не факт дня; питання «а якщо» — відповідь про той день, образи лишаються.
+    "When \"looks_on_screen\" is given, she sees these looks now. Her words that change an item of a look she "
+    "sees — replace it, another one instead, a warmer one, a dress instead of the trousers — are the tool "
+    "change_look on that item, \"wish\" her words about the new item, \"need\" none, and nothing of them in "
+    "\"update\": they are about this look, not her day, never a limit or a wish for the case; \"instead\" is "
+    "about this look only. \"text\" then says in one short sentence what you will look for in its place. When she "
+    "asks what if her day were different (other weather, other plans), \"need\" is case, \"update\" records "
+    "what she said, and \"text\" answers her: in a few plain words what such a day asks of the looks, and that "
+    "the button «Зібрати ще раз» puts together looks for that day while these stay in «Усі образи». Name no other "
+    "button.",
     # Т-18 і п.9: питання до неї — лише через `ask` і `invite`, які судить код (`суд_частин`).
     # «your answer» модель додавала й тоді, коли вона нічого не питала, — порадою від себе.
     # «invites her to tell nothing» поруч із «тему поради вона не бачить» MamayLM читала як
     # «поради не пропонуй» — запрошення в першому ході 3 з 12. Тему в `text` і так знімає суд
     # за `about` (`_текст_до_показу`), тож заборони в `text` досить «не питає».
-    "\"text\" is your answer when she asked something and \"need\" is \"none\", else nothing — no advice of your "
-    "own. The case card shows what you recorded: \"text\" never reports it, only that something she told is NOT "
+    "\"text\" is your answer when she asked something and \"need\" is \"none\" (or a what-if about her day while "
+    "she sees looks), else nothing — no advice of your own. The case card shows what you recorded: \"text\" never reports it, only that something she told is NOT "
     "recorded. \"text\" asks her nothing and has no question marks.",
     # «Розкажи про стиль…», «Я запропоную тобі прикраси та стиль…» ішли
     # повз суд запрошення через `text`: код бачив лише «?». Тепер кожне речення `text` несе коди того, про що
@@ -4051,6 +4075,10 @@ import схема_відповіді as _СВ_М
         *(_ЗП_Р.Поле(ім, опис["опис"]) for ім, опис in _ІНСТР.ПЕРЕЛІКИ.items()),
         # Т-08: розмова оновлює той самий паспорт — модель бачить його кодами.
         _ВИМ.поле("passport"),
+        # Наряд Розмова-діє-на-образ: у режимі ядра хід паспорта не пише — що вже записано про її день, модель бачить
+        # кодами з ситуації ядра (`_записано_ядром`); поля нема, коли ядро нічого не записало.
+        _ЗП_Р.Поле("case_recorded", "what the app already recorded about her day, as codes and numbers",
+                   як="do not ask again what is recorded here"),
         # K-IO-02: плитки — друге джерело полів; її слово сильніше (п.9).
         _ВИМ.поле("chosen", як="her words override it"),
         # Умову теми на стані ДО ходу код перевіряє сам — модель лишається судити лише нові
@@ -4398,6 +4426,26 @@ def хід_плиток(d):
     return not str(р.get("нове") or "").strip()
 
 
+def _записано_ядром(рядки):
+    """Рядки картки ситуації ядра [{поле, значення}] → {ключ схеми ситуації англійською: значення} (коди й числа, як
+    їх пише ядро) або None, коли ядро картки не дало."""
+    if not isinstance(рядки, list):
+        return None
+    from ядро import ситуація as _СИТ
+    ключі = {опис["поле"]: ключ for ключ, опис in _СИТ.СХЕМА["факти"].items()}
+    ключі.update({"місце": "event_place", "частина_дня": "part_of_day", "пора_року": "season"})
+    вих = {}
+    for р in рядки:
+        if isinstance(р, dict) and р.get("поле") in ключі and р.get("значення") not in (None, "", "невідомо"):
+            з, таблиця = р["значення"], _ВМ.ПОЛЯ_КОДІВ_ЯДРА.get(р["поле"])
+            # Слова моделі ядро пише кодом, плитки форми — ключем ядра (словом, п.12): модель бачить код тієї самої
+            # таблиці; числа — як є.
+            if таблиця and isinstance(з, str) and з not in _ВМ.ТАБЛИЦЯ[таблиця]:
+                з = _ВМ.код_або_невідомо(таблиця, з)
+            вих[ключі[р["поле"]]] = з
+    return вих
+
+
 def промпт_розмови(d):
     """Промпт ходу розмови зі входу ендпойнта: {розмова: {нове, історія}, сценарій, паспорт?,
     драп_сирий?, фото?, профіль?, помилка_формату?} → текст промпта (JSON шаблону збирача, стала частина спершу).
@@ -4417,11 +4465,17 @@ def промпт_розмови(d):
                                                      "format_error": вада}), ensure_ascii=False)
     репліки, раніше = _ПН.вікно_розмови(р.get("історія") or [], остання_ціла=False)
     обовʼязкове = _обовʼязкове_до(d.get("сценарій"), паспорт)
+    # З ЯДРОМ СКАЗАНЕ ТРИМАЄ СИТУАЦІЯ (наряд Розмова-діє-на-образ): паспорт показу хід більше не пише, тож що вже
+    # записано й чи нагоду названо, хід бачить з картки ситуації ядра (`ситуація_ядра`: поле → значення кодом)
+    записано_ядром = _записано_ядром(d.get("ситуація_ядра"))
+    if записано_ядром is not None and {"occasion", "event_place"} & set(записано_ядром):
+        обовʼязкове = []
     раніше = {"turns": раніше["ходів"], "her_messages": раніше["її_слова"]} if раніше else None
     дані = {"profile": профіль_кодами(d.get("профіль") or {}),
             "earlier_conversation": раніше, "conversation": репліки,
             **_ІНСТР.переліки_промпту(d),
             "passport": паспорт_кодами(паспорт), "chosen": плитки_кодами(d.get("сценарій"), паспорт),
+            **({"case_recorded": записано_ядром} if записано_ядром else {}),
             # Тема поради `occasion` стояла в `advice_topics_if` поруч із
             # `required: [occasion]` — те саме питання двома каналами, і модель ставила його в `invite`. Код
             # обовʼязкового питання темою поради не йде: його питає `ask`.

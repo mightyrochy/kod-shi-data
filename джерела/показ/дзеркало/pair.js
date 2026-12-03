@@ -45,15 +45,14 @@ window.createMirrorPair = function(R) {
      ліворуч, назва поля праворуч; число — з одиницею, тап — підписом плитки; «Не записано» — `сказала.без_поля` */
   function coreFacts(card){
     const rows=[];
-    for(const r of card.рядки||[]){
-      const name=НАЗВИ_ПОЛІВ_ЯДРА_П[r.поле];if(!name)continue;
-      const tile=r.джерело==='форма'?підписПлиткиЯдраП(r.поле):null;
-      const value=typeof r.значення==='number'?r.значення+(ОДИНИЦІ_ЯДРА_П[r.поле]||''):tile;
-      const left=r.уривок?'«'+e(r.уривок)+'»':tile?'Твій вибір':null;
+    for(const r of рядкиЯдраСловамиП(card)){
+      const left=r.уривок?'«'+e(r.уривок)+'»':r.форма&&r.значення?'Твій вибір':null;
       if(!left)continue;
-      rows.push(row(left,'=','<small>'+e(name)+'</small>'+(value?'<strong>'+e(value)+'</strong>':'')));
+      rows.push(row(left,'=','<small>'+e(r.назва)+'</small>'+(r.значення?'<strong>'+e(r.значення)+'</strong>':'')));
     }
-    for(const phrase of new Set(card.не_записано||[]))rows.push(row('«'+e(phrase)+'»','?',action('write','Уточнити словами')));
+    /* сказане поза полями — її словами окремим рядком: воно лишається в ситуації, уточнювати тут нічого */
+    const said=[...new Set(card.не_записано||[])];
+    if(said.length)rows.push(row(said.map(p=>'«'+e(p)+'»').join(' · '),'=','<small>Твоїми словами</small>','unplaced'));
     return rows;
   }
   function structuredFacts(){
