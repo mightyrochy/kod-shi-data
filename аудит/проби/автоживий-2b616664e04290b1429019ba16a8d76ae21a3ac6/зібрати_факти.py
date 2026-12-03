@@ -1,0 +1,60 @@
+"""Зводить факти з незмінених записів сцен; не ставить оцінок людини."""
+import json
+from pathlib import Path
+
+OUT = Path(__file__).resolve().parent
+
+
+def прочитати(path):
+    return json.loads(path.read_text(encoding='utf-8-sig'))
+
+
+def texts(content):
+    if isinstance(content, str):
+        return content
+    return '\n'.join(block.get('text', '') for block in content if block.get('type') == 'text')
+
+
+def факти(scene):
+    folder = OUT / scene
+    result = прочитати(folder / 'результат.json')
+    log = (folder / 'лог.txt').read_text(encoding='utf-8')
+    evidence = прочитати(folder / 'знімки/доказ.json')
+    calls = []
+    for path in sorted((folder / 'VIDPOVIDI/обмін').glob('*.json')):
+        item = прочитати(path)
+        request, response = item['запит'], item['відповідь']
+        body = json.loads(response['body'])
+        text = texts(body.get('content', []))
+        call = {'файл': str(path.relative_to(OUT)), 'модель': request.get('model'),
+                'http': response.get('status'), 'finish': body.get('stop_reason'),
+                'usage': body.get('usage'), 'початок_відповіді': text[:160]}
+        try:
+            json.loads(text)
+            call['чистий_json'] = True
+        except (ValueError, TypeError):
+            call['чистий_json'] = False
+        for message in request.get('messages', []):
+            if message.get('role') != 'user':
+                continue
+            try:
+                payload = json.loads(texts(message.get('content', [])))
+            except (ValueError, TypeError):
+                continue
+            if isinstance(payload, dict) and payload.get('retry'):
+                call['причина_повтору'] = payload['retry']
+        calls.append(call)
+    return {'сцена': scene, 'rc': result.get('rc'), 'секунд': result.get('секунд'),
+            'подія': evidence.get('подія'), 'доведено': evidence.get('вердикт', {}).get('доведено'),
+            'червоні_звірки': [{'рядок': number, 'текст': line.strip()}
+                              for number, line in enumerate(log.splitlines(), 1) if line.lstrip().startswith('✗')],
+            'знімки_образів': [str(p.relative_to(OUT)) for p in (folder / 'знімки').glob('ekran_obrazy_povnyi_*.png')],
+            'обміни': calls}
+
+
+if __name__ == '__main__':
+    plan = прочитати(OUT / 'ПЛАН.json')
+    all_facts = [факти(scene) for scene in plan['scenes'] if (OUT / scene / 'результат.json').exists()]
+    (OUT / 'факти.json').write_text(json.dumps(all_facts, ensure_ascii=False, indent=2) + '\n', encoding='utf-8')
+    for item in all_facts:
+        print(f"{item['сцена']}: rc={item['rc']}, {item['секунд']} с, {len(item['обміни'])} обмінів; {item['подія']}")
