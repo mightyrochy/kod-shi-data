@@ -18,9 +18,14 @@ def main():
     by_scene = {item['сцена']: item for item in facts}
     runs = прочитати(OUT / 'запуск.json')
     calls = [call for scene in facts for call in scene['обміни']]
+    full_count = len(facts) - sum(str(item['подія']).startswith('DO=rozmova:') for item in facts)
+    catalogue_count = sum(any(str(card.get('рука')) == '1' and card.get('речі')
+                          for card in (item.get('вихід_збору') or {}).get('картки', [])) for item in facts)
     reasons = Counter(call['причина_повтору']['reason'] for call in calls if 'причина_повтору' in call)
     lines = [
         '# Автоматичний тестовий прогін', '',
+        f"У локальному автоматичному прогоні Qwen/MamayLM продукт на збірці `{plan['build']}` дав образ із каталогу в руці 1 "
+        f"у {catalogue_count} із {full_count} повних сцен. Розмовна сцена окремо, без збирання.", '',
         f"Збірка: `{plan['build']}`. Завершено записів: {len(facts)}/{len(plan['scenes'])}; "
         f"код запускача: {runs['rc']}. Це факти автоматичного стенда; оцінки живою людиною немає.", '',
         '## Підготовка та виконання', '',
@@ -81,6 +86,13 @@ def main():
               f"Зафіксовано {len(calls)} обмінів з моделями. Причини, які сам продукт передав у `retry`:", '']
     for reason, count in reasons.items():
         lines.append(f'- `{reason}` — {count} разів.')
+    lines += ['', 'Чотири відповіді стилістки мають `stop_reason=max_tokens` і `output_tokens=4000` '
+              '(усі модельні HTTP-відповіді — 200). Первісні обміни:', '']
+    for call in calls:
+        if call['finish'] == 'max_tokens':
+            lines.append(f"- [{call['файл']}]({call['файл']}) — `{call['модель']}`, "
+                         f"{call['usage']['input_tokens']} вхідних токенів, 4000 вихідних; "
+                         f"чистий JSON: {'так' if call['чистий_json'] else 'ні'}.")
     lines += ['',
         'Перший конкретний слід: [00001.json](ж2_різдвяна_вечеря/VIDPOVIDI/обмін/00001.json) '
         'містить HTTP 200 і відповідь MamayLM, що починається блоком ` ```json `; '
@@ -93,7 +105,7 @@ def main():
         'Ширший висновок про решту сцен спирається на їхні окремі сирі обміни у `факти.json`, '
         'а не на припущення з першої сцени. Реалізацію продукту, стенда й правила не змінювали.', '',
         'Окремо: `ж3_театр_таксі_підбор` має rc=0 режиму розмови, але це не підтвердження питання #5188. '
-        'Її [лог](ж3_театр_таксі_підбор/лог.txt), рядки 39–40, містить `core_turn_failed` з `not JSON`; '
+        f"Її {link('ж3_театр_таксі_підбор')}, рядки 39–40, містить `core_turn_failed` з `not JSON`; "
         'картка після розмови: нагода «не обрано», час «не вказано», місце порожнє. '
         'Температура −5 °C, таксі та межа підборів 5 см на картці не збережені.', '',
         'У театральній сцені для #5054 [00011.json](ж3_театр_тріада/VIDPOVIDI/обмін/00011.json) '
@@ -148,6 +160,20 @@ def main():
         lines.append(f"- #{item['pr']} · {item.get('scene', 'без сцени')} — {item['reason']}")
     lines += ['', '## Нова база', '']
     lines += (OUT / 'НОВА_БАЗА.md').read_text(encoding='utf-8').splitlines()[1:]
+    replay_timeouts = []
+    for item in facts:
+        replay_log = тека_сцени(item['сцена']) / 'лог-відтворення.txt'
+        if replay_log.exists() and 'ETIMEDOUT' in replay_log.read_text(encoding='utf-8'):
+            replay_timeouts.append(item['сцена'])
+    if replay_timeouts:
+        lines += ['', 'ЗНАХІДКА: прилад нової бази обірвав відтворення повних записів через '
+                  '`spawnSync ... ETIMEDOUT`. У `приймання_записів.js` межа дочірнього стенда 600 000 мс, '
+                  'тоді як сам стенд чекає руку 1 до 900 000 мс. Відтворення цих записів не завершено; '
+                  'базами їх не вважати за цим прогоном.', '',
+                  'Джерела: [межа запускача](../приймання_записів.js), '
+                  '[очікування руки](../рв6_стенд.js). Записи з ETIMEDOUT:', '']
+        for scene in replay_timeouts:
+            lines.append(f'- {scene}: {link(scene, "лог-відтворення.txt")}')
     lines += ['', '## Що лишилось', '',
         'Диспетчерові: передати звіт усім сесіям, чиї наряди зачіпають ці сцени, '
         'поставити оцінку запису й названі хмарні перевірки. Відхилені питання передати авторам '
