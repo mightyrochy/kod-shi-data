@@ -11,9 +11,11 @@
 """
 import os
 import shutil
+import subprocess
 import sys
 import tempfile
 import unittest
+from pathlib import Path
 
 ТУТ = os.path.dirname(os.path.abspath(__file__))
 if ТУТ not in sys.path:
@@ -149,6 +151,107 @@ class АргументиЗгорнутиДошку(unittest.TestCase):
             self.assertIn(НОВИЙ_РЯДОК.strip(), згорнута)
         finally:
             shutil.rmtree(тека, ignore_errors=True)
+
+    def test_застарілі_рядки(self):
+        """Згортання розрізняє кінцевий стан, видалені прилади і живі рядки."""
+        тека, шлях_приладу, дошка, _ = створити_пісочницю(з_файлом=False)
+        self.addCleanup(shutil.rmtree, тека)
+        корінь = Path(тека)
+        прилади = корінь / 'джерела/прилади'
+        (прилади / 'живий.py').touch()
+        (прилади / 'старий.py').touch()  # локальний слід видаленого файлу
+        subprocess.run(['git', 'init', '-q'], cwd=тека, check=True)
+        subprocess.run(['git', 'add', 'джерела/прилади/живий.py'], cwd=тека, check=True)
+        (прилади / 'живий.py').unlink()  # CI може пропустити файл у розрідженій копії
+        рядки = {
+            3: '| 3 | джерело <!-- дошка: рід=процес --> | мала | **ЗНЯТО** · замінено | — | — | — |\n',
+            4: '| 4 | джерело <!-- дошка: рід=мірило --> | мала | **ВІДКРИТО** | — | `старий.py` | — |\n',
+            5: '| 5 | джерело <!-- дошка: рід=видима --> | мала | **ВІДКРИТО** | — | `старий.py` | — |\n',
+            6: '| 6 | джерело <!-- дошка: рід=процес --> | мала | **ВІДКРИТО** | — | `старий.py`, `живий.py` | — |\n',
+            7: '| 7 | джерело <!-- дошка: рід=вимір --> | мала | **ВІДКРИТО** | — | — | — |\n',
+            8: '| 8 | джерело | мала | **ВІДКРИТО** | — | `старий.py` | — |\n',
+            9: '| 9 | джерело | мала | **ВІДКРИТО** · далі ПЕРЕНЕСЕНО | — | — | — |\n',
+            10: '| 10 | джерело <!-- дошка: рід=вимір --> | мала | **ВІДКРИТО** | — | '
+                'джерела/прилади/старий.py:27 | — |\n',
+            11: '| 11 | джерело <!-- дошка: рід=процес --> | мала | **ВІДКРИТО** | — | `старий.py` | — |\n',
+            12: '| 12 | джерело <!-- дошка: рід=процес --> | мала | **ЗНЯТОГО** прикладу нема | — | — | — |\n',
+            13: '| 13 | старий шлях <!-- дошка: рід=мірило --> | мала | **ДУБЛЬ** | — | `старий.py` | — |\n',
+            14: '| 14 | джерело давнього формату | мала | **ПЕРЕНЕСЕНО** | — | — | — |\n',
+            15: '| 15 | захищена тема <!-- дошка: рід=процес --> | мала | **ЗАСТАРІЛО** | — | — | — |\n',
+        }
+        рядки = {н: р.replace(' -->', '; механізм=інше -->') for н, р in рядки.items()}
+        дошка = Path(дошка)
+        до = ДОШКА_ПОЧАТОК + ''.join(рядки.values())
+        дошка.write_text(до, encoding='utf-8')
+        архів = корінь / 'аудит/дошка_архів/застаріле.md'
+        архів.parent.mkdir()
+        архів_до = '# Застарілі рядки дошки\n\n| № | Джерело |\n|---|---|\n\n## Причини перенесення\n\n'
+        архів.write_text(архів_до, encoding='utf-8')
+        архів.with_name('залишено.md').write_text(
+            '- **11.** Вада є в новому приладі.\n'
+            '- **13.** Рядок про старий шлях збережено до Н7.\n'
+            '- **15.** Тему несе інший корінь.\n',
+            encoding='utf-8',
+        )
+        р = запустити_python([sys.executable, шлях_приладу, '--лише-перевірити'],
+                             cwd=тека, capture_output=True, text=True)
+        self.assertEqual(р.returncode, 0, р.stderr)
+        self.assertEqual(дошка.read_text(encoding='utf-8'), до)
+        self.assertEqual(архів.read_text(encoding='utf-8'), архів_до)
+        р = запустити_python([sys.executable, шлях_приладу], cwd=тека, capture_output=True, text=True)
+        self.assertEqual(р.returncode, 0, р.stderr)
+        після = дошка.read_text(encoding='utf-8')
+        архівоване = архів.read_text(encoding='utf-8')
+        for номер in (3, 4, 10):
+            self.assertNotIn(рядки[номер], після)
+            self.assertIn(рядки[номер], архівоване)
+            self.assertLess(архівоване.index(рядки[номер]), архівоване.index('## Причини перенесення'))
+        for номер in (5, 6, 7, 8, 9, 11, 12, 13, 14, 15):
+            self.assertIn(рядки[номер], після)
+            self.assertNotIn(рядки[номер], архівоване)
+        self.assertIn('- **3.** кінцевий стан: ЗНЯТО', архівоване)
+        self.assertIn('- **4.** названих файлів нема: `старий.py`', архівоване)
+        р = запустити_python([sys.executable, шлях_приладу], cwd=тека, capture_output=True, text=True)
+        self.assertEqual(р.returncode, 0, р.stderr)
+        self.assertEqual(архів.read_text(encoding='utf-8'), архівоване)
+
+    def test_повернений_рядок_лишається_на_дошці(self):
+        """Явно повернений рядок переживає повторне згортання й допускає новий кінцевий стан."""
+        тека, шлях_приладу, дошка, фрагмент = створити_пісочницю(з_файлом=False)
+        self.addCleanup(shutil.rmtree, тека)
+        subprocess.run(['git', 'init', '-q'], cwd=тека, check=True)
+        subprocess.run(['git', 'add', 'джерела'], cwd=тека, check=True)
+        дошка, фрагмент = Path(дошка), Path(фрагмент)
+        архів = дошка.parent / 'дошка_архів/застаріле.md'
+        винятки = архів.with_name('залишено.md')
+        рядок = ('| 3 | джерело <!-- дошка: рід=мірило; механізм=інше --> | мала '
+                 '| **ВІДКРИТО** | — | `старий.py` | — |\n')
+        дошка.write_text(ДОШКА_ПОЧАТОК + рядок, encoding='utf-8')
+
+        def згорнути():
+            """Запускає прилад у новому процесі й звіряє код виходу."""
+            р = запустити_python([sys.executable, шлях_приладу], cwd=тека, capture_output=True, text=True)
+            self.assertEqual(р.returncode, 0, р.stderr)
+
+        згорнути()
+        self.assertIn(рядок, архів.read_text(encoding='utf-8'))
+        фрагмент.parent.mkdir()
+        фрагмент.write_text('стан! 3: **ВІДКРИТО** · Ваду відтворено в іншому приладі.\n', encoding='utf-8')
+        згорнути()
+        повернений = рядок.replace('**ВІДКРИТО**', '**ВІДКРИТО** · Ваду відтворено в іншому приладі.')
+        self.assertIn(повернений, дошка.read_text(encoding='utf-8'))
+        self.assertFalse(фрагмент.exists())
+        self.assertNotIn('| 3 |', архів.read_text(encoding='utf-8'))
+        згорнути()
+        self.assertIn(повернений, дошка.read_text(encoding='utf-8'))
+        self.assertNotIn('| 3 |', архів.read_text(encoding='utf-8'))
+        self.assertEqual(винятки.read_text(encoding='utf-8').count('- **3.**'), 1)
+
+        фрагмент.write_text('стан 3: **ЗНЯТО** · Підтверджено усунення.\n', encoding='utf-8')
+        згорнути()
+        self.assertNotIn('| 3 |', дошка.read_text(encoding='utf-8'))
+        self.assertIn('- **3.** кінцевий стан: ЗНЯТО', архів.read_text(encoding='utf-8'))
+        self.assertNotIn('- **3.**', винятки.read_text(encoding='utf-8'))
 
 
 if __name__ == '__main__':
