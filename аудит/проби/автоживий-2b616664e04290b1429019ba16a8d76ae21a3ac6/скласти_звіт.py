@@ -46,17 +46,18 @@ def main():
         f"`python аудит/проби/кінець_моделі.py`, rc={runs['кінець_моделі_rc']}. "
         'Після позначки нових сцен не запускали.', '',
         '## Що записано', '',
-        '| Сцена | rc | Час, с | Обмінів | Завершальна подія | Доказ |',
-        '|---|---:|---:|---:|---|---|',
+        '| Сцена | rc | Час, с | Обмінів | Завершальна подія | Запис доведено | Доказ |',
+        '|---|---:|---:|---:|---|---|---|',
     ]
     for scene in plan['scenes']:
         item = by_scene.get(scene)
         if not item:
-            lines.append(f'| {scene} | — | — | — | Нема завершеного запису | — |')
+            lines.append(f'| {scene} | — | — | — | Нема завершеного запису | ні | — |')
             continue
         event = str(item['подія']).replace('|', '¦')
+        proof = 'так' if item['доведено'] else 'ні: ' + '; '.join(item.get('чому_не_доведено', []))
         lines.append(f"| {scene} | {item['rc']} | {item['секунд']} | {len(item['обміни'])} | {event} | "
-                     f"{link(scene)}, {link(scene, 'результат.json')}, {link(scene, 'знімки/доказ.json')} |")
+                     f"{proof} | {link(scene)}, {link(scene, 'результат.json')}, {link(scene, 'знімки/доказ.json')} |")
     lines += ['', 'Сирі запити й відповіді кожного кроку — `<сцена>/VIDPOVIDI/обмін/*.json`; '
               'повний перелік HTTP, моделей, `finish`, витрат токенів, причин повторів і червоних рядків '
               'зібрано без зміни записів у [факти.json](факти.json).', '',
@@ -117,6 +118,9 @@ def main():
             elif scene == 'ж3_театр_таксі_підбор' and question['pr'] == 5188:
                 observation = 'Режим завершився rc=0; у картці нагода «не обрано», час «не вказано», місце порожнє. '
                 observation += f"{link(scene)}, рядки 39–40; not JSON у сирому обміні."
+            elif scene == 'ж1_робота_дощ_замша' and question['pr'] in (5117, 5122):
+                observation = 'Картки рук 1–2: речей 0, описів немає; обидві «Цей образ не вийшов». '
+                observation += f"{link(scene, 'знімки/картки.txt')}, {link(scene)}."
             elif item:
                 observation = f"{item['подія']}; {link(scene)}, {link(scene, 'результат.json')}."
             else:
