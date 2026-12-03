@@ -54,11 +54,12 @@ with open(Т / "проєкт_коду.yaml", encoding="utf-8") as _ф:
            "size and finish; lining, insulation, rain protection and the season when the shop names them, saying "
            "that these are the shop's words. Describe only this item, not what it is worn or shown with, and do not "
            "mention other garments in the photo even to say that they are not part of the item. Write only what the "
-           "photos show or the shop says; where they disagree, say what each one shows. Do not judge how dressy or "
-           "how warm the item is and do not name occasions or dress codes, even when the shop does: those are "
-           "recorded separately (the season, lining and insulation the shop names stay). Do not mention "
-           "field names, codes or how you filled them; no advice on how to wear it, no guesses about what is not "
-           "shown. Four to seven sentences.")
+           "photos show or the shop says; where they disagree, say what each one shows. Write only physical facts and "
+           "the shop's statements about material, composition, construction, size, season, lining and insulation: "
+           "everything else the shop says (how dressy, smart or casual it is, when or where to wear it) is "
+           "recorded separately, so skip it without a word, and do not remark on what the shop does not say. Do "
+           "not mention field names, codes or how you filled them; no advice on how to wear it, no guesses about what is "
+           "not shown. Four to seven sentences.")
 
 # Стислий рядок: порядок полів, частини складених полів у рядку, звичні значення частин (у рядок не йдуть) і шаблони.
 # Порядок: що це → як сидить на тілі → з чого й як виглядає поверхня → оздоба → взуття, сумка, прикраса → тепло й нагода.
