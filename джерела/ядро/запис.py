@@ -58,6 +58,19 @@ def місця_виду(вид):
     return tuple(м for м, з in ПОЛЯ["kind"]["значення"]["за_місцем"].items() if вид in з["коди"])
 
 
+def зведений_вид(вид):
+    """Вид від моделі → код виду словника чи None: код він сам; назва, яку покриває один код того самого місця
+    (`поля.kind.значення.синоніми` у `дані/мітки_речі.json`: `pumps` → `shoes`, `jeans` → `trousers`), — його код (регістр
+    і пробіли не міняють змісту); решта — None. Єдине місце, де синонім виду зводиться до коду."""
+    if not isinstance(вид, str):
+        return None
+    сп = ПОЛЯ["kind"]["значення"]
+    ім = "_".join(вид.lower().replace("-", " ").split())
+    if any(ім in з["коди"] for з in сп["за_місцем"].values()):
+        return ім
+    return сп.get("синоніми", {}).get(ім)
+
+
 # ---------------------------------------------------------------- підказка
 СИСТЕМНИЙ = ("You write the code record of one clothing or accessory item from a Ukrainian online shop for a styling "
              "app. The code is read by a program: every value must be one of the codes listed for its field. "
@@ -248,9 +261,10 @@ def _одне(сп, в, місце):
     """Одне значення без станів → значення коду; поза визначенням — `_Поза`."""
     if "за_місцем" in сп:
         # Вид іншого місця — теж код: за ним `записати` дає речі ще один прохід карткою її місця.
-        if not any(в in з["коди"] for з in сп["за_місцем"].values()):
+        вид = зведений_вид(в)
+        if вид is None:
             raise _Поза(f"{в!r} поза видами всіх місць")
-        return в
+        return вид
     if "шкала" in сп:
         return _шкала(сп, в)
     if "коди" in сп:
@@ -292,13 +306,16 @@ def _обʼєкт(сп, в, місце):
 
 def _колір(в):
     from . import відтінки
+    if isinstance(в, dict) and set(в) == {"list"} and isinstance(в["list"], list):
+        в = в["list"]  # список кольору в зайвій обгортці: форма інша, значення те саме
     пункти = в if isinstance(в, list) else [в]
     відп = [{"код": x.get("shade"), "частка": x.get("share")} if isinstance(x, dict) else {"код": x, "частка": None}
             for x in пункти]
     if all(x["частка"] is None for x in відп):
-        if any(x["код"] not in відтінки.КОДИ for x in відп) or len({x["код"] for x in відп}) != len(відп):
+        блоки = [відтінки.блок(x["код"]) for x in відп]
+        if None in блоки or len({відтінки.нормалізувати(x["код"]) for x in відп}) != len(відп):
             raise _Поза(f"коди відтінку поза словником чи двічі: {в!r}")
-        return [{"shade": x["код"]} for x in відп]
+        return [{"shade": б} for б in dict.fromkeys(блоки)]
     мітка, збій = відтінки.перевірити({"в": відп}, "фото")
     if збій:
         raise _Поза(збій)
@@ -308,12 +325,13 @@ def _колір(в):
 def _частина_комплекту(в):
     if not isinstance(в, dict) or not isinstance(в.get("kind"), str):
         raise _Поза(f"частина комплекту — об'єкт із «kind», а не {в!r}")
-    місця = місця_виду(в["kind"])
+    вид = зведений_вид(в["kind"])
+    місця = місця_виду(вид) if вид else ()
     місце = в.get("slot") if в.get("slot") in місця else місця[0] if len(місця) == 1 else None
     if місце is None:
         raise _Поза(f"вид частини {в['kind']!r} поза видами місць")
     код, збої = {}, []
-    for поле, x in в.items():
+    for поле, x in {**в, "kind": вид}.items():
         if поле == "slot":
             continue
         значення, збій = поле_запису(поле, x, місце)
