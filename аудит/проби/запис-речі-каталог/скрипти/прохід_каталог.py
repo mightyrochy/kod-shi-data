@@ -267,6 +267,7 @@ def головна():
     а.add_argument("--паралельно", type=int, default=12)
     а.add_argument("--сорок", action="store_true", help="лише 40 речей огляду (`приклади.yaml`)")
     а.add_argument("--сире", action="store_true", help="сирі відповіді моделі — `<стан>/сире.jsonl` (не в гілку)")
+    а.add_argument("--ід-файл", default="", help="лише речі з цього файлу (id рядка на рядок): повторне читання відібраних записів")
     а.add_argument("--гілка-стану", default="")
     а.add_argument("--відновити", action="store_true")
     а.add_argument("--частина", type=int, default=1000)
@@ -312,6 +313,11 @@ def головна():
                                                        encoding="utf-8"))]
         чергу = [п for п in черга_всіх if п["ід_v1"] in сорок]
         print(f"сорок речей огляду, у пулі з них {len(чергу)}", flush=True)
+
+    if арг.ід_файл:
+        відібрані = {л.strip() for л in open(арг.ід_файл, encoding="utf-8") if л.strip()}
+        чергу = [п for п in чергу if п["ід"] in відібрані]
+        print(f"відібрано {len(відібрані)} речей, у пулі з них {len(чергу)}", flush=True)
 
     картки = {}
     черга = []

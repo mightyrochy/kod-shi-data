@@ -90,9 +90,13 @@ class СинонімиРеєстру(unittest.TestCase):
     def test_синонім_дає_код_блоку(self):
         for назва, блок in (("light_grayish_blue", "pale_blue"), ("very_dark_brown", "dark_brown"),
                             ("very_dark_reddish_brown", "dark_reddish_brown"), ("very_dark_blue", "dark_blue"),
-                            ("very_dark_purplish_blue", "dark_purplish_blue"), ("light_grayish_yellow", "pale_yellow")):
+                            ("very_dark_purplish_blue", "dark_purplish_blue")):
             значення, збій = self.колір([{"shade": назва, "share": 1}])
             self.assertEqual((значення, збій), ([{"shade": блок, "share": 1}], None), назва)
+
+    def test_пара_без_синоніма_бо_модель_називає_нею_і_білі_й_сірі_речі_невідомо(self):
+        значення, збій = self.колір([{"shade": "light_grayish_yellow", "share": 1}])
+        self.assertEqual((значення, збій is not None), (НЕВІДОМО, True))
 
     def test_блок_реєстру_лишається_собою_а_форма_назви_не_міняє_змісту(self):
         self.assertEqual(self.колір([{"shade": "dark_blue", "share": 1}])[0], [{"shade": "dark_blue", "share": 1}])
