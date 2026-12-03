@@ -1305,6 +1305,17 @@ async function кадрБазою(url, сире, облік){
     return кадр.url;
   } catch (е) { return втрата('отримання/декодування ' + String((е.cause && е.cause.code) || е.message).slice(0, 80)); }
 }
+/* Виклик іде до тієї моделі, яку назвав запит продукту (`тіло.model`); стенд моделі за видом підказки не вгадує
+   (наряд Стенд-розмова-модель-запиту, рядок 17632). `MODEL_MOVA` лишається лише для запитів, які продукт сам
+   адресує їй; без `MODEL` у LM Studio йдуть лише такі запити, а решта — у заглушку. */
+function модельЗапиту(тіло){
+  const м = тіло && typeof тіло.model === 'string' ? тіло.model.trim() : '';
+  const мовний = !!(МОДЕЛЬ_МОВИ_СТЕНДУ && !ШАР_ВИМКНЕНО && м === МОДЕЛЬ_МОВИ_СТЕНДУ);
+  if (мовний) return {модель: МОДЕЛЬ_МОВИ_СТЕНДУ, мовний: true};
+  if (КЛОД_ШВОМ) return {модель: МОДЕЛЬ_ЖИВА, мовний: false};
+  if (!МОДЕЛЬ_ЖИВА) return {модель: null, мовний: false};
+  return {модель: м || МОДЕЛЬ_ЖИВА, мовний: false};
+}
 async function живоюМоделлю(тіло, тип, держак){
   let фотоНеДійшло = 0; /* локально: виклики йдуть паралельно, глобальний лічильник їх мішав (КАДР-870) */
   const кадри = [];
@@ -1312,8 +1323,9 @@ async function живоюМоделлю(тіло, тип, держак){
     тіло = Object.assign({}, тіло, {messages: (тіло.messages || []).map(м => Object.assign({}, м,
       {content: Array.isArray(м.content) ? м.content.map(б => б.type === 'text' ? Object.assign({}, б, {text: правилаРеченнями(б.text || '')}) : б)
                                          : правилаРеченнями(String(м.content == null ? '' : м.content))}))});
+  const вибір = модельЗапиту(тіло);
   /* ZHYVA=… — інший транспорт, той самий шов і той самий журнал (наряд Ж-1) */
-  if (КЛОД_ШВОМ) return клодомCLI(тіло, тип);
+  if (КЛОД_ШВОМ && !вибір.мовний) return клодомCLI(тіло, тип);
   const повідомлення = [];
   for (const м of (тіло.messages || [])){
     if (!Array.isArray(м.content)){
@@ -1335,11 +1347,10 @@ async function живоюМоделлю(тіло, тип, держак){
     }
     повідомлення.push({role: м.role === 'assistant' ? 'assistant' : 'user', content: зміст});
   }
-  const мовний = /^мовний шар/.test(тип) && !!МОДЕЛЬ_МОВИ_СТЕНДУ && !ШАР_ВИМКНЕНО;
-  const запит = {model: мовний ? МОДЕЛЬ_МОВИ_СТЕНДУ : МОДЕЛЬ_ЖИВА, messages: повідомлення,
+  const запит = {model: вибір.модель, messages: повідомлення,
                  max_tokens: тіло.max_tokens || 4000, stream: false};
   /* Рядок 4108: температуру й сід мовної моделі веде `вибірка_запиту.js` (сід стенда доходить до MODEL_MOVA) */
-  Object.assign(запит, ВИБІРКА_ЗАПИТУ(тіло, мовний, {сід: СІД, темп: ТЕМПЕРАТУРА, темпМови: ТЕМПЕРАТУРА_МОВИ}));
+  Object.assign(запит, ВИБІРКА_ЗАПИТУ(тіло, вибір.мовний, {сід: СІД, темп: ТЕМПЕРАТУРА, темпМови: ТЕМПЕРАТУРА_МОВИ}));
   if (!process.env.THINK) запит.reasoning_effort = 'none';
   if (тіло.response_format) запит.response_format = тіло.response_format;
   else if (process.env.JSON_MODE && ЧЕКАЄ_JSON(тип)) запит.response_format = {type: 'json_object'};
@@ -3087,9 +3098,9 @@ function підсумокМоделі(){
       return route.fulfill({status: р.статус, contentType: 'application/json', headers: переслати, body: р.сире});
     }
     /* ── ЖИВА ЛОКАЛЬНА МОДЕЛЬ (MODEL=…): заглушка не викликається зовсім ─────
-       Виклик мовного шару йде живим і без MODEL, коли задано MODEL_MOVA (25.09.2026). */
-    const живийШар = !!(МОДЕЛЬ_МОВИ_СТЕНДУ && !ШАР_ВИМКНЕНО && /^мовний шар/.test(типПромпту(текст)));
-    if (МОДЕЛЬ_ЖИВА || живийШар){
+       Виклик мовного шару йде живим і без MODEL, коли продукт адресує його MODEL_MOVA (25.09.2026; 03.12). */
+    const вибірМоделі = модельЗапиту(тіло);
+    if (вибірМоделі.модель){
       const тип = типПромпту(текст);
       const н = промпти.push({тип, довжина: текст.length, фото, json: (() => { try { JSON.parse(безХвостаПовтору(текст)); return true; } catch (_) { return false; } })()});
       /* сюди приміряння доходить лише без COMFY — вище воно вже пішло в ComfyUI */
@@ -3120,10 +3131,10 @@ function підсумокМоделі(){
         + (р.помилка ? ' · ' + р.помилка.slice(0, 200) : ''));
       if (р.статус !== 200)
         return route.fulfill({status: р.статус, contentType: 'application/json',
-          headers: {'x-model': (живийШар ? МОДЕЛЬ_МОВИ_СТЕНДУ : МОДЕЛЬ_ЖИВА)},
+          headers: {'x-model': вибірМоделі.модель},
           body: JSON.stringify({error: {message: р.помилка || 'модель не відповіла'}})});
       return route.fulfill({status: 200, contentType: 'application/json',
-        headers: {'x-model': ((/^мовний шар/.test(тип) && МОДЕЛЬ_МОВИ_СТЕНДУ) ? МОДЕЛЬ_МОВИ_СТЕНДУ : МОДЕЛЬ_ЖИВА),
+        headers: {'x-model': вибірМоделі.модель,
                   ...(фото ? {'x-images-dropped': String(р.дропи || 0)} : {})},
         body: JSON.stringify({content: [{type: 'text', text: р.текст}],
                               usage: {input_tokens: р.вхід, output_tokens: р.вихід},
