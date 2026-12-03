@@ -19,14 +19,17 @@ def факти(scene):
     folder = OUT / scene
     result = прочитати(folder / 'результат.json')
     log = (folder / 'лог.txt').read_text(encoding='utf-8')
-    evidence = прочитати(folder / 'знімки/доказ.json')
+    evidence_path = folder / 'знімки/доказ.json'
+    evidence = прочитати(evidence_path) if evidence_path.exists() else {
+        'подія': 'немає доказу завершення стенда', 'вердикт': {'доведено': False}}
     calls = []
     for path in sorted((folder / 'VIDPOVIDI/обмін').glob('*.json')):
         item = прочитати(path)
         request, response = item['запит'], item['відповідь']
         body = json.loads(response['body'])
         text = texts(body.get('content', []))
-        call = {'файл': str(path.relative_to(OUT)), 'модель': request.get('model'),
+        call = {'файл': str(path.relative_to(OUT)), 'модель_запиту': request.get('model'),
+                'модель': response.get('headers', {}).get('x-model', request.get('model')),
                 'http': response.get('status'), 'finish': body.get('stop_reason'),
                 'usage': body.get('usage'), 'початок_відповіді': text[:160]}
         try:
@@ -44,8 +47,13 @@ def факти(scene):
             if isinstance(payload, dict) and payload.get('retry'):
                 call['причина_повтору'] = payload['retry']
         calls.append(call)
+    output_path = folder / 'знімки/вихід_збору_seed3.json'
+    output = прочитати(output_path) if output_path.exists() else None
     return {'сцена': scene, 'rc': result.get('rc'), 'секунд': result.get('секунд'),
             'подія': evidence.get('подія'), 'доведено': evidence.get('вердикт', {}).get('доведено'),
+            'вихід_збору': output,
+            'час_карток_з_логу': [line.strip() for line in log.splitlines()
+                                if 'картка за ' in line or line.startswith('2. збирання')],
             'червоні_звірки': [{'рядок': number, 'текст': line.strip()}
                               for number, line in enumerate(log.splitlines(), 1) if line.lstrip().startswith('✗')],
             'знімки_образів': [str(p.relative_to(OUT)) for p in (folder / 'знімки').glob('ekran_obrazy_povnyi_*.png')],
