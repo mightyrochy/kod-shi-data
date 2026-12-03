@@ -946,12 +946,25 @@ function Set-MarkerWait($M, [long]$Until, [hashtable]$Extra) {
     $n
 }
 
+function Set-NetworkWait($M, [hashtable]$Resume = @{}) {
+    <# Обрив мережі посеред прогону: позначка чекає інтервал проходу (Get-PollSeconds, «спільна межа очікування мережі»),
+    спроба не спалена, лічильник retakes і межа MaxRetakes — ті самі, що в квоти. Без мережі прохід обривається на git fetch,
+    тож під час відключення повторів нема. Одне чекання для обох смуг (claude_run.ps1, gemini_run.ps1); $Resume —
+    продовження (Get-WaitResume). Повертає число повернень чи $null понад межу. #>
+    Set-MarkerWait $M ([DateTimeOffset]::UtcNow.ToUnixTimeSeconds() + (Get-PollSeconds)) (@{ retake = $true; group = 'NETWORK' } + $Resume)
+}
+
 function Get-WaitResume($Wait) {
     <# Продовження попередньої спроби з чекання позначки (об'єкт `WAIT {…}`, $null — нема): `head` — голова гілки, з якої
     почне повтор, `base` — основа доставки, від якої рахують зроблене (main, опублікована гілка чи злиття main обгорткою:
     те, що є поза клоном або не є роботою агента). Кожне чекання переносить обидва разом: повтор, що рахував від своєї
-    голови, не публікував коміти попередньої спроби, а чекання без голови починало з origin і губило їх. #>
-    @{ head = [string](Get-JsonProp $Wait 'head'); base = [string](Get-JsonProp $Wait 'base') }
+    голови, не публікував коміти попередньої спроби, а чекання без голови починало з origin і губило їх.
+    `run` і `conversation` — прогін, чию копію задачі з незакоміченою роботою лишило чекання мережі, і розмова рушія в
+    ній (gemini_run.ps1, Enter-RunNetworkWait): повтор іде тим самим прогоном у тій самій копії й розмові; копію, поки на
+    неї вказує стан WAIT, не прибирає Clear-TaskCopies. #>
+    $r = @{ head = [string](Get-JsonProp $Wait 'head'); base = [string](Get-JsonProp $Wait 'base') }
+    foreach ($k in @('run', 'conversation')) { $v = [string](Get-JsonProp $Wait $k); if ($v) { $r[$k] = $v } }
+    $r
 }
 
 function Clear-UnstartedClaim([string]$StatePath) {
@@ -2009,17 +2022,35 @@ function Get-TaskDirText([string]$TaskDir) {
     "Після кінця прогону обгортка теку прибирає: лишається лише закомічене."
 }
 
-function Close-TaskCopy([string[]]$Delivered) {
+function Close-TaskCopy([string[]]$Delivered, [string]$Hold = '') {
     <# Після доставки: $RepoDir і TEMP/TMP — як до копії, зміни спільного конфігу клону нарядом — у журнал
     (Write-CloneConfigChange), копія — геть (Remove-TaskCopy; $Delivered — доставлене понад віддалені гілки). Повертає
-    шлях теки, що лишилась із недоставленими комітами, або ''. #>
+    шлях теки, що лишилась із недоставленими комітами, або ''. $Hold — причина, з якою копію чекає повтор того самого
+    прогону (чекання мережі, стан WAIT з `run`): копія лишається з незакоміченим (Hold-TaskCopy -Waiting). #>
     $c = $script:TaskCopy
     if ($null -eq $c) { return '' }
     $script:TaskCopy = $null
     Set-Variable -Scope Script -Name RepoDir -Value $c.Clone
     $env:TEMP = $c.Temp; $env:TMP = $c.Tmp
     if ($null -ne $c.Config) { Write-CloneConfigChange $c.Config $c.Clone }
+    if ($Hold) { return (Hold-TaskCopy $c.Dir $Hold -Waiting) }
     Remove-TaskCopy $c.Dir $Delivered
+}
+
+function Use-TaskCopy([string]$Dir, [string]$Base) {
+    <# Копія задачі, яку лишило чекання мережі (Close-TaskCopy -Hold), знову робоча: $RepoDir, TEMP і TMP — як після
+    New-TaskCopy, закриває Close-TaskCopy. Лише коли в копії є git і $Base (основа доставки першої спроби) — предок її
+    голови. Повертає шлях копії чи '' (тоді повтор іде новою копією). #>
+    $repo = Join-Path $Dir 'repo'
+    if (-not (Test-Path -LiteralPath (Join-Path $repo '.git'))) { return '' }
+    if ($Base -cnotmatch '^[0-9a-f]{40}$' -or (Invoke-Git @('merge-base', '--is-ancestor', $Base, 'HEAD') -AllowFail -Dir $repo).Code -ne 0) { return '' }
+    $tmp = Join-Path $Dir 'tmp'
+    [void][IO.Directory]::CreateDirectory($tmp)
+    $script:TaskCopy = @{ Dir = $Dir; Clone = $RepoDir; Temp = $env:TEMP; Tmp = $env:TMP; Config = (Get-CloneConfig $RepoDir 'до') }
+    Set-Variable -Scope Script -Name RepoDir -Value $repo
+    $env:TEMP = $tmp; $env:TMP = $tmp
+    Write-Log "копія задачі $repo знову робоча: повтор того самого прогону"
+    $repo
 }
 
 function Reset-TreeAcl([string]$Dir) {
@@ -2034,9 +2065,11 @@ function Reset-TreeAcl([string]$Dir) {
     } catch { $false }
 }
 
-function Hold-TaskCopy([string]$Dir, [string]$Why) {
+function Hold-TaskCopy([string]$Dir, [string]$Why, [switch]$Waiting) {
     <# Тека задачі лишається для відновлення: голову копії відв'язано від гілки, `kept.txt` з причиною (Clear-TaskCopies
-    такі теки не чіпає), рядок журналу; повертає шлях теки. Копії нема — лише рядок журналу.
+    такі теки не чіпає), рядок журналу; повертає шлях теки. Копії нема — лише рядок журналу. -Waiting — копію чекає повтор
+    того самого прогону: `kept.txt` нема, від прибирання її береже стан WAIT (Clear-TaskCopies), а після повтору її
+    прибирають як звичайну.
 
     Відв'язка — `update-ref --no-deref HEAD`, а не `checkout --detach`: той бере замок індексу, а копію утримують саме тоді,
     коли її git міг лишитися посеред роботи (записане не закомічено). Гілка наряду спільна для всіх копій клону: копія на
@@ -2048,7 +2081,7 @@ function Hold-TaskCopy([string]$Dir, [string]$Why) {
             $r = $(if ($head.Code -eq 0) { Invoke-Git @('update-ref', '--no-deref', '-m', 'обгортка: копію утримано', 'HEAD', $head.Out.Trim()) -AllowFail -Dir $repo } else { $head })
             if ($r.Code -ne 0) { Write-Log "копія задачі ${Dir}: голову не відв'язано від гілки — код $($r.Code): $(ConvertTo-NoteText $r.Err)" }
         }
-        try { [IO.File]::WriteAllText((Join-Path $Dir 'kept.txt'), "$Why`n", $script:Utf8) } catch { Write-Log "kept.txt копії ${Dir}: $($_.Exception.Message)" }
+        if (-not $Waiting) { try { [IO.File]::WriteAllText((Join-Path $Dir 'kept.txt'), "$Why`n", $script:Utf8) } catch { Write-Log "kept.txt копії ${Dir}: $($_.Exception.Message)" } }
     }
     Write-Log "копія задачі $Dir лишається: $Why"
     $Dir
@@ -2115,8 +2148,9 @@ function Remove-TaskCopy([string]$Dir, [string[]]$Delivered) {
 
 function Clear-TaskCopies([string]$Root, [scriptblock]$Delivered) {
     <# Накопичене під $Root: копії задач і давні робочі копії слотів, яких не тримає зайнятий слот (замок і `copy` у
-    `<слот>.json`) і без `kept.txt`, — геть за Remove-TaskCopy; доставлене копії дає `& $Delivered <ім'я теки>` (ім'я
-    теки задачі — id прогону). Теки читаються до замків: нова копія з'являється вже після запису `<слот>.json`. #>
+    `<слот>.json`) чи чекання мережі (стан WAIT з `run`, Get-WaitResume) і без `kept.txt`, — геть за Remove-TaskCopy;
+    доставлене копії дає `& $Delivered <ім'я теки>` (ім'я теки задачі — id прогону). Теки читаються до замків: нова
+    копія з'являється вже після запису `<слот>.json`. #>
     $dirs = @(Get-ChildItem -LiteralPath $Root -Directory -ErrorAction SilentlyContinue)
     $busy = @{}
     foreach ($l in @(Get-ChildItem -LiteralPath $script:SlotDir -Filter '*.lock' -File -ErrorAction SilentlyContinue)) {
@@ -2127,6 +2161,13 @@ function Clear-TaskCopies([string]$Root, [scriptblock]$Delivered) {
             $copy = [string](Get-JsonProp ((Read-FileText (Join-Path $script:SlotDir "$slot.json")) | ConvertFrom-Json) 'copy')
             if ($copy) { $busy[(Split-Path -Leaf $copy)] = $true }
         } catch { $null = $_ }
+    }
+    $states = Get-Variable -Name StateDir -Scope Script -ValueOnly -ErrorAction SilentlyContinue
+    foreach ($f in @(if ($states) { Get-ChildItem -LiteralPath $states -Filter '*.txt' -File -ErrorAction SilentlyContinue })) {
+        try {
+            $t = Read-FileText $f.FullName
+            if ($t.StartsWith('WAIT {')) { $run = [string](Get-JsonProp ($t.Substring(5) | ConvertFrom-Json) 'run'); if ($run) { $busy[$run] = $true } }
+        } catch { Write-Log "накопичене: стан $($f.Name) не прочитано — $(ConvertTo-NoteText $_.Exception.Message)" }
     }
     foreach ($d in $dirs) {
         if ($busy.ContainsKey($d.Name) -or (Test-Path -LiteralPath (Join-Path $d.FullName 'kept.txt'))) { continue }

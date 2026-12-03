@@ -63,6 +63,25 @@ try {
     $script:EngineAuthHosts['codex'] = $closed
     Check 'codex недосяжний — NETWORK' ((Get-ErrorCode 'Not logged in' 'codex') -ceq 'NETWORK')
 
+    # Обрив мережі за текстом (Test-NetworkFailure) — раніше за квоту: живі тексти agy 01.12 (прогін) і 03.12 (/usage).
+    $script:EngineAuthHosts['agy'] = $open; $script:EngineAuthHosts['codex'] = $open
+    $usageNet = '{"conversation_id":"","status":"ERROR","response":"","error":"/usage failed: retrieving quota summary: failed to retrieve user quota summary: failed to get load code assist response: Post \"https://daily-cloudcode-pa.googleapis.com/v1internal:loadCodeAssist\": dial tcp: lookup daily-cloudcode-pa.googleapis.com: no such host"}'
+    Check '03.12 /usage без DNS — NETWORK, не QUOTA' ((Get-ErrorCode $usageNet) -ceq 'NETWORK')
+    Check '01.12 результат agy «network issue» — NETWORK, не AGY_ERROR' ((Get-ErrorCode 'There was a network issue connecting to the server, please try again.') -ceq 'NETWORK')
+    Check '01.12 stderr agy (dial tcp … no such host) — NETWORK' ((Get-ErrorCode 'AGY_ERROR: {"short_error":"agent executor error: generating and executing: request failed: Post \"https://daily-cloudcode-pa.googleapis.com/v1internal:streamGenerateContent?alt=sse\": dial tcp: lookup daily-cloudcode-pa.googleapis.com: no such host","status":"UNKNOWN","error_code":2,"code_kind":"grpc","retryable":true}') -ceq 'NETWORK')
+    Check 'вхід без вузла, але з текстом мережі — NETWORK без тривоги' ((Get-ErrorCode "authentication required: dial tcp: lookup oauth2.googleapis.com: no such host") -ceq 'NETWORK')
+    Check '429 без ознак мережі — QUOTA' ((Get-ErrorCode '429 RESOURCE_EXHAUSTED: quota exceeded') -ceq 'QUOTA')
+    Check 'збій рушія без ознак мережі — AGY_ERROR' ((Get-ErrorCode 'internal engine failure') -ceq 'AGY_ERROR' -and (Get-ErrorCode 'Get help at https://x.test: quota') -ceq 'QUOTA')
+
+    # Чекання мережі — одне для смуг: інтервал проходу, лічильник retakes, продовження з прогоном і розмовою.
+    $mNet = [pscustomobject]@{ Name = 'gemini-queue/мережа/gemini-4-neon-high/1'; Sha = 'a' * 40 }
+    $t0 = [DateTimeOffset]::UtcNow.ToUnixTimeSeconds()
+    $nNet = Set-NetworkWait $mNet @{ head = ''; base = 'b' * 40; run = '20261201-193255-8a69cf48ad8b'; conversation = 'c-1' }
+    $wNet = (Get-MarkerState $mNet).Wait
+    $rNet = Get-WaitResume $wNet
+    Check 'Set-NetworkWait: WAIT NETWORK на інтервал проходу, повернення 1' ($nNet -eq 1 -and [string]$wNet.group -ceq 'NETWORK' -and [long]$wNet.until - $t0 -ge (Get-PollSeconds) -and [long]$wNet.until - $t0 -le (Get-PollSeconds) + 5)
+    Check 'Get-WaitResume несе прогін і розмову, а без них — лише голову й основу' ($rNet.run -ceq '20261201-193255-8a69cf48ad8b' -and $rNet.conversation -ceq 'c-1' -and $rNet.base -ceq ('b' * 40) -and -not (Get-WaitResume $null).ContainsKey('run'))
+
     # --- claude: шлях наряду (claude_run.ps1), власні визначення — в дочірньому блоці ---
     & {
         . (Join-Path $SourceDir 'claude_run.ps1') -WorkDir "$tmpRoot/cr" -RepoDir $tmpRoot -OutboxDir "$tmpRoot/cbox" -PublishDir "$tmpRoot/pub" -GeminiOutDir "$tmpRoot/gout" -LaneDir "$tmpRoot/lanes" -TmpDir "$tmpRoot/ctmp" -NoStatus
