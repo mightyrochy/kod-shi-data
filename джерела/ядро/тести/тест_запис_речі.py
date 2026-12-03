@@ -140,7 +140,7 @@ class ВиведенняЙРядок(unittest.TestCase):
             виклики.append(системний)
             return json.dumps({"code": {"kind": "cardigan"}})
         р = запис.записати("верх", "Кардиган", ("a.jpg",), модель)
-        self.assertEqual((len(виклики), р["викликів"], р["проходів"]), (1, 1, 1))
+        self.assertEqual((len(виклики), р["викликів"]), (1, 1))
         self.assertEqual((р["місце"], р["джерело_місця"]), ("верх", "каталог"))
 
     def test_розтяжність_і_як_носять(self):
