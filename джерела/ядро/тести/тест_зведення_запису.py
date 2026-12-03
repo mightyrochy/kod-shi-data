@@ -157,5 +157,38 @@ class СинонімиРеєстру(unittest.TestCase):
         self.assertEqual((len(виклики), р["код"]["colour"], р["збої"]), (1, [{"shade": "dark_blue", "share": 1}], []))
 
 
+class ІншіПоля(unittest.TestCase):
+    """Три точні синоніми складу; назва замість об'єкта частин у деталях, оздобі й застібці (рішення 03.12 (12))."""
+
+    def test_синоніми_складу_ведуть_на_код_і_лише_вони(self):
+        ч = запис.ПОЛЯ["fiber"]["значення"]["частини"]["fiber"]
+        self.assertEqual(ч["синоніми"], {"nylon": "polyamide", "spandex": "elastane", "tencel": "lyocell"})
+        for назва, код in ч["синоніми"].items():
+            self.assertNotIn(назва, ч["коди"])
+            self.assertIn(код, ч["коди"])
+        значення, збій = запис.поле_запису("fiber", [{"fiber": "nylon", "share": 80, "part": "shell"},
+                                                       {"fiber": "spandex", "share": 20, "part": "shell"}], "верх")
+        self.assertEqual((збій, [x["fiber"] for x in значення]), (None, ["polyamide", "elastane"]))
+        self.assertEqual(запис.поле_запису("fiber", [{"fiber": "leather", "share": 100, "part": "shell"}], "верх")[0], НЕВІДОМО)
+
+    def test_назва_замість_об_єкта_дає_запис_з_невідомими_частинами(self):
+        for поле, назва in (("details", "pleats"), ("trim", "piping"), ("fastening", "buttons")):
+            головна = next(iter(запис.ПОЛЯ[поле]["значення"]["частини"]))
+            значення, збій = запис.поле_запису(поле, [назва], "верх")
+            self.assertIsNone(збій, (поле, збій))
+            self.assertEqual(значення, [{головна: назва}], поле)
+            self.assertEqual(запис.поле_запису(поле, назва, "верх")[1], None, поле)
+
+    def test_слово_не_свого_поля_лишається_невідомо(self):
+        for поле, назва in (("details", "ribbed"), ("trim", "ruffles"), ("fastening", "ankle")):
+            значення, збій = запис.поле_запису(поле, [назва], "верх")
+            self.assertEqual((значення, збій is not None), (НЕВІДОМО, True), поле)
+
+    def test_назва_замість_об_єкта_лише_там_де_поле_це_дозволяє(self):
+        значення, збій = запис.поле_запису("shop_measurements", ["chest"], "верх")
+        self.assertEqual((значення, збій is not None), (НЕВІДОМО, True))
+        self.assertTrue(all(запис.ПОЛЯ[п]["значення"].get("назва_замість_об'єкта") for п in ("details", "trim", "fastening")))
+
+
 if __name__ == "__main__":
     unittest.main()
