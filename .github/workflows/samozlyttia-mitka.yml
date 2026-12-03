@@ -1,0 +1,33 @@
+# Виняток Actions → Policies для pull_request_target потрібен лише цьому файлу й лише для mightyrochy.
+# SHA береться зі сніпшота labeled (дошка 17101), щоб наступна голова не успадкувала мітку.
+# Після завершення samozlyttia.yml перевіряє свіжі дані PR з API й окремо вирішує, чи зливати.
+name: фіксація мітки самозлиття
+
+on:
+  pull_request_target:
+    branches: [main]
+    types: [labeled]
+
+permissions: {}
+
+jobs:
+  mitka:
+    name: мітка
+    if: >-
+      github.event.label.name == 'злити' &&
+      github.event.sender.login == 'mightyrochy' &&
+      github.event.pull_request.user.login == 'mightyrochy' &&
+      github.event.pull_request.head.repo.full_name == github.repository
+    permissions:
+      statuses: write
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: статус «мітка» на SHA голови
+        env:
+          GH_TOKEN: ${{ github.token }}
+          REPO: ${{ github.repository }}
+          SHA: ${{ github.event.pull_request.head.sha }}
+        run: |
+          gh api -X POST "repos/$REPO/statuses/$SHA" -f state=success \
+            -f context='самозлиття: мітка «злити»' -f description='мітка поставлена на цю голову'

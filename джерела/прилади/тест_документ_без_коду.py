@@ -509,8 +509,8 @@ def групи_з_yml(шлях=".github/workflows/samozlyttia.yml"):
         if к and "${{" in к.group(1):
             raise AssertionError(f"{ім_я}: група з виразом — модель її не обчислює: {к.group(1)}")
         jobs[ім_я] = (к.group(1).strip(), к.group(2) == "true") if к else None
-        у = re.search(r"^    if: (.+)$", блок, re.MULTILINE)
-        умови[ім_я] = у.group(1).strip() if у else ""
+        у = re.search(r"^    if: (?:>-\n((?: {6}[^\n]+\n?)+)|(.+)$)", блок, re.MULTILINE)
+        умови[ім_я] = " ".join((у.group(1) or у.group(2)).split()) if у else ""
     return (процесу.group(1).strip() if процесу else None), jobs, умови
 
 
@@ -766,7 +766,7 @@ class Мітка(unittest.TestCase):
         # Запуски CI GitHub створює із запізненням — ПІСЛЯ мітки (#4716, дошка 17101): мірилом вони не є.
         for з in п["запуски"]:
             з["created_at"] = "2026-11-25T10:05:02Z"
-        # job `мітка` (samozlyttia.yml) ставить на SHA голови статус у момент `labeled`
+        # job `мітка` (samozlyttia-mitka.yml) ставить на SHA голови статус у момент `labeled`
         п["статуси"] = [{"context": д.КОНТЕКСТ_МІТКИ, "state": "success", "creator": {"login": д.БОТ},
                          "created_at": "2026-11-25T10:05:03Z"}] + п["статуси"]
         п["зараз"] = datetime.datetime(2026, 11, 25, 10, 6, tzinfo=datetime.timezone.utc)
@@ -958,57 +958,41 @@ class Мітка(unittest.TestCase):
 
 
 class МіткаБезпека(unittest.TestCase):
-    """`pull_request_target` типу `labeled` запускає прилад з `main`: коду гілки PR крок не бере й не виконує."""
+    """Виняток для `pull_request_target` дає лише запис статусу. Рішення злиття приймає прилад з main."""
 
-    def test_безпека_workflow(self):
-        with open(os.path.join(КОРІНЬ, ".github/workflows/samozlyttia.yml"), encoding="utf-8") as ф:
-            текст = ф.read()
-        код = "\n".join(р for р in текст.splitlines() if not р.lstrip().startswith("#"))
-        self.assertRegex(код, r"(?m)^  pull_request_target:\n    branches: \[main\]\n    types: \[labeled, ready_for_review\]$")
-        self.assertNotRegex(код, r"(?m)^\s+ref:", "checkout без ref — лише main, не гілка PR")
-        мітка = код.split("  mitka:", 1)[1].split("  rishennia:", 1)[0]
-        решта = код.replace(мітка, "")
-        self.assertNotIn("pull_request.head", решта, "SHA зі сніпшота події — лише в job фіксації мітки")
+    def test_безпека_фіксації_мітки(self):
+        with open(os.path.join(КОРІНЬ, ".github/workflows/samozlyttia-mitka.yml"), encoding="utf-8") as ф:
+            код = "\n".join(р for р in ф.read().splitlines() if not р.lstrip().startswith("#"))
+        self.assertRegex(код, r"(?m)^  pull_request_target:\n    branches: \[main\]\n    types: \[labeled\]$")
+        self.assertIn("\npermissions: {}\n", код)
+        мітка = код.split("\njobs:\n", 1)[1]
+        self.assertEqual(re.findall(r"(?m)^  (\w+):$", мітка), ["mitka"])
         self.assertIn("SHA: ${{ github.event.pull_request.head.sha }}", мітка)
-        self.assertNotIn("checkout", мітка, "job фіксації мітки коду не бере")
-        self.assertRegex(мітка, r"(?m)^      statuses: write$")
-        self.assertNotRegex(мітка, r"(?m)^      (contents|pull-requests|issues): ")
+        self.assertNotRegex(мітка, r"(?m)^\s+uses:", "job фіксації мітки коду не бере")
+        self.assertEqual(re.findall(r"(?m)^      ([\w-]+: (?:read|write))$", мітка), ["statuses: write"])
+        self.assertIn("github.event.label.name == 'злити'", мітка)
         self.assertIn("github.event.sender.login == 'mightyrochy'", мітка, "статус — лише за міткою власника")
+        self.assertIn("github.event.pull_request.user.login == 'mightyrochy'", мітка)
+        self.assertIn("github.event.pull_request.head.repo.full_name == github.repository", мітка)
         self.assertNotIn("${{", мітка.split("run: |", 1)[1], "значення PR — через env, не в тексті команди")
+        self.assertNotIn("workflow_dispatch", код)
+
+    def test_фіксація_мітки_будить_рішення(self):
+        with open(os.path.join(КОРІНЬ, ".github/workflows/samozlyttia.yml"), encoding="utf-8") as ф:
+            код = "\n".join(р for р in ф.read().splitlines() if not р.lstrip().startswith("#"))
+        self.assertRegex(код, r"(?m)^  workflow_run:\n    workflows: \[.*фіксація мітки самозлиття.*\]\n    types: \[completed\]$")
+        self.assertNotIn("  pull_request_target:", код)
+        self.assertNotRegex(код, r"(?m)^\s+ref:", "checkout без ref — лише main, не гілка PR")
+        self.assertNotIn("pull_request.head", код)
         self.assertNotIn("workflow_dispatch", код)
         self.assertNotIn("auto-merge", код.lower())
         рішення = код.split("  rishennia:", 1)[1].split("  zlyttia:", 1)[0]
-        self.assertNotRegex(рішення, r"(?m)^      (contents|pull-requests|issues): write", "запис — лише в job злиття")
-        self.assertIn("github.event.label.name == 'злити'", рішення)
-
-    def test_пропуск_предка_не_тягнеться_ланцюгом(self):
-        """Доробка #4718: пропущений job пропускає залежні, якщо вони без функції статусу (неявний `success()`).
-        `мітка` іде на кожній події, умова — на кроці, тож `рішення` → `злиття` → `збірка` не успадковують пропуск:
-        документ без мітки (подія `workflow_run`) зливається, мічена голова, чий CI закінчився після мітки, теж."""
-        _, jobs, умови = групи_з_yml()
-        self.assertEqual(умови["mitka"], "", "job `мітка` без умови: пропуск предка тягнувся б ланцюгом")
-        with open(os.path.join(КОРІНЬ, ".github/workflows/samozlyttia.yml"), encoding="utf-8") as ф:
-            код = "\n".join(р for р in ф.read().splitlines() if not р.lstrip().startswith("#"))
-        блок = код.split("  mitka:", 1)[1].split("  rishennia:", 1)[0]
-        self.assertRegex(блок, r"(?m)^        if: github.event_name == 'pull_request_target' && github.event.label.name == 'злити'"
-                               r" && github.event.sender.login == 'mightyrochy'$")
-        # модель: job запускається, коли всі його `needs` відпрацювали (success) і його `if` істинна
-        def йде(job, подія, мітка):
-            умова = умови[job]
-            if job == "mitka":
-                return True
-            if job == "rishennia":
-                return (подія == "workflow_run") or (подія == "pull_request_target" and мітка)
-            raise AssertionError(job)
-        for подія, мітка in (("workflow_run", False), ("workflow_run", True), ("pull_request_target", True)):
-            self.assertTrue(йде("mitka", подія, мітка))
-            self.assertTrue(йде("rishennia", подія, мітка), (подія, мітка))
-        self.assertNotIn("always()", код)
-        self.assertNotIn("cancelled()", код)
-        self.assertIn("needs: mitka", код)
-        # рядок умови `рішення` — на події workflow_run із pull_request (документ без мітки) і на labeled
-        self.assertIn("github.event.workflow_run.event == 'pull_request'", умови["rishennia"])
-        self.assertIn("github.event_name == 'pull_request_target' && github.event.label.name == 'злити'", умови["rishennia"])
+        self.assertNotIn("needs:", рішення, "рішення без мітки не чекають job фіксації")
+        self.assertNotRegex(рішення, r"(?m)^      (contents|pull-requests|issues|statuses): write")
+        self.assertRegex(рішення, r"\(github.event.workflow_run.name == 'фіксація мітки самозлиття' &&\s+"
+                         r"github.event.workflow_run.event == 'pull_request_target' &&\s+"
+                         r"github.event.workflow_run.conclusion == 'success'\)")
+        self.assertIn("github.event.workflow_run.event == 'pull_request'", рішення)
 
     def test_збірка_після_злиття_коду(self):
         """Злиття токеном CI викликає збірку на `pislia`, а обидві копії бази беруть спільний SHA."""
@@ -1421,7 +1405,11 @@ class Код(unittest.TestCase):
             self.assertIn(f"  {подія}:\n    types: [{тип}", сигнал)
             self.assertIn(f"github.event.workflow_run.event == '{подія}'", процес)
         self.assertRegex(процес, r"(?m)^    workflows: \[.*рецензія для самозлиття\]$")
-        self.assertIn("github.event.action == 'ready_for_review'", процес)
+        with open(os.path.join(тека, "zhyvyi-ryadok.yml"), encoding="utf-8") as ф:
+            рядок = ф.read()
+        self.assertRegex(рядок, r"(?m)^  pull_request:\n    branches: \[main\]\n    types: \[.*ready_for_review\]$")
+        self.assertRegex(процес, r"(?m)^    workflows: \[.*рядок ЖИВИЙ ПІСЛЯ у тілі PR.*\]$")
+        self.assertIn("github.event.workflow_run.event == 'pull_request'", процес)
 
 
 class Самоперевірка(unittest.TestCase):
@@ -1478,9 +1466,11 @@ class СкасованеЗлиття(unittest.TestCase):
         self.assertFalse(так, чому)
         self.assertIn("«злиття»: cancelled", чому)
 
-    def test_імена_job_збігаються_з_процесом(self):
-        with open(os.path.join(КОРІНЬ, ".github/workflows/samozlyttia.yml"), encoding="utf-8") as ф:
-            імена = set(re.findall(r"^    name: (.+)$", ф.read(), re.M))
+    def test_імена_job_збігаються_з_процесами(self):
+        імена = set()
+        for шлях in ("samozlyttia.yml", "samozlyttia-mitka.yml"):
+            with open(os.path.join(КОРІНЬ, ".github/workflows", шлях), encoding="utf-8") as ф:
+                імена.update(re.findall(r"^    name: (.+)$", ф.read(), re.M))
         self.assertEqual(імена, set(д.JOB_САМОЗЛИТТЯ))
 
 
