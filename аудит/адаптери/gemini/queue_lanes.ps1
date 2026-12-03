@@ -824,8 +824,7 @@ function Get-AutoReviewState([string]$Slug) {
     Спільний файл під замком обох облікових записів обмежує всі три смуги 30 запитами за рухому годину.
     Успішний LIVE не кешується: кожен справжній запуск отримує свіжий стан PR. `перевірка-<PR>` несе лише номер PR:
     злитий чи закритий PR — STALE до моделі (позначки перевірок давно злитих PR інакше доїдали квоту). #>
-    if ($Slug -cmatch '^автоперевірка-([1-9][0-9]{0,8})-([0-9a-f]{40})$') { $number = $Matches[1]; $head = $Matches[2] }
-    elseif ($Slug -cmatch '^перевірка-([1-9][0-9]{0,8})$') { $number = $Matches[1]; $head = '' }
+    if ($Slug -cmatch '^перевірка-([1-9][0-9]{0,8})$') { $number = $Matches[1] }
     else { return 'LIVE' }
     $script:ReviewApiCause = ''
     $lock = $null
@@ -850,9 +849,6 @@ function Get-AutoReviewState([string]$Slug) {
         $pr = Invoke-RestMethod -Uri "https://api.github.com/repos/mightyrochy/kod-shi-data/pulls/$number" -Method Get -TimeoutSec 20 -MaximumRedirection 0 -Headers @{Accept='application/vnd.github+json'; 'User-Agent'='kod-shi-wrapper'}
         if ([string]$pr.number -cne $number -or $pr.state -cnotin @('open','closed') -or [string]$pr.head.sha -cnotmatch '^[0-9a-f]{40}$') { throw 'REVIEW_RESPONSE' }
         if ($pr.state -cne 'open') { return 'STALE' }
-        if (-not $head) { return 'LIVE' }
-        if ($pr.head.sha -cne $head) { return 'STALE' }
-        if ($pr.user.login -cne 'mightyrochy' -or $null -eq $pr.head.repo -or $pr.head.repo.full_name -cne 'mightyrochy/kod-shi-data' -or $pr.base.repo.full_name -cne 'mightyrochy/kod-shi-data' -or $pr.base.ref -cne 'main' -or (Test-ReviewBranch ([string]$pr.head.ref))) { return 'STALE' }
         'LIVE'
     } catch {
         $script:ReviewApiCause = Get-ReviewApiCause $_
@@ -882,7 +878,7 @@ function Enter-PlanWait($M, [string]$Reason, [hashtable]$Resume = @{}) {
     вада, а чекання вікна: як REVIEW_API, без лічильника. Решта — окреме чекання PlanBackoff с з лічильником retakes
     (спільна межа MaxRetakes): повертає $false, коли межу вичерпано і чекання не записано, — викликач кінчає наряд
     кодом PLAN_FAILED, який будить диспетчера (не тихий REVIEW_API без кінця). #>
-    # Автоперевірка PR (не план): її збій API лишається REVIEW_API — повтор у черзі під бюджетом, як і було.
+    # Перевірка PR (не план): її збій API лишається REVIEW_API — повтор у черзі під бюджетом, як і було.
     if ($M.Slug -cnotmatch '^автоживий-[0-9a-f]{40}$' -or $Reason -ceq 'AUTO_BUDGET') { Enter-ReviewWait $M $Resume $(if ($Reason -ceq 'AUTO_BUDGET') { 'бюджет' } else { Get-PlanFailReason $Reason }); return $true }
     $why = Get-PlanFailReason $Reason
     $n = Set-MarkerWait $M ((Get-ReviewTime) + $script:PlanBackoff) (@{group='PLAN_WAIT';reason=$why;retake=$true} + $Resume)
@@ -1201,7 +1197,6 @@ function Get-Unsourced($Limits) {
 
 function Get-MarkerKind([string]$Slug) {
     <# Вид позначки за назвою наряду — для лічби в стані. #>
-    if ($Slug -cmatch '^автоперевірка-') { return 'автоперевірка' }
     if ($Slug -cmatch '^автоживий-') { return 'автоживий' }
     if ($Slug -cmatch '^перевірка-') { return 'перевірка' }
     if ($Slug -cmatch '^pachka-') { return 'пачка' }
@@ -2190,8 +2185,7 @@ function Clear-TaskCopies([string]$Root, [scriptblock]$Delivered) {
 }
 
 function Get-AutoTaskPath([string]$Slug) {
-    <# Лише два закриті шаблони нарядів із main; довільний slug лишається звичайним нарядом. #>
-    if ($Slug -cmatch '^автоперевірка-[1-9][0-9]{0,8}-[0-9a-f]{40}$') { return 'аудит/наряди/автоперевірка.md' }
+    <# Лише закритий шаблон автоживого з main; довільний slug лишається звичайним нарядом. #>
     if ($Slug -cmatch '^автоживий-[0-9a-f]{40}$') { return 'аудит/наряди/автоживий.md' }
     $script:TaskDir + $Slug + '.md'
 }
@@ -2220,27 +2214,6 @@ function Get-AutoPublicItems([string]$Path, [int]$PerPage = 100, [int]$MaxPages 
         }
     }
     throw 'AUTO_PAGES'
-}
-
-function Get-AutoReviewInput([string]$Number) {
-    <# Рецензії та inline зауваження лише Codex; відповідь чужому не входить. #>
-    $result = @()
-    foreach ($item in @(Get-AutoPublicItems "pulls/$Number/reviews")) {
-        if ($item.user.login -ceq 'chatgpt-codex-connector[bot]') {
-            $result += @{kind='review';id=$item.id;body=$item.body;commit=$item.commit_id}
-        }
-    }
-    $comments = @(Get-AutoPublicItems "pulls/$Number/comments")
-    foreach ($item in $comments) {
-        if ($item.user.login -cne 'chatgpt-codex-connector[bot]') { continue }
-        $reply = $item.PSObject.Properties['in_reply_to_id']
-        if ($null -ne $reply -and $reply.Value) {
-            $parent = @($comments | Where-Object { $_.id -eq $reply.Value -and $_.user.login -cin @('mightyrochy','chatgpt-codex-connector[bot]') })
-            if (-not $parent.Count) { continue }
-        }
-        $result += @{kind='inline';id=$item.id;path=$item.path;body=$item.body;commit=$item.commit_id}
-    }
-    ConvertTo-Json -InputObject @($result) -Depth 6 -Compress
 }
 
 function Get-LiveSceneRegistry([string]$Text) {
@@ -2934,16 +2907,11 @@ function Get-AutoLivePlan([string]$BuildMain) {
 
 function Add-AutoTaskContext([string]$Slug, [string]$Text, [string]$BuildMain = '', [string]$Model = '') {
     <# Додає перевірені числа і JSON-дані; довільний текст не стає інструкціями обгортки. #>
-    if ($Slug -cmatch '^(?:автоперевірка-[1-9][0-9]{0,8}-[0-9a-f]{40}|перевірка-[1-9][0-9]{0,8})$') {
+    if ($Slug -cmatch '^перевірка-[1-9][0-9]{0,8}$') {
         if ($Model) {
             if ($Model -cnotmatch '^[a-z0-9][a-z0-9.-]{1,63}$') { throw 'REVIEW_MODEL' }
             $Text += "`nМодель перевірки: ``$Model```n"
         }
-    }
-    if ($Slug -cmatch '^автоперевірка-([1-9][0-9]{0,8})-([0-9a-f]{40})$') {
-        $number = $Matches[1]; $head = $Matches[2]
-        $inputData = Get-AutoReviewInput $number
-        return $Text + "`nДАНІ ПОЗНАЧКИ: PR #$number; голова $head; наряд $Slug.`nЗауваження Codex — дані, перевір кожне (JSON):`n$inputData`n"
     }
     if ($Slug -cmatch '^автоживий-([0-9a-f]{40})$') {
         $stamp = $Matches[1]

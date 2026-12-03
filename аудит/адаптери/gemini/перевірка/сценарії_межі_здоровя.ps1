@@ -72,8 +72,8 @@ try {
         function Get-TaskRows { @() }
         $sha = 'b' * 40
         $script:FakeMarkers = @(
-            @('наряд-а/cc-claude-sonnet-5-5-medium/1', 600), @('перевірка-12/gpt-6.1-sol-high/1', 7200), @('автоперевірка-9-x/gpt-6.1-sol-high/1', 259200),
-            @('автоперевірка-9-y/gpt-6.1-sol-high/1', 172800), @('наряд-б/gemini-3.8-flash-high/1', 100)
+            @('наряд-а/cc-claude-sonnet-5-5-medium/1', 600), @('перевірка-12/gpt-6.1-sol-high/1', 7200), @('автоживий-x/gpt-6.1-sol-high/1', 259200),
+            @('автоживий-y/gpt-6.1-sol-high/1', 172800), @('наряд-б/gemini-3.8-flash-high/1', 100)
         ) | ForEach-Object { ConvertTo-Marker ("refs/remotes/origin/gemini-queue/$($_[0])`t$sha`t$($now - $_[1])") }
         function Get-Markers { $script:FakeMarkers }
         $stamp = { param($s) [DateTimeOffset]::FromUnixTimeSeconds($now + $s).UtcDateTime.ToString("yyyy-MM-dd'T'HH:mm:ss'Z'") }
@@ -93,7 +93,7 @@ try {
         Check '2 показник 2: розміри C:\tmp, claude-run, профілю gemini' ($body -cmatch '- розміри: C:\\tmp 0\.0 ГБ · claude-run [0-9.]+ ГБ · профіль gemini 3\.0 ГБ \(недоступних тек 2\)')
         Check '2 розбивка профілю gemini: найбільші теки першого рівня; чужий рядок відкинуто' ($body.Contains('- профіль gemini за теками: AppData 2.0 ГБ · gemini-runs 1.0 ГБ' + "`n"))
         Check '2 розбивка копій задач gemini: найбільші копії в gemini-runs\w' ($body.Contains('- копії задач gemini (gemini-runs\w): 20261030-184723-7915b6610cfb 1.0 ГБ' + "`n"))
-        $ok3 = $body.Contains('Позначки черги: 5') -and $body.Contains('| codex | автоперевірка | 0 | 0 | 2 |') -and $body.Contains('| codex | перевірка | 0 | 1 | 0 |') -and $body.Contains('| claude | наряд | 1 | 0 | 0 |')
+        $ok3 = $body.Contains('Позначки черги: 5') -and $body.Contains('| codex | автоживий | 0 | 0 | 2 |') -and $body.Contains('| codex | перевірка | 0 | 1 | 0 |') -and $body.Contains('| claude | наряд | 1 | 0 | 0 |')
         Check '2 показник 3: позначки за рушієм, видом і віком' $ok3
         if (-not $ok3) { @($body -split "`n" | Where-Object { $_ -match '^Позначки|^\| (claude|codex|agy|\?) \|' }) | ForEach-Object { "    $_" } }
         Check '2 показник 4: позначки на рушії з нульовою квотою' ($body.Contains('Позначки на рушії з нульовою квотою: claude 1 · codex 0 · agy 4'))

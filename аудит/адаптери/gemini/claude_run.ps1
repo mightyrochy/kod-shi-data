@@ -1418,7 +1418,7 @@ function Invoke-Task($M, $Job) {
     if (-not $exe) { return (Complete-Task $M $statePath $id 'ENGINE_MISSING') }
     try { $taskText = Add-AutoTaskContext $M.Slug ((Invoke-Git @('cat-file', 'blob', "$($M.Sha):$taskPath")).Out) $M.Sha $M.Model }
     catch {
-        # Збій контексту (план живого, вхід автоперевірки): чекання з лічильником; на межі — PLAN_FAILED, що будить диспетчера.
+        # Збій контексту (план живого): чекання з лічильником; на межі — PLAN_FAILED, що будить диспетчера.
         if (Enter-PlanWait $M $_.Exception.Message) { Remove-Claim $statePath; return }
         try { Add-Note (Join-Path $GeminiOutDir 'blocked-reasons.json') "claude/$($M.Slug)" ('PLAN_FAILED: ' + (Get-PlanFailReason $_.Exception.Message)) } catch { Write-Log "причина PLAN_FAILED не записана: $($_.Exception.Message)" }
         return (Complete-Task $M $statePath $id 'PLAN_FAILED')

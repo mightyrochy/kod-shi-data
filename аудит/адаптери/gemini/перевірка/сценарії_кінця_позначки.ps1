@@ -14,6 +14,7 @@ try {
     . (Join-Path $SourceDir 'gemini_publish.ps1') -WorkDir "$tmp/pub" -OutDir "$tmp/gem-out" -OutboxDir "$tmp/out"
     $GeminiRunsDir = "$tmp/gemini-runs"
     foreach ($dir in @($WorkDir,"$WorkDir/state","$WorkDir/seen",$OutDir,$OutboxDir,"$tmp/claude-run/runs")) { [void][IO.Directory]::CreateDirectory($dir) }
+    function Find-TaskResult([string]$Slug) { <# Кінець наряду за назвою позначки: прийнятий стан чи результат Claude. #> @(Get-ChainTaskResults | Where-Object { $_.Slug -ceq $Slug }).Count -gt 0 }
     foreach ($engine in @('claude','codex','agy')) {
         $stamp = if ($engine -ceq 'claude') { '1' * 40 } elseif ($engine -ceq 'codex') { '2' * 40 } else { '3' * 40 }
         $slug = "автоживий-$stamp"
@@ -21,7 +22,7 @@ try {
         $head = 'b' * 40
         $report = "$WorkDir/state/$engine.json"
         Write-FileAtomic $report ((@{slug="автоживий-$head";line="GEMINI ОБГОРТКА: ГОТОВО $branch $head"}) | ConvertTo-Json)
-        Check "$engine чужий штамп у позначці — не результат наряду" (-not (Get-ChainTaskCompletion $slug))
+        Check "$engine чужий штамп у позначці — не результат наряду" (-not (Find-TaskResult $slug))
         Remove-Item -LiteralPath $report
         if ($engine -ceq 'claude') {
             $run = "$tmp/claude-run/runs/старий-формат"
@@ -30,25 +31,24 @@ try {
         } else {
             Write-FileAtomic $report ((@{slug=$slug;line="GEMINI ОБГОРТКА: ГОТОВО $branch $head"}) | ConvertTo-Json)
         }
-        Check "$engine результат зі скороченою гілкою знаходиться за позначкою" ([bool](Get-ChainTaskCompletion $slug))
+        Check "$engine результат зі скороченою гілкою знаходиться за позначкою" (Find-TaskResult $slug)
     }
     $removed = '4' * 40
     $run = "$tmp/claude-run/runs/квота"
     [void][IO.Directory]::CreateDirectory($run)
     Write-FileAtomic "$run/result.json" ((@{marker="gemini-queue/автоживий-$removed/cc-claude-test/1/p2-gpu";code='QUOTA_WAIT'}) | ConvertTo-Json)
     # Віддалену позначку вже прибрано: окремо перевіряємо, що QUOTA_WAIT не є результатом.
-    Check 'очікування квоти не є кінцем смуги' (-not (Get-ChainTaskCompletion "автоживий-$removed"))
+    Check 'очікування квоти не є кінцем смуги' (-not (Find-TaskResult "автоживий-$removed"))
     $netRun = "$tmp/claude-run/runs/мережа"
     [void][IO.Directory]::CreateDirectory($netRun)
     Write-FileAtomic "$netRun/result.json" ((@{marker="gemini-queue/автоживий-$removed/cc-claude-test/1/p2-gpu";code='NETWORK_WAIT'}) | ConvertTo-Json)
-    Check 'обрив мережі не є кінцем смуги' (-not (Get-ChainTaskCompletion "автоживий-$removed"))
+    Check 'обрив мережі не є кінцем смуги' (-not (Find-TaskResult "автоживий-$removed"))
     Write-FileAtomic "$WorkDir/state/quota.json" ((@{line="GEMINI ОБГОРТКА: ЗАБЛОКОВАНО claude/автоживий-$removed QUOTA0_CLAUDE_M60"}) | ConvertTo-Json)
-    Check 'прийнятий ЗАБЛОКОВАНО за позначкою очікування квоти — кінець' ([bool](Get-ChainTaskCompletion "автоживий-$removed"))
+    Check 'прийнятий ЗАБЛОКОВАНО за позначкою очікування квоти — кінець' (Find-TaskResult "автоживий-$removed")
     Remove-Item -LiteralPath "$WorkDir/state/quota.json"
     $reviewHead = 'a'*40
-    Write-FileAtomic "$WorkDir/state/review.json" ((@{slug="автоперевірка-9-$reviewHead";line="GEMINI ОБГОРТКА: ГОТОВО codex/коротка-перевірка $reviewHead"}) | ConvertTo-Json)
-    Check 'автоперевірка впізнає скорочену гілку за позначкою' (Test-ChainReviewDone '9' $reviewHead)
-    Check 'чужа голова позначки не закриває автоперевірку' (-not (Test-ChainReviewDone '9' ('b'*40)))
+    Write-FileAtomic "$WorkDir/state/review.json" ((@{slug="перевірка-9";line="GEMINI ОБГОРТКА: ГОТОВО codex/коротка-перевірка $reviewHead"}) | ConvertTo-Json)
+    Check 'перевірка PR впізнає скорочену гілку за позначкою' (Find-TaskResult 'перевірка-9')
     Check 'публікатор будить диспетчера за позначкою короткого звіту' (Test-DispatcherAction "GEMINI ОБГОРТКА: ГОТОВО codex/коротка-перевірка $reviewHead")
     # Прийнятий рядок Codex/agy переносить slug із джерела й зберігає його в усіх каналах доставки.
     $id = '20261101-230000-0123456789ab'
@@ -71,9 +71,9 @@ try {
     Check 'локальна доставка не стирає назву позначки' ($state.slug -ceq 'звичайний' -and $state.channel -ceq 'local')
     # Старий опублікований стан без slug відновлюється через id, а не назву гілки звіту.
     $legacyId = '20261101-230001-0123456789ab'
-    Write-FileAtomic "$OutDir/$legacyId.json" ((@{slug="автоперевірка-10-$reviewHead"}) | ConvertTo-Json)
-    Write-FileAtomic "$WorkDir/state/o-$legacyId.json" ((@{line="GEMINI ОБГОРТКА: ГОТОВО gemini/автоперевірка-10-$reviewHead $reviewHead"}) | ConvertTo-Json)
-    Check 'старий стан Codex/agy відновлює позначку за id' (Test-ChainReviewDone '10' $reviewHead)
+    Write-FileAtomic "$OutDir/$legacyId.json" ((@{slug="перевірка-10"}) | ConvertTo-Json)
+    Write-FileAtomic "$WorkDir/state/o-$legacyId.json" ((@{line="GEMINI ОБГОРТКА: ГОТОВО gemini/перевірка-10 $reviewHead"}) | ConvertTo-Json)
+    Check 'старий стан Codex/agy відновлює позначку за id' (Find-TaskResult 'перевірка-10')
     # Відкладений кінець: DONE з'являється у стані позначки між двома зверненнями до нього — зняття не губиться (стан читається раз).
     & {
         $q = 'gemini-queue/гонка/cc-test/1'; $m = 'c' * 40; $rid = '20261101-230002-0123456789ab'; $key = "refs/remotes/origin/$q $m"
@@ -102,7 +102,7 @@ try {
     }
     $script:RemoteFailure = $false
     function Invoke-Git { [pscustomobject]@{Code=1;Out='';Err='стенд мережі'} }
-    try { [void](Get-ChainRemoteHeads 'refs/heads/gemini-queue/автоперевірка-*') } catch { $script:RemoteFailure = $_.Exception.Message -ceq 'CHAIN_REMOTE' }
+    try { [void](Get-ChainRemoteHeads 'refs/heads/gemini-queue/*') } catch { $script:RemoteFailure = $_.Exception.Message -ceq 'CHAIN_REMOTE' }
     Check 'збій GitHub не видається за прибрану позначку' $script:RemoteFailure
     # Мережа після сну: ls-remote не питає в неї, доки ім'я вузла не розв'язується; збій при живій мережі лишає текст git у журналі.
     & {
@@ -116,13 +116,13 @@ try {
             [pscustomobject]@{Code=128;Out='';Err=$(if ($script:LsErr) { $script:LsErr } else { 'fatal: unable to access: Could not resolve host: github.com' })}
         }
         $threw = ''
-        try { [void](Get-ChainRemoteHeads 'refs/heads/gemini-queue/автоперевірка-*') } catch { $threw = [string]$_.Exception.Message }
+        try { [void](Get-ChainRemoteHeads 'refs/heads/gemini-queue/*') } catch { $threw = [string]$_.Exception.Message }
         "ДАНІ мережа-ще-нема: виняток='$threw' ls-remote=$($script:LsCalls) перевірок мережі=$($script:NetChecks)"
         Check 'мережа ще не встала: прохід чекає й ls-remote проходить без CHAIN_REMOTE' ($threw -ceq '' -and $script:LsCalls -eq 1 -and $script:NetChecks -eq 3)
         $script:NetChecks = 0; $script:LsCalls = 0; $script:NetUpAfter = -1; $script:LsErr = "remote: Repository not found.`nfatal: https://x-access-token:секрет@github.com/o/r.git"
         $log = "$WorkDir/publish.log"; $before = [IO.File]::ReadAllText($log, $utf).Length
         $threw = ''
-        try { [void](Get-ChainRemoteHeads 'refs/heads/gemini-queue/автоперевірка-*') } catch { $threw = [string]$_.Exception.Message }
+        try { [void](Get-ChainRemoteHeads 'refs/heads/gemini-queue/*') } catch { $threw = [string]$_.Exception.Message }
         $added = [IO.File]::ReadAllText($log, $utf).Substring($before)
         "ДАНІ мережа-жива: виняток='$threw' ls-remote=$($script:LsCalls) журнал=[$($added.Trim())]"
         Check 'мережа жива, ls-remote падає: CHAIN_REMOTE без повторів, текст git у журналі' ($threw -ceq 'CHAIN_REMOTE' -and $script:LsCalls -eq 1 -and $added.Contains('Repository not found') -and $added.Contains('код 128'))

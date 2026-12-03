@@ -17,7 +17,7 @@ try {
     & git -C $seed remote add origin $remote
     foreach ($dir in @('аудит/наряди','аудит/адаптери/gemini','джерела')) { [void][IO.Directory]::CreateDirectory((Join-Path $seed $dir)) }
     Copy-Item -LiteralPath (Join-Path $SourceDir 'ланцюг.json') -Destination "$seed/аудит/адаптери/gemini/ланцюг.json"
-    foreach ($task in @('автоперевірка','автоживий')) { [IO.File]::WriteAllText("$seed/аудит/наряди/$task.md", $task, $utf) }
+    [IO.File]::WriteAllText("$seed/аудит/наряди/автоживий.md", 'автоживий', $utf)
     [IO.File]::WriteAllText("$seed/джерела/a.py", '1', $utf)
     & git -C $seed add -A; & git -C $seed commit -q -m 'початкова'; & git -C $seed push -q origin main
     & git clone -q --bare $remote $bare
@@ -57,14 +57,14 @@ try {
         Get-RefSha 'refs/remotes/origin/main'
     }
     Invoke-WrapperChain
-    # Позначки автоперевірок ставить диспетчер: за будь-якого складу файлів PR ланцюг їх не ставить і список файлів не читає.
+    # Позначки черги ставить диспетчер: за будь-якого складу файлів PR ланцюг не ставить жодної й список файлів не читає.
     $paths = @('аудит/наряди/крок.md','джерела/a.py','.github/workflows/a.yml','аудит/адаптери/gemini/a.ps1','аудит/проби/a.py','каталог/a.json','a.py')
     $n = 1
     foreach ($path in $paths) { $script:Files["$n/1"] = @([pscustomobject]@{filename=$path}); $n++ }
     $script:Files['20/1'] = @(1..100 | ForEach-Object { [pscustomobject]@{filename="аудит/наряди/$_.md"} }); $script:Files['20/2'] = @([pscustomobject]@{filename='джерела/останній.py'})
     $script:FailPage = '20/2'
     $script:Pulls = @(@(1..$paths.Count | ForEach-Object { Pull $_ }) + (Pull 19 '[НЕ ЗЛИВАТИ] Код') + (Pull 20)); Invoke-WrapperChain
-    Check "PR коду й документів, [НЕ ЗЛИВАТИ], дві сторінки файлів, збій сторінки: позначок автоперевірки=$(@(Markers 'автоперевірка-').Count)" (@(Markers 'автоперевірка-').Count -eq 0)
+    Check "PR коду й документів, [НЕ ЗЛИВАТИ], дві сторінки файлів, збій сторінки: позначок черги=$(@(Markers '.*').Count)" (@(Markers '.*').Count -eq 0)
     Check 'список файлів PR ланцюг не читає' (@($script:Requests | Where-Object { $_ -match '/files\?' }).Count -eq 0)
     $script:FailPage = ''
     $product = Merge 'джерела/a.py' '2'
@@ -101,17 +101,9 @@ try {
         $ref = "refs/heads/$queue"
         & git -C $seed push -q origin "${built}:$ref"
         if ($LASTEXITCODE -ne 0) { throw 'стенд не записав вхідну позначку диспетчера' }
-        # Старий ланцюг переносив опубліковану позначку, коли Codex на квоті, а Claude доступний.
+        # Старий ланцюг переносив опубліковану позначку в хмару; тепер ланцюг її не чіпає за жодного стану.
         [void][IO.Directory]::CreateDirectory("$OutDir/marker-state")
         Write-FileAtomic "$OutDir/marker-state/ready" '1'
-        $now = [datetimeoffset]::UtcNow
-        $quota = @{codex=@{refused=$now.AddMinutes(-1).UtcDateTime.ToString("yyyy-MM-ddTHH:mm:ss'Z'");
-            reset=$now.AddHours(2).UtcDateTime.ToString("yyyy-MM-ddTHH:mm:ss'Z'")}}
-        Write-FileAtomic "$OutDir/heartbeat.json" ($quota | ConvertTo-Json -Depth 3)
-        $available = 'cc-claude-sonnet-5-5-medium'
-        Check 'перед проходом позначка нова, Codex на квоті й інший рушій доступний' (
-            (Get-ChainMarkerState $queue $built $model).Kind -ceq 'NEW' -and (Test-ModelQuota $model $now) -and
-            -not (Test-ModelQuota $available $now))
         Save-OldLiveState $true
         Invoke-WrapperChain
         $refs = @(Markers '/автоживий-')
