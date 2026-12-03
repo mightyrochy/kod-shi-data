@@ -1,12 +1,12 @@
 # Очікувані SHA-256 файлів обгортки — єдине місце для скриптів m9v. Рядки тут мають збігатися з таблицею «Хеші файлів»
 # у ../НАЛАШТУВАННЯ.md (стенд `перевірка/сценарії_m9v.sh` звіряє). Міняється разом із таблицею (PR, що чіпає обгортку).
 @{
-    'wrapper_update.ps1' = '45F254E5CB2FB7D882BBB9CE7CA121988FDF23BACCFE65CB67A4CA3B3F426FE7'
+    'wrapper_update.ps1' = 'F683986F7372E953B9AB6FA17200AAB0106615FFADB1889F8B3D7BF20EC13753'
     'wrapper_probe.ps1'  = '01BC164D836CD62FA26C5C0F4574A0DADC171BE7E35B0E46DDE01088FE685F3A'
     'wrapper_chain.ps1'  = 'DA946ACEB9D787E67C50840C236E8BBFCCFAF9D2953AAF1AFFA129B77D904B2D'
     'wrapper_health.ps1' = '2125B58A748D58D1C5B8ACF27837BF8154DC302918AC9931A52EF6718610220A'
     'gemini_run.ps1'     = 'A712C45278AD829CFACA82C943236CECEFF3A15992F0732FFBA956DB8A4B58C5'
-    'gemini_publish.ps1' = '8C8F3BE5B414D49C42477B2EC0AFAA4173134B1E4CCD9C26756573F2FB8D6F80'
+    'gemini_publish.ps1' = '8150993E94C94D13903648589659C11D765CE86D3E296DBDD7523FE1859C7F0E'
     # Інсталятор Codex (9741) закріплено за релізом: install.ps1 — файл релізу https://releases.openai.com/codex/releases/<CodexRelease>/install.ps1
     # (незмінний URL; той самий sha256 віддає https://chatgpt.com/codex/install.ps1 — редирект на releases.openai.com — і публікує реліз
     # openai/codex). 2_під_gemini.ps1 -WithCodex виконує його лише при збігу CodexInstaller і ставить саме цей реліз (-Release), коли codex нема
