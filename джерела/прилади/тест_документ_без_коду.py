@@ -770,6 +770,8 @@ class ФальшивийAPI:
     def усі(self, шлях, *, повністю=False):
         if шлях.endswith("/timeline") and повністю:
             return self.мітка.get("події", [])
+        if шлях.endswith("/files") and повністю:
+            return self.мітка["файли"]
         raise AssertionError(шлях)
 
     def запит(self, метод, шлях, тіло=None):
@@ -830,7 +832,7 @@ class Мітка(unittest.TestCase):
 
     def стан(self, зміна=None):
         п = copy.deepcopy(self.база)
-        п["файли"].append({"filename": "джерела/мовний_шар.py", "status": "modified"})
+        п["файли"].append({"filename": "джерела/силует.py", "status": "modified"})
         п["pr"]["changed_files"] = 3
         п["pr"]["labels"] = [{"name": д.МІТКА}]
         # Запуски CI GitHub створює із запізненням — ПІСЛЯ мітки (#4716, дошка 17101): мірилом вони не є.

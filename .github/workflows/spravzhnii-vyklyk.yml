@@ -1,0 +1,45 @@
+name: справжній виклик моделі
+
+on:
+  pull_request_target:
+    branches: [main]
+    types: [opened, reopened, edited, synchronize, ready_for_review]
+  issue_comment:
+    types: [created, edited, deleted]
+
+permissions: {}
+
+jobs:
+  vyklyk:
+    name: запис справжнього виклику й згода автора
+    if: >-
+      github.event_name == 'pull_request_target' ||
+      (github.event.issue.pull_request &&
+       (startsWith(github.event.comment.body, 'СПРАВЖНІЙ ВИКЛИК:') ||
+        startsWith(github.event.changes.body.from, 'СПРАВЖНІЙ ВИКЛИК:')))
+    concurrency:
+      group: справжній-виклик-${{ github.event.pull_request.number || github.event.issue.number }}
+      cancel-in-progress: true
+    permissions:
+      contents: read
+      pull-requests: read
+      issues: read
+      statuses: write
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      # pull_request_target та issue_comment виконують код бази. Голову читаємо тільки як об'єкти Git через API.
+      - uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5 # v4.3.1
+        with:
+          ref: ${{ github.sha }}
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            джерела/прилади/документ_без_коду.py
+            джерела/прилади/справжній_виклик.py
+            аудит/проби/живі_сцени.txt
+      - name: поточна голова PR через API GitHub
+        env:
+          GH_TOKEN: ${{ github.token }}
+          NOMER_PR: ${{ github.event.pull_request.number || github.event.issue.number }}
+        run: python3 -I джерела/прилади/документ_без_коду.py --статус-виклику "$NOMER_PR"

@@ -64,6 +64,7 @@ Job злиття повторно читає файли, рецензії, тр�
 import argparse
 import datetime
 import fnmatch
+import importlib.util
 import json
 import os
 import subprocess
@@ -71,6 +72,13 @@ import sys
 import urllib.error
 import urllib.parse
 import urllib.request
+from pathlib import Path
+
+
+_специфікація = importlib.util.spec_from_file_location(
+    "справжній_виклик", Path(__file__).with_name("справжній_виклик.py"))
+_виклик = importlib.util.module_from_spec(_специфікація)
+_специфікація.loader.exec_module(_виклик)
 
 РЕПОЗИТОРІЙ = "mightyrochy/kod-shi-data"
 АВТОР = "mightyrochy"
@@ -155,6 +163,7 @@ JOB_САМОЗЛИТТЯ = ("мітка", "рішення", "злиття", "з�
 ЗАКРИТІ_ТЕКИ = (".github/", ".claude/", "аудит/адаптери/gemini/")
 ЗАКРИТІ_ФАЙЛИ = ФАЙЛИ_ПРАВИЛ | {
     "джерела/прилади/документ_без_коду.py", "джерела/прилади/тест_документ_без_коду.py",
+    "джерела/прилади/справжній_виклик.py",
 }
 БОТИ_РЕЦЕНЗІЇ = {"copilot-pull-request-reviewer": "Copilot", "chatgpt-codex-connector": "Codex"}
 БОТИ_РЕЦЕНЗІЇ_REST = {f"{логін}[bot]": назва for логін, назва in БОТИ_РЕЦЕНЗІЇ.items()}
@@ -678,6 +687,10 @@ def обійти(api, свій_запуск="", старі=None, початки_
             if not так:
                 чому += причина_мітки
             спосіб = "код"
+        if так:
+            виклик, причина = _виклик.перевірити(api, pr, файли)
+            if виклик is not None:
+                так, чому = виклик, f"{чому}; {причина}"
         підсумок.append((н, голова, так, чому, спосіб))
     return підсумок
 
@@ -727,13 +740,17 @@ def злити(api, кандидати):
             if not діє:
                 рядки.append(f"#{н}: не злито — {чому}")
                 continue
+        if код_pr:
+            try:
+                файли = api.усі(f"{р}/pulls/{н}/files", повністю=True)
+                виклик, причина = _виклик.перевірити(api, pr, файли)
+            except (RuntimeError, OSError, ValueError, KeyError, TypeError):
+                виклик, причина = False, "не вдалося прочитати файли PR"
+            if виклик is False:
+                рядки.append(f"#{н}: не злито — {причина}")
+                continue
         if спосіб == "код":
-            відмова = _умови_pr(pr)
-            if not відмова:
-                try:
-                    відмова = _файли_коду(pr, api.усі(f"{р}/pulls/{н}/files"))
-                except (RuntimeError, OSError, ValueError, KeyError, TypeError):
-                    відмова = "не вдалося прочитати файли PR"
+            відмова = _умови_pr(pr) or _файли_коду(pr, файли)
             if not відмова:
                 так, чому = _рецензії_коду(api, н, голова, к.get("початок_ci"))
                 if not так:
@@ -846,6 +863,35 @@ def самоперевірка():
     return 1 if вади else 0
 
 
+def статус_справжнього_виклику(api, н):
+    """Публікує результат перевірки на SHA голови PR у цьому репозиторії."""
+    р = f"/repos/{api.р}"
+    код, pr, _ = api.запит("GET", f"{р}/pulls/{н}")
+    if код != 200:
+        raise RuntimeError(f"GET PR #{н}: HTTP {код}")
+    if pr["state"] != "open" or pr["base"]["ref"] != БАЗА:
+        return 0
+    голова = pr["head"]
+    if (голова.get("repo") or {}).get("full_name", "").casefold() != api.р.casefold():
+        return 0
+    так, причина = _виклик.перевірити(api, pr, api.усі(f"{р}/pulls/{н}/files", повністю=True))
+    if так is None:
+        return 0
+    код, свіжа, _ = api.запит("GET", f"{р}/pulls/{н}")
+    if код != 200 or свіжа["head"]["sha"] != голова["sha"] or свіжа["base"] != pr["base"] or свіжа["state"] != "open":
+        raise RuntimeError(f"PR #{н} змінився під час перевірки запису")
+    код, _, _ = api.запит("POST", f"{р}/statuses/{голова['sha']}", {
+        "state": "success" if так else "failure",
+        "context": f"справжній виклик моделі #{н}",
+        "description": "Автор підтвердив запис" if так else "Запис або згода автора відсутні чи застаріли",
+        "target_url": f"https://github.com/{api.р}/actions/runs/{os.environ['GITHUB_RUN_ID']}",
+    })
+    print(причина)
+    if код != 201:
+        raise RuntimeError(f"статус PR #{н}: HTTP {код}")
+    return 0 if так else 1
+
+
 def main(argv=None):
     а = argparse.ArgumentParser(description=__doc__.split("\n")[0])
     г = а.add_mutually_exclusive_group(required=True)
@@ -854,6 +900,7 @@ def main(argv=None):
     г.add_argument("--самоперевірка", action="store_true")
     г.add_argument("--рішення", action="store_true")
     г.add_argument("--злити", action="store_true")
+    г.add_argument("--статус-виклику", type=int, metavar="ПР")
     п = а.parse_args(argv)
     if п.самоперевірка:
         return самоперевірка()
@@ -871,6 +918,8 @@ def main(argv=None):
         print("документ" if так else f"ні: {перший} — {чому}")
         return 0 if так else 1
     api = _api_з_середовища()
+    if п.статус_виклику:
+        return статус_справжнього_виклику(api, п.статус_виклику)
     if п.рішення:
         if самоперевірка():
             _вихід(kandydaty="[]", stari="[]")

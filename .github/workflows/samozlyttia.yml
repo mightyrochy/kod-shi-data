@@ -62,6 +62,8 @@ jobs:
           persist-credentials: false
           sparse-checkout: |
             джерела/прилади/документ_без_коду.py
+            джерела/прилади/справжній_виклик.py
+            аудит/проби/живі_сцени.txt
             джерела/прилади/запуск_python.py
           sparse-checkout-cone-mode: false
 
@@ -78,6 +80,7 @@ jobs:
     permissions:
       contents: write
       pull-requests: write
+      issues: read
     concurrency:
       group: самозлиття-документа
       cancel-in-progress: false
@@ -95,6 +98,8 @@ jobs:
           persist-credentials: false
           sparse-checkout: |
             джерела/прилади/документ_без_коду.py
+            джерела/прилади/справжній_виклик.py
+            аудит/проби/живі_сцени.txt
             джерела/прилади/запуск_python.py
           sparse-checkout-cone-mode: false
 
