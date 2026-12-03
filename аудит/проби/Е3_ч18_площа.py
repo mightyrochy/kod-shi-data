@@ -38,7 +38,7 @@ if hasattr(КС, "частка_понад"):
     print("  суми: геометрія+піксель →", КС.межі_суми([е(джерело_площі="геометрія"), е(джерело_площі="піксель")]),
           "· піксель+піксель →", КС.межі_суми([е(джерело_площі="піксель"), е(джерело_площі="піксель")]))
 
-import pipeline, fit as ПС, areas, bridge
+import fit as ПС, areas, bridge, суд_знань
 from батарея_образи import НАВМИСНІ, з_геометрією
 from батарея_входи import СЦЕНИ_ОБРАЗУ
 
@@ -79,7 +79,7 @@ for назва, речі in образи:
     for с in СЦЕНИ_ОБРАЗУ:
         try:
             with contextlib.redirect_stdout(io.StringIO()), contextlib.redirect_stderr(io.StringIO()):
-                в = pipeline.перевірити_образ(F, [dict(r) for r in речі], тіло=тіло, **с)
+                в = суд_знань.перевірити_образ(F, [dict(r) for r in речі], тіло=тіло, **с)
         except Exception as п:
             лік[("виняток", type(п).__name__)] += 1
             continue

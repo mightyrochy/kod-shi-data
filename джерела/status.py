@@ -196,7 +196,7 @@
     "colorspace", "coordination", "extract", "face_contrast", "face_features",
     "feed", "fit", "graph", "hypergraph", "language_gate",
     "outfit", "місце_речі", "palette", "palettes", "personal_palette",
-    "pipeline", "profile", "silhouette", "status",
+    "profile", "silhouette", "status",
     "statements", "trace", "verify", "знахідка", "каблук", "реєстри",
     # `пара_взуття` — каблук і підошва пари: одне визначення для суду, відбору пулу й рядка (Річ-запис-речі п.7)
     "пара_взуття",

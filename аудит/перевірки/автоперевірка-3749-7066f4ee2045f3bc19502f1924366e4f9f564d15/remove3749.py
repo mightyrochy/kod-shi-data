@@ -1,6 +1,6 @@
 import os, sys, pathlib, json
 src=pathlib.Path(sys.argv[1]).resolve(); sys.path.insert(0,str(src)); os.chdir(src)
-import bridge as B, pipeline as P, feed as F
+import bridge as B, feed as F, суд_від_моделі as P
 input_data=json.load(open('стенд_вх.json',encoding='utf-8'))
 input_data.update(каталог=F.каталог_на_диску('каталог_brief.xml'), сід=3)
 call=lambda name,data:json.loads(B.виклик(name,json.dumps(data,ensure_ascii=False)))

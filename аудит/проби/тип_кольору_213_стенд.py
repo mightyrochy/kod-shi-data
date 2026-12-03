@@ -11,7 +11,6 @@ sys.path.insert(0, str(Path.cwd()))
 import стенд_знімок as С
 import геометрія_речі as КМ
 import bridge as Б
-import pipeline
 import колір_річ as КР
 
 вихід = Path(sys.argv[1])

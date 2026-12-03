@@ -7,7 +7,7 @@
 import json, pathlib, sys
 _КОРІНЬ = pathlib.Path(__file__).resolve().parent.parent
 if str(_КОРІНЬ) not in sys.path: sys.path.insert(0, str(_КОРІНЬ))
-import bridge as B, colorspace as cs, pipeline as PL
+import bridge as B, colorspace as cs
 
 
 def стенд(гілка=0, **зміни):

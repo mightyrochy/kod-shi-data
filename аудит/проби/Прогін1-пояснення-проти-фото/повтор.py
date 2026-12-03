@@ -51,7 +51,6 @@ def main():
     """Звіряє збереження предметних входів та показує межу повтору для семантичного мірила."""
     here = Path(__file__).resolve().parent
     sys.path.insert(0, str(here.parents[2] / 'джерела'))
-    import pipeline
     import збирач_промптів as builder
     import розбір_відповідей as description
     import мовний_шар as language
@@ -74,7 +73,7 @@ def main():
         calls.append((text, prefix + text[end:], recorded['переклад']['вихід']))
         items = old['outfit']['items']
         candidates = [dict(id=i['n'], н=i['n'], назва=i['n']) for i in items]
-        parsed = pipeline.опис_відповідь_з_json(json.dumps(recorded['вихід']),
+        parsed = description.опис_відповідь_з_json(json.dumps(recorded['вихід']),
             каталог=candidates, склад=[i['n'] for i in items])
         own = [r for r in measurements if (r['с'], r['запит']) == (recorded['с'], recorded['рядок'])]
         count = sum(len(r.get('в', [])) for r in own)
