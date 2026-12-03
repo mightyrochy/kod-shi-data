@@ -50,7 +50,9 @@ def факти(scene):
     output_path = folder / 'знімки/вихід_збору_seed3.json'
     output = прочитати(output_path) if output_path.exists() else None
     return {'сцена': scene, 'rc': result.get('rc'), 'секунд': result.get('секунд'),
-            'подія': evidence.get('подія'), 'доведено': evidence.get('вердикт', {}).get('доведено'),
+            'подія': evidence.get('подія') or 'обрив стенда без події завершення',
+            'доведено': evidence.get('вердикт', {}).get('доведено'),
+            'чому_не_доведено': evidence.get('вердикт', {}).get('чому', []),
             'вихід_збору': output,
             'час_карток_з_логу': [line.strip() for line in log.splitlines()
                                 if 'картка за ' in line or line.startswith('2. збирання')],
