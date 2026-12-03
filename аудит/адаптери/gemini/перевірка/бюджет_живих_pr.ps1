@@ -18,12 +18,8 @@ try {
         $OutboxDir = Join-Path $case 'lines'; $OutDir = Join-Path $case 'out'; $WorkDir = $case
         if ($lane -eq 'claude') {
             . (Join-Path $SourceDir 'claude_run.ps1') -WorkDir $case -RepoDir $case -OutboxDir "$case/lines" -LaneDir $shared -NoStatus
-        # Тут вимірюється бюджет звірки голови; дані рецензії перевіряє окремий стенд.
-        function Get-AutoReviewInput { '[]' }
         } else {
             . (Join-Path $SourceDir 'gemini_run.ps1') -RunsDir $case -RepoDir $case -OutDir "$case/out" -LaneDir $shared -EnableCodex
-        # Тут вимірюється бюджет звірки голови; дані рецензії перевіряє окремий стенд.
-        function Get-AutoReviewInput { '[]' }
             $script:Lanes = @($lane)
         }
         $script:StateDir = Join-Path $case 'state'; $script:SlotDir = Join-Path $case 'slots'
@@ -36,7 +32,7 @@ try {
         $model = switch ($lane) {codex {'gpt-6.1-sol-high'} agy {'gemini-3.8-flash-high'} claude {'cc-claude-opus-5-5-high'}}
         for ($n = 1; $n -le 10; $n++) {
             $number = 100 + $script:Markers.Count + $(switch ($lane) {codex {0} agy {10} claude {20}})
-            $script:Markers += ConvertTo-Marker ("refs/remotes/origin/gemini-queue/автоперевірка-$number-$head/$model/1`t$head`t$script:Clock")
+            $script:Markers += ConvertTo-Marker ("refs/remotes/origin/gemini-queue/перевірка-$number/$model/1`t$head`t$script:Clock")
         }
         # Перевірки Claude на ноутбуці вже не ставляться; бюджет API смуги міряємо на нарядах із переліку ноутбука.
         $script:Limits.claude_laptop = @($script:Markers | ForEach-Object { $_.Slug })
@@ -91,7 +87,7 @@ try {
     Check 'бюджет запитів до API' ($script:ApiCalls -eq $(if ($MeasurePhase -eq 'ДО') {690} else {30}))
     if ($MeasurePhase -eq 'ПІСЛЯ') {
         # Новий процес читає той самий бюджет; додаткові PR і зміна смуги не обходять межу.
-        Check '31-й запит відкладено' ((Get-AutoReviewState "автоперевірка-999-$head") -eq 'REVIEW_API' -and $script:ApiCalls -eq 30)
+        Check '31-й запит відкладено' ((Get-AutoReviewState "перевірка-999") -eq 'REVIEW_API' -and $script:ApiCalls -eq 30)
         $savedNow = $script:Clock
         $clockFile = Join-Path $shared 'clock.txt'; [IO.File]::WriteAllText($clockFile,[string]$savedNow)
         $child = Join-Path $tmp 'child.ps1'
@@ -101,14 +97,14 @@ try {
 . '$source'
 function Get-ReviewTime { [long][IO.File]::ReadAllText('$($clockFile.Replace("'","''"))') }
 function Invoke-RestMethod { throw 'НЕОЧІКУВАНИЙ ЗАПИТ' }
-if ((Get-AutoReviewState 'автоперевірка-999-$head') -ne 'REVIEW_API') { exit 1 }
+if ((Get-AutoReviewState 'перевірка-999') -ne 'REVIEW_API') { exit 1 }
 if (([IO.File]::ReadAllText((Join-Path `$LaneDir 'review-api.json')) | ConvertFrom-Json).calls.Count -ne 30) { exit 2 }
 "@
         [IO.File]::WriteAllText($child,$childText,(New-Object Text.UTF8Encoding($true)))
         & (Get-Process -Id $PID).Path -NoProfile -ExecutionPolicy Bypass -File $child
         Check 'спільний бюджет зберігається в новому процесі' ($LASTEXITCODE -eq 0)
         $script:Clock += 3601
-        Check 'після рухомої години свіжий PR перевіряється' ((Get-AutoReviewState "автоперевірка-999-$head") -eq 'LIVE' -and $script:ApiCalls -eq 31)
+        Check 'після рухомої години свіжий PR перевіряється' ((Get-AutoReviewState "перевірка-999") -eq 'LIVE' -and $script:ApiCalls -eq 31)
         Check 'запит REST іде поза замком бюджету (замок на час запиту не мав верхньої межі: DNS поза -TimeoutSec)' (-not $script:LockHeldInRequest)
         # Корінь «REVIEW_API» без причини: замок бюджету тримає процес, що робить запит; друга позначка того ж проходу чекає
         # (ДО — одразу REVIEW_API, ПІСЛЯ — обидві доходять) і, якщо замок не звільнився, називає причину «замок».
@@ -121,11 +117,11 @@ if (([IO.File]::ReadAllText((Join-Path `$LaneDir 'review-api.json')) | ConvertFr
         while (-not (Test-Path -LiteralPath $ready) -and [DateTime]::UtcNow -lt $until) { Start-Sleep -Milliseconds 100 }
         $script:Clock = [DateTimeOffset]::UtcNow.ToUnixTimeSeconds(); $callsBefore = $script:ApiCalls
         $waited = [Diagnostics.Stopwatch]::StartNew()
-        Check 'замок бюджету зайнятий іншим процесом: звірка чекає й проходить' ((Get-AutoReviewState "автоперевірка-998-$head") -eq 'LIVE' -and $script:ApiCalls -eq $callsBefore + 1 -and $waited.Elapsed.TotalSeconds -ge 1)
+        Check 'замок бюджету зайнятий іншим процесом: звірка чекає й проходить' ((Get-AutoReviewState "перевірка-998") -eq 'LIVE' -and $script:ApiCalls -eq $callsBefore + 1 -and $waited.Elapsed.TotalSeconds -ge 1)
         [void]$holdProc.WaitForExit(15000)
         $held = [IO.File]::Open((Join-Path $LaneDir 'review-api.lock'),'OpenOrCreate','ReadWrite','None')
         $oldBound = Get-Variable -Name Bound -Scope Script -ValueOnly -ErrorAction SilentlyContinue; $script:Bound = @{ PollMinutes = 0.02 }
-        $r = Get-AutoReviewState "автоперевірка-998-$head"
+        $r = Get-AutoReviewState "перевірка-998"
         if ($null -eq $oldBound) { Remove-Variable -Name Bound -Scope Script -ErrorAction SilentlyContinue } else { $script:Bound = $oldBound }; $held.Dispose()
         Check "замок не звільнився за межу: REVIEW_API з ознакою «замок» (є «$script:ReviewApiCause»)" ($r -eq 'REVIEW_API' -and $script:ReviewApiCause -ceq 'замок' -and $script:ApiCalls -eq $callsBefore + 1)
         $LaneDir = $savedLane
@@ -133,11 +129,11 @@ if (([IO.File]::ReadAllText((Join-Path `$LaneDir 'review-api.json')) | ConvertFr
         $dir = Join-Path $tmp 'cause'; [void][IO.Directory]::CreateDirectory($dir); $LaneDir = $dir; $now = $script:Clock
         $bf = Join-Path $dir 'review-api.json'
         [IO.File]::WriteAllText($bf,'{"x":1}',(New-Object Text.UTF8Encoding($false)))
-        $r1 = Get-AutoReviewState "автоперевірка-997-$head"; $c1 = $script:ReviewApiCause
+        $r1 = Get-AutoReviewState "перевірка-997"; $c1 = $script:ReviewApiCause
         [IO.File]::WriteAllText($bf,('{"calls":[],"until":' + ($now + 100) + '}'),(New-Object Text.UTF8Encoding($false)))
-        $r2 = Get-AutoReviewState "автоперевірка-997-$head"; $c2 = $script:ReviewApiCause
+        $r2 = Get-AutoReviewState "перевірка-997"; $c2 = $script:ReviewApiCause
         [IO.File]::WriteAllText($bf,('{"calls":[' + ((1..30 | ForEach-Object { $now }) -join ',') + '],"until":0}'),(New-Object Text.UTF8Encoding($false)))
-        $r3 = Get-AutoReviewState "автоперевірка-997-$head"; $c3 = $script:ReviewApiCause
+        $r3 = Get-AutoReviewState "перевірка-997"; $c3 = $script:ReviewApiCause
         Check "ознаки: пошкоджений бюджет «$c1», чекання «$c2», вичерпано «$c3»" ($r1 -eq 'REVIEW_API' -and $r2 -eq 'REVIEW_API' -and $r3 -eq 'REVIEW_API' -and $c1 -ceq 'бюджет пошкоджено' -and $c2 -ceq 'чекання' -and $c3 -ceq 'бюджет вичерпано')
         $ioErr = New-Object System.IO.IOException 'секретний текст відповіді'
         $toErr = New-Object System.TimeoutException 'секретний текст відповіді'
@@ -164,7 +160,7 @@ if (([IO.File]::ReadAllText((Join-Path `$LaneDir 'review-api.json')) | ConvertFr
             [void][IO.Directory]::CreateDirectory($LaneDir)
             $script:Clock = [DateTimeOffset]::UtcNow.ToUnixTimeSeconds()
             $script:ApiError = $errorText
-            $m = ConvertTo-Marker ("refs/remotes/origin/gemini-queue/автоперевірка-777-$head/$model/1`t$head`t$script:Clock")
+            $m = ConvertTo-Marker ("refs/remotes/origin/gemini-queue/перевірка-777/$model/1`t$head`t$script:Clock")
             if ($lane -eq 'claude') { $m = Add-ClaudeFields $m }
             $sp = Get-StatePath (Get-MarkerKey $m)
             Write-FileAtomic $sp ('WAIT {"until":0,"retakes":5}')

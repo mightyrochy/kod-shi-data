@@ -107,7 +107,7 @@ def образ_і_суд(назва, сцен):
     Саме тут живуть відра `pipeline.перевірити_образ`, і саме тут видно, які з
     них доходять до виходу.
     """
-    import bridge as B, pipeline as PL, геометрія_речі as КМ, fit as ПС
+    import bridge as B, геометрія_речі as КМ, fit as ПС, суд_знань as PL
     вх = json.load(open("стенд_вх.json"))
     вх["сценарій"] = сцен
     вх["випадок"] = назва
@@ -184,7 +184,7 @@ def дим():
 
     Тут навмисно НЕ ловиться виняток: аварія має бути гучною. Тиша — це успіх.
     """
-    import colorspace as cs, fit as ПС, pipeline as PL, bridge as B
+    import colorspace as cs, fit as ПС, bridge as B, суд_знань as PL
     import формальність as _ФОРМ   # Н-02-01, сесія 4
     T = ПС.тіло(168, dict(плечі=98, груди=92, талія=74, стегна=99, високе_стегно=88))
     F = cs.features(cs.hx("#deb295"), cs.hx("#f1dbaa"), cs.hx("#759087"))

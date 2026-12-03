@@ -16,7 +16,7 @@ import міст_основи as МО
 import колір_річ as КР
 import colorspace as КС
 import palettes as П
-import pipeline as К
+import колір_образу as К
 
 
 def зняти(вхід):
@@ -47,7 +47,7 @@ def повтор(кольори):
     for колір in кольори:
         lab = КС.hx(колір)
         L, C, h = КС.lch(lab)
-        if not К._нейтральний_тон(h, C, L):
+        if not К.нейтральний_тон(h, C, L):
             записи.append(dict(lab=lab))
     return any(КР.та_сама_сім_я(а, б) == "так" for а, б in itertools.combinations(записи, 2))
 

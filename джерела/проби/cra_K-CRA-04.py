@@ -17,7 +17,7 @@ whose removal does not reduce any metric»), що поля припуску не
 емітує з них лише K-OUT-06 — тому вимкнення нікуди не перенесено, реєстр порожній."""
 import sys, pathlib, json
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent.parent))
-import bridge as B, pipeline as PL, status as СТ
+import bridge as B, status as СТ, суд_від_моделі as PL
 
 print("реєстр вимкнень:", dict(СТ.ВИМКНЕНІ_ПРАВИЛА) or "порожній")
 with open("стенд_вх.json", encoding="utf-8") as файл:
@@ -44,9 +44,9 @@ print("2) K-OUT-06 без припуск_см: у питаннях %d · у ве
       % (len(у_питаннях), пр_у_вердикті.count("K-OUT-06")))
 
 assert all(str(п).strip() for п in СТ.ВИМКНЕНІ_ПРАВИЛА.values()), "вимкнення без причини"
-assert not PL._вимкнене(dict(правило="K-BOD-02", суть="припуск носіння")), \
+assert not PL.вимкнене(dict(правило="K-BOD-02", суть="припуск носіння")), \
     "фільтр знову ріже за словом, а не за ID"
-assert not PL._вимкнене(dict(правило="K-CRA-04", суть="зайва річ")), "фільтр ріже K-CRA-04"
+assert not PL.вимкнене(dict(правило="K-CRA-04", суть="зайва річ")), "фільтр ріже K-CRA-04"
 assert спрацювало, "емітент мовчить — проба нічого не міряє"
 assert "K-CRA-04" in ред_у_вердикті, ред_у_вердикті
 assert у_питаннях, "драбина припусків не емітувала — друга половина нічого не міряє"
