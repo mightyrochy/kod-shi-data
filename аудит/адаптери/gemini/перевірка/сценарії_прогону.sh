@@ -51,6 +51,23 @@ q error_plain stream AGY_ERROR
 r print_timeout stream ГОТОВО
 s print_timeout_die stream AGY_ERROR_PUBLISHED
 CASES
+  # t: обрив мережі посеред ходу agy (01.12) — не AGY_ERROR: позначка чекає мережі (інтервал проходу), повтор — той самий
+  # прогін у тій самій копії з догонкою в ту саму розмову (умови перевіряє fake_agy, інакше ЗАБЛОКОВАНО); /usage без
+  # мережі (03.12) — NETWORK, не QUOTA. Повтор бере той самий або наступний запуск планувальника (гачок).
+  LOG=$(mktemp "${TMPDIR:-/tmp}/prohin.XXXXXX")
+  FAKE_USAGE=network EXTRA='{"PollMinutes":0.05}' bash "$0" ci-t network stream gemini-3.8-flash-high \
+    'sleep 5; FAKE_USAGE=ok "$PW" -NoProfile -File "$(wp "$H/side.ps1")" -Script "$(wp "$SRC/gemini_run.ps1")" -ArgsJson "$GA"' > "$LOG" 2>&1
+  RC=$?; T="${TMPDIR:-/tmp}/gemini-obhortka/ci-t"
+  GOT=$(delivered "$T/claude.log" 2>/dev/null)
+  if [ "$RC" -eq 0 ] && [[ "$GOT" == *'GEMINI ОБГОРТКА: ГОТОВО gemini/М.2-проба-обгортки '* ]] && [[ "$GOT" != *AGY_ERROR* ]] \
+    && grep -q 'квота: agy /usage -> 1 (NETWORK)' "$T/runs/wrapper.log" && ! grep -q '/usage -> 1 (QUOTA)' "$T/runs/wrapper.log" \
+    && grep -q 'лишається: чекає мережі' "$T/runs/wrapper.log" && grep -q 'повтор після обриву мережі у копії' "$T/runs/wrapper.log" \
+    && [ "$(grep -c -- '--conversation' "$T/fake/argv.log")" -ge 1 ]; then
+    echo "  ✓ t (network, stream): NETWORK — чекання, та сама копія й розмова; /usage без мережі — NETWORK"
+  else
+    echo "  ✗ t (network, stream), код $RC"; cat "$LOG"; BAD=1
+  fi
+  rm -f "$LOG"
   exit "$BAD"
 fi
 NAME=$1; SC=$2; MODE=$3; MODEL=${4:-gemini-3.8-flash-high}; HOOK=${5:-}

@@ -863,6 +863,7 @@ function Get-Nudge($M, $Check, [string]$Why) {
         'timeout' { 'Хід перевищив межу часу й зупинений обгорткою.' }
         'eof' { 'Процес agy перервався; це та сама розмова.' }
         'print_timeout' { 'Хід зупинив таймер agy: ноутбук спав чи стояв без світла; процес піднято знову, це та сама розмова.' }
+        'network' { 'Хід обірвав обрив мережі; мережа є знову, процес піднято знову — це та сама розмова й та сама робоча копія.' }
         default { 'Хід закінчився без звіту.' }
     }
 @"
@@ -893,9 +894,13 @@ function Get-ErrorCode([string]$Text, [string]$EngineName = 'agy', [string]$Effo
         $listsEfforts = $Text -cmatch ('Supported values are:.*(?<![\p{L}\p{N}_-])(?:xhigh|minimal)(?![\p{L}\p{N}_-])')
         if ($Text -match 'reasoning[._ -]?effort' -or ($badValue -and ($namesEffort -or $listsEfforts))) { return 'EFFORT_INVALID' }
     }
+    # Обрив мережі — раніше за квоту: `/usage` без мережі несе «quota summary» у власному тексті (Test-NetworkFailure, wrapper_health.ps1).
+    if (Test-NetworkFailure $Text) { return 'NETWORK' }
     # 429 — код HTTP, окреме число: у ідентифікаторі, хеші чи довшому числі події (`…a4290…`, `1429`) це не відмова за лімітом.
     if ($Text -match '(?<![\p{L}\p{N}_-])(?<![0-9][.,])429(?![\p{L}\p{N}_-])(?![.,][0-9])|RESOURCE_EXHAUSTED|[Qq]uota|[Uu]sage limit|[Rr]ate limit') { return 'QUOTA' }
-    if ($Text -match 'authentication required|[Nn]ot logged in|[Pp]lease (?:log ?in|sign in)|authentication_error|\b401\b') {
+    # Збій оновлення токена (Go oauth2: `oauth2: cannot fetch token`, `invalid_grant`, «Token has been expired or revoked») — той самий
+    # вихід з акаунта: сам по собі, у формі url.Error `<метод> "<адреса>": oauth2: …`, мережею не є (Test-NetworkFailure його не бере).
+    if ($Text -match 'authentication required|[Nn]ot logged in|[Pp]lease (?:log ?in|sign in)|authentication_error|\b401\b|oauth2: cannot fetch token|invalid_grant|Token has been expired or revoked') {
         # Без вузла оновлення входу свого рушія (EngineAuthHosts: agy — oauth2.googleapis.com, codex — auth.openai.com) рушій
         # не оновить токен і друкує те саме «потрібен вхід», що за справжнього виходу з акаунта: вхід злетів, лише коли цей
         # вузол досяжний просто зараз (перевірка саме тут, а не раніше: fetch проходу міг пройти за хвилину до обриву).
@@ -1039,9 +1044,10 @@ function Invoke-Turn($M, $Run, [string]$Text, [timespan]$Deadline) {
     [pscustomobject]@{ Kind = 'result'; Result = $res }
 }
 
-# Прогін до прийнятого звіту, межі часу чи межі догонок. Повертає код, вид звіту й число ходів.
-function Invoke-Agent($M, [string]$Start, [string]$Prompt, [string]$Dir, $Sel) {
-    $run = [pscustomobject]@{ Proc = $null; Stdin = $null; Stderr = $null; ErrFile = $null; Pending = $null; Conversation = $(if ($Sel.Engine.Name -ne 'agy') { 'oneshot' } else { '' })
+# Прогін до прийнятого звіту, межі часу чи межі догонок. Повертає код, вид звіту, число ходів і id розмови agy.
+# $Conversation — розмова agy, яку перервав обрив мережі (Enter-RunNetworkWait): перший хід — догонка в неї, а не наряд.
+function Invoke-Agent($M, [string]$Start, [string]$Prompt, [string]$Dir, $Sel, [string]$Conversation = '') {
+    $run = [pscustomobject]@{ Proc = $null; Stdin = $null; Stderr = $null; ErrFile = $null; Pending = $null; Conversation = $(if ($Sel.Engine.Name -ne 'agy') { 'oneshot' } else { $Conversation })
         Engine = $Sel.Engine; Exe = $Sel.Exe; BasePrompt = $Prompt
         Dir = $Dir; Log = (Join-Path $Dir 'agy.jsonl'); ErrLog = (Join-Path $Dir 'agy.stderr.txt'); Turn = 0
         Responses = New-Object System.Collections.Generic.List[string] }
@@ -1049,7 +1055,7 @@ function Invoke-Agent($M, [string]$Start, [string]$Prompt, [string]$Dir, $Sel) {
     $unlimited = ($Sel.Engine.Name -eq 'codex')
     # Межі — за часом неспання (Get-AwakeTime): сон ноутбука посеред ходу не закриває наряд як TIMEOUT.
     $deadline = $(if ($unlimited) { [timespan]::MaxValue } else { (Get-AwakeTime) + [timespan]::FromMinutes($TotalMinutes) })
-    $text = $Prompt
+    $text = $(if ($Sel.Engine.Name -eq 'agy' -and $Conversation) { Get-Nudge $M (Test-Report $M $Start '') 'network' } else { $Prompt })
     $turns = 0
     $answered = ''
     $nudges = 0
@@ -1139,7 +1145,8 @@ function Invoke-Agent($M, [string]$Start, [string]$Prompt, [string]$Dir, $Sel) {
         Close-StreamRun $run
     }
     $tail = (($run.Responses -join "`n") -split "`r?`n" | Select-Object -Last 60) -join "`n"
-    [pscustomobject]@{ Code = $code; Report = $report; Turns = $turns; Answer = $answered; Tail = $tail; Why = [string]$why; EngineErr = $engineErr; ErrLog = $run.ErrLog }
+    [pscustomobject]@{ Code = $code; Report = $report; Turns = $turns; Answer = $answered; Tail = $tail; Why = [string]$why; EngineErr = $engineErr; ErrLog = $run.ErrLog
+        Conversation = $(if ($run.Engine.Name -eq 'agy') { [string]$run.Conversation } else { '' }) }
 }
 
 # Коди кінця без звіту агента, чию причину знає лише рушій: його текст помилки (stderr, остання подія `error`) інакше
@@ -1535,6 +1542,7 @@ function Invoke-Task($M, $Job) {
     $waitCode = ''
     $why = ''
     $copyFailed = $false
+    $reusedCopy = $false
     Write-Log "наряд $($M.Name) $($M.Sha) -> $id (слот $($Job.slot))"
     try {
         $main = Get-RefSha 'refs/remotes/origin/main'
@@ -1560,9 +1568,12 @@ function Invoke-Task($M, $Job) {
         if (-not $sel.Exe) { $status.code = 'ENGINE_MISSING'; return }
         # Наряд старого планувальника (до самооновлення) поля base не має.
         $resume = @{ head = [string]$Job.head; base = [string]$(if ($Job -is [Collections.IDictionary]) { $Job['base'] } else { Get-JsonProp $Job 'base' }) }
+        # Повтор після обриву мережі (Enter-RunNetworkWait): `run` і `conversation` чекання — у тому самому прогоні й копії.
+        foreach ($k in @('run', 'conversation')) { $v = [string]$(if ($Job -is [Collections.IDictionary]) { $Job[$k] } else { Get-JsonProp $Job $k }); if ($v) { $resume[$k] = $v } }
+        $again = [bool]($resume['conversation'] -and $resume['run'] -ceq $id)
         $run = Get-RunStart (Get-RefSha "refs/remotes/origin/gemini/$($M.Slug)") $main $resume
         $start = $run.Start; $base = $run.Base; $att = $run.Attempt
-        if ($att -and $att.Mode -in @('MERGED', 'BEHIND')) { Write-Log "старт нової спроби $($M.Name): гілка $(if ($att.Mode -eq 'MERGED') { 'злита — від main' } else { 'відстала — main буде влито' })" }
+        if ($att -and -not $again -and $att.Mode -in @('MERGED', 'BEHIND')) { Write-Log "старт нової спроби $($M.Name): гілка $(if ($att.Mode -eq 'MERGED') { 'злита — від main' } else { 'відстала — main буде влито' })" }
         # Звірка голови — до копії задачі: мертва позначка копії не отримує.
         $review = Get-AutoReviewState $M.Slug
         if ($review -eq 'REVIEW_API') {
@@ -1583,13 +1594,29 @@ function Invoke-Task($M, $Job) {
         }
         if (Test-AutoPlanEmpty $M.Slug $taskText) { $status.code = 'EMPTY_PLAN'; return }
         $taskDir = Join-Path (Join-Path $RunsDir 'w') $id
-        try { [void](New-TaskCopy $taskDir $start $taskText) } catch { $copyFailed = $true; throw }
-        [void](Invoke-CopyGit @('checkout', '-q', '-f', '--ignore-other-worktrees', '-B', "gemini/$($M.Slug)", $start))
         $mergeStep = ''
-        if ($att -and $att.Mode -eq 'BEHIND') {
-            # Основа — після злиття: його коміт не рахується за роботу агента (Get-Facts: основа..голова).
-            $merged = Merge-MainIntoCopy $main "gemini/$($M.Slug)"
-            if ($merged) { $base = $merged } else { $mergeStep = Get-MergeStepText "gemini/$($M.Slug)" }
+        $conversation = ''
+        if ($again -and (Use-TaskCopy $taskDir $resume.base)) {
+            # Та сама копія з незакоміченою роботою й та сама розмова; основа доставки — першої спроби. Голову копії
+            # чекання відв'язало від гілки (Hold-TaskCopy): гілка наряду знову на ній, незакомічене лишається. Каскад
+            # віддав позначку Codex — копія та сама, а розмови agy він не має: наряд цілим.
+            $conversation = $(if ($sel.Engine.Name -eq 'agy') { $resume['conversation'] } else { '' }); $base = $resume.base
+            $reusedCopy = $true
+            Restore-CopyBranch "gemini/$($M.Slug)"
+            Write-Log "наряд $($M.Name): повтор після обриву мережі у копії $taskDir — $(if ($conversation) { "розмова $conversation" } else { "рушій $($sel.Engine.Name), наряд цілим" })"
+        } else {
+            if ($again) {
+                # Копії чи її основи нема — повтор новою копією від закоміченого (голова чекання вже в $start).
+                Write-Log "наряд $($M.Name): копії $taskDir для повтору після обриву мережі нема — нова копія від $start, розмова нова"
+                if (Test-Path -LiteralPath $taskDir) { [void](Remove-TaskCopy $taskDir @($resume.head, $resume.base)) }
+            }
+            try { [void](New-TaskCopy $taskDir $start $taskText) } catch { $copyFailed = $true; throw }
+            [void](Invoke-CopyGit @('checkout', '-q', '-f', '--ignore-other-worktrees', '-B', "gemini/$($M.Slug)", $start))
+            if ($att -and $att.Mode -eq 'BEHIND') {
+                # Основа — після злиття: його коміт не рахується за роботу агента (Get-Facts: основа..голова).
+                $merged = Merge-MainIntoCopy $main "gemini/$($M.Slug)"
+                if ($merged) { $base = $merged } else { $mergeStep = Get-MergeStepText "gemini/$($M.Slug)" }
+            }
         }
         # `start` результату й стану — основа доставки (Get-RunStart), а не голова, з якої почав повтор.
         $status.start = $base
@@ -1597,7 +1624,8 @@ function Invoke-Task($M, $Job) {
         Write-FileAtomic $statePath ('STARTED ' + ($status | ConvertTo-Json -Compress))
         $prompt = Get-Prompt $MA $taskText $sel.Engine.Name $taskDir $mergeStep
         [IO.File]::WriteAllText((Join-Path $dir 'prompt.md'), $prompt, $script:Utf8)
-        $res = Invoke-Agent $MA $base $prompt $dir $sel
+        $res = Invoke-Agent $MA $base $prompt $dir $sel $conversation
+        $reusedCopy = $false
         # Рушій повертається лише після Stop-Tree: факти, бандл, прибирання копії моделі не кличуть. Виняток посеред
         # прогону дерево не зупиняє — тоді оренду відпускає кінець процесу наряду, як раніше.
         Exit-GpuAfterAgent $Job
@@ -1611,6 +1639,7 @@ function Invoke-Task($M, $Job) {
         $status.engine_answer_utc = [string](Get-JsonProp $res 'Answer')
         if ($res.Code -eq 'MODEL_INVALID') { $status.models = @(Get-AgyModels) }
         if ($res.Code -eq 'QUOTA') { $waiting = Enter-RunQuotaWait $M $sel $status $res $dir }
+        if ($res.Code -eq 'NETWORK') { $waiting = Enter-RunNetworkWait $M $status $res }
         # Залишок квоти після прогону — для рядка кінця наряду.
         $qa = $(if ($sel.Engine.Name -eq 'agy' -and -not $waiting) { Get-Quota $sel.Model -Fresh } else { $q })
         if ($qa.Known) { $status.quota = $qa.Left; $status.qgroup = $qa.Group }
@@ -1636,10 +1665,21 @@ function Invoke-Task($M, $Job) {
             Write-RunCause $id $waitCode (Get-RunCause $waitCode)
         }
         # Зроблене — у бандлі (кінець) чи в стані чекання квоти: копія задачі геть, лишається з комітами поза доставленим.
-        $also = @($status.start)
-        if ($waiting -and $script:TaskCopy) { $ws = Get-MarkerState $M; if ($ws.Kind -eq 'WAIT') { $also += [string](Get-JsonProp $ws.Wait 'head') } }
-        $kept = Close-TaskCopy (Get-RunDelivered $id $also)
-        if ($kept) { Write-Log "наряд $($M.Name): копія $kept лишається — коміти поза доставленим" }
+        # Чекання мережі, що назвало цей прогін (`run`), — копія лишається повторові з незакоміченим.
+        $also = @($status.start); $hold = ''
+        if ($waiting -and $script:TaskCopy) {
+            $ws = Get-MarkerState $M
+            if ($ws.Kind -eq 'WAIT') {
+                $also += [string](Get-JsonProp $ws.Wait 'head')
+                if ([string](Get-JsonProp $ws.Wait 'run') -ceq $id) { $hold = "чекає мережі: повтор продовжить розмову $(Get-JsonProp $ws.Wait 'conversation') тут" }
+            }
+        }
+        # Копію чекання повтор узяв, а агента не запущено (збій до Invoke-Agent): стану WAIT уже нема, і прибирання стерло б
+        # незакомічене, коли голова без недоставлених комітів, — копія лишається з kept.txt.
+        $keep = $reusedCopy -and -not $waiting -and $script:TaskCopy
+        if ($keep) { $hold = 'повтор після обриву мережі не дійшов до агента: у копії незакомічене' }
+        $kept = Close-TaskCopy (Get-RunDelivered $id $also) $hold -Keep:([bool]$keep)
+        if ($kept -and -not $hold) { Write-Log "наряд $($M.Name): копія $kept лишається — коміти поза доставленим" }
     }
 }
 
@@ -1684,6 +1724,21 @@ function Enter-RunQuotaWait($M, $Sel, $Status, $Res, [string]$Dir) {
     if ($null -eq $n) { Write-Log "квота: $($M.Name) — повернень у чергу понад $script:MaxRetakes, кінець $($Status.code)"; return $false }
     if ($engineFailure) { return $true }
     Write-QuotaStatus $M (New-RunId (Get-MarkerKey $M)) $group $until @{ engine = $Sel.Engine.Name; turns = $Status.turns; retake = $n }
+    $true
+}
+
+# Обрив мережі посеред прогону (NETWORK): позначка чекає мережі (Set-NetworkWait — те саме чекання, що в claude_run.ps1).
+# agy не пушить, тож незакомічене є лише в копії задачі, а хід думки — у розмові рушія: з id розмови стан WAIT несе `run` і
+# `conversation`, копія лишається (Close-TaskCopy -Hold), повтор — той самий прогін у тій самій копії з догонкою в ту саму
+# розмову (--conversation). Без id розмови (рушій його не віддав; Codex розмови не має) — продовження від закоміченої
+# голови, як після квоти. Понад MaxRetakes — $false: кінець NETWORK. $true — позначка чекає.
+function Enter-RunNetworkWait($M, $Status, $Res) {
+    $f = Get-Facts $M $Status.start
+    $resume = $(if ($f.Ahead -gt 0) { @{ head = $f.Head; base = [string]$Status.start } } else { @{ head = ''; base = '' } })
+    if ($Res.Conversation -and $script:TaskCopy) { $resume['base'] = [string]$Status.start; $resume['run'] = [string]$Status.id; $resume['conversation'] = $Res.Conversation }
+    $n = Set-NetworkWait $M $resume
+    if ($null -eq $n) { Write-Log "мережа: $($M.Name) — повернень у чергу понад $script:MaxRetakes, кінець NETWORK"; return $false }
+    Write-Log "позначка $($M.Name): обрив мережі, повтор у черзі (повернення $n) — $(if ($resume.ContainsKey('run')) { "копія й розмова $($resume['conversation']) лишаються" } else { 'від закоміченої голови' })"
     $true
 }
 
@@ -1875,14 +1930,16 @@ function Start-Markers($Workers) {
         $lane = $(if ($sel.Engine.Name -eq 'codex') { 'codex' } else { 'agy' })
         $slot = Get-FreeSlot $lane ([int]$script:Limits.slots[$lane]) $Workers
         if (-not $slot) { Add-Skip $m "нема вільного слота смуги $lane"; Add-Hold $script:Held 'SLOTS' 'слоти зайняті' $m.Name; continue }
-        $id = New-RunId (Get-MarkerKey $m)
+        $wait = Get-WaitResume $(if ($st.Kind -eq 'WAIT') { $st.Wait } else { $null })
+        # Повтор після обриву мережі (Enter-RunNetworkWait) — той самий прогін: його тека, копія задачі й розмова.
+        $id = $(if ($wait.ContainsKey('conversation') -and [string]$wait['run'] -cmatch '^[0-9]{8}-[0-9]{6}-[0-9a-f]{12}$') { [string]$wait['run'] } else { New-RunId (Get-MarkerKey $m) })
         if (-not (New-Claim $m $id)) { continue }
         # Усе між claim і STARTED — під одним обліком відмов (retakes, MaxRetakes, CRASH на межі), 10162/10182.
         try {
             $dir = Join-Path $RunsDir $id
             [void](New-Item -ItemType Directory -Force -Path $dir)
             # Продовження попередньої спроби (голова й основа доставки) — поля head і base наряду.
-            $job = (Get-WaitResume $(if ($st.Kind -eq 'WAIT') { $st.Wait } else { $null })) + @{ id = $id; dir = $dir; slot = $slot; lane = $lane; ref = $m.Ref; sha = $m.Sha; time = $m.Time; name = $m.Name
+            $job = $wait + @{ id = $id; dir = $dir; slot = $slot; lane = $lane; ref = $m.Ref; sha = $m.Sha; time = $m.Time; name = $m.Name
                 slug = $m.Slug; model = $m.Model; n = $m.N; cond = $m.Cond; prio = $m.Prio; deadline = $m.Deadline; gpu = $m.Gpu
                 sel = @{ engine = $sel.Engine.Name; emodel = $sel.Engine.Model; effort = $sel.Engine.Effort; model = $sel.Model
                     qknown = $sel.Quota.Known; qleft = $sel.Quota.Left; qgroup = $sel.Quota.Group }
