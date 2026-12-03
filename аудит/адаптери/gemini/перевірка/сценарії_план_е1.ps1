@@ -169,7 +169,7 @@ try {
         try { $null = Get-AutoLivePlan $buildMain } catch { $message = $_.Exception.Message }
         $saved = ConvertFrom-Json ([IO.File]::ReadAllText((Join-Path $LaneDir 'review-api.json'), $utf))
         Check '4 бюджет вичерпано: AUTO_BUDGET, у мережу пішов лише дозволений запит' ($message -ceq 'AUTO_BUDGET' -and $script:RestCalls -eq 1 -and @($saved.calls).Count -eq 30)
-        Check '4 перевірка PR бачить те саме вичерпання' ((Get-AutoReviewState ('автоперевірка-9-' + ('a' * 40))) -ceq 'REVIEW_API')
+        Check '4 перевірка PR бачить те саме вичерпання' ((Get-AutoReviewState 'перевірка-9') -ceq 'REVIEW_API')
         # Збій мережі: спільна пауза, наступна спроба не йде в мережу.
         Reset-Budget; Reset-Counters
         $script:RestFail = 'HTTP 403'; $script:RestFailAt = 2
@@ -201,11 +201,11 @@ try {
         $budgetOk = $true
         for ($i = 1; $i -le 12; $i++) { $budgetOk = $budgetOk -and [bool](Enter-PlanWait $n 'AUTO_BUDGET') }
         Check '5 AUTO_BUDGET: двічі по шість разів чекання без PLAN_FAILED, retakes не росте' ($budgetOk -and (Get-Retakes (Get-StatePath (Get-MarkerKey $n))) -eq 0 -and $(Get-MarkerState $n).Wait.group -ceq 'REVIEW_API')
-        # Автоперевірка PR лишається при REVIEW_API без межі, як і була.
-        $r = ConvertTo-Marker ("refs/remotes/origin/gemini-queue/автоперевірка-41-$('a' * 40)/gpt-6.1-sol-high/1`t$buildMain`t1")
+        # Перевірка PR лишається при REVIEW_API без межі, як і була.
+        $r = ConvertTo-Marker ("refs/remotes/origin/gemini-queue/перевірка-41/gpt-6.1-sol-high/1`t$buildMain`t1")
         $reviewOk = $true
         for ($i = 1; $i -le 8; $i++) { $reviewOk = $reviewOk -and [bool](Enter-PlanWait $r 'HTTP 403') }
-        Check '5 автоперевірка PR: збій API — REVIEW_API без межі' ($reviewOk -and (Get-Retakes (Get-StatePath (Get-MarkerKey $r))) -eq 0)
+        Check '5 перевірка PR: збій API — REVIEW_API без межі' ($reviewOk -and (Get-Retakes (Get-StatePath (Get-MarkerKey $r))) -eq 0)
         Check '5 код PLAN_FAILED є в таблиці кодів публікатора' ($script:RunCodes.ContainsKey('PLAN_FAILED') -and ([string]$script:RunCodes['PLAN_FAILED']).Length -gt 10)
         Check '5 PLAN_FAILED не тихий: правило ЧЕРГА.md «будить усе, крім STALE, REVIEW_API, EMPTY_PLAN»' ('PLAN_FAILED' -cnotmatch $script:QuietBlockedCodes -and 'REVIEW_API' -cmatch $script:QuietBlockedCodes)
         $queueDoc = [IO.File]::ReadAllText((Join-Path $SourceDir 'ЧЕРГА.md'), $utf)

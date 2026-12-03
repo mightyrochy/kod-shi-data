@@ -41,12 +41,12 @@ try {
     }
     $script:Seq = 1
 
-    # Факти 28–29.10: 14 рядків STALE за автоперевірками й пачкою.
-    $facts = @('автоперевірка-2122-aaa', 'автоперевірка-2122-bbb', 'автоперевірка-2122-ccc', 'автоперевірка-2124-aaa', 'автоперевірка-2124-bbb',
-        'автоперевірка-2124-ccc', 'автоперевірка-2132-aaa', 'автоперевірка-2133-aaa') | ForEach-Object { "GEMINI ОБГОРТКА: ЗАБЛОКОВАНО gemini/$_ STALE" }
-    $facts += @(1974, 1977, 1975, 1981, 1983, 1985) | ForEach-Object { "GEMINI ОБГОРТКА: ЗАБЛОКОВАНО claude/автоперевірка-$_-aaa STALE" }
+    # Факти 28–29.10: 14 рядків STALE за перевірками й пачкою.
+    $facts = @('перевірка-2122-aaa', 'перевірка-2122-bbb', 'перевірка-2122-ccc', 'перевірка-2124-aaa', 'перевірка-2124-bbb',
+        'перевірка-2124-ccc', 'перевірка-2132-aaa', 'перевірка-2133-aaa') | ForEach-Object { "GEMINI ОБГОРТКА: ЗАБЛОКОВАНО gemini/$_ STALE" }
+    $facts += @(1974, 1977, 1975, 1981, 1983, 1985) | ForEach-Object { "GEMINI ОБГОРТКА: ЗАБЛОКОВАНО claude/перевірка-$_-aaa STALE" }
     $quota = 'GEMINI ОБГОРТКА: ЗАБЛОКОВАНО codex/крок QUOTA0_CODEX_M60'
-    $wake = "GEMINI ОБГОРТКА: ГОТОВО gemini/автоперевірка-9-$sha $sha"
+    $wake = "GEMINI ОБГОРТКА: ГОТОВО gemini/перевірка-9 $sha"
 
     Scenario '1 закритий перелік кодів' {
         # Усі коди з $script:RunCodes, $script:IsolationChecks, кодів публікації та службових рядків.
@@ -67,7 +67,7 @@ try {
         Check '1 STALE із зайвим словом у рядку будить' (Test-DispatcherAction 'GEMINI ОБГОРТКА: ЗАБЛОКОВАНО gemini/крок X STALE')
         Check '1 ТРИВОГА будить' (Test-DispatcherAction 'GEMINI ОБГОРТКА: ТРИВОГА AUTH CLOUD')
         Check '1 ЛАНЦЮГ будить' (Test-DispatcherAction 'GEMINI ОБГОРТКА: ЛАНЦЮГ CHAIN_API')
-        foreach ($kind in @('перевірка-12', 'pachka-3', 'автоживий-штамп', 'автоперевірка-9')) {
+        foreach ($kind in @('перевірка-12', 'pachka-3', 'автоживий-штамп')) {
             Write-FileAtomic "$WorkDir/state/kind.json" ((@{slug=$kind;line="GEMINI ОБГОРТКА: ГОТОВО gemini/$kind $sha"}) | ConvertTo-Json)
             Check "1 ГОТОВО $kind — будить" (Test-DispatcherAction "GEMINI ОБГОРТКА: ГОТОВО gemini/$kind $sha")
         }
@@ -147,7 +147,7 @@ try {
         Deliver ($facts)
         $script:GhBodies = @()
         function Invoke-Native { param($Exe, $Arguments, $WorkDirectory, $TimeoutMinutes, $StdIn) $script:GhBodies += , [string]$StdIn; [pscustomobject]@{Code = 0; Out = '{"id":7}'; Err = ''} }
-        Write-FileAtomic "$WorkDir/state/wake.json" ((@{slug="автоперевірка-9-$sha";line=$wake;sent=$false;attempts=0}) | ConvertTo-Json -Compress)
+        Write-FileAtomic "$WorkDir/state/wake.json" ((@{slug="перевірка-9";line=$wake;sent=$false;attempts=0}) | ConvertTo-Json -Compress)
         Check '5 запасний канал підтверджено' (Send-Fallback $wake)
         $body = ($script:GhBodies[0] | ConvertFrom-Json).body
         Check '5 у тілі коментаря — основний рядок і зведення 14' (($body -split "`n")[0] -ceq $wake -and ($body -split "`n")[1] -ceq 'ЗВЕДЕННЯ БЕЗ ПРОБУДЖЕННЯ: 14')

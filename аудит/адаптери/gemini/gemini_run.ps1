@@ -563,8 +563,7 @@ function Get-CodexReset([string]$Text) {
 
 # Останній вимір Codex (`limits` у quota-codex.json): $true, коли він має вікна й у кожному залишок більший за нуль. Тоді відмова
 # без часу скидання — збій рушія, а не вичерпана квота: справжню відмову Codex подає з часом скидання (Get-CodexReset). Нуль у
-# вікні, невимірене чи порожнє — $false: вимір нічого не доводить, відмова лишається квотою. Ту саму перевірку веде
-# Test-CodexMeasuredLeft у wrapper_chain.ps1 (публікатор не вантажить цього файлу).
+# вікні, невимірене чи порожнє — $false: вимір нічого не доводить, відмова лишається квотою.
 function Test-CodexMeasuredLeft($Limits) {
     $any = $false
     foreach ($l in @($Limits)) {
@@ -1584,7 +1583,7 @@ function Invoke-Task($M, $Job) {
         if ($review -ne 'LIVE') { $status.code = $review; return }
         try { $taskText = Add-AutoTaskContext $M.Slug $taskText $M.Sha $M.Model }
         catch {
-            # Збій контексту (план живого, вхід автоперевірки): чекання з лічильником; на межі — PLAN_FAILED, що будить диспетчера.
+            # Збій контексту (план живого): чекання з лічильником; на межі — PLAN_FAILED, що будить диспетчера.
             if (Enter-PlanWait $M $_.Exception.Message $resume) { $waiting = $true; $waitCode = 'PLAN_WAIT' }
             else {
                 $status.code = 'PLAN_FAILED'
@@ -1917,7 +1916,6 @@ function Start-Markers($Workers) {
             Write-FileAtomic (Get-StatePath (Get-MarkerKey $m)) 'STALE'
             continue
         }
-        if (Test-OldChainMarker $m) { Add-Skip $m 'давня позначка ланцюга: перевірки ставить диспетчер, умова не p2'; continue }
         if ((@($Workers | Where-Object { $_.Slug -ceq $m.Slug -and -not $_.Proc.HasExited }).Count -gt 0) -or (Test-SlugBusy $m.Slug $script:Lanes)) { Add-Skip $m 'той самий наряд уже йде в слоті'; continue }
         if ($m.Gpu) {
             if ($null -eq $gpuWhy) { $gpuWhy = Get-GpuBusyReason }
