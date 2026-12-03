@@ -580,6 +580,14 @@ function Get-Lane([string]$Model) {
     'agy'
 }
 
+function Get-CondLaneRefusal([string]$Cond, [string]$Model) {
+    <# Код відмови до старту за умовами позначки, яких смуга не тримає, або ''. `s1` (перша сцена плану окремо) — лише смуга
+    Claude: її сесія сама відкриває PR звіту першої сцени, а звіт `автоживий-*` смуг agy й Codex без рядків дошки PR не
+    дістає (`Test-ReviewBranch`), і план решти (`pulls`) його запису не побачив би — жене першу сцену вдруге. #>
+    if (@($Cond -split '-') -ccontains 's1' -and (Get-Lane $Model) -cne 'claude') { return 'S1_NOT_CLAUDE' }
+    ''
+}
+
 # Клас моделі за назвою: код — flash, проєктування — pro; інше — без каскаду.
 function Get-ModelClass([string]$Model) {
     $t = @(Get-NameTokens $Model)
@@ -2178,12 +2186,33 @@ function Get-LiveSceneInputs([string]$Text, $Registry) {
     $inputs
 }
 
+function Get-LiveRemovedQuestions([string]$Text) {
+    <# Зняті диспетчером питання (`аудит/проби/зняті_питання.txt` збірки; менеджер 03.12): рядок `<PR>|<сцена>|<причина>`,
+    `#` і порожні пропущено, рядок без номера, сцени чи причини — теж. Повертає «PR|сцена» → причина: план пропускає
+    таку пару, як прогнану, тож зняте наступний план не бере знову. Повтор — `зняті_питання` у
+    `джерела/прилади/живий_після_прогнано.py`. #>
+    $removed = @{}
+    foreach ($row in ($Text -split "`n")) {
+        $row = $row.TrimEnd("`r").TrimStart([char]0xFEFF)
+        if (-not $row.Trim() -or $row.TrimStart().StartsWith('#')) { continue }
+        $fields = $row.Split([char]'|', 3)
+        if ($fields.Count -lt 3) { continue }
+        $pr = $fields[0].Trim(); $scene = $fields[1].Trim(); $why = $fields[2].Trim()
+        if ($pr -cnotmatch '^[1-9][0-9]*$' -or -not $scene -or -not $why) { continue }
+        $removed["$pr|$scene"] = $why
+    }
+    $removed
+}
+
 function Get-LiveQuestionUnfit([string]$Question, [string]$Mode, [string]$SceneInput) {
     <# Причина, з якої сцена механічно не може відповісти на питання `ЖИВИЙ ПІСЛЯ`, або ''. Лише те, що видно з тексту без
     здогаду: голова питання (до першої «→») питає про повтор запису (replay), а не про відповідь продукту; голова називає
     файлову змінну стенда (PORTRET, FOTO_RECHI, ROZMOVA), якої нема ні у вході сцени, ні в режимі питання; голова питає про
     збирання, а режим питання (друге поле «→», без нього — режим реєстру) — «розмова» без «й повне», що не збирає.
-    Слова «фото» чи «кадр» самі не є ознакою: кадри каталогу й фото заміни є без FOTO, тож це був би здогад. #>
+    Слова «фото» чи «кадр» самі не є ознакою: кадри каталогу й фото заміни є без FOTO, тож це був би здогад.
+    Не названо, що вважати відповіддю (`аудит/ПЕРЕВІРКА.md`, розділ 3; менеджер 03.12): голова — не питання «чи …?» (його
+    відповідь — «так/ні») і четвертого поля «→ відповідь» нема чи воно «—». Чи «чи …?» називає видиме в записі, вирішує
+    диспетчер, складаючи план, а не обгортка. #>
     $fields = $Question.Split([char]0x2192)
     $head = $fields[0]
     $mode = if ($fields.Count -gt 1) { $fields[1].Trim() } else { $Mode }
@@ -2195,6 +2224,10 @@ function Get-LiveQuestionUnfit([string]$Question, [string]$Mode, [string]$SceneI
         }
     }
     if ($head -match 'збиранн' -and $mode -cmatch '^розмова(?!\s+й\s+повне)') { return "питання про збирання, а режим «$mode» образів не збирає" }
+    $answer = if ($fields.Count -gt 3) { $fields[3].Trim() } else { '' }
+    if ((-not $answer -or $answer -ceq '—' -or $answer -ceq '-') -and $head -notmatch '(?<!\p{L})чи(?!\p{L}).*\?') {
+        return 'не названо, що в записі вважати відповіддю: питання не «чи …?» і без поля «→ відповідь» (четверте поле рядка)'
+    }
     ''
 }
 
@@ -2707,6 +2740,9 @@ function Get-AutoLivePlan {
     $registry = Get-LiveSceneRegistry $registryText
     if (-not $registry.Count) { throw 'AUTO_REGISTRY' }
     $inputs = Get-LiveSceneInputs $registryText $registry
+    # Зняті диспетчером питання збірки: план пропускає їх, як прогнані (поле `ran`, ключ `зняті_питання.txt`).
+    $removedText = Invoke-Git @('cat-file','blob',"${BuildMain}:аудит/проби/зняті_питання.txt") -AllowFail
+    $removedPairs = if ($removedText.Code -eq 0) { Get-LiveRemovedQuestions $removedText.Out } else { @{} }
     # Оцінки прогонів у дереві збірки: запис пари, яку оцінка тієї теки дала «не виміряно», прогнаним не рахується.
     $unanswered = Get-AutoEvalUnanswered $BuildMain
     $carry = $boundary.carry
@@ -2794,6 +2830,10 @@ function Get-AutoLivePlan {
                 continue
             }
             if ($item.error) { $bad += @(@{pr=$pr.number;line=$item.line;reason=$item.error}); $merges[[string]$pr.number] = $merge; continue }
+            if ($removedPairs.ContainsKey("$($pr.number)|$($item.id)")) {
+                $ranBy['зняті_питання.txt'] = 1 + $(if ($ranBy.Contains('зняті_питання.txt')) { $ranBy['зняті_питання.txt'] } else { 0 })
+                continue
+            }
             # Сцена режиму «функція» — код без моделі: її ставить хмарна сесія, не ноутбук.
             $inCloud = $item.mode -cmatch '^функція'
             $target = if ($inCloud) { $cloud } else { $scenes }

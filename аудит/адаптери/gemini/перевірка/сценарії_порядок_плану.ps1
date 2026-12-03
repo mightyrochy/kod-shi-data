@@ -55,7 +55,7 @@ try {
         $merges[$n] = Repo-Commit $date "Злиття $n"
         $script:Merged += [pscustomobject]@{number = $n; user = @{login = 'mightyrochy'}; head = @{ref = "claude/код-$n"; repo = @{full_name = 'mightyrochy/kod-shi-data'}}
             base = @{ref = 'main'; repo = @{full_name = 'mightyrochy/kod-shi-data'}}; merge_commit_sha = $merges[$n]; merged_at = $date; created_at = $date; updated_at = $date
-            body = "ЖИВИЙ ПІСЛЯ: $($scenesOf[$n]) — питання $n"}
+            body = "ЖИВИЙ ПІСЛЯ: $($scenesOf[$n]) — чи є $($n)?"}
     }
     $build = $merges[105]
     $script:PlanPulls = @($script:Merged)
@@ -74,7 +74,7 @@ try {
         $cloudDir = "$repo/аудит/проби/Тестовий-прогін-хмара-стенд"
         $record = "$cloudDir/$($ids[0])"
         foreach ($sub in @('знімки', 'VIDPOVIDI/обмін')) { [void][IO.Directory]::CreateDirectory("$record/$sub") }
-        [IO.File]::WriteAllText("$cloudDir/ПЛАН.json", (ConvertTo-Json -Compress -Depth 5 @{build = $build; scenes = @{$ids[0] = @(@{pr = 101; question = 'питання 101'})}}), $utf)
+        [IO.File]::WriteAllText("$cloudDir/ПЛАН.json", (ConvertTo-Json -Compress -Depth 5 @{build = $build; scenes = @{$ids[0] = @(@{pr = 101; question = 'чи є 101?'})}}), $utf)
         [IO.File]::WriteAllText("$cloudDir/done.txt", ('{"сцена": "' + $ids[0] + '", "rc": 0, "секунд": 300}' + "`n"), $utf)
         [IO.File]::WriteAllText("$record/результат.json", ('{"rc": 0, "sha": "' + $build + '"}'), $utf)
         foreach ($file in @('повтор.json', 'лог.txt', 'знімки/доказ.json', 'VIDPOVIDI/обмін/1.json')) { [IO.File]::WriteAllText("$record/$file", '{}', $utf) }
@@ -135,6 +135,33 @@ try {
         $headRest = Repo-Commit '2026-11-01T08:00:00Z' 'Звіт решти (без записів решти)'
         $pairs = Get-AutoRanPairs @(& $report 200 $headRest) ([datetimeoffset]::MinValue)
         Check '3 після ПЛАН.json решти пари першої сцени — прогнані, решти без записів — ні' ($pairs.ContainsKey("102|$($order1[0])") -and $pairs.ContainsKey("105|$($order1[0])") -and $pairs.Count -eq 2)
+    }
+    Scenario '4 зняте питання' {
+        # Питання, на яке жоден режим стенда не відповість, диспетчер знімає рядком `<PR>|<сцена>|<причина>` у
+        # `аудит/проби/зняті_питання.txt`. ДО: файла план не читав — зняте питання наступний план брав знову.
+        $before = @(Plan-Scenes (Repo-Commit '2026-11-02T01:00:00Z' 'Перед зняттям'))
+        [IO.File]::WriteAllText("$repo/аудит/проби/зняті_питання.txt", ("# PR|сцена|причина`n104|$($ids[3])|режим, якого стенд не виконає; автор не відповів`n" +
+            "103|$($ids[2])|`nx|$($ids[0])|без номера`n"), $utf)
+        $removedBuild = Repo-Commit '2026-11-02T02:00:00Z' 'Зняте питання'
+        $after = ConvertFrom-Json (Get-AutoLivePlan $removedBuild)
+        $afterIds = @($after.scenes.PSObject.Properties.Name)
+        "ДАНІ зняте: сцен до $($before -join ', '); після $($afterIds -join ', '); ran.зняті_питання.txt = $($after.ran.'зняті_питання.txt')"
+        Check '4 ДО: сцена питання 104 — у плані' ($ids[3] -cin $before)
+        Check '4 зняте (104) план не бере, решта плану та сама; рядок без причини чи номера — не зняття' ($ids[3] -cnotin $afterIds -and
+            ($afterIds -join ',') -ceq (@($before | Where-Object { $_ -cne $ids[3] }) -join ',') -and $ids[2] -cin $afterIds)
+        Check '4 зняте лічиться в ran, не в bad' ([int]$after.ran.'зняті_питання.txt' -eq 1 -and -not @($after.bad | Where-Object { [string]$_.pr -eq '104' }).Count)
+        $again = ConvertFrom-Json (Get-AutoLivePlan (Repo-Commit '2026-11-02T03:00:00Z' 'Наступна збірка'))
+        Check '4 наступна збірка зняте теж не бере' ($ids[3] -cnotin @($again.scenes.PSObject.Properties.Name))
+    }
+    Scenario '5 s1 поза смугою Claude' {
+        # Відмова до старту тим самим шляхом, що NOT_ON_MAIN і NO_TASK_FILE: код у стані запуску, причина — у RunCodes.
+        Check '5 s1 у смузі agy чи Codex — S1_NOT_CLAUDE; у cc-… і без s1 — без відмови' ((Get-CondLaneRefusal 'gpu-p1-s1' 'gemini-3.8-flash-high') -ceq 'S1_NOT_CLAUDE' -and
+            (Get-CondLaneRefusal 's1' 'gpt-5.5-codex') -ceq 'S1_NOT_CLAUDE' -and (Get-CondLaneRefusal 'gpu-p1-s1' 'cc-claude-sonnet-5-5-medium') -ceq '' -and
+            (Get-CondLaneRefusal 'gpu-p1' 'gemini-3.8-flash-high') -ceq '')
+        $runText = [IO.File]::ReadAllText((Join-Path $SourceDir 'gemini_run.ps1'), $utf)
+        Check '5 gemini_run відмовляє до старту (після NO_TASK_FILE, до читання наряду), причина й код — у RunCodes і CauseOfCode' (
+            $runText -cmatch "(?s)'NO_TASK_FILE'; return \}\s*\r?\n\s*\`$condRefusal = Get-CondLaneRefusal .*?\`$status\.code = \`$condRefusal; return \}\s*\r?\n\s*\`$taskText" -and
+            $runText -cmatch "S1_NOT_CLAUDE = '" -and [string]$script:RunCodes['S1_NOT_CLAUDE'] -cmatch '^умова s1')
     }
 } finally {
     if ((Split-Path -Parent $tmp) -eq [IO.Path]::GetTempPath().TrimEnd('\', '/') -and (Split-Path -Leaf $tmp) -cmatch '^poriadok-planu-[0-9a-f]{32}$') { Remove-Item -LiteralPath $tmp -Recurse -Force }
