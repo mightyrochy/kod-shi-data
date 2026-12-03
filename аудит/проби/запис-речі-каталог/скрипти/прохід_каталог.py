@@ -260,6 +260,7 @@ def головна():
     а.add_argument("--сире", action="store_true", help="сирі відповіді моделі — `<стан>/сире.jsonl` (не в гілку)")
     а.add_argument("--гілка-стану", default="")
     а.add_argument("--відновити", action="store_true")
+    а.add_argument("--без-кадрів", action="store_true", help="лише речі без власного кадра (перевірка запису за словами)")
     а.add_argument("--без-опису", action="store_true", help="лише для виміру ціни опису: опис порожній")
     а.add_argument("--частина", type=int, default=1000)
     а.add_argument("--міряти", type=int, default=300, help="після скількох готових речей рахувати прогноз")
@@ -316,6 +317,8 @@ def головна():
         if старий and старий.get("статус") in ("ok", "без_фото") and старий.get("картка") == в:
             continue
         черга.append(п)
+    if арг.без_кадрів:
+        черга = [п for п in черга if not картки[п["ід"]][0]["кадри"]]
     черга = черга[:арг.ліміт]
     print(f"готових у стані {sum(1 for л in стан_речей.values() if л.get('статус') == 'ok')}, у черзі {len(черга)}",
           flush=True)
