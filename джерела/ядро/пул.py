@@ -3,7 +3,6 @@ from collections import Counter, defaultdict
 from functools import partial
 from hashlib import blake2s
 import math
-import re
 from itertools import zip_longest
 
 from добір_вагою import добрати
@@ -16,7 +15,6 @@ from .річ import читати
 НАРЯД = None
 _ПІДЛОГА = ДОБІР["підлога"]
 _СЛОТ_ВИДУ = {код: слот for слот, код in СЛОТИ.items()}
-_ЯВНО_БУДЕННІ = re.compile(r"\b(?:шорти|худі|шльопан\w*|пляжн\w*|купальник\w*|парео)\b", re.IGNORECASE)
 _СМІЛИВІ_ГІЛКИ = ("на межі", "розрив")
 
 
@@ -84,7 +82,8 @@ def _межа(річ, відмови, рівень, погода, буденні
     ошатність = _смуга(річ.поля["ошатність"].значення)
     тип = річ.поля["тип"].значення
     if рівень and ошатність and рівень[0] - ошатність[1] >= ДОБІР["відрив_рівня"]:
-        if (isinstance(тип, str) and (тип in буденні or _ЯВНО_БУДЕННІ.fullmatch(тип))) or _ЯВНО_БУДЕННІ.search(річ.назва):
+        from feed import явно_буденний_тип
+        if (isinstance(тип, str) and тип in буденні) or явно_буденний_тип(тип, річ.назва):
             return "явно_чуже", "below_event_level"
     if погода not in (НЕВІДОМО, НЕ_ПЕВНИЙ):
         сезон = річ.поля["сезон_тканини"].значення
