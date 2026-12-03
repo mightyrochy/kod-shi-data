@@ -817,7 +817,7 @@
      ]
     },
     "palette": {
-     "description": "схема палітри, яку вона обрала",
+     "description": "схема палітри або доручення стилістці",
      "enum": [
       "neutrals_plus_accent",
       "tonal",
@@ -825,6 +825,7 @@
       "muted_complementary",
       "triad",
       "color_block",
+      "stylist_choice",
       "unknown"
      ]
     },
@@ -2450,7 +2451,7 @@
        },
        {
         "const": "palette",
-        "description": "схема палітри, яку вона обрала"
+        "description": "схема палітри або доручення стилістці"
        },
        {
         "const": "formality",
@@ -2674,7 +2675,7 @@
          },
          {
           "const": "palette",
-          "description": "схема палітри, яку вона обрала"
+          "description": "схема палітри або доручення стилістці"
          },
          {
           "const": "formality",
@@ -3186,7 +3187,7 @@
          "minLength": 1
         },
         "value": {
-         "description": "схема палітри, яку вона обрала",
+         "description": "схема палітри або доручення стилістці",
          "enum": [
           "neutrals_plus_accent",
           "tonal",
@@ -3194,6 +3195,7 @@
           "muted_complementary",
           "triad",
           "color_block",
+          "stylist_choice",
           "unknown"
          ]
         }
