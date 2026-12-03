@@ -98,6 +98,12 @@ class ПовторНаВідмову(unittest.TestCase):
         self.assertTrue(any(з.startswith("colour") for з in р["збої"]), р["збої"])
         self.assertEqual(запис.відмови(р["збої"]), {})
 
+    def test_вид_поза_переліком_повтору_не_має(self):
+        м = self.модель(відповідь({"kind": "pumps"}), відповідь({"kind": "shoes"}))
+        р = запис.записати("взуття", {}, [], м)
+        self.assertEqual((len(м.виклики), р["код"].get("kind", НЕВІДОМО)), (1, НЕВІДОМО))
+        self.assertEqual(запис.відмови(р["збої"]), {})
+
     def test_відмова_кольору_не_заважає_повтору_іншого_поля(self):
         м = self.модель(відповідь({"kind": "shirt", "colour": СИНІЙ, "fit": "very_baggy"}), відповідь({"fit": "relaxed"}))
         р = запис.записати("верх", {}, [], м)
