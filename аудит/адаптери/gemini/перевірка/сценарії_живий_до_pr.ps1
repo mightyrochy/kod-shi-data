@@ -156,13 +156,6 @@ try {
             Complete-EngineDrafts
             Check 'збій API лишає запит для повтору' (@(Get-ChildItem "$WorkDir/drafts/*.json").Count -eq 1)
             $script:ApiFail=$false; Complete-EngineDrafts
-            Import-Functions 'queue_lanes.ps1' @('Add-AutoTaskContext','ConvertTo-Marker','Get-Lane')
-            $script:QueuePrefix = 'refs/remotes/origin/gemini-queue/'
-            foreach ($slug in @('перевірка-91')) {
-                $marker = ConvertTo-Marker ("$script:QueuePrefix$slug/gpt-6.1-terra-high/1/p1`t$script:Head`t1")
-                $text = Add-AutoTaskContext $marker.Slug 'наряд' $marker.Sha $marker.Model
-                Check "${slug}: модель позначки є в тексті перед запуском" ($marker.Valid -and $text.Contains('Модель перевірки: `gpt-6.1-terra-high`'))
-            }
             $workflow = [IO.File]::ReadAllText((Join-Path $SourceDir '../../../.github/workflows/obhortka.yml'),$utf)
             Check 'стенд підключено в матрицю CI рівно раз' ([regex]::Matches($workflow,"'сценарії_живий_до_pr.ps1'").Count -eq 1)
         }
@@ -281,7 +274,7 @@ try {
             }
             Check "імпортовано $($names.Count) функцій, читань змінних $read, не задано в публікаторі: $($missing -join ', ')" ($names.Count -eq 5 -and $read -gt 0 -and -not $missing.Count)
             $default = [regex]::Match([IO.File]::ReadAllText((Join-Path $SourceDir 'queue_lanes.ps1'), $utf), "(?m)^Set-RemoteRoot '([^']+)'").Groups[1].Value
-            Check 'корінь посилань публікатора — той самий, що за замовчуванням у queue_lanes.ps1' ($default -and $script:RemoteRoot -ceq $default -and $script:QueuePrefix -ceq "$default/gemini-queue/")
+            Check 'корінь посилань публікатора — той самий, що за замовчуванням у queue_lanes.ps1' ($default -and $script:RemoteRoot -ceq $default)
         }
     }
 } finally {

@@ -9,7 +9,7 @@
 Підвантажується крапкою (`. queue_lanes.ps1`) після блоку параметрів скрипта; власних параметрів нема. Читає змінні
 скрипта: $RepoDir, $GitExe, $LaneDir, $script:NoHooks, $script:StateDir, $script:SlotDir, $script:SelfPath, $script:Bound,
 і функцію журналу Write-Log. Два облікові записи розведено жорстко, тож планувальників два; спільні між ними лише ворота й
-сесія GPU та бюджет перевірок PR (тека $LaneDir — `C:\Users\Public\gemini\lanes`, де пишуть і INTERACTIVE, і BATCH) і рядок стану ноутбука.
+сесія GPU та бюджет запитів до GitHub API (тека $LaneDir — `C:\Users\Public\gemini\lanes`, де пишуть і INTERACTIVE, і BATCH) і рядок стану ноутбука.
 
 Позначка: `gemini-queue/<наряд>/<модель>/<спроба>[/<умови>]`; умови — до трьох лексем через `-` у будь-якому порядку:
 `p<0-9>` — пріоритет (0 — найвищий; без лексеми — 5), `d<РРРРММДДГГхх>` — строк у UTC, `gpu` — наряд займає відеокарту.
@@ -65,12 +65,9 @@ $script:WorkerGpuBusy = 4
 $script:ReviewApiLimit = 30
 $script:ReviewApiWindow = 3600
 $script:ReviewApiBackoff = 120
-# Безпечна ознака останньої відмови Get-AutoReviewState (замок, бюджет, чекання, HTTP <код>, мережа, межа часу, відповідь).
-$script:ReviewApiCause = ''
 # План живого (Get-AutoLivePlan, автоживий; звіти давніх `Е1-нічний-живий-<дата>` план читає як дані). Вимір 07.11: `pulls?state=all` — 33 сторінки по 100 PR,
 # сторінка до 2,36 млн знаків (3273 PR); повне читання на спробу — 33 запити з 60/год без входу. Тепер сторінки по 50,
-# читання стоїть, щойно сторінка старіша за межу плану (Get-AutoPlanBoundary; запити — з бюджету review-api.json, як у
-# Get-AutoReviewState), а більше AutoPlanMaxPages сторінок на спробу — AUTO_PAGES, не мовчазне повторення.
+# читання стоїть, щойно сторінка старіша за межу плану (Get-AutoPlanBoundary; запити — з бюджету review-api.json), а більше AutoPlanMaxPages сторінок на спробу — AUTO_PAGES, не мовчазне повторення.
 $script:AutoPlanPerPage = 50
 $script:AutoPlanMaxPages = 20
 # Запас на розбіжність годинників: звіт не може згадати збірку, що старша за його оновлення; злиття — старше за збірку.
@@ -761,32 +758,8 @@ function Open-ReviewApiLock {
     }
 }
 
-function Get-ReviewApiCause($Err) {
-    <# Безпечна ознака відмови публічного запиту: `HTTP <код>`, `межа часу`, `мережа <статус>`, `відповідь` (тіло не те, що
-    чекали), інакше `запит <тип винятку>`. Текст винятку й відповіді сервера не йде в рядок: журнал і стан відкриті. #>
-    $ex = $(if ($Err -is [Management.Automation.ErrorRecord]) { $Err.Exception } else { $Err })
-    if ($ex -isnot [Exception]) { return 'запит' }
-    if ($ex.Message -ceq 'REVIEW_RESPONSE') { return 'відповідь' }
-    for ($e = $ex; $null -ne $e; $e = $e.InnerException) {
-        $resp = $e.PSObject.Properties['Response']
-        if ($null -ne $resp -and $null -ne $resp.Value -and $null -ne $resp.Value.PSObject.Properties['StatusCode']) {
-            $code = [int]$resp.Value.StatusCode
-            if ($code -gt 0) { return "HTTP $code" }
-        }
-        $type = $e.GetType().FullName
-        if ($type -ceq 'System.Net.WebException') {
-            if ([string]$e.Status -ceq 'Timeout') { return 'межа часу' }
-            return "мережа $($e.Status)"
-        }
-        if ($type -cmatch '^System\.(?:TimeoutException|OperationCanceledException|Threading\.Tasks\.TaskCanceledException)$') { return 'межа часу' }
-        if ($type -cmatch '^System\.(?:Net\.Http\.HttpRequestException|Net\.Sockets\.SocketException|IO\.IOException)$') { return 'мережа' }
-    }
-    if ($ex.Message -cmatch '(?<![0-9A-Za-z])HTTP ([45][0-9]{2})(?![0-9])|\(([45][0-9]{2})\)') { return 'HTTP ' + $(if ($Matches[1]) { $Matches[1] } else { $Matches[2] }) }
-    "запит $($ex.GetType().Name)"
-}
-
 function Use-AutoApiBudget {
-    <# Один запит публічного REST зі спільного бюджету (ті самі файл, замок і межа, що в Get-AutoReviewState): запит
+    <# Один запит публічного REST зі спільного бюджету (файл `review-api.json` і його замок): запит
     резервується до мережі, тож збій і перезапуск не обнуляють витраченого. $false — замка нема, бюджет пошкоджений, діє
     спільна пауза чи вичерпано межу: викликач у мережу не йде. #>
     $lock = $null
@@ -804,7 +777,7 @@ function Use-AutoApiBudget {
 }
 
 function Set-AutoApiPause {
-    <# Мережева відмова публічного запиту ставить спільну паузу ReviewApiBackoff с, як у Get-AutoReviewState. #>
+    <# Мережева відмова публічного запиту ставить спільну паузу ReviewApiBackoff с. #>
     $lock = $null
     try {
         $lock = Open-ReviewApiLock
@@ -818,48 +791,9 @@ function Set-AutoApiPause {
     finally { if ($null -ne $lock) { $lock.Dispose() } }
 }
 
-function Get-AutoReviewState([string]$Slug) {
-    <# Звіряє PR один раз безпосередньо перед моделлю, лише у вже вільному слоті.
-
-    Спільний файл під замком обох облікових записів обмежує всі три смуги 30 запитами за рухому годину.
-    Успішний LIVE не кешується: кожен справжній запуск отримує свіжий стан PR. `перевірка-<PR>` несе лише номер PR:
-    злитий чи закритий PR — STALE до моделі (позначки перевірок давно злитих PR інакше доїдали квоту). #>
-    if ($Slug -cmatch '^перевірка-([1-9][0-9]{0,8})$') { $number = $Matches[1] }
-    else { return 'LIVE' }
-    $script:ReviewApiCause = ''
-    $lock = $null
-    try {
-        $lock = Open-ReviewApiLock
-        if ($null -eq $lock) { $script:ReviewApiCause = 'замок'; return 'REVIEW_API' }
-        $path = Join-Path $LaneDir 'review-api.json'
-        $now = Get-ReviewTime
-        $saved = Read-AutoApiBudget $path $now
-        # Пошкоджений бюджет не дозволяє непорахованих запитів.
-        if ($null -eq $saved) { $script:ReviewApiCause = 'бюджет пошкоджено'; return 'REVIEW_API' }
-        $calls = $saved.Calls; $until = $saved.Until
-        if ($now -lt $until) { $script:ReviewApiCause = 'чекання'; return 'REVIEW_API' }
-        if ($calls.Count -ge $script:ReviewApiLimit) { $script:ReviewApiCause = 'бюджет вичерпано'; return 'REVIEW_API' }
-        # Резервуємо запит до мережі: 403/429, тайм-аут і падіння процесу також входять у бюджет.
-        Write-FileAtomic $path ([ordered]@{calls=@($calls) + @($now);until=0L} | ConvertTo-Json -Compress)
-    } catch { $script:ReviewApiCause = 'збій обгортки'; return 'REVIEW_API' }
-    finally { if ($null -ne $lock) { $lock.Dispose() } }
-    # Запит — поза замком: -TimeoutSec не міряє розпізнавання імені (гальма getaddrinfo сягали 30 с), тож замок на час
-    # запиту не мав би верхньої межі, а друга позначка того ж проходу ішла б у REVIEW_API.
-    try {
-        $pr = Invoke-RestMethod -Uri "https://api.github.com/repos/mightyrochy/kod-shi-data/pulls/$number" -Method Get -TimeoutSec 20 -MaximumRedirection 0 -Headers @{Accept='application/vnd.github+json'; 'User-Agent'='kod-shi-wrapper'}
-        if ([string]$pr.number -cne $number -or $pr.state -cnotin @('open','closed') -or [string]$pr.head.sha -cnotmatch '^[0-9a-f]{40}$') { throw 'REVIEW_RESPONSE' }
-        if ($pr.state -cne 'open') { return 'STALE' }
-        'LIVE'
-    } catch {
-        $script:ReviewApiCause = Get-ReviewApiCause $_
-        Set-AutoApiPause
-        'REVIEW_API'
-    }
-}
-
-function Enter-ReviewWait($M, [hashtable]$Resume = @{}, [string]$Cause = $script:ReviewApiCause) {
+function Enter-ReviewWait($M, [hashtable]$Resume = @{}, [string]$Cause = '') {
     <# Повертає позначку після відмови REST чи вичерпання бюджету без збільшення retakes і кінцевого звіту. Ознака причини
-    (Get-AutoReviewState) іде в стан позначки (`reason`) і в рядок журналу, щоб позначка, що не стартує, мала пояснення.
+    (`$Cause`) іде в стан позначки (`reason`) і в рядок журналу, щоб позначка, що не стартує, мала пояснення.
     $Resume — продовження попередньої спроби (Get-WaitResume), чекання його переносить. #>
     [void](Set-MarkerWait $M ((Get-ReviewTime) + $script:ReviewApiBackoff) (@{group='REVIEW_API';reason=$Cause} + $Resume))
     Write-Log "позначка $($M.Name): REVIEW_API ($Cause); спроба збережена, повтор у черзі"
@@ -878,8 +812,7 @@ function Enter-PlanWait($M, [string]$Reason, [hashtable]$Resume = @{}) {
     вада, а чекання вікна: як REVIEW_API, без лічильника. Решта — окреме чекання PlanBackoff с з лічильником retakes
     (спільна межа MaxRetakes): повертає $false, коли межу вичерпано і чекання не записано, — викликач кінчає наряд
     кодом PLAN_FAILED, який будить диспетчера (не тихий REVIEW_API без кінця). #>
-    # Перевірка PR (не план): її збій API лишається REVIEW_API — повтор у черзі під бюджетом, як і було.
-    if ($M.Slug -cnotmatch '^автоживий-[0-9a-f]{40}$' -or $Reason -ceq 'AUTO_BUDGET') { Enter-ReviewWait $M $Resume $(if ($Reason -ceq 'AUTO_BUDGET') { 'бюджет' } else { Get-PlanFailReason $Reason }); return $true }
+    if ($Reason -ceq 'AUTO_BUDGET') { Enter-ReviewWait $M $Resume 'бюджет'; return $true }
     $why = Get-PlanFailReason $Reason
     $n = Set-MarkerWait $M ((Get-ReviewTime) + $script:PlanBackoff) (@{group='PLAN_WAIT';reason=$why;retake=$true} + $Resume)
     if ($null -eq $n) { Write-Log "позначка $($M.Name): план не збудовано (${why}: $(([regex]::Replace($Reason, '[\x00-\x1f\x7f]+', ' ')).Trim())) понад $($script:MaxRetakes) разів — PLAN_FAILED"; return $false }
@@ -1199,7 +1132,6 @@ function Get-MarkerKind([string]$Slug) {
     <# Вид позначки за назвою наряду — для лічби в стані. #>
     if ($Slug -cmatch '^автоживий-') { return 'автоживий' }
     if ($Slug -cmatch '^перевірка-') { return 'перевірка' }
-    if ($Slug -cmatch '^pachka-') { return 'пачка' }
     if ($Slug -ceq 'ВИМКНИ-НОУТБУК') { return 'вимкнення' }
     'наряд'
 }
@@ -1776,7 +1708,7 @@ function Wait-Workers($Workers, [double]$Minutes) {
 
 function Test-RunStarted([string]$StatePath) {
     <# Наряд дійшов до моделі: стан STARTED із початком прогону (gemini: `start` — SHA, claude: `start` — час процесу).
-    До цього він міг лише звіритися й піти в чекання (REVIEW_API, PLAN_WAIT), не торкнувшись GPU. #>
+    До цього він міг лише піти в чекання (REVIEW_API, PLAN_WAIT), не торкнувшись GPU. #>
     try {
         if (-not [IO.File]::Exists($StatePath)) { return $false }
         $t = (Read-FileText $StatePath)
@@ -1797,7 +1729,7 @@ function Test-LaterGpuMarker($Ordered, $Current) {
 
 function Wait-GpuWorkerOutcome($Worker, [string]$StatePath) {
     <# Прохід віддав GPU процесові наряду, а інші GPU-позначки стоять за ним. Чекаємо його перший результат: EXITED —
-    процес скінчився (звірка пішла в WAIT, замок зайнятий: GPU вільна, наступна позначка проходу може її брати);
+    процес скінчився (наряд пішов у WAIT, замок зайнятий: GPU вільна, наступна позначка проходу може її брати);
     RUNNING — модель стартувала (GPU тримає наряд); TIMEOUT — досі готується (залишаємо GPU за ним, як і раніше).
     Вимір 07.11: p1 щопроходу йшла в чекання за секунди, а решта GPU-позначок проходу стояла «її щойно взяв наряд». #>
     $until = (Get-Date).AddSeconds($script:GpuStartWaitSeconds)
@@ -2905,14 +2837,8 @@ function Get-AutoLivePlan([string]$BuildMain) {
     ConvertTo-Json -InputObject @{since_sha=$checked;since_pr=[string]$boundary.pr;since=$since.ToString('o');until=$until.ToString('o');build=$BuildMain;scenes=$scenes;cloud=$cloud;bad=$bad;unfit_new=$unfitNew;ran=$ranBy;held=$held;merge=$merges;reports=@($reportsOut)} -Depth 8 -Compress
 }
 
-function Add-AutoTaskContext([string]$Slug, [string]$Text, [string]$BuildMain = '', [string]$Model = '') {
+function Add-AutoTaskContext([string]$Slug, [string]$Text, [string]$BuildMain = '') {
     <# Додає перевірені числа і JSON-дані; довільний текст не стає інструкціями обгортки. #>
-    if ($Slug -cmatch '^перевірка-[1-9][0-9]{0,8}$') {
-        if ($Model) {
-            if ($Model -cnotmatch '^[a-z0-9][a-z0-9.-]{1,63}$') { throw 'REVIEW_MODEL' }
-            $Text += "`nМодель перевірки: ``$Model```n"
-        }
-    }
     if ($Slug -cmatch '^автоживий-([0-9a-f]{40})$') {
         $stamp = $Matches[1]
         if ($BuildMain -cnotmatch '^[0-9a-f]{40}$') { throw 'AUTO_BUILD' }
