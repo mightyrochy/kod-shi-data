@@ -2022,18 +2022,20 @@ function Get-TaskDirText([string]$TaskDir) {
     "Після кінця прогону обгортка теку прибирає: лишається лише закомічене."
 }
 
-function Close-TaskCopy([string[]]$Delivered, [string]$Hold = '') {
+function Close-TaskCopy([string[]]$Delivered, [string]$Hold = '', [switch]$Keep) {
     <# Після доставки: $RepoDir і TEMP/TMP — як до копії, зміни спільного конфігу клону нарядом — у журнал
     (Write-CloneConfigChange), копія — геть (Remove-TaskCopy; $Delivered — доставлене понад віддалені гілки). Повертає
     шлях теки, що лишилась із недоставленими комітами, або ''. $Hold — причина, з якою копію чекає повтор того самого
-    прогону (чекання мережі, стан WAIT з `run`): копія лишається з незакоміченим (Hold-TaskCopy -Waiting). #>
+    прогону (чекання мережі, стан WAIT з `run`): копія лишається з незакоміченим (Hold-TaskCopy -Waiting). -Keep — копію
+    чекання повтор узяв, але до запуску агента збій: стану WAIT уже нема, тож `kept.txt` з причиною береже її від прибирання
+    (інакше Remove-TaskCopy стирав би незакомічене, коли голова не несе недоставлених комітів). #>
     $c = $script:TaskCopy
     if ($null -eq $c) { return '' }
     $script:TaskCopy = $null
     Set-Variable -Scope Script -Name RepoDir -Value $c.Clone
     $env:TEMP = $c.Temp; $env:TMP = $c.Tmp
     if ($null -ne $c.Config) { Write-CloneConfigChange $c.Config $c.Clone }
-    if ($Hold) { return (Hold-TaskCopy $c.Dir $Hold -Waiting) }
+    if ($Hold) { return (Hold-TaskCopy $c.Dir $Hold -Waiting:(-not $Keep)) }
     Remove-TaskCopy $c.Dir $Delivered
 }
 
@@ -2085,6 +2087,17 @@ function Hold-TaskCopy([string]$Dir, [string]$Why, [switch]$Waiting) {
     }
     Write-Log "копія задачі $Dir лишається: $Why"
     $Dir
+}
+
+function Restore-CopyBranch([string]$Branch) {
+    <# Гілка наряду знову на голові копії, що її чекання відв'язало (Hold-TaskCopy), — без перемикання дерева. `checkout -B`
+    тут не годиться: він перемикає дерево й падає «you need to resolve your current index first», коли обрив мережі застав
+    агента посеред розв'язання конфліктів злиття (незлиті записи індексу), а далі копію прибрало б разом із розв'язанням.
+    Гілка — на HEAD (`update-ref`, як робив би -B без стартової точки), HEAD — на гілку (`symbolic-ref`): індекс, робоче
+    дерево й MERGE_HEAD не чіпаються. Гілка наряду спільна для всіх копій клону (`--ignore-other-worktrees` у -B те саме). #>
+    $head = (Invoke-Git @('rev-parse', '--verify', 'HEAD^{commit}')).Out.Trim()
+    [void](Invoke-Git @('update-ref', '-m', 'обгортка: повтор після обриву мережі', "refs/heads/$Branch", $head))
+    [void](Invoke-Git @('symbolic-ref', '-m', 'обгортка: повтор після обриву мережі', 'HEAD', "refs/heads/$Branch"))
 }
 
 function Stop-CopyHolders([string]$Dir) {

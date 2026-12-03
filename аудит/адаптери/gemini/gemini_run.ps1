@@ -1540,6 +1540,7 @@ function Invoke-Task($M, $Job) {
     $waitCode = ''
     $why = ''
     $copyFailed = $false
+    $reusedCopy = $false
     Write-Log "наряд $($M.Name) $($M.Sha) -> $id (слот $($Job.slot))"
     try {
         $main = Get-RefSha 'refs/remotes/origin/main'
@@ -1598,7 +1599,8 @@ function Invoke-Task($M, $Job) {
             # чекання відв'язало від гілки (Hold-TaskCopy): гілка наряду знову на ній, незакомічене лишається. Каскад
             # віддав позначку Codex — копія та сама, а розмови agy він не має: наряд цілим.
             $conversation = $(if ($sel.Engine.Name -eq 'agy') { $resume['conversation'] } else { '' }); $base = $resume.base
-            [void](Invoke-CopyGit @('checkout', '-q', '--ignore-other-worktrees', '-B', "gemini/$($M.Slug)"))
+            $reusedCopy = $true
+            Restore-CopyBranch "gemini/$($M.Slug)"
             Write-Log "наряд $($M.Name): повтор після обриву мережі у копії $taskDir — $(if ($conversation) { "розмова $conversation" } else { "рушій $($sel.Engine.Name), наряд цілим" })"
         } else {
             if ($again) {
@@ -1621,6 +1623,7 @@ function Invoke-Task($M, $Job) {
         $prompt = Get-Prompt $MA $taskText $sel.Engine.Name $taskDir $mergeStep
         [IO.File]::WriteAllText((Join-Path $dir 'prompt.md'), $prompt, $script:Utf8)
         $res = Invoke-Agent $MA $base $prompt $dir $sel $conversation
+        $reusedCopy = $false
         # Рушій повертається лише після Stop-Tree: факти, бандл, прибирання копії моделі не кличуть. Виняток посеред
         # прогону дерево не зупиняє — тоді оренду відпускає кінець процесу наряду, як раніше.
         Exit-GpuAfterAgent $Job
@@ -1669,7 +1672,11 @@ function Invoke-Task($M, $Job) {
                 if ([string](Get-JsonProp $ws.Wait 'run') -ceq $id) { $hold = "чекає мережі: повтор продовжить розмову $(Get-JsonProp $ws.Wait 'conversation') тут" }
             }
         }
-        $kept = Close-TaskCopy (Get-RunDelivered $id $also) $hold
+        # Копію чекання повтор узяв, а агента не запущено (збій до Invoke-Agent): стану WAIT уже нема, і прибирання стерло б
+        # незакомічене, коли голова без недоставлених комітів, — копія лишається з kept.txt.
+        $keep = $reusedCopy -and -not $waiting -and $script:TaskCopy
+        if ($keep) { $hold = 'повтор після обриву мережі не дійшов до агента: у копії незакомічене' }
+        $kept = Close-TaskCopy (Get-RunDelivered $id $also) $hold -Keep:([bool]$keep)
         if ($kept -and -not $hold) { Write-Log "наряд $($M.Name): копія $kept лишається — коміти поза доставленим" }
     }
 }

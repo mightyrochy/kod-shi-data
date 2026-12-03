@@ -159,6 +159,52 @@ try {
         Check 'після повтору копію прибрано як звичайну' ((Close-TaskCopy @()) -eq '' -and -not (Test-Path -LiteralPath $dir) -and $script:RepoDir -ceq $clone)
         Remove-Item -LiteralPath $script:StateDir -Recurse -Force
     }
+    Scenario 'копія чекання з незлитим індексом: повтор прив''язує гілку без перемикання дерева' {
+        # Агент доставив коміт у origin (гілка наряду там), main пішов уперед, злиття main у гілку — конфлікт.
+        # ДО: повтор прив'язував гілку `checkout -B` — на копії, яку обрив мережі застав посеред розв'язання конфліктів злиття,
+        # він падав «you need to resolve your current index first» (кінцевий CRASH до запуску агента), а прибирання стирало
+        # розв'язання, коли голова без недоставлених комітів. ПІСЛЯ: Restore-CopyBranch (update-ref + symbolic-ref) індекс,
+        # дерево й MERGE_HEAD не чіпає; збій до агента лишає копію з kept.txt (Close-TaskCopy -Keep).
+        $origin = Join-Path $tmp 'o-conf.git'; $clone = Join-Path $tmp 'c-conf'
+        & git init -q --bare $origin; & git init -q -b main $clone
+        & git -C $clone config user.name 'стенд'; & git -C $clone config user.email 'stend@example.invalid'
+        & git -C $clone remote add origin $origin
+        [IO.File]::WriteAllText("$clone/a.txt", "1`n", $utf)
+        & git -C $clone add -A; & git -C $clone commit -q -m 'початкова'; & git -C $clone push -q origin main
+        $base = (& git -C $clone rev-parse HEAD).Trim()
+        [IO.File]::WriteAllText("$clone/a.txt", "main`n", $utf)
+        & git -C $clone commit -q -a -m 'main'; & git -C $clone push -q origin main
+        & git -C $clone reset -q --hard $base; & git -C $clone fetch -q origin
+        $script:RepoDir = $clone; $root = Join-Path $tmp 'w-conf'
+        $dir = Join-Path $root 'run-conf'; $temp0 = $env:TEMP
+        $repo = New-TaskCopy $dir $base ''
+        [void](Invoke-CopyGit @('checkout', '-q', '-f', '--ignore-other-worktrees', '-B', 'gemini/x', $base))
+        [IO.File]::WriteAllText("$repo/a.txt", "agent`n", $utf)
+        & git -C $repo -c user.name=стенд -c user.email=stend@example.invalid commit -q -a -m 'агент'
+        & git -C $repo push -q origin HEAD:refs/heads/gemini/x
+        [void](Invoke-Git @('-c', 'user.name=стенд', '-c', 'user.email=stend@example.invalid', 'merge', '-q', 'origin/main') -AllowFail -Dir $repo)
+        $snap = { @((Invoke-Git @('ls-files', '-u') -Dir $repo).Out, (Invoke-Git @('status', '--porcelain') -Dir $repo).Out, [IO.File]::ReadAllText("$repo/a.txt"), (Invoke-Git @('rev-parse', '-q', '--verify', 'MERGE_HEAD') -AllowFail -Dir $repo).Out) -join '|' }
+        $before = & $snap
+        Check 'злиття main у гілку агента — конфлікт: незлиті записи індексу й MERGE_HEAD' ((Invoke-Git @('ls-files', '-u') -Dir $repo).Out.Trim() -ne '' -and (Invoke-Git @('rev-parse', '-q', '--verify', 'MERGE_HEAD') -AllowFail -Dir $repo).Code -eq 0)
+        $kept = Close-TaskCopy @() 'чекає мережі'
+        Check 'утримана копія: голова відв''язана, індекс і конфлікт ті самі' ($kept -ceq $dir -and (Invoke-Git @('symbolic-ref', '-q', 'HEAD') -AllowFail -Dir $repo).Code -eq 1 -and (& $snap) -ceq $before)
+        $agent = (Invoke-Git @('rev-parse', 'HEAD') -Dir $repo).Out.Trim()
+        [void](Use-TaskCopy $dir $base)
+        $old = Invoke-Git @('checkout', '-q', '--ignore-other-worktrees', '-B', 'gemini/x') -AllowFail
+        "  ДО: checkout -B на копії з незлитим індексом — код $($old.Code): $(@($old.Err.Trim() -split '?
+')[0])"
+        Check 'ДО: checkout -B падає на незлитому індексі' ($old.Code -ne 0 -and $old.Err -match 'resolve your current index')
+        Restore-CopyBranch 'gemini/x'
+        Check 'ПІСЛЯ: гілка наряду на голові копії, HEAD — на гілці' ((Invoke-Git @('symbolic-ref', '-q', 'HEAD') -Dir $repo).Out.Trim() -ceq 'refs/heads/gemini/x' -and (Invoke-Git @('rev-parse', 'refs/heads/gemini/x') -Dir $repo).Out.Trim() -ceq $agent)
+        Check 'ПІСЛЯ: незлиті записи індексу, робоче дерево, MERGE_HEAD — без змін' ((& $snap) -ceq $before)
+        $kept = Close-TaskCopy @() 'повтор не дійшов до агента' -Keep
+        Check 'збій до агента (-Keep): копія лишається з kept.txt і конфліктом, клон і TEMP — як були' ($kept -ceq $dir -and (Test-Path -LiteralPath (Join-Path $dir 'kept.txt')) -and (& $snap) -ceq $before -and $script:RepoDir -ceq $clone -and $env:TEMP -ceq $temp0)
+        Clear-TaskCopies $root { @() }
+        Check 'прибирання накопиченого копію з kept.txt не чіпає' (Test-Path -LiteralPath "$repo/a.txt")
+        [void](Use-TaskCopy $dir $base)
+        [void](Close-TaskCopy @())
+        Check 'ДО: без -Keep голова без недоставлених комітів — копію з розв''язанням стерто' (-not (Test-Path -LiteralPath $dir) -and $script:RepoDir -ceq $clone)
+    }
     Scenario 'спільний конфіг клону: зміни нарядом — у журнал, власні зміни обгортки — ні' {
         # ДО: наряд у копії виконав `git fetch --unshallow --filter=blob:none` — клон став частковим для всіх копій, ніхто
         # цього не бачив (`remote.origin.promisor` лежить у спільному конфігу клону). ПІСЛЯ: Close-TaskCopy пише ключі.
