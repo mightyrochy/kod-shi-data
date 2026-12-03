@@ -90,6 +90,8 @@
    "floor"
   ],
   "рука": [
+   "straps",
+   "sleeveless",
    "shoulder",
    "above_elbow",
    "elbow",
@@ -386,9 +388,9 @@
        "collar"
       ],
       "межі": {
-       "chain": "chain without a pendant or with an element smaller than a button",
+       "chain": "chain without a pendant or with an element smaller than a button; for spaced beads, the visible chain takes up at least as much length as the beads",
        "pendant": "chain or cord with one noticeable pendant",
-       "beads": "strung beads, pearls or stones",
+       "beads": "strung beads, pearls or stones; for spaced beads on a chain, beads take up more length than the exposed chain",
        "collar": "rigid hoop or solid plates around the neck"
       }
      },
@@ -545,6 +547,7 @@
    "означення": "Visible tone of the metal of jewellery or hardware (buttons, buckles, zips, chains).",
    "значення": {
     "коди": [
+     "none",
      "yellow",
      "white",
      "rose",
@@ -553,6 +556,7 @@
      "mixed"
     ],
     "межі": {
+     "none": "the relevant areas are visible and show no metal",
      "yellow": "warm yellow tone (gold, brass, gilding); vs rose: no pink cast",
      "white": "cool silvery tone (silver, white gold, steel, rhodium); vs black: light",
      "rose": "yellow with a pink cast (rose gold)",
@@ -575,7 +579,7 @@
      "взуття"
     ]
    },
-   "невідомо": "no metal visible"
+   "невідомо": "hardware or jewellery is obscured or its metal tone cannot be seen"
   },
   "material": {
    "де": [
@@ -765,9 +769,9 @@
      "braided"
     ],
     "межі": {
-     "woven": "threads cross at right angles, edge does not stretch; vs jersey: does not stretch crosswise, no loops",
+     "woven": "interlaced threads. Boucle or teddy face loops are a looped surface on woven fabric unless the shop says it is knitted or rows of knit stitches are visible",
      "jersey": "smooth looped fabric, loops barely visible up close (jersey, french terry); vs knit: loops not visible from afar",
-     "knit": "loops visible on the photo (sweater knit, cables, openwork, crochet); vs jersey: loops visible",
+     "knit": "visible rows of knit stitches (sweater knit, cables, openwork, crochet)",
      "lace": "openwork pattern of threads with gaps over the whole fabric; vs mesh: has a pattern",
      "mesh": "even small holes with no pattern (mesh, tulle)",
      "nonwoven": "felt, boiled wool, neoprene — no visible threads",
@@ -802,9 +806,10 @@
     "крамниця",
     "фото"
    ],
-   "означення": "Named fabric that the other fields do not cover (weave or finish).",
+   "означення": "Fabric type named by the shop or identifiable by its visible features.",
    "значення": {
     "коди": [
+     "plain",
      "denim",
      "satin",
      "chiffon",
@@ -826,6 +831,7 @@
      "shirting"
     ],
     "межі": {
+     "plain": "fabric is visible without a distinctive named or recognisable type",
      "denim": "twill with a blue or coloured warp, visible diagonal, fading; vs suiting: diagonal and jeans seams",
      "satin": "smooth with a strong even sheen on the face; vs silky crepe: mirror-like sheen",
      "chiffon": "thin semi-sheer light, drapes; vs organza: soft",
@@ -838,7 +844,7 @@
      "velvet": "dense short pile of a woven fabric with deep sheen; vs velour: woven, not jersey",
      "velour": "short pile on jersey",
      "fleece": "fluffy synthetic brushed on both sides",
-     "french_terry": "jersey with loops or brushing inside, dense",
+     "french_terry": "dense jersey with loops or brushing inside, including three-thread French terry (футер 3-нитка)",
      "jersey_fine": "thin smooth jersey",
      "coating_wool": "dense woollen coat fabric",
      "raincoat_fabric": "dense smooth treated fabric (trench, raincoat)",
@@ -848,9 +854,12 @@
     }
    },
    "у_рядку": {
-    "так": true
+    "так": true,
+    "крім": [
+     "plain"
+    ]
    },
-   "невідомо": "ordinary or unnamed fabric"
+   "невідомо": "the fabric is indistinct and the shop does not name its type"
   },
   "surface": {
    "де": [
@@ -892,14 +901,14 @@
      "distressed"
     ],
     "межі": {
-     "smooth": "no relief visible",
-     "ribbed": "even parallel ribs (rib knit, ribbing, ridged metal)",
+     "smooth": "no relief in a clear photo, including fine twill or melange with no visible relief",
+     "ribbed": "even parallel ribs (rib knit, ribbing, ridged metal such as feather barbs)",
      "short_pile": "short even pile (suede, nubuck, velvet, velour)",
      "fluffy": "long fluffy pile (mohair, brushed, fur); vs short_pile: pile uneven and long",
      "looped": "small loops or curls (boucle, teddy)",
-     "textured": "uneven relief with no strict repeat (crinkled, crepe, hammered)",
+     "textured": "uneven relief with no strict repeat (crinkled, crepe, fine uneven relief on metal)",
      "quilted": "stitched seams form puffed sections",
-     "grained": "fine grain (pebbled leather, coating, glitter coating)",
+     "grained": "fine grain on leather or a coating only",
      "embossed": "pressed-in pattern (reptile, croc)",
      "distressed": "worn effect: lighter patches on folds and edges, frayed threads (washed denim); vs smooth: wear patches visible"
     }
@@ -1106,7 +1115,7 @@
     "фото",
     "крамниця"
    ],
-   "означення": "Repeated or placed pattern of the fabric — motif, technique, scale, line direction (stripes and lines only), placement, contrast.",
+   "означення": "Pattern made with colour in the fabric itself (printed, woven, colour-knitted or dyed). Code openwork and lace under construction, and stripes on an added insert or waistband under trim. Use botanical for recognisable stylised leaf or branch shapes and abstract when the shapes cannot be recognised. Record motif, technique, scale, line direction (stripes and lines only), placement, contrast.",
    "значення": {
     "частини": {
      "motif": {
@@ -1161,7 +1170,7 @@
       "межі": {
        "printed": "paint on the surface, the reverse is lighter",
        "woven_in": "pattern from the weave (jacquard, woven check), same or inverted on both sides",
-       "knitted_in": "pattern of loops in another colour or relief",
+       "knitted_in": "pattern of loops in another colour",
        "dyed": "blurred transitions (tie-dye, gradient, wash)"
       }
      },
@@ -1293,8 +1302,8 @@
        "fur_trim": "a band of fur on an edge; vs fur material: only the edge",
        "bow": "tied or sewn-on bow",
        "flower": "three-dimensional fabric flower",
-       "ribbon": "sewn-on ribbon",
-       "piping": "a band of another colour along an edge or seam",
+       "ribbon": "sewn-on strip wider than 1 cm",
+       "piping": "narrow strip up to 1 cm wide along an edge or seam",
        "topstitching": "visible contrast stitching",
        "logo": "patch, metal plate, embossing, printed brand mark or lettering",
        "military_insignia": "chevron, shoulder board, patch of the Armed Forces of Ukraine or a unit; vs logo: an army mark, not a brand",
@@ -1450,7 +1459,7 @@
     "фото",
     "крамниця"
    ],
-   "означення": "Construction details of the cut — what and where.",
+   "означення": "Construction details of the cut — what and where. For bags, record only a flap here. Describe folds that shape a bag under its shape.",
    "значення": {
     "частини": {
      "what": {
@@ -1490,7 +1499,7 @@
        "creases": "pressed line down the front of trouser legs",
        "peplum": "a short flared band below the waist",
        "corset": "boning or lacing holds the torso",
-       "tucks": "visible stitched folds or raised darts",
+       "tucks": "visible stitched garment folds or raised darts; code quilting as quilted surface",
        "turn_ups": "turned-up edge of a sleeve or leg",
        "elastic": "elastic waistband or hem",
        "drawstring": "cord in a channel",
@@ -1809,13 +1818,13 @@
     ],
     "межі": {
      "none": "neckline with no collar",
-     "band": "upright band around the neck, does not fold",
-     "turtleneck": "high knit collar folded on the neck",
+     "band": "upright band covering at most half the height of the neck",
+     "turtleneck": "upright collar covering more than half the height of the neck, folded or not",
      "shirt_collar": "lies on the shoulders, shirt type",
      "peter_pan": "flat collar with rounded ends",
-     "lapels": "turn-down collar with lapels (notched, peaked; shawl without a notch is shawl)",
+     "lapels": "visible notch between collar and lapel, or a continuous shawl lapel",
      "shawl": "one-piece lapel with no notch",
-     "open_collar": "open, no stand, lies on the shoulders",
+     "open_collar": "open turn-down collar without a lapel notch (including a camp collar)",
      "pussy_bow": "ties in a bow",
      "cowl": "wide tube around the neck",
      "sailor": "square flap at the back"
@@ -1938,24 +1947,24 @@
    "значення": {
     "шкала": "рука",
     "коди": [
+     "straps",
+     "sleeveless",
      "shoulder",
      "above_elbow",
      "elbow",
      "below_elbow",
      "wrist",
-     "hand",
-     "sleeveless",
-     "straps"
+     "hand"
     ],
     "межі": {
-     "shoulder": "covers only the shoulder joint (cap, flutter); above mid upper arm",
+     "straps": "thin shoulder straps",
+     "sleeveless": "armhole edge at or above the shoulder joint, no fabric hangs over the arm",
+     "shoulder": "fabric hangs over the arm, ending at or above mid upper arm (including a cap or cut-on flutter sleeve)",
      "above_elbow": "between mid upper arm and elbow",
      "elbow": "at the elbow, within half a palm of it",
      "below_elbow": "three-quarter: between elbow and wrist, more than a palm above the wrist",
      "wrist": "at the wrist or within a palm above it",
-     "hand": "covers part of the hand (extra long)",
-     "sleeveless": "armhole open, wide shoulder parts",
-     "straps": "thin straps"
+     "hand": "covers part of the hand (extra long)"
     }
    },
    "у_рядку": {
@@ -2026,8 +2035,8 @@
     ],
     "межі": {
      "slim": "hugs the arm",
-     "straight": "even width",
-     "wide": "wider than the arm along its length",
+     "straight": "even width, less than one and a half arm widths from elbow to cuff",
+     "wide": "at least one and a half arm widths from elbow to cuff",
      "flared": "widens downwards",
      "lantern": "volume gathered at the cuff",
      "puff": "volume at the shoulder",
@@ -2069,10 +2078,10 @@
      "mermaid"
     ],
     "межі": {
-     "straight": "side lines nearly parallel; vs fitted: waist not taken in; vs a_line: hem not clearly wider than the hips",
-     "fitted": "waist taken in by darts or seams",
-     "a_line": "widens evenly downwards with no waves",
-     "flared": "widens sharply, waves along the hem",
+     "straight": "side lines nearly parallel; the waist is not visibly narrower than both bust and hips, and the hem is not clearly wider than the hips",
+     "fitted": "the waist is visibly narrower than both bust and hips",
+     "a_line": "hem evenly wider than hips, with at most two or three soft waves",
+     "flared": "widens downwards, with waves all around the hem",
      "full": "volume from the waist by gathers, pleats or tulle",
      "cocoon": "widest in the middle, hem narrowed",
      "tapered": "narrows downwards",
@@ -2132,7 +2141,7 @@
     "фото",
     "крамниця"
    ],
-   "означення": "Where the seamed or marked waistline is.",
+   "означення": "Position of a waist seam",
    "значення": {
     "коди": [
      "empire",
@@ -2144,7 +2153,7 @@
      "empire": "under the bust",
      "natural": "at the natural waist",
      "dropped": "at the hips",
-     "none": "no waistline"
+     "none": "no waist seam, belt, drawstring or elastic, even if fitted"
     }
    },
    "у_рядку": {
@@ -2417,7 +2426,7 @@
    "джерела": [
     "крамниця"
    ],
-   "означення": "Occasion or style as the shop states it: only when the shop's words name one (the words listed); not judged from the photo or the kind.",
+   "означення": "Occasion explicitly named by the shop. A generic style such as classic is insufficient. Do not infer an occasion from the photo or kind.",
    "значення": {
     "коди": [
      "everyday",
@@ -2430,7 +2439,7 @@
     ],
     "межі": {
      "everyday": "\"casual\", \"everyday\"",
-     "office": "\"business\", \"office\", \"classic\"",
+     "office": "\"business\", \"office\"",
      "evening": "\"evening\", \"cocktail\", \"party\"",
      "ceremony": "\"wedding\", \"prom\", \"ceremony\"",
      "sport": "\"sport\", \"training\"",
@@ -2787,7 +2796,7 @@
     "фото",
     "крамниця"
    ],
-   "означення": "Shape of the toe seen from above.",
+   "означення": "Toe shape seen from above. With only side-view photos, use the shop’s explicit description or write unknown.",
    "значення": {
     "коди": [
      "round",
@@ -2797,9 +2806,9 @@
      "open"
     ],
     "межі": {
-     "round": "semicircle",
-     "almond": "narrowed with a rounded end",
-     "pointed": "pointed end",
+     "round": "semicircle, described by the shop as rounded",
+     "almond": "narrowed with a rounded end, described by the shop as slightly tapered",
+     "pointed": "pointed end, described by the shop as pointed",
      "square": "straight end",
      "open": "toes visible"
     }
@@ -3379,7 +3388,7 @@
    "джерела": [
     "фото"
    ],
-   "означення": "What the shape of the jewellery depicts.",
+   "означення": "What the shape of the jewellery depicts. A feather belongs to animals. A logo in the form of a monogram (such as CC) is monogram.",
    "значення": {
     "коди": [
      "stripes",

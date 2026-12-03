@@ -116,6 +116,7 @@ def міст(модель, системний, текст, фото, облік)
         відп = json.load(в)
         облік["модель_моста"] = в.headers.get("x-model")
     u = відп.get("usage") or {}
+    облік.setdefault("токени_викликів", []).append(u)
     облік["вхід"] += u.get("input_tokens", 0) + u.get("cache_creation_input_tokens", 0) + u.get("cache_read_input_tokens", 0)
     облік["вхід_кеш_читання"] += u.get("cache_read_input_tokens", 0)
     облік["вихід"] += u.get("output_tokens", 0)
