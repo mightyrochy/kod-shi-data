@@ -37,7 +37,6 @@ jobs:
           sparse-checkout: |
             джерела/прилади/документ_без_коду.py
             джерела/прилади/справжній_виклик.py
-            аудит/проби/живі_сцени.txt
       - name: поточна голова PR через API GitHub
         env:
           GH_TOKEN: ${{ github.token }}
