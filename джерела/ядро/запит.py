@@ -1032,11 +1032,14 @@ def запит(вид, пул, ситуація, профіль, *, образи
     базові_правила = тіло["task"]["rules"]
     з_класами = {н for н in номери if силует.ознаки(пул.записи[н])} if нові_записи and not текстова_межа else set()
     if з_класами:
-        тіло_без_силуету = тіло["person"]["body"]
+        дані_з_мірками = тіло if вид == "опис" else тіло["person"]
+        тіло_без_силуету = дані_з_мірками["body"]
         тіло_із_силуетом = {**тіло_без_силуету, **силует.мірки(профіль)}
         знання_силуету = {"goal_from_her_words": силует.мета(ситуація), "knowledge": силует.ЗНАННЯ}
+        поле_силуету = {"складання": "each outfit's caption", "ремонт": "each outfit's caption",
+                        "вибір": "why", "опис": "text"}[вид]
         правила_силуету = [*базові_правила,
-            "Use cut and length with their sources to explain the silhouette in the outfit's reason. Use only supplied "
+            f"Use cut and length with their sources to explain the silhouette in {поле_силуету}. Use only supplied "
             "body measurements and take the direction of emphasis from silhouette.goal_from_her_words. A photo class "
             "describes the garment on the shop model. Check the fit on her during a fitting."]
 
@@ -1047,10 +1050,10 @@ def запит(вид, пул, ситуація, профіль, *, образи
         правила_запиту = базові_правила
         if з_класами:
             if з_класами.isdisjoint(видимі):
-                тіло["person"]["body"] = тіло_без_силуету
+                дані_з_мірками["body"] = тіло_без_силуету
                 тіло.pop("silhouette", None)
             else:
-                тіло["person"]["body"] = тіло_із_силуетом
+                дані_з_мірками["body"] = тіло_із_силуетом
                 тіло["silhouette"] = знання_силуету
                 правила_запиту = правила_силуету
             тіло["task"]["rules"] = правила_запиту
