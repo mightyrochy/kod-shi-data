@@ -50,7 +50,7 @@ class СинонімиВиду(unittest.TestCase):
 
     def test_синонім_дає_код_виду_а_решта_назв_збій(self):
         for назва, код, місце in (("pumps", "shoes", "взуття"), ("ballet_flats", "shoes", "взуття"), ("jeans", "trousers", "низ"),
-                                  ("shirt_dress", "dress", "сукня"), ("tote", "bag", "сумка"), ("Shoulder-Bag", "bag", "сумка")):
+                                  ("shirt_dress", "dress", "сукня"), ("tote", "bag", "сумка"), ("shoulder_bag", "bag", "сумка")):
             self.assertEqual(запис.поле_запису("kind", назва, місце), (код, None), назва)
         for назва in ("necklace", "leggings", "coat_jacket", "top_vest", "shirt_dress_placeholder"):
             значення, збій = запис.поле_запису("kind", назва, "верх")
@@ -98,9 +98,10 @@ class СинонімиРеєстру(unittest.TestCase):
         значення, збій = self.колір([{"shade": "light_grayish_yellow", "share": 1}])
         self.assertEqual((значення, збій is not None), (НЕВІДОМО, True))
 
-    def test_блок_реєстру_лишається_собою_а_форма_назви_не_міняє_змісту(self):
+    def test_блок_реєстру_лишається_собою_а_форма_писання_не_тлумачиться(self):
         self.assertEqual(self.колір([{"shade": "dark_blue", "share": 1}])[0], [{"shade": "dark_blue", "share": 1}])
-        self.assertEqual(self.колір([{"shade": "Very Dark-Blue", "share": 1}])[0], [{"shade": "dark_blue", "share": 1}])
+        self.assertIsNotNone(self.колір([{"shade": "Very Dark-Blue", "share": 1}])[1])  # п.12: слова читач не тлумачить
+        self.assertEqual(запис.поле_запису("kind", "Shoulder-Bag", "сумка")[0], НЕВІДОМО)
 
     def test_два_синоніми_одного_блоку_чи_синонім_і_блок_зливаються_в_одну_частку(self):
         значення, збій = self.колір([{"shade": "light_grayish_blue", "share": 0.6}, {"shade": "pale_blue", "share": 0.3}])
