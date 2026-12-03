@@ -191,8 +191,7 @@ try {
         $agent = (Invoke-Git @('rev-parse', 'HEAD') -Dir $repo).Out.Trim()
         [void](Use-TaskCopy $dir $base)
         $old = Invoke-Git @('checkout', '-q', '--ignore-other-worktrees', '-B', 'gemini/x') -AllowFail
-        "  ДО: checkout -B на копії з незлитим індексом — код $($old.Code): $(@($old.Err.Trim() -split '?
-')[0])"
+        "  ДО: checkout -B на копії з незлитим індексом — код $($old.Code): $(@($old.Err.Trim() -split '\r?\n')[0])"
         Check 'ДО: checkout -B падає на незлитому індексі' ($old.Code -ne 0 -and $old.Err -match 'resolve your current index')
         Restore-CopyBranch 'gemini/x'
         Check 'ПІСЛЯ: гілка наряду на голові копії, HEAD — на гілці' ((Invoke-Git @('symbolic-ref', '-q', 'HEAD') -Dir $repo).Out.Trim() -ceq 'refs/heads/gemini/x' -and (Invoke-Git @('rev-parse', 'refs/heads/gemini/x') -Dir $repo).Out.Trim() -ceq $agent)

@@ -74,7 +74,12 @@ try {
     $oauthGet = 'Get ' + [char]34 + 'https://daily-cloudcode-pa.googleapis.com/v1internal:fetchAvailableModels' + [char]34 + ': oauth2: cannot fetch token: 400 Bad Request' + "`n" + 'Response: {' + [char]34 + 'error' + [char]34 + ': ' + [char]34 + 'invalid_grant' + [char]34 + '}'
     $oauthPost = 'Post ' + [char]34 + 'https://daily-cloudcode-pa.googleapis.com/v1internal:loadCodeAssist' + [char]34 + ': oauth2: ' + [char]34 + 'invalid_grant' + [char]34 + ' ' + [char]34 + 'Token has been expired or revoked.' + [char]34
     Check 'oauth2 invalid_grant у формі url.Error (Get, Post) — не NETWORK за текстом' (-not (Test-NetworkFailure $oauthGet) -and -not (Test-NetworkFailure $oauthPost))
-    Check 'Get-ErrorCode: збій токена oauth2 — не NETWORK (тихої черги повторів нема)' ((Get-ErrorCode $oauthGet) -cne 'NETWORK' -and (Get-ErrorCode $oauthPost) -cne 'NETWORK')
+    # ДО: Get-ErrorCode не впізнавав вхід за текстами oauth2 — AGY_ERROR, тривоги AUTH власникові нема. ПІСЛЯ: AUTH за тією самою перевіркою досяжності вузла входу.
+    $alerts0 = @(Alerts "$OutDir/alerts").Count
+    Check 'Get-ErrorCode: збій токена oauth2 (cannot fetch token, invalid_grant) — AUTH, вузол входу досяжний' ((Get-ErrorCode $oauthGet) -ceq 'AUTH' -and (Get-ErrorCode $oauthPost) -ceq 'AUTH')
+    $script:EngineAuthHosts['agy'] = $closed
+    Check 'Get-ErrorCode: збій токена oauth2, вузол входу недосяжний — NETWORK, без нової тривоги AUTH' ((Get-ErrorCode $oauthGet) -ceq 'NETWORK' -and @(Alerts "$OutDir/alerts").Count -eq $alerts0)
+    $script:EngineAuthHosts['agy'] = $open
     Check '429 без ознак мережі — QUOTA' ((Get-ErrorCode '429 RESOURCE_EXHAUSTED: quota exceeded') -ceq 'QUOTA')
     Check 'збій рушія без ознак мережі — AGY_ERROR' ((Get-ErrorCode 'internal engine failure') -ceq 'AGY_ERROR' -and (Get-ErrorCode 'Get help at https://x.test: quota') -ceq 'QUOTA')
 

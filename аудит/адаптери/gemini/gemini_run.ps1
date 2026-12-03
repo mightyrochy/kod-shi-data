@@ -898,7 +898,9 @@ function Get-ErrorCode([string]$Text, [string]$EngineName = 'agy', [string]$Effo
     if (Test-NetworkFailure $Text) { return 'NETWORK' }
     # 429 — код HTTP, окреме число: у ідентифікаторі, хеші чи довшому числі події (`…a4290…`, `1429`) це не відмова за лімітом.
     if ($Text -match '(?<![\p{L}\p{N}_-])(?<![0-9][.,])429(?![\p{L}\p{N}_-])(?![.,][0-9])|RESOURCE_EXHAUSTED|[Qq]uota|[Uu]sage limit|[Rr]ate limit') { return 'QUOTA' }
-    if ($Text -match 'authentication required|[Nn]ot logged in|[Pp]lease (?:log ?in|sign in)|authentication_error|\b401\b') {
+    # Збій оновлення токена (Go oauth2: `oauth2: cannot fetch token`, `invalid_grant`, «Token has been expired or revoked») — той самий
+    # вихід з акаунта: сам по собі, у формі url.Error `<метод> "<адреса>": oauth2: …`, мережею не є (Test-NetworkFailure його не бере).
+    if ($Text -match 'authentication required|[Nn]ot logged in|[Pp]lease (?:log ?in|sign in)|authentication_error|\b401\b|oauth2: cannot fetch token|invalid_grant|Token has been expired or revoked') {
         # Без вузла оновлення входу свого рушія (EngineAuthHosts: agy — oauth2.googleapis.com, codex — auth.openai.com) рушій
         # не оновить токен і друкує те саме «потрібен вхід», що за справжнього виходу з акаунта: вхід злетів, лише коли цей
         # вузол досяжний просто зараз (перевірка саме тут, а не раніше: fetch проходу міг пройти за хвилину до обриву).
