@@ -53,7 +53,7 @@ $script:CloudUnavailable = $false
 $script:SlugPattern = '^[\p{L}\p{Nd}][\p{L}\p{Nd}._-]{0,79}\z'
 $script:ModelPattern = '^[a-z0-9][a-z0-9.-]{1,63}$'
 # Умови позначки — той самий шаблон, що в queue_lanes.ps1 (публікація підвантажує лише себе).
-$script:CondPattern = '^(?:p[0-9]|d20[0-9]{10}|gpu)(?:-(?:p[0-9]|d20[0-9]{10}|gpu)){0,2}$'
+$script:CondPattern = '^(?:p[0-9]|d20[0-9]{10}|gpu|s1)(?:-(?:p[0-9]|d20[0-9]{10}|gpu|s1)){0,3}$'
 # Імена моделей у рядку ПУЛИ (9740): родини gemini/claude/gpt, до 6 імен — вільного тексту з pools.json (пише gemini) нема.
 $script:PoolModelPattern = '^(gemini|claude|gpt)-[a-z0-9.-]{1,36}$'
 # Шляхи й вміст, яких у гілці gemini/* бути не може (9739); вміст — ERE для `git log -G` по кожному коміту.

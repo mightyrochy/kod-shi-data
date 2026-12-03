@@ -134,7 +134,7 @@ function Complete-EngineDrafts {
             $_.user.login -ceq 'mightyrochy' -and $_.head.ref -ceq $branch -and $_.head.repo.full_name -ceq $GitHubRepo -and
             $_.base.repo.full_name -ceq $GitHubRepo -and $_.base.ref -ceq 'main'
         })
-        # Звіт перевірки без рядків дошки лишається гілкою: PR несе повний CI і злиття без користі, а рядки дошки звіт дає лише з «ні» (`аудит/ПЕРЕВІРКА.md`, «Очі й тестовий прогін»).
+        # Звіт перевірки без рядків дошки лишається гілкою: PR несе повний CI і злиття без користі, а рядки дошки оцінка дає лише з «ні» чи сцени без образу (`аудит/ПЕРЕВІРКА.md`, «Оцінка прогону — сесія-перевірка»).
         if (-not $existing.Count -and (Test-ReviewBranch $branch)) {
             $rows = (Invoke-Git @('diff','--name-only',"refs/remotes/origin/main...$head",'--','аудит/дошка') -AllowFail)
             if ($rows.Code -eq 0 -and -not $rows.Out.Trim()) {

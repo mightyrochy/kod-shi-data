@@ -1,7 +1,9 @@
 ﻿#Requires -Version 5.1
 <# Стенд наряду «Обгортка-автоживий-обрив-не-губить» (18.11): справжній `Get-AutoLivePlan` обгортки на п'яти злитих PR
 і мережа GitHub (`Get-AutoPublicItems`) — підміною. Мірила: сцена найновішого PR — перша (ДО — порядок злиття від
-найдавнішого); хмарна тека `Тестовий-прогін-хмара-*` у дереві збірки лічить пару прогнаною (ДО — план повторював сцену). #>
+найдавнішого); хмарна тека `Тестовий-прогін-хмара-*` у дереві збірки лічить пару прогнаною (ДО — план повторював сцену);
+умова `s1` дає план лише з першої сцени, а наступна спроба того самого наряду без `s1` — решту без першої (ДО — усі сцени
+одразу, а `ПЕРЕВІРЕНО ЗБІРКУ` плану з однієї сцени закривала збірку для решти). #>
 param([Parameter(Mandatory = $true)][string]$SourceDir)
 $ErrorActionPreference = 'Stop'
 [Console]::OutputEncoding = New-Object Text.UTF8Encoding($false)
@@ -84,6 +86,55 @@ try {
         $cloudPlan = @(Plan-Scenes $withCloud)
         "ДАНІ хмара: сцен у плані збірки з хмарною текою — $($cloudPlan.Count) (без неї — $M)"
         Check '2 план не повторює сцену, яку прогнала хмара' ($cloudPlan.Count -eq $M - 1 -and $ids[0] -cnotin $cloudPlan)
+    }
+    Scenario '3 перша сцена окремо' {
+        # `аудит/ПЕРЕВІРКА.md`, розділ 3: першу сцену плану — окремою позначкою (`s1`), решту — наступною спробою того
+        # самого наряду без `s1`, без повтору першої. ДО: умови `s1` не було, план ішов усіма сценами одразу.
+        $slug = 'автоживий-' + $build
+        $marker = { param($Cond) ConvertTo-Marker ("refs/remotes/origin/gemini-queue/$slug/cc-claude-sonnet-5-5-medium/1/$Cond`t$build`t1") }
+        Check '3 позначка gpu-p1-s1 — за форматом, gpu-s2 і s1-s1 — ні' ((& $marker 'gpu-p1-s1').Valid -and (& $marker 'gpu-p1-s1').Gpu -and
+            -not (& $marker 'gpu-s2').Valid -and -not (& $marker 's1-s1').Valid)
+        $json = { param($Text) ConvertFrom-Json ([regex]::Match($Text, '(?m)^ПЛАН ЖИВОГО — ДАНІ \(JSON\):\r?\n(\{.*\})\r?$').Groups[1].Value) }
+        $whole = & $json (Add-AutoTaskContext $slug 'наряд' $build 'gpu-p1')
+        $firstText = [regex]::Match((Add-AutoTaskContext $slug 'наряд' $build 'gpu-p1-s1'), '(?m)^ПЛАН ЖИВОГО — ДАНІ \(JSON\):\r?\n(\{.*\})\r?$').Groups[1].Value
+        $first = ConvertFrom-Json $firstText
+        $restIds = @($first.rest.PSObject.Properties.Name)
+        "ДАНІ s1: сцен $(@($first.scenes.PSObject.Properties).Count), решта $($restIds -join ', ') (без s1 — сцен $(@($whole.scenes.PSObject.Properties).Count))"
+        Check '3 без s1 — усі сцени, решти нема (ДО)' (@($whole.scenes.PSObject.Properties).Count -eq $M -and @($whole.rest.PSObject.Properties).Count -eq 0)
+        Check '3 s1 — лише перша сцена плану з усіма її питаннями, решта — у rest' ((@($first.scenes.PSObject.Properties.Name) -join ',') -ceq $order1[0] -and
+            @($first.scenes.($order1[0])).Count -eq 2 -and ($restIds -join ',') -ceq (@($order1 | Select-Object -Skip 1) -join ','))
+        # Звіт першої сцени: ПЛАН.json з rest, завершений запис першої, рядок ПЕРЕВІРЕНО ЗБІРКУ (його агент міг поставити).
+        $dir = "$repo/аудит/проби/$slug"
+        $record = "$dir/$($order1[0])"
+        foreach ($sub in @('знімки', 'VIDPOVIDI/обмін')) { [void][IO.Directory]::CreateDirectory("$record/$sub") }
+        [IO.File]::WriteAllText("$dir/done.txt", ('{"сцена": "' + $order1[0] + '", "rc": 0, "секунд": 400}' + "`n"), $utf)
+        [IO.File]::WriteAllText("$record/результат.json", ('{"rc": 0, "sha": "' + $build + '"}'), $utf)
+        foreach ($file in @('повтор.json', 'лог.txt', 'знімки/доказ.json', 'VIDPOVIDI/обмін/1.json')) { [IO.File]::WriteAllText("$record/$file", '{}', $utf) }
+        $report = { param($Number, $Head) [pscustomobject]@{number = $Number; user = @{login = 'mightyrochy'}; head = @{ref = "claude/$slug"; sha = $Head; repo = @{full_name = 'mightyrochy/kod-shi-data'}}
+            base = @{ref = 'main'; repo = @{full_name = 'mightyrochy/kod-shi-data'}}; merged_at = $null; created_at = '2026-11-01T07:00:00Z'; updated_at = '2026-11-01T07:00:00Z'
+            body = "Звіт`nПЕРЕВІРЕНО ЗБІРКУ: $build"} }
+        $planNoRest = $first | Select-Object * -ExcludeProperty rest
+        [IO.File]::WriteAllText("$dir/ПЛАН.json", (ConvertTo-Json -InputObject $planNoRest -Depth 8 -Compress), $utf)
+        $headNoRest = Repo-Commit '2026-11-01T07:00:00Z' 'Звіт першої сцени без rest'
+        [IO.File]::WriteAllText("$dir/ПЛАН.json", $firstText, $utf)
+        $headFirst = Repo-Commit '2026-11-01T07:00:00Z' 'Звіт першої сцени'
+        $script:PlanPulls = @($script:Merged) + @(& $report 200 $headNoRest)
+        $lost = @((ConvertFrom-Json (Get-AutoLivePlan $build $slug)).scenes.PSObject.Properties).Count
+        $script:PlanPulls = @($script:Merged) + @(& $report 200 $headFirst)
+        $restPlanText = Get-AutoLivePlan $build $slug
+        $restPlan = ConvertFrom-Json $restPlanText
+        $script:PlanPulls = @($script:Merged)
+        "ДАНІ решта: сцен $(@($restPlan.scenes.PSObject.Properties.Name) -join ', '); done $(@($restPlan.done.PSObject.Properties.Name) -join ', '); межа «$($restPlan.since_sha)»; план без rest з тією ж межею — сцен $lost"
+        Check '3 межа плану без rest губить решту (ДО: ПЕРЕВІРЕНО ЗБІРКУ першої сцени закривала збірку)' ($lost -eq 0)
+        Check '3 межею неповний план не стає' (-not [string]$restPlan.since_sha)
+        Check '3 наступна спроба без s1 — решта сцен, без першої' ((@($restPlan.scenes.PSObject.Properties.Name) -join ',') -ceq ($restIds -join ',') -and $order1[0] -cnotin @($restPlan.scenes.PSObject.Properties.Name))
+        Check '3 перша сцена — у done (записала спроба цього наряду), не в held' ((@($restPlan.done.PSObject.Properties.Name) -join ',') -ceq $order1[0] -and
+            @($restPlan.done.($order1[0])).Count -eq 2 -and -not @($restPlan.held.PSObject.Properties).Count)
+        # Спроба решти переписує ПЛАН.json своїм планом: запис першої лишається прогнаним через `done`.
+        [IO.File]::WriteAllText("$dir/ПЛАН.json", $restPlanText, $utf)
+        $headRest = Repo-Commit '2026-11-01T08:00:00Z' 'Звіт решти (без записів решти)'
+        $pairs = Get-AutoRanPairs @(& $report 200 $headRest) ([datetimeoffset]::MinValue)
+        Check '3 після ПЛАН.json решти пари першої сцени — прогнані, решти без записів — ні' ($pairs.ContainsKey("102|$($order1[0])") -and $pairs.ContainsKey("105|$($order1[0])") -and $pairs.Count -eq 2)
     }
 } finally {
     if ((Split-Path -Parent $tmp) -eq [IO.Path]::GetTempPath().TrimEnd('\', '/') -and (Split-Path -Leaf $tmp) -cmatch '^poriadok-planu-[0-9a-f]{32}$') { Remove-Item -LiteralPath $tmp -Recurse -Force }

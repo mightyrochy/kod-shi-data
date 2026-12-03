@@ -11,8 +11,9 @@
 і функцію журналу Write-Log. Два облікові записи розведено жорстко, тож планувальників два; спільні між ними лише ворота й
 сесія GPU та бюджет запитів до GitHub API (тека $LaneDir — `C:\Users\Public\gemini\lanes`, де пишуть і INTERACTIVE, і BATCH) і рядок стану ноутбука.
 
-Позначка: `gemini-queue/<наряд>/<модель>/<спроба>[/<умови>]`; умови — до трьох лексем через `-` у будь-якому порядку:
-`p<0-9>` — пріоритет (0 — найвищий; без лексеми — 5), `d<РРРРММДДГГхх>` — строк у UTC, `gpu` — наряд займає відеокарту.
+Позначка: `gemini-queue/<наряд>/<модель>/<спроба>[/<умови>]`; умови — до чотирьох лексем (кожна раз) через `-` у будь-якому
+порядку: `p<0-9>` — пріоритет (0 — найвищий; без лексеми — 5), `d<РРРРММДДГГхх>` — строк у UTC, `gpu` — наряд займає
+відеокарту, `s1` — план автоживого лише з першої сцени (Add-AutoTaskContext; `аудит/ПЕРЕВІРКА.md`, розділ 3).
 Порядок узяття: пріоритет, строк (без строку — останні), час першої появи позначки на ноутбуці, час коміту, назва.
 Смуга — за моделлю: `cc-…` — Claude, `gpt-…` — Codex, решта — `agy`.
 #>
@@ -32,7 +33,7 @@ $script:TaskDir = 'аудит/наряди/'
 $script:SlugPattern = '^[\p{L}\p{Nd}][\p{L}\p{Nd}._-]{0,79}\z'
 $script:SlugCore = $script:SlugPattern -replace '^\^|\\z$', ''
 $script:ModelPattern = '^[a-z0-9][a-z0-9.-]{1,63}$'
-$script:CondPattern = '^(?:p[0-9]|d20[0-9]{10}|gpu)(?:-(?:p[0-9]|d20[0-9]{10}|gpu)){0,2}$'
+$script:CondPattern = '^(?:p[0-9]|d20[0-9]{10}|gpu|s1)(?:-(?:p[0-9]|d20[0-9]{10}|gpu|s1)){0,3}$'
 $script:LanesPath = 'аудит/адаптери/gemini/смуги.json'
 $script:Utf8 = New-Object System.Text.UTF8Encoding($false)
 $script:OnWindows = ($PSVersionTable.PSEdition -ne 'Core') -or [bool](Get-Variable IsWindows -ValueOnly -ErrorAction SilentlyContinue)
@@ -661,6 +662,7 @@ function ConvertTo-Marker([string]$Line) {
             $kinds[$k] = 1
             if ($t -eq 'gpu') { $m.Gpu = $true }
             elseif ($k -eq 'p') { $m.Prio = [int]$t.Substring(1) }
+            elseif ($t -ceq 's1') { }  # лише перша сцена плану: читає Add-AutoTaskContext з Cond
             else {
                 $dt = [datetime]::MinValue
                 if (-not [datetime]::TryParseExact($t.Substring(1), 'yyyyMMddHHmm', [cultureinfo]::InvariantCulture, 'None', [ref]$dt)) { return $m }
@@ -2358,18 +2360,20 @@ function ConvertTo-AutoTime($Value) {
     [datetimeoffset]::Parse([string]$Value, [Globalization.CultureInfo]::InvariantCulture, [Globalization.DateTimeStyles]::AssumeUniversal)
 }
 
-function Get-AutoCheckedBuild($Pulls, $History) {
+function Get-AutoCheckedBuild($Pulls, $History, $Cache = $null) {
     <# Збірка, яку перевірив найновіший звіт (`автоживий-<штамп>` чи `Е1-нічний-живий-<дата>`): найближча до голови в історії.
     Межа — лише рядок `ПЕРЕВІРЕНО ЗБІРКУ: <SHA>`: його агент ставить після всього плану. Штамп у назві гілки межею не
     є: звіт обірваного прогону (`NO_REPORT`, світло, зупинка рушія) теж має гілку `автоживий-<штамп>`, і штамп
     викидав би з наступного плану всі непрогнані питання збірки — прогнане звужують записи (`Get-AutoRanPairs`).
-    Звіт з кількома рядками не береться. Повертає @{sha; pr} — збірку й номер звіту, що її назвав (нема — порожні рядки). #>
+    Звіт з кількома рядками не береться; звіт, чий план (Read-AutoCarryPlan, коли дано Cache) лишив сцени в `rest` (перша
+    сцена окремо), — теж: решту ще не прогнано. Повертає @{sha; pr} — збірку й номер звіту, що її назвав (нема — порожні рядки). #>
     $checked = @{sha=''; pr=''}
     foreach ($report in $Pulls) {
         if ([string]$report.head.ref -cnotmatch '^(?:gemini|claude|codex)/(?:автоживий-[0-9a-f]{40}|Е1-нічний-живий-[0-9]{8})$') { continue }
         $declared = [regex]::Matches([string]$report.body, '(?m)^ПЕРЕВІРЕНО ЗБІРКУ: ([0-9a-f]{40})\r?$')
         if ($declared.Count -ne 1) { continue }
         $candidate = $declared[0].Groups[1].Value
+        if ($null -ne $Cache) { $own = Read-AutoCarryPlan $report $History $Cache; if ($own -and $own.partial) { continue } }
         if ($candidate -and $History.ContainsKey($candidate) -and
             (-not $checked.sha -or $History[$candidate] -lt $History[$checked.sha])) { $checked = @{sha=$candidate; pr=[string]$report.number} }
     }
@@ -2410,7 +2414,7 @@ function Read-AutoCarryPlan($Report, $History, $Cache) {
         if ([string]$property.Value -cmatch '^[0-9a-f]{40}$') { $merge[$property.Name] = [string]$property.Value }
     }
     $lines = [ordered]@{}
-    foreach ($kind in @('scenes','cloud','held')) {
+    foreach ($kind in @('scenes','cloud','held','rest','done')) {
         $data = Get-JsonProp $plan $kind
         if ($null -eq $data) { continue }
         foreach ($scene in @($data.PSObject.Properties)) {
@@ -2442,7 +2446,9 @@ function Read-AutoCarryPlan($Report, $History, $Cache) {
             $ref -cnotmatch '^(?:gemini|claude|codex)/(?:автоживий-[0-9a-f]{40}|Е1-нічний-живий-[0-9]{8})$') { continue }
         $reports += @([pscustomobject]@{number=[long]$number; head=@{ref=$ref; sha=$sha}; created_at=$created})
     }
-    $Cache[$key] = @{build=$build; since=$since; since_pr=$sincePr; merge=$merge; lines=$lines; reports=$reports; unfit=$unfit; report=[string]$Report.number}
+    $restData = Get-JsonProp $plan 'rest'
+    $partial = $null -ne $restData -and @($restData.PSObject.Properties).Count -gt 0
+    $Cache[$key] = @{build=$build; since=$since; since_pr=$sincePr; merge=$merge; lines=$lines; reports=$reports; unfit=$unfit; report=[string]$Report.number; partial=$partial}
     $Cache[$key]
 }
 
@@ -2453,7 +2459,7 @@ function Get-AutoPlanBoundary($Reports, $History, $Read, $Cache) {
     злитих до його збірки PR, рахуючи від його межі. Ця межа чинна, коли звіт, що її назвав, не прочитано (його тіло
     відтоді не мінялося, бо зміна підняла б його в читання), або прочитана межа не старша; інакше план джерела міг
     пропустити питання між межами — такий звіт не джерело. Read — номери всіх прочитаних PR. #>
-    $checked = Get-AutoCheckedBuild $Reports $History
+    $checked = Get-AutoCheckedBuild $Reports $History $Cache
     $carry = $null
     foreach ($report in @($Reports)) {
         $candidate = Read-AutoCarryPlan $report $History $Cache
@@ -2522,6 +2528,9 @@ function Get-AutoRanPairs($Reports, [datetimeoffset]$Since, [string]$Tree = '') 
         } catch { continue }
         $scenes = Get-JsonProp $plan 'scenes'
         if ($null -eq $scenes) { continue }
+        # `done` — сцени, які записала попередня спроба того самого наряду в цій теці (перша сцена окремо).
+        $doneData = Get-JsonProp $plan 'done'
+        $planned = @($scenes.PSObject.Properties) + @(if ($null -ne $doneData) { $doneData.PSObject.Properties })
         # Один прохід дерева: файли, теки записів з обміном моделі й перенесені `нова_база.js` записи за сценою.
         $files = New-Object 'System.Collections.Generic.HashSet[string]' ([StringComparer]::Ordinal)
         $exchange = New-Object 'System.Collections.Generic.HashSet[string]' ([StringComparer]::Ordinal)
@@ -2534,7 +2543,7 @@ function Get-AutoRanPairs($Reports, [datetimeoffset]$Since, [string]$Tree = '') 
             if ($at -gt 0) { [void]$exchange.Add($path.Substring(0, $at)) }
             if ($path -cmatch '^(аудит/проби/нічні/[^/]+/([^/]+))/походження\.json$') { $moved[$Matches[2]] = @($moved[$Matches[2]]) + @($Matches[1]) }
         }
-        foreach ($property in @($scenes.PSObject.Properties)) {
+        foreach ($property in $planned) {
             $scene = $property.Name
             $records = @("$dir/$scene")
             foreach ($base in @($moved[$scene] | Where-Object { $_ })) {
@@ -2633,7 +2642,7 @@ function Get-AutoEvalUnanswered([string]$Tree) {
     $found
 }
 
-function Get-AutoLivePlan([string]$BuildMain) {
+function Get-AutoLivePlan {
     <# Один план автоживого: сцена один раз, питання всіх злитих довірених PR.
     Список `pulls` іде за оновленням від найновішого й читається лише до доведеної межі: звіт не може згадати збірку,
     що старша за його оновлення, а злиття, якого збірка звіту ще не містить, не старше за неї — тож, коли остання
@@ -2649,7 +2658,12 @@ function Get-AutoLivePlan([string]$BuildMain) {
     Наступний план пропускає їх крізь ті самі записи й оцінки, як рядки тіла: без них план-джерело губив би питання,
     яке пізніша оцінка повертає, а PR лишився поза читанням. Решта відкинутого (вадний рядок під межею, злиття поза
     збіркою, пара під межею, якої прогін звіту межі не мав) від оцінки не залежить — не притримується. Прогнане — ще й
-    хмарні теки дерева збірки (`Get-AutoRanPairs -Tree`). Сцени `scenes` і `cloud` — від найновішого злиття до найдавнішого. #>
+    хмарні теки дерева збірки (`Get-AutoRanPairs -Tree`). Сцени `scenes` і `cloud` — від найновішого злиття до найдавнішого.
+    Перша сцена окремо (`аудит/ПЕРЕВІРКА.md`, розділ 3): FirstScene (умова позначки `s1`) лишає в `scenes` лише першу
+    сцену, решту — у `rest`: план неповний, і його `ПЕРЕВІРЕНО ЗБІРКУ` межею не стає (Get-AutoCheckedBuild). Slug — наряд
+    цього прогону: пари, які вже записала попередня спроба того самого наряду (та сама тека), ідуть у `done`, а не в
+    `held`, — так наступна спроба без `s1` жене решту без повтору першої, а її `ПЛАН.json` лишає запис першої прогнаним. #>
+    param([string]$BuildMain, [string]$Slug = '', [switch]$FirstScene)
     $calls0 = $script:AutoApiCalls
     $until = [datetimeoffset]::Parse((Invoke-Git @('show','-s','--format=%cI',$BuildMain)).Out.Trim())
     # Час звіту не визначає склад прогону: PR міг злитися, поки модель ще працювала.
@@ -2717,7 +2731,7 @@ function Get-AutoLivePlan([string]$BuildMain) {
     }
     # Межа перевіреної збірки не покриває пари, яку оцінка теки звіту, що назвав межу, дала «не виміряно»: таку пару
     # план розбирає, як і непокриту (записи, оцінка, `bad` чи `scenes`), інакше межа губила б її повз оцінку.
-    # Пари, які прогін того звіту мав записати (`scenes` його плану): лише їх оцінка його теки може повернути з-під межі.
+    # Пари, які прогін того звіту записав (`scenes` і `done` його плану): лише їх оцінка його теки може повернути з-під межі.
     $checkedDir = ''
     $checkedPairs = @{}
     foreach ($report in $ranReports) {
@@ -2725,13 +2739,16 @@ function Get-AutoLivePlan([string]$BuildMain) {
             [string]$report.head.ref -cmatch '^(?:gemini|claude|codex)/(автоживий-[0-9a-f]{40}|Е1-нічний-живий-[0-9]{8})$') {
             $checkedDir = $Matches[1]
             $checkedHead = [string]$(if ($report.head -is [Collections.IDictionary]) { $report.head['sha'] } else { Get-JsonProp $report.head 'sha' })
-            $checkedScenes = $null
+            $checkedPlan = $null
             if ($checkedHead -cmatch '^[0-9a-f]{40}$') {
                 $checkedText = Invoke-Git @('show', "${checkedHead}:аудит/проби/$checkedDir/ПЛАН.json") -AllowFail
-                if ($checkedText.Code -eq 0) { try { $checkedScenes = Get-JsonProp (ConvertFrom-Json $checkedText.Out.TrimStart([char]0xFEFF)) 'scenes' } catch { } }
+                if ($checkedText.Code -eq 0) { try { $checkedPlan = ConvertFrom-Json $checkedText.Out.TrimStart([char]0xFEFF) } catch { } }
             }
-            foreach ($scene in @(if ($null -ne $checkedScenes) { $checkedScenes.PSObject.Properties })) {
-                foreach ($question in @($scene.Value)) { $checkedPairs[[string](Get-JsonProp $question 'pr') + '|' + $scene.Name] = $true }
+            foreach ($kind in @('scenes', 'done')) {
+                $checkedScenes = Get-JsonProp $checkedPlan $kind
+                foreach ($scene in @(if ($null -ne $checkedScenes) { $checkedScenes.PSObject.Properties })) {
+                    foreach ($question in @($scene.Value)) { $checkedPairs[[string](Get-JsonProp $question 'pr') + '|' + $scene.Name] = $true }
+                }
             }
             break
         }
@@ -2741,6 +2758,7 @@ function Get-AutoLivePlan([string]$BuildMain) {
     $scenes = [ordered]@{}
     $cloud = [ordered]@{}
     $held = [ordered]@{}
+    $done = [ordered]@{}
     $bad = @()
     $unfitNew = 0
     $merges = [ordered]@{}
@@ -2782,6 +2800,7 @@ function Get-AutoLivePlan([string]$BuildMain) {
             # Питання, яке звіт уже прогнав на коді з цим злиттям (завершений запис сцени), план не повторює. Запис, який
             # оцінка його теки дала «не виміряно», відповіді не дав: прогнаним не рахується, а оцінку пам'ятаємо.
             $by = ''
+            $byFolder = ''
             $open = $null
             foreach ($run in @($ranPairs["$($pr.number)|$($item.id)"] | Where-Object { $_ -and -not $inCloud })) {
                 if (-not $codeHistory.ContainsKey($run.sha)) {
@@ -2795,9 +2814,18 @@ function Get-AutoLivePlan([string]$BuildMain) {
                     if (-not $open -and [string]$run.question -ceq $item.question) { $open = $unanswered[$evalKey] }
                     continue
                 }
-                $by = $run.report; break
+                $by = $run.report; $byFolder = [string]$run.folder; break
             }
-            if ($by) { $ranBy[$by] = 1 + $(if ($ranBy.Contains($by)) { $ranBy[$by] } else { 0 }); & $hold $pr.number $item $merge; continue }
+            if ($by) {
+                $ranBy[$by] = 1 + $(if ($ranBy.Contains($by)) { $ranBy[$by] } else { 0 })
+                # Записала попередня спроба цього самого наряду (та сама тека): `done`, щоб її ПЛАН.json лишив запис прогнаним.
+                if ($Slug -and $byFolder -ceq $Slug) {
+                    if (-not $done.Contains($item.id)) { $done[$item.id] = @() }
+                    $done[$item.id] = @($done[$item.id]) + @(@{pr=$pr.number;question=$item.question})
+                    $merges[[string]$pr.number] = $merge
+                } else { & $hold $pr.number $item $merge }
+                continue
+            }
             # Сцена не може відповісти (Get-LiveQuestionUnfit) чи оцінка дала тому самому тексту «не виміряно»: питання — у
             # `bad` з причиною й сценою, сцени заради нього не записуємо. Виправлений рядок (інший текст) і обрив
             # («не виміряно (обрив)») ідуть у план.
@@ -2829,20 +2857,29 @@ function Get-AutoLivePlan([string]$BuildMain) {
         $ordered[[string]$kind.cloud] = $sorted
     }
     $scenes = $ordered['False']; $cloud = $ordered['True']
+    # Перша сцена окремо: решта сцен ноутбука — у `rest`, їх жене наступна спроба без `s1` після першої.
+    $rest = [ordered]@{}
+    if ($FirstScene -and $scenes.Count -gt 1) {
+        $first = [ordered]@{}
+        foreach ($id in @($scenes.Keys)) { if ($first.Count) { $rest[$id] = $scenes[$id] } else { $first[$id] = $scenes[$id] } }
+        $scenes = $first
+        try { Write-Log "план живого: лише перша сцена $(@($scenes.Keys)[0]), решта сцен $($rest.Count) — наступною спробою без s1" } catch { }
+    }
     # Відсіяне до прогону видно в журналі обгортки одним рядком (звіт і тіло коміту — за шаблоном `автоживий.md`).
     $sifted = @($bad | Where-Object { $_.Contains('scene') })
     if ($sifted.Count) {
         try { Write-Log ("план живого: сцен $($scenes.Count), у хмарі $($cloud.Count), відсіяно до прогону $($sifted.Count) (нових $unfitNew): " + (@($sifted | ForEach-Object { "#$($_.pr) $($_.scene) — $($_.reason)" }) -join '; ')) } catch { }
     }
-    ConvertTo-Json -InputObject @{since_sha=$checked;since_pr=[string]$boundary.pr;since=$since.ToString('o');until=$until.ToString('o');build=$BuildMain;scenes=$scenes;cloud=$cloud;bad=$bad;unfit_new=$unfitNew;ran=$ranBy;held=$held;merge=$merges;reports=@($reportsOut)} -Depth 8 -Compress
+    ConvertTo-Json -InputObject @{since_sha=$checked;since_pr=[string]$boundary.pr;since=$since.ToString('o');until=$until.ToString('o');build=$BuildMain;scenes=$scenes;rest=$rest;done=$done;cloud=$cloud;bad=$bad;unfit_new=$unfitNew;ran=$ranBy;held=$held;merge=$merges;reports=@($reportsOut)} -Depth 8 -Compress
 }
 
-function Add-AutoTaskContext([string]$Slug, [string]$Text, [string]$BuildMain = '') {
-    <# Додає перевірені числа і JSON-дані; довільний текст не стає інструкціями обгортки. #>
+function Add-AutoTaskContext([string]$Slug, [string]$Text, [string]$BuildMain = '', [string]$Cond = '') {
+    <# Додає перевірені числа і JSON-дані; довільний текст не стає інструкціями обгортки. Cond — умови позначки:
+    `s1` — план лише з першої сцени (Get-AutoLivePlan -FirstScene). #>
     if ($Slug -cmatch '^автоживий-([0-9a-f]{40})$') {
         $stamp = $Matches[1]
         if ($BuildMain -cnotmatch '^[0-9a-f]{40}$') { throw 'AUTO_BUILD' }
-        $plan = Get-AutoLivePlan $BuildMain
+        $plan = Get-AutoLivePlan $BuildMain $Slug -FirstScene:(@($Cond -split '-') -ccontains 's1')
         return $Text + "`nДАНІ ПОЗНАЧКИ: злитий коміт джерел $stamp; штамп build.txt $stamp; коміт збірки $BuildMain. Призначений SHA для тимчасового дерева й живого прогону — $BuildMain; наряд $Slug.`nПЛАН ЖИВОГО — ДАНІ (JSON):`n$plan`n"
     }
     $Text

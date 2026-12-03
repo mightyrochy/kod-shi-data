@@ -1573,7 +1573,7 @@ function Invoke-Task($M, $Job) {
         $run = Get-RunStart (Get-RefSha "refs/remotes/origin/gemini/$($M.Slug)") $main $resume
         $start = $run.Start; $base = $run.Base; $att = $run.Attempt
         if ($att -and -not $again -and $att.Mode -in @('MERGED', 'BEHIND')) { Write-Log "старт нової спроби $($M.Name): гілка $(if ($att.Mode -eq 'MERGED') { 'злита — від main' } else { 'відстала — main буде влито' })" }
-        try { $taskText = Add-AutoTaskContext $M.Slug $taskText $M.Sha }
+        try { $taskText = Add-AutoTaskContext $M.Slug $taskText $M.Sha ([string](Get-JsonProp $M 'Cond')) }
         catch {
             # Збій контексту (план живого): чекання з лічильником; на межі — PLAN_FAILED, що будить диспетчера.
             if (Enter-PlanWait $M $_.Exception.Message $resume) { $waiting = $true; $waitCode = 'PLAN_WAIT' }
