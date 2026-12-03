@@ -1,0 +1,47 @@
+{
+ "версія": 1,
+ "запит": {
+  "model": "claude-sonnet-5-5",
+  "max_tokens": 4000,
+  "messages": [
+   {
+    "role": "user",
+    "content": [
+     {
+      "type": "text",
+      "text": "{\"task\": {\"role\": \"You read the description of an outfit and list its items as data.\", \"rules\": [\"One object per item — garment, shoes, bag, accessory, jewelry — in the order of the description, with its words and hex.\", \"One item carries one thing — of two alternatives list the first; a note in brackets is not an item.\", \"Slot \\\"accessory\\\" is for an item no other slot fits.\", \"\\\"is_outfit\\\" says whether the description is an outfit: no — when in place of items it has a refusal, a question or a note.\"], \"limits\": [\"Rely only on the input: do not invent what it does not contain.\", \"The answer is one JSON object following \\\"answer_schema\\\", without explanations and without ```.\"], \"language\": \"English\", \"answer\": \"ITEM_LIST\", \"answer_schema\": {\"is_outfit\": \"yes|no\", \"items\": [{\"name\": \"<what the item is>\", \"details\": \"<its cut, length and fabric>\", \"slot\": \"top|bottom|dress|set|outerwear|shoes|bag|scarf|headwear|belt|tights|socks|jewelry|earrings|collar_necklace|necklace|brooch|bracelet|ring|glasses|gloves|watch|swimwear|underwear|accessory\", \"color_hex\": \"<#rrggbb or null>\", \"worn\": \"<true, or false when the description says the outfit goes without it>\"}]}, \"input\": [\"\\\"description\\\" — the outfit description\"]}, \"description\": \"Wool-blend turtleneck sweater: fitted but not tight, hip length, deep plum #5a3a55, fine merino blend\\n\\nTailored trousers: straight leg, high waist, full length that skims the top of the boot, charcoal #3b3f45, mid-weight wool twill with a soft lining\\n\\nThermal base layer: slim crew-neck top worn under the sweater, ivory #efe8dc, merino jersey\\n\\nWool tights or thermal leggings under the trousers: sheer-opaque, black #1c1c1e, soft knit\\n\\nOuter layer: single-breasted wool-blend coat, knee to mid-calf length, slightly tailored with a notched collar, deep navy #26304a, thick brushed wool with a water-repellent finish\\n\\nBoots: ankle boots with a low block heel, a lugged waterproof sole for grip on snow and salt, black #1a1a1a, treated leather\\n\\nWarm hat: close-fitting beanie, dusty periwinkle #7a7fa6, soft wool\\n\\nScarf: large, worn looped once, light gray #b9b9bd, wool-cashmere blend\\n\\nGloves: lined, cuffed at the wrist, black #1c1c1e, leather with fleece lining\\n\\nBag: structured tote that fits a laptop and keeps its shape, dark charcoal #2c2c30, water-resistant grained leather\\n\\nWhy this outfit works: The layers hold heat during a twenty-minute walk in minus eight and snow, and you can take off the coat, hat, scarf and gloves indoors, leaving a polished plum-and-charcoal office look. The boots have grip and a leather finish that handles salt and slush. The plum sweater sits well with your warm skin and dark hair, while the periwinkle hat echoes the blue-violet of your eyes. The straight trousers and the long, clean line of the coat keep the silhouette balanced and neat for a business-casual setting.\"}"
+     }
+    ]
+   }
+  ],
+  "temperature": 1
+ },
+ "відповідь": {
+  "status": 200,
+  "contentType": "application/json",
+  "headers": {
+   "anthropic-ratelimit-input-tokens-limit": "2000000",
+   "anthropic-ratelimit-input-tokens-remaining": "1999000",
+   "anthropic-ratelimit-input-tokens-reset": "2026-12-03T16:11:05Z",
+   "anthropic-ratelimit-output-tokens-limit": "400000",
+   "anthropic-ratelimit-output-tokens-remaining": "399000",
+   "anthropic-ratelimit-output-tokens-reset": "2026-12-03T16:11:08Z",
+   "anthropic-ratelimit-requests-limit": "4000",
+   "anthropic-ratelimit-requests-remaining": "3999",
+   "anthropic-ratelimit-requests-reset": "2026-12-03T16:11:04Z",
+   "anthropic-ratelimit-tokens-limit": "2400000",
+   "anthropic-ratelimit-tokens-remaining": "2398000",
+   "anthropic-ratelimit-tokens-reset": "2026-12-03T16:11:05Z",
+   "x-attempts": "claude-sonnet-5-5:effort=200",
+   "x-cached-tokens": "0",
+   "x-images-dropped": "0",
+   "x-model": "claude-sonnet-5-5",
+   "x-provider": "anthropic",
+   "x-route": "messages",
+   "x-runs-left": "n/a",
+   "x-temperature": "n/a",
+   "x-thinking": "effort"
+  },
+  "body": "{\"model\":\"claude-sonnet-5-5\",\"id\":\"msg_011Chf5ti6soEX5Vx99gjagg\",\"type\":\"message\",\"role\":\"assistant\",\"content\":[{\"type\":\"text\",\"text\":\"{\\\"is_outfit\\\":\\\"yes\\\",\\\"items\\\":[{\\\"name\\\":\\\"Turtleneck sweater\\\",\\\"details\\\":\\\"Fitted but not tight, hip length, fine merino wool blend\\\",\\\"slot\\\":\\\"top\\\",\\\"color_hex\\\":\\\"#5a3a55\\\",\\\"worn\\\":true},{\\\"name\\\":\\\"Tailored trousers\\\",\\\"details\\\":\\\"Straight leg, high waist, full length that skims the top of the boot, mid-weight wool twill with a soft lining\\\",\\\"slot\\\":\\\"bottom\\\",\\\"color_hex\\\":\\\"#3b3f45\\\",\\\"worn\\\":true},{\\\"name\\\":\\\"Thermal base layer top\\\",\\\"details\\\":\\\"Slim crew-neck, worn under the sweater, merino jersey\\\",\\\"slot\\\":\\\"top\\\",\\\"color_hex\\\":\\\"#efe8dc\\\",\\\"worn\\\":true},{\\\"name\\\":\\\"Wool tights\\\",\\\"details\\\":\\\"Sheer-opaque, soft knit, worn under the trousers\\\",\\\"slot\\\":\\\"tights\\\",\\\"color_hex\\\":\\\"#1c1c1e\\\",\\\"worn\\\":true},{\\\"name\\\":\\\"Single-breasted coat\\\",\\\"details\\\":\\\"Knee to mid-calf length, slightly tailored with a notched collar, thick brushed wool blend with a water-repellent finish\\\",\\\"slot\\\":\\\"outerwear\\\",\\\"color_hex\\\":\\\"#26304a\\\",\\\"worn\\\":true},{\\\"name\\\":\\\"Ankle boots\\\",\\\"details\\\":\\\"Low block heel, lugged waterproof sole for grip on snow and salt, treated leather\\\",\\\"slot\\\":\\\"shoes\\\",\\\"color_hex\\\":\\\"#1a1a1a\\\",\\\"worn\\\":true},{\\\"name\\\":\\\"Beanie\\\",\\\"details\\\":\\\"Close-fitting, soft wool\\\",\\\"slot\\\":\\\"headwear\\\",\\\"color_hex\\\":\\\"#7a7fa6\\\",\\\"worn\\\":true},{\\\"name\\\":\\\"Scarf\\\",\\\"details\\\":\\\"Large, worn looped once, wool-cashmere blend\\\",\\\"slot\\\":\\\"scarf\\\",\\\"color_hex\\\":\\\"#b9b9bd\\\",\\\"worn\\\":true},{\\\"name\\\":\\\"Gloves\\\",\\\"details\\\":\\\"Lined, cuffed at the wrist, leather with fleece lining\\\",\\\"slot\\\":\\\"gloves\\\",\\\"color_hex\\\":\\\"#1c1c1e\\\",\\\"worn\\\":true},{\\\"name\\\":\\\"Structured tote bag\\\",\\\"details\\\":\\\"Fits a laptop and keeps its shape, water-resistant grained leather\\\",\\\"slot\\\":\\\"bag\\\",\\\"color_hex\\\":\\\"#2c2c30\\\",\\\"worn\\\":true}]}\"}],\"container\":null,\"stop_reason\":\"end_turn\",\"stop_sequence\":null,\"stop_details\":null,\"usage\":{\"input_tokens\":1132,\"cache_creation_input_tokens\":0,\"cache_read_input_tokens\":0,\"cache_creation\":{\"ephemeral_5m_input_tokens\":0,\"ephemeral_1h_input_tokens\":0},\"output_tokens\":686,\"output_tokens_details\":{\"thinking_tokens\":0},\"service_tier\":\"standard\",\"inference_geo\":\"global\",\"speed\":\"standard\"},\"diagnostics\":null}"
+ }
+}
