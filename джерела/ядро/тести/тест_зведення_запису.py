@@ -144,6 +144,8 @@ class СинонімиРеєстру(unittest.TestCase):
                                              {"shade": "yellowish_white", "share": 0.1}], None))
         self.assertEqual(self.колір({"list": ["very_dark_brown", "black"]})[0], [{"shade": "dark_brown"}, {"shade": "black"}])
         self.assertIsNotNone(self.колір({"list": [], "x": 1})[1])  # інша обгортка — не список
+        значення, збій = self.колір({"list": []})  # порожній список у обгортці — як порожній список: «невідомо» зі збоєм
+        self.assertEqual((значення, збій is not None), (НЕВІДОМО, True))
 
     def test_колір_у_записі_читається_раз_і_синонім_не_лишає_збою(self):
         виклики = []

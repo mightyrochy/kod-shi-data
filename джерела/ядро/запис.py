@@ -307,6 +307,8 @@ def _колір(в):
     from . import відтінки
     if isinstance(в, dict) and set(в) == {"list"} and isinstance(в["list"], list):
         в = в["list"]  # список кольору в зайвій обгортці: форма інша, значення те саме
+        if not в:
+            raise _Поза("порожній перелік")
     пункти = в if isinstance(в, list) else [в]
     відп = [{"код": x.get("shade"), "частка": x.get("share")} if isinstance(x, dict) else {"код": x, "частка": None}
             for x in пункти]
