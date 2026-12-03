@@ -231,7 +231,8 @@ class ДоповненняПісляРемонту(TestCase):
                 товар, = група["options"]
                 дані["outfits"] = [
                     {"id": о1["id"], "items": о1["items"], "additions": [{**колготи, "name": "теплі колготки"}],
-                     "addition_choices": {група["id"]: товар["n"]}}, {"id": о2["id"], "items": о2["items"]},
+                     "addition_choices": {група["id"]: товар["n"]}},
+                    {"id": о2["id"], "items": о2["items"], "reason": "A field outside the schema."},
                 ]
             elif вид == "вибір":
                 склади = {о["id"]: о for о in тіло["verdict"]}
@@ -258,28 +259,27 @@ class ДоповненняПісляРемонту(TestCase):
 
 
 class ВідновленняСкладання(TestCase):
-    def test_зберігає_перевірений_склад_після_невдалої_другої_відповіді(self):
-        """Як у замірі #5195: модель повторила поля запиту й повернула неповні склади."""
+    def _зібрати(self, зі_спроби):
+        """Відтворює вади запису #5239: чужий номер і зайве поле в образі."""
         def відповісти(з):
             штатна = _складач(з)
             if з["вид"] != "складання" or з["рука"] not in (1, 2):
                 return штатна
             тіло = json.loads(з["модель"]["messages"][0]["content"])
-            if тіло.get("retry"):
-                return {"текст": '{"version":"1","outfits":['}
             дані = json.loads(штатна["текст"])
             образ, = дані["outfits"]
-            образ.update(reason="Model echoed an input field.", needed=[])
             пул = тіло["pool"]
             н, вид = (пул["cols"].index(к) for к in ("n", "kind"))
             види = {р[н]: р[вид] for р in пул["rows"]}
             без_взуття = [н for н in образ["items"] if види[н] != "shoes"]
-            дані["outfits"] += [
+            вади = [
                 {"id": "incomplete", "items": без_взуття},
                 {"id": "outside", "items": [*образ["items"], "#999999·06"]},
+                {"id": "extra-field", "items": образ["items"], "reason": "A field outside the schema."},
                 {"id": "outside-in-worn", "items": образ["items"], "worn": [{"item": "#999999·06"}]},
             ]
-            дані["outfits_wanted"] = тіло["outfits_wanted"]
+            спроба = 2 if тіло.get("retry") else 1
+            дані["outfits"] = [*вади, образ] if спроба == зі_спроби else вади
             return {"текст": json.dumps(дані)}
 
         каталог = _складений_каталог() + [
@@ -290,19 +290,28 @@ class ВідновленняСкладання(TestCase):
         поломка = {"правила": ("K-MAT-03",), "коди": ("K-MAT-03",), "місця": ("pool",),
                    "доступні": ("K-MAT-03",), "без_входу": {}}
         with patch.object(знання, "жереб_поломок", return_value=поломка):
-            вихід, журнал = обвязка.прогнати(протокол, вхід, відповісти)
+            return обвязка.прогнати(протокол, вхід, відповісти)
+
+    def _перевірити_спробу(self, спроба):
+        вихід, журнал = self._зібрати(спроба)
         for рука in (1, 2):
             with self.subTest(рука=рука):
                 картка = _картки(вихід)[рука]
                 self.assertIsInstance(картка, Картка)
                 self.assertTrue({"взуття", "верхній_шар"} <= {р["слот"] for р in картка.речі})
                 запити = [з for з in журнал["запити"] if з["рука"] == рука and з["вид"] == "складання"]
-                self.assertEqual(len(запити), 2)
+                self.assertEqual(len(запити), спроба)
                 записи = [з for з in вихід["звіт"] if з.get("рука") == рука and з.get("крок") == "складання"]
                 self.assertIn({"рука": рука, "крок": "складання", "заява": "verified_outfits_kept",
-                               "спроба": 1, "образи": ["o1"]}, записи)
-                self.assertTrue({"incomplete.items", "outside.items", "outside-in-worn.worn"}.issubset(
-                    {з["збій"]["поле"] for з in записи if "збій" in з}))
+                               "спроба": спроба, "образи": ["o1"]}, записи)
+                self.assertTrue({"incomplete.items", "outside.items", "outfits[2].reason", "outside-in-worn.worn"} <=
+                                {з["збій"]["поле"] for з in записи if "збій" in з})
+
+    def test_валідний_сусід_із_першої_відповіді_без_повтору(self):
+        self._перевірити_спробу(1)
+
+    def test_повтор_лише_після_відповіді_без_жодного_складу(self):
+        self._перевірити_спробу(2)
 
 
 class Т32_КарткиРазом(TestCase):
