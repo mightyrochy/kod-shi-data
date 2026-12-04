@@ -512,21 +512,81 @@ class Розмова_ДіяНаОбраз(unittest.TestCase):
         дія = {"дія": "розмова", "вхід": {"розмова": вхід["розмова"], "ситуація": вхід["ситуація"],
                "дата": вхід["дата"], "репліки": [{"хто": "вона", "текст": "а якщо буде дощ і плюс два?"}]}}
         з, = json.loads(міст.виклик(json.dumps(дія, ensure_ascii=False)))["запити"]
-        # Модель має куди покласти «плюс два»: градуси — поле схеми розмови, окреме від хвилин пішки.
-        self.assertIn("temperature_c", json.dumps(з["модель"], ensure_ascii=False))
+        self.assertNotIn("temperature_c", json.dumps(з["модель"], ensure_ascii=False))
+        self.assertEqual(з["модель"]["temperature"], 0)
         # Записана відповідь моделі на цю репліку з новим полем.
         текст = ('{"reply":"Записала: плюс два й дощ.","need":"case",'
-                 '"facts":{"temperature_c":{"value":2,"quote":"плюс два"},'
+                 '"facts":{"weather_band":{"value":"cold","quote":"плюс два"},'
                  '"precipitation":{"value":"rain","quote":"дощ"}}}')
         о = json.loads(міст.виклик(json.dumps({"дія": "відповідь", "сесія": з["сесія"], "ключ": з["ключ"],
                                               "відповідь": {"текст": текст}}, ensure_ascii=False)))
         сказала = о["ситуація"]["сказала"]
-        self.assertEqual(сказала["температура"]["значення"], 2)
-        self.assertEqual(сказала["температура"]["уривок"], "плюс два")
+        self.assertNotIn("температура", сказала)
+        self.assertEqual(сказала["смуга_погоди"]["значення"], "cold")
+        self.assertEqual(сказала["смуга_погоди"]["уривок"], "плюс два")
         self.assertEqual(сказала["пішки_хв"]["значення"], "невідомо")
         рядки = {р["поле"]: р for р in о["картка_сценарію"]["рядки"]}
         self.assertNotIn("пішки_хв", рядки)
-        self.assertEqual(рядки["температура"]["значення"], 2)
+        self.assertNotIn("температура", рядки)
+        from ядро import ситуація
+        from ядро.тести.тест_н4 import тіло_руки1
+        запит_стилістці = тіло_руки1(ситуація.з_json(о["ситуація"]))
+        self.assertNotIn("temperature_c", json.dumps(запит_стилістці, ensure_ascii=False))
+        self.assertEqual(запит_стилістці["day"]["weather_band"]["value"], "cold")
+        self.assertEqual(рядки["смуга_погоди"]["значення"], "cold")
+
+
+    def test_розмова_смуга_і_рух_після_виправлення_запису_5253(self):
+        # Незмінені тексти з п'яти обмінів на 8a5d0e200ab45076a7130be3092b4871f301d774.
+        шлях = os.path.join(ТУТ, "ядро", "тести", "фікстури", "відповіді_розмови-5253.json")
+        with open(шлях, encoding="utf-8") as ф:
+            відповіді = json.load(ф)
+        self.assertEqual(len(відповіді), 5)
+        міст = Ядро_ЦілаКартка._міст()
+        слова = "мінус вісім, до офісу пішки"
+
+        def хід(запис, слова=слова):
+            return json.loads(міст.виклик(json.dumps({"дія": "розмова", "вхід": {
+                "розмова": запис, "дата": "2026-12-04", "екран": {},
+                "репліки": [{"хто": "вона", "текст": слова}]}})))
+
+        def відповідь(в, текст):
+            з, = в["запити"]
+            return json.loads(міст.виклик(json.dumps({"дія": "відповідь", "сесія": з["сесія"],
+                "ключ": з["ключ"], "відповідь": {"текст": текст}})))
+
+        for номер, текст in enumerate(відповіді):
+            зі_спробою = відповідь(хід(f"запис-5253-{номер}"), текст)
+            self.assertFalse(зі_спробою["кінець"])
+            повтор = json.loads(зі_спробою["запити"][0]["модель"]["messages"][0]["content"])["retry"]
+            self.assertEqual(повтор["previous_answer"], json.loads(текст))
+            виправлена = {"reply": "Я зрозуміла, що ти йдеш пішки на роботу в мороз.", "need": "case",
+                          "facts": {"occasion": {"value": "work", "quote": "до офісу", "derived": True}}}
+            результат = відповідь(зі_спробою, json.dumps(виправлена))
+            self.assertIsNone(результат["збій"])
+            self.assertNotIn("tool", результат["відповідь"])
+            if номер == 0:
+                сказала = результат["ситуація"]["сказала"]
+                self.assertEqual(сказала["подія"]["значення"], "work")
+                self.assertEqual(сказала["рух"]["значення"], "walk")
+                self.assertEqual(сказала["смуга_погоди"]["значення"], "deep_frost")
+                self.assertEqual(сказала["смуга_погоди"]["уривок"], "мінус вісім")
+
+        for номер, дія in enumerate((
+                {"intent": "requested", "quote": "мінус вісім", "tool": {"name": "set_weather_feel", "args": {"feel": "frost"}}},
+                {"intent": "other", "quote": "мінус вісім", "tool": {"name": "save_scenario"}},
+                {"intent": "requested", "quote": "збережи сценарій", "tool": {"name": "save_scenario"}})):
+            текст = json.dumps({"reply": "Почула.", "app_action": дія})
+            кінець = відповідь(відповідь(хід(f"дія-5253-{номер}"), текст), текст)
+            self.assertIsNotNone(кінець["збій"])
+            self.assertEqual(кінець["ситуація"]["версія"], 1)
+            self.assertIsNone(кінець.get("відповідь"))
+
+        дія = {"intent": "requested", "quote": "збережи сценарій", "tool": {"name": "save_scenario"}}
+        текст = json.dumps({"reply": "Почула твоє прохання.", "app_action": дія})
+        кінець = відповідь(хід("дія-5253-так", слова="збережи сценарій"), текст)
+        self.assertIsNone(кінець["збій"])
+        self.assertEqual(кінець["відповідь"]["tool"]["name"], "save_scenario")
 
 
 class Ядро_НевідомеСвогоДня(unittest.TestCase):
@@ -2017,7 +2077,7 @@ class Розмова_ОднеРозуміння(unittest.TestCase):
         "reply": "Записала: пʼятниця, вечеря з колегами в ресторані, плюс три й дощ, таксі, без підборів.", "need": "case",
         "facts": {"occasion": {"value": "work", "quote": "вечеря з колегами"},
                   "weekday": {"value": "friday", "quote": "у п'ятницю"},
-                  "temperature_c": {"value": 3, "quote": "плюс три"}, "weather_band": {"value": "cold", "quote": "плюс три"},
+                  "weather_band": {"value": "cold", "quote": "плюс три"},
                   "precipitation": {"value": "rain", "quote": "дощ"},
                   "movement": {"value": "sit", "quote": "їду на таксі", "derived": True},
                   "formality": {"value": "smart", "quote": "вечеря з колегами в ресторані", "derived": True}},
