@@ -3179,15 +3179,16 @@ class Ядро_ВидиДняУЗрізі(unittest.TestCase):
         """Верхній шар закриває мороз за видом, застібкою й теплом, записаними Haiku."""
         from суд_погода import відстань_смуг, смуга_типу
         from ядро.пул import ДОБІР
-        from ядро.поняття import Факт, НЕВІДОМО, НЕ_ПЕВНИЙ
+        from ядро.поняття import НЕВІДОМО
+        from ядро.придатність import значення
         if вид == "shoes":
             смуга = смуга_типу(річ.поля["тип"].значення)
             відстань = відстань_смуг(смуга, "frost") if смуга is not None else None
             return відстань is None or відстань <= ДОБІР["допуск_погоди"]
         if вид == "outerwear":
-            return (річ.код.get("kind", Факт()).значення in ("coat", "outer_jacket")
-                    and річ.код.get("front_closure", Факт()).значення not in (НЕВІДОМО, НЕ_ПЕВНИЙ, "open")
-                    and річ.код.get("warmth", Факт()).значення in ("warm", "medium–warm"))
+            return (значення(річ, "kind") in ("coat", "outer_jacket")
+                    and значення(річ, "front_closure") not in (НЕВІДОМО, "open")
+                    and значення(річ, "warmth") in ("warm", "medium–warm"))
         return True
 
     def test_зріз_складання_несе_придатні_речі_кожного_обовʼязкового_виду(self):
