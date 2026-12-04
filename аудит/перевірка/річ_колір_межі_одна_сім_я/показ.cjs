@@ -1,7 +1,6 @@
 /* node показ.cjs <корінь коду> <профіль стенда.json> <знімок.png>.
-   Справжній Python endpoint палітри → штатна розмітка показу 390×844. */
+   Записаний профіль → справжній ендпойнт палітри → штатна розмітка показу 390×844. */
 const path = require('node:path');
-const os = require('node:os');
 const fs = require('node:fs');
 const {execFileSync} = require('node:child_process');
 const {chromium} = require('playwright');
@@ -24,20 +23,18 @@ const палітра = JSON.parse(execFileSync('python3', ['-c',
 if (палітра.помилка) throw new Error(палітра.помилка);
 
 (async () => {
-  const тека = fs.mkdtempSync(path.join(process.env.PROFILE_DIR_5292 || os.tmpdir(), '5292-browser-'));
-  const браузер = await chromium.launchPersistentContext(тека, {headless: true,
-    executablePath: process.env.CHROMIUM || '/usr/bin/chromium', args: ['--no-sandbox', '--disable-crashpad-for-testing'],
-    ignoreDefaultArgs: ['--disable-dev-shm-usage'],
-    viewport: {width: 390, height: 844}, deviceScaleFactor: 1, isMobile: true, hasTouch: true});
+  const браузер = await chromium.launch({headless: true, executablePath: process.env.CHROMIUM || '/usr/bin/chromium',
+    args: ['--no-sandbox', '--disable-dev-shm-usage', '--disable-crashpad-for-testing']});
   try {
-    const стор = браузер.pages()[0];
-    const адреса = 'http://127.0.0.1:17529/';
-    await стор.route('**/*', route => route.request().url() === адреса
-      ? route.fulfill({contentType: 'text/html; charset=utf-8', body: html}) : route.abort());
+    const стор = await браузер.newPage({viewport: {width: 390, height: 844}, deviceScaleFactor: 1,
+      isMobile: true, hasTouch: true});
+    стор.setDefaultTimeout(12000);
     стор.on('pageerror', помилка => process.stderr.write(помилка.message + '\n'));
-    await стор.goto(адреса);
-    await стор.waitForFunction(() => Екран.стан.запущено);
-    await стор.getByRole("button", {name: "Пропустити", exact: true}).click();
+    await стор.route('**/*', маршрут => маршрут.abort());
+    /* Кадр лише палітри. Профіль відновлюється з запису в пам’яті сторінки. */
+    await стор.setContent(html, {waitUntil: 'domcontentloaded'});
+    const пропустити = стор.getByRole("button", {name: "Пропустити", exact: true});
+    if (await пропустити.isVisible()) await пропустити.click();
     await стор.evaluate(({р, дані}) => {
       Object.assign(КОЛІР, {шкіра: дані.skin[0], волосся: дані.hair[0], очі: дані.eyes, кільце: дані.ring});
       ПАЛІТРА = р;
@@ -48,10 +45,14 @@ if (палітра.помилка) throw new Error(палітра.помилка
     }, {р: палітра, дані: запис});
     await стор.locator('#пал-основа [data-сімя]').first().waitFor();
     await стор.locator('#пал-основа').evaluate(ел => ел.closest('.розділ').scrollIntoView({block: 'start'}));
+    const перша = стор.locator('#пал-основа [data-сімя]').first();
+    const ділянка = await перша.boundingBox();
+    if (!ділянка || ділянка.y < 0 || ділянка.y + ділянка.height > 844) {
+      throw new Error('Перший чип поза кадром: ' + JSON.stringify(ділянка));
+    }
     await стор.screenshot({path: знімок});
-    console.log(знімок, await стор.locator('#пал-основа [data-сімя]').count());
+    console.log(знімок, await стор.locator('#пал-основа [data-сімя]').count(), ділянка.y);
   } finally {
     await браузер.close();
-    fs.rmSync(тека, {force: true, recursive: true});
   }
 })().catch(помилка => {console.error(помилка); process.exitCode = 1;});
