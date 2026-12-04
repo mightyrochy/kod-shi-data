@@ -201,6 +201,52 @@ class Т17_Рука2(TestCase):
 
 
 class ДоповненняПісляРемонту(TestCase):
+    def test_суд_після_ремонту_бачить_каталожний_шарф(self):
+        каталог = [
+            _запис("dress", "сукня", тип="сукня"),
+            _запис("boots", "взуття", тип="чоботи"),
+            _запис("coat", "верхній_шар", тип="пуховик"),
+            _запис("scarf", "шарф", тип="шарф_без_уточнення", назва="Вовняний шарф", url="https://example.org/scarf"),
+        ]
+        код = "frost_head_neck_uncovered"
+
+        def відповідь(з):
+            if з["рука"] != 1:
+                return {"збій": {"вид": "тиша", "секунди": 300}}
+            тіло = json.loads(з["модель"]["messages"][0]["content"])
+            вид = з["вид"]
+            if вид == "складання":
+                пул = тіло["pool"]
+                н, слот = (пул["cols"].index(ключ) for ключ in ("n", "kind"))
+                склад = [ряд[н] for ряд in пул["rows"] if ряд[слот] != "scarf"]
+                дані = {"outfits": [{"id": "o1", "items": склад,
+                                     "additions": [{"name": "шарф", "kind": "шарф"}]}]}
+            elif вид == "ремонт":
+                о, = тіло["verdict"]
+                self.assertIn(код, {з["code"] for з in о["findings"]})
+                група, = о["repair_additions"]
+                товар, = група["options"]
+                дані = {"outfits": [{"id": о["id"], "items": о["items"],
+                                     "addition_choices": {група["id"]: товар["n"]}}]}
+            elif вид == "вибір":
+                о, = тіло["verdict"]
+                self.assertEqual(о["additions"][0]["source"], "catalogue")
+                self.assertNotIn(код, {з["code"] for з in о["findings"]})
+                self.assertTrue(any("a1" in з["items"] for з in о["findings"]))
+                дані = {"chosen": о["id"]}
+            else:
+                return _складач(з)
+            return {"текст": json.dumps({"version": "1", **дані}, ensure_ascii=False)}
+
+        відповідь.без_коду = True
+        вхід = обвязка.вхід_с5(каталог=каталог, факти={"подія": "everyday", "смуга_погоди": "deep_frost"})
+        вихід, _ = обвязка.прогнати(протокол, вхід, відповідь)
+        к = _картки(вихід)[1]
+        self.assertIsInstance(к, Картка)
+        self.assertIn("scarf", {р["ід"] for р in к.речі})
+        self.assertNotIn(код, {з["код"] for з in к.заяви_картки})
+        self.assertTrue(any("scarf" in з["речі"] for з in к.заяви_картки))
+
     def test_повтор_назви_не_прибирає_образ_перед_вибором(self):
         """Повтор `additions` у ремонті з проходу 03.12 не знімає відповідний образ або підтверджений склад."""
         каталог = [
