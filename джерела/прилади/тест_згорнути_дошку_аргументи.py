@@ -6,6 +6,7 @@
 - невідомий прапорець чи позиційний аргумент дає помилку `argparse` (код 2) і не змінює файлів на диску;
 - `--лише-перевірити` (з текою `аудит/дошка/` і без неї) зберігає звичний вивід і нічого не пише на диск;
 - запуск без аргументів згортає файл у `аудит/БЕКЛОГ.md` і видаляє його з `аудит/дошка/`.
+- справжній `git commit` звіряє через pre-commit підготовлений рядок дошки й перевіряє вибір окремого шляху.
 
 Запуск: python3 джерела/прилади/тест_згорнути_дошку_аргументи.py
 """
@@ -252,6 +253,56 @@ class АргументиЗгорнутиДошку(unittest.TestCase):
         self.assertNotIn('| 3 |', дошка.read_text(encoding='utf-8'))
         self.assertIn('- **3.** кінцевий стан: ЗНЯТО', архів.read_text(encoding='utf-8'))
         self.assertNotIn('- **3.**', винятки.read_text(encoding='utf-8'))
+
+
+    def test_коміт_дошки_читає_індекс_репозиторію(self):
+        """Справжній хук приймає справний підготовлений рядок і відхиляє хибний."""
+        тека, _, _, фрагмент = створити_пісочницю()
+        self.addCleanup(shutil.rmtree, тека)
+        фрагмент = Path(фрагмент)
+        відносний = фрагмент.relative_to(тека).as_posix()
+        хук = Path(тека) / '.githooks' / 'pre-commit'
+        хук.parent.mkdir()
+        shutil.copy(Path(ТУТ).parents[1] / '.githooks' / 'pre-commit', хук)
+
+        def git(*аргументи, check=True):
+            return subprocess.run(['git', *аргументи], cwd=тека, check=check, capture_output=True,
+                                  text=True, encoding='utf-8')
+
+        git('init', '-q')
+        git('config', 'user.name', 'Тест хука')
+        git('config', 'user.email', 'hook@example.org')
+        git('config', 'commit.gpgsign', 'false')
+        git('config', 'core.hooksPath', '.githooks')
+        свідок = Path(тека) / 'джерела/прилади/живий.py'
+        свідок.touch()
+        git('add', '.githooks', 'джерела', 'аудит/БЕКЛОГ.md')
+        git('commit', '-qm', 'База дошки')
+        свідок.unlink()  # запис про файл лишився в індексі
+
+        рядок = НОВИЙ_РЯДОК.replace('| доказ | файл | команда |', '| доказ | `джерела/прилади/живий.py` | команда |')
+        фрагмент.write_text(рядок, encoding='utf-8')
+        git('add', '--', відносний)
+        хибний = рядок.replace('механізм=інше; ', '')
+        фрагмент.write_text(хибний, encoding='utf-8')
+        коміт = git('commit', '-m', 'Додано рядок дошки', check=False)
+        self.assertEqual(коміт.returncode, 0, коміт.stderr)
+        self.assertEqual(коміт.stderr, '')
+        self.assertEqual(git('show', f'HEAD:{відносний}').stdout, рядок)
+        self.assertEqual(фрагмент.read_text(encoding='utf-8'), хибний)
+
+        git('add', '--', відносний)
+        коміт = git('commit', '-m', 'Хибний рядок дошки', check=False)
+        self.assertEqual(коміт.returncode, 1, коміт.stderr)
+        self.assertIn(f'ПОМИЛКА {відносний}', коміт.stderr)
+        self.assertIn('механізм', коміт.stderr)
+
+        оновлений = рядок.replace('симптом', 'уточнений симптом')
+        фрагмент.write_text(оновлений, encoding='utf-8')
+        коміт = git('commit', '-m', 'Коміт одного шляху', '--', відносний, check=False)
+        self.assertEqual(коміт.returncode, 0, коміт.stderr)
+        self.assertEqual(коміт.stderr, '')
+        self.assertEqual(git('show', f'HEAD:{відносний}').stdout, оновлений)
 
 
 if __name__ == '__main__':
