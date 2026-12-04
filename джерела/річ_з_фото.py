@@ -51,6 +51,7 @@ import похибка_вимірів_тіла as _ПВТ
 import каталог_коди as _КК
 import palettes as _ПЛ
 import колір_відношення as _КВ
+import колір_тон as _КТ
 import колір_річ as _КР
 import реєстр_правил as _РП
 import формальність as _ФОРМ
@@ -1605,23 +1606,27 @@ def членство_в_палітрі(lab, П):
                         частки=dict(L=round(чL, 3) if чL is not None else None,
                                     C=round(чC, 3) if чC is not None else None, тон=None))
         lab = _КР.точка_кольору(lab)
-    L, C_, h = cs.lch(tuple(lab))
+    lab = tuple(lab)
+    L, C_, h = cs.lch(lab)
+    сім = _КТ.код_сім_ї(lab)
     в = П["вікна"]
     чL = cs.soft(L, в["L"][0], в["L"][1], ШИРИНА_L)
     if _КР.нейтраль(tuple(lab)) is not None:
         сила, чC, чh = чL, None, None
         роль = "темна нейтраль" if L < 35 else ("світла нейтраль" if L > 80 else "нейтраль")
-        сім = "нейтраль"
     else:
         чC = cs.soft(C_, в["C"][0], в["C"][1], ШИРИНА_C)
-        дуги = [д for сім_, дд in в["сім_ї"].items() if сім_ != "очі" for д in дд]
-        чh = частка_тону(C_, h, дуги)
+        боки = в.get("боки_сімей")
+        if боки is None:
+            дуги = [д for сім_, дд in в["сім_ї"].items() if сім_ != "очі" for д in дд]
+            чh = частка_тону(C_, h, дуги)
+        else:
+            чh = float(_КТ.у_боках_палітри(lab, боки) == "так")
         очі = _КВ.сила_відлуння_очей(_КР.запис_кольору(dict(lab=tuple(lab))), в["очі"])[0] if в.get("очі") else 0.0
         очі = 1.0 if очі >= 0.5 else очі
         чh = max(чh, очі)
         сила = чL * чC * чh
         роль = "акцент (сім'я твоїх очей)" if очі >= 0.99 else "колір"
-        сім = (_ПЛ.сім_я_тону(h) or ("інша",))[0]
     стан = "у палітрі" if сила >= У_ПАЛІТРІ else ("на межі" if сила >= НА_МЕЖІ else "поза палітрою")
     return dict(сила=round(сила, 3), роль=роль, стан=стан, сім_я=сім,
                 частки=dict(L=round(чL, 3), C=(round(чC, 3) if чC is not None else None),
