@@ -64,17 +64,13 @@ def _відмови():
     return _список({"oneOf": варіанти})
 
 
-_ФАКТИ = {
-    ключ: {**_обʼєкт({"value": _значення_факту(опис), "quote": _ЦИТАТА, "derived": _БУЛЕВЕ}, "value", "quote"),
-           "type": ["object", "null"]}
-    for ключ, опис in ДАНІ["факти"].items()
-}
 _РІЧ = ДАНІ["річ"]
 _ПОЛЯ = {
     "reply": _рядок(maxLength=1200, description="Your Ukrainian message to her"),
     "need": _перелік(ПОТРЕБИ),
     "question": {"type": "string"},
-    "facts": _обʼєкт(_ФАКТИ, *_ФАКТИ),
+    "facts": _обʼєкт({ключ: _обʼєкт({"value": _значення_факту(опис), "quote": _ЦИТАТА, "derived": _БУЛЕВЕ},
+                                     "value", "quote") for ключ, опис in ДАНІ["факти"].items()}),
     "stages": _список(_обʼєкт({"place": _перелік(ДАНІ["етап"]["place"]), "outdoors": _БУЛЕВЕ,
                                "part_of_day": _перелік(ДАНІ["етап"]["part_of_day"]), "quote": _ЦИТАТА}, "quote"), 1),
     "refusals": _відмови(),
@@ -97,19 +93,16 @@ def схема(інструменти=None):
         аргументи = опис["args"]
         обовʼязкові = ["name", "args"] if аргументи.get("required") else ["name"]
         варіанти.append(_обʼєкт(опис, *обовʼязкові))
-    наміри = [_обʼєкт({"intent": {"const": "not_requested"}}, "intent")]
     if варіанти:
-        наміри.append(_обʼєкт({
+        поля["app_action"] = _обʼєкт({
             "intent": {"const": "requested"},
             "quote": _рядок(description="Her exact request for this action from her latest message"),
             "tool": {"oneOf": варіанти},
-        }, "intent", "quote", "tool"))
-    поля["app_action"] = {"oneOf": наміри}
-    return _обʼєкт(поля, "reply", "facts", "app_action")
+        }, "intent", "quote", "tool")
+    return _обʼєкт(поля, "reply")
 
 
-_ТИПИ = {"object": dict, "array": list, "string": str, "boolean": bool,
-          "integer": int, "number": (int, float), "null": type(None)}
+_ТИПИ = {"object": dict, "array": list, "string": str, "boolean": bool, "integer": int, "number": (int, float)}
 
 
 def _адреса(поле, ключ):
@@ -119,7 +112,7 @@ def _адреса(поле, ключ):
 
 
 def _варіант(значення, варіанти, поле):
-    """Варіанти відрізняються кодом першого поля. Помилка має назвати поле обраного варіанта."""
+    """Варіанти відрізняються кодом `kind` чи `name`. Помилка має назвати поле обраного варіанта."""
     if not isinstance(значення, dict):
         raise НеЗаСхемою("схема", поле, "expected an object")
     ключ = next(iter(варіанти[0]["properties"]))
@@ -139,11 +132,6 @@ def перевірити(значення, опис, поле=""):
         _варіант(значення, опис["oneOf"], поле)
         return
     тип = опис.get("type")
-    if isinstance(тип, list):
-        допустимі = тип
-        тип = next((т for т in допустимі if isinstance(значення, _ТИПИ[т])), None)
-        if тип is None:
-            raise НеЗаСхемою("схема", поле or "response", "expected " + " or ".join(допустимі))
     if тип and (not isinstance(значення, _ТИПИ[тип]) or (тип in ("number", "integer") and isinstance(значення, bool))):
         raise НеЗаСхемою("схема", поле or "response", f"expected {тип}")
     if ("const" in опис and значення != опис["const"]) or ("enum" in опис and значення not in опис["enum"]):

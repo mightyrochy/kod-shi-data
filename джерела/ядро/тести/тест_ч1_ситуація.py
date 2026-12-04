@@ -40,7 +40,6 @@ class Ч1_Ситуація(unittest.TestCase):
         (доти рука на одному етапі відкидала весь перелік, і новий вечір не записувався)."""
         import json
         from ядро import ситуація as С
-        from ядро.тести.ситуації import повна_відповідь
 
         def хід(с, репліки, відповідь):
             г = С.хід({"репліки": репліки, "ситуація": с.в_json() if с else None, "дата": "2026-12-03",
@@ -48,7 +47,7 @@ class Ч1_Ситуація(unittest.TestCase):
             next(г)
             try:
                 while True:
-                    г.send({"текст": json.dumps(повна_відповідь(відповідь), ensure_ascii=False)})
+                    г.send({"текст": json.dumps(відповідь, ensure_ascii=False)})
             except StopIteration as кінець:
                 return кінець.value
 
