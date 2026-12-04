@@ -1117,42 +1117,11 @@ def текст_без_фото(картка, межа, сід, модель, с�
                  розмір=розмір)
 
 
-def _схема_розмови(скелет_виклику=None):
-    """Схема відповіді розмови з даних `ситуація_v1` — ті самі коди, що їх звіряє Ч1, — і частини ходу: текст їй,
-    потреба, її питання, виклик інструмента (скелет — дані входу від мосту; схему звіряє Ч1), її день англійською."""
-    from внутрішня_мова import ПОТРЕБИ
-    from формальність import ДРАБИНА
-    from .ситуація import СХЕМА
+def _схема_розмови(інструменти):
+    """Той самий договір у запиті, декодері й читачі розмови."""
+    from .договір_розмови import схема
 
-    факти = {}
-    for ключ, опис in СХЕМА["факти"].items():
-        значення = ({"enum": опис["значення"]} if опис["вид"] == "перелік"
-                    else {"array_of": опис["значення"]} if опис["вид"] == "список"
-                    else {"number": "nonnegative"} if опис["вид"] == "число"
-                    else {"number": "signed degrees Celsius"} if опис["вид"] == "градуси"
-                    else {"enum": [щ["код"] for щ in ДРАБИНА]})
-        факти[ключ] = {"value": значення, "quote": "her exact words", "derived": "true when you understood it from "
-                                                                                "her words; absent when she said it"}
-    return {"reply": "required: your message to her in Ukrainian",
-            "need": {"enum": list(ПОТРЕБИ)},
-            "question": "her question in her words, for need item, look or app",
-            **({"tool": скелет_виклику} if скелет_виклику else {}),
-            "facts": факти,
-            "stages": [{"place": {"enum": СХЕМА["етап"]["place"]}, "outdoors": "true | false",
-                        "part_of_day": {"enum": СХЕМА["етап"]["part_of_day"]}, "quote": "her exact words"}],
-            "refusals": [{"kind": {"enum": list(СХЕМА["відмови"])}, "value": "code from the list of that kind",
-                          "max_cm": "only for feature heels with a height she accepts: that height in cm",
-                          "quote": "her exact words"}],
-            "refusal_codes": {к: о["значення"] for к, о in СХЕМА["відмови"].items()},
-            "wishes": [{"value": "item_type code", "quote": "her exact words"}],
-            "named_items": [{"type": "item_type code", "name": "the item's own name in her exact words",
-                             "shop": "the shop in her exact words", "colour": "color_name code",
-                             "fabric": "fabric code", "hers": {"enum": СХЕМА["річ"]["hers"]},
-                             "quote": "her exact words"}],
-            "story": [{"text": "one short English sentence", "about": "a key of facts, refusals, stages, wishes, "
-                                                                       "named_items, or other",
-                       "quote": "her exact words"}],
-            "required_keys": ["reply", "need"], "other_keys_optional": True}
+    return схема(інструменти)
 
 
 def _драбина():
@@ -1262,7 +1231,7 @@ def запит_розмови(ситуація, репліки, *, модель=
     правила = [*задача["rules"], "Use the code for the stated Celsius band and preserve her exact words as the quote: "
                + МЕЖІ_СМУГ_ДЛЯ_МОДЕЛІ]
     тіло = {"task": {"role": задача["role"], "rules": правила,
-                     "answer_schema": _схема_розмови(інструменти.get("скелет"))},
+                     "answer_schema": _схема_розмови(інструменти)},
             "formality_ladder": _драбина(),
             **({"tools": list(інструменти["перелік"])} if інструменти.get("перелік") else {}),
             **(інструменти.get("переліки") or {}),
@@ -1339,9 +1308,12 @@ def _запит_мови(вид, тіло, ситуація, модель, сп�
     розмір = _розмір(текст, (), п, вид, спроба)
     if isinstance(розмір, Збій):
         return розмір
+    запит = {"max_tokens": п["відповідь"], "messages": [{"role": "user", "content": текст}]}
+    if вид == "розмова":
+        запит["response_format"] = {"type": "json_schema", "json_schema": {
+            "name": "situation_v1", "strict": True, "schema": тіло["task"]["answer_schema"]}}
     return Запит(ключ=f"{вид}-{ситуація.версія}-{спроба}", рука=0, вид=вид, версія_ситуації=ситуація.версія, сід=0,
-                 модель={"max_tokens": п["відповідь"], "messages": [{"role": "user", "content": текст}]},
-                 розмір=розмір)
+                 модель=запит, розмір=розмір)
 
 
 # Речей в одному запиті відбору (турнір, оцінка) — як у старому шляху (`уважний_вибір.РЕЧЕЙ_НА_ЗАПИТ`): вихід

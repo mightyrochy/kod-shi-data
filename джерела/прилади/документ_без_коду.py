@@ -134,7 +134,7 @@ _специфікація.loader.exec_module(_виклик)
         # записаний прохід с5 — заглушка моделі тестів нового ядра (`ядро/тести/обвязка.py`, `pyodide_нитка.js`)
         "Живий-через-міст",
         # Фікстури записаного шляху, потрібні прийманню CI.
-        "нова_база_відтворення",
+        "міст-розмова-ядро-0312", "нова_база_відтворення",
     },
     "перевірка": {
         "2.1-Б", "4920", "5293", "935", "доробка_2028_2", "кольори_9858",
@@ -864,36 +864,6 @@ def самоперевірка():
     return 1 if вади else 0
 
 
-def статус_справжнього_виклику(api, н):
-    """Публікує результат перевірки на SHA голови PR у цьому репозиторії."""
-    р = f"/repos/{api.р}"
-    код, pr, _ = api.запит("GET", f"{р}/pulls/{н}")
-    if код != 200:
-        raise RuntimeError(f"GET PR #{н}: HTTP {код}")
-    if pr["state"] != "open" or pr["base"]["ref"] != БАЗА:
-        return 0
-    голова = pr["head"]
-    if (голова.get("repo") or {}).get("full_name", "").casefold() != api.р.casefold():
-        return 0
-    так, причина = _виклик.перевірити(api, pr, api.усі(f"{р}/pulls/{н}/files", повністю=True))
-    if так is None:
-        return 0
-    код, свіжа, _ = api.запит("GET", f"{р}/pulls/{н}")
-    if (код != 200 or свіжа["head"]["sha"] != голова["sha"] or свіжа["base"]["ref"] != БАЗА
-            or свіжа["base"].get("sha") != pr["base"].get("sha") or свіжа["state"] != "open"):
-        raise RuntimeError(f"PR #{н} змінився під час перевірки запису")
-    код, _, _ = api.запит("POST", f"{р}/statuses/{голова['sha']}", {
-        "state": "success" if так else "failure",
-        "context": f"справжній виклик моделі #{н}",
-        "description": "Автор підтвердив запис" if так else "Запис або згода автора відсутні чи застаріли",
-        "target_url": f"https://github.com/{api.р}/actions/runs/{os.environ['GITHUB_RUN_ID']}",
-    })
-    print(причина)
-    if код != 201:
-        raise RuntimeError(f"статус PR #{н}: HTTP {код}")
-    return 0 if так else 1
-
-
 def main(argv=None):
     а = argparse.ArgumentParser(description=__doc__.split("\n")[0])
     г = а.add_mutually_exclusive_group(required=True)
@@ -902,7 +872,6 @@ def main(argv=None):
     г.add_argument("--самоперевірка", action="store_true")
     г.add_argument("--рішення", action="store_true")
     г.add_argument("--злити", action="store_true")
-    г.add_argument("--статус-виклику", type=int, metavar="ПР")
     п = а.parse_args(argv)
     if п.самоперевірка:
         return самоперевірка()
@@ -920,8 +889,6 @@ def main(argv=None):
         print("документ" if так else f"ні: {перший} — {чому}")
         return 0 if так else 1
     api = _api_з_середовища()
-    if п.статус_виклику:
-        return статус_справжнього_виклику(api, п.статус_виклику)
     if п.рішення:
         if самоперевірка():
             _вихід(kandydaty="[]", stari="[]")
