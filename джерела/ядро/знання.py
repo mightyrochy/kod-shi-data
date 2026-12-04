@@ -404,9 +404,7 @@ def старий_запис(річ):
             if isinstance(см := мірки.get(поле, {}).get("value"), (int, float)):
                 д[ключ] = см
     ошатність = _значення(річ.поля, "ошатність")
-    if річ.код:
-        д["dressiness"] = _значення(річ.код, "dressiness")
-    elif isinstance(ошатність, (int, float)) and not isinstance(ошатність, bool):
+    if isinstance(ошатність, (int, float)) and not isinstance(ошатність, bool):
         д["формальність"] = ошатність
     колір = річ.поля["колір"]
     if isinstance(колір.значення, dict) and "відтінки" in колір.значення:
