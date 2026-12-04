@@ -6,7 +6,7 @@ import unittest
 from pathlib import Path
 
 
-шлях = Path(__file__).with_name('е2_обробники.py')
+шлях = Path(__file__).resolve().parents[3] / 'джерела/прилади/е2_обробники.py'
 специфікація = importlib.util.spec_from_file_location('е2_обробники', шлях)
 модуль = importlib.util.module_from_spec(специфікація)
 специфікація.loader.exec_module(модуль)

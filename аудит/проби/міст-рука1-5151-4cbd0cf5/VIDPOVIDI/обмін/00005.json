@@ -1,0 +1,47 @@
+{
+ "версія": 1,
+ "запит": {
+  "model": "claude-sonnet-5-5",
+  "max_tokens": 4000,
+  "messages": [
+   {
+    "role": "user",
+    "content": [
+     {
+      "type": "text",
+      "text": "{\"task\": {\"role\": \"You are a personal stylist. Put together one outfit for her case.\", \"rules\": [\"Items one per line, garments first, then shoes and accessories: what it is, cut, length, color with its hex code, fabric.\", \"An outer layer only when the weather needs it; in the warm or hot band there is none.\", \"Last, why this outfit works, in 3–4 sentences.\"], \"limits\": [\"Do not name lightness numbers, body measurements or height in numbers, or body-type labels, and do not say you had limits.\", \"The answer is plain text laid out as the rules say, not JSON.\"], \"language\": \"English\", \"answer\": \"OUTFIT_TEXT\", \"input\": [\"\\\"case\\\" — her case: the occasion, where and when, the weather, the dress code, her wishes and refusals — as codes, her own words as quotes; do not take an item that goes against her refusals or her words\", \"\\\"goal_zones\\\" — the body zones she wants to draw the eye away from, with any goal; keep these zones quiet; the rest of the look follows goal\"]}, \"case\": {\"her_day_in_words\": \"She is dressing for a work day at the office. She walks to work for 20 minutes. It is minus eight outside. It is snowing.\", \"goal\": \"unknown\", \"goal_priorities\": \"unknown\", \"goal_zones\": \"unknown\", \"intent\": [], \"wishes\": \"unknown\", \"refusals\": \"unknown\", \"jewelry\": \"unknown\", \"palette_scheme\": \"unknown\", \"named_items\": [], \"day\": {\"occasion\": {\"value\": \"work\", \"source\": \"її_слова\"}, \"role\": \"unknown\", \"month\": \"unknown\", \"weekday\": \"unknown\", \"weather_band\": {\"value\": \"frost\", \"source\": \"її_слова\"}, \"wind_band\": \"unknown\", \"precipitation\": {\"value\": \"snow\", \"source\": \"її_слова\"}, \"formality\": {\"value\": [5, 6], \"source\": \"вивела\"}, \"movement\": {\"value\": \"walk\", \"source\": \"вивела\"}, \"walk_min\": {\"value\": 20, \"source\": \"її_слова\"}, \"surface\": \"unknown\", \"duration_hours\": \"unknown\", \"temperature_c\": {\"value\": -8, \"source\": \"її_слова\"}, \"season\": {\"value\": \"winter\", \"source\": \"дата\"}, \"formality_range\": {\"value\": [5, 6], \"source\": \"код\", \"from\": [\"formality\"]}, \"light\": \"unknown\", \"salt\": {\"value\": true, \"source\": \"код\", \"from\": [\"weather_band\", \"precipitation\"]}, \"stages\": [{\"place\": \"office\", \"outdoors\": false, \"part_of_day\": \"unknown\", \"source\": \"її_слова\"}], \"place\": \"office\", \"unknown\": [\"role\", \"month\", \"weekday\", \"wind_band\", \"surface\", \"duration_hours\", \"light\"]}}}"
+     }
+    ]
+   }
+  ],
+  "temperature": 1
+ },
+ "відповідь": {
+  "status": 200,
+  "contentType": "application/json",
+  "headers": {
+   "anthropic-ratelimit-input-tokens-limit": "2000000",
+   "anthropic-ratelimit-input-tokens-remaining": "2000000",
+   "anthropic-ratelimit-input-tokens-reset": "2026-12-03T19:23:24Z",
+   "anthropic-ratelimit-output-tokens-limit": "400000",
+   "anthropic-ratelimit-output-tokens-remaining": "399000",
+   "anthropic-ratelimit-output-tokens-reset": "2026-12-03T19:23:29Z",
+   "anthropic-ratelimit-requests-limit": "4000",
+   "anthropic-ratelimit-requests-remaining": "3999",
+   "anthropic-ratelimit-requests-reset": "2026-12-03T19:23:23Z",
+   "anthropic-ratelimit-tokens-limit": "2400000",
+   "anthropic-ratelimit-tokens-remaining": "2399000",
+   "anthropic-ratelimit-tokens-reset": "2026-12-03T19:23:24Z",
+   "x-attempts": "claude-sonnet-5-5:effort=200",
+   "x-cached-tokens": "0",
+   "x-images-dropped": "0",
+   "x-model": "claude-sonnet-5-5",
+   "x-provider": "anthropic",
+   "x-route": "messages",
+   "x-runs-left": "n/a",
+   "x-temperature": "n/a",
+   "x-thinking": "effort"
+  },
+  "body": "{\"model\":\"claude-sonnet-5-5\",\"id\":\"msg_011ChfLZLbGyEHiehGJJTWje\",\"type\":\"message\",\"role\":\"assistant\",\"content\":[{\"type\":\"text\",\"text\":\"Wool Turtleneck Sweater: slim, hip-length, charcoal gray (#4A4D52), fine merino wool\\n\\nTailored Trousers: straight leg, full length just grazing the ankle bone, deep navy (#1F2A44), wool-blend twill, lined\\n\\nThermal Base Layer Tank: fitted, tucked in, soft ivory (#EDE6DA), merino jersey\\n\\nLong Puffer Coat: knee-to-mid-calf length, hooded, matte black (#1A1A1A), water-resistant shell with down fill\\n\\nWaterproof Ankle Boots: low block heel, lug sole for traction on snow and salt, dark chocolate brown (#3B2A22), treated leather with a wool-felt lining\\n\\nThick Wool Socks: mid-calf, heather gray (#8C8C8C), merino blend\\n\\nKnit Beanie: snug, cuffed, oatmeal (#CBB89D), chunky wool\\n\\nScarf: oversized, folded once at the neck, burgundy (#6D1F2E), soft lambswool\\n\\nLeather-Lined Gloves: wrist length, black (#1A1A1A), leather with cashmere lining\\n\\nStructured Tote: medium, top handles, dark chocolate brown (#3B2A22), grained water-resistant leather\\n\\nWhy this outfit works: The layers of merino and wool keep her warm through a 20-minute walk in snow at minus eight, while the water-resistant coat and treated boots handle slush and salt. The sweater, tailored trousers and polished tote read as smart office dress, so she can take off the coat and beanie and be work-ready at once. The navy, charcoal and brown palette is calm and cohesive, and the burgundy scarf adds one touch of color near the face. The lined trousers and base layer add warmth without bulk.\"}],\"container\":null,\"stop_reason\":\"end_turn\",\"stop_sequence\":null,\"stop_details\":null,\"usage\":{\"input_tokens\":913,\"cache_creation_input_tokens\":0,\"cache_read_input_tokens\":0,\"cache_creation\":{\"ephemeral_5m_input_tokens\":0,\"ephemeral_1h_input_tokens\":0},\"output_tokens\":600,\"output_tokens_details\":{\"thinking_tokens\":0},\"service_tier\":\"standard\",\"inference_geo\":\"global\",\"speed\":\"standard\"},\"diagnostics\":null}"
+ }
+}

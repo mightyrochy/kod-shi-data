@@ -94,7 +94,7 @@ try {
         foreach ($n in @(1,2,3,4,6,7)) {
             $commit = switch ($n) { 1 {$old} 2 {$during} 6 {$future} default {$later} }
             $date = switch ($n) { 1 {'2026-01-01T00:00:00Z'} 2 {'2026-01-02T03:00:00Z'} 6 {'2026-01-05T00:00:00Z'} default {'2026-01-03T00:00:00Z'} }
-            $script:PlanPulls += [pscustomobject]@{number=$n;user=@{login=$(if ($n -eq 4) {'чужий'} else {'mightyrochy'})};head=@{ref='claude/код';repo=@{full_name=$(if ($n -eq 7) {'чужий/форк'} else {'mightyrochy/kod-shi-data'})}};base=@{ref='main';repo=@{full_name='mightyrochy/kod-shi-data'}};merge_commit_sha=$commit;merged_at=$date;created_at=$date;body="ЖИВИЙ ПІСЛЯ: ж1_робота — питання $n"}
+            $script:PlanPulls += [pscustomobject]@{number=$n;user=@{login=$(if ($n -eq 4) {'чужий'} else {'mightyrochy'})};head=@{ref='claude/код';repo=@{full_name=$(if ($n -eq 7) {'чужий/форк'} else {'mightyrochy/kod-shi-data'})}};base=@{ref='main';repo=@{full_name='mightyrochy/kod-shi-data'}};merge_commit_sha=$commit;merged_at=$date;created_at=$date;body="ЖИВИЙ ПІСЛЯ: ж1_робота — чи є $($n)?"}
         }
         # Без попереднього звіту всі три довірені питання утворюють одну сцену.
         $plan = ConvertFrom-Json (Get-AutoLivePlan $head)

@@ -75,10 +75,10 @@ try {
     for ($i = 0; $i -lt 60; $i++) { [void]$base.Add((Pull (1000 + $i) 'claude/давнє' (T '2025-12-20T00:00:00Z').AddHours($i).ToString('yyyy-MM-ddTHH:mm:ssZ') $null $null '')) }
     $noiseStart = T '2026-01-02T00:00:00Z'
     for ($i = 0; $i -lt 300; $i++) { [void]$base.Add((Pull (2000 + $i) 'claude/шум' $noiseStart.AddMinutes(19 * $i).ToString('yyyy-MM-ddTHH:mm:ssZ') $null $null '')) }
-    [void]$base.Add((Merged 10 '2026-01-01T12:00:00Z' "ЖИВИЙ ПІСЛЯ: $A — q10"))
-    foreach ($n in 11..16) { [void]$base.Add((Merged $n ('2026-01-02T0' + ($n - 10) + ':00:00Z') "ЖИВИЙ ПІСЛЯ: $($scene[$n]) — q$n")) }
+    [void]$base.Add((Merged 10 '2026-01-01T12:00:00Z' "ЖИВИЙ ПІСЛЯ: $A — чи q10?"))
+    foreach ($n in 11..16) { [void]$base.Add((Merged $n ('2026-01-02T0' + ($n - 10) + ':00:00Z') "ЖИВИЙ ПІСЛЯ: $($scene[$n]) — чи q$($n)?")) }
     $boundary = Pull 900 'gemini/Е1-нічний-живий-20260101' '2026-01-02T06:00:00Z' $null $null "ПЕРЕВІРЕНО ЗБІРКУ: $checked"
-    [void]$base.Add((Merged 19 '2026-01-02T07:00:00Z' "ЖИВИЙ ПІСЛЯ: $D — q19"))
+    [void]$base.Add((Merged 19 '2026-01-02T07:00:00Z' "ЖИВИЙ ПІСЛЯ: $D — чи q19?"))
     [void]$base.Add($boundary)
     function Serve($Items, [string]$Until) {
         $script:Served = @(@($Items) | Where-Object { $_.updated_at -le $Until } | Sort-Object @{Expression = { $_.updated_at }; Descending = $true }, @{Expression = { $_.number }})
@@ -106,7 +106,7 @@ try {
     # Давній звіт Е1 (#902) на збірці 0 прогнав #19: його план, порожній журнал і завершений запис сцени.
     & git -C $repo checkout -q -b report0 $build0
     $dir0 = 'аудит/проби/Е1-нічний-живий-20260102'
-    Put "$dir0/ПЛАН.json" ('{"scenes":{"' + $D + '":[{"pr":19,"question":"q19"}]},"cloud":{},"bad":[]}')
+    Put "$dir0/ПЛАН.json" ('{"scenes":{"' + $D + '":[{"pr":19,"question":"чи q19?"}]},"cloud":{},"bad":[]}')
     Put "$dir0/done.txt" ''
     Put "$dir0/$D/результат.json" ('{"rc": 0, "sha": "' + $build0 + '"}')
     foreach ($f in @('повтор.json', 'знімки/доказ.json', 'VIDPOVIDI/обмін/00001.json', 'лог.txt')) { Put "$dir0/$D/$f" '{}' }
@@ -139,11 +139,11 @@ try {
     $report = Pull 901 "gemini/$slug" '2026-01-04T12:00:00Z' $null $null 'Звіт: план виконано не весь, рядка межі нема' $headNew
     $now = (New-Object System.Collections.ArrayList); foreach ($one in $base) { [void]$now.Add($one) }
     [void]$now.Add($report)
-    [void]$now.Add((Merged 17 '2026-01-05T01:00:00Z' "ЖИВИЙ ПІСЛЯ: $A — q17"))
-    [void]$now.Add((Merged 18 '2026-01-05T02:00:00Z' "ЖИВИЙ ПІСЛЯ: $D — q18"))
+    [void]$now.Add((Merged 17 '2026-01-05T01:00:00Z' "ЖИВИЙ ПІСЛЯ: $A — чи q17?"))
+    [void]$now.Add((Merged 18 '2026-01-05T02:00:00Z' "ЖИВИЙ ПІСЛЯ: $D — чи q18?"))
     # #16 після звіту переписав питання: оновлення піднімає його в читання.
     $edited = @($now | Where-Object { $_.number -eq 16 })[0]
-    $edited.body = "ЖИВИЙ ПІСЛЯ: $D — q16 нове"; $edited.updated_at = '2026-01-05T10:00:00Z'
+    $edited.body = "ЖИВИЙ ПІСЛЯ: $D — чи q16? нове"; $edited.updated_at = '2026-01-05T10:00:00Z'
     # #19 після звіту отримав лише коментар: тіло те саме, оновлення піднімає його в читання.
     @($now | Where-Object { $_.number -eq 19 })[0].updated_at = '2026-01-05T11:00:00Z'
     Serve $now '2026-01-06T00:00:00Z'
@@ -174,10 +174,10 @@ try {
         Check '2 ПІСЛЯ: склад плану той самий, що після повного читання' (($left -join ';') -ceq ($script:FullPairs -join ';'))
         Check '2 межа — та сама повна збірка з тим самим звітом' ($plan.since_sha -ceq $checked -and $plan.since_pr -ceq '900' -and $plan.build -ceq $build2)
         Check '2 прогнане за записами (#11) не повернулося' (-not @($left | Where-Object { $_ -clike "scenes|11|*" }).Count -and $plan.ran.'901' -eq 1)
-        Check '2 відмова (#12) і запис без прогону (#13) лишились, хоч PR не прочитано' ("scenes|12|$B|q12" -in $left -and "scenes|13|$C|q13" -in $left)
-        Check '2 «у хмарі» (#14) і вадний рядок (#15) лишились' ("cloud|14|$E|q14" -in $left -and @($left | Where-Object { $_ -clike 'bad|15|*' }).Count -eq 1)
-        Check '2 #16, оновлений після звіту, — з тіла: нове питання, старого нема' ("scenes|16|$D|q16 нове" -in $left -and "scenes|16|$C|q16" -notin $left)
-        Check '2 злиття після збірки звіту (#17, #18) у плані, покрите межею (#10) — ні' ("scenes|17|$A|q17" -in $left -and "scenes|18|$D|q18" -in $left -and -not @($left | Where-Object { $_ -clike '*|10|*' }).Count)
+        Check '2 відмова (#12) і запис без прогону (#13) лишились, хоч PR не прочитано' ("scenes|12|$B|чи q12?" -in $left -and "scenes|13|$C|чи q13?" -in $left)
+        Check '2 «у хмарі» (#14) і вадний рядок (#15) лишились' ("cloud|14|$E|чи q14?" -in $left -and @($left | Where-Object { $_ -clike 'bad|15|*' }).Count -eq 1)
+        Check '2 #16, оновлений після звіту, — з тіла: нове питання, старого нема' ("scenes|16|$D|чи q16? нове" -in $left -and "scenes|16|$C|чи q16?" -notin $left)
+        Check '2 злиття після збірки звіту (#17, #18) у плані, покрите межею (#10) — ні' ("scenes|17|$A|чи q17?" -in $left -and "scenes|18|$D|чи q18?" -in $left -and -not @($left | Where-Object { $_ -clike '*|10|*' }).Count)
         Check '2 merge нового плану має давні PR з джерела' ($plan.merge.'13' -ceq $merge[13] -and $plan.merge.'15' -ceq $merge[15])
     }
     Scenario '3 план без злиття хоч одного PR — не джерело' {
@@ -191,7 +191,7 @@ try {
         Serve $now '2026-01-06T00:00:00Z'
         try { $plan = Plan-Run $build2; $fullNoBoundary = Pairs (Plan-Run $build2 -Full) }
         finally { $boundary.body, $boundary.updated_at = $keep; Serve $now '2026-01-06T00:00:00Z' }
-        Check '4 без межі #10 повертається, склад як після повного читання' ("scenes|10|$A|q10" -in (Pairs $plan) -and ((Pairs $plan) -join ';') -ceq ($fullNoBoundary -join ';') -and -not $plan.since_sha)
+        Check '4 без межі #10 повертається, склад як після повного читання' ("scenes|10|$A|чи q10?" -in (Pairs $plan) -and ((Pairs $plan) -join ';') -ceq ($fullNoBoundary -join ';') -and -not $plan.since_sha)
     }
     Scenario '5 давній PR, піднятий коментарем: пара, прогнана звітом поза читанням, не повертається' {
         $report.head.sha = $headNoReports
@@ -200,8 +200,8 @@ try {
         $after = Pairs $plan
         "ДО (план джерела без reports): #19 — $(@($before | Where-Object { $_ -clike 'scenes|19|*' }) -join ', ')"
         Check '5 звіт #902 поза читанням, #19 прочитано з тіла' (902 -notin $script:Asked -and 19 -in $script:Asked)
-        Check '5 ДО: пара #19 повертається в план' ("scenes|19|$D|q19" -in $before)
-        Check '5 ПІСЛЯ: пара #19 не повертається, склад як після повного читання' ("scenes|19|$D|q19" -notin $after -and ($after -join ';') -ceq ($script:FullPairs -join ';') -and $plan.ran.'902' -eq 1)
+        Check '5 ДО: пара #19 повертається в план' ("scenes|19|$D|чи q19?" -in $before)
+        Check '5 ПІСЛЯ: пара #19 не повертається, склад як після повного читання' ("scenes|19|$D|чи q19?" -notin $after -and ($after -join ';') -ceq ($script:FullPairs -join ';') -and $plan.ran.'902' -eq 1)
         Check '5 новий план переносить звіти записів далі (#901, #902)' ((@($plan.reports | ForEach-Object { $_.number }) | Sort-Object) -join ',' -ceq '901,902')
     }
 } finally {
