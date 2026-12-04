@@ -1,0 +1,43 @@
+{
+ "reply": "Зрозуміла: прогулянка містом, надворі +2 °C. Хочеш — підкажи, чи багато доведеться ходити, або чого саме ти хочеш від образу, але можна й пропустити.",
+ "need": "case",
+ "facts": {
+  "occasion": {
+   "value": "walk",
+   "quote": "прогулянку містом"
+  },
+  "weather_band": {
+   "value": "cold",
+   "quote": "надворі +2 °C"
+  },
+  "formality": {
+   "value": "everyday",
+   "quote": "прогулянку містом",
+   "derived": true
+  }
+ },
+ "stages": [
+  {
+   "place": "walk",
+   "outdoors": true,
+   "quote": "прогулянку містом"
+  }
+ ],
+ "story": [
+  {
+   "text": "She wants a look for a walk around the city.",
+   "about": "occasion",
+   "quote": "прогулянку містом"
+  },
+  {
+   "text": "It is +2 °C outside.",
+   "about": "weather_band",
+   "quote": "надворі +2 °C"
+  },
+  {
+   "text": "She asks to put the looks together.",
+   "about": "other",
+   "quote": "Збери образ"
+  }
+ ]
+}
