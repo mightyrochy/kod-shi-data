@@ -596,16 +596,15 @@ jobs:
             http://127.0.0.1:8765 "${RUNNER_TEMP}/стенд" "${RUNNER_TEMP}/pyodide" 3 2>&1 | tee стенд.log
           NODE_PATH=джерела/node_modules node аудит/проби/пара_чернетка.js "${RUNNER_TEMP}/стенд/index.html"
 
-      - uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5 # v4.3.1
-        name: 'збірка для відтворення запису #5239'
-        with:
-          ref: 1edc6b8797151f0c293220e9e665e6542bf28bc1
-          path: stend-zapys-5239
-          persist-credentials: false
-          sparse-checkout-cone-mode: false
-          sparse-checkout: |
-            /index.html
-            /build.txt
+      - name: 'збірка для відтворення запису #5239'
+        env:
+          ZBIRKA_5239: 1edc6b8797151f0c293220e9e665e6542bf28bc1
+        run: |
+          # Із зафіксованого коміту читаємо тільки два артефакти запису. Робоче дерево лишається на перевіреній голові.
+          git fetch --no-tags --filter=blob:none --depth=1 origin "${ZBIRKA_5239}"
+          mkdir -p "${RUNNER_TEMP}/stend-zapys-5239"
+          git show "${ZBIRKA_5239}:index.html" > "${RUNNER_TEMP}/stend-zapys-5239/index.html"
+          git show "${ZBIRKA_5239}:build.txt" > "${RUNNER_TEMP}/stend-zapys-5239/build.txt"
 
       - name: 'Стенд-звірки-чинного-шляху (запис #5239)'
         timeout-minutes: 5
@@ -613,7 +612,7 @@ jobs:
           LYUSTERKO_PYC_PYTHON: ${{ steps.pyc_python.outputs.python-path }}
         run: |
           NODE_PATH=джерела/node_modules node аудит/проби/тест_стенд_звірки_чату.js \
-            stend-zapys-5239 "${RUNNER_TEMP}/pyodide"
+            "${RUNNER_TEMP}/stend-zapys-5239" "${RUNNER_TEMP}/pyodide"
 
       - name: числа приладів у підсумок
         if: always()
