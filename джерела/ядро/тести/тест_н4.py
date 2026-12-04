@@ -8,7 +8,7 @@ import json
 import unittest
 from pathlib import Path
 
-from ядро import знання, пул, протокол, річ, ситуація as ч1
+from ядро import знання, пул, протокол, розбір, річ, ситуація as ч1
 from ядро.поняття import НЕВІДОМО
 from ядро.тести import обвязка, ситуації
 from ядро.тести.ситуації import прогнати
@@ -61,6 +61,40 @@ def без_уривків(с):
 
 
 class Н4(unittest.TestCase):
+    def test_одна_схема_для_запиту_декодера_й_читача(self):
+        from bridge import виклик
+
+        вхід = {"розмова": "договір", "репліки": її("театр, підбори до п’яти сантиметрів"),
+                "дата": ситуації.ДАТА, "екран": {}}
+        початок = json.loads(виклик("ядро", {"дія": "розмова", "вхід": вхід}))
+        запит, = початок["запити"]
+        дріт = запит["модель"]
+        опис = json.loads(дріт["messages"][0]["content"])["task"]["answer_schema"]
+        схема = дріт["response_format"]
+        self.assertEqual(схема["type"], "json_schema")
+        self.assertEqual(схема["json_schema"]["schema"], опис)
+        self.assertEqual(опис["required"], ["reply"])
+        self.assertFalse(опис["additionalProperties"])
+        відповідь = {"reply": "Почула про театр і межу висоти підборів.", "need": "case",
+                     "facts": {"occasion": {"value": "theatre", "quote": "театр"}},
+                     "refusals": [{"kind": "feature", "value": "heels", "max_cm": 5,
+                                   "quote": "підбори до п’яти сантиметрів"}],
+                     "tool": {"name": "confirm_case"}}
+        кінець = json.loads(виклик("ядро", {"дія": "відповідь", "сесія": запит["сесія"], "ключ": запит["ключ"],
+                                          "відповідь": {"текст": json.dumps(відповідь, ensure_ascii=False)}}))
+        self.assertTrue(кінець["кінець"])
+        self.assertIsNone(кінець["збій"])
+        self.assertEqual(кінець["відповідь"]["tool"], {"name": "confirm_case", "args": {}})
+        self.assertEqual(кінець["ситуація"]["сказала"]["відмови"]["значення"], {"підбор_до_см": 5})
+
+    def test_записана_відповідь_руки_в_огорожі(self):
+        файл = ПРОГІН_ОГОРОЖ / "ж3_театр_тріада" / "VIDPOVIDI" / "обмін" / "00019.json"
+        обмін = json.loads(файл.read_text(encoding="utf-8"))
+        текст = json.loads(обмін["відповідь"]["body"])["content"][0]["text"]
+        гола = розбір.прочитати({"текст": текст}, "вибір", None)
+        self.assertEqual(гола["chosen"], "ease_the_knot")
+        self.assertEqual(розбір.прочитати({"текст": f"```json\n{текст}\n```"}, "вибір", None), гола)
+
     def test_записані_огорожі_дають_той_самий_діагноз(self):
         def вердикт(текст, репліки):
             try:
