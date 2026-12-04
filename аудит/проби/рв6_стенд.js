@@ -2034,7 +2034,8 @@ function відповісти(текст) {
   const задачаШару = промпт?.task ? відповідьЗадачі(промпт) : undefined;
   if (задачаШару === 'ХІД_РОЗМОВИ') {
     const схема = промпт.task.answer_schema;
-    const ядро = схема?.reply && схема.facts && Array.isArray(промпт.conversation);
+    const поля = схема?.properties ?? схема; // JSON Schema ядра та зразок у давніх записах.
+    const ядро = поля?.reply && поля.facts && Array.isArray(промпт.conversation);
     return {тип: 'мовний шар: хід розмови', текст: ядро ? ходомРозмовиЯдра(промпт.conversation) : ходомРозмови(текст)};
   }
   if (задачаШару === 'ХІД_ПЛИТОК') return {тип: 'мовний шар: хід плиток', текст: ходомПлиток(текст)};
