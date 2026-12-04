@@ -4,12 +4,8 @@
 Мутанти — на копії `джерела/` у тимчасовій теці (код продукту в дереві не змінюється): назва знову з уривка `quote`
 (чистого, з дописком, усічена, без займенника) лічиться місцем у записі; назва знову в спільному виклику перекладу з
 описом — місцем перекладу; назва з `name` — без місця. Записана відповідь перекладача — назва на картці. Запуск з
-кореня: python -X utf8 джерела/прилади/тест_річ_запис_її_річ.py (кілька хвилин: кожен мутант — повний прогін).
+кореня: python -X utf8 аудит/легасі/перевірки_до_0312/тест_річ_запис_її_річ.py (кілька хвилин: кожен мутант — повний прогін).
 """
-import os, sys
-sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from запуск_python import запустити_python
-
 import json
 from pathlib import Path
 import shutil
@@ -18,8 +14,9 @@ import sys
 import tempfile
 import unittest
 
-sys.path.insert(0, str(Path(__file__).resolve().parent))
+sys.path.insert(0, str(Path(__file__).resolve().parents[3] / "джерела/прилади"))
 import річ_запис_її_річ as Я
+from запуск_python import запустити_python
 
 КОРІНЬ = Path.cwd().resolve()
 ДЖЕРЕЛА = КОРІНЬ / 'джерела'
