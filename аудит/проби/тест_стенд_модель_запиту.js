@@ -3,7 +3,7 @@
    стенд моделі за видом підказки не вгадує. `MODEL_MOVA` лишається лише для запитів, які продукт сам адресує їй.
 
    Запускає справжній `рв6_стенд.js` з підробним `playwright` (без браузера й Pyodide) та місцевим HTTP-сервером
-   замість LM Studio. На `main` без правки падає: запит розмови ядра з `model=qwen/qwen3.5-9b` стенд шле на MamayLM.
+   замість LM Studio й воркера. Запис ж7 перевіряє тіло запиту у справжньому та локальному режимах (#5303).
    Запуск із кореня репозиторію: `node аудит/проби/тест_стенд_модель_запиту.js`. */
 const assert = require('node:assert/strict');
 const {spawn} = require('child_process');
@@ -11,10 +11,33 @@ const fs = require('fs');
 const http = require('http');
 const os = require('os');
 const path = require('path');
+const vm = require('node:vm');
 
 const СТЕНД = path.join(__dirname, 'рв6_стенд.js');
 const QWEN = 'qwen/qwen3.5-9b';
 const MAMAY = 'mamaylm-gemma-3-12b-it-v2.0';
+const ПОКАЗ = path.join(__dirname, '../../джерела/показ');
+const ДЖЕРЕЛА_ПОКАЗУ = ['міст.js', 'ядро.js'].map(ім => fs.readFileSync(path.join(ПОКАЗ, ім), 'utf8'));
+
+async function запитСторінки(url, модель) {
+  let запит;
+  const контекст = vm.createContext({
+    URL, URLSearchParams, location: new URL(url), localStorage: {getItem() {}, setItem() {}},
+    __ВИБІРКА_ПОКАЗУ__: {temperature: 1},
+    підписатиКадри: кадри => кадри,
+    блокиВТекст: () => '',
+    fetch: (адреса, {body}) => { запит = {адреса, тіло: JSON.parse(body)}; },
+  });
+  for (const код of ДЖЕРЕЛА_ПОКАЗУ) vm.runInContext(код, контекст);
+  // Обходимо чергу й читання HTTP. Формат і тіло збирають функції сторінки.
+  vm.runInContext(`
+модельП_блоки = (блоки, ім, _, з, ст, в, виб, сиг, стеля, ск, повт, формат) =>
+  _дзвінокП([{role: 'user', content: блоки}], ім, виб, стеля, сиг, формат);
+`, контекст);
+  await контекст.відповідьМоделіЯдруП({вид: 'розмова', модель});
+  assert.ok(запит, 'сторінка має викликати fetch');
+  return запит;
+}
 
 /* Запит розмови ядра (формат `джерела/ядро/запит.py`: `task.answer_schema` має `need`, тож `типПромпту` зве його
    «мовний шар: хід розмови»), але продукт у `тіло.model` називає основну модель. */
@@ -63,7 +86,7 @@ function запитСтилістки(модель) {
 
 async function прогнатиСтенд(змінні, запити) {
   const тека = fs.mkdtempSync(path.join(os.tmpdir(), 'test-stend-model-'));
-  const прийняті = [];
+  const прийняті = [], наВоркері = [];
   const сервер = http.createServer((req, res) => {
     let сире = '';
     req.on('data', d => { сире += d; });
@@ -72,9 +95,18 @@ async function прогнатиСтенд(змінні, запити) {
         res.writeHead(200, {'content-type': 'application/json'});
         return res.end(JSON.stringify({data: []}));
       }
+      if (req.url === '/worker') {
+        const тіло = JSON.parse(сире);
+        наВоркері.push(тіло);
+        const зайвеПоле = Object.hasOwn(тіло, 'response_format');
+        res.writeHead(зайвеПоле ? 400 : 200, {'content-type': 'application/json', 'x-model': тіло.model});
+        return res.end(JSON.stringify(зайвеПоле
+          ? {error: {message: 'response_format: Extra inputs are not permitted'}}
+          : {content: [{type: 'text', text: '{"reply":"ок","need":"case"}'}]}));
+      }
       if (req.url === '/v1/chat/completions') {
         const тіло = JSON.parse(сире);
-        прийняті.push({model: тіло.model, seed: тіло.seed, temperature: тіло.temperature});
+        прийняті.push(тіло);
         if (тіло.model === 'fail-model') {
           res.writeHead(500, {'content-type': 'application/json'});
           return res.end(JSON.stringify({error: {message: 'підробний збій 500'}}));
@@ -101,11 +133,15 @@ async function прогнатиСтенд(змінні, запити) {
     fs.mkdirSync(pwТека, {recursive: true});
     fs.writeFileSync(path.join(pwТека, 'index.js'), `
 const fs = require('fs');
+const vm = require('node:vm');
+const assert = require('node:assert/strict');
+const ДЖЕРЕЛА_ПОКАЗУ = ${JSON.stringify(ДЖЕРЕЛА_ПОКАЗУ)};
+const запитСторінки = ${запитСторінки.toString()};
 const ВХІД = JSON.parse(fs.readFileSync(${JSON.stringify(файлВходу)}, 'utf8'));
 const ВИХІД = ${JSON.stringify(файлВиходу)};
 exports.chromium = {
   async launch() {
-    let обробникМосту = null;
+    const маршрути = [];
     const стор = {
       async addInitScript() {},
       async evaluate() { return null; },
@@ -117,20 +153,32 @@ exports.chromium = {
       setDefaultTimeout() {},
       on() {},
       async route(умова, обробник) {
-        if (typeof умова === 'function' && умова(new URL('http://127.0.0.1:8765/міст')))
-          обробникМосту = обробник;
+        if (typeof умова === 'function') маршрути.unshift({умова, обробник});
       },
       async goto(url) {
         const відповіді = [];
-        for (const запит of ВХІД) {
-          let відп = null;
-          const req = {url: () => 'http://127.0.0.1:8765/міст', postDataJSON: () => запит};
-          await обробникМосту({
-            request: () => req,
-            async fulfill(р) { відп = {status: р.status, headers: р.headers || {}}; },
-            async abort() { відп = {aborted: true}; },
-          });
-          відповіді.push(відп);
+        for (const вхід of ВХІД) {
+          const {адреса, тіло} = вхід.записРозмови
+            ? await запитСторінки(url, вхід.записРозмови)
+            : {адреса: 'http://127.0.0.1:8765/міст', тіло: вхід};
+          const маршрут = маршрути.find(р => р.умова(new URL(адреса)));
+          const перехопити = async method => {
+            let відп = null;
+            const req = {url: () => адреса, method: () => method, postDataJSON: () => method === 'POST' ? тіло : null};
+            await маршрут.обробник({
+              request: () => req,
+              async fulfill(р) { відп = {status: р.status, headers: р.headers || {}}; },
+              async abort() { відп = {aborted: true}; },
+            });
+            return відп;
+          };
+          if (new URL(адреса).origin !== new URL(url).origin) {
+            const передзапит = await перехопити('OPTIONS');
+            assert.equal(передзапит.status, 204);
+            assert.equal(передзапит.headers['access-control-allow-origin'], new URL(url).origin);
+            assert.match(передзапит.headers['access-control-allow-headers'], /x-lyusterko-token/);
+          }
+          відповіді.push(await перехопити('POST'));
         }
         fs.writeFileSync(ВИХІД, JSON.stringify({url, відповіді}), 'utf8');
         process.exit(0);
@@ -143,7 +191,7 @@ exports.chromium = {
 
     const env = {...process.env, ...змінні,
       NODE_PATH: path.join(тека, 'node_modules'),
-      MODEL_URL: `http://127.0.0.1:${порт}/v1`};
+      MODEL_URL: `http://127.0.0.1:${порт}/v1`, MIST_URL: `http://127.0.0.1:${порт}/worker`};
     for (const к of ['MODEL', 'MODEL_MOVA', 'ZHYVA', 'MIST', 'REPLAY_EXCHANGE', 'REPLAY_RECORDINGS', 'ZNIMKY', 'VIDPOVIDI'])
       if (!(к in змінні)) delete env[к];
 
@@ -160,7 +208,7 @@ exports.chromium = {
     if (запуск.status !== 0 || !fs.existsSync(файлВиходу))
       throw new Error(`Стенд не дійшов до перевірки (rc=${запуск.status}): ${(запуск.stderr || запуск.stdout).slice(0, 500)}`);
     const підсумок = JSON.parse(fs.readFileSync(файлВиходу, 'utf8'));
-    return {прийняті, відповіді: підсумок.відповіді, url: підсумок.url};
+    return {прийняті, наВоркері, відповіді: підсумок.відповіді, url: підсумок.url};
   } finally {
     сервер.closeAllConnections?.();
     await new Promise(r => сервер.close(r));
@@ -226,6 +274,27 @@ exports.chromium = {
   assert.equal(об4.відповіді[1].status, 500);
   assert.equal(об4.відповіді[1].headers['x-model'], 'fail-model');
   console.log('✔ інша модель продукту й HTTP 500: береться тіло.model без вгадування');
+
+  const файл = path.join(__dirname, 'міст-ж7-0412/обмін/seed3_01_мовний_шар_хід_розмови.txt');
+  const промпт = fs.readFileSync(файл, 'utf8').split(/\r?\n/)[1];
+  const схема = {type: 'json_schema', json_schema: {name: 'situation_v1', strict: true, schema: JSON.parse(промпт).task.answer_schema}};
+  const записРозмови = {messages: [{role: 'user', content: промпт}], max_tokens: 4000, response_format: схема};
+  const браузер = await запитСторінки('https://mightyrochy.github.io/kod-shi-data/#tok-rv6', записРозмови);
+  const справжній = await прогнатиСтенд({MIST: 'spravzhnij'}, [{записРозмови}]);
+  assert.equal(справжній.наВоркері.length, 1);
+  assert.equal(Object.hasOwn(справжній.наВоркері[0], 'response_format'), false,
+    'MIST=spravzhnij передав response_format воркеру');
+  assert.deepEqual(справжній.наВоркері, [браузер.тіло],
+    'MIST=spravzhnij має передати те саме тіло, що й браузер продукту');
+  assert.equal(справжній.відповіді[0].status, 200);
+  assert.equal(справжній.відповіді[0].headers['access-control-allow-origin'], new URL(справжній.url).origin);
+  assert.equal(справжній.відповіді[0].headers['x-model'], браузер.тіло.model);
+  const локальний = await прогнатиСтенд({MODEL: QWEN, MIST: 'spravzhnij'}, [{записРозмови}]);
+  assert.deepEqual(локальний.наВоркері, []);
+  assert.equal(локальний.прийняті.length, 1);
+  assert.equal(локальний.прийняті[0].model, QWEN);
+  assert.deepEqual(локальний.прийняті[0].response_format, схема);
+  console.log('✔ запис ж7: тіло на справжньому мості збігається з браузером продукту, LM Studio отримує схему');
 })().catch(e => {
   console.error('✗', e.message || e);
   process.exitCode = 1;

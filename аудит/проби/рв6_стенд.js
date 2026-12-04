@@ -1252,7 +1252,7 @@ const ЧЕКАЄ_JSON = т => /ОБРАЗИ_V1|ВИБІР_V1|ОЦІНКИ_V1|Т�
    рахує, стільки й чекаємо (сторінка сама має свої межі). */
 /* постЖСОН і передача обриву до моделі — `обрив_моста.js` (рядок 5813) */
 const {постЖСОН, стежитиЗаОбривом} = require(path.join(__dirname, 'обрив_моста.js'));
-const {черезСправжнійМіст} = require(path.join(__dirname, 'справжній_міст.js'));
+const {ТИПОВА_АДРЕСА_МОСТА, черезСправжнійМіст} = require(path.join(__dirname, 'справжній_міст.js'));
 const ЖИВІ_ЗАПИТИ = new Map(), ОБРИВИ = [];
 /* ФОТО РЕЧЕЙ ПРИХОДЯТЬ АДРЕСОЮ, А LM STUDIO БЕРЕ ЛИШЕ BASE64 (виміряно 24.09.2026).
    Показ шле в опис `{type:'image', source:{type:'url', url:'https://крамниця…'}}` —
@@ -2716,7 +2716,10 @@ function підсумокМоделі(){
       if (з.resourceType() === 'image' && !з.url().startsWith(БАЗА))
         фотоПодії.push('IMGRESP ' + в.status() + ' ' + з.url()); });
   }
-  const цеМіст = u => decodeURIComponent(u.pathname).endsWith('/міст');
+  const походженняСтенда = new URL(БАЗА).origin;
+  const цеМіст = МІСТ_СПРАВЖНІЙ
+    ? u => u.href === ТИПОВА_АДРЕСА_МОСТА
+    : u => decodeURIComponent(u.pathname).endsWith('/міст');
   await стор.route(u => u.origin === new URL(БАЗА).origin && !цеМіст(u), async route => {
     const ім = decodeURIComponent(new URL(route.request().url()).pathname).replace(/^\//, '') || 'index.html';
     const ф_ = path.join(КОРІНЬ, ім);
@@ -3007,7 +3010,17 @@ function підсумокМоделі(){
     return запис;
   };
   стежитиЗаОбривом(стор, ЖИВІ_ЗАПИТИ);
-  await стор.route(u => цеМіст(u), async route => {
+  await стор.route(цеМіст, async route => {
+    if (МІСТ_СПРАВЖНІЙ){
+      const заголовкиПоходження = {'access-control-allow-origin': походженняСтенда};
+      if (route.request().method() === 'OPTIONS')
+        return route.fulfill({status: 204, headers: {...заголовкиПоходження,
+          'access-control-allow-methods': 'POST',
+          'access-control-allow-headers': 'content-type, x-lyusterko-token'}});
+      const виконати = route.fulfill.bind(route);
+      route.fulfill = відповідь => виконати({...відповідь, headers: {...відповідь.headers, ...заголовкиПоходження,
+        'access-control-expose-headers': '*'}});
+    }
     const тіло = route.request().postDataJSON() || {};
     if (ХІД_Н6){
       const закінчити = ХІД_Н6.початиОбмін(тіло), виконати = route.fulfill.bind(route);
@@ -3278,7 +3291,8 @@ function підсумокМоделі(){
     : МОДЕЛЬ_ЖИВА && !КЛОД_ШВОМ;
   const вибірШляху = ['0', '1'].includes(process.env.YADRO) ? process.env.YADRO
     : ХІД_Н6 ? ({ядро: '1', старий: '0'}[process.env.SHLIAKH] ?? null) : null;
-  await стор.goto(БАЗА + '/index.html#міст=' + БАЗА + '/міст&т=tok-rv6'
+  // Справжній режим бере типову адресу браузера продукту. Локальне /міст вмикає схему LM Studio.
+  await стор.goto(БАЗА + '/index.html#' + (МІСТ_СПРАВЖНІЙ ? '' : 'міст=' + БАЗА + '/міст&') + 'т=tok-rv6'
     + (схемаСкладання ? '&схема_складання=1' : '')
     + (вибірШляху === null ? '' : '&ядро=' + вибірШляху)
     /* РЯДОК 5985: модель складання — та, що на ноутбуці; без цього `МОДЕЛЬ_П` = типова gemini, і сторінка міряє

@@ -6,7 +6,8 @@
    127.0.0.1, а міст чекає запит зі сторінки продукту. Повтору при помилці нема: статус і тіло йдуть сторінці й у журнал. */
 const {spawn} = require('child_process');
 const fs = require('fs'), os = require('os'), path = require('path');
-const АДРЕСА = process.env.MIST_URL || 'https://lyusterko-mist.mighty-rochy.workers.dev/';
+const ТИПОВА_АДРЕСА_МОСТА = 'https://lyusterko-mist.mighty-rochy.workers.dev/';
+const АДРЕСА = process.env.MIST_URL || ТИПОВА_АДРЕСА_МОСТА;
 const ПОХОДЖЕННЯ = 'https://mightyrochy.github.io';
 function черезСправжнійМіст(тіло, держак){
   return new Promise(рез => {
@@ -37,4 +38,4 @@ function черезСправжнійМіст(тіло, держак){
     п.stdin.end(дані);
   });
 }
-module.exports = {черезСправжнійМіст};
+module.exports = {ТИПОВА_АДРЕСА_МОСТА, черезСправжнійМіст};
