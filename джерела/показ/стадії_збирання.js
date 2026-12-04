@@ -8,6 +8,13 @@
 /* сталий перелік видів: вид → ключ шаблону `ШАБЛОНИ_ЗБОЮ_П` (картка бере шаблон лише звідси) */
 const ВИДИ_ЗБОЮ_РУКИ_П = {hand_off_schema: 'hand_off_schema', hand_no_outfit: 'hand_no_outfit',
   hand_not_accepted: 'hand_not_accepted', hand_step_failed: 'hand_step_failed', card_failed: 'card_failed'};
+function відмоваРукиДляЕкранаП(збій){
+  const причина = збій.що || збій.чому || збій.вид;
+  const модель = збій.частина === 'модель' && Object.hasOwn(ВИДИ_ЗБОЮ_МОДЕЛІ_П, збій.вид)
+    ? збій.вид : видЗбоюЗПричиниП(причина);
+  return {причина, шаблон: ШАБЛОН_ЗБОЮ_МОДЕЛІ_П[модель] || ВИДИ_ЗБОЮ_РУКИ_П[збій.вид] || 'hand_step_failed',
+          можнаПовторити: !модель || ВИДИ_ЗБОЮ_МОДЕЛІ_П[модель].повторів > 0};
+}
 function збійРукиП(вид, відоме){
   if (ВИДИ_ЗБОЮ_РУКИ_П[вид] !== вид) throw new Error('hand_fallback_unknown_kind: ' + вид);
   return Object.assign({вид}, відоме || {});

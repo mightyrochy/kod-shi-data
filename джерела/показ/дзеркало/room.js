@@ -17,7 +17,7 @@
   const resumeAfter=5*60*1000;
   let hiddenAt=null,introTimer=null,intro=null,opened=false;
   function playIntro(){
-    if(document.hidden)return;
+    if(document.hidden||node('збій-панель')?.dataset.startupFailed)return;
     if(!intro){
       intro=document.createElement('dialog');intro.id='mirror-intro';intro.setAttribute('aria-label','Люстерко');
       document.body.append(intro);
