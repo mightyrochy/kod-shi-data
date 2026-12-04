@@ -18,17 +18,26 @@ const QWEN = 'qwen/qwen3.5-9b';
 const MAMAY = 'mamaylm-gemma-3-12b-it-v2.0';
 const ПОКАЗ = path.join(__dirname, '../../джерела/показ');
 const ДЖЕРЕЛА_ПОКАЗУ = ['міст.js', 'ядро.js'].map(ім => fs.readFileSync(path.join(ПОКАЗ, ім), 'utf8'));
+// Під'єднуємо справжній захист кнопки без запуску решти інтерфейсу кімнати.
+const КОД_КІМНАТИ = fs.readFileSync(path.join(ПОКАЗ, 'дзеркало/room.js'), 'utf8')
+  .replace(/\n  start\(\);\n\}\)\(\);\s*$/, '\n  globalThis.захистНадсилання = protectModel;\n})();');
 
 async function запитСторінки(url, модель) {
   let запит;
   const контекст = vm.createContext({
     URL, URLSearchParams, location: new URL(url), localStorage: {getItem() {}, setItem() {}},
+    window: {createMirrorPair: () => ({handlers: {}})},
+    document: {getElementById: () => ({value: 'мінус вісім, до офісу пішки', addEventListener() {}})},
     __ВИБІРКА_ПОКАЗУ__: {temperature: 1},
     підписатиКадри: кадри => кадри,
     блокиВТекст: () => '',
     fetch: (адреса, {body}) => { запит = {адреса, тіло: JSON.parse(body)}; },
   });
-  for (const код of ДЖЕРЕЛА_ПОКАЗУ) vm.runInContext(код, контекст);
+  for (const код of [...ДЖЕРЕЛА_ПОКАЗУ, КОД_КІМНАТИ]) vm.runInContext(код, контекст);
+  контекст.захистНадсилання({
+    target: {closest: () => ({id: 'чат-слати'})},
+    preventDefault: () => assert.fail('сторінка перехопила кнопку «Надіслати» до виклику моста'),
+  });
   // Обходимо чергу й читання HTTP. Формат і тіло збирають функції сторінки.
   vm.runInContext(`
 модельП_блоки = (блоки, ім, _, з, ст, в, виб, сиг, стеля, ск, повт, формат) =>
@@ -136,6 +145,7 @@ const fs = require('fs');
 const vm = require('node:vm');
 const assert = require('node:assert/strict');
 const ДЖЕРЕЛА_ПОКАЗУ = ${JSON.stringify(ДЖЕРЕЛА_ПОКАЗУ)};
+const КОД_КІМНАТИ = ${JSON.stringify(КОД_КІМНАТИ)};
 const запитСторінки = ${запитСторінки.toString()};
 const ВХІД = JSON.parse(fs.readFileSync(${JSON.stringify(файлВходу)}, 'utf8'));
 const ВИХІД = ${JSON.stringify(файлВиходу)};

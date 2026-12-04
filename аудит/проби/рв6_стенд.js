@@ -91,7 +91,7 @@ const ЗБІЙ = require(path.join(__dirname, 'збій_наведення.js'))
 const {джерелоШару, перекладШару, питаньЗВідповіддю} = require(path.join(__dirname, 'записи_шару.js'));
 /* відсічення позначки жінки мусить бути названо, лише коли позначена річ була серед кандидатів (ЖИВІ-21 №13) */
 const { відсіченняНазване } = require(path.join(__dirname, 'відсічення_назване.js'));
-const БАЗА = process.argv[2] || 'http://127.0.0.1:8765', КОРІНЬ = process.argv[3] || process.cwd();
+const КОРІНЬ = process.argv[3] || process.cwd();
 const ТЕКА_PYODIDE = process.argv[4] || '/tmp/pyodide';
 /* СІД — пʼятим аргументом (або env `SEED`, латиницею: кириличних імен env
    оболонка не має). РВ-6 §3 вимагає 12 сідів; один прогін = один сід. */
@@ -872,8 +872,11 @@ const КЛОД_СИСТЕМНИЙ = 'You are the model behind a mobile styling a
   + 'raw JSON with no code fence when it asks for JSON, plain prose when it asks for prose. '
   + 'No preamble, no commentary, no tools, no questions back.';
 const МОДЕЛЬ_ЖИВА = process.env.MODEL || (КЛОД ? 'claude:' + КЛОД : null);
-/* MIST=spravzhnij — справжній міст замість заглушки й місцевих моделей (`справжній_міст.js`); MODEL і ZHYVA сильніші */
-const МІСТ_СПРАВЖНІЙ = process.env.MIST === 'spravzhnij' && !МОДЕЛЬ_ЖИВА;
+const {ПОХОДЖЕННЯ_ПРОДУКТУ, ТИПОВА_АДРЕСА_МОСТА, черезСправжнійМіст} = require('./справжній_міст.js');
+/* Повтор запису зберігає локальне /міст і схему запиту. Для справжнього моста сторінка має бачити походження
+   продукту: на локальному походженні з типовим воркером кімната зберігає нотатки замість надсилання в чат. */
+const МІСТ_СПРАВЖНІЙ = process.env.MIST === 'spravzhnij' && !МОДЕЛЬ_ЖИВА && !ЗАПИСАНИЙ_ОБМІН;
+const БАЗА = МІСТ_СПРАВЖНІЙ ? ПОХОДЖЕННЯ_ПРОДУКТУ : (process.argv[2] || 'http://127.0.0.1:8765');
 /* ── ЗАПИС ДОКАЗУ ПРОГОНУ (наряд 0.4, корінь Р11; `джерела/прилади/доказ_прогону.js`) ─────────────────────────
    Один запис на прогін: SHA коду (штамп `ЗБІРКА_ПОКАЗУ` зібраної сторінки й голова дерева стенда), sha256 сторінки й
    паспорта, режим (усі змінні оточення, які стенд читає, — список береться з його ж тексту), модель, `run_id`, подія
@@ -1252,7 +1255,6 @@ const ЧЕКАЄ_JSON = т => /ОБРАЗИ_V1|ВИБІР_V1|ОЦІНКИ_V1|Т�
    рахує, стільки й чекаємо (сторінка сама має свої межі). */
 /* постЖСОН і передача обриву до моделі — `обрив_моста.js` (рядок 5813) */
 const {постЖСОН, стежитиЗаОбривом} = require(path.join(__dirname, 'обрив_моста.js'));
-const {ТИПОВА_АДРЕСА_МОСТА, черезСправжнійМіст} = require(path.join(__dirname, 'справжній_міст.js'));
 const ЖИВІ_ЗАПИТИ = new Map(), ОБРИВИ = [];
 /* ФОТО РЕЧЕЙ ПРИХОДЯТЬ АДРЕСОЮ, А LM STUDIO БЕРЕ ЛИШЕ BASE64 (виміряно 24.09.2026).
    Показ шле в опис `{type:'image', source:{type:'url', url:'https://крамниця…'}}` —
@@ -2720,7 +2722,7 @@ function підсумокМоделі(){
   const цеМіст = МІСТ_СПРАВЖНІЙ
     ? u => u.href === ТИПОВА_АДРЕСА_МОСТА
     : u => decodeURIComponent(u.pathname).endsWith('/міст');
-  await стор.route(u => u.origin === new URL(БАЗА).origin && !цеМіст(u), async route => {
+  await стор.route(u => u.origin === походженняСтенда && !цеМіст(u), async route => {
     const ім = decodeURIComponent(new URL(route.request().url()).pathname).replace(/^\//, '') || 'index.html';
     const ф_ = path.join(КОРІНЬ, ім);
     if (!fs.existsSync(ф_)) return route.fulfill({ status: 404, body: 'нема ' + ім });
@@ -2741,7 +2743,7 @@ function підсумокМоделі(){
      дивиться на картку з фото. Тому з `FOTO=1` зовнішні запити йдуть у мережу
      як є (через той самий проксі, що вже заданий у `chromium.launch`), а без
      неї — та сама `abort()`, що й доти, з тим самим друком. */
-  await стор.route(u => !(u.origin === new URL(БАЗА).origin) && !/cdn\.jsdelivr\.net\/pyodide/.test(u.href), async route => {
+  await стор.route(u => u.origin !== походженняСтенда && !/cdn\.jsdelivr\.net\/pyodide/.test(u.href), async route => {
     зовнішнє.push(route.request().url().slice(0, 80)); if (зовнішнє.length <= 8) console.log('   ' + (ФОТО_КРАМНИЦЬ ? '→ у мережу (FOTO=1): ' : '⊘ зовнішній запит: ') + route.request().url().slice(0, 100));
     /* ── ТАЙМАУТ НА КАДР, ЩОБ ПРИЛАД НЕ ЗАВИСАВ НА КРАМНИЦІ (Ф-143, 27.09.2026) ──
        `route.continue()` віддає запит мережному шарові браузера й повертається
