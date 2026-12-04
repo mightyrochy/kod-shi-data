@@ -1099,14 +1099,18 @@ class Річ_МісцеІзЗапису(unittest.TestCase):
 
     def test_жакет_із_запису_лише_у_верхньому_шарі(self):
         from ядро.тести.тест_н2 import _запис
+        from ядро.записи_речей import записи
 
         жакет = _запис("ж-01636@emmeliedelage.com", "верх")
         рядки = Річ_КолірМітка.пул([жакет])
         self.assertEqual([р["kind"] for р in рядки.values()], ["outerwear"])
         рядок, = рядки.values()
         self.assertEqual(рядок["sources"]["kind"], {"source": "код"})
-        без = Річ_КолірМітка.пул([жакет], перемикачі={"записи_речі": "без"})
-        self.assertEqual([р["kind"] for р in без.values()], ["top"])
+        готовий = dict(жакет, мітки_речі=записи()[жакет["id"]])
+        без = Річ_КолірМітка.пул([готовий], перемикачі={"записи_речі": "без"})
+        старий, = без.values()
+        self.assertEqual(старий["kind"], "top")
+        self.assertEqual(старий["color"], "unknown")
 
 
 class Річ_КолірМітка(unittest.TestCase):
