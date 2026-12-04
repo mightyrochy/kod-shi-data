@@ -1,7 +1,7 @@
 {
  "версія": 1,
  "запит": {
-  "model": "claude-sonnet-5-5",
+  "model": "qwen/qwen3.5-9b",
   "max_tokens": 4000,
   "messages": [
    {
@@ -20,28 +20,8 @@
   "status": 200,
   "contentType": "application/json",
   "headers": {
-   "anthropic-ratelimit-input-tokens-limit": "2000000",
-   "anthropic-ratelimit-input-tokens-remaining": "2000000",
-   "anthropic-ratelimit-input-tokens-reset": "2026-12-03T19:22:55Z",
-   "anthropic-ratelimit-output-tokens-limit": "400000",
-   "anthropic-ratelimit-output-tokens-remaining": "400000",
-   "anthropic-ratelimit-output-tokens-reset": "2026-12-03T19:22:57Z",
-   "anthropic-ratelimit-requests-limit": "4000",
-   "anthropic-ratelimit-requests-remaining": "3999",
-   "anthropic-ratelimit-requests-reset": "2026-12-03T19:22:54Z",
-   "anthropic-ratelimit-tokens-limit": "2400000",
-   "anthropic-ratelimit-tokens-remaining": "2400000",
-   "anthropic-ratelimit-tokens-reset": "2026-12-03T19:22:55Z",
-   "x-attempts": "claude-sonnet-5-5:effort=200",
-   "x-cached-tokens": "4808",
-   "x-images-dropped": "0",
-   "x-model": "claude-sonnet-5-5",
-   "x-provider": "anthropic",
-   "x-route": "messages",
-   "x-runs-left": "n/a",
-   "x-temperature": "n/a",
-   "x-thinking": "effort"
+   "x-model": "mamaylm-gemma-3-12b-it-v2.0"
   },
-  "body": "{\"model\":\"claude-sonnet-5-5\",\"id\":\"msg_011ChfLXDHSs6k9rX3b5SNYf\",\"type\":\"message\",\"role\":\"assistant\",\"content\":[{\"type\":\"text\",\"text\":\"{\\\"reply\\\":\\\"Зрозуміла: ти йдеш на роботу в офіс, дорога пішки двадцять хвилин, надворі мінус вісім і сніг. Якщо хочеш, скажи ще, чи важливо тобі виглядати якось особливо, але можна й пропустити.\\\",\\\"need\\\":\\\"case\\\",\\\"facts\\\":{\\\"occasion\\\":{\\\"value\\\":\\\"work\\\",\\\"quote\\\":\\\"на роботу в офіс\\\"},\\\"formality\\\":{\\\"value\\\":\\\"neat\\\",\\\"quote\\\":\\\"на роботу в офіс\\\",\\\"derived\\\":true},\\\"movement\\\":{\\\"value\\\":\\\"walk\\\",\\\"quote\\\":\\\"йду пішки 20 хвилин\\\",\\\"derived\\\":true},\\\"walk_min\\\":{\\\"value\\\":20,\\\"quote\\\":\\\"йду пішки 20 хвилин\\\"},\\\"temperature_c\\\":{\\\"value\\\":-8,\\\"quote\\\":\\\"мінус вісім\\\"},\\\"weather_band\\\":{\\\"value\\\":\\\"frost\\\",\\\"quote\\\":\\\"мінус вісім\\\"},\\\"precipitation\\\":{\\\"value\\\":\\\"snow\\\",\\\"quote\\\":\\\"сніг\\\"}},\\\"stages\\\":[{\\\"place\\\":\\\"office\\\",\\\"outdoors\\\":false,\\\"quote\\\":\\\"на роботу в офіс\\\"}],\\\"story\\\":[{\\\"text\\\":\\\"She is dressing for a work day at the office.\\\",\\\"about\\\":\\\"occasion\\\",\\\"quote\\\":\\\"на роботу в офіс\\\"},{\\\"text\\\":\\\"She walks to work for 20 minutes.\\\",\\\"about\\\":\\\"walk_min\\\",\\\"quote\\\":\\\"йду пішки 20 хвилин\\\"},{\\\"text\\\":\\\"It is minus eight outside.\\\",\\\"about\\\":\\\"temperature_c\\\",\\\"quote\\\":\\\"мінус вісім\\\"},{\\\"text\\\":\\\"It is snowing.\\\",\\\"about\\\":\\\"precipitation\\\",\\\"quote\\\":\\\"сніг\\\"}]}\"}],\"container\":null,\"stop_reason\":\"end_turn\",\"stop_sequence\":null,\"stop_details\":null,\"usage\":{\"input_tokens\":1652,\"cache_creation_input_tokens\":0,\"cache_read_input_tokens\":4808,\"cache_creation\":{\"ephemeral_5m_input_tokens\":0,\"ephemeral_1h_input_tokens\":0},\"output_tokens\":501,\"output_tokens_details\":{\"thinking_tokens\":0},\"service_tier\":\"standard\",\"inference_geo\":\"global\",\"speed\":\"standard\"},\"diagnostics\":null}"
+  "body": "{\"content\":[{\"type\":\"text\",\"text\":\"```json\\n{\\n  \\\"reply\\\": \\\"Ти сказала, що завтра маєш працювати в офісі. Йдеш туди по тротуару двадцять хвилин у глибокий мороз з дощем чи снігом.\\\",\\n  \\\"need\\\": \\\"case\\\",\\n  \\\"facts\\\": {\\n    \\\"occasion\\\": {\\n      \\\"value\\\": \\\"work_office\\\",\\n      \\\"quote\\\": \\\"на роботу в офіс\\\",\\n      \\\"derived\\\": true\\n    },\\n    \\\"movement\\\": {\\n      \\\"value\\\": \\\"walk\\\",\\n      \\\"quote\\\": \\\"йду пішки 20 хвилин\\\",\\n      \\\"derived\\\": true\\n    },\\n    \\\"weather_band\\\": {\\n      \\\"value\\\": \\\"deep_frost\\\",\\n      \\\"quote\\\": \\\"мінус вісім\\\",\\n      \\\"derived\\\": true\\n    },\\n    \\\"temperature_c\\\": {\\n      \\\"value\\\": -8,\\n      \\\"quote\\\": \\\"мінус вісім\\\",\\n      \\\"derived\\\": true\\n    },\\n    \\\"precipitation\\\": {\\n      \\\"value\\\": \\\"snow\\\",\\n      \\\"quote\\\": \\\"сніг\\\",\\n      \\\"derived\\\": true\\n    }\\n  },\\n  \\\"stages\\\": [\\n    {\\n      \\\"place\\\": \\\"office_corporate\\\",\\n      \\\"outdoors\\\": false,\\n      \\\"part_of_day\\\": \\\"evening\\\"\\n    }\\n  ],\\n  \\\"refusals\\\": [],\\n  \\\"situation_so_far\\\": {},\\n  \\\"still_unknown\\\": [ \\\"role\\\", \\\"movement\\\", \\\"goal\\\", \\\"formality\\\" ],\\n  \\\"story\\\": [\\n    {\\n      \\\"text\\\": \\\"She is going to work in a corporate office on foot for 20 minutes, there's deep frost (-8C) with snow outside.\\\",\\n      \\\"about\\\": \\\"facts\\\",\\n      \\\"quote\\\": \\\"на роботу в офіс, йду пішки 20 хвилин, надворі мінус вісім і сніг\\\"\\n    }\\n  ],\\n  \\\"required_keys\\\": [\\n    \\\"reply\\\"\\n  ]\\n}\\n```\"}],\"usage\":{\"input_tokens\":4534,\"output_tokens\":449},\"stop_reason\":\"end_turn\"}"
  }
 }
