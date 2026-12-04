@@ -259,7 +259,7 @@
        "kimono"
       ],
       "межі": {
-       "jacket": "tailored from woven fabric, sleeves, shaped shoulder, lapels or lining, hem no lower than mid-thigh; vs coat_jacket: no zip or snaps as main closure, no padding; vs coat: length",
+       "jacket": "tailored from woven fabric, sleeves, shaped shoulder, lapels or lining, hem no lower than mid-thigh; vs outer_jacket: no zip or snaps as main closure, no padding; vs coat: length",
        "cardigan": "knitted or jersey with an open or opening front edge; vs pullover: open front; vs jacket: knitted fabric",
        "vest": "sleeveless, open or opening front, worn over; vs top: dense tailored fabric or open front",
        "coat": "outerwear, hem below mid-thigh; vs outer_jacket and jacket: length",
@@ -460,6 +460,30 @@
        "underwear": "worn next to the skin"
       }
      }
+    },
+    "синоніми": {
+     "pumps": "shoes",
+     "ballet_flats": "shoes",
+     "ballet_flats_mary_jane": "shoes",
+     "flats": "shoes",
+     "slingbacks": "shoes",
+     "sling_backs": "shoes",
+     "jeans": "trousers",
+     "shirt_dress": "dress",
+     "wrap_dress": "dress",
+     "slip_dress": "dress",
+     "tote": "bag",
+     "tote_bag": "bag",
+     "shoulder_bag": "bag",
+     "crossbody": "bag",
+     "hobo": "bag",
+     "bucket_bag": "bag",
+     "handle_bag": "bag",
+     "trapper_hat": "hat",
+     "sunglasses": "glasses",
+     "claw_clip": "hair_clip",
+     "blazer": "jacket",
+     "puffer": "outer_jacket"
     }
    },
    "у_рядку": {
@@ -712,7 +736,8 @@
        "acrylic": "acrylic",
        "elastane": "elastane, spandex, lycra",
        "metallic_yarn": "lurex, metallic thread"
-      }
+      },
+      "синоніми": {"nylon": "polyamide", "spandex": "elastane", "tencel": "lyocell"}
      },
      "share": {
       "число": "%"
@@ -1262,6 +1287,7 @@
    ],
    "означення": "Embellishment added to the fabric — what, where, how many, scale and motif (what embroidery, appliqué or rhinestone bow depicts) where they matter. Fastenings, pockets and collars are their own fields, not trim.",
    "значення": {
+    "назва_замість_об'єкта": "what",
     "частини": {
      "what": {
       "коди": [
@@ -1461,6 +1487,7 @@
    ],
    "означення": "Construction details of the cut — what and where. For bags, record only a flap here. Describe folds that shape a bag under its shape.",
    "значення": {
+    "назва_замість_об'єкта": "what",
     "частини": {
      "what": {
       "коди": [
@@ -1579,6 +1606,7 @@
    ],
    "означення": "What the item fastens with, where, and whether the fastening shows.",
    "значення": {
+    "назва_замість_об'єкта": "means",
     "частини": {
      "means": {
       "коди": [
