@@ -26,82 +26,7 @@ try {
     $GeminiRunsDir = "$tmp/gemini-runs"
     foreach ($dir in @($WorkDir,"$WorkDir/state","$WorkDir/seen",$OutboxDir)) { [void][IO.Directory]::CreateDirectory($dir) }
     . (Join-Path $SourceDir 'queue_lanes.ps1')
-    $config = [pscustomobject]@{codex='gpt-review';agy='gemini-review';claude='cc-claude-review'}
     $sha = 'a' * 40
-    Scenario '1а фактична модель' {
-        foreach ($model in @('gpt-6.1-sol-high','gemini-3.8-flash-high','cc-claude-opus-5-5-high','невідома')) {
-            $pull = [pscustomobject]@{head=@{ref='gemini/виконавець';sha=$sha}}
-            # Файл моделі попередньої ітерації (та сама гілка й SHA) не має підміняти невідому модель.
-            Remove-Item -LiteralPath "$WorkDir/engine-models" -Recurse -Force -ErrorAction SilentlyContinue
-            Save-DraftRequest $pull.head.ref $sha $model
-            $models = @(Get-ReviewModels $pull $config)
-            # Модель, що не розпізнана як назва (автор не доведений), — хмарний Claude, не agy і не Codex.
-            $expected = if ($model -like 'gpt-*' -or $model -like 'cc-*') { $config.agy } elseif ($model -ceq 'невідома') { 'claude-cloud' } else { $config.codex }
-            Check "1а $model — рівно один інший постачальник" ($models.Count -eq 1 -and $models[0] -ceq $expected)
-        }
-    }
-    Scenario '1а модель із прийнятого рядка' {
-        Write-FileAtomic "$WorkDir/state/model.json" ((@{line="GEMINI ОБГОРТКА: ГОТОВО gemini/стан $sha МОДЕЛЬ gpt-6.1-sol-high"}) | ConvertTo-Json)
-        $models = @(Get-ReviewModels ([pscustomobject]@{head=@{ref='gemini/стан';sha=$sha}}) $config)
-        Check '1а фактичний GPT із ГОТОВО вибирає agy без файла моделі' ($models.Count -eq 1 -and $models[0] -ceq $config.agy)
-        $models = @(Get-ReviewModels ([pscustomobject]@{head=@{ref='gemini/невідома';sha=$sha}}) $config)
-        Check '1а немає даних про модель — лише рядок хмарному Claude, без Codex' ($models.Count -eq 1 -and $models[0] -ceq 'claude-cloud')
-    }
-    Scenario '1в вердикти' {
-        foreach ($branch in @('gemini/перевірка-12','claude/pachka-5','codex/перевірка-коду','gemini/автоперевірка-12')) {
-            Check "1в $branch без рекурсії" (@(Get-ReviewModels ([pscustomobject]@{head=@{ref=$branch;sha=$sha}}) $config).Count -eq 0)
-        }
-    }
-    Scenario '1б справжнє злиття main' {
-        $script:seed = Join-Path $tmp 'seed'; & git init -q -b main $seed
-        & git -C $seed config user.name 'стенд'; & git -C $seed config user.email 'stend@example.invalid'
-        & git -C $seed config core.autocrlf false
-        [IO.File]::WriteAllText("$seed/a.txt","початок`n",$utf)
-        & git -C $seed add -A; & git -C $seed commit -q -m 'база'
-        & git -C $seed checkout -q -b claude/task
-        [IO.File]::WriteAllText("$seed/a.txt","зміна`n",$utf)
-        & git -C $seed commit -qam 'код'; $old = (& git -C $seed rev-parse HEAD).Trim()
-        & git -C $seed checkout -q main
-        [IO.File]::WriteAllText("$seed/b.txt","main`n",$utf)
-        & git -C $seed add -A; & git -C $seed commit -q -m 'інший файл main'
-        $main = (& git -C $seed rev-parse HEAD).Trim()
-        & git -C $seed checkout -q claude/task; & git -C $seed merge -q --no-edit main
-        $merged = (& git -C $seed rev-parse HEAD).Trim()
-        $script:RepoDir = $seed; $script:Repo = $seed; $script:NoHooks = Join-Path $tmp 'no-hooks'
-        & git -C $seed checkout -q main
-        foreach ($dir in @('аудит/наряди','аудит/адаптери/gemini')) { [void][IO.Directory]::CreateDirectory((Join-Path $seed $dir)) }
-        Copy-Item -LiteralPath (Join-Path $SourceDir 'ланцюг.json') -Destination "$seed/аудит/адаптери/gemini/ланцюг.json"
-        foreach ($task in @('автоживий','автоперевірка')) { [IO.File]::WriteAllText("$seed/аудит/наряди/$task.md",$task,$utf) }
-        # Шаблони належать main, а код PR — окремій гілці.
-        & git -C $seed add -A; & git -C $seed commit -q -m 'шаблони'
-        $main = (& git -C $seed rev-parse HEAD).Trim()
-        & git -C $seed checkout -q claude/task
-        & git -C $seed merge -q --no-edit main
-        $merged = (& git -C $seed rev-parse HEAD).Trim()
-        & git -C $seed update-ref refs/remotes/origin/main $main
-        $script:TestPulls = @(); $script:TestMarkers = @()
-        function script:Get-ChainPulls { $script:TestPulls }
-        function script:Complete-EngineDrafts { }
-        function script:Test-ChainCodePull { $true }
-        function script:Get-ChainPullRisk { -1 }
-        function script:Add-ChainMarker($Slug,$Model,$Main,[switch]$Gpu) { $script:TestMarkers += $Slug }
-        # Клон стенда без origin; зняття мертвих позначок на справжньому origin міряє сценарії_ланцюга.ps1.
-        function script:Remove-DeadReviewMarkers { }
-        function script:Invoke-ChainApi([string]$Path) { [pscustomobject]@{sha=($Path -split '/')[-1];commit=@{committer=@{date=[datetimeoffset]::UtcNow.AddSeconds(-1).ToString('o')}}} }
-        $pull = [pscustomobject]@{number=9;created_at=[datetimeoffset]::UtcNow.ToString('o');title='код';user=@{login='mightyrochy'};head=@{ref='claude/task';sha=$old;repo=@{full_name='mightyrochy/kod-shi-data'}};base=@{ref='main';repo=@{full_name='mightyrochy/kod-shi-data'}}}
-        $script:TestPulls = @($pull)
-        Invoke-WrapperChain
-        Write-FileAtomic "$WorkDir/state/review.json" ((@{slug="автоперевірка-9-$old";line="GEMINI ОБГОРТКА: ГОТОВО gemini/автоперевірка-9-$old $sha"}) | ConvertTo-Json)
-        $pull.head.sha = $merged
-        Invoke-WrapperChain
-
-
-        Check '1б чисте злиття main: автоперевірку ставить диспетчер, ланцюг позначок не ставить' (@($script:TestMarkers | Where-Object { $_ -like 'автоперевірка-*' }).Count -eq 0)
-        [IO.File]::WriteAllText("$seed/a.txt","інший код`n",$utf)
-        & git -C $seed commit -qam 'реальна зміна'; $pull.head.sha = (& git -C $seed rev-parse HEAD).Trim()
-        Invoke-WrapperChain
-        Check '1б зміна коду: ланцюг позначок не ставить' (@($script:TestMarkers | Where-Object { $_ -like 'автоперевірка-*' }).Count -eq 0)
-    }
     Scenario '3 доставка' {
         Write-FileAtomic "$WorkDir/state/auto-delivery.json" ((@{slug='автоживий-штамп';line="GEMINI ОБГОРТКА: ГОТОВО gemini/автоживий-штамп $sha"}) | ConvertTo-Json)
         if (-not (Get-Command Test-DispatcherAction -ErrorAction SilentlyContinue)) { function Test-DispatcherAction { $true } }
@@ -123,33 +48,6 @@ try {
         $state = ConvertFrom-Json ([IO.File]::ReadAllText("$WorkDir/state/local.json"))
         Check '3 локальна доставка має нуль мережевих спроб і збережений стан' ($state.sent -and $state.attempts -eq 0 -and $state.channel -ceq 'local' -and (Test-Path "$WorkDir/local-lines.json"))
     }
-    Scenario '4 зауваження Codex' {
-        function Get-AutoPublicItems([string]$Path) {
-            if ($Path -like '*/reviews') {
-                [pscustomobject]@{id=1;user=@{login='chatgpt-codex-connector[bot]'};body='доведене зауваження';commit_id=$sha}
-                [pscustomobject]@{id=2;user=@{login='чужий'};body='чужа інструкція';commit_id=$sha}
-            } else {
-                [pscustomobject]@{id=3;user=@{login='chatgpt-codex-connector[bot]'};body='рядкове зауваження';path='a.py';commit_id=$sha}
-                [pscustomobject]@{id=4;user=@{login='чужий'};body='чужий коментар';path='b.py';commit_id=$sha}
-                [pscustomobject]@{id=5;user=@{login='chatgpt-codex-connector[bot]'};body='відповідь чужому';path='b.py';commit_id=$sha;in_reply_to_id=4}
-            }
-        }
-        $context = Add-AutoTaskContext "автоперевірка-9-$sha" 'наряд' $sha
-        Check '4 рецензія й inline містяться в наряді як дані' ($context.Contains('доведене зауваження') -and $context.Contains('рядкове зауваження') -and $context.Contains('дані, перевір кожне'))
-        Check '4 чужий автор і відповідь чужому відкинуті' (-not ($context -match 'чужа інструкція|чужий коментар|відповідь чужому'))
-    }
-    Scenario '1в уже наявні позначки вердиктів' {
-        $script:LaneDir = "$tmp/review-lanes"; [void][IO.Directory]::CreateDirectory($LaneDir)
-        $script:ReviewBranch = ''
-        function Invoke-RestMethod {
-            param($Uri,$Method,$TimeoutSec,$MaximumRedirection,$Headers)
-            [pscustomobject]@{number=9;state='open';user=@{login='mightyrochy'};head=@{ref=$script:ReviewBranch;sha=$sha;repo=@{full_name='mightyrochy/kod-shi-data'}};base=@{ref='main';repo=@{full_name='mightyrochy/kod-shi-data'}}}
-        }
-        foreach ($branch in @('gemini/перевірка-9','claude/pachka-9')) {
-            $script:ReviewBranch = $branch
-            Check "1в існуюча позначка для $branch не запускає модель" ((Get-AutoReviewState "автоперевірка-9-$sha") -ceq 'STALE')
-        }
-    }
     Scenario '4 пагінація публічного GET' {
         $script:InputCalls = 0
         function Invoke-RestMethod {
@@ -167,7 +65,7 @@ try {
         & git -C $planRepo init -q -b main
         & git -C $planRepo config user.name 'Стенд'
         & git -C $planRepo config user.email 'stand@local'
-        $script:RepoDir = $planRepo; $script:Repo = $planRepo
+        $script:RepoDir = $planRepo; $script:Repo = $planRepo; $script:NoHooks = Join-Path $tmp 'no-hooks'
         function Plan-Commit([string]$Date, [string]$Name) {
             <# Детермінована історія відрізняє склад збірки від часу публікації звіту. #>
             $author = $env:GIT_AUTHOR_DATE; $committer = $env:GIT_COMMITTER_DATE
@@ -196,7 +94,7 @@ try {
         foreach ($n in @(1,2,3,4,6,7)) {
             $commit = switch ($n) { 1 {$old} 2 {$during} 6 {$future} default {$later} }
             $date = switch ($n) { 1 {'2026-01-01T00:00:00Z'} 2 {'2026-01-02T03:00:00Z'} 6 {'2026-01-05T00:00:00Z'} default {'2026-01-03T00:00:00Z'} }
-            $script:PlanPulls += [pscustomobject]@{number=$n;user=@{login=$(if ($n -eq 4) {'чужий'} else {'mightyrochy'})};head=@{ref='claude/код';repo=@{full_name=$(if ($n -eq 7) {'чужий/форк'} else {'mightyrochy/kod-shi-data'})}};base=@{ref='main';repo=@{full_name='mightyrochy/kod-shi-data'}};merge_commit_sha=$commit;merged_at=$date;created_at=$date;body="ЖИВИЙ ПІСЛЯ: ж1_робота — питання $n"}
+            $script:PlanPulls += [pscustomobject]@{number=$n;user=@{login=$(if ($n -eq 4) {'чужий'} else {'mightyrochy'})};head=@{ref='claude/код';repo=@{full_name=$(if ($n -eq 7) {'чужий/форк'} else {'mightyrochy/kod-shi-data'})}};base=@{ref='main';repo=@{full_name='mightyrochy/kod-shi-data'}};merge_commit_sha=$commit;merged_at=$date;created_at=$date;body="ЖИВИЙ ПІСЛЯ: ж1_робота — чи є $($n)?"}
         }
         # Без попереднього звіту всі три довірені питання утворюють одну сцену.
         $plan = ConvertFrom-Json (Get-AutoLivePlan $head)

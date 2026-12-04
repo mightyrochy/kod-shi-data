@@ -17,7 +17,7 @@
   const resumeAfter=5*60*1000;
   let hiddenAt=null,introTimer=null,intro=null,opened=false;
   function playIntro(){
-    if(document.hidden)return;
+    if(document.hidden||node('збій-панель')?.dataset.startupFailed)return;
     if(!intro){
       intro=document.createElement('dialog');intro.id='mirror-intro';intro.setAttribute('aria-label','Люстерко');
       document.body.append(intro);
@@ -166,7 +166,6 @@
     БІБЛІОТЕКА_П.плитки.forEach((entry,i)=>{
       const tile=node('біб-образ-'+i);
       if(!tile)return;
-      tile.hidden=!pair.blindShelf()&&['2','3','4'].includes(String(entry.картка?.рука));
       const colors=gatherColors(entry.картка?.речі),worn=!!window.Rack?.nativeWorn(entry.ід),key=M.get()+colors.join()+worn;
       if(tile.dataset.sealHand===key)return;
       const pattern=M.seal(colors,worn,38);

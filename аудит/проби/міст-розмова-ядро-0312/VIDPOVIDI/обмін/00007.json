@@ -1,0 +1,47 @@
+{
+ "версія": 1,
+ "запит": {
+  "model": "claude-sonnet-5-5",
+  "max_tokens": 4000,
+  "messages": [
+   {
+    "role": "user",
+    "content": [
+     {
+      "type": "text",
+      "text": "{\"task\": {\"role\": \"You read the description of an outfit and list its items as data.\", \"rules\": [\"One object per item — garment, shoes, bag, accessory, jewelry — in the order of the description, with its words and hex.\", \"One item carries one thing — of two alternatives list the first; a note in brackets is not an item.\", \"Slot \\\"accessory\\\" is for an item no other slot fits.\", \"\\\"is_outfit\\\" says whether the description is an outfit: no — when in place of items it has a refusal, a question or a note.\"], \"limits\": [\"Rely only on the input: do not invent what it does not contain.\", \"The answer is one JSON object following \\\"answer_schema\\\", without explanations and without ```.\"], \"language\": \"English\", \"answer\": \"ITEM_LIST\", \"answer_schema\": {\"is_outfit\": \"yes|no\", \"items\": [{\"name\": \"<what the item is>\", \"details\": \"<its cut, length and fabric>\", \"slot\": \"top|bottom|dress|set|outerwear|shoes|bag|scarf|headwear|belt|tights|socks|jewelry|earrings|collar_necklace|necklace|brooch|bracelet|ring|glasses|gloves|watch|swimwear|underwear|accessory\", \"color_hex\": \"<#rrggbb or null>\", \"worn\": \"<true, or false when the description says the outfit goes without it>\"}]}, \"input\": [\"\\\"description\\\" — the outfit description\"]}, \"description\": \"Wool turtleneck sweater: fitted, hip length, deep charcoal #3B3F45, fine merino knit\\n\\nTailored trousers: straight leg, full length to the ankle bone, navy #1F2A44, wool-blend twill with a lined interior\\n\\nThermal base layer: slim, long-sleeve crew neck, hip length, warm white #F2EEE6, merino jersey\\n\\nWool overcoat: single-breasted, knee to mid-calf length, camel #B58B5A, dense wool with a soft brushed finish\\n\\nInsulated ankle boots: block heel of low height, sealed seams, black #1A1A1A, waterproof leather with a grippy rubber sole, suited to snow and salt\\n\\nOffice shoes: slim ballet-style flats for indoors, dark taupe #6B5D55, soft leather, carried in the bag\\n\\nWool socks: mid-calf, charcoal #4A4A4A, merino blend\\n\\nKnit beanie: close-fitting, ribbed, charcoal #3B3F45, wool with a soft lining\\n\\nScarf: wide, wrapped loosely twice, burgundy #6D2332, soft wool\\n\\nGloves: full-length fingers, black #1A1A1A, leather with a fleece lining\\n\\nTote bag: structured, shoulder-carry, black #1A1A1A, water-resistant coated leather\\n\\nWhy this outfit works: The layers of thin merino, a knit and a wool coat hold warmth for a twenty-minute walk at minus eight in snow, and you can shed the coat and scarf once inside. The sealed boots with rubber soles cope with snow and salt, and the flats keep the office look polished. The navy, charcoal and camel palette is calm and professional for a business-level dress code, while the burgundy scarf adds a single touch of color near the face. The tailored lines stay clean and smart without feeling stiff.\"}"
+     }
+    ]
+   }
+  ],
+  "temperature": 1
+ },
+ "відповідь": {
+  "status": 200,
+  "contentType": "application/json",
+  "headers": {
+   "anthropic-ratelimit-input-tokens-limit": "2000000",
+   "anthropic-ratelimit-input-tokens-remaining": "1999000",
+   "anthropic-ratelimit-input-tokens-reset": "2026-12-03T16:11:05Z",
+   "anthropic-ratelimit-output-tokens-limit": "400000",
+   "anthropic-ratelimit-output-tokens-remaining": "399000",
+   "anthropic-ratelimit-output-tokens-reset": "2026-12-03T16:11:09Z",
+   "anthropic-ratelimit-requests-limit": "4000",
+   "anthropic-ratelimit-requests-remaining": "3999",
+   "anthropic-ratelimit-requests-reset": "2026-12-03T16:11:05Z",
+   "anthropic-ratelimit-tokens-limit": "2400000",
+   "anthropic-ratelimit-tokens-remaining": "2398000",
+   "anthropic-ratelimit-tokens-reset": "2026-12-03T16:11:05Z",
+   "x-attempts": "claude-sonnet-5-5:effort=200",
+   "x-cached-tokens": "0",
+   "x-images-dropped": "0",
+   "x-model": "claude-sonnet-5-5",
+   "x-provider": "anthropic",
+   "x-route": "messages",
+   "x-runs-left": "n/a",
+   "x-temperature": "n/a",
+   "x-thinking": "effort"
+  },
+  "body": "{\"model\":\"claude-sonnet-5-5\",\"id\":\"msg_011Chf5tnt7gbGB9N2AW9peE\",\"type\":\"message\",\"role\":\"assistant\",\"content\":[{\"type\":\"text\",\"text\":\"{\\\"is_outfit\\\":\\\"yes\\\",\\\"items\\\":[{\\\"name\\\":\\\"Wool turtleneck sweater\\\",\\\"details\\\":\\\"fitted, hip length, fine merino knit\\\",\\\"slot\\\":\\\"top\\\",\\\"color_hex\\\":\\\"#3B3F45\\\",\\\"worn\\\":true},{\\\"name\\\":\\\"Tailored trousers\\\",\\\"details\\\":\\\"straight leg, full length to the ankle bone, wool-blend twill with a lined interior\\\",\\\"slot\\\":\\\"bottom\\\",\\\"color_hex\\\":\\\"#1F2A44\\\",\\\"worn\\\":true},{\\\"name\\\":\\\"Thermal base layer\\\",\\\"details\\\":\\\"slim, long-sleeve crew neck, hip length, merino jersey\\\",\\\"slot\\\":\\\"top\\\",\\\"color_hex\\\":\\\"#F2EEE6\\\",\\\"worn\\\":true},{\\\"name\\\":\\\"Wool overcoat\\\",\\\"details\\\":\\\"single-breasted, knee to mid-calf length, dense wool with a soft brushed finish\\\",\\\"slot\\\":\\\"outerwear\\\",\\\"color_hex\\\":\\\"#B58B5A\\\",\\\"worn\\\":true},{\\\"name\\\":\\\"Insulated ankle boots\\\",\\\"details\\\":\\\"block heel of low height, sealed seams, waterproof leather with a grippy rubber sole, suited to snow and salt\\\",\\\"slot\\\":\\\"shoes\\\",\\\"color_hex\\\":\\\"#1A1A1A\\\",\\\"worn\\\":true},{\\\"name\\\":\\\"Office shoes\\\",\\\"details\\\":\\\"slim ballet-style flats for indoors, soft leather, carried in the bag\\\",\\\"slot\\\":\\\"shoes\\\",\\\"color_hex\\\":\\\"#6B5D55\\\",\\\"worn\\\":true},{\\\"name\\\":\\\"Wool socks\\\",\\\"details\\\":\\\"mid-calf, merino blend\\\",\\\"slot\\\":\\\"socks\\\",\\\"color_hex\\\":\\\"#4A4A4A\\\",\\\"worn\\\":true},{\\\"name\\\":\\\"Knit beanie\\\",\\\"details\\\":\\\"close-fitting, ribbed, wool with a soft lining\\\",\\\"slot\\\":\\\"headwear\\\",\\\"color_hex\\\":\\\"#3B3F45\\\",\\\"worn\\\":true},{\\\"name\\\":\\\"Scarf\\\",\\\"details\\\":\\\"wide, wrapped loosely twice, soft wool\\\",\\\"slot\\\":\\\"scarf\\\",\\\"color_hex\\\":\\\"#6D2332\\\",\\\"worn\\\":true},{\\\"name\\\":\\\"Gloves\\\",\\\"details\\\":\\\"full-length fingers, leather with a fleece lining\\\",\\\"slot\\\":\\\"gloves\\\",\\\"color_hex\\\":\\\"#1A1A1A\\\",\\\"worn\\\":true},{\\\"name\\\":\\\"Tote bag\\\",\\\"details\\\":\\\"structured, shoulder-carry, water-resistant coated leather\\\",\\\"slot\\\":\\\"bag\\\",\\\"color_hex\\\":\\\"#1A1A1A\\\",\\\"worn\\\":true}]}\"}],\"container\":null,\"stop_reason\":\"end_turn\",\"stop_sequence\":null,\"stop_details\":null,\"usage\":{\"input_tokens\":1118,\"cache_creation_input_tokens\":0,\"cache_read_input_tokens\":0,\"cache_creation\":{\"ephemeral_5m_input_tokens\":0,\"ephemeral_1h_input_tokens\":0},\"output_tokens\":723,\"output_tokens_details\":{\"thinking_tokens\":0},\"service_tier\":\"standard\",\"inference_geo\":\"global\",\"speed\":\"standard\"},\"diagnostics\":null}"
+ }
+}

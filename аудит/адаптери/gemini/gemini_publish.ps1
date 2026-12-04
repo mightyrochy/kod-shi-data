@@ -53,7 +53,7 @@ $script:CloudUnavailable = $false
 $script:SlugPattern = '^[\p{L}\p{Nd}][\p{L}\p{Nd}._-]{0,79}\z'
 $script:ModelPattern = '^[a-z0-9][a-z0-9.-]{1,63}$'
 # Умови позначки — той самий шаблон, що в queue_lanes.ps1 (публікація підвантажує лише себе).
-$script:CondPattern = '^(?:p[0-9]|d20[0-9]{10}|gpu)(?:-(?:p[0-9]|d20[0-9]{10}|gpu)){0,2}$'
+$script:CondPattern = '^(?:p[0-9]|d20[0-9]{10}|gpu|s1)(?:-(?:p[0-9]|d20[0-9]{10}|gpu|s1)){0,3}$'
 # Імена моделей у рядку ПУЛИ (9740): родини gemini/claude/gpt, до 6 імен — вільного тексту з pools.json (пише gemini) нема.
 $script:PoolModelPattern = '^(gemini|claude|gpt)-[a-z0-9.-]{1,36}$'
 # Шляхи й вміст, яких у гілці gemini/* бути не може (9739); вміст — ERE для `git log -G` по кожному коміту.
@@ -79,8 +79,9 @@ $script:RunCodes = @{
     NETWORK = 'вузол оновлення входу рушія недосяжний: «потрібен вхід» не доводить виходу з акаунта (тривоги AUTH нема)'
     EFFORT_INVALID = 'codex exec не приймає зусилля з позначки'; STALL = 'завислість: Codex без нових подій чи стенд GPU-наряду без викликів моделі довше за поріг'
     NOT_ON_MAIN = 'коміт позначки не з main'; NO_TASK_FILE = 'нема файлу наряду на коміті позначки'
+    S1_NOT_CLAUDE = 'умова s1 (перша сцена плану окремо) — лише в смузі Claude (cc-…): звіт смуги agy чи Codex без PR план решти не побачить'
     TASK_TOO_LONG = 'наряд довший за 30 тис. знаків'; ENGINE_MISSING = 'рушія моделі нема на ноутбуці'; CRASH = 'збій обгортки gemini'
-    STALE = 'PR закритий, голова змінилася або це автозвіт'; REVIEW_API = 'не вдалося звірити PR через API'
+    STALE = 'давній код: PR закритий (позначок перевірки PR уже нема)'; REVIEW_API = 'бюджет запитів до GitHub API вичерпано чи діє пауза після збою (план живого)'
     EMPTY_PLAN = 'у злитому з попереднього прогону нема рядків ЖИВИЙ ПІСЛЯ: прогону й PR нема'
     PLAN_FAILED = 'план живого не збудовано після всіх повторів (GitHub без входу, сторінки PR): потрібна людина'
     INTERRUPTED = 'прогін перервано (вимкнення чи сон ноутбука)'
@@ -882,7 +883,6 @@ $script:SlugCore = $script:SlugPattern -replace '^\^|\\z$', ''
 $script:OutboxTemplates = @(
     $script:SleepLineTemplate
     '^GEMINI ОБГОРТКА: ЛАНЦЮГ CHAIN_[A-Z_]{1,32}(?: (?:HTTP [0-9]{3}|межа часу|мережа)| [A-Za-z0-9]{1,40} (?:[a-z_]{1,40}\.ps1:[0-9]{1,5}|[A-Za-z][A-Za-z0-9-]{0,79}))?\z',
-    '^GEMINI ОБГОРТКА: ЛАНЦЮГ CHAIN_[A-Z_]{1,32} PR [1-9][0-9]{0,8} [0-9a-f]{40}(?: HTTP [0-9]{3}| межа часу| мережа)?\z',
     '^GEMINI ОБГОРТКА: ЛАНЦЮГ CHAIN_FAILED [A-Za-z0-9]{1,40} (?:[a-z_]{1,40}\.ps1:[0-9]{1,5}|[A-Za-z][A-Za-z0-9-]{0,79}) ШЛЯХ "(?:[A-Za-z]:\\\\|/)(?:[^"\\\x00-\x1f]|\\["\\]|\\u[0-9a-fA-F]{4}){1,4096}"\z',
     '^GEMINI ОБГОРТКА: ОНОВЛЕНО [0-9a-f]{40} СЕКУНД [0-9]{1,12}\z',
     '^GEMINI ОБГОРТКА: ОНОВЛЕННЯ [0-9a-f]{40} UPDATE_[A-Z_]{1,32}\z',
@@ -897,8 +897,6 @@ $script:OutboxTemplates = @(
     $script:PowerOnLineTemplate
     '\AGEMINI ОБГОРТКА: ПРОСТІЙ 20[0-9]{2}-[0-9]{2}-[0-9]{2}T[0-9]{2}:[0-9]{2}:[0-9]{2}Z [0-9]{1,6}(?: QUOTA0 [1-9][0-9]* [A-Z0-9_]+(?:,[A-Z0-9_]+)* (?:20[0-9]{2}-[0-9]{2}-[0-9]{2}T[0-9]{2}:[0-9]{2}:[0-9]{2}Z|-))?\z'
     $script:HoldLineTemplate
-    '\AGEMINI ОБГОРТКА: ПОТРІБНА ПЕРЕВІРКА CLAUDE #[1-9][0-9]{0,8} [0-9a-f]{40}\z'
-    '\AGEMINI ОБГОРТКА: ЗНЯТО ПОЗНАЧОК ПЕРЕВІРКИ [1-9][0-9]{0,5}\z'
     '\AСПОСТЕРІГАЧ КОМЕНТАР #[0-9]{1,12} [0-9]{1,20} (?:mightyrochy|chatgpt-codex-connector\[bot\]) (?:новий|змінено)\z'
     '\AСПОСТЕРІГАЧ CI #[0-9]{1,12} [0-9a-f]{40} (?:success|failure|cancelled|timed_out|action_required|neutral|skipped|pending)\z'
     "\AСПОСТЕРІГАЧ ПЕРЕНЕСЕНО (?<n>$script:SlugCore) codex/\k<n> [0-9a-f]{40} #[0-9]{1,12}\z"
@@ -1080,10 +1078,7 @@ function Test-DispatcherAction([string]$Line) {
     $quota = Get-QuotaLine $Line
     if ($quota) { return -not (Test-QuotaWindowOpen $quota.Group) }
     if ($Line -cmatch '^GEMINI ОБГОРТКА: ЗАБЛОКОВАНО ([A-Z0-9_]{2,40}) ×[0-9]{1,5}: ') { return $Matches[1] -cnotmatch $script:QuietBlockedCodes }
-    # Позначку перевірки Claude на ноутбуці ланцюг знімає й віддає іншому рецензентові сам.
-    if ($Line -cmatch '^GEMINI ОБГОРТКА: ЗАБЛОКОВАНО claude/автоперевірка-\S+ CLAUDE_NOT_LAPTOP$') { return $false }
     if ($Line -cmatch '^GEMINI ОБГОРТКА: ЗАБЛОКОВАНО \S+ (\S+)$') { return $Matches[1] -cnotmatch $script:QuietBlockedCodes }
-    if ($Line -cmatch '^GEMINI ОБГОРТКА: ПОТРІБНА ПЕРЕВІРКА CLAUDE ') { return $true }
     # Світло зникло чи повернулось: диспетчер має знати, коли ноутбук недоступний і коли доступний знову.
     if ($Line -cmatch $script:PowerOffLineTemplate -or $Line -cmatch $script:PowerOnLineTemplate) { return $true }
     # Сон, що почався без світла: час зникнення, а за мережі при пробудженні — «доступний з» (17.11); сон без світла йде зведенням.
@@ -1094,7 +1089,7 @@ function Test-DispatcherAction([string]$Line) {
     if ($Line -cnotmatch '^GEMINI ОБГОРТКА: ГОТОВО ') { return $false }
     foreach ($result in @(Get-ChainTaskResults)) {
         if ($result.Kind -ceq 'ГОТОВО' -and ($Line -ceq $result.Line -or $Line.StartsWith($result.Line + ' ', [StringComparison]::Ordinal))) {
-            return $result.Slug -cmatch '^(?:автоперевірка-|перевірка-|pachka-|автоживий-)'
+            return $result.Slug -cmatch '^(?:перевірка-|pachka-|автоживий-)'
         }
     }
     if ($Line -cmatch '^GEMINI ОБГОРТКА: ГОТОВО (?:gemini|claude|codex)/(?:перевірка-|pachka-)') { return $true }
@@ -1332,7 +1327,12 @@ function Main {
                 '+refs/heads/main:refs/remotes/origin/main',
                 '+refs/heads/gemini/*:refs/remotes/origin/gemini/*',
                 '+refs/heads/gemini-queue/*:refs/remotes/origin/gemini-queue/*'))
-        if (Test-Path -LiteralPath (Join-Path $UpdateRoot 'selfupdate.ready')) { Invoke-WrapperUpdate $UpdateRoot }
+        if ((Test-Path -LiteralPath (Join-Path $UpdateRoot 'selfupdate.ready')) -and (@(Invoke-WrapperUpdate $UpdateRoot) -contains $true)) {
+            # Цей процес уже завантажив старий код, а дані (ланцюг.json, смуги, формат рядків) тепер з нового origin/main: далі
+            # працює нова версія наступним проходом. Рядок ОНОВЛЕНО лежить у вихідних — його доставить той прохід.
+            Write-WrapperLog "прохід закінчено: нова версія $(Get-RefSha 'refs/remotes/origin/main') — наступний прохід з неї"
+            return 0
+        }
         Update-SleepEvents
         Invoke-WrapperChain
         if ($Retry) { Reset-State $Retry }

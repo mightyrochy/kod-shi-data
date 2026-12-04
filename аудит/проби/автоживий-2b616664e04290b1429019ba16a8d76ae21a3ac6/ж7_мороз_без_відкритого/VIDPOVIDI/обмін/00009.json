@@ -1,0 +1,27 @@
+{
+ "версія": 1,
+ "запит": {
+  "model": "qwen/qwen3.5-9b",
+  "max_tokens": 4000,
+  "messages": [
+   {
+    "role": "user",
+    "content": [
+     {
+      "type": "text",
+      "text": "{\"task\": {\"role\": \"You read the description of an outfit and list its items as data.\", \"rules\": [\"One object per item — garment, shoes, bag, accessory, jewelry — in the order of the description, with its words and hex.\", \"One item carries one thing — of two alternatives list the first; a note in brackets is not an item.\", \"Slot \\\"accessory\\\" is for an item no other slot fits.\", \"\\\"is_outfit\\\" says whether the description is an outfit: no — when in place of items it has a refusal, a question or a note.\"], \"limits\": [\"Rely only on the input: do not invent what it does not contain.\", \"The answer is one JSON object following \\\"answer_schema\\\", without explanations and without ```.\"], \"language\": \"English\", \"answer\": \"ITEM_LIST\", \"answer_schema\": {\"is_outfit\": \"yes|no\", \"items\": [{\"name\": \"<what the item is>\", \"details\": \"<its cut, length and fabric>\", \"slot\": \"top|bottom|dress|set|outerwear|shoes|bag|scarf|headwear|belt|tights|socks|jewelry|earrings|collar_necklace|necklace|brooch|bracelet|ring|glasses|gloves|watch|swimwear|underwear|accessory\", \"color_hex\": \"<#rrggbb or null>\", \"worn\": \"<true, or false when the description says the outfit goes without it>\"}]}, \"input\": [\"\\\"description\\\" — the outfit description\"]}, \"description\": \"A structured wool blend coat in a deep charcoal gray (#2F3440), knee-length with a tailored waist, fabric that repels light frost and wind. Underneath, a sleek silk blouse in ivory (#FFFFF0) with a high neckline to keep the throat area visually quiet, cut straight across with short sleeves that end just above the wrist. The trousers are wide-leg in matching charcoal wool (#2F3440), falling from the natural waist to cover the ankle completely for warmth. On feet, leather combat boots in black (#000000) with a modest heel and a rounded toe to allow freedom of movement on icy surfaces. Accessories include a structured leather clutch in black (#000000) and thin gold hoop earrings that draw attention upward without overwhelming the frame. This outfit works because the monochromatic dark base creates a slimming, elongated silhouette while keeping all focus on the face and neck. The high necklines and covered knees respect the freezing weather conditions, ensuring comfort during extended outdoor time. Subtle metallic jewelry adds just enough sparkle to elevate the look without distracting from the goal of drawing the eye away from lower body zones.\"}"
+     }
+    ]
+   }
+  ],
+  "temperature": 1
+ },
+ "відповідь": {
+  "status": 200,
+  "contentType": "application/json",
+  "headers": {
+   "x-model": "qwen/qwen3.5-9b"
+  },
+  "body": "{\"content\":[{\"type\":\"text\",\"text\":\"{\\n  \\\"is_outfit\\\": \\\"yes\\\",\\n  \\\"items\\\": [\\n    {\\n      \\\"name\\\": \\\"wool blend coat\\\",\\n      \\\"details\\\": \\\"knee-length with a tailored waist, fabric that repels light frost and wind\\\",\\n      \\\"slot\\\": \\\"outerwear\\\",\\n      \\\"color_hex\\\": \\\"#2F3440\\\",\\n      \\\"worn\\\": true\\n    },\\n    {\\n      \\\"name\\\": \\\"silk blouse\\\",\\n      \\\"details\\\": \\\"high neckline to keep the throat area visually quiet, cut straight across with short sleeves that end just above the wrist\\\",\\n      \\\"slot\\\": \\\"top\\\",\\n      \\\"color_hex\\\": \\\"#FFFFF0\\\",\\n      \\\"worn\\\": true\\n    },\\n    {\\n      \\\"name\\\": \\\"trousers\\\",\\n      \\\"details\\\": \\\"wide-leg falling from the natural waist to cover the ankle completely for warmth\\\",\\n      \\\"slot\\\": \\\"bottom\\\",\\n      \\\"color_hex\\\": \\\"#2F3440\\\",\\n      \\\"worn\\\": true\\n    },\\n    {\\n      \\\"name\\\": \\\"leather combat boots\\\",\\n      \\\"details\\\": \\\"with a modest heel and a rounded toe to allow freedom of movement on icy surfaces\\\",\\n      \\\"slot\\\": \\\"shoes\\\",\\n      \\\"color_hex\\\": \\\"#000000\\\",\\n      \\\"worn\\\": true\\n    },\\n    {\\n      \\\"name\\\": \\\"structured leather clutch\\\",\\n      \\\"details\\\": null,\\n      \\\"slot\\\": \\\"bag\\\",\\n      \\\"color_hex\\\": \\\"#000000\\\",\\n      \\\"worn\\\": true\\n    },\\n    {\\n      \\\"name\\\": \\\"thin gold hoop earrings\\\",\\n      \\\"details\\\": \\\"draw attention upward without overwhelming the frame\\\",\\n      \\\"slot\\\": \\\"earrings\\\",\\n      \\\"color_hex\\\": null,\\n      \\\"worn\\\": true\\n    }\\n  ]\\n}\"}],\"usage\":{\"input_tokens\":593,\"output_tokens\":408},\"stop_reason\":\"end_turn\"}"
+ }
+}

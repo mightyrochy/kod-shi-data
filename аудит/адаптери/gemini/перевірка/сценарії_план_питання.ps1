@@ -55,12 +55,12 @@ try {
     $null = Repo-Commit '2026-11-01T00:00:00Z' 'Реєстр'
     # Реєстр: ж1_робота й ж2_побачення_вечір — «повне», ж2_похорон — «розмова», ж3_свято_др — «повне»; входу (PORTRET=…) нема ні в кого.
     $questions = @{
-        101 = @('ж1_робота', 'питання 101')
-        102 = @('ж2_побачення_вечір', 'питання 102')
-        103 = @('ж2_похорон', 'чи збирання дає три образи')
-        104 = @('ж3_свято_др', 'питання 104')
+        101 = @('ж1_робота', 'чи є 101?')
+        102 = @('ж2_побачення_вечір', 'чи є 102?')
+        103 = @('ж2_похорон', 'чи збирання дає три образи?')
+        104 = @('ж3_свято_др', 'чи є 104?')
         105 = @('ж3_свято_др', 'replay запису дає той самий кадр')
-        106 = @('ж1_робота', 'чи PORTRET змінює колір образу')
+        106 = @('ж1_робота', 'чи PORTRET змінює колір образу?')
     }
     $merges = @{}
     $script:Merged = @()
@@ -131,12 +131,12 @@ try {
         Check '2 той самий текст після «не виміряно» — у bad з місцем і причиною оцінки, сцени в плані нема' ($entry.Count -eq 1 -and [string]$entry[0].scene -ceq 'ж1_робота' -and
             [string]$entry[0].reason -ceq "не виміряно в оцінці ${evalPath}:5: сцена не дійшла до вибору" -and 'ж1_робота' -cnotin $names)
         Check '2 «не виміряно (обрив)» — питання знову в плані' ('ж2_побачення_вечір' -cin $names -and @(Bad-Of $plan 102).Count -eq 0 -and
-            [string]@($plan.scenes.'ж2_побачення_вечір')[0].question -ceq 'питання 102')
-        $fixed = @($script:Merged | ForEach-Object { if ($_.number -eq 101) { Pull 101 'ЖИВИЙ ПІСЛЯ: ж1_робота — питання 101 з виправленим рядком' $_.merged_at $_.merge_commit_sha $_.head.ref } else { $_ } })
+            [string]@($plan.scenes.'ж2_побачення_вечір')[0].question -ceq 'чи є 102?')
+        $fixed = @($script:Merged | ForEach-Object { if ($_.number -eq 101) { Pull 101 'ЖИВИЙ ПІСЛЯ: ж1_робота — чи є 101 з виправленим рядком?' $_.merged_at $_.merge_commit_sha $_.head.ref } else { $_ } })
         $script:PlanPulls = $fixed
         try { $changed = Get-Plan $tree } finally { $script:PlanPulls = @($script:Merged) }
         Check '2 виправлений рядок (інший текст) — у плані, не в bad' ('ж1_робота' -cin @(Scene-Names $changed) -and @(Bad-Of $changed 101).Count -eq 0 -and
-            [string]@($changed.scenes.'ж1_робота')[0].question -ceq 'питання 101 з виправленим рядком')
+            [string]@($changed.scenes.'ж1_робота')[0].question -ceq 'чи є 101 з виправленим рядком?')
     }
     Scenario '3 відповідь в іншій оцінці' {
         [IO.File]::WriteAllText("$repo/аудит/перевірки/Оцінка-стенд-друга.md", ("Переоцінка запису ``$cloudName``.`n`n| сцена | PR | вердикт |`n|---|---|---|`n| ж1_робота | 101 | так |`n"), $utf)

@@ -1,0 +1,38 @@
+допущено 17156; у запиті 149 рядків; знято (поле Запиту) 0; знаків запиту 97415; колонки ['n', 'price', 'kind', 'color', 'hex', 'family', 'L', 'branch_source', 'palette_branch', 'type', 'length', 'garment_length', 'fabric', 'fabric_season', 'cut', 'pattern', 'shine', 'formality', 'secondary_color', 'heel', 'sole', 'sleeve', 'rise', 'metal', 'shop_measurements', 'sources', 'rank_facts']
+слот           допущ квота у_запиті  ярусів(0/1/2)   різних_рангів  найчастіший_ранг(скільки)
+верх            5053     8        9  5053/0/0             1  (False, 0, 0, 1, 0) (5053)
+низ             4018     8        9  4018/0/0             1  (False, 0, 0, 1, 0) (4018)
+сукня           3256     9       10  3256/0/0             1  (False, 0, 0, 1, 0) (3256)
+комплект         958     5        6  958/0/0             1  (False, 0, 0, 1, 0) (958)
+верхній_шар      701    19       20  701/0/0             1  (False, 0, 0, 1, 0) (701)
+взуття           882    21       21  882/0/0             1  (False, 0, 0, 1, 0) (882)
+сумка           1021    20       21  1021/0/0             1  (False, 0, 0, 1, 0) (1021)
+пояс             263     7        7  263/0/0             1  (False, 0, 0, 1, 0) (263)
+головний_убір    229     3        4  229/0/0             1  (False, 0, 0, 1, 0) (229)
+шарф             338    10       10  338/0/0             1  (False, 0, 0, 1, 0) (338)
+прикраси          79     3        3  79/0/0             1  (False, 0, 0, 1, 0) (79)
+сережки           73    14       14  73/0/0             1  (False, 0, 0, 1, 0) (73)
+кольє             83     3        3  83/0/0             1  (False, 0, 0, 1, 0) (83)
+браслет           59     3        3  59/0/0             1  (False, 0, 0, 1, 0) (59)
+каблучка          47     3        3  47/0/0             1  (False, 0, 0, 1, 0) (47)
+брошка            22     3        3  22/0/0             1  (False, 0, 0, 1, 0) (22)
+волосся           74     3        3  74/0/0             1  (False, 0, 0, 1, 0) (74)
+
+склад рангу добору: (нижче_смуги_нагоди, відстань_нагоди, увага, крій, довгий_верх) — пул.py:416, 182
+смуга нагоди: Факт(значення='невідомо', джерело=None, уривок=None, з_чого=(), межі=None) | ошатність: Факт(значення='невідомо', джерело=None, уривок=None, з_чого=(), межі=None)
+
+5 рядків запиту складання дослівно:
+["#790·01",2384.0,"top","сірий","unknown","unknown","unknown","крамниця","ядро","сорочка","unknown",{"value":70,"unit":"cm","by_size":{"42-46":70,"48-52":70},"reference":"лінія_плеча","uncertainty_cm":9.4},"поліамід",["deep_frost","frost","cold","cool"],"straight","unknown","unknown",[4.0,6.0],"unknown","unknown","unknown","unknown","unknown","unknown","unknown",{"type":{"source":"крамниця"},"garment_length":{"source":"крамниця"},"fabric":{"source":"крамниця"},"fabric_season":{"source":"код","from":["вовн","мохер"]},"cut":{"source":"крамниця"},"formality":{"source":"код","from":["type","тип_модифікатор"]},"color":{"value":"uncertain","source":"крамниця","range":{"вікно":[17.0,56.0,0.0,10.0,null],"color":"сірий","слово_крамниці":"темно-сірий"}}},{"wave":0,"distance":0.0,"window_share":1.0}]
+["#1300·01",7480.0,"top","чорний","unknown","unknown","unknown","крамниця","ядро","светр","unknown","unknown","unknown","unknown","unknown","принт","unknown",[3.0,6.0],"unknown","unknown","unknown","unknown","unknown","unknown","unknown",{"type":{"source":"крамниця"},"pattern":{"source":"крамниця"},"formality":{"source":"код","from":["type","тип_модифікатор"]},"color":{"value":"uncertain","source":"крамниця","range":{"вікно":[1.0,20.0,0.0,5.0,null],"color":"чорний","слово_крамниці":"Чорний"}}},{"wave":0,"distance":0.0,"window_share":1.0}]
+["#2483·01",1600.0,"top","black","#212121","achromatic",13,"фото","ядро","блуза","unknown","unknown","мереживо","unknown","bodycon","мереживо",0.0,[4.0,6.0],"unknown","unknown","unknown","unknown","unknown","unknown","unknown",{"type":{"source":"крамниця"},"fabric":{"source":"крамниця"},"cut":{"source":"фото"},"pattern":{"source":"крамниця"},"shine":{"source":"фото"},"formality":{"source":"код","from":["type","тип_модифікатор"]},"kind":{"source":"крамниця"},"color":{"value":{"відтінки":[["black",1]],"слово_крамниці":"Чорний"},"source":"фото"}},{"wave":0,"distance":30.74}]
+["#47·18",900.0,"hair","uncertain","unknown","unknown","unknown","фото","на межі","обруч","unknown","unknown","unknown","unknown","unknown","unknown","unknown","unknown","unknown","unknown","unknown","unknown","unknown","unknown","unknown",{"type":{"source":"крамниця"},"kind":{"source":"фото"},"color":{"value":"uncertain","source":"фото","range":{"відтінки":["light_pink","moderate_pink"]}}},{"wave":0,"distance":25.0,"window_share":0.75}]
+["#66·18",1260.0,"hair","black","#212121","achromatic",13,"фото","ядро","обруч","unknown","unknown","поліестер",["deep_frost","frost","cold","cool"],"unknown","unknown",0.0,"unknown","unknown","unknown","unknown","unknown","unknown","unknown","unknown",{"type":{"source":"крамниця"},"fabric":{"source":"крамниця"},"fabric_season":{"source":"код","from":["вовн"]},"shine":{"source":"фото"},"kind":{"source":"фото"},"color":{"value":{"відтінки":[["black",1]],"слово_крамниці":"чорний"},"source":"фото"}},{"wave":1,"distance":31.67}]
+
+поза pool у тілі: {'version': 3, 'task': 1131, 'version_of_day': 1, 'case': 202, 'day': 739, 'person': 4700, 'required_kinds': 22, 'kind_limits': 227, 'kinds_missing': 9, 'answer_schema': 2234, 'outfits_wanted': 2, 'coat_required': 4, 'selection_policy': 100, 'pool_keys': 160, 'knowledge_legend': 201, 'poles': 596, 'poles_unavailable': 9, 'style_rules': 1114, 'occasion_rules': 24, 'kind_notes': 221}
+
+== контроль: + ошатність 5–6 і мета conceal/belly ==
+верх: допущено 5048, ярусів 0/1/2 = 2975/92/1981, різних рангів 7
+низ: допущено 4018, ярусів 0/1/2 = 3009/11/998, різних рангів 6
+сукня: допущено 3256, ярусів 0/1/2 = 504/2671/81, різних рангів 6
+верхній_шар: допущено 701, ярусів 0/1/2 = 592/100/9, різних рангів 4
+взуття: допущено 882, ярусів 0/1/2 = 834/9/39, різних рангів 3

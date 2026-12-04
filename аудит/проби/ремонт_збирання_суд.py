@@ -7,7 +7,7 @@ from pathlib import Path
 
 КОРІНЬ = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(КОРІНЬ / 'джерела'))
-import pipeline as П
+import вердикт_моделі as П
 
 
 def main():

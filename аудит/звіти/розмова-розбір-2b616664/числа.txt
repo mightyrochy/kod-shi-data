@@ -1,0 +1,51 @@
+відповідей розмови: 58; сцен із розмовою: 25
+модель у запиті → модель, що відповіла: {('qwen/qwen3.5-9b', 'mamaylm-gemma-3-12b-it-v2.0'): 58}
+відповідей, цілком загорнутих в огорожу ```: 58
+читач на відповіді як є: {'не JSON': 58}
+читач на відповіді без огорожі: {'не за схемою': 56, 'не JSON': 2}
+сцен, де без огорожі прийнято хоч одну відповідь: 0 із 25
+причина, яку продукт назвав моделі в повторі: {'not JSON: Expecting value: line 1 column 1 (char 0)': 29}
+причини без огорожі:
+   32  situation_so_far — unknown key
+   10  still_unknown — unknown key
+    4  removed_by_hand — unknown key
+    3  situations_so_far — unknown key
+    2  photos — unknown key
+    1  formality — unknown key
+    1  None — not JSON: Expecting ',' delimiter: line 34 column 18 (char 1
+    1  None — not JSON: Expecting ',' delimiter: line 17 column 110 (char 
+    1  facts.temperature_c — quote is not her verbatim words: '+3 градуси'
+    1  conversation — unknown key
+    1  facts.movement — quote is not her verbatim words: 'пішки до офісу'
+    1  stages[0].part_of_day — value 'unknown' is not in the list
+читач на відповіді без огорожі й без розділів із назвою розділу входу: {'не за схемою': 56, 'не JSON': 2}
+   11  removed_by_hand — unknown key
+    4  photos — unknown key
+    3  facts.named_items — unknown key
+    3  required_keys — unknown key
+    3  tool — tool.name: find_item is not a tool; tools: none
+    3  situations_so_far — unknown key
+    3  facts.part_of_day — unknown key
+    2  stages[0] — quote is required
+    2  facts.month.her_words — unknown key
+    2  refusal_codes — unknown key
+    2  other_keys_optional — unknown key
+    2  facts.precipitation — quote is not her verbatim words: 'зі снігом'
+    1  facts.occasion — value 'concert' is not in the list
+    1  formality — unknown key
+    1  stages[0].place — value {'enum': 'walk', 'quote': ''} is not in the list
+    1  facts.formality — value 'formal_event' is not a step of formality_ladder
+    1  None — not JSON: Expecting ',' delimiter: line 34 column 18 (char 1
+    1  stages — expected a non-empty list
+    1  facts.time — unknown key
+    1  None — not JSON: Expecting ',' delimiter: line 17 column 110 (char 
+    1  facts.month — quote is not her verbatim words: 'Різдвяний'
+    1  facts.temperature_c — quote is not her verbatim words: '+3 градуси'
+    1  stages[0].place — value {'enum': 'office'} is not in the list
+    1  facts.stages — unknown key
+    1  facts.weather_band.source — unknown key
+    1  facts.temperature_c — expected degrees Celsius from -70 to 60
+    1  facts.movement — quote is not her verbatim words: 'пішки до офісу'
+    1  stages[0].part_of_day — value 'unknown' is not in the list
+    1  facts.formality — quote is required
+    1  facts.occasion — value 'rock_concert' is not in the list

@@ -17,9 +17,15 @@ if args[:1] == ['models']:
 if args[:1] == ['--version']:
     print(os.environ.get('FAKE_VERSION_OUT') or ('agy ' + os.environ.get('FAKE_VERSION', '1.1.11'))); sys.exit(0)
 if args[:2] == ['-p', '/usage']:
-    # Квота як дані (0 ходів): FAKE_USAGE — tsv | tsv_nohdr | proclaude | ok | flash0 | claude0 | all0 | used | envelope | garbage | fail; FAKE_RESET — хв до скидання.
+    # Квота як дані (0 ходів): FAKE_USAGE — tsv | tsv_nohdr | proclaude | ok | flash0 | claude0 | all0 | used | envelope | garbage | fail | network; FAKE_RESET — хв до скидання.
     import datetime
     mode = os.environ.get('FAKE_USAGE', 'ok')
+    if mode == 'network':
+        # Живий agy 03.12 без DNS: власний текст /usage несе «quota summary», а причина — транспорт Go.
+        print(json.dumps({'conversation_id': '', 'status': 'ERROR', 'response': '', 'error': '/usage failed: retrieving quota summary: '
+                          'failed to retrieve user quota summary: failed to get load code assist response: Post "https://daily-cloudcode-pa.googleapis.com/'
+                          'v1internal:loadCodeAssist": dial tcp: lookup daily-cloudcode-pa.googleapis.com: no such host'}))
+        sys.exit(1)
     if mode == 'live':
         # Формат живого agy 1.4.7 (26.10): без заголовка, «група ⇥ вікно ⇥ NN% ⇥ скидання ISO», рядок на вікно.
         # Gemini 4 Argon — 0 % до FAKE_ZERO_UNTIL (unix), далі 100 %.
@@ -133,6 +139,20 @@ def act(prompt):
         return 'ERROR', done(), 'API error (attempt 2): request failed: Post "https://daily-cloudcode-pa.googleapis.com/v1internal:streamGenerateContent?alt=sse": dial tcp: lookup daily-cloudcode-pa.googleapis.com: no such host'
     if SC == 'error_plain':
         return 'ERROR', 'Працюю далі.', 'internal engine failure'
+    if SC == 'network':
+        # Перший процес — коміт, незакомічений файл і результат живого agy 01.12 без DNS; повтор після чекання мережі мусить
+        # прийти в ту саму розмову (--conversation), у ту саму копію, з незакоміченим на місці й догонкою, а не нарядом.
+        mark = os.path.join(STATE, 'network_first')
+        if not os.path.exists(mark):
+            commit('робота/м.txt'); open('робота/незакомічене.txt', 'w').write('x')
+            open(mark, 'w').write(json.dumps([conv, os.getcwd()]))
+            return 'ERROR', '', 'There was a network issue connecting to the server, please try again.'
+        first_conv, first_cwd = json.loads(open(mark).read())
+        why = [w for w, bad in (('нова розмова', opt('--conversation') != first_conv), ('інша копія', os.getcwd() != first_cwd),
+                                ('незакомічене зникло', not os.path.exists('робота/незакомічене.txt')), ('наряд замість догонки', 'обрив мережі' not in prompt)) if bad]
+        if why:
+            return 'SUCCESS', 'ЗАБЛОКОВАНО: ' + ', '.join(why), ''
+        commit('робота/незакомічене.txt'); return 'SUCCESS', done(), ''
     if SC == 'nothing':
         return 'SUCCESS', 'ЗАБЛОКОВАНО: нема доступу', ''
     if SC == 'print_timeout':

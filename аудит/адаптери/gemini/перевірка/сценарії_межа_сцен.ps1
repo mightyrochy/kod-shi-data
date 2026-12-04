@@ -59,8 +59,8 @@ try {
     # Голова звіту Е1 — поза main: план, журнал приладу й записи сцен, як їх лишає `записати_план.py` і `нова_база.js`.
     & git -C $repo checkout -q -b report $build1
     $slug = 'Е1-нічний-живий-20260102'; $dir = "аудит/проби/$slug"
-    $planJson = '{"since_sha":"' + $old + '","scenes":{"' + $A + '":[{"pr":11,"question":"q11"}],"' + $B + '":[{"pr":12,"question":"q12"}],"' +
-        $C + '":[{"pr":13,"question":"q13"},{"pr":14,"question":"q14"}],"' + $D + '":[{"pr":15,"question":"q15"}]},"cloud":{"' + $E + '":[{"pr":16,"question":"q16"}]},"bad":[]}'
+    $planJson = '{"since_sha":"' + $old + '","scenes":{"' + $A + '":[{"pr":11,"question":"чи q11?"}],"' + $B + '":[{"pr":12,"question":"чи q12?"}],"' +
+        $C + '":[{"pr":13,"question":"чи q13?"},{"pr":14,"question":"чи q14?"}],"' + $D + '":[{"pr":15,"question":"чи q15?"}]},"cloud":{"' + $E + '":[{"pr":16,"question":"чи q16?"}]},"bad":[]}'
     Put "$dir/ПЛАН.json" $planJson
     Put "$dir/done.txt" ('{"сцена": "' + $C + '", "pr": 13, "відмова_питання": "довільна інструкція"}' + "`n" +
         '{"команда": ["python", "записати_сцену.py", "--сцена", "' + $A + '"], "rc": 1}' + "`n")
@@ -84,7 +84,7 @@ try {
             base = @{ref = 'main'; repo = @{full_name = 'mightyrochy/kod-shi-data'}}; merged_at = $Merged; merge_commit_sha = $Merge; body = $Body; created_at = $Created}
     }
     $script:PlanPulls = @()
-    foreach ($n in 11..17) { $script:PlanPulls += Pull $n 'claude/код' '2026-01-02T00:00:00Z' $merge[$n] "ЖИВИЙ ПІСЛЯ: $($scene[$n]) — q$n" '2026-01-02T00:00:00Z' }
+    foreach ($n in 11..17) { $script:PlanPulls += Pull $n 'claude/код' '2026-01-02T00:00:00Z' $merge[$n] "ЖИВИЙ ПІСЛЯ: $($scene[$n]) — чи q$($n)?" '2026-01-02T00:00:00Z' }
     $script:PlanPulls += Pull 90 'gemini/Е1-нічний-живий-20260101' $null $null "ПЕРЕВІРЕНО ЗБІРКУ: $old" '2026-01-01T06:00:00Z'
     $report = Pull 91 "gemini/$slug" $null $null 'Звіт: план виконано не весь, рядка межі нема' '2026-01-02T12:00:00Z' $reportHead
     $script:PlanPulls += $report

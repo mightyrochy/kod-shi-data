@@ -135,8 +135,8 @@ try {
             $res = Invoke-Agent $m $script:Head 'той самий наряд' $tmp $sel
             Check 'правильний звіт не викликає додаткового ходу' ($script:Turns -eq 1 -and $res.Code -ceq 'DONE')
         }
-        Scenario '4 оновлення й автоперевірка' {
-            foreach ($branch in @('gemini/проба',('gemini/автоперевірка-91-' + $script:Head),'gemini/перевірка-91')) {
+        Scenario '4 оновлення й перевірка' {
+            foreach ($branch in @('gemini/проба','gemini/pachka-91','gemini/перевірка-91')) {
                 foreach ($existing in @($false,$true)) {
                     $script:Existing = @()
                     if ($existing) { $script:Existing = @([pscustomobject]@{number=91;user=@{login='mightyrochy'};head=@{ref=$branch;repo=@{full_name=$GitHubRepo}};base=@{ref='main';repo=@{full_name=$GitHubRepo}}}) }
@@ -156,14 +156,6 @@ try {
             Complete-EngineDrafts
             Check 'збій API лишає запит для повтору' (@(Get-ChildItem "$WorkDir/drafts/*.json").Count -eq 1)
             $script:ApiFail=$false; Complete-EngineDrafts
-            Import-Functions 'queue_lanes.ps1' @('Add-AutoTaskContext','ConvertTo-Marker','Get-Lane')
-            $script:QueuePrefix = 'refs/remotes/origin/gemini-queue/'
-            function Get-AutoReviewInput { '{}' }
-            foreach ($slug in @(('автоперевірка-91-' + $script:Head),'перевірка-91')) {
-                $marker = ConvertTo-Marker ("$script:QueuePrefix$slug/gpt-6.1-terra-high/1/p1`t$script:Head`t1")
-                $text = Add-AutoTaskContext $marker.Slug 'наряд' $marker.Sha $marker.Model
-                Check "${slug}: модель позначки є в тексті перед запуском" ($marker.Valid -and $text.Contains('Модель перевірки: `gpt-6.1-terra-high`'))
-            }
             $workflow = [IO.File]::ReadAllText((Join-Path $SourceDir '../../../.github/workflows/obhortka.yml'),$utf)
             Check 'стенд підключено в матрицю CI рівно раз' ([regex]::Matches($workflow,"'сценарії_живий_до_pr.ps1'").Count -eq 1)
         }
@@ -234,7 +226,7 @@ try {
             Check 'PATCH читає чинне тіло окремим GET' ($script:Reads.Count -eq 1 -and $script:Reads[0] -ceq "repos/$GitHubRepo/pulls/91")
             Check 'новий звіт збережено, старий звіт не повертається' ($sent.Contains($script:Body) -and -not $sent.Contains('Попередній звіт'))
             $other = 'ЖИВИЙ ПІСЛЯ: ж4_робота_стримано — друге питання → повне → main → краще'
-            foreach ($branch in @('gemini/проба',('gemini/автоперевірка-91-' + $script:Head),'gemini/перевірка-91')) {
+            foreach ($branch in @('gemini/проба','gemini/pachka-91','gemini/перевірка-91')) {
                 $script:Existing[0].head.ref=$branch
                 $script:CurrentBody="$valid`n`n$other"
                 $script:Body=$valid; $script:Calls=@()
@@ -280,9 +272,9 @@ try {
                     if ($publisherVars -cnotcontains $var) { $missing += "$name→$var" }
                 }
             }
-            Check "імпортовано $($names.Count) функцій, читань змінних $read, не задано в публікаторі: $($missing -join ', ')" ($names.Count -eq 9 -and $read -gt 0 -and -not $missing.Count)
+            Check "імпортовано $($names.Count) функцій, читань змінних $read, не задано в публікаторі: $($missing -join ', ')" ($names.Count -eq 5 -and $read -gt 0 -and -not $missing.Count)
             $default = [regex]::Match([IO.File]::ReadAllText((Join-Path $SourceDir 'queue_lanes.ps1'), $utf), "(?m)^Set-RemoteRoot '([^']+)'").Groups[1].Value
-            Check 'корінь посилань публікатора — той самий, що за замовчуванням у queue_lanes.ps1' ($default -and $script:RemoteRoot -ceq $default -and $script:QueuePrefix -ceq "$default/gemini-queue/")
+            Check 'корінь посилань публікатора — той самий, що за замовчуванням у queue_lanes.ps1' ($default -and $script:RemoteRoot -ceq $default)
         }
     }
 } finally {

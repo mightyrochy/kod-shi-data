@@ -16,7 +16,7 @@ import outfit as У
 import brief as Б
 import пакет_моделі as ПМ
 import дріт_моделі as Д
-import pipeline as КОНВЕЄР
+import перевірка_образу as КОНВЕЄР
 
 
 def повтор():

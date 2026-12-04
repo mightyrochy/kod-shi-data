@@ -1,0 +1,27 @@
+{
+ "версія": 1,
+ "запит": {
+  "model": "qwen/qwen3.5-9b",
+  "max_tokens": 4000,
+  "messages": [
+   {
+    "role": "user",
+    "content": [
+     {
+      "type": "text",
+      "text": "{\"task\": {\"role\": \"You read the description of an outfit and list its items as data.\", \"rules\": [\"One object per item — garment, shoes, bag, accessory, jewelry — in the order of the description, with its words and hex.\", \"One item carries one thing — of two alternatives list the first; a note in brackets is not an item.\", \"Slot \\\"accessory\\\" is for an item no other slot fits.\", \"\\\"is_outfit\\\" says whether the description is an outfit: no — when in place of items it has a refusal, a question or a note.\"], \"limits\": [\"Rely only on the input: do not invent what it does not contain.\", \"The answer is one JSON object following \\\"answer_schema\\\", without explanations and without ```.\"], \"language\": \"English\", \"answer\": \"ITEM_LIST\", \"answer_schema\": {\"is_outfit\": \"yes|no\", \"items\": [{\"name\": \"<what the item is>\", \"details\": \"<its cut, length and fabric>\", \"slot\": \"top|bottom|dress|set|outerwear|shoes|bag|scarf|headwear|belt|tights|socks|jewelry|earrings|collar_necklace|necklace|brooch|bracelet|ring|glasses|gloves|watch|swimwear|underwear|accessory\", \"color_hex\": \"<#rrggbb or null>\", \"worn\": \"<true, or false when the description says the outfit goes without it>\"}]}, \"input\": [\"\\\"description\\\" — the outfit description\"]}, \"description\": \"Heavy wool coat, tailored single-breasted cut, knee length, charcoal gray (#36454F), dense felt.\\nCashmere turtleneck sweater, relaxed but structured fit, hip length, cream (#FFFDD0), soft fine knit.\\nHigh-waisted wide-leg trousers, fluid drape, ankle length with a slight break, slate blue (#6A7985), heavy crepe.\\nLeather Chelsea boots, mid-calf shaft, almond toe, oxblood red (#540A1D), smooth calfskin.\\nGold hoop earrings and a delicate chain necklace to add warmth against the cool palette.\\n\\nThis outfit works by creating a sophisticated contrast between the substantial, protective textures of the winter coat and trousers and the softness of the cashmere top, keeping the focus on elegance rather than specific body zones. The neutral base of charcoal and cream provides a calm backdrop that allows the deep slate blue and oxblood accents to draw the eye upward toward the face and neckline without overwhelming the silhouette. Designed for cool weather movement, the wide-leg cut ensures comfort and grace while the structured coat adds necessary warmth and formality for an unknown but likely professional or semi-formal occasion.\"}"
+     }
+    ]
+   }
+  ],
+  "temperature": 1
+ },
+ "відповідь": {
+  "status": 200,
+  "contentType": "application/json",
+  "headers": {
+   "x-model": "qwen/qwen3.5-9b"
+  },
+  "body": "{\"content\":[{\"type\":\"text\",\"text\":\"{\\n  \\\"is_outfit\\\": \\\"yes\\\",\\n  \\\"items\\\": [\\n    {\\n      \\\"name\\\": \\\"Heavy wool coat\\\",\\n      \\\"details\\\": \\\"tailored single-breasted cut, knee length, dense felt\\\",\\n      \\\"slot\\\": \\\"outerwear\\\",\\n      \\\"color_hex\\\": \\\"#36454F\\\",\\n      \\\"worn\\\": true\\n    },\\n    {\\n      \\\"name\\\": \\\"Cashmere turtleneck sweater\\\",\\n      \\\"details\\\": \\\"relaxed but structured fit, hip length, soft fine knit\\\",\\n      \\\"slot\\\": \\\"top\\\",\\n      \\\"color_hex\\\": \\\"#FFFDD0\\\",\\n      \\\"worn\\\": true\\n    },\\n    {\\n      \\\"name\\\": \\\"High-waisted wide-leg trousers\\\",\\n      \\\"details\\\": \\\"fluid drape, ankle length with a slight break, heavy crepe\\\",\\n      \\\"slot\\\": \\\"bottom\\\",\\n      \\\"color_hex\\\": \\\"#6A7985\\\",\\n      \\\"worn\\\": true\\n    },\\n    {\\n      \\\"name\\\": \\\"Leather Chelsea boots\\\",\\n      \\\"details\\\": \\\"mid-calf shaft, almond toe, smooth calfskin\\\",\\n      \\\"slot\\\": \\\"shoes\\\",\\n      \\\"color_hex\\\": \\\"#540A1D\\\",\\n      \\\"worn\\\": true\\n    },\\n    {\\n      \\\"name\\\": \\\"Gold hoop earrings and a delicate chain necklace\\\",\\n      \\\"details\\\": \\\"\\\",\\n      \\\"slot\\\": \\\"jewelry\\\",\\n      \\\"color_hex\\\": null,\\n      \\\"worn\\\": true\\n    }\\n  ]\\n}\"}],\"usage\":{\"input_tokens\":602,\"output_tokens\":339},\"stop_reason\":\"end_turn\"}"
+ }
+}

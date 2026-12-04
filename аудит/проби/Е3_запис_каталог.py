@@ -8,7 +8,7 @@ def головна():
     # Запуск: python аудит/проби/Е3_запис_каталог.py [--до <SHA>]
     os.chdir(Path(__file__).resolve().parents[2] / 'джерела')
     sys.path.insert(0, str(Path.cwd()))
-    import feed as Ф, pipeline as П, пакет_моделі as М, дріт_моделі as Д, каталог_коди as К
+    import feed as Ф, пакет_моделі as М, дріт_моделі as Д, каталог_коди as К, пакет_моделі as П
     тека = Path(os.environ['TEMP'])
     кеш = тека / 'е3-каталог.pickle.gz'
     if not кеш.exists():

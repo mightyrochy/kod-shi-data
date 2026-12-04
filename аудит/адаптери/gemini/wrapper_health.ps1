@@ -145,6 +145,21 @@ function Add-HealthException($Exception) {
     }
 }
 
+function Test-NetworkFailure([string]$Text) {
+    <# Чи текст збою зовнішньої програми каже про обрив мережі: одне поняття для рушіїв (Get-ErrorCode gemini_run.ps1 і
+    claude_run.ps1) і ланцюга (Get-ChainCause). Ознаки — сталі рядки транспорту, не слова моделі: коди ОС Node (claude:
+    ENOTFOUND, EAI_AGAIN, ECONNREFUSED, ECONNRESET, ETIMEDOUT, «Can't reach the API server»); Go net/http (agy, gh):
+    dial tcp, no such host, i/o timeout, TLS handshake timeout, connection reset by peer, connection refused; agy — «There was a network
+    issue connecting to the server» (результат прогону 01.12 при зниклому DNS); git/libcurl — Could not resolve host,
+    Failed to connect to, Could not connect to server, Connection timed out, Recv/Send failure: Connection was reset.
+    Голої форми url.Error `<метод> "<адреса>": …` нема: Go загортає в неї й збій токена (oauth2: cannot fetch token, invalid_grant) — це вхід.
+    Звіряють раніше за слова квоти: `/usage` agy без мережі друкує «retrieving quota summary … Post "https://…": dial tcp». #>
+    $Text -cmatch ('ENOTFOUND|EAI_AGAIN|ECONNREFUSED|ECONNRESET|ETIMEDOUT|Can''t reach the API server|network issue connecting|' +
+        'dial tcp|no such host|i/o timeout|TLS handshake timeout|' +
+        'connection reset by peer|connection refused|Could not resolve host|Failed to connect to |Could not connect to server|' +
+        'Connection timed out|(?:Recv|Send) failure: Connection was reset')
+}
+
 function Invoke-HealthBeat {
     <# Серцебиття планувальника під час очікування; процеси нарядів не підміняють його свіжість. #>
     if ($null -eq $script:HeartbeatAction -or $script:HeartbeatBusy -or ([datetime]::UtcNow - $script:LastHealthBeat).TotalSeconds -lt 60) { return }
@@ -163,21 +178,13 @@ function Add-FinishedMarker([string]$Dir, [string]$Name, [string]$Sha) {
     Write-FileAtomic (Join-Path $Dir ((Get-Sha256Hex "$Name $Sha") + '.txt')) "$Name $Sha"
 }
 
-function Test-OldChainMarker($M) {
-    <# Позначка автоперевірки в тій формі, яку ставив ланцюг обгортки (`/p2` без `gpu` і строку): ланцюг її
-    більше не ставить (слово власника 08.11 15:47) — лишилися давні, і їх смуги не беруть. Позначка диспетчера має іншу умову
-    (p0, p1, строк): коміт, на який вказує позначка, автора не лишає — це `main` на мить постановки в обох. #>
-    $M.Slug -cmatch '^автоперевірка-[1-9][0-9]{0,8}-[0-9a-f]{40}$' -and $M.Cond -ceq 'p2'
-}
-
 function Test-ReviewBranch([string]$Branch) {
     <# Звіти перевірки й пачки вже містять вердикт і не породжують рекурсії: кирилицею й латинкою (avtoperevirka-,
     perevirka-), зокрема нова форма `<рушій>/перевірка-<ДДММ>-<N>`. #>
     $Branch -cmatch '/(?:авто(?:перевірка|живий)-|перевірка-|avtoperevirka-|perevirka-|pachka-|Е1-нічний-живий-)'
 }
 
-# Група квоти agy для моделі — одне джерело для смуги (gemini_run.ps1: чекання QUOTA0_<група>, pools.json) і ланцюга
-# (wrapper_chain.ps1: рецензент за групою саме обраної моделі).
+# Група квоти agy для моделі — одне джерело для смуг (gemini_run.ps1: чекання QUOTA0_<група>, pools.json; claude_run.ps1).
 # Родини моделей: група /usage без власних слів («Gemini Models», «Claude and GPT models») — спільна для родини.
 $script:Families = @('gemini', 'claude', 'gpt')
 

@@ -7,7 +7,7 @@
 import sys, os
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..", "джерела"))
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__))); sys.argv = ["проба"]
-import проба_правила as ПП, pipeline as PL, знахідка as ЗН
+import проба_правила as ПП, знахідка as ЗН, суд_від_моделі as PL
 F, T = ПП._особа(), ПП._тіло()
 КАТ = [dict(id="c1", слот="верх", назва="Блуза в леопард", hex="#8a7f74", візерунок="анімалістичний", масштаб_відн=0.10),
        dict(id="c2", слот="низ", назва="Штани в смужку", hex="#5b4e4d", візерунок="смужка", масштаб_відн=0.30),

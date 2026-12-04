@@ -91,7 +91,7 @@ $script:LastStatus = [datetime]::MinValue
 $script:FreshBoot = $false
 $script:Limits = $null
 $script:Workers = $null
-$script:MarkerRx = '^gemini-queue/[\p{L}\p{Nd}._-]{1,80}/[a-z0-9][a-z0-9.-]{1,63}/[1-9][0-9]{0,2}(?:/(?:p[0-9]|d20[0-9]{10}|gpu)(?:-(?:p[0-9]|d20[0-9]{10}|gpu)){0,2})?$'
+$script:MarkerRx = '^gemini-queue/[\p{L}\p{Nd}._-]{1,80}/[a-z0-9][a-z0-9.-]{1,63}/[1-9][0-9]{0,2}(?:/(?:p[0-9]|d20[0-9]{10}|gpu|s1)(?:-(?:p[0-9]|d20[0-9]{10}|gpu|s1)){0,3})?$'
 $script:UtcRx = '^\d{4}-\d\d-\d\dT\d\d:\d\d:\d\dZ$'
 $script:GpuBeat = $null  # знімок такту й живлення з останнього стану (Get-GpuStateLines) для heartbeat
 
@@ -1217,6 +1217,8 @@ function Get-ClaudeNoReportLines {
 
 function Get-ErrorCode([string]$Text) {
     if ($Text -match 'issue with the selected model|unrecognized_model|model_not_found|not_found_error.{0,80}model') { return 'MODEL_INVALID' }
+    # Обрив мережі — раніше за вхід і квоту: одне поняття для всіх рушіїв (Test-NetworkFailure, wrapper_health.ps1).
+    if (Test-NetworkFailure $Text) { return 'NETWORK' }
     if ($Text -match 'Not logged in|/login|authentication_error|Invalid API key|OAuth token|\b401\b') {
         # Без вузла оновлення входу (EngineAuthHosts: claude — platform.claude.com) claude не оновить токен і просить вхід так
         # само, як за справжнього виходу з акаунта: AUTH лише коли цей вузол досяжний просто зараз.
@@ -1224,7 +1226,6 @@ function Get-ErrorCode([string]$Text) {
         return 'AUTH'
     }
     if ($Text -match 'usage limit|hit your limit|limit reached|rate.?limit|rate_limit_error|\b429\b|quota|overloaded_error') { return 'QUOTA' }
-    if ($Text -match "ENOTFOUND|EAI_AGAIN|ECONNREFUSED|ECONNRESET|ETIMEDOUT|Can't reach the API server") { return 'NETWORK' }
     'EXIT'
 }
 
@@ -1410,14 +1411,11 @@ function Invoke-Task($M, $Job) {
     if (-not $main -or (Invoke-Git @('merge-base', '--is-ancestor', $M.Sha, $main) -AllowFail).Code -ne 0) { return (Complete-Task $M $statePath $id 'NOT_ON_MAIN') }
     if (-not (Test-TaskFile $M.Sha $taskPath)) { return (Complete-Task $M $statePath $id 'NO_TASK_FILE') }
     if ($M.Claude -notmatch $script:ModelPattern) { return (Complete-Task $M $statePath $id 'MODEL_INVALID') }
-    $review = Get-AutoReviewState $M.Slug
-    if ($review -eq 'REVIEW_API') { Enter-ReviewWait $M; return }
-    if ($review -ne 'LIVE') { return (Complete-Task $M $statePath $id $review) }
     $exe = Find-Exe $ClaudeExe
     if (-not $exe) { return (Complete-Task $M $statePath $id 'ENGINE_MISSING') }
-    try { $taskText = Add-AutoTaskContext $M.Slug ((Invoke-Git @('cat-file', 'blob', "$($M.Sha):$taskPath")).Out) $M.Sha $M.Model }
+    try { $taskText = Add-AutoTaskContext $M.Slug ((Invoke-Git @('cat-file', 'blob', "$($M.Sha):$taskPath")).Out) $M.Sha ([string](Get-JsonProp $M 'Cond')) }
     catch {
-        # Збій контексту (план живого, вхід автоперевірки): чекання з лічильником; на межі — PLAN_FAILED, що будить диспетчера.
+        # Збій контексту (план живого): чекання з лічильником; на межі — PLAN_FAILED, що будить диспетчера.
         if (Enter-PlanWait $M $_.Exception.Message) { Remove-Claim $statePath; return }
         try { Add-Note (Join-Path $GeminiOutDir 'blocked-reasons.json') "claude/$($M.Slug)" ('PLAN_FAILED: ' + (Get-PlanFailReason $_.Exception.Message)) } catch { Write-Log "причина PLAN_FAILED не записана: $($_.Exception.Message)" }
         return (Complete-Task $M $statePath $id 'PLAN_FAILED')
@@ -1434,7 +1432,7 @@ function Invoke-Task($M, $Job) {
     }
     $runDir = Join-Path (Join-Path $WorkDir 'runs') $id
     [void](New-Item -ItemType Directory -Force -Path $runDir)
-    # Копія задачі — лише після звірки голови: мертва позначка її не отримує; після звіту — геть.
+    # Копія задачі; після звіту — геть.
     try {
         $taskDir = Get-TaskCopyDir $id
         [void](New-TaskCopy $taskDir "$script:RemoteRoot/main" $taskText)
@@ -1501,10 +1499,10 @@ function Invoke-ClaudeTask($M, $Job, [string]$Exe, [string]$TaskText, [string]$C
     Complete-Task $M $statePath $id 'NO_REPORT'
 }
 
-# Обрив мережі (світло зникло разом із роутером): спроба не спалена, та сама позначка почнеться знову з гілки наряду.
-# Без мережі прохід обривається на git fetch, тож під час відключення повторів нема. Понад MaxRetakes — кінець NETWORK.
+# Обрив мережі (світло зникло разом із роутером): чекання Set-NetworkWait, та сама позначка почнеться знову з гілки наряду
+# (claude пушить сам). Понад MaxRetakes — кінець NETWORK.
 function Enter-ClaudeNetworkWait($M, [string]$Id) {
-    $n = Set-MarkerWait $M ([DateTimeOffset]::UtcNow.ToUnixTimeSeconds() + 300) @{ retake = $true; group = 'NETWORK' }
+    $n = Set-NetworkWait $M
     if ($null -eq $n) { return $false }
     [void](Add-Line "GEMINI ОБГОРТКА: ЗАБЛОКОВАНО claude/$($M.Slug) NETWORK_WAIT")
     $runDir = Join-Path (Join-Path $WorkDir 'runs') $Id

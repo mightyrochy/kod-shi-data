@@ -1,12 +1,12 @@
 # Самозлиття документа й коду (ядро, «Документ без коду»; договір диспетчера, «Злиття»).
-# Після CI, рецензії, відповіді в треді, зняття чернетки або мітки «злити» прилад з main обходить відкриті PR до main.
+# Після CI, рецензії, відповіді в треді, зняття чернетки чи за розкладом прилад з main обходить відкриті PR до main.
 # Спільне: автор mightyrochy, гілка цього репозиторію (крім copilot/…), PR готовий до рецензії, перевірки SHA голови
 # завершені з success/skipped. Документ зливається за переліком шляхів. Код поза закритими місцями зливається після
 # розбору тредів ботів, щойно на цьому SHA є рецензія Codex чи Copilot або спливло 30 хв від пізнішого зі старту
 # першого CI цієї голови й останнього виходу з чернетки. Причина відмови — у підсумку job.
-# Мітка «злити» від mightyrochy, зафіксована на зеленому SHA, лишає диспетчерові шлях злиття коду. Нова голова робить
-# мітку застарілою (дошка 17101). «Рішення» і «злиття» беруть лише прилад з main; рецензії, треди й файли PR — з API.
-# Події рецензій приходять з окремого сигналу без checkout і прав. Дані цього запуску лише будять рішення.
+# Мітку «злити» від mightyrochy прилад звіряє з хронологією PR і журналом змін гілки GitHub. Нова голова робить
+# мітку застарілою (дошка 17101). «Рішення» і «злиття» беруть лише прилад з main; дані PR — з API.
+# Рецензії будять рішення окремим сигналом без checkout. Постановку мітки підхоплює наступний обхід.
 # Кожні 15 хвилин також перевіряємо закриті треди й голови, для яких міг сплинути час очікування рецензії.
 # Злиття — squash з очікуваним SHA. Злиття токеном CI не будить push, тож крок сам викликає zbirka.yml з main до
 # злиття (pered) і комітом злиття (pislia); для коду — повний шлях (kod: true).
@@ -16,9 +16,6 @@ on:
   workflow_run:
     workflows: [збірка показу, рядок ЖИВИЙ ПІСЛЯ у тілі PR, стенди обгортки, рецензія для самозлиття]
     types: [completed]
-  pull_request_target:
-    branches: [main]
-    types: [labeled, ready_for_review]
   schedule:
     - cron: '7,22,37,52 * * * *'
 
@@ -36,33 +33,14 @@ permissions: {}
 # `рішення` пропущено умовою, решту — за `needs`.
 
 jobs:
-  # Фіксація мітки на SHA голови (дошка 17101, доробка #4718): у момент `labeled` (сніпшот події — голова саме тоді)
-  # ставимо на цей SHA статус; прилад вважає мітку чинною, лише коли такий статус є на ПОТОЧНІЙ голові. Новий коміт —
-  # іншого SHA статуса нема, мітка стара; дат коміту й запусків CI мітка не звіряє. Єдиний запис — статус коміту й лише
-  # коли мітку поставив `mightyrochy`; коду PR job не бере (нема checkout), значення йдуть через env.
-  # Job іде завжди, а умова — на кроці: пропущений job пропускав би залежні `рішення`, `злиття` й `збірку` (неявний
-  # `success()` переносить пропуск предка далі ланцюгом; доробка #4718), і документи без мітки не зливались би.
-  mitka:
-    name: мітка
-    permissions:
-      statuses: write
-    runs-on: ubuntu-latest
-    timeout-minutes: 5
-    steps:
-      - name: статус «мітка» на SHA голови
-        if: github.event_name == 'pull_request_target' && github.event.label.name == 'злити' && github.event.sender.login == 'mightyrochy'
-        env:
-          GH_TOKEN: ${{ github.token }}
-          REPO: ${{ github.repository }}
-          SHA: ${{ github.event.pull_request.head.sha }}
-        run: |
-          gh api -X POST "repos/$REPO/statuses/$SHA" -f state=success \
-            -f context='самозлиття: мітка «злити»' -f description='мітка поставлена на цю голову'
-
   rishennia:
     name: рішення
-    needs: mitka
-    if: github.event.workflow_run.event == 'pull_request' || github.event.workflow_run.event == 'pull_request_review' || github.event.workflow_run.event == 'pull_request_review_comment' || (github.event_name == 'pull_request_target' && github.event.label.name == 'злити') || github.event.action == 'ready_for_review' || github.event_name == 'schedule'
+    # `ready_for_review` будить цей job через завершення `zhyvyi-ryadok.yml` (подія `pull_request`).
+    if: >-
+      github.event_name == 'schedule' ||
+      github.event.workflow_run.event == 'pull_request' ||
+      github.event.workflow_run.event == 'pull_request_review' ||
+      github.event.workflow_run.event == 'pull_request_review_comment'
     permissions:
       contents: read
       pull-requests: read
@@ -84,6 +62,7 @@ jobs:
           persist-credentials: false
           sparse-checkout: |
             джерела/прилади/документ_без_коду.py
+            джерела/прилади/справжній_виклик.py
             джерела/прилади/запуск_python.py
           sparse-checkout-cone-mode: false
 
@@ -100,6 +79,7 @@ jobs:
     permissions:
       contents: write
       pull-requests: write
+      issues: read
     concurrency:
       group: самозлиття-документа
       cancel-in-progress: false
@@ -117,6 +97,7 @@ jobs:
           persist-credentials: false
           sparse-checkout: |
             джерела/прилади/документ_без_коду.py
+            джерела/прилади/справжній_виклик.py
             джерела/прилади/запуск_python.py
           sparse-checkout-cone-mode: false
 

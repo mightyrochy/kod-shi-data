@@ -24,49 +24,13 @@ function Check-Record([string]$Name, [string]$Path, [string]$Code, [string]$Type
     if (-not $records.Count) { return }
     $r = $records[-1]; $item = Get-Item -LiteralPath $Path -Force; $acl = Get-Acl -LiteralPath $Path
     Check "$Name — тип, власник, ACL, час запису й UTC" ($r.object_type -ceq $Type -and $r.owner -ceq $acl.Owner -and $r.acl -ceq $acl.Sddl -and $r.last_write_utc -ceq $item.LastWriteTimeUtc.ToString('o') -and $r.utc -cmatch '^20[0-9]{2}-.*Z$')
-    Check "$Name — повний виняток і стек" ($r.exception.Contains($Kind) -and $r.script_stack -cmatch 'at (Get-MarkerState|Get-Line),' -and [bool]$r.position)
+    Check "$Name — повний виняток і стек" ($r.exception.Contains($Kind) -and $r.script_stack -cmatch 'at Get-Line,' -and [bool]$r.position)
     Check "$Name — метадані прочитано" (@($r.metadata_errors).Count -eq 0)
 }
 try {
     . (Join-Path $SourceDir 'gemini_publish.ps1') -WorkDir "$tmp/pub" -OutDir "$tmp/out" -OutboxDir "$tmp/outbox" -UpdateRoot "$tmp/update"
     $GeminiRunsDir = "$tmp/gemini-runs"
-    foreach ($dir in @($WorkDir, $OutDir, $OutboxDir, "$WorkDir/seen", "$OutDir/marker-state", "$tmp/claude-run/state")) { [void][IO.Directory]::CreateDirectory($dir) }
-    Write-FileAtomic "$OutDir/marker-state/ready" '1'
-    $sha = 'a' * 40
-    $script:MarkerLine = ''
-    function Invoke-Git { [pscustomobject]@{Code=0;Out=$script:MarkerLine} }
-    foreach ($case in @(
-        @{name='зайнятий файл Claude';model='cc-claude-sonnet-5-5-medium';dir="$tmp/claude-run/state";directory=$false},
-        @{name='зайнятий файл Gemini';model='gpt-6.1-sol-high';dir="$OutDir/marker-state";directory=$false},
-        @{name='тека замість файла Claude';model='cc-claude-sonnet-5-5-medium';dir="$tmp/claude-run/state";directory=$true},
-        @{name='тека замість файла Gemini';model='gpt-6.1-sol-high';dir="$OutDir/marker-state";directory=$true}
-    )) {
-        $ref = "gemini-queue/діагностика/$($case.model)/$(if ($case.directory) {2} else {1})"
-        $script:MarkerLine = "$sha`trefs/heads/$ref"
-        $path = Join-Path $case.dir ((Get-Sha256Hex "refs/remotes/origin/$ref $sha") + '.txt')
-        $lock = $null
-        if ($case.directory) { [void][IO.Directory]::CreateDirectory($path) }
-        else { [IO.File]::WriteAllText($path, 'DONE', $utf); $lock = [IO.File]::Open($path, 'Open', 'ReadWrite', 'None') }
-        try {
-            $markers = @(Get-ChainMarkers 'діагностика')
-            Check "$($case.name) — збирач завершився, стан UNKNOWN" ($markers.Count -eq 1 -and $markers[0].Kind -ceq 'UNKNOWN')
-            $kind = $(if ($case.directory) {'UnauthorizedAccessException'} else {'IOException'})
-            $type = $(if ($case.directory) {'directory'} else {'file'})
-            Check-Record $case.name $path 'CHAIN_FAILED' $type $kind
-            $lines = @(Get-ChildItem -LiteralPath $OutboxDir -File | ForEach-Object { [IO.File]::ReadAllText($_.FullName, $utf).Trim() })
-            $suffix = ' ШЛЯХ ' + (ConvertTo-Json -InputObject $path -Compress)
-            $matching = @($lines | Where-Object { $_ -clike 'GEMINI ОБГОРТКА: ЛАНЦЮГ CHAIN_FAILED *' })
-            Check "$($case.name) — один вихідний рядок на код і місце незалежно від шляху" ($matching.Count -eq 1 -and $matching[0] -notmatch '[\r\n]' -and $matching[0] -notmatch 'at Get-MarkerState' -and $matching[0].Contains(' ШЛЯХ '))
-            if ($matching.Count) {
-                $out = @(Get-ChildItem -LiteralPath $OutboxDir -File | Where-Object { [IO.File]::ReadAllText($_.FullName, $utf).Trim() -ceq $matching[0] })[0]
-                $accepted = Read-OutboxFile $out.FullName
-                Check "$($case.name) — публікатор приймає створений файл вихідних" ($accepted[1] -ceq '')
-            }
-            $before = @(Records).Count
-            [void]@(Get-ChainMarkers 'діагностика')
-            Check "$($case.name) — приглушений повтор теж у журналі" (@(Records).Count -eq $before + 1)
-        } finally { if ($null -ne $lock) { $lock.Dispose() } }
-    }
+    foreach ($dir in @($WorkDir, $OutDir, $OutboxDir, "$WorkDir/seen")) { [void][IO.Directory]::CreateDirectory($dir) }
     $id = '20261105-000000-123456789abc'; $path = Join-Path $OutDir ($id + '.json')
     [IO.File]::WriteAllText($path, '{}', $utf)
     $lock = [IO.File]::Open($path, 'Open', 'ReadWrite', 'None')
@@ -131,7 +95,8 @@ try {
     [void](Fail-ChainApi ([pscustomobject]@{Code=1;Out='';Err=$live}))
     $rec = @(Records)[-1]; $lines = @(Chain-Lines)
     Check 'CHAIN_API: живий stderr (TLS handshake timeout) — журнал повний, рядок «мережа» без адреси' ($rec.exit_code -eq 1 -and $rec.stderr -ceq $live -and $lines.Count -eq 1 -and $lines[0] -ceq 'GEMINI ОБГОРТКА: ЛАНЦЮГ CHAIN_API мережа' -and (Test-OutboxLine $lines[0]) -ceq '')
-    foreach ($go in @('dial tcp 140.82.121.6:443: i/o timeout','read tcp 10.0.0.2:5000->140.82.121.6:443: connection reset by peer','dial tcp 127.0.0.1:443: connect: connection refused','dial tcp: lookup api.github.com: no such host')) {
+    # Живий stderr gh 03.12 (state-failures.jsonl, 23 із 24 CHAIN_API з 26.11): без «i/o timeout» — раніше рядок без ознаки.
+    foreach ($go in @('dial tcp 140.82.121.5:443: connectex: A connection attempt failed because the connected party did not properly respond after a period of time, or established connection failed because connected host has failed to respond.','dial tcp 140.82.121.6:443: i/o timeout','read tcp 10.0.0.2:5000->140.82.121.6:443: connection reset by peer','dial tcp 127.0.0.1:443: connect: connection refused','dial tcp: lookup api.github.com: no such host')) {
         Reset-ChainLines
         [void](Fail-ChainApi ([pscustomobject]@{Code=1;Out='';Err="Get `"$url`": $go"}))
         $lines = @(Chain-Lines)
@@ -165,17 +130,6 @@ try {
     Reset-ChainLines
     $secret = New-ChainFailure 'CHAIN_PUSH' ([pscustomobject]@{Code=128;Out='';Err="fatal: unable to access 'https://user:token123@github.com/o/r/': HTTP 502"})
     Check 'stderr у Data — адреса без входу' ($secret.Message -ceq 'CHAIN_PUSH' -and $secret.Data['ExitCode'] -eq 128 -and -not ([string]$secret.Data['Stderr']).Contains('token123') -and ([string]$secret.Data['Stderr']).Contains('https://github.com/o/r/'))
-    Reset-ChainLines
-    $head = 'b' * 40
-    $script:Native = [pscustomobject]@{Code=1;Out='';Err="gh: HTTP 502: Bad Gateway ($url)"}
-    try { [void](Invoke-ChainApi 'repos/o/r/pulls/12') } catch { $pullErr = $_ }
-    Write-ChainPullFailure $pullErr '12' $head
-    $lines = @(Chain-Lines)
-    Check 'один PR: рядок з HTTP 502, журнал із stderr, прохід не зупинено' ($lines.Count -eq 1 -and $lines[0] -ceq "GEMINI ОБГОРТКА: ЛАНЦЮГ CHAIN_API PR 12 $head HTTP 502" -and (Test-OutboxLine $lines[0]) -ceq '' -and @(Records)[-1].stderr.Contains('HTTP 502'))
-    $pushErr = New-ChainFailure 'CHAIN_PUSH' ([pscustomobject]@{Code=1;Out='';Err='rejected'})
-    $rethrown = $null
-    try { throw $pushErr } catch { try { Write-ChainPullFailure $_ '12' $head } catch { $rethrown = $_ } }
-    Check 'CHAIN_PUSH і CHAIN_REMOTE — як і раніше, перекидаються на весь прохід з причиною' ($null -ne $rethrown -and $rethrown.Exception.Message -ceq 'CHAIN_PUSH' -and $rethrown.Exception.Data['Stderr'] -ceq 'rejected')
 } catch { Check "виняток стенда: $($_.Exception.Message) $($_.ScriptStackTrace)" $false }
 finally {
     $resolved = [IO.Path]::GetFullPath($tmp)
