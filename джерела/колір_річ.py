@@ -258,7 +258,9 @@ def сім_я_точки(lab):
     if _ГОТОВІ["стан"] is None:
         таблиця_нейтралі()
     с = _ГОТОВІ["сім_ї"].get((float(lab[0]), float(lab[1]), float(lab[2])))
-    return с if с is not None else _КТ.сім_я_кольору(lab)[0]
+    if с is not None:
+        return _КТ.НЕ_ПЕВНИЙ if с == _КТ.НЕВІДОМО else с
+    return _КТ.код_сім_ї(lab)
 
 
 def навчити_сітку(кв, сітка, Ls, пари):
@@ -599,7 +601,8 @@ def сім_я_меж(x):
     if м is None:
         return None
     if не_вимір(x) is None:
-        return _КТ.код_сім_ї(точка_кольору(x))
+        lab = точка_кольору(x)
+        return сім_я_точки(lab) if lab is not None else _КТ.НЕВІДОМО
     if м not in _СІМ_Я_ВІКНА:
         _СІМ_Я_ВІКНА[м] = _сім_я_вікна(м)
     return _СІМ_Я_ВІКНА[м]
