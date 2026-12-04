@@ -1,12 +1,47 @@
 /* ── IndexedDB: вердикти + пристрій-id ──────────────────────────────────── */
+const СХОВИЩЕ_ПОКАЗУ_П = 'показ';
+const ВЕРСІЯ_СХОВИЩА_П = 3;
 let зʼєднанняДбП = null, відкриттяДбП = null;
+class ЗбійСховищаП extends Error {
+  constructor(вид, причина, ключ){
+    super(String(причина || вид), {cause: причина});
+    this.name = 'ЗбійСховищаП';
+    this.вид = вид;
+    this.ключ = ключ;
+  }
+}
+function збійВідкриттяДбП(e){
+  return new ЗбійСховищаП(e?.name === 'VersionError' ? 'storage_newer' : 'storage_open_failed', e);
+}
+function збійТранзакціїДбП(режим, e){
+  return new ЗбійСховищаП(режим === 'readwrite' ? 'storage_write_failed' : 'storage_read_failed', e);
+}
+function перевіритиЗаписКвП(ключ, запис, перевірка){
+  if (запис != null && !перевірка(запис)) throw new ЗбійСховищаП('storage_bad_record', new Error(ключ), ключ);
+  return запис;
+}
+const записКвЄОбʼєктомП = з => typeof з === 'object' && з !== null && !Array.isArray(з);
+function вилучитиЗаписКвП(ключ){
+  return дб().then(d => tx(d, 'кв', 'readwrite', s => s.delete(ключ)));
+}
+function вилучитиСховищеП(){
+  зʼєднанняДбП?.close();
+  return new Promise((рез, від)=>{
+    const з = indexedDB.deleteDatabase(СХОВИЩЕ_ПОКАЗУ_П);
+    з.onsuccess = рез;
+    з.onerror = ()=>від(з.error);
+    з.onblocked = ()=>від(new ЗбійСховищаП('storage_blocked', 'deleteDatabase: blocked'));
+  });
+}
 /* Повторно використовує зʼєднання й обʼєднує одночасні запити відкриття.
    Зміна версії закриває його для іншої вкладки; наступний виклик відкриє заново. */
 function дб(){
   if (зʼєднанняДбП) return Promise.resolve(зʼєднанняДбП);
   if (відкриттяДбП) return відкриттяДбП;
   const відкриття = new Promise((рез, від)=>{
-    const з = indexedDB.open('показ', 3);
+    let з, заблоковано = false;
+    try { з = indexedDB.open(СХОВИЩЕ_ПОКАЗУ_П, ВЕРСІЯ_СХОВИЩА_П); }
+    catch (e) { від(збійВідкриттяДбП(e)); return; }
     з.onupgradeneeded = е=>{
       const d = е.target.result;
       if (!d.objectStoreNames.contains('вердикти')) d.createObjectStore('вердикти',{autoIncrement:true});
@@ -19,9 +54,18 @@ function дб(){
          разом із паспортом, розмовою й вибором палітри; ключ — ід сценарію. */
       if (!d.objectStoreNames.contains('сценарії')) d.createObjectStore('сценарії');
     };
-    з.onblocked = ()=>console.warn('Відкриття сховища чекає закриття іншої вкладки');
+    з.onblocked = ()=>{
+      заблоковано = true;
+      від(new ЗбійСховищаП('storage_blocked', 'indexedDB.open: blocked'));
+    };
     з.onsuccess = ()=>{
       const d = з.result;
+      if (заблоковано) { d.close(); return; }
+      if (!d.objectStoreNames.contains('кв')) {
+        d.close();
+        від(new ЗбійСховищаП('storage_missing_profile_store', 'objectStore: кв'));
+        return;
+      }
       const забути = ()=>{ if (зʼєднанняДбП === d) зʼєднанняДбП = null; };
       const закрити = d.close.bind(d);
       d.close = ()=>{ забути(); закрити(); };
@@ -30,7 +74,7 @@ function дб(){
       зʼєднанняДбП = d;
       рез(d);
     };
-    з.onerror = ()=>від(з.error);
+    з.onerror = ()=>від(збійВідкриттяДбП(з.error));
   });
   відкриттяДбП = відкриття;
   відкриття.then(
@@ -43,29 +87,31 @@ function tx(d, ім, режим, дія){
   return new Promise((рез, від)=>{
     const журнал = ім === 'вердикти' && режим === 'readwrite';
     if (журнал) скинутиКешЖурналуП();
-    const t = d.transaction(журнал ? ['вердикти', 'кв'] : ім, режим), s = t.objectStore(ім);
+    let t, s;
+    try {
+      t = d.transaction(журнал ? ['вердикти', 'кв'] : ім, режим);
+      s = t.objectStore(ім);
+    } catch (e) { від(збійТранзакціїДбП(режим, e)); return; }
     if (журнал){
       const кв = t.objectStore('кв'), версія = кв.get(КЛЮЧ_РЕВІЗІЇ_ЖУРНАЛУ_П);
       версія.onsuccess = ()=>кв.put((версія.result || 0) + 1, КЛЮЧ_РЕВІЗІЇ_ЖУРНАЛУ_П);
     }
-    const r = дія(s);
+    let r;
+    try { r = дія(s); }
+    catch (e) { від(e instanceof DOMException ? збійТранзакціїДбП(режим, e) : e); return; }
     t.oncomplete = ()=>{ if (журнал) скинутиКешЖурналуП(); рез(r && r.result); };
-    t.onerror = е=>від(t.error || (е.target && е.target.error) || new Error('storage_transaction_failed'));
+    t.onerror = е=>від(збійТранзакціїДбП(режим, t.error || е.target?.error || 'error: ' + ім));
     t.onabort = ()=>{
       if (журнал) скинутиКешЖурналуП();
-      від(t.error || new Error('storage_transaction_aborted'));
+      від(збійТранзакціїДбП(режим, t.error || 'abort: ' + ім));
     };
   });
 }
 async function пристрій_Id(){
-  const d = await дб();
-  try{
-    const v = await new Promise((рез,від)=>{ const r=d.transaction('кв').objectStore('кв').get('пристрій');
-      r.onsuccess=()=>рез(r.result); r.onerror=()=>від(r.error); });
-    if (v) return v;
-  }catch(e){}
+  const v = await читатиКв('пристрій');
+  if (v) return v;
   const нов = 'п-'+Math.random().toString(36).slice(2,8);
-  await tx(d,'кв','readwrite', s=>s.put(нов,'пристрій'));
+  await писатиКв('пристрій', нов);
   return нов;
 }
 /* Читання повертає копію знімка за атомарною ревізією. Новий вердикт, оцінка

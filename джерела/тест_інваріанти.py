@@ -440,8 +440,10 @@ class Ядро_КарткаСвогоДня(unittest.TestCase):
         з, = розмова["запити"]
         # Запис сцени с14: паспорт одержав нову нагоду, коли ще йшли офісні запити.
         # відповідь моделі розмови несе й текст їй (`reply`): один виклик і відповідає, і пише Ситуацію
-        текст = ('{"reply":"Записала: вечір у театрі.","need":"case",'
-                 '"facts":{"occasion":{"value":"theatre","quote":"вечір у театрі"}}}')
+        from ядро.тести.ситуації import повна_відповідь
+
+        текст = json.dumps(повна_відповідь({"reply": "Записала: вечір у театрі.", "need": "case",
+            "facts": {"occasion": {"value": "theatre", "quote": "вечір у театрі"}}}), ensure_ascii=False)
         оновлення = json.loads(міст.виклик(json.dumps({"дія": "відповідь", "сесія": з["сесія"],
                                           "ключ": з["ключ"], "відповідь": {"текст": текст}}, ensure_ascii=False)))
         self.assertEqual(оновлення["ситуація"]["версія"], 2)
@@ -488,8 +490,10 @@ class Розмова_ДіяНаОбраз(unittest.TestCase):
         дія = {"дія": "розмова", "вхід": {"розмова": вхід["розмова"], "ситуація": вхід["ситуація"],
                "дата": вхід["дата"], "репліки": [{"хто": "вона", "текст": "а якщо буде дощ?"}]}}
         з, = json.loads(міст.виклик(json.dumps(дія, ensure_ascii=False)))["запити"]
-        текст = ('{"reply":"Записала: дощ.","need":"case",'
-                 '"facts":{"precipitation":{"value":"rain","quote":"дощ"}}}')
+        from ядро.тести.ситуації import повна_відповідь
+
+        текст = json.dumps(повна_відповідь({"reply": "Записала: дощ.", "need": "case",
+            "facts": {"precipitation": {"value": "rain", "quote": "дощ"}}}), ensure_ascii=False)
         нова_ситуація = json.loads(міст.виклик(json.dumps({"дія": "відповідь", "сесія": з["сесія"], "ключ": з["ключ"],
                                                           "відповідь": {"текст": текст}}, ensure_ascii=False)))
         self.assertEqual(нова_ситуація["ситуація"]["версія"], 2)
@@ -515,10 +519,11 @@ class Розмова_ДіяНаОбраз(unittest.TestCase):
         з, = json.loads(міст.виклик(json.dumps(дія, ensure_ascii=False)))["запити"]
         self.assertNotIn("temperature_c", json.dumps(з["модель"], ensure_ascii=False))
         self.assertEqual(з["модель"]["temperature"], 0)
-        # Записана відповідь моделі на цю репліку з новим полем.
-        текст = ('{"reply":"Записала: плюс два й дощ.","need":"case",'
-                 '"facts":{"weather_band":{"value":"cold","quote":"плюс два"},'
-                 '"precipitation":{"value":"rain","quote":"дощ"}}}')
+        from ядро.тести.ситуації import повна_відповідь
+
+        текст = json.dumps(повна_відповідь({"reply": "Записала: плюс два й дощ.", "need": "case",
+            "facts": {"weather_band": {"value": "cold", "quote": "плюс два"},
+                      "precipitation": {"value": "rain", "quote": "дощ"}}}), ensure_ascii=False)
         о = json.loads(міст.виклик(json.dumps({"дія": "відповідь", "сесія": з["сесія"], "ключ": з["ключ"],
                                               "відповідь": {"текст": текст}}, ensure_ascii=False)))
         сказала = о["ситуація"]["сказала"]
@@ -538,6 +543,8 @@ class Розмова_ДіяНаОбраз(unittest.TestCase):
 
 
     def test_розмова_смуга_і_рух_після_виправлення_запису_5253(self):
+        from ядро.тести.ситуації import повна_відповідь
+
         # Незмінені тексти з п'яти обмінів на 8a5d0e200ab45076a7130be3092b4871f301d774.
         шлях = os.path.join(ТУТ, "ядро", "тести", "фікстури", "відповіді_розмови-5253.json")
         with open(шлях, encoding="utf-8") as ф:
@@ -563,7 +570,7 @@ class Розмова_ДіяНаОбраз(unittest.TestCase):
             self.assertEqual(повтор["previous_answer"], json.loads(текст))
             виправлена = {"reply": "Я зрозуміла, що ти йдеш пішки на роботу в мороз.", "need": "case",
                           "facts": {"occasion": {"value": "work", "quote": "до офісу", "derived": True}}}
-            результат = відповідь(зі_спробою, json.dumps(виправлена))
+            результат = відповідь(зі_спробою, json.dumps(повна_відповідь(виправлена)))
             self.assertIsNone(результат["збій"])
             self.assertNotIn("tool", результат["відповідь"])
             if номер == 0:
@@ -574,17 +581,18 @@ class Розмова_ДіяНаОбраз(unittest.TestCase):
                 self.assertEqual(сказала["смуга_погоди"]["уривок"], "мінус вісім")
 
         for номер, дія in enumerate((
+                {"intent": "not_requested", "quote": "мінус вісім", "tool": {"name": "save_scenario"}},
                 {"intent": "requested", "quote": "мінус вісім", "tool": {"name": "set_weather_feel", "args": {"feel": "frost"}}},
                 {"intent": "other", "quote": "мінус вісім", "tool": {"name": "save_scenario"}},
                 {"intent": "requested", "quote": "збережи сценарій", "tool": {"name": "save_scenario"}})):
-            текст = json.dumps({"reply": "Почула.", "app_action": дія})
+            текст = json.dumps(повна_відповідь({"reply": "Почула.", "app_action": дія}))
             кінець = відповідь(відповідь(хід(f"дія-5253-{номер}"), текст), текст)
             self.assertIsNotNone(кінець["збій"])
             self.assertEqual(кінець["ситуація"]["версія"], 1)
             self.assertIsNone(кінець.get("відповідь"))
 
         дія = {"intent": "requested", "quote": "збережи сценарій", "tool": {"name": "save_scenario"}}
-        текст = json.dumps({"reply": "Почула твоє прохання.", "app_action": дія})
+        текст = json.dumps(повна_відповідь({"reply": "Почула твоє прохання.", "app_action": дія}))
         кінець = відповідь(хід("дія-5253-так", слова="збережи сценарій"), текст)
         self.assertIsNone(кінець["збій"])
         self.assertEqual(кінець["відповідь"]["tool"]["name"], "save_scenario")
@@ -2103,12 +2111,15 @@ class Розмова_ОднеРозуміння(unittest.TestCase):
         в = виклик("ядро", {"дія": "розмова", "вхід": {"розмова": "одне-розуміння", "репліки": cls.репліки,
                                                       "ситуація": None, "дата": cls.ДАТА, "модель": {"назва": "m"},
                                                       "екран": {}, "фото": []}})
+        from ядро.тести.ситуації import повна_відповідь
+
+        текст = json.dumps(повна_відповідь(cls.ВІДПОВІДЬ), ensure_ascii=False)
         cls.викликів = 0
         while not в.get("кінець") and в.get("запити"):
             з = в["запити"][0]
             cls.викликів += 1
             в = виклик("ядро", {"дія": "відповідь", "сесія": з["сесія"], "ключ": з["ключ"],
-                                "відповідь": {"текст": json.dumps(cls.ВІДПОВІДЬ, ensure_ascii=False)}})
+                                "відповідь": {"текст": текст}})
         cls.хід = в
         cls.дрес = cls._правка(в["ситуація"], "дрес_код", "smart_casual")
         cls.рука = cls._правка(cls.дрес["ситуація"], "відмови.без_підборів", None)
