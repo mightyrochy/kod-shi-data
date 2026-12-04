@@ -10,7 +10,7 @@ import json
 
 from ядро import картка, знання, пул, протокол, річ, розбір, руки, суд, запит, ситуація as ситуація_м
 from ядро.тести import ситуації
-from ядро.поняття import Етап, НазванаРіч, Ситуація, Збій, Факт, НЕВІДОМО, НЕ_ПЕВНИЙ
+from ядро.поняття import Етап, Заява, НазванаРіч, Ситуація, Збій, Факт, НЕВІДОМО, НЕ_ПЕВНИЙ
 from ядро.тести import обвязка
 
 _ДЖЕРЕЛА = Path(__file__).resolve().parents[2]
@@ -848,6 +848,37 @@ class ДоговірН2(TestCase):
         """Розпаковує дані запиту ядра."""
         з = запит.запит(вид, self.пул, self.день, {}, образи=(self.образ,), вироки=self.вироки, **зміни)
         return json.loads(з.модель["messages"][0]["content"])
+
+    def test_локальний_декодер_одержує_межі_складу_й_вибору(self):
+        знахідки = (
+            Заява(ід="f-offered-1", код="outfit_level_off_occasion",
+                  значення={"факти": {}, "регістр": "гейт", "ремонт": None}),
+            Заява(ід="f-withheld-2", код="draped_state_unavailable",
+                  значення={"факти": {}, "регістр": "утримано", "ремонт": None, "утримано": True}),
+        )
+        вироки = {self.образ.ід: replace(self.вирок, заяви=знахідки)}
+        за_видом = {"складання": "outfit_assembly", "ремонт": "outfit_repair", "вибір": "outfit_choice"}
+        for вид, назва in за_видом.items():
+            with self.subTest(вид=вид):
+                з = запит.запит(вид, self.пул, self.день, {}, образи=(self.образ,), вироки=вироки)
+                промпт = json.loads(з.модель["messages"][0]["content"])
+                формат = з.модель["response_format"]["json_schema"]
+                self.assertEqual(формат["name"], назва)
+                self.assertTrue(формат["strict"])
+                self.assertFalse(формат["schema"]["additionalProperties"])
+                self.assertEqual(промпт["answer_schema"], розбір.схема(вид))
+                поля = формат["schema"]["properties"]
+                if вид == "вибір":
+                    self.assertEqual(поля["chosen"]["enum"], [self.образ.номер])
+                    self.assertEqual(поля["accept"]["items"]["properties"]["finding"]["enum"], ["f-offered-1"])
+                    self.assertEqual(поля["remove"]["maxItems"], 0)
+                else:
+                    рядок = поля["outfits"]["items"]["properties"]
+                    self.assertEqual(рядок["items"]["items"]["enum"], list(з.номери))
+                    if вид == "ремонт":
+                        self.assertEqual(рядок["id"]["enum"], [self.образ.номер])
+                    else:
+                        self.assertNotIn("enum", рядок["id"])
 
     def test_запит_без_неправди(self):
         """Т18. У жодному запиті немає вето чи вигаданого місця."""

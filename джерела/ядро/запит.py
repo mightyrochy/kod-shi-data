@@ -1,5 +1,6 @@
 """Ч4. Будує дротові запити зі Ситуації, пулу й перевірених складів."""
 from collections import Counter
+from copy import deepcopy
 from functools import cache
 from itertools import zip_longest
 import json
@@ -823,6 +824,41 @@ def _місця_запиту(вид, номери, групи, черга, ск�
     return [н for н in номери if н in лишити]
 
 
+_ФОРМАТИ_РУК = {"складання": "outfit_assembly", "ремонт": "outfit_repair", "вибір": "outfit_choice"}
+
+
+def _формат_руки(вид, договір, номери, вироки):
+    """Звужує схему локального декодера до адрес, які везе цей запит."""
+    схема = deepcopy(договір)
+    поля = схема["properties"]
+    образи = [о["id"] for о in вироки]
+    if вид == "вибір":
+        if образи:
+            поля["chosen"]["enum"] = образи
+        знахідки = [з["id"] for о in вироки for з in о["findings"] if not з.get("withheld")]
+        if знахідки:
+            поля["accept"]["items"]["properties"]["finding"]["enum"] = знахідки
+        else:
+            поля["accept"]["maxItems"] = 0
+        поля["remove"]["maxItems"] = 0
+    else:
+        рядок = поля["outfits"]["items"]["properties"]
+        if номери:
+            рядок["items"]["items"]["enum"] = list(номери)
+        варіанти = {}
+        if вид == "ремонт" and образи:
+            рядок["id"]["enum"] = образи
+            for о in вироки:
+                for група in о.get("repair_additions", ()):
+                    if група["options"]:
+                        варіанти.setdefault(група["id"], set()).update(р["n"] for р in група["options"])
+        рядок["addition_choices"]["properties"] = {
+            н: {"type": "string", "enum": sorted(значення)} for н, значення in варіанти.items()
+        }
+        рядок["addition_choices"]["additionalProperties"] = False
+    return {"type": "json_schema", "json_schema": {"name": _ФОРМАТИ_РУК[вид], "strict": True, "schema": схема}}
+
+
 def запит(вид, пул, ситуація, профіль, *, образи=(), вироки=None, спроба=1, збій=None,
           без_фото=False, дозволені=None, заміни=True, модель=None, перевірити_кадр=None, хибні=(), зламані=(),
           частина=None, текстова_межа=None, нові_записи=False, доповнення=None):
@@ -1112,11 +1148,13 @@ def запит(вид, пул, ситуація, профіль, *, образи
     розмір = _розмір(текст, фото, п, вид, спроба, брак)
     if isinstance(розмір, Збій):
         return розмір
-    відповідь = п["відповідь"]
+    запит_моделі = {"max_tokens": п["відповідь"], "messages": [{"role": "user", "content": текст}]}
+    if вид in _ФОРМАТИ_РУК:
+        запит_моделі["response_format"] = _формат_руки(вид, тіло["answer_schema"], надіслано, тіло.get("verdict", ()))
     мітка = образи[0].ід if вид == "опис" else f"частина{частина}" if частина else "рука"
     return Запит(ключ=f"р{пул.рука}-{вид}-{мітка}-{int(заміни)}-{спроба}", рука=пул.рука, вид=вид, версія_ситуації=ситуація.версія,
-                 сід=пул.сід, модель={"max_tokens": відповідь, "messages": [{"role": "user", "content": текст}]},
-                 фото=фото, номери=надіслано, знято=len(номери) - len(надіслано), розмір=розмір)
+                 сід=пул.сід, модель=запит_моделі, фото=фото,
+                 номери=надіслано, знято=len(номери) - len(надіслано), розмір=розмір)
 
 
 def текст_без_фото(картка, межа, сід, модель, спроба, збій):

@@ -285,9 +285,11 @@ async function відповідьМоделіЯдруП(з){
     );
     блоки.push({type: 'text', text: ((м.messages || [])[0] || {}).content || ''});
     const повториТранспорту = !['вибір', 'опис', 'текст_картки'].includes(з.вид);
-    const імʼя = ['розмова', 'зведення'].includes(з.вид) ? модельРозмовиЯдраП() : undefined;
-    // /міст стенда передає схему OpenAI-сумісному декодеру LM Studio.
-    const формат = м.response_format && МІСТ_П.адреса === location.origin + '/міст' ? м.response_format : null;
+    const розмова = ['розмова', 'зведення'].includes(з.вид);
+    const імʼя = розмова ? модельРозмовиЯдраП() : undefined;
+    // Схему рук вмикає перемикач декодера LM Studio; текстовий договір їде кожній моделі.
+    const формат = м.response_format && МІСТ_П.адреса === location.origin + '/міст'
+      && (розмова || розібратиХеш().схема_складання) ? м.response_format : null;
     const відповідь = await модельП_блоки(блоки, імʼя, [], заголовки, null, {}, null, null, м.max_tokens,
                                          undefined, повториТранспорту, формат);
     const кадри = заголовки.кадри;

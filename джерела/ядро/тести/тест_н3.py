@@ -276,6 +276,10 @@ class ДоповненняПісляРемонту(TestCase):
                 _, група = о1["repair_additions"]
                 товар, = група["options"]
                 self.assertEqual(товар["name"], "Білі літні рукавички")
+                схема = з["модель"]["response_format"]["json_schema"]["schema"]
+                адреси = схема["properties"]["outfits"]["items"]["properties"]["addition_choices"]
+                self.assertFalse(адреси["additionalProperties"])
+                self.assertEqual(адреси["properties"], {група["id"]: {"type": "string", "enum": [товар["n"]]}})
                 дані["outfits"] = [
                     {"id": о1["id"], "items": о1["items"], "additions": [{**колготи, "name": "теплі колготки"}],
                      "addition_choices": {група["id"]: товар["n"]}},
