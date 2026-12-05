@@ -4343,35 +4343,6 @@
       {
        "properties": {
         "name": {
-         "const": "set_weather_feel"
-        },
-        "args": {
-         "type": "object",
-         "additionalProperties": false,
-         "required": [
-          "feel"
-         ],
-         "properties": {
-          "feel": {
-           "type": "string",
-           "enum": [
-            "deep_frost",
-            "frost",
-            "cold",
-            "cool",
-            "mild",
-            "warm",
-            "hot"
-           ],
-           "description": "weather feel"
-          }
-         }
-        }
-       }
-      },
-      {
-       "properties": {
-        "name": {
          "const": "find_item"
         },
         "args": {
@@ -4698,7 +4669,15 @@
            "type": "string",
            "minLength": 1,
            "maxLength": 300,
-           "description": "her words about the new item, as she said them"
+           "description": "her exact words asking for the change"
+          },
+          "action": {
+           "type": "string",
+           "enum": [
+            "replace",
+            "remove"
+           ],
+           "description": "remove means take the item out with no new item; omit or use replace for a swap"
           },
           "slot": {
            "type": "string",
@@ -4729,7 +4708,7 @@
             "underwear",
             "accessory"
            ],
-           "description": "kind of the new item only when she asks for another kind (a dress instead of trousers)"
+           "description": "kind of the new item only when she asks to swap to a different kind"
           }
          }
         }
@@ -4746,7 +4725,6 @@
         "new_scenario",
         "switch_profile",
         "confirm_case",
-        "set_weather_feel",
         "find_item",
         "set_palette",
         "looks",
