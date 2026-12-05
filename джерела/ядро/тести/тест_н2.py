@@ -113,8 +113,8 @@ class ПалітраУШтатномуЗапуску(TestCase):
                 self.assertEqual({р["palette_branch"] for р in волосся}, {"ядро"})
                 self.assertEqual(тіло["person"]["palette"]["value"]["slot_roles"]["hair"], "accent")
         тіло, рядки = self._перший_запит(каталог, схема="аналогова", записи="без")
-        self.assertNotIn("hair", тіло["person"]["palette"]["value"]["slot_roles"])
-        self.assertEqual({р["kind"] for р in рядки}, {"dress", "headwear"})
+        self.assertEqual(тіло["person"]["palette"]["value"]["slot_roles"]["hair"], "accent")
+        self.assertEqual({р["kind"] for р in рядки}, {"dress", "hair"})
 
     def test_спільна_палітра_й_запасна_хвиля_в_першому_запиті(self):
         """Слот без основного влучання отримує кандидата саме з запасної хвилі."""
@@ -1191,7 +1191,9 @@ class ДоговірН2(TestCase):
     def test_джерело_довжини_визначене_кодом(self):
         for джерело, очікуване in (("вимір: довжина виробу проти зросту", "код"),
                                   ("фото", "фото"), ("слово назви", "крамниця")):
-            запис = річ.читати(_запис("coat", "верхній_шар", довжина_рівень="литка", довжина_джерело=джерело))
+            фото = ["https://example.com/coat"] if джерело == "фото" else []
+            запис = річ.читати(_запис("coat", "верхній_шар", фото=фото,
+                                      довжина_рівень="литка", довжина_джерело=джерело))
             self.assertEqual(запис.поля["довжина"].джерело, очікуване)
             self.assertEqual(запис.поля["довжина"].значення, "литка")
 

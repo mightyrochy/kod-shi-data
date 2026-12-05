@@ -76,19 +76,44 @@ class Н4(unittest.TestCase):
         схема = дріт["response_format"]
         self.assertEqual(схема["type"], "json_schema")
         self.assertEqual(схема["json_schema"]["schema"], опис)
-        self.assertEqual(опис["required"], ["reply"])
+        self.assertEqual(опис["required"], ["reply", "facts", "app_action"])
+        поля = опис["properties"]
+        факти = поля["facts"]
+        self.assertEqual(факти["required"], list(факти["properties"]))
+        self.assertEqual(факти["properties"]["occasion"]["type"], ["object", "null"])
+        наміри = поля["app_action"]["oneOf"]
+        self.assertEqual([в["properties"]["intent"]["const"] for в in наміри], ["not_requested", "requested"])
+        self.assertEqual(list(наміри[0]["properties"]), ["intent"])
+        self.assertEqual(наміри[1]["required"], ["intent", "quote", "tool"])
         self.assertFalse(опис["additionalProperties"])
-        відповідь = {"reply": "Почула про театр і межу висоти підборів.", "need": "case",
+        відповідь = ситуації.повна_відповідь({"reply": "Почула про театр і межу висоти підборів.", "need": "case",
                      "facts": {"occasion": {"value": "theatre", "quote": "театр"}},
                      "refusals": [{"kind": "feature", "value": "heels", "max_cm": 5,
                                    "quote": "підбори до п’яти сантиметрів"}],
-                     "app_action": {"intent": "requested", "quote": "Так, усе правильно", "tool": {"name": "confirm_case"}}}
+                     "app_action": {"intent": "requested", "quote": "Так, усе правильно", "tool": {"name": "confirm_case"}}})
         кінець = json.loads(виклик("ядро", {"дія": "відповідь", "сесія": запит["сесія"], "ключ": запит["ключ"],
                                           "відповідь": {"текст": json.dumps(відповідь, ensure_ascii=False)}}))
         self.assertTrue(кінець["кінець"])
         self.assertIsNone(кінець["збій"])
         self.assertEqual(кінець["відповідь"]["tool"], {"name": "confirm_case", "args": {}})
         self.assertEqual(кінець["ситуація"]["сказала"]["відмови"]["значення"], {"підбор_до_см": 5})
+
+    def test_розмова_розрізняє_null_і_пропуск_поля(self):
+        відомий = ситуації.ситуація("с2")
+        слова = її("нічого додати")
+        повна = ситуації.повна_відповідь({"reply": "Зрозуміло."})
+        с, збій, _ = прогнати(слова, [{"текст": json.dumps(повна)}], відомий)
+        self.assertIsNone(збій)
+        self.assertEqual(с.сказала["подія"], відомий.сказала["подія"])
+        self.assertEqual(с.сказала["смуга_погоди"], відомий.сказала["смуга_погоди"])
+
+        без_наміру = {к: в for к, в in повна.items() if к != "app_action"}
+        без_події = {**повна, "facts": {к: в for к, в in повна["facts"].items() if к != "occasion"}}
+        for д, поле in ((без_наміру, "app_action"), (без_події, "facts.occasion")):
+            with self.subTest(поле=поле):
+                с, збій, _ = прогнати(слова, [{"текст": json.dumps(д)}] * 2, відомий)
+                self.assertEqual((збій.вид, збій.поле), ("схема", поле))
+                self.assertEqual(с, відомий)
 
     def test_записана_відповідь_руки_в_огорожі(self):
         текст = ВІДПОВІДІ_РОЗМОВИ["рука"]
