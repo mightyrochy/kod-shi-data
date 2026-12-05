@@ -216,6 +216,65 @@ class АргументиЗгорнутиДошку(unittest.TestCase):
         self.assertEqual(р.returncode, 0, р.stderr)
         self.assertEqual(архів.read_text(encoding='utf-8'), архівоване)
 
+    def test_архівування_за_вироком(self):
+        """Давній частковий рядок іде в застаріле лише за чинним вироком СТАРЕ."""
+        тека, шлях_приладу, дошка, фрагмент = створити_пісочницю()
+        self.addCleanup(shutil.rmtree, тека)
+        дошка, фрагмент = Path(дошка), Path(фрагмент)
+        вихідна = ДОШКА_ПОЧАТОК.replace('**ВІДКРИТО**', '**ЧАСТКОВО**')
+        дошка.write_text(вихідна, encoding='utf-8')
+        архів = дошка.parent / 'дошка_архів/застаріле.md'
+        шлях_вироків = дошка.parent / 'звіти/розклад/вироки/старе.tsv'
+        шлях_вироків.parent.mkdir(parents=True)
+        шлях_вироків.write_text('1\tнизька\tСТАРЕ\tПідпис дає ядро.\n'
+                               '1\tнизька\tНЕЯСНО\tПотрібен прогін.\n'
+                               '2\tнизька\tСТАРЕ\tІнший рядок.\n', encoding='utf-8')
+        subprocess.run(['git', 'init', '-q'], cwd=тека, check=True)
+        subprocess.run(['git', 'add', 'аудит/звіти'], cwd=тека, check=True)
+        шлях_вироків.unlink()  # Хук і розріджена копія читають вирок з індексу Git.
+
+        стан = '**ПРОЯВ ЗНИК ІЗ КОДУ**'
+        посилання = '../звіти/розклад/вироки/старе.tsv?plain=1#L'
+        хід = f'стан 1: {стан} · [вирок 1]({посилання}1) · Підпис дає ядро.\n'
+        команда = [sys.executable, шлях_приладу]
+        випадки = (
+            f'стан 1: {стан} · Підпис дає ядро.\n',
+            хід.replace(' · Підпис дає ядро.', ''),
+            хід.replace('вирок 1', 'вирок 2'),
+            хід.replace('#L1', '#L2'),
+            хід.replace('#L1', '#L3'),
+            хід.replace('старе.tsv', 'відсутнє.tsv'),
+        )
+        for хибний_хід in випадки:
+            with self.subTest(хід=хибний_хід):
+                фрагмент.write_text(хід + хибний_хід, encoding='utf-8')
+                р = запустити_python([*команда, '--лише-перевірити'], cwd=тека, capture_output=True, text=True)
+                self.assertEqual(р.returncode, 1, р.stdout)
+                self.assertIn(f'рядок 1: {стан[2:-2]}:', р.stderr)
+                self.assertEqual(дошка.read_text(encoding='utf-8'), вихідна)
+                self.assertFalse(архів.exists())
+
+        р = запустити_python(команда, cwd=тека, capture_output=True, text=True)
+        self.assertEqual(р.returncode, 1, р.stdout)
+        self.assertEqual(фрагмент.read_text(encoding='utf-8'), хід + випадки[-1])
+        self.assertEqual(дошка.read_text(encoding='utf-8'), вихідна)
+        self.assertFalse(архів.exists())
+
+        фрагмент.write_text(хід, encoding='utf-8')
+        р = запустити_python([*команда, '--лише-перевірити'], cwd=тека, capture_output=True, text=True)
+        self.assertEqual(р.returncode, 0, р.stderr)
+        self.assertIn('до застарілих 1', р.stdout)
+        self.assertEqual(дошка.read_text(encoding='utf-8'), вихідна)
+        self.assertFalse(архів.exists())
+        self.assertEqual(фрагмент.read_text(encoding='utf-8'), хід)
+
+        р = запустити_python(команда, cwd=тека, capture_output=True, text=True)
+        self.assertEqual(р.returncode, 0, р.stderr)
+        self.assertNotIn('| 1 |', дошка.read_text(encoding='utf-8'))
+        self.assertIn(хід.removeprefix('стан 1: ').strip(), архів.read_text(encoding='utf-8'))
+        self.assertFalse(фрагмент.exists())
+        self.assertNotIn('| 1 |', архів.with_name('закрито.md').read_text(encoding='utf-8'))
+
     def test_повернений_рядок_лишається_на_дошці(self):
         """Явно повернений рядок переживає повторне згортання й допускає новий кінцевий стан."""
         тека, шлях_приладу, дошка, фрагмент = створити_пісочницю(з_файлом=False)
