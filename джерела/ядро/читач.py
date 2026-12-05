@@ -30,6 +30,7 @@ _НЕ_ЗНАЮ = (None, "", "unknown")
 _ТИПИ = {"object": dict, "array": list, "string": str, "boolean": bool,
          "integer": int, "number": (int, float), "null": type(None)}
 _ОГОРОЖА = "```"
+СПИСОК = "expected one JSON object, got a JSON list"
 
 
 class Хибне(ValueError):
@@ -114,12 +115,22 @@ def _довкола(шматок):
 def перший_обʼєкт(текст):
     """Текст відповіді → (перший JSON-об'єкт чи None, журнал форми, причина, коли об'єкта нема).
 
-    Об'єкт — перший `{`, з якого читається цілий JSON-об'єкт; огорожа й текст довкола — лише в журнал."""
+    Об'єкт — перший `{`, з якого читається цілий JSON-об'єкт; огорожа й текст довкола — лише в журнал. Об'єкт усередині
+    JSON-масиву — обгортка, а не відповідь на своєму рівні: її читач не розгортає (п.10)."""
     if not isinstance(текст, str):
         return None, [], "no text in the answer"
-    журнал, перша_вада = [], None
+    журнал, перша_вада, список = [], None, False
     декодер = json.JSONDecoder(object_pairs_hook=_пари(журнал))
     for і, знак in enumerate(текст):
+        if знак == "[":
+            try:
+                _, кінець = json.JSONDecoder().raw_decode(текст, і)
+            except (json.JSONDecodeError, RecursionError):
+                continue
+            if "{" in текст[і:кінець]:
+                return None, журнал, СПИСОК
+            список = True
+            continue
         if знак != "{":
             continue
         try:
@@ -139,7 +150,7 @@ def перший_обʼєкт(текст):
                 if текст_до or текст_після:
                     журнал.insert(0, "text_around")
                 return обʼєкт, журнал, None
-    return None, журнал, перша_вада or "no JSON object in the answer"
+    return None, журнал, перша_вада or (СПИСОК if список else "no JSON object in the answer")
 
 
 # ── ЗНАЧЕННЯ ЗА СХЕМОЮ ────────────────────────────────────────────────────────────────────────────────────────────
