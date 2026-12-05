@@ -1,0 +1,44 @@
+── ПРОМПТ (2120 симв.) ──
+{"task": {"role": "You read the description of an outfit and list its items as data.", "rules": ["One object per item — garment, shoes, bag, accessory, jewelry — in the order of the description, with its words and hex.", "One item carries one thing — of two alternatives list the first; a note in brackets is not an item.", "Slot \"accessory\" is for an item no other slot fits.", "\"is_outfit\" says whether the description is an outfit: no — when in place of items it has a refusal, a question or a note."], "limits": ["Rely only on the input: do not invent what it does not contain.", "The answer is one JSON object following \"answer_schema\", without explanations and without ```."], "language": "English", "answer": "ITEM_LIST", "answer_schema": {"is_outfit": "yes|no", "items": [{"name": "<what the item is>", "details": "<its cut, length and fabric>", "slot": "top|bottom|dress|set|outerwear|shoes|bag|scarf|headwear|belt|tights|socks|jewelry|earrings|collar_necklace|necklace|brooch|bracelet|ring|glasses|gloves|watch|swimwear|underwear|accessory", "color_hex": "<#rrggbb or null>", "worn": "<true, or false when the description says the outfit goes without it>"}]}, "input": ["\"description\" — the outfit description"]}, "description": "Silk blouse, relaxed fit, knee-length hem, deep teal (#006065), lightweight fluid silk. Wool-blend tweed coat, single-breasted with peaked lapels, hip length, charcoal grey (#36454F), structured medium-weight wool. Pointed-toe stiletto pump, sleek silhouette, calf-high heel, metallic gunmetal grey (#5A6C7D), smooth leather. Gold geometric pendant necklace and matching drop earrings, polished finish, 18k gold plating, lightweight metal alloy. This ensemble balances the crisp structure of the winter weather with a touch of elegance through the metallic shoe and warm jewelry tones. The dark, cool palette creates a sophisticated silhouette that feels both grounded and modern against the snowy backdrop. By choosing a relaxed blouse under a tailored coat, the look maintains comfort while adhering to strict formal winter dress codes without overwhelming the wearer."}
+
+── ВІДПОВІДЬ (1072 симв., 4.5 с, HTTP 200) ──
+{
+  "is_outfit": "yes",
+  "items": [
+    {
+      "name": "Silk Blouse",
+      "details": "relaxed fit, knee-length hem, lightweight fluid silk",
+      "slot": "top",
+      "color_hex": "#006065",
+      "worn": true
+    },
+    {
+      "name": "Wool-blend Tweed Coat",
+      "details": "single-breasted with peaked lapels, hip length, structured medium-weight wool",
+      "slot": "outerwear",
+      "color_hex": "#36454F",
+      "worn": true
+    },
+    {
+      "name": "Pointed-toe Stiletto Pump",
+      "details": "sleek silhouette, calf-high heel, smooth leather",
+      "slot": "shoes",
+      "color_hex": "#5A6C7D",
+      "worn": true
+    },
+    {
+      "name": "Gold Geometric Pendant Necklace",
+      "details": "polished finish, 18k gold plating, lightweight metal alloy",
+      "slot": "necklace",
+      "color_hex": "#FFD700",
+      "worn": true
+    },
+    {
+      "name": "Matching Drop Earrings",
+      "details": "polished finish, 18k gold plating, lightweight metal alloy",
+      "slot": "earrings",
+      "color_hex": "#FFD700",
+      "worn": true
+    }
+  ]
+}

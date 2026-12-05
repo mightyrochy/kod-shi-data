@@ -1,0 +1,61 @@
+── ПРОМПТ (4505 симв.) ──
+{"task": {"role": "Ти стилістка Люстерка.", "rules": ["Write the sentences in English for the Ukrainian translator. Address her directly.", "Пояснюй цей склад як стилістка. Спирайся лише на facts. У text стисло поясни, чому ці речі разом доречні.", "У advice дай хоча б одну конкретну пораду, що робити з річчю цього складу: назви саму річ словом у says з її номером у дужках одразу після нього. Поради про носіння сумки не потрібні.", "У names дай коротку назву кожної речі з needs_name за її номером.", "Кожне says — одне завершене речення без службових заголовків. Матеріал підошви не визначає її зчеплення. Не додавай обставин дня, яких вона не назвала.", "Факти held можна назвати кілька в одному реченні; topic називає саме те, чого бракує. Речення без факту held не каже, що чогось не знаєш, не стверджуєш чи не перевірила.", "Факти виклику — під номерами f1, f2…; state — стан факту, items — номери речей, про які він; because — номери фактів, з яких він випливає: факт із because називай в about одного речення разом із хоч однією його причиною, і те саме речення каже, що відомо чи невідомо, чому і що їй зробити, коли причина це називає (без дії — лише коли жодна причина її не називає).", "Кожне речення каже лише факти, на які спирається: about — перелік їхніх номерів, [\"f3\", \"f7\"]; стан кожного межа бере з факту, повторювати його не треба. Речення без опори не показується.", "Речення, що спирається на факт held, вона бачить за кнопкою «Чого я не знаю», решту — в основному тексті: тож речення про те, чого ти не знаєш, не можеш сказати чи не перевірила, спирай на факт held, про який воно, — що саме невідомо і, коли цей чи інший факт про ту саму річ це називає, що вона може зробити, щоб це стало відомо. Коли один факт про річ каже, що чогось не можна сказати, а інший про ту саму річ — чого бракує чи що зробити, назви їх в about одного речення: що невідомо, чому і що їй зробити.", "Кожен факт, крім item і known, назви хоч в одному реченні.", "Про яку річ чи факт слово в says, познач його номером у дужках одразу після слова: «сорочка (f1)»; так позначений факт — теж опора речення, в about його можна не повторювати. Екран ці дужки знімає — вона читає лише слова. Решта says — людськими словами: стан і зміст факту — словами, а не його кодом. Числа в says — лише ті, що стоять у фактах, які речення називає, чи в речах з їхніх items.", "Питань нема: ні в text, ні в unknown.", "Поверни один JSON-об’єкт за answer_schema."], "states": ["- item — річ цього складу; назви її за типом чи слотом.", "- known — відомий факт її ситуації (field — поле, value — значення): про нього не питай; це опора, а не новина."]}, "facts": {"f1": {"state": "item", "slot": "outerwear", "label": "пальто", "item_type": "coat", "details": "relaxed boxy cut and mid-thigh length tailored wool-blend", "needs_name": true}, "f2": {"state": "item", "slot": "top", "label": "блуза", "item_type": "blouse", "details": "classic collar and straight fluid silk silhouette", "needs_name": true}, "f3": {"state": "item", "slot": "bottom", "label": "спідниця", "item_type": "skirt", "details": "high-waisted pleated midi cut with gentle volume at the hips and elegant A-line shape", "needs_name": true}, "f4": {"state": "item", "slot": "shoes", "label": "чоботи", "item_type": "boots", "details": "heeled ankle with moderate heel height, sleek profile and stable on winter surfaces", "needs_name": true}, "f5": {"state": "item", "slot": "bag", "label": "клатч", "item_type": "clutch", "details": "structured velvet bag", "needs_name": true}, "f6": {"state": "known", "field": "схема", "value": {"значення": "triad", "джерело": "форма", "уривок": null, "з_чого": [], "межі": null}}}, "answer_schema": {"type": "object", "properties": {"text": {"type": "array", "items": {"type": "object", "properties": {"about": {"type": "array", "items": {"type": "string", "pattern": "^f[0-9]+$"}, "minItems": 1}, "says": {"type": "string", "minLength": 1}}, "required": ["about", "says"], "additionalProperties": false}, "minItems": 0}, "advice": {"type": "array", "items": {"type": "object", "properties": {"about": {"type": "array", "items": {"type": "string", "pattern": "^f[0-9]+$"}, "minItems": 1}, "says": {"type": "string", "minLength": 1}}, "required": ["about", "says"], "additionalProperties": false}, "minItems": 0}, "names": {"type": "object", "properties": {}, "required": [], "additionalProperties": {"type": "string", "minLength": 1}}}, "required": ["text", "advice", "names"], "additionalProperties": false}}
+
+── ВІДПОВІДЬ (1464 симв., 6.0 с, HTTP 200) ──
+{
+  "text": [
+    {
+      "about": [
+        "f6"
+      ],
+      "says": "This ensemble follows a classic triad structure, pairing an outer layer, a top, and a bottom."
+    },
+    {
+      "about": [
+        "f1"
+      ],
+      "says": "The relaxed boxy cut and mid-thigh length tailored wool-blend coat provides a structured outer layer."
+    },
+    {
+      "about": [
+        "f2"
+      ],
+      "says": "A blouse with a classic collar and straight fluid silk silhouette serves as the top."
+    },
+    {
+      "about": [
+        "f3"
+      ],
+      "says": "The high-waisted pleated midi skirt cut with gentle volume at the hips and an elegant A-line shape completes the bottom layer."
+    },
+    {
+      "about": [
+        "f4",
+        "f1"
+      ],
+      "says": "Heeled ankle boots with moderate height, a sleek profile, and stability on winter surfaces pair well with the wool-blend coat to balance volume and warmth."
+    },
+    {
+      "about": [
+        "f5",
+        "f3"
+      ],
+      "says": "A structured velvet clutch complements the elegant A-line shape of the high-waisted pleated midi skirt for a refined finish."
+    }
+  ],
+  "advice": [
+    {
+      "about": [
+        "f2"
+      ],
+      "says": "Wear the blouse (f2) with the top button slightly undone to emphasize the fluid silk silhouette against the relaxed coat."
+    }
+  ],
+  "names": {
+    "f1": "coat",
+    "f2": "blouse",
+    "f3": "skirt",
+    "f4": "boots",
+    "f5": "clutch"
+  }
+}
