@@ -540,6 +540,36 @@ function ядроПітонаПроцесом(){
   return {виклик: вхід => new Promise(в => { чекають.push(в); п.stdin.write(JSON.stringify(JSON.parse(вхід)) + '\n'); }),
           закрити: () => п.kill()};
 }
+/* складена відповідь з уривками-текстом → з номерами її слів, як відповідає модель: номери — з тих самих `words`
+   запиту `з` (`ядро/тести/номери_слів.py` — те саме для Python) */
+function номериСлів(дані, з){
+  const тіло = JSON.parse(з.модель.messages[0].content);
+  const її = тіло.conversation.filter(р => р.words).map(р => р.words.split(' ').map(п => {
+    const і = п.indexOf('='); return [Number(п.slice(0, і)), п.slice(і + 1)]; }));
+  const край = /^[,.;:!?…«»"“”„()\[\]{}—–-]+|[,.;:!?…«»"“”„()\[\]{}—–-]+$/g;
+  const норм = с => String(с).replace(край, '').toLowerCase().replace(/['’`]/g, 'ʼ');
+  const номери = (уривок, лишеОстання) => {
+    const шукане = String(уривок).split(/\s+/).map(норм).filter(Boolean);
+    for (const р of (лишеОстання ? її.slice(-1) : [...її].reverse()))
+      for (let і = 0; шукане.length && і + шукане.length <= р.length; і++)
+        if (шукане.every((с, к) => норм(р[і + к][1]) === с)) return р.slice(і, і + шукане.length).map(([н]) => н);
+    return [1000000];
+  };
+  const перекласти = (в, ключ) => Array.isArray(в) ? в.map(е => перекласти(е, ключ))
+    : в && typeof в === 'object' ? Object.fromEntries(Object.entries(в).map(([к, з]) =>
+        к === 'quote' && typeof з === 'string' ? ['words', номери(з, ключ === 'app_action')]
+        : (к === 'name' || к === 'shop') && ключ === 'named_items' ? [к + '_words', номери(з)]
+        : [к, перекласти(з, ['app_action', 'named_items'].includes(к) ? к : ключ)]))
+    : в;
+  return перекласти(дані);
+}
+/* повна відповідь розмови за договором ходу: дії не просила, факти, яких складена відповідь не називає, — null */
+function відповідьРозмови(дані, схема){
+  return JSON.stringify({
+    app_action: {intent: "not_requested"}, ...дані,
+    facts: {...Object.fromEntries(схема.properties.facts.required.map(поле => [поле, null])), ...дані.facts}
+  });
+}
 async function звіритиОднеРозуміння(){
   розділ("ОДНЕ РОЗУМІННЯ: картка — вигляд Ситуації, рука править поле, збирання бере Ситуацію, паспорта нема");
   const {дом, w, d, помилки} = сторінка({url: "https://mightyrochy.github.io/kod-shi-data/показ.html#ядро=1"});
@@ -549,10 +579,8 @@ async function звіритиОднеРозуміння(){
     ядро = ядроПітонаПроцесом();
     w.__ядроПітона = ядро.виклик;
     w.__відповіді = [];
-    w.__відповідьРозмови = (дані, схема) => JSON.stringify({
-      app_action: {intent: "not_requested"}, ...дані,
-      facts: {...Object.fromEntries(схема.properties.facts.required.map(поле => [поле, null])), ...дані.facts}
-    });
+    w.__номериСлів = номериСлів;
+    w.__відповідьРозмови = відповідьРозмови;
     w.eval(`window.__викликиЯдра = []; window.__моделі = 0; window.__поза = [];
       ПРОФІЛЬ_СТВОРЕНО = true; режим('сценарій');
       МІСТ_П.токен = 'tok-a1';
@@ -569,7 +597,8 @@ async function звіритиОднеРозуміння(){
         window.__моделі++;
         const т = window.__відповіді.shift();
         if (typeof т === 'string') return {текст: т};
-        if (т?.reply) return {текст: window.__відповідьРозмови(т, з.модель.response_format.json_schema.schema)};
+        if (т?.reply) return {текст: window.__відповідьРозмови(window.__номериСлів(т, з),
+                                                               з.модель.response_format.json_schema.schema)};
         return {збій: т || {вид: 'інше', що: 'no stub answer'}};
       };
       модельП = модельМовиП = async () => { window.__поза.push('модель поза ядром'); throw new Error('model_outside_core'); };
@@ -695,7 +724,7 @@ async function звіритиОднеРозуміння(){
       app_action: {intent: "requested", quote, tool: {name, args}}});
     const словаПалітри = "Хочу оливкову основу й середню гаму";
     const оливкова = w.__палітра.основи.інші.find(о => /олив/u.test(о.назва) && о.ключ.endsWith("·середні")).ключ;
-    w.__відповіді.push(JSON.stringify(дія(словаПалітри, "set_palette", {prepare_base: true, gamut: "середні"})));
+    w.__відповіді.push(дія(словаПалітри, "set_palette", {prepare_base: true, gamut: "середні"}));
     const ходівПалітри = await сказати(словаПалітри, дія(словаПалітри, "set_palette", {base: оливкова, gamut: "середні"}));
     const [першийЗапит, другийЗапит] = w.__запитиДоМоделі;
     const вибірПалітри = w.eval("ВИБІР.вибір_кольору");
@@ -752,13 +781,14 @@ async function звіритиДеньОцінки(){
       if (дані.крок === "оцінка_промпт") запит = JSON.parse(вихід.промпт);
       return вихід;
     };
-    w.__хідОцінки = async () => ({текст: JSON.stringify(моделі.shift())});
+    w.__хідОцінки = async з => ({текст: відповідьРозмови(номериСлів(моделі.shift(), з),
+                                                       з.модель.response_format.json_schema.schema)});
     w.__фотоРечі = фотоРечі;
     w.eval(`КОЛІР = ${JSON.stringify(профіль.колір)};
       міркиПрофіляП = () => (${JSON.stringify(профіль.мірки)});
       ПРОФІЛЬ_СТВОРЕНО = true; режим('сценарій');
       містП = (...а) => window.__містОцінки(...а); підняти_міст_показу = async () => {};
-      відповідьМоделіЯдруП = () => window.__хідОцінки();
+      відповідьМоделіЯдруП = з => window.__хідОцінки(з);
       прогрітиКадриП = () => {}; кадрРечіУрлП = async () => ''; пікселіРечіП = async () => null;
       викликОцінкиП = async крок => крок === 'речі' ? window.__фотоРечі : '{}';`);
     const сказати = async слова => { d.getElementById("чат-поле").value = слова; await w.eval("слатиЧатП()"); };

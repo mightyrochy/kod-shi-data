@@ -41,6 +41,7 @@ class Ч1_Ситуація(unittest.TestCase):
         import json
         from ядро import ситуація as С
         from ядро.тести.ситуації import повна_відповідь
+        from ядро.тести.номери_слів import за_номерами
 
         def хід(с, репліки, відповідь):
             г = С.хід({"репліки": репліки, "ситуація": с.в_json() if с else None, "дата": "2026-12-03",
@@ -48,7 +49,7 @@ class Ч1_Ситуація(unittest.TestCase):
             next(г)
             try:
                 while True:
-                    г.send({"текст": json.dumps(повна_відповідь(відповідь), ensure_ascii=False)})
+                    г.send({"текст": json.dumps(за_номерами(повна_відповідь(відповідь), репліки), ensure_ascii=False)})
             except StopIteration as кінець:
                 return кінець.value
 

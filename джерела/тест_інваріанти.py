@@ -443,9 +443,11 @@ class Ядро_КарткаСвогоДня(unittest.TestCase):
         # Запис сцени с14: паспорт одержав нову нагоду, коли ще йшли офісні запити.
         # відповідь моделі розмови несе й текст їй (`reply`): один виклик і відповідає, і пише Ситуацію
         from ядро.тести.ситуації import повна_відповідь
+        from ядро.тести.номери_слів import за_номерами
 
-        текст = json.dumps(повна_відповідь({"reply": "Записала: вечір у театрі.", "need": "case",
-            "facts": {"occasion": {"value": "theatre", "quote": "вечір у театрі"}}}), ensure_ascii=False)
+        текст = json.dumps(за_номерами(повна_відповідь({"reply": "Записала: вечір у театрі.", "need": "case",
+            "facts": {"occasion": {"value": "theatre", "quote": "вечір у театрі"}}}), дія["вхід"]["репліки"]),
+            ensure_ascii=False)
         оновлення = json.loads(міст.виклик(json.dumps({"дія": "відповідь", "сесія": з["сесія"],
                                           "ключ": з["ключ"], "відповідь": {"текст": текст}}, ensure_ascii=False)))
         self.assertEqual(оновлення["ситуація"]["версія"], 2)
@@ -493,9 +495,11 @@ class Розмова_ДіяНаОбраз(unittest.TestCase):
                "дата": вхід["дата"], "репліки": [{"хто": "вона", "текст": "а якщо буде дощ?"}]}}
         з, = json.loads(міст.виклик(json.dumps(дія, ensure_ascii=False)))["запити"]
         from ядро.тести.ситуації import повна_відповідь
+        from ядро.тести.номери_слів import за_номерами
 
-        текст = json.dumps(повна_відповідь({"reply": "Записала: дощ.", "need": "case",
-            "facts": {"precipitation": {"value": "rain", "quote": "дощ"}}}), ensure_ascii=False)
+        текст = json.dumps(за_номерами(повна_відповідь({"reply": "Записала: дощ.", "need": "case",
+            "facts": {"precipitation": {"value": "rain", "quote": "дощ"}}}), дія["вхід"]["репліки"]),
+            ensure_ascii=False)
         нова_ситуація = json.loads(міст.виклик(json.dumps({"дія": "відповідь", "сесія": з["сесія"], "ключ": з["ключ"],
                                                           "відповідь": {"текст": текст}}, ensure_ascii=False)))
         self.assertEqual(нова_ситуація["ситуація"]["версія"], 2)
@@ -522,10 +526,12 @@ class Розмова_ДіяНаОбраз(unittest.TestCase):
         self.assertNotIn("temperature_c", json.dumps(з["модель"], ensure_ascii=False))
         self.assertEqual(з["модель"]["temperature"], 0)
         from ядро.тести.ситуації import повна_відповідь
+        from ядро.тести.номери_слів import за_номерами
 
-        текст = json.dumps(повна_відповідь({"reply": "Записала: плюс два й дощ.", "need": "case",
+        текст = json.dumps(за_номерами(повна_відповідь({"reply": "Записала: плюс два й дощ.", "need": "case",
             "facts": {"weather_band": {"value": "cold", "quote": "плюс два"},
-                      "precipitation": {"value": "rain", "quote": "дощ"}}}), ensure_ascii=False)
+                      "precipitation": {"value": "rain", "quote": "дощ"}}}), дія["вхід"]["репліки"]),
+            ensure_ascii=False)
         о = json.loads(міст.виклик(json.dumps({"дія": "відповідь", "сесія": з["сесія"], "ключ": з["ключ"],
                                               "відповідь": {"текст": текст}}, ensure_ascii=False)))
         сказала = о["ситуація"]["сказала"]
@@ -545,7 +551,11 @@ class Розмова_ДіяНаОбраз(unittest.TestCase):
 
 
     def test_розмова_смуга_і_рух_після_виправлення_запису_5253(self):
+        """Записані відповіді #5253 (уривки текстом; модель тут називає номери тих самих слів, `за_номерами`): вада
+        запису — «в офісу» не її слова — відкидає лише свої записи; смуга й рух першої спроби лишаються, повтор —
+        лише про відкинуте (корінь `Е2-межі`, п.2, п.5)."""
         from ядро.тести.ситуації import повна_відповідь
+        from ядро.тести.номери_слів import за_номерами
 
         # Незмінені тексти з п'яти обмінів на 8a5d0e200ab45076a7130be3092b4871f301d774.
         шлях = os.path.join(ТУТ, "ядро", "тести", "фікстури", "відповіді_розмови-5253.json")
@@ -554,6 +564,7 @@ class Розмова_ДіяНаОбраз(unittest.TestCase):
         self.assertEqual(len(відповіді), 5)
         міст = Ядро_ЦілаКартка._міст()
         слова = "мінус вісім, до офісу пішки"
+        репліки = [{"хто": "вона", "текст": слова}]
 
         def хід(запис, слова=слова):
             return json.loads(міст.виклик(json.dumps({"дія": "розмова", "вхід": {
@@ -566,14 +577,17 @@ class Розмова_ДіяНаОбраз(unittest.TestCase):
                 "ключ": з["ключ"], "відповідь": {"текст": текст}})))
 
         for номер, текст in enumerate(відповіді):
+            текст = за_номерами(текст, репліки)
             зі_спробою = відповідь(хід(f"запис-5253-{номер}"), текст)
             self.assertFalse(зі_спробою["кінець"])
             повтор = json.loads(зі_спробою["запити"][0]["модель"]["messages"][0]["content"])["retry"]
             self.assertEqual(повтор["previous_answer"], json.loads(текст))
+            self.assertIn("app_action", [в["field"] for в in повтор["rejected"]])
             виправлена = {"reply": "Я зрозуміла, що ти йдеш пішки на роботу в мороз.", "need": "case",
                           "facts": {"occasion": {"value": "work", "quote": "до офісу", "derived": True}}}
-            результат = відповідь(зі_спробою, json.dumps(повна_відповідь(виправлена)))
-            self.assertIsNone(результат["збій"])
+            результат = відповідь(зі_спробою, json.dumps(за_номерами(повна_відповідь(виправлена), репліки)))
+            self.assertTrue(результат["кінець"])
+            self.assertIn("reply", результат["відповідь"])
             self.assertNotIn("tool", результат["відповідь"])
             if номер == 0:
                 сказала = результат["ситуація"]["сказала"]
@@ -582,27 +596,36 @@ class Розмова_ДіяНаОбраз(unittest.TestCase):
                 self.assertEqual(сказала["смуга_погоди"]["значення"], "deep_frost")
                 self.assertEqual(сказала["смуга_погоди"]["уривок"], "мінус вісім")
 
-        for номер, дія in enumerate((
-                {"intent": "not_requested", "quote": "мінус вісім", "tool": {"name": "save_scenario"}},
-                {"intent": "requested", "quote": "мінус вісім", "tool": {"name": "set_weather_feel", "args": {"feel": "frost"}}},
-                {"intent": "other", "quote": "мінус вісім", "tool": {"name": "save_scenario"}},
-                {"intent": "requested", "quote": "збережи сценарій", "tool": {"name": "save_scenario"}})):
-            текст = json.dumps(повна_відповідь({"reply": "Почула.", "app_action": дія}))
-            кінець = відповідь(відповідь(хід(f"дія-5253-{номер}"), текст), текст)
-            self.assertIsNotNone(кінець["збій"])
-            self.assertEqual(кінець["ситуація"]["версія"], 1)
-            self.assertIsNone(кінець.get("відповідь"))
+        # дія не за договором — не прийнято лише її: текст їй іде далі, інструмента нема; зайві ключі в
+        # «not_requested» — журнал, не вада (п.3)
+        for номер, (дія, вада) in enumerate((
+                ({"intent": "not_requested", "quote": "мінус вісім", "tool": {"name": "save_scenario"}}, None),
+                ({"intent": "requested", "quote": "мінус вісім",
+                  "tool": {"name": "set_weather_feel", "args": {"feel": "frost"}}}, "app_action"),
+                ({"intent": "other", "quote": "мінус вісім", "tool": {"name": "save_scenario"}}, "app_action"),
+                ({"intent": "requested", "quote": "збережи сценарій", "tool": {"name": "save_scenario"}},
+                 "app_action"))):
+            текст = json.dumps(за_номерами(повна_відповідь({"reply": "Почула.", "app_action": дія}), репліки))
+            в = відповідь(хід(f"дія-5253-{номер}"), текст)
+            кінець = в if в["кінець"] else відповідь(в, текст)
+            with self.subTest(дія=дія):
+                self.assertEqual(кінець["збій"] and кінець["збій"]["поле"][:len("app_action")], вада)
+                self.assertEqual(кінець["ситуація"]["версія"], 2)
+                self.assertEqual(кінець["відповідь"], {"reply": "Почула.", "need": "none"})
 
         дія = {"intent": "requested", "quote": "збережи сценарій", "tool": {"name": "save_scenario"}}
-        текст = json.dumps(повна_відповідь({"reply": "Почула твоє прохання.", "app_action": дія}))
+        текст = json.dumps(за_номерами(повна_відповідь({"reply": "Почула твоє прохання.", "app_action": дія}),
+                                       [{"хто": "вона", "текст": "збережи сценарій"}]))
         кінець = відповідь(хід("дія-5253-так", слова="збережи сценарій"), текст)
         self.assertIsNone(кінець["збій"])
         self.assertEqual(кінець["відповідь"]["tool"]["name"], "save_scenario")
 
     def test_запис_5298_явний_намір_і_кожен_факт(self):
-        """На обох записаних репліках відсутній намір і зайва дія дають повтор, явна відповідь дає хід."""
+        """На обох записаних репліках відсутній намір дає повтор лише про дію (#5327: дію не прийнято, текст їй і
+        факти йдуть далі), зайвий інструмент при «not_requested» — журнал, не вада, явна відповідь дає хід."""
         from pathlib import Path
         from ядро.ситуація import СХЕМА
+        from ядро.тести.номери_слів import за_номерами
 
         файл = Path(ТУТ) / "ядро" / "тести" / "фікстури" / "відповіді_розмови-5298.json"
         записи = json.loads(файл.read_text(encoding="utf-8"))
@@ -611,14 +634,15 @@ class Розмова_ДіяНаОбраз(unittest.TestCase):
         for сцена, подія, смуга, рух in сцени:
             запис = записи[сцена]
             репліка = запис["репліка"]
-            сира = json.loads(запис["відповідь_ноутбука"])
-            сонет = json.loads(запис["відповідь_Sonnet"])
+            репліки = [{"хто": "вона", "текст": репліка}]
+            сира = за_номерами(json.loads(запис["відповідь_ноутбука"]), репліки)
+            сонет = за_номерами(json.loads(запис["відповідь_Sonnet"]), репліки)
             без_наміру = {к: в for к, в in сира.items() if к != "app_action"}
             без_наміру["facts"] = dict.fromkeys(СХЕМА["факти"]) | сира["facts"]
             зайва_дія = {**без_наміру, "app_action": {"intent": "not_requested", "tool": сира["app_action"]["tool"]}}
             явна = {**сонет, "facts": dict.fromkeys(СХЕМА["факти"]) | сонет["facts"],
                     "app_action": {"intent": "not_requested"}}
-            for д, вада in ((без_наміру, "app_action"), (зайва_дія, "app_action.tool"), (явна, None)):
+            for д, вада in ((без_наміру, "app_action"), (зайва_дія, None), (явна, None)):
                 with self.subTest(сцена=сцена, поле=вада):
                     в = виклик("ядро", {"дія": "розмова", "вхід": {"розмова": сцена,
                         "дата": "2026-12-04", "екран": {}, "репліки": [{"хто": "вона", "текст": репліка}]}})
@@ -628,7 +652,10 @@ class Розмова_ДіяНаОбраз(unittest.TestCase):
                     if вада:
                         self.assertFalse(вихід["кінець"])
                         повтор = вихід["запити"][0]["модель"]["messages"][0]["content"]
-                        self.assertEqual(json.loads(повтор)["retry"]["field"], вада)
+                        self.assertIn(вада, [в["field"] for в in json.loads(повтор)["retry"]["rejected"]])
+                    elif д is зайва_дія:
+                        self.assertTrue(вихід["кінець"])
+                        self.assertNotIn("tool", вихід["відповідь"])
                     else:
                         self.assertTrue(вихід["кінець"])
                         self.assertIsNone(вихід["збій"])
@@ -2156,8 +2183,9 @@ class Розмова_ОднеРозуміння(unittest.TestCase):
                                                       "ситуація": None, "дата": cls.ДАТА, "модель": {"назва": "m"},
                                                       "екран": {}, "фото": []}})
         from ядро.тести.ситуації import повна_відповідь
+        from ядро.тести.номери_слів import за_номерами
 
-        текст = json.dumps(повна_відповідь(cls.ВІДПОВІДЬ), ensure_ascii=False)
+        текст = json.dumps(за_номерами(повна_відповідь(cls.ВІДПОВІДЬ), cls.репліки), ensure_ascii=False)
         cls.викликів = 0
         while not в.get("кінець") and в.get("запити"):
             з = в["запити"][0]
