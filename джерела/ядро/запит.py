@@ -1052,6 +1052,8 @@ def запит(вид, пул, ситуація, профіль, *, образи
     }
     if any(з["findings"] and any(р.get("withheld") for р in з["findings"]) for з in тіло.get("verdict", ())):
         тіло["knowledge_legend"]["withheld"] = "Judgment withheld. Keep the uncertainty. It is neither a finding to fix nor evidence of a pass."
+    if any(з.get("supports") for з in тіло.get("verdict", ())):
+        тіло["knowledge_legend"]["supports"] = "What the outfit stands on, with each item's role. Information, not a remark: nothing to repair or accept."
 
     if вид == "опис":
         тіло["knowledge_legend"]["sources"] = "Repeated values are in the row."

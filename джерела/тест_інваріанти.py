@@ -3282,6 +3282,7 @@ class РішенняПродукту_Опори(unittest.TestCase):
             if з["рука"] == 1 and з["вид"] in ("ремонт", "вибір"):
                 тіло = json.loads(з["модель"]["messages"][0]["content"])
                 етапи[з["вид"]] = тіло["verdict"]
+                self.assertIn("supports", тіло["knowledge_legend"], f"{з['вид']}: стилістці не сказано, що таке опора")
                 if "candidates" in тіло:
                     кол = тіло["candidates"]["cols"]
                     види.update({р[кол.index("n")]: р[кол.index("kind")] for р in тіло["candidates"]["rows"]})
