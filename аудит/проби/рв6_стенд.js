@@ -1868,9 +1868,23 @@ function щабельЗаглушки(д, коди){
    промпту ходу плиток (театр, концерт, опера — вечір) своєю таблицею. */
 const СТЕНД_ЧАСТИНА_ДНЯ = {theatre: 'evening', opera_premiere: 'evening', club: 'night', wedding_evening: 'evening'};
 const ПИТАННЯ_ОЦІНКИ_З_ЧАТУ = 'Оціни мій образ — як тобі?';
+/* Номери її слів, з яких складено уривок (Е2-межі п.7): модель не передруковує її слова, а називає номери, які код
+   дає в `words` її репліки («1=робочий 2=день …»); слово звіряється без регістру й розділових знаків довкола. */
+function номериСлів(репліка, уривок){
+  const слово = с => с.replace(/^[,.;:!?…«»"“”„()\[\]{}—–-]+|[,.;:!?…«»"“”„()\[\]{}—–-]+$/gu, '').toLowerCase();
+  const її = String(репліка?.words || '').split(' ').filter(Boolean)
+    .map(п => [Number(п.slice(0, п.indexOf('='))), слово(п.slice(п.indexOf('=') + 1))]);
+  const шукане = String(уривок || '').split(/\s+/).map(слово).filter(Boolean);
+  for (let і = 0; шукане.length && і + шукане.length <= її.length; і++)
+    if (шукане.every((с, к) => її[і + к][1] === с)) return її.slice(і, і + шукане.length).map(([н]) => н);
+  return [];
+}
+/* Уривок у формі, яку дає запит: репліка з `words` — номери її слів (договір після Межа-один-читач), без них — текстом
+   (записана збірка #5239 кроку «Стенд-звірки-чинного-шляху» ще просить `quote`). */
+const уривокЗа = (репліка, уривок) => typeof репліка?.words === 'string' ? {words: номериСлів(репліка, уривок)} : {quote: уривок};
 /* Офісна репліка диму. Ситуацію записує її штатний читач за `ситуація_v1.json`. */
 function ходомРозмовиЯдра(розмова, схема){
-  const слова = розмова.findLast(р => р.who === 'her')?.text || '';
+  const її = розмова.findLast(р => р.who === 'her'), слова = її?.text || '', н = у => уривокЗа(її, у);
   const факти = Object.fromEntries((схема?.properties?.facts?.required || []).map(поле => [поле, null]));
   const відповідь = {reply: 'Записала.', need: 'none', facts: факти};
   if (схема?.required?.includes('app_action')) відповідь.app_action = {intent: 'not_requested'};
@@ -1880,10 +1894,10 @@ function ходомРозмовиЯдра(розмова, схема){
   const офіс = /офіс\p{L}*/iu.exec(слова)?.[0];
   const ошатність = /business casual/iu.exec(слова)?.[0];
   const безПідборів = /без підбор\p{L}*/iu.exec(слова)?.[0];
-  if (робота) відповідь.facts.occasion = {value: 'work', quote: робота};
-  if (офіс) відповідь.stages = [{place: 'office', outdoors: false, quote: офіс}];
-  if (ошатність) відповідь.facts.formality = {value: 'neat', quote: ошатність, derived: true};
-  if (безПідборів) відповідь.refusals = [{kind: 'feature', value: 'heels', quote: безПідборів}];
+  if (робота) відповідь.facts.occasion = {value: 'work', ...н(робота)};
+  if (офіс) відповідь.stages = [{place: 'office', outdoors: false, ...н(офіс)}];
+  if (ошатність) відповідь.facts.formality = {value: 'neat', ...н(ошатність), derived: true};
+  if (безПідборів) відповідь.refusals = [{kind: 'feature', value: 'heels', ...н(безПідборів)}];
   return JSON.stringify(відповідь);
 }
 
@@ -2058,12 +2072,12 @@ function збираннямЯдра(промпт){
 function хідЗЛистаЯдра(промпт){
   const схема = промпт?.task?.answer_schema;
   if (!схема?.properties?.app_action || !Array.isArray(промпт.conversation)) return null;
-  const слова = промпт.conversation.findLast(р => р.who === 'her')?.text || '';
+  const її = промпт.conversation.findLast(р => р.who === 'her'), слова = її?.text || '';
   const лист = (РОЗМОВА_СТЕНДУ || []).find(л => л.tool && л.вона.trim() === слова.trim());
   if (!лист) return null;
   const хід = JSON.parse(ходомРозмовиЯдра(промпт.conversation, схема));
   return JSON.stringify({...хід, reply: лист.text || хід.reply, need: лист.need || хід.need,
-    app_action: {intent: 'requested', quote: слова, tool: лист.tool}});
+    app_action: {intent: 'requested', ...уривокЗа(її, слова), tool: лист.tool}});
 }
 
 function відповісти(текст) {
