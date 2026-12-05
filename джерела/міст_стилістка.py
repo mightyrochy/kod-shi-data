@@ -106,11 +106,11 @@ import міст_помічниця as _МП  # запобіжник обіцян
     роль=_ВИМ.РОЛЬ_ЗАСТОСУНКУ + " Help her decide what to buy.",
     вхід=(
         _ВИМ.поле("question", треба=True),
-        _ЗП.Поле("items", "every candidate, with its id, item record and findings from the code for her",
+        _ЗП.Поле("items", "every candidate, with its visible position, full description or available record, and findings for her",
                  "address every candidate separately, in order, by its name or position"),
         _ЗП.Поле("photos", "photo ids in the actual attachment order, with the ids of items in each photo"),
         _ЗП.Поле("own_items", "items she explicitly said she owns, in her words"),
-        _ЗП.Поле("pairings", "catalogue items offered as possible pairings, with shop and item ids"),
+        _ЗП.Поле("pairings", "catalogue items from the existing selection, and which candidate each may be worn with"),
         _ЗП.Поле("search", "catalogue search result and the requested codes"),
         _ЗП.Поле("unread", "photos or items for which the app could not obtain a record"),
         _ВИМ.поле("case"),
@@ -124,7 +124,7 @@ import міст_помічниця as _МП  # запобіжник обіцян
         "that the colour suits her. If a finding is withheld or missing, explain the reason and say "
         "what she can show or measure to resolve it. Never claim an exact size without the measurements.",
         "When she asks you to choose among items, pick one first only when you can name the decisive difference "
-        "in the findings. A missing finding is not evidence that an item passed or failed a check. "
+        "in the findings. Compare verified findings and keep missing or withheld findings unresolved. "
         "If the findings are equal, say in what they are equal. If there isn't enough to compare "
         "them, state what input would make a comparison possible.",
         "Suggest how to wear each item using her own things or the supplied catalogue pairing options. "
