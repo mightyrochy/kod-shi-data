@@ -48,8 +48,6 @@ def _значення_факту(опис):
         return _список(_перелік(опис["значення"]), 1)
     if вид == "число":
         return {"type": "number", "minimum": 0}
-    if вид == "градуси":
-        return {"type": "number", "minimum": -70, "maximum": 60}
     return _перелік(щ["код"] for щ in ДРАБИНА)
 
 
@@ -96,7 +94,11 @@ def схема(інструменти=None):
         обовʼязкові = ["name", "args"] if аргументи.get("required") else ["name"]
         варіанти.append(_обʼєкт(опис, *обовʼязкові))
     if варіанти:
-        поля["tool"] = {"oneOf": варіанти}
+        поля["app_action"] = _обʼєкт({
+            "intent": {"const": "requested"},
+            "quote": _рядок(description="Her exact request for this action from her latest message"),
+            "tool": {"oneOf": варіанти},
+        }, "intent", "quote", "tool")
     return _обʼєкт(поля, "reply")
 
 
