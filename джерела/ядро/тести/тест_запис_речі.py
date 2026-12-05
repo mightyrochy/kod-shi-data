@@ -321,5 +321,29 @@ class ВерхнійШарЗапису(unittest.TestCase):
                                  {"ж-04764": "outerwear_not_closed", "ж-05296": "outerwear_warmth_unknown"})
 
 
+class ВзуттяЗапису(unittest.TestCase):
+    def test_у_мороз_взуття_закриває_лише_тепле_за_записом(self):
+        """У мороз взуття дня закриває пара з теплом у записі: утеплення, а без нього — сезон крамниці (п.23 паспорта)."""
+        from pathlib import Path
+
+        from ядро import пул
+        from ядро.поняття import Ситуація
+        from ядро.тести.тест_н2 import _запис
+
+        шлях = Path(__file__).with_name("фікстури") / "тепло_взуття_мороз.json"
+        вхід = json.loads(шлях.read_text(encoding="utf-8"))
+        каталог = [_запис(ід, "взуття", тип=тип, фото=["https://example.org/boots.jpg"], мітки_речі=вхід["речі"][ід])
+                   for ід, тип in вхід["типи"].items()]
+        for смуга in ("frost", "deep_frost"):
+            with self.subTest(смуга=смуга):
+                день = Ситуація(1, {"смуга_погоди": Факт(смуга, "її_слова", "мороз")})
+                добір = пул.зібрати(день, 1, 17, каталог)
+                self.assertEqual(добір.обовʼязкові, ("shoes",))
+                self.assertEqual([р["ід"] for р in добір.речі], ["ж-09208@favoriteshoes.com.ua"])
+                self.assertEqual({р["ід"]: р["причина"] for р in добір.відкинуто},
+                                 {"ж-08779@favoriteshoes.com.ua": "shoes_not_warm",
+                                  "ж-10181@kasandra.ua": "shoes_not_warm"})
+
+
 if __name__ == "__main__":
     unittest.main()
