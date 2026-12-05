@@ -53,6 +53,7 @@ import міст_помічниця as _МП  # запобіжник обіцян
     "фото_речей": "вхід із показу: ід фото, які показ чіпляє до виклику блоками, у тому самому порядку",
     "відповідь_моделі": "вхід із показу: сира відповідь моделі на промпт першого кроку",
     "мова_тексту": "вхід із показу: мова відповіді — English із мовним шаром, Ukrainian без нього",
+    "покупка": "вихід ядра покупки: оцінені кандидати, фотоприв'язки, власні речі та варіанти до пари",
 }
 
 # ОГОЛОШЕННЯ ЗАДАЧІ — англійською (аудит/ПРОДУКТ.md п.12: промпти функціональної моделі — англійською,
@@ -92,6 +93,44 @@ import міст_помічниця as _МП  # запобіжник обіцян
         # З правилом «Write in the language…» — українською 3 з 3: межа «для_неї» вимагала від
         # англійського тексту «familiar singular» і «feminine grammatical gender». Мову й граматику тепер несе межа
         # `для_неї` за мовою тексту (договір `людський_вихід`, крок 3.6), своєї редакції задача не пише.
+    ),
+    вихід="LOOK_ANSWER",
+    межі=("лише_вхід", "для_неї", "без_чисел_тіла", "без_шкал"),
+    мова_промпту="en",
+    відповідь_як="текст",
+)
+
+
+ПИТАННЯ_ПОКУПКИ = _ЗП.Оголошення(
+    задача="питання_покупки",
+    роль=_ВИМ.РОЛЬ_ЗАСТОСУНКУ + " Help her decide what to buy.",
+    вхід=(
+        _ВИМ.поле("question", треба=True),
+        _ЗП.Поле("items", "every candidate, with its id, item record and findings from the code for her",
+                 "address every candidate separately, in order, by its name or position"),
+        _ЗП.Поле("photos", "photo ids in the actual attachment order, with the ids of items in each photo"),
+        _ЗП.Поле("own_items", "items she explicitly said she owns, in her words"),
+        _ЗП.Поле("pairings", "catalogue items offered as possible pairings, with shop and item ids"),
+        _ЗП.Поле("search", "catalogue search result and the requested codes"),
+        _ЗП.Поле("unread", "photos or items for which the app could not obtain a record"),
+        _ВИМ.поле("case"),
+    ),
+    правила=(
+        "Give her a decision she can use. For each item, explain what the findings establish about "
+        "how it will sit on her body, including the hem and waistband where applicable, "
+        "and what its colour or shine does in her palette.",
+        "Use the attached photos to identify the clothes. Don't substitute one photo or item for another.",
+        "A colour finding alone never establishes fit. Distance from the face alone never establishes "
+        "that the colour suits her. If a finding is withheld or missing, explain the reason and say "
+        "what she can show or measure to resolve it. Never claim an exact size without the measurements.",
+        "When she asks you to choose among items, pick one first only when you can name the decisive difference "
+        "in the findings. If the findings are equal, say in what they are equal. If there isn't enough to compare "
+        "them, state what input would make a comparison possible.",
+        "Suggest how to wear each item using her own things or the supplied catalogue pairing options. "
+        "You can describe a general kind or colour of pairing. Only call a specific item hers or in the catalogue "
+        "when it is given as such.",
+        "When the search result says there are no results, say so in the first sentence. "
+        "Don't substitute a near match or make an offer, price or link up.",
     ),
     вихід="LOOK_ANSWER",
     межі=("лише_вхід", "для_неї", "без_чисел_тіла", "без_шкал"),
@@ -180,5 +219,10 @@ def стилістка(вхід):
         return _json.dumps(прийняти(d["відповідь_моделі"], d.get("промпт")), ensure_ascii=False)
     if not str(d.get("питання") or "").strip():
         return _json.dumps(dict(помилка="нема питання"), ensure_ascii=False)
-    return _json.dumps(dict(промпт=промпт(d["питання"], d.get("речі"), d.get("паспорт"), d.get("сценарій"),
-                                          d.get("фото_речей"), d.get("мова_тексту"))), ensure_ascii=False)
+    if d.get("покупка") is not None:
+        дані = {**d["покупка"], "question": str(d["питання"]).strip()}
+        текст = _json.dumps(_ЗП.зібрати(ПИТАННЯ_ПОКУПКИ, дані, мова_тексту=d.get("мова_тексту")), ensure_ascii=False)
+    else:
+        текст = промпт(d["питання"], d.get("речі"), d.get("паспорт"), d.get("сценарій"),
+                       d.get("фото_речей"), d.get("мова_тексту"))
+    return _json.dumps(dict(промпт=текст), ensure_ascii=False)
