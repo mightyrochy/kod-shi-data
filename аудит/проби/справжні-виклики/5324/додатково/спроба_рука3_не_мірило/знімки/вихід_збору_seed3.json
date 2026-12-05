@@ -1,0 +1,572 @@
+{
+  "прогін": "пр-mxadq5ix0005",
+  "ядро": true,
+  "смуга_погоди": "frost",
+  "вироки_ядра": [
+    {
+      "заява": "palette_choice",
+      "authors": {
+        "scheme": "stylist",
+        "base": "stylist",
+        "saturation": "stylist"
+      },
+      "reasons": {
+        "scheme": [
+          "why_first_advice",
+          "why_occasion",
+          "why_weather"
+        ],
+        "base": [
+          "why_her_contrast",
+          "why_her_eyes"
+        ]
+      },
+      "fallback": null,
+      "rejected": [
+        "reason_not_in_data:why_goal_flatter · goal=none · taken=none"
+      ]
+    },
+    {
+      "заява": "pool_coverage",
+      "взято": 3446,
+      "знято": 24079,
+      "слоти": {
+        "верх": 129,
+        "низ": 901,
+        "сукня": 75,
+        "комплект": 40,
+        "верхній_шар": 32,
+        "взуття": 773,
+        "сумка": 768,
+        "пояс": 180,
+        "головний_убір": 34,
+        "шарф": 187,
+        "прикраси": 60,
+        "сережки": 67,
+        "намисто": 0,
+        "кольє": 56,
+        "браслет": 60,
+        "каблучка": 45,
+        "брошка": 19,
+        "волосся": 20
+      },
+      "причини": {
+        "fabric_off_temperature": 1617,
+        "unsupported_kind": 604,
+        "shoes_off_temperature": 2259,
+        "outerwear_not_warm": 1876,
+        "type_unknown": 18,
+        "palette_dose": 1837,
+        "outside_palette_selection": 15868
+      },
+      "нестача": [
+        {
+          "слот": "намисто",
+          "є": 0,
+          "підлога": 20,
+          "причина": {
+            "catalogue_supply": 0
+          }
+        },
+        {
+          "слот": "брошка",
+          "є": 19,
+          "підлога": 20,
+          "причина": {
+            "palette_dose": 3
+          }
+        }
+      ],
+      "невідомі_межі": [
+        {
+          "поле": "сезон_тканини",
+          "скільки": 20224
+        },
+        {
+          "поле": "ошатність",
+          "скільки": 6089
+        }
+      ],
+      "рука": 1
+    },
+    {
+      "заява": "hand_2_breakage",
+      "правила": [
+        "K-MAT-03",
+        "K-PAL-18"
+      ],
+      "коди": [
+        "K-MAT-03",
+        "K-PAL-18"
+      ],
+      "місця": [
+        "pool",
+        "judge"
+      ],
+      "доступні": [
+        "K-ACC-01",
+        "K-BOD-02",
+        "K-CRA-01",
+        "K-FIT-03",
+        "K-MAT-03",
+        "K-PAL-18",
+        "K-REG-01",
+        "K-SIL-03"
+      ],
+      "без_входу": {
+        "R-COL-16": "особа.бік_b.вхід: eyes_give_no_side",
+        "K-KOH-02": "сценарій.смуга_ошатності: none",
+        "K-OUT-33": "сценарій.смуга_погоди: none_or_cold_suppresses_draped",
+        "K-COL-06-M": "метал: no_self_report_no_jewellery_wish_no_undertone",
+        "K-SHO-16": "сценарій.тривалість_год|дорога_пішки_хв|поверхня: none",
+        "R-MUA-02": "сценарій.макіяж: no_makeup_advice_applies"
+      },
+      "пул": {
+        "брошка": {
+          "removed": 1,
+          "added": 0,
+          "reordered": 6
+        },
+        "верх": {
+          "removed": 36,
+          "added": 20,
+          "reordered": 0
+        },
+        "верхній_шар": {
+          "removed": 25,
+          "added": 11,
+          "reordered": 0
+        },
+        "взуття": {
+          "removed": 26,
+          "added": 0,
+          "reordered": 0
+        },
+        "волосся": {
+          "removed": 7,
+          "added": 7,
+          "reordered": 0
+        },
+        "головний_убір": {
+          "removed": 13,
+          "added": 1,
+          "reordered": 0
+        },
+        "кольє": {
+          "removed": 1,
+          "added": 0,
+          "reordered": 20
+        },
+        "комплект": {
+          "removed": 16,
+          "added": 3,
+          "reordered": 0
+        },
+        "низ": {
+          "removed": 104,
+          "added": 52,
+          "reordered": 0
+        },
+        "пояс": {
+          "removed": 5,
+          "added": 2,
+          "reordered": 0
+        },
+        "сукня": {
+          "removed": 16,
+          "added": 24,
+          "reordered": 0
+        },
+        "сумка": {
+          "removed": 2,
+          "added": 1,
+          "reordered": 0
+        },
+        "шарф": {
+          "removed": 113,
+          "added": 0,
+          "reordered": 0
+        },
+        "rejected_by": {
+          "fabric_in_season_hand_2": 2913
+        }
+      },
+      "запит": [],
+      "рука": 2
+    },
+    {
+      "заява": "pool_coverage",
+      "взято": 3202,
+      "знято": 24323,
+      "слоти": {
+        "верх": 111,
+        "низ": 852,
+        "сукня": 80,
+        "комплект": 29,
+        "верхній_шар": 20,
+        "взуття": 747,
+        "сумка": 767,
+        "пояс": 176,
+        "головний_убір": 22,
+        "шарф": 72,
+        "прикраси": 60,
+        "сережки": 67,
+        "намисто": 0,
+        "кольє": 56,
+        "браслет": 60,
+        "каблучка": 45,
+        "брошка": 18,
+        "волосся": 20
+      },
+      "причини": {
+        "fabric_in_season_hand_2": 2913,
+        "unsupported_kind": 604,
+        "shoes_off_temperature": 2168,
+        "outerwear_not_warm": 1753,
+        "type_unknown": 18,
+        "palette_dose": 1743,
+        "outside_palette_selection": 15124
+      },
+      "нестача": [
+        {
+          "слот": "намисто",
+          "є": 0,
+          "підлога": 20,
+          "причина": {
+            "catalogue_supply": 0
+          }
+        },
+        {
+          "слот": "брошка",
+          "є": 18,
+          "підлога": 20,
+          "причина": {
+            "palette_dose": 4
+          }
+        }
+      ],
+      "невідомі_межі": [
+        {
+          "поле": "сезон_тканини",
+          "скільки": 20224
+        },
+        {
+          "поле": "ошатність",
+          "скільки": 6006
+        }
+      ],
+      "рука": 2
+    },
+    {
+      "крок": "складання",
+      "збій": {
+        "вид": "схема",
+        "частина": "розбір",
+        "поле": "anchor_first.items",
+        "що": "missing dress, set, or top and bottom",
+        "сирий": "{\n  \"version\": \"1\",\n  \"outfits\": [\n    {\n      \"id\": \"filter_and_rank\",\n      \"items\": [\n        \"#45·03\",\n        \"#697·02\",\n        \"#568·06\",\n        \"#28·05\",\n        \"#133·10\",\n        \"#113·07\"\n      ],\n      \"caption\": \"Work-ready office look prioritized for extreme frost protection with a fitted brown knit dress (#45·03) and high-rise plaid trousers (#697·02) to define the waist against the bodycon cut, layered under a warm straight wool coat (#28·05). The ensemble is anchored by matte black boots (#568·06) with a rubber sole for snow traction, finished with an understated grey scarf (#133·10) and a practical blue tote bag (#113·07).\",\n      \"day\": \"work_at_office_and_walking_in_frost\",\n      \"pole\": \"filter_and_rank\"\n    },\n    {\n      \"id\": \"anchor_first\",\n      \"items\": [\n        \"#6·05\",\n        \"#59·07\",\n        \"#113·01\",\n        \"#232·06\",\n        \"#47·10\"\n      ],\n      \"caption\": \"Bold anchor outfit centered on the grey cashmere coat (#6·05) for superior warmth, paired with a blue cotton top (#113·01) to maintain office formality. The look features black suede boots (#232·06) and a brown leather bag (#59·07), softened by a taupe scarf (#47·10).\",\n      \"day\": \"work_at_office_and_walking_in_frost\",\n      \"pole\": \"anchor_first\"\n    },\n    {\n      \"id\": \"ease_the_knot\",\n      \"items\": [\n        \"#7·03\",\n        \"#521·02\",\n        \"#4·05\",\n        \"#465·06\",\n        \"#152·10\"\n      ],\n      \"caption\": \"Solving the fit tightness of the grey bodycon dress (#7·03) by layering it under a relaxed straight coat (#4·05) which adds volume without hiding the silhouette. The outfit uses black rubber-sole ankle boots (#465·06) for snow safety and a grey cashmere scarf (#152·10) to match the coat's tone.\",\n      \"day\": \"work_at_office_and_walking_in_frost\",\n      \"pole\": \"ease_the_knot\"\n    },\n    {\n      \"id\": \"free\",\n      \"items\": [\n        \"#29·04\",\n        \"#615·02\",\n        \"#568·06\",\n        \"#394·07\",\n        \"#38·10\"\n      ],\n      \"caption\": \"Distinct brown set (#29·04) chosen for its wool fabric suitability in frost, paired with blue stretch trousers (#615·02) to elongate the leg line. The matte black boots (#568·06) provide a neutral base, accented by a beige leather bag (#394·07) and a brown cashmere scarf (#38·10) for texture warmth.\",\n      \"day\": \"work_at_office_and_walking_in_frost\",\n      \"pole\": \"free\"\n    },\n    {\n      \"id\": \"free\",\n      \"items\": [\n        \"#32·04\",\n        \"#533·02\",\n        \"#395·06\",\n        \"#169·07\",\n        \"#9·09\"\n      ],\n      \"caption\": \"Relaxed daily office style using a beige wool set (#32·04) and dark blue stretch trousers (#533·02) to create a vertical silhouette. The outfit features achromatic ankle boots with polymer soles (#395·06) for snow grip, a black crossbody bag (#169·07), and a beige wool hat (#9·09) essential for -8°C frost protection.\",\n      \"day\": \"work_at_office_and_walking_in_frost\",\n      \"pole\": \"free\"\n    },\n    {\n      \"id\": \"free\",\n      \"items\": [\n        \"#41·02\",\n        \"#169·07\",\n        \"#590·06\",\n        \"#434·07\",\n        \"#41·10\"\n      ],\n      \"caption\": \"High-fashion office look combining black plaid trousers (#41·02) with a blue top for contrast. The outfit uses high-heeled black boots (#590·06) to add elegance while maintaining walkability, paired with a large black crossbody bag (#169·07) and a black leather scarf (#41·10).\",\n      \"day\": \"work_at_office_and_walking_in_frost\",\n      \"pole\": \"free\"\n    },\n    {\n      \"id\": \"free\",\n      \"items\": [\n        \"#6·03\",\n        \"#521·02\",\n        \"#14·18\",\n        \"#11·09\",\n        \"#113·07\"\n      ],\n      \"caption\": \"Monochrome achromatic ensemble using a grey bodycon dress (#6·03) and black stretch trousers (#521·02) for a streamlined office silhouette. The look includes a light blue hair accessory (#14·18) for pop, a beige wool hat (#11·09) for warmth, and a blue tote bag (#113·07).\",\n      \"day\": \"work_at_office_and_walking_in_frost\",\n      \"pole\": \"free\"\n    }\n  ],\n  \"needed\": [],\n  \"chosen\": []\n}",
+        "спроба": 1,
+        "секунди": null,
+        "дані": null
+      },
+      "рука": 1
+    },
+    {
+      "заява": "outfit_judged",
+      "образ": "р3-без_коду-1",
+      "склад": [
+        "о1",
+        "о2",
+        "о3",
+        "о4"
+      ],
+      "рука": 3
+    },
+    {
+      "заява": "outfit_judged",
+      "образ": "р4-без_коду-1",
+      "склад": [
+        "о1",
+        "о2",
+        "о3",
+        "о4",
+        "о5"
+      ],
+      "рука": 4
+    },
+    {
+      "крок": "складання",
+      "збій": {
+        "вид": "схема",
+        "частина": "розбір",
+        "поле": "outfit_01_filter_and_rank.items",
+        "що": "too many items of kind bottom",
+        "сирий": "{\n  \"version\": \"1\",\n  \"outfits\": [\n    {\n      \"id\": \"outfit_01_filter_and_rank\",\n      \"items\": [\n        \"#39·02\",\n        \"#70·06\",\n        \"#504·02\",\n        \"#10·10\",\n        \"#31·08\",\n        \"#16·12\"\n      ],\n      \"caption\": \"Professional office look anchored by a structured A-line cotton skirt in black. The denim top provides a relaxed, practical layer for walking. Warm black shearling boots handle the frost and snow, while the dark blue wool-blend coat ensures protection from the -8°C weather. A black scarf adds essential neck warmth without disrupting the monochrome office aesthetic.\",\n      \"day\": \"Work in frost with snow\",\n      \"pole\": \"filter_and_rank\"\n    },\n    {\n      \"id\": \"outfit_02_anchor_first\",\n      \"items\": [\n        \"#39·02\",\n        \"#76·06\",\n        \"#49·10\",\n        \"#1·05\",\n        \"#646·06\"\n      ],\n      \"caption\": \"A sophisticated contrast look centered on the black A-line skirt. The beige knitted coat offers a soft, neutral warmth suitable for the winter day. Light grey suede ankle boots add texture and height. A light grey scarf creates a subtle tonal bridge between the dark bottom and lighter top layers, keeping the silhouette clean.\",\n      \"day\": \"Work in frost with snow\",\n      \"pole\": \"anchor_first\"\n    },\n    {\n      \"id\": \"outfit_03_free_ease_the_knot\",\n      \"items\": [\n        \"#194·02\",\n        \"#70·06\",\n        \"#19·05\",\n        \"#3·05\",\n        \"#7·08\",\n        \"#17·18\"\n      ],\n      \"caption\": \"A practical winter walking outfit built around black stretch bodycon trousers. The grey shearling coat provides maximum warmth for the -8°C frost, while the blue shirt underneath breaks up the darkness. A black belt defines the waist under the relaxed coat hem, and a knit beanie completes the cozy, functional look for active commuting.\",\n      \"day\": \"Work in frost with snow\",\n      \"pole\": \"ease_the_knot\"\n    },\n    {\n      \"id\": \"outfit_04_free_tonal_column\",\n      \"items\": [\n        \"#39·02\",\n        \"#76·06\",\n        \"#18·05\",\n        \"#4·12\",\n        \"#45·11\"\n      ],\n      \"caption\": \"Monochromatic elegance using only black and achromatic tones. The A-line skirt anchors the look with office-appropriate structure. The grey wool-blend coat provides warmth while maintaining a sleek line. Grey suede boots match the coat, extending the leg visually. Simple silver earrings add a touch of sparkle suitable for work.\",\n      \"day\": \"Work in frost with snow\",\n      \"pole\": \"free\"\n    },\n    {\n      \"id\": \"outfit_05_free_break\",\n      \"items\": [\n        \"#39·02\",\n        \"#671·06\",\n        \"#18·05\",\n        \"#28·10\",\n        \"#44·10\"\n      ],\n      \"caption\": \"A cozy, layered outfit for snowy conditions. The black A-line skirt remains the formal anchor. Black suede ankle boots offer grip and warmth. The grey coat is worn open over a scarf with a subtle pattern, adding visual interest against the dark palette. Grey earrings balance the monochrome scheme.\",\n      \"day\": \"Work in frost with snow\",\n      \"pole\": \"free\"\n    },\n    {\n      \"id\": \"outfit_06_free_ease_the_knot_variant\",\n      \"items\": [\n        \"#39·02\",\n        \"#681·06\",\n        \"#7·05\",\n        \"#1·05\",\n        \"#7·08\"\n      ],\n      \"caption\": \"Mixing textures for a stylish office commute. The black A-line skirt contrasts with the camel-colored coat and straight-leg trousers worn underneath (if layered) or simply styled with the coat's length creating a long silhouette. The grey shearling boots match the coat perfectly. This look balances warmth with professional polish.\",\n      \"day\": \"Work in frost with snow\",\n      \"pole\": \"free\"\n    },\n    {\n      \"id\": \"outfit_07_free_neutral_plus_accent\",\n      \"items\": [\n        \"#39·02\",\n        \"#108·06\",\n        \"#9·05\",\n        \"#28·10\",\n        \"#4·09\"\n      ],\n      \"caption\": \"A winter outfit focusing on warmth and comfort. The black skirt is paired with stretchy, comfortable boots for walking in snow. A light-colored shearling coat provides necessary insulation against the frost. A knit beanie keeps the head warm during the walk to the office. The combination of dark bottom and light top creates a classic silhouette.\",\n      \"day\": \"Work in frost with snow\",\n      \"pole\": \"free\"\n    }\n  ],\n  \"needed\": [],\n  \"chosen\": []\n}",
+        "спроба": 1,
+        "секунди": null,
+        "дані": null
+      },
+      "рука": 2
+    },
+    {
+      "крок": "складання",
+      "збій": {
+        "вид": "схема",
+        "частина": "розбір",
+        "поле": "filter_and_rank.items",
+        "що": "too many items of kind bag",
+        "сирий": null,
+        "спроба": 2,
+        "секунди": null,
+        "дані": null
+      },
+      "рука": 1
+    },
+    {
+      "крок": "складання",
+      "збій": {
+        "вид": "схема",
+        "частина": "розбір",
+        "поле": "anchor_first.items",
+        "що": "too many items of kind shoes",
+        "сирий": null,
+        "спроба": 2,
+        "секунди": null,
+        "дані": null
+      },
+      "рука": 1
+    },
+    {
+      "крок": "складання",
+      "збій": {
+        "вид": "схема",
+        "частина": "розбір",
+        "поле": "ease_the_knot.items",
+        "що": "too many items of kind shoes",
+        "сирий": null,
+        "спроба": 2,
+        "секунди": null,
+        "дані": null
+      },
+      "рука": 1
+    },
+    {
+      "крок": "складання",
+      "збій": {
+        "вид": "схема",
+        "частина": "розбір",
+        "поле": "free_1.items",
+        "що": "too many items of kind bag",
+        "сирий": null,
+        "спроба": 2,
+        "секунди": null,
+        "дані": null
+      },
+      "рука": 1
+    },
+    {
+      "крок": "складання",
+      "збій": {
+        "вид": "схема",
+        "частина": "розбір",
+        "поле": "free_2.items",
+        "що": "missing dress, set, or top and bottom",
+        "сирий": null,
+        "спроба": 2,
+        "секунди": null,
+        "дані": null
+      },
+      "рука": 1
+    },
+    {
+      "крок": "складання",
+      "збій": {
+        "вид": "схема",
+        "частина": "розбір",
+        "поле": "free_3.items",
+        "що": "missing dress, set, or top and bottom",
+        "сирий": null,
+        "спроба": 2,
+        "секунди": null,
+        "дані": null
+      },
+      "рука": 1
+    },
+    {
+      "крок": "складання",
+      "збій": {
+        "вид": "схема",
+        "частина": "розбір",
+        "поле": "free_4.items",
+        "що": "missing dress, set, or top and bottom",
+        "сирий": null,
+        "спроба": 2,
+        "секунди": null,
+        "дані": null
+      },
+      "рука": 1
+    },
+    {
+      "крок": "складання",
+      "збій": {
+        "вид": "схема",
+        "частина": "розбір",
+        "поле": "filter_and_rank.items",
+        "що": "too many items of kind bag",
+        "сирий": "{\n  \"version\": \"1\",\n  \"outfits\": [\n    {\n      \"id\": \"filter_and_rank\",\n      \"items\": [\n        \"#607·07\",\n        \"#232·07\",\n        \"#595·06\",\n        \"#615·02\",\n        \"#281·07\",\n        \"#465·06\",\n        \"#41·08\"\n      ],\n      \"caption\": \"Warm, protected work outfit for frost: black leather boots and bag anchor the look against a chic black cell-print trousers suit. A navy wool-elasticized skirt provides necessary coverage and warmth under the coat, paired with a navy top for tonal harmony. The black belt defines the waist over the high-rise pants.\",\n      \"day\": \"Work at office + 20 min walk in -8°C frost with snow\",\n      \"pole\": \"filter_and_rank\",\n      \"deliberate\": [],\n      \"done\": [],\n      \"worn\": [\n        {\n          \"item\": \"#607·07\",\n          \"near_face\": null,\n          \"visible_under_coat\": \"yes\",\n          \"unbuttoned\": null,\n          \"words\": null\n        },\n        {\n          \"item\": \"#232·07\",\n          \"near_face\": null,\n          \"visible_under_coat\": \"yes\",\n          \"unbuttoned\": null,\n          \"words\": null\n        },\n        {\n          \"item\": \"#595·06\",\n          \"near_face\": null,\n          \"visible_under_coat\": \"yes\",\n          \"unbuttoned\": null,\n          \"words\": null\n        },\n        {\n          \"item\": \"#615·02\",\n          \"near_face\": null,\n          \"visible_under_coat\": \"yes\",\n          \"unbuttoned\": null,\n          \"words\": null\n        },\n        {\n          \"item\": \"#281·07\",\n          \"near_face\": null,\n          \"visible_under_coat\": \"yes\",\n          \"unbuttoned\": null,\n          \"words\": null\n        },\n        {\n          \"item\": \"#465·06\",\n          \"near_face\": null,\n          \"visible_under_coat\": \"no\",\n          \"unbuttoned\": null,\n          \"words\": null\n        },\n        {\n          \"item\": \"#41·08\",\n          \"near_face\": null,\n          \"visible_under_coat\": \"yes\",\n          \"unbuttoned\": null,\n          \"words\": null\n        }\n      ]\n    },\n    {\n      \"id\": \"anchor_first\",\n      \"items\": [\n        \"#175·10\",\n        \"#324·06\",\n        \"#41·08\",\n        \"#232·07\",\n        \"#457·06\"\n      ],\n      \"caption\": \"Soft winter work look anchored by a white silk floral scarf. A brown leather ankle boot provides warmth and stability for walking on snow. The outfit uses neutral tones to maximize heat retention while maintaining office appropriateness.\",\n      \"day\": \"Work at office + 20 min walk in -8°C frost with snow\",\n      \"pole\": \"anchor_first\",\n      \"deliberate\": [],\n      \"done\": [],\n      \"worn\": [\n        {\n          \"item\": \"#175·10\",\n          \"near_face\": \"yes\",\n          \"visible_under_coat\": \"yes\",\n          \"unbuttoned\": null,\n          \"words\": null\n        },\n        {\n          \"item\": \"#324·06\",\n          \"near_face\": null,\n          \"visible_under_coat\": \"no\",\n          \"unbuttoned\": null,\n          \"words\": null\n        },\n        {\n          \"item\": \"#41·08\",\n          \"near_face\": null,\n          \"visible_under_coat\": \"yes\",\n          \"unbuttoned\": null,\n          \"words\": null\n        },\n        {\n          \"item\": \"#232·07\",\n          \"near_face\": null,\n          \"visible_under_coat\": \"yes\",\n          \"unbuttoned\": null,\n          \"words\": null\n        },\n        {\n          \"item\": \"#457·06\",\n          \"near_face\": null,\n          \"visible_under_coat\": \"no\",\n          \"unbuttoned\": null,\n          \"words\": null\n        }\n      ]\n    },\n    {\n      \"id\": \"ease_the_knot\",\n      \"items\": [\n        \"#175·10\",\n        \"#465·06\",\n        \"#324·06\",\n        \"#232·07\",\n        \"#595·06\"\n      ],\n      \"caption\": \"A refined winter ensemble using a white silk scarf as the only splash of light against an all-neutral dark palette. This solves the 'warmth vs. brightness' conflict by keeping the face illuminated while the body stays insulated in black leather and dark grey wool.\",\n      \"day\": \"Work at office + 20 min walk in -8°C frost with snow\",\n      \"pole\": \"ease_the_knot\",\n      \"deliberate\": [],\n      \"done\": [],\n      \"worn\": [\n        {\n          \"item\": \"#175·10\",\n          \"near_face\": \"yes\",\n          \"visible_under_coat\": \"yes\",\n          \"unbuttoned\": null,\n          \"words\": null\n        },\n        {\n          \"item\": \"#465·06\",\n          \"near_face\": null,\n          \"visible_under_coat\": \"no\",\n          \"unbuttoned\": null,\n          \"words\": null\n        },\n        {\n          \"item\": \"#324·06\",\n          \"near_face\": null,\n          \"visible_under_coat\": \"no\",\n          \"unbuttoned\": null,\n          \"words\": null\n        },\n        {\n          \"item\": \"#232·07\",\n          \"near_face\": null,\n          \"visible_under_coat\": \"yes\",\n          \"unbuttoned\": null,\n          \"words\": null\n        },\n        {\n          \"item\": \"#595·06\",\n          \"near_face\": null,\n          \"visible_under_coat\": \"no\",\n          \"unbuttoned\": null,\n          \"words\": null\n        }\n      ]\n    },\n    {\n      \"id\": \"free_1\",\n      \"items\": [\n        \"#38·10\",\n        \"#232·07\",\n        \"#465·06\",\n        \"#9·09\",\n        \"#113·07\"\n      ],\n      \"caption\": \"Cozy brown-tone work outfit featuring a cashmere scarf and knit hat for frost protection. The look relies on texture (cashmere, wool, leather) to provide interest since color contrast is limited by the cold weather palette.\",\n      \"day\": \"Work at office + 20 min walk in -8°C frost with snow\",\n      \"pole\": \"free\",\n      \"deliberate\": [],\n      \"done\": [],\n      \"worn\": [\n        {\n          \"item\": \"#38·10\",\n          \"near_face\": \"yes\",\n          \"visible_under_coat\": \"yes\",\n          \"unbuttoned\": null,\n          \"words\": null\n        },\n        {\n          \"item\": \"#232·07\",\n          \"near_face\": null,\n          \"visible_under_coat\": \"yes\",\n          \"unbuttoned\": null,\n          \"words\": null\n        },\n        {\n          \"item\": \"#465·06\",\n          \"near_face\": null,\n          \"visible_under_coat\": \"no\",\n          \"unbuttoned\": null,\n          \"words\": null\n        },\n        {\n          \"item\": \"#9·09\",\n          \"near_face\": \"yes\",\n          \"visible_under_coat\": \"yes\",\n          \"unbuttoned\": null,\n          \"words\": null\n        },\n        {\n          \"item\": \"#113·07\",\n          \"near_face\": null,\n          \"visible_under_coat\": \"no\",\n          \"unbuttoned\": null,\n          \"words\": null\n        }\n      ]\n    },\n    {\n      \"id\": \"free_2\",\n      \"items\": [\n        \"#16·05\",\n        \"#754·07\",\n        \"#324·06\",\n        \"#9·09\",\n        \"#41·08\"\n      ],\n      \"caption\": \"Luxurious camel coat ensemble with a black shopper bag. The long camel coat provides maximum coverage against -8°C frost, while the greyish-black shopper is practical for carrying items during the walk.\",\n      \"day\": \"Work at office + 20 min walk in -8°C frost with snow\",\n      \"pole\": \"free\",\n      \"deliberate\": [],\n      \"done\": [],\n      \"worn\": [\n        {\n          \"item\": \"#16·05\",\n          \"near_face\": null,\n          \"visible_under_coat\": \"yes\",\n          \"unbuttoned\": null,\n          \"words\": null\n        },\n        {\n          \"item\": \"#754·07\",\n          \"near_face\": null,\n          \"visible_under_coat\": \"yes\",\n          \"unbuttoned\": null,\n          \"words\": null\n        },\n        {\n          \"item\": \"#324·06\",\n          \"near_face\": null,\n          \"visible_under_coat\": \"no\",\n          \"unbuttoned\": null,\n          \"words\": null\n        },\n        {\n          \"item\": \"#9·09\",\n          \"near_face\": \"yes\",\n          \"visible_under_coat\": \"yes\",\n          \"unbuttoned\": null,\n          \"words\": null\n        },\n        {\n          \"item\": \"#41·08\",\n          \"near_face\": null,\n          \"visible_under_coat\": \"yes\",\n          \"unbuttoned\": null,\n          \"words\": null\n        }\n      ]\n    },\n    {\n      \"id\": \"free_3\",\n      \"items\": [\n        \"#6·05\",\n        \"#232·07\",\n        \"#465·06\",\n        \"#10·10\",\n        \"#77·08\"\n      ],\n      \"caption\": \"Grey wool coat with black accessories for a strictly professional winter look. The camel-colored cashmere scarf adds necessary warmth and softness to the hard lines of the structured grey coat.\",\n      \"day\": \"Work at office + 20 min walk in -8°C frost with snow\",\n      \"pole\": \"free\",\n      \"deliberate\": [],\n      \"done\": [],\n      \"worn\": [\n        {\n          \"item\": \"#6·05\",\n          \"near_face\": null,\n          \"visible_under_coat\": \"yes\",\n          \"unbuttoned\": null,\n          \"words\": null\n        },\n        {\n          \"item\": \"#232·07\",\n          \"near_face\": null,\n          \"visible_under_coat\": \"yes\",\n          \"unbuttoned\": null,\n          \"words\": null\n        },\n        {\n          \"item\": \"#465·06\",\n          \"near_face\": null,\n          \"visible_under_coat\": \"no\",\n          \"unbuttoned\": null,\n          \"words\": null\n        },\n        {\n          \"item\": \"#10·10\",\n          \"near_face\": \"yes\",\n          \"visible_under_coat\": \"yes\",\n          \"unbuttoned\": null,\n          \"words\": null\n        },\n        {\n          \"item\": \"#77·08\",\n          \"near_face\": null,\n          \"visible_under_coat\": \"yes\",\n          \"unbuttoned\": null,\n          \"words\": null\n        }\n      ]\n    },\n    {\n      \"id\": \"free_4\",\n      \"items\": [\n        \"#3·05\",\n        \"#615·02\",\n        \"#595·06\",\n        \"#113·07\",\n        \"#41·08\"\n      ],\n      \"caption\": \"Monochromatic dark grey suit with a black fur vest. The relaxed fit of the medium-grey wool coat provides warmth without sacrificing the professional silhouette required for office work.\",\n      \"day\": \"Work at office + 20 min walk in -8°C frost with snow\",\n      \"pole\": \"free\",\n      \"deliberate\": [],\n      \"done\": [],\n      \"worn\": [\n        {\n          \"item\": \"#3·05\",\n          \"near_face\": null,\n          \"visible_under_coat\": \"yes\",\n          \"unbuttoned\": null,\n          \"words\": null\n        },\n        {\n          \"item\": \"#615·02\",\n          \"near_face\": null,\n          \"visible_under_coat\": \"yes\",\n          \"unbuttoned\": null,\n          \"words\": null\n        },\n        {\n          \"item\": \"#595·06\",\n          \"near_face\": null,\n          \"visible_under_coat\": \"no\",\n          \"unbuttoned\": null,\n          \"words\": null\n        },\n        {\n          \"item\": \"#113·07\",\n          \"near_face\": null,\n          \"visible_under_coat\": \"no\",\n          \"unbuttoned\": null,\n          \"words\": null\n        },\n        {\n          \"item\": \"#41·08\",\n          \"near_face\": null,\n          \"visible_under_coat\": \"yes\",\n          \"unbuttoned\": null,\n          \"words\": null\n        }\n      ]\n    }\n  ],\n  \"needed\": [],\n  \"chosen\": [\n    {\n      \"id\": \"#607·07\",\n      \"why\": \"Best value black leather bag for office work; durable and professional.\"\n    },\n    {\n      \"id\": \"#232·07\",\n      \"why\": \"Large black leather tote suitable for carrying work essentials in frost.\"\n    },\n    {\n      \"id\": \"#595·06\",\n      \"why\": \"Black nubuck ankle boots provide traction and warmth for walking on snow.\"\n    },\n    {\n      \"id\": \"#615·02\",\n      \"why\": \"Navy wide-leg trousers with elastic fabric offer comfort and movement for a lot of walking.\"\n    },\n    {\n      \"id\": \"#281·07\",\n      \"why\": \"Black leather bag alternative for variety; suitable for professional settings.\"\n    },\n    {\n      \"id\": \"#465·06\",\n      \"why\": \"Grey nubuck low heels offer a lighter option that still provides traction in snow.\"\n    },\n    {\n      \"id\": \"#41·08\",\n      \"why\": \"Black leather belt to define waistline and add structure to the outfit.\"\n    },\n    {\n      \"id\": \"#175·10\",\n      \"why\": \"White silk scarf with floral pattern provides necessary face warmth and visual interest against dark winter palette.\"\n    },\n    {\n      \"id\": \"#38·10\",\n      \"why\": \"Brown cashmere scarf offers excellent insulation for -8°C frost; soft texture complements office attire.\"\n    },\n    {\n      \"id\": \"#9·09\",\n      \"why\": \"Light brownish-grey beanie provides head protection against frost while maintaining a neutral winter palette.\"\n    },\n    {\n      \"id\": \"#16·05\",\n      \"why\": \"Long camel coat with alpaca fabric provides maximum warmth for walking in severe frost.\"\n    },\n    {\n      \"id\": \"#754·07\",\n      \"why\": \"Greyish-black shopper bag offers practical capacity for work items during winter walk.\"\n    },\n    {\n      \"id\": \"#6·05\",\n      \"why\": \"Medium grey wool coat with relaxed fit ensures warmth without restricting movement while walking.\"\n    }\n  ]\n}",
+        "спроба": 2,
+        "секунди": null,
+        "дані": null
+      },
+      "рука": 1
+    },
+    {
+      "крок": "складання",
+      "збій": {
+        "вид": "схема",
+        "частина": "розбір",
+        "поле": "outfits_wanted",
+        "що": "field outside schema",
+        "сирий": "{\n  \"version\": \"1\",\n  \"outfits\": [\n    {\n      \"id\": \"outfit_01_filter_and_rank\",\n      \"items\": [\n        \"#736·02\",\n        \"#19·05\",\n        \"#440·06\",\n        \"#115·07\",\n        \"#6·18\"\n      ],\n      \"caption\": \"Office-ready winter workwear: straight black polyester trousers with a high waist under a relaxed beige-fleece peacoat, styled with dark gray leather boots and a light brown straw headband for warmth.\",\n      \"day\": \"work office walk frost snow\",\n      \"pole\": \"filter_and_rank\",\n      \"deliberate\": [],\n      \"done\": [],\n      \"worn\": [\n        {\n          \"item\": \"#736·02\",\n          \"near_face\": null,\n          \"visible_under_coat\": \"yes\",\n          \"unbuttoned\": null,\n          \"words\": null\n        },\n        {\n          \"item\": \"#19·05\",\n          \"near_face\": null,\n          \"visible_under_coat\": \"no\",\n          \"unbuttoned\": null,\n          \"words\": null\n        }\n      ]\n    },\n    {\n      \"id\": \"outfit_02_anchor_first\",\n      \"items\": [\n        \"#39·01\",\n        \"#70·06\",\n        \"#384·07\"\n      ],\n      \"caption\": \"A soft blue viscose cardigan worn as a dominant top layer over neutral basics, paired with black rubber boots and a mossy-green suede bag to ground the look in nature tones for cold weather.\",\n      \"day\": \"work office walk frost snow\",\n      \"pole\": \"anchor_first\",\n      \"deliberate\": [\n        {\n          \"item\": \"#39·01\",\n          \"why\": \"Choosing a blue cardigan as the anchor 'top' allows for flexibility in pairing with any neutral bottom, satisfying the 'work' formality while addressing the cold via fabric choice (viscose is listed but assumed warm weight or layered).\",\n          \"finding\": \"unknown\"\n        }\n      ],\n      \"done\": [],\n      \"worn\": []\n    },\n    {\n      \"id\": \"outfit_03_free_1\",\n      \"items\": [\n        \"#4·03\",\n        \"#2·05\",\n        \"#615·06\",\n        \"#7·08\"\n      ],\n      \"caption\": \"Elegant monochrome look: a straight silver-tinged dress worn under a grey fur coat, finished with black patent leather boots and a black leather belt to cinch the relaxed silhouette.\",\n      \"day\": \"work office walk frost snow\",\n      \"pole\": \"free\",\n      \"deliberate\": [],\n      \"done\": [],\n      \"worn\": [\n        {\n          \"item\": \"#4·03\",\n          \"near_face\": null,\n          \"visible_under_coat\": \"yes\",\n          \"unbuttoned\": null,\n          \"words\": null\n        }\n      ]\n    },\n    {\n      \"id\": \"outfit_04_free_2\",\n      \"items\": [\n        \"#19·05\",\n        \"#39·03\",\n        \"#328·06\",\n        \"#45·08\"\n      ],\n      \"caption\": \"Tonal warm neutral outfit: a beige viscose fitted dress with print worn under a beige-fleece peacoat, accented by grey suede UGGs and a brown leather belt.\",\n      \"day\": \"work office walk frost snow\",\n      \"pole\": \"free\",\n      \"deliberate\": [],\n      \"done\": [],\n      \"worn\": [\n        {\n          \"item\": \"#19·05\",\n          \"near_face\": null,\n          \"visible_under_coat\": \"no\",\n          \"unbuttoned\": null,\n          \"words\": null\n        },\n        {\n          \"item\": \"#39·03\",\n          \"near_face\": null,\n          \"visible_under_coat\": \"yes\",\n          \"unbuttoned\": null,\n          \"words\": null\n        }\n      ]\n    },\n    {\n      \"id\": \"outfit_05_free_3\",\n      \"items\": [\n        \"#4·04\",\n        \"#9·05\",\n        \"#115·07\"\n      ],\n      \"caption\": \"Casual chic set: a grey relaxed knit suit top and bottom worn under a camel-fleece coat, paired with a black suede clutch bag for the office commute.\",\n      \"day\": \"work office walk frost snow\",\n      \"pole\": \"free\",\n      \"deliberate\": [],\n      \"done\": [],\n      \"worn\": [\n        {\n          \"item\": \"#4·04\",\n          \"near_face\": null,\n          \"visible_under_coat\": \"yes\",\n          \"unbuttoned\": null,\n          \"words\": null\n        }\n      ]\n    },\n    {\n      \"id\": \"outfit_06_free_4\",\n      \"items\": [\n        \"#35·01\",\n        \"#272·02\",\n        \"#70·06\"\n      ],\n      \"caption\": \"Minimalist work look: a beige cotton fitted blouse tucked into black straight polyester trousers, finished with classic black ankle boots for easy walking in snow.\",\n      \"day\": \"work office walk frost snow\",\n      \"pole\": \"free\",\n      \"deliberate\": [],\n      \"done\": [],\n      \"worn\": [\n        {\n          \"item\": \"#35·01\",\n          \"near_face\": null,\n          \"visible_under_coat\": \"no\",\n          \"unbuttoned\": null,\n          \"words\": null\n        }\n      ]\n    },\n    {\n      \"id\": \"outfit_07_free_5\",\n      \"items\": [\n        \"#73·01\",\n        \"#240·02\",\n        \"#646·06\",\n        \"#349·07\"\n      ],\n      \"caption\": \"Soft winter ensemble: a blue cotton sweater worn with black straight polyester trousers, elevated by black chunky-heel boots and a black textile tote bag.\",\n      \"day\": \"work office walk frost snow\",\n      \"pole\": \"free\",\n      \"deliberate\": [],\n      \"done\": [],\n      \"worn\": [\n        {\n          \"item\": \"#73·01\",\n          \"near_face\": null,\n          \"visible_under_coat\": \"no\",\n          \"unbuttoned\": null,\n          \"words\": null\n        },\n        {\n          \"item\": \"#240·02\",\n          \"near_face\": null,\n          \"visible_under_coat\": \"yes\",\n          \"unbuttoned\": null,\n          \"words\": null\n        }\n      ]\n    },\n    {\n      \"id\": \"outfit_08_free_6\",\n      \"items\": [\n        \"#55·03\",\n        \"#70·06\",\n        \"#10·10\"\n      ],\n      \"caption\": \"Cozy knitwear style: a bodycon gold-toned knitted dress paired with black ankle boots and a black scarf to add warmth during the 20-minute walk in frost.\",\n      \"day\": \"work office walk frost snow\",\n      \"pole\": \"free\",\n      \"deliberate\": [],\n      \"done\": [],\n      \"worn\": [\n        {\n          \"item\": \"#55·03\",\n          \"near_face\": null,\n          \"visible_under_coat\": \"no\",\n          \"unbuttoned\": null,\n          \"words\": null\n        }\n      ]\n    },\n    {\n      \"id\": \"outfit_09_free_7\",\n      \"items\": [\n        \"#18·05\",\n        \"#240·02\",\n        \"#328·06\"\n      ],\n      \"caption\": \"Structured winter outerwear: a grey straight peacoat worn over black bodycon trousers, completed with grey suede UGGs for maximum comfort in snow.\",\n      \"day\": \"work office walk frost snow\",\n      \"pole\": \"free\",\n      \"deliberate\": [],\n      \"done\": [],\n      \"worn\": [\n        {\n          \"item\": \"#18·05\",\n          \"near_face\": null,\n          \"visible_under_coat\": \"no\",\n          \"unbuttoned\": null,\n          \"words\": null\n        }\n      ]\n    },\n    {\n      \"id\": \"outfit_10_free_8\",\n      \"items\": [\n        \"#39·01\",\n        \"#504·02\",\n        \"#412·07\"\n      ],\n      \"caption\": \"Denim and knit combo: a blue viscose cardigan over blue denim straight trousers, accessorized with a green suede backpack for a practical office-to-walk transition.\",\n      \"day\": \"work office walk frost snow\",\n      \"pole\": \"free\",\n      \"deliberate\": [],\n      \"done\": [],\n      \"worn\": [\n        {\n          \"item\": \"#39·01\",\n          \"near_face\": null,\n          \"visible_under_coat\": \"no\",\n          \"unbuttoned\": null,\n          \"words\": null\n        }\n      ]\n    }\n  ],\n  \"outfits_wanted\": 10,\n  \"coat_required\": true,\n  \"selection_policy\": {\n    \"priority\": [\n      \"her occasion, day and intent\",\n      \"distinct outfit idea\"\n    ],\n    \"findings_are_scores\": false\n  },\n  \"pool_keys\": {\n    \"n\": \"exact item number\",\n    \"sources\": \"provenance; repeated field values and color/hex/family/L are in the same row\",\n    \"palette_branch\": \"branch for rank_facts\"\n  },\n  \"knowledge_legend\": {\n    \"unknown\": \"The value is missing. Make no claim about it.\",\n    \"uncertain\": \"Only the supplied interval or bounds are known.\",\n    \"missing_input\": \"The rule could not be applied with the available inputs.\"\n  },\n  \"retry\": {},\n  \"poles\": [\n    {\n      \"id\": \"filter_and_rank\",\n      \"idea\": \"Build an outfit from high-ranked candidates across the relevant kinds, taking the known conditions of her day into account.\"\n    },\n    {\n      \"id\": \"anchor_first\",\n      \"idea\": \"Build the outfit around the most striking item in this pool.\"\n    },\n    {\n      \"id\": \"ease_the_knot\",\n      \"idea\": \"Keep an outfit idea and solve its tightest spot by changing an item within that kind.\"\n    },\n    {\n      \"id\": \"free\",\n      \"idea\": \"Use your own distinct ideas and caption each one so that its idea shows.\",\n      \"outfits\": 7\n    }\n  ],\n  \"poles_unavailable\": [\n    \"tonal_column\",\n    \"break\"\n  ],\n  \"style_rules\": [\n    {\n      \"id\": \"K-KOH-08\",\n      \"missing_input\": \"чужий_колір\",\n      \"origin\": \"unknown\"\n    },\n    {\n      \"id\": \"K-SHO-16\",\n      \"missing_input\": \"пішки_хв\",\n      \"origin\": \"unknown\"\n    }\n  ],\n  \"occasion_rules\": [\n    \"K-KOH-08\",\n    \"K-KOH-07\"\n  ],\n  \"kind_notes\": {\n    \"top\": 8,\n    \"bottom\": 9,\n    \"dress\": 9,\n    \"set\": 5,\n    \"outerwear\": 19,\n    \"shoes\": 21,\n    \"bag\": 21,\n    \"belt\": 8,\n    \"headwear\": 4,\n    \"scarf\": 10,\n    \"jewelry\": 3,\n    \"earrings\": 14,\n    \"necklace\": 3,\n    \"bracelet\": 3,\n    \"ring\": 3,\n    \"brooch\": 3,\n    \"hair\": 3\n  },\n  \"silhouette\": {\n    \"goal_from_her_words\": {},\n    \"knowledge\": [\n      \"Прямий крій продовжує лінію тіла. Розкльошений крій додає ширини донизу. Запах або пояс роблять талію помітнішою.\",\n      \"Коли верх і низ об'ємні, заправжений верх або відкриті зап'ястя, щиколотки чи шия допомагають побачити форму.\",\n      \"Відкритий довгий шар, вертикальний шов або близькі за тоном верх і низ продовжують лінію образу.\",\n      \"Високий пояс, стрілка на штанах і взуття в тон низу можуть візуально подовжити лінію ніг.\",\n      \"Край подолу, манжети чи халяви привертає увагу до ділянки, на якій він закінчується.\",\n      \"Структуровані плечі врівноважують ширші стегна. М'які плечі й ширший низ врівноважують ширший верх.\",\n      \"Запах і приталений крій повторюють виражену талію. Прямий крій або відкрите пальто ведуть погляд уздовж фігури.\"\n    ]\n  }\n}",
+        "спроба": 2,
+        "секунди": null,
+        "дані": null
+      },
+      "рука": 2
+    },
+    {
+      "рука": 1,
+      "збій": {
+        "вид": "схема",
+        "частина": "розбір",
+        "поле": "filter_and_rank.items",
+        "що": "too many items of kind bag",
+        "сирий": "{\n  \"version\": \"1\",\n  \"outfits\": [\n    {\n      \"id\": \"filter_and_rank\",\n      \"items\": [\n        \"#607·07\",\n        \"#232·07\",\n        \"#595·06\",\n        \"#615·02\",\n        \"#281·07\",\n        \"#465·06\",\n        \"#41·08\"\n      ],\n      \"caption\": \"Warm, protected work outfit for frost: black leather boots and bag anchor the look against a chic black cell-print trousers suit. A navy wool-elasticized skirt provides necessary coverage and warmth under the coat, paired with a navy top for tonal harmony. The black belt defines the waist over the high-rise pants.\",\n      \"day\": \"Work at office + 20 min walk in -8°C frost with snow\",\n      \"pole\": \"filter_and_rank\",\n      \"deliberate\": [],\n      \"done\": [],\n      \"worn\": [\n        {\n          \"item\": \"#607·07\",\n          \"near_face\": null,\n          \"visible_under_coat\": \"yes\",\n          \"unbuttoned\": null,\n          \"words\": null\n        },\n        {\n          \"item\": \"#232·07\",\n          \"near_face\": null,\n          \"visible_under_coat\": \"yes\",\n          \"unbuttoned\": null,\n          \"words\": null\n        },\n        {\n          \"item\": \"#595·06\",\n          \"near_face\": null,\n          \"visible_under_coat\": \"yes\",\n          \"unbuttoned\": null,\n          \"words\": null\n        },\n        {\n          \"item\": \"#615·02\",\n          \"near_face\": null,\n          \"visible_under_coat\": \"yes\",\n          \"unbuttoned\": null,\n          \"words\": null\n        },\n        {\n          \"item\": \"#281·07\",\n          \"near_face\": null,\n          \"visible_under_coat\": \"yes\",\n          \"unbuttoned\": null,\n          \"words\": null\n        },\n        {\n          \"item\": \"#465·06\",\n          \"near_face\": null,\n          \"visible_under_coat\": \"no\",\n          \"unbuttoned\": null,\n          \"words\": null\n        },\n        {\n          \"item\": \"#41·08\",\n          \"near_face\": null,\n          \"visible_under_coat\": \"yes\",\n          \"unbuttoned\": null,\n          \"words\": null\n        }\n      ]\n    },\n    {\n      \"id\": \"anchor_first\",\n      \"items\": [\n        \"#175·10\",\n        \"#324·06\",\n        \"#41·08\",\n        \"#232·07\",\n        \"#457·06\"\n      ],\n      \"caption\": \"Soft winter work look anchored by a white silk floral scarf. A brown leather ankle boot provides warmth and stability for walking on snow. The outfit uses neutral tones to maximize heat retention while maintaining office appropriateness.\",\n      \"day\": \"Work at office + 20 min walk in -8°C frost with snow\",\n      \"pole\": \"anchor_first\",\n      \"deliberate\": [],\n      \"done\": [],\n      \"worn\": [\n        {\n          \"item\": \"#175·10\",\n          \"near_face\": \"yes\",\n          \"visible_under_coat\": \"yes\",\n          \"unbuttoned\": null,\n          \"words\": null\n        },\n        {\n          \"item\": \"#324·06\",\n          \"near_face\": null,\n          \"visible_under_coat\": \"no\",\n          \"unbuttoned\": null,\n          \"words\": null\n        },\n        {\n          \"item\": \"#41·08\",\n          \"near_face\": null,\n          \"visible_under_coat\": \"yes\",\n          \"unbuttoned\": null,\n          \"words\": null\n        },\n        {\n          \"item\": \"#232·07\",\n          \"near_face\": null,\n          \"visible_under_coat\": \"yes\",\n          \"unbuttoned\": null,\n          \"words\": null\n        },\n        {\n          \"item\": \"#457·06\",\n          \"near_face\": null,\n          \"visible_under_coat\": \"no\",\n          \"unbuttoned\": null,\n          \"words\": null\n        }\n      ]\n    },\n    {\n      \"id\": \"ease_the_knot\",\n      \"items\": [\n        \"#175·10\",\n        \"#465·06\",\n        \"#324·06\",\n        \"#232·07\",\n        \"#595·06\"\n      ],\n      \"caption\": \"A refined winter ensemble using a white silk scarf as the only splash of light against an all-neutral dark palette. This solves the 'warmth vs. brightness' conflict by keeping the face illuminated while the body stays insulated in black leather and dark grey wool.\",\n      \"day\": \"Work at office + 20 min walk in -8°C frost with snow\",\n      \"pole\": \"ease_the_knot\",\n      \"deliberate\": [],\n      \"done\": [],\n      \"worn\": [\n        {\n          \"item\": \"#175·10\",\n          \"near_face\": \"yes\",\n          \"visible_under_coat\": \"yes\",\n          \"unbuttoned\": null,\n          \"words\": null\n        },\n        {\n          \"item\": \"#465·06\",\n          \"near_face\": null,\n          \"visible_under_coat\": \"no\",\n          \"unbuttoned\": null,\n          \"words\": null\n        },\n        {\n          \"item\": \"#324·06\",\n          \"near_face\": null,\n          \"visible_under_coat\": \"no\",\n          \"unbuttoned\": null,\n          \"words\": null\n        },\n        {\n          \"item\": \"#232·07\",\n          \"near_face\": null,\n          \"visible_under_coat\": \"yes\",\n          \"unbuttoned\": null,\n          \"words\": null\n        },\n        {\n          \"item\": \"#595·06\",\n          \"near_face\": null,\n          \"visible_under_coat\": \"no\",\n          \"unbuttoned\": null,\n          \"words\": null\n        }\n      ]\n    },\n    {\n      \"id\": \"free_1\",\n      \"items\": [\n        \"#38·10\",\n        \"#232·07\",\n        \"#465·06\",\n        \"#9·09\",\n        \"#113·07\"\n      ],\n      \"caption\": \"Cozy brown-tone work outfit featuring a cashmere scarf and knit hat for frost protection. The look relies on texture (cashmere, wool, leather) to provide interest since color contrast is limited by the cold weather palette.\",\n      \"day\": \"Work at office + 20 min walk in -8°C frost with snow\",\n      \"pole\": \"free\",\n      \"deliberate\": [],\n      \"done\": [],\n      \"worn\": [\n        {\n          \"item\": \"#38·10\",\n          \"near_face\": \"yes\",\n          \"visible_under_coat\": \"yes\",\n          \"unbuttoned\": null,\n          \"words\": null\n        },\n        {\n          \"item\": \"#232·07\",\n          \"near_face\": null,\n          \"visible_under_coat\": \"yes\",\n          \"unbuttoned\": null,\n          \"words\": null\n        },\n        {\n          \"item\": \"#465·06\",\n          \"near_face\": null,\n          \"visible_under_coat\": \"no\",\n          \"unbuttoned\": null,\n          \"words\": null\n        },\n        {\n          \"item\": \"#9·09\",\n          \"near_face\": \"yes\",\n          \"visible_under_coat\": \"yes\",\n          \"unbuttoned\": null,\n          \"words\": null\n        },\n        {\n          \"item\": \"#113·07\",\n          \"near_face\": null,\n          \"visible_under_coat\": \"no\",\n          \"unbuttoned\": null,\n          \"words\": null\n        }\n      ]\n    },\n    {\n      \"id\": \"free_2\",\n      \"items\": [\n        \"#16·05\",\n        \"#754·07\",\n        \"#324·06\",\n        \"#9·09\",\n        \"#41·08\"\n      ],\n      \"caption\": \"Luxurious camel coat ensemble with a black shopper bag. The long camel coat provides maximum coverage against -8°C frost, while the greyish-black shopper is practical for carrying items during the walk.\",\n      \"day\": \"Work at office + 20 min walk in -8°C frost with snow\",\n      \"pole\": \"free\",\n      \"deliberate\": [],\n      \"done\": [],\n      \"worn\": [\n        {\n          \"item\": \"#16·05\",\n          \"near_face\": null,\n          \"visible_under_coat\": \"yes\",\n          \"unbuttoned\": null,\n          \"words\": null\n        },\n        {\n          \"item\": \"#754·07\",\n          \"near_face\": null,\n          \"visible_under_coat\": \"yes\",\n          \"unbuttoned\": null,\n          \"words\": null\n        },\n        {\n          \"item\": \"#324·06\",\n          \"near_face\": null,\n          \"visible_under_coat\": \"no\",\n          \"unbuttoned\": null,\n          \"words\": null\n        },\n        {\n          \"item\": \"#9·09\",\n          \"near_face\": \"yes\",\n          \"visible_under_coat\": \"yes\",\n          \"unbuttoned\": null,\n          \"words\": null\n        },\n        {\n          \"item\": \"#41·08\",\n          \"near_face\": null,\n          \"visible_under_coat\": \"yes\",\n          \"unbuttoned\": null,\n          \"words\": null\n        }\n      ]\n    },\n    {\n      \"id\": \"free_3\",\n      \"items\": [\n        \"#6·05\",\n        \"#232·07\",\n        \"#465·06\",\n        \"#10·10\",\n        \"#77·08\"\n      ],\n      \"caption\": \"Grey wool coat with black accessories for a strictly professional winter look. The camel-colored cashmere scarf adds necessary warmth and softness to the hard lines of the structured grey coat.\",\n      \"day\": \"Work at office + 20 min walk in -8°C frost with snow\",\n      \"pole\": \"free\",\n      \"deliberate\": [],\n      \"done\": [],\n      \"worn\": [\n        {\n          \"item\": \"#6·05\",\n          \"near_face\": null,\n          \"visible_under_coat\": \"yes\",\n          \"unbuttoned\": null,\n          \"words\": null\n        },\n        {\n          \"item\": \"#232·07\",\n          \"near_face\": null,\n          \"visible_under_coat\": \"yes\",\n          \"unbuttoned\": null,\n          \"words\": null\n        },\n        {\n          \"item\": \"#465·06\",\n          \"near_face\": null,\n          \"visible_under_coat\": \"no\",\n          \"unbuttoned\": null,\n          \"words\": null\n        },\n        {\n          \"item\": \"#10·10\",\n          \"near_face\": \"yes\",\n          \"visible_under_coat\": \"yes\",\n          \"unbuttoned\": null,\n          \"words\": null\n        },\n        {\n          \"item\": \"#77·08\",\n          \"near_face\": null,\n          \"visible_under_coat\": \"yes\",\n          \"unbuttoned\": null,\n          \"words\": null\n        }\n      ]\n    },\n    {\n      \"id\": \"free_4\",\n      \"items\": [\n        \"#3·05\",\n        \"#615·02\",\n        \"#595·06\",\n        \"#113·07\",\n        \"#41·08\"\n      ],\n      \"caption\": \"Monochromatic dark grey suit with a black fur vest. The relaxed fit of the medium-grey wool coat provides warmth without sacrificing the professional silhouette required for office work.\",\n      \"day\": \"Work at office + 20 min walk in -8°C frost with snow\",\n      \"pole\": \"free\",\n      \"deliberate\": [],\n      \"done\": [],\n      \"worn\": [\n        {\n          \"item\": \"#3·05\",\n          \"near_face\": null,\n          \"visible_under_coat\": \"yes\",\n          \"unbuttoned\": null,\n          \"words\": null\n        },\n        {\n          \"item\": \"#615·02\",\n          \"near_face\": null,\n          \"visible_under_coat\": \"yes\",\n          \"unbuttoned\": null,\n          \"words\": null\n        },\n        {\n          \"item\": \"#595·06\",\n          \"near_face\": null,\n          \"visible_under_coat\": \"no\",\n          \"unbuttoned\": null,\n          \"words\": null\n        },\n        {\n          \"item\": \"#113·07\",\n          \"near_face\": null,\n          \"visible_under_coat\": \"no\",\n          \"unbuttoned\": null,\n          \"words\": null\n        },\n        {\n          \"item\": \"#41·08\",\n          \"near_face\": null,\n          \"visible_under_coat\": \"yes\",\n          \"unbuttoned\": null,\n          \"words\": null\n        }\n      ]\n    }\n  ],\n  \"needed\": [],\n  \"chosen\": [\n    {\n      \"id\": \"#607·07\",\n      \"why\": \"Best value black leather bag for office work; durable and professional.\"\n    },\n    {\n      \"id\": \"#232·07\",\n      \"why\": \"Large black leather tote suitable for carrying work essentials in frost.\"\n    },\n    {\n      \"id\": \"#595·06\",\n      \"why\": \"Black nubuck ankle boots provide traction and warmth for walking on snow.\"\n    },\n    {\n      \"id\": \"#615·02\",\n      \"why\": \"Navy wide-leg trousers with elastic fabric offer comfort and movement for a lot of walking.\"\n    },\n    {\n      \"id\": \"#281·07\",\n      \"why\": \"Black leather bag alternative for variety; suitable for professional settings.\"\n    },\n    {\n      \"id\": \"#465·06\",\n      \"why\": \"Grey nubuck low heels offer a lighter option that still provides traction in snow.\"\n    },\n    {\n      \"id\": \"#41·08\",\n      \"why\": \"Black leather belt to define waistline and add structure to the outfit.\"\n    },\n    {\n      \"id\": \"#175·10\",\n      \"why\": \"White silk scarf with floral pattern provides necessary face warmth and visual interest against dark winter palette.\"\n    },\n    {\n      \"id\": \"#38·10\",\n      \"why\": \"Brown cashmere scarf offers excellent insulation for -8°C frost; soft texture complements office attire.\"\n    },\n    {\n      \"id\": \"#9·09\",\n      \"why\": \"Light brownish-grey beanie provides head protection against frost while maintaining a neutral winter palette.\"\n    },\n    {\n      \"id\": \"#16·05\",\n      \"why\": \"Long camel coat with alpaca fabric provides maximum warmth for walking in severe frost.\"\n    },\n    {\n      \"id\": \"#754·07\",\n      \"why\": \"Greyish-black shopper bag offers practical capacity for work items during winter walk.\"\n    },\n    {\n      \"id\": \"#6·05\",\n      \"why\": \"Medium grey wool coat with relaxed fit ensures warmth without restricting movement while walking.\"\n    }\n  ]\n}",
+        "спроба": 2,
+        "секунди": null,
+        "дані": null
+      }
+    },
+    {
+      "рука": 2,
+      "збій": {
+        "вид": "схема",
+        "частина": "розбір",
+        "поле": "outfits_wanted",
+        "що": "field outside schema",
+        "сирий": "{\n  \"version\": \"1\",\n  \"outfits\": [\n    {\n      \"id\": \"outfit_01_filter_and_rank\",\n      \"items\": [\n        \"#736·02\",\n        \"#19·05\",\n        \"#440·06\",\n        \"#115·07\",\n        \"#6·18\"\n      ],\n      \"caption\": \"Office-ready winter workwear: straight black polyester trousers with a high waist under a relaxed beige-fleece peacoat, styled with dark gray leather boots and a light brown straw headband for warmth.\",\n      \"day\": \"work office walk frost snow\",\n      \"pole\": \"filter_and_rank\",\n      \"deliberate\": [],\n      \"done\": [],\n      \"worn\": [\n        {\n          \"item\": \"#736·02\",\n          \"near_face\": null,\n          \"visible_under_coat\": \"yes\",\n          \"unbuttoned\": null,\n          \"words\": null\n        },\n        {\n          \"item\": \"#19·05\",\n          \"near_face\": null,\n          \"visible_under_coat\": \"no\",\n          \"unbuttoned\": null,\n          \"words\": null\n        }\n      ]\n    },\n    {\n      \"id\": \"outfit_02_anchor_first\",\n      \"items\": [\n        \"#39·01\",\n        \"#70·06\",\n        \"#384·07\"\n      ],\n      \"caption\": \"A soft blue viscose cardigan worn as a dominant top layer over neutral basics, paired with black rubber boots and a mossy-green suede bag to ground the look in nature tones for cold weather.\",\n      \"day\": \"work office walk frost snow\",\n      \"pole\": \"anchor_first\",\n      \"deliberate\": [\n        {\n          \"item\": \"#39·01\",\n          \"why\": \"Choosing a blue cardigan as the anchor 'top' allows for flexibility in pairing with any neutral bottom, satisfying the 'work' formality while addressing the cold via fabric choice (viscose is listed but assumed warm weight or layered).\",\n          \"finding\": \"unknown\"\n        }\n      ],\n      \"done\": [],\n      \"worn\": []\n    },\n    {\n      \"id\": \"outfit_03_free_1\",\n      \"items\": [\n        \"#4·03\",\n        \"#2·05\",\n        \"#615·06\",\n        \"#7·08\"\n      ],\n      \"caption\": \"Elegant monochrome look: a straight silver-tinged dress worn under a grey fur coat, finished with black patent leather boots and a black leather belt to cinch the relaxed silhouette.\",\n      \"day\": \"work office walk frost snow\",\n      \"pole\": \"free\",\n      \"deliberate\": [],\n      \"done\": [],\n      \"worn\": [\n        {\n          \"item\": \"#4·03\",\n          \"near_face\": null,\n          \"visible_under_coat\": \"yes\",\n          \"unbuttoned\": null,\n          \"words\": null\n        }\n      ]\n    },\n    {\n      \"id\": \"outfit_04_free_2\",\n      \"items\": [\n        \"#19·05\",\n        \"#39·03\",\n        \"#328·06\",\n        \"#45·08\"\n      ],\n      \"caption\": \"Tonal warm neutral outfit: a beige viscose fitted dress with print worn under a beige-fleece peacoat, accented by grey suede UGGs and a brown leather belt.\",\n      \"day\": \"work office walk frost snow\",\n      \"pole\": \"free\",\n      \"deliberate\": [],\n      \"done\": [],\n      \"worn\": [\n        {\n          \"item\": \"#19·05\",\n          \"near_face\": null,\n          \"visible_under_coat\": \"no\",\n          \"unbuttoned\": null,\n          \"words\": null\n        },\n        {\n          \"item\": \"#39·03\",\n          \"near_face\": null,\n          \"visible_under_coat\": \"yes\",\n          \"unbuttoned\": null,\n          \"words\": null\n        }\n      ]\n    },\n    {\n      \"id\": \"outfit_05_free_3\",\n      \"items\": [\n        \"#4·04\",\n        \"#9·05\",\n        \"#115·07\"\n      ],\n      \"caption\": \"Casual chic set: a grey relaxed knit suit top and bottom worn under a camel-fleece coat, paired with a black suede clutch bag for the office commute.\",\n      \"day\": \"work office walk frost snow\",\n      \"pole\": \"free\",\n      \"deliberate\": [],\n      \"done\": [],\n      \"worn\": [\n        {\n          \"item\": \"#4·04\",\n          \"near_face\": null,\n          \"visible_under_coat\": \"yes\",\n          \"unbuttoned\": null,\n          \"words\": null\n        }\n      ]\n    },\n    {\n      \"id\": \"outfit_06_free_4\",\n      \"items\": [\n        \"#35·01\",\n        \"#272·02\",\n        \"#70·06\"\n      ],\n      \"caption\": \"Minimalist work look: a beige cotton fitted blouse tucked into black straight polyester trousers, finished with classic black ankle boots for easy walking in snow.\",\n      \"day\": \"work office walk frost snow\",\n      \"pole\": \"free\",\n      \"deliberate\": [],\n      \"done\": [],\n      \"worn\": [\n        {\n          \"item\": \"#35·01\",\n          \"near_face\": null,\n          \"visible_under_coat\": \"no\",\n          \"unbuttoned\": null,\n          \"words\": null\n        }\n      ]\n    },\n    {\n      \"id\": \"outfit_07_free_5\",\n      \"items\": [\n        \"#73·01\",\n        \"#240·02\",\n        \"#646·06\",\n        \"#349·07\"\n      ],\n      \"caption\": \"Soft winter ensemble: a blue cotton sweater worn with black straight polyester trousers, elevated by black chunky-heel boots and a black textile tote bag.\",\n      \"day\": \"work office walk frost snow\",\n      \"pole\": \"free\",\n      \"deliberate\": [],\n      \"done\": [],\n      \"worn\": [\n        {\n          \"item\": \"#73·01\",\n          \"near_face\": null,\n          \"visible_under_coat\": \"no\",\n          \"unbuttoned\": null,\n          \"words\": null\n        },\n        {\n          \"item\": \"#240·02\",\n          \"near_face\": null,\n          \"visible_under_coat\": \"yes\",\n          \"unbuttoned\": null,\n          \"words\": null\n        }\n      ]\n    },\n    {\n      \"id\": \"outfit_08_free_6\",\n      \"items\": [\n        \"#55·03\",\n        \"#70·06\",\n        \"#10·10\"\n      ],\n      \"caption\": \"Cozy knitwear style: a bodycon gold-toned knitted dress paired with black ankle boots and a black scarf to add warmth during the 20-minute walk in frost.\",\n      \"day\": \"work office walk frost snow\",\n      \"pole\": \"free\",\n      \"deliberate\": [],\n      \"done\": [],\n      \"worn\": [\n        {\n          \"item\": \"#55·03\",\n          \"near_face\": null,\n          \"visible_under_coat\": \"no\",\n          \"unbuttoned\": null,\n          \"words\": null\n        }\n      ]\n    },\n    {\n      \"id\": \"outfit_09_free_7\",\n      \"items\": [\n        \"#18·05\",\n        \"#240·02\",\n        \"#328·06\"\n      ],\n      \"caption\": \"Structured winter outerwear: a grey straight peacoat worn over black bodycon trousers, completed with grey suede UGGs for maximum comfort in snow.\",\n      \"day\": \"work office walk frost snow\",\n      \"pole\": \"free\",\n      \"deliberate\": [],\n      \"done\": [],\n      \"worn\": [\n        {\n          \"item\": \"#18·05\",\n          \"near_face\": null,\n          \"visible_under_coat\": \"no\",\n          \"unbuttoned\": null,\n          \"words\": null\n        }\n      ]\n    },\n    {\n      \"id\": \"outfit_10_free_8\",\n      \"items\": [\n        \"#39·01\",\n        \"#504·02\",\n        \"#412·07\"\n      ],\n      \"caption\": \"Denim and knit combo: a blue viscose cardigan over blue denim straight trousers, accessorized with a green suede backpack for a practical office-to-walk transition.\",\n      \"day\": \"work office walk frost snow\",\n      \"pole\": \"free\",\n      \"deliberate\": [],\n      \"done\": [],\n      \"worn\": [\n        {\n          \"item\": \"#39·01\",\n          \"near_face\": null,\n          \"visible_under_coat\": \"no\",\n          \"unbuttoned\": null,\n          \"words\": null\n        }\n      ]\n    }\n  ],\n  \"outfits_wanted\": 10,\n  \"coat_required\": true,\n  \"selection_policy\": {\n    \"priority\": [\n      \"her occasion, day and intent\",\n      \"distinct outfit idea\"\n    ],\n    \"findings_are_scores\": false\n  },\n  \"pool_keys\": {\n    \"n\": \"exact item number\",\n    \"sources\": \"provenance; repeated field values and color/hex/family/L are in the same row\",\n    \"palette_branch\": \"branch for rank_facts\"\n  },\n  \"knowledge_legend\": {\n    \"unknown\": \"The value is missing. Make no claim about it.\",\n    \"uncertain\": \"Only the supplied interval or bounds are known.\",\n    \"missing_input\": \"The rule could not be applied with the available inputs.\"\n  },\n  \"retry\": {},\n  \"poles\": [\n    {\n      \"id\": \"filter_and_rank\",\n      \"idea\": \"Build an outfit from high-ranked candidates across the relevant kinds, taking the known conditions of her day into account.\"\n    },\n    {\n      \"id\": \"anchor_first\",\n      \"idea\": \"Build the outfit around the most striking item in this pool.\"\n    },\n    {\n      \"id\": \"ease_the_knot\",\n      \"idea\": \"Keep an outfit idea and solve its tightest spot by changing an item within that kind.\"\n    },\n    {\n      \"id\": \"free\",\n      \"idea\": \"Use your own distinct ideas and caption each one so that its idea shows.\",\n      \"outfits\": 7\n    }\n  ],\n  \"poles_unavailable\": [\n    \"tonal_column\",\n    \"break\"\n  ],\n  \"style_rules\": [\n    {\n      \"id\": \"K-KOH-08\",\n      \"missing_input\": \"чужий_колір\",\n      \"origin\": \"unknown\"\n    },\n    {\n      \"id\": \"K-SHO-16\",\n      \"missing_input\": \"пішки_хв\",\n      \"origin\": \"unknown\"\n    }\n  ],\n  \"occasion_rules\": [\n    \"K-KOH-08\",\n    \"K-KOH-07\"\n  ],\n  \"kind_notes\": {\n    \"top\": 8,\n    \"bottom\": 9,\n    \"dress\": 9,\n    \"set\": 5,\n    \"outerwear\": 19,\n    \"shoes\": 21,\n    \"bag\": 21,\n    \"belt\": 8,\n    \"headwear\": 4,\n    \"scarf\": 10,\n    \"jewelry\": 3,\n    \"earrings\": 14,\n    \"necklace\": 3,\n    \"bracelet\": 3,\n    \"ring\": 3,\n    \"brooch\": 3,\n    \"hair\": 3\n  },\n  \"silhouette\": {\n    \"goal_from_her_words\": {},\n    \"knowledge\": [\n      \"Прямий крій продовжує лінію тіла. Розкльошений крій додає ширини донизу. Запах або пояс роблять талію помітнішою.\",\n      \"Коли верх і низ об'ємні, заправжений верх або відкриті зап'ястя, щиколотки чи шия допомагають побачити форму.\",\n      \"Відкритий довгий шар, вертикальний шов або близькі за тоном верх і низ продовжують лінію образу.\",\n      \"Високий пояс, стрілка на штанах і взуття в тон низу можуть візуально подовжити лінію ніг.\",\n      \"Край подолу, манжети чи халяви привертає увагу до ділянки, на якій він закінчується.\",\n      \"Структуровані плечі врівноважують ширші стегна. М'які плечі й ширший низ врівноважують ширший верх.\",\n      \"Запах і приталений крій повторюють виражену талію. Прямий крій або відкрите пальто ведуть погляд уздовж фігури.\"\n    ]\n  }\n}",
+        "спроба": 2,
+        "секунди": null,
+        "дані": null
+      }
+    }
+  ],
+  "картки": [
+    {
+      "рука": 3,
+      "збій": false,
+      "вирок": "р3-без_коду-1",
+      "речі": [
+        {
+          "назва": "Тепле вовняне пальто",
+          "слот": "верхній_шар",
+          "id": "о1"
+        },
+        {
+          "назва": "Водолазка",
+          "слот": "верх",
+          "id": "о2"
+        },
+        {
+          "назва": "Пошиті штани",
+          "слот": "низ",
+          "id": "о3"
+        },
+        {
+          "назва": "Шкіряні черевики",
+          "слот": "взуття",
+          "id": "о4"
+        }
+      ],
+      "текст": "Ти йдеш двадцять хвилин на роботу в морозну погоду зі снігом.\nТепле вовняне пальто має А-силует з опущенними плечима та тканиною, достатньо щільною для захисту від вітру і снігу.\nВодолазка виготовлена з м'якої суміші мериносової шерсті з ребристою горловиною-стійкою, щоб було тепло без зайвого об’єму.\nПошиті штани мають прямий крій і високу талію, а всередині щиколотки є еластична вставка для зручності під час руху по снігу.\nШкіряні черевики сягають щиколотки з міцною рифленою підошвою, водонепроникною мембраною та заокругленим носком, щоб помістилися теплі зимові шкарпетки.\nЯк це носити\nОскільки тканина теплого вовняного пальто, суміш мериносу у водолазки і шкіряні черевики вказана як вітронепроникна, водостійка або достатньо щільна для снігу, тобі не потрібно додавати додаткові утеплювальні шари під них; натомість подбай про те, щоб твої руки були в теплі — одягни рукавички, які зручно помістяться під ребристою горловиною-стійкою водолазки без обмеження рухів.\nАбо додати картинку вручну\nВдягнеш?\nвдягну як є\nзмінила б одну річ\nне вдягну\nЦе саме твоє — чи просто гарний образ?\nсаме моє\nпросто гарний\nне моє\nЩо скажеш про цей образ?\n\nКілька речень, як подрузі: що впало в око, що б змінила.\n\nабо скажи голосом — це швидше\nЗаписати вердикт"
+    },
+    {
+      "рука": 4,
+      "збій": false,
+      "вирок": "р4-без_коду-1",
+      "речі": [
+        {
+          "назва": "пальто",
+          "слот": "верхній_шар",
+          "id": "о1"
+        },
+        {
+          "назва": "штани",
+          "слот": "низ",
+          "id": "о2"
+        },
+        {
+          "назва": "водолазка",
+          "слот": "верх",
+          "id": "о3"
+        },
+        {
+          "назва": "черевики до щиколотки",
+          "слот": "взуття",
+          "id": "о4"
+        },
+        {
+          "назва": "сережки",
+          "слот": "сережки",
+          "id": "о5"
+        }
+      ],
+      "текст": "Другий образпальтозамінитиштанизамінитиводолазказамінитичеревики до щиколоткизамінитисережкизамінитиТи йдеш на свою офісну роботу в сніг при мінус восьми градусах.\nПальто з важкої вовняної меланжевої тканини, має високий комір і чіткий крій.\nВодолазка виготовлена з тонкої шовково-мериносової суміші вільного, але не надмірно об’ємного крою.\nШтани — прямі вовняної суміші із середньою посадкою та тканиною з начосом.\nЧеревики до щиколотки виготовлені зі шкіри, мають масивний підбор і підошву для кращого зчеплення.\nСережки — великі срібні кільця середньої товщини.Як це носитиЩоб залишатися в теплі під час ходьби, застебни пальто.Приміряти на себеАбо додати картинку вручнуПоказатиВдягнеш?вдягну як єзмінила б одну річне вдягнуЦе саме твоє — чи просто гарний образ?саме моєпросто гарнийне моєЩо скажеш про цей образ?Кілька речень, як подрузі: що впало в око, що б змінила.або скажи голосом — це швидшеколірфасонпоєднаннястильнагодапогодазручністьцінане впевнена, що на мені так будехочу спробуватисправа у фотоЗаписати вердикт"
+    },
+    {
+      "рука": 1,
+      "збій": {
+        "вид": "схема",
+        "частина": "розбір",
+        "поле": "filter_and_rank.items",
+        "що": "too many items of kind bag",
+        "сирий": "{\n  \"version\": \"1\",\n  \"outfits\": [\n    {\n      \"id\": \"filter_and_rank\",\n      \"items\": [\n        \"#607·07\",\n        \"#232·07\",\n        \"#595·06\",\n        \"#615·02\",\n        \"#281·07\",\n        \"#465·06\",\n        \"#41·08\"\n      ],\n      \"caption\": \"Warm, protected work outfit for frost: black leather boots and bag anchor the look against a chic black cell-print trousers suit. A navy wool-elasticized skirt provides necessary coverage and warmth under the coat, paired with a navy top for tonal harmony. The black belt defines the waist over the high-rise pants.\",\n      \"day\": \"Work at office + 20 min walk in -8°C frost with snow\",\n      \"pole\": \"filter_and_rank\",\n      \"deliberate\": [],\n      \"done\": [],\n      \"worn\": [\n        {\n          \"item\": \"#607·07\",\n          \"near_face\": null,\n          \"visible_under_coat\": \"yes\",\n          \"unbuttoned\": null,\n          \"words\": null\n        },\n        {\n          \"item\": \"#232·07\",\n          \"near_face\": null,\n          \"visible_under_coat\": \"yes\",\n          \"unbuttoned\": null,\n          \"words\": null\n        },\n        {\n          \"item\": \"#595·06\",\n          \"near_face\": null,\n          \"visible_under_coat\": \"yes\",\n          \"unbuttoned\": null,\n          \"words\": null\n        },\n        {\n          \"item\": \"#615·02\",\n          \"near_face\": null,\n          \"visible_under_coat\": \"yes\",\n          \"unbuttoned\": null,\n          \"words\": null\n        },\n        {\n          \"item\": \"#281·07\",\n          \"near_face\": null,\n          \"visible_under_coat\": \"yes\",\n          \"unbuttoned\": null,\n          \"words\": null\n        },\n        {\n          \"item\": \"#465·06\",\n          \"near_face\": null,\n          \"visible_under_coat\": \"no\",\n          \"unbuttoned\": null,\n          \"words\": null\n        },\n        {\n          \"item\": \"#41·08\",\n          \"near_face\": null,\n          \"visible_under_coat\": \"yes\",\n          \"unbuttoned\": null,\n          \"words\": null\n        }\n      ]\n    },\n    {\n      \"id\": \"anchor_first\",\n      \"items\": [\n        \"#175·10\",\n        \"#324·06\",\n        \"#41·08\",\n        \"#232·07\",\n        \"#457·06\"\n      ],\n      \"caption\": \"Soft winter work look anchored by a white silk floral scarf. A brown leather ankle boot provides warmth and stability for walking on snow. The outfit uses neutral tones to maximize heat retention while maintaining office appropriateness.\",\n      \"day\": \"Work at office + 20 min walk in -8°C frost with snow\",\n      \"pole\": \"anchor_first\",\n      \"deliberate\": [],\n      \"done\": [],\n      \"worn\": [\n        {\n          \"item\": \"#175·10\",\n          \"near_face\": \"yes\",\n          \"visible_under_coat\": \"yes\",\n          \"unbuttoned\": null,\n          \"words\": null\n        },\n        {\n          \"item\": \"#324·06\",\n          \"near_face\": null,\n          \"visible_under_coat\": \"no\",\n          \"unbuttoned\": null,\n          \"words\": null\n        },\n        {\n          \"item\": \"#41·08\",\n          \"near_face\": null,\n          \"visible_under_coat\": \"yes\",\n          \"unbuttoned\": null,\n          \"words\": null\n        },\n        {\n          \"item\": \"#232·07\",\n          \"near_face\": null,\n          \"visible_under_coat\": \"yes\",\n          \"unbuttoned\": null,\n          \"words\": null\n        },\n        {\n          \"item\": \"#457·06\",\n          \"near_face\": null,\n          \"visible_under_coat\": \"no\",\n          \"unbuttoned\": null,\n          \"words\": null\n        }\n      ]\n    },\n    {\n      \"id\": \"ease_the_knot\",\n      \"items\": [\n        \"#175·10\",\n        \"#465·06\",\n        \"#324·06\",\n        \"#232·07\",\n        \"#595·06\"\n      ],\n      \"caption\": \"A refined winter ensemble using a white silk scarf as the only splash of light against an all-neutral dark palette. This solves the 'warmth vs. brightness' conflict by keeping the face illuminated while the body stays insulated in black leather and dark grey wool.\",\n      \"day\": \"Work at office + 20 min walk in -8°C frost with snow\",\n      \"pole\": \"ease_the_knot\",\n      \"deliberate\": [],\n      \"done\": [],\n      \"worn\": [\n        {\n          \"item\": \"#175·10\",\n          \"near_face\": \"yes\",\n          \"visible_under_coat\": \"yes\",\n          \"unbuttoned\": null,\n          \"words\": null\n        },\n        {\n          \"item\": \"#465·06\",\n          \"near_face\": null,\n          \"visible_under_coat\": \"no\",\n          \"unbuttoned\": null,\n          \"words\": null\n        },\n        {\n          \"item\": \"#324·06\",\n          \"near_face\": null,\n          \"visible_under_coat\": \"no\",\n          \"unbuttoned\": null,\n          \"words\": null\n        },\n        {\n          \"item\": \"#232·07\",\n          \"near_face\": null,\n          \"visible_under_coat\": \"yes\",\n          \"unbuttoned\": null,\n          \"words\": null\n        },\n        {\n          \"item\": \"#595·06\",\n          \"near_face\": null,\n          \"visible_under_coat\": \"no\",\n          \"unbuttoned\": null,\n          \"words\": null\n        }\n      ]\n    },\n    {\n      \"id\": \"free_1\",\n      \"items\": [\n        \"#38·10\",\n        \"#232·07\",\n        \"#465·06\",\n        \"#9·09\",\n        \"#113·07\"\n      ],\n      \"caption\": \"Cozy brown-tone work outfit featuring a cashmere scarf and knit hat for frost protection. The look relies on texture (cashmere, wool, leather) to provide interest since color contrast is limited by the cold weather palette.\",\n      \"day\": \"Work at office + 20 min walk in -8°C frost with snow\",\n      \"pole\": \"free\",\n      \"deliberate\": [],\n      \"done\": [],\n      \"worn\": [\n        {\n          \"item\": \"#38·10\",\n          \"near_face\": \"yes\",\n          \"visible_under_coat\": \"yes\",\n          \"unbuttoned\": null,\n          \"words\": null\n        },\n        {\n          \"item\": \"#232·07\",\n          \"near_face\": null,\n          \"visible_under_coat\": \"yes\",\n          \"unbuttoned\": null,\n          \"words\": null\n        },\n        {\n          \"item\": \"#465·06\",\n          \"near_face\": null,\n          \"visible_under_coat\": \"no\",\n          \"unbuttoned\": null,\n          \"words\": null\n        },\n        {\n          \"item\": \"#9·09\",\n          \"near_face\": \"yes\",\n          \"visible_under_coat\": \"yes\",\n          \"unbuttoned\": null,\n          \"words\": null\n        },\n        {\n          \"item\": \"#113·07\",\n          \"near_face\": null,\n          \"visible_under_coat\": \"no\",\n          \"unbuttoned\": null,\n          \"words\": null\n        }\n      ]\n    },\n    {\n      \"id\": \"free_2\",\n      \"items\": [\n        \"#16·05\",\n        \"#754·07\",\n        \"#324·06\",\n        \"#9·09\",\n        \"#41·08\"\n      ],\n      \"caption\": \"Luxurious camel coat ensemble with a black shopper bag. The long camel coat provides maximum coverage against -8°C frost, while the greyish-black shopper is practical for carrying items during the walk.\",\n      \"day\": \"Work at office + 20 min walk in -8°C frost with snow\",\n      \"pole\": \"free\",\n      \"deliberate\": [],\n      \"done\": [],\n      \"worn\": [\n        {\n          \"item\": \"#16·05\",\n          \"near_face\": null,\n          \"visible_under_coat\": \"yes\",\n          \"unbuttoned\": null,\n          \"words\": null\n        },\n        {\n          \"item\": \"#754·07\",\n          \"near_face\": null,\n          \"visible_under_coat\": \"yes\",\n          \"unbuttoned\": null,\n          \"words\": null\n        },\n        {\n          \"item\": \"#324·06\",\n          \"near_face\": null,\n          \"visible_under_coat\": \"no\",\n          \"unbuttoned\": null,\n          \"words\": null\n        },\n        {\n          \"item\": \"#9·09\",\n          \"near_face\": \"yes\",\n          \"visible_under_coat\": \"yes\",\n          \"unbuttoned\": null,\n          \"words\": null\n        },\n        {\n          \"item\": \"#41·08\",\n          \"near_face\": null,\n          \"visible_under_coat\": \"yes\",\n          \"unbuttoned\": null,\n          \"words\": null\n        }\n      ]\n    },\n    {\n      \"id\": \"free_3\",\n      \"items\": [\n        \"#6·05\",\n        \"#232·07\",\n        \"#465·06\",\n        \"#10·10\",\n        \"#77·08\"\n      ],\n      \"caption\": \"Grey wool coat with black accessories for a strictly professional winter look. The camel-colored cashmere scarf adds necessary warmth and softness to the hard lines of the structured grey coat.\",\n      \"day\": \"Work at office + 20 min walk in -8°C frost with snow\",\n      \"pole\": \"free\",\n      \"deliberate\": [],\n      \"done\": [],\n      \"worn\": [\n        {\n          \"item\": \"#6·05\",\n          \"near_face\": null,\n          \"visible_under_coat\": \"yes\",\n          \"unbuttoned\": null,\n          \"words\": null\n        },\n        {\n          \"item\": \"#232·07\",\n          \"near_face\": null,\n          \"visible_under_coat\": \"yes\",\n          \"unbuttoned\": null,\n          \"words\": null\n        },\n        {\n          \"item\": \"#465·06\",\n          \"near_face\": null,\n          \"visible_under_coat\": \"no\",\n          \"unbuttoned\": null,\n          \"words\": null\n        },\n        {\n          \"item\": \"#10·10\",\n          \"near_face\": \"yes\",\n          \"visible_under_coat\": \"yes\",\n          \"unbuttoned\": null,\n          \"words\": null\n        },\n        {\n          \"item\": \"#77·08\",\n          \"near_face\": null,\n          \"visible_under_coat\": \"yes\",\n          \"unbuttoned\": null,\n          \"words\": null\n        }\n      ]\n    },\n    {\n      \"id\": \"free_4\",\n      \"items\": [\n        \"#3·05\",\n        \"#615·02\",\n        \"#595·06\",\n        \"#113·07\",\n        \"#41·08\"\n      ],\n      \"caption\": \"Monochromatic dark grey suit with a black fur vest. The relaxed fit of the medium-grey wool coat provides warmth without sacrificing the professional silhouette required for office work.\",\n      \"day\": \"Work at office + 20 min walk in -8°C frost with snow\",\n      \"pole\": \"free\",\n      \"deliberate\": [],\n      \"done\": [],\n      \"worn\": [\n        {\n          \"item\": \"#3·05\",\n          \"near_face\": null,\n          \"visible_under_coat\": \"yes\",\n          \"unbuttoned\": null,\n          \"words\": null\n        },\n        {\n          \"item\": \"#615·02\",\n          \"near_face\": null,\n          \"visible_under_coat\": \"yes\",\n          \"unbuttoned\": null,\n          \"words\": null\n        },\n        {\n          \"item\": \"#595·06\",\n          \"near_face\": null,\n          \"visible_under_coat\": \"no\",\n          \"unbuttoned\": null,\n          \"words\": null\n        },\n        {\n          \"item\": \"#113·07\",\n          \"near_face\": null,\n          \"visible_under_coat\": \"no\",\n          \"unbuttoned\": null,\n          \"words\": null\n        },\n        {\n          \"item\": \"#41·08\",\n          \"near_face\": null,\n          \"visible_under_coat\": \"yes\",\n          \"unbuttoned\": null,\n          \"words\": null\n        }\n      ]\n    }\n  ],\n  \"needed\": [],\n  \"chosen\": [\n    {\n      \"id\": \"#607·07\",\n      \"why\": \"Best value black leather bag for office work; durable and professional.\"\n    },\n    {\n      \"id\": \"#232·07\",\n      \"why\": \"Large black leather tote suitable for carrying work essentials in frost.\"\n    },\n    {\n      \"id\": \"#595·06\",\n      \"why\": \"Black nubuck ankle boots provide traction and warmth for walking on snow.\"\n    },\n    {\n      \"id\": \"#615·02\",\n      \"why\": \"Navy wide-leg trousers with elastic fabric offer comfort and movement for a lot of walking.\"\n    },\n    {\n      \"id\": \"#281·07\",\n      \"why\": \"Black leather bag alternative for variety; suitable for professional settings.\"\n    },\n    {\n      \"id\": \"#465·06\",\n      \"why\": \"Grey nubuck low heels offer a lighter option that still provides traction in snow.\"\n    },\n    {\n      \"id\": \"#41·08\",\n      \"why\": \"Black leather belt to define waistline and add structure to the outfit.\"\n    },\n    {\n      \"id\": \"#175·10\",\n      \"why\": \"White silk scarf with floral pattern provides necessary face warmth and visual interest against dark winter palette.\"\n    },\n    {\n      \"id\": \"#38·10\",\n      \"why\": \"Brown cashmere scarf offers excellent insulation for -8°C frost; soft texture complements office attire.\"\n    },\n    {\n      \"id\": \"#9·09\",\n      \"why\": \"Light brownish-grey beanie provides head protection against frost while maintaining a neutral winter palette.\"\n    },\n    {\n      \"id\": \"#16·05\",\n      \"why\": \"Long camel coat with alpaca fabric provides maximum warmth for walking in severe frost.\"\n    },\n    {\n      \"id\": \"#754·07\",\n      \"why\": \"Greyish-black shopper bag offers practical capacity for work items during winter walk.\"\n    },\n    {\n      \"id\": \"#6·05\",\n      \"why\": \"Medium grey wool coat with relaxed fit ensures warmth without restricting movement while walking.\"\n    }\n  ]\n}",
+        "спроба": 2,
+        "секунди": null,
+        "дані": null
+      },
+      "вирок": null,
+      "речі": [],
+      "текст": "Цей образ не вийшов. Спробуй зібрати образи ще раз."
+    },
+    {
+      "рука": 2,
+      "збій": {
+        "вид": "схема",
+        "частина": "розбір",
+        "поле": "outfits_wanted",
+        "що": "field outside schema",
+        "сирий": "{\n  \"version\": \"1\",\n  \"outfits\": [\n    {\n      \"id\": \"outfit_01_filter_and_rank\",\n      \"items\": [\n        \"#736·02\",\n        \"#19·05\",\n        \"#440·06\",\n        \"#115·07\",\n        \"#6·18\"\n      ],\n      \"caption\": \"Office-ready winter workwear: straight black polyester trousers with a high waist under a relaxed beige-fleece peacoat, styled with dark gray leather boots and a light brown straw headband for warmth.\",\n      \"day\": \"work office walk frost snow\",\n      \"pole\": \"filter_and_rank\",\n      \"deliberate\": [],\n      \"done\": [],\n      \"worn\": [\n        {\n          \"item\": \"#736·02\",\n          \"near_face\": null,\n          \"visible_under_coat\": \"yes\",\n          \"unbuttoned\": null,\n          \"words\": null\n        },\n        {\n          \"item\": \"#19·05\",\n          \"near_face\": null,\n          \"visible_under_coat\": \"no\",\n          \"unbuttoned\": null,\n          \"words\": null\n        }\n      ]\n    },\n    {\n      \"id\": \"outfit_02_anchor_first\",\n      \"items\": [\n        \"#39·01\",\n        \"#70·06\",\n        \"#384·07\"\n      ],\n      \"caption\": \"A soft blue viscose cardigan worn as a dominant top layer over neutral basics, paired with black rubber boots and a mossy-green suede bag to ground the look in nature tones for cold weather.\",\n      \"day\": \"work office walk frost snow\",\n      \"pole\": \"anchor_first\",\n      \"deliberate\": [\n        {\n          \"item\": \"#39·01\",\n          \"why\": \"Choosing a blue cardigan as the anchor 'top' allows for flexibility in pairing with any neutral bottom, satisfying the 'work' formality while addressing the cold via fabric choice (viscose is listed but assumed warm weight or layered).\",\n          \"finding\": \"unknown\"\n        }\n      ],\n      \"done\": [],\n      \"worn\": []\n    },\n    {\n      \"id\": \"outfit_03_free_1\",\n      \"items\": [\n        \"#4·03\",\n        \"#2·05\",\n        \"#615·06\",\n        \"#7·08\"\n      ],\n      \"caption\": \"Elegant monochrome look: a straight silver-tinged dress worn under a grey fur coat, finished with black patent leather boots and a black leather belt to cinch the relaxed silhouette.\",\n      \"day\": \"work office walk frost snow\",\n      \"pole\": \"free\",\n      \"deliberate\": [],\n      \"done\": [],\n      \"worn\": [\n        {\n          \"item\": \"#4·03\",\n          \"near_face\": null,\n          \"visible_under_coat\": \"yes\",\n          \"unbuttoned\": null,\n          \"words\": null\n        }\n      ]\n    },\n    {\n      \"id\": \"outfit_04_free_2\",\n      \"items\": [\n        \"#19·05\",\n        \"#39·03\",\n        \"#328·06\",\n        \"#45·08\"\n      ],\n      \"caption\": \"Tonal warm neutral outfit: a beige viscose fitted dress with print worn under a beige-fleece peacoat, accented by grey suede UGGs and a brown leather belt.\",\n      \"day\": \"work office walk frost snow\",\n      \"pole\": \"free\",\n      \"deliberate\": [],\n      \"done\": [],\n      \"worn\": [\n        {\n          \"item\": \"#19·05\",\n          \"near_face\": null,\n          \"visible_under_coat\": \"no\",\n          \"unbuttoned\": null,\n          \"words\": null\n        },\n        {\n          \"item\": \"#39·03\",\n          \"near_face\": null,\n          \"visible_under_coat\": \"yes\",\n          \"unbuttoned\": null,\n          \"words\": null\n        }\n      ]\n    },\n    {\n      \"id\": \"outfit_05_free_3\",\n      \"items\": [\n        \"#4·04\",\n        \"#9·05\",\n        \"#115·07\"\n      ],\n      \"caption\": \"Casual chic set: a grey relaxed knit suit top and bottom worn under a camel-fleece coat, paired with a black suede clutch bag for the office commute.\",\n      \"day\": \"work office walk frost snow\",\n      \"pole\": \"free\",\n      \"deliberate\": [],\n      \"done\": [],\n      \"worn\": [\n        {\n          \"item\": \"#4·04\",\n          \"near_face\": null,\n          \"visible_under_coat\": \"yes\",\n          \"unbuttoned\": null,\n          \"words\": null\n        }\n      ]\n    },\n    {\n      \"id\": \"outfit_06_free_4\",\n      \"items\": [\n        \"#35·01\",\n        \"#272·02\",\n        \"#70·06\"\n      ],\n      \"caption\": \"Minimalist work look: a beige cotton fitted blouse tucked into black straight polyester trousers, finished with classic black ankle boots for easy walking in snow.\",\n      \"day\": \"work office walk frost snow\",\n      \"pole\": \"free\",\n      \"deliberate\": [],\n      \"done\": [],\n      \"worn\": [\n        {\n          \"item\": \"#35·01\",\n          \"near_face\": null,\n          \"visible_under_coat\": \"no\",\n          \"unbuttoned\": null,\n          \"words\": null\n        }\n      ]\n    },\n    {\n      \"id\": \"outfit_07_free_5\",\n      \"items\": [\n        \"#73·01\",\n        \"#240·02\",\n        \"#646·06\",\n        \"#349·07\"\n      ],\n      \"caption\": \"Soft winter ensemble: a blue cotton sweater worn with black straight polyester trousers, elevated by black chunky-heel boots and a black textile tote bag.\",\n      \"day\": \"work office walk frost snow\",\n      \"pole\": \"free\",\n      \"deliberate\": [],\n      \"done\": [],\n      \"worn\": [\n        {\n          \"item\": \"#73·01\",\n          \"near_face\": null,\n          \"visible_under_coat\": \"no\",\n          \"unbuttoned\": null,\n          \"words\": null\n        },\n        {\n          \"item\": \"#240·02\",\n          \"near_face\": null,\n          \"visible_under_coat\": \"yes\",\n          \"unbuttoned\": null,\n          \"words\": null\n        }\n      ]\n    },\n    {\n      \"id\": \"outfit_08_free_6\",\n      \"items\": [\n        \"#55·03\",\n        \"#70·06\",\n        \"#10·10\"\n      ],\n      \"caption\": \"Cozy knitwear style: a bodycon gold-toned knitted dress paired with black ankle boots and a black scarf to add warmth during the 20-minute walk in frost.\",\n      \"day\": \"work office walk frost snow\",\n      \"pole\": \"free\",\n      \"deliberate\": [],\n      \"done\": [],\n      \"worn\": [\n        {\n          \"item\": \"#55·03\",\n          \"near_face\": null,\n          \"visible_under_coat\": \"no\",\n          \"unbuttoned\": null,\n          \"words\": null\n        }\n      ]\n    },\n    {\n      \"id\": \"outfit_09_free_7\",\n      \"items\": [\n        \"#18·05\",\n        \"#240·02\",\n        \"#328·06\"\n      ],\n      \"caption\": \"Structured winter outerwear: a grey straight peacoat worn over black bodycon trousers, completed with grey suede UGGs for maximum comfort in snow.\",\n      \"day\": \"work office walk frost snow\",\n      \"pole\": \"free\",\n      \"deliberate\": [],\n      \"done\": [],\n      \"worn\": [\n        {\n          \"item\": \"#18·05\",\n          \"near_face\": null,\n          \"visible_under_coat\": \"no\",\n          \"unbuttoned\": null,\n          \"words\": null\n        }\n      ]\n    },\n    {\n      \"id\": \"outfit_10_free_8\",\n      \"items\": [\n        \"#39·01\",\n        \"#504·02\",\n        \"#412·07\"\n      ],\n      \"caption\": \"Denim and knit combo: a blue viscose cardigan over blue denim straight trousers, accessorized with a green suede backpack for a practical office-to-walk transition.\",\n      \"day\": \"work office walk frost snow\",\n      \"pole\": \"free\",\n      \"deliberate\": [],\n      \"done\": [],\n      \"worn\": [\n        {\n          \"item\": \"#39·01\",\n          \"near_face\": null,\n          \"visible_under_coat\": \"no\",\n          \"unbuttoned\": null,\n          \"words\": null\n        }\n      ]\n    }\n  ],\n  \"outfits_wanted\": 10,\n  \"coat_required\": true,\n  \"selection_policy\": {\n    \"priority\": [\n      \"her occasion, day and intent\",\n      \"distinct outfit idea\"\n    ],\n    \"findings_are_scores\": false\n  },\n  \"pool_keys\": {\n    \"n\": \"exact item number\",\n    \"sources\": \"provenance; repeated field values and color/hex/family/L are in the same row\",\n    \"palette_branch\": \"branch for rank_facts\"\n  },\n  \"knowledge_legend\": {\n    \"unknown\": \"The value is missing. Make no claim about it.\",\n    \"uncertain\": \"Only the supplied interval or bounds are known.\",\n    \"missing_input\": \"The rule could not be applied with the available inputs.\"\n  },\n  \"retry\": {},\n  \"poles\": [\n    {\n      \"id\": \"filter_and_rank\",\n      \"idea\": \"Build an outfit from high-ranked candidates across the relevant kinds, taking the known conditions of her day into account.\"\n    },\n    {\n      \"id\": \"anchor_first\",\n      \"idea\": \"Build the outfit around the most striking item in this pool.\"\n    },\n    {\n      \"id\": \"ease_the_knot\",\n      \"idea\": \"Keep an outfit idea and solve its tightest spot by changing an item within that kind.\"\n    },\n    {\n      \"id\": \"free\",\n      \"idea\": \"Use your own distinct ideas and caption each one so that its idea shows.\",\n      \"outfits\": 7\n    }\n  ],\n  \"poles_unavailable\": [\n    \"tonal_column\",\n    \"break\"\n  ],\n  \"style_rules\": [\n    {\n      \"id\": \"K-KOH-08\",\n      \"missing_input\": \"чужий_колір\",\n      \"origin\": \"unknown\"\n    },\n    {\n      \"id\": \"K-SHO-16\",\n      \"missing_input\": \"пішки_хв\",\n      \"origin\": \"unknown\"\n    }\n  ],\n  \"occasion_rules\": [\n    \"K-KOH-08\",\n    \"K-KOH-07\"\n  ],\n  \"kind_notes\": {\n    \"top\": 8,\n    \"bottom\": 9,\n    \"dress\": 9,\n    \"set\": 5,\n    \"outerwear\": 19,\n    \"shoes\": 21,\n    \"bag\": 21,\n    \"belt\": 8,\n    \"headwear\": 4,\n    \"scarf\": 10,\n    \"jewelry\": 3,\n    \"earrings\": 14,\n    \"necklace\": 3,\n    \"bracelet\": 3,\n    \"ring\": 3,\n    \"brooch\": 3,\n    \"hair\": 3\n  },\n  \"silhouette\": {\n    \"goal_from_her_words\": {},\n    \"knowledge\": [\n      \"Прямий крій продовжує лінію тіла. Розкльошений крій додає ширини донизу. Запах або пояс роблять талію помітнішою.\",\n      \"Коли верх і низ об'ємні, заправжений верх або відкриті зап'ястя, щиколотки чи шия допомагають побачити форму.\",\n      \"Відкритий довгий шар, вертикальний шов або близькі за тоном верх і низ продовжують лінію образу.\",\n      \"Високий пояс, стрілка на штанах і взуття в тон низу можуть візуально подовжити лінію ніг.\",\n      \"Край подолу, манжети чи халяви привертає увагу до ділянки, на якій він закінчується.\",\n      \"Структуровані плечі врівноважують ширші стегна. М'які плечі й ширший низ врівноважують ширший верх.\",\n      \"Запах і приталений крій повторюють виражену талію. Прямий крій або відкрите пальто ведуть погляд уздовж фігури.\"\n    ]\n  }\n}",
+        "спроба": 2,
+        "секунди": null,
+        "дані": null
+      },
+      "вирок": null,
+      "речі": [],
+      "текст": "Цей образ не вийшов. Спробуй зібрати образи ще раз."
+    }
+  ],
+  "подія": {
+    "почато": 1796472778038,
+    "зайнято": false,
+    "готово": true,
+    "статус": {
+      "код": "",
+      "шар": "",
+      "подій": 1
+    },
+    "прогін": "пр-mxadq5ix0005",
+    "картки": true,
+    "час": 1796473150829
+  }
+}

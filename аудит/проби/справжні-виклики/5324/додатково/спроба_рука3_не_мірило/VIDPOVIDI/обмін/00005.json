@@ -1,0 +1,28 @@
+{
+ "версія": 1,
+ "запит": {
+  "model": "qwen/qwen3.5-9b",
+  "max_tokens": 4000,
+  "messages": [
+   {
+    "role": "user",
+    "content": [
+     {
+      "type": "text",
+      "text": "{\"task\": {\"role\": \"You are a personal stylist. Put together one outfit for her case.\", \"rules\": [\"Items one per line, garments first, then shoes and accessories: what it is, cut, length, color with its hex code, fabric.\", \"An outer layer only when the weather needs it; in the warm or hot band there is none.\", \"Last, why this outfit works, in 3–4 sentences.\"], \"limits\": [\"Do not name lightness numbers, body measurements or height in numbers, or body-type labels, and do not say you had limits.\", \"The answer is plain text laid out as the rules say, not JSON.\"], \"language\": \"English\", \"answer\": \"OUTFIT_TEXT\", \"input\": [\"\\\"case\\\" — her case: the occasion, where and when, the weather, the dress code, her wishes and refusals — as codes, her own words as quotes; do not take an item that goes against her refusals or her words\", \"\\\"goal_zones\\\" — the body zones she wants to draw the eye away from, with any goal; keep these zones quiet; the rest of the look follows goal\"]}, \"case\": {\"her_day_in_words\": \"She is going to work at the office and walking for twenty minutes in -8°C frost with snow.\", \"goal\": \"unknown\", \"goal_priorities\": \"unknown\", \"goal_zones\": \"unknown\", \"intent\": [], \"wishes\": \"unknown\", \"refusals\": \"unknown\", \"jewelry\": \"unknown\", \"palette_scheme\": \"unknown\", \"named_items\": [], \"day\": {\"occasion\": {\"value\": \"work\", \"source\": \"вивела\"}, \"role\": \"unknown\", \"month\": \"unknown\", \"weekday\": \"unknown\", \"weather_band\": {\"value\": \"frost\", \"source\": \"вивела\"}, \"wind_band\": \"unknown\", \"precipitation\": {\"value\": \"snow\", \"source\": \"вивела\"}, \"formality\": \"unknown\", \"movement\": {\"value\": \"walk_a_lot\", \"source\": \"вивела\"}, \"walk_min\": \"unknown\", \"surface\": \"unknown\", \"duration_hours\": \"unknown\", \"season\": {\"value\": \"winter\", \"source\": \"дата\"}, \"formality_range\": \"unknown\", \"light\": \"unknown\", \"salt\": {\"value\": true, \"source\": \"код\", \"from\": [\"weather_band\", \"precipitation\"]}, \"stages\": [{\"place\": \"unknown\", \"outdoors\": \"unknown\", \"part_of_day\": \"unknown\", \"source\": \"її_слова\"}], \"unknown\": [\"role\", \"month\", \"weekday\", \"wind_band\", \"formality\", \"walk_min\", \"surface\", \"duration_hours\", \"formality_range\", \"light\"]}}}"
+     }
+    ]
+   }
+  ],
+  "temperature": 1
+ },
+ "відповідь": {
+  "status": 200,
+  "contentType": "application/json",
+  "headers": {
+   "x-model": "qwen/qwen3.5-9b"
+  },
+  "body": "{\"content\":[{\"type\":\"text\",\"text\":\"Heavy wool coat, structured fit with a high collar to shield the neck, deep charcoal gray (#36454F), dense melton fabric.\\nWool-blend trousers, straight-leg cut with a moderate rise for coverage, forest green (#225941), brushed twill fabric.\\nSilk-merino turtleneck, relaxed but not oversized fit, heather black (#2D2D2D), fine-gauge merino wool blend.\\nLeather ankle boots, chunky stacked heel for stability on snow and frost, polished black leather with a gripper sole.\\nChunky silver hoop earrings, medium gauge to add subtle polish without dangling in the wind.\\n\\nThis outfit prioritizes warmth and protection against the severe -8°C frost and wet snow while maintaining a professional office-appropriate silhouette. The high collar of the coat and the covered neck from the turtleneck minimize heat loss, while the gripper sole on the boots ensures safety during the twenty-minute walk across potentially slippery surfaces. Deep, rich colors like charcoal and forest green reflect light slightly in overcast winter conditions and convey a serious yet sophisticated work ethic. The structured cuts of the coat and trousers provide a clean line that prevents fabric from sticking to skin in freezing temperatures, keeping her comfortable and confident throughout her day.\"}],\"usage\":{\"input_tokens\":602,\"output_tokens\":268},\"stop_reason\":\"end_turn\"}",
+  "секунд": 4.003
+ }
+}

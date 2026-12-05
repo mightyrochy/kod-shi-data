@@ -1,0 +1,182 @@
+{
+  "крок": "заміна взуття",
+  "до": {
+    "речі": [
+      {
+        "id": "о1",
+        "слот": "верхній_шар",
+        "назва": "Тепле вовняне пальто"
+      },
+      {
+        "id": "о2",
+        "слот": "верх",
+        "назва": "Водолазка"
+      },
+      {
+        "id": "о3",
+        "слот": "низ",
+        "назва": "Пошиті штани"
+      },
+      {
+        "id": "о4",
+        "слот": "взуття",
+        "назва": "Шкіряні черевики"
+      }
+    ],
+    "заміни": 0,
+    "текст": "Ти йдеш двадцять хвилин на роботу в морозну погоду зі снігом.\nТепле вовняне пальто має А-силует з опущенними плечима та тканиною, достатньо щільною для захисту від вітру і снігу.\nВодолазка виготовлена з м'якої суміші мериносової шерсті з ребристою горловиною-стійкою, щоб було тепло без зайвого об’єму.\nПошиті штани мають прямий крій і високу талію, а всередині щиколотки є еластична вставка для зручності під час руху по снігу.\nШкіряні черевики сягають щиколотки з міцною рифленою підошвою, водонепроникною мембраною та заокругленим носком, щоб помістилися теплі зимові шкарпетки.\nЯк це носити\nОскільки тканина теплого вовняного пальто, суміш мериносу у водолазки і шкіряні черевики вказана як вітронепроникна, водостійка або достатньо щільна для снігу, тобі не потрібно додавати додаткові утеплювальні шари під них; натомість подбай про те, щоб твої руки були в теплі — одягни рукавички, які зручно помістяться під ребристою горловиною-стійкою водолазки без обмеження рухів.\nАбо додати картинку вручну\nВдягнеш?\nвдягну як є\nзмінила б одну річ\nне вдягну\nЦе саме твоє — чи просто гарний образ?\nсаме моє\nпросто гарний\nне моє\nЩо скажеш про цей образ?\n\nКілька речень, як подрузі: що впало в око, що б змінила.\n\nабо скажи голосом — це швидше\nЗаписати вердикт"
+  },
+  "ціль": "о4",
+  "кнопка": true,
+  "шлях_натиску": "плитка речі в парі → «Не ця · замінити»",
+  "після": {
+    "речі": [
+      {
+        "id": "о1",
+        "слот": "верхній_шар",
+        "назва": "тепле вовняне пальто"
+      },
+      {
+        "id": "о2",
+        "слот": "верх",
+        "назва": "водолазка"
+      },
+      {
+        "id": "о3",
+        "слот": "низ",
+        "назва": "приталені штани"
+      },
+      {
+        "id": "о4:заміна",
+        "слот": "взуття",
+        "назва": "утеплені зимові чоботи"
+      }
+    ],
+    "заміни": 1,
+    "текст": "Чому замінити «Шкіряні черевики»? необовʼязково\nколір\nфасон\nпоєднання\nстиль\nнагода\nпогода\nзручність\nціна\nНа вулиці холодно, мороз і сніг, а ти будеш двадцять хвилин гуляти в таких умовах.\nТепле вовняне пальто має щільну тканину, яка захищає від вітру та снігу, тому підійде для прогулянки на морозі без зайвого об’єму.\nВодолазка виготовлена з м'якої суміші мериносової вовни, щоб зігріти тебе в мороз і не додавати непотрібного об’єму під пальто.\nПриталені штани мають високу талію для гарної фігури та еластичну вставку всередині щиколотки, щоб було зручно рухатися по снігу під час прогулянки.\nУтеплені зимові чоботи мають водонепроникну мембрану, додаткову ізоляцію для тепла ніг при -8°C морозі та агресивний протектор на підошві для зчеплення зі снігом під час ходьби.\nЯк це носити\nОбов’язково одягни утеплені зимові чоботи, адже їхня агресивна підошва спеціально розроблена для зчеплення зі снігом, що дуже важливо для твоєї двадцятихвилинної прогулянки в таких умовах.\nАбо додати картинку вручну\nВдягнеш?\nвдягну як є\nзмінила б одну річ\nне вдягну\nЦе саме твоє — чи просто гарний образ?\nсаме моє\nпросто гарний\nне моє\nЩо скажеш про цей образ?\n\nКілька речень, як подрузі: що впало в око, що б змінила.\n\nабо скажи голосом — це швидше\nЗаписати вердикт"
+  },
+  "етап": {
+    "крок": "replace_item",
+    "запит": "пр-mxadqb0b0005",
+    "ід": "о4",
+    "слот": "взуття",
+    "рука": 3,
+    "почато": 1796473151291,
+    "виклики": [
+      {
+        "ключ": "вигадана_заміна-2-1",
+        "крок": "вигадана_заміна",
+        "промпт": "{\"task\":{\"role\":\"Describe one new item to replace the indicated piece in the outfit you styled.\",\"rules\":[\"Keep every other item and follow her request and the kind of item in replacement.\",\"Return is_outfit: yes and exactly one new worn item. It must not be her own.\",\"If no replacement suits her, return is_outfit: no and an empty items list.\"]},\"case\":{\"her_day_in_words\":\"She is going to work at the office and walking for twenty minutes in -8°C frost with snow.\",\"goal\":\"unknown\",\"goal_priorities\":\"unknown\",\"goal_zones\":\"unknown\",\"intent\":[],\"wishes\":\"unknown\",\"refusals\":\"unknown\",\"jewelry\":\"unknown\",\"palette_scheme\":\"unknown\",\"named_items\":[],\"day\":{\"occasion\":{\"value\":\"work\",\"source\":\"вивела\"},\"role\":\"unknown\",\"month\":\"unknown\",\"weekday\":\"unknown\",\"weather_band\":{\"value\":\"frost\",\"source\":\"вивела\"},\"wind_band\":\"unknown\",\"precipitation\":{\"value\":\"snow\",\"source\":\"вивела\"},\"formality\":\"unknown\",\"movement\":{\"value\":\"walk_a_lot\",\"source\":\"вивела\"},\"walk_min\":\"unknown\",\"surface\":\"unknown\",\"duration_hours\":\"unknown\",\"season\":{\"value\":\"winter\",\"source\":\"дата\"},\"formality_range\":\"unknown\",\"light\":\"unknown\",\"salt\":{\"value\":true,\"source\":\"код\",\"from\":[\"weather_band\",\"precipitation\"]},\"stages\":[{\"place\":\"unknown\",\"outdoors\":\"unknown\",\"part_of_day\":\"unknown\",\"source\":\"її_слова\"}],\"unknown\":[\"role\",\"month\",\"weekday\",\"wind_band\",\"formality\",\"walk_min\",\"surface\",\"duration_hours\",\"formality_range\",\"light\"]}},\"person\":{\"skin_hex\":\"#caa38d\",\"hair_hex\":\"#221f1c\",\"eyes_hex\":\"#5d6088\",\"height_cm\":168,\"girths_cm\":{\"shoulders\":98,\"bust\":92,\"waist\":74,\"hips\":99}},\"outfit\":[{\"н\":\"о1\",\"назва\":\"Heavy wool coat\",\"деталі\":\"A-line cut with dropped shoulders and a straight length hitting mid-thigh, fabric thick enough to block wind and snow\",\"слот\":\"верхній_шар\",\"hex\":\"#4a5d6e\"},{\"н\":\"о2\",\"назва\":\"Turtleneck sweater\",\"деталі\":\"Crew neck with a ribbed mock-neck extension, long sleeves ending at the wrist, soft merino wool blend for warmth without bulk\",\"слот\":\"верх\",\"hex\":\"#1f2430\"},{\"н\":\"о3\",\"назва\":\"Tailored trousers\",\"деталі\":\"Straight-leg cut with a high rise to smooth the silhouette, full length with an elasticated gusset inside the ankle for ease of movement over snow\",\"слот\":\"низ\",\"hex\":\"#1e2a45\"},{\"н\":\"о4\",\"назва\":\"Leather boots\",\"деталі\":\"Ankle height with a sturdy lug sole and waterproof membrane, rounded toe design to accommodate thick winter socks\",\"слот\":\"взуття\",\"hex\":\"#3d2b1f\"}],\"replacement\":{\"old\":\"о4\",\"kind\":\"shoes\",\"wish\":null},\"answer_schema\":{\"type\":\"object\",\"properties\":{\"is_outfit\":{\"type\":\"string\",\"enum\":[\"yes\",\"no\"]},\"items\":{\"type\":\"array\",\"minItems\":0,\"items\":{\"type\":\"object\",\"properties\":{\"name\":{\"type\":\"string\",\"minLength\":1},\"details\":{\"type\":[\"string\",\"null\"]},\"slot\":{\"type\":\"string\",\"enum\":[\"top\",\"bottom\",\"dress\",\"set\",\"outerwear\",\"shoes\",\"bag\",\"scarf\",\"headwear\",\"belt\",\"tights\",\"socks\",\"jewelry\",\"earrings\",\"collar_necklace\",\"necklace\",\"brooch\",\"bracelet\",\"ring\",\"glasses\",\"gloves\",\"watch\",\"swimwear\",\"underwear\",\"accessory\"]},\"color_hex\":{\"type\":[\"string\",\"null\"]},\"own\":{\"type\":[\"string\",\"null\"]},\"worn\":{\"type\":[\"boolean\",\"string\"],\"enum\":[true,false,\"true\",\"false\"]}},\"required\":[\"name\",\"slot\"],\"additionalProperties\":false}}},\"required\":[\"is_outfit\",\"items\"],\"additionalProperties\":false}}",
+        "вміщення": {
+          "method": "offline_qwen_weighted_1.1",
+          "context_tokens": 57344,
+          "limit_source": "engine_loaded_context",
+          "limit_tokens": 57344,
+          "json_utf8_bytes": 3377,
+          "json_tokens_estimate": 1110,
+          "photo_label_tokens_estimate": 0,
+          "photo_count": 0,
+          "photo_tokens_estimate": 0,
+          "page_max_tokens": 4000,
+          "output_channel": "unconfirmed_bridge",
+          "channel_output_overhead_tokens": 0,
+          "response_reserved_tokens": 4000,
+          "messages_utf16_units": 3775,
+          "transport_limit_utf16_units": 396000,
+          "transport_limit_source": "page_messages_json_utf16"
+        },
+        "почато": 1796473151314,
+        "текст": "{\n\"is_outfit\": \"yes\",\n\"items\": [\n{\n\"name\": \"Insulated snow boots\",\n\"details\": \"Mid-calf height with a waterproof membrane and aggressive lug sole for traction on snow, featuring extra insulation to keep feet warm during the 20-minute walk in -8°C frost while maintaining comfort inside leather-lined ankle cuffs.\",\n\"slot\": \"shoes\",\n\"color_hex\": \"#1a1a1a\",\n\"own\": null,\n\"worn\": true\n}\n]\n}",
+        "закінчено": 1796473189558
+      },
+      {
+        "ключ": "р3-текст_картки-1",
+        "крок": "текст_картки",
+        "промпт": "{\"task\": {\"role\": \"Ти стилістка Люстерка.\", \"rules\": [\"Write the sentences in English for the Ukrainian translator. Address her directly.\", \"Пояснюй цей склад як стилістка. Спирайся лише на facts. У text стисло поясни, чому ці речі разом доречні.\", \"У advice дай хоча б одну конкретну пораду, що робити з річчю цього складу: назви саму річ словом у says з її номером у дужках одразу після нього. Поради про носіння сумки не потрібні.\", \"У names дай коротку назву кожної речі з needs_name за її номером.\", \"Кожне says — одне завершене речення без службових заголовків. Матеріал підошви не визначає її зчеплення. Не додавай обставин дня, яких вона не назвала.\", \"Факти held можна назвати кілька в одному реченні; topic називає саме те, чого бракує. Речення без факту held не каже, що чогось не знаєш, не стверджуєш чи не перевірила.\", \"Факти виклику — під номерами f1, f2…; state — стан факту, items — номери речей, про які він; because — номери фактів, з яких він випливає: факт із because називай в about одного речення разом із хоч однією його причиною, і те саме речення каже, що відомо чи невідомо, чому і що їй зробити, коли причина це називає (без дії — лише коли жодна причина її не називає).\", \"Кожне речення каже лише факти, на які спирається: about — перелік їхніх номерів, [\\\"f3\\\", \\\"f7\\\"]; стан кожного межа бере з факту, повторювати його не треба. Речення без опори не показується.\", \"Речення, що спирається на факт held, вона бачить за кнопкою «Чого я не знаю», решту — в основному тексті: тож речення про те, чого ти не знаєш, не можеш сказати чи не перевірила, спирай на факт held, про який воно, — що саме невідомо і, коли цей чи інший факт про ту саму річ це називає, що вона може зробити, щоб це стало відомо. Коли один факт про річ каже, що чогось не можна сказати, а інший про ту саму річ — чого бракує чи що зробити, назви їх в about одного речення: що невідомо, чому і що їй зробити.\", \"Кожен факт, крім item і known, назви хоч в одному реченні.\", \"Про яку річ чи факт слово в says, познач його номером у дужках одразу після слова: «сорочка (f1)»; так позначений факт — теж опора речення, в about його можна не повторювати. Екран ці дужки знімає — вона читає лише слова. Решта says — людськими словами: стан і зміст факту — словами, а не його кодом. Числа в says — лише ті, що стоять у фактах, які речення називає, чи в речах з їхніх items.\", \"Питань нема: ні в text, ні в unknown.\", \"Поверни один JSON-об’єкт за answer_schema.\"], \"states\": [\"- item — річ цього складу; назви її за типом чи слотом.\", \"- known — відомий факт її ситуації (field — поле, value — значення): про нього не питай; це опора, а не новина.\"]}, \"facts\": {\"f1\": {\"state\": \"item\", \"slot\": \"outerwear\", \"label\": \"верхній шар\", \"item_type\": \"Heavy wool coat\", \"details\": \"A-line cut with dropped shoulders and a straight length hitting mid-thigh, fabric thick enough to block wind and snow\", \"needs_name\": true}, \"f2\": {\"state\": \"item\", \"slot\": \"top\", \"label\": \"верх\", \"item_type\": \"Turtleneck sweater\", \"details\": \"Crew neck with a ribbed mock-neck extension, long sleeves ending at the wrist, soft merino wool blend for warmth without bulk\", \"needs_name\": true}, \"f3\": {\"state\": \"item\", \"slot\": \"bottom\", \"label\": \"низ\", \"item_type\": \"Tailored trousers\", \"details\": \"Straight-leg cut with a high rise to smooth the silhouette, full length with an elasticated gusset inside the ankle for ease of movement over snow\", \"needs_name\": true}, \"f4\": {\"state\": \"item\", \"slot\": \"shoes\", \"label\": \"взуття\", \"item_type\": \"Insulated snow boots\", \"details\": \"Mid-calf height with a waterproof membrane and aggressive lug sole for traction on snow, featuring extra insulation to keep feet warm during the 20-minute walk in -8°C frost while maintaining comfort inside leather-lined ankle cuffs.\", \"needs_name\": true}, \"f5\": {\"state\": \"known\", \"field\": \"подія\", \"value\": {\"значення\": \"work\", \"джерело\": \"вивела\", \"уривок\": \"на роботу в офіс\", \"з_чого\": [], \"межі\": null}}, \"f6\": {\"state\": \"known\", \"field\": \"етапи\", \"value\": [{\"уривок\": \"на роботу в офіс, йду пішки 20 хвилин, надворі мінус вісім і сніг\", \"місце\": \"невідомо\", \"надворі\": \"невідомо\", \"частина_дня\": \"невідомо\", \"джерело\": \"її_слова\"}]}, \"f7\": {\"state\": \"known\", \"field\": \"смуга_погоди\", \"value\": {\"значення\": \"frost\", \"джерело\": \"вивела\", \"уривок\": \"мінус вісім\", \"з_чого\": [], \"межі\": null}}, \"f8\": {\"state\": \"known\", \"field\": \"опади\", \"value\": {\"значення\": \"snow\", \"джерело\": \"вивела\", \"уривок\": \"сніг\", \"з_чого\": [], \"межі\": null}}, \"f9\": {\"state\": \"known\", \"field\": \"рух\", \"value\": {\"значення\": \"walk_a_lot\", \"джерело\": \"вивела\", \"уривок\": \"йду пішки 20 хвилин\", \"з_чого\": [], \"межі\": null}}, \"f10\": {\"state\": \"known\", \"field\": \"опис_дня\", \"value\": {\"значення\": [{\"текст\": \"She is going to work at the office and walking for twenty minutes in -8°C frost with snow.\", \"про\": \"occasion\", \"уривок\": \"на роботу в офіс, йду пішки 20 хвилин, надворі мінус вісім і сніг\"}], \"джерело\": \"вивела\", \"уривок\": [\"на роботу в офіс, йду пішки 20 хвилин, надворі мінус вісім і сніг\"], \"з_чого\": [], \"межі\": null}}}, \"answer_schema\": {\"type\": \"object\", \"properties\": {\"text\": {\"type\": \"array\", \"items\": {\"type\": \"object\", \"properties\": {\"about\": {\"type\": \"array\", \"items\": {\"type\": \"string\", \"pattern\": \"^f[0-9]+$\"}, \"minItems\": 1}, \"says\": {\"type\": \"string\", \"minLength\": 1}}, \"required\": [\"about\", \"says\"], \"additionalProperties\": false}, \"minItems\": 0}, \"advice\": {\"type\": \"array\", \"items\": {\"type\": \"object\", \"properties\": {\"about\": {\"type\": \"array\", \"items\": {\"type\": \"string\", \"pattern\": \"^f[0-9]+$\"}, \"minItems\": 1}, \"says\": {\"type\": \"string\", \"minLength\": 1}}, \"required\": [\"about\", \"says\"], \"additionalProperties\": false}, \"minItems\": 0}, \"names\": {\"type\": \"object\", \"properties\": {}, \"required\": [], \"additionalProperties\": {\"type\": \"string\", \"minLength\": 1}}}, \"required\": [\"text\", \"advice\", \"names\"], \"additionalProperties\": false}}",
+        "вміщення": {
+          "method": "offline_qwen_weighted_1.1",
+          "context_tokens": 57344,
+          "limit_source": "engine_loaded_context",
+          "limit_tokens": 57344,
+          "json_utf8_bytes": 8131,
+          "json_tokens_estimate": 2254,
+          "photo_label_tokens_estimate": 0,
+          "photo_count": 0,
+          "photo_tokens_estimate": 0,
+          "page_max_tokens": 4000,
+          "output_channel": "unconfirmed_bridge",
+          "channel_output_overhead_tokens": 0,
+          "response_reserved_tokens": 4000,
+          "messages_utf16_units": 6393,
+          "transport_limit_utf16_units": 396000,
+          "transport_limit_source": "page_messages_json_utf16"
+        },
+        "почато": 1796473189567,
+        "текст": "{\n  \"text\": [\n    {\n      \"about\": [\"f7\", \"f8\", \"f9\"],\n      \"says\": \"The weather is cold frost with snow, and you will be walking for twenty minutes in these conditions.\"\n    },\n    {\n      \"about\": [\"f5\", \"f6\", \"f7\", \"f8\", \"f9\"],\n      \"says\": \"You are going to work at the office by walking twenty minutes through -8°C frost and snow, so you need protection against the cold and slippery ground.\"\n    },\n    {\n      \"about\": [\"f1\", \"f7\", \"f8\", \"f9\"],\n      \"says\": \"The heavy wool coat has a thick fabric that blocks wind and snow, making it suitable for walking in frost without feeling bulk.\"\n    },\n    {\n      \"about\": [\"f2\", \"f7\"],\n      \"says\": \"The turtleneck sweater is made of soft merino wool blend to keep you warm against the cold frost while avoiding unnecessary bulk under the coat.\"\n    },\n    {\n      \"about\": [\"f3\", \"f9\"],\n      \"says\": \"The tailored trousers have a high rise to smooth your silhouette and an elasticated gusset inside the ankle for ease of movement over snow during your walk.\"\n    },\n    {\n      \"about\": [\"f4\", \"f7\", \"f8\", \"f9\"],\n      \"says\": \"The insulated snow boots feature a waterproof membrane, extra insulation to keep feet warm in -8°C frost, and an aggressive lug sole for traction on snow while you walk.\"\n    }\n  ],\n  \"advice\": [\n    {\n      \"about\": [\"f4\"],\n      \"says\": \"Ensure the insulated snow boots (f4) are worn because their aggressive lug sole is specifically designed for traction on snow, which is essential for your twenty-minute walk in these conditions.\"\n    }\n  ],\n  \"names\": {\n    \"f1\": \"heavy wool coat\",\n    \"f2\": \"turtleneck sweater\",\n    \"f3\": \"tailored trousers\",\n    \"f4\": \"insulated snow boots\"\n  }\n}",
+        "закінчено": 1796473197182
+      },
+      {
+        "ключ": "р3-текст_картки-2",
+        "крок": "текст_картки",
+        "промпт": "{\"task\": {\"role\": \"Ти стилістка Люстерка.\", \"rules\": [\"Write the sentences in English for the Ukrainian translator. Address her directly.\", \"Пояснюй цей склад як стилістка. Спирайся лише на facts. У text стисло поясни, чому ці речі разом доречні.\", \"У advice дай хоча б одну конкретну пораду, що робити з річчю цього складу: назви саму річ словом у says з її номером у дужках одразу після нього. Поради про носіння сумки не потрібні.\", \"У names дай коротку назву кожної речі з needs_name за її номером.\", \"Кожне says — одне завершене речення без службових заголовків. Матеріал підошви не визначає її зчеплення. Не додавай обставин дня, яких вона не назвала.\", \"Факти held можна назвати кілька в одному реченні; topic називає саме те, чого бракує. Речення без факту held не каже, що чогось не знаєш, не стверджуєш чи не перевірила.\", \"Факти виклику — під номерами f1, f2…; state — стан факту, items — номери речей, про які він; because — номери фактів, з яких він випливає: факт із because називай в about одного речення разом із хоч однією його причиною, і те саме речення каже, що відомо чи невідомо, чому і що їй зробити, коли причина це називає (без дії — лише коли жодна причина її не називає).\", \"Кожне речення каже лише факти, на які спирається: about — перелік їхніх номерів, [\\\"f3\\\", \\\"f7\\\"]; стан кожного межа бере з факту, повторювати його не треба. Речення без опори не показується.\", \"Речення, що спирається на факт held, вона бачить за кнопкою «Чого я не знаю», решту — в основному тексті: тож речення про те, чого ти не знаєш, не можеш сказати чи не перевірила, спирай на факт held, про який воно, — що саме невідомо і, коли цей чи інший факт про ту саму річ це називає, що вона може зробити, щоб це стало відомо. Коли один факт про річ каже, що чогось не можна сказати, а інший про ту саму річ — чого бракує чи що зробити, назви їх в about одного речення: що невідомо, чому і що їй зробити.\", \"Кожен факт, крім item і known, назви хоч в одному реченні.\", \"Про яку річ чи факт слово в says, познач його номером у дужках одразу після слова: «сорочка (f1)»; так позначений факт — теж опора речення, в about його можна не повторювати. Екран ці дужки знімає — вона читає лише слова. Решта says — людськими словами: стан і зміст факту — словами, а не його кодом. Числа в says — лише ті, що стоять у фактах, які речення називає, чи в речах з їхніх items.\", \"Питань нема: ні в text, ні в unknown.\", \"Речення попередньої відповіді, яких розбіжність не називає, уже прийнято й лишаються на картці: надішли лише речення замість відхилених і про факти, яких бракує.\", \"Розбіжність попередньої відповіді: у says є число, якого нема у фактах, названих у about (-8). Це єдиний повтор.\\n\\nПоверни один JSON-об’єкт за answer_schema.\"], \"states\": [\"- item — річ цього складу; назви її за типом чи слотом.\", \"- known — відомий факт її ситуації (field — поле, value — значення): про нього не питай; це опора, а не новина.\"]}, \"facts\": {\"f1\": {\"state\": \"item\", \"slot\": \"outerwear\", \"label\": \"верхній шар\", \"item_type\": \"Heavy wool coat\", \"details\": \"A-line cut with dropped shoulders and a straight length hitting mid-thigh, fabric thick enough to block wind and snow\", \"needs_name\": true}, \"f2\": {\"state\": \"item\", \"slot\": \"top\", \"label\": \"верх\", \"item_type\": \"Turtleneck sweater\", \"details\": \"Crew neck with a ribbed mock-neck extension, long sleeves ending at the wrist, soft merino wool blend for warmth without bulk\", \"needs_name\": true}, \"f3\": {\"state\": \"item\", \"slot\": \"bottom\", \"label\": \"низ\", \"item_type\": \"Tailored trousers\", \"details\": \"Straight-leg cut with a high rise to smooth the silhouette, full length with an elasticated gusset inside the ankle for ease of movement over snow\", \"needs_name\": true}, \"f4\": {\"state\": \"item\", \"slot\": \"shoes\", \"label\": \"взуття\", \"item_type\": \"Insulated snow boots\", \"details\": \"Mid-calf height with a waterproof membrane and aggressive lug sole for traction on snow, featuring extra insulation to keep feet warm during the 20-minute walk in -8°C frost while maintaining comfort inside leather-lined ankle cuffs.\", \"needs_name\": true}, \"f5\": {\"state\": \"known\", \"field\": \"подія\", \"value\": {\"значення\": \"work\", \"джерело\": \"вивела\", \"уривок\": \"на роботу в офіс\", \"з_чого\": [], \"межі\": null}}, \"f6\": {\"state\": \"known\", \"field\": \"етапи\", \"value\": [{\"уривок\": \"на роботу в офіс, йду пішки 20 хвилин, надворі мінус вісім і сніг\", \"місце\": \"невідомо\", \"надворі\": \"невідомо\", \"частина_дня\": \"невідомо\", \"джерело\": \"її_слова\"}]}, \"f7\": {\"state\": \"known\", \"field\": \"смуга_погоди\", \"value\": {\"значення\": \"frost\", \"джерело\": \"вивела\", \"уривок\": \"мінус вісім\", \"з_чого\": [], \"межі\": null}}, \"f8\": {\"state\": \"known\", \"field\": \"опади\", \"value\": {\"значення\": \"snow\", \"джерело\": \"вивела\", \"уривок\": \"сніг\", \"з_чого\": [], \"межі\": null}}, \"f9\": {\"state\": \"known\", \"field\": \"рух\", \"value\": {\"значення\": \"walk_a_lot\", \"джерело\": \"вивела\", \"уривок\": \"йду пішки 20 хвилин\", \"з_чого\": [], \"межі\": null}}, \"f10\": {\"state\": \"known\", \"field\": \"опис_дня\", \"value\": {\"значення\": [{\"текст\": \"She is going to work at the office and walking for twenty minutes in -8°C frost with snow.\", \"про\": \"occasion\", \"уривок\": \"на роботу в офіс, йду пішки 20 хвилин, надворі мінус вісім і сніг\"}], \"джерело\": \"вивела\", \"уривок\": [\"на роботу в офіс, йду пішки 20 хвилин, надворі мінус вісім і сніг\"], \"з_чого\": [], \"межі\": null}}}, \"answer_schema\": {\"type\": \"object\", \"properties\": {\"text\": {\"type\": \"array\", \"items\": {\"type\": \"object\", \"properties\": {\"about\": {\"type\": \"array\", \"items\": {\"type\": \"string\", \"pattern\": \"^f[0-9]+$\"}, \"minItems\": 1}, \"says\": {\"type\": \"string\", \"minLength\": 1}}, \"required\": [\"about\", \"says\"], \"additionalProperties\": false}, \"minItems\": 0}, \"advice\": {\"type\": \"array\", \"items\": {\"type\": \"object\", \"properties\": {\"about\": {\"type\": \"array\", \"items\": {\"type\": \"string\", \"pattern\": \"^f[0-9]+$\"}, \"minItems\": 1}, \"says\": {\"type\": \"string\", \"minLength\": 1}}, \"required\": [\"about\", \"says\"], \"additionalProperties\": false}, \"minItems\": 0}, \"names\": {\"type\": \"object\", \"properties\": {}, \"required\": [], \"additionalProperties\": {\"type\": \"string\", \"minLength\": 1}}}, \"required\": [\"text\", \"advice\", \"names\"], \"additionalProperties\": false}}",
+        "вміщення": {
+          "method": "offline_qwen_weighted_1.1",
+          "context_tokens": 57344,
+          "limit_source": "engine_loaded_context",
+          "limit_tokens": 57344,
+          "json_utf8_bytes": 8623,
+          "json_tokens_estimate": 2382,
+          "photo_label_tokens_estimate": 0,
+          "photo_count": 0,
+          "photo_tokens_estimate": 0,
+          "page_max_tokens": 4000,
+          "output_channel": "unconfirmed_bridge",
+          "channel_output_overhead_tokens": 0,
+          "response_reserved_tokens": 4000,
+          "messages_utf16_units": 6678,
+          "transport_limit_utf16_units": 396000,
+          "transport_limit_source": "page_messages_json_utf16"
+        },
+        "почато": 1796473197212,
+        "текст": "{\n  \"text\": [\n    {\n      \"about\": [\"f1\", \"f2\", \"f3\", \"f4\"],\n      \"says\": \"Your outfit consists of a heavy wool coat (f1), a turtleneck sweater (f2), tailored trousers (f3), and insulated snow boots (f4) which form a complete set for the occasion.\"\n    },\n    {\n      \"about\": [\"f7\", \"f8\"],\n      \"says\": \"The weather conditions are defined by frost (f7) and snow (f8), creating an environment where wind protection and traction are essential.\"\n    },\n    {\n      \"about\": [\"f9\", \"f4\"],\n      \"says\": \"Because you will be walking a lot (f9), the aggressive lug sole on your boots (f4) is necessary to ensure safety on slippery surfaces.\"\n    },\n    {\n      \"about\": [\"f1\", \"f7\", \"f8\", \"f9\"],\n      \"says\": \"Given the frost (f7), snow (f8), and the fact that you will walk a lot (f9), the thick fabric of your heavy wool coat (f1) is suitable as it effectively blocks wind and snow while allowing for movement.\"\n    },\n    {\n      \"about\": [\"f2\", \"f4\"],\n      \"says\": \"Your soft merino wool blend sweater (f2) complements your insulated boots (f4) to provide overall warmth without adding bulk that would restrict your stride during the walk.\"\n    }\n  ],\n  \"advice\": [\n    {\n      \"about\": [\"f1\", \"f7\", \"f8\"],\n      \"says\": \"Since your heavy wool coat (f1) already has fabric thick enough to block wind and snow (f7), you do not need to add any extra layers over it even in snowy frost (f8).\"\n    },\n    {\n      \"about\": [\"f3\", \"f9\"],\n      \"says\": \"Because you will be walking a lot (f9), rely on the elasticated gusset inside the ankle of your tailored trousers (f3) to ensure freedom of movement and comfort.\"\n    },\n    {\n      \"about\": [\"f4\", \"f9\"],\n      \"says\": \"To maintain warmth during your twenty-minute walk in -8°C frost while walking a lot (f9), keep your feet dry by utilizing the waterproof membrane inside your insulated snow boots (f4).\"\n    }\n  ],\n  \"names\": {\n    \"f1\": \"heavy wool coat\",\n    \"f2\": \"turtleneck sweater\",\n    \"f3\": \"tailored trousers\",\n    \"f4\": \"insulated snow boots\"\n  }\n}",
+        "закінчено": 1796473206584
+      }
+    ],
+    "звіт": [
+      {
+        "крок": "текст_картки",
+        "збій": {
+          "вид": "текст_картки",
+          "частина": "розбір",
+          "поле": "facts",
+          "що": "unrecorded_number: -8",
+          "сирий": null,
+          "спроба": 1,
+          "секунди": null,
+          "дані": {
+            "відхилення": {
+              "unrecorded_number": 1
+            }
+          }
+        },
+        "рука": 3
+      }
+    ],
+    "нова": "о4:заміна",
+    "вердикт": "р3-без_коду-1:заміна",
+    "попередній_опис": {
+      "опис": "Ти йдеш двадцять хвилин на роботу в морозну погоду зі снігом.\nТепле вовняне пальто має А-силует з опущенними плечима та тканиною, достатньо щільною для захисту від вітру і снігу.\nВодолазка виготовлена з м'якої суміші мериносової шерсті з ребристою горловиною-стійкою, щоб було тепло без зайвого об’єму.\nПошиті штани мають прямий крій і високу талію, а всередині щиколотки є еластична вставка для зручності під час руху по снігу.\nШкіряні черевики сягають щиколотки з міцною рифленою підошвою, водонепроникною мембраною та заокругленим носком, щоб помістилися теплі зимові шкарпетки.",
+      "текст": "",
+      "підпис": null,
+      "про_речі": [],
+      "як_носити": [
+        "Оскільки тканина теплого вовняного пальто, суміш мериносу у водолазки і шкіряні черевики вказана як вітронепроникна, водостійка або достатньо щільна для снігу, тобі не потрібно додавати додаткові утеплювальні шари під них; натомість подбай про те, щоб твої руки були в теплі — одягни рукавички, які зручно помістяться під ребристою горловиною-стійкою водолазки без обмеження рухів."
+      ]
+    },
+    "закінчено": 1796473231359,
+    "застаріло": false
+  },
+  "сказано": "@замінити_взуття",
+  "обміни_від": 16,
+  "обміни_до": 19
+}

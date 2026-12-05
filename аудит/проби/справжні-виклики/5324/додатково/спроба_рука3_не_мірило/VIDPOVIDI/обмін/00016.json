@@ -1,0 +1,28 @@
+{
+ "версія": 1,
+ "запит": {
+  "model": "qwen/qwen3.5-9b",
+  "max_tokens": 4000,
+  "messages": [
+   {
+    "role": "user",
+    "content": [
+     {
+      "type": "text",
+      "text": "{\"task\":{\"role\":\"Describe one new item to replace the indicated piece in the outfit you styled.\",\"rules\":[\"Keep every other item and follow her request and the kind of item in replacement.\",\"Return is_outfit: yes and exactly one new worn item. It must not be her own.\",\"If no replacement suits her, return is_outfit: no and an empty items list.\"]},\"case\":{\"her_day_in_words\":\"She is going to work at the office and walking for twenty minutes in -8°C frost with snow.\",\"goal\":\"unknown\",\"goal_priorities\":\"unknown\",\"goal_zones\":\"unknown\",\"intent\":[],\"wishes\":\"unknown\",\"refusals\":\"unknown\",\"jewelry\":\"unknown\",\"palette_scheme\":\"unknown\",\"named_items\":[],\"day\":{\"occasion\":{\"value\":\"work\",\"source\":\"вивела\"},\"role\":\"unknown\",\"month\":\"unknown\",\"weekday\":\"unknown\",\"weather_band\":{\"value\":\"frost\",\"source\":\"вивела\"},\"wind_band\":\"unknown\",\"precipitation\":{\"value\":\"snow\",\"source\":\"вивела\"},\"formality\":\"unknown\",\"movement\":{\"value\":\"walk_a_lot\",\"source\":\"вивела\"},\"walk_min\":\"unknown\",\"surface\":\"unknown\",\"duration_hours\":\"unknown\",\"season\":{\"value\":\"winter\",\"source\":\"дата\"},\"formality_range\":\"unknown\",\"light\":\"unknown\",\"salt\":{\"value\":true,\"source\":\"код\",\"from\":[\"weather_band\",\"precipitation\"]},\"stages\":[{\"place\":\"unknown\",\"outdoors\":\"unknown\",\"part_of_day\":\"unknown\",\"source\":\"її_слова\"}],\"unknown\":[\"role\",\"month\",\"weekday\",\"wind_band\",\"formality\",\"walk_min\",\"surface\",\"duration_hours\",\"formality_range\",\"light\"]}},\"person\":{\"skin_hex\":\"#caa38d\",\"hair_hex\":\"#221f1c\",\"eyes_hex\":\"#5d6088\",\"height_cm\":168,\"girths_cm\":{\"shoulders\":98,\"bust\":92,\"waist\":74,\"hips\":99}},\"outfit\":[{\"н\":\"о1\",\"назва\":\"Heavy wool coat\",\"деталі\":\"A-line cut with dropped shoulders and a straight length hitting mid-thigh, fabric thick enough to block wind and snow\",\"слот\":\"верхній_шар\",\"hex\":\"#4a5d6e\"},{\"н\":\"о2\",\"назва\":\"Turtleneck sweater\",\"деталі\":\"Crew neck with a ribbed mock-neck extension, long sleeves ending at the wrist, soft merino wool blend for warmth without bulk\",\"слот\":\"верх\",\"hex\":\"#1f2430\"},{\"н\":\"о3\",\"назва\":\"Tailored trousers\",\"деталі\":\"Straight-leg cut with a high rise to smooth the silhouette, full length with an elasticated gusset inside the ankle for ease of movement over snow\",\"слот\":\"низ\",\"hex\":\"#1e2a45\"},{\"н\":\"о4\",\"назва\":\"Leather boots\",\"деталі\":\"Ankle height with a sturdy lug sole and waterproof membrane, rounded toe design to accommodate thick winter socks\",\"слот\":\"взуття\",\"hex\":\"#3d2b1f\"}],\"replacement\":{\"old\":\"о4\",\"kind\":\"shoes\",\"wish\":null},\"answer_schema\":{\"type\":\"object\",\"properties\":{\"is_outfit\":{\"type\":\"string\",\"enum\":[\"yes\",\"no\"]},\"items\":{\"type\":\"array\",\"minItems\":0,\"items\":{\"type\":\"object\",\"properties\":{\"name\":{\"type\":\"string\",\"minLength\":1},\"details\":{\"type\":[\"string\",\"null\"]},\"slot\":{\"type\":\"string\",\"enum\":[\"top\",\"bottom\",\"dress\",\"set\",\"outerwear\",\"shoes\",\"bag\",\"scarf\",\"headwear\",\"belt\",\"tights\",\"socks\",\"jewelry\",\"earrings\",\"collar_necklace\",\"necklace\",\"brooch\",\"bracelet\",\"ring\",\"glasses\",\"gloves\",\"watch\",\"swimwear\",\"underwear\",\"accessory\"]},\"color_hex\":{\"type\":[\"string\",\"null\"]},\"own\":{\"type\":[\"string\",\"null\"]},\"worn\":{\"type\":[\"boolean\",\"string\"],\"enum\":[true,false,\"true\",\"false\"]}},\"required\":[\"name\",\"slot\"],\"additionalProperties\":false}}},\"required\":[\"is_outfit\",\"items\"],\"additionalProperties\":false}}"
+     }
+    ]
+   }
+  ],
+  "temperature": 1
+ },
+ "відповідь": {
+  "status": 200,
+  "contentType": "application/json",
+  "headers": {
+   "x-model": "qwen/qwen3.5-9b"
+  },
+  "body": "{\"content\":[{\"type\":\"text\",\"text\":\"{\\n\\\"is_outfit\\\": \\\"yes\\\",\\n\\\"items\\\": [\\n{\\n\\\"name\\\": \\\"Insulated snow boots\\\",\\n\\\"details\\\": \\\"Mid-calf height with a waterproof membrane and aggressive lug sole for traction on snow, featuring extra insulation to keep feet warm during the 20-minute walk in -8°C frost while maintaining comfort inside leather-lined ankle cuffs.\\\",\\n\\\"slot\\\": \\\"shoes\\\",\\n\\\"color_hex\\\": \\\"#1a1a1a\\\",\\n\\\"own\\\": null,\\n\\\"worn\\\": true\\n}\\n]\\n}\"}],\"usage\":{\"input_tokens\":880,\"output_tokens\":114},\"stop_reason\":\"end_turn\"}",
+  "секунд": 38.231
+ }
+}
