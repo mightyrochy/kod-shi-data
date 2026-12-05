@@ -448,10 +448,13 @@ class ПередачаСуду(TestCase):
             self.assertNotIsInstance(з, Збій)
             дріт = json.loads(з.модель["messages"][0]["content"])
             передано = [р for р in дріт["verdict"][0]["findings"] if р["rule"] == правило]
-            self.assertCountEqual([р["id"] for р in передано], заяви)
-            for рядок in передано:
+            # Опора (РП-32) іде окремо від зауважень — з ролями речей, без ваги й ремонту.
+            опори = [р for р in дріт["verdict"][0].get("supports", ()) if р["rule"] == правило]
+            self.assertCountEqual([р["id"] for р in передано + опори], заяви)
+            for рядок in передано + опори:
                 заява = заяви[рядок["id"]]
-                self.assertEqual(рядок["weight"], заява.значення["вага"])
+                self.assertEqual("roles" in рядок, bool(заява.значення.get("опора")))
+                self.assertEqual(рядок.get("weight", 0), заява.значення["вага"])
                 адреси = {р["ід"]: р["н"] for р in образ.речі}
                 адреси.update({н: н for н in адреси.values()})
                 self.assertEqual(рядок.get("values", {}), запит._номери_заяви(заява.значення["факти"], адреси))
@@ -598,7 +601,8 @@ class ПередачаСуду(TestCase):
                 знайдені, _ = self._читачі(день, п, о, в, "K-COL-05")
                 self.assertEqual([(з["код"], set(з["речі"])) for з in знайдені],
                                  [("accent_echoed", {"shoes", "bag"})])
-                self.assertEqual(в.чекліст["excess.accent_echo"], {"стан": "суджено", "результат": 1})
+                # Відлуння акценту — опора, а не зауваження: у чекліст її не лічать (ГГ-1, РП-32).
+                self.assertEqual(в.чекліст["excess.accent_echo"], {"стан": "суджено", "результат": 0})
                 self.assertEqual(в.чекліст["accessories.accent_surfaces_differ"],
                                  {"стан": "немає_входу", "поле": "заявлена_колона"})
                 self.assertFalse(any(з.правило == "K-ACC-10" for з in в.заяви))
