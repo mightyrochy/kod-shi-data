@@ -2037,8 +2037,8 @@ function хідЗЛистаЯдра(промпт){
   const слова = промпт.conversation.findLast(р => р.who === 'her')?.text || '';
   const лист = (РОЗМОВА_СТЕНДУ || []).find(л => л.tool && л.вона.trim() === слова.trim());
   if (!лист) return null;
-  return JSON.stringify({reply: лист.text || 'Записала.', need: лист.need || 'none',
-    facts: Object.fromEntries((схема.properties.facts.required || []).map(к => [к, null])),
+  const хід = JSON.parse(ходомРозмовиЯдра(промпт.conversation, схема));
+  return JSON.stringify({...хід, reply: лист.text || хід.reply, need: лист.need || хід.need,
     app_action: {intent: 'requested', quote: слова, tool: лист.tool}});
 }
 
