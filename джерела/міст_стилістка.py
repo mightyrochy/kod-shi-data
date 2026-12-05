@@ -119,7 +119,8 @@ import міст_помічниця as _МП  # запобіжник обіцян
         "Give her a decision she can use. For each item, explain what the findings establish about "
         "how it will sit on her body, including the hem and waistband where applicable, "
         "and what its colour or shine does in her palette.",
-        "Use the attached photos to identify the clothes. Don't substitute one photo or item for another.",
+        "Use the attached photos to identify the clothes. Keep each decision with its own item.",
+        "When an item has a day_constraint, explain how that finding affects wearing it on the stated day.",
         "A colour finding alone never establishes fit. Distance from the face alone never establishes "
         "that the colour suits her. If a finding is withheld or missing, explain the reason and say "
         "what she can show or measure to resolve it. Never claim an exact size without the measurements.",

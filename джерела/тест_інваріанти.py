@@ -1998,7 +1998,7 @@ class Купівля_Ядро(unittest.TestCase):
     """Покупка в новому маршруті моста на записаному вході, без виклику моделі.
 
     Для А назви й номінальні краї п'яти спідниць узято зі сценарію #3578. У Б змінні оздоби задано кодами,
-    окремо для паєток, гладкого блиску і стразів. Заглушка відтворює договір суду, який допрацьовує інша область.
+    окремо для паєток, гладкого блиску і стразів. Заглушки відтворюють договори суду й межі дня відповідних областей.
     """
     _ДАТА = "2026-11-13"
     _СПІДНИЦІ = (
@@ -2031,22 +2031,32 @@ class Купівля_Ядро(unittest.TestCase):
 
     def test_фото_проходять_до_стилістки_усі_з_висновками_цього_ходу(self):
         from unittest.mock import patch
-        from ядро import суд
+        from ядро import запис, пул, суд
 
         кадри = [f"ф{номер}" for номер in range(1, 6)]
+        питання = "Хочу купити одну з цих речей. Яку радиш і чому?"
+        with patch.object(запис, "підказка", return_value="Shared item record fields") as підказка:
+            запит_фото = виклик("покупка", {"дія": "промпт_фото", "питання": питання, "кадри": кадри})
+        підказка.assert_called_once_with(None)
+        схема = json.loads(запит_фото["промпт"])["answer_schema"]["properties"]["items"]["items"]
+        self.assertEqual(схема["properties"]["photos"]["items"]["enum"], кадри)
+        self.assertEqual(list(запит_фото["підписи"]), кадри)
+        каталог = [{"id": "п-1", "слот": "верх", "назва": "Сорочка з каталогу",
+                    "фото": ["https://shop.example/shirt.jpg"],
+                    "мітки_речі": {"місце": "верх", "код": {"kind": "shirt"}}}]
         речі = [{"ід": ф, "кадри": [ф], "слот": "низ", "назва": назва,
                  "мітки_речі": self._запис({"length": довжина, "colour": колір})}
                 for ф, (_, назва, довжина, колір) in zip(кадри, self._СПІДНИЦІ)]
         self.assertEqual(len(речі), 5)
         for мірки in self._ТІЛА:
-            with self.subTest(зріст=мірки["зріст"]), patch.object(
-                    суд, "судити_річ", side_effect=self._суд_запису, create=True) as судити:
+            with (self.subTest(зріст=мірки["зріст"]),
+                  patch.object(суд, "судити_річ", side_effect=self._суд_запису, create=True) as судити,
+                  patch.object(пул, "межа_речі", return_value=("K-MAT-03", "fabric_off_temperature"), create=True)):
                 вихід = виклик("покупка", {"дія": "оцінити", "дата": self._ДАТА, "речі": речі, "кадри": кадри,
-                                          "профіль": {"мірки": мірки}})
+                                          "профіль": {"мірки": мірки}, "каталог": каталог})
                 self.assertEqual(судити.call_count, 5)
                 self.assertEqual([к["ід"] for к in вихід["варіанти"]], кадри)
-                вхід = виклик("стилістка", {"питання": "Хочу купити одну з цих речей. Яку радиш і чому?",
-                                          "покупка": вихід["покупка"]})
+                вхід = виклик("стилістка", {"питання": питання, "покупка": вихід["покупка"]})
                 промпт = json.loads(вхід["промпт"])
                 self.assertEqual(промпт["photos"], [{"photo": н, "items": [н]} for н in range(1, 6)])
                 self.assertEqual([к["id"] for к in промпт["items"]], list(range(1, 6)))
@@ -2054,12 +2064,15 @@ class Купівля_Ядро(unittest.TestCase):
                 self.assertEqual([ф["item_id"] for ф in факти], list(range(1, 5)))
                 self.assertEqual(факти[1]["level"], "mid_calf" if мірки["зріст"] == 160 else "mid_thigh")
                 self.assertEqual(промпт["items"][1]["missing"][0]["input"], "waistband_measurements")
+                self.assertEqual(промпт["items"][1]["day_constraint"]["reason"], "fabric_off_temperature")
                 self.assertEqual(промпт["items"][4]["missing"][0]["input"], "purchase_assessment")
+                self.assertEqual(промпт["pairings"][0]["name"], каталог[0]["назва"])
+                self.assertEqual(промпт["pairings"][0]["for_items"], list(range(1, 6)))
                 self.assertNotIn("trace_from_purchasing_test", вхід["промпт"])
 
     def test_пошук_показує_тільки_збіги_за_кодами_і_судить_кожен(self):
         from unittest.mock import patch
-        from ядро import суд
+        from ядро import пул, суд
 
         каталог = []
         for (ід, назва, довжина, колір), оздоба in zip(self._СПІДНИЦІ, ("sequins", "sequins", "rhinestones", "none", "unknown")):
@@ -2074,8 +2087,9 @@ class Купівля_Ядро(unittest.TestCase):
             ({"item_type": "skirt", "trim": "sequins", "colour": "black"}, []),
         )
         for опис, очікувані in запити:
-            with self.subTest(опис=опис), patch.object(
-                    суд, "судити_річ", side_effect=self._суд_запису, create=True) as судити:
+            with (self.subTest(опис=опис),
+                  patch.object(суд, "судити_річ", side_effect=self._суд_запису, create=True) as судити,
+                  patch.object(пул, "межа_речі", return_value=None, create=True)):
                 вихід = виклик("покупка", {"дія": "пошук", "дата": self._ДАТА, "каталог": каталог, "опис": опис,
                                           "профіль": {"мірки": self._ТІЛА[0]}})
                 self.assertEqual([в["ід"] for в in вихід["варіанти"]], [каталог[і]["id"] for і in очікувані])
