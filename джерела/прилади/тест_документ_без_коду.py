@@ -1112,9 +1112,8 @@ class МіткаБезпека(unittest.TestCase):
             self.assertIn("fetch-depth: 1", крок)
         self.assertIn("inputs.pislia && (inputs.kod && 'kod' || 'dokument') || 'main'", з,
                       "повна збірка після коду — своя група: легкий виклик документа її не витісняє")
-        self.assertIn("ZLYTTIA_ZLYTI: ${{ inputs.zlyti }}", з, "погодження живого прогону — за переліком злитих")
         self.assertNotIn("ZLYTTIA_SHA", з)
-        self.assertIn("node аудит/проби/перевірити_живий_після_злиття.js", з)
+        self.assertNotIn("ZLYTTIA_ZLYTI", з, "застарілий запис не вимагає погодження: його оновлює прогін пачки")
         база = з.split("id: baza", 1)[1].split("id: zmina", 1)[0]
         self.assertIn("base_sha: ${{ steps.baza.outputs.sha }}", з)
         self.assertIn("BASE_SHA: ${{ inputs.pered || github.event.before }}", база)
