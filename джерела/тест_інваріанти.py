@@ -602,17 +602,15 @@ class Розмова_ДіяНаОбраз(unittest.TestCase):
         from pathlib import Path
         from ядро.ситуація import СХЕМА
 
-        проби = Path(ТУТ).parent / "аудит" / "проби"
-        сцени = (("ж7_мінус_вісім_пішки", "мінус-вісім", "work", "frost", "walk"),
-                 ("ж7_смуга_плюс_2", "плюс-два", "walk", "cold", "невідомо"))
-        for сцена, назва, подія, смуга, рух in сцени:
-            тека = проби / "справжні-виклики" / "5298" / сцена / "VIDPOVIDI" / "обмін"
-            запис = json.loads((тека / "00001.json").read_text(encoding="utf-8"))
-            промпт = json.loads(запис["запит"]["messages"][0]["content"][0]["text"])
-            репліка = промпт["conversation"][-1]["text"]
-            сира = json.loads(json.loads(запис["відповідь"]["body"])["choices"][0]["message"]["content"])
-            джерело = проби / "sonnet-підписка-розмова-0412" / f"відповідь_голова-5298_{назва}.json"
-            сонет = json.loads(джерело.read_text(encoding="utf-8"))
+        файл = Path(ТУТ) / "ядро" / "тести" / "фікстури" / "відповіді_розмови-5298.json"
+        записи = json.loads(файл.read_text(encoding="utf-8"))
+        сцени = (("ж7_мінус_вісім_пішки", "work", "frost", "walk"),
+                 ("ж7_смуга_плюс_2", "walk", "cold", "невідомо"))
+        for сцена, подія, смуга, рух in сцени:
+            запис = записи[сцена]
+            репліка = запис["репліка"]
+            сира = json.loads(запис["відповідь_ноутбука"])
+            сонет = json.loads(запис["відповідь_Sonnet"])
             без_наміру = {к: в for к, в in сира.items() if к != "app_action"}
             без_наміру["facts"] = dict.fromkeys(СХЕМА["факти"]) | сира["facts"]
             зайва_дія = {**без_наміру, "app_action": {"intent": "not_requested", "tool": сира["app_action"]["tool"]}}
