@@ -486,33 +486,43 @@ def _номери_заяви(значення, адреси):
 
 
 def _заяви(вирок, адреси):
-    """Кодує факти тільки з вироку цього складу."""
-    заяви = []
+    """Кодує факти тільки з вироку цього складу: (зауваження, опори).
+
+    Опора (ГГ-1, РП-32) — те, на чому образ стоїть, з ролями речей; ваги, регістру й ремонту в неї нема."""
+    заяви, опори = [], []
     for з in вирок.заяви:
         д = з.значення
         запис = {"id": з.ід, "code": з.код, "values": _номери_заяви(д["факти"], адреси), "items": з.речі,
-                 "rule": з.правило, "register": д["регістр"], "repair": д["ремонт"]}
+                 "rule": з.правило}
+        if д.get("опора"):
+            опори.append({**запис, "roles": д["ролі"]})
+            continue
+        запис.update(register=д["регістр"], repair=д["ремонт"])
         for поле, ключ in (("сила", "strength"), ("вага", "weight"), ("утримано", "withheld"),
                            ("впевненість", "confidence")):
             if д.get(поле) is not None:
                 запис[ключ] = д[поле]
         заяви.append(запис)
-    return заяви
+    return заяви, опори
 
 
 def _образ(образ, вирок, *, опис):
     """Подає вирок поточного складу і залишає попередній підпис поза описом."""
     речі = (*образ.речі, *(образ.додатки or ()))
     адреси = {**{р["н"]: р["н"] for р in речі}, **{р["ід"]: р["н"] for р in речі}}
-    вихід = {"id": образ.номер, "items": вирок.склад, "findings": _заяви(вирок, адреси),
+    зауваження, опори = _заяви(вирок, адреси)
+    вихід = {"id": образ.номер, "items": вирок.склад, "findings": зауваження,
              "checklist": вирок.чекліст,
              "your_declared": [{"item": х["річ"], "finding": х["заява"], "why": х["чому_en"]}
                                for х in образ.свідомі]}
+    if опори:
+        вихід["supports"] = опори
     if образ.додатки:
         вихід["additions"] = додатки.для_пояснення(образ.додатки)
     if опис:
-        вихід["findings"] = [{к: в for к, в in з.items() if в not in (None, [], (), {})}
-                             for з in вихід["findings"]]
+        for ключ in ("findings", "supports"):
+            if ключ in вихід:
+                вихід[ключ] = [{к: в for к, в in з.items() if в not in (None, [], (), {})} for з in вихід[ключ]]
     else:
         вихід.update(caption=образ.підпис_en, day=образ.день_en)
         if образ.полюс != НЕВІДОМО:
@@ -1029,6 +1039,8 @@ def запит(вид, пул, ситуація, профіль, *, образи
     }
     if any(з["findings"] and any(р.get("withheld") for р in з["findings"]) for з in тіло.get("verdict", ())):
         тіло["knowledge_legend"]["withheld"] = "Judgment withheld. Keep the uncertainty. It is neither a finding to fix nor evidence of a pass."
+    if any(з.get("supports") for з in тіло.get("verdict", ())):
+        тіло["knowledge_legend"]["supports"] = "What the outfit stands on, with each item's role. Information, not a remark: nothing to repair or accept."
 
     if вид == "опис":
         тіло["knowledge_legend"]["findings"] = "Omitted fields are empty."
