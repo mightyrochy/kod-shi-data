@@ -180,10 +180,7 @@ def _контекст(пакет, межі=None):
     д = _Д.пакет(dict(пакет, пул={}))
     if isinstance(д.get("day"), dict) and "unknown" in д["day"]:    # `unknown` оголошує лише складання
         д = dict(д, day={к: v for к, v in д["day"].items() if к != "unknown"})
-    к = {п.шлях: д.get(п.шлях) for п in _КОНТЕКСТ if д.get(п.шлях)}
-    if пакет.get("заміна"):
-        к["replacement"] = _ПМ.контекст_заміни(пакет["заміна"])
-    return к
+    return {п.шлях: д.get(п.шлях) for п in _КОНТЕКСТ if д.get(п.шлях)}
 
 
 def _на_дріт(слоти):
@@ -234,26 +231,14 @@ def групи_турніру(пул, сід):
 # ── ЗАПИТИ ───────────────────────────────────────────────────────────────────
 def _запит(оголошення, дані, сід, крок, чого, ключ, слоти=None, групи=None):
     """Один запит: текст збирачем + запис порядку для етапу руки."""
-    if дані.get("replacement"):
-        правило = "Judge every candidate for replacing only replacement.slot in the unchanged fixed_outfit. " \
-                  "An item fits only if it suits her, the occasion and all the fixed items together, and does " \
-                  "what replacement.her_request asks when it is given."
-        правила = ((оголошення.правила[0], правило, *оголошення.правила[2:])
-                   if оголошення is ОЦІНКА else (правило, *оголошення.правила))
-        оголошення = _dc.replace(оголошення, вхід=оголошення.вхід + (_ПМ.ПОЛЕ_ЗАМІНИ,), правила=правила, роль=_ПМ.РОЛЬ_ЗАМІНИ)
-    # Пул тут не їде, тому його легенда не може пояснити записи оцінки/турніру.
-    # Читаємо фактичні wire-речі, включно з незмінним образом заміни.
+    # Пул тут не їде, тому легенду складаємо зі записів оцінки й турніру.
     речі = [р for поле in ("items", "groups") for рч in (дані.get(поле) or {}).values() for р in рч]
-    заміна = дані.get("replacement") or {}
-    речі.extend(заміна.get("fixed_outfit") or [])
-    if isinstance(заміна.get("rejected"), dict):
-        речі.append(заміна["rejected"])
     легенда = {к: т for к, т in _Д.легенда_ключів(речі).items()
                if к in _Д.ОПИС_КЛЮЧІВ or к == _Д.СТАНИ_ВЗУТТЯ[0]}
     if легенда:
         дані = dict(дані, item_keys=легенда)
         оголошення = _dc.replace(оголошення, вхід=оголошення.вхід + (
-            _ЗП.Поле("item_keys", "the meanings of keys in the actual items and replacement"),))
+            _ЗП.Поле("item_keys", "the meanings of keys in the actual items"),))
     текст = _json.dumps(_ЗП.зібрати(оголошення, дані), ensure_ascii=False, separators=(",", ":"))
     зап = _ПЗ.запис(сід, крок, слоти=слоти)
     if групи is not None:
@@ -409,12 +394,6 @@ def скласти_за_оцінками(пак, оцінки, сценарій=
             if свої(рядки.get(r["id"])) or оцінки.get(x.get("н")) == ПАСУЄ:
                 придатні.setdefault(с, []).append(r)
     обм = пакет.get("обмеження") or {}
-    if пак.get("слот_заміни"):
-        # Той самий ранжований перелік схвалених речей; лише один слот замість баз образу.
-        рч = придатні.get(пак["слот_заміни"]) or []
-        р = next((р for р in рч if ярус(р) == 0), рч[0] if рч else None)
-        return ({"версія": _ПР.ВЕРСІЯ, "образи": [{"ід": "о1", "полюс": _ПР.ПОЛЮС_ВІЛЬНИЙ,
-                    "речі": [ід_н[р["id"]]]}]} if р else None), dict(заміна=True)
     обов = [с for с in (обм.get("обов'язкові_слоти") or []) if придатні.get(с)]
     закр = {н_ід.get(ключ_н(н)) for н in (обм.get("закріплені") or [])} - {None}
     закр_сл = {словник[і]["слот"]: і for і in закр if і in словник}
