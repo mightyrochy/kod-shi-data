@@ -10,7 +10,7 @@ import прилади
 СТ_ПРЕФ = ("audit_", "gate_", "measure_", "check_", "build_", "стенд",
            "шаблон_", "run_", "pair_test", "підфід")
 СТ_КИР = {"гейти_нові.py", "мутанти.py", "аудит_слотів.py", "траса_петлі.py",
-          "звірка.py", "чистка_каталогу.py", "проба_правила.py", "скласти.py"}
+          "чистка_каталогу.py", "проба_правила.py", "скласти.py"}
 СТ_ОПИС = {"status.py", "rule_genus.py"}
 gate_reach_старий = lambda ф: ф[:-3].startswith(СТ_ПРЕФ) or ф in СТ_КИР or ф in СТ_ОПИС
 _НЕ_СИСТЕМА = re.compile(r'^(audit_|measure_|gate_|test_|run_|build_|_)|'
