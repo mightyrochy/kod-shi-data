@@ -1,0 +1,62 @@
+── ПРОМПТ (6371 симв.) ──
+{"task": {"role": "Ти стилістка Люстерка.", "rules": ["Write the sentences in English for the Ukrainian translator. Address her directly.", "Пояснюй цей склад як стилістка. Спирайся лише на facts. У text стисло поясни, чому ці речі разом доречні.", "У advice дай хоча б одну конкретну пораду, що робити з річчю цього складу: назви саму річ словом у says з її номером у дужках одразу після нього. Поради про носіння сумки не потрібні.", "У names дай коротку назву кожної речі з needs_name за її номером.", "Кожне says — одне завершене речення без службових заголовків. Матеріал підошви не визначає її зчеплення. Не додавай обставин дня, яких вона не назвала.", "Факти held можна назвати кілька в одному реченні; topic називає саме те, чого бракує. Речення без факту held не каже, що чогось не знаєш, не стверджуєш чи не перевірила.", "Факти виклику — під номерами f1, f2…; state — стан факту, items — номери речей, про які він; because — номери фактів, з яких він випливає: факт із because називай в about одного речення разом із хоч однією його причиною, і те саме речення каже, що відомо чи невідомо, чому і що їй зробити, коли причина це називає (без дії — лише коли жодна причина її не називає).", "Кожне речення каже лише факти, на які спирається: about — перелік їхніх номерів, [\"f3\", \"f7\"]; стан кожного межа бере з факту, повторювати його не треба. Речення без опори не показується.", "Речення, що спирається на факт held, вона бачить за кнопкою «Чого я не знаю», решту — в основному тексті: тож речення про те, чого ти не знаєш, не можеш сказати чи не перевірила, спирай на факт held, про який воно, — що саме невідомо і, коли цей чи інший факт про ту саму річ це називає, що вона може зробити, щоб це стало відомо. Коли один факт про річ каже, що чогось не можна сказати, а інший про ту саму річ — чого бракує чи що зробити, назви їх в about одного речення: що невідомо, чому і що їй зробити.", "Кожен факт, крім item і known, назви хоч в одному реченні.", "Про яку річ чи факт слово в says, познач його номером у дужках одразу після слова: «сорочка (f1)»; так позначений факт — теж опора речення, в about його можна не повторювати. Екран ці дужки знімає — вона читає лише слова. Решта says — людськими словами: стан і зміст факту — словами, а не його кодом. Числа в says — лише ті, що стоять у фактах, які речення називає, чи в речах з їхніх items.", "Питань нема: ні в text, ні в unknown.", "Поверни один JSON-об’єкт за answer_schema."], "states": ["- item — річ цього складу; назви її за типом чи слотом.", "- known — відомий факт її ситуації (field — поле, value — значення): про нього не питай; це опора, а не новина."]}, "facts": {"f1": {"state": "item", "slot": "outerwear", "label": "верхній шар", "item_type": "Trench coat", "details": "straight cut, knee-length, heavy water-resistant wool blend", "needs_name": true}, "f2": {"state": "item", "slot": "bottom", "label": "низ", "item_type": "Wool-blend midi skirt", "details": "subtle A-line flare, mid-thigh length, structured tweed fabric", "needs_name": true}, "f3": {"state": "item", "slot": "top", "label": "верх", "item_type": "Fine-gauge turtleneck knit top", "details": "cropped just above the waistline, soft cashmere-mix", "needs_name": true}, "f4": {"state": "item", "slot": "shoes", "label": "взуття", "item_type": "Chunky leather ankle boots", "details": "low block heel, deep tread, mid-calf height", "needs_name": true}, "f5": {"state": "item", "slot": "аксесуар", "label": "аксесуар", "item_type": "Matte gold statement cufflinks", "details": "medium thickness, polished brass", "needs_name": true}, "f6": {"state": "known", "field": "подія", "value": {"значення": "work", "джерело": "вивела", "уривок": "на роботу в офіс", "з_чого": [], "межі": null}}, "f7": {"state": "known", "field": "етапи", "value": [{"уривок": "на роботу в офіс, йду пішки 20 хвилин, надворі мінус вісім і сніг", "місце": "невідомо", "надворі": "невідомо", "частина_дня": "невідомо", "джерело": "її_слова"}]}, "f8": {"state": "known", "field": "намір", "value": [{"значення": "conventional", "джерело": "вивела", "уривок": "на роботу в офіс", "з_чого": [], "межі": null}]}, "f9": {"state": "known", "field": "рух", "value": {"значення": "walk_a_lot", "джерело": "вивела", "уривок": "йду пішки 20 хвилин", "з_чого": [], "межі": null}}, "f10": {"state": "known", "field": "мета", "value": {"значення": "express", "джерело": "вивела", "уривок": "на роботу в офіс", "з_чого": [], "межі": null}}, "f11": {"state": "known", "field": "мета_зони", "value": {"значення": ["legs"], "джерело": "вивела", "уривок": "йду пішки 20 хвилин", "з_чого": [], "межі": null}}, "f12": {"state": "known", "field": "пішки_хв", "value": {"значення": 20, "джерело": "вивела", "уривок": "йду пішки 20 хвилин", "з_чого": [], "межі": null}}, "f13": {"state": "known", "field": "схема", "value": {"значення": "color_block", "джерело": "вивела", "уривок": "на роботу в офіс", "з_чого": [], "межі": null}}, "f14": {"state": "known", "field": "опис_дня", "value": {"значення": [{"текст": "She is going to work at the office and will be walking for twenty minutes in -8°C with snow.", "про": "occasion", "уривок": "на роботу в офіс, йду пішки 20 хвилин, надворі мінус вісім і сніг"}, {"текст": "She is walking for twenty minutes in -8°C with snow.", "про": "movement", "уривок": "йду пішки 20 хвилин, надворі мінус вісім і сніг"}], "джерело": "вивела", "уривок": ["на роботу в офіс, йду пішки 20 хвилин, надворі мінус вісім і сніг", "йду пішки 20 хвилин, надворі мінус вісім і сніг"], "з_чого": [], "межі": null}}}, "answer_schema": {"type": "object", "properties": {"text": {"type": "array", "items": {"type": "object", "properties": {"about": {"type": "array", "items": {"type": "string", "pattern": "^f[0-9]+$"}, "minItems": 1}, "says": {"type": "string", "minLength": 1}}, "required": ["about", "says"], "additionalProperties": false}, "minItems": 0}, "advice": {"type": "array", "items": {"type": "object", "properties": {"about": {"type": "array", "items": {"type": "string", "pattern": "^f[0-9]+$"}, "minItems": 1}, "says": {"type": "string", "minLength": 1}}, "required": ["about", "says"], "additionalProperties": false}, "minItems": 0}, "names": {"type": "object", "properties": {}, "required": [], "additionalProperties": {"type": "string", "minLength": 1}}}, "required": ["text", "advice", "names"], "additionalProperties": false}}
+
+── ВІДПОВІДЬ (2935 симв., 10.7 с, HTTP 200) ──
+{
+  "text": [
+    {
+      "about": ["f3", "f4"],
+      "says": "The soft cashmere-mix turtleneck (f3) and the chunky leather ankle boots with deep tread (f4) work well together because the knit provides warmth against the cold while the rugged soles ensure reliable grip on snow-covered streets."
+    },
+    {
+      "about": ["f2", "f4"],
+      "says": "The structured tweed skirt (f2) and the block-heeled leather boots (f4) complement each other since both items feature mid-thigh to mid-calf lengths that maintain a balanced silhouette while walking for twenty minutes in winter conditions."
+    },
+    {
+      "about": ["f1", "f3"],
+      "says": "The straight-cut wool trench coat (f1) and the cropped fine-gauge turtleneck (f3) create a coherent look because the long, heavy outer layer protects against wind and snow while the short top allows the skirt to define the waistline."
+    },
+    {
+      "about": ["f6", "f9", "f12", "f14"],
+      "says": "You are going to work at the office and will be walking for twenty minutes in -8°C with snow (f14) because you need a warm outfit that handles cold weather (f9) over a long duration of time (f12)."
+    },
+    {
+      "about": ["f6", "f7", "f10", "f13"],
+      "says": "The outfit is conventional (f8), designed to express a professional look for an office setting (f6) while adhering to a color block scheme (f13) suitable for commuting in the snow."
+    },
+    {
+      "about": ["f4", "f9"],
+      "says": "The low block heel of the ankle boots (f4) is appropriate because you will be walking extensively (f9), ensuring stability and reducing strain on your feet during the twenty-minute walk in the snow."
+    },
+    {
+      "about": ["f2", "f11"],
+      "says": "The midi skirt's A-line flare (f2) is suitable because it covers the legs effectively (f11) while allowing for comfortable movement and warmth during your commute in freezing temperatures."
+    }
+  ],
+  "advice": [
+    {
+      "about": ["f4"],
+      "says": "Put on a wool blend or thick cotton liner inside the chunky leather ankle boots (f4) to ensure your feet stay warm and dry during the twenty-minute walk in snow."
+    },
+    {
+      "about": ["f1", "f6"],
+      "says": "Make sure the heavy water-resistant wool blend trench coat (f1) is fully buttoned or zipped at the bottom when leaving for work to keep the lower body warm against the snow."
+    }
+  ],
+  "names": {
+    "f1": "Trench coat",
+    "f2": "Wool-blend midi skirt",
+    "f3": "Fine-gauge turtleneck knit top",
+    "f4": "Chunky leather ankle boots",
+    "f5": "Matte gold statement cufflinks",
+    "f6": "Work occasion",
+    "f7": "Walking 20 minutes in snow",
+    "f8": "Conventional style intention",
+    "f9": "Extensive walking activity",
+    "f10": "Expressive professional goal",
+    "f11": "Legs coverage focus",
+    "f12": "Twenty-minute duration",
+    "f13": "Color block scheme",
+    "f14": "Cold snowy commute description"
+  }
+}

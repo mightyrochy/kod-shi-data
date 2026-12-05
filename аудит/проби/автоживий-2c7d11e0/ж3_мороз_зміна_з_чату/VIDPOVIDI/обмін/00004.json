@@ -1,0 +1,28 @@
+{
+ "версія": 1,
+ "запит": {
+  "model": "qwen/qwen3.5-9b",
+  "max_tokens": 4000,
+  "messages": [
+   {
+    "role": "user",
+    "content": [
+     {
+      "type": "text",
+      "text": "{\"task\": {\"role\": \"You are a personal stylist. Put together one outfit for her case.\", \"rules\": [\"Items one per line, garments first, then shoes and accessories: what it is, cut, length, color with its hex code, fabric.\", \"An outer layer only when the weather needs it; in the warm or hot band there is none.\", \"Last, why this outfit works, in 3–4 sentences.\"], \"limits\": [\"Do not name lightness numbers, body measurements or height in numbers, or body-type labels, and do not say you had limits.\", \"The answer is plain text laid out as the rules say, not JSON.\"], \"language\": \"English\", \"answer\": \"OUTFIT_TEXT\", \"input\": [\"\\\"case\\\" — her case: the occasion, where and when, the weather, the dress code, her wishes and refusals — as codes, her own words as quotes; do not take an item that goes against her refusals or her words\", \"\\\"goal_zones\\\" — the body zones she wants to draw the eye away from, with any goal; keep these zones quiet; the rest of the look follows goal\", \"\\\"person\\\" — facts about her from her photo and measurements, without conclusions: colors in hex (one per measurement), sizes in cm\"]}, \"case\": {\"her_day_in_words\": \"She is going to work at the office and will be walking for twenty minutes in -8°C with snow. She is walking for twenty minutes in -8°C with snow.\", \"goal\": {\"value\": \"express\", \"source\": \"вивела\"}, \"goal_priorities\": \"unknown\", \"goal_zones\": {\"value\": [\"legs\"], \"source\": \"вивела\"}, \"intent\": [{\"value\": \"conventional\", \"source\": \"вивела\"}], \"wishes\": \"unknown\", \"refusals\": \"unknown\", \"jewelry\": \"unknown\", \"palette_scheme\": {\"value\": \"color_block\", \"source\": \"вивела\"}, \"named_items\": [], \"day\": {\"occasion\": {\"value\": \"work\", \"source\": \"вивела\"}, \"role\": \"unknown\", \"month\": \"unknown\", \"weekday\": \"unknown\", \"weather_band\": \"unknown\", \"wind_band\": \"unknown\", \"precipitation\": \"unknown\", \"formality\": \"unknown\", \"movement\": {\"value\": \"walk_a_lot\", \"source\": \"вивела\"}, \"walk_min\": {\"value\": 20, \"source\": \"вивела\"}, \"surface\": \"unknown\", \"duration_hours\": \"unknown\", \"season\": {\"value\": \"winter\", \"source\": \"дата\"}, \"formality_range\": \"unknown\", \"light\": \"unknown\", \"salt\": \"unknown\", \"stages\": [{\"place\": \"unknown\", \"outdoors\": \"unknown\", \"part_of_day\": \"unknown\", \"source\": \"її_слова\"}], \"unknown\": [\"role\", \"month\", \"weekday\", \"weather_band\", \"wind_band\", \"precipitation\", \"formality\", \"surface\", \"duration_hours\", \"formality_range\", \"light\", \"salt\"]}}, \"person\": {\"skin_hex\": \"#caa38d\", \"hair_hex\": \"#221f1c\", \"eyes_hex\": \"#5d6088\", \"height_cm\": 168, \"girths_cm\": {\"shoulders\": 98, \"bust\": 92, \"waist\": 74, \"hips\": 99}}}"
+     }
+    ]
+   }
+  ],
+  "temperature": 1
+ },
+ "відповідь": {
+  "status": 200,
+  "contentType": "application/json",
+  "headers": {
+   "x-model": "qwen/qwen3.5-9b"
+  },
+  "body": "{\"content\":[{\"type\":\"text\",\"text\":\"Long wool coat in a structured A-line cut reaching mid-thigh, color #2e302f (charcoal), heavy merino wool with a brushed interior.\\nFitted turtleneck sweater in a relaxed boxy fit hitting just below the ribcage, color #d4b896 (warm beige), soft fine-knit cotton and silk blend.\\nHigh-rise straight-leg trousers with a clean drape sitting at the natural waist and extending to the ankle bone, color #1a1815 (dark espresso), technical stretch fabric for cold weather mobility.\\nChunky lug-sole leather ankle booties wrapping fully around the ankle, color #2e302f (charcoal), waterproof nubuck leather with insulated lining.\\nMinimalist gold-plated hoop earrings in medium gauge and a simple solitaire stud necklace in 14k white gold.\\n\\nThis outfit works by creating a vertical color block that draws the eye upward to her face while keeping the legs visually quiet as requested. The structured A-line coat provides essential warmth against the -8°C snow without restricting her movement during the twenty-minute walk. Neutral tones like charcoal, dark espresso, and warm beige complement her deep brown hair and skin tone, maintaining a conventional office-appropriate look. The combination of technical fabrics in the trousers and insulated boots ensures comfort during active travel in harsh winter conditions.\"}],\"usage\":{\"input_tokens\":749,\"output_tokens\":283},\"stop_reason\":\"end_turn\"}",
+  "секунд": 3.856
+ }
+}

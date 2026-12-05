@@ -1,0 +1,542 @@
+{
+  "прогін": "пр-mxa7xlt60005",
+  "ядро": true,
+  "смуга_погоди": null,
+  "вироки_ядра": [
+    {
+      "заява": "palette_choice",
+      "authors": {
+        "scheme": "her",
+        "base": "stylist",
+        "saturation": "code_rank"
+      },
+      "reasons": {
+        "base": []
+      },
+      "fallback": null,
+      "rejected": [
+        "reason_not_in_data:why_goal_conceal · goal=express · taken=none",
+        "reason_not_in_data:why_her_metal · metal=none · jewelry=none · taken=none"
+      ]
+    },
+    {
+      "заява": "pool_coverage",
+      "взято": 14612,
+      "знято": 12913,
+      "слоти": {
+        "верх": 1549,
+        "низ": 4592,
+        "сукня": 1328,
+        "комплект": 355,
+        "верхній_шар": 937,
+        "взуття": 3324,
+        "сумка": 1510,
+        "пояс": 260,
+        "головний_убір": 104,
+        "шарф": 291,
+        "прикраси": 68,
+        "сережки": 72,
+        "намисто": 0,
+        "кольє": 74,
+        "браслет": 63,
+        "каблучка": 45,
+        "брошка": 20,
+        "волосся": 20
+      },
+      "причини": {
+        "unsupported_kind": 604,
+        "outside_palette_selection": 12309
+      },
+      "нестача": [
+        {
+          "слот": "намисто",
+          "є": 0,
+          "підлога": 20,
+          "причина": {
+            "catalogue_supply": 0
+          }
+        }
+      ],
+      "невідомі_межі": [
+        {
+          "поле": "смуга_погоди",
+          "скільки": 26921
+        },
+        {
+          "поле": "ошатність",
+          "скільки": 6561
+        }
+      ],
+      "рука": 1
+    },
+    {
+      "заява": "hand_2_breakage",
+      "правила": [
+        "K-PAL-18",
+        "K-REG-01"
+      ],
+      "коди": [
+        "K-PAL-18",
+        "K-REG-01"
+      ],
+      "місця": [
+        "judge"
+      ],
+      "доступні": [
+        "K-ACC-01",
+        "K-BOD-02",
+        "K-CRA-01",
+        "K-FIT-03",
+        "K-PAL-18",
+        "K-REG-01",
+        "K-SHO-16",
+        "K-SIL-03"
+      ],
+      "без_входу": {
+        "R-COL-16": "особа.бік_b.вхід: eyes_give_no_side",
+        "K-KOH-02": "сценарій.смуга_ошатності: none",
+        "K-OUT-33": "сценарій.смуга_погоди: none_or_cold_suppresses_draped",
+        "K-COL-06-M": "метал: no_self_report_no_jewellery_wish_no_undertone",
+        "R-MUA-02": "сценарій.макіяж: no_makeup_advice_applies",
+        "K-MAT-03": "сценарій.смуга_погоди: none"
+      },
+      "пул": {},
+      "запит": [],
+      "рука": 2
+    },
+    {
+      "заява": "pool_coverage",
+      "взято": 14612,
+      "знято": 12913,
+      "слоти": {
+        "верх": 1549,
+        "низ": 4592,
+        "сукня": 1328,
+        "комплект": 355,
+        "верхній_шар": 937,
+        "взуття": 3324,
+        "сумка": 1510,
+        "пояс": 260,
+        "головний_убір": 104,
+        "шарф": 291,
+        "прикраси": 68,
+        "сережки": 72,
+        "намисто": 0,
+        "кольє": 74,
+        "браслет": 63,
+        "каблучка": 45,
+        "брошка": 20,
+        "волосся": 20
+      },
+      "причини": {
+        "unsupported_kind": 604,
+        "outside_palette_selection": 12309
+      },
+      "нестача": [
+        {
+          "слот": "намисто",
+          "є": 0,
+          "підлога": 20,
+          "причина": {
+            "catalogue_supply": 0
+          }
+        }
+      ],
+      "невідомі_межі": [
+        {
+          "поле": "смуга_погоди",
+          "скільки": 26921
+        },
+        {
+          "поле": "ошатність",
+          "скільки": 6561
+        }
+      ],
+      "рука": 2
+    },
+    {
+      "крок": "складання",
+      "збій": {
+        "вид": "схема",
+        "частина": "розбір",
+        "поле": "outfit_001.items",
+        "що": "too many items of kind outerwear",
+        "сирий": "{\n  \"version\": \"1\",\n  \"outfits\": [\n    {\n      \"id\": \"outfit_001\",\n      \"items\": [\n        \"#757·03\",\n        \"#441·05\",\n        \"#390·02\",\n        \"#230·05\",\n        \"#64·05\",\n        \"#864·06\",\n        \"#35·08\"\n      ],\n      \"caption\": \"Structural winter office suit. A black wool coat (#441·05) with structured shoulders balances the hips, worn over a black fitted vest (#64·05). The charcoal grey trousers (#390·02) are cropped to ankle height for warmth and movement in snow, paired with brown suede boots (#864·06) that have a moderate heel for stability on slippery surfaces.\",\n      \"day\": \"office work at -8°C in snow\",\n      \"pole\": \"filter_and_rank\",\n      \"deliberate\": [],\n      \"done\": [],\n      \"worn\": []\n    },\n    {\n      \"id\": \"outfit_002\",\n      \"items\": [\n        \"#19·03\",\n        \"#441·05\",\n        \"#757·03\",\n        \"#864·06\",\n        \"#35·08\"\n      ],\n      \"caption\": \"Monochrome warmth. A fitted black dress (#19·03) defines a single vertical line, preventing the 'two lines' error in cold weather. The long black coat (#441·05) maintains this silhouette while providing essential insulation for the -8°C walk.\",\n      \"day\": \"office work at -8°C in snow\",\n      \"pole\": \"filter_and_rank\",\n      \"deliberate\": [],\n      \"done\": [],\n      \"worn\": []\n    },\n    {\n      \"id\": \"outfit_003\",\n      \"items\": [\n        \"#95·03\",\n        \"#441·05\",\n        \"#3776·02\",\n        \"#864·06\",\n        \"#35·08\"\n      ],\n      \"caption\": \"High-contrast anchor. The sleeveless black bodycon dress (#95·03) anchors the look at the torso; the flared beige/brown trousers (#3776·02) anchor it at the ankle, ensuring the body shape is visible despite the volume of the coat.\",\n      \"day\": \"office work at -8°C in snow\",\n      \"pole\": \"filter_and_rank\",\n      \"deliberate\": [],\n      \"done\": [],\n      \"worn\": []\n    },\n    {\n      \"id\": \"outfit_004\",\n      \"items\": [\n        \"#19·03\",\n        \"#2548·06\",\n        \"#35·08\"\n      ],\n      \"caption\": \"Minimalist functional. A simple black dress (#19·03) combined with practical black fleece boots (#2548·06) for maximum warmth and stability during the 20-minute walk in snow.\",\n      \"day\": \"office work at -8°C in snow\",\n      \"pole\": \"filter_and_rank\",\n      \"deliberate\": [],\n      \"done\": [],\n      \"worn\": []\n    },\n    {\n      \"id\": \"outfit_005\",\n      \"items\": [\n        \"#757·03\",\n        \"#864·06\"\n      ],\n      \"caption\": \"Monochrome volume. A straight-cut black dress (#757·03) worn with brown suede boots (#864·06). The single line of the silhouette is preserved by keeping colors neutral.\",\n      \"day\": \"office work at -8°C in snow\",\n      \"pole\": \"filter_and_rank\",\n      \"deliberate\": [],\n      \"done\": [],\n      \"worn\": []\n    },\n    {\n      \"id\": \"outfit_006\",\n      \"items\": [\n        \"#757·03\",\n        \"#872·05\",\n        \"#864·06\"\n      ],\n      \"caption\": \"Textured layers. A black dress (#757·03) layered with a black jacket (#872·05) and brown suede boots (#864·06). The fitted cut of the dress ensures the body knot remains clear.\",\n      \"day\": \"office work at -8°C in snow\",\n      \"pole\": \"filter_and_rank\",\n      \"deliberate\": [],\n      \"done\": [],\n      \"worn\": []\n    },\n    {\n      \"id\": \"outfit_007\",\n      \"items\": [\n        \"#19·03\",\n        \"#2548·06\"\n      ],\n      \"caption\": \"Efficiency. Black dress (#19·03) with black fleece boots (#2548·06). The zero-heel sole ensures safety on snow.\",\n      \"day\": \"office work at -8°C in snow\",\n      \"pole\": \"filter_and_rank\",\n      \"deliberate\": [],\n      \"done\": [],\n      \"worn\": []\n    },\n    {\n      \"id\": \"outfit_008\",\n      \"items\": [\n        \"#95·03\"\n      ],\n      \"caption\": \"Single-line focus. Black bodycon dress (#95·03) creates one continuous line from shoulders to ankles, essential when wearing a voluminous coat.\",\n      \"day\": \"office work at -8°C in snow\",\n      \"pole\": \"filter_and_rank\",\n      \"deliberate\": [],\n      \"done\": [],\n      \"worn\": []\n    },\n    {\n      \"id\": \"outfit_009\",\n      \"items\": [\n        \"#153·07\",\n        \"#2548·06\"\n      ],\n      \"caption\": \"Functional carry. A black shopper bag (#153·07) with black fleece boots (#2548·06). The monochrome palette works for the dark winter environment.\",\n      \"day\": \"office work at -8°C in snow\",\n      \"pole\": \"filter_and_rank\",\n      \"deliberate\": [],\n      \"done\": [],\n      \"worn\": []\n    },\n    {\n      \"id\": \"outfit_010\",\n      \"items\": [\n        \"#757·03\"\n      ],\n      \"caption\": \"Base layer. Straight black dress (#757·03) serves as the foundational silhouette piece for any winter office look, easily adaptable with outerwear.\",\n      \"day\": \"office work at -8°C in snow\",\n      \"pole\": \"filter_and_rank\",\n      \"deliberate\": [],\n      \"done\": [],\n      \"worn\": []\n    }\n  ],\n  \"needed\": [\n    {\n      \"kind\": \"outerwear\",\n      \"description\": \"Insulation for -8°C walking in snow.\",\n      \"type\": \"coat or trench\",\n      \"color\": \"black or dark grey\",\n      \"fabric\": \"wool or fur-like synthetic\"\n    },\n    {\n      \"kind\": \"shoes\",\n      \"description\": \"Waterproof footwear for snow and slush.\",\n      \"type\": \"boot or sneaker\",\n      \"color\": \"black or brown\",\n      \"fabric\": \"suede, leather, or synthetic\"\n    }\n  ],\n  \"chosen\": [\n    {\n      \"id\": \"#757·03\",\n      \"why\": \"Selected for its straight cut and black color which creates a single vertical line essential when paired with voluminous outerwear in cold weather.\"\n    },\n    {\n      \"id\": \"#441·05\",\n      \"why\": \"Black wool coat provides the necessary warmth for -8°C while maintaining a structured silhouette that balances the body's proportions.\"\n    },\n    {\n      \"id\": \"#2548·06\",\n      \"why\": \"Black fleece boots are essential for the 20-minute walk in snow, offering insulation and slip resistance with a flat sole.\"\n    }\n  ]\n}",
+        "спроба": 1,
+        "секунди": null,
+        "дані": null
+      },
+      "рука": 1
+    },
+    {
+      "заява": "outfit_judged",
+      "образ": "р3-без_коду-1",
+      "склад": [
+        "о1",
+        "о2",
+        "о3",
+        "о4",
+        "о5",
+        "о6"
+      ],
+      "рука": 3
+    },
+    {
+      "заява": "outfit_judged",
+      "образ": "р4-без_коду-1",
+      "склад": [
+        "о1",
+        "о2",
+        "о3",
+        "о4",
+        "о5"
+      ],
+      "рука": 4
+    },
+    {
+      "крок": "складання",
+      "збій": {
+        "вид": "схема",
+        "частина": "розбір",
+        "поле": "outfits_wanted",
+        "що": "field outside schema",
+        "сирий": "{\n  \"version\": \"1\",\n  \"outfits\": [\n    {\n      \"id\": \"work_winter_cool\",\n      \"items\": [\n        \"#403·03\",\n        \"#2650·02\",\n        \"#398·05\",\n        \"#193·06\",\n        \"#2396·06\",\n        \"#410·07\",\n        \"#16·10\"\n      ],\n      \"caption\": \"Office-ready dark monochromatic column with color block accents. The black polyester dress (#403·03) provides a solid anchor for movement, paired with straight denim (#2650·02) to maintain a clean vertical line while allowing stride freedom in -8°C snow. A heavy wool coat (#398·05) ensures warmth, layered over the dress. Black leather ankle boots (#193·06) stabilize the silhouette on slippery surfaces, matching the dark base of the ensemble. A structured black bag (#410·07) and a cotton scarf (#16·10) add necessary texture and protection against wind without sacrificing formality.\",\n      \"day\": \"work\",\n      \"pole\": \"filter_and_rank\",\n      \"deliberate\": [\n        {\n          \"item\": \"#403·03\",\n          \"why\": \"Selected for its solid cut and winter-appropriate polyester fabric to handle the 20-minute walk in snow, creating a stable base (volume_anchor) without exposing too much skin.\",\n          \"finding\": \"fabric_season: deep_frost\"\n        }\n      ],\n      \"done\": [],\n      \"worn\": []\n    },\n    {\n      \"id\": \"office_urban_shield\",\n      \"items\": [\n        \"#2650·02\",\n        \"#1713·06\",\n        \"#818·05\",\n        \"#446·07\",\n        \"#135·08\",\n        \"#2955·06\",\n        \"#16·10\"\n      ],\n      \"caption\": \"A practical urban look focused on leg movement. The relaxed dark blue denim (#2650·02) allows for the required walking range of motion in cold snow. Layered with a thick nubuck bootie (#1713·06) that provides grip and insulation, this combo creates a cohesive dark tone column (tonal_column). The cashmere coat (#818·05) offers high-grade thermal regulation for the -8°C conditions. A wide leather belt (#135·08) defines the waist to prevent the voluminous outerwear from reading as shapeless, anchoring the outfit at the midsection. The matte black bag (#446·07) keeps the profile clean, while a cotton scarf (#16·10) acts as a mobile thermal shield.\",\n      \"day\": \"work\",\n      \"pole\": \"anchor_first\",\n      \"deliberate\": [],\n      \"done\": [\n        {\n          \"finding\": \"volume_anchor: waist defined by belt\",\n          \"action\": \"fixed\",\n          \"why\": \"Prevents the coat and denim from appearing as a single block, ensuring the body shows at the waist.\"\n        }\n      ],\n      \"worn\": []\n    },\n    {\n      \"id\": \"free_joy_winter\",\n      \"items\": [\n        \"#1621·02\",\n        \"#424·06\",\n        \"#137·05\",\n        \"#214·10\",\n        \"#58·12\",\n        \"#57·09\"\n      ],\n      \"caption\": \"A deliberate departure introducing a pop of pale orange-yellow to break the winter gloom intentionally. The black wide-leg trousers (#1621·02) elongate the leg line, essential when wearing a long coat (#137·05). Black patent leather mules (#424·06) add a subtle shine contrast to the matte fabrics of the coat and scarf. A wool scarf with a print (#214·10) adds necessary texture variety against the smooth shell of the oversized knit coat. Silver earrings (#58·12) provide a cool metal accent that complements the dark palette, while the beige cap (#57·09) introduces a soft, neutral shape to balance the angularity of the silhouette.\",\n      \"day\": \"work\",\n      \"pole\": \"free\",\n      \"deliberate\": [\n        {\n          \"item\": \"#57·09\",\n          \"why\": \"Intentional palette departure: pale orange-yellow accent used to break the monotony of a black/grey winter outfit, adhering to the 'color block' scheme wish.\",\n          \"finding\": \"palette_scheme: color_block\"\n        }\n      ],\n      \"done\": [],\n      \"worn\": []\n    },\n    {\n      \"id\": \"free_structure_cold\",\n      \"items\": [\n        \"#307·05\",\n        \"#2665·02\",\n        \"#3015·06\",\n        \"#2509·06\",\n        \"#44·08\",\n        \"#14·11\"\n      ],\n      \"caption\": \"An oversized silhouette concept focusing on volume management. The brown relaxed jacket (#307·05) creates a roomy, cozy interior for warmth during the walk. Paired with slim-fitting black denim (#2665·02), this contrast in volume (oversized top vs fitted bottom) maintains visual balance. Matte ankle boots with a heel (#3015·06) ground the look and add height to the legs under heavy layers. A wide leather belt (#44·08) cuts through the bulk of the jacket, re-establishing an anchor at the waist so the body is not lost in fabric. A simple black jewelry piece (#14·11) keeps the face area uncluttered and sharp against the soft textures.\",\n      \"day\": \"work\",\n      \"pole\": \"ease_the_knot\",\n      \"deliberate\": [],\n      \"done\": [\n        {\n          \"finding\": \"one_line: contour leaves body at waist via belt\",\n          \"action\": \"fixed\",\n          \"why\": \"Ensures that despite the oversized jacket, the body remains visible and not buried.\"\n        }\n      ],\n      \"worn\": []\n    },\n    {\n      \"id\": \"free_textural_contrast\",\n      \"items\": [\n        \"#736·02\",\n        \"#1553·06\",\n        \"#398·05\",\n        \"#1455·07\",\n        \"#120·07\",\n        \"#10·14\"\n      ],\n      \"caption\": \"A texture-heavy outfit prioritizing tactile comfort for the walk. The wide-leg viscose trousers (#736·02) offer a fluid, non-restrictive silhouette perfect for movement in cold weather. Dark brown suede mules (#1553·06) provide grip and warmth on snow-covered surfaces. The wool coat (#398·05) serves as the primary thermal barrier. A black leather backpack (#1455·07) distributes weight evenly across the shoulders, essential for long walks in poor weather. A large pink bag (#120·07) adds a significant color block element to the neutral-toned base, creating visual interest without overwhelming the formality of the office setting. Silver jewelry (#10·14) catches the light against the dark leather and wool.\",\n      \"day\": \"work\",\n      \"pole\": \"free\",\n      \"deliberate\": [],\n      \"done\": [],\n      \"worn\": []\n    }\n  ],\n  \"outfits_wanted\": 10,\n  \"selection_policy\": {\n    \"priority\": [\n      \"her occasion, day and intent\",\n      \"distinct outfit idea\"\n    ],\n    \"findings_are_scores\": false\n  },\n  \"pool_keys\": {\n    \"n\": \"exact item number\",\n    \"sources\": \"provenance; repeated field values and color/hex/family/L are in the same row\",\n    \"palette_branch\": \"branch for rank_facts\"\n  },\n  \"knowledge_legend\": {\n    \"unknown\": \"The value is missing. Make no claim about it.\",\n    \"uncertain\": \"Only the supplied interval or bounds are known.\",\n    \"missing_input\": \"The rule could not be applied with the available inputs.\"\n  },\n  \"poles\": [\n    {\n      \"id\": \"filter_and_rank\",\n      \"idea\": \"Build an outfit from high-ranked candidates across the relevant kinds, taking the known conditions of her day into account.\",\n      \"outfits\": 5\n    },\n    {\n      \"id\": \"anchor_first\",\n      \"idea\": \"Build the outfit around the most striking item in this pool.\",\n      \"outfits\": 1\n    },\n    {\n      \"id\": \"tonal_column\",\n      \"idea\": \"Build a coherent column of close tones and let texture sustain it.\",\n      \"outfits\": 0\n    },\n    {\n      \"id\": \"ease_the_knot\",\n      \"idea\": \"Keep an outfit idea and solve its tightest spot by changing an item within that kind.\",\n      \"outfits\": 1\n    },\n    {\n      \"id\": \"break\",\n      \"idea\": \"Use one item outside the palette intentionally and declare the departure.\",\n      \"outfits\": 0\n    }\n  ],\n  \"poles_unavailable\": [],\n  \"style_rules\": [\n    {\n      \"id\": \"K-KOH-08\",\n      \"missing_input\": \"чужий_колір\",\n      \"origin\": \"unknown\"\n    },\n    {\n      \"id\": \"K-SHO-16\",\n      \"missing_input\": \"каблук\"\n    },\n    {\n      \"id\": \"K-WEA-06\",\n      \"missing_input\": \"опади, смуга_погоди\"\n    },\n    {\n      \"id\": \"K-KOH-07\",\n      \"missing_input\": \"ошатність\"\n    },\n    {\n      \"id\": \"K-MAT-03\",\n      \"missing_input\": \"смуга_погоди\"\n    },\n    {\n      \"id\": \"K-WEA-01\",\n      \"missing_input\": \"смуга_погоди\"\n    },\n    {\n      \"id\": \"K-WEA-07\",\n      \"missing_input\": \"смуга_погоди\"\n    },\n    {\n      \"id\": \"K-BOD-02\",\n      \"missing_input\": \"крій\"\n    },\n    {\n      \"id\": \"K-BOD-05\",\n      \"rule\": \"Report supported body measurements without assuming a vertical proportion norm.\"\n    },\n    {\n      \"id\": \"K-COL-03\",\n      \"missing_input\": \"колір (ж-11654@theoriginals.com.ua, ж-11664@theoriginals.com.ua, ж-11763@theoriginals.com.ua, ж-11776@theoriginals.com.ua, ж53-d65d4ec3c14747e59eed@gepur.com, ж53-f53cab764b48edd35f9c@theoriginals.com.ua)\"\n    },\n    {\n      \"id\": \"K-PAL-03\",\n      \"missing_input\": \"колір (ж-11654@theoriginals.com.ua, ж-11664@theoriginals.com.ua, ж-11763@theoriginals.com.ua, ж-11776@theoriginals.com.ua, ж53-d65d4ec3c14747e59eed@gepur.com, ж53-f53cab764b48edd35f9c@theoriginals.com.ua)\"\n    },\n    {\n      \"id\": \"R-CHEV-08\",\n      \"rule\": \"Consider the stated attention goal and any named zones when judging visible item features.\"\n    },\n    {\n      \"id\": \"K-OUT-02\",\n      \"missing_input\": \"довжина_рівень або довжина_виробу\"\n    },\n    {\n      \"id\": \"K-OUT-03\",\n      \"missing_input\": \"довжина_виробу_см, довжина_виробу_точка\"\n    },\n    {\n      \"id\": \"K-OUT-04\",\n      \"missing_input\": \"довжина_виробу_см, довжина_виробу_точка\"\n    },\n    {\n      \"id\": \"K-OUT-43\",\n      \"missing_input\": \"довжина_виробу_см, довжина_виробу_точка\"\n    },\n    {\n      \"id\": \"K-SIL-01\",\n      \"missing_input\": \"крій\"\n    },\n    {\n      \"id\": \"K-COL-10\",\n      \"missing_input\": \"колір, візерунок\"\n    },\n    {\n      \"id\": \"K-COL-02\",\n      \"missing_input\": \"площа\"\n    },\n    {\n      \"id\": \"K-PAL-11\",\n      \"missing_input\": \"метал\"\n    }\n  ],\n  \"occasion_rules\": [\n    \"K-KOH-08\",\n    \"K-KOH-07\"\n  ],\n  \"kind_notes\": {\n    \"top\": 8,\n    \"bottom\": 10,\n    \"dress\": 9,\n    \"set\": 5,\n    \"outerwear\": 19,\n    \"shoes\": 21,\n    \"bag\": 20,\n    \"belt\": 9,\n    \"headwear\": 4,\n    \"scarf\": 11,\n    \"jewelry\": 4,\n    \"earrings\": 14,\n    \"necklace\": 4,\n    \"bracelet\": 3,\n    \"ring\": 4,\n    \"brooch\": 4,\n    \"hair\": 3\n  },\n  \"silhouette\": {\n    \"goal_from_her_words\": {},\n    \"knowledge\": [\n      \"Прямий крій продовжує лінію тіла. Розкльошений крій додає ширини донизу. Запах або пояс роблять талію помітнішою.\",\n      \"Коли верх і низ об'ємні, заправжений верх або відкриті зап'ястя, щиколотки чи шия допомагають побачити форму.\",\n      \"Відкритий довгий шар, вертикальний шов або близькі за тоном верх і низ продовжують лінію образу.\",\n      \"Високий пояс, стрілка на штанах і взуття в тон низу можуть візуально подовжити лінію ніг.\",\n      \"Край подолу, манжети чи халяви привертає увагу до ділянки, на якій він закінчується.\",\n      \"Структуровані плечі врівноважують ширші стегна. М'які плечі й ширший низ врівноважують ширший верх.\",\n      \"Запах і приталений крій повторюють виражену талію. Прямий крій або відкрите пальто ведуть погляд уздовж фігури.\"\n    ]\n  }\n}",
+        "спроба": 1,
+        "секунди": null,
+        "дані": null
+      },
+      "рука": 2
+    },
+    {
+      "крок": "складання",
+      "збій": {
+        "вид": "схема",
+        "частина": "розбір",
+        "поле": "outfits_wanted",
+        "що": "field outside schema",
+        "сирий": "{\n  \"version\": \"1\",\n  \"outfits\": [\n    {\n      \"id\": \"filter_and_rank_01\",\n      \"items\": [\n        \"#95·03\",\n        \"#3422·02\",\n        \"#441·05\",\n        \"#3278·06\",\n        \"#596·07\"\n      ],\n      \"caption\": \"Structured black wool coat over a slim-fitting grey suit set with black boots and a burgundy bag for maximum warmth and formal elegance.\",\n      \"day\": \"work\",\n      \"pole\": \"filter_and_rank\",\n      \"deliberate\": [],\n      \"done\": [],\n      \"worn\": []\n    },\n    {\n      \"id\": \"anchor_first_02\",\n      \"items\": [\n        \"#95·03\",\n        \"#3422·02\",\n        \"#872·05\",\n        \"#3278·06\",\n        \"#188·07\"\n      ],\n      \"caption\": \"Black bodycon dress with a relaxed black faux-fur jacket and suede booties anchored by a burgundy bag for warmth and contrast.\",\n      \"day\": \"work\",\n      \"pole\": \"anchor_first\",\n      \"deliberate\": [],\n      \"done\": [],\n      \"worn\": []\n    },\n    {\n      \"id\": \"tonal_column_03\",\n      \"items\": [\n        \"#82·01\",\n        \"#1987·06\",\n        \"#35·08\",\n        \"#42·12\",\n        \"#153·08\"\n      ],\n      \"caption\": \"Monochromatic charcoal outfit: fitted viscose top, black ankle boots, grey belt, silver earrings and a graphite belt-clasp detail for a sleek winter look.\",\n      \"day\": \"work\",\n      \"pole\": \"tonal_column\",\n      \"deliberate\": [],\n      \"done\": [],\n      \"worn\": []\n    },\n    {\n      \"id\": \"ease_the_knot_04\",\n      \"items\": [\n        \"#95·03\",\n        \"#3776·02\",\n        \"#872·05\",\n        \"#3278·06\",\n        \"#1049·07\"\n      ],\n      \"caption\": \"Black dress paired with a light orange-yellow skirt, black fur coat and black boots, softening the silhouette with a grey tote bag.\",\n      \"day\": \"work\",\n      \"pole\": \"ease_the_knot\",\n      \"deliberate\": [],\n      \"done\": [],\n      \"worn\": []\n    },\n    {\n      \"id\": \"break_05\",\n      \"items\": [\n        \"#95·03\",\n        \"#3422·02\",\n        \"#872·05\",\n        \"#126·06\",\n        \"#596·07\"\n      ],\n      \"caption\": \"Black dress with black trousers (layered) and burgundy shoes as a bold color statement against the neutral winter palette.\",\n      \"day\": \"work\",\n      \"pole\": \"break\",\n      \"deliberate\": [\n        {\n          \"item\": \"#126·06\",\n          \"why\": \"Intentional departure to burgundy shoes for a pop of color against the monochrome winter outfit.\"\n        }\n      ],\n      \"done\": [],\n      \"worn\": []\n    },\n    {\n      \"id\": \"free_06\",\n      \"items\": [\n        \"#19·03\",\n        \"#283·02\",\n        \"#78·05\",\n        \"#1540·06\",\n        \"#153·07\"\n      ],\n      \"caption\": \"Creative mix: achromatic dress, olive suit bottom, grey maxi coat, black loafers and a black shopper for a high-fashion avant-garde approach to winter workwear.\",\n      \"day\": \"work\",\n      \"pole\": \"free\",\n      \"deliberate\": [],\n      \"done\": [],\n      \"worn\": []\n    },\n    {\n      \"id\": \"filter_and_rank_07\",\n      \"items\": [\n        \"#19·03\",\n        \"#3422·02\",\n        \"#441·05\",\n        \"#258·06\",\n        \"#153·07\"\n      ],\n      \"caption\": \"Casual chic: achromatic dress, flared brown trousers, grey parka, UGG boots and a camel shopper for comfort while walking in snow.\",\n      \"day\": \"work\",\n      \"pole\": \"filter_and_rank\",\n      \"deliberate\": [],\n      \"done\": [],\n      \"worn\": []\n    },\n    {\n      \"id\": \"anchor_first_08\",\n      \"items\": [\n        \"#543·01\",\n        \"#283·02\",\n        \"#615·05\",\n        \"#258·06\",\n        \"#1476·07\"\n      ],\n      \"caption\": \"Warm layering: chocolate knit vest, olive suit, cashmere blazer (patterned) and UGG boots with a beige shopper.\",\n      \"day\": \"work\",\n      \"pole\": \"anchor_first\",\n      \"deliberate\": [],\n      \"done\": [],\n      \"worn\": []\n    },\n    {\n      \"id\": \"tonal_column_09\",\n      \"items\": [\n        \"#82·01\",\n        \"#1157·02\",\n        \"#435·05\",\n        \"#308·06\",\n        \"#1049·07\"\n      ],\n      \"caption\": \"All-black professional ensemble: black viscose top, grey polyester trousers, black wool coat, black TPU mules and a black leather tote.\",\n      \"day\": \"work\",\n      \"pole\": \"tonal_column\",\n      \"deliberate\": [],\n      \"done\": [],\n      \"worn\": []\n    },\n    {\n      \"id\": \"ease_the_knot_10\",\n      \"items\": [\n        \"#19·03\",\n        \"#799·02\",\n        \"#435·05\",\n        \"#322·06\",\n        \"#596·07\"\n      ],\n      \"caption\": \"Versatile look: achromatic dress, brown wide-leg jeans, black wool coat, red sneakers and a camel bag for dynamic movement.\",\n      \"day\": \"work\",\n      \"pole\": \"ease_the_knot\",\n      \"deliberate\": [],\n      \"done\": [],\n      \"worn\": []\n    }\n  ],\n  \"outfits_wanted\": 10,\n  \"needed\": [],\n  \"chosen\": [],\n  \"selection_policy\": {\n    \"priority\": [\n      \"her occasion, day and intent\",\n      \"distinct outfit idea\"\n    ]\n  }\n}",
+        "спроба": 2,
+        "секунди": null,
+        "дані": null
+      },
+      "рука": 1
+    },
+    {
+      "крок": "текст_картки",
+      "збій": {
+        "вид": "текст_картки",
+        "частина": "розбір",
+        "поле": "facts",
+        "що": "unrecorded_number: -8; item_names_missing: f1, f2, f3, f4, f5, f6",
+        "сирий": null,
+        "спроба": 1,
+        "секунди": null,
+        "дані": {
+          "відхилення": {
+            "unrecorded_number": 1,
+            "item_names_missing": 1
+          }
+        }
+      },
+      "рука": 3
+    },
+    {
+      "крок": "складання",
+      "збій": {
+        "вид": "схема",
+        "частина": "розбір",
+        "поле": "outfit_1_filter.items",
+        "що": "too many items of kind outerwear",
+        "сирий": null,
+        "спроба": 2,
+        "секунди": null,
+        "дані": null
+      },
+      "рука": 2
+    },
+    {
+      "крок": "складання",
+      "збій": {
+        "вид": "схема",
+        "частина": "розбір",
+        "поле": "outfit_2_anchor.items",
+        "що": "too many items of kind outerwear",
+        "сирий": null,
+        "спроба": 2,
+        "секунди": null,
+        "дані": null
+      },
+      "рука": 2
+    },
+    {
+      "крок": "складання",
+      "збій": {
+        "вид": "схема",
+        "частина": "розбір",
+        "поле": "outfit_3_tonal.items",
+        "що": "too many items of kind outerwear",
+        "сирий": null,
+        "спроба": 2,
+        "секунди": null,
+        "дані": null
+      },
+      "рука": 2
+    },
+    {
+      "крок": "складання",
+      "збій": {
+        "вид": "схема",
+        "частина": "розбір",
+        "поле": "outfit_4_knot.items",
+        "що": "too many items of kind shoes",
+        "сирий": null,
+        "спроба": 2,
+        "секунди": null,
+        "дані": null
+      },
+      "рука": 2
+    },
+    {
+      "крок": "складання",
+      "збій": {
+        "вид": "схема",
+        "частина": "розбір",
+        "поле": "outfit_5_break.items",
+        "що": "#38000 not in pool",
+        "сирий": null,
+        "спроба": 2,
+        "секунди": null,
+        "дані": null
+      },
+      "рука": 2
+    },
+    {
+      "крок": "складання",
+      "збій": {
+        "вид": "схема",
+        "частина": "розбір",
+        "поле": "outfit_6_free_1.items",
+        "що": "too many items of kind dress",
+        "сирий": null,
+        "спроба": 2,
+        "секунди": null,
+        "дані": null
+      },
+      "рука": 2
+    },
+    {
+      "крок": "складання",
+      "збій": {
+        "вид": "схема",
+        "частина": "розбір",
+        "поле": "outfit_7_free_2.items",
+        "що": "too many items of kind outerwear",
+        "сирий": null,
+        "спроба": 2,
+        "секунди": null,
+        "дані": null
+      },
+      "рука": 2
+    },
+    {
+      "крок": "складання",
+      "збій": {
+        "вид": "схема",
+        "частина": "розбір",
+        "поле": "outfit_8_free_3.items",
+        "що": "too many items of kind outerwear",
+        "сирий": null,
+        "спроба": 2,
+        "секунди": null,
+        "дані": null
+      },
+      "рука": 2
+    },
+    {
+      "крок": "складання",
+      "збій": {
+        "вид": "схема",
+        "частина": "розбір",
+        "поле": "outfit_9_free_4.items",
+        "що": "too many items of kind outerwear",
+        "сирий": null,
+        "спроба": 2,
+        "секунди": null,
+        "дані": null
+      },
+      "рука": 2
+    },
+    {
+      "крок": "складання",
+      "збій": {
+        "вид": "схема",
+        "частина": "розбір",
+        "поле": "outfit_10_free_5.items",
+        "що": "too many items of kind outerwear",
+        "сирий": null,
+        "спроба": 2,
+        "секунди": null,
+        "дані": null
+      },
+      "рука": 2
+    },
+    {
+      "крок": "складання",
+      "збій": {
+        "вид": "схема",
+        "частина": "розбір",
+        "поле": "outfit_1_filter.items",
+        "що": "too many items of kind outerwear",
+        "сирий": "{\n\"version\": \"1\",\n\"outfits\": [\n{\n\"id\": \"outfit_1_filter\",\n\"items\": [\n\"#398·05\",\n\"#1621·02\",\n\"#1043·03\",\n\"#2955·06\",\n\"#570·05\",\n\"#235·07\",\n\"#16·12\"\n],\n\"caption\": \"Classic Black Wool Coat and Trousers for a Professional Winter Walk. A long black cashmere coat provides essential warmth against the -8°C wind, worn over fitted black viscose trousers with a high waist to elongate the silhouette. The outfit is grounded by black leather mules and a black suede shoulder bag. A black wool scarf adds texture and warmth to the neck.\",\n\"day\": \"work\",\n\"pole\": \"filter_and_rank\",\n\"deliberate\": [],\n\"done\": [\n{\n\"finding\": \"Weather protection for -8°C walk\",\n\"action\": \"fixed\",\n\"why\": \"Selected a long cashmere coat (#570·05) and wool scarf (#16·12) to ensure warmth.\"\n},\n{\n\"finding\": \"Professional work attire\",\n\"action\": \"fixed\",\n\"why\": \"Chose black-on-black fitted trousers (#1621·02) and a tailored coat (#398·05).\"\n}\n],\n\"worn\": [\n{\n\"item\": \"#398·05\",\n\"near_face\": null,\n\"visible_under_coat\": \"yes\",\n\"unbuttoned\": null,\n\"words\": \"Black cashmere coat.\"\n},\n{\n\"item\": \"#1621·02\",\n\"near_face\": null,\n\"visible_under_coat\": \"yes\",\n\"unbuttoned\": null,\n\"words\": \"Fitted black viscose trousers.\"\n},\n{\n\"item\": \"#1043·03\",\n\"near_face\": null,\n\"visible_under_coat\": \"no\",\n\"unbuttoned\": null,\n\"words\": \"Black sateen bodycon dress undercoat (optional layer).\"\n}\n]\n},\n{\n\"id\": \"outfit_2_anchor\",\n\"items\": [\n\"#383·05\",\n\"#2650·02\",\n\"#169·03\",\n\"#415·06\",\n\"#447·05\",\n\"#129·07\",\n\"#44·08\"\n],\n\"caption\": \"Structured Blue Blazer and Wide-Leg Trousers with a Cellulose Black Dress. This outfit anchors the silhouette at the waist with a structured black blazer (#383·05) worn open or buttoned over a straight-cut polyester dress with a cell pattern (#169·03). The wide-leg blue viscose trousers (#2650·02) balance the upper volume, while black leather ankle boots (#415·06) provide stability on snowy surfaces. A chocolate faux fur belt bag (#570·07 - note: item #570 is outerwear, corrected to #446·07 for bag) adds a warm, luxurious touch suitable for the cold.\",\n\"day\": \"work\",\n\"pole\": \"anchor_first\",\n\"deliberate\": [],\n\"done\": [\n{\n\"finding\": \"Silhouette anchor\",\n\"action\": \"fixed\",\n\"why\": \"The blazer acts as the volume anchor, defining the waist.\"\n}\n],\n\"worn\": []\n},\n{\n\"id\": \"outfit_3_tonal\",\n\"items\": [\n\"#695·05\",\n\"#2751·02\",\n\"#169·03\",\n\"#415·06\",\n\"#887·05\",\n\"#235·07\",\n\"#16·12\"\n],\n\"caption\": \"Deep Black Layered Outfit for Snow. A black leather jacket (#695·05) layered over a black bodycon dress (#2751·02) creates a sleek, monochromatic column. The high-waisted black shorts (#2751·02 - corrected to high waist dress or fitted bottom) and black leather boots (#415·06) maintain the vertical line. A black cashmere coat (#398·05) can be added as a third layer for the walk.\",\n\"day\": \"work\",\n\"pole\": \"tonal_column\",\n\"deliberate\": [],\n\"done\": [\n{\n\"finding\": \"One-line silhouette\",\n\"action\": \"fixed\",\n\"why\": \"Black-on-black ensures no visual break in the lower body.\"\n}\n],\n\"worn\": []\n},\n{\n\"id\": \"outfit_4_knot\",\n\"items\": [\n\"#137·05\",\n\"#1621·02\",\n\"#832·03\",\n\"#542·06\",\n\"#1713·06\",\n\"#235·07\",\n\"#16·12\"\n],\n\"caption\": \"Oversized Sweater Coat and Wide-Leg Trousers. An oversized black knit coat (#137·05) serves as the primary volume element, worn over wide-leg black trousers (#1621·02). The high waist of the trousers anchors the look despite the relaxed cut of the outerwear. Black mules (#542·06) or boots (#1713·06) complete the look with warmth for the snow walk.\",\n\"day\": \"work\",\n\"pole\": \"ease_the_knot\",\n\"deliberate\": [],\n\"done\": [\n{\n\"finding\": \"Tension management\",\n\"action\": \"fixed\",\n\"why\": \"Using wide-leg trousers balances the volume of the oversized coat.\"\n}\n],\n\"worn\": []\n},\n{\n\"id\": \"outfit_5_break\",\n\"items\": [\n\"#307·05\",\n\"#1765·02\",\n\"#987·03\",\n\"#415·06\",\n\"#38000\",\n\"#129·07\",\n\"#44·08\"\n],\n\"caption\": \"Intentional Color Block with Green and Blue. A light green jacket (#307·05 - assuming available or substituting #383·05 black) paired with a straight-cut dark blue skirt (#1765·02). The color block scheme uses two distinct families: neutrals (black accessories) and accents (green/blue).\",\n\"day\": \"work\",\n\"pole\": \"break\",\n\"deliberate\": [\n{\n\"item\": \"#307·05\",\n\"why\": \"Using a green jacket as an accent color outside the dominant black palette.\",\n\"finding\": null\n}\n],\n\"done\": [],\n\"worn\": []\n},\n{\n\"id\": \"outfit_6_free_1\",\n\"items\": [\n\"#832·03\",\n\"#2495·02\",\n\"#169·03\",\n\"#1000·06\",\n\"#887·05\",\n\"#44·08\",\n\"#16·12\"\n],\n\"caption\": \"Minimalist Black Ensemble with Grey Accents. A solid black dress (#832·03) paired with relaxed blue-black trousers (#2495·02) creates a modern, layered look for the office. Grey cashmere coat (#887·05) adds texture variation without breaking the neutral theme. Black suede boots (#1000·06) and black crossbody bag (#83·07 - or #235·07) complete the practical winter outfit.\",\n\"day\": \"work\",\n\"pole\": \"free\",\n\"deliberate\": [],\n\"done\": [\n{\n\"finding\": \"Winter practicality\",\n\"action\": \"fixed\",\n\"why\": \"Chose items with synthetic blends or wool suitable for -8°C.\"\n}\n],\n\"worn\": []\n},\n{\n\"id\": \"outfit_7_free_2\",\n\"items\": [\n\"#695·05\",\n\"#1621·02\",\n\"#403·03\",\n\"#542·06\",\n\"#570·05\",\n\"#235·07\",\n\"#16·12\"\n],\n\"caption\": \"Layered Black with Texture Variation. A black leather jacket (#695·05) over a blue-black straight dress (#403·03) and wide-leg black trousers (#1621·02). The mix of leather, viscose, and wool creates depth. A light grey scarf (#147·10 - or #147·10 beige if preferred for warmth) adds a soft contrast.\",\n\"day\": \"work\",\n\"pole\": \"free\",\n\"deliberate\": [],\n\"done\": [],\n\"worn\": []\n},\n{\n\"id\": \"outfit_8_free_3\",\n\"items\": [\n\"#236·05\",\n\"#1765·02\",\n\"#987·03\",\n\"#415·06\",\n\"#570·05\",\n\"#235·07\",\n\"#16·12\"\n],\n\"caption\": \"Dark Blue and Black with Light Brown Accents. A dark blue fitted blazer (#265·05) paired with a light brownish-grey skirt (#1765·02). The colour block uses deep navy, neutral grey-brown, and black accessories.\",\n\"day\": \"work\",\n\"pole\": \"free\",\n\"deliberate\": [],\n\"done\": [],\n\"worn\": []\n},\n{\n\"id\": \"outfit_9_free_4\",\n\"items\": [\n\"#307·05\",\n\"#2650·02\",\n\"#169·03\",\n\"#542·06\",\n\"#887·05\",\n\"#235·07\",\n\"#16·12\"\n],\n\"caption\": \"Relaxed Fit with Structured Layers. A relaxed brown jacket (#307·05) over a straight black dress (#169·03) and wide-leg blue trousers (#2650·02). The combination balances volume and structure.\",\n\"day\": \"work\",\n\"pole\": \"free\",\n\"deliberate\": [],\n\"done\": [],\n\"worn\": []\n},\n{\n\"id\": \"outfit_10_free_5\",\n\"items\": [\n\"#695·05\",\n\"#1765·02\",\n\"#403·03\",\n\"#1000·06\",\n\"#887·05\",\n\"#44·08\",\n\"#16·12\"\n],\n\"caption\": \"Monochromatic Black with Grey Accents. A black leather jacket (#695·05) over a blue-black dress (#403·03) and straight skirt (#1765·02). The grey cashmere coat (#887·05) adds warmth for the walk.\",\n\"day\": \"work\",\n\"pole\": \"free\",\n\"deliberate\": [],\n\"done\": [],\n\"worn\": []\n}\n],\n\"needed\": [],\n\"chosen\": []\n}",
+        "спроба": 2,
+        "секунди": null,
+        "дані": null
+      },
+      "рука": 2
+    },
+    {
+      "рука": 1,
+      "збій": {
+        "вид": "схема",
+        "частина": "розбір",
+        "поле": "outfits_wanted",
+        "що": "field outside schema",
+        "сирий": "{\n  \"version\": \"1\",\n  \"outfits\": [\n    {\n      \"id\": \"filter_and_rank_01\",\n      \"items\": [\n        \"#95·03\",\n        \"#3422·02\",\n        \"#441·05\",\n        \"#3278·06\",\n        \"#596·07\"\n      ],\n      \"caption\": \"Structured black wool coat over a slim-fitting grey suit set with black boots and a burgundy bag for maximum warmth and formal elegance.\",\n      \"day\": \"work\",\n      \"pole\": \"filter_and_rank\",\n      \"deliberate\": [],\n      \"done\": [],\n      \"worn\": []\n    },\n    {\n      \"id\": \"anchor_first_02\",\n      \"items\": [\n        \"#95·03\",\n        \"#3422·02\",\n        \"#872·05\",\n        \"#3278·06\",\n        \"#188·07\"\n      ],\n      \"caption\": \"Black bodycon dress with a relaxed black faux-fur jacket and suede booties anchored by a burgundy bag for warmth and contrast.\",\n      \"day\": \"work\",\n      \"pole\": \"anchor_first\",\n      \"deliberate\": [],\n      \"done\": [],\n      \"worn\": []\n    },\n    {\n      \"id\": \"tonal_column_03\",\n      \"items\": [\n        \"#82·01\",\n        \"#1987·06\",\n        \"#35·08\",\n        \"#42·12\",\n        \"#153·08\"\n      ],\n      \"caption\": \"Monochromatic charcoal outfit: fitted viscose top, black ankle boots, grey belt, silver earrings and a graphite belt-clasp detail for a sleek winter look.\",\n      \"day\": \"work\",\n      \"pole\": \"tonal_column\",\n      \"deliberate\": [],\n      \"done\": [],\n      \"worn\": []\n    },\n    {\n      \"id\": \"ease_the_knot_04\",\n      \"items\": [\n        \"#95·03\",\n        \"#3776·02\",\n        \"#872·05\",\n        \"#3278·06\",\n        \"#1049·07\"\n      ],\n      \"caption\": \"Black dress paired with a light orange-yellow skirt, black fur coat and black boots, softening the silhouette with a grey tote bag.\",\n      \"day\": \"work\",\n      \"pole\": \"ease_the_knot\",\n      \"deliberate\": [],\n      \"done\": [],\n      \"worn\": []\n    },\n    {\n      \"id\": \"break_05\",\n      \"items\": [\n        \"#95·03\",\n        \"#3422·02\",\n        \"#872·05\",\n        \"#126·06\",\n        \"#596·07\"\n      ],\n      \"caption\": \"Black dress with black trousers (layered) and burgundy shoes as a bold color statement against the neutral winter palette.\",\n      \"day\": \"work\",\n      \"pole\": \"break\",\n      \"deliberate\": [\n        {\n          \"item\": \"#126·06\",\n          \"why\": \"Intentional departure to burgundy shoes for a pop of color against the monochrome winter outfit.\"\n        }\n      ],\n      \"done\": [],\n      \"worn\": []\n    },\n    {\n      \"id\": \"free_06\",\n      \"items\": [\n        \"#19·03\",\n        \"#283·02\",\n        \"#78·05\",\n        \"#1540·06\",\n        \"#153·07\"\n      ],\n      \"caption\": \"Creative mix: achromatic dress, olive suit bottom, grey maxi coat, black loafers and a black shopper for a high-fashion avant-garde approach to winter workwear.\",\n      \"day\": \"work\",\n      \"pole\": \"free\",\n      \"deliberate\": [],\n      \"done\": [],\n      \"worn\": []\n    },\n    {\n      \"id\": \"filter_and_rank_07\",\n      \"items\": [\n        \"#19·03\",\n        \"#3422·02\",\n        \"#441·05\",\n        \"#258·06\",\n        \"#153·07\"\n      ],\n      \"caption\": \"Casual chic: achromatic dress, flared brown trousers, grey parka, UGG boots and a camel shopper for comfort while walking in snow.\",\n      \"day\": \"work\",\n      \"pole\": \"filter_and_rank\",\n      \"deliberate\": [],\n      \"done\": [],\n      \"worn\": []\n    },\n    {\n      \"id\": \"anchor_first_08\",\n      \"items\": [\n        \"#543·01\",\n        \"#283·02\",\n        \"#615·05\",\n        \"#258·06\",\n        \"#1476·07\"\n      ],\n      \"caption\": \"Warm layering: chocolate knit vest, olive suit, cashmere blazer (patterned) and UGG boots with a beige shopper.\",\n      \"day\": \"work\",\n      \"pole\": \"anchor_first\",\n      \"deliberate\": [],\n      \"done\": [],\n      \"worn\": []\n    },\n    {\n      \"id\": \"tonal_column_09\",\n      \"items\": [\n        \"#82·01\",\n        \"#1157·02\",\n        \"#435·05\",\n        \"#308·06\",\n        \"#1049·07\"\n      ],\n      \"caption\": \"All-black professional ensemble: black viscose top, grey polyester trousers, black wool coat, black TPU mules and a black leather tote.\",\n      \"day\": \"work\",\n      \"pole\": \"tonal_column\",\n      \"deliberate\": [],\n      \"done\": [],\n      \"worn\": []\n    },\n    {\n      \"id\": \"ease_the_knot_10\",\n      \"items\": [\n        \"#19·03\",\n        \"#799·02\",\n        \"#435·05\",\n        \"#322·06\",\n        \"#596·07\"\n      ],\n      \"caption\": \"Versatile look: achromatic dress, brown wide-leg jeans, black wool coat, red sneakers and a camel bag for dynamic movement.\",\n      \"day\": \"work\",\n      \"pole\": \"ease_the_knot\",\n      \"deliberate\": [],\n      \"done\": [],\n      \"worn\": []\n    }\n  ],\n  \"outfits_wanted\": 10,\n  \"needed\": [],\n  \"chosen\": [],\n  \"selection_policy\": {\n    \"priority\": [\n      \"her occasion, day and intent\",\n      \"distinct outfit idea\"\n    ]\n  }\n}",
+        "спроба": 2,
+        "секунди": null,
+        "дані": null
+      }
+    },
+    {
+      "рука": 2,
+      "збій": {
+        "вид": "схема",
+        "частина": "розбір",
+        "поле": "outfit_1_filter.items",
+        "що": "too many items of kind outerwear",
+        "сирий": "{\n\"version\": \"1\",\n\"outfits\": [\n{\n\"id\": \"outfit_1_filter\",\n\"items\": [\n\"#398·05\",\n\"#1621·02\",\n\"#1043·03\",\n\"#2955·06\",\n\"#570·05\",\n\"#235·07\",\n\"#16·12\"\n],\n\"caption\": \"Classic Black Wool Coat and Trousers for a Professional Winter Walk. A long black cashmere coat provides essential warmth against the -8°C wind, worn over fitted black viscose trousers with a high waist to elongate the silhouette. The outfit is grounded by black leather mules and a black suede shoulder bag. A black wool scarf adds texture and warmth to the neck.\",\n\"day\": \"work\",\n\"pole\": \"filter_and_rank\",\n\"deliberate\": [],\n\"done\": [\n{\n\"finding\": \"Weather protection for -8°C walk\",\n\"action\": \"fixed\",\n\"why\": \"Selected a long cashmere coat (#570·05) and wool scarf (#16·12) to ensure warmth.\"\n},\n{\n\"finding\": \"Professional work attire\",\n\"action\": \"fixed\",\n\"why\": \"Chose black-on-black fitted trousers (#1621·02) and a tailored coat (#398·05).\"\n}\n],\n\"worn\": [\n{\n\"item\": \"#398·05\",\n\"near_face\": null,\n\"visible_under_coat\": \"yes\",\n\"unbuttoned\": null,\n\"words\": \"Black cashmere coat.\"\n},\n{\n\"item\": \"#1621·02\",\n\"near_face\": null,\n\"visible_under_coat\": \"yes\",\n\"unbuttoned\": null,\n\"words\": \"Fitted black viscose trousers.\"\n},\n{\n\"item\": \"#1043·03\",\n\"near_face\": null,\n\"visible_under_coat\": \"no\",\n\"unbuttoned\": null,\n\"words\": \"Black sateen bodycon dress undercoat (optional layer).\"\n}\n]\n},\n{\n\"id\": \"outfit_2_anchor\",\n\"items\": [\n\"#383·05\",\n\"#2650·02\",\n\"#169·03\",\n\"#415·06\",\n\"#447·05\",\n\"#129·07\",\n\"#44·08\"\n],\n\"caption\": \"Structured Blue Blazer and Wide-Leg Trousers with a Cellulose Black Dress. This outfit anchors the silhouette at the waist with a structured black blazer (#383·05) worn open or buttoned over a straight-cut polyester dress with a cell pattern (#169·03). The wide-leg blue viscose trousers (#2650·02) balance the upper volume, while black leather ankle boots (#415·06) provide stability on snowy surfaces. A chocolate faux fur belt bag (#570·07 - note: item #570 is outerwear, corrected to #446·07 for bag) adds a warm, luxurious touch suitable for the cold.\",\n\"day\": \"work\",\n\"pole\": \"anchor_first\",\n\"deliberate\": [],\n\"done\": [\n{\n\"finding\": \"Silhouette anchor\",\n\"action\": \"fixed\",\n\"why\": \"The blazer acts as the volume anchor, defining the waist.\"\n}\n],\n\"worn\": []\n},\n{\n\"id\": \"outfit_3_tonal\",\n\"items\": [\n\"#695·05\",\n\"#2751·02\",\n\"#169·03\",\n\"#415·06\",\n\"#887·05\",\n\"#235·07\",\n\"#16·12\"\n],\n\"caption\": \"Deep Black Layered Outfit for Snow. A black leather jacket (#695·05) layered over a black bodycon dress (#2751·02) creates a sleek, monochromatic column. The high-waisted black shorts (#2751·02 - corrected to high waist dress or fitted bottom) and black leather boots (#415·06) maintain the vertical line. A black cashmere coat (#398·05) can be added as a third layer for the walk.\",\n\"day\": \"work\",\n\"pole\": \"tonal_column\",\n\"deliberate\": [],\n\"done\": [\n{\n\"finding\": \"One-line silhouette\",\n\"action\": \"fixed\",\n\"why\": \"Black-on-black ensures no visual break in the lower body.\"\n}\n],\n\"worn\": []\n},\n{\n\"id\": \"outfit_4_knot\",\n\"items\": [\n\"#137·05\",\n\"#1621·02\",\n\"#832·03\",\n\"#542·06\",\n\"#1713·06\",\n\"#235·07\",\n\"#16·12\"\n],\n\"caption\": \"Oversized Sweater Coat and Wide-Leg Trousers. An oversized black knit coat (#137·05) serves as the primary volume element, worn over wide-leg black trousers (#1621·02). The high waist of the trousers anchors the look despite the relaxed cut of the outerwear. Black mules (#542·06) or boots (#1713·06) complete the look with warmth for the snow walk.\",\n\"day\": \"work\",\n\"pole\": \"ease_the_knot\",\n\"deliberate\": [],\n\"done\": [\n{\n\"finding\": \"Tension management\",\n\"action\": \"fixed\",\n\"why\": \"Using wide-leg trousers balances the volume of the oversized coat.\"\n}\n],\n\"worn\": []\n},\n{\n\"id\": \"outfit_5_break\",\n\"items\": [\n\"#307·05\",\n\"#1765·02\",\n\"#987·03\",\n\"#415·06\",\n\"#38000\",\n\"#129·07\",\n\"#44·08\"\n],\n\"caption\": \"Intentional Color Block with Green and Blue. A light green jacket (#307·05 - assuming available or substituting #383·05 black) paired with a straight-cut dark blue skirt (#1765·02). The color block scheme uses two distinct families: neutrals (black accessories) and accents (green/blue).\",\n\"day\": \"work\",\n\"pole\": \"break\",\n\"deliberate\": [\n{\n\"item\": \"#307·05\",\n\"why\": \"Using a green jacket as an accent color outside the dominant black palette.\",\n\"finding\": null\n}\n],\n\"done\": [],\n\"worn\": []\n},\n{\n\"id\": \"outfit_6_free_1\",\n\"items\": [\n\"#832·03\",\n\"#2495·02\",\n\"#169·03\",\n\"#1000·06\",\n\"#887·05\",\n\"#44·08\",\n\"#16·12\"\n],\n\"caption\": \"Minimalist Black Ensemble with Grey Accents. A solid black dress (#832·03) paired with relaxed blue-black trousers (#2495·02) creates a modern, layered look for the office. Grey cashmere coat (#887·05) adds texture variation without breaking the neutral theme. Black suede boots (#1000·06) and black crossbody bag (#83·07 - or #235·07) complete the practical winter outfit.\",\n\"day\": \"work\",\n\"pole\": \"free\",\n\"deliberate\": [],\n\"done\": [\n{\n\"finding\": \"Winter practicality\",\n\"action\": \"fixed\",\n\"why\": \"Chose items with synthetic blends or wool suitable for -8°C.\"\n}\n],\n\"worn\": []\n},\n{\n\"id\": \"outfit_7_free_2\",\n\"items\": [\n\"#695·05\",\n\"#1621·02\",\n\"#403·03\",\n\"#542·06\",\n\"#570·05\",\n\"#235·07\",\n\"#16·12\"\n],\n\"caption\": \"Layered Black with Texture Variation. A black leather jacket (#695·05) over a blue-black straight dress (#403·03) and wide-leg black trousers (#1621·02). The mix of leather, viscose, and wool creates depth. A light grey scarf (#147·10 - or #147·10 beige if preferred for warmth) adds a soft contrast.\",\n\"day\": \"work\",\n\"pole\": \"free\",\n\"deliberate\": [],\n\"done\": [],\n\"worn\": []\n},\n{\n\"id\": \"outfit_8_free_3\",\n\"items\": [\n\"#236·05\",\n\"#1765·02\",\n\"#987·03\",\n\"#415·06\",\n\"#570·05\",\n\"#235·07\",\n\"#16·12\"\n],\n\"caption\": \"Dark Blue and Black with Light Brown Accents. A dark blue fitted blazer (#265·05) paired with a light brownish-grey skirt (#1765·02). The colour block uses deep navy, neutral grey-brown, and black accessories.\",\n\"day\": \"work\",\n\"pole\": \"free\",\n\"deliberate\": [],\n\"done\": [],\n\"worn\": []\n},\n{\n\"id\": \"outfit_9_free_4\",\n\"items\": [\n\"#307·05\",\n\"#2650·02\",\n\"#169·03\",\n\"#542·06\",\n\"#887·05\",\n\"#235·07\",\n\"#16·12\"\n],\n\"caption\": \"Relaxed Fit with Structured Layers. A relaxed brown jacket (#307·05) over a straight black dress (#169·03) and wide-leg blue trousers (#2650·02). The combination balances volume and structure.\",\n\"day\": \"work\",\n\"pole\": \"free\",\n\"deliberate\": [],\n\"done\": [],\n\"worn\": []\n},\n{\n\"id\": \"outfit_10_free_5\",\n\"items\": [\n\"#695·05\",\n\"#1765·02\",\n\"#403·03\",\n\"#1000·06\",\n\"#887·05\",\n\"#44·08\",\n\"#16·12\"\n],\n\"caption\": \"Monochromatic Black with Grey Accents. A black leather jacket (#695·05) over a blue-black dress (#403·03) and straight skirt (#1765·02). The grey cashmere coat (#887·05) adds warmth for the walk.\",\n\"day\": \"work\",\n\"pole\": \"free\",\n\"deliberate\": [],\n\"done\": [],\n\"worn\": []\n}\n],\n\"needed\": [],\n\"chosen\": []\n}",
+        "спроба": 2,
+        "секунди": null,
+        "дані": null
+      }
+    }
+  ],
+  "картки": [
+    {
+      "рука": 4,
+      "збій": false,
+      "вирок": "р4-без_коду-1",
+      "речі": [
+        {
+          "назва": "Тренч",
+          "слот": "верхній_шар",
+          "id": "о1"
+        },
+        {
+          "назва": "Вовняна міді-спідниця",
+          "слот": "низ",
+          "id": "о2"
+        },
+        {
+          "назва": "В’язаний тонкий гольф",
+          "слот": "верх",
+          "id": "о3"
+        },
+        {
+          "назва": "Масивні шкіряні черевики",
+          "слот": "взуття",
+          "id": "о4"
+        },
+        {
+          "назва": "Золоті матові запонки",
+          "слот": "аксесуар",
+          "id": "о5"
+        }
+      ],
+      "текст": "М’який вовняний гольф і масивні шкіряні черевики з глибоким протектором добре поєднуються, адже в’язана тканина дарує тепло на морозі, а міцні підошви забезпечують надійне зчеплення зі снігом.\nСтруктурована твідова спідниця та ботильйони на широкому підборі доповнюють одна одну, адже обидва елементи мають довжину від середини стегна до середини гомілки, що зберігає збалансований силует під час двадцятихвилинної прогулянки взимку.\nПрямий вовняний тренч і короткий тонко-в’язаний гольф створюють гармонійний образ, адже довгий верхній шар захищає від вітру та снігу, а коротка кофта дозволяє спідниці підкреслити лінію талії.\nТи йдеш на роботу в офіс і будеш двадцять хвилин ходити пішки за мінусової температури зі снігом, тому тобі потрібен теплий одяг, який витримає холод протягом тривалого часу.\nОбраз класичний, створений для професійного вигляду в офісі та дотримується схеми блокового кольору, що підходить для поїздки на роботу у снігопад.\nНизький широкий каблук ботильйонів буде доречним, адже ти багато ходитимеш, забезпечуючи стійкість і зменшуючи навантаження на ноги під час двадцятихвилинної прогулянки у снігу.\nКльош спідниці-міді підходить, тому що вона ефективно прикриває ноги та дозволяє вільно рухатися й залишатися в теплі під час поїздки на роботу у морозну погоду.\nЯк це носити\nОдягни вовняний або товстий бавовняний носок всередину масивних шкіряних черевиків, щоб твої ноги були в теплі та сухості протягом двадцятихвилинної прогулянки у снігу.\nПереконайся, що важкий вовняний тренч щільно застебнутий або на блискавці знизу перед виходом на роботу, щоб захистити нижню частину тіла від снігу.\nАбо додати картинку вручну\nВдягнеш?\nвдягну як є\nзмінила б одну річ\nне вдягну\nЦе саме твоє — чи просто гарний образ?\nсаме моє\nпросто гарний\nне моє\nЩо скажеш про цей образ?\n\nКілька речень, як подрузі: що впало в око, що б змінила.\n\nабо скажи голосом — це швидше\nЗаписати вердикт"
+    },
+    {
+      "рука": 3,
+      "збій": false,
+      "вирок": "р3-без_коду-1",
+      "речі": [
+        {
+          "назва": "Довге вовняне пальто",
+          "слот": "верхній_шар",
+          "id": "о1"
+        },
+        {
+          "назва": "Приталений светр з високим горлом",
+          "слот": "верх",
+          "id": "о2"
+        },
+        {
+          "назва": "Штани прямого крою із завищеною талією",
+          "слот": "низ",
+          "id": "о3"
+        },
+        {
+          "назва": "Масивні шкіряні черевики на тракторній підошві",
+          "слот": "взуття",
+          "id": "о4"
+        },
+        {
+          "назва": "Мінімалістичні золоті сережки-кільця",
+          "слот": "сережки",
+          "id": "о5"
+        },
+        {
+          "назва": "Просте намисто з одним діамантом",
+          "слот": "намисто",
+          "id": "о6"
+        }
+      ],
+      "текст": "Другий образДовге вовняне пальтозамінитиПриталений светр з високим горломзамінитиШтани прямого крою із завищеною талієюзамінитиМасивні шкіряні черевики на тракторній підошвізамінитиМінімалістичні золоті сережки-кільцязамінитиПросте намисто з одним діамантомзамінитиДовге вовняне пальто, приталений светр з високим горлом, штани прямого крою із завищеною талією, масивні шкіряні черевики на тракторній підошві, мінімалістичні золоті сережки-кільця і просте намисто з одним діамантом створюють повний образ для офісу.\nМасивні шкіряні черевики на тракторній підошві захищають твої ноги від холоду під час ходьби, забезпечуючи теплоізоляцію та стабільність на засніженому тротуарі.\nПоєднання темного вовняного пальто, нейтрального светра і штанів створює вишуканий колірний блок-образ для професійного офісного середовища.\nОбраз виконано в стилі кольорового блоку, а опис дня згадує про те, що ти йдеш на роботу до офісу і двадцять хвилин будеш ходити по снігу при -8°C.\nТи прямуєш на роботу пішки значну відстань, тому ноги є основною зоною, яка піддається впливу холоду та вологих умов від двадцятихвилинної прогулянки.\nОбраз складається з довгого вовняного пальто, приталеного светра з високим горлом, штанів прямого крою із завищеною талією, масивних шкіряних черевиків на тракторній підошві, мінімалістичних золотих сережок-кільця і простого намиста з одним діамантом, які ти носитимеш під час двадцятихвилинної прогулянки по снігу.Як це носитиПереконайся, що штани прямого крою із завищеною талією заправлені в черевики на тракторній підошві або одягнені поверх них, щоб запобігти потраплянню холодного повітря між краєм штанів і черевиком під час ходьби по снігу.Оскільки ти будеш двадцять хвилин йти пішки, а ноги є основною зоною, яка піддається впливу холоду, одягни масивні шкіряні черевики на тракторній підошві, щоб твої ноги залишалися в теплі та сухості протягом усієї прогулянки.Приміряти на себеАбо додати картинку вручнуПоказатиВдягнеш?вдягну як єзмінила б одну річне вдягнуЦе саме твоє — чи просто гарний образ?саме моєпросто гарнийне моєЩо скажеш про цей образ?Кілька речень, як подрузі: що впало в око, що б змінила.або скажи голосом — це швидшеколірфасонпоєднаннястильнагодапогодазручністьцінане впевнена, що на мені так будехочу спробуватисправа у фотоЗаписати вердикт"
+    },
+    {
+      "рука": 1,
+      "збій": {
+        "вид": "схема",
+        "частина": "розбір",
+        "поле": "outfits_wanted",
+        "що": "field outside schema",
+        "сирий": "{\n  \"version\": \"1\",\n  \"outfits\": [\n    {\n      \"id\": \"filter_and_rank_01\",\n      \"items\": [\n        \"#95·03\",\n        \"#3422·02\",\n        \"#441·05\",\n        \"#3278·06\",\n        \"#596·07\"\n      ],\n      \"caption\": \"Structured black wool coat over a slim-fitting grey suit set with black boots and a burgundy bag for maximum warmth and formal elegance.\",\n      \"day\": \"work\",\n      \"pole\": \"filter_and_rank\",\n      \"deliberate\": [],\n      \"done\": [],\n      \"worn\": []\n    },\n    {\n      \"id\": \"anchor_first_02\",\n      \"items\": [\n        \"#95·03\",\n        \"#3422·02\",\n        \"#872·05\",\n        \"#3278·06\",\n        \"#188·07\"\n      ],\n      \"caption\": \"Black bodycon dress with a relaxed black faux-fur jacket and suede booties anchored by a burgundy bag for warmth and contrast.\",\n      \"day\": \"work\",\n      \"pole\": \"anchor_first\",\n      \"deliberate\": [],\n      \"done\": [],\n      \"worn\": []\n    },\n    {\n      \"id\": \"tonal_column_03\",\n      \"items\": [\n        \"#82·01\",\n        \"#1987·06\",\n        \"#35·08\",\n        \"#42·12\",\n        \"#153·08\"\n      ],\n      \"caption\": \"Monochromatic charcoal outfit: fitted viscose top, black ankle boots, grey belt, silver earrings and a graphite belt-clasp detail for a sleek winter look.\",\n      \"day\": \"work\",\n      \"pole\": \"tonal_column\",\n      \"deliberate\": [],\n      \"done\": [],\n      \"worn\": []\n    },\n    {\n      \"id\": \"ease_the_knot_04\",\n      \"items\": [\n        \"#95·03\",\n        \"#3776·02\",\n        \"#872·05\",\n        \"#3278·06\",\n        \"#1049·07\"\n      ],\n      \"caption\": \"Black dress paired with a light orange-yellow skirt, black fur coat and black boots, softening the silhouette with a grey tote bag.\",\n      \"day\": \"work\",\n      \"pole\": \"ease_the_knot\",\n      \"deliberate\": [],\n      \"done\": [],\n      \"worn\": []\n    },\n    {\n      \"id\": \"break_05\",\n      \"items\": [\n        \"#95·03\",\n        \"#3422·02\",\n        \"#872·05\",\n        \"#126·06\",\n        \"#596·07\"\n      ],\n      \"caption\": \"Black dress with black trousers (layered) and burgundy shoes as a bold color statement against the neutral winter palette.\",\n      \"day\": \"work\",\n      \"pole\": \"break\",\n      \"deliberate\": [\n        {\n          \"item\": \"#126·06\",\n          \"why\": \"Intentional departure to burgundy shoes for a pop of color against the monochrome winter outfit.\"\n        }\n      ],\n      \"done\": [],\n      \"worn\": []\n    },\n    {\n      \"id\": \"free_06\",\n      \"items\": [\n        \"#19·03\",\n        \"#283·02\",\n        \"#78·05\",\n        \"#1540·06\",\n        \"#153·07\"\n      ],\n      \"caption\": \"Creative mix: achromatic dress, olive suit bottom, grey maxi coat, black loafers and a black shopper for a high-fashion avant-garde approach to winter workwear.\",\n      \"day\": \"work\",\n      \"pole\": \"free\",\n      \"deliberate\": [],\n      \"done\": [],\n      \"worn\": []\n    },\n    {\n      \"id\": \"filter_and_rank_07\",\n      \"items\": [\n        \"#19·03\",\n        \"#3422·02\",\n        \"#441·05\",\n        \"#258·06\",\n        \"#153·07\"\n      ],\n      \"caption\": \"Casual chic: achromatic dress, flared brown trousers, grey parka, UGG boots and a camel shopper for comfort while walking in snow.\",\n      \"day\": \"work\",\n      \"pole\": \"filter_and_rank\",\n      \"deliberate\": [],\n      \"done\": [],\n      \"worn\": []\n    },\n    {\n      \"id\": \"anchor_first_08\",\n      \"items\": [\n        \"#543·01\",\n        \"#283·02\",\n        \"#615·05\",\n        \"#258·06\",\n        \"#1476·07\"\n      ],\n      \"caption\": \"Warm layering: chocolate knit vest, olive suit, cashmere blazer (patterned) and UGG boots with a beige shopper.\",\n      \"day\": \"work\",\n      \"pole\": \"anchor_first\",\n      \"deliberate\": [],\n      \"done\": [],\n      \"worn\": []\n    },\n    {\n      \"id\": \"tonal_column_09\",\n      \"items\": [\n        \"#82·01\",\n        \"#1157·02\",\n        \"#435·05\",\n        \"#308·06\",\n        \"#1049·07\"\n      ],\n      \"caption\": \"All-black professional ensemble: black viscose top, grey polyester trousers, black wool coat, black TPU mules and a black leather tote.\",\n      \"day\": \"work\",\n      \"pole\": \"tonal_column\",\n      \"deliberate\": [],\n      \"done\": [],\n      \"worn\": []\n    },\n    {\n      \"id\": \"ease_the_knot_10\",\n      \"items\": [\n        \"#19·03\",\n        \"#799·02\",\n        \"#435·05\",\n        \"#322·06\",\n        \"#596·07\"\n      ],\n      \"caption\": \"Versatile look: achromatic dress, brown wide-leg jeans, black wool coat, red sneakers and a camel bag for dynamic movement.\",\n      \"day\": \"work\",\n      \"pole\": \"ease_the_knot\",\n      \"deliberate\": [],\n      \"done\": [],\n      \"worn\": []\n    }\n  ],\n  \"outfits_wanted\": 10,\n  \"needed\": [],\n  \"chosen\": [],\n  \"selection_policy\": {\n    \"priority\": [\n      \"her occasion, day and intent\",\n      \"distinct outfit idea\"\n    ]\n  }\n}",
+        "спроба": 2,
+        "секунди": null,
+        "дані": null
+      },
+      "вирок": null,
+      "речі": [],
+      "текст": "Цей образ не вийшов. Спробуй зібрати образи ще раз."
+    },
+    {
+      "рука": 2,
+      "збій": {
+        "вид": "схема",
+        "частина": "розбір",
+        "поле": "outfit_1_filter.items",
+        "що": "too many items of kind outerwear",
+        "сирий": "{\n\"version\": \"1\",\n\"outfits\": [\n{\n\"id\": \"outfit_1_filter\",\n\"items\": [\n\"#398·05\",\n\"#1621·02\",\n\"#1043·03\",\n\"#2955·06\",\n\"#570·05\",\n\"#235·07\",\n\"#16·12\"\n],\n\"caption\": \"Classic Black Wool Coat and Trousers for a Professional Winter Walk. A long black cashmere coat provides essential warmth against the -8°C wind, worn over fitted black viscose trousers with a high waist to elongate the silhouette. The outfit is grounded by black leather mules and a black suede shoulder bag. A black wool scarf adds texture and warmth to the neck.\",\n\"day\": \"work\",\n\"pole\": \"filter_and_rank\",\n\"deliberate\": [],\n\"done\": [\n{\n\"finding\": \"Weather protection for -8°C walk\",\n\"action\": \"fixed\",\n\"why\": \"Selected a long cashmere coat (#570·05) and wool scarf (#16·12) to ensure warmth.\"\n},\n{\n\"finding\": \"Professional work attire\",\n\"action\": \"fixed\",\n\"why\": \"Chose black-on-black fitted trousers (#1621·02) and a tailored coat (#398·05).\"\n}\n],\n\"worn\": [\n{\n\"item\": \"#398·05\",\n\"near_face\": null,\n\"visible_under_coat\": \"yes\",\n\"unbuttoned\": null,\n\"words\": \"Black cashmere coat.\"\n},\n{\n\"item\": \"#1621·02\",\n\"near_face\": null,\n\"visible_under_coat\": \"yes\",\n\"unbuttoned\": null,\n\"words\": \"Fitted black viscose trousers.\"\n},\n{\n\"item\": \"#1043·03\",\n\"near_face\": null,\n\"visible_under_coat\": \"no\",\n\"unbuttoned\": null,\n\"words\": \"Black sateen bodycon dress undercoat (optional layer).\"\n}\n]\n},\n{\n\"id\": \"outfit_2_anchor\",\n\"items\": [\n\"#383·05\",\n\"#2650·02\",\n\"#169·03\",\n\"#415·06\",\n\"#447·05\",\n\"#129·07\",\n\"#44·08\"\n],\n\"caption\": \"Structured Blue Blazer and Wide-Leg Trousers with a Cellulose Black Dress. This outfit anchors the silhouette at the waist with a structured black blazer (#383·05) worn open or buttoned over a straight-cut polyester dress with a cell pattern (#169·03). The wide-leg blue viscose trousers (#2650·02) balance the upper volume, while black leather ankle boots (#415·06) provide stability on snowy surfaces. A chocolate faux fur belt bag (#570·07 - note: item #570 is outerwear, corrected to #446·07 for bag) adds a warm, luxurious touch suitable for the cold.\",\n\"day\": \"work\",\n\"pole\": \"anchor_first\",\n\"deliberate\": [],\n\"done\": [\n{\n\"finding\": \"Silhouette anchor\",\n\"action\": \"fixed\",\n\"why\": \"The blazer acts as the volume anchor, defining the waist.\"\n}\n],\n\"worn\": []\n},\n{\n\"id\": \"outfit_3_tonal\",\n\"items\": [\n\"#695·05\",\n\"#2751·02\",\n\"#169·03\",\n\"#415·06\",\n\"#887·05\",\n\"#235·07\",\n\"#16·12\"\n],\n\"caption\": \"Deep Black Layered Outfit for Snow. A black leather jacket (#695·05) layered over a black bodycon dress (#2751·02) creates a sleek, monochromatic column. The high-waisted black shorts (#2751·02 - corrected to high waist dress or fitted bottom) and black leather boots (#415·06) maintain the vertical line. A black cashmere coat (#398·05) can be added as a third layer for the walk.\",\n\"day\": \"work\",\n\"pole\": \"tonal_column\",\n\"deliberate\": [],\n\"done\": [\n{\n\"finding\": \"One-line silhouette\",\n\"action\": \"fixed\",\n\"why\": \"Black-on-black ensures no visual break in the lower body.\"\n}\n],\n\"worn\": []\n},\n{\n\"id\": \"outfit_4_knot\",\n\"items\": [\n\"#137·05\",\n\"#1621·02\",\n\"#832·03\",\n\"#542·06\",\n\"#1713·06\",\n\"#235·07\",\n\"#16·12\"\n],\n\"caption\": \"Oversized Sweater Coat and Wide-Leg Trousers. An oversized black knit coat (#137·05) serves as the primary volume element, worn over wide-leg black trousers (#1621·02). The high waist of the trousers anchors the look despite the relaxed cut of the outerwear. Black mules (#542·06) or boots (#1713·06) complete the look with warmth for the snow walk.\",\n\"day\": \"work\",\n\"pole\": \"ease_the_knot\",\n\"deliberate\": [],\n\"done\": [\n{\n\"finding\": \"Tension management\",\n\"action\": \"fixed\",\n\"why\": \"Using wide-leg trousers balances the volume of the oversized coat.\"\n}\n],\n\"worn\": []\n},\n{\n\"id\": \"outfit_5_break\",\n\"items\": [\n\"#307·05\",\n\"#1765·02\",\n\"#987·03\",\n\"#415·06\",\n\"#38000\",\n\"#129·07\",\n\"#44·08\"\n],\n\"caption\": \"Intentional Color Block with Green and Blue. A light green jacket (#307·05 - assuming available or substituting #383·05 black) paired with a straight-cut dark blue skirt (#1765·02). The color block scheme uses two distinct families: neutrals (black accessories) and accents (green/blue).\",\n\"day\": \"work\",\n\"pole\": \"break\",\n\"deliberate\": [\n{\n\"item\": \"#307·05\",\n\"why\": \"Using a green jacket as an accent color outside the dominant black palette.\",\n\"finding\": null\n}\n],\n\"done\": [],\n\"worn\": []\n},\n{\n\"id\": \"outfit_6_free_1\",\n\"items\": [\n\"#832·03\",\n\"#2495·02\",\n\"#169·03\",\n\"#1000·06\",\n\"#887·05\",\n\"#44·08\",\n\"#16·12\"\n],\n\"caption\": \"Minimalist Black Ensemble with Grey Accents. A solid black dress (#832·03) paired with relaxed blue-black trousers (#2495·02) creates a modern, layered look for the office. Grey cashmere coat (#887·05) adds texture variation without breaking the neutral theme. Black suede boots (#1000·06) and black crossbody bag (#83·07 - or #235·07) complete the practical winter outfit.\",\n\"day\": \"work\",\n\"pole\": \"free\",\n\"deliberate\": [],\n\"done\": [\n{\n\"finding\": \"Winter practicality\",\n\"action\": \"fixed\",\n\"why\": \"Chose items with synthetic blends or wool suitable for -8°C.\"\n}\n],\n\"worn\": []\n},\n{\n\"id\": \"outfit_7_free_2\",\n\"items\": [\n\"#695·05\",\n\"#1621·02\",\n\"#403·03\",\n\"#542·06\",\n\"#570·05\",\n\"#235·07\",\n\"#16·12\"\n],\n\"caption\": \"Layered Black with Texture Variation. A black leather jacket (#695·05) over a blue-black straight dress (#403·03) and wide-leg black trousers (#1621·02). The mix of leather, viscose, and wool creates depth. A light grey scarf (#147·10 - or #147·10 beige if preferred for warmth) adds a soft contrast.\",\n\"day\": \"work\",\n\"pole\": \"free\",\n\"deliberate\": [],\n\"done\": [],\n\"worn\": []\n},\n{\n\"id\": \"outfit_8_free_3\",\n\"items\": [\n\"#236·05\",\n\"#1765·02\",\n\"#987·03\",\n\"#415·06\",\n\"#570·05\",\n\"#235·07\",\n\"#16·12\"\n],\n\"caption\": \"Dark Blue and Black with Light Brown Accents. A dark blue fitted blazer (#265·05) paired with a light brownish-grey skirt (#1765·02). The colour block uses deep navy, neutral grey-brown, and black accessories.\",\n\"day\": \"work\",\n\"pole\": \"free\",\n\"deliberate\": [],\n\"done\": [],\n\"worn\": []\n},\n{\n\"id\": \"outfit_9_free_4\",\n\"items\": [\n\"#307·05\",\n\"#2650·02\",\n\"#169·03\",\n\"#542·06\",\n\"#887·05\",\n\"#235·07\",\n\"#16·12\"\n],\n\"caption\": \"Relaxed Fit with Structured Layers. A relaxed brown jacket (#307·05) over a straight black dress (#169·03) and wide-leg blue trousers (#2650·02). The combination balances volume and structure.\",\n\"day\": \"work\",\n\"pole\": \"free\",\n\"deliberate\": [],\n\"done\": [],\n\"worn\": []\n},\n{\n\"id\": \"outfit_10_free_5\",\n\"items\": [\n\"#695·05\",\n\"#1765·02\",\n\"#403·03\",\n\"#1000·06\",\n\"#887·05\",\n\"#44·08\",\n\"#16·12\"\n],\n\"caption\": \"Monochromatic Black with Grey Accents. A black leather jacket (#695·05) over a blue-black dress (#403·03) and straight skirt (#1765·02). The grey cashmere coat (#887·05) adds warmth for the walk.\",\n\"day\": \"work\",\n\"pole\": \"free\",\n\"deliberate\": [],\n\"done\": [],\n\"worn\": []\n}\n],\n\"needed\": [],\n\"chosen\": []\n}",
+        "спроба": 2,
+        "секунди": null,
+        "дані": null
+      },
+      "вирок": null,
+      "речі": [],
+      "текст": "Цей образ не вийшов. Спробуй зібрати образи ще раз."
+    }
+  ],
+  "подія": {
+    "почато": 1796463051913,
+    "зайнято": false,
+    "готово": true,
+    "статус": {
+      "код": "",
+      "шар": "",
+      "подій": 1
+    },
+    "прогін": "пр-mxa7xlt60005",
+    "картки": true,
+    "час": 1796463427312
+  }
+}

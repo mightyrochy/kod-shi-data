@@ -1,0 +1,51 @@
+── ПРОМПТ (2561 симв.) ──
+{"task": {"role": "You read the description of an outfit and list its items as data.", "rules": ["One object per item — garment, shoes, bag, accessory, jewelry — in the order of the description, with its words and hex.", "One item carries one thing — of two alternatives list the first; a note in brackets is not an item.", "Slot \"accessory\" is for an item no other slot fits.", "\"is_outfit\" says whether the description is an outfit: no — when in place of items it has a refusal, a question or a note."], "limits": ["Rely only on the input: do not invent what it does not contain.", "The answer is one JSON object following \"answer_schema\", without explanations and without ```."], "language": "English", "answer": "ITEM_LIST", "answer_schema": {"is_outfit": "yes|no", "items": [{"name": "<what the item is>", "details": "<its cut, length and fabric>", "slot": "top|bottom|dress|set|outerwear|shoes|bag|scarf|headwear|belt|tights|socks|jewelry|earrings|collar_necklace|necklace|brooch|bracelet|ring|glasses|gloves|watch|swimwear|underwear|accessory", "color_hex": "<#rrggbb or null>", "worn": "<true, or false when the description says the outfit goes without it>"}]}, "input": ["\"description\" — the outfit description"]}, "description": "Long wool coat in a structured A-line cut reaching mid-thigh, color #2e302f (charcoal), heavy merino wool with a brushed interior.\nFitted turtleneck sweater in a relaxed boxy fit hitting just below the ribcage, color #d4b896 (warm beige), soft fine-knit cotton and silk blend.\nHigh-rise straight-leg trousers with a clean drape sitting at the natural waist and extending to the ankle bone, color #1a1815 (dark espresso), technical stretch fabric for cold weather mobility.\nChunky lug-sole leather ankle booties wrapping fully around the ankle, color #2e302f (charcoal), waterproof nubuck leather with insulated lining.\nMinimalist gold-plated hoop earrings in medium gauge and a simple solitaire stud necklace in 14k white gold.\n\nThis outfit works by creating a vertical color block that draws the eye upward to her face while keeping the legs visually quiet as requested. The structured A-line coat provides essential warmth against the -8°C snow without restricting her movement during the twenty-minute walk. Neutral tones like charcoal, dark espresso, and warm beige complement her deep brown hair and skin tone, maintaining a conventional office-appropriate look. The combination of technical fabrics in the trousers and insulated boots ensures comfort during active travel in harsh winter conditions."}
+
+── ВІДПОВІДЬ (1329 симв., 5.5 с, HTTP 200) ──
+{
+  "is_outfit": "yes",
+  "items": [
+    {
+      "name": "Long wool coat",
+      "details": "structured A-line cut reaching mid-thigh, heavy merino wool with a brushed interior",
+      "slot": "outerwear",
+      "color_hex": "#2e302f",
+      "worn": true
+    },
+    {
+      "name": "Fitted turtleneck sweater",
+      "details": "relaxed boxy fit hitting just below the ribcage, soft fine-knit cotton and silk blend",
+      "slot": "top",
+      "color_hex": "#d4b896",
+      "worn": true
+    },
+    {
+      "name": "High-rise straight-leg trousers",
+      "details": "clean drape sitting at the natural waist and extending to the ankle bone, technical stretch fabric",
+      "slot": "bottom",
+      "color_hex": "#1a1815",
+      "worn": true
+    },
+    {
+      "name": "Chunky lug-sole leather ankle booties",
+      "details": "wrapping fully around the ankle, waterproof nubuck leather with insulated lining",
+      "slot": "shoes",
+      "color_hex": "#2e302f",
+      "worn": true
+    },
+    {
+      "name": "Minimalist gold-plated hoop earrings",
+      "details": "medium gauge",
+      "slot": "earrings",
+      "color_hex": null,
+      "worn": true
+    },
+    {
+      "name": "Simple solitaire stud necklace",
+      "details": "14k white gold",
+      "slot": "necklace",
+      "color_hex": null,
+      "worn": true
+    }
+  ]
+}

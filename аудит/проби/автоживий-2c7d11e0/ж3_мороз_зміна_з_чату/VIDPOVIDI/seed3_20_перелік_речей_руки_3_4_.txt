@@ -1,0 +1,43 @@
+── ПРОМПТ (3883 симв.) ──
+{"task": {"role": "You are a personal stylist. Put together one outfit for her case.", "rules": ["Choose exactly one different item for replacement.slot, considering the entire fixed outfit and replacement.her_request when it is given. Return only that item, never a rebuilt outfit. If no eligible different item exists, or none does what her_request asks, return an empty item list. Do not invent a catalogue item or reuse an item already worn."], "limits": ["Do not name lightness numbers, body measurements or height in numbers, or body-type labels, and do not say you had limits.", "The answer is one JSON object following \"answer_schema\", without explanations and without ```."], "language": "English", "answer": "ITEM_LIST", "answer_schema": {"is_outfit": "yes|no", "items": [{"name": "<what the item is>", "details": "<its cut, length and fabric>", "slot": "top|bottom|dress|set|outerwear|shoes|bag|scarf|headwear|belt|tights|socks|jewelry|earrings|collar_necklace|necklace|brooch|bracelet|ring|glasses|gloves|watch|swimwear|underwear|accessory", "color_hex": "<#rrggbb or null>", "own": "<id from her_items or null>", "worn": "<true, or false when the description says the outfit goes without it>"}]}, "input": ["\"case\" — her case: the occasion, where and when, the weather, the dress code, her wishes and refusals — as codes, her own words as quotes; do not take an item that goes against her refusals or her words", "\"requirements\" — what she asked for; meet every point", "\"replacement\" — one rejected item, the unchanged items of her outfit and, when she said it, her request about this item in her own words (her_request); replace only the rejected item with an item of kind «slot» (another kind than the rejected item's only when her request asks for it); when her_request is given, the new item does what it asks; fit the choice to every unchanged item; leave all other items unchanged; do not return the rejected item"]}, "case": "робота, офіс", "requirements": "на роботу в офіс, йду пішки 20 хвилин, надворі мінус вісім і сніг\nхочу сукню замість штанів у цьому образі", "replacement": {"slot": "bottom", "rejected": {"n": null, "details": ["s", "u", "b", "t", "l", "e", " ", "A", "-", "l", "i", "n", "e", " ", "f", "l", "a", "r", "e", ",", " ", "m", "i", "d", "-", "t", "h", "i", "g", "h", " ", "l", "e", "n", "g", "t", "h", ",", " ", "s", "t", "r", "u", "c", "t", "u", "r", "e", "d", " ", "t", "w", "e", "e", "d", " ", "f", "a", "b", "r", "i", "c"], "hex": "#000000", "family": "neutral_achromatic", "kind": "bottom"}, "fixed_outfit": [{"n": null, "details": ["s", "t", "r", "a", "i", "g", "h", "t", " ", "c", "u", "t", ",", " ", "k", "n", "e", "e", "-", "l", "e", "n", "g", "t", "h", ",", " ", "h", "e", "a", "v", "y", " ", "w", "a", "t", "e", "r", "-", "r", "e", "s", "i", "s", "t", "a", "n", "t", " ", "w", "o", "o", "l", " ", "b", "l", "e", "n", "d"], "hex": "#36454F", "family": "neutral_cool", "kind": "outerwear"}, {"n": null, "details": ["c", "r", "o", "p", "p", "e", "d", " ", "j", "u", "s", "t", " ", "a", "b", "o", "v", "e", " ", "t", "h", "e", " ", "w", "a", "i", "s", "t", "l", "i", "n", "e", ",", " ", "s", "o", "f", "t", " ", "c", "a", "s", "h", "m", "e", "r", "e", "-", "m", "i", "x"], "hex": "#FFFFF0", "family": "neutral_warm", "kind": "top"}, {"n": null, "details": ["l", "o", "w", " ", "b", "l", "o", "c", "k", " ", "h", "e", "e", "l", ",", " ", "d", "e", "e", "p", " ", "t", "r", "e", "a", "d", ",", " ", "m", "i", "d", "-", "c", "a", "l", "f", " ", "h", "e", "i", "g", "h", "t"], "hex": "#1C1C1C", "family": "neutral_achromatic", "kind": "shoes"}, {"n": null, "details": ["m", "e", "d", "i", "u", "m", " ", "t", "h", "i", "c", "k", "n", "e", "s", "s", ",", " ", "p", "o", "l", "i", "s", "h", "e", "d", " ", "b", "r", "a", "s", "s"], "hex": "#B5A642", "kind": "accessory"}], "her_request": "хочу сукню замість штанів у цьому образі"}}
+
+── ВІДПОВІДЬ (826 симв., 56.6 с, HTTP 200) ──
+{
+"answer_schema": {
+"is_outfit": "yes",
+"items": [
+{
+"name": "straight cut, knee-length, heavy water-resistant wool blend",
+"details": "straight cut, knee-length, heavy water-resistant wool blend",
+"slot": "top",
+"color_hex": "#36454F",
+"own": null,
+"worn": false
+},
+{
+"name": "cropped just above the waistline, soft cashmere-mix",
+"details": "cropped just above the waistline, soft cashmere-mix",
+"slot": "top",
+"color_hex": "#FFFFF0",
+"own": null,
+"worn": false
+},
+{
+"name": "low block heel, deep tread, mid-calf height",
+"details": "low block heel, deep tread, mid-calf height",
+"slot": "shoes",
+"color_hex": "#1C1C1C",
+"own": null,
+"worn": false
+},
+{
+"name": "medium thickness, polished brass",
+"details": "medium thickness, polished brass",
+"slot": "accessory",
+"color_hex": "#B5A642",
+"own": null,
+"worn": false
+}
+]
+}
+}
