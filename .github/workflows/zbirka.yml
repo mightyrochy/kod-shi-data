@@ -852,11 +852,8 @@ jobs:
           node аудит/проби/перевірити_храповик.js
           node аудит/проби/перевірити_підсумок_відтворення.js
           node аудит/проби/перевірити_нову_базу.js
-          node аудит/проби/перевірити_живий_після_злиття.js
       - name: записані сцени через продукт
         env:
-          ZLYTTIA_ZLYTI: ${{ inputs.zlyti }}
-          ZLYTTIA_TOKEN: ${{ inputs.pislia && github.token || '' }}
           NODE_PATH: джерела/node_modules
           REPLAY_BASE_BUILD: ${{ runner.temp }}/main-pokaz
           REPLAY_BASE_ROOT: ${{ github.workspace }}/main-replay
@@ -866,7 +863,7 @@ jobs:
           node аудит/проби/приймання_записів.js "${RUNNER_TEMP}/pokaz" "${RUNNER_TEMP}/pyodide" \
             "${RUNNER_TEMP}/replay" ${{ matrix.chastyna }} 2
           if [ "$REPLAY_PRODUCT" = true ]; then
-            GITHUB_TOKEN="${{ github.event_name == 'push' && github.token || '' }}${ZLYTTIA_TOKEN}" node аудит/проби/живий_після_CI.js "${RUNNER_TEMP}/replay"
+            node аудит/проби/живий_після_CI.js "${RUNNER_TEMP}/replay"
           fi
       - name: докази всіх сцен, зокрема невдалих
         if: always()
@@ -1084,11 +1081,8 @@ jobs:
         with:
           node-version: '22'
 
-      - name: погодження живого прогону після злиття
+      - name: записані сцени без регресу після злиття
         if: needs.zminy.outputs.perevirenyi_run != ''
-        env:
-          ZLYTTIA_ZLYTI: ${{ inputs.zlyti }}
-          GITHUB_TOKEN: ${{ github.token }}
         run: |
           for chastyna in 0 1; do
             node аудит/проби/живий_після_CI.js "${RUNNER_TEMP}/perevirene/replay-$chastyna"
