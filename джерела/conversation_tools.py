@@ -180,32 +180,29 @@ import силует_крої as _СК
         "показ": "картка під реплікою: плитки «Усіх образів» — мініатюра, номер, дата й випадок, останній вердикт",
         "функція": "відкритиОбразБібліотекиП",
     },
-    # ЗМІНА ОБРАЗУ НА ЕКРАНІ (наряд Розмова-діє-на-образ): «заміни черевики на…», «хочу сукню замість штанів у цьому
-    # образі» — та сама заміна однієї речі, що й кнопка «Замінити» на картці (`замінитиРічП`), з її словами для
-    # стилістки й видом нової речі, коли вона просить інший. Решта речей і решта образів лишаються.
+    # Кнопка й розмова ведуть через ту саму дію над образом перед нею.
     "change_look": {
-        "робить": "замінити одну річ образу на екрані, як кнопка «Замінити» на картці, її словами про цю річ; решта "
-                  "речей і решта образів лишаються",
-        "для_моделі": "replaces one item of a look on her screen, as she asks; the rest of that look and the other "
-                      "looks stay",
-        "коли": "she asks to change, swap or replace something in a look she sees (not her day: words about her "
-                "day are case facts)",
+        "робить": "замінити або прибрати одну річ образу на екрані; решта речей і решта образів лишаються",
+        "для_моделі": "replaces or removes one item of a look on her screen; the rest of that look and other looks stay",
+        "коли": "she asks to change, swap, replace or remove an item in a look she sees. Use remove for taking it off "
+                "without a substitute (e.g. «прибери шарф»). Changes about her day are case facts.",
         "вхід": {"type": "object", "additionalProperties": False, "required": ["item", "wish"], "properties": {
             "item": {"type": "string", "minLength": 1,
                      "description": "from looks_on_screen: the item she wants changed (front look unless she names another)"},
             "wish": {"type": "string", "minLength": 1, "maxLength": 300,
-                     "description": "her words about the new item, as she said them"},
+                     "description": "her exact words asking for the change"},
+            "action": {"type": "string", "enum": ["replace", "remove"],
+                       "description": "remove means take the item out with no new item; omit or use replace for a swap"},
             "slot": {"type": "string", "enum": list(_СЛОТИ.КЛЮЧІ),
-                     "description": "kind of the new item only when she asks for another kind (a dress instead of trousers)"}}},
+                     "description": "kind of the new item only when she asks to swap to a different kind"}}},
         "переліки": {"item": "looks_on_screen"},
         "вихід": {"type": "object", "additionalProperties": False, "required": ["done"], "properties": {
-            "done": {"type": "boolean", "description": "чи річ замінено"},
-            "result": {"type": "string", "description": "замінено | нема (іншої речі не знайшлось) | збій"},
+            "done": {"type": "boolean", "description": "чи змінено образ"},
+            "result": {"type": "string", "description": "замінено | прибрано | нема | неповний | збій"},
             "look": {"type": "integer", "description": "номер образу на екрані"},
-            "old": {"type": "string", "description": "назва замінної речі"},
+            "old": {"type": "string", "description": "назва речі, яку вона попросила змінити"},
             "new": {"type": "string", "description": "назва нової речі"}}},
-        "показ": "картка під реплікою: що на що замінено в якому образі; не знайшлось — та сама заява, що після "
-                 "кнопки «Замінити»",
+        "показ": "картка під реплікою з результатом зміни чи причиною відмови",
         "функція": "замінитиРічП",
     },
 }
