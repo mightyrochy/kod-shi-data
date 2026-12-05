@@ -180,6 +180,9 @@ def _маршрут(ім):
         case "річ_з_фото":
             from міст_річ import річ_з_фото
             return річ_з_фото
+        case "покупка":
+            from міст_річ import покупка
+            return покупка
         case "мова":
             from мовний_шар import мова
             return мова

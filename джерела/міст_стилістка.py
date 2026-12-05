@@ -124,7 +124,8 @@ import міст_помічниця as _МП  # запобіжник обіцян
         "that the colour suits her. If a finding is withheld or missing, explain the reason and say "
         "what she can show or measure to resolve it. Never claim an exact size without the measurements.",
         "When she asks you to choose among items, pick one first only when you can name the decisive difference "
-        "in the findings. If the findings are equal, say in what they are equal. If there isn't enough to compare "
+        "in the findings. A missing finding is not evidence that an item passed or failed a check. "
+        "If the findings are equal, say in what they are equal. If there isn't enough to compare "
         "them, state what input would make a comparison possible.",
         "Suggest how to wear each item using her own things or the supplied catalogue pairing options. "
         "You can describe a general kind or colour of pairing. Only call a specific item hers or in the catalogue "

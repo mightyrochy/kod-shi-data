@@ -1994,6 +1994,101 @@ class Купівля_РічВаріант(unittest.TestCase):
         self.assertIn(т, відп["текст"], "місце речі з items заяви знято")
 
 
+class Купівля_Ядро(unittest.TestCase):
+    """Покупка в новому маршруті моста на записаному вході, без виклику моделі.
+
+    Для А назви й номінальні краї п'яти спідниць узято зі сценарію #3578. У Б змінні оздоби задано кодами,
+    окремо для паєток, гладкого блиску і стразів. Заглушка відтворює договір суду, який допрацьовує інша область.
+    """
+    _ДАТА = "2026-11-13"
+    _СПІДНИЦІ = (
+        ("ж-06737", "Спідниця міні на запах", "mid_thigh", "white"),
+        ("ж-06105", "Спідниця олівець з розрізом", "mid_calf", "dark_gray"),
+        ("ж-05634", "Спідниця сатинова лаванда", "mid_calf", "light_purple"),
+        ("ж-05994", "Спідниця плісе чорна", "ankle", "black"),
+        ("ж-11167", "Спідниця помаранчева на затин", "mid_calf", "vivid_orange"),
+    )
+    _ТІЛА = (
+        {"зріст": 160, "обхвати": {"плечі": 92, "груди": 88, "талія": 70, "стегна": 106, "високе_стегно": 92}},
+        {"зріст": 174, "обхвати": {"плечі": 108, "груди": 98, "талія": 78, "стегна": 94, "високе_стегно": 86}},
+    )
+
+    @staticmethod
+    def _запис(код):
+        return {"місце": "низ", "код": {"kind": "skirt", **код}}
+
+    def _суд_запису(self, річ, ситуація, профіль):
+        from ядро.поняття import Вирок, Заява, Збій
+
+        self.assertEqual(річ.код["kind"].значення, "skirt")
+        if річ.ід == "ф5":
+            return Збій("суд_не_відбувся", "суд", "гардероб", "trace_from_purchasing_test")
+        край = "mid_thigh" if профіль["зріст"] == 174 else річ.код["length"].значення
+        заява = Заява("f1", "hem_on_her_body", {"факти": {"level": край, "item_id": річ.ід}},
+                      адресат="картка", речі=(річ.ід,), правило="K-FIT-03")
+        return Вирок(образ=річ.ід, склад=(річ.ід,), версія_ситуації=ситуація.версія, заяви=(заява,),
+                     чекліст={"K-FIT-04": {"стан": "немає_входу", "поле": "waistband_measurements"}})
+
+    def test_фото_проходять_до_стилістки_усі_з_висновками_цього_ходу(self):
+        from unittest.mock import patch
+        from ядро import суд
+
+        кадри = [f"ф{номер}" for номер in range(1, 6)]
+        речі = [{"ід": ф, "кадри": [ф], "слот": "низ", "назва": назва,
+                 "мітки_речі": self._запис({"length": довжина, "colour": колір})}
+                for ф, (_, назва, довжина, колір) in zip(кадри, self._СПІДНИЦІ)]
+        self.assertEqual(len(речі), 5)
+        for мірки in self._ТІЛА:
+            with self.subTest(зріст=мірки["зріст"]), patch.object(
+                    суд, "судити_річ", side_effect=self._суд_запису, create=True) as судити:
+                вихід = виклик("покупка", {"дія": "оцінити", "дата": self._ДАТА, "речі": речі, "кадри": кадри,
+                                          "профіль": {"мірки": мірки}})
+                self.assertEqual(судити.call_count, 5)
+                self.assertEqual([к["ід"] for к in вихід["варіанти"]], кадри)
+                вхід = виклик("стилістка", {"питання": "Хочу купити одну з цих речей. Яку радиш і чому?",
+                                          "покупка": вихід["покупка"]})
+                промпт = json.loads(вхід["промпт"])
+                self.assertEqual(промпт["photos"], [{"photo": н, "items": [н]} for н in range(1, 6)])
+                self.assertEqual([к["id"] for к in промпт["items"]], list(range(1, 6)))
+                факти = [к["findings"][0]["values"] for к in промпт["items"][:4]]
+                self.assertEqual([ф["item_id"] for ф in факти], list(range(1, 5)))
+                self.assertEqual(факти[1]["level"], "mid_calf" if мірки["зріст"] == 160 else "mid_thigh")
+                self.assertEqual(промпт["items"][1]["missing"][0]["input"], "waistband_measurements")
+                self.assertEqual(промпт["items"][4]["missing"][0]["input"], "purchase_assessment")
+                self.assertNotIn("trace_from_purchasing_test", вхід["промпт"])
+
+    def test_пошук_показує_тільки_збіги_за_кодами_і_судить_кожен(self):
+        from unittest.mock import patch
+        from ядро import суд
+
+        каталог = []
+        for (ід, назва, довжина, колір), оздоба in zip(self._СПІДНИЦІ, ("sequins", "sequins", "rhinestones", "none", "unknown")):
+            код = {"length": довжина, "colour": колір, "trim": оздоба, "shine": "sparkly"}
+            каталог.append({"id": f"{ід}@shop.example", "назва": назва, "слот": "низ",
+                            "фото": [f"https://shop.example/{ід}.jpg"], "мітки_речі": self._запис(код)})
+        запити = (
+            ({"item_type": "skirt", "trim": "sequins"}, [0, 1]),
+            ({"item_type": "skirt", "colour": "black", "length": "ankle"}, [3]),
+            ({"item_type": "skirt", "colour": "vivid_orange"}, [4]),
+            ({"item_type": "skirt", "trim": "rhinestones"}, [2]),
+            ({"item_type": "skirt", "trim": "sequins", "colour": "black"}, []),
+        )
+        for опис, очікувані in запити:
+            with self.subTest(опис=опис), patch.object(
+                    суд, "судити_річ", side_effect=self._суд_запису, create=True) as судити:
+                вихід = виклик("покупка", {"дія": "пошук", "дата": self._ДАТА, "каталог": каталог, "опис": опис,
+                                          "профіль": {"мірки": self._ТІЛА[0]}})
+                self.assertEqual([в["ід"] for в in вихід["варіанти"]], [каталог[і]["id"] for і in очікувані])
+                self.assertEqual([в["фото"] for в in вихід["варіанти"]], [каталог[і]["фото"] for і in очікувані])
+                self.assertEqual(судити.call_count, len(очікувані))
+                дані = вихід["покупка"]
+                self.assertEqual(len(дані["items"]), len(очікувані))
+                self.assertEqual(дані["search"]["result"], "catalogue_variants_found" if очікувані else "catalogue_has_none")
+                self.assertNotIn("shop.example", json.dumps(дані))
+                if "trim" in опис:
+                    self.assertEqual(вихід["без_коду"], {"trim": 1})
+
+
 class Е2_НевідомеНаКартціОцінки(unittest.TestCase):
     """Утримана клітинка має видимий рядок під «Чого я не знаю» після одного повтору."""
 
