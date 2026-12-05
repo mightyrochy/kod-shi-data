@@ -307,7 +307,6 @@ class Пул(_Поняття):
     бюджет: object = НЕВІДОМО
     записи: dict = field(default_factory=dict)
     обовʼязкові: tuple = ()
-    межі_слотів: dict = field(default_factory=dict)
     невідомі_межі: tuple = ()
     # Вид, якого день вимагає, а придатної на цей день речі в каталозі нема (`ядро.придатність`): обов'язковим не
     # стає, складачка дізнається про нього наперед полем запиту `needed`.
@@ -353,10 +352,16 @@ class Образ(_Поняття):
     попередник: str = None
     номер: str = None
     носіння: tuple = ()
+    додатки: tuple | None = field(default=None, metadata={"пропустити_none": True})
+    запити_доповнень: tuple | None = field(default=None, metadata={"пропустити_none": True})
 
     def __post_init__(self):
         _версія("Образ", self.версія_ситуації)
         object.__setattr__(self, "речі", tuple(MappingProxyType(dict(річ)) for річ in self.речі))
+        if self.додатки is not None:
+            object.__setattr__(self, "додатки", tuple(MappingProxyType(dict(річ)) for річ in self.додатки))
+        if self.запити_доповнень is not None:
+            object.__setattr__(self, "запити_доповнень", tuple(MappingProxyType(dict(річ)) for річ in self.запити_доповнень))
 
 
 @dataclass(frozen=True)
