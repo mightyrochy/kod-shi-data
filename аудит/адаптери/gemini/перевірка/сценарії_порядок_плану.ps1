@@ -163,6 +163,37 @@ try {
             $runText -cmatch "(?s)'NO_TASK_FILE'; return \}\s*\r?\n\s*\`$condRefusal = Get-CondLaneRefusal .*?\`$status\.code = \`$condRefusal; return \}\s*\r?\n\s*\`$taskText" -and
             $runText -cmatch "S1_NOT_CLAUDE = '" -and [string]$script:RunCodes['S1_NOT_CLAUDE'] -cmatch '^умова s1')
     }
+    Scenario '6 відповіді хмари на питання режиму «функція»' {
+        $scene = 'ж1_палітра_й_образи_з_розмови'
+        $script:PlanPulls = @($script:Merged | ForEach-Object {
+            $pull = $_.PSObject.Copy()
+            $pull.body = "ЖИВИЙ ПІСЛЯ: $scene — чи є $($pull.number)? → функція → ДО → відповідь"
+            $pull
+        })
+        $name = 'Тестовий-прогін-хмара-відповіді'
+        $dir = "$repo/аудит/проби/$name"
+        [void][IO.Directory]::CreateDirectory($dir)
+        [IO.File]::WriteAllText("$dir/ЗВІТ.md", @"
+ПЕРЕВІРЕНО ЗБІРКУ: $($merges[104])
+
+## У хмарі
+
+| # | PR · сцена | питання | відповідь |
+|---|---|---|---|
+| 1 | #101 · $scene | чи є 101? | **так** |
+| 2 | #102 · $scene | чи є 102? | **ні** — видима причина |
+| 3 | $scene | чи є #103? | так |
+| 4 | #104 · $scene | чи є 104? | |
+| 5 | #105 · $scene | чи є 105? | так |
+"@, $utf)
+        $head = Repo-Commit '2026-11-02T04:00:00Z' 'Відповіді хмари'
+        $plan = ConvertFrom-Json (Get-AutoLivePlan $head)
+        $cloudQuestions = @(Get-JsonProp $plan.cloud $scene | ForEach-Object { Get-JsonProp $_ 'pr' } | Sort-Object)
+        $heldQuestions = @(Get-JsonProp $plan.held $scene | ForEach-Object { Get-JsonProp $_ 'pr' } | Sort-Object)
+        Check '6 «так» і «ні» зараховано у ran і held' ((Get-JsonProp $plan.ran $name) -eq 2 -and ($heldQuestions -join ',') -ceq '101,102')
+        Check '6 без номера, без відповіді й зі злиттям після збірки — у cloud' (($cloudQuestions -join ',') -ceq '103,104,105')
+        Check '6 явний режим «функція» веде в cloud, хоч у реєстрі сцена має режим «розмова»' (-not @($plan.scenes.PSObject.Properties).Count)
+    }
 } finally {
     if ((Split-Path -Parent $tmp) -eq [IO.Path]::GetTempPath().TrimEnd('\', '/') -and (Split-Path -Leaf $tmp) -cmatch '^poriadok-planu-[0-9a-f]{32}$') { Remove-Item -LiteralPath $tmp -Recurse -Force }
 }

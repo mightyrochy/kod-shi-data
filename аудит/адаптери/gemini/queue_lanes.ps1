@@ -2266,7 +2266,9 @@ function Get-LiveAfterLines([string]$Body, $Registry) {
                 } elseif (-not $question) {
                     $item.error = 'порожнє питання після « — »'
                 } else {
-                    $item.id = $id; $item.question = $question; $item.mode = [string]$Registry[$id]
+                    $fields = $question.Split([char]0x2192)
+                    $item.id = $id; $item.question = $question
+                    $item.mode = if ($fields.Count -gt 1) { $fields[1].Trim() } else { [string]$Registry[$id] }
                 }
             }
         }
@@ -2509,21 +2511,35 @@ function Get-AutoPlanBoundary($Reports, $History, $Read, $Cache) {
     @{sha=$checked.sha; pr=$checked.pr; carry=$carry; bound=$bound}
 }
 
+function Get-AutoCloudAnswers([string]$Text) {
+    <# Читає збірку та відповіді таблиці «У хмарі» з хмарного ЗВІТ.md. #>
+    $builds = [regex]::Matches($Text, '(?m)^ПЕРЕВІРЕНО ЗБІРКУ: ([0-9a-f]{40})\r?$')
+    $section = [regex]::Match($Text, '(?ms)^##[ \t]+У хмарі[ \t]*\r?\n(.*?)(?=^#{1,6}[ \t]|\z)')
+    if ($builds.Count -ne 1 -or -not $section.Success) { return }
+    $row = '(?m)^\|[ \t]*[0-9]+[ \t]*\|[ \t]*#([1-9][0-9]*)[ \t]+·[ \t]+([^\s|]+)[ \t]*\|' +
+        '[ \t]*((?:\\\||[^|\r\n])*?)[ \t]*\|[ \t]*(?:\*\*(?:так|ні)\*\*|так|ні)' +
+        '(?:[ \t]+—[ \t]+[^|\r\n]+)?[ \t]*\|[ \t]*\r?$'
+    foreach ($answer in [regex]::Matches($section.Groups[1].Value, $row)) {
+        $scene = $answer.Groups[2].Value
+        if ($scene -cmatch '^[\p{L}\p{Nd}_-]+$') {
+            @{key=($answer.Groups[1].Value + '|' + $scene); sha=$builds[0].Groups[1].Value; question=$answer.Groups[3].Value}
+        }
+    }
+}
+
 function Get-AutoRanPairs($Reports, [datetimeoffset]$Since, [string]$Tree = '') {
-    <# Питання (PR, сцена), які звіти автоживого й Е1 і хмарні прогони справді прогнали, — за записами приладів, а не за
-    рядком `ПЕРЕВІРЕНО ЗБІРКУ`: його агент ставить лише після всього плану, і план, де хоч одне питання не виконується
-    (режим, який прилад відхиляє, сцена «у хмарі», обрив стенда), не звужував жоден прогін.
+    <# Питання (PR, сцена), які звіти автоживого й Е1 і хмарні прогони справді прогнали.
     Пара прогнана, коли вона є в `ПЛАН.json` прогону (`аудит/проби/<наряд>/`), журнал `done.txt` не має відмови цієї
     сцени чи цього питання, а запис сцени завершено так, як його бере за базу `нова_база.js`:
     `результат.json` з rc 0 чи 1 і SHA живого коду, `повтор.json`, `лог.txt`, `знімки/доказ.json`, `VIDPOVIDI/обмін`.
     Запис — у теці наряду або перенесений `нова_база.js` у `аудит/проби/нічні/` (`походження.json` називає теку запису).
     Звіти автоживого й Е1 читаються з голови звіту; звіт, створений раніше за межу плану (мінус запас годинників),
     злиттів після неї не містить — не читається. Хмарний прогін (`аудит/проби/Тестовий-прогін-хмара-*`) — документ,
-    злитий у `main`: його теки читаються з дерева $Tree (збірка плану), ідентифікатор прогону — назва теки.
-    Повертає «PR|сцена» → список @{sha; report; folder (тека прогону); question (питання з його `ПЛАН.json`)}; що злиття
-    PR — предок SHA запису, перевіряє план, а чи не дала оцінка прогону «не виміряно» — Get-AutoEvalUnanswered. Нема голови, плану,
-    журналу чи завершеного запису, журнал не розбирається — пари не прогнані: непрогнане лишається в плані. #>
-    $ran = @{}
+    злитий у `main`: його теки читаються з дерева $Tree (збірка плану), ідентифікатор прогону — назва теки. Для «функції»
+    джерело — відповідь «так» або «ні» у розділі «У хмарі» хмарного `ЗВІТ.md`.
+    Повертає пари `PR|сцена` зі списками доказів (sha, report, folder, question, для відповіді хмари ще cloudAnswer).
+    Предка SHA перевіряє план, а чи дала оцінка запису «не виміряно» — Get-AutoEvalUnanswered. #>
+    $ran = [hashtable]::new([StringComparer]::Ordinal)
     $runs = @()
     foreach ($report in @($Reports)) {
         if ([string]$report.head.ref -cnotmatch '^(?:gemini|claude|codex)/(автоживий-[0-9a-f]{40}|Е1-нічний-живий-[0-9]{8})$') { continue }
@@ -2540,11 +2556,23 @@ function Get-AutoRanPairs($Reports, [datetimeoffset]$Since, [string]$Tree = '') 
     if ($Tree -cmatch '^[0-9a-f]{40}$') {
         foreach ($path in ((Invoke-Git @('ls-tree','-d','--name-only',$Tree,'--','аудит/проби/') -AllowFail).Out -split "`n")) {
             $path = $path.TrimEnd("`r")
-            if ($path -cmatch '^аудит/проби/(Тестовий-прогін-хмара-[\w-]+)$') { $runs += @(@{head=$Tree; dir=$path; id=$Matches[1]}) }
+            if ($path -cmatch '^аудит/проби/(Тестовий-прогін-хмара-[\w-]+)$') {
+                $runs += @(@{head=$Tree; dir=$path; id=$Matches[1]; cloud=$true})
+            }
         }
     }
     foreach ($run in $runs) {
         $head = $run.head; $dir = $run.dir
+        if ($run['cloud']) {
+            $reportText = Invoke-Git @('show', "${head}:$dir/ЗВІТ.md") -AllowFail
+            if ($reportText.Code -eq 0) {
+                foreach ($answer in (Get-AutoCloudAnswers $reportText.Out)) {
+                    $key = $answer.key
+                    if (-not $ran.ContainsKey($key)) { $ran[$key] = @() }
+                    $ran[$key] += @(@{sha=$answer.sha;report=$run.id;folder=$run.id;question=$answer.question;cloudAnswer=$true})
+                }
+            }
+        }
         $planText = Invoke-Git @('show', "${head}:$dir/ПЛАН.json") -AllowFail
         $doneText = Invoke-Git @('show', "${head}:$dir/done.txt") -AllowFail
         if ($planText.Code -ne 0 -or $doneText.Code -ne 0) { continue }
@@ -2825,7 +2853,10 @@ function Get-AutoLivePlan {
         if (-not $history.ContainsKey($merge)) { continue }
         $underBound = $covered.ContainsKey($merge)
         foreach ($item in @($pr.found)) {
-            if ($underBound -and -not ($checkedDir -and -not $item.error -and $unanswered.ContainsKey("$checkedDir|$($pr.number)|$($item.id)"))) {
+            # «Функція» потребує явної відповіді хмари навіть під межею перевіреної збірки ноутбука.
+            $inCloud = $item.mode -cmatch '^функція'
+            if ($underBound -and -not $inCloud -and
+                -not ($checkedDir -and -not $item.error -and $unanswered.ContainsKey("$checkedDir|$($pr.number)|$($item.id)"))) {
                 if (-not $item.error -and $checkedPairs.ContainsKey("$($pr.number)|$($item.id)")) { & $hold $pr.number $item $merge }
                 continue
             }
@@ -2834,15 +2865,14 @@ function Get-AutoLivePlan {
                 $ranBy['зняті_питання.txt'] = 1 + $(if ($ranBy.Contains('зняті_питання.txt')) { $ranBy['зняті_питання.txt'] } else { 0 })
                 continue
             }
-            # Сцена режиму «функція» — код без моделі: її ставить хмарна сесія, не ноутбук.
-            $inCloud = $item.mode -cmatch '^функція'
             $target = if ($inCloud) { $cloud } else { $scenes }
-            # Питання, яке звіт уже прогнав на коді з цим злиттям (завершений запис сцени), план не повторює. Запис, який
-            # оцінка його теки дала «не виміряно», відповіді не дав: прогнаним не рахується, а оцінку пам'ятаємо.
+            # Завершений запис сцени або відповідь хмари на коді з цим злиттям прибирає повтор. Оцінка «не виміряно»
+            # повертає питання, яке мало лише запис сцени.
             $by = ''
             $byFolder = ''
             $open = $null
-            foreach ($run in @($ranPairs["$($pr.number)|$($item.id)"] | Where-Object { $_ -and -not $inCloud })) {
+            foreach ($run in @($ranPairs["$($pr.number)|$($item.id)"] | Where-Object { $_ })) {
+                if ([bool]$run['cloudAnswer'] -ne $inCloud) { continue }
                 if (-not $codeHistory.ContainsKey($run.sha)) {
                     $codeHistory[$run.sha] = New-Object 'System.Collections.Generic.HashSet[string]' ([StringComparer]::Ordinal)
                     $list = Invoke-Git @('rev-list',$run.sha,'--') -AllowFail
@@ -2850,7 +2880,7 @@ function Get-AutoLivePlan {
                 }
                 if (-not $codeHistory[$run.sha].Contains($merge)) { continue }
                 $evalKey = "$($run.folder)|$($pr.number)|$($item.id)"
-                if ($unanswered.ContainsKey($evalKey)) {
+                if (-not $inCloud -and $unanswered.ContainsKey($evalKey)) {
                     if (-not $open -and [string]$run.question -ceq $item.question) { $open = $unanswered[$evalKey] }
                     continue
                 }
