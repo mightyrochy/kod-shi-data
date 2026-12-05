@@ -344,6 +344,34 @@ class ВзуттяЗапису(unittest.TestCase):
                                  {"ж-08779@favoriteshoes.com.ua": "shoes_not_warm",
                                   "ж-10181@kasandra.ua": "shoes_not_warm"})
 
+    def test_мокра_дорога_і_вид_запису_міняють_добір_взуття(self):
+        """У мороз зі снігом замша без захисту відпадає, без снігу — лишається; смугу взуття каже вид запису (п.23)."""
+        from pathlib import Path
+
+        from ядро import пул
+        from ядро.поняття import Ситуація
+        from ядро.тести.тест_н2 import _запис
+
+        шлях = Path(__file__).with_name("фікстури") / "волога_взуття_мороз.json"
+        вхід = json.loads(шлях.read_text(encoding="utf-8"))
+        каталог = [_запис(ід, "взуття", тип=тип, фото=["https://example.org/boots.jpg"], мітки_речі=вхід["речі"][ід])
+                   for ід, тип in вхід["типи"].items()]
+        поза_смугою = {"ж-08939@vittorossi.ua": "shoes_off_temperature",
+                       "ж-09826@cultboutique.com.ua": "shoes_off_temperature"}
+        очікуване = {
+            "none": (["ж-08704@emmeliedelage.com", "ж-09876@emmeliedelage.com", "ж-09208@favoriteshoes.com.ua"],
+                     поза_смугою),
+            "snow": (["ж-09876@emmeliedelage.com", "ж-09208@favoriteshoes.com.ua"],
+                     поза_смугою | {"ж-08704@emmeliedelage.com": "shoes_pile_wet"}),
+        }
+        for опади, (речі, відкинуто) in очікуване.items():
+            with self.subTest(опади=опади):
+                день = Ситуація(1, {"смуга_погоди": Факт("frost", "її_слова", "мороз"),
+                                    "опади": Факт(опади, "її_слова", опади)})
+                добір = пул.зібрати(день, 1, 17, каталог)
+                self.assertEqual(sorted(р["ід"] for р in добір.речі), sorted(речі))
+                self.assertEqual({р["ід"]: р["причина"] for р in добір.відкинуто}, відкинуто)
+
 
 if __name__ == "__main__":
     unittest.main()

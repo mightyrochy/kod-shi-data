@@ -1,0 +1,52 @@
+FF.
+======================================================================
+FAIL: test_мокра_дорога_і_вид_запису_міняють_добір_взуття (ядро.тести.тест_запис_речі.ВзуттяЗапису.test_мокра_дорога_і_вид_запису_міняють_добір_взуття) (опади='none')
+У мороз зі снігом замша без захисту відпадає, без снігу — лишається; смугу взуття каже вид запису (п.23).
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/user/kod-shi-data/джерела/ядро/тести/тест_запис_речі.py", line 372, in test_мокра_дорога_і_вид_запису_міняють_добір_взуття
+    self.assertEqual(sorted(р["ід"] for р in добір.речі), sorted(речі))
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Lists differ: ['ж-0[24 chars] 'ж-08939@vittorossi.ua', 'ж-09208@favoritesho[35 chars]com'] != ['ж-0[24 chars] 'ж-09208@favoriteshoes.com.ua', 'ж-09876@emmeliedelage.com']
+
+First differing element 1:
+'ж-08939@vittorossi.ua'
+'ж-09208@favoriteshoes.com.ua'
+
+First list contains 1 additional elements.
+First extra element 3:
+'ж-09876@emmeliedelage.com'
+
+  ['ж-08704@emmeliedelage.com',
+-  'ж-08939@vittorossi.ua',
+   'ж-09208@favoriteshoes.com.ua',
+   'ж-09876@emmeliedelage.com']
+
+======================================================================
+FAIL: test_мокра_дорога_і_вид_запису_міняють_добір_взуття (ядро.тести.тест_запис_речі.ВзуттяЗапису.test_мокра_дорога_і_вид_запису_міняють_добір_взуття) (опади='snow')
+У мороз зі снігом замша без захисту відпадає, без снігу — лишається; смугу взуття каже вид запису (п.23).
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/user/kod-shi-data/джерела/ядро/тести/тест_запис_речі.py", line 372, in test_мокра_дорога_і_вид_запису_міняють_добір_взуття
+    self.assertEqual(sorted(р["ід"] for р in добір.речі), sorted(речі))
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Lists differ: ['ж-08704@emmeliedelage.com', 'ж-08939@vittoro[64 chars]com'] != ['ж-09208@favoriteshoes.com.ua', 'ж-09876@emmeliedelage.com']
+
+First differing element 0:
+'ж-08704@emmeliedelage.com'
+'ж-09208@favoriteshoes.com.ua'
+
+First list contains 2 additional elements.
+First extra element 2:
+'ж-09208@favoriteshoes.com.ua'
+
++ ['ж-09208@favoriteshoes.com.ua', 'ж-09876@emmeliedelage.com']
+- ['ж-08704@emmeliedelage.com',
+-  'ж-08939@vittorossi.ua',
+-  'ж-09208@favoriteshoes.com.ua',
+-  'ж-09876@emmeliedelage.com']
+
+----------------------------------------------------------------------
+Ran 2 tests in 0.178s
+
+FAILED (failures=2)
