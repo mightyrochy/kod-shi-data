@@ -3203,6 +3203,41 @@ async function тестМоїхОбразівП(){
         && !тіла[3].response_format && записи.length === 2 && записи.every(з => з.складання_за_схемою),
         [тіла.map(т => т.response_format?.type), записи.length]);
     }
+    {
+      const тіла = [], старийFetch = w.fetch;
+      w.fetch = async (_адреса, з) => {
+        тіла.push(JSON.parse(з.body));
+        return {ok: true, status: 200, headers: {get: () => null, forEach() {}},
+          json: async () => ({content: [{type: 'text', text: '{}'}], stop_reason: 'end_turn'})};
+      };
+      try {
+        await w.eval(`(async () => {
+          const адреса = МІСТ_П.адреса, хеш = location.hash;
+          const виклик = (вид, name) => відповідьМоделіЯдруП({вид, модель: {max_tokens: 100,
+            messages: [{content: '{}'}], response_format: {type: 'json_schema', json_schema: {name}}}});
+          try {
+            МІСТ_П.адреса = location.origin + '/міст';
+            history.replaceState(null, '', '#схема_складання=1');
+            await виклик('складання', 'outfit_assembly');
+            await виклик('ремонт', 'outfit_repair');
+            await виклик('вибір', 'outfit_choice');
+            history.replaceState(null, '', '#');
+            await виклик('складання', 'outfit_assembly');
+            await виклик('розмова', 'situation_v1');
+            history.replaceState(null, '', '#схема_складання=1');
+            МІСТ_П.адреса = 'https://example.org/міст';
+            await виклик('складання', 'outfit_assembly');
+            await виклик('вибір', 'outfit_choice');
+          } finally {
+            МІСТ_П.адреса = адреса;
+            history.replaceState(null, '', хеш || '#');
+          }
+        })()`);
+      } finally { w.fetch = старийFetch; }
+      const назви = тіла.map(т => т.response_format?.json_schema?.name || null);
+      тест('ядро везе схеми рук лише локальному декодеру з перемикачем, розмова зберігає свій шлях',
+        JSON.stringify(назви) === '["outfit_assembly","outfit_repair","outfit_choice",null,"situation_v1",null,null]', назви);
+    }
     /* 5. `модельП` міряє ДО дзвінка: заглушка дістає вже вміщене тіло */
     let пішло = null;
     w._заглушкаДзвінка = async повідомлення => {
