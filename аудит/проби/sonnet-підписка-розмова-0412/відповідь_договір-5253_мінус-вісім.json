@@ -1,0 +1,52 @@
+{
+ "reply": "Зрозуміла: на вулиці мінус вісім, а до офісу ти йдеш пішки.",
+ "need": "case",
+ "facts": {
+  "temperature_c": {
+   "value": -8,
+   "quote": "мінус вісім"
+  },
+  "weather_band": {
+   "value": "frost",
+   "quote": "мінус вісім"
+  },
+  "occasion": {
+   "value": "work",
+   "quote": "до офісу",
+   "derived": true
+  },
+  "formality": {
+   "value": "neat",
+   "quote": "до офісу",
+   "derived": true
+  },
+  "movement": {
+   "value": "walk",
+   "quote": "пішки",
+   "derived": true
+  }
+ },
+ "stages": [
+  {
+   "place": "office",
+   "quote": "до офісу"
+  }
+ ],
+ "story": [
+  {
+   "text": "It is minus eight degrees outside.",
+   "about": "temperature_c",
+   "quote": "мінус вісім"
+  },
+  {
+   "text": "She is going to the office, so it is a work day.",
+   "about": "occasion",
+   "quote": "до офісу"
+  },
+  {
+   "text": "She gets to the office on foot.",
+   "about": "movement",
+   "quote": "пішки"
+  }
+ ]
+}

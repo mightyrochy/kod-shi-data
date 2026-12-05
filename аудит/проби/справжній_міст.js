@@ -2,18 +2,19 @@
    заглушкою, `MODEL` (LM Studio) чи `ZHYVA` (`claude -p`); тут тіло, яке шле сторінка, іде на `lyusterko-mist` без змін
    і відповідь повертається сторінці як є (з картинками приміряння й заголовками `x-*`). Мережа — через проксі середовища,
    що сам підставляє токен моста; тому транспорт — `curl` (Node без `HTTPS_PROXY` напряму не ходить). Походження
-   мосту — `https://mightyrochy.github.io` (без нього міст відмовляє 403 «походження не в списку»): стенд стоїть на
-   127.0.0.1, а міст чекає запит зі сторінки продукту. Повтору при помилці нема: статус і тіло йдуть сторінці й у журнал. */
+   мосту — `https://mightyrochy.github.io` (без нього міст відмовляє 403 «походження не в списку»): стенд віддає зібрану сторінку з диска
+   за походженням продукту, а міст чекає запит з цього походження. Повтору при помилці нема: статус і тіло йдуть сторінці й у журнал. */
 const {spawn} = require('child_process');
 const fs = require('fs'), os = require('os'), path = require('path');
-const АДРЕСА = process.env.MIST_URL || 'https://lyusterko-mist.mighty-rochy.workers.dev/';
-const ПОХОДЖЕННЯ = 'https://mightyrochy.github.io';
+const ТИПОВА_АДРЕСА_МОСТА = 'https://lyusterko-mist.mighty-rochy.workers.dev/';
+const АДРЕСА = process.env.MIST_URL || ТИПОВА_АДРЕСА_МОСТА;
+const ПОХОДЖЕННЯ_ПРОДУКТУ = 'https://mightyrochy.github.io';
 function черезСправжнійМіст(тіло, держак){
   return new Promise(рез => {
     const тека = fs.mkdtempSync(path.join(os.tmpdir(), 'міст-')), заг = path.join(тека, 'h'), відп = path.join(тека, 'b');
     const т0 = Date.now(), дані = Buffer.from(JSON.stringify(тіло), 'utf8');
     const п = spawn('curl', ['-sS', '-m', '900', '-X', 'POST', АДРЕСА, '-H', 'content-type: application/json',
-      '-H', 'Origin: ' + ПОХОДЖЕННЯ, '--data-binary', '@-', '-D', заг, '-o', відп, '-w', '%{http_code}'],
+      '-H', 'Origin: ' + ПОХОДЖЕННЯ_ПРОДУКТУ, '--data-binary', '@-', '-D', заг, '-o', відп, '-w', '%{http_code}'],
       {stdio: ['pipe', 'pipe', 'pipe']});
     let код = '', помилка = '';
     п.stdout.on('data', д => { код += д; });
@@ -37,4 +38,4 @@ function черезСправжнійМіст(тіло, держак){
     п.stdin.end(дані);
   });
 }
-module.exports = {черезСправжнійМіст};
+module.exports = {ПОХОДЖЕННЯ_ПРОДУКТУ, ТИПОВА_АДРЕСА_МОСТА, черезСправжнійМіст};

@@ -42,6 +42,16 @@ class ПеревіркаПлану(unittest.TestCase):
         self.assertEqual(результат.returncode, 0, результат.stderr)
         self.assertEqual(json.loads(результат.stdout)["DO"], "palitra")
 
+    def test_сцена_з_ходами_після_збирання(self):
+        id_ = "ж3_мороз_зміна_з_чату"
+        результат = self.запуск({id_: [{"pr": 5188, "question": "чи змінився образ? → повне → ДО → краще"}]})
+        self.assertEqual(результат.returncode, 0, результат.stderr)
+        змінні = json.loads(результат.stdout)
+        self.assertEqual((змінні["SCENA"], змінні["DO"]), (id_, "kartky"))
+        листи = json.loads(Path(змінні["ROZMOVA"]).read_text(encoding="utf-8"))
+        self.assertEqual(len(листи), 3)
+        self.assertTrue(all(лист["після_збирання"] and лист["вона"].strip() for лист in листи))
+
     def test_невідомий_режим_відмова_питання(self):
         """Питання з режимом, якого прилад не виконає, — відмова питання з PR і причиною; сцену пише решта її питань,
         а без них — режим реєстру (нічний 05.11: 11 таких питань забрали запис шести сцен)."""
