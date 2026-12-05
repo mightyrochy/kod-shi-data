@@ -200,6 +200,179 @@ class Т17_Рука2(TestCase):
         self.assertIn("мірки.рівні", к2.збій.що)
 
 
+class ДоповненняПісляРемонту(TestCase):
+    def test_суд_після_ремонту_бачить_каталожний_шарф(self):
+        каталог = [
+            _запис("dress", "сукня", тип="сукня"),
+            _запис("boots", "взуття", тип="чоботи"),
+            _запис("coat", "верхній_шар", тип="пуховик"),
+            _запис("scarf", "шарф", тип="шарф_без_уточнення", назва="Вовняний шарф", url="https://example.org/scarf"),
+        ]
+        код = "frost_head_neck_uncovered"
+
+        def відповідь(з):
+            if з["рука"] != 1:
+                return {"збій": {"вид": "тиша", "секунди": 300}}
+            тіло = json.loads(з["модель"]["messages"][0]["content"])
+            вид = з["вид"]
+            if вид == "складання":
+                пул = тіло["pool"]
+                н, слот = (пул["cols"].index(ключ) for ключ in ("n", "kind"))
+                склад = [ряд[н] for ряд in пул["rows"] if ряд[слот] != "scarf"]
+                дані = {"outfits": [{"id": "o1", "items": склад,
+                                     "additions": [{"name": "шарф", "kind": "шарф"}]}]}
+            elif вид == "ремонт":
+                о, = тіло["verdict"]
+                self.assertIn(код, {з["code"] for з in о["findings"]})
+                група, = о["repair_additions"]
+                товар, = група["options"]
+                дані = {"outfits": [{"id": о["id"], "items": о["items"],
+                                     "addition_choices": {група["id"]: товар["n"]}}]}
+            elif вид == "вибір":
+                о, = тіло["verdict"]
+                self.assertEqual(о["additions"][0]["source"], "catalogue")
+                self.assertNotIn(код, {з["code"] for з in о["findings"]})
+                self.assertTrue(any("a1" in з["items"] for з in о["findings"]))
+                дані = {"chosen": о["id"]}
+            else:
+                return _складач(з)
+            return {"текст": json.dumps({"version": "1", **дані}, ensure_ascii=False)}
+
+        відповідь.без_коду = True
+        вхід = обвязка.вхід_с5(каталог=каталог, факти={"подія": "everyday", "смуга_погоди": "deep_frost"})
+        вихід, _ = обвязка.прогнати(протокол, вхід, відповідь)
+        к = _картки(вихід)[1]
+        self.assertIsInstance(к, Картка)
+        self.assertIn("scarf", {р["ід"] for р in к.речі})
+        self.assertNotIn(код, {з["код"] for з in к.заяви_картки})
+        self.assertTrue(any("scarf" in з["речі"] for з in к.заяви_картки))
+
+    def test_повтор_назви_не_прибирає_образ_перед_вибором(self):
+        """Повтор `additions` у ремонті з проходу 03.12 не знімає відповідний образ або підтверджений склад."""
+        каталог = [
+            _запис("ж-1@example.org", "сукня", назва="Сукня", тип="сукня"),
+            _запис("ж-2@example.org", "взуття", назва="Чоботи", тип="чоботи"),
+            _запис("ж-3@example.org", "рукавички", назва="Білі літні рукавички", тип="рукавички",
+                   колір_назва="білий", тканина="бавовна", сезон="літо", url="https://example.org/gloves"),
+        ]
+        колготи = {"name": "щільні колготи", "kind": "колготи"}
+        рукавички = {"name": "чорні зимові рукавички", "kind": "рукавички", "colour": "чорний", "warmth": "зима"}
+
+        def відповідь(з):
+            """Віддає ті самі поля складання й ремонту, що одержали в записі моста."""
+            if з["рука"] != 1:
+                return {"збій": {"вид": "тиша", "секунди": 300}}
+            тіло = json.loads(з["модель"]["messages"][0]["content"])
+            вид = з["вид"]
+            дані = {"version": "1"}
+            if вид == "складання":
+                пул = тіло["pool"]
+                н = пул["cols"].index("n")
+                склад = [р[н] for р in пул["rows"]]
+                дані["outfits"] = [{"id": "o1", "items": склад, "additions": [колготи, рукавички]},
+                                   {"id": "o2", "items": склад}]
+            elif вид == "ремонт":
+                о1, о2 = тіло["verdict"]
+                _, група = о1["repair_additions"]
+                товар, = група["options"]
+                self.assertEqual(товар["name"], "Білі літні рукавички")
+                схема = з["модель"]["response_format"]["json_schema"]["schema"]
+                адреси = схема["properties"]["outfits"]["items"]["properties"]["addition_choices"]
+                self.assertFalse(адреси["additionalProperties"])
+                self.assertEqual(адреси["properties"], {група["id"]: {"type": "string", "enum": [товар["n"]]}})
+                дані["outfits"] = [
+                    {"id": о1["id"], "items": о1["items"], "additions": [{**колготи, "name": "теплі колготки"}],
+                     "addition_choices": {група["id"]: товар["n"]}},
+                    {"id": о2["id"], "items": о2["items"], "reason": "A field outside the schema."},
+                ]
+            elif вид == "вибір":
+                склади = {о["id"]: о for о in тіло["verdict"]}
+                self.assertIn("o1", склади, "Після ремонту образ із названими речами має дійти до вибору.")
+                self.assertEqual({р["name"]: р["source"] for р in склади["o1"]["additions"]},
+                                 {"щільні колготи": "own", "Білі літні рукавички": "catalogue"})
+                дані["chosen"] = "o1"
+            else:
+                названі = {ф["source"]: н for н, ф in тіло["facts"].items() if ф.get("addition")}
+                товар = тіло["facts"][названі["catalogue"]]
+                self.assertEqual({к: товар.get(к) for к in ("label", "item_type", "colour", "fabric", "warmth")},
+                                 {"label": "Білі літні рукавички", "item_type": "рукавички",
+                                  "colour": "білий", "fabric": "бавовна", "warmth": "літо"})
+                своє = тіло["facts"][названі["own"]]
+                self.assertEqual(своє["label"], "щільні колготи")
+                self.assertTrue({"colour", "fabric", "warmth"}.isdisjoint(своє))
+                порада = {"about": list(названі.values()),
+                          "says": f"Вдягни щільні колготи ({названі['own']}) з білими літніми рукавичками ({названі['catalogue']})."}
+                дані = {"text": [порада], "advice": [порада], "names": {}}
+            return {"текст": json.dumps(дані, ensure_ascii=False)}
+
+        відповідь.без_коду = True
+        вхід = обвязка.вхід_с5(каталог=каталог, модель={"мова_картки": "uk"})
+        вихід, журнал = обвязка.прогнати(протокол, вхід, відповідь)
+        self.assertEqual(sum(з["вид"] == "ремонт" and з["рука"] == 1 for з in журнал["запити"]), 1)
+        картка, = (к for к in вихід["картки"] if к["рука"] == 1)
+        власна, = (р for р in картка["речі"] if р.get("власна"))
+        self.assertEqual((власна["назва"], власна["url"]), ("щільні колготи", None))
+        self.assertEqual(len(картка["речі"]), 4)
+        self.assertIn("щільні колготи", картка["речення"]["advice"][0]["says"])
+        self.assertIn("білими літніми рукавичками", картка["речення"]["advice"][0]["says"])
+
+
+class ВідновленняСкладання(TestCase):
+    def _зібрати(self, зі_спроби):
+        """Відтворює вади запису #5239: чужий номер і зайве поле в образі."""
+        def відповісти(з):
+            штатна = _складач(з)
+            if з["вид"] != "складання" or з["рука"] not in (1, 2):
+                return штатна
+            тіло = json.loads(з["модель"]["messages"][0]["content"])
+            дані = json.loads(штатна["текст"])
+            образ, = дані["outfits"]
+            пул = тіло["pool"]
+            н, вид = (пул["cols"].index(к) for к in ("n", "kind"))
+            види = {р[н]: р[вид] for р in пул["rows"]}
+            без_взуття = [н for н in образ["items"] if види[н] != "shoes"]
+            вади = [
+                {"id": "incomplete", "items": без_взуття},
+                {"id": "outside", "items": [*образ["items"], "#999999·06"]},
+                {"id": "extra-field", "items": образ["items"], "reason": "A field outside the schema."},
+                {"id": "outside-in-worn", "items": образ["items"], "worn": [{"item": "#999999·06"}]},
+            ]
+            спроба = 2 if тіло.get("retry") else 1
+            дані["outfits"] = [*вади, образ] if спроба == зі_спроби else вади
+            return {"текст": json.dumps(дані)}
+
+        каталог = _складений_каталог() + [
+            _запис("coat", "верхній_шар", тип="пальто"),
+            _запис("summer-bag", "сумка", сезон_тканини=["hot"], сезон_за_чим=["льон"]),
+        ]
+        вхід = обвязка.вхід_с5(каталог=каталог, факти={"подія": "everyday", "смуга_погоди": "frost"})
+        поломка = {"правила": ("K-MAT-03",), "коди": ("K-MAT-03",), "місця": ("pool",),
+                   "доступні": ("K-MAT-03",), "без_входу": {}}
+        with patch.object(знання, "жереб_поломок", return_value=поломка):
+            return обвязка.прогнати(протокол, вхід, відповісти)
+
+    def _перевірити_спробу(self, спроба):
+        вихід, журнал = self._зібрати(спроба)
+        for рука in (1, 2):
+            with self.subTest(рука=рука):
+                картка = _картки(вихід)[рука]
+                self.assertIsInstance(картка, Картка)
+                self.assertTrue({"взуття", "верхній_шар"} <= {р["слот"] for р in картка.речі})
+                запити = [з for з in журнал["запити"] if з["рука"] == рука and з["вид"] == "складання"]
+                self.assertEqual(len(запити), спроба)
+                записи = [з for з in вихід["звіт"] if з.get("рука") == рука and з.get("крок") == "складання"]
+                self.assertIn({"рука": рука, "крок": "складання", "заява": "verified_outfits_kept",
+                               "спроба": спроба, "образи": ["o1"]}, записи)
+                self.assertTrue({"incomplete.items", "outside.items", "outfits[2].reason", "outside-in-worn.worn"} <=
+                                {з["збій"]["поле"] for з in записи if "збій" in з})
+
+    def test_валідний_сусід_із_першої_відповіді_без_повтору(self):
+        self._перевірити_спробу(1)
+
+    def test_повтор_лише_після_відповіді_без_жодного_складу(self):
+        self._перевірити_спробу(2)
+
+
 class Т32_КарткиРазом(TestCase):
     def test_картки_разом(self):
         """Т32: руки відповідають у різному порядку (рука 1 — першою, рука 3 — останньою); показ отримує чотири
