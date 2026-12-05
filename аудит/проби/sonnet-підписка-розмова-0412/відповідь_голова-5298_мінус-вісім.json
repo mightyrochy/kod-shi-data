@@ -1,0 +1,48 @@
+{
+ "reply": "Зрозуміла: мороз мінус вісім, і ти йдеш пішки до офісу. Якщо хочеш, скажи, що для тебе сьогодні важливіше в образі, але можеш і пропустити.",
+ "need": "case",
+ "facts": {
+  "occasion": {
+   "value": "work",
+   "quote": "до офісу",
+   "derived": true
+  },
+  "weather_band": {
+   "value": "frost",
+   "quote": "мінус вісім"
+  },
+  "formality": {
+   "value": "neat",
+   "quote": "до офісу",
+   "derived": true
+  },
+  "movement": {
+   "value": "walk",
+   "quote": "пішки",
+   "derived": true
+  }
+ },
+ "stages": [
+  {
+   "place": "office",
+   "quote": "до офісу"
+  }
+ ],
+ "story": [
+  {
+   "text": "It is minus eight degrees outside.",
+   "about": "weather_band",
+   "quote": "мінус вісім"
+  },
+  {
+   "text": "She is going to the office, so it is a work day.",
+   "about": "occasion",
+   "quote": "до офісу"
+  },
+  {
+   "text": "She gets to the office on foot.",
+   "about": "movement",
+   "quote": "пішки"
+  }
+ ]
+}

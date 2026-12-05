@@ -67,7 +67,7 @@ class Н4(unittest.TestCase):
     def test_одна_схема_для_запиту_декодера_й_читача(self):
         from bridge import виклик
 
-        вхід = {"розмова": "договір", "репліки": її("театр, підбори до п’яти сантиметрів"),
+        вхід = {"розмова": "договір", "репліки": її("театр, підбори до п’яти сантиметрів. Так, усе правильно."),
                 "дата": ситуації.ДАТА, "екран": {}}
         початок = json.loads(виклик("ядро", {"дія": "розмова", "вхід": вхід}))
         запит, = початок["запити"]
@@ -76,19 +76,44 @@ class Н4(unittest.TestCase):
         схема = дріт["response_format"]
         self.assertEqual(схема["type"], "json_schema")
         self.assertEqual(схема["json_schema"]["schema"], опис)
-        self.assertEqual(опис["required"], ["reply"])
+        self.assertEqual(опис["required"], ["reply", "facts", "app_action"])
+        поля = опис["properties"]
+        факти = поля["facts"]
+        self.assertEqual(факти["required"], list(факти["properties"]))
+        self.assertEqual(факти["properties"]["occasion"]["type"], ["object", "null"])
+        наміри = поля["app_action"]["oneOf"]
+        self.assertEqual([в["properties"]["intent"]["const"] for в in наміри], ["not_requested", "requested"])
+        self.assertEqual(list(наміри[0]["properties"]), ["intent"])
+        self.assertEqual(наміри[1]["required"], ["intent", "quote", "tool"])
         self.assertFalse(опис["additionalProperties"])
-        відповідь = {"reply": "Почула про театр і межу висоти підборів.", "need": "case",
+        відповідь = ситуації.повна_відповідь({"reply": "Почула про театр і межу висоти підборів.", "need": "case",
                      "facts": {"occasion": {"value": "theatre", "quote": "театр"}},
                      "refusals": [{"kind": "feature", "value": "heels", "max_cm": 5,
                                    "quote": "підбори до п’яти сантиметрів"}],
-                     "tool": {"name": "confirm_case"}}
+                     "app_action": {"intent": "requested", "quote": "Так, усе правильно", "tool": {"name": "confirm_case"}}})
         кінець = json.loads(виклик("ядро", {"дія": "відповідь", "сесія": запит["сесія"], "ключ": запит["ключ"],
                                           "відповідь": {"текст": json.dumps(відповідь, ensure_ascii=False)}}))
         self.assertTrue(кінець["кінець"])
         self.assertIsNone(кінець["збій"])
         self.assertEqual(кінець["відповідь"]["tool"], {"name": "confirm_case", "args": {}})
         self.assertEqual(кінець["ситуація"]["сказала"]["відмови"]["значення"], {"підбор_до_см": 5})
+
+    def test_розмова_розрізняє_null_і_пропуск_поля(self):
+        відомий = ситуації.ситуація("с2")
+        слова = її("нічого додати")
+        повна = ситуації.повна_відповідь({"reply": "Зрозуміло."})
+        с, збій, _ = прогнати(слова, [{"текст": json.dumps(повна)}], відомий)
+        self.assertIsNone(збій)
+        self.assertEqual(с.сказала["подія"], відомий.сказала["подія"])
+        self.assertEqual(с.сказала["смуга_погоди"], відомий.сказала["смуга_погоди"])
+
+        без_наміру = {к: в for к, в in повна.items() if к != "app_action"}
+        без_події = {**повна, "facts": {к: в for к, в in повна["facts"].items() if к != "occasion"}}
+        for д, поле in ((без_наміру, "app_action"), (без_події, "facts.occasion")):
+            with self.subTest(поле=поле):
+                с, збій, _ = прогнати(слова, [{"текст": json.dumps(д)}] * 2, відомий)
+                self.assertEqual((збій.вид, збій.поле), ("схема", поле))
+                self.assertEqual(с, відомий)
 
     def test_записана_відповідь_руки_в_огорожі(self):
         текст = ВІДПОВІДІ_РОЗМОВИ["рука"]
@@ -237,6 +262,20 @@ class Н4(unittest.TestCase):
         self.assertNotIn(обрізане, [р["уривок"] for р in картка["рядки"]] + картка["не_записано"])
         self.assertEqual(картка["твої_слова"], [слова])
 
+    def test_повтор_зберігає_доповнений_список_меж_і_опис(self):
+        слова = "Йду в театр пішки, без підборів"
+        перша = ситуації._в({"occasion": ситуації._ф("theatre", "до театру"),
+                             "movement": ситуації._ф("walk", "пішки")}, refusals=[], story=[])
+        повтор = ситуації._в({"occasion": ситуації._ф("theatre", "в театр")},
+                              refusals=[{"kind": "feature", "value": "heels", "quote": "без підборів"}],
+                              story=[{"text": "She does not want heels.", "about": "refusals", "quote": "без підборів"}])
+        с, збій, запити = прогнати(її(слова), [{"текст": перша}, {"текст": повтор}])
+        self.assertIsNone(збій)
+        self.assertEqual(len(запити), 2)
+        self.assertEqual(с.сказала["рух"].значення, "walk")
+        self.assertEqual(с.сказала["відмови"].значення, {"без_підборів": True})
+        self.assertEqual(с.сказала["опис_дня"].значення[0]["уривок"], "без підборів")
+
     def test_тап_пише_ту_саму_ситуацію(self):
         """Т8. Плитка «Де: Офіс» — та сама `Ситуація`, нова версія, у запиті `place=office` з джерелом `форма`."""
         с = ситуації.ситуація("с8")
@@ -325,9 +364,11 @@ class Н4(unittest.TestCase):
         self.assertIn({"id": "K-SHO-16", "missing_input": "каблук"}, правила)
         self.assertIn({"id": "K-WEA-06", "missing_input": "підошва"}, правила)
         сухо = ситуації.ситуація("с8_сухо")
-        стан = знання.стан_правил(сухо, [без_каблука, без_підошви], {})
+        self.assertEqual(сухо.сказала["смуга_погоди"].значення, "cool")
+        помірно = ч1.правка(сухо, "смуга_погоди", "mild", ситуації.ДАТА)
+        стан = знання.стан_правил(помірно, [без_каблука, без_підошви], {})
         self.assertEqual((стан["K-SHO-16"], стан["K-WEA-06"]), ({"стан": "нема_чого"}, {"стан": "нема_чого"}))
-        правила = тіло_руки1(сухо, _каталог(_пара("б", підошва="протектор"), _пара("в", каблук_см=3)))["style_rules"]
+        правила = тіло_руки1(помірно, _каталог(_пара("б", підошва="протектор"), _пара("в", каблук_см=3)))["style_rules"]
         self.assertNotIn("K-SHO-16", [п["id"] for п in правила])
 
     def test_уривок_дослівний_значення_не_судить(self):

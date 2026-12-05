@@ -33,7 +33,7 @@ else:
             if в in (None, '', [], {}, 'невідомо'): continue
             if к in ('фото',): print('  фото', len(в), [x[-45:] for x in в]); continue
             print('  ', к, '=', json.dumps(в, ensure_ascii=False, default=str)[:220])
-        r = Р.читати(р, нові_записи=True)
+        r = Р.читати(р)
         print('--- РІЧ ЯДРА: слот', r.слот, 'джерело_слота', r.джерело_слота, 'опис', r.опис[:200] if isinstance(r.опис, str) else r.опис)
         for п, ф in r.поля.items():
             if ф.значення not in (НЕВІДОМО,):

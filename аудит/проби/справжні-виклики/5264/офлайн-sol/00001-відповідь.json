@@ -1,0 +1,19 @@
+{
+  "reply": "Ти йдеш на ділову зустріч, де доречний охайний діловий вигляд. Дорога пішки займе двадцять хвилин, а надворі мінус десять і сніг.",
+  "need": "case",
+  "facts": {
+    "occasion": {"value": "work", "quote": "ділова зустріч"},
+    "formality": {"value": "neat", "quote": "ділова зустріч", "derived": true},
+    "movement": {"value": "walk", "quote": "іду пішки"},
+    "walk_min": {"value": 20, "quote": "іду пішки 20 хвилин"},
+    "temperature_c": {"value": -10, "quote": "надворі −10"},
+    "weather_band": {"value": "deep_frost", "quote": "надворі −10", "derived": true},
+    "precipitation": {"value": "snow", "quote": "сніг"}
+  },
+  "story": [
+    {"text": "She is going to a business meeting.", "about": "occasion", "quote": "ділова зустріч"},
+    {"text": "She will walk for twenty minutes.", "about": "walk_min", "quote": "іду пішки 20 хвилин"},
+    {"text": "It is minus ten degrees Celsius outside.", "about": "temperature_c", "quote": "надворі −10"},
+    {"text": "It is snowing.", "about": "precipitation", "quote": "сніг"}
+  ]
+}
