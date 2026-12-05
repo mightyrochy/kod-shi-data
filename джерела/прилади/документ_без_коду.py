@@ -64,6 +64,7 @@ Job злиття повторно читає файли, рецензії, тр�
 import argparse
 import datetime
 import fnmatch
+import importlib.util
 import json
 import os
 import subprocess
@@ -71,7 +72,13 @@ import sys
 import urllib.error
 import urllib.parse
 import urllib.request
+from pathlib import Path
 
+
+_специфікація = importlib.util.spec_from_file_location(
+    "справжній_виклик", Path(__file__).with_name("справжній_виклик.py"))
+_виклик = importlib.util.module_from_spec(_специфікація)
+_специфікація.loader.exec_module(_виклик)
 
 РЕПОЗИТОРІЙ = "mightyrochy/kod-shi-data"
 АВТОР = "mightyrochy"
@@ -157,6 +164,7 @@ JOB_САМОЗЛИТТЯ = ("мітка", "рішення", "злиття", "з�
 ЗАКРИТІ_ТЕКИ = (".github/", ".claude/", "аудит/адаптери/gemini/")
 ЗАКРИТІ_ФАЙЛИ = ФАЙЛИ_ПРАВИЛ | {
     "джерела/прилади/документ_без_коду.py", "джерела/прилади/тест_документ_без_коду.py",
+    "джерела/прилади/справжній_виклик.py",
 }
 БОТИ_РЕЦЕНЗІЇ = {"copilot-pull-request-reviewer": "Copilot", "chatgpt-codex-connector": "Codex"}
 БОТИ_РЕЦЕНЗІЇ_REST = {f"{логін}[bot]": назва for логін, назва in БОТИ_РЕЦЕНЗІЇ.items()}
@@ -680,6 +688,10 @@ def обійти(api, свій_запуск="", старі=None, початки_
             if not так:
                 чому += причина_мітки
             спосіб = "код"
+        if так:
+            виклик, причина = _виклик.перевірити(api, pr, файли)
+            if виклик is not None:
+                так, чому = виклик, f"{чому}; {причина}"
         підсумок.append((н, голова, так, чому, спосіб))
     return підсумок
 
@@ -729,12 +741,16 @@ def злити(api, кандидати):
             if not діє:
                 рядки.append(f"#{н}: не злито — {чому}")
                 continue
-        if спосіб == "код":
+        if код_pr:
             try:
                 файли = api.усі(f"{р}/pulls/{н}/files", повністю=True)
+                виклик, причина = _виклик.перевірити(api, pr, файли)
             except (RuntimeError, OSError, ValueError, KeyError, TypeError):
-                рядки.append(f"#{н}: не злито — не вдалося прочитати файли PR")
+                виклик, причина = False, "не вдалося прочитати файли PR"
+            if виклик is False:
+                рядки.append(f"#{н}: не злито — {причина}")
                 continue
+        if спосіб == "код":
             відмова = _умови_pr(pr) or _файли_коду(pr, файли)
             if not відмова:
                 так, чому = _рецензії_коду(api, н, голова, к.get("початок_ci"))
