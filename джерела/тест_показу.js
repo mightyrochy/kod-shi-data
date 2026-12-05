@@ -549,7 +549,7 @@ async function звіритиОднеРозуміння(){
     w.__ядроПітона = ядро.виклик;
     w.__відповіді = [];
     w.__відповідьРозмови = (дані, схема) => JSON.stringify({
-      ...дані, app_action: {intent: "not_requested"},
+      app_action: {intent: "not_requested"}, ...дані,
       facts: {...Object.fromEntries(схема.properties.facts.required.map(поле => [поле, null])), ...дані.facts}
     });
     w.eval(`window.__викликиЯдра = []; window.__моделі = 0; window.__поза = [];
