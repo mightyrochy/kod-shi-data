@@ -1849,15 +1849,17 @@ function щабельЗаглушки(д, коди){
 const СТЕНД_ЧАСТИНА_ДНЯ = {theatre: 'evening', opera_premiere: 'evening', club: 'night', wedding_evening: 'evening'};
 const ПИТАННЯ_ОЦІНКИ_З_ЧАТУ = 'Оціни мій образ — як тобі?';
 /* Офісна репліка диму. Ситуацію записує її штатний читач за `ситуація_v1.json`. */
-function ходомРозмовиЯдра(розмова){
+function ходомРозмовиЯдра(розмова, схема){
   const слова = розмова.findLast(р => р.who === 'her')?.text || '';
+  const факти = Object.fromEntries((схема?.properties?.facts?.required || []).map(поле => [поле, null]));
+  const відповідь = {reply: 'Записала.', need: 'none', facts: факти};
+  if (схема?.required?.includes('app_action')) відповідь.app_action = {intent: 'not_requested'};
   if (слова === ПИТАННЯ_ОЦІНКИ_З_ЧАТУ)
-    return JSON.stringify({reply: 'Зараз подивлюся.', need: 'look', question: слова, facts: {}});
+    return JSON.stringify({...відповідь, reply: 'Зараз подивлюся.', need: 'look', question: слова});
   const робота = /робочий день/iu.exec(слова)?.[0];
   const офіс = /офіс\p{L}*/iu.exec(слова)?.[0];
   const ошатність = /business casual/iu.exec(слова)?.[0];
   const безПідборів = /без підбор\p{L}*/iu.exec(слова)?.[0];
-  const відповідь = {reply: 'Записала.', need: 'none', facts: {}};
   if (робота) відповідь.facts.occasion = {value: 'work', quote: робота};
   if (офіс) відповідь.stages = [{place: 'office', outdoors: false, quote: офіс}];
   if (ошатність) відповідь.facts.formality = {value: 'neat', quote: ошатність, derived: true};
@@ -2057,7 +2059,7 @@ function відповісти(текст) {
     const схема = промпт.task.answer_schema;
     const поля = схема?.properties ?? схема; // JSON Schema ядра та зразок у давніх записах.
     const ядро = поля?.reply && поля.facts && Array.isArray(промпт.conversation);
-    return {тип: 'мовний шар: хід розмови', текст: ядро ? ходомРозмовиЯдра(промпт.conversation) : ходомРозмови(текст)};
+    return {тип: 'мовний шар: хід розмови', текст: ядро ? ходомРозмовиЯдра(промпт.conversation, промпт.task.answer_schema) : ходомРозмови(текст)};
   }
   if (задачаШару === 'ХІД_ПЛИТОК') return {тип: 'мовний шар: хід плиток', текст: ходомПлиток(текст)};
   if (задачаШару === 'ПОРАДА_ХОДУ') return {тип: 'мовний шар: ремонт поради', текст: порадоюЗаглушки(текст)};
