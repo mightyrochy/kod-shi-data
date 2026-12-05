@@ -11,7 +11,7 @@ for ід, т in re.findall(r'<offer id="([^"]+)"[^>]*>(.*?)</offer>', s, re.S):
     for к, в in re.findall(r'<param name="([^"]+)">(.*?)</param>', т, re.S): p[к].append(html.unescape(в))
     p['_назва'] = [html.unescape(re.search(r'<name>(.*?)</name>', т, re.S).group(1))] if '<name>' in т else ['']
     оф[ід + '@' + (p.get('магазин') or ['?'])[0]] = p
-речі = [(р, Р.читати(р, нові_записи=True)) for р in кат]
+речі = [(р, Р.читати(р)) for р in кат]
 слот_n = collections.Counter(r.слот for _, r in речі)
 print('ДІЄ-ЗАПОВНЕНО за слотами (знання.застосовна)')
 for п in ПОЛЯ_РЕЧІ:

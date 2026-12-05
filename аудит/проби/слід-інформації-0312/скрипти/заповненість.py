@@ -26,7 +26,7 @@ for р in кат:
 поле_неп = collections.Counter(); поле_дж = collections.defaultdict(collections.Counter)
 збої = collections.Counter(); код_є = 0; опис_є = 0
 for рд in вкл:
-    r = Р.читати(рд, нові_записи=True)
+    r = Р.читати(рд)
     if r.збої: збої[r.збої[0].поле] += 1
     if r.код: код_є += 1
     if r.опис != НЕВІДОМО: опис_є += 1

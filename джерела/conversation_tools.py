@@ -221,16 +221,25 @@ import силует_крої as _СК
                                 "опис": "items of the looks on her screen now (front — the look in front of her)"},
             "palette_options": {"вхід": "палітра", "поля": {"id": "ід", "part": "частина", "name": "мітка",
                                                              "advised": "радимо", "chosen": "обрано"},
-                                "опис": "gamuts; bases once shown"}}
-ПЕРЕЛІК_МАКС = 30
+                                "опис": "gamuts and available bases"}}
 
 
-def схема_виклику():
+def _вхід(ім, підготувати_основи):
+    вхід = ІНСТРУМЕНТИ[ім]["вхід"]
+    if ім != "set_palette" or not підготувати_основи:
+        return вхід
+    підготовка = {"type": "boolean", "const": True, "description":
+                  "If she asks for a base and no base IDs are listed, send true without base. "
+                  "Include gamut if she also picked a gamut. The app will list base IDs for the same turn."}
+    return {**вхід, "properties": {**вхід["properties"], "prepare_base": підготовка}}
+
+
+def схема_виклику(*, підготувати_основи=False):
     """JSON Schema частини `tool` відповіді ходу: один виклик інструмента з переліку з його аргументами."""
     return {"type": "object", "additionalProperties": False, "required": ["name"],
             "description": "one call of a tool listed under Tools in codes, only when her new message asks the app to do it",
-            "oneOf": [{"properties": {"name": {"const": ім}, "args": copy.deepcopy(о["вхід"])}}
-                      for ім, о in ІНСТРУМЕНТИ.items()],
+            "oneOf": [{"properties": {"name": {"const": ім}, "args": copy.deepcopy(_вхід(ім, підготувати_основи))}}
+                      for ім in ІНСТРУМЕНТИ],
             "properties": {"name": {"enum": list(ІНСТРУМЕНТИ)}, "args": {"type": "object"}}}
 
 
@@ -239,14 +248,14 @@ def скелет():
     return {"name": "a tool from codes", "args": {"<argument>": "its value"}}
 
 
-def коди_для_промпту():
+def коди_для_промпту(*, підготувати_основи=False):
     """Рядки переліку для сталого словника кодів ходу: ім'я, що робить, коли кликати, аргументи з їхніх описів.
     Тип і коди аргументу — у схемі виклику (`схема_виклику`), тож аргумент із переліком кодів — лише назвою."""
     р = ["Tools (results below your reply):"]
     for ім, о in ІНСТРУМЕНТИ.items():
         # аргументи з тим самим описом поспіль — одним рядком: «gamut, base, scheme — from palette»
         групи = []
-        for к, с in о["вхід"]["properties"].items():
+        for к, с in _вхід(ім, підготувати_основи)["properties"].items():
             опис = None if "enum" in с else с["description"]
             if групи and опис is not None and групи[-1][1] == опис:
                 групи[-1][0].append(к)
@@ -313,11 +322,11 @@ def прийняти_виклик(виклик):
 
 
 def _перелік(d, ім):
-    """Записи переліку `ім` зі входу ендпойнта: лише словники з непорожнім ід, не більше `ПЕРЕЛІК_МАКС`."""
+    """Записи переліку `ім` зі входу ендпойнта: усі словники з непорожнім ід."""
     о = ПЕРЕЛІКИ[ім]
     сирі = (d or {}).get(о["вхід"]) if isinstance(d, dict) else None
     return [з for з in (сирі if isinstance(сирі, list) else ())
-            if isinstance(з, dict) and isinstance(з.get(о["поля"]["id"]), str) and з[о["поля"]["id"]]][:ПЕРЕЛІК_МАКС]
+            if isinstance(з, dict) and isinstance(з.get(о["поля"]["id"]), str) and з[о["поля"]["id"]]]
 
 
 def _код(о, поле, значення):
@@ -382,6 +391,10 @@ def для_ядра(d):
             поля = ПЕРЕЛІКИ[перелік]["поля"]
             ід.setdefault(ім, {})[арг] = [з[поля["id"]] for з in _перелік(d, перелік)
                                           if частина is None or з.get(поля.get("part")) == частина]
-    return {"перелік": list(коди_для_промпту()[1:]), "схема": схема_виклику(),
+    палітра = _перелік(d, "palette_options")
+    частини = [о.get("частина") for о in палітра]
+    підготувати_основи = "gamut" in частини and "base" not in частини
+    return {"перелік": list(коди_для_промпту(підготувати_основи=підготувати_основи)[1:]),
+            "схема": схема_виклику(підготувати_основи=підготувати_основи),
             "переліки": переліки_промпту(d), "ід": ід}
 
