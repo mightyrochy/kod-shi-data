@@ -26,7 +26,8 @@ function задачаПромптаП(об){
   const м = з.відповідь || з.answer;
   if (typeof м === 'string' && м) return м;
   if (!об.task) return null;
-  const с = об.answer_schema || об.task.answer_schema;
+  const договір = об.answer_schema || об.task.answer_schema;
+  const с = договір?.properties ?? договір;
   const схема = !!(с && typeof с === 'object' && !Array.isArray(с));
   const є = к => схема && к in с;
   /* Рядок 6450: оцінка образу — скелет наприкінці; її схема має «verdict», а допит на її місці — лише «answer»
