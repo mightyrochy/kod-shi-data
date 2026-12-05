@@ -72,6 +72,8 @@ def знайти(каталог, опис):
     ознаки = {ключ: (_ПОЛЯ[ключ], значення) for ключ, значення in опис.items() if ключ != "item_type"}
     варіанти, без_коду = [], Counter()
     for р in каталог:
+        if not isinstance(р, dict) or р.get("без_показу") or not р.get("id"):
+            continue
         мітки = р.get("мітки_речі")
         мітки = мітки if isinstance(мітки, dict) else {}
         код = мітки.get("код")
