@@ -13,7 +13,6 @@ import re
 import сценарій as _ПОГОДА
 import json as _json_
 import протокол as _ПР
-import фрази_формату as _ФФ
 import спільні_вимоги as _ВИМ
 import дріт_моделі as _Д
 import outfit as _О
@@ -39,7 +38,6 @@ import поломки_ядро as _ПОЛ
 import palettes as _ПЛ
 from суд_погода import непогода_пулу, бажання_вологочутливого   # непогода пулу — там (3.3)
 from протокол import скелет_схеми   # скелет відповіді — у протоколі поруч зі схемами (3.3)
-import dataclasses as _dataclasses
 import реєстри as _РЕ
 import колір_образу as _КО
 from колір_образу import нейтральний_тон   # означення нейтралі — поруч із `нейтраль`
@@ -88,8 +86,6 @@ import verify as _V_тк
 ЗОВНІШНІ_ВХОДИ = {
  "джерело_url": "param жниварки: домен магазину (не URL картки — його жниварка не "
                 "пише). Іде в пакет для моделі як `url` лише щоб людина знала, ДЕ річ.",
- "слот_нової": "показ (`картки.js замінитиРічП`): вид нової речі, коли вона словами попросила інший "
-               "(«сукню замість штанів»); пише заміна з розмови (`інструменти.js`, change_look).",
 }
 
 
@@ -747,90 +743,11 @@ def промпт_складання(пакет, *, прогін_руки=None):
     тими самими фактами кодами (`дріт_моделі.пакет`). Мова вільного тексту відповіді —
     `завдання.мова_тексту` пакета (English з мовним шаром, Ukrainian без нього); `завдання.вибір` —
     складання руки 1 називає й свій вибір (`_з_вибором`)."""
-    if (пакет or {}).get("заміна"):
-        return промпт_заміни(пакет)
     з = (пакет or {}).get("завдання") or {}
     о = _задача_руки(СКЛАДАННЯ, прогін_руки=прогін_руки)
     return _json_.dumps(_ЗП.зібрати(_з_вибором(о) if з.get("вибір") else о, _Д.пакет(пакет),
                                     мова_тексту=з.get("мова_тексту")),
                         ensure_ascii=False, separators=(",", ":"))
-
-
-# ── СКЛАДАННЯ НА ОДИН СЛОТ — ЗАМІНА (4945; з `заміна_речі`, 3.3, К-4) ───────────────────────────────
-# Промпт заміни будується тим самим `СКЛАДАННЯ`, і `промпт_складання` віддає його пакету із заміною; доти він
-# жив у `заміна_речі`, і цей модуль кликав її лінивим імпортом. `заміна_речі` імпортує ті самі об'єкти звідси.
-ПОЛЕ_ЗАМІНИ = _ЗП.Поле("replacement", "one rejected item, the unchanged items of her outfit and, when she said it, "
-    "her request about this item in her own words (her_request)",
-    як="replace only the rejected item with an item of kind «slot» (another kind than the rejected item's only "
-       "when her request asks for it); when her_request is given, the new item does what it asks; fit the choice "
-       "to every unchanged item; leave all other items unchanged; do not return the rejected item")
-ПРАВИЛА_ЗАМІНИ = ("Choose exactly one different item for replacement.slot, considering the entire fixed outfit "
-                   "and replacement.her_request when it is given. "
-                   "Return only that item, never a rebuilt outfit. If no eligible different item exists, or none "
-                   "does what her_request asks, return an empty item list. Do not invent a catalogue item or reuse an "
-                   "item already worn.",)
-# Роль заміни — одна на її складання й уважний вибір (`уважний_вибір._запит`).
-РОЛЬ_ЗАМІНИ = "You are the stylist choosing a replacement for one item of her current outfit."
-# ЗАМІНА — НЕ СКЛАДАННЯ ДЕСЯТИ ОБРАЗІВ: доти промпт брав роль і весь вхід `СКЛАДАННЯ` — «You put
-# together outfits for her…», задуми набору («each outfit follows its own idea…»), недосяжні задуми, число
-# образів, ноти всіх видів і скелет `ОБРАЗИ_V1` з підписом, задумом, «day», «deliberate» і «needed» (2 тис.
-# переліків кодів), а правило — «Return only that item». Задуми й число — питання набору, а не однієї речі;
-# відповідь — лише номер речі слота.
-НЕ_ДЛЯ_ЗАМІНИ = ("poles", "poles_unavailable", "outfits_wanted")
-СКЕЛЕТ_ЗАМІНИ = {"outfits": [{"items": ["<n>"]}]}
-
-
-поле_помилки = _ВИМ.поле_помилки  # спільне з мовним шаром: одне оголошення поля повтору
-
-
-ПОМИЛКА_ПУЛУ = поле_помилки(_ФФ.повтор_за_схемою_en("one «n» of «pool»"))
-ПОМИЛКА_ПУЛУ_ІНШИЙ = поле_помилки(ПОМИЛКА_ПУЛУ.як, бачила=False)
-
-
-def слот_заміни(з):
-    """Слот нової речі: слот старої, а коли вона словами просить інший вид («сукню замість штанів») — той, що назвала
-    модель розмови кодом дроту (`слот_нової`, `conversation_tools.change_look`)."""
-    код = з.get("слот_нової")
-    if not код:
-        return з.get("слот")
-    слот = _ВМ_П.ТАБЛИЦЯ["slot"].get(str(код))
-    if not слот:
-        raise ValueError("replacement_unknown_target_slot")
-    return слот
-
-
-def контекст_заміни(з):
-    """Контекст слота й образу англійським дротом, без читання назв речей; її слова про цю річ (`слова`) — дослівно,
-    як вона їх сказала: їх читає модель, не код."""
-    речі = з.get("речі") or []
-    ід = str(з.get("ід") or "")
-    старі = [р for р in речі if str(р.get("id") or "") == ід]
-    слот = з.get("слот")
-    if len(старі) != 1 or not слот or старі[0].get("слот") != слот or старі[0].get("власна"):
-        raise ValueError("replacement_unknown_item_or_slot")
-    к = dict(slot=_ВМ_П.код("slot", слот_заміни(з)), rejected=_Д.річ(старі[0]),
-             fixed_outfit=[_Д.річ(р) for р in речі if р is not старі[0]])
-    if str(з.get("слова") or "").strip():
-        к["her_request"] = str(з["слова"]).strip()[:300]
-    return к
-
-
-def промпт_заміни(пакет, помилка=None, бачила=True):
-    """Складання на один слот: роль заміни, вхід складання без полів набору, ноти лише виду слота, відповідь —
-    один номер речі. `помилка` — код, чому попередню відповідь не прийнято (повтор, один)."""
-    з = пакет.get("заміна")
-    дані = {к: v for к, v in _Д.пакет(пакет).items() if к not in НЕ_ДЛЯ_ЗАМІНИ}
-    дані["replacement"] = контекст_заміни(з)
-    дані["format_error"] = помилка
-    вид = дані["replacement"]["slot"]
-    if isinstance(дані.get("kind_notes"), dict):
-        дані["kind_notes"] = {к: v for к, v in дані["kind_notes"].items() if к == вид}
-    о = _dataclasses.replace(СКЛАДАННЯ, роль=РОЛЬ_ЗАМІНИ,
-        вхід=tuple(п for п in СКЛАДАННЯ.вхід if п.шлях not in НЕ_ДЛЯ_ЗАМІНИ) + (ПОЛЕ_ЗАМІНИ, ПОМИЛКА_ПУЛУ if бачила else ПОМИЛКА_ПУЛУ_ІНШИЙ),
-        правила=ПРАВИЛА_ЗАМІНИ + (РЯДОК_ЛИШЕ_НОМЕР,), скелет=СКЕЛЕТ_ЗАМІНИ,
-        поля_виходу={"outfits[].items": "exactly one eligible «n» of «pool», or []"})
-    return _json_.dumps(_ЗП.зібрати(о, дані,
-        мова_тексту=(пакет.get("завдання") or {}).get("мова_тексту")), ensure_ascii=False, separators=(",", ":"))
 
 
 def _задача_руки(о, *, прогін_руки=None):
