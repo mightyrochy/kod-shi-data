@@ -1313,6 +1313,7 @@ class Код(unittest.TestCase):
 
     def test_рецензія_Codex_на_голові(self):
         п = self.стан()
+        п["файли"][0].update(filename="джерела/ядро/дані/запити.json", status="modified")
         п["рецензії"] = п["рецензії_Codex"]
         п["рецензії"][0]["commit_id"] = п["pr"]["head"]["sha"]
         self.обійти(п, True, "рецензія Codex на голові")
@@ -1457,6 +1458,7 @@ class Код(unittest.TestCase):
 
     def test_злиття_коду_будить_повну_збірку(self):
         п = self.стан()
+        п["файли"][0].update(filename="джерела/ядро/дані/запити.json", status="modified")
         api = ЗаписAPIКоду(п)
         голова = п["pr"]["head"]["sha"]
         злито, перед, _ = д.злити(api, [{"номер": 4957, "голова": голова, "спосіб": "код"}])
