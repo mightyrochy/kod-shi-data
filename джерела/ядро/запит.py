@@ -436,17 +436,24 @@ def _щабель(річ, поле):
     return _значення(факт.значення)
 
 
+_УТЕПЛЕННЯ = {"none": "no", "light": "light", "warm": "warm"}
+
+
 def _тепло(річ):
     """Тепло речі стилістці: щабель шкали `warmth` запису; у речі без цієї шкали (взуття, головний убір) — ступінь її
-    утеплення (`insulation.degree`): «light insulation», «warm insulation», «no insulation»; нема — «unknown». Опис
-    каже сезон словами крамниці, а судити тепло ключ `description` велить лише цією колонкою (рішення 03.12 (7)):
-    без утеплення взуття в ній стояло б «unknown» на кожну пару (дошка 17645)."""
+    утеплення (`insulation.degree`): «light insulation», «warm insulation», «no insulation», «не певний» — як у шкали,
+    «light or warm insulation»; нема — «unknown». Опис каже сезон словами крамниці, а судити тепло ключ `description`
+    велить лише цією колонкою (рішення 03.12 (7)): без утеплення взуття в ній стояло б «unknown» на кожну пару (дошка
+    17645)."""
     код = річ.код or {}
     if "warmth" in код:
         return _щабель(річ, "warmth")
     утеплення = код.get("insulation")
     ступінь = утеплення.значення.get("degree") if утеплення is not None and isinstance(утеплення.значення, dict) else None
-    return {"none": "no insulation", "light": "light insulation", "warm": "warm insulation"}.get(ступінь, "unknown")
+    ступені = ступінь[НЕ_ПЕВНИЙ] if isinstance(ступінь, dict) and isinstance(ступінь.get(НЕ_ПЕВНИЙ), list) else [ступінь]
+    if not ступені or not all(isinstance(с, str) and с in _УТЕПЛЕННЯ for с in ступені):
+        return "unknown"
+    return " or ".join(_УТЕПЛЕННЯ[с] for с in ступені) + " insulation"
 
 
 def _ознаки_коду(річ):
