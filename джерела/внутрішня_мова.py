@@ -2592,6 +2592,23 @@ def _опис_keep_by():
     "shoes_continuing_leg_line": "check the pair against the hemline: under a midi the shoes that work are "
                                  "the ones that continue the line of the leg — a tone matched to the leg, a "
                                  "lift, a narrow shaft",
+    "visible_shine_surfaces": "visible surfaces with pronounced, mirror-like or sparkling shine (count)",
+    "visible_shine_focus": "this visible mirror-like or sparkling surface can draw the eye (shine)",
+    "visible_pronounced_texture": "this visible fabric has pronounced relief (fabric_type)",
+    "monochrome_texture_contrast": "different surface reliefs give this recorded one-hue group texture contrast (surfaces)",
+    "visible_pattern_background": "this visible pattern reads as background texture (motif)",
+    "visible_placed_pattern_focus": "this visible placed motif draws the eye to its position (motif)",
+    "visible_border_pattern_edge": "this visible border pattern marks a finishing edge (motif)",
+    "visible_civilian_camouflage": "the item has a visible civilian camouflage motif",
+    "pattern_pair_same_scale_class": "both motifs of one family fall in the same recorded scale class. Compare their "
+                                     "actual contrast and size when deciding if both should stay (first_scale, second_scale)",
+    "pattern_pair_scale_and_texture": "these motifs of one family have distinct scale classes and contrasting surface "
+                                      "reliefs (first_scale, second_scale)",
+    "pattern_pair_straight_lines": "the straight lines of the stripe and check patterns echo each other",
+    "pattern_pair_needs_anchor": "these two visible prints have the same recorded scale class and their recorded "
+                                  "colour families have no common thread. Consider an alternative to the clash "
+                                  "(first_scale, second_scale)",
+    "pattern_pair_no_recorded_colour_link": "the recorded colour families of these visible prints have no common thread",
     "print_shapes_echo_keep": "motifs of different families echo each other in shape, and the mix holds on "
                               "that: keep it (values: shape — curved or angular, prints — pattern codes)",
     "print_mix_no_shared_colour": "a mix of prints with no shared colour falls apart into two separate items "
