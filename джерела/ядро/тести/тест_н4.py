@@ -140,13 +140,14 @@ class Н4(unittest.TestCase):
         нього, а решта сказаного (похорон, речення опису) лишається."""
         from ядро import договір_розмови
 
-        обмін = json.loads((ЗАПИСИ.parents[2] / "Прогін-пачки-0612" / "ж2_похорон_срібло" / "VIDPOVIDI" / "обмін" /
-                            "00001.json").read_text(encoding="utf-8"))
-        розмова = json.loads(обмін["запит"]["messages"][0]["content"][0]["text"])["conversation"]
+        # Дослівно з `аудит/проби/Прогін-пачки-0612/ж2_похорон_срібло/VIDPOVIDI/обмін/00001.json`: `conversation`
+        # запиту й текст відповіді (тека проб на раннер CI не йде).
+        обмін = json.loads((Path(__file__).with_name("фікстури") / "розмова_ж2_похорон_срібло-0612.json")
+                           .read_text(encoding="utf-8"))
+        розмова = обмін["conversation"]
         репліки = [{"хто": "вона", "текст": р["text"]} for р in розмова]
         self.assertEqual(договір_розмови.нумеровані(договір_розмови.слова_її(репліки), 0), розмова[0]["words"])
-        текст = "".join(б.get("text", "") for б in json.loads(обмін["відповідь"]["body"])["content"]
-                        if б.get("type") == "text")
+        текст = обмін["відповідь"]
         причина = "lists every value of this field; name only the values she said"
 
         нове, _, прочитане = ч1.розібрати(текст, репліки)
