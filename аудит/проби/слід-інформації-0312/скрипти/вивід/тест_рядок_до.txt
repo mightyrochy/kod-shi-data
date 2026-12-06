@@ -1,0 +1,12 @@
+Кандидат стилістці — опис запису й лише те, чого опис не каже: тепло й ошатність щаблями шкал запису
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/до_main/джерела/ядро/тести/тест_запис_речі.py", line 135, in test_прізвисько_й_місце_з_коду_а_кандидат_несе_опис_і_щаблі
+    self.assertNotIn("рядок", р)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^
+AssertionError: 'рядок' unexpectedly found in {'місце': 'взуття', 'код': {'kind': 'ankle_boots', 'colour': [{'shade': 'black', 'share': 1}], 'material': 'leather', 'surface': 'short_pile', 'heel_cm': {'не_певний': [4, 6]}, 'heel_shape': 'block', 'tread': 'lug', 'sole_thickness': 'thick', 'fastening': [{'means': 'elastic_gores', 'where': 'side', 'visibility': 'visible'}], 'insulation': {'degree': 'warm', 'filling': 'невідомо'}, 'water_resistance': 'невідомо', 'dressiness': 'everyday–neat', 'toe_shape': {'не_певний': ['round', 'almond']}, 'shoe_height': 'ankle', 'slot': 'взуття', 'nickname': 'chelsea', 'stretch': 'no_stretch'}, 'крамниця': ['material', 'insulation', 'water_resistance'], 'крамниця_каже': {'heel_shape': 'stiletto'}, 'опис': 'Чорні замшеві черевики з еластичними вставками з боків.', 'збої': ['sleeve_length: поле не для місця взуття', 'nickname: поле виводить код'], 'джерело_місця': 'код', 'рядок': 'chelsea; to ankle; leather; short pile; heel 4 or 6 cm; block heel; thick sole; lug tread; round or almond toe; warm insulation; dressiness everyday–neat', 'викликів': 1}
+
+----------------------------------------------------------------------
+Ran 3 tests in 0.002s
+
+FAILED (failures=1)

@@ -34,33 +34,39 @@ _ПОЛЯ_РЕЧІ = {
     "водостійкість": "water_resistant", "утеплення": "insulation", "тепло_шару": "layer_warmth",
     "мірки_крамниці": "shop_measurements",
 }
-# `in_arc` (завжди «unknown») і `L_from` (те саме джерело, що `branch_source`) складачка не читала: у записаному проході
-# (`аудит/проби/ядро-вантаж-сайт-2911`) вони несли 18 знаків на рядок без жодного факту (наряд Ядро-запит-складання-обсяг).
-_КОЛОНКИ_КОЛЬОРУ = ("color", "hex", "family", "L", "branch_source", "palette_branch")
-_КОЛОНКИ = ("n", "price", "kind", *_КОЛОНКИ_КОЛЬОРУ, *_ПОЛЯ_РЕЧІ.values(), "description", "reason", "sources", "rank_facts")
-_КОЛОНКИ_ЗАПИСУ = {"water_resistant": "водостійкість", "insulation": "утеплення", "layer_warmth": "тепло_шару",
-                   "description": "опис", "shop_measurements": "мірки_крамниці"}
-
-
-def _колонки_запису(колонки, речі, повний_пул):
-    """Колонки запису речі нового виду стоять у пулі, лише коли хоч одна річ має значення: каталог без них не платить
-    токенами за стовпці «unknown»; що правилу бракує входу, каже стан правила. Вільного опису в повному пулі
-    (складання, ремонт) нема: кандидат несе коди й мітки, опис читають руки над обраними речами — опис образу, вибір,
-    оцінка (рішення менеджера 26.11 по 17183: пул с5 ріс з 86 до 157 тис. токенів)."""
-    def відомі(колонка):
-        """Читає лише вхід поля, від якого залежить наявність колонки."""
-        if колонка == "description":
-            return not повний_пул and any(_значення(р.опис) != "unknown" for р in речі)
-        поле = _КОЛОНКИ_ЗАПИСУ[колонка]
-        if колонка == "shop_measurements":
-            return any(_компактні_мірки(р.поля[поле].значення) for р in речі)
-        return any(_значення(р.поля[поле].значення) != "unknown" for р in речі)
-
-    return tuple(к for к in колонки if к not in _КОЛОНКИ_ЗАПИСУ or відомі(к))
-# Колонки, які рядок пулу несе завжди: номер, ціна, вид і колір — без них речі не назвати й не скласти; решта
-# колонок стоїть у запиті, лише коли хоч один надісланий рядок має в ній факт.
-_КОЛОНКИ_ЗАВЖДИ = ("n", "price", "kind", "color")
+# Кандидат стилістці — опис речі (наряд Запис-речі-читачі-кодів, «Запит стилістці — опис речі»; власник 03.12 08:12
+# UTC): номер, ціна, місце й повний опис запису англійською, а з коду — лише те, чого опис не каже: тепло й ошатність
+# щаблями тих шкал запису (`запис.ШКАЛИ`), гілка палітри, чому річ у доборі, факти рангу для неї й мірки крамниці
+# (довжина виробу в см і решта мірок поля рядка `мірки_крамниці` доходять, як і доти; паспорт Посадка, п.17), а їхнє
+# джерело — крамницю — раз називають ключі пулу (`_ключі_пулу`; Посадка, п.4). Колонок кодів, їхніх джерел
+# (`sources`) і стислого рядка нема: жоден факт про річ не йде стилістці двічі.
+_КОЛОНКИ = ("n", "price", "kind", "description", "warmth", "dressiness", "palette_branch", "garment_length",
+            "shop_measurements", "reason", "rank_facts")
+# Колонки, які рядок пулу несе завжди: номер, ціна, місце й опис — без них речі не назвати, не скласти й не обрати;
+# решта колонок стоїть у запиті, лише коли хоч один надісланий рядок має в ній факт.
+_КОЛОНКИ_ЗАВЖДИ = ("n", "price", "kind", "description")
 _ПОРОЖНЄ_РЯДКА = ("unknown", {"code": "no_reason"}, {}, [])
+
+
+def _ключі_пулу(колонки):
+    """Що означають колонки рядка кандидата: щаблі шкал — назвами, порядком шкали запису (`запис.ШКАЛИ`); слова про
+    нагоду й сезон в описі — слова крамниці, тепло й ошатність — лише шкали поруч (паспорт Річ-запис-речі, рішення
+    03.12 (7)); шкали — назвою щабля, не числом (власник 28.09)."""
+    from .запис import ШКАЛИ
+
+    ключі = (
+        ("n", "exact item number"),
+        ("description", "the item as its photos and shop show it; words about occasion or season in it are the "
+                        "shop's words: judge warmth and dressiness only by the warmth and dressiness columns"),
+        ("warmth", "the item's warmth: " + " < ".join(ШКАЛИ["тепло"]) + "; a–b is a range, a or b is uncertain"),
+        ("dressiness", "the item's dressiness: " + " < ".join(ШКАЛИ["ошатність"])
+                       + "; a–b is a range, a or b is uncertain"),
+        ("garment_length", "the shop's garment length; reference is where it is measured from"),
+        ("shop_measurements", "other garment measurements given by the shop"),
+        ("reason", "why this item is here, if known"),
+        ("palette_branch", "branch for rank_facts"),
+    )
+    return {к: опис for к, опис in ключі if к in колонки}
 
 
 def _стисло(значення):
@@ -252,11 +258,14 @@ def _річ_для_опису(річ):
     return вихід
 
 
+# Що йде стилістці в «невідоме» картки — і їй під «Що я не змогла перевірити»: лише те, що вона закриє словом чи
+# виміром. Нестачі слота каталогу (`картка`, `catalogue_slot_shortage`) тут нема: це межа системи, вона її не закриє,
+# тож заява лишається в `Картка.невідоме` — у журналі (`Е2-текст-жінці`, «Чинне зараз», п.5). У перегляді на Sonnet
+# 05.12 вона дійшла до всіх чотирьох каталожних карток: «наявність … прикрас і намиста в каталозі мені невідома» (17644).
 _ТЕМИ_КАРТКИ = {
     "колір": "колір речі", "каблук": "висоту підбора", "підошва": "властивості підошви",
     "description_written_without_photos": "відповідність речей фото, які не відкрилися",
     "description_photos_left_out": "відповідність фото, які я не переглянула цього разу",
-    "catalogue_slot_shortage": "повноту вибору в каталозі",
     "colour_word_shop": "колір речі за фото",
     "colour_word_shop_photo_other": "колір речі за фото",
     "colour_word_model": "точний колір речі",
@@ -297,7 +306,7 @@ def межа_картки(картка, ситуація, *, записи=None, 
                 ознаки.pop("sole", None)
             ознаки["item_type"] = ознаки.pop("type")
             ознаки.pop("kind")
-            рядок = _рядок(р["н"], запис, {"за": None})
+            рядок = _ознаки_коду(запис)
             колонки = (("color", "pattern", "heel") if профіль_силуету is not None and силует.одяг(запис)
                        else ("color", "cut", "pattern", "length", "heel"))
             ознаки.update({п: рядок[п] for п in колонки
@@ -369,8 +378,6 @@ def межа_картки(картка, ситуація, *, записи=None, 
         адреси = (з["річ"],) if з.get("річ") else з.get("речі", ())
         речі = [межа.реєстр[і] for і in адреси if і in межа.реєстр]
         з_полем = dict(field=з.get("поле"), slot=СЛОТИ.get(з.get("слот")), values=з.get("значення"))
-        if код == "catalogue_slot_shortage":
-            тема = "наявність потрібного різновиду речі в каталозі"
         межа.факт("held", dict(code=код, topic=тема, **з_полем), речі)
     return межа
 
@@ -418,50 +425,37 @@ def договір_картки(межа, мова, збій=None):
     return {"role": "Ти стилістка Люстерка.", "rules": правила, "states": стани + заяви}
 
 
-def _рядок(н, річ, кандидат):
-    """Подає колонки речі з одного запису фактів; значення, що вже стоїть у рядку, джерело не повторює."""
+def _щабель(річ, поле):
+    """Щабель шкали запису речі назвою: «everyday–neat» — діапазон, «light or medium» — «не певний»; нема — «unknown»."""
+    факт = (річ.код or {}).get(поле)
+    if факт is None:
+        return "unknown"
+    if факт.значення == НЕ_ПЕВНИЙ and факт.межі:
+        return " or ".join(факт.межі)
+    return _значення(факт.значення)
+
+
+def _ознаки_коду(річ):
+    """Колір, крій, візерунок, довжина й каблук речі кодами — факти картки (`межа_картки`); стилістці в рядку
+    кандидата їх несе опис запису (`_рядок`)."""
     колір = річ.поля["колір"]
     дані = колір.значення if isinstance(колір.значення, dict) else {}
     межі = колір.межі if isinstance(колір.межі, dict) else {}
+    return {"color": дані.get("color") or межі.get("color") or ("uncertain" if "відтінки" in межі else "unknown"),
+            **{дріт: _значення(річ.поля[поле].значення)
+               for поле, дріт in (("крій", "cut"), ("візерунок", "pattern"), ("довжина", "length"), ("каблук", "heel"))}}
+
+
+def _рядок(н, річ, кандидат):
+    """Кандидат стилістці: опис запису речі й лише те, чого опис не каже (`_КОЛОНКИ`)."""
     ранг = кандидат.get("факти_рангу", {})
-    гілка = ранг.get("branch")
-    вихід = {"n": н, "price": _значення(річ.ціна), "kind": СЛОТИ[річ.слот],
-             "color": дані.get("color") or межі.get("color") or ("uncertain" if "відтінки" in межі else "unknown"),
-             "hex": дані.get("hex") or "unknown", "family": дані.get("family") or "unknown",
-             "L": дані.get("L", "unknown"), "branch_source": колір.джерело or "unknown",
-             "palette_branch": гілка or "unknown",
-             "reason": кандидат["за"] or {"code": "no_reason"}, "rank_facts": ранг}
-    вихід.update({дріт: _значення(річ.поля[поле].значення) for поле, дріт in _ПОЛЯ_РЕЧІ.items()})
-    вихід["sources"] = {дріт: _поле(річ.поля[поле]) for поле, дріт in _ПОЛЯ_РЕЧІ.items()
-                        if річ.поля[поле].джерело}
-    мірки = вихід["shop_measurements"]
-    if isinstance(мірки, dict):
-        вихід["shop_measurements"] = _компактні_мірки(мірки) or "unknown"
-        if вихід["shop_measurements"] == "unknown":
-            вихід["sources"].pop("shop_measurements", None)
-        else:
-            вихід["sources"]["shop_measurements"]["value"] = вихід["shop_measurements"]
-    вихід["rank_facts"] = {к: в for к, в in ранг.items() if к != "branch"}
-    for назва, факт in вихід["sources"].items():
-        if факт["value"] == вихід[назва]:
-            del факт["value"]
-    if річ.джерело_слота:
-        вихід["sources"]["kind"] = {"source": річ.джерело_слота}
-    # Вільний опис запису речі — стилістці як є, один раз на кандидата (`мітки.py`); нема — «unknown».
-    вихід["description"] = _значення(річ.опис)
-    довжина = річ.поля["довжина"]
-    if довжина.джерело == "код" and довжина.межі:
-        вихід["sources"]["length"]["catalogue_source"] = довжина.межі
-    if колір.джерело:
-        джерело = _поле(колір)
-        if дані:
-            # Код відтінку (`відтінки.py`): точка — центроїд ділянки коду, не вимір; стилістці — коди з частками й
-            # принт, а hex, родина й світлота ділянки стоять у рядку.
-            повтор = ("color", "hex", "family", "L", "lab") if "відтінки" in дані else ("color", "hex", "family", "L")
-            джерело["value"] = {к: в for к, в in дані.items()
-                                 if к not in повтор or к != "lab" and в != вихід[к]}
-        вихід["sources"]["color"] = джерело
-    return вихід
+    return {"n": н, "price": _значення(річ.ціна), "kind": СЛОТИ[річ.слот], "description": _значення(річ.опис),
+            "warmth": _щабель(річ, "warmth"), "dressiness": _щабель(річ, "dressiness"),
+            "palette_branch": ранг.get("branch") or "unknown",
+            "garment_length": _значення(річ.поля["довжина_виробу"].значення),
+            "shop_measurements": _компактні_мірки(річ.поля["мірки_крамниці"].значення) or "unknown",
+            "reason": кандидат["за"] or {"code": "no_reason"},
+            "rank_facts": {к: в for к, в in ранг.items() if к != "branch"}}
 
 
 def _стани(ситуація, речі, профіль):
@@ -922,15 +916,13 @@ def запит(вид, пул, ситуація, профіль, *, образи
         групи = {}
         for н in номери:
             групи.setdefault(пул.записи[н].слот, []).append(н)
-    колонки = _колонки_запису(колонки, [пул.записи[н] for н in номери], повний_пул)
 
     @cache
     def сирий(н):
-        """Будує джерела й решту полів лише для рядка, який знадобився."""
+        """Будує рядок кандидата лише для речі, яка знадобилася."""
         return _рядок(н, пул.записи[н], кандидати[н])
 
-    if вид != "опис":
-        колонки = _колонки_з_фактом(колонки, (сирий(н) for н in номери))
+    колонки = _колонки_з_фактом(колонки, (сирий(н) for н in номери))
 
     @cache
     def рядок(н):
@@ -992,11 +984,7 @@ def запит(вид, пул, ситуація, профіль, *, образи
     if вид in ("складання", "ремонт", "вибір"):
         тіло["selection_policy"] = {"priority": ["her occasion, day and intent", "distinct outfit idea"],
                                     "findings_are_scores": False}
-        ключі = "pool_keys" if вид == "складання" else "item_keys"
-        тіло[ключі] = {к: опис for к, опис in (
-            ("n", "exact item number"), ("reason", "why this item is here, if known"),
-            ("sources", "provenance; repeated field values and color/hex/family/L are in the same row"),
-            ("palette_branch", "branch for rank_facts")) if к in колонки}
+        тіло["pool_keys" if вид == "складання" else "item_keys"] = _ключі_пулу(колонки)
     if вид in ("ремонт", "вибір"):
         тіло["set"] = _набір(образи, пул) if образи else {"offered_outfits": []}
         тіло["now"] = _ЗАДАЧІ[вид]["now"]
@@ -1061,7 +1049,6 @@ def запит(вид, пул, ситуація, профіль, *, образи
         тіло["knowledge_legend"]["supports"] = "What the outfit stands on, with each item's role. Information, not a remark: nothing to repair or accept."
 
     if вид == "опис":
-        тіло["knowledge_legend"]["sources"] = "Repeated values are in the row."
         тіло["knowledge_legend"]["findings"] = "Omitted fields are empty."
         for ключ in ("kinds_missing", "required_kinds"):
             if not тіло[ключ]:
@@ -1095,9 +1082,9 @@ def запит(вид, пул, ситуація, профіль, *, образи
         поле_силуету = {"складання": "each outfit's caption", "ремонт": "each outfit's caption",
                         "вибір": "why", "опис": "text"}[вид]
         правила_силуету = [*базові_правила,
-            f"Use cut and length with their sources to explain the silhouette in {поле_силуету}. Use only supplied "
-            "body measurements and take the direction of emphasis from silhouette.goal_from_her_words. A photo class "
-            "describes the garment on the shop model. Check the fit on her during a fitting."]
+            f"Use the cut and length in each item's description to explain the silhouette in {поле_силуету}. Use "
+            "only supplied body measurements and take the direction of emphasis from silhouette.goal_from_her_words. "
+            "A description shows the garment on the shop model. Check the fit on her during a fitting."]
 
     def блоки_пулу(видимі):
         """Повертає блоки, істинні для речей після обрізання пакета."""
@@ -1293,7 +1280,7 @@ def _текст_розмови(тіло):
     return json.dumps(тіло, ensure_ascii=False, separators=(",", ":"))
 
 
-def запит_розмови(ситуація, репліки, *, модель=None, спроба=1, збій=None, зведення=None, від=0, інструменти=None,
+def запит_розмови(ситуація, репліки, *, модель=None, спроба=1, повтор=None, зведення=None, від=0, інструменти=None,
                   фото=(), попередня_відповідь=None):
     """Запит розмови — один на її репліку (наряд Розмова-одне-розуміння; Ч1 його кличе, Ч4 будує): розмова, записане
     в Ситуації зі значенням, уривком і джерелом, що на екрані (переліки інструментів), інструменти й договір
@@ -1302,11 +1289,24 @@ def запит_розмови(ситуація, репліки, *, модель=
 
     Міряється проти вікна мовної моделі до виклику тією самою мірою, що й решта запитів (`_вікно`, `_розмір`).
     `зведення` — текст, який про старші репліки написала мовна модель, `від` — з якої репліки йде вікно (ПРОДУКТ,
-    «Розмова»: вікно + зведення); код реплік не обрізає й не зводить сам."""
+    «Розмова»: вікно + зведення); код реплік не обрізає й не зводить сам.
+
+    Її слова в розмові пронумеровано (`words`, `договір_розмови.нумеровані`): модель називає номери, уривок складає
+    код. `повтор` — відкинуті читачем записи першої відповіді (`читач.повтор`): повтор лише про них."""
+    from . import договір_розмови
+
     інструменти = інструменти or {}
     задача = _ЗАДАЧІ["розмова"]
-    правила = [*задача["rules"], "Use the code for the stated Celsius band and preserve her exact words as the quote: "
-               + МЕЖІ_СМУГ_ДЛЯ_МОДЕЛІ]
+    правила = [*задача["rules"], "Use the code for the stated Celsius band and give the numbers of her words that "
+               "state it: " + МЕЖІ_СМУГ_ДЛЯ_МОДЕЛІ]
+    слова = договір_розмови.слова_її(репліки)
+
+    def репліка(номер, р):
+        if р.get("хто") != "вона":
+            return {"who": "stylist", "text": р.get("текст", "")}
+        нумеровані = договір_розмови.нумеровані(слова, номер)
+        return {"who": "her", "text": р.get("текст", ""), **({"words": нумеровані} if нумеровані else {})}
+
     тіло = {"task": {"role": задача["role"], "rules": правила,
                      "answer_schema": _схема_розмови(інструменти)},
             "formality_ladder": _драбина(),
@@ -1314,8 +1314,7 @@ def запит_розмови(ситуація, репліки, *, модель=
             **(інструменти.get("переліки") or {}),
             "situation_so_far": _записано(ситуація),
             "still_unknown": _ще_невідомо(ситуація),
-            "conversation": [{"who": "her" if р.get("хто") == "вона" else "stylist", "text": р.get("текст", "")}
-                             for р in репліки[від:]]}
+            "conversation": [репліка(від + і, р) for і, р in enumerate(репліки[від:])]}
     прибрала = ситуація.сказала["прибрала"]
     if прибрала.значення != НЕВІДОМО:
         тіло["removed_by_hand"] = list(прибрала.значення)
@@ -1323,8 +1322,8 @@ def запит_розмови(ситуація, репліки, *, модель=
         тіло["photos"] = list(фото)
     if зведення:
         тіло["summary_of_earlier_messages"] = зведення
-    if збій:
-        тіло["retry"] = {"field": збій.поле, "reason": збій.що, "instruction": задача["retry"]}
+    if повтор:
+        тіло["retry"] = {"rejected": list(повтор), "instruction": задача["retry"]}
         if попередня_відповідь is not None:
             тіло["retry"]["previous_answer"] = попередня_відповідь
     return _запит_мови("розмова", тіло, ситуація, модель, спроба)
@@ -1445,7 +1444,7 @@ def _запит_відбору(вид, пул, ситуація, профіль,
         return Збій("схема", "запит", поле, "An item is outside the pool", спроба=спроба)
 
     сирі = {н: _рядок(н, пул.записи[н], кандидати[н]) for н in номери}
-    колонки = _колонки_запису(_КОЛОНКИ, [пул.записи[н] for н in номери], False)
+    колонки = _колонки_з_фактом(_КОЛОНКИ, сирі.values())
 
     def рядки(нн):
         return [[сирі[н][к] for к in колонки] for н in нн]
@@ -1459,9 +1458,7 @@ def _запит_відбору(вид, пул, ситуація, профіль,
         поле: ({"cols": колонки, "groups": {ключ: рядки(нн) for ключ, нн in групи.items()}} if вид == "турнір"
                else {"cols": колонки, "rows": рядки(номери)}),
         "answer_schema": розбір.схема(вид),
-        "pool_keys": {"n": "exact item number", "reason": "why this item is here, if known",
-                      "sources": "provenance; repeated field values and color/hex/family/L are in the same row",
-                      "palette_branch": "branch for rank_facts"},
+        "pool_keys": _ключі_пулу(колонки),
         "knowledge_legend": {"unknown": "The value is missing. Make no claim about it.",
                              "uncertain": "Only the supplied interval or bounds are known.",
                              "missing_input": "The rule could not be applied with the available inputs."},

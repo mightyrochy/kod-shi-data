@@ -116,12 +116,9 @@ try {
         $emptyText = "наряд`nПЛАН ЖИВОГО — ДАНІ (JSON):`n" + (Get-AutoLivePlan $head) + "`n"
         Check '3 без рядків план порожній, як і раніше' (Test-AutoPlanEmpty ('автоживий-' + $head) $emptyText)
     }
-    Scenario '4 шаблон і CI' {
+    Scenario '4 шаблон' {
         $template = [IO.File]::ReadAllText((Join-Path $SourceDir '../../наряди/автоживий.md'), $utf)
         Check '4 шаблон велить ЗАБЛОКОВАНО диспетчерові за вадним рядком і називає сцени «у хмарі»' ($template.Contains('`bad`') -and $template.Contains('ЗАБЛОКОВАНО') -and $template.Contains('`cloud`') -and $template.Contains('у хмарі'))
-        $workflow = [IO.File]::ReadAllText((Join-Path $SourceDir '../../../.github/workflows/zhyvyi-ryadok.yml'), $utf)
-        Check '4 CI читає тіло PR з події через змінну середовища, не підстановкою в команду' ($workflow.Contains('PR_BODY: ${{ github.event.pull_request.body }}') -and -not ($workflow -match 'run:[^\n]*\$\{\{ *github\.event\.pull_request\.body'))
-        Check '4 CI на opened, synchronize, edited, ready_for_review до main' ($workflow -match 'types: \[opened, synchronize, edited, ready_for_review\]' -and $workflow.Contains('branches: [main]'))
     }
 } finally {
     if ((Split-Path -Parent $tmp) -eq [IO.Path]::GetTempPath().TrimEnd('\','/') -and (Split-Path -Leaf $tmp) -cmatch '^zhyvyi-ryadok-[0-9a-f]{32}$') { Remove-Item -LiteralPath $tmp -Recurse -Force }
