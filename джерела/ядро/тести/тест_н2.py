@@ -1101,10 +1101,8 @@ class ДоговірН2(TestCase):
         """Вада 10 (час до картки руки 1): кожне поле, яке схема вибору пропонує моделі, вибір приймає. На Sonnet 05.12
         рука 1 назвала річ у `remove`, бо схема його пропонувала, а вибір відкидав «composition changes belong to
         repair» — і чекала на повтор вибору: ж8 обмін 00014 (14,1 с), ж3 00015 (7,4 с)."""
-        запис = json.loads((_ДЖЕРЕЛА.parent / "аудит/проби/Перегляд-Sonnet-0512/ж8_зима__1/VIDPOVIDI/обмін/00014.json")
-                           .read_text(encoding="utf-8"))
-        записаний = json.loads(запис["запит"]["messages"][0]["content"][0]["text"])["answer_schema"]
-        відповідь = json.loads(json.loads(запис["відповідь"]["body"])["content"][0]["text"])
+        запис = json.loads((_ДЖЕРЕЛА / "ядро/тести/фікстури/вибір_remove_sonnet_0512.json").read_text(encoding="utf-8"))
+        записаний, відповідь = запис["answer_schema"], json.loads(запис["текст_відповіді"])
         self.assertIn("remove", записаний["properties"])  # ДО: записаний запит пропонував `remove`
         self.assertTrue(відповідь["remove"])
         поля = self._дріт("вибір")["answer_schema"]["properties"]
