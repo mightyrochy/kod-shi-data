@@ -105,6 +105,34 @@ class Н4(unittest.TestCase):
         self.assertEqual(кінець["відповідь"]["tool"], {"name": "confirm_case", "args": {}})
         self.assertEqual(кінець["ситуація"]["сказала"]["відмови"]["значення"], {"підбор_до_см": 5})
 
+    def test_запис_речі_раз_у_схемі_той_самий_суд_читача(self):
+        """Вада 1 області каталогу: частковий запис речі схема розмови несе моделі раз (`$defs`), а відмову, бажання й
+        названу річ читач судить тим самим описом, що й вбудований: добрий запис прийнято, код поза словником
+        відкидає лише своє поле з адресою коду."""
+        from ядро import договір_розмови, читач
+
+        межа = договір_розмови.межа()
+        текст = json.dumps(межа.схема, ensure_ascii=False)
+        self.assertEqual(list(межа.схема["$defs"]), [договір_розмови.ЗАПИС_РЕЧІ])
+        self.assertEqual(текст.count('"$ref"'), 3)
+        self.assertEqual(текст.count('"short_pile"'), 1)
+        відповідь = ситуації.повна_відповідь({
+            "reply": "Записала.", "need": "case", "facts": {},
+            "refusals": [{"kind": "item", "record": {"material": ["leather", "faux_leather"], "surface": ["short_pile"]},
+                          "words": [1]}],
+            "wishes": [{"record": {"nickname": ["chelsea"]}, "words": [2]}, {"record": {"kind": ["spaceship"]},
+                                                                           "words": [3]}],
+            "named_items": [{"record": {"kind": ["coat"], "nickname": ["trench"]}, "hers": "yes", "words": [4]}]})
+        прочитане = читач.читати(json.dumps(відповідь, ensure_ascii=False), межа)
+        self.assertEqual(прочитане.прийняті["refusals"],
+                         [{"kind": "item", "record": {"material": ["leather", "faux_leather"], "surface": ["short_pile"]},
+                           "words": [1]}])
+        self.assertEqual(прочитане.прийняті["named_items"],
+                         [{"record": {"kind": ["coat"], "nickname": ["trench"]}, "hers": "yes", "words": [4]}])
+        self.assertNotIn("wishes", прочитане.прийняті)
+        self.assertEqual([(в.ключ, в.поле, в.чому) for в in прочитане.відкинуті],
+                         [("wishes", "wishes[1].record.kind[0]", "value 'spaceship' is not in the list")])
+
     def test_розмова_розрізняє_null_і_пропуск_поля(self):
         відомий = ситуації.ситуація("с2")
         слова = її("нічого додати")
