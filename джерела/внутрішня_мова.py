@@ -3787,7 +3787,8 @@ if _спільні:
     "shoes_warmth_unknown": "the record does not say whether these shoes warm in this frost: neither insulation nor "
                             "the shop season is known (values: weather_band — the day's weather band code)",
     "outerwear_not_closed": "in this frost this outer layer does not close the outfit: by its kind it is neither a "
-                            "coat nor an outer jacket (values: weather_band — the day's weather band code)",
+                            "coat nor an outer jacket, or its front edges do not meet (values: weather_band — the "
+                            "day's weather band code)",
     "outerwear_warmth_unknown": "the record names a coat or an outer jacket but not its warmth, so whether it is warm "
                                 "enough for this band is unknown (values: weather_band — the day's weather band code)",
     "outerwear_not_warm": "by its record or its type this outer layer is not warm enough for the day's weather band "
