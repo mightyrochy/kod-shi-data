@@ -64,6 +64,48 @@ class Підказка(unittest.TestCase):
         self.assertEqual(а.split("\n")[0], б.split("\n")[0])
 
 
+class БезМісця(unittest.TestCase):
+    """Річ, чийого місця ще нема (її фото у функції «купити річ»): одна картка всіх полів моделі, місце — з виду,
+    джерело місця — «код»; вид двох місць — «не певний», обирає та, хто кличе."""
+
+    def test_поля_й_картка_всіх_місць(self):
+        self.assertEqual(запис.поля_моделі(None), tuple(п for п in запис.ПОЛЯ if п not in запис.ВИВЕДЕНІ))
+        текст = запис.підказка(None)
+        for поле in запис.поля_моделі(None):
+            self.assertIn(f"### {поле} (", текст)
+        for поле in запис.ВИВЕДЕНІ:
+            self.assertNotIn(f"### {поле} (", текст)
+        self.assertIn("- t_shirt: ", текст)
+        self.assertIn("- ankle_boots: ", текст)
+        self.assertIn("Only for: footwear.", текст)
+        self.assertNotIn("If the item is not a", текст)
+        self.assertEqual(текст.split("\n")[0], запис.підказка("верх").split("\n")[0])
+
+    def test_місце_з_виду_одним_викликом(self):
+        виклики = []
+
+        def модель(системний, користувацький, фото):
+            виклики.append(системний)
+            return ВІДПОВІДЬ_ЧЕРЕВИКИ
+        р = запис.записати(None, "Черевики челсі", ("a.jpg",), модель)
+        self.assertEqual((len(виклики), р["викликів"]), (1, 1))
+        self.assertEqual(виклики[0], запис.підказка(None))
+        self.assertEqual((р["місце"], р["джерело_місця"]), ("взуття", "код"))
+        за_місцем = запис.записати("взуття", "Черевики челсі", ("a.jpg",), lambda с, к, ф: ВІДПОВІДЬ_ЧЕРЕВИКИ)
+        self.assertEqual(р["код"], за_місцем["код"])
+        self.assertNotIn("sleeve_length", р["код"])
+
+    def test_вид_двох_місць_не_певний_а_без_виду_невідомо(self):
+        for код, місце in (({"kind": "chain"}, {НЕ_ПЕВНИЙ: ["кольє", "браслет"]}),
+                           ({"kind": "chain", "drop": "collarbone"}, "кольє"),
+                           ({"kind": {"uncertain": ["boots", "ankle_boots"]}}, "взуття"),
+                           ({"kind": {"uncertain": ["pullover", "cardigan"]}}, {НЕ_ПЕВНИЙ: ["верх", "верхній_шар"]}),
+                           ({"kind": "unknown"}, НЕВІДОМО), ({}, НЕВІДОМО)):
+            with self.subTest(код=код):
+                р = запис.записати(None, "Річ", ("a.jpg",), lambda с, к, ф, код=код: json.dumps({"code": код}))
+                self.assertEqual((р["місце"], р["джерело_місця"]), (місце, "код"))
+
+
 class Розбір(unittest.TestCase):
     def test_записана_відповідь_в_огорожі(self):
         текст = ВІДПОВІДЬ_ЧЕРЕВИКИ
