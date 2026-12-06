@@ -4,7 +4,7 @@ from itertools import combinations
 
 from .відтінки import ВІДТІНКИ
 from .запис import діє
-from .поняття import НЕВІДОМО
+from .поняття import НЕВІДОМО, НЕ_ПЕВНИЙ
 
 ТЕМА = "матеріали, фактури, принти"
 
@@ -44,20 +44,20 @@ class Поверхня:
 
 def _код(код, поле):
     значення = код.get(поле)
-    return значення if isinstance(значення, str) and значення not in ("unknown", "невідомо", "не_стосується") else None
+    return значення if isinstance(значення, str) and значення not in ("unknown", НЕВІДОМО, НЕ_ПЕВНИЙ, "не_стосується", "none") else None
 
 
 def _поверхня(номер, місце, код):
     принт = код.get("print")
     if принт == "none" or not діє("print", місце):
         принти = ()
-    elif isinstance(принт, list) and all(isinstance(п, dict) for п in принт):
+    elif isinstance(принт, (list, tuple)) and all(isinstance(п, dict) for п in принт):
         принти = tuple(п for п in принт if isinstance(п.get("motif"), str) and п["motif"] != "unknown")
     else:
         принти = None
     барви = код.get("colour")
     відтінки = (tuple(в["shade"] for в in барви if isinstance(в, dict) and _код(в, "shade") in ВІДТІНКИ)
-                if isinstance(барви, list) else ())
+                if isinstance(барви, (list, tuple)) else ())
     return Поверхня(номер, місце, _код(код, "shine"), _код(код, "surface"),
                     _код(код, "fabric_type"), відтінки, принти)
 
@@ -75,7 +75,7 @@ def поверхні(склад, речі, носіння=()):
             continue
         код = {п: ф.значення for п, ф in річ.код.items()}
         частини = код.get("parts")
-        if річ.слот == "комплект" and isinstance(частини, list) and частини:
+        if річ.слот == "комплект" and isinstance(частини, (list, tuple)) and частини:
             yield from (_поверхня(н, ч["slot"], ч) for ч in частини if isinstance(ч, dict) and "slot" in ч)
         else:
             yield _поверхня(н, річ.слот, код)
