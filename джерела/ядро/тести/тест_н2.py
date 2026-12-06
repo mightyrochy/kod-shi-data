@@ -885,7 +885,6 @@ class ДоговірН2(TestCase):
                 if вид == "вибір":
                     self.assertEqual(поля["chosen"]["enum"], [self.образ.номер])
                     self.assertEqual(поля["accept"]["items"]["properties"]["finding"]["enum"], ["f-offered-1"])
-                    self.assertEqual(поля["remove"]["maxItems"], 0)
                 else:
                     рядок = поля["outfits"]["items"]["properties"]
                     self.assertEqual(рядок["items"]["items"]["enum"], list(з.номери))
@@ -1068,6 +1067,24 @@ class ДоговірН2(TestCase):
         """Т27. Модель не назвала жодного доступного образу."""
         збій = суд.вибір({"chosen": "o11"}, [self.образ], self.вироки, 1)
         self.assertEqual((збій.вид, збій.поле), ("схема", "chosen"))
+
+    def test_схема_вибору_не_пропонує_відкинутого(self):
+        """Вада 10 (час до картки руки 1): кожне поле, яке схема вибору пропонує моделі, вибір приймає. На Sonnet 05.12
+        рука 1 назвала річ у `remove`, бо схема його пропонувала, а вибір відкидав «composition changes belong to
+        repair» — і чекала на повтор вибору: ж8 обмін 00014 (14,1 с), ж3 00015 (7,4 с)."""
+        запис = json.loads((_ДЖЕРЕЛА.parent / "аудит/проби/Перегляд-Sonnet-0512/ж8_зима__1/VIDPOVIDI/обмін/00014.json")
+                           .read_text(encoding="utf-8"))
+        записаний = json.loads(запис["запит"]["messages"][0]["content"][0]["text"])["answer_schema"]
+        відповідь = json.loads(json.loads(запис["відповідь"]["body"])["content"][0]["text"])
+        self.assertIn("remove", записаний["properties"])  # ДО: записаний запит пропонував `remove`
+        self.assertTrue(відповідь["remove"])
+        поля = self._дріт("вибір")["answer_schema"]["properties"]
+        приклад = {"version": "1", "chosen": self.образ.номер, "why": "She asked for this.", "accept": []}
+        self.assertLessEqual(set(поля), set(приклад))
+        for поле in поля:
+            with self.subTest(поле=поле):
+                дані = {"version": "1", "chosen": self.образ.номер, поле: приклад[поле]}
+                self.assertNotIsInstance(суд.вибір(дані, [self.образ], self.вироки, 1), Збій)
 
     def test_три_стани_чекліста(self):
         """Т28. Відсутні дані відрізнені від незастосовності й судженого."""
