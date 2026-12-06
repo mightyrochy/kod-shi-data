@@ -905,3 +905,34 @@ class ЇЇРічЗакриваєМісця(unittest.TestCase):
         номери = {р["ід"]: р["н"] for р in з_нею.речі}
         склад = розбір._склад([номери["skirt"], номери["pumps"]], з_нею, "outfit", set(номери.values()))
         self.assertEqual([р["ід"] for р in склад], ["її-ф1", "skirt", "pumps"])
+
+
+class СезонТканиниЗаКорпусом(unittest.TestCase):
+    def test_тканина_каже_сезон_лише_разом_із_товщиною_запису(self):
+        """K-MAT-03 за розбором корпусу (`аудит/звіти/суд-з-корпусу/тема-3.md`, п.1; диспетчер 06.12, варіант 1): тип
+        тканини чи волокно верху дає сигнал сезону, лише коли його засвідчує товщина запису, — важкий твід із `thick` не
+        на спеку, тонкий льон — не на мороз; твід середньої товщини (сукня `ж-14863@wearme.ua`) і вовна сигналу не
+        дають. Доти твід, оксамит, букле й велюр K-MAT-03 знімав уже на 10–18 °C (cool): у ж1 — 349 речей, звіт
+        `аудит/проби/добір-наново-0612/пороги/`."""
+        from ядро import під_день
+
+        def сукня(**код):
+            return річ.читати({"id": "ж-тест-тк", "слот": "сукня", "тип": "сукня", "назва": "Сукня", "ціна": 2000,
+                               "фото": ["t.jpg"], "мітки_речі": {"місце": "сукня", "код": {"kind": "dress", **код}}})
+
+        def сезон_тканини(р, погода):
+            return next(((в, причина) for вісь, в, причина in під_день.судити(р, під_день.День(погода=погода)).осі
+                         if вісь == "K-MAT-03"), None)
+
+        твід, важкий = сукня(fabric_type="tweed", thickness="medium"), сукня(fabric_type="tweed", thickness="thick")
+        льон = сукня(fiber=[{"part": "shell", "fiber": "linen", "share": 100}], thickness="thin")
+        вовна = сукня(fiber=[{"part": "shell", "fiber": "wool", "share": 100}], thickness="medium")
+        self.assertIsNone(сезон_тканини(твід, "cool"))
+        self.assertIsNone(сезон_тканини(вовна, "mild"))
+        self.assertEqual(сезон_тканини(важкий, "cool"), ("так", None))
+        self.assertEqual(сезон_тканини(важкий, "warm"), ("так", None))
+        self.assertEqual(сезон_тканини(важкий, "hot"), ("не", "fabric_off_temperature"))
+        self.assertEqual(сезон_тканини(льон, "cold"), ("так", None))
+        self.assertEqual(сезон_тканини(льон, "frost"), ("не", "fabric_off_temperature"))
+        self.assertIsNone(сезон_тканини(сукня(fiber=[{"part": "shell", "fiber": "linen", "share": 100}],
+                                              thickness="medium"), "frost"))
