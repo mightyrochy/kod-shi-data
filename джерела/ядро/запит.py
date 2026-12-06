@@ -58,7 +58,8 @@ def _ключі_пулу(колонки):
         ("n", "exact item number"),
         ("description", "the item as its photos and shop show it; words about occasion or season in it are the "
                         "shop's words: judge warmth and dressiness only by the warmth and dressiness columns"),
-        ("warmth", "the item's warmth: " + " < ".join(ШКАЛИ["тепло"]) + "; a–b is a range, a or b is uncertain"),
+        ("warmth", "the item's warmth: " + " < ".join(ШКАЛИ["тепло"]) + "; a–b is a range, a or b is uncertain; "
+                   "an item without this scale (shoes, hats) shows its insulation instead: none, light or warm"),
         ("dressiness", "the item's dressiness: " + " < ".join(ШКАЛИ["ошатність"])
                        + "; a–b is a range, a or b is uncertain"),
         ("garment_length", "the shop's garment length; reference is where it is measured from"),
@@ -435,6 +436,26 @@ def _щабель(річ, поле):
     return _значення(факт.значення)
 
 
+_УТЕПЛЕННЯ = {"none": "no", "light": "light", "warm": "warm"}
+
+
+def _тепло(річ):
+    """Тепло речі стилістці: щабель шкали `warmth` запису; у речі без цієї шкали (взуття, головний убір) — ступінь її
+    утеплення (`insulation.degree`): «light insulation», «warm insulation», «no insulation», «не певний» — як у шкали,
+    «light or warm insulation»; нема — «unknown». Опис каже сезон словами крамниці, а судити тепло ключ `description`
+    велить лише цією колонкою (рішення 03.12 (7)): без утеплення взуття в ній стояло б «unknown» на кожну пару (дошка
+    17645)."""
+    код = річ.код or {}
+    if "warmth" in код:
+        return _щабель(річ, "warmth")
+    утеплення = код.get("insulation")
+    ступінь = утеплення.значення.get("degree") if утеплення is not None and isinstance(утеплення.значення, dict) else None
+    ступені = ступінь[НЕ_ПЕВНИЙ] if isinstance(ступінь, dict) and isinstance(ступінь.get(НЕ_ПЕВНИЙ), list) else [ступінь]
+    if not ступені or not all(isinstance(с, str) and с in _УТЕПЛЕННЯ for с in ступені):
+        return "unknown"
+    return " or ".join(_УТЕПЛЕННЯ[с] for с in ступені) + " insulation"
+
+
 def _ознаки_коду(річ):
     """Колір, крій, візерунок, довжина й каблук речі кодами — факти картки (`межа_картки`); стилістці в рядку
     кандидата їх несе опис запису (`_рядок`)."""
@@ -450,7 +471,7 @@ def _рядок(н, річ, кандидат):
     """Кандидат стилістці: опис запису речі й лише те, чого опис не каже (`_КОЛОНКИ`)."""
     ранг = кандидат.get("факти_рангу", {})
     return {"n": н, "price": _значення(річ.ціна), "kind": СЛОТИ[річ.слот], "description": _значення(річ.опис),
-            "warmth": _щабель(річ, "warmth"), "dressiness": _щабель(річ, "dressiness"),
+            "warmth": _тепло(річ), "dressiness": _щабель(річ, "dressiness"),
             "palette_branch": ранг.get("branch") or "unknown",
             "garment_length": _значення(річ.поля["довжина_виробу"].значення),
             "shop_measurements": _компактні_мірки(річ.поля["мірки_крамниці"].значення) or "unknown",
