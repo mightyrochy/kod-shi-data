@@ -1,0 +1,605 @@
+{
+  "прогін": "пр-mxbkpiu70005",
+  "ядро": true,
+  "смуга_погоди": "frost",
+  "вироки_ядра": [
+    {
+      "заява": "palette_choice",
+      "authors": {
+        "scheme": "stylist",
+        "base": "stylist",
+        "saturation": "stylist"
+      },
+      "reasons": {
+        "scheme": [
+          "why_first_advice",
+          "why_her_contrast"
+        ],
+        "base": [
+          "why_occasion",
+          "why_weather"
+        ]
+      },
+      "fallback": null,
+      "rejected": []
+    },
+    {
+      "заява": "pool_coverage",
+      "взято": 3960,
+      "знято": 21501,
+      "слоти": {
+        "верх": 1060,
+        "низ": 409,
+        "сукня": 613,
+        "комплект": 127,
+        "верхній_шар": 111,
+        "взуття": 152,
+        "сумка": 809,
+        "пояс": 159,
+        "головний_убір": 71,
+        "шарф": 179,
+        "прикраси": 0,
+        "сережки": 69,
+        "намисто": 0,
+        "кольє": 62,
+        "браслет": 55,
+        "каблучка": 47,
+        "брошка": 17,
+        "волосся": 20
+      },
+      "причини": {
+        "fabric_off_temperature": 1386,
+        "unsupported_kind": 667,
+        "bad_record": 1,
+        "shoes_off_temperature": 2243,
+        "shoes_pile_wet": 397,
+        "shoes_not_protected": 2,
+        "shoes_not_warm": 374,
+        "shoes_warmth_unknown": 179,
+        "outerwear_warmth_unknown": 3,
+        "outerwear_not_closed": 1006,
+        "outerwear_not_warm": 468,
+        "palette_dose": 1619,
+        "outside_palette_selection": 13156
+      },
+      "нестача": [
+        {
+          "слот": "прикраси",
+          "є": 0,
+          "підлога": 20,
+          "причина": {
+            "catalogue_supply": 0
+          }
+        },
+        {
+          "слот": "намисто",
+          "є": 0,
+          "підлога": 20,
+          "причина": {
+            "catalogue_supply": 0
+          }
+        },
+        {
+          "слот": "брошка",
+          "є": 17,
+          "підлога": 20,
+          "причина": {
+            "palette_dose": 5
+          }
+        }
+      ],
+      "невідомі_межі": [
+        {
+          "поле": "сезон_тканини",
+          "скільки": 18203
+        },
+        {
+          "поле": "ошатність",
+          "скільки": 853
+        }
+      ],
+      "рука": 1
+    },
+    {
+      "заява": "bad_record",
+      "річ": "ж-17027@wearme.ua",
+      "збої": [
+        {
+          "вид": "bad_record",
+          "частина": "річ",
+          "поле": "мітки_речі.код.colour",
+          "що": "colour: порожній перелік",
+          "сирий": "[]",
+          "спроба": 1,
+          "секунди": null,
+          "дані": null
+        }
+      ],
+      "рука": 1
+    },
+    {
+      "заява": "hand_2_breakage",
+      "правила": [
+        "K-MAT-03",
+        "K-PAL-18"
+      ],
+      "коди": [
+        "K-MAT-03",
+        "K-PAL-18"
+      ],
+      "місця": [
+        "pool",
+        "judge"
+      ],
+      "доступні": [
+        "K-ACC-01",
+        "K-BOD-02",
+        "K-CRA-01",
+        "K-FIT-03",
+        "K-MAT-03",
+        "K-PAL-18",
+        "K-REG-01",
+        "K-SIL-03"
+      ],
+      "без_входу": {
+        "R-COL-16": "особа.бік_b.вхід: eyes_give_no_side",
+        "K-KOH-02": "сценарій.смуга_ошатності: none",
+        "K-OUT-33": "сценарій.смуга_погоди: none_or_cold_suppresses_draped",
+        "K-COL-06-M": "метал: no_self_report_no_jewellery_wish_no_undertone",
+        "K-SHO-16": "сценарій.тривалість_год|дорога_пішки_хв|поверхня: none",
+        "R-MUA-02": "сценарій.макіяж: no_makeup_advice_applies"
+      },
+      "пул": {
+        "верх": {
+          "removed": 151,
+          "added": 124,
+          "reordered": 0
+        },
+        "верхній_шар": {
+          "removed": 45,
+          "added": 3,
+          "reordered": 0
+        },
+        "взуття": {
+          "removed": 1,
+          "added": 0,
+          "reordered": 0
+        },
+        "волосся": {
+          "removed": 7,
+          "added": 7,
+          "reordered": 0
+        },
+        "головний_убір": {
+          "removed": 30,
+          "added": 1,
+          "reordered": 0
+        },
+        "комплект": {
+          "removed": 36,
+          "added": 20,
+          "reordered": 8
+        },
+        "низ": {
+          "removed": 39,
+          "added": 70,
+          "reordered": 0
+        },
+        "пояс": {
+          "removed": 7,
+          "added": 0,
+          "reordered": 0
+        },
+        "сукня": {
+          "removed": 28,
+          "added": 135,
+          "reordered": 0
+        },
+        "сумка": {
+          "removed": 5,
+          "added": 2,
+          "reordered": 0
+        },
+        "шарф": {
+          "removed": 109,
+          "added": 1,
+          "reordered": 0
+        },
+        "rejected_by": {
+          "fabric_in_season_hand_2": 2698
+        }
+      },
+      "запит": [],
+      "рука": 2
+    },
+    {
+      "заява": "pool_coverage",
+      "взято": 3866,
+      "знято": 21595,
+      "слоти": {
+        "верх": 1031,
+        "низ": 442,
+        "сукня": 717,
+        "комплект": 113,
+        "верхній_шар": 72,
+        "взуття": 151,
+        "сумка": 805,
+        "пояс": 151,
+        "головний_убір": 43,
+        "шарф": 71,
+        "прикраси": 0,
+        "сережки": 69,
+        "намисто": 0,
+        "кольє": 62,
+        "браслет": 55,
+        "каблучка": 47,
+        "брошка": 17,
+        "волосся": 20
+      },
+      "причини": {
+        "fabric_in_season_hand_2": 2698,
+        "unsupported_kind": 667,
+        "bad_record": 1,
+        "shoes_off_temperature": 2152,
+        "shoes_pile_wet": 353,
+        "shoes_not_protected": 2,
+        "shoes_not_warm": 362,
+        "shoes_warmth_unknown": 179,
+        "outerwear_warmth_unknown": 3,
+        "outerwear_not_closed": 865,
+        "outerwear_not_warm": 405,
+        "palette_dose": 1488,
+        "outside_palette_selection": 12420
+      },
+      "нестача": [
+        {
+          "слот": "прикраси",
+          "є": 0,
+          "підлога": 20,
+          "причина": {
+            "catalogue_supply": 0
+          }
+        },
+        {
+          "слот": "намисто",
+          "є": 0,
+          "підлога": 20,
+          "причина": {
+            "catalogue_supply": 0
+          }
+        },
+        {
+          "слот": "брошка",
+          "є": 17,
+          "підлога": 20,
+          "причина": {
+            "palette_dose": 5
+          }
+        }
+      ],
+      "невідомі_межі": [
+        {
+          "поле": "сезон_тканини",
+          "скільки": 18203
+        },
+        {
+          "поле": "ошатність",
+          "скільки": 734
+        }
+      ],
+      "рука": 2
+    },
+    {
+      "заява": "bad_record",
+      "річ": "ж-17027@wearme.ua",
+      "збої": [
+        {
+          "вид": "bad_record",
+          "частина": "річ",
+          "поле": "мітки_речі.код.colour",
+          "що": "colour: порожній перелік",
+          "сирий": "[]",
+          "спроба": 1,
+          "секунди": null,
+          "дані": null
+        }
+      ],
+      "рука": 2
+    },
+    {
+      "крок": "складання",
+      "збій": {
+        "вид": "схема",
+        "частина": "розбір",
+        "поле": "outfits[filter_and_rank_01].items",
+        "що": "outfits[filter_and_rank_01].items: missing required kind outerwear; outfits[filter_and_rank_02].items: missing required kind outerwear; outfits[anchor_first_01].items: missing required kind shoes; outfits[ease_the_knot_01].items: missing required kind shoes; outfits[free_01].items: missing required kind outerwear; outfits[free_02].items: missing required kind outerwear; outfits[filter_and_rank_03].items: missing required kind shoes; outfits[anchor_first_02].items: missing required kind shoes; outfits[free_03].items: missing required kind outerwear; outfits[free_04].items: missing required kind outerwear",
+        "сирий": "{\n  \"version\": \"1\",\n  \"outfits\": [\n    {\n      \"id\": \"filter_and_rank_01\",\n      \"items\": [\n        \"#82·06\",\n        \"#95·07\"\n      ],\n      \"caption\": \"Чорні зимові гольєнтові чоботи (#82·06) з натуральної шкіри та м'яким футером підходять до сірого структурованого тутової сумки (#95·07) для офісу в морозну погоду. Образ лаконічний, стриманий і теплий.\",\n      \"pole\": \"filter_and_rank\",\n      \"deliberate\": [],\n      \"done\": [\n        {\n          \"finding\": \"Потрібні чоботи та пальто.\",\n          \"action\": \"fixed\"\n        }\n      ],\n      \"worn\": [\n        {\n          \"item\": \"#82·06\",\n          \"near_face\": null,\n          \"visible_under_coat\": null\n        },\n        {\n          \"item\": \"#95·07\",\n          \"near_face\": null,\n          \"visible_under_coat\": null\n        }\n      ]\n    },\n    {\n      \"id\": \"filter_and_rank_02\",\n      \"items\": [\n        \"#142·06\",\n        \"#95·07\"\n      ],\n      \"caption\": \"Високі чоботи на масивному каблуку з камуфляжним елементом (#142·06) додають динаміки до суворого сірого тутової сумки (#95·07). Використані як шарування взуття для зимових виходів.\",\n      \"pole\": \"filter_and_rank\",\n      \"deliberate\": [],\n      \"done\": [\n        {\n          \"finding\": \"Варіативність за рахунок каблука.\",\n          \"action\": \"fixed\"\n        }\n      ],\n      \"worn\": [\n        {\n          \"item\": \"#142·06\",\n          \"near_face\": null,\n          \"visible_under_coat\": null\n        },\n        {\n          \"item\": \"#95·07\",\n          \"near_face\": null,\n          \"visible_under_coat\": null\n        }\n      ]\n    },\n    {\n      \"id\": \"anchor_first_01\",\n      \"items\": [\n        \"#48·15\"\n      ],\n      \"additions\": [\n        {\n          \"name\": \"Чорні зимові гольєнтові чоботи\",\n          \"kind\": \"shoes\",\n          \"type\": \"основа взуття\",\n          \"warmth\": \"warm insulation\",\n          \"colour\": \"чорний\"\n        },\n        {\n          \"name\": \"Світлий довгий шарф або пухнаста кофта\",\n          \"kind\": \"outerwear/layering\",\n          \"type\": \"тепло\",\n      ",
+        "спроба": 1,
+        "секунди": null,
+        "дані": null
+      },
+      "рука": 1
+    },
+    {
+      "заява": "outfit_judged",
+      "образ": "р3-без_коду-1",
+      "склад": [
+        "о1",
+        "о2",
+        "о3",
+        "о4",
+        "о5",
+        "о6"
+      ],
+      "рука": 3
+    },
+    {
+      "заява": "outfit_judged",
+      "образ": "р4-без_коду-1",
+      "склад": [
+        "о1",
+        "о2",
+        "о3",
+        "о4",
+        "о5"
+      ],
+      "рука": 4
+    },
+    {
+      "крок": "складання",
+      "збій": {
+        "вид": "схема",
+        "частина": "розбір",
+        "поле": "outfits[outfit_01].items",
+        "що": "outfits[outfit_01].items: missing required kind shoes; outfits[outfit_02].items: missing required kind shoes; outfits[outfit_03].items: missing required kind outerwear; outfits[outfit_04].items: missing required kind shoes; outfits[outfit_05].items: missing dress, set, or top and bottom; outfits[outfit_06].items: missing dress, set, or top and bottom; outfits[outfit_07].items: missing required kind outerwear; outfits[outfit_08].items: missing dress, set, or top and bottom; outfits[outfit_09].items: missing dress, set, or top and bottom; outfits[outfit_10].items: missing dress, set, or top and bottom",
+        "сирий": "{\n  \"version\": \"1\",\n  \"outfits\": [\n    {\n      \"id\": \"outfit_01\",\n      \"items\": [\n        \"#645·01\",\n        \"#989·01\",\n        \"#25·05\"\n      ],\n      \"pole\": \"anchor_first\",\n      \"deliberate\": [\n        {\n          \"item\": \"#173·07\",\n          \"why\": \"Bag selection: A black suede bucket bag (#173·07) is chosen to complement the warm beige tones of the outfit (top #989·01, sweater #645·01) and provide a structured accent against the relaxed fit.\",\n          \"finding\": \"addition\"\n        }\n      ],\n      \"worn\": [\n        {\n          \"item\": \"#645·01\",\n          \"visible_under_coat\": \"no\"\n        },\n        {\n          \"item\": \"#989·01\",\n          \"visible_under_coat\": \"yes\"\n        }\n      ]\n    },\n    {\n      \"id\": \"outfit_02\",\n      \"items\": [\n        \"#301·01\",\n        \"#120·02\",\n        \"#48·05\"\n      ],\n      \"pole\": \"filter_and_rank\",\n      \"deliberate\": [\n        {\n          \"item\": \"#389·07\",\n          \"why\": \"Bag selection: A large woven textile tote (#389·07) in light beige and brown is selected to match the neutral melange knit of the top (#301·01) and the soft texture of the trousers (#120·02), creating a cohesive, understated look for a cold workday.\",\n          \"finding\": \"addition\"\n        }\n      ],\n      \"worn\": [\n        {\n          \"item\": \"#301·01\",\n          \"visible_under_coat\": \"no\"\n        },\n        {\n          \"item\": \"#120·02\",\n          \"visible_under_coat\": \"yes\"\n        }\n      ]\n    },\n    {\n      \"id\": \"outfit_03\",\n      \"items\": [\n        \"#18·02\",\n        \"#27·06\"\n      ],\n      \"pole\": \"filter_and_rank\",\n      \"deliberate\": [\n        {\n          \"item\": \"#59·04\",\n          \"why\": \"Set selection: The white cotton two-piece set (#59·04) offers a smart, crisp silhouette suitable for work. It provides a clean alternative to knits, balancing the formality of the straight-leg trousers with a structured shirt top.\",\n          \"finding\": \"addition\"\n        }\n      ],\n      \"worn\": [\n        {\n          \"item\": \"#18·02\",\n          \"visib",
+        "спроба": 1,
+        "секунди": null,
+        "дані": null
+      },
+      "рука": 2
+    },
+    {
+      "крок": "складання",
+      "збій": {
+        "вид": "схема",
+        "частина": "розбір",
+        "поле": "outfits[anchor_first_01].items",
+        "що": "outfits[anchor_first_01].items: missing required kind shoes; outfits[ease_the_knot_01].items: missing required kind outerwear; outfits[filter_and_rank_02].items: missing required kind shoes; outfits[anchor_first_02].items: missing required kind shoes; outfits[ease_the_knot_02].items: missing required kind shoes; outfits[free_01].items: missing required kind shoes; outfits[filter_and_rank_03].items: missing required kind shoes; outfits[free_02].items: missing required kind outerwear; outfits[free_03].items: missing required kind shoes",
+        "сирий": "{\n  \"version\": \"1\",\n  \"outfits\": [\n    {\n      \"id\": \"anchor_first_01\",\n      \"items\": [\n        \"#26·07\"\n      ],\n      \"caption\": \"М'яка, структурована сумка-сумка з природною замшею та золотою фурнітурою створює основу для офісного образу. Вона доповнює палітру нейтральними та синіми відтінками, ідеально пасуючи до сукня або комбінації верх-низ у білому та блакитному. Ця деталь додає елегантності та функціональності для роботи в зимові дні.\",\n      \"day\": \"work\",\n      \"pole\": \"anchor_first\",\n      \"deliberate\": [\n        {\n          \"item\": \"#26·07\",\n          \"why\": \"Яскравий якорний акцент: м'яка замша та золоті застібки додають ошатності, необхідної для офісу.\"\n        }\n      ],\n      \"worn\": [\n        {\n          \"item\": \"#26·07\",\n          \"near_face\": \"yes\",\n          \"visible_under_coat\": \"no\"\n        }\n      ]\n    },\n    {\n      \"id\": \"filter_and_rank_01\",\n      \"items\": [\n        \"#321·03\",\n        \"#98·05\",\n        \"#48·06\"\n      ],\n      \"caption\": \"Світле ситцеве сарафанне плаття з кутовим вирізом і м'якими складками — чудовий варіант для офісу, яке легко створити шаруватістю. Довге вовняне пальто в сірому та бірюзовому принті додає ошатності та захищає від морозу, а чорні взуття-челсі з гладкою шкірою завершують вигляд. Цей образ ідеально підходить для роботи в холодну пору року.\",\n      \"day\": \"work\",\n      \"pole\": \"filter_and_rank\"\n    },\n    {\n      \"id\": \"ease_the_knot_01\",\n      \"items\": [\n        \"#639·01\",\n        \"#294·02\",\n        \"#82·06\"\n      ],\n      \"caption\": \"Дзеркальний топ у світло-бежевому кольорі з високим круглим вирізом ідентифікує цей образ як офісний. Біле сукняне плаття з вертикальною пестрою до коліна додає легкості та м'якості, а чорні зимові взуття-челсі з високою щиколоткою захищають від холоду та вітру. Цей образ ідеально підходить для роботи в офісі.\",\n      \"day\": \"work\",\n      \"pole\": \"ease_the_knot\"\n    },\n    {\n      \"id\": \"filter_and_rank_02\",\n      \"items\": [\n        \"#86·04\",\n        \"#27·08\",\n        \"#731·07\"",
+        "спроба": 2,
+        "секунди": null,
+        "дані": null
+      },
+      "рука": 1
+    },
+    {
+      "крок": "складання",
+      "заява": "verified_outfits_kept",
+      "спроба": 2,
+      "образи": [
+        "filter_and_rank_01"
+      ],
+      "рука": 1
+    },
+    {
+      "заява": "outfit_judged",
+      "образ": "filter_and_rank_01",
+      "склад": [
+        "#321·03",
+        "#98·05",
+        "#48·06"
+      ],
+      "рука": 1
+    },
+    {
+      "крок": "текст_картки",
+      "збій": {
+        "вид": "текст_картки",
+        "частина": "розбір",
+        "поле": "facts",
+        "що": "item_names_missing: f1, f2, f3, f4, f5, f6",
+        "сирий": null,
+        "спроба": 1,
+        "секунди": null,
+        "дані": {
+          "відхилення": {
+            "item_names_missing": 1
+          }
+        }
+      },
+      "рука": 3
+    },
+    {
+      "крок": "складання",
+      "збій": {
+        "вид": "схема",
+        "частина": "розбір",
+        "поле": "outfits[outfit_01].items",
+        "що": "outfits[outfit_01].items: missing dress, set, or top and bottom; outfits[outfit_02].items: missing required kind outerwear; outfits[outfit_03].items: missing required kind shoes; outfits[outfit_04].items: missing required kind shoes; outfits[outfit_05].items: missing required kind shoes; outfits[outfit_06].items: missing required kind shoes; outfits[outfit_07].items: missing required kind outerwear; outfits[outfit_08].items: missing required kind outerwear; outfits[outfit_09].items: missing required kind shoes; outfits[outfit_10].items: missing required kind outerwear",
+        "сирий": "{\n  \"version\": \"1\",\n  \"outfits\": [\n    {\n      \"id\": \"outfit_01\",\n      \"items\": [\"#16·05\", \"#58·06\", \"#173·07\"],\n      \"pole\": \"anchor_first\",\n      \"deliberate\": [],\n      \"worn\": [\n        { \"item\": \"#16·05\", \"near_face\": \"yes\", \"visible_under_coat\": null },\n        { \"item\": \"#58·06\", \"near_face\": \"yes\", \"visible_under_coat\": null },\n        { \"item\": \"#173·07\", \"near_face\": \"no\", \"visible_under_coat\": null }\n      ]\n    },\n    {\n      \"id\": \"outfit_02\",\n      \"items\": [\"#903·01\", \"#324·02\", \"#18·02\", \"#53·06\"],\n      \"pole\": \"filter_and_rank\",\n      \"deliberate\": [],\n      \"worn\": [\n        { \"item\": \"#903·01\", \"near_face\": \"yes\", \"visible_under_coat\": null },\n        { \"item\": \"#324·02\", \"near_face\": \"no\", \"visible_under_coat\": null },\n        { \"item\": \"#18·02\", \"near_face\": \"no\", \"visible_under_coat\": null },\n        { \"item\": \"#53·06\", \"near_face\": \"no\", \"visible_under_coat\": null }\n      ]\n    },\n    {\n      \"id\": \"outfit_03\",\n      \"items\": [\"#18·02\", \"#48·05\"],\n      \"pole\": \"ease_the_knot\",\n      \"deliberate\": [\n        {\n          \"item\": \"#18·02\",\n          \"why\": \"Choosing the structured suiting trousers to provide a formal anchor for the 'work' occasion, balancing the casual outerwear.\",\n          \"finding\": \"The straight leg and high waist of #18·02 create a clean line suitable for a worker role.\"\n        }\n      ],\n      \"worn\": [\n        { \"item\": \"#18·02\", \"near_face\": \"no\", \"visible_under_coat\": null },\n        { \"item\": \"#48·05\", \"near_face\": \"no\", \"visible_under_coat\": null }\n      ]\n    },\n    {\n      \"id\": \"outfit_04\",\n      \"items\": [\"#989·01\", \"#32·05\"],\n      \"pole\": \"ease_the_knot\",\n      \"deliberate\": [],\n      \"worn\": [\n        { \"item\": \"#989·01\", \"near_face\": \"yes\", \"visible_under_coat\": null },\n        { \"item\": \"#32·05\", \"near_face\": \"no\", \"visible_under_coat\": null }\n      ]\n    },\n    {\n      \"id\": \"outfit_05\",\n      \"items\": [\"#169·03\", \"#48·05\"],\n      \"pole\": \"anchor_first\",\n      \"deliberate\": [],\n      \"worn\": [\n        { \"",
+        "спроба": 2,
+        "секунди": null,
+        "дані": null
+      },
+      "рука": 2
+    },
+    {
+      "крок": "текст_картки",
+      "збій": {
+        "вид": "текст_картки",
+        "частина": "розбір",
+        "поле": "facts",
+        "що": "code_in_text: a_line; silhouette_missing: f18, f19, f20, f21, f22; facts_not_told: f10, f11, f12, f13, f14, f15, f16, f17, f9",
+        "сирий": null,
+        "спроба": 1,
+        "секунди": null,
+        "дані": {
+          "відхилення": {
+            "code_in_text": 1,
+            "silhouette_missing": 1,
+            "facts_not_told": 1
+          }
+        }
+      },
+      "рука": 1
+    },
+    {
+      "крок": "текст_картки",
+      "збій": {
+        "вид": "текст_картки",
+        "частина": "розбір",
+        "поле": "facts",
+        "що": "silhouette_missing: f18, f19, f20, f21, f22; facts_not_told: f10, f11, f12, f13, f14, f15, f16, f17",
+        "сирий": null,
+        "спроба": 2,
+        "секунди": null,
+        "дані": {
+          "відхилення": {
+            "silhouette_missing": 1,
+            "facts_not_told": 1
+          }
+        }
+      },
+      "рука": 1
+    },
+    {
+      "рука": 2,
+      "збій": {
+        "вид": "схема",
+        "частина": "розбір",
+        "поле": "outfits[outfit_01].items",
+        "що": "outfits[outfit_01].items: missing dress, set, or top and bottom; outfits[outfit_02].items: missing required kind outerwear; outfits[outfit_03].items: missing required kind shoes; outfits[outfit_04].items: missing required kind shoes; outfits[outfit_05].items: missing required kind shoes; outfits[outfit_06].items: missing required kind shoes; outfits[outfit_07].items: missing required kind outerwear; outfits[outfit_08].items: missing required kind outerwear; outfits[outfit_09].items: missing required kind shoes; outfits[outfit_10].items: missing required kind outerwear",
+        "сирий": "{\n  \"version\": \"1\",\n  \"outfits\": [\n    {\n      \"id\": \"outfit_01\",\n      \"items\": [\"#16·05\", \"#58·06\", \"#173·07\"],\n      \"pole\": \"anchor_first\",\n      \"deliberate\": [],\n      \"worn\": [\n        { \"item\": \"#16·05\", \"near_face\": \"yes\", \"visible_under_coat\": null },\n        { \"item\": \"#58·06\", \"near_face\": \"yes\", \"visible_under_coat\": null },\n        { \"item\": \"#173·07\", \"near_face\": \"no\", \"visible_under_coat\": null }\n      ]\n    },\n    {\n      \"id\": \"outfit_02\",\n      \"items\": [\"#903·01\", \"#324·02\", \"#18·02\", \"#53·06\"],\n      \"pole\": \"filter_and_rank\",\n      \"deliberate\": [],\n      \"worn\": [\n        { \"item\": \"#903·01\", \"near_face\": \"yes\", \"visible_under_coat\": null },\n        { \"item\": \"#324·02\", \"near_face\": \"no\", \"visible_under_coat\": null },\n        { \"item\": \"#18·02\", \"near_face\": \"no\", \"visible_under_coat\": null },\n        { \"item\": \"#53·06\", \"near_face\": \"no\", \"visible_under_coat\": null }\n      ]\n    },\n    {\n      \"id\": \"outfit_03\",\n      \"items\": [\"#18·02\", \"#48·05\"],\n      \"pole\": \"ease_the_knot\",\n      \"deliberate\": [\n        {\n          \"item\": \"#18·02\",\n          \"why\": \"Choosing the structured suiting trousers to provide a formal anchor for the 'work' occasion, balancing the casual outerwear.\",\n          \"finding\": \"The straight leg and high waist of #18·02 create a clean line suitable for a worker role.\"\n        }\n      ],\n      \"worn\": [\n        { \"item\": \"#18·02\", \"near_face\": \"no\", \"visible_under_coat\": null },\n        { \"item\": \"#48·05\", \"near_face\": \"no\", \"visible_under_coat\": null }\n      ]\n    },\n    {\n      \"id\": \"outfit_04\",\n      \"items\": [\"#989·01\", \"#32·05\"],\n      \"pole\": \"ease_the_knot\",\n      \"deliberate\": [],\n      \"worn\": [\n        { \"item\": \"#989·01\", \"near_face\": \"yes\", \"visible_under_coat\": null },\n        { \"item\": \"#32·05\", \"near_face\": \"no\", \"visible_under_coat\": null }\n      ]\n    },\n    {\n      \"id\": \"outfit_05\",\n      \"items\": [\"#169·03\", \"#48·05\"],\n      \"pole\": \"anchor_first\",\n      \"deliberate\": [],\n      \"worn\": [\n        { \"",
+        "спроба": 2,
+        "секунди": null,
+        "дані": null
+      }
+    }
+  ],
+  "картки": [
+    {
+      "рука": 4,
+      "збій": false,
+      "вирок": "р4-без_коду-1",
+      "речі": [
+        {
+          "назва": "Пальто з вовняної суміші середньої довжини",
+          "слот": "верхній_шар",
+          "id": "о1"
+        },
+        {
+          "назва": "Сукня-трапеція з шовкової суміші",
+          "слот": "сукня",
+          "id": "о2"
+        },
+        {
+          "назва": "Ребристе кашемірове горло як базовий шар",
+          "слот": "верх",
+          "id": "о3"
+        },
+        {
+          "назва": "Челсі-боти",
+          "слот": "взуття",
+          "id": "о4"
+        },
+        {
+          "назва": "Мінімалістичний срібний кулон на ланцюжку",
+          "слот": "прикраси",
+          "id": "о5"
+        }
+      ],
+      "текст": "Ти йдеш пішки на роботу в офіс при мінус п'ятнадцяти градусах морозу та снігу, тому тобі потрібен верхній шар, зручне взуття для ходьби та утеплений одяг.\nСтруктуроване овес-кольорове пальто середньої довжини чудово поєднується з гладкою сукнею-комбінацією та гнучким кашеміровим горлом, адже щільна тканина захищає від вітру, а шовкова драпіровка підштанного шару додає м’якості.\nЧелсі-боти з гладкої шкіри забезпечують безпеку при ходінні по снігу, адже платформа та високий край штанини захищають від вологи.\nЛегкі срібні прикраси не додають зайвої ваги, що важливо для теплового комфорту на сильному морозі.\nЯк це носити\nЗав’яжи горло овес-кольорового пальто трохи вище, щоб повністю захистити шию від холоду.\nПідбери гнучке кашемірове горло так, щоб воно не стискало груди, а челсі-боти зроби вільними навколо литки для кращої циркуляції крові.\nЗалиш сукню-комбінацію над челсі-ботами, щоб уникнути натирання тканини об взуття.\nАбо додати картинку вручну\nВдягнеш?\nвдягну як є\nзмінила б одну річ\nне вдягну\nЦе саме твоє — чи просто гарний образ?\nсаме моє\nпросто гарний\nне моє\nЩо скажеш про цей образ?\n\nКілька речень, як подрузі: що впало в око, що б змінила.\n\nабо скажи голосом — це швидше\nЗаписати вердикт"
+    },
+    {
+      "рука": 3,
+      "збій": false,
+      "вирок": "р3-без_коду-1",
+      "речі": [
+        {
+          "назва": "блейзер",
+          "слот": "верхній_шар",
+          "id": "о1"
+        },
+        {
+          "назва": "светр",
+          "слот": "верх",
+          "id": "о2"
+        },
+        {
+          "назва": "штани",
+          "слот": "низ",
+          "id": "о3"
+        },
+        {
+          "назва": "чоботи",
+          "слот": "взуття",
+          "id": "о4"
+        },
+        {
+          "назва": "сережки",
+          "слот": "сережки",
+          "id": "о5"
+        },
+        {
+          "назва": "пасок",
+          "слот": "пояс",
+          "id": "о6"
+        }
+      ],
+      "текст": "Другий образблейзерзамінитисветрзамінитиштанизамінитичоботизамінитисережкизамінитипасокзамінитиТи йдеш на роботу крізь мороз і сніг.\nТвій образ складається з блейзера, светра, штанів, чобіт, сережок та паска.Як це носитиОскільки мороз і сніг роблять землю холодною й слизькою, ти повинна носити класичні шкіряні черевики-ботільйони, щоб захистити свої ноги від негоди під час ходьби.Щоб визначити талію під структурованим блейзером з вовняної суміші, ти маєш одягнути шкіряний пасок поверх светра й штанів, аби зберегти чіткий силует у цю холодну погоду.Приміряти на себеАбо додати картинку вручнуПоказатиВдягнеш?вдягну як єзмінила б одну річне вдягнуЦе саме твоє — чи просто гарний образ?саме моєпросто гарнийне моєЩо скажеш про цей образ?Кілька речень, як подрузі: що впало в око, що б змінила.або скажи голосом — це швидшеколірфасонпоєднаннястильнагодапогодазручністьцінане впевнена, що на мені так будехочу спробуватисправа у фотоЗаписати вердикт"
+    },
+    {
+      "рука": 1,
+      "збій": false,
+      "вирок": "filter_and_rank_01",
+      "речі": [
+        {
+          "назва": "Сарафан міні на резинці",
+          "слот": "сукня",
+          "id": "ж-14416@wearme.ua"
+        },
+        {
+          "назва": "Двокольорове пальто жіноче з вовни та кашеміру",
+          "слот": "верхній_шар",
+          "id": "ж53-01abb7c39deff1b37932@yulashop.com.ua"
+        },
+        {
+          "назва": "LeBERDES Чоботи зимові чорні",
+          "слот": "взуття",
+          "id": "ж53-afa22164bf009f2ff11d@favoriteshoes.com.ua"
+        }
+      ],
+      "текст": "Третій образСарафан міні на резинціwearme · 855 ₴замінитиДвокольорове пальто жіноче з вовни та кашеміруyulashop · 9 700 ₴замінитиLeBERDES Чоботи зимові чорніfavoriteshoes · 7 950 ₴замінитиРазом18 505 ₴Чому цей образПальто має прямий крій і сягає трохи нижче коліна, підкреслюючи твою фігуру.\nСвітлоблакитний сарафан у поєднанні з темно-сірим пальтом створюють виразну тональну схему.\nОбраз формує сарафан: його трапецієподібний крій і довжина нижче коліна додають легкості силуету.\nУ солону погоду теплі речі зношуються швидше, тому варто враховувати це при виборі взуття.Як це носитиОбери чоботи — вони зігріють тебе у сніжну та холодну пору року.Перед покупкою перевір свої мірки з таблицею розмірів крамниці.Приміряти на себеАбо додати картинку вручнуПоказатиЩо я не змогла перевірити · 1Чоботи мають високу підошву з гумовим протектором, що захищає від снігу й сольової суміші на вулицях.Вдягнеш?вдягну як єзмінила б одну річне вдягнуЦе саме твоє — чи просто гарний образ?саме моєпросто гарнийне моєЩо скажеш про цей образ?Кілька речень, як подрузі: що впало в око, що б змінила.або скажи голосом — це швидшеколірфасонпоєднаннястильнагодапогодазручністьцінане впевнена, що на мені так будехочу спробуватисправа у фотоЗаписати вердикт"
+    },
+    {
+      "рука": 2,
+      "збій": {
+        "вид": "схема",
+        "частина": "розбір",
+        "поле": "outfits[outfit_01].items",
+        "що": "outfits[outfit_01].items: missing dress, set, or top and bottom; outfits[outfit_02].items: missing required kind outerwear; outfits[outfit_03].items: missing required kind shoes; outfits[outfit_04].items: missing required kind shoes; outfits[outfit_05].items: missing required kind shoes; outfits[outfit_06].items: missing required kind shoes; outfits[outfit_07].items: missing required kind outerwear; outfits[outfit_08].items: missing required kind outerwear; outfits[outfit_09].items: missing required kind shoes; outfits[outfit_10].items: missing required kind outerwear",
+        "сирий": "{\n  \"version\": \"1\",\n  \"outfits\": [\n    {\n      \"id\": \"outfit_01\",\n      \"items\": [\"#16·05\", \"#58·06\", \"#173·07\"],\n      \"pole\": \"anchor_first\",\n      \"deliberate\": [],\n      \"worn\": [\n        { \"item\": \"#16·05\", \"near_face\": \"yes\", \"visible_under_coat\": null },\n        { \"item\": \"#58·06\", \"near_face\": \"yes\", \"visible_under_coat\": null },\n        { \"item\": \"#173·07\", \"near_face\": \"no\", \"visible_under_coat\": null }\n      ]\n    },\n    {\n      \"id\": \"outfit_02\",\n      \"items\": [\"#903·01\", \"#324·02\", \"#18·02\", \"#53·06\"],\n      \"pole\": \"filter_and_rank\",\n      \"deliberate\": [],\n      \"worn\": [\n        { \"item\": \"#903·01\", \"near_face\": \"yes\", \"visible_under_coat\": null },\n        { \"item\": \"#324·02\", \"near_face\": \"no\", \"visible_under_coat\": null },\n        { \"item\": \"#18·02\", \"near_face\": \"no\", \"visible_under_coat\": null },\n        { \"item\": \"#53·06\", \"near_face\": \"no\", \"visible_under_coat\": null }\n      ]\n    },\n    {\n      \"id\": \"outfit_03\",\n      \"items\": [\"#18·02\", \"#48·05\"],\n      \"pole\": \"ease_the_knot\",\n      \"deliberate\": [\n        {\n          \"item\": \"#18·02\",\n          \"why\": \"Choosing the structured suiting trousers to provide a formal anchor for the 'work' occasion, balancing the casual outerwear.\",\n          \"finding\": \"The straight leg and high waist of #18·02 create a clean line suitable for a worker role.\"\n        }\n      ],\n      \"worn\": [\n        { \"item\": \"#18·02\", \"near_face\": \"no\", \"visible_under_coat\": null },\n        { \"item\": \"#48·05\", \"near_face\": \"no\", \"visible_under_coat\": null }\n      ]\n    },\n    {\n      \"id\": \"outfit_04\",\n      \"items\": [\"#989·01\", \"#32·05\"],\n      \"pole\": \"ease_the_knot\",\n      \"deliberate\": [],\n      \"worn\": [\n        { \"item\": \"#989·01\", \"near_face\": \"yes\", \"visible_under_coat\": null },\n        { \"item\": \"#32·05\", \"near_face\": \"no\", \"visible_under_coat\": null }\n      ]\n    },\n    {\n      \"id\": \"outfit_05\",\n      \"items\": [\"#169·03\", \"#48·05\"],\n      \"pole\": \"anchor_first\",\n      \"deliberate\": [],\n      \"worn\": [\n        { \"",
+        "спроба": 2,
+        "секунди": null,
+        "дані": null
+      },
+      "вирок": null,
+      "речі": [],
+      "текст": "Цей образ не вийшов. Спробуй зібрати образи ще раз."
+    }
+  ],
+  "подія": {
+    "почато": 1796544742563,
+    "зайнято": false,
+    "готово": true,
+    "статус": {
+      "код": "",
+      "шар": "",
+      "подій": 1
+    },
+    "прогін": "пр-mxbkpiu70005",
+    "картки": true,
+    "час": 1796545338539
+  }
+}

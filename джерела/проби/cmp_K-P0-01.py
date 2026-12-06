@@ -18,7 +18,8 @@ evidence»), решта стоїть реплікою за дефолтом. Т�
 import sys, pathlib, json, random
 _КОРІНЬ = pathlib.Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(_КОРІНЬ))
-import feed as Ф, bridge as B, композитор_оцінка as КМ, fit as ПС, silhouette as СЛ
+import bridge as B, композитор_оцінка as КМ, fit as ПС, silhouette as СЛ
+import фід_каталог as Ф
 
 не_сидить = dict(блок_посадки=1, блокує=1, сума_сил=0.0, речі=[])
 сидить = dict(блок_посадки=0, блокує=5, сума_сил=9.9, речі=[])

@@ -7,7 +7,7 @@
 import sys, os, json, tempfile
 ДЖ = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..", "джерела")
 sys.path.insert(0, ДЖ); os.chdir(ДЖ)
-import bridge as B, feed as Ф
+import bridge as B, фід_каталог as Ф
 
 вх = json.load(open("стенд_вх.json", encoding="utf-8"))
 d0 = dict(вх, каталог=Ф.каталог_на_диску("каталог_brief.xml"), варіантів=10, ремонт_варіантів=5,

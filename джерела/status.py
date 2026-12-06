@@ -194,7 +194,7 @@
     # Записи похибки вимірів тіла: рівні шаблону `areas.РІВНІ` — їхні середні (рішення 06.11 «орієнтири тіла»).
     "похибка_вимірів_тіла",
     "colorspace", "coordination", "extract", "face_contrast", "face_features",
-    "feed", "fit", "graph", "hypergraph", "language_gate",
+    "fit", "graph", "hypergraph", "language_gate",
     "outfit", "місце_речі", "palette", "palettes", "personal_palette",
     "profile", "silhouette", "status",
     "statements", "trace", "verify", "знахідка", "каблук", "реєстри",

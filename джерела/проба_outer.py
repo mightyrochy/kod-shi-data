@@ -23,7 +23,7 @@ import sys as _sys
 
 _sys.path.insert(0, _os.path.dirname(_os.path.abspath(__file__)))
 
-import feed as _Ф
+import фід_верхнє as _Ф
 from верхнє_довжина import каскад_шарів, краї
 from верхнє_стан import драбина_припусків, стан
 from суд_погода import придушення, теплові_знахідки

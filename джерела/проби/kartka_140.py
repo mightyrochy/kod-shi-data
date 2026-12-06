@@ -8,9 +8,11 @@
 слова з «…». Запуск із теки `джерела`: `python3 проби/kartka_140.py`."""
 import sys, os, json
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__)))); os.chdir(sys.path[0])
-import міст_опис as МО, аксесуари_структура as АС, feed as Ф
+import міст_опис as МО, аксесуари_структура as АС
+import фід_розбір
+import фід_слот
 КАТ = "каталог_повний.xml" if os.path.exists("каталог_повний.xml") else "каталог_brief.xml"
-оф = Ф.читати_yml(КАТ)[0]
+оф = фід_розбір.читати_yml(КАТ)[0]
 без_фото = next(o["id"] for o in оф if not (o.get("фото") or []))
 картки = json.loads(МО.показ(dict(каталог=КАТ, речі=["м-001", "м-002", без_фото])))
 вигадані = [к for к in картки if str(к["id"]).startswith("м-")]
@@ -25,7 +27,7 @@ print("   вигаданих речей із рядком про крамниц�
       " у справжньої речі без знімка рядок лишився")
 
 довгі = sorted({o.get("назва") or "" for o in оф
-                if Ф.слот(o) in ("сумка", "шарф") and len(o.get("назва") or "") > 44})
+                if фід_слот.слот(o) in ("сумка", "шарф") and len(o.get("назва") or "") > 44})
 посеред = [н for н in довгі if н[43:45].strip() and not н[43].isspace() and not н[44].isspace()]
 print("\n(б) назв сумок і шарфів понад 44 символи: %d; з них голий зріз [:44] рубав посеред слова: %d"
       % (len(довгі), len(посеред)))

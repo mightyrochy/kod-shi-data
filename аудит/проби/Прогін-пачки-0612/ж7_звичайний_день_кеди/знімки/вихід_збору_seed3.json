@@ -1,0 +1,1530 @@
+{
+  "прогін": "пр-mxblosw70005",
+  "ядро": true,
+  "смуга_погоди": null,
+  "вироки_ядра": [
+    {
+      "заява": "palette_choice",
+      "authors": {
+        "scheme": "her",
+        "base": "stylist",
+        "saturation": "stylist"
+      },
+      "reasons": {
+        "base": []
+      },
+      "fallback": null,
+      "rejected": [
+        "reason_outside_list:echo · taken=none",
+        "reason_outside_list:works with the colour of her hair · taken=none"
+      ]
+    },
+    {
+      "заява": "pool_coverage",
+      "взято": 6736,
+      "знято": 18725,
+      "слоти": {
+        "верх": 1334,
+        "низ": 438,
+        "сукня": 826,
+        "комплект": 186,
+        "верхній_шар": 352,
+        "взуття": 2076,
+        "сумка": 832,
+        "пояс": 159,
+        "головний_убір": 79,
+        "шарф": 185,
+        "прикраси": 0,
+        "сережки": 70,
+        "намисто": 0,
+        "кольє": 59,
+        "браслет": 55,
+        "каблучка": 47,
+        "брошка": 18,
+        "волосся": 20
+      },
+      "причини": {
+        "unsupported_kind": 667,
+        "bad_record": 1,
+        "palette_dose": 2258,
+        "outside_palette_selection": 15799
+      },
+      "нестача": [
+        {
+          "слот": "прикраси",
+          "є": 0,
+          "підлога": 20,
+          "причина": {
+            "catalogue_supply": 0
+          }
+        },
+        {
+          "слот": "намисто",
+          "є": 0,
+          "підлога": 20,
+          "причина": {
+            "catalogue_supply": 0
+          }
+        },
+        {
+          "слот": "брошка",
+          "є": 18,
+          "підлога": 20,
+          "причина": {
+            "palette_dose": 4
+          }
+        }
+      ],
+      "невідомі_межі": [
+        {
+          "поле": "смуга_погоди",
+          "скільки": 24793
+        },
+        {
+          "поле": "ошатність",
+          "скільки": 948
+        }
+      ],
+      "рука": 1
+    },
+    {
+      "заява": "bad_record",
+      "річ": "ж-17027@wearme.ua",
+      "збої": [
+        {
+          "вид": "bad_record",
+          "частина": "річ",
+          "поле": "мітки_речі.код.colour",
+          "що": "colour: порожній перелік",
+          "сирий": "[]",
+          "спроба": 1,
+          "секунди": null,
+          "дані": null
+        }
+      ],
+      "рука": 1
+    },
+    {
+      "заява": "hand_2_breakage",
+      "правила": [
+        "K-KOH-02",
+        "K-PAL-18"
+      ],
+      "коди": [
+        "K-KOH-02",
+        "K-KOH-07",
+        "K-PAL-18"
+      ],
+      "місця": [
+        "pool",
+        "judge"
+      ],
+      "доступні": [
+        "K-ACC-01",
+        "K-BOD-02",
+        "K-CRA-01",
+        "K-FIT-03",
+        "K-KOH-02",
+        "K-PAL-18",
+        "K-REG-01",
+        "K-SIL-03"
+      ],
+      "без_входу": {
+        "R-COL-16": "особа.бік_b.вхід: eyes_give_no_side",
+        "K-OUT-33": "сценарій.смуга_погоди: none_or_cold_suppresses_draped",
+        "K-COL-06-M": "метал: no_self_report_no_jewellery_wish_no_undertone",
+        "K-SHO-16": "сценарій.тривалість_год|дорога_пішки_хв|поверхня: none",
+        "R-MUA-02": "сценарій.макіяж: no_makeup_advice_applies",
+        "K-MAT-03": "сценарій.смуга_погоди: none"
+      },
+      "пул": {
+        "браслет": {
+          "removed": 0,
+          "added": 0,
+          "reordered": 25
+        },
+        "верх": {
+          "removed": 3,
+          "added": 1,
+          "reordered": 1059
+        },
+        "верхній_шар": {
+          "removed": 1,
+          "added": 1,
+          "reordered": 227
+        },
+        "взуття": {
+          "removed": 2,
+          "added": 1,
+          "reordered": 1609
+        },
+        "головний_убір": {
+          "removed": 1,
+          "added": 0,
+          "reordered": 14
+        },
+        "каблучка": {
+          "removed": 0,
+          "added": 0,
+          "reordered": 11
+        },
+        "кольє": {
+          "removed": 0,
+          "added": 0,
+          "reordered": 15
+        },
+        "комплект": {
+          "removed": 0,
+          "added": 0,
+          "reordered": 134
+        },
+        "низ": {
+          "removed": 1,
+          "added": 4,
+          "reordered": 312
+        },
+        "пояс": {
+          "removed": 0,
+          "added": 0,
+          "reordered": 25
+        },
+        "сережки": {
+          "removed": 0,
+          "added": 0,
+          "reordered": 22
+        },
+        "сукня": {
+          "removed": 0,
+          "added": 0,
+          "reordered": 405
+        },
+        "сумка": {
+          "removed": 0,
+          "added": 1,
+          "reordered": 396
+        },
+        "шарф": {
+          "removed": 0,
+          "added": 0,
+          "reordered": 43
+        }
+      },
+      "запит": [],
+      "рука": 2
+    },
+    {
+      "заява": "pool_coverage",
+      "взято": 6736,
+      "знято": 18725,
+      "слоти": {
+        "верх": 1333,
+        "низ": 443,
+        "сукня": 825,
+        "комплект": 184,
+        "верхній_шар": 351,
+        "взуття": 2074,
+        "сумка": 833,
+        "пояс": 161,
+        "головний_убір": 79,
+        "шарф": 185,
+        "прикраси": 0,
+        "сережки": 70,
+        "намисто": 0,
+        "кольє": 58,
+        "браслет": 55,
+        "каблучка": 47,
+        "брошка": 18,
+        "волосся": 20
+      },
+      "причини": {
+        "unsupported_kind": 667,
+        "bad_record": 1,
+        "palette_dose": 2258,
+        "outside_palette_selection": 15799
+      },
+      "нестача": [
+        {
+          "слот": "прикраси",
+          "є": 0,
+          "підлога": 20,
+          "причина": {
+            "catalogue_supply": 0
+          }
+        },
+        {
+          "слот": "намисто",
+          "є": 0,
+          "підлога": 20,
+          "причина": {
+            "catalogue_supply": 0
+          }
+        },
+        {
+          "слот": "брошка",
+          "є": 18,
+          "підлога": 20,
+          "причина": {
+            "palette_dose": 4
+          }
+        }
+      ],
+      "невідомі_межі": [
+        {
+          "поле": "смуга_погоди",
+          "скільки": 24793
+        },
+        {
+          "поле": "ошатність",
+          "скільки": 948
+        }
+      ],
+      "рука": 2
+    },
+    {
+      "заява": "bad_record",
+      "річ": "ж-17027@wearme.ua",
+      "збої": [
+        {
+          "вид": "bad_record",
+          "частина": "річ",
+          "поле": "мітки_речі.код.colour",
+          "що": "colour: порожній перелік",
+          "сирий": "[]",
+          "спроба": 1,
+          "секунди": null,
+          "дані": null
+        }
+      ],
+      "рука": 2
+    },
+    {
+      "крок": "складання",
+      "збій": {
+        "вид": "схема",
+        "частина": "розбір",
+        "поле": "outfits[outfit_walk_park_01].items",
+        "що": "outfits[outfit_walk_park_01].items: missing dress, set, or top and bottom; outfits[outfit_cold_weather_01].items: missing required kind shoes; outfits[outfit_smart_casual_01].items: missing required kind shoes; outfits[outfit_textured_layering_01].items: missing required kind shoes; outfits[outfit_winter_comfort_01].items: missing required kind shoes",
+        "сирий": "{\n\"version\":\"1\",\n\"outfits\":[\n{\n\"id\":\"outfit_walk_park_01\",\n\"items\":[\"#32·05\",\"#909·06\",\"#193·07\"],\n\"day\":\"everyday, winter, walk, park\",\n\"pole\":\"free\",\n\"deliberate\":[\n{\n\"item\":\"#909·06\",\n\"why\":\"White sneakers are the mandatory footwear specified by her for walking in the park; chosen despite the 'demi-season' tag because white is versatile and the activity is active. The item's matte leather and low profile suit a casual walk.\"\n}\n],\n\"done\":[\n{\n\"finding\":\"pool admission says nothing about shop availability\",\n\"action\":\"fixed\"\n}\n],\n\"worn\":[\n{\n\"item\":\"#909·06\",\n\"near_face\":null,\n\"visible_under_coat\":null,\n\"unbuttoned\":null,\n\"words\":null\n},\n{\n\"item\":\"#193·07\",\n\"near_face\":null,\n\"visible_under_coat\":null,\n\"unbuttoned\":null,\n\"words\":null\n}\n]\n},\n{\n\"id\":\"outfit_walk_park_02\",\n\"items\":[\"#185·03\",\"#302·06\",\"#416·07\"],\n\"day\":\"everyday, winter, walk, park\",\n\"pole\":\"free\",\n\"deliberate\":[\n{\n\"item\":\"#302·06\",\n\"why\":\"Chunky black winter sneakers replace the preferred white ones here to prioritize warmth and durability against cold, wet snow on the walk. The suede look adds texture against the soft knit dress.\"\n}\n],\n\"done\":[\n{\n\"finding\":\"volume_anchor\",\n\"action\":\"fixed\"\n}\n],\n\"worn\":[\n{\n\"item\":\"#185·03\",\n\"near_face\":null,\n\"visible_under_coat\":null,\n\"unbuttoned\":null,\n\"words\":null\n},\n{\n\"item\":\"#416·07\",\n\"near_face\":null,\n\"visible_under_coat\":null,\n\"unbuttoned\":null,\n\"words\":null\n}\n]\n},\n{\n\"id\":\"outfit_supermarket_01\",\n\"items\":[\"#219·03\",\"#469·06\",\"#80·07\"],\n\"day\":\"everyday, winter, walk, supermarket\",\n\"pole\":\"free\",\n\"deliberate\":[\n{\n\"item\":\"#469·06\",\n\"why\":\"Leather ankle boots provide a polished yet practical look for running errands at the supermarket, offering more foot support than sneakers for prolonged standing in cold weather.\"\n}\n],\n\"done\":[\n{\n\"finding\":\"ease_the_knot\",\n\"action\":\"fixed\"\n}\n],\n\"worn\":[\n{\n\"item\":\"#469·06\",\n\"near_face\":null,\n\"visible_under_coat\":null,\n\"unbuttoned\":null,\n\"words\":null\n},\n{\n\"item\":\"#80·07\",\n\"near_face\":null,\n\"visible_under_coat\":null,\n\"unbuttoned\":null,\n",
+        "спроба": 1,
+        "секунди": null,
+        "дані": null
+      },
+      "рука": 1
+    },
+    {
+      "крок": "складання",
+      "заява": "verified_outfits_kept",
+      "спроба": 1,
+      "образи": [
+        "outfit_walk_park_02",
+        "outfit_supermarket_01",
+        "outfit_casual_layering_01",
+        "outfit_formal_transition_01",
+        "outfit_evening_walk_01"
+      ],
+      "рука": 1
+    },
+    {
+      "заява": "outfit_judged",
+      "образ": "р3-без_коду-1",
+      "склад": [
+        "о1",
+        "о2",
+        "о3",
+        "о4"
+      ],
+      "рука": 3
+    },
+    {
+      "заява": "outfit_judged",
+      "образ": "р4-без_коду-1",
+      "склад": [
+        "о1",
+        "о2",
+        "о3",
+        "о4"
+      ],
+      "рука": 4
+    },
+    {
+      "крок": "складання",
+      "збій": {
+        "вид": "схема",
+        "частина": "розбір",
+        "поле": "outfits[filter_and_rank_supermarket_02].items",
+        "що": "outfits[filter_and_rank_supermarket_02].items: missing required kind shoes; outfits[free_cool_blue_01].items: missing dress, set, or top and bottom; outfits[free_monochrome_beige_01].items: missing required kind shoes; outfits[free_jewelry_focus_01].items: missing required kind shoes",
+        "сирий": "{\n  \"version\": \"1\",\n  \"outfits\": [\n    {\n      \"id\": \"filter_and_rank_park_walk_01\",\n      \"items\": [\n        \"#699·01\",\n        \"#341·02\",\n        \"#58·05\",\n        \"#1070·06\"\n      ],\n      \"caption\": \"М'який кашемировий світло-синій оверсайз пуловер з глибоким горлом і розширеними рукавами створює об'ємний верх, який контрастує з прямими бежевими джінсами зі стрілкою. Вовняне светло-бежеве пальто вільного крою з капюшоном додає теплого шару для зимового повітряного прогулянки, а плоскі коричневі шкіряні мокасини забезпечують комфорт на міському асфальті.\",\n      \"day\": \"winter_park_walk\",\n      \"pole\": \"filter_and_rank\"\n    },\n    {\n      \"id\": \"filter_and_rank_supermarket_02\",\n      \"items\": [\n        \"#115·05\",\n        \"#341·02\",\n        \"#192·05\",\n        \"#8·09\"\n      ],\n      \"caption\": \"Світло-блакитний светшвир з високим коміром та розширеними плечима ідеально підходить для неспішних заходів. Біла міді джинсова спідниця з прорізом додає жіночності та легкості до повсякденного образу. Прозора біла шифонова кіса-халат створює ефект повітряного шару, який легко регулювати при русі, а сіра бандана захищає від вітру та снігу.\",\n      \"day\": \"winter_supermarket_visit\",\n      \"pole\": \"filter_and_rank\"\n    },\n    {\n      \"id\": \"anchor_first_jacket_faux_01\",\n      \"items\": [\n        \"#966·06\",\n        \"#170·04\",\n        \"#25·12\"\n      ],\n      \"caption\": \"Чорні чоботи на масивній платформі з теплою вовняною встелкою та корисною гумово-шкіряною сталевою основою стають якорем образу, що підходить як для парку, так і для супермаркету. Ружова спортивна куртка з териком додає яскравих акцентів до суворого чорного. Сріблясті сережки-сережки з кулонтом у формі серця створюють ніжний контраст.\",\n      \"day\": \"winter_active_walk\",\n      \"pole\": \"anchor_first\"\n    },\n    {\n      \"id\": \"ease_the_knot_shoe_change_01\",\n      \"items\": [\n        \"#699·01\",\n        \"#341·02\",\n        \"#58·05\",\n        \"#189·06\"\n      ],\n      \"caption\": \"М'який кашемировий світло-синій пуловер з р",
+        "спроба": 1,
+        "секунди": null,
+        "дані": null
+      },
+      "рука": 2
+    },
+    {
+      "крок": "складання",
+      "заява": "verified_outfits_kept",
+      "спроба": 1,
+      "образи": [
+        "filter_and_rank_park_walk_01",
+        "anchor_first_jacket_faux_01",
+        "ease_the_knot_shoe_change_01",
+        "free_earth_tones_01",
+        "free_voluminous_top_01",
+        "free_neat_smart_01"
+      ],
+      "рука": 2
+    },
+    {
+      "крок": "складання",
+      "збій": {
+        "вид": "схема",
+        "частина": "розбір",
+        "поле": "outfits[outfit_smart_casual_01].items",
+        "що": "outfits[outfit_smart_casual_01].items: missing required kind shoes; outfits[outfit_winter_comfort_01].items: missing required kind shoes; outfits[outfit_cold_weather_01].items: missing required kind shoes; outfits[outfit_textured_layering_01].items: missing required kind shoes",
+        "сирий": "{\n  \"version\": \"1\",\n  \"outfits\": [\n    {\n      \"id\": \"outfit_walk_park_01\",\n      \"items\": [\"#909·06\", \"#24·04\"],\n      \"additions\": [],\n      \"caption\": \"Світло-блакитна сукня з невеликою спідницею та білі кросівки для прогулянки парком з дітьми.\",\n      \"day\": \"everyday, winter\",\n      \"pole\": \"anchor_first\",\n      \"deliberate\": [\n        {\n          \"item\": \"#909·06\",\n          \"why\": \"Сукня легка, але достатньо тепла для прогулянки в холодну пору; білий колір підходить для зимового світла.\",\n          \"finding\": \"light\"\n        }\n      ],\n      \"done\": [\n        {\n          \"finding\": \"shoes\",\n          \"action\": \"fixed\",\n          \"why\": \"Вона хоче білі кросівки.\"\n        },\n        {\n          \"finding\": \"top_and_bottom\",\n          \"action\": \"fixed\",\n          \"why\": \"Сукня виконує функцію верхнього одягу.\"\n        }\n      ]\n    },\n    {\n      \"id\": \"outfit_market_01\",\n      \"items\": [\"#99·05\", \"#47·04\"],\n      \"additions\": [],\n      \"caption\": \"Розкішний білий пуховик поверх бежевого спортивного костюму для зручності в супермаркеті.\",\n      \"day\": \"everyday, winter\",\n      \"pole\": \"filter_and_rank\",\n      \"done\": [\n        {\n          \"finding\": \"shoes\",\n          \"action\": \"fixed\",\n          \"why\": \"Вона хоче білі кросівки.\"\n        },\n        {\n          \"finding\": \"outerwear\",\n          \"action\": \"fixed\",\n          \"why\": \"Білий пуховик створює комфортний образ для супермаркету.\"\n        },\n        {\n          \"finding\": \"bottom\",\n          \"action\": \"fixed\",\n          \"why\": \"Бежевий спортивний костюм підходить до білих кросівок.\"\n        }\n      ]\n    },\n    {\n      \"id\": \"outfit_warm_layers_01\",\n      \"items\": [\"#601·01\", \"#219·02\"],\n      \"additions\": [],\n      \"caption\": \"М'яка кремова кофта з вузьким коміром та світло-блакитні широки штани для тепла.\",\n      \"day\": \"everyday, winter\",\n      \"pole\": \"ease_the_knot\",\n      \"done\": [\n        {\n          \"finding\": \"shoes\",\n          \"action\": \"fixed\",\n          \"why\": \"Вона хоче білі кросівки.\"\n        ",
+        "спроба": 2,
+        "секунди": null,
+        "дані": null
+      },
+      "рука": 1
+    },
+    {
+      "крок": "складання",
+      "заява": "verified_outfits_kept",
+      "спроба": 2,
+      "образи": [
+        "outfit_walk_park_02",
+        "outfit_supermarket_01",
+        "outfit_casual_layering_01",
+        "outfit_formal_transition_01",
+        "outfit_evening_walk_01",
+        "outfit_walk_park_01"
+      ],
+      "рука": 1
+    },
+    {
+      "заява": "outfit_judged",
+      "образ": "outfit_walk_park_02",
+      "склад": [
+        "#185·03",
+        "#302·06",
+        "#416·07"
+      ],
+      "рука": 1
+    },
+    {
+      "заява": "outfit_judged",
+      "образ": "outfit_supermarket_01",
+      "склад": [
+        "#219·03",
+        "#469·06",
+        "#80·07"
+      ],
+      "рука": 1
+    },
+    {
+      "заява": "outfit_judged",
+      "образ": "outfit_casual_layering_01",
+      "склад": [
+        "#47·04",
+        "#909·06",
+        "#416·07"
+      ],
+      "рука": 1
+    },
+    {
+      "заява": "outfit_judged",
+      "образ": "outfit_formal_transition_01",
+      "склад": [
+        "#414·03",
+        "#259·06",
+        "#183·07"
+      ],
+      "рука": 1
+    },
+    {
+      "заява": "outfit_judged",
+      "образ": "outfit_evening_walk_01",
+      "склад": [
+        "#592·03",
+        "#170·06",
+        "#185·07"
+      ],
+      "рука": 1
+    },
+    {
+      "заява": "outfit_judged",
+      "образ": "outfit_walk_park_01",
+      "склад": [
+        "#909·06",
+        "#24·04"
+      ],
+      "рука": 1
+    },
+    {
+      "крок": "текст_картки",
+      "збій": {
+        "вид": "текст_картки",
+        "частина": "розбір",
+        "поле": "facts",
+        "що": "code_in_text: color_block",
+        "сирий": null,
+        "спроба": 1,
+        "секунди": null,
+        "дані": {
+          "відхилення": {
+            "code_in_text": 1
+          }
+        }
+      },
+      "рука": 3
+    },
+    {
+      "крок": "текст_картки",
+      "збій": {
+        "вид": "текст_картки",
+        "частина": "розбір",
+        "поле": "facts",
+        "що": "code_in_text: color_block",
+        "сирий": null,
+        "спроба": 1,
+        "секунди": null,
+        "дані": {
+          "відхилення": {
+            "code_in_text": 1
+          }
+        }
+      },
+      "рука": 4
+    },
+    {
+      "крок": "складання",
+      "збій": {
+        "вид": "схема",
+        "частина": "розбір",
+        "поле": "outfits[filter_and_rank_supermarket_02].items",
+        "що": "outfits[filter_and_rank_supermarket_02].items: missing required kind shoes; outfits[free_cool_blue_01].items: missing required kind shoes; outfits[free_jewelry_focus_01].items: missing dress, set, or top and bottom",
+        "сирий": "{\"version\":\"1\",\"outfits\":[{\"id\":\"filter_and_rank_supermarket_02\",\"items\":[\"#75·01\",\"#341·03\",\"#648·07\"],\"pole\":\"filter_and_rank\",\"deliberate\":[],\"worn\":[{\"item\":\"#75·01\",\"visible_under_coat\":\"yes\"},{\"item\":\"#341·03\",\"visible_under_coat\":\"yes\"},{\"item\":\"#648·07\",\"visible_under_coat\":\"no\"}]},{\"id\":\"filter_and_rank_park_01\",\"items\":[\"#295·02\",\"#648·07\"],\"pole\":\"filter_and_rank\",\"deliberate\":[],\"worn\":[{\"item\":\"#295·02\",\"visible_under_coat\":\"yes\"},{\"item\":\"#648·07\",\"visible_under_coat\":\"no\"}]},{\"id\":\"anchor_first_beige_01\",\"items\":[\"#75·01\",\"#170·02\",\"#14·09\"],\"pole\":\"anchor_first\",\"deliberate\":[],\"worn\":[{\"item\":\"#75·01\",\"visible_under_coat\":\"yes\"},{\"item\":\"#170·02\",\"visible_under_coat\":\"yes\"},{\"item\":\"#14·09\",\"visible_under_coat\":\"no\"}]},{\"id\":\"ease_the_knot_tonal_01\",\"items\":[\"#699·01\",\"#295·02\",\"#897·06\",\"#14·14\"],\"pole\":\"ease_the_knot\",\"deliberate\":[],\"worn\":[{\"item\":\"#699·01\",\"visible_under_coat\":\"yes\"},{\"item\":\"#295·02\",\"visible_under_coat\":\"yes\"},{\"item\":\"#897·06\",\"visible_under_coat\":\"no\"},{\"item\":\"#14·14\",\"visible_under_coat\":\"no\"}]},{\"id\":\"free_cool_blue_01\",\"items\":[\"#37·04\",\"#25·14\"],\"pole\":\"free\",\"deliberate\":[],\"worn\":[{\"item\":\"#37·04\",\"visible_under_coat\":\"yes\"},{\"item\":\"#25·14\",\"visible_under_coat\":\"no\"}]},{\"id\":\"free_monochrome_beige_01\",\"items\":[\"#699·01\",\"#170·02\",\"#1242·06\"],\"pole\":\"free\",\"deliberate\":[],\"worn\":[{\"item\":\"#699·01\",\"visible_under_coat\":\"yes\"},{\"item\":\"#170·02\",\"visible_under_coat\":\"yes\"},{\"item\":\"#1242·06\",\"visible_under_coat\":\"no\"}]},{\"id\":\"free_jewelry_focus_01\",\"items\":[\"#115·08\",\"#1195·06\",\"#648·07\",\"#36·12\"],\"pole\":\"free\",\"deliberate\":[],\"worn\":[{\"item\":\"#115·08\",\"visible_under_coat\":\"yes\"},{\"item\":\"#1195·06\",\"visible_under_coat\":\"no\"},{\"item\":\"#648·07\",\"visible_under_coat\":\"no\"},{\"item\":\"#36·12\",\"visible_under_coat\":\"no\"}]},{\"id\":\"free_nature_print_01\",\"items\":[\"#667·01\",\"#413·03\",\"#928·06\"],\"pole\":\"free\",\"deliberate\":[],\"worn\":[{\"item\":\"#667·01\",\"visible_under_coat\":\"yes\"},{\"item\":\"#413·03\",\"visible_under_coat\":\"yes\"},{\"item\":\"",
+        "спроба": 2,
+        "секунди": null,
+        "дані": null
+      },
+      "рука": 2
+    },
+    {
+      "крок": "складання",
+      "заява": "verified_outfits_kept",
+      "спроба": 2,
+      "образи": [
+        "filter_and_rank_park_walk_01",
+        "anchor_first_jacket_faux_01",
+        "ease_the_knot_shoe_change_01",
+        "free_earth_tones_01",
+        "free_voluminous_top_01",
+        "free_neat_smart_01",
+        "free_monochrome_beige_01"
+      ],
+      "рука": 2
+    },
+    {
+      "заява": "outfit_judged",
+      "образ": "filter_and_rank_park_walk_01",
+      "склад": [
+        "#699·01",
+        "#341·02",
+        "#58·05",
+        "#1070·06"
+      ],
+      "рука": 2
+    },
+    {
+      "заява": "outfit_judged",
+      "образ": "anchor_first_jacket_faux_01",
+      "склад": [
+        "#966·06",
+        "#170·04",
+        "#25·12"
+      ],
+      "рука": 2
+    },
+    {
+      "заява": "outfit_judged",
+      "образ": "ease_the_knot_shoe_change_01",
+      "склад": [
+        "#699·01",
+        "#341·02",
+        "#58·05",
+        "#189·06"
+      ],
+      "рука": 2
+    },
+    {
+      "заява": "outfit_judged",
+      "образ": "free_earth_tones_01",
+      "склад": [
+        "#963·01",
+        "#288·02",
+        "#44·05",
+        "#881·06"
+      ],
+      "рука": 2
+    },
+    {
+      "заява": "outfit_judged",
+      "образ": "free_voluminous_top_01",
+      "склад": [
+        "#699·01",
+        "#341·02",
+        "#58·05",
+        "#1242·06"
+      ],
+      "рука": 2
+    },
+    {
+      "заява": "outfit_judged",
+      "образ": "free_neat_smart_01",
+      "склад": [
+        "#699·01",
+        "#341·02",
+        "#58·05",
+        "#928·06"
+      ],
+      "рука": 2
+    },
+    {
+      "заява": "outfit_judged",
+      "образ": "free_monochrome_beige_01",
+      "склад": [
+        "#699·01",
+        "#170·02",
+        "#1242·06"
+      ],
+      "рука": 2
+    },
+    {
+      "заява": "hand_2_breakage_judge",
+      "правила": [
+        "K-KOH-02",
+        "K-PAL-18"
+      ],
+      "суд": [
+        {
+          "outfit": "filter_and_rank_park_walk_01",
+          "trace": [
+            {
+              "правило": "K-KOH-02",
+              "де": "judge",
+              "правильна": [
+                3,
+                4
+              ],
+              "хибна": [
+                2,
+                2
+              ],
+              "дія": "target_band",
+              "речі": [
+                "ж-16516@wearme.ua",
+                "ж-11949@theoriginals.com.ua",
+                "ж-09528@favoriteshoes.com.ua"
+              ],
+              "образ": [
+                "ж-04881@bella-bicchi.com",
+                "ж-09528@favoriteshoes.com.ua",
+                "ж-11949@theoriginals.com.ua",
+                "ж-16516@wearme.ua"
+              ],
+              "суть": "target_band",
+              "сила": "soft",
+              "сила_нп": 0.5,
+              "блокувала": false
+            },
+            {
+              "правило": "K-KOH-02",
+              "де": "judge",
+              "правильна": [
+                3,
+                4
+              ],
+              "хибна": [
+                2,
+                2
+              ],
+              "дія": "target_band",
+              "речі": [
+                "ж-16516@wearme.ua",
+                "ж-11949@theoriginals.com.ua",
+                "ж-04881@bella-bicchi.com",
+                "ж-09528@favoriteshoes.com.ua"
+              ],
+              "образ": [
+                "ж-04881@bella-bicchi.com",
+                "ж-09528@favoriteshoes.com.ua",
+                "ж-11949@theoriginals.com.ua",
+                "ж-16516@wearme.ua"
+              ],
+              "суть": "target_band",
+              "сила": "soft",
+              "сила_нп": 0.5,
+              "блокувала": false
+            },
+            {
+              "правило": "K-KOH-02",
+              "де": "judge",
+              "правильна": [
+                3,
+                4
+              ],
+              "хибна": [
+                2,
+                2
+              ],
+              "дія": "target_band",
+              "речі": [
+                "ж-16516@wearme.ua",
+                "ж-11949@theoriginals.com.ua",
+                "ж-09528@favoriteshoes.com.ua"
+              ],
+              "образ": [
+                "ж-09528@favoriteshoes.com.ua",
+                "ж-11949@theoriginals.com.ua",
+                "ж-16516@wearme.ua"
+              ],
+              "суть": "target_band",
+              "сила": "soft",
+              "сила_нп": 0.5,
+              "блокувала": false
+            },
+            {
+              "правило": "K-KOH-02",
+              "де": "judge",
+              "правильна": [
+                3,
+                4
+              ],
+              "хибна": [
+                2,
+                2
+              ],
+              "дія": "target_band",
+              "речі": [
+                "ж-16516@wearme.ua",
+                "ж-11949@theoriginals.com.ua",
+                "ж-04881@bella-bicchi.com",
+                "ж-09528@favoriteshoes.com.ua"
+              ],
+              "образ": [
+                "ж-04881@bella-bicchi.com",
+                "ж-09528@favoriteshoes.com.ua",
+                "ж-11949@theoriginals.com.ua",
+                "ж-16516@wearme.ua"
+              ],
+              "суть": "target_band",
+              "сила": "soft",
+              "сила_нп": 0.5,
+              "блокувала": false
+            }
+          ]
+        },
+        {
+          "outfit": "anchor_first_jacket_faux_01",
+          "trace": [
+            {
+              "правило": "K-KOH-02",
+              "де": "judge",
+              "правильна": [
+                3,
+                4
+              ],
+              "хибна": [
+                2,
+                2
+              ],
+              "дія": "target_band",
+              "речі": [
+                "ж-10301@giardini-shoes.com",
+                "ж53-d4993271db80e535a50c@theoriginals.com.ua",
+                "ж-13233@jecomestudio.com"
+              ],
+              "образ": [
+                "ж-10301@giardini-shoes.com",
+                "ж-13233@jecomestudio.com",
+                "ж53-d4993271db80e535a50c@theoriginals.com.ua"
+              ],
+              "суть": "target_band",
+              "сила": "soft",
+              "сила_нп": 0.5,
+              "блокувала": false
+            },
+            {
+              "правило": "K-KOH-02",
+              "де": "judge",
+              "правильна": [
+                3,
+                4
+              ],
+              "хибна": [
+                2,
+                2
+              ],
+              "дія": "target_band",
+              "речі": [
+                "ж-10301@giardini-shoes.com",
+                "ж53-d4993271db80e535a50c@theoriginals.com.ua",
+                "ж-13233@jecomestudio.com"
+              ],
+              "образ": [
+                "ж-10301@giardini-shoes.com",
+                "ж-13233@jecomestudio.com",
+                "ж53-d4993271db80e535a50c@theoriginals.com.ua"
+              ],
+              "суть": "target_band",
+              "сила": "soft",
+              "сила_нп": 0.5,
+              "блокувала": false
+            }
+          ]
+        },
+        {
+          "outfit": "ease_the_knot_shoe_change_01",
+          "trace": [
+            {
+              "правило": "K-KOH-02",
+              "де": "judge",
+              "правильна": [
+                3,
+                4
+              ],
+              "хибна": [
+                2,
+                2
+              ],
+              "дія": "target_band",
+              "речі": [
+                "ж-16516@wearme.ua",
+                "ж-11949@theoriginals.com.ua",
+                "ж53-fe2644e92401383cc451@vittorossi.ua"
+              ],
+              "образ": [
+                "ж-04881@bella-bicchi.com",
+                "ж-11949@theoriginals.com.ua",
+                "ж-16516@wearme.ua",
+                "ж53-fe2644e92401383cc451@vittorossi.ua"
+              ],
+              "суть": "target_band",
+              "сила": "soft",
+              "сила_нп": 0.5,
+              "блокувала": false
+            },
+            {
+              "правило": "K-KOH-02",
+              "де": "judge",
+              "правильна": [
+                3,
+                4
+              ],
+              "хибна": [
+                2,
+                2
+              ],
+              "дія": "target_band",
+              "речі": [
+                "ж-16516@wearme.ua",
+                "ж-11949@theoriginals.com.ua",
+                "ж-04881@bella-bicchi.com",
+                "ж53-fe2644e92401383cc451@vittorossi.ua"
+              ],
+              "образ": [
+                "ж-04881@bella-bicchi.com",
+                "ж-11949@theoriginals.com.ua",
+                "ж-16516@wearme.ua",
+                "ж53-fe2644e92401383cc451@vittorossi.ua"
+              ],
+              "суть": "target_band",
+              "сила": "soft",
+              "сила_нп": 0.5,
+              "блокувала": false
+            },
+            {
+              "правило": "K-KOH-02",
+              "де": "judge",
+              "правильна": [
+                3,
+                4
+              ],
+              "хибна": [
+                2,
+                2
+              ],
+              "дія": "target_band",
+              "речі": [
+                "ж-16516@wearme.ua",
+                "ж-11949@theoriginals.com.ua",
+                "ж53-fe2644e92401383cc451@vittorossi.ua"
+              ],
+              "образ": [
+                "ж-11949@theoriginals.com.ua",
+                "ж-16516@wearme.ua",
+                "ж53-fe2644e92401383cc451@vittorossi.ua"
+              ],
+              "суть": "target_band",
+              "сила": "soft",
+              "сила_нп": 0.5,
+              "блокувала": false
+            },
+            {
+              "правило": "K-KOH-02",
+              "де": "judge",
+              "правильна": [
+                3,
+                4
+              ],
+              "хибна": [
+                2,
+                2
+              ],
+              "дія": "target_band",
+              "речі": [
+                "ж-16516@wearme.ua",
+                "ж-11949@theoriginals.com.ua",
+                "ж-04881@bella-bicchi.com",
+                "ж53-fe2644e92401383cc451@vittorossi.ua"
+              ],
+              "образ": [
+                "ж-04881@bella-bicchi.com",
+                "ж-11949@theoriginals.com.ua",
+                "ж-16516@wearme.ua",
+                "ж53-fe2644e92401383cc451@vittorossi.ua"
+              ],
+              "суть": "target_band",
+              "сила": "soft",
+              "сила_нп": 0.5,
+              "блокувала": false
+            }
+          ]
+        },
+        {
+          "outfit": "free_earth_tones_01",
+          "trace": [
+            {
+              "правило": "K-KOH-02",
+              "де": "judge",
+              "правильна": [
+                3,
+                4
+              ],
+              "хибна": [
+                2,
+                2
+              ],
+              "дія": "target_band",
+              "речі": [
+                "ж-15907@wearme.ua",
+                "ж53-1f7b8a71896ecbac3362@sunwin-store.com",
+                "ж-10463@giardini-shoes.com"
+              ],
+              "образ": [
+                "ж-05126@bella-bicchi.com",
+                "ж-10463@giardini-shoes.com",
+                "ж-15907@wearme.ua",
+                "ж53-1f7b8a71896ecbac3362@sunwin-store.com"
+              ],
+              "суть": "target_band",
+              "сила": "soft",
+              "сила_нп": 0.5,
+              "блокувала": false
+            },
+            {
+              "правило": "K-KOH-02",
+              "де": "judge",
+              "правильна": [
+                3,
+                4
+              ],
+              "хибна": [
+                2,
+                2
+              ],
+              "дія": "target_band",
+              "речі": [
+                "ж-15907@wearme.ua",
+                "ж53-1f7b8a71896ecbac3362@sunwin-store.com",
+                "ж-05126@bella-bicchi.com",
+                "ж-10463@giardini-shoes.com"
+              ],
+              "образ": [
+                "ж-05126@bella-bicchi.com",
+                "ж-10463@giardini-shoes.com",
+                "ж-15907@wearme.ua",
+                "ж53-1f7b8a71896ecbac3362@sunwin-store.com"
+              ],
+              "суть": "target_band",
+              "сила": "soft",
+              "сила_нп": 0.5,
+              "блокувала": false
+            },
+            {
+              "правило": "K-KOH-02",
+              "де": "judge",
+              "правильна": [
+                3,
+                4
+              ],
+              "хибна": [
+                2,
+                2
+              ],
+              "дія": "target_band",
+              "речі": [
+                "ж-15907@wearme.ua",
+                "ж53-1f7b8a71896ecbac3362@sunwin-store.com",
+                "ж-10463@giardini-shoes.com"
+              ],
+              "образ": [
+                "ж-10463@giardini-shoes.com",
+                "ж-15907@wearme.ua",
+                "ж53-1f7b8a71896ecbac3362@sunwin-store.com"
+              ],
+              "суть": "target_band",
+              "сила": "soft",
+              "сила_нп": 0.5,
+              "блокувала": false
+            },
+            {
+              "правило": "K-KOH-02",
+              "де": "judge",
+              "правильна": [
+                3,
+                4
+              ],
+              "хибна": [
+                2,
+                2
+              ],
+              "дія": "target_band",
+              "речі": [
+                "ж-15907@wearme.ua",
+                "ж53-1f7b8a71896ecbac3362@sunwin-store.com",
+                "ж-05126@bella-bicchi.com",
+                "ж-10463@giardini-shoes.com"
+              ],
+              "образ": [
+                "ж-05126@bella-bicchi.com",
+                "ж-10463@giardini-shoes.com",
+                "ж-15907@wearme.ua",
+                "ж53-1f7b8a71896ecbac3362@sunwin-store.com"
+              ],
+              "суть": "target_band",
+              "сила": "soft",
+              "сила_нп": 0.5,
+              "блокувала": false
+            }
+          ]
+        },
+        {
+          "outfit": "free_voluminous_top_01",
+          "trace": [
+            {
+              "правило": "K-KOH-02",
+              "де": "judge",
+              "правильна": [
+                3,
+                4
+              ],
+              "хибна": [
+                2,
+                2
+              ],
+              "дія": "target_band",
+              "речі": [
+                "ж-16516@wearme.ua",
+                "ж-11949@theoriginals.com.ua",
+                "ж-08732@vittorossi.ua"
+              ],
+              "образ": [
+                "ж-04881@bella-bicchi.com",
+                "ж-08732@vittorossi.ua",
+                "ж-11949@theoriginals.com.ua",
+                "ж-16516@wearme.ua"
+              ],
+              "суть": "target_band",
+              "сила": "soft",
+              "сила_нп": 0.5,
+              "блокувала": false
+            },
+            {
+              "правило": "K-KOH-02",
+              "де": "judge",
+              "правильна": [
+                3,
+                4
+              ],
+              "хибна": [
+                2,
+                2
+              ],
+              "дія": "target_band",
+              "речі": [
+                "ж-16516@wearme.ua",
+                "ж-11949@theoriginals.com.ua",
+                "ж-04881@bella-bicchi.com",
+                "ж-08732@vittorossi.ua"
+              ],
+              "образ": [
+                "ж-04881@bella-bicchi.com",
+                "ж-08732@vittorossi.ua",
+                "ж-11949@theoriginals.com.ua",
+                "ж-16516@wearme.ua"
+              ],
+              "суть": "target_band",
+              "сила": "soft",
+              "сила_нп": 0.5,
+              "блокувала": false
+            },
+            {
+              "правило": "K-KOH-02",
+              "де": "judge",
+              "правильна": [
+                3,
+                4
+              ],
+              "хибна": [
+                2,
+                2
+              ],
+              "дія": "target_band",
+              "речі": [
+                "ж-16516@wearme.ua",
+                "ж-11949@theoriginals.com.ua",
+                "ж-08732@vittorossi.ua"
+              ],
+              "образ": [
+                "ж-08732@vittorossi.ua",
+                "ж-11949@theoriginals.com.ua",
+                "ж-16516@wearme.ua"
+              ],
+              "суть": "target_band",
+              "сила": "soft",
+              "сила_нп": 0.5,
+              "блокувала": false
+            },
+            {
+              "правило": "K-KOH-02",
+              "де": "judge",
+              "правильна": [
+                3,
+                4
+              ],
+              "хибна": [
+                2,
+                2
+              ],
+              "дія": "target_band",
+              "речі": [
+                "ж-16516@wearme.ua",
+                "ж-11949@theoriginals.com.ua",
+                "ж-04881@bella-bicchi.com",
+                "ж-08732@vittorossi.ua"
+              ],
+              "образ": [
+                "ж-04881@bella-bicchi.com",
+                "ж-08732@vittorossi.ua",
+                "ж-11949@theoriginals.com.ua",
+                "ж-16516@wearme.ua"
+              ],
+              "суть": "target_band",
+              "сила": "soft",
+              "сила_нп": 0.5,
+              "блокувала": false
+            }
+          ]
+        },
+        {
+          "outfit": "free_neat_smart_01",
+          "trace": [
+            {
+              "правило": "K-KOH-02",
+              "де": "judge",
+              "правильна": [
+                3,
+                4
+              ],
+              "хибна": [
+                2,
+                2
+              ],
+              "дія": "target_band",
+              "речі": [
+                "ж-16516@wearme.ua",
+                "ж-11949@theoriginals.com.ua",
+                "ж-09402@giardini-shoes.com"
+              ],
+              "образ": [
+                "ж-04881@bella-bicchi.com",
+                "ж-09402@giardini-shoes.com",
+                "ж-11949@theoriginals.com.ua",
+                "ж-16516@wearme.ua"
+              ],
+              "суть": "target_band",
+              "сила": "soft",
+              "сила_нп": 0.5,
+              "блокувала": false
+            },
+            {
+              "правило": "K-KOH-02",
+              "де": "judge",
+              "правильна": [
+                3,
+                4
+              ],
+              "хибна": [
+                2,
+                2
+              ],
+              "дія": "target_band",
+              "речі": [
+                "ж-16516@wearme.ua",
+                "ж-11949@theoriginals.com.ua",
+                "ж-04881@bella-bicchi.com",
+                "ж-09402@giardini-shoes.com"
+              ],
+              "образ": [
+                "ж-04881@bella-bicchi.com",
+                "ж-09402@giardini-shoes.com",
+                "ж-11949@theoriginals.com.ua",
+                "ж-16516@wearme.ua"
+              ],
+              "суть": "target_band",
+              "сила": "soft",
+              "сила_нп": 0.5,
+              "блокувала": false
+            },
+            {
+              "правило": "K-KOH-02",
+              "де": "judge",
+              "правильна": [
+                3,
+                4
+              ],
+              "хибна": [
+                2,
+                2
+              ],
+              "дія": "target_band",
+              "речі": [
+                "ж-16516@wearme.ua",
+                "ж-11949@theoriginals.com.ua",
+                "ж-09402@giardini-shoes.com"
+              ],
+              "образ": [
+                "ж-09402@giardini-shoes.com",
+                "ж-11949@theoriginals.com.ua",
+                "ж-16516@wearme.ua"
+              ],
+              "суть": "target_band",
+              "сила": "soft",
+              "сила_нп": 0.5,
+              "блокувала": false
+            },
+            {
+              "правило": "K-KOH-02",
+              "де": "judge",
+              "правильна": [
+                3,
+                4
+              ],
+              "хибна": [
+                2,
+                2
+              ],
+              "дія": "target_band",
+              "речі": [
+                "ж-16516@wearme.ua",
+                "ж-11949@theoriginals.com.ua",
+                "ж-04881@bella-bicchi.com",
+                "ж-09402@giardini-shoes.com"
+              ],
+              "образ": [
+                "ж-04881@bella-bicchi.com",
+                "ж-09402@giardini-shoes.com",
+                "ж-11949@theoriginals.com.ua",
+                "ж-16516@wearme.ua"
+              ],
+              "суть": "target_band",
+              "сила": "soft",
+              "сила_нп": 0.5,
+              "блокувала": false
+            }
+          ]
+        },
+        {
+          "outfit": "free_monochrome_beige_01",
+          "trace": [
+            {
+              "правило": "K-KOH-02",
+              "де": "judge",
+              "правильна": [
+                3,
+                4
+              ],
+              "хибна": [
+                2,
+                2
+              ],
+              "дія": "target_band",
+              "речі": [
+                "ж-16516@wearme.ua",
+                "ж53-31ad562bfa42fd4d17b9@ricamare.com.ua",
+                "ж-08732@vittorossi.ua"
+              ],
+              "образ": [
+                "ж-08732@vittorossi.ua",
+                "ж-16516@wearme.ua",
+                "ж53-31ad562bfa42fd4d17b9@ricamare.com.ua"
+              ],
+              "суть": "target_band",
+              "сила": "soft",
+              "сила_нп": 0.5,
+              "блокувала": false
+            },
+            {
+              "правило": "K-KOH-02",
+              "де": "judge",
+              "правильна": [
+                3,
+                4
+              ],
+              "хибна": [
+                2,
+                2
+              ],
+              "дія": "target_band",
+              "речі": [
+                "ж-16516@wearme.ua",
+                "ж53-31ad562bfa42fd4d17b9@ricamare.com.ua",
+                "ж-08732@vittorossi.ua"
+              ],
+              "образ": [
+                "ж-08732@vittorossi.ua",
+                "ж-16516@wearme.ua",
+                "ж53-31ad562bfa42fd4d17b9@ricamare.com.ua"
+              ],
+              "суть": "target_band",
+              "сила": "soft",
+              "сила_нп": 0.5,
+              "блокувала": false
+            }
+          ]
+        }
+      ],
+      "рука": 2
+    },
+    {
+      "заява": "model_did_not_choose_for_repair",
+      "образ": "anchor_first_jacket_faux_01",
+      "рука": 2
+    },
+    {
+      "заява": "model_did_not_choose_for_repair",
+      "образ": "free_monochrome_beige_01",
+      "рука": 2
+    },
+    {
+      "крок": "текст_картки",
+      "збій": {
+        "вид": "текст_картки",
+        "частина": "розбір",
+        "поле": "facts",
+        "що": "silhouette_missing: f18, f19, f20; facts_not_told: f14, f15, f16, f17",
+        "сирий": null,
+        "спроба": 1,
+        "секунди": null,
+        "дані": {
+          "відхилення": {
+            "silhouette_missing": 1,
+            "facts_not_told": 1
+          }
+        }
+      },
+      "рука": 1
+    },
+    {
+      "крок": "текст_картки",
+      "збій": {
+        "вид": "текст_картки",
+        "частина": "розбір",
+        "поле": "facts",
+        "що": "silhouette_missing: f18, f19, f20",
+        "сирий": null,
+        "спроба": 2,
+        "секунди": null,
+        "дані": {
+          "відхилення": {
+            "silhouette_missing": 1
+          }
+        }
+      },
+      "рука": 1
+    },
+    {
+      "крок": "текст_картки",
+      "збій": {
+        "вид": "текст_картки",
+        "частина": "розбір",
+        "поле": "facts",
+        "що": "silhouette_missing: f16, f17, f18, f19, f21; facts_not_told: f15",
+        "сирий": null,
+        "спроба": 1,
+        "секунди": null,
+        "дані": {
+          "відхилення": {
+            "silhouette_missing": 1,
+            "facts_not_told": 1
+          }
+        }
+      },
+      "рука": 2
+    },
+    {
+      "крок": "текст_картки",
+      "збій": {
+        "вид": "текст_картки",
+        "частина": "розбір",
+        "поле": "facts",
+        "що": "silhouette_missing: f16, f17, f18, f19, f21; facts_not_told: f15",
+        "сирий": null,
+        "спроба": 2,
+        "секунди": null,
+        "дані": {
+          "відхилення": {
+            "silhouette_missing": 1,
+            "facts_not_told": 1
+          }
+        }
+      },
+      "рука": 2
+    }
+  ],
+  "картки": [
+    {
+      "рука": 3,
+      "збій": false,
+      "вирок": "р3-без_коду-1",
+      "речі": [
+        {
+          "назва": "Вовняне пальто",
+          "слот": "верхній_шар",
+          "id": "о1"
+        },
+        {
+          "назва": "Туніка з мериносової вовни",
+          "слот": "верх",
+          "id": "о2"
+        },
+        {
+          "назва": "Штани вільного крою",
+          "слот": "низ",
+          "id": "о3"
+        },
+        {
+          "назва": "Білі шкіряні кеди",
+          "слот": "взуття",
+          "id": "о4"
+        }
+      ],
+      "текст": "Твій образ складається з вовняного пальта, туніки з мериносової вовни, штанів вільного крою та білих шкіряних кедів.\nЦе типовий повсякденний вигляд для січня, призначений як гостьова роль під час прогулянки з дітьми сьогодні, ідеальний для походу в парк та супермаркет.\nПлан — це звичайна прогулянка з дітьми у парку та зупинка біля супермаркету протягом січня у будній день, дотримуючись повсякденної гостьової ролі зі схемою кольорових блоків.\nВона конкретно має намір одягнути свої білі кеди для цієї прогулянки, зберігаючи образ відповідним для ходьби та шопінгу.\nЯк це носити\nОдягни своє вовняне пальто поверх туніки, щоб важка в’язка забезпечила тепло від зимового вітру січня без обмеження рухів під час прогулянки з дітьми.\nАбо додати картинку вручну\nВдягнеш?\nвдягну як є\nзмінила б одну річ\nне вдягну\nЦе саме твоє — чи просто гарний образ?\nсаме моє\nпросто гарний\nне моє\nЩо скажеш про цей образ?\n\nКілька речень, як подрузі: що впало в око, що б змінила.\n\nабо скажи голосом — це швидше\nЗаписати вердикт"
+    },
+    {
+      "рука": 4,
+      "збій": false,
+      "вирок": "р4-без_коду-1",
+      "речі": [
+        {
+          "назва": "пальто",
+          "слот": "верхній_шар",
+          "id": "о1"
+        },
+        {
+          "назва": "джемпер",
+          "слот": "верх",
+          "id": "о2"
+        },
+        {
+          "назва": "штани",
+          "слот": "низ",
+          "id": "о3"
+        },
+        {
+          "назва": "кеди",
+          "слот": "взуття",
+          "id": "о4"
+        }
+      ],
+      "текст": "Другий образпальтозамінитиджемперзамінитиштанизамінитикедизамінитиТепле вовняне пальто добре поєднується з джемпером-водолазкою з мериносової вовни, адже їхні щільні та м’які трикотажні тканини разом створюють гармонійний і теплий образ, який підходить для січневої погоди.\nШирокі штани доповнюють масивні шкіряні кросівки, адже міцна бавовняна тканина та гладка шкіра пропонують стильне поєднання структури й комфорту для прогулянок з дітьми.\nДля цієї повсякденної нагоди як гостя в січні сьогодні, помірний рівень елегантності цілком доречний просто щоб вийти з дітьми.\nОскільки ти плануєш гуляти з дітьми сьогодні, міцні бавовняні штани та масивні шкіряні кросівки забезпечать необхідний комфорт для активного дня.Як це носитиВдягни білі кеди без шнурків і щоб не було видно носків — так образ буде чистим і невимушеним під час гри з дітьми.Приміряти на себеАбо додати картинку вручнуПоказатиВдягнеш?вдягну як єзмінила б одну річне вдягнуЦе саме твоє — чи просто гарний образ?саме моєпросто гарнийне моєЩо скажеш про цей образ?Кілька речень, як подрузі: що впало в око, що б змінила.або скажи голосом — це швидшеколірфасонпоєднаннястильнагодапогодазручністьцінане впевнена, що на мені так будехочу спробуватисправа у фотоЗаписати вердикт"
+    },
+    {
+      "рука": 1,
+      "збій": false,
+      "вирок": "outfit_walk_park_02",
+      "речі": [
+        {
+          "назва": "Сукня максі в стилі бохо з шифону креш Долорес",
+          "слот": "сукня",
+          "id": "ж-01139@dolcedonna.com.ua"
+        },
+        {
+          "назва": "Черевики жіночі, ATTICO, замша, колір чорний",
+          "слот": "взуття",
+          "id": "ж-09617@attico.ua"
+        },
+        {
+          "назва": "Сумка “COQUETTE MINI” сіра",
+          "слот": "сумка",
+          "id": "ж-11068@skripka.com.ua"
+        }
+      ],
+      "текст": "Третій образСукня максі в стилі бохо з шифону креш Долоресdolcedonna · 3 160 ₴замінитиЧеревики жіночі, ATTICO, замша, колір чорнийattico · 3 499 ₴замінитиСумка “COQUETTE MINI” сіраskripka · 1 390 ₴замінитиРазом8 049 ₴Чому цей образчорні ботильйони на темній підошві візуально подовжують лінію ноги, хоча світлість їхньої палітри створює відокремлення від ніг та нижньої частини сукні, тобто перерізає загальну вертикаль.\nдовга прямолінійна форма сукні з повним розкльошенням до низу створює м'який, об’ємний силует, який не вимагає акцентів на талії.\nпастельно-жовта сукня поєднується зі світло-сірою сумкою, але ця комбінація виглядає контрастною через різницю в кольорових реєстрах взуття та аксесуарів.\nботильйони і сукня є різними за ступенем ошатності, що не узгоджується з метою виходу на прогулянку.\nЛюстерко підібрала світло-блакитний як основу образу, щоб поєднати яскравий принт сукні та нейтральну сумку.\nМ’який розріз довгої сукні до п'ят створює легкість, яку підкреслюють м’які мірки моделі.\nЦі речі надто різні за ошатністю: чавунна сукня утворює контраст з простими чорними ботильйонами.\nВзуття простіше за решту образу і не підібране ні до ніг, ні до низу сукні за світлістю, тож перерізає лінію ноги.Як це носитисумку можна використовувати як альтернативу рюкзаку, щоб додати функціональності образі для прогулянки з дітьми.Перед покупкою звір свої мірки з таблицею розмірів крамниці.Приміряти на себеАбо додати картинку вручнуПоказатиВдягнеш?вдягну як єзмінила б одну річне вдягнуЦе саме твоє — чи просто гарний образ?саме моєпросто гарнийне моєЩо скажеш про цей образ?Кілька речень, як подрузі: що впало в око, що б змінила.або скажи голосом — це швидшеколірфасонпоєднаннястильнагодапогодазручністьцінане впевнена, що на мені так будехочу спробуватисправа у фотоЗаписати вердикт"
+    },
+    {
+      "рука": 2,
+      "збій": false,
+      "вирок": "filter_and_rank_park_walk_01",
+      "речі": [
+        {
+          "назва": "Светр оверсайз блакитний",
+          "слот": "верх",
+          "id": "ж-16516@wearme.ua"
+        },
+        {
+          "назва": "Рвані блакитні прямі джинси на високій посадці",
+          "слот": "низ",
+          "id": "ж-11949@theoriginals.com.ua"
+        },
+        {
+          "назва": "Жіноча стьобана куртка casual з капюшоном, синтепон, осінь-весна Snow Owl",
+          "слот": "верхній_шар",
+          "id": "ж-04881@bella-bicchi.com"
+        },
+        {
+          "назва": "LeBERDES Сандалі коричневі",
+          "слот": "взуття",
+          "id": "ж-09528@favoriteshoes.com.ua"
+        }
+      ],
+      "текст": "Четвертий образСветр оверсайз блакитнийwearme · 1 755 ₴замінитиРвані блакитні прямі джинси на високій посадціtheoriginals · 1 700 ₴замінитиЖіноча стьобана куртка casual з капюшоном, синтепон, осінь-весна Snow Owlbella-bicchi · 4 950 ₴замінитиLeBERDES Сандалі коричневіfavoriteshoes · 1 949 ₴замінитиРазом10 354 ₴Чому цей образПрямий силует джинсів продовжує вертикаль тіла, створюючи відчуття витягнутості.\nДерев'яна палітра утворює теплу основу, яку підкреслюють золотисті акценти на сандалях.Як це носитиОб’ємний верх світлого кольору створює контраст з низом, але якщо хочеш візуально витягнути фігуру, заправ його в штани.Верхній одяг додає об'єму верхній частині тіла, тому для балансу краще підібрати штани або спідницю прямішої форми, наприклад джинси з високою талією.Перед покупкою звір свої мірки з таблицею розмірів крамниці.Приміряти на себеАбо додати картинку вручнуПоказатиВдягнеш?вдягну як єзмінила б одну річне вдягнуЦе саме твоє — чи просто гарний образ?саме моєпросто гарнийне моєЩо скажеш про цей образ?Кілька речень, як подрузі: що впало в око, що б змінила.або скажи голосом — це швидшеколірфасонпоєднаннястильнагодапогодазручністьцінане впевнена, що на мені так будехочу спробуватисправа у фотоЗаписати вердикт"
+    }
+  ],
+  "подія": {
+    "почато": 1796546295767,
+    "зайнято": false,
+    "готово": true,
+    "статус": {
+      "код": "",
+      "шар": "",
+      "подій": 1
+    },
+    "прогін": "пр-mxblosw70005",
+    "картки": true,
+    "час": 1796546984499
+  }
+}

@@ -3,7 +3,8 @@
 import sys, pathlib, json, collections
 _КОРІНЬ = pathlib.Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(_КОРІНЬ))
-import feed as Ф, bridge as B, аксесуари_край as АК, аксесуари_реєстр as АР, fit as ПС, внутрішня_мова as М
+import bridge as B, аксесуари_край as АК, аксесуари_реєстр as АР, fit as ПС, внутрішня_мова as М
+import фід_каталог as Ф
 
 def головна():
     """Звіряє нульову вагу, видиму причину невідомого та відсутній вхід ланцюга."""

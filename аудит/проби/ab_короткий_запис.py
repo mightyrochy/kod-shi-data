@@ -45,7 +45,7 @@ for _ш in (ДЖЕРЕЛА, ТУТ):
         sys.path.insert(0, _ш)
 
 import bridge as B                     # noqa: E402
-import feed as Ф                       # noqa: E402
+import фід_каталог as Ф                       # noqa: E402
 import каталог_коди as КК              # noqa: E402
 import міст_пакет as МП                # noqa: E402
 import дріт_моделі as Д                # noqa: E402

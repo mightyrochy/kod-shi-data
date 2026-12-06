@@ -27,7 +27,7 @@ class Знімок:
 
 if версія != 'робоче':
     sys.meta_path.insert(0, Знімок())
-import bridge as Б, feed as Ф
+import bridge as Б, фід_каталог as Ф
 вхід = json.loads((ДЖ / 'стенд_вх.json').read_text(encoding='utf-8') if версія == 'робоче'
                  else git('джерела/стенд_вх.json'))
 вхід.update(сід=3, каталог=Ф.каталог_на_диску(str(ДЖ / 'каталог_brief.xml')),

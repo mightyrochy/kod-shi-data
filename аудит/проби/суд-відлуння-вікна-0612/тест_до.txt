@@ -1,0 +1,8 @@
+FAIL: test_жовта_пара_відлунює_на_вікнах (ядро.тести.тест_н2.ВідлунняВікон.test_жовта_пара_відлунює_на_вікнах)
+AssertionError: Lists differ: [] != [('accent_echoed', ['ж-01680@vovk.com', 'ж[88 chars]ue})]
+- []
++ [('accent_echoed',
++   ['ж-01680@vovk.com', 'ж-11012@skripka.com.ua'],
++   {'colour': 'unknown', 'hue': None, 'on_windows': True, 'zones': 2})]
+Ran 2 tests in 0.656s
+FAILED (failures=1)

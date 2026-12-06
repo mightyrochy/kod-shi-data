@@ -25,7 +25,6 @@ import знахідка as ЗН
 import palettes as _ПЛ_ба
 import fit as ПС
 import silhouette as СЛ
-import feed
 import colorspace as _cs
 
 

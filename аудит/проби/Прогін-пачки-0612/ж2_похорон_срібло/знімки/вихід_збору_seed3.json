@@ -1,0 +1,1705 @@
+{
+  "прогін": "пр-mxbn09hv0005",
+  "ядро": true,
+  "смуга_погоди": null,
+  "вироки_ядра": [
+    {
+      "заява": "palette_choice",
+      "authors": {
+        "scheme": "stylist",
+        "base": "stylist",
+        "saturation": "stylist"
+      },
+      "reasons": {
+        "scheme": [
+          "why_occasion",
+          "why_first_advice"
+        ],
+        "base": []
+      },
+      "fallback": null,
+      "rejected": [
+        "reason_outside_list:native_to_her_soft_contrast · taken=none",
+        "reason_outside_list:fits_mourning_formality · taken=none",
+        "reason_not_in_data:why_goal_conceal · goal=none · taken=none"
+      ]
+    },
+    {
+      "заява": "pool_coverage",
+      "взято": 7495,
+      "знято": 17966,
+      "слоти": {
+        "верх": 1434,
+        "низ": 661,
+        "сукня": 781,
+        "комплект": 197,
+        "верхній_шар": 426,
+        "взуття": 2319,
+        "сумка": 860,
+        "пояс": 198,
+        "головний_убір": 79,
+        "шарф": 255,
+        "прикраси": 0,
+        "сережки": 74,
+        "намисто": 0,
+        "кольє": 67,
+        "браслет": 58,
+        "каблучка": 46,
+        "брошка": 20,
+        "волосся": 20
+      },
+      "причини": {
+        "below_event_level": 761,
+        "unsupported_kind": 667,
+        "bad_record": 1,
+        "palette_dose": 381,
+        "outside_palette_selection": 16156
+      },
+      "нестача": [
+        {
+          "слот": "прикраси",
+          "є": 0,
+          "підлога": 20,
+          "причина": {
+            "catalogue_supply": 0
+          }
+        },
+        {
+          "слот": "намисто",
+          "є": 0,
+          "підлога": 20,
+          "причина": {
+            "catalogue_supply": 0
+          }
+        }
+      ],
+      "невідомі_межі": [
+        {
+          "поле": "смуга_погоди",
+          "скільки": 24032
+        },
+        {
+          "поле": "ошатність",
+          "скільки": 948
+        }
+      ],
+      "рука": 1
+    },
+    {
+      "заява": "bad_record",
+      "річ": "ж-17027@wearme.ua",
+      "збої": [
+        {
+          "вид": "bad_record",
+          "частина": "річ",
+          "поле": "мітки_речі.код.colour",
+          "що": "colour: порожній перелік",
+          "сирий": "[]",
+          "спроба": 1,
+          "секунди": null,
+          "дані": null
+        }
+      ],
+      "рука": 1
+    },
+    {
+      "заява": "hand_2_breakage",
+      "правила": [
+        "K-KOH-02",
+        "K-PAL-18"
+      ],
+      "коди": [
+        "K-KOH-02",
+        "K-KOH-07",
+        "K-PAL-18"
+      ],
+      "місця": [
+        "pool",
+        "judge"
+      ],
+      "доступні": [
+        "K-ACC-01",
+        "K-BOD-02",
+        "K-CRA-01",
+        "K-FIT-03",
+        "K-KOH-02",
+        "K-PAL-18",
+        "K-REG-01",
+        "K-SIL-03"
+      ],
+      "без_входу": {
+        "R-COL-16": "особа.бік_b.вхід: eyes_give_no_side",
+        "K-OUT-33": "сценарій.смуга_погоди: none_or_cold_suppresses_draped",
+        "K-COL-06-M": "метал: no_self_report_no_jewellery_wish_no_undertone",
+        "K-SHO-16": "сценарій.тривалість_год|дорога_пішки_хв|поверхня: none",
+        "R-MUA-02": "сценарій.макіяж: no_makeup_advice_applies",
+        "K-MAT-03": "сценарій.смуга_погоди: none"
+      },
+      "пул": {
+        "браслет": {
+          "removed": 0,
+          "added": 0,
+          "reordered": 16
+        },
+        "брошка": {
+          "removed": 0,
+          "added": 0,
+          "reordered": 4
+        },
+        "верх": {
+          "removed": 4,
+          "added": 1,
+          "reordered": 464
+        },
+        "верхній_шар": {
+          "removed": 3,
+          "added": 2,
+          "reordered": 305
+        },
+        "взуття": {
+          "removed": 2,
+          "added": 0,
+          "reordered": 924
+        },
+        "волосся": {
+          "removed": 3,
+          "added": 3,
+          "reordered": 7
+        },
+        "головний_убір": {
+          "removed": 0,
+          "added": 1,
+          "reordered": 28
+        },
+        "каблучка": {
+          "removed": 0,
+          "added": 0,
+          "reordered": 22
+        },
+        "кольє": {
+          "removed": 0,
+          "added": 0,
+          "reordered": 31
+        },
+        "комплект": {
+          "removed": 1,
+          "added": 1,
+          "reordered": 94
+        },
+        "низ": {
+          "removed": 0,
+          "added": 0,
+          "reordered": 359
+        },
+        "пояс": {
+          "removed": 0,
+          "added": 0,
+          "reordered": 15
+        },
+        "сережки": {
+          "removed": 0,
+          "added": 0,
+          "reordered": 31
+        },
+        "сукня": {
+          "removed": 0,
+          "added": 1,
+          "reordered": 345
+        },
+        "сумка": {
+          "removed": 0,
+          "added": 3,
+          "reordered": 442
+        },
+        "шарф": {
+          "removed": 0,
+          "added": 0,
+          "reordered": 14
+        },
+        "rejected_by": {
+          "outside_palette_selection": 1
+        }
+      },
+      "запит": [],
+      "рука": 2
+    },
+    {
+      "заява": "pool_coverage",
+      "взято": 7495,
+      "знято": 17966,
+      "слоти": {
+        "верх": 1434,
+        "низ": 661,
+        "сукня": 780,
+        "комплект": 198,
+        "верхній_шар": 426,
+        "взуття": 2321,
+        "сумка": 853,
+        "пояс": 198,
+        "головний_убір": 83,
+        "шарф": 255,
+        "прикраси": 0,
+        "сережки": 74,
+        "намисто": 0,
+        "кольє": 68,
+        "браслет": 58,
+        "каблучка": 46,
+        "брошка": 20,
+        "волосся": 20
+      },
+      "причини": {
+        "below_event_level": 761,
+        "unsupported_kind": 667,
+        "bad_record": 1,
+        "palette_dose": 381,
+        "outside_palette_selection": 16156
+      },
+      "нестача": [
+        {
+          "слот": "прикраси",
+          "є": 0,
+          "підлога": 20,
+          "причина": {
+            "catalogue_supply": 0
+          }
+        },
+        {
+          "слот": "намисто",
+          "є": 0,
+          "підлога": 20,
+          "причина": {
+            "catalogue_supply": 0
+          }
+        }
+      ],
+      "невідомі_межі": [
+        {
+          "поле": "смуга_погоди",
+          "скільки": 24032
+        },
+        {
+          "поле": "ошатність",
+          "скільки": 948
+        }
+      ],
+      "рука": 2
+    },
+    {
+      "заява": "bad_record",
+      "річ": "ж-17027@wearme.ua",
+      "збої": [
+        {
+          "вид": "bad_record",
+          "частина": "річ",
+          "поле": "мітки_речі.код.colour",
+          "що": "colour: порожній перелік",
+          "сирий": "[]",
+          "спроба": 1,
+          "секунди": null,
+          "дані": null
+        }
+      ],
+      "рука": 2
+    },
+    {
+      "крок": "складання",
+      "збій": {
+        "вид": "схема",
+        "частина": "розбір",
+        "поле": "outfits[mourning_core].items",
+        "що": "outfits[mourning_core].items: missing dress, set, or top and bottom; outfits[mourning_warm].items: missing required kind shoes; outfits[mourning_neat_smart].items: missing dress, set, or top and bottom; outfits[mourning_free_neutral].items: missing dress, set, or top and bottom",
+        "сирий": "{\n  \"version\": \"1\",\n  \"outfits\": [\n    {\n      \"id\": \"mourning_core\",\n      \"items\": [\n        \"#592·02\",\n        \"#185·05\",\n        \"#74·06\",\n        \"#46·08\"\n      ],\n      \"pole\": \"filter_and_rank\",\n      \"deliberate\": [],\n      \"done\": [\n        {\n          \"finding\": \"Required silver jewelry for funeral.\",\n          \"action\": \"fixed\",\n          \"why\": \"Added silver-toned hoop earrings (#20·12) as accent jewelry. Removed outerwear to adhere strictly to the requested silver tone without mixing with grey coat metal, though a dark coat fits the mourning context.\"\n        },\n        {\n          \"finding\": \"Winter season (January).\",\n          \"action\": \"partly\",\n          \"why\": \"Selected wool trousers and a heavy quilted coat. Added silver earrings to meet the specific jewelry request which overrides strict 'neutral palette' rules if they are silver-toned metal.\"\n        }\n      ]\n    },\n    {\n      \"id\": \"mourning_formal\",\n      \"items\": [\n        \"#592·03\",\n        \"#466·06\",\n        \"#284·07\",\n        \"#14·12\"\n      ],\n      \"pole\": \"anchor_first\",\n      \"deliberate\": [],\n      \"done\": [\n        {\n          \"finding\": \"Required silver jewelry for funeral.\",\n          \"action\": \"fixed\",\n          \"why\": \"Selected silver-toned hoop earrings (#14·12) to match the request. The grey wool dress and black shoes maintain the mourning silhouette while the silver jewelry adds the requested specific detail.\"\n        }\n      ]\n    },\n    {\n      \"id\": \"mourning_warm\",\n      \"items\": [\n        \"#592·03\",\n        \"#185·07\",\n        \"#64·07\",\n        \"#26·12\"\n      ],\n      \"pole\": \"ease_the_knot\",\n      \"deliberate\": [],\n      \"done\": [\n        {\n          \"finding\": \"Required silver jewelry for funeral.\",\n          \"action\": \"partly\",\n          \"why\": \"Selected pearl cluster earrings (#26·12) as a formal alternative, but noted that strictly adhering to 'silver' would require swapping for #14·12 or #555·07. The pearls provide the necessary elevation for a funeral despite not ",
+        "спроба": 1,
+        "секунди": null,
+        "дані": null
+      },
+      "рука": 1
+    },
+    {
+      "крок": "складання",
+      "заява": "verified_outfits_kept",
+      "спроба": 1,
+      "образи": [
+        "mourning_formal",
+        "mourning_free_pearls",
+        "mourning_free_dark",
+        "mourning_free_textile",
+        "mourning_free_outerwear",
+        "mourning_free_neutrals"
+      ],
+      "рука": 1
+    },
+    {
+      "заява": "outfit_judged",
+      "образ": "р3-без_коду-1",
+      "склад": [
+        "о1",
+        "о2",
+        "о3",
+        "о4",
+        "о5",
+        "о6"
+      ],
+      "рука": 3
+    },
+    {
+      "заява": "outfit_judged",
+      "образ": "р4-без_коду-1",
+      "склад": [
+        "о1",
+        "о2",
+        "о3",
+        "о4",
+        "о5",
+        "о6"
+      ],
+      "рука": 4
+    },
+    {
+      "крок": "складання",
+      "збій": {
+        "вид": "схема",
+        "частина": "розбір",
+        "поле": "outfits[mourning_morning_02].items",
+        "що": "outfits[mourning_morning_02].items: missing required kind shoes",
+        "сирий": "{\n \"version\": \"1\",\n \"outfits\": [\n  {\n   \"id\": \"mourning_morning_01\",\n   \"items\": [\n    \"#607·01\",\n    \"#464·02\",\n    \"#588·06\",\n    \"#192·07\"\n   ],\n   \"caption\": \"Пряма, приталена сорочка в білому шовкові та сукня у формі труби знизу продовжують вертикаль лінії тіла. Піджаки середнього кроя в темно-сірому кольорі візуально подовжують фігуру. Взуття на підборі з гладкої шкіри стабільної форми підкреслюють витягнутість ніг.\",\n   \"day\": \"четверок_ранок\",\n   \"pole\": \"anchor_first\"\n  },\n  {\n   \"id\": \"mourning_morning_02\",\n   \"items\": [\n    \"#149·08\",\n    \"#514·03\",\n    \"#170·05\",\n    \"#192·07\"\n   ],\n   \"caption\": \"Пряма, приталена сорочка в білому шовкові та сукня у формі труби знизу продовжують вертикаль лінії тіла. Піджаки середнього кроя в темно-сірому кольорі візуально подовжують фігуру. Взуття на підборі з гладкої шкіри стабільної форми підкреслюють витягнутість ніг.\",\n   \"day\": \"четверок_ранок\",\n   \"pole\": \"free\"\n  },\n  {\n   \"id\": \"mourning_morning_03\",\n   \"items\": [\n    \"#149·08\",\n    \"#170·04\",\n    \"#562·06\",\n    \"#24·08\"\n   ],\n   \"caption\": \"Пряма, приталена сорочка в білому шовкові та сукня у формі труби знизу продовжують вертикаль лінії тіла. Піджаки середнього кроя в темно-сірому кольорі візуально подовжують фігуру. Взуття на підборі з гладкої шкіри стабільної форми підкреслюють витягнутість ніг.\",\n   \"day\": \"четверок_ранок\",\n   \"pole\": \"free\"\n  },\n  {\n   \"id\": \"mourning_morning_04\",\n   \"items\": [\n    \"#1241·06\",\n    \"#514·03\",\n    \"#588·06\",\n    \"#192·07\"\n   ],\n   \"caption\": \"Пряма, приталена сорочка в білому шовкові та сукня у формі труби знизу продовжують вертикаль лінії тіла. Піджаки середнього кроя в темно-сірому кольорі візуально подовжують фігуру. Взуття на підборі з гладкої шкіри стабільної форми підкреслюють витягнутість ніг.\",\n   \"day\": \"четверок_ранок\",\n   \"pole\": \"ease_the_knot\"\n  },\n  {\n   \"id\": \"mourning_morning_05\",\n   \"items\": [\n    \"#149·08\",\n    \"#514·03\",\n    \"#674·06\",\n    \"#192·07\"\n   ],\n   \"caption\": \"Пряма, приталена сорочка в білому шо",
+        "спроба": 1,
+        "секунди": null,
+        "дані": null
+      },
+      "рука": 2
+    },
+    {
+      "крок": "складання",
+      "заява": "verified_outfits_kept",
+      "спроба": 1,
+      "образи": [
+        "mourning_morning_01",
+        "mourning_morning_03",
+        "mourning_morning_04",
+        "mourning_morning_05",
+        "mourning_morning_06",
+        "mourning_morning_07",
+        "mourning_morning_08",
+        "mourning_morning_09",
+        "mourning_morning_10"
+      ],
+      "рука": 2
+    },
+    {
+      "заява": "outfit_judged",
+      "образ": "mourning_formal",
+      "склад": [
+        "#592·03",
+        "#466·06",
+        "#284·07",
+        "#14·12"
+      ],
+      "рука": 1
+    },
+    {
+      "заява": "outfit_judged",
+      "образ": "mourning_free_pearls",
+      "склад": [
+        "#91·03",
+        "#529·06",
+        "#284·07",
+        "#14·12"
+      ],
+      "рука": 1
+    },
+    {
+      "заява": "outfit_judged",
+      "образ": "mourning_free_dark",
+      "склад": [
+        "#592·03",
+        "#466·06",
+        "#183·07",
+        "#14·12"
+      ],
+      "рука": 1
+    },
+    {
+      "заява": "outfit_judged",
+      "образ": "mourning_free_textile",
+      "склад": [
+        "#592·03",
+        "#2172·06",
+        "#80·07",
+        "#14·12"
+      ],
+      "рука": 1
+    },
+    {
+      "заява": "outfit_judged",
+      "образ": "mourning_free_outerwear",
+      "склад": [
+        "#592·03",
+        "#2172·06",
+        "#80·07",
+        "#26·12"
+      ],
+      "рука": 1
+    },
+    {
+      "заява": "outfit_judged",
+      "образ": "mourning_free_neutrals",
+      "склад": [
+        "#592·03",
+        "#1817·06",
+        "#64·07",
+        "#14·12"
+      ],
+      "рука": 1
+    },
+    {
+      "заява": "outfit_judged",
+      "образ": "mourning_core",
+      "склад": [
+        "#592·03",
+        "#46·08",
+        "#2061·06",
+        "#55·12"
+      ],
+      "рука": 1
+    },
+    {
+      "заява": "outfit_judged",
+      "образ": "mourning_warm",
+      "склад": [
+        "#47·04",
+        "#46·08",
+        "#219·05",
+        "#2061·06",
+        "#193·10"
+      ],
+      "рука": 1
+    },
+    {
+      "заява": "outfit_judged",
+      "образ": "mourning_neat_smart",
+      "склад": [
+        "#1085·01",
+        "#193·02",
+        "#46·08",
+        "#2061·06"
+      ],
+      "рука": 1
+    },
+    {
+      "заява": "outfit_judged",
+      "образ": "mourning_free_neutral",
+      "склад": [
+        "#185·03",
+        "#46·08",
+        "#2061·06",
+        "#55·12"
+      ],
+      "рука": 1
+    },
+    {
+      "заява": "catalogue_additions_searched",
+      "образ": "mourning_warm",
+      "названо": 1,
+      "знайдено": 0,
+      "кандидатів": 0,
+      "власних": 1,
+      "рука": 1
+    },
+    {
+      "крок": "текст_картки",
+      "збій": {
+        "вид": "текст_картки",
+        "частина": "розбір",
+        "поле": "facts",
+        "що": "advice_item_missing",
+        "сирий": null,
+        "спроба": 1,
+        "секунди": null,
+        "дані": {
+          "відхилення": {
+            "advice_item_missing": 2
+          }
+        }
+      },
+      "рука": 4
+    },
+    {
+      "крок": "складання",
+      "збій": {
+        "вид": "схема",
+        "частина": "розбір",
+        "поле": "outfits[mourning_morning_02].items",
+        "що": "outfits[mourning_morning_02].items: missing dress, set, or top and bottom",
+        "сирий": "{\n  \"version\": \"1\",\n  \"outfits\": [\n    {\n      \"id\": \"mourning_morning_01\",\n      \"items\": [\"#7·05\", \"#342·05\", \"#562·06\", \"#288·07\", \"#192·10\", \"#217·05\"],\n      \"caption\": \"Тонкий сірий чекований піджак #7·05 наповнений стриманою біло-бежевою палітрою, а повна вовняна манто #217·05 до калачка створює суворий силует. Брудно-біла конопляна широкі штани #342·05 додають об'єму та комфорту, а чорні шкіряні черевики #562·06 з гострим носом підкреслюють вертикаль. Сріблястий ланцюжок #288·07 і м'який шерстяний шарф #192·10 додають прихованої теплоти та сучасного металічного акценту, необхідного для похорону.\"\n    },\n    {\n      \"id\": \"mourning_morning_02\",\n      \"items\": [\"#341·05\", \"#648·02\", \"#1475·06\", \"#68·07\", \"#11·12\", \"#170·10\"],\n      \"caption\": \"Коротка світла конопляна куртка #341·05 створює легкий та невимушений образ, який протиставлений довгим чорно-коричневим ботфортам #1475·06 з гострим носом та високою підборами. Світло-бежеве суконне мікросюити #648·02 додає текстури, а структурований коричневий сумка #68·07 надає суворості. Серйозна срібна сережка #11·12 та сірий трикутний хустка #170·10 завершують ансамбль, зберігаючи холодну, виважену гаму.\"\n    },\n    {\n      \"id\": \"mourning_morning_03\",\n      \"items\": [\"#718·01\", \"#648·02\", \"#659·06\", \"#341·07\", \"#25·12\", \"#217·05\"],\n      \"caption\": \"Росла біла блуза #718·01 з класичним кріпом ідеально підходить для офіційної обстановки, поєднуючись з темною сіро-зеленою міні-спідницею #648·02. Чорні шкіряні сандалії на підборах #659·06 додають елегантності та висоти, а структурований чорний сумка #341·07 забезпечує необхідну функціональність. Металева срібна сережка #25·12 з перлинним намистом надає тонкого блиску, що контрастує з приглушеною палітрою.\"\n    },\n    {\n      \"id\": \"mourning_morning_04\",\n      \"items\": [\"#648·03\", \"#170·02\", \"#588·06\", \"#219·07\", \"#7·09\", \"#192·10\"],\n      \"caption\": \"Рослий асиметричний міні-сукня #648·03 з глибоким вирізом ідеально підходить для вечірнього нальоту, поєднуючись із ши",
+        "спроба": 2,
+        "секунди": null,
+        "дані": null
+      },
+      "рука": 2
+    },
+    {
+      "крок": "складання",
+      "заява": "verified_outfits_kept",
+      "спроба": 2,
+      "образи": [
+        "mourning_morning_01",
+        "mourning_morning_03",
+        "mourning_morning_04",
+        "mourning_morning_05",
+        "mourning_morning_06",
+        "mourning_morning_07",
+        "mourning_morning_08",
+        "mourning_morning_09",
+        "mourning_morning_10"
+      ],
+      "рука": 2
+    },
+    {
+      "заява": "outfit_judged",
+      "образ": "mourning_morning_01",
+      "склад": [
+        "#607·01",
+        "#464·02",
+        "#588·06",
+        "#192·07"
+      ],
+      "рука": 2
+    },
+    {
+      "заява": "outfit_judged",
+      "образ": "mourning_morning_03",
+      "склад": [
+        "#149·08",
+        "#170·04",
+        "#562·06",
+        "#24·08"
+      ],
+      "рука": 2
+    },
+    {
+      "заява": "outfit_judged",
+      "образ": "mourning_morning_04",
+      "склад": [
+        "#1241·06",
+        "#514·03",
+        "#588·06",
+        "#192·07"
+      ],
+      "рука": 2
+    },
+    {
+      "заява": "outfit_judged",
+      "образ": "mourning_morning_05",
+      "склад": [
+        "#149·08",
+        "#514·03",
+        "#674·06",
+        "#192·07"
+      ],
+      "рука": 2
+    },
+    {
+      "заява": "outfit_judged",
+      "образ": "mourning_morning_06",
+      "склад": [
+        "#149·08",
+        "#514·03",
+        "#508·06",
+        "#24·08"
+      ],
+      "рука": 2
+    },
+    {
+      "заява": "outfit_judged",
+      "образ": "mourning_morning_07",
+      "склад": [
+        "#149·08",
+        "#514·03",
+        "#674·06",
+        "#24·08"
+      ],
+      "рука": 2
+    },
+    {
+      "заява": "outfit_judged",
+      "образ": "mourning_morning_08",
+      "склад": [
+        "#149·08",
+        "#514·03",
+        "#674·06",
+        "#24·08"
+      ],
+      "рука": 2
+    },
+    {
+      "заява": "outfit_judged",
+      "образ": "mourning_morning_09",
+      "склад": [
+        "#149·08",
+        "#514·03",
+        "#674·06",
+        "#24·08"
+      ],
+      "рука": 2
+    },
+    {
+      "заява": "outfit_judged",
+      "образ": "mourning_morning_10",
+      "склад": [
+        "#149·08",
+        "#514·03",
+        "#674·06",
+        "#24·08"
+      ],
+      "рука": 2
+    },
+    {
+      "заява": "hand_2_breakage_judge",
+      "правила": [
+        "K-KOH-02",
+        "K-PAL-18"
+      ],
+      "суд": [
+        {
+          "outfit": "mourning_morning_01",
+          "trace": [
+            {
+              "правило": "K-KOH-02",
+              "де": "judge",
+              "правильна": [
+                8,
+                8
+              ],
+              "хибна": [
+                7,
+                7
+              ],
+              "дія": "target_band",
+              "речі": [
+                "ж-13811@wearme.ua"
+              ],
+              "образ": [
+                "ж-13811@wearme.ua",
+                "ж53-000a0553f4aec596f3ad@favoriteshoes.com.ua",
+                "ж53-52873ff31369588f8331@theoriginals.com.ua",
+                "ж53-86528238a1940f4aeecc@vittorossi.ua"
+              ],
+              "суть": "target_band",
+              "сила": "soft",
+              "сила_нп": 0.5,
+              "блокувала": false
+            },
+            {
+              "правило": "K-KOH-02",
+              "де": "judge",
+              "правильна": [
+                8,
+                8
+              ],
+              "хибна": [
+                7,
+                7
+              ],
+              "дія": "target_band",
+              "речі": [
+                "ж-13811@wearme.ua"
+              ],
+              "образ": [
+                "ж-13811@wearme.ua",
+                "ж53-000a0553f4aec596f3ad@favoriteshoes.com.ua",
+                "ж53-52873ff31369588f8331@theoriginals.com.ua",
+                "ж53-86528238a1940f4aeecc@vittorossi.ua"
+              ],
+              "суть": "target_band",
+              "сила": "soft",
+              "сила_нп": 0.5,
+              "блокувала": false
+            },
+            {
+              "правило": "K-KOH-02",
+              "де": "judge",
+              "правильна": [
+                8,
+                8
+              ],
+              "хибна": [
+                7,
+                7
+              ],
+              "дія": "target_band",
+              "речі": [
+                "ж-13811@wearme.ua"
+              ],
+              "образ": [
+                "ж-13811@wearme.ua",
+                "ж53-52873ff31369588f8331@theoriginals.com.ua",
+                "ж53-86528238a1940f4aeecc@vittorossi.ua"
+              ],
+              "суть": "target_band",
+              "сила": "soft",
+              "сила_нп": 0.5,
+              "блокувала": false
+            },
+            {
+              "правило": "K-PAL-18",
+              "де": "judge",
+              "сила": "hint",
+              "блокувала": false,
+              "образ": [
+                "ж-13811@wearme.ua",
+                "ж53-000a0553f4aec596f3ad@favoriteshoes.com.ua",
+                "ж53-52873ff31369588f8331@theoriginals.com.ua",
+                "ж53-86528238a1940f4aeecc@vittorossi.ua"
+              ],
+              "речі": [],
+              "суть": "схема «тональна» вимагає акценту в слоті «сумка» (хрома від 8), але в пулі цього слота НЕМА жодної речі з такою хромою",
+              "правильна": "accent_chroma_in_slot",
+              "хибна": "neutral_accent",
+              "дія": "drop_correct_advice",
+              "сила_нп": 0.25
+            }
+          ]
+        },
+        {
+          "outfit": "mourning_morning_03",
+          "trace": [
+            {
+              "правило": "K-KOH-02",
+              "де": "judge",
+              "правильна": [
+                8,
+                8
+              ],
+              "хибна": [
+                7,
+                7
+              ],
+              "дія": "target_band",
+              "речі": [
+                "ж53-82585fb494d0d42f9308@stolyarchuk.com.ua",
+                "ж53-397673191f6afc600c7b@cultboutique.com.ua"
+              ],
+              "образ": [
+                "ж-08670@likeangel.com.ua",
+                "ж53-397673191f6afc600c7b@cultboutique.com.ua",
+                "ж53-82585fb494d0d42f9308@stolyarchuk.com.ua",
+                "ж53-b693255bcb8d606cbe9b@cultboutique.com.ua"
+              ],
+              "суть": "target_band",
+              "сила": "soft",
+              "сила_нп": 0.5,
+              "блокувала": false
+            },
+            {
+              "правило": "K-KOH-02",
+              "де": "judge",
+              "правильна": [
+                8,
+                8
+              ],
+              "хибна": [
+                7,
+                7
+              ],
+              "дія": "target_band",
+              "речі": [
+                "ж53-82585fb494d0d42f9308@stolyarchuk.com.ua",
+                "ж53-397673191f6afc600c7b@cultboutique.com.ua"
+              ],
+              "образ": [
+                "ж-08670@likeangel.com.ua",
+                "ж53-397673191f6afc600c7b@cultboutique.com.ua",
+                "ж53-82585fb494d0d42f9308@stolyarchuk.com.ua",
+                "ж53-b693255bcb8d606cbe9b@cultboutique.com.ua"
+              ],
+              "суть": "target_band",
+              "сила": "soft",
+              "сила_нп": 0.5,
+              "блокувала": false
+            },
+            {
+              "правило": "K-KOH-02",
+              "де": "judge",
+              "правильна": [
+                8,
+                8
+              ],
+              "хибна": [
+                7,
+                7
+              ],
+              "дія": "target_band",
+              "речі": [
+                "ж53-82585fb494d0d42f9308@stolyarchuk.com.ua",
+                "ж53-397673191f6afc600c7b@cultboutique.com.ua"
+              ],
+              "образ": [
+                "ж53-397673191f6afc600c7b@cultboutique.com.ua",
+                "ж53-82585fb494d0d42f9308@stolyarchuk.com.ua",
+                "ж53-b693255bcb8d606cbe9b@cultboutique.com.ua"
+              ],
+              "суть": "target_band",
+              "сила": "soft",
+              "сила_нп": 0.5,
+              "блокувала": false
+            },
+            {
+              "правило": "K-KOH-02",
+              "де": "judge",
+              "правильна": [
+                8,
+                8
+              ],
+              "хибна": [
+                7,
+                7
+              ],
+              "дія": "target_band",
+              "речі": [
+                "ж53-82585fb494d0d42f9308@stolyarchuk.com.ua"
+              ],
+              "образ": [
+                "ж-08670@likeangel.com.ua",
+                "ж53-82585fb494d0d42f9308@stolyarchuk.com.ua",
+                "ж53-b693255bcb8d606cbe9b@cultboutique.com.ua"
+              ],
+              "суть": "target_band",
+              "сила": "soft",
+              "сила_нп": 0.5,
+              "блокувала": false
+            },
+            {
+              "правило": "K-PAL-18",
+              "де": "judge",
+              "сила": "strong",
+              "блокувала": false,
+              "образ": [
+                "ж-08670@likeangel.com.ua",
+                "ж53-397673191f6afc600c7b@cultboutique.com.ua",
+                "ж53-82585fb494d0d42f9308@stolyarchuk.com.ua",
+                "ж53-b693255bcb8d606cbe9b@cultboutique.com.ua"
+              ],
+              "речі": [
+                "ж-08670@likeangel.com.ua"
+              ],
+              "суть": "neutral_in_accent_slot",
+              "правильна": {
+                "chroma_from": 8
+              },
+              "хибна": "neutral_accent",
+              "дія": "neutral_in_accent_slot",
+              "сила_нп": 0.5
+            }
+          ]
+        },
+        {
+          "outfit": "mourning_morning_04",
+          "trace": [
+            {
+              "правило": "K-KOH-02",
+              "де": "judge",
+              "правильна": [
+                8,
+                8
+              ],
+              "хибна": [
+                7,
+                7
+              ],
+              "дія": "target_band",
+              "речі": [
+                "ж53-4b43e70ad3833fbf9e9c@tm-beart.com"
+              ],
+              "образ": [
+                "ж-09102@favoriteshoes.com.ua",
+                "ж53-000a0553f4aec596f3ad@favoriteshoes.com.ua",
+                "ж53-4b43e70ad3833fbf9e9c@tm-beart.com",
+                "ж53-86528238a1940f4aeecc@vittorossi.ua"
+              ],
+              "суть": "target_band",
+              "сила": "soft",
+              "сила_нп": 0.5,
+              "блокувала": false
+            },
+            {
+              "правило": "K-KOH-02",
+              "де": "judge",
+              "правильна": [
+                8,
+                8
+              ],
+              "хибна": [
+                7,
+                7
+              ],
+              "дія": "target_band",
+              "речі": [
+                "ж53-4b43e70ad3833fbf9e9c@tm-beart.com"
+              ],
+              "образ": [
+                "ж-09102@favoriteshoes.com.ua",
+                "ж53-000a0553f4aec596f3ad@favoriteshoes.com.ua",
+                "ж53-4b43e70ad3833fbf9e9c@tm-beart.com",
+                "ж53-86528238a1940f4aeecc@vittorossi.ua"
+              ],
+              "суть": "target_band",
+              "сила": "soft",
+              "сила_нп": 0.5,
+              "блокувала": false
+            },
+            {
+              "правило": "K-KOH-02",
+              "де": "judge",
+              "правильна": [
+                8,
+                8
+              ],
+              "хибна": [
+                7,
+                7
+              ],
+              "дія": "target_band",
+              "речі": [
+                "ж53-4b43e70ad3833fbf9e9c@tm-beart.com"
+              ],
+              "образ": [
+                "ж-09102@favoriteshoes.com.ua",
+                "ж53-4b43e70ad3833fbf9e9c@tm-beart.com",
+                "ж53-86528238a1940f4aeecc@vittorossi.ua"
+              ],
+              "суть": "target_band",
+              "сила": "soft",
+              "сила_нп": 0.5,
+              "блокувала": false
+            },
+            {
+              "правило": "K-PAL-18",
+              "де": "judge",
+              "сила": "hint",
+              "блокувала": false,
+              "образ": [
+                "ж-09102@favoriteshoes.com.ua",
+                "ж53-000a0553f4aec596f3ad@favoriteshoes.com.ua",
+                "ж53-4b43e70ad3833fbf9e9c@tm-beart.com",
+                "ж53-86528238a1940f4aeecc@vittorossi.ua"
+              ],
+              "речі": [],
+              "суть": "схема «тональна» вимагає акценту в слоті «сумка» (хрома від 8), але в пулі цього слота НЕМА жодної речі з такою хромою",
+              "правильна": "accent_chroma_in_slot",
+              "хибна": "neutral_accent",
+              "дія": "drop_correct_advice",
+              "сила_нп": 0.25
+            }
+          ]
+        },
+        {
+          "outfit": "mourning_morning_05",
+          "trace": [
+            {
+              "правило": "K-KOH-02",
+              "де": "judge",
+              "правильна": [
+                8,
+                8
+              ],
+              "хибна": [
+                7,
+                7
+              ],
+              "дія": "target_band",
+              "речі": [
+                "ж53-4b43e70ad3833fbf9e9c@tm-beart.com",
+                "ж53-5a0b4eb5e517aeeb9809@theoriginals.com.ua"
+              ],
+              "образ": [
+                "ж-08670@likeangel.com.ua",
+                "ж53-000a0553f4aec596f3ad@favoriteshoes.com.ua",
+                "ж53-4b43e70ad3833fbf9e9c@tm-beart.com",
+                "ж53-5a0b4eb5e517aeeb9809@theoriginals.com.ua"
+              ],
+              "суть": "target_band",
+              "сила": "soft",
+              "сила_нп": 0.5,
+              "блокувала": false
+            },
+            {
+              "правило": "K-KOH-02",
+              "де": "judge",
+              "правильна": [
+                8,
+                8
+              ],
+              "хибна": [
+                7,
+                7
+              ],
+              "дія": "target_band",
+              "речі": [
+                "ж53-4b43e70ad3833fbf9e9c@tm-beart.com",
+                "ж53-5a0b4eb5e517aeeb9809@theoriginals.com.ua"
+              ],
+              "образ": [
+                "ж-08670@likeangel.com.ua",
+                "ж53-000a0553f4aec596f3ad@favoriteshoes.com.ua",
+                "ж53-4b43e70ad3833fbf9e9c@tm-beart.com",
+                "ж53-5a0b4eb5e517aeeb9809@theoriginals.com.ua"
+              ],
+              "суть": "target_band",
+              "сила": "soft",
+              "сила_нп": 0.5,
+              "блокувала": false
+            },
+            {
+              "правило": "K-KOH-02",
+              "де": "judge",
+              "правильна": [
+                8,
+                8
+              ],
+              "хибна": [
+                7,
+                7
+              ],
+              "дія": "target_band",
+              "речі": [
+                "ж53-4b43e70ad3833fbf9e9c@tm-beart.com",
+                "ж53-5a0b4eb5e517aeeb9809@theoriginals.com.ua"
+              ],
+              "образ": [
+                "ж53-000a0553f4aec596f3ad@favoriteshoes.com.ua",
+                "ж53-4b43e70ad3833fbf9e9c@tm-beart.com",
+                "ж53-5a0b4eb5e517aeeb9809@theoriginals.com.ua"
+              ],
+              "суть": "target_band",
+              "сила": "soft",
+              "сила_нп": 0.5,
+              "блокувала": false
+            },
+            {
+              "правило": "K-KOH-02",
+              "де": "judge",
+              "правильна": [
+                8,
+                8
+              ],
+              "хибна": [
+                7,
+                7
+              ],
+              "дія": "target_band",
+              "речі": [
+                "ж53-4b43e70ad3833fbf9e9c@tm-beart.com",
+                "ж53-5a0b4eb5e517aeeb9809@theoriginals.com.ua"
+              ],
+              "образ": [
+                "ж-08670@likeangel.com.ua",
+                "ж53-4b43e70ad3833fbf9e9c@tm-beart.com",
+                "ж53-5a0b4eb5e517aeeb9809@theoriginals.com.ua"
+              ],
+              "суть": "target_band",
+              "сила": "soft",
+              "сила_нп": 0.5,
+              "блокувала": false
+            },
+            {
+              "правило": "K-PAL-18",
+              "де": "judge",
+              "сила": "hint",
+              "блокувала": false,
+              "образ": [
+                "ж-08670@likeangel.com.ua",
+                "ж53-000a0553f4aec596f3ad@favoriteshoes.com.ua",
+                "ж53-4b43e70ad3833fbf9e9c@tm-beart.com",
+                "ж53-5a0b4eb5e517aeeb9809@theoriginals.com.ua"
+              ],
+              "речі": [],
+              "суть": "схема «тональна» вимагає акценту в слоті «сумка» (хрома від 8), але в пулі цього слота НЕМА жодної речі з такою хромою",
+              "правильна": "accent_chroma_in_slot",
+              "хибна": "neutral_accent",
+              "дія": "drop_correct_advice",
+              "сила_нп": 0.25
+            },
+            {
+              "правило": "K-PAL-18",
+              "де": "judge",
+              "сила": "strong",
+              "блокувала": false,
+              "образ": [
+                "ж-08670@likeangel.com.ua",
+                "ж53-000a0553f4aec596f3ad@favoriteshoes.com.ua",
+                "ж53-4b43e70ad3833fbf9e9c@tm-beart.com",
+                "ж53-5a0b4eb5e517aeeb9809@theoriginals.com.ua"
+              ],
+              "речі": [
+                "ж-08670@likeangel.com.ua"
+              ],
+              "суть": "neutral_in_accent_slot",
+              "правильна": {
+                "chroma_from": 8
+              },
+              "хибна": "neutral_accent",
+              "дія": "neutral_in_accent_slot",
+              "сила_нп": 0.5
+            }
+          ]
+        },
+        {
+          "outfit": "mourning_morning_06",
+          "trace": [
+            {
+              "правило": "K-KOH-02",
+              "де": "judge",
+              "правильна": [
+                8,
+                8
+              ],
+              "хибна": [
+                7,
+                7
+              ],
+              "дія": "target_band",
+              "речі": [
+                "ж53-4b43e70ad3833fbf9e9c@tm-beart.com",
+                "ж53-397673191f6afc600c7b@cultboutique.com.ua"
+              ],
+              "образ": [
+                "ж-08670@likeangel.com.ua",
+                "ж-10706@jecomestudio.com",
+                "ж53-397673191f6afc600c7b@cultboutique.com.ua",
+                "ж53-4b43e70ad3833fbf9e9c@tm-beart.com"
+              ],
+              "суть": "target_band",
+              "сила": "soft",
+              "сила_нп": 0.5,
+              "блокувала": false
+            },
+            {
+              "правило": "K-KOH-02",
+              "де": "judge",
+              "правильна": [
+                8,
+                8
+              ],
+              "хибна": [
+                7,
+                7
+              ],
+              "дія": "target_band",
+              "речі": [
+                "ж53-4b43e70ad3833fbf9e9c@tm-beart.com",
+                "ж53-397673191f6afc600c7b@cultboutique.com.ua"
+              ],
+              "образ": [
+                "ж-08670@likeangel.com.ua",
+                "ж-10706@jecomestudio.com",
+                "ж53-397673191f6afc600c7b@cultboutique.com.ua",
+                "ж53-4b43e70ad3833fbf9e9c@tm-beart.com"
+              ],
+              "суть": "target_band",
+              "сила": "soft",
+              "сила_нп": 0.5,
+              "блокувала": false
+            },
+            {
+              "правило": "K-KOH-02",
+              "де": "judge",
+              "правильна": [
+                8,
+                8
+              ],
+              "хибна": [
+                7,
+                7
+              ],
+              "дія": "target_band",
+              "речі": [
+                "ж53-4b43e70ad3833fbf9e9c@tm-beart.com",
+                "ж53-397673191f6afc600c7b@cultboutique.com.ua"
+              ],
+              "образ": [
+                "ж-10706@jecomestudio.com",
+                "ж53-397673191f6afc600c7b@cultboutique.com.ua",
+                "ж53-4b43e70ad3833fbf9e9c@tm-beart.com"
+              ],
+              "суть": "target_band",
+              "сила": "soft",
+              "сила_нп": 0.5,
+              "блокувала": false
+            },
+            {
+              "правило": "K-KOH-02",
+              "де": "judge",
+              "правильна": [
+                8,
+                8
+              ],
+              "хибна": [
+                7,
+                7
+              ],
+              "дія": "target_band",
+              "речі": [
+                "ж53-4b43e70ad3833fbf9e9c@tm-beart.com"
+              ],
+              "образ": [
+                "ж-08670@likeangel.com.ua",
+                "ж-10706@jecomestudio.com",
+                "ж53-4b43e70ad3833fbf9e9c@tm-beart.com"
+              ],
+              "суть": "target_band",
+              "сила": "soft",
+              "сила_нп": 0.5,
+              "блокувала": false
+            },
+            {
+              "правило": "K-PAL-18",
+              "де": "judge",
+              "сила": "strong",
+              "блокувала": false,
+              "образ": [
+                "ж-08670@likeangel.com.ua",
+                "ж-10706@jecomestudio.com",
+                "ж53-397673191f6afc600c7b@cultboutique.com.ua",
+                "ж53-4b43e70ad3833fbf9e9c@tm-beart.com"
+              ],
+              "речі": [
+                "ж-08670@likeangel.com.ua"
+              ],
+              "суть": "neutral_in_accent_slot",
+              "правильна": {
+                "chroma_from": 8
+              },
+              "хибна": "neutral_accent",
+              "дія": "neutral_in_accent_slot",
+              "сила_нп": 0.5
+            }
+          ]
+        },
+        {
+          "outfit": "mourning_morning_07",
+          "trace": [
+            {
+              "правило": "K-KOH-02",
+              "де": "judge",
+              "правильна": [
+                8,
+                8
+              ],
+              "хибна": [
+                7,
+                7
+              ],
+              "дія": "target_band",
+              "речі": [
+                "ж53-4b43e70ad3833fbf9e9c@tm-beart.com",
+                "ж53-5a0b4eb5e517aeeb9809@theoriginals.com.ua",
+                "ж53-397673191f6afc600c7b@cultboutique.com.ua"
+              ],
+              "образ": [
+                "ж-08670@likeangel.com.ua",
+                "ж53-397673191f6afc600c7b@cultboutique.com.ua",
+                "ж53-4b43e70ad3833fbf9e9c@tm-beart.com",
+                "ж53-5a0b4eb5e517aeeb9809@theoriginals.com.ua"
+              ],
+              "суть": "target_band",
+              "сила": "soft",
+              "сила_нп": 0.5,
+              "блокувала": false
+            },
+            {
+              "правило": "K-KOH-02",
+              "де": "judge",
+              "правильна": [
+                8,
+                8
+              ],
+              "хибна": [
+                7,
+                7
+              ],
+              "дія": "target_band",
+              "речі": [
+                "ж53-4b43e70ad3833fbf9e9c@tm-beart.com",
+                "ж53-5a0b4eb5e517aeeb9809@theoriginals.com.ua",
+                "ж53-397673191f6afc600c7b@cultboutique.com.ua"
+              ],
+              "образ": [
+                "ж-08670@likeangel.com.ua",
+                "ж53-397673191f6afc600c7b@cultboutique.com.ua",
+                "ж53-4b43e70ad3833fbf9e9c@tm-beart.com",
+                "ж53-5a0b4eb5e517aeeb9809@theoriginals.com.ua"
+              ],
+              "суть": "target_band",
+              "сила": "soft",
+              "сила_нп": 0.5,
+              "блокувала": false
+            },
+            {
+              "правило": "K-KOH-02",
+              "де": "judge",
+              "правильна": [
+                8,
+                8
+              ],
+              "хибна": [
+                7,
+                7
+              ],
+              "дія": "target_band",
+              "речі": [
+                "ж53-4b43e70ad3833fbf9e9c@tm-beart.com",
+                "ж53-5a0b4eb5e517aeeb9809@theoriginals.com.ua",
+                "ж53-397673191f6afc600c7b@cultboutique.com.ua"
+              ],
+              "образ": [
+                "ж53-397673191f6afc600c7b@cultboutique.com.ua",
+                "ж53-4b43e70ad3833fbf9e9c@tm-beart.com",
+                "ж53-5a0b4eb5e517aeeb9809@theoriginals.com.ua"
+              ],
+              "суть": "target_band",
+              "сила": "soft",
+              "сила_нп": 0.5,
+              "блокувала": false
+            },
+            {
+              "правило": "K-KOH-02",
+              "де": "judge",
+              "правильна": [
+                8,
+                8
+              ],
+              "хибна": [
+                7,
+                7
+              ],
+              "дія": "target_band",
+              "речі": [
+                "ж53-4b43e70ad3833fbf9e9c@tm-beart.com",
+                "ж53-5a0b4eb5e517aeeb9809@theoriginals.com.ua"
+              ],
+              "образ": [
+                "ж-08670@likeangel.com.ua",
+                "ж53-4b43e70ad3833fbf9e9c@tm-beart.com",
+                "ж53-5a0b4eb5e517aeeb9809@theoriginals.com.ua"
+              ],
+              "суть": "target_band",
+              "сила": "soft",
+              "сила_нп": 0.5,
+              "блокувала": false
+            },
+            {
+              "правило": "K-PAL-18",
+              "де": "judge",
+              "сила": "strong",
+              "блокувала": false,
+              "образ": [
+                "ж-08670@likeangel.com.ua",
+                "ж53-397673191f6afc600c7b@cultboutique.com.ua",
+                "ж53-4b43e70ad3833fbf9e9c@tm-beart.com",
+                "ж53-5a0b4eb5e517aeeb9809@theoriginals.com.ua"
+              ],
+              "речі": [
+                "ж-08670@likeangel.com.ua"
+              ],
+              "суть": "neutral_in_accent_slot",
+              "правильна": {
+                "chroma_from": 8
+              },
+              "хибна": "neutral_accent",
+              "дія": "neutral_in_accent_slot",
+              "сила_нп": 0.5
+            }
+          ]
+        }
+      ],
+      "рука": 2
+    },
+    {
+      "заява": "model_did_not_choose_for_repair",
+      "образ": "mourning_formal",
+      "рука": 1
+    },
+    {
+      "заява": "model_did_not_choose_for_repair",
+      "образ": "mourning_free_pearls",
+      "рука": 1
+    },
+    {
+      "заява": "model_did_not_choose_for_repair",
+      "образ": "mourning_free_textile",
+      "рука": 1
+    },
+    {
+      "заява": "model_did_not_choose_for_repair",
+      "образ": "mourning_free_outerwear",
+      "рука": 1
+    },
+    {
+      "заява": "model_did_not_choose_for_repair",
+      "образ": "mourning_warm",
+      "рука": 1
+    },
+    {
+      "заява": "model_did_not_choose_for_repair",
+      "образ": "mourning_neat_smart",
+      "рука": 1
+    },
+    {
+      "заява": "model_did_not_choose_for_repair",
+      "образ": "mourning_free_neutral",
+      "рука": 1
+    },
+    {
+      "крок": "текст_картки",
+      "збій": {
+        "вид": "текст_картки",
+        "частина": "розбір",
+        "поле": "facts",
+        "що": "advice_item_missing",
+        "сирий": null,
+        "спроба": 2,
+        "секунди": null,
+        "дані": {
+          "відхилення": {
+            "advice_item_missing": 1
+          }
+        }
+      },
+      "рука": 4
+    },
+    {
+      "заява": "catalogue_additions_chosen",
+      "образ": "mourning_core",
+      "товарів": 0,
+      "власних": 0,
+      "рука": 1
+    },
+    {
+      "крок": "текст_картки",
+      "збій": {
+        "вид": "текст_картки",
+        "частина": "розбір",
+        "поле": "facts",
+        "що": "silhouette_support_missing: f24; silhouette_missing: f20, f21, f22, f23, f24; facts_not_told: f13, f14, f15, f16, f17, f18, f19",
+        "сирий": null,
+        "спроба": 1,
+        "секунди": null,
+        "дані": {
+          "відхилення": {
+            "silhouette_support_missing": 1,
+            "silhouette_missing": 1,
+            "facts_not_told": 1
+          }
+        }
+      },
+      "рука": 2
+    },
+    {
+      "крок": "текст_картки",
+      "збій": {
+        "вид": "текст_картки",
+        "частина": "розбір",
+        "поле": "facts",
+        "що": "silhouette_missing: f24, f25, f26; advice_item_missing; facts_not_told: f15, f17, f19, f20, f22",
+        "сирий": null,
+        "спроба": 1,
+        "секунди": null,
+        "дані": {
+          "відхилення": {
+            "silhouette_missing": 1,
+            "advice_item_missing": 1,
+            "facts_not_told": 1
+          }
+        }
+      },
+      "рука": 1
+    },
+    {
+      "крок": "текст_картки",
+      "збій": {
+        "вид": "текст_картки",
+        "частина": "розбір",
+        "поле": "facts",
+        "що": "silhouette_support_missing: f24; silhouette_missing: f20, f21, f22, f23, f24; facts_not_told: f13, f14, f15, f16, f17, f18, f19",
+        "сирий": null,
+        "спроба": 2,
+        "секунди": null,
+        "дані": {
+          "відхилення": {
+            "silhouette_support_missing": 1,
+            "silhouette_missing": 1,
+            "facts_not_told": 1
+          }
+        }
+      },
+      "рука": 2
+    },
+    {
+      "крок": "текст_картки",
+      "збій": {
+        "вид": "текст_картки",
+        "частина": "розбір",
+        "поле": "facts",
+        "що": "advice_item_missing; facts_not_told: f15, f17, f20, f22",
+        "сирий": null,
+        "спроба": 2,
+        "секунди": null,
+        "дані": {
+          "відхилення": {
+            "advice_item_missing": 1,
+            "facts_not_told": 1
+          }
+        }
+      },
+      "рука": 1
+    }
+  ],
+  "картки": [
+    {
+      "рука": 3,
+      "збій": false,
+      "вирок": "р3-без_коду-1",
+      "речі": [
+        {
+          "назва": "palt",
+          "слот": "верхній_шар",
+          "id": "о1"
+        },
+        {
+          "назва": "trousers",
+          "слот": "низ",
+          "id": "о2"
+        },
+        {
+          "назва": "sweater",
+          "слот": "верх",
+          "id": "о3"
+        },
+        {
+          "назва": "loafers",
+          "слот": "взуття",
+          "id": "о4"
+        },
+        {
+          "назва": "necklace",
+          "слот": "кольє",
+          "id": "о5"
+        },
+        {
+          "назва": "earrings",
+          "слот": "сережки",
+          "id": "о6"
+        }
+      ],
+      "текст": "Ти відвідуєш похорон свого дідуся в четвер зранку у суворому траурному одязі, який включає вугільно-сірий плащ, штани вільного крою із завищеною талією, кремовий светр, чорні лофери та срібні прикраси або сережки.\nЯк це носити\nОдягни кремовий тонко в’язаний светр, щоб пом’якшити твої плечі, збалансувавши структурований лацкан вугільно-сірого вовняного плаща та щільну тканину штанів для гідного й комфортного вигляду під час ранкової служби.\nАбо додати картинку вручну\nВдягнеш?\nвдягну як є\nзмінила б одну річ\nне вдягну\nЦе саме твоє — чи просто гарний образ?\nсаме моє\nпросто гарний\nне моє\nЩо скажеш про цей образ?\n\nКілька речень, як подрузі: що впало в око, що б змінила.\n\nабо скажи голосом — це швидше\nЗаписати вердикт"
+    },
+    {
+      "рука": 4,
+      "збій": false,
+      "вирок": "р4-без_коду-1",
+      "речі": [
+        {
+          "назва": "blazer",
+          "слот": "верх",
+          "id": "о1"
+        },
+        {
+          "назва": "trousers",
+          "слот": "низ",
+          "id": "о2"
+        },
+        {
+          "назва": "tights",
+          "слот": "колготи",
+          "id": "о3"
+        },
+        {
+          "назва": "ankle boots",
+          "слот": "взуття",
+          "id": "о4"
+        },
+        {
+          "назва": "pendant necklace",
+          "слот": "кольє",
+          "id": "о5"
+        },
+        {
+          "назва": "ring",
+          "слот": "каблучка",
+          "id": "о6"
+        }
+      ],
+      "текст": "Другий образНазву цієї речі не вдалось прочитати.замінитиНазву цієї речі не вдалось прочитати.замінитиНазву цієї речі не вдалось прочитати.замінитиНазву цієї речі не вдалось прочитати.замінитиНазву цієї речі не вдалось прочитати.замінитиНазву цієї речі не вдалось прочитати.замінитиТи відвідуєш похорон свого дідуся в четвер зранку.\nОбраз має бути суворо формальним.\nПриталений блейзер до колін із тонкої вовняної тканини підходить для строгого траурного випадку.\nШтани повної довжини з костюмної тканини завершують строгий низ образу.\nМатові непрозорі колготки з ледь помітною термальною текстурою необхідні, щоб зберегти непрозорість і формальність під сукнею-костюмом.\nЧеревики на низькому широкому каблуці забезпечують потрібну висоту без шкоди для строгого силуету.\nСрібний перстень-печатка на масивному срібному ланцюжку відповідає твоєму бажанню мати срібні прикраси, які підходять для трауру.\nПерстень з плоскою поверхнею та шліфованою металевою текстурою в сріблі пасує до теми близького сімейного траурного одягу.Як це носитиПереконайся, що ти носиш намисто-підвіску і перстень, щоб виконати своє конкретне прохання щодо срібних прикрас.Приміряти на себеАбо додати картинку вручнуПоказатиВдягнеш?вдягну як єзмінила б одну річне вдягнуЦе саме твоє — чи просто гарний образ?саме моєпросто гарнийне моєЩо скажеш про цей образ?Кілька речень, як подрузі: що впало в око, що б змінила.або скажи голосом — це швидшеколірфасонпоєднаннястильнагодапогодазручністьцінане впевнена, що на мені так будехочу спробуватисправа у фотоЗаписати вердикт"
+    },
+    {
+      "рука": 2,
+      "збій": false,
+      "вирок": "mourning_morning_01",
+      "речі": [
+        {
+          "назва": "Сорочка жіноча вільна штапель",
+          "слот": "верх",
+          "id": "ж-13811@wearme.ua"
+        },
+        {
+          "назва": "Оксамитова мініспідниця сірого кольору",
+          "слот": "низ",
+          "id": "ж53-52873ff31369588f8331@theoriginals.com.ua"
+        },
+        {
+          "назва": "Сапоги чорні",
+          "слот": "взуття",
+          "id": "ж53-86528238a1940f4aeecc@vittorossi.ua"
+        },
+        {
+          "назва": "LeBERDES Сумка чорна",
+          "слот": "сумка",
+          "id": "ж53-000a0553f4aec596f3ad@favoriteshoes.com.ua"
+        }
+      ],
+      "текст": "Третій образСорочка жіноча вільна штапельwearme · 855 ₴замінитиОксамитова мініспідниця сірого кольоруtheoriginals · 6 000 ₴замінитиСапоги чорніvittorossi · 13 868 ₴замінитиLeBERDES Сумка чорнаfavoriteshoes · 4 095 ₴замінитиРазом24 818 ₴Чому цей образТемна замшева спідниця й шкіряні ботильйони на підборах візуально поєднуються через близьку за тоном палітру, що продовжує лінію тіла.\nСвітлий верх у вигляді білої сорочки підкреслює об’єм тулуба та контрастує з темним низом, створюючи чіткий акцент на силуеті.\nСумка-шоппер зі структурованою формою додає стриманості до образу, відповідаючи вимогам похоронної церемонії.\nВисокі чоботи та велика сумка є необхідними аксесуарами для створення урочистого, а не повсякденного образу.\nТемний оксамитовий силует спідниці з приталеним кроєм і довжиною до стегна додає стриманості, що відповідає формальній нагоді.Як це носитиЗав’яжи рукави сорочки в один або два вузлики біля зап’ястя, щоб показати тонкість рук та уникнути зайвої обсяжності на плечах.Перед покупкою звір свої мірки з таблицею розмірів крамниці.Приміряти на себеАбо додати картинку вручнуПоказатиВдягнеш?вдягну як єзмінила б одну річне вдягнуЦе саме твоє — чи просто гарний образ?саме моєпросто гарнийне моєЩо скажеш про цей образ?Кілька речень, як подрузі: що впало в око, що б змінила.або скажи голосом — це швидшеколірфасонпоєднаннястильнагодапогодазручністьцінане впевнена, що на мені так будехочу спробуватисправа у фотоЗаписати вердикт"
+    },
+    {
+      "рука": 1,
+      "збій": false,
+      "вирок": "mourning_core",
+      "речі": [
+        {
+          "назва": "Сукня з вовни",
+          "слот": "сукня",
+          "id": "ж53-966f9172413225a20210@morandi.ua"
+        },
+        {
+          "назва": "Ремінь жіночий Welfare чорний",
+          "слот": "пояс",
+          "id": "ж53-fcca880d0b7aafec4711@welfare.ua"
+        },
+        {
+          "назва": "Човники лакові білі",
+          "слот": "взуття",
+          "id": "ж-10389@giardini-shoes.com"
+        },
+        {
+          "назва": "Сережки-петлі Ptashka золоті",
+          "слот": "сережки",
+          "id": "ж-13265@nyni.shop"
+        }
+      ],
+      "текст": "Четвертий образСукня з вовниmorandi · 9 800 ₴замінитиРемінь жіночий Welfare чорнийwelfare · 585 ₴замінитиЧовники лакові біліgiardini-shoes · 3 000 ₴замінитиСережки-петлі Ptashka золотіnyni · 5 760 ₴замінитиРазом19 145 ₴Чому цей образСукня має приталений крій та міді довжину, що підкреслює твою талію й створює чіткий вертикальний силует.\nОдяг є надто спокійним для похорону, а серед знайдених у каталозі речей не було достатньо яскравої деталі, якої просить обрана схема кольорів.\nБіле взуття є ошатнішим за решту образу, тому воно перерізає лінію ноги своєю світлістю та висотою підборів.\nЗолоті сережки ставлять акцент у прикрасах, хоча їхній тон не вписується в загальну палітру.\nРізниця між матовою сукнею та блискучим взуттям перевищує допустиму межу ошатності для події без престижного контексту.\nБез цього пояса образ нічого не втратить.\nСукня має приталений крій і міді довжину, що візуально продовжує лінію тіла й підкреслює її об’єм.\nЯскравість білих лакових чобітків суперечить стриманій сукні, а висока п'ята візуально перерізає ногу на фоні важкої тканини.\nОбрані речі не відповідають вимогам похорону, адже образ виглядає занадто повсякденно для такої нагоди.Як це носитиПідбери срібні сережки (або інші прикраси) замість золотих, щоб узгодити метал з твоїм бажанням та сумним настроєм.Перед покупкою звір свої мірки з таблицею розмірів крамниці.Зміни сукню на більш офіційний варіант, щоб підняти рівень ошатності цілого вбрання.Перед покупкою звір свої мірки з таблицею розмірів крамниці.Приміряти на себеАбо додати картинку вручнуПоказатиВдягнеш?вдягну як єзмінила б одну річне вдягнуЦе саме твоє — чи просто гарний образ?саме моєпросто гарнийне моєЩо скажеш про цей образ?Кілька речень, як подрузі: що впало в око, що б змінила.або скажи голосом — це швидшеколірфасонпоєднаннястильнагодапогодазручністьцінане впевнена, що на мені так будехочу спробуватисправа у фотоЗаписати вердикт"
+    }
+  ],
+  "подія": {
+    "почато": 1796548578143,
+    "зайнято": false,
+    "готово": true,
+    "статус": {
+      "код": "",
+      "шар": "",
+      "подій": 1
+    },
+    "прогін": "пр-mxbn09hv0005",
+    "картки": true,
+    "час": 1796549199031
+  }
+}
