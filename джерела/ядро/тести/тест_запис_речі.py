@@ -525,6 +525,34 @@ class ОшатністьЗапису(unittest.TestCase):
         без_ошатності = {"місце": "сукня", "код": {"kind": "dress"}}
         self.assertEqual(річ.читати(dict(self.РЯДОК, мітки_речі=без_ошатності)).поля["ошатність"], Факт())
 
+    def test_щабель_речі_й_щабель_нагоди_одна_драбина(self):
+        """Дошка 17712 (паспорт, п.28). ДО: запис звав коктейльну сукню `very_smart`, а драбина нагод — `smart`;
+        вечірню — `ceremonial` проти `very_smart`. ПІСЛЯ: одяг щабля модель запису бачить із драбини, а власні
+        ознаки запису одягу не називають — тож назва одягу драбини стоїть лише в означенні свого щабля."""
+        import re
+        from pathlib import Path
+
+        from формальність import ДРАБИНА
+
+        сп = запис.ПОЛЯ["dressiness"]["значення"]
+        self.assertEqual(сп["коди"], [щ["код"] for щ in ДРАБИНА])
+        self.assertEqual(запис.ШКАЛИ["ошатність"], [щ["код"] for щ in ДРАБИНА])
+        шлях = Path(запис.__file__).with_name("дані") / "мітки_речі.json"
+        ознаки = json.loads(шлях.read_text(encoding="utf-8"))["поля"]["dressiness"]["значення"]["межі"]
+        одяг = {щ["код"]: {re.sub(r"^(a|an) ", "", ч.strip()) for г in щ["гілки"]
+                          for ч in re.split(r"[,;—]| or | with | and ", г["одяг"]) if len(ч.strip()) > 5}
+                for щ in ДРАБИНА}
+        for щ in ДРАБИНА:
+            with self.subTest(щабель=щ["код"]):
+                for г in щ["гілки"]:
+                    self.assertIn(г["одяг"], сп["межі"][щ["код"]])
+                чужий = {ч for к, частини in одяг.items() if к != щ["код"] for ч in частини} - одяг[щ["код"]]
+                self.assertEqual([ч for ч in sorted(чужий) if ч in ознаки[щ["код"]]], [])
+        # коктейльна сукня — щабель smart, вечірня — very_smart: як у нагоди
+        self.assertIn("a cocktail dress", сп["межі"]["smart"])
+        self.assertNotIn("cocktail", сп["межі"]["very_smart"])
+        self.assertIn("an evening gown", сп["межі"]["very_smart"])
+
 
 class ВерхнійШарЗапису(unittest.TestCase):
     def test_у_мороз_добір_читає_вид_і_тепло_із_запису(self):
