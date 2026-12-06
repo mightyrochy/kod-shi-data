@@ -105,6 +105,17 @@ class БезМісця(unittest.TestCase):
                 р = запис.записати(None, "Річ", ("a.jpg",), lambda с, к, ф, код=код: json.dumps({"code": код}))
                 self.assertEqual((р["місце"], р["джерело_місця"]), (місце, "код"))
 
+    def test_без_виду_лишаються_поля_всіх_місць(self):
+        """Рецензія Codex #5416: виду в відповіді нема — місце «невідомо», але матеріал і колір від виду не залежать:
+        запис їх не губить, а поле одного місця (форма каблука) відкидає зі збоєм."""
+        код = {"kind": "unknown", "material": "leather", "colour": {"shade": "black"}, "heel_shape": "stiletto"}
+        р = запис.записати(None, "Річ", ("a.jpg",), lambda с, к, ф: json.dumps({"code": код}))
+        self.assertEqual(р["місце"], НЕВІДОМО)
+        self.assertEqual(р["код"]["material"], "leather")
+        self.assertIn("colour", р["код"])
+        self.assertNotIn("heel_shape", р["код"])
+        self.assertIn(f"heel_shape: поле не для місця {НЕВІДОМО}", р["збої"])
+
 
 class Розбір(unittest.TestCase):
     def test_записана_відповідь_в_огорожі(self):
