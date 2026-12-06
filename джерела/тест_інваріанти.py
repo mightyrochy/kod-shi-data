@@ -4600,10 +4600,10 @@ class Річ_ФактураВидимогоСкладу(unittest.TestCase):
 
         for видно in ("yes", "no"):
             with self.subTest(під_пальтом=видно):
-                знахідки = []
+                вибори = []
                 номери = {}
 
-                def модель(запит):
+                def модель(запит, номери=номери, вибори=вибори, видно=видно):
                     if запит["рука"] != 1:
                         return {"збій": {"вид": "тиша", "секунди": 300}}
                     відповідь = _складач(запит)
@@ -4612,17 +4612,21 @@ class Річ_ФактураВидимогоСкладу(unittest.TestCase):
                         рядки = [dict(zip(тіло["pool"]["cols"], р)) for р in тіло["pool"]["rows"]]
                         номери.update({р["kind"]: р["n"] for р in рядки})
                         дані = json.loads(відповідь["текст"])
-                        дані["outfits"][0]["worn"] = [{"item": номери["dress"], "visible_under_coat": видно}]
+                        дані["outfits"][0]["worn"] = [
+                            {"item": номери["dress"], "visible_under_coat": видно},
+                            {"item": номери["outerwear"], "unbuttoned": "no"},
+                        ]
                         return {"текст": json.dumps(дані)}
                     if запит["вид"] == "вибір":
-                        знахідки.extend(з for о in тіло["verdict"] for з in о["findings"]
-                                       if з["code"] == "visible_shine_surfaces")
+                        вибори.extend(тіло["verdict"])
                     return відповідь
 
                 обвязка.прогнати(протокол, обвязка.вхід_с5(розмова="фактура", каталог=каталог), модель)
                 self.assertIn("dress", номери)
-                self.assertIn("coat", номери)
-                підсумок = [(з["items"], з["values"]) for з in знахідки]
+                self.assertIn("outerwear", номери)
+                self.assertTrue(вибори)
+                підсумок = [(з["items"], з["values"]) for о in вибори for з in о["findings"]
+                            if з["code"] == "visible_shine_surfaces"]
                 self.assertEqual(підсумок, [([номери["dress"]], {"count": 1})] if видно == "yes" else [])
 
 
