@@ -91,23 +91,6 @@ def назва_виду(вид, місце=None):
     return None
 
 
-def назва_речі(код, місце=None):
-    """Назва речі в запиті картки — з її запису (`Е2-текст-жінці`, «Чинне зараз», п.20): слово виду, а комплект із
-    частинами — їхні види («сукня й жакет»); частин запис не каже — «комплект». Код — {поле: Факт} (`Річ.код`); виду
-    нема чи він не певний — None, і назву дає викликач."""
-    вид = getattr(код.get("kind"), "значення", None)
-    if not isinstance(вид, str) or вид == НЕВІДОМО:
-        return None
-    частини = getattr(код.get("parts"), "значення", None)
-    if вид == "set" and isinstance(частини, (list, tuple)):
-        назви = list(dict.fromkeys(н for ч in частини if isinstance(ч, dict)
-                                   if (н := назва_виду(ч.get("kind"), ч.get("slot")))))
-        if len(назви) > 1:
-            останнє = назви.pop()
-            return ", ".join(назви) + (" й " if назви[-1][-1] in "аеєиіїоуюяь" else " і ") + останнє
-    return назва_виду(вид, місце)
-
-
 # ---------------------------------------------------------------- підказка
 СИСТЕМНИЙ = ("You write the code record of one clothing or accessory item from a Ukrainian online shop for a styling "
              "app. Record everything you can tell about this item from the photos and the shop information. "
