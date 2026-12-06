@@ -27,7 +27,7 @@ def підготувати(фото, питання):
              "even when garments are of the same kind or appear in the same picture. Identify photos by their "
              "labels and give each candidate a short name in Ukrainian. Visible shop words can supply garment facts. "
              "Use these codebook rules inside each item's record.")
-    промпт = {"task": умова, "question": питання, "answer_schema": схема(фото), "codebook": запис.підказка(None)}
+    промпт = {"task": умова, "question": питання, "answer_schema": схема(фото), "codebook": запис.підказка()}
     return {"промпт": json.dumps(промпт, ensure_ascii=False), "підписи": {ф: f"Photo {ф}" for ф in фото}}
 
 
