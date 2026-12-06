@@ -24,7 +24,7 @@ import os, sys, tempfile, threading
 ТУТ = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, ТУТ)
 import verify as V
-import silhouette as S
+import силует_реєстр as S
 from похибка_вимірів_тіла import КЛАС_ТОЧКА
 
 # ── ЧУЖИЙ ФОРМАТ: ТЕ, ЧОГО НАШ КОД НЕ ПИШЕ І ПИСАТИ НЕ МАЄ ──────────────────
