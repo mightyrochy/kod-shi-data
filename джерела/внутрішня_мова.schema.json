@@ -9435,6 +9435,30 @@
          {
           "const": "scheme_family_gap_explained",
           "description": "why the scheme's family is not on the large items of this outfit; the outfit stays as it is (values: family — the family's word; reason — elsewhere: it exists only in slots this outfit does not have, assortment_gap: the selection has no large items of this family, and that is not a choice against the scheme)"
+         },
+         {
+          "const": "shoes_not_warm",
+          "description": "by their record these shoes do not warm in this frost: insulation none or light, or a shop season without winter (values: weather_band — the day's weather band code)"
+         },
+         {
+          "const": "shoes_warmth_unknown",
+          "description": "the record does not say whether these shoes warm in this frost: neither insulation nor the shop season is known (values: weather_band — the day's weather band code)"
+         },
+         {
+          "const": "outerwear_not_closed",
+          "description": "in this frost this outer layer does not close the outfit: by its kind it is neither a coat nor an outer jacket (values: weather_band — the day's weather band code)"
+         },
+         {
+          "const": "outerwear_warmth_unknown",
+          "description": "the record names a coat or an outer jacket but not its warmth, so whether it is warm enough for this band is unknown (values: weather_band — the day's weather band code)"
+         },
+         {
+          "const": "outerwear_not_warm",
+          "description": "by its record or its type this outer layer is not warm enough for the day's weather band (values: weather_band — the day's weather band code)"
+         },
+         {
+          "const": "type_unknown",
+          "description": "the type of this outer layer is unknown, so whether it is warm enough for the day's weather band is unknown (values: weather_band — the day's weather band code)"
          }
         ]
        },

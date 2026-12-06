@@ -142,10 +142,10 @@ class Н5(TestCase):
 
         справжні = знання.заяви
 
-        def заяви(образ, *args, **kwargs):
-            yield from справжні(образ, *args, **kwargs)
-            if образ.рука == 1 and образ.номер == "o2":
-                yield "K-COL-05", "accent_orphan", (образ.речі[0]["н"],), {
+        def заяви(склад, *args, **kwargs):
+            yield from справжні(склад, *args, **kwargs)
+            if {р["ід"] for р in склад} == {"bold", "boots"}:   # склад o2 руки 1
+                yield "K-COL-05", "accent_orphan", (склад[0]["н"],), {
                     "факти": {}, "ремонт": None, "вага": 0.5, "регістр": "репліка"}
 
         with patch.object(знання, "заяви", заяви):
