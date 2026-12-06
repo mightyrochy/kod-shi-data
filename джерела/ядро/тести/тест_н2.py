@@ -8,7 +8,7 @@ from unittest import TestCase
 from unittest.mock import patch
 import json
 
-from ядро import картка, знання, пул, протокол, річ, розбір, руки, суд, запит, ситуація as ситуація_м
+from ядро import картка, знання, пул, протокол, річ, розбір, руки, суд, запит, читач, ситуація as ситуація_м
 from ядро import придатність
 from ядро.тести import ситуації
 from ядро.поняття import Етап, Заява, НазванаРіч, Ситуація, Збій, Факт, НЕВІДОМО, НЕ_ПЕВНИЙ
@@ -912,7 +912,6 @@ class ДоговірН2(TestCase):
                 if вид == "вибір":
                     self.assertEqual(поля["chosen"]["enum"], [self.образ.номер])
                     self.assertEqual(поля["accept"]["items"]["properties"]["finding"]["enum"], ["f-offered-1"])
-                    self.assertEqual(поля["remove"]["maxItems"], 0)
                 else:
                     рядок = поля["outfits"]["items"]["properties"]
                     self.assertEqual(рядок["items"]["items"]["enum"], list(з.номери))
@@ -1097,6 +1096,30 @@ class ДоговірН2(TestCase):
         """Т27. Модель не назвала жодного доступного образу."""
         збій = суд.вибір({"chosen": "o11"}, [self.образ], self.вироки, 1)
         self.assertEqual((збій.вид, збій.поле), ("схема", "chosen"))
+
+    def test_схема_вибору_не_пропонує_відкинутого(self):
+        """Вада 10 (час до картки руки 1): кожне поле, яке схема вибору пропонує моделі, вибір приймає. На Sonnet 05.12
+        рука 1 назвала річ у `remove`, бо схема його пропонувала, а вибір відкидав «composition changes belong to
+        repair» — і чекала на повтор вибору: ж8 обмін 00014 (14,1 с), ж3 00015 (7,4 с)."""
+        запис = json.loads((_ДЖЕРЕЛА / "ядро/тести/фікстури/вибір_remove_sonnet_0512.json").read_text(encoding="utf-8"))
+        записаний, відповідь = запис["answer_schema"], json.loads(запис["текст_відповіді"])
+        self.assertIn("remove", записаний["properties"])  # ДО: записаний запит пропонував `remove`
+        self.assertTrue(відповідь["remove"])
+        поля = self._дріт("вибір")["answer_schema"]["properties"]
+        приклад = {"version": "1", "chosen": self.образ.номер, "why": "She asked for this.", "accept": []}
+        self.assertLessEqual(set(поля), set(приклад))
+        for поле in поля:
+            with self.subTest(поле=поле):
+                дані = {"version": "1", "chosen": self.образ.номер, поле: приклад[поле]}
+                self.assertNotIsInstance(суд.вибір(дані, [self.образ], self.вироки, 1), Збій)
+        # Шлях руки (`руки._обмін`): записана відповідь Sonnet — `why` і `remove` дослівно, обраний — образ фікстури.
+        # Відкинутий запис дає повтор вибору; `remove` поза схемою читач лише пише в журнал.
+        текст = json.dumps({**відповідь, "chosen": self.образ.номер, "accept": []}, ensure_ascii=False)
+        прочитане, вибір = руки._прийняте(читач.читати(текст, розбір.межа("вибір")), "вибір", None, 1,
+                                          [self.образ], self.вироки, 1)
+        self.assertEqual(прочитане.відкинуті, ())  # ДО: відкинуто `remove` — «composition changes belong to repair»
+        self.assertIn("key_outside_schema:remove", прочитане.журнал)
+        self.assertEqual(вибір.обрано, self.образ.ід)
 
     def test_три_стани_чекліста(self):
         """Т28. Відсутні дані відрізнені від незастосовності й судженого."""

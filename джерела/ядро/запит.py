@@ -849,7 +849,6 @@ def _формат_руки(вид, договір, номери, вироки):
             поля["accept"]["items"]["properties"]["finding"]["enum"] = знахідки
         else:
             поля["accept"]["maxItems"] = 0
-        поля["remove"]["maxItems"] = 0
     else:
         рядок = поля["outfits"]["items"]["properties"]
         if номери:
