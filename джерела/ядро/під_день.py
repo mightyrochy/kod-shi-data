@@ -279,8 +279,21 @@ def _вологе(річ, д):
     if захист in придатність.ЗАХИСТ_ВІД_ВОЛОГИ:
         return ТАК, None
     if поверхня == "short_pile":
-        return (НЕ if д.непогода and бажана(річ, д) is None else ТАК), "pile_on_wet_road"
+        return (НЕ if д.непогода and not _просить_ворс(річ, д) else ТАК), "pile_on_wet_road"
     return (ТАК, None) if поверхня is not None else (МОВЧИТЬ, "wet_protection_unknown")
+
+
+def _просить_ворс(річ, д):
+    """Чи вона сама попросила цю ворсисту річ (`аудит/ПРОДУКТ.md`, п.17: «лише якщо жінка сама попросить»): названа
+    нею річ, чи бажання, що каже саме ворс (`surface` `short_pile`), а не лише вид чи колір («хочу мокасини» —
+    не прохання про замшу)."""
+    for звідки, частковий, крамниця in д.бажання:
+        if not збіг(річ, частковий) or крамниця not in (None, річ.крамниця):
+            continue
+        поверхні = частковий.get("surface")
+        if звідки == "named_items" or isinstance(поверхні, (list, tuple)) and "short_pile" in поверхні:
+            return True
+    return False
 
 
 def _підошва(річ, д):
