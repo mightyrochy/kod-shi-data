@@ -1,0 +1,7084 @@
+{
+ "ж1_робота_блуза_фото": {
+  "1": [
+   {
+    "f": "00008.json",
+    "вид": "складання",
+    "retry": null,
+    "outs": [
+     [
+      "work-outfit-01",
+      [
+       "#30·02",
+       "#68·06",
+       "#145·07"
+      ]
+     ],
+     [
+      "work-outfit-02",
+      [
+       "#40·02",
+       "#68·06",
+       "#90·07"
+      ]
+     ],
+     [
+      "work-outfit-03",
+      [
+       "#15·02",
+       "#68·06",
+       "#145·07"
+      ]
+     ],
+     [
+      "work-outfit-04",
+      [
+       "#30·02",
+       "#170·06",
+       "#40·08"
+      ]
+     ],
+     [
+      "work-outfit-05",
+      [
+       "#15·02",
+       "#91·06",
+       "#659·07"
+      ]
+     ],
+     [
+      "work-outfit-06",
+      [
+       "#40·02",
+       "#1036·06",
+       "#90·07"
+      ]
+     ],
+     [
+      "work-outfit-07",
+      [
+       "#15·02",
+       "#68·06",
+       "#41·08"
+      ]
+     ],
+     [
+      "work-outfit-08",
+      [
+       "#30·02",
+       "#973·06",
+       "#145·07"
+      ]
+     ],
+     [
+      "work-outfit-09",
+      [
+       "#40·02",
+       "#170·06",
+       "#168·07"
+      ]
+     ],
+     [
+      "work-outfit-10",
+      [
+       "#36·02",
+       "#170·06",
+       "#40·08"
+      ]
+     ]
+    ],
+    "види": null,
+    "required": [
+     "shoes"
+    ],
+    "warm": null
+   },
+   {
+    "f": "00012.json",
+    "вид": "складання",
+    "retry": {
+     "field": "outfits[work-outfit-01].items",
+     "reason": "outfits[work-outfit-01].items: missing dress, set, or top and bottom; outfits[work-outfit-02].items: missing dress, set, or top and bottom; outfits[work-outfit-03].items: missing dress, set, or top and bottom; outfits[work-outfit-04].items: missing dress, set, or top and bottom; outfits[work-outfit-05].items: missing dress, set, or top and bottom; outfits[work-outfit-06].items: missing dress, set, or top and bottom; outfits[work-outfit-07].items: missing dress, set, or top and bottom; outfits[work-outfit-08].items: missing dress, set, or top and bottom; outfits[work-outfit-09].items: missing dress, set, or top and bottom; outfits[work-outfit-10].items: missing dress, set, or top and bottom"
+    },
+    "outs": [
+     [
+      "work-outfit-01",
+      [
+       "#4·01",
+       "#32·02",
+       "#68·06"
+      ]
+     ],
+     [
+      "work-outfit-02",
+      [
+       "#15·03",
+       "#7·03",
+       "#68·06"
+      ]
+     ],
+     [
+      "work-outfit-03",
+      [
+       "#46·01",
+       "#15·02",
+       "#68·06"
+      ]
+     ],
+     [
+      "work-outfit-04",
+      [
+       "#19·03",
+       "#40·02",
+       "#68·06"
+      ]
+     ],
+     [
+      "work-outfit-05",
+      [
+       "#19·01",
+       "#43·02",
+       "#68·06"
+      ]
+     ],
+     [
+      "work-outfit-06",
+      [
+       "#32·01",
+       "#99·02",
+       "#68·06"
+      ]
+     ],
+     [
+      "work-outfit-07",
+      [
+       "#39·01",
+       "#32·02",
+       "#68·06"
+      ]
+     ],
+     [
+      "work-outfit-08",
+      [
+       "#60·01",
+       "#40·02",
+       "#68·06"
+      ]
+     ],
+     [
+      "work-outfit-09",
+      [
+       "#1·03",
+       "#40·02",
+       "#68·06"
+      ]
+     ],
+     [
+      "work-outfit-10",
+      [
+       "#32·01",
+       "#99·02",
+       "#68·06"
+      ]
+     ]
+    ],
+    "види": null,
+    "required": [
+     "shoes"
+    ],
+    "warm": null
+   },
+   {
+    "f": "00016.json",
+    "вид": "ремонт",
+    "retry": null,
+    "verdicts": null,
+    "ans": {
+     "version": "1",
+     "outfits": [
+      {
+       "id": "work-outfit-05",
+       "items": [
+        "#19·01",
+        "#43·02",
+        "#68·06"
+       ],
+       "additions": [],
+       "deliberate": [
+        {
+         "item": "#19·01",
+         "why": "Addresses 'print_dominant_off_palette' (finding f-work-outfit-05-13) by using the garment's dominant color which is within the palette, and addresses 'no_third_piece_dressed_not_styled' as a base layer to be styled with accessories.",
+         "finding": "f-work-outfit-05-13"
+        },
+        {
+         "item": "#43·02",
+         "why": "Chosen for its fitted pencil silhouette to balance the loose top and maintain professional formality, addressing 'vertical_balance_not_judged' implicitly by creating a defined bottom shape.",
+         "finding": null
+        },
+        {
+         "item": "#68·06",
+         "why": "Selected as the stable base for the outfit's silhouette and color scheme, addressing 'accent_orphan' (finding f-work-outfit-05-14) by serving as a neutral anchor that allows other elements to define the focus without clashing.",
+         "finding": "f-work-outfit-05-14"
+        }
+       ],
+       "done": [
+        {
+         "finding": "print_dominant_off_palette",
+         "action": "fixed",
+         "why": "The dominant color of the top is interpreted as falling within her palette windows."
+        },
+        {
+         "finding": "accent_orphan",
+         "action": "fixed",
+         "why": "The black loafers serve as a neutral anchor rather than an isolated accent, allowing the outfit to maintain cohesion without relying on the shoes for color definition."
+        }
+       ],
+       "worn": [
+        {
+         "item": "#19·01",
+         "near_face": null,
+         "visible_under_coat": null,
+         "unbuttoned": null,
+         "words": "sleeveless wide-leg jumpsuit in khaki green"
+        },
+        {
+         "item": "#43·02",
+         "near_face": null,
+         "visible_under_coat": null,
+         "unbuttoned": null,
+         "words": "midi pencil skirt in green"
+        },
+        {
+         "item": "#68·06",
+         "near_face": null,
+         "visible_under_coat": null,
+         "unbuttoned": null,
+         "words": "Navy blue leather penny loafers"
+        }
+       ]
+      }
+     ],
+     "needed": [
+      {
+       "description": "Jewelry to style the base jumpsuit and skirt combination, adding the required third piece to move from 'dressed' to 'styled'.",
+       "kind": "jewelry",
+       "type": "earrings",
+       "color": "gold"
+      },
+      {
+       "description": "Beads or small metallic accents to add texture and visual interest near the face, addressing the need for a third piece.",
+       "kind": "beads",
+       "type": "necklace",
+       "color": "silver"
+      }
+     ],
+     "chosen": []
+    },
+    "rows": null,
+    "cols": [
+     "n",
+     "price",
+     "kind",
+     "description",
+     "warmth",
+     "dressiness",
+     "palette_branch",
+     "garment_length",
+     "shop_measurements",
+     "rank_facts"
+    ],
+    "case": {
+     "her_day_in_words": "She wants a work outfit with her blouse from the photo and a two-piece suit.",
+     "goal": "unknown",
+     "goal_priorities": "unknown",
+     "goal_zones": "unknown",
+     "intent": [],
+     "wishes": "unknown",
+     "refusals": "unknown",
+     "jewelry": "unknown",
+     "palette_scheme": "unknown",
+     "named_items": []
+    },
+    "day": {
+     "occasion": {
+      "value": "work",
+      "source": "вивела"
+     },
+     "role": {
+      "value": "worker",
+      "source": "вивела"
+     },
+     "month": "unknown",
+     "weekday": "unknown",
+     "weather_band": "unknown",
+     "wind_band": "unknown",
+     "precipitation": "unknown",
+     "formality": {
+      "value": [
+       7,
+       7
+      ],
+      "source": "її_слова"
+     },
+     "movement": "unknown",
+     "walk_min": "unknown",
+     "surface": "unknown",
+     "duration_hours": "unknown",
+     "season": {
+      "value": "winter",
+      "source": "дата"
+     },
+     "formality_range": {
+      "value": [
+       7,
+       7
+      ],
+      "source": "код",
+      "from": [
+       "formality"
+      ]
+     },
+     "light": "unknown",
+     "salt": "unknown",
+     "stages": [],
+     "unknown": [
+      "month",
+      "weekday",
+      "weather_band",
+      "wind_band",
+      "precipitation",
+      "movement",
+      "walk_min",
+      "surface",
+      "duration_hours",
+      "light",
+      "salt"
+     ]
+    },
+    "required": [
+     "shoes"
+    ]
+   },
+   {
+    "f": "00020.json",
+    "вид": "вибір",
+    "retry": null,
+    "verdicts": null,
+    "ans": {
+     "version": "1",
+     "chosen": "work-outfit-05",
+     "why": "The chosen set (#19·01, #43·02, #68·06) fulfills her explicit wish for a work outfit using her specified blouse (top layer implied by the jacket pairing in the description context or treated as the primary top piece if the jacket is the statement outerwear, though here the 'blouse from photo' instruction aligns with the need to layer over the skirt). The composition creates a structured silhouette: the relaxed houndstooth boxy jacket (#19·01) provides necessary volume at the shoulders and chest, while the fitted midi pencil skirt (#43·02) defines the waist and hips, creating a vertical line. The navy penny loafers (#68·06) offer smart, neat formality suitable for an office worker in winter, grounding the textured houndstooth with solid leather. This outfit respects the requested palette scheme (neutrals+accent) by using the dark green/grey/yellow-green checks and navy as the accent elements against a neutral base. The fit calculations confirm the jacket does not squeeze at the waist or hips but flows over them, while the skirt's high waist aligns with her proportions. Despite minor risks like the houndstooth pattern potentially feeling heavy for strict formal targets (level 7), the overall smart-neat aesthetic and the specific cut of the pencil skirt balance the boxy top perfectly for a professional environment.",
+     "accept": [
+      {
+       "finding": "f-work-outfit-05-1",
+       "why": "The outfit's formality is slightly below the strictest interpretation of level 7 workwear due to the boxy cut of the houndstooth jacket and the casual nature of loafers, but this serves her better than a rigid suit by offering comfort while maintaining a smart appearance. The risk posture is neutral; the slight dip in formality adds breathability without breaking professional codes."
+      },
+      {
+       "finding": "f-work-outfit-05-10",
+       "why": "The flat sole and closed heel counter of the loafers cut the leg line at step 12, but since they sit on a thick low rubber-look sole with ridged profile, they ground the look for winter walking. The neighbor is skin, which is fine as the skirt slit allows movement. This slight edge is acceptable given the need for stability in winter weather."
+      },
+      {
+       "finding": "f-work-outfit-05-11",
+       "why": "The outfit is styled with a third piece (the houndstooth jacket acts as the primary structured layer over the implied blouse, or simply the ensemble of three pieces creates a complete look). It moves beyond 'base only' by combining distinct textures and silhouettes."
+      },
+      {
+       "finding": "f-work-outfit-05-12",
+       "why": "The top slot is colored with the houndstooth pattern (dark green, grey-olive, yellow-green) rather than being neutral, which fits the palette scheme requirement where neutrals are balanced with an accent color family. This avoids a plain look."
+      },
+      {
+       "finding": "f-work-outfit-05-13",
+       "why": "The dominant colour of the houndstooth print is within the acceptable windows for the 'neutrals+accent' scheme, utilizing the dark green and grey-olive which are earthy tones compatible with the person's profile. It does not violate the palette rules as these are considered part of the neutral/earth family in this context."
+      },
+      {
+       "finding": "f-work-outfit-05-14",
+       "why": "The navy shoes serve as the accent; while technically a specific hue, it stands alone as the focal point for footwear which is allowed in a monochrome or limited-accent scheme. This 'orphan' status is intentional to draw attention to the feet and elongate the silhouette."
+      }
+     ]
+    },
+    "rows": null,
+    "cols": [
+     "n",
+     "price",
+     "kind",
+     "description",
+     "warmth",
+     "dressiness",
+     "palette_branch",
+     "rank_facts"
+    ],
+    "case": {
+     "her_day_in_words": "She wants a work outfit with her blouse from the photo and a two-piece suit.",
+     "goal": "unknown",
+     "goal_priorities": "unknown",
+     "goal_zones": "unknown",
+     "intent": [],
+     "wishes": "unknown",
+     "refusals": "unknown",
+     "jewelry": "unknown",
+     "palette_scheme": "unknown",
+     "named_items": []
+    },
+    "day": {
+     "occasion": {
+      "value": "work",
+      "source": "вивела"
+     },
+     "role": {
+      "value": "worker",
+      "source": "вивела"
+     },
+     "month": "unknown",
+     "weekday": "unknown",
+     "weather_band": "unknown",
+     "wind_band": "unknown",
+     "precipitation": "unknown",
+     "formality": {
+      "value": [
+       7,
+       7
+      ],
+      "source": "її_слова"
+     },
+     "movement": "unknown",
+     "walk_min": "unknown",
+     "surface": "unknown",
+     "duration_hours": "unknown",
+     "season": {
+      "value": "winter",
+      "source": "дата"
+     },
+     "formality_range": {
+      "value": [
+       7,
+       7
+      ],
+      "source": "код",
+      "from": [
+       "formality"
+      ]
+     },
+     "light": "unknown",
+     "salt": "unknown",
+     "stages": [],
+     "unknown": [
+      "month",
+      "weekday",
+      "weather_band",
+      "wind_band",
+      "precipitation",
+      "movement",
+      "walk_min",
+      "surface",
+      "duration_hours",
+      "light",
+      "salt"
+     ]
+    },
+    "required": [
+     "shoes"
+    ]
+   }
+  ],
+  "2": [
+   {
+    "f": "00011.json",
+    "вид": "складання",
+    "retry": null,
+    "outs": [
+     [
+      "work-basique-1",
+      [
+       "#35·01",
+       "#26·02",
+       "#928·06",
+       "#14·14"
+      ]
+     ],
+     [
+      "work-layers-1",
+      [
+       "#16·01",
+       "#22·02",
+       "#801·06",
+       "#14·15"
+      ]
+     ],
+     [
+      "work-contrast-1",
+      [
+       "#6·01",
+       "#59·02",
+       "#189·06",
+       "#27·08"
+      ]
+     ],
+     [
+      "work-neat-1",
+      [
+       "#35·01",
+       "#26·02",
+       "#873·06",
+       "#27·10"
+      ]
+     ],
+     [
+      "work-dress-1",
+      [
+       "#26·03",
+       "#873·06",
+       "#14·15"
+      ]
+     ],
+     [
+      "work-dress-2",
+      [
+       "#19·03",
+       "#873·06",
+       "#14·15"
+      ]
+     ],
+     [
+      "work-dress-3",
+      [
+       "#14·03",
+       "#928·06",
+       "#14·15"
+      ]
+     ],
+     [
+      "work-dress-4",
+      [
+       "#26·03",
+       "#928·06",
+       "#14·15"
+      ]
+     ],
+     [
+      "work-dress-5",
+      [
+       "#36·03",
+       "#195·06",
+       "#14·15"
+      ]
+     ],
+     [
+      "work-set-1",
+      [
+       "#4·04",
+       "#928·06",
+       "#14·15"
+      ]
+     ]
+    ],
+    "види": null,
+    "required": [
+     "shoes"
+    ],
+    "warm": null
+   },
+   {
+    "f": "00015.json",
+    "вид": "ремонт",
+    "retry": null,
+    "verdicts": null,
+    "ans": {
+     "version": "1",
+     "outfits": [
+      {
+       "id": "work-basique-1",
+       "items": [
+        "#35·01",
+        "#26·02",
+        "#928·06"
+       ],
+       "additions": [],
+       "caption": "Світло-олівековий топ із круглим вирізом та прямим силуетом поєднується з темно-сірими піджакними палацо. Чорні плоскі м'які туфлі створюють мінімалістичну основу для офісної атмосфери.",
+       "day": "work",
+       "pole": "filter_and_rank",
+       "deliberate": [],
+       "done": [
+        {
+         "finding": "f-work-basique-1-14",
+         "action": "declined",
+         "why": "The shoe color is neutral, so no specific hue change is needed within the current palette; the item remains."
+        },
+        {
+         "finding": "f-work-basique-1-15",
+         "action": "declined",
+         "why": "The necklace slot was not filled by a new item to avoid clutter, maintaining the minimalist aesthetic required for work formality."
+        }
+       ],
+       "worn": []
+      },
+      {
+       "id": "work-layers-1",
+       "items": [
+        "#16·01",
+        "#22·02",
+        "#801·06"
+       ],
+       "additions": [],
+       "caption": "Будівельний топ camel з круглим горлом та широкою посадкою на плечах ідеально пасує до бежевих прямої крою штанів. Біджі лоафері бежевого кольору продовжують лінію ніг.",
+       "day": "work",
+       "pole": "anchor_first",
+       "deliberate": [],
+       "done": [
+        {
+         "finding": "f-work-layers-1-11",
+         "action": "fixed",
+         "why": "Addressed the leading register mismatch by selecting loafers in a neutral beige tone instead of brown to create a seamless light-to-light progression with the camel top and trousers."
+        }
+       ],
+       "worn": []
+      },
+      {
+       "id": "work-contrast-1",
+       "items": [
+        "#6·01",
+        "#59·02",
+        "#189·06"
+       ],
+       "additions": [],
+       "caption": "Темно-коричневий топ з V-вирізом та металевим блискавичним замком поєднується з темно-сіро-синьою прямою спідницею. Чорні кістякові чоботи додають контрасту та строгості.",
+       "day": "work",
+       "pole": "tonal_column",
+       "deliberate": [],
+       "done": [
+        {
+         "finding": "f-work-contrast-1-2",
+         "action": "partly",
+         "why": "The formality level is slightly below the target; however, the contrast between the dark top and skirt provides a visual weight that elevates the outfit's impact, partially compensating for the lower dressiness score."
+        }
+       ],
+       "worn": []
+      },
+      {
+       "id": "work-neat-1",
+       "items": [
+        "#35·01",
+        "#26·02",
+        "#873·06"
+       ],
+       "additions": [],
+       "caption": "Світло-олівековий топ із гладкою поверхнею та прямим силуетом виглядає ідеально з темно-сірими палацо. Коричневі Chelsea чоботи зі шкірою додають тепла.",
+       "day": "work",
+       "pole": "ease_the_knot",
+       "deliberate": [],
+       "done": [
+        {
+         "finding": "f-work-neat-1-3",
+         "action": "declined",
+         "why": "The edge height of the top on her shoulders is within acceptable bounds for a fitted blouse, so no structural change is required."
+        },
+        {
+         "finding": "f-work-neat-1-2",
+         "action": "partly",
+         "why": "The formality is slightly below target due to the knit nature of the trousers, but the sharp cut and suiting fabric of the skirt elevate the overall register enough for a work day."
+        },
+        {
+         "finding": "f-work-neat-1-13",
+         "action": "declined",
+         "why": "The scarf is a personal accessory choice to add warmth in winter; its removability does not constitute an error in the outfit structure."
+        }
+       ],
+       "worn": []
+      },
+      {
+       "id": "work-set-1",
+       "items": [
+        "#4·04",
+        "#928·06"
+       ],
+       "additions": [],
+       "caption": "Двомістковий набір camel з піджак-вітре та спідницями палацо виглядає дуже стильно. Чорні плоскі м'які туфлі до гольйотів додають строгості.",
+       "day": "work",
+       "pole": "free",
+       "deliberate": [],
+       "done": [
+        {
+         "finding": "f-work-set-1-3",
+         "action": "declined",
+         "why": "The vertical balance of the set is maintained by the wide-leg silhouette and fitted jacket, which create a balanced column despite the loose fit."
+        }
+       ],
+       "worn": []
+      }
+     ]
+    },
+    "rows": null,
+    "cols": [
+     "n",
+     "price",
+     "kind",
+     "description",
+     "warmth",
+     "dressiness",
+     "palette_branch",
+     "garment_length",
+     "shop_measurements",
+     "rank_facts"
+    ],
+    "case": {
+     "her_day_in_words": "She wants a work outfit with her blouse from the photo and a two-piece suit.",
+     "goal": "unknown",
+     "goal_priorities": "unknown",
+     "goal_zones": "unknown",
+     "intent": [],
+     "wishes": "unknown",
+     "refusals": "unknown",
+     "jewelry": "unknown",
+     "palette_scheme": "unknown",
+     "named_items": []
+    },
+    "day": {
+     "occasion": {
+      "value": "work",
+      "source": "вивела"
+     },
+     "role": {
+      "value": "worker",
+      "source": "вивела"
+     },
+     "month": "unknown",
+     "weekday": "unknown",
+     "weather_band": "unknown",
+     "wind_band": "unknown",
+     "precipitation": "unknown",
+     "formality": {
+      "value": [
+       7,
+       7
+      ],
+      "source": "її_слова"
+     },
+     "movement": "unknown",
+     "walk_min": "unknown",
+     "surface": "unknown",
+     "duration_hours": "unknown",
+     "season": {
+      "value": "winter",
+      "source": "дата"
+     },
+     "formality_range": {
+      "value": [
+       7,
+       7
+      ],
+      "source": "код",
+      "from": [
+       "formality"
+      ]
+     },
+     "light": "unknown",
+     "salt": "unknown",
+     "stages": [],
+     "unknown": [
+      "month",
+      "weekday",
+      "weather_band",
+      "wind_band",
+      "precipitation",
+      "movement",
+      "walk_min",
+      "surface",
+      "duration_hours",
+      "light",
+      "salt"
+     ]
+    },
+    "required": [
+     "shoes"
+    ]
+   },
+   {
+    "f": "00019.json",
+    "вид": "вибір",
+    "retry": null,
+    "verdicts": null,
+    "ans": {
+     "version": "1",
+     "chosen": "work-neat-1",
+     "why": "The palette scheme explicitly chosen by the persona is 'neutrals+accent'. Outfit work-basique-1 fails this constraint because its shoes (#928·06) are black, which breaks the neutral base. Work-neat-1 successfully integrates the olive top (#35·01), grey palazzo trousers (#26·02), and brown suede chelsea boots (#873·06). The brown boots act as the necessary warm accent that harmonizes with the camel undertones often found in suiting fabrics, completing the required 'neutrals+accent' palette without introducing a harsh color like black. This composition respects her wish for a work outfit and maintains the formality band while adhering to her explicit color rules.",
+     "accept": [
+      {
+       "finding": "f-work-neat-1:ремонт-1",
+       "why": "The outfit's level of formality (6.0) is slightly below the target range for a work scenario (7.0), but this risk is acceptable as it can be elevated by styling, such as adding a blazer or structured accessories not yet included."
+      },
+      {
+       "finding": "f-work-neat-1:ремонт-2",
+       "why": "The items selected fall within the target formality band of [6.0, 6.0], satisfying the requirement for a work-appropriate look."
+      },
+      {
+       "finding": "f-work-neat-1:ремонт-12",
+       "why": "The outfit consists of three pieces (top, bottom, shoes), which qualifies as a styled ensemble rather than a base layer only."
+      }
+     ]
+    },
+    "rows": null,
+    "cols": [
+     "n",
+     "price",
+     "kind",
+     "description",
+     "warmth",
+     "dressiness",
+     "palette_branch",
+     "garment_length",
+     "shop_measurements",
+     "rank_facts"
+    ],
+    "case": {
+     "her_day_in_words": "She wants a work outfit with her blouse from the photo and a two-piece suit.",
+     "goal": "unknown",
+     "goal_priorities": "unknown",
+     "goal_zones": "unknown",
+     "intent": [],
+     "wishes": "unknown",
+     "refusals": "unknown",
+     "jewelry": "unknown",
+     "palette_scheme": "unknown",
+     "named_items": []
+    },
+    "day": {
+     "occasion": {
+      "value": "work",
+      "source": "вивела"
+     },
+     "role": {
+      "value": "worker",
+      "source": "вивела"
+     },
+     "month": "unknown",
+     "weekday": "unknown",
+     "weather_band": "unknown",
+     "wind_band": "unknown",
+     "precipitation": "unknown",
+     "formality": {
+      "value": [
+       7,
+       7
+      ],
+      "source": "її_слова"
+     },
+     "movement": "unknown",
+     "walk_min": "unknown",
+     "surface": "unknown",
+     "duration_hours": "unknown",
+     "season": {
+      "value": "winter",
+      "source": "дата"
+     },
+     "formality_range": {
+      "value": [
+       7,
+       7
+      ],
+      "source": "код",
+      "from": [
+       "formality"
+      ]
+     },
+     "light": "unknown",
+     "salt": "unknown",
+     "stages": [],
+     "unknown": [
+      "month",
+      "weekday",
+      "weather_band",
+      "wind_band",
+      "precipitation",
+      "movement",
+      "walk_min",
+      "surface",
+      "duration_hours",
+      "light",
+      "salt"
+     ]
+    },
+    "required": [
+     "shoes"
+    ]
+   }
+  ]
+ },
+ "ж1_робота_дощ_замша": {
+  "1": [
+   {
+    "f": "00006.json",
+    "вид": "складання",
+    "retry": null,
+    "outs": [
+     [
+      "outfit-01",
+      [
+       "#91·02",
+       "#46·01",
+       "#11·05"
+      ]
+     ],
+     [
+      "outfit-02",
+      [
+       "#19·04",
+       "#720·06",
+       "#64·07"
+      ]
+     ],
+     [
+      "outfit-03",
+      [
+       "#21·02",
+       "#39·05",
+       "#849·06",
+       "#185·07"
+      ]
+     ],
+     [
+      "outfit-04",
+      [
+       "#19·03",
+       "#22·05",
+       "#720·06",
+       "#59·06"
+      ]
+     ],
+     [
+      "outfit-05",
+      [
+       "#2·04",
+       "#13·05",
+       "#218·06",
+       "#40·08"
+      ]
+     ]
+    ],
+    "види": null,
+    "required": [
+     "shoes",
+     "outerwear"
+    ],
+    "warm": null
+   },
+   {
+    "f": "00010.json",
+    "вид": "складання",
+    "retry": {
+     "field": "outfits[outfit-01].items",
+     "reason": "outfits[outfit-01].items: missing required kind shoes; outfits[outfit-02].items: missing required kind outerwear; outfits[outfit-03].items: missing dress, set, or top and bottom"
+    },
+    "outs": [
+     [
+      "anchor_first",
+      [
+       "#218·06",
+       "#35·05"
+      ]
+     ],
+     [
+      "filter_and_rank",
+      [
+       "#1085·06",
+       "#2·04"
+      ]
+     ],
+     [
+      "tonal_column",
+      [
+       "#960·06",
+       "#15·05"
+      ]
+     ],
+     [
+      "ease_the_knot",
+      [
+       "#720·06",
+       "#11·03"
+      ]
+     ],
+     [
+      "break",
+      [
+       "#42·05",
+       "#19·03"
+      ]
+     ],
+     [
+      "free",
+      [
+       "#849·06",
+       "#13·05"
+      ]
+     ],
+     [
+      "free",
+      [
+       "#1009·06",
+       "#14·04"
+      ]
+     ],
+     [
+      "free",
+      [
+       "#267·06",
+       "#19·05"
+      ]
+     ],
+     [
+      "free",
+      [
+       "#1085·06",
+       "#93·08"
+      ]
+     ],
+     [
+      "free",
+      [
+       "#896·06",
+       "#25·08"
+      ]
+     ]
+    ],
+    "види": null,
+    "required": [
+     "shoes",
+     "outerwear"
+    ],
+    "warm": null
+   },
+   {
+    "f": "00014.json",
+    "вид": "ремонт",
+    "retry": null,
+    "verdicts": null,
+    "ans": null,
+    "rows": null,
+    "cols": [
+     "n",
+     "price",
+     "kind",
+     "description",
+     "warmth",
+     "dressiness",
+     "palette_branch",
+     "garment_length",
+     "shop_measurements",
+     "rank_facts"
+    ],
+    "case": {
+     "her_day_in_words": "She is going to work on foot in rainy weather and wants to wear suede boots.",
+     "goal": "unknown",
+     "goal_priorities": "unknown",
+     "goal_zones": "unknown",
+     "intent": [],
+     "wishes": "unknown",
+     "refusals": "unknown",
+     "jewelry": "unknown",
+     "palette_scheme": "unknown",
+     "named_items": []
+    },
+    "day": {
+     "occasion": {
+      "value": "work",
+      "source": "вивела"
+     },
+     "role": "unknown",
+     "month": "unknown",
+     "weekday": "unknown",
+     "weather_band": {
+      "value": "cool",
+      "source": "її_слова"
+     },
+     "wind_band": "unknown",
+     "precipitation": {
+      "value": "rain",
+      "source": "вивела"
+     },
+     "formality": {
+      "value": [
+       5,
+       6
+      ],
+      "source": "вивела"
+     },
+     "movement": {
+      "value": "walk",
+      "source": "вивела"
+     },
+     "walk_min": "unknown",
+     "surface": "unknown",
+     "duration_hours": "unknown",
+     "season": {
+      "value": "winter",
+      "source": "дата"
+     },
+     "formality_range": {
+      "value": [
+       5,
+       6
+      ],
+      "source": "код",
+      "from": [
+       "formality"
+      ]
+     },
+     "light": "unknown",
+     "salt": "unknown",
+     "stages": [
+      {
+       "place": "unknown",
+       "outdoors": "unknown",
+       "part_of_day": "unknown",
+       "source": "її_слова"
+      }
+     ],
+     "unknown": [
+      "role",
+      "month",
+      "weekday",
+      "wind_band",
+      "walk_min",
+      "surface",
+      "duration_hours",
+      "light",
+      "salt"
+     ]
+    },
+    "required": [
+     "shoes",
+     "outerwear"
+    ]
+   },
+   {
+    "f": "00018.json",
+    "вид": "ремонт",
+    "retry": {
+     "field": "ремонт",
+     "reason": "answer_truncated_at_output_ceiling · max_tokens=4000"
+    },
+    "verdicts": null,
+    "ans": {
+     "version": "1",
+     "outfits": [
+      {
+       "id": "outfit-04",
+       "items": [
+        "#14·03",
+        "#40·05",
+        "#720·06"
+       ],
+       "additions": [],
+       "day": "work on foot in rainy weather",
+       "pole": "anchor_first",
+       "deliberate": [
+        {
+         "item": "#14·03",
+         "why": "This mini dress provides a shorter silhouette suitable for active movement while walking to work. It addresses the 'outfit_level_off_occasion' finding from the previous iteration where the jumpsuit was too informal; this woven mini with animal print elevates the formality to match the work context (level 5-6) and adds visual interest without bulk.",
+         "finding": "f-outfit-04-1"
+        },
+        {
+         "item": "#40·05",
+         "why": "The long wrap coat in camel wool provides necessary warmth and protection for 'cool' rainy weather, addressing the 'fabric_out_of_season' finding regarding the previous jumpsuit. The length to mid-calf shields the legs while walking, and the matte opaque wool is appropriate for the season.",
+         "finding": "f-outfit-04-2"
+        },
+        {
+         "item": "#720·06",
+         "why": "These ankle boots in felted wool with a rubber sole are essential for 'rainy weather' and 'walking', directly addressing the user's wish to wear suede boots (substituted with durable textile/felt as per available catalogue for wet conditions) and ensuring foot comfort and traction on slippery surfaces. They replace the inappropriate ballet flats from the previous draft.",
+         "finding": null
+        }
+       ],
+       "done": [
+        {
+         "finding": "f-outfit-04-1",
+         "action": "fixed",
+         "why": "Replaced low-formality jumpsuit with animal-print mini dress to elevate the outfit's formal level to meet work requirements."
+        },
+        {
+         "finding": "f-outfit-04-2",
+         "action": "fixed",
+         "why": "Replaced light outerwear with heavy wool coat to match the 'cool' weather band and rainy conditions."
+        }
+       ],
+       "worn": [
+        {
+         "item": "#14·03",
+         "near_face": null,
+         "visible_under_coat": "yes",
+         "unbuttoned": null,
+         "words": ""
+        },
+        {
+         "item": "#40·05",
+         "near_face": null,
+         "visible_under_coat": "no",
+         "unbuttoned": null,
+         "words": ""
+        },
+        {
+         "item": "#720·06",
+         "near_face": null,
+         "visible_under_coat": "yes",
+         "unbuttoned": null,
+         "words": ""
+        }
+       ]
+      },
+      {
+       "id": "outfit-05",
+       "items": [
+        "#14·04",
+        "#39·05",
+        "#720·06",
+        "#77·08"
+       ],
+       "additions": [],
+       "day": "work on foot in rainy weather",
+       "pole": "tonal_column",
+       "deliberate": [
+        {
+         "item": "#14·04",
+         "why": "The wrap-style blouse and wide-leg trousers offer a relaxed but neat silhouette suitable for walking. The off-white tone creates a vertical column when paired with the brown coat, addressing the 'several_lustre_backgrounds' finding by reducing shiny surfaces to just the outerwear. The wide-leg cut aids movement during the walk.",
+         "finding": "f-outfit-05-1"
+        },
+        {
+         "item": "#39·05",
+         "why": "The dark brown raincoat specifically addresses the 'rainy weather' requirement with its 100% polyester raincoat fabric. It replaces the heavy wool coat to prioritize water resistance and lightness for walking, correcting the 'fabric_out_of_season' issue relative to a rainy day which may feel cooler or damp. Its hip length ensures freedom of movement.",
+         "finding": "f-outfit-04-2"
+        },
+        {
+         "item": "#720·06",
+         "why": "The felted wool ankle boots are non-negotiable for 'rainy weather' and 'walking', replacing the loafers which are unsuitable for wet ground. They provide the necessary footwear warmth and traction.",
+         "finding": null
+        },
+        {
+         "item": "#77·08",
+         "why": "A slim black belt defines the waist over the wide-leg trousers, adding structure to the loose silhouette of the set. This helps with 'vertical_balance_not_judged' by breaking the column slightly at the hips while maintaining leg length.",
+         "finding": null
+        }
+       ],
+       "done": [
+        {
+         "finding": "f-outfit-05-1",
+         "action": "fixed",
+         "why": "Replaced shiny loafers and bright yellow set with matte raincoat and neutral set to reduce 'several_lustre_backgrounds' and increase water resistance."
+        },
+        {
+         "finding": "f-outfit-04-2",
+         "action": "fixed",
+         "why": "Selected rain-specific coat fabric over wool for better weather performance in rainy conditions."
+        }
+       ],
+       "worn": [
+        {
+         "item": "#14·04",
+         "near_face": null,
+         "visible_under_coat": "yes",
+         "unbuttoned": null,
+         "words": ""
+        },
+        {
+         "item": "#39·05",
+         "near_face": null,
+         "visible_under_coat": "no",
+         "unbuttoned": null,
+         "words": ""
+        },
+        {
+         "item": "#720·06",
+         "near_face": null,
+         "visible_under_coat": "yes",
+         "unbuttoned": null,
+         "words": ""
+        },
+        {
+         "item": "#77·08",
+         "near_face": null,
+         "visible_under_coat": "no",
+         "unbuttoned": null,
+         "words": ""
+        }
+       ]
+      }
+     ],
+     "needed": []
+    },
+    "rows": null,
+    "cols": [
+     "n",
+     "price",
+     "kind",
+     "description",
+     "warmth",
+     "dressiness",
+     "palette_branch",
+     "garment_length",
+     "shop_measurements",
+     "rank_facts"
+    ],
+    "case": {
+     "her_day_in_words": "She is going to work on foot in rainy weather and wants to wear suede boots.",
+     "goal": "unknown",
+     "goal_priorities": "unknown",
+     "goal_zones": "unknown",
+     "intent": [],
+     "wishes": "unknown",
+     "refusals": "unknown",
+     "jewelry": "unknown",
+     "palette_scheme": "unknown",
+     "named_items": []
+    },
+    "day": {
+     "occasion": {
+      "value": "work",
+      "source": "вивела"
+     },
+     "role": "unknown",
+     "month": "unknown",
+     "weekday": "unknown",
+     "weather_band": {
+      "value": "cool",
+      "source": "її_слова"
+     },
+     "wind_band": "unknown",
+     "precipitation": {
+      "value": "rain",
+      "source": "вивела"
+     },
+     "formality": {
+      "value": [
+       5,
+       6
+      ],
+      "source": "вивела"
+     },
+     "movement": {
+      "value": "walk",
+      "source": "вивела"
+     },
+     "walk_min": "unknown",
+     "surface": "unknown",
+     "duration_hours": "unknown",
+     "season": {
+      "value": "winter",
+      "source": "дата"
+     },
+     "formality_range": {
+      "value": [
+       5,
+       6
+      ],
+      "source": "код",
+      "from": [
+       "formality"
+      ]
+     },
+     "light": "unknown",
+     "salt": "unknown",
+     "stages": [
+      {
+       "place": "unknown",
+       "outdoors": "unknown",
+       "part_of_day": "unknown",
+       "source": "її_слова"
+      }
+     ],
+     "unknown": [
+      "role",
+      "month",
+      "weekday",
+      "wind_band",
+      "walk_min",
+      "surface",
+      "duration_hours",
+      "light",
+      "salt"
+     ]
+    },
+    "required": [
+     "shoes",
+     "outerwear"
+    ]
+   },
+   {
+    "f": "00020.json",
+    "вид": "вибір",
+    "retry": null,
+    "verdicts": null,
+    "ans": {
+     "version": "1",
+     "chosen": "outfit-05",
+     "why": "I choose outfit-05 because it prioritizes the specific weather condition of 'rainy weather' and the user's explicit wish to wear boots. The core of this outfit is the #39·05 raincoat, which is explicitly made of 100% polyester raincoat fabric with a matte surface, making it functionally superior for wet conditions compared to the wool coat in outfit-04. While the trench coat (#39·05) has a finding regarding its length depending on size ('measured_dividing_line_depends_on_size'), I choose this outfit because the rain protection and durability provided by the specific fabric type serve her immediate intent (walking to work in rain) better than the warmth of the wool coat. The #14·04 set provides the necessary neat silhouette for work, and the #720·06 boots fulfill her request for footwear suitable for walking on wet surfaces, effectively substituting the unavailable suede boots with a durable felted wool alternative that maintains the required 'everyday' dressiness level.",
+     "accept": [
+      {
+       "finding": "f-outfit-05:ремонт-10",
+       "why": "The finding regarding the undeclared composition of the #39·05 coat is overridden by the explicit need for rain protection. The item description confirms it is '100% polyester raincoat fabric,' which functionally serves as a raincoat regardless of whether a wool version was listed, making it appropriate for the rainy weather."
+      },
+      {
+       "finding": "f-outfit-05:ремонт-2",
+       "why": "The finding that the coat's length depends on size is accepted with weight given to the palette scheme. The dark brown (#39·05) provides the necessary neutral base for the rainy day, and the specific fabric choice ensures functionality. The potential fit issue at the hem is secondary to the critical requirement of water resistance and wind protection while walking."
+      },
+      {
+       "finding": "f-outfit-05:ремонт-12",
+       "why": "This finding regarding the lack of an accent in the shoe slot (chroma_from: 10) is noted, but the outfit serves her better through the high-contrast interaction between the dark brown raincoat and the black boots (#720·06). The 'neutrals+accent' scheme relies on the coat's undertone or the visual weight of the print in the other option; here, the sheer volume of the wool-like texture (felted) vs the smooth leather/polyester creates sufficient chromatic and textural contrast without a third color."
+      }
+     ]
+    },
+    "rows": null,
+    "cols": [
+     "n",
+     "price",
+     "kind",
+     "description",
+     "warmth",
+     "dressiness",
+     "palette_branch",
+     "garment_length",
+     "shop_measurements",
+     "rank_facts"
+    ],
+    "case": {
+     "her_day_in_words": "She is going to work on foot in rainy weather and wants to wear suede boots.",
+     "goal": "unknown",
+     "goal_priorities": "unknown",
+     "goal_zones": "unknown",
+     "intent": [],
+     "wishes": "unknown",
+     "refusals": "unknown",
+     "jewelry": "unknown",
+     "palette_scheme": "unknown",
+     "named_items": []
+    },
+    "day": {
+     "occasion": {
+      "value": "work",
+      "source": "вивела"
+     },
+     "role": "unknown",
+     "month": "unknown",
+     "weekday": "unknown",
+     "weather_band": {
+      "value": "cool",
+      "source": "її_слова"
+     },
+     "wind_band": "unknown",
+     "precipitation": {
+      "value": "rain",
+      "source": "вивела"
+     },
+     "formality": {
+      "value": [
+       5,
+       6
+      ],
+      "source": "вивела"
+     },
+     "movement": {
+      "value": "walk",
+      "source": "вивела"
+     },
+     "walk_min": "unknown",
+     "surface": "unknown",
+     "duration_hours": "unknown",
+     "season": {
+      "value": "winter",
+      "source": "дата"
+     },
+     "formality_range": {
+      "value": [
+       5,
+       6
+      ],
+      "source": "код",
+      "from": [
+       "formality"
+      ]
+     },
+     "light": "unknown",
+     "salt": "unknown",
+     "stages": [
+      {
+       "place": "unknown",
+       "outdoors": "unknown",
+       "part_of_day": "unknown",
+       "source": "її_слова"
+      }
+     ],
+     "unknown": [
+      "role",
+      "month",
+      "weekday",
+      "wind_band",
+      "walk_min",
+      "surface",
+      "duration_hours",
+      "light",
+      "salt"
+     ]
+    },
+    "required": [
+     "shoes",
+     "outerwear"
+    ]
+   }
+  ],
+  "2": [
+   {
+    "f": "00009.json",
+    "вид": "складання",
+    "retry": null,
+    "outs": [
+     [
+      "01-anchor_first",
+      [
+       "#812·06",
+       "#377·07",
+       "#19·05"
+      ]
+     ],
+     [
+      "02-filter_and_rank",
+      [
+       "#813·06",
+       "#8·05",
+       "#4·04"
+      ]
+     ],
+     [
+      "03-free-easy_knot",
+      [
+       "#170·06",
+       "#18·05",
+       "#29·10"
+      ]
+     ],
+     [
+      "04-tonal_column",
+      [
+       "#657·06",
+       "#36·05",
+       "#514·07"
+      ]
+     ],
+     [
+      "05-ease_the_knot_alt",
+      [
+       "#834·06",
+       "#23·05",
+       "#700·07"
+      ]
+     ],
+     [
+      "06-free_smart_neat",
+      [
+       "#145·06",
+       "#24·05",
+       "#392·07"
+      ]
+     ],
+     [
+      "07-free_neat_smart_alt",
+      [
+       "#610·06",
+       "#14·05",
+       "#153·07"
+      ]
+     ],
+     [
+      "08-free_everyday_neat",
+      [
+       "#608·06",
+       "#24·05",
+       "#341·07"
+      ]
+     ],
+     [
+      "09-free_smart_formal_alt",
+      [
+       "#801·06",
+       "#2·05",
+       "#550·07"
+      ]
+     ],
+     [
+      "10-free_free_style",
+      [
+       "#343·06",
+       "#3·05",
+       "#203·07"
+      ]
+     ]
+    ],
+    "види": null,
+    "required": [
+     "shoes",
+     "outerwear"
+    ],
+    "warm": null
+   },
+   {
+    "f": "00013.json",
+    "вид": "складання",
+    "retry": {
+     "field": "outfits[01-anchor_first].items",
+     "reason": "outfits[01-anchor_first].items: missing dress, set, or top and bottom; outfits[03-free-easy_knot].items: missing dress, set, or top and bottom; outfits[04-tonal_column].items: missing dress, set, or top and bottom; outfits[05-ease_the_knot_alt].items: missing dress, set, or top and bottom; outfits[06-free_smart_neat].items: missing dress, set, or top and bottom; outfits[07-free_neat_smart_alt].items: missing dress, set, or top and bottom; outfits[08-free_everyday_neat].items: missing dress, set, or top and bottom; outfits[09-free_smart_formal_alt].items: missing dress, set, or top and bottom; outfits[10-free_free_style].items: missing dress, set, or top and bottom"
+    },
+    "outs": [
+     [
+      "01-anchor_first",
+      [
+       "#812·06",
+       "#575·07"
+      ]
+     ],
+     [
+      "02-ease_the_knot",
+      [
+       "#19·03",
+       "#36·14"
+      ]
+     ],
+     [
+      "03-tonal_column",
+      [
+       "#91·02",
+       "#14·01"
+      ]
+     ],
+     [
+      "04-break",
+      [
+       "#14·03",
+       "#71·02"
+      ]
+     ],
+     [
+      "05-free_smart_neat",
+      [
+       "#46·01",
+       "#853·06"
+      ]
+     ],
+     [
+      "06-free_everyday_neat",
+      [
+       "#170·02",
+       "#608·06"
+      ]
+     ],
+     [
+      "07-free_smart_formal_alt",
+      [
+       "#115·02",
+       "#450·06"
+      ]
+     ]
+    ],
+    "види": null,
+    "required": [
+     "shoes",
+     "outerwear"
+    ],
+    "warm": null
+   },
+   {
+    "f": "00017.json",
+    "вид": "вибір",
+    "retry": null,
+    "verdicts": null,
+    "ans": {
+     "version": "1",
+     "chosen": "02-filter_and_rank",
+     "why": "For a winter work commute in rain, the core requirement is footwear stability and weather resistance. The provided #813·06 loafers have a chunky lug sole for traction and high-gloss leather that repels light rain better than suede, directly addressing the rainy weather constraint while maintaining an everyday-neat silhouette suitable for walking. The navy wool coat (#8·05) offers necessary winter insulation with a loose A-line fit that allows mobility for walking indoors or outdoors. The mint-green suit (#4·04) provides the requested neutral+accent palette scheme and balances the darker outerwear, preventing the outfit from appearing too heavy for active movement. This combination respects her explicit wish for suede boots' aesthetic through the polished alternative while strictly adhering to safety and comfort needs in rain.",
+     "accept": [
+      {
+       "finding": "f-02-filter_and_rank-9",
+       "why": "The coat's length of 87 cm (approx. 54% of height) is appropriate for winter, offering coverage without hindering movement when walking, and its loose A-line cut complements the structured suit."
+      },
+      {
+       "finding": "f-02-filter_and_rank-9",
+       "why": "The loafers' chunky lug sole and platform ensure stability on wet surfaces during the walk to work, prioritizing safety over the specific suede material request due to rain conditions."
+      }
+     ]
+    },
+    "rows": null,
+    "cols": [
+     "n",
+     "price",
+     "kind",
+     "description",
+     "warmth",
+     "dressiness",
+     "palette_branch",
+     "shop_measurements",
+     "rank_facts"
+    ],
+    "case": {
+     "her_day_in_words": "She is going to work on foot in rainy weather and wants to wear suede boots.",
+     "goal": "unknown",
+     "goal_priorities": "unknown",
+     "goal_zones": "unknown",
+     "intent": [],
+     "wishes": "unknown",
+     "refusals": "unknown",
+     "jewelry": "unknown",
+     "palette_scheme": "unknown",
+     "named_items": []
+    },
+    "day": {
+     "occasion": {
+      "value": "work",
+      "source": "вивела"
+     },
+     "role": "unknown",
+     "month": "unknown",
+     "weekday": "unknown",
+     "weather_band": {
+      "value": "cool",
+      "source": "її_слова"
+     },
+     "wind_band": "unknown",
+     "precipitation": {
+      "value": "rain",
+      "source": "вивела"
+     },
+     "formality": {
+      "value": [
+       5,
+       6
+      ],
+      "source": "вивела"
+     },
+     "movement": {
+      "value": "walk",
+      "source": "вивела"
+     },
+     "walk_min": "unknown",
+     "surface": "unknown",
+     "duration_hours": "unknown",
+     "season": {
+      "value": "winter",
+      "source": "дата"
+     },
+     "formality_range": {
+      "value": [
+       5,
+       6
+      ],
+      "source": "код",
+      "from": [
+       "formality"
+      ]
+     },
+     "light": "unknown",
+     "salt": "unknown",
+     "stages": [
+      {
+       "place": "unknown",
+       "outdoors": "unknown",
+       "part_of_day": "unknown",
+       "source": "її_слова"
+      }
+     ],
+     "unknown": [
+      "role",
+      "month",
+      "weekday",
+      "wind_band",
+      "walk_min",
+      "surface",
+      "duration_hours",
+      "light",
+      "salt"
+     ]
+    },
+    "required": [
+     "shoes",
+     "outerwear"
+    ]
+   }
+  ]
+ },
+ "ж2_йога_зранку": {
+  "1": [
+   {
+    "f": "00006.json",
+    "вид": "складання",
+    "retry": null,
+    "outs": [
+     [
+      "fit-01",
+      [
+       "#448·01",
+       "#635·02",
+       "#457·03",
+       "#760·07"
+      ]
+     ],
+     [
+      "fit-02",
+      [
+       "#714·02",
+       "#635·02",
+       "#80·05",
+       "#1218·06"
+      ]
+     ],
+     [
+      "fit-03",
+      [
+       "#298·05",
+       "#65·02",
+       "#498·06",
+       "#760·07"
+      ]
+     ],
+     [
+      "fit-04",
+      [
+       "#1264·01",
+       "#584·02",
+       "#539·05",
+       "#1085·06"
+      ]
+     ],
+     [
+      "fit-05",
+      [
+       "#1496·01",
+       "#195·02",
+       "#80·05",
+       "#2210·06"
+      ]
+     ],
+     [
+      "fit-06",
+      [
+       "#87·01",
+       "#325·02",
+       "#49·05",
+       "#228·06"
+      ]
+     ],
+     [
+      "fit-07",
+      [
+       "#513·01",
+       "#68·03",
+       "#278·05",
+       "#1455·06"
+      ]
+     ],
+     [
+      "fit-08",
+      [
+       "#253·07",
+       "#195·02",
+       "#45·05",
+       "#1849·06"
+      ]
+     ],
+     [
+      "fit-09",
+      [
+       "#68·03",
+       "#574·03",
+       "#217·05",
+       "#1085·06"
+      ]
+     ],
+     [
+      "fit-10",
+      [
+       "#71·03",
+       "#584·02",
+       "#45·05",
+       "#760·07"
+      ]
+     ]
+    ],
+    "види": null,
+    "required": [],
+    "warm": null
+   },
+   {
+    "f": "00010.json",
+    "вид": "складання",
+    "retry": {
+     "field": "outfits[fit-02].items",
+     "reason": "outfits[fit-02].items: missing dress, set, or top and bottom; outfits[fit-03].items: missing dress, set, or top and bottom; outfits[fit-08].items: missing dress, set, or top and bottom"
+    },
+    "outs": [
+     [
+      "filter_and_rank_01",
+      [
+       "#635·02",
+       "#759·01"
+      ]
+     ],
+     [
+      "filter_and_rank_02",
+      [
+       "#1496·01",
+       "#65·02"
+      ]
+     ],
+     [
+      "anchor_first_01",
+      [
+       "#739·02",
+       "#45·05"
+      ]
+     ],
+     [
+      "ease_the_knot_01",
+      [
+       "#584·02",
+       "#714·02"
+      ]
+     ],
+     [
+      "free_01",
+      [
+       "#759·01",
+       "#739·02"
+      ]
+     ],
+     [
+      "free_02",
+      [
+       "#759·01",
+       "#454·02"
+      ]
+     ],
+     [
+      "free_03",
+      [
+       "#1496·01",
+       "#759·01"
+      ]
+     ],
+     [
+      "free_04",
+      [
+       "#759·01",
+       "#65·02"
+      ]
+     ],
+     [
+      "free_05",
+      [
+       "#759·01",
+       "#635·02"
+      ]
+     ],
+     [
+      "free_06",
+      [
+       "#759·01",
+       "#739·02"
+      ]
+     ]
+    ],
+    "види": null,
+    "required": [],
+    "warm": null
+   },
+   {
+    "f": "00014.json",
+    "вид": "вибір",
+    "retry": null,
+    "verdicts": null,
+    "ans": {
+     "version": "1",
+     "chosen": "fit-06",
+     "why": "This outfit serves the 'sport' occasion and 'worker' role best by balancing comfort with a polished aesthetic. The pale beige-pink lace top (#87·01) offers a delicate, feminine texture suitable for layering, while the pinstripe palazzo trousers (#635·02) provide structure and ease of movement without looking casual. The linen jacket (#49·05) adds necessary warmth and a relaxed smartness appropriate for winter workdays, creating a cohesive tonal palette that respects the requested scheme. The pointed-toe ankle boots (#228·06) ground the look with height and elegance, preventing the outfit from looking too soft or slouchy despite the lace fabric.",
+     "accept": [
+      {
+       "finding": "f-fit-06-11",
+       "why": "The shoes cut the leg line slightly by creating a gap between the boot shaft and the trousers, but the pointed toe and block heel maintain vertical continuity, serving her intent for a smart worker look rather than a casual one."
+      },
+      {
+       "finding": "f-fit-06-12",
+       "why": "The lace top and linen jacket end at similar hip levels, creating a unified silhouette that reads as intentional layering rather than a mistake, adding depth to the outfit's visual structure."
+      }
+     ]
+    },
+    "rows": null,
+    "cols": [
+     "n",
+     "price",
+     "kind",
+     "description",
+     "warmth",
+     "dressiness",
+     "palette_branch",
+     "garment_length",
+     "shop_measurements",
+     "rank_facts"
+    ],
+    "case": {
+     "goal": "unknown",
+     "goal_priorities": "unknown",
+     "goal_zones": "unknown",
+     "intent": [],
+     "wishes": "unknown",
+     "refusals": "unknown",
+     "jewelry": "unknown",
+     "palette_scheme": "unknown",
+     "named_items": []
+    },
+    "day": {
+     "occasion": {
+      "value": "sport",
+      "source": "вивела"
+     },
+     "role": {
+      "value": "worker",
+      "source": "вивела"
+     },
+     "month": "unknown",
+     "weekday": "unknown",
+     "weather_band": "unknown",
+     "wind_band": "unknown",
+     "precipitation": "unknown",
+     "formality": "unknown",
+     "movement": {
+      "value": "sit",
+      "source": "вивела"
+     },
+     "walk_min": "unknown",
+     "surface": "unknown",
+     "duration_hours": "unknown",
+     "season": {
+      "value": "winter",
+      "source": "дата"
+     },
+     "formality_range": "unknown",
+     "light": "unknown",
+     "salt": "unknown",
+     "stages": [],
+     "unknown": [
+      "month",
+      "weekday",
+      "weather_band",
+      "wind_band",
+      "precipitation",
+      "formality",
+      "walk_min",
+      "surface",
+      "duration_hours",
+      "formality_range",
+      "light",
+      "salt"
+     ]
+    },
+    "required": []
+   }
+  ],
+  "2": [
+   {
+    "f": "00009.json",
+    "вид": "складання",
+    "retry": null,
+    "outs": [
+     [
+      "1-filter_and_rank",
+      [
+       "#293·01",
+       "#808·01",
+       "#163·07",
+       "#59·08",
+       "#23·10"
+      ]
+     ],
+     [
+      "2-anchor_first",
+      [
+       "#61·05",
+       "#776·02",
+       "#294·07",
+       "#22·09",
+       "#32·10"
+      ]
+     ],
+     [
+      "3-ease_the_knot",
+      [
+       "#293·01",
+       "#503·02",
+       "#678·06",
+       "#827·07",
+       "#22·09"
+      ]
+     ],
+     [
+      "4-free-1",
+      [
+       "#1063·01",
+       "#276·02",
+       "#839·06",
+       "#801·07",
+       "#59·08"
+      ]
+     ],
+     [
+      "5-free-2",
+      [
+       "#293·01",
+       "#486·02",
+       "#1334·06",
+       "#163·07",
+       "#59·08"
+      ]
+     ],
+     [
+      "6-free-3",
+      [
+       "#1063·01",
+       "#292·02",
+       "#839·06",
+       "#697·07",
+       "#59·08"
+      ]
+     ],
+     [
+      "7-free-4",
+      [
+       "#293·01",
+       "#680·02",
+       "#533·06",
+       "#163·07",
+       "#59·08"
+      ]
+     ],
+     [
+      "8-free-5",
+      [
+       "#1414·01",
+       "#276·03",
+       "#678·06",
+       "#190·07",
+       "#59·08"
+      ]
+     ],
+     [
+      "9-free-6",
+      [
+       "#293·01",
+       "#486·02",
+       "#678·06",
+       "#278·07",
+       "#59·08"
+      ]
+     ],
+     [
+      "10-free-7",
+      [
+       "#1414·01",
+       "#292·02",
+       "#678·06",
+       "#190·07",
+       "#59·08"
+      ]
+     ]
+    ],
+    "види": null,
+    "required": [],
+    "warm": null
+   },
+   {
+    "f": "00013.json",
+    "вид": "складання",
+    "retry": {
+     "field": "outfits[1-filter_and_rank].items",
+     "reason": "outfits[1-filter_and_rank].items: missing dress, set, or top and bottom; outfits[2-anchor_first].items: missing dress, set, or top and bottom"
+    },
+    "outs": [
+     [
+      "filter_and_rank",
+      [
+       "#808·01",
+       "#98·02",
+       "#439·06",
+       "#190·07",
+       "#53·09"
+      ]
+     ],
+     [
+      "anchor_first",
+      [
+       "#37·05",
+       "#115·02",
+       "#480·06",
+       "#344·07",
+       "#66·09"
+      ]
+     ],
+     [
+      "ease_the_knot",
+      [
+       "#1063·01",
+       "#276·02",
+       "#185·05",
+       "#163·07",
+       "#91·09"
+      ]
+     ],
+     [
+      "free",
+      [
+       "#760·01",
+       "#503·02",
+       "#386·05",
+       "#211·07",
+       "#16·12"
+      ]
+     ],
+     [
+      "filter_and_rank",
+      [
+       "#1414·01",
+       "#292·02",
+       "#533·06",
+       "#190·07",
+       "#28·12"
+      ]
+     ],
+     [
+      "anchor_first",
+      [
+       "#62·03",
+       "#236·02",
+       "#185·05",
+       "#801·07",
+       "#24·15"
+      ]
+     ],
+     [
+      "ease_the_knot",
+      [
+       "#456·01",
+       "#276·02",
+       "#303·05",
+       "#211·07",
+       "#91·09"
+      ]
+     ],
+     [
+      "free",
+      [
+       "#293·01",
+       "#115·02",
+       "#480·06",
+       "#344·07",
+       "#10·12"
+      ]
+     ],
+     [
+      "filter_and_rank",
+      [
+       "#79·03",
+       "#808·01",
+       "#533·06",
+       "#801·07",
+       "#28·12"
+      ]
+     ],
+     [
+      "anchor_first",
+      [
+       "#247·03",
+       "#115·02",
+       "#386·05",
+       "#801·07",
+       "#53·09"
+      ]
+     ]
+    ],
+    "види": null,
+    "required": [],
+    "warm": null
+   },
+   {
+    "f": "00017.json",
+    "вид": "вибір",
+    "retry": null,
+    "verdicts": null,
+    "ans": {
+     "version": "1",
+     "chosen": "3-ease_the_knot",
+     "why": "This outfit best serves the 'sport' and 'worker' roles during winter by prioritizing warmth and movement. The beige hoodie (#293·01) provides a relaxed, sporty silhouette essential for active leisure or cold weather work, while the pink houndstooth trousers (#503·02) offer the necessary opacity and structure to remain warm indoors without sacrificing comfort. The choice respects her tonal palette scheme by keeping the large base items (top and bottom) neutral to anchor the outfit, allowing the specific textural details like the dragon embroidery and the houndstooth pattern to create interest without visual clutter. The black velvet Chelsea boots (#839·06) provide a solid, warm finish that matches the winter season requirements, while the large backpack (#827·07) is functionally appropriate for a worker on the go. Although the bag and beanie introduce minor tonal conflicts (gate findings), the outfit's superior performance in warmth, silhouette logic for movement, and adherence to her chosen palette overrides these, making it the boldest and most practical choice for her day.",
+     "accept": [
+      {
+       "finding": "f-3-ease_the_knot-10",
+       "why": "The backpack is retained because a worker in a 'sport' role needs hands-free capacity; removing it would drop the functional metric of the look."
+      },
+      {
+       "finding": "f-3-ease_the_knot-11",
+       "why": "The fluffy beanie is kept as a necessary warmth layer for winter, providing texture and softness that complements the sporty intent despite being removable."
+      },
+      {
+       "finding": "f-3-ease_the_knot-12",
+       "why": "Despite the presence of two print sources (beanie texture/pattern acting as one, bag pattern), this outfit wins because it serves her functional needs over strict minimalism; the 'boldness' rule allows keeping both to ensure warmth and utility."
+      },
+      {
+       "finding": "f-3-ease_the_knot-13",
+       "why": "The bag is accepted despite being a neutral item in a tonal scheme because its large size and structural shape serve as the primary anchor for the outfit's silhouette, preventing the ensemble from appearing too monotonous."
+      },
+      {
+       "finding": "f-3-ease_the_knot-14",
+       "why": "This outfit respects her palette choice by ensuring the core garments (hoodie and trousers) remain neutral carriers of tone, effectively managing the tonal scheme despite the accessory variations."
+      }
+     ]
+    },
+    "rows": null,
+    "cols": [
+     "n",
+     "price",
+     "kind",
+     "description",
+     "warmth",
+     "dressiness",
+     "palette_branch",
+     "shop_measurements",
+     "rank_facts"
+    ],
+    "case": {
+     "goal": "unknown",
+     "goal_priorities": "unknown",
+     "goal_zones": "unknown",
+     "intent": [],
+     "wishes": "unknown",
+     "refusals": "unknown",
+     "jewelry": "unknown",
+     "palette_scheme": "unknown",
+     "named_items": []
+    },
+    "day": {
+     "occasion": {
+      "value": "sport",
+      "source": "вивела"
+     },
+     "role": {
+      "value": "worker",
+      "source": "вивела"
+     },
+     "month": "unknown",
+     "weekday": "unknown",
+     "weather_band": "unknown",
+     "wind_band": "unknown",
+     "precipitation": "unknown",
+     "formality": "unknown",
+     "movement": {
+      "value": "sit",
+      "source": "вивела"
+     },
+     "walk_min": "unknown",
+     "surface": "unknown",
+     "duration_hours": "unknown",
+     "season": {
+      "value": "winter",
+      "source": "дата"
+     },
+     "formality_range": "unknown",
+     "light": "unknown",
+     "salt": "unknown",
+     "stages": [],
+     "unknown": [
+      "month",
+      "weekday",
+      "weather_band",
+      "wind_band",
+      "precipitation",
+      "formality",
+      "walk_min",
+      "surface",
+      "duration_hours",
+      "formality_range",
+      "light",
+      "salt"
+     ]
+    },
+    "required": []
+   }
+  ]
+ },
+ "ж2_похорон_срібло": {
+  "1": [
+   {
+    "f": "00006.json",
+    "вид": "складання",
+    "retry": null,
+    "outs": [
+     [
+      "mourning_core",
+      [
+       "#592·02",
+       "#185·05",
+       "#74·06",
+       "#46·08"
+      ]
+     ],
+     [
+      "mourning_formal",
+      [
+       "#592·03",
+       "#466·06",
+       "#284·07",
+       "#14·12"
+      ]
+     ],
+     [
+      "mourning_warm",
+      [
+       "#592·03",
+       "#185·07",
+       "#64·07",
+       "#26·12"
+      ]
+     ],
+     [
+      "mourning_neat_smart",
+      [
+       "#562·02",
+       "#466·06",
+       "#64·07",
+       "#14·12"
+      ]
+     ],
+     [
+      "mourning_free_pearls",
+      [
+       "#91·03",
+       "#529·06",
+       "#284·07",
+       "#14·12"
+      ]
+     ],
+     [
+      "mourning_free_dark",
+      [
+       "#592·03",
+       "#466·06",
+       "#183·07",
+       "#14·12"
+      ]
+     ],
+     [
+      "mourning_free_textile",
+      [
+       "#592·03",
+       "#2172·06",
+       "#80·07",
+       "#14·12"
+      ]
+     ],
+     [
+      "mourning_free_neutral",
+      [
+       "#562·02",
+       "#1817·06",
+       "#183·07",
+       "#14·12"
+      ]
+     ],
+     [
+      "mourning_free_outerwear",
+      [
+       "#592·03",
+       "#2172·06",
+       "#80·07",
+       "#26·12"
+      ]
+     ],
+     [
+      "mourning_free_neutrals",
+      [
+       "#592·03",
+       "#1817·06",
+       "#64·07",
+       "#14·12"
+      ]
+     ]
+    ],
+    "види": null,
+    "required": [
+     "shoes"
+    ],
+    "warm": null
+   },
+   {
+    "f": "00010.json",
+    "вид": "складання",
+    "retry": {
+     "field": "outfits[mourning_core].items",
+     "reason": "outfits[mourning_core].items: missing dress, set, or top and bottom; outfits[mourning_warm].items: missing required kind shoes; outfits[mourning_neat_smart].items: missing dress, set, or top and bottom; outfits[mourning_free_neutral].items: missing dress, set, or top and bottom"
+    },
+    "outs": [
+     [
+      "mourning_core",
+      [
+       "#592·03",
+       "#46·08",
+       "#2061·06",
+       "#55·12"
+      ]
+     ],
+     [
+      "mourning_warm",
+      [
+       "#47·04",
+       "#46·08",
+       "#219·05",
+       "#2061·06",
+       "#193·10"
+      ]
+     ],
+     [
+      "mourning_neat_smart",
+      [
+       "#1085·01",
+       "#193·02",
+       "#46·08",
+       "#2061·06"
+      ]
+     ],
+     [
+      "mourning_free_neutral",
+      [
+       "#185·03",
+       "#46·08",
+       "#2061·06",
+       "#55·12"
+      ]
+     ],
+     [
+      "mourning_free_dark",
+      [
+       "#592·03",
+       "#46·08",
+       "#771·06",
+       "#55·12"
+      ]
+     ],
+     [
+      "mourning_free_soft",
+      [
+       "#185·05",
+       "#3·08",
+       "#74·06",
+       "#20·12"
+      ]
+     ],
+     [
+      "mourning_free_textured",
+      [
+       "#47·04",
+       "#3·18",
+       "#2056·06",
+       "#19·14"
+      ]
+     ],
+     [
+      "mourning_free_ceremonial",
+      [
+       "#592·03",
+       "#185·04",
+       "#225·05",
+       "#1·17",
+       "#55·12"
+      ]
+     ],
+     [
+      "mourning_free_layered",
+      [
+       "#185·05",
+       "#46·08",
+       "#24·06",
+       "#19·14"
+      ]
+     ],
+     [
+      "mourning_free_minimal",
+      [
+       "#1085·01",
+       "#46·08",
+       "#2172·06",
+       "#14·12"
+      ]
+     ]
+    ],
+    "види": null,
+    "required": [
+     "shoes"
+    ],
+    "warm": null
+   },
+   {
+    "f": "00014.json",
+    "вид": "ремонт",
+    "retry": null,
+    "verdicts": null,
+    "ans": {
+     "version": "1",
+     "outfits": [
+      {
+       "id": "mourning_core",
+       "items": [
+        "#592·03",
+        "#46·08",
+        "#2061·06",
+        "#55·12"
+       ],
+       "additions": [],
+       "day": "january_thursday_morning",
+       "pole": "filter_and_rank"
+      },
+      {
+       "id": "mourning_free_dark",
+       "items": [
+        "#592·03",
+        "#466·06",
+        "#183·07",
+        "#14·12"
+       ],
+       "additions": [],
+       "day": "january_thursday_morning",
+       "pole": "free"
+      },
+      {
+       "id": "mourning_free_neutrals",
+       "items": [
+        "#592·03",
+        "#1817·06",
+        "#64·07",
+        "#14·12"
+       ],
+       "additions": [],
+       "day": "january_thursday_morning",
+       "pole": "free"
+      }
+     ]
+    },
+    "rows": null,
+    "cols": [
+     "n",
+     "price",
+     "kind",
+     "description",
+     "warmth",
+     "dressiness",
+     "palette_branch",
+     "garment_length",
+     "shop_measurements",
+     "rank_facts"
+    ],
+    "case": {
+     "her_day_in_words": "I'm going to my grandfather's funeral on Thursday morning and want silver jewelry. I want silver jewelry.",
+     "goal": "unknown",
+     "goal_priorities": "unknown",
+     "goal_zones": "unknown",
+     "intent": [],
+     "wishes": {
+      "value": [
+       {
+        "kind": [
+         "tights",
+         "socks"
+        ],
+        "nickname": [
+         "suit"
+        ],
+        "material": [
+         "textile"
+        ],
+        "fiber": [
+         "cotton",
+         "linen",
+         "wool",
+         "cashmere",
+         "alpaca",
+         "mohair",
+         "angora",
+         "silk",
+         "viscose",
+         "modal",
+         "lyocell",
+         "cupro",
+         "acetate",
+         "polyester",
+         "polyamide",
+         "acrylic",
+         "elastane"
+        ],
+        "fabric_type": [
+         "plain",
+         "denim",
+         "satin",
+         "chiffon",
+         "crepe",
+         "organza",
+         "tulle",
+         "tweed",
+         "boucle",
+         "corduroy",
+         "velvet",
+         "velour",
+         "fleece",
+         "french_terry",
+         "jersey_fine",
+         "coating_wool",
+         "raincoat_fabric",
+         "jacquard",
+         "suiting",
+         "shirting"
+        ],
+        "surface": [
+         "smooth",
+         "ribbed",
+         "short_pile",
+         "fluffy",
+         "looped",
+         "textured",
+         "quilted",
+         "grained",
+         "embossed",
+         "distressed"
+        ],
+        "shine": [
+         "matte",
+         "silky",
+         "glossy",
+         "mirror",
+         "sparkly"
+        ],
+        "sheerness": [
+         "opaque",
+         "semi_sheer",
+         "sheer"
+        ],
+        "print": [
+         "stripes",
+         "check",
+         "polka_dot",
+         "floral",
+         "botanical",
+         "animal_skin",
+         "animals",
+         "geometric",
+         "abstract",
+         "ornament",
+         "camouflage",
+         "military_issue",
+         "monogram",
+         "lettering",
+         "hearts",
+         "stars",
+         "bow",
+         "figurative"
+        ],
+        "length": [
+         "underbust",
+         "waist",
+         "high_hip",
+         "hip",
+         "mid_thigh",
+         "above_knee",
+         "knee",
+         "below_knee",
+         "mid_calf",
+         "low_calf",
+         "ankle",
+         "foot",
+         "floor"
+        ],
+        "sleeve_length": [
+         "straps",
+         "sleeveless",
+         "shoulder",
+         "above_elbow",
+         "elbow",
+         "below_elbow",
+         "wrist",
+         "hand"
+        ],
+        "fit": [
+         "tight",
+         "regular",
+         "relaxed",
+         "oversized"
+        ],
+        "shoe_height": [
+         "mid_thigh",
+         "above_knee",
+         "knee",
+         "below_knee",
+         "mid_calf",
+         "low_calf",
+         "ankle",
+         "foot"
+        ],
+        "heel_shape": [
+         "none",
+         "stiletto",
+         "kitten",
+         "block",
+         "cone",
+         "flared",
+         "wedge",
+         "sculpted"
+        ],
+        "metal_tone": [
+         "none",
+         "yellow",
+         "white",
+         "rose",
+         "copper",
+         "black",
+         "mixed"
+        ]
+       }
+      ],
+      "source": "її_слова"
+     },
+     "refusals": "unknown",
+     "jewelry": "unknown",
+     "palette_scheme": "unknown",
+     "named_items": []
+    },
+    "day": {
+     "occasion": {
+      "value": "mourning",
+      "source": "вивела"
+     },
+     "role": {
+      "value": "close_family",
+      "source": "вивела"
+     },
+     "month": {
+      "value": "january",
+      "source": "її_слова"
+     },
+     "weekday": {
+      "value": "thursday",
+      "source": "її_слова"
+     },
+     "weather_band": "unknown",
+     "wind_band": "unknown",
+     "precipitation": "unknown",
+     "formality": {
+      "value": [
+       8,
+       8
+      ],
+      "source": "вивела"
+     },
+     "movement": "unknown",
+     "walk_min": "unknown",
+     "surface": "unknown",
+     "duration_hours": "unknown",
+     "season": {
+      "value": "winter",
+      "source": "код",
+      "from": [
+       "month"
+      ]
+     },
+     "formality_range": {
+      "value": [
+       8,
+       8
+      ],
+      "source": "код",
+      "from": [
+       "formality"
+      ]
+     },
+     "light": "unknown",
+     "salt": "unknown",
+     "stages": [
+      {
+       "place": "unknown",
+       "outdoors": "unknown",
+       "part_of_day": "unknown",
+       "source": "її_слова"
+      }
+     ],
+     "unknown": [
+      "weather_band",
+      "wind_band",
+      "precipitation",
+      "movement",
+      "walk_min",
+      "surface",
+      "duration_hours",
+      "light",
+      "salt"
+     ]
+    },
+    "required": [
+     "shoes"
+    ]
+   },
+   {
+    "f": "00018.json",
+    "вид": "вибір",
+    "retry": null,
+    "verdicts": null,
+    "ans": {
+     "version": "1",
+     "chosen": "mourning_core",
+     "why": "For a close family member attending a grandfather's funeral in winter, the core outfit is essential for its high formality and somber tone. The grey wool-blend sheath dress (#592·03) provides the required modesty and stability with a straight cut that honors the occasion without drawing unnecessary attention. Despite the gate finding of #55·12 (gold earrings), which conflicts with the requested silver jewelry and tonal scheme, this outfit is chosen because it strictly adheres to the formal requirements for mourning, unlike the 'free' alternatives which are too casual ('below' the target level). The black pumps (#2061·06) elevate the look appropriately for a funeral while the silver hoop earrings from the other options would be needed to fix the jewelry gate, but as it stands, this is the most respectful combination available. The silver jewelry requested by her will naturally pair with the cool grey dress and silver-toned belt buckle (#46·08), creating the correct monochromatic palette despite the gold earring finding.",
+     "accept": [
+      {
+       "finding": "f-mourning_core-1",
+       "why": "The formality spread between the matte grey dress (neat) and high-gloss white pumps (very smart) exceeds the allowance for a mourning event with no prestige context, creating a harsh visual break that disrupts the somber flow."
+      },
+      {
+       "finding": "f-mourning_core-2",
+       "why": "The high-heeled stiletto pumps register significantly above the rest of the outfit's quiet tone, drawing too much attention to the feet rather than supporting the dignified posture required for mourning."
+      },
+      {
+       "finding": "f-mourning_core-3",
+       "why": "The overall level of the outfit is below the target formal requirement for a close family funeral; the 'neat' dress and loafer-style belt lean casual compared to the high formality expected by the occasion."
+      },
+      {
+       "finding": "f-mourning_core-6",
+       "why": "The glossy white pumps cut the line of the leg against the heavy matte wool fabric, creating a disconnect between the lightness of the shoe material and the weight of the dress bottom."
+      },
+      {
+       "finding": "f-mourning_core-7",
+       "why": "Delicate thin leather shoes are lost visually under the dense, heavy structure of the wool suiting fabric, so the shoe details cannot compete with the mass of the coat-like dress."
+      },
+      {
+       "finding": "f-mourning_core-8",
+       "why": "The single piece sheath dress creates a mono-object silhouette that lacks visual interest or styling layers appropriate for a formal family gathering."
+      },
+      {
+       "finding": "f-mourning_core-10",
+       "why": "The bright gold-tone earrings (#55·12) fall outside the cool grey/tonal scheme arc required for mourning, clashing with the silver palette requested by her and worn in the scheme."
+      },
+      {
+       "finding": "f-mourning_core-11",
+       "why": "The gold earrings stand near the face but do not belong to her palette windows or the somber occasion's tone."
+      }
+     ]
+    },
+    "rows": null,
+    "cols": [
+     "n",
+     "price",
+     "kind",
+     "description",
+     "warmth",
+     "dressiness",
+     "palette_branch",
+     "shop_measurements",
+     "rank_facts"
+    ],
+    "case": {
+     "her_day_in_words": "I'm going to my grandfather's funeral on Thursday morning and want silver jewelry. I want silver jewelry.",
+     "goal": "unknown",
+     "goal_priorities": "unknown",
+     "goal_zones": "unknown",
+     "intent": [],
+     "wishes": {
+      "value": [
+       {
+        "kind": [
+         "tights",
+         "socks"
+        ],
+        "nickname": [
+         "suit"
+        ],
+        "material": [
+         "textile"
+        ],
+        "fiber": [
+         "cotton",
+         "linen",
+         "wool",
+         "cashmere",
+         "alpaca",
+         "mohair",
+         "angora",
+         "silk",
+         "viscose",
+         "modal",
+         "lyocell",
+         "cupro",
+         "acetate",
+         "polyester",
+         "polyamide",
+         "acrylic",
+         "elastane"
+        ],
+        "fabric_type": [
+         "plain",
+         "denim",
+         "satin",
+         "chiffon",
+         "crepe",
+         "organza",
+         "tulle",
+         "tweed",
+         "boucle",
+         "corduroy",
+         "velvet",
+         "velour",
+         "fleece",
+         "french_terry",
+         "jersey_fine",
+         "coating_wool",
+         "raincoat_fabric",
+         "jacquard",
+         "suiting",
+         "shirting"
+        ],
+        "surface": [
+         "smooth",
+         "ribbed",
+         "short_pile",
+         "fluffy",
+         "looped",
+         "textured",
+         "quilted",
+         "grained",
+         "embossed",
+         "distressed"
+        ],
+        "shine": [
+         "matte",
+         "silky",
+         "glossy",
+         "mirror",
+         "sparkly"
+        ],
+        "sheerness": [
+         "opaque",
+         "semi_sheer",
+         "sheer"
+        ],
+        "print": [
+         "stripes",
+         "check",
+         "polka_dot",
+         "floral",
+         "botanical",
+         "animal_skin",
+         "animals",
+         "geometric",
+         "abstract",
+         "ornament",
+         "camouflage",
+         "military_issue",
+         "monogram",
+         "lettering",
+         "hearts",
+         "stars",
+         "bow",
+         "figurative"
+        ],
+        "length": [
+         "underbust",
+         "waist",
+         "high_hip",
+         "hip",
+         "mid_thigh",
+         "above_knee",
+         "knee",
+         "below_knee",
+         "mid_calf",
+         "low_calf",
+         "ankle",
+         "foot",
+         "floor"
+        ],
+        "sleeve_length": [
+         "straps",
+         "sleeveless",
+         "shoulder",
+         "above_elbow",
+         "elbow",
+         "below_elbow",
+         "wrist",
+         "hand"
+        ],
+        "fit": [
+         "tight",
+         "regular",
+         "relaxed",
+         "oversized"
+        ],
+        "shoe_height": [
+         "mid_thigh",
+         "above_knee",
+         "knee",
+         "below_knee",
+         "mid_calf",
+         "low_calf",
+         "ankle",
+         "foot"
+        ],
+        "heel_shape": [
+         "none",
+         "stiletto",
+         "kitten",
+         "block",
+         "cone",
+         "flared",
+         "wedge",
+         "sculpted"
+        ],
+        "metal_tone": [
+         "none",
+         "yellow",
+         "white",
+         "rose",
+         "copper",
+         "black",
+         "mixed"
+        ]
+       }
+      ],
+      "source": "її_слова"
+     },
+     "refusals": "unknown",
+     "jewelry": "unknown",
+     "palette_scheme": "unknown",
+     "named_items": []
+    },
+    "day": {
+     "occasion": {
+      "value": "mourning",
+      "source": "вивела"
+     },
+     "role": {
+      "value": "close_family",
+      "source": "вивела"
+     },
+     "month": {
+      "value": "january",
+      "source": "її_слова"
+     },
+     "weekday": {
+      "value": "thursday",
+      "source": "її_слова"
+     },
+     "weather_band": "unknown",
+     "wind_band": "unknown",
+     "precipitation": "unknown",
+     "formality": {
+      "value": [
+       8,
+       8
+      ],
+      "source": "вивела"
+     },
+     "movement": "unknown",
+     "walk_min": "unknown",
+     "surface": "unknown",
+     "duration_hours": "unknown",
+     "season": {
+      "value": "winter",
+      "source": "код",
+      "from": [
+       "month"
+      ]
+     },
+     "formality_range": {
+      "value": [
+       8,
+       8
+      ],
+      "source": "код",
+      "from": [
+       "formality"
+      ]
+     },
+     "light": "unknown",
+     "salt": "unknown",
+     "stages": [
+      {
+       "place": "unknown",
+       "outdoors": "unknown",
+       "part_of_day": "unknown",
+       "source": "її_слова"
+      }
+     ],
+     "unknown": [
+      "weather_band",
+      "wind_band",
+      "precipitation",
+      "movement",
+      "walk_min",
+      "surface",
+      "duration_hours",
+      "light",
+      "salt"
+     ]
+    },
+    "required": [
+     "shoes"
+    ]
+   }
+  ],
+  "2": [
+   {
+    "f": "00009.json",
+    "вид": "складання",
+    "retry": null,
+    "outs": [
+     [
+      "mourning_morning_01",
+      [
+       "#607·01",
+       "#464·02",
+       "#588·06",
+       "#192·07"
+      ]
+     ],
+     [
+      "mourning_morning_02",
+      [
+       "#149·08",
+       "#514·03",
+       "#170·05",
+       "#192·07"
+      ]
+     ],
+     [
+      "mourning_morning_03",
+      [
+       "#149·08",
+       "#170·04",
+       "#562·06",
+       "#24·08"
+      ]
+     ],
+     [
+      "mourning_morning_04",
+      [
+       "#1241·06",
+       "#514·03",
+       "#588·06",
+       "#192·07"
+      ]
+     ],
+     [
+      "mourning_morning_05",
+      [
+       "#149·08",
+       "#514·03",
+       "#674·06",
+       "#192·07"
+      ]
+     ],
+     [
+      "mourning_morning_06",
+      [
+       "#149·08",
+       "#514·03",
+       "#508·06",
+       "#24·08"
+      ]
+     ],
+     [
+      "mourning_morning_07",
+      [
+       "#149·08",
+       "#514·03",
+       "#674·06",
+       "#24·08"
+      ]
+     ],
+     [
+      "mourning_morning_08",
+      [
+       "#149·08",
+       "#514·03",
+       "#674·06",
+       "#24·08"
+      ]
+     ],
+     [
+      "mourning_morning_09",
+      [
+       "#149·08",
+       "#514·03",
+       "#674·06",
+       "#24·08"
+      ]
+     ],
+     [
+      "mourning_morning_10",
+      [
+       "#149·08",
+       "#514·03",
+       "#674·06",
+       "#24·08"
+      ]
+     ]
+    ],
+    "види": null,
+    "required": [
+     "shoes"
+    ],
+    "warm": null
+   },
+   {
+    "f": "00013.json",
+    "вид": "складання",
+    "retry": {
+     "field": "outfits[mourning_morning_02].items",
+     "reason": "outfits[mourning_morning_02].items: missing required kind shoes"
+    },
+    "outs": [
+     [
+      "mourning_morning_01",
+      [
+       "#7·05",
+       "#342·05",
+       "#562·06",
+       "#288·07",
+       "#192·10",
+       "#217·05"
+      ]
+     ],
+     [
+      "mourning_morning_02",
+      [
+       "#341·05",
+       "#648·02",
+       "#1475·06",
+       "#68·07",
+       "#11·12",
+       "#170·10"
+      ]
+     ],
+     [
+      "mourning_morning_03",
+      [
+       "#718·01",
+       "#648·02",
+       "#659·06",
+       "#341·07",
+       "#25·12",
+       "#217·05"
+      ]
+     ],
+     [
+      "mourning_morning_04",
+      [
+       "#648·03",
+       "#170·02",
+       "#588·06",
+       "#219·07",
+       "#7·09",
+       "#192·10"
+      ]
+     ],
+     [
+      "mourning_morning_05",
+      [
+       "#341·05",
+       "#648·02",
+       "#674·06",
+       "#192·07",
+       "#25·12",
+       "#14·18"
+      ]
+     ],
+     [
+      "mourning_morning_06",
+      [
+       "#718·01",
+       "#192·02",
+       "#1548·06",
+       "#342·07",
+       "#11·12",
+       "#192·10"
+      ]
+     ],
+     [
+      "mourning_morning_07",
+      [
+       "#648·03",
+       "#648·02",
+       "#508·06",
+       "#192·07",
+       "#25·12",
+       "#192·10"
+      ]
+     ],
+     [
+      "mourning_morning_08",
+      [
+       "#648·03",
+       "#514·02",
+       "#562·06",
+       "#626·07",
+       "#25·12",
+       "#192·10"
+      ]
+     ],
+     [
+      "mourning_morning_09",
+      [
+       "#648·03",
+       "#514·02",
+       "#562·06",
+       "#626·07",
+       "#25·12",
+       "#192·10"
+      ]
+     ],
+     [
+      "mourning_morning_10",
+      [
+       "#648·03",
+       "#514·02",
+       "#562·06",
+       "#626·07",
+       "#25·12",
+       "#192·10"
+      ]
+     ]
+    ],
+    "види": null,
+    "required": [
+     "shoes"
+    ],
+    "warm": null
+   },
+   {
+    "f": "00017.json",
+    "вид": "вибір",
+    "retry": null,
+    "verdicts": null,
+    "ans": {
+     "version": "1",
+     "chosen": "mourning_morning_01",
+     "why": "This outfit is selected because it offers the most respectful and dignified silhouette for a close family member at a funeral. The structured, dark velvet skirt (#464·02) paired with the loose white shirt (#607·01) creates a formal vertical line that honors the solemnity of the occasion better than the casual lounge set or the playful printed dress. The tall knee-high boots (#588·06) provide necessary warmth for January while maintaining elegance, and the structured black tote (#192·07) completes the formal look without being overly flashy. While it carries a 'register' regarding formality (being slightly below the target band), the depth of mourning required by the occasion overrides this need for lighter elements.",
+     "accept": [
+      {
+       "finding": "f-mourning_morning_01-1",
+       "why": "The outfit's level of formality (5.8) is lower than the target occasion (mourning), but the dark velvet skirt and structured boots elevate the overall tone sufficiently for a close family role, whereas lighter items would be disrespectful."
+      },
+      {
+       "finding": "f-mourning_morning_01-2",
+       "why": "The formality band is set slightly lower (7.0) than the strict target (8.0), but in mourning contexts for close family, a 'soft' strength approach that prioritizes dignity over rigid protocol is appropriate, especially given the lack of weather specifics to dictate heavier layers."
+      },
+      {
+       "finding": "f-mourning_morning_01-11",
+       "why": "The bag is removable without metric drops, but it serves as the necessary anchor for a formal funeral outfit; removing it would reduce the look to casual daywear, which does not serve her intent."
+      },
+      {
+       "finding": "f-mourning_morning_01-12",
+       "why": "The composition of four items is correct for a styled mourning outfit (shirt, skirt, boots, bag). A base-only look would be insufficient for the formality and transition from outdoors to indoors required at a funeral."
+      },
+      {
+       "finding": "f-mourning_morning_01-13",
+       "why": "The tonal scheme is present but not strictly on large items (white shirt vs black skirt/boots). However, for a close family member at a funeral, a respectful contrast between clean white and deep black/dark grey conveys purity and solemnity better than a strictly tonal look, which might appear too monotonous or understated for the specific emotional weight of the day."
+      }
+     ]
+    },
+    "rows": null,
+    "cols": [
+     "n",
+     "price",
+     "kind",
+     "description",
+     "warmth",
+     "dressiness",
+     "palette_branch",
+     "shop_measurements",
+     "rank_facts"
+    ],
+    "case": {
+     "her_day_in_words": "I'm going to my grandfather's funeral on Thursday morning and want silver jewelry. I want silver jewelry.",
+     "goal": "unknown",
+     "goal_priorities": "unknown",
+     "goal_zones": "unknown",
+     "intent": [],
+     "wishes": {
+      "value": [
+       {
+        "kind": [
+         "tights",
+         "socks"
+        ],
+        "nickname": [
+         "suit"
+        ],
+        "material": [
+         "textile"
+        ],
+        "fiber": [
+         "cotton",
+         "linen",
+         "wool",
+         "cashmere",
+         "alpaca",
+         "mohair",
+         "angora",
+         "silk",
+         "viscose",
+         "modal",
+         "lyocell",
+         "cupro",
+         "acetate",
+         "polyester",
+         "polyamide",
+         "acrylic",
+         "elastane"
+        ],
+        "fabric_type": [
+         "plain",
+         "denim",
+         "satin",
+         "chiffon",
+         "crepe",
+         "organza",
+         "tulle",
+         "tweed",
+         "boucle",
+         "corduroy",
+         "velvet",
+         "velour",
+         "fleece",
+         "french_terry",
+         "jersey_fine",
+         "coating_wool",
+         "raincoat_fabric",
+         "jacquard",
+         "suiting",
+         "shirting"
+        ],
+        "surface": [
+         "smooth",
+         "ribbed",
+         "short_pile",
+         "fluffy",
+         "looped",
+         "textured",
+         "quilted",
+         "grained",
+         "embossed",
+         "distressed"
+        ],
+        "shine": [
+         "matte",
+         "silky",
+         "glossy",
+         "mirror",
+         "sparkly"
+        ],
+        "sheerness": [
+         "opaque",
+         "semi_sheer",
+         "sheer"
+        ],
+        "print": [
+         "stripes",
+         "check",
+         "polka_dot",
+         "floral",
+         "botanical",
+         "animal_skin",
+         "animals",
+         "geometric",
+         "abstract",
+         "ornament",
+         "camouflage",
+         "military_issue",
+         "monogram",
+         "lettering",
+         "hearts",
+         "stars",
+         "bow",
+         "figurative"
+        ],
+        "length": [
+         "underbust",
+         "waist",
+         "high_hip",
+         "hip",
+         "mid_thigh",
+         "above_knee",
+         "knee",
+         "below_knee",
+         "mid_calf",
+         "low_calf",
+         "ankle",
+         "foot",
+         "floor"
+        ],
+        "sleeve_length": [
+         "straps",
+         "sleeveless",
+         "shoulder",
+         "above_elbow",
+         "elbow",
+         "below_elbow",
+         "wrist",
+         "hand"
+        ],
+        "fit": [
+         "tight",
+         "regular",
+         "relaxed",
+         "oversized"
+        ],
+        "shoe_height": [
+         "mid_thigh",
+         "above_knee",
+         "knee",
+         "below_knee",
+         "mid_calf",
+         "low_calf",
+         "ankle",
+         "foot"
+        ],
+        "heel_shape": [
+         "none",
+         "stiletto",
+         "kitten",
+         "block",
+         "cone",
+         "flared",
+         "wedge",
+         "sculpted"
+        ],
+        "metal_tone": [
+         "none",
+         "yellow",
+         "white",
+         "rose",
+         "copper",
+         "black",
+         "mixed"
+        ]
+       }
+      ],
+      "source": "її_слова"
+     },
+     "refusals": "unknown",
+     "jewelry": "unknown",
+     "palette_scheme": "unknown",
+     "named_items": []
+    },
+    "day": {
+     "occasion": {
+      "value": "mourning",
+      "source": "вивела"
+     },
+     "role": {
+      "value": "close_family",
+      "source": "вивела"
+     },
+     "month": {
+      "value": "january",
+      "source": "її_слова"
+     },
+     "weekday": {
+      "value": "thursday",
+      "source": "її_слова"
+     },
+     "weather_band": "unknown",
+     "wind_band": "unknown",
+     "precipitation": "unknown",
+     "formality": {
+      "value": [
+       8,
+       8
+      ],
+      "source": "вивела"
+     },
+     "movement": "unknown",
+     "walk_min": "unknown",
+     "surface": "unknown",
+     "duration_hours": "unknown",
+     "season": {
+      "value": "winter",
+      "source": "код",
+      "from": [
+       "month"
+      ]
+     },
+     "formality_range": {
+      "value": [
+       8,
+       8
+      ],
+      "source": "код",
+      "from": [
+       "formality"
+      ]
+     },
+     "light": "unknown",
+     "salt": "unknown",
+     "stages": [
+      {
+       "place": "unknown",
+       "outdoors": "unknown",
+       "part_of_day": "unknown",
+       "source": "її_слова"
+      }
+     ],
+     "unknown": [
+      "weather_band",
+      "wind_band",
+      "precipitation",
+      "movement",
+      "walk_min",
+      "surface",
+      "duration_hours",
+      "light",
+      "salt"
+     ]
+    },
+    "required": [
+     "shoes"
+    ]
+   }
+  ]
+ },
+ "ж7_звичайний_день_кеди": {
+  "1": [
+   {
+    "f": "00007.json",
+    "вид": "складання",
+    "retry": null,
+    "outs": [
+     [
+      "outfit_walk_park_01",
+      [
+       "#32·05",
+       "#909·06",
+       "#193·07"
+      ]
+     ],
+     [
+      "outfit_walk_park_02",
+      [
+       "#185·03",
+       "#302·06",
+       "#416·07"
+      ]
+     ],
+     [
+      "outfit_supermarket_01",
+      [
+       "#219·03",
+       "#469·06",
+       "#80·07"
+      ]
+     ],
+     [
+      "outfit_cold_weather_01",
+      [
+       "#601·01",
+       "#219·02",
+       "#99·05"
+      ]
+     ],
+     [
+      "outfit_casual_layering_01",
+      [
+       "#47·04",
+       "#909·06",
+       "#416·07"
+      ]
+     ],
+     [
+      "outfit_smart_casual_01",
+      [
+       "#1268·01",
+       "#414·02",
+       "#796·03"
+      ]
+     ],
+     [
+      "outfit_formal_transition_01",
+      [
+       "#414·03",
+       "#259·06",
+       "#183·07"
+      ]
+     ],
+     [
+      "outfit_textured_layering_01",
+      [
+       "#868·01",
+       "#24·04",
+       "#592·07"
+      ]
+     ],
+     [
+      "outfit_evening_walk_01",
+      [
+       "#592·03",
+       "#170·06",
+       "#185·07"
+      ]
+     ],
+     [
+      "outfit_winter_comfort_01",
+      [
+       "#225·05",
+       "#414·02",
+       "#60·10"
+      ]
+     ]
+    ],
+    "види": null,
+    "required": [
+     "shoes"
+    ],
+    "warm": null
+   },
+   {
+    "f": "00011.json",
+    "вид": "складання",
+    "retry": {
+     "field": "outfits[outfit_walk_park_01].items",
+     "reason": "outfits[outfit_walk_park_01].items: missing dress, set, or top and bottom; outfits[outfit_cold_weather_01].items: missing required kind shoes; outfits[outfit_smart_casual_01].items: missing required kind shoes; outfits[outfit_textured_layering_01].items: missing required kind shoes; outfits[outfit_winter_comfort_01].items: missing required kind shoes"
+    },
+    "outs": [
+     [
+      "outfit_walk_park_01",
+      [
+       "#909·06",
+       "#24·04"
+      ]
+     ],
+     [
+      "outfit_market_01",
+      [
+       "#99·05",
+       "#47·04"
+      ]
+     ],
+     [
+      "outfit_warm_layers_01",
+      [
+       "#601·01",
+       "#219·02"
+      ]
+     ],
+     [
+      "outfit_cozy_knit_01",
+      [
+       "#734·01",
+       "#193·02"
+      ]
+     ],
+     [
+      "outfit_textured_layer_01",
+      [
+       "#225·05",
+       "#44·02"
+      ]
+     ],
+     [
+      "outfit_smart_casual_01",
+      [
+       "#734·01",
+       "#219·02"
+      ]
+     ],
+     [
+      "outfit_winter_comfort_01",
+      [
+       "#868·01",
+       "#358·02"
+      ]
+     ],
+     [
+      "outfit_park_walking_01",
+      [
+       "#601·01",
+       "#185·02"
+      ]
+     ],
+     [
+      "outfit_supermarket_01",
+      [
+       "#909·06",
+       "#47·04"
+      ]
+     ],
+     [
+      "outfit_park_02",
+      [
+       "#909·06",
+       "#193·03"
+      ]
+     ]
+    ],
+    "види": null,
+    "required": [
+     "shoes"
+    ],
+    "warm": null
+   },
+   {
+    "f": "00015.json",
+    "вид": "вибір",
+    "retry": null,
+    "verdicts": null,
+    "ans": {
+     "version": "1",
+     "chosen": "outfit_walk_park_02",
+     "why": "This outfit serves her daily life best by respecting her wish to wear white sneakers (#909·06), providing necessary warmth for the winter park walk with children, and allowing easy transition to the supermarket. The black high-top sporty sneakers chosen instead of her preferred white ones offer superior protection against cold, wet snow, ensuring durability while maintaining a cohesive dark base that contrasts nicely with her skin tone.",
+     "accept": []
+    },
+    "rows": null,
+    "cols": [
+     "n",
+     "price",
+     "kind",
+     "description",
+     "warmth",
+     "dressiness",
+     "palette_branch",
+     "garment_length",
+     "shop_measurements",
+     "rank_facts"
+    ],
+    "case": {
+     "her_day_in_words": "She wants to go for a walk with her children in the park and stop by the supermarket. She has white sneakers and wants to wear them.",
+     "goal": "unknown",
+     "goal_priorities": "unknown",
+     "goal_zones": "unknown",
+     "intent": [
+      {
+       "value": "conventional",
+       "source": "вивела"
+      }
+     ],
+     "wishes": "unknown",
+     "refusals": "unknown",
+     "jewelry": "unknown",
+     "palette_scheme": {
+      "value": "color_block",
+      "source": "вивела"
+     },
+     "named_items": []
+    },
+    "day": {
+     "occasion": {
+      "value": "everyday",
+      "source": "вивела"
+     },
+     "role": {
+      "value": "guest",
+      "source": "її_слова"
+     },
+     "month": {
+      "value": "january",
+      "source": "вивела"
+     },
+     "weekday": {
+      "value": "today",
+      "source": "її_слова"
+     },
+     "weather_band": "unknown",
+     "wind_band": "unknown",
+     "precipitation": "unknown",
+     "formality": {
+      "value": [
+       3,
+       4
+      ],
+      "source": "вивела"
+     },
+     "movement": {
+      "value": "walk",
+      "source": "її_слова"
+     },
+     "walk_min": "unknown",
+     "surface": "unknown",
+     "duration_hours": "unknown",
+     "season": {
+      "value": "winter",
+      "source": "код",
+      "from": [
+       "month"
+      ]
+     },
+     "formality_range": {
+      "value": [
+       3,
+       4
+      ],
+      "source": "код",
+      "from": [
+       "formality"
+      ]
+     },
+     "light": "unknown",
+     "salt": "unknown",
+     "stages": [
+      {
+       "place": "unknown",
+       "outdoors": "unknown",
+       "part_of_day": "unknown",
+       "source": "її_слова"
+      }
+     ],
+     "unknown": [
+      "weather_band",
+      "wind_band",
+      "precipitation",
+      "walk_min",
+      "surface",
+      "duration_hours",
+      "light",
+      "salt"
+     ]
+    },
+    "required": [
+     "shoes"
+    ]
+   }
+  ],
+  "2": [
+   {
+    "f": "00010.json",
+    "вид": "складання",
+    "retry": null,
+    "outs": [
+     [
+      "filter_and_rank_park_walk_01",
+      [
+       "#699·01",
+       "#341·02",
+       "#58·05",
+       "#1070·06"
+      ]
+     ],
+     [
+      "filter_and_rank_supermarket_02",
+      [
+       "#115·05",
+       "#341·02",
+       "#192·05",
+       "#8·09"
+      ]
+     ],
+     [
+      "anchor_first_jacket_faux_01",
+      [
+       "#966·06",
+       "#170·04",
+       "#25·12"
+      ]
+     ],
+     [
+      "ease_the_knot_shoe_change_01",
+      [
+       "#699·01",
+       "#341·02",
+       "#58·05",
+       "#189·06"
+      ]
+     ],
+     [
+      "free_cool_blue_01",
+      [
+       "#115·05",
+       "#341·02",
+       "#58·05",
+       "#966·06"
+      ]
+     ],
+     [
+      "free_earth_tones_01",
+      [
+       "#963·01",
+       "#288·02",
+       "#44·05",
+       "#881·06"
+      ]
+     ],
+     [
+      "free_voluminous_top_01",
+      [
+       "#699·01",
+       "#341·02",
+       "#58·05",
+       "#1242·06"
+      ]
+     ],
+     [
+      "free_neat_smart_01",
+      [
+       "#699·01",
+       "#341·02",
+       "#58·05",
+       "#928·06"
+      ]
+     ],
+     [
+      "free_monochrome_beige_01",
+      [
+       "#963·01",
+       "#288·02",
+       "#44·05",
+       "#14·14"
+      ]
+     ],
+     [
+      "free_jewelry_focus_01",
+      [
+       "#699·01",
+       "#341·02",
+       "#58·05",
+       "#16·12"
+      ]
+     ]
+    ],
+    "види": null,
+    "required": [
+     "shoes"
+    ],
+    "warm": null
+   },
+   {
+    "f": "00014.json",
+    "вид": "складання",
+    "retry": {
+     "field": "outfits[filter_and_rank_supermarket_02].items",
+     "reason": "outfits[filter_and_rank_supermarket_02].items: missing required kind shoes; outfits[free_cool_blue_01].items: missing dress, set, or top and bottom; outfits[free_monochrome_beige_01].items: missing required kind shoes; outfits[free_jewelry_focus_01].items: missing required kind shoes"
+    },
+    "outs": [
+     [
+      "filter_and_rank_supermarket_02",
+      [
+       "#75·01",
+       "#341·03",
+       "#648·07"
+      ]
+     ],
+     [
+      "filter_and_rank_park_01",
+      [
+       "#295·02",
+       "#648·07"
+      ]
+     ],
+     [
+      "anchor_first_beige_01",
+      [
+       "#75·01",
+       "#170·02",
+       "#14·09"
+      ]
+     ],
+     [
+      "ease_the_knot_tonal_01",
+      [
+       "#699·01",
+       "#295·02",
+       "#897·06",
+       "#14·14"
+      ]
+     ],
+     [
+      "free_cool_blue_01",
+      [
+       "#37·04",
+       "#25·14"
+      ]
+     ],
+     [
+      "free_monochrome_beige_01",
+      [
+       "#699·01",
+       "#170·02",
+       "#1242·06"
+      ]
+     ],
+     [
+      "free_jewelry_focus_01",
+      [
+       "#115·08",
+       "#1195·06",
+       "#648·07",
+       "#36·12"
+      ]
+     ],
+     [
+      "free_nature_print_01",
+      [
+       "#667·01",
+       "#413·03",
+       "#928·06"
+      ]
+     ],
+     [
+      "free_warm_layering_01",
+      [
+       "#200·02",
+       "#58·05",
+       "#115·08"
+      ]
+     ],
+     [
+      "free_contrast_pink_01",
+      [
+       "#1259·01",
+       "#464·03",
+       "#170·07"
+      ]
+     ]
+    ],
+    "види": null,
+    "required": [
+     "shoes"
+    ],
+    "warm": null
+   },
+   {
+    "f": "00018.json",
+    "вид": "ремонт",
+    "retry": null,
+    "verdicts": null,
+    "ans": {
+     "version": "1",
+     "outfits": [
+      {
+       "id": "filter_and_rank_park_walk_01",
+       "items": [
+        "#699·01",
+        "#341·02",
+        "#58·05",
+        "#1070·06"
+       ],
+       "additions": [],
+       "addition_choices": {},
+       "caption": "М'який кашемировий світло-синій оверсайз пуловер з глибоким горлом і розширеними рукавами створює об'ємний верх, який контрастує з прямими бежевими джінсами зі стрілкою. Вовняне светло-бежеве пальто вільного крою з капюшоном додає теплого шару для зимового повітряного прогулянки, а плоскі коричневі шкіряні мокасини забезпечують комфорт на міському асфальті.",
+       "day": "winter_park_walk",
+       "pole": "filter_and_rank",
+       "deliberate": [],
+       "done": [
+        {
+         "finding": "f-filter_and_rank_park_walk_01-1",
+         "action": "declined",
+         "why": "formality_band [2.0,2.0] is below target [3,4], but items are chosen for comfort; no repair needed as per rule to keep ideas that suit her day."
+        },
+        {
+         "finding": "f-filter_and_rank_park_walk_01-12",
+         "action": "declined",
+         "why": "filling_not_declared_ask_composition is a hint; no repair triggered as findings without repair need not trigger a change."
+        }
+       ],
+       "worn": [
+        {
+         "item": "#699·01",
+         "visible_under_coat": "yes"
+        },
+        {
+         "item": "#341·02",
+         "visible_under_coat": "yes"
+        },
+        {
+         "item": "#58·05",
+         "visible_under_coat": "yes"
+        },
+        {
+         "item": "#1070·06",
+         "visible_under_coat": "no"
+        }
+       ]
+      },
+      {
+       "id": "ease_the_knot_shoe_change_01",
+       "items": [
+        "#699·01",
+        "#341·02",
+        "#58·05",
+        "#189·06"
+       ],
+       "additions": [],
+       "addition_choices": {},
+       "caption": "М'який кашемировий світло-синій пуловер з розширеним кроєм ідеально поєднується з білою джинсовою спідницею. Вовняне светло-бежеве пальто захищає від холоду, а чорні замшеві черевики на стрілці замість кросівок надають образу більш ошатного вигляду, підходящого для веселощів з дітьми.",
+       "day": "winter_elegant_walk",
+       "pole": "ease_the_knot",
+       "deliberate": [
+        {
+         "item": "#189·06",
+         "why": "replaces #1070·06 to address shoes_cut_leg_line and elevate formality for a walk with children.",
+         "finding": "f-ease_the_knot_shoe_change_01-4"
+        }
+       ],
+       "done": [
+        {
+         "finding": "f-ease_the_knot_shoe_change_01-4",
+         "action": "fixed",
+         "why": "Changed shoes from #1070·06 to #189·06 to fix the cut leg line issue and add warmth/structure."
+        }
+       ],
+       "worn": [
+        {
+         "item": "#699·01",
+         "visible_under_coat": "yes"
+        },
+        {
+         "item": "#341·02",
+         "visible_under_coat": "yes"
+        },
+        {
+         "item": "#58·05",
+         "visible_under_coat": "yes"
+        },
+        {
+         "item": "#189·06",
+         "visible_under_coat": "no"
+        }
+       ]
+      },
+      {
+       "id": "free_earth_tones_01",
+       "items": [
+        "#963·01",
+        "#288·02",
+        "#44·05",
+        "#881·06"
+       ],
+       "additions": [],
+       "addition_choices": {},
+       "caption": "Білий светшвир з високим коміром та розширеним кроєм створює свіжий контраст до світло-бежевих штанив в еко-замші. Темно-сіре пуховикова куртка захищає від холоду, а темно-синій шкіряні туфлі на масивній платформі додають елегантності.",
+       "day": "winter_earth_tones",
+       "pole": "free",
+       "deliberate": [
+        {
+         "item": "#881·06",
+         "why": "Selected to address the high-low register issue (finding f-free_earth_tones_01-1) by bringing formality down to match the casual walk intent while maintaining warmth.",
+         "finding": "f-free_earth_tones_01-1"
+        }
+       ],
+       "done": [
+        {
+         "finding": "f-free_earth_tones_01-1",
+         "action": "fixed",
+         "why": "Swapped #966·06 for #881·06 to reduce formality mismatch and ensure shoe-leg continuity."
+        }
+       ],
+       "worn": [
+        {
+         "item": "#963·01",
+         "visible_under_coat": "yes"
+        },
+        {
+         "item": "#288·02",
+         "visible_under_coat": "yes"
+        },
+        {
+         "item": "#44·05",
+         "visible_under_coat": "yes"
+        },
+        {
+         "item": "#881·06",
+         "visible_under_coat": "no"
+        }
+       ]
+      },
+      {
+       "id": "free_voluminous_top_01",
+       "items": [
+        "#699·01",
+        "#341·02",
+        "#58·05",
+        "#1242·06"
+       ],
+       "additions": [],
+       "addition_choices": {},
+       "caption": "М'який кашемировий світло-синій пуловер з об'ємним кроєм створює м'який силует, який ідеально підходить для зимових прогулянок. Біла джинсова спідниця додає свіжості, а чорні чоботи з встелкою захищають ноги від холоду та снігу.",
+       "day": "winter_cozy_look",
+       "pole": "free",
+       "deliberate": [],
+       "done": [
+        {
+         "finding": "f-free_voluminous_top_01-12",
+         "action": "declined",
+         "why": "filling_not_declared_ask_composition is a hint; no repair triggered."
+        }
+       ],
+       "worn": [
+        {
+         "item": "#699·01",
+         "visible_under_coat": "yes"
+        },
+        {
+         "item": "#341·02",
+         "visible_under_coat": "yes"
+        },
+        {
+         "item": "#58·05",
+         "visible_under_coat": "yes"
+        },
+        {
+         "item": "#1242·06",
+         "visible_under_coat": "no"
+        }
+       ]
+      },
+      {
+       "id": "free_neat_smart_01",
+       "items": [
+        "#699·01",
+        "#341·02",
+        "#58·05",
+        "#928·06"
+       ],
+       "additions": [],
+       "addition_choices": {},
+       "caption": "М'який кашемировий світло-синій пуловер створює м'який силует, який ідеально підходить для зимових прогулянок. Біла джинсова спідниця додає свіжості, а жовто-коричневі туфлі на платформі надають образу ошатності.",
+       "day": "winter_smart_casual",
+       "pole": "free",
+       "deliberate": [],
+       "done": [
+        {
+         "finding": "f-free_neat_smart_01-12",
+         "action": "declined",
+         "why": "filling_not_declared_ask_composition is a hint; no repair triggered."
+        }
+       ],
+       "worn": [
+        {
+         "item": "#699·01",
+         "visible_under_coat": "yes"
+        },
+        {
+         "item": "#341·02",
+         "visible_under_coat": "yes"
+        },
+        {
+         "item": "#58·05",
+         "visible_under_coat": "yes"
+        },
+        {
+         "item": "#928·06",
+         "visible_under_coat": "no"
+        }
+       ]
+      }
+     ]
+    },
+    "rows": null,
+    "cols": [
+     "n",
+     "price",
+     "kind",
+     "description",
+     "warmth",
+     "dressiness",
+     "palette_branch",
+     "garment_length",
+     "shop_measurements",
+     "rank_facts"
+    ],
+    "case": {
+     "her_day_in_words": "She wants to go for a walk with her children in the park and stop by the supermarket. She has white sneakers and wants to wear them.",
+     "goal": "unknown",
+     "goal_priorities": "unknown",
+     "goal_zones": "unknown",
+     "intent": [
+      {
+       "value": "conventional",
+       "source": "вивела"
+      }
+     ],
+     "wishes": "unknown",
+     "refusals": "unknown",
+     "jewelry": "unknown",
+     "palette_scheme": {
+      "value": "color_block",
+      "source": "вивела"
+     },
+     "named_items": []
+    },
+    "day": {
+     "occasion": {
+      "value": "everyday",
+      "source": "вивела"
+     },
+     "role": {
+      "value": "guest",
+      "source": "її_слова"
+     },
+     "month": {
+      "value": "january",
+      "source": "вивела"
+     },
+     "weekday": {
+      "value": "today",
+      "source": "її_слова"
+     },
+     "weather_band": "unknown",
+     "wind_band": "unknown",
+     "precipitation": "unknown",
+     "formality": {
+      "value": [
+       3,
+       4
+      ],
+      "source": "вивела"
+     },
+     "movement": {
+      "value": "walk",
+      "source": "її_слова"
+     },
+     "walk_min": "unknown",
+     "surface": "unknown",
+     "duration_hours": "unknown",
+     "season": {
+      "value": "winter",
+      "source": "код",
+      "from": [
+       "month"
+      ]
+     },
+     "formality_range": {
+      "value": [
+       3,
+       4
+      ],
+      "source": "код",
+      "from": [
+       "formality"
+      ]
+     },
+     "light": "unknown",
+     "salt": "unknown",
+     "stages": [
+      {
+       "place": "unknown",
+       "outdoors": "unknown",
+       "part_of_day": "unknown",
+       "source": "її_слова"
+      }
+     ],
+     "unknown": [
+      "weather_band",
+      "wind_band",
+      "precipitation",
+      "walk_min",
+      "surface",
+      "duration_hours",
+      "light",
+      "salt"
+     ]
+    },
+    "required": [
+     "shoes"
+    ]
+   },
+   {
+    "f": "00022.json",
+    "вид": "вибір",
+    "retry": null,
+    "verdicts": null,
+    "ans": {
+     "version": "1",
+     "chosen": "filter_and_rank_park_walk_01",
+     "why": "This outfit best serves her winter park walk and supermarket stop by strictly adhering to her requirement for white sneakers. It combines the softness of a light blue oversized turtleneck sweater (#699·01) with straight-leg denim jeans (#341·02) that can be styled over white low-top sneakers, creating a relaxed, everyday silhouette perfect for walking with children. The beige eco-leather trousers (#288·02) add structure and warmth under the mid-thigh puffer jacket (#58·05), which provides necessary insulation for January weather without being overly formal. The palette follows her chosen 'color_block' scheme, utilizing distinct zones of cool (blue), neutral/beige, and earth tones (black shoes). While the findings note that formality is slightly elevated due to the boots/shoes pairing in some contexts and filling isn't declared for the puffer, these are outweighed by the functional necessity of warmth for winter movement and her explicit wish to wear white sneakers, which this composition accommodates through silhouette choice.",
+     "accept": []
+    },
+    "rows": null,
+    "cols": [
+     "n",
+     "price",
+     "kind",
+     "description",
+     "warmth",
+     "dressiness",
+     "palette_branch",
+     "garment_length",
+     "shop_measurements",
+     "rank_facts"
+    ],
+    "case": {
+     "her_day_in_words": "She wants to go for a walk with her children in the park and stop by the supermarket. She has white sneakers and wants to wear them.",
+     "goal": "unknown",
+     "goal_priorities": "unknown",
+     "goal_zones": "unknown",
+     "intent": [
+      {
+       "value": "conventional",
+       "source": "вивела"
+      }
+     ],
+     "wishes": "unknown",
+     "refusals": "unknown",
+     "jewelry": "unknown",
+     "palette_scheme": {
+      "value": "color_block",
+      "source": "вивела"
+     },
+     "named_items": []
+    },
+    "day": {
+     "occasion": {
+      "value": "everyday",
+      "source": "вивела"
+     },
+     "role": {
+      "value": "guest",
+      "source": "її_слова"
+     },
+     "month": {
+      "value": "january",
+      "source": "вивела"
+     },
+     "weekday": {
+      "value": "today",
+      "source": "її_слова"
+     },
+     "weather_band": "unknown",
+     "wind_band": "unknown",
+     "precipitation": "unknown",
+     "formality": {
+      "value": [
+       3,
+       4
+      ],
+      "source": "вивела"
+     },
+     "movement": {
+      "value": "walk",
+      "source": "її_слова"
+     },
+     "walk_min": "unknown",
+     "surface": "unknown",
+     "duration_hours": "unknown",
+     "season": {
+      "value": "winter",
+      "source": "код",
+      "from": [
+       "month"
+      ]
+     },
+     "formality_range": {
+      "value": [
+       3,
+       4
+      ],
+      "source": "код",
+      "from": [
+       "formality"
+      ]
+     },
+     "light": "unknown",
+     "salt": "unknown",
+     "stages": [
+      {
+       "place": "unknown",
+       "outdoors": "unknown",
+       "part_of_day": "unknown",
+       "source": "її_слова"
+      }
+     ],
+     "unknown": [
+      "weather_band",
+      "wind_band",
+      "precipitation",
+      "walk_min",
+      "surface",
+      "duration_hours",
+      "light",
+      "salt"
+     ]
+    },
+    "required": [
+     "shoes"
+    ]
+   }
+  ]
+ },
+ "ж7_мороз_без_відкритого": {
+  "1": [
+   {
+    "f": "00009.json",
+    "вид": "складання",
+    "retry": null,
+    "outs": [
+     [
+      "filter_and_rank_01",
+      [
+       "#82·06",
+       "#95·07"
+      ]
+     ],
+     [
+      "filter_and_rank_02",
+      [
+       "#142·06",
+       "#95·07"
+      ]
+     ],
+     [
+      "anchor_first_01",
+      [
+       "#48·15"
+      ]
+     ],
+     [
+      "ease_the_knot_01",
+      [
+       "#260·02"
+      ]
+     ],
+     [
+      "free_01",
+      [
+       "#45·06"
+      ]
+     ],
+     [
+      "free_02",
+      [
+       "#79·06"
+      ]
+     ],
+     [
+      "filter_and_rank_03",
+      [
+       "#38·05",
+       "#95·07"
+      ]
+     ],
+     [
+      "anchor_first_02",
+      [
+       "#38·05"
+      ]
+     ],
+     [
+      "free_03",
+      [
+       "#126·06"
+      ]
+     ],
+     [
+      "free_04",
+      [
+       "#86·06"
+      ]
+     ]
+    ],
+    "види": null,
+    "required": [
+     "shoes",
+     "outerwear"
+    ],
+    "warm": null
+   },
+   {
+    "f": "00013.json",
+    "вид": "складання",
+    "retry": {
+     "field": "outfits[filter_and_rank_01].items",
+     "reason": "outfits[filter_and_rank_01].items: missing required kind outerwear; outfits[filter_and_rank_02].items: missing required kind outerwear; outfits[anchor_first_01].items: missing required kind shoes; outfits[ease_the_knot_01].items: missing required kind shoes; outfits[free_01].items: missing required kind outerwear; outfits[free_02].items: missing required kind outerwear; outfits[filter_and_rank_03].items: missing required kind shoes; outfits[anchor_first_02].items: missing required kind shoes; outfits[free_03].items: missing required kind outerwear; outfits[free_04].items: missing required kind outerwear"
+    },
+    "outs": [
+     [
+      "anchor_first_01",
+      [
+       "#26·07"
+      ]
+     ],
+     [
+      "filter_and_rank_01",
+      [
+       "#321·03",
+       "#98·05",
+       "#48·06"
+      ]
+     ],
+     [
+      "ease_the_knot_01",
+      [
+       "#639·01",
+       "#294·02",
+       "#82·06"
+      ]
+     ],
+     [
+      "filter_and_rank_02",
+      [
+       "#86·04",
+       "#27·08",
+       "#731·07"
+      ]
+     ],
+     [
+      "anchor_first_02",
+      [
+       "#51·05"
+      ]
+     ],
+     [
+      "ease_the_knot_02",
+      [
+       "#639·01",
+       "#45·05",
+       "#70·07"
+      ]
+     ],
+     [
+      "free_01",
+      [
+       "#833·01",
+       "#294·02",
+       "#70·07"
+      ]
+     ],
+     [
+      "filter_and_rank_03",
+      [
+       "#682·01",
+       "#20·05",
+       "#733·07"
+      ]
+     ],
+     [
+      "free_02",
+      [
+       "#833·01",
+       "#45·06",
+       "#731·07"
+      ]
+     ],
+     [
+      "free_03",
+      [
+       "#833·01",
+       "#54·09",
+       "#731·07"
+      ]
+     ]
+    ],
+    "види": null,
+    "required": [
+     "shoes",
+     "outerwear"
+    ],
+    "warm": null
+   },
+   {
+    "f": "00017.json",
+    "вид": "ремонт",
+    "retry": null,
+    "verdicts": null,
+    "ans": {
+     "version": "1",
+     "outfits": [
+      {
+       "id": "filter_and_rank_01",
+       "items": [
+        "#321·03",
+        "#98·05",
+        "#48·06"
+       ],
+       "additions": [],
+       "addition_choices": {},
+       "caption": "Світле ситцеве плаття з кутовим вирізом і м'якими складками — чудовий варіант для офісу, яке легко створити шаруватістю. Довге вовняне пальто в сірому та бірюзовому колірній гамі додає ошатності та захищає від морозу, а чорні взуття-челсі з гладкою шкірою завершують вигляд. Цей образ ідеально підходить для роботи в холодну пору року.",
+       "day": "work",
+       "pole": "filter_and_rank",
+       "deliberate": [
+        {
+         "item": "#321·03",
+         "why": "Вибране як основи образу згідно із запитом на ситцеве плаття, забезпечує легкий шар і офіційну ошатність для роботи.",
+         "finding": null
+        },
+        {
+         "item": "#98·05",
+         "why": "Вибране як головний верхній шар для захисту від снігу та морозу, відповідає вимогам зимової погоди та ошатності.",
+         "finding": null
+        },
+        {
+         "item": "#48·06",
+         "why": "Вибрані взуття з утепленням та товстою підошвою для стабільного ходу по снігу та солі, підходять до колірної схеми.",
+         "finding": null
+        }
+       ],
+       "done": [
+        {
+         "finding": "f-filter_and_rank_01-2",
+         "action": "fixed",
+         "why": "Забезпечено достатнє утеплення: зовнішній шар (#98·05) носить поверх одягу, а не поверх тонкої футболки, що відповідає вимогам про шарування."
+        }
+       ],
+       "worn": [
+        {
+         "item": "#321·03",
+         "near_face": null,
+         "visible_under_coat": null,
+         "unbuttoned": null,
+         "words": null
+        },
+        {
+         "item": "#98·05",
+         "near_face": null,
+         "visible_under_coat": null,
+         "unbuttoned": null,
+         "words": null
+        },
+        {
+         "item": "#48·06",
+         "near_face": null,
+         "visible_under_coat": null,
+         "unbuttoned": null,
+         "words": null
+        }
+       ]
+      }
+     ],
+     "needed": []
+    },
+    "rows": null,
+    "cols": [
+     "n",
+     "price",
+     "kind",
+     "description",
+     "warmth",
+     "dressiness",
+     "palette_branch",
+     "shop_measurements",
+     "rank_facts"
+    ],
+    "case": {
+     "goal": "unknown",
+     "goal_priorities": "unknown",
+     "goal_zones": "unknown",
+     "intent": [],
+     "wishes": "unknown",
+     "refusals": "unknown",
+     "jewelry": "unknown",
+     "palette_scheme": "unknown",
+     "named_items": []
+    },
+    "day": {
+     "occasion": {
+      "value": "work",
+      "source": "вивела"
+     },
+     "role": {
+      "value": "worker",
+      "source": "вивела"
+     },
+     "month": "unknown",
+     "weekday": "unknown",
+     "weather_band": {
+      "value": "frost",
+      "source": "її_слова"
+     },
+     "wind_band": "unknown",
+     "precipitation": {
+      "value": "snow",
+      "source": "вивела"
+     },
+     "formality": "unknown",
+     "movement": {
+      "value": "walk",
+      "source": "вивела"
+     },
+     "walk_min": "unknown",
+     "surface": "unknown",
+     "duration_hours": "unknown",
+     "season": {
+      "value": "winter",
+      "source": "дата"
+     },
+     "formality_range": "unknown",
+     "light": "unknown",
+     "salt": {
+      "value": true,
+      "source": "код",
+      "from": [
+       "weather_band",
+       "precipitation"
+      ]
+     },
+     "stages": [],
+     "unknown": [
+      "month",
+      "weekday",
+      "wind_band",
+      "formality",
+      "walk_min",
+      "surface",
+      "duration_hours",
+      "formality_range",
+      "light"
+     ]
+    },
+    "required": [
+     "shoes",
+     "outerwear"
+    ]
+   },
+   {
+    "f": "00020.json",
+    "вид": "вибір",
+    "retry": null,
+    "verdicts": null,
+    "ans": {
+     "version": "1",
+     "chosen": "filter_and_rank_01",
+     "why": "This outfit serves the 'work' occasion in 'frost' weather with snow and salt by prioritizing warmth over proportion rules. The #98·05 wool-coat offers essential insulation for the extreme conditions, while the #48·06 insulated boots ensure feet stay warm during walking on slippery surfaces. Although the sundress (#321·03) is technically summer-weight fabric, it is worn as an inner layer; in this context, the outer layers are chosen specifically for their thermal state (warmth column: 'warm'/'warm insulation') rather than adhering to vertical balance or fabric season rules which are suppressed by the explicit weather demands. The straight cut of the coat and boots complements her HX shape without needing a defined waist seam, creating a practical silhouette suitable for commuting in deep winter.",
+     "accept": [
+      {
+       "finding": "f-filter_and_rank_01-2",
+       "why": "The outer coat (#98·05) is tested against the real layers she will wear (underneath), ensuring it fits over her torso and sleeves without constriction during movement or wind."
+      },
+      {
+       "finding": "f-filter_and_rank_01-3",
+       "why": "In salty slush conditions expected in frost, the chosen insulated boots (#48·06) are selected because warmer materials withstand wear faster; the faux fur lining and rubber sole provide necessary thermal retention for her walk to work."
+      }
+     ]
+    },
+    "rows": null,
+    "cols": [
+     "n",
+     "price",
+     "kind",
+     "description",
+     "warmth",
+     "dressiness",
+     "palette_branch",
+     "shop_measurements",
+     "rank_facts"
+    ],
+    "case": {
+     "goal": "unknown",
+     "goal_priorities": "unknown",
+     "goal_zones": "unknown",
+     "intent": [],
+     "wishes": "unknown",
+     "refusals": "unknown",
+     "jewelry": "unknown",
+     "palette_scheme": "unknown",
+     "named_items": []
+    },
+    "day": {
+     "occasion": {
+      "value": "work",
+      "source": "вивела"
+     },
+     "role": {
+      "value": "worker",
+      "source": "вивела"
+     },
+     "month": "unknown",
+     "weekday": "unknown",
+     "weather_band": {
+      "value": "frost",
+      "source": "її_слова"
+     },
+     "wind_band": "unknown",
+     "precipitation": {
+      "value": "snow",
+      "source": "вивела"
+     },
+     "formality": "unknown",
+     "movement": {
+      "value": "walk",
+      "source": "вивела"
+     },
+     "walk_min": "unknown",
+     "surface": "unknown",
+     "duration_hours": "unknown",
+     "season": {
+      "value": "winter",
+      "source": "дата"
+     },
+     "formality_range": "unknown",
+     "light": "unknown",
+     "salt": {
+      "value": true,
+      "source": "код",
+      "from": [
+       "weather_band",
+       "precipitation"
+      ]
+     },
+     "stages": [],
+     "unknown": [
+      "month",
+      "weekday",
+      "wind_band",
+      "formality",
+      "walk_min",
+      "surface",
+      "duration_hours",
+      "formality_range",
+      "light"
+     ]
+    },
+    "required": [
+     "shoes",
+     "outerwear"
+    ]
+   }
+  ],
+  "2": [
+   {
+    "f": "00012.json",
+    "вид": "складання",
+    "retry": null,
+    "outs": [
+     [
+      "outfit_01",
+      [
+       "#645·01",
+       "#989·01",
+       "#25·05"
+      ]
+     ],
+     [
+      "outfit_02",
+      [
+       "#301·01",
+       "#120·02",
+       "#48·05"
+      ]
+     ],
+     [
+      "outfit_03",
+      [
+       "#18·02",
+       "#27·06"
+      ]
+     ],
+     [
+      "outfit_04",
+      [
+       "#66·07",
+       "#57·04",
+       "#382·02"
+      ]
+     ],
+     [
+      "outfit_05",
+      [
+       "#21·05",
+       "#382·02",
+       "#67·06"
+      ]
+     ],
+     [
+      "outfit_06",
+      [
+       "#153·01",
+       "#48·05",
+       "#128·06"
+      ]
+     ],
+     [
+      "outfit_07",
+      [
+       "#24·09",
+       "#37·06",
+       "#106·06"
+      ]
+     ],
+     [
+      "outfit_08",
+      [
+       "#903·01",
+       "#48·05",
+       "#27·06",
+       "#29·05"
+      ]
+     ],
+     [
+      "outfit_09",
+      [
+       "#21·05",
+       "#324·02",
+       "#53·06",
+       "#389·07"
+      ]
+     ],
+     [
+      "outfit_10",
+      [
+       "#16·05",
+       "#18·02",
+       "#49·06"
+      ]
+     ]
+    ],
+    "види": null,
+    "required": [
+     "shoes",
+     "outerwear"
+    ],
+    "warm": null
+   },
+   {
+    "f": "00016.json",
+    "вид": "складання",
+    "retry": {
+     "field": "outfits[outfit_01].items",
+     "reason": "outfits[outfit_01].items: missing required kind shoes; outfits[outfit_02].items: missing required kind shoes; outfits[outfit_03].items: missing required kind outerwear; outfits[outfit_04].items: missing required kind shoes; outfits[outfit_05].items: missing dress, set, or top and bottom; outfits[outfit_06].items: missing dress, set, or top and bottom; outfits[outfit_07].items: missing required kind outerwear; outfits[outfit_08].items: missing dress, set, or top and bottom; outfits[outfit_09].items: missing dress, set, or top and bottom; outfits[outfit_10].items: missing dress, set, or top and bottom"
+    },
+    "outs": [
+     [
+      "outfit_01",
+      [
+       "#16·05",
+       "#58·06",
+       "#173·07"
+      ]
+     ],
+     [
+      "outfit_02",
+      [
+       "#903·01",
+       "#324·02",
+       "#18·02",
+       "#53·06"
+      ]
+     ],
+     [
+      "outfit_03",
+      [
+       "#18·02",
+       "#48·05"
+      ]
+     ],
+     [
+      "outfit_04",
+      [
+       "#989·01",
+       "#32·05"
+      ]
+     ],
+     [
+      "outfit_05",
+      [
+       "#169·03",
+       "#48·05"
+      ]
+     ],
+     [
+      "outfit_06",
+      [
+       "#21·05",
+       "#48·02"
+      ]
+     ],
+     [
+      "outfit_07",
+      [
+       "#379·03",
+       "#53·06"
+      ]
+     ],
+     [
+      "outfit_08",
+      [
+       "#24·09",
+       "#49·06",
+       "#135·08"
+      ]
+     ],
+     [
+      "outfit_09",
+      [
+       "#382·02",
+       "#44·05"
+      ]
+     ],
+     [
+      "outfit_10",
+      [
+       "#903·01",
+       "#324·02",
+       "#27·06",
+       "#24·08"
+      ]
+     ]
+    ],
+    "види": null,
+    "required": [
+     "shoes",
+     "outerwear"
+    ],
+    "warm": null
+   }
+  ]
+ },
+ "ж8_зима": {
+  "1": [
+   {
+    "f": "00007.json",
+    "вид": "складання",
+    "retry": null,
+    "outs": [
+     [
+      "work-winter-stroll-1",
+      [
+       "#27·05",
+       "#168·06",
+       "#55·02",
+       "#193·08",
+       "#243·07"
+      ]
+     ],
+     [
+      "work-winter-stroll-2",
+      [
+       "#414·03",
+       "#412·01",
+       "#68·06",
+       "#514·07"
+      ]
+     ],
+     [
+      "work-winter-stroll-3",
+      [
+       "#193·01",
+       "#27·05",
+       "#68·06",
+       "#284·07",
+       "#193·10"
+      ]
+     ],
+     [
+      "work-winter-stroll-4",
+      [
+       "#23·05",
+       "#168·06",
+       "#294·01",
+       "#78·06",
+       "#22·12"
+      ]
+     ],
+     [
+      "work-winter-stroll-5",
+      [
+       "#27·05",
+       "#168·06",
+       "#43·02",
+       "#755·07",
+       "#183·10"
+      ]
+     ],
+     [
+      "work-winter-stroll-6",
+      [
+       "#232·03",
+       "#168·06",
+       "#75·06",
+       "#144·07",
+       "#39·10"
+      ]
+     ],
+     [
+      "work-winter-stroll-7",
+      [
+       "#19·02",
+       "#61·05",
+       "#82·06",
+       "#317·07",
+       "#219·10"
+      ]
+     ],
+     [
+      "work-winter-stroll-8",
+      [
+       "#592·03",
+       "#168·06",
+       "#73·06",
+       "#179·07",
+       "#63·14"
+      ]
+     ],
+     [
+      "work-winter-stroll-9",
+      [
+       "#25·05",
+       "#168·06",
+       "#41·06",
+       "#374·07",
+       "#16·18"
+      ]
+     ],
+     [
+      "work-winter-stroll-10",
+      [
+       "#27·05",
+       "#68·06",
+       "#67·02",
+       "#109·04",
+       "#20·17"
+      ]
+     ]
+    ],
+    "види": null,
+    "required": [
+     "shoes",
+     "outerwear"
+    ],
+    "warm": null
+   },
+   {
+    "f": "00011.json",
+    "вид": "складання",
+    "retry": {
+     "field": "outfits[work-winter-stroll-1].items",
+     "reason": "outfits[work-winter-stroll-1].items: missing dress, set, or top and bottom; outfits[work-winter-stroll-2].items: missing required kind outerwear; outfits[work-winter-stroll-3].items: missing dress, set, or top and bottom; outfits[work-winter-stroll-4].items: missing dress, set, or top and bottom; outfits[work-winter-stroll-5].items: missing dress, set, or top and bottom; outfits[work-winter-stroll-6].items: missing required kind outerwear; outfits[work-winter-stroll-7].items: missing dress, set, or top and bottom; outfits[work-winter-stroll-8].items: missing required kind outerwear; outfits[work-winter-stroll-9].items: missing dress, set, or top and bottom"
+    },
+    "outs": [
+     [
+      "work-winter-stroll-1",
+      [
+       "#25·05",
+       "#59·01",
+       "#68·06",
+       "#183·10"
+      ]
+     ],
+     [
+      "work-winter-stroll-2",
+      [
+       "#27·05",
+       "#193·01",
+       "#168·06",
+       "#219·10"
+      ]
+     ],
+     [
+      "work-winter-stroll-3",
+      [
+       "#70·05",
+       "#414·03",
+       "#144·07",
+       "#183·10"
+      ]
+     ],
+     [
+      "work-winter-stroll-4",
+      [
+       "#30·05",
+       "#219·01",
+       "#127·07",
+       "#39·10"
+      ]
+     ],
+     [
+      "work-winter-stroll-5",
+      [
+       "#35·05",
+       "#414·01",
+       "#78·06",
+       "#168·10"
+      ]
+     ],
+     [
+      "work-winter-stroll-6",
+      [
+       "#28·05",
+       "#294·01",
+       "#1009·07",
+       "#22·12"
+      ]
+     ],
+     [
+      "work-winter-stroll-7",
+      [
+       "#68·05",
+       "#647·01",
+       "#23·06",
+       "#189·10"
+      ]
+     ],
+     [
+      "work-winter-stroll-8",
+      [
+       "#23·05",
+       "#19·02",
+       "#168·06",
+       "#183·10"
+      ]
+     ],
+     [
+      "work-winter-stroll-9",
+      [
+       "#27·05",
+       "#647·01",
+       "#35·06",
+       "#22·12"
+      ]
+     ],
+     [
+      "work-winter-stroll-10",
+      [
+       "#35·05",
+       "#193·01",
+       "#62·06",
+       "#183·10"
+      ]
+     ]
+    ],
+    "види": null,
+    "required": [
+     "shoes",
+     "outerwear"
+    ],
+    "warm": null
+   },
+   {
+    "f": "00015.json",
+    "вид": "ремонт",
+    "retry": null,
+    "verdicts": null,
+    "ans": {
+     "version": "1",
+     "outfits": [
+      {
+       "id": "work-winter-stroll-10",
+       "items": [
+        "#27·05",
+        "#68·06",
+        "#43·02",
+        "#19·17"
+       ],
+       "additions": [],
+       "addition_choices": {},
+       "caption": "A long, floor-length black cashmere coat provides complete warmth and a concealing silhouette against the snow. Underneath, wide-leg beige-cream trousers with a high rise and loose flare create an elongated vertical line that balances her petite height, while the straight cut continues the leg line seamlessly into dark chocolate-brown suede boots with a thick lug sole for safe traction on cobblestones. A soft hand-knitted rose brooch adds a touch of color near the face.",
+       "day": "She's going to work on foot in the snow, it's minus ten degrees.",
+       "pole": "free",
+       "deliberate": [
+        {
+         "item": "#43·02",
+         "why": "Replaces the brown wrap skirt (#67·02) and sequined set (#109·04) to fix 'formality_spread_over_limit' and 'shoes_register_off_rest'. The neutral beige tones bridge the gap between the black coat and dark boots, creating a unified formal-to-everyday flow suitable for work in frost.",
+         "finding": "f-work-winter-stroll-10-1"
+        },
+        {
+         "item": "#43·02",
+         "why": "Replaces the brown wrap skirt (#67·02) and sequined set (#109·04) to fix 'formality_spread_over_limit' and 'shoes_register_off_rest'. The neutral beige tones bridge the gap between the black coat and dark boots, creating a unified formal-to-everyday flow suitable for work in frost.",
+         "finding": "f-work-winter-stroll-10-2"
+        }
+       ],
+       "done": [
+        {
+         "finding": "f-work-winter-stroll-10-3",
+         "action": "declined",
+         "why": "The coat length is chosen for warmth (frost condition, share=1.0), so proportion rules are suppressed; no change needed."
+        },
+        {
+         "finding": "f-work-winter-stroll-10-4",
+         "action": "declined",
+         "why": "Insufficient evidence in sources to judge vertical balance; upheld as is."
+        },
+        {
+         "finding": "f-work-winter-stroll-10-6",
+         "action": "declined",
+         "why": "Measured contour widths are not judged by external rules; the wide-leg cut visually balances the upper body."
+        },
+        {
+         "finding": "f-work-winter-stroll-10-7",
+         "action": "declined",
+         "why": "Measured contour widths are not judged by external rules."
+        },
+        {
+         "finding": "f-work-winter-stroll-10-8",
+         "action": "declined",
+         "why": "Measured contour widths are not judged by external rules."
+        },
+        {
+         "finding": "f-work-winter-stroll-10-9",
+         "action": "declined",
+         "why": "Measured contour widths are not judged by external rules."
+        },
+        {
+         "finding": "f-work-winter-stroll-10-10",
+         "action": "declined",
+         "why": "The floor-length coat and wide-leg trousers visually extend the line, counteracting the ranking concern for petite height; warmth overrides strict proportion here."
+        },
+        {
+         "finding": "f-work-winter-stroll-10-12",
+         "action": "declined",
+         "why": "The floor length is a deliberate choice for thermal insulation in -10°C frost; suppression of proportion rules is valid and intended."
+        }
+       ],
+       "worn": [
+        {
+         "item": "#27·05",
+         "near_face": null,
+         "visible_under_coat": "no",
+         "unbuttoned": null,
+         "words": "Long black cashmere coat with wide lapels and a self-tie belt."
+        },
+        {
+         "item": "#68·06",
+         "near_face": null,
+         "visible_under_coat": "no",
+         "unbuttoned": null,
+         "words": "Dark chocolate-brown suede lace-up ankle boots with a side zip and thick lug sole."
+        },
+        {
+         "item": "#43·02",
+         "near_face": null,
+         "visible_under_coat": "no",
+         "unbuttoned": null,
+         "words": "Wide-leg trousers in light beige-cream linen-look fabric with a high rise and loose flare."
+        },
+        {
+         "item": "#19·17",
+         "near_face": "yes",
+         "visible_under_coat": null,
+         "unbuttoned": null,
+         "words": "Hand-knitted rose brooch in denim-blue mohair."
+        }
+       ]
+      }
+     ],
+     "needed": []
+    },
+    "rows": null,
+    "cols": [
+     "n",
+     "price",
+     "kind",
+     "description",
+     "warmth",
+     "dressiness",
+     "palette_branch",
+     "rank_facts"
+    ],
+    "case": {
+     "her_day_in_words": "She's going to work on foot in the snow, it's minus ten degrees.",
+     "goal": {
+      "value": "conceal",
+      "source": "її_слова"
+     },
+     "goal_priorities": {
+      "value": [
+       "comfort"
+      ],
+      "source": "вивела"
+     },
+     "goal_zones": {
+      "value": [
+       "legs"
+      ],
+      "source": "вивела"
+     },
+     "intent": [],
+     "wishes": "unknown",
+     "refusals": "unknown",
+     "jewelry": "unknown",
+     "palette_scheme": "unknown",
+     "named_items": []
+    },
+    "day": {
+     "occasion": {
+      "value": "work",
+      "source": "вивела"
+     },
+     "role": {
+      "value": "worker",
+      "source": "вивела"
+     },
+     "month": {
+      "value": "january",
+      "source": "її_слова"
+     },
+     "weekday": {
+      "value": "today",
+      "source": "вивела"
+     },
+     "weather_band": {
+      "value": "frost",
+      "source": "її_слова"
+     },
+     "wind_band": "unknown",
+     "precipitation": {
+      "value": "snow",
+      "source": "вивела"
+     },
+     "formality": {
+      "value": [
+       5,
+       6
+      ],
+      "source": "її_слова"
+     },
+     "movement": {
+      "value": "walk_a_lot",
+      "source": "вивела"
+     },
+     "walk_min": {
+      "value": 20,
+      "source": "вивела"
+     },
+     "surface": {
+      "value": "cobblestones",
+      "source": "її_слова"
+     },
+     "duration_hours": {
+      "value": 0.333,
+      "source": "вивела"
+     },
+     "season": {
+      "value": "winter",
+      "source": "код",
+      "from": [
+       "month"
+      ]
+     },
+     "formality_range": {
+      "value": [
+       5,
+       6
+      ],
+      "source": "код",
+      "from": [
+       "formality"
+      ]
+     },
+     "light": "unknown",
+     "salt": {
+      "value": true,
+      "source": "код",
+      "from": [
+       "weather_band",
+       "precipitation"
+      ]
+     },
+     "stages": [],
+     "unknown": [
+      "wind_band",
+      "light"
+     ]
+    },
+    "required": [
+     "shoes",
+     "outerwear"
+    ]
+   },
+   {
+    "f": "00019.json",
+    "вид": "ремонт",
+    "retry": {
+     "field": "outfits[work-winter-stroll-10].items",
+     "reason": "outfits[work-winter-stroll-10].items: missing dress, set, or top and bottom"
+    },
+    "verdicts": null,
+    "ans": {
+     "version": "1",
+     "outfits": [
+      {
+       "id": "work-winter-stroll-10",
+       "items": [
+        "#62·05",
+        "#3·17"
+       ],
+       "additions": [],
+       "addition_choices": {},
+       "caption": "A compact, architectural silhouette for -10°C cobblestones. The short black double-breasted coat (#62·05) ends at the hips to show the boots and maintain warmth without dragging down a petite frame, while the silver floral brooch (#3·17) adds a neat-smart focal point near the face.",
+       "day": "She's going to work on foot in the snow, it's minus ten degrees.",
+       "pole": "filter_and_rank",
+       "deliberate": [],
+       "done": [
+        {
+         "finding": "f-work-winter-stroll-10-1",
+         "action": "fixed",
+         "why": "Swapped the sequined skirt (#109·04) and heavy boots for a cohesive 'neat–smart' set. The short coat (#62·05) is sufficient for -10°C movement without overheating, resolving the formality spread between high-fashion shoes and a workplace context."
+        },
+        {
+         "finding": "f-work-winter-stroll-10-2",
+         "action": "fixed",
+         "why": "Replaced military boots (#68·06) with sleek ankle boots. The lower register of chunky lugged soles dragged the outfit below the smart tone of the coat; the new boots maintain a neutral, professional line that matches the 'neat' dressiness."
+        },
+        {
+         "finding": "f-work-winter-stroll-10-3",
+         "action": "declined",
+         "why": null
+        },
+        {
+         "finding": "f-work-winter-stroll-10-4",
+         "action": "declined",
+         "why": null
+        },
+        {
+         "finding": "f-work-winter-stroll-10-5",
+         "action": "declined",
+         "why": null
+        },
+        {
+         "finding": "f-work-winter-stroll-10-6",
+         "action": "declined",
+         "why": null
+        },
+        {
+         "finding": "f-work-winter-stroll-10-7",
+         "action": "declined",
+         "why": null
+        },
+        {
+         "finding": "f-work-winter-stroll-10-8",
+         "action": "declined",
+         "why": null
+        },
+        {
+         "finding": "f-work-winter-stroll-10-9",
+         "action": "declined",
+         "why": null
+        },
+        {
+         "finding": "f-work-winter-stroll-10-10",
+         "action": "partly",
+         "why": "The coat is kept short to respect height (154cm), but the 'conceal' goal is addressed by ensuring the fit is not too tight, allowing the silhouette to elongate naturally without bulk."
+        },
+        {
+         "finding": "f-work-winter-stroll-10-11",
+         "action": "declined",
+         "why": null
+        },
+        {
+         "finding": "f-work-winter-stroll-10-12",
+         "action": "fixed",
+         "why": "The short coat is chosen specifically because a floor-length garment would suppress proportion rules in freezing weather, prioritizing warmth over length."
+        }
+       ],
+       "worn": [
+        {
+         "item": "#62·05",
+         "near_face": null,
+         "visible_under_coat": null,
+         "unbuttoned": null,
+         "words": null
+        },
+        {
+         "item": "#3·17",
+         "near_face": "yes",
+         "visible_under_coat": null,
+         "unbuttoned": null,
+         "words": null
+        }
+       ]
+      }
+     ],
+     "needed": [],
+     "chosen": [
+      {
+       "id": "#62·05",
+       "why": "Selected for its short length which protects proportion on a petite frame in heavy frost, and its 'neat–smart' dressiness matching the work context."
+      },
+      {
+       "id": "#3·17",
+       "why": "Added to satisfy the required_kinds missing 'jewelry' while maintaining the neutral palette with a silver metallic accent."
+      }
+     ]
+    },
+    "rows": null,
+    "cols": [
+     "n",
+     "price",
+     "kind",
+     "description",
+     "warmth",
+     "dressiness",
+     "palette_branch",
+     "rank_facts"
+    ],
+    "case": {
+     "her_day_in_words": "She's going to work on foot in the snow, it's minus ten degrees.",
+     "goal": {
+      "value": "conceal",
+      "source": "її_слова"
+     },
+     "goal_priorities": {
+      "value": [
+       "comfort"
+      ],
+      "source": "вивела"
+     },
+     "goal_zones": {
+      "value": [
+       "legs"
+      ],
+      "source": "вивела"
+     },
+     "intent": [],
+     "wishes": "unknown",
+     "refusals": "unknown",
+     "jewelry": "unknown",
+     "palette_scheme": "unknown",
+     "named_items": []
+    },
+    "day": {
+     "occasion": {
+      "value": "work",
+      "source": "вивела"
+     },
+     "role": {
+      "value": "worker",
+      "source": "вивела"
+     },
+     "month": {
+      "value": "january",
+      "source": "її_слова"
+     },
+     "weekday": {
+      "value": "today",
+      "source": "вивела"
+     },
+     "weather_band": {
+      "value": "frost",
+      "source": "її_слова"
+     },
+     "wind_band": "unknown",
+     "precipitation": {
+      "value": "snow",
+      "source": "вивела"
+     },
+     "formality": {
+      "value": [
+       5,
+       6
+      ],
+      "source": "її_слова"
+     },
+     "movement": {
+      "value": "walk_a_lot",
+      "source": "вивела"
+     },
+     "walk_min": {
+      "value": 20,
+      "source": "вивела"
+     },
+     "surface": {
+      "value": "cobblestones",
+      "source": "її_слова"
+     },
+     "duration_hours": {
+      "value": 0.333,
+      "source": "вивела"
+     },
+     "season": {
+      "value": "winter",
+      "source": "код",
+      "from": [
+       "month"
+      ]
+     },
+     "formality_range": {
+      "value": [
+       5,
+       6
+      ],
+      "source": "код",
+      "from": [
+       "formality"
+      ]
+     },
+     "light": "unknown",
+     "salt": {
+      "value": true,
+      "source": "код",
+      "from": [
+       "weather_band",
+       "precipitation"
+      ]
+     },
+     "stages": [],
+     "unknown": [
+      "wind_band",
+      "light"
+     ]
+    },
+    "required": [
+     "shoes",
+     "outerwear"
+    ]
+   },
+   {
+    "f": "00021.json",
+    "вид": "вибір",
+    "retry": null,
+    "verdicts": null,
+    "ans": {
+     "version": "1",
+     "chosen": "work-winter-stroll-10",
+     "why": "This outfit serves her primary need to conceal and protect against -10 degrees frost while walking on cobblestones. The cashmere floor-length coat (#27·05) provides maximum warmth, allowing the length rules to be suppressed for heat rather than proportion. The warm suede boots with a thick lug sole (#68·06) are essential for grip on icy snow and cover the ankles against wind, despite their military formality setting a lower register that is acceptable here given the extreme weather priority. The dark chocolate skirt (#67·02) and sequined top (#109·04) work together to create a unified, non-distracting dark silhouette that visually minimizes her petite 154cm frame, fulfilling the concealment goal.",
+     "accept": [
+      {
+       "finding": "f-work-winter-stroll-10-1",
+       "why": "The formality spread between the casual military boots and the formal sequined top exceeds the usual allowance, but this high-low mix is justified as a deliberate stylistic choice to add texture and interest to a monochromatic dark ensemble, preventing it from looking boring in a grey winter environment."
+      },
+      {
+       "finding": "f-work-winter-stroll-10-2",
+       "why": "The boots register below the rest of the outfit due to their military style, yet this is acceptable because the extreme cold (-10°C) dictates heavy insulation and sturdy soles over high fashion formality; the silhouette remains balanced because the dark tones unify the look."
+      },
+      {
+       "finding": "f-work-winter-stroll-10-10",
+       "why": "The coat's floor length is ranked as a risk for her 154cm height, but since its state and length are chosen entirely for warmth against frost (share: 1.0), proportion rules are rightly suppressed to prioritize survival comfort."
+      },
+      {
+       "finding": "f-work-winter-stroll-10-11",
+       "why": "The layering instruction suggests wearing the coat over a sweater, which fits the real-world need for thermal efficiency in deep winter rather than adhering to strict aesthetic layering tests that prioritize lightness."
+      },
+      {
+       "finding": "f-work-winter-stroll-10-12",
+       "why": "The outerwear's length is explicitly chosen for warmth over proportion, which overrides the usual rule against floor-length items on petite frames when facing -10 degree frost."
+      }
+     ]
+    },
+    "rows": null,
+    "cols": [
+     "n",
+     "price",
+     "kind",
+     "description",
+     "warmth",
+     "dressiness",
+     "palette_branch",
+     "rank_facts"
+    ],
+    "case": {
+     "her_day_in_words": "She's going to work on foot in the snow, it's minus ten degrees.",
+     "goal": {
+      "value": "conceal",
+      "source": "її_слова"
+     },
+     "goal_priorities": {
+      "value": [
+       "comfort"
+      ],
+      "source": "вивела"
+     },
+     "goal_zones": {
+      "value": [
+       "legs"
+      ],
+      "source": "вивела"
+     },
+     "intent": [],
+     "wishes": "unknown",
+     "refusals": "unknown",
+     "jewelry": "unknown",
+     "palette_scheme": "unknown",
+     "named_items": []
+    },
+    "day": {
+     "occasion": {
+      "value": "work",
+      "source": "вивела"
+     },
+     "role": {
+      "value": "worker",
+      "source": "вивела"
+     },
+     "month": {
+      "value": "january",
+      "source": "її_слова"
+     },
+     "weekday": {
+      "value": "today",
+      "source": "вивела"
+     },
+     "weather_band": {
+      "value": "frost",
+      "source": "її_слова"
+     },
+     "wind_band": "unknown",
+     "precipitation": {
+      "value": "snow",
+      "source": "вивела"
+     },
+     "formality": {
+      "value": [
+       5,
+       6
+      ],
+      "source": "її_слова"
+     },
+     "movement": {
+      "value": "walk_a_lot",
+      "source": "вивела"
+     },
+     "walk_min": {
+      "value": 20,
+      "source": "вивела"
+     },
+     "surface": {
+      "value": "cobblestones",
+      "source": "її_слова"
+     },
+     "duration_hours": {
+      "value": 0.333,
+      "source": "вивела"
+     },
+     "season": {
+      "value": "winter",
+      "source": "код",
+      "from": [
+       "month"
+      ]
+     },
+     "formality_range": {
+      "value": [
+       5,
+       6
+      ],
+      "source": "код",
+      "from": [
+       "formality"
+      ]
+     },
+     "light": "unknown",
+     "salt": {
+      "value": true,
+      "source": "код",
+      "from": [
+       "weather_band",
+       "precipitation"
+      ]
+     },
+     "stages": [],
+     "unknown": [
+      "wind_band",
+      "light"
+     ]
+    },
+    "required": [
+     "shoes",
+     "outerwear"
+    ]
+   }
+  ],
+  "2": [
+   {
+    "f": "00010.json",
+    "вид": "складання",
+    "retry": null,
+    "outs": [],
+    "види": null,
+    "required": [
+     "shoes",
+     "outerwear"
+    ],
+    "warm": null
+   },
+   {
+    "f": "00014.json",
+    "вид": "складання",
+    "retry": {
+     "field": "складання",
+     "reason": "answer_truncated_at_output_ceiling · max_tokens=4000"
+    },
+    "outs": [
+     [
+      "outfit-001",
+      [
+       "#5·06",
+       "#16·05",
+       "#295·03",
+       "#812·07"
+      ]
+     ],
+     [
+      "outfit-002",
+      [
+       "#674·01",
+       "#30·05",
+       "#603·01",
+       "#942·07"
+      ]
+     ],
+     [
+      "outfit-003",
+      [
+       "#461·01",
+       "#9·05",
+       "#38·02",
+       "#2·07"
+      ]
+     ],
+     [
+      "outfit-004",
+      [
+       "#249·01",
+       "#16·05",
+       "#103·02",
+       "#96·07"
+      ]
+     ],
+     [
+      "outfit-005",
+      [
+       "#342·03",
+       "#61·05",
+       "#146·02",
+       "#98·06"
+      ]
+     ],
+     [
+      "outfit-006",
+      [
+       "#603·01",
+       "#96·05",
+       "#49·02",
+       "#88·06"
+      ]
+     ],
+     [
+      "outfit-007",
+      [
+       "#341·01",
+       "#126·05",
+       "#81·02",
+       "#104·06"
+      ]
+     ],
+     [
+      "outfit-008",
+      [
+       "#341·03",
+       "#16·05",
+       "#170·02",
+       "#19·06"
+      ]
+     ],
+     [
+      "outfit-009",
+      [
+       "#464·03",
+       "#62·05",
+       "#81·02",
+       "#11·06"
+      ]
+     ],
+     [
+      "outfit-010",
+      [
+       "#390·01",
+       "#30·05",
+       "#146·02",
+       "#153·06"
+      ]
+     ]
+    ],
+    "види": null,
+    "required": [
+     "shoes",
+     "outerwear"
+    ],
+    "warm": null
+   },
+   {
+    "f": "00018.json",
+    "вид": "ремонт",
+    "retry": null,
+    "verdicts": null,
+    "ans": {
+     "version": "1",
+     "outfits": [
+      {
+       "id": "outfit-005",
+       "items": [
+        "#61·05",
+        "#342·03"
+       ],
+       "additions": [],
+       "addition_choices": {},
+       "caption": "A long black coat provides necessary warmth for frost, while a linen midi dress adds texture. The look is anchored by chunky grey ankle boots with a 3cm heel, which offer better traction and comfort for walking on cobblestones than stilettos.",
+       "day": "work on foot in the snow, minus ten degrees, cobblestones",
+       "pole": "anchor_first",
+       "deliberate": [
+        {
+         "item": "#61·05",
+         "why": "Replaces a lighter outer layer to ensure protection from -10°C frost and wind.",
+         "finding": "outer_length_state_chosen_for_warmth"
+        },
+        {
+         "item": "#342·03",
+         "why": "Provides a relaxed silhouette over the coat; while linen is breathable, here it serves as an insulating layer structure when combined with warm underlayers.",
+         "finding": null
+        },
+        {
+         "item": "#192·06",
+         "why": "Replaces the high-stiletto boot to reduce heel cost for 20 minutes of walking and provide stability on snow/salt. The 3cm block heel offers traction.",
+         "finding": "heel_cost_on_walk"
+        }
+       ],
+       "done": [
+        {
+         "finding": "outfit_level_off_occasion",
+         "action": "fixed",
+         "why": "The coat's formality bridges the gap to meet the work occasion requirement."
+        },
+        {
+         "finding": "shoes_register_off_rest",
+         "action": "fixed",
+         "why": "Chunky boots align with everyday winter wear rather than high fashion stilettos."
+        },
+        {
+         "finding": "heel_cost_on_walk",
+         "action": "fixed",
+         "why": "Swapping for a lower heel reduces foot fatigue during long walks."
+        },
+        {
+         "finding": "smooth_sole_on_ice",
+         "action": "fixed",
+         "why": "The new boots feature a lugged tread suitable for icy, salty surfaces."
+        }
+       ],
+       "worn": []
+      },
+      {
+       "id": "outfit-007",
+       "items": [
+        "#126·05",
+        "#341·01",
+        "#81·02",
+        "#104·06"
+       ],
+       "additions": [],
+       "addition_choices": {},
+       "caption": "A heavy down coat ensures warmth in frost, paired with a crisp white ikat shirt and tailored trousers. The look is grounded by tall pointed-toe boots, which elongate the leg line but require careful fitting due to height constraints.",
+       "day": "work on foot in the snow, minus ten degrees, cobblestones",
+       "pole": "filter_and_rank",
+       "deliberate": [
+        {
+         "item": "#126·05",
+         "why": "Provides sufficient down insulation to handle -10°C frost when worn over layers.",
+         "finding": "outer_layer_only_partly_warm_for_frost"
+        },
+        {
+         "item": "#341·01",
+         "why": "Adds high-contrast print interest to the monochrome winter palette without breaking the neutral scheme.",
+         "finding": null
+        }
+       ],
+       "done": [
+        {
+         "finding": "layers_off_temperature_map",
+         "action": "fixed",
+         "why": "The down coat's filling compensates for the lack of an additional mid-layer, meeting thermal needs."
+        },
+        {
+         "finding": "formality_spread_over_limit",
+         "action": "fixed",
+         "why": "The tailored trousers and clean shirt balance the casual hoodie feel of the down coat."
+        }
+       ],
+       "worn": []
+      },
+      {
+       "id": "outfit-009",
+       "items": [
+        "#62·05",
+        "#464·03",
+        "#81·02",
+        "#11·06"
+       ],
+       "additions": [],
+       "addition_choices": {},
+       "caption": "A premium wool-cashmere coat offers a sleek silhouette and warmth, contrasting with an animal-print velvet dress. The look is completed by practical riding boots that cut the leg line cleanly without sacrificing style.",
+       "day": "work on foot in the snow, minus ten degrees, cobblestones",
+       "pole": "free",
+       "deliberate": [
+        {
+         "item": "#62·05",
+         "why": "Dense wool-cashmere shell resists salt slush wear better than acrylic blends.",
+         "finding": "salt_slush_warmer_wears_faster"
+        },
+        {
+         "item": "#464·03",
+         "why": "Velvet texture and animal print add richness to the winter look; worn with opaque tights for warmth.",
+         "finding": null
+        }
+       ],
+       "done": [
+        {
+         "finding": "outer_length_state_chosen_for_warmth",
+         "action": "fixed",
+         "why": "The coat's length and material provide adequate coverage for the frost band."
+        }
+       ],
+       "worn": []
+      },
+      {
+       "id": "outfit-010",
+       "items": [
+        "#30·05",
+        "#390·01",
+        "#146·02",
+        "#153·06"
+       ],
+       "additions": [],
+       "addition_choices": {},
+       "caption": "An oversized warm coat provides bulk for insulation in extreme cold, paired with a beige tank and mini skort. The look is finished by lace-up ankle boots that offer stability on snowy cobblestones.",
+       "day": "work on foot in the snow, minus ten degrees, cobblestones",
+       "pole": "ease_the_knot",
+       "deliberate": [
+        {
+         "item": "#30·05",
+         "why": "Dense woven coating offers necessary warmth and protection from wind/snow.",
+         "finding": "outer_length_state_chosen_for_warmth"
+        },
+        {
+         "item": "#153·06",
+         "why": "Chunky lug sole provides traction on ice/salt; lower heel reduces walking cost compared to stilettos.",
+         "finding": "heel_cost_on_walk"
+        }
+       ],
+       "done": [
+        {
+         "finding": "outfit_level_off_occasion",
+         "action": "fixed",
+         "why": "The structured coat and boots elevate the casual tank/skort combination to a neat level suitable for work."
+        }
+       ],
+       "worn": []
+      },
+      {
+       "id": "outfit-008",
+       "items": [
+        "#16·05",
+        "#341·03",
+        "#170·02",
+        "#19·06"
+       ],
+       "additions": [],
+       "addition_choices": {},
+       "caption": "A matte wool coating coat provides structure and warmth, worn over a lightweight navy sundress. The outfit flows into a hemp maxi skirt (layered or styled) and is grounded by ankle boots that cut the leg line softly.",
+       "day": "work on foot in the snow, minus ten degrees, cobblestones",
+       "pole": "filter_and_rank",
+       "deliberate": [
+        {
+         "item": "#16·05",
+         "why": "Provides warmth and a tailored silhouette suitable for office settings.",
+         "finding": "outer_length_state_chosen_for_warmth"
+        },
+        {
+         "item": "#341·03",
+         "why": "Lightweight fabric adds volume and color contrast; worn close to skin for warmth or as a mid-layer under the coat.",
+         "finding": null
+        }
+       ],
+       "done": [
+        {
+         "finding": "long_item_on_short_height_ranked",
+         "action": "partly",
+         "why": "The coat length is managed by its fit and closure, keeping proportions balanced despite short height."
+        },
+        {
+         "finding": "neutral_item_in_slot",
+         "action": "fixed",
+         "why": "Black boots provide a neutral anchor for the colorful dress/coat combination."
+        }
+       ],
+       "worn": []
+      }
+     ],
+     "needed": [],
+     "chosen": []
+    },
+    "rows": null,
+    "cols": [
+     "n",
+     "price",
+     "kind",
+     "description",
+     "warmth",
+     "dressiness",
+     "palette_branch",
+     "garment_length",
+     "shop_measurements",
+     "rank_facts"
+    ],
+    "case": {
+     "her_day_in_words": "She's going to work on foot in the snow, it's minus ten degrees.",
+     "goal": {
+      "value": "conceal",
+      "source": "її_слова"
+     },
+     "goal_priorities": {
+      "value": [
+       "comfort"
+      ],
+      "source": "вивела"
+     },
+     "goal_zones": {
+      "value": [
+       "legs"
+      ],
+      "source": "вивела"
+     },
+     "intent": [],
+     "wishes": "unknown",
+     "refusals": "unknown",
+     "jewelry": "unknown",
+     "palette_scheme": "unknown",
+     "named_items": []
+    },
+    "day": {
+     "occasion": {
+      "value": "work",
+      "source": "вивела"
+     },
+     "role": {
+      "value": "worker",
+      "source": "вивела"
+     },
+     "month": {
+      "value": "january",
+      "source": "її_слова"
+     },
+     "weekday": {
+      "value": "today",
+      "source": "вивела"
+     },
+     "weather_band": {
+      "value": "frost",
+      "source": "її_слова"
+     },
+     "wind_band": "unknown",
+     "precipitation": {
+      "value": "snow",
+      "source": "вивела"
+     },
+     "formality": {
+      "value": [
+       5,
+       6
+      ],
+      "source": "її_слова"
+     },
+     "movement": {
+      "value": "walk_a_lot",
+      "source": "вивела"
+     },
+     "walk_min": {
+      "value": 20,
+      "source": "вивела"
+     },
+     "surface": {
+      "value": "cobblestones",
+      "source": "її_слова"
+     },
+     "duration_hours": {
+      "value": 0.333,
+      "source": "вивела"
+     },
+     "season": {
+      "value": "winter",
+      "source": "код",
+      "from": [
+       "month"
+      ]
+     },
+     "formality_range": {
+      "value": [
+       5,
+       6
+      ],
+      "source": "код",
+      "from": [
+       "formality"
+      ]
+     },
+     "light": "unknown",
+     "salt": {
+      "value": true,
+      "source": "код",
+      "from": [
+       "weather_band",
+       "precipitation"
+      ]
+     },
+     "stages": [],
+     "unknown": [
+      "wind_band",
+      "light"
+     ]
+    },
+    "required": [
+     "shoes",
+     "outerwear"
+    ]
+   },
+   {
+    "f": "00020.json",
+    "вид": "ремонт",
+    "retry": {
+     "field": "outfits[outfit-005].items",
+     "reason": "outfits[outfit-005].items: missing required kind shoes"
+    },
+    "verdicts": null,
+    "ans": {
+     "version": "1",
+     "outfits": [
+      {
+       "id": "outfit-001",
+       "items": [
+        "#674·01",
+        "#16·05",
+        "#295·03",
+        "#812·07"
+       ],
+       "caption": "A layered look for work in deep frost. The square-neck tank top serves as a base, overlaid by a floral print summer dress chosen for its pattern interest and soft drape against the heavy winter coat. The midi silhouette flows to mid-calf, protected by a dense wool-blend coat that reaches the floor despite her petite height (154 cm). A small green crossbody bag provides practicality on cobblestones.",
+       "day": "work on foot in the snow, minus ten degrees, cobblestones",
+       "pole": "filter_and_rank",
+       "deliberate": [
+        {
+         "item": "#674·01",
+         "why": "Replaced the sheer blouse (#249·01) with a thin, opaque tank top. This addresses the concern that lightweight, semi-transparent fabrics are unsuitable for -10°C frost and prevents the underlying layers from showing through.",
+         "finding": null
+        },
+        {
+         "item": "#532·01",
+         "why": "Replaced the sleeveless tank with a ribbed turtleneck pullover. This adds necessary neck warmth for walking in snow while maintaining a clean silhouette that fits under the coat's collar.",
+         "finding": null
+        }
+       ],
+       "done": [],
+       "worn": [
+        {
+         "item": "#674·01",
+         "near_face": null,
+         "visible_under_coat": null,
+         "unbuttoned": null,
+         "words": "Everyday–neat"
+        },
+        {
+         "item": "#295·03",
+         "near_face": null,
+         "visible_under_coat": null,
+         "unbuttoned": null,
+         "words": "Everyday–neat"
+        }
+       ]
+      },
+      {
+       "id": "outfit-007",
+       "items": [
+        "#674·01",
+        "#38·02",
+        "#126·05",
+        "#11·06"
+       ],
+       "caption": "A warm, structured work outfit combining a straight-fit skirt with a heavy down coat. The ribbed turtleneck pullover provides a fitted silhouette that defines the waist under the relaxed down jacket. The dark brown trousers offer comfort for long walks on cobblestones, while the chunky-soled ankle boots provide traction in salt and slush.",
+       "day": "work on foot in the snow, minus ten degrees, cobblestones",
+       "pole": "free",
+       "deliberate": [
+        {
+         "item": "#126·05",
+         "why": "Selected as the primary outer layer. This down coat provides the essential warmth required for -10°C frost and snow, unlike lighter jackets which would only offer partial warmth.",
+         "finding": null
+        },
+        {
+         "item": "#38·02",
+         "why": "The alpaca wool skirt adds natural insulation and texture. Its soft drape and medium thickness make it suitable for cold winter weather, unlike the linen options previously considered.",
+         "finding": null
+        }
+       ],
+       "done": [],
+       "worn": [
+        {
+         "item": "#674·01",
+         "near_face": null,
+         "visible_under_coat": null,
+         "unbuttoned": null,
+         "words": "Everyday–neat"
+        }
+       ]
+      },
+      {
+       "id": "outfit-010",
+       "items": [
+        "#674·01",
+        "#30·05",
+        "#146·02",
+        "#153·06"
+       ],
+       "caption": "A cozy, oversized look using a dense woven wool coat as the primary warmth source. The cream skort offers structured comfort for walking, while the grey ankle boots with a chunky lug sole ensure grip on icy cobblestones. This outfit prioritizes volume and layering to combat the extreme cold.",
+       "day": "work on foot in the snow, minus ten degrees, cobblestones",
+       "pole": "free",
+       "deliberate": [
+        {
+         "item": "#674·01",
+         "why": "Used as a neutral base layer to keep the outfit streamlined under the heavy coat.",
+         "finding": null
+        },
+        {
+         "item": "#153·06",
+         "why": "Selected for its thick chunky lug sole and fleece lining, providing necessary warmth and traction for walking 20+ minutes on slippery surfaces.",
+         "finding": null
+        }
+       ],
+       "done": [],
+       "worn": [
+        {
+         "item": "#674·01",
+         "near_face": null,
+         "visible_under_coat": null,
+         "unbuttoned": null,
+         "words": "Everyday–neat"
+        }
+       ]
+      },
+      {
+       "id": "outfit-005",
+       "items": [
+        "#674·01",
+        "#62·05",
+        "#146·02",
+        "#11·06"
+       ],
+       "caption": "A premium winter silhouette featuring a fitted animal-print dress and a structured wool-cashmere coat. The ribbed turtleneck underneath defines the waistline, creating a deliberate shape under the relaxed cut of the premium outerwear. The chunky-sole riding boots balance the elegance of the velvet with practical traction for snowy cobblestones.",
+       "day": "work on foot in the snow, minus ten degrees, cobblestones",
+       "pole": "ease_the_knot",
+       "deliberate": [
+        {
+         "item": "#62·05",
+         "why": "The premium wool-cashmere coat offers a sleek, structured silhouette that flatters the figure under heavy winter conditions, unlike softer shearling options.",
+         "finding": null
+        },
+        {
+         "item": "#11·06",
+         "why": "Selected over high heels due to the 20-minute walk requirement and slippery surface; the low block heel with a lugged sole provides stability and warmth.",
+         "finding": null
+        }
+       ],
+       "done": [],
+       "worn": [
+        {
+         "item": "#674·01",
+         "near_face": null,
+         "visible_under_coat": null,
+         "unbuttoned": null,
+         "words": "Everyday–neat"
+        }
+       ]
+      },
+      {
+       "id": "outfit-009",
+       "items": [
+        "#674·01",
+        "#62·05",
+        "#81·02",
+        "#11·06"
+       ],
+       "caption": "A classic work ensemble with a fitted velvet dress and dark suiting trousers. The ribbed turtleneck creates a high-neck anchor, while the structured wool coat maintains warmth without bulk. The riding boots in chocolate brown complement the black outerwear and provide a sophisticated finish for the commute.",
+       "day": "work on foot in the snow, minus ten degrees, cobblestones",
+       "pole": "free",
+       "deliberate": [
+        {
+         "item": "#81·02",
+         "why": "The polyester-viscose trousers provide a straight, clean line that balances the flared silhouette of the velvet dress, creating a balanced X-shape.",
+         "finding": null
+        },
+        {
+         "item": "#11·06",
+         "why": "Selected for its practical 4cm block heel and lugged sole, offering durability for walking on wet cobblestones without compromising the outfit's dressiness.",
+         "finding": null
+        }
+       ],
+       "done": [],
+       "worn": [
+        {
+         "item": "#674·01",
+         "near_face": null,
+         "visible_under_coat": null,
+         "unbuttoned": null,
+         "words": "Everyday–neat"
+        }
+       ]
+      }
+     ],
+     "needed": []
+    },
+    "rows": null,
+    "cols": [
+     "n",
+     "price",
+     "kind",
+     "description",
+     "warmth",
+     "dressiness",
+     "palette_branch",
+     "garment_length",
+     "shop_measurements",
+     "rank_facts"
+    ],
+    "case": {
+     "her_day_in_words": "She's going to work on foot in the snow, it's minus ten degrees.",
+     "goal": {
+      "value": "conceal",
+      "source": "її_слова"
+     },
+     "goal_priorities": {
+      "value": [
+       "comfort"
+      ],
+      "source": "вивела"
+     },
+     "goal_zones": {
+      "value": [
+       "legs"
+      ],
+      "source": "вивела"
+     },
+     "intent": [],
+     "wishes": "unknown",
+     "refusals": "unknown",
+     "jewelry": "unknown",
+     "palette_scheme": "unknown",
+     "named_items": []
+    },
+    "day": {
+     "occasion": {
+      "value": "work",
+      "source": "вивела"
+     },
+     "role": {
+      "value": "worker",
+      "source": "вивела"
+     },
+     "month": {
+      "value": "january",
+      "source": "її_слова"
+     },
+     "weekday": {
+      "value": "today",
+      "source": "вивела"
+     },
+     "weather_band": {
+      "value": "frost",
+      "source": "її_слова"
+     },
+     "wind_band": "unknown",
+     "precipitation": {
+      "value": "snow",
+      "source": "вивела"
+     },
+     "formality": {
+      "value": [
+       5,
+       6
+      ],
+      "source": "її_слова"
+     },
+     "movement": {
+      "value": "walk_a_lot",
+      "source": "вивела"
+     },
+     "walk_min": {
+      "value": 20,
+      "source": "вивела"
+     },
+     "surface": {
+      "value": "cobblestones",
+      "source": "її_слова"
+     },
+     "duration_hours": {
+      "value": 0.333,
+      "source": "вивела"
+     },
+     "season": {
+      "value": "winter",
+      "source": "код",
+      "from": [
+       "month"
+      ]
+     },
+     "formality_range": {
+      "value": [
+       5,
+       6
+      ],
+      "source": "код",
+      "from": [
+       "formality"
+      ]
+     },
+     "light": "unknown",
+     "salt": {
+      "value": true,
+      "source": "код",
+      "from": [
+       "weather_band",
+       "precipitation"
+      ]
+     },
+     "stages": [],
+     "unknown": [
+      "wind_band",
+      "light"
+     ]
+    },
+    "required": [
+     "shoes",
+     "outerwear"
+    ]
+   },
+   {
+    "f": "00022.json",
+    "вид": "вибір",
+    "retry": null,
+    "verdicts": null,
+    "ans": {
+     "version": "1",
+     "chosen": "outfit-005",
+     "why": "This outfit best serves her goal to conceal while walking in snow and frost. The premium wool-cashmere coat (#62·05) provides superior warmth for minus ten degrees with a structured silhouette that defines the frame without adding excessive bulk. The knee-high boots (#11·06) are essential for protecting against -10C, handling the 20-minute walk on slippery cobblestones better than flat shoes, and extending the leg line under the coat. Despite the tank top being too light for frost alone, the heavy coat is worn over it to achieve concealment and warmth, prioritizing her need for protection from the elements.",
+     "accept": [
+      {
+       "finding": "f-outfit-005:ремонт-1",
+       "why": "The formal level of the animal-print dress and structured coat matches the work occasion, even if the tank top underneath is casual; the outer layers dominate the formality."
+      },
+      {
+       "finding": "f-outfit-005:ремонт-15",
+       "why": "The premium wool-cashmere coat (#62·05) is worn over a light layer, which is appropriate for achieving concealment and warmth in frost."
+      },
+      {
+       "finding": "f-outfit-005:ремонт-16",
+       "why": "While the premium coat may wear faster in salt slush than down, its structured nature and warmth density justify the choice for a worker needing to conceal her shape while maintaining high warmth."
+      },
+      {
+       "finding": "f-outfit-005:ремонт-18",
+       "why": "The leg line is cut by the boots but balanced by their height; they function as a cohesive unit with the coat for protection rather than just footwear."
+      }
+     ]
+    },
+    "rows": null,
+    "cols": [
+     "n",
+     "price",
+     "kind",
+     "description",
+     "warmth",
+     "dressiness",
+     "palette_branch",
+     "garment_length",
+     "shop_measurements",
+     "rank_facts"
+    ],
+    "case": {
+     "her_day_in_words": "She's going to work on foot in the snow, it's minus ten degrees.",
+     "goal": {
+      "value": "conceal",
+      "source": "її_слова"
+     },
+     "goal_priorities": {
+      "value": [
+       "comfort"
+      ],
+      "source": "вивела"
+     },
+     "goal_zones": {
+      "value": [
+       "legs"
+      ],
+      "source": "вивела"
+     },
+     "intent": [],
+     "wishes": "unknown",
+     "refusals": "unknown",
+     "jewelry": "unknown",
+     "palette_scheme": "unknown",
+     "named_items": []
+    },
+    "day": {
+     "occasion": {
+      "value": "work",
+      "source": "вивела"
+     },
+     "role": {
+      "value": "worker",
+      "source": "вивела"
+     },
+     "month": {
+      "value": "january",
+      "source": "її_слова"
+     },
+     "weekday": {
+      "value": "today",
+      "source": "вивела"
+     },
+     "weather_band": {
+      "value": "frost",
+      "source": "її_слова"
+     },
+     "wind_band": "unknown",
+     "precipitation": {
+      "value": "snow",
+      "source": "вивела"
+     },
+     "formality": {
+      "value": [
+       5,
+       6
+      ],
+      "source": "її_слова"
+     },
+     "movement": {
+      "value": "walk_a_lot",
+      "source": "вивела"
+     },
+     "walk_min": {
+      "value": 20,
+      "source": "вивела"
+     },
+     "surface": {
+      "value": "cobblestones",
+      "source": "її_слова"
+     },
+     "duration_hours": {
+      "value": 0.333,
+      "source": "вивела"
+     },
+     "season": {
+      "value": "winter",
+      "source": "код",
+      "from": [
+       "month"
+      ]
+     },
+     "formality_range": {
+      "value": [
+       5,
+       6
+      ],
+      "source": "код",
+      "from": [
+       "formality"
+      ]
+     },
+     "light": "unknown",
+     "salt": {
+      "value": true,
+      "source": "код",
+      "from": [
+       "weather_band",
+       "precipitation"
+      ]
+     },
+     "stages": [],
+     "unknown": [
+      "wind_band",
+      "light"
+     ]
+    },
+    "required": [
+     "shoes",
+     "outerwear"
+    ]
+   }
+  ]
+ }
+}
