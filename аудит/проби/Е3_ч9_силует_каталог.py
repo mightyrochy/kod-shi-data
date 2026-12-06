@@ -21,7 +21,10 @@ import sys, pathlib, json, collections, os, io, contextlib
 КОРІНЬ = pathlib.Path(__file__).resolve().parents[2]
 код = pathlib.Path(sys.argv[sys.argv.index("--код") + 1]).resolve() if "--код" in sys.argv else КОРІНЬ / "джерела"
 os.chdir(код); sys.path.insert(0, str(код))
-import bridge as B, outfit as O, silhouette as СЛ, геометрія_речі as КМ, fit as ПС, hypergraph as ГГ
+import bridge as B, outfit as O, геометрія_речі as КМ, fit as ПС, hypergraph as ГГ
+import силует_крої
+import силует_лінії
+import силует_суд
 import фід_каталог as Ф
 
 вх = json.load(open(код / "стенд_вх.json", encoding="utf-8"))
@@ -48,8 +51,8 @@ for підпис, T in ТІЛА:
         for (_, кн) in низи:
             речі = [КМ.у_річ(dict(за[("верх", кв)][0]), "верх", T), КМ.у_річ(dict(за[("низ", кн)][0]), "низ", T)]
             комбінацій += 1
-            літ[СЛ.літера(СЛ.обгортка(T, речі)).get("літера")] += 1
-            for z in СЛ.перевірити(T, речі, intent="conventional", мета="лестити"):
+            літ[силует_лінії.літера(силует_крої.обгортка(T, речі)).get("літера")] += 1
+            for z in силует_суд.перевірити(T, речі, intent="conventional", мета="лестити"):
                 коди = tuple(sorted({з["code"] for з in (z.get("заяви") or [])
                                      if з["code"] != "cut_not_declared_assumed_regular"}))
                 if z["правило"] == "K-SIL-01": сіл01[z["сила"]] += 1

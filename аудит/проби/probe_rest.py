@@ -11,7 +11,7 @@ def run(name, fn):
         print(f"  !! {name}: {type(e).__name__}: {str(e)[:220]}")
         tb = traceback.format_exc().splitlines()[-3:-1]; print("     ", ' | '.join(l.strip()[:120] for l in tb))
 
-import colorspace as cs, bridge as B, fit as ПС, hypergraph as HG, silhouette as SL, outfit as O, суд_від_моделі as PL
+import colorspace as cs, bridge as B, fit as ПС, hypergraph as HG, outfit as O, суд_від_моделі as PL
 import personal_palette as PP, palettes as PLS, palette as PAL, coordination as CO, аксесуари_суд as AC, верхнє_догляд as OU, face_contrast as FC, bases as BS, areas as AR
 from аксесуари_розмір import ворота_розміру
 
@@ -84,7 +84,8 @@ def p22():
     rx = getattr(PL, '_ВИМКНЕНІ_СЛОВА', None); print("  _ВИМКНЕНІ_СЛОВА:", getattr(rx, 'pattern', rx))
     fn = [n for n in dir(PL) if 'вимкн' in n.lower()]; print("  функції:", fn)
     words = ['припуск', 'прилягання', 'тісн', 'ковзанн']
-    for f in ['silhouette.py', 'fit.py', 'outfit.py', 'верхнє_стан.py', 'верхнє_суд.py',
+    for f in ['силует_крої.py', 'силует_лінії.py', 'силует_пропорції.py', 'силует_суд.py',
+              'fit.py', 'outfit.py', 'верхнє_стан.py', 'верхнє_суд.py',
               'аксесуари_реєстр.py', 'аксесуари_розмір.py', 'аксесуари_край.py',
               'аксесуари_взуття.py', 'аксесуари_носіння.py', 'аксесуари_структура.py',
               'аксесуари_ціна.py', 'аксесуари_суд.py']:
