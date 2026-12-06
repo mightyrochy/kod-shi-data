@@ -2130,12 +2130,13 @@ class Купівля_Ядро(unittest.TestCase):
                   patch.object(суд, "судити_річ", wraps=суд.судити_річ) as судити):
                 інструмент, вади = прийняти_виклик({"name": "find_item", "args": опис})
                 self.assertFalse(вади)
-                вихід = виклик("покупка", {"дія": "пошук", "дата": self._ДАТА, "каталог": каталог, "опис": інструмент["args"],
+                вихід = виклик("пошук_речі", {"дата": self._ДАТА, "каталог": каталог, "опис": інструмент["args"],
                                           "профіль": {"мірки": self._ТІЛА[0]}})
                 self.assertEqual([в["ід"] for в in вихід["варіанти"]], [каталог[і]["id"] for і in очікувані])
                 self.assertEqual([в["фото"] for в in вихід["варіанти"]], [каталог[і]["фото"] for і in очікувані])
                 self.assertEqual(вихід["збої"], [])
                 self.assertEqual(судити.call_count, len(очікувані))
+                self.assertTrue(all(в["вердикт"]["повідомлення"] for в in вихід["варіанти"]))
                 дані = вихід["покупка"]
                 self.assertEqual(len(дані["items"]), len(очікувані))
                 self.assertEqual(дані["search"]["result"], "catalogue_variants_found" if очікувані else "catalogue_has_none")
