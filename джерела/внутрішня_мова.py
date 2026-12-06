@@ -308,6 +308,7 @@ from колір_тон import НАЗВИ_СІМЕЙ as _НАЗВИ_СІМЕЙ
         "tweed": "твід", "boucle": "букле", "corduroy": "вельвет", "velvet": "оксамит",
         "jersey": "трикотаж", "knitted": "вʼязане", "suede": "замша", "faux_leather": "екошкіра",
         "leather": "шкіра", "patent_leather": "лак", "nubuck": "нубук", "velour": "велюр",
+        "fleece": "фліс",
         "lace": "мереживо", "guipure": "гіпюр", "openwork": "ажур", "woven": "полотно"},
     "pattern": {
         "solid": "solid", "polka_dot": "горох", "floral": "квітковий", "stripes": "смужка",
