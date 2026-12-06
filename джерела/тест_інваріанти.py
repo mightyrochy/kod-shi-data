@@ -1217,7 +1217,8 @@ class Посадка_ОдинКрай(unittest.TestCase):
             речі = [н for н, ф in факти.items() if ф["state"] == "item"]
             опора = [н for н, ф in факти.items() if ф.get("field") in ("cut", "length", "silhouette_measurements")]
             особисте = any(ф.get("field") == "silhouette_measurements" for ф in факти.values())
-            слова = "Приталена сукня міді окреслює твою талію." if особисте else "Поділ сукні міді продовжує лінію образу."
+            слова = ("Приталена сукня міді окреслює твою талію 71 см." if особисте
+                     else "Поділ сукні міді продовжує лінію образу.")
             відп = {"text": [{"about": речі + опора, "says": слова}], "names": {}, "unknown": [],
                     "advice": [{"about": речі, "says": "Поєднай сукню з черевиками."}]}
             return {"текст": json.dumps(відп, ensure_ascii=False), "фото": [ф["n"] for ф in запит["фото"]]}
@@ -1252,8 +1253,36 @@ class Посадка_ОдинКрай(unittest.TestCase):
                 self.assertEqual(bool(профіль), bool(її_мірки))
                 речення, = картка["речення"]["text"]
                 self.assertTrue({номер_краю, *край["items"], *профіль}.issubset(речення["about"]))
-                self.assertEqual("твою талію" in речення["says"], bool(її_мірки))
+                self.assertEqual("твою талію 71 см" in речення["says"], bool(її_мірки))
                 self.assertEqual(sum("таблицею розмірів" in р["says"] for р in картка["речення"]["advice"]), 1)
+
+
+    def test_записана_картка_приймає_числа_з_фактів(self):
+        from pathlib import Path
+
+        from межа_текстів import Межа
+
+        проби = Path(ТУТ).parent / "аудит" / "проби"
+        записи = (
+            ("Перегляд-Sonnet-0512/ж8_зима__1/VIDPOVIDI/обмін/00018.json", "64 см"),
+            ("справжні-виклики/5151-3/VIDPOVIDI/обмін/00010.json", "-8 degrees Celsius"),
+        )
+        for шлях, число in записи:
+            with self.subTest(шлях=шлях):
+                обмін = json.loads((проби / шлях).read_text(encoding="utf-8"))
+                блоки = обмін["запит"]["messages"][0]["content"]
+                тіло = json.loads(next(б["text"] for б in блоки if б["type"] == "text" and '"facts"' in б["text"]))
+                відповідь = json.loads(обмін["відповідь"]["body"])["content"][0]["text"]
+                дані = json.loads(відповідь)
+                межа = Межа(лише_невідоме={"held"}, з_порадами=True, без_адрес_пулу=True, опора_номерами=True)
+                межа.факти = тіло["facts"]
+                суд = межа.судити(дані)
+                self.assertTrue(any(число in р["says"] for р in суд["text"]), суд["відкинуто"])
+                рядок = next(р for р in дані["text"] if число in р["says"])
+                рядок["says"] = рядок["says"].replace(число, "9999")
+                суд = межа.судити(дані)
+                self.assertTrue(any(в["чому"] == "unrecorded_number" and "9999" in в["про"]
+                                    for в in суд["відкинуто"]), суд["відкинуто"])
 
 
 class Річ_МісцеІзЗапису(unittest.TestCase):
@@ -4005,6 +4034,7 @@ class Ядро_ДобірЗаНагодоюЙМетою(unittest.TestCase):
     Річ_КолірВимір.test_річ_з_кольором_лише_від_крамниці_не_дістає_точки,
     Посадка_ОдинКрай.test_запис_із_фото_і_той_самий_каталог_без_фото,
     Посадка_ОдинКрай.test_картка_називає_факти_краю_й_наданих_мірок,
+    Посадка_ОдинКрай.test_записана_картка_приймає_числа_з_фактів,
     Річ_МісцеІзЗапису.test_жакет_із_запису_лише_у_верхньому_шарі,
     Річ_КолірМітка.test_код_відтінку_доходить_до_запиту_а_слово_крамниці_ні,
     Річ_КолірМітка.test_суд_бере_код_відтінку_ділянкою_а_не_точкою,
