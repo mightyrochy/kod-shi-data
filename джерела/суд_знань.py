@@ -29,7 +29,7 @@ import language_gate as МГ
 import знахідка as ЗН
 import palettes as _ПЛ_ба
 import fit as ПС
-import silhouette as СЛ
+import силует_суд as СЛ
 import colorspace as _cs
 
 
