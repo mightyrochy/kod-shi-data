@@ -1,0 +1,36 @@
+F
+======================================================================
+FAIL: test_рядок_кандидата_несе_опис_тепло_й_ошатність_запису (ядро.тести.тест_запис_речі.ВзуттяЗапису.test_рядок_кандидата_несе_опис_тепло_й_ошатність_запису)
+Стилістка бачить повний опис запису й тепло та ошатність щаблем шкали, а не колонки кодів (п.13 паспорта;
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/до_main/джерела/ядро/тести/тест_запис_речі.py", line 383, in test_рядок_кандидата_несе_опис_тепло_й_ошатність_запису
+    self.assertEqual(таблиця["cols"], ["n", "price", "kind", "warmth", "dressiness", "description"])
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Lists differ: ['n',[14 chars]d', 'color', 'hex', 'family', 'L', 'branch_sou[32 chars]ces'] != ['n',[14 chars]d', 'warmth', 'dressiness', 'description']
+
+First differing element 3:
+'color'
+'warmth'
+
+First list contains 5 additional elements.
+First extra element 6:
+'L'
+
++ ['n', 'price', 'kind', 'warmth', 'dressiness', 'description']
+- ['n',
+-  'price',
+-  'kind',
+-  'color',
+-  'hex',
+-  'family',
+-  'L',
+-  'branch_source',
+-  'type',
+-  'formality',
+-  'sources']
+
+----------------------------------------------------------------------
+Ran 1 test in 0.155s
+
+FAILED (failures=1)

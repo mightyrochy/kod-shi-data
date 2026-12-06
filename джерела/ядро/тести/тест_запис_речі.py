@@ -363,6 +363,33 @@ class ВзуттяЗапису(unittest.TestCase):
                                  {"ж-08779@favoriteshoes.com.ua": "shoes_not_warm",
                                   "ж-10181@kasandra.ua": "shoes_not_warm"})
 
+    def test_рядок_кандидата_несе_опис_тепло_й_ошатність_запису(self):
+        """Стилістка бачить повний опис запису й тепло та ошатність щаблем шкали, а не колонки кодів (п.13 паспорта;
+        дошка 17645: сезон взуття був невідомий у 20 з 21 пари, бо рядок ніс `fabric_season` каталогу)."""
+        from pathlib import Path
+
+        from ядро import пул, запит
+        from ядро.поняття import Ситуація
+        from ядро.тести.тест_н2 import _запис
+
+        шлях = Path(__file__).with_name("фікстури") / "тепло_взуття_мороз.json"
+        вхід = json.loads(шлях.read_text(encoding="utf-8"))
+        каталог = [_запис(ід, "взуття", тип=тип, фото=["https://example.org/boots.jpg"], мітки_речі=вхід["речі"][ід])
+                   for ід, тип in вхід["типи"].items()]
+        день = Ситуація(1, {"смуга_погоди": Факт("cold", "її_слова", "холодно")})
+        добір = пул.зібрати(день, 1, 17, каталог)
+        з = запит.запит("складання", добір, день, {})
+        таблиця = json.loads(з.модель["messages"][0]["content"])["pool"]
+        self.assertEqual(таблиця["cols"], ["n", "price", "kind", "warmth", "dressiness", "description"])
+        рядки = {добір.записи[р[0]].ід: dict(zip(таблиця["cols"], р)) for р in таблиця["rows"]}
+        self.assertEqual({ід: р["warmth"] for ід, р in рядки.items()},
+                         {"ж-08779@favoriteshoes.com.ua": "unknown", "ж-10181@kasandra.ua": "light insulation",
+                          "ж-09208@favoriteshoes.com.ua": "warm insulation"})
+        self.assertEqual({р["dressiness"] for р in рядки.values()}, {"neat"})
+        self.assertEqual({ід: р["description"] for ід, р in рядки.items()},
+                         {ід: вхід["речі"][ід]["опис"] for ід in вхід["типи"]})
+        self.assertIn("demi-season", рядки["ж-08779@favoriteshoes.com.ua"]["description"])
+
     def test_мокра_дорога_міняє_добір_взуття(self):
         """У мороз зі снігом замша без захисту від вологи відпадає, без снігу — лишається (п.23 паспорта)."""
         from pathlib import Path
