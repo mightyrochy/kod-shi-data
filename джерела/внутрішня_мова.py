@@ -308,6 +308,7 @@ from колір_тон import НАЗВИ_СІМЕЙ as _НАЗВИ_СІМЕЙ
         "tweed": "твід", "boucle": "букле", "corduroy": "вельвет", "velvet": "оксамит",
         "jersey": "трикотаж", "knitted": "вʼязане", "suede": "замша", "faux_leather": "екошкіра",
         "leather": "шкіра", "patent_leather": "лак", "nubuck": "нубук", "velour": "велюр",
+        "fleece": "фліс",
         "lace": "мереживо", "guipure": "гіпюр", "openwork": "ажур", "woven": "полотно"},
     "pattern": {
         "solid": "solid", "polka_dot": "горох", "floral": "квітковий", "stripes": "смужка",
@@ -4071,6 +4072,15 @@ _ВИД_НЕПЕРЕВІРЕНОГО = "card_unchecked"
     "knot_placement_buckle_as_detail", "measure_winter_outer_over_sweater", "not_fixable_from_pool",
     "professional_cleaning_or_suede_spray", "raise_collar", "say_without_number", "scheme_family_gap_explained",
     "take_bl_origin_from_card", "waterproof_before_wet_day", "wear_in_allowed_state", "wear_item_asymmetrically",
+))
+
+# ЇЇ ПРОХАННЯ НЕ ВИКОНАНО (вада 13 області «складання й суд», дошка 17697): заяви суду «образ не виконує того, про що
+# вона просила з цим образом» — прикраси, яких просила, чи їх відсутність, метал чи не метал, який назвала. Модель
+# вибирає лише серед прийнятих образів, що найменше разів не виконують її прохання (`ядро.суд.виконують_прохання`):
+# «прикраси хочу срібні» — а рука могла вибрати образ без прикрас поруч з образом із ними (Прогін-пачки-0612).
+ЇЇ_ПРОХАННЯ_НЕ_ВИКОНАНО = frozenset((
+    "lead_metal_not_her_wish", "she_asked_jewellery_none_in_outfit", "she_asked_no_jewellery",
+    "she_wanted_non_metal_jewellery",
 ))
 
 

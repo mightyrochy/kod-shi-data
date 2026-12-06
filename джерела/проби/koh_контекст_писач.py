@@ -1,7 +1,7 @@
 """Друкує шлях фактів K-KOH-07 від відповіді моделі до сценарію й чекліста."""
 import json, os, sys
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
-import мовний_шар as М, нагода_з_показу as _НП, формальність as Ф, суд_образу as Суд
+import мовний_шар as М, нагода_з_показу as _НП, формальність as Ф, суд_чеклісти as Суд
 import схема_відповіді as С, сценарій as День, дріт_моделі as Д
 
 

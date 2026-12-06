@@ -20,9 +20,8 @@
 import copy
 import re
 
-import пошук_речі as _ПР
 import slots as _СЛОТИ
-import силует_крої as _СК
+from пошук_речі import ПАРАМЕТРИ_ПОШУКУ
 
 ІНСТРУМЕНТИ = {
     "save_scenario": {
@@ -122,24 +121,16 @@ import силует_крої as _СК
         "функція": "підтвердитиРозумінняП",
     },
     "find_item": {
-        "робить": "знайти в каталозі речі за її описом і оцінити кожну для неї",
-        "для_моделі": "finds shop items with every code she named, judged for her",
-        "коли": "",
-        "вхід": {"type": "object", "additionalProperties": False, "required": ["item_type"], "properties": {
-            "item_type": {"type": "string", "enum": _ПР.ЧИТАЧІ["item_type"][1], "description": "kind of item"},
-            "colour": {"type": "string", "enum": _ПР.ЧИТАЧІ["colour"][1], "description": "colour she named"},
-            "length": {"type": "string", "enum": _ПР.ДОВЖИНИ, "description": "length she named"},
-            "cut": {"type": "string", "enum": list(_СК.КРОЇ), "description": "cut she named"},
-            "pattern": {"type": "string", "enum": _ПР.ЧИТАЧІ["pattern"][1], "description": "pattern she named"},
-            "texture": {"type": "string", "enum": _ПР.ЧИТАЧІ["texture"][1],
-                        "description": "fabric surface she named (leather, satin, denim…)"},
-            "shine": {"type": "string", "enum": _ПР.ЧИТАЧІ["shine"][1],
-                      "description": "shine she named; sequins or rhinestones — sequins_rhinestones"}}},
+        "робить": "знайти в каталозі точні збіги за кодами її опису й оцінити кожен для неї",
+        "для_моделі": "finds and assesses shop items matching all requested codes; use trim=sequins for sequins",
+        "коли": "she asks to find an item in the catalogue",
+        "вхід": {"type": "object", "additionalProperties": False, "required": ["item_type"],
+                 "properties": ПАРАМЕТРИ_ПОШУКУ},
         "вихід": {"type": "object", "additionalProperties": False, "required": ["done"], "properties": {
             "done": {"type": "boolean", "description": "чи пошук відбувся"},
-            "catalogue_search": {"type": "object", "description": "варіанти з вердиктами для неї й заяви пошуку"}}},
-        "показ": "картка під реплікою: знайдені речі каталогу (назва, ціна, крамниця) у порядку, в якому код радить; "
-                 "оцінку кожної каже репліка",
+            "покупка": {"type": "object", "description": "збіги з даними спільного суду й підсумок пошуку"},
+            "catalogue_search": {"type": "object", "description": "заяви про результат пошуку"}}},
+        "показ": "картка під реплікою: фото, назви та ціни збігів; оцінку кожної речі каже стилістка",
         "функція": "знайтиРічП",
     },
     # ПАЛІТРА (екран «Палітра»): ті самі входи, що чипи рядів «Гама» й «Основа» з «хай обере стилістка»; без аргументів —

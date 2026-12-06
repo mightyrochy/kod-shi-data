@@ -44,7 +44,7 @@ import graph as _ГР
 import суд_погода as _ПОГ
 import суд_ремесло as _СР_ф
 import знахідка as _ЗН
-import суд_образу as _СУД_Ч
+import суд_чеклісти as _СУД_Ч
 import річ_з_фото as _РФ
 import композитор_придатні as _КП
 import language_gate as _МГ

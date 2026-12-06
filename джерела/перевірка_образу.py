@@ -20,7 +20,6 @@ import outfit as O
 import palette as P
 import profile as PR
 import реєстр_правил as _РЕЄСТР
-import суд_образу as _СУД
 import формальність as _ФОРМ
 import сценарій as _СЦ
 import регістр_уваги as _РУ_М

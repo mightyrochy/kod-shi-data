@@ -13,7 +13,7 @@
 import sys, pathlib, json
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent.parent))
 import bridge as B
-import суд_образу as СУД, status as СТ
+import суд_чеклісти as СУД, status as СТ
 
 пункт = next(p for p in СУД.ЧЕКЛІСТ_НАДЛИШКУ if p[2] == ("K-CRA-08",))
 print("пункт %d: «%s» · вхід, якого бракує: «%s»" % (пункт[0], пункт[1], пункт[3]))

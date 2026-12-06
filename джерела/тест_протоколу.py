@@ -667,6 +667,7 @@ import внутрішня_мова as _ВМ
 with open(_ВМ.ФАЙЛ_СХЕМИ, encoding="utf-8") as _ф:
     звірка("внутрішня_мова.schema.json = внутрішня_мова.схема() (перегенерувати: python3 внутрішня_мова.py)",
            json.load(_ф) == json.loads(json.dumps(_ВМ.схема(), ensure_ascii=False)))
+звірка("fabric.fleece = фліс", "фліс", _ВМ.ТАБЛИЦЯ["fabric"].get("fleece"))
 # ЇЇ-РІЧ-СЛОТ: її річ без слота, типу чи тканини схему не проходить — «unknown» модель пише сама
 _ОБОВ = _ВМ.схема()["$defs"]["own_item"]["required"]
 for _к in ("slot", "item_type", "fabric"):
