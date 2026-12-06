@@ -1,0 +1,71 @@
+── ПРОМПТ (11815 симв.) ──
+Catalogue photo for item f1:
+
+Catalogue photo for item f2:
+
+Catalogue photo for item f3:
+
+Catalogue photo for item f4:
+
+{"task":{"role":"Ти стилістка Люстерка.","rules":["Write the sentences in English for the Ukrainian translator. Address her directly.","Пояснюй цей склад як стилістка. Спирайся лише на facts. У text стисло поясни, чому ці речі разом доречні.","У advice дай хоча б одну конкретну пораду, що робити з річчю цього складу: назви саму річ словом у says з її номером у дужках одразу після нього. Поради про носіння сумки не потрібні.","У names дай коротку назву кожної речі з needs_name за її номером.","Кожне says — одне завершене речення без службових заголовків. Матеріал підошви не визначає її зчеплення. Не додавай обставин дня, яких вона не назвала.","Факти held можна назвати кілька в одному реченні; topic називає саме те, чого бракує. Речення без факту held не каже, що чогось не знаєш, не стверджуєш чи не перевірила.","У text дай окреме речення про видиму форму образу. Вибери з facts річ і факт cut або length, у чиїх items є номер цієї речі. У says назви річ і поясни, як цей крій чи край веде погляд або створює об’єм. У about цього речення вкажи номери речі та її cut або length. У тому самому реченні пов’яжи ефект із її мірками або метою й додай номер цього факту в about. Її мірки мають field silhouette_measurements, її мета — silhouette_goal. Приклад about із фактів цього складу: [\"f1\", \"f21\", \"f25\"].","Мірки в профілі дозволяють порівнювати тільки записані обхвати. Сам зріст не показує пропорцій ніг або корпусу. Підкреслити або сховати ділянку можна за її метою. Про край із джерелом «крамниця» кажи зі слів крамниці, а клас із фото описує край на моделі в кадрі. Якщо немає ані мірок, ані мети, опиши ефект одягу загалом. Сантиметри крамниці називають довжину виробу від точки виміру. Висновок про силует має описувати видиму форму або ефект, без службових слів.","Рядок fit_action про примірку вже буде на картці. У своєму тексті його не повторюй.","Прямий крій продовжує лінію тіла. Розкльошений крій додає ширини донизу. Запах або пояс роблять талію помітнішою.","Коли верх і низ об’ємні, заправлений верх або відкриті зап’ястя, щиколотки чи шия допомагають побачити форму.","Відкритий довгий шар, вертикальний шов або близькі за тоном верх і низ продовжують лінію образу.","Високий пояс, стрілка на штанах і взуття в тон низу можуть візуально подовжити лінію ніг.","Край подолу, манжети чи халяви привертає увагу до ділянки, на якій він закінчується.","Структуровані плечі врівноважують ширші стегна. М’які плечі й ширший низ врівноважують ширший верх.","Запах і приталений крій повторюють виражену талію. Прямий крій або відкрите пальто ведуть погляд уздовж фігури.","Факти виклику — під номерами f1, f2…; state — стан факту, items — номери речей, про які він; because — номери фактів, з яких він випливає: факт із because називай в about одного речення разом із хоч однією його причиною, і те саме речення каже, що відомо чи невідомо, чому і що їй зробити, коли причина це називає (без дії — лише коли жодна причина її не називає).","Кожне речення каже лише факти, на які спирається: about — перелік їхніх номерів, [\"f3\", \"f7\"]; стан кожного межа бере з факту, повторювати його не треба. Речення без опори не показується.","Речення, що спирається на факт held, вона бачить за кнопкою «Чого я не знаю», решту — в основному тексті: тож речення про те, чого ти не знаєш, не можеш сказати чи не перевірила, спирай на факт held, про який воно, — що саме невідомо і, коли цей чи інший факт про ту саму річ це називає, що вона може зробити, щоб це стало відомо. Коли один факт про річ каже, що чогось не можна сказати, а інший про ту саму річ — чого бракує чи що зробити, назви їх в about одного речення: що невідомо, чому і що їй зробити.","Кожен факт, крім item, known і stylist_choice, назви хоч в одному реченні.","Про яку річ чи факт слово в says, познач його номером у дужках одразу після слова: «сорочка (f1)»; так позначений факт — теж опора речення, в about його можна не повторювати. Екран ці дужки знімає — вона читає лише слова. Решта says — людськими словами: стан і зміст факту — словами, а не його кодом. Числа в says — лише ті, що стоять у facts цього виклику.","Питань нема: ні в text, ні в unknown.","Назви вибір палітри та його причину з фактів. Це задум добору. Про те, чи вийшла схема в самому образі, кажи за фактами складу.","Поверни один JSON-об’єкт за answer_schema.","Звір надіслані фото з фактами відповідних речей. У wrong_photos назви нові невідповідності номерами їхніх фактів. Спостереження з фото до речень не додавай."],"states":["- stylist_choice — свідомий хід стилістки (reason — причина): поясни його з огляду на обрані речі.","- item — річ цього складу; назви її за типом чи слотом.","- known — відомий факт її ситуації (field — поле, value — значення): про нього не питай; це опора, а не новина.","- stylist_chose_scheme — the stylist chose the scheme for this outing: items are picked for it and the accent is checked against it (values: scheme — the scheme's name).","- stylist_chose_base — the stylist chose the base, the outfit's main colour (values: base — the colour's name; shade — light, dark, absent means medium).","- stylist_accent_place — the stylist says where the look's accent is (values: accent_in — jewellery: the accent is in the jewellery she named or wears; clothing: in a garment; other_accessories: in a bag, scarf, shoes or belt; none: the look has no separate accent; jewellery_metal — the metal of her jewellery today, when she named it).","- why_occasion — because it suits the level and mood of the occasion and place.","- why_weather — because it suits the day's weather, season and light.","- why_first_advice — because it is the first advice for her colouring and this outing asks for nothing else.","- accent_role_none_in_pool — знахідка про речі з items (без items — про весь образ); label — що саме, вже її словами: скажи це про ці речі."]},"answer_schema":{"type":"object","properties":{"text":{"type":"array","items":{"type":"object","properties":{"about":{"type":"array","items":{"type":"string","pattern":"^f[0-9]+$"},"minItems":1},"says":{"type":"string","minLength":1}},"required":["about","says"],"additionalProperties":false},"minItems":0},"advice":{"type":"array","items":{"type":"object","properties":{"about":{"type":"array","items":{"type":"string","pattern":"^f[0-9]+$"},"minItems":1},"says":{"type":"string","minLength":1}},"required":["about","says"],"additionalProperties":false},"minItems":0},"names":{"type":"object","properties":{},"required":[],"additionalProperties":{"type":"string","minLength":1}},"wrong_photos":{"type":"array","items":{"type":"string","minLength":1},"minItems":0}},"required":["text","advice","names","wrong_photos"],"additionalProperties":false},"photos":["f1","f2","f3","f4"],"confirmed_wrong_photos":[],"facts":{"f1":{"state":"item","slot":"set","label":"комплект","fabric":"віскоза","item_type":"two_piece_set","color":"yellowish_white"},"f2":{"state":"item","slot":"outerwear","label":"тренч","fabric":"поліестер","garment_length":{"value":55,"unit":"cm","reference":"лінія_плеча","uncertainty_cm":9.4,"source":"крамниця"},"item_type":"trench_coat","color":"dark_grayish_yellowish_brown","pattern":"solid"},"f3":{"state":"item","slot":"shoes","label":"черевики","fabric":"текстиль","size_chart":{"source":"крамниця","columns":[["Розмір","size"],["Довжина стопи (см)","cm"]],"rows":[["35",23],["36",23.5],["37",24],["38",24.5],["39",25],["40",25.5],["41",26]]},"shop_measurements":{"каблук":{"value":1.5,"unit":"cm","source":"крамниця"}},"item_type":"ankle_boots","color":"black","heel":1.5},"f4":{"state":"item","slot":"belt","label":"пасок","fabric":"шкіра","item_type":"belt","color":"black","pattern":"solid"},"f5":{"state":"known","field":"подія","value":{"значення":"work","джерело":"вивела","уривок":"на роботу","з_чого":[],"межі":null}},"f6":{"state":"known","field":"етапи","value":[{"уривок":"на роботу","місце":"невідомо","надворі":"невідомо","частина_дня":"невідомо","джерело":"її_слова"}]},"f7":{"state":"known","field":"смуга_погоди","value":{"значення":"cool","джерело":"її_слова","уривок":"дощ","з_чого":[],"межі":null}},"f8":{"state":"known","field":"опади","value":{"значення":"rain","джерело":"вивела","уривок":"дощ","з_чого":[],"межі":null}},"f9":{"state":"known","field":"ошатність","value":{"значення":"Охайне","джерело":"вивела","уривок":"на","з_чого":[],"межі":null}},"f10":{"state":"known","field":"рух","value":{"значення":"walk","джерело":"вивела","уривок":"пішки","з_чого":[],"межі":null}},"f11":{"state":"known","field":"опис_дня","value":{"значення":[{"текст":"She is going to work on foot in rainy weather and wants to wear suede boots.","про":"occasion","уривок":"на роботу"}],"джерело":"вивела","уривок":["на роботу"],"з_чого":[],"межі":null}},"f12":{"state":"accent_role_none_in_pool","label":"серед знайдених у каталозі речей не було достатньо яскравої для акценту, якого просить обрана схема кольорів"},"f13":{"state":"accent_role_none_in_pool","label":"серед знайдених у каталозі речей не було достатньо яскравої для акценту, якого просить обрана схема кольорів"},"f14":{"state":"why_first_advice","choice":"stylist","source":"model","rank":{"position":1,"rare":false},"part":"scheme"},"f15":{"state":"why_occasion","choice":"stylist","source":"model","rank":{"position":1,"rare":false},"part":"scheme"},"f16":{"state":"why_weather","choice":"stylist","source":"model","rank":{"position":1,"rare":false},"part":"scheme"},"f17":{"state":"stylist_accent_place","values":{"accent_in":"clothing"},"choice":"stylist","source":"model","part":"scheme"},"f18":{"state":"stylist_chose_scheme","values":{"scheme":"нейтрали+акцент"},"choice":"stylist","source":"model","rank":{"position":1,"rare":false},"part":"scheme","because":["f14","f15","f16","f17"]},"f19":{"state":"why_first_advice","choice":"stylist","source":"model","part":"base"},"f20":{"state":"stylist_chose_base","values":{"base":"бірюзовий"},"choice":"stylist","source":"model","part":"base","because":["f19"]},"f21":{"state":"known","items":["f1"],"field":"cut","value":"wrap","source":"крамниця"},"f22":{"state":"known","items":["f2"],"field":"cut","value":"straight","source":"фото"},"f23":{"state":"known","items":["f2"],"field":"length","value":"стегно","source":"фото"},"f24":{"state":"known","items":["f2"],"field":"garment_length","source":"крамниця","value":{"value":55,"unit":"cm","reference":"лінія_плеча","uncertainty_cm":9.4}},"f25":{"state":"known","field":"silhouette_measurements","source":"profile","value":{"height_cm":168.0,"girths_cm":{"shoulders":98.0,"bust":92.0,"waist":74.0,"hips":99.0}}},"f26":{"state":"known","items":["f1","f2"],"field":"size_check","fit_action":"Перед покупкою звір свої мірки з таблицею розмірів крамниці."},"f27":{"state":"stylist_choice","reason":"This finding regarding the lack of an accent in the shoe slot (chroma_from: 10) is noted, but the outfit serves her better through the high-contrast interaction between the dark brown raincoat and the black boots (f3). The 'neutrals+accent' scheme relies on the coat's undertone or the visual weight of the print in the other option; here, the sheer volume of the wool-like texture (felted) vs the smooth leather/polyester creates sufficient chromatic and textural contrast without a third color.","finding":"f12"},"f28":{"state":"known","items":["f1","f3"],"field":"way_to_wear","value":{"near_face":null,"visible_under_coat":"yes","unbuttoned":null}},"f29":{"state":"known","items":["f2","f4"],"field":"way_to_wear","value":{"near_face":null,"visible_under_coat":"no","unbuttoned":null}},"f30":{"state":"known","items":["f2"],"field":"way_to_wear","value":{"statements":[{"code":"raise_collar_free_state","values":{}},{"code":"raise_collar","values":{}}]}}}}
+
+── ВІДПОВІДЬ (1972 симв., 14.4 с, HTTP 200) ──
+```json
+{
+  "text": [
+    {
+      "about": ["f5", "f14"],
+      "says": "Образ на роботу створено у схемі нейтральних кольорів із чітким акцентом."
+    },
+    {
+      "about": ["f20", "f9"],
+      "says": "За основу взятий бірюзовий колір, що відповідає вимогам охайності для офісу."
+    },
+    {
+      "about": ["f17", "f3"],
+      "says": "Акцент зосереджений на одязі, де контраст між темно-коричневою тренчеркою (f2) та чорними черевики (f3) створює візуальну вагу без зайвих деталей."
+    },
+    {
+      "about": ["f1", "f21"],
+      "says": "Комплект (f1), виконаний у крію wrap з поясом, підкреслює талію і створює об'ємний силует."
+    },
+    {
+      "about": ["f4", "f29"],
+      "says": "Чорний шкіряний пасок (f4) використаний як додатковий акцент, його металевий пряжка контрастує з білим верхом."
+    },
+    {
+      "about": ["f22", "f23"],
+      "says": "Тренч (f2) має прямий крій та довжину до стегна, що додає стриманості."
+    },
+    {
+      "about": ["f10", "f24"],
+      "says": "Взуття підібрано для ходьби по вулиці; довжина тренчу 55 см від лінії плеча гарантує достатню вільність рухів."
+    },
+    {
+      "about": ["f25", "f3"],
+      "says": "Для жінки ростом 168 см підібрані чорні черевики на низькому каблуку, що візуально продовжують лінію ніг."
+    },
+    {
+      "about": ["f27"],
+      "says": "Стиліст обрав цю композицію через відсутність яскравого акценту в іншому слоті взуття, а також завдяки текстурному контрасту між м'якою тканиною комплекту (f1) та структурованими матеріалами тренчу (f2) та черевики (f3)."
+    }
+  ],
+  "advice": [
+    {
+      "about": ["f26"],
+      "says": "Перед покупкою звірте свої мірки з таблицею розмірів крамниці."
+    },
+    {
+      "about": ["f17", "f4"],
+      "says": "Якщо потрібен яскравий акцент, можна додати кольорову сумку або брошку."
+    }
+  ],
+  "names": {
+    "f1": "комплект (f1)",
+    "f2": "тренч (f2)",
+    "f3": "черевики (f3)",
+    "f4": "пасок (f4)"
+  },
+  "wrong_photos": []
+}
+```

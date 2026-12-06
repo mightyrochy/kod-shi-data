@@ -1,0 +1,44 @@
+── ПРОМПТ (2572 симв.) ──
+{"task": {"role": "You read the description of an outfit and list its items as data.", "rules": ["One object per item — garment, shoes, bag, accessory, jewelry — in the order of the description, with its words and hex.", "One item carries one thing — of two alternatives list the first; a note in brackets is not an item.", "Slot \"accessory\" is for an item no other slot fits.", "\"is_outfit\" says whether the description is an outfit: no — when in place of items it has a refusal, a question or a note."], "limits": ["Rely only on the input: do not invent what it does not contain.", "The answer is one JSON object following \"answer_schema\", without explanations and without ```."], "language": "English", "answer": "ITEM_LIST", "answer_schema": {"is_outfit": "yes|no", "items": [{"name": "<what the item is>", "details": "<its cut, length and fabric>", "slot": "top|bottom|dress|set|outerwear|shoes|bag|scarf|headwear|belt|tights|socks|jewelry|earrings|collar_necklace|necklace|brooch|bracelet|ring|glasses|gloves|watch|swimwear|underwear|accessory", "color_hex": "<#rrggbb or null>", "worn": "<true, or false when the description says the outfit goes without it>"}]}, "input": ["\"description\" — the outfit description"]}, "description": "Oxford cloth blazer in charcoal grey (#3e4345), structured shoulder cut, knee-length hem, woven cotton blend with a matte finish.\nHigh-neck silk blouse in cream (#f5f1e8), relaxed fit through the bodice, mid-thigh length, 100% pure silk charmeuse.\nWide-leg wool trousers in stone grey (#a8a69e), tapered ankle opening, full-length hems resting just above suede boots, virgin wool flannel weave.\nSuede ankle boots in deep brown (#42362b), mid-heel block sole, rounded toe cut, reaching 10cm up the calf, smooth nappa leather texture.\nSilver geometric pendant necklace with a brushed metal finish, adjustable chain length, sterling silver alloy.\nWhy this outfit works: This ensemble balances professional polish with practical warmth for a rainy workday while incorporating her specific request for suede boots. The neutral palette of charcoal, cream, and stone grey complements her warm undertones in the skin and hair without requiring lightness numbers or strict color matching. The structured blazer and wide-leg trousers create a long, fluid line that supports walking on wet surfaces, while the high neckline keeps the focus upward away from any areas needing to stay quiet. Finally, the mix of textures—smooth silk, heavy wool, and soft suede—adds depth appropriate for cool winter weather without feeling bulky."}
+
+── ВІДПОВІДЬ (1164 симв., 5.8 с, HTTP 200) ──
+{
+  "is_outfit": "yes",
+  "items": [
+    {
+      "name": "Oxford cloth blazer",
+      "details": "structured shoulder cut, knee-length hem, woven cotton blend with a matte finish",
+      "slot": "outerwear",
+      "color_hex": "#3e4345",
+      "worn": true
+    },
+    {
+      "name": "High-neck silk blouse",
+      "details": "relaxed fit through the bodice, mid-thigh length, 100% pure silk charmeuse",
+      "slot": "top",
+      "color_hex": "#f5f1e8",
+      "worn": true
+    },
+    {
+      "name": "Wide-leg wool trousers",
+      "details": "tapered ankle opening, full-length hems resting just above suede boots, virgin wool flannel weave",
+      "slot": "bottom",
+      "color_hex": "#a8a69e",
+      "worn": true
+    },
+    {
+      "name": "Suede ankle boots",
+      "details": "mid-heel block sole, rounded toe cut, reaching 10cm up the calf, smooth nappa leather texture",
+      "slot": "shoes",
+      "color_hex": "#42362b",
+      "worn": true
+    },
+    {
+      "name": "Silver geometric pendant necklace",
+      "details": "adjustable chain length, sterling silver alloy",
+      "slot": "necklace",
+      "color_hex": null,
+      "worn": true
+    }
+  ]
+}
