@@ -12,7 +12,8 @@ import sys, pathlib, os, io, contextlib, json, random, pickle, collections, warn
 арг = lambda і, т=None: sys.argv[sys.argv.index(і) + 1] if і in sys.argv else т
 код = pathlib.Path(арг("--код", КОРІНЬ / "джерела")).resolve(); кеш = арг("--кеш"); дж = арг("--джерело", "піксель")
 os.chdir(код); sys.path.insert(0, str(код))
-import feed as Ф, bridge as B, fit as ПС, суд_від_моделі as СМ, колір_світлота as КС
+import bridge as B, fit as ПС, суд_від_моделі as СМ, колір_світлота as КС
+import фід_каталог as Ф
 if not (кеш and pathlib.Path(кеш).exists()):   # той самий кеш, що в `Е3_ч33_частка.py` і `Е3_ч36_читачі.py`
     вх = json.load(open(код / "стенд_вх.json", encoding="utf-8")); вх.update(гілка=0)
     вх["каталог"] = Ф.каталог_на_диску(str(КОРІНЬ / "джерела" / "каталог_повний.xml"))

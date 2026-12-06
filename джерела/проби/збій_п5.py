@@ -1,7 +1,8 @@
 """Е2 п.5: вада коду не стає «браком входу», той самий збій кеша обидва шляхи судять однаково."""
 import json, pathlib, sys, tempfile, types
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent.parent))
-import feed as F, розбір_відповідей as РВ, таблиця_каталогу as ТК, жнива_маски as ЖМ, жнива_колір as ЖК
+import розбір_відповідей as РВ, таблиця_каталогу as ТК, жнива_маски as ЖМ, жнива_колір as ЖК
+import фід_слот as F
 import жнива_збагачення as ЖЗ, жнива_промпти as ЖП, жнива_прогін as ЖПР
 
 assert РВ.речі_переліку(None) == (None, None) and РВ.речі_переліку('["сукня"]') == (["сукня"], None)

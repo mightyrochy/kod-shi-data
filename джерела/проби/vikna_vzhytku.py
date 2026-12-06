@@ -13,10 +13,11 @@
    `ЛЕКСИКОН` без викидів, `verify.форма_з_вжитку`; рішення менеджера 07.11, 14005); без ключа — звірка."""
 import ast, collections, os, re, sys
 ТУТ = os.path.dirname(os.path.dirname(os.path.abspath(__file__))); sys.path.insert(0, ТУТ); os.chdir(ТУТ)
-import feed, фід_розбір as FR, фід_збагачення as FZ, verify as V, colorspace as CS
+import фід_розбір as FR, фід_збагачення as FZ, verify as V, colorspace as CS
+import фід_каталог
 from фід_власник_кадру import запис as _власник
 from фід_фото import спільні_фото as _спільні_фото, чужий_кадр, файл_фото as _файл_фото; from фід_розбір import СЕП_КОЛЬОРУ as _СЕП_КОЛЬОРУ
-оф = FR.читати_yml(feed.каталог_на_диску())[0]; зб, сп = FZ.читати_збагачення(), _спільні_фото(оф)
+оф = FR.читати_yml(фід_каталог.каталог_на_диску())[0]; зб, сп = FZ.читати_збагачення(), _спільні_фото(оф)
 ТОК = re.compile(r"[a-zа-яёєіїґ']+")
 одне = lambda ч: not re.search(r"[\[(]", ч) and sum(1 for x in ТОК.findall(ч.lower().replace("-", " "))
                                                      if V.назва_кольору(x) or V.слово_крамниці(x)) <= 1

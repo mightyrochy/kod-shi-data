@@ -270,7 +270,7 @@ def звіт_і_збіг(шапка, записи, очікуваний_xml, п�
     sys.path.insert(0, os.path.join(КОРІНЬ, "джерела"))
     cwd = os.getcwd(); os.chdir(os.path.join(КОРІНЬ, "джерела"))
     try:
-        import feed as Ф
+        import фід_розбір as Ф
         офери = Ф.читати_yml(проміжний, показ=False)[0]
     finally:
         os.chdir(cwd)

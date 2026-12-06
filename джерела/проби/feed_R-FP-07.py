@@ -10,9 +10,10 @@ confidence signal on nickname outputs specifically, or drop the class».
 import sys, pathlib, collections
 _КОРІНЬ = pathlib.Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(_КОРІНЬ))
-import feed as Ф, silhouette as S, суд_образу as С
+import silhouette as S, суд_образу as С
+import фід_каталог as Ф
 
-кат = Ф._прочитати_каталог(Ф.каталог_на_диску("каталог_повний.xml"), ліміт_фото=0)["каталог"]
+кат = Ф.прочитати_каталог(Ф.каталог_на_диску("каталог_повний.xml"), ліміт_фото=0)["каталог"]
 обидва = [c for c in кат if isinstance(c.get("крій_спір"), dict) or (
     c.get("крій_крамниці") and c.get("крій") == c.get("крій_крамниці"))]
 спір = [c for c in кат if isinstance(c.get("крій_спір"), dict)]

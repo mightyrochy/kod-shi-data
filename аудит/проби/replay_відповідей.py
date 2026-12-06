@@ -13,10 +13,10 @@ if hasattr(sys.stdout, "reconfigure"):
     sys.stdout.reconfigure(encoding="utf-8")
 
 sys.path.insert(0, os.path.abspath("джерела"))
-import feed
+import фід_каталог
 import міст_відповіді
 
-feed.каталог_на_диску("каталог_brief.xml")
+фід_каталог.каталог_на_диску("каталог_brief.xml")
 каталог = os.path.abspath("джерела/каталог_brief.xml")
 файли = sorted(glob.glob("аудит/корпус_3_1_а/*.json"))
 КЕШ_КОЛЬОРІВ = os.path.join(tempfile.mkdtemp(), "кеш.json")

@@ -5,7 +5,8 @@ import json, sys, tempfile
 from pathlib import Path
 КОРІНЬ = Path(__file__).resolve().parents[2]
 sys.path[:0] = [str(КОРІНЬ / "джерела"), str(КОРІНЬ / "zhnyvarka"), str(КОРІНЬ / "джерела/прилади")]
-import shopify_варіанти as ш, woo_варіанти as ва, жниварка as ж, складальник as с, feed, власник_кадру as ф, фід_власник_кадру as в
+import shopify_варіанти as ш, woo_варіанти as ва, жниварка as ж, складальник as с, власник_кадру as ф, фід_власник_кадру as в
+import фід_розбір
 К, Б = "https://shop.test/%s.jpg", "https://shop.test"
 Д = dict(схема="v1", ід="ж-00001", назва="Сукня", вихід={}, категорія="1", валюта="UAH", опис=None, ціна="100", параметри=[["магазин", "shop.test", "с"]])
 
@@ -16,7 +17,7 @@ def через_xml(записи):
         шлях = Path(тека) / "каталог.xml"
         шлях.write_text('<yml_catalog><shop><categories><category id="1">Сукні</category></categories><offers>'
                         + "".join(с.офер_xml(з) for з in записи) + "</offers></shop></yml_catalog>", encoding="utf-8")
-        return feed.читати_yml(str(шлях))[0]
+        return фід_розбір.читати_yml(str(шлях))[0]
 
 
 def власники(о):
@@ -66,7 +67,7 @@ def main():
              for і, x in enumerate(ж.факти_woo(т, Б, Р, lambda x: ж.кадр_закодований(ж.оригінал_фото(x))), 1)]
     with tempfile.TemporaryDirectory() as тека:
         ж.записати_каталог(свіжі, str(Path(тека) / "к.xml"), "проба")
-        о, = feed.читати_yml(str(Path(тека) / "к.xml"))[0]
+        о, = фід_розбір.читати_yml(str(Path(тека) / "к.xml"))[0]
     assert власники(о) == ["woo:9:товар"] * 2
     assert json.loads(ж.власник_варіанта_woo(dict(т, images=[]), ж.варіанти_woo(dict(т, images=[]), Б, Р)[0], Б + "/p/", Р)) == "невідомо"
     print("Один колір: Shopify 2 кадри з доказом (без прив'язки — теж), кадр з чужим id — невідомо; Woo — галерея з головним "

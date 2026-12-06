@@ -7,11 +7,12 @@ import sys, os, subprocess, concurrent.futures as cf
 S = os.path.abspath(sys.argv[1]); os.makedirs(S, exist_ok=True)
 Д = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..', 'джерела')
 sys.path.insert(0, Д); os.chdir(Д)
-import feed as F; F.каталог_на_диску('каталог_повний.xml')
-import фід_каталог as ФК, фід_фото as ФФ, фід_збагачення as FZ, фід_розбір as FR, verify as V, colorspace as cs
+import фід_каталог as ФК
+ФК.каталог_на_диску('каталог_повний.xml')
+import фід_фото as ФФ, фід_збагачення as FZ, фід_розбір as FR, verify as V, colorspace as cs
 from PIL import Image, ImageDraw, ImageFont
 оф = FR.читати_yml('каталог_повний.xml')[0]
-зб, сп, хо = F.читати_збагачення(), ФФ.спільні_фото(оф), ФФ.хости_крамниць(оф)
+зб, сп, хо = FZ.читати_збагачення(), ФФ.спільні_фото(оф), ФФ.хости_крамниць(оф)
 кат = {r['id']: r for r in ФК.прочитати_каталог('каталог_повний.xml', 0)['каталог']}
 н = lambda s: ' '.join(str(s or '').lower().split())
 ш = lambda р: ImageFont.truetype('/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf', р) if os.path.exists(

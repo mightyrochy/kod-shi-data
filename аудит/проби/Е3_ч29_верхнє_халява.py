@@ -14,7 +14,8 @@ import sys, pathlib, json, collections, os, io, contextlib
 КОРІНЬ = pathlib.Path(__file__).resolve().parents[2]
 код = pathlib.Path(sys.argv[sys.argv.index("--код") + 1]).resolve() if "--код" in sys.argv else КОРІНЬ / "джерела"
 os.chdir(код); sys.path.insert(0, str(код))
-import feed as Ф, bridge as B, fit as ПС, верхнє_довжина as ВД, аксесуари_взуття as АВ
+import bridge as B, fit as ПС, верхнє_довжина as ВД, аксесуари_взуття as АВ
+import фід_каталог as Ф
 
 вх = json.load(open(код / "стенд_вх.json", encoding="utf-8"))
 вх["каталог"] = Ф.каталог_на_диску(str(КОРІНЬ / "джерела" / "каталог_повний.xml")); вх["гілка"] = 0

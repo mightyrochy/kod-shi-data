@@ -23,7 +23,7 @@ from реєстр_правил import (REGISTRY, C, зн as _зн, підлог�
 from колір_образу import (одна_на_річ)
 from колір_річ import межі_кольору
 import поломки_ядро as _ПОЛ
-import feed as _Ф
+import slots as _Ф
 import palette as _P
 import місце_речі as _МІСЦЕ
 

@@ -12,7 +12,7 @@ import types
 
 КОРІНЬ = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(КОРІНЬ / "джерела"))
-import feed as Ф
+import фід_розбір as Ф
 import жнива_збагачення as Ж
 import приміряння as П
 import уважний_вибір as У

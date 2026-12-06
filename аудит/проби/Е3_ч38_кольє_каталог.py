@@ -53,7 +53,7 @@ def вимір(вихід, код=None):
     import аксесуари_край as АК
     import аксесуари_реєстр as АР
     import bridge as М
-    import feed as Ф
+    import фід_каталог as Ф
     import fit as ПС
 
     вхід = json.loads((код / "стенд_вх.json").read_text(encoding="utf-8"))

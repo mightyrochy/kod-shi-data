@@ -23,8 +23,8 @@ if режим == "до":
             вихід = subprocess.run(["git", "show", "6be1a61a:" + шлях], cwd=К, capture_output=True, check=True)
             (накладка / Path(шлях).name).write_bytes(вихід.stdout)
     sys.path.insert(0, str(накладка))
-import feed
-feed.каталог_на_диску("каталог_brief.xml")
+import фід_каталог
+фід_каталог.каталог_на_диску("каталог_brief.xml")
 кеш = Path(tempfile.gettempdir()) / ("кольори-утримання-" + режим + ".json")
 кеш.write_text("{}", "utf8")
 підсумок = []

@@ -23,7 +23,8 @@ def _арг(імʼя, типове=None):
 код = pathlib.Path(_арг("--код", КОРІНЬ / "джерела")).resolve()
 кеш = _арг("--кеш"); ліміт = int(_арг("--ліміт", 1200))
 os.chdir(код); sys.path.insert(0, str(код))
-import feed as Ф, bridge as B, геометрія_речі as КМ, fit as ПС
+import bridge as B, геометрія_речі as КМ, fit as ПС
+import фід_каталог as Ф
 import верхнє_суд as ВС, поломки as ПЛ
 
 print(f"код: {код}")
