@@ -2396,7 +2396,7 @@ vm.runInContext(fs.readFileSync('показ/розмова_ядра.js', 'utf8')
         схема = промпт_фото["answer_schema"]["properties"]["items"]["items"]
         самі_поля = схема["properties"]["record"]["properties"]["code"]["properties"]
         self.assertEqual(list(самі_поля), list(запис.поля_моделі(None)))
-        self.assertIn(("codebook", запис.підказка(None)), промпт_фото.items())
+        self.assertIn(("codebook", запис.підказка()), промпт_фото.items())
         self.assertEqual(схема["properties"]["photos"]["items"]["enum"], кадри)
         self.assertEqual(list(запит_фото["підписи"]), кадри)
         каталог = [{"id": "п-1", "слот": "верх", "назва": "Сорочка з каталогу",
