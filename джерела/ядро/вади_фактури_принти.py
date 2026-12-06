@@ -1,5 +1,5 @@
 """Фактури й принти з коду речі та видимості у складі (тема 1, §6.3–6.5)."""
-from dataclasses import dataclass
+from dataclasses import dataclass, replace
 from itertools import combinations
 
 from .відтінки import ВІДТІНКИ
@@ -52,7 +52,7 @@ def _поверхня(номер, місце, код):
     if принт == "none" or not діє("print", місце):
         принти = ()
     elif isinstance(принт, (list, tuple)) and all(isinstance(п, dict) for п in принт):
-        принти = tuple(п for п in принт if isinstance(п.get("motif"), str) and п["motif"] != "unknown")
+        принти = tuple(п for п in принт if _код(п, "motif")) or None
     else:
         принти = None
     барви = код.get("colour")
@@ -74,11 +74,19 @@ def поверхні(склад, речі, носіння=()):
         if видно == "no" or перекриття and річ.слот in _ПІД_ВЕРХНІМ and видно != "yes":
             continue
         код = {п: ф.значення for п, ф in річ.код.items()}
+        разом = _поверхня(н, річ.слот, код)
         частини = код.get("parts")
-        if річ.слот == "комплект" and isinstance(частини, (list, tuple)) and частини:
-            yield from (_поверхня(н, ч["slot"], ч) for ч in частини if isinstance(ч, dict) and "slot" in ч)
-        else:
-            yield _поверхня(н, річ.слот, код)
+        if річ.слот != "комплект" or not isinstance(частини, (list, tuple)) or not частини:
+            yield разом
+            continue
+        поверхні_частин = tuple(_поверхня(н, ч["slot"], ч) for ч in частини if isinstance(ч, dict) and "slot" in ч)
+        yield from поверхні_частин
+        # Старий запис може знати ознаку комплекту цілком без адреси частини.
+        блиск = (разом.блиск if разом.блиск in БЛИСКУЧІ
+                 and not any(ч.блиск in БЛИСКУЧІ for ч in поверхні_частин) else None)
+        принти = разом.принти if all(ч.принти is None for ч in поверхні_частин) else None
+        if блиск or принти:
+            yield replace(разом, блиск=блиск, принти=принти, рельєф=None, тканина=None)
 
 
 def _родини(відтінки):
