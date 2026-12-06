@@ -97,16 +97,29 @@ def тепло_закриває(межі, смуга):
     return до >= поріг and від >= поріг - 1
 
 
+def ступені_утеплення(річ):
+    """Ступені утеплення речі з запису (`insulation`, частина `degree`): один код, кандидати «не певний» чи () —
+    невідомо. Відсутність утеплення запис пише кодом «none» цілим полем (`запис.поле_запису` зводить
+    `{"degree": "none"}` до «none») — це ступінь «none», а не невідоме (вимір 19: 1 474 пари взуття з 3 442)."""
+    утеплення = (річ.код or {}).get("insulation")
+    значення = утеплення.значення if утеплення is not None else None
+    if значення == "none":
+        return ("none",)
+    ступінь = значення.get("degree") if isinstance(значення, dict) else None
+    if isinstance(ступінь, dict) and isinstance(ступінь.get(НЕ_ПЕВНИЙ), list):
+        return tuple(ступінь[НЕ_ПЕВНИЙ])
+    return (ступінь,) if isinstance(ступінь, str) and ступінь not in (НЕВІДОМО, НЕ_ПЕВНИЙ) else ()
+
+
 def _причина_взуття(річ):
     """Чому взуття не гріє на мороз за своїм записом (код причини), або None — гріє чи запису нема."""
     код = річ.код or {}
     if not код:
         return None
-    утеплення = код.get("insulation")
-    ступінь = утеплення.значення.get("degree") if утеплення is not None and isinstance(утеплення.значення, dict) else None
-    if ступінь == "warm":
+    ступені = ступені_утеплення(річ)
+    if ступені == ("warm",):
         return None
-    if ступінь in ("none", "light"):
+    if ступені and set(ступені) <= {"none", "light"}:
         return "shoes_not_warm"
     сезон = код.get("shop_season")
     сезони = сезон.значення if сезон is not None and isinstance(сезон.значення, (tuple, list)) else ()

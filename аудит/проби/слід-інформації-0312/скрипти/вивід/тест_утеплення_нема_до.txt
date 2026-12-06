@@ -1,0 +1,28 @@
+F
+======================================================================
+FAIL: test_утеплення_нема_цілим_полем_читають_як_ступінь_нема (ядро.тести.тест_запис_речі.ВзуттяЗапису.test_утеплення_нема_цілим_полем_читають_як_ступінь_нема)
+Запис каже відсутність утеплення кодом «none» цілим полем (`запис.поле_запису` зводить `{"degree": "none"}`
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/user/kod-shi-data/джерела/ядро/тести/тест_запис_речі.py", line 574, in test_утеплення_нема_цілим_полем_читають_як_ступінь_нема
+    self.assertEqual([р["ід"] for р in мороз.речі], ["ж-09868@emmeliedelage.com"])
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Lists differ: ['ж-0[18 chars].com', 'ж53-b97693af7aecc9eb430b@favoriteshoes[50 chars]com'] != ['ж-0[18 chars].com']
+
+First list contains 2 additional elements.
+First extra element 1:
+'ж53-b97693af7aecc9eb430b@favoriteshoes.com.ua'
+
+- ['ж-09868@emmeliedelage.com',
+?                             ^
+
++ ['ж-09868@emmeliedelage.com']
+?                             ^
+
+-  'ж53-b97693af7aecc9eb430b@favoriteshoes.com.ua',
+-  'ж53-e544f8a5e20fa01d0a7a@emmeliedelage.com']
+
+----------------------------------------------------------------------
+Ran 1 test in 0.056s
+
+FAILED (failures=1)
