@@ -1,0 +1,165 @@
+{
+ "reply": "Зрозуміла: ти йдеш пішки в офіс на роботу, надворі мінус п’ятнадцять і сніг, а образ має бути теплий і закритий — із зимовими чоботами та пальтом.",
+ "need": "case",
+ "facts": {
+  "occasion": {
+   "value": "work",
+   "words": [
+    4,
+    5,
+    6
+   ]
+  },
+  "role": {
+   "value": "worker",
+   "words": [
+    4,
+    5,
+    6
+   ],
+   "derived": true
+  },
+  "month": null,
+  "weekday": null,
+  "weather_band": {
+   "value": "deep_frost",
+   "words": [
+    8,
+    9
+   ]
+  },
+  "precipitation": {
+   "value": "snow",
+   "words": [
+    10,
+    11
+   ]
+  },
+  "formality": {
+   "value": "neat",
+   "words": [
+    3,
+    4,
+    5,
+    6
+   ],
+   "derived": true
+  },
+  "movement": {
+   "value": "walk",
+   "words": [
+    1,
+    2
+   ],
+   "derived": true
+  },
+  "surface": null,
+  "duration_h": null,
+  "walk_min": null,
+  "goal": null,
+  "goal_extra": null,
+  "goal_zones": null,
+  "palette": null,
+  "intent": null
+ },
+ "stages": [
+  {
+   "place": "office",
+   "words": [
+    3,
+    4,
+    5,
+    6
+   ]
+  }
+ ],
+ "named_items": [
+  {
+   "record": {
+    "kind": [
+     "boots"
+    ]
+   },
+   "name_words": [
+    17,
+    18
+   ],
+   "hers": "no",
+   "words": [
+    16,
+    17,
+    18
+   ]
+  },
+  {
+   "record": {
+    "kind": [
+     "coat"
+    ]
+   },
+   "name_words": [
+    20
+   ],
+   "hers": "no",
+   "words": [
+    19,
+    20
+   ]
+  }
+ ],
+ "story": [
+  {
+   "text": "She is walking to the office for a work day.",
+   "about": "occasion",
+   "words": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6
+   ]
+  },
+  {
+   "text": "It is minus fifteen outside.",
+   "about": "weather_band",
+   "words": [
+    7,
+    8,
+    9
+   ]
+  },
+  {
+   "text": "It is snowing.",
+   "about": "precipitation",
+   "words": [
+    10,
+    11
+   ]
+  },
+  {
+   "text": "She wants a warm, covered-up look.",
+   "about": "other",
+   "words": [
+    12,
+    13,
+    14,
+    15
+   ]
+  },
+  {
+   "text": "She wants winter boots and a coat in the look.",
+   "about": "named_items",
+   "words": [
+    16,
+    17,
+    18,
+    19,
+    20
+   ]
+  }
+ ],
+ "app_action": {
+  "intent": "not_requested"
+ }
+}
