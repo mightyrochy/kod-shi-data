@@ -2855,8 +2855,9 @@ class Е2_ТекстКарткиЯдра(unittest.TestCase):
                         текст = [{"about": {"#9999·99": "item"}, "says": "Сира відповідь."}]
                         порада, невідоме = [], []
                     if режим == "код":
-                        # код, який модель бачить у фактах (ключ `item_type`), у says — відмова (дошка 17604)
-                        порада = [{"about": речі, "says": "Приміряй сукню з черевиками за item_type."}]
+                        # код, який модель бачить у фактах (значення події `wedding_guest`), у says — відмова (дошка
+                        # 17604); назву речі із записом межа дає формами, і ключа `item_type` у фактах нема (#5494)
+                        порада = [{"about": речі, "says": "Приміряй сукню з черевиками на wedding_guest."}]
                     if режим == "маркер_кольору":
                         порада += [
                             {"about": речі, "says": "Колір [colour: terracotta]."},
@@ -3133,8 +3134,8 @@ console.log(JSON.stringify(результат));
         картка, запити = self._зібрати(режим="код")
         показ = self._показ(картка)
         self.assertEqual(показ["як_носити"], [])
-        self.assertNotIn("item_type", json.dumps(показ, ensure_ascii=False))
-        self.assertIn("у says стоїть код із фактів (item_type)", " ".join(запити[-1]["task"]["rules"]))
+        self.assertNotIn("wedding_guest", json.dumps(показ, ensure_ascii=False))
+        self.assertIn("у says стоїть код із фактів (wedding_guest)", " ".join(запити[-1]["task"]["rules"]))
 
     def test_маркер_кольору_в_says_не_доходить_до_картки(self):
         """Рядок із 17604 лишається службовим, навіть коли його слова є в назві речі."""
