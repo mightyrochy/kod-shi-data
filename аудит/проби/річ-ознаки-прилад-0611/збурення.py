@@ -78,8 +78,8 @@ def _hex(в):
 sys.path.insert(0, str(К / "джерела/прилади"))
 import знімок_мосту as З
 З.підготувати(str(К / "джерела"))
-import feed
-feed.каталог_на_диску("каталог_brief.xml")
+import фід_каталог
+фід_каталог.каталог_на_диску("каталог_brief.xml")
 кеш = Path(tempfile.mkdtemp()) / "кольори-збурення.json"
 кеш.write_text("{}", "utf8")
 threading.settrace(_гл)

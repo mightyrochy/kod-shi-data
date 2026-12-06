@@ -4,7 +4,9 @@
 import sys, os, gzip, collections, tempfile
 ТУТ = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, os.path.join(ТУТ, ".."))
-import feed, фід_слот as FS
+import фід_слот as FS
+import фід_розбір
+import фід_слот
 
 ЦІЛІ = {  # речі з ручного огляду куратора 23.09: id → слот, у якому вони мають бути
  "ж-10663": "взуття", "ж-08906": "взуття", "ж-09188": "взуття", "ж-09457": "взуття",
@@ -20,13 +22,13 @@ import feed, фід_слот as FS
 if not os.path.exists(сирий):
     with gzip.open(os.path.join(ТУТ, "..", "..", "каталог_повний.xml.gz"), "rb") as вх, open(сирий, "wb") as ф:
         ф.write(вх.read())
-к = feed.читати_yml(сирий)
+к = фід_розбір.читати_yml(сирий)
 к = к[0] if isinstance(к, tuple) else к
 рух, збої = collections.Counter(), []
 for o in к:
     ог = (o.get("категорія") or "").strip().lower()
-    ог = ог if ог in feed.ІМЕНА_СЛОТІВ else ((o.get("параметри") or {}).get("слот") or "").strip().lower()
-    нов = feed.слот(o)
+    ог = ог if ог in фід_слот.ІМЕНА_СЛОТІВ else ((o.get("параметри") or {}).get("слот") or "").strip().lower()
+    нов = фід_слот.слот(o)
     if FS._родина_слота(ог) != FS._родина_слота(нов or ""):
         рух[(ог or "—", нов or "нема слота")] += 1
     треба = ЦІЛІ.get(o["id"].split("@")[0], "—")

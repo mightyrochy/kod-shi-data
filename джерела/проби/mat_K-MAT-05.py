@@ -12,7 +12,8 @@
 import sys, pathlib, json, collections
 _К = pathlib.Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(_К))
-import feed as Ф, bridge as B, status as СТ
+import bridge as B, status as СТ
+import фід_каталог as Ф
 
 with open(_К / "стенд_вх.json", encoding="utf-8") as файл:
     вх = json.load(файл)

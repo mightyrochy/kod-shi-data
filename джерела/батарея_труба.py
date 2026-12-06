@@ -181,7 +181,9 @@ def _прогін_фіду():
     Фікстура — та сама, що в `run_outfit` (діалект Rozetka). Це доводить, що
     правило ДОСЯЖНЕ, і не доводить, що реальний магазин пише саме так.
     """
-    import os as _os, tempfile, feed
+    import os as _os, tempfile
+    import фід_розбір
+    import фід_добір
     try:
         import run_outfit as ПО
         шлях = _os.path.join(tempfile.gettempdir(), "гейт_каталог.xml")
@@ -206,7 +208,7 @@ def _прогін_фіду():
         _xml = ПО._зібрати_xml().replace("</offers>", _без_ключа + "\n</offers>")
         open(шлях, "w", encoding="utf-8").write(_xml)
         import colorspace as _cs
-        offers, _діаг = feed.читати_yml(шлях)
+        offers, _діаг = фід_розбір.читати_yml(шлях)
         каталог = []
         for o in offers:
             h = ПО._HEX.get(o.get("group_id"))
@@ -215,7 +217,7 @@ def _прогін_фіду():
             каталог.append(dict(id=o["id"], group_id=o["group_id"], lab=_cs.hx(h),
                                 впевненість=0.8, колір_назва=o["колір_назва"],
                                 фото_ключ=(o["фото"] or [None])[0]))
-        feed.лексикон(каталог, мін_n=2)
+        фід_добір.лексикон(каталог, мін_n=2)
     except Exception as _e:
         import os as _os, traceback as _tb   # п.14: не мовчати (форма bridge)
         if _os.environ.get("ЛЮСТЕРКО_ТРАСА"): _tb.print_exc()

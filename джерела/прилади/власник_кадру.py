@@ -17,7 +17,9 @@
 import collections, gzip, json, os, sys
 ТУТ = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, ТУТ)
-import feed
+import фід_розбір
+import фід_каталог
+import фід_збагачення
 import фід_власник_кадру as ВК
 from фід_фото import файл_фото
 
@@ -77,8 +79,8 @@ def факти(offers, збагачення, кадри):
 
 
 def main():
-    offers = feed.читати_yml(feed.каталог_на_диску())[0]
-    збагачення = feed.читати_збагачення()
+    offers = фід_розбір.читати_yml(фід_каталог.каталог_на_диску())[0]
+    збагачення = фід_збагачення.читати_збагачення()
     with gzip.open(МАНІФЕСТ, "rt", encoding="utf-8") as f:
         кадри = json.load(f)["кадри"]
     ф = факти(offers, збагачення, кадри)

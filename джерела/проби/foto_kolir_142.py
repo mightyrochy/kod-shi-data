@@ -6,7 +6,8 @@
 Запуск: cd джерела && python3 проби/foto_kolir_142.py"""
 import collections, os, subprocess, sys, types
 ТУТ = os.path.dirname(os.path.dirname(os.path.abspath(__file__))); sys.path.insert(0, ТУТ); os.chdir(ТУТ)
-import feed, фід_каталог as FK, фід_збагачення as FZ, verify as V, міст_основи as MO, palettes as PS, colorspace as CS
+import фід_каталог as FK, фід_збагачення as FZ, verify as V, міст_основи as MO, palettes as PS, colorspace as CS
+import фід_каталог
 import фід_розбір, фід_фото, фід_варіант as FV
 # ДО — файл main 94a5a47 цілим, а ядро відтоді перейменувало приватні імена (#1565, 23.10: `_СЕП_КОЛЬОРУ` → `СЕП_КОЛЬОРУ`, `V._у_дузі` → `у_дузі`, `слово_варіанта`
 # переїхало у `фід_кадр_колір`): старі імена — лише для цього завантаження, ядро не змінюють.
@@ -17,7 +18,7 @@ FV.слово_варіанта = __import__("фід_кадр_колір").сло
 зб, ім = FZ.читати_збагачення(), lambda н: (V.слово_крамниці(н or "") or {}).get("ім")
 def міра():
     по, бачені = collections.defaultdict(collections.Counter), set()
-    for r in FK.прочитати_каталог(feed.каталог_на_диску(), 0)["каталог"]:
+    for r in FK.прочитати_каталог(фід_каталог.каталог_на_диску(), 0)["каталог"]:
         з = зб.get(r["id"])
         if r["id"] in бачені or not FZ.збагачення_придатне(з) or r.get("чуже_фото"):
             continue

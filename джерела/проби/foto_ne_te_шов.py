@@ -9,7 +9,8 @@
 Запуск із теки `джерела`: `python3 проби/foto_ne_te_шов.py`."""
 import sys, os, json, tempfile, pathlib
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent.parent))
-import bridge as B, feed as F, вердикт_моделі as PL
+import bridge as B, вердикт_моделі as PL
+import фід_каталог as F
 
 with open("стенд_вх.json", encoding="utf-8") as файл:
     вх = json.load(файл)

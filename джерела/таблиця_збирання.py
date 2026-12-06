@@ -24,7 +24,8 @@ def зібрати(шлях_фіду, тека=None, байти_модулів=N
     відновлена з таблиці база хоч на знак розходиться з побудованою."""
     import builtins as _bi
     import trace as _СЛ
-    import feed as _Ф, фід_каталог as _ФК, фід_розбір as _ФР, фід_слот as _ФС
+    import фід_каталог as _ФК, фід_розбір as _ФР, фід_слот as _ФС
+    import фід_збагачення as _Ф
     тека = тека or _os.path.dirname(_os.path.abspath(_ФК.__file__))
     import tempfile as _tf
     кеш_кол = _os.path.join(_tf.mkdtemp(), "кеш_кольорів.json")   # порожній, як у продукті

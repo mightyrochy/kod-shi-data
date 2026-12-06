@@ -1,6 +1,6 @@
 import sys, os, json, urllib.request
 sys.path.insert(0, os.getcwd())
-import feed as F
+import фід_розбір as F
 _о = F.читати_yml
 F.читати_yml = lambda ш, показ=True: _о(getattr(ш, "name", ш), показ)
 ЖУРНАЛ = os.environ["USAGE_LOG"]

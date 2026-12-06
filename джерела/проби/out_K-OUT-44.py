@@ -11,7 +11,8 @@
 import sys, pathlib, json
 _КОРІНЬ = pathlib.Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(_КОРІНЬ))
-import feed as Ф, bridge as B, верхнє_догляд as OU
+import bridge as B, верхнє_догляд as OU
+import фід_каталог as Ф
 
 print("вживані параметри `догляд`:", OU.догляд.__code__.co_varnames[:4])
 with open(_КОРІНЬ / "стенд_вх.json", encoding="utf-8") as файл:

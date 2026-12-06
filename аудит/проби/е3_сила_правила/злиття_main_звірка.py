@@ -14,7 +14,8 @@ def головна():
     """Зіставляє предметні поля та перевіряє причини після злиття."""
     root = pathlib.Path.cwd()
     sys.path.insert(0, str(root / 'джерела'))
-    import feed
+    import фід_розбір
+    import фід_каталог
     import language_gate as merged
 
     before = '406dee33f85c1c7343c8f49b24f2e74df6e292ea'
@@ -23,7 +24,7 @@ def головна():
     old = types.ModuleType('мова_до_злиття')
     code = subprocess.check_output(['git', 'show', before + ':джерела/language_gate.py']).decode('utf-8')
     exec(compile(code, 'language_gate@' + before, 'exec'), old.__dict__)
-    items = feed.читати_yml(feed.каталог_на_диску())[0]
+    items = фід_розбір.читати_yml(фід_каталог.каталог_на_диску())[0]
     names = sorted({str(item.get('назва') or '') for item in items} - {''})
     phrases = [text for text, _, _ in merged._КЕЙСИ] + [
         'Рятуємо вас від перевантаження вибором', 'Камуфляжний принт цього сезону',

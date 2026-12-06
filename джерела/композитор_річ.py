@@ -20,7 +20,6 @@ _РІВЕНЬ_ЗОНА, зона кольору зі слова, метал пр
 import graph as ГР
 import колір_річ as _КР
 import colorspace as _cs
-import feed as _Ф
 import похибка_вимірів_тіла as _ПВТ
 
 

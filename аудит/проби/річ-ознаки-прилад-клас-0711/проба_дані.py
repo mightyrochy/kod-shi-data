@@ -4,8 +4,8 @@ from pathlib import Path
 sys.path.insert(0, str(К / "джерела/прилади"))
 import знімок_мосту as З
 З.підготувати(str(К / "джерела"))
-import feed
-feed.каталог_на_диску("каталог_brief.xml")
+import фід_каталог
+фід_каталог.каталог_на_диску("каталог_brief.xml")
 import personal_palette as PP, face_features as ФФ
 лік = collections.Counter()
 ор = PP.дані

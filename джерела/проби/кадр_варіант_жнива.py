@@ -3,7 +3,8 @@ import sys, tempfile
 from pathlib import Path
 КОРІНЬ = Path(__file__).resolve().parents[2]
 sys.path[:0] = [str(КОРІНЬ / "джерела"), str(КОРІНЬ / "zhnyvarka")]
-import feed, жниварка as ж, фід_власник_кадру as в, shopify_варіанти as ш
+import жниварка as ж, фід_власник_кадру as в, shopify_варіанти as ш
+import фід_розбір
 
 def main():
     """Звіряє сирі id платформи на виході канонізації й XML нового обходу."""
@@ -16,7 +17,7 @@ def main():
     with tempfile.TemporaryDirectory() as тека:
         шлях = Path(тека) / "каталог.xml"
         ж.записати_каталог(записи, str(шлях), "проба")
-        оф = feed.читати_yml(str(шлях))[0]
+        оф = фід_розбір.читати_yml(str(шлях))[0]
     assert len(оф) == 2 and оф[0]["параметри"]["власник_кадру"] == факти[0]["власник_кадру"]
     assert len(оф[0]["фото"]) == len(записи[0]["фото"]) == 8 and all(в.доказ_варіанта(оф[0], к) for к in оф[0]["фото"])
     assert not оф[1]["фото"] and not в.доказ_варіанта(оф[1], факти[0]["фото"][0])

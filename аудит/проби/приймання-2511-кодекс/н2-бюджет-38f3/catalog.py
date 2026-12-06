@@ -3,7 +3,8 @@ from tempfile import TemporaryDirectory
 from shutil import copyfile
 import pickle
 import socket
-import feed, фід_розбір, таблиця_каталогу, таблиця_збирання
+import фід_розбір, таблиця_каталогу, таблиця_збирання
+import фід_каталог
 
 def blocked(*args, **kwargs):
     raise RuntimeError("network disabled")
@@ -13,7 +14,7 @@ root = Path.cwd()
 archive = root / "каталог_повний.xml.gz"
 with TemporaryDirectory() as temp:
     copyfile(archive, Path(temp) / archive.name)
-    path = feed.каталог_на_диску(str(Path(temp) / archive.stem))
+    path = фід_каталог.каталог_на_диску(str(Path(temp) / archive.stem))
     table = таблиця_збирання.зібрати(path, str(root / "джерела"))
     offers = фід_розбір.офери_фіду(path)
     catalogue = таблиця_каталогу.відновити(table, offers)["каталог"]
