@@ -33,7 +33,7 @@ sys.path.insert(0, ТУТ)
 import фід_слот
 import фід_розбір
 import verify as V
-import silhouette as S
+import силует_реєстр as S
 from похибка_вимірів_тіла import КЛАС_ТОЧКА
 from фрази_формату import ЛИШЕ_JSON_КЛЮЧІ_UK
 from жнива_промпти import _ЗАГ_ВІЗЕРУНОК, _КРІЙ_ОДЯГУ, ПОВТОРІВ_ТИПОВО

@@ -31,10 +31,10 @@ class ОднеЧитання(unittest.TestCase):
             {"kind": "shirt", "colour": [{"shade": "deep_blue", "share": 1.0}], "length": {"uncertain": ["hip", "high_hip"]}}))
         self.assertEqual(р["код"]["length"], {НЕ_ПЕВНИЙ: ["hip", "high_hip"]})
 
-    def test_значення_поза_переліком_не_входить_і_збій_названо(self):
+    def test_вільне_слово_з_одного_читання_лишається_в_записі(self):
         р = запис.записати("верх", {}, [], lambda *_: відповідь({"kind": "shirt", "fit": "very_baggy"}))
-        self.assertEqual(р["код"].get("fit", НЕВІДОМО), НЕВІДОМО)
-        self.assertTrue(any(з.startswith("fit") for з in р["збої"]), р["збої"])
+        self.assertEqual(р["код"]["fit"], "very_baggy")
+        self.assertEqual(р["збої"], [])
 
     def test_опис_з_того_самого_виклику_і_відповідь_не_JSON_збоєм(self):
         р = запис.записати("верх", {}, [], lambda *_: відповідь({"kind": "shirt"}, "A blue cotton shirt."))

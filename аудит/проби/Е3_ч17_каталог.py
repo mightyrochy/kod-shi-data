@@ -23,7 +23,11 @@ import sys, pathlib, json, collections, os, io, contextlib, itertools
 КОРІНЬ = pathlib.Path(__file__).resolve().parents[2]
 код = pathlib.Path(sys.argv[sys.argv.index("--код") + 1]).resolve() if "--код" in sys.argv else КОРІНЬ / "джерела"
 os.chdir(код); sys.path.insert(0, str(код))
-import bridge as B, outfit as O, silhouette as СЛ, геометрія_речі as КМ, fit as ПС
+import bridge as B, outfit as O, геометрія_речі as КМ, fit as ПС
+import силует_запит
+import силует_крої
+import силует_лінії
+import силует_суд
 import фід_каталог as Ф
 import колір_річ as _КР
 import areas, colorspace as cs, аксесуари_структура as АС, суд_огляд as СО, формальність as ФОРМ
@@ -62,8 +66,8 @@ if not БЕЗ_КАТАЛОГУ:
         for (_, кв), (_, кн) in itertools.product(верхи, низи):
             речі = [КМ.у_річ(dict(за[("верх", кв)][0]), "верх", T), КМ.у_річ(dict(за[("низ", кн)][0]), "низ", T)]
             комбінацій += 1
-            літ[СЛ.літера(СЛ.обгортка(T, речі)).get("літера")] += 1
-            for z in СЛ.перевірити(T, речі, intent="conventional", мета="лестити"):
+            літ[силует_лінії.літера(силует_крої.обгортка(T, речі)).get("літера")] += 1
+            for z in силует_суд.перевірити(T, речі, intent="conventional", мета="лестити"):
                 if z["правило"] != "K-BOD-02": continue
                 коди = tuple(sorted({з["code"] for з in (z.get("заяви") or [])
                                      if з["code"] != "cut_not_declared_assumed_regular"}))
@@ -74,7 +78,7 @@ if not БЕЗ_КАТАЛОГУ:
     for (с, к), n in sorted(бод02.items(), key=lambda x: (-x[1], x[0])): print(f"   {n:5d}  {с:9s} {', '.join(к) or '—'}")
     print("специфікація форми (верх × низ, conventional):")
     for підпис, T in ТІЛА:
-        сп = СЛ.специфікація(T, intent="conventional")
+        сп = силует_запит.специфікація(T, intent="conventional")
         print(f"   {підпис:10s} перебрано {сп['перебрано']}, законних {сп['законних']}, "
               f"літера не названа {сп.get('літера_невідома', '—')}")
 

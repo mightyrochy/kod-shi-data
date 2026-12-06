@@ -196,7 +196,7 @@ from колір_тон import НАЗВИ_СІМЕЙ as _НАЗВИ_СІМЕЙ
     "activity": {"children": "діти", "rough_ground": "нерівний_ґрунт", "stroll": "прогулянка",
                  "walking": "ходьба", "bowling": "боулінг", "photoshoot": "фотосесія"},
     "surface": {"cobblestones": "бруківка", "asphalt": "асфальт", "parquet": "паркет",
-                "carpet": "килим", "grass": "трава", "stairs": "сходи"},
+                "carpet": "килим", "grass": "трава", "stairs": "сходи", "ice": "ожеледиця"},
     # опади — коди зовнішнього договору → сталі ключі ядра (п.12); `сценарій.ОПАДИ_КОДИ` — цей самий словник
     "precipitation": {"none": "ні", "possible_rain": "можливий_дощ", "rain": "дощ",
                       "sleet": "мокрий_сніг", "downpour": "злива", "snow": "сніг"},
@@ -1982,13 +1982,7 @@ def _опис_keep_by():
                                    "the data about the items (names, colours, materials), not on how the items "
                                    "look in the pictures. The photos did not get lost on the way; say the reason "
                                    "the code gives (values: reason — size_limit: with the photos the request "
-                                   "would exceed the size the app allows for one request; "
-                                   "retry_after_format_error: the first answer with the photos did not pass the "
-                                   "app's format check and the app asked again without them; "
-                                   "retry_after_model_error: the first request with the photos failed and the "
-                                   "app asked again without them; after_failed_swap: a replacement of an item "
-                                   "from the photos did not work out and the app asked for the explanation again "
-                                   "without the photos)",
+                                   "would exceed the size the app allows for one request)",
     "items_prices_links_are_true": "the items, the prices and the links on this card are true, so the outfit "
                                    "can be judged without the explanation",
     "palette_scheme_needs_portrait": "the selected colour scheme could not be checked without a portrait in her "

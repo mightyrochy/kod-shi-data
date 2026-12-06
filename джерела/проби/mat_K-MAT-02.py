@@ -15,7 +15,9 @@
 import sys, pathlib, json, collections
 _К = pathlib.Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(_К))
-import bridge as B, outfit as O, silhouette as СЛ, verify as V
+import bridge as B, outfit as O, verify as V
+import силует_припуск
+import силует_реєстр
 import фід_каталог as Ф
 import суд_чеклісти as СУД, status as СТ
 
@@ -24,10 +26,10 @@ with open(_К / "стенд_вх.json", encoding="utf-8") as файл:
 вх["каталог"] = Ф.каталог_на_диску("каталог_повний.xml"); вх["гілка"] = 0
 json.loads(B.виклик("запити", json.dumps(вх, ensure_ascii=False)))
 кат = B.каталог_останнього_пакета()
-СТРУКТУРНІ = {к for к, d in СЛ.КРОЇ.items()
+СТРУКТУРНІ = {к for к, d in силует_реєстр.КРОЇ.items()
               if max(list((d.get("форма") or {}).values())
                      + list((d.get("ease") or {}).values())) >= 1.40}
-рід = lambda r: (r.get("рід_тканини_слово") or СЛ.рід_тканини(r.get("текстура"))
+рід = lambda r: (r.get("рід_тканини_слово") or силует_припуск.рід_тканини(r.get("текстура"))
                  or V.рід_зі_слова(r.get("волокно") or "")["рід"]
                  or V.рід_зі_слова(r.get("матеріал") or "")["рід"])
 лік, конфлікт = collections.Counter(), []
