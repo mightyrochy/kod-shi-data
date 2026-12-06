@@ -282,6 +282,10 @@ class Річ(_Поняття):
     збої: tuple = ()
     джерело_слота: str = field(default=None, metadata={"пропустити_none": True})
     код: dict = field(default_factory=dict)
+    # Її річ з фото (`знання.закріплені_речі`): ід її знімка на телефоні й «чия» — ядро несе їх у картку, не читає;
+    # показ малює фото власної речі лише з `фото_ід` (`показ/екран/картка.js`, `речіДляПоказуП`).
+    фото_ід: str = field(default=None, metadata={"пропустити_none": True})
+    чия: str = field(default=None, metadata={"пропустити_none": True})
 
     def __post_init__(self):
         _без_чужих("Річ.поля", self.поля, ПОЛЯ_РЕЧІ)

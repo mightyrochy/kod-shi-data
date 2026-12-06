@@ -451,8 +451,10 @@ class ЇЇРічУРуках12(TestCase):
                     self.assertIn(запит._ЇЇ_РЕЧІ + запит._ЇЇ_РЕЧІ_СКЛАД, тіло["task"]["rules"])
                     self.assertNotIn("її-ф1", json.dumps(тіло["pool"], ensure_ascii=False))
                 картка, = [к for відп in журнал["відповіді"] for к in відп.get("картки", ()) if к["рука"] == 1]
-                self.assertEqual([(р["ід"], р.get("власна")) for р in картка["речі"]],
-                                 [("її-ф1", True), ("skirt", None), ("pumps", None), ("bag", None)])
+                # Фото її речі показ бере з телефона лише за `фото_ід` (`показ/екран/картка.js`, `речіДляПоказуП`).
+                self.assertEqual([(р["ід"], р.get("власна"), р.get("фото_ід"), р.get("чия")) for р in картка["речі"]],
+                                 [("її-ф1", True, "ф1", "невідомо"), ("skirt", None, None, None),
+                                  ("pumps", None, None, None), ("bag", None, None, None)])
                 self.assertEqual(картка["разом"], 3 * 1200)
 
 
