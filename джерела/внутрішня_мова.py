@@ -196,7 +196,7 @@ from колір_тон import НАЗВИ_СІМЕЙ as _НАЗВИ_СІМЕЙ
     "activity": {"children": "діти", "rough_ground": "нерівний_ґрунт", "stroll": "прогулянка",
                  "walking": "ходьба", "bowling": "боулінг", "photoshoot": "фотосесія"},
     "surface": {"cobblestones": "бруківка", "asphalt": "асфальт", "parquet": "паркет",
-                "carpet": "килим", "grass": "трава", "stairs": "сходи"},
+                "carpet": "килим", "grass": "трава", "stairs": "сходи", "ice": "ожеледиця"},
     # опади — коди зовнішнього договору → сталі ключі ядра (п.12); `сценарій.ОПАДИ_КОДИ` — цей самий словник
     "precipitation": {"none": "ні", "possible_rain": "можливий_дощ", "rain": "дощ",
                       "sleet": "мокрий_сніг", "downpour": "злива", "snow": "сніг"},
