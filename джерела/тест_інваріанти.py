@@ -1333,7 +1333,9 @@ class Посадка_ОдинКрай(unittest.TestCase):
                 речення, = картка["речення"]["text"]
                 self.assertTrue({номер_краю, *край["items"], *профіль}.issubset(речення["about"]))
                 self.assertEqual("твою талію 71 см" in речення["says"], bool(її_мірки))
-                self.assertEqual(sum("таблицею розмірів" in р["says"] for р in картка["речення"]["advice"]), 1)
+                # звірки мірок картка образу не несе — її місце у відповіді на «чи купувати» (`Е2-текст-жінці`, п.14)
+                self.assertEqual([ф for ф in факти.values() if ф.get("field") == "size_check"], [])
+                self.assertEqual([р["says"] for р in картка["речення"]["advice"]], ["Поєднай сукню з черевиками."])
 
 
     def test_записана_картка_приймає_числа_з_фактів(self):
