@@ -17,7 +17,7 @@ _К = pathlib.Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(_К))
 import bridge as B, outfit as O, silhouette as СЛ, verify as V
 import фід_каталог as Ф
-import суд_образу as СУД, status as СТ
+import суд_чеклісти as СУД, status as СТ
 
 with open(_К / "стенд_вх.json", encoding="utf-8") as файл:
     вх = json.load(файл)

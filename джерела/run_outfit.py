@@ -24,7 +24,7 @@ import colorspace as cs, palette as P, outfit as O, fit as ПС, silhouette as �
 import фід_розбір
 import фід_слот
 import фід_добір
-import суд_образу as _СУД   # Н-02-01, сесія 4
+import суд_силует as _СУД   # Н-02-01, сесія 4
 import profile as PR, language_gate as МГ, композитор_збирання as КМ, перевірка_образу
 
 # ── КАТАЛОГ: діалект Rozetka, реальні цінові й колірні патерни масмаркету ────

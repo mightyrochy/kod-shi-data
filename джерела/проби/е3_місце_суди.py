@@ -2,7 +2,7 @@
 """Перевіряє місце зібраної речі в суді палітри й три стани входу сегментації."""
 import os, sys
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
-import суд_образу as суд
+import суд_огляд as суд
 import суд_палітри
 import місце_речі as місце
 from вхід_правила import нема_входу
