@@ -1,0 +1,28 @@
+{
+ "версія": 1,
+ "запит": {
+  "model": "qwen/qwen3.5-9b",
+  "max_tokens": 4000,
+  "messages": [
+   {
+    "role": "user",
+    "content": [
+     {
+      "type": "text",
+      "text": "{\"task\": {\"role\": \"You are a personal stylist. Put together one outfit for her case.\", \"rules\": [\"Items one per line, garments first, then shoes and accessories: what it is, cut, length, color with its hex code, fabric.\", \"An outer layer only when the weather needs it; in the warm or hot band there is none.\", \"Last, why this outfit works, in 3–4 sentences.\"], \"limits\": [\"Do not name lightness numbers, body measurements or height in numbers, or body-type labels, and do not say you had limits.\", \"The answer is plain text laid out as the rules say, not JSON.\"], \"language\": \"English\", \"answer\": \"OUTFIT_TEXT\", \"input\": [\"\\\"case\\\" — her case: the occasion, where and when, the weather, the dress code, her wishes and refusals — as codes, her own words as quotes; do not take an item that goes against her refusals or her words\", \"\\\"goal_zones\\\" — the body zones she wants to draw the eye away from, with any goal; keep these zones quiet; the rest of the look follows goal\", \"\\\"person\\\" — facts about her from her photo and measurements, without conclusions: colors in hex (one per measurement), sizes in cm\"]}, \"case\": {\"her_day_in_words\": \"She is doing yoga in the morning.\", \"goal\": \"unknown\", \"goal_priorities\": \"unknown\", \"goal_zones\": \"unknown\", \"intent\": [], \"wishes\": \"unknown\", \"refusals\": \"unknown\", \"jewelry\": \"unknown\", \"palette_scheme\": \"unknown\", \"named_items\": [], \"day\": {\"occasion\": {\"value\": \"everyday\", \"source\": \"вивела\"}, \"role\": {\"value\": \"guest\", \"source\": \"її_слова\"}, \"month\": {\"value\": \"january\", \"source\": \"вивела\"}, \"weekday\": {\"value\": \"today\", \"source\": \"її_слова\"}, \"weather_band\": \"unknown\", \"wind_band\": \"unknown\", \"precipitation\": \"unknown\", \"formality\": {\"value\": [1, 2], \"source\": \"вивела\"}, \"movement\": {\"value\": \"sit\", \"source\": \"її_слова\"}, \"walk_min\": \"unknown\", \"surface\": \"unknown\", \"duration_hours\": \"unknown\", \"season\": {\"value\": \"winter\", \"source\": \"код\", \"from\": [\"month\"]}, \"formality_range\": {\"value\": [1, 2], \"source\": \"код\", \"from\": [\"formality\"]}, \"light\": \"unknown\", \"salt\": \"unknown\", \"stages\": [], \"unknown\": [\"weather_band\", \"wind_band\", \"precipitation\", \"walk_min\", \"surface\", \"duration_hours\", \"light\", \"salt\"]}}, \"person\": {\"skin_hex\": \"#b48e77\", \"hair_hex\": \"#716051\", \"eyes_hex\": \"#65663d\", \"height_cm\": 168, \"girths_cm\": {\"shoulders\": 98, \"bust\": 92, \"waist\": 74, \"hips\": 99}}}"
+     }
+    ]
+   }
+  ],
+  "temperature": 1
+ },
+ "відповідь": {
+  "status": 200,
+  "contentType": "application/json",
+  "headers": {
+   "x-model": "qwen/qwen3.5-9b"
+  },
+  "body": "{\"content\":[{\"type\":\"text\",\"text\":\"Ribbed knit turtleneck sweater in soft oatmeal (#E8E4D9), relaxed fit with dropped shoulders and long sleeves reaching the hip, stretch cotton blend.\\nWide-leg wool crepe trousers in deep forest green (#2F4F4F), high-waisted cut with a straight leg falling to the ankle, mid-weight woven fabric.\\nMinimalist leather slip-on loafer in taupe brown (#A68B7D), soft square toe with a low stacked heel for comfortable movement.\\nDelicate gold bar necklace in 14k yellow gold, thin profile resting lightly against the collarbone without adding bulk.\\nThis outfit balances comfort and elegance for an everyday guest appearance during a January morning yoga session. The neutral oatmeal top provides a warm, cozy base that contrasts beautifully with the cool forest green pants, keeping the silhouette streamlined and quiet. Footwear and accessories are chosen to be understated yet refined, allowing her to move effortlessly from yoga poses to social gatherings without breaking the winter dress code.\"}],\"usage\":{\"input_tokens\":702,\"output_tokens\":210},\"stop_reason\":\"end_turn\"}",
+  "секунд": 3.563
+ }
+}

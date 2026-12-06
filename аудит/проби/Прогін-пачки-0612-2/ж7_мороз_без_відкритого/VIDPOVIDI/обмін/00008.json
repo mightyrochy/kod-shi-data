@@ -1,0 +1,28 @@
+{
+ "версія": 1,
+ "запит": {
+  "model": "qwen/qwen3.5-9b",
+  "max_tokens": 4000,
+  "messages": [
+   {
+    "role": "user",
+    "content": [
+     {
+      "type": "text",
+      "text": "{\"task\": {\"role\": \"You read the description of an outfit and list its items as data.\", \"rules\": [\"One object per item — garment, shoes, bag, accessory, jewelry — in the order of the description, with its words and hex.\", \"One item carries one thing — of two alternatives list the first; a note in brackets is not an item.\", \"Slot \\\"accessory\\\" is for an item no other slot fits.\", \"\\\"is_outfit\\\" says whether the description is an outfit: no — when in place of items it has a refusal, a question or a note.\"], \"limits\": [\"Rely only on the input: do not invent what it does not contain.\", \"The answer is one JSON object following \\\"answer_schema\\\", without explanations and without ```.\"], \"language\": \"English\", \"answer\": \"ITEM_LIST\", \"answer_schema\": {\"is_outfit\": \"yes|no\", \"items\": [{\"name\": \"<what the item is>\", \"details\": \"<its cut, length and fabric>\", \"slot\": \"top|bottom|dress|set|outerwear|shoes|bag|scarf|headwear|belt|tights|socks|jewelry|earrings|collar_necklace|necklace|brooch|bracelet|ring|glasses|gloves|watch|swimwear|underwear|accessory\", \"color_hex\": \"<#rrggbb or null>\", \"worn\": \"<true, or false when the description says the outfit goes without it>\"}]}, \"input\": [\"\\\"description\\\" — the outfit description\"]}, \"description\": \"A structured wool-blend blazer in charcoal grey (#36454F), sharp tailoring with notch lapels that skim the hips, ending at the hip bone.\\nHigh-waisted wide-leg trousers in heavy twill fabric in navy blue (#1C2E49), falling straight to the ankle for a clean silhouette against the snow.\\nAn oversized silk-blend turtleneck sweater in cream (#FFFDD0), soft drape cut with a dropped shoulder line that sits comfortably at the collarbone.\\nBlack leather combat boots with a low heel, sturdy construction reaching mid-calf to provide traction on icy surfaces and protect from snow spray.\\nA longline wool coat in deep forest green (#2E4E36) worn as the outer layer, featuring a belted waist and hem reaching just below the knee to block wind while allowing easy movement for walking.\\nMinimalist gold-plated stud earrings in 18k vermeil with a matte finish, offering subtle warmth without reflecting harsh winter light.\\n\\nThis outfit works because the deep charcoal and navy base colors create a slimming vertical line that keeps attention on her face rather than any specific body zone she wishes to quiet. The high waist of the trousers combined with the blazer's sharp structure provides professional polish suitable for a work environment while the oversized turtleneck offers necessary warmth against the frost without adding bulk. Sturdy combat boots ensure safety and confidence as she walks through snow, grounding the entire look in practical elegance that balances formality with winter utility.\"}"
+     }
+    ]
+   }
+  ],
+  "temperature": 1
+ },
+ "відповідь": {
+  "status": 200,
+  "contentType": "application/json",
+  "headers": {
+   "x-model": "qwen/qwen3.5-9b"
+  },
+  "body": "{\"content\":[{\"type\":\"text\",\"text\":\"{\\\"is_outfit\\\":\\\"yes\\\",\\\"items\\\":[{\\\"name\\\":\\\"Blazer\\\",\\\"details\\\":\\\"structured wool-blend blazer, sharp tailoring with notch lapels, skims hips, ends at hip bone\\\",\\\"slot\\\":\\\"outerwear\\\",\\\"color_hex\\\":\\\"#36454F\\\",\\\"worn\\\":true},{\\\"name\\\":\\\"Trousers\\\",\\\"details\\\":\\\"high-waisted wide-leg trousers, heavy twill fabric, falling straight to ankle\\\",\\\"slot\\\":\\\"bottom\\\",\\\"color_hex\\\":\\\"#1C2E49\\\",\\\"worn\\\":true},{\\\"name\\\":\\\"Sweater\\\",\\\"details\\\":\\\"oversized silk-blend turtleneck, soft drape cut, dropped shoulder line sitting at collarbone\\\",\\\"slot\\\":\\\"top\\\",\\\"color_hex\\\":\\\"#FFFDD0\\\",\\\"worn\\\":true},{\\\"name\\\":\\\"Boots\\\",\\\"details\\\":\\\"black leather combat boots with low heel, sturdy construction reaching mid-calf\\\",\\\"slot\\\":\\\"shoes\\\",\\\"color_hex\\\":\\\"null\\\",\\\"worn\\\":true},{\\\"name\\\":\\\"Coat\\\",\\\"details\\\":\\\"longline wool coat, belted waist, hem reaching just below knee\\\",\\\"slot\\\":\\\"outerwear\\\",\\\"color_hex\\\":\\\"#2E4E36\\\",\\\"worn\\\":true},{\\\"name\\\":\\\"Earrings\\\",\\\"details\\\":\\\"minimalist gold-plated stud earrings, 18k vermeil, matte finish\\\",\\\"slot\\\":\\\"earrings\\\",\\\"color_hex\\\":\\\"null\\\",\\\"worn\\\":true}]}\"}],\"usage\":{\"input_tokens\":665,\"output_tokens\":277},\"stop_reason\":\"end_turn\"}",
+  "секунд": 4.166
+ }
+}
