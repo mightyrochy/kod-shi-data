@@ -148,7 +148,7 @@ import urllib.request
     },
 }
 # Робочі процеси на `pull_request` без фільтра шляхів: їхній запуск на голові обов'язковий (тест звіряє з .github/).
-ОБОВЯЗКОВІ = (".github/workflows/zbirka.yml", ".github/workflows/zhyvyi-ryadok.yml")
+ОБОВЯЗКОВІ = (".github/workflows/zbirka.yml",)
 ДОБРІ = {"success", "skipped"}
 # Job-и самозлиття (`samozlyttia.yml`, включно зі старим job «мітка»): їхні check runs — крок
 # злиття, а не CI голови; скасований чергою job «злиття» інакше навіки блокував би злиття за міткою (наряд

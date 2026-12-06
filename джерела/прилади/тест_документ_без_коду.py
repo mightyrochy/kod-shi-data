@@ -441,7 +441,7 @@ class Рішення(unittest.TestCase):
         self.не_зливати(lambda п: п["запуски"][0].update(status="in_progress", conclusion=None), "ще йде")
 
     def test_нема_обов_язкового_запуску(self):
-        self.не_зливати(lambda п: п["запуски"].pop(1), "zhyvyi-ryadok.yml")
+        self.не_зливати(lambda п: п["запуски"].pop(0), "zbirka.yml")
 
     def test_червоний_check_run(self):
         self.не_зливати(lambda п: п["check_runs"][5].update(conclusion="failure"), "зібрати показ-повний")
@@ -1507,10 +1507,6 @@ class Код(unittest.TestCase):
             self.assertIn(f"  {подія}:\n    types: [{тип}", сигнал)
             self.assertIn(f"github.event.workflow_run.event == '{подія}'", процес)
         self.assertRegex(процес, r"(?m)^    workflows: \[.*рецензія для самозлиття\]$")
-        with open(os.path.join(тека, "zhyvyi-ryadok.yml"), encoding="utf-8") as ф:
-            рядок = ф.read()
-        self.assertRegex(рядок, r"(?m)^  pull_request:\n    branches: \[main\]\n    types: \[.*ready_for_review\]$")
-        self.assertRegex(процес, r"(?m)^    workflows: \[.*рядок ЖИВИЙ ПІСЛЯ у тілі PR.*\]$")
         self.assertIn("github.event.workflow_run.event == 'pull_request'", процес)
 
 
