@@ -8,7 +8,7 @@ from unittest import TestCase
 from unittest.mock import patch
 import json
 
-from ядро import картка, знання, пул, протокол, річ, розбір, руки, суд, запит, ситуація as ситуація_м
+from ядро import картка, знання, пул, протокол, річ, розбір, руки, суд, запит, читач, ситуація as ситуація_м
 from ядро import придатність
 from ядро.тести import ситуації
 from ядро.поняття import Етап, Заява, НазванаРіч, Ситуація, Збій, Факт, НЕВІДОМО, НЕ_ПЕВНИЙ
@@ -1114,6 +1114,14 @@ class ДоговірН2(TestCase):
             with self.subTest(поле=поле):
                 дані = {"version": "1", "chosen": self.образ.номер, поле: приклад[поле]}
                 self.assertNotIsInstance(суд.вибір(дані, [self.образ], self.вироки, 1), Збій)
+        # Шлях руки (`руки._обмін`): записана відповідь Sonnet — `why` і `remove` дослівно, обраний — образ фікстури.
+        # Відкинутий запис дає повтор вибору; `remove` поза схемою читач лише пише в журнал.
+        текст = json.dumps({**відповідь, "chosen": self.образ.номер, "accept": []}, ensure_ascii=False)
+        прочитане, вибір = руки._прийняте(читач.читати(текст, розбір.межа("вибір")), "вибір", None, 1,
+                                          [self.образ], self.вироки, 1)
+        self.assertEqual(прочитане.відкинуті, ())  # ДО: відкинуто `remove` — «composition changes belong to repair»
+        self.assertIn("key_outside_schema:remove", прочитане.журнал)
+        self.assertEqual(вибір.обрано, self.образ.ід)
 
     def test_три_стани_чекліста(self):
         """Т28. Відсутні дані відрізнені від незастосовності й судженого."""
