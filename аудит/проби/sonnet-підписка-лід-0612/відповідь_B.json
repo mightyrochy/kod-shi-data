@@ -1,0 +1,125 @@
+{
+ "reply": "Зрозуміла: звичайний робочий день в офісі, до нього двадцять хвилин пішки, надворі мінус вісім і сніг. Якщо хочеш, скажи ще, чого тобі хотілося б від образу, а ні — пропусти.",
+ "need": "case",
+ "facts": {
+  "occasion": {
+   "value": "work",
+   "words": [
+    1,
+    2,
+    3,
+    4
+   ]
+  },
+  "role": {
+   "value": "worker",
+   "words": [
+    1,
+    2,
+    4
+   ],
+   "derived": true
+  },
+  "month": null,
+  "weekday": null,
+  "weather_band": {
+   "value": "frost",
+   "words": [
+    10,
+    11
+   ]
+  },
+  "precipitation": {
+   "value": "snow",
+   "words": [
+    13
+   ]
+  },
+  "formality": {
+   "value": "neat",
+   "words": [
+    1,
+    2,
+    3,
+    4
+   ],
+   "derived": true
+  },
+  "movement": {
+   "value": "walk",
+   "words": [
+    5,
+    6,
+    7,
+    8
+   ],
+   "derived": true
+  },
+  "surface": null,
+  "duration_h": null,
+  "walk_min": {
+   "value": 20,
+   "words": [
+    6,
+    7,
+    8
+   ]
+  },
+  "goal": null,
+  "goal_extra": null,
+  "goal_zones": null,
+  "palette": null,
+  "intent": null
+ },
+ "stages": [
+  {
+   "place": "office",
+   "words": [
+    3,
+    4
+   ]
+  }
+ ],
+ "story": [
+  {
+   "text": "She is dressing for a work day at the office.",
+   "about": "occasion",
+   "words": [
+    1,
+    2,
+    3,
+    4
+   ]
+  },
+  {
+   "text": "She walks to work for twenty minutes.",
+   "about": "walk_min",
+   "words": [
+    5,
+    6,
+    7,
+    8
+   ]
+  },
+  {
+   "text": "It is minus eight outside.",
+   "about": "weather_band",
+   "words": [
+    9,
+    10,
+    11
+   ]
+  },
+  {
+   "text": "It is snowing.",
+   "about": "precipitation",
+   "words": [
+    12,
+    13
+   ]
+  }
+ ],
+ "app_action": {
+  "intent": "not_requested"
+ }
+}
