@@ -1,0 +1,82 @@
+── ПРОМПТ (13154 симв.) ──
+Catalogue photo for item f1:
+
+Catalogue photo for item f2:
+
+Catalogue photo for item f3:
+
+Catalogue photo for item f4:
+
+Catalogue photo for item f5:
+
+Catalogue photo for item f6:
+
+Catalogue photo for item f7:
+
+{"task":{"role":"Ти стилістка Люстерка.","rules":["Write the sentences in English for the Ukrainian translator. Address her directly.","Пояснюй цей склад як стилістка. Спирайся лише на facts. У text стисло поясни, чому ці речі разом доречні.","У advice дай хоча б одну конкретну пораду, що робити з річчю цього складу: назви саму річ словом у says з її номером у дужках одразу після нього. Поради про носіння сумки не потрібні.","У names дай коротку назву кожної речі з needs_name за її номером.","Кожне says — одне завершене речення без службових заголовків. Матеріал підошви не визначає її зчеплення. Не додавай обставин дня, яких вона не назвала.","Факти held можна назвати кілька в одному реченні; topic називає саме те, чого бракує. Речення без факту held не каже, що чогось не знаєш, не стверджуєш чи не перевірила.","У text дай окреме речення про видиму форму образу. Вибери з facts річ і факт cut або length, у чиїх items є номер цієї речі. У says назви річ і поясни, як цей крій чи край веде погляд або створює об’єм. У about цього речення вкажи номери речі та її cut або length. У тому самому реченні пов’яжи ефект із її мірками або метою й додай номер цього факту в about. Її мірки мають field silhouette_measurements, її мета — silhouette_goal. Приклад about із фактів цього складу: [\"f1\", \"f30\", \"f34\"].","Мірки в профілі дозволяють порівнювати тільки записані обхвати. Сам зріст не показує пропорцій ніг або корпусу. Підкреслити або сховати ділянку можна за її метою. Про край із джерелом «крамниця» кажи зі слів крамниці, а клас із фото описує край на моделі в кадрі. Якщо немає ані мірок, ані мети, опиши ефект одягу загалом. Сантиметри крамниці називають довжину виробу від точки виміру. Висновок про силует має описувати видиму форму або ефект, без службових слів.","Прямий крій продовжує лінію тіла. Розкльошений крій додає ширини донизу. Запах або пояс роблять талію помітнішою.","Коли верх і низ об’ємні, заправлений верх або відкриті зап’ястя, щиколотки чи шия допомагають побачити форму.","Відкритий довгий шар, вертикальний шов або близькі за тоном верх і низ продовжують лінію образу.","Високий пояс, стрілка на штанах і взуття в тон низу можуть візуально подовжити лінію ніг.","Край подолу, манжети чи халяви привертає увагу до ділянки, на якій він закінчується.","Структуровані плечі врівноважують ширші стегна. М’які плечі й ширший низ врівноважують ширший верх.","Запах і приталений крій повторюють виражену талію. Прямий крій або відкрите пальто ведуть погляд уздовж фігури.","Факти виклику — під номерами f1, f2…; state — стан факту, items — номери речей, про які він; because — номери фактів, з яких він випливає: факт із because називай в about одного речення разом із хоч однією його причиною, і те саме речення каже, що відомо чи невідомо, чому і що їй зробити, коли причина це називає (без дії — лише коли жодна причина її не називає).","Кожне речення каже лише факти, на які спирається: about — перелік їхніх номерів, [\"f3\", \"f7\"]; стан кожного межа бере з факту, повторювати його не треба. Речення без опори не показується.","Речення, що спирається на факт held, вона бачить за кнопкою «Чого я не знаю», решту — в основному тексті: тож речення про те, чого ти не знаєш, не можеш сказати чи не перевірила, спирай на факт held, про який воно, — що саме невідомо і, коли цей чи інший факт про ту саму річ це називає, що вона може зробити, щоб це стало відомо. Коли один факт про річ каже, що чогось не можна сказати, а інший про ту саму річ — чого бракує чи що зробити, назви їх в about одного речення: що невідомо, чому і що їй зробити.","Кожен факт, крім item, known і stylist_choice, назви хоч в одному реченні.","Хоч одне речення text каже, під який її день цей образ — куди вона йде чи яка погода: назви в його about хоч один із фактів f8, f12, f13.","Про яку річ чи факт слово в says, познач його номером у дужках одразу після слова: «сорочка (f1)»; так позначений факт — теж опора речення, в about його можна не повторювати. Екран ці дужки знімає — вона читає лише слова. Решта says — людськими словами: стан і зміст факту — словами, а не його кодом. Числа в says — лише ті, що стоять у facts цього виклику.","Питань нема: ні в text, ні в unknown.","Назви вибір палітри та його причину з фактів. Це задум добору. Про те, чи вийшла схема в самому образі, кажи за фактами складу.","Поверни один JSON-об’єкт за answer_schema.","Звір надіслані фото з фактами відповідних речей. У wrong_photos назви нові невідповідності номерами їхніх фактів. Спостереження з фото до речень не додавай."],"states":["- stylist_choice — свідомий хід стилістки (reason — причина): поясни його з огляду на обрані речі.","- item — річ цього складу; назви її за типом чи слотом.","- known — відомий факт її ситуації (field — поле, value — значення): про нього не питай; це опора, а не новина.","- stylist_chose_scheme — the stylist chose the scheme for this outing: items are picked for it and the accent is checked against it (values: scheme — the scheme's name).","- stylist_chose_base — the stylist chose the base, the outfit's main colour (values: base — the colour's name; shade — light, dark, absent means medium).","- stylist_accent_place — the stylist says where the look's accent is (values: accent_in — jewellery: the accent is in the jewellery she named or wears; clothing: in a garment; other_accessories: in a bag, scarf, shoes or belt; none: the look has no separate accent; jewellery_metal — the metal of her jewellery today, when she named it).","- why_her_contrast — because it keeps her own light-dark contrast of the face.","- why_occasion — because it suits the level and mood of the occasion and place.","- why_weather — because it suits the day's weather, season and light.","- why_first_advice — because it is the first advice for her colouring and this outing asks for nothing else.","- same_kind_accessories_duplicate — знахідка про речі з items (без items — про весь образ); label — що саме, вже її словами: скажи це про ці речі.","- formality_spread_over_limit — знахідка про речі з items (без items — про весь образ); label — що саме, вже її словами: скажи це про ці речі.","- shoes_register_off_rest — знахідка про речі з items (без items — про весь образ); label — що саме, вже її словами: скажи це про ці речі.","- outfit_level_off_occasion — знахідка про речі з items (без items — про весь образ); label — що саме, вже її словами: скажи це про ці речі.","- outer_length_state_chosen_for_warmth — знахідка про речі з items (без items — про весь образ); label — що саме, вже її словами: скажи це про ці речі."]},"answer_schema":{"type":"object","properties":{"text":{"type":"array","items":{"type":"object","properties":{"about":{"type":"array","items":{"type":"string","pattern":"^f[0-9]+$"},"minItems":1},"says":{"type":"string","minLength":1}},"required":["about","says"],"additionalProperties":false},"minItems":0},"advice":{"type":"array","items":{"type":"object","properties":{"about":{"type":"array","items":{"type":"string","pattern":"^f[0-9]+$"},"minItems":1},"says":{"type":"string","minLength":1}},"required":["about","says"],"additionalProperties":false},"minItems":0},"names":{"type":"object","properties":{},"required":[],"additionalProperties":{"type":"string","minLength":1}},"wrong_photos":{"type":"array","items":{"type":"string","minLength":1},"minItems":0}},"required":["text","advice","names","wrong_photos"],"additionalProperties":false},"photos":["f1","f2","f3","f4","f5","f6","f7"],"confirmed_wrong_photos":[],"facts":{"f1":{"state":"item","slot":"outerwear","label":"пальто","item_type":"coat","color":"чорний"},"f2":{"state":"item","slot":"dress","label":"сукня","item_type":"cocktail_dress","color":"dark_grayish_red"},"f3":{"state":"item","slot":"shoes","label":"оксфорди","fabric":"хутро","sole":["tpr","eva"],"shop_measurements":{"каблук":{"value":0,"unit":"cm","source":"крамниця"}},"item_type":"ankle_boots","color":"dark_brown","heel":0.0},"f4":{"state":"item","slot":"belt","label":"пасок","fabric":"шкіра","item_type":"belt","color":"deep_purplish_red"},"f5":{"state":"item","slot":"bag","label":"сумка","fabric":"шкіра","item_type":"bag_generic","color":"reddish_black"},"f6":{"state":"item","slot":"earrings","label":"гвоздики","item_type":"earrings","color":"light_yellowish_pink"},"f7":{"state":"item","slot":"earrings","label":"підвіски","item_type":"earrings","color":"very_light_bluish_green"},"f8":{"state":"known","field":"подія","value":{"значення":"work","джерело":"вивела","уривок":"йду на роботу","з_чого":[],"межі":null}},"f9":{"state":"known","field":"роль","value":{"значення":"worker","джерело":"вивела","уривок":"роботу","з_чого":[],"межі":null}},"f10":{"state":"known","field":"місяць","value":{"значення":"january","джерело":"її_слова","уривок":"на","з_чого":[],"межі":null}},"f11":{"state":"known","field":"день_тижня","value":{"значення":"today","джерело":"вивела","уривок":"йду на роботу","з_чого":[],"межі":null}},"f12":{"state":"known","field":"смуга_погоди","value":{"значення":"frost","джерело":"її_слова","уривок":"мінус десять","з_чого":[],"межі":null}},"f13":{"state":"known","field":"опади","value":{"значення":"snow","джерело":"вивела","уривок":"сніг","з_чого":[],"межі":null}},"f14":{"state":"known","field":"ошатність","value":{"значення":"Охайне","джерело":"її_слова","уривок":"йду на роботу","з_чого":[],"межі":null}},"f15":{"state":"known","field":"рух","value":{"значення":"walk_a_lot","джерело":"вивела","уривок":"йду … пішки 20","з_чого":[],"межі":null}},"f16":{"state":"known","field":"поверхня","value":{"значення":"cobblestones","джерело":"її_слова","уривок":"йду на роботу","з_чого":[],"межі":null}},"f17":{"state":"known","field":"пішки_хв","value":{"значення":20,"джерело":"вивела","уривок":"20","з_чого":[],"межі":null}},"f18":{"state":"formality_spread_over_limit","items":["f3","f2"],"label":"ці речі надто різні за ошатністю"},"f19":{"state":"shoes_register_off_rest","items":["f3"],"label":"взуття простіше за решту образу"},"f20":{"state":"outfit_level_off_occasion","items":["f2","f3","f4","f5","f6","f7"],"label":"образ ошатніший, ніж просить нагода"},"f21":{"state":"outer_length_state_chosen_for_warmth","label":"довжину верхнього одягу й те, як його носити, я обрала заради тепла, а не пропорцій"},"f22":{"state":"same_kind_accessories_duplicate","items":["f5","f4"],"label":"ці речі грають в образі одну роль і змагаються за увагу: без однієї з них образ не втратить"},"f23":{"state":"why_first_advice","choice":"stylist","source":"model","rank":{"position":1,"rare":false},"part":"scheme"},"f24":{"state":"why_weather","choice":"stylist","source":"model","rank":{"position":1,"rare":false},"part":"scheme"},"f25":{"state":"stylist_accent_place","values":{"accent_in":"clothing"},"choice":"stylist","source":"model","part":"scheme"},"f26":{"state":"stylist_chose_scheme","values":{"scheme":"нейтрали+акцент"},"choice":"stylist","source":"model","rank":{"position":1,"rare":false},"part":"scheme","because":["f23","f24","f25"]},"f27":{"state":"why_her_contrast","choice":"stylist","source":"model","part":"base"},"f28":{"state":"why_occasion","choice":"stylist","source":"model","part":"base"},"f29":{"state":"stylist_chose_base","values":{"base":"бордовий","shade":"dark"},"choice":"stylist","source":"model","part":"base","because":["f27","f28"]},"f30":{"state":"known","items":["f1"],"field":"cut","value":"прямий","source":"фото"},"f31":{"state":"known","items":["f1"],"field":"length","value":"міді","source":"фото"},"f32":{"state":"known","items":["f2"],"field":"cut","value":"приталений","source":"фото"},"f33":{"state":"known","items":["f2"],"field":"length","value":"mid_thigh–knee","source":"фото"},"f34":{"state":"known","field":"silhouette_measurements","source":"profile","value":{"height_cm":154.0,"girths_cm":{"shoulders":90.0,"bust":84.0,"waist":64.0,"hips":88.0}}},"f35":{"state":"stylist_choice","items":["f3","f2"],"reason":"The formality spread between the smart formal dress and the neat smart shoes is wider than the allowance, but the strong architectural cut of the double-breasted coat balances this contrast appropriately for a work day.","finding":"f18"},"f36":{"state":"stylist_choice","items":["f3"],"reason":"The grey suede boots are slightly more casual than the formal dress, creating a register below the rest, yet the structured nature of the outerwear elevates the overall look to meet the work occasion requirements.","finding":"f19"},"f37":{"state":"stylist_choice","items":["f2","f3","f4","f5","f6","f7"],"reason":"The outfit's median level is slightly above the strict target range for standard work, but this elevated formality is a deliberate choice suitable for a professional worker on a frosty day with no prestige context issues.","finding":"f20"},"f38":{"state":"known","items":["f1"],"field":"way_to_wear","value":{"visible_under_coat":"no","unbuttoned":"no"}},"f39":{"state":"known","items":["f2"],"field":"way_to_wear","value":{"near_face":"no"}}}}
+
+── ВІДПОВІДЬ (2276 симв., 18.4 с, HTTP 200) ──
+{
+  "text": [
+    {
+      "about": ["f8", "f10"],
+      "says": "Цей образ підходить для роботи в січні сьогодні."
+    },
+    {
+      "about": ["f29", "f23", "f24"],
+      "says": "Міцний бордовий тон (f29) з червоною сукнею (f2) є основою, що підкреслює контраст шкіри та обирається як перший вибір колірної схеми для роботи (f23), а також враховує погоду з морозом (f24)."
+    },
+    {
+      "about": ["f30", "f1"],
+      "says": "Прямий силует чорного пальто (f1) продовжує вертикаль фігури від плечей до міді, що візуально подовжує зріст."
+    },
+    {
+      "about": ["f38", "f1"],
+      "says": "Пальто носять застібненим без видимого верхнього шару під ним."
+    },
+    {
+      "about": ["f2"],
+      "says": "Приталений крій сукні (f2) виділяє талію, а прямиий силует пальто створює візуальну контрастність між формою тіла та об'ємним верхом."
+    },
+    {
+      "about": ["f31", "f1"],
+      "says": "Мідійна довжина підолу (f31) дозволяє бачити щиколотки, що додає елегантності образу."
+    },
+    {
+      "about": ["f3", "f15", "f20"],
+      "says": "Прості оксфорди з хутром (f3) додані для тепла під час прогулянки по снігу (f15), хоча загальний рівень ошатності образу вищий за вимоги стандартної роботи (f20)."
+    },
+    {
+      "about": ["f4"],
+      "says": "Коричневий пасок доповнює взуття, але його колір не ідеально збігається із сукнею, створюючи трохи різні відтінки в нижній частині."
+    },
+    {
+      "about": ["f6", "f25"],
+      "says": "Білосніжні гвинтики (f6) є прикрасою на вухах, але головний акцент зміщується на кольорове рішення сукні."
+    },
+    {
+      "about": ["f7", "f25"],
+      "says": "Але сріблясті підвіски (f7) привертають увагу до вуха, додаючи яскравого блиску до образу."
+    }
+  ],
+  "advice": [
+    {
+      "about": ["f20"],
+      "says": "Зменште кількість прикрас або змініть їх на менш помітні, щоб знизити рівень ошатності, якщо він здається надмірним для роботи."
+    },
+    {
+      "about": ["f18", "f2"],
+      "says": "Об'єднайте сукню (f2) із іншими речами менш офіційного стилю, щоб збалансувати різницю в ошатності."
+    }
+  ],
+  "names": {
+    "f1": "пальто",
+    "f2": "сукня",
+    "f3": "оксфорди",
+    "f4": "пасок",
+    "f5": "сумка",
+    "f6": "гвоздики",
+    "f7": "підвіски"
+  },
+  "wrong_photos": []
+}
