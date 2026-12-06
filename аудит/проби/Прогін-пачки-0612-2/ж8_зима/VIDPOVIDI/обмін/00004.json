@@ -1,0 +1,28 @@
+{
+ "версія": 1,
+ "запит": {
+  "model": "qwen/qwen3.5-9b",
+  "max_tokens": 4000,
+  "messages": [
+   {
+    "role": "user",
+    "content": [
+     {
+      "type": "text",
+      "text": "{\"task\": {\"role\": \"You are a personal stylist. Put together one outfit for her case.\", \"rules\": [\"Items one per line, garments first, then shoes and accessories: what it is, cut, length, color with its hex code, fabric.\", \"An outer layer only when the weather needs it; in the warm or hot band there is none.\", \"Last, why this outfit works, in 3–4 sentences.\"], \"limits\": [\"Do not name lightness numbers, body measurements or height in numbers, or body-type labels, and do not say you had limits.\", \"The answer is plain text laid out as the rules say, not JSON.\"], \"language\": \"English\", \"answer\": \"OUTFIT_TEXT\", \"input\": [\"\\\"case\\\" — her case: the occasion, where and when, the weather, the dress code, her wishes and refusals — as codes, her own words as quotes; do not take an item that goes against her refusals or her words\", \"\\\"goal_zones\\\" — the body zones she wants to draw the eye away from, with any goal; keep these zones quiet; the rest of the look follows goal\", \"\\\"person\\\" — facts about her from her photo and measurements, without conclusions: colors in hex (one per measurement), sizes in cm\"]}, \"case\": {\"goal\": \"unknown\", \"goal_priorities\": \"unknown\", \"goal_zones\": \"unknown\", \"intent\": [], \"wishes\": \"unknown\", \"refusals\": \"unknown\", \"jewelry\": \"unknown\", \"palette_scheme\": \"unknown\", \"named_items\": [], \"day\": {\"occasion\": {\"value\": \"work\", \"source\": \"вивела\"}, \"role\": {\"value\": \"worker\", \"source\": \"вивела\"}, \"month\": {\"value\": \"january\", \"source\": \"її_слова\"}, \"weekday\": {\"value\": \"today\", \"source\": \"вивела\"}, \"weather_band\": {\"value\": \"frost\", \"source\": \"її_слова\"}, \"wind_band\": \"unknown\", \"precipitation\": {\"value\": \"snow\", \"source\": \"вивела\"}, \"formality\": {\"value\": [5, 6], \"source\": \"її_слова\"}, \"movement\": {\"value\": \"walk_a_lot\", \"source\": \"вивела\"}, \"walk_min\": {\"value\": 20, \"source\": \"вивела\"}, \"surface\": {\"value\": \"cobblestones\", \"source\": \"її_слова\"}, \"duration_hours\": \"unknown\", \"season\": {\"value\": \"winter\", \"source\": \"код\", \"from\": [\"month\"]}, \"formality_range\": {\"value\": [5, 6], \"source\": \"код\", \"from\": [\"formality\"]}, \"light\": \"unknown\", \"salt\": {\"value\": true, \"source\": \"код\", \"from\": [\"weather_band\", \"precipitation\"]}, \"stages\": [], \"unknown\": [\"wind_band\", \"duration_hours\", \"light\"]}}, \"person\": {\"skin_hex\": \"#caa38d\", \"hair_hex\": \"#221f1c\", \"eyes_hex\": \"#472911\", \"height_cm\": 154, \"girths_cm\": {\"shoulders\": 90, \"bust\": 84, \"waist\": 64, \"hips\": 88}}}"
+     }
+    ]
+   }
+  ],
+  "temperature": 1
+ },
+ "відповідь": {
+  "status": 200,
+  "contentType": "application/json",
+  "headers": {
+   "x-model": "qwen/qwen3.5-9b"
+  },
+  "body": "{\"content\":[{\"type\":\"text\",\"text\":\"Wool-blend structured blazer, boxy cut with a straight shoulder line and single-breasted front, charcoal gray (#3a3d42), heavy wool blend.\\nSlim-fit tailored trousers, tapered leg with a slight kick at the ankle, deep forest green (#1e3620), stretch twill with hidden elasticated waistband.\\nChunky leather-look combat boots, mid-calf height with thick lug soles and reinforced toe caps, black (#0a0a0a), synthetic leather treated for water resistance.\\nSilver-tone geometric stud earrings, small circle design, polished sterling silver finish, minimal surface area.\\nThis ensemble balances your need for warmth against the frost and snow with the durable wool blazer and waterproof boots, ensuring comfort while you walk frequently on uneven cobblestones. The dark forest green trousers draw attention to your legs without clinging to body zones, creating a streamlined silhouette that feels authoritative yet practical for a winter workday. The structured shoulders of the blazer provide an instant polished look appropriate for formality level five or six, while the neutral tones complement your warm skin tone and dark hair naturally.\"}],\"usage\":{\"input_tokens\":735,\"output_tokens\":234},\"stop_reason\":\"end_turn\"}",
+  "секунд": 3.927
+ }
+}

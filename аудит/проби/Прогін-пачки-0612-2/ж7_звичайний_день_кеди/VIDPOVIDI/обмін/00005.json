@@ -1,0 +1,28 @@
+{
+ "версія": 1,
+ "запит": {
+  "model": "qwen/qwen3.5-9b",
+  "max_tokens": 4000,
+  "messages": [
+   {
+    "role": "user",
+    "content": [
+     {
+      "type": "text",
+      "text": "{\"task\": {\"role\": \"You are a personal stylist. Put together one outfit for her case.\", \"rules\": [\"Items one per line, garments first, then shoes and accessories: what it is, cut, length, color with its hex code, fabric.\", \"An outer layer only when the weather needs it; in the warm or hot band there is none.\", \"Last, why this outfit works, in 3–4 sentences.\"], \"limits\": [\"Do not name lightness numbers, body measurements or height in numbers, or body-type labels, and do not say you had limits.\", \"The answer is plain text laid out as the rules say, not JSON.\"], \"language\": \"English\", \"answer\": \"OUTFIT_TEXT\", \"input\": [\"\\\"case\\\" — her case: the occasion, where and when, the weather, the dress code, her wishes and refusals — as codes, her own words as quotes; do not take an item that goes against her refusals or her words\", \"\\\"goal_zones\\\" — the body zones she wants to draw the eye away from, with any goal; keep these zones quiet; the rest of the look follows goal\", \"\\\"person\\\" — facts about her from her photo and measurements, without conclusions: colors in hex (one per measurement), sizes in cm\"]}, \"case\": {\"her_day_in_words\": \"She wants to take a walk with her children in the park and stop by the supermarket.\", \"goal\": \"unknown\", \"goal_priorities\": \"unknown\", \"goal_zones\": \"unknown\", \"intent\": [], \"wishes\": \"unknown\", \"refusals\": \"unknown\", \"jewelry\": \"unknown\", \"palette_scheme\": \"unknown\", \"named_items\": [], \"day\": {\"occasion\": {\"value\": \"walk\", \"source\": \"вивела\"}, \"role\": {\"value\": \"guest\", \"source\": \"її_слова\"}, \"month\": {\"value\": \"january\", \"source\": \"вивела\"}, \"weekday\": {\"value\": \"today\", \"source\": \"вивела\"}, \"weather_band\": \"unknown\", \"wind_band\": \"unknown\", \"precipitation\": \"unknown\", \"formality\": {\"value\": [3, 4], \"source\": \"вивела\"}, \"movement\": {\"value\": \"walk\", \"source\": \"її_слова\"}, \"walk_min\": \"unknown\", \"surface\": \"unknown\", \"duration_hours\": \"unknown\", \"season\": {\"value\": \"winter\", \"source\": \"код\", \"from\": [\"month\"]}, \"formality_range\": {\"value\": [3, 4], \"source\": \"код\", \"from\": [\"formality\"]}, \"light\": \"unknown\", \"salt\": \"unknown\", \"stages\": [], \"unknown\": [\"weather_band\", \"wind_band\", \"precipitation\", \"walk_min\", \"surface\", \"duration_hours\", \"light\", \"salt\"]}}, \"person\": {\"skin_hex\": \"#e5bfad\", \"hair_hex\": \"#c4b3a4\", \"eyes_hex\": \"#9093bd\", \"height_cm\": 160, \"girths_cm\": {\"shoulders\": 100, \"bust\": 98, \"waist\": 88, \"hips\": 100}}}"
+     }
+    ]
+   }
+  ],
+  "temperature": 1
+ },
+ "відповідь": {
+  "status": 200,
+  "contentType": "application/json",
+  "headers": {
+   "x-model": "qwen/qwen3.5-9b"
+  },
+  "body": "{\"content\":[{\"type\":\"text\",\"text\":\"Tonal Wool Blend Coat\\nMid-thigh length, A-line silhouette for ease of movement, color #c4b3a4 to match hair warmth, textured wool and fine cotton blend.\\nWool Knit Turtleneck Sweater\\nRelaxed fit with dropped shoulders to soften the neckline, long sleeves in a crew neck style, deep brown #6f5849 to ground the skin tone, thick gauge wool for insulation.\\nStraight-Leg Wool Trouser\\nFull length with a slightly high waistband, structured cut that flows freely when walking, medium charcoal gray #4a5045 to provide contrast against lighter tones, heavy worsted wool for warmth and shape retention.\\nLeather Ankle Boot\\nBlock heel height of three centimeters for stability on park paths and supermarket floors, rounded toe design, dark oxblood #5e2b2f leather that complements the earthy palette, lined with soft shearling for winter comfort.\\n\\nThis outfit works because the layered textures of wool and leather provide essential warmth for a January day while allowing effortless movement for walking children and carrying groceries. The tonal color story anchored by deep brown and charcoal gray keeps the look polished yet practical for transitioning from the park to the supermarket without feeling overdressed. Soft, rounded silhouettes like the A-line coat and relaxed sweater balance the structured trousers, creating a comfortable fit that accommodates layers underneath without sacrificing style.\"}],\"usage\":{\"input_tokens\":707,\"output_tokens\":292},\"stop_reason\":\"end_turn\"}",
+  "секунд": 4.753
+ }
+}
