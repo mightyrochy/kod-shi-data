@@ -555,6 +555,35 @@ class ВзуттяЗапису(unittest.TestCase):
                          {ід: вхід["речі"][ід]["опис"] for ід in вхід["типи"]})
         self.assertIn("demi-season", рядки["ж-08779@favoriteshoes.com.ua"]["description"])
 
+    def test_утеплення_нема_цілим_полем_читають_як_ступінь_нема(self):
+        """Запис каже відсутність утеплення кодом «none» цілим полем (`запис.поле_запису` зводить `{"degree": "none"}`
+        до «none»), а читачі тепла взуття брали ступінь лише з об'єкта: пара без утеплення з сезоном крамниці «зима»
+        закривала мороз, а стилістка бачила «unknown» (вимір 19: 1 474 пари з 3 442; у пулі −8 зі снігом — 15). Вхід —
+        три пари з того пулу; вихід — пул у мороз і колонка `warmth` у холод."""
+        from pathlib import Path
+
+        from ядро import пул, запит
+        from ядро.поняття import Ситуація
+        from ядро.тести.тест_н2 import _запис
+
+        шлях = Path(__file__).with_name("фікстури") / "утеплення_нема.json"
+        вхід = json.loads(шлях.read_text(encoding="utf-8"))
+        каталог = [_запис(ід, "взуття", тип=тип, фото=["https://example.org/boots.jpg"], мітки_речі=вхід["речі"][ід])
+                   for ід, тип in вхід["типи"].items()]
+        мороз = пул.зібрати(Ситуація(1, {"смуга_погоди": Факт("frost", "її_слова", "мороз")}), 1, 17, каталог)
+        self.assertEqual([р["ід"] for р in мороз.речі], ["ж-09868@emmeliedelage.com"])
+        self.assertEqual({р["ід"]: р["причина"] for р in мороз.відкинуто},
+                         {"ж53-e544f8a5e20fa01d0a7a@emmeliedelage.com": "shoes_not_warm",
+                          "ж53-b97693af7aecc9eb430b@favoriteshoes.com.ua": "shoes_not_warm"})
+        день = Ситуація(1, {"смуга_погоди": Факт("cold", "її_слова", "холодно")})
+        добір = пул.зібрати(день, 1, 17, каталог)
+        таблиця = json.loads(запит.запит("складання", добір, день, {}).модель["messages"][0]["content"])["pool"]
+        рядки = {добір.записи[р[0]].ід: dict(zip(таблиця["cols"], р)) for р in таблиця["rows"]}
+        self.assertEqual({ід: р["warmth"] for ід, р in рядки.items()},
+                         {"ж53-e544f8a5e20fa01d0a7a@emmeliedelage.com": "no insulation",
+                          "ж53-b97693af7aecc9eb430b@favoriteshoes.com.ua": "no insulation",
+                          "ж-09868@emmeliedelage.com": "warm insulation"})
+
     def test_непевне_утеплення_кандидата_словами_шкали(self):
         """Рецензія Codex #5404: модель вагається між ступенями утеплення — запис має `degree` «не певний»
         (`{"не_певний": ["light", "warm"]}`), і рядок кандидата каже це так само, як шкала: «light or warm insulation»,
