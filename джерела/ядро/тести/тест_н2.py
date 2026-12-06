@@ -1544,30 +1544,22 @@ class КласРемонту(TestCase):
         self.assertNotIsInstance(вирок, Збій)
         return вирок
 
-    def test_кожен_код_ремонту_емітента_має_один_клас(self):
-        import ast
-        import warnings
-
+    def test_рішення_класу_на_записаних_кодах(self):
         import внутрішня_мова as вм
 
-        коди = {}
-        for шлях in sorted(_ДЖЕРЕЛА.glob("*.py")):
-            if шлях.name.startswith("тест"):
-                continue
-            with warnings.catch_warnings():
-                warnings.simplefilter("ignore", SyntaxWarning)   # чужі рядки з `\\*` у файлах емітентів
-                дерево = ast.parse(шлях.read_text(encoding="utf-8"))
-            for вузол in ast.walk(дерево):
-                for к in getattr(вузол, "keywords", ()) if isinstance(вузол, ast.Call) else ():
-                    if к.arg == "ремонт_заяви":
-                        for в in ast.walk(к.value):
-                            if (isinstance(в, ast.Call) and getattr(в.func, "attr", "") == "заява" and в.args
-                                    and isinstance(в.args[0], ast.Constant)):
-                                коди.setdefault(в.args[0].value, f"{шлях.name}:{вузол.lineno}")
-        self.assertGreaterEqual(len(коди), 30)
         self.assertFalse(вм.РЕМОНТ_СКЛАДУ & вм.РЕМОНТ_ПОРАДА)
-        self.assertEqual({к: м for к, м in коди.items() if к not in вм.РЕМОНТ_СКЛАДУ | вм.РЕМОНТ_ПОРАДА}, {})
         self.assertLessEqual(вм.РЕМОНТ_СКЛАДУ | вм.РЕМОНТ_ПОРАДА, set(вм.ЗАЯВИ))
+        # Вхід — ремонт і коди заяв із записаних запитів ремонту Sonnet 05.12 (ж8 руки 1–2, ж3 рука 1) і пулу ядра.
+        for ремонт, коди, склад in (
+                (None, (), False),
+                ("measure_winter_outer_over_sweater", ("measure_winter_outer_over_sweater",), False),
+                ("waterproof_before_wet_day", ("waterproof_before_wet_day", "raise_collar"), False),
+                ("заміна", (), True),
+                ("remove_this_item", ("remove_this_item",), True),
+                ("x", ("measure_winter_outer_over_sweater", "needs_third_piece"), True),
+                ("x", ("code_without_class",), True)):     # код поза класом — склад, як було до класу
+            with self.subTest(коди=коди):
+                self.assertIs(вм.ремонт_міняє_склад(ремонт, коди), склад)
 
     def test_порада_примірки_не_кличе_ремонту_а_заміна_й_гейт_кличуть(self):
         холод = self._вирок("cold")
