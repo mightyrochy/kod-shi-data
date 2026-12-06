@@ -135,7 +135,9 @@ def взяти_кадр(url, спроб=3):
     причина = None
     for н in range(спроб):
         try:
-            з = urllib.request.Request(url, headers={"User-Agent": "Mozilla/5.0"})
+            # Адреса з кирилицею в шляху (`3704-ч.webp`) — IRI: браузер кодує її сам, urllib — ні (UnicodeEncodeError).
+            з = urllib.request.Request(urllib.parse.quote(url, safe=":/?#[]@!$&'()*+,;=%~"),
+                                       headers={"User-Agent": "Mozilla/5.0"})
             with urllib.request.urlopen(з, timeout=25) as в:
                 дані = в.read()
             І = Image.open(io.BytesIO(дані))
