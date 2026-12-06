@@ -79,8 +79,9 @@ window.MirrorMaterial = (() => {
     return window.Hand.art(active, "waiting", phase);
   }
 
-  // Decorative time-based reveal, not a percentage of backend work. Completion comes from the host.
-  function reveal(host, {startedAt=Date.now(), expectedSeconds=180, complete=false}={}) {
+  // Стадія роботи відкриває свою частину малюнка; час рухає інструмент тільки в її межах.
+  let paintId=0;
+  function reveal(host, {startedAt=Date.now(), stage=0, complete=false}={}) {
     const theme=active;
     host.innerHTML=window.Hand.art(theme,'building');
     const svg=host.querySelector('svg'), reduced=window.matchMedia?.('(prefers-reduced-motion: reduce)');
@@ -88,6 +89,14 @@ window.MirrorMaterial = (() => {
     const lines=[...svg.querySelectorAll('.sh')];
     const pigments=[...svg.querySelectorAll('.shar.zhov path,.shar.zel path,.pl,.pol')];
     const planes=[...svg.querySelectorAll('.kl-ch')];
+    const ns='http://www.w3.org/2000/svg',defs=document.createElementNS(ns,'defs');svg.prepend(defs);
+    const paint= pigment=>{
+      const clip=document.createElementNS(ns,'clipPath'),rect=document.createElementNS(ns,'rect');
+      clip.id='mirror-paint-'+(++paintId);clip.setAttribute('clipPathUnits','objectBoundingBox');
+      rect.setAttribute('height','1');rect.setAttribute('width','0');clip.append(rect);defs.append(clip);
+      pigment.setAttribute('clip-path','url(#'+clip.id+')');return rect;
+    };
+    const strokes=pigments.map(paint);
     const ordered=side=>[...svg.querySelectorAll('.vt-'+side+'-cut')].sort((a,b)=>Number(a.dataset.cutPair)-Number(b.dataset.cutPair));
     const leftCuts=ordered('l'),rightCuts=ordered('p');
     const pairs=Math.max(leftCuts.length,rightCuts.length);
@@ -95,13 +104,16 @@ window.MirrorMaterial = (() => {
     const part=(p,i,n,from=0,to=.88)=>clamp((p-from-i/Math.max(1,n-1)*(to-from))/.12);
     for(const path of lines){path.setAttribute('pathLength','1');path.style.strokeDasharray='1';}
     for(const path of cuts){path.setAttribute('pathLength','1');path.style.stroke='black';path.style.strokeWidth='3';path.style.strokeDasharray='1';}
+    const bounds=[0,.12,.3,.48,.62,.9,.97];
+    let phase=Math.max(0,Math.min(5,stage)),phaseSince=startedAt;
     let frame=0,last=-Infinity,stopped=false,progress=0,finishing=null,done=complete;
     function draw(now){
       if(stopped||!host.isConnected)return;
-      if(now-last>=(finishing?16:250)){
+      if(now-last>=(finishing?16:50)){
         last=now;
-        const seconds=Math.max(0,(Date.now()-startedAt)/1000);
-        const p=complete||reduced?.matches?1:finishing?finishing.from+(1-finishing.from)*clamp((now-finishing.at)/900):1-Math.exp(-seconds/Math.max(30,expectedSeconds));
+        const elapsed=Math.max(0,Date.now()-phaseSince);
+        const target=bounds[phase]+(bounds[phase+1]-bounds[phase])*(1-Math.exp(-elapsed/18000));
+        const p=complete||reduced?.matches?1:finishing?finishing.from+(1-finishing.from)*clamp((now-finishing.at)/900):Math.max(progress,target);
         progress=p;
         if(finishing&&p===1&&finishing.completeAt==null)finishing.completeAt=now;
         host.dataset.reveal=String(p);
@@ -112,9 +124,9 @@ window.MirrorMaterial = (() => {
             path.style.fill=t===1?'black':'none';path.style.strokeDashoffset=1-t;
           }
         }
-        lines.forEach((path,i)=>{path.style.strokeDashoffset=1-part(p,i,lines.length,0,.72);});
-        pigments.forEach((path,i)=>{path.style.opacity=part(p,i,pigments.length,.12,.88);});
-        planes.forEach((path,i)=>{const t=part(p,i,planes.length,0,.88);path.style.opacity=t;path.style.transform='translate(calc(var(--dx, 0px) * '+(1-t)+'),calc(var(--dy, 0px) * '+(1-t)+'))';});
+        lines.forEach((path,i)=>{path.style.strokeDashoffset=1-part(p,i,lines.length,0,.46);});
+        strokes.forEach((rect,i)=>rect.setAttribute('width',String(part(p,i,strokes.length,.58,.88))));
+        planes.forEach((path,i)=>{const t=clamp(p*planes.length-i),eased=t*t*(3-2*t);path.style.visibility=t>0?'visible':'hidden';path.style.transform='translate(calc(var(--dx, 80px) * '+(20*(1-eased))+'),calc(var(--dy, -80px) * '+(20*(1-eased))+')) rotate('+(-12*(1-eased))+'deg)';});
       }
       if(finishing&&(reduced?.matches||finishing.completeAt!=null&&now-finishing.completeAt>=200)){
         done=true;const callback=finishing.callback;finishing=null;callback?.();return;
@@ -123,6 +135,10 @@ window.MirrorMaterial = (() => {
     }
     draw(0);
     return {host,theme,startedAt,get done(){return done;},
+      setStage(next){
+        next=Math.max(0,Math.min(5,Number(next)||0));
+        if(next>phase){phase=next;phaseSince=Date.now();last=-Infinity;}
+      },
       finish(callback){
         if(stopped||finishing||done)return;
         host.classList.add("reveal-finishing");
