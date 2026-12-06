@@ -201,6 +201,73 @@ class Т17_Рука2(TestCase):
         self.assertIn("мірки.рівні", к2.збій.що)
 
 
+
+class ВибірЗаЇЇПроханням(TestCase):
+    """Вада 13 області «складання й суд» (дошка 17697), крок 13.2: вона просила прикраси з цим образом (плитка
+    «прикраси» — золото), а з двох прийнятих образів руки один без жодної прикраси — суд каже
+    `she_asked_jewellery_none_in_outfit`. Модель вибирає лише серед образів, що найменше не виконують її прохання
+    (`суд.виконують_прохання`); ДО (`main`) на вибір ішли обидва, і заглушка брала перший — образ без прикрас. Рука 1:
+    рука 2 на цьому каталозі — відмова поломки (K-CRA-01 не діє), до вибору вона не доходить."""
+
+    def _прогнати(self, прикраси):
+        каталог = [_запис("dress1", "сукня", тип="сукня"), _запис("dress2", "сукня", тип="сукня"),
+                   _запис("pumps1", "взуття", тип="туфлі"), _запис("pumps2", "взуття", тип="туфлі"),
+                   _запис("bag1", "сумка"), _запис("bag2", "сумка"), _запис("studs", "сережки", тип="сережки")]
+        на_вибір = {}
+
+        def відповідь(з):
+            тіло = json.loads(з["модель"]["messages"][0]["content"])
+            if з["вид"] == "складання":
+                к = тіло["pool"]["cols"]
+                види = {}
+                for р in тіло["pool"]["rows"]:
+                    види.setdefault(р[к.index("kind")], []).append(р[к.index("n")])
+                пари = [нн for нн in види.values() if len(нн) == 2]
+                одна, = [нн[0] for нн in види.values() if len(нн) == 1]
+                дані = {"outfits": [{"id": "o1", "items": [нн[0] for нн in пари]},
+                                    {"id": "o2", "items": [нн[1] for нн in пари] + [одна]}]}
+                return {"текст": json.dumps({"version": "1", **дані}, ensure_ascii=False)}
+            if з["вид"] == "вибір":
+                на_вибір[з["рука"]] = [(о["id"], sorted(з["code"] for з in о["findings"]
+                                                         if з["code"] == "she_asked_jewellery_none_in_outfit"))
+                                       for о in тіло["verdict"]]
+            return _складач(з)
+
+        вхід = обвязка.вхід_с5(каталог=каталог, факти={"прикраси": прикраси} if прикраси else {})
+        в, _ = обвязка.прогнати(протокол, вхід, відповідь)
+        return в, на_вибір
+
+    def test_образ_без_її_прикрас_не_йде_на_вибір(self):
+        в, на_вибір = self._прогнати("gold")
+        self.assertEqual(на_вибір[1], [("o2", [])])
+        self.assertIn("studs", {р["ід"] for р in _картки(в)[1].речі})
+        звужено, = [з for з in в["звіт"] if з.get("заява") == "her_requests_narrow_choice" and з["рука"] == 1]
+        self.assertEqual((len(звужено["лишилось"]), len(звужено["знято"])), (1, 1))
+
+    def test_без_її_прохання_вибір_між_усіма(self):
+        в, на_вибір = self._прогнати(None)
+        self.assertEqual(на_вибір[1], [("o1", []), ("o2", [])])
+        self.assertFalse([з for з in в["звіт"] if з.get("заява") == "her_requests_narrow_choice"])
+
+    def test_найменше_невиконаних_утримане_не_лічиться(self):
+        from types import SimpleNamespace as Н
+
+        from ядро.поняття import Заява
+
+        def вирок(*коди, утримано=()):
+            return Н(заяви=tuple(Заява(ід=f"f{і}", код=к, значення={"утримано": True} if к in утримано else {})
+                                 for і, к in enumerate(коди)))
+        образи = tuple(Н(ід=ід) for ід in ("o1", "o2", "o3", "o4"))
+        вироки = {"o1": вирок("lead_metal_not_her_wish", "she_asked_no_jewellery"),
+                  "o2": вирок("lead_metal_not_her_wish", "accent_echoed"),
+                  "o3": вирок("she_wanted_non_metal_jewellery", "she_asked_jewellery_none_in_outfit",
+                              утримано=("she_asked_jewellery_none_in_outfit",)),
+                  "o4": вирок("she_asked_jewellery_none_in_outfit", "lead_metal_not_her_wish")}
+        self.assertEqual([о.ід for о in суд.виконують_прохання(образи, вироки)], ["o2", "o3"])
+        self.assertEqual(суд.виконують_прохання(образи[:1], вироки), образи[:1])
+        self.assertEqual(суд.виконують_прохання((), {}), ())
+
+
 class ДоповненняПісляРемонту(TestCase):
     def test_суд_після_ремонту_бачить_каталожний_шарф(self):
         каталог = [
@@ -349,8 +416,9 @@ class ВідновленняСкладання(TestCase):
 
         каталог = _складений_каталог() + [
             _запис("coat", "верхній_шар", тип="пальто"),
-            _запис("summer-scarf", "шарф", мітки_речі={"код": {"kind": "kerchief", "shop_season": ["summer"]},
-                                                      "опис": "A thin satin kerchief."}),
+            # літня тканина запису (K-MAT-03): зламаний K-MAT-03 руки 2 пускає її в мороз
+            _запис("summer-scarf", "шарф", мітки_речі={"код": {"kind": "kerchief", "fabric_type": "chiffon"},
+                                                      "опис": "A thin chiffon kerchief."}),
         ]
         вхід = обвязка.вхід_с5(каталог=каталог, факти={"подія": "everyday", "смуга_погоди": "frost"})
         поломка = {"правила": ("K-MAT-03",), "коди": ("K-MAT-03",), "місця": ("pool",),

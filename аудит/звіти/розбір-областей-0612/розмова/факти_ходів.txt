@@ -1,0 +1,112 @@
+## ж1_робота_блуза_фото · хід 1 · «хочу на роботу образ із моєю блузою з фото і костюмом-двійкою»
+   need = build
+   occasion      = work                   вивела    «хочу на»
+   role          = worker                 вивела    «роботу»
+   formality     = (7, 7)                 її_слова  «образ»
+   story[occasion] = She wants a work outfit with her blouse from the photo and a two-piece suit. «хочу на роботу образ із моєю блузою з фото і костюмом-двійкою»
+   ВІДКИНУТО facts.month: word 12 is not one of her words; her words are 1 to 11 | сире={'value': 'january', 'words': [12], 'derived': False}
+   ВІДКИНУТО facts.weekday: word 13 is not one of her words; her words are 1 to 11 | сире={'value': 'today', 'words': [13], 'derived': True}
+   ВІДКИНУТО facts.goal: word 14 is not one of her words; her words are 1 to 11 | сире={'value': 'flatter', 'words': [14], 'derived': True}
+   ВІДКИНУТО app_action: word 12 is not one of her words; her words are 1 to 11 | сире={'intent': 'requested', 'words': [12, 13, 14], 'tool': {'name': 'save_scenario', 'args': {'as_new': True}}}
+## ж1_робота_дощ_замша · хід 1 · «на роботу пішки, увесь день дощ, взуття — замшеві чоботи»
+   need = case
+   occasion      = work                   вивела    «на роботу»
+   weather_band  = cool                   її_слова  «дощ»
+   precipitation = rain                   вивела    «дощ»
+   formality     = (5, 6)                 вивела    «на»
+   movement      = walk                   вивела    «пішки»
+   stage        = place=невідомо part=невідомо out=невідомо «на роботу»
+   refusals = {}
+   story[occasion] = She is going to work on foot in rainy weather and wants to wear suede boots. «на роботу»
+   app_action = None
+## ж2_йога_зранку · хід 1 · «йога зранку»
+   need = case
+   occasion      = sport                  вивела    «йога»
+   role          = worker                 вивела    «зранку»
+   movement      = sit                    вивела    «зранку»
+   app_action = {'name': 'save_scenario', 'args': {}}
+## ж2_похорон_срібло · хід 1 · «похорон дідуся в четвер зранку, прикраси хочу срібні»
+   occasion      = mourning               вивела    «похорон»
+   role          = close_family           вивела    «дідуся в»
+   month         = january                її_слова  «четвер»
+   weekday       = thursday               її_слова  «зранку»
+   formality     = (8, 8)                 вивела    «похорон»
+   stage        = place=невідомо part=невідомо out=невідомо «похорон»
+   refusals = {}
+   story[occasion] = I'm going to my grandfather's funeral on Thursday morning and want silver jewelry. «похорон дідуся в четвер зранку»
+   story[wishes] = I want silver jewelry. «прикраси хочу срібні»
+   app_action = None
+   ВІДКИНУТО wishes: lists every value of this field; name only the values she said | сире=[{'record': {'kind': ['tights', 'socks'], 'nickname': ['suit'], 'material': ['textile'], 'fiber': ['cotton', 'linen', 'wool', 'cashmere', 'alpaca', 'm
+## ж3_мороз_зміна_з_чату · хід 1 · «на роботу в офіс, йду пішки 20 хвилин, надворі мінус вісім і сніг»
+   occasion      = work                   вивела    «на роботу в офіс»
+   role          = worker                 вивела    «на роботу в офіс»
+   month         = january                її_слова  «мінус вісім»
+   weekday       = today                  вивела    «йду»
+   weather_band  = deep_frost             її_слова  «мінус вісім»
+   precipitation = snow                   вивела    «сніг»
+   formality     = (5, 6)                 її_слова  «офіс, йду»
+   movement      = walk_a_lot             вивела    «йду пішки 20 хвилин»
+   surface       = cobblestones           її_слова  «пішки 20 хвилин»
+   duration_h    = 0.333                  вивела    «йду пішки 20 хвилин»
+   walk_min      = 20                     її_слова  «20 хвилин»
+   goal          = conceal                її_слова  «мінус вісім»
+   goal_extra    = ('comfort',)           вивела    «мінус вісім»
+   goal_zones    = ('legs',)              її_слова  «мінус вісім»
+   palette       = tonal                  її_слова  «офіс»
+   intent        = context_optimal        вивела    «йду»
+   story[occasion] = She is going to work in the office on foot for twenty minutes. It's minus eight degrees outside and snowing. «на роботу в офіс, йду пішки 20 хвилин, надворі мінус вісім і сніг»
+   app_action = {'name': 'save_scenario', 'args': {}}
+## ж7_звичайний_день_кеди · хід 1 · «просто погуляти з дітьми в парку і заскочити в супермаркет»
+   need = case
+   question = А що це за день?
+   occasion      = everyday               вивела    «просто погуляти з дітьми в парку і заскочити в супермаркет»
+   role          = guest                  її_слова  «погуляти з дітьми»
+   month         = january                вивела    «просто»
+   weekday       = today                  її_слова  «погуляти»
+   formality     = (3, 4)                 вивела    «просто погуляти з дітьми в парку і заскочити в супермаркет»
+   movement      = walk                   її_слова  «погуляти»
+   intent        = conventional           вивела    «просто погуляти з дітьми в парку і заскочити в супермаркет»
+   app_action = None
+## ж7_звичайний_день_кеди · хід 2 · «у мене є білі кеди, хочу піти в них»
+   need = none
+   occasion      = everyday               вивела    «просто погуляти»
+   role          = guest                  її_слова  «з дітьми»
+   month         = january                вивела    «просто погуляти»
+   weekday       = today                  її_слова  «просто погуляти»
+   formality     = (3, 4)                 вивела    «просто погуляти»
+   movement      = walk                   її_слова  «погуляти»
+   palette       = color_block            вивела    «просто»
+   intent        = conventional           вивела    «просто погуляти»
+   stage        = place=невідомо part=невідомо out=невідомо «просто погуляти»
+   refusals = {}
+   story[occasion] = She wants to go for a walk with her children in the park and stop by the supermarket. «просто погуляти»
+   story[named_items] = She has white sneakers and wants to wear them. «у … них»
+   app_action = None
+## ж7_мороз_без_відкритого · хід 1 · «Йду пішки в офіс на роботу, надворі мінус п’ятнадцять і сніг. Потрібен теплий закритий образ із зимовими чоботами та пальтом.»
+   need = item
+   occasion      = work                   вивела    «Йду пішки в офіс на роботу»
+   role          = worker                 вивела    «роботу»
+   weather_band  = frost                  її_слова  «надворі мінус п’ятнадцять»
+   precipitation = snow                   вивела    «і сніг»
+   movement      = walk                   вивела    «Йду пішки»
+   app_action = {'name': 'find_item', 'args': {'item_type': 'coat', 'colour': 'black', 'length': 'knee', 'cut': 'straight', 'pattern': 'solid', 'texture': 'smooth_matte', 'shine': 'matte'}}
+## ж8_зима · хід 1 · «на вулиці мінус десять і сніг, йду на роботу пішки 20 хвилин»
+   need = case
+   occasion      = work                   вивела    «йду на роботу»
+   role          = worker                 вивела    «роботу»
+   month         = january                її_слова  «на»
+   weekday       = today                  вивела    «йду на роботу»
+   weather_band  = frost                  її_слова  «мінус десять»
+   precipitation = snow                   вивела    «сніг»
+   formality     = (5, 6)                 її_слова  «йду на роботу»
+   movement      = walk_a_lot             вивела    «йду … пішки 20»
+   surface       = cobblestones           її_слова  «йду на роботу»
+   duration_h    = 0.333                  вивела    «хвилин»
+   walk_min      = 20                     вивела    «20»
+   goal          = conceal                її_слова  «йду на роботу»
+   goal_extra    = ('comfort',)           вивела    «йду на роботу»
+   goal_zones    = ('legs',)              вивела    «йду на роботу»
+   story[occasion] = She's going to work on foot in the snow, it's minus ten degrees. «на вулиці мінус десять і сніг, йду на роботу пішки 20 хвилин»
+   app_action = None
+   ВІДКИНУТО facts.palette: word 1234567890 is not one of her words; her words are 1 to 12 | сире={'value': 'color_block', 'words': [1234567890], 'derived': False}
+   ВІДКИНУТО facts.intent: word 1234567890 is not one of her words; her words are 1 to 12 | сире={'value': 'context_optimal', 'words': [1234567890], 'derived': False}

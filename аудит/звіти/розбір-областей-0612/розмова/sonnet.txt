@@ -1,0 +1,59 @@
+## Sonnet смуга-0612 · ж8_зима · «на вулиці мінус десять і сніг, йду на роботу пішки 20 хвилин»
+   need = case
+   occasion      = work                   її_слова  «на роботу»
+   weather_band  = deep_frost             її_слова  «мінус десять»
+   precipitation = snow                   її_слова  «сніг»
+   formality     = (5, 6)                 вивела    «на роботу»
+   movement      = walk                   вивела    «пішки»
+   walk_min      = 20                     її_слова  «20 хвилин»
+   stage = place=office part=невідомо out=False «на роботу»
+   story[occasion] = She is dressing for a regular work day. «на роботу»
+   story[weather_band] = It is about minus ten degrees outside. «мінус десять»
+   story[precipitation] = It is snowing. «сніг»
+   story[movement] = She walks to work. «пішки»
+   story[walk_min] = The walk to work takes 20 minutes. «20 хвилин»
+   app_action = None
+## Sonnet смуга-0612 · ж7_мороз_без_відкритого · «Йду пішки в офіс на роботу, надворі мінус п’ятнадцять і сніг. Потрібен теплий закритий образ із зимовими чоботами та пальтом.»
+   need = case
+   occasion      = work                   її_слова  «офіс на роботу»
+   role          = worker                 вивела    «офіс на роботу»
+   weather_band  = deep_frost             її_слова  «мінус п’ятнадцять»
+   precipitation = snow                   її_слова  «і сніг»
+   formality     = (5, 6)                 вивела    «в офіс на роботу»
+   movement      = walk                   вивела    «Йду пішки»
+   stage = place=office part=невідомо out=невідомо «в офіс на роботу»
+   named_item = {'kind': ('boots',)} colour=невідомо hers=False «із зимовими чоботами»
+   named_item = {'kind': ('coat',)} colour=невідомо hers=False «та пальтом»
+   story[occasion] = She is walking to the office for a work day. «Йду пішки в офіс на роботу»
+   story[weather_band] = It is minus fifteen outside. «надворі мінус п’ятнадцять»
+   story[precipitation] = It is snowing. «і сніг»
+   story[other] = She wants a warm, covered-up look. «Потрібен теплий закритий образ»
+   story[named_items] = She wants winter boots and a coat in the look. «із зимовими чоботами та пальтом»
+   app_action = None
+## Sonnet 0412 · ж7_мінус_вісім_пішки (старий договір без номерів слів — сирі факти): {"occasion": "work", "weather_band": "frost", "formality": "neat", "movement": "walk"} | app_action/tool: None
+## Sonnet 0412 · ж7_смуга_плюс_2 (старий договір без номерів слів — сирі факти): {"occasion": "walk", "weather_band": "cold", "formality": "everyday"} | app_action/tool: None
+## Sonnet 0512 · ж8_зима__1 · 00001.json · «на вулиці мінус десять і сніг, йду на роботу пішки 20 хвилин»
+   facts: {"occasion": ["work", "йду на роботу"], "weather_band": ["frost", "мінус десять"], "precipitation": ["snow", "сніг"], "formality": ["neat", "йду на роботу"], "movement": ["walk", "пішки 20 хвилин"], "walk_min": [20, "пішки 20 хвилин"]}
+   stages: [{"place": "walk", "outdoors": true, "quote": "пішки 20 хвилин"}, {"place": "office", "outdoors": false, "quote": "йду на роботу"}]
+   story: [{"text": "She is going to work.", "about": "occasion", "quote": "йду на роботу"}, {"text": "It is minus ten outside.", "about": "weather_band", "quote": "мінус десять"}, {"text": "It is snowing.", "about": "precipitation", "quote": "сніг"}, {"text": "She walks to work for 20 minutes.", "about": "walk_min", "quote": "пішки 20 хвилин"}]
+   app_action: {"intent": "not_requested"}
+   need: "case"
+## Sonnet 0512 · ж3_мороз_зміна_з_чату__1 · 00001.json · «на роботу в офіс, йду пішки 20 хвилин, надворі мінус вісім і сніг»
+   facts: {"occasion": ["work", "на роботу в офіс"], "weather_band": ["frost", "мінус вісім"], "precipitation": ["snow", "сніг"], "formality": ["neat", "на роботу в офіс"], "movement": ["walk", "йду пішки 20 хвилин"], "walk_min": [20, "пішки 20 хвилин"]}
+   stages: [{"place": "office", "outdoors": false, "quote": "в офіс"}]
+   story: [{"text": "She is dressing for a work day at the office.", "about": "occasion", "quote": "на роботу в офіс"}, {"text": "She walks to work for twenty minutes.", "about": "walk_min", "quote": "пішки 20 хвилин"}, {"text": "It is minus eight degrees outside.", "about": "weather_band", "quote": "мінус вісім"}, {"text": "It is snowing.", "about": "precipitation", "quote": "сніг"}]
+   app_action: {"intent": "not_requested"}
+   need: "case"
+## Sonnet 0512 · ж3_мороз_зміна_з_чату__1 · 00023.json · «заміни черевики на водонепроникні без підборів»
+   facts: {}
+   app_action: {"intent": "requested", "quote": "заміни черевики на водонепроникні без підборів", "tool": {"name": "change_look", "args": {"item": "0·о4", "wish": "водонепроникні без підборів"}}}
+   need: "none"
+## Sonnet 0512 · ж3_мороз_зміна_з_чату__1 · 00026.json · «хочу сукню замість штанів у цьому образі»
+   facts: {}
+   app_action: {"intent": "requested", "quote": "хочу сукню замість штанів у цьому образі", "tool": {"name": "change_look", "args": {"item": "0·о2", "wish": "хочу сукню замість штанів у цьому образі", "slot": "dress"}}}
+   need: "none"
+## Sonnet 0512 · ж3_мороз_зміна_з_чату__1 · 00029.json · «а якщо буде не мороз, а дощ і плюс два?»
+   facts: {"weather_band": ["cold", "плюс два"], "precipitation": ["rain", "дощ"]}
+   story: [{"text": "She is dressing for a work day at the office.", "about": "occasion", "quote": "на роботу в офіс"}, {"text": "She walks to work for twenty minutes.", "about": "walk_min", "quote": "пішки 20 хвилин"}, {"text": "It may be plus two degrees instead of frost.", "about": "weather_band", "quote": "плюс два"}, {"text": "It may be raining instead of snowing.", "about": "precipitation", "quote": "дощ"}]
+   app_action: {"intent": "not_requested"}
+   need: "case"
