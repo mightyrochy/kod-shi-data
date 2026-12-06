@@ -1983,10 +1983,7 @@ def _опис_keep_by():
                                    "look in the pictures. The photos did not get lost on the way; say the reason "
                                    "the code gives (values: reason — size_limit: with the photos the request "
                                    "would exceed the size the app allows for one request; "
-                                   "retry_after_format_error: the first answer with the photos did not pass the "
-                                   "app's format check and the app asked again without them; "
-                                   "retry_after_model_error: the first request with the photos failed and the "
-                                   "app asked again without them; after_failed_swap: a replacement of an item "
+                                   "after_failed_swap: a replacement of an item "
                                    "from the photos did not work out and the app asked for the explanation again "
                                    "without the photos)",
     "items_prices_links_are_true": "the items, the prices and the links on this card are true, so the outfit "
