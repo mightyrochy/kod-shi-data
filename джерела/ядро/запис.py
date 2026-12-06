@@ -148,8 +148,8 @@ def _картка_поля(поле):
     if о.get("не_певний"):
         т.append(f"uncertain: {о['не_певний']}")
     if "речі" in сп:
-        т.append('For a set, include a separate object for every part sold together, with its own "kind" '
-                 'and every field below, including its warmth, length and fit. Use the same field rules for each part.')
+        т.append('For a set, include a separate object for every part sold together. Fill in its kind, warmth, '
+                 'length, fit and all other fields by the same rules as for the whole item.')
     elif "реєстр" in сп:
         from . import відтінки
         т.append('A list of {"shade": <code>, "share": <0..1>}, the main shade first, at most 4. Only codes from '
