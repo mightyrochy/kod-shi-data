@@ -441,7 +441,7 @@ class Рішення(unittest.TestCase):
         self.не_зливати(lambda п: п["запуски"][0].update(status="in_progress", conclusion=None), "ще йде")
 
     def test_нема_обов_язкового_запуску(self):
-        self.не_зливати(lambda п: п["запуски"].pop(1), "zhyvyi-ryadok.yml")
+        self.не_зливати(lambda п: п["запуски"].pop(0), "zbirka.yml")
 
     def test_червоний_check_run(self):
         self.не_зливати(lambda п: п["check_runs"][5].update(conclusion="failure"), "зібрати показ-повний")
@@ -1112,9 +1112,8 @@ class МіткаБезпека(unittest.TestCase):
             self.assertIn("fetch-depth: 1", крок)
         self.assertIn("inputs.pislia && (inputs.kod && 'kod' || 'dokument') || 'main'", з,
                       "повна збірка після коду — своя група: легкий виклик документа її не витісняє")
-        self.assertIn("ZLYTTIA_ZLYTI: ${{ inputs.zlyti }}", з, "погодження живого прогону — за переліком злитих")
         self.assertNotIn("ZLYTTIA_SHA", з)
-        self.assertIn("node аудит/проби/перевірити_живий_після_злиття.js", з)
+        self.assertNotIn("ZLYTTIA_ZLYTI", з, "застарілий запис не вимагає погодження: його оновлює прогін пачки")
         база = з.split("id: baza", 1)[1].split("id: zmina", 1)[0]
         self.assertIn("base_sha: ${{ steps.baza.outputs.sha }}", з)
         self.assertIn("BASE_SHA: ${{ inputs.pered || github.event.before }}", база)
@@ -1508,10 +1507,6 @@ class Код(unittest.TestCase):
             self.assertIn(f"  {подія}:\n    types: [{тип}", сигнал)
             self.assertIn(f"github.event.workflow_run.event == '{подія}'", процес)
         self.assertRegex(процес, r"(?m)^    workflows: \[.*рецензія для самозлиття\]$")
-        with open(os.path.join(тека, "zhyvyi-ryadok.yml"), encoding="utf-8") as ф:
-            рядок = ф.read()
-        self.assertRegex(рядок, r"(?m)^  pull_request:\n    branches: \[main\]\n    types: \[.*ready_for_review\]$")
-        self.assertRegex(процес, r"(?m)^    workflows: \[.*рядок ЖИВИЙ ПІСЛЯ у тілі PR.*\]$")
         self.assertIn("github.event.workflow_run.event == 'pull_request'", процес)
 
 

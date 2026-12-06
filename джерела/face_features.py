@@ -285,7 +285,7 @@ def класи(F, source=None):
     return dict(контраст=ознаки(F, source)["контраст"].get("рівень"),
                 глибина=palettes.осі(F, source)["коди"]["value"],
                 очі=(оцінка["код"] if оцінка else None) if _оцінка_очей(F) else
-                    колір_річ.сім_я(tuple(очі[k] for k in ("L", "a", "b"))) if очі.get("L") is not None else None,
+                    колір_річ.сім_я_меж(dict(lab=tuple(очі[k] for k in ("L", "a", "b")))) if очі.get("L") is not None else None,
                 сивина={k: сиве(f) for k, f in F.items()
                         if k.startswith("волосся") and isinstance(f, dict) and f.get("C") is not None})
 
