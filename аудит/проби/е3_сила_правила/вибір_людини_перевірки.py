@@ -16,7 +16,7 @@ src = root / 'джерела'
 out = (тут.parent if root == тут.parents[3] else pathlib.Path('/tmp')) / 'вибір_людини_перевірки.json'
 env = dict(os.environ, PYTHONIOENCODING='utf-8', PYTHONUTF8='1', NODE_PATH=str(src / 'node_modules'))
 steps = [
-    [sys.executable, '-c', "import чистка_каталогу as ч, feed as Ф; print(ч.забезпечити_чистим('каталог_повний.xml')); print(Ф.каталог_на_диску('каталог_brief.xml'))"],
+    [sys.executable, '-c', "import чистка_каталогу as ч, фід_каталог as Ф; print(ч.забезпечити_чистим('каталог_повний.xml')); print(Ф.каталог_на_диску('каталог_brief.xml'))"],
     [sys.executable, 'стенд_знімок.py', '--дим'],
     [sys.executable, 'тест_живого_шляху.py'],
     [sys.executable, 'тест_протоколу.py'],
