@@ -8,13 +8,15 @@
 import sys, os, pathlib, collections
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent.parent))
 os.chdir(str(pathlib.Path(__file__).resolve().parent.parent))
-import feed as F
+import фід_розбір
+import фід_каталог
+import фід_слот
 
 # welfare.ua тут нема навмисно: він був у каталозі й до жнив (214 оферів), тож
 # його 25 нових речей у «нові» не рахуються — рахуються лише нові МАГАЗИНИ.
 НОВІ = ("md-fashion.ua", "skripka.com.ua", "theoriginals.com.ua", "staff-clothes.com",
         "musthave.ua", "intimo.com.ua")
-офери = F.читати_yml(F.каталог_на_диску("каталог_повний.xml"))
+офери = фід_розбір.читати_yml(фід_каталог.каталог_на_диску("каталог_повний.xml"))
 офери = офери[0] if isinstance(офери, tuple) else офери
 по_магазину = collections.defaultdict(list)
 for о in офери:
@@ -26,12 +28,12 @@ print("%-22s %6s %6s %6s %6s %6s" % ("магазин", "оферів", "слот
 for м in НОВІ:
     сп = по_магазину.get(м) or []
     усього += len(сп)
-    зі_слотом = sum(1 for о in сп if F.слот(о))
+    зі_слотом = sum(1 for о in сп if фід_слот.слот(о))
     print("%-22s %6d %6d %6d %6d %6d" % (м, len(сп), зі_слотом,
           sum(1 for о in сп if о.get("колір_назва")), sum(1 for о in сп if о.get("фото")),
           sum(1 for о in сп if о.get("ціна"))))
 старі = [о for о in офери if о.get("магазин") not in НОВІ]
-ч = lambda сп: (100.0 * sum(1 for о in сп if F.слот(о)) / len(сп)) if сп else 0.0
+ч = lambda сп: (100.0 * sum(1 for о in сп if фід_слот.слот(о)) / len(сп)) if сп else 0.0
 нові = [о for о in офери if о.get("магазин") in НОВІ]
 print("ФАКТ · зі слотом: нові %.1f %% (%d речей), старі %.1f %% (%d речей)"
       % (ч(нові), len(нові), ч(старі), len(старі)))

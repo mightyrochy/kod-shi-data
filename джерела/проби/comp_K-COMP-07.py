@@ -11,7 +11,8 @@ formula-shaped outfit still has to pass the blandness checklist». Обидва 
 import sys, pathlib, json
 _К = pathlib.Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(_К))
-import feed as Ф, bridge as B
+import bridge as B
+import фід_каталог as Ф
 
 with open(_К / "стенд_вх.json", encoding="utf-8") as файл:
     вх = json.load(файл)

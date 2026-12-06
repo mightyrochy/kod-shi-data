@@ -30,7 +30,8 @@ from concurrent.futures import ThreadPoolExecutor, as_completed
 
 ТУТ = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, ТУТ)
-import feed as F
+import фід_слот
+import фід_розбір
 import verify as V
 import silhouette as S
 from похибка_вимірів_тіла import КЛАС_ТОЧКА
@@ -232,7 +233,7 @@ def тип_для_промпту(o):
     # БЕЗ `try`: `F.слоти` на даних не кидає — на всіх 28 564 оферах `каталог_повний.xml` винятків 0, слоту нема в
     # 1 364, і це None, а не виняток (Е2-збій-без-сліду п.5). Виняток тут — вада коду; `except Exception` робив із неї
     # тип із категорії без позначки, і промпт моделі мовчки описував іншу річ.
-    сл = F.слоти(o).get("слот")
+    сл = фід_слот.слоти(o).get("слот")
     тип = (o.get("параметри") or {}).get("тип") or сл or (o.get("категорія") or "").split("/")[-1].strip()
     return тип or "річ одягу", сл
 
@@ -296,7 +297,7 @@ def main():
         raise SystemExit(1)
 
     with gzip.open(а.каталог, "rb") if а.каталог.endswith(".gz") else open(а.каталог, "rb") as f:
-        offers, _ = F.читати_yml(f)
+        offers, _ = фід_розбір.читати_yml(f)
     дані = читати_збагачення(а.вихід)
     черга =[o for o in offers if o["id"] not in дані or "помилка" in дані[o["id"]]]
     if а.випадково:

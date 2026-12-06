@@ -45,7 +45,7 @@ import hypergraph as _ГГ
 import верхнє_довжина as _ВД
 import регістр_уваги as _РУ_Д
 import outfit as _O
-import feed as _Ф_
+import slots as _Ф_
 import колір_річ as _КР
 import місце_речі as _МІСЦЕ
 

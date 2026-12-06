@@ -18,7 +18,7 @@ def main():
     with open(_ВХ, encoding="utf-8") as файл:
         вх = json.load(файл)
     вх["сід"] = 4242
-    вх.setdefault("каталог", __import__("feed").каталог_на_диску())
+    вх.setdefault("каталог", __import__("фід_каталог").каталог_на_диску())
     print("вхід: %s · каталог: %s" % (_ВХ, os.path.basename(вх["каталог"])))
     t = time.time()
     r = json.loads(B.виклик("запити", json.dumps(вх, ensure_ascii=False)))

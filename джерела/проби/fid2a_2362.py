@@ -13,9 +13,10 @@ def main():
     тут = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
     sys.path.insert(0, тут)
     os.chdir(тут)
-    import feed
+    import фід_розбір
+    import фід_каталог
     import фід_взуття as взуття  # Фасад не реекспортує повнота_з_параметрів.
-    офери = feed.читати_yml(feed.каталог_на_диску())[0]
+    офери = фід_розбір.читати_yml(фід_каталог.каталог_на_диску())[0]
     змішані, контролі = [], collections.Counter()
     for офер in офери:
         for ім, зн in (офер.get("параметри") or {}).items():

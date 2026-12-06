@@ -5,14 +5,14 @@ def головна():
     from pathlib import Path
     корінь = Path(__file__).resolve().parents[2]
     sys.path.insert(0, str(корінь / "джерела")); os.chdir(корінь / "джерела")
-    import фід_каталог as ФК, feed as Ф, колір_річ as К, місце_речі as М
+    import фід_каталог as ФК, колір_річ as К, місце_речі as М
     import аксесуари_структура as А
     sys.path.insert(0, str(корінь / "джерела" / "проби"))
     from слот_near_дані import SLOT_NEAR_FALLBACK
     sha = "d911187265b4a2696df5dbb2d1665e1611339333"
     до = types.ModuleType("аксесуари_до")
     exec(subprocess.check_output(["git", "show", f"{sha}:джерела/аксесуари_структура.py"], encoding="utf-8"), до.__dict__)
-    кат = ФК.прочитати_каталог(Ф.каталог_на_диску(), 0)["каталог"]
+    кат = ФК.прочитати_каталог(ФК.каталог_на_диску(), 0)["каталог"]
     print("Прочитано весь каталог:", len(кат), flush=True)
     до_ліч, після, слоти = collections.Counter(), collections.Counter(), collections.Counter()
     for р in кат:

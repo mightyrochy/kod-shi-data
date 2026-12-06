@@ -22,7 +22,7 @@
 для `тип_речі`); фасад не імпортує."""
 import base64, json, math, os, re, struct, subprocess, sys, time
 import urllib.request
-import feed as F
+import фід_слот as F
 import фрази_формату as _ФФ
 import схема_відповіді as _СВ
 # Фасад жнива_v2 імпортує цей модуль, тому словники читача беремо без кола.

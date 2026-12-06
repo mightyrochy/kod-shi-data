@@ -47,7 +47,6 @@ import знахідка as _ЗН
 import суд_образу as _СУД_Ч
 import річ_з_фото as _РФ
 import композитор_придатні as _КП
-import feed as _Ф
 import language_gate as _МГ
 from суд_палітри import (
     _пояснення_без_заміни,

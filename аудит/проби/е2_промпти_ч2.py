@@ -3,11 +3,13 @@ import collections, json, re, subprocess, sys
 from pathlib import Path
 КОРІНЬ = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(КОРІНЬ / "джерела"))
-import feed, жнива_промпти as після
+import жнива_промпти as після
+import фід_розбір
+import фід_каталог
 БАЗА = sys.argv[1] if len(sys.argv) > 1 else "6377cbcf1adc6d443bbbb830ee1af8bf7b07a5d5"
 до = type(sys)("жнива_до")
 exec(compile(subprocess.check_output(["git", "-C", str(КОРІНЬ), "show", БАЗА + ":джерела/жнива_промпти.py"]).decode("utf-8"), "до.py", "exec"), до.__dict__)
-офери = feed.читати_yml(feed.каталог_на_диску(str(КОРІНЬ / "джерела/каталог_повний.xml")))[0]
+офери = фід_розбір.читати_yml(фід_каталог.каталог_на_диску(str(КОРІНЬ / "джерела/каталог_повний.xml")))[0]
 пари, кількість, порушення, знаків = {}, collections.Counter(), [], [0, 0]
 for офер in офери:
     тип, слот = після.тип_речі(офер)

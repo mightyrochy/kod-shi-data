@@ -25,7 +25,8 @@ from колір_образу import (одна_на_річ)
 from outfit import (зони_речі, зони_вето_з_кодів)
 from формальність import (інтервал_типу)
 from суд_чеклісти import (вхід_є as _вхід_є, ТИПОВИЙ_СЛОТ)
-import feed as _Ф
+import slots
+import фід_розміри
 import palette as _P
 import композитор_річ as _КРІЧ
 
@@ -219,11 +220,11 @@ def розмір_не_посадка(речі, E=None):
     видимі = {e.get("річ") for e in (E or [])} if E is not None else None
     з_міткою = []
     for р in (речі or []):
-        if р.get("слот") not in _Ф.СЛОТИ_РОЗМІРУ_ОДЯГУ:
+        if р.get("слот") not in slots.СЛОТИ_РОЗМІРІВ_ОДЯГУ:
             continue
         if видимі is not None and р.get("id") not in видимі:
             continue
-        см = _Ф.смуга_розмірів(р)
+        см = фід_розміри.смуга_розмірів(р)
         if см:
             з_міткою.append((р, см))
     if not з_міткою:
