@@ -352,12 +352,16 @@ if __name__ == "__main__":
     print("=" * 78)
     print("A. ЯКОРІ БЕЗ РЕЄСТРУ  (число вирішує, але провенансу не несе)")
     print("=" * 78)
-    # ГІЛКАМИ, А НЕ ФАЙЛАМИ: `silhouette`, `palette`, `feed`
-    # — фасади, і читання їх файлом давало 0 якорів замість якорів гілки.
+    # Для кожної гілки читаємо її модулі, бо реєстр чисел спільний.
     import audit_feed_поля as _AF
+    import силует_реєстр, силует_крої, силует_припуск, силует_лінії
+    import силует_пропорції, силует_суд, силует_запит
+
+    джерела_силуету = (силует_реєстр, силует_крої, силует_припуск, силует_лінії,
+                       силует_пропорції, силует_суд, силует_запит)
     всього = 0
     джерела_фіду = _джерела_фіду()
-    for ф, джерело in (("colorspace", "colorspace.py"), ("outfit", "outfit.py"), ("silhouette", "silhouette.py"),
+    for ф, джерело in (("colorspace", "colorspace.py"), ("outfit", "outfit.py"), ("silhouette", джерела_силуету),
                        ("fit", "fit.py"), ("coordination", "coordination.py"), ("palette", "palette.py"),
                        ("areas", "areas.py"), ("фід", джерела_фіду)):
         try: файли = _AF.файли_фасаду(джерело)
@@ -402,7 +406,7 @@ if __name__ == "__main__":
     print("=" * 78)
     всього_c = 0
     _файли_c = []
-    for джерело in ("palette.py", "outfit.py", "colorspace.py", "silhouette.py",
+    for джерело in ("palette.py", "outfit.py", "colorspace.py", джерела_силуету,
                     "fit.py", "coordination.py", "areas.py", джерела_фіду):
         try: _файли_c += _AF.файли_фасаду(джерело)
         except Exception as e: print(f"  джерело якорів не читається — {e}")
@@ -422,7 +426,7 @@ if __name__ == "__main__":
     print("=" * 78)
     print("D. МОВЧАЗНИЙ ДВІЙНИК: те саме імʼя проти того самого числа у двох модулях")
     print("=" * 78)
-    _мод = ["outfit", "colorspace", "palette", "silhouette", "fit", "coordination",
+    _мод = ["outfit", "colorspace", "palette", джерела_силуету, "fit", "coordination",
             "areas", джерела_фіду, "profile", "extract", "pipeline",
             "композитор_реєстр", "композитор_придатні", "композитор_слоти", "композитор_річ",
             "композитор_оцінка", "композитор_полюси", "композитор_збирання",
