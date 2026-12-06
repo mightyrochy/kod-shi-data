@@ -1,0 +1,43 @@
+{
+ "reply": "Зрозуміла: у цьому образі ти хочеш сукню замість штанів.",
+ "need": "none",
+ "facts": {
+  "occasion": null,
+  "role": null,
+  "month": null,
+  "weekday": null,
+  "weather_band": null,
+  "precipitation": null,
+  "formality": null,
+  "movement": null,
+  "surface": null,
+  "duration_h": null,
+  "walk_min": null,
+  "goal": null,
+  "goal_extra": null,
+  "goal_zones": null,
+  "palette": null,
+  "intent": null
+ },
+ "app_action": {
+  "intent": "requested",
+  "words": [
+   20,
+   21,
+   22,
+   23,
+   24,
+   25,
+   26
+  ],
+  "tool": {
+   "name": "change_look",
+   "args": {
+    "item": "0·о3",
+    "wish": "хочу сукню замість штанів у цьому образі",
+    "action": "replace",
+    "slot": "dress"
+   }
+  }
+ }
+}
