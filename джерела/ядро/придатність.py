@@ -204,15 +204,13 @@ def придатна(річ, смуга):
 
 
 def основне_волокно(річ):
-    """Повертає єдине назване волокно верху або волокно верху з найбільшою відомою часткою."""
+    """Повертає код єдиного волокна верху або волокна з найбільшою відомою часткою, якщо його названо."""
     складові = _значення(річ, "fiber")
     верх = [с for с in складові if isinstance(с, dict) and с.get("part") == "shell"] if isinstance(складові, tuple) else []
-    відомі = [с for с in верх if isinstance(с.get("fiber"), str)
-              and с["fiber"] not in ("", "none", "unknown", НЕВІДОМО, НЕ_ПЕВНИЙ)]
-    if len(верх) == len(відомі) == 1:
-        return відомі[0]["fiber"]
-    з_частками = [с for с in відомі if type(с.get("share")) in (int, float)]
-    return max(з_частками, key=lambda с: с["share"])["fiber"] if з_частками else None
+    з_частками = [с for с in верх if type(с.get("share")) in (int, float)]
+    основа = верх[0] if len(верх) == 1 else max(з_частками, key=lambda с: с["share"], default={})
+    волокно = основа.get("fiber")
+    return волокно if isinstance(волокно, str) and волокно not in ("", "none", "unknown", НЕВІДОМО, НЕ_ПЕВНИЙ) else None
 
 
 def смуги_запису(річ):
