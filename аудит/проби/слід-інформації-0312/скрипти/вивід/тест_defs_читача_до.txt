@@ -1,0 +1,16 @@
+# ДО: схема з $defs (ця гілка), читач голови 2fe6acdfb (без розгортання $ref)
+F
+======================================================================
+FAIL: test_запис_речі_раз_у_схемі_той_самий_суд_читача (ядро.тести.тест_н4.Н4.test_запис_речі_раз_у_схемі_той_самий_суд_читача)
+Вада 1 області каталогу: частковий запис речі схема розмови несе моделі раз (`$defs`), а відмову, бажання й
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/user/kod-shi-data/джерела/ядро/тести/тест_н4.py", line 132, in test_запис_речі_раз_у_схемі_той_самий_суд_читача
+    self.assertNotIn("wishes", прочитане.прийняті)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 'wishes' unexpectedly found in {'reply': 'Записала.', 'need': 'case', 'refusals': [{'kind': 'item', 'record': {'material': ['leather', 'faux_leather'], 'surface': ['short_pile']}, 'words': [1]}], 'wishes': [{'record': {'nickname': ['chelsea']}, 'words': [2]}, {'record': {'kind': ['spaceship']}, 'words': [3]}], 'named_items': [{'record': {'kind': ['coat'], 'nickname': ['trench']}, 'hers': 'yes', 'words': [4]}], 'app_action': {'intent': 'not_requested'}}
+
+----------------------------------------------------------------------
+Ran 1 test in 0.001s
+
+FAILED (failures=1)

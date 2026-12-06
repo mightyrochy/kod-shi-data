@@ -170,8 +170,6 @@ def вибір(дані, образи, вироки, версія):
     прийнято = tuple(дані.get("accept", ()))
     if any(з["finding"] not in відомі for з in прийнято):
         return Збій("схема", "суд", "accept", "finding is not from the chosen outfit")
-    if дані.get("remove"):
-        return Збій("схема", "суд", "remove", "composition changes belong to repair")
     return Вибір(обрано=обраний.ід, версія_ситуації=версія, чому_en=дані.get("why", ""), прийнято=прийнято)
 
 

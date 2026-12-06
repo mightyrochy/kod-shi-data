@@ -105,6 +105,34 @@ class Н4(unittest.TestCase):
         self.assertEqual(кінець["відповідь"]["tool"], {"name": "confirm_case", "args": {}})
         self.assertEqual(кінець["ситуація"]["сказала"]["відмови"]["значення"], {"підбор_до_см": 5})
 
+    def test_запис_речі_раз_у_схемі_той_самий_суд_читача(self):
+        """Вада 1 області каталогу: частковий запис речі схема розмови несе моделі раз (`$defs`), а відмову, бажання й
+        названу річ читач судить тим самим описом, що й вбудований: добрий запис прийнято, код поза словником
+        відкидає лише своє поле з адресою коду."""
+        from ядро import договір_розмови, читач
+
+        межа = договір_розмови.межа()
+        текст = json.dumps(межа.схема, ensure_ascii=False)
+        self.assertEqual(list(межа.схема["$defs"]), [договір_розмови.ЗАПИС_РЕЧІ])
+        self.assertEqual(текст.count('"$ref"'), 3)
+        self.assertEqual(текст.count('"short_pile"'), 1)
+        відповідь = ситуації.повна_відповідь({
+            "reply": "Записала.", "need": "case", "facts": {},
+            "refusals": [{"kind": "item", "record": {"material": ["leather", "faux_leather"], "surface": ["short_pile"]},
+                          "words": [1]}],
+            "wishes": [{"record": {"nickname": ["chelsea"]}, "words": [2]}, {"record": {"kind": ["spaceship"]},
+                                                                           "words": [3]}],
+            "named_items": [{"record": {"kind": ["coat"], "nickname": ["trench"]}, "hers": "yes", "words": [4]}]})
+        прочитане = читач.читати(json.dumps(відповідь, ensure_ascii=False), межа)
+        self.assertEqual(прочитане.прийняті["refusals"],
+                         [{"kind": "item", "record": {"material": ["leather", "faux_leather"], "surface": ["short_pile"]},
+                           "words": [1]}])
+        self.assertEqual(прочитане.прийняті["named_items"],
+                         [{"record": {"kind": ["coat"], "nickname": ["trench"]}, "hers": "yes", "words": [4]}])
+        self.assertNotIn("wishes", прочитане.прийняті)
+        self.assertEqual([(в.ключ, в.поле, в.чому) for в in прочитане.відкинуті],
+                         [("wishes", "wishes[1].record.kind[0]", "value 'spaceship' is not in the list")])
+
     def test_розмова_розрізняє_null_і_пропуск_поля(self):
         відомий = ситуації.ситуація("с2")
         слова = її("нічого додати")
@@ -377,9 +405,9 @@ class Н4(unittest.TestCase):
         (рядок поля з уривком кожної речі), а не мовчить; у «Не записано» сказаного вже в полях нема."""
         слова = "Хочу вдягти оцю свою синю сукню на роботу"
         відповідь = ситуації._в({"occasion": ситуації._ф("work", "на роботу")},
-                                named_items=[{"type": "sheath_dress", "colour": "blue", "hers": "yes",
+                                named_items=[{"record": {"kind": ["dress"]}, "colour": "blue", "hers": "yes",
                                               "quote": "оцю свою синю сукню"}],
-                                wishes=[{"value": "sheath_dress", "quote": "вдягти оцю свою синю сукню"}])
+                                wishes=[{"record": {"kind": ["dress"]}, "quote": "вдягти оцю свою синю сукню"}])
         с, збій, _ = прогнати(її(слова), [{"текст": відповідь}])
         self.assertIsNone(збій)
         картка = ч1.картка_сценарію(с, її(слова))
@@ -389,8 +417,8 @@ class Н4(unittest.TestCase):
                          {"названі_речі": (["оцю свою синю сукню"], "її_слова"),
                           "бажання": (["вдягти оцю свою синю сукню"], "її_слова")})
         self.assertEqual(рядки["названі_речі"]["значення"],
-                         [{"що": "sheath_dress", "колір": "blue", "її_річ": True}])
-        self.assertEqual(рядки["бажання"]["значення"], ["sheath_dress"])
+                         [{"запис": {"kind": ["dress"]}, "колір": "blue", "її_річ": True}])
+        self.assertEqual(рядки["бажання"]["значення"], [{"kind": ["dress"]}])
         self.assertEqual(картка["не_записано"], [])
         # «Прибрати» на рядку речі: поле знято, бажання лишилось; її старі слова річ назад не пишуть, новіші — пишуть
         прибрано = ч1.правка(с, "названі_речі", None, ситуації.ДАТА)
@@ -402,13 +430,13 @@ class Н4(unittest.TestCase):
         знову, збій, _ = прогнати(далі, [{"текст": відповідь}], прибрано)
         self.assertIsNone(збій)
         self.assertEqual(знову.сказала["названі_речі"], НЕВІДОМО)
-        свіжа = ситуації._в({}, named_items=[{"type": "sheath_dress", "colour": "blue", "hers": "yes",
+        свіжа = ситуації._в({}, named_items=[{"record": {"kind": ["dress"]}, "colour": "blue", "hers": "yes",
                                               "quote": "свою синю сукню"}])
         знову, збій, _ = прогнати(її(слова) + її("Таки свою синю сукню"), [{"текст": свіжа}], прибрано)
         self.assertIsNone(збій)
         self.assertEqual([р.уривок for р in знову.сказала["названі_речі"]], ["свою синю сукню"])
         with self.assertRaises(ч1.ХибнеЗначення):
-            ч1.правка(с, "названі_речі", "sheath_dress", ситуації.ДАТА)
+            ч1.правка(с, "названі_речі", {"kind": ["dress"]}, ситуації.ДАТА)
         # кілька речей — один рядок поля з уривком кожної (прибирає їх рука цілим полем)
         с = ситуації.ситуація("ж1_213")
         річ, = [р for р in ч1.картка_сценарію(с, [])["рядки"] if р["поле"] == "названі_речі"]
@@ -420,7 +448,8 @@ class Н4(unittest.TestCase):
         с = ситуації.ситуація("ж1_213")
         self.assertEqual(с.сказала["подія"].значення, "walk")
         р, = с.сказала["названі_речі"]
-        self.assertEqual((р.назва, р.крамниця, р.колір, р.матеріал), ("Амора", "vilni.store", "terracotta", "linen"))
+        self.assertEqual((р.назва, р.крамниця, р.колір, р.запис), ("Амора", "vilni.store", "terracotta",
+                                                                    {"kind": ("dress",), "fiber": ("linen",)}))
         названа, = тіло_руки1(с)["case"]["named_items"]
         self.assertEqual((названа["name"], названа["shop"], названа["color"]), ("Амора", "vilni.store", "terracotta"))
 
