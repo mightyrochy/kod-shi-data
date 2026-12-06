@@ -9,6 +9,7 @@ from unittest.mock import patch
 import json
 
 from ядро import картка, знання, пул, протокол, річ, розбір, руки, суд, запит, ситуація as ситуація_м
+from ядро import придатність
 from ядро.тести import ситуації
 from ядро.поняття import Етап, Заява, НазванаРіч, Ситуація, Збій, Факт, НЕВІДОМО, НЕ_ПЕВНИЙ
 from ядро.тести import обвязка
@@ -229,12 +230,18 @@ class ПортретУШтатномуСуді(TestCase):
                     return вихід
 
                 with patch.object(знання, "_суд_складу", wraps=знання._суд_складу) as виклик, \
+                        patch.object(суд, "судити", wraps=суд.судити) as суди, \
                         patch.object(суд_палітри, "бюджет_і_відлуння", wraps=спостерігати):
                     фінал, обміни = обвязка.прогнати(протокол, вхід, відповідь)
-                суд_руки1 = [в for в in виклик.call_args_list if в.args[3].рука == 1]
+                суд_руки1 = [в for в in суди.call_args_list if в.args[0].рука == 1]
                 self.assertEqual(len(суд_руки1), 1)
-                self.assertEqual(суд_руки1[0].args[0].риси_портрета or {}, F)
-                self.assertNotIn("профіль", суд_руки1[0].args[2])
+                self.assertEqual(суд_руки1[0].args[1].риси_портрета or {}, F)
+                self.assertNotIn("профіль", суд_руки1[0].args[3])
+                # Суд знань кожної руки бачить ті самі риси й профіль, що прийшли в її суд.
+                self.assertTrue(виклик.call_args_list)
+                for в in виклик.call_args_list:
+                    self.assertEqual(в.args[0].риси_портрета or {}, F)
+                    self.assertNotIn("профіль", в.args[2])
                 питання_про_волосся = [з for з in знахідки if з["правило"] == "K-COL-02"
                                        and з.get("речі") == ["волосся"]]
                 self.assertEqual(bool(питання_про_волосся), bool(F))
@@ -1356,6 +1363,25 @@ class СудОднієїРечі(TestCase):
         self.assertEqual(вирок.чекліст["K-OUT-02"], {"стан": "немає_входу", "поле": "зріст"})
         self.assertIn("висоти", вирок.чекліст["excess.hem_off_widest_point"]["поле"])
         self.assertFalse([з for з in вирок.заяви if з.правило == "K-OUT-02"])
+
+    def test_межа_дня_заявою(self):
+        """Річ обов'язкового виду, що не закриває його в смузі дня, — заява-гейт з кодом `придатність.причина`;
+        тепла не засвідчено — утримана заява про невідоме; поза смугою тепла заяви межі нема."""
+        мороз = ситуації.ситуація("с8")
+        речі = {ід: річ.читати(_запис(ід, "верхній_шар", **поля)) for ід, поля in
+                (("blazer", {"тип": "блейзер"}), ("plain", {}), ("coat", {"тип": "пальто"}))}
+        очікувано = {"blazer": [("outerwear_not_warm", "картка", "гейт")],
+                     "plain": [("type_unknown", "невідоме", "утримано")], "coat": []}
+        for ід, річ_ in речі.items():
+            with self.subTest(річ=ід):
+                вирок = суд.судити_річ(річ_, мороз, {})
+                межа = [з for з in вирок.заяви if з.правило is None]
+                self.assertEqual([(з.код, з.адресат, з.значення["регістр"]) for з in межа], очікувано[ід])
+                self.assertTrue(all(з.значення["факти"] == {"weather_band": "deep_frost"} for з in межа))
+                self.assertEqual(bool(межа), not придатність.придатна(річ_, "deep_frost"))
+        from внутрішня_мова import ЗАЯВИ
+        self.assertLessEqual({"outerwear_not_warm", "type_unknown", *суд.НЕВІДОМЕ_ТЕПЛО}, ЗАЯВИ.keys())
+        self.assertFalse([з for з in суд.судити_річ(речі["blazer"], self.день, {}).заяви if з.правило is None])
 
     def test_збої(self):
         """Інша версія дня — застарілий суд; виняток емітента — «суд не відбувся» з річчю в полі."""

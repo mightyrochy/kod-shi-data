@@ -3790,6 +3790,22 @@ if _спільні:
                                    "exists only in slots this outfit does not have, assortment_gap: the selection "
                                    "has no large items of this family, and that is not a choice against the scheme)",
 })
+# Межа дня однієї речі (`ядро/придатність.причина`, суд однієї речі `ядро/суд.судити_річ`): код — причина, чому річ
+# обов'язкового виду не закриває свій вид у смузі дня; той самий код пул пише в «відкинуто» з межею «вид_дня».
+ЗАЯВИ.update({
+    "shoes_not_warm": "by their record these shoes do not warm in this frost: insulation none or light, or a shop "
+                      "season without winter (values: weather_band — the day's weather band code)",
+    "shoes_warmth_unknown": "the record does not say whether these shoes warm in this frost: neither insulation nor "
+                            "the shop season is known (values: weather_band — the day's weather band code)",
+    "outerwear_not_closed": "in this frost this outer layer does not close the outfit: by its kind it is neither a "
+                            "coat nor an outer jacket (values: weather_band — the day's weather band code)",
+    "outerwear_warmth_unknown": "the record names a coat or an outer jacket but not its warmth, so whether it is warm "
+                                "enough for this band is unknown (values: weather_band — the day's weather band code)",
+    "outerwear_not_warm": "by its record or its type this outer layer is not warm enough for the day's weather band "
+                          "(values: weather_band — the day's weather band code)",
+    "type_unknown": "the type of this outer layer is unknown, so whether it is warm enough for the day's weather band "
+                    "is unknown (values: weather_band — the day's weather band code)",
+})
 
 
 def код_пункту(ід):
