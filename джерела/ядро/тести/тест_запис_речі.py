@@ -80,6 +80,12 @@ class БезМісця(unittest.TestCase):
         self.assertIn("Only for: footwear.", текст)
         self.assertNotIn("If the item is not a", текст)
         self.assertEqual(текст.split("\n")[0], запис.підказка("верх").split("\n")[0])
+        # Значення виду — код, а не назва місця, під якою стоять коди (вимір 20, дошка 17668).
+        рядок = next(р for р in текст.split("\n") if р.startswith("The value is exactly one of these codes: "))
+        for коди in запис.ПОЛЯ["kind"]["значення"]["за_місцем"].values():
+            for код in коди["коди"]:
+                self.assertIn(f" {код},", рядок.replace(".", ","))
+        self.assertNotIn("The value is exactly one of", запис.підказка("верх"))
 
     def test_місце_з_виду_одним_викликом(self):
         виклики = []
