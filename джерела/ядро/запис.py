@@ -275,7 +275,7 @@ def _одне(сп, в, повний):
         вид = зведений_вид(в)
         if вид is not None:
             return вид
-        if повний and isinstance(в, str) and в.strip():
+        if повний and isinstance(в, str) and в and not в.isspace():
             return в
         raise _Поза(f"{в!r} поза видами всіх місць")
     if "шкала" in сп:
@@ -285,7 +285,7 @@ def _одне(сп, в, повний):
             код = сп.get("синоніми", {}).get(в, в)
             if код in сп["коди"]:
                 return код
-            if повний and в.strip():
+            if повний and в and not в.isspace():
                 return в
         raise _Поза(f"{в!r} поза переліком")
     if "число" in сп:

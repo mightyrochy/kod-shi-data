@@ -3798,6 +3798,33 @@ if _спільні:
     "type_unknown": "the type of this outer layer is unknown, so whether it is warm enough for the day's weather band "
                     "is unknown (values: weather_band — the day's weather band code)",
 })
+# Правила дня в суді (`знання.ПРАВИЛА_ДНЯ`, осі `ядро/під_день`): причина, чому річ не тримає погоду дня за записом,
+# — тим самим кодом, яким добір її знімає; «невідомо» — утримана заява, яку закриває слово про річ чи день.
+ЗАЯВИ.update({
+    "not_protected_from_wet": "by its record this item is not protected from water, and the day brings a wet or salted "
+                              "road (values: weather_band — the day's weather band code; precipitation — the day's "
+                              "precipitation code; salt — the road is salted)",
+    "pile_on_wet_road": "this item has a short pile (suede, nubuck) that a wet or salted road spoils (values: "
+                        "weather_band — the day's weather band code; precipitation — the day's precipitation code; "
+                        "salt — the road is salted)",
+    "wet_protection_unknown": "the record says neither whether this item is protected from water nor its surface, so "
+                              "whether it holds a wet or salted road is unknown (values: weather_band — the day's "
+                              "weather band code; precipitation — the day's precipitation code; salt — the road is "
+                              "salted)",
+    "shoe_type_unknown": "the type of these shoes is unknown, so whether they suit the day's weather band is unknown "
+                         "(values: weather_band — the day's weather band code)",
+    "season_off_temperature": "by its record's shop season this item is for another weather than the day's band "
+                              "(values: weather_band — the day's weather band code)",
+    "warmth_off_temperature": "by its record's warmth this item is too warm or too light for the day's weather band "
+                              "(values: weather_band — the day's weather band code)",
+    "thickness_off_temperature": "by its record's thickness this item is too heavy or too thin for the day's weather "
+                                 "band (values: weather_band — the day's weather band code)",
+    "fabric_off_temperature": "by its record's fabric or main fibre this item is for another season than the day's "
+                              "weather band (values: weather_band — the day's weather band code)",
+    "weather_unknown": "the record says nothing of this item's weather — no fabric, fibre, shop season, warmth or "
+                       "thickness — so whether it suits the day's weather band is unknown (values: weather_band — the "
+                       "day's weather band code)",
+})
 
 
 def код_пункту(ід):

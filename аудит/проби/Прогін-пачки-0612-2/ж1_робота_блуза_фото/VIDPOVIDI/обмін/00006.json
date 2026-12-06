@@ -1,0 +1,28 @@
+{
+ "версія": 1,
+ "запит": {
+  "model": "qwen/qwen3.5-9b",
+  "max_tokens": 4000,
+  "messages": [
+   {
+    "role": "user",
+    "content": [
+     {
+      "type": "text",
+      "text": "{\"task\": {\"role\": \"You are a personal stylist. Put together one outfit for her case.\", \"rules\": [\"Items one per line, garments first, then shoes and accessories: what it is, cut, length, color with its hex code, fabric.\", \"An outer layer only when the weather needs it; in the warm or hot band there is none.\", \"Last, why this outfit works, in 3–4 sentences.\"], \"limits\": [\"Do not name lightness numbers, body measurements or height in numbers, or body-type labels, and do not say you had limits.\", \"The answer is plain text laid out as the rules say, not JSON.\"], \"language\": \"English\", \"answer\": \"OUTFIT_TEXT\", \"input\": [\"\\\"case\\\" — her case: the occasion, where and when, the weather, the dress code, her wishes and refusals — as codes, her own words as quotes; do not take an item that goes against her refusals or her words\", \"\\\"goal_zones\\\" — the body zones she wants to draw the eye away from, with any goal; keep these zones quiet; the rest of the look follows goal\"]}, \"case\": {\"goal\": {\"value\": \"express\", \"source\": \"вивела\"}, \"goal_priorities\": \"unknown\", \"goal_zones\": \"unknown\", \"intent\": [], \"wishes\": \"unknown\", \"refusals\": \"unknown\", \"jewelry\": \"unknown\", \"palette_scheme\": \"unknown\", \"named_items\": [], \"day\": {\"occasion\": {\"value\": \"work\", \"source\": \"вивела\"}, \"role\": {\"value\": \"worker\", \"source\": \"вивела\"}, \"month\": \"unknown\", \"weekday\": \"unknown\", \"weather_band\": \"unknown\", \"wind_band\": \"unknown\", \"precipitation\": \"unknown\", \"formality\": {\"value\": [7, 7], \"source\": \"вивела\"}, \"movement\": \"unknown\", \"walk_min\": \"unknown\", \"surface\": \"unknown\", \"duration_hours\": \"unknown\", \"season\": {\"value\": \"winter\", \"source\": \"дата\"}, \"formality_range\": {\"value\": [7, 7], \"source\": \"код\", \"from\": [\"formality\"]}, \"light\": \"unknown\", \"salt\": \"unknown\", \"stages\": [], \"unknown\": [\"month\", \"weekday\", \"weather_band\", \"wind_band\", \"precipitation\", \"movement\", \"walk_min\", \"surface\", \"duration_hours\", \"light\", \"salt\"]}}}"
+     }
+    ]
+   }
+  ],
+  "temperature": 1
+ },
+ "відповідь": {
+  "status": 200,
+  "contentType": "application/json",
+  "headers": {
+   "x-model": "qwen/qwen3.5-9b"
+  },
+  "body": "{\"content\":[{\"type\":\"text\",\"text\":\"Structured wool-blend blazer in a deep charcoal gray (#36454F), featuring a sharp single-breasted cut and knee-length sleeves that drape cleanly over the hips, layered over a fine-gauge cashmere crewneck turtleneck in oat beige (#C4B299) with a relaxed fit to soften the silhouette.\\n\\nPolished leather ankle booties in oxidized copper (#B87333), crafted with a stacked heel and a sleek rounded toe that elongates the leg line without adding bulk around the lower calf.\\n\\nSimple geometric gold-plated stud earrings in brushed metal finish, paired with a slim leather belt in matching charcoal (#36454F) threaded through the blazer or worn over trousers to define the waist subtly while keeping accessories minimal and professional.\\n\\nThis outfit works because the high formality of the work setting is met by classic textures like wool and leather that convey authority without sacrificing comfort. The neutral oat beige top provides a warm contrast to the cool charcoal outer layer, creating visual balance while drawing attention upward toward the face and neckline. Minimalist accessories ensure the focus remains on clean lines and professional poise, perfectly suited for a winter work environment where movement and warmth are essential yet understated.\"}],\"usage\":{\"input_tokens\":545,\"output_tokens\":256},\"stop_reason\":\"end_turn\"}",
+  "секунд": 3.841
+ }
+}
