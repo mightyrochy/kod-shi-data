@@ -1,0 +1,76 @@
+{
+ "reply": "Зрозуміла: замість морозу — дощ і плюс два градуси, а на роботу в офіс ти йдеш пішки двадцять хвилин.",
+ "need": "case",
+ "facts": {
+  "occasion": null,
+  "role": null,
+  "month": null,
+  "weekday": null,
+  "weather_band": {
+   "value": "cold",
+   "words": [
+    35,
+    36
+   ]
+  },
+  "precipitation": {
+   "value": "rain",
+   "words": [
+    33
+   ]
+  },
+  "formality": null,
+  "movement": null,
+  "surface": null,
+  "duration_h": null,
+  "walk_min": null,
+  "goal": null,
+  "goal_extra": null,
+  "goal_zones": null,
+  "palette": null,
+  "intent": null
+ },
+ "story": [
+  {
+   "text": "She is going to work at the office.",
+   "about": "occasion",
+   "words": [
+    1,
+    2,
+    3,
+    4
+   ]
+  },
+  {
+   "text": "She walks there for 20 minutes.",
+   "about": "walk_min",
+   "words": [
+    5,
+    6,
+    7,
+    8
+   ]
+  },
+  {
+   "text": "Instead of frost, the weather may be plus two degrees.",
+   "about": "weather_band",
+   "words": [
+    30,
+    31,
+    35,
+    36
+   ]
+  },
+  {
+   "text": "Instead of snow, it may rain.",
+   "about": "precipitation",
+   "words": [
+    32,
+    33
+   ]
+  }
+ ],
+ "app_action": {
+  "intent": "not_requested"
+ }
+}
