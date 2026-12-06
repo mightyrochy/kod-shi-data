@@ -4,7 +4,8 @@
 import json, os, sys
 from pathlib import Path
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
-import bridge as Б, feed as Ф
+import bridge as Б
+import фід_каталог as Ф
 вх = dict(json.loads(Path("стенд_вх.json").read_text()), каталог=Ф.каталог_на_диску("каталог_brief.xml"),
           варіантів=1, ремонт_варіантів=1, без_фото=1)
 вик = lambda дія, **д: json.loads(Б.виклик(дія, json.dumps(dict(вх, **д), ensure_ascii=False)))

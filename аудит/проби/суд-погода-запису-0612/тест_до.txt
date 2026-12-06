@@ -1,0 +1,37 @@
+# ДО: main df4367fc6, python3 -m unittest ядро.тести.тест_н2.ПогодаТканиниЗапису (тест і фікстура кроку А)
+FFFFFFF
+FAIL: test_опис_бере_погоду_тканини_з_запису (ядро.тести.тест_н2.ПогодаТканиниЗапису.test_опис_бере_погоду_тканини_з_запису) (сукня='твід')
+AssertionError: None != {'deep_frost', 'frost', 'cold'}
+FAIL: test_опис_бере_погоду_тканини_з_запису (ядро.тести.тест_н2.ПогодаТканиниЗапису.test_опис_бере_погоду_тканини_з_запису) (сукня='ґудзики')
+AssertionError: {'deep_frost', 'frost', 'cold'} != None
+FAIL: test_опис_бере_погоду_тканини_з_запису (ядро.тести.тест_н2.ПогодаТканиниЗапису.test_опис_бере_погоду_тканини_з_запису) (сукня='льон')
+AssertionError: None != {'warm', 'mild', 'hot'}
+FAIL: test_суд_бере_тканину_запису_а_не_слово_назви (ядро.тести.тест_н2.ПогодаТканиниЗапису.test_суд_бере_тканину_запису_а_не_слово_назви) (сукня='твід')
+AssertionError: Lists differ: [] != [('fabric_out_of_season', 'warmer', ['tweed'])]
+Second list contains 1 additional elements.
+First extra element 0:
+('fabric_out_of_season', 'warmer', ['tweed'])
+- []
++ [('fabric_out_of_season', 'warmer', ['tweed'])]
+FAIL: test_суд_бере_тканину_запису_а_не_слово_назви (ядро.тести.тест_н2.ПогодаТканиниЗапису.test_суд_бере_тканину_запису_а_не_слово_назви) (сукня='ґудзики')
+AssertionError: Lists differ: [('fabric_out_of_season', 'warmer', [])] != []
+First list contains 1 additional elements.
+First extra element 0:
+('fabric_out_of_season', 'warmer', [])
+- [('fabric_out_of_season', 'warmer', [])]
++ []
+FAIL: test_суд_бере_тканину_запису_а_не_слово_назви (ядро.тести.тест_н2.ПогодаТканиниЗапису.test_суд_бере_тканину_запису_а_не_слово_назви) (сукня='льон')
+AssertionError: Lists differ: [] != [('fabric_out_of_season', 'colder', ['linen'])]
+Second list contains 1 additional elements.
+First extra element 0:
+('fabric_out_of_season', 'colder', ['linen'])
+- []
++ [('fabric_out_of_season', 'colder', ['linen'])]
+FAIL: test_чекліст_називає_поле_запису_якого_бракує (ядро.тести.тест_н2.ПогодаТканиниЗапису.test_чекліст_називає_поле_запису_якого_бракує)
+AssertionError: {'стан': 'немає_входу', 'поле': 'сезон_тканини'} != {'стан': 'немає_входу', 'поле': 'fiber'}
+- {'поле': 'сезон_тканини', 'стан': 'немає_входу'}
+?           ^^^^^^^^^^^^^
++ {'поле': 'fiber', 'стан': 'немає_входу'}
+?           ^^^^^
+Ran 3 tests in 0.620s
+FAILED (failures=7)

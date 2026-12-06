@@ -19,7 +19,8 @@
 """
 import slots as _СЛОТИ
 import os, sys, tempfile
-import colorspace as cs, feed, outfit as O, fit as ПС
+import colorspace as cs, outfit as O, fit as ПС
+import фід_розбір
 import композитор_збирання as КМ, coordination as КО, run_outfit as ПО
 
 
@@ -27,7 +28,7 @@ def _каталог():
     шлях = os.path.join(tempfile.gettempdir(), "каталог_вимір.xml")
     with open(шлях, "w", encoding="utf-8") as ф:
         ф.write(ПО._зібрати_xml())
-    offers, _ = feed.читати_yml(шлях)
+    offers, _ = фід_розбір.читати_yml(шлях)
     речі = []
     for o in offers:
         арт = o.get("group_id") or o.get("id")

@@ -3,7 +3,8 @@ import copy, json, sys, tempfile
 from pathlib import Path
 КОРІНЬ = Path(__file__).resolve().parents[2]
 sys.path[:0] = [str(КОРІНЬ / "джерела"), str(КОРІНЬ / "zhnyvarka"), str(КОРІНЬ / "джерела/прилади")]
-import shopify_варіанти as ш, складальник as с, feed, власник_кадру as ф, фід_власник_кадру as в
+import shopify_варіанти as ш, складальник as с, власник_кадру as ф, фід_власник_кадру as в
+import фід_розбір
 
 def main():
     """Лічить допуски власного кадру й відмови для сестер, невідомого та старого доказу."""
@@ -15,7 +16,7 @@ def main():
     with tempfile.TemporaryDirectory() as тека:
         шлях = Path(тека) / "каталог.xml"
         шлях.write_text('<yml_catalog><shop><categories><category id="1">Сукні</category></categories><offers>' + ''.join(с.офер_xml(з) for з in записи) + '</offers></shop></yml_catalog>', encoding="utf-8")
-        оф = feed.читати_yml(str(шлях))[0]
+        оф = фід_розбір.читати_yml(str(шлях))[0]
     зб = {о["id"]: {"фото": о["фото"][0]} for о in оф}
     кадри = {о["фото"][0]: [200, 1, 1, "image/jpeg", str(і) * 64] for і, о in enumerate(оф, 1)}
     факти = ф.факти(оф, зб, кадри)

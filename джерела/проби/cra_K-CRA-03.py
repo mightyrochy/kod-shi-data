@@ -9,7 +9,7 @@
 import sys, pathlib, json
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent.parent))
 import bridge as B
-import суд_образу as СУД
+import суд_ремесло as СУД
 
 with open("стенд_вх.json", encoding="utf-8") as файл:
     вх = json.load(файл)

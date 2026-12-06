@@ -10,12 +10,14 @@ import sys, os, json, re, math, random, hashlib, subprocess, collections, concur
 РОЗБІР, ТЕКА = [os.path.abspath(а) for а in sys.argv[1:3]]
 Д = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..', 'джерела')
 sys.path.insert(0, Д); os.chdir(Д); os.makedirs(ТЕКА + '/сліпі', exist_ok=True); os.makedirs('/tmp/фото_огляд', exist_ok=True)
-import feed as F; F.каталог_на_диску('каталог_повний.xml')
-import фід_каталог as ФК, фід_фото as ФФ, каталог_розбір as КР
+import фід_каталог as ФК
+ФК.каталог_на_диску('каталог_повний.xml')
+import фід_фото as ФФ, каталог_розбір as КР
 from PIL import Image, ImageDraw, ImageFont
 кат = ФК.прочитати_каталог('каталог_повний.xml', 0)['каталог']
-_оф = F.читати_yml('каталог_повний.xml')[0]
-_зб, _спільні, _хости = F.читати_збагачення(), ФФ.спільні_фото(_оф), ФФ.хости_крамниць(_оф)
+import фід_розбір as ФР, фід_збагачення as ФЗ
+_оф = ФР.читати_yml('каталог_повний.xml')[0]
+_зб, _спільні, _хости = ФЗ.читати_збагачення(), ФФ.спільні_фото(_оф), ФФ.хости_крамниць(_оф)
 _за_ід = {o['id']: o for o in _оф}
 розбір = json.load(open(РОЗБІР, encoding='utf-8'))
 def кадри(x):

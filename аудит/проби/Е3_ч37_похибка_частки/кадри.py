@@ -15,7 +15,8 @@ os.chdir(код); sys.path.insert(0, str(код))
 import outfit as O
 мета, записи = (lambda д: (д["мета"], д["записи"]))(json.load(gzip.open(код / "каталог_кадри.json.gz")))
 if not (кеш and pathlib.Path(кеш).exists()):
-    import feed as Ф, bridge as B
+    import bridge as B
+    import фід_каталог as Ф
     вх = json.load(open(код / "стенд_вх.json", encoding="utf-8")); вх.update(гілка=0)
     вх["каталог"] = Ф.каталог_на_диску(str(код / "каталог_повний.xml"))
     with contextlib.redirect_stdout(io.StringIO()): B.виклик("запити", json.dumps(вх, ensure_ascii=False))

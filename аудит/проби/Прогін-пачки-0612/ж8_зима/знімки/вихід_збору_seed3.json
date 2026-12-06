@@ -1,0 +1,968 @@
+{
+  "прогін": "пр-mxbigdgv0005",
+  "ядро": true,
+  "смуга_погоди": "frost",
+  "вироки_ядра": [
+    {
+      "заява": "palette_choice",
+      "authors": {
+        "scheme": "stylist",
+        "base": "stylist",
+        "saturation": "stylist"
+      },
+      "reasons": {
+        "scheme": [
+          "why_first_advice",
+          "why_occasion"
+        ],
+        "base": [
+          "why_her_contrast",
+          "why_her_eyes"
+        ]
+      },
+      "fallback": null,
+      "rejected": []
+    },
+    {
+      "заява": "pool_coverage",
+      "взято": 3947,
+      "знято": 21514,
+      "слоти": {
+        "верх": 705,
+        "низ": 192,
+        "сукня": 662,
+        "комплект": 130,
+        "верхній_шар": 174,
+        "взуття": 174,
+        "сумка": 1044,
+        "пояс": 201,
+        "головний_убір": 115,
+        "шарф": 263,
+        "прикраси": 0,
+        "сережки": 74,
+        "намисто": 0,
+        "кольє": 69,
+        "браслет": 58,
+        "каблучка": 46,
+        "брошка": 20,
+        "волосся": 20
+      },
+      "причини": {
+        "fabric_off_temperature": 1381,
+        "below_event_level": 33,
+        "unsupported_kind": 667,
+        "bad_record": 1,
+        "shoes_off_temperature": 2243,
+        "shoes_pile_wet": 397,
+        "shoes_not_protected": 2,
+        "shoes_not_warm": 374,
+        "shoes_warmth_unknown": 179,
+        "outerwear_warmth_unknown": 3,
+        "outerwear_not_closed": 1006,
+        "outerwear_not_warm": 468,
+        "palette_dose": 3057,
+        "outside_palette_selection": 11703
+      },
+      "нестача": [
+        {
+          "слот": "прикраси",
+          "є": 0,
+          "підлога": 20,
+          "причина": {
+            "catalogue_supply": 0
+          }
+        },
+        {
+          "слот": "намисто",
+          "є": 0,
+          "підлога": 20,
+          "причина": {
+            "catalogue_supply": 0
+          }
+        }
+      ],
+      "невідомі_межі": [
+        {
+          "поле": "сезон_тканини",
+          "скільки": 18189
+        },
+        {
+          "поле": "ошатність",
+          "скільки": 853
+        }
+      ],
+      "рука": 1
+    },
+    {
+      "заява": "bad_record",
+      "річ": "ж-17027@wearme.ua",
+      "збої": [
+        {
+          "вид": "bad_record",
+          "частина": "річ",
+          "поле": "мітки_речі.код.colour",
+          "що": "colour: порожній перелік",
+          "сирий": "[]",
+          "спроба": 1,
+          "секунди": null,
+          "дані": null
+        }
+      ],
+      "рука": 1
+    },
+    {
+      "заява": "hand_2_breakage",
+      "правила": [
+        "K-PAL-18",
+        "K-REG-01"
+      ],
+      "коди": [
+        "K-PAL-18",
+        "K-REG-01"
+      ],
+      "місця": [
+        "judge"
+      ],
+      "доступні": [
+        "K-ACC-01",
+        "K-BOD-02",
+        "K-CRA-01",
+        "K-FIT-03",
+        "K-KOH-02",
+        "K-MAT-03",
+        "K-PAL-18",
+        "K-REG-01",
+        "K-SHO-16",
+        "K-SIL-03"
+      ],
+      "без_входу": {
+        "R-COL-16": "особа.бік_b.вхід: eyes_give_no_side",
+        "K-OUT-33": "сценарій.смуга_погоди: none_or_cold_suppresses_draped",
+        "K-COL-06-M": "метал: no_self_report_no_jewellery_wish_no_undertone",
+        "R-MUA-02": "сценарій.макіяж: no_makeup_advice_applies"
+      },
+      "пул": {},
+      "запит": [],
+      "рука": 2
+    },
+    {
+      "заява": "pool_coverage",
+      "взято": 3947,
+      "знято": 21514,
+      "слоти": {
+        "верх": 709,
+        "низ": 194,
+        "сукня": 656,
+        "комплект": 131,
+        "верхній_шар": 172,
+        "взуття": 174,
+        "сумка": 1045,
+        "пояс": 201,
+        "головний_убір": 114,
+        "шарф": 264,
+        "прикраси": 0,
+        "сережки": 74,
+        "намисто": 0,
+        "кольє": 69,
+        "браслет": 58,
+        "каблучка": 46,
+        "брошка": 20,
+        "волосся": 20
+      },
+      "причини": {
+        "fabric_off_temperature": 1381,
+        "below_event_level": 33,
+        "unsupported_kind": 667,
+        "bad_record": 1,
+        "shoes_off_temperature": 2243,
+        "shoes_pile_wet": 397,
+        "shoes_not_protected": 2,
+        "shoes_not_warm": 374,
+        "shoes_warmth_unknown": 179,
+        "outerwear_warmth_unknown": 3,
+        "outerwear_not_closed": 1006,
+        "outerwear_not_warm": 468,
+        "palette_dose": 3057,
+        "outside_palette_selection": 11703
+      },
+      "нестача": [
+        {
+          "слот": "прикраси",
+          "є": 0,
+          "підлога": 20,
+          "причина": {
+            "catalogue_supply": 0
+          }
+        },
+        {
+          "слот": "намисто",
+          "є": 0,
+          "підлога": 20,
+          "причина": {
+            "catalogue_supply": 0
+          }
+        }
+      ],
+      "невідомі_межі": [
+        {
+          "поле": "сезон_тканини",
+          "скільки": 18189
+        },
+        {
+          "поле": "ошатність",
+          "скільки": 853
+        }
+      ],
+      "рука": 2
+    },
+    {
+      "заява": "bad_record",
+      "річ": "ж-17027@wearme.ua",
+      "збої": [
+        {
+          "вид": "bad_record",
+          "частина": "річ",
+          "поле": "мітки_речі.код.colour",
+          "що": "colour: порожній перелік",
+          "сирий": "[]",
+          "спроба": 1,
+          "секунди": null,
+          "дані": null
+        }
+      ],
+      "рука": 2
+    },
+    {
+      "крок": "складання",
+      "збій": {
+        "вид": "схема",
+        "частина": "розбір",
+        "поле": "outfits[work-winter-stroll-1].items",
+        "що": "outfits[work-winter-stroll-1].items: missing dress, set, or top and bottom; outfits[work-winter-stroll-2].items: missing required kind outerwear; outfits[work-winter-stroll-3].items: missing dress, set, or top and bottom; outfits[work-winter-stroll-4].items: missing dress, set, or top and bottom; outfits[work-winter-stroll-5].items: missing dress, set, or top and bottom; outfits[work-winter-stroll-6].items: missing required kind outerwear; outfits[work-winter-stroll-7].items: missing dress, set, or top and bottom; outfits[work-winter-stroll-8].items: missing required kind outerwear; outfits[work-winter-stroll-9].items: missing dress, set, or top and bottom",
+        "сирий": "{\n\"version\":\"1\",\n\"outfits\":[\n{\n\"id\":\"work-winter-stroll-1\",\n\"items\":[\"#27·05\",\"#168·06\",\"#55·02\",\"#193·08\",\"#243·07\"],\n\"day\":\"She's going to work on foot in the snow, it's minus ten degrees.\",\n\"pole\":\"filter_and_rank\",\n\"deliberate\":[\n{\n\"item\":\"#55·02\",\n\"why\":\"The mint green print is too light for frost; swapped for a darker brown tone while keeping the print style to stay warm.\",\n\"finding\":\"#67·02\"\n}\n],\n\"done\":[\n{\n\"finding\":\"#67·02\",\n\"action\":\"fixed\",\n\"why\":\"Warm winter coat, floor length protects from snow.\"\n},\n{\n\"finding\":\"#168·06\",\n\"action\":\"declined\",\n\"why\":\"Too short for frost and snow protection on cobblestones.\"\n}\n]\n},\n{\n\"id\":\"work-winter-stroll-2\",\n\"items\":[\"#414·03\",\"#412·01\",\"#68·06\",\"#514·07\"],\n\"day\":\"She's going to work on foot in the snow, it's minus ten degrees.\",\n\"pole\":\"anchor_first\",\n\"deliberate\":[],\n\"done\":[]\n},\n{\n\"id\":\"work-winter-stroll-3\",\n\"items\":[\"#193·01\",\"#27·05\",\"#68·06\",\"#284·07\",\"#193·10\"],\n\"day\":\"She's going to work on foot in the snow, it's minus ten degrees.\",\n\"pole\":\"anchor_first\",\n\"deliberate\":[],\n\"done\":[]\n},\n{\n\"id\":\"work-winter-stroll-4\",\n\"items\":[\"#23·05\",\"#168·06\",\"#294·01\",\"#78·06\",\"#22·12\"],\n\"day\":\"She's going to work on foot in the snow, it's minus ten degrees.\",\n\"pole\":\"filter_and_rank\",\n\"deliberate\":[\n{\n\"item\":\"#23·05\",\n\"why\":\"Black wool coat provides structure and warmth for cobblestones without being bulky like down.\"\n}\n],\n\"done\":[]\n},\n{\n\"id\":\"work-winter-stroll-5\",\n\"items\":[\"#27·05\",\"#168·06\",\"#43·02\",\"#755·07\",\"#183·10\"],\n\"day\":\"She's going to work on foot in the snow, it's minus ten degrees.\",\n\"pole\":\"ease_the_knot\",\n\"deliberate\":[\n{\n\"item\":\"#43·02\",\n\"why\":\"Linen-look fabric is too thin for -10°C; replaced with a warm brown knit skirt that matches the coat palette.\"\n},\n{\n\"item\":\"#755·07\",\n\"why\":\"Red bag adds warmth and contrast to the monochrome winter look.\"\n}\n],\n\"done\":[]\n},\n{\n\"id\":\"work-winter-stroll-6\",\n\"items\":[\"#232·03\",\"#168·06\",\"#75·06\",\"#144·07\",\"#39·10\"],\n\"day\":\"She's going to work on foot in the snow, it's mi",
+        "спроба": 1,
+        "секунди": null,
+        "дані": null
+      },
+      "рука": 1
+    },
+    {
+      "крок": "складання",
+      "заява": "verified_outfits_kept",
+      "спроба": 1,
+      "образи": [
+        "work-winter-stroll-10"
+      ],
+      "рука": 1
+    },
+    {
+      "заява": "outfit_judged",
+      "образ": "р3-без_коду-1",
+      "склад": [
+        "о1",
+        "о2",
+        "о3",
+        "о4"
+      ],
+      "рука": 3
+    },
+    {
+      "заява": "outfit_judged",
+      "образ": "р4-без_коду-1",
+      "склад": [
+        "о1",
+        "о2",
+        "о3",
+        "о4",
+        "о5"
+      ],
+      "рука": 4
+    },
+    {
+      "крок": "складання",
+      "збій": {
+        "вид": "інше",
+        "частина": "модель",
+        "поле": "складання",
+        "що": "answer_truncated_at_output_ceiling · max_tokens=4000",
+        "сирий": null,
+        "спроба": 1,
+        "секунди": 102,
+        "дані": null
+      },
+      "рука": 2
+    },
+    {
+      "крок": "складання",
+      "збій": {
+        "вид": "схема",
+        "частина": "розбір",
+        "поле": "outfits[work-winter-stroll-1].items",
+        "що": "outfits[work-winter-stroll-1].items: missing dress, set, or top and bottom; outfits[work-winter-stroll-2].items: missing dress, set, or top and bottom; outfits[work-winter-stroll-3].items: missing required kind shoes; outfits[work-winter-stroll-4].items: missing required kind shoes; outfits[work-winter-stroll-5].items: missing dress, set, or top and bottom; outfits[work-winter-stroll-6].items: missing required kind shoes; outfits[work-winter-stroll-7].items: missing dress, set, or top and bottom; outfits[work-winter-stroll-8].items: missing dress, set, or top and bottom; outfits[work-winter-stroll-9].items: missing dress, set, or top and bottom",
+        "сирий": "{\n\"version\":\"1\",\n\"outfits\":[\n{\"id\":\"work-winter-stroll-1\",\"items\":[\"#25·05\",\"#59·01\",\"#68·06\",\"#183·10\"],\"caption\":\"Зігнане вільне пальто #25·05 створює захисний бар'єр від вітру, м'який кашемировий кардіган #59·01 дарує тепло під ним, а зручні чоботи #68·06 дозволяють комфортно йти 20 хвилин по снігу. Шерстяний шарф #183·10 додає об'єм і захищає шию.\",\n\"pole\":\"filter_and_rank\",\"deliberate\":[],\n\"worn\":[\n{\"item\":\"#25·05\",\"visible_under_coat\":\"yes\"},\n{\"item\":\"#59·01\",\"visible_under_coat\":\"yes\",\"unbuttoned\":\"yes\"},\n{\"item\":\"#68·06\",\"near_face\":\"no\"}\n]\n},\n{\"id\":\"work-winter-stroll-2\",\"items\":[\"#27·05\",\"#193·01\",\"#168·06\",\"#219·10\"],\"caption\":\"Чорний дубльований в'язаний кардіган #27·05 над кашемировим світшотом #193·01 виглядає стильно і тепло. Обов'язково носимо зимові чоботи #168·06 для захисту від мокрого снігу, а м'який сірий шарф #219·10 прикрашає шию.\",\n\"pole\":\"filter_and_rank\",\n\"worn\":[\n{\"item\":\"#27·05\",\"visible_under_coat\":\"no\"},\n{\"item\":\"#193·01\",\"unbuttoned\":\"yes\"}\n]\n},\n{\"id\":\"work-winter-stroll-3\",\"items\":[\"#70·05\",\"#414·03\",\"#144·07\",\"#183·10\"],\"caption\":\"Будинок #70·05 з пухом і мискою — найтепліший вибір для -10 градусів. Під ним підходить класична коричнева сукня #414·03 або світлий кардіган. Сумка #144·07 є маленькою, тому вона пасує до офісу, а шарф #183·10 додає тепла.\",\n\"pole\":\"filter_and_rank\",\n\"worn\":[\n{\"item\":\"#70·05\",\"visible_under_coat\":\"no\"}\n]\n},\n{\"id\":\"work-winter-stroll-4\",\"items\":[\"#30·05\",\"#219·01\",\"#127·07\",\"#39·10\"],\"caption\":\"Чорний в'язаний кардіган #30·05 під теплим пальто #219·01 з мискою. Маленька сумка #127·07 і світлий шарф #39·10 доповнюють образ робітника.\",\n\"pole\":\"filter_and_rank\",\n\"worn\":[\n{\"item\":\"#219·01\",\"visible_under_coat\":\"no\"}\n]\n},\n{\"id\":\"work-winter-stroll-5\",\"items\":[\"#35·05\",\"#414·01\",\"#78·06\",\"#168·10\"],\"caption\":\"Чорний дубльований в'язаний кардіган #35·05 з мискою, під яким одягнутий кашемировий світшот #414·01. Зігнане пальто #78·06 захищає від снігу, а темний шарф #168·10 гарно виглядає на шиї.\",\n\"pole\":\"filter_a",
+        "спроба": 2,
+        "секунди": null,
+        "дані": null
+      },
+      "рука": 1
+    },
+    {
+      "крок": "складання",
+      "заява": "verified_outfits_kept",
+      "спроба": 2,
+      "образи": [
+        "work-winter-stroll-10"
+      ],
+      "рука": 1
+    },
+    {
+      "заява": "outfit_judged",
+      "образ": "work-winter-stroll-10",
+      "склад": [
+        "#27·05",
+        "#68·06",
+        "#67·02",
+        "#109·04",
+        "#20·17"
+      ],
+      "рука": 1
+    },
+    {
+      "крок": "складання",
+      "збій": {
+        "вид": "схема",
+        "частина": "розбір",
+        "поле": "outfits[outfit-002].items",
+        "що": "outfits[outfit-002].items: missing required kind shoes; outfits[outfit-003].items: missing required kind shoes; outfits[outfit-004].items: missing required kind shoes",
+        "сирий": "{\"version\":\"1\",\"outfits\":[{\"id\":\"outfit-001\",\"items\":[\"#5·06\",\"#16·05\",\"#295·03\",\"#812·07\"],\"day\":\"work on foot in the snow, minus ten degrees, cobblestones\",\"pole\":\"filter_and_rank\",\"deliberate\":[{\"item\":\"#295·03\",\"why\":\"Floral print adds visual interest against solid winter layers; neutral background keeps it office-appropriate.\"}],\"done\":[],\"worn\":[]},{\"id\":\"outfit-002\",\"items\":[\"#674·01\",\"#30·05\",\"#603·01\",\"#942·07\"],\"day\":\"work on foot in the snow, minus ten degrees, cobblestones\",\"pole\":\"filter_and_rank\",\"deliberate\":[{\"item\":\"#603·01\",\"why\":\"Warm fleece-lined hoodie adds necessary insulation under the coat for -10°C walking.\"}],\"done\":[],\"worn\":[]},{\"id\":\"outfit-003\",\"items\":[\"#461·01\",\"#9·05\",\"#38·02\",\"#2·07\"],\"day\":\"work on foot in the snow, minus ten degrees, cobblestones\",\"pole\":\"anchor_first\",\"deliberate\":[{\"item\":\"#9·05\",\"why\":\"Double-breasted wool coat provides structure and warmth; burgundy bottom matches palette.\"}],\"done\":[],\"worn\":[]},{\"id\":\"outfit-004\",\"items\":[\"#249·01\",\"#16·05\",\"#103·02\",\"#96·07\"],\"day\":\"work on foot in the snow, minus ten degrees, cobblestones\",\"pole\":\"anchor_first\",\"deliberate\":[{\"item\":\"#103·02\",\"why\":\"Wool shorts-skirt offers warmth and coverage for legs, crucial when concealment is the goal.\"}],\"done\":[],\"worn\":[]},{\"id\":\"outfit-005\",\"items\":[\"#342·03\",\"#61·05\",\"#146·02\",\"#98·06\"],\"day\":\"work on foot in the snow, minus ten degrees, cobblestones\",\"pole\":\"ease_the_knot\",\"deliberate\":[{\"item\":\"#342·03\",\"why\":\"Linen is unsuitable for -10°C; this outfit requires a heavy knit top and coat to meet warmth needs.\"}],\"done\":[],\"worn\":[]},{\"id\":\"outfit-006\",\"items\":[\"#603·01\",\"#96·05\",\"#49·02\",\"#88·06\"],\"day\":\"work on foot in the snow, minus ten degrees, cobblestones\",\"pole\":\"ease_the_knot\",\"deliberate\":[{\"item\":\"#49·02\",\"why\":\"Botanical print introduces colour; black outerwear anchors the look for snow.\"}],\"done\":[],\"worn\":[]},{\"id\":\"outfit-007\",\"items\":[\"#341·01\",\"#126·05\",\"#81·02\",\"#104·06\"],\"day\":\"work on foot in the snow, minus t",
+        "спроба": 2,
+        "секунди": null,
+        "дані": null
+      },
+      "рука": 2
+    },
+    {
+      "крок": "складання",
+      "заява": "verified_outfits_kept",
+      "спроба": 2,
+      "образи": [
+        "outfit-001",
+        "outfit-005",
+        "outfit-006",
+        "outfit-007",
+        "outfit-008",
+        "outfit-009",
+        "outfit-010"
+      ],
+      "рука": 2
+    },
+    {
+      "заява": "outfit_judged",
+      "образ": "outfit-001",
+      "склад": [
+        "#5·06",
+        "#16·05",
+        "#295·03",
+        "#812·07"
+      ],
+      "рука": 2
+    },
+    {
+      "заява": "outfit_judged",
+      "образ": "outfit-005",
+      "склад": [
+        "#342·03",
+        "#61·05",
+        "#146·02",
+        "#98·06"
+      ],
+      "рука": 2
+    },
+    {
+      "заява": "outfit_judged",
+      "образ": "outfit-006",
+      "склад": [
+        "#603·01",
+        "#96·05",
+        "#49·02",
+        "#88·06"
+      ],
+      "рука": 2
+    },
+    {
+      "заява": "outfit_judged",
+      "образ": "outfit-007",
+      "склад": [
+        "#341·01",
+        "#126·05",
+        "#81·02",
+        "#104·06"
+      ],
+      "рука": 2
+    },
+    {
+      "заява": "outfit_judged",
+      "образ": "outfit-008",
+      "склад": [
+        "#341·03",
+        "#16·05",
+        "#170·02",
+        "#19·06"
+      ],
+      "рука": 2
+    },
+    {
+      "заява": "outfit_judged",
+      "образ": "outfit-009",
+      "склад": [
+        "#464·03",
+        "#62·05",
+        "#81·02",
+        "#11·06"
+      ],
+      "рука": 2
+    },
+    {
+      "заява": "outfit_judged",
+      "образ": "outfit-010",
+      "склад": [
+        "#390·01",
+        "#30·05",
+        "#146·02",
+        "#153·06"
+      ],
+      "рука": 2
+    },
+    {
+      "заява": "hand_2_breakage_judge",
+      "правила": [
+        "K-PAL-18",
+        "K-REG-01"
+      ],
+      "суд": [
+        {
+          "outfit": "outfit-001",
+          "trace": [
+            {
+              "правило": "K-PAL-18",
+              "де": "judge",
+              "сила": "strong",
+              "блокувала": false,
+              "образ": [
+                "ж-08085@welfare.ua",
+                "ж-08618@bella-bicchi.com",
+                "ж-10671@cooshwear.com",
+                "ж-16252@wearme.ua"
+              ],
+              "речі": [
+                "ж-10671@cooshwear.com"
+              ],
+              "суть": "neutral_in_accent_slot",
+              "правильна": {
+                "chroma_from": 0
+              },
+              "хибна": "neutral_accent",
+              "дія": "neutral_in_accent_slot",
+              "сила_нп": 0.5
+            },
+            {
+              "правило": "K-PAL-18",
+              "де": "judge",
+              "сила": "strong",
+              "блокувала": false,
+              "образ": [
+                "ж-08085@welfare.ua",
+                "ж-08618@bella-bicchi.com",
+                "ж-10671@cooshwear.com",
+                "ж-16252@wearme.ua"
+              ],
+              "речі": [
+                "ж-08085@welfare.ua"
+              ],
+              "суть": "neutral_in_accent_slot",
+              "правильна": {
+                "chroma_from": 0
+              },
+              "хибна": "neutral_accent",
+              "дія": "neutral_in_accent_slot",
+              "сила_нп": 0.5
+            }
+          ]
+        },
+        {
+          "outfit": "outfit-005",
+          "trace": [
+            {
+              "правило": "K-PAL-18",
+              "де": "judge",
+              "сила": "strong",
+              "блокувала": false,
+              "образ": [
+                "ж-15407@wearme.ua",
+                "ж-16546@wearme.ua",
+                "ж53-62d59a80d96d0e0efb5f@cultboutique.com.ua",
+                "ж53-724e3b9e1a5a9fd3a200@maryline.ua"
+              ],
+              "речі": [
+                "ж53-62d59a80d96d0e0efb5f@cultboutique.com.ua"
+              ],
+              "суть": "neutral_in_accent_slot",
+              "правильна": {
+                "chroma_from": 0
+              },
+              "хибна": "neutral_accent",
+              "дія": "neutral_in_accent_slot",
+              "сила_нп": 0.5
+            }
+          ]
+        },
+        {
+          "outfit": "outfit-006",
+          "trace": [
+            {
+              "правило": "K-PAL-18",
+              "де": "judge",
+              "сила": "strong",
+              "блокувала": false,
+              "образ": [
+                "ж-13818@wearme.ua",
+                "ж53-33133a25975c320bb763@vittorossi.ua",
+                "ж53-6fa98c71d86fcbcae7ed@pitaya.ua",
+                "ж53-82587dff8103eb18125c@sunwin-store.com"
+              ],
+              "речі": [
+                "ж53-33133a25975c320bb763@vittorossi.ua"
+              ],
+              "суть": "neutral_in_accent_slot",
+              "правильна": {
+                "chroma_from": 0
+              },
+              "хибна": "neutral_accent",
+              "дія": "neutral_in_accent_slot",
+              "сила_нп": 0.5
+            }
+          ]
+        },
+        {
+          "outfit": "outfit-007",
+          "trace": [
+            {
+              "правило": "K-PAL-18",
+              "де": "judge",
+              "сила": "strong",
+              "блокувала": false,
+              "образ": [
+                "ж-04147@wearme.ua",
+                "ж53-86528238a1940f4aeecc@vittorossi.ua",
+                "ж53-a8b2c05242d9fb7e087c@bella-bicchi.com",
+                "ж53-c817a8fc8be16f9f0ea7@onebyone.ua"
+              ],
+              "речі": [
+                "ж53-86528238a1940f4aeecc@vittorossi.ua"
+              ],
+              "суть": "neutral_in_accent_slot",
+              "правильна": {
+                "chroma_from": 0
+              },
+              "хибна": "neutral_accent",
+              "дія": "neutral_in_accent_slot",
+              "сила_нп": 0.5
+            }
+          ]
+        },
+        {
+          "outfit": "outfit-008",
+          "trace": [
+            {
+              "правило": "K-PAL-18",
+              "де": "judge",
+              "сила": "strong",
+              "блокувала": false,
+              "образ": [
+                "ж-05976@cooshwear.com",
+                "ж-08618@bella-bicchi.com",
+                "ж-09201@favoriteshoes.com.ua",
+                "ж-11899@theoriginals.com.ua"
+              ],
+              "речі": [
+                "ж-09201@favoriteshoes.com.ua"
+              ],
+              "суть": "neutral_in_accent_slot",
+              "правильна": {
+                "chroma_from": 0
+              },
+              "хибна": "neutral_accent",
+              "дія": "neutral_in_accent_slot",
+              "сила_нп": 0.5
+            }
+          ]
+        },
+        {
+          "outfit": "outfit-009",
+          "trace": [
+            {
+              "правило": "K-PAL-18",
+              "де": "judge",
+              "сила": "strong",
+              "блокувала": false,
+              "образ": [
+                "ж-09477@favoriteshoes.com.ua",
+                "ж53-56f069edc7a527c9567e@yulashop.com.ua",
+                "ж53-a183ace0c8baf8b5a78a@theoriginals.com.ua",
+                "ж53-c817a8fc8be16f9f0ea7@onebyone.ua"
+              ],
+              "речі": [
+                "ж-09477@favoriteshoes.com.ua"
+              ],
+              "суть": "neutral_in_accent_slot",
+              "правильна": {
+                "chroma_from": 0
+              },
+              "хибна": "neutral_accent",
+              "дія": "neutral_in_accent_slot",
+              "сила_нп": 0.5
+            }
+          ]
+        },
+        {
+          "outfit": "outfit-010",
+          "trace": [
+            {
+              "правило": "K-PAL-18",
+              "де": "judge",
+              "сила": "strong",
+              "блокувала": false,
+              "образ": [
+                "ж-04957@vmma.com.ua",
+                "ж-09873@emmeliedelage.com",
+                "ж-14229@wearme.ua",
+                "ж53-724e3b9e1a5a9fd3a200@maryline.ua"
+              ],
+              "речі": [
+                "ж-09873@emmeliedelage.com"
+              ],
+              "суть": "neutral_in_accent_slot",
+              "правильна": {
+                "chroma_from": 0
+              },
+              "хибна": "neutral_accent",
+              "дія": "neutral_in_accent_slot",
+              "сила_нп": 0.5
+            }
+          ]
+        }
+      ],
+      "рука": 2
+    },
+    {
+      "крок": "ремонт",
+      "збій": {
+        "вид": "схема",
+        "частина": "розбір",
+        "поле": "outfits[work-winter-stroll-10].items",
+        "що": "outfits[work-winter-stroll-10].items: missing dress, set, or top and bottom",
+        "сирий": "{\n  \"version\": \"1\",\n  \"outfits\": [\n    {\n      \"id\": \"work-winter-stroll-10\",\n      \"items\": [\n        \"#27·05\",\n        \"#68·06\",\n        \"#43·02\",\n        \"#19·17\"\n      ],\n      \"additions\": [],\n      \"addition_choices\": {},\n      \"caption\": \"A long, floor-length black cashmere coat provides complete warmth and a concealing silhouette against the snow. Underneath, wide-leg beige-cream trousers with a high rise and loose flare create an elongated vertical line that balances her petite height, while the straight cut continues the leg line seamlessly into dark chocolate-brown suede boots with a thick lug sole for safe traction on cobblestones. A soft hand-knitted rose brooch adds a touch of color near the face.\",\n      \"day\": \"She's going to work on foot in the snow, it's minus ten degrees.\",\n      \"pole\": \"free\",\n      \"deliberate\": [\n        {\n          \"item\": \"#43·02\",\n          \"why\": \"Replaces the brown wrap skirt (#67·02) and sequined set (#109·04) to fix 'formality_spread_over_limit' and 'shoes_register_off_rest'. The neutral beige tones bridge the gap between the black coat and dark boots, creating a unified formal-to-everyday flow suitable for work in frost.\",\n          \"finding\": \"f-work-winter-stroll-10-1\"\n        },\n        {\n          \"item\": \"#43·02\",\n          \"why\": \"Replaces the brown wrap skirt (#67·02) and sequined set (#109·04) to fix 'formality_spread_over_limit' and 'shoes_register_off_rest'. The neutral beige tones bridge the gap between the black coat and dark boots, creating a unified formal-to-everyday flow suitable for work in frost.\",\n          \"finding\": \"f-work-winter-stroll-10-2\"\n        }\n      ],\n      \"done\": [\n        {\n          \"finding\": \"f-work-winter-stroll-10-3\",\n          \"action\": \"declined\",\n          \"why\": \"The coat length is chosen for warmth (frost condition, share=1.0), so proportion rules are suppressed; no change needed.\"\n        },\n        {\n          \"finding\": \"f-work-winter-stroll-10-4\",\n          \"action\": \"de",
+        "спроба": 1,
+        "секунди": null,
+        "дані": null
+      },
+      "рука": 1
+    },
+    {
+      "крок": "ремонт",
+      "збій": {
+        "вид": "схема",
+        "частина": "розбір",
+        "поле": "outfits[outfit-005].items",
+        "що": "outfits[outfit-005].items: missing required kind shoes",
+        "сирий": "{\n  \"version\": \"1\",\n  \"outfits\": [\n    {\n      \"id\": \"outfit-005\",\n      \"items\": [\n        \"#61·05\",\n        \"#342·03\"\n      ],\n      \"additions\": [],\n      \"addition_choices\": {},\n      \"caption\": \"A long black coat provides necessary warmth for frost, while a linen midi dress adds texture. The look is anchored by chunky grey ankle boots with a 3cm heel, which offer better traction and comfort for walking on cobblestones than stilettos.\",\n      \"day\": \"work on foot in the snow, minus ten degrees, cobblestones\",\n      \"pole\": \"anchor_first\",\n      \"deliberate\": [\n        {\n          \"item\": \"#61·05\",\n          \"why\": \"Replaces a lighter outer layer to ensure protection from -10°C frost and wind.\",\n          \"finding\": \"outer_length_state_chosen_for_warmth\"\n        },\n        {\n          \"item\": \"#342·03\",\n          \"why\": \"Provides a relaxed silhouette over the coat; while linen is breathable, here it serves as an insulating layer structure when combined with warm underlayers.\",\n          \"finding\": null\n        },\n        {\n          \"item\": \"#192·06\",\"why\": \"Replaces the high-stiletto boot to reduce heel cost for 20 minutes of walking and provide stability on snow/salt. The 3cm block heel offers traction.\",\n          \"finding\": \"heel_cost_on_walk\"\n        }\n      ],\n      \"done\": [\n        {\n          \"finding\": \"outfit_level_off_occasion\",\n          \"action\": \"fixed\",\n          \"why\": \"The coat's formality bridges the gap to meet the work occasion requirement.\"\n        },\n        {\n          \"finding\": \"shoes_register_off_rest\",\n          \"action\": \"fixed\",\n          \"why\": \"Chunky boots align with everyday winter wear rather than high fashion stilettos.\"\n        },\n        {\n          \"finding\": \"heel_cost_on_walk\",\n          \"action\": \"fixed\",\n          \"why\": \"Swapping for a lower heel reduces foot fatigue during long walks.\"\n        },\n        {\n          \"finding\": \"smooth_sole_on_ice\",\n          \"action\": \"fixed\",\n          \"why\": \"The new boots feature a ",
+        "спроба": 1,
+        "секунди": null,
+        "дані": null
+      },
+      "рука": 2
+    },
+    {
+      "крок": "ремонт",
+      "заява": "verified_outfits_kept",
+      "спроба": 1,
+      "образи": [
+        "outfit-007",
+        "outfit-009",
+        "outfit-010",
+        "outfit-008"
+      ],
+      "рука": 2
+    },
+    {
+      "крок": "ремонт",
+      "збій": {
+        "вид": "схема",
+        "частина": "розбір",
+        "поле": "outfits[work-winter-stroll-10].items",
+        "що": "outfits[work-winter-stroll-10].items: missing required kind shoes",
+        "сирий": "{\n  \"version\": \"1\",\n  \"outfits\": [\n    {\n      \"id\": \"work-winter-stroll-10\",\n      \"items\": [\n        \"#62·05\",\n        \"#3·17\"\n      ],\n      \"additions\": [],\n      \"addition_choices\": {},\n      \"caption\": \"A compact, architectural silhouette for -10°C cobblestones. The short black double-breasted coat (#62·05) ends at the hips to show the boots and maintain warmth without dragging down a petite frame, while the silver floral brooch (#3·17) adds a neat-smart focal point near the face.\",\n      \"day\": \"She's going to work on foot in the snow, it's minus ten degrees.\",\n      \"pole\": \"filter_and_rank\",\n      \"deliberate\": [],\n      \"done\": [\n        {\n          \"finding\": \"f-work-winter-stroll-10-1\",\n          \"action\": \"fixed\",\n          \"why\": \"Swapped the sequined skirt (#109·04) and heavy boots for a cohesive 'neat–smart' set. The short coat (#62·05) is sufficient for -10°C movement without overheating, resolving the formality spread between high-fashion shoes and a workplace context.\"\n        },\n        {\n          \"finding\": \"f-work-winter-stroll-10-2\",\n          \"action\": \"fixed\",\n          \"why\": \"Replaced military boots (#68·06) with sleek ankle boots. The lower register of chunky lugged soles dragged the outfit below the smart tone of the coat; the new boots maintain a neutral, professional line that matches the 'neat' dressiness.\"\n        },\n        {\n          \"finding\": \"f-work-winter-stroll-10-3\",\n          \"action\": \"declined\",\n          \"why\": null\n        },\n        {\n          \"finding\": \"f-work-winter-stroll-10-4\",\n          \"action\": \"declined\",\n          \"why\": null\n        },\n        {\n          \"finding\": \"f-work-winter-stroll-10-5\",\n          \"action\": \"declined\",\n          \"why\": null\n        },\n        {\n          \"finding\": \"f-work-winter-stroll-10-6\",\n          \"action\": \"declined\",\n          \"why\": null\n        },\n        {\n          \"finding\": \"f-work-winter-stroll-10-7\",\n          \"action\": \"declined\",\n          \"why\": null\n        },\n  ",
+        "спроба": 2,
+        "секунди": null,
+        "дані": null
+      },
+      "рука": 1
+    },
+    {
+      "заява": "outfit_judged",
+      "образ": "outfit-005:ремонт",
+      "склад": [
+        "#674·01",
+        "#62·05",
+        "#146·02",
+        "#11·06"
+      ],
+      "рука": 2
+    },
+    {
+      "заява": "model_did_not_choose_for_repair",
+      "образ": "outfit-001",
+      "рука": 2
+    },
+    {
+      "заява": "model_did_not_choose_for_repair",
+      "образ": "outfit-006",
+      "рука": 2
+    },
+    {
+      "заява": "replacement_without_reason",
+      "образ": "outfit-005:ремонт",
+      "річ": "#674·01",
+      "рука": 2
+    },
+    {
+      "заява": "replacement_without_reason",
+      "образ": "outfit-005:ремонт",
+      "річ": "#62·05",
+      "рука": 2
+    },
+    {
+      "заява": "replacement_without_reason",
+      "образ": "outfit-005:ремонт",
+      "річ": "#11·06",
+      "рука": 2
+    },
+    {
+      "крок": "текст_картки",
+      "збій": {
+        "вид": "текст_картки",
+        "частина": "розбір",
+        "поле": "facts",
+        "що": "reason_missing: f31; silhouette_missing: f32, f33, f34, f35, f36, f37; facts_not_told: f21, f22, f23, f24, f25, f26, f27, f28, f29, f30, f43",
+        "сирий": null,
+        "спроба": 1,
+        "секунди": null,
+        "дані": {
+          "відхилення": {
+            "reason_missing": 1,
+            "silhouette_missing": 1,
+            "facts_not_told": 1
+          }
+        }
+      },
+      "рука": 1
+    },
+    {
+      "крок": "текст_картки",
+      "збій": {
+        "вид": "текст_картки",
+        "частина": "розбір",
+        "поле": "facts",
+        "що": "silhouette_missing: f31, f32, f33, f34, f35, f36, f37, f38; facts_not_told: f20, f21, f22, f23, f24, f25, f26, f27, f28, f29, f30, f44",
+        "сирий": null,
+        "спроба": 1,
+        "секунди": null,
+        "дані": {
+          "відхилення": {
+            "silhouette_missing": 1,
+            "facts_not_told": 1
+          }
+        }
+      },
+      "рука": 2
+    },
+    {
+      "крок": "текст_картки",
+      "збій": {
+        "вид": "текст_картки",
+        "частина": "розбір",
+        "поле": "facts",
+        "що": "silhouette_support_missing: f34; silhouette_missing: f32, f33, f34, f35, f36, f37; facts_not_told: f21, f22, f23, f24, f25, f26, f27, f28, f29, f30, f31, f43",
+        "сирий": null,
+        "спроба": 2,
+        "секунди": null,
+        "дані": {
+          "відхилення": {
+            "silhouette_support_missing": 1,
+            "silhouette_missing": 1,
+            "facts_not_told": 1
+          }
+        }
+      },
+      "рука": 1
+    },
+    {
+      "крок": "текст_картки",
+      "збій": {
+        "вид": "текст_картки",
+        "частина": "розбір",
+        "поле": "facts",
+        "що": "reason_missing: f30; silhouette_support_missing: f35, f36, f37, f38; silhouette_missing: f31, f32, f33, f34, f35, f36, f37, f38; facts_not_told: f21, f22, f23, f24, f25, f26, f27, f28, f29",
+        "сирий": null,
+        "спроба": 2,
+        "секунди": null,
+        "дані": {
+          "відхилення": {
+            "reason_missing": 1,
+            "silhouette_support_missing": 2,
+            "silhouette_missing": 1,
+            "facts_not_told": 1
+          }
+        }
+      },
+      "рука": 2
+    }
+  ],
+  "картки": [
+    {
+      "рука": 3,
+      "збій": false,
+      "вирок": "р3-без_коду-1",
+      "речі": [
+        {
+          "назва": "пальта",
+          "слот": "верхній_шар",
+          "id": "о1"
+        },
+        {
+          "назва": "штани",
+          "слот": "низ",
+          "id": "о2"
+        },
+        {
+          "назва": "черевики",
+          "слот": "взуття",
+          "id": "о3"
+        },
+        {
+          "назва": "браслет",
+          "слот": "браслет",
+          "id": "о4"
+        }
+      ],
+      "текст": "Ти йдеш на роботу сьогодні в січні, коли мінус десять градусів і сніг з бруківкою, потребуючи комфорту та захисту ніг для двадцятихвилинної прогулянки.\nТвій теплий вовняний пальта, штани-міді з суміші вовни, шкіряні черевики на підборах і масивний золотистий браслет утворюють повний комплект для цієї події.\nЯк це носити\nОскільки ти хочеш приховати ноги, але прагнеш комфорту, одягни штани-міді під теплий вовняний пальта, щоб забезпечити тепло та захист ніг під час прогулянки.\nАбо додати картинку вручну\nВдягнеш?\nвдягну як є\nзмінила б одну річ\nне вдягну\nЦе саме твоє — чи просто гарний образ?\nсаме моє\nпросто гарний\nне моє\nЩо скажеш про цей образ?\n\nКілька речень, як подрузі: що впало в око, що б змінила.\n\nабо скажи голосом — це швидше\nЗаписати вердикт"
+    },
+    {
+      "рука": 4,
+      "збій": false,
+      "вирок": "р4-без_коду-1",
+      "речі": [
+        {
+          "назва": "Товсте вовняне пальто",
+          "слот": "верхній_шар",
+          "id": "о1"
+        },
+        {
+          "назва": "Вовняні штани",
+          "слот": "низ",
+          "id": "о2"
+        },
+        {
+          "назва": "Шерстяний гольф з підкладкою зі шкіри",
+          "слот": "верх",
+          "id": "о3"
+        },
+        {
+          "назва": "Масивні черевики з підошвою",
+          "слот": "взуття",
+          "id": "о4"
+        },
+        {
+          "назва": "Сріблясті сережки-гвоздики",
+          "слот": "сережки",
+          "id": "о5"
+        }
+      ],
+      "текст": "Другий образТовсте вовняне пальтозамінитиВовняні штанизамінитиШерстяний гольф з підкладкою зі шкіризамінитиМасивні черевики з підошвоюзамінитиСріблясті сережки-гвоздикизамінитиТи йдеш на роботу сьогодні в січні двадцять хвилин.\nПогода морозно з снігом на бруківці.\nТвої вовняні штани та масивні черевики з підошвою забезпечують необхідну ізоляцію і тягу для ходьби по слизькій поверхні.\nТовсте вовняне пальто та вовняні штани добре працюють разом, щоб забезпечити комфорт у холод.\nШерстяний гольф з підкладкою зі шкіри пропонує додаткове тепло і м’якість на твоїй шкірі.\nСріблясті сережки-гвоздики додають вишуканості твоєму охайному вигляду.Як це носитиОдягни товсте вовняне пальто з піднятим коміром, щоб захиститися від вітру і при цьому залишатися в теплі.Засунь вовняні штани у чоботи або одягни їх з непрозорими колготками, щоб зігріти ноги протягом усієї прогулянки.Приміряти на себеАбо додати картинку вручнуПоказатиВдягнеш?вдягну як єзмінила б одну річне вдягнуЦе саме твоє — чи просто гарний образ?саме моєпросто гарнийне моєЩо скажеш про цей образ?Кілька речень, як подрузі: що впало в око, що б змінила.або скажи голосом — це швидшеколірфасонпоєднаннястильнагодапогодазручністьцінане впевнена, що на мені так будехочу спробуватисправа у фотоЗаписати вердикт"
+    },
+    {
+      "рука": 1,
+      "збій": false,
+      "вирок": "work-winter-stroll-10",
+      "речі": [
+        {
+          "назва": "Пальто класика чорне",
+          "слот": "верхній_шар",
+          "id": "ж-05054@wearme.ua"
+        },
+        {
+          "назва": "Черевики замшеві шоколадні XENA на хутрі",
+          "слот": "взуття",
+          "id": "ж-09880@emmeliedelage.com"
+        },
+        {
+          "назва": "Пляжна спідниця жіноча",
+          "слот": "низ",
+          "id": "ж-06269@cultboutique.com.ua"
+        },
+        {
+          "назва": "Чорний костюм у паєтки з биркою",
+          "слот": "комплект",
+          "id": "ж53-ca97c86a61df404a9161@theoriginals.com.ua"
+        },
+        {
+          "назва": "В’язана троянда-брошка темно-синя",
+          "слот": "брошка",
+          "id": "ж53-796b607415cccf19c3fb@likeangel.com.ua"
+        }
+      ],
+      "текст": "Третій образПальто класика чорнеwearme · 1 487 ₴замінитиЧеревики замшеві шоколадні XENA на хутріemmeliedelage · 6 500 ₴замінитиПляжна спідниця жіночаcultboutique · 21 175 ₴замінитиЧорний костюм у паєтки з биркоюtheoriginals · 3 250 ₴замінитиВ’язана троянда-брошка темно-синяlikeangel · 350 ₴замінитиРазом32 762 ₴Чому цей образОбраз складається з вертикальної лінії, яку створює приталений прямий крій максі-довжини пальто.\nПрямий силует пальто та його колір у тон підборам продовжують фігуру, а бордова спідниця додає теплих ноток.\nВисокий пояс на пальті підкреслює твою талію, а взуття візуально подовжує ноги завдяки темному кольору.\nКрій спідниці створює ефект заштрихованого силуету завдяки збіранню та об’ємному поясу.\nБлискуча чорна сукня з короткими рукавами додає святкового акценту, а блискітки привертають увагу до всієї фігури.Як це носитиТи можеш використовувати бордову спідницю як базовий елемент для інших кольорів, якщо захочеш створити контрастні образи.Перед покупкою перевір свої мірки з таблицею розмірів крамниці.Приміряти на себеАбо додати картинку вручнуПоказатиЩо я не змогла перевірити · 1Не вдалося перевірити висоту підбора.Вдягнеш?вдягну як єзмінила б одну річне вдягнуЦе саме твоє — чи просто гарний образ?саме моєпросто гарнийне моєЩо скажеш про цей образ?Кілька речень, як подрузі: що впало в око, що б змінила.або скажи голосом — це швидшеколірфасонпоєднаннястильнагодапогодазручністьцінане впевнена, що на мені так будехочу спробуватисправа у фотоЗаписати вердикт"
+    },
+    {
+      "рука": 2,
+      "збій": false,
+      "вирок": "outfit-005:ремонт",
+      "речі": [
+        {
+          "назва": "Майка в рубчик з квадратним декольте чорна",
+          "слот": "верх",
+          "id": "ж-03669@feelyou.com.ua"
+        },
+        {
+          "назва": "Пальто MARILU жіноче з вовни та кашеміру",
+          "слот": "верхній_шар",
+          "id": "ж53-56f069edc7a527c9567e@yulashop.com.ua"
+        },
+        {
+          "назва": "Спідниця - шорти",
+          "слот": "низ",
+          "id": "ж53-724e3b9e1a5a9fd3a200@maryline.ua"
+        },
+        {
+          "назва": "LeBERDES Чоботи зимові чорні",
+          "слот": "взуття",
+          "id": "ж-09477@favoriteshoes.com.ua"
+        }
+      ],
+      "текст": "Четвертий образМайка в рубчик з квадратним декольте чорнаfeelyou · 479 ₴замінитиПальто MARILU жіноче з вовни та кашеміруyulashop · 9 900 ₴замінитиСпідниця - шортиmarylineзамінитиLeBERDES Чоботи зимові чорніfavoriteshoes · 7 959 ₴замінитиЧому цей образЧорно-біла палітра з акцентом на чорному верхньому одязі створює стриманий офісний образ.\nПальто має вталений силует і міді довжину, що додає ваги верхній частині та створює вертикальну лінію.\nСпідниця з прямим кроєм і міні-довжиною візуально звужує талію, повторюючи її природний обсяг.\nЧорні чоботи в тон пальто продовжують лінію фігури донизу і створюють єдиний візуальний блок з верхом.\nФутболка із приталеним кроєм підкреслює талію, а заправлений низ підсилює структуру силуету.Як це носитиЩоб не розривати лінію ноги, ти можеш обміряти чоботи разом зі штанами або спідницею і перевірити, чи вписується їхній відступ у загальний силует.Перед покупкою звір свої мірки з таблицею розмірів крамниці.Приміряти на себеАбо додати картинку вручнуПоказатиЩо я не змогла перевірити · 1Оскільки матеріал підошви не визначає тягу, обери черевик із прогумованою рифленою підошвою для безпеки на слизьких зимових поверхнях.Вдягнеш?вдягну як єзмінила б одну річне вдягнуЦе саме твоє — чи просто гарний образ?саме моєпросто гарнийне моєЩо скажеш про цей образ?Кілька речень, як подрузі: що впало в око, що б змінила.або скажи голосом — це швидшеколірфасонпоєднаннястильнагодапогодазручністьцінане впевнена, що на мені так будехочу спробуватисправа у фотоЗаписати вердикт"
+    }
+  ],
+  "подія": {
+    "почато": 1796540911917,
+    "зайнято": false,
+    "готово": true,
+    "статус": {
+      "код": "",
+      "шар": "",
+      "подій": 1
+    },
+    "прогін": "пр-mxbigdgv0005",
+    "картки": true,
+    "час": 1796541552372
+  }
+}

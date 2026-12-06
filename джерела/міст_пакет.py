@@ -42,7 +42,7 @@ from композитор_слоти import добір_дуги, добір_сл
 import фід_розбір as _ФР
 import суд_погода as _ПОГ
 import дріт_моделі as _ДМ
-import feed as _Ф
+import фід_каталог as _Ф
 import palette as _P
 import пакет_моделі as _ПМ, паспорт_основи as _ПОс
 import міст_основи as _МО

@@ -1,0 +1,30 @@
+── ПРОМПТ (2353 симв.) ──
+{"task": {"role": "You read the description of an outfit and list its items as data.", "rules": ["One object per item — garment, shoes, bag, accessory, jewelry — in the order of the description, with its words and hex.", "One item carries one thing — of two alternatives list the first; a note in brackets is not an item.", "Slot \"accessory\" is for an item no other slot fits.", "\"is_outfit\" says whether the description is an outfit: no — when in place of items it has a refusal, a question or a note."], "limits": ["Rely only on the input: do not invent what it does not contain.", "The answer is one JSON object following \"answer_schema\", without explanations and without ```."], "language": "English", "answer": "ITEM_LIST", "answer_schema": {"is_outfit": "yes|no", "items": [{"name": "<what the item is>", "details": "<its cut, length and fabric>", "slot": "top|bottom|dress|set|outerwear|shoes|bag|scarf|headwear|belt|tights|socks|jewelry|earrings|collar_necklace|necklace|brooch|bracelet|ring|glasses|gloves|watch|swimwear|underwear|accessory", "color_hex": "<#rrggbb or null>", "worn": "<true, or false when the description says the outfit goes without it>"}]}, "input": ["\"description\" — the outfit description"]}, "description": "Pullover in a soft matte finish, crewneck cut with dropped shoulders for relaxed ease, color #e8e6e1 (warm light gray), brushed cotton blend.  \nRelaxed-fit wide-leg jogger pants, tapering slightly at the ankle to balance the volume above, color #f5f4f0 (off-white), heavyweight french terry.  \nChunky leather-look sneakers in a rounded silhouette, flat sole for comfort during sitting and walking, color #3e3a38 (charcoal), smooth synthetic upper with rubber outsole.  \nThis outfit works because the neutral earth-tone palette harmonizes perfectly with her warm skin (#b48e77) and golden-brown hair (#716051), creating a cohesive, grounded look ideal for winter sports activity. The relaxed silhouettes prioritize comfort and freedom of movement while maintaining a polished yet effortless worker-appropriate aesthetic that doesn't feel stiff or overly formal. By choosing breathable fabrics like cotton terry despite the season, the ensemble balances warmth with breathability, ensuring she stays comfortable throughout long periods of sitting or light physical engagement without sacrificing style."}
+
+── ВІДПОВІДЬ (713 симв., 3.9 с, HTTP 200) ──
+{
+  "is_outfit": "yes",
+  "items": [
+    {
+      "name": "Pullover",
+      "details": "Crewneck cut with dropped shoulders for relaxed ease, brushed cotton blend",
+      "slot": "top",
+      "color_hex": "#e8e6e1",
+      "worn": true
+    },
+    {
+      "name": "Wide-leg jogger pants",
+      "details": "Tapering slightly at the ankle to balance volume above, heavyweight french terry",
+      "slot": "bottom",
+      "color_hex": "#f5f4f0",
+      "worn": true
+    },
+    {
+      "name": "Sneakers",
+      "details": "Chunky leather-look with rounded silhouette, flat sole for comfort, smooth synthetic upper with rubber outsole",
+      "slot": "shoes",
+      "color_hex": "#3e3a38",
+      "worn": true
+    }
+  ]
+}

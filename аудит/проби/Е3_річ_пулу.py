@@ -28,7 +28,8 @@ if sys.argv[1] == "--порівняти":
     sys.exit(0)
 
 sys.path.insert(0, ".")
-import feed as Ф, bridge as B, міст_пакет as МП, уважний_вибір as УВ, пакет_моделі as ПМ
+import bridge as B, міст_пакет as МП, уважний_вибір as УВ, пакет_моделі as ПМ
+import фід_каталог as Ф
 import суд_від_моделі as СМ, каталог_коди as КК
 ВИД = {"пакет_моделі", "дріт_моделі", "знання_дріт", "знання"}
 ЛОГ = collections.Counter()

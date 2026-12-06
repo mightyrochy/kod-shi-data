@@ -13,7 +13,8 @@
 import sys, pathlib, json
 _К = pathlib.Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(_К))
-import feed as Ф, bridge as B, реєстри as РЕ
+import bridge as B, реєстри as РЕ
+import фід_каталог as Ф
 
 ЖАНРИ = ("мінімалізм", "класика", "романтичний", "спорт_шик", "драматичний", "бохо")
 print("шість жанрів K-KOH-04 у `реєстри.РЕЄСТРИ`:",

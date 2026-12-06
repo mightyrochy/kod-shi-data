@@ -6,7 +6,7 @@
 Запуск: cd джерела && python3 проби/каталог_проблеми_а_мережа.py"""
 import collections, concurrent.futures as cf, os, sys, urllib.parse, urllib.request
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
-import feed as Ф
+import фід_збагачення as Ф
 НА_ХОСТ = 20
 по = collections.defaultdict(list)
 for з in Ф.читати_збагачення().values():

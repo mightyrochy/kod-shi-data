@@ -308,6 +308,7 @@ from колір_тон import НАЗВИ_СІМЕЙ as _НАЗВИ_СІМЕЙ
         "tweed": "твід", "boucle": "букле", "corduroy": "вельвет", "velvet": "оксамит",
         "jersey": "трикотаж", "knitted": "вʼязане", "suede": "замша", "faux_leather": "екошкіра",
         "leather": "шкіра", "patent_leather": "лак", "nubuck": "нубук", "velour": "велюр",
+        "fleece": "фліс",
         "lace": "мереживо", "guipure": "гіпюр", "openwork": "ажур", "woven": "полотно"},
     "pattern": {
         "solid": "solid", "polka_dot": "горох", "floral": "квітковий", "stripes": "смужка",
@@ -2463,7 +2464,8 @@ def _опис_keep_by():
     "judged_from_item_name": "judged from a word in the item's name, not a catalogue field",
     "different_prints_mixed": "different prints are mixed in the outfit (values: prints — pattern codes)",
     "tie_prints_by_colour_or_one_dominates": "tie the prints by a shared colour, or let one dominate by area",
-    "daytime_shine": "shiny sequins, lurex or rhinestones in the daytime, which is a daytime context (values: "
+    "daytime_shine": "evening shine in the daytime, which is a daytime context: sequins, lurex, rhinestones or glitter "
+                     "on clothing, shoes, a bag or headwear, or a mirror finish (metallic, lamé) on clothing (values: "
                      "slot — slot code)",
     "matte_item_in_slot": "a matte item in this slot (values: slot — slot code)",
     "bag_type_below_event_level": "the bag's type (a backpack, a tote, a belt bag) is below the level of the "
@@ -3787,7 +3789,8 @@ if _спільні:
     "shoes_warmth_unknown": "the record does not say whether these shoes warm in this frost: neither insulation nor "
                             "the shop season is known (values: weather_band — the day's weather band code)",
     "outerwear_not_closed": "in this frost this outer layer does not close the outfit: by its kind it is neither a "
-                            "coat nor an outer jacket (values: weather_band — the day's weather band code)",
+                            "coat nor an outer jacket, or its front edges do not meet (values: weather_band — the "
+                            "day's weather band code)",
     "outerwear_warmth_unknown": "the record names a coat or an outer jacket but not its warmth, so whether it is warm "
                                 "enough for this band is unknown (values: weather_band — the day's weather band code)",
     "outerwear_not_warm": "by its record or its type this outer layer is not warm enough for the day's weather band "
@@ -4036,6 +4039,9 @@ def визначення_заяв(коди):
     # час на ногах (години події, хвилини пішки) і поверхню вона називає сама: без них ціна каблука — питання
     # K-END-01, і воно — їй, а не журналу (дошка 16281, 16257; рішення менеджера 17.11)
     "wear_cost_no_duration", "wear_cost_no_duration_surface",
+    # пору дня називає вона: без неї блиск фокусу (K-KOH-06) утримано, і закриває його її слово, а не журнал
+    # (рішення менеджера 06.12, вада 11 наряду Область-складання-й-суд)
+    "daytime_shine",
 ))
 _ВИД_НЕПЕРЕВІРЕНОГО = "card_unchecked"
 
@@ -4066,6 +4072,15 @@ _ВИД_НЕПЕРЕВІРЕНОГО = "card_unchecked"
     "knot_placement_buckle_as_detail", "measure_winter_outer_over_sweater", "not_fixable_from_pool",
     "professional_cleaning_or_suede_spray", "raise_collar", "say_without_number", "scheme_family_gap_explained",
     "take_bl_origin_from_card", "waterproof_before_wet_day", "wear_in_allowed_state", "wear_item_asymmetrically",
+))
+
+# ЇЇ ПРОХАННЯ НЕ ВИКОНАНО (вада 13 області «складання й суд», дошка 17697): заяви суду «образ не виконує того, про що
+# вона просила з цим образом» — прикраси, яких просила, чи їх відсутність, метал чи не метал, який назвала. Модель
+# вибирає лише серед прийнятих образів, що найменше разів не виконують її прохання (`ядро.суд.виконують_прохання`):
+# «прикраси хочу срібні» — а рука могла вибрати образ без прикрас поруч з образом із ними (Прогін-пачки-0612).
+ЇЇ_ПРОХАННЯ_НЕ_ВИКОНАНО = frozenset((
+    "lead_metal_not_her_wish", "she_asked_jewellery_none_in_outfit", "she_asked_no_jewellery",
+    "she_wanted_non_metal_jewellery",
 ))
 
 

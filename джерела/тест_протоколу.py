@@ -667,6 +667,7 @@ import внутрішня_мова as _ВМ
 with open(_ВМ.ФАЙЛ_СХЕМИ, encoding="utf-8") as _ф:
     звірка("внутрішня_мова.schema.json = внутрішня_мова.схема() (перегенерувати: python3 внутрішня_мова.py)",
            json.load(_ф) == json.loads(json.dumps(_ВМ.схема(), ensure_ascii=False)))
+звірка("fabric.fleece = фліс", "фліс", _ВМ.ТАБЛИЦЯ["fabric"].get("fleece"))
 # ЇЇ-РІЧ-СЛОТ: її річ без слота, типу чи тканини схему не проходить — «unknown» модель пише сама
 _ОБОВ = _ВМ.схема()["$defs"]["own_item"]["required"]
 for _к in ("slot", "item_type", "fabric"):
@@ -1137,7 +1138,7 @@ _нв7 = _ОЦ7._ід_усюди(_ОЦ7.невідоме_для_моделі(_с
 # верх лишалося й послаблювало знахідки нового складу (сід 3: `послаблено=10` над річчю, якої нема).
 import tempfile as _tf8
 import bridge as _B8
-import feed as _F8
+import фід_каталог as _F8
 with open(os.path.join(_ТУТ, "стенд_вх.json"), encoding="utf-8") as файл:
     _стенд_вх8 = json.load(файл)
 _вх8 = dict(_стенд_вх8, сід=3,
