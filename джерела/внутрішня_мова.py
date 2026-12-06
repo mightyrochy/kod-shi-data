@@ -4048,6 +4048,33 @@ _ВИД_НЕПЕРЕВІРЕНОГО = "card_unchecked"
 КОДИ_БРАКУ_СХЕМИ = frozenset(("palette_scheme_needs_portrait", "palette_scheme_portrait_colours_incomplete",
                              "palette_scheme_anchor_missing", "palette_scheme_item_colour_missing"))
 
+# КЛАС РЕМОНТУ (наряд Область-складання-й-суд, вада 10; рішення диспетчера 06.12): кожен код `ремонт_заяви` емітента —
+# або зміна складу (прибрати, додати чи замінити річ, узяти інший колір, крій, довжину, шар), або порада, що складу не
+# міняє (примірка, догляд, спосіб носіння, оголошення, дані, слово). Виклик ремонту моделі вмикає лише зміна складу
+# (`ремонт_міняє_склад`): у мороз його вмикала порада K-OUT-30 «міряти поверх светра», якої картка не показує, —
+# 30–45 с на руку (Sonnet 05.12). Код поза обома класами лишається зміною складу, як було до класу.
+РЕМОНТ_СКЛАДУ = frozenset((
+    "build_from_coat_inward", "carrier_itself_in_face_window", "cut_adds_volume_at_level", "cut_glides_over_level",
+    "declare_break_or_register_covering_occasion", "keep_look_say_why_it_holds_day", "keep_two_three_carriers",
+    "lead_look_to_target_shape", "move_edge_to_cm", "needs_third_piece", "neighbour_shade_or_declare_tone_on_tone",
+    "one_grammar_or_declared_break", "one_white", "remove_this_item", "walk_failed_blandness_points",
+))
+РЕМОНТ_ПОРАДА = frozenset((
+    "ask_fill_weight_or_ignore_fill_power", "declare_focus_for_lone_accent", "declare_register_mix_break",
+    "declare_wool_trench", "draped_only_as_transition", "her_choice_may_try_profile_metal",
+    "keep_look_on_texture_contrast", "keep_one_gesture_near_face", "keep_only_deliberately",
+    "knot_placement_buckle_as_detail", "measure_winter_outer_over_sweater", "not_fixable_from_pool",
+    "professional_cleaning_or_suede_spray", "raise_collar", "say_without_number", "scheme_family_gap_explained",
+    "take_bl_origin_from_card", "waterproof_before_wet_day", "wear_in_allowed_state", "wear_item_asymmetrically",
+))
+
+
+def ремонт_міняє_склад(ремонт, коди=()):
+    """Чи вимагає ремонт заяви зміни складу, тобто виклику ремонту моделі. Ремонту нема — ні. Ремонт без кодів —
+    пошук заміни (`пропозиція_заміни.перевірити`: «склад лишається твоїм вибором») — так. З кодами — так, коли хоч
+    один код не `РЕМОНТ_ПОРАДА`: порада складу не міняє, а код поза класом лишається складом, як було."""
+    return bool(ремонт) and not (коди and set(коди) <= РЕМОНТ_ПОРАДА)
+
 # РІЧ У ЗНАЧЕННІ ЗАЯВИ — КОДАМИ (Е2-вхід-опису-кодами): ключі, що за визначеннями `ЗАЯВИ` несуть річ, беруть
 # `річ_заяви` (item_id, kind, color), а не назву крамниці вільним текстом — назва везла вид і колір словами в промпт
 # опису й перекладача, і модель брала їх звідти. Одна точка для всіх виробників, як і словник кодів вище.
