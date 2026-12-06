@@ -1,8 +1,7 @@
 """Запис речі — один модуль (корінь `Річ-запис-речі`, наряд `Запис-речі-код-виконання`): фото й слова крамниці → код
 і вільний опис.
 
-Визначення — `дані/мітки_речі.json`, згенероване з проєкту `проєкт_коду.yaml` звіту `запис-речі-код` (руками не
-правиться). Головне правило кореня: те, що про річ читають код і складання, — код із закритих значень; значення поза
+Визначення — `дані/мітки_речі.json`. Те, що про річ читають код і складання, — код із закритих значень; значення поза
 переліком поля в запис не входить (поле стає «невідомо», збій названо); вільний опис — повний, англійською, його читає
 стилістка в рядку кандидата (`запит._рядок`) і суддя (наряд `Каталог-прохід-Haiku`, слово власника 03.12 08:12); стислого
 рядка з коду нема — жоден факт про річ не йде стилістці двічі (наряд `Запис-речі-читачі-кодів`).
@@ -10,10 +9,9 @@
 Запис робиться один раз: проходом каталогу окремо від продукту й під час додавання речі в гардероб (`записати`); під
 час збирання модель фото речей не читає. Запис — одне читання моделі, один виклик на річ (рішення 03.12 (6)): другого
 проходу й зведення полів нема, діапазон шкали «від–до» і «не певний» з кандидатами пише сама модель; колір — коди
-відтінку моделі (паспорт `Річ-колір-вимір`: пікселів для кольору речі код не міряє). Підказка — картка місця
-(`підказка`), місце — з чинного слота; вид іншого місця модель лише позначає (`джерело_місця` «каталог»); річ без
-місця (її фото) — картка всіх полів, місце — з виду (`джерело_місця` «код»). Чотири поля виводить код (`вивести`): місце,
-прізвисько, розтяжність, як носять; ошатність і тепло — діапазони «від–до», які пише модель, код їх не виводить.
+відтінку моделі (паспорт `Річ-колір-вимір`: пікселів для кольору речі код не міряє). Підказка (`підказка`) містить
+усі поля для кожної речі. Місце — з виду (`джерело_місця` «код») або з переданого слота. Чотири поля виводить код
+(`вивести`): місце, прізвисько, розтяжність, як носять. Ошатність і тепло — діапазони «від–до», які пише модель.
 
 Значення в коді: код переліку, число, рядок «від–до» шкали, `{"не_певний": [кандидати]}`, «невідомо» (`НЕВІДОМО`),
 складене — об'єкт частин (кілька — перелік об'єктів), колір — перелік `{"shade", "share"}`.
@@ -32,7 +30,6 @@ with Path(__file__).with_name("дані").joinpath("мітки_речі.json").o
 
 ПОЛЯ = ВИЗНАЧЕННЯ["поля"]
 МІСЦЯ = tuple(ВИЗНАЧЕННЯ["місця"])
-МІСЦЯ_EN = ВИЗНАЧЕННЯ["місця_en"]
 ШКАЛИ = ВИЗНАЧЕННЯ["шкали"]
 ВИВЕДЕНІ = tuple(п for п, о in ПОЛЯ.items() if о["джерела"] == ["код"])
 _ПОРЯДОК = {п: і for і, п in enumerate(ПОЛЯ)}
@@ -113,27 +110,29 @@ def назва_речі(код, місце=None):
 
 # ---------------------------------------------------------------- підказка
 СИСТЕМНИЙ = ("You write the code record of one clothing or accessory item from a Ukrainian online shop for a styling "
-             "app. The code is read by a program: every value must be one of the codes listed for its field. "
+             "app. Record everything you can tell about this item from the photos and the shop information. "
              "Answer with raw JSON only, no code fence, no commentary.")
 
 
-def _коди_тексту(сп, місце, відступ):
-    """Рядки картки: коди поля з англійською межею; вид речі без місця — коди всіх місць, кожне під своєю назвою."""
-    if "за_місцем" in сп and місце is None:
-        return [р for м, з in сп["за_місцем"].items()
-                for р in (f"{відступ}{МІСЦЯ_EN.get(м, м)}:", *_коди_тексту(з, м, відступ + "  "))]
+def _коди_тексту(сп, відступ):
+    """Рядки картки зі значеннями поля та їхніми означеннями."""
     if "за_місцем" in сп:
-        сп = сп["за_місцем"].get(місце, {"коди": [], "межі": {}})
+        означення = {}
+        for група in сп["за_місцем"].values():
+            for код in група["коди"]:
+                означення.setdefault(код, []).append(група["межі"][код])
+        return [f"{відступ}- {код}: {'; '.join(dict.fromkeys(межі))}" for код, межі in означення.items()]
     if "коди" in сп:
         return [f"{відступ}- {к}: {сп['межі'][к]}" if сп["межі"].get(к) else f"{відступ}- {к}" for к in сп["коди"]]
     if "число" in сп:
         return [f"{відступ}a number ({сп['число']}); between two — {{\"uncertain\": [from, to]}}"]
     if "текст" in сп:
-        return [f"{відступ}short text"]
+        return [f"{відступ}free text"]
     return []
 
 
-def _картка_поля(поле, місце):
+def _картка_поля(поле):
+    """Пояснює моделі одне поле спільної картки запису."""
     о = ПОЛЯ[поле]
     сп = о["значення"]
     форма = "several" if о["кратність"] == "кілька" else "one"
@@ -144,17 +143,13 @@ def _картка_поля(поле, місце):
     джерела = " or ".join({"фото": "photo", "крамниця": "shop's words", "код": "photo"}[д] for д in о["джерела"]
                           if д != "код" or len(о["джерела"]) == 1)
     т = [f"### {поле} ({форма}; from {джерела})", о["означення"]]
-    if місце is None and set(МІСЦЯ) - set(о["де"]):
-        т.append("Only for: " + "; ".join(МІСЦЯ_EN.get(м, м) for м in о["де"]) + ".")
     if о.get("невідомо"):
         т.append(f"unknown: {о['невідомо']}")
     if о.get("не_певний"):
         т.append(f"uncertain: {о['не_певний']}")
     if "речі" in сп:
-        т.append('A list of parts; each part is an object with "kind" (a kind code of its own slot: '
-                 + "; ".join(f"{м}: " + ", ".join(з["коди"]) for м, з in ПОЛЯ["kind"]["значення"]["за_місцем"].items()
-                             if м in ("верх", "низ", "сукня", "верхній_шар"))
-                 + ") and the fields of that slot that differ from the set as a whole.")
+        т.append('For a set, include a separate object for every part sold together, with its own "kind" '
+                 'and every field below, including its warmth, length and fit. Use the same field rules for each part.')
     elif "реєстр" in сп:
         from . import відтінки
         т.append('A list of {"shade": <code>, "share": <0..1>}, the main shade first, at most 4. Only codes from '
@@ -164,39 +159,21 @@ def _картка_поля(поле, місце):
                  + ", ".join(сп["частини"]) + ". Unknown part: \"unknown\".")
         for ч, чсп in сп["частини"].items():
             т.append(f"  {ч}:")
-            т += _коди_тексту(чсп, місце, "  ")
+            т += _коди_тексту(чсп, "  ")
     else:
-        т += _коди_тексту(сп, місце, "")
-    if "за_місцем" in сп and місце is not None:
-        # Каталог часом кладе річ не на те місце: вид іншого місця записуємо його кодом — тоді річ проходить ще раз
-        # карткою свого місця (`записати`).
-        т.append("If the item is not a " + МІСЦЯ_EN.get(місце, місце) + ", write the kind code of its real slot: "
-                 + "; ".join(f"{м}: " + ", ".join(з["коди"]) for м, з in сп["за_місцем"].items() if м != місце) + ".")
-    elif "за_місцем" in сп:
-        # Без місця коди стоять під назвами місць, і модель часом пише назву місця замість коду: «outer layer (jacket,
-        # coat, cardigan, vest)» у 7 відповідях із 39 (вимір 20, дошка 17668) — вид невідомий, місця нема.
-        т.append("The value is exactly one of these codes: "
-                 + ", ".join(к for з in сп["за_місцем"].values() for к in з["коди"])
-                 + ". A slot heading above (\"outer layer (…)\", \"top garment (…)\") is not a value.")
+        т += _коди_тексту(сп, "")
     return "\n".join(т)
 
 
-_БЕЗ_МІСЦЯ = ("The item's slot in an outfit is not known: its kind tells it — the kind codes below are listed by slot. "
-              "Code the kind first, then only the fields for that slot: leave out a field whose \"Only for\" does not "
-              "name it.")
-
-
-def підказка(місце):
-    """Системний текст запису речі місця — спільний для всіх речей місця (префікс для кешу моделі). Місце None — річ,
-    чийого місця ще нема (її фото): картка всіх полів, місце скаже вид (`записати`)."""
+@lru_cache(maxsize=1)
+def підказка():
+    """Спільний системний текст із усіма полями запису, також префікс кешу моделі."""
     в = ВИЗНАЧЕННЯ
     стани = в["стани_en"]
     т = [СИСТЕМНИЙ, "",
-         _БЕЗ_МІСЦЯ if місце is None else
-         f"The item's slot in an outfit: {місце} — {в['місця_en'][місце]}. Code only the fields below.", "",
          "=== ANSWER ===",
          '{"code": {<field>: <value>}, "from_shop": [<fields whose value comes from the shop\'s words>], '
-         '"shop_says": {<visible field>: <the shop\'s value in that field\'s codes, when it differs from the photo>}, '
+         '"shop_says": {<visible field>: <the shop\'s value when it differs from the photo>}, '
          '"description": <text>}',
          "",
          "=== RULES ===",
@@ -204,7 +181,7 @@ def підказка(місце):
          "- Read the shop's title, description, attributes and size table before filling the fields. Use explicit "
          "product type, fabric name, construction details, pockets, fastenings and trim when the photos do not "
          "clearly contradict them. Mark the fields taken from the shop in from_shop. If a clear photo contradicts "
-         "the shop, keep the photo's code and record the shop's code in shop_says.",
+         "the shop, keep the photo's value and record the shop's value in shop_says.",
          "- In details, pockets, fastening and trim, include each explicitly stated feature of this item, even when "
          "hidden in the photos. For shop_season, include only the seasons named by the shop. In shop_measurements, "
          "use garment measurements, keeping model height and model size separate. Do not use the model's body "
@@ -212,25 +189,25 @@ def підказка(місце):
          "and leave size unknown when the shop gives none.",
          "- For a set, include every part explicitly sold together in the shop listing, even if hidden under another "
          "part in the photos. Do not include items used only for styling.",
-         "- A value is only one of the codes listed for its field (or a number where a number is asked). "
-         "No other words, no new codes, no typical or middle value.",
+         "- Use a listed code when it fits. If no code fits, use your own words for the value or part of a value. "
+         "Use numbers for measurements and the listed steps for the warmth and dressiness ranges. "
+         "Apply the colour register as specified in its field card.",
          f'- "unknown": {стани["unknown"]}.',
          f'- uncertain: {стани["uncertain"]}.',
          f'- "none": {стани["none"]}. Visible and absent (no print, no trim, no hood, no straps) is "none", never '
          '"unknown". Use "none" only if the shop explicitly states absence or the relevant area is visible and the '
          'feature is absent. An obscured, out-of-frame or indistinct area with no explicit shop statement is "unknown".',
-         '- "shop_says" values are codes of that field exactly as in its card (colour — a shade list); a shop word '
-         'with no code — leave it out.',
+         '- Use the same value format for "shop_says" as for that field (colour — a shade list).',
          "- A field of kind \"several\" takes a list; a range field takes \"from–to\" with codes of its scale "
          "as one string (\"everyday–neat\") or one code; one code only when the signs fit that step alone — signs of two "
          "neighbouring steps give the range, not one guess.",
-         "- Write every field of the card, each time: a code, \"none\" (the item has no such part) or \"unknown\". "
-         "An empty list is not a value: absent — \"none\".",
+         '- Fill in every field for every item. Use "none" for a feature the item lacks or a property that does not '
+         'apply, and "unknown" when the information is missing. Write "none" for an empty list.',
          f'- "description": {в["опис_en"]}',
          "",
          "=== FIELDS ==="]
-    for поле in поля_моделі(місце):
-        т += [_картка_поля(поле, місце), ""]
+    for поле in поля_моделі(None):
+        т += [_картка_поля(поле), ""]
     return "\n".join(т[:-1]) + "\n"
 
 
@@ -683,11 +660,11 @@ def записати(місце_речі, слова_крамниці, фото,
     однакові в обох читаннях, — а знімає вагання моделі між сусідніми значеннями, і ці значення (діапазон шкали «від–до»,
     «не певний» з кандидатами) модель пише сама. Колір — коди відтінку моделі: пікселів код не міряє (паспорт
     `Річ-колір-вимір`). Місце — каталожне; вид іншого місця лише позначає джерело місця «каталог», а не кличе модель
-    удруге. Місце None — річ, чийого місця ще нема (її фото): той самий один виклик карткою всіх полів (`підказка(None)`),
+    удруге. Місце None — річ, чийого місця ще нема (її фото): той самий один виклик карткою всіх полів (`підказка`),
     місце — з виду відповіді (`_місце_відповіді`), джерело місця — «код»; вид двох місць — `{"не_певний": [місця]}`:
     обирає та, хто кличе; виду нема — місце «невідомо», а в коді лишаються поля, що діють у кожному місці."""
     без_місця = місце_речі is None
-    текст = модель(підказка(місце_речі), повідомлення(слова_крамниці, len(фото), таблиця), фото)
+    текст = модель(підказка(), повідомлення(слова_крамниці, len(фото), таблиця), фото)
     if без_місця:
         місце_речі = _місце_відповіді(текст)
     # виду нема — місця нема, але поля, що діють у кожному місці (матеріал, колір), від виду не залежать: запис їх
