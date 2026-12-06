@@ -21,7 +21,7 @@ import copy
 import re
 
 import slots as _СЛОТИ
-from ядро.пошук_покупки import ПАРАМЕТРИ as ПАРАМЕТРИ_ПОШУКУ
+from пошук_речі import ПАРАМЕТРИ_ПОШУКУ
 
 ІНСТРУМЕНТИ = {
     "save_scenario": {
