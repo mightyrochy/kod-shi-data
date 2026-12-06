@@ -401,8 +401,8 @@ def смуги_тканини(річ):
     спільні = frozenset.intersection(*(смуги[д] for д in джерела)) if джерела else frozenset()
     if not спільні:
         return None
-    коди = {"fabric": _значення(річ.код or {}, "fabric_type"), "fiber": _основне_волокно(річ)}
-    слова = [ТАБЛИЦЯ["fabric"].get(коди[д], коди[д]) for д in джерела]
+    коди = {"fabric": (_значення(річ.код or {}, "fabric_type"),), "fiber": _основне_волокно(річ)}
+    слова = [ТАБЛИЦЯ["fabric"].get(к, к) for д in джерела for к in коди[д]]
     return tuple(sorted(спільні, key=СМУГИ_ПОГОДИ.index)), слова
 
 
@@ -414,8 +414,8 @@ def брак_тканини(річ):
 
     if річ.слот not in МІСЦЯ_ПОГОДИ or смуги_тканини(річ) is not None:
         return ()
-    коди = {"fabric_type": _значення(річ.код or {}, "fabric_type"), "fiber": _основне_волокно(річ)}
-    return tuple(п for п, в in коди.items() if в in _НЕМА)
+    return tuple(п for п, нема in (("fabric_type", _значення(річ.код or {}, "fabric_type") in _НЕМА),
+                                   ("fiber", not _основне_волокно(річ))) if нема)
 
 
 def старий_запис(річ):

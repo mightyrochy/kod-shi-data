@@ -1,5 +1,5 @@
 {
- "джерело": "рядки — каталог_повний.xml.gz, записи — каталог_записи_речей_v1.json.gz; сукні — перші в каталозі з твідом запису без слова тканини, зі словом назви «велюрові ґудзики» без тканини в записі, з льоном запису без слова; пальто й черевики — рука 1 ж8_зима, прогін пачки 06.12",
+ "джерело": "рядки — каталог_повний.xml.gz, записи — каталог_записи_речей_v1.json.gz; сукні — перші в каталозі з твідом запису без слова тканини, зі словом назви «велюрові ґудзики» без тканини в записі, з льоном запису без слова; пальто й черевики — рука 1 ж8_зима, прогін пачки 06.12; верхній шар без часток волокон із різними смугами — перший у каталозі",
  "сукні": {
   "твід": {
    "id": "ж-14863@wearme.ua",
@@ -576,5 +576,111 @@
    },
    "волокно": "хутро"
   }
- ]
+ ],
+ "різні_смуги": {
+  "id": "ж-04026@morandi.ua",
+  "слот": "верхній_шар",
+  "тип": "блейзер",
+  "назва": "Піджак Architect бежевий меланж",
+  "фото": [
+   "https://morandi.ua/wp-content/uploads/2026/02/1-1.jpg"
+  ],
+  "запис": {
+   "місце": "верхній_шар",
+   "код": {
+    "kind": "jacket",
+    "colour": "невідомо",
+    "metal_tone": "black",
+    "material": "textile",
+    "fiber": [
+     {
+      "fiber": "wool",
+      "share": "невідомо",
+      "part": "shell"
+     },
+     {
+      "fiber": "polyamide",
+      "share": "невідомо",
+      "part": "shell"
+     },
+     {
+      "fiber": "elastane",
+      "share": "невідомо",
+      "part": "shell"
+     }
+    ],
+    "construction": "woven",
+    "fabric_type": "suiting",
+    "surface": "smooth",
+    "shine": "matte",
+    "sheerness": "opaque",
+    "thickness": "medium",
+    "structure": "semi_rigid",
+    "print": "none",
+    "trim": "none",
+    "details": "none",
+    "front_closure": "single_breasted",
+    "fastening": [
+     {
+      "means": "buttons",
+      "where": "front",
+      "visibility": "visible"
+     }
+    ],
+    "pockets": [
+     {
+      "kind": "flap",
+      "where": "front",
+      "count": "one"
+     }
+    ],
+    "collar": "lapels",
+    "hood": "none",
+    "neckline": {
+     "shape": "collar",
+     "depth": "neck"
+    },
+    "sleeve_length": "wrist",
+    "armhole": "set_in",
+    "sleeve_shape": "straight",
+    "silhouette": "straight",
+    "fit": "relaxed",
+    "waistline": "none",
+    "length": "hip",
+    "lining": "partial",
+    "insulation": "невідомо",
+    "water_resistance": "невідомо",
+    "shop_season": "невідомо",
+    "shop_occasion": "невідомо",
+    "shop_measurements": "невідомо",
+    "extras": "none",
+    "dressiness": "neat–smart",
+    "warmth": "medium",
+    "slot": "верхній_шар",
+    "stretch": "невідомо"
+   },
+   "опис": "A beige melange single-breasted blazer in a woven suiting fabric with a light textured, matte surface. The shop states the composition as wool, polyamide and elastane, with the percentages not given. The blazer has notched lapels, a single button at the front, two flap pockets at the hips, and set-in sleeves ending at the wrist. It has a relaxed, straight silhouette ending at the hip, with partial lining visible at the inner front. The shop's words and photos agree on the colour and fabric; no other trim, print or hood is present.",
+   "крамниця": [
+    "kind",
+    "material",
+    "fiber",
+    "fabric_type",
+    "water_resistance",
+    "shop_season",
+    "shop_occasion",
+    "shop_measurements"
+   ],
+   "джерело_місця": "код"
+  },
+  "сезон_тканини": [
+   "deep_frost",
+   "frost",
+   "cold",
+   "cool"
+  ],
+  "сезон_за_чим": [
+   "вовн"
+  ],
+  "волокно": "поліамід"
+ }
 }
