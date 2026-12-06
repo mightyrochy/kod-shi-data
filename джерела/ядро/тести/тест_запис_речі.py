@@ -136,10 +136,10 @@ class Розбір(unittest.TestCase):
         текст = ВІДПОВІДЬ_ЧЕРЕВИКИ
         self.assertEqual(запис.розібрати(f"```json\n{текст}\n```", "взуття"), запис.розібрати(текст, "взуття"))
 
-    def test_значення_поза_переліком_у_запис_не_входить(self):
+    def test_слово_поза_переліком_лишається_в_записі(self):
         р = запис.розібрати(ВІДПОВІДЬ_БИТА, "взуття")
-        self.assertEqual(р["код"], {"kind": НЕВІДОМО, "tread": НЕВІДОМО, "dressiness": НЕВІДОМО, "heel_cm": НЕВІДОМО})
-        self.assertEqual(sorted(з.split(":")[0] for з in р["збої"]), ["dressiness", "heel_cm", "kind", "tread"])
+        self.assertEqual(р["код"], {"kind": "moon_boots", "tread": "deep", "dressiness": НЕВІДОМО, "heel_cm": НЕВІДОМО})
+        self.assertEqual(sorted(з.split(":")[0] for з in р["збої"]), ["dressiness", "heel_cm"])
 
     def test_поле_не_для_місця_й_виведене_відкинуто_зі_збоєм(self):
         р = запис.розібрати(ВІДПОВІДЬ_ЧЕРЕВИКИ, "взуття")
@@ -245,8 +245,12 @@ class ЧитанняВРіч(unittest.TestCase):
         self.assertEqual(р_.збої, ())
 
     def test_збережене_значення_поза_переліком_не_доходить_до_речі(self):
-        битий = {"місце": "взуття", "код": {"kind": "ankle_boots", "tread": "deep", "colour": ["not_a_shade"]}}
-        р_ = річ.читати(dict(self.РЯДОК, мітки_речі=битий))
+        відповідь = json.dumps({"code": {"kind": "ankle_boots", "tread": "deep"}})
+        р = запис.записати("взуття", "Черевики", ("a.jpg",), lambda *_: відповідь)
+        self.assertEqual(р["код"]["tread"], "deep")
+        # Архівний запис із назвою поза реєстром кольору також перевіряє чинний читач.
+        архівний = dict(р, код={**р["код"], "colour": ["not_a_shade"]})
+        р_ = річ.читати(dict(self.РЯДОК, мітки_речі=архівний))
         self.assertNotIn("tread", р_.код)
         self.assertNotIn("colour", р_.код)
         self.assertEqual(sorted(з.поле for з in р_.збої), ["мітки_речі.код.colour", "мітки_речі.код.tread"])
