@@ -3,7 +3,8 @@ import json, sys, tempfile
 from pathlib import Path
 КОРІНЬ = Path(__file__).resolve().parents[2]
 sys.path[:0] = [str(КОРІНЬ / "джерела"), str(КОРІНЬ / "zhnyvarka"), str(КОРІНЬ / "джерела/прилади")]
-import жниварка as ж, woo_варіанти as ва, складальник as с, feed, власник_кадру as ф, фід_власник_кадру as в
+import жниварка as ж, woo_варіанти as ва, складальник as с, власник_кадру as ф, фід_власник_кадру as в
+import фід_розбір
 К, Б, Р = "https://shop.test/%s.jpg", "https://shop.test", dict(колір="pa_color", розмір="pa_size")
 Д = dict(схема="v1", ід="ж-00001", назва="Сукня", вихід={}, категорія="1", валюта="UAH", опис=None, ціна="100", параметри=[["магазин", "shop.test", "с"]])
 
@@ -11,7 +12,7 @@ def фід(xml):
     """XML → оферти, вимір з першого кадру, факти власності (байти різні на кожен запис)."""
     with tempfile.TemporaryDirectory() as тека:
         шлях = Path(тека) / "каталог.xml"
-        xml(str(шлях)); оф = feed.читати_yml(str(шлях))[0]
+        xml(str(шлях)); оф = фід_розбір.читати_yml(str(шлях))[0]
     зб = {о["id"]: {"фото": о["фото"][0]} for о in оф}
     return оф, зб, ф.факти(оф, зб, {о["фото"][0]: [200, 1, 1, "image/jpeg", str(і) * 64] for і, о in enumerate(оф, 1)})
 

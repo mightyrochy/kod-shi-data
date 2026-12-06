@@ -1,0 +1,28 @@
+{
+ "версія": 1,
+ "запит": {
+  "model": "qwen/qwen3.5-9b",
+  "max_tokens": 4000,
+  "messages": [
+   {
+    "role": "user",
+    "content": [
+     {
+      "type": "text",
+      "text": "{\"task\": {\"role\": \"You are a personal stylist. Put together one outfit for her case.\", \"rules\": [\"Items one per line, garments first, then shoes and accessories: what it is, cut, length, color with its hex code, fabric.\", \"An outer layer only when the weather needs it; in the warm or hot band there is none.\", \"Last, why this outfit works, in 3–4 sentences.\"], \"limits\": [\"Do not name lightness numbers, body measurements or height in numbers, or body-type labels, and do not say you had limits.\", \"The answer is plain text laid out as the rules say, not JSON.\"], \"language\": \"English\", \"answer\": \"OUTFIT_TEXT\", \"input\": [\"\\\"case\\\" — her case: the occasion, where and when, the weather, the dress code, her wishes and refusals — as codes, her own words as quotes; do not take an item that goes against her refusals or her words\", \"\\\"goal_zones\\\" — the body zones she wants to draw the eye away from, with any goal; keep these zones quiet; the rest of the look follows goal\", \"\\\"person\\\" — facts about her from her photo and measurements, without conclusions: colors in hex (one per measurement), sizes in cm\"]}, \"case\": {\"her_day_in_words\": \"She's going to work on foot in the snow, it's minus ten degrees.\", \"goal\": {\"value\": \"conceal\", \"source\": \"її_слова\"}, \"goal_priorities\": {\"value\": [\"comfort\"], \"source\": \"вивела\"}, \"goal_zones\": {\"value\": [\"legs\"], \"source\": \"вивела\"}, \"intent\": [], \"wishes\": \"unknown\", \"refusals\": \"unknown\", \"jewelry\": \"unknown\", \"palette_scheme\": \"unknown\", \"named_items\": [], \"day\": {\"occasion\": {\"value\": \"work\", \"source\": \"вивела\"}, \"role\": {\"value\": \"worker\", \"source\": \"вивела\"}, \"month\": {\"value\": \"january\", \"source\": \"її_слова\"}, \"weekday\": {\"value\": \"today\", \"source\": \"вивела\"}, \"weather_band\": {\"value\": \"frost\", \"source\": \"її_слова\"}, \"wind_band\": \"unknown\", \"precipitation\": {\"value\": \"snow\", \"source\": \"вивела\"}, \"formality\": {\"value\": [5, 6], \"source\": \"її_слова\"}, \"movement\": {\"value\": \"walk_a_lot\", \"source\": \"вивела\"}, \"walk_min\": {\"value\": 20, \"source\": \"вивела\"}, \"surface\": {\"value\": \"cobblestones\", \"source\": \"її_слова\"}, \"duration_hours\": {\"value\": 0.333, \"source\": \"вивела\"}, \"season\": {\"value\": \"winter\", \"source\": \"код\", \"from\": [\"month\"]}, \"formality_range\": {\"value\": [5, 6], \"source\": \"код\", \"from\": [\"formality\"]}, \"light\": \"unknown\", \"salt\": {\"value\": true, \"source\": \"код\", \"from\": [\"weather_band\", \"precipitation\"]}, \"stages\": [], \"unknown\": [\"wind_band\", \"light\"]}}, \"person\": {\"skin_hex\": \"#caa38d\", \"hair_hex\": \"#221f1c\", \"eyes_hex\": \"#472911\", \"height_cm\": 154, \"girths_cm\": {\"shoulders\": 90, \"bust\": 84, \"waist\": 64, \"hips\": 88}}}"
+     }
+    ]
+   }
+  ],
+  "temperature": 1
+ },
+ "відповідь": {
+  "status": 200,
+  "contentType": "application/json",
+  "headers": {
+   "x-model": "qwen/qwen3.5-9b"
+  },
+  "body": "{\"content\":[{\"type\":\"text\",\"text\":\"Heavy wool coat, knee-length cut, charcoal gray (#36454F), thick merino wool blend.\\nWool-blend midi trousers, straight-leg cut below the knee, deep forest green (#1B3A2D), brushed melton fabric.\\nLeather ankle boots, block-heel cut to 8cm height, dark brown (#3E2723), full-grain leather with snow-resistant sole.\\nChunky gold-tone bracelet, simple geometric cut, polished brass finish, sturdy metal band.\\nThis outfit works by prioritizing maximum warmth and comfort against the minus ten-degree frost while ensuring stability on slippery cobblestones during her long walk. The deep forest green trousers and charcoal coat create a unified vertical line that visually elongates her silhouette and draws attention away from the legs as requested. Soft, warm neutrals harmonize perfectly with her #caa38d skin tone and #221f1c hair, providing a polished yet cozy look suitable for a winter work day.\"}],\"usage\":{\"input_tokens\":804,\"output_tokens\":209},\"stop_reason\":\"end_turn\"}",
+  "секунд": 3.563
+ }
+}

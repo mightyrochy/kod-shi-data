@@ -1,0 +1,28 @@
+{
+ "версія": 1,
+ "запит": {
+  "model": "qwen/qwen3.5-9b",
+  "max_tokens": 4000,
+  "messages": [
+   {
+    "role": "user",
+    "content": [
+     {
+      "type": "text",
+      "text": "{\"task\": {\"role\": \"You are a personal stylist. Put together one outfit for her case.\", \"rules\": [\"Items one per line, garments first, then shoes and accessories: what it is, cut, length, color with its hex code, fabric.\", \"An outer layer only when the weather needs it; in the warm or hot band there is none.\", \"Last, why this outfit works, in 3–4 sentences.\"], \"limits\": [\"Do not name lightness numbers, body measurements or height in numbers, or body-type labels, and do not say you had limits.\", \"The answer is plain text laid out as the rules say, not JSON.\"], \"language\": \"English\", \"answer\": \"OUTFIT_TEXT\", \"input\": [\"\\\"case\\\" — her case: the occasion, where and when, the weather, the dress code, her wishes and refusals — as codes, her own words as quotes; do not take an item that goes against her refusals or her words\", \"\\\"goal_zones\\\" — the body zones she wants to draw the eye away from, with any goal; keep these zones quiet; the rest of the look follows goal\", \"\\\"person\\\" — facts about her from her photo and measurements, without conclusions: colors in hex (one per measurement), sizes in cm\"]}, \"case\": {\"her_day_in_words\": \"She wants to go for a walk with her children in the park and stop by the supermarket. She has white sneakers and wants to wear them.\", \"goal\": \"unknown\", \"goal_priorities\": \"unknown\", \"goal_zones\": \"unknown\", \"intent\": [{\"value\": \"conventional\", \"source\": \"вивела\"}], \"wishes\": \"unknown\", \"refusals\": \"unknown\", \"jewelry\": \"unknown\", \"palette_scheme\": {\"value\": \"color_block\", \"source\": \"вивела\"}, \"named_items\": [], \"day\": {\"occasion\": {\"value\": \"everyday\", \"source\": \"вивела\"}, \"role\": {\"value\": \"guest\", \"source\": \"її_слова\"}, \"month\": {\"value\": \"january\", \"source\": \"вивела\"}, \"weekday\": {\"value\": \"today\", \"source\": \"її_слова\"}, \"weather_band\": \"unknown\", \"wind_band\": \"unknown\", \"precipitation\": \"unknown\", \"formality\": {\"value\": [3, 4], \"source\": \"вивела\"}, \"movement\": {\"value\": \"walk\", \"source\": \"її_слова\"}, \"walk_min\": \"unknown\", \"surface\": \"unknown\", \"duration_hours\": \"unknown\", \"season\": {\"value\": \"winter\", \"source\": \"код\", \"from\": [\"month\"]}, \"formality_range\": {\"value\": [3, 4], \"source\": \"код\", \"from\": [\"formality\"]}, \"light\": \"unknown\", \"salt\": \"unknown\", \"stages\": [{\"place\": \"unknown\", \"outdoors\": \"unknown\", \"part_of_day\": \"unknown\", \"source\": \"її_слова\"}], \"unknown\": [\"weather_band\", \"wind_band\", \"precipitation\", \"walk_min\", \"surface\", \"duration_hours\", \"light\", \"salt\"]}}, \"person\": {\"skin_hex\": \"#e5bfad\", \"hair_hex\": \"#c4b3a4\", \"eyes_hex\": \"#9093bd\", \"height_cm\": 160, \"girths_cm\": {\"shoulders\": 100, \"bust\": 98, \"waist\": 88, \"hips\": 100}}}"
+     }
+    ]
+   }
+  ],
+  "temperature": 1
+ },
+ "відповідь": {
+  "status": 200,
+  "contentType": "application/json",
+  "headers": {
+   "x-model": "qwen/qwen3.5-9b"
+  },
+  "body": "{\"content\":[{\"type\":\"text\",\"text\":\"Wool-blend coat, relaxed straight cut, mid-thigh length, charcoal gray (#36454F), heavy-weight knit fabric.\\nMerino wool tunic, slightly oversized boxy silhouette, hip length, cream white (#FFFDD0), soft brushed fabric.\\nRelaxed-fit trousers, tapered leg, full-length ankle, oat beige (#D2B48C), stretch cotton twill fabric.\\nWhite leather sneakers, low-top rounded toe, standard length, opaque white (#FFFFFF), smooth leather and synthetic mesh fabric.\\n\\nThis outfit works by combining a substantial charcoal outer layer to provide essential warmth for the January park walk while keeping the silhouette streamlined for movement with the children. The cream tunic introduces a soft, neutral block of color that harmonizes beautifully with her skin tone and hair without overpowering the cozy winter palette. Tapered oat-colored trousers ground the look in an everyday casual aesthetic that seamlessly transitions from a nature stroll to a quick stop at the supermarket.\"}],\"usage\":{\"input_tokens\":778,\"output_tokens\":202},\"stop_reason\":\"end_turn\"}",
+  "секунд": 3.471
+ }
+}

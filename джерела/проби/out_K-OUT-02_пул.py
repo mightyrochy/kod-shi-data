@@ -11,7 +11,8 @@
 import sys, pathlib, json
 _К = pathlib.Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(_К))
-import feed as Ф, bridge as B, верхнє_довжина as ВД
+import bridge as B, верхнє_довжина as ВД
+import фід_каталог as Ф
 
 for зр, см in ((154, "cool"), (154, "cold"), (154, "frost"), (175, "cool")):
     print("сила пулу K-OUT-02: зріст %d, смуга %s → %.2f" % (зр, см, ВД.ранг_пулу({"зріст": зр}, см)))

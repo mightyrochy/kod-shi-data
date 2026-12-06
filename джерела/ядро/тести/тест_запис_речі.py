@@ -80,6 +80,12 @@ class БезМісця(unittest.TestCase):
         self.assertIn("Only for: footwear.", текст)
         self.assertNotIn("If the item is not a", текст)
         self.assertEqual(текст.split("\n")[0], запис.підказка("верх").split("\n")[0])
+        # Значення виду — код, а не назва місця, під якою стоять коди (вимір 20, дошка 17668).
+        рядок = next(р for р in текст.split("\n") if р.startswith("The value is exactly one of these codes: "))
+        for коди in запис.ПОЛЯ["kind"]["значення"]["за_місцем"].values():
+            for код in коди["коди"]:
+                self.assertIn(f" {код},", рядок.replace(".", ","))
+        self.assertNotIn("The value is exactly one of", запис.підказка("верх"))
 
     def test_місце_з_виду_одним_викликом(self):
         виклики = []
@@ -668,6 +674,29 @@ class ВзуттяЗапису(unittest.TestCase):
                          {"світло": Факт("evening", "код", з_чого=("частина_дня",))})
         self.assertEqual(пул.межа_речі(шорти, театр), ("явно_чуже", "below_event_level"))
         self.assertIsNone(пул.межа_речі(шорти, Ситуація(1, {})))
+
+
+class ЦінаРядка(unittest.TestCase):
+    """Річ каталогу з ціною 0 купити з картки не можна — до пулу вона не доходить; наявність на сайті річ із пулу не
+    виключає (`аудит/ПРОДУКТ.md`, «Наявність на сайті…»)."""
+
+    def test_ціна_0_не_доходить_до_пулу_а_недоступна_доходить(self):
+        """Два рядки повного каталогу з прогону ж8_зима (дошка 17663): спідниця-шорти з `<price>0</price>` відпадає
+        межею ціни `no_price`; майка з `available="false"` і ціною лишається в пулі. Річ поза каталогом (посилання
+        жінки), чию ціну код не знає, ця межа не судить."""
+        from pathlib import Path
+
+        from ядро import пул, річ
+        from ядро.поняття import Ситуація
+
+        шлях = Path(__file__).with_name("фікстури") / "ціна_пулу.json"
+        каталог = json.loads(шлях.read_text(encoding="utf-8"))["рядки"]
+        добір = пул.зібрати(Ситуація(1, {}), 1, 17, каталог)
+        self.assertEqual({р["ід"]: (р["межа"], р["причина"]) for р in добір.відкинуто},
+                         {"ж53-724e3b9e1a5a9fd3a200@maryline.ua": ("ціна", "no_price")})
+        self.assertEqual([р["ід"] for р in добір.речі], ["ж-03669@feelyou.com.ua"])
+        без_ціни = {к: в for к, в in каталог[0].items() if к != "ціна"} | {"id": "посилання-1"}
+        self.assertIsNone(пул.межа_речі(річ.читати(без_ціни), Ситуація(1, {})))
 
 
 if __name__ == "__main__":

@@ -8,12 +8,13 @@ def головна():
     # Запуск: python аудит/проби/Е3_запис_каталог.py [--до <SHA>]
     os.chdir(Path(__file__).resolve().parents[2] / 'джерела')
     sys.path.insert(0, str(Path.cwd()))
-    import feed as Ф, пакет_моделі as М, дріт_моделі as Д, каталог_коди as К, пакет_моделі as П
+    import пакет_моделі as М, дріт_моделі as Д, каталог_коди as К, пакет_моделі as П
+    import фід_каталог as Ф
     тека = Path(os.environ['TEMP'])
     кеш = тека / 'е3-каталог.pickle.gz'
     if not кеш.exists():
         with (тека / 'е3-каталог-побудова.log').open('w', encoding='utf-8') as файл, contextlib.redirect_stdout(файл):
-            каталог = Ф._прочитати_каталог(Ф.каталог_на_диску(), ліміт_фото=0, кеш=str(тека / 'е3-кольори.json'))['каталог']
+            каталог = Ф.прочитати_каталог(Ф.каталог_на_диску(), ліміт_фото=0, кеш=str(тека / 'е3-кольори.json'))['каталог']
         with gzip.open(кеш, 'wb') as файл: pickle.dump(каталог, файл)
     with gzip.open(кеш, 'rb') as файл: каталог = pickle.load(файл)
     проба = runpy.run_path('проби/запис_одна_величина.py')

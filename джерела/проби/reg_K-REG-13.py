@@ -9,9 +9,11 @@
 `реєстр` у рядку пулу."""
 import sys, pathlib
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent.parent))
-import feed as Ф, реєстри as РЕ, пакет_моделі as PL
+import реєстри as РЕ, пакет_моделі as PL
+import фід_розбір
+import фід_каталог
 
-офери, _ = Ф.читати_yml(Ф.каталог_на_диску("каталог_повний.xml"))
+офери, _ = фід_розбір.читати_yml(фід_каталог.каталог_на_диску("каталог_повний.xml"))
 худі = [o for o in офери if (o["параметри"].get("тип") or "").lower() == "худі"]
 у_назві = [o for o in худі if "худі" in (o["назва"] or "").lower()]
 print("худі в каталозі: %d · слово в назві має %d, решта — лише в `param тип`"

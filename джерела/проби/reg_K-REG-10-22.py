@@ -7,9 +7,11 @@
 чого бракує. Жоден реєстр не має права зникнути з цього списку мовчки."""
 import sys, pathlib, collections
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent.parent))
-import feed as Ф, реєстри as РЕ
+import реєстри as РЕ
+import фід_розбір
+import фід_каталог
 
-офери, _ = Ф.читати_yml(Ф.каталог_на_диску("каталог_повний.xml"))
+офери, _ = фід_розбір.читати_yml(фід_каталог.каталог_на_диску("каталог_повний.xml"))
 за, слова, зразок = collections.Counter(), collections.defaultdict(collections.Counter), {}
 розпізнано = 0
 for o in офери:

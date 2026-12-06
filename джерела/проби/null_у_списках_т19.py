@@ -5,7 +5,8 @@
 Запуск: cd джерела && python3 проби/null_у_списках_т19.py"""
 import json, os, sys
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
-import паспорт_нагоди as ПН, міст_вхід as МВ, profile as PR, feed as Ф
+import паспорт_нагоди as ПН, міст_вхід as МВ, profile as PR
+import фід_каталог as Ф
 
 СЦ = dict(нагода="робота", місце="офіс_креативний", година=11, темп_c=18)
 З_NULL = {"бажання": [None], "настрій": [None], "питання_людині": [None], "ошатність": [None, 7],

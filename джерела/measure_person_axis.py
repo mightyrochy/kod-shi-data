@@ -17,12 +17,14 @@ import slots as _СЛОТИ
 import sys, os
 from collections import Counter, defaultdict
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)) or ".")
-import verify as V, palette as P, colorspace as cs, feed as F, trace as TR
+import verify as V, palette as P, colorspace as cs, trace as TR
+import фід_розбір
+import фід_добір
 import колір_образу as _КОЛІР   # Н-02-01, сесія 4
 import колір_тон as _КТ   # середина дуги — визначення в `колір_тон`
 from колір_простір_перетворення import lab_з_lch as _lab   # LCh → Lab — визначення в модулі перетворення
 
-import feed as _Ф0
+import фід_каталог as _Ф0
 СХЕМИ = ("нейтрали+акцент", "тональна", "аналогова", "приглушена_комплементарна")
 
 ЛЮДИ = {
@@ -53,7 +55,7 @@ def main():
     ФІД = _Ф0.каталог_на_диску()   # каталог з диска
 
     # ── фід: тим самим читачем, що й живий шлях ──
-    offers, _ = F.читати_yml(ФІД)[:2]
+    offers, _ = фід_розбір.читати_yml(ФІД)[:2]
     sku = []
     for o in offers:
         колір = (o.get("колір_назва") or o.get("назва") or "").strip()
@@ -80,7 +82,7 @@ def main():
         for q in рядки_запиту:
             if not isinstance(q, dict) or q.get("L_min") is None: continue
             for s in одно:
-                if F.підходить(s["lab"], q):
+                if фід_добір.підходить(s["lab"], q):
                     ok.add(s["id"]); за_слотом[q["слот"]].add(s["id"])
         return ok, за_слотом
 
@@ -120,7 +122,7 @@ def main():
             c = центр_вікна((q["L_min"], q["L_max"], q["C_min"], q["C_max"],
                              (q.get("h_from"), q.get("h_to")) if q.get("h_from") is not None else None))
             for s in одно:
-                if not F.підходить(s["lab"], q): continue
+                if not фід_добір.підходить(s["lab"], q): continue
                 d = cs.de00(s["lab"], c)
                 if d < кращі.get(s["id"], 1e9): кращі[s["id"]] = d
         return set(sorted(кращі, key=кращі.get)[:K])

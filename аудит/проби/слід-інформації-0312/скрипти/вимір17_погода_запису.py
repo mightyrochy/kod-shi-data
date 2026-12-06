@@ -15,7 +15,7 @@ from tempfile import TemporaryDirectory
 
 sys.path.insert(0, str(Path.cwd()))
 
-import feed  # noqa: E402
+import фід_каталог  # noqa: E402
 import таблиця_збирання  # noqa: E402
 import таблиця_каталогу  # noqa: E402
 import фід_розбір  # noqa: E402
@@ -33,7 +33,7 @@ def каталог():
     архів = Path.cwd().parent / "каталог_повний.xml.gz"
     with TemporaryDirectory() as тека:
         copyfile(архів, Path(тека) / архів.name)
-        шлях = feed.каталог_на_диску(str(Path(тека) / архів.stem))
+        шлях = фід_каталог.каталог_на_диску(str(Path(тека) / архів.stem))
         таблиця = таблиця_збирання.зібрати(шлях, str(Path.cwd()))
         return вкласти(таблиця_каталогу.відновити(таблиця, фід_розбір.офери_фіду(шлях))["каталог"])
 

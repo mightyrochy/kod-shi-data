@@ -41,7 +41,7 @@ import personal_palette as _PP
 import palette as _ПАЛ
 import trace as _СЛ
 import реєстр_правил as _РП
-import feed as _Ф
+import slots as _Ф
 
 # ── Типові значення суду образу — одне визначення кожного (Е3-одна-величина, ч6) ──
 # Читання (`or`, `.get(ключ, …)`, типові параметри) посилаються сюди; значення не змінено.

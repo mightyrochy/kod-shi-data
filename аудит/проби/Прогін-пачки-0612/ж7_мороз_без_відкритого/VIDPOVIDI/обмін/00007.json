@@ -1,0 +1,28 @@
+{
+ "версія": 1,
+ "запит": {
+  "model": "qwen/qwen3.5-9b",
+  "max_tokens": 4000,
+  "messages": [
+   {
+    "role": "user",
+    "content": [
+     {
+      "type": "text",
+      "text": "{\"task\": {\"role\": \"You are a personal stylist. Put together one outfit for her case.\", \"rules\": [\"Items one per line, garments first, then shoes and accessories: what it is, cut, length, color with its hex code, fabric.\", \"An outer layer only when the weather needs it; in the warm or hot band there is none.\", \"Last, why this outfit works, in 3–4 sentences.\"], \"limits\": [\"Do not name lightness numbers, body measurements or height in numbers, or body-type labels, and do not say you had limits.\", \"The answer is plain text laid out as the rules say, not JSON.\"], \"language\": \"English\", \"answer\": \"OUTFIT_TEXT\", \"input\": [\"\\\"case\\\" — her case: the occasion, where and when, the weather, the dress code, her wishes and refusals — as codes, her own words as quotes; do not take an item that goes against her refusals or her words\", \"\\\"goal_zones\\\" — the body zones she wants to draw the eye away from, with any goal; keep these zones quiet; the rest of the look follows goal\", \"\\\"person\\\" — facts about her from her photo and measurements, without conclusions: colors in hex (one per measurement), sizes in cm\"]}, \"case\": {\"goal\": \"unknown\", \"goal_priorities\": \"unknown\", \"goal_zones\": \"unknown\", \"intent\": [], \"wishes\": \"unknown\", \"refusals\": \"unknown\", \"jewelry\": \"unknown\", \"palette_scheme\": \"unknown\", \"named_items\": [], \"day\": {\"occasion\": {\"value\": \"work\", \"source\": \"вивела\"}, \"role\": {\"value\": \"worker\", \"source\": \"вивела\"}, \"month\": \"unknown\", \"weekday\": \"unknown\", \"weather_band\": {\"value\": \"frost\", \"source\": \"її_слова\"}, \"wind_band\": \"unknown\", \"precipitation\": {\"value\": \"snow\", \"source\": \"вивела\"}, \"formality\": \"unknown\", \"movement\": {\"value\": \"walk\", \"source\": \"вивела\"}, \"walk_min\": \"unknown\", \"surface\": \"unknown\", \"duration_hours\": \"unknown\", \"season\": {\"value\": \"winter\", \"source\": \"дата\"}, \"formality_range\": \"unknown\", \"light\": \"unknown\", \"salt\": {\"value\": true, \"source\": \"код\", \"from\": [\"weather_band\", \"precipitation\"]}, \"stages\": [], \"unknown\": [\"month\", \"weekday\", \"wind_band\", \"formality\", \"walk_min\", \"surface\", \"duration_hours\", \"formality_range\", \"light\"]}}, \"person\": {\"skin_hex\": \"#e5bfad\", \"hair_hex\": \"#c4b3a4\", \"eyes_hex\": \"#9093bd\", \"height_cm\": 160, \"girths_cm\": {\"shoulders\": 100, \"bust\": 98, \"waist\": 88, \"hips\": 100}}}"
+     }
+    ]
+   }
+  ],
+  "temperature": 1
+ },
+ "відповідь": {
+  "status": 200,
+  "contentType": "application/json",
+  "headers": {
+   "x-model": "qwen/qwen3.5-9b"
+  },
+  "body": "{\"content\":[{\"type\":\"text\",\"text\":\"A structured wool blend blazer in charcoal grey (#3a4045), sharp shoulder cut with a single-button closure and notch lapel, falling to the hip.\\nA fine-knit merino wool sweater in ivory white (#fdfbf7), crew neck silhouette with ribbed cuffs and hem, cropped just above the waistline.\\nHigh-waisted wide-leg trousers in heavy stretch twill, navy blue (#1b2640), tailored straight leg extending to ankle length to balance proportions.\\nClassic leather ankle boots in matte black (#1c1c1c), round toe with a low stacked heel for comfort during walking on snow and frost.\\nMinimalist gold-plated hoop earrings in 18k vermeil to catch the light without adding bulk to the face or neck lines.\\nA structured leather belt in cognac brown (#c07b3e) worn over the sweater and trousers to define the waist and break up the dark vertical lines of the lower half.\\n\\nThis outfit works by creating a sharp, professional silhouette suitable for winter work environments while ensuring warmth against frost and snow through layered textures like wool and twill. The cropped sweater highlights the natural waistline under the blazer, directing attention upward toward the face rather than any specific body zones. Neutral tones dominate the palette to maintain visual calmness, allowing the rich brown belt and subtle gold jewelry to serve as the only focal points for drawing the eye.\"}],\"usage\":{\"input_tokens\":663,\"output_tokens\":295},\"stop_reason\":\"end_turn\"}",
+  "секунд": 4.714
+ }
+}

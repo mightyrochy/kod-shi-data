@@ -11,12 +11,14 @@ import sys, pathlib, re, gzip, collections
 from xml.etree import ElementTree as ET
 _КОРІНЬ = pathlib.Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(_КОРІНЬ))
-import feed as Ф, пакет_моделі as ПМ, суд_образу as С
+import пакет_моделі as ПМ, суд_образу as С
+import фід_каталог
+import slots
 
 _ОБМІР = re.compile(r"обхват|напівобхват|півобхват|обміри|заміри|ширина_плеч")  # довжина виробу, см — вже в фіді (Ф-9, 43722272)
 _ЧИСЛО = re.compile(r"^\D{0,3}\d{2,3}([.,]\d)?\s*(см)?$", re.IGNORECASE)
 
-кат = Ф._прочитати_каталог(Ф.каталог_на_диску("каталог_повний.xml"), ліміт_фото=0)["каталог"]
+кат = фід_каталог.прочитати_каталог(фід_каталог.каталог_на_диску("каталог_повний.xml"), ліміт_фото=0)["каталог"]
 з_обміром = [c for c in кат if any(_ОБМІР.search(k) for k in c)]
 print("каталог: записів %d · із бодай одним полем обміру виробу %d"
       % (len(кат), len(з_обміром)))
@@ -28,7 +30,7 @@ with gzip.open(_КОРІНЬ.parent / "каталог_повний.xml.gz") as �
     пропозиції = ET.parse(файл).getroot().iter("offer")
 for o in пропозиції:
     п = {(x.get("name") or "").strip().lower(): (x.text or "").strip() for x in o.findall("param")}
-    if п.get("слот") not in Ф.СЛОТИ_РОЗМІРУ_ОДЯГУ:
+    if п.get("слот") not in slots.СЛОТИ_РОЗМІРІВ_ОДЯГУ:
         continue
     одяг += 1
     сире += any(_ОБМІР.search(k) and _ЧИСЛО.match(v) and "модел" not in k for k, v in п.items())

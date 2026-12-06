@@ -2463,7 +2463,8 @@ def _опис_keep_by():
     "judged_from_item_name": "judged from a word in the item's name, not a catalogue field",
     "different_prints_mixed": "different prints are mixed in the outfit (values: prints — pattern codes)",
     "tie_prints_by_colour_or_one_dominates": "tie the prints by a shared colour, or let one dominate by area",
-    "daytime_shine": "shiny sequins, lurex or rhinestones in the daytime, which is a daytime context (values: "
+    "daytime_shine": "evening shine in the daytime, which is a daytime context: sequins, lurex, rhinestones or glitter "
+                     "on clothing, shoes, a bag or headwear, or a mirror finish (metallic, lamé) on clothing (values: "
                      "slot — slot code)",
     "matte_item_in_slot": "a matte item in this slot (values: slot — slot code)",
     "bag_type_below_event_level": "the bag's type (a backpack, a tote, a belt bag) is below the level of the "
@@ -4036,6 +4037,9 @@ def визначення_заяв(коди):
     # час на ногах (години події, хвилини пішки) і поверхню вона називає сама: без них ціна каблука — питання
     # K-END-01, і воно — їй, а не журналу (дошка 16281, 16257; рішення менеджера 17.11)
     "wear_cost_no_duration", "wear_cost_no_duration_surface",
+    # пору дня називає вона: без неї блиск фокусу (K-KOH-06) утримано, і закриває його її слово, а не журнал
+    # (рішення менеджера 06.12, вада 11 наряду Область-складання-й-суд)
+    "daytime_shine",
 ))
 _ВИД_НЕПЕРЕВІРЕНОГО = "card_unchecked"
 

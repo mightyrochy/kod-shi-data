@@ -1,0 +1,44 @@
+── ПРОМПТ (2418 симв.) ──
+{"task": {"role": "You read the description of an outfit and list its items as data.", "rules": ["One object per item — garment, shoes, bag, accessory, jewelry — in the order of the description, with its words and hex.", "One item carries one thing — of two alternatives list the first; a note in brackets is not an item.", "Slot \"accessory\" is for an item no other slot fits.", "\"is_outfit\" says whether the description is an outfit: no — when in place of items it has a refusal, a question or a note."], "limits": ["Rely only on the input: do not invent what it does not contain.", "The answer is one JSON object following \"answer_schema\", without explanations and without ```."], "language": "English", "answer": "ITEM_LIST", "answer_schema": {"is_outfit": "yes|no", "items": [{"name": "<what the item is>", "details": "<its cut, length and fabric>", "slot": "top|bottom|dress|set|outerwear|shoes|bag|scarf|headwear|belt|tights|socks|jewelry|earrings|collar_necklace|necklace|brooch|bracelet|ring|glasses|gloves|watch|swimwear|underwear|accessory", "color_hex": "<#rrggbb or null>", "worn": "<true, or false when the description says the outfit goes without it>"}]}, "input": ["\"description\" — the outfit description"]}, "description": "Wool blend midi coat in structured straight cut, knee-length, charcoal gray #36454F, heavy woven fabric.\nSilk-blend crepe shift dress with a subtle A-line flare from the waist, midi length, deep emerald green #04392B, smooth draping fabric.\nRibbed cashmere turtleneck base layer in soft heather gray #AFAFAF, crew neck reaching mid-chest, fine knit fabric.\nChelsea boots with a low block heel in polished black leather #1C1C1C, ankle length, smooth leather material.\nMinimalist silver pendant necklace on a 45cm chain and simple stud earrings in sterling silver #E8E8E8, lightweight metal material.\n\nThis outfit works because the dark emerald dress creates a sophisticated focal point that contrasts elegantly with the neutral layers underneath, balancing warmth without looking bulky. The structured charcoal coat adds authority suitable for a frosty workday while protecting against the snow, and the block heel provides stability for walking on potentially slippery surfaces. All goal zones are kept quiet by the monochromatic transition from base to outer layer, allowing the rich green of the dress to draw the eye naturally toward the face and upper torso."}
+
+── ВІДПОВІДЬ (1106 симв., 5.3 с, HTTP 200) ──
+{
+  "is_outfit": "yes",
+  "items": [
+    {
+      "name": "Wool blend midi coat",
+      "details": "Structured straight cut, knee-length, heavy woven fabric",
+      "slot": "outerwear",
+      "color_hex": "#36454F",
+      "worn": true
+    },
+    {
+      "name": "Silk-blend crepe shift dress",
+      "details": "Subtle A-line flare from the waist, midi length, smooth draping fabric",
+      "slot": "dress",
+      "color_hex": "#04392B",
+      "worn": true
+    },
+    {
+      "name": "Ribbed cashmere turtleneck base layer",
+      "details": "Crew neck reaching mid-chest, fine knit fabric",
+      "slot": "top",
+      "color_hex": "#AFAFAF",
+      "worn": true
+    },
+    {
+      "name": "Chelsea boots",
+      "details": "Low block heel, ankle length, smooth leather material",
+      "slot": "shoes",
+      "color_hex": "#1C1C1C",
+      "worn": true
+    },
+    {
+      "name": "Minimalist silver pendant necklace",
+      "details": "On a 45cm chain, simple stud earrings in sterling silver, lightweight metal material",
+      "slot": "jewelry",
+      "color_hex": "#E8E8E8",
+      "worn": true
+    }
+  ]
+}
