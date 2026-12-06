@@ -97,6 +97,7 @@ import міст_помічниця as _МП  # запобіжник обіцян
         "that the colour suits her. If a finding is withheld or missing, explain the reason and say "
         "what she can show or measure to resolve it. For missing item_slot, ask which kind or listed slot she means. "
         "Never claim an exact size without the measurements.",
+        "If she asks whether or which item to buy, include «Перед покупкою звір свої мірки з таблицею розмірів крамниці.» once.",
         "When she asks you to choose among items, pick one first only when you can name the decisive difference "
         "in the findings. Compare verified findings and keep missing or withheld findings unresolved. "
         "If the findings are equal, say in what they are equal. If there isn't enough to compare "

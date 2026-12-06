@@ -2333,6 +2333,9 @@ class Купівля_Ядро(unittest.TestCase):
         self.assertEqual([р["ід"] for р in речі], іди)
         self.assertTrue(all(р["мітки_речі"]["джерело_місця"] == "код" for р in речі))
         self.assertEqual([р["мітки_речі"]["код"]["length"] for р in речі], [р[2] for р in self._СПІДНИЦІ])
+        порада_мірок = "Перед покупкою звір свої мірки з таблицею розмірів крамниці."
+        образ = виклик("стилістка", {"питання": "З чим носити мою сорочку?"})
+        self.assertNotIn(порада_мірок, образ["промпт"])
         for мірки in self._ТІЛА:
             with (self.subTest(зріст=мірки["зріст"]),
                   patch.object(суд, "судити_річ", wraps=суд.судити_річ) as судити):
@@ -2342,6 +2345,7 @@ class Купівля_Ядро(unittest.TestCase):
                 self.assertEqual(судити.call_count, 5)
                 self.assertEqual([к["ід"] for к in вихід["варіанти"]], іди)
                 вхід = виклик("стилістка", {"питання": питання, "покупка": вихід["покупка"]})
+                self.assertEqual(вхід["промпт"].count(порада_мірок), 1)
                 промпт = json.loads(вхід["промпт"])
                 self.assertEqual(промпт["photos"], [{"photo": н, "items": [н]} for н in range(1, 6)])
                 self.assertEqual([к["id"] for к in промпт["items"]], list(range(1, 6)))
