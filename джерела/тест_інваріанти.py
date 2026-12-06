@@ -2110,6 +2110,7 @@ class Купівля_Ядро(unittest.TestCase):
 
     def test_пошук_показує_тільки_збіги_за_кодами_і_судить_кожен(self):
         from unittest.mock import patch
+        from conversation_tools import прийняти_виклик
         from ядро import суд
 
         каталог = []
@@ -2127,7 +2128,9 @@ class Купівля_Ядро(unittest.TestCase):
         for опис, очікувані in запити:
             with (self.subTest(опис=опис),
                   patch.object(суд, "судити_річ", wraps=суд.судити_річ) as судити):
-                вихід = виклик("покупка", {"дія": "пошук", "дата": self._ДАТА, "каталог": каталог, "опис": опис,
+                інструмент, вади = прийняти_виклик({"name": "find_item", "args": опис})
+                self.assertFalse(вади)
+                вихід = виклик("покупка", {"дія": "пошук", "дата": self._ДАТА, "каталог": каталог, "опис": інструмент["args"],
                                           "профіль": {"мірки": self._ТІЛА[0]}})
                 self.assertEqual([в["ід"] for в in вихід["варіанти"]], [каталог[і]["id"] for і in очікувані])
                 self.assertEqual([в["фото"] for в in вихід["варіанти"]], [каталог[і]["фото"] for і in очікувані])
@@ -2136,6 +2139,7 @@ class Купівля_Ядро(unittest.TestCase):
                 дані = вихід["покупка"]
                 self.assertEqual(len(дані["items"]), len(очікувані))
                 self.assertEqual(дані["search"]["result"], "catalogue_variants_found" if очікувані else "catalogue_has_none")
+                self.assertEqual(вихід["повідомлення"]["statements"][0]["code"], дані["search"]["result"])
                 self.assertNotIn("shop.example", json.dumps(дані))
                 if "trim" in опис:
                     self.assertEqual(вихід["без_коду"], {"trim": 1})
