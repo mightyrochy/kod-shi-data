@@ -1982,10 +1982,7 @@ def _опис_keep_by():
                                    "the data about the items (names, colours, materials), not on how the items "
                                    "look in the pictures. The photos did not get lost on the way; say the reason "
                                    "the code gives (values: reason — size_limit: with the photos the request "
-                                   "would exceed the size the app allows for one request; "
-                                   "after_failed_swap: a replacement of an item "
-                                   "from the photos did not work out and the app asked for the explanation again "
-                                   "without the photos)",
+                                   "would exceed the size the app allows for one request)",
     "items_prices_links_are_true": "the items, the prices and the links on this card are true, so the outfit "
                                    "can be judged without the explanation",
     "palette_scheme_needs_portrait": "the selected colour scheme could not be checked without a portrait in her "
