@@ -1,0 +1,90 @@
+{
+ "reply": "Зрозуміла: ти йдеш на роботу пішки, а на вулиці ожеледиця. Якщо хочеш, скажи ще, скільки там градусів, але можеш і пропустити.",
+ "need": "case",
+ "facts": {
+  "occasion": {
+   "value": "work",
+   "words": [
+    1,
+    2
+   ]
+  },
+  "role": {
+   "value": "worker",
+   "words": [
+    1,
+    2
+   ],
+   "derived": true
+  },
+  "month": null,
+  "weekday": null,
+  "weather_band": null,
+  "precipitation": null,
+  "formality": {
+   "value": "neat",
+   "words": [
+    1,
+    2
+   ],
+   "derived": true
+  },
+  "movement": {
+   "value": "walk",
+   "words": [
+    3
+   ]
+  },
+  "surface": {
+   "value": "ice",
+   "words": [
+    6
+   ],
+   "derived": true
+  },
+  "duration_h": null,
+  "walk_min": null,
+  "goal": null,
+  "goal_extra": null,
+  "goal_zones": null,
+  "palette": null,
+  "intent": null
+ },
+ "stages": [
+  {
+   "place": "office",
+   "words": [
+    1,
+    2
+   ]
+  }
+ ],
+ "story": [
+  {
+   "text": "She is dressing for a day at work.",
+   "about": "occasion",
+   "words": [
+    1,
+    2
+   ]
+  },
+  {
+   "text": "She is going to work on foot.",
+   "about": "movement",
+   "words": [
+    3
+   ]
+  },
+  {
+   "text": "The street is icy.",
+   "about": "surface",
+   "words": [
+    5,
+    6
+   ]
+  }
+ ],
+ "app_action": {
+  "intent": "not_requested"
+ }
+}
