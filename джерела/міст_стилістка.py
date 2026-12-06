@@ -1,35 +1,10 @@
 # -*- coding: utf-8 -*-
-"""міст_стилістка.py — ендпойнт `стилістка`: відповідь на ЇЇ ПИТАННЯ ПРО ОБРАЗ (М-1, 8/8).
+"""Міст `стилістка`: промпт відповіді про образ або покупку й читання відповіді.
 
-ЩО БУЛО. З мовним шаром (а він увімкнений типово — модель шару = модель продукту) питання
-жінки з розмови йшло `помічникП` — моделі-довідці про застосунок: без фото, без її речей,
-без вердикту коду й сценарію. На «чи підійде ця спідниця?» вона чесно відповідала «я не
-бачу фото». ЩО ТЕПЕР. Перекладач називає, про що питання
-(`question_about`: app | look); про застосунок — довідці, як доти; про образ — сюди:
-функціональна модель зі збирача промптів бачить питання, її речі з фото (слова моделі з
-зором і вердикт коду, `річ_з_фото.для_моделі`), випадок кодами паспорта і самі фото її речей
-(показ чіпляє їх блоками в межах стелі моста). Відповідь — вільний текст (форма «plain text», як
-`міст_помічниця.ДОВІДКА`); до жінки її доносить перекладач репліки (`мовний_шар`, поле `answer`).
-
-ДВА КРОКИ, ЯК `мова`: {питання, речі?, паспорт?, сценарій?, фото_речей?, мова_тексту?} → {промпт};
-{відповідь_моделі} → {відповідь, причина}. Python між кроками стану не тримає.
-
-П-4: шаблон — англійський (`мова_промпту="en"`; доти ключі, межі й «мова» стояли
-українською, хоч тексти були англійські), речі — англійськими ключами й кодами (`_річ`: доти
-модель читала «вердикт_коду», «означення» та інші ключі ядра, і оголошення мусило їх називати).
-Відповідь — мовою `мова_тексту`: English із мовним шаром, Ukrainian без нього.
-
-ТЕКСТ, А НЕ JSON. Оголошення вимагало `{"answer": "<text>"}` і межу
-«one JSON object», а `прийняти` брав лише JSON: на ж15 qwen3.5-9b відповіла прозою в 9 з 11 викликів,
-`прийняти` дав `not_json_object`, і репліка жінці йшла без відповіді. Тепер форма — «plain text»
-(`відповідь_як="текст"`, скелета й межі JSON нема), а `прийняти` бере текст цілим; JSON з «answer»
-теж читається. Означень кодів заяв при кожній речі нема: їх раз на виклик дає `task.statement_codes`.
-
-«CASE» КОДАМИ, ІДИ ЛАТИНКОЮ. Доти «case» був рядком коду українською
-(`паспорт_рядком`: «звичайний день. Хоче: сукня_без_уточнення»), а ід речей — кирилицею («ф1·2»).
-Тепер «case» — той самий випадок кодами, що в описі й пакеті складання (`пакет_моделі.випадок_для_пакета`
-→ `дріт_моделі.випадок`: подія її словами, нагода, намір, межі — кодами), а ід — `річ_з_фото.ід_на_дріт`
-(«ф1·2» → «p1-2», як в ОЦІНЦІ); `прийняти` ідів не читає, тож назад їх вертати нема чого."""
+Про образ передає її речі й паспорт. Про покупку передає оцінених кандидатів, прив'язки кадрів
+і доступні речі до пари. Обидві задачі читають текст через `ВІДПОВІДЬ_СТИЛІСТКИ`.
+Якщо читач відхилив відповідь, він повертає промпт одного повтору.
+"""
 import json as _json
 
 import схема_відповіді as _СВ
@@ -96,7 +71,7 @@ import міст_помічниця as _МП  # запобіжник обіцян
 
 ПИТАННЯ_ПОКУПКИ = _ЗП.Оголошення(
     задача="питання_покупки",
-    роль=_ВИМ.РОЛЬ_ЗАСТОСУНКУ + " Help her decide what to buy.",
+    роль=_ВИМ.РОЛЬ_ЗАСТОСУНКУ + " Answer her question about the item. If she asks about buying it, help her decide.",
     вхід=(
         _ВИМ.поле("question", треба=True),
         _ЗП.Поле("items", "every candidate, with its visible position, full description or available record, and findings for her",
@@ -113,11 +88,14 @@ import міст_помічниця as _МП  # запобіжник обіцян
         "how it will sit on her body, including the hem and waistband where applicable, "
         "and what its colour or shine does in her palette.",
         "Use the attached photos to identify the clothes. Keep each decision with its own item.",
+        "If the only information about an item is her description, explain what can be said from those words "
+        "and ask for the specific photo or measurement needed to judge fit or other unknowns.",
         "Explain whether the findings support wearing the item on the stated day. Treat an unjudged fit or "
         "outfit contour as unresolved.",
         "A colour finding alone never establishes fit. Distance from the face alone never establishes "
         "that the colour suits her. If a finding is withheld or missing, explain the reason and say "
-        "what she can show or measure to resolve it. Never claim an exact size without the measurements.",
+        "what she can show or measure to resolve it. For missing item_slot, ask which of the possible slots it is. "
+        "Never claim an exact size without the measurements.",
         "When she asks you to choose among items, pick one first only when you can name the decisive difference "
         "in the findings. Compare verified findings and keep missing or withheld findings unresolved. "
         "If the findings are equal, say in what they are equal. If there isn't enough to compare "

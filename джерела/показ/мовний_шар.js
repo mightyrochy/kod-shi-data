@@ -1788,6 +1788,8 @@ async function записПокупкиЗФотоП(питання, фото, з
   const п = await містП('покупка', {дія: 'промпт_фото', питання, кадри: іди});
   const кадри = фото.map(ф => ({...ф, підпис: п.підписи[ф.ід]}));
   const вміщення = {};
+  запис.викликів_моделі++;
+  (запис.види ||= []).push('purchase_photo');
   const відповідь = await модельРукиП(п.промпт, кадри, undefined, undefined, вміщення);
   const доставка = кадрівНеДійшлоП('purchase_photo', вміщення.кадри);
   if (доставка.дійшло !== іди.length) throw new Error('purchase_photo_incomplete');
@@ -1797,11 +1799,14 @@ async function записПокупкиЗФотоП(питання, фото, з
   return р.речі;
 }
 
-async function відповідьПокупкиШаромП(питання, покупка, фото){
+async function відповідьПокупкиШаромП(питання, покупка, фото, запис){
   const п = await містП('стилістка', {питання, покупка, мова_тексту: 'Ukrainian'});
+  if (!п?.промпт) throw new Error(п?.помилка || 'purchase_prompt_missing');
   const кадри = await фотоДляЗапитуП(фото, СТОРОНА_ФОТО_РЕЧІ_П);
   const відповісти = async (промпт, попередній) => {
     const зг = {};
+    запис.викликів_моделі++;
+    (запис.види ||= []).push('purchase_stylist');
     const сира = блокиВТекст(await модельЗадачіП(промпт, кадри, null, undefined, зг));
     const доставка = кадрівНеДійшлоП('purchase_stylist', зг.кадри);
     if (доставка.дійшло !== фото.length) throw new Error('purchase_stylist_photos_incomplete');
