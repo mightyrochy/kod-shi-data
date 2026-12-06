@@ -74,7 +74,7 @@ def вимір(джерела, фасад):
         імʼя for імʼя, дерево in дерева.items()
         if граф[імʼя] and not any(
             isinstance(вузол, (ast.FunctionDef, ast.AsyncFunctionDef, ast.ClassDef))
-            for вузол in ast.walk(дерево)
+            for вузол in дерево.body
         )
     ]
     return {
