@@ -90,11 +90,12 @@ import міст_помічниця as _МП  # запобіжник обіцян
         "Use the attached photos to identify the clothes. Keep each decision with its own item.",
         "If the only information about an item is her description, explain what can be said from those words "
         "and ask for the specific photo or measurement needed to judge fit or other unknowns.",
-        "Explain whether the findings support wearing the item on the stated day. Treat an unjudged fit or "
-        "outfit contour as unresolved.",
+        "Explain what the findings and any day_limit establish for the stated day. A day_limit comes from its "
+        "catalogue selection: bad_record or unsupported_kind means the item could not be checked there. "
+        "Treat an unjudged fit or outfit contour as unresolved.",
         "A colour finding alone never establishes fit. Distance from the face alone never establishes "
         "that the colour suits her. If a finding is withheld or missing, explain the reason and say "
-        "what she can show or measure to resolve it. For missing item_slot, ask which of the possible slots it is. "
+        "what she can show or measure to resolve it. For missing item_slot, ask which kind or listed slot she means. "
         "Never claim an exact size without the measurements.",
         "When she asks you to choose among items, pick one first only when you can name the decisive difference "
         "in the findings. Compare verified findings and keep missing or withheld findings unresolved. "

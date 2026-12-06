@@ -2307,19 +2307,31 @@ class Купівля_Ядро(unittest.TestCase):
 
         кадри = [f"ф{номер}" for номер in range(1, 6)]
         питання = "Хочу купити одну з цих речей. Яку радиш і чому?"
-        with patch.object(запис, "підказка", return_value="Shared item record fields") as підказка:
-            запит_фото = виклик("покупка", {"дія": "промпт_фото", "питання": питання, "кадри": кадри})
-        підказка.assert_called_once_with(None)
-        схема = json.loads(запит_фото["промпт"])["answer_schema"]["properties"]["items"]["items"]
+        запит_фото = виклик("покупка", {"дія": "промпт_фото", "питання": питання, "кадри": кадри})
+        промпт_фото = json.loads(запит_фото["промпт"])
+        схема = промпт_фото["answer_schema"]["properties"]["items"]["items"]
+        самі_поля = схема["properties"]["record"]["properties"]["code"]["properties"]
+        self.assertEqual(list(самі_поля), list(запис.поля_моделі(None)))
+        self.assertEqual(промпт_фото["codebook"], запис.підказка(None))
         self.assertEqual(схема["properties"]["photos"]["items"]["enum"], кадри)
         self.assertEqual(list(запит_фото["підписи"]), кадри)
         каталог = [{"id": "п-1", "слот": "верх", "назва": "Сорочка з каталогу",
                     "фото": ["https://shop.example/shirt.jpg"],
                     "мітки_речі": {"місце": "верх", "код": {"kind": "shirt"}}}]
-        речі = [{"ід": ф, "кадри": [ф], "слот": "низ", "назва": назва,
-                 "мітки_речі": self._запис({"length": довжина, "colour": колір})}
-                for ф, (_, назва, довжина, колір) in zip(кадри, self._СПІДНИЦІ)]
-        self.assertEqual(len(речі), 5)
+        відповідь = {"items": [
+            {"id": ід, "name": назва, "photos": [ф],
+             "record": {"code": {"kind": "skirt", "length": довжина, "colour": [{"shade": колір, "share": 1}]}}}
+            for ф, (ід, назва, довжина, колір) in zip(кадри, self._СПІДНИЦІ)]}
+        читання = виклик("покупка", {"дія": "прочитати_фото", "кадри": кадри,
+                                     "відповідь_моделі": json.dumps(відповідь, ensure_ascii=False)})
+        речі = читання["речі"]
+        self.assertEqual(читання["збої"], [])
+        self.assertEqual(читання["непрочитані"], [])
+        self.assertEqual([р["назва"] for р in речі], [р[1] for р in self._СПІДНИЦІ])
+        іди = [f"{ф}·{н}" for н, ф in enumerate(кадри, 1)]
+        self.assertEqual([р["ід"] for р in речі], іди)
+        self.assertTrue(all(р["мітки_речі"]["джерело_місця"] == "код" for р in речі))
+        self.assertEqual([р["мітки_речі"]["код"]["length"] for р in речі], [р[2] for р in self._СПІДНИЦІ])
         for мірки in self._ТІЛА:
             with (self.subTest(зріст=мірки["зріст"]),
                   patch.object(суд, "судити_річ", wraps=суд.судити_річ) as судити):
@@ -2327,12 +2339,12 @@ class Купівля_Ядро(unittest.TestCase):
                                           "профіль": {"мірки": мірки}, "каталог": каталог})
                 self.assertEqual(вихід["збої"], [])
                 self.assertEqual(судити.call_count, 5)
-                self.assertEqual([к["ід"] for к in вихід["варіанти"]], кадри)
+                self.assertEqual([к["ід"] for к in вихід["варіанти"]], іди)
                 вхід = виклик("стилістка", {"питання": питання, "покупка": вихід["покупка"]})
                 промпт = json.loads(вхід["промпт"])
                 self.assertEqual(промпт["photos"], [{"photo": н, "items": [н]} for н in range(1, 6)])
                 self.assertEqual([к["id"] for к in промпт["items"]], list(range(1, 6)))
-                self.assertEqual([з.args[0].ід for з in судити.call_args_list], кадри)
+                self.assertEqual([з.args[0].ід for з in судити.call_args_list], іди)
                 self.assertTrue(all(з.kwargs["версія_ситуації"] == з.args[1].версія for з in судити.call_args_list))
                 for к in промпт["items"]:
                     self.assertTrue(к["findings"] or к["supports"] or к["missing"])
@@ -2376,6 +2388,47 @@ class Купівля_Ядро(unittest.TestCase):
                 self.assertNotIn("shop.example", json.dumps(дані))
                 if "trim" in опис:
                     self.assertEqual(вихід["без_коду"], {"trim": 1})
+
+    def test_фото_зберігає_невідоме_й_двозначне_місце(self):
+        кадри = ["ф1", "ф2", "ф3"]
+        відповідь = {"items": [
+            {"id": "chain", "photos": ["ф1"], "record": {"code": {"kind": "chain", "material": "metal"}}},
+            {"id": "fabric", "photos": ["ф2"], "record": {"code": {"material": "textile"}}},
+        ]}
+        читання = виклик("покупка", {"дія": "прочитати_фото", "кадри": кадри,
+                                     "відповідь_моделі": json.dumps(відповідь, ensure_ascii=False)})
+        self.assertEqual(читання["збої"], [])
+        self.assertEqual(читання["непрочитані"], ["ф3"])
+        двозначна, без_виду = читання["речі"]
+        self.assertEqual(двозначна["мітки_речі"]["місце"], {"не_певний": ["кольє", "браслет"]})
+        self.assertEqual(без_виду["мітки_речі"]["місце"], "невідомо")
+        self.assertEqual(без_виду["мітки_речі"]["код"]["material"], "textile")
+        р = виклик("покупка", {"дія": "оцінити", "дата": self._ДАТА, "кадри": кадри, "речі": читання["речі"]})
+        self.assertEqual([к["missing"] for к in р["покупка"]["items"]],
+                         [[{"input": "item_slot", "possible_slots": ["кольє", "браслет"]}], [{"input": "item_slot"}]])
+        self.assertEqual([ф["photo"] for ф in р["покупка"]["unread"]], [3])
+
+    def test_межа_тканини_й_ошатності_доходить_до_стилістки(self):
+        from ядро import ситуація
+        from ядро.поняття import Факт
+
+        мороз = ситуація.скласти(1, {"смуга_погоди": Факт("deep_frost", "форма")}, self._ДАТА)
+        нагода = ситуація.правка(ситуація.порожня(self._ДАТА), "ошатність", "formal", self._ДАТА)
+        випадки = (
+            (мороз, {"слот": "низ", "назва": "Літня спідниця", "сезон_тканини": ["hot"],
+                     "мітки_речі": self._запис({})}, {"rule": "K-MAT-03", "code": "fabric_off_temperature"}),
+            (нагода, {"слот": "низ", "назва": "Домашні шорти",
+                      "мітки_речі": self._запис({"kind": "shorts", "dressiness": "home"})},
+             {"rule": "явно_чуже", "code": "below_event_level"}),
+        )
+        for день, річ, межа in випадки:
+            with self.subTest(межа=межа):
+                р = виклик("покупка", {"дія": "оцінити", "дата": self._ДАТА, "ситуація": день.в_json(),
+                                       "речі": [dict(річ, ід="ф1")], "кадри": ["ф1"]})
+                self.assertEqual(р["збої"], [])
+                запит = виклик("стилістка", {"питання": "Чи купити це для цього дня?", "покупка": р["покупка"]})
+                self.assertEqual(json.loads(запит["промпт"])["items"][0]["day_limit"], межа)
+
 
 
 class Е2_НевідомеНаКартціОцінки(unittest.TestCase):
@@ -4529,6 +4582,8 @@ class Ядро_ДобірЗаНагодоюЙМетою(unittest.TestCase):
     Купівля_РічВаріант.test_видиме_місце_доходить_і_після_повтору,
     Купівля_Ядро.test_фото_проходять_до_стилістки_усі_з_висновками_цього_ходу,
     Купівля_Ядро.test_пошук_показує_тільки_збіги_за_кодами_і_судить_кожен,
+    Купівля_Ядро.test_фото_зберігає_невідоме_й_двозначне_місце,
+    Купівля_Ядро.test_межа_тканини_й_ошатності_доходить_до_стилістки,
     Е2_ТекстКарткиЯдра.test_порада_зі_складу_й_невідоме_за_кнопкою,
     Е2_ТекстКарткиЯдра.test_без_поради_прочитаний_опис_лишається,
     Е2_ТекстКарткиЯдра.test_адреса_речі_відхилена_а_порада_з_номером_видима,

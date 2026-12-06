@@ -8,7 +8,7 @@ from .поняття import НЕВІДОМО, НЕ_ПЕВНИЙ
 def схема(фото):
     """Одна форма для запиту й читача. Коди речі далі звіряє читач запису."""
     рядок = {"type": "string", "minLength": 1}
-    код = {"type": "object", "additionalProperties": {}}
+    код = {"type": "object", "properties": {поле: {} for поле in запис.поля_моделі(None)}, "additionalProperties": {}}
     значення = {
         "id": рядок, "name": рядок,
         "photos": {"type": "array", "minItems": 1, "items": {"type": "string", "enum": list(фото)}},
@@ -25,7 +25,7 @@ def підготувати(фото, питання):
     умова = ("The attached photos show the items she asks about. Return every distinct item she is considering. "
              "Use one record for several views of the same item. Give each distinct candidate its own record, "
              "even when garments are of the same kind or appear in the same picture. Identify photos by their "
-             "labels. When the photo shows a shop listing, shop words visible there can supply garment facts. "
+             "labels and give each candidate a short name in Ukrainian. Visible shop words can supply garment facts. "
              "Use these codebook rules inside each item's record.")
     промпт = {"task": умова, "question": питання, "answer_schema": схема(фото), "codebook": запис.підказка(None)}
     return {"промпт": json.dumps(промпт, ensure_ascii=False), "підписи": {ф: f"Photo {ф}" for ф in фото}}
@@ -41,13 +41,14 @@ def прийняти(відповідь, фото):
     def прочитати(ключ, дані):
         іди_фото = tuple(dict.fromkeys(дані["photos"]))
         текст = json.dumps(дані["record"], ensure_ascii=False)
+        # Відповідь зору вже прочитала всі кадри. Спільний запис тут приймає збережений текст кандидата.
         мітки = запис.записати(None, "", іди_фото, lambda *_: текст)
         вид = мітки["код"].get("kind", НЕВІДОМО)
         місце = мітки["місце"]
         if вид == НЕВІДОМО and not any(в != НЕВІДОМО for п, в in мітки["код"].items() if п not in запис.ВИВЕДЕНІ):
             raise читач.Хибне(ключ, "Could not establish any of the item's features from the photo")
         річ = {"слот": місце if місце in запис.МІСЦЯ else НЕВІДОМО,
-               "назва": дані.get("name", вид), "мітки_речі": мітки, "кадри": іди_фото}
+               "назва": дані.get("name"), "мітки_речі": мітки, "кадри": іди_фото}
         if isinstance(місце, dict) and місце.get(НЕ_ПЕВНИЙ):
             річ["потрібне_місце"] = місце[НЕ_ПЕВНИЙ]
         return річ
