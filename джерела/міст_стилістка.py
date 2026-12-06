@@ -54,7 +54,6 @@ import міст_помічниця as _МП  # запобіжник обіцян
     "відповідь_моделі": "вхід із показу: сира відповідь моделі на промпт першого кроку",
     "мова_тексту": "вхід із показу: мова відповіді — English із мовним шаром, Ukrainian без нього",
     "покупка": "вихід ядра покупки: оцінені кандидати, фотоприв'язки, власні речі та варіанти до пари",
-    "day_constraint": "правило й причина межі дня для одного кандидата (ядро.покупка.оцінити)",
     "pairings": "варіанти до пари з добору поточного дня (ядро.покупка._пари)",
     "for_items": "видимі номери кандидатів, до яких можна запропонувати річ із добору (ядро.покупка._пари)",
     "search": "запитані коди й підсумок збігів у каталозі (ядро.покупка.пошук)",
@@ -124,7 +123,8 @@ import міст_помічниця as _МП  # запобіжник обіцян
         "how it will sit on her body, including the hem and waistband where applicable, "
         "and what its colour or shine does in her palette.",
         "Use the attached photos to identify the clothes. Keep each decision with its own item.",
-        "When an item has a day_constraint, explain how that finding affects wearing it on the stated day.",
+        "Explain whether the findings support wearing the item on the stated day. Treat an unjudged fit or "
+        "outfit contour as unresolved.",
         "A colour finding alone never establishes fit. Distance from the face alone never establishes "
         "that the colour suits her. If a finding is withheld or missing, explain the reason and say "
         "what she can show or measure to resolve it. Never claim an exact size without the measurements.",
