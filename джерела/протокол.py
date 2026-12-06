@@ -55,7 +55,7 @@
 import json as _json_
 import фрази_формату as _ФФ
 import re as _re
-from відповідь_моделі import без_огорожі
+from ядро import читач as _читач
 
 import сценарій as _ПОГОДА
 import знахідка as _З
@@ -288,7 +288,7 @@ def перевірити(схема, об, шлях=""):
 # локалізації. Споживачі — повторний виклик (`помилка_формату`, англійським дротом код розкладають
 # `_ПОМИЛКИ_EN`), `прийняти_розмову.причина` і звіт власника; слова для людини дає мовна модель.
 #   empty_answer · no_json_object[(prose)] · invalid_json(line=L,col=C) · json_not_object(<тип>)
-#   json_cut_off(line=L,col=C) — текст скінчився, а обʼєкт ні · text_outside_json(line=L,col=C) — текст поза обʼєктом
+#   json_cut_off(line=L,col=C) — текст скінчився, а обʼєкт ні. Текст довкола обʼєкта — не причина (Е2-межі п.3)
 ПРИЧИНА_НЕМАЄ_JSON = "no_json_object"   # відповідь без об'єкта JSON: одне визначення причини
 КОД_ТИПУ = {str: "string", bool: "boolean", int: "integer", float: "number",
              list: "list", tuple: "list", type(None): "null"}
@@ -299,47 +299,39 @@ def причина_не_json(е):
     return "invalid_json(line=%d,col=%d)" % (е.lineno, е.colno)
 
 
-def _причина_розбору(е, сир):
-    """Чому суворий розбір не взяв текст → код для повтору: обрив (текст скінчився всередині обʼєкта), текст поза
-    обʼєктом (до нього чи після), інакше — місце вади."""
-    if е.msg.startswith("Unterminated string") or е.pos >= len(сир):
-        return "json_cut_off(line=%d,col=%d)" % (е.lineno, е.colno)
-    if е.msg == "Extra data" or (е.pos == 0 and сир[:1] not in "{["):
-        return "text_outside_json(line=%d,col=%d)" % (е.lineno, е.colno)
-    return причина_не_json(е)
+def _код_причини(чому, текст):
+    """Причина читача ядра, чому обʼєкта нема, → код цього модуля: обрив (текст скінчився всередині обʼєкта), місце
+    вади, масив замість обʼєкта, проза без обʼєкта."""
+    if чому == _читач.СПИСОК:
+        return "json_not_object(list)"
+    м = _re.match(r"not JSON: (.*): line (\d+) column (\d+) \(char (\d+)\)$", чому or "")
+    if not м:
+        return ПРИЧИНА_НЕМАЄ_JSON + ("(prose)" if "{" not in текст else "")
+    рядок, стовпець = int(м.group(2)), int(м.group(3))
+    if м.group(1).startswith("Unterminated string") or int(м.group(4)) >= len(текст):
+        return "json_cut_off(line=%d,col=%d)" % (рядок, стовпець)
+    return "invalid_json(line=%d,col=%d)" % (рядок, стовпець)
 
 
-def розбір(текст, пари=False, *, тільки_json=False):
-    """→ (обʼєкт, причина-код). Одна з двох завжди None. `пари=True` — замість обʼєкта пари кореня [(ключ,
-    значення)…] у порядку тексту, з повтореними ключами (обʼєкт бере останній; повтор бачить лише той, хто читає пари).
+def розбір(текст, пари=False):
+    """→ (обʼєкт, причина-код). Одна з двох завжди None. `пари=True` — замість обʼєкта пари його кореня
+    [(ключ, значення)…] у порядку тексту.
 
     ЧОМУ ПРИЧИНА, А НЕ ЛИШЕ ПРОВАЛ. Це той самий урок, що вже полагоджено в
     `pipeline.паспорт_з_json` (Т-09): невдалий розбір без назви
     причини не давав другій спробі чого сказати моделі, і повторний виклик просив
     те саме тими самими словами, які вже не спрацювали.
 
-    СУВОРО (Е2-межі п.4): обʼєкт — увесь текст або вміст огорожі, що охоплює весь текст; інакше причина.
-    Декодер схеми (`тільки_json`) повертає чистий JSON без огорожі й повторених ключів."""
+    ОДИН ЧИТАЧ (корінь Е2-межі, «Чинне зараз», п.1, п.3): обʼєкт — перший JSON-обʼєкт тексту, і знаходить його той
+    самий читач, що в ядрі (`ядро.читач.перший_обʼєкт`). Огорожа, текст довкола й дубль ключа нічого не відкидають
+    (журнал читача); обʼєкт у масиві — обгортка, а не відповідь."""
     т = str(текст or "").strip()
     if not т:
         return None, "empty_answer"
-    сир = т if тільки_json else без_огорожі(т)
-    # ПРОЗА ЗАМІСТЬ JSON — найчастіший провал, і він має зватись своїм кодом, а не
-    # «Expecting value: line 1 column 1» від розбирача.
-    if "{" not in сир and not сир.startswith("["):
-        return None, ПРИЧИНА_НЕМАЄ_JSON + "(prose)"
-    # ЛОВИМО JSONDecodeError, А НЕ Exception: ширший except тут уже переодягнув NameError у «не JSON» (спіймано
-    # пробою при першому ж прогоні) — дефект коду виглядав як погана відповідь моделі (СТАНДАРТ_КОДУ п. 14).
-    корені = []                     # пари кожного обʼєкта в порядку закриття: корінь закривається останнім
-    try:
-        об = _json_.loads(сир, object_pairs_hook=lambda п: корені.append(п) or dict(п))
-    except _json_.JSONDecodeError as е:
-        return None, _причина_розбору(е, сир)
-    if тільки_json and any(len(п) != len(dict(п)) for п in корені):
-        return None, "duplicate_json_key"
-    if isinstance(об, dict):
-        return (корені[-1] if пари else об), None
-    return None, "json_not_object(%s)" % КОД_ТИПУ.get(type(об), type(об).__name__)
+    об, _журнал, чому = _читач.перший_обʼєкт(т)
+    if об is None:
+        return None, _код_причини(чому, т)
+    return (list(об.items()) if пари else об), None
 
 
 def розібрати_json(текст):
@@ -376,23 +368,6 @@ def візерунок_ключа(поле):
             альт = [с] + list(_ЛАТ.get(с, "")) + list(_ЛАТ_ДОВГІ.get(с, ()))
             частини.append("(?:%s)" % "|".join(_re.escape(а) for а in альт))
     return _re.compile("^" + "".join(частини) + "$")
-
-
-def за_json_схемою(об, схема):
-    """Звіряє об'єкт із закритим піднабором JSON Schema дроту складання."""
-    тип = схема["type"]
-    типи = (тип,) if isinstance(тип, str) else тип
-    класи = {"object": dict, "array": list, "string": str, "null": type(None)}
-    if not isinstance(об, tuple(класи[т] for т in типи)) or ("enum" in схема and об not in схема["enum"]):
-        return False
-    if isinstance(об, dict):
-        поля = схема["properties"]
-        return (set(схема["required"]) <= об.keys() <= поля.keys()
-                and all(за_json_схемою(в, поля[к]) for к, в in об.items()))
-    if isinstance(об, list):
-        return (схема["minItems"] <= len(об) <= схема["maxItems"]
-                and all(за_json_схемою(в, схема["items"]) for в in об))
-    return not isinstance(об, str) or схема.get("minLength", 0) <= len(об) <= схема.get("maxLength", len(об))
 
 
 def розбір_за_схемою(текст, схема):
@@ -1676,9 +1651,6 @@ _ПОМИЛКИ_EN = (
     (r"^invalid_json\(line=(\d+),col=(\d+)\)$", lambda м: "not JSON (line %s, column %s)" % м.groups()),
     (r"^json_cut_off\(line=(\d+),col=(\d+)\)$",
      lambda м: "the JSON breaks off at line %s, column %s: the answer ended before the object closed" % м.groups()),
-    (r"^text_outside_json\(line=(\d+),col=(\d+)\)$",
-     lambda м: "text outside the JSON object (line %s, column %s): the answer is the one object and nothing else"
-               % м.groups()),
     (r"^invalid_json$", lambda м: "not JSON"),
     (r"^json_not_object\((.+)\)$", lambda м: "JSON, but not an object (%s)" % м.group(1)),
     # образи за схемою, а жоден номер — не «n» пулу (`міст_відповіді`)

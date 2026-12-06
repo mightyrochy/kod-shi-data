@@ -1,0 +1,685 @@
+{
+ "_опис": "Записані відповіді моделей від 03.12 (аудит/звіти/робота-наново-0512/межа_модель_код.md, розділ 3): ходи розмови — її репліки з запиту й тексти відповіді кожної спроби без змін; складання — відповідь Sonnet через міст із зайвим полем reason у кожному образі. Джерело — тека в аудит/проби (2c7d11e0 — гілка claude/автоживий-2c7d11e0…).",
+ "розмова": [
+  {
+   "джерело": "автоживий-2b616664e04290b1429019ba16a8d76ae21a3ac6/б1_концерт_стримано/VIDPOVIDI/обмін/00001.json",
+   "репліки": [
+    {
+     "хто": "вона",
+     "текст": "рок-концерт у клубі, п'ятниця ввечері, стоятиму в натовпі, хочу стримано й класично"
+    }
+   ],
+   "спроби": [
+    "```json\n{\n  \"reply\": \"Розумію. Це рок-концерт у клубі в п'ятницю ввечері. Ти плануєш бути в натовпі і хочеш виглядати стримано та класно.\",\n  \"need\": \"case\",\n  \"facts\": {\n    \"occasion\": {\n      \"value\": \"concert\",\n      \"quote\": \"рок-концерт у клубі\",\n      \"derived\": true\n    },\n    \"weekday\": {\n      \"value\": \"friday\",\n      \"quote\": \"п'ятниця ввечері\",\n      \"derived\": true\n    }\n  },\n  \"stages\": [\n    {\n      \"place\": {\n        \"enum\": \"club\",\n        \"outdoors\": false,\n        \"part_of_day\": \"evening\",\n        \"quote\": \"рок-концерт у клубі в п'ятницю ввечері\"\n      }\n    }\n  ],\n  \"refusals\": [],\n  \"situation_so_far\": {\n    \"facts\": {},\n    \"refusals\": {}\n  },\n  \"still_unknown\": [ \"weather\", \"movement\", \"goal\" ],\n  \"story\": [\n    { \n      \"about\": \"occasion\",\n      \"text\": \"She's attending a rock concert at a club on Friday evening.\",\n      \"quote\": \"рок-концерт у клубі в п'ятницю ввечері\"\n    },\n    {\n      \"about\": \"wishes\",\n      \"text\": \"She wants her outfit to be classy and understated.\",\n      \"quote\": \"хочу стримано й класично\"\n    }\n  ]\n}\n```",
+    "```json\n{\n  \"reply\": \"Розумію, ти хочеш класичний стриманий образ на рок-концерт у клубі в п'ятницю. Ти будеш багато рухатися.\",\n  \"need\": \"case\",\n  \"facts\": {\n    \"occasion\": {\n      \"value\": \"celebration\",\n      \"quote\": \"рок-концерт у клубі\",\n      \"derived\": true\n    },\n    \"weekday\": {\n      \"value\": \"friday\",\n      \"quote\": \"п'ятниця ввечері\",\n      \"derived\": true\n    },\n    \"movement\": {\n      \"value\": \"stand\",\n      \"quote\": \"стоятиму в натовпі\",\n      \"derived\": true\n    },\n    \"intent\": {\n      \"value\": \"conventional\",\n      \"quote\": \"хочу стримано й класично\",\n      \"derived\": true\n    }\n  },\n  \"stages\": [\n    {\n      \"place\": \"club\",\n      \"outdoors\": false,\n      \"part_of_day\": \"evening\"\n    }\n  ],\n  \"situation_so_far\": {\n    \"facts\": {},\n    \"still_unknown\": [\n      \"formality\",\n      \"weather\",\n      \"movement\",\n      \"goal\"\n    ]\n  },\n  \"story\": [\n    {\n      \"text\": \"She's attending a rock concert at a club on Friday evening, where she will be standing in the crowd and wants to look restrained yet classy.\",\n      \"about\": \"conversation\",\n      \"quote\": \"рок-концерт у клубі, п'ятниця ввечері, стоятиму в натовпі, хочу стримано й класично\"\n    }\n  ],\n  \"tool\": null,\n  \"refusals\": []\n}\n```"
+   ]
+  },
+  {
+   "джерело": "автоживий-2b616664e04290b1429019ba16a8d76ae21a3ac6/ж1_213_теракотова_сукня/VIDPOVIDI/обмін/00001.json",
+   "репліки": [
+    {
+     "хто": "вона",
+     "текст": "Хочу образ на прогулянку з лляною сукнею Амора з vilni.store, крамниця називає її теракотовою"
+    }
+   ],
+   "спроби": [
+    "```json\n{\n  \"reply\": \"Ти хочеш створити образи на прогулянку у льняній сукні від Amora з магазину Vilni, колір якої вони називають теракотовим. Я зрозуміла.\",\n  \"need\": \"case\",\n  \"facts\": {\n    \"occasion\": {\n      \"value\": \"walk\",\n      \"quote\": \"Хочу образ на прогулянку\",\n      \"derived\": true\n    },\n    \"named_items\": [\n      {\n        \"type\": \"dress_generic\",\n        \"name\": \"сукня Амора\",\n        \"shop\": \"vilni.store\",\n        \"colour\": \"terracotta\",\n        \"hers\": \"yes\",\n        \"quote\": \"Хочу образ на прогулянку з лляною сукнею Амора з vilni.store, крамниця називає її теракотовою.\"\n      }\n    ],\n    \"fabric\": [\n      {\n        \"kind\": \"fabric\",\n        \"value\": \"linen\",\n        \"quote\": \"лляна сукня\",\n        \"max_cm\": null\n      }\n    ]\n  },\n  \"stages\": [],\n  \"refusals\": [],\n  \"situation_so_far\": {\n    \"facts\": {},\n    \"required_keys\": [\n      \"reply\",\n      \"need\"\n    ],\n    \"other_keys_optional\": true,\n    \"still_unknown\": [\n      \"occasion\",\n      \"weather\",\n      \"movement\",\n      \"goal\"\n    ]\n  },\n  \"removed_by_hand\": [],\n  \"story\": [\n    {\n      \"text\": \"She wants to create looks for a walk in her terracotta linen dress from Amora on vilni.store.\",\n      \"about\": \"named_items\",\n      \"quote\": \"Хочу образ на прогулянку з лляною сукнею Амора з vilni.store, крамниця називає її теракотовою.\"\n    }\n  ],\n  \"tool\": null,\n  \"question\": null\n}\n```",
+    "```json\n{\n  \"reply\": \"Ти хочеш образ на прогулянку з лляною сукнею теракотового кольору від Amora, яку купила у vilni.store.\",\n  \"need\": \"case\",\n  \"facts\": {\n    \"occasion\": {\n      \"value\": \"walk\",\n      \"quote\": \"на прогулянку\",\n      \"derived\": true\n    },\n    \"named_items\": [\n      {\n        \"type\": \"dress\",\n        \"name\": \"Амора\",\n        \"shop\": \"vilni.store\",\n        \"colour\": \"terracotta\",\n        \"fabric\": \"linen\",\n        \"hers\": \"yes\",\n        \"quote\": \"Хочу образ на прогулянку з лляною сукнею Амора з vilni.store, крамниця називає її теракотовою\"\n      }\n    ],\n    \"story\": [\n      {\n        \"text\": \"She is planning a walk in a linen terracotta dress by Amora from vilni.store.\",\n        \"about\": \"named_items\",\n        \"quote\": \"Хочу образ на прогулянку з лляною сукнею Амора з vilni.store, крамниця називає її теракотовою\"\n      }\n    ]\n  },\n  \"situation_so_far\": {\n    \"facts\": {},\n    \"refusals\": [],\n    \"stages\": [\n      {\n        \"place\": \"park\",\n        \"outdoors\": true,\n        \"part_of_day\": \"day\",\n        \"quote\": \"\"\n      }\n    ],\n    \"required_keys\": [\"reply\",\"need\"],\n    \"other_keys_optional\": true\n  },\n  \"still_unknown\": [\n    \"occasion\",\n    \"weather\",\n    \"movement\",\n    \"goal\"\n  ]\n}\n```"
+   ]
+  },
+  {
+   "джерело": "автоживий-2b616664e04290b1429019ba16a8d76ae21a3ac6/ж1_весілля_гостя/VIDPOVIDI/обмін/00001.json",
+   "репліки": [
+    {
+     "хто": "вона",
+     "текст": "я гостя на весіллі сестри в серпні, церемонія надворі о 16:00, потім ресторан"
+    }
+   ],
+   "спроби": [
+    "```json\n{\n  \"reply\": \"Ти йдеш як гість на одруження твоєї сестри. Вона проходить надворі о чотирнадцятій годині, а далі – у ресторані.\",\n  \"need\": \"case\",\n  \"facts\": {\n    \"occasion\": {\n      \"value\": \"celebration\",\n      \"quote\": \"я гостя на весіллі сестри в серпні, церемонія надворі о 16:00, потім ресторан\",\n      \"derived\": true\n    },\n    \"month\": {\n      \"value\": \"august\",\n      \"quote\": \"в серпні\",\n      \"her_words\": \"\",\n      \"derived\": false\n    },\n    \"formality\": {\n      \"value\": \"formal_event\",\n      \"quote\": \"\",\n      \"derived\": true,\n      \"hand\": null\n    }\n  },\n  \"stages\": [\n    {\n      \"place\": \"outdoor_wedding\",\n      \"outdoors\": true,\n      \"part_of_day\": \"evening\",\n      \"quote\": \"церемонія надворі о 16:00\"\n    },\n    {\n      \"place\": \"restaurant_casual\",\n      \"outdoors\": false,\n      \"part_of_day\": \"evening\",\n      \"quote\": \"потім ресторан\"\n    }\n  ],\n  \"situation_so_far\": {\n    \"facts\": {},\n    \"removed_by_hand\": []\n  },\n  \"story\": [\n    {\n      \"text\": \"She is attending her sister's outdoor wedding in August at 16:00, followed by a dinner party.\",\n      \"about\": \"occasion\",\n      \"quote\": \"я гостя на весіллі сестри в серпні, церемонія надворі о 16:00, потім ресторан\"\n    }\n  ]\n}\n```",
+    "```json\n{\n  \"reply\": \"Ти будеш гостею на весіллі сестри в серпні, церемонія надворі о 16:00, а потім ресторан. Гарного настрою!\",\n  \"need\": \"case\",\n  \"facts\": {\n    \"occasion\": {\n      \"value\": \"wedding_guest\",\n      \"quote\": \"я гостя на весіллі сестри в серпні\",\n      \"derived\": true\n    },\n    \"month\": {\n      \"value\": \"august\",\n      \"quote\": \"в серпні\",\n      \"derived\": true\n    },\n    \"part_of_day\": {\n      \"enum\": [\"evening\"],\n      \"quote\": \"о 16:00\",\n      \"derived\": true\n    }\n  },\n  \"stages\": [\n    {\n      \"place\": \"outdoor venue\",\n      \"outdoors\": true,\n      \"part_of_day\": \"evening\",\n      \"quote\": \"церемонія надворі о 16:00\"\n    },\n    {\n      \"place\": \"restaurant\",\n      \"part_of_day\": \"evening\",\n      \"quote\": \"потім ресторан\"\n    }\n  ],\n  \"formality\": {\n    \"value\": \"formal\",\n    \"quote\": \"весіллі сестри\",\n    \"derived\": true\n  },\n  \"story\": [\n    {\n      \"text\": \"She is a wedding guest in August, at an outdoor ceremony at 4pm, then going to dinner.\",\n      \"about\": \"occasion\",\n      \"quote\": \"я гостя на весіллі сестри в серпні, церемонія надворі о 16:00, потім ресторан\"\n    }\n  ],\n  \"still_unknown\": [\n    \"weather\",\n    \"movement\",\n    \"goal\"\n  ]\n}\n```"
+   ]
+  },
+  {
+   "джерело": "автоживий-2b616664e04290b1429019ba16a8d76ae21a3ac6/ж1_екскурсія_бруківка/VIDPOVIDI/обмін/00001.json",
+   "репліки": [
+    {
+     "хто": "вона",
+     "текст": "екскурсія старим містом цілий день: 9 год на ногах по бруківці, +12 °C, без дощу"
+    }
+   ],
+   "спроби": [
+    "```json\n{\n  \"reply\": \"Ти їдеш на екскурсію в старе місто. Будемо багато ходити — дев'ять годин! Температура повітря 12 градусів за Цельсієм, а дощу не передбачається.\",\n  \"need\": \"case\",\n  \"facts\": {\n    \"occasion\": {\n      \"value\": \"walk\",\n      \"quote\": \"екскурсія старим містом цілий день\",\n      \"derived\": true\n    },\n    \"movement\": {\n      \"value\": \"walk_a_lot\",\n      \"quote\": \"9 год на ногах\",\n      \"derived\": true\n    },\n    \"temperature_c\": {\n      \"value\": 12,\n      \"quote\": \"+12 °C\",\n      \"derived\": true\n    },\n    \"weather_band\": {\n      \"value\": \"cool\",\n      \"quote\": \"+12 °C\",\n      \"derived\": true\n    },\n    \"precipitation\": {\n      \"value\": \"none\",\n      \"quote\": \"без дощу\",\n      \"derived\": true\n    }\n  },\n  \"stages\": [\n    {\n      \"place\": {\n        \"enum\": \"walk\",\n        \"quote\": \"\"\n      },\n      \"outdoors\": \"true\",\n      \"part_of_day\": \"day\"\n    }\n  ],\n  \"refusals\": [],\n  \"situation_so_far\": {},\n  \"still_unknown\": [\"formality\"],\n  \"story\": [\n    {\n      \"text\": \"She is going on a daytime tour of the old city where she will be walking for nine hours on cobblestone streets in cool 12 degree weather without rain.\",\n      \"about\": \"facts\",\n      \"quote\": \"\"\n    }\n  ]\n}\n```",
+    "```json\n{\n  \"reply\": \"Ти кажеш, у тебе цілий день екскурсія старим містом і тобі доведеться ходити десь 9 годин по бруківці при +12 градусах. І опадів не буде.\",\n  \"need\": \"case\",\n  \"facts\": {\n    \"occasion\": {\n      \"value\": \"walk\",\n      \"quote\": \"екскурсія старим містом цілий день\",\n      \"derived\": true\n    },\n    \"movement\": {\n      \"value\": \"walk_a_lot\",\n      \"quote\": \"9 год на ногах по бруківці\",\n      \"derived\": true\n    },\n    \"temperature_c\": {\n      \"value\": 12,\n      \"quote\": \"+12 °C\",\n      \"derived\": true\n    },\n    \"weather_band\": {\n      \"value\": \"cool\",\n      \"quote\": \"+12 °C\",\n      \"derived\": true\n    },\n    \"surface\": {\n      \"value\": \"cobblestones\",\n      \"quote\": \"по бруківці\",\n      \"derived\": true\n    }\n  },\n  \"stages\": [\n    {\n      \"place\": \"museum\",\n      \"part_of_day\": \"morning\"\n    },\n    {\n      \"place\": {\n        \"enum\": [\"walk\"]\n      },\n      \"outdoors\": true,\n      \"part_of_day\": \"day\"\n    }\n  ],\n  \"refusals\": [],\n  \"situation_so_far\": {},\n  \"still_unknown\": [\n    \"formality\",\n    \"goal\",\n    \"goal_extra\",\n    \"goal_zones\",\n    \"palette\",\n    \"intent\"\n  ]\n}\n```"
+   ]
+  },
+  {
+   "джерело": "автоживий-2b616664e04290b1429019ba16a8d76ae21a3ac6/ж1_контекст_заперечення/VIDPOVIDI/обмін/00001.json",
+   "репліки": [
+    {
+     "хто": "вона",
+     "текст": "Влітку виступаю на благодійному вечорі в ресторані. Відновлююсь після хвороби. Чоловік буде у смокінгу. Не хочу свідомого зламу стилю, колону одного кольору не заявляю. Щільних колготок у тон взуття не буде."
+    }
+   ],
+   "спроби": [
+    "```json\n{\n  \"reply\": \"Ти виступатимеш на благодійному вечорі влітку — формальна подія у ресторані, після хвороби. Чоловік буде одягнений у смокінг. Ти хочеш поєднувати стилі й не заявляєш про колор-блокінґ одного кольору.\",\n  \"need\": \"case\",\n  \"facts\": {\n    \"occasion\": {\n      \"value\": \"celebration\",\n      \"quote\": \"благодійному вечорі в ресторані\",\n      \"derived\": true\n    },\n    \"formality\": {\n      \"value\": \"formal\",\n      \"quote\": \"Відновлююсь після хвороби. Не хочу свідомого зламу стилю, колону одного кольору не заявляю.\",\n      \"derived\": false\n    },\n    \"stages\": [\n      {\n        \"place\": {\n          \"enum\": \"restaurant_upscale\",\n          \"quote\": \"благодійному вечорі в ресторані\",\n          \"derived\": true\n        }\n      }\n    ],\n    \"situation_so_far\": {\n      \"facts\": {},\n      \"stages\": [\n        {\n          \"place\": {\n            \"enum\": \"restaurant_upscale\"\n          },\n          \"outdoors\": false,\n          \"part_of_day\": null\n        }\n      ],\n      \"refusals\": [],\n      \"still_unknown\": [\"weather\", \"movement\", \"goal\"]\n    },\n    \"refusals\": [\n      {\n        \"kind\": \"item_type\",\n        \"value\": \"tights\",\n        \"quote\": \"Щільних колготок у тон взуття не буде.\"\n      }\n    ],\n    \"story\": [\n      {\n        \"text\": \"She's performing at a formal celebration in an upscale restaurant this summer, still recovering from illness. Her husband is wearing a tuxedo and she doesn't want to create any jarring stylistic clashes.\",\n        \"about\": \"occasion\",\n        \"quote\": \"Влітку виступаю на благодійному вечорі в ресторані. Відновлююсь після хвороби.\"\n      },\n      {\n        \"text\": \"She doesn't want to wear monochromatic outfits or tights.\",\n        \"about\": \"refusals\",\n        \"quote\": \"Не хочу свідомого зламу стилю, колону одного кольору не заявляю. Щільних колготок у тон взуття не буде.\"\n      }\n    ]\n  },\n  \"tool\": null,\n  \"photos\": []\n}\n```",
+    "```json\n{\n  \"reply\": \"Ти будеш виступати на благодійному вечорі влітку в ресторані, і відновлюєшся після хвороби. Чоловік твій буде у смокінгу, хочеш виглядати не надто зухвало, колону одного кольору заявляти не збираєшся, а колготки щільні та під колір взуття одягати не хочеш.\",\n  \"need\": \"case\",\n  \"facts\": {\n    \"occasion\": {\n      \"value\": \"celebration\",\n      \"quote\": \"благодійному вечорі в ресторані\",\n      \"derived\": true\n    },\n    \"month\": {\n      \"value\": \"june\",\n      \"quote\": \"Влітку\",\n      \"derived\": true\n    },\n    \"formality\": {\n      \"value\": \"formal_event\",\n      \"quote\": \"благодійному вечорі в ресторані\",\n      \"derived\": true\n    }\n  },\n  \"stages\": [\n    {\n      \"place\": {\n        \"enum\": \"restaurant_upscale\"\n      },\n      \"outdoors\": false,\n      \"part_of_day\": {\n        \"enum\": \"evening\"\n      }\n    }\n  ],\n  \"refusals\": [\n    {\n      \"kind\": \"color_name\",\n      \"value\": null,\n      \"quote\": \"колону одного кольору не заявляю\"\n    },\n    {\n      \"kind\": \"tights\",\n      \"value\": true,\n      \"max_cm\": null,\n      \"quote\": \"щільних колготок у тон взуття не буде.\"\n    }\n  ],\n  \"situation_so_far\": {\n    \"facts\": {},\n    \"removed_by_hand\": []\n  },\n  \"story\": [\n    {\n      \"text\": \"She is speaking about an evening event in summer, wants to avoid monochromatic outfits and does not want matching tights. Her partner will be wearing a tuxedo.\",\n      \"about\": \"occasion\"\n    }\n  ],\n  \"still_unknown\": [\"weather\", \"movement\"]\n}\n```"
+   ]
+  },
+  {
+   "джерело": "автоживий-2b616664e04290b1429019ba16a8d76ae21a3ac6/ж1_оціни_образ_6б/VIDPOVIDI/обмін/00001.json",
+   "репліки": [
+    {
+     "хто": "вона",
+     "текст": "робочий день в офісі"
+    }
+   ],
+   "спроби": [
+    "```json\n{\n  \"reply\": \"Ти кажеш, у тебе сьогодні робочий день в офісі. Добре, записала.\",\n  \"need\": \"case\",\n  \"facts\": {\n    \"occasion\": {\n      \"value\": \"work\",\n      \"quote\": \"робочий день в офісі\",\n      \"derived\": true\n    }\n  },\n  \"story\": [\n    {\n      \"text\": \"She has a workday at the office.\",\n      \"about\": \"occasion\",\n      \"quote\": \"робочий день в офісі\"\n    }\n  ],\n  \"removed_by_hand\": [],\n  \"situation_so_far\": {\n    \"facts\": {},\n    \"stages\": [\n      {\n        \"place\": \"office\",\n        \"part_of_day\": null,\n        \"outdoors\": false,\n        \"quote\": \"\"\n      }\n    ],\n    \"refusals\": [],\n    \"named_items\": []\n  },\n  \"required_keys\": [\n    \"reply\",\n    \"need\"\n  ]\n}\n```",
+    "```json\n{\n  \"reply\": \"Ти кажеш, це робочий день в офісі. Я занотувала.\",\n  \"need\": \"case\",\n  \"facts\": {\n    \"occasion\": {\n      \"value\": \"work\",\n      \"quote\": \"робочий день в офісі\",\n      \"derived\": true\n    },\n    \"situation_so_far\": {},\n    \"stages\": [\n      {\n        \"part_of_day\": \"day\",\n        \"place\": {\n          \"value\": \"office\",\n          \"outdoors\": false\n        }\n      }\n    ],\n    \"refusals\": [],\n    \"still_unknown\": [\n      \"weather\",\n      \"movement\",\n      \"goal\"\n    ]\n  },\n  \"removed_by_hand\": []\n}\n```"
+   ]
+  },
+  {
+   "джерело": "автоживий-2b616664e04290b1429019ba16a8d76ae21a3ac6/ж1_палітра_й_образи_з_розмови/VIDPOVIDI/обмін/00001.json",
+   "репліки": [
+    {
+     "хто": "вона",
+     "текст": "Покажи мою палітру"
+    }
+   ],
+   "спроби": [
+    "```json\n{\n  \"reply\": \"Звісно, показую тобі твою палітру. Там «стиліст» обрано.\",\n  \"need\": \"none\",\n  \"facts\": {},\n  \"refusals\": [],\n  \"photos\": [],\n  \"story\": [\n    {\n      \"about\": \"named_items\",\n      \"quote\": \"Покажи мою палітру\"\n    }\n  ]\n}\n```",
+    "```json\n{\n  \"reply\": \"Твоя палітра — ось вона. Я можу її підлаштувати за настроєм, наприклад, зробити більш насиченою чи приглушеною. Подумай, як ти хочеш почуватися сьогодні\",\n  \"need\": \"none\",\n  \"tool\": {\n    \"name\": \"set_palette\",\n    \"args\": {\n      \"gamut\": \"\"\n    }\n  },\n  \"facts\": {},\n  \"stages\": [\n    {\n      \"place\": \"\",\n      \"outdoors\": false,\n      \"part_of_day\": \"\"\n    }\n  ],\n  \"refusals\": [],\n  \"situation_so_far\": {\n    \"facts\": {}\n  },\n  \"still_unknown\": [\"occasion\", \"weather\", \"movement\", \"goal\"],\n  \"conversation\": [\n    {\n      \"who\": \"her\",\n      \"text\": \"Покажи мою палітру\"\n    }\n  ],\n  \"retry\": {\n    \"field\": null,\n    \"reason\": null,\n    \"instruction\": null\n  },\n  \"refusal_codes\": {},\n  \"wishes\": []\n}\n```"
+   ]
+  },
+  {
+   "джерело": "автоживий-2b616664e04290b1429019ba16a8d76ae21a3ac6/ж1_палітра_й_образи_з_розмови/VIDPOVIDI/обмін/00003.json",
+   "репліки": [
+    {
+     "хто": "вона",
+     "текст": "Покажи мою палітру"
+    },
+    {
+     "хто": "стилістка",
+     "текст": "Не вийшло зрозуміти. Спробуй ще раз."
+    },
+    {
+     "хто": "вона",
+     "текст": "Хай основу обере стилістка, а гама буде приглушена"
+    }
+   ],
+   "спроби": [
+    "```json\n{\n  \"reply\": \"Добре, ти хочеш, щоб стилістка обрала основний колір твоєї палітри, а сама гамма була приглушеною. Я відмітила це.\",\n  \"need\": \"none\",\n  \"facts\": {\n    \"palette\": {\n      \"value\": \"stylist\",\n      \"quote\": \"Хай основу обере стилістка, а гама буде приглушена\",\n      \"derived\": true\n    }\n  },\n  \"refusals\": [],\n  \"situation_so_far\": {},\n  \"stages\": [\n    {\n      \"place\": {\n        \"value\": \"home\",\n        \"quote\": null,\n        \"derived\": false\n      },\n      \"outdoors\": false,\n      \"part_of_day\": {\n        \"value\": null,\n        \"quote\": null,\n        \"derived\": false\n      }\n    }\n  ],\n  \"named_items\": [],\n  \"refusal_codes\": {},\n  \"wishes\": [],\n  \"story\": [\n    {\n      \"text\": \"She wants the stylist to choose her base color and muted gamma.\",\n      \"about\": \"palette\",\n      \"quote\": \"Хай основу обере стилістка, а гама буде приглушена\"\n    }\n  ],\n  \"required_keys\": [\n    \"reply\",\n    \"need\"\n  ],\n  \"other_keys_optional\": true,\n  \"still_unknown\": [\"occasion\", \"weather\", \"movement\", \"goal\"],\n  \"conversation\": [\n    {\n      \"who\": \"her\",\n      \"text\": \"Покажи мою палітру\"\n    },\n    {\n      \"who\": \"stylist\",\n      \"text\": \"Не вийшло зрозуміти. Спробуй ще раз.\"\n    },\n    {\n      \"who\": \"her\",\n      \"text\": \"Хай основу обере стилістка, а гама буде приглушена\"\n    }\n  ]\n}\n```",
+    "```json\n{\n  \"reply\": \"Гаразд, стилістка збере палітру як «stylist», а гаму зробить приглушеною.\",\n  \"need\": \"none\",\n  \"facts\": {\n    \"palette\": {\n      \"value\": \"color_block\",\n      \"quote\": \"основу обере стилістка, а гама буде приглушена\",\n      \"derived\": true\n    }\n  },\n  \"stages\": [\n    {\n      \"place\": null,\n      \"outdoors\": null,\n      \"part_of_day\": null\n    }\n  ],\n  \"refusals\": [],\n  \"situation_so_far\": {\n    \"facts\": {},\n    \"story\": []\n  },\n  \"removed_by_hand\": []\n}\n```"
+   ]
+  },
+  {
+   "джерело": "автоживий-2b616664e04290b1429019ba16a8d76ae21a3ac6/ж1_палітра_й_образи_з_розмови/VIDPOVIDI/обмін/00005.json",
+   "репліки": [
+    {
+     "хто": "вона",
+     "текст": "Покажи мою палітру"
+    },
+    {
+     "хто": "стилістка",
+     "текст": "Не вийшло зрозуміти. Спробуй ще раз."
+    },
+    {
+     "хто": "вона",
+     "текст": "Хай основу обере стилістка, а гама буде приглушена"
+    },
+    {
+     "хто": "стилістка",
+     "текст": "Не вийшло зрозуміти. Спробуй ще раз."
+    },
+    {
+     "хто": "вона",
+     "текст": "Покажи мої збережені образи"
+    }
+   ],
+   "спроби": [
+    "```json\n{\n  \"reply\": \"Гаразд, ти сказала «покажи мою палітру» та «хай основу обере стилістка, а гама буде приглушена». Зрозуміла: ти хочеш бачити свою палітру, і щоб основа кольорів була обрана мною, а сама палітра — у більш стриманих тонах.\",\n  \"need\": \"none\",\n  \"facts\": {\n    \"named_items\": [\n      {\n        \"type\": \"palette\",\n        \"name\": \"приглушена\",\n        \"shop\": \"stylist\",\n        \"quote\": \"хай основу обере стилістка, а гама буде приглушена\",\n        \"derived\": true\n      }\n    ]\n  },\n  \"refusals\": [],\n  \"stages\": [\n    {\n      \"place\": {\n        \"value\": \"\",\n        \"quote\": \"ти сказала «покажи мою палітру» та «хай основу обере стилістка, а гама буде приглушена».\",\n        \"derived\": true\n      },\n      \"part_of_day\": {\n        \"value\": \"\",\n        \"quote\": \"ти не сказала.\",\n        \"derived\": true\n      }\n    }\n  ],\n  \"story\": [\n    {\n      \"text\": \"She wants to see her saved looks and set the palette with a muted color gamut, leaving it for me to choose the base colors.\",\n      \"about\": \"wishes\",\n      \"quote\": \"\"Хай основу обере стилістка, а гама буде приглушена\"\"\n    }\n  ],\n  \"situation_so_far\": {\n    \"facts\": {},\n    \"removed_by_hand\": []\n  },\n  \"photos\": [],\n  \"still_unknown\": [ \"occasion\", \"weather\", \"movement\", \"goal\" ]\n}\n```",
+    "```json\n{\n  \"reply\": \"Добре, я показую збережені образи. Гама буде приглушена, а основу обере стилістка.\",\n  \"need\": \"none\",\n  \"tool\": {\n    \"name\": \"looks\",\n    \"args\": {}\n  },\n  \"facts\": {},\n  \"stages\": [\n    {\n      \"place\": \"restaurant_casual\",\n      \"outdoors\": false,\n      \"part_of_day\": \"evening\",\n      \"quote\": \"Вечеря в ресторані · запис стенда 2 · Вечеря в ресторані · запис стенда 1\"\n    }\n  ],\n  \"refusals\": [],\n  \"situation_so_far\": {\n    \"facts\": {},\n    \"quotes\": {}\n  },\n  \"story\": [\n    {\n      \"text\": \"She is going to an evening dinner at a casual restaurant and wants the stylist to pick her palette with the base being chosen by the stylist.\",\n      \"about\": \"still_unknown\",\n      \"quote\": \"Покажи мою палітру\"\n    }\n  ],\n  \"required_keys\": [\n    \"reply\"\n  ],\n  \"other_keys_optional\": true\n}\n```"
+   ]
+  },
+  {
+   "джерело": "автоживий-2b616664e04290b1429019ba16a8d76ae21a3ac6/ж1_палітра_й_образи_з_розмови/VIDPOVIDI/обмін/00007.json",
+   "репліки": [
+    {
+     "хто": "вона",
+     "текст": "Покажи мою палітру"
+    },
+    {
+     "хто": "стилістка",
+     "текст": "Не вийшло зрозуміти. Спробуй ще раз."
+    },
+    {
+     "хто": "вона",
+     "текст": "Хай основу обере стилістка, а гама буде приглушена"
+    },
+    {
+     "хто": "стилістка",
+     "текст": "Не вийшло зрозуміти. Спробуй ще раз."
+    },
+    {
+     "хто": "вона",
+     "текст": "Покажи мої збережені образи"
+    },
+    {
+     "хто": "стилістка",
+     "текст": "Не вийшло зрозуміти. Спробуй ще раз."
+    },
+    {
+     "хто": "вона",
+     "текст": "Відкрий останній"
+    }
+   ],
+   "спроби": [
+    "```json\n{\n  \"reply\": \"Я не змогла розпізнати, що ти сказала про палітру та образи. Будь ласка, повтори свої слова.\",\n  \"need\": \"none\",\n  \"facts\": {},\n  \"stages\": [],\n  \"refusals\": [],\n  \"situation_so_far\": {\n    \"facts\": {}\n  },\n  \"other_keys_optional\": true,\n  \"required_keys\": [\n    \"reply\",\n    \"need\"\n  ]\n}\n```",
+    "```json\n{\n  \"reply\": \"Не вийшло зрозуміти, будь ласка, спробуй ще раз.\",\n  \"need\": \"none\",\n  \"tool\": null,\n  \"facts\": {},\n  \"stages\": [],\n  \"refusals\": [],\n  \"situation_so_far\": {\n    \"story\": [\n      {\n        \"text\": \"Вона просить показати її збережені образи\",\n        \"about\": \"tool\",\n        \"quote\": \"Покажи мої збережені образи\"\n      },\n      {\n        \"text\": \"Вона попросила відкрити останній\",\n        \"about\": \"tool\",\n        \"quote\": \"Відкрий останній\"\n      }\n    ],\n    \"required_keys\": [\n      \"reply\"\n    ]\n  },\n  \"still_unknown\": [\"occasion\", \"weather\", \"movement\", \"goal\"]\n}\n```"
+   ]
+  },
+  {
+   "джерело": "автоживий-2b616664e04290b1429019ba16a8d76ae21a3ac6/ж1_пара_лінія_ноги/VIDPOVIDI/обмін/00001.json",
+   "репліки": [
+    {
+     "хто": "вона",
+     "текст": "На каву з подругою о 20:00. Склади образ саме із сірої сукні міді VMMA та коричневих велюрових черевиків Giardini"
+    }
+   ],
+   "спроби": [
+    "```json\n{\n  \"reply\": \"Ти йдеш на каву до двадцятої з подругою, маєш сіру сукню-міді від VMMA і хочеш носити з нею коричневі велюрові черевики Giardini.\",\n  \"need\": \"item\",\n  \"question\": \"На каву з подругою о 20:00. Склади образ саме із сірої сукні міді VMMA та коричневих велюрових черевиків Giardini\",\n  \"tool\": {\n    \"name\": \"find_item\",\n    \"args\": {\n      \"item_type\": \"dress\",\n      \"colour\": \"\",\n      \"length\": \"midi\",\n      \"cut\": \"a-line, fitted, straight\",\n      \"pattern\": \"solid\",\n      \"texture\": \"velour, suede\",\n      \"shine\": \"matte\"\n    }\n  },\n  \"facts\": {\n    \"occasion\": {\n      \"value\": \"social\",\n      \"quote\": \"каву з подругою\",\n      \"derived\": true\n    },\n    \"part_of_day\": {\n      \"value\": \"evening\",\n      \"quote\": \"20:00\",\n      \"derived\": false\n    },\n    \"named_items\": [\n      {\n        \"type\": \"dress_generic\",\n        \"name\": \"сіра сукня міді VMMA\",\n        \"shop\": \"VMMA\",\n        \"colour\": \"\",\n        \"fabric\": \"\",\n        \"hers\": \"no\",\n        \"quote\": \"На каву з подругою о 20:00. Склади образ саме із сірої сукні міді VMMA та коричневих велюрових черевиків Giardini\"\n      },\n      {\n        \"type\": \"ankle_boots\",\n        \"name\": \"коричневі велюрові черевики Giardini\",\n        \"shop\": \"Giardini\",\n        \"colour\": \"brown\",\n        \"fabric\": \"velour\",\n        \"hers\": \"no\",\n        \"quote\": \"На каву з подругою о 20:00. Склади образ саме із сірої сукні міді VMMA та коричневих велюрових черевиків Giardini\"\n      }\n    ],\n    \"formality\": {\n      \"value\": \"neat\",\n      \"quote\": null,\n      \"derived\": true\n    },\n    \"movement\": {\n      \"value\": \"sit\",\n      \"quote\": null,\n      \"derived\": false\n    }\n  },\n  \"stages\": [\n    {\n      \"place\": \"cafe\",\n      \"outdoors\": \"false\",\n      \"part_of_day\": \"evening\",\n      \"quote\": \"На каву з подругою о 20:00.\"\n    }\n  ],\n  \"refusals\": [],\n  \"situation_so_far\": {\n    \"occasion\": null,\n    \"formality\": null,\n    \"part_of_day\": null,\n    \"movement\": null,\n    \"surface\": null,\n    \"duration_h\": null,\n    \"walk_min\": null,\n    \"temperature_c\": null,\n    \"weather_band\": null,\n    \"precipitation\": null,\n    \"goal\": null,\n    \"named_items\": [],\n    \"refusals\": []\n  },\n  \"still_unknown\": [\n    \"occasion\",\n    \"weather\",\n    \"movement\",\n    \"goal\"\n  ],\n  \"story\": [\n    {\n      \"text\": \"She is meeting a friend for coffee at 8pm and wants to use her grey midi dress by VMMA with brown velour boots by Giardini.\",\n      \"about\": \"facts\"\n    }\n  ]\n}\n```",
+    "```json\n{\n  \"reply\": \"Зрозуміла, у тебе запланована зустріч з подругою о 20:00. Запишимо це як «побачення в кафе», формальність — неформальна, і ти хочеш образ саме з сірою міді-сукнею VMMA та коричневими велюровими черевиками Giardini.\",\n  \"need\": \"case\",\n  \"story\": [\n    {\n      \"text\": \"Ввечері у подруги в кафе, о 20:00, хоче сіру сукню-міді VMMA і коричневі велюрові черевики Giardini.\",\n      \"about\": \"facts\",\n      \"quote\": \"На каву з подругою о 20:00. Склади образ саме із сірої сукні міді VMMA та коричневих велюрових черевиків Giardini.\"\n    }\n  ],\n  \"facts\": {\n    \"occasion\": {\n      \"value\": \"date\",\n      \"quote\": \"На каву з подругою о 20:00.\",\n      \"derived\": true\n    },\n    \"time\": {\n      \"part_of_day\": \"evening\",\n      \"duration_h\": 1,\n      \"quote\": \"о 20:00\",\n      \"her_words\": \"о 20:00\",\n      \"derived\": true\n    },\n    \"named_items\": [\n      {\n        \"type\": \"dress_generic\",\n        \"name\": \"сіра сукня міді VMMA\",\n        \"shop\": \"VMMA\",\n        \"colour\": \"graphite\",\n        \"fabric\": \"velvet\",\n        \"hers\": \"no\",\n        \"quote\": \"саме із сірої сукні міді VMMA та коричневих велюрових черевиків Giardini.\"\n      },\n      {\n        \"type\": \"ankle_boots\",\n        \"name\": \"коричневі велюрові черевики Giardini\",\n        \"shop\": \"Giardini\",\n        \"colour\": \"brown\",\n        \"fabric\": \"velvet\",\n        \"hers\": \"no\",\n        \"quote\": \"саме із сірої сукні міді VMMA та коричневих велюрових черевиків Giardini.\"\n      }\n    ],\n    \"formality\": {\n      \"value\": \"everyday\",\n      \"quote\": \"На каву з подругою о 20:00.\",\n      \"derived\": true\n    },\n    \"movement\":{\n        \"value\":\"sit\",\n        \"quote\":\"на каву\",\n        \"her_words\":\"каву\"\n    }\n\n  },\n  \"stages\": [\n    {\n      \"place\": \"cafe\",\n      \"part_of_day\": \"evening\",\n      \"outdoors\": false,\n      \"quote\": \"На каву з подругою о 20:00.\"\n    }\n  ],\n  \"situation_so_far\": {\n    \"facts\": {\n      \"occasion\": {\n        \"value\": \"date\",\n        \"quote\": \"На каву з подругою о 20:00.\",\n        \"derived\": true\n      },\n      \"time\": {\n        \"part_of_day\": \"evening\",\n        \"duration_h\": 1,\n        \"quote\": \"о 20:00\",\n        \"her_words\": \"о 20:00\",\n        \"derived\": true\n      },\n      \"named_items\": [\n        {\n          \"type\": \"dress_generic\",\n          \"name\": \"сіра сукня міді VMMA\",\n          \"shop\": \"VMMA\",\n          \"colour\": \"graphite\",\n          \"fabric\": \"velvet\",\n          \"hers\": \"no\",\n          \"quote\": \"саме із сірої сукні міді VMMA та коричневих велюрових черевиків Giardini.\"\n        },\n        {\n          \"type\": \"ankle_boots\",\n          \"name\": \"коричневі велюрові черевики Giardini\",\n          \"shop\": \"Giardini\",\n          \"colour\": \"brown\",\n          \"fabric\": \"velvet\",\n          \"hers\": \"no\",\n          \"quote\": \"саме із сірої сукні міді VMMA та коричневих велюрових черевиків Giardini.\"\n        }\n      ],\n      \"formality\": {\n        \"value\": \"everyday\",\n        \"quote\": \"На каву з подругою о 20:00.\",\n        \"derived\": true\n      },\n       \"movement\":{\n            \"value\":\"sit\",\n            \"quote\":\"на каву\",\n            \"her_words\":\"каву\"\n        }\n\n    },\n    \"refusals\": [],\n    \"wishes\": [],\n    \"situation_so_far\": {},\n    \"removed_by_hand\": []\n  }\n}\n```"
+   ]
+  },
+  {
+   "джерело": "автоживий-2b616664e04290b1429019ba16a8d76ae21a3ac6/ж1_робота_дощ_замша/VIDPOVIDI/обмін/00001.json",
+   "репліки": [
+    {
+     "хто": "вона",
+     "текст": "на роботу пішки, увесь день дощ, взуття — замшеві чоботи"
+    }
+   ],
+   "спроби": [
+    "```json\n{\n  \"reply\": \"Ти йдеш на роботу сьогодні, пішки і цілий день буде дощик. Збираєшся носити свої замшеві черевички.\",\n  \"need\": \"case\",\n  \"facts\": {\n    \"formality\": {\n      \"value\": \"neat\",\n      \"quote\": \"\",\n      \"derived\": true\n    },\n    \"weather_band\": {\n      \"value\": \"cool\",\n      \"quote\": \"весь день дощ\",\n      \"derived\": false\n    },\n    \"movement\": {\n      \"value\": \"walk\",\n      \"quote\": \"на роботу пішки\",\n      \"derived\": false\n    },\n    \"named_items\": [\n      {\n        \"type\": \"ankle_boots\",\n        \"name\": \"\",\n        \"shop\": \"\",\n        \"colour\": \"\",\n        \"fabric\": \"suede\",\n        \"hers\": \"yes\",\n        \"quote\": \"замшеві чоботи\"\n      }\n    ],\n    \"situation_so_far\": {\n      \"facts\": {\n        \"weather_band\": {\n          \"value\": \"cool\",\n          \"source\": \"hand\"\n        }\n      },\n      \"removed_by_hand\": [],\n      \"refusals\": []\n    }\n  },\n  \"stages\": [\n    {\n      \"place\": \"office\",\n      \"part_of_day\": \"day\",\n      \"outdoors\": false,\n      \"quote\": \"\"\n    }\n  ],\n  \"refusals\": [],\n  \"story\": [\n    {\n      \"text\": \"She's going to work on foot in the rain and will be wearing her suede ankle boots.\",\n      \"about\": \"named_items\",\n      \"quote\": \"\"\n    }\n  ],\n  \"still_unknown\": [\"occasion\", \"goal\"]\n}\n```",
+    "```json\n{\n  \"reply\": \"Ти йдеш на роботу пішки в дощ, а хочеш носити замшеві чоботи. Це звучить добре.\",\n  \"need\": \"case\",\n  \"facts\": {\n    \"movement\": {\n      \"value\": \"walk\",\n      \"quote\": \"пішки\",\n      \"derived\": true\n    },\n    \"weather_band\": {\n      \"value\": \"rain\",\n      \"source\": \"hand\"\n    }\n  },\n  \"situations_so_far\": {\n    \"facts\": {\n      \"precipitation\": {\n        \"value\": \"rain\",\n        \"quote\": \"дощ\",\n        \"derived\": true\n      },\n      \"weather_band\": {\n        \"value\": \"cool\",\n        \"quote\": \"в дощ\",\n        \"source\": \"hand\",\n        \"removed_by_hand\": [\"situation_so_far.facts.weather_band\"]\n      }\n    },\n    \"still_unknown\": [\n      \"occasion\",\n      \"movement\",\n      \"goal\"\n    ]\n  },\n  \"story\": [\n    {\n      \"text\": \"She walks to work in the rain and wants to wear suede boots.\",\n      \"about\": \"named_items.0.name\",\n      \"quote\": \"замшеві чоботи\"\n    }\n  ],\n  \"refusals\": []\n}\n```"
+   ]
+  },
+  {
+   "джерело": "автоживий-2b616664e04290b1429019ba16a8d76ae21a3ac6/ж2_новорічна_мороз/VIDPOVIDI/обмін/00001.json",
+   "репліки": [
+    {
+     "хто": "вона",
+     "текст": "Новорічна вечірка в ресторані, надворі мороз"
+    }
+   ],
+   "спроби": [
+    "```json\n{\n  \"reply\": \"Ти сказала, що йдеш на новорічну вечірку в ресторані і сьогодні морозна погода.\",\n  \"need\": \"case\",\n  \"facts\": {\n    \"occasion\": {\n      \"value\": \"celebration\",\n      \"quote\": \"Новорічна вечірка\",\n      \"derived\": true\n    },\n    \"month\": {\"value\": \"december\", \"quote\": \"новорічний\", \"derived\": true},\n    \"weather_band\": {\n      \"value\": \"frost\",\n      \"quote\": \"мороз\",\n      \"derived\": true\n    }\n  },\n  \"stages\": [{\"place\": {\"enum\": [\"restaurant_upscale\"], \"outdoors\": false, \"part_of_day\": {\"enum\": [\"evening\"}}}]\n}\n```",
+    "```json\n{\n  \"reply\": \"Ти кажеш, це новорічна вечірка в ресторані й надворі мороз. Отже, буде формальна подія з похолоданням.\",\n  \"need\": \"case\",\n  \"facts\": {\n    \"occasion\": {\n      \"value\": \"celebration\",\n      \"quote\": \"Новорічна вечірка в ресторані\",\n      \"derived\": true\n    },\n    \"weather_band\": {\n      \"value\": \"frost\",\n      \"quote\": \"надворі мороз\",\n      \"derived\": false\n    }\n  },\n  \"stages\": [\n    {\n      \"place\": \"restaurant_upscale\",\n      \"outdoors\": true,\n      \"part_of_day\": \"evening\"\n    }\n  ],\n  \"refusals\": [],\n  \"story\": [\n    {\n      \"text\": \"She's going to a formal celebration at a restaurant on New Year's Eve in cold weather.\",\n      \"about\": \"facts\",\n      \"quote\": \"Новорічна вечірка в ресторані, надворі мороз\"\n    }\n  ],\n  \"situation_so_far\": {\n    \"facts\": {}\n  },\n  \"removed_by_hand\": []\n}\n```"
+   ]
+  },
+  {
+   "джерело": "автоживий-2b616664e04290b1429019ba16a8d76ae21a3ac6/ж2_різдвяна_вечеря/VIDPOVIDI/обмін/00001.json",
+   "репліки": [
+    {
+     "хто": "вона",
+     "текст": "Різдвяна вечеря в ресторані, надворі холодно"
+    }
+   ],
+   "спроби": [
+    "```json\n{\n  \"reply\": \"Ти збираєшся на різдвяну вечерю в ресторані і кажеш, що надворі холодно. Так розумію: це святкова подія ввечері.\",\n  \"need\": \"case\",\n  \"facts\": {\n    \"occasion\": {\n      \"value\": \"celebration\",\n      \"quote\": \"Різдвяна вечеря\",\n      \"derived\": true\n    },\n    \"month\": {\n      \"value\": \"december\",\n      \"quote\": \"різдвяна\",\n      \"her_words\": true,\n      \"source\": \"conversation:0\"\n    },\n    \"weather_band\": {\n      \"value\": \"cold\",\n      \"quote\": \"холодно\",\n      \"derived\": true\n    }\n  },\n  \"stages\": [\n    {\n      \"place\": {\n        \"enum\": \"restaurant_upscale\"\n      },\n      \"outdoors\": \"false\",\n      \"part_of_day\": {\n        \"enum\": \"evening\"\n      }\n    }\n  ],\n  \"refusals\": [],\n  \"situation_so_far\": {},\n  \"still_unknown\": [\n    \"formality\",\n    \"role\",\n    \"movement\",\n    \"goal\",\n    \"goal_extra\",\n    \"temperature_c\"\n  ]\n}\n```",
+    "```json\n{\n  \"reply\": \"Ти кажеш, це різдвяна вечеря в ресторані, і на вулиці холодно.\",\n  \"need\": \"case\",\n  \"facts\": {\n    \"occasion\": {\n      \"value\": \"celebration\",\n      \"quote\": \"Різдвяна вечеря\",\n      \"derived\": true\n    },\n    \"month\": {\n      \"value\": \"december\",\n      \"quote\": \"Різдвяний\",\n      \"derived\": false\n    },\n    \"weather_band\": {\n      \"value\": \"cold\",\n      \"quote\": \"холодно\",\n      \"derived\": false\n    }\n  },\n  \"stages\": [\n    {\n      \"place\": \"restaurant_upscale\",\n      \"part_of_day\": \"evening\",\n      \"outdoors\": false,\n      \"quote\": null\n    }\n  ],\n  \"refusals\": [],\n  \"situation_so_far\": {\n    \"facts\": {},\n    \"stages\": [\n      {\n        \"place\": \"restaurant_upscale\",\n        \"part_of_day\": \"evening\",\n        \"outdoors\": false,\n        \"quote\": null\n      }\n    ],\n    \"refusals\": []\n  },\n  \"still_unknown\": [\n    \"formality\",\n    \"movement\",\n    \"goal\",\n    \"named_items\"\n  ]\n}\n```"
+   ]
+  },
+  {
+   "джерело": "автоживий-2b616664e04290b1429019ba16a8d76ae21a3ac6/ж3_вечеря_колеги_рука/VIDPOVIDI/обмін/00001.json",
+   "репліки": [
+    {
+     "хто": "вона",
+     "текст": "у п'ятницю вечеря з колегами в ресторані, плюс три й дощ, їду на таксі, без підборів"
+    }
+   ],
+   "спроби": [
+    "```json\n{\n  \"reply\": \"Ти кажеш, у пʼятницю вечірня вечеря з колегами в ресторані. Температура десь +3 градуси і буде дощ. На таксі поїдеш і без підборів.\",\n  \"need\": \"case\",\n  \"facts\": {\n    \"occasion\": {\n      \"value\": \"celebration\",\n      \"quote\": \"вечеря з колегами в ресторані\",\n      \"derived\": true\n    },\n    \"weekday\": {\n      \"value\": \"today\",\n      \"quote\": \"у пʼятницю\",\n      \"derived\": true\n    },\n    \"temperature_c\": {\n      \"value\": 3,\n      \"quote\": \"+3 градуси\",\n      \"derived\": true\n    },\n    \"weather_band\": {\n      \"value\": \"frost\",\n      \"quote\": \"+3 градуси\",\n      \"derived\": true\n    },\n    \"precipitation\": {\n      \"value\": \"possible_rain\",\n      \"quote\": \"і буде дощ\",\n      \"derived\": true\n    },\n    \"movement\": {\n      \"value\": \"sit\",\n      \"quote\": \"їду на таксі\",\n      \"derived\": true\n    },\n    \"formality\": {\n      \"value\": \"smart\",\n      \"quote\": \"\",\n      \"derived\": false\n    }\n  },\n  \"stages\": [\n    {\n      \"place\": {\n        \"enum\": \"restaurant_upscale\",\n        \"part_of_day\": \"evening\",\n        \"outdoors\": false,\n        \"quote\": \"\"\n      }\n    }\n  ],\n  \"refusals\": [],\n  \"story\": [\n    {\n      \"text\": \"On Friday evening she is having dinner with colleagues at an upscale restaurant. It's about +3 degrees and raining. She will arrive by taxi and wants to wear non-heeled shoes.\",\n      \"about\": \"facts\",\n      \"quote\": \"\"\n    }\n  ]\n}\n```",
+    "```json\n{\n  \"reply\": \"Ти кажеш, у п’ятницю ввечері буде вечеря з колегами в ресторані. Там +3 градуси і дощ, ти їдеш на таксі, а підбори тобі не зручні.\",\n  \"need\": \"case\",\n  \"facts\": {\n    \"occasion\": {\n      \"value\": \"celebration\",\n      \"quote\": \"вечеря з колегами в ресторані\",\n      \"derived\": true\n    },\n    \"month\": {\n      \"value\": \"october\",\n      \"quote\": null,\n      \"derived\": false\n    },\n    \"weekday\": {\n      \"value\": \"friday\",\n      \"quote\": \"у п’ятницю\",\n      \"derived\": true\n    },\n    \"weather_band\": {\n      \"value\": \"frost\",\n      \"quote\": \"+3 градуси\",\n      \"derived\": false\n    },\n    \"precipitation\": {\n      \"value\": \"rain\",\n      \"quote\": \"дощ\",\n      \"derived\": true\n    },\n    \"movement\": {\n      \"value\": \"sit\",\n      \"quote\": \"їду на таксі\",\n      \"derived\": true\n    },\n    \"formality\": {\n      \"value\": \"smart\",\n      \"quote\": null,\n      \"derived\": false\n    }\n  },\n  \"stages\": [\n    {\n      \"place\": \"restaurant_upscale\",\n      \"outdoors\": false,\n      \"part_of_day\": \"evening\"\n    }\n  ],\n  \"refusals\": [\n    {\n      \"kind\": \"feature\",\n      \"value\": \"heels\",\n      \"quote\": \"без підборів\"\n    }\n  ],\n  \"situation_so_far\": {\n    \"facts\": {},\n    \"stages\": []\n  },\n  \"removed_by_hand\": [],\n  \"story\": [\n    {\n      \"text\": \"On Friday evening, she's having a dinner with colleagues at an upscale restaurant. There will be three degrees Celsius and rain, so she is taking a taxi since wearing heels won't be comfortable.\",\n      \"about\": \"facts\",\n      \"quote\": null\n    }\n  ]\n}\n```"
+   ]
+  },
+  {
+   "джерело": "автоживий-2b616664e04290b1429019ba16a8d76ae21a3ac6/ж3_зима/VIDPOVIDI/обмін/00001.json",
+   "репліки": [
+    {
+     "хто": "вона",
+     "текст": "на вулиці мінус десять і сніг, йду на роботу пішки 20 хвилин"
+    }
+   ],
+   "спроби": [
+    "```json\n{\n  \"reply\": \"Ти кажеш, зараз глибокий мороз —10°C зі снігом. Ідеш на роботу пішки приблизно двадцять хвилин.\",\n  \"need\": \"case\",\n  \"facts\": {\n    \"temperature_c\": {\"value\": -10, \"quote\": \"-мінус десять\", \"derived\": true},\n    \"precipitation\": {\"value\": \"snow\", \"quote\": \"зі снігом\", \"derived\": true},\n    \"weather_band\": {\"value\": \"deep_frost\", \"quote\": \"-мінус десять і сніг\", \"derived\": true},\n    \"duration_h\": {\"value\": 0, \"quote\": \"20 хвилин\", \"walk_min\": 20, \"derived\": true},\n    \"movement\": {\"value\": \"walk\", \"quote\": \"йду на роботу пішки\", \"derived\": true},\n    \"occasion\": {\"value\": \"work\", \"quote\": \"на роботу\", \"derived\": true}\n  },\n  \"stages\": [\n    {\n      \"place\": {\n        \"enum\": [\"everyday\"]\n      },\n      \"outdoors\": \"true\",\n      \"part_of_day\": {\"enum\": [\"morning\"]},\n      \"quote\": \"на роботу пішки\"\n    }\n  ],\n  \"refusals\": [],\n  \"still_unknown\": [\n    \"formality\",\n    \"surface\",\n    \"goal\",\n    \"goal_extra\",\n    \"goal_zones\",\n    \"palette\",\n    \"intent\",\n    \"stages\"\n  ]\n}\n```",
+    "```json\n{\n  \"reply\": \"Ти кажеш, на вулиці -10 градусів і сніг, а ти йдеш на роботу пішки 20 хвилин.\",\n  \"need\": \"case\",\n  \"facts\": {\n    \"weather_band\": {\n      \"value\": \"deep_frost\",\n      \"quote\": \"на вулиці мінус десять\",\n      \"derived\": true\n    },\n    \"temperature_c\": {\n      \"value\": -10,\n      \"quote\": \"мінус десять\",\n      \"derived\": true\n    },\n    \"precipitation\": {\n      \"value\": \"snow\",\n      \"quote\": \"і сніг\",\n      \"derived\": true\n    },\n    \"formality\": {\n      \"value\": \"everyday\",\n      \"quote\": \"йду на роботу\",\n      \"derived\": true\n    },\n    \"duration_h\": {\n      \"value\": 0,\n      \"quote\": \"20 хвилин\",\n      \"derived\": true\n    },\n    \"walk_min\": {\n      \"value\": 20,\n      \"quote\": \"20 хвилин\",\n      \"derived\": true\n    },\n    \"movement\": {\n      \"value\": \"stand\",\n      \"quote\": \"йду на роботу пішки\",\n      \"derived\": true\n    }\n  },\n  \"stages\": [\n    {\n      \"place\": {\n        \"enum\": \"work\"\n      },\n      \"outdoors\": \"true\",\n      \"part_of_day\": {\n        \"enum\": \"morning\"\n      }\n    }\n  ],\n  \"refusals\": [],\n  \"situation_so_far\": {\n    \"facts\": {},\n    \"stages\": [\n      {\n        \"place\": \"work\",\n        \"outdoors\": true,\n        \"part_of_day\": \"morning\"\n      }\n    ],\n    \"refusals\": []\n  },\n  \"removed_by_hand\": [],\n  \"still_unknown\": [\n    \"occasion\",\n    \"weather\",\n    \"movement\",\n    \"goal\"\n  ]\n}\n```"
+   ]
+  },
+  {
+   "джерело": "автоживий-2b616664e04290b1429019ba16a8d76ae21a3ac6/ж3_мороз_зміна_з_чату/VIDPOVIDI/обмін/00001.json",
+   "репліки": [
+    {
+     "хто": "вона",
+     "текст": "на роботу в офіс, йду пішки 20 хвилин, надворі мінус вісім і сніг"
+    }
+   ],
+   "спроби": [
+    "```json\n{\n  \"reply\": \"Ти сказала, що завтра маєш працювати в офісі. Йдеш туди по тротуару двадцять хвилин у глибокий мороз з дощем чи снігом.\",\n  \"need\": \"case\",\n  \"facts\": {\n    \"occasion\": {\n      \"value\": \"work_office\",\n      \"quote\": \"на роботу в офіс\",\n      \"derived\": true\n    },\n    \"movement\": {\n      \"value\": \"walk\",\n      \"quote\": \"йду пішки 20 хвилин\",\n      \"derived\": true\n    },\n    \"weather_band\": {\n      \"value\": \"deep_frost\",\n      \"quote\": \"мінус вісім\",\n      \"derived\": true\n    },\n    \"temperature_c\": {\n      \"value\": -8,\n      \"quote\": \"мінус вісім\",\n      \"derived\": true\n    },\n    \"precipitation\": {\n      \"value\": \"snow\",\n      \"quote\": \"сніг\",\n      \"derived\": true\n    }\n  },\n  \"stages\": [\n    {\n      \"place\": \"office_corporate\",\n      \"outdoors\": false,\n      \"part_of_day\": \"evening\"\n    }\n  ],\n  \"refusals\": [],\n  \"situation_so_far\": {},\n  \"still_unknown\": [ \"role\", \"movement\", \"goal\", \"formality\" ],\n  \"story\": [\n    {\n      \"text\": \"She is going to work in a corporate office on foot for 20 minutes, there's deep frost (-8C) with snow outside.\",\n      \"about\": \"facts\",\n      \"quote\": \"на роботу в офіс, йду пішки 20 хвилин, надворі мінус вісім і сніг\"\n    }\n  ],\n  \"required_keys\": [\n    \"reply\"\n  ]\n}\n```",
+    "```json\n{\n  \"reply\": \"Ти йдеш на роботу в офіс, добираєшся пішки близько двадцяти хвилин. На вулиці зараз глибокий мороз — мінус вісім і сніг.\",\n  \"need\": \"case\",\n  \"facts\": {\n    \"occasion\": {\n      \"value\": \"work\",\n      \"quote\": \"на роботу в офіс\",\n      \"derived\": true\n    },\n    \"movement\": {\n      \"value\": \"walk_a_lot\",\n      \"quote\": \"20 хвилин\",\n      \"derived\": true\n    },\n    \"weather_band\": {\n      \"value\": \"deep_frost\",\n      \"quote\": \"мінус вісім і сніг\",\n      \"derived\": true\n    },\n    \"precipitation\": {\n      \"value\": \"snow\",\n      \"quote\": \"сніг\",\n      \"derived\": true\n    }\n  },\n  \"refusals\": [],\n  \"stages\": [\n    {\n      \"place\": {\n        \"enum\": \"office\"\n      },\n      \"outdoors\": true,\n      \"part_of_day\": {\n        \"enum\": \"morning\"\n      }\n    }\n  ],\n  \"situation_so_far\": {},\n  \"story\": [\n    {\n      \"text\": \"She is going to the office on foot in deep frost.\",\n      \"about\": \"facts\",\n      \"quote\": \"на роботу в офіс, йду пішки 20 хвилин, надворі мінус вісім і сніг\"\n    }\n  ],\n  \"still_unknown\": [\"formality\"]\n}\n```"
+   ]
+  },
+  {
+   "джерело": "автоживий-2b616664e04290b1429019ba16a8d76ae21a3ac6/ж3_прогулянка_кофта/VIDPOVIDI/обмін/00001.json",
+   "репліки": [
+    {
+     "хто": "вона",
+     "текст": "Хочу затишний образ на прогулянку: кофта з вовни і щось тепле"
+    }
+   ],
+   "спроби": [
+    "```json\n{\n  \"reply\": \"Ти хочеш затишний лук для прогулянки, де буде светр або кофта з шерсті та ще якийсь теплий елемент. Це про гуляти.\",\n  \"need\": \"case\",\n  \"facts\": {\n    \"occasion\": {\n      \"value\": \"walk\",\n      \"quote\": \"затишний образ на прогулянку\",\n      \"derived\": true\n    },\n    \"stages\": [\n      {\n        \"place\": \"park\",\n        \"part_of_day\": \"evening\",\n        \"quote\": \"на прогулянку: кофта з вовни і щось тепле\",\n        \"outdoors\": true\n      }\n    ],\n    \"item_type\": [\n      {\n        \"value\": \"knitwear\",\n        \"quote\": \"кофта з шерсті\"\n      },\n      {\n        \"value\": \"top_garment\",\n        \"quote\": \"щось тепле\"\n      }\n    ],\n    \"fabric\": {\n      \"value\": \"wool\",\n      \"quote\": \"светр або кофта з шерсті\"\n    },\n    \"goal_extra\": [\n      {\n        \"value\": \"comfort\",\n        \"derived\": true\n      }\n    ]\n  },\n  \"still_unknown\": [\"weather\", \"movement\", \"goal\"]\n}\n```",
+    "```json\n{\n  \"reply\": \"Ти хочеш затишний образ на прогулянку, з вовняною кофтою і чимось теплим. Записала – ти плануєш бути одягнена у повсякденному стилі (everyday), але конкретного місця зустрічі ще не назвала. Хочеш розказати?\",\n  \"need\": \"case\",\n  \"facts\": {\n    \"occasion\": {\n      \"value\": \"walk\",\n      \"quote\": \"прогулянку\",\n      \"derived\": true\n    },\n    \"wishes\": [\n      {\n        \"type\": \"item_type\",\n        \"name\": \"кофта\",\n        \"quote\": \"кофта з вовни\"\n      }\n    ]\n  },\n  \"situations_so_far\": {\n    \"facts\": {\n      \"occasion\": {\n        \"value\": \"walk\",\n        \"quote\": \"прогулянку\",\n        \"derived\": true\n      },\n      \"wishes\": [\n        {\n          \"type\": \"item_type\",\n          \"name\": \"кофта\",\n          \"quote\": \"кофта з вовни\"\n        }\n      ]\n    },\n    \"removed_by_hand\": []\n  },\n  \"still_unknown\": [\"month\", \"weekday\", \"weather\", \"movement\", \"goal\"],\n  \"story\": [\n    {\n      \"text\": \"She wants a cozy outfit for a walk, with a wool sweater and something warm.\",\n      \"about\": \"wishes\"\n    }\n  ]\n}\n```"
+   ]
+  },
+  {
+   "джерело": "автоживий-2b616664e04290b1429019ba16a8d76ae21a3ac6/ж3_театр_тріада/VIDPOVIDI/обмін/00001.json",
+   "репліки": [
+    {
+     "хто": "вона",
+     "текст": "вечір у театрі, вистава о 19:00"
+    }
+   ],
+   "спроби": [
+    "```json\n{\n  \"reply\": \"Ти збираєшся до театру на вечірню виставу. Цікаво! Зрозуміла.\",\n  \"need\": \"case\",\n  \"facts\": {\n    \"occasion\": {\n      \"value\": \"theatre\",\n      \"quote\": \"вечір у театрі, вистава о 19:00\",\n      \"derived\": true\n    },\n    \"part_of_day\": {\n      \"value\": \"evening\",\n      \"quote\": \"вистава о 19:00\",\n      \"her_words\": true\n    }\n  },\n  \"stages\": [\n    {\n      \"place\": {\n        \"enum\": \"theatre\"\n      },\n      \"part_of_day\": {\n        \"enum\": \"evening\"\n      },\n      \"quote\": \"вечір у театрі, вистава о 19:00\"\n    }\n  ],\n  \"still_unknown\": [\n    \"weather\",\n    \"movement\",\n    \"goal\"\n  ],\n  \"situation_so_far\": {\n    \"facts\": {},\n    \"refusals\": [],\n    \"named_items\": [],\n    \"stages\": []\n  },\n  \"conversation\": [\n    {\n      \"who\": \"her\",\n      \"text\": \"вечір у театрі, вистава о 19:00\"\n    }\n  ]\n}\n```",
+    "```json\n{\n  \"reply\": \"Ти збираєшся до театру на виставу о сьомій вечора. Це формальна подія.\",\n  \"need\": \"case\",\n  \"facts\": {\n    \"occasion\": {\n      \"value\": \"theatre\",\n      \"quote\": \"вечір у театрі, вистава\",\n      \"derived\": true\n    },\n    \"formality\": {\n      \"value\": \"smart\",\n      \"quote\": null,\n      \"derived\": false\n    }\n  },\n  \"stages\": [\n    {\n      \"place\": \"theatre\",\n      \"outdoors\": \"false\",\n      \"part_of_day\": \"evening\",\n      \"quote\": \"вечір у театрі, вистава о 19:00\"\n    }\n  ],\n  \"story\": [\n    {\n      \"text\": \"She is going to the theatre in the evening for a performance.\",\n      \"about\": \"occasion\",\n      \"quote\": \"вечір у театрі, вистава о 19:00\"\n    }\n  ],\n  \"situation_so_far\": {\n    \"facts\": {},\n    \"stages\": [\n      {\n        \"place\": \"theatre\",\n        \"outdoors\": false,\n        \"part_of_day\": \"evening\",\n        \"quote\": \"вечір у театрі, вистава о 19:00\"\n      }\n    ],\n    \"still_unknown\": [\n      \"weather\",\n      \"movement\",\n      \"goal\"\n    ]\n  },\n  \"other_keys_optional\": true,\n  \"required_keys\": [\"reply\", \"need\"]\n}\n```"
+   ]
+  },
+  {
+   "джерело": "автоживий-2b616664e04290b1429019ba16a8d76ae21a3ac6/ж4_213_червоний_верх/VIDPOVIDI/обмін/00001.json",
+   "репліки": [
+    {
+     "хто": "вона",
+     "текст": "На зустріч з подругами хочу червоний верх, добери до нього образ"
+    }
+   ],
+   "спроби": [
+    "```json\n{\n  \"reply\": \"Звісно! Червона кофтинка для зустрічі з дівчатами — чудово. Я розумію: ти хочеш поєднати її в образі.\",\n  \"need\": \"case\",\n  \"tool\": null,\n  \"facts\": {\n    \"named_items\": [\n      {\n        \"type\": \"top_garment\",\n        \"name\": \"червоний верх\",\n        \"shop\": null,\n        \"colour\": \"red\",\n        \"fabric\": null,\n        \"hers\": false,\n        \"quote\": \"На зустріч з подругами хочу червоний верх, добери до нього образ\"\n      }\n    ],\n    \"story\": [\n      {\n        \"text\": \"She wants a red top to wear with her friends.\",\n        \"about\": \"named_items\",\n        \"quote\": \"На зустріч з подругами хочу червоний верх, добери до нього образ\"\n      }\n    ],\n    \"stages\": [\n      {\n        \"place\": null,\n        \"outdoors\": false,\n        \"part_of_day\": null,\n        \"quote\": \"На зустріч з подругами хочу червоний верх, добери до нього образ\"\n      }\n    ]\n  },\n  \"refusals\": [],\n  \"situation_so_far\": {\n    \"facts\": {},\n    \"other_keys_optional\": true\n  },\n  \"removed_by_hand\": []\n}\n```",
+    "```json\n{\n  \"reply\": \"Ти хочеш червоний верх для зустрічі з подругами. Запиши, будь ласка, який характер має ця зустріч – це щось формальне чи повсякденне?\",\n  \"need\": \"case\",\n  \"question\": null,\n  \"tool\": null,\n  \"facts\": {\n    \"occasion\": {\n      \"value\": \"unknown\",\n      \"quote\": null,\n      \"derived\": false\n    },\n    \"named_items\": [\n      {\n        \"type\": \"top_garment\",\n        \"name\": \"червоний верх\",\n        \"shop\": \"unknown\",\n        \"colour\": \"red\",\n        \"fabric\": \"unknown\",\n        \"hers\": \"no\",\n        \"quote\": \"На зустріч з подругами хочу червоний верх, добери до нього образ\"\n      }\n    ],\n    \"story\": [\n      {\n        \"text\": \"She wants a red top to wear on a meeting with her friends. She would like me to choose an outfit for it.\",\n        \"about\": \"named_items\",\n        \"quote\": \"На зустріч з подругами хочу червоний верх, добери до нього образ\"\n      }\n    ]\n  },\n  \"stages\": [],\n  \"refusals\": [\n    {\n      \"kind\": \"item_type\",\n      \"value\": null,\n      \"max_cm\": null,\n      \"quote\": null\n    }\n  ],\n  \"situation_so_far\": {\n    \"facts\": {\n      \"named_items\": [\n        {\n          \"type\": \"top_garment\",\n          \"name\": \"червоний верх\",\n          \"shop\": null,\n          \"colour\": \"red\",\n          \"fabric\": null,\n          \"hers\": \"no\",\n          \"quote\": \"На зустріч з подругами хочу червоний верх, добери до нього образ\"\n        }\n      ]\n    },\n    \"removed_by_hand\": [],\n    \"refusals\": [\n      {\n        \"kind\": null,\n        \"value\": null,\n        \"max_cm\": null,\n        \"quote\": \"\"\n      }\n    ],\n    \"still_unknown\": [\"occasion\", \"weather\", \"movement\", \"goal\"]\n  },\n  \"photos\": []\n}\n```"
+   ]
+  },
+  {
+   "джерело": "автоживий-2b616664e04290b1429019ba16a8d76ae21a3ac6/ж4_знайди_спідницю_паєтки/VIDPOVIDI/обмін/00001.json",
+   "репліки": [
+    {
+     "хто": "вона",
+     "текст": "Для вечірки в кафе в суботу ввечері знайди в українських крамницях спідниці з паєтками, які мені підійдуть."
+    }
+   ],
+   "спроби": [
+    "```json\n{\n  \"reply\": \"Ти кажеш, тобі потрібні блискучі спідниці з паєтками для вечірки в кафе у суботу ввечері. Розумію.\",\n  \"need\": \"case\",\n  \"facts\": {\n    \"occasion\": {\n      \"value\": \"celebration\",\n      \"quote\": \"Для вечірки в кафе\",\n      \"derived\": true\n    },\n    \"part_of_day\": {\n      \"value\": \"evening\",\n      \"quote\": \"в суботу ввечері\",\n      \"derived\": true\n    }\n  },\n  \"still_unknown\": [\n    \"formality\",\n    \"weather\",\n    \"movement\",\n    \"goal\"\n  ],\n  \"story\": [\n    {\n      \"text\": \"She wants a sequin skirt for her party at the cafe on Saturday evening.\",\n      \"about\": \"wishes\"\n    }\n  ]\n}\n```",
+    "```json\n{\n  \"reply\": \"Зрозуміла, для вечірки в кафе ти хочеш знайти спідниці з паєтками. Записую.\",\n  \"need\": \"item\",\n  \"question\": null,\n  \"tool\": null,\n  \"facts\": {\n    \"occasion\": {\n      \"value\": \"celebration\",\n      \"quote\": \"Для вечірки в кафе\",\n      \"derived\": true\n    },\n    \"weekday\": {\n      \"value\": \"saturday\",\n      \"quote\": \"в суботу\",\n      \"derived\": true\n    },\n    \"part_of_day\": {\n      \"value\": \"evening\",\n      \"quote\": \"ввечері\",\n      \"derived\": true\n    },\n    \"named_items\": [\n      {\n        \"type\": \"skirt\",\n        \"name\": \"спідниці з паєтками\",\n        \"shop\": null,\n        \"colour\": null,\n        \"fabric\": null,\n        \"hers\": \"no\",\n        \"quote\": \"знайди в українських крамницях спідниці з паєтками, які мені підійдуть.\"\n      }\n    ]\n  },\n  \"refusals\": [],\n  \"situations_so_far\": {},\n  \"removed_by_hand\": [],\n  \"story\": [\n    {\n      \"text\": \"She's looking for a skirt with sequins for a party at a cafe on Saturday evening.\",\n      \"about\": \"named_items\",\n      \"quote\": \"знайди в українських крамницях спідниці з паєтками, які мені підійдуть.\"\n    }\n  ],\n  \"required_keys\": [\n    \"reply\"\n  ]\n}\n```"
+   ]
+  },
+  {
+   "джерело": "автоживий-2b616664e04290b1429019ba16a8d76ae21a3ac6/ж4_знайди_спідницю_паєтки/VIDPOVIDI/обмін/00003.json",
+   "репліки": [
+    {
+     "хто": "вона",
+     "текст": "Для вечірки в кафе в суботу ввечері знайди в українських крамницях спідниці з паєтками, які мені підійдуть."
+    },
+    {
+     "хто": "стилістка",
+     "текст": "Не вийшло зрозуміти. Спробуй ще раз."
+    },
+    {
+     "хто": "вона",
+     "текст": "Покажи тільки спідниці з паєтками з каталогу. Яку з тих, що знайдеш, мені купити першою і чого тобі бракує, щоб порадити?"
+    }
+   ],
+   "спроби": [
+    "```json\n{\n  \"reply\": \"Зрозуміла, шукаємо в українських магазинах спідниці з паєтками для вечірки. Не знайшла нічого по твоєму запиту наразі. Розкажи детальніше про ту, що тобі потрібна.\",\n  \"need\": \"item\",\n  \"question\": \"\",\n  \"tool\": null,\n  \"facts\": {\n    \"occasion\": {\n      \"value\": \"celebration\",\n      \"quote\": \"вечірки в кафе\",\n      \"derived\": true\n    },\n    \"weekday\": {\n      \"value\": \"saturday\",\n      \"quote\": \"в суботу\",\n      \"derived\": true\n    },\n    \"part_of_day\": {\n      \"value\": \"evening\",\n      \"quote\": \"ввечері\",\n      \"derived\": true\n    }\n  },\n  \"stages\": [\n    {\n      \"place\": {\n        \"enum\": \"cafe\"\n      },\n      \"outdoors\": \"false\",\n      \"part_of_day\": \"evening\"\n    }\n  ],\n  \"refusals\": [],\n  \"situation_so_far\": {},\n  \"still_unknown\": [\n    \"month\",\n    \"weather_band\",\n    \"precipitation\",\n    \"formality\",\n    \"movement\",\n    \"goal\",\n    \"goal_extra\",\n    \"goal_zones\",\n    \"palette\",\n    \"intent\"\n  ],\n  \"conversation\": [\n    {\n      \"who\": \"her\",\n      \"text\": \"Для вечірки в кафе в суботу ввечері знайди в українських крамницях спідниці з паєтками, які мені підійдуть.\"\n    },\n    {\n      \"who\": \"stylist\",\n      \"text\": \"Зрозуміла, шукаємо в українських магазинах спідниці з паєтками для вечірки. Не знайшла нічого по твоєму запиту наразі. Розкажи детальніше про ту, що тобі потрібна.\"\n    }\n  ]\n}\n```",
+    "```json\n{\n  \"reply\": \"Ой, добре. Буду шукати спідниці з паєтками у наших крамницях. Я подивлюся, що знайдеться, а тоді вже пораджу якусь одну конкретно і скажу, чого мені ще треба, щоб дати повну відповідь.\",\n  \"need\": \"none\",\n  \"tool\": {\n    \"name\": \"find_item\",\n    \"args\": {\n      \"item_type\": \"skirt\"\n    }\n  },\n  \"facts\": {},\n  \"stages\": [],\n  \"refusals\": [],\n  \"situation_so_far\": {\n    \"still_unknown\": [\n      \"occasion\",\n      \"weather\",\n      \"movement\",\n      \"goal\"\n    ],\n    \"conversation\": [\n      {\n        \"who\": \"her\",\n        \"text\": \"Для вечірки в кафе в суботу ввечері знайди в українських крамницях спідниці з паєтками, які мені підійдуть.\"\n      },\n      {\n        \"who\": \"stylist\",\n        \"text\": \"Не вийшло зрозуміти. Спробуй ще раз.\"\n      },\n      {\n        \"who\": \"her\",\n        \"text\": \"Покажи тільки спідниці з паєтками з каталогу. Яку з тих, що знайдеш, мені купити першою і чого тобі бракує, щоб порадити?\"\n      }\n    ],\n    \"refusals\": [],\n    \"named_items\": []\n  },\n  \"story\": [\n    {\n      \"text\": \"She wants a sequined skirt for the cafe party on Saturday evening.\",\n      \"about\": \"wishes\"\n    },\n    {\n      \"text\": \"She asked to see all the skirts with sequins from our catalog and be advised which one to buy first, as well as what I need more to give her a full advice.\",\n      \"about\": \"question\"\n    }\n  ]\n}\n```"
+   ]
+  },
+  {
+   "джерело": "автоживий-2b616664e04290b1429019ba16a8d76ae21a3ac6/ж4_робота/VIDPOVIDI/обмін/00001.json",
+   "репліки": [
+    {
+     "хто": "вона",
+     "текст": "робочий день в офісі"
+    }
+   ],
+   "спроби": [
+    "```json\n{\n  \"reply\": \"Ти кажеш, у тебе сьогодні робочий день в офісі. Добре, записала.\",\n  \"need\": \"case\",\n  \"facts\": {\n    \"occasion\": {\n      \"value\": \"work\",\n      \"quote\": \"робочий день в офісі\",\n      \"derived\": true\n    }\n  },\n  \"story\": [\n    {\n      \"text\": \"She has a workday at the office.\",\n      \"about\": \"occasion\",\n      \"quote\": \"робочий день в офісі\"\n    }\n  ],\n  \"removed_by_hand\": [],\n  \"situation_so_far\": {\n    \"facts\": {},\n    \"stages\": [\n      {\n        \"place\": \"office\",\n        \"part_of_day\": null,\n        \"outdoors\": false,\n        \"quote\": \"\"\n      }\n    ],\n    \"refusals\": [],\n    \"named_items\": []\n  },\n  \"required_keys\": [\n    \"reply\",\n    \"need\"\n  ]\n}\n```",
+    "```json\n{\n  \"reply\": \"Ти кажеш, це робочий день в офісі. Я занотувала.\",\n  \"need\": \"case\",\n  \"facts\": {\n    \"occasion\": {\n      \"value\": \"work\",\n      \"quote\": \"робочий день в офісі\",\n      \"derived\": true\n    },\n    \"situation_so_far\": {},\n    \"stages\": [\n      {\n        \"part_of_day\": \"day\",\n        \"place\": {\n          \"value\": \"office\",\n          \"outdoors\": false\n        }\n      }\n    ],\n    \"refusals\": [],\n    \"still_unknown\": [\n      \"weather\",\n      \"movement\",\n      \"goal\"\n    ]\n  },\n  \"removed_by_hand\": []\n}\n```"
+   ]
+  },
+  {
+   "джерело": "автоживий-2b616664e04290b1429019ba16a8d76ae21a3ac6/ж4_робота_срібні_сережки/VIDPOVIDI/обмін/00001.json",
+   "репліки": [
+    {
+     "хто": "вона",
+     "текст": "срібні сережки до сірого костюма, робота, акцент у прикрасах"
+    }
+   ],
+   "спроби": [
+    "```json\n{\n  \"reply\": \"Розумію. Ти кажеш про срібні сережки під сірий діловий костюм для роботи, і хочеш зробити акцент на прикрасах.\",\n  \"need\": \"app\",\n  \"tool\": {\n    \"name\": \"find_item\",\n    \"args\": {\n      \"item_type\": \"earrings\",\n      \"colour\": \"silvery\",\n      \"text\": \"сережки до сірого костюма\"\n    }\n  },\n  \"facts\": {\n    \"occasion\": {\n      \"value\": \"work\",\n      \"quote\": \"робота\",\n      \"derived\": true\n    },\n    \"named_items\": [\n      {\n        \"type\": \"earrings\",\n        \"name\": \"сережки\",\n        \"colour\": \"silvery\",\n        \"hers\": \"no\",\n        \"quote\": \"срібні сережки до сірого костюма, акцент у прикрасах\"\n      }\n    ]\n  },\n  \"story\": [\n    {\n      \"text\": \"She is talking about finding silver earrings to wear with her grey business suit for work and wants the jewellery to be a focus point.\",\n      \"about\": \"named_items\",\n      \"quote\": \"срібні сережки до сірого костюма, робота, акцент у прикрасах\"\n    }\n  ],\n  \"conversation\": [\n    {\n      \"who\": \"her\",\n      \"text\": \"срібні сережки до сірого костюма, робота, акцент у прикрасах\"\n    }\n  ]\n}\n```",
+    "```json\n{\n  \"reply\": \"Ти хочеш срібні сережки до сірого костюма на роботі, аби акцент був у прикрасах. Зрозуміла.\",\n  \"need\": \"case\",\n  \"facts\": {\n    \"named_items\": [\n      {\n        \"type\": \"earrings\",\n        \"name\": \"срібні сережки\",\n        \"colour\": \"color_name silver\",\n        \"shop\": null,\n        \"hers\": \"no\",\n        \"quote\": \"срібні сережки\"\n      }\n    ],\n    \"occasion\": {\n      \"value\": \"work\",\n      \"quote\": \"робота\",\n      \"derived\": true\n    },\n    \"formality\": {\n      \"value\": \"neat\",\n      \"derived\": true,\n      \"quote\": \"робота\"\n    },\n    \"goal_extra\": {\n      \"value\": [\"express\"],\n      \"quote\": \"акцент у прикрасах\",\n      \"derived\": true\n    }\n  },\n  \"stages\": [\n    {\n      \"place\": \"office\",\n      \"part_of_day\": null,\n      \"outdoors\": false\n    }\n  ],\n  \"still_unknown\": [\n    \"weather\",\n    \"movement\",\n    \"goal\",\n    \"goal_zones\",\n    \"palette\",\n    \"intent\"\n  ]\n}\n```"
+   ]
+  },
+  {
+   "джерело": "автоживий-2b616664e04290b1429019ba16a8d76ae21a3ac6/ж7_мороз_без_відкритого/VIDPOVIDI/обмін/00001.json",
+   "репліки": [
+    {
+     "хто": "вона",
+     "текст": "Йду пішки в офіс на роботу, надворі мінус п’ятнадцять і сніг. Потрібен теплий закритий образ із зимовими чоботами та пальтом."
+    }
+   ],
+   "спроби": [
+    "```json\n{\n  \"reply\": \"Ти йдеш у офіс на прогулянці взимку, а там дуже холодно: мінус п’ятнадцять і сніг. Хочеш теплий закритий образ з зимовими чоботями та пальтом.\",\n  \"need\": \"case\",\n  \"story\": [\n    {\n      \"text\": \"She's walking to the office at work in very cold snowy weather and needs a warm closed look with winter boots and a coat.\",\n      \"about\": \"facts\",\n      \"quote\": \"Йду пішки в офіс на роботу, надворі мінус п’ятнадцять і сніг. Потрібен теплий закритий образ із зимовими чоботями та пальтом.\"\n    }\n  ],\n  \"facts\": {\n    \"formality\": {\n      \"value\": \"neat\",\n      \"quote\": \"в офіс на роботу\",\n      \"derived\": true\n    },\n    \"movement\": {\n      \"value\": \"walk\",\n      \"quote\": \"Йду пішки\",\n      \"derived\": true\n    },\n    \"weather_band\": {\n      \"value\": \"frost\",\n      \"quote\": \"мінус п’ятнадцять\",\n      \"source\": \"hand\"\n    },\n    \"occasion\": {\n      \"value\": \"work\",\n      \"quote\": \"в офіс на роботу\",\n      \"derived\": true\n    },\n    \"precipitation\": {\n      \"value\": \"snow\",\n      \"quote\": \"сніг\",\n      \"source\": \"her_words\"\n    }\n  },\n  \"stages\": [\n    {\n      \"place\": \"office\",\n      \"outdoors\": true,\n      \"part_of_day\": \"morning\"\n    }\n  ],\n  \"still_unknown\": [\"goal\", \"surface\", \"duration_h\"],\n  \"situation_so_far\": {\n    \"facts\": {},\n    \"refusals\": [],\n    \"wishes\": []\n  }\n}\n```",
+    "```json\n{\n  \"reply\": \"Ти йдеш пішки на роботу, надворі -15°C і сніг. Тобі потрібен теплий закритий образ із зимовими чоботами та пальтом.\",\n  \"need\": \"case\",\n  \"facts\": {\n    \"occasion\": {\n      \"value\": \"work\",\n      \"quote\": \"Йду пішки в офіс на роботу\",\n      \"derived\": true\n    },\n    \"weather_band\": {\n      \"value\": \"frost\",\n      \"source\": \"hand\"\n    },\n    \"precipitation\": {\n      \"value\": \"snow\",\n      \"quote\": \"сніг\",\n      \"derived\": true\n    },\n    \"movement\": {\n      \"value\": \"walk\",\n      \"quote\": \"Йду пішки\",\n      \"derived\": true\n    }\n  },\n  \"stages\": [\n    {\n      \"place\": \"office_creative\",\n      \"outdoors\": true,\n      \"part_of_day\": \"day\"\n    }\n  ],\n  \"refusals\": [],\n  \"still_unknown\": [\"formality\", \"goal\"],\n  \"situation_so_far\": {\n    \"facts\": {},\n    \"removed_by_hand\": []\n  },\n  \"tool\": null,\n  \"photos\": []\n}\n```"
+   ]
+  },
+  {
+   "джерело": "автоживий-2b616664e04290b1429019ba16a8d76ae21a3ac6/ж7_мінус_вісім_пішки/VIDPOVIDI/обмін/00001.json",
+   "репліки": [
+    {
+     "хто": "вона",
+     "текст": "мінус вісім, до офісу пішки"
+    }
+   ],
+   "спроби": [
+    "```json\n{\n  \"reply\": \"Ти кажеш, сьогодні -8 градусів і ти йдеш в офіс. Розумію.\",\n  \"need\": \"case\",\n  \"facts\": {\n    \"temperature_c\": {\n      \"value\": \"-8\",\n      \"quote\": \"мінус вісім\",\n      \"derived\": true\n    },\n    \"movement\": {\n      \"value\": \"walk\",\n      \"quote\": \"пішки\",\n      \"derived\": true\n    }\n  },\n  \"stages\": [\n    {\n      \"place\": \"office\",\n      \"outdoors\": true,\n      \"part_of_day\": \"day\"\n    }\n  ],\n  \"situation_so_far\": {\n    \"facts\": {\n      \"temperature_c\": {\n        \"value\": \"-8\",\n        \"quote\": \"мінус вісім\",\n        \"derived\": true\n      },\n      \"movement\": {\n        \"value\": \"walk\",\n        \"quote\": \"пішки\",\n        \"derived\": true\n      }\n    },\n    \"still_unknown\": [\"occasion\", \"weather\", \"goal\"],\n    \"conversation\": [\n      {\n        \"who\": \"her\",\n        \"text\": \"мінус вісім, до офісу пішки\"\n      }\n    ]\n  },\n  \"tool\": null\n}\n```",
+    "```json\n{\n  \"reply\": \"Ти сказала, що зараз -8 і ти йдеш пішки до офісу. Отже, це робочий день.\",\n  \"need\": \"case\",\n  \"facts\": {\n    \"weather_band\": {\n      \"value\": \"deep_frost\",\n      \"quote\": \"мінус вісім\",\n      \"derived\": true\n    },\n    \"formality\": {\n      \"value\": \"neat\",\n      \"quote\": \"до офісу пішки\",\n      \"derived\": true\n    },\n    \"movement\": {\n      \"value\": \"walk_a_lot\",\n      \"quote\": \"пішки до офісу\",\n      \"derived\": true\n    }\n  },\n  \"stages\": [\n    {\n      \"place\": \"office_creative\",\n      \"outdoors\": false,\n      \"part_of_day\": \"morning\"\n    }\n  ],\n  \"story\": [\n    {\n      \"text\": \"She is going to the office by foot at -8 degrees.\",\n      \"about\": \"facts\",\n      \"quote\": \"мінус вісім, до офісу пішки\"\n    }\n  ]\n}\n```"
+   ]
+  },
+  {
+   "джерело": "автоживий-2b616664e04290b1429019ba16a8d76ae21a3ac6/ж7_робота_можливо_дощ/VIDPOVIDI/обмін/00001.json",
+   "репліки": [
+    {
+     "хто": "вона",
+     "текст": "завтра на роботу пішки, обіцяють можливо дощ"
+    }
+   ],
+   "спроби": [
+    "```json\n{\n  \"reply\": \"Ти сказала, що завтра ти йтимеш на роботу пішки і буде можливий дощ. Записую це як прогулянку в робочій обстановці.\",\n  \"need\": \"case\",\n  \"facts\": {\n    \"occasion\": {\n      \"value\": \"work\",\n      \"quote\": \"завтра на роботу\",\n      \"derived\": true\n    },\n    \"movement\": {\n      \"value\": \"walk\",\n      \"quote\": \"пішки\",\n      \"derived\": true\n    },\n    \"precipitation\": {\n      \"value\": \"possible_rain\",\n      \"quote\": \"обіцяють можливо дощ\",\n      \"derived\": true\n    }\n  },\n  \"stages\": [\n    {\n      \"place\": \"office\",\n      \"outdoors\": false,\n      \"part_of_day\": \"unknown\"\n    }\n  ],\n  \"refusals\": [],\n  \"story\": [\n    {\n      \"text\": \"She is going to work tomorrow by foot and there might be rain.\",\n      \"about\": \"facts\",\n      \"quote\": \"\"\n    }\n  ]\n}\n```",
+    "```json\n{\n  \"reply\": \"Ти кажеш, завтра ти підеш на роботу пішки і може бути дощ. Записала – це робочий день.\",\n  \"need\": \"case\",\n  \"facts\": {\n    \"occasion\": {\n      \"value\": \"work\",\n      \"quote\": \"завтра на роботу\",\n      \"derived\": true\n    },\n    \"formality\": {\n      \"value\": \"neat\",\n      \"quote\": null,\n      \"derived\": false\n    }\n  },\n  \"stages\": [\n    {\n      \"place\": \"office_corporate\",\n      \"outdoors\": \"true\",\n      \"part_of_day\": \"morning\"\n    }\n  ],\n  \"refusals\": [],\n  \"situation_so_far\": {\n    \"facts\": {},\n    \"removed_by_hand\": []\n  },\n  \"still_unknown\": [\n    \"weather\",\n    \"movement\",\n    \"goal\"\n  ]\n}\n```"
+   ]
+  },
+  {
+   "джерело": "автоживий-2b616664e04290b1429019ba16a8d76ae21a3ac6/ж8_зима/VIDPOVIDI/обмін/00001.json",
+   "репліки": [
+    {
+     "хто": "вона",
+     "текст": "на вулиці мінус десять і сніг, йду на роботу пішки 20 хвилин"
+    }
+   ],
+   "спроби": [
+    "```json\n{\n  \"reply\": \"Ти кажеш, зараз глибокий мороз —10°C зі снігом. Ідеш на роботу пішки приблизно двадцять хвилин.\",\n  \"need\": \"case\",\n  \"facts\": {\n    \"temperature_c\": {\"value\": -10, \"quote\": \"-мінус десять\", \"derived\": true},\n    \"precipitation\": {\"value\": \"snow\", \"quote\": \"зі снігом\", \"derived\": true},\n    \"weather_band\": {\"value\": \"deep_frost\", \"quote\": \"-мінус десять і сніг\", \"derived\": true},\n    \"duration_h\": {\"value\": 0, \"quote\": \"20 хвилин\", \"walk_min\": 20, \"derived\": true},\n    \"movement\": {\"value\": \"walk\", \"quote\": \"йду на роботу пішки\", \"derived\": true},\n    \"occasion\": {\"value\": \"work\", \"quote\": \"на роботу\", \"derived\": true}\n  },\n  \"stages\": [\n    {\n      \"place\": {\n        \"enum\": [\"everyday\"]\n      },\n      \"outdoors\": \"true\",\n      \"part_of_day\": {\"enum\": [\"morning\"]},\n      \"quote\": \"на роботу пішки\"\n    }\n  ],\n  \"refusals\": [],\n  \"still_unknown\": [\n    \"formality\",\n    \"surface\",\n    \"goal\",\n    \"goal_extra\",\n    \"goal_zones\",\n    \"palette\",\n    \"intent\",\n    \"stages\"\n  ]\n}\n```",
+    "```json\n{\n  \"reply\": \"Ти кажеш, на вулиці -10 градусів і сніг, а ти йдеш на роботу пішки 20 хвилин.\",\n  \"need\": \"case\",\n  \"facts\": {\n    \"weather_band\": {\n      \"value\": \"deep_frost\",\n      \"quote\": \"на вулиці мінус десять\",\n      \"derived\": true\n    },\n    \"temperature_c\": {\n      \"value\": -10,\n      \"quote\": \"мінус десять\",\n      \"derived\": true\n    },\n    \"precipitation\": {\n      \"value\": \"snow\",\n      \"quote\": \"і сніг\",\n      \"derived\": true\n    },\n    \"formality\": {\n      \"value\": \"everyday\",\n      \"quote\": \"йду на роботу\",\n      \"derived\": true\n    },\n    \"duration_h\": {\n      \"value\": 0,\n      \"quote\": \"20 хвилин\",\n      \"derived\": true\n    },\n    \"walk_min\": {\n      \"value\": 20,\n      \"quote\": \"20 хвилин\",\n      \"derived\": true\n    },\n    \"movement\": {\n      \"value\": \"stand\",\n      \"quote\": \"йду на роботу пішки\",\n      \"derived\": true\n    }\n  },\n  \"stages\": [\n    {\n      \"place\": {\n        \"enum\": \"work\"\n      },\n      \"outdoors\": \"true\",\n      \"part_of_day\": {\n        \"enum\": \"morning\"\n      }\n    }\n  ],\n  \"refusals\": [],\n  \"situation_so_far\": {\n    \"facts\": {},\n    \"stages\": [\n      {\n        \"place\": \"work\",\n        \"outdoors\": true,\n        \"part_of_day\": \"morning\"\n      }\n    ],\n    \"refusals\": []\n  },\n  \"removed_by_hand\": [],\n  \"still_unknown\": [\n    \"occasion\",\n    \"weather\",\n    \"movement\",\n    \"goal\"\n  ]\n}\n```"
+   ]
+  },
+  {
+   "джерело": "автоживий-2b616664e04290b1429019ba16a8d76ae21a3ac6/ж8_концерт_рок/VIDPOVIDI/обмін/00001.json",
+   "репліки": [
+    {
+     "хто": "вона",
+     "текст": "рок-концерт у клубі, п'ятниця ввечері, стоятиму в натовпі"
+    }
+   ],
+   "спроби": [
+    "```json\n{\n  \"reply\": \"Розумію. У тебе рок-концерт у клубі цієї п'ятниці ввечері, і ти будеш там танцювати й стрибати.\",\n  \"need\": \"case\",\n  \"facts\": {\n    \"occasion\": {\n      \"value\": \"celebration\",\n      \"quote\": \"рок-концерт у клубі\",\n      \"derived\": true\n    },\n    \"weekday\": {\n      \"value\": \"friday\",\n      \"quote\": \"п'ятниця ввечері\",\n      \"derived\": true\n    },\n    \"movement\": {\n      \"value\": \"dance\",\n      \"quote\": \"танцювати й стрибати в натовпі\",\n      \"derived\": true\n    }\n  },\n  \"refusals\": [],\n  \"stages\": [\n    {\n      \"place\": \"club\",\n      \"outdoors\": false,\n      \"part_of_day\": \"evening\"\n    }\n  ],\n  \"situation_so_far\": {\n    \"facts\": {\n      \"occasion\": {\n        \"value\": \"celebration\",\n        \"quote\": \"рок-концерт у клубі\",\n        \"derived\": true\n      },\n      \"weekday\": {\n        \"value\": \"friday\",\n        \"quote\": \"п'ятниця ввечері\",\n        \"derived\": true\n      },\n      \"movement\": {\n        \"value\": \"dance\",\n        \"quote\": \"танцювати й стрибати в натовпі\",\n        \"derived\": true\n      }\n    }\n  },\n  \"story\": [\n    {\n      \"text\": \"She is going to a rock concert in a club this Friday evening and will be dancing and jumping around with the crowd.\",\n      \"about\": \"facts\",\n      \"quote\": \"рок-концерт у клубі, п'ятниця ввечері, стоятиму в натовпі\"\n    }\n  ],\n  \"still_unknown\": [ \"formality\", \"temperature_c\", \"weather_band\", \"precipitation\", \"goal\" ],\n  \"required_keys\": [ \"reply\", \"need\" ]\n}\n```",
+    "```json\n{\n  \"reply\": \"Розумію, ти збираєшся на рок-концерт у клубі цієї п'ятниці ввечері. І тобі доведеться стояти в натовпі.\",\n  \"need\": \"case\",\n  \"facts\": {\n    \"occasion\": {\n      \"value\": \"rock_concert\",\n      \"quote\": \"рок-концерт у клубі\",\n      \"derived\": true\n    },\n    \"weekday\": {\n      \"value\": \"friday\",\n      \"quote\": \"п'ятниця ввечері\",\n      \"derived\": true\n    }\n  },\n  \"still_unknown\": [\n    \"weather\",\n    \"movement\",\n    \"goal\",\n    \"duration_h\",\n    \"temperature_c\",\n    \"surface\"\n  ],\n  \"refusals\": [],\n  \"situation_so_far\": {\n    \"facts\": {},\n    \"stages\": [\n      {\n        \"place\": \"club\",\n        \"outdoors\": false,\n        \"part_of_day\": \"evening\",\n        \"quote\": \"\"\n      }\n    ],\n    \"refusals\": [],\n    \"named_items\": [],\n    \"story\": [\n      {\n        \"text\": \"She's going to a rock concert at the club on Friday evening and will be standing in a crowd.\",\n        \"about\": \"conversation\",\n        \"quote\": \"\"\n      }\n    ]\n  },\n  \"tool\": null,\n  \"question\": \"\"\n}\n```"
+   ]
+  },
+  {
+   "джерело": "міст-розмова-ядро-0312/VIDPOVIDI/обмін/00001.json",
+   "репліки": [
+    {
+     "хто": "вона",
+     "текст": "на роботу в офіс, йду пішки 20 хвилин, надворі мінус вісім і сніг"
+    }
+   ],
+   "спроби": [
+    "{\"reply\":\"Зрозуміла: ти йдеш на роботу в офіс, дорога пішки двадцять хвилин, надворі мінус вісім і сніг. Хочеш, розкажи ще, чи довго будеш сидіти, чи багато рухатись, але можна й пропустити.\",\"need\":\"case\",\"facts\":{\"occasion\":{\"value\":\"work\",\"quote\":\"на роботу в офіс\"},\"formality\":{\"value\":\"neat\",\"quote\":\"на роботу в офіс\",\"derived\":true},\"walk_min\":{\"value\":20,\"quote\":\"йду пішки 20 хвилин\"},\"movement\":{\"value\":\"walk\",\"quote\":\"йду пішки 20 хвилин\",\"derived\":true},\"temperature_c\":{\"value\":-8,\"quote\":\"мінус вісім\"},\"weather_band\":{\"value\":\"frost\",\"quote\":\"мінус вісім\"},\"precipitation\":{\"value\":\"snow\",\"quote\":\"сніг\"}},\"stages\":[{\"place\":\"office\",\"outdoors\":false,\"quote\":\"на роботу в офіс\"}],\"story\":[{\"text\":\"She is dressing for a work day at the office.\",\"about\":\"occasion\",\"quote\":\"на роботу в офіс\"},{\"text\":\"She walks for twenty minutes to get there.\",\"about\":\"walk_min\",\"quote\":\"йду пішки 20 хвилин\"},{\"text\":\"It is minus eight degrees outside.\",\"about\":\"temperature_c\",\"quote\":\"мінус вісім\"},{\"text\":\"It is snowing.\",\"about\":\"precipitation\",\"quote\":\"сніг\"}]}"
+   ]
+  },
+  {
+   "джерело": "міст-рука1-5151-4cbd0cf5/VIDPOVIDI/обмін/00001.json",
+   "репліки": [
+    {
+     "хто": "вона",
+     "текст": "на роботу в офіс, йду пішки 20 хвилин, надворі мінус вісім і сніг"
+    }
+   ],
+   "спроби": [
+    "{\"reply\":\"Зрозуміла: ти йдеш на роботу в офіс, дорога пішки двадцять хвилин, надворі мінус вісім і сніг. Якщо хочеш, скажи ще, чи важливо тобі виглядати якось особливо, але можна й пропустити.\",\"need\":\"case\",\"facts\":{\"occasion\":{\"value\":\"work\",\"quote\":\"на роботу в офіс\"},\"formality\":{\"value\":\"neat\",\"quote\":\"на роботу в офіс\",\"derived\":true},\"movement\":{\"value\":\"walk\",\"quote\":\"йду пішки 20 хвилин\",\"derived\":true},\"walk_min\":{\"value\":20,\"quote\":\"йду пішки 20 хвилин\"},\"temperature_c\":{\"value\":-8,\"quote\":\"мінус вісім\"},\"weather_band\":{\"value\":\"frost\",\"quote\":\"мінус вісім\"},\"precipitation\":{\"value\":\"snow\",\"quote\":\"сніг\"}},\"stages\":[{\"place\":\"office\",\"outdoors\":false,\"quote\":\"на роботу в офіс\"}],\"story\":[{\"text\":\"She is dressing for a work day at the office.\",\"about\":\"occasion\",\"quote\":\"на роботу в офіс\"},{\"text\":\"She walks to work for 20 minutes.\",\"about\":\"walk_min\",\"quote\":\"йду пішки 20 хвилин\"},{\"text\":\"It is minus eight outside.\",\"about\":\"temperature_c\",\"quote\":\"мінус вісім\"},{\"text\":\"It is snowing.\",\"about\":\"precipitation\",\"quote\":\"сніг\"}]}"
+   ]
+  },
+  {
+   "джерело": "нічні/20261203/ж3_театр_таксі_підбор/VIDPOVIDI/обмін/00001.json",
+   "репліки": [
+    {
+     "хто": "вона",
+     "текст": "театр, п'ятниця ввечері, мінус п'ять, їду на таксі, підбор максимум 5 см"
+    }
+   ],
+   "спроби": [
+    "```json\n{\n  \"reply\": \"Ти збираєшся в театр у п'ятницю ввечері при -5°C і поїдеш на таксі. Тобі потрібне щось із підборами, не вище 5 см.\",\n  \"need\": \"case\",\n  \"facts\": {\n    \"occasion\": {\n      \"value\": \"theatre\",\n      \"quote\": \"театр\",\n      \"derived\": true\n    },\n    \"weekday\": {\n      \"value\": \"friday\",\n      \"quote\": \"п'ятниця\",\n      \"derived\": true\n    },\n    \"weather_band\": {\n      \"value\": \"frost\",\n      \"quote\": \"мінус п'ять\",\n      \"derived\": true\n    },\n    \"movement\": {\n      \"value\": \"sit\",\n      \"quote\": \"їду на таксі\",\n      \"derived\": true\n    },\n    \"formality\": {\n      \"value\": \"smart\",\n      \"quote\": \"підбор максимум 5 см\",\n      \"derived\": false\n    }\n  },\n  \"stages\": [\n    {\n      \"place\": \"theatre\",\n      \"part_of_day\": \"evening\",\n      \"outdoors\": false,\n      \"quote\": \"театр, п'ятниця ввечері\"\n    }\n  ],\n  \"refusals\": {\n    \"feature\": {\n      \"value\": \"heels\",\n      \"max_cm\": 5,\n      \"quote\": \"підбор максимум 5 см\"\n    }\n  },\n  \"situation_so_far\": {\n    \"facts\": {},\n    \"stages\": [\n      {\n        \"place\": \"theatre\",\n        \"part_of_day\": \"evening\",\n        \"outdoors\": false,\n        \"quote\": \"театр, п'ятниця ввечері\"\n      }\n    ],\n    \"refusals\": {\n      \"feature\": {\n        \"value\": \"heels\",\n        \"max_cm\": 5,\n        \"quote\": \"підбор максимум 5 см\"\n      }\n    },\n    \"still_unknown\": [\n      \"weather\",\n      \"goal\",\n      \"movement\"\n    ],\n    \"story\": [\n      {\n        \"text\": \"She is going to the theatre on Friday evening at -5°C, by taxi. She wants her heels not higher than 5 cm.\",\n        \"about\": \"facts\",\n        \"quote\": \"театр, п'ятниця ввечері, мінус п'ять, їду на таксі, підбор максимум 5 см\"\n      }\n    ],\n    \"conversation\": [\n      {\n        \"who\": \"her\",\n        \"text\": \"театр, п'ятниця ввечері, мінус п'ять, їду на таксі, підбор максимум 5 см\"\n      }\n    ]\n  },\n  \"tool\": null,\n  \"removed_by_hand\": [],\n  \"photos\": []\n}\n```",
+    "```json\n{\n  \"reply\": \"Ти сказала, що йдеш у театр в п'ятницю ввечері за мінус п'яти градусів і добираєшся на таксі. Вона хоче підбори не вище 5 см.\",\n  \"need\": \"case\",\n  \"facts\": {\n    \"occasion\": {\n      \"value\": \"theatre\",\n      \"quote\": \"театр\",\n      \"derived\": true\n    },\n    \"weekday\": {\n      \"value\": \"friday\",\n      \"quote\": \"п'ятниця\",\n      \"derived\": false\n    },\n    \"weather_band\": {\n      \"value\": \"frost\",\n      \"quote\": \"мінус п'ять\",\n      \"derived\": true\n    },\n    \"movement\": {\n      \"value\": \"taxi\",\n      \"quote\": \"їду на таксі\",\n      \"derived\": true\n    },\n    \"formality\": {\n      \"value\": \"formal\",\n      \"quote\": null,\n      \"derived\": false\n    },\n    \"refusals\": [\n      {\n        \"kind\": \"feature\",\n        \"value\": \"heels\",\n        \"max_cm\": 5,\n        \"quote\": \"підбор максимум 5 см\"\n      }\n    ]\n  },\n  \"stages\": [\n    {\n      \"place\": {\n        \"enum\": [\"theatre\"],\n        \"outdoors\": false,\n        \"part_of_day\": {\n          \"enum\": [\"evening\"]\n        },\n        \"quote\": \"\"\n      }\n    }\n  ],\n  \"refusals\": [\n    {\n      \"kind\": \"feature\",\n      \"value\": \"heels\",\n      \"max_cm\": 5,\n      \"quote\": \"підбор максимум 5 см\"\n    }\n  ]\n}\n```"
+   ]
+  },
+  {
+   "джерело": "автоживий-2c7d11e0/ж1_палітра_й_образи_з_розмови/VIDPOVIDI/обмін/00001.json",
+   "репліки": [
+    {
+     "хто": "вона",
+     "текст": "Покажи мою палітру"
+    }
+   ],
+   "спроби": [
+    "{\n  \"reply\": \"Я показую твою палітру. Вона вже встановлена на «stylist».\",\n  \"need\": \"none\",\n  \"facts\": {},\n  \"stages\": [\n    {\n      \"quote\": \"Покажи мою палітру\"\n    }\n  ],\n  \"refusals\": [],\n  \"wishes\": [],\n  \"named_items\": [],\n  \"story\": [\n    {\n      \"text\": \"Вона хоче подивитися свою палітру.\",\n      \"about\": \"other\",\n      \"quote\": \"Покажи мою палітру\"\n    }\n  ],\n  \"app_action\": {\n    \"intent\": \"requested\",\n    \"quote\": \"Покажи мою палітру\",\n    \"tool\": {\n      \"name\": \"looks\"\n    }\n  }\n}"
+   ]
+  },
+  {
+   "джерело": "автоживий-2c7d11e0/ж1_палітра_й_образи_з_розмови/VIDPOVIDI/обмін/00002.json",
+   "репліки": [
+    {
+     "хто": "вона",
+     "текст": "Покажи мою палітру"
+    },
+    {
+     "хто": "стилістка",
+     "текст": "Я показую твою палітру. Вона вже встановлена на «stylist»."
+    },
+    {
+     "хто": "вона",
+     "текст": "Хай основу обере стилістка, а гама буде приглушена"
+    }
+   ],
+   "спроби": [
+    "{\n  \"reply\": \"Гаразд, я зроблю так: основа палітри залишиться за мною, а гаму встановлю на «приглушену».\",\n  \"need\": \"none\",\n  \"facts\": {\n    \"palette\": {\n      \"value\": \"muted_complementary\",\n      \"quote\": \"гама буде приглушена\",\n      \"derived\": true\n    }\n  },\n  \"stages\": [\n    {\n      \"quote\": \"Покажи мою палітру\"\n    }\n  ],\n  \"story\": [\n    {\n      \"text\": \"Вона хоче подивитися свою палітру.\",\n      \"about\": \"other\",\n      \"quote\": \"Покажи мою палітру\"\n    },\n    {\n      \"text\": \"Вона просить мене обрати основу, а гаму зробити приглушеною.\",\n      \"about\": \"palette\",\n      \"quote\": \"Хай основу обере стилістка, а гама буде приглушена\"\n    }\n  ],\n  \"app_action\": {\n    \"intent\": \"requested\",\n    \"quote\": \"Покажи мою палітру\",\n    \"tool\": {\n      \"name\": \"set_palette\",\n      \"args\": {\n        \"gamut\": \"muted\",\n        \"base\": \"stylist\"\n      }\n    }\n  }\n}",
+    "{\n  \"reply\": \"Я показую твою палітру. Вона вже встановлена на «stylist».\",\n  \"need\": \"none\",\n  \"facts\": {\n    \"palette\": {\n      \"value\": \"muted_complementary\",\n      \"quote\": \"гама буде приглушена\",\n      \"derived\": true\n    }\n  },\n  \"stages\": [\n    {\n      \"quote\": \"Покажи мою палітру\"\n    }\n  ],\n  \"story\": [\n    {\n      \"text\": \"Вона хоче подивитися свою палітру.\",\n      \"about\": \"other\",\n      \"quote\": \"Покажи мою палітру\"\n    },\n    {\n      \"text\": \"Вона просить мене обрати основу, а гаму зробити приглушеною.\",\n      \"about\": \"palette\",\n      \"quote\": \"Хай основу обере стилістка, а гама буде приглушена\"\n    }\n  ],\n  \"app_action\": {\n    \"intent\": \"requested\",\n    \"quote\": \"Покажи мою палітру\",\n    \"tool\": {\n      \"name\": \"set_palette\",\n      \"args\": {\n        \"gamut\": \"muted\",\n        \"base\": \"stylist\"\n      }\n    }\n  }\n}"
+   ]
+  },
+  {
+   "джерело": "автоживий-2c7d11e0/ж1_палітра_й_образи_з_розмови/VIDPOVIDI/обмін/00004.json",
+   "репліки": [
+    {
+     "хто": "вона",
+     "текст": "Покажи мою палітру"
+    },
+    {
+     "хто": "стилістка",
+     "текст": "Я показую твою палітру. Вона вже встановлена на «stylist»."
+    },
+    {
+     "хто": "вона",
+     "текст": "Хай основу обере стилістка, а гама буде приглушена"
+    },
+    {
+     "хто": "стилістка",
+     "текст": "Не вийшло зрозуміти. Спробуй ще раз."
+    },
+    {
+     "хто": "вона",
+     "текст": "Покажи мої збережені образи"
+    }
+   ],
+   "спроби": [
+    "{\n  \"reply\": \"Я показую твою палітру. Вона вже встановлена на «stylist».\",\n  \"need\": \"none\",\n  \"facts\": {},\n  \"stages\": [\n    {\n      \"quote\": \"Покажи мою палітру\"\n    }\n  ],\n  \"story\": [\n    {\n      \"text\": \"Вона хоче подивитися свою палітру.\",\n      \"about\": \"other\",\n      \"quote\": \"Покажи мою палітру\"\n    },\n    {\n      \"text\": \"Вона просить стилістку обрати основу, а гаму зробити приглушеною.\",\n      \"about\": \"palette\",\n      \"quote\": \"Хай основу обере стилістка, а гама буде приглушена\"\n    }\n  ],\n  \"app_action\": {\n    \"intent\": \"requested\",\n    \"quote\": \"Покажи мою палітру\",\n    \"tool\": {\n      \"name\": \"looks\"\n    }\n  }\n}",
+    "{\n  \"reply\": \"Я показую твою палітру. Вона вже встановлена на «stylist».\",\n  \"need\": \"none\",\n  \"facts\": {},\n  \"stages\": [\n    {\n      \"quote\": \"Покажи мою палітру\"\n    }\n  ],\n  \"story\": [\n    {\n      \"text\": \"Вона хоче подивитися свою палітру.\",\n      \"about\": \"other\",\n      \"quote\": \"Покажи мою палітру\"\n    },\n    {\n      \"text\": \"Вона просить стилістку обрати основу, а гаму зробити приглушеною.\",\n      \"about\": \"palette\",\n      \"quote\": \"Хай основу обере стилістка, а гама буде приглушена\"\n    }\n  ],\n  \"app_action\": {\n    \"intent\": \"requested\",\n    \"quote\": \"Покажи мою палітру\",\n    \"tool\": {\n      \"name\": \"looks\"\n    }\n  }\n}"
+   ]
+  },
+  {
+   "джерело": "автоживий-2c7d11e0/ж1_палітра_й_образи_з_розмови/VIDPOVIDI/обмін/00006.json",
+   "репліки": [
+    {
+     "хто": "вона",
+     "текст": "Покажи мою палітру"
+    },
+    {
+     "хто": "стилістка",
+     "текст": "Я показую твою палітру. Вона вже встановлена на «stylist»."
+    },
+    {
+     "хто": "вона",
+     "текст": "Хай основу обере стилістка, а гама буде приглушена"
+    },
+    {
+     "хто": "стилістка",
+     "текст": "Не вийшло зрозуміти. Спробуй ще раз."
+    },
+    {
+     "хто": "вона",
+     "текст": "Покажи мої збережені образи"
+    },
+    {
+     "хто": "стилістка",
+     "текст": "Не вийшло зрозуміти. Спробуй ще раз."
+    },
+    {
+     "хто": "вона",
+     "текст": "Відкрий останній"
+    }
+   ],
+   "спроби": [
+    "{\n  \"reply\": \"Я показую твою палітру. Вона вже встановлена на «stylist».\",\n  \"need\": \"none\",\n  \"facts\": {},\n  \"stages\": [\n    {\n      \"quote\": \"Покажи мою палітру\"\n    }\n  ],\n  \"story\": [\n    {\n      \"text\": \"Вона хоче подивитися свою палітру.\",\n      \"about\": \"other\",\n      \"quote\": \"Покажи мою палітру\"\n    }\n  ]\n}"
+   ]
+  },
+  {
+   "джерело": "автоживий-2c7d11e0/ж3_зима/VIDPOVIDI/обмін/00001.json",
+   "репліки": [
+    {
+     "хто": "вона",
+     "текст": "на вулиці мінус десять і сніг, йду на роботу пішки 20 хвилин"
+    }
+   ],
+   "спроби": [
+    "{\n  \"reply\": \"Ти сказала, що сьогодні -10 градусів і сніг, ти йдеш на роботу пішки двадцять хвилин. Записала.\",\n  \"need\": \"case\",\n  \"facts\": {\n    \"weather_band\": {\n      \"value\": \"frost\",\n      \"quote\": \"-10\",\n      \"derived\": true\n    },\n    \"precipitation\": {\n      \"value\": \"snow\",\n      \"quote\": \"сніг\",\n      \"derived\": true\n    },\n    \"walk_min\": {\n      \"value\": 20,\n      \"quote\": \"йду на роботу пішки 20 хвилин\",\n      \"derived\": true\n    }\n  },\n  \"stages\": [\n    {\n      \"quote\": \"на вулиці мінус десять і сніг, йду на роботу пішки 20 хвилин\"\n    }\n  ],\n  \"refusals\": [],\n  \"story\": [\n    {\n      \"text\": \"It's -10 degrees and snowing; she is walking to work for twenty minutes.\",\n      \"about\": \"weather_band\",\n      \"quote\": \"-10 градусів і сніг, йду на роботу пішки 20 хвилин\"\n    }\n  ],\n  \"app_action\": {\n    \"intent\": \"requested\",\n    \"quote\": \"на вулиці мінус десять і сніг, йду на роботу пішки 20 хвилин\",\n    \"tool\": {\n      \"name\": \"save_scenario\",\n      \"args\": {\n        \"as_new\": true\n      }\n    }\n  }\n}",
+    "{\n  \"reply\": \"Ти сказала, що сьогодні -10 градусів морозу та сніг, і ти йдеш на роботу пішки двадцять хвилин. Записала.\",\n  \"need\": \"case\",\n  \"facts\": {\n    \"weather_band\": {\n      \"value\": \"frost\",\n      \"quote\": \"-10 градусів морозу\",\n      \"derived\": true\n    },\n    \"precipitation\": {\n      \"value\": \"snow\",\n      \"quote\": \"сніг\",\n      \"derived\": true\n    },\n    \"walk_min\": {\n      \"value\": 20,\n      \"quote\": \"йду на роботу пішки двадцять хвилин\",\n      \"derived\": true\n    }\n  },\n  \"stages\": [\n    {\n      \"quote\": \"на вулиці мінус десять і сніг, йду на роботу пішки 20 хвилин\"\n    }\n  ],\n  \"refusals\": [],\n  \"story\": [\n    {\n      \"text\": \"It's -10 degrees and snowing; she is walking to work for twenty minutes.\",\n      \"about\": \"weather_band\",\n      \"quote\": \"-10 градусів морозу і сніг, йду на роботу пішки 20 хвилин\"\n    }\n  ],\n  \"app_action\": {\n    \"intent\": \"requested\",\n    \"quote\": \"на вулиці мінус десять і сніг, йду на роботу пішки 20 хвилин\",\n    \"tool\": {\n      \"name\": \"save_scenario\",\n      \"args\": {\n        \"as_new\": true\n      }\n    }\n  }\n}"
+   ]
+  },
+  {
+   "джерело": "автоживий-2c7d11e0/ж3_мороз_зміна_з_чату/VIDPOVIDI/обмін/00001.json",
+   "репліки": [
+    {
+     "хто": "вона",
+     "текст": "на роботу в офіс, йду пішки 20 хвилин, надворі мінус вісім і сніг"
+    }
+   ],
+   "спроби": [
+    "{\n  \"reply\": \"Ти збираєшся на роботу до офісу. Йдеш пішки двадцять хвилин у мороз -8°C зі снігом.\",\n  \"need\": \"case\",\n  \"facts\": {\n    \"occasion\": {\n      \"value\": \"work\",\n      \"quote\": \"на роботу в офіс\",\n      \"derived\": true\n    },\n    \"movement\": {\n      \"value\": \"walk_a_lot\",\n      \"quote\": \"йду пішки 20 хвилин\",\n      \"derived\": true\n    },\n    \"walk_min\": {\n      \"value\": 20,\n      \"quote\": \"йду пішки 20 хвилин\",\n      \"derived\": true\n    },\n    \"goal\": {\n      \"value\": \"express\",\n      \"quote\": \"на роботу в офіс\",\n      \"derived\": true\n    },\n    \"goal_zones\": {\n      \"value\": [\n        \"legs\"\n      ],\n      \"quote\": \"йду пішки 20 хвилин\",\n      \"derived\": true\n    },\n    \"palette\": {\n      \"value\": \"color_block\",\n      \"quote\": \"на роботу в офіс\",\n      \"derived\": true\n    },\n    \"intent\": {\n      \"value\": \"conventional\",\n      \"quote\": \"на роботу в офіс\",\n      \"derived\": true\n    }\n  },\n  \"stages\": [\n    {\n      \"quote\": \"на роботу в офіс, йду пішки 20 хвилин, надворі мінус вісім і сніг\"\n    }\n  ],\n  \"refusals\": [],\n  \"story\": [\n    {\n      \"text\": \"She is going to work at the office and will be walking for twenty minutes in -8°C with snow.\",\n      \"about\": \"occasion\",\n      \"quote\": \"на роботу в офіс, йду пішки 20 хвилин, надворі мінус вісім і сніг\"\n    },\n    {\n      \"text\": \"She is walking for twenty minutes in -8°C with snow.\",\n      \"about\": \"movement\",\n      \"quote\": \"йду пішки 20 хвилин, надворі мінус вісім і сніг\"\n    }\n  ],\n  \"app_action\": {\n    \"intent\": \"requested\",\n    \"quote\": \"на роботу в офіс, йду пішки 20 хвилин, надворі мінус вісім і сніг\",\n    \"tool\": {\n      \"name\": \"save_scenario\",\n      \"args\": {\n        \"as_new\": true\n      }\n    }\n  }\n}"
+   ]
+  },
+  {
+   "джерело": "автоживий-2c7d11e0/ж3_мороз_зміна_з_чату/VIDPOVIDI/обмін/00017.json",
+   "репліки": [
+    {
+     "хто": "вона",
+     "текст": "на роботу в офіс, йду пішки 20 хвилин, надворі мінус вісім і сніг"
+    },
+    {
+     "хто": "стилістка",
+     "текст": "Ти збираєшся на роботу до офісу. Йдеш пішки двадцять хвилин у мороз -8°C зі снігом."
+    },
+    {
+     "хто": "вона",
+     "текст": "заміни черевики на водонепроникні без підборів"
+    }
+   ],
+   "спроби": [
+    "{\n  \"reply\": \"Ти хочеш замінити масивні шкіряні черевики на водонепроникні без підборів.\",\n  \"need\": \"item\",\n  \"question\": \"заміни черевики на водонепроникні без підборів\",\n  \"facts\": {\n    \"occasion\": {\n      \"value\": \"work\",\n      \"quote\": \"на роботу в офіс\",\n      \"derived\": true\n    },\n    \"movement\": {\n      \"value\": \"walk_a_lot\",\n      \"quote\": \"йду пішки 20 хвилин\",\n      \"derived\": true\n    },\n    \"walk_min\": {\n      \"value\": 20,\n      \"quote\": \"йду пішки 20 хвилин\",\n      \"derived\": true\n    },\n    \"goal\": {\n      \"value\": \"express\",\n      \"quote\": \"на роботу в офіс\",\n      \"derived\": true\n    },\n    \"goal_zones\": {\n      \"value\": [\n        \"legs\"\n      ],\n      \"quote\": \"йду пішки 20 хвилин\",\n      \"derived\": true\n    },\n    \"palette\": {\n      \"value\": \"color_block\",\n      \"quote\": \"на роботу в офіс\",\n      \"derived\": true\n    },\n    \"intent\": {\n      \"value\": \"conventional\",\n      \"quote\": \"на роботу в офіс\",\n      \"derived\": true\n    }\n  },\n  \"stages\": [\n    {\n      \"quote\": \"на роботу в офіс, йду пішки 20 хвилин, надворі мінус вісім і сніг\"\n    }\n  ],\n  \"refusals\": [],\n  \"wishes\": [],\n  \"named_items\": [\n    {\n      \"quote\": \"заміни черевики на водонепроникні без підборів\",\n      \"type\": \"ankle_boots\",\n      \"name\": \"водонепроникні без підборів\",\n      \"shop\": \"unknown\",\n      \"colour\": \"black\",\n      \"fabric\": \"leather\",\n      \"hers\": \"no\"\n    }\n  ],\n  \"story\": [\n    {\n      \"text\": \"She is going to work at the office and will be walking for twenty minutes in -8°C with snow.\",\n      \"about\": \"occasion\",\n      \"quote\": \"на роботу в офіс, йду пішки 20 хвилин, надворі мінус вісім і сніг\"\n    },\n    {\n      \"text\": \"She is walking for twenty minutes in -8°C with snow.\",\n      \"about\": \"movement\",\n      \"quote\": \"йду пішки 20 хвилин, надворі мінус вісім і сніг\"\n    }\n  ],\n  \"app_action\": {\n    \"intent\": \"requested\",\n    \"quote\": \"заміни черевики на водонепроникні без підборів\",\n    \"tool\": {\n      \"name\": \"change_look\",\n      \"args\": {\n        \"item\": \"0·о4\",\n        \"wish\": \"водонепроникні без підборів\",\n        \"slot\": \"shoes\"\n      }\n    }\n  }\n}",
+    "{\n  \"reply\": \"Ти збираєшся на роботу до офісу, йтимеш пішки двадцять хвилин у мороз -8°C зі снігом. Хочеш замінити масивні шкіряні черевики на водонепроникні без підборів.\",\n  \"need\": \"item\",\n  \"question\": \"заміни черевики на водонепроникні без підборів\",\n  \"facts\": {\n    \"occasion\": {\n      \"value\": \"work\",\n      \"quote\": \"на роботу в офіс\",\n      \"derived\": true\n    },\n    \"movement\": {\n      \"value\": \"walk_a_lot\",\n      \"quote\": \"йду пішки 20 хвилин\",\n      \"derived\": true\n    },\n    \"walk_min\": {\n      \"value\": 20,\n      \"quote\": \"йду пішки 20 хвилин\",\n      \"derived\": true\n    },\n    \"goal\": {\n      \"value\": \"express\",\n      \"quote\": \"на роботу в офіс\",\n      \"derived\": true\n    },\n    \"goal_zones\": {\n      \"value\": [\n        \"legs\"\n      ],\n      \"quote\": \"йду пішки 20 хвилин\",\n      \"derived\": true\n    },\n    \"palette\": {\n      \"value\": \"color_block\",\n      \"quote\": \"на роботу в офіс\",\n      \"derived\": true\n    },\n    \"intent\": {\n      \"value\": \"conventional\",\n      \"quote\": \"на роботу в офіс\",\n      \"derived\": true\n    }\n  },\n  \"stages\": [\n    {\n      \"quote\": \"на роботу в офіс, йду пішки 20 хвилин, надворі мінус вісім і сніг\"\n    }\n  ],\n  \"refusals\": [],\n  \"wishes\": [],\n  \"named_items\": [\n    {\n      \"quote\": \"заміни черевики на водонепроникні без підборів\",\n      \"type\": \"ankle_boots\",\n      \"name\": \"водонепроникні без підборів\",\n      \"shop\": \"unknown\",\n      \"colour\": \"black\",\n      \"fabric\": \"leather\",\n      \"hers\": \"no\"\n    }\n  ],\n  \"story\": [\n    {\n      \"text\": \"She is going to work at the office and will be walking for twenty minutes in -8°C with snow.\",\n      \"about\": \"occasion\",\n      \"quote\": \"на роботу в офіс, йду пішки 20 хвилин, надворі мінус вісім і сніг\"\n    },\n    {\n      \"text\": \"She is walking for twenty minutes in -8°C with snow.\",\n      \"about\": \"movement\",\n      \"quote\": \"йду пішки 20 хвилин, надворі мінус вісім і сніг\"\n    }\n  ],\n  \"app_action\": {\n    \"intent\": \"requested\",\n    \"quote\": \"заміни черевики на водонепроникні без підборів\",\n    \"tool\": {\n      \"name\": \"change_look\",\n      \"args\": {\n        \"item\": \"0·о4\",\n        \"wish\": \"водонепроникні без підборів\",\n        \"slot\": \"shoes\"\n      }\n    }\n  }\n}"
+   ]
+  },
+  {
+   "джерело": "автоживий-2c7d11e0/ж3_мороз_зміна_з_чату/VIDPOVIDI/обмін/00019.json",
+   "репліки": [
+    {
+     "хто": "вона",
+     "текст": "на роботу в офіс, йду пішки 20 хвилин, надворі мінус вісім і сніг"
+    },
+    {
+     "хто": "стилістка",
+     "текст": "Ти збираєшся на роботу до офісу. Йдеш пішки двадцять хвилин у мороз -8°C зі снігом."
+    },
+    {
+     "хто": "вона",
+     "текст": "хочу сукню замість штанів у цьому образі"
+    }
+   ],
+   "спроби": [
+    "{\n  \"reply\": \"Ти хочеш носити сукню, а не штани в першому образі.\",\n  \"need\": \"none\",\n  \"facts\": {\n    \"occasion\": {\n      \"value\": \"work\",\n      \"quote\": \"на роботу в офіс\",\n      \"derived\": true\n    },\n    \"movement\": {\n      \"value\": \"walk_a_lot\",\n      \"quote\": \"йду пішки 20 хвилин\",\n      \"derived\": true\n    },\n    \"walk_min\": {\n      \"value\": 20,\n      \"quote\": \"йду пішки 20 хвилин\",\n      \"derived\": true\n    },\n    \"goal\": {\n      \"value\": \"express\",\n      \"quote\": \"на роботу в офіс\",\n      \"derived\": true\n    },\n    \"goal_zones\": {\n      \"value\": [\n        \"legs\"\n      ],\n      \"quote\": \"йду пішки 20 хвилин\",\n      \"derived\": true\n    },\n    \"palette\": {\n      \"value\": \"color_block\",\n      \"quote\": \"на роботу в офіс\",\n      \"derived\": true\n    },\n    \"intent\": {\n      \"value\": \"conventional\",\n      \"quote\": \"на роботу в офіс\",\n      \"derived\": true\n    }\n  },\n  \"stages\": [\n    {\n      \"quote\": \"на роботу в офіс, йду пішки 20 хвилин, надворі мінус вісім і сніг\"\n    }\n  ],\n  \"story\": [\n    {\n      \"text\": \"She is going to work at the office and will be walking for twenty minutes in -8°C with snow.\",\n      \"about\": \"occasion\",\n      \"quote\": \"на роботу в офіс, йду пішки 20 хвилин, надворі мінус вісім і сніг\"\n    },\n    {\n      \"text\": \"She is walking for twenty minutes in -8°C with snow.\",\n      \"about\": \"movement\",\n      \"quote\": \"йду пішки 20 хвилин, надворі мінус вісім і сніг\"\n    }\n  ],\n  \"app_action\": {\n    \"intent\": \"requested\",\n    \"quote\": \"хочу сукню замість штанів у цьому образі\",\n    \"tool\": {\n      \"name\": \"change_look\",\n      \"args\": {\n        \"item\": \"0·о2\",\n        \"wish\": \"хочу сукню замість штанів у цьому образі\",\n        \"slot\": \"bottom\"\n      }\n    }\n  }\n}"
+   ]
+  },
+  {
+   "джерело": "автоживий-2c7d11e0/ж3_мороз_зміна_з_чату/VIDPOVIDI/обмін/00025.json",
+   "репліки": [
+    {
+     "хто": "вона",
+     "текст": "на роботу в офіс, йду пішки 20 хвилин, надворі мінус вісім і сніг"
+    },
+    {
+     "хто": "стилістка",
+     "текст": "Ти збираєшся на роботу до офісу. Йдеш пішки двадцять хвилин у мороз -8°C зі снігом."
+    },
+    {
+     "хто": "вона",
+     "текст": "хочу сукню замість штанів у цьому образі"
+    },
+    {
+     "хто": "стилістка",
+     "текст": "Ти хочеш носити сукню, а не штани в першому образі."
+    },
+    {
+     "хто": "вона",
+     "текст": "а якщо буде не мороз, а дощ і плюс два?"
+    }
+   ],
+   "спроби": [
+    "{\n  \"reply\": \"Ти збираєшся на роботу до офісу. Йдеш пішки двадцять хвилин у мороз -8°C зі снігом.\",\n  \"need\": \"case\",\n  \"facts\": {\n    \"occasion\": {\n      \"value\": \"work\",\n      \"quote\": \"на роботу в офіс\",\n      \"derived\": true\n    },\n    \"movement\": {\n      \"value\": \"walk_a_lot\",\n      \"quote\": \"йду пішки 20 хвилин\",\n      \"derived\": true\n    },\n    \"walk_min\": {\n      \"value\": 20,\n      \"quote\": \"йду пішки 20 хвилин\",\n      \"derived\": true\n    },\n    \"goal\": {\n      \"value\": \"express\",\n      \"quote\": \"на роботу в офіс\",\n      \"derived\": true\n    },\n    \"goal_zones\": {\n      \"value\": [\n        \"legs\"\n      ],\n      \"quote\": \"йду пішки 20 хвилин\",\n      \"derived\": true\n    },\n    \"palette\": {\n      \"value\": \"color_block\",\n      \"quote\": \"на роботу в офіс\",\n      \"derived\": true\n    },\n    \"intent\": {\n      \"value\": \"conventional\",\n      \"quote\": \"на роботу в офіс\",\n      \"derived\": true\n    }\n  },\n  \"stages\": [\n    {\n      \"quote\": \"на роботу в офіс, йду пішки 20 хвилин, надворі мінус вісім і сніг\"\n    }\n  ],\n  \"story\": [\n    {\n      \"text\": \"She is going to work at the office and will be walking for twenty minutes in -8°C with snow.\",\n      \"about\": \"occasion\",\n      \"quote\": \"на роботу в офіс, йду пішки 20 хвилин, надворі мінус вісім і сніг\"\n    },\n    {\n      \"text\": \"She is walking for twenty minutes in -8°C with snow.\",\n      \"about\": \"movement\",\n      \"quote\": \"йду пішки 20 хвилин, надворі мінус вісім і сніг\"\n    }\n  ],\n  \"app_action\": {\n    \"intent\": \"requested\",\n    \"quote\": \"хочу сукню замість штанів у цьому образі\",\n    \"tool\": {\n      \"name\": \"change_look\",\n      \"args\": {\n        \"item\": \"0·м-заміна-пр-mxa7ywkb0005\",\n        \"wish\": \"хочу сукню замість штанів у цьому образі\",\n        \"slot\": \"bottom\"\n      }\n    }\n  }\n}",
+    "{\n  \"reply\": \"Ти збираєшся на роботу до офісу. Йдеш пішки двадцять хвилин у мороз -8°C зі снігом.\",\n  \"need\": \"case\",\n  \"facts\": {\n    \"occasion\": {\n      \"value\": \"work\",\n      \"quote\": \"на роботу в офіс\",\n      \"derived\": true\n    },\n    \"movement\": {\n      \"value\": \"walk_a_lot\",\n      \"quote\": \"йду пішки 20 хвилин\",\n      \"derived\": true\n    },\n    \"walk_min\": {\n      \"value\": 20,\n      \"quote\": \"йду пішки 20 хвилин\",\n      \"derived\": true\n    },\n    \"goal\": {\n      \"value\": \"express\",\n      \"quote\": \"на роботу в офіс\",\n      \"derived\": true\n    },\n    \"goal_zones\": {\n      \"value\": [\n        \"legs\"\n      ],\n      \"quote\": \"йду пішки 20 хвилин\",\n      \"derived\": true\n    },\n    \"palette\": {\n      \"value\": \"color_block\",\n      \"quote\": \"на роботу в офіс\",\n      \"derived\": true\n    },\n    \"intent\": {\n      \"value\": \"conventional\",\n      \"quote\": \"на роботу в офіс\",\n      \"derived\": true\n    }\n  },\n  \"stages\": [\n    {\n      \"quote\": \"на роботу в офіс, йду пішки 20 хвилин, надворі мінус вісім і сніг\"\n    }\n  ],\n  \"story\": [\n    {\n      \"text\": \"She is going to work at the office and will be walking for twenty minutes in -8°C with snow.\",\n      \"about\": \"occasion\",\n      \"quote\": \"на роботу в офіс, йду пішки 20 хвилин, надворі мінус вісім і сніг\"\n    },\n    {\n      \"text\": \"She is walking for twenty minutes in -8°C with snow.\",\n      \"about\": \"movement\",\n      \"quote\": \"йду пішки 20 хвилин, надворі мінус вісім і сніг\"\n    }\n  ],\n  \"app_action\": {\n    \"intent\": \"requested\",\n    \"quote\": \"хочу сукню замість штанів у цьому образі\",\n    \"tool\": {\n      \"name\": \"change_look\",\n      \"args\": {\n        \"item\": \"0·м-заміна-пр-mxa7ywkb0005\",\n        \"wish\": \"хочу сукню замість штанів у цьому образі\",\n        \"slot\": \"bottom\"\n      }\n    }\n  }\n}"
+   ]
+  },
+  {
+   "джерело": "автоживий-2c7d11e0/ж3_театр_тріада/VIDPOVIDI/обмін/00001.json",
+   "репліки": [
+    {
+     "хто": "вона",
+     "текст": "вечір у театрі, вистава о 19:00"
+    }
+   ],
+   "спроби": [
+    "{\n  \"reply\": \"Добре, вечірня вистава в театрі о сьомій. Записую.\",\n  \"need\": \"case\",\n  \"facts\": {\n    \"occasion\": {\n      \"value\": \"theatre\",\n      \"quote\": \"вечір у театрі\",\n      \"derived\": true\n    },\n    \"month\": {\n      \"value\": \"february\",\n      \"quote\": \"вечір\",\n      \"derived\": false\n    },\n    \"weekday\": {\n      \"value\": \"today\",\n      \"quote\": \"вечір\",\n      \"derived\": true\n    },\n    \"formality\": {\n      \"value\": \"smart\",\n      \"quote\": \"театр\",\n      \"derived\": false\n    }\n  },\n  \"stages\": [\n    {\n      \"quote\": \"вечір у театрі, вистава о 19:00\",\n      \"place\": \"theatre\",\n      \"outdoors\": false,\n      \"part_of_day\": \"evening\"\n    }\n  ],\n  \"refusals\": [],\n  \"wishes\": [],\n  \"named_items\": [],\n  \"story\": [\n    {\n      \"text\": \"She is going to the theatre for an evening performance at 7pm.\",\n      \"about\": \"occasion\",\n      \"quote\": \"вечір у театрі, вистава о 19:00\"\n    }\n  ],\n  \"app_action\": {\n    \"intent\": \"requested\",\n    \"quote\": \"вечір у театрі, вистава о 19:00\",\n    \"tool\": {\n      \"name\": \"save_scenario\",\n      \"args\": {\n        \"as_new\": true\n      }\n    }\n  }\n}",
+    "{\n  \"reply\": \"Записую. Вечірня вистава в театрі — це «smart» рівень формальності.\",\n  \"need\": \"case\",\n  \"facts\": {\n    \"occasion\": {\n      \"value\": \"theatre\",\n      \"quote\": \"вечір у театрі, вистава о 19:00\",\n      \"derived\": true\n    },\n    \"formality\": {\n      \"value\": \"smart\",\n      \"quote\": \"театр\",\n      \"derived\": false\n    }\n  },\n  \"stages\": [\n    {\n      \"quote\": \"вечір у театрі, вистава о 19:00\",\n      \"place\": \"theatre\",\n      \"outdoors\": false,\n      \"part_of_day\": \"evening\"\n    }\n  ],\n  \"refusals\": [],\n  \"wishes\": [],\n  \"named_items\": [],\n  \"story\": [\n    {\n      \"text\": \"She is going to the theatre for an evening performance at 7pm.\",\n      \"about\": \"occasion\",\n      \"quote\": \"вечір у театрі, вистава о 19:00\"\n    }\n  ],\n  \"app_action\": {\n    \"intent\": \"requested\",\n    \"quote\": \"вечір у театрі, вистава о 19:00\",\n    \"tool\": {\n      \"name\": \"save_scenario\",\n      \"args\": {\n        \"as_new\": true\n      }\n    }\n  }\n}"
+   ]
+  }
+ ],
+ "складання": {
+  "джерело": "міст-розмова-ядро-0312/VIDPOVIDI/обмін/00015.json",
+  "відповідь": "{\"version\":\"1\",\"outfits\":[{\"id\":\"o1\",\"pole\":\"filter_and_rank\",\"items\":[\"#228·01\",\"#58·02\",\"#53·05\",\"#168·06\",\"#109·10\",\"#109·07\",\"#43·12\"],\"caption\":\"Marsala sweater, wool skirt and cashmere coat: warm layers in her palette.\",\"day\":\"Frost at -8 with snow and salt. Wool and cashmere carry the 20-minute walk, and the leather boots have a TPU sole. Formality fits the office (5–6).\",\"worn\":[{\"item\":\"#109·10\",\"near_face\":\"yes\",\"visible_under_coat\":\"no\"}],\"reason\":\"The sweater is fitted and ends at the hip, and the straight calf-length skirt continues the line downward. The coat is straight, so the lines stay vertical. The deep burgundy sits on top as the dominant colour, and the neutral coat and skirt keep the rest quiet. Her shoulder (98), bust (92), waist (74) and hip (99) measurements are close, so the emphasis stays balanced. Fit needs a try-on. The sweater's colour is only known as the 'marsala' interval.\"},{\"id\":\"o2\",\"pole\":\"anchor_first\",\"items\":[\"#193·03\",\"#58·05\",\"#193·06\",\"#35·10\",\"#5·09\",\"#185·07\",\"#50·12\"],\"caption\":\"Built around the dark navy check coat, the most striking piece in the pool.\",\"day\":\"The wool coat, fleece boots (frost-rated, polyurethane sole), cashmere hat and knitted scarf suit -8 and snow. The black dress works indoors at the office.\",\"reason\":\"The bodycon calf-length black dress is a single vertical line, and the straight check coat falls over it. The check adds a blue accent from the palette. Fit on her needs a try-on, because the dress cut comes from a shop-model photo. The dress's formality is unknown.\"},{\"id\":\"o3\",\"pole\":\"ease_the_knot\",\"items\":[\"#33·04\",\"#55·05\",\"#416·06\",\"#42·10\",\"#109·07\"],\"caption\":\"Chocolate set and coat, with the tight spot, the shoe sole, solved by choosing a boot with a polymer sole.\",\"day\":\"The tight spot is grip on snow and salt. The brown boot has a polymer sole, which is safer than a leather sole. The set is cotton, so the wool coat and scarf provide the warmth.\",\"reason\":\"The set has a relaxed cut and a high rise, so the line stays long and soft. The chocolate coat is straight and goes down to the calf. The tone-on-tone brown reads as one vertical line. The beige scarf near the face lifts the colour. Chocolate lies near the palette's red and orange family. The set's formality (3–5) is slightly below the office level. Fit needs a try-on.\"},{\"id\":\"o4\",\"pole\":\"free\",\"items\":[\"#193·01\",\"#80·02\",\"#8·05\",\"#463·06\",\"#83·10\",\"#9·09\",\"#542·07\"],\"caption\":\"Light skirt under a long grey coat: a light-and-dark contrast.\",\"day\":\"The maxi wool coat, fur-lined boots and wool-blend scarf cover the cold. The light grey skirt works for the office.\",\"reason\":\"The fitted black longsleeve ends at the hip. The straight high-rise skirt falls to mid-calf. The long open coat leads the eye up and down. The light skirt makes a contrast of value. Coat sleeve and shoulder measurements need a try-on.\"},{\"id\":\"o5\",\"pole\":\"free\",\"items\":[\"#228·01\",\"#4·02\",\"#49·05\",\"#665·06\",\"#35·10\",\"#89·08\",\"#665·07\"],\"caption\":\"Burgundy against a blue skirt: a blue accent on a neutral base.\",\"day\":\"The wool-blend coat and knitted scarf handle -8. The EVA sole gives grip in snow. The cotton skirt's warmth is unknown, so the coat carries it.\",\"reason\":\"The straight calf-length skirt carries the blue from her eye family. The fitted sweater ends at the hip. The belt over the sweater marks the waist (74), which is the narrowest point. Fit needs a try-on.\"},{\"id\":\"o6\",\"pole\":\"free\",\"items\":[\"#376·03\",\"#37·05\",\"#168·06\",\"#225·10\",\"#5·09\",\"#43·12\"],\"caption\":\"Black lace dress with a deep red scarf near the face.\",\"day\":\"The fitted coat, cashmere hat and boots suit the frost. The dress is polyester, so it needs the coat. Lace works for the office if it is not too sheer.\",\"reason\":\"The bodycon calf-length dress with lace repeats the figure line. The fitted hip-length coat also follows the body. Because the coat is shorter than the dress, a strip of dress shows below it. The deep red scarf is an accent at the face.\"},{\"id\":\"o7\",\"pole\":\"free\",\"items\":[\"#193·01\",\"#58·02\",\"#52·05\",\"#324·06\",\"#168·10\",\"#537·07\"],\"caption\":\"Monochrome grey and beige in different textures.\",\"day\":\"The wool skirt, relaxed calf coat and cashmere scarf suit the frost. The leather boots have a polymer sole.\",\"reason\":\"The straight skirt and the relaxed coat are both calf length, so the eye follows a vertical line. The close tones of the grey and beige are soft. The scarf is the grey neutral. Fit needs a try-on.\"},{\"id\":\"o8\",\"pole\":\"free\",\"items\":[\"#562·03\",\"#125·05\",\"#416·06\",\"#109·10\",\"#219·07\"],\"caption\":\"A floral dress with a plain black coat and a magenta scarf.\",\"day\":\"The relaxed black coat and brown boots cover the walk. The scarf adds warmth. The dress fabric is unknown, so the coat does the work.\",\"reason\":\"The fitted calf-length dress has a floral print that is dark on black. Its pattern contrast is unchecked against hers (58), so verify it at the fitting. The relaxed coat hangs over it. The scarf provides colour near the face.\"},{\"id\":\"o9\",\"pole\":\"free\",\"items\":[\"#44·04\",\"#8·05\",\"#358·06\",\"#42·10\",\"#185·07\"],\"caption\":\"A brown knee-length suit under a long grey-blue coat.\",\"day\":\"The cotton suit is under a wool coat. The boots are brown leather. The sole is unknown, so the grip must be checked in the shop.\",\"deliberate\":[{\"item\":\"#44·04\",\"why\":\"Its formality (7–9) is above the day's 5–6, but it is the only brown suit in the pool with a measured colour that is dark and neutral. The coat and scarf soften it.\"}],\"reason\":\"The suit's cut is unknown, so I make no claim about its silhouette. The knee length draws attention to the knee. The long grey-blue coat lengthens the line. Fit needs a try-on.\"},{\"id\":\"o10\",\"pole\":\"free\",\"items\":[\"#500·01\",\"#80·02\",\"#49·05\",\"#193·06\",\"#83·10\",\"#193·07\"],\"caption\":\"A green silk blouse with a light skirt.\",\"day\":\"The silk blouse is the only layer under the coat, so the coat and fleece boots do the warming. The blouse's formality (4–6) fits the office.\",\"deliberate\":[{\"item\":\"#500·01\",\"why\":\"Green is outside her palette's neutrals. It is a dark green and lies in her accent families, and it is kept on top with neutrals below.\"}],\"reason\":\"The blouse's cut and length are unknown, so the silhouette is claimed only from the straight, high-rise calf-length skirt, with the straight coat over it. The silk's sheen and its colour interval need checking in the shop.\"}],\"needed\":[],\"chosen\":[]}"
+ }
+}

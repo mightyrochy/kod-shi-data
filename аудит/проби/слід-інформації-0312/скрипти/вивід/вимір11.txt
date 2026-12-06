@@ -1,18 +1,48 @@
+# Вимір 11 (17654). ДО — main f0d7102ef, ПІСЛЯ — гілка claude/ошатність-суду-із-запису.
+## python3 вимір11_ошатність_суду.py речі (однаковий на ДО й ПІСЛЯ: інтервал за типом рахує елемент без смуги запису)
+запис у межах типу: 11667
+лише запис: 6949
+лише тип: 2861
+не перетинаються: запис вище: 1096
+не перетинаються: запис нижче: 344
+нема обох: 862
+перетинаються частково: 3695
+речей: 28771
+тип у межах запису: 1297
+не перетинаються, найчастіші (слот, тип): [(('верх', 'футболка'), 324), (('взуття', 'босоніжки'), 118), (('сумка', 'шопер'), 96), (('комплект', 'костюм'), 70), (('взуття', 'чоботи'), 70), (('верхній_шар', 'пальто'), 65), (('низ', 'шорти'), 59), (('взуття', 'туфлі'), 53)]
 
-== офіс, мороз -8, сніг: рядків 143; токенів повідомлення 42465; колонки ['n', 'price', 'kind', 'description', 'warmth', 'dressiness', 'palette_branch', 'garment_length', 'shop_measurements', 'rank_facts']
-   верхній_шар: warmth=medium–warm — 3
-   верхній_шар: warmth=warm — 16
-   взуття: warmth=unknown — 9
-   взуття: warmth=warm insulation — 12
-   головний_убір: warmth=unknown — 3
+## python3 вимір11_ошатність_суду.py образи до.json — на main
+с5 40 складів; {'outfit_level_off_occasion': 26, 'formality_spread_over_limit': 1, 'shoes_register_off_rest': 1}
+с4 40 складів; {'outfit_level_off_occasion': 30, 'formality_spread_over_limit': 3, 'shoes_register_off_rest': 1}
+с6 40 складів; {'outfit_level_off_occasion': 29, 'formality_spread_over_limit': 0, 'shoes_register_off_rest': 0}
+с2 40 складів; {'outfit_level_off_occasion': 26, 'formality_spread_over_limit': 0, 'shoes_register_off_rest': 0}
+с8 40 складів; {'outfit_level_off_occasion': 24, 'formality_spread_over_limit': 3, 'shoes_register_off_rest': 2}
+с3 40 складів; {'outfit_level_off_occasion': 25, 'formality_spread_over_limit': 2, 'shoes_register_off_rest': 1}
+с8_сухо 40 складів; {'outfit_level_off_occasion': 25, 'formality_spread_over_limit': 0, 'shoes_register_off_rest': 0}
+ж3 40 складів; {'outfit_level_off_occasion': 14, 'formality_spread_over_limit': 3, 'shoes_register_off_rest': 3}
 
-== без фактів: рядків 146; токенів повідомлення 42635; колонки ['n', 'price', 'kind', 'description', 'warmth', 'dressiness', 'palette_branch', 'garment_length', 'shop_measurements', 'rank_facts']
-   верхній_шар: warmth=light — 1
-   верхній_шар: warmth=medium — 11
-   верхній_шар: warmth=medium–warm — 1
-   верхній_шар: warmth=unknown — 1
-   верхній_шар: warmth=warm — 6
-   взуття: warmth=light insulation — 4
-   взуття: warmth=unknown — 15
-   взуття: warmth=warm insulation — 3
-   головний_убір: warmth=unknown — 3
+## python3 вимір11_ошатність_суду.py образи після.json — на гілці
+с5 40 складів; {'outfit_level_off_occasion': 40, 'formality_spread_over_limit': 5, 'shoes_register_off_rest': 2}
+с4 40 складів; {'outfit_level_off_occasion': 39, 'formality_spread_over_limit': 10, 'shoes_register_off_rest': 8}
+с6 40 складів; {'outfit_level_off_occasion': 36, 'formality_spread_over_limit': 8, 'shoes_register_off_rest': 5}
+с2 40 складів; {'outfit_level_off_occasion': 30, 'formality_spread_over_limit': 12, 'shoes_register_off_rest': 9}
+с8 40 складів; {'outfit_level_off_occasion': 30, 'formality_spread_over_limit': 7, 'shoes_register_off_rest': 3}
+с3 40 складів; {'outfit_level_off_occasion': 30, 'formality_spread_over_limit': 15, 'shoes_register_off_rest': 13}
+с8_сухо 40 складів; {'outfit_level_off_occasion': 29, 'formality_spread_over_limit': 9, 'shoes_register_off_rest': 4}
+ж3 40 складів; {'outfit_level_off_occasion': 30, 'formality_spread_over_limit': 6, 'shoes_register_off_rest': 2}
+
+## python3 вимір11_ошатність_суду.py звірити до.json після.json
+складів: 320
+formality_spread_over_limit · ні → ні: 241
+formality_spread_over_limit · ні → так: 67
+formality_spread_over_limit · так → ні: 7
+formality_spread_over_limit · так → так: 5
+outfit_level_off_occasion · напрям змінився: 5
+outfit_level_off_occasion · ні → ні: 35
+outfit_level_off_occasion · ні → так: 86
+outfit_level_off_occasion · так → ні: 21
+outfit_level_off_occasion · так → так: 178
+shoes_register_off_rest · ні → ні: 269
+shoes_register_off_rest · ні → так: 43
+shoes_register_off_rest · так → ні: 5
+shoes_register_off_rest · так → так: 3
