@@ -167,9 +167,6 @@
      "волосся",
      "інше"
     ]
-   },
-   "у_рядку": {
-    "так": false
    }
   },
   "kind": {
@@ -486,9 +483,6 @@
      "puffer": "outer_jacket"
     }
    },
-   "у_рядку": {
-    "так": true
-   },
    "невідомо": "the photo shows another item or a logo and the shop's title does not name the item",
    "не_певний": "two neighbouring constructions (pullover or cardigan when the front is hidden)"
   },
@@ -504,9 +498,6 @@
    "означення": "Parts of a set, each coded as a separate item with its own kind and fields.",
    "значення": {
     "речі": true
-   },
-   "у_рядку": {
-    "так": true
    },
    "невідомо": "parts are neither visible on the photo nor named by the shop",
    "не_певний": "the shop names a part that is not on the photo — write the part, source shop"
@@ -538,9 +529,6 @@
    "означення": "Item shades from the core ISCC-NBS register with the share of each.",
    "значення": {
     "реєстр": "відтінки"
-   },
-   "у_рядку": {
-    "так": false
    }
   },
   "metal_tone": {
@@ -588,20 +576,6 @@
      "black": "dark metal (blackening, hematite, black PVD)",
      "mixed": "two metal tones on one item"
     }
-   },
-   "у_рядку": {
-    "так": true,
-    "місця": [
-     "сережки",
-     "кольє",
-     "браслет",
-     "каблучка",
-     "брошка",
-     "волосся",
-     "сумка",
-     "пояс",
-     "взуття"
-    ]
    },
    "невідомо": "hardware or jewellery is obscured or its metal tone cannot be seen"
   },
@@ -664,13 +638,6 @@
      "organic": "coral, amber, mother-of-pearl, shell, horn, wood; vs stone: of organic origin",
      "straw": "straw, raffia, wicker, jute"
     }
-   },
-   "у_рядку": {
-    "так": true,
-    "крім": [
-     "textile",
-     "metal"
-    ]
    },
    "невідомо": "the photo does not let you recognise the substance and the shop does not say",
    "не_певний": "from the photo \"leather or faux leather\", \"fur or faux fur\": only the shop tells them apart"
@@ -758,9 +725,6 @@
      }
     }
    },
-   "у_рядку": {
-    "так": true
-   },
    "невідомо": "the shop gives no composition; fibres are not read from photos"
   },
   "construction": {
@@ -802,12 +766,6 @@
      "nonwoven": "felt, boiled wool, neoprene — no visible threads",
      "braided": "interlaced strips of leather, raffia or cord"
     }
-   },
-   "у_рядку": {
-    "так": true,
-    "крім": [
-     "woven"
-    ]
    },
    "невідомо": "not visible up close and the shop does not say",
    "не_певний": "fine smooth jersey or woven fabric seen from afar"
@@ -878,12 +836,6 @@
      "shirting": "thin dense smooth (poplin, batiste, oxford)"
     }
    },
-   "у_рядку": {
-    "так": true,
-    "крім": [
-     "plain"
-    ]
-   },
    "невідомо": "the fabric is indistinct and the shop does not name its type"
   },
   "surface": {
@@ -938,12 +890,6 @@
      "distressed": "worn effect: lighter patches on folds and edges, frayed threads (washed denim); vs smooth: wear patches visible"
     }
    },
-   "у_рядку": {
-    "так": true,
-    "крім": [
-     "smooth"
-    ]
-   },
    "невідомо": "photo from afar, relief cannot be seen"
   },
   "shine": {
@@ -987,12 +933,6 @@
      "sparkly": "pinpoint sparks (lurex, sequins, rhinestones all over)"
     }
    },
-   "у_рядку": {
-    "так": true,
-    "крім": [
-     "matte"
-    ]
-   },
    "невідомо": "the photo is overexposed or blurry"
   },
   "sheerness": {
@@ -1027,12 +967,6 @@
      "sheer": "details beneath show"
     }
    },
-   "у_рядку": {
-    "так": true,
-    "крім": [
-     "opaque"
-    ]
-   },
    "невідомо": "nothing under the item on the photo"
   },
   "thickness": {
@@ -1066,12 +1000,6 @@
      "medium": "ordinary shirting or suiting, medium folds",
      "thick": "thick edge, large rounded folds (coat fabric, chunky knit, down)"
     }
-   },
-   "у_рядку": {
-    "так": true,
-    "крім": [
-     "medium"
-    ]
    },
    "невідомо": "edges and folds not visible and the shop does not say"
   },
@@ -1112,12 +1040,6 @@
      "semi_rigid": "keeps its overall shape but creases",
      "rigid": "stands on its own, corners and lines straight"
     }
-   },
-   "у_рядку": {
-    "так": true,
-    "крім": [
-     "soft"
-    ]
    },
    "невідомо": "the item is shown only on the body without support and the shop is silent"
   },
@@ -1254,9 +1176,6 @@
       }
      }
     }
-   },
-   "у_рядку": {
-    "так": true
    },
    "невідомо": "the photo is blurry or shows only a fragment"
   },
@@ -1455,9 +1374,6 @@
      }
     }
    },
-   "у_рядку": {
-    "так": true
-   },
    "невідомо": "only part of the item is visible"
   },
   "details": {
@@ -1537,9 +1453,6 @@
      }
     }
    },
-   "у_рядку": {
-    "так": true
-   },
    "невідомо": "only part of the item is visible"
   },
   "front_closure": {
@@ -1569,13 +1482,6 @@
      "wrap": "one panel overlaps deeply, held by a belt or tie; vs double_breasted: no two rows",
      "open": "edges do not meet, no fastening"
     }
-   },
-   "у_рядку": {
-    "так": true,
-    "лише": [
-     "double_breasted",
-     "wrap"
-    ]
    },
    "невідомо": "the front is not visible"
   },
@@ -1710,9 +1616,6 @@
      }
     }
    },
-   "у_рядку": {
-    "так": false
-   },
    "невідомо": "no fastening visible and the shop is silent"
   },
   "pockets": {
@@ -1812,9 +1715,6 @@
      }
     }
    },
-   "у_рядку": {
-    "так": false
-   },
    "невідомо": "only part of the item is visible"
   },
   "collar": {
@@ -1858,9 +1758,6 @@
      "sailor": "square flap at the back"
     }
    },
-   "у_рядку": {
-    "так": true
-   },
    "невідомо": "the neckline is hidden by hair or a scarf"
   },
   "hood": {
@@ -1887,9 +1784,6 @@
      "yes": "sewn on",
      "detachable": "on a zip or snaps — said or seen"
     }
-   },
-   "у_рядку": {
-    "так": true
    }
   },
   "neckline": {
@@ -1954,9 +1848,6 @@
      }
     }
    },
-   "у_рядку": {
-    "так": true
-   },
    "невідомо": "the neckline is covered"
   },
   "sleeve_length": {
@@ -1995,12 +1886,6 @@
      "hand": "covers part of the hand (extra long)"
     }
    },
-   "у_рядку": {
-    "так": true,
-    "крім": [
-     "wrist"
-    ]
-   },
    "невідомо": "the arm is covered or out of frame"
   },
   "armhole": {
@@ -2029,12 +1914,6 @@
      "raglan": "seam runs diagonally from underarm to neckline",
      "kimono": "sleeve cut in one with the body, no shoulder seam"
     }
-   },
-   "у_рядку": {
-    "так": true,
-    "крім": [
-     "set_in"
-    ]
    },
    "невідомо": "the shoulder seam is not visible"
   },
@@ -2071,12 +1950,6 @@
      "flutter": "short flared piece over the shoulder",
      "batwing": "deep armhole to the waist"
     }
-   },
-   "у_рядку": {
-    "так": true,
-    "крім": [
-     "straight"
-    ]
    },
    "невідомо": "the arm is bent or covered"
   },
@@ -2116,9 +1989,6 @@
      "mermaid": "narrow to the knee, sharp flare below"
     }
    },
-   "у_рядку": {
-    "так": true
-   },
    "невідомо": "only part of the item is shown or it is folded",
    "не_певний": "straight or fitted in a non-straight pose"
   },
@@ -2152,9 +2022,6 @@
      "oversized": "clearly bigger than the body, shoulder seam below the shoulder, extra length and width"
     }
    },
-   "у_рядку": {
-    "так": true
-   },
    "невідомо": "on a mannequin or flat with no measurements"
   },
   "waistline": {
@@ -2184,9 +2051,6 @@
      "none": "no waist seam, belt, drawstring or elastic, even if fitted"
     }
    },
-   "у_рядку": {
-    "так": true
-   },
    "невідомо": "the waist is not visible"
   },
   "rise": {
@@ -2211,9 +2075,6 @@
      "mid": "between the waist and the hip bones",
      "low": "on the hip bones or below"
     }
-   },
-   "у_рядку": {
-    "так": true
    },
    "невідомо": "the waistband is covered by a top"
   },
@@ -2265,9 +2126,6 @@
      "floor": "touches the floor or covers the foot (clothing)"
     }
    },
-   "у_рядку": {
-    "так": true
-   },
    "невідомо": "the hem is not visible on the body (close-up, flat, tucked) and no garment length in cm",
    "не_певний": "the hem is between two landmarks — write the range \"X–Y\""
   },
@@ -2300,9 +2158,6 @@
      "partial": "lining in part only",
      "full": "lining throughout"
     }
-   },
-   "у_рядку": {
-    "так": false
    },
    "невідомо": "the inside is not visible and the shop is silent"
   },
@@ -2351,9 +2206,6 @@
      }
     }
    },
-   "у_рядку": {
-    "так": true
-   },
    "невідомо": "the shop does not say and the photo does not show thickness",
    "не_певний": "puffy quilting is visible, no grams or words"
   },
@@ -2380,9 +2232,6 @@
      "water_repellent": "treatment, DWR, \"for drizzle\"",
      "not_protected": "the shop advises keeping it away from moisture"
     }
-   },
-   "у_рядку": {
-    "так": true
    },
    "невідомо": "the shop is silent"
   },
@@ -2424,9 +2273,6 @@
      "winter": "\"winter\"",
      "all_season": "\"all-season\", \"all year\""
     }
-   },
-   "у_рядку": {
-    "так": false
    },
    "невідомо": "the shop is silent"
   },
@@ -2474,9 +2320,6 @@
      "resort": "\"beach\", \"holiday\"",
      "home": "\"home\", \"sleep\", \"lounge\""
     }
-   },
-   "у_рядку": {
-    "так": false
    },
    "невідомо": "the shop names no occasion"
   },
@@ -2566,9 +2409,6 @@
       "текст": true
      }
     }
-   },
-   "у_рядку": {
-    "так": false
    }
   },
   "extras": {
@@ -2628,9 +2468,6 @@
       }
      }
     }
-   },
-   "у_рядку": {
-    "так": true
    }
   },
   "shoe_height": {
@@ -2665,9 +2502,6 @@
      "ankle": "on the ankle bone; above the instep",
      "foot": "below the ankle bone, on the instep (footwear that leaves the ankle bare)"
     }
-   },
-   "у_рядку": {
-    "так": true
    }
   },
   "heel_cm": {
@@ -2682,9 +2516,6 @@
    "означення": "Heel height in centimetres; 0 — no heel.",
    "значення": {
     "число": "см"
-   },
-   "у_рядку": {
-    "так": true
    },
    "не_певний": "from the photo — a range \"4–6\""
   },
@@ -2719,9 +2550,6 @@
      "wedge": "one piece with the sole from heel to toe",
      "sculpted": "unusual shape"
     }
-   },
-   "у_рядку": {
-    "так": true
    }
   },
   "sole_thickness": {
@@ -2745,12 +2573,6 @@
      "medium": "1–3 cm",
      "thick": "over 3 cm (platform)"
     }
-   },
-   "у_рядку": {
-    "так": true,
-    "крім": [
-     "thin"
-    ]
    }
   },
   "tread": {
@@ -2774,12 +2596,6 @@
      "ridged": "fine relief, not visible from the side",
      "lug": "deep lugs visible from the side"
     }
-   },
-   "у_рядку": {
-    "так": true,
-    "крім": [
-     "smooth"
-    ]
    },
    "невідомо": "the bottom or edge of the sole is not visible"
   },
@@ -2810,9 +2626,6 @@
      "jute": "braided rope"
     }
    },
-   "у_рядку": {
-    "так": false
-   },
    "невідомо": "the shop is silent"
   },
   "toe_shape": {
@@ -2840,9 +2653,6 @@
      "square": "straight end",
      "open": "toes visible"
     }
-   },
-   "у_рядку": {
-    "так": true
    }
   },
   "heel_back": {
@@ -2866,12 +2676,6 @@
      "strap": "strap behind the heel",
      "open": "nothing holds the heel"
     }
-   },
-   "у_рядку": {
-    "так": true,
-    "крім": [
-     "closed"
-    ]
    }
   },
   "shoe_straps": {
@@ -2901,9 +2705,6 @@
      "t_bar": "lengthwise strap from toe to ankle joined to a cross strap; vs instep: has the lengthwise strap",
      "ankle": "strap closed around the leg above the heel bone; vs instep: above the foot"
     }
-   },
-   "у_рядку": {
-    "так": true
    }
   },
   "vamp": {
@@ -2947,12 +2748,6 @@
      }
     }
    },
-   "у_рядку": {
-    "так": true,
-    "крім": [
-     "closed"
-    ]
-   },
    "невідомо": "the shoe is seen only from the side or back"
   },
   "bag_shape": {
@@ -2987,9 +2782,6 @@
      "pouch": "soft with a drawstring",
      "envelope": "flat rectangle with a full-width flap"
     }
-   },
-   "у_рядку": {
-    "так": true
    }
   },
   "bag_size": {
@@ -3015,9 +2807,6 @@
      "medium": "~25–35 cm, an A4 sheet does not fit",
      "large": "an A4 sheet fits"
     }
-   },
-   "у_рядку": {
-    "так": true
    }
   },
   "handles": {
@@ -3071,9 +2860,6 @@
       }
      }
     }
-   },
-   "у_рядку": {
-    "так": false
    }
   },
   "brim": {
@@ -3098,9 +2884,6 @@
      "medium": "~5–10 cm",
      "wide": "over ~10 cm"
     }
-   },
-   "у_рядку": {
-    "так": true
    }
   },
   "scarf_width": {
@@ -3124,9 +2907,6 @@
      "medium": "~20–40 cm",
      "wide": "over ~40 cm (wrap)"
     }
-   },
-   "у_рядку": {
-    "так": true
    }
   },
   "belt_width": {
@@ -3150,9 +2930,6 @@
      "medium": "~2.5–5 cm",
      "wide": "over ~5 cm"
     }
-   },
-   "у_рядку": {
-    "так": true
    }
   },
   "worn_at": {
@@ -3179,9 +2956,6 @@
      "high_hip": "on the hip bones, where a jeans waistband sits; above the fullest line of the seat",
      "hip": "on the fullest line of the seat; above mid-thigh"
     }
-   },
-   "у_рядку": {
-    "так": true
    }
   },
   "drop": {
@@ -3216,9 +2990,6 @@
      "waist": "narrowest part of the torso above the navel; above the hip bones"
     }
    },
-   "у_рядку": {
-    "так": true
-   },
    "невідомо": "flat lay with no measurement"
   },
   "jewellery_scale": {
@@ -3249,9 +3020,6 @@
      "medium": "from a button to a palm, ~2–10 cm",
      "large": "larger than a palm, over ~10 cm"
     }
-   },
-   "у_рядку": {
-    "так": true
    }
   },
   "settings": {
@@ -3304,9 +3072,6 @@
       }
      }
     }
-   },
-   "у_рядку": {
-    "так": true
    }
   },
   "metal": {
@@ -3345,9 +3110,6 @@
      "alloy": "costume-jewellery \"metal\" with no name"
     }
    },
-   "у_рядку": {
-    "так": true
-   },
    "невідомо": "the shop does not name the metal"
   },
   "fineness": {
@@ -3366,9 +3128,6 @@
    "означення": "Fineness of the precious metal.",
    "значення": {
     "число": "проба"
-   },
-   "у_рядку": {
-    "так": false
    }
   },
   "plating": {
@@ -3398,9 +3157,6 @@
      "rhodium": "rhodium plating",
      "oxidised": "blackened"
     }
-   },
-   "у_рядку": {
-    "так": true
    }
   },
   "jewellery_motif": {
@@ -3458,9 +3214,6 @@
      "bow": "a bow as a shape or motif",
      "figurative": "people, objects, landscapes, scenes; vs animals and plants: other subject"
     }
-   },
-   "у_рядку": {
-    "так": true
    }
   },
   "nickname": {
@@ -3513,9 +3266,6 @@
      "baseball_cap",
      "flat_cap"
     ]
-   },
-   "у_рядку": {
-    "так": true
    }
   },
   "dressiness": {
@@ -3566,9 +3316,6 @@
     },
     "від_до": true
    },
-   "у_рядку": {
-    "так": true
-   },
    "невідомо": "the photo shows no sign of any step (close-up, flat with no texture) and the shop is silent"
   },
   "warmth": {
@@ -3598,9 +3345,6 @@
     },
     "від_до": true
    },
-   "у_рядку": {
-    "так": true
-   },
    "невідомо": "the fabric is not visible or covered and the shop says nothing about warmth"
   },
   "stretch": {
@@ -3627,12 +3371,6 @@
      "stretch",
      "no_stretch"
     ]
-   },
-   "у_рядку": {
-    "так": true,
-    "лише": [
-     "stretch"
-    ]
    }
   },
   "carry": {
@@ -3652,244 +3390,7 @@
      "on_back",
      "on_waist"
     ]
-   },
-   "у_рядку": {
-    "так": true
    }
-  }
- },
- "рядок": {
-  "порядок": [
-   "nickname",
-   "kind",
-   "parts",
-   "length",
-   "shoe_height",
-   "drop",
-   "worn_at",
-   "silhouette",
-   "fit",
-   "rise",
-   "waistline",
-   "front_closure",
-   "neckline",
-   "collar",
-   "hood",
-   "sleeve_length",
-   "sleeve_shape",
-   "armhole",
-   "material",
-   "fabric_type",
-   "construction",
-   "fiber",
-   "surface",
-   "shine",
-   "sheerness",
-   "thickness",
-   "structure",
-   "print",
-   "trim",
-   "details",
-   "metal",
-   "plating",
-   "metal_tone",
-   "settings",
-   "jewellery_motif",
-   "jewellery_scale",
-   "heel_cm",
-   "heel_shape",
-   "sole_thickness",
-   "tread",
-   "toe_shape",
-   "heel_back",
-   "shoe_straps",
-   "vamp",
-   "bag_shape",
-   "bag_size",
-   "carry",
-   "brim",
-   "scarf_width",
-   "belt_width",
-   "insulation",
-   "water_resistance",
-   "extras",
-   "dressiness",
-   "warmth",
-   "stretch"
-  ],
-  "частини": {
-   "print": [
-    "motif",
-    "scale",
-    "direction",
-    "contrast"
-   ],
-   "trim": [
-    "what",
-    "scale",
-    "motif"
-   ],
-   "neckline": [
-    "shape"
-   ],
-   "insulation": [
-    "degree",
-    "filling"
-   ],
-   "settings": [
-    "what"
-   ],
-   "details": [
-    "what"
-   ],
-   "extras": [
-    "what"
-   ],
-   "fiber": [
-    "fiber"
-   ],
-   "vamp": [
-    "depth",
-    "shape"
-   ]
-  },
-  "звичні": {
-   "print": [
-    "medium",
-    "moderate",
-    "all_over"
-   ],
-   "trim": [
-    "medium"
-   ],
-   "neckline": [
-    "collar"
-   ]
-  },
-  "шаблони": {
-   "length": "to {}",
-   "shoe_height": "to {}",
-   "drop": "to {}",
-   "worn_at": "at {}",
-   "sleeve_length": "{} sleeve",
-   "sleeve_shape": "{} sleeve",
-   "heel_cm": "heel {} cm",
-   "heel_shape": "{} heel",
-   "sole_thickness": "{} sole",
-   "tread": "{} tread",
-   "toe_shape": "{} toe",
-   "heel_back": "{} back",
-   "neckline": "{} neckline",
-   "collar": "{} collar",
-   "hood": "hood",
-   "insulation": "{} insulation",
-   "brim": "{} brim",
-   "metal_tone": "{} metal",
-   "jewellery_scale": "{} size",
-   "rise": "{} rise",
-   "waistline": "{} waist",
-   "vamp": "{} vamp",
-   "extras": "+ {}",
-   "dressiness": "dressiness {}",
-   "warmth": "warmth {}"
-  },
-  "без_шаблону": [
-   "sleeveless",
-   "straps"
-  ],
-  "слова": {
-   "a_line": "a line",
-   "above_elbow": "above elbow",
-   "above_knee": "above knee",
-   "all_over": "all over",
-   "all_season": "all season",
-   "animal_skin": "animal skin",
-   "ankle_boots": "ankle boots",
-   "below_elbow": "below elbow",
-   "below_knee": "below knee",
-   "belt_bag": "belt bag",
-   "bucket_hat": "bucket hat",
-   "case_thickness": "case thickness",
-   "chain_belt": "chain belt",
-   "chain_length": "chain length",
-   "claw_clip": "claw clip",
-   "clear_stone": "clear stone",
-   "clip_catch": "clip catch",
-   "clip_on": "clip on",
-   "coating_wool": "coating wool",
-   "coloured_stone": "coloured stone",
-   "corset_belt": "corset belt",
-   "cuff_earring": "cuff earring",
-   "detachable_collar": "detachable collar",
-   "double_breasted": "double breasted",
-   "east_west": "east west",
-   "elastic_gores": "elastic gores",
-   "faux_fur": "faux fur",
-   "faux_leather": "faux leather",
-   "flip_flops": "flip flops",
-   "french_terry": "french terry",
-   "fur_collar": "fur collar",
-   "fur_trim": "fur trim",
-   "garment_length": "garment length",
-   "gold_plated": "gold plated",
-   "hair_clip": "hair clip",
-   "hair_comb": "hair comb",
-   "hair_tie": "hair tie",
-   "head_circumference": "head circumference",
-   "heel_height": "heel height",
-   "high_hip": "high hip",
-   "hook_wire": "hook wire",
-   "in_seam": "in seam",
-   "insole_length": "insole length",
-   "jersey_fine": "jersey fine",
-   "knitted_in": "knitted in",
-   "lace_ups": "lace ups",
-   "lever_back": "lever back",
-   "lobster_clasp": "lobster clasp",
-   "low_calf": "low calf",
-   "metallic_yarn": "metallic yarn",
-   "mid_calf": "mid calf",
-   "mid_thigh": "mid thigh",
-   "military_insignia": "military insignia",
-   "military_issue": "military issue",
-   "model_height": "model height",
-   "model_size": "model size",
-   "north_south": "north south",
-   "not_protected": "not protected",
-   "off_shoulder": "off shoulder",
-   "one_shoulder": "one shoulder",
-   "open_collar": "open collar",
-   "outer_jacket": "outer jacket",
-   "over_toes": "over toes",
-   "peter_pan": "peter pan",
-   "platform_height": "platform height",
-   "polka_dot": "polka dot",
-   "post_back": "post back",
-   "pussy_bow": "pussy bow",
-   "raincoat_fabric": "raincoat fabric",
-   "semi_rigid": "semi rigid",
-   "semi_sheer": "semi sheer",
-   "set_in": "set in",
-   "shaft_circumference": "shaft circumference",
-   "shaft_height": "shaft height",
-   "shirt_collar": "shirt collar",
-   "short_pile": "short pile",
-   "shoulder_pads": "shoulder pads",
-   "shoulder_width": "shoulder width",
-   "single_breasted": "single breasted",
-   "sleeve_length": "sleeve length",
-   "spring_autumn": "spring autumn",
-   "t_bar": "t bar",
-   "t_shirt": "t shirt",
-   "tie_belt": "tie belt",
-   "toe_post": "toe post",
-   "top_handle": "top handle",
-   "triangle_scarf": "triangle scarf",
-   "turn_ups": "turn ups",
-   "twist_lock": "twist lock",
-   "very_smart": "very smart",
-   "water_repellent": "water repellent",
-   "woven_in": "woven in"
   }
  }
 }

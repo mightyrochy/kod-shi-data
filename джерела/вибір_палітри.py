@@ -40,6 +40,7 @@ import внутрішня_мова as _ВМ
 import дріт_моделі as _ДМ
 import colorspace as _cs
 import колір_річ as _КР
+import колір_тон as _КТ
 import palettes as _ПЛ
 import паспорт_поля as _ПП
 
@@ -80,7 +81,7 @@ import face_features as _ОБ
 ГАМИ = {"muted": "приглушені", "medium": "середні", "vivid": "насичені"}
 ГАМА_КОД = {v: k for k, v in ГАМИ.items()}
 _ГАМА_БЕЗ_ВИБОРУ = "середні"          # те, чим бриф множить хрому схеми без вибору (`brief.НАСИЧЕНІСТЬ`)
-_ТЕМП_ОСНОВИ = {"тепла": "warm", "холодна": "cool", "нейтраль": "achromatic"}   # 2-й сегмент ключа
+_ТЕМП_ОСНОВИ = {"тепла": "warm", "холодна": "cool", "нейтраль": "achromatic", "середина": "neutral"}   # 2-й сегмент ключа
 _ВАГА = {"ядро": "core", "звичайна": "usual", "на_межі": "borderline", "statement": "statement"}
 _ТОН_РИСИ_С_МІН = 8.0     # та сама межа, з якої `палітра_специфікація` бере тон риси якорем дуг
 _ПРИЧИН_МАКС = 3
@@ -329,12 +330,12 @@ def перелік(вхід):
     return пер
 
 
-def _сім_я(h, C):
-    """Сім'я тону риси кодом (`palettes.сім_я_тону` → `дріт_моделі.СІМ_Я`), «neutral» — нижче межі тону."""
-    if h is None or C is None or float(C) < _ТОН_РИСИ_С_МІН:
-        return "neutral"
-    с = _ПЛ.сім_я_тону(float(h))
-    return _ДМ.СІМ_Я.get(с[0], с[0]) if с else "unknown"
+def _сім_я(L, C, h):
+    """Код сім'ї виміряної риси за всіма трьома вимірами Lab."""
+    if L is None or C is None or h is None:
+        return _ВМ.UNKNOWN
+    с = _КТ.код_сім_ї(_ПЛ.lab_з_lch(float(L), float(C), float(h)))
+    return _ВМ.код_або_невідомо("colour_family", с)
 
 
 def _особа(F, п):
@@ -350,12 +351,14 @@ def _особа(F, п):
         оз = _ОБ.ознака_палітри(F, риса)
         о[ключ] = _ОБ.походження_на_дріт(оз)
         р = оз["значення"] or {}
+        if оз.get("оцінка"):
+            о[ключ]["family"] = _ВМ.код_або_невідомо("colour_family", оз["оцінка"].get("сім_я"))
         if оз.get("оцінка") and оз.get("оцінка_hex"):
-            # очі — оцінка моделі: сім'я — її код (`походження_на_дріт`), світлота — з її hex, теж оцінкою
+            # Для оцінки світлоту дає записаний hex; сім’ю — код категорії оцінки.
             о[ключ]["lightness"] = round(_cs.hx(оз["оцінка_hex"])[0])
         if not оз["доступно"]:
             continue
-        о[ключ].update(family=_сім_я(р.get("h"), р.get("C")), lightness=round(float(р["L"])),
+        о[ключ].update(family=_сім_я(р.get("L"), р.get("C"), р.get("h")), lightness=round(float(р["L"])),
                        chroma=round(float(р["C"])))
     о["contrast"].update(_ОБ.походження_на_дріт(_ОБ.ознака_палітри(F, "контраст")))
     т = _ОБ.підтон_палітри(F, самозвіт=п.get("самозвіт"))
@@ -458,10 +461,7 @@ def з_одягом(пер, вхід):
 def _основа_дротом(о):
     """Основа переліку → дріт: коди й числа, без hex (вона не число для моделі, а назва кольору)."""
     return {"rank": о["ранг"], "id": о["id"], "colour": _ВМ.код("color_name", о["назва"]) or _ВМ.UNKNOWN,
-            # сім'я — та, що на чипі (`міст_основи`: нейтраль — `колір_річ.нейтраль`); клітинка з тоном поза всіма
-            # дугами (`сім_я` None) — колір невідомої сім'ї, а не нейтраль (15941: нейтраллю стилістці йшов колір)
-            "family": ("neutral" if о["ахром"] or о.get("сім_я") == "нейтраль"
-                       else _ДМ.СІМ_Я.get(о["сім_я"], о["сім_я"]) if о.get("сім_я") else _ВМ.UNKNOWN),
+            "family": _ВМ.код_або_невідомо("colour_family", о.get("сім_я")),
             "temperature": _ТЕМП_ОСНОВИ.get(о["темп"], о["темп"]), "lightness": о["L"],
             "saturation": ("any" if о["ахром"] else ГАМА_КОД.get(о["смуга"], о["смуга"])),
             "fit": round(float(о.get("бал") or 0), 2), **({"eyes": о["очі"]} if о.get("очі") else {}),
@@ -593,7 +593,7 @@ def _у_особі(*к):
                 return True, "person_contrast=measured"
             if назва == "undertone" and риса.get("class") in ("warm", "cool", "neutral", "olive"):
                 return True, "person_undertone=asserted"
-            if назва == "hair" and риса.get("family") not in (None, "unknown", "withheld"):
+            if назва == "hair" and риса.get("family") in _КТ.НАЗВИ_СІМЕЙ:
                 return True, "person_hair=measured"
         return False, "person_%s=none" % "|".join(к)
     return є_факт

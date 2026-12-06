@@ -1682,7 +1682,7 @@ def ознаки_сміливості(речі):
     C = [_cs.lch(x)[1] for x in lab]
     # СІМ'Ї ТОНУ — СЕКТОРИ КОЛА ХУДОЖНИКА, ТА САМА ЛІЧБА, ЩО K-COMP-03 (2.14-А, `колір_річ.сім_ї_тонів`): доти шість
     # секторів по 60° CIELAB — h175/200/250 (41° кола) були трьома «сім'ями», h30/58/95 (111° кола) — двома.
-    сектори, _ = _КР.сім_ї_тонів([dict(lab=x) for x, c in zip(lab, C) if c >= СМІЛИВІСТЬ["хрома_кольору"]])
+    сектори, _ = _КР.сім_ї_образу([dict(lab=x) for x, c in zip(lab, C) if c >= СМІЛИВІСТЬ["хрома_кольору"]])
     return [к for к, так in (
         ("loud_colour", max(C, default=0.0) >= _РК.REGISTRY["hi_C"]["val"]),
         ("light_dark_contrast", bool(lab) and max(L for L, _, _ in lab) - min(L for L, _, _ in lab)
