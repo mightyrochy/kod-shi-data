@@ -1,0 +1,1580 @@
+{
+  "прогін": "пр-mxbm2ic30005",
+  "ядро": true,
+  "смуга_погоди": null,
+  "вироки_ядра": [
+    {
+      "заява": "palette_choice",
+      "authors": {
+        "scheme": "stylist",
+        "base": "stylist",
+        "saturation": "stylist"
+      },
+      "reasons": {
+        "scheme": [
+          "why_first_advice"
+        ],
+        "base": []
+      },
+      "fallback": null,
+      "rejected": [
+        "reason_not_in_data:why_goal_flatter · goal=none · taken=none"
+      ]
+    },
+    {
+      "заява": "pool_coverage",
+      "взято": 3817,
+      "знято": 21644,
+      "слоти": {
+        "верх": 63,
+        "низ": 168,
+        "сукня": 40,
+        "комплект": 20,
+        "верхній_шар": 44,
+        "взуття": 2071,
+        "сумка": 782,
+        "пояс": 158,
+        "головний_убір": 20,
+        "шарф": 182,
+        "прикраси": 0,
+        "сережки": 69,
+        "намисто": 0,
+        "кольє": 62,
+        "браслет": 55,
+        "каблучка": 47,
+        "брошка": 16,
+        "волосся": 20
+      },
+      "причини": {
+        "below_event_level": 761,
+        "unsupported_kind": 667,
+        "bad_record": 1,
+        "palette_dose": 1608,
+        "outside_palette_selection": 18607
+      },
+      "нестача": [
+        {
+          "слот": "прикраси",
+          "є": 0,
+          "підлога": 20,
+          "причина": {
+            "catalogue_supply": 0
+          }
+        },
+        {
+          "слот": "намисто",
+          "є": 0,
+          "підлога": 20,
+          "причина": {
+            "catalogue_supply": 0
+          }
+        },
+        {
+          "слот": "брошка",
+          "є": 16,
+          "підлога": 20,
+          "причина": {
+            "palette_dose": 6
+          }
+        }
+      ],
+      "невідомі_межі": [
+        {
+          "поле": "смуга_погоди",
+          "скільки": 24032
+        },
+        {
+          "поле": "ошатність",
+          "скільки": 948
+        }
+      ],
+      "рука": 1
+    },
+    {
+      "заява": "bad_record",
+      "річ": "ж-17027@wearme.ua",
+      "збої": [
+        {
+          "вид": "bad_record",
+          "частина": "річ",
+          "поле": "мітки_речі.код.colour",
+          "що": "colour: порожній перелік",
+          "сирий": "[]",
+          "спроба": 1,
+          "секунди": null,
+          "дані": null
+        }
+      ],
+      "рука": 1
+    },
+    {
+      "заява": "hand_2_breakage",
+      "правила": [
+        "K-KOH-02",
+        "K-PAL-18"
+      ],
+      "коди": [
+        "K-KOH-02",
+        "K-KOH-07",
+        "K-PAL-18"
+      ],
+      "місця": [
+        "pool",
+        "judge"
+      ],
+      "доступні": [
+        "K-ACC-01",
+        "K-BOD-02",
+        "K-CRA-01",
+        "K-FIT-03",
+        "K-KOH-02",
+        "K-PAL-18",
+        "K-REG-01",
+        "K-SIL-03"
+      ],
+      "без_входу": {
+        "R-COL-16": "особа.бік_b.вхід: eyes_give_no_side",
+        "K-OUT-33": "сценарій.смуга_погоди: none_or_cold_suppresses_draped",
+        "K-COL-06-M": "метал: no_self_report_no_jewellery_wish_no_undertone",
+        "K-SHO-16": "сценарій.тривалість_год|дорога_пішки_хв|поверхня: none",
+        "R-MUA-02": "сценарій.макіяж: no_makeup_advice_applies",
+        "K-MAT-03": "сценарій.смуга_погоди: none"
+      },
+      "пул": {
+        "браслет": {
+          "removed": 0,
+          "added": 0,
+          "reordered": 36
+        },
+        "брошка": {
+          "removed": 0,
+          "added": 0,
+          "reordered": 4
+        },
+        "верх": {
+          "removed": 6,
+          "added": 5,
+          "reordered": 16
+        },
+        "верхній_шар": {
+          "removed": 4,
+          "added": 2,
+          "reordered": 6
+        },
+        "взуття": {
+          "removed": 4,
+          "added": 13,
+          "reordered": 725
+        },
+        "волосся": {
+          "removed": 1,
+          "added": 1,
+          "reordered": 9
+        },
+        "головний_убір": {
+          "removed": 1,
+          "added": 1,
+          "reordered": 3
+        },
+        "каблучка": {
+          "removed": 0,
+          "added": 0,
+          "reordered": 27
+        },
+        "кольє": {
+          "removed": 0,
+          "added": 0,
+          "reordered": 40
+        },
+        "комплект": {
+          "removed": 3,
+          "added": 3,
+          "reordered": 9
+        },
+        "низ": {
+          "removed": 9,
+          "added": 13,
+          "reordered": 4
+        },
+        "пояс": {
+          "removed": 2,
+          "added": 2,
+          "reordered": 80
+        },
+        "сережки": {
+          "removed": 0,
+          "added": 0,
+          "reordered": 39
+        },
+        "сукня": {
+          "removed": 6,
+          "added": 15,
+          "reordered": 30
+        },
+        "сумка": {
+          "removed": 1,
+          "added": 3,
+          "reordered": 316
+        },
+        "шарф": {
+          "removed": 3,
+          "added": 3,
+          "reordered": 55
+        },
+        "rejected_by": {
+          "palette_dose": 61,
+          "outside_palette_selection": 646
+        }
+      },
+      "запит": [],
+      "рука": 2
+    },
+    {
+      "заява": "pool_coverage",
+      "взято": 3839,
+      "знято": 21622,
+      "слоти": {
+        "верх": 60,
+        "низ": 175,
+        "сукня": 48,
+        "комплект": 20,
+        "верхній_шар": 43,
+        "взуття": 2083,
+        "сумка": 782,
+        "пояс": 158,
+        "головний_убір": 20,
+        "шарф": 182,
+        "прикраси": 0,
+        "сережки": 69,
+        "намисто": 0,
+        "кольє": 61,
+        "браслет": 55,
+        "каблучка": 47,
+        "брошка": 16,
+        "волосся": 20
+      },
+      "причини": {
+        "below_event_level": 33,
+        "unsupported_kind": 667,
+        "bad_record": 1,
+        "palette_dose": 1669,
+        "outside_palette_selection": 19252
+      },
+      "нестача": [
+        {
+          "слот": "прикраси",
+          "є": 0,
+          "підлога": 20,
+          "причина": {
+            "catalogue_supply": 0
+          }
+        },
+        {
+          "слот": "намисто",
+          "є": 0,
+          "підлога": 20,
+          "причина": {
+            "catalogue_supply": 0
+          }
+        },
+        {
+          "слот": "брошка",
+          "є": 16,
+          "підлога": 20,
+          "причина": {
+            "palette_dose": 6
+          }
+        }
+      ],
+      "невідомі_межі": [
+        {
+          "поле": "смуга_погоди",
+          "скільки": 24760
+        },
+        {
+          "поле": "ошатність",
+          "скільки": 948
+        }
+      ],
+      "рука": 2
+    },
+    {
+      "заява": "bad_record",
+      "річ": "ж-17027@wearme.ua",
+      "збої": [
+        {
+          "вид": "bad_record",
+          "частина": "річ",
+          "поле": "мітки_речі.код.colour",
+          "що": "colour: порожній перелік",
+          "сирий": "[]",
+          "спроба": 1,
+          "секунди": null,
+          "дані": null
+        }
+      ],
+      "рука": 2
+    },
+    {
+      "крок": "складання",
+      "збій": {
+        "вид": "схема",
+        "частина": "розбір",
+        "поле": "outfits[work-outfit-01].items",
+        "що": "outfits[work-outfit-01].items: missing dress, set, or top and bottom; outfits[work-outfit-02].items: missing dress, set, or top and bottom; outfits[work-outfit-03].items: missing dress, set, or top and bottom; outfits[work-outfit-04].items: missing dress, set, or top and bottom; outfits[work-outfit-05].items: missing dress, set, or top and bottom; outfits[work-outfit-06].items: missing dress, set, or top and bottom; outfits[work-outfit-07].items: missing dress, set, or top and bottom; outfits[work-outfit-08].items: missing dress, set, or top and bottom; outfits[work-outfit-09].items: missing dress, set, or top and bottom; outfits[work-outfit-10].items: missing dress, set, or top and bottom",
+        "сирий": "{\n  \"version\": \"1\",\n  \"outfits\": [\n    {\n      \"id\": \"work-outfit-01\",\n      \"items\": [\"#30·02\", \"#68·06\", \"#145·07\"],\n      \"caption\": \"Строгий офіційний образ: темно-синя юбка в тонкий жовто-коричневий штрих (#30·02) з вищим поясом підкреслює талію на фігурі Х, поєднується з темно-сірими loafers (#68·06) для офісу та структурованою сіро-коричневою сумкою (#145·07), що несе акцент нейтральної палітри. Візерунок юбки додає візуального інтересу, а матова тканина зберігає форму.\",\n      \"day\": \"work\",\n      \"pole\": \"filter_and_rank\"\n    },\n    {\n      \"id\": \"work-outfit-02\",\n      \"items\": [\"#40·02\", \"#68·06\", \"#90·07\"],\n      \"caption\": \"Релаксований офісний стиль: середньосірі прямі брюки (#40·02) з високим поясом створюють вертикальну лінію, поєднуються з темно-сірими loafers (#68·06) та світло-коричневою шкіряною сумкою (#90·07), яка розширює колірну гаму в коридорі нейтралів.\",\n      \"day\": \"work\",\n      \"pole\": \"filter_and_rank\"\n    },\n    {\n      \"id\": \"work-outfit-03\",\n      \"items\": [\"#15·02\", \"#68·06\", \"#145·07\"],\n      \"caption\": \"Стилізація під костюм: світло-зелені широкі штани (#15·02) у матеріалі 'костюмка' ідеально балансують з сірим верхом (не включено), доповнюються темно-сірими loafers (#68·07) та сумкою (#145·07). Мати фактура тканини створює офіційний вигляд.\",\n      \"day\": \"work\",\n      \"pole\": \"tonal_column\"\n    },\n    {\n      \"id\": \"work-outfit-04\",\n      \"items\": [\"#30·02\", \"#170·06\", \"#40·08\"],\n      \"caption\": \"Акцентний офісний образ: темно-синя штрипчена юбка (#30·02) поєднана з чорними високою підборозкою туфлями (#170·06), що візуально продовжують ногу, та бежевим шкірним ременем (#40·08), який виділяє талію.\",\n      \"day\": \"work\",\n      \"pole\": \"ease_the_knot\"\n    },\n    {\n      \"id\": \"work-outfit-05\",\n      \"items\": [\"#15·02\", \"#91·06\", \"#659·07\"],\n      \"caption\": \"Льотний офісний стиль: світло-зелені широкі штани (#15·02) з високим поясом створюють легкий силует, поєднуються з відкритими чорними сандалами (#91·06) для легкості та кре",
+        "спроба": 1,
+        "секунди": null,
+        "дані": null
+      },
+      "рука": 1
+    },
+    {
+      "заява": "outfit_judged",
+      "образ": "р3-без_коду-1",
+      "склад": [
+        "о1",
+        "о2",
+        "о3",
+        "о4"
+      ],
+      "рука": 3
+    },
+    {
+      "заява": "outfit_judged",
+      "образ": "р4-без_коду-1",
+      "склад": [
+        "о1",
+        "о2",
+        "о3",
+        "о4"
+      ],
+      "рука": 4
+    },
+    {
+      "заява": "outfit_judged",
+      "образ": "work-basique-1",
+      "склад": [
+        "#35·01",
+        "#26·02",
+        "#928·06",
+        "#14·14"
+      ],
+      "рука": 2
+    },
+    {
+      "заява": "outfit_judged",
+      "образ": "work-layers-1",
+      "склад": [
+        "#16·01",
+        "#22·02",
+        "#801·06",
+        "#14·15"
+      ],
+      "рука": 2
+    },
+    {
+      "заява": "outfit_judged",
+      "образ": "work-contrast-1",
+      "склад": [
+        "#6·01",
+        "#59·02",
+        "#189·06",
+        "#27·08"
+      ],
+      "рука": 2
+    },
+    {
+      "заява": "outfit_judged",
+      "образ": "work-neat-1",
+      "склад": [
+        "#35·01",
+        "#26·02",
+        "#873·06",
+        "#27·10"
+      ],
+      "рука": 2
+    },
+    {
+      "заява": "outfit_judged",
+      "образ": "work-dress-1",
+      "склад": [
+        "#26·03",
+        "#873·06",
+        "#14·15"
+      ],
+      "рука": 2
+    },
+    {
+      "заява": "outfit_judged",
+      "образ": "work-dress-2",
+      "склад": [
+        "#19·03",
+        "#873·06",
+        "#14·15"
+      ],
+      "рука": 2
+    },
+    {
+      "заява": "outfit_judged",
+      "образ": "work-dress-3",
+      "склад": [
+        "#14·03",
+        "#928·06",
+        "#14·15"
+      ],
+      "рука": 2
+    },
+    {
+      "заява": "outfit_judged",
+      "образ": "work-dress-4",
+      "склад": [
+        "#26·03",
+        "#928·06",
+        "#14·15"
+      ],
+      "рука": 2
+    },
+    {
+      "заява": "outfit_judged",
+      "образ": "work-dress-5",
+      "склад": [
+        "#36·03",
+        "#195·06",
+        "#14·15"
+      ],
+      "рука": 2
+    },
+    {
+      "заява": "outfit_judged",
+      "образ": "work-set-1",
+      "склад": [
+        "#4·04",
+        "#928·06",
+        "#14·15"
+      ],
+      "рука": 2
+    },
+    {
+      "заява": "hand_2_breakage_judge",
+      "правила": [
+        "K-KOH-02",
+        "K-PAL-18"
+      ],
+      "суд": [
+        {
+          "outfit": "work-basique-1",
+          "trace": [
+            {
+              "правило": "K-KOH-02",
+              "де": "judge",
+              "правильна": [
+                7,
+                7
+              ],
+              "хибна": [
+                6,
+                6
+              ],
+              "дія": "target_band",
+              "речі": [
+                "ж-12267@musthave.ua",
+                "ж-07127@feelyou.com.ua",
+                "ж53-ea411ea8a3adadfea30a@miraton.ua"
+              ],
+              "образ": [
+                "ж-07127@feelyou.com.ua",
+                "ж-10700@cooshwear.com",
+                "ж-12267@musthave.ua",
+                "ж53-ea411ea8a3adadfea30a@miraton.ua"
+              ],
+              "суть": "target_band",
+              "сила": "soft",
+              "сила_нп": 0.5,
+              "блокувала": false
+            },
+            {
+              "правило": "K-KOH-02",
+              "де": "judge",
+              "правильна": [
+                7,
+                7
+              ],
+              "хибна": [
+                6,
+                6
+              ],
+              "дія": "target_band",
+              "речі": [
+                "ж-12267@musthave.ua",
+                "ж-07127@feelyou.com.ua",
+                "ж53-ea411ea8a3adadfea30a@miraton.ua"
+              ],
+              "образ": [
+                "ж-07127@feelyou.com.ua",
+                "ж-10700@cooshwear.com",
+                "ж-12267@musthave.ua",
+                "ж53-ea411ea8a3adadfea30a@miraton.ua"
+              ],
+              "суть": "target_band",
+              "сила": "soft",
+              "сила_нп": 0.5,
+              "блокувала": false
+            },
+            {
+              "правило": "K-PAL-18",
+              "де": "judge",
+              "сила": "strong",
+              "блокувала": false,
+              "образ": [
+                "ж-07127@feelyou.com.ua",
+                "ж-10700@cooshwear.com",
+                "ж-12267@musthave.ua",
+                "ж53-ea411ea8a3adadfea30a@miraton.ua"
+              ],
+              "речі": [
+                "ж53-ea411ea8a3adadfea30a@miraton.ua"
+              ],
+              "суть": "neutral_in_accent_slot",
+              "правильна": {
+                "chroma_from": 10
+              },
+              "хибна": "neutral_accent",
+              "дія": "neutral_in_accent_slot",
+              "сила_нп": 0.5
+            }
+          ]
+        },
+        {
+          "outfit": "work-layers-1",
+          "trace": [
+            {
+              "правило": "K-KOH-02",
+              "де": "judge",
+              "правильна": [
+                7,
+                7
+              ],
+              "хибна": [
+                6,
+                6
+              ],
+              "дія": "keep_neighbor_items",
+              "образ": [
+                "ж-02875@25union.com.ua",
+                "ж-06318@sunwin-store.com",
+                "ж-07596@brenda.ua",
+                "ж-10472@giardini-shoes.com"
+              ],
+              "речі": [
+                "ж-02875@25union.com.ua",
+                "ж-06318@sunwin-store.com",
+                "ж-07596@brenda.ua",
+                "ж-10472@giardini-shoes.com"
+              ],
+              "суть": "keep_neighbor_items",
+              "сила_нп": 0
+            },
+            {
+              "правило": "K-KOH-02",
+              "де": "judge",
+              "правильна": [
+                7,
+                7
+              ],
+              "хибна": [
+                6,
+                6
+              ],
+              "дія": "keep_neighbor_items",
+              "образ": [
+                "ж-02875@25union.com.ua",
+                "ж-06318@sunwin-store.com",
+                "ж-07596@brenda.ua",
+                "ж-10472@giardini-shoes.com"
+              ],
+              "речі": [
+                "ж-02875@25union.com.ua",
+                "ж-06318@sunwin-store.com",
+                "ж-07596@brenda.ua",
+                "ж-10472@giardini-shoes.com"
+              ],
+              "суть": "keep_neighbor_items",
+              "сила_нп": 0
+            }
+          ]
+        },
+        {
+          "outfit": "work-contrast-1",
+          "trace": [
+            {
+              "правило": "K-KOH-02",
+              "де": "judge",
+              "правильна": [
+                7,
+                7
+              ],
+              "хибна": [
+                6,
+                6
+              ],
+              "дія": "target_band",
+              "речі": [
+                "ж-12259@musthave.ua",
+                "ж-06435@alot.com.ua",
+                "ж-09657@attico.ua"
+              ],
+              "образ": [
+                "ж-06435@alot.com.ua",
+                "ж-09657@attico.ua",
+                "ж-12259@musthave.ua",
+                "ж53-c69226d37380e6d59fbf@cultboutique.com.ua"
+              ],
+              "суть": "target_band",
+              "сила": "soft",
+              "сила_нп": 0.5,
+              "блокувала": false
+            },
+            {
+              "правило": "K-KOH-02",
+              "де": "judge",
+              "правильна": [
+                7,
+                7
+              ],
+              "хибна": [
+                6,
+                6
+              ],
+              "дія": "target_band",
+              "речі": [
+                "ж-12259@musthave.ua",
+                "ж-06435@alot.com.ua",
+                "ж-09657@attico.ua"
+              ],
+              "образ": [
+                "ж-06435@alot.com.ua",
+                "ж-09657@attico.ua",
+                "ж-12259@musthave.ua",
+                "ж53-c69226d37380e6d59fbf@cultboutique.com.ua"
+              ],
+              "суть": "target_band",
+              "сила": "soft",
+              "сила_нп": 0.5,
+              "блокувала": false
+            },
+            {
+              "правило": "K-KOH-02",
+              "де": "judge",
+              "правильна": [
+                7,
+                7
+              ],
+              "хибна": [
+                6,
+                6
+              ],
+              "дія": "target_band",
+              "речі": [
+                "ж-12259@musthave.ua",
+                "ж-06435@alot.com.ua",
+                "ж-09657@attico.ua"
+              ],
+              "образ": [
+                "ж-06435@alot.com.ua",
+                "ж-09657@attico.ua",
+                "ж-12259@musthave.ua"
+              ],
+              "суть": "target_band",
+              "сила": "soft",
+              "сила_нп": 0.5,
+              "блокувала": false
+            },
+            {
+              "правило": "K-PAL-18",
+              "де": "judge",
+              "сила": "hint",
+              "блокувала": false,
+              "образ": [
+                "ж-06435@alot.com.ua",
+                "ж-09657@attico.ua",
+                "ж-12259@musthave.ua",
+                "ж53-c69226d37380e6d59fbf@cultboutique.com.ua"
+              ],
+              "речі": [],
+              "суть": "схема «нейтрали+акцент» вимагає акценту в слоті «взуття» (хрома від 10), але в пулі цього слота НЕМА жодної речі з такою хромою",
+              "правильна": "accent_chroma_in_slot",
+              "хибна": "neutral_accent",
+              "дія": "drop_correct_advice",
+              "сила_нп": 0.25
+            },
+            {
+              "правило": "K-PAL-18",
+              "де": "judge",
+              "сила": "hint",
+              "блокувала": false,
+              "образ": [
+                "ж-06435@alot.com.ua",
+                "ж-09657@attico.ua",
+                "ж-12259@musthave.ua",
+                "ж53-c69226d37380e6d59fbf@cultboutique.com.ua"
+              ],
+              "речі": [],
+              "суть": "схема «нейтрали+акцент» вимагає акценту в слоті «пояс» (хрома від 10), але в пулі цього слота НЕМА жодної речі з такою хромою",
+              "правильна": "accent_chroma_in_slot",
+              "хибна": "neutral_accent",
+              "дія": "drop_correct_advice",
+              "сила_нп": 0.25
+            }
+          ]
+        },
+        {
+          "outfit": "work-neat-1",
+          "trace": [
+            {
+              "правило": "K-KOH-02",
+              "де": "judge",
+              "правильна": [
+                7,
+                7
+              ],
+              "хибна": [
+                6,
+                6
+              ],
+              "дія": "target_band",
+              "речі": [
+                "ж-12267@musthave.ua",
+                "ж-07127@feelyou.com.ua",
+                "ж-08314@rito.ua"
+              ],
+              "образ": [
+                "ж-07127@feelyou.com.ua",
+                "ж-08314@rito.ua",
+                "ж-09351@giardini-shoes.com",
+                "ж-12267@musthave.ua"
+              ],
+              "суть": "target_band",
+              "сила": "soft",
+              "сила_нп": 0.5,
+              "блокувала": false
+            },
+            {
+              "правило": "K-KOH-02",
+              "де": "judge",
+              "правильна": [
+                7,
+                7
+              ],
+              "хибна": [
+                6,
+                6
+              ],
+              "дія": "target_band",
+              "речі": [
+                "ж-12267@musthave.ua",
+                "ж-07127@feelyou.com.ua",
+                "ж-08314@rito.ua"
+              ],
+              "образ": [
+                "ж-07127@feelyou.com.ua",
+                "ж-08314@rito.ua",
+                "ж-09351@giardini-shoes.com",
+                "ж-12267@musthave.ua"
+              ],
+              "суть": "target_band",
+              "сила": "soft",
+              "сила_нп": 0.5,
+              "блокувала": false
+            },
+            {
+              "правило": "K-KOH-02",
+              "де": "judge",
+              "правильна": [
+                7,
+                7
+              ],
+              "хибна": [
+                6,
+                6
+              ],
+              "дія": "target_band",
+              "речі": [
+                "ж-12267@musthave.ua",
+                "ж-07127@feelyou.com.ua"
+              ],
+              "образ": [
+                "ж-07127@feelyou.com.ua",
+                "ж-09351@giardini-shoes.com",
+                "ж-12267@musthave.ua"
+              ],
+              "суть": "target_band",
+              "сила": "soft",
+              "сила_нп": 0.5,
+              "блокувала": false
+            }
+          ]
+        },
+        {
+          "outfit": "work-dress-1",
+          "trace": [
+            {
+              "правило": "K-KOH-02",
+              "де": "judge",
+              "правильна": [
+                7,
+                7
+              ],
+              "хибна": [
+                6,
+                6
+              ],
+              "дія": "keep_neighbor_items",
+              "образ": [
+                "ж-00122@natalibolgar.com",
+                "ж-07596@brenda.ua",
+                "ж-09351@giardini-shoes.com"
+              ],
+              "речі": [
+                "ж-00122@natalibolgar.com",
+                "ж-07596@brenda.ua",
+                "ж-09351@giardini-shoes.com"
+              ],
+              "суть": "keep_neighbor_items",
+              "сила_нп": 0
+            },
+            {
+              "правило": "K-KOH-02",
+              "де": "judge",
+              "правильна": [
+                7,
+                7
+              ],
+              "хибна": [
+                6,
+                6
+              ],
+              "дія": "keep_neighbor_items",
+              "образ": [
+                "ж-00122@natalibolgar.com",
+                "ж-07596@brenda.ua",
+                "ж-09351@giardini-shoes.com"
+              ],
+              "речі": [
+                "ж-00122@natalibolgar.com",
+                "ж-07596@brenda.ua",
+                "ж-09351@giardini-shoes.com"
+              ],
+              "суть": "keep_neighbor_items",
+              "сила_нп": 0
+            }
+          ]
+        },
+        {
+          "outfit": "work-dress-2",
+          "trace": [
+            {
+              "правило": "K-KOH-02",
+              "де": "judge",
+              "правильна": [
+                7,
+                7
+              ],
+              "хибна": [
+                6,
+                6
+              ],
+              "дія": "target_band",
+              "речі": [
+                "ж-13957@wearme.ua"
+              ],
+              "образ": [
+                "ж-07596@brenda.ua",
+                "ж-09351@giardini-shoes.com",
+                "ж-13957@wearme.ua"
+              ],
+              "суть": "target_band",
+              "сила": "soft",
+              "сила_нп": 0.5,
+              "блокувала": false
+            },
+            {
+              "правило": "K-KOH-02",
+              "де": "judge",
+              "правильна": [
+                7,
+                7
+              ],
+              "хибна": [
+                6,
+                6
+              ],
+              "дія": "target_band",
+              "речі": [
+                "ж-13957@wearme.ua"
+              ],
+              "образ": [
+                "ж-07596@brenda.ua",
+                "ж-09351@giardini-shoes.com",
+                "ж-13957@wearme.ua"
+              ],
+              "суть": "target_band",
+              "сила": "soft",
+              "сила_нп": 0.5,
+              "блокувала": false
+            }
+          ]
+        },
+        {
+          "outfit": "work-dress-3",
+          "trace": [
+            {
+              "правило": "K-KOH-02",
+              "де": "judge",
+              "правильна": [
+                7,
+                7
+              ],
+              "хибна": [
+                6,
+                6
+              ],
+              "дія": "keep_neighbor_items",
+              "образ": [
+                "ж-00408@feelyou.com.ua",
+                "ж-07596@brenda.ua",
+                "ж-10700@cooshwear.com"
+              ],
+              "речі": [
+                "ж-00408@feelyou.com.ua",
+                "ж-07596@brenda.ua",
+                "ж-10700@cooshwear.com"
+              ],
+              "суть": "keep_neighbor_items",
+              "сила_нп": 0
+            },
+            {
+              "правило": "K-KOH-02",
+              "де": "judge",
+              "правильна": [
+                7,
+                7
+              ],
+              "хибна": [
+                6,
+                6
+              ],
+              "дія": "keep_neighbor_items",
+              "образ": [
+                "ж-00408@feelyou.com.ua",
+                "ж-07596@brenda.ua",
+                "ж-10700@cooshwear.com"
+              ],
+              "речі": [
+                "ж-00408@feelyou.com.ua",
+                "ж-07596@brenda.ua",
+                "ж-10700@cooshwear.com"
+              ],
+              "суть": "keep_neighbor_items",
+              "сила_нп": 0
+            }
+          ]
+        },
+        {
+          "outfit": "work-dress-4",
+          "trace": [
+            {
+              "правило": "K-KOH-02",
+              "де": "judge",
+              "правильна": [
+                7,
+                7
+              ],
+              "хибна": [
+                6,
+                6
+              ],
+              "дія": "keep_neighbor_items",
+              "образ": [
+                "ж-00122@natalibolgar.com",
+                "ж-07596@brenda.ua",
+                "ж-10700@cooshwear.com"
+              ],
+              "речі": [
+                "ж-00122@natalibolgar.com",
+                "ж-07596@brenda.ua",
+                "ж-10700@cooshwear.com"
+              ],
+              "суть": "keep_neighbor_items",
+              "сила_нп": 0
+            },
+            {
+              "правило": "K-KOH-02",
+              "де": "judge",
+              "правильна": [
+                7,
+                7
+              ],
+              "хибна": [
+                6,
+                6
+              ],
+              "дія": "keep_neighbor_items",
+              "образ": [
+                "ж-00122@natalibolgar.com",
+                "ж-07596@brenda.ua",
+                "ж-10700@cooshwear.com"
+              ],
+              "речі": [
+                "ж-00122@natalibolgar.com",
+                "ж-07596@brenda.ua",
+                "ж-10700@cooshwear.com"
+              ],
+              "суть": "keep_neighbor_items",
+              "сила_нп": 0
+            }
+          ]
+        },
+        {
+          "outfit": "work-dress-5",
+          "trace": [
+            {
+              "правило": "K-KOH-02",
+              "де": "judge",
+              "правильна": [
+                7,
+                7
+              ],
+              "хибна": [
+                6,
+                6
+              ],
+              "дія": "keep_neighbor_items",
+              "образ": [
+                "ж-07596@brenda.ua",
+                "ж-16249@wearme.ua",
+                "ж53-c11a56ededf6ef78f072@theoriginals.com.ua"
+              ],
+              "речі": [
+                "ж-07596@brenda.ua",
+                "ж-16249@wearme.ua",
+                "ж53-c11a56ededf6ef78f072@theoriginals.com.ua"
+              ],
+              "суть": "keep_neighbor_items",
+              "сила_нп": 0
+            },
+            {
+              "правило": "K-KOH-02",
+              "де": "judge",
+              "правильна": [
+                7,
+                7
+              ],
+              "хибна": [
+                6,
+                6
+              ],
+              "дія": "keep_neighbor_items",
+              "образ": [
+                "ж-07596@brenda.ua",
+                "ж-16249@wearme.ua",
+                "ж53-c11a56ededf6ef78f072@theoriginals.com.ua"
+              ],
+              "речі": [
+                "ж-07596@brenda.ua",
+                "ж-16249@wearme.ua",
+                "ж53-c11a56ededf6ef78f072@theoriginals.com.ua"
+              ],
+              "суть": "keep_neighbor_items",
+              "сила_нп": 0
+            },
+            {
+              "правило": "K-PAL-18",
+              "де": "judge",
+              "сила": "hint",
+              "блокувала": false,
+              "образ": [
+                "ж-07596@brenda.ua",
+                "ж-16249@wearme.ua",
+                "ж53-c11a56ededf6ef78f072@theoriginals.com.ua"
+              ],
+              "речі": [],
+              "суть": "схема «нейтрали+акцент» вимагає акценту в слоті «взуття» (хрома від 10), але в пулі цього слота НЕМА жодної речі з такою хромою",
+              "правильна": "accent_chroma_in_slot",
+              "хибна": "neutral_accent",
+              "дія": "drop_correct_advice",
+              "сила_нп": 0.25
+            }
+          ]
+        },
+        {
+          "outfit": "work-set-1",
+          "trace": [
+            {
+              "правило": "K-KOH-02",
+              "де": "judge",
+              "правильна": [
+                7,
+                7
+              ],
+              "хибна": [
+                6,
+                6
+              ],
+              "дія": "keep_neighbor_items",
+              "образ": [
+                "ж-04700@brenda.ua",
+                "ж-07596@brenda.ua",
+                "ж-10700@cooshwear.com"
+              ],
+              "речі": [
+                "ж-07596@brenda.ua",
+                "ж-10700@cooshwear.com"
+              ],
+              "суть": "keep_neighbor_items",
+              "сила_нп": 0
+            },
+            {
+              "правило": "K-KOH-02",
+              "де": "judge",
+              "правильна": [
+                7,
+                7
+              ],
+              "хибна": [
+                6,
+                6
+              ],
+              "дія": "keep_neighbor_items",
+              "образ": [
+                "ж-04700@brenda.ua",
+                "ж-07596@brenda.ua",
+                "ж-10700@cooshwear.com"
+              ],
+              "речі": [
+                "ж-07596@brenda.ua",
+                "ж-10700@cooshwear.com"
+              ],
+              "суть": "keep_neighbor_items",
+              "сила_нп": 0
+            }
+          ]
+        }
+      ],
+      "рука": 2
+    },
+    {
+      "заява": "outfit_judged",
+      "образ": "work-outfit-01",
+      "склад": [
+        "#4·01",
+        "#32·02",
+        "#68·06"
+      ],
+      "рука": 1
+    },
+    {
+      "заява": "outfit_judged",
+      "образ": "work-outfit-02",
+      "склад": [
+        "#15·03",
+        "#7·03",
+        "#68·06"
+      ],
+      "рука": 1
+    },
+    {
+      "заява": "outfit_judged",
+      "образ": "work-outfit-03",
+      "склад": [
+        "#46·01",
+        "#15·02",
+        "#68·06"
+      ],
+      "рука": 1
+    },
+    {
+      "заява": "outfit_judged",
+      "образ": "work-outfit-04",
+      "склад": [
+        "#19·03",
+        "#40·02",
+        "#68·06"
+      ],
+      "рука": 1
+    },
+    {
+      "заява": "outfit_judged",
+      "образ": "work-outfit-05",
+      "склад": [
+        "#19·01",
+        "#43·02",
+        "#68·06"
+      ],
+      "рука": 1
+    },
+    {
+      "заява": "outfit_judged",
+      "образ": "work-outfit-06",
+      "склад": [
+        "#32·01",
+        "#99·02",
+        "#68·06"
+      ],
+      "рука": 1
+    },
+    {
+      "заява": "outfit_judged",
+      "образ": "work-outfit-07",
+      "склад": [
+        "#39·01",
+        "#32·02",
+        "#68·06"
+      ],
+      "рука": 1
+    },
+    {
+      "заява": "outfit_judged",
+      "образ": "work-outfit-08",
+      "склад": [
+        "#60·01",
+        "#40·02",
+        "#68·06"
+      ],
+      "рука": 1
+    },
+    {
+      "заява": "outfit_judged",
+      "образ": "work-outfit-09",
+      "склад": [
+        "#1·03",
+        "#40·02",
+        "#68·06"
+      ],
+      "рука": 1
+    },
+    {
+      "заява": "outfit_judged",
+      "образ": "work-outfit-10",
+      "склад": [
+        "#32·01",
+        "#99·02",
+        "#68·06"
+      ],
+      "рука": 1
+    },
+    {
+      "заява": "outfit_judged",
+      "образ": "work-basique-1:ремонт",
+      "склад": [
+        "#35·01",
+        "#26·02",
+        "#928·06"
+      ],
+      "рука": 2
+    },
+    {
+      "заява": "outfit_judged",
+      "образ": "work-layers-1:ремонт",
+      "склад": [
+        "#16·01",
+        "#22·02",
+        "#801·06"
+      ],
+      "рука": 2
+    },
+    {
+      "заява": "outfit_judged",
+      "образ": "work-contrast-1:ремонт",
+      "склад": [
+        "#6·01",
+        "#59·02",
+        "#189·06"
+      ],
+      "рука": 2
+    },
+    {
+      "заява": "outfit_judged",
+      "образ": "work-neat-1:ремонт",
+      "склад": [
+        "#35·01",
+        "#26·02",
+        "#873·06"
+      ],
+      "рука": 2
+    },
+    {
+      "заява": "outfit_judged",
+      "образ": "work-set-1:ремонт",
+      "склад": [
+        "#4·04",
+        "#928·06"
+      ],
+      "рука": 2
+    },
+    {
+      "заява": "model_did_not_choose_for_repair",
+      "образ": "work-dress-1",
+      "рука": 2
+    },
+    {
+      "заява": "model_did_not_choose_for_repair",
+      "образ": "work-dress-2",
+      "рука": 2
+    },
+    {
+      "заява": "model_did_not_choose_for_repair",
+      "образ": "work-dress-3",
+      "рука": 2
+    },
+    {
+      "заява": "model_did_not_choose_for_repair",
+      "образ": "work-dress-4",
+      "рука": 2
+    },
+    {
+      "заява": "model_did_not_choose_for_repair",
+      "образ": "work-dress-5",
+      "рука": 2
+    },
+    {
+      "заява": "model_did_not_choose_for_repair",
+      "образ": "work-outfit-01",
+      "рука": 1
+    },
+    {
+      "заява": "model_did_not_choose_for_repair",
+      "образ": "work-outfit-02",
+      "рука": 1
+    },
+    {
+      "заява": "model_did_not_choose_for_repair",
+      "образ": "work-outfit-03",
+      "рука": 1
+    },
+    {
+      "заява": "model_did_not_choose_for_repair",
+      "образ": "work-outfit-04",
+      "рука": 1
+    },
+    {
+      "заява": "model_did_not_choose_for_repair",
+      "образ": "work-outfit-06",
+      "рука": 1
+    },
+    {
+      "заява": "model_did_not_choose_for_repair",
+      "образ": "work-outfit-07",
+      "рука": 1
+    },
+    {
+      "заява": "model_did_not_choose_for_repair",
+      "образ": "work-outfit-08",
+      "рука": 1
+    },
+    {
+      "заява": "model_did_not_choose_for_repair",
+      "образ": "work-outfit-09",
+      "рука": 1
+    },
+    {
+      "заява": "model_did_not_choose_for_repair",
+      "образ": "work-outfit-10",
+      "рука": 1
+    },
+    {
+      "крок": "текст_картки",
+      "збій": {
+        "вид": "текст_картки",
+        "частина": "розбір",
+        "поле": "facts",
+        "що": "silhouette_missing: f14, f15, f16, f17, f18; facts_not_told: f10, f11, f12, f13, f9",
+        "сирий": null,
+        "спроба": 1,
+        "секунди": null,
+        "дані": {
+          "відхилення": {
+            "silhouette_missing": 1,
+            "facts_not_told": 1
+          }
+        }
+      },
+      "рука": 2
+    },
+    {
+      "крок": "текст_картки",
+      "збій": {
+        "вид": "текст_картки",
+        "частина": "розбір",
+        "поле": "facts",
+        "що": "silhouette_missing: f15, f16, f17, f18, f19; advice_item_missing; facts_not_told: f11",
+        "сирий": null,
+        "спроба": 1,
+        "секунди": null,
+        "дані": {
+          "відхилення": {
+            "silhouette_missing": 1,
+            "advice_item_missing": 1,
+            "facts_not_told": 1
+          }
+        }
+      },
+      "рука": 1
+    },
+    {
+      "крок": "текст_картки",
+      "збій": {
+        "вид": "текст_картки",
+        "частина": "розбір",
+        "поле": "facts",
+        "що": "silhouette_missing: f14, f15, f16, f17, f18; facts_not_told: f10, f11, f12, f13, f9",
+        "сирий": null,
+        "спроба": 2,
+        "секунди": null,
+        "дані": {
+          "відхилення": {
+            "silhouette_missing": 1,
+            "facts_not_told": 1
+          }
+        }
+      },
+      "рука": 2
+    },
+    {
+      "крок": "текст_картки",
+      "збій": {
+        "вид": "текст_картки",
+        "частина": "розбір",
+        "поле": "facts",
+        "що": "advice_item_missing; facts_not_told: f11",
+        "сирий": null,
+        "спроба": 2,
+        "секунди": null,
+        "дані": {
+          "відхилення": {
+            "advice_item_missing": 1,
+            "facts_not_told": 1
+          }
+        }
+      },
+      "рука": 1
+    }
+  ],
+  "картки": [
+    {
+      "рука": 3,
+      "збій": false,
+      "вирок": "р3-без_коду-1",
+      "речі": [
+        {
+          "назва": "блузка",
+          "слот": "верх",
+          "id": "о1"
+        },
+        {
+          "назва": "піджак до костюма",
+          "слот": "верхній_шар",
+          "id": "о2"
+        },
+        {
+          "назва": "спідниця-олівець",
+          "слот": "низ",
+          "id": "о3"
+        },
+        {
+          "назва": "туфлі-човники",
+          "слот": "взуття",
+          "id": "о4"
+        }
+      ],
+      "текст": "Вона хоче елегантний робочий образ, поєднавши свою жовту блузку з чітким двобортним костюмом.\nЇї блузка вільного крою, з довгими рукавами та частковим відтінком жовтого кольору виготовлена з бавовни.\nВугільно-сірий жакет і спідниця олівець середньої довжини з вовняної суміші створюють елегантний силует.\nСтильні чорні шкіряні туфлі-човники на шпильці завершують образ.\nЯк це носити\nПеревір, чи жовта блузка достатньо яскрава, щоб збалансувати темний вугільно-сірий костюм; якщо вона здається надто приглушеною або вицвілою, заміни її на більш насичений відтінок.\nАбо додати картинку вручну\nВдягнеш?\nвдягну як є\nзмінила б одну річ\nне вдягну\nЦе саме твоє — чи просто гарний образ?\nсаме моє\nпросто гарний\nне моє\nЩо скажеш про цей образ?\n\nКілька речень, як подрузі: що впало в око, що б змінила.\n\nабо скажи голосом — це швидше\nЗаписати вердикт"
+    },
+    {
+      "рука": 4,
+      "збій": false,
+      "вирок": "р4-без_коду-1",
+      "речі": [
+        {
+          "назва": "Жовта довга сорочка",
+          "слот": "верх",
+          "id": "о1"
+        },
+        {
+          "назва": "Піджак двобортного костюма",
+          "слот": "верхній_шар",
+          "id": "о2"
+        },
+        {
+          "назва": "Штани в комплекті",
+          "слот": "низ",
+          "id": "о3"
+        },
+        {
+          "назва": "Мінімалістичні шкіряні лофери",
+          "слот": "взуття",
+          "id": "о4"
+        }
+      ],
+      "текст": "Другий образЖовта довга сорочкаріч з фотоПіджак двобортного костюмазамінитиШтани в комплектізамінитиМінімалістичні шкіряні лоферизамінитиТи хочеш елегантний робочий образ, який включатиме жовту сорочку з твого фото та двобортний костюм.\nПредмет у слоті «верх» — це жовта вільна довга сорочка з довгими рукавами, виготовлена з однотонної бавовняної тканини без візерунків.\nТвій верхній одяг буде піджак двобортного костюма та прямі вовняні штани.\nТи маєш доповнити цей ансамбль мінімалістичними шкіряними лоферами з елегантним закритим носком і гладкою телячою шкірою.Як це носитиЩоб яскрава жовта сорочка гармонійно поєднувалася з нейтральними тонами твого костюма, одягни темний шовковий або бавовняний шарф поверх розслабленого коміра сорочки.Приміряти на себеАбо додати картинку вручнуПоказатиВдягнеш?вдягну як єзмінила б одну річне вдягнуЦе саме твоє — чи просто гарний образ?саме моєпросто гарнийне моєЩо скажеш про цей образ?Кілька речень, як подрузі: що впало в око, що б змінила.або скажи голосом — це швидшеколірфасонпоєднаннястильнагодапогодазручністьцінане впевнена, що на мені так будехочу спробуватисправа у фотоЗаписати вердикт"
+    },
+    {
+      "рука": 2,
+      "збій": false,
+      "вирок": "work-neat-1:ремонт",
+      "речі": [
+        {
+          "назва": "Оливковий топ з віскозою MH STUDIO",
+          "слот": "верх",
+          "id": "ж-12267@musthave.ua"
+        },
+        {
+          "назва": "Штани теплі палаццо сірі",
+          "слот": "низ",
+          "id": "ж-07127@feelyou.com.ua"
+        },
+        {
+          "назва": "Черевики замшеві коричневі",
+          "слот": "взуття",
+          "id": "ж-09351@giardini-shoes.com"
+        }
+      ],
+      "текст": "Третій образОливковий топ з віскозою MH STUDIOmusthave · 2 399 ₴замінитиШтани теплі палаццо сіріfeelyou · 1 999 ₴замінитиЧеревики замшеві коричневіgiardini-shoes · 8 000 ₴замінитиРазом12 398 ₴Чому цей образОливкова двобортна куртка та сірі штани-кльош створюють контраст між приталеним верхом і розширеним низом, що візуально змінює пропорції фігури.\nТемно-коричневі ботильйони на підборах до тону брюк продовжують лінію ніг, роблячи силует суворішим для роботи.\nСорочка має приталений крій, що підкреслює талію і створює стрункий силует.Як це носитиОпусти штани на одну-дві сходинки, щоб показати носок взуття й уникнути надто широкого візуального блоку.Перед покупкою звір свої мірки з таблицею розмірів крамниці.Приміряти на себеАбо додати картинку вручнуПоказатиВдягнеш?вдягну як єзмінила б одну річне вдягнуЦе саме твоє — чи просто гарний образ?саме моєпросто гарнийне моєЩо скажеш про цей образ?Кілька речень, як подрузі: що впало в око, що б змінила.або скажи голосом — це швидшеколірфасонпоєднаннястильнагодапогодазручністьцінане впевнена, що на мені так будехочу спробуватисправа у фотоЗаписати вердикт"
+    },
+    {
+      "рука": 1,
+      "збій": false,
+      "вирок": "work-outfit-05",
+      "речі": [
+        {
+          "назва": "Зелений жакет у принт гусячу лапку",
+          "слот": "верх",
+          "id": "ж-12065@theoriginals.com.ua"
+        },
+        {
+          "назва": "Спідниця міді зеленого кольору з розрізом спереду",
+          "слот": "низ",
+          "id": "ж53-1dc48bbb559456685267@onebyone.ua"
+        },
+        {
+          "назва": "Лофери шкіряні сині",
+          "слот": "взуття",
+          "id": "ж53-2d58e73fc3a7d58e08bf@giardini-shoes.com"
+        }
+      ],
+      "текст": "Четвертий образЗелений жакет у принт гусячу лапкуtheoriginals · 8 600 ₴замінитиСпідниця міді зеленого кольору з розрізом спередуonebyone · 2 790 ₴замінитиЛофери шкіряні синіgiardini-shoes · 6 900 ₴замінитиРазом18 290 ₴Чому цей образТвій образ на роботу виглядає простішим, ніж це зазвичай потрібно для офісу.\nСтилістка обрала схему нейтральний фон із яскравим акцентом на верхній частині тіла.\nОсновним кольоровим базисом у цьому вбранні слугує бірюзовий відтінок.\nПрямий крій та довжина до стегна у блейзері ведуть погляд рівно вниз уздовж фігури, не підкреслюючи талію.\nПриталений силует і міді-довжина спідниці створюють чіткі лінії низу, що контрастувати з розширеною формою верху.\nСвітлість лоферів візуально перерізає лінію ноги, не продовжуючи її до взуття.\nСпідниця має приталений крій та міді довжину, що створює об’єм у верхній частині низу і ведеть погляд по вертикалі, підкреслюючи мірки фігури.Як це носитиПеред покупкою звір свої мірки з таблицею розмірів крамниці.Приміряти на себеАбо додати картинку вручнуПоказатиВдягнеш?вдягну як єзмінила б одну річне вдягнуЦе саме твоє — чи просто гарний образ?саме моєпросто гарнийне моєЩо скажеш про цей образ?Кілька речень, як подрузі: що впало в око, що б змінила.або скажи голосом — це швидшеколірфасонпоєднаннястильнагодапогодазручністьцінане впевнена, що на мені так будехочу спробуватисправа у фотоЗаписати вердикт"
+    }
+  ],
+  "подія": {
+    "почато": 1796547177516,
+    "зайнято": false,
+    "готово": true,
+    "статус": {
+      "код": "",
+      "шар": "",
+      "подій": 1
+    },
+    "прогін": "пр-mxbm2ic30005",
+    "картки": true,
+    "час": 1796547623929
+  }
+}

@@ -1,0 +1,51 @@
+── ПРОМПТ (2288 симв.) ──
+{"task": {"role": "You read the description of an outfit and list its items as data.", "rules": ["One object per item — garment, shoes, bag, accessory, jewelry — in the order of the description, with its words and hex.", "One item carries one thing — of two alternatives list the first; a note in brackets is not an item.", "Slot \"accessory\" is for an item no other slot fits.", "\"is_outfit\" says whether the description is an outfit: no — when in place of items it has a refusal, a question or a note."], "limits": ["Rely only on the input: do not invent what it does not contain.", "The answer is one JSON object following \"answer_schema\", without explanations and without ```."], "language": "English", "answer": "ITEM_LIST", "answer_schema": {"is_outfit": "yes|no", "items": [{"name": "<what the item is>", "details": "<its cut, length and fabric>", "slot": "top|bottom|dress|set|outerwear|shoes|bag|scarf|headwear|belt|tights|socks|jewelry|earrings|collar_necklace|necklace|brooch|bracelet|ring|glasses|gloves|watch|swimwear|underwear|accessory", "color_hex": "<#rrggbb or null>", "worn": "<true, or false when the description says the outfit goes without it>"}]}, "input": ["\"description\" — the outfit description"]}, "description": "Charcoal wool coat with a structured lapel and relaxed fit in matte finish, #3a3f45.  \nHigh-rise wide-leg trousers in heavy suiting fabric with subtle sheen, knee length, #2c3036.  \nCream fine-knit sweater with crew neck and regular fit to soften shoulders, ankle length, #f5f1e8.  \nBlack leather loafers with a low block heel for quiet movement, #0b0b0b.  \nSilver oval pendant necklace in polished metal tone, #c0c0c0.  \nSilver stud earrings with simple geometric shape, #d3d3d3.\n\nThis outfit honors the solemnity of a January funeral while adhering to your specific wish for silver jewelry. The dark, matte palette creates a respectful silhouette that keeps attention on your face and the meaningful accessories rather than drawing it away. By choosing structured suiting under a coat, the look remains polished and appropriate for close family mourning without relying on lightness numbers or body measurements. The cream sweater adds a gentle warmth against the cool winter tones, balancing the formality with personal comfort."}
+
+── ВІДПОВІДЬ (1196 симв., 6.3 с, HTTP 200) ──
+{
+  "is_outfit": "yes",
+  "items": [
+    {
+      "name": "coat",
+      "details": "Charcoal wool with structured lapel and relaxed fit in matte finish",
+      "slot": "outerwear",
+      "color_hex": "#3a3f45",
+      "worn": true
+    },
+    {
+      "name": "trousers",
+      "details": "High-rise wide-leg in heavy suiting fabric with subtle sheen, knee length",
+      "slot": "bottom",
+      "color_hex": "#2c3036",
+      "worn": true
+    },
+    {
+      "name": "sweater",
+      "details": "Cream fine-knit with crew neck and regular fit to soften shoulders, ankle length",
+      "slot": "top",
+      "color_hex": "#f5f1e8",
+      "worn": true
+    },
+    {
+      "name": "loafers",
+      "details": "Black leather with low block heel for quiet movement",
+      "slot": "shoes",
+      "color_hex": "#0b0b0b",
+      "worn": true
+    },
+    {
+      "name": "necklace",
+      "details": "Silver oval pendant in polished metal tone",
+      "slot": "collar_necklace",
+      "color_hex": "#c0c0c0",
+      "worn": true
+    },
+    {
+      "name": "earrings",
+      "details": "Silver stud with simple geometric shape",
+      "slot": "earrings",
+      "color_hex": "#d3d3d3",
+      "worn": true
+    }
+  ]
+}
