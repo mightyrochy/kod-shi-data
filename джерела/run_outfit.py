@@ -20,7 +20,7 @@ Rozetka (один оффер на розмір, article замість group_id,
 """
 import slots as _СЛОТИ
 import os, sys, tempfile, itertools
-import colorspace as cs, palette as P, outfit as O, fit as ПС, silhouette as СЛ
+import colorspace as cs, palette as P, outfit as O, fit as ПС
 import фід_розбір
 import фід_слот
 import фід_добір
