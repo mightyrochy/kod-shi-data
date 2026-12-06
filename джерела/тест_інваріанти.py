@@ -1262,20 +1262,13 @@ class Посадка_ОдинКрай(unittest.TestCase):
 
         from межа_текстів import Межа
 
-        проби = Path(ТУТ).parent / "аудит" / "проби"
-        записи = (
-            ("Перегляд-Sonnet-0512/ж8_зима__1/VIDPOVIDI/обмін/00018.json", "64 см"),
-            ("справжні-виклики/5151-3/VIDPOVIDI/обмін/00010.json", "-8 degrees Celsius"),
-        )
-        for шлях, число in записи:
-            with self.subTest(шлях=шлях):
-                обмін = json.loads((проби / шлях).read_text(encoding="utf-8"))
-                блоки = обмін["запит"]["messages"][0]["content"]
-                тіло = json.loads(next(б["text"] for б in блоки if б["type"] == "text" and '"facts"' in б["text"]))
-                відповідь = json.loads(обмін["відповідь"]["body"])["content"][0]["text"]
-                дані = json.loads(відповідь)
+        записи = json.loads(Path("фікстури/текст_картки_числа_5395.json").read_text(encoding="utf-8"))["обміни"]
+        for обмін in записи:
+            with self.subTest(шлях=обмін["шлях"]):
+                число = обмін["число"]
+                дані = json.loads(обмін["текст"])
                 межа = Межа(лише_невідоме={"held"}, з_порадами=True, без_адрес_пулу=True, опора_номерами=True)
-                межа.факти = тіло["facts"]
+                межа.факти = обмін["facts"]
                 суд = межа.судити(дані)
                 self.assertTrue(any(число in р["says"] for р in суд["text"]), суд["відкинуто"])
                 рядок = next(р for р in дані["text"] if число in р["says"])
