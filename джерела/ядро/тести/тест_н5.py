@@ -39,7 +39,7 @@ class Н5(TestCase):
                 відомі = {р["n"]: р for р in тіло["outfit"]["items"]}
                 капелюх = next(р for р in к.речі if р["ід"] == "hat")
                 пара = next(р for р in к.речі if р["ід"] == "boots")
-                self.assertEqual(відомі[капелюх["н"]]["fabric"], "кашемір")
+                self.assertEqual(відомі[капелюх["н"]]["fiber"], "cashmere")
                 self.assertTrue(відомі[капелюх["н"]]["fabric_season"])
                 self.assertEqual(відомі[пара["н"]].get("sole", []), коди)
                 правила = " ".join(тіло["task"]["rules"])
@@ -49,7 +49,7 @@ class Н5(TestCase):
                     {"н": 1, "слот": "головний_убір", "відоме": капелюх["опора_опису"]},
                     {"н": 2, "слот": "взуття", "відоме": пара["опора_опису"]},
                 ])
-                self.assertIn('"fabric": "кашемір"', переклад)
+                self.assertIn('"fiber": "cashmere"', переклад)
                 self.assertEqual('"sole": ["polymer"]' in переклад, bool(коди))
 
     def test_суд_раз_на_образ(self):
