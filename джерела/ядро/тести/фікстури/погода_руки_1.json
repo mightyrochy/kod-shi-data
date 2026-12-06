@@ -1,0 +1,809 @@
+{
+ "про": "Справжні записи всіх речей руки 1 двох сцен морозу прогону пачки 06.12 (аудит/проби/Прогін-пачки-0612, вердикти.txt; записи — каталог_записи_речей_v1.json.gz): ж8_зима (−10, сніг) — пальто, «Пляжна спідниця» (сезон крамниці «весна-осінь, літо»), замшеві черевики на хутрі, брошка, «Чорний костюм у паєтки» (тепло запису light, сезону крамниці нема); ж7_мороз_без_відкритого (−15, сніг) — «Сарафан міні на резинці» (light, «літо»), вовняне пальто, зимові чоботи. Тип — каталожний, як у рядку бази. Літніх речей у руці 1 цих сцен було 3 (дошка 17694).",
+ "сцени": {
+  "ж8_зима": [
+   "ж-05054@wearme.ua",
+   "ж-06269@cultboutique.com.ua",
+   "ж-09880@emmeliedelage.com",
+   "ж53-796b607415cccf19c3fb@likeangel.com.ua",
+   "ж53-ca97c86a61df404a9161@theoriginals.com.ua"
+  ],
+  "ж7_мороз_без_відкритого": [
+   "ж-14416@wearme.ua",
+   "ж53-01abb7c39deff1b37932@yulashop.com.ua",
+   "ж53-afa22164bf009f2ff11d@favoriteshoes.com.ua"
+  ]
+ },
+ "типи": {
+  "ж-05054@wearme.ua": "пальто",
+  "ж-06269@cultboutique.com.ua": "спідниця",
+  "ж-09880@emmeliedelage.com": "черевики",
+  "ж53-796b607415cccf19c3fb@likeangel.com.ua": "брошка",
+  "ж53-ca97c86a61df404a9161@theoriginals.com.ua": "комплект",
+  "ж-14416@wearme.ua": "сарафан",
+  "ж53-01abb7c39deff1b37932@yulashop.com.ua": "пальто",
+  "ж53-afa22164bf009f2ff11d@favoriteshoes.com.ua": "чоботи"
+ },
+ "речі": {
+  "ж-05054@wearme.ua": {
+   "місце": "верхній_шар",
+   "код": {
+    "kind": "coat",
+    "colour": [
+     {
+      "shade": "black",
+      "share": 1
+     }
+    ],
+    "metal_tone": "black",
+    "material": "textile",
+    "fiber": [
+     {
+      "fiber": "cashmere",
+      "share": "невідомо",
+      "part": "shell"
+     }
+    ],
+    "construction": "woven",
+    "fabric_type": "coating_wool",
+    "surface": "smooth",
+    "shine": "matte",
+    "sheerness": "opaque",
+    "thickness": "medium",
+    "structure": "semi_rigid",
+    "print": "none",
+    "trim": "none",
+    "details": "none",
+    "front_closure": "double_breasted",
+    "fastening": [
+     {
+      "means": "buttons",
+      "where": "front",
+      "visibility": "visible"
+     },
+     {
+      "means": "buckle",
+      "where": "waist",
+      "visibility": "concealed"
+     }
+    ],
+    "pockets": "невідомо",
+    "collar": "lapels",
+    "hood": "none",
+    "neckline": {
+     "shape": "collar",
+     "depth": "neck"
+    },
+    "sleeve_length": "wrist",
+    "armhole": "set_in",
+    "sleeve_shape": "straight",
+    "silhouette": "straight",
+    "fit": "regular",
+    "waistline": "natural",
+    "length": "floor",
+    "lining": "невідомо",
+    "insulation": "невідомо",
+    "water_resistance": "невідомо",
+    "shop_season": [
+     "winter"
+    ],
+    "shop_occasion": "невідомо",
+    "shop_measurements": "невідомо",
+    "extras": [
+     {
+      "what": "belt",
+      "detachable": "no"
+     }
+    ],
+    "dressiness": "neat–smart",
+    "warmth": "warm",
+    "slot": "верхній_шар",
+    "stretch": "невідомо"
+   },
+   "крамниця": [
+    "kind",
+    "material",
+    "fiber",
+    "water_resistance",
+    "shop_season",
+    "shop_occasion",
+    "shop_measurements",
+    "extras"
+   ],
+   "крамниця_каже": {},
+   "опис": "A long black double-breasted coat with wide notched lapels and two rows of buttons at the front, falling to the floor. It has a matching self-fabric tie belt at the natural waist, with the belt ends hanging loose in one photo. The coat has straight, set-in sleeves ending at the wrist and a regular fit that follows the body without strain. The shop states the fabric is cashmere and lists it as a winter coat, though the shop's own colour list also includes camel, which the photos do not show. The shop does not state the lining, insulation or water resistance.",
+   "збої": [
+    "shop_says.colour: коди відтінку поза словником чи двічі: 'Кемел'"
+   ],
+   "джерело_місця": "код",
+   "рядок": "coat; to floor; straight; regular; natural waist; double breasted; lapels collar; coating wool; cashmere; semi rigid; + belt; dressiness neat–smart; warmth warm",
+   "викликів": 1,
+   "картка": "83706fa204b223ad",
+   "фото_шт": 2,
+   "модель": "haiku-5-5",
+   "дата": "2026-12-03T22:23:37Z"
+  },
+  "ж-06269@cultboutique.com.ua": {
+   "місце": "низ",
+   "код": {
+    "kind": "skirt",
+    "colour": [
+     {
+      "shade": "moderate_brown",
+      "share": 0.9
+     },
+     {
+      "shade": "dark_brown",
+      "share": 0.1
+     }
+    ],
+    "metal_tone": "yellow",
+    "material": "textile",
+    "fiber": [
+     {
+      "fiber": "polyamide",
+      "share": 85,
+      "part": "shell"
+     },
+     {
+      "fiber": "elastane",
+      "share": 15,
+      "part": "shell"
+     }
+    ],
+    "construction": "jersey",
+    "fabric_type": "plain",
+    "surface": "smooth",
+    "shine": "silky",
+    "sheerness": "opaque",
+    "thickness": "thin",
+    "structure": "soft",
+    "print": "none",
+    "trim": "невідомо",
+    "details": [
+     {
+      "what": "draping"
+     },
+     {
+      "what": "gathers"
+     },
+     {
+      "what": "cutout"
+     }
+    ],
+    "fastening": [
+     {
+      "means": "buckle",
+      "where": "front",
+      "visibility": "visible"
+     }
+    ],
+    "pockets": "none",
+    "silhouette": "tapered",
+    "fit": "tight",
+    "rise": "high",
+    "length": "mid_calf",
+    "lining": "none",
+    "shop_season": [
+     "spring_autumn",
+     "summer"
+    ],
+    "shop_occasion": [
+     "resort"
+    ],
+    "shop_measurements": [
+     {
+      "what": "model_height",
+      "value": 180,
+      "size": "невідомо"
+     },
+     {
+      "what": "model_size",
+      "value": "невідомо",
+      "size": "S"
+     }
+    ],
+    "extras": "none",
+    "dressiness": "everyday–neat",
+    "slot": "низ",
+    "stretch": "stretch"
+   },
+   "крамниця": [
+    "kind",
+    "material",
+    "fiber",
+    "construction",
+    "lining",
+    "shop_season",
+    "shop_occasion",
+    "shop_measurements"
+   ],
+   "крамниця_каже": {
+    "colour": [
+     {
+      "shade": "moderate_brown"
+     }
+    ]
+   },
+   "опис": "A wrap-style beach skirt in a warm brown, a moderate reddish-brown shade with a darker brown shade at the slit. The shop states the fabric is 85% polyamide and 15% elastane, a fine, stretchy, smooth jersey with a silky sheen and no print. The skirt is high-rise and tapered, fitted to the hips, and falls to mid-calf with a high front slit. Soft gathers and draping are fixed at the waist, and a small gold-toned shell-shaped buckle sits at the centre front, holding the wrap. The shop says it is for hand washing and is a spring-summer 2026 piece.",
+   "збої": [
+    "trim: 'buckle' поза переліком"
+   ],
+   "джерело_місця": "код",
+   "рядок": "skirt; to mid calf; tapered; tight; high rise; jersey; polyamide; silky; thin; draping, gathers, cutout; dressiness everyday–neat; stretch",
+   "викликів": 1,
+   "картка": "296268372a375441",
+   "фото_шт": 2,
+   "модель": "haiku-5-5",
+   "дата": "2026-12-03T18:40:15Z"
+  },
+  "ж-09880@emmeliedelage.com": {
+   "місце": "взуття",
+   "код": {
+    "kind": "ankle_boots",
+    "colour": [
+     {
+      "shade": "dark_brown",
+      "share": 0.9
+     },
+     {
+      "shade": "black",
+      "share": 0.1
+     }
+    ],
+    "metal_tone": "none",
+    "material": "leather",
+    "fiber": [
+     {
+      "fiber": "невідомо",
+      "share": "невідомо",
+      "part": "shell"
+     },
+     {
+      "fiber": "невідомо",
+      "share": "невідомо",
+      "part": "lining"
+     }
+    ],
+    "construction": "невідомо",
+    "fabric_type": "plain",
+    "surface": "short_pile",
+    "shine": "matte",
+    "sheerness": "opaque",
+    "thickness": "medium",
+    "structure": "semi_rigid",
+    "print": "none",
+    "trim": "none",
+    "details": "none",
+    "fastening": [
+     {
+      "means": "laces",
+      "where": "front",
+      "visibility": "visible"
+     },
+     {
+      "means": "zip",
+      "where": "side",
+      "visibility": "concealed"
+     }
+    ],
+    "fit": "regular",
+    "lining": "full",
+    "insulation": {
+     "degree": "warm",
+     "filling": "fur"
+    },
+    "water_resistance": "water_repellent",
+    "shop_season": [
+     "winter"
+    ],
+    "shop_occasion": "невідомо",
+    "shop_measurements": [
+     {
+      "what": "heel_height",
+      "value": 3,
+      "size": "невідомо"
+     }
+    ],
+    "extras": "none",
+    "shoe_height": "ankle",
+    "heel_cm": 3,
+    "heel_shape": "block",
+    "sole_thickness": "thick",
+    "tread": "lug",
+    "sole_material": "polyurethane",
+    "toe_shape": "round",
+    "heel_back": "closed",
+    "shoe_straps": "none",
+    "vamp": {
+     "depth": "closed",
+     "shape": "round"
+    },
+    "dressiness": "everyday",
+    "slot": "взуття",
+    "stretch": "no_stretch"
+   },
+   "крамниця": [
+    "material",
+    "fiber",
+    "fastening",
+    "lining",
+    "insulation",
+    "water_resistance",
+    "shop_season",
+    "shop_occasion",
+    "shop_measurements",
+    "heel_cm",
+    "sole_material"
+   ],
+   "крамниця_каже": {
+    "colour": [
+     {
+      "shade": "dark_brown",
+      "share": 1
+     }
+    ]
+   },
+   "опис": "Dark chocolate-brown suede lace-up ankle boots with a side zip, shown in the photos as a sturdy military-style boot with a thick black lug sole. The upper is smooth suede with a fine short nap, with a pull tab at the back of the collar and stitched seams along the sides and toe. Round toe, closed heel counter and a thick block heel of about 3 cm. The shop states the upper is natural suede, sole polyurethane, the lining natural fur (fleece or wool depending on season), with a water-repellent suede treatment. The shop also states the boot is for winter and lists laces and zip fastening. The photos show the laces and the zip at the inner side seam.",
+   "збої": [],
+   "джерело_місця": "код",
+   "рядок": "ankle boots; to ankle; regular; leather; short pile; semi rigid; heel 3 cm; block heel; thick sole; lug tread; round toe; closed round vamp; warm fur insulation; water repellent; dressiness everyday",
+   "викликів": 1,
+   "картка": "b0a51e78f5561af5",
+   "фото_шт": 2,
+   "модель": "haiku-5-5",
+   "дата": "2026-12-03T21:22:37Z"
+  },
+  "ж53-796b607415cccf19c3fb@likeangel.com.ua": {
+   "місце": "брошка",
+   "код": {
+    "kind": "brooch",
+    "colour": [
+     {
+      "shade": "dark_blue",
+      "share": 1
+     }
+    ],
+    "metal_tone": "невідомо",
+    "material": "textile",
+    "surface": "looped",
+    "shine": "matte",
+    "structure": "soft",
+    "trim": [
+     {
+      "what": "embroidery",
+      "where": "centre",
+      "count": "one",
+      "scale": "medium",
+      "motif": "botanical"
+     }
+    ],
+    "details": [
+     {
+      "what": "pleats"
+     }
+    ],
+    "fastening": [
+     {
+      "means": "post_back",
+      "where": "back",
+      "visibility": "concealed"
+     }
+    ],
+    "shop_season": "невідомо",
+    "shop_occasion": "невідомо",
+    "shop_measurements": "невідомо",
+    "extras": "none",
+    "jewellery_scale": "medium",
+    "settings": "none",
+    "metal": "невідомо",
+    "fineness": "невідомо",
+    "plating": "none",
+    "jewellery_motif": "невідомо",
+    "dressiness": "neat",
+    "slot": "брошка"
+   },
+   "крамниця": [
+    "material",
+    "fastening",
+    "shop_season",
+    "shop_occasion",
+    "shop_measurements",
+    "metal",
+    "fineness",
+    "plating"
+   ],
+   "крамниця_каже": {},
+   "опис": "A hand-knitted brooch in the shape of a rose, dark navy blue, with a soft, airy, slightly fuzzy texture typical of mohair yarn. The petals are gathered and pleated into a full, rounded flower about medium-sized, with a small pale centre detail at its middle. It is light and dimensional, with a soft drape rather than rigid structure. The shop states that it is made of mohair thread and is fastened with a pin on the back, which is hidden from view. The shop says it is handmade and comes in several shades, and it suggests it suits sweaters, jackets, dresses and bags.",
+   "збої": [
+    "jewellery_motif: {'figurative': 'rose'} поза переліком"
+   ],
+   "джерело_місця": "код",
+   "рядок": "brooch; looped; embroidery botanical; pleats; medium size; dressiness neat",
+   "викликів": 1,
+   "картка": "d19e4b7583436521",
+   "фото_шт": 2,
+   "модель": "haiku-5-5",
+   "дата": "2026-12-03T16:17:08Z"
+  },
+  "ж53-ca97c86a61df404a9161@theoriginals.com.ua": {
+   "місце": "комплект",
+   "код": {
+    "kind": "set",
+    "parts": "невідомо",
+    "colour": [
+     {
+      "shade": "black",
+      "share": 1
+     }
+    ],
+    "metal_tone": "none",
+    "material": "textile",
+    "fiber": [
+     {
+      "fiber": "polyester",
+      "share": 95,
+      "part": "shell"
+     },
+     {
+      "fiber": "elastane",
+      "share": 5,
+      "part": "shell"
+     }
+    ],
+    "construction": "knit",
+    "fabric_type": "plain",
+    "surface": "smooth",
+    "shine": "sparkly",
+    "sheerness": "opaque",
+    "thickness": "medium",
+    "structure": "soft",
+    "print": "none",
+    "details": "none",
+    "collar": "none",
+    "hood": "none",
+    "pockets": "none",
+    "lining": "невідомо",
+    "insulation": "none",
+    "shop_season": "невідомо",
+    "shop_occasion": "невідомо",
+    "shop_measurements": [
+     {
+      "what": "garment_length",
+      "value": 50,
+      "size": "невідомо"
+     },
+     {
+      "what": "shoulder_width",
+      "value": 36,
+      "size": "невідомо"
+     }
+    ],
+    "extras": "none",
+    "dressiness": "smart",
+    "warmth": "light",
+    "slot": "комплект",
+    "stretch": "stretch"
+   },
+   "крамниця": [
+    "kind",
+    "material",
+    "fiber",
+    "shop_season",
+    "shop_occasion",
+    "shop_measurements"
+   ],
+   "крамниця_каже": {},
+   "опис": "A black two-piece set made of sequined pieces: a short-sleeved round-neck top and a knee-length pencil skirt, both covered densely over the whole surface with small black sequins that give a sparkly, reflective sheen. The top has a regular fit, short sleeves and a round neckline, and the skirt is fitted with a high rise and a concealed side zip. The shop states the composition as 95% polyester and 5% elastane. The shop gives a garment back length of 50 cm, a skirt length of 69 cm and a shoulder width of 36 cm, with no size label given. The fabric is stretchy and lightweight, with no lining or insulation, according to the photo.",
+   "збої": [
+    "parts: waistline: поле не для місця низ"
+   ],
+   "джерело_місця": "код",
+   "рядок": "set; knit; polyester; sparkly; dressiness smart; warmth light; stretch",
+   "викликів": 1,
+   "картка": "8eeccebc964043de",
+   "фото_шт": 1,
+   "модель": "haiku-5-5",
+   "дата": "2026-12-03T19:11:15Z"
+  },
+  "ж-14416@wearme.ua": {
+   "місце": "сукня",
+   "код": {
+    "kind": "dress",
+    "colour": [
+     {
+      "shade": "pale_purplish_blue",
+      "share": 0.9
+     },
+     {
+      "shade": "very_light_blue",
+      "share": 0.1
+     }
+    ],
+    "metal_tone": "none",
+    "material": "textile",
+    "fiber": "невідомо",
+    "construction": "woven",
+    "fabric_type": "plain",
+    "surface": "smooth",
+    "shine": "matte",
+    "sheerness": "opaque",
+    "thickness": "thin",
+    "structure": "soft",
+    "print": "none",
+    "trim": "none",
+    "details": [
+     {
+      "what": "gathers"
+     }
+    ],
+    "front_closure": "closed",
+    "fastening": "none",
+    "pockets": "none",
+    "collar": "none",
+    "hood": "none",
+    "neckline": {
+     "shape": "square",
+     "depth": "collarbone"
+    },
+    "sleeve_length": "sleeveless",
+    "armhole": "set_in",
+    "sleeve_shape": "slim",
+    "silhouette": "a_line",
+    "fit": "regular",
+    "waistline": "natural",
+    "length": "below_knee",
+    "lining": "невідомо",
+    "shop_season": [
+     "summer"
+    ],
+    "shop_occasion": "невідомо",
+    "shop_measurements": "невідомо",
+    "extras": "none",
+    "dressiness": "everyday",
+    "warmth": "light",
+    "slot": "сукня",
+    "stretch": "невідомо"
+   },
+   "крамниця": [
+    "fiber",
+    "shop_season",
+    "shop_occasion",
+    "shop_measurements"
+   ],
+   "крамниця_каже": {},
+   "опис": "A light blue sundress with thin shoulder straps and a square neckline, the bodice shirred with elastic gathers across the full width and a ruffled edge along the top. The skirt is gathered at the natural waist into a loosely flared, midi-length hem that falls to just below the knee. The fabric looks like a thin, matte, plain woven cotton-type textile with a soft drape and no print or trim. The shop names it a summer sundress with elastic at the bodice, but gives no fibre composition, lining or size details.",
+   "збої": [
+    "shop_says.colour: коди відтінку поза словником чи двічі: 'blue'"
+   ],
+   "джерело_місця": "код",
+   "рядок": "dress; to below knee; a line; regular; natural waist; square neckline; sleeveless; slim sleeve; thin; gathers; dressiness everyday; warmth light",
+   "викликів": 1,
+   "картка": "a485e089001be5ba",
+   "фото_шт": 1,
+   "модель": "haiku-5-5",
+   "дата": "2026-12-03T17:33:24Z"
+  },
+  "ж53-01abb7c39deff1b37932@yulashop.com.ua": {
+   "місце": "верхній_шар",
+   "код": {
+    "kind": "coat",
+    "colour": [
+     {
+      "shade": "dark_grayish_brown",
+      "share": 0.35
+     },
+     {
+      "shade": "medium_gray",
+      "share": 0.65
+     }
+    ],
+    "material": "textile",
+    "fiber": [
+     {
+      "fiber": "wool",
+      "share": 80,
+      "part": "shell"
+     },
+     {
+      "fiber": "cashmere",
+      "share": {
+       "не_певний": [
+        5,
+        20
+       ]
+      },
+      "part": "shell"
+     }
+    ],
+    "construction": "woven",
+    "fabric_type": "coating_wool",
+    "surface": "smooth",
+    "shine": "matte",
+    "sheerness": "opaque",
+    "thickness": "medium",
+    "structure": "semi_rigid",
+    "print": "none",
+    "trim": "none",
+    "details": "none",
+    "front_closure": "single_breasted",
+    "fastening": [
+     {
+      "means": "buttons",
+      "where": "front",
+      "visibility": "visible"
+     }
+    ],
+    "pockets": "none",
+    "collar": "lapels",
+    "hood": "none",
+    "neckline": {
+     "shape": "collar",
+     "depth": "neck"
+    },
+    "sleeve_length": "wrist",
+    "armhole": "set_in",
+    "sleeve_shape": "straight",
+    "silhouette": "straight",
+    "fit": "regular",
+    "waistline": "none",
+    "length": "above_knee",
+    "lining": "невідомо",
+    "insulation": "невідомо",
+    "water_resistance": "невідомо",
+    "shop_season": "невідомо",
+    "shop_occasion": "невідомо",
+    "shop_measurements": "невідомо",
+    "extras": "none",
+    "dressiness": "neat–smart",
+    "warmth": "warm",
+    "slot": "верхній_шар",
+    "stretch": "невідомо"
+   },
+   "крамниця": [
+    "material",
+    "fiber",
+    "fabric_type",
+    "front_closure",
+    "length",
+    "water_resistance",
+    "shop_season",
+    "shop_occasion",
+    "shop_measurements"
+   ],
+   "крамниця_каже": {},
+   "опис": "A women's double-tone coat in wool and cashmere, shown as a grey garment with a dark brown-black upper part. The shop states a composition of 80% wool with the rest cashmere, in a premium high-wool fabric. The silhouette is straight and structured with a regular fit, set-in long sleeves ending at the wrist, and a wide notched lapel collar. It fastens at the centre front with a row of visible buttons. The shop describes the length as above the knee, and the photos show the lower part reaching roughly the knee, so the length is taken from the shop. The coat has no visible pockets, print or trim, and no waist seam.",
+   "збої": [
+    "shop_says.colour: коди відтінку поза словником чи двічі: 'сірий'"
+   ],
+   "джерело_місця": "код",
+   "рядок": "coat; to above knee; straight; regular; lapels collar; coating wool; wool; semi rigid; dressiness neat–smart; warmth warm",
+   "викликів": 1,
+   "картка": "f26668809b00c5bf",
+   "фото_шт": 1,
+   "модель": "haiku-5-5",
+   "дата": "2026-12-03T22:10:05Z"
+  },
+  "ж53-afa22164bf009f2ff11d@favoriteshoes.com.ua": {
+   "місце": "взуття",
+   "код": {
+    "kind": "boots",
+    "colour": [
+     {
+      "shade": "black",
+      "share": 1
+     }
+    ],
+    "metal_tone": "none",
+    "material": "leather",
+    "fiber": [
+     {
+      "fiber": "невідомо",
+      "share": "невідомо",
+      "part": "shell"
+     }
+    ],
+    "construction": "невідомо",
+    "fabric_type": "невідомо",
+    "surface": "smooth",
+    "shine": "matte",
+    "sheerness": "opaque",
+    "thickness": "thick",
+    "structure": "semi_rigid",
+    "print": "none",
+    "trim": "none",
+    "details": "невідомо",
+    "fastening": "none",
+    "fit": "regular",
+    "lining": "full",
+    "insulation": {
+     "degree": "warm",
+     "filling": "fur"
+    },
+    "water_resistance": "невідомо",
+    "shop_season": [
+     "winter"
+    ],
+    "shop_occasion": [
+     "everyday"
+    ],
+    "shop_measurements": [
+     {
+      "what": "shaft_height",
+      "value": 36,
+      "size": "38"
+     },
+     {
+      "what": "shaft_circumference",
+      "value": 27,
+      "size": "38"
+     },
+     {
+      "what": "insole_length",
+      "value": 23.5,
+      "size": "невідомо"
+     },
+     {
+      "what": "heel_height",
+      "value": 5,
+      "size": "невідомо"
+     },
+     {
+      "what": "platform_height",
+      "value": 2,
+      "size": "невідомо"
+     }
+    ],
+    "extras": "none",
+    "shoe_height": "knee",
+    "heel_cm": 5,
+    "heel_shape": "block",
+    "sole_thickness": "thick",
+    "tread": "lug",
+    "sole_material": "невідомо",
+    "toe_shape": "round",
+    "heel_back": "closed",
+    "shoe_straps": "none",
+    "vamp": {
+     "depth": "closed",
+     "shape": "round"
+    },
+    "dressiness": "everyday",
+    "slot": "взуття",
+    "stretch": "no_stretch"
+   },
+   "крамниця": [
+    "material",
+    "fiber",
+    "lining",
+    "insulation",
+    "water_resistance",
+    "shop_season",
+    "shop_occasion",
+    "shop_measurements",
+    "shoe_height",
+    "heel_cm",
+    "sole_thickness",
+    "sole_material"
+   ],
+   "крамниця_каже": {
+    "colour": [
+     {
+      "shade": "black"
+     }
+    ]
+   },
+   "опис": "Tall winter knee-high boots in black, made of smooth natural leather with a fine natural grain. The shaft is straight and loose, rising to the knee with a shaped top edge, and the closed round toe has a neat centre seam running down the vamp. The heel is a low block of about 5 cm with a 2 cm platform, under a thick rubber sole with a deep lug tread. According to the shop, the boots are lined with faux fur for warmth, and the leather is natural; the shop also gives a shaft height of 36 cm and a shaft circumference of 27 cm at the middle and 36 cm at the top, measured for size 38, and an insole length of 23.5 cm. The zip or fastening is not visible in the photos and the shop does not name one.",
+   "збої": [
+    "details: об'єкт без жодної відомої частини: {'what': 'unknown'}"
+   ],
+   "джерело_місця": "код",
+   "рядок": "boots; to knee; regular; leather; thick; semi rigid; heel 5 cm; block heel; thick sole; lug tread; round toe; closed round vamp; warm fur insulation; dressiness everyday",
+   "викликів": 1,
+   "картка": "5d76850320bbb819",
+   "фото_шт": 2,
+   "модель": "haiku-5-5",
+   "дата": "2026-12-03T17:18:21Z"
+  }
+ }
+}
