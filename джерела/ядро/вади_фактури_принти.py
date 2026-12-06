@@ -16,7 +16,11 @@ _ЗМІНА_СКЛАДУ = "pattern_pair_needs_anchor"
 _БЛИСК_ЯК_ФОКУС = frozenset(("mirror", "sparkly"))
 _ФАКТУРНІ_ТКАНИНИ = frozenset(("tweed", "boucle", "corduroy"))  # R-TEX-01, виражена фактура
 _ПІД_ВЕРХНІМ = frozenset(("верх", "низ", "сукня", "комплект"))
-_ПРИГЛУШЕНІ = ("very_pale_", "pale_", "light_grayish_", "grayish_", "dark_grayish_", "blackish_")
+_МОДИФІКАТОРИ_ТИХИХ = ("very_pale_", "pale_", "light_grayish_", "grayish_", "dark_grayish_", "blackish_")
+# NBS SP 440: ахромати й названі модифікатори нижчих гілок хроми в таблицях кольороназв.
+_ТИХІ_ВІДТІНКИ = frozenset(код for код, опис in ВІДТІНКИ.items()
+                           if опис["родина"] == "achromatic"
+                           or any(код[:len(м)] == м for м in _МОДИФІКАТОРИ_ТИХИХ))
 # Попередні варіанти K-MAT-04-L, K-MAT-04-A і R-PRN-09 сюди входять для вимкнення старих дублів.
 ПРАВИЛА = frozenset(("K-COL-10", "K-MAT-01", "K-MAT-04", "K-MAT-04-L", "K-MAT-04-A", "K-MAT-05",
                     "K-MAT-06", "R-PRN-01", "R-PRN-02", "R-PRN-03", "R-PRN-04", "R-PRN-05", "R-PRN-06",
@@ -93,8 +97,7 @@ def _фон(поверхня, принт):
     # Тональний повтор уже має окреме правило. Тут усі записані барви анімалістики тихої гілки,
     # а виразний контраст і локальний рисунок залишаються видимим акцентом.
     if (принт["motif"] == "animal_skin" and контраст == "moderate" and поверхня.відтінки
-            and all(ВІДТІНКИ[в]["родина"] == "achromatic" or в.startswith(_ПРИГЛУШЕНІ)
-                    for в in поверхня.відтінки)):
+            and set(поверхня.відтінки) <= _ТИХІ_ВІДТІНКИ):
         return "R-PRN-06"
     return None
 
