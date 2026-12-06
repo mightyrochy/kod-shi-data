@@ -172,6 +172,12 @@ def _картка_поля(поле, місце):
         # карткою свого місця (`записати`).
         т.append("If the item is not a " + МІСЦЯ_EN.get(місце, місце) + ", write the kind code of its real slot: "
                  + "; ".join(f"{м}: " + ", ".join(з["коди"]) for м, з in сп["за_місцем"].items() if м != місце) + ".")
+    elif "за_місцем" in сп:
+        # Без місця коди стоять під назвами місць, і модель часом пише назву місця замість коду: «outer layer (jacket,
+        # coat, cardigan, vest)» у 7 відповідях із 39 (вимір 20, дошка 17668) — вид невідомий, місця нема.
+        т.append("The value is exactly one of these codes: "
+                 + ", ".join(к for з in сп["за_місцем"].values() for к in з["коди"])
+                 + ". A slot heading above (\"outer layer (…)\", \"top garment (…)\") is not a value.")
     return "\n".join(т)
 
 
