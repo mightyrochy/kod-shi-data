@@ -1,0 +1,111 @@
+{
+ "reply": "Зрозуміла: надворі близько мінус десяти й сніг, а на роботу ти йдеш пішки хвилин двадцять. Якщо хочеш, скажи ще, чого тобі хочеться від образу, але можеш і пропустити.",
+ "need": "case",
+ "facts": {
+  "occasion": {
+   "value": "work",
+   "words": [
+    8,
+    9
+   ]
+  },
+  "role": null,
+  "month": null,
+  "weekday": null,
+  "weather_band": {
+   "value": "deep_frost",
+   "words": [
+    3,
+    4
+   ]
+  },
+  "precipitation": {
+   "value": "snow",
+   "words": [
+    6
+   ]
+  },
+  "formality": {
+   "value": "neat",
+   "words": [
+    8,
+    9
+   ],
+   "derived": true
+  },
+  "movement": {
+   "value": "walk",
+   "words": [
+    10
+   ],
+   "derived": true
+  },
+  "surface": null,
+  "duration_h": null,
+  "walk_min": {
+   "value": 20,
+   "words": [
+    11,
+    12
+   ]
+  },
+  "goal": null,
+  "goal_extra": null,
+  "goal_zones": null,
+  "palette": null,
+  "intent": null
+ },
+ "stages": [
+  {
+   "place": "office",
+   "outdoors": false,
+   "words": [
+    8,
+    9
+   ]
+  }
+ ],
+ "story": [
+  {
+   "text": "She is dressing for a regular work day.",
+   "about": "occasion",
+   "words": [
+    8,
+    9
+   ]
+  },
+  {
+   "text": "It is about minus ten degrees outside.",
+   "about": "weather_band",
+   "words": [
+    3,
+    4
+   ]
+  },
+  {
+   "text": "It is snowing.",
+   "about": "precipitation",
+   "words": [
+    6
+   ]
+  },
+  {
+   "text": "She walks to work.",
+   "about": "movement",
+   "words": [
+    10
+   ]
+  },
+  {
+   "text": "The walk to work takes 20 minutes.",
+   "about": "walk_min",
+   "words": [
+    11,
+    12
+   ]
+  }
+ ],
+ "app_action": {
+  "intent": "not_requested"
+ }
+}
