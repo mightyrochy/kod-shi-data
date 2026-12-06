@@ -31,7 +31,7 @@ from colorspace import de00, допуск_шкіри
 from fit import ширина_на
 from graph import ЗОНИ_ТІЛА, ЛЮДИНА
 import outfit as O
-from silhouette import рід_тканини, рід_за_кроєм
+from силует_припуск import рід_тканини, рід_за_кроєм
 from verify import клас_мотиву
 
 

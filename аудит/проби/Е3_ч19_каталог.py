@@ -16,7 +16,9 @@ import sys, pathlib, json, collections, os, io, contextlib, itertools
 КОРІНЬ = pathlib.Path(__file__).resolve().parents[2]
 код = pathlib.Path(sys.argv[sys.argv.index("--код") + 1]).resolve() if "--код" in sys.argv else КОРІНЬ / "джерела"
 os.chdir(код); sys.path.insert(0, str(код))
-import bridge as B, outfit as O, silhouette as СЛ, геометрія_речі as КМ, fit as ПС
+import bridge as B, outfit as O, геометрія_речі as КМ, fit as ПС
+import силует_крої
+import силует_суд
 import фід_каталог as Ф
 
 print(f"код: {код}")
@@ -55,8 +57,8 @@ for п, T in ТІЛА:
     сил03, види = collections.Counter(), collections.Counter()
     for (_, кв), (_, кн) in itertools.product(верхи, низи):
         речі = [КМ.у_річ(dict(за[("верх", кв)][0]), "верх", T), КМ.у_річ(dict(за[("низ", кн)][0]), "низ", T)]
-        for z in СЛ.перевірити(T, речі, intent="conventional", мета="лестити"):
+        for z in силует_суд.перевірити(T, речі, intent="conventional", мета="лестити"):
             if z["правило"] == "K-SIL-03": сил03[z["сила"]] += 1
-        for я in __import__("силует_пропорції").якорі(СЛ.обгортка(T, речі), T):
+        for я in __import__("силует_пропорції").якорі(силует_крої.обгортка(T, речі), T):
             види[я["вид"].split()[0]] += 1
     print(f"   {п:10s} K-SIL-03 {dict(сил03)}; якорі {dict(види)}")
