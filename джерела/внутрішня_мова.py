@@ -96,6 +96,8 @@ _ЛАПКИ_ДОВКОЛА = re.compile(r'^["«„“”]\s*([^"«»„“”]*?
 # `паспорт_нагоди.ЗОНИ_ВЕТО`, слоти `graph.СЛОТИ`, типи `feed.ТИП_КЛЮЧІ`, тканини
 # `verify.ВОЛОКНА`, візерунки `verify.КЛАСИ_МОТИВУ`, класи кольору `колір_річ`, назви
 # кольору `verify.ЛЕКСИКОН`, опади `сценарій.ОПАДИ_КАНОН`, мета `profile.МЕТИ`.
+from колір_тон import НАЗВИ_СІМЕЙ as _НАЗВИ_СІМЕЙ
+
 ТАБЛИЦЯ = {
     # МІТКИ РОЗБОРУ КАТАЛОГУ (6935): модель тлумачить слова крамниці, код тримає лише
     # цитату й перелік. Відсів і перезбір за цими мітками — окремі кроки 6937–6939.
@@ -108,23 +110,8 @@ _ЛАПКИ_ДОВКОЛА = re.compile(r'^["«„“”]\s*([^"«»„“”]*?
     # РІВЕНЬ КОНТРАСТУ (`outfit.рівень_контрасту` віддає рівно ці три ключі) — щоб заяви
     # про зсув контрасту (`contrast_mismatch_levels`) несли код, а не українське слово.
     "contrast_level": {"low": "низький", "medium": "середній", "high": "високий"},
-    # КОЛЬОРОВА СІМʼЯ (`колір_образу.FAMILIES` + три нейтралі) — щоб заяви про схему палітри
-    # несли код сімʼї, а не слово («зелене», «бірюзове»): слово вибирає перекладачка.
-    "colour_family": {
-        "red_pink": "червона/рожева", "orange_terracotta": "помаранчева/теракота",
-        "yellow": "жовта", "yellow_green": "жовто-зелена", "green": "зелена",
-        "blue_green": "синьо-зелена", "blue": "синя", "violet_magenta": "фіолетова/маджента",
-        "neutral_warm": "нейтраль-тепла", "neutral_cool": "нейтраль-холодна",
-        "neutral_achromatic": "нейтраль-ахроматична"},
-    # СІМ'Я ТОНУ В ВЕРСІЇ ЛЮДИНИ (`palettes.СІМ_Ї`) — сім дуг, вужче за `colour_family`
-    # вище: там таксономія фіду з парами («червона/рожева»), тут дуги палітри, де червона
-    # й рожева — різні сім'ї. Один перелік не покриває обох: зіставляти «рожева» з
-    # «червона/рожева» означало б утратити розрізнення, яким палітра й живе (П-5).
-    # «очі» — не дуга спектра, а сім'я, яку палітра будує від райдужки (`palettes.кольори`,
-    # K-PAL-05/06): вона стоїть у тому самому полі `сім_я`, тож і код має бути тут.
-    "palette_family": {"red": "червона", "orange": "помаранчева", "yellow": "жовта",
-                       "green": "зелена", "blue": "синя", "violet": "фіолетова",
-                       "pink": "рожева", "eyes": "очі"},
+    # Спільні коди кольору речі, риси й палітри. Нейтральність і відлуння очей — окремі ролі.
+    "colour_family": dict(_НАЗВИ_СІМЕЙ, junction="стик", uncertain="не певний"),
     # СІМ'Я ТОНУ — СЕКТОР 12-КОЛЬОРОВОГО КОЛА ХУДОЖНИКА (2.14-А; `колір_річ.сектор_кола`, `сім_ї_тонів`): за ходом
     # кола R 0°, RO 30°, … RV 330° — порядок ключів і є номер сектора. Нею лічать сім'ї образу (K-COMP-03, K-PAL-07,
     # сміливість): «бірюзовий і нейві — дві сім'ї», чого `palette_family` («синя» обидва) не розрізняє.
@@ -468,6 +455,8 @@ def ключ(поле, код):
 
 def код(поле, ключ_ядра):
     """Ключ ядра → код внутрішньої мови, або None — зворотний бік тієї самої таблиці."""
+    if поле == "colour_family" and isinstance(ключ_ядра, str) and ключ_ядра in ТАБЛИЦЯ[поле]:
+        return ключ_ядра
     from паспорт_поля import чинний_ключ
     ім = next((к for к, в in ПОЛЯ_ПАСПОРТА.items() if в.get("поле") == поле), поле)
     ключ_ядра = чинний_ключ(ім, ключ_ядра)
@@ -3789,6 +3778,22 @@ if _спільні:
                                    "stays as it is (values: family — the family's word; reason — elsewhere: it "
                                    "exists only in slots this outfit does not have, assortment_gap: the selection "
                                    "has no large items of this family, and that is not a choice against the scheme)",
+})
+# Межа дня однієї речі (`ядро/придатність.причина`, суд однієї речі `ядро/суд.судити_річ`): код — причина, чому річ
+# обов'язкового виду не закриває свій вид у смузі дня; той самий код пул пише в «відкинуто» з межею «вид_дня».
+ЗАЯВИ.update({
+    "shoes_not_warm": "by their record these shoes do not warm in this frost: insulation none or light, or a shop "
+                      "season without winter (values: weather_band — the day's weather band code)",
+    "shoes_warmth_unknown": "the record does not say whether these shoes warm in this frost: neither insulation nor "
+                            "the shop season is known (values: weather_band — the day's weather band code)",
+    "outerwear_not_closed": "in this frost this outer layer does not close the outfit: by its kind it is neither a "
+                            "coat nor an outer jacket (values: weather_band — the day's weather band code)",
+    "outerwear_warmth_unknown": "the record names a coat or an outer jacket but not its warmth, so whether it is warm "
+                                "enough for this band is unknown (values: weather_band — the day's weather band code)",
+    "outerwear_not_warm": "by its record or its type this outer layer is not warm enough for the day's weather band "
+                          "(values: weather_band — the day's weather band code)",
+    "type_unknown": "the type of this outer layer is unknown, so whether it is warm enough for the day's weather band "
+                    "is unknown (values: weather_band — the day's weather band code)",
 })
 
 
