@@ -30,7 +30,7 @@ import language_gate as МГ
 import знахідка as ЗН
 import palettes as _ПЛ_ба
 import fit as ПС
-import silhouette as СЛ
+import силует_запит as СЛ
 import фід_каталог
 import фід_добір
 import colorspace as _cs

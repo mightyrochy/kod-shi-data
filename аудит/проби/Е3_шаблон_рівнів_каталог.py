@@ -54,7 +54,7 @@ if "--звірити" in sys.argv:
 КОРІНЬ = pathlib.Path(__file__).resolve().parents[2]
 код = pathlib.Path(sys.argv[sys.argv.index("--код") + 1]).resolve() if "--код" in sys.argv else КОРІНЬ / "джерела"
 os.chdir(код); sys.path.insert(0, str(код))
-import bridge as B, outfit as O, silhouette as СЛ, геометрія_речі as КМ, fit as ПС
+import bridge as B, outfit as O, геометрія_речі as КМ, fit as ПС, силует_суд as СЛ
 import фід_каталог as Ф
 
 вх = json.load(open(код / "стенд_вх.json", encoding="utf-8"))
