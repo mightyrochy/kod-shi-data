@@ -2204,10 +2204,13 @@ class Купівля_РічВаріант(unittest.TestCase):
 
     @staticmethod
     def репліка(р):
-        return {"item_verdicts": [dict({"item_id": в["ід"], "catalogue_position": н + 1, "slot": в["slot"],
-                                        "item_type": в["item_type"], "verdict": в["вердикт"]["повідомлення"]},
-                                       **({"item": {"free_text": в["назва"], "lang": "uk"}} if в.get("назва") else {}))
-                                  for н, в in enumerate(р["варіанти"])] + [{"verdict": р["повідомлення"]}]}
+        from внутрішня_мова import заява, повідомлення
+
+        вирок = повідомлення("her_item_verdict", заява("cannot_say_if_suits"))
+        return {"item_verdicts": [
+            {"item_id": в["ід"], "catalogue_position": н, "verdict": вирок,
+             "item": {"free_text": в["назва"], "lang": "uk"}}
+            for н, в in enumerate(р["варіанти"], 1)] + [{"verdict": р["повідомлення"]}]}
 
     def test_порада_пошуку_називає_лише_знайдені_варіанти(self):
         р = self.пошук()
@@ -2385,9 +2388,9 @@ class Купівля_Ядро(unittest.TestCase):
                 self.assertEqual([в["фото"] for в in вихід["варіанти"]], [каталог[і]["фото"] for і in очікувані])
                 self.assertEqual(вихід["збої"], [])
                 self.assertEqual(судити.call_count, len(очікувані))
-                self.assertTrue(all(в["вердикт"]["повідомлення"] for в in вихід["варіанти"]))
                 дані = вихід["покупка"]
                 self.assertEqual(len(дані["items"]), len(очікувані))
+                self.assertTrue(all(р["findings"] or р["supports"] or р["missing"] for р in дані["items"]))
                 self.assertEqual(дані["search"]["result"], "catalogue_variants_found" if очікувані else "catalogue_has_none")
                 self.assertEqual(вихід["повідомлення"]["statements"][0]["code"], дані["search"]["result"])
                 self.assertNotIn("shop.example", json.dumps(дані))

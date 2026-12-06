@@ -11,8 +11,18 @@ def _значення(поле):
 
 _ВИДИ = frozenset(код for місце in _значення("kind")["за_місцем"].values() for код in місце["коди"])
 _ПРІЗВИСЬКА = frozenset(_значення("nickname")["виведено"])
-_ПОЛЯ = {"item_type": "kind", "colour": "colour", "length": "length", "cut": "silhouette", "pattern": "print",
-         "texture": "surface", "shine": "shine", "trim": "trim", "material": "material", "fabric_type": "fabric_type"}
+_ПОЛЯ = {
+    "item_type": ("kind", "Garment or accessory kind or a specific nickname from the record."),
+    "colour": ("colour", "Main colour: a colour family or a precise shade code from the record."),
+    "length": ("length", "Hem landmark on the body, for example mid_thigh for mini or mid_calf for midi."),
+    "cut": ("silhouette", "Shape of the garment."),
+    "pattern": ("print", "Motif in the fabric, or none if she expressly asks for a solid item."),
+    "texture": ("surface", "Surface relief of the material."),
+    "shine": ("shine", "Reflection of light; for sequins use trim=sequins."),
+    "trim": ("trim", "Added embellishment. Sequins are sequins; rhinestones and other shine are different."),
+    "material": ("material", "Main material."),
+    "fabric_type": ("fabric_type", "Specific kind of fabric."),
+}
 _ЧАСТИНИ = {"print": "motif", "trim": "what"}
 
 
@@ -27,20 +37,8 @@ def _коди(поле):
     return сп["коди"]
 
 
-_ОПИСИ = {
-    "item_type": "Garment or accessory kind or a specific nickname from the record.",
-    "colour": "Main colour: a colour family or a precise shade code from the record.",
-    "length": "Hem landmark on the body, for example mid_thigh for mini or mid_calf for midi.",
-    "cut": "Shape of the garment.",
-    "pattern": "Motif in the fabric, or none if she expressly asks for a solid item.",
-    "texture": "Surface relief of the material.",
-    "shine": "Reflection of light; for sequins use trim=sequins.",
-    "trim": "Added embellishment. Sequins are sequins; rhinestones and other shine are different.",
-    "material": "Main material.",
-    "fabric_type": "Specific kind of fabric.",
-}
-ПАРАМЕТРИ = {ключ: {"type": "string", "enum": _коди(поле), "description": _ОПИСИ[ключ]}
-             for ключ, поле in _ПОЛЯ.items()}
+ПАРАМЕТРИ = {ключ: {"type": "string", "enum": _коди(поле), "description": опис}
+             for ключ, (поле, опис) in _ПОЛЯ.items()}
 
 
 def _відповідає(поле, значення, шукане):
@@ -69,7 +67,7 @@ def знайти(каталог, опис):
             raise ValueError(f"find_item: unsupported value for {ключ}")
 
     вид = опис.get("item_type")
-    ознаки = {ключ: (_ПОЛЯ[ключ], значення) for ключ, значення in опис.items() if ключ != "item_type"}
+    ознаки = {ключ: (_ПОЛЯ[ключ][0], значення) for ключ, значення in опис.items() if ключ != "item_type"}
     варіанти, без_коду = [], Counter()
     for р in каталог:
         if not isinstance(р, dict) or р.get("без_показу") or not р.get("id"):
