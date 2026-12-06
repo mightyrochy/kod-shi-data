@@ -1,0 +1,28 @@
+{
+ "версія": 1,
+ "запит": {
+  "model": "qwen/qwen3.5-9b",
+  "max_tokens": 4000,
+  "messages": [
+   {
+    "role": "user",
+    "content": [
+     {
+      "type": "text",
+      "text": "{\"task\": {\"role\": \"You are a personal stylist. Put together one outfit for her case.\", \"rules\": [\"Items one per line, garments first, then shoes and accessories: what it is, cut, length, color with its hex code, fabric.\", \"An outer layer only when the weather needs it; in the warm or hot band there is none.\", \"Last, why this outfit works, in 3–4 sentences.\"], \"limits\": [\"Do not name lightness numbers, body measurements or height in numbers, or body-type labels, and do not say you had limits.\", \"The answer is plain text laid out as the rules say, not JSON.\"], \"language\": \"English\", \"answer\": \"OUTFIT_TEXT\", \"input\": [\"\\\"case\\\" — her case: the occasion, where and when, the weather, the dress code, her wishes and refusals — as codes, her own words as quotes; do not take an item that goes against her refusals or her words\", \"\\\"goal_zones\\\" — the body zones she wants to draw the eye away from, with any goal; keep these zones quiet; the rest of the look follows goal\"]}, \"case\": {\"her_day_in_words\": \"She wants to take a walk with her children in the park and stop by the supermarket.\", \"goal\": \"unknown\", \"goal_priorities\": \"unknown\", \"goal_zones\": \"unknown\", \"intent\": [], \"wishes\": \"unknown\", \"refusals\": \"unknown\", \"jewelry\": \"unknown\", \"palette_scheme\": \"unknown\", \"named_items\": [], \"day\": {\"occasion\": {\"value\": \"walk\", \"source\": \"вивела\"}, \"role\": {\"value\": \"guest\", \"source\": \"її_слова\"}, \"month\": {\"value\": \"january\", \"source\": \"вивела\"}, \"weekday\": {\"value\": \"today\", \"source\": \"вивела\"}, \"weather_band\": \"unknown\", \"wind_band\": \"unknown\", \"precipitation\": \"unknown\", \"formality\": {\"value\": [3, 4], \"source\": \"вивела\"}, \"movement\": {\"value\": \"walk\", \"source\": \"її_слова\"}, \"walk_min\": \"unknown\", \"surface\": \"unknown\", \"duration_hours\": \"unknown\", \"season\": {\"value\": \"winter\", \"source\": \"код\", \"from\": [\"month\"]}, \"formality_range\": {\"value\": [3, 4], \"source\": \"код\", \"from\": [\"formality\"]}, \"light\": \"unknown\", \"salt\": \"unknown\", \"stages\": [], \"unknown\": [\"weather_band\", \"wind_band\", \"precipitation\", \"walk_min\", \"surface\", \"duration_hours\", \"light\", \"salt\"]}}}"
+     }
+    ]
+   }
+  ],
+  "temperature": 1
+ },
+ "відповідь": {
+  "status": 200,
+  "contentType": "application/json",
+  "headers": {
+   "x-model": "qwen/qwen3.5-9b"
+  },
+  "body": "{\"content\":[{\"type\":\"text\",\"text\":\"Wool-blend coat, straight cut, knee-length, charcoal gray #36454F.  \\nKnit turtleneck sweater, relaxed fit, hip-length, cream #FFFDD0.  \\nWide-leg wool trousers, tapered ankle, mid-calf break, forest green #228B22.  \\nLeather boots, block heel, shaft at top of foot, dark brown #654321.  \\nSilver hoop earrings, medium size, polished finish, sterling silver #C0C0C0.  \\n\\nThis outfit balances warmth and mobility for a January day while transitioning smoothly from the park to the supermarket. The straight coat and relaxed sweater create a comfortable silhouette that allows easy movement with the children without feeling restrictive. Deep charcoal and forest green tones provide visual weight that anchors the look against winter light, while the cream knit adds necessary brightness for cold weather visibility.\"}],\"usage\":{\"input_tokens\":595,\"output_tokens\":183},\"stop_reason\":\"end_turn\"}",
+  "секунд": 2.824
+ }
+}
