@@ -2503,9 +2503,9 @@ vm.runInContext(fs.readFileSync('показ/розмова_ядра.js', 'utf8')
             (мороз, "Шифонова спідниця", {"kind": "skirt", "fabric_type": "chiffon"},
              {"rule": "K-MAT-03", "code": "fabric_off_temperature"}),
             (мороз, "Літня спідниця", {"kind": "skirt", "shop_season": ["summer"]},
-             {"rule": "K-MAT-03", "code": "season_off_temperature"}),
+             {"rule": "K-WEA-07", "code": "season_off_temperature"}),
             (нагода, "Домашні шорти", {"kind": "shorts", "dressiness": "home"},
-             {"rule": "явно_чуже", "code": "below_event_level"}),
+             {"rule": "K-KOH-07", "code": "below_event_level"}),
         )
         for день, назва, код, межа in випадки:
             with self.subTest(межа=межа):
