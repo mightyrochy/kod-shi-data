@@ -1,0 +1,437 @@
+{
+ "джерело": "прогін пачки 06.12 (гілка claude/progin-pachky-0612, аудит/проби/Прогін-пачки-0612/ж8_зима/VIDPOVIDI/обмін/00023.json і 00025.json): рука 1, текст картки — перша відповідь і повтор місцевої моделі (qwen/qwen3.5-9b). facts — із запиту (у повторі ті самі).",
+ "сцена": "ж8_зима",
+ "facts": {
+  "f1": {
+   "state": "item",
+   "slot": "outerwear",
+   "label": "пальто",
+   "fabric": "вельвет",
+   "item_type": "coat",
+   "color": "black",
+   "pattern": "solid"
+  },
+  "f2": {
+   "state": "item",
+   "slot": "shoes",
+   "label": "черевики",
+   "fabric": "хутро",
+   "sole": [
+    "polyurethane"
+   ],
+   "item_type": "ankle_boots",
+   "color": "dark_brown"
+  },
+  "f3": {
+   "state": "item",
+   "slot": "bottom",
+   "label": "спідниця",
+   "fabric": "поліамід",
+   "item_type": "skirt",
+   "color": "moderate_brown",
+   "pattern": "solid"
+  },
+  "f4": {
+   "state": "item",
+   "slot": "set",
+   "label": "комплект",
+   "fabric": "еластан",
+   "item_type": "two_piece_set",
+   "color": "black"
+  },
+  "f5": {
+   "state": "item",
+   "slot": "brooch",
+   "label": "брошка",
+   "item_type": "brooch",
+   "color": "dark_blue"
+  },
+  "f6": {
+   "state": "known",
+   "field": "подія",
+   "value": {
+    "значення": "work",
+    "джерело": "вивела",
+    "уривок": "йду на роботу",
+    "з_чого": [],
+    "межі": null
+   }
+  },
+  "f7": {
+   "state": "known",
+   "field": "роль",
+   "value": {
+    "значення": "worker",
+    "джерело": "вивела",
+    "уривок": "роботу",
+    "з_чого": [],
+    "межі": null
+   }
+  },
+  "f8": {
+   "state": "known",
+   "field": "місяць",
+   "value": {
+    "значення": "january",
+    "джерело": "її_слова",
+    "уривок": "на",
+    "з_чого": [],
+    "межі": null
+   }
+  },
+  "f9": {
+   "state": "known",
+   "field": "день_тижня",
+   "value": {
+    "значення": "today",
+    "джерело": "вивела",
+    "уривок": "йду на роботу",
+    "з_чого": [],
+    "межі": null
+   }
+  },
+  "f10": {
+   "state": "known",
+   "field": "смуга_погоди",
+   "value": {
+    "значення": "frost",
+    "джерело": "її_слова",
+    "уривок": "мінус десять",
+    "з_чого": [],
+    "межі": null
+   }
+  },
+  "f11": {
+   "state": "known",
+   "field": "опади",
+   "value": {
+    "значення": "snow",
+    "джерело": "вивела",
+    "уривок": "сніг",
+    "з_чого": [],
+    "межі": null
+   }
+  },
+  "f12": {
+   "state": "known",
+   "field": "ошатність",
+   "value": {
+    "значення": "Охайне",
+    "джерело": "її_слова",
+    "уривок": "йду на роботу",
+    "з_чого": [],
+    "межі": null
+   }
+  },
+  "f13": {
+   "state": "known",
+   "field": "рух",
+   "value": {
+    "значення": "walk_a_lot",
+    "джерело": "вивела",
+    "уривок": "йду … пішки 20",
+    "з_чого": [],
+    "межі": null
+   }
+  },
+  "f14": {
+   "state": "known",
+   "field": "поверхня",
+   "value": {
+    "значення": "cobblestones",
+    "джерело": "її_слова",
+    "уривок": "йду на роботу",
+    "з_чого": [],
+    "межі": null
+   }
+  },
+  "f15": {
+   "state": "known",
+   "field": "тривалість",
+   "value": {
+    "значення": 0.333,
+    "джерело": "вивела",
+    "уривок": "хвилин",
+    "з_чого": [],
+    "межі": null
+   }
+  },
+  "f16": {
+   "state": "known",
+   "field": "мета",
+   "value": {
+    "значення": "conceal",
+    "джерело": "її_слова",
+    "уривок": "йду на роботу",
+    "з_чого": [],
+    "межі": null
+   }
+  },
+  "f17": {
+   "state": "known",
+   "field": "мета_важливо",
+   "value": {
+    "значення": [
+     "comfort"
+    ],
+    "джерело": "вивела",
+    "уривок": "йду на роботу",
+    "з_чого": [],
+    "межі": null
+   }
+  },
+  "f18": {
+   "state": "known",
+   "field": "мета_зони",
+   "value": {
+    "значення": [
+     "legs"
+    ],
+    "джерело": "вивела",
+    "уривок": "йду на роботу",
+    "з_чого": [],
+    "межі": null
+   }
+  },
+  "f19": {
+   "state": "known",
+   "field": "пішки_хв",
+   "value": {
+    "значення": 20,
+    "джерело": "вивела",
+    "уривок": "20",
+    "з_чого": [],
+    "межі": null
+   }
+  },
+  "f20": {
+   "state": "known",
+   "field": "опис_дня",
+   "value": {
+    "значення": [
+     {
+      "текст": "She's going to work on foot in the snow, it's minus ten degrees.",
+      "про": "occasion",
+      "уривок": "на вулиці мінус десять і сніг, йду на роботу пішки 20 хвилин"
+     }
+    ],
+    "джерело": "вивела",
+    "уривок": [
+     "на вулиці мінус десять і сніг, йду на роботу пішки 20 хвилин"
+    ],
+    "з_чого": [],
+    "межі": null
+   }
+  },
+  "f21": {
+   "state": "formality_spread_over_limit",
+   "items": [
+    "f2",
+    "f4"
+   ],
+   "label": "ці речі надто різні за ошатністю"
+  },
+  "f22": {
+   "state": "shoes_register_off_rest",
+   "items": [
+    "f2"
+   ],
+   "label": "взуття простіше за решту образу"
+  },
+  "f23": {
+   "state": "long_item_on_short_height_ranked",
+   "items": [
+    "f1"
+   ],
+   "label": "ця річ довга для твого зросту"
+  },
+  "f24": {
+   "state": "outer_length_state_chosen_for_warmth",
+   "label": "довжину верхнього одягу й те, як його носити, я обрала заради тепла, а не пропорцій"
+  },
+  "f25": {
+   "state": "why_first_advice",
+   "choice": "stylist",
+   "source": "model",
+   "rank": {
+    "position": 1,
+    "rare": false
+   },
+   "part": "scheme"
+  },
+  "f26": {
+   "state": "why_occasion",
+   "choice": "stylist",
+   "source": "model",
+   "rank": {
+    "position": 1,
+    "rare": false
+   },
+   "part": "scheme"
+  },
+  "f27": {
+   "state": "stylist_accent_place",
+   "values": {
+    "accent_in": "clothing"
+   },
+   "choice": "stylist",
+   "source": "model",
+   "part": "scheme"
+  },
+  "f28": {
+   "state": "stylist_chose_scheme",
+   "values": {
+    "scheme": "нейтрали+акцент"
+   },
+   "choice": "stylist",
+   "source": "model",
+   "rank": {
+    "position": 1,
+    "rare": false
+   },
+   "part": "scheme",
+   "because": [
+    "f25",
+    "f26",
+    "f27"
+   ]
+  },
+  "f29": {
+   "state": "why_her_contrast",
+   "choice": "stylist",
+   "source": "model",
+   "part": "base"
+  },
+  "f30": {
+   "state": "why_her_eyes",
+   "choice": "stylist",
+   "source": "model",
+   "part": "base"
+  },
+  "f31": {
+   "state": "stylist_chose_base",
+   "values": {
+    "base": "бордовий",
+    "shade": "dark"
+   },
+   "choice": "stylist",
+   "source": "model",
+   "part": "base",
+   "because": [
+    "f29",
+    "f30"
+   ]
+  },
+  "f32": {
+   "state": "known",
+   "items": [
+    "f1"
+   ],
+   "field": "cut",
+   "value": "straight",
+   "source": "фото"
+  },
+  "f33": {
+   "state": "known",
+   "items": [
+    "f1"
+   ],
+   "field": "length",
+   "value": "максі",
+   "source": "фото"
+  },
+  "f34": {
+   "state": "known",
+   "items": [
+    "f3"
+   ],
+   "field": "cut",
+   "value": "tapered",
+   "source": "фото"
+  },
+  "f35": {
+   "state": "known",
+   "items": [
+    "f3"
+   ],
+   "field": "length",
+   "value": "міді",
+   "source": "фото"
+  },
+  "f36": {
+   "state": "known",
+   "field": "silhouette_measurements",
+   "source": "profile",
+   "value": {
+    "height_cm": 154.0,
+    "girths_cm": {
+     "shoulders": 90.0,
+     "bust": 84.0,
+     "waist": 64.0,
+     "hips": 88.0
+    }
+   }
+  },
+  "f37": {
+   "state": "known",
+   "field": "silhouette_goal",
+   "source": "її_слова",
+   "value": {
+    "goal": {
+     "value": "conceal",
+     "quote": "йду на роботу"
+    }
+   }
+  },
+  "f38": {
+   "state": "known",
+   "items": [
+    "f1",
+    "f3"
+   ],
+   "field": "size_check",
+   "fit_action": "Перед покупкою звір свої мірки з таблицею розмірів крамниці."
+  },
+  "f39": {
+   "state": "stylist_choice",
+   "items": [
+    "f2",
+    "f4"
+   ],
+   "reason": "The formality spread between the casual military boots and the formal sequined top exceeds the usual allowance, but this high-low mix is justified as a deliberate stylistic choice to add texture and interest to a monochromatic dark ensemble, preventing it from looking boring in a grey winter environment.",
+   "finding": "f21"
+  },
+  "f40": {
+   "state": "stylist_choice",
+   "items": [
+    "f2"
+   ],
+   "reason": "The boots register below the rest of the outfit due to their military style, yet this is acceptable because the extreme cold (-10°C) dictates heavy insulation and sturdy soles over high fashion formality; the silhouette remains balanced because the dark tones unify the look.",
+   "finding": "f22"
+  },
+  "f41": {
+   "state": "stylist_choice",
+   "items": [
+    "f1"
+   ],
+   "reason": "The coat's floor length is ranked as a risk for her 154cm height, but since its state and length are chosen entirely for warmth against frost (share: 1.0), proportion rules are rightly suppressed to prioritize survival comfort.",
+   "finding": "f23"
+  },
+  "f42": {
+   "state": "stylist_choice",
+   "reason": "The outerwear's length is explicitly chosen for warmth over proportion, which overrides the usual rule against floor-length items on petite frames when facing -10 degree frost.",
+   "finding": "f24"
+  },
+  "f43": {
+   "state": "held",
+   "items": [
+    "f2"
+   ],
+   "code": "item_property_unknown",
+   "topic": "висоту підбора",
+   "field": "каблук"
+  }
+ },
+ "перша": "{\n  \"text\": [\n    {\n      \"about\": [\n        \"f1\"\n      ],\n      \"says\": \"Видима форма образу складається з вертикальної лінії, яку створює приталений прямий крій (f32) максі-довжина пальто (f33).\"\n    },\n    {\n      \"about\": [\n        \"f1\",\n        \"f3\"\n      ],\n      \"says\": \"Пряма лінія пальто та збіг його кольору з підборами продовжують фігуру, а бордова спідниця (f3) додає теплі нотки.\"\n    },\n    {\n      \"about\": [\n        \"f1\",\n        \"f2\"\n      ],\n      \"says\": \"Високий пояс пальто підкреслює талію, а взуття (f2) візуально продовжує лінію ніг завдяки темному колору.\"\n    },\n    {\n      \"about\": [\n        \"f3\",\n        \"f4\"\n      ],\n      \"says\": \"Мякий крій та асиметрія спідниці (f35) з'ясовують, що бордовий колір (f31) обрано як основний, щоб відтворити контраст.\"\n    },\n    {\n      \"about\": [\n        \"f3\"\n      ],\n      \"says\": \"Крій спідниці створює ефект заштрихованого силуету завдяки зібранню та об'ємному поясу (f5).\"\n    }\n  ],\n  \"advice\": [\n    {\n      \"about\": [\n        \"f3\"\n      ],\n      \"says\": \"Зберігай бордову спідницю (f3) як базу для інших кольорів, якщо захочеш додати акценти.\"\n    }\n  ],\n  \"names\": {\n    \"f1\": \"чорний пальто\",\n    \"f2\": \"коричневі черевики\",\n    \"f3\": \"бордова спідниця\"\n  },\n  \"wrong_photos\": []\n}",
+ "повтор": "{\n  \"text\": [\n    {\n      \"about\": [\"f1\", \"f33\"],\n      \"says\": \"Цей пальто досягає до щиколоток, що візуально подовжує лінію ніг завдяки прямому крою, який відображає вертикаль.\"\n    },\n    {\n      \"about\": [\"f1\", \"f34\"],\n      \"says\": \"Спідниця має заострений крій до міді, що підкреслює витонченість фігури і створює контраст з обсягом верхньої частини.\"\n    },\n    {\n      \"about\": [\"f2\"],\n      \"says\": \"Взуття в яскраво-коричневому кольорі до коліна додає м'якості та теплоти до чорного одягу.\"\n    },\n    {\n      \"about\": [\"f4\"],\n      \"says\": \"Сяйво чорної сукні з короткими рукавами створює святковий акцент у вигляді ефектних блискіток, які привертають погляд до всієї фігури.\"\n    },\n    {\n      \"about\": [\"f5\"],\n      \"says\": \"Темно-синя сукня з в'язаного трикотажу має об'ємну розквітку на талії, яка додає елегантності та акцентує увагу на формі тіла.\"\n    }\n  ],\n  \"advice\": [\n    {\n      \"about\": [\"f2\"],\n      \"says\": \"Обери взуття (f2) з ширшою платформою для візуального подовження ніг, оскільки вузький каблук може виглядати непрактично при ходьбі в снігу.\"\n    },\n    {\n      \"about\": [\"f1\"],\n      \"says\": \"Завяжи пояс пальто (f1) на талії для створення чіткого силуету та підкреслення лінії фігури.\"\n    }\n  ],\n  \"names\": {\n    \"f1\": \"пальто\",\n    \"f2\": \"черевики\",\n    \"f3\": \"спідниця\",\n    \"f4\": \"комплект\",\n    \"f5\": \"брошка\"\n  },\n  \"wrong_photos\": []\n}"
+}
