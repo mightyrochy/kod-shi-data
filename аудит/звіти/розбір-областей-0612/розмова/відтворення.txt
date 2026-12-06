@@ -1,0 +1,86 @@
+========== ж1_робота_блуза_фото
+ФАЙЛ 00001.json+00002.json | ЇЇ: хочу на роботу образ із моєю блузою з фото і костюмом-двійкою
+  спроба 1: прийнято ['facts.formality', 'facts.occasion', 'facts.role', 'need', 'reply', 'story']
+    ВІДКИНУТО facts.month · facts.month.words: word 12 is not one of her words; her words are 1 to 11
+    ВІДКИНУТО facts.weekday · facts.weekday.words: word 13 is not one of her words; her words are 1 to 11
+    ВІДКИНУТО facts.goal · facts.goal.words: word 14 is not one of her words; her words are 1 to 11
+    ВІДКИНУТО app_action · app_action.words: word 12 is not one of her words; her words are 1 to 11
+  спроба 2: прийнято ['facts.formality', 'facts.occasion', 'facts.role', 'need', 'reply', 'story']
+    ВІДКИНУТО facts.month · facts.month.words: word 12 is not one of her words; her words are 1 to 11
+    ВІДКИНУТО facts.weekday · facts.weekday.words: word 13 is not one of her words; her words are 1 to 11
+    ВІДКИНУТО facts.goal · facts.goal.words: word 14 is not one of her words; her words are 1 to 11
+    ВІДКИНУТО app_action · app_action.words: word 12 is not one of her words; her words are 1 to 11
+  ЗВЕДЕНО прийнято: {"reply": "Ти хочеш образ на роботу з твоєю блузою, яку бачила на фото, і костюмом-двійкою. Записала.", "need": "build", "facts.occasion": "('work', 'вивела', 'хочу на')", "facts.role": "('worker', 'вивела', 'роботу')", "facts.formality": "((7, 7), 'її_слова', 'образ')", "story": "[('occasion', 'She wants a work outfit with her blouse from the photo and a two-piece suit.', 'хочу на роботу образ із моєю блузою з фото і костюмом-двійкою')]"}
+  ЗВЕДЕНО відкинуто: [('facts.month', 'word 12 is not one of her words; her words are 1 to 11'), ('facts.weekday', 'word 13 is not one of her words; her words are 1 to 11'), ('facts.goal', 'word 14 is not one of her words; her words are 1 to 11'), ('app_action', 'word 12 is not one of her words; her words are 1 to 11')]
+  журнал: ()
+  СИТУАЦІЯ: {'подія': 'work', 'роль': 'worker', 'ошатність': '(7, 7)', 'опис_дня': "({'текст': 'She wants a work outfit with her blouse from the photo and a two-piece suit.', 'про': 'occasion', 'уривок': 'хочу на роботу образ із моєю блузою з фото і костюмом-двійкою'},)"}
+  ВИВЕДЕНО: {'пора_року': 'winter', 'смуга_ошатності': '(7.0, 7.0)'}
+========== ж1_робота_дощ_замша
+ФАЙЛ 00001.json | ЇЇ: на роботу пішки, увесь день дощ, взуття — замшеві чоботи
+  спроба 1: прийнято ['app_action', 'facts.formality', 'facts.movement', 'facts.occasion', 'facts.precipitation', 'facts.weather_band', 'named_items', 'need', 'refusals', 'reply', 'stages', 'story', 'wishes']
+  ЗВЕДЕНО прийнято: {"reply": "Ти йдеш на роботу пішки в дощову погоду і хочеш носити замшеві чоботи. Записала.", "need": "case", "facts.occasion": "('work', 'вивела', 'на роботу')", "facts.weather_band": "('cool', 'її_слова', 'дощ')", "facts.precipitation": "('rain', 'вивела', 'дощ')", "facts.formality": "((5, 6), 'вивела', 'на')", "facts.movement": "('walk', 'вивела', 'пішки')", "stages": "[('невідомо', 'невідомо', 'невідомо', 'на роботу')]", "refusals": "({}, {})", "wishes": "('невідомо', None)", "named_items": "[]", "story": "[('occasion', 'She is going to work on foot in rainy weather and wants to wear suede boots.', 'на роботу')]", "app_action": "None"}
+  ЗВЕДЕНО відкинуто: []
+  журнал: ('unknown_skipped:question',)
+  СИТУАЦІЯ: {'подія': 'work', 'етапи': "(Етап(уривок='на роботу', місце='невідомо', надворі='невідомо', частина_дня='невідомо', джерело='її_слова'),)", 'смуга_погоди': 'cool', 'опади': 'rain', 'ошатність': '(5, 6)', 'рух': 'walk', 'опис_дня': "({'текст': 'She is going to work on foot in rainy weather and wants to wear suede boots.', 'про': 'occasion', 'уривок': 'на роботу'},)"}
+  ВИВЕДЕНО: {'пора_року': 'winter', 'смуга_ошатності': '(5.0, 6.0)'}
+========== ж2_йога_зранку
+ФАЙЛ 00001.json | ЇЇ: йога зранку
+  спроба 1: прийнято ['app_action', 'facts.movement', 'facts.occasion', 'facts.role', 'need', 'reply']
+  ЗВЕДЕНО прийнято: {"reply": "Зрозуміла, ти йдеш на йогу вранці. Записую.", "need": "case", "facts.occasion": "('sport', 'вивела', 'йога')", "facts.role": "('worker', 'вивела', 'зранку')", "facts.movement": "('sit', 'вивела', 'зранку')", "app_action": "{'name': 'save_scenario', 'args': {}}"}
+  ЗВЕДЕНО відкинуто: []
+  журнал: ('unknown_skipped:question',)
+  СИТУАЦІЯ: {'подія': 'sport', 'роль': 'worker', 'рух': 'sit'}
+  ВИВЕДЕНО: {'пора_року': 'winter'}
+========== ж2_похорон_срібло
+ФАЙЛ 00001.json | ЇЇ: похорон дідуся в четвер зранку, прикраси хочу срібні
+  спроба 1: прийнято ['app_action', 'facts.formality', 'facts.month', 'facts.occasion', 'facts.role', 'facts.weekday', 'named_items', 'refusals', 'reply', 'stages', 'story']
+    ВІДКИНУТО wishes · wishes[0].record.fabric_type: lists every value of this field; name only the values she said
+  ЗВЕДЕНО прийнято: {"reply": "Ой, співчуваю тобі з приводу дідуся. Похорон у четвер вранці — це сумна подія. Ти хочеш срібні прикраси? Це дуже доречно для такого випадку.", "facts.occasion": "('mourning', 'вивела', 'похорон')", "facts.role": "('close_family', 'вивела', 'дідуся в')", "facts.month": "('january', 'її_слова', 'четвер')", "facts.weekday": "('thursday', 'її_слова', 'зранку')", "facts.formality": "((8, 8), 'вивела', 'похорон')", "stages": "[('невідомо', 'невідомо', 'невідомо', 'похорон')]", "refusals": "({}, {})", "named_items": "[]", "story": "[('occasion', \"I'm going to my grandfather's funeral on Thursday morning and want silver jewelry.\", 'похорон дідуся в четвер зранку'), ('wishes', 'I want silver jewelry.', 'прикраси хочу срібні')]", "app_action": "None"}
+  ЗВЕДЕНО відкинуто: [('wishes', 'lists every value of this field; name only the values she said')]
+  журнал: ()
+  СИТУАЦІЯ: {'подія': 'mourning', 'роль': 'close_family', 'етапи': "(Етап(уривок='похорон', місце='невідомо', надворі='невідомо', частина_дня='невідомо', джерело='її_слова'),)", 'місяць': 'january', 'день_тижня': 'thursday', 'ошатність': '(8, 8)', 'опис_дня': '({\'текст\': "I\'m going to my grandfather\'s funeral on Thursday morning and want silver jewelry.", \'про\': \'occasion\', \'уривок\': \'похорон дідуся в четвер зранку\'}, {\'текст\': \'I want silver jewelry.\', \'про\': \'wishes\', \'уривок\': \'прикраси хочу срібні\'})'}
+  ВИВЕДЕНО: {'пора_року': 'winter', 'смуга_ошатності': '(8.0, 8.0)'}
+========== ж3_мороз_зміна_з_чату
+ФАЙЛ 00001.json | ЇЇ: на роботу в офіс, йду пішки 20 хвилин, надворі мінус вісім і сніг
+  спроба 1: прийнято ['app_action', 'facts.duration_h', 'facts.formality', 'facts.goal', 'facts.goal_extra', 'facts.goal_zones', 'facts.intent', 'facts.month', 'facts.movement', 'facts.occasion', 'facts.palette', 'facts.precipitation', 'facts.role', 'facts.surface', 'facts.walk_min', 'facts.weather_band', 'facts.weekday', 'reply', 'story']
+  ЗВЕДЕНО прийнято: {"reply": "Ти йдеш на роботу в офіс пішки двадцять хвилин. Надворі мінус вісім і сніг.", "facts.occasion": "('work', 'вивела', 'на роботу в офіс')", "facts.role": "('worker', 'вивела', 'на роботу в офіс')", "facts.month": "('january', 'її_слова', 'мінус вісім')", "facts.weekday": "('today', 'вивела', 'йду')", "facts.weather_band": "('deep_frost', 'її_слова', 'мінус вісім')", "facts.precipitation": "('snow', 'вивела', 'сніг')", "facts.formality": "((5, 6), 'її_слова', 'офіс, йду')", "facts.movement": "('walk_a_lot', 'вивела', 'йду пішки 20 хвилин')", "facts.surface": "('cobblestones', 'її_слова', 'пішки 20 хвилин')", "facts.duration_h": "(0.333, 'вивела', 'йду пішки 20 хвилин')", "facts.walk_min": "(20, 'її_слова', '20 хвилин')", "facts.goal": "('conceal', 'її_слова', 'мінус вісім')", "facts.goal_extra": "(('comfort',), 'вивела', 'мінус вісім')", "facts.goal_zones": "(('legs',), 'її_слова', 'мінус вісім')", "facts.palette": "('tonal', 'її_слова', 'офіс')", "facts.intent": "('context_optimal', 'вивела', 'йду')", "story": "[('occasion', \"She is going to work in the office on foot for twenty minutes. It's minus eight degrees outside and snowing.\", 'на роботу в офіс, йду пішки 20 хвилин, надворі мінус вісім і сніг')]", "app_action": "{'name': 'save_scenario', 'args': {}}"}
+  ЗВЕДЕНО відкинуто: []
+  журнал: ()
+  СИТУАЦІЯ: {'подія': 'work', 'роль': 'worker', 'місяць': 'january', 'день_тижня': 'today', 'смуга_погоди': 'deep_frost', 'опади': 'snow', 'ошатність': '(5, 6)', 'намір': "(Факт(значення='context_optimal', джерело='вивела', уривок='йду', з_чого=(), межі=None),)", 'рух': 'walk_a_lot', 'поверхня': 'cobblestones', 'тривалість': '0.333', 'мета': 'conceal', 'мета_важливо': "('comfort',)", 'мета_зони': "('legs',)", 'пішки_хв': '20', 'схема': 'tonal', 'опис_дня': '({\'текст\': "She is going to work in the office on foot for twenty minutes. It\'s minus eight degrees outside and snowing.", \'про\': \'occasion\', \'уривок\': \'на роботу в офіс, йду пішки 20 хвилин, надворі мінус вісім і сніг\'},)'}
+  ВИВЕДЕНО: {'пора_року': 'winter', 'смуга_ошатності': '(5.0, 6.0)', 'сіль': 'True'}
+========== ж7_звичайний_день_кеди
+ФАЙЛ 00001.json | ЇЇ: просто погуляти з дітьми в парку і заскочити в супермаркет
+  спроба 1: прийнято ['app_action', 'facts.formality', 'facts.intent', 'facts.month', 'facts.movement', 'facts.occasion', 'facts.role', 'facts.weekday', 'need', 'question', 'reply']
+  ЗВЕДЕНО прийнято: {"reply": "Ти хочеш просто погуляти з дітьми в парку і заскочити в супермаркет. Звучить як повсякденна прогулянка.", "need": "case", "question": "А що це за день?", "facts.occasion": "('everyday', 'вивела', 'просто погуляти з дітьми в парку і заскочити в супермаркет')", "facts.role": "('guest', 'її_слова', 'погуляти з дітьми')", "facts.month": "('january', 'вивела', 'просто')", "facts.weekday": "('today', 'її_слова', 'погуляти')", "facts.formality": "((3, 4), 'вивела', 'просто погуляти з дітьми в парку і заскочити в супермаркет')", "facts.movement": "('walk', 'її_слова', 'погуляти')", "facts.intent": "('conventional', 'вивела', 'просто погуляти з дітьми в парку і заскочити в супермаркет')", "app_action": "None"}
+  ЗВЕДЕНО відкинуто: []
+  журнал: ()
+  СИТУАЦІЯ: {'подія': 'everyday', 'роль': 'guest', 'місяць': 'january', 'день_тижня': 'today', 'ошатність': '(3, 4)', 'намір': "(Факт(значення='conventional', джерело='вивела', уривок='просто погуляти з дітьми в парку і заскочити в супермаркет', з_чого=(), межі=None),)", 'рух': 'walk'}
+  ВИВЕДЕНО: {'пора_року': 'winter', 'смуга_ошатності': '(3.0, 4.0)'}
+ФАЙЛ 00002.json | ЇЇ: у мене є білі кеди, хочу піти в них
+  спроба 1: прийнято ['app_action', 'facts.formality', 'facts.intent', 'facts.month', 'facts.movement', 'facts.occasion', 'facts.palette', 'facts.role', 'facts.weekday', 'need', 'refusals', 'reply', 'stages', 'story']
+  ЗВЕДЕНО прийнято: {"reply": "Ти хочеш піти в білих кедах. Звучить як повсякденна прогулянка.", "need": "none", "facts.occasion": "('everyday', 'вивела', 'просто погуляти')", "facts.role": "('guest', 'її_слова', 'з дітьми')", "facts.month": "('january', 'вивела', 'просто погуляти')", "facts.weekday": "('today', 'її_слова', 'просто погуляти')", "facts.formality": "((3, 4), 'вивела', 'просто погуляти')", "facts.movement": "('walk', 'її_слова', 'погуляти')", "facts.palette": "('color_block', 'вивела', 'просто')", "facts.intent": "('conventional', 'вивела', 'просто погуляти')", "stages": "[('невідомо', 'невідомо', 'невідомо', 'просто погуляти')]", "refusals": "({}, {})", "story": "[('occasion', 'She wants to go for a walk with her children in the park and stop by the supermarket.', 'просто погуляти'), ('named_items', 'She has white sneakers and wants to wear them.', 'у … них')]", "app_action": "None"}
+  ЗВЕДЕНО відкинуто: []
+  журнал: ()
+  СИТУАЦІЯ: {'подія': 'everyday', 'роль': 'guest', 'етапи': "(Етап(уривок='просто погуляти', місце='невідомо', надворі='невідомо', частина_дня='невідомо', джерело='її_слова'),)", 'місяць': 'january', 'день_тижня': 'today', 'ошатність': '(3, 4)', 'намір': "(Факт(значення='conventional', джерело='вивела', уривок='просто погуляти', з_чого=(), межі=None),)", 'рух': 'walk', 'схема': 'color_block', 'без_поля': "(БезПоля(уривок='просто погуляти з дітьми в парку і заскочити в супермаркет', джерело='її_слова'),)", 'опис_дня': "({'текст': 'She wants to go for a walk with her children in the park and stop by the supermarket.', 'про': 'occasion', 'уривок': 'просто погуляти'}, {'текст': 'She has white sneakers and wants to wear them.', 'про': 'named_items', 'уривок': 'у … них'})"}
+  ВИВЕДЕНО: {'пора_року': 'winter', 'смуга_ошатності': '(3.0, 4.0)'}
+========== ж7_мороз_без_відкритого
+ФАЙЛ 00001.json | ЇЇ: Йду пішки в офіс на роботу, надворі мінус п’ятнадцять і сніг. Потрібен теплий закритий образ із зимовими чоботами та пальтом.
+  спроба 1: прийнято ['app_action', 'facts.movement', 'facts.occasion', 'facts.precipitation', 'facts.role', 'facts.weather_band', 'need', 'reply']
+  ЗВЕДЕНО прийнято: {"reply": "Ти йдеш пішки в офіс на роботу, надворі мінус п’ятнадцять і сніг. Зрозуміла: потрібен теплий закритий образ із зимовими чоботами та пальтом.", "need": "item", "facts.occasion": "('work', 'вивела', 'Йду пішки в офіс на роботу')", "facts.role": "('worker', 'вивела', 'роботу')", "facts.weather_band": "('frost', 'її_слова', 'надворі мінус п’ятнадцять')", "facts.precipitation": "('snow', 'вивела', 'і сніг')", "facts.movement": "('walk', 'вивела', 'Йду пішки')", "app_action": "{'name': 'find_item', 'args': {'item_type': 'coat', 'colour': 'black', 'length': 'knee', 'cut': 'straight', 'pattern': 'solid', 'texture': 'smooth_matte', 'shine': 'matte'}}"}
+  ЗВЕДЕНО відкинуто: []
+  журнал: ('unknown_skipped:question',)
+  СИТУАЦІЯ: {'подія': 'work', 'роль': 'worker', 'смуга_погоди': 'frost', 'опади': 'snow', 'рух': 'walk'}
+  ВИВЕДЕНО: {'пора_року': 'winter', 'сіль': 'True'}
+========== ж8_зима
+ФАЙЛ 00001.json+00002.json | ЇЇ: на вулиці мінус десять і сніг, йду на роботу пішки 20 хвилин
+  спроба 1: прийнято ['app_action', 'facts.duration_h', 'facts.formality', 'facts.goal', 'facts.goal_extra', 'facts.goal_zones', 'facts.month', 'facts.movement', 'facts.occasion', 'facts.precipitation', 'facts.role', 'facts.surface', 'facts.walk_min', 'facts.weather_band', 'facts.weekday', 'need', 'reply', 'story']
+    ВІДКИНУТО facts.palette · facts.palette.words: word 1234567890 is not one of her words; her words are 1 to 12
+    ВІДКИНУТО facts.intent · facts.intent.words: word 1234567890 is not one of her words; her words are 1 to 12
+  спроба 2: прийнято ['app_action', 'facts.duration_h', 'facts.formality', 'facts.goal', 'facts.goal_extra', 'facts.goal_zones', 'facts.month', 'facts.movement', 'facts.occasion', 'facts.precipitation', 'facts.role', 'facts.surface', 'facts.walk_min', 'facts.weather_band', 'facts.weekday', 'need', 'reply', 'story']
+    ВІДКИНУТО facts.palette · facts.palette.words: word 1234567890 is not one of her words; her words are 1 to 12
+    ВІДКИНУТО facts.intent · facts.intent.words: word 1234567890 is not one of her words; her words are 1 to 12
+  ЗВЕДЕНО прийнято: {"reply": "Ти йдеш на роботу пішки двадцять хвилин, а там мінус десять і сніг. Записала.", "need": "case", "facts.occasion": "('work', 'вивела', 'йду на роботу')", "facts.role": "('worker', 'вивела', 'роботу')", "facts.month": "('january', 'її_слова', 'на')", "facts.weekday": "('today', 'вивела', 'йду на роботу')", "facts.weather_band": "('frost', 'її_слова', 'мінус десять')", "facts.precipitation": "('snow', 'вивела', 'сніг')", "facts.formality": "((5, 6), 'її_слова', 'йду на роботу')", "facts.movement": "('walk_a_lot', 'вивела', 'йду … пішки 20')", "facts.surface": "('cobblestones', 'її_слова', 'йду на роботу')", "facts.duration_h": "(0.333, 'вивела', 'хвилин')", "facts.walk_min": "(20, 'вивела', '20')", "facts.goal": "('conceal', 'її_слова', 'йду на роботу')", "facts.goal_extra": "(('comfort',), 'вивела', 'йду на роботу')", "facts.goal_zones": "(('legs',), 'вивела', 'йду на роботу')", "story": "[('occasion', \"She's going to work on foot in the snow, it's minus ten degrees.\", 'на вулиці мінус десять і сніг, йду на роботу пішки 20 хвилин')]", "app_action": "None"}
+  ЗВЕДЕНО відкинуто: [('facts.palette', 'word 1234567890 is not one of her words; her words are 1 to 12'), ('facts.intent', 'word 1234567890 is not one of her words; her words are 1 to 12')]
+  журнал: ()
+  СИТУАЦІЯ: {'подія': 'work', 'роль': 'worker', 'місяць': 'january', 'день_тижня': 'today', 'смуга_погоди': 'frost', 'опади': 'snow', 'ошатність': '(5, 6)', 'рух': 'walk_a_lot', 'поверхня': 'cobblestones', 'тривалість': '0.333', 'мета': 'conceal', 'мета_важливо': "('comfort',)", 'мета_зони': "('legs',)", 'пішки_хв': '20', 'опис_дня': '({\'текст\': "She\'s going to work on foot in the snow, it\'s minus ten degrees.", \'про\': \'occasion\', \'уривок\': \'на вулиці мінус десять і сніг, йду на роботу пішки 20 хвилин\'},)'}
+  ВИВЕДЕНО: {'пора_року': 'winter', 'смуга_ошатності': '(5.0, 6.0)', 'сіль': 'True'}

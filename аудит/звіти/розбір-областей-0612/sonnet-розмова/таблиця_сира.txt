@@ -1,0 +1,159 @@
+===== ж1_робота_блуза_фото 1
+-- місцева
+ reply: Ти хочеш образ на роботу з твоєю блузою, яку бачила на фото, і костюмом-двійкою. Записала.  need: build
+  fact occasion work w [1, 2] derived
+  fact role worker w [3] derived
+  fact month january w [12] 
+  fact weekday today w [13] derived
+  fact formality smart w [4] 
+  fact goal flatter w [14] derived
+  story [{"text": "She wants a work outfit with her blouse from the photo and a two-piece suit.", "about": "occasion", "words": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11]}]
+  app_action {"intent": "requested", "words": [12, 13, 14], "tool": {"name": "save_scenario", "args": {"as_new": true}}}
+-- Sonnet
+ reply: Зрозуміла: це робочий день, і в образі мають бути твоя блуза з фото та костюм-двійка. Якщо хочеш, розкажи, яка буде погода, а можеш і пропустити.  need: case
+  fact occasion work w [2, 3] 
+  fact formality neat w [3] derived
+  stages [{"place": "office", "words": [3]}]
+  named_items [{"record": {"kind": ["blouse"]}, "name_words": [7, 9], "hers": "yes", "words": [6, 7, 8, 9]}, {"record": {"kind": ["set"], "nickname": ["suit"]}, "name_words": [11], "words": [10, 11]}]
+  story [{"text": "The look is for a day at work.", "about": "occasion", "words": [2, 3]}, {"text": "She wants to build the look around her own blouse from the photo.", "about": "named_items", "words": [6, 7, 8, 9]}, {"text": "She also wants a two-piece suit in the look.", "about": "named_items", "words": [10, 11]}]
+  app_action {"intent": "not_requested"}
+===== ж1_робота_блуза_фото 2
+-- місцева
+ reply: Ти хочеш образ на роботу з твоєю блузою, яку бачила на фото, і костюмом-двійкою. Записала.  need: build
+  fact occasion work w [1, 2] derived
+  fact role worker w [3] derived
+  fact month january w [12] 
+  fact weekday today w [13] derived
+  fact formality smart w [4] 
+  fact goal flatter w [14] derived
+  story [{"text": "She wants a work outfit with her blouse from the photo and a two-piece suit.", "about": "occasion", "words": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11]}]
+  app_action {"intent": "requested", "words": [12, 13, 14], "tool": {"name": "save_scenario", "args": {"as_new": true}}}
+===== ж1_робота_дощ_замша 1
+-- місцева
+ reply: Ти йдеш на роботу пішки в дощову погоду і хочеш носити замшеві чоботи. Записала.  need: case
+  fact occasion work w [1, 2] derived
+  fact weather_band cool w [6] 
+  fact precipitation rain w [6] derived
+  fact formality neat w [1] derived
+  fact movement walk w [3] derived
+  stages [{"words": [1, 2]}]
+  story [{"text": "She is going to work on foot in rainy weather and wants to wear suede boots.", "about": "occasion", "words": [1, 2]}]
+  app_action {"intent": "not_requested"}
+-- Sonnet
+ reply: Зрозуміла: іду пішки на роботу, цілий день дощ, а взуття — замшеві чоботи. Якщо хочеш, скажи, що для тебе важливо в образі цього дня, а можеш і пропустити.  need: case
+  fact occasion work w [2] 
+  fact role worker w [2] derived
+  fact precipitation rain w [5, 6] 
+  fact formality neat w [2] derived
+  fact movement walk w [3] derived
+  stages [{"place": "office", "words": [2]}]
+  named_items [{"record": {"kind": ["boots"]}, "name_words": [9, 10], "words": [7, 9, 10]}]
+  story [{"text": "She is dressing for a work day.", "about": "occasion", "words": [1, 2]}, {"text": "She walks to work.", "about": "movement", "words": [3]}, {"text": "It rains all day.", "about": "precipitation", "words": [4, 5, 6]}, {"text": "Her footwear is suede boots.", "about": "named_items", "words": [7, 9, 10]}]
+  app_action {"intent": "not_requested"}
+===== ж2_йога_зранку 1
+-- місцева
+ reply: Зрозуміла, ти йдеш на йогу вранці. Записую.  need: case
+  fact occasion sport w [1] derived
+  fact role worker w [2] derived
+  fact movement sit w [2] derived
+  app_action {"intent": "requested", "words": [1], "tool": {"name": "save_scenario", "args": {}}}
+-- Sonnet
+ reply: Зрозуміла: зранку в тебе йога. Якщо хочеш, розкажи, яка надворі погода або чи треба кудись іти до зали пішки, але можеш і пропустити.  need: case
+  fact occasion sport w [1] derived
+  fact formality home w [1] derived
+  stages [{"place": "sport", "part_of_day": "morning", "words": [1, 2]}]
+  story [{"text": "She is going to a yoga session in the morning.", "about": "occasion", "words": [1, 2]}]
+  app_action {"intent": "not_requested"}
+===== ж2_похорон_срібло 1
+-- місцева
+ reply: Ой, співчуваю тобі з приводу дідуся. Похорон у четвер вранці — це сумна подія. Ти хочеш срібні прикраси? Це дуже доречно для такого випадку.  need: None
+  fact occasion mourning w [1] derived
+  fact role close_family w [2, 3] derived
+  fact month january w [4] 
+  fact weekday thursday w [5] 
+  fact formality formal w [1] derived
+  stages [{"words": [1]}]
+  wishes [{"record": {"kind": ["tights", "socks"], "nickname": ["suit"], "material": ["textile"], "fiber": ["cotton", "linen", "wool", "cashmere", "alpaca", "mohair", "angora", "silk", "viscose", "modal", "lyocell", "cupro", "acetate", "polyester", "polyamide", "acrylic", "elastane"], "fabric_type": ["plain", "denim", "satin", "chiffon", "crepe", "organza", "tulle", "tweed", "boucle", "corduroy", "velvet", "velour", "fleece", "french_terry", "jersey_fine", "coating_wool", "raincoat_fabric", "jacquard", "suiting", "shirting"], "surface": ["smooth", "ribbed", "short_pile", "fluffy", "looped", "textured", "quilted", "grained", "embossed", "distressed"], "shine": ["matte", "silky", "glossy", "mirror", "sparkly"], "sheerness": ["opaque", "semi_sheer", "sheer"], "print": ["stripes", "check", "polka_dot", "floral", "botanical", "animal_skin", "animals", "geometric", "abstract", "ornament", "camouflage", "military_issue", "monogram", "lettering", "hearts", "stars", "bow", "figurative"], "length": ["underbust", "waist", "high_hip", "hip", "mid_thigh", "above_knee", "knee", "below_knee", "mid_calf", "low_calf", "ankle", "foot", "floor"], "sleeve_length": ["straps", "sleeveless", "shoulder", "above_elbow", "elbow", "below_elbow", "wrist", "hand"], "fit": ["tight", "regular", "relaxed", "oversized"], "shoe_height": ["mid_thigh", "above_knee", "knee", "below_knee", "mid_calf", "low_calf", "ankle", "foot"], "heel_shape": ["none", "stiletto", "kitten", "block", "cone", "flared", "wedge", "sculpted"], "metal_tone": ["none", "yellow", "white", "rose", "copper", "black", "mixed"]}, "words": [6, 7, 8]}]
+  story [{"text": "I'm going to my grandfather's funeral on Thursday morning and want silver jewelry.", "about": "occasion", "words": [1, 2, 3, 4, 5]}, {"text": "I want silver jewelry.", "about": "wishes", "words": [6, 7, 8]}]
+  app_action {"intent": "not_requested"}
+-- Sonnet
+ reply: Співчуваю тобі через дідуся. Я зрозуміла, що похорон у четвер зранку і що прикраси ти хочеш срібні. Якщо хочеш, розкажи ще, яка буде погода, але це можна й пропустити.  need: case
+  fact occasion mourning w [1, 2] 
+  fact role mourner_close w [1, 2] derived
+  fact weekday thursday w [4] 
+  fact formality neat w [1, 2] derived
+  stages [{"place": "funeral", "part_of_day": "morning", "words": [1, 5]}]
+  wishes [{"record": {"material": ["metal"], "metal_tone": ["white"]}, "words": [6, 7, 8]}]
+  story [{"text": "She is dressing for her grandfather's funeral.", "about": "occasion", "words": [1, 2]}, {"text": "The funeral is on Thursday.", "about": "weekday", "words": [3, 4]}, {"text": "The funeral is in the morning.", "about": "stages", "words": [1, 5]}, {"text": "She wants silver jewellery.", "about": "wishes", "words": [6, 7, 8]}]
+  app_action {"intent": "not_requested"}
+===== ж3_мороз_зміна_з_чату 1
+-- місцева
+ reply: Ти йдеш на роботу в офіс пішки двадцять хвилин. Надворі мінус вісім і сніг.  need: None
+  fact occasion work w [1, 2, 3, 4] derived
+  fact role worker w [1, 2, 3, 4] derived
+  fact month january w [10, 11] 
+  fact weekday today w [5] derived
+  fact weather_band deep_frost w [10, 11] 
+  fact precipitation snow w [13] derived
+  fact formality neat w [4, 5] 
+  fact movement walk_a_lot w [5, 6, 7, 8] derived
+  fact surface cobblestones w [6, 7, 8] 
+  fact duration_h 0.333 w [5, 6, 7, 8] derived
+  fact walk_min 20 w [7, 8] 
+  fact goal conceal w [10, 11] 
+  fact goal_extra ['comfort'] w [10, 11] derived
+  fact goal_zones ['legs'] w [10, 11] 
+  fact palette tonal w [4] 
+  fact intent context_optimal w [5] derived
+  story [{"text": "She is going to work in the office on foot for twenty minutes. It's minus eight degrees outside and snowing.", "about": "occasion", "words": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13]}]
+  app_action {"intent": "requested", "words": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13], "tool": {"name": "save_scenario", "args": {}}}
+-- Sonnet
+ reply: Зрозуміла: ти йдеш на роботу в офіс, дорога пішки близько 20 хвилин, надворі мінус вісім і сніг. Якщо захочеш, скажи ще, що для тебе важливіше в цьому вбранні, але можеш і пропустити.  need: case
+  fact occasion work w [1, 2, 3, 4] 
+  fact role worker w [2, 3, 4] derived
+  fact weather_band frost w [10, 11] 
+  fact precipitation snow w [13] 
+  fact formality neat w [2, 3, 4] derived
+  fact movement walk w [5, 6, 7, 8] derived
+  fact walk_min 20 w [7, 8] 
+  stages [{"place": "walk", "outdoors": true, "words": [5, 6, 7, 8]}, {"place": "office", "outdoors": false, "words": [2, 3, 4]}]
+  story [{"text": "She is dressing for a workday at the office.", "about": "occasion", "words": [1, 2, 3, 4]}, {"text": "She walks to work, about 20 minutes.", "about": "walk_min", "words": [5, 6, 7, 8]}, {"text": "It is minus eight outside.", "about": "weather_band", "words": [9, 10, 11]}, {"text": "It is snowing.", "about": "precipitation", "words": [12, 13]}]
+  app_action {"intent": "not_requested"}
+===== ж7_звичайний_день_кеди 1
+-- місцева
+ reply: Ти хочеш просто погуляти з дітьми в парку і заскочити в супермаркет. Звучить як повсякденна прогулянка.  need: case
+  fact occasion everyday w [1, 2, 3, 4, 5, 6, 7, 8, 9, 10] derived
+  fact role guest w [2, 3, 4] 
+  fact month january w [1] derived
+  fact weekday today w [2] 
+  fact formality everyday w [1, 2, 3, 4, 5, 6, 7, 8, 9, 10] derived
+  fact movement walk w [2] 
+  fact intent conventional w [1, 2, 3, 4, 5, 6, 7, 8, 9, 10] derived
+  app_action {"intent": "not_requested"}
+-- Sonnet
+ reply: Зрозуміла: просто прогулянка з дітьми в парку і заскочити в супермаркет. Якщо хочеш, скажи, яка надворі погода, але це можна й пропустити.  need: case
+  fact occasion walk w [2, 6] 
+  fact formality everyday w [1, 2, 6] derived
+  fact movement walk w [2] derived
+  stages [{"place": "park", "outdoors": true, "words": [2, 5, 6]}, {"words": [8, 9, 10]}]
+  story [{"text": "She is just going for a walk with her children in the park.", "about": "occasion", "words": [1, 2, 3, 4, 5, 6]}, {"text": "She will also pop into a supermarket.", "about": "stages", "words": [7, 8, 9, 10]}]
+  app_action {"intent": "not_requested"}
+===== ж7_звичайний_день_кеди 2
+-- місцева
+ reply: Ти хочеш піти в білих кедах. Звучить як повсякденна прогулянка.  need: none
+  fact occasion everyday w [1, 2] derived
+  fact role guest w [3, 4] 
+  fact month january w [1, 2] derived
+  fact weekday today w [1, 2] 
+  fact formality everyday w [1, 2] derived
+  fact movement walk w [2] 
+  fact palette color_block w [1] derived
+  fact intent conventional w [1, 2] derived
+  stages [{"words": [1, 2]}]
+  story [{"text": "She wants to go for a walk with her children in the park and stop by the supermarket.", "about": "occasion", "words": [1, 2]}, {"text": "She has white sneakers and wants to wear them.", "about": "named_items", "words": [11, 19]}]
+  app_action {"intent": "not_requested"}
+-- Sonnet
+ reply: Зрозуміла: у тебе є власні білі кеди, і ти хочеш піти саме в них. Якщо хочеш, розкажи ще, яка надворі погода, а можеш і пропустити.  need: case
+  named_items [{"record": {"kind": ["sneakers"]}, "name_words": [14, 15], "colour": "white", "hers": "yes", "words": [11, 12, 13, 14, 15, 16, 17, 18, 19]}]
+  story [{"text": "She is going for a simple walk with her children in the park and will pop into a supermarket.", "about": "occasion", "words": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10]}, {"text": "She has her own white sneakers and wants to wear them.", "about": "named_items", "words": [11, 12, 13, 14, 15, 16, 17, 18, 19]}]
+  app_action {"intent": "not_requested"}
