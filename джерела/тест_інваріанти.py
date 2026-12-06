@@ -2711,12 +2711,11 @@ const {JSDOM} = require('jsdom');
 const {document} = new JSDOM().window;
 const картка = JSON.parse(fs.readFileSync(0, 'utf8'));
 const середовище = vm.createContext({
-  картка, document, console, Екран: {змінити(){}, дія(){}, малювач(){}}, ЧАТ_П: [],
-  ел(тег, клас){ const е = document.createElement(тег); if (клас) е.className = клас; return е; },
+  картка, document, console, ЧАТ_П: [],
   повідомленняБезОписуП: () => null, МОДЕЛЬ_МОВИ_П: 'запис',
   видЗбоюЗПричиниП: () => '', шаблонЗбоюМоделіП: () => '', безМашинногоСліду: т => т,
 });
-for (const файл of ['мовний_шар.js', 'ядро.js', 'екран/картка.js'])
+for (const файл of ['екран/ядро.js', 'мовний_шар.js', 'ядро.js', 'екран/картка.js'])
   vm.runInContext(fs.readFileSync('показ/' + файл, 'utf8'), середовище, {filename: файл});
 const результат = vm.runInContext(`(() => {
   const к = карткаЯдраНаЕкранП(картка, 1);
