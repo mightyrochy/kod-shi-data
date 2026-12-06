@@ -1,8 +1,7 @@
 """Запис речі кодом (корінь `Річ-запис-речі`, наряд `Запис-речі-код-виконання`): модуль `ядро/запис.py`.
 
-Моделей тест не кличе: відповідь моделі — записаний текст. Перевіряє визначення (`дані/мітки_речі.json`), підказку
-за місцем, розбір відповіді (значення поза переліком у запис не входить), виведені поля, рядок кандидата стилістці
-(опис запису й щаблі шкал, без колонок кодів), другий прохід карткою свого місця й читання запису в Річ.
+Моделей тест не кличе: відповідь моделі — записаний текст. Перевіряє визначення (`дані/мітки_речі.json`), спільний
+запит з усіма полями, розбір відповіді, виведені поля, рядок кандидата стилістці й читання запису в Річ.
 """
 import json
 import unittest
@@ -56,43 +55,45 @@ class Визначення(unittest.TestCase):
 
 
 class Підказка(unittest.TestCase):
-    def test_картка_місця_з_того_самого_визначення(self):
-        текст = запис.підказка("взуття")
-        for поле in запис.поля_моделі("взуття"):
-            self.assertIn(f"### {поле} (", текст)
-        for поле in (*запис.ВИВЕДЕНІ, "sleeve_length", "bag_shape"):
-            self.assertNotIn(f"### {поле} (", текст)
-        self.assertIn("- ankle_boots: ", текст)
-        self.assertNotIn("- t_shirt: ", текст)
+    def test_картка_містить_усі_поля_моделі(self):
+        виклики = []
+        запис.записати("взуття", "Черевики челсі", ("a.jpg",), lambda *а: виклики.append(а) or ВІДПОВІДЬ_ЧЕРЕВИКИ)
+        (текст, _, _), = виклики
+        поля = tuple(р.split()[1] for р in текст.splitlines() if р.startswith("### "))
+        self.assertEqual(поля, tuple(п for п in запис.ПОЛЯ if п not in запис.ВИВЕДЕНІ))
         self.assertIn("the photo wins", текст)
+        self.assertNotIn("Only for:", текст)
 
-    def test_картки_місць_мають_спільний_префікс(self):
-        а, б = запис.підказка("верх"), запис.підказка("сумка")
-        self.assertEqual(а.split("\n")[0], б.split("\n")[0])
+    def test_один_запит_для_різних_місць_і_речі_без_місця(self):
+        виклики = []
+
+        def модель(системний, текст, фото):
+            виклики.append((системний, текст, фото))
+            return ВІДПОВІДЬ_ЧЕРЕВИКИ
+
+        for місце in ("верх", "сумка", "взуття", None):
+            запис.записати(місце, "Черевики челсі", ("a.jpg",), модель)
+        self.assertEqual(len(виклики), 4)
+        self.assertEqual(len(set(виклики)), 1)
+
+    def test_картка_просить_оцінки_моделі_і_відкритий_запис(self):
+        виклики = []
+        запис.записати(None, "Черевики челсі", ("a.jpg",), lambda *а: виклики.append(а) or ВІДПОВІДЬ_ЧЕРЕВИКИ)
+        (текст, _, _), = виклики
+        for поле in ("warmth", "water_protection", "purpose", "other_observations"):
+            with self.subTest(поле=поле):
+                self.assertIn(f"### {поле} (", текст)
+        self.assertIn("Use a listed code when it fits. If no code fits, use your own words", текст)
+        відкрите = текст.split("### other_observations (", 1)[1].split("\n### ", 1)[0]
+        self.assertIn("every further observable or stated fact about this item that no other field captures", відкрите)
+        види = текст.split("### kind (", 1)[1].split("\n### ", 1)[0]
+        коди = {р.split(":", 1)[0][2:] for р in види.splitlines() if р.startswith("- ")}
+        за_місцем = запис.ПОЛЯ["kind"]["значення"]["за_місцем"]
+        self.assertEqual(коди, {к for група in за_місцем.values() for к in група["коди"]})
 
 
 class БезМісця(unittest.TestCase):
-    """Річ, чийого місця ще нема (її фото у функції «купити річ»): одна картка всіх полів моделі, місце — з виду,
-    джерело місця — «код»; вид двох місць — «не певний», обирає та, хто кличе."""
-
-    def test_поля_й_картка_всіх_місць(self):
-        self.assertEqual(запис.поля_моделі(None), tuple(п for п in запис.ПОЛЯ if п not in запис.ВИВЕДЕНІ))
-        текст = запис.підказка(None)
-        for поле in запис.поля_моделі(None):
-            self.assertIn(f"### {поле} (", текст)
-        for поле in запис.ВИВЕДЕНІ:
-            self.assertNotIn(f"### {поле} (", текст)
-        self.assertIn("- t_shirt: ", текст)
-        self.assertIn("- ankle_boots: ", текст)
-        self.assertIn("Only for: footwear.", текст)
-        self.assertNotIn("If the item is not a", текст)
-        self.assertEqual(текст.split("\n")[0], запис.підказка("верх").split("\n")[0])
-        # Значення виду — код, а не назва місця, під якою стоять коди (вимір 20, дошка 17668).
-        рядок = next(р for р in текст.split("\n") if р.startswith("The value is exactly one of these codes: "))
-        for коди in запис.ПОЛЯ["kind"]["значення"]["за_місцем"].values():
-            for код in коди["коди"]:
-                self.assertIn(f" {код},", рядок.replace(".", ","))
-        self.assertNotIn("The value is exactly one of", запис.підказка("верх"))
+    """Місце речі без вхідного місця береться з виду, визначеного моделлю."""
 
     def test_місце_з_виду_одним_викликом(self):
         виклики = []
@@ -102,7 +103,7 @@ class БезМісця(unittest.TestCase):
             return ВІДПОВІДЬ_ЧЕРЕВИКИ
         р = запис.записати(None, "Черевики челсі", ("a.jpg",), модель)
         self.assertEqual((len(виклики), р["викликів"]), (1, 1))
-        self.assertEqual(виклики[0], запис.підказка(None))
+        self.assertEqual(виклики[0], запис.підказка())
         self.assertEqual((р["місце"], р["джерело_місця"]), ("взуття", "код"))
         за_місцем = запис.записати("взуття", "Черевики челсі", ("a.jpg",), lambda с, к, ф: ВІДПОВІДЬ_ЧЕРЕВИКИ)
         self.assertEqual(р["код"], за_місцем["код"])

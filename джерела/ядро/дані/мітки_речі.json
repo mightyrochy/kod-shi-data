@@ -1,5 +1,5 @@
 {
- "про": "Визначення коду речі (корінь Річ-запис-речі, наряд Запис-речі-код-виконання). Згенеровано з аудит/звіти/запис-речі-код/проєкт_коду.yaml скриптом скрипти/визначення.py — руками не правити. Читає ядро/запис.py: поле діє в місцях «де»; модель пише поля з джерелом фото чи крамниця, код — поля з джерелом «код»; значення — лише коди поля, число в одиницях чи стан; межі — англійські, для підказки; українські назви й межі — КАРТКИ.md проєкту.",
+ "про": "Чинні визначення коду речі (корінь Річ-запис-речі). Початковий проєкт — аудит/звіти/запис-речі-код/проєкт_коду.yaml. Модель отримує всі поля з джерелом фото чи крамниця; код виводить поля з джерелом «код». Межі значень для підказки — англійською.",
  "місця": [
   "верх",
   "низ",
@@ -194,7 +194,7 @@
     "фото",
     "крамниця"
    ],
-   "означення": "The smallest noun for the item's construction within its slot — without silhouette, fabric, length or dressiness.",
+   "означення": "The most specific noun for the type of item sold, independent of its fabric, cut or dressiness.",
    "значення": {
     "за_місцем": {
      "верх": {
@@ -2330,10 +2330,9 @@
    ],
    "кратність": "одне",
    "джерела": [
-    "крамниця",
-    "код"
+    "крамниця"
    ],
-   "означення": "Protection from water as the shop says.",
+   "означення": "The shop's explicit statement about protection from water.",
    "значення": {
     "коди": [
      "waterproof",
@@ -2341,12 +2340,30 @@
      "not_protected"
     ],
     "межі": {
-     "waterproof": "membrane, taped seams, rubber — said, or the material is rubber",
+     "waterproof": "the shop claims waterproofing or names a barrier such as a waterproof membrane",
      "water_repellent": "treatment, DWR, \"for drizzle\"",
      "not_protected": "the shop advises keeping it away from moisture"
     }
    },
    "невідомо": "the shop is silent"
+  },
+  "water_protection": {
+   "де": [
+    "верх", "низ", "сукня", "комплект", "верхній_шар", "взуття", "сумка", "головний_убір", "шарф", "пояс",
+    "сережки", "кольє", "браслет", "каблучка", "брошка", "волосся", "інше"
+   ],
+   "кратність": "одне",
+   "джерела": ["фото"],
+   "означення": "Your estimate of how well the item protects against getting wet, based on photos, material, construction, openings and sole if present. Record the shop's claim separately in water_resistance.",
+   "значення": {
+    "коди": ["waterproof", "water_repellent", "not_protected"],
+    "межі": {
+     "waterproof": "construction and material show a continuous barrier to water, such as moulded rubber boots",
+     "water_repellent": "material and construction shed light rain without sealing out water",
+     "not_protected": "water reaches the wearer or contents through openings or permeable material"
+    }
+   },
+   "невідомо": "the material or construction cannot be assessed from the evidence"
   },
   "shop_season": {
    "де": [
@@ -2435,6 +2452,29 @@
     }
    },
    "невідомо": "the shop names no occasion"
+  },
+  "purpose": {
+   "де": [
+    "верх", "низ", "сукня", "комплект", "верхній_шар", "взуття", "сумка", "головний_убір", "шарф", "пояс",
+    "сережки", "кольє", "браслет", "каблучка", "брошка", "волосся", "інше"
+   ],
+   "кратність": "кілька",
+   "джерела": ["фото"],
+   "означення": "Your assessment of what the item was designed for, from its type, material and visible design. Keep the shop's stated occasions separate in shop_occasion.",
+   "значення": {
+    "коди": ["everyday", "office", "evening", "ceremony", "sport", "resort", "home", "sleep"],
+    "межі": {
+     "everyday": "ordinary daily wear",
+     "office": "work or business wear",
+     "evening": "parties or evening wear",
+     "ceremony": "a wedding or other ceremony",
+     "sport": "training, sport or physical activity",
+     "resort": "beach, pool or holiday wear",
+     "home": "lounging or wear at home",
+     "sleep": "sleepwear"
+    }
+   },
+   "невідомо": "the visible design gives too little evidence"
   },
   "shop_measurements": {
    "де": [
@@ -3433,17 +3473,14 @@
   },
   "warmth": {
    "де": [
-    "верх",
-    "сукня",
-    "комплект",
-    "верхній_шар"
+    "верх", "низ", "сукня", "комплект", "верхній_шар", "взуття", "головний_убір", "шарф", "інше"
    ],
    "кратність": "одне",
    "джерела": [
     "фото",
     "крамниця"
    ],
-   "означення": "A \"from–to\" range on the layer warmth scale, read from the photo and the shop's words by the step signs (fabric thickness and density, knit, pile, lining, visible filling).",
+   "означення": "Your warmth estimate for any item worn for coverage, including bottoms, footwear, headwear, scarves, gloves, socks and tights. Use a range on the warmth scale based on coverage, fabric thickness and density, knit, pile, lining, sole and filling where relevant.",
    "значення": {
     "шкала": "тепло",
     "коди": [
@@ -3459,6 +3496,16 @@
     "від_до": true
    },
    "невідомо": "the fabric is not visible or covered and the shop says nothing about warmth"
+  },
+  "other_observations": {
+   "де": [
+    "верх", "низ", "сукня", "комплект", "верхній_шар", "взуття", "сумка", "головний_убір", "шарф", "пояс",
+    "сережки", "кольє", "браслет", "каблучка", "брошка", "волосся", "інше"
+   ],
+   "кратність": "одне",
+   "джерела": ["фото", "крамниця"],
+   "означення": "In your own words, record every further observable or stated fact about this item that no other field captures. Attribute facts to the shop when they come from its text.",
+   "значення": {"текст": true}
   },
   "stretch": {
    "де": [
