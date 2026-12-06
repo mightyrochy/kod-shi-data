@@ -658,8 +658,6 @@ jobs:
             /аудит/проби/стенд_pyodide_кеш.sh
             /аудит/проби/граф_фасадів.py
             /аудит/проби/знімок_фіду_5420.py
-            /аудит/проби/суд-вікно-0612/вимір.py
-            /аудит/проби/Перегляд-Sonnet-0512/ж8_зима__1/VIDPOVIDI/обмін/00006.json
             /аудит/проби/Живий-через-міст/стенд/службове/*/обміни.jsonl
             /аудит/проби/Живий-через-міст/с8_мінус_десять_сніг/verdykty-2026-11-20-0057.json
 
@@ -676,35 +674,26 @@ jobs:
         run: |
           python3 -c "import чистка_каталогу as ч, фід_каталог as Ф; print('фід:', ч.забезпечити_чистим('каталог_повний.xml')); print('фікстура:', Ф.каталог_на_диску('каталог_brief.xml'))"
 
-      - name: основа для побайтової звірки К8
-        if: github.head_ref == 'codex/5420-vydalyty-feed'
-        uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5 # v4.3.1
-        with:
-          ref: 48f5882d5b694be3f97e7a7e24086bcfc3637532
-          fetch-depth: 1
-          persist-credentials: false
-          path: feed-base
-          sparse-checkout-cone-mode: false
-          sparse-checkout: |
-            /.gitattributes
-            /джерела/
-            /каталог_повний.xml.gz
-            /каталог_записи_v1.jsonl.gz
-            /каталог_записи_речей_v1.json.gz
-            /каталог_звіт_v1.json
-            /каталог_маніфест_кадрів.json.gz
-
       - name: побайтова звірка двох записаних сцен К8
         if: github.head_ref == 'codex/5420-vydalyty-feed'
         env:
           PYTHONHASHSEED: '0'
+          FEED_BASE: 48f5882d5b694be3f97e7a7e24086bcfc3637532
         run: |
-          python3 аудит/проби/граф_фасадів.py feed-base/джерела feed
+          set -o pipefail
+          git fetch --no-tags --depth=1 --filter=blob:none origin "$FEED_BASE"
+          feed_base="$(mktemp -d "${RUNNER_TEMP}/feed-base.XXXXXX")"
+          git archive "$FEED_BASE" джерела каталог_повний.xml.gz каталог_записи_v1.jsonl.gz \
+            каталог_записи_речей_v1.json.gz каталог_звіт_v1.json каталог_маніфест_кадрів.json.gz \
+            | tar -x -C "$feed_base"
+          python3 аудит/проби/граф_фасадів.py "$feed_base/джерела" feed
           python3 аудит/проби/граф_фасадів.py джерела feed
-          ! git grep -nE '^[[:space:]]*(from[[:space:]]+feed[[:space:]]+import|import[[:space:]]+feed([[:space:],]|$))' -- 'джерела/*.py' 'zhnyvarka/*.py'
-          (cd feed-base/джерела && python3 -c "import чистка_каталогу as ч; ч.забезпечити_чистим('каталог_повний.xml')")
+          if git grep -nE '^[[:space:]]*(from[[:space:]]+feed[[:space:]]+import|import[[:space:]]+feed([[:space:],]|$))' -- 'джерела/*.py' 'zhnyvarka/*.py'; then
+            exit 1
+          fi
+          (cd "$feed_base/джерела" && python3 -c "import чистка_каталогу as ч; ч.забезпечити_чистим('каталог_повний.xml')")
           for scene in с5 с8; do
-            python3 аудит/проби/знімок_фіду_5420.py feed-base/джерела "$scene" "${RUNNER_TEMP}/feed-before"
+            python3 аудит/проби/знімок_фіду_5420.py "$feed_base/джерела" "$scene" "${RUNNER_TEMP}/feed-before"
             python3 аудит/проби/знімок_фіду_5420.py джерела "$scene" "${RUNNER_TEMP}/feed-after"
             test -s "${RUNNER_TEMP}/feed-before"
             test -s "${RUNNER_TEMP}/feed-after"
