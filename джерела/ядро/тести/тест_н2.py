@@ -844,7 +844,7 @@ class ЗаписІПул(TestCase):
 
     def test_межа_читає_цілу_ситуацію(self):
         """Т15. Ошатність є межею, зарезервований колір іде до суду."""
-        self.assertTrue(any(р["межа"] == "явно_чуже" for р in self.кандидати.відкинуто))
+        self.assertTrue(any(р["межа"] == "K-KOH-07" for р in self.кандидати.відкинуто))
         self.assertTrue(any(р.поля["колір"].джерело for р in self.кандидати.записи.values()))
         self.assertNotIn("near_white_reserved", {р["причина"] for р in self.кандидати.відкинуто})
 
