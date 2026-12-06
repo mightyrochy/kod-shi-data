@@ -1,0 +1,28 @@
+{
+ "версія": 1,
+ "запит": {
+  "model": "qwen/qwen3.5-9b",
+  "max_tokens": 4000,
+  "messages": [
+   {
+    "role": "user",
+    "content": [
+     {
+      "type": "text",
+      "text": "{\"task\": {\"role\": \"You read the description of an outfit and list its items as data.\", \"rules\": [\"One object per item — garment, shoes, bag, accessory, jewelry — in the order of the description, with its words and hex.\", \"One item carries one thing — of two alternatives list the first; a note in brackets is not an item.\", \"Slot \\\"accessory\\\" is for an item no other slot fits.\", \"\\\"is_outfit\\\" says whether the description is an outfit: no — when in place of items it has a refusal, a question or a note.\"], \"limits\": [\"Rely only on the input: do not invent what it does not contain.\", \"The answer is one JSON object following \\\"answer_schema\\\", without explanations and without ```.\"], \"language\": \"English\", \"answer\": \"ITEM_LIST\", \"answer_schema\": {\"is_outfit\": \"yes|no\", \"items\": [{\"name\": \"<what the item is>\", \"details\": \"<its cut, length and fabric>\", \"slot\": \"top|bottom|dress|set|outerwear|shoes|bag|scarf|headwear|belt|tights|socks|jewelry|earrings|collar_necklace|necklace|brooch|bracelet|ring|glasses|gloves|watch|swimwear|underwear|accessory\", \"color_hex\": \"<#rrggbb or null>\", \"worn\": \"<true, or false when the description says the outfit goes without it>\"}]}, \"input\": [\"\\\"description\\\" — the outfit description\"]}, \"description\": \"Ribbed knit turtleneck sweater in soft oatmeal (#E8E4D9), relaxed fit with dropped shoulders and long sleeves reaching the hip, stretch cotton blend.\\nWide-leg wool crepe trousers in deep forest green (#2F4F4F), high-waisted cut with a straight leg falling to the ankle, mid-weight woven fabric.\\nMinimalist leather slip-on loafer in taupe brown (#A68B7D), soft square toe with a low stacked heel for comfortable movement.\\nDelicate gold bar necklace in 14k yellow gold, thin profile resting lightly against the collarbone without adding bulk.\\nThis outfit balances comfort and elegance for an everyday guest appearance during a January morning yoga session. The neutral oatmeal top provides a warm, cozy base that contrasts beautifully with the cool forest green pants, keeping the silhouette streamlined and quiet. Footwear and accessories are chosen to be understated yet refined, allowing her to move effortlessly from yoga poses to social gatherings without breaking the winter dress code.\"}"
+     }
+    ]
+   }
+  ],
+  "temperature": 1
+ },
+ "відповідь": {
+  "status": 200,
+  "contentType": "application/json",
+  "headers": {
+   "x-model": "qwen/qwen3.5-9b"
+  },
+  "body": "{\"content\":[{\"type\":\"text\",\"text\":\"{\\n  \\\"is_outfit\\\": \\\"yes\\\",\\n  \\\"items\\\": [\\n    {\\n      \\\"name\\\": \\\"ribbed knit turtleneck sweater\\\",\\n      \\\"details\\\": \\\"relaxed fit with dropped shoulders and long sleeves reaching the hip, stretch cotton blend\\\",\\n      \\\"slot\\\": \\\"top\\\",\\n      \\\"color_hex\\\": \\\"#E8E4D9\\\",\\n      \\\"worn\\\": true\\n    },\\n    {\\n      \\\"name\\\": \\\"wide-leg wool crepe trousers\\\",\\n      \\\"details\\\": \\\"high-waisted cut with a straight leg falling to the ankle, mid-weight woven fabric\\\",\\n      \\\"slot\\\": \\\"bottom\\\",\\n      \\\"color_hex\\\": \\\"#2F4F4F\\\",\\n      \\\"worn\\\": true\\n    },\\n    {\\n      \\\"name\\\": \\\"minimalist leather slip-on loafer\\\",\\n      \\\"details\\\": \\\"soft square toe with a low stacked heel for comfortable movement\\\",\\n      \\\"slot\\\": \\\"shoes\\\",\\n      \\\"color_hex\\\": \\\"#A68B7D\\\",\\n      \\\"worn\\\": true\\n    },\\n    {\\n      \\\"name\\\": \\\"delicate gold bar necklace\\\",\\n      \\\"details\\\": \\\"thin profile resting lightly against the collarbone without adding bulk\\\",\\n      \\\"slot\\\": \\\"collar_necklace\\\",\\n      \\\"color_hex\\\": null,\\n      \\\"worn\\\": true\\n    }\\n  ]\\n}\"}],\"usage\":{\"input_tokens\":561,\"output_tokens\":299},\"stop_reason\":\"end_turn\"}",
+  "секунд": 4.729
+ }
+}
