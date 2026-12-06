@@ -133,6 +133,46 @@ class Н4(unittest.TestCase):
         self.assertEqual([(в.ключ, в.поле, в.чому) for в in прочитане.відкинуті],
                          [("wishes", "wishes[1].record.kind[0]", "value 'spaceship' is not in the list")])
 
+    def test_повний_перелік_значень_поля_не_запис_речі(self):
+        """Вада 11 області розмови: «прикраси хочу срібні» (ж2_похорон_срібло, прогін 06.12) — місцева модель записала
+        бажання, де поле несе весь перелік значень (`metal_tone` — усі коди, `kind` — tights і socks). Поле з усіма
+        своїми кодами нічого не звужує: це словник, а не її слова, — запис відкинуто з адресою поля, повтор — лише про
+        нього, а решта сказаного (похорон, речення опису) лишається."""
+        from ядро import договір_розмови
+
+        # Дослівно з `аудит/проби/Прогін-пачки-0612/ж2_похорон_срібло/VIDPOVIDI/обмін/00001.json`: `conversation`
+        # запиту й текст відповіді (тека проб на раннер CI не йде).
+        обмін = json.loads((Path(__file__).with_name("фікстури") / "розмова_ж2_похорон_срібло-0612.json")
+                           .read_text(encoding="utf-8"))
+        розмова = обмін["conversation"]
+        репліки = [{"хто": "вона", "текст": р["text"]} for р in розмова]
+        self.assertEqual(договір_розмови.нумеровані(договір_розмови.слова_її(репліки), 0), розмова[0]["words"])
+        текст = обмін["відповідь"]
+        причина = "lists every value of this field; name only the values she said"
+
+        нове, _, прочитане = ч1.розібрати(текст, репліки)
+        self.assertNotIn("wishes", прочитане.прийняті)
+        self.assertNotIn("бажання", нове)
+        self.assertEqual([(в.ключ, в.поле, в.чому) for в in прочитане.відкинуті],
+                         [("wishes", "wishes[0].record.fabric_type", причина)])
+        self.assertEqual(нове["подія"].значення, "mourning")
+        self.assertEqual([р["про"] for р in нове["опис_дня"].значення], ["occasion", "wishes"])
+
+        с, збій, запити = прогнати(репліки, [{"текст": текст}] * 2)
+        self.assertEqual(json.loads(запити[1].модель["messages"][0]["content"])["retry"]["rejected"],
+                         [{"field": "wishes[0].record.fabric_type", "reason": причина}])
+        self.assertEqual((збій.вид, збій.поле), ("схема", "wishes[0].record.fabric_type"))
+        self.assertEqual(с.сказала["бажання"].значення, НЕВІДОМО)
+        self.assertEqual(с.сказала["подія"].значення, "mourning")
+
+        # Поле, де названо не всі коди, — чинний запис: «срібні» — white серед семи тонів металу.
+        срібні = json.dumps({**json.loads(текст), "wishes": [{"record": {"metal_tone": ["white"]}, "words": [6, 7, 8]}]},
+                            ensure_ascii=False)
+        нове, _, прочитане = ч1.розібрати(срібні, репліки)
+        self.assertEqual(прочитане.відкинуті, ())
+        self.assertEqual(нове["бажання"].значення, ({"metal_tone": ("white",)},))
+        self.assertEqual(нове["бажання"].уривок, ("прикраси хочу срібні",))
+
     def test_розмова_розрізняє_null_і_пропуск_поля(self):
         відомий = ситуації.ситуація("с2")
         слова = її("нічого додати")
