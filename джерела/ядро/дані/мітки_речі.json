@@ -2632,7 +2632,7 @@
     "фото",
     "крамниця"
    ],
-   "означення": "Where the footwear upper ends, on the body scale. Straps and ties are not the upper: a low shoe with an ankle strap is foot.",
+   "означення": "How far up the leg the footwear reaches: where the top edge of the shaft sits on the leg, on the body scale (for a shoe without a shaft, the top edge of the upper). Not where the upper meets the sole. Straps and ties are not the upper: a low shoe with an ankle strap is foot. On a photo of the item worn, read the top edge against the leg. Shown without a leg, place the top edge where it sits when worn; a shop shaft height of 36–45 cm ends at the knee.",
    "значення": {
     "шкала": "тіло",
     "коди": [
@@ -2760,7 +2760,7 @@
    "джерела": [
     "крамниця"
    ],
-   "означення": "Sole substance as the shop says.",
+   "означення": "Sole material as the shop names it in a parameter, the composition or the description, not from the photo. The shop names two (leather and rubber, or a parameter and the description differ) — uncertain with both.",
    "значення": {
     "коди": [
      "leather",
@@ -2768,15 +2768,21 @@
      "polyurethane",
      "tpr",
      "eva",
+     "tunit",
+     "neolite",
+     "polymer",
      "jute"
     ],
     "межі": {
-     "leather": "leather sole",
-     "rubber": "rubber",
-     "polyurethane": "PU, TPU, thermopolyurethane",
-     "tpr": "TPR, thermoplastic rubber",
-     "eva": "EVA",
-     "jute": "braided rope"
+     "leather": "leather sole (шкіра)",
+     "rubber": "rubber (гума, каучук)",
+     "polyurethane": "PU, TPU (поліуретан, термополіуретан)",
+     "tpr": "TPR, thermoplastic rubber (ТЕП, термоеластопласт, термопластична гума)",
+     "eva": "EVA (етиленвінілацетат)",
+     "tunit": "tunit (туніт), a rubber-based sole compound; vs rubber: the shop says tunit",
+     "neolite": "Neolite (неоліт), a synthetic rubber-resin sole; vs rubber: the shop says neolite",
+     "polymer": "the shop says only polymer (полімер) and names no polymer; vs polyurethane, tpr, eva: none of them named",
+     "jute": "braided rope (джут)"
     }
    },
    "невідомо": "the shop is silent"

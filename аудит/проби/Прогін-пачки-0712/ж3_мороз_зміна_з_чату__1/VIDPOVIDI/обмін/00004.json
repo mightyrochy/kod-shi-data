@@ -1,0 +1,28 @@
+{
+ "версія": 1,
+ "запит": {
+  "model": "claude-sonnet-5-5",
+  "max_tokens": 4000,
+  "messages": [
+   {
+    "role": "user",
+    "content": [
+     {
+      "type": "text",
+      "text": "{\"task\": {\"role\": \"You are a personal stylist. Put together one outfit for her case.\", \"rules\": [\"Items one per line, garments first, then shoes and accessories: what it is, cut, length, color with its hex code, fabric.\", \"An outer layer only when the weather needs it; in the warm or hot band there is none.\", \"Last, why this outfit works, in 3–4 sentences.\"], \"limits\": [\"Do not name lightness numbers, body measurements or height in numbers, or body-type labels, and do not say you had limits.\", \"The answer is plain text laid out as the rules say, not JSON.\"], \"language\": \"English\", \"answer\": \"OUTFIT_TEXT\", \"input\": [\"\\\"case\\\" — her case: the occasion, where and when, the weather, the dress code, her wishes and refusals — as codes, her own words as quotes; do not take an item that goes against her refusals or her words\", \"\\\"goal_zones\\\" — the body zones she wants to draw the eye away from, with any goal; keep these zones quiet; the rest of the look follows goal\", \"\\\"person\\\" — facts about her from her photo and measurements, without conclusions: colors in hex (one per measurement), sizes in cm\"]}, \"case\": {\"her_day_in_words\": \"She is dressing for a work day at the office. She walks to work for 20 minutes. It is minus eight outside. It is snowing.\", \"goal\": \"unknown\", \"goal_priorities\": \"unknown\", \"goal_zones\": \"unknown\", \"intent\": [], \"wishes\": \"unknown\", \"refusals\": \"unknown\", \"jewelry\": \"unknown\", \"makeup\": \"unknown\", \"palette_scheme\": \"unknown\", \"named_items\": [], \"day\": {\"occasion\": {\"value\": \"work\", \"source\": \"її_слова\"}, \"role\": \"unknown\", \"month\": \"unknown\", \"weekday\": \"unknown\", \"weather_band\": {\"value\": \"frost\", \"source\": \"її_слова\"}, \"wind_band\": \"unknown\", \"precipitation\": {\"value\": \"snow\", \"source\": \"її_слова\"}, \"formality\": {\"value\": [5, 6], \"source\": \"вивела\"}, \"movement\": {\"value\": \"walk\", \"source\": \"вивела\"}, \"walk_min\": {\"value\": 20, \"source\": \"її_слова\"}, \"surface\": \"unknown\", \"duration_hours\": \"unknown\", \"season\": {\"value\": \"winter\", \"source\": \"дата\"}, \"formality_range\": {\"value\": [5, 6], \"source\": \"код\", \"from\": [\"formality\"]}, \"light\": \"unknown\", \"salt\": {\"value\": true, \"source\": \"код\", \"from\": [\"weather_band\", \"precipitation\"]}, \"dress_code\": \"unknown\", \"stages\": [{\"place\": \"office\", \"outdoors\": false, \"part_of_day\": \"unknown\", \"source\": \"її_слова\"}], \"place\": \"office\", \"unknown\": [\"role\", \"month\", \"weekday\", \"wind_band\", \"surface\", \"duration_hours\", \"light\", \"dress_code\"]}}, \"person\": {\"skin_hex\": \"#caa38d\", \"hair_hex\": \"#221f1c\", \"eyes_hex\": \"#5d6088\", \"height_cm\": 168, \"girths_cm\": {\"shoulders\": 98, \"bust\": 92, \"waist\": 74, \"hips\": 99}}}"
+     }
+    ]
+   }
+  ],
+  "temperature": 1
+ },
+ "відповідь": {
+  "status": 200,
+  "contentType": "application/json",
+  "headers": {
+   "x-model": "claude:sonnet"
+  },
+  "body": "{\"content\":[{\"type\":\"text\",\"text\":\"Fine-knit turtleneck sweater, slim straight cut, hip length, deep teal #2F5D62, merino wool\\nTailored trousers, straight leg, full length to the ankle, charcoal #3A3D40, wool-blend twill\\nThermal tights under the trousers, opaque, charcoal #3A3D40, fine merino blend\\nLong single-breasted coat, knee to mid-calf length, soft structured shoulder, dark navy #25304A, dense wool with a water-repellent finish\\nInsulated ankle boots, low block heel, round toe, black #1C1B1A, waterproof leather with a grippy rubber sole and warm lining\\nWool scarf, generous size, muted plum #6B4A5E, soft brushed wool\\nKnit beanie, close fit, charcoal #3A3D40, wool with a fleece lining\\nLined gloves, black #1C1B1A, leather with a cashmere lining\\nStructured tote bag, medium, black #1C1B1A, water-resistant coated leather\\nSlim leather belt, black #1C1B1A, matte leather, worn at the waist\\nOffice flats to change into, closed round toe, taupe #A58E7C, soft leather\\n\\nThis outfit keeps you warm and dry on a 20-minute walk through snow at minus eight, while the wool layers and waterproof boots handle the salt and slush. The teal sweater echoes the cool blue-violet of your eyes and sits well against your skin tone, and the dark, even column of trousers and coat keeps the look calm and polished. The straight lines and tailored fabrics fit a work formality of business-casual to smart, and the plum scarf adds a soft touch of color near the face. Changing into the flats at the office keeps your feet comfortable all day and your boots out of the meeting room.\"}],\"usage\":{\"input_tokens\":2255,\"output_tokens\":591},\"stop_reason\":\"end_turn\"}",
+  "секунд": 6.902
+ }
+}
