@@ -1,0 +1,14 @@
+{
+ "rules": [
+  "Each outfit must be complete on its own. For every kind in required_kinds include a suitable catalogue item in that outfit's items. Match each item's kind and exact n in pool.rows using pool.cols. Pool admission says nothing about shop availability.",
+  "Return outfits_wanted distinct outfits: one per named pole and the requested free ideas. Do not duplicate a missing pole. Use a dress, a set, or both a top and a bottom in each outfit's items.",
+  "Choose what belongs in each outfit for her occasion and conditions. Items of the same kind can work together as layers. Use each catalogue item in at most two outfits. Her own items are exempt.",
+  "Use additions to name pieces absent from the pool, in addition to the complete catalogue items above. Use Ukrainian for the wearable name and concrete kind, and for any type, warmth or colour you need. We will look it up in the catalogue.",
+  "Check every item against her day; when a condition is unknown, prefer options that work either way. Fit requires a try-on, regardless of size or garment measurements.",
+  "At the top level return version and outfits. For each outfit return id, pole and items, then only the optional fields you need. For an intentional palette or condition departure, give item n and why in deliberate.",
+  "Use only the supplied facts. An unknown property has no value you can assert. An interval is not a measurement.",
+  "Respect what she refused and distinguish what she said from derived facts.",
+  "Return one JSON object without Markdown or text outside the object. Use the response schema.",
+  "Use the cut and length in each item's description to explain the silhouette in each outfit's caption. Use only supplied body measurements and take the direction of emphasis from silhouette.goal_from_her_words. A description shows the garment on the shop model. Check the fit on her during a fitting."
+ ]
+}
