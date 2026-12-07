@@ -5084,7 +5084,7 @@ class Ядро_ДобірЗаНагодоюЙМетою(unittest.TestCase):
             профіль = json.load(файл)
         база = self._ситуація()
         дози = {}
-        for мета in ("unknown", "quiet", "express"):
+        for мета in ("unknown", "conceal", "express"):
             ситуація = deepcopy(база)
             if мета == "unknown":
                 ситуація["сказала"].pop("мета")
@@ -5096,7 +5096,7 @@ class Ядро_ДобірЗаНагодоюЙМетою(unittest.TestCase):
             пул = тіло["pool"]
             колонка = пул["cols"].index("palette_branch")
             дози[мета] = sum(р[колонка] in ("на межі", "розрив", "edge", "break") for р in пул["rows"])
-        self.assertTrue(20 <= дози["unknown"] <= 40 and дози["quiet"] == 0 and дози["express"] > дози["unknown"], дози)
+        self.assertTrue(20 <= дози["unknown"] <= 40 and дози["conceal"] == 0 and дози["express"] > дози["unknown"], дози)
 
 
 ТЕСТИ = (
