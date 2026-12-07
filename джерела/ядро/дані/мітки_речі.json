@@ -121,7 +121,147 @@
   "none": "the feature is visible or stated and absent (no print, no fastening, no lining) — a value, not unknown"
  },
  "фото_і_крамниця_en": "Visible features (kind, colour, print, cut, length, details) come from the photos; when the shop's words say otherwise, the photo wins and the shop's word does not make the field uncertain. Invisible features (fibre composition, measurements, lining, filling, water resistance, metal fineness) come from the shop's words. Write uncertain only when the photo does not clearly show the feature.",
+ "поля_спочатку": ["warmth", "water_protection", "water_resistance", "purpose", "shop_occasion", "dressiness", "shoe_height", "tread", "tread_direction", "tread_depth", "sole_stiffness", "material", "pile_height_mm", "construction", "knit_gauge", "exposure", "fabric_type"],
  "поля": {
+  "tread_direction": {
+   "де": [
+    "взуття"
+   ],
+   "кратність": "одне",
+   "джерела": [
+    "фото",
+    "крамниця"
+   ],
+   "означення": "Direction or layout of the grooves, ridges or lugs under the sole, when visible.",
+   "значення": {
+    "текст": true
+   }
+  },
+  "tread_depth": {
+   "де": [
+    "взуття"
+   ],
+   "кратність": "одне",
+   "джерела": [
+    "фото",
+    "крамниця"
+   ],
+   "означення": "How deep the grooves between the lugs or ridges are. Include the depth and unit when measured; otherwise describe the visible depth.",
+   "значення": {
+    "текст": true
+   }
+  },
+  "sole_stiffness": {
+   "де": [
+    "взуття"
+   ],
+   "кратність": "одне",
+   "джерела": [
+    "фото",
+    "крамниця"
+   ],
+   "означення": "How flexible or rigid the sole is, and where it bends, when the photos or shop give evidence.",
+   "значення": {
+    "текст": true
+   }
+  },
+  "pile_height_mm": {
+   "де": [
+    "верх",
+    "низ",
+    "сукня",
+    "комплект",
+    "верхній_шар",
+    "взуття",
+    "сумка",
+    "головний_убір",
+    "шарф",
+    "пояс",
+    "сережки",
+    "кольє",
+    "браслет",
+    "каблучка",
+    "брошка",
+    "волосся",
+    "інше"
+   ],
+   "кратність": "одне",
+   "джерела": [
+    "фото",
+    "крамниця"
+   ],
+   "означення": "Measured height of the material nap or pile, in millimetres. Use a shop measurement or a visible scale.",
+   "значення": {
+    "число": "mm"
+   }
+  },
+  "knit_gauge": {
+   "де": [
+    "верх",
+    "низ",
+    "сукня",
+    "комплект",
+    "верхній_шар",
+    "взуття",
+    "головний_убір",
+    "шарф",
+    "інше"
+   ],
+   "кратність": "одне",
+   "джерела": [
+    "фото",
+    "крамниця"
+   ],
+   "означення": "Coarseness of the knit structure. Use with construction to describe the size of the visible stitches.",
+   "значення": {
+    "коди": [
+     "coarse",
+     "fine"
+    ],
+    "межі": {
+     "coarse": "large, plainly visible loops or stitches in a chunky knit",
+     "fine": "small, closely spaced loops or stitches in a fine knit"
+    }
+   }
+  },
+  "exposure": {
+   "де": [
+    "верх",
+    "низ",
+    "сукня",
+    "комплект",
+    "верхній_шар",
+    "взуття",
+    "головний_убір",
+    "шарф",
+    "інше"
+   ],
+   "кратність": "одне",
+   "джерела": [
+    "фото",
+    "крамниця"
+   ],
+   "означення": "Body areas an item leaves open. Describe each visible feature that applies, using the intended position on the body.",
+   "значення": {
+    "частини": {
+     "open_back": {
+      "текст": "whether and how much of the back is open"
+     },
+     "open_shoulders": {
+      "текст": "whether one or both shoulders are exposed"
+     },
+     "midriff_exposure": {
+      "текст": "whether and where the abdomen is exposed"
+     },
+     "cutout_where": {
+      "текст": "where the neckline and any cutouts sit on the body"
+     },
+     "slit_height": {
+      "текст": "where the top of a slit sits on the body; give centimetres only with measurement evidence"
+     }
+    }
+   }
+  },
   "slot": {
    "де": [
     "верх",
@@ -733,7 +873,10 @@
      "stone",
      "pearls",
      "organic",
-     "straw"
+     "straw",
+     "suede",
+     "nubuck",
+     "patent_leather"
     ],
     "межі": {
      "textile": "woven fabric, knit, lace, mesh, felt",
@@ -749,7 +892,10 @@
      "stone": "mineral as the base (stone necklace)",
      "pearls": "pearls as the base (pearl necklace)",
      "organic": "coral, amber, mother-of-pearl, shell, horn, wood; vs stone: of organic origin",
-     "straw": "straw, raffia, wicker, jute"
+     "straw": "straw, raffia, wicker, jute",
+     "suede": "leather with a soft, brushed nap made from the flesh side or a split; distinguish it from sanded outer grain",
+     "nubuck": "leather with a fine nap made by sanding the outer grain surface; distinguish it from suede",
+     "patent_leather": "leather with a smooth, strongly reflective lacquer or patent finish"
     }
    },
    "невідомо": "the photo does not let you recognise the substance and the shop does not say",
@@ -924,7 +1070,12 @@
      "raincoat_fabric",
      "jacquard",
      "suiting",
-     "shirting"
+     "shirting",
+     "flannel",
+     "canvas",
+     "softshell",
+     "membrane",
+     "oxford"
     ],
     "межі": {
      "plain": "fabric is visible without a distinctive named or recognisable type",
@@ -946,7 +1097,12 @@
      "raincoat_fabric": "dense smooth treated fabric (trench, raincoat)",
      "jacquard": "pattern made by the weave, not printed",
      "suiting": "dense smooth fabric of jackets and trousers, holds a crease",
-     "shirting": "thin dense smooth (poplin, batiste, oxford)"
+     "shirting": "thin dense smooth (poplin, batiste, oxford)",
+     "flannel": "soft woven fabric with a brushed face; distinguish it from knitted fleece",
+     "canvas": "firm, closely woven plain cloth, typically heavier than shirting or Oxford cloth",
+     "softshell": "a flexible technical shell fabric, typically with a woven face and a backing",
+     "membrane": "a technical fabric with a membrane layer stated by the shop; shine alone does not show a membrane",
+     "oxford": "Oxford cloth, a woven basket structure with visible groups of yarns; distinguish it from plain shirting"
     }
    },
    "невідомо": "the fabric is indistinct and the shop does not name its type"
@@ -2349,14 +2505,35 @@
   },
   "water_protection": {
    "де": [
-    "верх", "низ", "сукня", "комплект", "верхній_шар", "взуття", "сумка", "головний_убір", "шарф", "пояс",
-    "сережки", "кольє", "браслет", "каблучка", "брошка", "волосся", "інше"
+    "верх",
+    "низ",
+    "сукня",
+    "комплект",
+    "верхній_шар",
+    "взуття",
+    "сумка",
+    "головний_убір",
+    "шарф",
+    "пояс",
+    "сережки",
+    "кольє",
+    "браслет",
+    "каблучка",
+    "брошка",
+    "волосся",
+    "інше"
    ],
    "кратність": "одне",
-   "джерела": ["фото"],
-   "означення": "Your estimate of how well the item protects against getting wet, based on photos, material, construction, openings and sole if present. Record the shop's claim separately in water_resistance.",
+   "джерела": [
+    "фото"
+   ],
+   "означення": "Your estimate of how well the item protects against getting wet, based on photos, material, construction, openings and sole if present. Record the shop's claim separately in water_resistance. Assess this for every shoe, outer layer and bag when the evidence allows.",
    "значення": {
-    "коди": ["waterproof", "water_repellent", "not_protected"],
+    "коди": [
+     "waterproof",
+     "water_repellent",
+     "not_protected"
+    ],
     "межі": {
      "waterproof": "construction and material show a continuous barrier to water, such as moulded rubber boots",
      "water_repellent": "material and construction shed light rain without sealing out water",
@@ -2455,14 +2632,40 @@
   },
   "purpose": {
    "де": [
-    "верх", "низ", "сукня", "комплект", "верхній_шар", "взуття", "сумка", "головний_убір", "шарф", "пояс",
-    "сережки", "кольє", "браслет", "каблучка", "брошка", "волосся", "інше"
+    "верх",
+    "низ",
+    "сукня",
+    "комплект",
+    "верхній_шар",
+    "взуття",
+    "сумка",
+    "головний_убір",
+    "шарф",
+    "пояс",
+    "сережки",
+    "кольє",
+    "браслет",
+    "каблучка",
+    "брошка",
+    "волосся",
+    "інше"
    ],
    "кратність": "кілька",
-   "джерела": ["фото"],
-   "означення": "Your assessment of what the item was designed for, from its type, material and visible design. Keep the shop's stated occasions separate in shop_occasion.",
+   "джерела": [
+    "фото"
+   ],
+   "означення": "Your assessment of what the item was designed for, from its type, material and visible design. Keep the shop's stated occasions separate in shop_occasion. Assess purpose for each item even when the shop names a different occasion or none at all.",
    "значення": {
-    "коди": ["everyday", "office", "evening", "ceremony", "sport", "resort", "home", "sleep"],
+    "коди": [
+     "everyday",
+     "office",
+     "evening",
+     "ceremony",
+     "sport",
+     "resort",
+     "home",
+     "sleep"
+    ],
     "межі": {
      "everyday": "ordinary daily wear",
      "office": "work or business wear",
@@ -3473,14 +3676,22 @@
   },
   "warmth": {
    "де": [
-    "верх", "низ", "сукня", "комплект", "верхній_шар", "взуття", "головний_убір", "шарф", "інше"
+    "верх",
+    "низ",
+    "сукня",
+    "комплект",
+    "верхній_шар",
+    "взуття",
+    "головний_убір",
+    "шарф",
+    "інше"
    ],
    "кратність": "одне",
    "джерела": [
     "фото",
     "крамниця"
    ],
-   "означення": "Your warmth estimate for any item worn for coverage, including bottoms, footwear, headwear, scarves, gloves, socks and tights. Use a range on the warmth scale based on coverage, fabric thickness and density, knit, pile, lining, sole and filling where relevant.",
+   "означення": "Your warmth estimate for any item worn for coverage, including bottoms, footwear, headwear, scarves, gloves, socks and tights. Use a range on the warmth scale based on coverage, fabric thickness and density, knit, pile, lining, sole and filling where relevant. Assess warmth for each wearable item and for each part of a set. Judge it from the available construction and material evidence, including the photos.",
    "значення": {
     "шкала": "тепло",
     "коди": [

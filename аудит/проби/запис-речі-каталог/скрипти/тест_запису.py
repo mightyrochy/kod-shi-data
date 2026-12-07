@@ -13,6 +13,34 @@ import прохід_каталог as прохід
 
 
 class ЗапитЗапису(unittest.TestCase):
+    def test_першими_йдуть_ознаки_групи_а(self):
+        """Спільна картка починається з властивостей добору й записує їх без втрати."""
+        початкові = (
+            "warmth", "water_protection", "water_resistance", "purpose", "shop_occasion", "dressiness",
+            "shoe_height", "tread", "tread_direction", "tread_depth", "sole_stiffness", "material",
+            "pile_height_mm", "construction", "knit_gauge", "exposure", "fabric_type",
+        )
+        код = {"kind": "boots", "warmth": "medium–warm", "water_protection": "water_repellent", "water_resistance": "unknown",
+               "purpose": ["everyday"], "shoe_height": "below_knee", "tread": "lug", "tread_direction": "crosswise grooves",
+               "tread_depth": "deep grooves", "sole_stiffness": "flexible forefoot", "material": "suede", "pile_height_mm": 1.5,
+               "construction": "knit", "knit_gauge": "coarse", "exposure": {"cutout_where": "outer ankle"}, "fabric_type": "canvas"}
+        виклики = []
+
+        def модель(системний, текст, фото):
+            виклики.append(системний)
+            return json.dumps({"code": код})
+
+        запис = прохід.З.записати("взуття", "Чоботи", (b"jpeg",), модель)
+        системний, = виклики
+        поля = re.findall(r"^### ([a-z_]+) \(", системний, re.M)
+        self.assertEqual(поля[:len(початкові)], list(початкові))
+        self.assertIn("where the top edge of the shaft sits on the leg", системний)
+        self.assertIn("a cocktail dress", системний)
+        self.assertIn("~1–3 cm", системний)
+        очікуваний = {**код, "water_resistance": прохід.З.НЕВІДОМО}
+        self.assertEqual({п: запис["код"][п] for п in код}, очікуваний)
+        self.assertEqual(запис["збої"], [])
+
     def test_одна_повна_картка_попри_розділ_каталогу(self):
         """Запит і місце запису для одного офера за різних місць каталогу."""
         корінь = Path(прохід.П.КОРІНЬ)
