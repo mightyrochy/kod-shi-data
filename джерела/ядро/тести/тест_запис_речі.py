@@ -711,44 +711,40 @@ class ОшатністьЗапису(unittest.TestCase):
 
     def test_щабель_діапазон_і_не_певний_із_запису_а_без_запису_невідомо(self):
         for ошатність, смуга in (("everyday", (3, 4)), ("everyday–neat", (3, 6)),
+                                 ("everyday–formal", (3, 8)), ("smart–smart", (7, 7)),
                                  ({"uncertain": ["neat", "smart"]}, (5, 7)), ("ceremonial", (10, 10))):
             with self.subTest(ошатність=ошатність):
-                відповідь = json.dumps({"code": {"kind": "dress", "dressiness": ошатність}})
+                підстава = "Smooth fabric, a precise cut and sparse embroidery."
+                відповідь = json.dumps({"code": {"kind": "dress", "dressiness": ошатність, "dressiness_basis": підстава}})
                 р = запис.записати("сукня", "Сукня міді", ("a.jpg",), lambda с, к, ф, в=відповідь: в)
-                факт = річ.читати(dict(self.РЯДОК, мітки_речі=р)).поля["ошатність"]
+                прочитане = річ.читати(dict(self.РЯДОК, мітки_речі=р))
+                факт = прочитане.поля["ошатність"]
                 self.assertEqual((факт.значення, факт.з_чого), (смуга, ("dressiness",)))
+                self.assertEqual(прочитане.код["dressiness_basis"], Факт(підстава, "фото"))
         # ДО: поле каталогу «формальність» і тип давали смугу; ПІСЛЯ: запис ошатності не каже чи запису нема — невідомо
         self.assertEqual(річ.читати(self.РЯДОК).поля["ошатність"], Факт())
         без_ошатності = {"місце": "сукня", "код": {"kind": "dress"}}
         self.assertEqual(річ.читати(dict(self.РЯДОК, мітки_речі=без_ошатності)).поля["ошатність"], Факт())
 
     def test_щабель_речі_й_щабель_нагоди_одна_драбина(self):
-        """Дошка 17712 (паспорт, п.28). ДО: запис звав коктейльну сукню `very_smart`, а драбина нагод — `smart`;
-        вечірню — `ceremonial` проти `very_smart`. ПІСЛЯ: одяг щабля модель запису бачить із драбини, а власні
-        ознаки запису одягу не називають — тож назва одягу драбини стоїть лише в означенні свого щабля."""
-        import re
-        from pathlib import Path
-
+        """Пп.17 і 28: щаблі й норми спільні з нагодою, означення в записі без речей-прикладів."""
         from формальність import ДРАБИНА
 
         сп = запис.ПОЛЯ["dressiness"]["значення"]
         self.assertEqual(сп["коди"], [щ["код"] for щ in ДРАБИНА])
         self.assertEqual(запис.ШКАЛИ["ошатність"], [щ["код"] for щ in ДРАБИНА])
-        шлях = Path(запис.__file__).with_name("дані") / "мітки_речі.json"
-        ознаки = json.loads(шлях.read_text(encoding="utf-8"))["поля"]["dressiness"]["значення"]["межі"]
-        одяг = {щ["код"]: {re.sub(r"^(a|an) ", "", ч.strip()) for г in щ["гілки"]
-                          for ч in re.split(r"[,;—]| or | with | and ", г["одяг"]) if len(ч.strip()) > 5}
-                for щ in ДРАБИНА}
         for щ in ДРАБИНА:
             with self.subTest(щабель=щ["код"]):
+                означення = сп["межі"][щ["код"]]
                 for г in щ["гілки"]:
-                    self.assertIn(г["одяг"], сп["межі"][щ["код"]])
-                чужий = {ч for к, частини in одяг.items() if к != щ["код"] for ч in частини} - одяг[щ["код"]]
-                self.assertEqual([ч for ч in sorted(чужий) if ч in ознаки[щ["код"]]], [])
-        # коктейльна сукня — щабель smart, вечірня — very_smart: як у нагоди
-        self.assertIn("a cocktail dress", сп["межі"]["smart"])
-        self.assertNotIn("cocktail", сп["межі"]["very_smart"])
-        self.assertIn("an evening gown", сп["межі"]["very_smart"])
+                    self.assertIn(г["норма"], означення)
+                    self.assertNotIn(г["одяг"], означення)
+                if щ["вибиває"]:
+                    self.assertNotIn(щ["вибиває"], означення)
+        картка = запис._картка_поля("dressiness")
+        for приклад in ("a cocktail dress", "an evening gown", "pyjamas", "a hoodie", "an evening bag", "a train", "a corset"):
+            with self.subTest(приклад=приклад):
+                self.assertNotIn(приклад, картка)
 
 
 class ВерхнійШарЗапису(unittest.TestCase):
