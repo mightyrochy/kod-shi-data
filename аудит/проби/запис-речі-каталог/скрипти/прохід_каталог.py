@@ -11,6 +11,9 @@
 (і наприкінці) нові рядки пакуються в `частини/NNNN.jsonl.gz` і пушаться, тож перезапуск контейнера губить не більше
 однієї частини; `--відновити` перед стартом читає частини гілки.
 
+Підписка (кроки 4 і 5 наряду #5657, п.21 паспорта): `--підписка` кличе Haiku не мостом, а командою `claude -p` — той самий запит
+(`ядро.запис.записати`), ті самі фото й журнал; токени лічаться за тарифом лише як умовна ціна, грошей і мосту нема.
+
 Стеля грошей: після `--міряти` готових речей прогноз на весь пул (ціна готових / їх число × речей пулу) понад
 `--стеля` доларів зупиняє прохід (код виходу 5) — число пишеться в `<стан>/стоп.txt`. Ціна — токени мосту за тарифом
 Haiku 5.5 з `слід-проби/ціна_проходу.py` (міст `x-cost-usd` не віддає). Збій мосту 401/403 зупиняє прохід (код 4).
@@ -29,6 +32,7 @@ import json
 import os
 import subprocess
 import sys
+import tempfile
 import threading
 import time
 import urllib.error
@@ -107,6 +111,63 @@ def виклик_моста(системний, текст, фото, облік
         облік["викликів"] += 1
         return "".join(б.get("text", "") for б in відп.get("content", []) if б.get("type") == "text")
 
+ПІДПИСКА = {"увімкнено": False, "claude": "/opt/node22/bin/claude", "файл": None, "тека": None, "замок": threading.Lock()}
+
+
+def виклик_claude(системний, текст, фото, облік):
+    """Один виклик Haiku командою `claude -p` (підписка): ті самі фото й тексти, що в мосту; токени — в `облік`.
+    Модель відповіді — `modelUsage`: не Haiku 5.5 — прохід зупиняється; відмова входу — теж."""
+    with ПІДПИСКА["замок"]:
+        if not ПІДПИСКА["файл"]:
+            ПІДПИСКА["тека"] = tempfile.mkdtemp(prefix="підписка-")
+            ПІДПИСКА["файл"] = os.path.join(ПІДПИСКА["тека"], "системний.txt")
+        if not os.path.exists(ПІДПИСКА["файл"]) or open(ПІДПИСКА["файл"], encoding="utf-8").read() != системний:
+            open(ПІДПИСКА["файл"], "w", encoding="utf-8").write(системний)
+    вміст = [{"type": "image", "source": {"type": "base64", "media_type": "image/jpeg",
+                                          "data": base64.b64encode(ф).decode()}} for ф in фото]
+    вміст.append({"type": "text", "text": текст})
+    вхід = json.dumps({"type": "user", "message": {"role": "user", "content": вміст}}, ensure_ascii=False) + "\n"
+    команда = [ПІДПИСКА["claude"], "-p", "--model", МОДЕЛЬ, "--effort", "low", "--tools", "", "--strict-mcp-config",
+               "--no-session-persistence", "--setting-sources", "", "--input-format", "stream-json",
+               "--output-format", "stream-json", "--verbose", "--system-prompt-file", ПІДПИСКА["файл"]]
+    середовище = dict(os.environ, CLAUDE_CODE_DISABLE_NONESSENTIAL_TRAFFIC="1", MAX_THINKING_TOKENS="0")
+    причина = None
+    for спроба in range(ЛІМІТ_МОСТУ):
+        пауза = min(60, 2 ** (спроба + 1))
+        try:
+            п = subprocess.run(команда, input=вхід, capture_output=True, text=True, timeout=600, env=середовище,
+                               cwd=ПІДПИСКА["тека"])
+        except subprocess.TimeoutExpired:
+            причина = "claude -p: 600 с"
+            облік["повторів"] += 1
+            time.sleep(пауза)
+            continue
+        ітог = None
+        for л in п.stdout.splitlines():
+            try:
+                о = json.loads(л)
+            except ValueError:
+                continue
+            if о.get("type") == "result":
+                ітог = о
+        if ітог and ітог.get("subtype") == "success" and not ітог.get("is_error"):
+            моделі = list(ітог.get("modelUsage") or {})
+            if any(не != МОДЕЛЬ for не in моделі):
+                raise Зупинка(6, f"claude -p відповів моделями {моделі!r}, не {МОДЕЛЬ}")
+            u = ітог["usage"]
+            облік["вх"] += u.get("input_tokens", 0)
+            облік["кеш_зап"] += u.get("cache_creation_input_tokens", 0)
+            облік["кеш_чит"] += u.get("cache_read_input_tokens", 0)
+            облік["вих"] += u.get("output_tokens", 0)
+            облік["викликів"] += 1
+            return ітог.get("result") or ""
+        причина = (str((ітог or {}).get("result")) + " " + п.stderr)[-300:]
+        if any(с in причина.lower() for с in ("authentication", "invalid api key", "please run /login", "401")):
+            raise Зупинка(4, f"claude -p: вхід відхилено: {причина}")
+        облік["повторів"] += 1
+        time.sleep(пауза)
+    raise RuntimeError(f"claude -p: {причина}"[:300])
+
 
 def чистий_json(текст):
     текст = текст or ""
@@ -156,11 +217,9 @@ def взяти_кадр(url, спроб=3):
 
 
 def кадри_речі(к):
-    """До двох кадрів із п'яти перших власних; (список jpeg, причини невдач)."""
+    """До п'яти власних кадрів речі (п.12 паспорта); (список jpeg, причини невдач)."""
     готово, причини = [], []
-    for url in к["кадри"]:
-        if len(готово) == 2:
-            break
+    for url in к["кадри"][:5]:
         б, п = взяти_кадр(url)
         if б:
             готово.append(б)
@@ -188,7 +247,7 @@ def обробити(поз, к, відбиток):
         рядок.update({"статус": "без_фото", "причина": причини[:3]})
         return рядок
     def модель(системний, текст, ф):
-        сирий = виклик_моста(системний, текст, ф, облік)
+        сирий = (виклик_claude if ПІДПИСКА["увімкнено"] else виклик_моста)(системний, текст, ф, облік)
         відповіді.append(сирий)
         return чистий_json(сирий)
 
@@ -273,9 +332,11 @@ def головна():
     а.add_argument("--гілка-стану", default="")
     а.add_argument("--відновити", action="store_true")
     а.add_argument("--частина", type=int, default=1000)
+    а.add_argument("--підписка", action="store_true", help="кликати Haiku командою `claude -p`, а не мостом")
     а.add_argument("--міряти", type=int, default=300, help="після скількох готових речей рахувати прогноз")
     а.add_argument("--стеля", type=float, default=120.0)
     арг = а.parse_args()
+    ПІДПИСКА["увімкнено"] = арг.підписка
     os.makedirs(арг.стан, exist_ok=True)
     журнал = os.path.join(арг.стан, "журнал.jsonl")
 
