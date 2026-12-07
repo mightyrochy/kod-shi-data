@@ -161,14 +161,14 @@ class Н4(unittest.TestCase):
         self.assertNotIn("wishes", прочитане.прийняті)
         self.assertNotIn("бажання", нове)
         self.assertEqual([(в.ключ, в.поле, в.чому) for в in прочитане.відкинуті],
-                         [("wishes", "wishes[0].record.fabric_type", причина)])
+                         [("wishes", "wishes[0].record.surface", причина)])
         self.assertEqual(нове["подія"].значення, "mourning")
         self.assertEqual([р["про"] for р in нове["опис_дня"].значення], ["occasion", "wishes"])
 
         с, збій, запити = прогнати(репліки, [{"текст": текст}] * 2)
         self.assertEqual(json.loads(запити[1].модель["messages"][0]["content"])["retry"]["rejected"],
-                         [{"field": "wishes[0].record.fabric_type", "reason": причина}])
-        self.assertEqual((збій.вид, збій.поле), ("схема", "wishes[0].record.fabric_type"))
+                         [{"field": "wishes[0].record.surface", "reason": причина}])
+        self.assertEqual((збій.вид, збій.поле), ("схема", "wishes[0].record.surface"))
         self.assertEqual(с.сказала["бажання"].значення, НЕВІДОМО)
         self.assertEqual(с.сказала["подія"].значення, "mourning")
 
