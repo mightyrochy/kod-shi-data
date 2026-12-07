@@ -26,6 +26,7 @@ _ПОЛЯ_ДНЯ = {
     "смуга_погоди": "weather_band", "смуга_вітру": "wind_band", "опади": "precipitation", "ошатність": "formality",
     "рух": "movement", "пішки_хв": "walk_min", "поверхня": "surface", "тривалість": "duration_hours",
     "пора_року": "season", "смуга_ошатності": "formality_range", "світло": "light", "сіль": "salt",
+    "письмовий_код": "dress_code",
 }
 _ПОЛЯ_РЕЧІ = {
     "тип": "type", "довжина": "length", "довжина_виробу": "garment_length", "тканина": "fabric", "сезон_тканини": "fabric_season",

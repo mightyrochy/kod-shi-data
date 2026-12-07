@@ -20,6 +20,7 @@ import внутрішня_мова as ВМ  # noqa: E402
     "month": ("місяць", "перелік", "month"), "weekday": ("день_тижня", "перелік", "weekday"),
     "weather_band": ("смуга_погоди", "перелік", "weather_band"),
     "precipitation": ("опади", "перелік", "precipitation"), "formality": ("ошатність", "щабель", None),
+    "dress_code": ("письмовий_код", "перелік", "dress_code"),
     "movement": ("рух", "перелік", "movement"), "surface": ("поверхня", "перелік", "surface"),
     "duration_h": ("тривалість", "число", None), "walk_min": ("пішки_хв", "число", None),
     "goal": ("мета", "перелік", "goal"), "goal_extra": ("мета_важливо", "список", "goal_extra"),
@@ -33,7 +34,7 @@ import внутрішня_мова as ВМ  # noqa: E402
 # цілим); коди кожного бере договір розмови з `ядро/запис.py` (`договір_розмови.коди_поля_запису`)
 ПОЛЯ_ЗАПИСУ = {"kind": None, "nickname": None, "material": None, "fiber": "fiber", "fabric_type": None, "surface": None,
                "shine": None, "sheerness": None, "print": "motif", "length": None, "sleeve_length": None, "fit": None,
-               "shoe_height": None, "heel_shape": None, "metal_tone": None}
+               "shoe_height": None, "heel_shape": None, "toe_shape": None, "metal_tone": None}
 
 
 def перелік(вузол):

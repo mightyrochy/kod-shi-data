@@ -2556,7 +2556,8 @@ vm.runInContext(fs.readFileSync('показ/розмова_ядра.js', 'utf8')
         мороз = ситуація.скласти(1, {"смуга_погоди": Факт("deep_frost", "форма")}, self._ДАТА)
         нагода = ситуація.правка(ситуація.порожня(self._ДАТА), "ошатність", "formal", self._ДАТА)
         випадки = (
-            (мороз, "Шифонова спідниця", {"kind": "skirt", "fabric_type": "chiffon"},
+            (мороз, "Шифонова спідниця",
+             {"kind": "skirt", "fabric_type": "chiffon", "thickness": "thin", "warmth": "medium"},
              {"rule": "K-MAT-03", "code": "fabric_off_temperature"}),
             (мороз, "Літня спідниця", {"kind": "skirt", "shop_season": ["summer"]},
              {"rule": "K-WEA-07", "code": "season_off_temperature"}),
