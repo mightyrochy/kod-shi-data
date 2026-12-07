@@ -1,0 +1,33 @@
+{
+ "rules": [
+  "Use only admitted pool items by exact n. Pool admission says nothing about shop availability.",
+  "Return outfits_wanted distinct outfits: one per named pole and the requested free ideas. Do not duplicate a missing pole. Use one of each allowed kind; base: dress, set, or top and bottom.",
+  "If supported, add a layer, jewellery, belt, scarf or hat. Aim for 5–7 items, 4–6 with a dress. Use each catalogue item in at most two outfits; her own items are exempt.",
+  "Check every item against her day; when a condition is unknown, prefer options that work either way. Fit requires a try-on, regardless of size or garment measurements.",
+  "Report unavailable needed kinds in needed. For intentional palette or condition departures, give item n and why in deliberate.",
+  "Use only the supplied facts. An unknown property has no value you can assert. An interval is not a measurement.",
+  "Respect what she refused and distinguish what she said from derived facts.",
+  "Return one JSON object without Markdown or text outside the object. Use the response schema.",
+  "Use the cut and length in each item's description to explain the silhouette in each outfit's caption. Use only supplied body measurements and take the direction of emphasis from silhouette.goal_from_her_words. A description shows the garment on the shop model. Check the fit on her during a fitting."
+ ],
+ "kind_limits": {
+  "top": 1,
+  "bottom": 1,
+  "dress": 1,
+  "set": 1,
+  "outerwear": 1,
+  "shoes": 1,
+  "bag": 1,
+  "belt": 1,
+  "headwear": 1,
+  "scarf": 1,
+  "jewelry": 1,
+  "earrings": 1,
+  "beads": 1,
+  "necklace": 1,
+  "bracelet": 1,
+  "ring": 1,
+  "brooch": 1,
+  "hair": 1
+ }
+}
