@@ -13,6 +13,34 @@ import прохід_каталог as прохід
 
 
 class ЗапитЗапису(unittest.TestCase):
+    def test_першими_йдуть_ознаки_групи_а(self):
+        """Спільна картка починається з властивостей добору й записує їх без втрати."""
+        початкові = (
+            "warmth", "water_protection", "water_resistance", "purpose", "shop_occasion", "dressiness",
+            "shoe_height", "tread", "tread_direction", "tread_depth", "sole_stiffness", "material",
+            "pile_height_mm", "construction", "knit_gauge", "exposure", "fabric_type",
+        )
+        код = {"kind": "boots", "warmth": "medium–warm", "water_protection": "water_repellent", "water_resistance": "unknown",
+               "purpose": ["everyday"], "shoe_height": "below_knee", "tread": "lug", "tread_direction": "crosswise grooves",
+               "tread_depth": "deep grooves", "sole_stiffness": "flexible forefoot", "material": "suede", "pile_height_mm": 1.5,
+               "construction": "knit", "knit_gauge": "coarse", "exposure": {"cutout_where": "outer ankle"}, "fabric_type": "canvas"}
+        виклики = []
+
+        def модель(системний, текст, фото):
+            виклики.append(системний)
+            return json.dumps({"code": код})
+
+        запис = прохід.З.записати("взуття", "Чоботи", (b"jpeg",), модель)
+        системний, = виклики
+        поля = re.findall(r"^### ([a-z_]+) \(", системний, re.M)
+        self.assertEqual(поля[:len(початкові)], list(початкові))
+        self.assertIn("where the top edge of the shaft sits on the leg", системний)
+        self.assertIn("a cocktail dress", системний)
+        self.assertIn("~1–3 cm", системний)
+        очікуваний = {**код, "water_resistance": прохід.З.НЕВІДОМО}
+        self.assertEqual({п: запис["код"][п] for п in код}, очікуваний)
+        self.assertEqual(запис["збої"], [])
+
     def test_одна_повна_картка_попри_розділ_каталогу(self):
         """Запит і місце запису для одного офера за різних місць каталогу."""
         корінь = Path(прохід.П.КОРІНЬ)
@@ -45,6 +73,60 @@ class ЗапитЗапису(unittest.TestCase):
         self.assertIn("use your own words", системний)
         self.assertNotIn("Only for:", системний)
         self.assertEqual([р["запис"]["місце"] for р in записи], ["верх", "верх", "верхній_шар"])
+
+    def test_група_б_записує_слова_моделі_й_свідчення(self):
+        """Вільні властивості й новий стильовий термін доходять до запису."""
+        код = {"kind": "shirt", "shoulder_seam": "intentionally dropped on the left", "fit_zones": "loose at the waist",
+               "dressiness_basis": "matte fabric, clean cut, no embellishment", "care": "wash cold, line dry",
+               "colour_regions": "blue ground and pale cuff edging", "colour_evidence": "cuff colour seen in the first frame",
+               "register": [{"style": "minimalism", "confidence": "high"}, {"style": "gallery casual", "confidence": "medium"}]}
+        підказки = []
+
+        def модель(системний, текст, фото):
+            підказки.append(системний)
+            return json.dumps({"code": код})
+
+        запис = прохід.З.записати("верх", "Сорочка", (b"jpeg",), модель)
+        підказка, = підказки
+        поля = set(re.findall(r"^### ([a-z_]+) \(", підказка, re.M))
+        self.assertLessEqual({"shoulder_seam", "volume_zones", "fit_zones", "closure_point", "stride_room",
+                              "hold_security", "hem_finish", "dressiness_basis", "breathability", "care", "colour_regions",
+                              "colour_evidence", "uniform_status", "sole_construction", "resoleable", "denier", "lens_use",
+                              "frame_shape", "condition", "register"}, поля)
+        self.assertEqual({п: запис["код"][п] for п in код}, код)
+        self.assertIn("care", запис["крамниця"])
+        self.assertEqual(запис["збої"], [])
+
+    def test_групи_в_і_г_дають_частини_полів_і_підказки(self):
+        """Нові ознаки крою, рисунка й мірок доповнюють давні значення."""
+        код = {"kind": "jacket", "collar": "lapels", "lapel_type": "notch", "structure": "semi_rigid", "drape": "crisp",
+               "surface": "grained", "surface_prominence": "distinct", "surface_zone": ["front", "sleeves"],
+               "details": [{"what": "bias", "where": "hip"}], "pockets": [{"kind": "patch", "where": "thigh", "size": "12 by 8 cm"}],
+               "print": [{"motif": "ukrainian_ethno", "scale": "small", "motif_size_cm": 2, "repeat_cm": 5,
+                          "density": "open", "geometry": "angles", "where": "back"}],
+               "insulation": {"degree": "light", "filling": "down", "fill_power": 650, "fill_weight_g": 90, "loft_cm": 2},
+               "settings": [{"what": "coloured_stone", "transparency": "translucent"}],
+               "hardware_tones": [{"part": "buttons", "tone": "white"}], "metal_tone": "white",
+               "shop_measurements": [{"what": "adjust_range", "value": 60, "to_value": 84, "from": "buckle",
+                                      "to": "working hole", "method": "laid flat", "tolerance": "±1 cm"}]}
+        підказки = []
+
+        def модель(системний, текст, фото):
+            підказки.append(системний)
+            return json.dumps({"code": код})
+
+        запис = прохід.З.записати("верхній_шар", "Жакет", (b"jpeg",), модель)
+        підказка, = підказки
+        for вказівка in ("shell and lining in fiber", "model_height and model_size", "measurement with its reference points",
+                         "heel_back, vamp and shoe_straps", "belt_width and", "with brim for headwear", "fastening.means"):
+            with self.subTest(вказівка=вказівка):
+                self.assertIn(вказівка, підказка)
+        self.assertIn("repeat_cm", підказка)
+        self.assertEqual({п: запис["код"][п] for п in код}, код)
+        self.assertEqual(запис["збої"], [])
+        хустинка = прохід.З.записати(None, "Нагрудна хустинка", (b"jpeg",),
+                                     lambda *_: '{"code":{"kind":"pocket_square"}}')
+        self.assertEqual(хустинка["код"]["kind"], "pocket_square")
 
 
 class ПовнийЗапис(unittest.TestCase):
