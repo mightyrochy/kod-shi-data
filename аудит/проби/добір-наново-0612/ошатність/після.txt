@@ -1,0 +1,77 @@
+# Ошатність запису речі проти драбини нагод (дошка 17712)
+
+## Означення щаблів, які бачить модель запису, і одяг щабля драбини
+
+- home
+  запис: loungewear, athleisure, sportswear. On the item: soft jersey, pyjamas, a robe, made for rest or for sport; not for going out
+  драбина: —: loungewear, athleisure, sportswear
+- everyday
+  запис: jeans, a T-shirt and sneakers; neat casual, dark denim. On the item: a hoodie, a knitted sweater, sporty cut; no shine and no evening sign
+  драбина: —: jeans, a T-shirt and sneakers; neat casual, dark denim
+- neat
+  запис: business — a blouse, a shirt or a refined knit with trousers or a skirt, a textured jacket or a cardigan, loafers, ballet flats or ankle boots; social — a day dress, a refined knit with a skirt or trousers, a textured jacket, neat flats or ankle boots. On the item: clean cut line, fine knit, does not crease, no sporty signs. Not on this step: sports shoes, sports knit, acid-washed denim
+  драбина: business: a blouse, a shirt or a refined knit with trousers or a skirt, a textured jacket or a cardigan, loafers, ballet flats or ankle boots | social: a day dress, a refined knit with a skirt or trousers, a textured jacket, neat flats or ankle boots
+- smart
+  запис: business — a jacket with trousers or a skirt, a blouse or a shirt, loafers or pumps; a sheath dress with a jacket; social — a cocktail dress, heeled shoes. On the item: refined cut, silky or deep fabric, neat embellishment. Not on this step: sneakers, a T-shirt, a kimono cardigan as the outer layer, mules and flip-flops, matt suede shoes
+  драбина: business: a jacket with trousers or a skirt, a blouse or a shirt, loafers or pumps; a sheath dress with a jacket | social: a cocktail dress, heeled shoes
+- formal
+  запис: business — a business suit — a jacket with trousers or a skirt of one fabric — with a blouse, pumps; social — a formal dress of a noble fabric, heeled shoes. On the item: a noble fabric (silk, satin, velvet, tweed), minimal daytime signs. Not on this step: a knit cardigan, a kimono, mules, an everyday block sandal, matt cotton and suede, an everyday bag
+  драбина: business: a business suit — a jacket with trousers or a skirt of one fabric — with a blouse, pumps | social: a formal dress of a noble fabric, heeled shoes
+- very_smart
+  запис: social — an evening gown. On the item: shine or luxurious fabric, embellishment (sequins, bead embroidery), thin heels, an evening bag. Not on this step: everything daytime: cotton, knit, suede, open everyday shoes, cardigans
+  драбина: social: an evening gown
+- ceremonial
+  запис: social — a full-length evening gown with long gloves. On the item: a train, a corset, precious fabric or embellishment over the whole item; for a ceremony. Not on this step: everything daytime: cotton, knit, suede, open everyday shoes, cardigans
+  драбина: social: a full-length evening gown with long gloves
+
+## Сукні, які крамниця зве «коктейльна», — щабель запису (31)
+
+- smart: 12
+- very_smart: 7
+- smart–very_smart: 5
+- smart–formal: 4
+- everyday–smart: 2
+- neat–smart: 1
+
+Приклади:
+  ж-00203@vmma.com.ua: «Чорна коктейльна сукня на підкладці» — neat–smart
+  ж-00299@ricamare.com.ua: «Коктейльна облягаюча сукня з відкритими плечима (12, L, milky, білий)» — smart–very_smart
+  ж-00300@ricamare.com.ua: «Коктейльна сукня міді зі знімними бантами (11, S, Fuchsia, червоний)» — smart
+  ж-00301@ricamare.com.ua: «Коктейльна сукня по фігурі з вирізом на плечі (1, XS, Black, чорний)» — smart
+  ж-00302@ricamare.com.ua: «Коктейльна сукня-туніка (1, XS, чорний, чорний)» — smart
+
+## Сукні, які крамниця зве «вечірня», — щабель запису (34)
+
+- very_smart: 21
+- smart–formal: 6
+- very_smart–ceremonial: 3
+- ceremonial: 2
+- formal–ceremonial: 1
+- formal: 1
+
+Приклади:
+  ж-00007@ricamare.com.ua: «Вечірній комбінезон (12, XS, Khaki, хакі)» — smart–formal
+  ж-00314@ricamare.com.ua: «Вечірня атласна сукня з корсетом (2, M, Peach, кораловий)» — smart–formal
+  ж-00315@ricamare.com.ua: «Вечірня гіпюрова сукня в підлогу (13, S, mint, зелений)» — very_smart–ceremonial
+  ж-00316@ricamare.com.ua: «Вечірня сукня в підлогу з декольте та рюшами (11, XS, orange, помаранчевий)» — very_smart
+  ж-00317@ricamare.com.ua: «Вечірня сукня в підлогу з розрізом (11, S, Lilac, фіолетовий)» — smart–formal
+
+## Щаблі запису за місцями
+
+- браслет (62): everyday–neat 31, невідомо 8, neat 7, neat–smart 5, smart 5, everyday 4, smart–formal 1, very_smart 1
+- брошка (22): neat–smart 9, невідомо 4, smart 3, everyday–neat 3, smart–formal 1, neat 1, very_smart 1
+- верх (5561): everyday 2188, everyday–neat 1448, neat 746, neat–smart 697, smart 145, home–everyday 99, everyday–smart 86, home 44, невідомо 43, smart–formal 23, smart–very_smart 14, very_smart 10
+- верхній_шар (3267): everyday 1062, neat–smart 971, everyday–neat 425, neat 320, smart 235, невідомо 137, smart–formal 63, home 15, everyday–smart 13, home–everyday 6, smart–very_smart 5, very_smart 4
+- взуття (3442): everyday 1391, neat 496, smart 476, everyday–neat 463, neat–smart 425, home–everyday 50, very_smart 45, не певний: neat|smart 23, everyday–smart 19, невідомо 18, smart–formal 11, formal 8
+- волосся (50): everyday 29, smart 6, neat–smart 4, smart–formal 4, everyday–smart 2, smart–very_smart 2, everyday–neat 2, everyday–ceremonial 1
+- головний_убір (425): everyday 251, everyday–neat 56, neat–smart 41, smart 31, smart–formal 20, neat 11, everyday–smart 6, невідомо 3, smart–very_smart 3, ceremonial 1, very_smart 1, не певний: neat|smart 1
+- каблучка (48): smart 24, невідомо 11, everyday–neat 6, neat–smart 3, neat 1, everyday 1, smart–formal 1, very_smart 1
+- кольє (99): невідомо 26, smart 23, neat 17, everyday–neat 10, everyday 8, very_smart 6, neat–smart 5, smart–formal 2, neat–formal 1, smart–very_smart 1
+- комплект (1015): невідомо 440, everyday 149, neat–smart 132, neat 103, everyday–neat 73, smart 52, home–everyday 30, home 13, smart–formal 11, very_smart 7, formal 2, home–neat 2
+- невідомо (674): everyday 447, everyday–neat 71, невідомо 45, smart 30, neat 18, neat–smart 17, smart–formal 14, very_smart 13, home 6, everyday–smart 3, home–everyday 3, smart–very_smart 2
+- низ (4921): everyday 1637, neat–smart 1068, everyday–neat 924, neat 689, home–everyday 269, smart 145, smart–formal 58, home 46, everyday–smart 28, very_smart 14, невідомо 12, smart–very_smart 10
+- пояс (255): neat 83, everyday–neat 56, smart 50, everyday 33, neat–smart 25, невідомо 5, very_smart 2, everyday–smart 1
+- сережки (77): smart 24, невідомо 18, everyday 10, neat 8, everyday–neat 8, smart–formal 3, neat–smart 3, very_smart 1, everyday–smart 1, formal 1
+- сукня (4026): everyday–neat 951, neat–smart 906, everyday 689, smart 640, neat 300, smart–formal 234, very_smart 140, everyday–smart 59, smart–very_smart 57, невідомо 17, ceremonial 11, home 5
+- сумка (1575): everyday–neat 516, neat–smart 350, everyday 280, neat 217, smart 103, невідомо 85, everyday–smart 11, smart–formal 6, very_smart 5, smart–very_smart 1, home–everyday 1
+- шарф (350): everyday 136, everyday–neat 133, neat–smart 39, neat 36, невідомо 5, smart–formal 1
