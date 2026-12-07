@@ -8,6 +8,7 @@ import ast
 import os
 import re
 import unittest
+from pathlib import Path
 
 from ядро import поняття
 
@@ -27,10 +28,22 @@ language_contract пакет_моделі міст_пакет міст_запи�
 
 
 def модулі():
-    for ім in sorted(os.listdir(ЯДРО)):
-        if ім.endswith(".py"):
-            with open(os.path.join(ЯДРО, ім), encoding="utf-8") as ф:
-                yield ім[:-3], ast.parse(ф.read(), ім)
+    """Модулі ядра з підтеками (`правила_речі/погода.py` — `правила_речі.погода`), без тестів."""
+    for корінь, теки, файли in os.walk(ЯДРО):
+        теки[:] = sorted(т for т in теки if т not in ("тести", "__pycache__"))
+        for ім in sorted(файли):
+            if ім.endswith(".py"):
+                відносний = os.path.relpath(os.path.join(корінь, ім[:-3]), ЯДРО)
+                with open(os.path.join(корінь, ім), encoding="utf-8") as ф:
+                    yield відносний.replace(os.sep, "."), ast.parse(ф.read(), ім)
+
+
+def load_tests(loader, tests, _pattern):
+    """Тест частини знань (`тест_правила_<частина>.py`, договір `ядро/правила_речі`) CI бере разом із цим файлом:
+    перелік тестів ядра в `zbirka.yml` явний, а частину додають без правки CI."""
+    for шлях in sorted(Path(__file__).parent.glob("тест_правила_*.py")):
+        tests.addTests(loader.loadTestsFromName(f"{__package__}.{шлях.stem}"))
+    return tests
 
 
 class Будова(unittest.TestCase):
@@ -115,7 +128,6 @@ class МісцеПравил(unittest.TestCase):
         import sys
         import tempfile
         import textwrap
-        from pathlib import Path
         from unittest import mock
 
         from ядро import правила_речі
