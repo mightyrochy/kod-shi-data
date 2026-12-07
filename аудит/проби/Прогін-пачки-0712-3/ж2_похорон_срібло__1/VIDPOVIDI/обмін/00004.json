@@ -1,0 +1,28 @@
+{
+ "версія": 1,
+ "запит": {
+  "model": "claude-sonnet-5-5",
+  "max_tokens": 4000,
+  "messages": [
+   {
+    "role": "user",
+    "content": [
+     {
+      "type": "text",
+      "text": "{\"task\": {\"role\": \"You are a personal stylist. Put together one outfit for her case.\", \"rules\": [\"Items one per line, garments first, then shoes and accessories: what it is, cut, length, color with its hex code, fabric.\", \"An outer layer only when the weather needs it; in the warm or hot band there is none.\", \"Last, why this outfit works, in 3–4 sentences.\"], \"limits\": [\"Do not name lightness numbers, body measurements or height in numbers, or body-type labels, and do not say you had limits.\", \"The answer is plain text laid out as the rules say, not JSON.\"], \"language\": \"English\", \"answer\": \"OUTFIT_TEXT\", \"input\": [\"\\\"case\\\" — her case: the occasion, where and when, the weather, the dress code, her wishes and refusals — as codes, her own words as quotes; do not take an item that goes against her refusals or her words\", \"\\\"goal_zones\\\" — the body zones she wants to draw the eye away from, with any goal; keep these zones quiet; the rest of the look follows goal\", \"\\\"person\\\" — facts about her from her photo and measurements, without conclusions: colors in hex (one per measurement), sizes in cm\"]}, \"case\": {\"her_day_in_words\": \"She is dressing for her grandfather's funeral. The funeral is on Thursday. The funeral is in the morning. She wants silver jewellery.\", \"goal\": \"unknown\", \"goal_priorities\": \"unknown\", \"goal_zones\": \"unknown\", \"intent\": [], \"wishes\": {\"value\": [{\"metal_tone\": [\"white\"]}], \"source\": \"її_слова\"}, \"refusals\": \"unknown\", \"jewelry\": \"unknown\", \"makeup\": \"unknown\", \"palette_scheme\": \"unknown\", \"named_items\": [], \"day\": {\"occasion\": {\"value\": \"mourning\", \"source\": \"її_слова\"}, \"role\": {\"value\": \"mourner_close\", \"source\": \"вивела\"}, \"month\": \"unknown\", \"weekday\": {\"value\": \"thursday\", \"source\": \"її_слова\"}, \"weather_band\": \"unknown\", \"wind_band\": \"unknown\", \"precipitation\": \"unknown\", \"formality\": {\"value\": [7, 7], \"source\": \"вивела\"}, \"movement\": \"unknown\", \"walk_min\": \"unknown\", \"surface\": \"unknown\", \"duration_hours\": \"unknown\", \"season\": {\"value\": \"winter\", \"source\": \"дата\"}, \"formality_range\": {\"value\": [7, 7], \"source\": \"код\", \"from\": [\"formality\", \"stages.part_of_day\"]}, \"light\": {\"value\": \"daylight\", \"source\": \"код\", \"from\": [\"stages.part_of_day\"]}, \"salt\": \"unknown\", \"dress_code\": \"unknown\", \"stages\": [{\"place\": \"funeral\", \"outdoors\": \"unknown\", \"part_of_day\": \"morning\", \"source\": \"її_слова\"}], \"place\": \"funeral\", \"unknown\": [\"month\", \"weather_band\", \"wind_band\", \"precipitation\", \"movement\", \"walk_min\", \"surface\", \"duration_hours\", \"salt\", \"dress_code\"]}}, \"person\": {\"skin_hex\": \"#b48e77\", \"hair_hex\": \"#716051\", \"eyes_hex\": \"#65663d\", \"height_cm\": 168, \"girths_cm\": {\"shoulders\": 98, \"bust\": 92, \"waist\": 74, \"hips\": 99}}}"
+     }
+    ]
+   }
+  ],
+  "temperature": 1
+ },
+ "відповідь": {
+  "status": 200,
+  "contentType": "application/json",
+  "headers": {
+   "x-model": "claude:sonnet"
+  },
+  "body": "{\"content\":[{\"type\":\"text\",\"text\":\"Tailored black crepe dress, straight cut with a softly defined waist, sleeves to the elbow, hem just below the knee, color charcoal black (#1F1F23), matte wool crepe\\n\\nLong coat, single-breasted, tailored, hem at mid-calf, color deep charcoal (#2B2D31), soft wool-cashmere blend\\n\\nSheer tights, opaque finish, color black (#1A1A1A), fine-knit nylon\\n\\nClosed pumps, low block heel, rounded toe, color black (#1C1C1C), smooth matte leather\\n\\nSmall structured handbag, top handle, color black (#1C1C1C), matte grained leather\\n\\nThin scarf, mid-length, color soft grey (#8A8D91), fine merino wool\\n\\nDrop earrings, small and slim, color silver (#C0C0C0), polished sterling silver\\n\\nFine chain necklace, short with a tiny pendant, color silver (#C0C0C0), polished sterling silver\\n\\nWhy this outfit works: A dark, matte, quietly tailored dress is the traditional and respectful choice for a close family funeral, and the knee-length hem and elbow sleeves keep everything modest and easy to move in. The long wool coat is there because it is a winter morning, and the soft grey scarf adds a gentle bit of depth against the black without drawing attention. The silver earrings and necklace follow her wish for silver jewellery, and their slim, polished shape stays understated and dignified. The deep charcoal and black tones sit calmly beside her warm skin and soft brown hair, so the whole look feels composed, simple, and kind to her on a hard day.\"}],\"usage\":{\"input_tokens\":2293,\"output_tokens\":534},\"stop_reason\":\"end_turn\"}",
+  "секунд": 6.216
+ }
+}
