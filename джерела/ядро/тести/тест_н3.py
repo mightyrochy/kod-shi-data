@@ -370,7 +370,8 @@ class ДоповненняПісляРемонту(TestCase):
                 self.assertEqual(своє["label"], "щільні колготи")
                 self.assertTrue({"colour", "fabric", "warmth"}.isdisjoint(своє))
                 порада = {"about": list(названі.values()),
-                          "says": f"Вдягни щільні колготи ({названі['not_in_catalogue']}) з білими літніми рукавичками ({названі['catalogue']})."}
+                          "says": f"Вдягни щільні колготи ({названі['not_in_catalogue']}) з білими літніми "
+                                  f"рукавичками ({названі['catalogue']})."}
                 дані = {"text": [порада], "advice": [порада], "names": {}}
             return {"текст": json.dumps(дані, ensure_ascii=False)}
 
