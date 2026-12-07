@@ -1600,7 +1600,7 @@ class СудОднієїРечі(TestCase):
 
 
 class ОшатністьСудуІзЗапису(TestCase):
-    """Суд рівня образу (K-KOH-02/05) міряє ошатність речі смугою її запису — тією самою, якою судить пул, — а не
+    """Суд рівня образу (K-KOH-01/02, `ядро/величини.py`) міряє ошатність речі смугою її запису — тією самою, якою судить пул, — а не
     типом каталогу й балом фото (17654; паспорт Річ-запис-речі, головне правило). Вхід записаний: три речі з пулу
     руки 1 сцени с6 (`фікстури/ошатність_суду_із_запису.json`). Записи кажуть: сукня smart (7), босоніжки smart (7),
     шопер neat–smart (5–7). Тип каталогу каже інше: сукня без уточнення й без бала фото — без смуги, босоніжки 4–6,
@@ -1627,9 +1627,14 @@ class ОшатністьСудуІзЗапису(TestCase):
 
     def test_рівень_образу_зі_смуг_запису(self):
         # ДО: медіана за типом 4,0 — «нижче» на smart-дні, хоч пул поставив ці речі за записом як smart
-        self.assertNotIn("outfit_level_off_occasion", self._заяви("smart"))
-        рівень = self._заяви("formal")["outfit_level_off_occasion"]["факти"]
-        self.assertEqual((рівень["direction"], рівень["level"]), ("below", 7.0))
+        self.assertNotIn("outfit_dressiness_off_occasion", self._заяви("smart"))
+        заяви = self._заяви("formal")
+        рівень = заяви["outfit_dressiness_off_occasion"]["факти"]
+        # рівень — спільний щабель проміжків речей (паспорт Річ-запис-речі, п.17(в); `ядро/величини.py`)
+        self.assertEqual(рівень, {"direction": "below", "level": ["smart", "smart"], "occasion": ["formal", "formal"]})
+        # старий рушій ошатності образу вимкнено тим самим кроком: його кодів у вироку нема
+        self.assertFalse(set(заяви) & {"outfit_level_off_occasion", "formality_spread_over_limit",
+                                        "shoes_register_off_rest"})
 
 
 class КласРемонту(TestCase):
