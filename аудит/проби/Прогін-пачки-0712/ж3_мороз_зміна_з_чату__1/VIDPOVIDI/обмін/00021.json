@@ -1,0 +1,28 @@
+{
+ "версія": 1,
+ "запит": {
+  "model": "claude-sonnet-5-5",
+  "max_tokens": 4000,
+  "messages": [
+   {
+    "role": "user",
+    "content": [
+     {
+      "type": "text",
+      "text": "{\"task\":{\"role\":\"Describe one new item to replace the indicated piece in the outfit you styled.\",\"rules\":[\"Keep every other item and follow her request and the kind of item in replacement.\",\"Return is_outfit: yes and exactly one new worn item. It must not be her own.\",\"If no replacement suits her, return is_outfit: no and an empty items list.\"]},\"case\":{\"her_day_in_words\":\"She is dressing for a work day at the office. She walks to work for 20 minutes. It is minus eight outside. It is snowing.\",\"goal\":\"unknown\",\"goal_priorities\":\"unknown\",\"goal_zones\":\"unknown\",\"intent\":[],\"wishes\":\"unknown\",\"refusals\":\"unknown\",\"jewelry\":\"unknown\",\"makeup\":\"unknown\",\"palette_scheme\":\"unknown\",\"named_items\":[],\"day\":{\"occasion\":{\"value\":\"work\",\"source\":\"її_слова\"},\"role\":\"unknown\",\"month\":\"unknown\",\"weekday\":\"unknown\",\"weather_band\":{\"value\":\"frost\",\"source\":\"її_слова\"},\"wind_band\":\"unknown\",\"precipitation\":{\"value\":\"snow\",\"source\":\"її_слова\"},\"formality\":{\"value\":[5,6],\"source\":\"вивела\"},\"movement\":{\"value\":\"walk\",\"source\":\"вивела\"},\"walk_min\":{\"value\":20,\"source\":\"її_слова\"},\"surface\":\"unknown\",\"duration_hours\":\"unknown\",\"season\":{\"value\":\"winter\",\"source\":\"дата\"},\"formality_range\":{\"value\":[5,6],\"source\":\"код\",\"from\":[\"formality\"]},\"light\":\"unknown\",\"salt\":{\"value\":true,\"source\":\"код\",\"from\":[\"weather_band\",\"precipitation\"]},\"dress_code\":\"unknown\",\"stages\":[{\"place\":\"office\",\"outdoors\":false,\"part_of_day\":\"unknown\",\"source\":\"її_слова\"}],\"place\":\"office\",\"unknown\":[\"role\",\"month\",\"weekday\",\"wind_band\",\"surface\",\"duration_hours\",\"light\",\"dress_code\"]}},\"person\":{\"skin_hex\":\"#caa38d\",\"hair_hex\":\"#221f1c\",\"eyes_hex\":\"#5d6088\",\"height_cm\":168,\"girths_cm\":{\"shoulders\":98,\"bust\":92,\"waist\":74,\"hips\":99}},\"outfit\":[{\"н\":\"о1\",\"назва\":\"Turtleneck sweater\",\"деталі\":\"Fine-knit, slim straight cut, hip length, merino wool\",\"слот\":\"верх\",\"hex\":\"#2F5D62\"},{\"н\":\"о2\",\"назва\":\"Tailored trousers\",\"деталі\":\"Straight leg, full length to the ankle, wool-blend twill\",\"слот\":\"низ\",\"hex\":\"#3A3D40\"},{\"н\":\"о3\",\"назва\":\"Thermal tights\",\"деталі\":\"Worn under the trousers, opaque, fine merino blend\",\"слот\":\"колготи\",\"hex\":\"#3A3D40\"},{\"н\":\"о4\",\"назва\":\"Long single-breasted coat\",\"деталі\":\"Knee to mid-calf length, soft structured shoulder, dense wool with a water-repellent finish\",\"слот\":\"верхній_шар\",\"hex\":\"#25304A\"},{\"н\":\"о5\",\"назва\":\"Insulated ankle boots\",\"деталі\":\"Low block heel, round toe, waterproof leather with a grippy rubber sole and warm lining\",\"слот\":\"взуття\",\"hex\":\"#1C1B1A\"},{\"н\":\"о6\",\"назва\":\"Wool scarf\",\"деталі\":\"Generous size, soft brushed wool\",\"слот\":\"шарф\",\"hex\":\"#6B4A5E\"},{\"н\":\"о7\",\"назва\":\"Knit beanie\",\"деталі\":\"Close fit, wool with a fleece lining\",\"слот\":\"головний_убір\",\"hex\":\"#3A3D40\"},{\"н\":\"о8\",\"назва\":\"Lined gloves\",\"деталі\":\"Leather with a cashmere lining\",\"слот\":\"рукавички\",\"hex\":\"#1C1B1A\"},{\"н\":\"о9\",\"назва\":\"Structured tote bag\",\"деталі\":\"Medium, water-resistant coated leather\",\"слот\":\"сумка\",\"hex\":\"#1C1B1A\"},{\"н\":\"о10\",\"назва\":\"Slim leather belt\",\"деталі\":\"Matte leather, worn at the waist\",\"слот\":\"пояс\",\"hex\":\"#1C1B1A\"}],\"replacement\":{\"old\":\"о5\",\"kind\":\"shoes\",\"wish\":\"заміни черевики на водонепроникні без підборів\"},\"answer_schema\":{\"type\":\"object\",\"properties\":{\"is_outfit\":{\"type\":\"string\",\"enum\":[\"yes\",\"no\"]},\"items\":{\"type\":\"array\",\"minItems\":0,\"items\":{\"type\":\"object\",\"properties\":{\"name\":{\"type\":\"string\",\"minLength\":1},\"details\":{\"type\":[\"string\",\"null\"]},\"slot\":{\"type\":\"string\",\"enum\":[\"top\",\"bottom\",\"dress\",\"set\",\"outerwear\",\"shoes\",\"bag\",\"scarf\",\"headwear\",\"belt\",\"tights\",\"socks\",\"jewelry\",\"earrings\",\"collar_necklace\",\"necklace\",\"brooch\",\"bracelet\",\"ring\",\"glasses\",\"gloves\",\"watch\",\"swimwear\",\"underwear\",\"accessory\"]},\"color_hex\":{\"type\":[\"string\",\"null\"]},\"own\":{\"type\":[\"string\",\"null\"]},\"worn\":{\"type\":[\"boolean\",\"string\"],\"enum\":[true,false,\"true\",\"false\"]}},\"required\":[\"name\",\"slot\"],\"additionalProperties\":false}}},\"required\":[\"is_outfit\",\"items\"],\"additionalProperties\":false}}"
+     }
+    ]
+   }
+  ],
+  "temperature": 1
+ },
+ "відповідь": {
+  "status": 200,
+  "contentType": "application/json",
+  "headers": {
+   "x-model": "claude:sonnet"
+  },
+  "body": "{\"content\":[{\"type\":\"text\",\"text\":\"{\\\"is_outfit\\\":\\\"yes\\\",\\\"items\\\":[{\\\"name\\\":\\\"Waterproof flat winter boots\\\",\\\"details\\\":\\\"Flat rubber-soled ankle boots in waterproof leather with sealed seams, warm lining and a grippy lugged sole for snow and salted pavement, no heel, round toe\\\",\\\"slot\\\":\\\"shoes\\\",\\\"color_hex\\\":\\\"#1C1B1A\\\",\\\"own\\\":null,\\\"worn\\\":true}]}\"}],\"usage\":{\"input_tokens\":2957,\"output_tokens\":131},\"stop_reason\":\"end_turn\"}",
+  "секунд": 1.752
+ }
+}
