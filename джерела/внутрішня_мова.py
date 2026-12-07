@@ -2392,11 +2392,16 @@ def _опис_keep_by():
                              "highest step the most casual item reaches; upper — the lowest step the dressiest "
                              "item starts at). An item set apart on purpose is a "
                              "deliberate high-low only as a single break, anchored by a repeated colour or an "
-                             "explicit focus, with everything else fitting well: declare it",
+                             "explicit focus, with everything else fitting well: declare it. Repair: for an item "
+                             "named, items for the same place, each already tried in this outfit: swapped in, it "
+                             "closes the gap, or narrows it when no single swap can; taking one is your choice",
     "outfit_dressiness_off_occasion": "the outfit's dressiness level, read from its items' ranges, lies wholly "
                                       "below or above the occasion's steps; the items named lie wholly on that "
                                       "side (values: direction — below or above; level — the outfit's steps from "
-                                      "and to; occasion — the occasion's steps from and to)",
+                                      "and to; occasion — the occasion's steps from and to). Repair: for an item "
+                                      "named, items for the same place, each already tried in this outfit: "
+                                      "swapped in, it brings the level onto the occasion, or nearer to it when no "
+                                      "single swap can; taking one is your choice",
     # ── ФОРМАЛЬНІСТЬ, ДРЕС-КОД, НАГОДА, ТРАУР (П-6: K-KOH-02/05/06/08/10, K-SHO-03, K-OCC-01) ──
     "formality_spread_over_limit": "the formality spread between the outfit's items is wider than the "
                                    "allowance; the outfit's items show their steps (values: "
