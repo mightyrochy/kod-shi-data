@@ -665,7 +665,7 @@ class ВзуттяЗапису(unittest.TestCase):
                                          "ж-10181@kasandra.ua": ("не", "shoes_not_warm"),
                                          "ж-09208@favoriteshoes.com.ua": ("так", None)})
                 добір = пул.зібрати(день, 1, 17, каталог)
-                self.assertEqual((добір.обовʼязкові, добір.потрібні, добір.речі), ((), ("shoes",), ()))
+                self.assertEqual((добір.обовʼязкові, добір.потрібні, добір.речі), ((), ({"kind": "shoes"},), ()))
                 self.assertEqual(під_день.межа(читати(каталог[2]), день), ("K-WEA-06", "smooth_sole_on_ice"))
 
     def test_рядок_кандидата_несе_опис_тепло_й_ошатність_запису(self):
