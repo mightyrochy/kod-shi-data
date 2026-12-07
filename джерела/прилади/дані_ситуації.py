@@ -34,7 +34,7 @@ import внутрішня_мова as ВМ  # noqa: E402
 # цілим); коди кожного бере договір розмови з `ядро/запис.py` (`договір_розмови.коди_поля_запису`)
 ПОЛЯ_ЗАПИСУ = {"kind": None, "nickname": None, "material": None, "fiber": "fiber", "fabric_type": None, "surface": None,
                "shine": None, "sheerness": None, "print": "motif", "length": None, "sleeve_length": None, "fit": None,
-               "shoe_height": None, "heel_shape": None, "metal_tone": None}
+               "shoe_height": None, "heel_shape": None, "toe_shape": None, "metal_tone": None}
 
 
 def перелік(вузол):
