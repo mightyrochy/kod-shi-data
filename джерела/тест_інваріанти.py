@@ -2962,10 +2962,6 @@ class Добір_ВидиСказаного(unittest.TestCase):
         from ядро import протокол, ситуація
         from ядро.тести import обвязка
 
-        def рука_1(запити):
-            return next((json.loads(з["модель"]["messages"][0]["content"]) for з in запити
-                         if з.get("рука") == 1 and з["вид"] == "складання"), None)
-
         with mock.patch.dict(ситуація.СХЕМА, {"норми_події": []}) if зміна.get("без_норм") else nullcontext():
             с, дата = self._ситуація(зміна, розмова)
             # Поступово, як показ: руки готуються по одній, і пул руки 2 тесту не потрібен.
@@ -2976,11 +2972,9 @@ class Добір_ВидиСказаного(unittest.TestCase):
                            "мова_картки": "uk"},
                 "перемикачі": {"вибір": "list", "запис": "повний", "частин": 1, "записи_речі": "нові"}},
                 поступово=True)
-            тіло = рука_1(в["запити"])
-            while тіло is None and в.get("ще_руки"):
-                в = json.loads(протокол.виклик({"дія": "наступна_рука", "сесія": в["сесія"]}))
-                тіло = рука_1(в["запити"])
-        self.assertIsNotNone(тіло, розмова)
+            запит = обвязка.до_запиту(протокол, в, lambda з: з.get("рука") == 1 and з["вид"] == "складання")
+        self.assertIsNotNone(запит, розмова)
+        тіло = json.loads(запит["модель"]["messages"][0]["content"])
         колонки = тіло["pool"]["cols"]
         return frozenset(tuple(json.dumps(р[колонки.index(к)], ensure_ascii=False) for к in ("price", "kind", "description"))
                          for р in тіло["pool"]["rows"])
