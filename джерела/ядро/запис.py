@@ -48,11 +48,12 @@ def _означення_ошатності(ознаки):
 _ОШАТНІСТЬ = ВИЗНАЧЕННЯ["поля"]["dressiness"]["значення"]
 _ОШАТНІСТЬ["межі"] = _означення_ошатності(_ОШАТНІСТЬ["межі"])
 
-ПОЛЯ = ВИЗНАЧЕННЯ["поля"]
+_ПОЛЯ_ФАЙЛУ = ВИЗНАЧЕННЯ["поля"]
+ПОЛЯ = {п: _ПОЛЯ_ФАЙЛУ[п] for п in dict.fromkeys((*ВИЗНАЧЕННЯ["поля_спочатку"], *_ПОЛЯ_ФАЙЛУ))}
 МІСЦЯ = tuple(ВИЗНАЧЕННЯ["місця"])
 ШКАЛИ = ВИЗНАЧЕННЯ["шкали"]
 ВИВЕДЕНІ = tuple(п for п, о in ПОЛЯ.items() if о["джерела"] == ["код"])
-_ПОРЯДОК = {п: і for і, п in enumerate(ПОЛЯ)}
+_ПОРЯДОК = {п: і for і, п in enumerate(_ПОЛЯ_ФАЙЛУ)}
 _СТАНИ = (НЕВІДОМО, "unknown", "не_стосується")
 _НЕМА = ("none",)
 _ДЖЕРЕЛА = ("фото", "крамниця")
@@ -125,7 +126,8 @@ def _коди_тексту(сп, відступ):
     if "число" in сп:
         return [f"{відступ}a number ({сп['число']}); between two — {{\"uncertain\": [from, to]}}"]
     if "текст" in сп:
-        return [f"{відступ}free text"]
+        пояснення = сп["текст"]
+        return [f"{відступ}free text ({пояснення})" if isinstance(пояснення, str) else f"{відступ}free text"]
     return []
 
 
@@ -187,6 +189,18 @@ def підказка():
          "and leave size unknown when the shop gives none.",
          "- For a set, include every part explicitly sold together in the shop listing, even if hidden under another "
          "part in the photos. Do not include items used only for styling.",
+         "- Assess warmth and dressiness for each part of a set as well as for the set. For dresses, distinguish "
+         "polished daytime wear, evening wear and beachwear using the dressiness scale and the purpose field. "
+         "For every shoe with a shaft, read shoe_height from the upper edge against the leg at its worn position.",
+         "- Record all stated fibres and percentages separately for the shell and lining in fiber. Fill in shine "
+         "and surface from the visible finish, using close and overall views when available.",
+         "- In shop_measurements, keep garment length, model_height and model_size as separate measurements. "
+         "For shoes, include each stated measurement with its reference points and method. Use toe_shape, "
+         "heel_back, vamp and shoe_straps to record how much of the foot is exposed.",
+         "- Describe each handle and strap in handles so its carrying use can be read. Fill in belt_width and "
+         "scarf_width when known. For headwear and gloves, record structure and warmth, with brim for headwear. "
+         "For jewellery, include chain_length in shop_measurements when stated, the worn drop in drop, and the "
+         "fastening type in fastening.means.",
          "- Use a listed code when it fits. If no code fits, use your own words for the value or part of a value. "
          "Use numbers for measurements and the listed steps for the warmth and dressiness ranges. "
          "Apply the colour register as specified in its field card.",
