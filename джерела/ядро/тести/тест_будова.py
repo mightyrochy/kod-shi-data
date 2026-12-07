@@ -6,6 +6,7 @@
 """
 import ast
 import os
+import re
 import unittest
 
 from ядро import поняття
@@ -84,6 +85,73 @@ class Будова(unittest.TestCase):
         for схема, мм in читачі.items():
             with self.subTest(схема=схема):
                 self.assertEqual(len(мм), 1, f"{схема} читають {sorted(мм)}")
+
+
+
+_КОД_КОРПУСУ = re.compile(r"^K-[A-Z]{3}-\d{2}$")
+
+
+class МісцеПравил(unittest.TestCase):
+    """Місце правил про одну річ (`ядро/правила_речі`): частина знань — файл теки, і її правило діє в пулі й у суді
+    однієї речі без правки `під_день`, пулу чи суду (наряд Суд-наново, частина А; Добір-наново, «Будова», п.1)."""
+
+    def test_осі_дня_це_показ_її_відмови_й_правила_частин(self):
+        from ядро import під_день, правила_речі
+
+        self.assertEqual(під_день.ОСІ[:2], (("показ", під_день._показ), ("її_відмова", під_день._відмови)))
+        self.assertEqual(під_день.ОСІ[2:], правила_речі.ПРАВИЛА)
+        коди = [код for код, _ in правила_речі.ПРАВИЛА]
+        self.assertEqual(len(коди), len(set(коди)), "код правила — в одній частині")
+        self.assertEqual([к for к in коди if not _КОД_КОРПУСУ.match(к)], [])
+        self.assertEqual(коди[-1], під_день.РОЗШИРНА, "розширна вісь ошатності — остання")
+
+    def test_суд_однієї_речі_судить_правила_дня_тим_самим_місцем(self):
+        from ядро import знання, правила_речі
+
+        self.assertLessEqual(знання.ПРАВИЛА_ДНЯ, {к for к, _ in правила_речі.ПРАВИЛА})
+
+    def test_файл_частини_додає_правило_умову_й_факти_дня(self):
+        """Нова частина — лише файл: читання теки бере її правила за `ЧЕРГА`, її умови й факти дня."""
+        import sys
+        import tempfile
+        import textwrap
+        from pathlib import Path
+        from unittest import mock
+
+        from ядро import правила_речі
+
+        with tempfile.TemporaryDirectory() as тека:
+            Path(тека, "проба_частини.py").write_text(textwrap.dedent('''
+                from ядро.правила_речі.основа import НЕ, ТАК
+
+                ЧЕРГА = 20
+                УМОВИ = {"probe_condition": "probe_advice"}
+
+
+                def факти_дня(ситуація, профіль, прогін):
+                    return {"зріст": (профіль or {}).get("зріст")}
+
+
+                def _сумка(річ, д):
+                    if річ.слот != "сумка":
+                        return None
+                    return (НЕ, "probe_bag") if д.частини["проба_частини"]["зріст"] else (ТАК, "probe_condition")
+
+
+                ПРАВИЛА = (("K-TST-01", _сумка),)
+                '''), encoding="utf-8")
+            with mock.patch.object(правила_речі, "__path__", [*правила_речі.__path__, тека]):
+                try:
+                    частини = правила_речі._частини()
+                finally:
+                    sys.modules.pop("ядро.правила_речі.проба_частини", None)
+        self.assertEqual(list(частини), ["погода", "проба_частини", "ошатність"])
+        проба = частини["проба_частини"]
+        self.assertEqual(проба.ПРАВИЛА[0][0], "K-TST-01")
+        with mock.patch.dict(правила_речі.ЧАСТИНИ, {"проба_частини": проба}):
+            факти = правила_речі.факти_дня(None, {"зріст": 170})
+        self.assertEqual(факти["проба_частини"], {"зріст": 170})
+        self.assertEqual(проба.УМОВИ, {"probe_condition": "probe_advice"})
 
 
 if __name__ == "__main__":
