@@ -11,9 +11,9 @@ the ankle bone and leaves it bare») — висота лише foot; ankle_boots
 than the low calf») — ankle чи low_calf; boots («shaft above the low calf») — від mid_calf. Суперечність — коли кожен
 кандидат `shoe_height` поза дозволеним (певне значення чи «не певний» цілком поза ним). Кросівки, сандалі, кеди й
 в'єтнамки висоти в означенні не мають — не міряються.
-Класи Б і В (слова опису моделі, лише для виміру): лофери, чий опис каже «court shoe» чи «pump» без «loafer»; ботильйони,
-чий опис каже «knee-high», «tall boot» чи «over-the-knee» без «ankle boot»; довжина `floor` одягу, чий опис каже
-«midi», «midaxi», «mid-calf» чи «knee» без «floor» і «maxi».
+Класи Б і В (слова опису моделі, лише для виміру): лофери, чий опис каже «court shoe» чи «pump» без «loafer»;
+ботильйони, чий опис каже «knee-high», «tall boot» чи «over-the-knee» без «ankle boot»; довжина `floor` одягу, чий опис
+каже «midi», «midaxi», «mid-calf» чи «knee» без «floor» і «maxi».
 """
 import json
 import re
@@ -77,7 +77,8 @@ def main():
     підсумок = {
         "записів": len(записи), "взуття": узуття, "клас А (вид проти висоти) усього": а,
         "класи": dict(sorted(клас.items())), "дата запису суперечних": dict(sorted(проходи.items())),
-        "дошка": {н: {"ід": ід, "класи": класи(записи[ід]) if ід in записи else "нема запису"} for н, ід in ВІДМА.items()},
+        "дошка": {н: {"ід": ід, "класи": класи(записи[ід]) if ід in записи else "нема запису"}
+                  for н, ід in ВІДМА.items()},
         "ід": {к: sorted(в) for к, в in sorted(ріди.items())},
     }
     вихід.write_text(json.dumps(підсумок, ensure_ascii=False, indent=1), encoding="utf-8")
