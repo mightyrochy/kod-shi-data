@@ -1,0 +1,25 @@
+── ПРОМПТ (2316 симв.) ──
+{"task": {"role": "You are a personal stylist. Put together one outfit for her case.", "rules": ["Items one per line, garments first, then shoes and accessories: what it is, cut, length, color with its hex code, fabric.", "An outer layer only when the weather needs it; in the warm or hot band there is none.", "Last, why this outfit works, in 3–4 sentences."], "limits": ["Do not name lightness numbers, body measurements or height in numbers, or body-type labels, and do not say you had limits.", "The answer is plain text laid out as the rules say, not JSON."], "language": "English", "answer": "OUTFIT_TEXT", "input": ["\"case\" — her case: the occasion, where and when, the weather, the dress code, her wishes and refusals — as codes, her own words as quotes; do not take an item that goes against her refusals or her words", "\"goal_zones\" — the body zones she wants to draw the eye away from, with any goal; keep these zones quiet; the rest of the look follows goal"]}, "case": {"her_day_in_words": "She is going to work at the office. She walks there, about 20 minutes. It is minus eight outside. It is snowing.", "goal": "unknown", "goal_priorities": "unknown", "goal_zones": "unknown", "intent": [], "wishes": "unknown", "refusals": "unknown", "jewelry": "unknown", "makeup": "unknown", "palette_scheme": "unknown", "named_items": [], "day": {"occasion": {"value": "work", "source": "її_слова"}, "role": {"value": "worker", "source": "вивела"}, "month": "unknown", "weekday": "unknown", "weather_band": {"value": "frost", "source": "її_слова"}, "wind_band": "unknown", "precipitation": {"value": "snow", "source": "її_слова"}, "formality": {"value": [5, 6], "source": "вивела"}, "movement": {"value": "walk", "source": "вивела"}, "walk_min": {"value": 20, "source": "її_слова"}, "surface": "unknown", "duration_hours": "unknown", "season": {"value": "winter", "source": "дата"}, "formality_range": {"value": [5, 6], "source": "код", "from": ["formality"]}, "light": "unknown", "salt": {"value": true, "source": "код", "from": ["weather_band", "precipitation"]}, "dress_code": "unknown", "stages": [{"place": "office", "outdoors": false, "part_of_day": "unknown", "source": "її_слова"}], "place": "office", "unknown": ["month", "weekday", "wind_band", "surface", "duration_hours", "light", "dress_code"]}}}
+
+── ВІДПОВІДЬ (1540 симв., 7.5 с, HTTP 200) ──
+Fine-knit merino turtleneck sweater, hip-skimming, long sleeves, deep burgundy #6D1F2F, merino wool
+
+Tailored straight-leg trousers, full length to the ankle, charcoal grey #3C3F44, wool-blend twill with a thermal lining
+
+Thin thermal base layer top, close-fitting, long sleeves, warm ivory #EDE6D6, merino-silk blend (worn under the sweater)
+
+Insulated knee-length coat, slightly tapered, hooded, dark navy #1F2A44, water-repellent wool-blend outer with a down-feather fill
+
+Waterproof ankle boots, lug sole for traction on snow and salt, round toe, black #1A1A1A, treated leather with a warm fleece lining
+
+Tall wool socks, over-the-calf, heather grey #8C8C8C, merino wool blend
+
+Knit beanie, snug fit, charcoal #4A4D52, wool with a fleece band
+
+Long scarf, wrapped twice at the neck, mustard #C99A2E, soft lambswool
+
+Lined gloves, wrist length, black #1A1A1A, leather with a cashmere lining
+
+Structured tote bag, medium size, with a zip top to keep snow out, dark brown #4A3326, grained leather
+
+This outfit suits a snowy, minus-eight walk to the office and still looks polished once the coat comes off. The warm layers, with the thermal base, merino sweater and lined trousers, keep the 20-minute walk comfortable, while the water-repellent coat, grippy boots and tall socks handle snow and salt. The deep burgundy, charcoal and navy palette reads professional for a business-casual office, and the mustard scarf adds a bright note near the face. Everything is simple and tailored, so you can step straight from the street to your desk.
