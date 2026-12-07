@@ -107,7 +107,7 @@ class БезМісця(unittest.TestCase):
         self.assertEqual((р["місце"], р["джерело_місця"]), ("взуття", "код"))
         за_місцем = запис.записати("взуття", "Черевики челсі", ("a.jpg",), lambda с, к, ф: ВІДПОВІДЬ_ЧЕРЕВИКИ)
         self.assertEqual(р["код"], за_місцем["код"])
-        self.assertNotIn("sleeve_length", р["код"])
+        self.assertEqual(р["код"]["sleeve_length"], "wrist")
 
     def test_вид_двох_місць_не_певний_а_без_виду_невідомо(self):
         for код, місце in (({"kind": "chain"}, {НЕ_ПЕВНИЙ: ["кольє", "браслет"]}),
@@ -120,15 +120,14 @@ class БезМісця(unittest.TestCase):
                 self.assertEqual((р["місце"], р["джерело_місця"]), (місце, "код"))
 
     def test_без_виду_лишаються_поля_всіх_місць(self):
-        """Рецензія Codex #5416: виду в відповіді нема — місце «невідомо», але матеріал і колір від виду не залежать:
-        запис їх не губить, а поле одного місця (форма каблука) відкидає зі збоєм."""
+        """Невідоме місце не заважає зберегти поля, заповнені моделлю."""
         код = {"kind": "unknown", "material": "leather", "colour": {"shade": "black"}, "heel_shape": "stiletto"}
         р = запис.записати(None, "Річ", ("a.jpg",), lambda с, к, ф: json.dumps({"code": код}))
         self.assertEqual(р["місце"], НЕВІДОМО)
         self.assertEqual(р["код"]["material"], "leather")
         self.assertIn("colour", р["код"])
-        self.assertNotIn("heel_shape", р["код"])
-        self.assertIn(f"heel_shape: поле не для місця {НЕВІДОМО}", р["збої"])
+        self.assertEqual(р["код"]["heel_shape"], "stiletto")
+        self.assertEqual(р["збої"], [])
 
 
 class Розбір(unittest.TestCase):
@@ -136,16 +135,16 @@ class Розбір(unittest.TestCase):
         текст = ВІДПОВІДЬ_ЧЕРЕВИКИ
         self.assertEqual(запис.розібрати(f"```json\n{текст}\n```", "взуття"), запис.розібрати(текст, "взуття"))
 
-    def test_значення_поза_переліком_у_запис_не_входить(self):
+    def test_слово_поза_переліком_лишається_в_записі(self):
         р = запис.розібрати(ВІДПОВІДЬ_БИТА, "взуття")
-        self.assertEqual(р["код"], {"kind": НЕВІДОМО, "tread": НЕВІДОМО, "dressiness": НЕВІДОМО, "heel_cm": НЕВІДОМО})
-        self.assertEqual(sorted(з.split(":")[0] for з in р["збої"]), ["dressiness", "heel_cm", "kind", "tread"])
+        self.assertEqual(р["код"], {"kind": "moon_boots", "tread": "deep", "dressiness": НЕВІДОМО, "heel_cm": НЕВІДОМО})
+        self.assertEqual(sorted(з.split(":")[0] for з in р["збої"]), ["dressiness", "heel_cm"])
 
-    def test_поле_не_для_місця_й_виведене_відкинуто_зі_збоєм(self):
+    def test_поле_іншого_місця_зберігається_а_виведене_відкинуто(self):
         р = запис.розібрати(ВІДПОВІДЬ_ЧЕРЕВИКИ, "взуття")
-        self.assertNotIn("sleeve_length", р["код"])
+        self.assertEqual(р["код"]["sleeve_length"], "wrist")
         self.assertNotIn("nickname", р["код"])
-        self.assertEqual(sorted(з.split(":")[0] for з in р["збої"]), ["nickname", "sleeve_length"])
+        self.assertEqual([з.split(":")[0] for з in р["збої"]], ["nickname"])
 
     def test_стани_діапазони_й_джерела(self):
         р = запис.розібрати(ВІДПОВІДЬ_ЧЕРЕВИКИ, "взуття")
@@ -242,11 +241,22 @@ class ЧитанняВРіч(unittest.TestCase):
         self.assertEqual(р_.код["nickname"], Факт("chelsea", "код", з_чого=("kind",)))
         self.assertEqual(р_.код["toe_shape"], Факт(НЕ_ПЕВНИЙ, "фото", межі=("round", "almond")))
         self.assertEqual(р_.поля["колір"].значення["color"], "black")
+        self.assertEqual(р["код"]["sleeve_length"], "wrist")
+        self.assertNotIn("sleeve_length", р_.код)
         self.assertEqual(р_.збої, ())
 
     def test_збережене_значення_поза_переліком_не_доходить_до_речі(self):
-        битий = {"місце": "взуття", "код": {"kind": "ankle_boots", "tread": "deep", "colour": ["not_a_shade"]}}
-        р_ = річ.читати(dict(self.РЯДОК, мітки_речі=битий))
+        деталі = [{"what": "pleats"}, {"what": "laser-cut perforations"}]
+        відповідь = json.dumps({"code": {"kind": "ankle_boots", "tread": "deep", "details": деталі}})
+        р = запис.записати("взуття", "Черевики", ("a.jpg",), lambda *_: відповідь)
+        self.assertEqual(р["код"]["tread"], "deep")
+        self.assertEqual(р["код"]["details"], деталі)
+        нова = річ.читати(dict(self.РЯДОК, мітки_речі=р))
+        self.assertNotIn("tread", нова.код)
+        self.assertEqual(нова.код["details"], Факт([{"what": "pleats"}], "фото"))
+        self.assertEqual(нова.збої, ())
+        архівний = {"місце": р["місце"], "код": {"kind": "ankle_boots", "tread": "deep", "colour": ["not_a_shade"]}}
+        р_ = річ.читати(dict(self.РЯДОК, мітки_речі=архівний))
         self.assertNotIn("tread", р_.код)
         self.assertNotIn("colour", р_.код)
         self.assertEqual(sorted(з.поле for з in р_.збої), ["мітки_речі.код.colour", "мітки_речі.код.tread"])
