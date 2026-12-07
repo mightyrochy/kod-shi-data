@@ -192,6 +192,15 @@ def підказка():
          "- Assess warmth and dressiness for each part of a set as well as for the set. For dresses, distinguish "
          "polished daytime wear, evening wear and beachwear using the dressiness scale and the purpose field. "
          "For every shoe with a shaft, read shoe_height from the upper edge against the leg at its worn position.",
+         "- Record all stated fibres and percentages separately for the shell and lining in fiber. Fill in shine "
+         "and surface from the visible finish, using close and overall views when available.",
+         "- In shop_measurements, keep garment length, model_height and model_size as separate measurements. "
+         "For shoes, include each stated measurement with its reference points and method. Use toe_shape, "
+         "heel_back, vamp and shoe_straps to record how much of the foot is exposed.",
+         "- Describe each handle and strap in handles so its carrying use can be read. Fill in belt_width and "
+         "scarf_width when known. For headwear and gloves, record structure and warmth, with brim for headwear. "
+         "For jewellery, include chain_length in shop_measurements when stated, the worn drop in drop, and the "
+         "fastening type in fastening.means.",
          "- Use a listed code when it fits. If no code fits, use your own words for the value or part of a value. "
          "Use numbers for measurements and the listed steps for the warmth and dressiness ranges. "
          "Apply the colour register as specified in its field card.",
