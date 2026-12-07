@@ -29,19 +29,13 @@ with Path(__file__).with_name("дані").joinpath("мітки_речі.json").o
 
 
 def _означення_ошатності(ознаки):
-    """Означення щаблів ошатності запису (дошка 17712; паспорт `Річ-запис-речі`, п.28: щабель речі й щабель нагоди —
-    одна драбина з одним означенням). Одяг щабля за гілками й те, що вибиває з нього, — з драбини нагод
-    (`формальність.ДРАБИНА`, зміст — корпус, тема 5 §1.1–1.2); у `мітки_речі.json` — лише ознаки самої речі (тканина,
-    блиск, оздоблення), без назв одягу: інакше запис і нагода ставили ту саму сукню на різні щаблі."""
+    """Спільні норми щаблів нагоди й ознаки тканини, крою та оздоби без речей-прикладів (паспорт, пп.17 і 28)."""
     from формальність import ДРАБИНА
 
     означення = {}
     for щ in ДРАБИНА:
-        одяг = "; ".join(f"{г['гілка']} — {г['одяг']}" if г["гілка"] else г["одяг"] for г in щ["гілки"])
-        частини = [одяг, f"On the item: {ознаки[щ['код']]}"]
-        if щ["вибиває"]:
-            частини.append(f"Not on this step: {щ['вибиває']}")
-        означення[щ["код"]] = ". ".join(частини)
+        норми = "; ".join(f"{г['гілка']} — {г['норма']}" if г["гілка"] else г["норма"] for г in щ["гілки"])
+        означення[щ["код"]] = f"Occasion standard: {норми}. Item cues: {ознаки[щ['код']]}"
     return означення
 
 
@@ -136,7 +130,9 @@ def _картка_поля(поле):
     о = ПОЛЯ[поле]
     сп = о["значення"]
     форма = "several" if о["кратність"] == "кілька" else "one"
-    if сп.get("від_до"):
+    if поле == "dressiness":
+        форма = 'range "from–to" on the scale below'
+    elif сп.get("від_до"):
         форма = "range \"from–to\" on the scale below, or one step"
     elif "шкала" in сп:
         форма += " step of the scale below, \"from–to\" when it falls between two"
@@ -189,8 +185,7 @@ def підказка():
          "and leave size unknown when the shop gives none.",
          "- For a set, include every part explicitly sold together in the shop listing, even if hidden under another "
          "part in the photos. Do not include items used only for styling.",
-         "- Assess warmth and dressiness for each part of a set as well as for the set. For dresses, distinguish "
-         "polished daytime wear, evening wear and beachwear using the dressiness scale and the purpose field. "
+         "- Assess warmth, dressiness and dressiness_basis for each part of a set as well as for the set. "
          "For every shoe with a shaft, read shoe_height from the upper edge against the leg at its worn position.",
          "- Record all stated fibres and percentages separately for the shell and lining in fiber. Fill in shine "
          "and surface from the visible finish, using close and overall views when available.",
@@ -210,9 +205,8 @@ def підказка():
          '"unknown". Use "none" only if the shop explicitly states absence or the relevant area is visible and the '
          'feature is absent. An obscured, out-of-frame or indistinct area with no explicit shop statement is "unknown".',
          '- Use the same value format for "shop_says" as for that field (colour — a shade list).',
-         "- A field of kind \"several\" takes a list; a range field takes \"from–to\" with codes of its scale "
-         "as one string (\"everyday–neat\") or one code; one code only when the signs fit that step alone — signs of two "
-         "neighbouring steps give the range, not one guess.",
+         "- A field of kind \"several\" takes a list. Use the range format in each field card. For warmth, use one code "
+         "when the signs fit that step alone, or a \"from–to\" range when they fit two neighbouring steps.",
          '- Fill in every field for every item. Use "none" for a feature the item lacks or a property that does not '
          'apply, and "unknown" when the information is missing. Write "none" for an empty list.',
          f'- "description": {в["опис_en"]}',

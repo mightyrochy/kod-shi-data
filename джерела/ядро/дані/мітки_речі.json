@@ -564,7 +564,7 @@
     "фото",
     "крамниця"
    ],
-   "означення": "Explain what makes the item dressy or casual, addressing fabric, cut and embellishment separately when each is known.",
+   "означення": "Explain what supports the lower and upper bounds of dressiness. Record the evidence from fabric, cut and embellishment separately when each is known.",
    "значення": {
     "текст": true
    }
@@ -4667,7 +4667,7 @@
     "фото",
     "крамниця"
    ],
-   "означення": "A \"from–to\" range on the dressiness scale, read from the photo and the shop's words by the step signs on the scale; one step when the signs leave no choice, two or more neighbours when the item is on a border. Each step names first the outfit that occasions of this step ask for (the occasion ladder), then signs on the item itself; an item that belongs to the outfits of two or more steps takes their range.",
+   "означення": "Find the least dressy and most dressy outfits in which this item would be appropriate, using the photo, the shop's words and the occasion standards below. Use as many rungs as the item can be worn in. Give the lowest and highest fitting rungs as one string with the codes joined by an en dash. If the item fits only one rung, use its code for both bounds. Explain the evidence in dressiness_basis.",
    "значення": {
     "шкала": "ошатність",
     "коди": [
@@ -4680,13 +4680,13 @@
      "ceremonial"
     ],
     "межі": {
-     "home": "soft jersey, pyjamas, a robe, made for rest or for sport; not for going out",
-     "everyday": "a hoodie, a knitted sweater, sporty cut; no shine and no evening sign",
-     "neat": "clean cut line, fine knit, does not crease, no sporty signs",
-     "smart": "refined cut, silky or deep fabric, neat embellishment",
-     "formal": "a noble fabric (silk, satin, velvet, tweed), minimal daytime signs",
-     "very_smart": "shine or luxurious fabric, embellishment (sequins, bead embroidery), thin heels, an evening bag",
-     "ceremonial": "a train, a corset, precious fabric or embellishment over the whole item; for a ceremony"
+     "home": "Soft, relaxed construction for rest or functional construction for sport.",
+     "everyday": "Practical matte fabric, easy construction or a sporty cut, with little decorative emphasis.",
+     "neat": "Clean lines, fine or smooth fabric and a tidy finish, with little sporting emphasis.",
+     "smart": "Refined cut, fabric with visual depth or soft lustre, and restrained, deliberate embellishment.",
+     "formal": "Refined fabric, precise structure and a controlled finish suited to a strict dress standard.",
+     "very_smart": "Pronounced lustre, rich texture or elaborate embellishment suited to a formal evening standard.",
+     "ceremonial": "Exceptional fabric, highly deliberate construction or extensive embellishment suited to the strictest protocol."
     },
     "від_до": true
    },

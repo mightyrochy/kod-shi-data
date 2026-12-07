@@ -35,10 +35,33 @@ class ЗапитЗапису(unittest.TestCase):
         поля = re.findall(r"^### ([a-z_]+) \(", системний, re.M)
         self.assertEqual(поля[:len(початкові)], list(початкові))
         self.assertIn("where the top edge of the shaft sits on the leg", системний)
-        self.assertIn("a cocktail dress", системний)
+        self.assertIn("the least dressy and most dressy outfits", системний)
+        self.assertNotIn("a cocktail dress", системний)
         self.assertIn("~1–3 cm", системний)
         очікуваний = {**код, "water_resistance": прохід.З.НЕВІДОМО}
         self.assertEqual({п: запис["код"][п] for п in код}, очікуваний)
+        self.assertEqual(запис["збої"], [])
+
+    def test_ошатність_записує_широкий_проміжок_і_його_підставу(self):
+        """Картка просить обидва краї й свідчення, а запис приймає їх для речі та частин."""
+        основа = "Matte fabric, a clean cut, restrained embroidery."
+        частини = [{"kind": "shirt", "dressiness": "everyday–formal", "dressiness_basis": основа},
+                   {"kind": "trousers", "dressiness": "neat–neat", "dressiness_basis": "A clean line and no embellishment."}]
+        код = {"kind": "set", "dressiness": "everyday–formal", "dressiness_basis": основа, "parts": частини}
+        підказки = []
+
+        def модель(системний, текст, фото):
+            підказки.append(системний)
+            return json.dumps({"code": код})
+
+        запис = прохід.З.записати(None, "Комплект", (b"jpeg",), модель)
+        підказка, = підказки
+        self.assertIn("Use as many rungs as the item can be worn in", підказка)
+        self.assertIn("fabric, cut and embellishment", підказка)
+        self.assertNotIn("two neighbouring steps give the range", підказка)
+        self.assertEqual((запис["код"]["dressiness"], запис["код"]["dressiness_basis"]), ("everyday–formal", основа))
+        self.assertEqual([(ч["dressiness"], ч["dressiness_basis"]) for ч in запис["код"]["parts"]],
+                         [("everyday–formal", основа), ("neat", "A clean line and no embellishment.")])
         self.assertEqual(запис["збої"], [])
 
     def test_одна_повна_картка_попри_розділ_каталогу(self):
