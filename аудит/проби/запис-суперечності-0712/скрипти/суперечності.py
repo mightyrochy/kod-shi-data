@@ -9,8 +9,9 @@
 Клас А (код рахує з означень): низькі види (shoes, loafers, moccasins, lace_ups, mules, clogs: «the upper ends below
 the ankle bone and leaves it bare») — висота лише foot; ankle_boots («reaches or covers the ankle bone, shaft no higher
 than the low calf») — ankle чи low_calf; boots («shaft above the low calf») — від mid_calf. Суперечність — коли кожен
-кандидат `shoe_height` поза дозволеним (певне значення чи «не певний» цілком поза ним). Кросівки, сандалі, кеди й
-в'єтнамки висоти в означенні не мають — не міряються.
+кандидат `shoe_height` поза дозволеним (певне значення, діапазон шкали «від–до», розгорнутий за шкалою `тіло`, чи
+«не певний» цілком поза ним); вид «не певний» — дозволене кожним його кандидатом разом, а кандидат без висоти в означенні
+(кросівки, сандалі, кеди, в'єтнамки) запис не міряє.
 Класи Б і В (слова опису моделі, лише для виміру): лофери, чий опис каже «court shoe» чи «pump» без «loafer»;
 ботильйони, чий опис каже «knee-high», «tall boot» чи «over-the-knee» без «ankle boot»; довжина `floor` одягу, чий опис
 каже «midi», «midaxi», «mid-calf» чи «knee» без «floor» і «maxi».
@@ -38,14 +39,26 @@ def кандидати(в):
     return [в] if isinstance(в, str) else []
 
 
+def висоти(значення):
+    """Висоти халяви запису: кожен кандидат, діапазон «від–до» — усі щаблі шкали `тіло` між його краями."""
+    from ядро.запис import ШКАЛИ, межі_шкали
+    шкала, вихід = ШКАЛИ["тіло"], []
+    for к in кандидати(значення):
+        межі = sorted(межі_шкали("тіло", к) or ())  # «від–до» будь-якого порядку
+        вихід += шкала[межі[0]:межі[1] + 1] if межі else []
+    return [к for к in dict.fromkeys(вихід) if к in ВИСОТИ]
+
+
 def класи(запис):
     код, опис = запис.get("код") or {}, запис.get("опис") or ""
     вид, місце = код.get("kind"), запис.get("місце")
+    види = кандидати(вид)
     знайдено = []
-    if місце == "взуття" and вид in ДОЗВОЛЕНО:
-        висоти = [к for к in кандидати(код.get("shoe_height")) if к in ВИСОТИ]
-        if висоти and all(к not in ДОЗВОЛЕНО[вид] for к in висоти):
-            знайдено.append(f"А: {вид} при висоті {'/'.join(висоти)}")
+    if місце == "взуття" and види and all(в in ДОЗВОЛЕНО for в in види):
+        дозволено = set().union(*(ДОЗВОЛЕНО[в] for в in види))
+        висоти_халяви = висоти(код.get("shoe_height"))
+        if висоти_халяви and all(к not in дозволено for к in висоти_халяви):
+            знайдено.append(f"А: {'/'.join(види)} при висоті {'/'.join(висоти_халяви)}")
     if вид == "loafers" and re.search(r"court shoe|\bpumps?\b", опис, re.I) and not re.search(r"loafer", опис, re.I):
         знайдено.append("Б: loafers, опис — court shoes / pumps")
     if вид == "ankle_boots" and re.search(r"knee[- ]high|tall boot|over[- ]the[- ]knee", опис, re.I) \
