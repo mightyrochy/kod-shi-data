@@ -135,7 +135,9 @@ def зібрати(образ, вирок, опис, пул, фото_були, 
                 невідоме.append({"код": "item_property_unknown", "річ": річ.ід, "поле": поле})
     речі.extend(образ.додатки or ())
     іди = {р["н"]: р["ід"] for р in речі}
-    ціни = [р.get("ціна") for р in речі if not р.get("власна")]
+    # «Разом» — ціни речей крамниць: її річ і названа стилісткою річ, якої в каталозі нема (`без_каталогу`), ціни не
+    # мають (дошка 17717)
+    ціни = [р.get("ціна") for р in речі if not (р.get("власна") or р.get("без_каталогу"))]
     разом = sum(ціни) if all(isinstance(ц, (float, int)) and not isinstance(ц, bool) for ц in ціни) else НЕВІДОМО
     if без_фото and not фото_були and not збій_опису:
         невідоме.append({"код": "description_written_without_photos"} if без_фото == "not_delivered"
