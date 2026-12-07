@@ -63,6 +63,19 @@ class ОшатністьОбразу(unittest.TestCase):
         self.assertEqual(іди, ("а", "б", "в"))
         self.assertEqual(величини.ошатність(речі, _день()).розрив, 3)
 
+    def test_граничні_проміжки_менеджера_0712(self):
+        # Лист менеджера 07.12 10:26: 1–3, 2–4 і 4–6 за шкалою 1–10 — на драбині home–everyday, home–everyday і
+        # everyday–neat: спільний щабель everyday, розриву й заяви нема; 1–1 і 7–7 — home і smart: розрив три щаблі
+        # (на 1–10 — шість), заява про обидві речі.
+        речі = [_річ("а", "верх", "home–everyday"), _річ("б", "низ", "home–everyday"),
+                _річ("в", "взуття", "everyday–neat")]
+        о = величини.ошатність(речі, _день("everyday"))
+        self.assertEqual((о.рівень, о.розрив), ((1, 1), 0))
+        self.assertEqual(_заяви(речі, "everyday"), {})
+        речі = [_річ("а", "низ", "home"), _річ("б", "верх", "smart")]
+        self.assertEqual(величини.ошатність(речі, _день()).розрив, 3)
+        self.assertEqual(_заяви(речі, None)["outfit_dressiness_gap"], ({"lower": "home", "upper": "smart"}, ("а", "б")))
+
     def test_рівень_вище_нагоди(self):
         речі = [_річ("а", "сукня", "formal–very_smart"), _річ("б", "взуття", "smart–very_smart")]
         факти, іди = _заяви(речі, "everyday")["outfit_dressiness_off_occasion"]
