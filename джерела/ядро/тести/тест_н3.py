@@ -357,7 +357,7 @@ class ДоповненняПісляРемонту(TestCase):
                 склади = {о["id"]: о for о in тіло["verdict"]}
                 self.assertIn("o1", склади, "Після ремонту образ із названими речами має дійти до вибору.")
                 self.assertEqual({р["name"]: р["source"] for р in склади["o1"]["additions"]},
-                                 {"щільні колготи": "own", "Білі літні рукавички": "catalogue"})
+                                 {"щільні колготи": "not_in_catalogue", "Білі літні рукавички": "catalogue"})
                 дані["chosen"] = "o1"
             else:
                 названі = {ф["source"]: н for н, ф in тіло["facts"].items() if ф.get("addition")}
@@ -365,11 +365,12 @@ class ДоповненняПісляРемонту(TestCase):
                 self.assertEqual({к: товар.get(к) for к in ("label", "item_type", "colour", "fabric", "warmth")},
                                  {"label": "Білі літні рукавички", "item_type": "рукавички",
                                   "colour": "білий", "fabric": "бавовна", "warmth": "літо"})
-                своє = тіло["facts"][названі["own"]]
+                # колготи без варіантів каталогу — названа стилісткою річ, а не її (дошка 17717)
+                своє = тіло["facts"][названі["not_in_catalogue"]]
                 self.assertEqual(своє["label"], "щільні колготи")
                 self.assertTrue({"colour", "fabric", "warmth"}.isdisjoint(своє))
                 порада = {"about": list(названі.values()),
-                          "says": f"Вдягни щільні колготи ({названі['own']}) з білими літніми рукавичками ({названі['catalogue']})."}
+                          "says": f"Вдягни щільні колготи ({названі['not_in_catalogue']}) з білими літніми рукавичками ({названі['catalogue']})."}
                 дані = {"text": [порада], "advice": [порада], "names": {}}
             return {"текст": json.dumps(дані, ensure_ascii=False)}
 
@@ -378,8 +379,9 @@ class ДоповненняПісляРемонту(TestCase):
         вихід, журнал = обвязка.прогнати(протокол, вхід, відповідь)
         self.assertEqual(sum(з["вид"] == "ремонт" and з["рука"] == 1 for з in журнал["запити"]), 1)
         картка, = (к for к in вихід["картки"] if к["рука"] == 1)
-        власна, = (р for р in картка["речі"] if р.get("власна"))
-        self.assertEqual((власна["назва"], власна["url"]), ("щільні колготи", None))
+        без_каталогу, = (р for р in картка["речі"] if р.get("без_каталогу"))
+        self.assertEqual((без_каталогу["назва"], без_каталогу["url"]), ("щільні колготи", None))
+        self.assertFalse(any(р.get("власна") for р in картка["речі"]))
         self.assertEqual(len(картка["речі"]), 4)
         self.assertIn("щільні колготи", картка["речення"]["advice"][0]["says"])
         self.assertIn("білими літніми рукавичками", картка["речення"]["advice"][0]["says"])
