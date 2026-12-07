@@ -2385,6 +2385,18 @@ def _опис_keep_by():
                                     "items, register — the genre's code)",
     "one_genre_quote_rest_her_base": "keep one genre quote, the rest from her own base, or break the genre "
                                      "with another register",
+    # ── ОШАТНІСТЬ СКЛАДЕНОГО ОБРАЗУ (`ядро/величини.py`; паспорт Річ-запис-речі, п.17) — рівень образу з проміжків
+    # його речей, щаблями драбини; у ядрі заміняють три коди старого рушія нижче ──
+    "outfit_dressiness_gap": "the outfit's items share no dressiness step, and their ranges lie more than two "
+                             "steps apart; the items named sit on either side of the gap (values: lower — the "
+                             "highest step the most casual item reaches; upper — the lowest step the dressiest "
+                             "item starts at). An item set apart on purpose is a "
+                             "deliberate high-low only as a single break, anchored by a repeated colour or an "
+                             "explicit focus, with everything else fitting well: declare it",
+    "outfit_dressiness_off_occasion": "the outfit's dressiness level, read from its items' ranges, lies wholly "
+                                      "below or above the occasion's steps; the items named lie wholly on that "
+                                      "side (values: direction — below or above; level — the outfit's steps from "
+                                      "and to; occasion — the occasion's steps from and to)",
     # ── ФОРМАЛЬНІСТЬ, ДРЕС-КОД, НАГОДА, ТРАУР (П-6: K-KOH-02/05/06/08/10, K-SHO-03, K-OCC-01) ──
     "formality_spread_over_limit": "the formality spread between the outfit's items is wider than the "
                                    "allowance; the outfit's items show their steps (values: "

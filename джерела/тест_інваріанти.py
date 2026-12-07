@@ -2987,9 +2987,9 @@ class Е2_ТекстКарткиЯдра(unittest.TestCase):
          "довжина й стан обрані ПО ТЕПЛУ, не по пропорції"),
         ("K-OUT-02", "long_item_on_short_height_ranked", {"height_cm": 154},
          "довга річ на зрості 154 см: довжина входить у ранг, а не у фільтр"),
-        ("K-KOH-05", "outfit_level_off_occasion",
-         {"direction": "below", "level": 4.5, "target": [5.0, 6.0], "risk_posture": "neutral"},
-         "рівень образу нижче за те, що просить сценарій"),
+        # ошатність образу — заявою `ядро/величини.py`, що замінила старе «рівень 4.5 при 5–6» (у ній щаблі словами)
+        ("K-KOH-01", "outfit_dressiness_off_occasion",
+         {"direction": "below", "level": ["everyday", "everyday"], "occasion": ["neat", "neat"]}, None),
         ("K-CRA-04", "item_holds_look_interest", {"slot": "shoes"}, None),
         ("K-ACC-13", "same_kind_accessories_duplicate", {"count": 2, "kind": "print_source"},
          "у образі 2 предмети одного роду («джерело принта»)"),
@@ -3012,13 +3012,15 @@ class Е2_ТекстКарткиЯдра(unittest.TestCase):
                                        for з in для for р in з["items"][:1]]
         return dict(відповідь, текст=json.dumps(дані, ensure_ascii=False))
 
-    # Знахідки суду рук 1–2 прогону пачки 07.12 (ж3_мороз, ж8_зима): код і значення із запитів вибору
+    # Знахідки суду рук 1–2 прогону пачки 07.12 (ж3_мороз, ж8_зима): код і значення із запитів вибору; ошатність
+    # образу — кодами `ядро/величини.py`, що замінили старі (рівень 4.5 і 7.0 при 5–6, розкид 3.0) з тими самими
+    # реченнями
     ЗНАХІДКИ_0712 = (
-        ("outfit_level_off_occasion", {"direction": "below", "level": 4.5, "risk_posture": "neutral",
-                                       "target": [5.0, 6.0]}),
-        ("outfit_level_off_occasion", {"direction": "above", "level": 7.0, "risk_posture": "neutral",
-                                       "target": [5.0, 6.0]}),
-        ("formality_spread_over_limit", {"limit": 2, "spread": 3.0}),
+        ("outfit_dressiness_off_occasion", {"direction": "below", "level": ["everyday", "everyday"],
+                                            "occasion": ["neat", "neat"]}),
+        ("outfit_dressiness_off_occasion", {"direction": "above", "level": ["smart", "smart"],
+                                            "occasion": ["neat", "neat"]}),
+        ("outfit_dressiness_gap", {"lower": "everyday", "upper": "formal"}),
         ("same_kind_accessories_duplicate", {"count": 2, "kind": "print_source"}),
         ("item_removable_no_metric_drops", {}),
         ("interest_sources_below_floor", {"count": 0, "floor": 1}),
@@ -3050,8 +3052,10 @@ class Е2_ТекстКарткиЯдра(unittest.TestCase):
             "образ спокійний: у ньому нема деталі, що притягує погляд",
             "ця річ додає образу цікавості: без неї він був би простішим"])
         # і решта переліку: жодне речення не виносить образові вироку мірою норми
-        усі = [с for с in СЛОВА_ЗНАХІДОК.values() if isinstance(с, str)]
-        усі += [в for с in СЛОВА_ЗНАХІДОК.values() if isinstance(с, tuple) for в in с[1].values()]
+        from ядро.величини import СЛОВА
+        словники = (*СЛОВА_ЗНАХІДОК.values(), *СЛОВА.values())
+        усі = [с for с in словники if isinstance(с, str)]
+        усі += [в for с in словники if isinstance(с, tuple) for в in с[1].values()]
         self.assertEqual([(с, м) for с in усі for м in вирок if м in с], [])
 
     def test_знахідка_суду_доходить_її_словами_або_ніяк(self):
@@ -3091,7 +3095,7 @@ class Е2_ТекстКарткиЯдра(unittest.TestCase):
                 self.assertNotIn(суть, текст)
         for слово in ("sweater", "T-shirt", "светр", "футболк", "154", "4.5", "31", "6.5"):
             self.assertNotIn(слово, текст)
-        self.assertIn("- outfit_level_off_occasion — %s." % ЗНАХІДКА, тіло["task"]["states"])
+        self.assertIn("- outfit_dressiness_off_occasion — %s." % ЗНАХІДКА, тіло["task"]["states"])
         запасні = " ".join(р["says"] for р in картка["речення"]["fallback"])
         self.assertIn(слова["outer_length_state_chosen_for_warmth"][1:], запасні)
         self.assertNotIn("layer test", запасні)
