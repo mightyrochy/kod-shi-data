@@ -225,6 +225,9 @@ class ПортретУШтатномуСуді(TestCase):
                     ("K-CRA-04", "item_removable_no_metric_drops", .05),
                     ("K-CRA-01", "no_third_piece_dressed_not_styled", .75),
                     ("K-SIL-09", "mono_object_silhouette", .5),
+                    # Серпень с5 без її погоди судить смуги літа (`під_день.смуга_речі`, дошка 17719): запис сукні про
+                    # погоду мовчить — суд, як і добір, каже це «утримано», з вагою 0
+                    ("K-WEA-07", "weather_unknown", 0),
                 ]
                 if дріт["рука"] == 2:
                     очікувані.append(("K-ACC-01", "loud_accessory_without_role", .75))
