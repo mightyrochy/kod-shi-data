@@ -16,7 +16,8 @@
   руки — до рукава-ковпачка, ноги — поділ до коліна, живіт — верх до лінії під грудьми), колір — відтінок запису з
   найбільшою часткою в певному вікні вжитку її слова (`verify.вікно_певне`; дуга — від `verify.ДРІЖ_AB`), а де вікна нема — сім'я
   модуля (`словник_кольору.КОД_СІМ_Ї_МОДУЛЯ`) серед значних сімей точки (`колір_тон.сім_ї_кольору`), великий принт —
-  складова `print` зі `scale` large."""
+  складова `print` зі `scale` large. Комплект — ще й кожна частина (`parts`) своїм місцем (`slot`) і полями, як окрема
+  річ; колір частини — її відтінок з найбільшою часткою (частки нема — перший)."""
 import json
 import sys
 from collections import Counter
@@ -64,8 +65,13 @@ def _значення(річ, поле, частина):
     ф = (річ.код or {}).get(поле)
     if ф is None or ф.значення == НЕВІДОМО:
         return []
-    в = ф.межі if ф.значення == НЕ_ПЕВНИЙ else ф.значення
+    return _сире(ф.межі if ф.значення == НЕ_ПЕВНИЙ else ф.значення, частина)
+
+
+def _сире(в, частина):
+    """Кандидати сирого значення коду (`{"не_певний": […]}` — кожен)."""
     в = list(в) if isinstance(в, (list, tuple)) else [в]
+    в = [к for x in в for к in (x[НЕ_ПЕВНИЙ] if isinstance(x, dict) and НЕ_ПЕВНИЙ in x else (x,))]
     if частина is not None:
         в = [с for x in в for с in (x if isinstance(x, (list, tuple)) else (x,))]
         в = [x.get(частина) for x in в if isinstance(x, dict)]
@@ -73,21 +79,34 @@ def _значення(річ, поле, частина):
     return [x for x in в if x not in (None, НЕВІДОМО)]
 
 
+def частини(річ):
+    """Частини комплекту (`parts`) — словники; «не певний» — частини кожного кандидата."""
+    return [ч for в in _значення(річ, "parts", None) for ч in (в if isinstance(в, (list, tuple)) else [в])
+            if isinstance(ч, dict)]
+
+
+def носії(річ):
+    """Річ і кожна частина комплекту — (місця, поле, частина → кандидати)."""
+    return [([річ.слот], lambda поле, частина: _значення(річ, поле, частина))] + [
+        (_сире(ч.get("slot"), None), lambda поле, частина, ч=ч: _сире(ч.get(поле), частина)) for ч in частини(річ)]
+
+
 def відкриває(річ, зона):
-    for місця, поле, частина, шкала, бік, межа in ЗОНИ.get(зона, ()):
-        if річ.слот not in місця:
-            continue
-        в = _значення(річ, поле, частина)
-        if бік == "коди":
-            if set(в) & set(межа):
+    for де, значення in носії(річ):
+        for місця, поле, частина, шкала, бік, межа in ЗОНИ.get(зона, ()):
+            if not set(де) & set(місця):
+                continue
+            в = значення(поле, частина)
+            if бік == "коди":
+                if set(в) & set(межа):
+                    return True
+                continue
+            м = межі_шкали(шкала, в) if в else None
+            if м is None:
+                continue
+            щабель = межі_шкали(шкала, межа)[0]
+            if (м[1] >= щабель) if бік == "від" else (м[0] <= щабель):
                 return True
-            continue
-        м = межі_шкали(шкала, в) if в else None
-        if м is None:
-            continue
-        щабель = межі_шкали(шкала, межа)[0]
-        if (м[1] >= щабель) if бік == "від" else (м[0] <= щабель):
-            return True
     return False
 
 
@@ -109,6 +128,16 @@ def колір(річ, код):
 
     if вікно is None and not сім_ї:
         return False
+    for ч in частини(річ):
+        к = ч.get("colour")
+        if isinstance(к, dict) and НЕ_ПЕВНИЙ in к:
+            основні = [x.get("shade") if isinstance(x, dict) else x for x in к[НЕ_ПЕВНИЙ]]
+        else:
+            пари = [(x.get("shade"), x.get("share", 1 if і == 0 else 0))
+                    for і, x in enumerate(к if isinstance(к, (list, tuple)) else []) if isinstance(x, dict)]
+            основні = [с for с, ч_ in пари if ч_ == max(ч_ for _, ч_ in пари)]
+        if any(точка(ВІДТІНКИ[с]["lab"]) for с in основні if с in ВІДТІНКИ):
+            return True
     ф = річ.поля["колір"]
     if isinstance(ф.значення, dict) and ф.значення.get("відтінки"):
         макс = max(ч for _, ч in ф.значення["відтінки"])
@@ -124,7 +153,7 @@ def колір(річ, код):
 
 
 def великий_принт(річ):
-    return "large" in _значення(річ, "print", "scale")
+    return any("large" in значення("print", "scale") for _, значення in носії(річ))
 
 
 def порушує(річ, відмови):
