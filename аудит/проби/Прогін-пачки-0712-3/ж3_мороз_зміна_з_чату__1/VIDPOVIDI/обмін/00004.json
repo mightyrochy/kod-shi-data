@@ -1,0 +1,28 @@
+{
+ "версія": 1,
+ "запит": {
+  "model": "claude-sonnet-5-5",
+  "max_tokens": 4000,
+  "messages": [
+   {
+    "role": "user",
+    "content": [
+     {
+      "type": "text",
+      "text": "{\"task\": {\"role\": \"You are a personal stylist. Put together one outfit for her case.\", \"rules\": [\"Items one per line, garments first, then shoes and accessories: what it is, cut, length, color with its hex code, fabric.\", \"An outer layer only when the weather needs it; in the warm or hot band there is none.\", \"Last, why this outfit works, in 3–4 sentences.\"], \"limits\": [\"Do not name lightness numbers, body measurements or height in numbers, or body-type labels, and do not say you had limits.\", \"The answer is plain text laid out as the rules say, not JSON.\"], \"language\": \"English\", \"answer\": \"OUTFIT_TEXT\", \"input\": [\"\\\"case\\\" — her case: the occasion, where and when, the weather, the dress code, her wishes and refusals — as codes, her own words as quotes; do not take an item that goes against her refusals or her words\", \"\\\"goal_zones\\\" — the body zones she wants to draw the eye away from, with any goal; keep these zones quiet; the rest of the look follows goal\", \"\\\"person\\\" — facts about her from her photo and measurements, without conclusions: colors in hex (one per measurement), sizes in cm\"]}, \"case\": {\"her_day_in_words\": \"She is dressing for a work day at the office. She walks to work for 20 minutes. It is minus eight degrees outside. It is snowing.\", \"goal\": \"unknown\", \"goal_priorities\": \"unknown\", \"goal_zones\": \"unknown\", \"intent\": [], \"wishes\": \"unknown\", \"refusals\": \"unknown\", \"jewelry\": \"unknown\", \"makeup\": \"unknown\", \"palette_scheme\": \"unknown\", \"named_items\": [], \"day\": {\"occasion\": {\"value\": \"work\", \"source\": \"її_слова\"}, \"role\": \"unknown\", \"month\": \"unknown\", \"weekday\": \"unknown\", \"weather_band\": {\"value\": \"frost\", \"source\": \"її_слова\"}, \"wind_band\": \"unknown\", \"precipitation\": {\"value\": \"snow\", \"source\": \"її_слова\"}, \"formality\": {\"value\": [5, 6], \"source\": \"вивела\"}, \"movement\": {\"value\": \"walk\", \"source\": \"вивела\"}, \"walk_min\": {\"value\": 20, \"source\": \"її_слова\"}, \"surface\": \"unknown\", \"duration_hours\": \"unknown\", \"season\": {\"value\": \"winter\", \"source\": \"дата\"}, \"formality_range\": {\"value\": [5, 6], \"source\": \"код\", \"from\": [\"formality\"]}, \"light\": \"unknown\", \"salt\": {\"value\": true, \"source\": \"код\", \"from\": [\"weather_band\", \"precipitation\"]}, \"dress_code\": \"unknown\", \"stages\": [{\"place\": \"office\", \"outdoors\": \"unknown\", \"part_of_day\": \"unknown\", \"source\": \"її_слова\"}], \"place\": \"office\", \"unknown\": [\"role\", \"month\", \"weekday\", \"wind_band\", \"surface\", \"duration_hours\", \"light\", \"dress_code\"]}}, \"person\": {\"skin_hex\": \"#caa38d\", \"hair_hex\": \"#221f1c\", \"eyes_hex\": \"#5d6088\", \"height_cm\": 168, \"girths_cm\": {\"shoulders\": 98, \"bust\": 92, \"waist\": 74, \"hips\": 99}}}"
+     }
+    ]
+   }
+  ],
+  "temperature": 1
+ },
+ "відповідь": {
+  "status": 200,
+  "contentType": "application/json",
+  "headers": {
+   "x-model": "claude:sonnet"
+  },
+  "body": "{\"content\":[{\"type\":\"text\",\"text\":\"Fine-gauge merino turtleneck sweater, slim regular cut, hip length, deep teal #2F5D62, soft merino wool\\nHigh-waisted tailored trousers, straight leg, full ankle length, charcoal #3A3D42, lined wool-blend flannel\\nThermal opaque tights under the trousers, ankle length, black #1A1A1A, merino-blend knit\\nKnee-high boots, waterproof, low block heel with deep rubber tread, knee length, dark chocolate #3E2C26, treated leather with a warm lining\\nLong single-breasted coat, tailored through the waist, mid-calf length, camel #B58B5E, dense wool-cashmere blend, worn over the sweater\\nWide scarf, oversized, soft drape, burgundy #6B2D3C, brushed wool\\nKnit beanie, close fit, fold-up cuff, charcoal #3A3D42, merino wool\\nLined gloves, wrist length, dark chocolate #3E2C26, leather with a fleece lining\\nTote bag, structured, shoulder-carry, dark chocolate #3E2C26, grained leather with a water-repellent finish\\n\\nThis outfit works because every layer is chosen for a twenty-minute walk through snow at minus eight: a merino base, lined trousers with thermal tights, a dense wool coat, and waterproof boots with real tread for slippery, salted pavements. The tailored trousers and fine-knit turtleneck keep the look polished enough for the office, and the boots can stay on or be swapped out at your desk. Deep teal beside warm camel and burgundy flatters your warm skin, dark hair and cool blue-violet eyes, so the color near your face looks rich rather than washed out. The tailored coat and straight trousers create one long, clean line from shoulder to boot, while the dark neutrals below and the leather accessories tie everything together.\"}],\"usage\":{\"input_tokens\":2259,\"output_tokens\":623},\"stop_reason\":\"end_turn\"}",
+  "секунд": 7.248
+ }
+}
