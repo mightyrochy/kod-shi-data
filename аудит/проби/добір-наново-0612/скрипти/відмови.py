@@ -67,6 +67,7 @@ def _значення(річ, поле, частина):
     в = ф.межі if ф.значення == НЕ_ПЕВНИЙ else ф.значення
     в = list(в) if isinstance(в, (list, tuple)) else [в]
     if частина is not None:
+        в = [с for x in в for с in (x if isinstance(x, (list, tuple)) else (x,))]
         в = [x.get(частина) for x in в if isinstance(x, dict)]
         в = [к for x in в for к in (x[НЕ_ПЕВНИЙ] if isinstance(x, dict) and НЕ_ПЕВНИЙ in x else (x,))]
     return [x for x in в if x not in (None, НЕВІДОМО)]
