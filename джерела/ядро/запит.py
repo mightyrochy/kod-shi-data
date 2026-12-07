@@ -52,6 +52,17 @@ _ПОРОЖНЄ_РЯДКА = ("unknown", {"code": "no_reason"}, {}, [])
 # собою відповідний слот у всіх образах, без альтернатив»).
 _ЇЇ_РЕЧІ = "Items in her_items are her own, and every outfit includes each of them as it is."
 _ЇЇ_РЕЧІ_СКЛАД = " Nothing else takes their places: build each outfit around them and list only the other items in items."
+# Її прохання виду (`Пул.бажані`): вид — серед required_kinds, але закриває його лише річ, якої вона просила; рядки, що
+# збігаються з її записом, несуть reason her_wish (`пул._за`, той самий збіг `під_день.збіг`).
+_ЇЇ_ПРОХАННЯ = ("She asked for each entry in her_wishes. Every outfit includes, for each entry, an item of its kind that "
+                "matches its record; such rows carry reason her_wish.")
+
+
+def _прохання(прохання):
+    """Її прохання виду (`Пул.бажані`, `Пул.потрібні`) для запиту: вид, її частковий запис і названа крамниця."""
+    return {"kind": прохання["kind"], "record": {поле: list(коди) if isinstance(коди, tuple) else коди
+                                                for поле, коди in прохання["her_wish"].items()},
+            **({"shop": прохання["shop"]} if "shop" in прохання else {})}
 
 
 def _ключі_пулу(колонки):
@@ -984,6 +995,9 @@ def запит(вид, пул, ситуація, профіль, *, образи
         описи = знання.описи_закріплених(ситуація)
         тіло["her_items"] = [{"n": н, **описи[н]} for н in її]
         тіло["task"]["rules"].append(_ЇЇ_РЕЧІ + (_ЇЇ_РЕЧІ_СКЛАД if повний_пул else ""))
+    if повний_пул and пул.бажані:
+        тіло["her_wishes"] = [_прохання(п) for п in пул.бажані]
+        тіло["task"]["rules"].append(_ЇЇ_ПРОХАННЯ)
     if вид in ("опис", "ремонт", "вибір") and any(
         пул.записи[н].поля["мірки_крамниці"].джерело
         or (isinstance(довжина := пул.записи[н].поля["довжина_виробу"].значення, dict)
@@ -1009,9 +1023,12 @@ def запит(вид, пул, ситуація, профіль, *, образи
     if вид == "складання" and "outerwear" in пул.обовʼязкові:
         тіло["coat_required"] = True
     if вид in ("складання", "ремонт") and пул.потрібні:
-        # Вид, якого день вимагає, а придатної речі в каталозі нема (`ядро.придатність`): код каже це наперед.
-        тіло["needed"] = [{"kind": в, "why": f"no catalogue item of this kind suits weather_band {пул.смуга_погоди}"}
-                          for в in пул.потрібні]
+        # Вид, якого день вимагає чи вона просила, а речі, що його закриває, у пулі нема (`придатність.закриває`): код
+        # каже це наперед.
+        тіло["needed"] = [{"kind": п["kind"], "why": f"no catalogue item of this kind suits weather_band {пул.смуга_погоди}"}
+                          if "her_wish" not in п else
+                          {**_прохання(п), "why": "she asked for it, and no pool item of this kind matches it for this day"}
+                          for п in пул.потрібні]
     твердження_тіла = тіло["person"]["body"].get("statements", ())
     коди = [з["code"] for з in твердження_тіла]
     for заява in твердження_тіла:
