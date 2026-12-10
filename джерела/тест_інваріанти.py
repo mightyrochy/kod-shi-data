@@ -2646,7 +2646,10 @@ vm.runInContext(fs.readFileSync('показ/розмова_ядра.js', 'utf8')
             {"id": "штани", "photos": ["ф1"], "record": {"code": {"kind": "trousers", "silhouette": "straight",
                 "length": "floor", "colour": "black"}, "shop_measurements": [{"label": "Довжина крокового шва", "value": "81 см"}]}},
             {"id": "спідниця", "photos": ["ф2"], "record": {"code": {"kind": "skirt", "silhouette": "a_line",
-                "length": "mid_calf", "colour": "dark_gray"}, "shop_measurements": [{"label": "Довжина виробу", "value": "81"}]}},
+                "length": "mid_calf", "colour": "dark_gray"}, "shop_measurements": [
+                    {"label": "Довжина виробу", "value": "81"},
+                    {"label": "Довжина спідниці", "value": "81 см"},
+                    {"label": "Довжина спідниці", "value": "82 см"}]}},
         ]}
         читання = виклик("покупка", {"дія": "прочитати_фото", "кадри": кадри,
                                      "відповідь_моделі": json.dumps(фото, ensure_ascii=False)})
