@@ -171,9 +171,8 @@ _БЕЗ_ПРОПУСКІВ = (
     'a value, "none" or "unknown", in the order of the CHECKLIST in the item message. Leave out only a field that '
     'cannot apply to this kind of item at all (shoe_height for a dress, handles for a skirt). A field you skip is '
     'read as "not looked at", not as "nothing there". Write "none" for an empty list.',
-    '- A set: "code" describes the set as a whole, and "parts" lists every piece sold together as an object with '
-    'only "kind" and "slot". Do not fill in the other fields of a part: each part is described afterwards in a '
-    'request of its own.',
+    '- A set: "parts" lists every piece sold together, each with its own kind and slot; each part is read '
+    'separately afterwards.',
     '- "why": for every field you write as "unknown" or "none", give one short reason (at most 10 words): what '
     'you looked at and why it shows nothing, e.g. "back not visible, shop silent", "no pocket on the visible '
     'front", "shop gives no air-permeability data". Fields with a value need no reason.',
@@ -261,9 +260,8 @@ def повідомлення(слова_крамниці, фото_шт, таб�
     т += ["", "=== CHECKLIST ===",
           'Write every field below in "code", in this order, with a value, "none" or "unknown"; leave out only a field '
           "that cannot apply to this kind of item at all. "
-          'For a set, "parts" lists every piece sold together, each with only "kind" and "slot". '
           'Give a reason in "why" for each "unknown" and "none".',
-          ", ".join(("kind", "parts", *(п for п in поля_моделі(None) if п not in ("kind", "parts"))))]
+          ", ".join(("kind", *(п for п in поля_моделі(None) if п != "kind")))]
     return "\n".join(т)
 
 
