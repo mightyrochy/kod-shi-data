@@ -1,11 +1,11 @@
 {
   "K-KOH-08": {"обсяг": "річ", "ситуація": ["чужий_колір"], "річ": ["колір"], "опис": "Large near-white surfaces in a wedding guest outfit can read as bridal. Treat it as a finding to consider."},
   "K-SHO-16": {"обсяг": "річ", "ситуація": ["пішки_хв"], "річ": ["каблук"], "слоти": ["взуття"], "опис": "Weigh the heel height against the stated time on foot; the walking surface, when known, adds to the cost."},
-  "K-WEA-06": {"обсяг": "річ", "перевірка": "під_день", "ситуація": ["опади", "смуга_погоди"], "коли": {"опади": ["snow", "sleet"], "смуга_погоди": ["frost", "deep_frost"]}, "код": ["tread"], "слоти": ["взуття"], "опис": "Check the sole's grip for the stated snow or frost: a smooth or hard sole is unsafe on ice."},
+  "K-WEA-06": {"обсяг": "річ", "ситуація": ["опади", "смуга_погоди"], "коли": {"опади": ["snow", "sleet"], "смуга_погоди": ["frost", "deep_frost"]}, "код": ["tread"], "слоти": ["взуття"], "опис": "Check the sole's grip for the stated snow or frost: a smooth or hard sole is unsafe on ice."},
   "K-KOH-07": {"обсяг": "річ", "ситуація": ["ошатність"], "річ": ["ошатність"], "опис": "Check whether the formality of each item reaches the stated occasion level."},
-  "K-MAT-03": {"обсяг": "річ", "перевірка": "під_день", "ситуація": ["смуга_погоди"], "код": ["fabric_type", "fiber"], "опис": "Check the weather of the fabric from the item record (fabric type, main fibre) against the known weather band."},
+  "K-MAT-03": {"обсяг": "річ", "ситуація": ["смуга_погоди"], "код": ["fabric_type", "fiber"], "опис": "Check the weather of the fabric from the item record (fabric type, main fibre) against the known weather band."},
   "K-WEA-01": {"ситуація": ["смуга_погоди"], "замість": {"смуга_погоди": "пора_року"}, "річ": ["тип", "тепло_шару", "водостійкість"], "опис": "Check the outfit's layers for the stated weather."},
-  "K-WEA-07": {"обсяг": "річ", "перевірка": "під_день", "ситуація": ["смуга_погоди"], "річ": ["тип"], "код": ["kind", "front_closure", "insulation", "warmth", "thickness", "shop_season"], "опис": "Check whether each item holds the known weather band by its record: shoes by type and insulation, the outer layer by kind, closure and warmth, other clothing by shop season, warmth or thickness."},
+  "K-WEA-07": {"обсяг": "річ", "ситуація": ["смуга_погоди"], "річ": ["тип"], "код": ["kind", "front_closure", "insulation", "warmth", "thickness", "shop_season"], "опис": "Check whether each item holds the known weather band by its record: shoes by type and insulation, the outer layer by kind, closure and warmth, other clothing by shop season, warmth or thickness."},
   "K-BOD-02": {"профіль": ["висоти"], "річ": ["крій"], "слоти": ["верх", "низ", "сукня", "комплект", "верхній_шар"], "опис": "Check the known cut against known body proportions."},
   "K-BOD-05": {"перевірка": "профіль_тіла", "опис": "Report supported body measurements without assuming a vertical proportion norm."},
   "K-COL-03": {"перевірка": "обрана_схема", "опис": "Check whether the outfit carries the chosen colour families on the required surfaces."},
@@ -74,7 +74,7 @@
   "K-END-02": {"спільна_перевірка": "accessories.refusal_reason_physical"},
   "K-FCE-04": {"обсяг": "річ", "спільна_перевірка": "accessories.glasses_in_chroma"},
   "K-COL-06-M": {"спільна_перевірка": "accessories.jewelry_kind_asked"},
-  "K-WEA-05": {"обсяг": "річ", "перевірка": "під_день", "спільна_перевірка": "accessories.weather_withstood", "код": ["water_resistance", "surface"]},
+  "K-WEA-05": {"обсяг": "річ", "спільна_перевірка": "accessories.weather_withstood", "код": ["water_resistance", "surface"]},
   "K-SYS-08": {"не_передавати": "Зведена лічба надлишку. Запит уже несе пункти чекліста й конкретні знахідки, за якими можна ремонтувати склад."},
   "K-SYS-09": {"не_передавати": "Зведена лічба прісності. Запит уже несе пункти чекліста й конкретні знахідки, за якими можна ремонтувати склад."}
 }
