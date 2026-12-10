@@ -1,0 +1,288 @@
+{
+ "про": "Вісім сцен сталого набору — копія `СЦЕНИ` з аудит/проби/добір-наново-0612/скрипти/сцени.py (main 10.12): назва → [жінка, її слова, складена відповідь розмови, поля форми дня]. Тест частини «прикраси» читає її тут, бо CI ядра не має теки аудиту.",
+ "сцени": {
+  "ж8_зима": [
+   "ж8",
+   "на вулиці мінус десять і сніг, йду на роботу пішки 20 хвилин",
+   {
+    "facts": {
+     "occasion": {
+      "value": "work",
+      "quote": "йду на роботу"
+     },
+     "formality": {
+      "value": "neat",
+      "quote": "на роботу"
+     },
+     "weather_band": {
+      "value": "deep_frost",
+      "quote": "мінус десять"
+     },
+     "precipitation": {
+      "value": "snow",
+      "quote": "сніг"
+     },
+     "movement": {
+      "value": "walk",
+      "quote": "пішки"
+     },
+     "walk_min": {
+      "value": 20,
+      "quote": "пішки 20 хвилин"
+     }
+    }
+   },
+   {}
+  ],
+  "ж3_мороз_зміна_з_чату": [
+   "ж3",
+   "на роботу в офіс, йду пішки 20 хвилин, надворі мінус вісім і сніг",
+   {
+    "facts": {
+     "occasion": {
+      "value": "work",
+      "quote": "на роботу в офіс"
+     },
+     "formality": {
+      "value": "neat",
+      "quote": "на роботу"
+     },
+     "weather_band": {
+      "value": "frost",
+      "quote": "мінус вісім"
+     },
+     "precipitation": {
+      "value": "snow",
+      "quote": "сніг"
+     },
+     "movement": {
+      "value": "walk",
+      "quote": "йду пішки"
+     },
+     "walk_min": {
+      "value": 20,
+      "quote": "пішки 20 хвилин"
+     }
+    },
+    "stages": [
+     {
+      "place": "office",
+      "quote": "в офіс"
+     }
+    ]
+   },
+   {}
+  ],
+  "ж1_робота_дощ_замша": [
+   "ж1",
+   "на роботу пішки, увесь день дощ, взуття — замшеві чоботи",
+   {
+    "facts": {
+     "occasion": {
+      "value": "work",
+      "quote": "на роботу"
+     },
+     "formality": {
+      "value": "neat",
+      "quote": "на роботу"
+     },
+     "precipitation": {
+      "value": "rain",
+      "quote": "увесь день дощ"
+     },
+     "movement": {
+      "value": "walk",
+      "quote": "пішки"
+     }
+    },
+    "named_items": [
+     {
+      "record": {
+       "kind": [
+        "boots"
+       ],
+       "material": [
+        "leather",
+        "faux_leather"
+       ],
+       "surface": [
+        "short_pile"
+       ]
+      },
+      "quote": "замшеві чоботи"
+     }
+    ]
+   },
+   {
+    "смуга_погоди": "cool"
+   }
+  ],
+  "ж1_робота_блуза_фото": [
+   "ж1",
+   "хочу на роботу образ із моєю блузою з фото і костюмом-двійкою",
+   {
+    "facts": {
+     "occasion": {
+      "value": "work",
+      "quote": "на роботу"
+     },
+     "formality": {
+      "value": "smart",
+      "quote": "костюмом-двійкою"
+     }
+    },
+    "wishes": [
+     {
+      "record": {
+       "kind": [
+        "set"
+       ]
+      },
+      "quote": "костюмом-двійкою"
+     }
+    ]
+   },
+   {}
+  ],
+  "ж7_мороз_без_відкритого": [
+   "ж7",
+   "Йду пішки в офіс на роботу, надворі мінус п’ятнадцять і сніг. Потрібен теплий закритий образ із зимовими чоботами та пальтом.",
+   {
+    "facts": {
+     "occasion": {
+      "value": "work",
+      "quote": "в офіс на роботу"
+     },
+     "formality": {
+      "value": "neat",
+      "quote": "на роботу"
+     },
+     "weather_band": {
+      "value": "deep_frost",
+      "quote": "мінус п’ятнадцять"
+     },
+     "precipitation": {
+      "value": "snow",
+      "quote": "сніг"
+     },
+     "movement": {
+      "value": "walk",
+      "quote": "Йду пішки"
+     }
+    },
+    "stages": [
+     {
+      "place": "office",
+      "quote": "в офіс"
+     }
+    ],
+    "wishes": [
+     {
+      "record": {
+       "kind": [
+        "boots"
+       ]
+      },
+      "quote": "зимовими чоботами"
+     },
+     {
+      "record": {
+       "kind": [
+        "coat"
+       ]
+      },
+      "quote": "пальтом"
+     }
+    ]
+   },
+   {
+    "смуга_погоди": "frost"
+   }
+  ],
+  "ж7_звичайний_день_кеди": [
+   "ж7",
+   "просто погуляти з дітьми в парку і заскочити в супермаркет",
+   {
+    "facts": {
+     "occasion": {
+      "value": "everyday",
+      "quote": "погуляти з дітьми в парку"
+     },
+     "formality": {
+      "value": "everyday",
+      "quote": "погуляти"
+     },
+     "movement": {
+      "value": "walk",
+      "quote": "погуляти"
+     }
+    }
+   },
+   {}
+  ],
+  "ж2_йога_зранку": [
+   "ж2",
+   "йога зранку",
+   {
+    "facts": {
+     "occasion": {
+      "value": "sport",
+      "quote": "йога"
+     },
+     "formality": {
+      "value": "home",
+      "quote": "йога"
+     },
+     "movement": {
+      "value": "sport",
+      "quote": "йога"
+     }
+    },
+    "stages": [
+     {
+      "part_of_day": "morning",
+      "quote": "зранку"
+     }
+    ]
+   },
+   {}
+  ],
+  "ж2_похорон_срібло": [
+   "ж2",
+   "похорон дідуся в четвер зранку, прикраси хочу срібні",
+   {
+    "facts": {
+     "occasion": {
+      "value": "mourning",
+      "quote": "похорон дідуся"
+     },
+     "formality": {
+      "value": "formal",
+      "quote": "похорон дідуся"
+     },
+     "weekday": {
+      "value": "thursday",
+      "quote": "в четвер"
+     }
+    },
+    "stages": [
+     {
+      "part_of_day": "morning",
+      "quote": "зранку"
+     }
+    ],
+    "wishes": [
+     {
+      "record": {
+       "metal_tone": [
+        "white"
+       ]
+      },
+      "quote": "прикраси хочу срібні"
+     }
+    ]
+   },
+   {}
+  ]
+ }
+}
