@@ -3920,6 +3920,23 @@ if _спільні:
                               "whether it holds a wet or salted road is unknown (values: weather_band — the day's "
                               "weather band code; precipitation — the day's precipitation code; salt — the road is "
                               "salted)",
+    "metal_not_her_request": "the jewellery record allows a visible metal tone different from the one she requested",
+    "metal_tone_unknown": "the jewellery record gives no visible metal tone to compare with the one she requested",
+    "necklace_drop_unknown": "the necklace record gives no lowest point, so its position relative to the neckline "
+                             "edge cannot be judged",
+    "necklace_edge_uncertain": "the possible lowest points of the necklace and depths of the neckline overlap, "
+                               "so their edges may coincide",
+    "necklace_edge_on_neckline": "the lowest point of the necklace coincides with the neckline edge",
+    "hem_position_unknown": "the item record does not say where the hem falls relative to the widest point of the "
+                            "area she wants to give less emphasis",
+    "hem_near_widest_point_of_goal_zone": "the possible positions of the hem include the widest point of the "
+                                         "area she wants to give less emphasis",
+    "hem_at_widest_point_of_goal_zone": "the hem falls at the widest point of the area she wants to give less emphasis",
+    "dressiness_unknown": "the item record does not give a dressiness level to compare with the occasion",
+    "below_event_level": "the item is less dressy than the occasion calls for",
+    "above_event_level": "the item is dressier than the occasion calls for",
+    "fabric_in_season_hand_2": "the item's fabric matches the day's weather band and was excluded by the deliberate "
+                               "reversal of the fabric season rule",
     "shoe_type_unknown": "the type of these shoes is unknown, so whether they suit the day's weather band is unknown "
                          "(values: weather_band — the day's weather band code)",
     "season_off_temperature": "by its record's shop season this item is for another weather than the day's band "
