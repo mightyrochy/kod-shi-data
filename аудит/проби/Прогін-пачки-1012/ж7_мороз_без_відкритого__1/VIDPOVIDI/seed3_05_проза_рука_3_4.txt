@@ -1,0 +1,25 @@
+── ПРОМПТ (2445 симв.) ──
+{"task": {"role": "You are a personal stylist. Put together one outfit for her case.", "rules": ["Items one per line, garments first, then shoes and accessories: what it is, cut, length, color with its hex code, fabric.", "An outer layer only when the weather needs it; in the warm or hot band there is none.", "Last, why this outfit works, in 3–4 sentences."], "limits": ["Do not name lightness numbers, body measurements or height in numbers, or body-type labels, and do not say you had limits.", "The answer is plain text laid out as the rules say, not JSON."], "language": "English", "answer": "OUTFIT_TEXT", "input": ["\"case\" — her case: the occasion, where and when, the weather, the dress code, her wishes and refusals — as codes, her own words as quotes; do not take an item that goes against her refusals or her words", "\"goal_zones\" — the body zones she wants to draw the eye away from, with any goal; keep these zones quiet; the rest of the look follows goal"]}, "case": {"her_day_in_words": "She is walking to the office for a work day. It is minus fifteen outside. It is snowing. She gets there on foot. She needs a warm, closed look. She wants winter boots. She wants a coat.", "goal": "unknown", "goal_priorities": "unknown", "goal_zones": "unknown", "intent": [], "wishes": {"value": [{"kind": ["boots"]}, {"kind": ["coat"]}], "source": "її_слова"}, "refusals": "unknown", "jewelry": "unknown", "makeup": "unknown", "palette_scheme": "unknown", "named_items": [], "day": {"occasion": {"value": "work", "source": "її_слова"}, "role": {"value": "worker", "source": "вивела"}, "month": "unknown", "weekday": "unknown", "weather_band": {"value": "deep_frost", "source": "її_слова"}, "wind_band": "unknown", "precipitation": {"value": "snow", "source": "її_слова"}, "formality": {"value": [5, 6], "source": "вивела"}, "movement": {"value": "walk", "source": "вивела"}, "walk_min": "unknown", "surface": "unknown", "duration_hours": "unknown", "season": {"value": "winter", "source": "дата"}, "formality_range": {"value": [5, 6], "source": "код", "from": ["formality"]}, "light": "unknown", "salt": {"value": true, "source": "код", "from": ["weather_band", "precipitation"]}, "dress_code": "unknown", "stages": [{"place": "office", "outdoors": false, "part_of_day": "unknown", "source": "її_слова"}], "place": "office", "unknown": ["month", "weekday", "wind_band", "walk_min", "surface", "duration_hours", "light", "dress_code"]}}}
+
+── ВІДПОВІДЬ (1713 симв., 6.5 с, HTTP 200) ──
+Base layer: Fine-gauge merino turtleneck, fitted, hip length, oatmeal (#D8CBB8), merino wool
+
+Mid layer: Slim straight-leg trousers, full length to the ankle, charcoal (#3A3D42), brushed wool-blend twill with a soft lining
+
+Mid layer: Knit midi skirt is not needed; instead, a thick wool cardigan, regular cut, hip length, deep navy (#1F2A44), chunky wool knit
+
+Legwear: Thermal opaque tights worn under the trousers, ankle length, black (#111111), fleece-lined cotton blend
+
+Outer layer: Single-breasted wool-cashmere coat, straight cut, below the knee, camel (#B88A5A), dense double-faced wool with a warm lining
+
+Shoes: Insulated winter boots, ankle-high with a lug rubber sole, water-resistant and salt-resistant, black (#141414), waterproof leather with a warm lining
+
+Accessories: Knit beanie, close fit, charcoal (#4A4D52), wool with a fleece lining
+
+Accessories: Long scarf, wrapped twice at the neck, oatmeal-gray (#C9C2B6), soft wool
+
+Accessories: Lined gloves, wrist length, black (#111111), leather with a wool lining
+
+Accessories: Structured tote bag, medium size, dark brown (#3B2A22), grained leather
+
+Why this outfit works: The layers of merino, a wool cardigan, and thermal tights keep her warm in deep frost and snow, and every piece is closed and covered for the office. The camel coat and insulated boots are exactly what she asked for, and the boots' lug soles and waterproof leather cope with snow and salt on the walk. The calm palette of oatmeal, charcoal, navy, and camel looks polished and professional, so she can take off the coat and scarf at her desk and still be dressed for work. Everything is easy to layer and remove, so she stays comfortable both outside and in a heated office.

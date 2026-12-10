@@ -2413,6 +2413,17 @@ def _опис_keep_by():
                                       "named, items for the same place, each already tried in this outfit: "
                                       "swapped in, it brings the level onto the occasion, or nearer to it when no "
                                       "single swap can; taking one is your choice",
+    # ── ТЕПЛО СКЛАДЕНОГО ОБРАЗУ (`ядро/величини.py`; рішення менеджера 07.12 (5)) — одна величина цілого образу проти
+    # того, як зазвичай вдягаються надворі в таку погоду; заміняє лічбу шарів старого рушія нижче ──
+    "outfit_lighter_than_weather": "the whole outfit, outer layer included, is lighter than people usually wear "
+                                   "outdoors in this weather, whatever the warmth of items whose record is silent "
+                                   "(values: weather_band — the day's bands); the items named are those that carry "
+                                   "warmth. Not a forecast and not a limit. Repair: for an item named, warmer items "
+                                   "for the same place, each already tried in this outfit; adding an item is your "
+                                   "choice (additions)",
+    "outfit_warmer_than_weather": "the whole outfit is warmer than people usually wear outdoors in this weather, "
+                                  "whatever the warmth of items whose record is silent (values: weather_band — the "
+                                  "day's bands); the items named carry the warmth. Information, no repair",
     # ── ФОРМАЛЬНІСТЬ, ДРЕС-КОД, НАГОДА, ТРАУР (П-6: K-KOH-02/05/06/08/10, K-SHO-03, K-OCC-01) ──
     "formality_spread_over_limit": "the formality spread between the outfit's items is wider than the "
                                    "allowance; the outfit's items show their steps (values: "
