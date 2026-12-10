@@ -1674,3 +1674,43 @@ class ВидЗаписуВОписі(unittest.TestCase):
         self.assertEqual(запит._річ_для_опису(сукня({"kind": "dress"}))["type"], "dress")
         self.assertEqual(запит._річ_для_опису(сукня({"kind": {"uncertain": ["dress", "set"]}}))["type"], "suit")
         self.assertEqual(запит._річ_для_опису(сукня({"lining": "none"}))["type"], "suit")
+
+
+class ЧитанняПолівОкремо(unittest.TestCase):
+    """Перечитання полів запису каталогу (наряд #5787): відповідь — лише названі поля, означення — те саме, що в записі."""
+
+    def test_підказка_називає_лише_запрошені_поля_і_їхні_картки(self):
+        т = запис.підказка_полів(("dressiness", "dressiness_basis"))
+        self.assertIn('{"code": {"dressiness": <value>, "dressiness_basis": <value>}}', т)
+        self.assertIn("### dressiness", т)
+        self.assertIn("### dressiness_basis", т)
+        self.assertNotIn("### heel_cm", т)
+        self.assertIn("Use the listed steps for the dressiness range.", т)
+
+    def test_означення_ошатності_одне_і_без_прикладів_речей(self):
+        о = запис.ВИЗНАЧЕННЯ["поля"]["dressiness"]["означення"]
+        self.assertIn("Lower bound", о)
+        self.assertIn("Upper bound", о)
+        self.assertNotIn("for example", о.lower())
+
+    def test_для_виду_нема_правила_власних_слів(self):
+        т = запис.підказка_полів(("kind",))
+        self.assertNotIn("use your own words", т)
+        self.assertNotIn("Use the listed steps", т)
+
+    def test_прочитати_поля_дає_лише_названі_поля(self):
+        бачили = {}
+
+        def модель(система, повідомлення, фото):
+            бачили["повідомлення"] = повідомлення
+            return json.dumps({"code": {"dressiness": "everyday–neat", "dressiness_basis": "smooth fabric, plain cut",
+                                        "colour": "unknown"}}, ensure_ascii=False)
+
+        знач, _ = запис.прочитати_поля(("dressiness", "dressiness_basis"), "Блуза", [b"x", b"y"], модель)
+        self.assertEqual(set(знач), {"dressiness", "dressiness_basis"})
+        self.assertEqual(знач["dressiness"], "everyday–neat")
+        self.assertIn("2 photo(s)", бачили["повідомлення"])
+
+    def test_частина_комплекту_читається_як_звичайна_річ(self):
+        п = запис.повідомлення_полів(("dressiness",), "Костюм", 3, None, ("jacket", 1, 2))
+        self.assertIn('Read only part 1 of 2, a "jacket"', п)

@@ -172,10 +172,11 @@ def головна():
             continue
         спільні = {ід: в for ід, в in нов.items() if ід in опора_до and (ід_виб is None or ід in ід_виб)}
         с = переходи(опора_до, спільні)
-        з_смарт = sum(в for (а, б), в in с.items() if isinstance(а, int) and а == SMART)
-        лишилось = sum(в for (а, б), в in с.items() if isinstance(а, int) and а == SMART and б >= SMART)
-        з_еве = sum(в for (а, б), в in с.items() if isinstance(а, int) and а == ЩОДЕННА)
-        піднялось = sum(в for (а, б), в in с.items() if isinstance(а, int) and а == ЩОДЕННА and б >= НІТ)
+        пари = {к: в for к, в in с.items() if isinstance(к, tuple)}
+        з_смарт = sum(в for (а, б), в in пари.items() if а == SMART)
+        лишилось = sum(в for (а, б), в in пари.items() if а == SMART and б >= SMART)
+        з_еве = sum(в for (а, б), в in пари.items() if а == ЩОДЕННА)
+        піднялось = sum(в for (а, б), в in пари.items() if а == ЩОДЕННА and б >= НІТ)
         т.append("| %s | %d | %d | %d | %d з %d | %d з %d |" % (назва, с["n"], с[(SMART, НІТ)], с[(VERY, SMART)], лишилось, з_смарт,
                                                                 піднялось, з_еве))
     т.append("")
