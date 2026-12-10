@@ -49,6 +49,9 @@ from .основа import ВОРС, НЕ, ТАК, ШКІРА_З_ВОРСОМ, к
     "pile_on_wet_road": "waterproof_before_wet_day",
 }
 МІСЦЕ = "верхній_шар"
+# Заяви старого рушія про ворс і замшу в мокрий чи солоний день (`суд_погода`: гілка опадів K-WEA-01) — те саме
+# поняття, що судить K-OUT-45 на верхньому шарі (`правила_речі.ЗАМІНЕНІ`; дошка 17761).
+ЗАМІНЕНІ = {"material_in_rain": (МІСЦЕ,), "material_on_salted_road": (МІСЦЕ,)}
 # K-OUT-20: тканина тренча й дощовика (`мітки_речі.json`, `fabric_type` raincoat_fabric: «dense smooth treated fabric
 # (trench, raincoat)»).
 ТКАНИНА_ТРЕНЧА = "raincoat_fabric"
