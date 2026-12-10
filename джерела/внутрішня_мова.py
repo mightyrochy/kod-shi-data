@@ -4205,9 +4205,10 @@ _ВИД_НЕПЕРЕВІРЕНОГО = "card_unchecked"
     "ask_fill_weight_or_ignore_fill_power", "declare_focus_for_lone_accent", "declare_register_mix_break",
     "declare_wool_trench", "draped_only_as_transition", "her_choice_may_try_profile_metal",
     "keep_look_on_texture_contrast", "keep_one_gesture_near_face", "keep_only_deliberately",
-    "knot_placement_buckle_as_detail", "measure_winter_outer_over_sweater", "not_fixable_from_pool",
-    "professional_cleaning_or_suede_spray", "raise_collar", "say_without_number", "scheme_family_gap_explained",
-    "take_bl_origin_from_card", "waterproof_before_wet_day", "wear_in_allowed_state", "wear_item_asymmetrically",
+    "knot_placement_buckle_as_detail", "measure_winter_outer_over_sweater", "not_a_ban_her_choice",
+    "not_fixable_from_pool", "professional_cleaning_or_suede_spray", "raise_collar", "say_without_number",
+    "scheme_family_gap_explained", "take_bl_origin_from_card", "waterproof_before_wet_day", "wear_in_allowed_state",
+    "wear_item_asymmetrically",
 ))
 
 # ЇЇ ПРОХАННЯ НЕ ВИКОНАНО (вада 13 області «складання й суд», дошка 17697): заяви суду «образ не виконує того, про що
