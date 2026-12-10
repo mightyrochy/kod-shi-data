@@ -1,10 +1,10 @@
 {
- "про": "Взуття в мороз зі снігом і без (паспорт Річ-запис-речі, п.23). Записи — повні, з архіву записів `каталог_записи_речей_v1.json.gz` (Git blob 9e53e6dd); тип — каталожний, як у рядку бази. ж-08704 — замшеві ковбойки на флісі без захисту від вологи; ж-09876 — замшеві черевики на хутрі, водовідштовхувальні; ж-09208 — гладкі зимові чоботи; ж-08939 — замшеві угги без захисту від вологи; ж-09826 — замшеві лофери, які крамниця радить берегти від вологи.",
+ "про": "Взуття в мороз зі снігом і без (паспорт Річ-запис-речі, п.23). Записи — повні, з архіву записів `каталог_записи_речей_v1.json.gz` (Git blob 9e53e6dd); тип — каталожний, як у рядку бази. ж-08704 — замшеві ковбойки на флісі без захисту від вологи; ж-09876 — замшеві черевики на хутрі, водовідштовхувальні; ж-09208 — гладкі зимові чоботи; ж-08732 — закриті утеплені уггі з ворсом без даних про захист від вологи; ж-09826 — замшеві лофери, які крамниця радить берегти від вологи. Для K-WEA-05 в морозі взято закриті утеплені уггі з ворсом ж-08732 зі знімка 44d2e79aa7c3946d602e9997bcbdcc3bc769ace8.",
  "типи": {
   "ж-08704@emmeliedelage.com": "чоботи",
   "ж-09876@emmeliedelage.com": "черевики",
   "ж-09208@favoriteshoes.com.ua": "чоботи",
-  "ж-08939@vittorossi.ua": "уггі",
+  "ж-08732@vittorossi.ua": "уггі",
   "ж-09826@cultboutique.com.ua": "лофери"
  },
  "речі": {
@@ -338,18 +338,22 @@
    "модель": "haiku-5-5",
    "дата": "2026-12-03T16:22:38Z"
   },
-  "ж-08939@vittorossi.ua": {
+  "ж-08732@vittorossi.ua": {
    "місце": "взуття",
    "код": {
-    "kind": "moccasins",
+    "kind": "ankle_boots",
     "colour": [
      {
+      "shade": "dark_grayish_green",
+      "share": 0.6
+     },
+     {
       "shade": "black",
-      "share": 1
+      "share": 0.4
      }
     ],
-    "metal_tone": "none",
-    "material": "shearling",
+    "metal_tone": "black",
+    "material": "leather",
     "fiber": "невідомо",
     "construction": "невідомо",
     "fabric_type": "невідомо",
@@ -357,11 +361,43 @@
     "shine": "matte",
     "sheerness": "opaque",
     "thickness": "thick",
-    "structure": "soft",
+    "structure": "semi_rigid",
     "print": "none",
-    "trim": "none",
-    "details": "none",
-    "fastening": "none",
+    "trim": [
+     {
+      "what": "embroidery",
+      "where": "front",
+      "count": "several",
+      "scale": "small",
+      "motif": "geometric"
+     },
+     {
+      "what": "fringe",
+      "where": "front",
+      "count": "one",
+      "scale": "medium",
+      "motif": "none"
+     },
+     {
+      "what": "tassels",
+      "where": "front",
+      "count": "one",
+      "scale": "medium",
+      "motif": "none"
+     }
+    ],
+    "details": [
+     {
+      "what": "tucks"
+     }
+    ],
+    "fastening": [
+     {
+      "means": "laces",
+      "where": "front",
+      "visibility": "visible"
+     }
+    ],
     "fit": "regular",
     "lining": "full",
     "insulation": {
@@ -370,70 +406,50 @@
     },
     "water_resistance": "невідомо",
     "shop_season": [
-     "spring_autumn",
      "winter"
     ],
     "shop_occasion": [
      "everyday"
     ],
-    "shop_measurements": [
-     {
-      "what": "heel_height",
-      "value": 3,
-      "size": "невідомо"
-     },
-     {
-      "what": "platform_height",
-      "value": 2,
-      "size": "невідомо"
-     }
-    ],
+    "shop_measurements": "невідомо",
     "extras": "none",
     "shoe_height": "ankle",
-    "heel_cm": 3,
-    "heel_shape": "block",
+    "heel_cm": 0,
+    "heel_shape": "none",
     "sole_thickness": "thick",
-    "tread": "ridged",
-    "sole_material": "eva",
+    "tread": "lug",
+    "sole_material": "невідомо",
     "toe_shape": "round",
-    "heel_back": "open",
+    "heel_back": "closed",
     "shoe_straps": "none",
     "vamp": {
      "depth": "closed",
      "shape": "round"
     },
-    "dressiness": "home–everyday",
+    "dressiness": "everyday",
     "slot": "взуття",
     "stretch": "no_stretch"
    },
    "крамниця": [
-    "material",
     "fiber",
-    "lining",
-    "insulation",
     "water_resistance",
     "shop_season",
     "shop_occasion",
     "shop_measurements",
-    "heel_cm",
-    "sole_thickness",
-    "tread",
     "sole_material"
    ],
-   "крамниця_каже": {
-    "material": "leather"
-   },
-   "опис": "Black slip-on shearling clog-style slipper with a closed round toe and no back, the heel left open. The upper is black suede-finish leather with a visible shearling lining of black fleece wool around the opening and collar. The sole is a thick black platform with a ridged lug edge and a flat, stable heel of about 3 cm. Soft, thick, matte surfaces throughout; no print, fastening, or trim. According to the shop, the sole is EVA, the lining is natural fur, the season is autumn and winter, and the item is casual and suited to school and everyday wear.",
+   "крамниця_каже": {},
+   "опис": "Black ankle boots with a thick lug platform sole and a round toe, made of suede-look leather with a warm shearling-style fur lining and collar; the photos show the boot in black with a dark greenish-grey tint on the suede panels. Hand-stitched white and light zigzag embroidery runs along the front and vamp, with a suede tassel and fringe at the front. Lace-up front with a visible leather lace and eyelets. The shop describes the item as grey and suitable for everyday wear, and as a winter model; these are the shop's words. The shop does not state the material composition or the water resistance.",
    "збої": [
-    "fiber: об'єкт без жодної відомої частини: {'fiber': 'unknown', 'share': 'unknown', 'part': 'unknown'}"
+    "shop_says.colour: коди відтінку поза словником чи двічі: 'grey'"
    ],
    "джерело_місця": "код",
-   "рядок": "moccasins; to ankle; regular; shearling; short pile; thick; heel 3 cm; block heel; thick sole; ridged tread; round toe; open back; closed round vamp; warm fur insulation; dressiness home–everyday",
+   "рядок": "ankle boots; to ankle; regular; leather; short pile; thick; semi rigid; embroidery small geometric, fringe none, tassels none; tucks; black metal; heel 0 cm; thick sole; lug tread; round toe; closed round vamp; warm fur insulation; dressiness everyday",
    "викликів": 1,
-   "картка": "aa9bf3f7c3a41574",
+   "картка": "42f916595823cbe1",
    "фото_шт": 2,
    "модель": "haiku-5-5",
-   "дата": "2026-12-03T17:33:45Z"
+   "дата": "2026-12-03T19:20:29Z"
   },
   "ж-09826@cultboutique.com.ua": {
    "місце": "взуття",
