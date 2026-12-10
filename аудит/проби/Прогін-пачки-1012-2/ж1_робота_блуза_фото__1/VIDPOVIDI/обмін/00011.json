@@ -1,0 +1,28 @@
+{
+ "версія": 1,
+ "запит": {
+  "model": "claude-sonnet-5-5",
+  "max_tokens": 4000,
+  "messages": [
+   {
+    "role": "user",
+    "content": [
+     {
+      "type": "text",
+      "text": "{\"task\": {\"role\": \"You read the description of an outfit and list its items as data.\", \"rules\": [\"One object per item — garment, shoes, bag, accessory, jewelry — in the order of the description, with its words and hex.\", \"One item carries one thing — of two alternatives list the first; a note in brackets is not an item.\", \"Slot \\\"accessory\\\" is for an item no other slot fits.\", \"\\\"is_outfit\\\" says whether the description is an outfit: no — when in place of items it has a refusal, a question or a note.\"], \"limits\": [\"Rely only on the input: do not invent what it does not contain.\", \"The answer is one JSON object following \\\"answer_schema\\\", without explanations and without ```.\"], \"language\": \"English\", \"answer\": \"ITEM_LIST\", \"answer_schema\": {\"is_outfit\": \"yes|no\", \"items\": [{\"name\": \"<what the item is>\", \"details\": \"<its cut, length and fabric>\", \"slot\": \"top|bottom|dress|set|outerwear|shoes|bag|scarf|headwear|belt|tights|socks|jewelry|earrings|collar_necklace|necklace|brooch|bracelet|ring|glasses|gloves|watch|swimwear|underwear|accessory\", \"color_hex\": \"<#rrggbb or null>\", \"own\": \"<id from her_items or null>\", \"worn\": \"<true, or false when the description says the outfit goes without it>\"}]}, \"input\": [\"\\\"description\\\" — the outfit description\", \"\\\"her_items\\\" — her own items; an item of the description that is one of them gets its id in \\\"own\\\"\"]}, \"description\": \"Pale yellow button-up shirt (yours), relaxed cut, hip length, pale yellow, linen, worn tucked in or half-tucked\\n\\nSuit blazer, single-breasted tailored cut, hip length, deep navy #1F2A44, wool with a slight stretch\\n\\nSuit trousers, straight cut, full length to the ankle bone, deep navy #1F2A44, matching wool with a slight stretch\\n\\nOvercoat, straight cut, knee length, camel #B98E5E, wool-cashmere blend\\n\\nLoafers, classic low-heeled cut, dark chocolate brown #3E2A20, smooth leather\\n\\nBelt, slim, dark chocolate brown #3E2A20, smooth leather with a small silver buckle\\n\\nScarf, long rectangular, soft gray #A9AEB5, fine merino wool\\n\\nWhy this outfit works: Your pale yellow linen shirt stays the focus, and the deep navy suit frames it with a soft contrast that looks polished and fits an office day. The matching blazer and trousers give you the two-piece suit you wanted and keep the look clean and professional. The relaxed linen softens the structured tailoring, and the camel coat, brown leather and gray scarf add winter warmth without competing with the shirt.\", \"her_items\": [{\"id\": \"її-ф1\", \"name\": \"Pale yellow button-up shirt\"}]}"
+     }
+    ]
+   }
+  ],
+  "temperature": 1
+ },
+ "відповідь": {
+  "status": 200,
+  "contentType": "application/json",
+  "headers": {
+   "x-model": "claude:sonnet"
+  },
+  "body": "{\"content\":[{\"type\":\"text\",\"text\":\"{\\\"is_outfit\\\":\\\"yes\\\",\\\"items\\\":[{\\\"name\\\":\\\"Pale yellow button-up shirt\\\",\\\"details\\\":\\\"relaxed cut, hip length, linen, worn tucked in or half-tucked\\\",\\\"slot\\\":\\\"top\\\",\\\"color_hex\\\":null,\\\"own\\\":\\\"її-ф1\\\",\\\"worn\\\":true},{\\\"name\\\":\\\"Suit blazer\\\",\\\"details\\\":\\\"single-breasted tailored cut, hip length, wool with a slight stretch\\\",\\\"slot\\\":\\\"outerwear\\\",\\\"color_hex\\\":\\\"#1F2A44\\\",\\\"own\\\":null,\\\"worn\\\":true},{\\\"name\\\":\\\"Suit trousers\\\",\\\"details\\\":\\\"straight cut, full length to the ankle bone, matching wool with a slight stretch\\\",\\\"slot\\\":\\\"bottom\\\",\\\"color_hex\\\":\\\"#1F2A44\\\",\\\"own\\\":null,\\\"worn\\\":true},{\\\"name\\\":\\\"Overcoat\\\",\\\"details\\\":\\\"straight cut, knee length, wool-cashmere blend\\\",\\\"slot\\\":\\\"outerwear\\\",\\\"color_hex\\\":\\\"#B98E5E\\\",\\\"own\\\":null,\\\"worn\\\":true},{\\\"name\\\":\\\"Loafers\\\",\\\"details\\\":\\\"classic low-heeled cut, smooth leather\\\",\\\"slot\\\":\\\"shoes\\\",\\\"color_hex\\\":\\\"#3E2A20\\\",\\\"own\\\":null,\\\"worn\\\":true},{\\\"name\\\":\\\"Belt\\\",\\\"details\\\":\\\"slim, smooth leather with a small silver buckle\\\",\\\"slot\\\":\\\"belt\\\",\\\"color_hex\\\":\\\"#3E2A20\\\",\\\"own\\\":null,\\\"worn\\\":true},{\\\"name\\\":\\\"Scarf\\\",\\\"details\\\":\\\"long rectangular, fine merino wool\\\",\\\"slot\\\":\\\"scarf\\\",\\\"color_hex\\\":\\\"#A9AEB5\\\",\\\"own\\\":null,\\\"worn\\\":true}]}\"}],\"usage\":{\"input_tokens\":2187,\"output_tokens\":482},\"stop_reason\":\"end_turn\"}",
+  "секунд": 2.665
+ }
+}
