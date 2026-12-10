@@ -14,6 +14,7 @@ import json
 import os
 import random
 import sys
+from functools import lru_cache
 
 ТУТ = os.path.dirname(os.path.abspath(__file__))
 КОРІНЬ = os.path.abspath(os.path.join(ТУТ, "../../../.."))
@@ -41,15 +42,52 @@ def v1():
     return вихід
 
 
+# Запит проходу кроку 5 #5657 відрізняється від нинішнього одним означенням — `water_protection` (крок 6: «відомий матеріал — уже
+# свідчення»): воно міняє лише те, коли модель може відповісти «невідомо», шкала оцінки та сама; речі, яких це зачепило (відомий
+# матеріал, а оцінки нема, — 18 із 24 544), перечитано цілком, решта оцінку вже має (рішення менеджера 10.12). Тож збирач бере запис
+# за відбитком запиту проходу поруч із нинішнім (`відбитки`), а в записі лишається відбиток запиту, яким річ справді читана.
+ЗАПИТ_ПРОХОДУ = {
+    "причина": "різниця запитів — означення water_protection; зачеплені речі перечитано цілком (крок 6 #5657)",
+    "поля": {"water_protection": {
+        "означення": "Your estimate of how well the item protects against getting wet, based on photos, material, construction, "
+                     "openings and sole if present. Record the shop's claim separately in water_resistance. Assess this for every "
+                     "shoe, outer layer and bag when the evidence allows.",
+        "невідомо": "the material or construction cannot be assessed from the evidence"}},
+}
+
+
+@lru_cache(maxsize=None)
+def запит_проходу():
+    """Спільна підказка, якою читано прохід кроку 5: нинішня з означеннями поля, що були тоді (`ЗАПИТ_ПРОХОДУ`)."""
+    збережене = {п: {к: З.ПОЛЯ[п][к] for к in о} for п, о in ЗАПИТ_ПРОХОДУ["поля"].items()}
+    try:
+        for п, о in ЗАПИТ_ПРОХОДУ["поля"].items():
+            З.ПОЛЯ[п].update(о)
+        З.підказка.cache_clear()
+        return З.підказка()
+    finally:
+        for п, о in збережене.items():
+            З.ПОЛЯ[п].update(о)
+        З.підказка.cache_clear()
+
+
+def _відбиток(к, підказка):
+    return hashlib.sha1(json.dumps([к["слова"], к["таблиця"], к["місце"], к["кадри"], підказка],
+                                   ensure_ascii=False).encode()).hexdigest()[:16]
+
+
 def картка(р, слот, фото_рядка=()):
     """Вхід моделі й відбиток для журналу. Місце з виду запису, крім позначеного каталогом верхнього шару."""
     таблиця = P(р, "таблиця_мірок")
     місце = "верхній_шар" if з_каталогу(слот) == "верхній_шар" else None
     к = {"слова": html.unescape(слова_крамниці(р)), "таблиця": html.unescape(таблиця[:1400]) if таблиця else None,
          "місце": місце, "кадри": [а for а in (власні(list(фото_рядка)) or власні(р["кадри"])) if а.startswith("http")][:5]}
-    відбиток = hashlib.sha1(json.dumps([к["слова"], к["таблиця"], к["місце"], к["кадри"], З.підказка()],
-                                       ensure_ascii=False).encode()).hexdigest()[:16]
-    return к, відбиток
+    return к, _відбиток(к, З.підказка())
+
+
+def відбитки(к):
+    """Відбитки, за якими запис речі чинний: нинішнього запиту й запиту проходу кроку 5 (`ЗАПИТ_ПРОХОДУ`)."""
+    return {"нинішній": _відбиток(к, З.підказка()), "проходу": _відбиток(к, запит_проходу())}
 
 
 def пул(рядки, записи_v1):
