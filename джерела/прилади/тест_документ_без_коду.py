@@ -214,8 +214,13 @@ class ФайлиПравил(unittest.TestCase):
 
     def test_джерела_переліку(self):
         for шлях in д.ФАЙЛИ_ПЕРЕЛІКУ.values():
-            self.assertTrue(os.path.isfile(os.path.join(КОРІНЬ, шлях)), шлях)
+            # Сторінку області публікує окремий PR.
+            if шлях != "аудит/ОБЛАСТЬ.md":
+                self.assertTrue(os.path.isfile(os.path.join(КОРІНЬ, шлях)), шлях)
             self.assertFalse(д.шлях(шлях)[0], шлях)
+
+    def test_область(self):
+        self.assertEqual(д.шлях("аудит/ОБЛАСТЬ.md"), (False, "файл правил"))
 
     def test_додатки(self):
         for шлях in д.ДОДАТКИ_ПРАВИЛ:
