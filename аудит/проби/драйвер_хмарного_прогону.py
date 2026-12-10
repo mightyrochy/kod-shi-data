@@ -37,7 +37,8 @@ def main():
         return
     if any(х is None for х in (а.тека, а.сцени, а.воркер, а.воркерів, а.sha)):
         парсер.error("потрібні тека, сцени, воркер, кількість воркерів і SHA")
-    if not os.environ.get("ZHYVA") and not а.сервер:
+    ZHYVA = os.environ.get("ZHYVA", "").strip()
+    if not ZHYVA and not а.сервер:
         парсер.error("без ZHYVA потрібен шлях --сервер")
     if а.воркерів < 1 or not 0 <= а.воркер < а.воркерів:
         парсер.error("воркер має бути від 0 до кількості воркерів мінус один")
@@ -47,7 +48,6 @@ def main():
     ТЕКА = а.тека.resolve(); ТЕКА.mkdir(parents=True, exist_ok=True)
     В, К, SHA = а.воркер, а.воркерів, а.sha
     ПОРТ = 8790 + В
-    ZHYVA = os.environ.get("ZHYVA")
     журнал = ТЕКА / f"журнал_викликів_{В}.jsonl"
     сервер = None if ZHYVA else subprocess.Popen([sys.executable, str(а.сервер.resolve()), str(ПОРТ), str(журнал)])
     time.sleep(2)
@@ -57,20 +57,30 @@ def main():
         д.mkdir(exist_ok=True); (д / "знімки").mkdir(exist_ok=True); (д / "VIDPOVIDI").mkdir(exist_ok=True)
         зм = json.loads(subprocess.check_output([sys.executable, str(КОРІНЬ / "аудит/проби/записати_сцену.py"), "--сцена", id_,
             "--режим", режим, "--лише-змінні"], text=True, cwd=КОРІНЬ))
-        зм_ = {к: в for к, в in зм.items() if к not in ("MODEL", "MODEL_MOVA")}
-        модель = {} if ZHYVA else dict(MODEL="claude-sonnet-5-5", MODEL_MOVA="claude-sonnet-5-5", MODEL_URL=f"http://127.0.0.1:{ПОРТ}/v1")
-        env = dict(os.environ, **зм_, **модель,
-                   VIDPOVIDI=str(д / "VIDPOVIDI"), ZNIMKY=str(д / "знімки"), ZVIT_OUT=str(д / "вердикти.txt"),
+        назва_моделі = ZHYVA or "claude-sonnet-5-5"
+        env = dict(os.environ, **зм)
+        env.update(VIDPOVIDI=str(д / "VIDPOVIDI"), ZNIMKY=str(д / "знімки"), ZVIT_OUT=str(д / "вердикти.txt"),
                    CHROMIUM="/opt/pw-browsers/chromium", NODE_PATH="/opt/node-tools/node_modules")
-        (д / "код.txt").write_text(f"{SHA} {id_} ПІСЛЯ {('claude-' + ZHYVA + ' (ZHYVA)') if ZHYVA else 'claude-sonnet-5-5'}+{('claude-' + ZHYVA + ' (ZHYVA)') if ZHYVA else 'claude-sonnet-5-5'}\n", encoding="utf-8")
+        if ZHYVA:
+            # За наявності MODEL стенд обирає HTTP замість ZHYVA.
+            env["ZHYVA"] = ZHYVA
+            env.pop("MODEL", None)
+            env.pop("MODEL_MOVA", None)
+        else:
+            env.pop("ZHYVA", None)
+            env.update(MODEL=назва_моделі, MODEL_MOVA=назва_моделі, MODEL_URL=f"http://127.0.0.1:{ПОРТ}/v1")
+        підпис_моделі = f"claude-{ZHYVA} (ZHYVA)" if ZHYVA else назва_моделі
+        (д / "код.txt").write_text(f"{SHA} {id_} ПІСЛЯ {підпис_моделі}+{підпис_моделі}\n", encoding="utf-8")
         ч0 = time.time(); п0 = datetime.now(timezone.utc).isoformat()
         cmd = ["node", str(КОРІНЬ / "аудит/проби/рв6_стенд.js"), "http://127.0.0.1:8765", "/tmp/стенд", "/tmp/pyodide", "3"]
         with open(д / "лог.txt", "w", encoding="utf-8") as л:
             rc = subprocess.run(cmd, cwd=КОРІНЬ, env=env, stdout=л, stderr=subprocess.STDOUT).returncode
         ч1 = time.time()
         ціна = лічба_жива(д) if ZHYVA else лічба_сервера(журнал, ч0, ч1)
+        записані_змінні = {к: env[к] for к in (*зм, "DO", "FOTO") if к in env and к != "CHAT_TEXT"}
+        записані_змінні.update(MODEL=назва_моделі, MODEL_MOVA=назва_моделі)
         рез = {"початок": п0, "кінець": datetime.now(timezone.utc).isoformat(), "sha": SHA, "сцена": id_, "прохід": прох, "режим": режим,
-               "rc": rc, "секунд": round(ч1 - ч0), "змінні": {к: зм[к] for к in зм if к not in ("CHAT_TEXT",)}, "claude_p": ціна}
+               "rc": rc, "секунд": round(ч1 - ч0), "змінні": записані_змінні, "claude_p": ціна}
         (д / "результат.json").write_text(json.dumps(рез, ensure_ascii=False, indent=1), encoding="utf-8")
         with open(ТЕКА / "done.txt", "a", encoding="utf-8") as f:
             f.write(json.dumps({"сцена": id_, "прохід": прох, "rc": rc, "секунд": рез["секунд"], "час": рез["кінець"], **ціна}, ensure_ascii=False) + "\n")
