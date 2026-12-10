@@ -50,9 +50,12 @@ class СинонімиВиду(unittest.TestCase):
 
     def test_синонім_дає_код_виду_а_решта_назв_збій(self):
         for назва, код, місце in (("pumps", "shoes", "взуття"), ("ballet_flats", "shoes", "взуття"), ("jeans", "trousers", "низ"),
-                                  ("shirt_dress", "dress", "сукня"), ("tote", "bag", "сумка"), ("shoulder_bag", "bag", "сумка")):
+                                  ("shirt_dress", "dress", "сукня"), ("tote", "bag", "сумка"), ("shoulder_bag", "bag", "сумка"),
+                                  # крок 6 #5657: назви з проходу каталогу; «легінси» — прізвисько штанів (`прізвисько`)
+                                  ("pants", "trousers", "низ"), ("leggings", "trousers", "низ"), ("bomber_jacket", "outer_jacket", "верхній_шар"),
+                                  ("trench_coat", "coat", "верхній_шар"), ("sundress", "dress", "сукня"), ("sweatshirt", "pullover", "верх")):
             self.assertEqual(запис.поле_запису("kind", назва, місце), (код, None), назва)
-        for назва in ("necklace", "leggings", "coat_jacket", "top_vest", "shirt_dress_placeholder"):
+        for назва in ("necklace", "bottoms", "coat_jacket", "top_vest", "shirt_dress_placeholder"):
             значення, збій = запис.поле_запису("kind", назва, "верх")
             self.assertEqual((значення, збій is not None), (НЕВІДОМО, True), назва)
 
@@ -162,7 +165,7 @@ class ІншіПоля(unittest.TestCase):
 
     def test_синоніми_складу_ведуть_на_код_і_лише_вони(self):
         ч = запис.ПОЛЯ["fiber"]["значення"]["частини"]["fiber"]
-        self.assertEqual(ч["синоніми"], {"nylon": "polyamide", "spandex": "elastane", "tencel": "lyocell"})
+        self.assertEqual(ч["синоніми"], {"nylon": "polyamide", "spandex": "elastane", "tencel": "lyocell", "polyacrylic": "acrylic"})
         for назва, код in ч["синоніми"].items():
             self.assertNotIn(назва, ч["коди"])
             self.assertIn(код, ч["коди"])
