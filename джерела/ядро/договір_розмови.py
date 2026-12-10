@@ -134,11 +134,22 @@ def _відмови():
     return _список({"oneOf": варіанти})
 
 
-_ФАКТИ = {
-    ключ: {**_обʼєкт({"value": _значення_факту(опис), "words": _СЛОВА, "derived": _БУЛЕВЕ}, "value", "words"),
-           "type": ["object", "null"]}
-    for ключ, опис in ДАНІ["факти"].items()
-}
+# Щабель дня, виведений з події, яку вона обрала плиткою, а не назвала словами (рішення менеджера 10.12 (2), наряд
+# #5651): її слів про подію нема, тож запис називає картку (`from_card`) замість номерів слів; що подію справді обрала
+# її рука, звіряє `ситуація._Записи`.
+_З_КАРТКИ = {"type": "boolean", "const": True,
+            "description": "true when you understood it from the occasion she chose on the card (situation_so_far, "
+                           "source hand), not from her words; then no words"}
+
+
+def _факт(опис):
+    поля = {"value": _значення_факту(опис), "words": _СЛОВА, "derived": _БУЛЕВЕ}
+    if опис["вид"] == "щабель":
+        return _обʼєкт({**поля, "from_card": _З_КАРТКИ}, "value")
+    return _обʼєкт(поля, "value", "words")
+
+
+_ФАКТИ = {ключ: {**_факт(опис), "type": ["object", "null"]} for ключ, опис in ДАНІ["факти"].items()}
 _РІЧ = ДАНІ["річ"]
 _ПОЛЯ = {
     "reply": _рядок(maxLength=1200, description="Your Ukrainian message to her"),

@@ -2204,6 +2204,19 @@ def _опис_keep_by():
                                          "records of two or more items name soft lustre for certain. Repair: for "
                                          "an item named, items for the same place that surely remove it, each "
                                          "already tried in this outfit; taking one is your choice",
+    "outfit_no_third_piece": "fewer than three pieces of this outfit are surely in view — a top and a bottom count "
+                             "one each, a dress two, and a third piece is an outer layer, belt, scarf or jewellery; "
+                             "besides the large items the outfit has only shoes; an item under the outer layer is "
+                             "in view when you say it shows or the layer is worn open — and the records of the "
+                             "garments in view (large items and the outer layer) say they carry no details, trim or "
+                             "print, and the day is not hot (values: "
+                             "visible_pieces — how many). No swap mends it: adding a third piece in view — an outer "
+                             "layer, belt, scarf or jewellery — is your choice",
+    "outfit_dress_alone": "the only large item of this outfit is a dress or a jumpsuit with no outer layer, its record "
+                          "says it carries no details, trim or print, the day is not hot, and besides it the outfit "
+                          "has only shoes — no third piece such as an outer layer, belt, scarf or jewellery; a dress "
+                          "alone reads as dressed, not styled, so a third piece is near-obligatory. This is a remark, "
+                          "not a fault, and no swap of the dress mends it",
     "accent_role_lost": "the scheme gave the slot the role of the accent, and the item in it is quieter than "
                         "the threshold, although the selection did hold items of such chroma (values: scheme "
                         "— scheme code, slot — slot code, chroma_from — the accent chroma threshold, chroma — "
