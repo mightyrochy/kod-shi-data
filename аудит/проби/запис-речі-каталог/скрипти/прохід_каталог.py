@@ -119,25 +119,30 @@ def виклик_моста(системний, текст, фото, облік
 # Лише перший крок (наряд #5654, порядок: описи всього каталогу → словник → таблиця): опис, вид і частини набору, опис
 # кожної частини — `З.описати_річ`; таблицю потім пише `--описи` з цього журналу, кадрів удруге не читаючи.
 ЛИШЕ_ОПИС = {"увімкнено": False}
-ПІДПИСКА = {"увімкнено": False, "claude": "/opt/node22/bin/claude", "файл": None, "тека": None, "замок": threading.Lock()}
+ПІДПИСКА = {"увімкнено": False, "claude": "/opt/node22/bin/claude", "тека": None, "замок": threading.Lock()}
 
 
 def виклик_claude(системний, текст, фото, облік):
     """Один виклик Haiku командою `claude -p` (підписка): ті самі фото й тексти, що в мосту; токени — в `облік`.
     Модель відповіді — `modelUsage`: не Haiku 5.5 — прохід зупиняється; відмова входу — теж."""
+    # Файл на кожен системний запит, не один спільний: потоки кличуть різні запити (опис, вид, таблиця), і спільний файл
+    # інший потік перезаписував, поки `claude -p` ще його не прочитав, — виклик виду діставав запит опису й відповідав
+    # прозою («не JSON»; прохід описів 10.12, 32 потоки).
     with ПІДПИСКА["замок"]:
-        if not ПІДПИСКА["файл"]:
+        if not ПІДПИСКА["тека"]:
             ПІДПИСКА["тека"] = tempfile.mkdtemp(prefix="підписка-")
-            ПІДПИСКА["файл"] = os.path.join(ПІДПИСКА["тека"], "системний.txt")
-        if not os.path.exists(ПІДПИСКА["файл"]) or open(ПІДПИСКА["файл"], encoding="utf-8").read() != системний:
-            open(ПІДПИСКА["файл"], "w", encoding="utf-8").write(системний)
+        файл = os.path.join(ПІДПИСКА["тека"], "системний-%s.txt" % hashlib.sha256(системний.encode()).hexdigest()[:16])
+        if not os.path.exists(файл):
+            with open(файл + ".tmp", "w", encoding="utf-8") as ф_:
+                ф_.write(системний)
+            os.replace(файл + ".tmp", файл)
     вміст = [{"type": "image", "source": {"type": "base64", "media_type": "image/jpeg",
                                           "data": base64.b64encode(ф).decode()}} for ф in фото]
     вміст.append({"type": "text", "text": текст})
     вхід = json.dumps({"type": "user", "message": {"role": "user", "content": вміст}}, ensure_ascii=False) + "\n"
     команда = [ПІДПИСКА["claude"], "-p", "--model", МОДЕЛЬ, "--effort", "low", "--tools", "", "--strict-mcp-config",
                "--no-session-persistence", "--setting-sources", "", "--input-format", "stream-json",
-               "--output-format", "stream-json", "--verbose", "--system-prompt-file", ПІДПИСКА["файл"]]
+               "--output-format", "stream-json", "--verbose", "--system-prompt-file", файл]
     середовище = dict(os.environ, CLAUDE_CODE_DISABLE_NONESSENTIAL_TRAFFIC="1", MAX_THINKING_TOKENS="0")
     причина = None
     for спроба in range(ЛІМІТ_МОСТУ):
