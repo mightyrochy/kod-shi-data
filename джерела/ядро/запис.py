@@ -131,6 +131,17 @@ def назва_виду(вид, місце=None):
              "app. Record everything you can tell about this item from the photos and the shop information. "
              "Answer with raw JSON only, no code fence, no commentary.")
 
+ВИД_СИСТЕМНИЙ = (
+    "You name the kind of one clothing or accessory item from a Ukrainian online shop for a styling app, and the parts "
+    "when the listing sells a set. You do not see the item: you get its description, written by someone who looked "
+    "carefully at its photos and read the shop's words, and the shop's words themselves. "
+    "Answer with raw JSON only, no code fence, no commentary.")
+
+# Вид і склад частин дають місце речі в образі (`місця_виду`), тож їх другий крок читає окремим коротким запитом, а
+# решту таблиці — з уже відомим видом: у запиті всіх полів (75 тис. знаків) модель писала вид власними словами (вибірка
+# 291: 15–18 речей без місця, костюм-трійка — `shoes`).
+ВИД = ("kind", "parts")
+
 ТАБЛИЦЯ_СИСТЕМНИЙ = (
     "You fill in the code table of one clothing or accessory item from a Ukrainian online shop for a styling app. You "
     "do not see the item: you get its description, written by someone who looked carefully at its photos and read the "
@@ -295,20 +306,63 @@ def повідомлення_опису(слова_крамниці, фото_ш
 
 
 def поля_таблиці():
-    """Поля, які пише другий крок: усі поля моделі, крім оцінок (`ОЦІНКИ`)."""
+    """Поля, які пише другий крок: усі поля моделі, крім оцінок (`ОЦІНКИ`); вид і частини (`ВИД`) — його окремим
+    запитом (`підказка_виду`), решта — запитом таблиці (`підказка_таблиці`)."""
     return tuple(п for п in поля_моделі(None) if п not in ОЦІНКИ)
+
+
+def _відповідь_таблиці():
+    return ('{"code": {<field>: <value>}, '
+            '"from_shop": [<fields whose value comes from the shop\'s words and not from the description>], '
+            '"shop_says": {<visible field>: <the shop\'s value when it differs from what the description says the '
+            'photos show>}}')
+
+
+def _правила_невідомого():
+    стани = ВИЗНАЧЕННЯ["стани_en"]
+    return ("- \"unknown\": the description and the shop's words do not say it. Where they are silent, write "
+            "\"unknown\"; do not guess from the kind of item.",
+            f"- uncertain: the description is not sure, or names two or three possible values; "
+            f"{стани['uncertain'].split(': ', 1)[-1]}.")
+
+
+@lru_cache(maxsize=1)
+def підказка_виду():
+    """Системний текст другого кроку для виду й частин комплекту (`ВИД`): лише їхні картки."""
+    т = [ВИД_СИСТЕМНИЙ, "", "=== ANSWER ===", _відповідь_таблиці(), "", "=== RULES ===",
+         "- The description says what the photos show: the kind comes from the description; when the shop's words "
+         "name another kind, keep the description's and record the shop's in shop_says. Mark in from_shop a field "
+         "whose value comes from the shop's words.",
+         _ПРАВИЛА_ПОЛІВ[1],
+         '- parts: "none" when the listing sells one item.',
+         *_правила_невідомого(),
+         "",
+         "=== FIELDS ==="]
+    for поле in ВИД:
+        т += [_картка_поля(поле, таблиця=True), ""]
+    return "\n".join(т[:-1]) + "\n"
+
+
+def повідомлення_виду(опис, слова_крамниці, таблиця=None, частина=None):
+    """Текст користувача запиту виду: опис, слова крамниці, таблиця мірок; `частина` — (вид, номер, з скількох)."""
+    т = [f"The description, the shop's words{' and size table' if таблиця else ''} of one item follow.", "",
+         "=== DESCRIPTION ===", опис, "", *_слова_крамниці(слова_крамниці, таблиця)]
+    if частина:
+        вид, номер, всього = частина
+        т += ["", "=== THIS ITEM ===",
+              f'The listing sells a set; the description is of part {номер} of {всього}, "{вид}". Name the kind of '
+              'this piece alone, and do not write "parts".']
+    т += ["", "=== CHECKLIST ===", "kind" if частина else ", ".join(ВИД)]
+    return "\n".join(т)
 
 
 @lru_cache(maxsize=1)
 def підказка_таблиці():
-    """Системний текст другого кроку з картками всіх полів таблиці (`поля_таблиці`), також префікс кешу моделі."""
-    стани = ВИЗНАЧЕННЯ["стани_en"]
+    """Системний текст другого кроку з картками полів таблиці (`поля_таблиці`) без виду й частин (`ВИД`, їх читає
+    `підказка_виду`), також префікс кешу моделі."""
     т = [ТАБЛИЦЯ_СИСТЕМНИЙ, "",
          "=== ANSWER ===",
-         '{"code": {<field>: <value>}, '
-         '"from_shop": [<fields whose value comes from the shop\'s words and not from the description>], '
-         '"shop_says": {<visible field>: <the shop\'s value when it differs from what the description says the '
-         'photos show>}}',
+         _відповідь_таблиці(),
          "",
          "=== RULES ===",
          "- The description says what the photos show. Visible features (kind, colour, print, cut, length, details) "
@@ -319,11 +373,11 @@ def підказка_таблиці():
          *_ПРАВИЛА_ПОЛІВ,
          "- For every shoe with a shaft, read shoe_height from the upper edge against the leg at its worn position.",
          *_ПРАВИЛА_МІРОК,
+         "- The kind of the item is already read and stands under THIS ITEM; fill in the fields for that kind of "
+         "item.",
          "- Use a listed code when it fits. If no code fits, use your own words for the value or part of a value. "
          "Use numbers for measurements. Apply the colour register as specified in its field card.",
-         "- \"unknown\": the description and the shop's words do not say it. Where they are silent, write \"unknown\"; "
-         "do not guess from the kind of item.",
-         f"- uncertain: the description is not sure, or names two or three possible values; {стани['uncertain'].split(': ', 1)[-1]}.",
+         *_правила_невідомого(),
          "- \"none\": the description or the shop's words say the feature is absent (no print, no lining, no hood, no "
          "straps) — a value, not unknown.",
          '- Use the same value format for "shop_says" as for that field (colour — a shade list).',
@@ -334,21 +388,25 @@ def підказка_таблиці():
          "",
          "=== FIELDS ==="]
     for поле in поля_таблиці():
-        т += [_картка_поля(поле, таблиця=True), ""]
+        if поле not in ВИД:
+            т += [_картка_поля(поле, таблиця=True), ""]
     return "\n".join(т[:-1]) + "\n"
 
 
-def повідомлення_таблиці(опис, слова_крамниці, таблиця=None, частина=None):
-    """Текст користувача другого кроку: опис першого кроку, слова крамниці, таблиця мірок і перелік полів; кадрів
-    нема. `частина` — (вид, номер, з скількох): таблиця однієї частини комплекту з її опису."""
+def повідомлення_таблиці(опис, слова_крамниці, таблиця=None, частина=None, вид=None):
+    """Текст користувача другого кроку: опис першого кроку, слова крамниці, таблиця мірок, уже прочитаний вид (`вид`) і
+    перелік полів; кадрів нема. `частина` — (вид, номер, з скількох): таблиця однієї частини комплекту з її опису."""
     т = [f"The description, the shop's words{' and size table' if таблиця else ''} of one item follow.", "",
          "=== DESCRIPTION ===", опис, "", *_слова_крамниці(слова_крамниці, таблиця)]
     if частина:
         вид, номер, всього = частина
         т += ["", "=== THIS ITEM ===",
               f'The listing sells a set; the description is of part {номер} of {всього}, a "{вид}". Fill in the table '
-              'for this piece alone, as one ordinary item, not for the set, and do not write "parts".']
-    т += ["", "=== CHECKLIST ===", ", ".join(("kind", *(п for п in поля_таблиці() if п != "kind")))]
+              'for this piece alone, as one ordinary item, not for the set.']
+    if вид is not None:
+        т += ([] if частина else ["", "=== THIS ITEM ==="]) + [
+            "Its kind: " + (вид if isinstance(вид, str) else json.dumps(вид, ensure_ascii=False)) + "."]
+    т += ["", "=== CHECKLIST ===", ", ".join(п for п in поля_таблиці() if п not in ВИД)]
     return "\n".join(т)
 
 
@@ -854,38 +912,64 @@ def описати(слова_крамниці, фото, модель, табл
     return None, спроб
 
 
-def розкласти(місце, опис, слова_крамниці, модель, таблиця=None, частина=None):
-    """Крок другий: опис і слова крамниці без кадрів → (запис `розібрати` з цим описом, викликів). Відповідь не JSON чи
-    огризок (чотири поля й менше) — одна нова спроба. Оцінок (`ОЦІНКИ`) другий крок не пише: якщо модель їх таки дала,
-    у запис вони не йдуть — їх тримає чинний файл."""
-    for спроб in (1, 2):
-        запис = розібрати(модель(підказка_таблиці(), повідомлення_таблиці(опис, слова_крамниці, таблиця, частина), ()),
-                          місце)
-        if len(запис["код"]) > 4:  # відповідь не JSON дає порожній код
-            break
-    for поле in ОЦІНКИ:
+def _прибрати(запис, поля):
+    """Поля `поля` з коду, слів, джерел і слів крамниці запису."""
+    for поле in поля:
         запис["код"].pop(поле, None)
         for де in запис.get("слова", {}).values():
             де.pop(поле, None)
-    запис["слова"] = {де: сл for де, сл in запис.get("слова", {}).items() if сл}
+    запис["крамниця"] = [п for п in запис["крамниця"] if п not in поля]
+    запис["крамниця_каже"] = {п: в for п, в in запис["крамниця_каже"].items() if п not in поля}
+
+
+def розкласти(місце, опис, слова_крамниці, модель, таблиця=None, частина=None, вид=None):
+    """Крок другий: опис і слова крамниці без кадрів → (запис `розібрати` з цим описом, викликів). Спершу вид і частини
+    комплекту окремим коротким запитом (`підказка_виду`; відповідь без виду — одна нова спроба), потім решта таблиці з
+    уже відомим видом (`підказка_таблиці`; не JSON чи огризок — чотири поля й менше — одна нова спроба). `вид` — уже
+    відомий вид (частина комплекту — з переліку частин набору): тоді запиту виду нема. Оцінок (`ОЦІНКИ`) другий крок не
+    пише: якщо модель їх таки дала, у запис вони не йдуть — їх тримає чинний файл."""
+    викликів = 0
+    if вид is None:
+        for викликів in (1, 2):
+            запис_виду = розібрати(модель(підказка_виду(), повідомлення_виду(опис, слова_крамниці, таблиця, частина),
+                                          ()), місце)
+            if "kind" in запис_виду["код"]:
+                break
+        _прибрати(запис_виду, [п for п in поля_моделі(None) if п not in (ВИД[:1] if частина else ВИД)])
+    else:
+        запис_виду = {"код": {"kind": вид}, "крамниця": [], "крамниця_каже": {}, "збої": []}
+    вид = запис_виду["код"].get("kind", НЕВІДОМО)
+    for спроб in (1, 2):
+        запис = розібрати(модель(підказка_таблиці(), повідомлення_таблиці(опис, слова_крамниці, таблиця, частина, вид),
+                                 ()), місце)
+        if len(запис["код"]) > 4:  # відповідь не JSON дає порожній код
+            break
+    _прибрати(запис, (*ОЦІНКИ, *ВИД))
+    запис["код"] = {**запис_виду["код"], **запис["код"]}
+    запис["крамниця"] = sorted({*запис_виду["крамниця"], *запис["крамниця"]}, key=_ПОРЯДОК.__getitem__)
+    запис["крамниця_каже"] = {**запис_виду["крамниця_каже"], **запис["крамниця_каже"]}
+    запис["збої"] = запис_виду["збої"] + запис["збої"]
+    слова = {де: {**запис_виду.get("слова", {}).get(де, {}), **запис.get("слова", {}).get(де, {})}
+             for де in {*запис_виду.get("слова", {}), *запис.get("слова", {})}}
+    запис["слова"] = {де: сл for де, сл in слова.items() if сл}
     if not запис["слова"]:
         del запис["слова"]
-    запис["крамниця"] = [п for п in запис["крамниця"] if п not in ОЦІНКИ]
-    запис["крамниця_каже"] = {п: в for п, в in запис["крамниця_каже"].items() if п not in ОЦІНКИ}
     запис["опис"] = опис
-    return запис, спроб
+    return запис, викликів + спроб
 
 
-def _прочитати_частину(модель, слова_крамниці, фото, таблиця, частина, слот, опис=None):
+def _прочитати_частину(модель, слова_крамниці, фото, таблиця, частина, слот, опис=None, вид=None):
     """Одна частина комплекту — окремо, як річ (паспорт, п.1): опис тими самими кадрами й текстом крамниці (якщо його ще
-    нема) і таблиця з нього. Поля частини беруться лише з її таблиці: з рівня набору в частину код нічого не переносить."""
+    нема) і таблиця з нього. Вид частини — з переліку частин набору (`вид`), коли він там є. Поля частини беруться лише
+    з її таблиці: з рівня набору в частину код нічого іншого не переносить."""
     місце = слот if слот in МІСЦЯ else None
     викликів = 0
     if опис is None:
         опис, викликів = описати(слова_крамниці, фото, модель, таблиця, частина)
     if опис is None:
         return {"код": {}, "збої": ["опису частини нема"], "опис": НЕВІДОМО}, викликів
-    запис, спроб = розкласти(місце, опис, слова_крамниці, модель, таблиця, частина)
+    запис, спроб = розкласти(місце, опис, слова_крамниці, модель, таблиця, частина,
+                             вид if вид not in (None, НЕВІДОМО) else None)
     return запис, викликів + спроб
 
 
@@ -914,11 +998,13 @@ def записати(місце_речі, слова_крамниці, фото,
         нові, опис_частин = [], []
         описи_частин = описи.get("частини") or {}
         for н, ч in enumerate(частини, 1):
-            вид = ч.get("kind") if isinstance(ч.get("kind"), str) else "part"
+            вид = ч.get("kind")
+            вид = вид if isinstance(вид, str) else " or ".join(вид[НЕ_ПЕВНИЙ]) if isinstance(вид, dict) and \
+                isinstance(вид.get(НЕ_ПЕВНИЙ), list) else "part"
             чит, спроб = _прочитати_частину(модель, слова_крамниці, фото, таблиця, (вид, н, len(частини)),
-                                            ч.get("slot"), описи_частин.get(str(н)))
+                                            ч.get("slot"), описи_частин.get(str(н)), ч.get("kind"))
             запис["викликів"] += спроб
-            if not чит["код"]:  # частина не прочиталась: лишається вид і місце з таблиці набору, збій — у запису
+            if not set(чит["код"]) - set(ВИД):  # таблиця частини не прочиталась: вид і місце — з набору, збій — у запису
                 запис["збої"].append(f"parts[{н}]: частину не прочитано: {'; '.join(чит['збої'])[:200]}")
                 нові.append(ч)
                 опис_частин.append({"опис": чит["опис"]} if чит["опис"] != НЕВІДОМО else None)

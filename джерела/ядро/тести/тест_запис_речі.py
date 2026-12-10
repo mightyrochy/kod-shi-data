@@ -75,21 +75,27 @@ class ДваКроки(unittest.TestCase):
     def test_опис_без_полів_а_таблиця_з_опису_без_кадрів_і_без_оцінок(self):
         виклики = []
         р = запис.записати("взуття", "Черевики челсі", ("a.jpg",), двома_кроками(ВІДПОВІДЬ_ЧЕРЕВИКИ, виклики=виклики))
-        (с1, т1, ф1), (с2, т2, ф2) = виклики
-        self.assertEqual((с1, ф1, с2, ф2), (запис.ОПИС_СИСТЕМНИЙ, ("a.jpg",), запис.підказка_таблиці(), ()))
+        (с1, т1, ф1), (св, тв, фв), (с2, т2, ф2) = виклики
+        self.assertEqual((с1, ф1, св, фв, с2, ф2),
+                         (запис.ОПИС_СИСТЕМНИЙ, ("a.jpg",), запис.підказка_виду(), (), запис.підказка_таблиці(), ()))
         # Запит опису — кілька речень у дусі слів власника: жодного поля, переліку, шкали чи оцінки.
         слова = set(re.findall(r"[a-z_]+", (с1 + т1).lower()))
         self.assertEqual(слова & set(запис.ПОЛЯ), set())
         self.assertNotIn("###", с1 + т1)
         self.assertIn("will later be laid out into a unified code table", с1)
         self.assertIn("Черевики челсі", т1)
+        self.assertIn("=== DESCRIPTION ===\n" + ОПИС, тв)
         self.assertIn("=== DESCRIPTION ===\n" + ОПИС, т2)
+        # Вид і частини — окремим коротким запитом; решта таблиці — з уже відомим видом.
+        self.assertEqual(tuple(р_.split()[1] for р_ in св.splitlines() if р_.startswith("### ")), запис.ВИД)
         поля = tuple(р_.split()[1] for р_ in с2.splitlines() if р_.startswith("### "))
-        self.assertEqual(поля, запис.поля_таблиці())
+        self.assertEqual(поля, tuple(п for п in запис.поля_таблиці() if п not in запис.ВИД))
+        self.assertIn("=== THIS ITEM ===\nIts kind: ankle_boots.", т2)
         self.assertEqual(set(поля) & set(запис.ОЦІНКИ), set())
         self.assertIn("keep the description's value", с2)
         # Таблиця бере код із відповіді другого кроку, а опис — з першого; оцінок, які модель дала без запиту, нема.
-        self.assertEqual((р["опис"], р["викликів"], р["код"]["material"]), (ОПИС, 2, "leather"))
+        self.assertEqual((р["опис"], р["викликів"], р["код"]["material"]), (ОПИС, 3, "leather"))
+        self.assertEqual(next(iter(р["код"])), "kind")
         self.assertNotIn("dressiness", р["код"])
         self.assertEqual(р["крамниця_каже"], {"heel_shape": "stiletto"})
 
@@ -97,8 +103,8 @@ class ДваКроки(unittest.TestCase):
         виклики = []
         for місце in ("верх", "сумка", "взуття", None):
             запис.записати(місце, "Черевики челсі", ("a.jpg",), двома_кроками(ВІДПОВІДЬ_ЧЕРЕВИКИ, виклики=виклики))
-        self.assertEqual(len(виклики), 8)
-        self.assertEqual(len(set(виклики)), 2)
+        self.assertEqual(len(виклики), 12)
+        self.assertEqual(len(set(виклики)), 3)
 
     def test_картка_таблиці_просить_відкритий_запис_і_всі_види(self):
         текст = запис.підказка_таблиці()
@@ -106,8 +112,12 @@ class ДваКроки(unittest.TestCase):
         self.assertIn('Where they are silent, write "unknown"', текст)
         відкрите = текст.split("### other_observations (", 1)[1].split("\n### ", 1)[0]
         self.assertIn("every further observable or stated fact about this item that no other field captures", відкрите)
-        self.assertIn("from description", текст.split("### kind (", 1)[1].split("\n", 1)[0])
-        види = текст.split("### kind (", 1)[1].split("\n### ", 1)[0]
+        self.assertNotIn("### kind (", текст)
+        self.assertNotIn("### parts (", текст)
+        вид = запис.підказка_виду()
+        self.assertIn('Where they are silent, write "unknown"', вид)
+        self.assertIn("from description", вид.split("### kind (", 1)[1].split("\n", 1)[0])
+        види = вид.split("### kind (", 1)[1].split("\n### ", 1)[0]
         коди = {р.split(":", 1)[0][2:] for р in види.splitlines() if р.startswith("- ")}
         за_місцем = запис.ПОЛЯ["kind"]["значення"]["за_місцем"]
         self.assertEqual(коди, {к for група in за_місцем.values() for к in група["коди"]})
@@ -115,9 +125,9 @@ class ДваКроки(unittest.TestCase):
             self.assertNotIn(f"### {поле} (", текст)
 
     def test_вид_без_кадрів_загальний_і_місце_з_нього(self):
-        """Опис «drop or stud earrings» не розрізняє сусідніх видів; таблиця без кадрів пише загальний вид, і річ
+        """Опис «drop or stud earrings» не розрізняє сусідніх видів; запит виду без кадрів пише загальний вид, і річ
         дістає місце, а не «невідомо» (вибірка 300 двома кроками: 18 із 291 речей без місця — власні слова виду)."""
-        вид = запис.підказка_таблиці().split("### kind (", 1)[1].split("\n- ", 1)[0]
+        вид = запис.підказка_виду().split("### kind (", 1)[1].split("\n- ", 1)[0]
         self.assertIn("write the general kind: necklace, necklace_choker, necklace_chain, earrings, bracelet, headwear",
                       вид)
         self.assertNotIn("general kind", запис.підказка().split("### kind (", 1)[1].split("\n### ", 1)[0])
@@ -142,8 +152,8 @@ class ДваКроки(unittest.TestCase):
         виклики = []
         наново = запис.записати("взуття", "Черевики челсі", (), двома_кроками(ВІДПОВІДЬ_ЧЕРЕВИКИ, виклики=виклики),
                                 описи=запис.описи_запису(р))
-        self.assertEqual([(в[0], в[2]) for в in виклики], [(запис.підказка_таблиці(), ())])
-        self.assertEqual((наново["код"], наново["опис"], наново["викликів"]), (р["код"], р["опис"], 1))
+        self.assertEqual([(в[0], в[2]) for в in виклики], [(запис.підказка_виду(), ()), (запис.підказка_таблиці(), ())])
+        self.assertEqual((наново["код"], наново["опис"], наново["викликів"]), (р["код"], р["опис"], 2))
         self.assertEqual(запис.описи_запису({"опис": НЕВІДОМО}), {})
 
 
@@ -153,7 +163,8 @@ class БезМісця(unittest.TestCase):
     def test_місце_з_виду_двома_кроками(self):
         виклики = []
         р = запис.записати(None, "Черевики челсі", ("a.jpg",), двома_кроками(ВІДПОВІДЬ_ЧЕРЕВИКИ, виклики=виклики))
-        self.assertEqual(([в[0] for в in виклики], р["викликів"]), ([запис.ОПИС_СИСТЕМНИЙ, запис.підказка_таблиці()], 2))
+        self.assertEqual(([в[0] for в in виклики], р["викликів"]),
+                         ([запис.ОПИС_СИСТЕМНИЙ, запис.підказка_виду(), запис.підказка_таблиці()], 3))
         self.assertEqual((р["місце"], р["джерело_місця"]), ("взуття", "код"))
         за_місцем = запис.записати("взуття", "Черевики челсі", ("a.jpg",), двома_кроками(ВІДПОВІДЬ_ЧЕРЕВИКИ))
         self.assertEqual(р["код"], за_місцем["код"])
@@ -235,15 +246,15 @@ class Розбір(unittest.TestCase):
                 self.assertEqual(р["збої"], [])
         self.assertEqual(запис.місця_виду("bottoms"), ())  # неоднозначне слово місцем не стає
 
-    def test_перелік_полів_у_повідомленні_таблиці_кожне_поле_раз_і_вид_першим(self):
-        """Крок 4а #5657: повідомлення другого кроку несе перелік усіх полів таблиці (без виведених і оцінок), вид —
-        першим, щоб модель не пропускала поле мовчки."""
-        повідомлення = запис.повідомлення_таблиці(ОПИС, "слова")
-        перелік = повідомлення.split("=== CHECKLIST ===")[1].strip().splitlines()[-1].split(", ")
-        self.assertEqual(перелік[0], "kind")
-        self.assertEqual(sorted(перелік), sorted(запис.поля_таблиці()))
+    def test_перелік_полів_у_повідомленні_таблиці_кожне_поле_раз_а_вид_окремо(self):
+        """Крок 4а #5657: повідомлення другого кроку несе перелік усіх полів таблиці (без виведених і оцінок), щоб модель
+        не пропускала поле мовчки; вид і частини — перелік окремого запиту виду."""
+        перелік = запис.повідомлення_таблиці(ОПИС, "слова").split("=== CHECKLIST ===")[1].strip().split(", ")
+        вид = запис.повідомлення_виду(ОПИС, "слова").split("=== CHECKLIST ===")[1].strip().split(", ")
+        self.assertEqual(вид, list(запис.ВИД))
+        self.assertEqual(sorted(перелік + вид), sorted(запис.поля_таблиці()))
         self.assertEqual(len(перелік), len(set(перелік)))
-        for текст in (запис.підказка(), запис.підказка_таблиці(), запис.ОПИС_СИСТЕМНИЙ):
+        for текст in (запис.підказка(), запис.підказка_таблиці(), запис.підказка_виду(), запис.ОПИС_СИСТЕМНИЙ):
             self.assertNotIn('"why"', текст)
 
     def test_комплект_читають_частинами_кожну_раз_і_поля_частини_лише_з_її_таблиці(self):
@@ -270,12 +281,16 @@ class Розбір(unittest.TestCase):
                     return json.dumps({"code": код}, ensure_ascii=False)
             return набір
         р = запис.записати(None, "Костюм", ("a.jpg",), модель)
-        self.assertEqual(р["викликів"], 6)
-        self.assertEqual([в[0] == запис.ОПИС_СИСТЕМНИЙ for в in виклики], [True, False] * 3)
+        # Опис набору, вид і частини, таблиця набору; кожна частина — опис і таблиця з видом із переліку частин.
+        self.assertEqual(р["викликів"], 7)
+        self.assertEqual([в[0] for в in виклики],
+                         [запис.ОПИС_СИСТЕМНИЙ, запис.підказка_виду()] + [запис.підказка_таблиці(), запис.ОПИС_СИСТЕМНИЙ] * 2
+                         + [запис.підказка_таблиці()])
         self.assertEqual({в[2] for в in виклики if в[0] == запис.ОПИС_СИСТЕМНИЙ}, {("a.jpg",)})
         self.assertNotIn("=== THIS ITEM ===", виклики[0][1])
-        self.assertIn("part 2 of 2", виклики[4][1])
-        self.assertIn("A black trousers, described on its own", виклики[5][1])
+        self.assertIn("part 2 of 2", виклики[5][1])
+        self.assertIn("A black trousers, described on its own", виклики[6][1])
+        self.assertEqual([р_["kind"] for р_ in р["код"]["parts"]], ["jacket", "trousers"])
         жакет, штани = р["код"]["parts"]
         self.assertEqual((жакет["slot"], жакет["fit"], штани["slot"], штани["rise"]), ("верхній_шар", "relaxed", "низ", "high"))
         self.assertNotIn("colour", жакет)  # колір набору в частину не переноситься
@@ -286,11 +301,11 @@ class Розбір(unittest.TestCase):
     def test_частина_що_не_прочиталась_лишає_вид_і_місце_а_збій_пишеться(self):
         набір = json.dumps({"code": {"kind": "set", "parts": [{"kind": "jacket", "slot": "верхній_шар"}],
                                      "exposure": "none", "fit": "relaxed", "lining": "none", "collar": "none"}})
-        відповіді = iter([набір, "не JSON", "ще не JSON"])
+        відповіді = iter([набір, набір, "не JSON", "ще не JSON"])
         р = запис.записати(None, "Костюм", ("a.jpg",),
                            lambda с, т, ф: ОПИС if с == запис.ОПИС_СИСТЕМНИЙ else next(відповіді))
         self.assertEqual(р["код"]["parts"], [{"kind": "jacket", "slot": "верхній_шар"}])
-        self.assertEqual(р["викликів"], 5)  # опис і таблиця набору, опис частини й дві спроби її таблиці
+        self.assertEqual(р["викликів"], 6)  # опис, вид і таблиця набору, опис частини й дві спроби її таблиці
         self.assertTrue(any(з.startswith("parts[1]: частину не прочитано") for з in р["збої"]))
 
     def test_поле_іншого_місця_зберігається_а_виведене_відкинуто(self):
@@ -369,7 +384,7 @@ class ВиведенняЙРядокКандидата(unittest.TestCase):
         р = запис.записати("верх", "Кардиган", ("a.jpg",),
                            двома_кроками(json.dumps({"code": {"kind": "cardigan", "fit": "relaxed", "lining": "none",
                                                                        "collar": "none", "exposure": "none"}}), виклики=виклики))
-        self.assertEqual((len(виклики), р["викликів"]), (2, 2))
+        self.assertEqual((len(виклики), р["викликів"]), (3, 3))
         self.assertEqual((р["місце"], р["джерело_місця"]), ("верх", "каталог"))
 
     def test_розтяжність_і_як_носять(self):
