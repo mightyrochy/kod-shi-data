@@ -6,6 +6,7 @@
 import json
 import unittest
 from math import inf
+from unittest.mock import patch
 
 from формальність import смуга_щабля
 
@@ -14,8 +15,9 @@ from ядро.поняття import НЕВІДОМО
 from ядро.тести import ситуації
 
 
-def _річ(ід, слот, ошатність=None, чия=None):
-    код = {"dressiness": ошатність} if ошатність else {}
+def _річ(ід, слот, ошатність=None, чия=None, **код):
+    if ошатність:
+        код["dressiness"] = ошатність
     р = річ.читати({"id": ід, "слот": слот, "назва": ід, "ціна": 100, "мітки_речі": {"місце": слот, "код": код}})
     return р if чия is None else type(р)(**{**р.__dict__, "чия": чия})
 
@@ -143,6 +145,39 @@ def _кардиган(ід="к", warmth="warm"):
 
 def _пальто(ід="п", warmth="medium"):
     return _одяг(ід, "верхній_шар", kind="coat", construction="woven", sleeve_length="wrist", warmth=warmth)
+
+
+class РеєстрПротиНагоди(unittest.TestCase):
+    def test_реєстр_без_підтвердженої_смуги_невідомий(self):
+        речі = [_річ("а", "верх", "everyday", register=[{"style": "streetwear", "confidence": "high"}]),
+                _річ("б", "низ", "everyday")]
+        день = _ситуація("smart")
+        self.assertIn("register", речі[0].код)
+        self.assertEqual(величини.реєстр_проти_нагоди(речі, _день("smart")), ("невідомо", ()))
+        заяви = list(величини.заяви({"а": 1, "б": 2}, день, речі))
+        self.assertFalse(any(правило == "K-REG-06" for правило, _, _, _ in заяви))
+        self.assertTrue(any(код == "outfit_dressiness_off_occasion" for _, код, _, _ in заяви))
+
+    def test_підтверджені_смуги_дають_одну_підказку_на_образ(self):
+        # Смуги в цій фікстурі перевіряють порівняння меж, їхніх значень для реєстрів тест не встановлює.
+        д = _день("smart")
+        інша_смуга, смуга_дня = (0, 1), (2, 3)
+        р = {"style": "streetwear", "confidence": "high"}
+        с = {"style": "classic", "confidence": "high"}
+        поза = [_річ("а", "верх", "smart", register=[р]), _річ("б", "низ", "smart", register=[р])]
+        поруч = _річ("в", "взуття", "smart", register=[с])
+        межова = _річ("г", "сумка", "smart", register=[р, с])
+        with patch.object(величини, "СМУГИ_РЕЄСТРІВ", {"streetwear": інша_смуга, "classic": смуга_дня}):
+            self.assertEqual(величини.реєстр_проти_нагоди([поруч], д), ("ні", ()))
+            self.assertEqual(величини.реєстр_проти_нагоди([межова], д), ("невідомо", ()))
+            self.assertEqual(величини.реєстр_проти_нагоди([поруч], д, поза_каталогом=1), ("невідомо", ()))
+            self.assertEqual(величини.реєстр_проти_нагоди(поза, _день()), ("невідомо", ()))
+            заяви = [з for з in величини.заяви({"а": 1, "б": 2, "в": 3}, _ситуація("smart"), [*поза, поруч])
+                     if з[0] == "K-REG-06"]
+        (правило, код, номери, дані), = заяви
+        self.assertEqual((правило, код, номери), ("K-REG-06", "outfit_register_off_occasion", (1, 2)))
+        self.assertEqual((дані["сила"], дані["вага"], дані["ремонт"]), (None, None, None))
+        self.assertTrue(величини.слова(код, дані["факти"]))
 
 
 class ТеплоОбразу(unittest.TestCase):
@@ -966,7 +1001,7 @@ class ПорівнянняПісляРемонту(unittest.TestCase):
             return Вирок(образ=ід, версія_ситуації=1, заяви=tuple(Заява(f"{ід}{і}", к) for і, к in enumerate(коди)))
 
         до = вирок("о", "outfit_dressiness_gap", "outfit_dressiness_off_occasion", "інша_заява")
-        після = вирок("о:ремонт", "outfit_dressiness_off_occasion")
+        після = вирок("о:ремонт", "outfit_dressiness_off_occasion", "outfit_register_off_occasion")
         self.assertEqual(величини.порівняти(до, після),
                          (("outfit_dressiness_gap",), ("outfit_dressiness_off_occasion",), ()))
         self.assertEqual(величини.порівняти(вирок("о"), вирок("о:ремонт", "outfit_dressiness_gap")),
