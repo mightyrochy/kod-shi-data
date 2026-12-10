@@ -366,6 +366,35 @@ class Розбір(unittest.TestCase):
         self.assertEqual(р["частини_запису"][0]["опис"], "A black jacket, described on its own from the same photos as the whole set.")
         self.assertEqual(запис.описи_запису(р)["частини"]["2"], р["частини_запису"][1]["опис"])
 
+    def test_лише_перший_крок_описує_набір_і_частини_а_таблиця_потім_без_кадрів(self):
+        """Наряд #5654, порядок: перший крок на весь каталог — опис, вид і частини набору, опис кожної частини, без
+        таблиці; таблицю потім пише другий крок з тих описів, кадрів удруге не читаючи."""
+        набір = json.dumps({"code": {"kind": "set", "parts": [{"kind": "jacket", "slot": "верхній_шар"},
+                                                              {"kind": "trousers", "slot": "низ"}]}})
+        виклики = []
+
+        def модель(системний, текст, фото):
+            виклики.append(системний)
+            if системний == запис.ОПИС_СИСТЕМНИЙ:
+                for вид in ("jacket", "trousers"):
+                    if f'a "{вид}"' in текст:
+                        return f"A black {вид}, described on its own from the same photos as the whole set."
+                return "A black suit of a jacket and trousers, sold together as one set."
+            if системний == запис.підказка_виду() or "jacket" not in текст and "trousers" not in текст:
+                return набір
+            return json.dumps({"code": {"kind": "jacket" if "jacket" in текст else "trousers"}})
+        р = запис.описати_річ(None, "Костюм", ("a.jpg",), модель)
+        self.assertEqual(виклики, [запис.ОПИС_СИСТЕМНИЙ, запис.підказка_виду(), запис.ОПИС_СИСТЕМНИЙ,
+                                   запис.ОПИС_СИСТЕМНИЙ])
+        self.assertEqual((р["викликів"], р["місце"], р["код"]["kind"]), (4, "комплект", "set"))
+        self.assertEqual(запис.описи_запису(р), {"опис": "A black suit of a jacket and trousers, sold together as one set.",
+                                                 "частини": {"1": "A black jacket, described on its own from the same photos as the whole set.",
+                                                             "2": "A black trousers, described on its own from the same photos as the whole set."}})
+        виклики.clear()
+        р2 = запис.записати(None, "Костюм", ("a.jpg",), модель, описи=запис.описи_запису(р))
+        self.assertNotIn(запис.ОПИС_СИСТЕМНИЙ, виклики)
+        self.assertEqual([ч["kind"] for ч in р2["код"]["parts"]], ["jacket", "trousers"])
+
     def test_частина_що_не_прочиталась_лишає_вид_і_місце_а_збій_пишеться(self):
         набір = json.dumps({"code": {"kind": "set", "parts": [{"kind": "jacket", "slot": "верхній_шар"}],
                                      "exposure": "none", "fit": "relaxed", "lining": "none", "collar": "none"}})
