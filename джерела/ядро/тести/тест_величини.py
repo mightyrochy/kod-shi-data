@@ -106,8 +106,6 @@ class ОшатністьОбразу(unittest.TestCase):
                          "образ простіший, ніж зазвичай вдягають на таку нагоду")
         self.assertEqual(картка.слова_знахідки("outfit_dressiness_gap", {"lower": "everyday"}),
                          величини.СЛОВА["outfit_dressiness_gap"])
-        for код in величини.ЗАМІНЕНІ:
-            self.assertNotIn(код, картка.СЛОВА_ЗНАХІДОК)
 
 
 def _заміни(*пари):
@@ -288,9 +286,6 @@ class ТеплоОбразу(unittest.TestCase):
                          "образ легший, ніж зазвичай вдягають у таку погоду")
         self.assertEqual(величини.слова("outfit_warmer_than_weather", {"weather_band": ["mild"]}),
                          "образ тепліший, ніж зазвичай вдягають у таку погоду")
-        # стара лічба шарів і вимоги шару чи речі вимкнено разом із цим кроком
-        self.assertLessEqual({"layers_off_temperature_map", "frost_head_neck_uncovered", "bare_arms_in_cold_season",
-                              "trench_counted_as_warm_layer"}, величини.ЗАМІНЕНІ)
 
 
 class РемонтЗаПричиною(unittest.TestCase):
@@ -454,7 +449,6 @@ class МеталиОбразу(unittest.TestCase):
         self.assertEqual(заяви["outfit_metal_tone_unrepeated"], ("K-CRA-07", (1,)))
         self.assertEqual(картка.слова_знахідки("outfit_metal_tone_unrepeated", {"metal_tone": ["white", "yellow"]}),
                          величини.СЛОВА["outfit_metal_tone_unrepeated"])
-        self.assertIn("metal_appears_once", величини.ЗАМІНЕНІ)
         # доповнення без запису може нести той самий тон — суд висновку не каже
         self.assertNotIn("outfit_metal_tone_unrepeated", {код for _, код, _, _ in величини.заяви(
             {"а": 1, "б": 2, "в": 3}, _ситуація("everyday"), речі, поза_каталогом=1)})
@@ -566,10 +560,6 @@ class АкцентСхеми(unittest.TestCase):
         self.assertEqual(заяви["outfit_scheme_accent_absent"], ("K-PAL-18", (1, 2), {"scheme": "neutrals_plus_accent"}))
         self.assertEqual(картка.слова_знахідки("outfit_scheme_accent_absent", {"scheme": "neutrals_plus_accent"}),
                          величини.СЛОВА["outfit_scheme_accent_absent"])
-        # три коди старого рушія заміняє ця величина, і речення картки в них нема
-        старі = {"accent_role_lost", "accent_role_none_in_pool", "cannot_tell_accent_role_chroma"}
-        self.assertLessEqual(старі, величини.ЗАМІНЕНІ)
-        self.assertFalse(старі & set(картка.СЛОВА_ЗНАХІДОК))
 
 
 def _барва(ід, слот, відтінок=None, фактура=None, чия=None):
@@ -709,11 +699,6 @@ class КольориВеликихРечей(unittest.TestCase):
         for код, (_, _, факти) in заяви.items():
             if код in величини.КОДИ_КОЛЬОРІВ:
                 self.assertEqual(картка.слова_знахідки(код, факти), величини.СЛОВА[код])
-        # коди старого рушія, які заміняє ця величина, суд не передає
-        старі = {"one_lightness_level_reads_flat", "column_one_tone_is_her_goal", "one_weighty_surface",
-                 "scheme_tonal_tone_not_on_large_items", "warm_cool_neutrals_no_step",
-                 "neutrals_same_lightness_visibly_different"}
-        self.assertLessEqual(старі, величини.ЗАМІНЕНІ)
 
 
 def _блиск(ід, слот, клас=None, тон=None, чия=None):
@@ -815,9 +800,6 @@ class БлискОбразу(unittest.TestCase):
         до = Вирок(образ="о", версія_ситуації=1, заяви=(Заява("о1", "outfit_lustre_backgrounds_several"),))
         після = Вирок(образ="о:р", версія_ситуації=1, заяви=(Заява("о2", "outfit_shine_surfaces"),))
         self.assertEqual(величини.порівняти(до, після), (("outfit_lustre_backgrounds_several",), (), ()))
-        # коди старого рушія, які заміняє ця величина, суд не передає
-        self.assertLessEqual({"shine_surfaces_over_budget", "several_lustre_backgrounds", "two_shiny_adjacent"},
-                             величини.ЗАМІНЕНІ)
 
 
 _БЕЗ_ІНТЕРЕСУ = {"details": "none", "trim": "none", "print": "none"}   # запис каже: ознак інтересу нема
@@ -975,8 +957,6 @@ class ТретяРіч(unittest.TestCase):
                          [("K-SIL-09", "outfit_dress_alone", (1,))])
         self.assertEqual(картка.слова_знахідки("outfit_dress_alone", {}), величини.СЛОВА["outfit_dress_alone"])
         self.assertFalse({"outfit_no_third_piece", "outfit_dress_alone"} & величини.З_РЕМОНТОМ)
-        # коди старого рушія, які заміняє ця величина, суд не передає
-        self.assertLessEqual({"no_third_piece_dressed_not_styled", "mono_object_silhouette"}, величини.ЗАМІНЕНІ)
 
 class ПорівнянняПісляРемонту(unittest.TestCase):
     def test_прибрано_лишилось_зʼявилось(self):

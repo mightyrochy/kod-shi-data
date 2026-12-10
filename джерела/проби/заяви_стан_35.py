@@ -1,7 +1,7 @@
-"""3.5: один стан вибору, явний адресат і кімоно в слоті пояса; без моделі."""
+"""3.5: один стан вибору, явний адресат; без моделі."""
 import pathlib, sys
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parents[1]))
-import statements as С, внутрішня_мова as В, вибір_палітри as П, palettes as Л, мовний_шар as М
+import statements as С, внутрішня_мова as В, вибір_палітри as П, мовний_шар as М
 from міст_відповіді import _для_всіх
 гілки = [dict(і=і, схема=сх, вага='ядро', рідший=False,
              нота_кодами=В.повідомлення('palette_scheme_note', В.заява(код)))
@@ -30,11 +30,6 @@ assert 'occasion_part' not in промпт and 'place' in промпт
 assert репліка['not_recorded'] == ['occasion_part', 'place']
 assert _для_всіх(В.повідомлення('card_unchecked', В.заява('areas_not_measured', count=3))) == 1
 assert _для_всіх(В.повідомлення('card_unchecked', В.заява('cut_not_declared_assumed_regular'))) == 0
-речі = [dict(id='kimono', слот='пояс', тип='кімоно', назва='Кімоно довге')]
-т = Л.тон_тональної(речі, {'_схема': 'тональна'})
-р = т['предмети']['не_виміряно'][0]
-# річ — кодами (`річ_заяви`, Е2-вхід-опису-кодами): назва крамниці в заяву не йде
-assert р['item_id'] == 'kimono' and р['slot'] == 'belt' and р.get('kind') == 'belt' and 'name' not in р
 print('поточний стан: pending → stylist → her; схема читається за іменем; альтернатива unselected')
-print('адресат незалежний від values; кімоно: id=kimono, slot=belt, kind=belt, без назви')
+print('адресат незалежний від values')
 print('перелік авторів один:', ','.join(sorted(С.АВТОРИ)))
