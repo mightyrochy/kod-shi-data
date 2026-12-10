@@ -6,7 +6,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 import face_features as Ф
 import colorspace as С
 import вибір_палітри as В
-import palette as П
+import палітра_температура as П
 
 
 def main():

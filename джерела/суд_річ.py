@@ -27,7 +27,7 @@ from формальність import (інтервал_типу)
 from суд_чеклісти import (вхід_є as _вхід_є, ТИПОВИЙ_СЛОТ)
 import slots
 import фід_розміри
-import palette as _P
+import палітра_принт as _P
 import композитор_річ as _КРІЧ
 
 

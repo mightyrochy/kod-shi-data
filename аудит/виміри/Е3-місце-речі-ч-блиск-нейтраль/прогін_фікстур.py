@@ -7,7 +7,7 @@ import json, os, sys
 корінь = os.path.abspath(sys.argv[1])
 os.chdir(os.path.join(корінь, "джерела"))
 sys.path.insert(0, os.getcwd())
-import outfit as О, суд_блиск as СБ, colorspace as Ц, palette as П
+import outfit as О, суд_блиск as СБ, colorspace as Ц, палітра_нейтраль as П
 
 F_ТЕПЛА = Ц.features(Ц.hx("#deb295"), Ц.hx("#f1dbaa"), Ц.hx("#759087"))
 F_НЕПРИДАТНА = Ц.features(Ц.hx("#c9b183"), Ц.hx("#f1dbaa"), Ц.hx("#759087"))   # знак осі підтону не стверджується

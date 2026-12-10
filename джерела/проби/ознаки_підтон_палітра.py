@@ -2,7 +2,8 @@
 import json, pathlib, sys
 К = pathlib.Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(К))
-import міст_вхід as М, міст_основи as О, palette as П, colorspace as С, outfit as В
+import міст_вхід as М, міст_основи as О, палітра_розвилка as П, colorspace as С, outfit as В
+from палітра_температура import температура
 
 
 def main():
@@ -18,7 +19,7 @@ def main():
             схеми=[р["схема"] for р in П.розвилка(В.контраст_особи(F))["гілки"]]))
     # Контрольна фікстура spectro: оливкова ознака й окремий її вибір металу.
     вимір = С.features(С.hx("#deb295"), С.hx("#523321"), С.hx("#735632"), джерело="spectro")
-    олива = П.температура(вимір, самозвіт={"метал": "срібло"})
+    олива = температура(вимір, самозвіт={"метал": "срібло"})
     assert олива["клас"] == "оливкова" and олива["метал"] == "срібло"
     print(json.dumps(підсумок, ensure_ascii=False, indent=2))
 
