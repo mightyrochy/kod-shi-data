@@ -2143,6 +2143,18 @@ def _опис_keep_by():
                                 "ceiling — the ceiling; on_windows — true when the judgement rests on the "
                                 "windows of colour words, not on a measurement)",
     "keep_two_three_carriers": "keep two or three carriers, make the rest neutral",
+    # ── АКЦЕНТ СХЕМИ СКЛАДЕНОГО ОБРАЗУ (`ядро/величини.py`; корпус K-PAL-18) — роль нейтралі кольору кожної речі з її
+    # запису; у ядрі заміняє три коди старого рушія нижче (`accent_role_lost`, `accent_role_none_in_pool`,
+    # `cannot_tell_accent_role_chroma`) ──
+    "outfit_scheme_accent_absent": "the colour scheme chosen for the day gives the accent to some places of the "
+                                   "outfit, and every item in those places is a neutral for certain, so the "
+                                   "outfit carries no colour accent (values: scheme — scheme code). An accent is "
+                                   "a colour that cannot be a neutral; there is no chroma threshold. Said only "
+                                   "when each such item is surely a neutral by its record: an item whose colour "
+                                   "may be a colour, an item whose record is silent or an addition from outside "
+                                   "the catalogue keeps it unsaid. Repair: for an item named, items for the same "
+                                   "place whose colour cannot be a neutral, each already tried in this outfit; "
+                                   "taking one is your choice",
     "accent_role_lost": "the scheme gave the slot the role of the accent, and the item in it is quieter than "
                         "the threshold, although the selection did hold items of such chroma (values: scheme "
                         "— scheme code, slot — slot code, chroma_from — the accent chroma threshold, chroma — "
