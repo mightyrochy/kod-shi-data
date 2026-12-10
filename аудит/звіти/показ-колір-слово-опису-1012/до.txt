@@ -1,0 +1,38 @@
+light_grayish_yellowish_brown: записів 1681; «коричнев…» (поза вікном) → «бежев…» (у вікні); перше слово опису: beige 70%, grey 12%, brown 4%; згадує: beige 80%, grey 25%, brown 19%
+pale_yellowish_pink: записів 703; «рожев…» (поза вікном) → «бежев…» (у вікні); перше слово опису: beige 48%, white 27%, pink 8%; згадує: beige 54%, white 31%, pink 22%
+light_brownish_gray: записів 199; «—…» (вікна нема) → «бежев…» (у вікні); перше слово опису: beige 74%, brown 15%, black 3%; згадує: beige 79%, brown 38%, black 17%
+light_yellowish_pink: записів 139; «рожев…» (поза вікном) → «жовт…» (поза вікном); перше слово опису: yellow 42%, beige 14%, pink 11%; згадує: yellow 53%, pink 34%, beige 19%
+dark_grayish_purple: записів 136; «фіолетов…» (поза вікном) → «сір…» (поза вікном); перше слово опису: grey 85%, blue 7%, purple 3%; згадує: grey 96%, purple 35%, blue 14%
+dark_grayish_yellow: записів 115; «жовт…» (поза вікном) → «сір…» (поза вікном); перше слово опису: grey 83%, black 10%, brown 3%; згадує: grey 92%, black 24%, white 16%
+light_brown: записів 107; «коричнев…» (поза вікном) → «бежев…» (у вікні); перше слово опису: beige 49%, brown 33%, black 5%; згадує: beige 58%, brown 50%, black 17%
+moderate_yellowish_pink: записів 65; «рожев…» (поза вікном) → «бежев…» (у вікні); перше слово опису: beige 82%, brown 12%, black 2%; згадує: beige 89%, brown 23%, pink 12%
+vivid_purplish_red: записів 58; «червон…» (поза вікном) → «рожев…» (поза вікном); перше слово опису: pink 93%, purple 3%, white 2%; згадує: pink 100%, red 17%, purple 16%
+dark_grayish_olive: записів 52; «оливков…» (поза вікном) → «сір…» (поза вікном); перше слово опису: grey 77%, olive 21%, black 2%; згадує: grey 87%, olive 35%, black 23%
+dark_grayish_green: записів 43; «зелен…» (у вікні) → «сір…» (у вікні); перше слово опису: grey 63%, green 26%, black 5%; згадує: grey 70%, green 53%, black 21%
+light_greenish_gray: записів 40; «сір…» (у вікні) → «зелен…» (у вікні); перше слово опису: green 68%, grey 10%, white 10%; згадує: green 92%, grey 45%, white 35%
+blackish_red: записів 32; «червон…» (поза вікном) → «чорн…» (поза вікном); перше слово опису: black 94%, brown 3%, red 3%; згадує: black 94%, red 9%, brown 9%
+grayish_yellowish_pink: записів 26; «рожев…» (поза вікном) → «бежев…» (у вікні); перше слово опису: beige 38%, grey 35%, brown 15%; згадує: beige 58%, grey 46%, brown 35%
+dark_bluish_gray: записів 23; «сір…» (у вікні) → «син…» (у вікні); перше слово опису: blue 83%, grey 9%, white 4%; згадує: blue 87%, black 22%, grey 17%
+
+== спинило друге джерело (центроїд у вікні слова родини, поза вікном слова опису):
+light_grayish_purplish_red: записів 298; «рожев…» (у вікні) → «сір…» (поза вікном); перше слово опису: grey 42%, pink 13%, blue 13%; згадує: grey 50%, blue 22%, pink 21%
+light_grayish_brown: записів 101; «коричнев…» (у вікні) → «сір…» (поза вікном); перше слово опису: grey 64%, beige 16%, brown 10%; згадує: grey 78%, brown 30%, beige 30%
+light_purplish_gray: записів 78; «сір…» (у вікні) → «фіолетов…» (поза вікном); перше слово опису: purple 50%, light_blue 31%, blue 8%; згадує: purple 55%, light_blue 31%, white 28%
+light_grayish_red: записів 67; «рожев…» (у вікні) → «сір…» (поза вікном); перше слово опису: grey 43%, pink 40%, red 9%; згадує: grey 55%, pink 45%, white 30%
+
+== таблиця «назви_відтінків» у `ядро/дані/назва_з_запису.json`: НЕ ЗБІГАЄТЬСЯ з правилом; за правилом:
+{"бежев": ["grayish_yellowish_pink", "light_brown", "light_brownish_gray", "light_grayish_yellowish_brown", "moderate_yellowish_pink", "pale_yellowish_pink"], "жовт": ["light_yellowish_pink"], "сір": ["dark_grayish_green", "dark_grayish_olive", "dark_grayish_purple", "dark_grayish_yellow"], "рожев": ["vivid_purplish_red"], "зелен": ["light_greenish_gray"], "чорн": ["blackish_red"], "син": ["dark_bluish_gray"]}
+
+== записи, чий опис починає колір не тим словом, яким його зве код: 4657 із 24523 записів зі словом кольору в описі; найбільші відтінки:
+light_grayish_yellowish_brown («бежевий»): 455 із 1681
+very_dark_purplish_red («червоний»): 377 із 520
+pale_yellowish_pink («бежевий»): 293 із 703
+light_grayish_purplish_red («рожевий»): 251 із 298
+light_bluish_gray («сірий»): 159 із 288
+moderate_yellowish_brown («коричневий»): 158 із 323
+dark_grayish_purple («фіолетовий»): 132 із 136
+white («білий»): 123 із 1405
+yellowish_white («білий»): 122 із 2059
+dark_grayish_yellow («жовтий»): 113 із 115
+light_yellowish_pink («рожевий»): 102 із 139
+dark_reddish_brown («коричневий»): 99 із 582
