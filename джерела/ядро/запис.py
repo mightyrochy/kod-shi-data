@@ -116,11 +116,13 @@ def назва_виду(вид, місце=None):
 # (`мітки_речі.json`) модель, що читає текст; де опис мовчить — «невідомо», де крамниця каже інше — `крамниця_каже`.
 # Фото читають раз: зміна таблиці повторює лише другий крок (`записати(..., описи=...)`).
 ОПИС_СИСТЕМНИЙ = (
-    "Look carefully at these images and describe the clothing item in them. The shop's caption is there only so you "
-    "know which item is sold: do not retell it and do not check it against the photos. Write only what you see of that "
-    "item in the photos, in detail, and not the other clothes it is worn with: your words will later be laid out into "
+    "Look carefully at these images and describe the clothing item in them. The shop's caption names the item that is "
+    "sold, and when it sells a set, that is every piece of the set: describe that item and not the other clothes it is "
+    "worn with. The caption is there only so you know which item it is: do not retell it and do not check it against "
+    "the photos; write only what you see of the item in the photos, in detail. Your words will later be laid out into "
     "a unified code table, and that code is used in an app that recommends clothes to people depending on how they "
-    "look, the weather, the occasion and so on. Write in English, in plain prose, without headings or lists.")
+    "look, the weather, the occasion and so on. Write in English, whatever the language of the caption, in plain "
+    "prose, without headings or lists.")
 
 # Оцінки речі за нашими ознаками другий крок не судить (паспорт, п.6; слово власника 10.12 17:45 UTC): вони лишаються з
 # чинного файлу каталогу як є, доки не вирішено, хто судить придатність речі. `dressiness_basis` — пояснення меж
@@ -304,6 +306,7 @@ def повідомлення_опису(слова_крамниці, фото_ш
         т += ["", "=== THIS ITEM ===",
               f'The listing sells a set. Describe only part {номер} of {всього}, a "{вид}", as one item; the other '
               "pieces show only how it is worn."]
+    т += ["", "Describe in English the item this caption sells, as the photos show it."]
     return "\n".join(т)
 
 

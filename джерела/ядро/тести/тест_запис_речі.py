@@ -127,6 +127,11 @@ class ДваКроки(unittest.TestCase):
                        таблиця="38: устілка 24,5 см")
         (с1, т1, _), _, (_, т2, _) = виклики
         self.assertIn("do not retell it and do not check it against the photos", с1)
+        # Яку річ описати, каже підпис крамниці — набір цілком; опис англійською, хоч підпис український (вибірка 291:
+        # без переказу підпису модель описувала футболку замість шортів і жакет замість костюма; 22 описи — українською).
+        self.assertIn("when it sells a set, that is every piece of the set", с1)
+        self.assertIn("Write in English, whatever the language of the caption", с1)
+        self.assertTrue(т1.endswith("Describe in English the item this caption sells, as the photos show it."))
         self.assertNotIn("24,5", т1)
         self.assertIn("Черевики челсі", т1)
         self.assertIn("38: устілка 24,5 см", т2)
