@@ -540,14 +540,16 @@ class ЗамшаДвомаСпособами(unittest.TestCase):
         злива = під_день.День(опади="downpour", непогода="downpour")
         for назва in sorted(self.З_ВОРСОМ):
             with self.subTest(річ=назва):
-                self.assertEqual(погода._вологе(self.речі[назва], злива), (під_день.НЕ, "pile_on_wet_road"))
+                self.assertEqual(погода._вологе(self.речі[назва], злива),
+                                 (під_день.НЕ, "pile_on_wet_road", {"precipitation": "downpour"}))
         шкіряні = ("шкіряні", {"material": ["leather"]}, set())
         for слова, частковий, очікувано in (*self.ОЧІКУВАНО[:2], шкіряні):
             for назва in sorted(self.З_ВОРСОМ):
                 with self.subTest(бажання=слова, річ=назва):
                     д = під_день.День(опади="downpour", непогода="downpour", бажання=(("wishes", частковий, None),))
                     вирок = під_день.ТАК if назва in очікувано else під_день.НЕ
-                    self.assertEqual(погода._вологе(self.речі[назва], д), (вирок, "pile_on_wet_road"))
+                    self.assertEqual(погода._вологе(self.речі[назва], д),
+                                     (вирок, "pile_on_wet_road", {"precipitation": "downpour"}))
 
 
 class ВідмоваЙБажанняЗапису(unittest.TestCase):
@@ -1156,6 +1158,9 @@ class ВзуттяЗапису(unittest.TestCase):
                 вирок = суд.судити(образ, Ситуація(1, поля | бажання), кандидати, {})
                 заяви = [з for з in вирок.заяви if з.правило == "K-WEA-05"]
                 self.assertEqual([(з.код, з.значення["регістр"], з.значення["ремонт"]) for з in заяви], очікувано)
+                # волога дня — факти заяви від самого правила (договір `правила_речі`; дошка 17780)
+                self.assertEqual([з.значення["факти"] for з in заяви],
+                                 [{"weather_band": "frost", "precipitation": опади, "salt": True}])
                 if очікувано is умова:
                     self.assertFalse(суд.потребує_ремонту(replace(вирок, заяви=tuple(заяви))))
 
