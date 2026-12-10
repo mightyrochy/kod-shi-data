@@ -24,7 +24,7 @@ from колір_образу import (одна_на_річ)
 from колір_річ import межі_кольору
 import поломки_ядро as _ПОЛ
 import slots as _Ф
-import palette as _P
+import палітра_нейтраль as _P
 import місце_речі as _МІСЦЕ
 
 

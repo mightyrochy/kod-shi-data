@@ -1452,7 +1452,7 @@ def зібрати_показ(джерело, вихід, збірка=None, п�
     assert сирий == сирі_zip
     with zipfile.ZipFile(io.BytesIO(сирий)) as z:
         у_зіпі = set(z.namelist())
-    for мусить in ("bridge.py", "palette.py", "bases.py", "brief.py"):
+    for мусить in ("bridge.py", "bases.py", "brief.py"):
         if мусить not in у_зіпі:
             raise SystemExit("у вантажі показу нема %s" % мусить)
     if not повний and ФІД in у_зіпі:
