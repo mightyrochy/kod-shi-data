@@ -2143,8 +2143,8 @@ def _опис_keep_by():
                                 "ceiling — the ceiling; on_windows — true when the judgement rests on the "
                                 "windows of colour words, not on a measurement)",
     "keep_two_three_carriers": "keep two or three carriers, make the rest neutral",
-    # ── АКЦЕНТ СХЕМИ СКЛАДЕНОГО ОБРАЗУ (`ядро/величини.py`; корпус K-PAL-18) — роль нейтралі кольору кожної речі з її
-    # запису; у ядрі заміняє три коди старого рушія нижче (`accent_role_lost`, `accent_role_none_in_pool`,
+    # ── АКЦЕНТ СХЕМИ СКЛАДЕНОГО ОБРАЗУ (`ядро/величини/акцент.py`; корпус K-PAL-18) — роль нейтралі кольору кожної речі
+    # з її запису; у ядрі заміняє три коди старого рушія нижче (`accent_role_lost`, `accent_role_none_in_pool`,
     # `cannot_tell_accent_role_chroma`) ──
     "outfit_scheme_accent_absent": "the colour scheme chosen for the day gives the accent to some places of the "
                                    "outfit, and every item in those places is a neutral for certain, so the "
@@ -2388,8 +2388,8 @@ def _опис_keep_by():
                           "reinforce each other (values: slots — the codes of the two slots)",
     "separate_shine_or_matte_between": "separate them: keep the shine in one zone and take the neighbouring "
                                        "one matte, or put a matte item between them",
-    # ── МЕТАЛИ СКЛАДЕНОГО ОБРАЗУ (`ядро/величини.py`; корпус K-CRA-07, K-ACC-03) — тон металу кожної речі з її запису,
-    # прикраси й фурнітура нарівні; у ядрі заміняє `metal_appears_once` старого рушія нижче ──
+    # ── МЕТАЛИ СКЛАДЕНОГО ОБРАЗУ (`ядро/величини/метали.py`; корпус K-CRA-07, K-ACC-03) — тон металу кожної речі з її
+    # запису, прикраси й фурнітура нарівні; у ядрі заміняє `metal_appears_once` старого рушія нижче ──
     "outfit_metal_tone_unrepeated": "the outfit has metal of more than one tone, jewellery and hardware alike, and the "
                                     "metal of each item named is of a tone that appears nowhere else in the outfit "
                                     "(values: metal_tone — the outfit's metal tones as the records say). Said only "
@@ -2470,8 +2470,8 @@ def _опис_keep_by():
                                     "items, register — the genre's code)",
     "one_genre_quote_rest_her_base": "keep one genre quote, the rest from her own base, or break the genre "
                                      "with another register",
-    # ── ОШАТНІСТЬ СКЛАДЕНОГО ОБРАЗУ (`ядро/величини.py`; паспорт Річ-запис-речі, п.17) — рівень образу з проміжків
-    # його речей, щаблями драбини; у ядрі заміняють три коди старого рушія нижче ──
+    # ── ОШАТНІСТЬ СКЛАДЕНОГО ОБРАЗУ (`ядро/величини/ошатність.py`; паспорт Річ-запис-речі, п.17) — рівень образу з
+    # проміжків його речей, щаблями драбини; у ядрі заміняють три коди старого рушія нижче ──
     "outfit_dressiness_gap": "the outfit's items share no dressiness step, and their ranges lie more than two "
                              "steps apart; the items named sit on either side of the gap (values: lower — the "
                              "highest step the most casual item reaches; upper — the lowest step the dressiest "
@@ -2487,8 +2487,8 @@ def _опис_keep_by():
                                       "named, items for the same place, each already tried in this outfit: "
                                       "swapped in, it brings the level onto the occasion, or nearer to it when no "
                                       "single swap can; taking one is your choice",
-    # ── ТЕПЛО СКЛАДЕНОГО ОБРАЗУ (`ядро/величини.py`; рішення менеджера 07.12 (5)) — одна величина цілого образу проти
-    # того, як зазвичай вдягаються надворі в таку погоду; заміняє лічбу шарів старого рушія нижче ──
+    # ── ТЕПЛО СКЛАДЕНОГО ОБРАЗУ (`ядро/величини/тепло.py`; рішення менеджера 07.12 (5)) — одна величина цілого образу
+    # проти того, як зазвичай вдягаються надворі в таку погоду; заміняє лічбу шарів старого рушія нижче ──
     "outfit_lighter_than_weather": "the whole outfit, outer layer included, is lighter than people usually wear "
                                    "outdoors in this weather, whatever the warmth of items whose record is silent "
                                    "(values: weather_band — the day's bands); the items named are those that carry "
