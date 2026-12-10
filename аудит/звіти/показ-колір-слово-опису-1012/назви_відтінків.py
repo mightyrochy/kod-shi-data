@@ -35,12 +35,16 @@ from ядро import записи_речей, назва_з_запису  # noqa
 from ядро.відтінки import ВІДТІНКИ  # noqa: E402
 
 ДАНІ = json.loads(Path("ядро/дані/назва_з_запису.json").read_text(encoding="utf-8"))
-# слово опису → основа прикметника таблиці; «beige» — лише саме слово, як у #5645 (camel, sand, taupe — не бежевий)
+# слово опису → основа прикметника таблиці; «beige» — лише саме слово, як у #5645 (camel, sand, taupe — не бежевий);
+# світлий синій («light blue», «pale blue») українською — «блакитний», а не «синій»: слова в таблиці для нього нема, тож
+# S ним не буває (сережки з білого золота `light_bluish_gray` у ж2 10.12 стали б «синіми»), а з «синім» родини він
+# не розбіжний — те саме англійське слово
 СЛОВА = {"black": "чорн", "white": "біл", "grey": "сір", "brown": "коричнев", "beige": "бежев", "red": "червон",
-         "pink": "рожев", "orange": "помаранчев", "yellow": "жовт", "green": "зелен", "blue": "син",
+         "pink": "рожев", "orange": "помаранчев", "yellow": "жовт", "green": "зелен", "light_blue": None, "blue": "син",
          "purple": "фіолетов", "olive": "оливков"}
 ВИРАЗИ = {"grey": "gr[ae]y|graphite|charcoal|anthracite|slate", "pink": "pink|fuchsia|magenta",
           "red": "red|burgundy|bordeaux|maroon|wine", "green": "green|mint|sage|emerald", "olive": "olive|khaki",
+          "light_blue": "(?:light|pale|sky|baby|powder|ice)[ -]blue",
           "blue": "blue|navy", "purple": "purple|violet|lilac|lavender|plum", "brown": "brown|chocolate|coffee|mocha"}
 ВИРАЗ = re.compile(r"\b(?:" + "|".join(f"(?P<{с}>{ВИРАЗИ.get(с, с)})" for с in СЛОВА) + ")")
 # слово родини, якому S не суперечить: складене з S чи відтінок S
@@ -97,7 +101,7 @@ for код, н in всього.most_common():
         continue
     (слово, к), *решта = перші[код].most_common()
     родини, основа = основа_родини(код), СЛОВА[слово]
-    if (решта and решта[0][1] == к) or згадки[код][слово] / н <= 0.5 or основа == родини \
+    if основа is None or (решта and решта[0][1] == к) or згадки[код][слово] / н <= 0.5 or основа == родини \
             or основа in СУМІСНІ.get(родини, ()) \
             or any(в >= згадки[код][слово] for с, в in згадки[код].items() if с != слово):
         continue
@@ -123,13 +127,13 @@ print("\n== таблиця «назви_відтінків» у `ядро/дан
 def основа_коду(код):
     """Основа слова, яке код дає відтінку тепер (`слово_ознаки`)."""
     слово = назва_з_запису.слово_ознаки("color", код)
-    return next((о for о in sorted(set(СЛОВА.values()) | set(СУМІСНІ), key=len, reverse=True)
+    return next((о for о in sorted(set(СЛОВА.values()) - {None} | set(СУМІСНІ), key=len, reverse=True)
                  if isinstance(слово, str) and слово.startswith(о)), слово)
 
 
 розбіжні = collections.Counter()
 for код, слово in перше_запису:
-    основа = основа_коду(код)
+    основа, слово = основа_коду(код), "blue" if слово == "light_blue" else слово
     if СЛОВА[слово] != основа and СЛОВА[слово] not in СУМІСНІ.get(основа, ()):
         розбіжні[код] += 1
 print(f"\n== записи, чий опис починає колір не тим словом, яким його зве код: {sum(розбіжні.values())} "
