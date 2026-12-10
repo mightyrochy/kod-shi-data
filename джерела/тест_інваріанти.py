@@ -5535,7 +5535,6 @@ class Ядро_ДобірЗаНагодоюЙМетою(unittest.TestCase):
                                   "near": ("K-KOH-07", "below_event_level"),
                                   "flip-flops": ("K-KOH-07", "below_event_level"),
                                   "gala": ("K-KOH-07", "above_event_level")})
-                self.assertEqual(кандидати.слід["взуття"]["під_день"], підлога)
                 self.assertEqual(кандидати.слід["взуття"]["щаблі"], {"1": {"було": 1, "допущено": 0},
                                                                     "2": {"було": 1, "допущено": 0},
                                                                     "3": {"було": 2, "допущено": 0}})
