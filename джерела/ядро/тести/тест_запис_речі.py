@@ -140,6 +140,46 @@ class Розбір(unittest.TestCase):
         self.assertEqual(р["код"], {"kind": "moon_boots", "tread": "deep", "dressiness": НЕВІДОМО, "heel_cm": НЕВІДОМО})
         self.assertEqual(sorted(з.split(":")[0] for з in р["збої"]), ["dressiness", "heel_cm"])
 
+    def test_слово_що_не_лягло_у_форму_поля_лишається_в_записі_слів(self):
+        """Крок 6 #5657: код каже «невідомо», а слово моделі не губиться: у `слова` — слова поля, що не лягли у форму
+        (код), слова крамниці у відповіді моделі й слова частин; «unknown» і порожні об'єкти — не слова."""
+        р = запис.розібрати(ВІДПОВІДЬ_БИТА, "взуття")
+        self.assertEqual(р["слова"], {"code": {"dressiness": "neat–home", "heel_cm": -2}})
+        текст = json.dumps({"code": {"kind": "ankle_boots", "heel_cm": "not applicable: flat boots", "tread": "unknown",
+                                     "details": [{"what": "unknown", "where": "unknown"}],
+                                     "insulation": {"degree": "unknown", "filling": "unknown"}},
+                            "shop_says": {"dressiness": "neat–home", "fit": "unknown"}}, ensure_ascii=False)
+        р = запис.розібрати(текст, "взуття")
+        self.assertEqual(р["слова"], {"code": {"heel_cm": "not applicable: flat boots"}, "shop_says": {"dressiness": "neat–home"}})
+        # виведене поле модель не пише — що написала, лишається словом, а код його виводить сам
+        self.assertEqual(запис.розібрати(ВІДПОВІДЬ_ЧЕРЕВИКИ, "взуття")["слова"], {"code": {"nickname": "chelsea"}})
+        self.assertNotIn("слова", запис.розібрати(json.dumps({"code": {"kind": "ankle_boots", "tread": "lug"}}), "взуття"))
+
+    def test_слова_частини_комплекту_йдуть_у_слова_набору_за_номером(self):
+        набір = json.dumps({"code": {"kind": "set", "parts": [{"kind": "jacket", "slot": "верхній_шар"},
+                                                              {"kind": "trousers", "slot": "низ"}]}})
+        частини = {"jacket": {"kind": "jacket", "dressiness": "neat–home"}, "trousers": {"kind": "trousers", "fit": "relaxed"}}
+
+        def модель(системний, текст, фото):
+            for вид, код in частини.items():
+                if f'a "{вид}"' in текст:
+                    return json.dumps({"code": код, "shop_says": {"fit": "loose"} if вид == "trousers" else {}})
+            return набір
+        р = запис.записати(None, "Костюм", ("a.jpg",), модель)
+        self.assertEqual(р["слова"], {"parts": {"1": {"code": {"dressiness": "neat–home"}}}})
+        self.assertEqual(р["частини_запису"][1]["крамниця_каже"], {"fit": "loose"})  # слово крамниці частини не губиться
+
+    def test_вид_поза_переліком_дістає_код_від_назви_і_місце_від_слова(self):
+        """Крок 6 #5657: `pants` — той самий код, що `trousers`; `necklace` — місце кольє без коду виду."""
+        for слово, код, місце in (("pants", "trousers", "низ"), ("bomber_jacket", "outer_jacket", "верхній_шар"),
+                                  ("sundress", "dress", "сукня"), ("necklace", "necklace", "кольє"),
+                                  ("earrings", "earrings", "сережки"), ("bracelet", "bracelet", "браслет")):
+            with self.subTest(слово=слово):
+                р = запис.записати(None, "Річ", ("a.jpg",), lambda с, к, ф, слово=слово: json.dumps({"code": {"kind": слово}}))
+                self.assertEqual((р["код"]["kind"], р["місце"]), (код, місце))
+                self.assertEqual(р["збої"], [])
+        self.assertEqual(запис.місця_виду("bottoms"), ())  # неоднозначне слово місцем не стає
+
     def test_причина_невідомого_й_none_в_записі(self):
         """Крок 4а #5657: про поле без значення модель каже, що дивилась і чому нічого не знайшла (`why`); причина
         стосується лише поля, що є в коді, і лише рядком."""
@@ -382,6 +422,66 @@ class ВкластиЗаписиТест(unittest.TestCase):
         self.assertEqual(len(вихід), len(каталог))
         добір = _каталог({"каталог": [dict(каталог[0], мітки_речі=запис), *каталог[1:]]})
         self.assertEqual([р["id"] for р in добір], ["ж-1@к"])
+
+    def test_річ_із_військовими_знаками_не_йде_в_каталог(self):
+        """Річ, яку запис позначив `military_insignia` чи `military_issue` у будь-якому полі, у каталог продукту не йде
+        зовсім, а цивільний камуфляж іде (ПРОДУКТ, «Каталог і розбір»; власник 10.12). Позначка — поверх причини фіду:
+        за нею річ відкидає й сторінка пошуку речей. Вхід — справжні записи чотирьох речей."""
+        from pathlib import Path
+
+        from ядро import записи_речей as З
+        from ядро.протокол import _каталог
+        тека = Path(__file__).parent
+        записи = json.loads((тека / "фікстури" / "сторож_військових_знаків-1012.json").read_text("utf-8"))["записи"]
+        купальник, сукня = "ж53-8d3a306d0070a30d0693@pitaya.ua", "ж53-165873ee0a684ff85415@pitaya.ua"
+        хустка, сумка = "ж53-5f852f5178adc8acf90f@vilni.store", "ж53-09b219c8670d6a1b30f7@theoriginals.com.ua"
+        каталог = [{"id": ід, "слот": записи[ід]["місце"], "назва": ід, "ціна": 1} for ід in записи]
+        каталог[0]["без_показу"] = "no_photo_feed_gave_none"
+        вихід = {р["id"]: р.get("без_показу") for р in З.вкласти(каталог, записи)}
+        self.assertEqual(вихід, {купальник: З.ВІЙСЬКОВІ_ЗНАКИ, сукня: None, хустка: З.ВІЙСЬКОВІ_ЗНАКИ,
+                                 сумка: З.ВІЙСЬКОВІ_ЗНАКИ})
+        із_записами = [dict(р, мітки_речі=записи[р["id"]]) for р in каталог]
+        self.assertEqual([р["id"] for р in _каталог({"каталог": із_записами})], [сукня])
+        словник = json.dumps(json.loads((тека.parent / "дані" / "мітки_речі.json").read_text("utf-8")))
+        self.assertEqual([к for к in З._ВІЙСЬКОВІ_КОДИ if '"%s"' % к not in словник], [],
+                         "код сторожа, якого нема в словнику запису")
+
+    def test_сторінка_пошуку_не_бере_речі_з_військовими_знаками(self):
+        """Сторінка пошуку речей бере всі офери фіду, а рядок готової бази з `без_показу` лишає лише без фото; рядок із
+        позначкою сторожа «військові знаки» в індекс не йде зовсім (ПРОДУКТ, «Каталог і розбір»; власник 10.12)."""
+        import contextlib
+        import gzip
+        from pathlib import Path
+        from tempfile import TemporaryDirectory
+        from unittest.mock import patch
+
+        import індекс_пошуку
+        import таблиця_каталогу
+        import фід_розбір
+        from ядро.записи_речей import ВІЙСЬКОВІ_ЗНАКИ
+
+        офери = [{"id": ід, "назва": ід, "параметри": {}, "магазин": "к", "ціна": 100, "url": "https://example.org/" + ід,
+                  "фото": ["https://example.org/%s.jpg" % ід]} for ід in ("сукня", "купальник", "без-фото")]
+        готові = [{"id": "сукня"}, {"id": "купальник", "без_показу": ВІЙСЬКОВІ_ЗНАКИ},
+                  {"id": "без-фото", "без_показу": "no_photo_feed_gave_none"}]
+
+        def розпакувати(_, тека):
+            (тека / "каталог_brief.xml").write_text("<offers/>", encoding="utf-8")
+            for ім in ("каталог_таблиця.json.gz", "каталог_службові_кадри.json.gz"):
+                with gzip.open(тека / ім, "wt", encoding="utf-8") as файл:
+                    json.dump({}, файл)
+
+        with (TemporaryDirectory() as тека,
+              patch.object(індекс_пошуку, "load_modules", lambda _: contextlib.nullcontext()),
+              patch.object(індекс_пошуку, "extract_runtime", розпакувати),
+              patch.object(фід_розбір, "офери_фіду", lambda _: офери),
+              patch.object(таблиця_каталогу, "відновити", lambda *_: {"каталог": готові}),
+              contextlib.redirect_stdout(None)):
+            збірка, вихід = Path(тека) / "index.html", Path(тека) / "catalog.json.gz"
+            збірка.write_text("", encoding="utf-8")
+            індекс_пошуку.build(збірка, вихід)
+            рядки = json.loads(gzip.decompress(вихід.read_bytes()))["rows"]
+        self.assertEqual(sorted((р[0], len(р[9])) for р in рядки), [("без-фото", 0), ("сукня", 1)])
 
     def test_місце_запису_замінює_слот_каталогу(self):
         from ядро.записи_речей import вкласти
@@ -1237,12 +1337,15 @@ class ВзуттяЗапису(unittest.TestCase):
         """`пул.межа_речі` — те саме визначення, що в `зібрати` (`під_день`; функція «Купити річ», #5380): на пари
         фікстури мокрої дороги вона дає ту саму причину, що й відкинуто пулу, а річ поза каталогом — лише з записом, без
         полів каталогу — судить так само: замша без захисту в мороз із мокрим снігом (сильна непогода) відпадає; на
-        театральний вечір (smart) і домашні штани запису (на три щаблі нижче нагоди), і буденні шорти (на два) не під
-        день за K-KOH-07: поблажки на щабель-два нема (паспорт, п.17; рішення менеджера 10.12)."""
+        театральний вечір із щаблем розмови `neat` (його дала на театр записана відповідь Sonnet 06.12) і домашні штани
+        запису, і буденні шорти не під день за K-KOH-07:
+        поблажки на щабель-два нема (паспорт, п.17; рішення менеджера 10.12). Сама подія смуги не дає: театр увечері
+        без щабля розмови речей за ошатністю не знімає (рішення менеджера 10.12 про рядок «подія», наряд #5654)."""
         from pathlib import Path
 
         from ядро import пул, річ
         from ядро.поняття import Ситуація
+        from ядро.тести import ситуації
         from ядро.тести.тест_н2 import _запис
 
         шлях = Path(__file__).with_name("фікстури") / "волога_взуття_мороз.json"
@@ -1261,12 +1364,23 @@ class ВзуттяЗапису(unittest.TestCase):
         self.assertEqual(пул.межа_речі(замша, день), ("K-WEA-05", "pile_on_wet_road"))
         шорти = річ.читати({"id": "посилання-2", "слот": "низ", "фото": ["https://example.org/b.jpg"], "мітки_речі": {
             "код": {"kind": "shorts", "dressiness": "everyday"}, "опис": "Denim shorts."}})
-        театр = Ситуація(1, {"подія": Факт("theatre", "її_слова", "театр")},
-                         {"світло": Факт("evening", "код", з_чого=("частина_дня",))})
         домашні = річ.читати({"id": "посилання-3", "слот": "низ", "фото": ["https://example.org/c.jpg"], "мітки_речі": {
             "код": {"kind": "trousers", "dressiness": "home"}, "опис": "Fleece joggers."}})
-        self.assertEqual(пул.межа_речі(домашні, театр), ("K-KOH-07", "below_event_level"))
-        self.assertEqual(пул.межа_речі(шорти, театр), ("K-KOH-07", "below_event_level"))
+
+        def театр(щабель):
+            факти = {"occasion": ситуації._ф("theatre", "вечір у театрі")}
+            if щабель:
+                факти["formality"] = {**ситуації._ф(щабель, "вечір у театрі"), "derived": True}
+            етапи = [{"place": "theatre", "part_of_day": "evening", "quote": "вечір у театрі"}]
+            с, збій, _ = ситуації.прогнати([{"хто": "вона", "текст": "вечір у театрі, вистава о 19:00"}],
+                                           [{"текст": ситуації._в(факти, stages=етапи)}])
+            self.assertIsNone(збій)
+            self.assertEqual(с.виведено["світло"].значення, "evening")
+            return с
+
+        for р in (домашні, шорти):
+            self.assertEqual(пул.межа_речі(р, театр("neat")), ("K-KOH-07", "below_event_level"))
+            self.assertIsNone(пул.межа_речі(р, театр(None)))
         self.assertIsNone(пул.межа_речі(домашні, Ситуація(1, {})))
 
 
