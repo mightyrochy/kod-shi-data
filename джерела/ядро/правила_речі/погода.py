@@ -91,17 +91,18 @@ def _сезон_взуття(річ, д):
 
 def _вологе(річ, д):
     """K-WEA-05: мокра чи солона дорога; ворс — з умовою (`УМОВИ`), не під день лише за сильної непогоди, коли вона
-    його не просила (`аудит/ПРОДУКТ.md`, п.17)."""
+    його не просила (`аудит/ПРОДУКТ.md`, п.17). Заява несе вологу дня — опади й сіль."""
     if річ.слот not in ВОЛОГА_МІСЦЯ or not (д.опади in _ОПАДИ_МОКРІ or д.сіль):
         return None
+    волога = {"precipitation": д.опади, **({"salt": True} if д.сіль else {})}
     захист, поверхня = код(річ, "water_resistance"), код(річ, "surface")
     if захист == "not_protected":
-        return НЕ, "not_protected_from_wet"
+        return НЕ, "not_protected_from_wet", волога
     if захист in придатність.ЗАХИСТ_ВІД_ВОЛОГИ:
         return ТАК, None
     if поверхня == ВОРС or певно(річ, "material", ШКІРА_З_ВОРСОМ):
-        return (НЕ if д.непогода and not просить(річ, д, "surface", ВОРС) else ТАК), "pile_on_wet_road"
-    return (ТАК, None) if поверхня is not None else (МОВЧИТЬ, "wet_protection_unknown")
+        return (НЕ if д.непогода and not просить(річ, д, "surface", ВОРС) else ТАК), "pile_on_wet_road", волога
+    return (ТАК, None) if поверхня is not None else (МОВЧИТЬ, "wet_protection_unknown", волога)
 
 
 def _підошва(річ, д):

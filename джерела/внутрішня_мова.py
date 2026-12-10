@@ -2143,8 +2143,8 @@ def _опис_keep_by():
                                 "ceiling — the ceiling; on_windows — true when the judgement rests on the "
                                 "windows of colour words, not on a measurement)",
     "keep_two_three_carriers": "keep two or three carriers, make the rest neutral",
-    # ── АКЦЕНТ СХЕМИ СКЛАДЕНОГО ОБРАЗУ (`ядро/величини.py`; корпус K-PAL-18) — роль нейтралі кольору кожної речі з її
-    # запису; у ядрі заміняє три коди старого рушія нижче (`accent_role_lost`, `accent_role_none_in_pool`,
+    # ── АКЦЕНТ СХЕМИ СКЛАДЕНОГО ОБРАЗУ (`ядро/величини/акцент.py`; корпус K-PAL-18) — роль нейтралі кольору кожної речі
+    # з її запису; у ядрі заміняє три коди старого рушія нижче (`accent_role_lost`, `accent_role_none_in_pool`,
     # `cannot_tell_accent_role_chroma`) ──
     "outfit_scheme_accent_absent": "the colour scheme chosen for the day gives the accent to some places of the "
                                    "outfit, and every item in those places is a neutral for certain, so the "
@@ -2388,8 +2388,8 @@ def _опис_keep_by():
                           "reinforce each other (values: slots — the codes of the two slots)",
     "separate_shine_or_matte_between": "separate them: keep the shine in one zone and take the neighbouring "
                                        "one matte, or put a matte item between them",
-    # ── МЕТАЛИ СКЛАДЕНОГО ОБРАЗУ (`ядро/величини.py`; корпус K-CRA-07, K-ACC-03) — тон металу кожної речі з її запису,
-    # прикраси й фурнітура нарівні; у ядрі заміняє `metal_appears_once` старого рушія нижче ──
+    # ── МЕТАЛИ СКЛАДЕНОГО ОБРАЗУ (`ядро/величини/метали.py`; корпус K-CRA-07, K-ACC-03) — тон металу кожної речі з її
+    # запису, прикраси й фурнітура нарівні; у ядрі заміняє `metal_appears_once` старого рушія нижче ──
     "outfit_metal_tone_unrepeated": "the outfit has metal of more than one tone, jewellery and hardware alike, and the "
                                     "metal of each item named is of a tone that appears nowhere else in the outfit "
                                     "(values: metal_tone — the outfit's metal tones as the records say). Said only "
@@ -2458,6 +2458,7 @@ def _опис_keep_by():
     "conflicting_register_pair": "these two registers are a conflicting pair with no dominant one (values: "
                                  "registers — the codes of the two registers)",
     "one_grammar_or_declared_break": "one style grammar, or a declared break",
+    # Два старі коди збережені для записів обмінів, які читали числові смуги реєстрів.
     "leading_register_outside_occasion_band": "the leading register normally lives at other levels of "
                                               "formality than the occasion asks for: this is high-low, "
                                               "legitimate only as one declared break (values: register — "
@@ -2470,8 +2471,8 @@ def _опис_keep_by():
                                     "items, register — the genre's code)",
     "one_genre_quote_rest_her_base": "keep one genre quote, the rest from her own base, or break the genre "
                                      "with another register",
-    # ── ОШАТНІСТЬ СКЛАДЕНОГО ОБРАЗУ (`ядро/величини.py`; паспорт Річ-запис-речі, п.17) — рівень образу з проміжків
-    # його речей, щаблями драбини; у ядрі заміняють три коди старого рушія нижче ──
+    # ── ОШАТНІСТЬ СКЛАДЕНОГО ОБРАЗУ (`ядро/величини/ошатність.py`; паспорт Річ-запис-речі, п.17) — рівень образу з
+    # проміжків його речей, щаблями драбини; у ядрі заміняють три коди старого рушія нижче ──
     "outfit_dressiness_gap": "the outfit's items share no dressiness step, and their ranges lie more than two "
                              "steps apart; the items named sit on either side of the gap (values: lower — the "
                              "highest step the most casual item reaches; upper — the lowest step the dressiest "
@@ -2487,8 +2488,8 @@ def _опис_keep_by():
                                       "named, items for the same place, each already tried in this outfit: "
                                       "swapped in, it brings the level onto the occasion, or nearer to it when no "
                                       "single swap can; taking one is your choice",
-    # ── ТЕПЛО СКЛАДЕНОГО ОБРАЗУ (`ядро/величини.py`; рішення менеджера 07.12 (5)) — одна величина цілого образу проти
-    # того, як зазвичай вдягаються надворі в таку погоду; заміняє лічбу шарів старого рушія нижче ──
+    # ── ТЕПЛО СКЛАДЕНОГО ОБРАЗУ (`ядро/величини/тепло.py`; рішення менеджера 07.12 (5)) — одна величина цілого образу
+    # проти того, як зазвичай вдягаються надворі в таку погоду; заміняє лічбу шарів старого рушія нижче ──
     "outfit_lighter_than_weather": "the whole outfit, outer layer included, is lighter than people usually wear "
                                    "outdoors in this weather, whatever the warmth of items whose record is silent "
                                    "(values: weather_band — the day's bands); the items named are those that carry "
@@ -3920,6 +3921,23 @@ if _спільні:
                               "whether it holds a wet or salted road is unknown (values: weather_band — the day's "
                               "weather band code; precipitation — the day's precipitation code; salt — the road is "
                               "salted)",
+    "metal_not_her_request": "the jewellery record allows a visible metal tone different from the one she requested",
+    "metal_tone_unknown": "the jewellery record gives no visible metal tone to compare with the one she requested",
+    "necklace_drop_unknown": "the necklace record gives no lowest point, so its position relative to the neckline "
+                             "edge cannot be judged",
+    "necklace_edge_uncertain": "the possible lowest points of the necklace and depths of the neckline overlap, "
+                               "so their edges may coincide",
+    "necklace_edge_on_neckline": "the lowest point of the necklace coincides with the neckline edge",
+    "hem_position_unknown": "the item record does not say where the hem falls relative to the widest point of the "
+                            "area she wants to give less emphasis",
+    "hem_near_widest_point_of_goal_zone": "the possible positions of the hem include the widest point of the "
+                                         "area she wants to give less emphasis",
+    "hem_at_widest_point_of_goal_zone": "the hem falls at the widest point of the area she wants to give less emphasis",
+    "dressiness_unknown": "the item record does not give a dressiness level to compare with the occasion",
+    "below_event_level": "the item is less dressy than the occasion calls for",
+    "above_event_level": "the item is dressier than the occasion calls for",
+    "fabric_in_season_hand_2": "the item's fabric matches the day's weather band and was excluded by the deliberate "
+                               "reversal of the fabric season rule",
     "shoe_type_unknown": "the type of these shoes is unknown, so whether they suit the day's weather band is unknown "
                          "(values: weather_band — the day's weather band code)",
     "season_off_temperature": "by its record's shop season this item is for another weather than the day's band "
@@ -4205,9 +4223,10 @@ _ВИД_НЕПЕРЕВІРЕНОГО = "card_unchecked"
     "ask_fill_weight_or_ignore_fill_power", "declare_focus_for_lone_accent", "declare_register_mix_break",
     "declare_wool_trench", "draped_only_as_transition", "her_choice_may_try_profile_metal",
     "keep_look_on_texture_contrast", "keep_one_gesture_near_face", "keep_only_deliberately",
-    "knot_placement_buckle_as_detail", "measure_winter_outer_over_sweater", "not_fixable_from_pool",
-    "professional_cleaning_or_suede_spray", "raise_collar", "say_without_number", "scheme_family_gap_explained",
-    "take_bl_origin_from_card", "waterproof_before_wet_day", "wear_in_allowed_state", "wear_item_asymmetrically",
+    "knot_placement_buckle_as_detail", "measure_winter_outer_over_sweater", "not_a_ban_her_choice",
+    "not_fixable_from_pool", "professional_cleaning_or_suede_spray", "raise_collar", "say_without_number",
+    "scheme_family_gap_explained", "take_bl_origin_from_card", "waterproof_before_wet_day", "wear_in_allowed_state",
+    "wear_item_asymmetrically",
 ))
 
 # ЇЇ ПРОХАННЯ НЕ ВИКОНАНО (вада 13 області «складання й суд», дошка 17697): заяви суду «образ не виконує того, про що

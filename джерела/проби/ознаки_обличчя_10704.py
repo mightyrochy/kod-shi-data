@@ -2,7 +2,8 @@
 import copy, json, os, pathlib, sys
 К = pathlib.Path(__file__).resolve().parent.parent
 sys.path.insert(0, os.environ.get("ОЗНАКИ_КОД", str(К)))
-import bases, colorspace as cs, outfit, palette, personal_palette as PP, міст_вхід as МВ
+import bases, colorspace as cs, outfit, personal_palette as PP, міст_вхід as МВ
+from палітра_специфікація import специфікація
 
 def розійшлись(x, вг):
     """Читач і `value_gap` різні: None лише з одного боку чи числа далі за 1e-8."""
@@ -24,7 +25,7 @@ def main():
             if режим == "шум": F["шкіра"]["se_L"] = 4.0
             к = outfit.контраст_особи(F, дж); н = cs.reliability(дж)
             _, ранг = bases.ранг(F, {"чорний": ("#111111", "чорний")}, ["чорний"], контраст=к, надійність=н)
-            пул = palette.специфікація(F, "тональна", ["верх", "низ", "взуття"], source=дж)
+            пул = специфікація(F, "тональна", ["верх", "низ", "взуття"], source=дж)
             палітра = PP.палітра(F, source=дж)
             for назва, вих in (("ранг", ранг), ("пул", пул), ("палітра", палітра)):
                 if "ознаки_обличчя" not in вих: без.add(назва)

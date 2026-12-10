@@ -1,0 +1,19 @@
+── ПРОМПТ (2732 симв.) ──
+{"task": {"role": "You are a personal stylist. Put together one outfit for her case.", "rules": ["Items one per line, garments first, then shoes and accessories: what it is, cut, length, color with its hex code, fabric.", "An outer layer only when the weather needs it; in the warm or hot band there is none.", "Last, why this outfit works, in 3–4 sentences."], "limits": ["Do not name lightness numbers, body measurements or height in numbers, or body-type labels, and do not say you had limits.", "The answer is plain text laid out as the rules say, not JSON."], "language": "English", "answer": "OUTFIT_TEXT", "input": ["\"case\" — her case: the occasion, where and when, the weather, the dress code, her wishes and refusals — as codes, her own words as quotes; do not take an item that goes against her refusals or her words", "\"goal_zones\" — the body zones she wants to draw the eye away from, with any goal; keep these zones quiet; the rest of the look follows goal", "\"person\" — facts about her from her photo and measurements, without conclusions: colors in hex (one per measurement), sizes in cm"]}, "case": {"her_day_in_words": "She is dressing for a work day. She walks to work. It rains all day. She will wear her suede boots.", "goal": "unknown", "goal_priorities": "unknown", "goal_zones": "unknown", "intent": [], "wishes": "unknown", "refusals": "unknown", "jewelry": "unknown", "makeup": "unknown", "palette_scheme": "unknown", "named_items": [{"record": {"kind": ["boots"], "material": ["suede"]}, "name": "замшеві чоботи", "shop": "unknown", "color": "unknown", "owned": true, "source": "її_слова"}], "day": {"occasion": {"value": "work", "source": "її_слова"}, "role": {"value": "worker", "source": "вивела"}, "month": "unknown", "weekday": "unknown", "weather_band": {"value": "cool", "source": "форма"}, "wind_band": "unknown", "precipitation": {"value": "rain", "source": "її_слова"}, "formality": {"value": [5, 6], "source": "вивела"}, "movement": {"value": "walk", "source": "вивела"}, "walk_min": "unknown", "surface": "unknown", "duration_hours": "unknown", "season": {"value": "winter", "source": "дата"}, "formality_range": {"value": [5, 6], "source": "код", "from": ["formality"]}, "light": "unknown", "salt": "unknown", "dress_code": "unknown", "weather_band_range": "10 to below 18 C", "stages": [{"place": "office", "outdoors": "unknown", "part_of_day": "unknown", "source": "її_слова"}], "place": "office", "unknown": ["month", "weekday", "wind_band", "walk_min", "surface", "duration_hours", "light", "salt", "dress_code"]}}, "person": {"skin_hex": "#b48e77", "hair_hex": "#c4b3a4", "eyes_hex": "#4a6b4b", "height_cm": 168, "girths_cm": {"shoulders": 98, "bust": 92, "waist": 74, "hips": 99}}}
+
+── ВІДПОВІДЬ (1103 симв., 4.7 с, HTTP 200) ──
+Fine-knit crewneck sweater, slim fit, hip length, deep teal #2F5D62, merino wool
+
+Straight-leg trousers, mid-rise, full length just grazing the ankle, charcoal #3A3F44, wool-blend crepe
+
+Suede boots (her own), ankle height, block heel, cognac brown #8B5A3C, suede
+
+Belted trench coat, knee length, water-repellent, warm sand #C8AD8A, cotton gabardine
+
+Compact umbrella, dark navy #1F2A44, waterproof nylon
+
+Leather tote bag, structured, mid-size, dark brown #4A3328, grained leather
+
+Thin leather belt, understated buckle, cognac #8B5A3C, smooth leather
+
+This outfit suits a cool, rainy walk to the office and keeps the look polished for a business-casual workplace. The teal sweater echoes the green of her eyes and warms her skin tone, while charcoal trousers give a calm, professional base. The cognac of her suede boots is repeated in the belt, and the sand trench with its water-repellent finish brings in a lighter neutral and keeps her dry. Full-length trousers sit close to the boot tops, so the suede stays protected from the rain and the line from waist to ground stays long and uninterrupted.
