@@ -129,12 +129,16 @@ class ДваКроки(unittest.TestCase):
             self.assertNotIn(слово, т1)
             self.assertIn(слово, т2)
         self.assertNotIn("retell", с1)
-        # Яку річ описати, каже підпис — набір цілком; опис англійською, хоч підпис український (вибірка 291: 22 описи —
-        # українською, доки запит не казав мови).
+        # Яку річ описати, каже підпис — набір цілком; пише те, що бачить (власник 10.12 17:45 UTC); погоду й нагоду
+        # застосунок судить сам (вибірка 40: без цього 14 описів із 40 судили погоду й нагоду, з ним — 3); опис
+        # англійською прозою (вибірка 291: 22 описи українською, доки запит не казав мови; 122 — з заголовками й
+        # переліками, доки він не казав «без заголовків і переліків»).
         self.assertIn("describe the clothing item named in the photo caption", с1)
-        self.assertIn("when the caption names a set, that is every piece of the set", с1)
-        self.assertIn("Write in English", с1)
-        self.assertTrue(т1.endswith("Describe in English the item this caption names."))
+        self.assertIn("when it names a set, that is every piece of the set", с1)
+        self.assertIn("what you see of the item in the images", с1)
+        self.assertIn("the app judges those itself from what you describe", с1)
+        self.assertIn("Write in English, in plain prose, without headings or lists", с1)
+        self.assertTrue(т1.endswith("Describe in English what you see of this item in the images."))
 
     def test_один_запит_для_різних_місць_і_речі_без_місця(self):
         виклики = []

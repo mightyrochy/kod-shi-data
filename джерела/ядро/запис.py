@@ -116,11 +116,12 @@ def назва_виду(вид, місце=None):
 # (`мітки_речі.json`) модель, що читає текст; де опис мовчить — «невідомо», де крамниця каже інше — `крамниця_каже`.
 # Фото читають раз: зміна таблиці повторює лише другий крок (`записати(..., описи=...)`).
 ОПИС_СИСТЕМНИЙ = (
-    "Look carefully at these images and describe the clothing item named in the photo caption; when the caption names "
-    "a set, that is every piece of the set, and the other clothes it is worn with are not the item. Give a detailed "
-    "description of the item: your words will later be laid out into a unified code table, and that code is used in an "
-    "app that recommends clothes to people depending on how they look, the weather, the occasion and so on. Write in "
-    "English, in plain prose.")
+    "Look carefully at these images and describe the clothing item named in the photo caption. The caption is there "
+    "only so you know which item it is; when it names a set, that is every piece of the set, and the other clothes it "
+    "is worn with are not the item. Give a detailed description of what you see of the item in the images. Your words "
+    "will later be laid out into a unified code table, and that code is used in an app that recommends clothes to "
+    "people depending on how they look, the weather, the occasion and so on; the app judges those itself from what you "
+    "describe. Write in English, in plain prose, without headings or lists.")
 
 # Оцінки речі за нашими ознаками другий крок не судить (паспорт, п.6; слово власника 10.12 17:45 UTC): вони лишаються з
 # чинного файлу каталогу як є, доки не вирішено, хто судить придатність речі. `dressiness_basis` — пояснення меж
@@ -303,7 +304,7 @@ def повідомлення_опису(назва, фото_шт, частин�
         т += ["", "=== THIS ITEM ===",
               f'The caption names a set. Describe only part {номер} of {всього}, a "{вид}", as one item; the other '
               "pieces show only how it is worn."]
-    т += ["", "Describe in English the item this caption names."]
+    т += ["", "Describe in English what you see of this item in the images."]
     return "\n".join(т)
 
 
