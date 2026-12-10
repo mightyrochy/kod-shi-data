@@ -9751,6 +9751,54 @@
           "description": "the record says neither whether this item is protected from water nor its surface, so whether it holds a wet or salted road is unknown (values: weather_band — the day's weather band code; precipitation — the day's precipitation code; salt — the road is salted)"
          },
          {
+          "const": "metal_not_her_request",
+          "description": "the jewellery record allows a visible metal tone different from the one she requested"
+         },
+         {
+          "const": "metal_tone_unknown",
+          "description": "the jewellery record gives no visible metal tone to compare with the one she requested"
+         },
+         {
+          "const": "necklace_drop_unknown",
+          "description": "the necklace record gives no lowest point, so its position relative to the neckline edge cannot be judged"
+         },
+         {
+          "const": "necklace_edge_uncertain",
+          "description": "the possible lowest points of the necklace and depths of the neckline overlap, so their edges may coincide"
+         },
+         {
+          "const": "necklace_edge_on_neckline",
+          "description": "the lowest point of the necklace coincides with the neckline edge"
+         },
+         {
+          "const": "hem_position_unknown",
+          "description": "the item record does not say where the hem falls relative to the widest point of the area she wants to give less emphasis"
+         },
+         {
+          "const": "hem_near_widest_point_of_goal_zone",
+          "description": "the possible positions of the hem include the widest point of the area she wants to give less emphasis"
+         },
+         {
+          "const": "hem_at_widest_point_of_goal_zone",
+          "description": "the hem falls at the widest point of the area she wants to give less emphasis"
+         },
+         {
+          "const": "dressiness_unknown",
+          "description": "the item record does not give a dressiness level to compare with the occasion"
+         },
+         {
+          "const": "below_event_level",
+          "description": "the item is less dressy than the occasion calls for"
+         },
+         {
+          "const": "above_event_level",
+          "description": "the item is dressier than the occasion calls for"
+         },
+         {
+          "const": "fabric_in_season_hand_2",
+          "description": "the item's fabric matches the day's weather band and was excluded by the deliberate reversal of the fabric season rule"
+         },
+         {
           "const": "shoe_type_unknown",
           "description": "the type of these shoes is unknown, so whether they suit the day's weather band is unknown (values: weather_band — the day's weather band code)"
          },

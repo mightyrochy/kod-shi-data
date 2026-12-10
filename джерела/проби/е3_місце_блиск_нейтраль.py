@@ -1,7 +1,7 @@
 """Температура провідного металу й нейтраль-якір читають запис місця речі."""
 import sys
 sys.path.insert(0, ".")
-import outfit as О, суд_блиск as СБ, colorspace as Ц, palette as П
+import outfit as О, суд_блиск as СБ, colorspace as Ц, палітра_нейтраль as П
 
 ЗОЛ, СРБ = dict(метал="золото", полірування="полірований"), dict(метал="срібло", полірування="полірований")
 F = Ц.features(Ц.hx("#deb295"), Ц.hx("#f1dbaa"), Ц.hx("#759087"))

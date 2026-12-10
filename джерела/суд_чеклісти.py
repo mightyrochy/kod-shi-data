@@ -38,7 +38,7 @@ from суд_ремесло import (ЖЕСТИ_ID)
 from верхнє_реєстр import верхній as _верхній
 import palettes as _ПЛ
 import personal_palette as _PP
-import palette as _ПАЛ
+import палітра_нейтраль as _ПАЛ
 import trace as _СЛ
 import реєстр_правил as _РП
 import slots as _Ф
