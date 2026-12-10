@@ -3933,6 +3933,8 @@ if _спільні:
     "hem_near_widest_point_of_goal_zone": "the possible positions of the hem include the widest point of the "
                                          "area she wants to give less emphasis",
     "hem_at_widest_point_of_goal_zone": "the hem falls at the widest point of the area she wants to give less emphasis",
+    "neckline_edge_at_widest_point_of_goal_zone": "the horizontal edge of the square neckline falls at the fullest "
+                                              "line of the bust, where she wants to draw less attention",
     "dressiness_unknown": "the item record does not give a dressiness level to compare with the occasion",
     "below_event_level": "the item is less dressy than the occasion calls for",
     "above_event_level": "the item is dressier than the occasion calls for",
