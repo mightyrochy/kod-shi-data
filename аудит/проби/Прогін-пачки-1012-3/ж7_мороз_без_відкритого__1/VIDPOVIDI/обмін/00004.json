@@ -1,0 +1,28 @@
+{
+ "версія": 1,
+ "запит": {
+  "model": "claude-sonnet-5-5",
+  "max_tokens": 4000,
+  "messages": [
+   {
+    "role": "user",
+    "content": [
+     {
+      "type": "text",
+      "text": "{\"task\": {\"role\": \"You are a personal stylist. Put together one outfit for her case.\", \"rules\": [\"Items one per line, garments first, then shoes and accessories: what it is, cut, length, color with its hex code, fabric.\", \"An outer layer only when the weather needs it; in the warm or hot band there is none.\", \"Last, why this outfit works, in 3–4 sentences.\"], \"limits\": [\"Do not name lightness numbers, body measurements or height in numbers, or body-type labels, and do not say you had limits.\", \"The answer is plain text laid out as the rules say, not JSON.\"], \"language\": \"English\", \"answer\": \"OUTFIT_TEXT\", \"input\": [\"\\\"case\\\" — her case: the occasion, where and when, the weather, the dress code, her wishes and refusals — as codes, her own words as quotes; do not take an item that goes against her refusals or her words\", \"\\\"goal_zones\\\" — the body zones she wants to draw the eye away from, with any goal; keep these zones quiet; the rest of the look follows goal\", \"\\\"person\\\" — facts about her from her photo and measurements, without conclusions: colors in hex (one per measurement), sizes in cm\"]}, \"case\": {\"her_day_in_words\": \"She is going to work at the office. She walks there. It is minus fifteen degrees outside. It is snowing. She wants a warm, closed look. She wants winter boots. She wants a coat.\", \"goal\": \"unknown\", \"goal_priorities\": \"unknown\", \"goal_zones\": \"unknown\", \"intent\": [], \"wishes\": \"unknown\", \"refusals\": \"unknown\", \"jewelry\": \"unknown\", \"makeup\": \"unknown\", \"palette_scheme\": \"unknown\", \"named_items\": [{\"record\": {\"kind\": [\"boots\"]}, \"name\": \"зимовими чоботами\", \"shop\": \"unknown\", \"color\": \"unknown\", \"owned\": false, \"source\": \"її_слова\"}, {\"record\": {\"kind\": [\"coat\"]}, \"name\": \"пальтом\", \"shop\": \"unknown\", \"color\": \"unknown\", \"owned\": false, \"source\": \"її_слова\"}], \"day\": {\"occasion\": {\"value\": \"work\", \"source\": \"її_слова\"}, \"role\": \"unknown\", \"month\": \"unknown\", \"weekday\": \"unknown\", \"weather_band\": {\"value\": \"deep_frost\", \"source\": \"її_слова\"}, \"wind_band\": \"unknown\", \"precipitation\": {\"value\": \"snow\", \"source\": \"її_слова\"}, \"formality\": {\"value\": [5, 6], \"source\": \"вивела\"}, \"movement\": {\"value\": \"walk\", \"source\": \"вивела\"}, \"walk_min\": \"unknown\", \"surface\": \"unknown\", \"duration_hours\": \"unknown\", \"season\": {\"value\": \"winter\", \"source\": \"дата\"}, \"formality_range\": {\"value\": [5, 6], \"source\": \"код\", \"from\": [\"formality\"]}, \"light\": \"unknown\", \"salt\": {\"value\": true, \"source\": \"код\", \"from\": [\"weather_band\", \"precipitation\"]}, \"dress_code\": \"unknown\", \"weather_band_range\": \"below -8 C\", \"stages\": [{\"place\": \"office\", \"outdoors\": \"unknown\", \"part_of_day\": \"unknown\", \"source\": \"її_слова\"}], \"place\": \"office\", \"unknown\": [\"role\", \"month\", \"weekday\", \"wind_band\", \"walk_min\", \"surface\", \"duration_hours\", \"light\", \"dress_code\"]}}, \"person\": {\"skin_hex\": \"#e5bfad\", \"hair_hex\": \"#c4b3a4\", \"eyes_hex\": \"#9093bd\", \"height_cm\": 160, \"girths_cm\": {\"shoulders\": 100, \"bust\": 98, \"waist\": 88, \"hips\": 100}}}"
+     }
+    ]
+   }
+  ],
+  "temperature": 1
+ },
+ "відповідь": {
+  "status": 200,
+  "contentType": "application/json",
+  "headers": {
+   "x-model": "claude:sonnet"
+  },
+  "body": "{\"content\":[{\"type\":\"text\",\"text\":\"Fine-knit roll-neck sweater: straight cut, hip length, long sleeves, dusty periwinkle #8A8FB8, merino-wool blend\\nHigh-rise trousers: straight leg, full length to the ankle, charcoal #3B3D45, lined wool blend\\nOpaque thermal tights: worn under the trousers, fleece-lined, near-black #2B2B2E, brushed-fleece knit\\nWinter coat: single-breasted, straight cut, mid-calf, wide collar and wind flap, mocha #6F6259, dense wool-cashmere blend with a quilted warm lining\\nWinter boots: insulated ankle-to-mid-calf, lug sole, dark espresso #3E312B, waterproof leather with a shearling lining\\nThick socks: mid-calf, heather grey #8B8B8B, merino wool\\nScarf: wide and long, wrapped twice at the neck, soft lilac-grey #C9C3D6, soft wool\\nBeanie: fold-over cuff, covers the ears, oatmeal #D8CFC4, merino knit\\nGloves: wrist length, espresso #3E312B, leather with a cashmere lining\\nTote bag: structured, shoulder carry, espresso #3E312B, water-resistant treated leather\\n\\nThis outfit is fully closed and layered for deep frost: knit, lined trousers over thermal tights, and a mid-calf coat, with insulated waterproof boots for snow and salt. The periwinkle sweater echoes her blue-lavender eyes, and the soft lilac-grey scarf and oatmeal hat sit gently against her light skin and ash-toned hair. The mocha coat and espresso accessories keep the palette calm and cohesive, while the single column of charcoal trousers and boots gives a long, quiet line. The roll neck, tailored trousers and polished leather keep it office-appropriate once the coat comes off.\"}],\"usage\":{\"input_tokens\":2407,\"output_tokens\":1375},\"stop_reason\":\"end_turn\"}",
+  "секунд": 16.76
+ }
+}

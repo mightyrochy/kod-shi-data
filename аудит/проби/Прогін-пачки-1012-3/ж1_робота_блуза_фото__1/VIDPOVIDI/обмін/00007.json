@@ -1,0 +1,28 @@
+{
+ "версія": 1,
+ "запит": {
+  "model": "claude-sonnet-5-5",
+  "max_tokens": 4000,
+  "messages": [
+   {
+    "role": "user",
+    "content": [
+     {
+      "type": "text",
+      "text": "{\"task\": {\"role\": \"You are a personal stylist. Put together one outfit for her case.\", \"rules\": [\"Items one per line, garments first, then shoes and accessories: what it is, cut, length, color with its hex code, fabric.\", \"An outer layer only when the weather needs it; in the warm or hot band there is none.\", \"Last, why this outfit works, in 3–4 sentences.\"], \"limits\": [\"Do not name lightness numbers, body measurements or height in numbers, or body-type labels, and do not say you had limits.\", \"The answer is plain text laid out as the rules say, not JSON.\"], \"language\": \"English\", \"answer\": \"OUTFIT_TEXT\", \"input\": [\"\\\"case\\\" — her case: the occasion, where and when, the weather, the dress code, her wishes and refusals — as codes, her own words as quotes; do not take an item that goes against her refusals or her words\", \"\\\"goal_zones\\\" — the body zones she wants to draw the eye away from, with any goal; keep these zones quiet; the rest of the look follows goal\", \"\\\"her_items\\\" — her own items; \\\"photo\\\": true — also on the attached photos; they stay in the outfit as they are: build the rest around them, add nothing that takes the place of one of them, give each its own line with its \\\"color_hex\\\" or, when it has none, with no hex\"]}, \"case\": {\"her_day_in_words\": \"She is dressing for a work day. She will wear her own blouse, shown in the photo. She wants the look built with her two-piece suit.\", \"goal\": \"unknown\", \"goal_priorities\": \"unknown\", \"goal_zones\": \"unknown\", \"intent\": [], \"wishes\": \"unknown\", \"refusals\": \"unknown\", \"jewelry\": \"unknown\", \"makeup\": \"unknown\", \"palette_scheme\": \"unknown\", \"named_items\": [{\"record\": {\"kind\": [\"blouse\"]}, \"name\": \"блузою\", \"shop\": \"unknown\", \"color\": \"unknown\", \"owned\": true, \"source\": \"її_слова\"}, {\"record\": {\"nickname\": [\"suit\"]}, \"name\": \"костюмом-двійкою\", \"shop\": \"unknown\", \"color\": \"unknown\", \"owned\": true, \"source\": \"її_слова\"}], \"day\": {\"occasion\": {\"value\": \"work\", \"source\": \"її_слова\"}, \"role\": \"unknown\", \"month\": \"unknown\", \"weekday\": \"unknown\", \"weather_band\": \"unknown\", \"wind_band\": \"unknown\", \"precipitation\": \"unknown\", \"formality\": {\"value\": [5, 6], \"source\": \"вивела\"}, \"movement\": \"unknown\", \"walk_min\": \"unknown\", \"surface\": \"unknown\", \"duration_hours\": \"unknown\", \"season\": {\"value\": \"winter\", \"source\": \"дата\"}, \"formality_range\": {\"value\": [5, 6], \"source\": \"код\", \"from\": [\"formality\"]}, \"light\": \"unknown\", \"salt\": \"unknown\", \"dress_code\": \"unknown\", \"stages\": [{\"place\": \"office\", \"outdoors\": \"unknown\", \"part_of_day\": \"unknown\", \"source\": \"її_слова\"}], \"place\": \"office\", \"unknown\": [\"role\", \"month\", \"weekday\", \"weather_band\", \"wind_band\", \"precipitation\", \"movement\", \"walk_min\", \"surface\", \"duration_hours\", \"light\", \"salt\", \"dress_code\"]}}, \"her_items\": [{\"id\": \"її-ф1\", \"name\": \"Pale yellow button-up shirt\", \"color\": \"yellow\", \"cut\": \"relaxed\", \"fabric\": \"cotton\", \"pattern\": \"solid\", \"photo\": false}]}"
+     }
+    ]
+   }
+  ],
+  "temperature": 1
+ },
+ "відповідь": {
+  "status": 200,
+  "contentType": "application/json",
+  "headers": {
+   "x-model": "claude:sonnet"
+  },
+  "body": "{\"content\":[{\"type\":\"text\",\"text\":\"Your pale yellow button-up shirt, relaxed cut, cotton, solid, worn as it is, buttoned with the collar open at the neck\\nYour two-piece suit jacket, worn as it is, over the shirt\\nYour two-piece suit trousers or skirt, worn as it is, with the shirt half-tucked at the front\\nTailored single-breasted coat, knee length, charcoal #36454F, wool blend\\nAnkle boots, sleek almond toe, low block heel, black #1C1C1C, smooth leather\\nSlim belt, thin buckle, black #1C1C1C, smooth leather, worn only if the suit bottom has belt loops\\nSimple watch, thin case, slim strap, black #1C1C1C, leather\\n\\nWhy this outfit works: The soft pale yellow shirt brings light and warmth under your suit, which is useful in winter. Its relaxed cotton keeps the office look polished but comfortable through a full work day. The charcoal coat and black boots are quiet, neutral and formal enough for an office, and they go with a suit in nearly any color. Keeping the accessories minimal lets the suit and your shirt stay the focus.\"}],\"usage\":{\"input_tokens\":2350,\"output_tokens\":1185},\"stop_reason\":\"end_turn\"}",
+  "секунд": 10.646
+ }
+}
