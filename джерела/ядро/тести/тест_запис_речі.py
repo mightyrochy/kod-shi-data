@@ -1677,40 +1677,38 @@ class ВидЗаписуВОписі(unittest.TestCase):
 
 
 class ЧитанняПолівОкремо(unittest.TestCase):
-    """Перечитання полів запису каталогу (наряд #5787): відповідь — лише названі поля, означення — те саме, що в записі."""
+    """Перечитання виду речі каталогу (наряд #5787): відповідь — лише названі поля, означення — те саме, що в записі."""
 
     def test_підказка_називає_лише_запрошені_поля_і_їхні_картки(self):
-        т = запис.підказка_полів(("dressiness", "dressiness_basis"))
-        self.assertIn('{"code": {"dressiness": <value>, "dressiness_basis": <value>}}', т)
-        self.assertIn("### dressiness", т)
-        self.assertIn("### dressiness_basis", т)
-        self.assertNotIn("### heel_cm", т)
-        self.assertIn("Use the listed steps for the dressiness range.", т)
-
-    def test_означення_ошатності_одне_і_без_прикладів_речей(self):
-        о = запис.ВИЗНАЧЕННЯ["поля"]["dressiness"]["означення"]
-        self.assertIn("Lower bound", о)
-        self.assertIn("Upper bound", о)
-        self.assertNotIn("for example", о.lower())
-
-    def test_для_виду_нема_правила_власних_слів(self):
         т = запис.підказка_полів(("kind",))
-        self.assertNotIn("use your own words", т)
+        self.assertIn('{"code": {"kind": <value>}}', т)
+        self.assertIn("### kind", т)
+        self.assertNotIn("### dressiness", т)
+        self.assertNotIn("### heel_cm", т)
         self.assertNotIn("Use the listed steps", т)
+
+    def test_означення_виду_каже_що_вид_це_товар_а_не_те_на_чому_він_на_фото(self):
+        о = запис.ВИЗНАЧЕННЯ["поля"]["kind"]["означення"]
+        self.assertIn("what the listing sells", о)
+        self.assertIn("is still that accessory", о)
+
+    def test_картки_брошки_і_заколки_для_волосся_знають_бант_на_шпильці_й_затиску(self):
+        межі = запис.ВИЗНАЧЕННЯ["поля"]["kind"]["значення"]["за_місцем"]
+        self.assertIn("bow on a pin is a brooch", межі["брошка"]["межі"]["brooch"])
+        self.assertIn("a hair bow on a barrette or clip is a hair_clip", межі["волосся"]["межі"]["hair_clip"])
+        self.assertIn("is not a headband", межі["головний_убір"]["межі"]["headband"])
 
     def test_прочитати_поля_дає_лише_названі_поля(self):
         бачили = {}
 
         def модель(система, повідомлення, фото):
             бачили["повідомлення"] = повідомлення
-            return json.dumps({"code": {"dressiness": "everyday–neat", "dressiness_basis": "smooth fabric, plain cut",
-                                        "colour": "unknown"}}, ensure_ascii=False)
+            return json.dumps({"code": {"kind": "hair_clip", "colour": "unknown"}}, ensure_ascii=False)
 
-        знач, _ = запис.прочитати_поля(("dressiness", "dressiness_basis"), "Блуза", [b"x", b"y"], модель)
-        self.assertEqual(set(знач), {"dressiness", "dressiness_basis"})
-        self.assertEqual(знач["dressiness"], "everyday–neat")
+        знач, _ = запис.прочитати_поля(("kind",), "Бант на заколці", [b"x", b"y"], модель)
+        self.assertEqual(знач, {"kind": "hair_clip"})
         self.assertIn("2 photo(s)", бачили["повідомлення"])
 
     def test_частина_комплекту_читається_як_звичайна_річ(self):
-        п = запис.повідомлення_полів(("dressiness",), "Костюм", 3, None, ("jacket", 1, 2))
+        п = запис.повідомлення_полів(("kind",), "Костюм", 3, None, ("jacket", 1, 2))
         self.assertIn('Read only part 1 of 2, a "jacket"', п)

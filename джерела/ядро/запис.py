@@ -35,7 +35,7 @@ def _означення_ошатності(ознаки):
     означення = {}
     for щ in ДРАБИНА:
         норми = "; ".join(f"{г['гілка']} — {г['норма']}" if г["гілка"] else г["норма"] for г in щ["гілки"])
-        означення[щ["код"]] = f"Occasion standard: {норми}. Item cues (what an item made for this rung looks like): {ознаки[щ['код']]}"
+        означення[щ["код"]] = f"Occasion standard: {норми}. Item cues: {ознаки[щ['код']]}"
     return означення
 
 
@@ -290,7 +290,6 @@ def підказка_полів(поля):
          "- Read the shop's title, description, attributes and size table before filling the fields. Use explicit "
          "product type, fabric name and construction details when the photos do not clearly contradict them.",
          "- For a set, assess the set as a whole unless the item message names one part of it.",
-         *(["- Use the listed steps for the dressiness range."] if "dressiness" in поля else []),
          f'- "unknown": {стани["unknown"]}.',
          f'- uncertain: {стани["uncertain"]}.',
          "",
