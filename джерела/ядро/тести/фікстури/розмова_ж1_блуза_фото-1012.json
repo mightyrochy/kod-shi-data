@@ -1,0 +1,18 @@
+{
+ "джерело": "аудит/проби/Прогін-пачки-1012/ж1_робота_блуза_фото__1/VIDPOVIDI",
+ "модель": "Sonnet (прогін пачки 10.12, збірка 432a8649)",
+ "її_слова": "хочу на роботу образ із моєю блузою з фото і костюмом-двійкою",
+ "фото": [
+  "ф1"
+ ],
+ "розмова": {
+  "запис": "seed3_01_мовний_шар_хід_розмови.txt",
+  "sha256_запиту": "2d586e976a9c7997ff6f93907ebe16abcb6d46ae8dbfcd2e62d578122111f881",
+  "відповідь": "{\"reply\":\"Зрозуміла: ти йдеш на роботу, а в образі мають бути твоя блуза з фото та костюм-двійка. Якщо хочеш, розкажи, яка буде погода, але це можна й пропустити.\",\"need\":\"case\",\"facts\":{\"occasion\":{\"value\":\"work\",\"words\":[2,3]},\"role\":null,\"month\":null,\"weekday\":null,\"weather_band\":null,\"precipitation\":null,\"formality\":{\"value\":\"neat\",\"words\":[2,3],\"derived\":true},\"dress_code\":null,\"movement\":null,\"surface\":null,\"duration_h\":null,\"walk_min\":null,\"goal\":null,\"goal_extra\":null,\"goal_zones\":null,\"palette\":null,\"intent\":null},\"stages\":[{\"place\":\"office\",\"words\":[2,3]}],\"named_items\":[{\"record\":{\"kind\":[\"blouse\"]},\"name_words\":[7],\"hers\":\"yes\",\"words\":[6,7,8,9]}],\"wishes\":[{\"record\":{\"nickname\":[\"suit\"]},\"words\":[10,11]}],\"story\":[{\"text\":\"She is dressing for a work day at the office.\",\"about\":\"occasion\",\"words\":[2,3]},{\"text\":\"She wants to wear her own blouse from the photo.\",\"about\":\"named_items\",\"words\":[6,7,8,9]},{\"text\":\"She wants the look to include a two-piece suit.\",\"about\":\"wishes\",\"words\":[10,11]}],\"app_action\":{\"intent\":\"not_requested\"}}"
+ },
+ "шар_фото": {
+  "запис": "seed3_02_речі_з_фото_шар_.txt",
+  "sha256_запиту": "2916e1efeb9acb80aa08ba2c59be575a33c70afebb8d03a5fe687d6209acc411",
+  "відповідь": "{\"items\":[{\"photo\":\"ф1\",\"name\":\"Pale yellow button-up shirt\",\"slot\":\"top\",\"kind\":\"shirt\",\"color\":\"yellow\",\"fabric\":\"cotton\",\"cut\":\"relaxed\",\"length\":null,\"length_cm\":null,\"pattern\":\"solid\",\"formality\":\"neat\",\"owner\":\"mine\",\"frame\":{\"left\":85,\"top\":150,\"right\":920,\"bottom\":940}}]}"
+ }
+}
