@@ -2130,8 +2130,8 @@ def _опис_keep_by():
                                 "ceiling — the ceiling; on_windows — true when the judgement rests on the "
                                 "windows of colour words, not on a measurement)",
     "keep_two_three_carriers": "keep two or three carriers, make the rest neutral",
-    # ── АКЦЕНТ СХЕМИ СКЛАДЕНОГО ОБРАЗУ (`ядро/величини.py`; корпус K-PAL-18) — роль нейтралі кольору кожної речі з її
-    # запису ──
+    # ── АКЦЕНТ СХЕМИ СКЛАДЕНОГО ОБРАЗУ (`ядро/величини/акцент.py`; корпус K-PAL-18) — роль нейтралі кольору кожної речі
+    # з її запису ──
     "outfit_scheme_accent_absent": "the colour scheme chosen for the day gives the accent to some places of the "
                                    "outfit, and every item in those places is a neutral for certain, so the "
                                    "outfit carries no colour accent (values: scheme — scheme code). An accent is "
@@ -2358,8 +2358,8 @@ def _опис_keep_by():
     "keep_one_lustre_background": "keep one lustre background, the rest matte",
     "separate_shine_or_matte_between": "separate them: keep the shine in one zone and take the neighbouring "
                                        "one matte, or put a matte item between them",
-    # ── МЕТАЛИ СКЛАДЕНОГО ОБРАЗУ (`ядро/величини.py`; корпус K-CRA-07, K-ACC-03) — тон металу кожної речі з її запису,
-    # прикраси й фурнітура нарівні ──
+    # ── МЕТАЛИ СКЛАДЕНОГО ОБРАЗУ (`ядро/величини/метали.py`; корпус K-CRA-07, K-ACC-03) — тон металу кожної речі з її
+    # запису, прикраси й фурнітура нарівні ──
     "outfit_metal_tone_unrepeated": "the outfit has metal of more than one tone, jewellery and hardware alike, and the "
                                     "metal of each item named is of a tone that appears nowhere else in the outfit "
                                     "(values: metal_tone — the outfit's metal tones as the records say). Said only "
@@ -2432,16 +2432,13 @@ def _опис_keep_by():
                                               "occasion_band — the occasion's interval)",
     "declare_break_or_register_covering_occasion": "declare the break, or take a register covering the "
                                                    "occasion",
-    "outfit_register_off_occasion": "the named items' recorded style registers have supported dressiness ranges "
-                                    "entirely outside the occasion's range. This can be a high-low contrast. "
-                                    "Explain the choice when it suits her intent and the setting",
     "costume_one_genre_everywhere": "a costume, not an outfit: every recognised item announces one genre, and "
                                     "a genre is quoted, not worn as a uniform (values: items — how many "
                                     "items, register — the genre's code)",
     "one_genre_quote_rest_her_base": "keep one genre quote, the rest from her own base, or break the genre "
                                      "with another register",
-    # ── ОШАТНІСТЬ СКЛАДЕНОГО ОБРАЗУ (`ядро/величини.py`; паспорт Річ-запис-речі, п.17) — рівень образу з проміжків
-    # його речей, щаблями драбини; у ядрі заміняють три коди старого рушія нижче ──
+    # ── ОШАТНІСТЬ СКЛАДЕНОГО ОБРАЗУ (`ядро/величини/ошатність.py`; паспорт Річ-запис-речі, п.17) — рівень образу з
+    # проміжків його речей, щаблями драбини; у ядрі заміняють три коди старого рушія нижче ──
     "outfit_dressiness_gap": "the outfit's items share no dressiness step, and their ranges lie more than two "
                              "steps apart; the items named sit on either side of the gap (values: lower — the "
                              "highest step the most casual item reaches; upper — the lowest step the dressiest "
@@ -2457,8 +2454,8 @@ def _опис_keep_by():
                                       "named, items for the same place, each already tried in this outfit: "
                                       "swapped in, it brings the level onto the occasion, or nearer to it when no "
                                       "single swap can; taking one is your choice",
-    # ── ТЕПЛО СКЛАДЕНОГО ОБРАЗУ (`ядро/величини.py`; рішення менеджера 07.12 (5)) — одна величина цілого образу проти
-    # того, як зазвичай вдягаються надворі в таку погоду; заміняє лічбу шарів старого рушія нижче ──
+    # ── ТЕПЛО СКЛАДЕНОГО ОБРАЗУ (`ядро/величини/тепло.py`; рішення менеджера 07.12 (5)) — одна величина цілого образу
+    # проти того, як зазвичай вдягаються надворі в таку погоду; заміняє лічбу шарів старого рушія нижче ──
     "outfit_lighter_than_weather": "the whole outfit, outer layer included, is lighter than people usually wear "
                                    "outdoors in this weather, whatever the warmth of items whose record is silent "
                                    "(values: weather_band — the day's bands); the items named are those that carry "
@@ -2537,12 +2534,6 @@ def _опис_keep_by():
     "bag_of_event_level": "a bag of the event's level (values: event_level — the event's level)",
     # ── ПОГОДА, КОНТРАСТ БІЛЯ ОБЛИЧЧЯ, ІНТЕНСИВНІСТЬ, ПОСАДКА, ДОВЖИНА, ПРИНТИ, НЕЙТРАЛІ (П-6) ──
     "layers_to_temperature_map": "bring the layers to the day's map, in the band's fabrics",
-    "outer_layer_only_partly_warm_for_frost": "in this band the warmth is carried by the coat itself, and "
-                                              "this outer layer is only partly warm by its type — a jacket, "
-                                              "a bomber, a vest, a cardigan or a poncho (values: "
-                                              "weather_band — the temperature, outer_type — its type code, "
-                                              "warmth_share — how much of a layer it counts as"
-                                              ")",
     "warmer_coat_not_a_fourth_item": "a warmer coat — insulated, or wool — instead of this one, rather than a "
                                      "fourth item under it; a scarf, a hat and mittens close the rest",
     "cold_accessories_carry_no_colour": "in hard frost mostly the outer layer and the accessories are "
