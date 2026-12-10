@@ -9,7 +9,8 @@ import sys
 from tempfile import NamedTemporaryFile
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[4] / "джерела"))
-from ядро.запис import НЕВІДОМО, поле_запису  # noqa: E402
+from ядро.запис import поле_запису  # noqa: E402
+from ядро.поняття import НЕВІДОМО  # noqa: E402
 
 
 def перенести(каталог, частини):
@@ -32,7 +33,7 @@ def перенести(каталог, частини):
                 if код.get("heel_cm") != НЕВІДОМО or слово is None:
                     continue
                 висота, збій = поле_запису("heel_cm", слово, запис["місце"], повний=True)
-                if збій or висота == НЕВІДОМО:
+                if збій or not isinstance(висота, (int, float, dict)):
                     continue
                 код["heel_cm"] = висота
                 лічба["межі" if isinstance(висота, dict) else "числа"] += 1
