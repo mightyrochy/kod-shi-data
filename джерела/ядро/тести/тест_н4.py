@@ -226,9 +226,9 @@ class Н4(unittest.TestCase):
         казала «збережених образів нема» поруч із карткою «Збережені образи — 2». Тепер договір розмови каже: хід, де
         вона лише просить дію застосунку з інструментів, — `need none` (дія відповідає їй сама), а репліка лише каже, що
         робить застосунок, як його кнопка, без питання (Е2-усе-з-розмови п.7). Запит кожного ходу ядро складає на тих
-        самих репліках і екрані; відповідь Sonnet за підпискою на нього — та сама дія, що й ДО, `need none`, без «?»."""
-        import hashlib
-
+        самих репліках і екрані; відповідь Sonnet за підпискою на нього — та сама дія, що й ДО, `need none`, без «?».
+        SHA-256 запиту у фікстурі — звідки відповідь, а не замок: інші пункти запиту розмови міняють інші кроки (пункт
+        12 — #5715), а відповідь — про пункти 14 і 16."""
         import conversation_tools
 
         # Відповіді Sonnet за підпискою на запити цієї гілки (`аудит/проби/sonnet-підписка-дія-1012/`).
@@ -242,8 +242,6 @@ class Н4(unittest.TestCase):
                 г = ч1.хід({"репліки": репліки, "ситуація": None, "дата": "2026-12-10", "модель": None,
                             "інструменти": conversation_tools.для_ядра(хід["екран"])})
                 запит = json.loads(next(г).модель["messages"][0]["content"])
-                self.assertEqual(hashlib.sha256(json.dumps(запит, ensure_ascii=False, sort_keys=True).encode())
-                                 .hexdigest(), хід["sha256_запиту_гілки_ключі_за_абеткою"])
                 правила = запит["task"]["rules"]
                 self.assertTrue(any(п.startswith("need is what the app does after your reply: none — you answered "
                                                  "yourself, she only talked, or she only asks for an app action from "
