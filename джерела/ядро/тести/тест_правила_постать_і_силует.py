@@ -5,8 +5,9 @@
 добір-наново-0612/скрипти/сцени.py`, ж7_звичайний_день_кеди) тим самим ходом Ситуації, що в продукті, і зони мети —
 плитками форми (`ситуація.правка`, «відвести погляд від зони»). Перевіряє K-FIT-03: поділ на найширшому місці названої
 зони — не під день; поділ деінде — під день; поділ, якого запис не каже чи каже «від–до» через найширше місце, —
-«мовчить»; без названої зони правило мовчить про день; річ, яку вона сама попросила з тим краєм, — під день; і що вісь
-діє в пулі (`під_день.судити`) під своїм кодом."""
+«мовчить»; без названої зони правило мовчить про день; річ, яку вона сама попросила з тим краєм, — під день; край, який
+ховає спосіб носіння (верх, комплект), пул не судить (рішення менеджера 10.12); і що вісь діє в пулі
+(`під_день.судити`) під своїм кодом."""
 import json
 import sys
 import unittest
@@ -30,6 +31,9 @@ from ядро.тести import ситуації
     "ж-04756@alot.com.ua": ("верхній_шар", "mid_calf"),
     "ж-00024@maxa.ua": ("низ", "ankle"),
     "ж-00047@sunwin-store.com": ("комплект", None),
+    "ж-01636@emmeliedelage.com": ("верхній_шар", "hip"),
+    "ж-04836@bella-bicchi.com": ("верхній_шар", "knee"),
+    "ж-00056@alot.com.ua": ("сукня", None),
 }
 
 
@@ -78,10 +82,9 @@ class КрайНаЗоні(unittest.TestCase):
 
     def test_стегна_поділ_на_найповнішій_лінії_не_під_день(self):
         д = _день(["hips"])
-        self.assertEqual(_вісь(_річ("ж53-858656a26c82953530f0@dolcedonna.com.ua"), д),
-                         (НЕ, "hem_at_widest_point_of_goal_zone"))
-        for ід in ("ж-04246@solmar.com.ua", "ж-01826@bella-bicchi.com", "ж-00004@vmma.com.ua",
-                   "ж-00010@feelyou.com.ua", "ж-04756@alot.com.ua", "ж-00024@maxa.ua"):
+        self.assertEqual(_вісь(_річ("ж-01636@emmeliedelage.com"), д), (НЕ, "hem_at_widest_point_of_goal_zone"))
+        for ід in ("ж-04836@bella-bicchi.com", "ж-00004@vmma.com.ua", "ж-00010@feelyou.com.ua",
+                   "ж-04756@alot.com.ua", "ж-00024@maxa.ua"):
             with self.subTest(ід=ід):
                 self.assertEqual(_вісь(_річ(ід), д), (ТАК, None))
 
@@ -90,7 +93,7 @@ class КрайНаЗоні(unittest.TestCase):
         for ід in ("ж-00004@vmma.com.ua", "ж-04756@alot.com.ua"):
             with self.subTest(ід=ід):
                 self.assertEqual(_вісь(_річ(ід), д), (НЕ, "hem_at_widest_point_of_goal_zone"))
-        for ід in ("ж53-858656a26c82953530f0@dolcedonna.com.ua", "ж-00010@feelyou.com.ua", "ж-00024@maxa.ua"):
+        for ід in ("ж-01636@emmeliedelage.com", "ж-00010@feelyou.com.ua", "ж-00024@maxa.ua"):
             with self.subTest(ід=ід):
                 self.assertEqual(_вісь(_річ(ід), д), (ТАК, None))
 
@@ -98,14 +101,23 @@ class КрайНаЗоні(unittest.TestCase):
         # Груди, руки, живіт, плечі, декольте, спина: шкала краю запису найширшого місця цих зон не має.
         д = _день(["bust", "arms", "belly", "shoulders", "neckline", "back"])
         self.assertEqual(д.частини["постать_і_силует"], {"краї": {}})
-        self.assertIsNone(_вісь(_річ("ж53-858656a26c82953530f0@dolcedonna.com.ua"), д))
+        self.assertIsNone(_вісь(_річ("ж-01636@emmeliedelage.com"), д))
 
     def test_краю_запис_не_каже_мовчить(self):
         д = _день(["hips"])
-        self.assertEqual(_вісь(_річ("ж-00047@sunwin-store.com"), д), (МОВЧИТЬ, "hem_position_unknown"))
+        self.assertEqual(_вісь(_річ("ж-00056@alot.com.ua"), д), (МОВЧИТЬ, "hem_position_unknown"))
         # «Від–до» через найширше місце — край може лягти й на нього: правило не вгадує.
-        self.assertEqual(_вісь(_річ("ж-01826@bella-bicchi.com", "верх", {"не_певний": ["high_hip", "hip"]}), д),
-                         (МОВЧИТЬ, "hem_near_widest_point_of_goal_zone"))
+        self.assertEqual(_вісь(_річ("ж-04836@bella-bicchi.com", "верхній_шар", {"не_певний": ["high_hip", "hip"]}),
+                               д), (МОВЧИТЬ, "hem_near_widest_point_of_goal_zone"))
+
+    def test_край_який_ховає_спосіб_носіння_пул_не_судить(self):
+        # Верх заправляють чи ховають шаром зверху, комплект має верх серед частин: чи видно край — каже лише
+        # складений образ (частина Б, разом із K-FIT-04).
+        д = _день(["hips", "legs"])
+        for ід in ("ж53-858656a26c82953530f0@dolcedonna.com.ua", "ж-04246@solmar.com.ua",
+                   "ж-01826@bella-bicchi.com", "ж-00047@sunwin-store.com"):
+            with self.subTest(ід=ід):
+                self.assertIsNone(_вісь(_річ(ід), д))
 
     def test_місця_без_шкали_краю_не_судить(self):
         д = _день(["hips", "legs"])
@@ -115,7 +127,7 @@ class КрайНаЗоні(unittest.TestCase):
 
     def test_річ_яку_вона_сама_попросила_з_тим_краєм_під_день(self):
         д = _день(["hips"], бажання=[{"length": ["hip"]}])
-        self.assertEqual(_вісь(_річ("ж53-858656a26c82953530f0@dolcedonna.com.ua"), д), (ТАК, None))
+        self.assertEqual(_вісь(_річ("ж-01636@emmeliedelage.com"), д), (ТАК, None))
 
 
 class УПулі(unittest.TestCase):
@@ -123,9 +135,9 @@ class УПулі(unittest.TestCase):
         from ядро import правила_речі
 
         self.assertIn("K-FIT-03", dict(правила_речі.ПРАВИЛА))
-        в = під_день.судити(_річ("ж53-858656a26c82953530f0@dolcedonna.com.ua"), _день(["hips"]))
+        в = під_день.судити(_річ("ж-01636@emmeliedelage.com"), _день(["hips"]))
         self.assertEqual((в.вирок, в.правило, в.причина), (НЕ, "K-FIT-03", "hem_at_widest_point_of_goal_zone"))
-        в = під_день.судити(_річ("ж53-858656a26c82953530f0@dolcedonna.com.ua"), _день())
+        в = під_день.судити(_річ("ж-01636@emmeliedelage.com"), _день())
         self.assertNotIn("K-FIT-03", [вісь for вісь, *_ in в.осі])
 
 
