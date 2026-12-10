@@ -118,6 +118,32 @@ class Стенд(unittest.TestCase):
             ф.write(стара)
         self.assertIsNotNone(self.stop(третя, "2026-11-26T10:00:00Z"), "26 + 12 год роботи — понад добу")
 
+    def з_відмовами(self, робота, відмов_годин):
+        """`робота` год звичайних записів, далі щогодинні пари «пульс — відмова квоти» (записаний формат CLI)."""
+        шлях = self.транскрипт("2026-11-08T00:00:00Z", до=(datetime(2026, 11, 8) + робота).strftime("%Y-%m-%dT%H:%M:%SZ"))
+        т = datetime(2026, 11, 8) + робота
+        with open(шлях, "a", encoding="utf-8") as ф:
+            for _ in range(відмов_годин):
+                т += timedelta(hours=1)
+                for зсув, запис in ((0, {"type": "user", "message": {"role": "user", "content": "ПУЛЬС"}}),
+                                    (2, {"type": "assistant", "isApiErrorMessage": True, "error": "rate_limit",
+                                         "message": {"model": "<synthetic>", "stop_reason": "stop_sequence", "content": [
+                                             {"type": "text", "text": "You've hit your weekly limit · resets Dec 10, 12am (UTC)"}]}})):
+                    запис["timestamp"] = (т + timedelta(seconds=зсув)).strftime("%Y-%m-%dT%H:%M:%SZ")
+                    ф.write(json.dumps(запис, ensure_ascii=False) + "\n")
+        return шлях, т
+
+    def test_відмови_квоти_у_вік_не_лічаться(self):
+        шлях, кінець = self.з_відмовами(timedelta(hours=7), 33)
+        зараз = (кінець + timedelta(minutes=5)).strftime("%Y-%m-%dT%H:%M:%SZ")
+        вік = хук.робочий_вік(шлях, datetime.fromisoformat(зараз.replace("Z", "+00:00")))
+        self.assertLess(вік, timedelta(hours=9), f"7 год роботи + 33 год відмов квоти, а вік {вік}")
+        self.assertIsNone(self.stop(шлях, зараз), "вік ≈7 год — нагадування нема")
+
+    def test_та_сама_доба_звичайної_роботи_нагадує(self):
+        шлях = self.транскрипт("2026-11-08T00:00:00Z", до="2026-11-09T16:00:00Z")
+        self.assertIsNotNone(self.stop(шлях, "2026-11-09T16:05:00Z"), "40 год звичайної роботи — нагадування є")
+
     def test_лист_попередникові_й_наступникові_без_відмови(self):
         for кому in (ПОПЕРЕДНІЙ, ПЕРЕДАЄ):
             вхід = {"tool_name": хук.ІМ_ЛИСТ, "tool_input": {"session_id": кому, "message": f"НОВИЙ ДИСПЕТЧЕР: {Я}"}}
