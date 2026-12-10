@@ -2194,8 +2194,9 @@ def _опис_keep_by():
     "outfit_no_third_piece": "fewer than three pieces of this outfit are surely in view — a top and a bottom count "
                              "one each, a dress two, and a third piece is an outer layer, belt, scarf or jewellery; "
                              "besides the large items the outfit has only shoes; an item under the outer layer is "
-                             "in view when you say it shows or the layer is worn open — and the records of the large "
-                             "items say they carry no details, trim or print, and the day is not hot (values: "
+                             "in view when you say it shows or the layer is worn open — and the records of the "
+                             "garments in view (large items and the outer layer) say they carry no details, trim or "
+                             "print, and the day is not hot (values: "
                              "visible_pieces — how many). No swap mends it: adding a third piece in view — an outer "
                              "layer, belt, scarf or jewellery — is your choice",
     "outfit_dress_alone": "the only large item of this outfit is a dress or a jumpsuit with no outer layer, its record "
