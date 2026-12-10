@@ -564,7 +564,7 @@
     "фото",
     "крамниця"
    ],
-   "означення": "Explain what supports the lower and upper bounds of dressiness. Record the evidence from fabric, cut and embellishment separately when each is known.",
+   "означення": "Explain what supports the lower and upper bounds of dressiness: for the lower bound, what would make the item overdone one standard below it; for the upper bound, what would leave it underdressed one standard above it. Record the evidence from fabric, cut and embellishment separately when each is known.",
    "значення": {
     "текст": true
    }
@@ -1101,7 +1101,7 @@
     "фото",
     "крамниця"
    ],
-   "означення": "The most specific noun for the type of item sold, independent of its fabric, cut or dressiness.",
+   "означення": "The most specific noun for the type of item sold, independent of its fabric, cut or dressiness. The type is what the listing sells, not what the photo shows it worn on: a trimming or accessory photographed on a garment is still that accessory. Answer with a code from the lists below; when two codes fit, write {\"uncertain\": [a, b]}; when no code of any place fits the item, write \"unknown\".",
    "значення": {
     "за_місцем": {
      "верх": {
@@ -1419,7 +1419,7 @@
        "brooch"
       ],
       "межі": {
-       "brooch": "pinned to clothing"
+       "brooch": "pinned to clothing, any shape (a flower, rose or bow on a pin is a brooch)"
       },
       "назви": {
        "brooch": "брошка"
@@ -1434,9 +1434,9 @@
        "hair_comb"
       ],
       "межі": {
-       "hair_clip": "clamps a strand (snap clip, claw, clip pin)",
+       "hair_clip": "clamps a strand or holds a bow or other trimming on a clip (snap clip, claw, barrette, clip pin)",
        "hairband": "arc over the head",
-       "hair_tie": "elastic loop (scrunchie is a nickname)",
+       "hair_tie": "elastic loop, plain or with a bow, tails or other trimming (scrunchie is a nickname)",
        "hairpin": "single hairpin for an updo",
        "hair_comb": "teeth go into the hair"
       },
@@ -4723,7 +4723,7 @@
     "фото",
     "крамниця"
    ],
-   "означення": "Find the least dressy and most dressy outfits in which this item would be appropriate, using the photo, the shop's words and the occasion standards below. Use as many rungs as the item can be worn in. Give the lowest and highest fitting rungs as one string with the codes joined by an en dash. If the item fits only one rung, use its code for both bounds. Explain the evidence in dressiness_basis.",
+   "означення": "Find the least dressy and the most dressy outfits in which this item would be appropriate, using the photo, the shop's words and the occasion standards below. Decide the two bounds separately, starting from the standard whose item cues the item shows. Lower bound: go down one standard at a time for as long as the item would still not look overdone there. Home is the lower bound only for an item made for rest or for sport; every other item stops at everyday at the lowest. An item looks overdone at a standard only when its lustre, embellishment or formal construction asks more than that standard does; fine, smooth or tidy fabric, clean lines or a polished finish alone do not make it overdone. Upper bound: go up one standard at a time for as long as the item would still not look underdressed there. Use as many rungs as the item can be worn in. Give the lowest and highest fitting rungs as one string with the codes joined by an en dash. If the item fits only one rung, use its code for both bounds. Explain the evidence in dressiness_basis.",
    "значення": {
     "шкала": "ошатність",
     "коди": [
