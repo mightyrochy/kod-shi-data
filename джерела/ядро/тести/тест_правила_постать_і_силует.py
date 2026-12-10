@@ -175,6 +175,31 @@ class УПулі(unittest.TestCase):
         п = пул.зібрати(день, 1, 3, self.каталог)
         self.assertLessEqual({"ж-00450@vilni.store", "ж-03248@25union.com.ua"}, {р["ід"] for р in п.речі})
 
+    def test_купити_річ_несе_визначення_причини_про_виріз(self):
+        """Перевіряє код і його визначення у штатному запиті про покупку записаного сарафана."""
+        from внутрішня_мова import ЗАЯВИ
+        from збирач_промптів import зібрати
+        from міст_стилістка import ПИТАННЯ_ПОКУПКИ
+        from ядро import покупка
+
+        офер = next(р for р in self.каталог if р["id"] == "ж-16545@wearme.ua")
+        сцена = _сцена()
+        код = "neckline_edge_at_widest_point_of_goal_zone"
+        for зона in ("bust", "neckline"):
+            with self.subTest(зона=зона):
+                день = ситуація.правка(сцена, "мета_зони", [зона], ДАТА)
+                дані = покупка.оцінити({"ситуація": день.в_json()}, [офер])["покупка"]
+                запит = зібрати(ПИТАННЯ_ПОКУПКИ, {**дані, "question": "Чи купити цей сарафан?"})
+                річ = запит["items"][0]
+                словник = запит["task"].get("statement_codes", {})
+                if зона == "bust":
+                    self.assertEqual(річ["day_limit"], {"rule": "K-FIT-03", "code": код})
+                    self.assertIn(код, словник)
+                    self.assertEqual(словник[код], ЗАЯВИ[код])
+                else:
+                    self.assertNotIn("day_limit", річ)
+                    self.assertNotIn(код, словник)
+
     def test_вісь_судить_у_пулі_під_своїм_кодом(self):
         from ядро import правила_речі
 
