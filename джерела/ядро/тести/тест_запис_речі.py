@@ -161,6 +161,48 @@ class Розбір(unittest.TestCase):
         self.assertIn('"why"', запис.підказка(True))
         self.assertNotIn('"why"', запис.підказка())
 
+    def test_комплект_читають_частинами_кожну_раз_і_поля_частини_лише_з_її_читання(self):
+        """Крок 4а #5657 (рішення менеджера 10.12): перше читання дає набір і частини (вид, місце), кожну частину — окремий
+        виклик тим самим запитом; поля частини беруться з її читання, а не з рівня набору."""
+        набір = json.dumps({"code": {"kind": "set", "warmth": "light", "colour": [{"shade": "black", "share": 1}],
+                                     "parts": [{"kind": "jacket", "slot": "верхній_шар", "warmth": "warm"},
+                                               {"kind": "trousers", "slot": "низ"}]},
+                            "description": "Чорний костюм з жакета й штанів."}, ensure_ascii=False)
+        частина = {"jacket": {"kind": "jacket", "warmth": "light", "dressiness": "neat", "water_protection": "not_protected",
+                              "exposure": "none", "fit": "relaxed"},
+                   "trousers": {"kind": "trousers", "warmth": "medium", "dressiness": "everyday–neat",
+                                "water_protection": "unknown", "exposure": "none", "fit": "relaxed"}}
+        виклики = []
+
+        def модель(системний, текст, фото):
+            виклики.append((системний, текст))
+            for вид, код in частина.items():
+                if f'a "{вид}"' in текст:
+                    return json.dumps({"code": код, "why": {"water_protection": "fabric not stated"},
+                                       "description": f"Частина {вид}, окремо прочитана."}, ensure_ascii=False)
+            return набір
+        р = запис.записати(None, "Костюм", ("a.jpg",), модель)
+        self.assertEqual(р["викликів"], 3)
+        self.assertEqual(len(виклики), 3)
+        self.assertEqual({в[0] for в in виклики}, {запис.підказка(True)})
+        self.assertNotIn("=== THIS ITEM ===", виклики[0][1])
+        self.assertIn("part 2 of 2", виклики[2][1])
+        жакет, штани = р["код"]["parts"]
+        self.assertEqual((жакет["slot"], жакет["warmth"], жакет["dressiness"]), ("верхній_шар", "light", "neat"))
+        self.assertEqual((штани["slot"], штани["warmth"]), ("низ", "medium"))
+        self.assertNotIn("colour", жакет)  # колір набору в частину не переноситься
+        self.assertEqual(р["частини_запису"][1]["причини"], {"water_protection": "fabric not stated"})
+        self.assertEqual(р["код"]["warmth"], "light")
+
+    def test_частина_що_не_прочиталась_лишає_вид_і_місце_а_збій_пишеться(self):
+        набір = json.dumps({"code": {"kind": "set", "parts": [{"kind": "jacket", "slot": "верхній_шар"}]},
+                            "description": "Костюм."}, ensure_ascii=False)
+        відповіді = iter([набір, "не JSON", "ще не JSON"])
+        р = запис.записати(None, "Костюм", ("a.jpg",), lambda *а: next(відповіді))
+        self.assertEqual(р["код"]["parts"], [{"kind": "jacket", "slot": "верхній_шар"}])
+        self.assertEqual(р["викликів"], 3)  # набір і дві спроби частини
+        self.assertTrue(any(з.startswith("parts[1]: частину не прочитано") for з in р["збої"]))
+
     def test_поле_іншого_місця_зберігається_а_виведене_відкинуто(self):
         р = запис.розібрати(ВІДПОВІДЬ_ЧЕРЕВИКИ, "взуття")
         self.assertEqual(р["код"]["sleeve_length"], "wrist")
@@ -1131,8 +1173,8 @@ class ВзуттяЗапису(unittest.TestCase):
         """`пул.межа_речі` — те саме визначення, що в `зібрати` (`під_день`; функція «Купити річ», #5380): на пари
         фікстури мокрої дороги вона дає ту саму причину, що й відкинуто пулу, а річ поза каталогом — лише з записом, без
         полів каталогу — судить так само: замша без захисту в мороз із мокрим снігом (сильна непогода) відпадає; на
-        театральний вечір (smart) домашні штани запису — на три щаблі нижче нагоди (K-KOH-07), а буденні шорти — на два,
-        у зрізі: образ судить суд (паспорт, п.17)."""
+        театральний вечір (smart) і домашні штани запису (на три щаблі нижче нагоди), і буденні шорти (на два) не під
+        день за K-KOH-07: поблажки на щабель-два нема (паспорт, п.17; рішення менеджера 10.12)."""
         from pathlib import Path
 
         from ядро import пул, річ
@@ -1160,7 +1202,7 @@ class ВзуттяЗапису(unittest.TestCase):
         домашні = річ.читати({"id": "посилання-3", "слот": "низ", "фото": ["https://example.org/c.jpg"], "мітки_речі": {
             "код": {"kind": "trousers", "dressiness": "home"}, "опис": "Fleece joggers."}})
         self.assertEqual(пул.межа_речі(домашні, театр), ("K-KOH-07", "below_event_level"))
-        self.assertIsNone(пул.межа_речі(шорти, театр))
+        self.assertEqual(пул.межа_речі(шорти, театр), ("K-KOH-07", "below_event_level"))
         self.assertIsNone(пул.межа_речі(домашні, Ситуація(1, {})))
 
 
