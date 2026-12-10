@@ -201,7 +201,11 @@ def build(html_file, output, module=None):
             with gzip.open(runtime/"каталог_службові_кадри.json.gz","rt",encoding="utf-8") as stream:
                 blocked=json.load(stream)
             native={n["id"]:n for n in prepared}
-            rows=order_rows([prepare(o,native.get(o["id"],{}),blocked) for o in offers])
+            # Речі з військовими знаками нема й на сторінці пошуку (ПРОДУКТ, «Каталог і розбір»; власник 10.12): позначку
+            # ставить сторож `записи_речей.вкласти`, готова база її несе.
+            military=importlib.import_module("ядро.записи_речей").ВІЙСЬКОВІ_ЗНАКИ
+            rows=order_rows([prepare(o,native.get(o["id"],{}),blocked) for o in offers
+                             if native.get(o["id"],{}).get("без_показу")!=military])
             xml_sha=hashlib.sha256(xml.read_bytes()).hexdigest()
         finally:
             sys.path.remove(str(runtime))

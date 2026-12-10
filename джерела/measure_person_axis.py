@@ -17,7 +17,9 @@ import slots as _СЛОТИ
 import sys, os
 from collections import Counter, defaultdict
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)) or ".")
-import verify as V, palette as P, colorspace as cs, trace as TR
+import verify as V, colorspace as cs, trace as TR
+from палітра_запити import запит_у_фід
+from палітра_специфікація import специфікація
 import фід_розбір
 import фід_добір
 import колір_образу as _КОЛІР   # Н-02-01, сесія 4
@@ -72,8 +74,8 @@ def main():
     # ── людина → рядки запиту ──
     def рядки(гекси, схема, source):
         Fp = cs.features(*[cs.hx(x) for x in гекси])
-        спец = P.специфікація(Fp, схема, _СЛОТИ.СЛОТИ_ВИМІРУ_ОСОБИ, source=source)
-        return Fp, P.запит_у_фід(спец)
+        спец = специфікація(Fp, схема, _СЛОТИ.СЛОТИ_ВИМІРУ_ОСОБИ, source=source)
+        return Fp, запит_у_фід(спец)
 
     def пройшло(рядки_запиту):
         """множина id, що проходять ХОЧ ОДИН рядок запиту свого слота; і по осях — чому відкинуто"""

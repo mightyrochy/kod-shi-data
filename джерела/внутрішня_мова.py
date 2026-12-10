@@ -2143,6 +2143,80 @@ def _опис_keep_by():
                                 "ceiling — the ceiling; on_windows — true when the judgement rests on the "
                                 "windows of colour words, not on a measurement)",
     "keep_two_three_carriers": "keep two or three carriers, make the rest neutral",
+    # ── АКЦЕНТ СХЕМИ СКЛАДЕНОГО ОБРАЗУ (`ядро/величини.py`; корпус K-PAL-18) — роль нейтралі кольору кожної речі з її
+    # запису; у ядрі заміняє три коди старого рушія нижче (`accent_role_lost`, `accent_role_none_in_pool`,
+    # `cannot_tell_accent_role_chroma`) ──
+    "outfit_scheme_accent_absent": "the colour scheme chosen for the day gives the accent to some places of the "
+                                   "outfit, and every item in those places is a neutral for certain, so the "
+                                   "outfit carries no colour accent (values: scheme — scheme code). An accent is "
+                                   "a colour that cannot be a neutral; there is no chroma threshold. Said only "
+                                   "when each such item is surely a neutral by its record: an item whose colour "
+                                   "may be a colour, an item whose record is silent or an addition from outside "
+                                   "the catalogue keeps it unsaid. Repair: for an item named, items for the same "
+                                   "place whose colour cannot be a neutral, each already tried in this outfit; "
+                                   "taking one is your choice",
+    "outfit_value_flat": "the large items of the outfit (tops, bottoms, dresses, sets, outer layers) sit within one "
+                         "step of lightness for certain and share one surface texture, so the outfit reads flat "
+                         "(values: surface — the surface texture code). A step is a lightness difference of 10 on "
+                         "the L* scale; texture variation rescues one lightness level. Not said when her priority "
+                         "of the day is a longer line, where one tone from head to toe is her goal. Said only when "
+                         "the records make it certain: a colour window wider than the step, a lightness measured "
+                         "from a photo (it varies between frames of one item by more than a step), a silent record "
+                         "or an addition from outside the catalogue keeps it unsaid. Repair: for an item named, "
+                         "items for the same place that surely remove it, each already tried in this outfit; "
+                         "taking one is your choice",
+    "outfit_value_scattered": "the large items of the outfit stand on more than three distinct steps of lightness "
+                              "for certain, each item a step of 10 on the L* scale away from every other, so the "
+                              "lightness reads as noise rather than as two or three steps (values: none). Said "
+                              "only when the records make it certain. Repair: for an item named, items for the "
+                              "same place that surely remove it, each already tried in this outfit; taking one is "
+                              "your choice",
+    "outfit_tonal_hue_split": "the colour scheme chosen for the day is tonal — one hue on the large items — and the "
+                              "large items named are of different hues for certain: two colours of different hue, "
+                              "or two neutrals of different families, warm and cool (values: scheme — scheme "
+                              "code). Said only when the records make it certain; a colour beside a neutral is "
+                              "not judged. Repair: for an item named, items for the same place that surely remove "
+                              "it, each already tried in this outfit; taking one is your choice",
+    "outfit_tonal_texture_uniform": "the colour scheme chosen for the day is tonal, where texture variation is "
+                                    "obligatory, and all the large items of the outfit share one surface texture "
+                                    "by their records (values: scheme — scheme code, surface — the surface "
+                                    "texture code). Said only when every large item's record names one texture. "
+                                    "Repair: for an item named, items for the same place of another texture, "
+                                    "each already tried in this outfit; taking one is your choice",
+    "outfit_neutrals_cross_family_no_step": "the items named are neutrals of different families — one warm (camel, "
+                                            "beige, brown, cream, olive, khaki), one cool (black, white, greys, "
+                                            "navy) — within one step of lightness for certain; such a cross-family "
+                                            "combination needs a clear step of lightness (values: none). The family "
+                                            "is a prior for your explanation, not a filter. Said only when the "
+                                            "records make the families and the missing step certain. Repair: for "
+                                            "an item named, items for the same place that surely remove it, each "
+                                            "already tried in this outfit; taking one is your choice",
+    "outfit_shine_surfaces": "the items named are shine surfaces by their records — pronounced shine, mirror "
+                             "(patent, polished metal, metallic) or sparkle (lurex, sequins); jewellery, shoes and "
+                             "the bag count on equal terms with fabric (values: count — how many). This is a "
+                             "number for your judgement, not a fault: the shine budget of one or two surfaces is "
+                             "a rule of thumb without a source, so the code sets no limit. Said from two surfaces "
+                             "on; no repair",
+    "outfit_lustre_backgrounds_several": "the items named have a soft lustre by their records (soft diffused "
+                                         "highlight: silk crepe, washed sateen); soft lustre is a background that "
+                                         "does not spend the shine budget, but there may only be one such "
+                                         "background per outfit (values: count — how many). Said only when the "
+                                         "records of two or more items name soft lustre for certain. Repair: for "
+                                         "an item named, items for the same place that surely remove it, each "
+                                         "already tried in this outfit; taking one is your choice",
+    "outfit_no_third_piece": "fewer than three pieces of this outfit are surely in view — a top and a bottom count "
+                             "one each, a dress two, and a third piece is an outer layer, belt, scarf or jewellery; "
+                             "besides the large items the outfit has only shoes; an item under the outer layer is "
+                             "in view when you say it shows or the layer is worn open — and the records of the "
+                             "garments in view (large items and the outer layer) say they carry no details, trim or "
+                             "print, and the day is not hot (values: "
+                             "visible_pieces — how many). No swap mends it: adding a third piece in view — an outer "
+                             "layer, belt, scarf or jewellery — is your choice",
+    "outfit_dress_alone": "the only large item of this outfit is a dress or a jumpsuit with no outer layer, its record "
+                          "says it carries no details, trim or print, the day is not hot, and besides it the outfit "
+                          "has only shoes — no third piece such as an outer layer, belt, scarf or jewellery; a dress "
+                          "alone reads as dressed, not styled, so a third piece is near-obligatory. This is a remark, "
+                          "not a fault, and no swap of the dress mends it",
     "accent_role_lost": "the scheme gave the slot the role of the accent, and the item in it is quieter than "
                         "the threshold, although the selection did hold items of such chroma (values: scheme "
                         "— scheme code, slot — slot code, chroma_from — the accent chroma threshold, chroma — "
@@ -2314,6 +2388,17 @@ def _опис_keep_by():
                           "reinforce each other (values: slots — the codes of the two slots)",
     "separate_shine_or_matte_between": "separate them: keep the shine in one zone and take the neighbouring "
                                        "one matte, or put a matte item between them",
+    # ── МЕТАЛИ СКЛАДЕНОГО ОБРАЗУ (`ядро/величини.py`; корпус K-CRA-07, K-ACC-03) — тон металу кожної речі з її запису,
+    # прикраси й фурнітура нарівні; у ядрі заміняє `metal_appears_once` старого рушія нижче ──
+    "outfit_metal_tone_unrepeated": "the outfit has metal of more than one tone, jewellery and hardware alike, and the "
+                                    "metal of each item named is of a tone that appears nowhere else in the outfit "
+                                    "(values: metal_tone — the outfit's metal tones as the records say). Said only "
+                                    "when no other item could carry that tone: an item whose record is silent, a "
+                                    "two-tone item or an addition from outside the catalogue keeps it unsaid. One "
+                                    "metal is the default; a mix is a declared choice in which each tone repeats. "
+                                    "Repair: for an item named, items for the same place, each already tried in "
+                                    "this outfit: swapped in, its metal repeats a tone already there or it carries "
+                                    "none; taking one is your choice",
     "metal_appears_once": "the metal appears in the outfit once against items of another metal: it reads as "
                           "an accident, not a choice (values: metal — metal code, others — how many items of "
                           "the other metal, nearness — nearness to the face from 0 to 1; connector — true "
@@ -2373,6 +2458,7 @@ def _опис_keep_by():
     "conflicting_register_pair": "these two registers are a conflicting pair with no dominant one (values: "
                                  "registers — the codes of the two registers)",
     "one_grammar_or_declared_break": "one style grammar, or a declared break",
+    # Два старі коди збережені для записів обмінів, які читали числові смуги реєстрів.
     "leading_register_outside_occasion_band": "the leading register normally lives at other levels of "
                                               "formality than the occasion asks for: this is high-low, "
                                               "legitimate only as one declared break (values: register — "
@@ -2380,6 +2466,9 @@ def _опис_keep_by():
                                               "occasion_band — the occasion's interval)",
     "declare_break_or_register_covering_occasion": "declare the break, or take a register covering the "
                                                    "occasion",
+    "outfit_register_off_occasion": "the named items' recorded style registers have supported dressiness ranges "
+                                    "entirely outside the occasion's range. This can be a high-low contrast. "
+                                    "Explain the choice when it suits her intent and the setting",
     "costume_one_genre_everywhere": "a costume, not an outfit: every recognised item announces one genre, and "
                                     "a genre is quoted, not worn as a uniform (values: items — how many "
                                     "items, register — the genre's code)",
@@ -2402,6 +2491,17 @@ def _опис_keep_by():
                                       "named, items for the same place, each already tried in this outfit: "
                                       "swapped in, it brings the level onto the occasion, or nearer to it when no "
                                       "single swap can; taking one is your choice",
+    # ── ТЕПЛО СКЛАДЕНОГО ОБРАЗУ (`ядро/величини.py`; рішення менеджера 07.12 (5)) — одна величина цілого образу проти
+    # того, як зазвичай вдягаються надворі в таку погоду; заміняє лічбу шарів старого рушія нижче ──
+    "outfit_lighter_than_weather": "the whole outfit, outer layer included, is lighter than people usually wear "
+                                   "outdoors in this weather, whatever the warmth of items whose record is silent "
+                                   "(values: weather_band — the day's bands); the items named are those that carry "
+                                   "warmth. Not a forecast and not a limit. Repair: for an item named, warmer items "
+                                   "for the same place, each already tried in this outfit; adding an item is your "
+                                   "choice (additions)",
+    "outfit_warmer_than_weather": "the whole outfit is warmer than people usually wear outdoors in this weather, "
+                                  "whatever the warmth of items whose record is silent (values: weather_band — the "
+                                  "day's bands); the items named carry the warmth. Information, no repair",
     # ── ФОРМАЛЬНІСТЬ, ДРЕС-КОД, НАГОДА, ТРАУР (П-6: K-KOH-02/05/06/08/10, K-SHO-03, K-OCC-01) ──
     "formality_spread_over_limit": "the formality spread between the outfit's items is wider than the "
                                    "allowance; the outfit's items show their steps (values: "
@@ -3803,8 +3903,9 @@ if _спільні:
     "outerwear_not_closed": "in this frost this outer layer does not close the outfit: by its kind it is neither a "
                             "coat nor an outer jacket, or its front edges do not meet (values: weather_band — the "
                             "day's weather band code)",
-    "outerwear_warmth_unknown": "the record names a coat or an outer jacket but not its warmth, so whether it is warm "
-                                "enough for this band is unknown (values: weather_band — the day's weather band code)",
+    "outerwear_warmth_unknown": "the record does not say how warm this outer layer is, and its type alone does not show "
+                                "it, so whether it is warm enough for this band is unknown (values: weather_band — the "
+                                "day's weather band code)",
     "outerwear_not_warm": "by its record or its type this outer layer is not warm enough for the day's weather band "
                           "(values: weather_band — the day's weather band code)",
     "type_unknown": "the type of this outer layer is unknown, so whether it is warm enough for the day's weather band "
@@ -3823,6 +3924,23 @@ if _спільні:
                               "whether it holds a wet or salted road is unknown (values: weather_band — the day's "
                               "weather band code; precipitation — the day's precipitation code; salt — the road is "
                               "salted)",
+    "metal_not_her_request": "the jewellery record allows a visible metal tone different from the one she requested",
+    "metal_tone_unknown": "the jewellery record gives no visible metal tone to compare with the one she requested",
+    "necklace_drop_unknown": "the necklace record gives no lowest point, so its position relative to the neckline "
+                             "edge cannot be judged",
+    "necklace_edge_uncertain": "the possible lowest points of the necklace and depths of the neckline overlap, "
+                               "so their edges may coincide",
+    "necklace_edge_on_neckline": "the lowest point of the necklace coincides with the neckline edge",
+    "hem_position_unknown": "the item record does not say where the hem falls relative to the widest point of the "
+                            "area she wants to give less emphasis",
+    "hem_near_widest_point_of_goal_zone": "the possible positions of the hem include the widest point of the "
+                                         "area she wants to give less emphasis",
+    "hem_at_widest_point_of_goal_zone": "the hem falls at the widest point of the area she wants to give less emphasis",
+    "dressiness_unknown": "the item record does not give a dressiness level to compare with the occasion",
+    "below_event_level": "the item is less dressy than the occasion calls for",
+    "above_event_level": "the item is dressier than the occasion calls for",
+    "fabric_in_season_hand_2": "the item's fabric matches the day's weather band and was excluded by the deliberate "
+                               "reversal of the fabric season rule",
     "shoe_type_unknown": "the type of these shoes is unknown, so whether they suit the day's weather band is unknown "
                          "(values: weather_band — the day's weather band code)",
     "season_off_temperature": "by its record's shop season this item is for another weather than the day's band "
@@ -4108,9 +4226,10 @@ _ВИД_НЕПЕРЕВІРЕНОГО = "card_unchecked"
     "ask_fill_weight_or_ignore_fill_power", "declare_focus_for_lone_accent", "declare_register_mix_break",
     "declare_wool_trench", "draped_only_as_transition", "her_choice_may_try_profile_metal",
     "keep_look_on_texture_contrast", "keep_one_gesture_near_face", "keep_only_deliberately",
-    "knot_placement_buckle_as_detail", "measure_winter_outer_over_sweater", "not_fixable_from_pool",
-    "professional_cleaning_or_suede_spray", "raise_collar", "say_without_number", "scheme_family_gap_explained",
-    "take_bl_origin_from_card", "waterproof_before_wet_day", "wear_in_allowed_state", "wear_item_asymmetrically",
+    "knot_placement_buckle_as_detail", "measure_winter_outer_over_sweater", "not_a_ban_her_choice",
+    "not_fixable_from_pool", "professional_cleaning_or_suede_spray", "raise_collar", "say_without_number",
+    "scheme_family_gap_explained", "take_bl_origin_from_card", "waterproof_before_wet_day", "wear_in_allowed_state",
+    "wear_item_asymmetrically",
 ))
 
 # ЇЇ ПРОХАННЯ НЕ ВИКОНАНО (вада 13 області «складання й суд», дошка 17697): заяви суду «образ не виконує того, про що

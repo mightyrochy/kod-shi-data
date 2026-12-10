@@ -12,7 +12,7 @@ import знімок_мосту as З
 import міст_основи as О
 import міст_вхід as М
 import вибір_палітри as В
-import palette as П
+import палітра_специфікація as П
 import brief as Б
 
 база = json.loads((К / "джерела/стенд_вх.json").read_text("utf8"))

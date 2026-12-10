@@ -1,0 +1,692 @@
+{
+ "про": "Справжні записи чотирьох речей (сторож військових знаків, ПРОДУКТ «Каталог і розбір», власник 10.12). З архіву записів продукту `каталог_записи_речей_v1.json.gz` (blob 427ada1348da7dfdd84e403d0d93d7a19a1586e1): ж53-8d3a306d — купальник, `trim.what` military_insignia (хибне читання квіткового принта — його виправляє прохід каталогу); ж53-165873ee — сукня, `print.motif` camouflage. Зі стану проходу каталогу 10.12 (гілка `claude/каталог-прохід-стан-5`): ж53-5f852f51 — шовкова хустка, `print.motif` military_issue; ж53-09b219c8 — сумка, `print.motif` camouflage і military_issue.",
+ "записи": {
+  "ж53-8d3a306d0070a30d0693@pitaya.ua": {
+   "місце": "інше",
+   "код": {
+    "kind": "swimsuit",
+    "colour": [
+     {
+      "shade": "white",
+      "share": 0.5
+     },
+     {
+      "shade": "deep_red",
+      "share": 0.2
+     },
+     {
+      "shade": "grayish_red",
+      "share": 0.1
+     },
+     {
+      "shade": "black",
+      "share": 0.2
+     }
+    ],
+    "metal_tone": "none",
+    "material": "textile",
+    "surface": "smooth",
+    "shine": "matte",
+    "structure": "soft",
+    "trim": [
+     {
+      "what": "piping",
+      "where": "neckline",
+      "count": "one",
+      "scale": "micro",
+      "motif": "none"
+     },
+     {
+      "what": "piping",
+      "where": "hem",
+      "count": "one",
+      "scale": "micro",
+      "motif": "none"
+     },
+     {
+      "what": "piping",
+      "where": "sleeves",
+      "count": "one",
+      "scale": "micro",
+      "motif": "none"
+     },
+     {
+      "what": "logo",
+      "where": "back",
+      "count": "one",
+      "scale": "micro",
+      "motif": "lettering"
+     },
+     {
+      "what": "beads",
+      "where": "side",
+      "count": "one",
+      "scale": "small",
+      "motif": "none"
+     },
+     {
+      "what": "military_insignia",
+      "where": "all_over",
+      "count": "solid",
+      "scale": "large",
+      "motif": "floral"
+     }
+    ],
+    "details": [
+     {
+      "what": "gathers"
+     },
+     {
+      "what": "tab"
+     },
+     {
+      "what": "cutout"
+     }
+    ],
+    "fastening": [
+     {
+      "means": "elastic_gores",
+      "where": "side",
+      "visibility": "visible"
+     }
+    ],
+    "shop_season": [
+     "summer"
+    ],
+    "shop_occasion": [
+     "resort"
+    ],
+    "shop_measurements": [
+     {
+      "what": "model_height",
+      "value": 171,
+      "size": "XS"
+     }
+    ],
+    "extras": [
+     {
+      "what": "strap",
+      "detachable": "no"
+     }
+    ],
+    "dressiness": "everyday",
+    "slot": "інше"
+   },
+   "крамниця": [
+    "kind",
+    "material",
+    "details",
+    "fastening",
+    "shop_season",
+    "shop_occasion",
+    "shop_measurements"
+   ],
+   "крамниця_каже": {},
+   "опис": "A long-sleeved one-piece swimsuit with a fitted, bodysuit-style cut. The fabric is covered in a large white-and-grey floral print of chrysanthemum and peony blooms, with deep red showing between the flowers and small black accents. The shop states the fabric has a UV protection factor of SPF 35+, which blocks about 97% of UV rays. Adjustable drawstrings on each side allow the leg height to be altered from high-cut to low. The shop describes the swimsuit as suited to different body types and to pregnancy. The model is 171 cm tall, and the size shown is XS.",
+   "збої": [
+    "shop_says.colour: коди відтінку поза словником чи двічі: 'rosy tangle'"
+   ],
+   "джерело_місця": "код",
+   "рядок": "swimsuit; piping micro none, logo micro lettering, beads small none, military insignia large floral; gathers, tab, cutout; + strap; dressiness everyday",
+   "викликів": 1,
+   "картка": "1856a7383313cb3f",
+   "фото_шт": 1,
+   "модель": "haiku-5-5",
+   "дата": "2026-12-03T21:05:20Z"
+  },
+  "ж53-165873ee0a684ff85415@pitaya.ua": {
+   "місце": "сукня",
+   "код": {
+    "kind": "jumpsuit",
+    "colour": [
+     {
+      "shade": "light_grayish_yellowish_brown",
+      "share": 0.3
+     },
+     {
+      "shade": "dark_brown",
+      "share": 0.2
+     }
+    ],
+    "metal_tone": "none",
+    "material": "textile",
+    "fiber": "невідомо",
+    "construction": "knit",
+    "fabric_type": "plain",
+    "surface": "smooth",
+    "shine": "matte",
+    "sheerness": "opaque",
+    "thickness": "thin",
+    "structure": "soft",
+    "print": [
+     {
+      "motif": "camouflage",
+      "technique": "printed",
+      "scale": "medium",
+      "direction": "mixed",
+      "placement": "all_over",
+      "contrast": "high"
+     }
+    ],
+    "trim": "none",
+    "details": "none",
+    "front_closure": "single_breasted",
+    "fastening": [
+     {
+      "means": "zip",
+      "where": "front",
+      "visibility": "visible"
+     }
+    ],
+    "pockets": "none",
+    "collar": "turtleneck",
+    "hood": "none",
+    "neckline": {
+     "shape": "collar",
+     "depth": "neck"
+    },
+    "sleeve_length": "wrist",
+    "armhole": "set_in",
+    "sleeve_shape": "straight",
+    "silhouette": "fitted",
+    "fit": "tight",
+    "waistline": "none",
+    "length": "mid_thigh",
+    "lining": "невідомо",
+    "shop_season": [
+     "summer"
+    ],
+    "shop_occasion": [
+     "sport"
+    ],
+    "shop_measurements": "невідомо",
+    "extras": "none",
+    "dressiness": "everyday",
+    "warmth": "light",
+    "slot": "сукня",
+    "stretch": "stretch"
+   },
+   "крамниця": [
+    "kind",
+    "fiber",
+    "trim",
+    "details",
+    "fastening",
+    "lining",
+    "shop_season",
+    "shop_occasion",
+    "shop_measurements"
+   ],
+   "крамниця_каже": {},
+   "опис": "A long-sleeved one-piece bodysuit with cycling-short style legs ending at mid-thigh, fitted closely to the body. It has a high stand-up collar and a front zip, visible at the centre front. The all-over print is a blurred tiger-like camouflage in tones of tan, dark brown, black, sage green and cream, with the stripes running mostly vertically and the blotches of mixed direction. The fabric is a smooth, matte, opaque knit with a thin, soft feel. Sleeves reach the wrist and the cut is snug through the torso and legs. The shop states it covers about 70% of the skin, is intended for water and active outdoor use, and that it comes with seamless swimwear briefs included. The fibre composition and lining are not stated by the shop.",
+   "збої": [
+    "fiber: об'єкт без жодної відомої частини: {'fiber': 'unknown', 'share': 'unknown', 'part': 'unknown'}"
+   ],
+   "джерело_місця": "код",
+   "рядок": "jumpsuit; to mid thigh; fitted; tight; turtleneck collar; knit; thin; camouflage mixed high; dressiness everyday; warmth light; stretch",
+   "викликів": 1,
+   "картка": "62a041fad58e72cc",
+   "фото_шт": 1,
+   "модель": "haiku-5-5",
+   "дата": "2026-12-03T17:52:38Z"
+  },
+  "ж53-5f852f5178adc8acf90f@vilni.store": {
+   "місце": "шарф",
+   "код": {
+    "kind": "scarf",
+    "warmth": "light",
+    "water_protection": "not_protected",
+    "water_resistance": "невідомо",
+    "purpose": [
+     "everyday"
+    ],
+    "shop_occasion": "невідомо",
+    "dressiness": "neat",
+    "dressiness_basis": "Silk square with printed motif; shop names no occasion; photo shows a fine smooth fabric with a tidy finish.",
+    "shoe_height": "невідомо",
+    "tread": "невідомо",
+    "tread_direction": "невідомо",
+    "tread_depth": "невідомо",
+    "sole_stiffness": "невідомо",
+    "material": "textile",
+    "pile_height_mm": "невідомо",
+    "construction": "woven",
+    "knit_gauge": "невідомо",
+    "exposure": "невідомо",
+    "fabric_type": "satin",
+    "shoulder_seam": "невідомо",
+    "volume_zones": "невідомо",
+    "fit_zones": "невідомо",
+    "closure_point": "невідомо",
+    "stride_room": "невідомо",
+    "hold_security": "невідомо",
+    "hem_finish": "rolled hem all round, with the printed border",
+    "breathability": "невідомо",
+    "care": "невідомо",
+    "colour_regions": "Ground in pale off-white; central printed illustration in grey, khaki, blue and red tones; border band of black lettering with blue and yellow stripes at the edges.",
+    "colour_evidence": "Ground, illustration and border seen in photos; no shop colour statement; no shadow obscures the main areas.",
+    "uniform_status": "невідомо",
+    "sole_construction": "невідомо",
+    "resoleable": "невідомо",
+    "denier": "невідомо",
+    "lens_use": "невідомо",
+    "frame_shape": "невідомо",
+    "condition": "none",
+    "register": [
+     {
+      "style": "dramatic",
+      "confidence": "low"
+     }
+    ],
+    "details": "невідомо",
+    "collar": "невідомо",
+    "lapel_type": "невідомо",
+    "pockets": "невідомо",
+    "structure": "soft",
+    "drape": "fluid",
+    "surface": "smooth",
+    "surface_prominence": "subtle",
+    "surface_zone": [
+     "all_over"
+    ],
+    "insulation": "невідомо",
+    "print": [
+     {
+      "motif": "military_issue",
+      "technique": "printed",
+      "scale": "large",
+      "direction": "невідомо",
+      "placement": "placed",
+      "contrast": "high",
+      "where": "centre"
+     },
+     {
+      "motif": "animals",
+      "technique": "printed",
+      "scale": "large",
+      "direction": "невідомо",
+      "placement": "placed",
+      "contrast": "high",
+      "where": "centre"
+     },
+     {
+      "motif": "lettering",
+      "technique": "printed",
+      "scale": "micro",
+      "direction": "horizontal",
+      "placement": "border",
+      "contrast": "high",
+      "where": "edge"
+     }
+    ],
+    "trim": "невідомо",
+    "jewellery_motif": "невідомо",
+    "shop_measurements": [
+     {
+      "what": "garment_length",
+      "value": 67,
+      "size": "невідомо",
+      "from": "невідомо",
+      "to": "невідомо",
+      "method": "невідомо",
+      "tolerance": "невідомо",
+      "to_value": "невідомо",
+      "sizing_system": "невідомо"
+     }
+    ],
+    "metal_tone": "невідомо",
+    "hardware_tones": "невідомо",
+    "settings": "невідомо",
+    "parts": "невідомо",
+    "colour": [
+     {
+      "shade": "white",
+      "share": 0.6
+     },
+     {
+      "shade": "light_gray",
+      "share": 0.15
+     },
+     {
+      "shade": "moderate_olive",
+      "share": 0.1
+     },
+     {
+      "shade": "strong_blue",
+      "share": 0.1
+     }
+    ],
+    "fiber": [
+     {
+      "fiber": "silk",
+      "share": "невідомо",
+      "part": "shell"
+     }
+    ],
+    "shine": "silky",
+    "sheerness": "semi_sheer",
+    "thickness": "thin",
+    "front_closure": "невідомо",
+    "fastening": "невідомо",
+    "hood": "невідомо",
+    "neckline": "невідомо",
+    "sleeve_length": "невідомо",
+    "armhole": "невідомо",
+    "sleeve_shape": "невідомо",
+    "silhouette": "невідомо",
+    "fit": "невідомо",
+    "waistline": "невідомо",
+    "rise": "невідомо",
+    "length": "невідомо",
+    "lining": "none",
+    "shop_season": "невідомо",
+    "extras": "невідомо",
+    "heel_cm": "невідомо",
+    "heel_shape": "невідомо",
+    "sole_thickness": "невідомо",
+    "sole_material": "невідомо",
+    "toe_shape": "невідомо",
+    "heel_back": "невідомо",
+    "shoe_straps": "невідомо",
+    "vamp": "невідомо",
+    "bag_shape": "невідомо",
+    "bag_size": "невідомо",
+    "handles": "невідомо",
+    "brim": "невідомо",
+    "scarf_width": "wide",
+    "belt_width": "невідомо",
+    "worn_at": "невідомо",
+    "drop": "невідомо",
+    "jewellery_scale": "невідомо",
+    "metal": "невідомо",
+    "fineness": "невідомо",
+    "plating": "невідомо",
+    "other_observations": "Printed square silk scarf with a pale ground, illustrated military-themed cat figure and a helicopter at the centre, and a repeated border of lettering. The shop names the fabric as Armani silk and the size as 67 x 67 cm.",
+    "slot": "шарф",
+    "nickname": "wrap_scarf",
+    "stretch": "невідомо"
+   },
+   "повний_запис": true,
+   "крамниця": [
+    "breathability",
+    "care",
+    "uniform_status",
+    "denier",
+    "material",
+    "fiber",
+    "water_resistance",
+    "shop_season",
+    "shop_occasion",
+    "shop_measurements",
+    "sole_material",
+    "scarf_width",
+    "metal",
+    "fineness",
+    "plating"
+   ],
+   "крамниця_каже": {},
+   "опис": "A square silk scarf measuring 67 by 67 cm, the shop's stated size. The shop states the fabric is Armani silk. The ground is pale off-white with a soft, slightly silky sheen and a thin, semi-sheer handle. At the centre is a large printed illustration of a cat in military dress holding a rifle and pointing, with a helicopter above it, in grey, khaki, blue and red tones. A border of black lettering runs along all four edges, with thin blue and yellow stripes beside it. The edges are finished with a narrow rolled hem. The shop describes the design as an original patriotic cat motif.",
+   "збої": [],
+   "причини": {
+    "warmth": "not stated in why; field has value",
+    "water_resistance": "shop silent on water",
+    "shoe_height": "not footwear",
+    "tread": "not footwear",
+    "tread_direction": "not footwear",
+    "tread_depth": "not footwear",
+    "sole_stiffness": "not footwear",
+    "pile_height_mm": "no pile visible on silk",
+    "knit_gauge": "woven, no knit",
+    "exposure": "scarf covers no body area that is named",
+    "shoulder_seam": "not a garment with shoulder seams",
+    "volume_zones": "flat square, no volume zones",
+    "fit_zones": "flat square, no fit",
+    "closure_point": "no closure",
+    "stride_room": "not a garment for stepping",
+    "hold_security": "not footwear or strapless upper",
+    "breathability": "shop gives no air-permeability data",
+    "care": "shop gives no care instructions",
+    "uniform_status": "shop does not confirm uniform issue",
+    "sole_construction": "not footwear",
+    "resoleable": "not footwear",
+    "denier": "not hosiery",
+    "lens_use": "not eyewear",
+    "frame_shape": "not eyewear",
+    "details": "no construction details visible or stated",
+    "collar": "no neckline garment, scarf only",
+    "lapel_type": "no lapels",
+    "pockets": "no pockets on a square scarf",
+    "insulation": "shop names no insulation, thin silk",
+    "trim": "border lettering is print, not added trim",
+    "jewellery_motif": "not jewellery",
+    "metal_tone": "no hardware visible",
+    "hardware_tones": "no hardware visible",
+    "settings": "no stones",
+    "parts": "single item",
+    "fastening": "no fastening",
+    "hood": "no hood",
+    "neckline": "no neckline",
+    "sleeve_length": "no sleeves",
+    "armhole": "no armholes",
+    "sleeve_shape": "no sleeves",
+    "silhouette": "flat square",
+    "fit": "not a garment",
+    "waistline": "no waist",
+    "rise": "no bottom",
+    "length": "no hem on body",
+    "shop_season": "shop names no season",
+    "extras": "none named",
+    "heel_cm": "not footwear",
+    "heel_shape": "not footwear",
+    "sole_thickness": "not footwear",
+    "sole_material": "shop names no sole",
+    "toe_shape": "not footwear",
+    "heel_back": "not footwear",
+    "shoe_straps": "not footwear",
+    "vamp": "not footwear",
+    "bag_shape": "not a bag",
+    "bag_size": "not a bag",
+    "handles": "not a bag",
+    "brim": "not headwear",
+    "belt_width": "not a belt",
+    "worn_at": "not a belt",
+    "drop": "not jewellery",
+    "jewellery_scale": "not jewellery",
+    "metal": "shop names no metal",
+    "fineness": "not jewellery",
+    "plating": "not jewellery",
+    "lining": "single silk layer, none stated"
+   },
+   "викликів": 1,
+   "джерело_місця": "код"
+  },
+  "ж53-09b219c8670d6a1b30f7@theoriginals.com.ua": {
+   "місце": "сумка",
+   "код": {
+    "kind": "bag",
+    "water_protection": "not_protected",
+    "water_resistance": "невідомо",
+    "purpose": [
+     "everyday"
+    ],
+    "shop_occasion": "невідомо",
+    "dressiness": "everyday",
+    "material": "textile",
+    "construction": "woven",
+    "fabric_type": "plain",
+    "structure": {
+     "не_певний": [
+      "semi_rigid",
+      "rigid"
+     ]
+    },
+    "drape": "crisp",
+    "surface": "smooth",
+    "surface_prominence": "subtle",
+    "surface_zone": "none",
+    "shine": "matte",
+    "sheerness": "opaque",
+    "thickness": "medium",
+    "details": [
+     {
+      "what": "asymmetry",
+      "where": "front"
+     }
+    ],
+    "fastening": "none",
+    "lining": "невідомо",
+    "shop_season": "невідомо",
+    "extras": "невідомо",
+    "care": "невідомо",
+    "dressiness_basis": "Matte dense camouflage textile and a large black logo on a plain tote; practical casual construction with no decorative finish, so only the everyday rung fits.",
+    "colour_regions": "Ground is camouflage blotches in dark olive green, brown and tan on the main body. A pale tan panel sits on the left side and a grey-green pixel camouflage panel sits at the upper right of the front. Black leather trims the top edge, the handles and their end tabs. A black lettering logo runs across the centre front.",
+    "colour_evidence": "Seen in the photo for all regions; the shop states the colour only as combined (комбінований). No shadow or glare obscures the colours.",
+    "uniform_status": "невідомо",
+    "condition": "No wear, stains or damage visible in the photo; only one view is shown.",
+    "register": [
+     {
+      "style": "streetwear",
+      "confidence": "medium"
+     }
+    ],
+    "pockets": "невідомо",
+    "print": [
+     {
+      "motif": "camouflage",
+      "technique": "printed",
+      "scale": {
+       "не_певний": [
+        "medium",
+        "large"
+       ]
+      },
+      "placement": "all_over",
+      "contrast": "moderate",
+      "density": "dense",
+      "where": "all_over"
+     },
+     {
+      "motif": "military_issue",
+      "technique": "printed",
+      "scale": "medium",
+      "placement": "placed",
+      "contrast": "moderate",
+      "density": "dense",
+      "where": "front"
+     }
+    ],
+    "trim": [
+     {
+      "what": "logo",
+      "where": "front",
+      "count": "one",
+      "scale": "large",
+      "motif": "lettering"
+     }
+    ],
+    "shop_measurements": [
+     {
+      "what": "width",
+      "value": 41,
+      "size": "41 cm"
+     },
+     {
+      "what": "height",
+      "value": 34,
+      "size": "34 cm"
+     },
+     {
+      "what": "depth",
+      "value": 18,
+      "size": "18 cm"
+     },
+     {
+      "what": "strap_drop",
+      "value": 13.5,
+      "method": "shop states handle height; reference point not stated"
+     },
+     {
+      "what": "adjust_range",
+      "value": 93,
+      "to_value": 127,
+      "size": "93–127 cm"
+     }
+    ],
+    "metal_tone": "none",
+    "hardware_tones": "none",
+    "colour": [
+     {
+      "shade": "dark_olive",
+      "share": 0.4
+     },
+     {
+      "shade": "moderate_olive_brown",
+      "share": 0.25
+     },
+     {
+      "shade": "grayish_yellowish_brown",
+      "share": 0.2
+     },
+     {
+      "shade": "black",
+      "share": 0.15
+     }
+    ],
+    "fiber": "невідомо",
+    "bag_shape": "east_west",
+    "bag_size": "large",
+    "handles": [
+     {
+      "kind": "top_handle",
+      "count": "one",
+      "detachable": "no"
+     },
+     {
+      "kind": "shoulder",
+      "count": "one",
+      "detachable": "невідомо"
+     }
+    ],
+    "slot": "сумка",
+    "stretch": "невідомо",
+    "carry": [
+     "in_hand",
+     "on_shoulder"
+    ]
+   },
+   "повний_запис": true,
+   "крамниця": [
+    "care",
+    "uniform_status",
+    "kind",
+    "fiber",
+    "water_resistance",
+    "shop_season",
+    "shop_occasion",
+    "shop_measurements",
+    "bag_size",
+    "handles"
+   ],
+   "крамниця_каже": {},
+   "опис": "Large tote bag in a camouflage print, mostly olive green and brown blotches on a dense matte textile, with a patchwork effect: a pale tan panel on the left side and a grey-green pixel camouflage panel at the upper right of the front. A black lettering logo reads DOLCE&GABBANA across the centre front, with MILANO and ITALIA set in smaller black letters below. The bag is structured and stands upright, measuring 41 cm wide, 34 cm high and 18 cm deep according to the shop. Black leather trims the top edge, and a pair of black leather top handles with black leather end tabs stands about 13.5 cm high, as the shop states. The shop also gives an adjustable shoulder strap of 93–127 cm that is not visible in the photo. The top is open with no fastening, and the shop gives no fibre composition, lining or care details.",
+   "збої": [],
+   "причини": {
+    "water_resistance": "shop silent on water protection",
+    "shop_occasion": "shop names no occasion",
+    "shop_season": "shop names no season",
+    "care": "shop gives no care instructions",
+    "lining": "inside not visible, shop silent",
+    "extras": "shop lists no extras and none are visible",
+    "uniform_status": "shop silent on uniform issue",
+    "pockets": "interior not visible, shop silent",
+    "fiber": "shop gives no composition",
+    "fastening": "open top, no closure visible",
+    "metal_tone": "only fabric and black leather visible, no metal",
+    "hardware_tones": "only fabric and black leather visible, no metal",
+    "surface_zone": "relief is uniform, no separate zone"
+   },
+   "викликів": 1,
+   "джерело_місця": "код"
+  }
+ }
+}

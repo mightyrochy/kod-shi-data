@@ -6,7 +6,6 @@ from силует_реєстр import ТИПОВА_МЕТА
 import status
 import внутрішня_мова as _ВМ
 import outfit as O
-import palette as P
 import profile as PR
 import реєстр_правил as _РЕЄСТР
 import суд_огляд

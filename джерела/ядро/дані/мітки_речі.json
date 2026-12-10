@@ -1503,7 +1503,56 @@
      "sunglasses": "glasses",
      "claw_clip": "hair_clip",
      "blazer": "jacket",
-     "puffer": "outer_jacket"
+     "puffer": "outer_jacket",
+     "pants": "trousers",
+     "pants_trousers": "trousers",
+     "pants_trousers_wide": "trousers",
+     "pants_trousers_placeholder": "trousers",
+     "pants_wide": "trousers",
+     "pants_wide_leg": "trousers",
+     "pants_joggers": "trousers",
+     "wide_leg_trousers": "trousers",
+     "pants_wide_leg_trousers": "trousers",
+     "jogger": "trousers",
+     "leggings": "trousers",
+     "bike_shorts": "shorts",
+     "bermuda_shorts": "shorts",
+     "bomber_jacket": "outer_jacket",
+     "bomber": "outer_jacket",
+     "trench_coat": "coat",
+     "trench": "coat",
+     "trench_coat_short": "coat",
+     "trench_coat_long": "coat",
+     "trench_coat_outer": "coat",
+     "blazer_jacket": "jacket",
+     "blazer_jacket_placeholder": "jacket",
+     "sundress": "dress",
+     "shawl": "scarf",
+     "shawl_wrap": "scarf",
+     "longsleeve": "t_shirt",
+     "longsleeve_top": "t_shirt",
+     "longsleeve_tee": "t_shirt",
+     "sweatshirt": "pullover",
+     "sweatshirt_pullover": "pullover",
+     "sweatshirt_top": "pullover",
+     "sweater": "pullover",
+     "turtleneck": "pullover",
+     "sabo": "clogs",
+     "mule": "mules",
+     "derby": "lace_ups",
+     "scrunchie": "hair_tie",
+     "headbands": "headband",
+     "bustier": "top",
+     "monokini": "swimsuit",
+     "sling_back_pump": "shoes"
+    },
+    "загальні": {
+     "necklace": "кольє",
+     "necklace_choker": "кольє",
+     "necklace_chain": "кольє",
+     "earrings": "сережки",
+     "bracelet": "браслет",
+     "headwear": "головний_убір"
     }
    },
    "невідомо": "the photo shows another item or a logo and the shop's title does not name the item",
@@ -1733,7 +1782,7 @@
        "elastane": "elastane, spandex, lycra",
        "metallic_yarn": "lurex, metallic thread"
       },
-      "синоніми": {"nylon": "polyamide", "spandex": "elastane", "tencel": "lyocell"}
+      "синоніми": {"nylon": "polyamide", "spandex": "elastane", "tencel": "lyocell", "polyacrylic": "acrylic"}
      },
      "share": {
       "число": "%"
@@ -2446,6 +2495,7 @@
        "scattered",
        "solid"
       ],
+      "синоніми": {"two": "one"},
       "межі": {
        "one": "one or two elements",
        "several": "from three to about ten separate elements",
@@ -2903,6 +2953,7 @@
        "scattered",
        "solid"
       ],
+      "синоніми": {"two": "one"},
       "межі": {
        "one": "one or two elements",
        "several": "from three to about ten separate elements",
@@ -3467,7 +3518,7 @@
    "джерела": [
     "фото"
    ],
-   "означення": "Your estimate of how well the item protects against getting wet, based on photos, material, construction, openings and sole if present. Record the shop's claim separately in water_resistance. Assess this for every shoe, outer layer and bag when the evidence allows.",
+   "означення": "Your estimate of how well the item protects against getting wet, based on photos, material, construction, openings and sole if present. Record the shop's claim separately in water_resistance. Assess this for every item that covers the body or carries things — shoe, outer layer, bag, hat, top, bottom, dress, scarf. A known material is already evidence: leather, textile, knit, rubber or plastic always gets an estimate, as not_protected when nothing keeps water out.",
    "значення": {
     "коди": [
      "waterproof",
@@ -3480,7 +3531,7 @@
      "not_protected": "water reaches the wearer or contents through openings or permeable material"
     }
    },
-   "невідомо": "the material or construction cannot be assessed from the evidence"
+   "невідомо": "neither the material nor the construction can be told from the photos and the shop text, or the item neither covers the body nor carries things (jewellery, belt, hair accessory)"
   },
   "shop_season": {
    "де": [
@@ -3514,6 +3565,7 @@
      "winter",
      "all_season"
     ],
+    "синоніми": {"autumn": "spring_autumn", "fall": "spring_autumn"},
     "межі": {
      "summer": "\"summer\"",
      "spring_autumn": "\"demi-season\", \"spring\", \"autumn\"",
@@ -3558,6 +3610,7 @@
      "resort",
      "home"
     ],
+    "синоніми": {"sleep": "home"},
     "межі": {
      "everyday": "\"casual\", \"everyday\"",
      "office": "\"business\", \"office\"",
@@ -3894,6 +3947,7 @@
      "wedge",
      "sculpted"
     ],
+    "синоніми": {"flat": "none"},
     "межі": {
      "none": "flat sole, heel up to 1 cm",
      "stiletto": "thin, under 1 cm at the bottom, from 7 cm",
@@ -4202,6 +4256,7 @@
        "scattered",
        "solid"
       ],
+      "синоніми": {"two": "one"},
       "межі": {
        "one": "one or two elements",
        "several": "from three to about ten separate elements",
@@ -4424,6 +4479,7 @@
        "scattered",
        "solid"
       ],
+      "синоніми": {"two": "one"},
       "межі": {
        "one": "one or two elements",
        "several": "from three to about ten separate elements",

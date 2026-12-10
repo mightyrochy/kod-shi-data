@@ -2794,9 +2794,11 @@ def факти_репліки(репліка, паспорт=None):
             continue
         вер = в.get("verdict") if isinstance(в.get("verdict"), dict) else {}
         заяви = [з for з in вер.get("statements") or () if isinstance(з, dict)]
+        # вид вердикту (`verdict.kind`) у факті речі не йде: змісту в ньому нема, і модель казала саму його назву — «маю
+        # про неї вердикт» без вердикту (дошка 17749); вердикт доходить заявами нижче
         опис = dict(slot=в.get("slot"), item_type=в.get("item_type"),
                     name=(в.get("item") or {}).get("free_text") if isinstance(в.get("item"), dict) else None,
-                    catalogue_position=в.get("catalogue_position"), verdict=вер.get("kind"))
+                    catalogue_position=в.get("catalogue_position"))
         н = None
         if any(в.get(к) not in (None, "") for к in ("item_id", "slot", "item_type", "item", "catalogue_position")):
             спільні = {str(і) for з in заяви for і in з.get("item_ids") or ()}
@@ -2845,10 +2847,7 @@ def промпт_репліки(межа, помилка_формату=None):
     свої, заяви = межа.словник_станів()
     вхід = межа.вхід()
     купівля = any(ф["state"] in ("buy_first", "buy_order_tie", "buy_order_not_established") for ф in вхід.values())
-    коди = _коди_словником(
-        [{"values": {н: {к: в for к, в in ф.items() if к not in ("state", "verdict")} for н, ф in вхід.items()}}],
-        {ф["verdict"]: _ВМ.ВИДИ_ПОВІДОМЛЕНЬ[ф["verdict"]] for ф in вхід.values()
-         if ф.get("verdict") in _ВМ.ВИДИ_ПОВІДОМЛЕНЬ})
+    коди = _коди_словником([{"values": {н: {к: в for к, в in ф.items() if к != "state"} for н, ф in вхід.items()}}])
     п = "\n".join([
         ПРОМПТ_РЕПЛІКИ, "", *межа.правила(),
         *(["Порядок покупки — лише за items і values фактів buy_first, buy_order_tie, buy_order_not_established: "
