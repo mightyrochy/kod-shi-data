@@ -9,11 +9,13 @@ def схема(фото):
     """Одна форма для запиту й читача. Коди речі далі звіряє читач запису."""
     рядок = {"type": "string", "minLength": 1}
     код = {"type": "object", "properties": {поле: {} for поле in запис.поля_моделі(None)}, "additionalProperties": {}}
+    мірка = {"type": "object", "required": ["label", "value"], "properties": {"label": рядок, "value": рядок}}
     значення = {
         "id": рядок, "name": рядок,
         "photos": {"type": "array", "minItems": 1, "items": {"type": "string", "enum": list(фото)}},
         "record": {"type": "object", "required": ["code"], "properties": {
-            "code": код, "from_shop": {"type": "array", "items": рядок}, "shop_says": код, "description": рядок}},
+            "code": код, "from_shop": {"type": "array", "items": рядок}, "shop_says": код, "description": рядок,
+            "shop_measurements": {"type": "array", "items": мірка}}},
     }
     return {"type": "object", "required": ["items"], "properties": {"items": {
         "type": "array", "items": {"type": "object", "required": ["id", "photos", "record"],
@@ -26,9 +28,23 @@ def підготувати(фото, питання):
              "Use one record for several views of the same item. Give each distinct candidate its own record, "
              "even when garments are of the same kind or appear in the same picture. Identify photos by their "
              "labels and give each candidate a short name in Ukrainian. Visible shop words can supply garment facts. "
+             "In record.shop_measurements, copy only explicitly visible shop garment measurements for this item, "
+             "using the exact label and value, with their units and any stated sizes. Omit unreadable measurements "
+             "and measurements of the person in the photo. Never infer a garment measurement from its image. "
              "Use these codebook rules inside each item's record.")
     промпт = {"task": умова, "question": питання, "answer_schema": схема(фото), "codebook": запис.підказка()}
     return {"промпт": json.dumps(промпт, ensure_ascii=False), "підписи": {ф: f"Photo {ф}" for ф in фото}}
+
+
+def _мірки_зі_скрина(рядки, місце):
+    """Читає однозначні написи крамниці тим самим читачем, що й каталог."""
+    from фід_мірки import мірки_крамниці
+
+    значення = {}
+    for р in рядки:
+        значення.setdefault(р["label"].strip().casefold(), set()).add(р["value"].strip())
+    параметри = {назва: next(iter(в)) for назва, в in значення.items() if len(в) == 1}
+    return мірки_крамниці({"параметри": параметри}, місце)
 
 
 def прийняти(відповідь, фото):
@@ -40,10 +56,14 @@ def прийняти(відповідь, фото):
 
     def прочитати(ключ, дані):
         іди_фото = tuple(dict.fromkeys(дані["photos"]))
-        текст = json.dumps(дані["record"], ensure_ascii=False)
+        сирий = дані["record"]
+        текст = json.dumps(сирий, ensure_ascii=False)
         мітки = запис.записати(None, "", іди_фото, lambda *_: текст)
         вид = мітки["код"].get("kind", НЕВІДОМО)
         місце = мітки["місце"]
+        if місце in запис.МІСЦЯ and сирий.get("shop_measurements"):
+            if мірки := _мірки_зі_скрина(сирий["shop_measurements"], місце):
+                мітки["мірки_крамниці"] = мірки
         if вид == НЕВІДОМО and not any(в != НЕВІДОМО for п, в in мітки["код"].items() if п not in запис.ВИВЕДЕНІ):
             raise читач.Хибне(ключ, "Could not establish any of the item's features from the photo")
         річ = {"слот": місце if місце in запис.МІСЦЯ else НЕВІДОМО,

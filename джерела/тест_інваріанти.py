@@ -2607,6 +2607,7 @@ vm.runInContext(fs.readFileSync('показ/розмова_ядра.js', 'utf8')
               пошук.варіанти = [];
               const порожньо = await стан.порадаПокупкиЯдромП('Знайди мені таку', [], пошук, {}, () => true);
               assert.match(порожньо.текст, /немає речі/);
+              assert.equal(порожньо.інструмент, null);
               assert.equal(викликів, 2);
             })().catch(e => { console.error(e); process.exitCode = 1; });
         """)
@@ -2634,6 +2635,33 @@ vm.runInContext(fs.readFileSync('показ/розмова_ядра.js', 'utf8')
         self.assertEqual([(к["description"], к["source"]) for к in покупка["items"]], [(опис, "her_words")])
         self.assertEqual([к["name"] for к in покупка["own_items"]], [її_річ.уривок])
         self.assertEqual(покупка["photos"], [])
+
+    def test_край_зі_скрина_крамниці_судиться_для_двох_тіл(self):
+        кадри = ["ф1", "ф2"]
+        питання = "Яку з цих речей купити?"
+        запит = json.loads(виклик("покупка", {"дія": "промпт_фото", "кадри": кадри, "питання": питання})["промпт"])
+        запис = запит["answer_schema"]["properties"]["items"]["items"]["properties"]["record"]
+        self.assertEqual(запис["properties"]["shop_measurements"]["items"]["required"], ["label", "value"])
+        фото = {"items": [
+            {"id": "штани", "photos": ["ф1"], "record": {"code": {"kind": "trousers", "silhouette": "straight",
+                "length": "floor", "colour": "black"}, "shop_measurements": [{"label": "Довжина крокового шва", "value": "81 см"}]}},
+            {"id": "спідниця", "photos": ["ф2"], "record": {"code": {"kind": "skirt", "silhouette": "a_line",
+                "length": "mid_calf", "colour": "dark_gray"}, "shop_measurements": [{"label": "Довжина виробу", "value": "81"}]}},
+        ]}
+        читання = виклик("покупка", {"дія": "прочитати_фото", "кадри": кадри,
+                                     "відповідь_моделі": json.dumps(фото, ensure_ascii=False)})
+        речі = читання["речі"]
+        self.assertEqual(речі[0]["мітки_речі"]["мірки_крамниці"]["довжина_виробу"],
+                         {"value": 81, "unit": "cm", "source": "крамниця", "reference": "пах", "uncertainty_cm": 2.0})
+        self.assertNotIn("мірки_крамниці", речі[1]["мітки_речі"])
+        for зріст, мірки in zip((151, 183), self._ТІЛА):
+            with self.subTest(зріст=зріст):
+                суд = виклик("покупка", {"дія": "оцінити", "дата": self._ДАТА, "речі": речі, "кадри": кадри,
+                                         "профіль": {"мірки": {**мірки, "зріст": зріст}}})
+                промпт = json.loads(виклик("стилістка", {"питання": питання, "покупка": суд["покупка"]})["промпт"])
+                self.assertEqual(промпт["photos"], [{"photo": 1, "items": [1]}, {"photo": 2, "items": [2]}])
+                коди = {з["code"] for з in промпт["items"][0]["findings"] if not з["withheld"]}
+                self.assertEqual("item_longer_than_her_body" in коди, зріст == 151)
 
     def test_пошук_показує_тільки_збіги_за_кодами_і_судить_кожен(self):
         from unittest.mock import patch
@@ -6097,6 +6125,7 @@ class Ядро_ДобірЗаНагодоюЙМетою(unittest.TestCase):
     Купівля_Ядро.test_фото_проходять_до_стилістки_усі_з_висновками_цього_ходу,
     Купівля_Ядро.test_оцінка_кожного_варіанта_доходить_до_своєї_картки,
     Купівля_Ядро.test_опис_покупки_без_фото_йде_до_того_самого_суду,
+    Купівля_Ядро.test_край_зі_скрина_крамниці_судиться_для_двох_тіл,
     Купівля_Ядро.test_пошук_показує_тільки_збіги_за_кодами_і_судить_кожен,
     Купівля_Ядро.test_фото_зберігає_невідоме_й_двозначне_місце,
     Купівля_Ядро.test_межа_тканини_й_ошатності_доходить_до_стилістки,
