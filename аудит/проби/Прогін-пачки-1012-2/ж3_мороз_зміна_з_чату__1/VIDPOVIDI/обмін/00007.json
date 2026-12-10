@@ -1,0 +1,28 @@
+{
+ "версія": 1,
+ "запит": {
+  "model": "claude-sonnet-5-5",
+  "max_tokens": 4000,
+  "messages": [
+   {
+    "role": "user",
+    "content": [
+     {
+      "type": "text",
+      "text": "{\"task\": {\"role\": \"You read the description of an outfit and list its items as data.\", \"rules\": [\"One object per item — garment, shoes, bag, accessory, jewelry — in the order of the description, with its words and hex.\", \"One item carries one thing — of two alternatives list the first; a note in brackets is not an item.\", \"Slot \\\"accessory\\\" is for an item no other slot fits.\", \"\\\"is_outfit\\\" says whether the description is an outfit: no — when in place of items it has a refusal, a question or a note.\"], \"limits\": [\"Rely only on the input: do not invent what it does not contain.\", \"The answer is one JSON object following \\\"answer_schema\\\", without explanations and without ```.\"], \"language\": \"English\", \"answer\": \"ITEM_LIST\", \"answer_schema\": {\"is_outfit\": \"yes|no\", \"items\": [{\"name\": \"<what the item is>\", \"details\": \"<its cut, length and fabric>\", \"slot\": \"top|bottom|dress|set|outerwear|shoes|bag|scarf|headwear|belt|tights|socks|jewelry|earrings|collar_necklace|necklace|brooch|bracelet|ring|glasses|gloves|watch|swimwear|underwear|accessory\", \"color_hex\": \"<#rrggbb or null>\", \"worn\": \"<true, or false when the description says the outfit goes without it>\"}]}, \"input\": [\"\\\"description\\\" — the outfit description\"]}, \"description\": \"Fine-gauge merino turtleneck sweater, slim regular cut, hip length, deep plum #5B3A57, soft merino wool\\nStraight-leg trousers, high waist, full length falling to the ankle bone, charcoal #3A3D45, wool-blend twill with a thermal lining\\nOpaque thermal tights under the trousers, ankle length, black #1C1C1E, brushed microfiber knit\\nInsulated knee-high boots, low block heel with a deep-tread rubber sole, waterproof, dark brown #3B2A22, treated leather with a warm fleece lining\\nLong single-breasted coat, below the knee, straight cut, deep navy #1F2A44, dense wool-cashmere blend with a water-repellent finish\\nWide knit scarf, long, soft oatmeal #CBB8A0, chunky merino wool\\nKnit beanie, snug fit, deep navy #1F2A44, ribbed wool with a fleece band\\nLined leather gloves, wrist length, dark brown #3B2A22, leather with a cashmere lining\\nStructured tote bag, medium, black #1C1C1E, water-resistant coated leather\\n\\nThis outfit works because every layer is made for minus eight and snow: the wool turtleneck, lined trousers and thermal tights hold warmth, while the waterproof, deep-tread boots keep your footing safe on salted, slushy pavements during the 20-minute walk. The plum sweater with charcoal trousers reads polished and office-appropriate, and the deep navy coat covers everything down below the knee against the wind and snow. The plum picks up the cool depth in your eyes and complements your warm skin, while the oatmeal scarf brings a soft light tone near your face. Once inside, the coat, scarf, beanie and gloves come off and you are left with a neat, professional look.\"}"
+     }
+    ]
+   }
+  ],
+  "temperature": 1
+ },
+ "відповідь": {
+  "status": 200,
+  "contentType": "application/json",
+  "headers": {
+   "x-model": "claude:sonnet"
+  },
+  "body": "{\"content\":[{\"type\":\"text\",\"text\":\"{\\\"is_outfit\\\":\\\"yes\\\",\\\"items\\\":[{\\\"name\\\":\\\"Turtleneck sweater\\\",\\\"details\\\":\\\"Fine-gauge, slim regular cut, hip length, soft merino wool\\\",\\\"slot\\\":\\\"top\\\",\\\"color_hex\\\":\\\"#5B3A57\\\",\\\"worn\\\":true},{\\\"name\\\":\\\"Straight-leg trousers\\\",\\\"details\\\":\\\"High waist, full length falling to the ankle bone, wool-blend twill with a thermal lining\\\",\\\"slot\\\":\\\"bottom\\\",\\\"color_hex\\\":\\\"#3A3D45\\\",\\\"worn\\\":true},{\\\"name\\\":\\\"Thermal tights\\\",\\\"details\\\":\\\"Opaque, ankle length, brushed microfiber knit\\\",\\\"slot\\\":\\\"tights\\\",\\\"color_hex\\\":\\\"#1C1C1E\\\",\\\"worn\\\":true},{\\\"name\\\":\\\"Insulated knee-high boots\\\",\\\"details\\\":\\\"Low block heel with a deep-tread rubber sole, waterproof, treated leather with a warm fleece lining\\\",\\\"slot\\\":\\\"shoes\\\",\\\"color_hex\\\":\\\"#3B2A22\\\",\\\"worn\\\":true},{\\\"name\\\":\\\"Long coat\\\",\\\"details\\\":\\\"Single-breasted, below the knee, straight cut, dense wool-cashmere blend with a water-repellent finish\\\",\\\"slot\\\":\\\"outerwear\\\",\\\"color_hex\\\":\\\"#1F2A44\\\",\\\"worn\\\":true},{\\\"name\\\":\\\"Wide knit scarf\\\",\\\"details\\\":\\\"Long, chunky merino wool\\\",\\\"slot\\\":\\\"scarf\\\",\\\"color_hex\\\":\\\"#CBB8A0\\\",\\\"worn\\\":true},{\\\"name\\\":\\\"Knit beanie\\\",\\\"details\\\":\\\"Snug fit, ribbed wool with a fleece band\\\",\\\"slot\\\":\\\"headwear\\\",\\\"color_hex\\\":\\\"#1F2A44\\\",\\\"worn\\\":true},{\\\"name\\\":\\\"Lined leather gloves\\\",\\\"details\\\":\\\"Wrist length, leather with a cashmere lining\\\",\\\"slot\\\":\\\"gloves\\\",\\\"color_hex\\\":\\\"#3B2A22\\\",\\\"worn\\\":true},{\\\"name\\\":\\\"Structured tote bag\\\",\\\"details\\\":\\\"Medium, water-resistant coated leather\\\",\\\"slot\\\":\\\"bag\\\",\\\"color_hex\\\":\\\"#1C1C1E\\\",\\\"worn\\\":true}]}\"}],\"usage\":{\"input_tokens\":2285,\"output_tokens\":614},\"stop_reason\":\"end_turn\"}",
+  "секунд": 3.465
+ }
+}
