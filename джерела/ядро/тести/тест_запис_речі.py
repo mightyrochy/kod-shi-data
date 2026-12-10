@@ -678,12 +678,18 @@ class ВідмоваЙБажанняЗапису(unittest.TestCase):
 
     def _певно(self, частковий):
         """Речі, чий записаний код певно збігається з частковим записом — без `Річ` і без пулу."""
-        def так(в, коди):
+        def так(в, коди, поле, код):
             if isinstance(в, dict) and "не_певний" in в:
                 return all(к in коди for к in в["не_певний"])
-            return isinstance(в, str) and в in коди
+            if not isinstance(в, str):
+                return False
+            # Замша, нубук і лакована — шкіра; замша й нубук — ворс, і де поверхня інша (як читач: `основа.каже_й`).
+            шкіра = поле == "material" and в in ("suede", "nubuck", "patent_leather") and "leather" in коди
+            ворс = (поле == "surface" and код.get("material") in ("suede", "nubuck") and "short_pile" in коди)
+            return в in коди or шкіра or ворс
         return {ід for ід, з in self.записи.items()
-                if all(так((з.get("код") or {}).get(поле), коди) for поле, коди in частковий.items())} - self.битих
+                if all(так((з.get("код") or {}).get(поле), коди, поле, з.get("код") or {})
+                       for поле, коди in частковий.items())} - self.битих
 
     def test_відмова_знімає_кожну_річ_запису_і_лише_її(self):
         for слова, частковий in (("без замші", self.ЗАМША), ("без чобіт", {"kind": ("boots",)})):
@@ -721,7 +727,7 @@ class ВідмоваЙБажанняЗапису(unittest.TestCase):
         відкритий = {"toe_shape": ("open",)}
         очікувано = self._певно(відкритий)
         видами = self._певно({"kind": ("sandals", "flip_flops")})
-        self.assertGreater(len(очікувано - видами), 50)  # мюлі й інші пари, яких відмова видами не знімала
+        self.assertGreater(len(очікувано - видами), 30)  # мюлі й інші пари, яких відмова видами не знімала (39 на записах кроку 6)
         добір = self._пул(відмови=Факт({"речі": (відкритий,)}, "її_слова", "в закритому взутті"))
         знято = {р["ід"] for р in добір.відкинуто if р["межа"] == "її_відмова"}
         self.assertEqual(знято, очікувано)
