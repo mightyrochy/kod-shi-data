@@ -156,7 +156,8 @@ def _метал_не_її(річ, метал):
     if річ.слот not in ДОБІР["прикраси"] or тон is None:
         return False
     речі = (річ,) if тон.значення != НЕ_ПЕВНИЙ else tuple(
-        replace(річ, код={**річ.код, "metal_tone": Факт(т)}) for т in _кандидати(річ, "metal_tone"))
+        replace(річ, код={**річ.код, "metal_tone": replace(тон, значення=т, межі=None)})
+        for т in _кандидати(річ, "metal_tone"))
     її = ТАБЛИЦЯ["metal"][метал]
     return any(в is not None and в != її for в in map(знання.метал_речі, речі))
 
