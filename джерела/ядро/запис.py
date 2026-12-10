@@ -349,7 +349,8 @@ def підказка_виду():
 def повідомлення_виду(опис, слова_крамниці, таблиця=None, частина=None, поза=None):
     """Текст користувача запиту виду: опис, слова крамниці, таблиця мірок; `частина` — (вид, номер, з скількох);
     `поза` — вид попередньої відповіді, якого нема в переліку (повторна спроба)."""
-    т = [f"The description, the shop's words{' and size table' if таблиця else ''} of one item follow.", "",
+    т = [f"The description, the shop's words{' and size table' if таблиця else ''} of one item follow. You get no "
+         "photos: the description was written from them.", "",
          "=== DESCRIPTION ===", опис, "", *_слова_крамниці(слова_крамниці, таблиця)]
     if частина:
         вид, номер, всього = частина
@@ -429,7 +430,8 @@ def підказка_таблиці():
 def повідомлення_таблиці(опис, слова_крамниці, таблиця=None, частина=None, вид=None):
     """Текст користувача другого кроку: опис першого кроку, слова крамниці, таблиця мірок, уже прочитаний вид (`вид`) і
     перелік полів; кадрів нема. `частина` — (вид, номер, з скількох): таблиця однієї частини комплекту з її опису."""
-    т = [f"The description, the shop's words{' and size table' if таблиця else ''} of one item follow.", "",
+    т = [f"The description, the shop's words{' and size table' if таблиця else ''} of one item follow. You get no "
+         "photos: the description was written from them.", "",
          "=== DESCRIPTION ===", опис, "", *_слова_крамниці(слова_крамниці, таблиця)]
     if частина:
         вид, номер, всього = частина

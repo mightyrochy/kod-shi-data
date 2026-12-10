@@ -87,6 +87,10 @@ class ДваКроки(unittest.TestCase):
         self.assertIn("Черевики челсі", т1)
         self.assertIn("=== DESCRIPTION ===\n" + ОПИС, тв)
         self.assertIn("=== DESCRIPTION ===\n" + ОПИС, т2)
+        # Другий крок кадрів не бачить і знає це з першого рядка: без нього опис «the photos show…» давав відповідь прозою
+        # «I can't see any photos» замість JSON (вибірка 291, прогін 15: 16 відповідей у 14 речах; після — 0 у двох).
+        for т_ in (тв, т2):
+            self.assertIn("You get no photos: the description was written from them.", т_.split("\n", 1)[0])
         # Вид і частини — окремим коротким запитом; решта таблиці — з уже відомим видом.
         self.assertEqual(tuple(р_.split()[1] for р_ in св.splitlines() if р_.startswith("### ")), запис.ВИД)
         поля = tuple(р_.split()[1] for р_ in с2.splitlines() if р_.startswith("### "))
