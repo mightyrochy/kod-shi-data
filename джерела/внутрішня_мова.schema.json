@@ -7579,6 +7579,14 @@
           "description": "the outfit's dressiness level, read from its items' ranges, lies wholly below or above the occasion's steps; the items named lie wholly on that side (values: direction — below or above; level — the outfit's steps from and to; occasion — the occasion's steps from and to). Repair: for an item named, items for the same place, each already tried in this outfit: swapped in, it brings the level onto the occasion, or nearer to it when no single swap can; taking one is your choice"
          },
          {
+          "const": "outfit_lighter_than_weather",
+          "description": "the whole outfit, outer layer included, is lighter than people usually wear outdoors in this weather, whatever the warmth of items whose record is silent (values: weather_band — the day's bands); the items named are those that carry warmth. Not a forecast and not a limit. Repair: for an item named, warmer items for the same place, each already tried in this outfit; adding an item is your choice (additions)"
+         },
+         {
+          "const": "outfit_warmer_than_weather",
+          "description": "the whole outfit is warmer than people usually wear outdoors in this weather, whatever the warmth of items whose record is silent (values: weather_band — the day's bands); the items named carry the warmth. Information, no repair"
+         },
+         {
           "const": "formality_spread_over_limit",
           "description": "the formality spread between the outfit's items is wider than the allowance; the outfit's items show their steps (values: shoes_involved — one of the items of the gap is the shoes; no_prestige_context — an everyday occasion with no norm, where a deliberate high-low does not read)"
          },
