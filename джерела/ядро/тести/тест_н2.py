@@ -2463,7 +2463,7 @@ class ЇЇПроханняВиду(TestCase):
                    мітки_речі={"місце": "взуття", "код": {"kind": "plimsolls"}}),
             _запис("кеди-інші", "взуття", магазин="інша.ua", мітки_речі={"місце": "взуття", "код": {"kind": "plimsolls"}}))
         добір = пул.зібрати(день, 1, 17, каталог)
-        вимога = {"kind": "shoes", "her_wish": {"kind": ("plimsolls",)}, "shop": "intertop.ua"}
+        вимога = {"kind": "shoes", "her_wish": {"kind": ("plimsolls",)}, "shop": "intertop.ua", "source": "named_items"}
         self.assertEqual((добір.обовʼязкові, добір.бажані), (("shoes",), (вимога,)))
         for інше in ("pumps", "кеди-інші"):
             with self.subTest(інше=інше):
@@ -2517,7 +2517,7 @@ class ЇЇПроханняВиду(TestCase):
                    for ід, слот, вид in (("сукня", "сукня", "dress"), ("чоботи", "взуття", "boots"),
                                          ("черевики", "взуття", "ankle_boots"))]
         добір = пул.зібрати(день, 1, 17, каталог)
-        self.assertEqual(добір.бажані, ({"kind": "shoes", "her_wish": {"kind": ("boots",)}},))
+        self.assertEqual(добір.бажані, ({"kind": "shoes", "her_wish": {"kind": ("boots",)}, "source": "named_items"},))
         тіло = json.loads(запит.запит("складання", добір, день, {}).модель["messages"][0]["content"])
         кол = тіло["pool"]["cols"].index("reason")
         причини = {р[0]: р[кол] for р in тіло["pool"]["rows"]}
