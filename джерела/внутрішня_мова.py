@@ -2191,6 +2191,19 @@ def _опис_keep_by():
                                             "records make the families and the missing step certain. Repair: for "
                                             "an item named, items for the same place that surely remove it, each "
                                             "already tried in this outfit; taking one is your choice",
+    "outfit_shine_surfaces": "the items named are shine surfaces by their records — pronounced shine, mirror "
+                             "(patent, polished metal, metallic) or sparkle (lurex, sequins); jewellery, shoes and "
+                             "the bag count on equal terms with fabric (values: count — how many). This is a "
+                             "number for your judgement, not a fault: the shine budget of one or two surfaces is "
+                             "a rule of thumb without a source, so the code sets no limit. Said from two surfaces "
+                             "on; no repair",
+    "outfit_lustre_backgrounds_several": "the items named have a soft lustre by their records (soft diffused "
+                                         "highlight: silk crepe, washed sateen); soft lustre is a background that "
+                                         "does not spend the shine budget, but there may only be one such "
+                                         "background per outfit (values: count — how many). Said only when the "
+                                         "records of two or more items name soft lustre for certain. Repair: for "
+                                         "an item named, items for the same place that surely remove it, each "
+                                         "already tried in this outfit; taking one is your choice",
     "accent_role_lost": "the scheme gave the slot the role of the accent, and the item in it is quieter than "
                         "the threshold, although the selection did hold items of such chroma (values: scheme "
                         "— scheme code, slot — slot code, chroma_from — the accent chroma threshold, chroma — "
