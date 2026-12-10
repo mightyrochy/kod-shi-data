@@ -7431,8 +7431,12 @@
           "description": "add a layer (jacket, cardigan, vest) or a strong accessory (belt, scarf, bold jewellery)"
          },
          {
-          "const": "focus_count_over_ceiling",
-          "description": "the outfit has more focuses than the ceiling: equal focuses put each other out, and the outfit reads busy; one colour repeated in several items is one focus (an echo), and a texture alone is not a focus (values: count — how many focuses, ceiling — the ceiling)"
+          "const": "outfit_no_focus",
+          "description": "the visible outfit has no focal point"
+         },
+         {
+          "const": "outfit_multiple_foci",
+          "description": "distinct prominent motifs on separate visible items compete for attention (values: at_least — the minimum number of focal points)"
          },
          {
           "const": "keep_one_focus_quiet_rest",
