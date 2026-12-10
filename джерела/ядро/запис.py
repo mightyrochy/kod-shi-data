@@ -209,6 +209,9 @@ def _картка_поля(поле, таблиця=False):
         from . import відтінки
         т.append('A list of {"shade": <code>, "share": <0..1>}, the main shade first, at most 4. Only codes from '
                  "this register; no exact code — the nearest listed one. Shade codes by hue family — " + "; ".join(f"{р}: " + ", ".join(к) for р, к in відтінки.групи().items()) + ".")
+        if таблиця:
+            т.append('When the description\'s colour words fit two or three neighbouring shades and do not settle one, '
+                     'write {"uncertain": [<shade>, <shade>]} instead of the list.')
     elif "частини" in сп:
         т.append(("A list of objects" if форма == "several" else "An object") + " with parts: "
                  + ", ".join(сп["частини"]) + ". Unknown part: \"unknown\".")
@@ -333,11 +336,12 @@ def _відповідь_таблиці():
 
 
 def _правила_невідомого():
-    стани = ВИЗНАЧЕННЯ["стани_en"]
     return ("- \"unknown\": the description and the shop's words do not say it. Where they are silent, write "
             "\"unknown\"; do not guess from the kind of item.",
-            f"- uncertain: the description is not sure, or names two or three possible values; "
-            f"{стани['uncertain'].split(': ', 1)[-1]}.")
+            "- uncertain: the description's words fit two or three neighbouring values and do not settle one of them "
+            "— the description is not sure, names two or three values, or uses a word that covers more than one listed "
+            "value; write {\"uncertain\": [a, b]} with those values, not one value you choose. A word that names one "
+            "listed value settles it.")
 
 
 @lru_cache(maxsize=1)
