@@ -152,14 +152,57 @@ class Розбір(unittest.TestCase):
 
     def test_перелік_полів_у_повідомленні_кожне_поле_моделі_раз_і_вид_першим(self):
         """Крок 4а #5657: повідомлення про річ несе перелік усіх полів моделі (без виведених), вид — першим, щоб модель
-        не пропускала поле мовчки."""
+        не пропускала поле мовчки; `parts` — другим: без нього модель комплект без частин не перелічує."""
         повідомлення = запис.повідомлення("слова", 2)
         перелік = повідомлення.split("=== CHECKLIST ===")[1].strip().splitlines()[-1].split(", ")
         self.assertEqual(перелік[0], "kind")
+        self.assertEqual(перелік[1], "parts")
         self.assertEqual(sorted(перелік), sorted(запис.поля_моделі(None)))
         self.assertEqual(len(перелік), len(set(перелік)))
         self.assertIn('"why"', запис.підказка(True))
         self.assertNotIn('"why"', запис.підказка())
+
+    def test_комплект_читають_частинами_кожну_раз_і_поля_частини_лише_з_її_читання(self):
+        """Крок 4а #5657 (рішення менеджера 10.12): перше читання дає набір і частини (вид, місце), кожну частину — окремий
+        виклик тим самим запитом; поля частини беруться з її читання, а не з рівня набору."""
+        набір = json.dumps({"code": {"kind": "set", "warmth": "light", "colour": [{"shade": "black", "share": 1}],
+                                     "parts": [{"kind": "jacket", "slot": "верхній_шар", "warmth": "warm"},
+                                               {"kind": "trousers", "slot": "низ"}]},
+                            "description": "Чорний костюм з жакета й штанів."}, ensure_ascii=False)
+        частина = {"jacket": {"kind": "jacket", "warmth": "light", "dressiness": "neat", "water_protection": "not_protected",
+                              "exposure": "none", "fit": "relaxed"},
+                   "trousers": {"kind": "trousers", "warmth": "medium", "dressiness": "everyday–neat",
+                                "water_protection": "unknown", "exposure": "none", "fit": "relaxed"}}
+        виклики = []
+
+        def модель(системний, текст, фото):
+            виклики.append((системний, текст))
+            for вид, код in частина.items():
+                if f'a "{вид}"' in текст:
+                    return json.dumps({"code": код, "why": {"water_protection": "fabric not stated"},
+                                       "description": f"Частина {вид}, окремо прочитана."}, ensure_ascii=False)
+            return набір
+        р = запис.записати(None, "Костюм", ("a.jpg",), модель)
+        self.assertEqual(р["викликів"], 3)
+        self.assertEqual(len(виклики), 3)
+        self.assertEqual({в[0] for в in виклики}, {запис.підказка(True)})
+        self.assertNotIn("=== THIS ITEM ===", виклики[0][1])
+        self.assertIn("part 2 of 2", виклики[2][1])
+        жакет, штани = р["код"]["parts"]
+        self.assertEqual((жакет["slot"], жакет["warmth"], жакет["dressiness"]), ("верхній_шар", "light", "neat"))
+        self.assertEqual((штани["slot"], штани["warmth"]), ("низ", "medium"))
+        self.assertNotIn("colour", жакет)  # колір набору в частину не переноситься
+        self.assertEqual(р["частини_запису"][1]["причини"], {"water_protection": "fabric not stated"})
+        self.assertEqual(р["код"]["warmth"], "light")
+
+    def test_частина_що_не_прочиталась_лишає_вид_і_місце_а_збій_пишеться(self):
+        набір = json.dumps({"code": {"kind": "set", "parts": [{"kind": "jacket", "slot": "верхній_шар"}]},
+                            "description": "Костюм."}, ensure_ascii=False)
+        відповіді = iter([набір, "не JSON", "ще не JSON"])
+        р = запис.записати(None, "Костюм", ("a.jpg",), lambda *а: next(відповіді))
+        self.assertEqual(р["код"]["parts"], [{"kind": "jacket", "slot": "верхній_шар"}])
+        self.assertEqual(р["викликів"], 3)  # набір і дві спроби частини
+        self.assertTrue(any(з.startswith("parts[1]: частину не прочитано") for з in р["збої"]))
 
     def test_поле_іншого_місця_зберігається_а_виведене_відкинуто(self):
         р = запис.розібрати(ВІДПОВІДЬ_ЧЕРЕВИКИ, "взуття")
