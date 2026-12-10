@@ -85,6 +85,11 @@ import сценарій as _ПОГОДА  # смуга вітру за бало�
         _ЗП.Поле("state.case.form_defaults", "fields of the case the code filled in itself; she did not "
                                              "give these values",
                  як="do not present them as her choice or build advice on them; if one matters, ask her"),
+        # збережені сценарії й збережені образи — різні лічби: без `saved_looks` модель брала `saved_cases: 0` за
+        # «образів нема» поруч із двома збереженими (дошка 17753)
+        _ЗП.Поле("state.saved_cases", "how many cases she has saved; a case is not an outfit"),
+        _ЗП.Поле("state.saved_looks", "how many outfits she has saved"),
+        _ЗП.Поле("state.outfits_on_screen", "how many outfits the current build has shown her"),
     ),
     правила=(
         ("Answer her question: what an element means and what it is for, how the code uses it, what "
@@ -172,7 +177,8 @@ def стан(с):
                "gamut": _ГАМА.get(пал.get("гама"), пал.get("гама")) or None}
     вих["palette"] = {к: v for к, v in палітра.items() if v is not None}
     вих["missing_to_build"] = [_БРАКУЄ.get(к) or _обхват(к) for к in с.get("бракує") or []]
-    for ключ, де in (("образів", "outfits_on_screen"), ("збережених", "saved_cases")):
+    for ключ, де in (("образів", "outfits_on_screen"), ("збережених", "saved_cases"),
+                     ("збережених_образів", "saved_looks")):
         if isinstance(с.get(ключ), int):
             вих[де] = с[ключ]
     return вих

@@ -232,26 +232,49 @@ def _текст(запис):
     return слова_власника.текст(вміст)
 
 
+ВІДМОВА_КВОТИ = re.compile(r"hit your (?:\w+ )?limit|weekly limit|usage limit|session limit|rate[ _]limit", re.I)
+
+
+def відмова_квоти(запис):
+    """Запис транскрипту — лише відмова квоти: синтетична відповідь CLI («You've hit your weekly limit · resets …»,
+    `isApiErrorMessage`/`error: rate_limit`) без жодного виклику інструмента. Сесія тоді не працювала."""
+    if запис.get("type") != "assistant" or запис.get("isSidechain"):
+        return False
+    вміст = (запис.get("message") or {}).get("content")
+    if isinstance(вміст, str):
+        вміст = [{"type": "text", "text": вміст}]
+    if not isinstance(вміст, list) or any(isinstance(б, dict) and б.get("type") == "tool_use" for б in вміст):
+        return False
+    текст = " ".join(б.get("text", "") for б in вміст if isinstance(б, dict) and б.get("type") == "text")
+    if запис.get("error") == "rate_limit":
+        return True
+    return bool(запис.get("isApiErrorMessage") or (запис.get("message") or {}).get("model") == "<synthetic>") \
+        and bool(ВІДМОВА_КВОТИ.search(текст))
+
+
 def робочий_вік(шлях, тепер):
     """Вік сесії без простою: сума проміжків між сусідніми записами транскрипту, що не довші за `ПРОСТІЙ`, плюс проміжок
-    від останнього запису до `тепер` за тим самим правилом. Довший проміжок — сесія стояла (без квоти чи черги) і не лічиться.
+    від останнього запису до `тепер` за тим самим правилом. Запис-відмова квоти (`відмова_квоти`) і проміжки до нього й
+    після нього — простій: щогодинні такти пульсу без квоти не роблять сесію «живою». Довший проміжок — сесія стояла (без квоти чи черги) і не лічиться.
     Нижня межа: транскрипт після перезапуску контейнера молодший за сесію. Немає жодного запису з часом — None."""
-    минулий, разом = None, timedelta(0)
+    минулий, разом, була_відмова = None, timedelta(0), False
     with open(шлях, encoding="utf-8") as ф:
         for рядок in ф:
             try:
-                коли = json.loads(рядок).get("timestamp")
+                запис = json.loads(рядок)
+                коли = запис.get("timestamp")
                 коли = datetime.fromisoformat(коли.replace("Z", "+00:00")) if isinstance(коли, str) else None
             except (ValueError, AttributeError):
                 continue
             if коли is None:
                 continue
-            if минулий is not None and timedelta(0) <= коли - минулий <= ПРОСТІЙ:
+            відмова = відмова_квоти(запис)
+            if минулий is not None and not відмова and not була_відмова and timedelta(0) <= коли - минулий <= ПРОСТІЙ:
                 разом += коли - минулий
-            минулий = коли
+            минулий, була_відмова = коли, відмова
     if минулий is None:
         return None
-    if timedelta(0) <= тепер - минулий <= ПРОСТІЙ:
+    if not була_відмова and timedelta(0) <= тепер - минулий <= ПРОСТІЙ:
         разом += тепер - минулий
     return разом
 
