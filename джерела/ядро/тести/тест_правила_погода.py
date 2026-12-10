@@ -116,3 +116,8 @@ class СезонВзуття(unittest.TestCase):
         self.assertNotIn(пара.ід, _облік(добір))
         self.assertEqual(добір.бажані, ())
         self.assertEqual(добір.потрібні, ({"kind": "shoes", "her_wish": запис},))
+
+        з_назвою = Ситуація(1, {**загальне.сказала, "названі_речі": названі})
+        добір = пул.зібрати(з_назвою, 1, 3, основа)
+        self.assertEqual([п.get("source") for п in добір.бажані], [None, "named_items"])
+        self.assertEqual(добір.потрібні, ())
