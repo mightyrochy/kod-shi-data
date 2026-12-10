@@ -17,6 +17,7 @@
 Модель пише `unknown` і `{"uncertain": [...]}`; читач зводить їх до станів ядра.
 """
 import json
+import re
 from functools import lru_cache
 from math import isclose
 from pathlib import Path
@@ -294,6 +295,37 @@ def _число(в):
     return в
 
 
+_ЧИСЛО_ВИСОТИ = r"[0-9]+(?:\.[0-9]+)?"
+
+
+def _форма_висоти(в):
+    """Перетворює записане слово висоти на число чи дві межі в сантиметрах."""
+    if not isinstance(в, str):
+        return в
+
+    def число(слово):
+        """Читає число без одиниці зі слова, що вже збіглося з формою."""
+        try:
+            return float(слово) if "." in слово else int(слово)
+        except ValueError as помилка:
+            raise _Поза(f"число висоти поза формою: {слово!r}") from помилка
+
+    слово = в.strip()
+    if re.fullmatch(_ЧИСЛО_ВИСОТИ, слово):
+        return число(слово)
+    межі = слово.removeprefix("uncertain:").lstrip()
+    ч = _ЧИСЛО_ВИСОТИ
+    збіг = re.fullmatch(rf"({ч})\s*[–-]\s*({ч})", межі)
+    if збіг is None and слово.startswith("uncertain:"):
+        збіг = re.fullmatch(rf"\[\s*({ч})\s*,\s*({ч})\s*\]", межі)
+    if збіг is None:
+        return в
+    від, до = map(число, збіг.groups())
+    if від >= до:
+        raise _Поза(f"нижня межа має бути меншою за верхню: {в!r}")
+    return {НЕ_ПЕВНИЙ: [від, до]}
+
+
 _ТИРЕ = ("–", "-", " – ", " - ")
 
 
@@ -456,6 +488,8 @@ def поле_запису(поле, в, місце, *, повний=False):
     о = ПОЛЯ[поле]
     сп = о["значення"]
     try:
+        if поле == "heel_cm":
+            в = _форма_висоти(в)
         if isinstance(в, list) and len(в) == 1 and (_стан(в[0]) or в[0] in _НЕМА):
             в = в[0]  # ["unknown"] чи ["none"] — той самий стан, а не перелік
         if isinstance(в, list) and not в:
