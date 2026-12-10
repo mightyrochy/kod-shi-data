@@ -103,7 +103,7 @@ class БезМісця(unittest.TestCase):
             return ВІДПОВІДЬ_ЧЕРЕВИКИ
         р = запис.записати(None, "Черевики челсі", ("a.jpg",), модель)
         self.assertEqual((len(виклики), р["викликів"]), (1, 1))
-        self.assertEqual(виклики[0], запис.підказка())
+        self.assertEqual(виклики[0], запис.підказка(True))
         self.assertEqual((р["місце"], р["джерело_місця"]), ("взуття", "код"))
         за_місцем = запис.записати("взуття", "Черевики челсі", ("a.jpg",), lambda с, к, ф: ВІДПОВІДЬ_ЧЕРЕВИКИ)
         self.assertEqual(р["код"], за_місцем["код"])
@@ -139,6 +139,27 @@ class Розбір(unittest.TestCase):
         р = запис.розібрати(ВІДПОВІДЬ_БИТА, "взуття")
         self.assertEqual(р["код"], {"kind": "moon_boots", "tread": "deep", "dressiness": НЕВІДОМО, "heel_cm": НЕВІДОМО})
         self.assertEqual(sorted(з.split(":")[0] for з in р["збої"]), ["dressiness", "heel_cm"])
+
+    def test_причина_невідомого_й_none_в_записі(self):
+        """Крок 4а #5657: про поле без значення модель каже, що дивилась і чому нічого не знайшла (`why`); причина
+        стосується лише поля, що є в коді, і лише рядком."""
+        текст = json.dumps({"code": {"kind": "ankle_boots", "hood": "none", "exposure": "unknown", "tread": "lug"},
+                            "why": {"hood": "boots have no hood", "exposure": "closed upper, shop silent",
+                                    "tread": 5, "dress_code": "не в коді"}, "description": "Черевики."}, ensure_ascii=False)
+        р = запис.розібрати(текст, "взуття")
+        self.assertEqual(р["причини"], {"hood": "boots have no hood", "exposure": "closed upper, shop silent"})
+        self.assertNotIn("причини", запис.розібрати(ВІДПОВІДЬ_ЧЕРЕВИКИ, "взуття"))
+
+    def test_перелік_полів_у_повідомленні_кожне_поле_моделі_раз_і_вид_першим(self):
+        """Крок 4а #5657: повідомлення про річ несе перелік усіх полів моделі (без виведених), вид — першим, щоб модель
+        не пропускала поле мовчки."""
+        повідомлення = запис.повідомлення("слова", 2)
+        перелік = повідомлення.split("=== CHECKLIST ===")[1].strip().splitlines()[-1].split(", ")
+        self.assertEqual(перелік[0], "kind")
+        self.assertEqual(sorted(перелік), sorted(запис.поля_моделі(None)))
+        self.assertEqual(len(перелік), len(set(перелік)))
+        self.assertIn('"why"', запис.підказка(True))
+        self.assertNotIn('"why"', запис.підказка())
 
     def test_поле_іншого_місця_зберігається_а_виведене_відкинуто(self):
         р = запис.розібрати(ВІДПОВІДЬ_ЧЕРЕВИКИ, "взуття")
@@ -1324,7 +1345,7 @@ class ЇЇРічЗакриваєМісця(unittest.TestCase):
         з_нею = пул.зібрати(ч1.речі_з_фото(Ситуація(1, {}), [блуза], ДАТА), 1, 3, каталог)
         self.assertEqual(з_нею.її_речі, ("її-ф1",))
         self.assertEqual((з_нею.записи["її-ф1"].слот, з_нею.записи["її-ф1"].назва),
-                         ("верх", "Yellow long-sleeved shirt"))
+                         ("верх", "сорочка"))
         self.assertEqual({р["ід"] for р in з_нею.речі}, {"skirt", "pumps"})
         self.assertEqual({р["ід"]: (р["межа"], р["причина"]) for р in з_нею.відкинуто},
                          {ід: ("її_річ", "her_item_in_slot") for ід in закриті})

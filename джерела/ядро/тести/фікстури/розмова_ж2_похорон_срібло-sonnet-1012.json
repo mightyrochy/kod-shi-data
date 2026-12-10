@@ -1,0 +1,13 @@
+{
+ "джерело": "аудит/проби/sonnet-підписка-срібло-1012/відповідь_1.json",
+ "sha256_запиту": "96b0acf18c47e351a4aaccae2b71df6080398a4b474b58ae1547e85a1c954e7e",
+ "модель": "Sonnet за підпискою (claude -p)",
+ "conversation": [
+  {
+   "who": "her",
+   "text": "похорон дідуся в четвер зранку, прикраси хочу срібні",
+   "words": "1=похорон 2=дідуся 3=в 4=четвер 5=зранку, 6=прикраси 7=хочу 8=срібні"
+  }
+ ],
+ "відповідь": "{\"reply\":\"Співчуваю тобі через дідуся. Я записала похорон у четвер зранку й те, що прикраси ти хочеш срібні. Якщо захочеш, розкажи ще, яка буде погода, але можеш і пропустити.\",\"need\":\"case\",\"facts\":{\"occasion\":{\"value\":\"mourning\",\"words\":[1,2]},\"role\":{\"value\":\"mourner_close\",\"words\":[2],\"derived\":true},\"month\":null,\"weekday\":{\"value\":\"thursday\",\"words\":[4]},\"weather_band\":null,\"precipitation\":null,\"formality\":{\"value\":\"neat\",\"words\":[1],\"derived\":true},\"dress_code\":null,\"movement\":null,\"surface\":null,\"duration_h\":null,\"walk_min\":null,\"goal\":null,\"goal_extra\":null,\"goal_zones\":null,\"palette\":null,\"intent\":null},\"stages\":[{\"place\":\"funeral\",\"part_of_day\":\"morning\",\"words\":[1,5]}],\"wishes\":[{\"record\":{\"kind\":[\"jewelry\"],\"metal_tone\":[\"white\"]},\"words\":[6,7,8]}],\"story\":[{\"text\":\"She is going to her grandfather's funeral.\",\"about\":\"occasion\",\"words\":[1,2]},{\"text\":\"The funeral is on Thursday.\",\"about\":\"weekday\",\"words\":[3,4]},{\"text\":\"The funeral is in the morning.\",\"about\":\"stages\",\"words\":[1,5]},{\"text\":\"She wants silver jewellery.\",\"about\":\"wishes\",\"words\":[6,7,8]}],\"app_action\":{\"intent\":\"not_requested\"}}"
+}
