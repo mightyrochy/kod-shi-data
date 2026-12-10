@@ -75,15 +75,16 @@ class МеталПрикрасиЇїСловами(unittest.TestCase):
     def test_без_металу_правило_не_каже(self):
         self.assertIsNone(вирок(річ("сережки", "none"), self.с))
 
-    def test_два_тони_чи_не_певний_мовчить_а_без_запису_тону_мовчить(self):
-        self.assertEqual(вирок(річ("сережки", "mixed"), self.с), (МОВЧИТЬ, "metal_tone_not_certain"))
+    def test_запис_що_допускає_інший_метал_не_а_без_тону_мовчить(self):
+        """Відмова — межа: знімає означення коду запису, що допускає порушення (рішення менеджера 07.12)."""
+        self.assertEqual(вирок(річ("сережки", "mixed"), self.с), (НЕ, "metal_not_her_request"))
         біла = річ("сережки", "white")
-        for межі in (("white", "yellow"), ("none", "yellow")):
+        for межі in (("white", "yellow"), ("none", "yellow"), ("yellow", "rose")):
             з_межами = replace(біла, код={**біла.код, "metal_tone": Факт(НЕ_ПЕВНИЙ, "фото", межі=межі)})
             with self.subTest(межі=межі):
-                self.assertEqual(вирок(з_межами, self.с), (МОВЧИТЬ, "metal_tone_not_certain"))
-        не_певна_інша = replace(біла, код={**біла.код, "metal_tone": Факт(НЕ_ПЕВНИЙ, "фото", межі=("yellow", "rose"))})
-        self.assertEqual(вирок(не_певна_інша, self.с), (НЕ, "metal_not_her_request"))
+                self.assertEqual(вирок(з_межами, self.с), (НЕ, "metal_not_her_request"))
+        з_межами = replace(біла, код={**біла.код, "metal_tone": Факт(НЕ_ПЕВНИЙ, "фото", межі=("white", "none"))})
+        self.assertEqual(вирок(з_межами, self.с), (ТАК, None))
         self.assertEqual(вирок(річ("брошка", None), self.с), (МОВЧИТЬ, "metal_tone_unknown"))
 
     def test_фурнітура_інших_місць_її_проханням_про_прикраси_не_судиться(self):
@@ -115,20 +116,23 @@ class МеталПрикрасиБезЇїСлова(unittest.TestCase):
 
 
 class МеталПрикрасиЗВидом(unittest.TestCase):
-    def test_бажання_з_видом_судить_лише_цей_вид(self):
+    def test_бажання_з_видом_прикраси_каже_метал_її_прикрас(self):
+        """Одне визначення зі знаннями (`знання.метал_її_прикрас`): тон бажання, де серед видів є прикраса, — метал її
+        прикрас з цим образом; річ, яку вона попросила саме цим тоном, правило пропускає."""
         с = ситуація("ж7_звичайний_день_кеди", дописати=["сережки хочу золоті кільця"], wishes=[{"record": {"kind": ["hoops"], "metal_tone": ["yellow"]},
                                                          "quote": "золоті кільця"}])
         self.assertEqual(вирок(річ("сережки", "yellow", "hoops"), с), (ТАК, None))
         self.assertEqual(вирок(річ("сережки", "rose", "hoops"), с), (НЕ, "metal_not_her_request"))
-        self.assertIsNone(вирок(річ("сережки", "white", "studs"), с))
-        self.assertIsNone(вирок(річ("браслет", "yellow"), с))
+        self.assertEqual(вирок(річ("сережки", "white", "studs"), с), (НЕ, "metal_not_her_request"))
+        self.assertEqual(вирок(річ("браслет", "yellow"), с), (ТАК, None))
 
 
 class МеталПлиткиПрикрас(unittest.TestCase):
-    def test_плитка_золото_жовте_й_рожеве_так_біле_не(self):
+    def test_плитка_золото_жовте_так_рожеве_й_біле_не(self):
+        """Рожеве золото — свій метал знань (`знання.метал_речі`: rose → rose_gold), видимий тон — не жовтий."""
         с = ситуація("ж7_звичайний_день_кеди", плитка={"прикраси": "gold"})
         self.assertEqual(вирок(річ("сережки", "yellow"), с), (ТАК, None))
-        self.assertEqual(вирок(річ("сережки", "rose"), с), (ТАК, None))
+        self.assertEqual(вирок(річ("сережки", "rose"), с), (НЕ, "metal_not_her_request"))
         self.assertEqual(вирок(річ("сережки", "white"), с), (НЕ, "metal_not_her_request"))
 
     def test_плитка_без_металу_тону_не_каже(self):
