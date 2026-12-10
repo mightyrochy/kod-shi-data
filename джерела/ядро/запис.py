@@ -161,14 +161,41 @@ def _картка_поля(поле):
     return "\n".join(т)
 
 
-@lru_cache(maxsize=1)
-def підказка():
-    """Спільний системний текст із усіма полями запису, також префікс кешу моделі."""
+_З_ПРОПУСКАМИ = (
+    '- Fill in every field for every item. Use "none" for a feature the item lacks or a property that does not '
+    'apply, and "unknown" when the information is missing. Write "none" for an empty list.',
+)
+
+_БЕЗ_ПРОПУСКІВ = (
+    '- No silent gaps. Every field of the FIELDS list that can apply to this kind of item stands in "code" with '
+    'a value, "none" or "unknown", in the order of the CHECKLIST in the item message. Leave out only a field that '
+    'cannot apply to this kind of item at all (shoe_height for a dress, handles for a skirt). A field you skip is '
+    'read as "not looked at", not as "nothing there". For a set, the whole checklist applies twice: to the set as '
+    'a whole and to every object in "parts" (each part with its own kind and slot). Write "none" for an empty list.',
+    '- "why": for every field you write as "unknown" or "none", give one short reason (at most 10 words): what '
+    'you looked at and why it shows nothing, e.g. "back not visible, shop silent", "no pocket on the visible '
+    'front", "shop gives no air-permeability data". Fields with a value need no reason.',
+    '- water_protection is your estimate, not a shop claim: give it for every item whose material and '
+    'construction you can see or read. Untreated textile or knit, suede, straw, open or woven structure — '
+    'not_protected; smooth leather, coated or tightly woven synthetic with closed seams — water_repellent; '
+    'moulded rubber or sealed construction — waterproof. Write "unknown" only when the material or construction '
+    'is hidden, and say what is hidden in "why".',
+)
+
+
+@lru_cache(maxsize=2)
+def підказка(без_пропусків=False):
+    """Спільний системний текст із усіма полями запису, також префікс кешу моделі. `без_пропусків` — запис речі
+    (`записати`: каталог, гардероб): кожне поле, що стосується речі, у відповіді (значення, «none» чи «unknown» з
+    причиною в `why`), а не мовчки пропущене (крок 4а наряду #5657); зоровий запит покупки (`фото_покупки`) бере
+    текст без цього — його відповідь має власну схему."""
     в = ВИЗНАЧЕННЯ
     стани = в["стани_en"]
+    why = '"why": {<field>: <short reason>}, ' if без_пропусків else ""
     т = [СИСТЕМНИЙ, "",
          "=== ANSWER ===",
-         '{"code": {<field>: <value>}, "from_shop": [<fields whose value comes from the shop\'s words>], '
+         '{"code": {<field>: <value>}, ' + why +
+         '"from_shop": [<fields whose value comes from the shop\'s words>], '
          '"shop_says": {<visible field>: <the shop\'s value when it differs from the photo>}, '
          '"description": <text>}',
          "",
@@ -207,8 +234,7 @@ def підказка():
          '- Use the same value format for "shop_says" as for that field (colour — a shade list).',
          "- A field of kind \"several\" takes a list. Use the range format in each field card. For warmth, use one code "
          "when the signs fit that step alone, or a \"from–to\" range when they fit two neighbouring steps.",
-         '- Fill in every field for every item. Use "none" for a feature the item lacks or a property that does not '
-         'apply, and "unknown" when the information is missing. Write "none" for an empty list.',
+         *(_БЕЗ_ПРОПУСКІВ if без_пропусків else _З_ПРОПУСКАМИ),
          f'- "description": {в["опис_en"]}',
          "",
          "=== FIELDS ==="]
@@ -223,6 +249,11 @@ def повідомлення(слова_крамниці, фото_шт, таб�
          "=== SHOP WORDS ===", слова_крамниці or "(none)"]
     if таблиця:
         т += ["", "=== SIZE TABLE (from the shop; rows separated by ';') ===", таблиця]
+    т += ["", "=== CHECKLIST ===",
+          'Write every field below in "code", in this order, with a value, "none" or "unknown"; leave out only a field '
+          "that cannot apply to this kind of item at all. For a set, write it for the set and again inside every part. "
+          "Give a reason in \"why\" for each \"unknown\" and \"none\".",
+          ", ".join(("kind", *(п for п in поля_моделі(None) if п != "kind")))]
     return "\n".join(т)
 
 
@@ -513,8 +544,14 @@ def розібрати(текст, місце):
         elif значення not in (None, НЕВІДОМО) and значення != код.get(поле):
             каже[поле] = значення
     опис = сире.get("description")
-    return {"місце": місце, "код": код, "повний_запис": True, "крамниця": крамниця, "крамниця_каже": каже,
-            "опис": опис if isinstance(опис, str) and опис and not опис.isspace() else НЕВІДОМО, "збої": збої}
+    запис = {"місце": місце, "код": код, "повний_запис": True, "крамниця": крамниця, "крамниця_каже": каже,
+             "опис": опис if isinstance(опис, str) and опис and not опис.isspace() else НЕВІДОМО, "збої": збої}
+    # Причина «невідомо»/«none» — слово моделі про те, що вона дивилась і не знайшла: поле без значення без неї — пропуск.
+    причини = {п: р for п, р in (сире.get("why") if isinstance(сире.get("why"), dict) else {}).items()
+               if п in код and isinstance(р, str) and р and not р.isspace()}
+    if причини:
+        запис["причини"] = причини
+    return запис
 
 
 # ---------------------------------------------------------------- виведення
@@ -694,7 +731,7 @@ def записати(місце_речі, слова_крамниці, фото,
     удруге. Якщо місце не передано, його визначає вид відповіді (`_місце_відповіді`). Поля запису зберігаються
     незалежно від визначеного місця."""
     без_місця = місце_речі is None
-    текст = модель(підказка(), повідомлення(слова_крамниці, len(фото), таблиця), фото)
+    текст = модель(підказка(True), повідомлення(слова_крамниці, len(фото), таблиця), фото)
     запис = розібрати(текст, місце_речі)
     код = запис["код"]
     if без_місця:
