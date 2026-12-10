@@ -1,16 +1,20 @@
-"""Запис речі — один модуль (корінь `Річ-запис-речі`, наряд `Запис-речі-код-виконання`): фото й слова крамниці → код
-і вільний опис.
+"""Запис речі — один модуль (корінь `Річ-запис-речі`, наряд `Запис-речі-код-виконання`): фото й слова крамниці → опис
+і код.
 
 Визначення — `дані/мітки_речі.json`. Запис зберігає відомі коди й вільні значення моделі. Читачі використовують
-значення, які знають за визначенням. Вільний опис англійською читають стилістка в рядку кандидата (`запит._рядок`)
-й суддя (наряд `Каталог-прохід-Haiku`, слово власника 03.12 08:12).
+значення, які знають за визначенням. Опис англійською читають стилістка в рядку кандидата (`запит._рядок`) й суддя
+(наряд `Каталог-прохід-Haiku`, слово власника 03.12 08:12).
 
 Запис робиться один раз: проходом каталогу окремо від продукту й під час додавання речі в гардероб (`записати`); під
-час збирання модель фото речей не читає. Запис — одне читання моделі, один виклик на річ (рішення 03.12 (6)): другого
-проходу й зведення полів нема, діапазон шкали «від–до» і «не певний» з кандидатами пише сама модель; колір — коди
-відтінку моделі (паспорт `Річ-колір-вимір`: пікселів для кольору речі код не міряє). Підказка (`підказка`) містить
-усі поля для кожної речі. Місце — з виду (`джерело_місця` «код») або з переданого слота. Чотири поля виводить код
-(`вивести`): місце, прізвисько, розтяжність, як носять. Ошатність і тепло — діапазони «від–до», які пише модель.
+час збирання модель фото речей не читає. Запис — два кроки (паспорт, «Чинне зараз», п.1; слово власника 10.12):
+модель дивиться на кадри й пише опис (`описати`), а таблицю коду з опису й слів крамниці без кадрів заповнює модель, що
+читає текст (`розкласти`); де опис мовчить — «невідомо». Фото читають раз: зміна таблиці повторює лише другий крок
+(`записати(..., описи=...)`). Другого читання для звірки й зведення нема; «не певний» з кандидатами пише модель; колір
+— коди відтінку моделі (паспорт `Річ-колір-вимір`: пікселів для кольору речі код не міряє). Оцінок (`ОЦІНКИ`: тепло,
+ошатність, призначення, захист від мокрого) другий крок не пише — вони лишаються з чинного файлу каталогу (паспорт,
+п.6). Місце — з виду (`джерело_місця` «код») або з переданого слота. Чотири поля виводить код (`вивести`): місце,
+прізвисько, розтяжність, як носять. Зоровий запит покупки (`фото_покупки`) бере спільну картку одним викликом
+(`підказка`) і її читача (`розібрати`).
 
 Значення в коді: код переліку, число, рядок «від–до» шкали, `{"не_певний": [кандидати]}`, «невідомо» (`НЕВІДОМО`),
 складене — об'єкт частин (кілька — перелік об'єктів), колір — перелік `{"shade", "share"}`.
@@ -105,9 +109,33 @@ def назва_виду(вид, місце=None):
 
 
 # ---------------------------------------------------------------- підказка
+# Запис речі — два кроки (паспорт `Річ-запис-речі`, «Чинне зараз», п.1; слово власника 10.12 ~18:08 UTC). Крок перший
+# (`описати`): модель дивиться на кадри й слова крамниці й пише опис — запит на кілька речень у дусі слів власника, без
+# полів, переліків, шкал, оцінок і прикладів речей. Крок другий (`розкласти`): той опис і слова крамниці без кадрів
+# розкладає в таблицю коду (`мітки_речі.json`) модель, що читає текст; де опис мовчить — «невідомо». Фото читають раз:
+# зміна таблиці повторює лише другий крок (`записати(..., описи=...)`).
+ОПИС_СИСТЕМНИЙ = (
+    "Look carefully at these images and describe the clothing item in them, using the shop's caption that comes with "
+    "the photos. Give a detailed description of the item: your words will later be laid out into a unified code table, "
+    "and that code is used in an app that recommends clothes to people depending on how they look, the weather, the "
+    "occasion and so on. Describe only the item the shop sells, not the other clothes it is shown with. Where the "
+    "photos do not show something and only the shop says it, say that these are the shop's words; where the photos "
+    "and the shop's words disagree, say what each of them shows. Write in English, in plain prose.")
+
+# Оцінки речі за нашими ознаками другий крок не судить (паспорт, п.6; слово власника 10.12 17:45 UTC): вони лишаються з
+# чинного файлу каталогу як є, доки не вирішено, хто судить придатність речі. `dressiness_basis` — пояснення меж
+# ошатності, без самої ошатності його нема з чого писати, тож воно йде з нею.
+ОЦІНКИ = ("warmth", "water_protection", "purpose", "dressiness", "dressiness_basis")
+
 СИСТЕМНИЙ = ("You write the code record of one clothing or accessory item from a Ukrainian online shop for a styling "
              "app. Record everything you can tell about this item from the photos and the shop information. "
              "Answer with raw JSON only, no code fence, no commentary.")
+
+ТАБЛИЦЯ_СИСТЕМНИЙ = (
+    "You fill in the code table of one clothing or accessory item from a Ukrainian online shop for a styling app. You "
+    "do not see the item: you get its description, written by someone who looked carefully at its photos and read the "
+    "shop's words, and the shop's words themselves. Lay out what they say into the fields below. "
+    "Answer with raw JSON only, no code fence, no commentary.")
 
 
 def _коди_тексту(сп, відступ):
@@ -128,8 +156,13 @@ def _коди_тексту(сп, відступ):
     return []
 
 
-def _картка_поля(поле):
-    """Пояснює моделі одне поле спільної картки запису."""
+_ДЖЕРЕЛА_EN = {"фото": "photo", "крамниця": "shop's words", "код": "photo"}
+# Другий крок кадрів не бачить: видиме він бере з опису.
+_ДЖЕРЕЛА_ТАБЛИЦІ_EN = {"фото": "description", "крамниця": "shop's words", "код": "description"}
+
+
+def _картка_поля(поле, таблиця=False):
+    """Пояснює моделі одне поле спільної картки запису; `таблиця` — картка другого кроку (видиме — з опису)."""
     о = ПОЛЯ[поле]
     сп = о["значення"]
     форма = "several" if о["кратність"] == "кілька" else "one"
@@ -139,15 +172,17 @@ def _картка_поля(поле):
         форма = "range \"from–to\" on the scale below, or one step"
     elif "шкала" in сп:
         форма += " step of the scale below, \"from–to\" when it falls between two"
-    джерела = " or ".join({"фото": "photo", "крамниця": "shop's words", "код": "photo"}[д] for д in о["джерела"]
-                          if д != "код" or len(о["джерела"]) == 1)
+    назви = _ДЖЕРЕЛА_ТАБЛИЦІ_EN if таблиця else _ДЖЕРЕЛА_EN
+    джерела = " or ".join(dict.fromkeys(назви[д] for д in о["джерела"] if д != "код" or len(о["джерела"]) == 1))
     т = [f"### {поле} ({форма}; from {джерела})", о["означення"]]
     if о.get("невідомо"):
         т.append(f"unknown: {о['невідомо']}")
     if о.get("не_певний"):
         т.append(f"uncertain: {о['не_певний']}")
     if "речі" in сп:
-        т.append('For a set, include a separate object for every part sold together. Fill in its kind, warmth, '
+        т.append('For a set, include a separate object for every part sold together, with its kind and slot; each '
+                 'part is filled in separately afterwards.' if таблиця else
+                 'For a set, include a separate object for every part sold together. Fill in its kind, warmth, '
                  'length, fit and all other fields by the same rules as for the whole item.')
     elif "реєстр" in сп:
         from . import відтінки
@@ -164,41 +199,39 @@ def _картка_поля(поле):
     return "\n".join(т)
 
 
-_З_ПРОПУСКАМИ = (
-    '- Fill in every field for every item. Use "none" for a feature the item lacks or a property that does not '
-    'apply, and "unknown" when the information is missing. Write "none" for an empty list.',
+# Що поле бере зі слів крамниці й як читати мірки — однаково для обох запитів із кодом (у картці покупки між двома
+# частинами стоїть правило оцінок, яких другий крок не пише).
+_ПРАВИЛА_ПОЛІВ = (
+    "- In details, pockets, fastening and trim, include each explicitly stated feature of this item, even when "
+    "hidden in the photos. For shop_season, include only the seasons named by the shop. In shop_measurements, "
+    "use garment measurements, keeping model height and model size separate. Do not use the model's body "
+    "measurements or treat a half-circumference as a circumference. Copy actual size labels, not units, "
+    "and leave size unknown when the shop gives none.",
+    "- For a set, include every part explicitly sold together in the shop listing, even if hidden under another "
+    "part in the photos. Do not include items used only for styling.",
+)
+_ПРАВИЛА_МІРОК = (
+    "- Record all stated fibres and percentages separately for the shell and lining in fiber. Fill in shine "
+    "and surface from the visible finish, using close and overall views when available.",
+    "- In shop_measurements, keep garment length, model_height and model_size as separate measurements. "
+    "For shoes, include each stated measurement with its reference points and method. Use toe_shape, "
+    "heel_back, vamp and shoe_straps to record how much of the foot is exposed.",
+    "- Describe each handle and strap in handles so its carrying use can be read. Fill in belt_width and "
+    "scarf_width when known. For headwear and gloves, record structure and warmth, with brim for headwear. "
+    "For jewellery, include chain_length in shop_measurements when stated, the worn drop in drop, and the "
+    "fastening type in fastening.means.",
 )
 
-_БЕЗ_ПРОПУСКІВ = (
-    '- No silent gaps. Every field of the FIELDS list that can apply to this kind of item stands in "code" with '
-    'a value, "none" or "unknown", in the order of the CHECKLIST in the item message. Leave out only a field that '
-    'cannot apply to this kind of item at all (shoe_height for a dress, handles for a skirt). A field you skip is '
-    'read as "not looked at", not as "nothing there". Write "none" for an empty list.',
-    '- A set: "parts" lists every piece sold together, each with its own kind and slot; each part is read '
-    'separately afterwards.',
-    '- "why": for every field you write as "unknown" or "none", give one short reason (at most 10 words): what '
-    'you looked at and why it shows nothing, e.g. "back not visible, shop silent", "no pocket on the visible '
-    'front", "shop gives no air-permeability data". Fields with a value need no reason.',
-    '- water_protection is your estimate, not a shop claim: give it for every item whose material and '
-    'construction you can see or read. Untreated textile or knit, suede, straw, open or woven structure — '
-    'not_protected; smooth leather, coated or tightly woven synthetic with closed seams — water_repellent; '
-    'moulded rubber or sealed construction — waterproof. Write "unknown" only when the material or construction '
-    'is hidden, and say what is hidden in "why".',
-)
 
-
-@lru_cache(maxsize=2)
-def підказка(без_пропусків=False):
-    """Спільний системний текст із усіма полями запису, також префікс кешу моделі. `без_пропусків` — запис речі
-    (`записати`: каталог, гардероб): кожне поле, що стосується речі, у відповіді (значення, «none» чи «unknown» з
-    причиною в `why`), а не мовчки пропущене (крок 4а наряду #5657); зоровий запит покупки (`фото_покупки`) бере
-    текст без цього — його відповідь має власну схему."""
+@lru_cache(maxsize=1)
+def підказка():
+    """Спільна картка запису одним викликом із фото: зоровий запит покупки (`фото_покупки`) дає її моделі як
+    «codebook» і читає відповідь `розібрати`. Каталог і гардероб пишуть запис двома кроками (`записати`)."""
     в = ВИЗНАЧЕННЯ
     стани = в["стани_en"]
-    why = '"why": {<field>: <short reason>}, ' if без_пропусків else ""
     т = [СИСТЕМНИЙ, "",
          "=== ANSWER ===",
-         '{"code": {<field>: <value>}, ' + why +
+         '{"code": {<field>: <value>}, '
          '"from_shop": [<fields whose value comes from the shop\'s words>], '
          '"shop_says": {<visible field>: <the shop\'s value when it differs from the photo>}, '
          '"description": <text>}',
@@ -209,24 +242,10 @@ def підказка(без_пропусків=False):
          "product type, fabric name, construction details, pockets, fastenings and trim when the photos do not "
          "clearly contradict them. Mark the fields taken from the shop in from_shop. If a clear photo contradicts "
          "the shop, keep the photo's value and record the shop's value in shop_says.",
-         "- In details, pockets, fastening and trim, include each explicitly stated feature of this item, even when "
-         "hidden in the photos. For shop_season, include only the seasons named by the shop. In shop_measurements, "
-         "use garment measurements, keeping model height and model size separate. Do not use the model's body "
-         "measurements or treat a half-circumference as a circumference. Copy actual size labels, not units, "
-         "and leave size unknown when the shop gives none.",
-         "- For a set, include every part explicitly sold together in the shop listing, even if hidden under another "
-         "part in the photos. Do not include items used only for styling.",
+         *_ПРАВИЛА_ПОЛІВ,
          "- Assess warmth, dressiness and dressiness_basis for each part of a set as well as for the set. "
          "For every shoe with a shaft, read shoe_height from the upper edge against the leg at its worn position.",
-         "- Record all stated fibres and percentages separately for the shell and lining in fiber. Fill in shine "
-         "and surface from the visible finish, using close and overall views when available.",
-         "- In shop_measurements, keep garment length, model_height and model_size as separate measurements. "
-         "For shoes, include each stated measurement with its reference points and method. Use toe_shape, "
-         "heel_back, vamp and shoe_straps to record how much of the foot is exposed.",
-         "- Describe each handle and strap in handles so its carrying use can be read. Fill in belt_width and "
-         "scarf_width when known. For headwear and gloves, record structure and warmth, with brim for headwear. "
-         "For jewellery, include chain_length in shop_measurements when stated, the worn drop in drop, and the "
-         "fastening type in fastening.means.",
+         *_ПРАВИЛА_МІРОК,
          "- Use a listed code when it fits. If no code fits, use your own words for the value or part of a value. "
          "Use numbers for measurements and the listed steps for the warmth and dressiness ranges. "
          "Apply the colour register as specified in its field card.",
@@ -238,7 +257,8 @@ def підказка(без_пропусків=False):
          '- Use the same value format for "shop_says" as for that field (colour — a shade list).',
          "- A field of kind \"several\" takes a list. Use the range format in each field card. For warmth, use one code "
          "when the signs fit that step alone, or a \"from–to\" range when they fit two neighbouring steps.",
-         *(_БЕЗ_ПРОПУСКІВ if без_пропусків else _З_ПРОПУСКАМИ),
+         '- Fill in every field for every item. Use "none" for a feature the item lacks or a property that does not '
+         'apply, and "unknown" when the information is missing. Write "none" for an empty list.',
          f'- "description": {в["опис_en"]}',
          "",
          "=== FIELDS ==="]
@@ -247,24 +267,81 @@ def підказка(без_пропусків=False):
     return "\n".join(т[:-1]) + "\n"
 
 
-def повідомлення(слова_крамниці, фото_шт, таблиця=None, частина=None):
-    """Текст користувача: слова крамниці й таблиця мірок; фото додає виклик моделі. `частина` — (вид, номер, з скількох):
-    читання однієї частини комплекту, як окремої речі (`записати`)."""
-    т = [f"Shop words{', size table' if таблиця else ''} and {фото_шт} photo(s) of one item follow.", "",
-         "=== SHOP WORDS ===", слова_крамниці or "(none)"]
+def _слова_крамниці(слова_крамниці, таблиця):
+    т = ["=== SHOP WORDS ===", слова_крамниці or "(none)"]
     if таблиця:
         т += ["", "=== SIZE TABLE (from the shop; rows separated by ';') ===", таблиця]
+    return т
+
+
+def повідомлення_опису(слова_крамниці, фото_шт, таблиця=None, частина=None):
+    """Текст користувача першого кроку: слова крамниці й таблиця мірок; кадри додає виклик моделі. `частина` — (вид,
+    номер, з скількох): опис однієї частини комплекту, як окремої речі."""
+    т = [f"The shop's caption{', size table' if таблиця else ''} and {фото_шт} photo(s) of one item follow.", "",
+         *_слова_крамниці(слова_крамниці, таблиця)]
     if частина:
         вид, номер, всього = частина
         т += ["", "=== THIS ITEM ===",
-              f'The listing sells a set. Describe only part {номер} of {всього}, a "{вид}", as one ordinary item: '
-              'write "code", "why" and "description" for this piece alone, not for the set, and do not write "parts". '
-              "The other pieces show only how it is worn."]
-    т += ["", "=== CHECKLIST ===",
-          'Write every field below in "code", in this order, with a value, "none" or "unknown"; leave out only a field '
-          "that cannot apply to this kind of item at all. "
-          'Give a reason in "why" for each "unknown" and "none".',
-          ", ".join(("kind", *(п for п in поля_моделі(None) if п != "kind")))]
+              f'The listing sells a set. Describe only part {номер} of {всього}, a "{вид}", as one item; the other '
+              "pieces show only how it is worn."]
+    return "\n".join(т)
+
+
+def поля_таблиці():
+    """Поля, які пише другий крок: усі поля моделі, крім оцінок (`ОЦІНКИ`)."""
+    return tuple(п for п in поля_моделі(None) if п not in ОЦІНКИ)
+
+
+@lru_cache(maxsize=1)
+def підказка_таблиці():
+    """Системний текст другого кроку з картками всіх полів таблиці (`поля_таблиці`), також префікс кешу моделі."""
+    стани = ВИЗНАЧЕННЯ["стани_en"]
+    т = [ТАБЛИЦЯ_СИСТЕМНИЙ, "",
+         "=== ANSWER ===",
+         '{"code": {<field>: <value>}, '
+         '"from_shop": [<fields whose value comes from the shop\'s words and not from the description>], '
+         '"shop_says": {<visible field>: <the shop\'s value when it differs from what the description says the '
+         'photos show>}}',
+         "",
+         "=== RULES ===",
+         "- The description says what the photos show. Visible features (kind, colour, print, cut, length, details) "
+         "come from the description; when the shop's words say otherwise, keep the description's value and record "
+         "the shop's value in shop_says. Invisible features (fibre composition, measurements, lining, filling, water "
+         "resistance, metal fineness) come from the shop's words, or from the description where it gives the shop's "
+         "words. Mark in from_shop the fields whose value comes from the shop's words.",
+         *_ПРАВИЛА_ПОЛІВ,
+         "- For every shoe with a shaft, read shoe_height from the upper edge against the leg at its worn position.",
+         *_ПРАВИЛА_МІРОК,
+         "- Use a listed code when it fits. If no code fits, use your own words for the value or part of a value. "
+         "Use numbers for measurements. Apply the colour register as specified in its field card.",
+         "- \"unknown\": the description and the shop's words do not say it. Where they are silent, write \"unknown\"; "
+         "do not guess from the kind of item.",
+         f"- uncertain: the description is not sure, or names two or three possible values; {стани['uncertain'].split(': ', 1)[-1]}.",
+         "- \"none\": the description or the shop's words say the feature is absent (no print, no lining, no hood, no "
+         "straps) — a value, not unknown.",
+         '- Use the same value format for "shop_says" as for that field (colour — a shade list).',
+         "- A field of kind \"several\" takes a list. Use the range format in each field card. Write \"none\" for an "
+         "empty list.",
+         '- Write every field of the CHECKLIST in "code", in its order, with a value, "none" or "unknown"; leave out '
+         "only a field that cannot apply to this kind of item at all (shoe_height for a dress, handles for a skirt).",
+         "",
+         "=== FIELDS ==="]
+    for поле in поля_таблиці():
+        т += [_картка_поля(поле, таблиця=True), ""]
+    return "\n".join(т[:-1]) + "\n"
+
+
+def повідомлення_таблиці(опис, слова_крамниці, таблиця=None, частина=None):
+    """Текст користувача другого кроку: опис першого кроку, слова крамниці, таблиця мірок і перелік полів; кадрів
+    нема. `частина` — (вид, номер, з скількох): таблиця однієї частини комплекту з її опису."""
+    т = [f"The description, the shop's words{' and size table' if таблиця else ''} of one item follow.", "",
+         "=== DESCRIPTION ===", опис, "", *_слова_крамниці(слова_крамниці, таблиця)]
+    if частина:
+        вид, номер, всього = частина
+        т += ["", "=== THIS ITEM ===",
+              f'The listing sells a set; the description is of part {номер} of {всього}, a "{вид}". Fill in the table '
+              'for this piece alone, as one ordinary item, not for the set, and do not write "parts".']
+    т += ["", "=== CHECKLIST ===", ", ".join(("kind", *(п for п in поля_таблиці() if п != "kind")))]
     return "\n".join(т)
 
 
@@ -578,11 +655,6 @@ def розібрати(текст, місце):
     опис = сире.get("description")
     запис = {"місце": місце, "код": код, "повний_запис": True, "крамниця": крамниця, "крамниця_каже": каже,
              "опис": опис if isinstance(опис, str) and опис and not опис.isspace() else НЕВІДОМО, "збої": збої}
-    # Причина «невідомо»/«none» — слово моделі про те, що вона дивилась і не знайшла: поле без значення без неї — пропуск.
-    причини = {п: р for п, р in (сире.get("why") if isinstance(сире.get("why"), dict) else {}).items()
-               if п in код and isinstance(р, str) and р and not р.isspace()}
-    if причини:
-        запис["причини"] = причини
     if слова:
         запис["слова"] = слова
     return запис
@@ -754,48 +826,95 @@ def _місце_відповіді(код):
     return місце(код)
 
 
-def _прочитати_частину(модель, слова_крамниці, фото, таблиця, частина, слот):
-    """Одна частина комплекту — окремий виклик тим самим запитом, кадрами й текстом крамниці, що й річ (наряд #5657, крок
-    4а, рішення менеджера 10.12): відповідь — запис речі. Огризок (чотири поля й менше) чи відповідь не JSON — одна нова
-    спроба. Поля частини беруться лише з цієї відповіді: з рівня набору в частину код нічого не переносить (п.7 паспорта)."""
-    місце = слот if слот in МІСЦЯ else None
-    запис = None
+def прочитати_опис(текст):
+    """Відповідь першого кроку → опис чи None. Опис — проза: порожня відповідь, коротша за 40 знаків чи JSON-обʼєкт
+    замість прози — не опис (модель заповнила форму, якої в запиті нема). Огорожу коду навколо прози знято."""
+    т = (текст or "").strip()
+    if т.startswith("```"):
+        т = т.strip("`").split("\n", 1)[-1].strip() if "\n" in т else ""
+    if len(т) < 40 or т.startswith("{"):
+        return None
+    return т
+
+
+def описати(слова_крамниці, фото, модель, таблиця=None, частина=None):
+    """Крок перший: кадри й слова крамниці → (опис чи None, викликів). Відповідь, що не опис, — одна нова спроба."""
     for спроб in (1, 2):
-        текст = модель(підказка(True), повідомлення(слова_крамниці, len(фото), таблиця, частина), фото)
-        запис = розібрати(текст, місце)
+        опис = прочитати_опис(модель(ОПИС_СИСТЕМНИЙ, повідомлення_опису(слова_крамниці, len(фото), таблиця, частина),
+                                     фото))
+        if опис:
+            return опис, спроб
+    return None, спроб
+
+
+def розкласти(місце, опис, слова_крамниці, модель, таблиця=None, частина=None):
+    """Крок другий: опис і слова крамниці без кадрів → (запис `розібрати` з цим описом, викликів). Відповідь не JSON чи
+    огризок (чотири поля й менше) — одна нова спроба. Оцінок (`ОЦІНКИ`) другий крок не пише: якщо модель їх таки дала,
+    у запис вони не йдуть — їх тримає чинний файл."""
+    for спроб in (1, 2):
+        запис = розібрати(модель(підказка_таблиці(), повідомлення_таблиці(опис, слова_крамниці, таблиця, частина), ()),
+                          місце)
         if len(запис["код"]) > 4:  # відповідь не JSON дає порожній код
             break
+    for поле in ОЦІНКИ:
+        запис["код"].pop(поле, None)
+        for де in запис.get("слова", {}).values():
+            де.pop(поле, None)
+    запис["слова"] = {де: сл for де, сл in запис.get("слова", {}).items() if сл}
+    if not запис["слова"]:
+        del запис["слова"]
+    запис["крамниця"] = [п for п in запис["крамниця"] if п not in ОЦІНКИ]
+    запис["крамниця_каже"] = {п: в for п, в in запис["крамниця_каже"].items() if п not in ОЦІНКИ}
+    запис["опис"] = опис
     return запис, спроб
 
 
-def записати(місце_речі, слова_крамниці, фото, модель, таблиця=None):
+def _прочитати_частину(модель, слова_крамниці, фото, таблиця, частина, слот, опис=None):
+    """Одна частина комплекту — окремо, як річ (паспорт, п.1): опис тими самими кадрами й текстом крамниці (якщо його ще
+    нема) і таблиця з нього. Поля частини беруться лише з її таблиці: з рівня набору в частину код нічого не переносить."""
+    місце = слот if слот in МІСЦЯ else None
+    викликів = 0
+    if опис is None:
+        опис, викликів = описати(слова_крамниці, фото, модель, таблиця, частина)
+    if опис is None:
+        return {"код": {}, "збої": ["опису частини нема"], "опис": НЕВІДОМО}, викликів
+    запис, спроб = розкласти(місце, опис, слова_крамниці, модель, таблиця, частина)
+    return запис, викликів + спроб
+
+
+def записати(місце_речі, слова_крамниці, фото, модель, таблиця=None, описи=None):
     """Фото й слова крамниці → запис {місце, код, крамниця, крамниця_каже, опис, збої, джерело_місця, викликів}.
 
-    `модель(системний, користувацький, фото)` повертає текст відповіді: прохід каталогу дає виклик моделі запису,
-    додавання в гардероб — свій. Модель читає річ раз (рішення 03.12 (6)): друге читання хиб запису не лікує — вони
-    однакові в обох читаннях, — а знімає вагання моделі між сусідніми значеннями, і ці значення (діапазон шкали «від–до»,
-    «не певний» з кандидатами) модель пише сама. Комплект: перше читання дає набір і перелік частин (вид, місце), а кожну
-    частину читають окремо, один раз, як річ (рішення менеджера 10.12: частина записана так само повно, як річ); друге
-    читання тієї самої речі для звірки чи зведення — і тут заборонене. Колір — коди відтінку моделі: пікселів код не міряє
-    (паспорт `Річ-колір-вимір`). Місце — каталожне; вид іншого місця лише позначає джерело місця «каталог», а не кличе
-    модель удруге. Якщо місце не передано, його визначає вид відповіді (`_місце_відповіді`). Поля запису зберігаються
-    незалежно від визначеного місця."""
+    Два кроки (паспорт `Річ-запис-речі`, «Чинне зараз», п.1): `описати` — модель дивиться на кадри й пише опис;
+    `розкласти` — той опис і слова крамниці без кадрів стають таблицею коду. `модель(системний, користувацький, фото)`
+    повертає текст відповіді; другий крок кличе її без кадрів. `описи` — уже написані описи цієї речі ({"опис": …,
+    "частини": {"<номер>": …}}): тоді кадри вдруге не читають, а повторюють лише другий крок (зміна таблиці). Другого
+    читання тієї самої речі для звірки чи зведення нема. Комплект: таблиця набору дає перелік частин (вид, місце), а
+    кожну частину описують і розкладають окремо, один раз, як річ. Місце — каталожне; вид іншого місця лише позначає
+    джерело місця «каталог». Якщо місце не передано, його визначає вид відповіді (`_місце_відповіді`)."""
     без_місця = місце_речі is None
-    текст = модель(підказка(True), повідомлення(слова_крамниці, len(фото), таблиця), фото)
-    запис = розібрати(текст, місце_речі)
+    описи = описи or {}
+    опис, викликів = (описи["опис"], 0) if описи.get("опис") else описати(слова_крамниці, фото, модель, таблиця)
+    if опис is None:
+        return {"місце": місце_речі if not без_місця else НЕВІДОМО, "код": {}, "крамниця": [], "крамниця_каже": {},
+                "опис": НЕВІДОМО, "збої": ["*: опису нема: відповідь першого кроку — не опис"], "викликів": викликів,
+                "джерело_місця": "код" if без_місця else "каталог"}
+    запис, спроб = розкласти(місце_речі, опис, слова_крамниці, модель, таблиця)
     код = запис["код"]
-    запис["викликів"] = 1
+    запис["викликів"] = викликів + спроб
     частини = код.get("parts")
     if isinstance(частини, list) and частини and all(isinstance(ч, dict) for ч in частини):
         нові, опис_частин = [], []
+        описи_частин = описи.get("частини") or {}
         for н, ч in enumerate(частини, 1):
             вид = ч.get("kind") if isinstance(ч.get("kind"), str) else "part"
-            чит, спроб = _прочитати_частину(модель, слова_крамниці, фото, таблиця, (вид, н, len(частини)), ч.get("slot"))
+            чит, спроб = _прочитати_частину(модель, слова_крамниці, фото, таблиця, (вид, н, len(частини)),
+                                            ч.get("slot"), описи_частин.get(str(н)))
             запис["викликів"] += спроб
-            if not чит["код"]:  # частина не прочиталась: лишається вид і місце з першого читання, збій — у запису
+            if not чит["код"]:  # частина не прочиталась: лишається вид і місце з таблиці набору, збій — у запису
                 запис["збої"].append(f"parts[{н}]: частину не прочитано: {'; '.join(чит['збої'])[:200]}")
                 нові.append(ч)
-                опис_частин.append(None)
+                опис_частин.append({"опис": чит["опис"]} if чит["опис"] != НЕВІДОМО else None)
                 continue
             запис["збої"] += [f"parts[{н}].{з}" for з in чит["збої"]]
             слот = ч.get("slot") if ч.get("slot") in МІСЦЯ else _місце_відповіді(чит["код"])
@@ -803,16 +922,39 @@ def записати(місце_речі, слова_крамниці, фото,
             нові.append({"slot": слот, **чит["код"]})
             if чит.get("слова"):
                 запис.setdefault("слова", {}).setdefault("parts", {})[str(н)] = чит["слова"]
-            опис_частин.append({"опис": чит["опис"], **({"причини": чит["причини"]} if чит.get("причини") else {}),
+            опис_частин.append({"опис": чит["опис"],
                                 **({"крамниця_каже": чит["крамниця_каже"]} if чит.get("крамниця_каже") else {})})
         код["parts"] = нові
         запис["частини_запису"] = опис_частин
+    return _місце_й_виведене(запис, місце_речі)
+
+
+def _місце_й_виведене(запис, місце_речі):
+    """Місце з виду відповіді, коли його не передано, джерело місця й виведені поля (`вивести`)."""
+    код = запис["код"]
+    без_місця = місце_речі is None
     if без_місця:
         місце_речі = _місце_відповіді(код)
         запис["місце"] = місце_речі
     запис["джерело_місця"] = "код" if без_місця or місце(код) == місце_речі else "каталог"
-    запис["код"].update(вивести(код, місце_речі))
+    код.update(вивести(код, місце_речі))
     return запис
+
+
+def з_відповіді(текст, місце_речі=None):
+    """Відповідь одним викликом за спільною карткою (`підказка`: код, джерела й опис разом) → запис: розбір, місце з
+    виду, виведені поля. Так читає зоровий запит покупки (`фото_покупки`); частини набору — як у відповіді."""
+    return _місце_й_виведене(розібрати(текст, місце_речі), місце_речі)
+
+
+def описи_запису(запис):
+    """Описи першого кроку з готового запису ({"опис": …, "частини": {"<номер>": …}}) — для `записати(..., описи=…)`,
+    коли міняється лише таблиця."""
+    if not isinstance(запис, dict) or not isinstance(запис.get("опис"), str) or запис["опис"] == НЕВІДОМО:
+        return {}
+    частини = {str(н): ч["опис"] for н, ч in enumerate(запис.get("частини_запису") or (), 1)
+               if isinstance(ч, dict) and isinstance(ч.get("опис"), str) and ч["опис"] != НЕВІДОМО}
+    return {"опис": запис["опис"], **({"частини": частини} if частини else {})}
 
 
 _З_ЧОГО = {"slot": ("kind", "drop"), "nickname": ("kind",), "stretch": ("construction", "material", "fiber"),

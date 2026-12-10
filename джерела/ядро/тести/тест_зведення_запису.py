@@ -12,35 +12,50 @@ def відповідь(код, опис="A plain description."):
     return json.dumps({"code": код, "description": опис})
 
 
+ОПИС = "A plain blue cotton shirt with a pointed collar, a full button placket and long sleeves."
+ПОВНІ = {"exposure": "none", "lining": "none", "collar": "point", "fit": "regular"}  # таблиця, а не огризок
+
+
+def двома_кроками(таблиця, опис=ОПИС, виклики=None):
+    """Модель запису двома кроками: на запит опису — проза, на запит таблиці — записана відповідь коду."""
+    def модель(системний, текст, фото):
+        if виклики is not None:
+            виклики.append((системний, текст, фото))
+        return опис if системний == запис.ОПИС_СИСТЕМНИЙ else таблиця
+    return модель
+
+
 class ОднеЧитання(unittest.TestCase):
-    def test_записувач_кличе_модель_раз_і_не_має_зведення(self):
+    def test_записувач_кличе_модель_раз_на_крок_і_не_має_зведення(self):
         виклики = []
-        р = запис.записати("верх", {}, [], lambda *а: виклики.append(а) or відповідь({"kind": "shirt"}))
-        self.assertEqual((len(виклики), р["викликів"]), (1, 1))
+        р = запис.записати("верх", {}, [], двома_кроками(відповідь({"kind": "shirt", **ПОВНІ}), виклики=виклики))
+        self.assertEqual((len(виклики), р["викликів"]), (2, 2))
         for ім in ("прохід", "звести", "звести_поле", "звести_опис", "ЗВЕДЕННЯ_ОПИСУ", "відмови", "БЕЗ_ПОВТОРУ", "дочитати",
                    "перечитати", "_повтор"):
             self.assertFalse(hasattr(запис, ім), ім)
 
     def test_діапазон_шкали_пише_модель_і_він_лишається_значенням(self):
-        р = запис.записати("верх", {}, [], lambda *_: відповідь({"kind": "shirt", "warmth": "light–medium"}))
+        р = запис.з_відповіді(відповідь({"kind": "shirt", "warmth": "light–medium"}), "верх")
         self.assertEqual(р["код"]["warmth"], "light–medium")
         self.assertEqual(запис.межі_шкали("тепло", р["код"]["warmth"]), (0, 1))
 
     def test_не_певний_з_кандидатами_від_моделі_лишається(self):
-        р = запис.записати("верх", {}, [], lambda *_: відповідь(
-            {"kind": "shirt", "colour": [{"shade": "deep_blue", "share": 1.0}], "length": {"uncertain": ["hip", "high_hip"]}}))
+        р = запис.записати("верх", {}, [], двома_кроками(відповідь(
+            {"kind": "shirt", "colour": [{"shade": "deep_blue", "share": 1.0}], "length": {"uncertain": ["hip", "high_hip"]},
+             **ПОВНІ})))
         self.assertEqual(р["код"]["length"], {НЕ_ПЕВНИЙ: ["hip", "high_hip"]})
 
     def test_вільне_слово_з_одного_читання_лишається_в_записі(self):
-        р = запис.записати("верх", {}, [], lambda *_: відповідь({"kind": "shirt", "fit": "very_baggy"}))
+        р = запис.записати("верх", {}, [], двома_кроками(відповідь({"kind": "shirt", **ПОВНІ, "fit": "very_baggy"})))
         self.assertEqual(р["код"]["fit"], "very_baggy")
         self.assertEqual(р["збої"], [])
 
-    def test_опис_з_того_самого_виклику_і_відповідь_не_JSON_збоєм(self):
-        р = запис.записати("верх", {}, [], lambda *_: відповідь({"kind": "shirt"}, "A blue cotton shirt."))
-        self.assertEqual(р["опис"], "A blue cotton shirt.")
-        погана = запис.записати("верх", {}, [], lambda *_: "not json")
-        self.assertEqual((погана["опис"], погана["викликів"]), (НЕВІДОМО, 1))
+    def test_опис_з_першого_кроку_а_таблиця_не_JSON_збоєм(self):
+        р = запис.записати("верх", {}, [], двома_кроками(відповідь({"kind": "shirt", **ПОВНІ}, "Інший опис.")))
+        self.assertEqual(р["опис"], ОПИС)
+        погана = запис.записати("верх", {}, [], двома_кроками("not json"))
+        прочитане = {п: в for п, в in погана["код"].items() if п not in запис.ВИВЕДЕНІ}
+        self.assertEqual((погана["опис"], прочитане, погана["викликів"]), (ОПИС, {}, 3))
         self.assertTrue(погана["збої"][0].startswith("*: не JSON"))
 
 
@@ -60,9 +75,9 @@ class СинонімиВиду(unittest.TestCase):
             self.assertEqual((значення, збій is not None), (НЕВІДОМО, True), назва)
 
     def test_синонім_у_відповіді_моделі_не_лишає_збою_і_не_кличе_модель_удруге(self):
-        м = lambda *_: відповідь({"kind": "pumps"})  # noqa: E731
-        р = запис.записати("взуття", {}, [], м)
-        self.assertEqual((р["код"]["kind"], р["викликів"], р["збої"]), ("shoes", 1, []))
+        р = запис.записати("взуття", {}, [], двома_кроками(відповідь({"kind": "pumps", "exposure": "none", "lining": "none",
+                                                                     "tread": "none", "heel_shape": "stiletto"})))
+        self.assertEqual((р["код"]["kind"], р["викликів"], р["збої"]), ("shoes", 2, []))
 
     def test_словник_синонімів_виду_веде_на_код_і_не_збігається_з_кодом(self):
         сп = запис.ПОЛЯ["kind"]["значення"]
@@ -152,12 +167,10 @@ class СинонімиРеєстру(unittest.TestCase):
 
     def test_колір_у_записі_читається_раз_і_синонім_не_лишає_збою(self):
         виклики = []
-
-        def модель(*а):
-            виклики.append(а)
-            return відповідь({"kind": "shirt", "colour": [{"shade": "very_dark_blue", "share": 1}]})
-        р = запис.записати("верх", {}, [], модель)
-        self.assertEqual((len(виклики), р["код"]["colour"], р["збої"]), (1, [{"shade": "dark_blue", "share": 1}], []))
+        р = запис.записати("верх", {}, [], двома_кроками(
+            відповідь({"kind": "shirt", "colour": [{"shade": "very_dark_blue", "share": 1}], **ПОВНІ}), виклики=виклики))
+        таблиць = sum(1 for в in виклики if в[0] == запис.підказка_таблиці())
+        self.assertEqual((таблиць, р["код"]["colour"], р["збої"]), (1, [{"shade": "dark_blue", "share": 1}], []))
 
 
 class ІншіПоля(unittest.TestCase):
