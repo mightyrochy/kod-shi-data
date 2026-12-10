@@ -2458,6 +2458,7 @@ def _опис_keep_by():
     "conflicting_register_pair": "these two registers are a conflicting pair with no dominant one (values: "
                                  "registers — the codes of the two registers)",
     "one_grammar_or_declared_break": "one style grammar, or a declared break",
+    # Два старі коди збережені для записів обмінів, які читали числові смуги реєстрів.
     "leading_register_outside_occasion_band": "the leading register normally lives at other levels of "
                                               "formality than the occasion asks for: this is high-low, "
                                               "legitimate only as one declared break (values: register — "
