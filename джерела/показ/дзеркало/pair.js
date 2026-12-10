@@ -46,11 +46,14 @@ window.createMirrorPair = function(R) {
      можна виправити («Змінити» — редактор того поля) чи прибрати («Прибрати» — `правкаЯдромП(поле, null)`): правка
      пише лише це поле з джерелом «форма» (наряд Розмова-одне-розуміння). «Твоїми словами» — сказане поза полями. */
   const coreEditor={подія:'нагода',місце:'місце',ошатність:'дрес',частина_дня:'коли',смуга_погоди:'коли',опади:'коли',температура:'коли'};
+  /* виведене без її слів — з того, що вона обрала: щабель ошатності з нагоди на картці (наряд #5651) */
+  const coreFrom={подія:'твоєї нагоди'};
   function coreFacts(card){
     const rows=[];
     for(const r of рядкиЯдраСловамиП(card)){
       const said=r.уривок?'«'+e(r.уривок)+'»':null;
-      const left=r.виведено&&said?'<small>Люстерко вивело з</small> '+said:said||(r.форма?'Твій вибір':null);
+      const from=r.виведено&&!said?(r.з_чого||[]).map(п=>coreFrom[п]).filter(Boolean).join(', '):'';
+      const left=r.виведено&&(said||from)?'<small>Люстерко вивело з</small> '+(said||e(from)):said||(r.форма?'Твій вибір':null);
       if(!left)continue;
       const ops='<div class="pair-inline">'+(coreEditor[r.поле]?action('pair-edit','Змінити',coreEditor[r.поле]):'')+action('pair-core-remove','Прибрати',r.поле)+'</div>';
       rows.push(row(left,r.виведено?'≈':'=','<small>'+e(r.назва)+'</small>'+(r.значення?'<strong>'+e(r.значення)+'</strong>':'')+ops,r.виведено?'derived':''));
