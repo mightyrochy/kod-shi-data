@@ -114,6 +114,18 @@ class ДваКроки(unittest.TestCase):
         for поле in запис.ОЦІНКИ:
             self.assertNotIn(f"### {поле} (", текст)
 
+    def test_вид_без_кадрів_загальний_і_місце_з_нього(self):
+        """Опис «drop or stud earrings» не розрізняє сусідніх видів; таблиця без кадрів пише загальний вид, і річ
+        дістає місце, а не «невідомо» (вибірка 300 двома кроками: 18 із 291 речей без місця — власні слова виду)."""
+        вид = запис.підказка_таблиці().split("### kind (", 1)[1].split("\n- ", 1)[0]
+        self.assertIn("write the general kind: necklace, necklace_choker, necklace_chain, earrings, bracelet, headwear",
+                      вид)
+        self.assertNotIn("general kind", запис.підказка().split("### kind (", 1)[1].split("\n### ", 1)[0])
+        таблиця = json.dumps({"code": {"kind": "earrings", "colour": [{"shade": "gold", "share": 1}], "material": "metal",
+                                       "metal_tone": "yellow", "shine": "high", "fastening": "none"}})
+        р = запис.записати(None, "Сережки", ("a.jpg",), двома_кроками(таблиця))
+        self.assertEqual((р["місце"], р["джерело_місця"]), ("сережки", "код"))
+
     def test_відповідь_першого_кроку_не_проза_одна_спроба_ще_й_таблиці_нема(self):
         виклики = []
         р = запис.записати("взуття", "Черевики", ("a.jpg",),

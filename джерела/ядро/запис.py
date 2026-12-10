@@ -179,6 +179,13 @@ def _картка_поля(поле, таблиця=False):
         т.append(f"unknown: {о['невідомо']}")
     if о.get("не_певний"):
         т.append(f"uncertain: {о['не_певний']}")
+    if таблиця and сп.get("загальні"):
+        # Вид дає місце речі в образі (`місця_виду`); без кадрів опис не завжди розрізняє сусідні види (сережки-гвоздики
+        # чи підвіски) — тоді загальний вид означення (`значення.загальні`), а не власне слово, з якого місця не взяти.
+        т.append("The item's place in the outfit is read from kind, so write a listed code, or uncertain between "
+                 "listed codes. When the description names only the general type and does not settle the listed kind, "
+                 "write the general kind: " + ", ".join(сп["загальні"]) + ". Your own word only for an item that none "
+                 "of the listed kinds describes.")
     if "речі" in сп:
         т.append('For a set, include a separate object for every part sold together, with its kind and slot; each '
                  'part is filled in separately afterwards.' if таблиця else
