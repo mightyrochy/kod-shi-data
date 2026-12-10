@@ -322,11 +322,10 @@ def _відповідь_таблиці():
 
 
 def _правила_невідомого():
-    стани = ВИЗНАЧЕННЯ["стани_en"]
     return ("- \"unknown\": the description and the shop's words do not say it. Where they are silent, write "
             "\"unknown\"; do not guess from the kind of item.",
-            f"- uncertain: the description is not sure, or names two or three possible values; "
-            f"{стани['uncertain'].split(': ', 1)[-1]}.")
+            '- uncertain: the description is not sure, or names two or three possible values; write {"uncertain": '
+            '[a, b]} with those values, not one value.')
 
 
 @lru_cache(maxsize=1)
@@ -924,13 +923,24 @@ def _місце_відповіді(код):
     return місце(код)
 
 
+def _без_пробілів_довкола(т):
+    поч = next((і for і, знак in enumerate(т) if not знак.isspace()), len(т))
+    кін = next((і for і in range(len(т), поч, -1) if not т[і - 1].isspace()), поч)
+    return т[поч:кін]
+
+
 def прочитати_опис(текст):
     """Відповідь першого кроку → опис чи None. Опис — проза: порожня відповідь, коротша за 40 знаків чи JSON-обʼєкт
-    замість прози — не опис (модель заповнила форму, якої в запиті нема). Огорожу коду навколо прози знято."""
-    т = (текст or "").strip()
-    if т.startswith("```"):
-        т = т.strip("`").split("\n", 1)[-1].strip() if "\n" in т else ""
-    if len(т) < 40 or т.startswith("{"):
+    замість прози — не опис (модель заповнила форму, якої в запиті нема). Огорожу коду навколо прози (рядок «```» з
+    міткою мови й «```» у кінці) знято; слів опису код не тлумачить (п.12)."""
+    т = _без_пробілів_довкола(текст if isinstance(текст, str) else "")
+    if т[:3] == "```":
+        рядок = next((і for і, знак in enumerate(т) if знак == "\n"), len(т))
+        т = т[рядок + 1:]
+        while т[-3:] == "```":
+            т = _без_пробілів_довкола(т[:-3])
+        т = _без_пробілів_довкола(т)
+    if len(т) < 40 or т[:1] == "{":
         return None
     return т
 
