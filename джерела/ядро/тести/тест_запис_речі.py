@@ -423,6 +423,66 @@ class ВкластиЗаписиТест(unittest.TestCase):
         добір = _каталог({"каталог": [dict(каталог[0], мітки_речі=запис), *каталог[1:]]})
         self.assertEqual([р["id"] for р in добір], ["ж-1@к"])
 
+    def test_річ_із_військовими_знаками_не_йде_в_каталог(self):
+        """Річ, яку запис позначив `military_insignia` чи `military_issue` у будь-якому полі, у каталог продукту не йде
+        зовсім, а цивільний камуфляж іде (ПРОДУКТ, «Каталог і розбір»; власник 10.12). Позначка — поверх причини фіду:
+        за нею річ відкидає й сторінка пошуку речей. Вхід — справжні записи чотирьох речей."""
+        from pathlib import Path
+
+        from ядро import записи_речей as З
+        from ядро.протокол import _каталог
+        тека = Path(__file__).parent
+        записи = json.loads((тека / "фікстури" / "сторож_військових_знаків-1012.json").read_text("utf-8"))["записи"]
+        купальник, сукня = "ж53-8d3a306d0070a30d0693@pitaya.ua", "ж53-165873ee0a684ff85415@pitaya.ua"
+        хустка, сумка = "ж53-5f852f5178adc8acf90f@vilni.store", "ж53-09b219c8670d6a1b30f7@theoriginals.com.ua"
+        каталог = [{"id": ід, "слот": записи[ід]["місце"], "назва": ід, "ціна": 1} for ід in записи]
+        каталог[0]["без_показу"] = "no_photo_feed_gave_none"
+        вихід = {р["id"]: р.get("без_показу") for р in З.вкласти(каталог, записи)}
+        self.assertEqual(вихід, {купальник: З.ВІЙСЬКОВІ_ЗНАКИ, сукня: None, хустка: З.ВІЙСЬКОВІ_ЗНАКИ,
+                                 сумка: З.ВІЙСЬКОВІ_ЗНАКИ})
+        із_записами = [dict(р, мітки_речі=записи[р["id"]]) for р in каталог]
+        self.assertEqual([р["id"] for р in _каталог({"каталог": із_записами})], [сукня])
+        словник = json.dumps(json.loads((тека.parent / "дані" / "мітки_речі.json").read_text("utf-8")))
+        self.assertEqual([к for к in З._ВІЙСЬКОВІ_КОДИ if '"%s"' % к not in словник], [],
+                         "код сторожа, якого нема в словнику запису")
+
+    def test_сторінка_пошуку_не_бере_речі_з_військовими_знаками(self):
+        """Сторінка пошуку речей бере всі офери фіду, а рядок готової бази з `без_показу` лишає лише без фото; рядок із
+        позначкою сторожа «військові знаки» в індекс не йде зовсім (ПРОДУКТ, «Каталог і розбір»; власник 10.12)."""
+        import contextlib
+        import gzip
+        from pathlib import Path
+        from tempfile import TemporaryDirectory
+        from unittest.mock import patch
+
+        import індекс_пошуку
+        import таблиця_каталогу
+        import фід_розбір
+        from ядро.записи_речей import ВІЙСЬКОВІ_ЗНАКИ
+
+        офери = [{"id": ід, "назва": ід, "параметри": {}, "магазин": "к", "ціна": 100, "url": "https://example.org/" + ід,
+                  "фото": ["https://example.org/%s.jpg" % ід]} for ід in ("сукня", "купальник", "без-фото")]
+        готові = [{"id": "сукня"}, {"id": "купальник", "без_показу": ВІЙСЬКОВІ_ЗНАКИ},
+                  {"id": "без-фото", "без_показу": "no_photo_feed_gave_none"}]
+
+        def розпакувати(_, тека):
+            (тека / "каталог_brief.xml").write_text("<offers/>", encoding="utf-8")
+            for ім in ("каталог_таблиця.json.gz", "каталог_службові_кадри.json.gz"):
+                with gzip.open(тека / ім, "wt", encoding="utf-8") as файл:
+                    json.dump({}, файл)
+
+        with (TemporaryDirectory() as тека,
+              patch.object(індекс_пошуку, "load_modules", lambda _: contextlib.nullcontext()),
+              patch.object(індекс_пошуку, "extract_runtime", розпакувати),
+              patch.object(фід_розбір, "офери_фіду", lambda _: офери),
+              patch.object(таблиця_каталогу, "відновити", lambda *_: {"каталог": готові}),
+              contextlib.redirect_stdout(None)):
+            збірка, вихід = Path(тека) / "index.html", Path(тека) / "catalog.json.gz"
+            збірка.write_text("", encoding="utf-8")
+            індекс_пошуку.build(збірка, вихід)
+            рядки = json.loads(gzip.decompress(вихід.read_bytes()))["rows"]
+        self.assertEqual(sorted((р[0], len(р[9])) for р in рядки), [("без-фото", 0), ("сукня", 1)])
+
     def test_місце_запису_замінює_слот_каталогу(self):
         from ядро.записи_речей import вкласти
         записи = {"ж-1@к": {"місце": "низ", "джерело_місця": "код", "код": {"kind": "trousers"}}}
