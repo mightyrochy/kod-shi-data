@@ -1,0 +1,28 @@
+{
+ "версія": 1,
+ "запит": {
+  "model": "claude-sonnet-5-5",
+  "max_tokens": 4000,
+  "messages": [
+   {
+    "role": "user",
+    "content": [
+     {
+      "type": "text",
+      "text": "{\"task\": {\"role\": \"You read the description of an outfit and list its items as data.\", \"rules\": [\"One object per item — garment, shoes, bag, accessory, jewelry — in the order of the description, with its words and hex.\", \"One item carries one thing — of two alternatives list the first; a note in brackets is not an item.\", \"Slot \\\"accessory\\\" is for an item no other slot fits.\", \"\\\"is_outfit\\\" says whether the description is an outfit: no — when in place of items it has a refusal, a question or a note.\"], \"limits\": [\"Rely only on the input: do not invent what it does not contain.\", \"The answer is one JSON object following \\\"answer_schema\\\", without explanations and without ```.\"], \"language\": \"English\", \"answer\": \"ITEM_LIST\", \"answer_schema\": {\"is_outfit\": \"yes|no\", \"items\": [{\"name\": \"<what the item is>\", \"details\": \"<its cut, length and fabric>\", \"slot\": \"top|bottom|dress|set|outerwear|shoes|bag|scarf|headwear|belt|tights|socks|jewelry|earrings|collar_necklace|necklace|brooch|bracelet|ring|glasses|gloves|watch|swimwear|underwear|accessory\", \"color_hex\": \"<#rrggbb or null>\", \"worn\": \"<true, or false when the description says the outfit goes without it>\"}]}, \"input\": [\"\\\"description\\\" — the outfit description\"]}, \"description\": \"Base layer: fitted merino turtleneck, hip-skimming length, soft oatmeal beige (#D8C8B4), fine-gauge merino wool\\n\\nMid layer: straight-cut wool-blend trousers, full length to the ankle, deep charcoal (#3A3D45), brushed wool-blend lined with soft fleece\\n\\nThermal layer: thin thermal leggings worn under the trousers, ankle length, black (#1C1C1E), stretch microfleece\\n\\nCoat: single-breasted wrap-style coat with a belt, knee-to-mid-calf length, dusty slate blue (#6F76A0), dense wool-cashmere blend with a quilted warm lining\\n\\nBoots: closed winter boots with grippy rubber soles, mid-calf height, dark graphite (#2B2B2E), waterproof leather with warm faux-shearling lining\\n\\nSocks: thick over-the-calf socks, ivory (#EDE6DA), merino wool blend\\n\\nScarf: oversized scarf, wrapped around the neck, soft heather grey-lilac (#B9B3C6), brushed wool\\n\\nGloves: lined gloves, wrist length, black (#1C1C1E), leather with wool lining\\n\\nHat: close-fitting knit beanie, covering the ears, dusty slate blue (#6F76A0), ribbed wool\\n\\nWhy this outfit works: At minus fifteen with snow, every layer is built for warmth, from the thermal leggings and merino base to the lined coat, waterproof boots and covered ears, so you arrive closed off from the cold and comfortable. The grippy soles and mid-calf boots keep your feet dry and steady on snowy, salted pavement, and the trousers sit neatly over the boot tops. The coat in dusty slate blue echoes the cool tone of your eyes, while the soft oatmeal turtleneck and lilac-grey scarf warm the face near your skin and hair. The tonal, quiet palette of charcoal, graphite and blue keeps the look polished enough for the office, and the belted coat gives a clean, defined line through the middle.\"}"
+     }
+    ]
+   }
+  ],
+  "temperature": 1
+ },
+ "відповідь": {
+  "status": 200,
+  "contentType": "application/json",
+  "headers": {
+   "x-model": "claude:sonnet"
+  },
+  "body": "{\"content\":[{\"type\":\"text\",\"text\":\"{\\\"is_outfit\\\":\\\"yes\\\",\\\"items\\\":[{\\\"name\\\":\\\"Turtleneck\\\",\\\"details\\\":\\\"fitted, hip-skimming length, fine-gauge merino wool\\\",\\\"slot\\\":\\\"top\\\",\\\"color_hex\\\":\\\"#D8C8B4\\\",\\\"worn\\\":true},{\\\"name\\\":\\\"Trousers\\\",\\\"details\\\":\\\"straight-cut, full length to the ankle, brushed wool-blend lined with soft fleece\\\",\\\"slot\\\":\\\"bottom\\\",\\\"color_hex\\\":\\\"#3A3D45\\\",\\\"worn\\\":true},{\\\"name\\\":\\\"Thermal leggings\\\",\\\"details\\\":\\\"thin, worn under the trousers, ankle length, stretch microfleece\\\",\\\"slot\\\":\\\"tights\\\",\\\"color_hex\\\":\\\"#1C1C1E\\\",\\\"worn\\\":true},{\\\"name\\\":\\\"Coat\\\",\\\"details\\\":\\\"single-breasted wrap-style with a belt, knee-to-mid-calf length, dense wool-cashmere blend with quilted warm lining\\\",\\\"slot\\\":\\\"outerwear\\\",\\\"color_hex\\\":\\\"#6F76A0\\\",\\\"worn\\\":true},{\\\"name\\\":\\\"Winter boots\\\",\\\"details\\\":\\\"closed, grippy rubber soles, mid-calf height, waterproof leather with warm faux-shearling lining\\\",\\\"slot\\\":\\\"shoes\\\",\\\"color_hex\\\":\\\"#2B2B2E\\\",\\\"worn\\\":true},{\\\"name\\\":\\\"Socks\\\",\\\"details\\\":\\\"thick over-the-calf, merino wool blend\\\",\\\"slot\\\":\\\"socks\\\",\\\"color_hex\\\":\\\"#EDE6DA\\\",\\\"worn\\\":true},{\\\"name\\\":\\\"Scarf\\\",\\\"details\\\":\\\"oversized, wrapped around the neck, brushed wool\\\",\\\"slot\\\":\\\"scarf\\\",\\\"color_hex\\\":\\\"#B9B3C6\\\",\\\"worn\\\":true},{\\\"name\\\":\\\"Gloves\\\",\\\"details\\\":\\\"lined, wrist length, leather with wool lining\\\",\\\"slot\\\":\\\"gloves\\\",\\\"color_hex\\\":\\\"#1C1C1E\\\",\\\"worn\\\":true},{\\\"name\\\":\\\"Beanie\\\",\\\"details\\\":\\\"close-fitting knit, covering the ears, ribbed wool\\\",\\\"slot\\\":\\\"headwear\\\",\\\"color_hex\\\":\\\"#6F76A0\\\",\\\"worn\\\":true}]}\"}],\"usage\":{\"input_tokens\":2382,\"output_tokens\":611},\"stop_reason\":\"end_turn\"}",
+  "секунд": 3.352
+ }
+}

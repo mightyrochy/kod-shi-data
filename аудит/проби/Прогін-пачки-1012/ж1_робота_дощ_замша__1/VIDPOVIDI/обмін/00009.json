@@ -1,0 +1,28 @@
+{
+ "версія": 1,
+ "запит": {
+  "model": "claude-sonnet-5-5",
+  "max_tokens": 4000,
+  "messages": [
+   {
+    "role": "user",
+    "content": [
+     {
+      "type": "text",
+      "text": "{\"task\": {\"role\": \"You read the description of an outfit and list its items as data.\", \"rules\": [\"One object per item — garment, shoes, bag, accessory, jewelry — in the order of the description, with its words and hex.\", \"One item carries one thing — of two alternatives list the first; a note in brackets is not an item.\", \"Slot \\\"accessory\\\" is for an item no other slot fits.\", \"\\\"is_outfit\\\" says whether the description is an outfit: no — when in place of items it has a refusal, a question or a note.\"], \"limits\": [\"Rely only on the input: do not invent what it does not contain.\", \"The answer is one JSON object following \\\"answer_schema\\\", without explanations and without ```.\"], \"language\": \"English\", \"answer\": \"ITEM_LIST\", \"answer_schema\": {\"is_outfit\": \"yes|no\", \"items\": [{\"name\": \"<what the item is>\", \"details\": \"<its cut, length and fabric>\", \"slot\": \"top|bottom|dress|set|outerwear|shoes|bag|scarf|headwear|belt|tights|socks|jewelry|earrings|collar_necklace|necklace|brooch|bracelet|ring|glasses|gloves|watch|swimwear|underwear|accessory\", \"color_hex\": \"<#rrggbb or null>\", \"worn\": \"<true, or false when the description says the outfit goes without it>\"}]}, \"input\": [\"\\\"description\\\" — the outfit description\"]}, \"description\": \"Fitted merino crew-neck sweater, hip-skimming length, deep burgundy (#6D1F2E), fine-gauge wool knit\\n\\nSilk-blend button-up blouse worn under the sweater, collar showing, hip length, ivory (#F2EBDD), matte crepe\\n\\nStraight-leg wool-blend trousers, ankle-grazing length, charcoal (#3A3D42), tightly woven twill that sheds water\\n\\nWater-repellent trench coat, knee length, belted, stone beige (#BFB19A), cotton gabardine with a rain-resistant finish\\n\\nSuede ankle boots (her own), dark taupe or similar neutral, with a suede protector spray applied before leaving\\n\\nCompact umbrella, full canopy, black (#1A1A1A), nylon\\n\\nStructured tote, medium size, closed top, dark brown (#4A3426), water-resistant coated leather\\n\\nThin wool scarf, loosely looped, warm gray (#8C8A87), soft wool\\n\\nWhy this outfit works: The trousers are cut to graze the ankle so the hems stay clear of puddles, which protects both the wool and the suede boots. The trench and umbrella keep her dry on the walk, while the layered blouse and merino sweater give warmth for a cool winter day and a polished office look. The charcoal, burgundy and ivory palette is calm and professional, and it sits comfortably with the neutral boots and the beige coat. A closed, coated tote keeps her belongings dry, so she arrives composed and ready for work.\"}"
+     }
+    ]
+   }
+  ],
+  "temperature": 1
+ },
+ "відповідь": {
+  "status": 200,
+  "contentType": "application/json",
+  "headers": {
+   "x-model": "claude:sonnet"
+  },
+  "body": "{\"content\":[{\"type\":\"text\",\"text\":\"{\\\"is_outfit\\\":\\\"yes\\\",\\\"items\\\":[{\\\"name\\\":\\\"Crew-neck sweater\\\",\\\"details\\\":\\\"Fitted, hip-skimming length, fine-gauge merino wool knit\\\",\\\"slot\\\":\\\"top\\\",\\\"color_hex\\\":\\\"#6D1F2E\\\",\\\"worn\\\":true},{\\\"name\\\":\\\"Button-up blouse\\\",\\\"details\\\":\\\"Silk-blend, hip length, matte crepe, worn under the sweater with collar showing\\\",\\\"slot\\\":\\\"top\\\",\\\"color_hex\\\":\\\"#F2EBDD\\\",\\\"worn\\\":true},{\\\"name\\\":\\\"Trousers\\\",\\\"details\\\":\\\"Straight-leg, ankle-grazing length, wool-blend, tightly woven water-shedding twill\\\",\\\"slot\\\":\\\"bottom\\\",\\\"color_hex\\\":\\\"#3A3D42\\\",\\\"worn\\\":true},{\\\"name\\\":\\\"Trench coat\\\",\\\"details\\\":\\\"Water-repellent, knee length, belted, cotton gabardine with rain-resistant finish\\\",\\\"slot\\\":\\\"outerwear\\\",\\\"color_hex\\\":\\\"#BFB19A\\\",\\\"worn\\\":true},{\\\"name\\\":\\\"Ankle boots\\\",\\\"details\\\":\\\"Suede, dark taupe, treated with suede protector spray\\\",\\\"slot\\\":\\\"shoes\\\",\\\"color_hex\\\":null,\\\"worn\\\":true},{\\\"name\\\":\\\"Umbrella\\\",\\\"details\\\":\\\"Compact, full canopy, nylon\\\",\\\"slot\\\":\\\"accessory\\\",\\\"color_hex\\\":\\\"#1A1A1A\\\",\\\"worn\\\":true},{\\\"name\\\":\\\"Tote bag\\\",\\\"details\\\":\\\"Structured, medium size, closed top, water-resistant coated leather\\\",\\\"slot\\\":\\\"bag\\\",\\\"color_hex\\\":\\\"#4A3426\\\",\\\"worn\\\":true},{\\\"name\\\":\\\"Scarf\\\",\\\"details\\\":\\\"Thin, loosely looped, soft wool\\\",\\\"slot\\\":\\\"scarf\\\",\\\"color_hex\\\":\\\"#8C8A87\\\",\\\"worn\\\":true}]}\"}],\"usage\":{\"input_tokens\":2196,\"output_tokens\":529},\"stop_reason\":\"end_turn\"}",
+  "секунд": 2.994
+ }
+}
