@@ -70,9 +70,11 @@ def _сезон_взуття(річ, д):
         if носок or пʼята:
             return (ТАК, None) if носок and просить(річ, д, "toe_shape", "open") else (НЕ, "item_failed_weather_of_day")
         причина = придатність.причина(річ, д.погода)
-        if причина == "shoes_warmth_unknown" or not річ.код:
+        if причина == "shoes_not_warm":
+            return НЕ, "shoes_not_warm"
+        if причина or not річ.код:
             return МОВЧИТЬ, "shoes_warmth_unknown"
-        return (НЕ, причина) if причина else (ТАК, None)
+        return ТАК, None
 
     утеплення = придатність.ступені_утеплення(річ)
     if утеплення == ("warm",):
