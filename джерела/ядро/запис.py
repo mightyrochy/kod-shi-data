@@ -547,8 +547,8 @@ def розібрати(текст, місце):
     запис = {"місце": місце, "код": код, "повний_запис": True, "крамниця": крамниця, "крамниця_каже": каже,
              "опис": опис if isinstance(опис, str) and опис and not опис.isspace() else НЕВІДОМО, "збої": збої}
     # Причина «невідомо»/«none» — слово моделі про те, що вона дивилась і не знайшла: поле без значення без неї — пропуск.
-    причини = {п: р.strip() for п, р in (сире.get("why") if isinstance(сире.get("why"), dict) else {}).items()
-               if п in код and isinstance(р, str) and р.strip()}
+    причини = {п: р for п, р in (сире.get("why") if isinstance(сире.get("why"), dict) else {}).items()
+               if п in код and isinstance(р, str) and р and not р.isspace()}
     if причини:
         запис["причини"] = причини
     return запис
