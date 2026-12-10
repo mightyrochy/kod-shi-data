@@ -219,6 +219,51 @@ class Н4(unittest.TestCase):
         д = під_день.День(бажання=tuple(("wishes", з, None) for з in с.сказала["бажання"].значення))
         self.assertEqual({ід for ід, р in речі.items() if під_день.бажана(р, д)}, {"сережки срібні", "кулон срібний"})
 
+    def test_дія_застосунку_без_питання_й_помічниці(self):
+        """17752, 17753 (наряд #5651): у прогоні пачки 10.12 на Sonnet (ж1_палітра_й_образи_з_розмови) кожна з чотирьох
+        реплік на прохання дії застосунку («Покажи мою палітру», «Покажи мої збережені образи», «Відкрий останній»)
+        кінчалась «що за вихід?», а хід «Покажи мої збережені образи» мав `need app`: помічниця, якої ніхто не питав,
+        казала «збережених образів нема» поруч із карткою «Збережені образи — 2». Тепер договір розмови каже: хід, де
+        вона лише просить дію застосунку з інструментів, — `need none` (дія відповідає їй сама), а репліка лише каже, що
+        робить застосунок, як його кнопка, без питання (Е2-усе-з-розмови п.7). Запит кожного ходу ядро складає на тих
+        самих репліках і екрані; відповідь Sonnet за підпискою на нього — та сама дія, що й ДО, `need none`, без «?»."""
+        import hashlib
+
+        import conversation_tools
+
+        # Відповіді Sonnet за підпискою на запити цієї гілки (`аудит/проби/sonnet-підписка-дія-1012/`).
+        обмін = json.loads((Path(__file__).with_name("фікстури") / "розмова_ж1_палітра_й_образи-sonnet-1012.json")
+                           .read_text(encoding="utf-8"))
+        дії = []
+        for хід in обмін["ходи"]:
+            with self.subTest(запис=хід["запис"]):
+                репліки = [{"хто": "вона" if р["who"] == "her" else "стилістка", "текст": р["text"]}
+                           for р in хід["conversation"]]
+                г = ч1.хід({"репліки": репліки, "ситуація": None, "дата": "2026-12-10", "модель": None,
+                            "інструменти": conversation_tools.для_ядра(хід["екран"])})
+                запит = json.loads(next(г).модель["messages"][0]["content"])
+                self.assertEqual(hashlib.sha256(json.dumps(запит, ensure_ascii=False, sort_keys=True).encode())
+                                 .hexdigest(), хід["sha256_запиту_гілки_ключі_за_абеткою"])
+                правила = запит["task"]["rules"]
+                self.assertTrue(any(п.startswith("need is what the app does after your reply: none — you answered "
+                                                 "yourself, she only talked, or she only asks for an app action from "
+                                                 "tools (the action answers her);") for п in правила))
+                self.assertTrue(any(п.startswith("When her latest message only asks for an app action, reply only "
+                                                 "says what the app does, as its button would, with no question and "
+                                                 "no invitation.") for п in правила))
+                try:
+                    г.send({"текст": хід["відповідь"]})
+                except StopIteration as кінець:
+                    _, збій, частини = кінець.value
+                self.assertIsNone(збій)
+                self.assertEqual(частини["need"], "none")
+                self.assertNotIn("?", частини["reply"])
+                дії.append(частини["tool"])
+        self.assertEqual(дії, [{"name": "set_palette", "args": {}},
+                               {"name": "set_palette", "args": {"gamut": "приглушені", "base": "stylist"}},
+                               {"name": "looks", "args": {}},
+                               {"name": "looks", "args": {"id": "стенд-збережений-2#0"}}])
+
     def test_ожеледиця_її_словом_поверхня_лід(self):
         """ФАКТИ-ДНЯ п.9 (наряд Суд-наново, тема 10): ризик ожеледиці — факт лише з поверхні Ситуації, а поверхня
         не мала значення для льоду, і «ожеледиця» лишалась тільки в описі дня. Тепер `surface` має код `ice`: договір
