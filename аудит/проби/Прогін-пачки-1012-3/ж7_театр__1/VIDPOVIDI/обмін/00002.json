@@ -1,0 +1,2523 @@
+{
+ "версія": 1,
+ "запит": {
+  "model": "claude-sonnet-5-5",
+  "max_tokens": 4000,
+  "messages": [
+   {
+    "role": "user",
+    "content": [
+     {
+      "type": "text",
+      "text": "{\"task\":{\"role\":\"You are the stylist of the app talking with a woman about the day she is dressing for. In one answer you reply to her and record, as codes, what she said about that day. Record only what she said or what follows from her words.\",\"rules\":[\"Return one JSON object that conforms to the JSON Schema in answer_schema.\",\"reply is your message to her, shown in the chat word for word: natural literary Ukrainian in Ukrainian Cyrillic letters, speaking to her as «ти» (ти, тебе, тобі, твій; хочеш; наказ однини: розкажи, дай); brand and shop names as she wrote them; one to three short sentences. It never says a code, a field name or a number of a scale.\",\"reply says the same as what you record in this answer: in plain words what you understood from her latest message, or your answer to her question. When she takes something back, reply says it is taken back. No promise or forecast about the looks, items or colours: the app puts the looks together later. Never ask her what suits her face, her habits or her taste in general, her faith or a religious service.\",\"Her message may be dictated by voice or written loosely: no punctuation, fillers, slang, dialect or surzhyk, irony, times and numbers in words, a correction in mid-sentence. What she corrects herself to replaces what she corrected; irony is not a wish.\",\"In facts, answer every field. Use null when her latest message neither adds nor changes that fact. For a new or changed fact, give its value and words: the numbers of her words it comes from, as numbered in words of her messages in conversation (numbers run on through all her messages). Only her words have numbers; the app shows her the words you name.\",\"A fact she says directly has no derived. A fact you understand from her words without her naming it — the formality of the outing from what kind of outing it is, the movement from how she gets there — has derived: true and the words you understood it from. Never guess from the month, the date or what is usual.\",\"formality is the code of one step of formality_ladder, found by one rule for every outing, in this order. (1) A written requirement — a dress code on the invitation, a written rule of the place — gives the step whose clothes it asks for. (2) Otherwise, the step whose standard holds at this outing. (3) One step up when her look there is judged on behalf of more than herself (a job interview, she presents, gives a toast, is the hostess or the one celebrated) — never above formal. (4) One step up or down only when she says so. Never a reason for a step: the part of the day, the event's name, how important it is to her, who will be there. Give formality with derived: true as soon as her words or the occasion she chose on the card (situation_so_far, source hand) say what kind of outing it is, and without derived when she names the level herself; from the card alone, with from_card: true instead of words. While situation_so_far has an occasion and no formality, give formality even when her latest message does not change it or there is no message from her.\",\"An hour becomes part_of_day. Degrees she names and her words about how warm or cold it feels go in weather_band. words name the words she said it with; keep the temperature she named in the English story. A number becomes walk_min or duration_h only when her words say minutes or hours of walking or of the event; a number without a unit is never minutes or hours.\",\"weather_band is null when she gives neither a temperature nor words about how warm or cold it feels. Record precipitation when her words establish it. Never assume weather from the month.\",\"stages lists the parts of her day in order, one per place or time she names (a ceremony outdoors, then a restaurant — two stages). Leave stages out when this message does not change them; when it does, give the whole list. When her latest message replaces an occasion, return the new occasion and only its stages.\",\"refusals is the whole list of her limits in force: give it only when her latest message adds, changes or takes back a limit, and then list every limit still in force with its words; [] when she takes them all back. A heel limit with a height («heel at most 5 cm») is kind feature, value heels with max_cm, not a refusal of heels. A dress rule of the place or the ceremony that she has to keep («no bare knees», «no trousers», «arms covered») is a limit, not only a wish: put what it rules out in refusals — the zone that must stay covered, the items it does not allow — and what it asks her to wear in wishes. A record in refusals, wishes or named_items matches only the items that have every code it gives: give only the fields her words name, kind only when she names the kind of item (shoes is one kind — closed pumps and flats — not all footwear); her general word for several kinds (jewellery, earrings) is the code of their place in kind. Her words about the look as a whole that no field of item_record names (warm, closed, comfortable, modest) are not a record: story carries them. fit is how much room there is between an item and her body (tight, loose, oversized): give it only when she says how the item should sit.\",\"situation_so_far is what is recorded now: each field with its value, her words (quote) and its source — her_words (she said it), derived (you understood it from her words), hand (she chose it herself on the card; stronger than her older words), photo. A newer word about the same field is stronger. A null in facts leaves what is recorded unchanged. removed_by_hand lists fields she removed on the card: record them again only from her latest message.\",\"A thing she names: hers is yes when she speaks of it as a given of her day — she states what she will wear, what she has or what she has already chosen; no when she asks for it — wants it, looks for it or asks you to pick it; left out only when her words tell neither. Never turn her request into her own thing, nor her own thing into a wish. reply calls the thing as you record it — hers or the one she asks for — so she can correct it. name_words and shop_words are her words naming the item and its shop, when she names them.\",\"story is her day in English for the stylist who puts the looks together: one short sentence for each thing she said about the day — what kind of day, what she wants and does not want, what matters to her (not slippery, by taxi, wants to look put-together) — true to her words, nothing added and nothing lost. Each sentence has about: the key of the one field it describes (a key of facts, or refusals, stages, wishes, named_items) or other when no field takes it, and words: her words it renders. Give the whole list after this message whenever anything about her day changes; leave story out otherwise.\",\"need is what the app does after your reply: none — you answered yourself, she only talked, or she only asks for an app action from tools (the action answers her); case — she told about her day; build — she asks to put the looks together now; item — she asks the stylist about a particular item, hers or one to buy; look — she asks the stylist to judge a look on her photo; app — she asks how the app works. question is her question in her words when need is item, look or app. For item advice, keep question in her words. If she asks to search the shop catalogue, call find_item with the exact codes of what she asked for.\",\"Always answer app_action. If her latest message asks for an app action listed in tools, use intent requested, words: her words of her latest message asking for that action, and one tool from tools. Otherwise use intent not_requested with no words or tool. A description of her day goes in facts, including what she says about the weather. reply never says the action is done. When looks_on_screen is given she sees these looks now: her words that change an item of a look she sees (replace it, a warmer one, a dress instead of the trousers) request the tool change_look on that item and nothing of them in facts or refusals — they are about this look, not her day.\",\"When her latest message only asks for an app action, reply only says what the app does, as its button would, with no question and no invitation. Otherwise, when the day recorded after this message has neither an occasion nor a place, reply ends with one short question what the outing is; else reply may end with one soft invitation about one thing from still_unknown that would help the looks, saying she may skip it; never about something recorded.\",\"photos are the ids of the photos in her latest message: the app describes the items on them itself; record only what her words say about them.\",\"Use the code for the stated Celsius band and give the numbers of her words that state it: deep_frost: below -8 C; frost: -8 to below 2 C; cold: 2 to below 10 C; cool: 10 to below 18 C; mild: 18 to below 22 C; warm: 22 to below 26 C; hot: 26 C and above.\"],\"answer_schema\":{\"type\":\"object\",\"properties\":{\"reply\":{\"type\":\"string\",\"minLength\":1,\"maxLength\":1200,\"description\":\"Your Ukrainian message to her\"},\"need\":{\"type\":\"string\",\"enum\":[\"none\",\"app\",\"look\",\"item\",\"case\",\"build\"]},\"question\":{\"type\":\"string\"},\"facts\":{\"type\":\"object\",\"properties\":{\"occasion\":{\"type\":[\"object\",\"null\"],\"properties\":{\"value\":{\"type\":\"string\",\"enum\":[\"everyday\",\"work\",\"date\",\"celebration\",\"wedding_guest\",\"mourning\",\"formal_event\",\"walk\",\"theatre\",\"job_interview\",\"sport\",\"home\",\"travel\",\"church\",\"school\",\"museum\"]},\"words\":{\"type\":\"array\",\"items\":{\"type\":\"integer\",\"minimum\":1},\"minItems\":1,\"description\":\"Numbers of her words this comes from (her numbered words in conversation)\"},\"derived\":{\"type\":\"boolean\"}},\"required\":[\"value\",\"words\"],\"additionalProperties\":false},\"role\":{\"type\":[\"object\",\"null\"],\"properties\":{\"value\":{\"type\":\"string\",\"enum\":[\"guest\",\"close_family\",\"main_person\",\"host\",\"candidate\",\"speaker\",\"worker\",\"mourner_close\",\"acquaintance\"]},\"words\":{\"type\":\"array\",\"items\":{\"type\":\"integer\",\"minimum\":1},\"minItems\":1,\"description\":\"Numbers of her words this comes from (her numbered words in conversation)\"},\"derived\":{\"type\":\"boolean\"}},\"required\":[\"value\",\"words\"],\"additionalProperties\":false},\"month\":{\"type\":[\"object\",\"null\"],\"properties\":{\"value\":{\"type\":\"string\",\"enum\":[\"january\",\"february\",\"march\",\"april\",\"may\",\"june\",\"july\",\"august\",\"september\",\"october\",\"november\",\"december\"]},\"words\":{\"type\":\"array\",\"items\":{\"type\":\"integer\",\"minimum\":1},\"minItems\":1,\"description\":\"Numbers of her words this comes from (her numbered words in conversation)\"},\"derived\":{\"type\":\"boolean\"}},\"required\":[\"value\",\"words\"],\"additionalProperties\":false},\"weekday\":{\"type\":[\"object\",\"null\"],\"properties\":{\"value\":{\"type\":\"string\",\"enum\":[\"monday\",\"tuesday\",\"wednesday\",\"thursday\",\"friday\",\"saturday\",\"sunday\",\"today\",\"tomorrow\"]},\"words\":{\"type\":\"array\",\"items\":{\"type\":\"integer\",\"minimum\":1},\"minItems\":1,\"description\":\"Numbers of her words this comes from (her numbered words in conversation)\"},\"derived\":{\"type\":\"boolean\"}},\"required\":[\"value\",\"words\"],\"additionalProperties\":false},\"weather_band\":{\"type\":[\"object\",\"null\"],\"properties\":{\"value\":{\"type\":\"string\",\"enum\":[\"deep_frost\",\"frost\",\"cold\",\"cool\",\"mild\",\"warm\",\"hot\"]},\"words\":{\"type\":\"array\",\"items\":{\"type\":\"integer\",\"minimum\":1},\"minItems\":1,\"description\":\"Numbers of her words this comes from (her numbered words in conversation)\"},\"derived\":{\"type\":\"boolean\"}},\"required\":[\"value\",\"words\"],\"additionalProperties\":false},\"precipitation\":{\"type\":[\"object\",\"null\"],\"properties\":{\"value\":{\"type\":\"string\",\"enum\":[\"none\",\"possible_rain\",\"rain\",\"sleet\",\"downpour\",\"snow\"]},\"words\":{\"type\":\"array\",\"items\":{\"type\":\"integer\",\"minimum\":1},\"minItems\":1,\"description\":\"Numbers of her words this comes from (her numbered words in conversation)\"},\"derived\":{\"type\":\"boolean\"}},\"required\":[\"value\",\"words\"],\"additionalProperties\":false},\"formality\":{\"type\":[\"object\",\"null\"],\"properties\":{\"value\":{\"type\":\"string\",\"enum\":[\"home\",\"everyday\",\"neat\",\"smart\",\"formal\",\"very_smart\",\"ceremonial\"]},\"words\":{\"type\":\"array\",\"items\":{\"type\":\"integer\",\"minimum\":1},\"minItems\":1,\"description\":\"Numbers of her words this comes from (her numbered words in conversation)\"},\"derived\":{\"type\":\"boolean\"},\"from_card\":{\"type\":\"boolean\",\"const\":true,\"description\":\"true when you understood it from the occasion she chose on the card (situation_so_far, source hand), not from her words; then no words\"}},\"required\":[\"value\"],\"additionalProperties\":false},\"dress_code\":{\"type\":[\"object\",\"null\"],\"properties\":{\"value\":{\"type\":\"string\",\"enum\":[\"casual\",\"smart_casual\",\"dressy_casual\",\"business_casual\",\"semi_formal\",\"festive\",\"business_formal\",\"cocktail\",\"black_tie_optional\",\"black_tie\",\"creative_black_tie\",\"white_tie\"]},\"words\":{\"type\":\"array\",\"items\":{\"type\":\"integer\",\"minimum\":1},\"minItems\":1,\"description\":\"Numbers of her words this comes from (her numbered words in conversation)\"},\"derived\":{\"type\":\"boolean\"}},\"required\":[\"value\",\"words\"],\"additionalProperties\":false},\"movement\":{\"type\":[\"object\",\"null\"],\"properties\":{\"value\":{\"type\":\"string\",\"enum\":[\"sit\",\"stand\",\"walk\",\"walk_a_lot\",\"dance\",\"kneel\",\"sport\"]},\"words\":{\"type\":\"array\",\"items\":{\"type\":\"integer\",\"minimum\":1},\"minItems\":1,\"description\":\"Numbers of her words this comes from (her numbered words in conversation)\"},\"derived\":{\"type\":\"boolean\"}},\"required\":[\"value\",\"words\"],\"additionalProperties\":false},\"surface\":{\"type\":[\"object\",\"null\"],\"properties\":{\"value\":{\"type\":\"string\",\"enum\":[\"cobblestones\",\"asphalt\",\"parquet\",\"carpet\",\"grass\",\"stairs\",\"ice\"]},\"words\":{\"type\":\"array\",\"items\":{\"type\":\"integer\",\"minimum\":1},\"minItems\":1,\"description\":\"Numbers of her words this comes from (her numbered words in conversation)\"},\"derived\":{\"type\":\"boolean\"}},\"required\":[\"value\",\"words\"],\"additionalProperties\":false},\"duration_h\":{\"type\":[\"object\",\"null\"],\"properties\":{\"value\":{\"type\":\"number\",\"minimum\":0},\"words\":{\"type\":\"array\",\"items\":{\"type\":\"integer\",\"minimum\":1},\"minItems\":1,\"description\":\"Numbers of her words this comes from (her numbered words in conversation)\"},\"derived\":{\"type\":\"boolean\"}},\"required\":[\"value\",\"words\"],\"additionalProperties\":false},\"walk_min\":{\"type\":[\"object\",\"null\"],\"properties\":{\"value\":{\"type\":\"number\",\"minimum\":0},\"words\":{\"type\":\"array\",\"items\":{\"type\":\"integer\",\"minimum\":1},\"minItems\":1,\"description\":\"Numbers of her words this comes from (her numbered words in conversation)\"},\"derived\":{\"type\":\"boolean\"}},\"required\":[\"value\",\"words\"],\"additionalProperties\":false},\"goal\":{\"type\":[\"object\",\"null\"],\"properties\":{\"value\":{\"type\":\"string\",\"enum\":[\"flatter\",\"conceal\",\"express\"]},\"words\":{\"type\":\"array\",\"items\":{\"type\":\"integer\",\"minimum\":1},\"minItems\":1,\"description\":\"Numbers of her words this comes from (her numbered words in conversation)\"},\"derived\":{\"type\":\"boolean\"}},\"required\":[\"value\",\"words\"],\"additionalProperties\":false},\"goal_extra\":{\"type\":[\"object\",\"null\"],\"properties\":{\"value\":{\"type\":\"array\",\"items\":{\"type\":\"string\",\"enum\":[\"taller\",\"comfort\",\"strict\"]},\"minItems\":1},\"words\":{\"type\":\"array\",\"items\":{\"type\":\"integer\",\"minimum\":1},\"minItems\":1,\"description\":\"Numbers of her words this comes from (her numbered words in conversation)\"},\"derived\":{\"type\":\"boolean\"}},\"required\":[\"value\",\"words\"],\"additionalProperties\":false},\"goal_zones\":{\"type\":[\"object\",\"null\"],\"properties\":{\"value\":{\"type\":\"array\",\"items\":{\"type\":\"string\",\"enum\":[\"belly\",\"hips\",\"bust\",\"arms\",\"legs\",\"shoulders\",\"neckline\",\"back\"]},\"minItems\":1},\"words\":{\"type\":\"array\",\"items\":{\"type\":\"integer\",\"minimum\":1},\"minItems\":1,\"description\":\"Numbers of her words this comes from (her numbered words in conversation)\"},\"derived\":{\"type\":\"boolean\"}},\"required\":[\"value\",\"words\"],\"additionalProperties\":false},\"palette\":{\"type\":[\"object\",\"null\"],\"properties\":{\"value\":{\"type\":\"string\",\"enum\":[\"neutrals_plus_accent\",\"tonal\",\"analogous\",\"muted_complementary\",\"triad\",\"color_block\"]},\"words\":{\"type\":\"array\",\"items\":{\"type\":\"integer\",\"minimum\":1},\"minItems\":1,\"description\":\"Numbers of her words this comes from (her numbered words in conversation)\"},\"derived\":{\"type\":\"boolean\"}},\"required\":[\"value\",\"words\"],\"additionalProperties\":false},\"intent\":{\"type\":[\"object\",\"null\"],\"properties\":{\"value\":{\"type\":\"string\",\"enum\":[\"conventional\",\"fashion_forward\",\"editorial\",\"statement\",\"comfort_first\",\"context_optimal\"]},\"words\":{\"type\":\"array\",\"items\":{\"type\":\"integer\",\"minimum\":1},\"minItems\":1,\"description\":\"Numbers of her words this comes from (her numbered words in conversation)\"},\"derived\":{\"type\":\"boolean\"}},\"required\":[\"value\",\"words\"],\"additionalProperties\":false}},\"required\":[\"occasion\",\"role\",\"month\",\"weekday\",\"weather_band\",\"precipitation\",\"formality\",\"dress_code\",\"movement\",\"surface\",\"duration_h\",\"walk_min\",\"goal\",\"goal_extra\",\"goal_zones\",\"palette\",\"intent\"],\"additionalProperties\":false},\"stages\":{\"type\":\"array\",\"items\":{\"type\":\"object\",\"properties\":{\"place\":{\"type\":\"string\",\"enum\":[\"home\",\"park\",\"walk\",\"playground\",\"cafe\",\"bar\",\"restaurant_casual\",\"restaurant_upscale\",\"fine_dining\",\"club\",\"house_party\",\"festive_dinner\",\"office\",\"office_corporate\",\"office_creative\",\"job_interview\",\"conference\",\"presentation\",\"theatre\",\"opera_premiere\",\"museum\",\"vernissage\",\"school_parents_meeting\",\"hospital_visit\",\"long_transit\",\"flight\",\"sport\",\"church_service\",\"wedding\",\"funeral\"]},\"outdoors\":{\"type\":\"boolean\"},\"part_of_day\":{\"type\":\"string\",\"enum\":[\"morning\",\"day\",\"evening\",\"night\"]},\"words\":{\"type\":\"array\",\"items\":{\"type\":\"integer\",\"minimum\":1},\"minItems\":1,\"description\":\"Numbers of her words this comes from (her numbered words in conversation)\"}},\"required\":[\"words\"],\"additionalProperties\":false},\"minItems\":1},\"refusals\":{\"type\":\"array\",\"items\":{\"oneOf\":[{\"type\":\"object\",\"properties\":{\"kind\":{\"const\":\"item\"},\"record\":{\"$ref\":\"#/$defs/item_record\"},\"words\":{\"type\":\"array\",\"items\":{\"type\":\"integer\",\"minimum\":1},\"minItems\":1,\"description\":\"Numbers of her words this comes from (her numbered words in conversation)\"}},\"required\":[\"kind\",\"record\",\"words\"],\"additionalProperties\":false},{\"type\":\"object\",\"properties\":{\"kind\":{\"const\":\"color_name\"},\"value\":{\"type\":\"string\",\"enum\":[\"black\",\"white\",\"grey\",\"graphite\",\"beige\",\"cream\",\"milky\",\"sand\",\"taupe\",\"camel\",\"latte\",\"cocoa\",\"brown\",\"chocolate\",\"red\",\"burgundy\",\"cherry\",\"raspberry\",\"brick\",\"terracotta\",\"ginger\",\"coral\",\"orange\",\"peach\",\"yellow\",\"lemon\",\"mustard\",\"golden\",\"khaki\",\"olive\",\"green\",\"pine_green\",\"mint\",\"turquoise\",\"petrol\",\"light_blue\",\"denim_blue\",\"blue\",\"navy\",\"lilac\",\"purple\",\"plum\",\"magenta\",\"fuchsia\",\"pink\",\"rose\",\"powder_pink\",\"silvery\",\"pearly\",\"creamy\",\"mocha\",\"cappuccino\",\"powder\",\"soft_pink\",\"emerald\",\"electric_blue\"]},\"words\":{\"type\":\"array\",\"items\":{\"type\":\"integer\",\"minimum\":1},\"minItems\":1,\"description\":\"Numbers of her words this comes from (her numbered words in conversation)\"}},\"required\":[\"kind\",\"value\",\"words\"],\"additionalProperties\":false},{\"type\":\"object\",\"properties\":{\"kind\":{\"const\":\"zone\"},\"value\":{\"type\":\"string\",\"enum\":[\"neckline\",\"back\",\"arms\",\"shoulders\",\"legs\",\"belly\"]},\"words\":{\"type\":\"array\",\"items\":{\"type\":\"integer\",\"minimum\":1},\"minItems\":1,\"description\":\"Numbers of her words this comes from (her numbered words in conversation)\"}},\"required\":[\"kind\",\"value\",\"words\"],\"additionalProperties\":false},{\"type\":\"object\",\"properties\":{\"kind\":{\"const\":\"feature\"},\"value\":{\"const\":\"heels\"},\"words\":{\"type\":\"array\",\"items\":{\"type\":\"integer\",\"minimum\":1},\"minItems\":1,\"description\":\"Numbers of her words this comes from (her numbered words in conversation)\"},\"max_cm\":{\"type\":\"number\",\"exclusiveMinimum\":0,\"maximum\":30}},\"required\":[\"kind\",\"value\",\"words\"],\"additionalProperties\":false},{\"type\":\"object\",\"properties\":{\"kind\":{\"const\":\"feature\"},\"value\":{\"type\":\"string\",\"enum\":[\"large_print\"]},\"words\":{\"type\":\"array\",\"items\":{\"type\":\"integer\",\"minimum\":1},\"minItems\":1,\"description\":\"Numbers of her words this comes from (her numbered words in conversation)\"}},\"required\":[\"kind\",\"value\",\"words\"],\"additionalProperties\":false}]},\"minItems\":0},\"wishes\":{\"type\":\"array\",\"items\":{\"type\":\"object\",\"properties\":{\"record\":{\"$ref\":\"#/$defs/item_record\"},\"words\":{\"type\":\"array\",\"items\":{\"type\":\"integer\",\"minimum\":1},\"minItems\":1,\"description\":\"Numbers of her words this comes from (her numbered words in conversation)\"}},\"required\":[\"record\",\"words\"],\"additionalProperties\":false},\"minItems\":0},\"named_items\":{\"type\":\"array\",\"items\":{\"type\":\"object\",\"properties\":{\"record\":{\"$ref\":\"#/$defs/item_record\"},\"name_words\":{\"type\":\"array\",\"items\":{\"type\":\"integer\",\"minimum\":1},\"minItems\":1,\"description\":\"Numbers of her words this comes from (her numbered words in conversation)\"},\"shop_words\":{\"type\":\"array\",\"items\":{\"type\":\"integer\",\"minimum\":1},\"minItems\":1,\"description\":\"Numbers of her words this comes from (her numbered words in conversation)\"},\"colour\":{\"type\":\"string\",\"enum\":[\"black\",\"white\",\"grey\",\"graphite\",\"beige\",\"cream\",\"milky\",\"sand\",\"taupe\",\"camel\",\"latte\",\"cocoa\",\"brown\",\"chocolate\",\"red\",\"burgundy\",\"cherry\",\"raspberry\",\"brick\",\"terracotta\",\"ginger\",\"coral\",\"orange\",\"peach\",\"yellow\",\"lemon\",\"mustard\",\"golden\",\"khaki\",\"olive\",\"green\",\"pine_green\",\"mint\",\"turquoise\",\"petrol\",\"light_blue\",\"denim_blue\",\"blue\",\"navy\",\"lilac\",\"purple\",\"plum\",\"magenta\",\"fuchsia\",\"pink\",\"rose\",\"powder_pink\",\"silvery\",\"pearly\",\"creamy\",\"mocha\",\"cappuccino\",\"powder\",\"soft_pink\",\"emerald\",\"electric_blue\"]},\"hers\":{\"type\":\"string\",\"enum\":[\"yes\",\"no\"]},\"words\":{\"type\":\"array\",\"items\":{\"type\":\"integer\",\"minimum\":1},\"minItems\":1,\"description\":\"Numbers of her words this comes from (her numbered words in conversation)\"}},\"required\":[\"words\"],\"additionalProperties\":false},\"minItems\":0},\"story\":{\"type\":\"array\",\"items\":{\"type\":\"object\",\"properties\":{\"text\":{\"type\":\"string\",\"minLength\":1,\"maxLength\":400,\"description\":\"One short English sentence\"},\"about\":{\"type\":\"string\",\"enum\":[\"occasion\",\"role\",\"month\",\"weekday\",\"weather_band\",\"precipitation\",\"formality\",\"dress_code\",\"movement\",\"surface\",\"duration_h\",\"walk_min\",\"goal\",\"goal_extra\",\"goal_zones\",\"palette\",\"intent\",\"refusals\",\"stages\",\"wishes\",\"named_items\",\"other\"]},\"words\":{\"type\":\"array\",\"items\":{\"type\":\"integer\",\"minimum\":1},\"minItems\":1,\"description\":\"Numbers of her words this comes from (her numbered words in conversation)\"}},\"required\":[\"text\",\"about\",\"words\"],\"additionalProperties\":false},\"minItems\":0},\"app_action\":{\"oneOf\":[{\"type\":\"object\",\"properties\":{\"intent\":{\"const\":\"not_requested\"}},\"required\":[\"intent\"],\"additionalProperties\":false},{\"type\":\"object\",\"properties\":{\"intent\":{\"const\":\"requested\"},\"words\":{\"type\":\"array\",\"items\":{\"type\":\"integer\",\"minimum\":1},\"minItems\":1,\"description\":\"Numbers of her words asking for this action, from her latest message\"},\"tool\":{\"oneOf\":[{\"type\":\"object\",\"properties\":{\"name\":{\"const\":\"save_scenario\"},\"args\":{\"type\":\"object\",\"additionalProperties\":false,\"properties\":{\"as_new\":{\"type\":\"boolean\",\"description\":\"true — a new one; else updates the open one\"}}}},\"required\":[\"name\"],\"additionalProperties\":false},{\"type\":\"object\",\"properties\":{\"name\":{\"const\":\"list_scenarios\"},\"args\":{\"type\":\"object\",\"additionalProperties\":false,\"properties\":{}}},\"required\":[\"name\"],\"additionalProperties\":false},{\"type\":\"object\",\"properties\":{\"name\":{\"const\":\"open_scenario\"},\"args\":{\"type\":\"object\",\"additionalProperties\":false,\"required\":[\"id\"],\"properties\":{\"id\":{\"type\":\"string\",\"minLength\":1,\"description\":\"from saved_cases\"}}}},\"required\":[\"name\",\"args\"],\"additionalProperties\":false},{\"type\":\"object\",\"properties\":{\"name\":{\"const\":\"delete_scenario\"},\"args\":{\"type\":\"object\",\"additionalProperties\":false,\"required\":[\"id\"],\"properties\":{\"id\":{\"type\":\"string\",\"minLength\":1,\"description\":\"from saved_cases\"}}}},\"required\":[\"name\",\"args\"],\"additionalProperties\":false},{\"type\":\"object\",\"properties\":{\"name\":{\"const\":\"new_scenario\"},\"args\":{\"type\":\"object\",\"additionalProperties\":false,\"properties\":{}}},\"required\":[\"name\"],\"additionalProperties\":false},{\"type\":\"object\",\"properties\":{\"name\":{\"const\":\"switch_profile\"},\"args\":{\"type\":\"object\",\"additionalProperties\":false,\"required\":[\"id\"],\"properties\":{\"id\":{\"type\":\"string\",\"minLength\":1,\"description\":\"from profiles\"}}}},\"required\":[\"name\",\"args\"],\"additionalProperties\":false},{\"type\":\"object\",\"properties\":{\"name\":{\"const\":\"confirm_case\"},\"args\":{\"type\":\"object\",\"additionalProperties\":false,\"properties\":{}}},\"required\":[\"name\"],\"additionalProperties\":false},{\"type\":\"object\",\"properties\":{\"name\":{\"const\":\"find_item\"},\"args\":{\"type\":\"object\",\"additionalProperties\":false,\"required\":[\"item_type\"],\"properties\":{\"item_type\":{\"type\":\"string\",\"enum\":[\"ankle_boots\",\"backpack\",\"bag\",\"balaclava\",\"bangle\",\"baseball_cap\",\"beads\",\"beanie\",\"belt\",\"belt_bag\",\"beret\",\"blouse\",\"bodysuit\",\"boots\",\"brooch\",\"bucket_hat\",\"cap\",\"cape\",\"cardigan\",\"chain\",\"chain_belt\",\"chelsea\",\"clogs\",\"clutch\",\"coat\",\"collar\",\"cord\",\"corset_belt\",\"cuff_earring\",\"detachable_collar\",\"dress\",\"drops\",\"flat_cap\",\"flip_flops\",\"fur_coat\",\"glasses\",\"gloves\",\"hair_clip\",\"hair_comb\",\"hair_tie\",\"hairband\",\"hairpin\",\"hat\",\"headband\",\"heeled_ankle_boots\",\"heeled_sandals\",\"hoodie\",\"hoops\",\"jacket\",\"jeans\",\"jumpsuit\",\"kerchief\",\"kimono\",\"lace_ups\",\"leggings\",\"loafers\",\"longsleeve\",\"moccasins\",\"mules\",\"outer_jacket\",\"over_knee_boots\",\"pendant\",\"plimsolls\",\"pocket_square\",\"polo\",\"puffer\",\"pullover\",\"pumps\",\"ring\",\"sandals\",\"scarf\",\"set\",\"sheath\",\"sheepskin_coat\",\"shirt\",\"shoes\",\"shorts\",\"skirt\",\"sneakers\",\"snood\",\"socks\",\"studs\",\"suit\",\"sweatshirt\",\"swimsuit\",\"t_shirt\",\"tie\",\"tie_belt\",\"tights\",\"top\",\"trench\",\"triangle_scarf\",\"trousers\",\"turban\",\"turtleneck\",\"uggs\",\"underwear\",\"vest\",\"watch\",\"wrap_scarf\"],\"description\":\"Garment or accessory kind or a specific nickname from the record.\"},\"colour\":{\"type\":\"string\",\"enum\":[\"achromatic\",\"black\",\"blackish_blue\",\"blackish_green\",\"blackish_purple\",\"blackish_red\",\"blue\",\"blue_green\",\"bluish_black\",\"bluish_gray\",\"bluish_white\",\"brilliant_blue\",\"brilliant_bluish_green\",\"brilliant_green\",\"brilliant_greenish_blue\",\"brilliant_greenish_yellow\",\"brilliant_orange\",\"brilliant_orange_yellow\",\"brilliant_purple\",\"brilliant_purplish_blue\",\"brilliant_purplish_pink\",\"brilliant_violet\",\"brilliant_yellow\",\"brilliant_yellow_green\",\"brilliant_yellowish_green\",\"brown\",\"brownish_black\",\"brownish_gray\",\"brownish_orange\",\"brownish_pink\",\"dark_blue\",\"dark_bluish_gray\",\"dark_bluish_green\",\"dark_brown\",\"dark_gray\",\"dark_grayish_blue\",\"dark_grayish_brown\",\"dark_grayish_green\",\"dark_grayish_olive\",\"dark_grayish_olive_green\",\"dark_grayish_purple\",\"dark_grayish_red\",\"dark_grayish_reddish_brown\",\"dark_grayish_yellow\",\"dark_grayish_yellowish_brown\",\"dark_green\",\"dark_greenish_blue\",\"dark_greenish_gray\",\"dark_greenish_yellow\",\"dark_olive\",\"dark_olive_brown\",\"dark_olive_green\",\"dark_orange_yellow\",\"dark_pink\",\"dark_purple\",\"dark_purplish_blue\",\"dark_purplish_gray\",\"dark_purplish_pink\",\"dark_purplish_red\",\"dark_red\",\"dark_reddish_brown\",\"dark_reddish_gray\",\"dark_reddish_orange\",\"dark_reddish_purple\",\"dark_violet\",\"dark_yellow\",\"dark_yellowish_brown\",\"dark_yellowish_green\",\"dark_yellowish_pink\",\"deep_blue\",\"deep_bluish_green\",\"deep_brown\",\"deep_green\",\"deep_greenish_blue\",\"deep_greenish_yellow\",\"deep_olive_green\",\"deep_orange\",\"deep_orange_yellow\",\"deep_pink\",\"deep_purple\",\"deep_purplish_blue\",\"deep_purplish_pink\",\"deep_purplish_red\",\"deep_red\",\"deep_reddish_brown\",\"deep_reddish_orange\",\"deep_reddish_purple\",\"deep_violet\",\"deep_yellow\",\"deep_yellow_green\",\"deep_yellowish_brown\",\"deep_yellowish_green\",\"deep_yellowish_pink\",\"grayish_blue\",\"grayish_brown\",\"grayish_green\",\"grayish_greenish_yellow\",\"grayish_olive\",\"grayish_olive_green\",\"grayish_pink\",\"grayish_purple\",\"grayish_purplish_blue\",\"grayish_purplish_pink\",\"grayish_purplish_red\",\"grayish_red\",\"grayish_reddish_brown\",\"grayish_reddish_orange\",\"grayish_reddish_purple\",\"grayish_violet\",\"grayish_yellow\",\"grayish_yellow_green\",\"grayish_yellowish_brown\",\"grayish_yellowish_pink\",\"green\",\"greenish_black\",\"greenish_gray\",\"greenish_white\",\"light_blue\",\"light_bluish_gray\",\"light_bluish_green\",\"light_brown\",\"light_brownish_gray\",\"light_gray\",\"light_grayish_brown\",\"light_grayish_olive\",\"light_grayish_purplish_red\",\"light_grayish_red\",\"light_grayish_reddish_brown\",\"light_grayish_yellowish_brown\",\"light_green\",\"light_greenish_blue\",\"light_greenish_gray\",\"light_greenish_yellow\",\"light_olive\",\"light_olive_brown\",\"light_olive_gray\",\"light_orange\",\"light_orange_yellow\",\"light_pink\",\"light_purple\",\"light_purplish_blue\",\"light_purplish_gray\",\"light_purplish_pink\",\"light_reddish_brown\",\"light_reddish_purple\",\"light_violet\",\"light_yellow\",\"light_yellow_green\",\"light_yellowish_brown\",\"light_yellowish_green\",\"light_yellowish_pink\",\"medium_gray\",\"moderate_blue\",\"moderate_bluish_green\",\"moderate_brown\",\"moderate_green\",\"moderate_greenish_blue\",\"moderate_greenish_yellow\",\"moderate_olive\",\"moderate_olive_brown\",\"moderate_olive_green\",\"moderate_orange\",\"moderate_orange_yellow\",\"moderate_pink\",\"moderate_purple\",\"moderate_purplish_blue\",\"moderate_purplish_pink\",\"moderate_purplish_red\",\"moderate_red\",\"moderate_reddish_brown\",\"moderate_reddish_orange\",\"moderate_reddish_purple\",\"moderate_violet\",\"moderate_yellow\",\"moderate_yellow_green\",\"moderate_yellowish_brown\",\"moderate_yellowish_green\",\"moderate_yellowish_pink\",\"olive\",\"olive_black\",\"olive_gray\",\"orange\",\"pale_blue\",\"pale_green\",\"pale_greenish_yellow\",\"pale_orange_yellow\",\"pale_pink\",\"pale_purple\",\"pale_purplish_blue\",\"pale_purplish_pink\",\"pale_reddish_purple\",\"pale_violet\",\"pale_yellow\",\"pale_yellow_green\",\"pale_yellowish_pink\",\"pink\",\"pinkish_gray\",\"pinkish_white\",\"purplish_black\",\"purplish_gray\",\"purplish_white\",\"red\",\"reddish_black\",\"reddish_gray\",\"strong_blue\",\"strong_bluish_green\",\"strong_brown\",\"strong_green\",\"strong_greenish_blue\",\"strong_greenish_yellow\",\"strong_olive_green\",\"strong_orange\",\"strong_orange_yellow\",\"strong_pink\",\"strong_purple\",\"strong_purplish_blue\",\"strong_purplish_pink\",\"strong_purplish_red\",\"strong_red\",\"strong_reddish_brown\",\"strong_reddish_orange\",\"strong_reddish_purple\",\"strong_violet\",\"strong_yellow\",\"strong_yellow_green\",\"strong_yellowish_brown\",\"strong_yellowish_green\",\"strong_yellowish_pink\",\"very_dark_bluish_green\",\"very_dark_green\",\"very_dark_greenish_blue\",\"very_dark_purple\",\"very_dark_purplish_red\",\"very_dark_red\",\"very_dark_reddish_purple\",\"very_dark_yellowish_green\",\"very_deep_purple\",\"very_deep_purplish_red\",\"very_deep_red\",\"very_deep_reddish_purple\",\"very_deep_yellowish_green\",\"very_light_blue\",\"very_light_bluish_green\",\"very_light_green\",\"very_light_greenish_blue\",\"very_light_purple\",\"very_light_purplish_blue\",\"very_light_violet\",\"very_light_yellowish_green\",\"very_pale_blue\",\"very_pale_green\",\"very_pale_purple\",\"very_pale_purplish_blue\",\"very_pale_violet\",\"violet\",\"vivid_blue\",\"vivid_bluish_green\",\"vivid_green\",\"vivid_greenish_blue\",\"vivid_greenish_yellow\",\"vivid_orange\",\"vivid_orange_yellow\",\"vivid_pink\",\"vivid_purple\",\"vivid_purplish_blue\",\"vivid_purplish_red\",\"vivid_red\",\"vivid_reddish_orange\",\"vivid_reddish_purple\",\"vivid_violet\",\"vivid_yellow\",\"vivid_yellow_green\",\"vivid_yellowish_green\",\"vivid_yellowish_pink\",\"white\",\"yellow\",\"yellow_green\",\"yellowish_gray\",\"yellowish_white\"],\"description\":\"Main colour: a colour family or a precise shade code from the record.\"},\"length\":{\"type\":\"string\",\"enum\":[\"underbust\",\"waist\",\"high_hip\",\"hip\",\"mid_thigh\",\"above_knee\",\"knee\",\"below_knee\",\"mid_calf\",\"low_calf\",\"ankle\",\"foot\",\"floor\"],\"description\":\"Hem landmark on the body, for example mid_thigh for mini or mid_calf for midi.\"},\"cut\":{\"type\":\"string\",\"enum\":[\"straight\",\"fitted\",\"a_line\",\"flared\",\"full\",\"cocoon\",\"tapered\",\"mermaid\"],\"description\":\"Shape of the garment.\"},\"pattern\":{\"type\":\"string\",\"enum\":[\"none\",\"stripes\",\"check\",\"polka_dot\",\"floral\",\"botanical\",\"animal_skin\",\"animals\",\"geometric\",\"abstract\",\"ornament\",\"camouflage\",\"military_issue\",\"monogram\",\"lettering\",\"hearts\",\"stars\",\"bow\",\"figurative\",\"ukrainian_ethno\"],\"description\":\"Motif in the fabric, or none if she expressly asks for a solid item.\"},\"texture\":{\"type\":\"string\",\"enum\":[\"smooth\",\"ribbed\",\"short_pile\",\"fluffy\",\"looped\",\"textured\",\"quilted\",\"grained\",\"embossed\",\"distressed\"],\"description\":\"Surface relief of the material.\"},\"shine\":{\"type\":\"string\",\"enum\":[\"matte\",\"silky\",\"glossy\",\"mirror\",\"sparkly\"],\"description\":\"Reflection of light; for sequins use trim=sequins.\"},\"trim\":{\"type\":\"string\",\"enum\":[\"none\",\"embroidery\",\"lace\",\"applique\",\"sequins\",\"beads\",\"rhinestones\",\"pearls\",\"studs\",\"fringe\",\"tassels\",\"feathers\",\"fur_trim\",\"bow\",\"flower\",\"ribbon\",\"piping\",\"topstitching\",\"logo\",\"military_insignia\",\"chain\",\"buttons\"],\"description\":\"Added embellishment. Sequins are sequins; rhinestones and other shine are different.\"},\"material\":{\"type\":\"string\",\"enum\":[\"textile\",\"leather\",\"faux_leather\",\"fur\",\"faux_fur\",\"shearling\",\"rubber\",\"plastic\",\"metal\",\"glass\",\"stone\",\"pearls\",\"organic\",\"straw\",\"suede\",\"nubuck\",\"patent_leather\"],\"description\":\"Main material.\"},\"fabric_type\":{\"type\":\"string\",\"enum\":[\"plain\",\"denim\",\"satin\",\"chiffon\",\"crepe\",\"organza\",\"tulle\",\"tweed\",\"boucle\",\"corduroy\",\"velvet\",\"velour\",\"fleece\",\"french_terry\",\"jersey_fine\",\"coating_wool\",\"raincoat_fabric\",\"jacquard\",\"suiting\",\"shirting\",\"flannel\",\"canvas\",\"softshell\",\"membrane\",\"oxford\"],\"description\":\"Specific kind of fabric.\"}}}},\"required\":[\"name\",\"args\"],\"additionalProperties\":false},{\"type\":\"object\",\"properties\":{\"name\":{\"const\":\"set_palette\"},\"args\":{\"type\":\"object\",\"additionalProperties\":false,\"properties\":{\"gamut\":{\"type\":\"string\",\"minLength\":1,\"description\":\"from palette_options\"},\"base\":{\"type\":\"string\",\"minLength\":1,\"description\":\"from palette_options\"},\"prepare_base\":{\"type\":\"boolean\",\"const\":true,\"description\":\"If she asks for a base and no base IDs are listed, send true without base. Include gamut if she also picked a gamut. The app will list base IDs for the same turn.\"}}}},\"required\":[\"name\"],\"additionalProperties\":false},{\"type\":\"object\",\"properties\":{\"name\":{\"const\":\"looks\"},\"args\":{\"type\":\"object\",\"additionalProperties\":false,\"properties\":{\"id\":{\"type\":\"string\",\"minLength\":1,\"description\":\"from saved_looks\"}}}},\"required\":[\"name\"],\"additionalProperties\":false},{\"type\":\"object\",\"properties\":{\"name\":{\"const\":\"change_look\"},\"args\":{\"type\":\"object\",\"additionalProperties\":false,\"required\":[\"item\",\"wish\"],\"properties\":{\"item\":{\"type\":\"string\",\"minLength\":1,\"description\":\"from looks_on_screen: the item she wants changed (front look unless she names another)\"},\"wish\":{\"type\":\"string\",\"minLength\":1,\"maxLength\":300,\"description\":\"her exact words asking for the change\"},\"action\":{\"type\":\"string\",\"enum\":[\"replace\",\"remove\"],\"description\":\"remove means take the item out with no new item; omit or use replace for a swap\"},\"slot\":{\"type\":\"string\",\"enum\":[\"top\",\"bottom\",\"dress\",\"set\",\"outerwear\",\"shoes\",\"bag\",\"scarf\",\"headwear\",\"belt\",\"tights\",\"socks\",\"jewelry\",\"earrings\",\"collar_necklace\",\"necklace\",\"brooch\",\"bracelet\",\"ring\",\"glasses\",\"gloves\",\"watch\",\"swimwear\",\"underwear\",\"accessory\"],\"description\":\"kind of the new item only when she asks to swap to a different kind\"}}}},\"required\":[\"name\",\"args\"],\"additionalProperties\":false}]}},\"required\":[\"intent\",\"words\",\"tool\"],\"additionalProperties\":false}]}},\"required\":[\"reply\",\"facts\",\"app_action\"],\"additionalProperties\":false,\"$defs\":{\"item_record\":{\"type\":\"object\",\"properties\":{\"kind\":{\"type\":\"array\",\"items\":{\"type\":\"string\",\"enum\":[\"t_shirt\",\"top\",\"blouse\",\"shirt\",\"pullover\",\"bodysuit\",\"trousers\",\"shorts\",\"skirt\",\"dress\",\"jumpsuit\",\"set\",\"jacket\",\"cardigan\",\"vest\",\"coat\",\"outer_jacket\",\"cape\",\"kimono\",\"shoes\",\"loafers\",\"moccasins\",\"lace_ups\",\"sneakers\",\"plimsolls\",\"sandals\",\"mules\",\"clogs\",\"flip_flops\",\"ankle_boots\",\"boots\",\"bag\",\"clutch\",\"backpack\",\"belt_bag\",\"beanie\",\"beret\",\"hat\",\"bucket_hat\",\"cap\",\"headband\",\"turban\",\"balaclava\",\"scarf\",\"kerchief\",\"triangle_scarf\",\"snood\",\"tie\",\"detachable_collar\",\"belt\",\"chain_belt\",\"corset_belt\",\"tie_belt\",\"studs\",\"hoops\",\"drops\",\"cuff_earring\",\"chain\",\"pendant\",\"beads\",\"collar\",\"bangle\",\"cord\",\"ring\",\"brooch\",\"hair_clip\",\"hairband\",\"hair_tie\",\"hairpin\",\"hair_comb\",\"gloves\",\"tights\",\"socks\",\"glasses\",\"watch\",\"swimsuit\",\"underwear\",\"pocket_square\",\"bottom\",\"outerwear\",\"headwear\",\"earrings\",\"necklace\",\"bracelet\",\"hair\",\"jewelry\"]},\"minItems\":1,\"description\":\"Item kinds. Her general word for several kinds is the code of their place, which stands for all of them: bottom — trousers, shorts, skirt; outerwear — jacket, cardigan, vest, coat, outer_jacket, cape, kimono; headwear — beanie, beret, hat, bucket_hat, cap, headband, turban, balaclava; earrings — studs, hoops, drops, cuff_earring; necklace — chain, pendant, beads, collar; bracelet — chain, beads, bangle, cord; hair — hair_clip, hairband, hair_tie, hairpin, hair_comb; jewelry — earrings, necklace, bracelet, ring, brooch, hair.\"},\"nickname\":{\"type\":\"array\",\"items\":{\"type\":\"string\",\"enum\":[\"suit\",\"jeans\",\"leggings\",\"longsleeve\",\"polo\",\"hoodie\",\"sweatshirt\",\"turtleneck\",\"sheath\",\"trench\",\"puffer\",\"fur_coat\",\"sheepskin_coat\",\"over_knee_boots\",\"chelsea\",\"uggs\",\"heeled_ankle_boots\",\"heeled_sandals\",\"pumps\",\"wrap_scarf\",\"baseball_cap\",\"flat_cap\"]},\"minItems\":1},\"material\":{\"type\":\"array\",\"items\":{\"type\":\"string\",\"enum\":[\"textile\",\"leather\",\"faux_leather\",\"fur\",\"faux_fur\",\"shearling\",\"rubber\",\"plastic\",\"metal\",\"glass\",\"stone\",\"pearls\",\"organic\",\"straw\",\"suede\",\"nubuck\",\"patent_leather\"]},\"minItems\":1},\"fiber\":{\"type\":\"array\",\"items\":{\"type\":\"string\",\"enum\":[\"cotton\",\"linen\",\"wool\",\"cashmere\",\"alpaca\",\"mohair\",\"angora\",\"silk\",\"viscose\",\"modal\",\"lyocell\",\"cupro\",\"acetate\",\"polyester\",\"polyamide\",\"acrylic\",\"elastane\",\"metallic_yarn\"]},\"minItems\":1},\"fabric_type\":{\"type\":\"array\",\"items\":{\"type\":\"string\",\"enum\":[\"plain\",\"denim\",\"satin\",\"chiffon\",\"crepe\",\"organza\",\"tulle\",\"tweed\",\"boucle\",\"corduroy\",\"velvet\",\"velour\",\"fleece\",\"french_terry\",\"jersey_fine\",\"coating_wool\",\"raincoat_fabric\",\"jacquard\",\"suiting\",\"shirting\",\"flannel\",\"canvas\",\"softshell\",\"membrane\",\"oxford\"]},\"minItems\":1},\"surface\":{\"type\":\"array\",\"items\":{\"type\":\"string\",\"enum\":[\"smooth\",\"ribbed\",\"short_pile\",\"fluffy\",\"looped\",\"textured\",\"quilted\",\"grained\",\"embossed\",\"distressed\"]},\"minItems\":1},\"shine\":{\"type\":\"array\",\"items\":{\"type\":\"string\",\"enum\":[\"matte\",\"silky\",\"glossy\",\"mirror\",\"sparkly\"]},\"minItems\":1},\"sheerness\":{\"type\":\"array\",\"items\":{\"type\":\"string\",\"enum\":[\"opaque\",\"semi_sheer\",\"sheer\"]},\"minItems\":1},\"print\":{\"type\":\"array\",\"items\":{\"type\":\"string\",\"enum\":[\"stripes\",\"check\",\"polka_dot\",\"floral\",\"botanical\",\"animal_skin\",\"animals\",\"geometric\",\"abstract\",\"ornament\",\"camouflage\",\"military_issue\",\"monogram\",\"lettering\",\"hearts\",\"stars\",\"bow\",\"figurative\",\"ukrainian_ethno\"]},\"minItems\":1},\"length\":{\"type\":\"array\",\"items\":{\"type\":\"string\",\"enum\":[\"underbust\",\"waist\",\"high_hip\",\"hip\",\"mid_thigh\",\"above_knee\",\"knee\",\"below_knee\",\"mid_calf\",\"low_calf\",\"ankle\",\"foot\",\"floor\"]},\"minItems\":1},\"sleeve_length\":{\"type\":\"array\",\"items\":{\"type\":\"string\",\"enum\":[\"straps\",\"sleeveless\",\"shoulder\",\"above_elbow\",\"elbow\",\"below_elbow\",\"wrist\",\"hand\"]},\"minItems\":1},\"fit\":{\"type\":\"array\",\"items\":{\"type\":\"string\",\"enum\":[\"tight\",\"regular\",\"relaxed\",\"oversized\"]},\"minItems\":1},\"shoe_height\":{\"type\":\"array\",\"items\":{\"type\":\"string\",\"enum\":[\"mid_thigh\",\"above_knee\",\"knee\",\"below_knee\",\"mid_calf\",\"low_calf\",\"ankle\",\"foot\"]},\"minItems\":1},\"heel_shape\":{\"type\":\"array\",\"items\":{\"type\":\"string\",\"enum\":[\"none\",\"stiletto\",\"kitten\",\"block\",\"cone\",\"flared\",\"wedge\",\"sculpted\"]},\"minItems\":1},\"toe_shape\":{\"type\":\"array\",\"items\":{\"type\":\"string\",\"enum\":[\"round\",\"almond\",\"pointed\",\"square\",\"open\"]},\"minItems\":1},\"metal_tone\":{\"type\":\"array\",\"items\":{\"type\":\"string\",\"enum\":[\"none\",\"yellow\",\"white\",\"rose\",\"copper\",\"black\",\"mixed\"]},\"minItems\":1}},\"required\":[],\"additionalProperties\":false}}}},\"formality_ladder\":[{\"step\":\"home\",\"branches\":[{\"clothes\":\"loungewear, athleisure, sportswear\",\"standard\":\"only her own: nobody outside her household sees her, or the activity sets its own\",\"e.g.\":\"at home, a workout, yoga, sport\"}]},{\"step\":\"everyday\",\"branches\":[{\"clothes\":\"jeans, a T-shirt and sneakers; neat casual, dark denim\",\"standard\":\"the street's: out among strangers, nobody she is with sets a standard\",\"e.g.\":\"everyday errands, shopping, a walk, a walk in the park, a walk with her child, the playground, coffee with a friend at a cafe, a day of travel, a flight, a long transit\"}]},{\"step\":\"neat\",\"branches\":[{\"branch\":\"business\",\"clothes\":\"a blouse, a shirt or a refined knit with trousers or a skirt, a textured jacket or a cardigan, loafers, ballet flats or ankle boots\",\"standard\":\"the usual one of her workplace or of the colleagues she joins as one of them\",\"e.g.\":\"a work day at the office, a conference, a school parents' meeting\"},{\"branch\":\"social\",\"clothes\":\"a day dress, a refined knit with a skirt or trousers, a textured jacket, neat flats or ankle boots\",\"standard\":\"the usual one of the place or the people she joins for her own leisure as one of them\",\"e.g.\":\"a date at a restaurant, a theatre or a concert, a museum, a friend's birthday party, a house party\"}]},{\"step\":\"smart\",\"branches\":[{\"branch\":\"business\",\"clothes\":\"a jacket with trousers or a skirt, a blouse or a shirt, loafers or pumps; a sheath dress with a jacket\",\"standard\":\"her workplace's, one step up because her look is judged there or she represents others\",\"e.g.\":\"a job interview, a presentation, leading talks\"},{\"branch\":\"social\",\"clothes\":\"a cocktail dress, heeled shoes\",\"standard\":\"the hosts' when they mark an occasion with a reception and she is a guest\",\"e.g.\":\"a jubilee banquet, a holiday party in a restaurant hall\"}]},{\"step\":\"formal\",\"branches\":[{\"branch\":\"business\",\"clothes\":\"a business suit — a jacket with trousers or a skirt of one fabric — with a blouse, pumps\",\"standard\":\"a strict dress code her workplace keeps\",\"e.g.\":\"a workplace with a strict dress code\"},{\"branch\":\"social\",\"clothes\":\"a formal dress of a noble fabric, heeled shoes\",\"standard\":\"protocol that the hosts or the place keep\",\"e.g.\":\"a reception with protocol\"}]},{\"step\":\"very_smart\",\"branches\":[{\"branch\":\"social\",\"clothes\":\"an evening gown\",\"standard\":\"only a written requirement for evening dress\"}]},{\"step\":\"ceremonial\",\"branches\":[{\"branch\":\"social\",\"clothes\":\"a full-length evening gown with long gloves\",\"standard\":\"only the strictest written requirement\"}]}],\"tools\":[\"- save_scenario: saves this case. args: as_new — true — a new one; else updates the open one\",\"- list_scenarios: lists her saved cases.\",\"- open_scenario: opens a saved case (unsaved is lost). args: id — from saved_cases\",\"- delete_scenario: only asks: shows a card with a delete button; only her tap on it deletes, a repeated call asks again. args: id — from saved_cases\",\"- new_scenario: starts an empty case (unsaved is lost).\",\"- switch_profile: opens a profile and its conversation. args: id — from profiles\",\"- confirm_case: marks her passport confirmed; when she says it is right.\",\"- find_item: finds and assesses shop items matching all requested codes; use trim=sequins for sequins; when she asks to find an item in the catalogue. args: item_type; colour; length; cut; pattern; texture; shine; trim; material; fabric_type\",\"- set_palette: shows her palette; sets picks. args: gamut, base — from palette_options; prepare_base — If she asks for a base and no base IDs are listed, send true without base. Include gamut if she also picked a gamut. The app will list base IDs for the same turn.\",\"- looks: lists her saved looks; with id opens one. args: id — from saved_looks\",\"- change_look: replaces or removes one item of a look on her screen; the rest of that look and other looks stay; when she asks to change, swap, replace or remove an item in a look she sees. Use remove for taking it off without a substitute (e.g. «прибери шарф»). Changes about her day are case facts.. args: item — from looks_on_screen: the item she wants changed (front look unless she names another); wish — her exact words asking for the change; action; slot\"],\"profiles\":[{\"id\":\"пф-3-1\",\"name\":\"Проба РВ-6\",\"open\":true}],\"palette_options\":[{\"id\":\"приглушені\",\"part\":\"gamut\",\"chosen\":false},{\"id\":\"середні\",\"part\":\"gamut\",\"chosen\":false},{\"id\":\"насичені\",\"part\":\"gamut\",\"chosen\":false},{\"id\":\"stylist\",\"part\":\"gamut\",\"chosen\":true}],\"situation_so_far\":{\"facts\":{}},\"still_unknown\":[\"occasion\",\"weather\",\"movement\",\"goal\"],\"conversation\":[{\"who\":\"her\",\"text\":\"вечір у театрі, вистава о 19:00\",\"words\":\"1=вечір 2=у 3=театрі, 4=вистава 5=о 6=19:00\"}]}"
+     }
+    ]
+   }
+  ],
+  "temperature": 0,
+  "response_format": {
+   "type": "json_schema",
+   "json_schema": {
+    "name": "situation_v1",
+    "strict": true,
+    "schema": {
+     "type": "object",
+     "properties": {
+      "reply": {
+       "type": "string",
+       "minLength": 1,
+       "maxLength": 1200,
+       "description": "Your Ukrainian message to her"
+      },
+      "need": {
+       "type": "string",
+       "enum": [
+        "none",
+        "app",
+        "look",
+        "item",
+        "case",
+        "build"
+       ]
+      },
+      "question": {
+       "type": "string"
+      },
+      "facts": {
+       "type": "object",
+       "properties": {
+        "occasion": {
+         "type": [
+          "object",
+          "null"
+         ],
+         "properties": {
+          "value": {
+           "type": "string",
+           "enum": [
+            "everyday",
+            "work",
+            "date",
+            "celebration",
+            "wedding_guest",
+            "mourning",
+            "formal_event",
+            "walk",
+            "theatre",
+            "job_interview",
+            "sport",
+            "home",
+            "travel",
+            "church",
+            "school",
+            "museum"
+           ]
+          },
+          "words": {
+           "type": "array",
+           "items": {
+            "type": "integer",
+            "minimum": 1
+           },
+           "minItems": 1,
+           "description": "Numbers of her words this comes from (her numbered words in conversation)"
+          },
+          "derived": {
+           "type": "boolean"
+          }
+         },
+         "required": [
+          "value",
+          "words"
+         ],
+         "additionalProperties": false
+        },
+        "role": {
+         "type": [
+          "object",
+          "null"
+         ],
+         "properties": {
+          "value": {
+           "type": "string",
+           "enum": [
+            "guest",
+            "close_family",
+            "main_person",
+            "host",
+            "candidate",
+            "speaker",
+            "worker",
+            "mourner_close",
+            "acquaintance"
+           ]
+          },
+          "words": {
+           "type": "array",
+           "items": {
+            "type": "integer",
+            "minimum": 1
+           },
+           "minItems": 1,
+           "description": "Numbers of her words this comes from (her numbered words in conversation)"
+          },
+          "derived": {
+           "type": "boolean"
+          }
+         },
+         "required": [
+          "value",
+          "words"
+         ],
+         "additionalProperties": false
+        },
+        "month": {
+         "type": [
+          "object",
+          "null"
+         ],
+         "properties": {
+          "value": {
+           "type": "string",
+           "enum": [
+            "january",
+            "february",
+            "march",
+            "april",
+            "may",
+            "june",
+            "july",
+            "august",
+            "september",
+            "october",
+            "november",
+            "december"
+           ]
+          },
+          "words": {
+           "type": "array",
+           "items": {
+            "type": "integer",
+            "minimum": 1
+           },
+           "minItems": 1,
+           "description": "Numbers of her words this comes from (her numbered words in conversation)"
+          },
+          "derived": {
+           "type": "boolean"
+          }
+         },
+         "required": [
+          "value",
+          "words"
+         ],
+         "additionalProperties": false
+        },
+        "weekday": {
+         "type": [
+          "object",
+          "null"
+         ],
+         "properties": {
+          "value": {
+           "type": "string",
+           "enum": [
+            "monday",
+            "tuesday",
+            "wednesday",
+            "thursday",
+            "friday",
+            "saturday",
+            "sunday",
+            "today",
+            "tomorrow"
+           ]
+          },
+          "words": {
+           "type": "array",
+           "items": {
+            "type": "integer",
+            "minimum": 1
+           },
+           "minItems": 1,
+           "description": "Numbers of her words this comes from (her numbered words in conversation)"
+          },
+          "derived": {
+           "type": "boolean"
+          }
+         },
+         "required": [
+          "value",
+          "words"
+         ],
+         "additionalProperties": false
+        },
+        "weather_band": {
+         "type": [
+          "object",
+          "null"
+         ],
+         "properties": {
+          "value": {
+           "type": "string",
+           "enum": [
+            "deep_frost",
+            "frost",
+            "cold",
+            "cool",
+            "mild",
+            "warm",
+            "hot"
+           ]
+          },
+          "words": {
+           "type": "array",
+           "items": {
+            "type": "integer",
+            "minimum": 1
+           },
+           "minItems": 1,
+           "description": "Numbers of her words this comes from (her numbered words in conversation)"
+          },
+          "derived": {
+           "type": "boolean"
+          }
+         },
+         "required": [
+          "value",
+          "words"
+         ],
+         "additionalProperties": false
+        },
+        "precipitation": {
+         "type": [
+          "object",
+          "null"
+         ],
+         "properties": {
+          "value": {
+           "type": "string",
+           "enum": [
+            "none",
+            "possible_rain",
+            "rain",
+            "sleet",
+            "downpour",
+            "snow"
+           ]
+          },
+          "words": {
+           "type": "array",
+           "items": {
+            "type": "integer",
+            "minimum": 1
+           },
+           "minItems": 1,
+           "description": "Numbers of her words this comes from (her numbered words in conversation)"
+          },
+          "derived": {
+           "type": "boolean"
+          }
+         },
+         "required": [
+          "value",
+          "words"
+         ],
+         "additionalProperties": false
+        },
+        "formality": {
+         "type": [
+          "object",
+          "null"
+         ],
+         "properties": {
+          "value": {
+           "type": "string",
+           "enum": [
+            "home",
+            "everyday",
+            "neat",
+            "smart",
+            "formal",
+            "very_smart",
+            "ceremonial"
+           ]
+          },
+          "words": {
+           "type": "array",
+           "items": {
+            "type": "integer",
+            "minimum": 1
+           },
+           "minItems": 1,
+           "description": "Numbers of her words this comes from (her numbered words in conversation)"
+          },
+          "derived": {
+           "type": "boolean"
+          },
+          "from_card": {
+           "type": "boolean",
+           "const": true,
+           "description": "true when you understood it from the occasion she chose on the card (situation_so_far, source hand), not from her words; then no words"
+          }
+         },
+         "required": [
+          "value"
+         ],
+         "additionalProperties": false
+        },
+        "dress_code": {
+         "type": [
+          "object",
+          "null"
+         ],
+         "properties": {
+          "value": {
+           "type": "string",
+           "enum": [
+            "casual",
+            "smart_casual",
+            "dressy_casual",
+            "business_casual",
+            "semi_formal",
+            "festive",
+            "business_formal",
+            "cocktail",
+            "black_tie_optional",
+            "black_tie",
+            "creative_black_tie",
+            "white_tie"
+           ]
+          },
+          "words": {
+           "type": "array",
+           "items": {
+            "type": "integer",
+            "minimum": 1
+           },
+           "minItems": 1,
+           "description": "Numbers of her words this comes from (her numbered words in conversation)"
+          },
+          "derived": {
+           "type": "boolean"
+          }
+         },
+         "required": [
+          "value",
+          "words"
+         ],
+         "additionalProperties": false
+        },
+        "movement": {
+         "type": [
+          "object",
+          "null"
+         ],
+         "properties": {
+          "value": {
+           "type": "string",
+           "enum": [
+            "sit",
+            "stand",
+            "walk",
+            "walk_a_lot",
+            "dance",
+            "kneel",
+            "sport"
+           ]
+          },
+          "words": {
+           "type": "array",
+           "items": {
+            "type": "integer",
+            "minimum": 1
+           },
+           "minItems": 1,
+           "description": "Numbers of her words this comes from (her numbered words in conversation)"
+          },
+          "derived": {
+           "type": "boolean"
+          }
+         },
+         "required": [
+          "value",
+          "words"
+         ],
+         "additionalProperties": false
+        },
+        "surface": {
+         "type": [
+          "object",
+          "null"
+         ],
+         "properties": {
+          "value": {
+           "type": "string",
+           "enum": [
+            "cobblestones",
+            "asphalt",
+            "parquet",
+            "carpet",
+            "grass",
+            "stairs",
+            "ice"
+           ]
+          },
+          "words": {
+           "type": "array",
+           "items": {
+            "type": "integer",
+            "minimum": 1
+           },
+           "minItems": 1,
+           "description": "Numbers of her words this comes from (her numbered words in conversation)"
+          },
+          "derived": {
+           "type": "boolean"
+          }
+         },
+         "required": [
+          "value",
+          "words"
+         ],
+         "additionalProperties": false
+        },
+        "duration_h": {
+         "type": [
+          "object",
+          "null"
+         ],
+         "properties": {
+          "value": {
+           "type": "number",
+           "minimum": 0
+          },
+          "words": {
+           "type": "array",
+           "items": {
+            "type": "integer",
+            "minimum": 1
+           },
+           "minItems": 1,
+           "description": "Numbers of her words this comes from (her numbered words in conversation)"
+          },
+          "derived": {
+           "type": "boolean"
+          }
+         },
+         "required": [
+          "value",
+          "words"
+         ],
+         "additionalProperties": false
+        },
+        "walk_min": {
+         "type": [
+          "object",
+          "null"
+         ],
+         "properties": {
+          "value": {
+           "type": "number",
+           "minimum": 0
+          },
+          "words": {
+           "type": "array",
+           "items": {
+            "type": "integer",
+            "minimum": 1
+           },
+           "minItems": 1,
+           "description": "Numbers of her words this comes from (her numbered words in conversation)"
+          },
+          "derived": {
+           "type": "boolean"
+          }
+         },
+         "required": [
+          "value",
+          "words"
+         ],
+         "additionalProperties": false
+        },
+        "goal": {
+         "type": [
+          "object",
+          "null"
+         ],
+         "properties": {
+          "value": {
+           "type": "string",
+           "enum": [
+            "flatter",
+            "conceal",
+            "express"
+           ]
+          },
+          "words": {
+           "type": "array",
+           "items": {
+            "type": "integer",
+            "minimum": 1
+           },
+           "minItems": 1,
+           "description": "Numbers of her words this comes from (her numbered words in conversation)"
+          },
+          "derived": {
+           "type": "boolean"
+          }
+         },
+         "required": [
+          "value",
+          "words"
+         ],
+         "additionalProperties": false
+        },
+        "goal_extra": {
+         "type": [
+          "object",
+          "null"
+         ],
+         "properties": {
+          "value": {
+           "type": "array",
+           "items": {
+            "type": "string",
+            "enum": [
+             "taller",
+             "comfort",
+             "strict"
+            ]
+           },
+           "minItems": 1
+          },
+          "words": {
+           "type": "array",
+           "items": {
+            "type": "integer",
+            "minimum": 1
+           },
+           "minItems": 1,
+           "description": "Numbers of her words this comes from (her numbered words in conversation)"
+          },
+          "derived": {
+           "type": "boolean"
+          }
+         },
+         "required": [
+          "value",
+          "words"
+         ],
+         "additionalProperties": false
+        },
+        "goal_zones": {
+         "type": [
+          "object",
+          "null"
+         ],
+         "properties": {
+          "value": {
+           "type": "array",
+           "items": {
+            "type": "string",
+            "enum": [
+             "belly",
+             "hips",
+             "bust",
+             "arms",
+             "legs",
+             "shoulders",
+             "neckline",
+             "back"
+            ]
+           },
+           "minItems": 1
+          },
+          "words": {
+           "type": "array",
+           "items": {
+            "type": "integer",
+            "minimum": 1
+           },
+           "minItems": 1,
+           "description": "Numbers of her words this comes from (her numbered words in conversation)"
+          },
+          "derived": {
+           "type": "boolean"
+          }
+         },
+         "required": [
+          "value",
+          "words"
+         ],
+         "additionalProperties": false
+        },
+        "palette": {
+         "type": [
+          "object",
+          "null"
+         ],
+         "properties": {
+          "value": {
+           "type": "string",
+           "enum": [
+            "neutrals_plus_accent",
+            "tonal",
+            "analogous",
+            "muted_complementary",
+            "triad",
+            "color_block"
+           ]
+          },
+          "words": {
+           "type": "array",
+           "items": {
+            "type": "integer",
+            "minimum": 1
+           },
+           "minItems": 1,
+           "description": "Numbers of her words this comes from (her numbered words in conversation)"
+          },
+          "derived": {
+           "type": "boolean"
+          }
+         },
+         "required": [
+          "value",
+          "words"
+         ],
+         "additionalProperties": false
+        },
+        "intent": {
+         "type": [
+          "object",
+          "null"
+         ],
+         "properties": {
+          "value": {
+           "type": "string",
+           "enum": [
+            "conventional",
+            "fashion_forward",
+            "editorial",
+            "statement",
+            "comfort_first",
+            "context_optimal"
+           ]
+          },
+          "words": {
+           "type": "array",
+           "items": {
+            "type": "integer",
+            "minimum": 1
+           },
+           "minItems": 1,
+           "description": "Numbers of her words this comes from (her numbered words in conversation)"
+          },
+          "derived": {
+           "type": "boolean"
+          }
+         },
+         "required": [
+          "value",
+          "words"
+         ],
+         "additionalProperties": false
+        }
+       },
+       "required": [
+        "occasion",
+        "role",
+        "month",
+        "weekday",
+        "weather_band",
+        "precipitation",
+        "formality",
+        "dress_code",
+        "movement",
+        "surface",
+        "duration_h",
+        "walk_min",
+        "goal",
+        "goal_extra",
+        "goal_zones",
+        "palette",
+        "intent"
+       ],
+       "additionalProperties": false
+      },
+      "stages": {
+       "type": "array",
+       "items": {
+        "type": "object",
+        "properties": {
+         "place": {
+          "type": "string",
+          "enum": [
+           "home",
+           "park",
+           "walk",
+           "playground",
+           "cafe",
+           "bar",
+           "restaurant_casual",
+           "restaurant_upscale",
+           "fine_dining",
+           "club",
+           "house_party",
+           "festive_dinner",
+           "office",
+           "office_corporate",
+           "office_creative",
+           "job_interview",
+           "conference",
+           "presentation",
+           "theatre",
+           "opera_premiere",
+           "museum",
+           "vernissage",
+           "school_parents_meeting",
+           "hospital_visit",
+           "long_transit",
+           "flight",
+           "sport",
+           "church_service",
+           "wedding",
+           "funeral"
+          ]
+         },
+         "outdoors": {
+          "type": "boolean"
+         },
+         "part_of_day": {
+          "type": "string",
+          "enum": [
+           "morning",
+           "day",
+           "evening",
+           "night"
+          ]
+         },
+         "words": {
+          "type": "array",
+          "items": {
+           "type": "integer",
+           "minimum": 1
+          },
+          "minItems": 1,
+          "description": "Numbers of her words this comes from (her numbered words in conversation)"
+         }
+        },
+        "required": [
+         "words"
+        ],
+        "additionalProperties": false
+       },
+       "minItems": 1
+      },
+      "refusals": {
+       "type": "array",
+       "items": {
+        "oneOf": [
+         {
+          "type": "object",
+          "properties": {
+           "kind": {
+            "const": "item"
+           },
+           "record": {
+            "$ref": "#/$defs/item_record"
+           },
+           "words": {
+            "type": "array",
+            "items": {
+             "type": "integer",
+             "minimum": 1
+            },
+            "minItems": 1,
+            "description": "Numbers of her words this comes from (her numbered words in conversation)"
+           }
+          },
+          "required": [
+           "kind",
+           "record",
+           "words"
+          ],
+          "additionalProperties": false
+         },
+         {
+          "type": "object",
+          "properties": {
+           "kind": {
+            "const": "color_name"
+           },
+           "value": {
+            "type": "string",
+            "enum": [
+             "black",
+             "white",
+             "grey",
+             "graphite",
+             "beige",
+             "cream",
+             "milky",
+             "sand",
+             "taupe",
+             "camel",
+             "latte",
+             "cocoa",
+             "brown",
+             "chocolate",
+             "red",
+             "burgundy",
+             "cherry",
+             "raspberry",
+             "brick",
+             "terracotta",
+             "ginger",
+             "coral",
+             "orange",
+             "peach",
+             "yellow",
+             "lemon",
+             "mustard",
+             "golden",
+             "khaki",
+             "olive",
+             "green",
+             "pine_green",
+             "mint",
+             "turquoise",
+             "petrol",
+             "light_blue",
+             "denim_blue",
+             "blue",
+             "navy",
+             "lilac",
+             "purple",
+             "plum",
+             "magenta",
+             "fuchsia",
+             "pink",
+             "rose",
+             "powder_pink",
+             "silvery",
+             "pearly",
+             "creamy",
+             "mocha",
+             "cappuccino",
+             "powder",
+             "soft_pink",
+             "emerald",
+             "electric_blue"
+            ]
+           },
+           "words": {
+            "type": "array",
+            "items": {
+             "type": "integer",
+             "minimum": 1
+            },
+            "minItems": 1,
+            "description": "Numbers of her words this comes from (her numbered words in conversation)"
+           }
+          },
+          "required": [
+           "kind",
+           "value",
+           "words"
+          ],
+          "additionalProperties": false
+         },
+         {
+          "type": "object",
+          "properties": {
+           "kind": {
+            "const": "zone"
+           },
+           "value": {
+            "type": "string",
+            "enum": [
+             "neckline",
+             "back",
+             "arms",
+             "shoulders",
+             "legs",
+             "belly"
+            ]
+           },
+           "words": {
+            "type": "array",
+            "items": {
+             "type": "integer",
+             "minimum": 1
+            },
+            "minItems": 1,
+            "description": "Numbers of her words this comes from (her numbered words in conversation)"
+           }
+          },
+          "required": [
+           "kind",
+           "value",
+           "words"
+          ],
+          "additionalProperties": false
+         },
+         {
+          "type": "object",
+          "properties": {
+           "kind": {
+            "const": "feature"
+           },
+           "value": {
+            "const": "heels"
+           },
+           "words": {
+            "type": "array",
+            "items": {
+             "type": "integer",
+             "minimum": 1
+            },
+            "minItems": 1,
+            "description": "Numbers of her words this comes from (her numbered words in conversation)"
+           },
+           "max_cm": {
+            "type": "number",
+            "exclusiveMinimum": 0,
+            "maximum": 30
+           }
+          },
+          "required": [
+           "kind",
+           "value",
+           "words"
+          ],
+          "additionalProperties": false
+         },
+         {
+          "type": "object",
+          "properties": {
+           "kind": {
+            "const": "feature"
+           },
+           "value": {
+            "type": "string",
+            "enum": [
+             "large_print"
+            ]
+           },
+           "words": {
+            "type": "array",
+            "items": {
+             "type": "integer",
+             "minimum": 1
+            },
+            "minItems": 1,
+            "description": "Numbers of her words this comes from (her numbered words in conversation)"
+           }
+          },
+          "required": [
+           "kind",
+           "value",
+           "words"
+          ],
+          "additionalProperties": false
+         }
+        ]
+       },
+       "minItems": 0
+      },
+      "wishes": {
+       "type": "array",
+       "items": {
+        "type": "object",
+        "properties": {
+         "record": {
+          "$ref": "#/$defs/item_record"
+         },
+         "words": {
+          "type": "array",
+          "items": {
+           "type": "integer",
+           "minimum": 1
+          },
+          "minItems": 1,
+          "description": "Numbers of her words this comes from (her numbered words in conversation)"
+         }
+        },
+        "required": [
+         "record",
+         "words"
+        ],
+        "additionalProperties": false
+       },
+       "minItems": 0
+      },
+      "named_items": {
+       "type": "array",
+       "items": {
+        "type": "object",
+        "properties": {
+         "record": {
+          "$ref": "#/$defs/item_record"
+         },
+         "name_words": {
+          "type": "array",
+          "items": {
+           "type": "integer",
+           "minimum": 1
+          },
+          "minItems": 1,
+          "description": "Numbers of her words this comes from (her numbered words in conversation)"
+         },
+         "shop_words": {
+          "type": "array",
+          "items": {
+           "type": "integer",
+           "minimum": 1
+          },
+          "minItems": 1,
+          "description": "Numbers of her words this comes from (her numbered words in conversation)"
+         },
+         "colour": {
+          "type": "string",
+          "enum": [
+           "black",
+           "white",
+           "grey",
+           "graphite",
+           "beige",
+           "cream",
+           "milky",
+           "sand",
+           "taupe",
+           "camel",
+           "latte",
+           "cocoa",
+           "brown",
+           "chocolate",
+           "red",
+           "burgundy",
+           "cherry",
+           "raspberry",
+           "brick",
+           "terracotta",
+           "ginger",
+           "coral",
+           "orange",
+           "peach",
+           "yellow",
+           "lemon",
+           "mustard",
+           "golden",
+           "khaki",
+           "olive",
+           "green",
+           "pine_green",
+           "mint",
+           "turquoise",
+           "petrol",
+           "light_blue",
+           "denim_blue",
+           "blue",
+           "navy",
+           "lilac",
+           "purple",
+           "plum",
+           "magenta",
+           "fuchsia",
+           "pink",
+           "rose",
+           "powder_pink",
+           "silvery",
+           "pearly",
+           "creamy",
+           "mocha",
+           "cappuccino",
+           "powder",
+           "soft_pink",
+           "emerald",
+           "electric_blue"
+          ]
+         },
+         "hers": {
+          "type": "string",
+          "enum": [
+           "yes",
+           "no"
+          ]
+         },
+         "words": {
+          "type": "array",
+          "items": {
+           "type": "integer",
+           "minimum": 1
+          },
+          "minItems": 1,
+          "description": "Numbers of her words this comes from (her numbered words in conversation)"
+         }
+        },
+        "required": [
+         "words"
+        ],
+        "additionalProperties": false
+       },
+       "minItems": 0
+      },
+      "story": {
+       "type": "array",
+       "items": {
+        "type": "object",
+        "properties": {
+         "text": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 400,
+          "description": "One short English sentence"
+         },
+         "about": {
+          "type": "string",
+          "enum": [
+           "occasion",
+           "role",
+           "month",
+           "weekday",
+           "weather_band",
+           "precipitation",
+           "formality",
+           "dress_code",
+           "movement",
+           "surface",
+           "duration_h",
+           "walk_min",
+           "goal",
+           "goal_extra",
+           "goal_zones",
+           "palette",
+           "intent",
+           "refusals",
+           "stages",
+           "wishes",
+           "named_items",
+           "other"
+          ]
+         },
+         "words": {
+          "type": "array",
+          "items": {
+           "type": "integer",
+           "minimum": 1
+          },
+          "minItems": 1,
+          "description": "Numbers of her words this comes from (her numbered words in conversation)"
+         }
+        },
+        "required": [
+         "text",
+         "about",
+         "words"
+        ],
+        "additionalProperties": false
+       },
+       "minItems": 0
+      },
+      "app_action": {
+       "oneOf": [
+        {
+         "type": "object",
+         "properties": {
+          "intent": {
+           "const": "not_requested"
+          }
+         },
+         "required": [
+          "intent"
+         ],
+         "additionalProperties": false
+        },
+        {
+         "type": "object",
+         "properties": {
+          "intent": {
+           "const": "requested"
+          },
+          "words": {
+           "type": "array",
+           "items": {
+            "type": "integer",
+            "minimum": 1
+           },
+           "minItems": 1,
+           "description": "Numbers of her words asking for this action, from her latest message"
+          },
+          "tool": {
+           "oneOf": [
+            {
+             "type": "object",
+             "properties": {
+              "name": {
+               "const": "save_scenario"
+              },
+              "args": {
+               "type": "object",
+               "additionalProperties": false,
+               "properties": {
+                "as_new": {
+                 "type": "boolean",
+                 "description": "true — a new one; else updates the open one"
+                }
+               }
+              }
+             },
+             "required": [
+              "name"
+             ],
+             "additionalProperties": false
+            },
+            {
+             "type": "object",
+             "properties": {
+              "name": {
+               "const": "list_scenarios"
+              },
+              "args": {
+               "type": "object",
+               "additionalProperties": false,
+               "properties": {}
+              }
+             },
+             "required": [
+              "name"
+             ],
+             "additionalProperties": false
+            },
+            {
+             "type": "object",
+             "properties": {
+              "name": {
+               "const": "open_scenario"
+              },
+              "args": {
+               "type": "object",
+               "additionalProperties": false,
+               "required": [
+                "id"
+               ],
+               "properties": {
+                "id": {
+                 "type": "string",
+                 "minLength": 1,
+                 "description": "from saved_cases"
+                }
+               }
+              }
+             },
+             "required": [
+              "name",
+              "args"
+             ],
+             "additionalProperties": false
+            },
+            {
+             "type": "object",
+             "properties": {
+              "name": {
+               "const": "delete_scenario"
+              },
+              "args": {
+               "type": "object",
+               "additionalProperties": false,
+               "required": [
+                "id"
+               ],
+               "properties": {
+                "id": {
+                 "type": "string",
+                 "minLength": 1,
+                 "description": "from saved_cases"
+                }
+               }
+              }
+             },
+             "required": [
+              "name",
+              "args"
+             ],
+             "additionalProperties": false
+            },
+            {
+             "type": "object",
+             "properties": {
+              "name": {
+               "const": "new_scenario"
+              },
+              "args": {
+               "type": "object",
+               "additionalProperties": false,
+               "properties": {}
+              }
+             },
+             "required": [
+              "name"
+             ],
+             "additionalProperties": false
+            },
+            {
+             "type": "object",
+             "properties": {
+              "name": {
+               "const": "switch_profile"
+              },
+              "args": {
+               "type": "object",
+               "additionalProperties": false,
+               "required": [
+                "id"
+               ],
+               "properties": {
+                "id": {
+                 "type": "string",
+                 "minLength": 1,
+                 "description": "from profiles"
+                }
+               }
+              }
+             },
+             "required": [
+              "name",
+              "args"
+             ],
+             "additionalProperties": false
+            },
+            {
+             "type": "object",
+             "properties": {
+              "name": {
+               "const": "confirm_case"
+              },
+              "args": {
+               "type": "object",
+               "additionalProperties": false,
+               "properties": {}
+              }
+             },
+             "required": [
+              "name"
+             ],
+             "additionalProperties": false
+            },
+            {
+             "type": "object",
+             "properties": {
+              "name": {
+               "const": "find_item"
+              },
+              "args": {
+               "type": "object",
+               "additionalProperties": false,
+               "required": [
+                "item_type"
+               ],
+               "properties": {
+                "item_type": {
+                 "type": "string",
+                 "enum": [
+                  "ankle_boots",
+                  "backpack",
+                  "bag",
+                  "balaclava",
+                  "bangle",
+                  "baseball_cap",
+                  "beads",
+                  "beanie",
+                  "belt",
+                  "belt_bag",
+                  "beret",
+                  "blouse",
+                  "bodysuit",
+                  "boots",
+                  "brooch",
+                  "bucket_hat",
+                  "cap",
+                  "cape",
+                  "cardigan",
+                  "chain",
+                  "chain_belt",
+                  "chelsea",
+                  "clogs",
+                  "clutch",
+                  "coat",
+                  "collar",
+                  "cord",
+                  "corset_belt",
+                  "cuff_earring",
+                  "detachable_collar",
+                  "dress",
+                  "drops",
+                  "flat_cap",
+                  "flip_flops",
+                  "fur_coat",
+                  "glasses",
+                  "gloves",
+                  "hair_clip",
+                  "hair_comb",
+                  "hair_tie",
+                  "hairband",
+                  "hairpin",
+                  "hat",
+                  "headband",
+                  "heeled_ankle_boots",
+                  "heeled_sandals",
+                  "hoodie",
+                  "hoops",
+                  "jacket",
+                  "jeans",
+                  "jumpsuit",
+                  "kerchief",
+                  "kimono",
+                  "lace_ups",
+                  "leggings",
+                  "loafers",
+                  "longsleeve",
+                  "moccasins",
+                  "mules",
+                  "outer_jacket",
+                  "over_knee_boots",
+                  "pendant",
+                  "plimsolls",
+                  "pocket_square",
+                  "polo",
+                  "puffer",
+                  "pullover",
+                  "pumps",
+                  "ring",
+                  "sandals",
+                  "scarf",
+                  "set",
+                  "sheath",
+                  "sheepskin_coat",
+                  "shirt",
+                  "shoes",
+                  "shorts",
+                  "skirt",
+                  "sneakers",
+                  "snood",
+                  "socks",
+                  "studs",
+                  "suit",
+                  "sweatshirt",
+                  "swimsuit",
+                  "t_shirt",
+                  "tie",
+                  "tie_belt",
+                  "tights",
+                  "top",
+                  "trench",
+                  "triangle_scarf",
+                  "trousers",
+                  "turban",
+                  "turtleneck",
+                  "uggs",
+                  "underwear",
+                  "vest",
+                  "watch",
+                  "wrap_scarf"
+                 ],
+                 "description": "Garment or accessory kind or a specific nickname from the record."
+                },
+                "colour": {
+                 "type": "string",
+                 "enum": [
+                  "achromatic",
+                  "black",
+                  "blackish_blue",
+                  "blackish_green",
+                  "blackish_purple",
+                  "blackish_red",
+                  "blue",
+                  "blue_green",
+                  "bluish_black",
+                  "bluish_gray",
+                  "bluish_white",
+                  "brilliant_blue",
+                  "brilliant_bluish_green",
+                  "brilliant_green",
+                  "brilliant_greenish_blue",
+                  "brilliant_greenish_yellow",
+                  "brilliant_orange",
+                  "brilliant_orange_yellow",
+                  "brilliant_purple",
+                  "brilliant_purplish_blue",
+                  "brilliant_purplish_pink",
+                  "brilliant_violet",
+                  "brilliant_yellow",
+                  "brilliant_yellow_green",
+                  "brilliant_yellowish_green",
+                  "brown",
+                  "brownish_black",
+                  "brownish_gray",
+                  "brownish_orange",
+                  "brownish_pink",
+                  "dark_blue",
+                  "dark_bluish_gray",
+                  "dark_bluish_green",
+                  "dark_brown",
+                  "dark_gray",
+                  "dark_grayish_blue",
+                  "dark_grayish_brown",
+                  "dark_grayish_green",
+                  "dark_grayish_olive",
+                  "dark_grayish_olive_green",
+                  "dark_grayish_purple",
+                  "dark_grayish_red",
+                  "dark_grayish_reddish_brown",
+                  "dark_grayish_yellow",
+                  "dark_grayish_yellowish_brown",
+                  "dark_green",
+                  "dark_greenish_blue",
+                  "dark_greenish_gray",
+                  "dark_greenish_yellow",
+                  "dark_olive",
+                  "dark_olive_brown",
+                  "dark_olive_green",
+                  "dark_orange_yellow",
+                  "dark_pink",
+                  "dark_purple",
+                  "dark_purplish_blue",
+                  "dark_purplish_gray",
+                  "dark_purplish_pink",
+                  "dark_purplish_red",
+                  "dark_red",
+                  "dark_reddish_brown",
+                  "dark_reddish_gray",
+                  "dark_reddish_orange",
+                  "dark_reddish_purple",
+                  "dark_violet",
+                  "dark_yellow",
+                  "dark_yellowish_brown",
+                  "dark_yellowish_green",
+                  "dark_yellowish_pink",
+                  "deep_blue",
+                  "deep_bluish_green",
+                  "deep_brown",
+                  "deep_green",
+                  "deep_greenish_blue",
+                  "deep_greenish_yellow",
+                  "deep_olive_green",
+                  "deep_orange",
+                  "deep_orange_yellow",
+                  "deep_pink",
+                  "deep_purple",
+                  "deep_purplish_blue",
+                  "deep_purplish_pink",
+                  "deep_purplish_red",
+                  "deep_red",
+                  "deep_reddish_brown",
+                  "deep_reddish_orange",
+                  "deep_reddish_purple",
+                  "deep_violet",
+                  "deep_yellow",
+                  "deep_yellow_green",
+                  "deep_yellowish_brown",
+                  "deep_yellowish_green",
+                  "deep_yellowish_pink",
+                  "grayish_blue",
+                  "grayish_brown",
+                  "grayish_green",
+                  "grayish_greenish_yellow",
+                  "grayish_olive",
+                  "grayish_olive_green",
+                  "grayish_pink",
+                  "grayish_purple",
+                  "grayish_purplish_blue",
+                  "grayish_purplish_pink",
+                  "grayish_purplish_red",
+                  "grayish_red",
+                  "grayish_reddish_brown",
+                  "grayish_reddish_orange",
+                  "grayish_reddish_purple",
+                  "grayish_violet",
+                  "grayish_yellow",
+                  "grayish_yellow_green",
+                  "grayish_yellowish_brown",
+                  "grayish_yellowish_pink",
+                  "green",
+                  "greenish_black",
+                  "greenish_gray",
+                  "greenish_white",
+                  "light_blue",
+                  "light_bluish_gray",
+                  "light_bluish_green",
+                  "light_brown",
+                  "light_brownish_gray",
+                  "light_gray",
+                  "light_grayish_brown",
+                  "light_grayish_olive",
+                  "light_grayish_purplish_red",
+                  "light_grayish_red",
+                  "light_grayish_reddish_brown",
+                  "light_grayish_yellowish_brown",
+                  "light_green",
+                  "light_greenish_blue",
+                  "light_greenish_gray",
+                  "light_greenish_yellow",
+                  "light_olive",
+                  "light_olive_brown",
+                  "light_olive_gray",
+                  "light_orange",
+                  "light_orange_yellow",
+                  "light_pink",
+                  "light_purple",
+                  "light_purplish_blue",
+                  "light_purplish_gray",
+                  "light_purplish_pink",
+                  "light_reddish_brown",
+                  "light_reddish_purple",
+                  "light_violet",
+                  "light_yellow",
+                  "light_yellow_green",
+                  "light_yellowish_brown",
+                  "light_yellowish_green",
+                  "light_yellowish_pink",
+                  "medium_gray",
+                  "moderate_blue",
+                  "moderate_bluish_green",
+                  "moderate_brown",
+                  "moderate_green",
+                  "moderate_greenish_blue",
+                  "moderate_greenish_yellow",
+                  "moderate_olive",
+                  "moderate_olive_brown",
+                  "moderate_olive_green",
+                  "moderate_orange",
+                  "moderate_orange_yellow",
+                  "moderate_pink",
+                  "moderate_purple",
+                  "moderate_purplish_blue",
+                  "moderate_purplish_pink",
+                  "moderate_purplish_red",
+                  "moderate_red",
+                  "moderate_reddish_brown",
+                  "moderate_reddish_orange",
+                  "moderate_reddish_purple",
+                  "moderate_violet",
+                  "moderate_yellow",
+                  "moderate_yellow_green",
+                  "moderate_yellowish_brown",
+                  "moderate_yellowish_green",
+                  "moderate_yellowish_pink",
+                  "olive",
+                  "olive_black",
+                  "olive_gray",
+                  "orange",
+                  "pale_blue",
+                  "pale_green",
+                  "pale_greenish_yellow",
+                  "pale_orange_yellow",
+                  "pale_pink",
+                  "pale_purple",
+                  "pale_purplish_blue",
+                  "pale_purplish_pink",
+                  "pale_reddish_purple",
+                  "pale_violet",
+                  "pale_yellow",
+                  "pale_yellow_green",
+                  "pale_yellowish_pink",
+                  "pink",
+                  "pinkish_gray",
+                  "pinkish_white",
+                  "purplish_black",
+                  "purplish_gray",
+                  "purplish_white",
+                  "red",
+                  "reddish_black",
+                  "reddish_gray",
+                  "strong_blue",
+                  "strong_bluish_green",
+                  "strong_brown",
+                  "strong_green",
+                  "strong_greenish_blue",
+                  "strong_greenish_yellow",
+                  "strong_olive_green",
+                  "strong_orange",
+                  "strong_orange_yellow",
+                  "strong_pink",
+                  "strong_purple",
+                  "strong_purplish_blue",
+                  "strong_purplish_pink",
+                  "strong_purplish_red",
+                  "strong_red",
+                  "strong_reddish_brown",
+                  "strong_reddish_orange",
+                  "strong_reddish_purple",
+                  "strong_violet",
+                  "strong_yellow",
+                  "strong_yellow_green",
+                  "strong_yellowish_brown",
+                  "strong_yellowish_green",
+                  "strong_yellowish_pink",
+                  "very_dark_bluish_green",
+                  "very_dark_green",
+                  "very_dark_greenish_blue",
+                  "very_dark_purple",
+                  "very_dark_purplish_red",
+                  "very_dark_red",
+                  "very_dark_reddish_purple",
+                  "very_dark_yellowish_green",
+                  "very_deep_purple",
+                  "very_deep_purplish_red",
+                  "very_deep_red",
+                  "very_deep_reddish_purple",
+                  "very_deep_yellowish_green",
+                  "very_light_blue",
+                  "very_light_bluish_green",
+                  "very_light_green",
+                  "very_light_greenish_blue",
+                  "very_light_purple",
+                  "very_light_purplish_blue",
+                  "very_light_violet",
+                  "very_light_yellowish_green",
+                  "very_pale_blue",
+                  "very_pale_green",
+                  "very_pale_purple",
+                  "very_pale_purplish_blue",
+                  "very_pale_violet",
+                  "violet",
+                  "vivid_blue",
+                  "vivid_bluish_green",
+                  "vivid_green",
+                  "vivid_greenish_blue",
+                  "vivid_greenish_yellow",
+                  "vivid_orange",
+                  "vivid_orange_yellow",
+                  "vivid_pink",
+                  "vivid_purple",
+                  "vivid_purplish_blue",
+                  "vivid_purplish_red",
+                  "vivid_red",
+                  "vivid_reddish_orange",
+                  "vivid_reddish_purple",
+                  "vivid_violet",
+                  "vivid_yellow",
+                  "vivid_yellow_green",
+                  "vivid_yellowish_green",
+                  "vivid_yellowish_pink",
+                  "white",
+                  "yellow",
+                  "yellow_green",
+                  "yellowish_gray",
+                  "yellowish_white"
+                 ],
+                 "description": "Main colour: a colour family or a precise shade code from the record."
+                },
+                "length": {
+                 "type": "string",
+                 "enum": [
+                  "underbust",
+                  "waist",
+                  "high_hip",
+                  "hip",
+                  "mid_thigh",
+                  "above_knee",
+                  "knee",
+                  "below_knee",
+                  "mid_calf",
+                  "low_calf",
+                  "ankle",
+                  "foot",
+                  "floor"
+                 ],
+                 "description": "Hem landmark on the body, for example mid_thigh for mini or mid_calf for midi."
+                },
+                "cut": {
+                 "type": "string",
+                 "enum": [
+                  "straight",
+                  "fitted",
+                  "a_line",
+                  "flared",
+                  "full",
+                  "cocoon",
+                  "tapered",
+                  "mermaid"
+                 ],
+                 "description": "Shape of the garment."
+                },
+                "pattern": {
+                 "type": "string",
+                 "enum": [
+                  "none",
+                  "stripes",
+                  "check",
+                  "polka_dot",
+                  "floral",
+                  "botanical",
+                  "animal_skin",
+                  "animals",
+                  "geometric",
+                  "abstract",
+                  "ornament",
+                  "camouflage",
+                  "military_issue",
+                  "monogram",
+                  "lettering",
+                  "hearts",
+                  "stars",
+                  "bow",
+                  "figurative",
+                  "ukrainian_ethno"
+                 ],
+                 "description": "Motif in the fabric, or none if she expressly asks for a solid item."
+                },
+                "texture": {
+                 "type": "string",
+                 "enum": [
+                  "smooth",
+                  "ribbed",
+                  "short_pile",
+                  "fluffy",
+                  "looped",
+                  "textured",
+                  "quilted",
+                  "grained",
+                  "embossed",
+                  "distressed"
+                 ],
+                 "description": "Surface relief of the material."
+                },
+                "shine": {
+                 "type": "string",
+                 "enum": [
+                  "matte",
+                  "silky",
+                  "glossy",
+                  "mirror",
+                  "sparkly"
+                 ],
+                 "description": "Reflection of light; for sequins use trim=sequins."
+                },
+                "trim": {
+                 "type": "string",
+                 "enum": [
+                  "none",
+                  "embroidery",
+                  "lace",
+                  "applique",
+                  "sequins",
+                  "beads",
+                  "rhinestones",
+                  "pearls",
+                  "studs",
+                  "fringe",
+                  "tassels",
+                  "feathers",
+                  "fur_trim",
+                  "bow",
+                  "flower",
+                  "ribbon",
+                  "piping",
+                  "topstitching",
+                  "logo",
+                  "military_insignia",
+                  "chain",
+                  "buttons"
+                 ],
+                 "description": "Added embellishment. Sequins are sequins; rhinestones and other shine are different."
+                },
+                "material": {
+                 "type": "string",
+                 "enum": [
+                  "textile",
+                  "leather",
+                  "faux_leather",
+                  "fur",
+                  "faux_fur",
+                  "shearling",
+                  "rubber",
+                  "plastic",
+                  "metal",
+                  "glass",
+                  "stone",
+                  "pearls",
+                  "organic",
+                  "straw",
+                  "suede",
+                  "nubuck",
+                  "patent_leather"
+                 ],
+                 "description": "Main material."
+                },
+                "fabric_type": {
+                 "type": "string",
+                 "enum": [
+                  "plain",
+                  "denim",
+                  "satin",
+                  "chiffon",
+                  "crepe",
+                  "organza",
+                  "tulle",
+                  "tweed",
+                  "boucle",
+                  "corduroy",
+                  "velvet",
+                  "velour",
+                  "fleece",
+                  "french_terry",
+                  "jersey_fine",
+                  "coating_wool",
+                  "raincoat_fabric",
+                  "jacquard",
+                  "suiting",
+                  "shirting",
+                  "flannel",
+                  "canvas",
+                  "softshell",
+                  "membrane",
+                  "oxford"
+                 ],
+                 "description": "Specific kind of fabric."
+                }
+               }
+              }
+             },
+             "required": [
+              "name",
+              "args"
+             ],
+             "additionalProperties": false
+            },
+            {
+             "type": "object",
+             "properties": {
+              "name": {
+               "const": "set_palette"
+              },
+              "args": {
+               "type": "object",
+               "additionalProperties": false,
+               "properties": {
+                "gamut": {
+                 "type": "string",
+                 "minLength": 1,
+                 "description": "from palette_options"
+                },
+                "base": {
+                 "type": "string",
+                 "minLength": 1,
+                 "description": "from palette_options"
+                },
+                "prepare_base": {
+                 "type": "boolean",
+                 "const": true,
+                 "description": "If she asks for a base and no base IDs are listed, send true without base. Include gamut if she also picked a gamut. The app will list base IDs for the same turn."
+                }
+               }
+              }
+             },
+             "required": [
+              "name"
+             ],
+             "additionalProperties": false
+            },
+            {
+             "type": "object",
+             "properties": {
+              "name": {
+               "const": "looks"
+              },
+              "args": {
+               "type": "object",
+               "additionalProperties": false,
+               "properties": {
+                "id": {
+                 "type": "string",
+                 "minLength": 1,
+                 "description": "from saved_looks"
+                }
+               }
+              }
+             },
+             "required": [
+              "name"
+             ],
+             "additionalProperties": false
+            },
+            {
+             "type": "object",
+             "properties": {
+              "name": {
+               "const": "change_look"
+              },
+              "args": {
+               "type": "object",
+               "additionalProperties": false,
+               "required": [
+                "item",
+                "wish"
+               ],
+               "properties": {
+                "item": {
+                 "type": "string",
+                 "minLength": 1,
+                 "description": "from looks_on_screen: the item she wants changed (front look unless she names another)"
+                },
+                "wish": {
+                 "type": "string",
+                 "minLength": 1,
+                 "maxLength": 300,
+                 "description": "her exact words asking for the change"
+                },
+                "action": {
+                 "type": "string",
+                 "enum": [
+                  "replace",
+                  "remove"
+                 ],
+                 "description": "remove means take the item out with no new item; omit or use replace for a swap"
+                },
+                "slot": {
+                 "type": "string",
+                 "enum": [
+                  "top",
+                  "bottom",
+                  "dress",
+                  "set",
+                  "outerwear",
+                  "shoes",
+                  "bag",
+                  "scarf",
+                  "headwear",
+                  "belt",
+                  "tights",
+                  "socks",
+                  "jewelry",
+                  "earrings",
+                  "collar_necklace",
+                  "necklace",
+                  "brooch",
+                  "bracelet",
+                  "ring",
+                  "glasses",
+                  "gloves",
+                  "watch",
+                  "swimwear",
+                  "underwear",
+                  "accessory"
+                 ],
+                 "description": "kind of the new item only when she asks to swap to a different kind"
+                }
+               }
+              }
+             },
+             "required": [
+              "name",
+              "args"
+             ],
+             "additionalProperties": false
+            }
+           ]
+          }
+         },
+         "required": [
+          "intent",
+          "words",
+          "tool"
+         ],
+         "additionalProperties": false
+        }
+       ]
+      }
+     },
+     "required": [
+      "reply",
+      "facts",
+      "app_action"
+     ],
+     "additionalProperties": false,
+     "$defs": {
+      "item_record": {
+       "type": "object",
+       "properties": {
+        "kind": {
+         "type": "array",
+         "items": {
+          "type": "string",
+          "enum": [
+           "t_shirt",
+           "top",
+           "blouse",
+           "shirt",
+           "pullover",
+           "bodysuit",
+           "trousers",
+           "shorts",
+           "skirt",
+           "dress",
+           "jumpsuit",
+           "set",
+           "jacket",
+           "cardigan",
+           "vest",
+           "coat",
+           "outer_jacket",
+           "cape",
+           "kimono",
+           "shoes",
+           "loafers",
+           "moccasins",
+           "lace_ups",
+           "sneakers",
+           "plimsolls",
+           "sandals",
+           "mules",
+           "clogs",
+           "flip_flops",
+           "ankle_boots",
+           "boots",
+           "bag",
+           "clutch",
+           "backpack",
+           "belt_bag",
+           "beanie",
+           "beret",
+           "hat",
+           "bucket_hat",
+           "cap",
+           "headband",
+           "turban",
+           "balaclava",
+           "scarf",
+           "kerchief",
+           "triangle_scarf",
+           "snood",
+           "tie",
+           "detachable_collar",
+           "belt",
+           "chain_belt",
+           "corset_belt",
+           "tie_belt",
+           "studs",
+           "hoops",
+           "drops",
+           "cuff_earring",
+           "chain",
+           "pendant",
+           "beads",
+           "collar",
+           "bangle",
+           "cord",
+           "ring",
+           "brooch",
+           "hair_clip",
+           "hairband",
+           "hair_tie",
+           "hairpin",
+           "hair_comb",
+           "gloves",
+           "tights",
+           "socks",
+           "glasses",
+           "watch",
+           "swimsuit",
+           "underwear",
+           "pocket_square",
+           "bottom",
+           "outerwear",
+           "headwear",
+           "earrings",
+           "necklace",
+           "bracelet",
+           "hair",
+           "jewelry"
+          ]
+         },
+         "minItems": 1,
+         "description": "Item kinds. Her general word for several kinds is the code of their place, which stands for all of them: bottom — trousers, shorts, skirt; outerwear — jacket, cardigan, vest, coat, outer_jacket, cape, kimono; headwear — beanie, beret, hat, bucket_hat, cap, headband, turban, balaclava; earrings — studs, hoops, drops, cuff_earring; necklace — chain, pendant, beads, collar; bracelet — chain, beads, bangle, cord; hair — hair_clip, hairband, hair_tie, hairpin, hair_comb; jewelry — earrings, necklace, bracelet, ring, brooch, hair."
+        },
+        "nickname": {
+         "type": "array",
+         "items": {
+          "type": "string",
+          "enum": [
+           "suit",
+           "jeans",
+           "leggings",
+           "longsleeve",
+           "polo",
+           "hoodie",
+           "sweatshirt",
+           "turtleneck",
+           "sheath",
+           "trench",
+           "puffer",
+           "fur_coat",
+           "sheepskin_coat",
+           "over_knee_boots",
+           "chelsea",
+           "uggs",
+           "heeled_ankle_boots",
+           "heeled_sandals",
+           "pumps",
+           "wrap_scarf",
+           "baseball_cap",
+           "flat_cap"
+          ]
+         },
+         "minItems": 1
+        },
+        "material": {
+         "type": "array",
+         "items": {
+          "type": "string",
+          "enum": [
+           "textile",
+           "leather",
+           "faux_leather",
+           "fur",
+           "faux_fur",
+           "shearling",
+           "rubber",
+           "plastic",
+           "metal",
+           "glass",
+           "stone",
+           "pearls",
+           "organic",
+           "straw",
+           "suede",
+           "nubuck",
+           "patent_leather"
+          ]
+         },
+         "minItems": 1
+        },
+        "fiber": {
+         "type": "array",
+         "items": {
+          "type": "string",
+          "enum": [
+           "cotton",
+           "linen",
+           "wool",
+           "cashmere",
+           "alpaca",
+           "mohair",
+           "angora",
+           "silk",
+           "viscose",
+           "modal",
+           "lyocell",
+           "cupro",
+           "acetate",
+           "polyester",
+           "polyamide",
+           "acrylic",
+           "elastane",
+           "metallic_yarn"
+          ]
+         },
+         "minItems": 1
+        },
+        "fabric_type": {
+         "type": "array",
+         "items": {
+          "type": "string",
+          "enum": [
+           "plain",
+           "denim",
+           "satin",
+           "chiffon",
+           "crepe",
+           "organza",
+           "tulle",
+           "tweed",
+           "boucle",
+           "corduroy",
+           "velvet",
+           "velour",
+           "fleece",
+           "french_terry",
+           "jersey_fine",
+           "coating_wool",
+           "raincoat_fabric",
+           "jacquard",
+           "suiting",
+           "shirting",
+           "flannel",
+           "canvas",
+           "softshell",
+           "membrane",
+           "oxford"
+          ]
+         },
+         "minItems": 1
+        },
+        "surface": {
+         "type": "array",
+         "items": {
+          "type": "string",
+          "enum": [
+           "smooth",
+           "ribbed",
+           "short_pile",
+           "fluffy",
+           "looped",
+           "textured",
+           "quilted",
+           "grained",
+           "embossed",
+           "distressed"
+          ]
+         },
+         "minItems": 1
+        },
+        "shine": {
+         "type": "array",
+         "items": {
+          "type": "string",
+          "enum": [
+           "matte",
+           "silky",
+           "glossy",
+           "mirror",
+           "sparkly"
+          ]
+         },
+         "minItems": 1
+        },
+        "sheerness": {
+         "type": "array",
+         "items": {
+          "type": "string",
+          "enum": [
+           "opaque",
+           "semi_sheer",
+           "sheer"
+          ]
+         },
+         "minItems": 1
+        },
+        "print": {
+         "type": "array",
+         "items": {
+          "type": "string",
+          "enum": [
+           "stripes",
+           "check",
+           "polka_dot",
+           "floral",
+           "botanical",
+           "animal_skin",
+           "animals",
+           "geometric",
+           "abstract",
+           "ornament",
+           "camouflage",
+           "military_issue",
+           "monogram",
+           "lettering",
+           "hearts",
+           "stars",
+           "bow",
+           "figurative",
+           "ukrainian_ethno"
+          ]
+         },
+         "minItems": 1
+        },
+        "length": {
+         "type": "array",
+         "items": {
+          "type": "string",
+          "enum": [
+           "underbust",
+           "waist",
+           "high_hip",
+           "hip",
+           "mid_thigh",
+           "above_knee",
+           "knee",
+           "below_knee",
+           "mid_calf",
+           "low_calf",
+           "ankle",
+           "foot",
+           "floor"
+          ]
+         },
+         "minItems": 1
+        },
+        "sleeve_length": {
+         "type": "array",
+         "items": {
+          "type": "string",
+          "enum": [
+           "straps",
+           "sleeveless",
+           "shoulder",
+           "above_elbow",
+           "elbow",
+           "below_elbow",
+           "wrist",
+           "hand"
+          ]
+         },
+         "minItems": 1
+        },
+        "fit": {
+         "type": "array",
+         "items": {
+          "type": "string",
+          "enum": [
+           "tight",
+           "regular",
+           "relaxed",
+           "oversized"
+          ]
+         },
+         "minItems": 1
+        },
+        "shoe_height": {
+         "type": "array",
+         "items": {
+          "type": "string",
+          "enum": [
+           "mid_thigh",
+           "above_knee",
+           "knee",
+           "below_knee",
+           "mid_calf",
+           "low_calf",
+           "ankle",
+           "foot"
+          ]
+         },
+         "minItems": 1
+        },
+        "heel_shape": {
+         "type": "array",
+         "items": {
+          "type": "string",
+          "enum": [
+           "none",
+           "stiletto",
+           "kitten",
+           "block",
+           "cone",
+           "flared",
+           "wedge",
+           "sculpted"
+          ]
+         },
+         "minItems": 1
+        },
+        "toe_shape": {
+         "type": "array",
+         "items": {
+          "type": "string",
+          "enum": [
+           "round",
+           "almond",
+           "pointed",
+           "square",
+           "open"
+          ]
+         },
+         "minItems": 1
+        },
+        "metal_tone": {
+         "type": "array",
+         "items": {
+          "type": "string",
+          "enum": [
+           "none",
+           "yellow",
+           "white",
+           "rose",
+           "copper",
+           "black",
+           "mixed"
+          ]
+         },
+         "minItems": 1
+        }
+       },
+       "required": [],
+       "additionalProperties": false
+      }
+     }
+    }
+   }
+  }
+ },
+ "відповідь": {
+  "status": 200,
+  "contentType": "application/json",
+  "headers": {
+   "x-model": "claude:sonnet"
+  },
+  "body": "{\"content\":[{\"type\":\"text\",\"text\":\"{\\\"reply\\\":\\\"Зрозуміла: ввечері йдеш у театр, вистава о 19:00. Якщо хочеш, скажи, яка надворі погода, але можеш і пропустити.\\\",\\\"need\\\":\\\"case\\\",\\\"facts\\\":{\\\"occasion\\\":{\\\"value\\\":\\\"theatre\\\",\\\"words\\\":[3]},\\\"role\\\":null,\\\"month\\\":null,\\\"weekday\\\":null,\\\"weather_band\\\":null,\\\"precipitation\\\":null,\\\"formality\\\":{\\\"value\\\":\\\"neat\\\",\\\"words\\\":[3],\\\"derived\\\":true},\\\"dress_code\\\":null,\\\"movement\\\":null,\\\"surface\\\":null,\\\"duration_h\\\":null,\\\"walk_min\\\":null,\\\"goal\\\":null,\\\"goal_extra\\\":null,\\\"goal_zones\\\":null,\\\"palette\\\":null,\\\"intent\\\":null},\\\"stages\\\":[{\\\"place\\\":\\\"theatre\\\",\\\"part_of_day\\\":\\\"evening\\\",\\\"words\\\":[1,3,4,5,6]}],\\\"story\\\":[{\\\"text\\\":\\\"She is going to the theatre.\\\",\\\"about\\\":\\\"occasion\\\",\\\"words\\\":[2,3]},{\\\"text\\\":\\\"The performance starts at 19:00 in the evening.\\\",\\\"about\\\":\\\"stages\\\",\\\"words\\\":[1,4,5,6]}],\\\"app_action\\\":{\\\"intent\\\":\\\"not_requested\\\"}}\"}],\"usage\":{\"input_tokens\":17917,\"output_tokens\":664},\"stop_reason\":\"end_turn\"}",
+  "секунд": 5.499
+ }
+}
