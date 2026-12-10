@@ -1,0 +1,19 @@
+── ПРОМПТ (2529 симв.) ──
+{"task": {"role": "You are a personal stylist. Put together one outfit for her case.", "rules": ["Items one per line, garments first, then shoes and accessories: what it is, cut, length, color with its hex code, fabric.", "An outer layer only when the weather needs it; in the warm or hot band there is none.", "Last, why this outfit works, in 3–4 sentences."], "limits": ["Do not name lightness numbers, body measurements or height in numbers, or body-type labels, and do not say you had limits.", "The answer is plain text laid out as the rules say, not JSON."], "language": "English", "answer": "OUTFIT_TEXT", "input": ["\"case\" — her case: the occasion, where and when, the weather, the dress code, her wishes and refusals — as codes, her own words as quotes; do not take an item that goes against her refusals or her words", "\"goal_zones\" — the body zones she wants to draw the eye away from, with any goal; keep these zones quiet; the rest of the look follows goal", "\"person\" — facts about her from her photo and measurements, without conclusions: colors in hex (one per measurement), sizes in cm"]}, "case": {"her_day_in_words": "She is going to the theatre. The performance starts at 19:00 in the evening.", "goal": "unknown", "goal_priorities": "unknown", "goal_zones": "unknown", "intent": [], "wishes": "unknown", "refusals": "unknown", "jewelry": "unknown", "makeup": "unknown", "palette_scheme": "unknown", "named_items": [], "day": {"occasion": {"value": "theatre", "source": "її_слова"}, "role": "unknown", "month": "unknown", "weekday": "unknown", "weather_band": "unknown", "wind_band": "unknown", "precipitation": "unknown", "formality": {"value": [5, 6], "source": "вивела"}, "movement": "unknown", "walk_min": "unknown", "surface": "unknown", "duration_hours": "unknown", "season": {"value": "winter", "source": "дата"}, "formality_range": {"value": [7, 7], "source": "код", "from": ["formality", "stages.part_of_day"]}, "light": {"value": "evening", "source": "код", "from": ["stages.part_of_day"]}, "salt": "unknown", "dress_code": "unknown", "stages": [{"place": "theatre", "outdoors": "unknown", "part_of_day": "evening", "source": "її_слова"}], "place": "theatre", "unknown": ["role", "month", "weekday", "weather_band", "wind_band", "precipitation", "movement", "walk_min", "surface", "duration_hours", "salt", "dress_code"]}}, "person": {"skin_hex": "#caa38d", "hair_hex": "#b6b6b6", "eyes_hex": "#5d6088", "height_cm": 160, "girths_cm": {"shoulders": 100, "bust": 98, "waist": 88, "hips": 100}}}
+
+── ВІДПОВІДЬ (1058 симв., 8.5 с, HTTP 200) ──
+Black velvet wrap dress, V-neckline, three-quarter sleeves, hem just below the knee, #1F1F2E, stretch velvet
+
+Sheer black tights, 20 denier, #1A1A1A, fine knit nylon
+
+Block-heel ankle boots, almond toe, heel about 6 cm, #2B2B3A, smooth leather
+
+Wool-blend wrap coat, single-breasted, knee length, #3A3D5C, brushed wool
+
+Structured mini shoulder bag, gold chain strap, #2B2B3A, leather
+
+Drop earrings, small teardrop, #C9A24D, gold-tone metal
+
+Soft silk scarf, draped loosely at the neck, #8E91B8, silk twill
+
+This outfit suits a winter evening at the theatre, where the dress code leans smart and dressy. The velvet wrap dress is rich and elegant, and its V-neckline and the soft diagonal of the wrap draw attention upward to the face and away from the midsection. The deep midnight tones keep the whole look quiet and cohesive, while the periwinkle scarf echoes the blue-violet of her eyes and brings a gentle glow near the face against her silver hair. The wool coat keeps her warm for the winter evening, and the block heel makes a long night comfortable.
