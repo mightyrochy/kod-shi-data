@@ -1,0 +1,15 @@
+F
+======================================================================
+FAIL: test_знахідка_про_її_річ_на_її_речі (тест_інваріанти.Е2_ТекстКарткиЯдра.test_знахідка_про_її_річ_на_її_речі)
+Дошка 17770 (прогін пачки 10.12-2, ж1_робота_дощ_замша, руки 1–2; `VIDPOVIDI/seed3_14`): на картках замість
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/user/kod-shi-data/джерела/тест_інваріанти.py", line 4060, in test_знахідка_про_її_річ_на_її_речі
+    self.assertEqual(len(речі), len(склад.речі), json.dumps(межа.факти, ensure_ascii=False))
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 6 != 5 : {"f1": {"state": "item", "slot": "shoes", "label": "чоботи", "forms": {"н": "чоботи", "р": "чобіт", "д": "чоботям", "з": "чоботи", "о": "чоботями", "м": "чоботях"}, "material": "замша"}, "f2": {"state": "item", "slot": "top", "label": "верх", "item_type": "unknown", "color": "сірий"}, "f3": {"state": "item", "slot": "bottom", "label": "низ", "item_type": "unknown", "color": "сірий"}, "f4": {"state": "item", "slot": "outerwear", "label": "верхній шар", "item_type": "unknown", "color": "сірий"}, "f5": {"state": "item", "slot": "bag", "label": "сумка", "item_type": "unknown", "color": "чорний"}, … "f11": {"state": "item"}, "f12": {"state": "interest_sources_below_floor", "items": ["f11", "f2", "f3", "f5"], "label": "образ спокійний: у ньому нема деталі, що притягує погляд"}, "f13": {"state": "pile_on_wet_road", "items": ["f11"], "label": "у цієї речі короткий ворс, як у замші чи нубуку: на мокрій чи солоній дорозі він псується, тож перед таким днем її просочують від вологи"}, "f14": {"state": "stylist_choice", "items": ["f11"], "reason": "her own suede boots, waterproofed the evening before", "finding": "f13"}, "f15": {"state": "held", "items": ["f11"], "code": "item_property_unknown", "topic": "колір речі", "field": "колір"}, "f16": {"state": "held", "items": ["f11"], "code": "item_property_unknown", "topic": "висоту підбора", "field": "каблук"}}
+
+----------------------------------------------------------------------
+Ran 1 test in 1.357s
+
+FAILED (failures=1)
