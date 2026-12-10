@@ -225,7 +225,7 @@ def вибірка(о):
 # Списки, у яких код везе заяви (`{code, values}`): те, що знайшов код (`statements`), і його
 # ремонт (`fix`). Окремий код `items[].day_limit.code` називає межу добору в запиті про покупку.
 # `style_rules` (ВМ-1): правила стилю промпта складання рук 1–2 — теж заяви (`дріт_моделі.пакет`).
-КЛЮЧІ_ЗАЯВ = ("statements", "fix", "style_rules", "findings", "supports")
+КЛЮЧІ_ЗАЯВ = ("statements", "fix", "style_rules")
 # ВМ-2: пункти чекліста суду їдуть кодами (`внутрішня_мова.ЧЕКЛІСТ_КОДИ`) у списках
 # `failed` і `not_run` образу та в `not_run_everywhere` ({бік: [коди]}); визначення `failed` — у тому
 # самому словнику виклику. Рядок числа (`failed` у значеннях заяви) кодом не є: береться лише список.
@@ -310,6 +310,11 @@ def коди_заяв(дані):
                     for x in v:
                         вих.extend(_код(x))
                         _обхід(x)
+                    continue
+                if річ and к in ("findings", "supports") and isinstance(v, list):
+                    for x in v:
+                        if isinstance(x, dict) and "code" in x:
+                            вих.extend(_код(x))
                     continue
                 if к in КЛЮЧІ_ЗАЯВ and isinstance(v, list):
                     for x in v:
