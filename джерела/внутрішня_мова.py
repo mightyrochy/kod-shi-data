@@ -2314,6 +2314,17 @@ def _опис_keep_by():
                           "reinforce each other (values: slots — the codes of the two slots)",
     "separate_shine_or_matte_between": "separate them: keep the shine in one zone and take the neighbouring "
                                        "one matte, or put a matte item between them",
+    # ── МЕТАЛИ СКЛАДЕНОГО ОБРАЗУ (`ядро/величини.py`; корпус K-CRA-07, K-ACC-03) — тон металу кожної речі з її запису,
+    # прикраси й фурнітура нарівні; у ядрі заміняє `metal_appears_once` старого рушія нижче ──
+    "outfit_metal_tone_unrepeated": "the outfit has metal of more than one tone, jewellery and hardware alike, and the "
+                                    "metal of each item named is of a tone that appears nowhere else in the outfit "
+                                    "(values: metal_tone — the outfit's metal tones as the records say). Said only "
+                                    "when no other item could carry that tone: an item whose record is silent, a "
+                                    "two-tone item or an addition from outside the catalogue keeps it unsaid. One "
+                                    "metal is the default; a mix is a declared choice in which each tone repeats. "
+                                    "Repair: for an item named, items for the same place, each already tried in "
+                                    "this outfit: swapped in, its metal repeats a tone already there or it carries "
+                                    "none; taking one is your choice",
     "metal_appears_once": "the metal appears in the outfit once against items of another metal: it reads as "
                           "an accident, not a choice (values: metal — metal code, others — how many items of "
                           "the other metal, nearness — nearness to the face from 0 to 1; connector — true "
