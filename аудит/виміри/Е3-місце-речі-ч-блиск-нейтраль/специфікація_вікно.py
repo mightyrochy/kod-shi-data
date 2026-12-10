@@ -7,16 +7,18 @@
 і які ID приобличчевої індукції лишаються в специфікації. Платних API й моделей нема."""
 import sys, json, collections
 sys.path.insert(0, ".")
-import palette as P, colorspace as cs
+import палітра_схеми as P, colorspace as cs
+from палітра_запити import запит_у_фід
+from палітра_специфікація import специфікація
 F=cs.features(cs.hx("#e8b98f"),cs.hx("#3a2a1e"),cs.hx("#4a3527"))
 наб=["верх","низ","сукня","комплект","верхній_шар","взуття","сумка","пояс","колготи","шарф","головний_убір"]
 л=collections.Counter(); рядків=0; з_вікном=0; ids=set()
 for сх in P.СХЕМИ:
-    sp=P.специфікація(F,сх,наб,source="protocolized",драп={"метал":"золото","білий":"вершковий"})
+    sp=специфікація(F,сх,наб,source="protocolized",драп={"метал":"золото","білий":"вершковий"})
     for s,v in sp["слоти"].items():
         for k in ("нейтраль_темп","якір_нейтраль_темп"):
             if k in v: л[(k,s)]+=1
-    q=P.запит_у_фід(sp)
+    q=запит_у_фід(sp)
     for r in q:
         рядків+=1; з_вікном+= r.get("b_min") is not None
     t=json.dumps(sp,ensure_ascii=False)
