@@ -4,6 +4,7 @@
 запит з усіма полями, розбір відповіді, виведені поля, рядок кандидата стилістці й читання запису в Річ.
 """
 import json
+import re
 import unittest
 
 from ядро import запис, запит, річ
@@ -28,7 +29,7 @@ def _вісь(річ_, ситуація, вісь):
     "from_shop": ["material", "insulation"],
     "shop_says": {"heel_shape": "stiletto"},
     "description": "Чорні замшеві черевики з еластичними вставками з боків."}, ensure_ascii=False)
-ВІДПОВІДЬ_БИТА = json.dumps({"code": {"kind": "moon_boots", "tread": "deep", "dressiness": "neat–home",
+ВІДПОВІДЬ_БИТА = json.dumps({"code": {"kind": "moon_boots", "tread": "deep", "dressiness": "dressy",
                                        "heel_cm": -2}}, ensure_ascii=False)
 
 
@@ -54,58 +55,329 @@ class Визначення(unittest.TestCase):
         self.assertTrue(all(set(м) == {"кольє", "браслет"} for м in двічі.values()), двічі)
 
 
-class Підказка(unittest.TestCase):
-    def test_картка_містить_усі_поля_моделі(self):
+# Опис першого кроку — проза моделі, що дивилась на кадри (паспорт Річ-запис-речі, п.1).
+ОПИС = ("Black suede chelsea boots with elastic side gores, a low block heel and a rounded toe; the shop says the "
+        "upper is natural suede and the lining is warm.")
+
+
+def двома_кроками(таблиця, опис=ОПИС, виклики=None):
+    """Модель запису двома кроками: на запит опису — проза, на запит таблиці — записана відповідь коду."""
+    def модель(системний, текст, фото):
+        if виклики is not None:
+            виклики.append((системний, текст, фото))
+        return опис if системний == запис.ОПИС_СИСТЕМНИЙ else таблиця
+    return модель
+
+
+class ДваКроки(unittest.TestCase):
+    """Запис — два кроки (слово власника 10.12 ~18:08 UTC): опис із кадрів без полів, потім таблиця з опису без кадрів."""
+
+    def test_опис_без_полів_а_таблиця_з_опису_без_кадрів_і_без_оцінок(self):
         виклики = []
-        запис.записати("взуття", "Черевики челсі", ("a.jpg",), lambda *а: виклики.append(а) or ВІДПОВІДЬ_ЧЕРЕВИКИ)
-        (текст, _, _), = виклики
-        поля = tuple(р.split()[1] for р in текст.splitlines() if р.startswith("### "))
-        self.assertEqual(поля, tuple(п for п in запис.ПОЛЯ if п not in запис.ВИВЕДЕНІ))
-        self.assertIn("the photo wins", текст)
-        self.assertNotIn("Only for:", текст)
+        р = запис.записати("взуття", "Черевики челсі", ("a.jpg",), двома_кроками(ВІДПОВІДЬ_ЧЕРЕВИКИ, виклики=виклики),
+                           назва="Черевики челсі")
+        (с1, т1, ф1), (св, тв, фв), (с2, т2, ф2) = виклики
+        self.assertEqual((с1, ф1, св, фв, с2, ф2),
+                         (запис.ОПИС_СИСТЕМНИЙ, ("a.jpg",), запис.підказка_виду(), (), запис.підказка_таблиці(), ()))
+        # Запит опису — кілька речень у дусі слів власника: жодного поля, переліку, шкали чи оцінки.
+        слова = set(re.findall(r"[a-z_]+", (с1 + т1).lower()))
+        self.assertEqual(слова & set(запис.ПОЛЯ), set())
+        self.assertNotIn("###", с1 + т1)
+        self.assertIn("will later be laid out into a unified code table", с1)
+        self.assertIn("Черевики челсі", т1)
+        self.assertIn("=== DESCRIPTION ===\n" + ОПИС, тв)
+        self.assertIn("=== DESCRIPTION ===\n" + ОПИС, т2)
+        # Другий крок кадрів не бачить і знає це з першого рядка: без нього опис «the photos show…» давав відповідь прозою
+        # «I can't see any photos» замість JSON (вибірка 291, прогін 15: 16 відповідей у 14 речах; після — 0 у двох).
+        for т_ in (тв, т2):
+            self.assertIn("You get no photos: the description was written from them.", т_.split("\n", 1)[0])
+        # Вид і частини — окремим коротким запитом; решта таблиці — з уже відомим видом.
+        self.assertEqual(tuple(р_.split()[1] for р_ in св.splitlines() if р_.startswith("### ")), запис.ВИД)
+        поля = tuple(р_.split()[1] for р_ in с2.splitlines() if р_.startswith("### "))
+        self.assertEqual(поля, tuple(п for п in запис.поля_таблиці() if п not in запис.ВИД))
+        self.assertIn("=== THIS ITEM ===\nIts kind: ankle_boots.", т2)
+        self.assertEqual(set(поля) & set(запис.ОЦІНКИ), set())
+        self.assertIn("keep the description's value", с2)
+        # Таблиця бере код із відповіді другого кроку, а опис — з першого; оцінок, які модель дала без запиту, нема.
+        self.assertEqual((р["опис"], р["викликів"], р["код"]["material"]), (ОПИС, 3, "leather"))
+        self.assertEqual(next(iter(р["код"])), "kind")
+        self.assertNotIn("dressiness", р["код"])
+        self.assertEqual(р["крамниця_каже"], {"heel_shape": "stiletto"})
+
+    def test_таблиця_питає_кожне_поле_про_кожну_річ(self):
+        """Паспорт п.5 (власник 10.12 19:52 UTC): таблиця опису не обрізає — кожне поле про кожну річ, без поділу за
+        місцем; правила всіх полів ідуть у запит; чого річ не має — «none»."""
+        self.assertEqual(запис.поля_таблиці(), tuple(п for п in запис.поля_моделі(None) if п not in запис.ОЦІНКИ))
+        текст = запис.підказка_таблиці()
+        for поле in ("sleeve_length", "shoe_height", "handles", "drop"):
+            self.assertIn(f"### {поле} (", текст)
+        self.assertIn("read shoe_height from the upper edge", текст)
+        self.assertIn("Describe each handle and strap in handles", текст)
+        self.assertIn('a feature this item does not have is "none"', текст)
+        self.assertNotIn("leave out", текст)
+        повідомлення = запис.повідомлення_таблиці(ОПИС, "слова", вид="ankle_boots")
+        self.assertEqual(повідомлення.split("=== CHECKLIST ===")[1].strip().split(", "),
+                         [п for п in запис.поля_таблиці() if п not in запис.ВИД])
+
+    def test_перший_крок_дістає_назву_речі_а_тексту_крамниці_не_бачить(self):
+        """Паспорт пп.1, 12 (власник 10.12 19:52 UTC: «чому модель взагалі бачить текст крамниці? Її задача дивитися на
+        зображення.»): першому крокові — кадри й назва речі (підпис фото), без опису, параметрів, складу й мірок
+        крамниці і без заборон переказу; усе це цілком дістає другий крок."""
+        виклики = []
+        слова = "назва: Черевики челсі\nСклад: натуральна замша\nопис: Теплі черевики на байці"
+        запис.записати("взуття", слова, ("a.jpg",), двома_кроками(ВІДПОВІДЬ_ЧЕРЕВИКИ, виклики=виклики),
+                       таблиця="38: устілка 24,5 см", назва="Черевики челсі")
+        (с1, т1, _), _, (_, т2, _) = виклики
+        self.assertIn("=== PHOTO CAPTION ===\nЧеревики челсі", т1)
+        for слово in ("натуральна замша", "на байці", "24,5"):
+            self.assertNotIn(слово, т1)
+            self.assertIn(слово, т2)
+        self.assertNotIn("retell", с1)
+        # Яку річ описати, каже підпис — набір цілком; пише те, що бачить (власник 10.12 17:45 UTC); погоду й нагоду
+        # застосунок судить сам (вибірка 40: без цього 14 описів із 40 судили погоду й нагоду, з ним — 3); опис
+        # англійською прозою (вибірка 291: 22 описи українською, доки запит не казав мови; 122 — з заголовками й
+        # переліками, доки він не казав «без заголовків і переліків»).
+        self.assertIn("describe the clothing item named in the photo caption", с1)
+        self.assertIn("when it names a set, that is every piece of the set", с1)
+        self.assertIn("what you see of the item in the images", с1)
+        self.assertIn("the app judges those itself from what you describe", с1)
+        self.assertIn("Write in English, in plain prose, without headings or lists", с1)
+        self.assertTrue(т1.endswith("Describe in English what you see of this item in the images."))
 
     def test_один_запит_для_різних_місць_і_речі_без_місця(self):
         виклики = []
-
-        def модель(системний, текст, фото):
-            виклики.append((системний, текст, фото))
-            return ВІДПОВІДЬ_ЧЕРЕВИКИ
-
         for місце in ("верх", "сумка", "взуття", None):
-            запис.записати(місце, "Черевики челсі", ("a.jpg",), модель)
-        self.assertEqual(len(виклики), 4)
-        self.assertEqual(len(set(виклики)), 1)
+            запис.записати(місце, "Черевики челсі", ("a.jpg",), двома_кроками(ВІДПОВІДЬ_ЧЕРЕВИКИ, виклики=виклики))
+        self.assertEqual(len(виклики), 12)
+        self.assertEqual(len(set(виклики)), 3)
 
-    def test_картка_просить_оцінки_моделі_і_відкритий_запис(self):
-        виклики = []
-        запис.записати(None, "Черевики челсі", ("a.jpg",), lambda *а: виклики.append(а) or ВІДПОВІДЬ_ЧЕРЕВИКИ)
-        (текст, _, _), = виклики
-        for поле in ("warmth", "water_protection", "purpose", "other_observations"):
-            with self.subTest(поле=поле):
-                self.assertIn(f"### {поле} (", текст)
+    def test_картка_таблиці_просить_відкритий_запис_і_всі_види(self):
+        текст = запис.підказка_таблиці()
         self.assertIn("Use a listed code when it fits. If no code fits, use your own words", текст)
+        # Мовчання опису про видиме — «нема»; чого на фото не видно — лише слова крамниці (менеджер 11.12 16:51, наряд
+        # #5654). Запит виду ці правила не міняють: він лишається той самий, і перечитується лише таблиця.
+        self.assertIn("so a visible feature it does not name is not there", текст)
+        self.assertIn("comes only from the shop's words; where they are silent, write \"unknown\"", текст)
+        self.assertNotIn("so a visible feature it does not name is not there", запис.підказка_виду())
         відкрите = текст.split("### other_observations (", 1)[1].split("\n### ", 1)[0]
         self.assertIn("every further observable or stated fact about this item that no other field captures", відкрите)
-        види = текст.split("### kind (", 1)[1].split("\n### ", 1)[0]
-        коди = {р.split(":", 1)[0][2:] for р in види.splitlines() if р.startswith("- ")}
+        self.assertNotIn("### kind (", текст)
+        self.assertNotIn("### parts (", текст)
+        вид = запис.підказка_виду()
+        self.assertIn('Where they are silent, write "unknown"', вид)
+        self.assertIn("from description", вид.split("### kind (", 1)[1].split("\n", 1)[0])
+        види = вид.split("### kind (", 1)[1].split("\n### ", 1)[0]
+        рядки = [р.split(":", 1)[0][2:] for р in види.splitlines() if р.startswith("- ")]
         за_місцем = запис.ПОЛЯ["kind"]["значення"]["за_місцем"]
-        self.assertEqual(коди, {к for група in за_місцем.values() for к in група["коди"]})
+        self.assertEqual({р.split(" (", 1)[0] for р in рядки},
+                         {к for група in за_місцем.values() for к in група["коди"]})
+        # Код виду — з українською назвою: слово підпису фото модель зводить до коду через назву, а не через переклад.
+        назви = {f"{к} ({група['назви'][к]})" for група in за_місцем.values() for к in група["коди"]}
+        self.assertLessEqual(set(рядки), назви)
+        for поле in запис.ОЦІНКИ:
+            self.assertNotIn(f"### {поле} (", текст)
+
+    def test_вид_без_кадрів_загальний_і_місце_з_нього(self):
+        """Опис «drop or stud earrings» не розрізняє сусідніх видів; запит виду без кадрів пише загальний вид, і річ
+        дістає місце, а не «невідомо» (вибірка 300 двома кроками: 18 із 291 речей без місця — власні слова виду)."""
+        вид = запис.підказка_виду().split("### kind (", 1)[1].split("\n- ", 1)[0]
+        self.assertIn("write the general kind: necklace, necklace_choker, necklace_chain, earrings, bracelet, headwear",
+                      вид)
+        self.assertNotIn("general kind", запис.підказка().split("### kind (", 1)[1].split("\n### ", 1)[0])
+        таблиця = json.dumps({"code": {"kind": "earrings", "colour": [{"shade": "gold", "share": 1}], "material": "metal",
+                                       "metal_tone": "yellow", "shine": "high", "fastening": "none"}})
+        р = запис.записати(None, "Сережки", ("a.jpg",), двома_кроками(таблиця))
+        self.assertEqual((р["місце"], р["джерело_місця"]), ("сережки", "код"))
+
+    def test_вид_поза_переліком_одна_нова_спроба_з_ним_у_тексті(self):
+        """Без кадрів модель бере слово опису («pencil skirt») замість коду переліку, і місця з нього не взяти (вибірка
+        291: 21 річ без місця); запит виду повторюється раз, з цим словом у тексті, а решта таблиці — з виправленим
+        видом."""
+        виклики = []
+        види = iter([{"kind": "pencil_skirt", "parts": "none"}, {"kind": "skirt", "parts": "none"}])
+        таблиця = {"colour": [{"shade": "black", "share": 1}], "material": "textile", "fit": "slim", "lining": "none",
+                   "rise": "high"}
+
+        def модель(системний, текст, фото):
+            виклики.append((системний, текст))
+            if системний == запис.ОПИС_СИСТЕМНИЙ:
+                return ОПИС
+            return json.dumps({"code": next(види) if системний == запис.підказка_виду() else таблиця})
+        р = запис.записати(None, "Спідниця-олівець", ("a.jpg",), модель)
+        self.assertEqual([с for с, _ in виклики],
+                         [запис.ОПИС_СИСТЕМНИЙ, запис.підказка_виду(), запис.підказка_виду(), запис.підказка_таблиці()])
+        self.assertNotIn("=== NOTE ===", виклики[1][1])
+        self.assertIn('The kind "pencil_skirt" in your previous answer is not a listed code', виклики[2][1])
+        self.assertIn("Its kind: skirt.", виклики[3][1])
+        self.assertEqual((р["код"]["kind"], р["місце"], р["викликів"]), ("skirt", "низ", 4))
+
+    def test_що_це_за_річ_каже_підпис_а_інший_вид_опису_записано(self):
+        """Наряд #5654 п.2 (менеджер 10.12 21:50): що це за річ і з яких частин комплект — каже назва крамниці, за якою
+        модель шукала річ на кадрах; сумнів опису другий крок записує, а виду за ним не міняє (каталог, 11.12: за
+        правилом «вид — з опису» 109 речей із назвою-комплектом записано сукнею, 21 купальник — боді)."""
+        виклики = []
+        таблиця = {"colour": [{"shade": "black", "share": 1}], "material": "textile", "fit": "regular",
+                   "lining": "none", "rise": "high"}
+
+        def модель(системний, текст, фото):
+            виклики.append((системний, текст))
+            if системний == запис.ОПИС_СИСТЕМНИЙ:
+                return ОПИС
+            if системний == запис.підказка_виду():
+                return json.dumps({"code": {"kind": "shorts", "parts": "none"}, "from_shop": ["kind"],
+                                   "description_says": {"kind": "trousers", "parts": "none"}})
+            return json.dumps({"code": таблиця})
+        р = запис.записати(None, "назва: Шорти трикотажні", ("a.jpg",), модель, назва="Шорти трикотажні")
+        вид = виклики[1][1]
+        self.assertLess(вид.index("=== PHOTO CAPTION ===\nШорти трикотажні"), вид.index("=== DESCRIPTION ==="))
+        правило = запис.підказка_виду()
+        self.assertIn("What the item is and which parts a set has, the photo caption says", правило)
+        self.assertIn("keep the caption's and write the description's in description_says", правило)
+        self.assertNotIn("keep the description's", правило)
+        self.assertEqual((р["код"]["kind"], р["місце"], р["опис_каже"]), ("shorts", "низ", {"kind": "trousers"}))
+        self.assertIn("kind", р["крамниця"])
+        # Та сама думка опису, що й підпис, — не сумнів: її не записують.
+        self.assertNotIn("опис_каже", запис.розібрати(json.dumps({"code": {"kind": "shorts"},
+                                                                    "description_says": {"kind": "shorts"}}), "низ"))
+
+    def test_вид_за_словом_назви_пише_код_а_модель_обирає_лише_в_родині(self):
+        """Наряд #5654 пп.2, 4: ті самі слова назви — той самий вид. Запит виду без родини давав інший вид у 18 % речей
+        між двома проходами тих самих описів (проба 160, 11.12); слово назви з одним кодом пише вид без запиту, а з
+        кількома (родина) модель обирає лише серед них за описом."""
+        таблиця = ВІДПОВІДЬ_ЧЕРЕВИКИ
+        виклики = []
+        р = запис.записати(None, "назва: Чоботи", ("a.jpg",), двома_кроками(таблиця, виклики=виклики),
+                           назва="Чоботи зимові", вид_назви=lambda н: ["boots"] if "Чоботи" in н else [])
+        self.assertEqual([в[0] for в in виклики], [запис.ОПИС_СИСТЕМНИЙ, запис.підказка_таблиці()])
+        self.assertEqual((р["код"]["kind"], р["місце"], р["вид_з"], р["викликів"]), ("boots", "взуття", "назви", 2))
+        self.assertIn("Its kind: boots.", виклики[1][1])
+
+        відповіді = iter(["shoes", "loafers"])
+
+        def модель(системний, текст, фото):
+            виклики.append((системний, текст))
+            if системний == запис.ОПИС_СИСТЕМНИЙ:
+                return ОПИС
+            if системний == запис.підказка_виду():
+                return json.dumps({"code": {"kind": next(відповіді), "parts": "none"}})
+            return таблиця
+        виклики.clear()
+        р = запис.записати(None, "назва: Туфлі", ("a.jpg",), модель, назва="Туфлі замшеві",
+                           вид_назви=lambda н: ["lace_ups", "loafers"])
+        self.assertEqual([в[0] for в in виклики], [запис.ОПИС_СИСТЕМНИЙ, запис.підказка_виду(), запис.підказка_виду(),
+                                                   запис.підказка_таблиці()])
+        self.assertIn("=== KIND FROM CAPTION ===\nlace_ups, loafers", виклики[1][1])
+        self.assertIn('The kind "shoes" in your previous answer is not one of KIND FROM CAPTION', виклики[2][1])
+        self.assertEqual((р["код"]["kind"], р["вид_з"]), ("loafers", "родини назви"))
+        self.assertEqual([з for з in р["збої"] if з.startswith("kind")], [])
+        # Двічі поза родиною — перший код родини і збій у записі, а не вид, якого слово назви не називає.
+        відповіді = iter(["shoes", "shoes"])
+        р = запис.записати(None, "назва: Туфлі", ("a.jpg",), модель, назва="Туфлі", вид_назви=lambda н: ["lace_ups",
+                                                                                                         "loafers"])
+        self.assertEqual(р["код"]["kind"], "lace_ups")
+        self.assertTrue(р["збої"][0].startswith("kind: поза родиною назви (lace_ups, loafers)"))
+
+    def test_відповідь_першого_кроку_не_проза_одна_спроба_ще_й_таблиці_нема(self):
+        виклики = []
+        р = запис.записати("взуття", "Черевики", ("a.jpg",),
+                           двома_кроками(ВІДПОВІДЬ_ЧЕРЕВИКИ, опис=ВІДПОВІДЬ_ЧЕРЕВИКИ, виклики=виклики))
+        self.assertEqual([в[0] for в in виклики], [запис.ОПИС_СИСТЕМНИЙ] * 2)
+        self.assertEqual((р["код"], р["опис"], р["викликів"]), ({}, НЕВІДОМО, 2))
+        self.assertTrue(р["збої"][0].startswith("*: опису нема"))
+        self.assertIsNone(запис.прочитати_опис("Boots."))
+        self.assertEqual(запис.прочитати_опис(f"```\n{ОПИС}\n```"), ОПИС)
+
+    def test_зміна_таблиці_повторює_лише_другий_крок(self):
+        """Фото читають раз: з описами готового запису кадрів удруге не читають."""
+        р = запис.записати("взуття", "Черевики челсі", ("a.jpg",), двома_кроками(ВІДПОВІДЬ_ЧЕРЕВИКИ))
+        виклики = []
+        наново = запис.записати("взуття", "Черевики челсі", (), двома_кроками(ВІДПОВІДЬ_ЧЕРЕВИКИ, виклики=виклики),
+                                описи=запис.описи_запису(р))
+        self.assertEqual([(в[0], в[2]) for в in виклики], [(запис.підказка_виду(), ()), (запис.підказка_таблиці(), ())])
+        self.assertEqual((наново["код"], наново["опис"], наново["викликів"]), (р["код"], р["опис"], 2))
+        self.assertEqual(запис.описи_запису({"опис": НЕВІДОМО}), {})
+
+
+class ЗнайденеВОписі(unittest.TestCase):
+    """Наряд #5654 п.4: ті самі слова опису завжди дають той самий код — розкладає код (словник опису поза ядром,
+    `знайти(опис, місце)`), а модель на річ обирає серед знайденого. Ядро слів не читає: `знайти` тут — заглушка."""
+
+    def знайти(self, відповідь, *, місце="взуття", **знайдене):
+        бачило = []
+
+        def знайти(опис, місце_):
+            бачило.append((опис, місце_))
+            return знайдене
+        виклики = []
+        р = запис.записати(місце, "Черевики челсі", ("a.jpg",), двома_кроками(відповідь, виклики=виклики), знайти=знайти)
+        return р, бачило, виклики[-1][1]
+
+    def test_одне_знайдене_стає_кодом_кілька_вибір_моделі_поза_ними_не_певний(self):
+        відповідь = json.loads(ВІДПОВІДЬ_ЧЕРЕВИКИ)
+        відповідь["from_shop"].append("toe_shape")
+        р, бачило, текст = self.знайти(
+            json.dumps(відповідь), heel_shape=["block"], toe_shape=["round"], sole_thickness=["thin", "medium", "huge"],
+            tread=["lug", "ridged"], sleeve_length=["wrist"], nickname=["chelsea"], neckline={"shape": ["v"]})
+        self.assertEqual(бачило, [(ОПИС, "взуття")])
+        код = р["код"]
+        # Одне знайдене — код, хоч модель вагалась (toe_shape) чи погодилась (heel_shape).
+        self.assertEqual((код["heel_shape"], код["toe_shape"]), ("block", "round"))
+        # Кілька знайдених: вибір моделі серед них лишається (tread «lug»); поза ними — «не певний» між знайденими, а
+        # кандидат поза визначенням — збій, не значення.
+        self.assertEqual(код["tread"], "lug")
+        self.assertEqual(код["sole_thickness"], {НЕ_ПЕВНИЙ: ["thin", "medium"]})
+        self.assertIn("sole_thickness: словник опису: 'huge' поза переліком", р["збої"])
+        # Поле не цього місця, виведене кодом і частини поля іншого місця з того, що знайшов словник, у запис не йдуть.
+        self.assertEqual(код["sleeve_length"], "wrist")  # слово моделі лишається, як було (паспорт п.5)
+        self.assertNotIn("neckline", код)
+        self.assertEqual(р["з_опису"], ["heel_shape", "sole_thickness", "tread", "toe_shape"])
+        self.assertEqual(р["модель_каже"], {"toe_shape": {НЕ_ПЕВНИЙ: ["round", "almond"]}, "sole_thickness": "thick"})
+        self.assertNotIn("toe_shape", р["крамниця"])
+        self.assertIn("material", р["крамниця"])
+        # Модель бачить у запиті лише вибір серед кількох знайдених; одне знайдене ставить код, а її власне значення
+        # того поля лишається звіркою словника.
+        розділ = текст.split("=== READ FROM THE DESCRIPTION ===\n")[1].split("\n\n")[0].splitlines()
+        self.assertEqual(розділ[1:], ["- sole_thickness: one of thin, medium", "- tread: one of lug, ridged"])
+
+    def test_частини_й_перелік_принту(self):
+        відповідь = json.dumps({"code": {
+            "kind": "blouse", "fit": "regular", "sleeve_length": "wrist", "collar": "none", "hood": "none",
+            "neckline": {"shape": "v", "depth": "bust"},
+            "print": [{"motif": "floral", "scale": "small"}, {"motif": "stripes"}]}})
+        р, _, текст = self.знайти(відповідь, місце="верх", neckline={"shape": ["round"], "depth": ["collarbone", "bust"]},
+                                  print={"motif": ["floral", "check"], "scale": ["large"]})
+        self.assertEqual(р["код"]["neckline"], {"shape": "round", "depth": "bust"})
+        # Пункт на кожен знайдений мотив і лише на них; решту частин пункту дає модель, а не словник.
+        self.assertEqual(р["код"]["print"], [{"motif": "floral", "scale": "small"}, {"motif": "check"}])
+        self.assertIn("- neckline.depth: one of collarbone, bust", текст)
+        self.assertNotIn("neckline.shape", текст)
+        self.assertIn("- print: one entry for each motif: floral, check", текст)
+        self.assertEqual(set(р["модель_каже"]), {"neckline", "print"})
+
+    def test_без_знайденого_запит_і_запис_як_були(self):
+        р, бачило, текст = self.знайти(ВІДПОВІДЬ_ЧЕРЕВИКИ, місце=None)
+        self.assertEqual(бачило, [(ОПИС, "взуття")])  # місце для словника — з прочитаного виду
+        self.assertNotIn("READ FROM THE DESCRIPTION", текст)
+        self.assertNotIn("з_опису", р)
+        self.assertEqual(р["код"]["toe_shape"], {НЕ_ПЕВНИЙ: ["round", "almond"]})
+
+    def test_набір_словник_не_читає(self):
+        """Опис набору — про всі частини разом: «hem falls to the ankle» штанів не стає довжиною набору."""
+        бачило = []
+        знайдене, збої = запис._знайдене(lambda о, м: бачило.append(м) or {"length": ["ankle"]}, ОПИС, "комплект")
+        self.assertEqual((знайдене, збої, бачило), ({}, [], []))
 
 
 class БезМісця(unittest.TestCase):
     """Місце речі без вхідного місця береться з виду, визначеного моделлю."""
 
-    def test_місце_з_виду_одним_викликом(self):
+    def test_місце_з_виду_двома_кроками(self):
         виклики = []
-
-        def модель(системний, користувацький, фото):
-            виклики.append(системний)
-            return ВІДПОВІДЬ_ЧЕРЕВИКИ
-        р = запис.записати(None, "Черевики челсі", ("a.jpg",), модель)
-        self.assertEqual((len(виклики), р["викликів"]), (1, 1))
-        self.assertEqual(виклики[0], запис.підказка(True))
+        р = запис.записати(None, "Черевики челсі", ("a.jpg",), двома_кроками(ВІДПОВІДЬ_ЧЕРЕВИКИ, виклики=виклики))
+        self.assertEqual(([в[0] for в in виклики], р["викликів"]),
+                         ([запис.ОПИС_СИСТЕМНИЙ, запис.підказка_виду(), запис.підказка_таблиці()], 3))
         self.assertEqual((р["місце"], р["джерело_місця"]), ("взуття", "код"))
-        за_місцем = запис.записати("взуття", "Черевики челсі", ("a.jpg",), lambda с, к, ф: ВІДПОВІДЬ_ЧЕРЕВИКИ)
+        за_місцем = запис.записати("взуття", "Черевики челсі", ("a.jpg",), двома_кроками(ВІДПОВІДЬ_ЧЕРЕВИКИ))
         self.assertEqual(р["код"], за_місцем["код"])
         self.assertEqual(р["код"]["sleeve_length"], "wrist")
 
@@ -116,13 +388,13 @@ class БезМісця(unittest.TestCase):
                            ({"kind": {"uncertain": ["pullover", "cardigan"]}}, {НЕ_ПЕВНИЙ: ["верх", "верхній_шар"]}),
                            ({"kind": "unknown"}, НЕВІДОМО), ({}, НЕВІДОМО)):
             with self.subTest(код=код):
-                р = запис.записати(None, "Річ", ("a.jpg",), lambda с, к, ф, код=код: json.dumps({"code": код}))
+                р = запис.з_відповіді(json.dumps({"code": код}))
                 self.assertEqual((р["місце"], р["джерело_місця"]), (місце, "код"))
 
     def test_без_виду_лишаються_поля_всіх_місць(self):
         """Невідоме місце не заважає зберегти поля, заповнені моделлю."""
         код = {"kind": "unknown", "material": "leather", "colour": {"shade": "black"}, "heel_shape": "stiletto"}
-        р = запис.записати(None, "Річ", ("a.jpg",), lambda с, к, ф: json.dumps({"code": код}))
+        р = запис.з_відповіді(json.dumps({"code": код}))
         self.assertEqual(р["місце"], НЕВІДОМО)
         self.assertEqual(р["код"]["material"], "leather")
         self.assertIn("colour", р["код"])
@@ -144,13 +416,13 @@ class Розбір(unittest.TestCase):
         """Крок 6 #5657: код каже «невідомо», а слово моделі не губиться: у `слова` — слова поля, що не лягли у форму
         (код), слова крамниці у відповіді моделі й слова частин; «unknown» і порожні об'єкти — не слова."""
         р = запис.розібрати(ВІДПОВІДЬ_БИТА, "взуття")
-        self.assertEqual(р["слова"], {"code": {"dressiness": "neat–home", "heel_cm": -2}})
+        self.assertEqual(р["слова"], {"code": {"dressiness": "dressy", "heel_cm": -2}})
         текст = json.dumps({"code": {"kind": "ankle_boots", "heel_cm": "not applicable: flat boots", "tread": "unknown",
                                      "details": [{"what": "unknown", "where": "unknown"}],
                                      "insulation": {"degree": "unknown", "filling": "unknown"}},
-                            "shop_says": {"dressiness": "neat–home", "fit": "unknown"}}, ensure_ascii=False)
+                            "shop_says": {"dressiness": "dressy", "fit": "unknown"}}, ensure_ascii=False)
         р = запис.розібрати(текст, "взуття")
-        self.assertEqual(р["слова"], {"code": {"heel_cm": "not applicable: flat boots"}, "shop_says": {"dressiness": "neat–home"}})
+        self.assertEqual(р["слова"], {"code": {"heel_cm": "not applicable: flat boots"}, "shop_says": {"dressiness": "dressy"}})
         # виведене поле модель не пише — що написала, лишається словом, а код його виводить сам
         self.assertEqual(запис.розібрати(ВІДПОВІДЬ_ЧЕРЕВИКИ, "взуття")["слова"], {"code": {"nickname": "chelsea"}})
         self.assertNotIn("слова", запис.розібрати(json.dumps({"code": {"kind": "ankle_boots", "tread": "lug"}}), "взуття"))
@@ -169,20 +441,25 @@ class Розбір(unittest.TestCase):
             with self.subTest(слово=слово):
                 р = запис.розібрати(json.dumps({"code": {"heel_cm": слово}}), "взуття")
                 self.assertEqual(р["код"]["heel_cm"], код)
-                self.assertEqual(bool(р.get("слова")), код == НЕВІДОМО)
+                self.assertEqual(bool(р.get("слова")), код == НЕВІДОМО and слово != "uncertain")  # «uncertain» — стан
 
     def test_слова_частини_комплекту_йдуть_у_слова_набору_за_номером(self):
         набір = json.dumps({"code": {"kind": "set", "parts": [{"kind": "jacket", "slot": "верхній_шар"},
-                                                              {"kind": "trousers", "slot": "низ"}]}})
-        частини = {"jacket": {"kind": "jacket", "dressiness": "neat–home"}, "trousers": {"kind": "trousers", "fit": "relaxed"}}
+                                                              {"kind": "trousers", "slot": "низ"}],
+                                     "exposure": "none", "lining": "none", "collar": "none", "rise": "unknown"}})
+        повні = {"exposure": "none", "lining": "none", "collar": "none", "rise": "unknown"}  # таблиця, а не огризок
+        частини = {"jacket": {"kind": "jacket", "length": -2, **повні},
+                   "trousers": {"kind": "trousers", "fit": "relaxed", **повні}}
 
         def модель(системний, текст, фото):
+            if системний == запис.ОПИС_СИСТЕМНИЙ:
+                return ОПИС
             for вид, код in частини.items():
                 if f'a "{вид}"' in текст:
                     return json.dumps({"code": код, "shop_says": {"fit": "loose"} if вид == "trousers" else {}})
             return набір
         р = запис.записати(None, "Костюм", ("a.jpg",), модель)
-        self.assertEqual(р["слова"], {"parts": {"1": {"code": {"dressiness": "neat–home"}}}})
+        self.assertEqual(р["слова"], {"parts": {"1": {"code": {"length": -2}}}})
         self.assertEqual(р["частини_запису"][1]["крамниця_каже"], {"fit": "loose"})  # слово крамниці частини не губиться
 
     def test_вид_поза_переліком_дістає_код_від_назви_і_місце_від_слова(self):
@@ -191,72 +468,101 @@ class Розбір(unittest.TestCase):
                                   ("sundress", "dress", "сукня"), ("necklace", "necklace", "кольє"),
                                   ("earrings", "earrings", "сережки"), ("bracelet", "bracelet", "браслет")):
             with self.subTest(слово=слово):
-                р = запис.записати(None, "Річ", ("a.jpg",), lambda с, к, ф, слово=слово: json.dumps({"code": {"kind": слово}}))
+                р = запис.з_відповіді(json.dumps({"code": {"kind": слово}}))
                 self.assertEqual((р["код"]["kind"], р["місце"]), (код, місце))
                 self.assertEqual(р["збої"], [])
         self.assertEqual(запис.місця_виду("bottoms"), ())  # неоднозначне слово місцем не стає
 
-    def test_причина_невідомого_й_none_в_записі(self):
-        """Крок 4а #5657: про поле без значення модель каже, що дивилась і чому нічого не знайшла (`why`); причина
-        стосується лише поля, що є в коді, і лише рядком."""
-        текст = json.dumps({"code": {"kind": "ankle_boots", "hood": "none", "exposure": "unknown", "tread": "lug"},
-                            "why": {"hood": "boots have no hood", "exposure": "closed upper, shop silent",
-                                    "tread": 5, "dress_code": "не в коді"}, "description": "Черевики."}, ensure_ascii=False)
-        р = запис.розібрати(текст, "взуття")
-        self.assertEqual(р["причини"], {"hood": "boots have no hood", "exposure": "closed upper, shop silent"})
-        self.assertNotIn("причини", запис.розібрати(ВІДПОВІДЬ_ЧЕРЕВИКИ, "взуття"))
-
-    def test_перелік_полів_у_повідомленні_кожне_поле_моделі_раз_і_вид_першим(self):
-        """Крок 4а #5657: повідомлення про річ несе перелік усіх полів моделі (без виведених), вид — першим, щоб модель
-        не пропускала поле мовчки."""
-        повідомлення = запис.повідомлення("слова", 2)
-        перелік = повідомлення.split("=== CHECKLIST ===")[1].strip().splitlines()[-1].split(", ")
-        self.assertEqual(перелік[0], "kind")
-        self.assertEqual(sorted(перелік), sorted(запис.поля_моделі(None)))
+    def test_перелік_полів_у_повідомленні_таблиці_кожне_поле_раз_а_вид_окремо(self):
+        """Крок 4а #5657: повідомлення другого кроку несе перелік усіх полів таблиці (без виведених і оцінок), щоб модель
+        не пропускала поле мовчки; вид і частини — перелік окремого запиту виду."""
+        перелік = запис.повідомлення_таблиці(ОПИС, "слова").split("=== CHECKLIST ===")[1].strip().split(", ")
+        вид = запис.повідомлення_виду(ОПИС, "слова").split("=== CHECKLIST ===")[1].strip().split(", ")
+        self.assertEqual(вид, list(запис.ВИД))
+        self.assertEqual(sorted(перелік + вид), sorted(запис.поля_таблиці()))
         self.assertEqual(len(перелік), len(set(перелік)))
-        self.assertIn('"why"', запис.підказка(True))
-        self.assertNotIn('"why"', запис.підказка())
+        for текст in (запис.підказка(), запис.підказка_таблиці(), запис.підказка_виду(), запис.ОПИС_СИСТЕМНИЙ):
+            self.assertNotIn('"why"', текст)
 
-    def test_комплект_читають_частинами_кожну_раз_і_поля_частини_лише_з_її_читання(self):
-        """Крок 4а #5657 (рішення менеджера 10.12): перше читання дає набір і частини (вид, місце), кожну частину — окремий
-        виклик тим самим запитом; поля частини беруться з її читання, а не з рівня набору."""
-        набір = json.dumps({"code": {"kind": "set", "warmth": "light", "colour": [{"shade": "black", "share": 1}],
-                                     "parts": [{"kind": "jacket", "slot": "верхній_шар", "warmth": "warm"},
-                                               {"kind": "trousers", "slot": "низ"}]},
-                            "description": "Чорний костюм з жакета й штанів."}, ensure_ascii=False)
-        частина = {"jacket": {"kind": "jacket", "warmth": "light", "dressiness": "neat", "water_protection": "not_protected",
-                              "exposure": "none", "fit": "relaxed"},
-                   "trousers": {"kind": "trousers", "warmth": "medium", "dressiness": "everyday–neat",
-                                "water_protection": "unknown", "exposure": "none", "fit": "relaxed"}}
+    def test_комплект_читають_частинами_кожну_раз_і_поля_частини_лише_з_її_таблиці(self):
+        """Рішення менеджера 10.12, паспорт п.1: таблиця набору дає частини (вид, місце), кожну частину описують тими
+        самими кадрами й розкладають окремо; поля частини — з її таблиці, а не з рівня набору."""
+        набір = json.dumps({"code": {"kind": "set", "colour": [{"shade": "black", "share": 1}],
+                                     "parts": [{"kind": "jacket", "slot": "верхній_шар", "fit": "slim"},
+                                               {"kind": "trousers", "slot": "низ"}],
+                                     "exposure": "none", "lining": "none", "collar": "none"}}, ensure_ascii=False)
+        частина = {"jacket": {"kind": "jacket", "dressiness": "neat", "exposure": "none", "fit": "relaxed", "lining": "none",
+                              "collar": "none"},
+                   "trousers": {"kind": "trousers", "exposure": "none", "fit": "relaxed", "rise": "high", "lining": "none"}}
         виклики = []
 
         def модель(системний, текст, фото):
-            виклики.append((системний, текст))
+            виклики.append((системний, текст, фото))
+            if системний == запис.ОПИС_СИСТЕМНИЙ:
+                for вид in частина:
+                    if f'a "{вид}"' in текст:
+                        return f"A black {вид}, described on its own from the same photos as the whole set."
+                return "A black suit of a jacket and trousers, sold together as one set."
             for вид, код in частина.items():
                 if f'a "{вид}"' in текст:
-                    return json.dumps({"code": код, "why": {"water_protection": "fabric not stated"},
-                                       "description": f"Частина {вид}, окремо прочитана."}, ensure_ascii=False)
+                    return json.dumps({"code": код}, ensure_ascii=False)
             return набір
         р = запис.записати(None, "Костюм", ("a.jpg",), модель)
-        self.assertEqual(р["викликів"], 3)
-        self.assertEqual(len(виклики), 3)
-        self.assertEqual({в[0] for в in виклики}, {запис.підказка(True)})
+        # Опис набору, вид і частини, таблиця набору; кожна частина — опис і таблиця з видом із переліку частин.
+        self.assertEqual(р["викликів"], 7)
+        self.assertEqual([в[0] for в in виклики],
+                         [запис.ОПИС_СИСТЕМНИЙ, запис.підказка_виду(), запис.підказка_таблиці(),
+                          запис.ОПИС_СИСТЕМНИЙ, запис.підказка_таблиці(), запис.ОПИС_СИСТЕМНИЙ,
+                          запис.підказка_таблиці()])
+        self.assertEqual({в[2] for в in виклики if в[0] == запис.ОПИС_СИСТЕМНИЙ}, {("a.jpg",)})
         self.assertNotIn("=== THIS ITEM ===", виклики[0][1])
-        self.assertIn("part 2 of 2", виклики[2][1])
+        self.assertIn("part 2 of 2", виклики[5][1])
+        self.assertIn("A black trousers, described on its own", виклики[6][1])
+        self.assertEqual([р_["kind"] for р_ in р["код"]["parts"]], ["jacket", "trousers"])
         жакет, штани = р["код"]["parts"]
-        self.assertEqual((жакет["slot"], жакет["warmth"], жакет["dressiness"]), ("верхній_шар", "light", "neat"))
-        self.assertEqual((штани["slot"], штани["warmth"]), ("низ", "medium"))
+        self.assertEqual((жакет["slot"], жакет["fit"], штани["slot"], штани["rise"]), ("верхній_шар", "relaxed", "низ", "high"))
         self.assertNotIn("colour", жакет)  # колір набору в частину не переноситься
-        self.assertEqual(р["частини_запису"][1]["причини"], {"water_protection": "fabric not stated"})
-        self.assertEqual(р["код"]["warmth"], "light")
+        self.assertNotIn("dressiness", жакет)  # оцінок другий крок не пише й у частині
+        self.assertEqual(р["частини_запису"][0]["опис"], "A black jacket, described on its own from the same photos as the whole set.")
+        self.assertEqual(запис.описи_запису(р)["частини"]["2"], р["частини_запису"][1]["опис"])
+
+    def test_лише_перший_крок_описує_набір_і_частини_а_таблиця_потім_без_кадрів(self):
+        """Наряд #5654, порядок: перший крок на весь каталог — опис, вид і частини набору, опис кожної частини, без
+        таблиці; таблицю потім пише другий крок з тих описів, кадрів удруге не читаючи."""
+        набір = json.dumps({"code": {"kind": "set", "parts": [{"kind": "jacket", "slot": "верхній_шар"},
+                                                              {"kind": "trousers", "slot": "низ"}]}})
+        виклики = []
+
+        def модель(системний, текст, фото):
+            виклики.append(системний)
+            if системний == запис.ОПИС_СИСТЕМНИЙ:
+                for вид in ("jacket", "trousers"):
+                    if f'a "{вид}"' in текст:
+                        return f"A black {вид}, described on its own from the same photos as the whole set."
+                return "A black suit of a jacket and trousers, sold together as one set."
+            if системний == запис.підказка_виду() or "jacket" not in текст and "trousers" not in текст:
+                return набір
+            return json.dumps({"code": {"kind": "jacket" if "jacket" in текст else "trousers"}})
+        р = запис.описати_річ(None, "Костюм", ("a.jpg",), модель)
+        self.assertEqual(виклики, [запис.ОПИС_СИСТЕМНИЙ, запис.підказка_виду(), запис.ОПИС_СИСТЕМНИЙ,
+                                   запис.ОПИС_СИСТЕМНИЙ])
+        self.assertEqual((р["викликів"], р["місце"], р["код"]["kind"]), (4, "комплект", "set"))
+        self.assertEqual(запис.описи_запису(р), {"опис": "A black suit of a jacket and trousers, sold together as one set.",
+                                                 "частини": {"1": "A black jacket, described on its own from the same photos as the whole set.",
+                                                             "2": "A black trousers, described on its own from the same photos as the whole set."}})
+        виклики.clear()
+        р2 = запис.записати(None, "Костюм", ("a.jpg",), модель, описи=запис.описи_запису(р))
+        self.assertNotIn(запис.ОПИС_СИСТЕМНИЙ, виклики)
+        self.assertEqual([ч["kind"] for ч in р2["код"]["parts"]], ["jacket", "trousers"])
 
     def test_частина_що_не_прочиталась_лишає_вид_і_місце_а_збій_пишеться(self):
-        набір = json.dumps({"code": {"kind": "set", "parts": [{"kind": "jacket", "slot": "верхній_шар"}]},
-                            "description": "Костюм."}, ensure_ascii=False)
-        відповіді = iter([набір, "не JSON", "ще не JSON"])
-        р = запис.записати(None, "Костюм", ("a.jpg",), lambda *а: next(відповіді))
+        набір = json.dumps({"code": {"kind": "set", "parts": [{"kind": "jacket", "slot": "верхній_шар"}],
+                                     "exposure": "none", "fit": "relaxed", "lining": "none", "collar": "none"}})
+        відповіді = iter([набір, набір, "не JSON", "ще не JSON"])
+        р = запис.записати(None, "Костюм", ("a.jpg",),
+                           lambda с, т, ф: ОПИС if с == запис.ОПИС_СИСТЕМНИЙ else next(відповіді))
         self.assertEqual(р["код"]["parts"], [{"kind": "jacket", "slot": "верхній_шар"}])
-        self.assertEqual(р["викликів"], 3)  # набір і дві спроби частини
+        self.assertEqual(р["викликів"], 6)  # опис, вид і таблиця набору, опис частини й дві спроби її таблиці
         self.assertTrue(any(з.startswith("parts[1]: частину не прочитано") for з in р["збої"]))
 
     def test_поле_іншого_місця_зберігається_а_виведене_відкинуто(self):
@@ -279,7 +585,8 @@ class Розбір(unittest.TestCase):
 
     def test_none_для_переліку_один_обʼєкт_списком_і_обʼєкт_без_відомої_частини(self):
         # Записане з проходу 40 речей: «немає ремінців» — none простого поля «кілька»; утеплення одним об'єктом
-        # у списку; принт, чиї частини всі «невідомо», і порожній перелік — не значення (поле невідоме, збій видно).
+        # у списку; принт, чиї частини всі «невідомо», — той самий стан «невідомо» без збою; порожній перелік —
+        # «нема» (правило таблиці: «none» за порожній перелік), а не збій, що гасить поле (наряд #5654, після п.6).
         р = запис.розібрати(json.dumps({"code": {
             "kind": "ankle_boots", "shoe_straps": "none", "insulation": [{"degree": "warm", "filling": "unknown"}],
             "print": [{"motif": "unknown"}], "trim": ["unknown"], "details": [],
@@ -287,20 +594,124 @@ class Розбір(unittest.TestCase):
         к = р["код"]
         self.assertEqual(к["shoe_straps"], "none")
         self.assertEqual(к["insulation"], {"degree": "warm", "filling": НЕВІДОМО})
-        self.assertEqual(к.get("print", НЕВІДОМО), НЕВІДОМО)
-        self.assertEqual([з.split(":")[0] for з in р["збої"] if з.startswith("print")], ["print"])
+        self.assertEqual(к["print"], НЕВІДОМО)
         self.assertEqual(к["trim"], НЕВІДОМО)  # ["unknown"] — той самий стан, без збою
-        self.assertEqual(к.get("details", НЕВІДОМО), НЕВІДОМО)
+        self.assertEqual(к["details"], "none")
         self.assertEqual(к["fastening"], "none")  # головна частина «нема» — поле «нема»
         self.assertEqual(к["metal_tone"], "none")
         # «none» поля з частинами доходить і до виведених полів (прізвисько читає утеплення й частини комплекту)
         пальто = json.dumps({"code": {"kind": "coat", "insulation": "none", "fastening": "none"}})
-        self.assertEqual(запис.записати("верхній_шар", {}, [], lambda *а: пальто)["код"]["insulation"], "none")
+        self.assertEqual(запис.з_відповіді(пальто, "верхній_шар")["код"]["insulation"], "none")
         діапазон = json.dumps({"code": {"dressiness": {"from": "neat", "to": "smart"}}})
         self.assertEqual(запис.розібрати(діапазон, "верх")["код"]["dressiness"], "neat–smart")
         бахрома = [{"what": "fringe", "where": "hem", "motif": "none"}]  # частина «нема» — бахрома без мотиву
         self.assertEqual(запис.розібрати(json.dumps({"code": {"trim": бахрома}}), "верх")["код"]["trim"], бахрома)
-        self.assertEqual(sorted(з.split(":")[0] for з in р["збої"]), ["details", "print"])
+        self.assertEqual(р["збої"], [])
+
+    def test_пункт_із_самих_невідомих_частин_не_збій_і_не_губить_відомих(self):
+        # Таблиця каталогу 11.12: details {"what": "unknown", "where": "unknown"} — збій форми у 3 092 речах, handles —
+        # у 1 898, pockets — у 1 765; у 83 відповідях такий пункт стояв поруч із відомими, і поле губило їх цілим.
+        невідоме = {"what": "unknown", "where": "unknown"}
+        for в in (невідоме, [невідоме], [невідоме, "unknown"]):
+            self.assertEqual(запис.поле_запису("details", в, "верх", повний=True), (НЕВІДОМО, None))
+        self.assertEqual(запис.поле_запису("details", [невідоме, {"what": "pleats", "where": "unknown"}], "низ",
+                                           повний=True), ([{"what": "pleats", "where": НЕВІДОМО}], None))
+        застібка = [{"means": "zip", "where": "front", "visibility": "visible"},
+                    {"means": "unknown", "where": "unknown", "visibility": "unknown"}]
+        з, збій = запис.поле_запису("fastening", застібка, "верхній_шар", повний=True)
+        self.assertEqual((з, збій), ([{"means": "zip", "where": "front", "visibility": "visible"}], None))
+        # частина поза визначенням чи порожній об'єкт — і далі збій форми, а не «невідомо»
+        self.assertIsNotNone(запис.поле_запису("details", {"colour": "unknown"}, "верх", повний=True)[1])
+        self.assertIsNotNone(запис.поле_запису("details", [{}], "верх", повний=True)[1])
+
+    def test_значення_поза_переліком_не_гасить_поля(self):
+        """Наряд #5654, абзац після п.6: значення поза переліком не гасить усього поля. Форми — з відповідей таблиці
+        каталогу 11.12 (журнал проходу): слово поза словником відтінків, слово крамниці (`midi`, `beige`), порожній
+        перелік, «не певний» з однаковими кандидатами, об'єкт з одним ключем, частина пункту поза визначенням,
+        частина комплекту назвою виду, проміжок шкали, написаний з другого кінця."""
+        def поле(п, в, місце="верх"):
+            return запис.поле_запису(п, в, місце, повний=True)
+
+        # Колір: слово поза словником лишається як є на своєму місці, названі правильно — теж.
+        колір = [{"shade": "black", "share": 0.7}, {"shade": "milky white", "share": 0.3}]
+        self.assertEqual(поле("colour", колір), (колір, None))
+        self.assertEqual(запис.поле_факту("colour", колір, "верх"), ([{"shade": "black", "share": 1}], None))
+        # основний відтінок поза словником: запис тримає обидва, а читач кольору з другого не вигадує
+        основний = [{"shade": "light_grayish_yellow", "share": 0.6}, {"shade": "black", "share": 0.4}]
+        self.assertEqual(поле("colour", основний), (основний, None))
+        self.assertEqual(запис.поле_факту("colour", основний, "верх"), (None, None))
+        # Слова крамниці: не збій, а слово крамниці як є.
+        р = запис.розібрати(json.dumps({"code": {"kind": "skirt", "length": "mid_calf"},
+                                        "shop_says": {"length": "midi", "colour": "beige", "print": [],
+                                                      "sleeve_length": "short sleeve (короткий рукав)"}}), "низ")
+        self.assertEqual(р["збої"], [])
+        self.assertEqual(р["крамниця_каже"], {"length": "midi", "colour": [{"shade": "beige"}],
+                                               "sleeve_length": "short sleeve (короткий рукав)"})
+        склад = "100% polyester shell, 100% viscose lining"
+        р = запис.розібрати(json.dumps({"code": {"kind": "coat"}, "shop_says": {"fiber": склад, "heel_cm": "low"}}),
+                            "верхній_шар")
+        self.assertEqual((р["збої"], р["крамниця_каже"]), ([], {"fiber": [склад], "heel_cm": "low"}))
+        # Порожній перелік — «нема»; «не певний» з однаковими кандидатами — цей кандидат; «uncertain» — «невідомо».
+        self.assertEqual(поле("shoe_straps", [], "взуття"), ("none", None))
+        self.assertEqual(поле("heel_cm", {"uncertain": [2.5, 2.5]}, "взуття"), (2.5, None))
+        self.assertEqual(поле("length", "uncertain"), (НЕВІДОМО, None))
+        # Об'єкт з одним ключем там, де значення — слово: його значення; ключ-стан — стан.
+        self.assertEqual(поле("shoe_straps", [{"kind": "ankle"}], "взуття"), (["ankle"], None))
+        self.assertEqual(поле("surface_zone", {"zone": "all_over"}), (["all_over"], None))
+        self.assertEqual(поле("worn_at", {"value": "none"}, "кольє"), ("none", None))
+        self.assertEqual(поле("shop_season", {"unknown": True}), (НЕВІДОМО, None))
+        self.assertEqual(поле("shoe_straps", [{"kind": "over_toes", "where": "vamp"}], "взуття"), (["over_toes"], None))
+        self.assertEqual(поле("worn_at", ["unknown", "unknown"], "кольє"), (НЕВІДОМО, None))
+        self.assertEqual(поле("worn_at", [{"from": "unknown", "to": "unknown"}], "пояс"), (НЕВІДОМО, None))
+        # Слово крамниці під назвою поля, якого нема у визначенні, лишається серед слів як є.
+        розбір = запис.розібрати(json.dumps({"code": {"kind": "belt"}, "shop_says": {"width": "3 cm"}}), "пояс")
+        self.assertEqual((розбір["збої"], розбір["слова"]), ([], {"shop_says": {"width": "3 cm"}}))
+        # Слова замість об'єкта частин і кілька значень поля «одне» лишаються в повному записі як названо.
+        відкрите = "open toe and open heel; the upper is an open mesh of cord"
+        self.assertEqual(поле("exposure", відкрите, "взуття"), (відкрите, None))
+        self.assertEqual(запис.поле_факту("exposure", відкрите, "взуття"), (None, None))
+        self.assertEqual(поле("construction", ["jersey", "knit"]), (["jersey", "knit"], None))
+        self.assertEqual(поле("colour", [{"shade": "black", "share": "unknown"}]), ([{"shade": "black"}], None))
+        # Пункт, який не читається, випадає сам; прочитані поруч лишаються, збій називає те, що випало. Слова моделі
+        # об'єктом (`{"part": "front tab", "placement": "vamp"}`) — пункт повного запису як є; читач бере лише код.
+        ремінці = [{"part": "front tab", "count": 2}, "ankle"]
+        з, збій = поле("shoe_straps", ремінці, "взуття")
+        self.assertEqual(з, ["ankle"])
+        self.assertIn("front tab", збій)
+        ремінці = [{"part": "front tab", "placement": "vamp"}, "ankle"]
+        self.assertEqual(поле("shoe_straps", ремінці, "взуття"), (ремінці, None))
+        self.assertEqual(запис.поле_факту("shoe_straps", ремінці, "взуття"), (["ankle"], None))
+        ділянки = [{"region": "upper", "colour": "grey"}, {"region": "sole", "colour": "navy"}]
+        self.assertEqual(поле("colour_regions", ділянки, "взуття"), (ділянки, None))
+        # Кілька значень частини «одне» — у повному записі як названо; читач бере решту частин пункту, а пункт без
+        # прочитаної головної частини випадає.
+        принт = [{"motif": "floral", "placement": ["hem", "sleeves"]}]
+        self.assertEqual(поле("print", принт, "сукня"), (принт, None))
+        self.assertEqual(запис.поле_факту("print", принт, "сукня"), ([{"motif": "floral"}], None))
+        self.assertEqual(поле("print", [{"motif": "floral", "placement": ["all_over"]}], "сукня"),
+                         ([{"motif": "floral", "placement": "all_over"}], None))
+        # Частини exposure незалежні: «нема» відкритої спини не гасить відкритого живота.
+        відкрите = {"open_back": "none", "open_shoulders": "none", "midriff_exposure": "midriff bare below the hem",
+                    "cutout_where": "none", "slit_height": "none"}
+        self.assertEqual(поле("exposure", відкрите, "верх"), (відкрите, None))
+        self.assertEqual(поле("exposure", dict.fromkeys(відкрите, "none"), "верх"), ("none", None))
+        # `{"abstract": true}` — цей код; перелік з одного слова поля «одне» — це слово.
+        self.assertEqual(поле("jewellery_motif", {"abstract": True}, "кольє"), (["abstract"], None))
+        self.assertEqual(поле("breathability", ["breathable fabric"]), ("breathable fabric", None))
+        # Частина пункту поза визначенням лишається в записі; читач бере лише свої частини.
+        деталі = [{"what": "pleats", "where": "front", "note": "pressed"}]
+        self.assertEqual(поле("details", деталі, "низ"), (деталі, None))
+        self.assertEqual(запис.поле_факту("details", деталі, "низ"), ([{"what": "pleats", "where": "front"}], None))
+        # Слово поза шкалою лишається як є; проміжок, написаний з другого кінця, — той самий проміжок.
+        self.assertEqual(поле("length", "upper thigh"), ("upper thigh", None))
+        self.assertEqual(запис.поле_факту("length", "upper thigh", "верх"), (None, None))
+        self.assertEqual(поле("length", "mid_calf–below_knee", "низ"), ("below_knee–mid_calf", None))
+        # Шкали оцінок закриті: слова поза щаблями ошатності запис не тримає.
+        self.assertEqual(поле("dressiness", "dressy")[0], НЕВІДОМО)
+        # Частина комплекту назвою виду — та сама частина; мірка числом рядком — число.
+        self.assertEqual([ч["kind"] for ч in поле("parts", ["jacket", {"kind": "trousers"}], "комплект")[0]],
+                         ["jacket", "trousers"])
+        self.assertEqual(поле("shop_measurements", [{"what": "garment_length", "value": "34"}])[0][0]["value"], 34)
 
     def test_не_json_нічого_не_вгадує(self):
         р = запис.розібрати("вибачте, не можу", "верх")
@@ -313,7 +724,7 @@ class ВиведенняЙРядокКандидата(unittest.TestCase):
         """Кандидат стилістці — опис запису й лише те, чого опис не каже: тепло й ошатність щаблями шкал запису
         назвою (тепло взуття без шкали — ступенем утеплення), гілка палітри, факти рангу (наряд Запис-речі-читачі-кодів, «Запит стилістці — опис речі»). Колонок
         кодів, їхніх джерел і стислого рядка нема: жоден факт про річ не йде стилістці двічі."""
-        р = запис.записати("взуття", "Черевики челсі", ("a.jpg",), lambda с, к, ф: ВІДПОВІДЬ_ЧЕРЕВИКИ)
+        р = запис.з_відповіді(ВІДПОВІДЬ_ЧЕРЕВИКИ, "взуття")
         к = р["код"]
         self.assertEqual((к["slot"], к["nickname"], р["місце"], р["джерело_місця"]),
                          ("взуття", "chelsea", "взуття", "код"))
@@ -330,14 +741,12 @@ class ВиведенняЙРядокКандидата(unittest.TestCase):
             "код": {"kind": "pullover", "warmth": {"uncertain": ["medium", "warm"]}}, "опис": "A wool pullover."}})
         self.assertEqual(запит._рядок("#1·02", невизначена, {"за": None})["warmth"], "medium or warm")
 
-    def test_одне_читання_один_виклик_і_вид_іншого_місця_не_кличе_удруге(self):
+    def test_два_кроки_по_виклику_і_вид_іншого_місця_не_кличе_удруге(self):
         виклики = []
-
-        def модель(системний, користувацький, фото):
-            виклики.append(системний)
-            return json.dumps({"code": {"kind": "cardigan"}})
-        р = запис.записати("верх", "Кардиган", ("a.jpg",), модель)
-        self.assertEqual((len(виклики), р["викликів"]), (1, 1))
+        р = запис.записати("верх", "Кардиган", ("a.jpg",),
+                           двома_кроками(json.dumps({"code": {"kind": "cardigan", "fit": "relaxed", "lining": "none",
+                                                                       "collar": "none", "exposure": "none"}}), виклики=виклики))
+        self.assertEqual((len(виклики), р["викликів"]), (3, 3))
         self.assertEqual((р["місце"], р["джерело_місця"]), ("верх", "каталог"))
 
     def test_розтяжність_і_як_носять(self):
@@ -353,7 +762,7 @@ class ЧитанняВРіч(unittest.TestCase):
     РЯДОК = {"id": "ж-тест-1", "слот": "взуття", "назва": "Черевики", "ціна": 3000}
 
     def test_код_запису_стає_фактами_з_джерелом(self):
-        р = запис.записати("взуття", "Черевики челсі", ("a.jpg",), lambda с, к, ф: ВІДПОВІДЬ_ЧЕРЕВИКИ)
+        р = запис.з_відповіді(ВІДПОВІДЬ_ЧЕРЕВИКИ, "взуття")
         р_ = річ.читати(dict(self.РЯДОК, мітки_речі=р))
         self.assertEqual(р_.код["material"], Факт("leather", "крамниця"))
         self.assertEqual(р_.код["tread"], Факт("lug", "фото"))
@@ -367,7 +776,7 @@ class ЧитанняВРіч(unittest.TestCase):
     def test_збережене_значення_поза_переліком_не_доходить_до_речі(self):
         деталі = [{"what": "pleats"}, {"what": "laser-cut perforations"}]
         відповідь = json.dumps({"code": {"kind": "ankle_boots", "tread": "deep", "details": деталі}})
-        р = запис.записати("взуття", "Черевики", ("a.jpg",), lambda *_: відповідь)
+        р = запис.з_відповіді(відповідь, "взуття")
         self.assertEqual(р["код"]["tread"], "deep")
         self.assertEqual(р["код"]["details"], деталі)
         нова = річ.читати(dict(self.РЯДОК, мітки_речі=р))
@@ -621,7 +1030,7 @@ class ЗамшаДвомаСпособами(unittest.TestCase):
         for назва, (матеріал, поверхня) in cls.РЕЧІ.items():
             відповідь = json.loads(ВІДПОВІДЬ_ЧЕРЕВИКИ)
             відповідь["code"].update(material=матеріал, surface=поверхня)
-            р = запис.записати("взуття", "Чоботи", ("a.jpg",), lambda с, к, ф, в=json.dumps(відповідь): в)
+            р = запис.з_відповіді(json.dumps(відповідь), "взуття")
             cls.речі[назва] = річ.читати({"id": назва, "слот": "взуття", "назва": "Чоботи", "ціна": 3000,
                                          "фото": ["a.jpg"], "мітки_речі": р})
 
@@ -983,7 +1392,7 @@ class ОшатністьЗапису(unittest.TestCase):
             with self.subTest(ошатність=ошатність):
                 підстава = "Smooth fabric, a precise cut and sparse embroidery."
                 відповідь = json.dumps({"code": {"kind": "dress", "dressiness": ошатність, "dressiness_basis": підстава}})
-                р = запис.записати("сукня", "Сукня міді", ("a.jpg",), lambda с, к, ф, в=відповідь: в)
+                р = запис.з_відповіді(відповідь, "сукня")
                 прочитане = річ.читати(dict(self.РЯДОК, мітки_речі=р))
                 факт = прочитане.поля["ошатність"]
                 self.assertEqual((факт.значення, факт.з_чого), (смуга, ("dressiness",)))
@@ -1200,7 +1609,8 @@ class ВзуттяЗапису(unittest.TestCase):
         добір = пул.зібрати(день, 1, 17, каталог)
         з = запит.запит("складання", добір, день, {})
         таблиця = json.loads(з.модель["messages"][0]["content"])["pool"]
-        self.assertEqual(таблиця["cols"], ["n", "price", "kind", "description", "warmth", "dressiness"])
+        self.assertEqual(таблиця["cols"], ["n", "price", "kind", "description", "warmth", "dressiness",
+                                           "shop_composition"])
         рядки = {добір.записи[р[0]].ід: dict(zip(таблиця["cols"], р)) for р in таблиця["rows"]}
         self.assertEqual({ід: р["warmth"] for ід, р in рядки.items()},
                          {"ж-08779@favoriteshoes.com.ua": "unknown", "ж-10181@kasandra.ua": "light insulation",
@@ -1209,6 +1619,47 @@ class ВзуттяЗапису(unittest.TestCase):
         self.assertEqual({ід: р["description"] for ід, р in рядки.items()},
                          {ід: вхід["речі"][ід]["опис"] for ід in вхід["типи"]})
         self.assertIn("demi-season", рядки["ж-08779@favoriteshoes.com.ua"]["description"])
+
+    def test_склад_зі_слів_крамниці_доходить_стилістці_окремою_колонкою(self):
+        """Опис першого кроку пишуть із кадрів, а волокна, шкіри, підкладки, підошви й металу на фото напевно не видно:
+        запис бере їх лише зі слів крамниці (наряд #5654, п.2), і стилістці вони доходять колонкою `shop_composition`
+        (погоджено #5652, коментар 7620722294 у #5816). Вхід — три пари перегляду 05.12: шкіра й повна підкладка зі
+        слів крамниці, волокно й підошва — «невідомо»; вихід — колонка пулу. Друга половина — лише засвідчене
+        крамницею: матеріал з фото, «не певна» підкладка, волокно без назви й частка «невідомо» не доходять, а речі без
+        засвідченого складу колонка не має."""
+        from pathlib import Path
+
+        from ядро import пул
+        from ядро.поняття import Ситуація
+        from ядро.тести.тест_н2 import _запис
+
+        шлях = Path(__file__).with_name("фікстури") / "тепло_взуття_мороз.json"
+        вхід = json.loads(шлях.read_text(encoding="utf-8"))
+        каталог = [_запис(ід, "взуття", тип=тип, фото=["https://example.org/boots.jpg"], мітки_речі=вхід["речі"][ід])
+                   for ід, тип in вхід["типи"].items()]
+        день = Ситуація(1, {"смуга_погоди": Факт("cold", "її_слова", "холодно")})
+        добір = пул.зібрати(день, 1, 17, каталог)
+        таблиця = json.loads(запит.запит("складання", добір, день, {}).модель["messages"][0]["content"])["pool"]
+        self.assertIn("shop_composition", таблиця["cols"])
+        рядки = {добір.записи[р[0]].ід: dict(zip(таблиця["cols"], р)) for р in таблиця["rows"]}
+        self.assertEqual({ід: р["shop_composition"] for ід, р in рядки.items()},
+                         dict.fromkeys(вхід["типи"], {"material": "leather", "lining": "full"}))
+
+        верх = річ.читати({"id": "ж-тест-3", "слот": "верх", "ціна": 900, "фото": ["c.jpg"], "мітки_речі": {
+            "код": {"kind": "blouse", "material": "textile", "lining": {"uncertain": ["none", "partial"]},
+                    "fiber": [{"fiber": "silk", "share": 90, "part": "shell"},
+                              {"fiber": "elastane", "share": "невідомо", "part": "shell"},
+                              {"fiber": "невідомо", "share": 100, "part": "lining"}],
+                    "metal": "невідомо"},
+            "крамниця": ["fiber", "lining", "metal"], "опис": "A silk blouse."}})
+        self.assertEqual(запит._рядок("#1·03", верх, {"за": None})["shop_composition"],
+                         {"fiber": [{"fiber": "silk", "share": 90, "part": "shell"},
+                                    {"fiber": "elastane", "part": "shell"}]})
+        без_складу = річ.читати({"id": "ж-тест-4", "слот": "верх", "ціна": 900, "фото": ["d.jpg"], "мітки_речі": {
+            "код": {"kind": "blouse", "material": "textile"}, "опис": "A blouse."}})
+        рядок = запит._рядок("#1·04", без_складу, {"за": None})
+        self.assertEqual(рядок["shop_composition"], "unknown")
+        self.assertNotIn("shop_composition", запит._колонки_з_фактом(запит._КОЛОНКИ, [рядок]))
 
     def test_утеплення_нема_цілим_полем_читають_як_ступінь_нема(self):
         """Запис каже відсутність утеплення кодом «none» цілим полем (`запис.поле_запису` зводить `{"degree": "none"}`

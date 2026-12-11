@@ -12,56 +12,37 @@ from unittest.mock import patch
 import прохід_каталог as прохід
 
 
+ОПИС = "A plain item described from its photos and the shop's words, in a few sentences of prose for the table."
+
+
+def двома_кроками(таблиця, виклики=None):
+    """Модель запису двома кроками (паспорт Річ-запис-речі, п.1): на запит опису — проза, на запит таблиці — код."""
+    def модель(системний, текст, фото, *_облік):
+        if виклики is not None:
+            виклики.append((системний, текст, tuple(фото)))
+        return ОПИС if системний == прохід.З.ОПИС_СИСТЕМНИЙ else таблиця
+    return модель
+
+
 class ЗапитЗапису(unittest.TestCase):
-    def test_першими_йдуть_ознаки_групи_а(self):
-        """Спільна картка починається з властивостей добору й записує їх без втрати."""
-        початкові = (
-            "warmth", "water_protection", "water_resistance", "purpose", "shop_occasion", "dressiness",
-            "shoe_height", "tread", "tread_direction", "tread_depth", "sole_stiffness", "material",
-            "pile_height_mm", "construction", "knit_gauge", "exposure", "fabric_type",
-        )
-        код = {"kind": "boots", "warmth": "medium–warm", "water_protection": "water_repellent", "water_resistance": "unknown",
-               "purpose": ["everyday"], "shoe_height": "below_knee", "tread": "lug", "tread_direction": "crosswise grooves",
-               "tread_depth": "deep grooves", "sole_stiffness": "flexible forefoot", "material": "suede", "pile_height_mm": 1.5,
-               "construction": "knit", "knit_gauge": "coarse", "exposure": {"cutout_where": "outer ankle"}, "fabric_type": "canvas"}
+    def test_першими_йдуть_ознаки_групи_а_без_оцінок(self):
+        """Картка таблиці починається з властивостей добору й записує їх без втрати; оцінок (`ОЦІНКИ`) другий крок не
+        пише — вони лишаються з чинного файлу."""
+        початкові = ("water_resistance", "shop_occasion", "shoe_height", "tread", "tread_direction", "tread_depth",
+                     "sole_stiffness", "material", "pile_height_mm", "construction", "knit_gauge", "exposure", "fabric_type")
+        код = {"kind": "boots", "water_resistance": "unknown", "shoe_height": "below_knee", "tread": "lug",
+               "tread_direction": "crosswise grooves", "tread_depth": "deep grooves", "sole_stiffness": "flexible forefoot",
+               "material": "suede", "pile_height_mm": 1.5, "construction": "knit", "knit_gauge": "coarse",
+               "exposure": {"cutout_where": "outer ankle"}, "fabric_type": "canvas"}
         виклики = []
-
-        def модель(системний, текст, фото):
-            виклики.append(системний)
-            return json.dumps({"code": код})
-
-        запис = прохід.З.записати("взуття", "Чоботи", (b"jpeg",), модель)
-        системний, = виклики
-        поля = re.findall(r"^### ([a-z_]+) \(", системний, re.M)
+        запис = прохід.З.записати("взуття", "Чоботи", (b"jpeg",), двома_кроками(json.dumps({"code": код}), виклики))
+        (с1, _, ф1), (св, _, фв), (с2, _, ф2) = виклики
+        self.assertEqual((с1, ф1, св, фв, ф2), (прохід.З.ОПИС_СИСТЕМНИЙ, (b"jpeg",), прохід.З.підказка_виду(), (), ()))
+        поля = re.findall(r"^### ([a-z_]+) \(", с2, re.M)
         self.assertEqual(поля[:len(початкові)], list(початкові))
-        self.assertIn("where the top edge of the shaft sits on the leg", системний)
-        self.assertIn("the least dressy and most dressy outfits", системний)
-        self.assertNotIn("a cocktail dress", системний)
-        self.assertIn("~1–3 cm", системний)
-        очікуваний = {**код, "water_resistance": прохід.З.НЕВІДОМО}
-        self.assertEqual({п: запис["код"][п] for п in код}, очікуваний)
-        self.assertEqual(запис["збої"], [])
-
-    def test_ошатність_записує_широкий_проміжок_і_його_підставу(self):
-        """Картка просить обидва краї й свідчення, а запис приймає їх для речі та частин."""
-        основа = "Matte fabric, a clean cut, restrained embroidery."
-        частини = [{"kind": "shirt", "dressiness": "everyday–formal", "dressiness_basis": основа},
-                   {"kind": "trousers", "dressiness": "neat–neat", "dressiness_basis": "A clean line and no embellishment."}]
-        код = {"kind": "set", "dressiness": "everyday–formal", "dressiness_basis": основа, "parts": частини}
-        підказки = []
-
-        def модель(системний, текст, фото):
-            підказки.append(системний)
-            return json.dumps({"code": код})
-
-        запис = прохід.З.записати(None, "Комплект", (b"jpeg",), модель)
-        підказка, = підказки
-        self.assertIn("Use as many rungs as the item can be worn in", підказка)
-        self.assertIn("fabric, cut and embellishment", підказка)
-        self.assertNotIn("two neighbouring steps give the range", підказка)
-        self.assertEqual((запис["код"]["dressiness"], запис["код"]["dressiness_basis"]), ("everyday–formal", основа))
-        self.assertEqual([(ч["dressiness"], ч["dressiness_basis"]) for ч in запис["код"]["parts"]],
-                         [("everyday–formal", основа), ("neat", "A clean line and no embellishment.")])
+        self.assertIn("where the top edge of the shaft sits on the leg", с2)
+        self.assertIn("~1–3 cm", с2)
+        self.assertEqual({п: запис["код"][п] for п in код}, {**код, "water_resistance": прохід.З.НЕВІДОМО})
         self.assertEqual(запис["збої"], [])
 
     def test_одна_повна_картка_попри_розділ_каталогу(self):
@@ -69,107 +50,43 @@ class ЗапитЗапису(unittest.TestCase):
         корінь = Path(прохід.П.КОРІНЬ)
         фікстура = корінь / "джерела/ядро/тести/фікстури/запис_два_проходи.json"
         відповідь = json.loads(фікстура.read_text(encoding="utf-8"))["відповіді"][0]
-        with gzip.open(корінь / "каталог_записи_v1.jsonl.gz", "rt", encoding="utf-8") as файл:
-            офер = next(р for л in файл if (р := json.loads(л)).get("ід") == "ж-00047")
-
-        виклики = []
-        записи = []
-
-        def модель(системний, текст, фото, _облік):
-            виклики.append((системний, текст, tuple(фото)))
-            return відповідь
-
+        офер = {"ід": "ж-00047", "назва": "Жакет", "параметри": [], "кадри": ["https://example.com/кадр.jpg"]}
+        виклики, записи = [], []
         with (patch.object(прохід, "взяти_кадр", return_value=(b"jpeg", None)),
-              patch.object(прохід, "виклик_моста", side_effect=модель)):
+              patch.object(прохід, "виклик_моста", side_effect=двома_кроками(відповідь, виклики))):
             for місце in ("низ", "взуття", "верхній_шар"):
                 картка, відбиток = прохід.П.картка(офер, місце)
                 записи.append(прохід.обробити({"ід": офер["ід"], "слот": місце}, картка, відбиток))
-
-        self.assertEqual(len(виклики), 3)
-        self.assertEqual(len(set(виклики)), 1)
-        системний, текст, _ = виклики[0]
-        self.assertNotIn("розділ крамниці:", текст)
-        self.assertNotIn("Категорії:", текст)
-        поля = set(re.findall(r"^### ([a-z_]+) \(", системний, re.M))
-        self.assertEqual(поля, set(прохід.З.ПОЛЯ) - set(прохід.З.ВИВЕДЕНІ))
-        self.assertLessEqual({"warmth", "water_protection", "purpose", "other_observations"}, поля)
+        self.assertEqual(len(виклики), 9)  # опис, вид і частини, решта таблиці — на кожне з трьох місць
+        self.assertEqual(len(set(виклики)), 3)
+        системний = виклики[2][0]
+        self.assertEqual(системний, прохід.З.підказка_таблиці())
+        поля = set(re.findall(r"^### ([a-z_]+) \(", системний + виклики[1][0], re.M))
+        self.assertEqual(поля, set(прохід.З.поля_таблиці()))
+        self.assertIn("other_observations", поля)
         self.assertIn("use your own words", системний)
-        self.assertNotIn("Only for:", системний)
-        self.assertEqual([р["запис"]["місце"] for р in записи], ["верх", "верх", "верхній_шар"])
-
-    def test_група_б_записує_слова_моделі_й_свідчення(self):
-        """Вільні властивості й новий стильовий термін доходять до запису."""
-        код = {"kind": "shirt", "shoulder_seam": "intentionally dropped on the left", "fit_zones": "loose at the waist",
-               "dressiness_basis": "matte fabric, clean cut, no embellishment", "care": "wash cold, line dry",
-               "colour_regions": "blue ground and pale cuff edging", "colour_evidence": "cuff colour seen in the first frame",
-               "register": [{"style": "minimalism", "confidence": "high"}, {"style": "gallery casual", "confidence": "medium"}]}
-        підказки = []
-
-        def модель(системний, текст, фото):
-            підказки.append(системний)
-            return json.dumps({"code": код})
-
-        запис = прохід.З.записати("верх", "Сорочка", (b"jpeg",), модель)
-        підказка, = підказки
-        поля = set(re.findall(r"^### ([a-z_]+) \(", підказка, re.M))
-        self.assertLessEqual({"shoulder_seam", "volume_zones", "fit_zones", "closure_point", "stride_room",
-                              "hold_security", "hem_finish", "dressiness_basis", "breathability", "care", "colour_regions",
-                              "colour_evidence", "uniform_status", "sole_construction", "resoleable", "denier", "lens_use",
-                              "frame_shape", "condition", "register"}, поля)
-        self.assertEqual({п: запис["код"][п] for п in код}, код)
-        self.assertIn("care", запис["крамниця"])
-        self.assertEqual(запис["збої"], [])
+        self.assertEqual([р["таблиця"] for р in записи], [прохід.П.відбиток_таблиці()] * 3)
+        self.assertEqual([р["запис"]["місце"] for р in записи][2], "верхній_шар")
 
     def test_групи_в_і_г_дають_частини_полів_і_підказки(self):
-        """Нові ознаки крою, рисунка й мірок доповнюють давні значення."""
-        код = {"kind": "jacket", "collar": "lapels", "lapel_type": "notch", "structure": "semi_rigid", "drape": "crisp",
-               "surface": "grained", "surface_prominence": "distinct", "surface_zone": ["front", "sleeves"],
-               "details": [{"what": "bias", "where": "hip"}], "pockets": [{"kind": "patch", "where": "thigh", "size": "12 by 8 cm"}],
-               "print": [{"motif": "ukrainian_ethno", "scale": "small", "motif_size_cm": 2, "repeat_cm": 5,
-                          "density": "open", "geometry": "angles", "where": "back"}],
-               "insulation": {"degree": "light", "filling": "down", "fill_power": 650, "fill_weight_g": 90, "loft_cm": 2},
-               "settings": [{"what": "coloured_stone", "transparency": "translucent"}],
-               "hardware_tones": [{"part": "buttons", "tone": "white"}], "metal_tone": "white",
-               "shop_measurements": [{"what": "adjust_range", "value": 60, "to_value": 84, "from": "buckle",
-                                      "to": "working hole", "method": "laid flat", "tolerance": "±1 cm"}]}
-        підказки = []
-
-        def модель(системний, текст, фото):
-            підказки.append(системний)
-            return json.dumps({"code": код})
-
-        запис = прохід.З.записати("верхній_шар", "Жакет", (b"jpeg",), модель)
-        підказка, = підказки
+        """Ознаки крою, рисунка й мірок у картці таблиці."""
+        підказка = прохід.З.підказка_таблиці()
         for вказівка in ("shell and lining in fiber", "model_height and model_size", "measurement with its reference points",
-                         "heel_back, vamp and shoe_straps", "belt_width and", "with brim for headwear", "fastening.means"):
+                         "heel_back, vamp and shoe_straps", "belt_width and", "with brim for headwear", "fastening.means",
+                         "repeat_cm"):
             with self.subTest(вказівка=вказівка):
                 self.assertIn(вказівка, підказка)
-        self.assertIn("repeat_cm", підказка)
-        self.assertEqual({п: запис["код"][п] for п in код}, код)
-        self.assertEqual(запис["збої"], [])
-        хустинка = прохід.З.записати(None, "Нагрудна хустинка", (b"jpeg",),
-                                     lambda *_: '{"code":{"kind":"pocket_square"}}')
-        self.assertEqual(хустинка["код"]["kind"], "pocket_square")
 
 
 class ПовнийЗапис(unittest.TestCase):
-    def test_частини_комплекту_зберігають_поля_й_відсутність(self):
-        """Дві частини комплекту лишаються в записі, коли деякі поля до них не застосовуються."""
-        частини = [{"kind": "shirt", "heel_cm": "none", "warmth": "light", "length": "hip",
-                    "fit": "very_baggy", "fiber": [{"fiber": "metallic yarn", "share": 12}]},
-                   {"kind": "trousers", "sleeve_length": "none", "warmth": "medium", "length": "ankle"}]
-        відповідь = json.dumps({"code": {"kind": "set", "parts": частини}})
-        р = прохід.З.записати(None, "Сорочка і штани", (b"jpeg",), lambda *_: відповідь)
-        self.assertEqual(р["місце"], "комплект")
-        self.assertEqual(р["код"]["parts"], [{"slot": "верх", **частини[0]}, {"slot": "низ", **частини[1]}])
-        self.assertEqual(р["збої"], [])
-
     def test_журнал_і_частина_зберігають_усі_відповіді(self):
-        """Перша хибна й наступна коректна відповідь відновлюються цілком із файлів проходу."""
-        код = {"kind": "shirt", "material": "seersucker", "details": [{"what": "laser-cut perforations"}]}
+        """Хибна й наступна коректна відповідь запиту виду, відповідь таблиці та опис відновлюються цілком із файлів
+        проходу."""
+        код = {"kind": "shirt", "material": "seersucker", "details": [{"what": "laser-cut perforations"}],
+               "collar": "point", "fit": "regular", "lining": "none"}
         слова = {"material": "embossed cotton"}
         відповідь = json.dumps({"code": код, "shop_says": слова}, ensure_ascii=False)
-        сирі = ["  Не JSON\n", f"  ```json\n{відповідь}\n```\nХвіст відповіді\n  "]
+        сирі = [ОПИС, "  Не JSON\n", f"  ```json\n{відповідь}\n```\nХвіст відповіді\n  ", відповідь]
         офер = {"ід": "ж-запис", "назва": "Сорочка", "параметри": [], "кадри": ["https://example.com/кадр.jpg"]}
         позиція = {"ід": офер["ід"], "ід_v1": офер["ід"], "слот": "верх", "фото_рядка": офер["кадри"]}
 
@@ -191,14 +108,88 @@ class ПовнийЗапис(unittest.TestCase):
             self.assertEqual(list(прохід.прочитати_частини(str(гілка))), [рядок])
         self.assertEqual(рядок["сирі_відповіді"], сирі)
         self.assertEqual(рядок["статус"], "ok")
+        self.assertEqual(рядок["запис"]["опис"], ОПИС)
         self.assertEqual(рядок["запис"]["код"]["material"], код["material"])
         self.assertEqual(рядок["запис"]["код"]["details"], код["details"])
         self.assertEqual(рядок["запис"]["крамниця_каже"], слова)
 
+    def test_змінилась_лише_таблиця_кадрів_моделі_не_дають(self):
+        """Фото читають раз: з описом готового запису прохід кличе лише другий крок."""
+        код = {"kind": "shirt", "collar": "point", "fit": "regular", "lining": "none", "exposure": "none"}
+        картка = {"назва": "Сорочка", "місце": None, "слова": "Сорочка", "таблиця": None, "кадри": ["https://example.com/кадр.jpg"]}
+        виклики = []
+        with (patch.object(прохід, "взяти_кадр", return_value=(b"jpeg", None)),
+              patch.object(прохід, "виклик_моста", side_effect=двома_кроками(json.dumps({"code": код}), виклики))):
+            перший = прохід.обробити({"ід": "ж-1", "слот": "верх"}, картка, "відбиток")
+            виклики.clear()
+            другий = прохід.обробити({"ід": "ж-1", "слот": "верх"}, картка, "відбиток",
+                                     прохід.З.описи_запису(перший["запис"]))
+        self.assertEqual([(в[0], в[2]) for в in виклики],
+                         [(прохід.З.підказка_виду(), ()), (прохід.З.підказка_таблиці(), ())])
+        self.assertEqual((другий["запис"]["опис"], другий["описи_з"]), (ОПИС, "готового запису"))
+
+    def test_рядок_несе_знайдене_словника_і_повторює_лише_змінене(self):
+        """Зміна словника повторює другий крок лише там, де в описі речі він знаходить інше."""
+        код = {"kind": "shirt", "collar": "point", "fit": "regular", "lining": "none", "exposure": "none"}
+        картка = {"назва": "Сорочка", "місце": "верх", "слова": "Сорочка", "таблиця": None,
+                  "кадри": ["https://example.com/кадр.jpg"]}
+        словник = {"fit": ["regular"]}
+        with (patch.object(прохід, "взяти_кадр", return_value=(b"jpeg", None)),
+              patch.object(прохід, "виклик_моста", side_effect=двома_кроками(json.dumps({"code": код}))),
+              patch.dict(прохід.СЛОВНИК, {"знайти": lambda опис, місце=None: dict(словник)})):
+            рядок = прохід.обробити({"ід": "ж-2", "слот": "верх"}, картка, "відбиток")
+            self.assertEqual(рядок["знайдене"]["місця"], [("", "верх")])
+            рядок = json.loads(json.dumps(рядок, ensure_ascii=False))  # як після журналу
+            self.assertTrue(прохід.знайдене_те_саме(рядок))
+            словник["fit"] = ["regular", "relaxed"]
+            self.assertFalse(прохід.знайдене_те_саме(рядок))
+        self.assertFalse(прохід.знайдене_те_саме(рядок))  # без словника рядок зі словником — не той самий
+
+    def test_відтворення_складає_рядок_чинним_кодом_із_записаних_відповідей_без_виклику(self):
+        """Змінився лише код запису: рядок другого кроку складається наново з його записаних відповідей; моделі й
+        кадрів не кличуть, дата — відповіді моделі. Бракує відповіді — рядок «збій» із причиною, старий лишається."""
+        код = {"kind": "shirt", "collar": "point", "fit": "regular", "lining": "none", "exposure": "none",
+               "details": [{"what": "pleats", "where": "front"}, {"what": "unknown", "where": "unknown"}]}
+        картка = {"назва": "Сорочка", "місце": None, "слова": "Сорочка", "таблиця": None, "кадри": ["https://example.com/кадр.jpg"]}
+        with (patch.object(прохід, "взяти_кадр", return_value=(b"jpeg", None)),
+              patch.object(прохід, "виклик_моста", side_effect=двома_кроками(json.dumps({"code": код})))):
+            перший = прохід.обробити({"ід": "ж-3", "слот": "верх"}, картка, "відбиток")
+            описи = прохід.З.описи_запису(перший["запис"])
+            другий = json.loads(json.dumps(прохід.обробити({"ід": "ж-3", "слот": "верх"}, картка, "відбиток", описи),
+                                           ensure_ascii=False))
+        with (patch.object(прохід, "взяти_кадр", side_effect=AssertionError("кадр")),
+              patch.object(прохід, "виклик_моста", side_effect=AssertionError("модель"))):
+            знову = прохід.обробити({"ід": "ж-3", "слот": "верх"}, картка, "відбиток", описи, були=другий)
+            бракує = прохід.обробити({"ід": "ж-3", "слот": "верх"}, картка, "відбиток", описи,
+                                     були={**другий, "сирі_відповіді": другий["сирі_відповіді"][:1]})
+        self.assertEqual((знову["статус"], знову["запис"], знову["дата"], знову["сирі_відповіді"], знову["токени"]["викликів"]),
+                         ("ok", другий["запис"], другий["дата"], другий["сирі_відповіді"], 0))
+        self.assertEqual(знову["запис"]["код"]["details"], [{"what": "pleats", "where": "front"}])
+        self.assertIn("відтворено", знову)
+        self.assertEqual((бракує["статус"], бракує["причина"]),
+                         ("збій", "чинний код просить більше відповідей, ніж записано"))
+
+    def test_другий_процес_на_тій_самій_теці_нічого_не_робить(self):
+        """Теку стану тримає перший процес: другий не читає, не пише й моделі не кличе; інша тека — іде."""
+        import fcntl
+        with tempfile.TemporaryDirectory(prefix="запис-речі-") as тека:
+            перший = open(Path(тека) / ".замок", "w")
+            fcntl.flock(перший, fcntl.LOCK_EX | fcntl.LOCK_NB)
+            with (patch.object(sys, "argv", ["прохід_каталог.py", "--стан", тека]),
+                  patch.object(прохід.П, "рядки_каталогу", side_effect=AssertionError("читає каталог")),
+                  patch.object(прохід, "обробити", side_effect=AssertionError("обробляє"))):
+                self.assertEqual(прохід.головна(), 9)
+            self.assertEqual(sorted(п.name for п in Path(тека).iterdir()), [".замок"])
+            перший.close()
+        with tempfile.TemporaryDirectory(prefix="запис-речі-") as тека, \
+                patch.object(sys, "argv", ["прохід_каталог.py", "--стан", тека]), \
+                patch.multiple(прохід.П, рядки_каталогу=lambda: [], v1=lambda: {}, пул=lambda *_: ([], {})):
+            self.assertEqual(прохід.головна(), 0)
+
     def test_відповідь_до_зупинки_лишається_в_рядку_журналу(self):
         """До причини зупинки додається відповідь, яку вже встиг одержати прохід."""
         офер = {"ід": "ж-стоп", "слот": "верх"}
-        картка = {"місце": None, "слова": "Сорочка", "таблиця": None, "кадри": ["https://example.com/кадр.jpg"]}
+        картка = {"назва": "Сорочка", "місце": None, "слова": "Сорочка", "таблиця": None, "кадри": ["https://example.com/кадр.jpg"]}
         сире = "  Не JSON\n"
         with (patch.object(прохід, "взяти_кадр", return_value=(b"jpeg", None)),
               patch.object(прохід, "виклик_моста", side_effect=[сире, прохід.Зупинка(4, "тестова зупинка")])):
