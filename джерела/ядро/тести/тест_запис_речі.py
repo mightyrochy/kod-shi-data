@@ -163,9 +163,13 @@ class ДваКроки(unittest.TestCase):
         self.assertIn('Where they are silent, write "unknown"', вид)
         self.assertIn("from description", вид.split("### kind (", 1)[1].split("\n", 1)[0])
         види = вид.split("### kind (", 1)[1].split("\n### ", 1)[0]
-        коди = {р.split(":", 1)[0][2:] for р in види.splitlines() if р.startswith("- ")}
+        рядки = [р.split(":", 1)[0][2:] for р in види.splitlines() if р.startswith("- ")]
         за_місцем = запис.ПОЛЯ["kind"]["значення"]["за_місцем"]
-        self.assertEqual(коди, {к for група in за_місцем.values() for к in група["коди"]})
+        self.assertEqual({р.split(" (", 1)[0] for р in рядки},
+                         {к for група in за_місцем.values() for к in група["коди"]})
+        # Код виду — з українською назвою: слово підпису фото модель зводить до коду через назву, а не через переклад.
+        назви = {f"{к} ({група['назви'][к]})" for група in за_місцем.values() for к in група["коди"]}
+        self.assertLessEqual(set(рядки), назви)
         for поле in запис.ОЦІНКИ:
             self.assertNotIn(f"### {поле} (", текст)
 
@@ -202,6 +206,72 @@ class ДваКроки(unittest.TestCase):
         self.assertIn('The kind "pencil_skirt" in your previous answer is not a listed code', виклики[2][1])
         self.assertIn("Its kind: skirt.", виклики[3][1])
         self.assertEqual((р["код"]["kind"], р["місце"], р["викликів"]), ("skirt", "низ", 4))
+
+    def test_що_це_за_річ_каже_підпис_а_інший_вид_опису_записано(self):
+        """Наряд #5654 п.2 (менеджер 10.12 21:50): що це за річ і з яких частин комплект — каже назва крамниці, за якою
+        модель шукала річ на кадрах; сумнів опису другий крок записує, а виду за ним не міняє (каталог, 11.12: за
+        правилом «вид — з опису» 109 речей із назвою-комплектом записано сукнею, 21 купальник — боді)."""
+        виклики = []
+        таблиця = {"colour": [{"shade": "black", "share": 1}], "material": "textile", "fit": "regular",
+                   "lining": "none", "rise": "high"}
+
+        def модель(системний, текст, фото):
+            виклики.append((системний, текст))
+            if системний == запис.ОПИС_СИСТЕМНИЙ:
+                return ОПИС
+            if системний == запис.підказка_виду():
+                return json.dumps({"code": {"kind": "shorts", "parts": "none"}, "from_shop": ["kind"],
+                                   "description_says": {"kind": "trousers", "parts": "none"}})
+            return json.dumps({"code": таблиця})
+        р = запис.записати(None, "назва: Шорти трикотажні", ("a.jpg",), модель, назва="Шорти трикотажні")
+        вид = виклики[1][1]
+        self.assertLess(вид.index("=== PHOTO CAPTION ===\nШорти трикотажні"), вид.index("=== DESCRIPTION ==="))
+        правило = запис.підказка_виду()
+        self.assertIn("What the item is and which parts a set has, the photo caption says", правило)
+        self.assertIn("keep the caption's and write the description's in description_says", правило)
+        self.assertNotIn("keep the description's", правило)
+        self.assertEqual((р["код"]["kind"], р["місце"], р["опис_каже"]), ("shorts", "низ", {"kind": "trousers"}))
+        self.assertIn("kind", р["крамниця"])
+        # Та сама думка опису, що й підпис, — не сумнів: її не записують.
+        self.assertNotIn("опис_каже", запис.розібрати(json.dumps({"code": {"kind": "shorts"},
+                                                                    "description_says": {"kind": "shorts"}}), "низ"))
+
+    def test_вид_за_словом_назви_пише_код_а_модель_обирає_лише_в_родині(self):
+        """Наряд #5654 пп.2, 4: ті самі слова назви — той самий вид. Запит виду без родини давав інший вид у 18 % речей
+        між двома проходами тих самих описів (проба 160, 11.12); слово назви з одним кодом пише вид без запиту, а з
+        кількома (родина) модель обирає лише серед них за описом."""
+        таблиця = ВІДПОВІДЬ_ЧЕРЕВИКИ
+        виклики = []
+        р = запис.записати(None, "назва: Чоботи", ("a.jpg",), двома_кроками(таблиця, виклики=виклики),
+                           назва="Чоботи зимові", вид_назви=lambda н: ["boots"] if "Чоботи" in н else [])
+        self.assertEqual([в[0] for в in виклики], [запис.ОПИС_СИСТЕМНИЙ, запис.підказка_таблиці()])
+        self.assertEqual((р["код"]["kind"], р["місце"], р["вид_з"], р["викликів"]), ("boots", "взуття", "назви", 2))
+        self.assertIn("Its kind: boots.", виклики[1][1])
+
+        відповіді = iter(["shoes", "loafers"])
+
+        def модель(системний, текст, фото):
+            виклики.append((системний, текст))
+            if системний == запис.ОПИС_СИСТЕМНИЙ:
+                return ОПИС
+            if системний == запис.підказка_виду():
+                return json.dumps({"code": {"kind": next(відповіді), "parts": "none"}})
+            return таблиця
+        виклики.clear()
+        р = запис.записати(None, "назва: Туфлі", ("a.jpg",), модель, назва="Туфлі замшеві",
+                           вид_назви=lambda н: ["lace_ups", "loafers"])
+        self.assertEqual([в[0] for в in виклики], [запис.ОПИС_СИСТЕМНИЙ, запис.підказка_виду(), запис.підказка_виду(),
+                                                   запис.підказка_таблиці()])
+        self.assertIn("=== KIND FROM CAPTION ===\nlace_ups, loafers", виклики[1][1])
+        self.assertIn('The kind "shoes" in your previous answer is not one of KIND FROM CAPTION', виклики[2][1])
+        self.assertEqual((р["код"]["kind"], р["вид_з"]), ("loafers", "родини назви"))
+        self.assertEqual([з for з in р["збої"] if з.startswith("kind")], [])
+        # Двічі поза родиною — перший код родини і збій у записі, а не вид, якого слово назви не називає.
+        відповіді = iter(["shoes", "shoes"])
+        р = запис.записати(None, "назва: Туфлі", ("a.jpg",), модель, назва="Туфлі", вид_назви=lambda н: ["lace_ups",
+                                                                                                         "loafers"])
+        self.assertEqual(р["код"]["kind"], "lace_ups")
+        self.assertTrue(р["збої"][0].startswith("kind: поза родиною назви (lace_ups, loafers)"))
 
     def test_відповідь_першого_кроку_не_проза_одна_спроба_ще_й_таблиці_нема(self):
         виклики = []
