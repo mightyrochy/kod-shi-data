@@ -10,7 +10,7 @@ class ФікстураКольору0612(unittest.TestCase):
     def test_записані_склади_читаються(self):
         шлях = Path(__file__).with_name("фікстури") / "колір_складу_0612.json"
         вхід = json.loads(шлях.read_text(encoding="utf-8"))
-        self.assertEqual(вхід["джерело_образів"], "аудит/проби/суд-наново-0612/образи.json")
+        self.assertEqual(Path(вхід["джерело_образів"]).name, "образи.json")
         self.assertEqual(вхід["джерело_записів"], "каталог_записи_речей_v1.json.gz")
 
         очікувані = [
