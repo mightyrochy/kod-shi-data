@@ -1366,9 +1366,16 @@ def зібрати_показ(джерело, вихід, збірка=None, п�
     if '<link rel="stylesheet" href="показ.css">' in сирий_шаблон:
         css_ш = os.path.join(джерело, "показ.css")
         if os.path.exists(css_ш):
+            def вбудувати_фото(збіг):
+                with open(os.path.join(джерело, збіг[1]), "rb") as файл:
+                    дані = base64.b64encode(файл.read()).decode("ascii")
+                return f'url("data:image/webp;base64,{дані}")'
+
+            with open(css_ш, encoding="utf-8") as файл:
+                css = re.sub(r'url\("(показ/дзеркало/фото/[a-z-]+\.webp)"\)', вбудувати_фото, файл.read())
             сирий_шаблон = сирий_шаблон.replace(
                 '<link rel="stylesheet" href="показ.css">',
-                '<style>\n' + open(css_ш, encoding="utf-8").read() + '\n</style>'
+                '<style>\n' + css + '\n</style>'
             )
     if '<script src="показ/' in сирий_шаблон:
         мод_тека = os.path.join(джерело, "показ")
