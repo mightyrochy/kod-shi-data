@@ -3,7 +3,7 @@ import os, json, sys, collections
 ТЕКА = os.environ.get("ТЕКА_СЛОВНИКА", os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "дані"))
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import фрази as Ф
-СЛУЖБОВІ_КЛЮЧІ = ("не_поле", "старшинство")
+СЛУЖБОВІ_КЛЮЧІ = ("не_поле", "старшинство", "після_голови", "перед_головою", "шкала")
 
 
 def код_фрази(ф, р):
@@ -11,7 +11,7 @@ def код_фрази(ф, р):
     с = ф.split(" ")
     if any(с_ in р["не_поле"] for с_ in с):
         return set()
-    голова = next((г for г in р if г not in СЛУЖБОВІ_КЛЮЧІ and any(г in т for т in с)), None)
+    голова = next((г for г in р if г not in СЛУЖБОВІ_КЛЮЧІ and any(Ф.є_голова(г, т) for т in с)), None)
     if голова is None:
         return set()
     послідовності = sorted(р[голова], key=lambda п: -len(п.split(" ")))
@@ -27,11 +27,17 @@ def код_фрази(ф, р):
 def коди_опису(текст, поле, р):
     голови = tuple(г for г in р if г not in СЛУЖБОВІ_КЛЮЧІ)
     вихід = set()
-    for ф in Ф.найдовші_фрази(текст, голови, lambda ф: not any(с in р["не_поле"] for с in ф.split(" "))):
+    приймає = lambda ф: not any(с in р["не_поле"] for с in ф.split(" "))
+    for ф in Ф.найдовші_фрази(текст, голови, приймає, р.get("після_голови", ()), р.get("перед_головою", ())):
         вихід |= код_фрази(ф, р)
     for точніший, розмитий in р.get("старшинство", ()):
         if точніший in вихід:
             вихід.discard(розмитий)
+    шкала = р.get("шкала", ())
+    if len(вихід) == 2 and вихід <= set(шкала):
+        а, б = sorted(вихід, key=шкала.index)
+        if шкала.index(б) - шкала.index(а) == 1:
+            return {а + "–" + б}  # два сусідні щаблі — діапазон, як велить означення поля шкали
     return вихід
 if __name__ == "__main__":
     рішення = json.load(open(os.path.join(ТЕКА, "рішення.json"), encoding="utf-8"))

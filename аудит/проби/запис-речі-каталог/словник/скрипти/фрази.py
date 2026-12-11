@@ -12,7 +12,8 @@ import os, json, re, sys, collections
 СЛУЖБОВІ = {"the", "a", "an", "and", "its", "each", "with", "of", "to", "in", "on", "or", "her", "their", "his", "both",
             "two", "this", "that", "is", "are", "has", "have", "at", "by", "for", "from", "as", "but", "s", "these", "those"}
 ДІЄСЛОВА = {"is", "are", "was", "were", "sit", "sits", "end", "ends", "reach", "reaches", "stop", "stops", "fall", "falls",
-            "come", "comes", "run", "runs", "finish", "finishes", "extend", "extends", "measure", "measures", "rises"}
+            "come", "comes", "run", "runs", "finish", "finishes", "extend", "extends", "measure", "measures", "rises",
+            "hits", "hit", "lands", "grazes", "skims"}
 ГОЛОВИ = {"neckline": ("neck",), "sleeve_length": ("sleeve", "strap"), "heel_shape": ("heel",)}
 def описи(журнал):
     ост = {}
@@ -26,18 +27,29 @@ def фрази_опису(текст, голови):
     нього, якщо за ним дієслово-зв'язка."""
     for _, бік, ф in фрази_з_місцем(текст, голови):
         yield (бік, ф)
-def найдовші_фрази(текст, голови, приймає):
+def є_голова(г, т):
+    """Головне слово в слові опису: частиною слова, а з «=» — лише цілим словом, його множиною чи частиною через дефіс
+    («=hem» — «hem», «hemline», «knee-length» для «=length», але не «them»)."""
+    if г[:1] != "=":
+        return г in т
+    г = г[1:]
+    return т in (г, г + "s", г + "line", г + "lines") or т.startswith(г + "-") or т.endswith("-" + г) or "-" + г + "-" in т
+def найдовші_фрази(текст, голови, приймає, після_голови=(), перед_головою=()):
     """Для кожного входження головного слова й боку — найдовша фраза, яку поле приймає: коротші — її ж слова, і другий
     код з них («block» у «flat block heel») сказав би те, що довша фраза вже уточнила."""
     взяті = set()
-    for і, бік, ф in фрази_з_місцем(текст, голови):
+    for і, бік, ф in фрази_з_місцем(текст, голови, після_голови, перед_головою):
         if (і, бік) not in взяті and приймає(ф):
             взяті.add((і, бік))
             yield ф
-def фрази_з_місцем(текст, голови):
+def фрази_з_місцем(текст, голови, після_голови=(), перед_головою=()):
+    """Як `фрази_опису`, з місцем головного слова; слово з `після_голови` одразу за ним знімає входження («three-quarter
+    length sleeves» — не довжина речі), слово з `перед_головою` за чотири слова до нього — теж («sleeves are full length»)."""
     с = СЛОВО.findall(текст.lower())
     for і, т in enumerate(с):
-        if т in МЕЖА or not any(г in т for г in голови):
+        if т in МЕЖА or not any(є_голова(г, т) for г in голови):
+            continue
+        if і + 1 < len(с) and с[і + 1] in після_голови or any(x in перед_головою for x in с[max(0, і - 4):і]):
             continue
         поч = і
         while поч > 0 and і - поч < 3 and с[поч - 1] not in СЛУЖБОВІ and с[поч - 1] not in МЕЖА:
