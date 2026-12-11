@@ -268,6 +268,63 @@ def повідомлення(слова_крамниці, фото_шт, таб�
     return "\n".join(т)
 
 
+# ---------------------------------------------------------------- читання окремих полів
+СИСТЕМНИЙ_ПОЛІВ = ("You re-read named fields of the code record of one clothing or accessory item from a Ukrainian "
+                   "online shop for a styling app, from the same photos and shop information as the full record. "
+                   "Answer with raw JSON only, no code fence, no commentary.")
+
+
+@lru_cache(maxsize=8)
+def підказка_полів(поля):
+    """Системний текст читання кількох полів запису (перечитання поля для каталогу, наряд #5787): ті самі картки полів і ті
+    самі правила щодо фото, слів крамниці й «unknown», що й у `підказка`, але відповідь — лише названі поля. Означення поля
+    одне: картку дає `_картка_поля`, як у повному записі."""
+    в = ВИЗНАЧЕННЯ
+    стани = в["стани_en"]
+    т = [СИСТЕМНИЙ_ПОЛІВ, "",
+         "=== ANSWER ===",
+         '{"code": {' + ", ".join(f'"{п}": <value>' for п in поля) + "}}",
+         "",
+         "=== RULES ===",
+         "- " + в["фото_і_крамниця_en"],
+         "- Read the shop's title, description, attributes and size table before filling the fields. Use explicit "
+         "product type, fabric name and construction details when the photos do not clearly contradict them.",
+         "- For a set, assess the set as a whole unless the item message names one part of it.",
+         f'- "unknown": {стани["unknown"]}.',
+         f'- uncertain: {стани["uncertain"]}.',
+         "",
+         "=== FIELDS ==="]
+    for поле in поля:
+        т += [_картка_поля(поле), ""]
+    return "\n".join(т[:-1]) + "\n"
+
+
+def повідомлення_полів(поля, слова_крамниці, фото_шт, таблиця=None, частина=None):
+    """Текст користувача для читання полів: слова крамниці, таблиця мірок, частина комплекту (як `повідомлення`) і перелік
+    лише названих полів."""
+    т = [f"Shop words{', size table' if таблиця else ''} and {фото_шт} photo(s) of one item follow.", "",
+         "=== SHOP WORDS ===", слова_крамниці or "(none)"]
+    if таблиця:
+        т += ["", "=== SIZE TABLE (from the shop; rows separated by ';') ===", таблиця]
+    if частина:
+        вид, номер, всього = частина
+        т += ["", "=== THIS ITEM ===",
+              f'The listing sells a set. Read only part {номер} of {всього}, a "{вид}", as one ordinary item, not the set. '
+              "The other pieces show only how it is worn."]
+    т += ["", "=== CHECKLIST ===", 'Write every field below in "code", in this order, with a value or "unknown".',
+          ", ".join(поля)]
+    return "\n".join(т)
+
+
+def прочитати_поля(поля, слова_крамниці, фото, модель, таблиця=None, частина=None):
+    """Одне читання названих полів речі (чи її частини): ({поле: значення коду}, відповідь розібрана як запис). Місце не
+    потрібне: поле читається за визначенням, а не за місцем (`розібрати` із `повний`)."""
+    поля = tuple(поля)
+    текст = модель(підказка_полів(поля), повідомлення_полів(поля, слова_крамниці, len(фото), таблиця, частина), фото)
+    відповідь = розібрати(текст, None)
+    return {п: відповідь["код"][п] for п in поля if п in відповідь["код"]}, відповідь
+
+
 # ---------------------------------------------------------------- перевірка значень
 class _Поза(ValueError):
     """Значення поза визначенням поля."""
