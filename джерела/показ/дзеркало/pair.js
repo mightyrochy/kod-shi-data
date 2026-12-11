@@ -37,8 +37,9 @@ window.createMirrorPair = function(R) {
       '<div class="pair-future-link">'+action('features','Можливості')+' · '+action('pair-plans','У планах')+'</div>';
   }
 
-  function row(left,sign,right,css=''){
-    return '<div class="pair-fact '+css+'"><div>'+left+'</div><i aria-hidden="true">'+e(sign)+'</i><div>'+right+'</div></div>';
+  function row(left,sign,right,css='',дія='',значення=''){
+    const атрибути=дія?' data-ux="'+e(дія)+'" data-value="'+e(значення)+'"':'';
+    return '<div class="pair-fact '+css+'"'+атрибути+'><div>'+left+'</div><i aria-hidden="true">'+e(sign)+'</i><div>'+right+'</div></div>';
   }
   const fields=[['нагода','Нагода','сц-нагода'],['місце','Місце','сц-місце'],['дрес','Ошатність','сц-дрес'],['коли','Коли й погода',''],['макіяж','Макіяж','сц-макіяж'],['прикраси','Прикраси','сц-прикраси'],['мета','Мета','сц-мета']];
   /* `#ядро=1`: «Люстерко зрозуміло» — вигляд Ситуації ядра (картка сценарію, Т36), а не старого паспорта: її уривок
@@ -61,6 +62,12 @@ window.createMirrorPair = function(R) {
     /* сказане поза полями — її словами окремим рядком: воно лишається в ситуації, уточнювати тут нічого */
     const said=[...new Set(card.не_записано||[])];
     if(said.length)rows.push(row(said.map(p=>'«'+e(p)+'»').join(' · '),'=','<small>Твоїми словами</small>','unplaced'));
+    const rejected=card.не_прийнято||[];
+    if(rejected.length){
+      const слова=rejected.join('\n');
+      rows.push(row(rejected.map(p=>'«'+e(p)+'»').join(' · '),'?',
+        '<small>Не записано</small>'+action('pair-correct-words','Змінити',слова),'unplaced','pair-correct-words',слова));
+    }
     return rows;
   }
   function structuredFacts(){
@@ -371,6 +378,7 @@ window.createMirrorPair = function(R) {
   function afterOccasion(key){if(!key)R.openDrawer(true);}
   const handlers={'pair-profile-done':async()=>{if(await завершитиОнбординг())stage('mirror');else відкритиБракПрофілюП();},'pair-name':()=>відкритиАркушПрофілю('проф-блок'),'pair-photos':()=>відкритиАркушПрофілю('ф-блок'),'pair-home':()=>stage('mirror'),'pair-occasion':()=>stage('occasion'),'pair-summary':()=>stage('understood'),'pair-photo':photo,'pair-edit':openEdit,'pair-save-case':()=>node('сц-зберегти').click(),
     'pair-build':()=>{if(режимЕкрана()!=='сценарій')stage('understood');Екран.відЖінки('розуміння-так');node('зб-зібрати').click();},'pair-palette':()=>R.route('палітра'),'pair-agree':k=>factDecision(k,true),'pair-remove':k=>factDecision(k,false),'pair-core-remove':k=>{правкаЯдромП(k,null).then(()=>R.refresh());},
+    'pair-correct-words':слова=>Екран.відЖінки('розуміння-поправити',слова),
     'pair-result':showProduct,'pair-retry-hand':()=>Екран.відЖінки('зібрати-ще'),
     'pair-reverse':pos=>{if(!П?.картки?.[Number(pos)])return;const key=cardKey(П,Number(pos));reverseKey=reverseKey===key?'':key;nativeVariants();},
     'pair-worn':async key=>{if(window.Rack)await Rack.toggleNativeWorn(key);R.refresh();},

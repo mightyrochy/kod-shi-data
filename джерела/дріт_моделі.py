@@ -1155,7 +1155,7 @@ def _ошатність_заяви(код_заяви, в):
     "three_colour_families_max": ("K-COMP-03", ("judge:колір_хрома.сім_ї_образу",)),
     **{к: ("K-REG-01", ("judge:реєстри.перевірити", "wire:pool.register"))
        for к in ("one_register_one_quote", "registers_at_equal_weight")},
-    "one_focus_zone": ("K-CRA-02", ("judge:суд_ремесло.фокуси",)),
+    "one_focus_zone": ("K-CRA-02", ("judge:ядро.величини.фокус.фокуси",)),
     "shoes_level_and_mass": ("K-SHO-01", ("judge:аксесуари_взуття.взуття_і_поділ",)),
     # її прохання про взуття — `case.shoe_request` і `case.refusals` (з правилом поля в `task.input`)
     "shoes_her_request_first": ("K-SHO-01", ("judge:аксесуари_взуття.взуття_і_поділ", "wire:case.shoe_request",

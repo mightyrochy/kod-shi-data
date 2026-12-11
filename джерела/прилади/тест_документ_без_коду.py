@@ -26,12 +26,15 @@ import os
 import re
 import subprocess
 import sys
+import tempfile
+import textwrap
 import unittest
 import urllib.parse
 from unittest import mock
 
 ТУТ = os.path.dirname(os.path.abspath(__file__))
 КОРІНЬ = os.path.normpath(os.path.join(ТУТ, "..", ".."))
+ШЛЯХ_СИГНАЛУ = ".github/workflows/samozlyttia-retsenziia.yml"
 sys.path.insert(0, ТУТ)
 import документ_без_коду as д
 
@@ -290,7 +293,7 @@ class Архіви(unittest.TestCase):
 class Робочі(unittest.TestCase):
     def test_обов_язкові(self):
         т = тригери_pr()
-        без_шляхів = tuple(sorted(к for к, (є, шляхи) in т.items() if є and not шляхи))
+        без_шляхів = tuple(sorted(к for к, (є, шляхи) in т.items() if є and not шляхи and к != ШЛЯХ_СИГНАЛУ))
         self.assertEqual(без_шляхів, tuple(sorted(д.ОБОВЯЗКОВІ)))
 
     def test_шляхи_обгортки_ні(self):
@@ -382,6 +385,17 @@ class Рішення(unittest.TestCase):
 
     def test_перевірка_пропущена_злити(self):
         self.злити(lambda п: п["запуски"][1].update(conclusion="skipped"))
+
+    def test_сигнал_обходу_не_є_перевіркою_голови(self):
+        """Сигнал і його check run не впливають на зеленість голови."""
+        def зі_сигналом(п):
+            голова = п["pr"]["head"]["sha"]
+            п["запуски"].append({"id": 5849, "head_sha": голова, "event": "pull_request", "status": "in_progress",
+                                "path": ШЛЯХ_СИГНАЛУ})
+            п["check_runs"].append({"name": "сигнал рецензії", "status": "in_progress",
+                                   "details_url": "https://github.com/mightyrochy/kod-shi-data/actions/runs/5849/job/1"})
+
+        self.злити(зі_сигналом)
 
     def test_старий_скасований_запуск_не_заважає(self):
         def з(п):
@@ -566,14 +580,20 @@ def групи_з_yml(шлях=".github/workflows/samozlyttia.yml"):
     with open(os.path.join(КОРІНЬ, шлях), encoding="utf-8") as ф:
         текст = ф.read()
     процесу = re.search(r"^concurrency:\n  group: (.+)\n", текст, re.MULTILINE)
-    jobs, умови = {}, {}
+    jobs, умови, якорі = {}, {}, {}
     тіло = "\n".join(р for р in текст.split("\njobs:\n", 1)[1].splitlines() if not р.lstrip().startswith("#"))
     for блок in re.split(r"\n(?=  [A-Za-z_-]+:\n)", тіло):
         ім_я = re.match(r"\s*([A-Za-z_-]+):", блок).group(1)
-        к = re.search(r"^    concurrency:\n      group: (.+)\n      cancel-in-progress: (\w+)\n", блок, re.MULTILINE)
-        if к and "${{" in к.group(1):
-            raise AssertionError(f"{ім_я}: група з виразом — модель її не обчислює: {к.group(1)}")
-        jobs[ім_я] = (к.group(1).strip(), к.group(2) == "true") if к else None
+        к = re.search(r"^    concurrency:(?: &(\S+))?\n      group: (.+)\n      cancel-in-progress: (\w+)\n",
+                      блок, re.MULTILINE)
+        псевдонім = re.search(r"^    concurrency: \*(\S+)$", блок, re.MULTILINE)
+        if к and "${{" in к.group(2):
+            raise AssertionError(f"{ім_я}: група з виразом — модель її не обчислює: {к.group(2)}")
+        jobs[ім_я] = (к.group(2).strip(), к.group(3) == "true") if к else None
+        if к and к.group(1):
+            якорі[к.group(1)] = jobs[ім_я]
+        if псевдонім:
+            jobs[ім_я] = якорі[псевдонім.group(1)]
         у = re.search(r"^    if: (?:>-\n((?: {6}[^\n]+\n?)+)|(.+)$)", блок, re.MULTILINE)
         умови[ім_я] = " ".join((у.group(1) or у.group(2)).split()) if у else ""
     return (процесу.group(1).strip() if процесу else None), jobs, умови
@@ -698,14 +718,15 @@ class Черга(unittest.TestCase):
         return ТРИВАЛІСТЬ_1211.get(rid, 60)
 
     def test_будова(self):
-        процесу, jobs, умови = групи_з_yml()
+        процесу, jobs, _ = групи_з_yml()
         self.assertIsNone(процесу, "група процесу тримала б і job після злиття")
         self.assertEqual(jobs["rishennia"], ("самозлиття-рішення", False))
         self.assertEqual(jobs["zlyttia"], ("самозлиття-документа", False), "одне злиття за раз")
-        self.assertEqual({j for j, г in jobs.items() if г}, {"rishennia", "zlyttia"},
-                         "job після злиття — поза групами самозлиття")
-        self.assertIn("github.event.workflow_run.event == 'pull_request'", умови["rishennia"],
-                      "запуск від push не займає групу рішення")
+        self.assertEqual(jobs["rishennia-pislia"], jobs["rishennia"])
+        self.assertEqual(jobs["zlyttia-pislia"], jobs["zlyttia"])
+        self.assertEqual({j for j, г in jobs.items() if г},
+                         {"rishennia", "rishennia-pislia", "zlyttia", "zlyttia-pislia"},
+                         "таймер, сигнал і збірка не займають групи самозлиття")
 
     def test_до_відтворює_12_11(self):
         """Модель зі сталою групою дає ті самі скасовані й той самий пропущений запуск, що й GitHub 12.11."""
@@ -1076,24 +1097,26 @@ class ХронологіїМітки(unittest.TestCase):
 
 
 class МіткаБезпека(unittest.TestCase):
-    """Обидва job виконують прилад з main. Тригери PR лише будять обхід через завершення штатного CI."""
+    """Рішення й злиття виконують прилад з main після перевірки джерела сигналу."""
 
     def test_обхід_з_main_за_розкладом_і_після_CI(self):
         with open(os.path.join(КОРІНЬ, ".github/workflows/samozlyttia.yml"), encoding="utf-8") as ф:
             код = "\n".join(р for р in ф.read().splitlines() if not р.lstrip().startswith("#"))
         self.assertRegex(код, r"(?m)^  workflow_run:\n    workflows: \[.*\]\n    types: \[completed\]$")
         self.assertRegex(код, r"(?m)^  schedule:\n    - cron:")
-        self.assertNotIn("pull_request_target", код)
-        self.assertNotRegex(код, r"(?m)^\s+ref:", "checkout без ref — лише main, не гілка PR")
-        self.assertNotIn("pull_request.head", код)
+        self.assertNotRegex(код, r"(?m)^  pull_request(?:_target)?:")
+        self.assertIn("github.ref == 'refs/heads/main' &&", код)
+        self.assertEqual(re.findall(r"(?m)^\s+ref: (.+)$", код), ["${{ github.sha }}"])
+        self.assertEqual(код.count("with: *checkout-main"), 1)
+        self.assertNotIn("secrets.", код)
         self.assertNotIn("download-artifact", код)
         self.assertNotIn("workflow_dispatch", код)
         self.assertNotIn("auto-merge", код.lower())
         рішення = код.split("  rishennia:", 1)[1].split("  zlyttia:", 1)[0]
-        self.assertNotIn("needs:", рішення)
+        self.assertIn("needs: syhnal", рішення)
         self.assertNotRegex(рішення, r"(?m)^      (contents|pull-requests|issues|statuses): write")
         self.assertNotIn("statuses: write", код)
-        self.assertIn("github.event.workflow_run.event == 'pull_request'", рішення)
+        self.assertIn("needs.syhnal.outputs.obkhid == 'true'", рішення)
 
     def test_збірка_після_злиття_коду(self):
         """Злиття токеном CI викликає збірку на `pislia`, а обидві копії бази беруть спільний SHA."""
@@ -1340,6 +1363,8 @@ class Код(unittest.TestCase):
         готовність[0]["createdAt"] = "2026-11-28T01:40:00Z"
         п["запуски"] = [з for з in п["запуски"] if з["run_started_at"] < "2026-11-28T03:00:00Z"]
         п["запуски"].append({**п["запуски"][0], "head_sha": "a" * 40, "run_started_at": "2026-11-27T22:00:00Z"})
+        п["запуски"].append({**п["запуски"][0], "id": 5849, "path": ШЛЯХ_СИГНАЛУ,
+                           "run_started_at": "2026-11-28T01:41:00Z"})
         self.обійти(п, False, "голові 29 хв", час="2026-11-28T02:22:47Z")
         self.обійти(п, True, "голові 30 хв", час="2026-11-28T02:22:48Z")
 
@@ -1392,8 +1417,6 @@ class Код(unittest.TestCase):
         with open(шлях, encoding="utf-8") as ф:
             процес = ф.read()
         self.assertRegex(процес, r"(?m)^  schedule:\n    - cron: ")
-        _, _, умови = групи_з_yml()
-        self.assertIn("github.event_name == 'schedule'", умови["rishennia"])
 
     def test_тред_чужого_акаунта(self):
         п, тред = self.з_тредами("Copilot")
@@ -1497,9 +1520,9 @@ class Код(unittest.TestCase):
             self.assertEqual(len(api.записи_злиття), 1)
             self.assertIn("голові 1 хв", рядки[0])
 
-    def test_рецензія_і_зняття_чернетки_будять_рішення(self):
+    def test_рецензія_має_сигнал_без_доступів(self):
         тека = os.path.join(КОРІНЬ, ".github/workflows")
-        шлях_сигналу = os.path.join(тека, "samozlyttia-retsenziia.yml")
+        шлях_сигналу = os.path.join(КОРІНЬ, ШЛЯХ_СИГНАЛУ)
         self.assertTrue(os.path.isfile(шлях_сигналу), "нема процесу-сигналу для рецензій")
         with open(шлях_сигналу, encoding="utf-8") as ф:
             сигнал = "\n".join(р for р in ф.read().splitlines() if not р.lstrip().startswith("#"))
@@ -1507,12 +1530,122 @@ class Код(unittest.TestCase):
             процес = ф.read()
         self.assertRegex(сигнал, r"(?m)^permissions: \{\}$")
         self.assertNotRegex(сигнал, r"(?m)^\s*(uses|env):")
+        self.assertNotIn("secrets.", сигнал)
         self.assertIn("    if: ${{ false }}", сигнал)
+        self.assertRegex(сигнал, r"(?m)^  pull_request:\n    branches: \[main\]\n"
+                                 r"    types: \[ready_for_review, labeled\]$")
+        self.assertIn("github.event.action == 'ready_for_review' && 'готово до рецензії'", сигнал)
+        self.assertIn("github.event.action == 'labeled' && github.event.label.name == 'злити'", сигнал)
+        self.assertIn("github.event.sender.login == 'mightyrochy' && 'мітка злити'", сигнал)
         for подія, тип in (("pull_request_review", "submitted"), ("pull_request_review_comment", "created")):
             self.assertIn(f"  {подія}:\n    types: [{тип}", сигнал)
-            self.assertIn(f"github.event.workflow_run.event == '{подія}'", процес)
         self.assertRegex(процес, r"(?m)^    workflows: \[.*рецензія для самозлиття\]$")
-        self.assertIn("github.event.workflow_run.event == 'pull_request'", процес)
+
+
+class ПодіїОбходу(unittest.TestCase):
+    """Виконує кроки сигналу й таймера з подіями GitHub без мережі та очікування."""
+
+    @classmethod
+    def setUpClass(cls):
+        """Читає сценарії запуску з того самого workflow, який віддаємо GitHub."""
+        with open(os.path.join(КОРІНЬ, ".github/workflows/samozlyttia.yml"), encoding="utf-8") as ф:
+            cls.процес = ф.read()
+
+    def крок(self, job, подія, дані, підміни="", додаткове=None):
+        """Запускає shell-крок роботи з подією та повертає stdout і виходи для наступних job."""
+        збіг = re.search(rf"(?m)^  {job}:\n(?:.+\n)*?        run: \|\n((?: {{10}}[^\n]*\n)+)", self.процес)
+        self.assertIsNotNone(збіг, f"нема кроку {job}")
+        with tempfile.TemporaryDirectory() as тека:
+            вхід = os.path.join(тека, "event.json")
+            вихід = os.path.join(тека, "output")
+            with open(вхід, "w", encoding="utf-8") as ф:
+                json.dump(дані, ф)
+            р = subprocess.run(
+                ["bash", "-eo", "pipefail", "-c", підміни + "\n" + textwrap.dedent(збіг.group(1))],
+                env={**os.environ, "GITHUB_EVENT_NAME": подія, "GITHUB_EVENT_PATH": вхід, "GITHUB_OUTPUT": вихід,
+                     "GITHUB_REPOSITORY": "mightyrochy/kod-shi-data", "REPO_ID": "42", **(додаткове or {})},
+                text=True, capture_output=True, check=False,
+            )
+            self.assertEqual(р.returncode, 0, р.stderr)
+            if not os.path.isfile(вихід):
+                return р.stdout, {}
+            with open(вихід, encoding="utf-8") as ф:
+                return р.stdout, dict(рядок.strip().split("=", 1) for рядок in ф)
+
+    def test_події_вмикають_обхід_і_таймер(self):
+        """Зняття чернетки, мітка та рецензії запускають обхід; push і форки не дають сигналу."""
+        сигнал = {"event": "pull_request", "head_repository": {"id": 42}, "path": ШЛЯХ_СИГНАЛУ,
+                  "conclusion": "skipped", "actor": {"login": "mightyrochy"}}
+        готово = {**сигнал, "display_title": "готово до рецензії"}
+        мітка = {**сигнал, "display_title": "мітка злити"}
+        повтор = {"obkhid": "true", "povtoryty": "true"}
+        зараз = {"obkhid": "true", "povtoryty": "false"}
+        for дані, очікуване in (
+            (готово, повтор), (мітка, зараз),
+            ({**готово, "head_repository": {"id": 17}}, {}),
+            ({**готово, "pull_requests": [{"head": {"repo": {"id": 17}}}]}, {}),
+            ({**готово, "conclusion": "startup_failure"}, {}),
+            ({**мітка, "display_title": "інша подія PR"}, {}),
+            ({**мітка, "actor": {"login": "інший"}}, {}),
+        ):
+            with self.subTest(сигнал=дані):
+                self.assertEqual(self.крок("syhnal", "workflow_run", {"workflow_run": дані})[1], очікуване)
+        for подія, дані, очікуване in (
+            ("workflow_run", {"workflow_run": {"event": "pull_request", "head_repository": {"id": 42},
+                                               "path": ".github/workflows/zbirka.yml"}}, повтор),
+            ("workflow_run", {"workflow_run": {"event": "pull_request", "head_repository": {"id": 42},
+                                               "path": ".github/workflows/testy-prylad.yml"}}, зараз),
+            ("workflow_run", {"workflow_run": {"event": "pull_request_review", "head_repository": {"id": 42}}}, зараз),
+            ("workflow_run", {"workflow_run": {"event": "pull_request_review_comment",
+                                               "head_repository": {"id": 42}}}, зараз),
+            ("workflow_run", {"workflow_run": {"event": "pull_request_review", "head_repository": {"id": 17}}}, {}),
+            ("workflow_run", {"workflow_run": {"event": "push", "head_repository": {"id": 42}}}, {}),
+            ("pull_request_target", {}, {}),
+            ("push", {}, {}),
+            ("schedule", {}, зараз),
+        ):
+            with self.subTest(подія=подія, дані=дані):
+                self.assertEqual(self.крок("syhnal", подія, дані)[1], очікуване)
+        self.assertIn("if: needs.syhnal.outputs.obkhid == 'true'", self.процес)
+        self.assertIn("if: needs.syhnal.outputs.povtoryty == 'true'", self.процес)
+        self.assertIn("  rishennia-pislia:\n    name: рішення\n    needs: ochekuvannia", self.процес)
+
+    def test_коментар_бота_звіряє_голову_через_api(self):
+        """Коментар бота будить рішення лише для відкритого PR цього репозиторію в main."""
+        self.assertIn("  issue_comment:\n    types: [created]", self.процес)
+        дані = {"action": "created", "issue": {"number": 42, "pull_request": {}},
+                "comment": {"user": {"type": "Bot", "login": "chatgpt-codex-connector[bot]"}}}
+        підміна = """gh() {
+          [[ "$*" == "api repos/mightyrochy/kod-shi-data/pulls/42" ]] || return 1
+          printf '%s' "$PR_API"
+        }"""
+        відповідь = {"state": "open", "user": {"login": "mightyrochy"}, "base": {"ref": "main"}}
+        for repo, очікуване in ((42, {"obkhid": "true", "povtoryty": "false"}), (17, {})):
+            with self.subTest(repo=repo):
+                джерело = json.dumps({**відповідь, "head": {"repo": {"id": repo}}})
+                self.assertEqual(self.крок("syhnal", "issue_comment", дані, підміна, {"PR_API": джерело})[1], очікуване)
+        дані["comment"]["user"]["type"] = "User"
+        self.assertEqual(self.крок("syhnal", "issue_comment", дані, "gh() { return 1; }")[1], {})
+
+    def test_таймер_чекає_лише_до_строку(self):
+        """Таймер чекає решту строку від створення сигналу готовності або старту обов’язкового CI."""
+        збіг = re.search(r"HVYLYNY_RETSENZII: '(\d+)'", self.процес)
+        self.assertIsNotNone(збіг, "нема строку відкладеного обходу")
+        налаштування = збіг.group(1)
+        self.assertEqual(int(налаштування), д.ХВИЛИН_ДЛЯ_РЕЦЕНЗІЇ)
+        підміни = """date() {
+          if [[ "$1" == +%s ]]; then printf '%s' "$ZARAZ"; else command date "$@"; fi
+        }
+        sleep() { printf '%s' "$1"; }"""
+        старт = datetime.datetime(2026, 12, 11, 2, tzinfo=datetime.timezone.utc)
+        час = {"created_at": "2026-12-11T02:00:10Z", "run_started_at": "2026-12-11T02:00:00Z"}
+        for шлях, минуло, очікуване in ((ШЛЯХ_СИГНАЛУ, 100, "1710"),
+                                        (".github/workflows/zbirka.yml", 100, "1700"),
+                                        (".github/workflows/zbirka.yml", 1800, "")):
+            with self.subTest(шлях=шлях, минуло=минуло):
+                дані = {"workflow_run": {**час, "path": шлях}}
+                середовище = {"ZARAZ": str(int(старт.timestamp()) + минуло), "HVYLYNY_RETSENZII": налаштування}
+                self.assertEqual(self.крок("ochekuvannia", "workflow_run", дані, підміни, середовище)[0], очікуване)
 
 
 class Самоперевірка(unittest.TestCase):
@@ -1524,11 +1657,10 @@ class Самоперевірка(unittest.TestCase):
         імпорти мусять там працювати. Тека збирається з переліків yml,
         не з голови: новий імпорт приладу без файлу в переліку червонить PR, що його вносить, а не `main` після злиття."""
         import shutil
-        import tempfile
         with open(os.path.join(КОРІНЬ, ".github/workflows/samozlyttia.yml"), encoding="utf-8") as ф:
             текст = ф.read()
         переліки = re.findall(r"sparse-checkout: \|\n((?:            \S.*\n)+)", текст)
-        self.assertEqual(len(переліки), 2, "очікувано два job із sparse-checkout (рішення, злиття)")
+        self.assertEqual(len(переліки), 1, "усі рішення та злиття мають спільний sparse-checkout")
         for перелік in переліки:
             with tempfile.TemporaryDirectory() as тека:
                 for шлях in перелік.split():
@@ -1572,7 +1704,8 @@ class СкасованеЗлиття(unittest.TestCase):
     def test_імена_job_збігаються_з_процесом(self):
         with open(os.path.join(КОРІНЬ, ".github/workflows/samozlyttia.yml"), encoding="utf-8") as ф:
             імена = set(re.findall(r"^    name: (.+)$", ф.read(), re.M))
-        self.assertEqual(імена | {"мітка"}, set(д.JOB_САМОЗЛИТТЯ), "старі check runs «мітка» теж пропускаються")
+        self.assertFalse({ім_я for ім_я in імена if not ім_я.startswith(д.JOB_САМОЗЛИТТЯ)})
+        self.assertIn("мітка", д.JOB_САМОЗЛИТТЯ, "старі check runs «мітка» теж пропускаються")
 
 
 if __name__ == "__main__":
