@@ -109,10 +109,13 @@ A1/A2 = V2·C2/(V1·C1)) — це відношення площ, а площі �
 from колір_простір_надійність import ДЖЕРЕЛО_ФОТО_ТИПОВЕ
 import math
 from statistics import NormalDist
-from colorspace import RELATIONS, у_коло_художника, тепло
+from колір_тон import RELATIONS, у_коло_художника, тепло
 # структура рис для рішення (`brief`) і голоси рис за колір (`relation_coverage`, `feature_votes`) — тут, а не в
 # `колір_простір_риси` (3.3, К-4): тон судиться силою в дузі цього модуля, а він вищий за риси
-from colorspace import lch, c_max, spectra_by_feature, resonance, reliability, MIN_TO_EMIT, gate_conclusions, extraction_sanity
+from колір_простір_перетворення import lch
+from колір_простір_стеля import c_max
+from колір_простір_риси import spectra_by_feature, resonance
+from колір_простір_надійність import reliability, MIN_TO_EMIT, gate_conclusions, extraction_sanity
 from реєстр_правил import C
 from колір_тон import in_arc as на_дузі   # належність тону до дуги з переходом через 0° — визначення в `колір_тон`
 from колір_тон import (нормувати, різниця_на_колі, відстань_тонів, зсув_за_ходом, ширина_дуги,   # лічба кола

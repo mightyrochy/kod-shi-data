@@ -9,7 +9,8 @@ S = os.path.abspath(sys.argv[1]); os.makedirs(S, exist_ok=True)
 sys.path.insert(0, Д); os.chdir(Д)
 import фід_каталог as ФК
 ФК.каталог_на_диску('каталог_повний.xml')
-import фід_фото as ФФ, фід_збагачення as FZ, фід_розбір as FR, verify as V, colorspace as cs
+import фід_фото as ФФ, фід_збагачення as FZ, фід_розбір as FR, verify as V
+import колір_простір_перетворення as cs
 from PIL import Image, ImageDraw, ImageFont
 оф = FR.читати_yml('каталог_повний.xml')[0]
 зб, сп, хо = FZ.читати_збагачення(), ФФ.спільні_фото(оф), ФФ.хости_крамниць(оф)

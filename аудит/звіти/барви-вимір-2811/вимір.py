@@ -13,7 +13,7 @@ from itertools import combinations
 os.chdir(os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..", "..", "джерела"))
 sys.path.insert(0, ".")
 import bridge  # noqa: E402
-import colorspace as cs  # noqa: E402
+import колір_простір_перетворення as cs  # noqa: E402
 from bases import ПІДЛОГА_РЕКОМЕНДАЦІЇ  # noqa: E402
 
 ПОРІГ_ЗБІГУ = 2.5

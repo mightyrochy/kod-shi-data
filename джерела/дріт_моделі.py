@@ -36,7 +36,7 @@ import збирач_промптів as _ЗП  # пул складання та�
 import паспорт_основи as _ПО
 from колір_річ import колір_код   # слово кольору → код — у колір_річ (3.3: його читає й суд кольору)
 import каталог_коди as _КК
-import colorspace as _cs
+import колір_простір_перетворення as _cs
 import verify as _V
 import реєстри as _РЕ
 import протокол as _ПР

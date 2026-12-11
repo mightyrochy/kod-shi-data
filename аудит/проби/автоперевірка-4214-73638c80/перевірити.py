@@ -17,7 +17,7 @@ import оцінка_образу as evaluation
 import фід_розбір as feed
 import фід_слот as slots
 import фід_взуття as shoes
-import colorspace
+import колір_простір_перетворення
 
 codes = {'wear_cost_no_duration', 'wear_cost_no_duration_surface'}
 offers = list(feed.офери_фіду(str(catalogue)))
@@ -42,13 +42,13 @@ for pair in pairs:
 base = json.loads(Path('стенд_вх.json').read_text(encoding='utf-8'))
 items = [dict(ід='ф1', фото='ф1', назва=selected['назва'], слот='взуття', колір='чорний',
               ошатність=6, в_образі=True,
-              вимір=dict(lab=list(colorspace.hx('#222222')), hex='#222222', слово='чорний'))]
+              вимір=dict(lab=list(колір_простір_перетворення.hx('#222222')), hex='#222222', слово='чорний'))]
 for identifier, name, slot, colour, hex_value in (
         ('ф2', 'жакет', 'верхній_шар', 'хакі', '#7d7f63'),
         ('ф3', 'міні-спідниця', 'низ', 'бордовий', '#6b1f2a')):
     items.append(dict(ід=identifier, фото=identifier, назва=name, слот=slot, колір=colour,
                       ошатність=6, в_образі=True,
-                      вимір=dict(lab=list(colorspace.hx(hex_value)), hex=hex_value, слово=colour)))
+                      вимір=dict(lab=list(колір_простір_перетворення.hx(hex_value)), hex=hex_value, слово=colour)))
 scenes = [('без часу', {}), ('бруківка', {'поверхня': 'бруківка'}),
           ('сніг', {'опади': 'сніг'}), ('20 хв', {'дорога_пішки_хв': 20}),
           ('8 год', {'тривалість_год': 8}), ('нуль', {'тривалість_год': 0}),

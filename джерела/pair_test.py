@@ -21,7 +21,8 @@
 import slots as _СЛОТИ
 from реєстр_правил import ТИПОВИЙ_НАМІР
 import math, random, json
-from colorspace import hx, lch, de00, features, адаптувати
+from колір_простір_перетворення import hx, lch, de00, адаптувати
+from колір_простір_риси import features
 import outfit
 import реєстр_правил as _РЕЄСТР, колір_образу as _КОЛІР, формальність as _ФОРМ, суд_огляд as _СУД   # Н-02-01, сесія 4
 import areas

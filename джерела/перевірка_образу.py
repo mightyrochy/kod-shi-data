@@ -36,7 +36,7 @@ import fit as ПС
 import силует_запит as СЛ
 import фід_каталог
 import фід_добір
-import colorspace as _cs
+import колір_простір_надійність as _cs
 
 
 def підготувати(F, сц=None, слоти=_СЛОТИ.СЛОТИ_ТИПОВОГО_ОБРАЗУ, source=ДЖЕРЕЛО_ФОТО_ТИПОВЕ,

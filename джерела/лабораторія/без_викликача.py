@@ -24,10 +24,11 @@ _sys.path.insert(0, _os.path.dirname(_os.path.dirname(_os.path.abspath(__file__)
 import math
 from areas import голова
 from bases import КРОК_V_L
-from colorspace import L_from_ht
+from колір_простір_шкіра import L_from_ht
 # Для `та_сама_шкіра` (дописана в кінці, Н-02-03): допуск і ΔE00 лишились у
 # ядрі — сюди пішла лише функція, яку перестав кликати хтось.
-from colorspace import de00, допуск_шкіри
+from колір_простір_перетворення import de00
+from колір_простір_стеля import допуск_шкіри
 from fit import ширина_на
 from graph import ЗОНИ_ТІЛА, ЛЮДИНА
 import outfit as O

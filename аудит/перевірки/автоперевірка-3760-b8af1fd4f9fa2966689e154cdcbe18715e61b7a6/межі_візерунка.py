@@ -3,7 +3,8 @@ import json, pathlib, sys
 sys.stdout.reconfigure(encoding="utf-8")
 джерела = pathlib.Path(sys.argv[1]) if len(sys.argv) > 1 else pathlib.Path(__file__).resolve().parents[3] / "джерела"
 sys.path.insert(0, str(джерела.resolve()))
-import surface as П, жнива_колір as Ж, колір_річ as К, verify as В, colorspace as С
+import surface as П, жнива_колір as Ж, колір_річ as К, verify as В
+import колір_простір_перетворення as С
 
 
 def main():

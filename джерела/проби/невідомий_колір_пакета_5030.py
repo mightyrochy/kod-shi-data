@@ -2,7 +2,8 @@
 """5030: невідомий колір через справжній producer і повний/компактний пакет."""
 import os, sys
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
-import пакет_моделі as П, дріт_моделі as Д, colorspace as КС, колір_образу as КО
+import пакет_моделі as П, дріт_моделі as Д, колір_образу as КО
+import колір_простір_перетворення as КС
 
 import колір_річ as _КОЛІР
 if __name__ == "__main__":

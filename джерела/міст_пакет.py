@@ -34,7 +34,7 @@ import паспорт_нагоди as _ПН, нагода_з_показу as _Н
 import палітра_схеми as _ПСХ
 import поломки as _ПОЛ
 import аксесуари_ціна as _АК
-import colorspace as _cs
+import колір_простір_перетворення as _cs
 import семплер as _С
 from композитор_збирання import зібрати_кроками
 from композитор_придатні import поза_сценою

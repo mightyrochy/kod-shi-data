@@ -1,5 +1,6 @@
 import json, glob, os, sys
-sys.path.insert(0, "."); import colorspace as cs, palettes as P
+sys.path.insert(0, "."); import palettes as P
+import колір_простір_перетворення as cs
 хр = lambda i: bool(i.get("hex")) and i.get("color") not in ("golden", "silvery", "pearly") and P._хроматична(cs.hx(i["hex"]))
 def дж(t):
     try: return json.JSONDecoder().raw_decode(t[t.index("{"):])[0]

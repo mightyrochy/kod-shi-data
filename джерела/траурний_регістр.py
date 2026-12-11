@@ -11,7 +11,7 @@ from occasion import потреба_події
 from паспорт_поля import нагода_трауру
 import фід_атрибути as _ФА
 import фід_добір as _ФД
-import colorspace as _КС
+import колір_простір_перетворення as _КС
 import колір_річ as _КР
 import verify as _V
 import словник_кольору as _СК

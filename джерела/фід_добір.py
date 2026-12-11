@@ -8,7 +8,8 @@
 """
 import statistics
 from collections import defaultdict
-from colorspace import lch, de00, c_max
+from колір_простір_перетворення import lch, de00
+from колір_простір_стеля import c_max
 from колір_тон import in_arc as _in_arc
 import колір_тон as _КТ
 from колір_простір_перетворення import lab_з_lch

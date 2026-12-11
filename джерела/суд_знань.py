@@ -29,7 +29,6 @@ import знахідка as ЗН
 import palettes as _ПЛ_ба
 import fit as ПС
 import силует_суд as СЛ
-import colorspace as _cs
 
 
 def перевірити_образ(F, речі, сц=None, source=ДЖЕРЕЛО_ФОТО_ТИПОВЕ, тіло=None,

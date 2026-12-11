@@ -3,7 +3,8 @@ import json
 import sys
 from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
-import оцінка_образу as О, річ_з_фото as Р, colorspace as К
+import оцінка_образу as О, річ_з_фото as Р
+import колір_простір_перетворення as К
 
 
 def головна():

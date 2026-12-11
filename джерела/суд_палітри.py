@@ -8,7 +8,7 @@ import колір_тон as _КТ
 import поломки_ядро as _ПОЛ
 import palettes as _ПЛ
 from колір_річ import код_кольору as _колір_код   # колір → код заяви (3.3: його читає й колір_хрома)
-import colorspace as _КС
+import колір_простір_перетворення as _КС
 import реєстр_правил as _РЕЄСТР
 import пропозиція_заміни as _ПЗ
 import колір_образу as _КО_

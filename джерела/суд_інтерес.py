@@ -24,7 +24,7 @@ from slots import СЛОТИ_ШКІРЯНОЇ_ОСНОВИ as ШКІРА_ЯК_О
 from реєстр_правил import ТИПОВИЙ_НАМІР
 from вхід_правила import потребує, брак as _брак_входу, бракує
 import внутрішня_мова as _ВМ
-from colorspace import (lch)
+from колір_простір_перетворення import lch
 from реєстр_правил import (REGISTRY, C, зн as _зн, канон_намір as _канон_намір, намір as _намір)
 from колір_образу import (одна_на_річ, нейтралі_крос)
 from формальність import (формальність_образу)
@@ -33,7 +33,6 @@ import сценарій as _СЦ
 import колір_річ as _КР
 import верхнє_пропорція as _ВП
 import trace as _СЛ
-import colorspace as _КС
 import колір_образу as _КО
 
 
