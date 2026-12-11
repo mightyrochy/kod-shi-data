@@ -1,0 +1,28 @@
+{
+ "версія": 1,
+ "запит": {
+  "model": "qwen/qwen3.5-9b",
+  "max_tokens": 4000,
+  "messages": [
+   {
+    "role": "user",
+    "content": [
+     {
+      "type": "text",
+      "text": "{\"task\": {\"role\": \"You read the description of an outfit and list its items as data.\", \"rules\": [\"One object per item — garment, shoes, bag, accessory, jewelry — in the order of the description, with its words and hex.\", \"One item carries one thing — of two alternatives list the first; a note in brackets is not an item.\", \"Slot \\\"accessory\\\" is for an item no other slot fits.\", \"\\\"is_outfit\\\" says whether the description is an outfit: no — when in place of items it has a refusal, a question or a note.\"], \"limits\": [\"Rely only on the input: do not invent what it does not contain.\", \"The answer is one JSON object following \\\"answer_schema\\\", without explanations and without ```.\"], \"language\": \"English\", \"answer\": \"ITEM_LIST\", \"answer_schema\": {\"is_outfit\": \"yes|no\", \"items\": [{\"name\": \"<what the item is>\", \"details\": \"<its cut, length and fabric>\", \"slot\": \"top|bottom|dress|set|outerwear|shoes|bag|scarf|headwear|belt|tights|socks|jewelry|earrings|collar_necklace|necklace|brooch|bracelet|ring|glasses|gloves|watch|swimwear|underwear|accessory\", \"color_hex\": \"<#rrggbb or null>\", \"worn\": \"<true, or false when the description says the outfit goes without it>\"}]}, \"input\": [\"\\\"description\\\" — the outfit description\"]}, \"description\": \"Black velvet midi dress with a structured A-line silhouette that falls just below the knee, offering elegant coverage and movement. Charcoal grey wool-blend tailored coat with wide lapels to add sophistication while providing warmth against the January chill. Silver geometric pendant necklace and small hoop earrings in polished metal to catch the theatre lighting without overwhelming the ensemble. Sleather ankle boots in a deep espresso tone that elongate the leg and provide sturdy support for walking between seats. This outfit works because the rich black velvet creates a timeless, dramatic base perfect for a winter evening at the theatre, while the tailored coat introduces texture and structure appropriate for the high formality requested. The cool charcoal and silver accents harmonize with the triad color scheme without competing with each other, maintaining a quiet elegance that lets your presence shine in the dimly lit venue.\"}"
+     }
+    ]
+   }
+  ],
+  "temperature": 1
+ },
+ "відповідь": {
+  "status": 200,
+  "contentType": "application/json",
+  "headers": {
+   "x-model": "qwen/qwen3.5-9b"
+  },
+  "body": "{\"content\":[{\"type\":\"text\",\"text\":\"{\\\"is_outfit\\\": \\\"yes\\\", \\\"items\\\": [{\\\"name\\\": \\\"velvet midi dress\\\", \\\"details\\\": \\\"structured A-line silhouette that falls just below the knee\\\", \\\"slot\\\": \\\"dress\\\", \\\"color_hex\\\": \\\"#000000\\\", \\\"worn\\\": true}, {\\\"name\\\": \\\"wool-blend tailored coat\\\", \\\"details\\\": \\\"charcoal grey with wide lapels\\\", \\\"slot\\\": \\\"outerwear\\\", \\\"color_hex\\\": \\\"#36454F\\\", \\\"worn\\\": true}, {\\\"name\\\": \\\"pendant necklace\\\", \\\"details\\\": \\\"silver geometric pendant in polished metal\\\", \\\"slot\\\": \\\"necklace\\\", \\\"color_hex\\\": \\\"#C0C0C0\\\", \\\"worn\\\": true}, {\\\"name\\\": \\\"hoop earrings\\\", \\\"details\\\": \\\"small hoops in polished metal\\\", \\\"slot\\\": \\\"earrings\\\", \\\"color_hex\\\": \\\"#C0C0C0\\\", \\\"worn\\\": true}, {\\\"name\\\": \\\"sleather ankle boots\\\", \\\"details\\\": \\\"deep espresso tone with sturdy support\\\", \\\"slot\\\": \\\"shoes\\\", \\\"color_hex\\\": \\\"#3B2F2F\\\", \\\"worn\\\": true}]}\"}],\"usage\":{\"input_tokens\":517,\"output_tokens\":243},\"stop_reason\":\"end_turn\"}",
+  "секунд": 3.083
+ }
+}
