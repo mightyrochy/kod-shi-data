@@ -3089,7 +3089,8 @@ def _опис_keep_by():
     "dark_fitted_in_sun": "dark and clinging in direct sun: it heats up",
     "looser_cut_or_lighter_same_colour": "the same colour in a looser cut, or a lighter version of it in the "
                                          "same cut",
-    "item_opens_vetoed_zone": "item exposes a zone she keeps covered (zones): her personal limit",
+    "item_opens_vetoed_zone": "the outfit as worn exposes a zone she keeps covered (zones); "
+                             "items mark where a replacement can close it",
     "hem_above_her_limit": "hem at hem_cm cm from floor, above her limit limit_cm cm",
     "hem_vs_her_leg_limit_not_judged": "the code does not judge whether the hem is above her leg limit: the hem "
                                        "height is a body-template level minus the garment length, and the error "
