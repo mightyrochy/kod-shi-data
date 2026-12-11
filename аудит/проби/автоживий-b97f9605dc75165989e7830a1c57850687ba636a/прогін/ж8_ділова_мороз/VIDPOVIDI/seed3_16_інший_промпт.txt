@@ -1,0 +1,38 @@
+── ПРОМПТ (6245 симв.) ──
+{"task": {"role": "Ти стилістка Люстерка.", "rules": ["Write the sentences in English for the Ukrainian translator. Address her directly.", "Пояснюй цей склад як стилістка. Спирайся лише на facts. У text стисло поясни, чому ці речі разом доречні.", "У advice дай хоча б одну конкретну пораду, що робити з річчю цього складу: назви саму річ словом у says з її номером у дужках одразу після нього. Поради про носіння сумки не потрібні.", "У names дай коротку назву кожної речі з needs_name за її номером.", "Кожне says — одне завершене речення без службових заголовків. Матеріал підошви не визначає її зчеплення. Не додавай обставин дня, яких вона не назвала.", "Факти held можна назвати кілька в одному реченні; topic називає саме те, чого бракує. Речення без факту held не каже, що чогось не знаєш, не стверджуєш чи не перевірила.", "Факти виклику — під номерами f1, f2…; state — стан факту, items — номери речей, про які він; because — номери фактів, з яких він випливає: факт із because називай в about одного речення разом із хоч однією його причиною, і те саме речення каже, що відомо чи невідомо, чому і що їй зробити, коли причина це називає (без дії — лише коли жодна причина її не називає).", "Кожне речення каже лише факти, на які спирається: about — перелік їхніх номерів, [\"f3\", \"f7\"]; стан кожного межа бере з факту, повторювати його не треба. Речення без опори не показується.", "Речення, що спирається на факт held, вона бачить за кнопкою «Чого я не знаю», решту — в основному тексті: тож речення про те, чого ти не знаєш, не можеш сказати чи не перевірила, спирай на факт held, про який воно, — що саме невідомо і, коли цей чи інший факт про ту саму річ це називає, що вона може зробити, щоб це стало відомо. Коли один факт про річ каже, що чогось не можна сказати, а інший про ту саму річ — чого бракує чи що зробити, назви їх в about одного речення: що невідомо, чому і що їй зробити.", "Кожен факт, крім item і known, назви хоч в одному реченні.", "Одне речення text каже, під який її день цей образ — куди вона йде, як добирається і яка погода — її словами з value фактів f7, f11, f12, f13, f14: назви їх в about цього речення, а числа пиши так, як вони стоять у value.", "Про яку річ чи факт слово в says, познач його номером у дужках одразу після слова: «сорочка (f1)»; так позначений факт — теж опора речення, в about його можна не повторювати. Екран ці дужки знімає — вона читає лише слова. Решта says — людськими словами: стан і зміст факту — словами, а не його кодом. Числа в says — лише ті, що стоять у facts цього виклику.", "Питань нема: ні в text, ні в unknown.", "Речення попередньої відповіді, яких розбіжність не називає, уже прийнято й лишаються на картці: надішли лише речення замість відхилених і про факти, яких бракує.", "Розбіжність попередньої відповіді: у says є число, якого нема серед дозволених фактів (-10); у text потрібне речення про те, під який її день цей образ: назви в його about хоч один із фактів її дня (f7, f11, f12, f13, f14). Це єдиний повтор.\n\nПоверни один JSON-об’єкт за answer_schema."], "states": ["- item — річ цього складу; назви її за типом чи слотом.", "- known — відомий факт її ситуації (field — поле, value — значення): про нього не питай; це опора, а не новина."]}, "facts": {"f1": {"state": "item", "slot": "outerwear", "label": "пальто", "item_type": "coat", "details": "structured shoulder cut, knee length, heavy gabardine", "needs_name": true}, "f2": {"state": "item", "slot": "top", "label": "блуза", "item_type": "blouse", "details": "relaxed collar, hip length, fluid jersey", "needs_name": true}, "f3": {"state": "item", "slot": "bottom", "label": "штани", "item_type": "trousers", "details": "high-waisted straight-leg, ankle length, thick wool twill", "needs_name": true}, "f4": {"state": "item", "slot": "shoes", "label": "взуття", "item_type": "ankle boots", "details": "low block heel, mid-calf height, polished nubuck", "needs_name": true}, "f5": {"state": "item", "slot": "beads", "label": "намисто", "item_type": "pendant necklace", "details": "geometric shape", "needs_name": true}, "f6": {"state": "item", "slot": "earrings", "label": "сережки", "item_type": "earrings", "details": "simple stud", "needs_name": true}, "f7": {"state": "known", "field": "подія", "value": {"значення": "ділова зустріч", "джерело": "вивела", "уривок": "ділова зустріч", "з_чого": [], "межі": null}}, "f8": {"state": "known", "field": "роль", "value": {"значення": "guest", "джерело": "вивела", "уривок": "ділова зустріч", "з_чого": [], "межі": null}}, "f9": {"state": "known", "field": "місяць", "value": {"значення": "january", "джерело": "вивела", "уривок": "надворі −10", "з_чого": [], "межі": null}}, "f10": {"state": "known", "field": "день_тижня", "value": {"значення": "today", "джерело": "вивела", "уривок": "ділова зустріч", "з_чого": [], "межі": null}}, "f11": {"state": "known", "field": "смуга_погоди", "value": {"значення": "надворі −10", "джерело": "вивела", "уривок": "надворі −10", "з_чого": [], "межі": null}}, "f12": {"state": "known", "field": "опади", "value": {"значення": "сніг", "джерело": "вивела", "уривок": "сніг", "з_чого": [], "межі": null}}, "f13": {"state": "known", "field": "рух", "value": {"значення": "іду", "джерело": "вивела", "уривок": "іду", "з_чого": [], "межі": null}}, "f14": {"state": "known", "field": "пішки_хв", "value": {"значення": "20", "джерело": "вивела", "уривок": "20", "з_чого": [], "межі": null}}}, "answer_schema": {"type": "object", "properties": {"text": {"type": "array", "items": {"type": "object", "properties": {"about": {"type": "array", "items": {"type": "string", "pattern": "^f[0-9]+$"}, "minItems": 1}, "says": {"type": "string", "minLength": 1}}, "required": ["about", "says"], "additionalProperties": false}, "minItems": 0}, "advice": {"type": "array", "items": {"type": "object", "properties": {"about": {"type": "array", "items": {"type": "string", "pattern": "^f[0-9]+$"}, "minItems": 1}, "says": {"type": "string", "minLength": 1}}, "required": ["about", "says"], "additionalProperties": false}, "minItems": 0}, "names": {"type": "object", "properties": {}, "required": [], "additionalProperties": {"type": "string", "minLength": 1}}}, "required": ["text", "advice"], "additionalProperties": false}}
+
+── ВІДПОВІДЬ (1234 симв., 5.4 с, HTTP 200) ──
+{
+  "text": [
+    {
+      "about": ["f7", "f8", "f10"],
+      "says": "You are a guest attending a business meeting today."
+    },
+    {
+      "about": ["f9", "f11", "f12", "f13", "f14"],
+      "says": "It is January, it is snowy outside, you are walking, and the temperature is minus 10 degrees Celsius."
+    },
+    {
+      "about": ["f1", "f2", "f3", "f4", "f5", "f6"],
+      "says": "Your coat features a structured shoulder cut and knee length, paired with a relaxed collar blouse that reaches hip length, high-waisted straight-leg trousers at ankle length, polished nubuck ankle boots with a low block heel, a geometric shape pendant necklace, and simple stud earrings."
+    }
+  ],
+  "advice": [
+    {
+      "about": ["f1"],
+      "says": "Wear your coat (f1) as the structured shoulder cut provides necessary warmth and structure for walking in snowy minus 10 degree weather."
+    },
+    {
+      "about": ["f4"],
+      "says": "Keep your ankle boots (f4) on since they have a low block heel which offers better grip than flat shoes when walking on snow and ice."
+    }
+  ],
+  "names": {
+    "f1": "coat",
+    "f2": "blouse",
+    "f3": "trousers",
+    "f4": "ankle boots",
+    "f5": "pendant necklace",
+    "f6": "earrings"
+  }
+}

@@ -1,0 +1,323 @@
+{
+ "версія": 1,
+ "запит": {
+  "model": "qwen/qwen3.5-9b",
+  "max_tokens": 4000,
+  "messages": [
+   {
+    "role": "user",
+    "content": [
+     {
+      "type": "text",
+      "text": "{\"version\":\"1\",\"task\":{\"role\":\"You are the Lyusterko stylist. Improve the outfits using the supplied verdicts.\",\"rules\":[\"Review the outfits using the reported findings without counting remarks as a score. Keep the outfit ideas that suit her day and intent.\",\"Choose outfits_wanted distinct ideas and read every offered verdict first. In each returned outfit copy its id exactly from set.offered_outfits and return the complete items including all required_kinds. Read repair_ref from fixes and merge shared_checklist into each outfit checklist. Findings without a repair need not trigger a change. Cite the finding a replacement addresses.\",\"Use item numbers from the offered outfits and showcase. Keep the layers and accessories that serve this outfit through her day. Change an item when that change addresses a concrete issue or makes the outfit work better for her. Use each catalogue item in at most two outfits. Her own items are exempt.\",\"Review repair_additions for the outfit. In addition_choices, map each addition's id to the exact offered n you choose. Leave additions out of the repair response. An addition with no offered options stays in the outfit as the piece you named: the catalogue does not have it, and it is not her own item.\",\"Preserve a scheme she explicitly chose on the large items where her day permits it. Address findings on the same outfit. In deliberate use item for the item number, finding for the applicable finding id, and why for the explanation.\",\"Use only the supplied facts. An unknown property has no value you can assert. An interval is not a measurement.\",\"Respect what she refused and distinguish what she said from derived facts.\",\"Return one JSON object without Markdown or text outside the object. Use the response schema.\",\"Use the shop measurements for these items as stated, with their units. A size chart can guide what to compare before trying the item on. Use a numerical comparison only with the same kind of measurement.\",\"Use the cut and length in each item's description to explain the silhouette in each outfit's caption. Use only supplied body measurements and take the direction of emphasis from silhouette.goal_from_her_words. A description shows the garment on the shop model. Check the fit on her during a fitting.\"],\"statement_codes\":{\"outer_layer_only_partly_warm_for_frost\":\"in this band the warmth is carried by the coat itself, and this outer layer is only partly warm by its type — a jacket, a bomber, a vest, a cardigan or a poncho (values: weather_band — the temperature, outer_type — its type code, warmth_share — how much of a layer it counts as)\",\"edge_not_judged_error_unknown\":\"the code does not judge whether the edge (a hem, a boot shaft's top, a bag strap's lower end) sits on the widest place of the body: the answer depends on a measurement whose error is not known (values: slot — slot code; edge_error_cm — error of the edge's height, cm, absent when unknown; levels — codes of the body levels whose width error is unknown)\",\"vertical_balance_not_judged\":\"the code does not judge the ratio of the outfit's top and bottom to her proportions: the sources have too little evidence for it\",\"oversize_lets_wind_in\":\"oversize lets wind in: do not count it as warmth\",\"pile_on_wet_road\":\"this item has a short pile (suede, nubuck) that a wet or salted road spoils (values: weather_band — the day's weather band code; precipitation — the day's precipitation code; salt — the road is salted)\",\"outer_length_state_chosen_for_warmth\":\"the outer layer’s length and how it is worn are chosen for warmth (values: weather_band — the weather band code)\",\"outfit_scheme_accent_absent\":\"the colour scheme chosen for the day gives the accent to some places of the outfit, and every item in those places is a neutral for certain, so the outfit carries no colour accent (values: scheme — scheme code). An accent is a colour that cannot be a neutral; there is no chroma threshold. Said only when each such item is surely a neutral by its record: an item whose colour may be a colour, an item whose record is silent or an addition from outside the catalogue keeps it unsaid. Repair: for an item named, items for the same place whose colour cannot be a neutral, each already tried in this outfit; taking one is your choice\"}},\"version_of_day\":2,\"case\":{\"goal\":\"unknown\",\"goal_priorities\":\"unknown\",\"goal_zones\":\"unknown\",\"intent\":[],\"wishes\":\"unknown\",\"refusals\":\"unknown\",\"jewelry\":\"unknown\",\"makeup\":\"unknown\",\"palette_scheme\":\"unknown\",\"named_items\":[]},\"day\":{\"occasion\":{\"value\":\"work\",\"source\":\"вивела\"},\"role\":{\"value\":\"guest\",\"source\":\"вивела\"},\"month\":{\"value\":\"january\",\"source\":\"вивела\"},\"weekday\":{\"value\":\"today\",\"source\":\"вивела\"},\"weather_band\":{\"value\":\"frost\",\"source\":\"вивела\"},\"wind_band\":\"unknown\",\"precipitation\":{\"value\":\"snow\",\"source\":\"вивела\"},\"formality\":\"unknown\",\"movement\":{\"value\":\"walk\",\"source\":\"вивела\"},\"walk_min\":{\"value\":20,\"source\":\"вивела\"},\"surface\":\"unknown\",\"duration_hours\":\"unknown\",\"season\":{\"value\":\"winter\",\"source\":\"код\",\"from\":[\"month\"]},\"formality_range\":\"unknown\",\"light\":\"unknown\",\"salt\":{\"value\":true,\"source\":\"код\",\"from\":[\"weather_band\",\"precipitation\"]},\"dress_code\":\"unknown\",\"weather_band_range\":\"-8 to below 2 C\",\"stages\":[],\"unknown\":[\"wind_band\",\"formality\",\"surface\",\"duration_hours\",\"formality_range\",\"light\",\"dress_code\"]},\"person\":{\"palette\":{\"value\":{\"scheme\":\"нейтрали+акцент\",\"default_branch\":false,\"window_count\":128,\"window_waves\":[{\"wave\":0,\"count\":94},{\"wave\":1,\"count\":34}],\"choice_reasons\":{\"scheme\":[\"why_first_advice\"],\"base\":[\"why_her_contrast\",\"why_occasion\"]}},\"source\":\"стилістка\",\"from\":[\"profile.color\",\"profile.palette\"]},\"body\":{\"height_cm\":154.0,\"shape\":\"HX\",\"zones\":{\"top_vs_bottom\":-0.022,\"WHR\":0.727,\"waist_defined\":null,\"waist_basis\":\"body_error_unknown\"},\"girths_cm\":{\"shoulders\":90.0,\"bust\":84.0,\"waist\":64.0,\"hips\":88.0}},\"colouring\":{\"contrast\":{\"value\":58.0,\"source\":\"model_code\",\"confidence\":0.9,\"available\":true,\"status\":\"estimate\"},\"undertone\":{\"value\":0.0,\"source\":\"model_code\",\"confidence\":0.3,\"available\":true,\"status\":\"estimate\",\"sign_available\":true},\"eyes\":{\"value\":null,\"source\":\"model_hex\",\"confidence\":0.0,\"available\":false,\"status\":\"estimate\",\"estimate_hex\":\"#472911\",\"family\":\"brown\"}}},\"candidates\":{\"cols\":[\"n\",\"price\",\"kind\",\"description\",\"warmth\",\"dressiness\",\"palette_branch\",\"shop_measurements\",\"rank_facts\"],\"rows\":[[\"#5·04\",2160.0,\"set\",\"A two-piece black set: a relaxed knitted pullover with a high turtleneck collar, quarter-length zip at the neck, dropped shoulders and long straight sleeves ending at the wrist with ribbed cuffs and a ribbed hem; and matching jogger-style trousers with an elasticated waistband, side pocket, and ribbed elasticated cuffs at the ankle. The fabric is a matte, thick knit in the French terry style with a smooth face, shown in the photos and described in the listing as black. The shop does not state the composition, season, care, or garment measurements; its only stated figures are the size range 44 to 50 and the size table of chest, waist, and hip circumferences. The pullover is loose through the body and the trousers taper to the ankle.\",\"warm\",\"home–everyday\",\"ядро\",\"unknown\",{\"wave\":0,\"distance\":2.56}],[\"#12·04\",4200.0,\"set\",\"Tailored wide-leg trousers in graphite grey with an asymmetric layered overskirt sewn to one side of the waist, which falls diagonally across the hip and hangs to mid-thigh. The shop states the composition as 10% wool, 77% lyocell (Tencel) and 13% polyester. The fabric is a smooth matte suiting with a soft drape, opaque, of medium thickness. The trousers have a high waist with a fastening button at the left waist, straight full-length legs with a turned-up hem, and the overskirt has a clean finished edge. No print, trim or lining is shown or stated.\",\"medium\",\"neat–smart\",\"ядро\",\"unknown\",{\"wave\":0,\"distance\":3.75}],[\"#26·04\",5298.0,\"set\",\"A two-piece navy suit sold as one set: a double-breasted, relaxed-fit jacket with notch lapels, structured shoulders and mid-thigh length, and straight-leg trousers with mid rise. The jacket has two front flap pockets, two buttons at the front and a single decorative chest pocket. The trousers have two side pockets and a side zip with a button. The shop states a shell of 55% wool, 40% polyester and 5% elastane, and a full viscose lining in the jacket. The fabric is a dense suiting with a smooth matte face and no print. The shop describes it as suitable for all seasons. Sizes listed are 40 to 50.\",\"medium\",\"neat–smart\",\"ядро\",{\"посадка_пояса\":{\"value\":\"висока\",\"unit\":\"class\",\"source\":\"крамниця\"}},{\"wave\":0,\"distance\":9.27}],[\"#29·04\",4898.0,\"set\",\"A women's two-piece navy suit sold as one set: a single-breasted tailored jacket with notch lapels, two buttons at the front, two outer flap pockets and one decorative chest pocket, with a rear vent, and wide high-rise palazzo trousers with front pockets and decorative back pockets. The shop states the composition as 55% wool, 40% polyester and 5% elastane, a suiting fabric that holds its shape and drapes well, with a smooth matte surface. The jacket has a light viscose lining according to the shop, and the trousers are not described as lined. The photos show a deep navy colour across the jacket and trousers with a small gold-tone detail on the jacket cuff. The jacket has a straight classic cut with a regular fit, and the trousers fall straight and wide from a high waist to mid-calf length. No shoes, bag or accessories are sold with the set.\",\"medium\",\"neat–smart\",\"ядро\",\"unknown\",{\"wave\":0,\"distance\":10.81}],[\"#78·04\",6700.0,\"set\",\"A black two-piece women's set sold together as a sweatshirt and wide trousers, with the shop describing the fabric as premium three-thread French terry. The shop states 100% cotton, a density of 500 g/m², and Ukrainian production. The sweatshirt has a high stand collar with a short central zip, dropped relaxed shoulders, long sleeves with ribbed cuffs and a ribbed hem, and sits loosely at the hip. The trousers have a high waist, wide straight legs that reach the floor, two vertical pressed creases down the front, and side welt pockets. The matte black surface is smooth and opaque, and the set is shown in a plain black finish without print, trim or decoration.\",\"medium\",\"everyday\",\"ядро\",\"unknown\",{\"wave\":0,\"distance\":52.1,\"window_share\":0.48}],[\"#3·05\",6800.0,\"outerwear\",\"A long, oversized women's winter outer jacket in dark khaki olive, with a hood that has drawstrings and a high funnel-like collar at the neck. It hangs to mid-calf, with a wide, slightly A-line silhouette and set-in sleeves that end at the wrist, where dark knit cuffs sit. A visible central front zip runs to just above the hem, and a black fabric belt with a black buckle is threaded at the waist. Two welt pockets sit on the front and one on each side, with black zip tape and topstitching on the body. The shop describes the fabric as a membrane textile that protects from wind and moisture, and says the item is a winter piece in a warm, padded construction. The hem is finished with dark knit ribbing. The shop gives approximate garment measurements of about 87–90 cm back length, 58–62 cm shoulder width, 65–70 cm half-chest and 55–58 cm sleeve length, each ±2 cm.\",\"warm\",\"everyday\",\"ядро\",\"unknown\",{\"wave\":0,\"distance\":0.0,\"window_share\":1.0}],[\"#41·05\",3200.0,\"outerwear\",\"A long knitted coat in chocolate brown, with a fine ribbed knit surface and a matte finish, sold together with a knitted belt in the same tone. The shop describes it as a wool-blend knit with a composition of 40% wool, 25% viscose, 20% acrylic and 15% polyamide, and calls it a warm, medium-weight yarn for demi-season and winter. The coat has a wide shawl collar that stands up at the neck, dropped shoulders with long straight sleeves ending at the wrist, and a straight, relaxed body that falls to mid-calf. It closes at the front with a belt tied at the waist. A large patch pocket sits on each front panel below the waist. The shop states the garment length as about 119 cm, with a chest measurement of 48 cm for sizes 42–46 and 53 cm for sizes 48–52, and sleeve length 49–50 cm. The shop says the item includes hooks for fastening.\",\"warm\",\"neat\",\"ядро\",\"unknown\",{\"wave\":0,\"distance\":5.43}],[\"#73·05\",5690.0,\"outerwear\",\"A short black faux-mink coat with a chevron-patterned pile running across the body in a dense, fluffy texture. The shop describes it as 70 cm long with a straight, loose cut, a shawl collar and a long sleeve ending at the wrist. It fastens at the front with snaps and is cinched at the natural waist by a tie belt of the same fabric. The shop states the outer fabric is 70% polyester and 30% viscose, with a 100% polyester lining, and names the coat as warm for autumn and winter. The shop title mentions a hood, but the photos show none.\",\"warm\",\"neat–smart\",\"ядро\",\"unknown\",{\"wave\":0,\"distance\":52.1,\"window_share\":0.48}],[\"#113·05\",7640.0,\"outerwear\",\"A double-breasted, knee-length coat in black, cut straight with a broad turned-down collar and notched lapels. It has two rows of black buttons down the front, and the sleeves are finished with wide turn-back cuffs that show the lining. The shop states the outer fabric is 90% wool and 10% cashmere and the lining is 100% viscose. The shop gives a garment length of 99 cm from back to hem, a shoulder width of 50 cm and half-circumferences of 49 cm at the chest, 42 cm at the waist and 51 cm at the hips. The shop also states a sleeve length of 45 cm. The coat is shown with a fully lined interior and a matte wool face.\",\"warm\",\"neat–smart\",\"ядро\",\"unknown\",{\"wave\":0,\"distance\":52.1,\"window_share\":0.48}],[\"#57·06\",43200.0,\"shoes\",\"Knee-high women's riding-style boots in black smooth leather, made in Italy according to the shop. The shop gives a composition of 100% leather for the upper and 100% rubber for the sole. The shaft is straight and fairly narrow, reaching the knee, with a rounded toe and a block heel of 3 cm stated by the shop. The sole is a deep lug sole with a ridged edge running around the perimeter. A zip runs up the back of the shaft and ends in a small black metal logo tab at the top. The shop lists season as autumn-winter 2026/27 and names specialised cleaning as the care method. The shop gives sizes 37 to 40 with a 37–40 EU range listed in stock.\",\"medium\",\"everyday–neat\",\"ядро\",\"unknown\",{\"wave\":0,\"distance\":28.1,\"window_share\":0.72}],[\"#67·06\",7400.0,\"shoes\",\"Black lace-up ankle boots in pebbled leather with a glossy finish, styled as a flotar (military-style lug sole) boot. The upper is natural leather, with a fleece lining that the shop states, and it is closed with black laces through front eyelets. The round toe sits on a medium-thick lug sole of TEP and EVA, with a short block heel of roughly 2 to 4 centimetres. The shop describes the boots as suited to autumn and winter. The shop gives no measurements and no water-protection statement.\",\"warm\",\"everyday\",\"ядро\",\"unknown\",{\"wave\":0,\"distance\":28.1,\"window_share\":0.72}],[\"#79·06\",64250.0,\"shoes\",\"Black leather ankle-height lace-up boots, mid-calf in length, with a round toe and a chunky rubber lug sole. The upper is smooth leather with a silky sheen, laced up the front through four gold-tone eyelet studs and closed by a side zip. A gold-tone buckle with a Medusa emblem sits on the outer side at the ankle strap, and a vertical pull tab is at the heel back. The heel is a 3 cm block heel, and the shop states the upper is 100% leather and the sole is 100% rubber. The shop states the boots are made in Italy, are for autumn-winter 2026/27 and need specialised cleaning. The photos show the boots clean and undamaged.\",\"medium\",\"everyday\",\"ядро\",\"unknown\",{\"wave\":0,\"distance\":28.1,\"window_share\":0.72}],[\"#110·06\",5968.0,\"shoes\",\"A pull-on ankle boot in dark brown suede with a soft matte face and a short nap. The upper is cut low with a round toe and a single stitched seam running across the vamp, and it has a small pull tab at the back of the shaft. The shaft is short and closes at the ankle, while the sole is a thick flat platform with transverse lugs across its bottom edge. The inside is lined with natural sheepskin-look fleece that the shop calls natural fur, and the shop lists it for autumn and winter. The shop states a platform of 2.5 cm, a heel of 4.5 cm and a shaft of 8 cm, with insole lengths from 23 to 28 cm, and gives the sole as polyurethane.\",\"warm\",\"everyday\",\"ядро\",\"unknown\",{\"wave\":0,\"distance\":95.8,\"window_share\":0.04}],[\"#151·06\",3399.0,\"shoes\",\"Black high-top ankle boot in suede, styled like a retro sneaker with two long side stripes in smooth black leather or leatherette on each side and a round toe. The shaft reaches the ankle and is lined at the top with black faux-shearling or fleece-like fur forming a soft collar, and there is a black padded heel tab at the back. The sole is a thick flat black platform, about 3 cm high under the toe, with a lugged rubber-look tread. Closure is black ribbon laces across the front and a black zip along the inner side of each boot. The shop calls the boot winter and gives sizes 36 to 40, but no composition or care details are stated beyond the suede upper. Fit and water resistance are not described by the shop.\",\"warm\",\"everyday\",\"ядро\",\"unknown\",{\"wave\":1,\"distance\":33.08}]]},\"required_kinds\":[\"shoes\",\"outerwear\"],\"kinds_missing\":[\"jewelry\",\"beads\"],\"answer_schema\":{\"type\":\"object\",\"properties\":{\"version\":{\"type\":\"string\",\"enum\":[\"1\"]},\"outfits\":{\"type\":\"array\",\"items\":{\"type\":\"object\",\"properties\":{\"id\":{\"type\":\"string\",\"minLength\":1},\"items\":{\"type\":\"array\",\"items\":{\"type\":\"string\",\"minLength\":1},\"minItems\":1},\"additions\":{\"type\":\"array\",\"items\":{\"type\":\"object\",\"properties\":{\"name\":{\"type\":\"string\",\"minLength\":1},\"kind\":{\"type\":\"string\",\"minLength\":1},\"type\":{\"type\":\"string\",\"minLength\":1},\"warmth\":{\"type\":\"string\",\"minLength\":1},\"colour\":{\"type\":\"string\",\"minLength\":1}},\"required\":[\"name\",\"kind\"],\"additionalProperties\":false},\"minItems\":0},\"addition_choices\":{\"type\":\"object\",\"properties\":{},\"required\":[],\"additionalProperties\":{\"type\":\"string\",\"minLength\":1}},\"caption\":{\"type\":\"string\"},\"day\":{\"type\":\"string\"},\"pole\":{\"type\":\"string\",\"enum\":[\"filter_and_rank\",\"anchor_first\",\"tonal_column\",\"ease_the_knot\",\"break\",\"free\"]},\"deliberate\":{\"type\":\"array\",\"items\":{\"type\":\"object\",\"properties\":{\"item\":{\"type\":\"string\",\"minLength\":1},\"why\":{\"type\":\"string\",\"minLength\":1},\"finding\":{\"type\":[\"string\",\"null\"]}},\"required\":[\"item\",\"why\"],\"additionalProperties\":false},\"minItems\":0},\"done\":{\"type\":\"array\",\"items\":{\"type\":\"object\",\"properties\":{\"finding\":{\"type\":\"string\",\"minLength\":1},\"action\":{\"type\":\"string\",\"enum\":[\"fixed\",\"declined\",\"partly\"]},\"why\":{\"type\":[\"string\",\"null\"]}},\"required\":[\"finding\",\"action\"],\"additionalProperties\":false},\"minItems\":0},\"worn\":{\"type\":\"array\",\"items\":{\"type\":\"object\",\"properties\":{\"item\":{\"type\":\"string\",\"minLength\":1},\"near_face\":{\"type\":[\"string\",\"null\"],\"enum\":[\"yes\",\"no\",null]},\"visible_under_coat\":{\"type\":[\"string\",\"null\"],\"enum\":[\"yes\",\"no\",null]},\"unbuttoned\":{\"type\":[\"string\",\"null\"],\"enum\":[\"yes\",\"no\",null]},\"words\":{\"type\":[\"string\",\"null\"]}},\"required\":[\"item\"],\"additionalProperties\":false},\"minItems\":0}},\"required\":[\"id\",\"items\"],\"additionalProperties\":false},\"minItems\":1},\"needed\":{\"type\":\"array\",\"items\":{\"type\":\"object\",\"properties\":{\"kind\":{\"type\":\"string\",\"minLength\":1},\"description\":{\"type\":\"string\",\"minLength\":1},\"type\":{\"type\":\"string\",\"minLength\":1},\"color\":{\"type\":\"string\",\"minLength\":1},\"fabric\":{\"type\":\"string\",\"minLength\":1}},\"required\":[\"description\"],\"additionalProperties\":false},\"minItems\":0},\"chosen\":{\"type\":\"array\",\"items\":{\"type\":\"object\",\"properties\":{\"id\":{\"type\":\"string\",\"minLength\":1},\"why\":{\"type\":\"string\"}},\"required\":[\"id\"],\"additionalProperties\":false},\"minItems\":0}},\"required\":[\"version\",\"outfits\"],\"additionalProperties\":false},\"style_rules\":[{\"id\":\"K-KOH-08\",\"missing_input\":\"чужий_колір\",\"origin\":\"unknown\"},{\"id\":\"K-SHO-16\",\"rule\":\"Weigh the heel height against the stated time on foot; the walking surface, when known, adds to the cost.\"},{\"id\":\"K-WEA-06\",\"rule\":\"Check the sole's grip for the stated snow or frost: a smooth or hard sole is unsafe on ice.\"},{\"id\":\"K-KOH-07\",\"missing_input\":\"ошатність\"},{\"id\":\"K-WEA-01\",\"missing_input\":\"тепло_шару, водостійкість\"},{\"id\":\"K-WEA-07\",\"rule\":\"Check whether each item holds the known weather band by its record: shoes by type and insulation, the outer layer by kind, closure and warmth, other clothing by shop season, warmth or thickness.\"},{\"id\":\"K-BOD-02\",\"rule\":\"Check the known cut against known body proportions.\"},{\"id\":\"K-BOD-05\",\"rule\":\"Report supported body measurements without assuming a vertical proportion norm.\"},{\"id\":\"K-COL-03\",\"rule\":\"Check whether the outfit carries the chosen colour families on the required surfaces.\"},{\"id\":\"K-PAL-03\",\"rule\":\"Check the colours against the chosen scheme and its slot roles.\"},{\"id\":\"R-CHEV-08\",\"missing_input\":\"мета або мета_зони\"},{\"id\":\"K-OUT-02\",\"rule\":\"Consider below-knee outerwear against the known height and weather. Product length alone does not locate the hem relative to the knee.\"},{\"id\":\"K-SIL-01\",\"missing_input\":\"довжина_виробу або довжина кльошного низу\"},{\"id\":\"K-COL-10\",\"missing_input\":\"колір, візерунок\"},{\"id\":\"K-COL-02\",\"missing_input\":\"площа\"},{\"id\":\"K-KOH-06\",\"missing_input\":\"світло\"}],\"outfits_wanted\":5,\"verdict\":[{\"id\":\"work_guest_jan_frost_7\",\"items\":[\"#3·05\",\"#26·04\",\"#110·06\"],\"findings\":[{\"id\":\"f-work_guest_jan_frost_7-1\",\"code\":\"outer_layer_only_partly_warm_for_frost\",\"values\":{\"weather_band\":\"frost\",\"outer_type\":\"jacket\",\"warmth_share\":0.5},\"items\":[\"#3·05\"],\"rule\":\"K-WEA-01\",\"register\":\"репліка\",\"strength\":\"soft\",\"weight\":0.5,\"confidence\":\"помірно\",\"repair_ref\":\"r1\"},{\"id\":\"f-work_guest_jan_frost_7-2\",\"code\":\"edge_not_judged_error_unknown\",\"values\":{\"slot\":\"set\",\"levels\":[\"crown\",\"chin\",\"shoulders\",\"bust\",\"waist\"]},\"items\":[\"#26·04\"],\"rule\":\"K-FIT-03\",\"register\":\"утримано\",\"repair\":null,\"strength\":\"утримано\",\"weight\":0,\"withheld\":true},{\"id\":\"f-work_guest_jan_frost_7-3\",\"code\":\"vertical_balance_not_judged\",\"values\":{},\"items\":[],\"rule\":\"K-BOD-05\",\"register\":\"утримано\",\"repair\":null,\"strength\":\"утримано\",\"weight\":0,\"withheld\":true},{\"id\":\"f-work_guest_jan_frost_7-4\",\"code\":\"oversize_lets_wind_in\",\"values\":{\"weather_band\":\"frost\"},\"items\":[\"#3·05\"],\"rule\":\"K-OUT-38\",\"register\":null,\"repair_ref\":\"r2\"},{\"id\":\"f-work_guest_jan_frost_7-5\",\"code\":\"pile_on_wet_road\",\"values\":{\"weather_band\":\"frost\",\"precipitation\":\"snow\",\"salt\":true},\"items\":[\"#110·06\"],\"rule\":\"K-WEA-05\",\"register\":null,\"repair\":\"waterproof_before_wet_day\"},{\"id\":\"f-work_guest_jan_frost_7-6\",\"code\":\"outer_length_state_chosen_for_warmth\",\"values\":{\"weather_band\":\"frost\"},\"items\":[\"#3·05\"],\"rule\":\"K-OUT-01\",\"register\":null,\"repair\":null}],\"checklist\":{\"K-COL-10\":{\"стан\":\"немає_входу\",\"поле\":\"візерунок\"},\"excess.hem_off_widest_point\":{\"стан\":\"суджено\",\"результат\":1},\"accessories.accent_surfaces_differ\":{\"стан\":\"немає_входу\",\"поле\":\"заявлена_колона\"},\"accessories.weather_withstood\":{\"стан\":\"суджено\",\"результат\":2}},\"your_declared\":[],\"caption\":\"Знахідка: Комбінуємо оверсайз-куртку оливкового кольору з темно-синім костюмним пиджаком, що має асиметричний блискавку. Це створює цікавий контраст форм. Коричневі боти на масивному каблуку завершують образ.\",\"day\":\"\",\"pole\":\"free\",\"worn\":[{\"item\":\"#3·05\",\"near_face\":\"no\",\"visible_under_coat\":\"no\",\"unbuttoned\":\"no\"},{\"item\":\"#26·04\",\"near_face\":\"no\",\"visible_under_coat\":\"no\",\"unbuttoned\":\"no\"},{\"item\":\"#110·06\",\"near_face\":\"no\",\"visible_under_coat\":\"no\",\"unbuttoned\":\"no\"}]},{\"id\":\"work_guest_jan_frost_10\",\"items\":[\"#3·05\",\"#29·04\",\"#67·06\"],\"findings\":[{\"id\":\"f-work_guest_jan_frost_10-1\",\"code\":\"outer_layer_only_partly_warm_for_frost\",\"values\":{\"weather_band\":\"frost\",\"outer_type\":\"jacket\",\"warmth_share\":0.5},\"items\":[\"#3·05\"],\"rule\":\"K-WEA-01\",\"register\":\"репліка\",\"strength\":\"soft\",\"weight\":0.5,\"confidence\":\"помірно\",\"repair_ref\":\"r1\"},{\"id\":\"f-work_guest_jan_frost_10-2\",\"code\":\"vertical_balance_not_judged\",\"values\":{},\"items\":[],\"rule\":\"K-BOD-05\",\"register\":\"утримано\",\"repair\":null,\"strength\":\"утримано\",\"weight\":0,\"withheld\":true},{\"id\":\"f-work_guest_jan_frost_10-3\",\"code\":\"oversize_lets_wind_in\",\"values\":{\"weather_band\":\"frost\"},\"items\":[\"#3·05\"],\"rule\":\"K-OUT-38\",\"register\":null,\"repair_ref\":\"r2\"},{\"id\":\"f-work_guest_jan_frost_10-4\",\"code\":\"outer_length_state_chosen_for_warmth\",\"values\":{\"weather_band\":\"frost\"},\"items\":[\"#3·05\"],\"rule\":\"K-OUT-01\",\"register\":null,\"repair\":null},{\"id\":\"f-work_guest_jan_frost_10-5\",\"code\":\"outfit_scheme_accent_absent\",\"values\":{\"scheme\":\"neutrals_plus_accent\"},\"items\":[\"#67·06\"],\"rule\":\"K-PAL-18\",\"register\":null,\"repair\":null}],\"checklist\":{\"K-COL-10\":{\"стан\":\"немає_входу\",\"поле\":\"колір, візерунок\"},\"excess.hem_off_widest_point\":{\"стан\":\"суджено\",\"результат\":0},\"accessories.accent_surfaces_differ\":{\"стан\":\"немає_входу\",\"поле\":\"заявлена_колона, колір двох акцентних поверхонь\"},\"accessories.weather_withstood\":{\"стан\":\"суджено\",\"результат\":1}},\"your_declared\":[],\"caption\":\"Знахідка: Комбінуємо оверсайз-куртку оливкового кольору з темно-синім костюмним пиджаком, що має асиметричний блискавку. Це створює цікавий контраст форм. Коричневі боти на масивному каблуку завершують образ.\",\"day\":\"\",\"pole\":\"free\",\"worn\":[{\"item\":\"#3·05\",\"near_face\":\"no\",\"visible_under_coat\":\"no\",\"unbuttoned\":\"no\"},{\"item\":\"#29·04\",\"near_face\":\"no\",\"visible_under_coat\":\"no\",\"unbuttoned\":\"no\"},{\"item\":\"#67·06\",\"near_face\":\"no\",\"visible_under_coat\":\"no\",\"unbuttoned\":\"no\"}]}],\"selection_policy\":{\"priority\":[\"her occasion, day and intent\",\"distinct outfit idea\"],\"findings_are_scores\":false},\"item_keys\":{\"n\":\"exact item number\",\"description\":\"the item as its photos and shop show it; words about occasion or season in it are the shop's words: judge warmth and dressiness only by the warmth and dressiness columns\",\"warmth\":\"the item's warmth: light < medium < warm; a–b is a range, a or b is uncertain; an item without this scale (shoes, hats) shows its insulation instead: none, light or warm\",\"dressiness\":\"the item's dressiness: home < everyday < neat < smart < formal < very_smart < ceremonial; a–b is a range, a or b is uncertain\",\"shop_measurements\":\"other garment measurements given by the shop\",\"palette_branch\":\"branch for rank_facts\"},\"set\":{\"offered_outfits\":[\"work_guest_jan_frost_7\",\"work_guest_jan_frost_10\"],\"shared_items\":[{\"item\":\"#3·05\",\"outfits\":[\"work_guest_jan_frost_7\",\"work_guest_jan_frost_10\"]}],\"shared_checklist\":{\"K-KOH-08\":{\"стан\":\"немає_входу\",\"поле\":\"чужий_колір\"},\"K-SHO-16\":{\"стан\":\"суджено\",\"результат\":0},\"K-WEA-06\":{\"стан\":\"суджено\",\"результат\":0},\"K-KOH-07\":{\"стан\":\"немає_входу\",\"поле\":\"ошатність\"},\"K-MAT-03\":{\"стан\":\"нема_чого\"},\"K-WEA-01\":{\"стан\":\"немає_входу\",\"поле\":\"тепло_шару, водостійкість\"},\"K-WEA-07\":{\"стан\":\"суджено\",\"результат\":0},\"K-BOD-02\":{\"стан\":\"суджено\",\"результат\":0},\"K-BOD-05\":{\"стан\":\"суджено\",\"результат\":1},\"K-COL-03\":{\"стан\":\"суджено\",\"результат\":0},\"K-PAL-03\":{\"стан\":\"суджено\",\"результат\":0},\"R-CHEV-08\":{\"стан\":\"немає_входу\",\"поле\":\"мета або мета_зони\"},\"K-OUT-02\":{\"стан\":\"суджено\",\"результат\":0},\"K-OUT-03\":{\"стан\":\"нема_чого\"},\"K-OUT-04\":{\"стан\":\"нема_чого\"},\"K-OUT-43\":{\"стан\":\"нема_чого\"},\"K-SIL-01\":{\"стан\":\"немає_входу\",\"поле\":\"довжина_виробу або довжина кльошного низу\"},\"K-COL-02\":{\"стан\":\"немає_входу\",\"поле\":\"площа\"},\"K-PAL-11\":{\"стан\":\"нема_чого\"},\"K-KOH-06\":{\"стан\":\"немає_входу\",\"поле\":\"світло\"},\"K-OUT-20\":{\"стан\":\"нема_чого\"},\"K-OUT-38\":{\"стан\":\"суджено\",\"результат\":1},\"K-OUT-44\":{\"стан\":\"нема_чого\"},\"K-OUT-45\":{\"стан\":\"нема_чого\"},\"K-WEA-04\":{\"стан\":\"суджено\",\"результат\":0},\"excess.chroma_budget\":{\"стан\":\"немає_входу\",\"поле\":\"площа\"},\"excess.single_focus\":{\"стан\":\"немає_входу\",\"поле\":\"площа\"},\"excess.lightness_steps\":{\"стан\":\"немає_входу\",\"поле\":\"джерело_площі\"},\"excess.one_silhouette_letter\":{\"стан\":\"немає_входу\",\"поле\":\"довжина_виробу або довжина кльошного низу\"},\"excess.formality_spread\":{\"стан\":\"суджено\",\"результат\":0},\"excess.shine_budget\":{\"стан\":\"суджено\",\"результат\":0},\"excess.print_budget\":{\"стан\":\"немає_входу\",\"поле\":\"візерунок, колір\"},\"excess.one_sprezzatura\":{\"стан\":\"немає_входу\",\"поле\":\"команди розкладки складу\"},\"excess.one_metal\":{\"стан\":\"нема_чого\"},\"excess.genre_dominant\":{\"стан\":\"суджено\",\"результат\":0},\"excess.one_trend_item\":{\"стан\":\"немає_входу\",\"поле\":\"тренд_сезону\"},\"excess.fabric_cut_formality\":{\"стан\":\"немає_входу\",\"поле\":\"текстура, коефіцієнт драпування або кількість вузлів\"},\"excess.scale_to_person\":{\"стан\":\"немає_входу\",\"поле\":\"масштаб_відн\"},\"excess.layer_hems_apart\":{\"стан\":\"нема_чого\"},\"excess.repairs_not_opposed\":{\"стан\":\"немає_входу\",\"поле\":\"колірні вікна двох ремонтів на одному носії\"},\"excess.near_face_weight\":{\"стан\":\"немає_входу\",\"поле\":\"місце або формат для дистанції огляду\"},\"excess.neutrals_tone_or_step\":{\"стан\":\"немає_входу\",\"поле\":\"колір\"},\"excess.direct_sun_heat\":{\"стан\":\"немає_входу\",\"поле\":\"сонце\"},\"excess.host_context_known\":{\"стан\":\"немає_входу\",\"поле\":\"господар\"},\"excess.creative_environment_known\":{\"стан\":\"немає_входу\",\"поле\":\"креативне\"},\"plainness.interest_sources\":{\"стан\":\"суджено\",\"результат\":0},\"plainness.not_median_choice\":{\"стан\":\"немає_входу\",\"поле\":\"порівняння з медіанним кандидатом тієї нагоди\"},\"plainness.not_default_formula\":{\"стан\":\"немає_входу\",\"поле\":\"колір, візерунок\"},\"plainness.texture_adds\":{\"стан\":\"суджено\",\"результат\":0},\"plainness.silhouette_decided\":{\"стан\":\"немає_входу\",\"поле\":\"довжина_виробу або довжина кльошного низу\"},\"plainness.not_same_for_anyone\":{\"стан\":\"немає_входу\",\"поле\":\"другий профіль для порівняння\"},\"plainness.passport_from_talk\":{\"стан\":\"немає_входу\",\"поле\":\"розмова_шаром\"},\"palette.face_colour_in_windows\":{\"стан\":\"суджено\",\"результат\":0},\"palette.colours_in_her_pairings\":{\"стан\":\"немає_входу\",\"поле\":\"вікна палітри, колір\"},\"palette.print_dominant_hers\":{\"стан\":\"немає_входу\",\"поле\":\"вікна палітри, візерунок\"},\"palette.off_palette_has_carrier\":{\"стан\":\"суджено\",\"результат\":0},\"palette.grey_hair_eyes_lead\":{\"стан\":\"нема_чого\"},\"palette.context_keeps_edge_colour\":{\"стан\":\"немає_входу\",\"поле\":\"бік_температури\"},\"palette.face_colour_eye_side\":{\"стан\":\"суджено\",\"результат\":0},\"palette.scheme_chosen\":{\"стан\":\"немає_входу\",\"поле\":\"схема\"},\"palette.soft_palette_drama_by_lightness\":{\"стан\":\"нема_чого\"},\"context.event_role_known\":{\"стан\":\"суджено\",\"результат\":0},\"context.companion_formality_known\":{\"стан\":\"немає_входу\",\"поле\":\"супутник_рівень\"},\"context.occasion_season_known\":{\"стан\":\"суджено\",\"результат\":0},\"context.wardrobe_known\":{\"стан\":\"немає_входу\",\"поле\":\"гардероб\"},\"context.life_transition_known\":{\"стан\":\"немає_входу\",\"поле\":\"життєвий_перехід\"},\"context.declared_break_known\":{\"стан\":\"немає_входу\",\"поле\":\"заявлений_злам\"},\"context.matching_opaque_tights_known\":{\"стан\":\"немає_входу\",\"поле\":\"тон_колготи\"},\"context.declared_column_known\":{\"стан\":\"немає_входу\",\"поле\":\"заявлена_колона\"},\"accessories.glove_sleeve_length\":{\"стан\":\"нема_чого\"},\"accessories.tights_density\":{\"стан\":\"нема_чого\"},\"accessories.tights_link\":{\"стан\":\"нема_чого\"},\"accessories.jewelry_scale\":{\"стан\":\"нема_чого\"},\"accessories.necklace_off_neckline\":{\"стан\":\"нема_чого\"},\"accessories.accessory_edge_placement\":{\"стан\":\"нема_чого\"},\"accessories.price_per_combinations\":{\"стан\":\"немає_входу\",\"поле\":\"ціна_ранг\"},\"accessories.repairable_shoes\":{\"стан\":\"немає_входу\",\"поле\":\"ремонтопридатна\"},\"accessories.refusal_reason_physical\":{\"стан\":\"суджено\",\"результат\":0},\"accessories.glasses_in_chroma\":{\"стан\":\"немає_входу\",\"поле\":\"оправа\"},\"accessories.jewelry_kind_asked\":{\"стан\":\"нема_чого\"},\"accessories.metal_is_surface\":{\"стан\":\"нема_чого\"}}},\"now\":\"Return version and outfits in a compact JSON object. For each outfit return its exact offered id, complete items and only the optional fields you use, including addition_choices when you choose an option.\",\"fixes\":{\"r1\":\"як варіант — у межах запиту немає перевіреної зміни, що усуває цю причину без нового зауваження до образу; склад лишається твоїм вибором.\",\"r2\":\"measure_winter_outer_over_sweater\"},\"not_run_everywhere\":{\"excess\":[\"chroma_budget\",\"single_focus\",\"lightness_steps\",\"one_silhouette_letter\",\"print_budget\",\"one_sprezzatura\",\"one_trend_item\",\"fabric_cut_formality\",\"scale_to_person\",\"repairs_not_opposed\",\"near_face_weight\",\"neutrals_tone_or_step\",\"direct_sun_heat\",\"host_context_known\",\"creative_environment_known\"],\"plainness\":[\"not_median_choice\",\"not_default_formula\",\"silhouette_decided\",\"not_same_for_anyone\",\"passport_from_talk\"],\"palette\":[\"colours_in_her_pairings\",\"print_dominant_hers\",\"context_keeps_edge_colour\",\"scheme_chosen\"],\"context\":[\"companion_formality_known\",\"wardrobe_known\",\"life_transition_known\",\"declared_break_known\",\"matching_opaque_tights_known\",\"declared_column_known\"],\"accessories\":[\"price_per_combinations\",\"repairable_shoes\",\"glasses_in_chroma\",\"accent_surfaces_differ\"]},\"knowledge_legend\":{\"unknown\":\"The value is missing. Make no claim about it.\",\"uncertain\":\"Only the supplied interval or bounds are known.\",\"missing_input\":\"Some inputs are missing. A finding can still report a judgment on the known evidence.\",\"withheld\":\"Judgment withheld. Keep the uncertainty. It is neither a finding to fix nor evidence of a pass.\"},\"silhouette\":{\"goal_from_her_words\":{},\"knowledge\":[\"Прямий крій продовжує лінію тіла. Розкльошений крій додає ширини донизу. Запах або пояс роблять талію помітнішою.\",\"Коли верх і низ об’ємні, заправлений верх або відкриті зап’ястя, щиколотки чи шия допомагають побачити форму.\",\"Відкритий довгий шар, вертикальний шов або близькі за тоном верх і низ продовжують лінію образу.\",\"Високий пояс, стрілка на штанах і взуття в тон низу можуть візуально подовжити лінію ніг.\",\"Край подолу, манжети чи халяви привертає увагу до ділянки, на якій він закінчується.\",\"Структуровані плечі врівноважують ширші стегна. М’які плечі й ширший низ врівноважують ширший верх.\",\"Запах і приталений крій повторюють виражену талію. Прямий крій або відкрите пальто ведуть погляд уздовж фігури.\"]},\"showcase\":[\"#5·04\",\"#12·04\",\"#78·04\",\"#41·05\",\"#73·05\",\"#113·05\",\"#57·06\",\"#79·06\",\"#151·06\"]}"
+     }
+    ]
+   }
+  ],
+  "temperature": 1,
+  "response_format": {
+   "type": "json_schema",
+   "json_schema": {
+    "name": "outfit_repair",
+    "strict": true,
+    "schema": {
+     "type": "object",
+     "properties": {
+      "version": {
+       "type": "string",
+       "enum": [
+        "1"
+       ]
+      },
+      "outfits": {
+       "type": "array",
+       "items": {
+        "type": "object",
+        "properties": {
+         "id": {
+          "type": "string",
+          "minLength": 1,
+          "enum": [
+           "work_guest_jan_frost_7",
+           "work_guest_jan_frost_10"
+          ]
+         },
+         "items": {
+          "type": "array",
+          "items": {
+           "type": "string",
+           "minLength": 1,
+           "enum": [
+            "#5·04",
+            "#12·04",
+            "#26·04",
+            "#29·04",
+            "#78·04",
+            "#3·05",
+            "#41·05",
+            "#73·05",
+            "#113·05",
+            "#57·06",
+            "#67·06",
+            "#79·06",
+            "#110·06",
+            "#151·06"
+           ]
+          },
+          "minItems": 1
+         },
+         "additions": {
+          "type": "array",
+          "items": {
+           "type": "object",
+           "properties": {
+            "name": {
+             "type": "string",
+             "minLength": 1
+            },
+            "kind": {
+             "type": "string",
+             "minLength": 1
+            },
+            "type": {
+             "type": "string",
+             "minLength": 1
+            },
+            "warmth": {
+             "type": "string",
+             "minLength": 1
+            },
+            "colour": {
+             "type": "string",
+             "minLength": 1
+            }
+           },
+           "required": [
+            "name",
+            "kind"
+           ],
+           "additionalProperties": false
+          },
+          "minItems": 0
+         },
+         "addition_choices": {
+          "type": "object",
+          "properties": {},
+          "required": [],
+          "additionalProperties": false
+         },
+         "caption": {
+          "type": "string"
+         },
+         "day": {
+          "type": "string"
+         },
+         "pole": {
+          "type": "string",
+          "enum": [
+           "filter_and_rank",
+           "anchor_first",
+           "tonal_column",
+           "ease_the_knot",
+           "break",
+           "free"
+          ]
+         },
+         "deliberate": {
+          "type": "array",
+          "items": {
+           "type": "object",
+           "properties": {
+            "item": {
+             "type": "string",
+             "minLength": 1
+            },
+            "why": {
+             "type": "string",
+             "minLength": 1
+            },
+            "finding": {
+             "type": [
+              "string",
+              "null"
+             ]
+            }
+           },
+           "required": [
+            "item",
+            "why"
+           ],
+           "additionalProperties": false
+          },
+          "minItems": 0
+         },
+         "done": {
+          "type": "array",
+          "items": {
+           "type": "object",
+           "properties": {
+            "finding": {
+             "type": "string",
+             "minLength": 1
+            },
+            "action": {
+             "type": "string",
+             "enum": [
+              "fixed",
+              "declined",
+              "partly"
+             ]
+            },
+            "why": {
+             "type": [
+              "string",
+              "null"
+             ]
+            }
+           },
+           "required": [
+            "finding",
+            "action"
+           ],
+           "additionalProperties": false
+          },
+          "minItems": 0
+         },
+         "worn": {
+          "type": "array",
+          "items": {
+           "type": "object",
+           "properties": {
+            "item": {
+             "type": "string",
+             "minLength": 1
+            },
+            "near_face": {
+             "type": [
+              "string",
+              "null"
+             ],
+             "enum": [
+              "yes",
+              "no",
+              null
+             ]
+            },
+            "visible_under_coat": {
+             "type": [
+              "string",
+              "null"
+             ],
+             "enum": [
+              "yes",
+              "no",
+              null
+             ]
+            },
+            "unbuttoned": {
+             "type": [
+              "string",
+              "null"
+             ],
+             "enum": [
+              "yes",
+              "no",
+              null
+             ]
+            },
+            "words": {
+             "type": [
+              "string",
+              "null"
+             ]
+            }
+           },
+           "required": [
+            "item"
+           ],
+           "additionalProperties": false
+          },
+          "minItems": 0
+         }
+        },
+        "required": [
+         "id",
+         "items"
+        ],
+        "additionalProperties": false
+       },
+       "minItems": 1
+      },
+      "needed": {
+       "type": "array",
+       "items": {
+        "type": "object",
+        "properties": {
+         "kind": {
+          "type": "string",
+          "minLength": 1
+         },
+         "description": {
+          "type": "string",
+          "minLength": 1
+         },
+         "type": {
+          "type": "string",
+          "minLength": 1
+         },
+         "color": {
+          "type": "string",
+          "minLength": 1
+         },
+         "fabric": {
+          "type": "string",
+          "minLength": 1
+         }
+        },
+        "required": [
+         "description"
+        ],
+        "additionalProperties": false
+       },
+       "minItems": 0
+      },
+      "chosen": {
+       "type": "array",
+       "items": {
+        "type": "object",
+        "properties": {
+         "id": {
+          "type": "string",
+          "minLength": 1
+         },
+         "why": {
+          "type": "string"
+         }
+        },
+        "required": [
+         "id"
+        ],
+        "additionalProperties": false
+       },
+       "minItems": 0
+      }
+     },
+     "required": [
+      "version",
+      "outfits"
+     ],
+     "additionalProperties": false
+    }
+   }
+  }
+ },
+ "відповідь": {
+  "status": 200,
+  "contentType": "application/json",
+  "headers": {
+   "x-model": "qwen/qwen3.5-9b"
+  },
+  "body": "{\"content\":[{\"type\":\"text\",\"text\":\"{\\n  \\\"version\\\": \\\"1\\\",\\n  \\\"outfits\\\": [\\n    {\\n      \\\"id\\\": \\\"work_guest_jan_frost_7\\\",\\n      \\\"items\\\": [\\n        \\\"#3·05\\\",\\n        \\\"#29·04\\\",\\n        \\\"#110·06\\\"\\n      ],\\n      \\\"caption\\\": \\\"Знахідка: Замінивши боту #110·06 на більш захищену альтернативу через сіль та сніг, ми зберегли оверсайз-силует куртки #3·05 для теплоізоляції від вітру. Темно-синій пиджак #29·04 (широкі штани) додає простору вздовж тіла, що підходить для ходьби по снігу.\\\",\\n      \\\"day\\\": \\\"work\\\",\\n      \\\"pole\\\": \\\"anchor_first\\\",\\n      \\\"deliberate\\\": [\\n        {\\n          \\\"item\\\": \\\"#3·05\\\",\\n          \\\"why\\\": \\\"Ця довга куртка-ветрозахисник несе головне тепло (warm), компенсуючи часткову теплоту підшарку, і має мембранне покриття для снігу/вологи.\\\",\\n          \\\"finding\\\": null\\n        },\\n        {\\n          \\\"item\\\": \\\"#29·04\\\",\\n          \\\"why\\\": \\\"Класичний двобриджний пиджак з широкими штанами забезпечує комфорт для ходьби (walk) і стриманий стиль (neat-smart).\\\",\\n          \\\"finding\\\": null\\n        },\\n        {\\n          \\\"item\\\": \\\"#79·06\\\",\\n          \\\"why\\\": \\\"Заміна чернених ботин #110·06 на боти #79·06. Нові боти мають гладку шкіру та спеціальну догляд, що робить їх безпечними для сільної дороги (frost/snow/salt), зберігаючи масивний каблук для стабільності.\\\",\\n          \\\"finding\\\": \\\"pile_on_wet_road\\\"\\n        }\\n      ],\\n      \\\"done\\\": [\\n        {\\n          \\\"finding\\\": \\\"outer_layer_only_partly_warm_for_frost\\\",\\n          \\\"action\\\": \\\"partly\\\",\\n          \\\"why\\\": \\\"Використано довгу зовнішню куртку (#3·05) як основний тепловий шар (warm), що вирішує проблему недостатнього тепла одяжного підшарка в зоні 'frost'.\\\"\\n        },\\n        {\\n          \\\"finding\\\": \\\"oversize_lets_wind_in\\\",\\n          \\\"action\\\": \\\"fixed\\\",\\n          \\\"why\\\": \\\"Довга куртка #3·05 з мембранним покриттям фізично перешкоджає проходу вітру, усуваючи цей ризик.\\\"\\n        }\\n      ],\\n      \\\"worn\\\": [\\n        {\\n          \\\"item\\\": \\\"#3·05\\\",\\n          \\\"near_face\\\": null,\\n          \\\"visible_under_coat\\\": null,\\n          \\\"unbuttoned\\\": null\\n        },\\n        {\\n          \\\"item\\\": \\\"#29·04\\\",\\n          \\\"near_face\\\": null,\\n          \\\"visible_under_coat\\\": null,\\n          \\\"unbuttoned\\\": null\\n        },\\n        {\\n          \\\"item\\\": \\\"#79·06\\\",\\n          \\\"near_face\\\": null,\\n          \\\"visible_under_coat\\\": null,\\n          \\\"unbuttoned\\\": null\\n        }\\n      ]\\n    },\\n    {\\n      \\\"id\\\": \\\"work_guest_jan_frost_10\\\",\\n      \\\"items\\\": [\\n        \\\"#41·05\\\",\\n        \\\"#29·04\\\",\\n        \\\"#79·06\\\"\\n      ],\\n      \\\"caption\\\": \\\"Знахідка: Стильний набір з шоколадного в'язаного пальто #41·05, яке має широкий шовковий комір і прямий силует, що підкреслює висоту. Темно-синій пиджак #29·04 додає контрасту та офіційності, а чорні боти #79·06 (з Medusa-буквою) завершують образ міцним каблунком для ходьби по сільних дорогах.\\\",\\n      \\\"day\\\": \\\"work\\\",\\n      \\\"pole\\\": \\\"tonal_column\\\",\\n      \\\"deliberate\\\": [\\n        {\\n          \\\"item\\\": \\\"#41·05\\\",\\n          \\\"why\\\": \\\"Довге в'язане пальто (#41·05) забезпечує теплу ізоляцію (warm) та захист від вітру завдяки густому в'язанню, що робить його придатним для зони 'frost'.\\\",\\n          \\\"finding\\\": null\\n        },\\n        {\\n          \\\"item\\\": \\\"#29·04\\\",\\n          \\\"why\\\": \\\"Вибір пиджака #29·04 (широкі штани, стриманий стиль) як ідеального підшарку для в'язаного пальто, створюючи гармонійний контраст текстур.\\\",\\n          \\\"finding\\\": null\\n        },\\n        {\\n          \\\"item\\\": \\\"#79·06\\\",\\n          \\\"why\\\": \\\"Чорні боти #79·06 з масивним каблуком та гладкою шкірою є безпечними для снігу та солі, замінюючи менш придатний варіант.\\\",\\n          \\\"finding\\\": \\\"pile_on_wet_road\\\"\\n        }\\n      ],\\n      \\\"done\\\": [\\n        {\\n          \\\"finding\\\": \\\"outer_layer_only_partly_warm_for_frost\\\",\\n          \\\"action\\\": \\\"fixed\\\",\\n          \\\"why\\\": \\\"Заміна оверсайз куртки на довге в'язане пальто #41·05 (warm) повністю вирішує проблему теплової ізоляції в умовах морозу.\\\"\\n        },\\n        {\\n          \\\"finding\\\": \\\"oversize_lets_wind_in\\\",\\n          \\\"action\\\": \\\"fixed\\\",\\n          \\\"why\\\": \\\"В'язана структура пальто #41·05 менш піддається продуванню, ніж оверсайз куртка, забезпечуючи захист.\\\"\\n        }\\n      ],\\n      \\\"worn\\\": [\\n        {\\n          \\\"item\\\": \\\"#41·05\\\",\\n          \\\"near_face\\\": null,\\n          \\\"visible_under_coat\\\": null,\\n          \\\"unbuttoned\\\": null\\n        },\\n        {\\n          \\\"item\\\": \\\"#29·04\\\",\\n          \\\"near_face\\\": null,\\n          \\\"visible_under_coat\\\": null,\\n          \\\"unbuttoned\\\": null\\n        },\\n        {\\n          \\\"item\\\": \\\"#79·06\\\",\\n          \\\"near_face\\\": null,\\n          \\\"visible_under_coat\\\": null,\\n          \\\"unbuttoned\\\": null\\n        }\\n      ]\\n    }\\n  ],\\n  \\\"needed\\\": [],\\n  \\\"chosen\\\": []\\n}\"}],\"usage\":{\"input_tokens\":9596,\"output_tokens\":1604},\"stop_reason\":\"end_turn\"}",
+  "секунд": 22.2
+ }
+}

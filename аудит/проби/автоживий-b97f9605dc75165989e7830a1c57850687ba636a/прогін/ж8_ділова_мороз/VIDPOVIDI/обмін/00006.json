@@ -1,0 +1,28 @@
+{
+ "версія": 1,
+ "запит": {
+  "model": "qwen/qwen3.5-9b",
+  "max_tokens": 4000,
+  "messages": [
+   {
+    "role": "user",
+    "content": [
+     {
+      "type": "text",
+      "text": "{\"task\": {\"role\": \"You are a personal stylist. Put together one outfit for her case.\", \"rules\": [\"Items one per line, garments first, then shoes and accessories: what it is, cut, length, color with its hex code, fabric.\", \"An outer layer only when the weather needs it; in the warm or hot band there is none.\", \"Last, why this outfit works, in 3–4 sentences.\"], \"limits\": [\"Do not name lightness numbers, body measurements or height in numbers, or body-type labels, and do not say you had limits.\", \"The answer is plain text laid out as the rules say, not JSON.\"], \"language\": \"English\", \"answer\": \"OUTFIT_TEXT\", \"input\": [\"\\\"case\\\" — her case: the occasion, where and when, the weather, the dress code, her wishes and refusals — as codes, her own words as quotes; do not take an item that goes against her refusals or her words\", \"\\\"goal_zones\\\" — the body zones she wants to draw the eye away from, with any goal; keep these zones quiet; the rest of the look follows goal\"]}, \"case\": {\"goal\": \"unknown\", \"goal_priorities\": \"unknown\", \"goal_zones\": \"unknown\", \"intent\": [], \"wishes\": \"unknown\", \"refusals\": \"unknown\", \"jewelry\": \"unknown\", \"makeup\": \"unknown\", \"palette_scheme\": \"unknown\", \"named_items\": [], \"day\": {\"occasion\": {\"value\": \"work\", \"source\": \"вивела\"}, \"role\": {\"value\": \"guest\", \"source\": \"вивела\"}, \"month\": {\"value\": \"january\", \"source\": \"вивела\"}, \"weekday\": {\"value\": \"today\", \"source\": \"вивела\"}, \"weather_band\": {\"value\": \"frost\", \"source\": \"вивела\"}, \"wind_band\": \"unknown\", \"precipitation\": {\"value\": \"snow\", \"source\": \"вивела\"}, \"formality\": \"unknown\", \"movement\": {\"value\": \"walk\", \"source\": \"вивела\"}, \"walk_min\": {\"value\": 20, \"source\": \"вивела\"}, \"surface\": \"unknown\", \"duration_hours\": \"unknown\", \"season\": {\"value\": \"winter\", \"source\": \"код\", \"from\": [\"month\"]}, \"formality_range\": \"unknown\", \"light\": \"unknown\", \"salt\": {\"value\": true, \"source\": \"код\", \"from\": [\"weather_band\", \"precipitation\"]}, \"dress_code\": \"unknown\", \"weather_band_range\": \"-8 to below 2 C\", \"stages\": [], \"unknown\": [\"wind_band\", \"formality\", \"surface\", \"duration_hours\", \"formality_range\", \"light\", \"dress_code\"]}}}"
+     }
+    ]
+   }
+  ],
+  "temperature": 1
+ },
+ "відповідь": {
+  "status": 200,
+  "contentType": "application/json",
+  "headers": {
+   "x-model": "qwen/qwen3.5-9b"
+  },
+  "body": "{\"content\":[{\"type\":\"text\",\"text\":\"A structured wool blend blazer, sharp lapel cut, length hitting the hip bone, color deep charcoal with hex code #36454F.\\nHigh-necked fine-knit cashmere turtleneck sweater, fitted silhouette for a sleek profile, color forest green with hex code #228B22.\\nTailored wide-leg wool trousers, moderate rise at the natural waist, length full-length with a slight break at the ankle, color midnight blue with hex code #191970.\\nShearling-lined leather ankle boots, chunky sole for traction on snow, height reaching mid-calf to stay dry, color black with hex code #000000.\\nThis outfit works because the sharp tailoring of the blazer and trousers provides a professional foundation suitable for your role as a guest at work while keeping you warm against the frost and snow. The deep forest green top adds a touch of warmth to the cool winter palette without violating any unstated wishes or refusals, balancing the heavy outer layers with soft textures like cashmere. Finally, the ankle boots offer the necessary protection and grip for your twenty-minute walk on slippery surfaces while maintaining an elegant silhouette appropriate for the season.\"}],\"usage\":{\"input_tokens\":608,\"output_tokens\":251},\"stop_reason\":\"end_turn\"}",
+  "секунд": 3.142
+ }
+}

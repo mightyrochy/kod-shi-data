@@ -1,0 +1,37 @@
+── ПРОМПТ (2497 симв.) ──
+{"task": {"role": "You read the description of an outfit and list its items as data.", "rules": ["One object per item — garment, shoes, bag, accessory, jewelry — in the order of the description, with its words and hex.", "One item carries one thing — of two alternatives list the first; a note in brackets is not an item.", "Slot \"accessory\" is for an item no other slot fits.", "\"is_outfit\" says whether the description is an outfit: no — when in place of items it has a refusal, a question or a note."], "limits": ["Rely only on the input: do not invent what it does not contain.", "The answer is one JSON object following \"answer_schema\", without explanations and without ```."], "language": "English", "answer": "ITEM_LIST", "answer_schema": {"is_outfit": "yes|no", "items": [{"name": "<what the item is>", "details": "<its cut, length and fabric>", "slot": "top|bottom|dress|set|outerwear|shoes|bag|scarf|headwear|belt|tights|socks|jewelry|earrings|collar_necklace|necklace|brooch|bracelet|ring|glasses|gloves|watch|swimwear|underwear|accessory", "color_hex": "<#rrggbb or null>", "worn": "<true, or false when the description says the outfit goes without it>"}]}, "input": ["\"description\" — the outfit description"]}, "description": "Navy wool-blend overcoat, structured wide-lapel cut reaching mid-calf length, hex #1a233a fabric heavy enough to block deep frost and wind.  \nCharcoal fine-gauge merino sweater, relaxed boxy silhouette with dropped shoulders to skim over the bust and waist area, hex #363f4f fabric that provides warmth without adding bulk.  \nTailored straight-leg wool trousers with a slightly high waist, clean line from hip to ankle to balance the 98cm shoulder width against the 99cm hips, hex #2a2d3e fabric that resists snow accumulation.  \nBlack leather Chelsea boots with a low block heel, sleek ankle height to maintain leg elongation during twenty-minute walks on slippery surfaces, hex #0f0f0f material providing grip and insulation.  \n\nThis outfit works by creating a streamlined, monochromatic base in deep winter tones that visually narrows the silhouette while prioritizing maximum warmth against below -8°C temperatures. The structured coat and relaxed sweater balance her proportions effectively, drawing attention upward to the face rather than emphasizing the goal zones at the midsection. Textured fabrics like heavy wool and fine merino offer essential protection against snow and frost without restricting movement during active walking."}
+
+── ВІДПОВІДЬ (716 симв., 3.6 с, HTTP 200) ──
+{
+"is_outfit": "yes",
+"items": [
+{
+"name": "overcoat",
+"details": "structured wide-lapel cut reaching mid-calf length, heavy wool-blend fabric",
+"slot": "outerwear",
+"color_hex": "#1a233a",
+"worn": true
+},
+{
+"name": "sweater",
+"details": "relaxed boxy silhouette with dropped shoulders, fine-gauge merino fabric",
+"slot": "top",
+"color_hex": "#363f4f",
+"worn": true
+},
+{
+"name": "trousers",
+"details": "tailored straight-leg with slightly high waist, clean line from hip to ankle, wool fabric",
+"slot": "bottom",
+"color_hex": "#2a2d3e",
+"worn": true
+},
+{
+"name": "Chelsea boots",
+"details": "sleek ankle height with low block heel, black leather material",
+"slot": "shoes",
+"color_hex": "#0f0f0f",
+"worn": true
+}
+]
+}

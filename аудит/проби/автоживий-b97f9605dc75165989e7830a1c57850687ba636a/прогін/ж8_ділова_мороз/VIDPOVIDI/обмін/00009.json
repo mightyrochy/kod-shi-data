@@ -1,0 +1,28 @@
+{
+ "версія": 1,
+ "запит": {
+  "model": "qwen/qwen3.5-9b",
+  "max_tokens": 4000,
+  "messages": [
+   {
+    "role": "user",
+    "content": [
+     {
+      "type": "text",
+      "text": "{\"task\": {\"role\": \"You read the description of an outfit and list its items as data.\", \"rules\": [\"One object per item — garment, shoes, bag, accessory, jewelry — in the order of the description, with its words and hex.\", \"One item carries one thing — of two alternatives list the first; a note in brackets is not an item.\", \"Slot \\\"accessory\\\" is for an item no other slot fits.\", \"\\\"is_outfit\\\" says whether the description is an outfit: no — when in place of items it has a refusal, a question or a note.\"], \"limits\": [\"Rely only on the input: do not invent what it does not contain.\", \"The answer is one JSON object following \\\"answer_schema\\\", without explanations and without ```.\"], \"language\": \"English\", \"answer\": \"ITEM_LIST\", \"answer_schema\": {\"is_outfit\": \"yes|no\", \"items\": [{\"name\": \"<what the item is>\", \"details\": \"<its cut, length and fabric>\", \"slot\": \"top|bottom|dress|set|outerwear|shoes|bag|scarf|headwear|belt|tights|socks|jewelry|earrings|collar_necklace|necklace|brooch|bracelet|ring|glasses|gloves|watch|swimwear|underwear|accessory\", \"color_hex\": \"<#rrggbb or null>\", \"worn\": \"<true, or false when the description says the outfit goes without it>\"}]}, \"input\": [\"\\\"description\\\" — the outfit description\"]}, \"description\": \"A structured wool blend blazer, sharp lapel cut, length hitting the hip bone, color deep charcoal with hex code #36454F.\\nHigh-necked fine-knit cashmere turtleneck sweater, fitted silhouette for a sleek profile, color forest green with hex code #228B22.\\nTailored wide-leg wool trousers, moderate rise at the natural waist, length full-length with a slight break at the ankle, color midnight blue with hex code #191970.\\nShearling-lined leather ankle boots, chunky sole for traction on snow, height reaching mid-calf to stay dry, color black with hex code #000000.\\nThis outfit works because the sharp tailoring of the blazer and trousers provides a professional foundation suitable for your role as a guest at work while keeping you warm against the frost and snow. The deep forest green top adds a touch of warmth to the cool winter palette without violating any unstated wishes or refusals, balancing the heavy outer layers with soft textures like cashmere. Finally, the ankle boots offer the necessary protection and grip for your twenty-minute walk on slippery surfaces while maintaining an elegant silhouette appropriate for the season.\"}"
+     }
+    ]
+   }
+  ],
+  "temperature": 1
+ },
+ "відповідь": {
+  "status": 200,
+  "contentType": "application/json",
+  "headers": {
+   "x-model": "qwen/qwen3.5-9b"
+  },
+  "body": "{\"content\":[{\"type\":\"text\",\"text\":\"{\\n  \\\"is_outfit\\\": \\\"yes\\\",\\n  \\\"items\\\": [\\n    {\\n      \\\"name\\\": \\\"blazer\\\",\\n      \\\"details\\\": \\\"structured wool blend with sharp lapel cut, length hitting hip bone\\\",\\n      \\\"slot\\\": \\\"outerwear\\\",\\n      \\\"color_hex\\\": \\\"#36454F\\\",\\n      \\\"worn\\\": true\\n    },\\n    {\\n      \\\"name\\\": \\\"turtleneck sweater\\\",\\n      \\\"details\\\": \\\"high-necked fine-knit cashmere with fitted silhouette for sleek profile\\\",\\n      \\\"slot\\\": \\\"top\\\",\\n      \\\"color_hex\\\": \\\"#228B22\\\",\\n      \\\"worn\\\": true\\n    },\\n    {\\n      \\\"name\\\": \\\"wool trousers\\\",\\n      \\\"details\\\": \\\"tailored wide-leg with moderate rise at natural waist, full-length with slight break at ankle\\\",\\n      \\\"slot\\\": \\\"bottom\\\",\\n      \\\"color_hex\\\": \\\"#191970\\\",\\n      \\\"worn\\\": true\\n    },\\n    {\\n      \\\"name\\\": \\\"ankle boots\\\",\\n      \\\"details\\\": \\\"shearling-lined leather with chunky sole for traction, height reaching mid-calf\\\",\\n      \\\"slot\\\": \\\"shoes\\\",\\n      \\\"color_hex\\\": \\\"#000000\\\",\\n      \\\"worn\\\": true\\n    }\\n  ]\\n}\"}],\"usage\":{\"input_tokens\":602,\"output_tokens\":295},\"stop_reason\":\"end_turn\"}",
+  "секунд": 3.673
+ }
+}
