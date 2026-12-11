@@ -154,7 +154,11 @@ class ДваКроки(unittest.TestCase):
     def test_картка_таблиці_просить_відкритий_запис_і_всі_види(self):
         текст = запис.підказка_таблиці()
         self.assertIn("Use a listed code when it fits. If no code fits, use your own words", текст)
-        self.assertIn('Where they are silent, write "unknown"', текст)
+        # Мовчання опису про видиме — «нема»; чого на фото не видно — лише слова крамниці (менеджер 11.12 16:51, наряд
+        # #5654). Запит виду ці правила не міняють: він лишається той самий, і перечитується лише таблиця.
+        self.assertIn("so a visible feature it does not name is not there", текст)
+        self.assertIn("comes only from the shop's words; where they are silent, write \"unknown\"", текст)
+        self.assertNotIn("so a visible feature it does not name is not there", запис.підказка_виду())
         відкрите = текст.split("### other_observations (", 1)[1].split("\n### ", 1)[0]
         self.assertIn("every further observable or stated fact about this item that no other field captures", відкрите)
         self.assertNotIn("### kind (", текст)
@@ -668,11 +672,32 @@ class Розбір(unittest.TestCase):
         self.assertEqual(запис.поле_факту("exposure", відкрите, "взуття"), (None, None))
         self.assertEqual(поле("construction", ["jersey", "knit"]), (["jersey", "knit"], None))
         self.assertEqual(поле("colour", [{"shade": "black", "share": "unknown"}]), ([{"shade": "black"}], None))
-        # Пункт, який не читається, випадає сам; прочитані поруч лишаються, збій називає те, що випало.
-        ремінці = [{"part": "front tab", "placement": "vamp"}, "ankle"]
+        # Пункт, який не читається, випадає сам; прочитані поруч лишаються, збій називає те, що випало. Слова моделі
+        # об'єктом (`{"part": "front tab", "placement": "vamp"}`) — пункт повного запису як є; читач бере лише код.
+        ремінці = [{"part": "front tab", "count": 2}, "ankle"]
         з, збій = поле("shoe_straps", ремінці, "взуття")
         self.assertEqual(з, ["ankle"])
         self.assertIn("front tab", збій)
+        ремінці = [{"part": "front tab", "placement": "vamp"}, "ankle"]
+        self.assertEqual(поле("shoe_straps", ремінці, "взуття"), (ремінці, None))
+        self.assertEqual(запис.поле_факту("shoe_straps", ремінці, "взуття"), (["ankle"], None))
+        ділянки = [{"region": "upper", "colour": "grey"}, {"region": "sole", "colour": "navy"}]
+        self.assertEqual(поле("colour_regions", ділянки, "взуття"), (ділянки, None))
+        # Кілька значень частини «одне» — у повному записі як названо; читач бере решту частин пункту, а пункт без
+        # прочитаної головної частини випадає.
+        принт = [{"motif": "floral", "placement": ["hem", "sleeves"]}]
+        self.assertEqual(поле("print", принт, "сукня"), (принт, None))
+        self.assertEqual(запис.поле_факту("print", принт, "сукня"), ([{"motif": "floral"}], None))
+        self.assertEqual(поле("print", [{"motif": "floral", "placement": ["all_over"]}], "сукня"),
+                         ([{"motif": "floral", "placement": "all_over"}], None))
+        # Частини exposure незалежні: «нема» відкритої спини не гасить відкритого живота.
+        відкрите = {"open_back": "none", "open_shoulders": "none", "midriff_exposure": "midriff bare below the hem",
+                    "cutout_where": "none", "slit_height": "none"}
+        self.assertEqual(поле("exposure", відкрите, "верх"), (відкрите, None))
+        self.assertEqual(поле("exposure", dict.fromkeys(відкрите, "none"), "верх"), ("none", None))
+        # `{"abstract": true}` — цей код; перелік з одного слова поля «одне» — це слово.
+        self.assertEqual(поле("jewellery_motif", {"abstract": True}, "кольє"), (["abstract"], None))
+        self.assertEqual(поле("breathability", ["breathable fabric"]), ("breathable fabric", None))
         # Частина пункту поза визначенням лишається в записі; читач бере лише свої частини.
         деталі = [{"what": "pleats", "where": "front", "note": "pressed"}]
         self.assertEqual(поле("details", деталі, "низ"), (деталі, None))

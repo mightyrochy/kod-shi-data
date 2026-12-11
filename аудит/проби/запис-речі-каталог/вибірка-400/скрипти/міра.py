@@ -1,5 +1,5 @@
 """Дві вади другого кроку на журналі вибірки (останній ok-рядок речі) проти чинного файла записів:
-1) опис мовчить про видиме — таблиця «невідомо», де чинний файл (читання фото) каже «none»;
+1) опис мовчить про видиме — таблиця «невідомо», де чинний файл (читання фото) каже «нема» (`none` чи словами);
 2) значення поза визначенням гасить поле — поле «невідомо», а слово моделі пішло в `слова` (збій форми).
 Ще — хибне «нема»: нове «none», де чинний файл знає значення.
   python3 міра.py <журнал> [--поля] [--приклади поле]"""
@@ -17,6 +17,26 @@ for л in open(журнал):
 # Чого на фото не видно — лише зі слів крамниці (лист менеджера 11.12 16:51): ці поля в ваду 1 не йдуть.
 НЕВИДИМІ = {"insulation", "lining", "fiber", "water_resistance", "breathability", "care", "uniform_status", "denier",
             "sole_material", "metal", "fineness", "plating", "shop_occasion", "shop_season", "shop_measurements"}
+_СТАНИ = (З.НЕВІДОМО, "unknown", "не_стосується", "uncertain")
+
+
+def нема_подібне(в):
+    """Значення чинного файла, яке каже «нема» словами («No visible defects», `{"open_back": "none", …}` з самих «нема»
+    й «невідомо»): нове «none» тут — те саме, а не хибне «нема»."""
+    if в == "none":
+        return True
+    if isinstance(в, str):
+        с = в.strip().lower()
+        return с.startswith(("none", "no ", "no;", "no,", "not ", "nothing", "good")) or any(
+            x in с for x in ("no visible", "no wear", "no defect", "no damage", "no pilling", "no scratch", "undamaged",
+                             "not applicable"))
+    if isinstance(в, dict) and в:
+        return all(нема_подібне(x) or x in _СТАНИ for x in в.values()) and any(нема_подібне(x) for x in в.values())
+    if isinstance(в, list) and в:
+        return all(нема_подібне(x) for x in в)
+    return False
+
+
 ПРИХОВАНІ_НЕМА = collections.Counter()
 ВИДИМІ_НЕМА = collections.Counter(); ВСЬОГО = collections.Counter(); ХИБНЕ_НЕМА = collections.Counter()
 ЗГАСЛО = collections.Counter(); ЗБОЇ = collections.Counter(); СЛОВА_КРАМНИЦІ = collections.Counter()
@@ -28,12 +48,12 @@ for ід, р in рядки.items():
         if п in З.ВИД or (місце and not З.діє(п, місце)):
             continue
         ВСЬОГО[п] += 1
-        if с.get(п) == 'none' and к.get(п, З.НЕВІДОМО) == З.НЕВІДОМО and п in НЕВИДИМІ:
+        if нема_подібне(с.get(п)) and к.get(п, З.НЕВІДОМО) == З.НЕВІДОМО and п in НЕВИДИМІ:
             ПРИХОВАНІ_НЕМА[п] += 1
-        elif с.get(п) == 'none' and к.get(п, З.НЕВІДОМО) == З.НЕВІДОМО:
+        elif нема_подібне(с.get(п)) and к.get(п, З.НЕВІДОМО) == З.НЕВІДОМО:
             ВИДИМІ_НЕМА[п] += 1
             приклади[п].append(ід)
-        if к.get(п) == 'none' and с.get(п) not in (None, З.НЕВІДОМО, 'none'):
+        if к.get(п) == 'none' and с.get(п) not in (None, З.НЕВІДОМО) and not нема_подібне(с.get(п)):
             ХИБНЕ_НЕМА[п] += 1
     for п in (з.get('слова') or {}).get('code', {}):
         if к.get(п, З.НЕВІДОМО) == З.НЕВІДОМО:

@@ -425,6 +425,33 @@ _ПРАВИЛА_ТАБЛИЦІ = (
 )
 
 
+# Що каже мовчання опису (менеджер 11.12 16:51, наряд #5654): опис — уважний погляд на всю річ, тож видимого, якого він
+# не називає, у речі нема («нема», а не «невідомо»); чого на фото не видно — лише зі слів крамниці. Лише таблиці: запит
+# виду лишається той самий, тож зміна цих правил перечитує лише таблицю.
+_ПРАВИЛА_МОВЧАННЯ = (
+    '- "none": the item does not have the feature. The description is a careful look at the whole item, so a visible '
+    "feature it does not name is not there: an item it gives in plain colours with no pattern named has print "
+    '"none"; with no trim, detail, extra, pocket, hood, collar, lapel, strap, fastening or metal hardware named, those '
+    'fields and metal_tone and hardware_tones are "none"; with no open back, bare shoulder, bare midriff, cutout or '
+    'slit named, exposure is "none"; with no closure named, closure_point is "none"; a woven, leather or metal item '
+    'has knit_gauge "none", a smooth one pile_height_mm "none"; a sole with no tread named has tread, tread_direction '
+    'and tread_depth "none"; with no flaw named, condition is "none". A field about a part or a use this kind of item '
+    'does not have is "none" too: tread or stride_room for earrings, hold_security for a top with straps or sleeves. '
+    'So too when the description or the shop\'s words say the feature is absent. "none" is a value, not unknown.',
+    "- When the description names anything a field describes, in any words, write it and not \"none\": a sleeveless "
+    "cut, a bare midriff, an open heel, a keyhole or a slit is exposure; ties, a drawstring, elastic, a strap threaded "
+    "through a slot or loop, an earring post or hook is fastening; jersey, rib or crochet is a knit, and a knit whose "
+    'stitch size it does not give has knit_gauge "unknown".',
+    '- "unknown": the description and the shop\'s words do not say it, and "none" does not follow from the '
+    "description's silence. What a photo cannot show — fibre composition, lining, filling, water resistance, "
+    "breathability, care, measurements, metal and its fineness or plating, sole material, the shop's season and "
+    'occasion — comes only from the shop\'s words; where they are silent, write "unknown". So too a quality every '
+    "item of this kind has (length, fit, thickness, sheerness, shine, drape, construction) that the description does "
+    'not give, and a part the description says the photos do not show. Do not guess a value from the kind of item.',
+    _правила_невідомого()[1],
+)
+
+
 @lru_cache(maxsize=1)
 def підказка_таблиці():
     """Системний текст другого кроку з картками полів таблиці (`поля_таблиці`) без виду й частин (`ВИД`, їх читає
@@ -443,14 +470,16 @@ def підказка_таблиці():
          "item.",
          "- Use a listed code when it fits. If no code fits, use your own words for the value or part of a value. "
          "Use numbers for measurements. Apply the colour register as specified in its field card.",
-         *_правила_невідомого(),
-         "- \"none\": the description or the shop's words say the feature is absent (no print, no lining, no hood, no "
-         "straps) — a value, not unknown.",
+         *_ПРАВИЛА_МОВЧАННЯ,
          '- Use the same value format for "shop_says" as for that field (colour — a shade list).',
          "- A field of kind \"several\" takes a list. Use the range format in each field card. Write \"none\" for an "
          "empty list.",
          '- Write every field of the CHECKLIST in "code", in its order, with a value, "none" or "unknown": a feature '
          'this item does not have is "none".',
+         '- Before you answer, check each "unknown": keep it only for what a photo cannot show and the shop does not '
+         "say, a quality every item of this kind has that the description does not give, or a part the description "
+         'says it cannot see. A visible feature the description does not name is "none", also inside a list or an '
+         'object: write "none", not entries whose every part is "unknown".',
          "",
          "=== FIELDS ==="]
     for поле in поля_таблиці():
@@ -583,8 +612,9 @@ def _форма(сп, в, кілька=False):
     «кілька» — «нема» (правило таблиці: «none» за порожній перелік), іншого — «невідомо»; об'єкт самих станів
     (`{"from": "unknown", "to": "unknown"}`) і перелік самих станів (`["unknown", "unknown"]`) — стан; об'єкт з одним
     ключем там, де значення — слово чи число (`{"kind": "ankle"}`, `{"value": "none"}`), — його значення, а ключ-стан
-    (`{"unknown": true}`) — цей стан; об'єкт з кількома ключами там, де значення — код переліку, з одним кодом серед
-    значень (`{"kind": "over_toes", "where": "vamp"}`), — цей код; число рядком — число."""
+    (`{"unknown": true}`) — цей стан, а `{"abstract": true}` — цей код; перелік з одного значення поля «одне» — це
+    значення; об'єкт з кількома ключами там, де значення — код переліку, з одним кодом серед значень (`{"kind":
+    "over_toes", "where": "vamp"}`), — цей код; число рядком — число."""
     if isinstance(в, dict) and len(в) == 1 and next(iter(в)) in ("uncertain", НЕ_ПЕВНИЙ):
         к = next(iter(в.values()))
         if isinstance(к, list) and к and len({json.dumps(x, sort_keys=True) for x in к}) == 1:
@@ -597,11 +627,13 @@ def _форма(сп, в, кілька=False):
         return _НЕМА[0] if кілька and "реєстр" not in сп else НЕВІДОМО
     if isinstance(в, list) and простий:
         в = [_форма(сп, x) if isinstance(x, dict) else x for x in в]
+        if len(в) == 1 and not кілька:
+            return _форма(сп, в[0])
     if isinstance(в, list) and all(isinstance(x, str) and (_стан(x) or x in _НЕМА) for x in в):
         return _НЕМА[0] if all(x in _НЕМА for x in в) else НЕВІДОМО
     if isinstance(в, dict) and len(в) == 1 and простий:
         ключ, значення = next(iter(в.items()))
-        if ключ in _СТАНИ or ключ in _НЕМА:
+        if ключ in _СТАНИ or ключ in _НЕМА or значення is True:
             return ключ
         if isinstance(значення, (str, int, float)) and not isinstance(значення, bool):
             return значення
@@ -702,6 +734,8 @@ def _одне(сп, в, повний):
                 and в not in _щаблі(tuple(сп["коди"])):
             return в  # слово поза шкалою (`midi`, `upper thigh`) лишається в повному записі як є, як і в переліку
         return _шкала(сп, в)
+    if повний and ("коди" in сп or "текст" in сп) and _слова_обʼєктом(в):
+        return в  # слова моделі об'єктом (`{"region": "upper", "colour": "grey"}`) лишаються в повному записі як є
     if "коди" in сп:
         if isinstance(в, str):
             код = сп.get("синоніми", {}).get(в, в)
@@ -717,6 +751,11 @@ def _одне(сп, в, повний):
             raise _Поза(f"очікувано короткий текст, а не {в!r}")
         return в
     raise _Поза("поле без значень")
+
+
+def _слова_обʼєктом(в):
+    """Об'єкт, де кожне значення — непорожнє слово: модель розклала слова за своїми ключами."""
+    return isinstance(в, dict) and bool(в) and all(isinstance(x, str) and x and not x.isspace() for x in в.values())
 
 
 def _значення(сп, в, повний):
@@ -748,6 +787,7 @@ def _обʼєкт(сп, в, повний):
     if not isinstance(в, dict):
         raise _Поза(f"очікувано об'єкт частин, а не {в!r}")
     о = {ч: x if x in _НЕМА and (повний or not {"шкала", "число"} & set(сп["частини"][ч]))
+         else [_значення(сп["частини"][ч], y, повний) for y in x] if повний and isinstance(x, list) and len(x) > 1
          else _значення(сп["частини"][ч], x, повний)
          for ч, x in в.items() if ч in сп["частини"]}
     if not о or all(x == НЕВІДОМО for x in о.values()):
@@ -882,8 +922,11 @@ def поле_запису(поле, в, місце, *, повний=False):
         if "частини" in сп:
             головна = next(iter(сп["частини"]))
             пункти = в if isinstance(в, list) else [в]
-            if пункти and all(isinstance(x, dict) and x.get(головна) in _НЕМА for x in пункти):
-                return _НЕМА[0], None  # [{"what": "none"}] — та сама відсутність
+            if пункти and all(isinstance(x, dict) and x.get(головна) in _НЕМА for x in пункти) and (
+                    о["кратність"] == "кілька" or all(з in _НЕМА for x in пункти for з in x.values())):
+                # [{"what": "none"}] — та сама відсутність. Об'єкт поля «одне» — лише коли «нема» кожна частина: частини
+                # exposure незалежні, і відкритий живіт при закритій спині — значення, а не «нема».
+                return _НЕМА[0], None
             # Пункт, де кожна частина «невідомо», — той самий стан «невідомо», що й ["unknown"]: не збій форми й не
             # причина губити відомі пункти поруч ([{"what": "pleats"}, {"what": "unknown", "where": "unknown"}]).
             відомі = [x for x in пункти if not _лише_невідоме(сп, x)]
@@ -943,14 +986,37 @@ def поле_факту(поле, в, місце):
     if isinstance(в, list) and ПОЛЯ[поле]["кратність"] == "кілька" and "реєстр" not in сп:
         відомі = []
         for пункт in в:
-            прочитане, вада = поле_запису(поле, [пункт], місце)
+            прочитане, вада = поле_запису(поле, [_частини_читача(сп, пункт)], місце)
             if вада is None and isinstance(прочитане, list):
                 відомі.extend(прочитане)
         if відомі or вада_форми is None:
             return відомі or None, None
-    elif вада_форми is None:
+    elif isinstance(в, dict) and "частини" in сп:
+        прочитане, вада = поле_запису(поле, _частини_читача(сп, в), місце)
+        if вада is None:
+            return прочитане, None
+    if вада_форми is None:
         return None, None
     return значення, збій
+
+
+def _частини_читача(сп, пункт):
+    """Пункт з частинами без частин, яких читач не прочитає (`"placement": ["hem", "sleeves"]` — кілька значень частини
+    «одне»): решта частин пункту лишається, як невідома частина. Головну частину (`what` деталі, `motif` принта) читач
+    мусить прочитати — без неї пункт нічого не каже, і він випадає цілим."""
+    if not isinstance(пункт, dict) or "частини" not in сп:
+        return пункт
+    прочитані = {}
+    for ч, x in пункт.items():
+        try:
+            if ч in сп["частини"] and (x in _НЕМА or _значення(сп["частини"][ч], x, False) is not None):
+                прочитані[ч] = x
+        except _Поза:
+            continue
+    головна = next(iter(сп["частини"]))
+    if головна in пункт and головна not in прочитані:
+        return пункт
+    return прочитані or пункт
 
 
 def _кандидати_чи_none(в):
