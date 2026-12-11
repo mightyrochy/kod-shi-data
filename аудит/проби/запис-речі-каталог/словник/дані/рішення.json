@@ -1,0 +1,75 @@
+{
+  "про": "Рішення означенням: слова фрази поля → код. Ключ — головне слово (частина слова), далі послідовності слів, від довшої; «не_поле» — слова, з якими фраза не про це поле. Шкала руки тонша за слова описів: «short» не ділить щаблів, тож проміжок. «старшинство»: пара [точніший, розмитий] — коли фраза опису каже обидва, лишається точніший.",
+  "sleeve_length": {
+    "sleeve": {
+      "below the elbow": "below_elbow",
+      "above the elbow": "above_elbow",
+      "past the wrist": "hand",
+      "over the hand": "hand",
+      "over the hands": "hand",
+      "three-quarter": "below_elbow",
+      "three-quarter-length": "below_elbow",
+      "mid-forearm": "below_elbow",
+      "elbow-length": "elbow",
+      "elbow": "elbow",
+      "wrist": "wrist",
+      "wrists": "wrist",
+      "full-length": "wrist",
+      "long": "wrist",
+      "long-sleeved": "wrist",
+      "long-sleeve": "wrist",
+      "longsleeve": "wrist",
+      "short": "shoulder–above_elbow",
+      "short-sleeved": "shoulder–above_elbow",
+      "short-sleeve": "shoulder–above_elbow",
+      "cap": "shoulder",
+      "sleeveless": "sleeveless",
+      "no": "sleeveless"
+    },
+    "strap": {
+      "spaghetti": "straps",
+      "thin": "straps",
+      "narrow": "straps",
+      "wide": "straps",
+      "shoulder": "straps",
+      "strapless": "sleeveless"
+    },
+    "не_поле": [
+      "leather",
+      "strappy",
+      "bag",
+      "watch",
+      "buckle",
+      "ankle",
+      "chain",
+      "crossbody",
+      "handle",
+      "sandal",
+      "sandals",
+      "shoe",
+      "shoes",
+      "heel",
+      "heels",
+      "bra",
+      "slingback"
+    ],
+    "старшинство": [
+      [
+        "straps",
+        "sleeveless"
+      ],
+      [
+        "shoulder",
+        "shoulder–above_elbow"
+      ],
+      [
+        "above_elbow",
+        "shoulder–above_elbow"
+      ],
+      [
+        "elbow",
+        "shoulder–above_elbow"
+      ]
+    ]
+  }
+}
