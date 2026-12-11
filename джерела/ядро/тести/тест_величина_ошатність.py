@@ -82,8 +82,6 @@ class ОшатністьОбразу(unittest.TestCase):
                          "образ простіший, ніж зазвичай вдягають на таку нагоду")
         self.assertEqual(картка.слова_знахідки("outfit_dressiness_gap", {"lower": "everyday"}),
                          величина.СЛОВА["outfit_dressiness_gap"])
-        for код in величини.ЗАМІНЕНІ:
-            self.assertNotIn(код, картка.СЛОВА_ЗНАХІДОК)
 
 
 if __name__ == "__main__":

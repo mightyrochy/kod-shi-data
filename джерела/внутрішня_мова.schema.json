@@ -6259,10 +6259,6 @@
           "description": "so the code cannot tell whether the item near the face lies on the yellow-blue side opposite to her eyes"
          },
          {
-          "const": "cannot_tell_accent_role_chroma",
-          "description": "so the code cannot tell whether the item is colourful enough for the accent role the palette scheme gave its slot"
-         },
-         {
           "const": "cannot_tell_colour_families_over_limit",
           "description": "so the code cannot tell whether the outfit holds more than three colour families"
          },
@@ -6679,10 +6675,6 @@
           "description": "the item clings tightly to this part of the body where it would be better for it to skim (values: level — body level code)"
          },
          {
-          "const": "column_one_tone_is_her_goal",
-          "description": "one tone from head to toe is a column, and a column is the mechanism for the longer line she asked for: keep it (values: surfaces — how many weighty surfaces share the tone)"
-         },
-         {
           "const": "fabric_stretches_ease_window_weaker",
           "description": "the declared composition has elastane, and the published ease window holds for woven cloth, so how closely this item sits is decided by the stretch rather than by the cut (values: elastane_percent — the share the shop declares)"
          },
@@ -6749,10 +6741,6 @@
          {
           "const": "several_colour_fixes_one_item",
           "description": "several colour fixes fell on one item; the code merged them into one (values: slot — slot code)"
-         },
-         {
-          "const": "one_weighty_surface",
-          "description": "the outfit has only one large surface, so there is no structure of light and dark between items"
          },
          {
           "const": "chroma_clash_skipped_no_area",
@@ -7083,20 +7071,12 @@
           "description": "the lightness step between the outfit's colours is below the threshold (values: step_min — the step threshold in L*; on_windows — true when the judgement rests on the windows of colour words, not on a measurement)"
          },
          {
-          "const": "one_lightness_level_reads_flat",
-          "description": "all the outfit's items sit on one level of lightness, so the outfit reads flat (values: spread — the L* range inside that level; step_min — the step threshold in L*)"
-         },
-         {
           "const": "add_second_lightness_step",
           "description": "add a second step of lightness: shoes, bag or a layer at least this far from the outfit's mass (values: step — ΔL* from the mass)"
          },
          {
           "const": "or_lean_on_texture_contrast",
           "description": "or lean on texture contrast: the items carry different texture labels, and whether the difference is visible the code does not measure (values: textures — how many different labels)"
-         },
-         {
-          "const": "keep_look_on_texture_contrast",
-          "description": "keep the look and lean on the texture of her items: their texture labels differ, and whether the difference is visible the code does not measure — a visual call (values: textures — how many different labels)"
          },
          {
           "const": "more_than_one_loud_colour",
@@ -7231,16 +7211,8 @@
           "description": "the only large item of this outfit is a dress or a jumpsuit with no outer layer, its record says it carries no details, trim or print, the day is not hot, and besides it the outfit has only shoes — no third piece such as an outer layer, belt, scarf or jewellery; a dress alone reads as dressed, not styled, so a third piece is near-obligatory. This is a remark, not a fault, and no swap of the dress mends it"
          },
          {
-          "const": "accent_role_lost",
-          "description": "the scheme gave the slot the role of the accent, and the item in it is quieter than the threshold, although the selection did hold items of such chroma (values: scheme — scheme code, slot — slot code, chroma_from — the accent chroma threshold, chroma — the item's chroma, pool_count — how many such items there were in the selection)"
-         },
-         {
           "const": "item_chroma_at_least_in_slot",
           "description": "in this slot an item with chroma no lower than the threshold (values: chroma_from — the threshold, slot — slot code)"
-         },
-         {
-          "const": "accent_role_none_in_pool",
-          "description": "the scheme requires an accent in the slot, and the selection for that slot holds no item with the needed chroma (values: scheme — scheme code, slot — slot code, chroma_from — the chroma threshold)"
          },
          {
           "const": "not_fixable_from_pool",
@@ -7423,10 +7395,6 @@
           "description": "the code does not judge whether the necklace sits clear of the neckline: no recognised source gives the gap in centimetres, and the code knows neither where the necklace falls nor the neckline edge without error, so it names no gap and no side (values: chain_cm — the necklace's chain length, cm; items — necklace, garment)"
          },
          {
-          "const": "no_third_piece_dressed_not_styled",
-          "description": "base only, no layer or accessory: «dressed»; «styled» starts with a third piece"
-         },
-         {
           "const": "add_layer_or_strong_accessory",
           "description": "add a layer (jacket, cardigan, vest) or a strong accessory (belt, scarf, bold jewellery)"
          },
@@ -7479,24 +7447,12 @@
           "description": "for the render add one non-texture source: accent colour or sharper silhouette edge"
          },
          {
-          "const": "shine_surfaces_over_budget",
-          "description": "there are more surfaces of pronounced shine than the budget (values: count — how many surfaces, budget — the budget; evening_plus_one — the evening or the occasion gave one more)"
-         },
-         {
           "const": "keep_one_sparkle_rest_matte",
           "description": "keep one main sparkle and take the rest in a matte or brushed finish, or remove the shine from the largest area"
          },
          {
-          "const": "several_lustre_backgrounds",
-          "description": "several surfaces of soft lustre: there is one such background per outfit, otherwise everything glimmers (values: count — how many surfaces)"
-         },
-         {
           "const": "keep_one_lustre_background",
           "description": "keep one lustre background, the rest matte"
-         },
-         {
-          "const": "two_shiny_adjacent",
-          "description": "two shiny items adjacent on the body with no matte one between them: they reinforce each other (values: slots — the codes of the two slots)"
          },
          {
           "const": "separate_shine_or_matte_between",
@@ -7505,10 +7461,6 @@
          {
           "const": "outfit_metal_tone_unrepeated",
           "description": "the outfit has metal of more than one tone, jewellery and hardware alike, and the metal of each item named is of a tone that appears nowhere else in the outfit (values: metal_tone — the outfit's metal tones as the records say). Said only when no other item could carry that tone: an item whose record is silent, a two-tone item or an addition from outside the catalogue keeps it unsaid. One metal is the default; a mix is a declared choice in which each tone repeats. Repair: for an item named, items for the same place, each already tried in this outfit: swapped in, its metal repeats a tone already there or it carries none; taking one is your choice"
-         },
-         {
-          "const": "metal_appears_once",
-          "description": "the metal appears in the outfit once against items of another metal: it reads as an accident, not a choice (values: metal — metal code, others — how many items of the other metal, nearness — nearness to the face from 0 to 1; connector — true when there is a two-tone connector item)"
          },
          {
           "const": "repeat_metal_or_one_metal_or_connector",
@@ -7651,10 +7603,6 @@
           "description": "the whole outfit is warmer than people usually wear outdoors in this weather, whatever the warmth of items whose record is silent (values: weather_band — the day's bands); the items named carry the warmth. Information, no repair"
          },
          {
-          "const": "formality_spread_over_limit",
-          "description": "the formality spread between the outfit's items is wider than the allowance; the outfit's items show their steps (values: shoes_involved — one of the items of the gap is the shoes; no_prestige_context — an everyday occasion with no norm, where a deliberate high-low does not read)"
-         },
-         {
           "const": "raise_lowest_item_or_declared_high_low",
           "description": "raise the lowest item by one or two steps (replace the shoes or the bottom), or keep it as a deliberate high-low: one gap, anchored by a repeated colour or an explicit focus"
          },
@@ -7663,20 +7611,8 @@
           "description": "raise the lowest item by one or two steps (replace the shoes or the bottom): at an everyday occasion high-low does not read, and the gap stays a gap"
          },
          {
-          "const": "shoes_register_off_rest",
-          "description": "the shoes set their own level of formality and depart from the rest of the outfit by more than the allowance (values: direction — below or above the rest)"
-         },
-         {
           "const": "shoes_to_outfit_level_or_high_low",
           "description": "replace the shoes with the level of the rest of the outfit, or keep them as a deliberate high-low if the fit and the rest are flawless (values: direction — up or down)"
-         },
-         {
-          "const": "outfit_level_off_occasion",
-          "description": "the outfit's level of formality is lower or higher than what the scenario asks for (values: direction — below or above, level — the outfit's median level, target — the occasion's target from and to, risk_posture — the risk posture: neutral, half_step_over, half_step_under_plus_detail)"
-         },
-         {
-          "const": "shift_outfit_level",
-          "description": "shift the outfit's level towards the occasion's steps (values: direction — up or down)"
          },
          {
           "const": "open_zones_over_limit",
@@ -7783,16 +7719,8 @@
           "description": "a bag of the event's level (values: event_level — the event's level)"
          },
          {
-          "const": "layers_off_temperature_map",
-          "description": "there are too few or too many layers on the torso for the day's temperature by the layer map (values: direction — too_few or too_many, weather_band — the temperature, layers — how much warmth the layers give, needed — how much the map asks for; partial_warmth_items — how many layers warm only partly, like a trench)"
-         },
-         {
           "const": "layers_to_temperature_map",
           "description": "bring the layers to the day's map, in the band's fabrics"
-         },
-         {
-          "const": "outer_layer_only_partly_warm_for_frost",
-          "description": "in this band the warmth is carried by the coat itself, and this outer layer is only partly warm by its type — a jacket, a bomber, a vest, a cardigan or a poncho (values: weather_band — the temperature, outer_type — its type code, warmth_share — how much of a layer it counts as)"
          },
          {
           "const": "warmer_coat_not_a_fourth_item",
@@ -7813,10 +7741,6 @@
          {
           "const": "move_colour_to_hat_scarf",
           "description": "move the colour into the hat or the scarf"
-         },
-         {
-          "const": "frost_head_neck_uncovered",
-          "description": "in hard frost the outfit has neither a hat nor a scarf: head and neck stay open, and no outer layer covers them (values: weather_band — the temperature)"
          },
          {
           "const": "add_warm_hat_and_scarf",
@@ -7965,14 +7889,6 @@
          {
           "const": "choose_one_fix_or_split_goals",
           "description": "do one of the two fixes and accept that the second goal stays unreached, or split the goals across different items: one into a scarf or a piece of jewellery, the other into the top"
-         },
-         {
-          "const": "warm_cool_neutrals_no_step",
-          "description": "a warm and a cool neutral side by side with no step of lightness (values: dl — the lightness difference, de — the visible colour difference; on_windows — the judgement rests on the windows of colour words)"
-         },
-         {
-          "const": "neutrals_same_lightness_visibly_different",
-          "description": "two neutrals at the same lightness but visibly different (values: dl — the lightness difference, de — the visible colour difference; on_windows — the judgement rests on the windows of colour words)"
          },
          {
           "const": "separate_lightness_or_tone_on_tone",
@@ -8125,10 +8041,6 @@
          {
           "const": "warm_layer_under_or_instead_of_trench",
           "description": "an insulated layer under the trench or instead of it, or declare the wool version"
-         },
-         {
-          "const": "declare_wool_trench",
-          "description": "declare the wool version of the trench — then it is a different case"
          },
          {
           "const": "layer_closes_wet_windy_regime",
@@ -8315,10 +8227,6 @@
           "description": "the scheme promises neutrals and an accent, and not one measured item of the outfit carries colour: that is an unfulfilled scheme, not a calm outfit (values: scheme — scheme code, measured — how many items were measured)"
          },
          {
-          "const": "scheme_tonal_tone_not_on_large_items",
-          "description": "no measured large item carries the tonal scheme's tone, and an accessory alone is not tonal (values: on_tone, off_tone — measured slots on and off it; unmeasured — slots it may be on too)"
-         },
-         {
           "const": "swap_large_item_to_scheme_tone",
           "description": "swap one large item, best in this slot, for a selection one in the scheme's tone, a lightness step from the rest"
          },
@@ -8489,10 +8397,6 @@
          {
           "const": "shoe_type_outside_temp_band",
           "description": "shoe type outside the day's weather band code band (weather_band; season — instead of both when she named no weather: the season of her day)"
-         },
-         {
-          "const": "bare_arms_in_cold_season",
-          "description": "arms or shoulders stay bare and nothing of the look goes over them, while the season of her day is cold or changeable (values: season, zones — the bare zones)"
          },
          {
           "const": "sleeved_layer_over_bare_arms",
@@ -8741,10 +8645,6 @@
          {
           "const": "same_item_fabric_level_or_cut_level",
           "description": "the same item in fabric of level fabric_level, or the same cut at level cut_level (formality levels)"
-         },
-         {
-          "const": "mono_object_silhouette",
-          "description": "one item (dress) is a mono-object silhouette: dressed, not styled"
          },
          {
           "const": "add_third_piece_to_mono",
