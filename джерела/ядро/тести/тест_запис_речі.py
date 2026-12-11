@@ -224,6 +224,76 @@ class ДваКроки(unittest.TestCase):
         self.assertEqual(запис.описи_запису({"опис": НЕВІДОМО}), {})
 
 
+class ЗнайденеВОписі(unittest.TestCase):
+    """Наряд #5654 п.4: ті самі слова опису завжди дають той самий код — розкладає код (словник опису поза ядром,
+    `знайти(опис, місце)`), а модель на річ обирає серед знайденого. Ядро слів не читає: `знайти` тут — заглушка."""
+
+    def знайти(self, відповідь, *, місце="взуття", **знайдене):
+        бачило = []
+
+        def знайти(опис, місце_):
+            бачило.append((опис, місце_))
+            return знайдене
+        виклики = []
+        р = запис.записати(місце, "Черевики челсі", ("a.jpg",), двома_кроками(відповідь, виклики=виклики), знайти=знайти)
+        return р, бачило, виклики[-1][1]
+
+    def test_одне_знайдене_стає_кодом_кілька_вибір_моделі_поза_ними_не_певний(self):
+        відповідь = json.loads(ВІДПОВІДЬ_ЧЕРЕВИКИ)
+        відповідь["from_shop"].append("toe_shape")
+        р, бачило, текст = self.знайти(
+            json.dumps(відповідь), heel_shape=["block"], toe_shape=["round"], sole_thickness=["thin", "medium", "huge"],
+            tread=["lug", "ridged"], sleeve_length=["wrist"], nickname=["chelsea"], neckline={"shape": ["v"]})
+        self.assertEqual(бачило, [(ОПИС, "взуття")])
+        код = р["код"]
+        # Одне знайдене — код, хоч модель вагалась (toe_shape) чи погодилась (heel_shape).
+        self.assertEqual((код["heel_shape"], код["toe_shape"]), ("block", "round"))
+        # Кілька знайдених: вибір моделі серед них лишається (tread «lug»); поза ними — «не певний» між знайденими, а
+        # кандидат поза визначенням — збій, не значення.
+        self.assertEqual(код["tread"], "lug")
+        self.assertEqual(код["sole_thickness"], {НЕ_ПЕВНИЙ: ["thin", "medium"]})
+        self.assertIn("sole_thickness: словник опису: 'huge' поза переліком", р["збої"])
+        # Поле не цього місця, виведене кодом і частини поля іншого місця з того, що знайшов словник, у запис не йдуть.
+        self.assertEqual(код["sleeve_length"], "wrist")  # слово моделі лишається, як було (паспорт п.5)
+        self.assertNotIn("neckline", код)
+        self.assertEqual(р["з_опису"], ["heel_shape", "sole_thickness", "tread", "toe_shape"])
+        self.assertEqual(р["модель_каже"], {"toe_shape": {НЕ_ПЕВНИЙ: ["round", "almond"]}, "sole_thickness": "thick"})
+        self.assertNotIn("toe_shape", р["крамниця"])
+        self.assertIn("material", р["крамниця"])
+        # Модель бачить у запиті лише вибір серед кількох знайдених; одне знайдене ставить код, а її власне значення
+        # того поля лишається звіркою словника.
+        розділ = текст.split("=== READ FROM THE DESCRIPTION ===\n")[1].split("\n\n")[0].splitlines()
+        self.assertEqual(розділ[1:], ["- sole_thickness: one of thin, medium", "- tread: one of lug, ridged"])
+
+    def test_частини_й_перелік_принту(self):
+        відповідь = json.dumps({"code": {
+            "kind": "blouse", "fit": "regular", "sleeve_length": "wrist", "collar": "none", "hood": "none",
+            "neckline": {"shape": "v", "depth": "bust"},
+            "print": [{"motif": "floral", "scale": "small"}, {"motif": "stripes"}]}})
+        р, _, текст = self.знайти(відповідь, місце="верх", neckline={"shape": ["round"], "depth": ["collarbone", "bust"]},
+                                  print={"motif": ["floral", "check"], "scale": ["large"]})
+        self.assertEqual(р["код"]["neckline"], {"shape": "round", "depth": "bust"})
+        # Пункт на кожен знайдений мотив і лише на них; решту частин пункту дає модель, а не словник.
+        self.assertEqual(р["код"]["print"], [{"motif": "floral", "scale": "small"}, {"motif": "check"}])
+        self.assertIn("- neckline.depth: one of collarbone, bust", текст)
+        self.assertNotIn("neckline.shape", текст)
+        self.assertIn("- print: one entry for each motif: floral, check", текст)
+        self.assertEqual(set(р["модель_каже"]), {"neckline", "print"})
+
+    def test_без_знайденого_запит_і_запис_як_були(self):
+        р, бачило, текст = self.знайти(ВІДПОВІДЬ_ЧЕРЕВИКИ, місце=None)
+        self.assertEqual(бачило, [(ОПИС, "взуття")])  # місце для словника — з прочитаного виду
+        self.assertNotIn("READ FROM THE DESCRIPTION", текст)
+        self.assertNotIn("з_опису", р)
+        self.assertEqual(р["код"]["toe_shape"], {НЕ_ПЕВНИЙ: ["round", "almond"]})
+
+    def test_набір_словник_не_читає(self):
+        """Опис набору — про всі частини разом: «hem falls to the ankle» штанів не стає довжиною набору."""
+        бачило = []
+        знайдене, збої = запис._знайдене(lambda о, м: бачило.append(м) or {"length": ["ankle"]}, ОПИС, "комплект")
+        self.assertEqual((знайдене, збої, бачило), ({}, [], []))
+
+
 class БезМісця(unittest.TestCase):
     """Місце речі без вхідного місця береться з виду, визначеного моделлю."""
 

@@ -3,7 +3,7 @@ import os, json, sys, collections
 ТЕКА = os.environ.get("ТЕКА_СЛОВНИКА", os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "дані"))
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import фрази as Ф
-СЛУЖБОВІ_КЛЮЧІ = ("не_поле", "старшинство", "після_голови", "перед_головою", "шкала")
+СЛУЖБОВІ_КЛЮЧІ = ("не_поле", "старшинство", "після_голови", "перед_головою", "шкала", "без_кінців")
 
 
 def код_фрази(ф, р):
@@ -15,7 +15,7 @@ def код_фрази(ф, р):
     if голова is None:
         return set()
     відомі = {x for п in р[голова] for x in п.split(" ")}
-    с = [т if т in відомі else _основа(т) for т in с]
+    с = [т if т in відомі else _основа(т, р.get("без_кінців", ())) for т in с]
     послідовності = sorted(р[голова], key=lambda п: -len(п.split(" ")))
     вихід, зайняті = set(), set()
     for п in послідовності:
@@ -30,8 +30,11 @@ def код_фрази(ф, р):
 # основа без цього кінця.
 КІНЦІ = ("-like", "-style", "-inspired", "-shaped", "-patterned", "-print", "-printed", "-effect", "-look", "-looking",
          "-blend", "-type")
-def _основа(т):
+def _основа(т, без=()):
+    """Слово без кінця схожості; `без` — кінці, які поле лишає: «lace-like» — схоже на мереживо, а не мереживо."""
     for к in КІНЦІ:
+        if к in без:
+            continue
         if len(т) > len(к) and т[-len(к):] == к:
             return т[:-len(к)]
     return т
