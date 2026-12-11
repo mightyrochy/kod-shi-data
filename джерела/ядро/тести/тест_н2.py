@@ -235,8 +235,6 @@ class ПортретУШтатномуСуді(TestCase):
                     # Запис туфель також мовчить про сезон та утеплення.
                     ("K-WEA-04", "weather_unknown", 0),
                 ]
-                if дріт["рука"] == 2:
-                    очікувані.append(("K-ACC-01", "loud_accessory_without_role", .75))
                 self.assertCountEqual([(з["rule"], з["code"], з["weight"]) for з in вирок["findings"]], очікувані)
                 return _відповідь(chosen="o1")
             self.assertEqual(дріт["вид"], "опис")

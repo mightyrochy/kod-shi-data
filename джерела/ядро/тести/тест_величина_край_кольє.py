@@ -10,7 +10,8 @@ from ядро.правила_речі import прикраси
 from ядро.записи_речей import записи
 from ядро.тести.тест_н2 import _збір
 
-_ОБРАЗИ = Path(__file__).resolve().parents[3] / "аудит/проби/суд-наново-0612/образи.json"
+# work-basique-1, ж1_робота_блуза_фото, з аудит/проби/суд-наново-0612/образи.json.
+_ОБРАЗ = Path(__file__).with_name("фікстури") / "образ_край_кольє_0612.json"
 _КОД = "necklace_edge_on_neckline"
 
 
@@ -22,9 +23,7 @@ class КрайКольєОбразу(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
         каталог = записи()
-        образ, = [о for о in json.loads(_ОБРАЗИ.read_text(encoding="utf-8"))["образи"]
-                  if о["сцена"] == "ж1_робота_блуза_фото" and о["ід"] == "work-basique-1"
-                  and any(каталог.get(ід, {}).get("місце") == "кольє" for ід in о["речі"])]
+        образ = json.loads(_ОБРАЗ.read_text(encoding="utf-8"))
         cls.рядки = [_рядок(ід, каталог[ід], образ["ціни"][ід]) for ід in образ["речі"]]
         cls.записані = [річ.читати(рядок) for рядок in cls.рядки]
         cls.верх, = [р for р in cls.записані if р.слот in прикраси.МІСЦЯ_ВИРІЗУ]
