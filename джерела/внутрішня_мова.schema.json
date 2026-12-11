@@ -7531,8 +7531,24 @@
           "description": "she asked for no jewellery, yet the outfit has some"
          },
          {
+          "const": "jewellery_metal_not_requested",
+          "description": "the indicated jewellery has none of the visible metal tone she requested (values: wish — gold or silver, metal_tones — visible tones, request_words — her recorded words)"
+         },
+         {
+          "const": "her_own_item_missing",
+          "description": "an item of her own requested for this outfit is missing (values: items_expected — names, request_words — her recorded words when available)"
+         },
+         {
+          "const": "requested_item_missing",
+          "description": "the outfit has no item that matches a recorded request (values: requests — partial item records, request_words — her recorded words)"
+         },
+         {
+          "const": "outfit_contains_refused_item",
+          "description": "the indicated item contradicts a refusal she stated for today (values: refusals — recorded limits, reason — category, request_words — her recorded words)"
+         },
+         {
           "const": "she_asked_jewellery_none_in_outfit",
-          "description": "she asked for jewellery with this outfit, yet the outfit has none (values: wish — the code of the jewellery she asked for)"
+          "description": "she asked for jewellery with this outfit, yet the outfit has none (values: wish — the code of the jewellery she asked for, request_words — her recorded words when available)"
          },
          {
           "const": "add_jewellery_she_asked_for",
