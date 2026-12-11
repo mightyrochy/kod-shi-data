@@ -2415,8 +2415,17 @@ def _опис_keep_by():
     "reduce_to_two_metal_tones": "reduce it to two tones: remove the third or replace it with a two-tone "
                                  "item, or leave it in one small item far from the face",
     "she_asked_no_jewellery": "she asked for no jewellery, yet the outfit has some",
+    "jewellery_metal_not_requested": "the indicated jewellery has none of the visible metal tone she requested "
+                                     "(values: wish — gold or silver, metal_tones — visible tones, request_words — her recorded words)",
+    "her_own_item_missing": "an item of her own requested for this outfit is missing "
+                            "(values: items_expected — names, request_words — her recorded words when available)",
+    "requested_item_missing": "the outfit has no item that matches a recorded request "
+                              "(values: requests — partial item records, request_words — her recorded words)",
+    "outfit_contains_refused_item": "the indicated item contradicts a refusal she stated for today "
+                                    "(values: refusals — recorded limits, reason — category, request_words — her recorded words)",
     "she_asked_jewellery_none_in_outfit": "she asked for jewellery with this outfit, yet the outfit has none "
-                                          "(values: wish — the code of the jewellery she asked for)",
+                                          "(values: wish — the code of the jewellery she asked for, request_words — "
+                                          "her recorded words when available)",
     "add_jewellery_she_asked_for": "add the jewellery she asked for near the face (values: wish — the code "
                                    "of the jewellery she asked for)",
     "remove_jewellery_her_decision": "remove the jewellery: her decision for today",
@@ -4232,12 +4241,14 @@ _ВИД_НЕПЕРЕВІРЕНОГО = "card_unchecked"
 ))
 
 # ЇЇ ПРОХАННЯ НЕ ВИКОНАНО (вада 13 області «складання й суд», дошка 17697): заяви суду «образ не виконує того, про що
-# вона просила з цим образом» — прикраси, яких просила, чи їх відсутність, метал чи не метал, який назвала. Модель
+# вона просила з цим образом» — її річ, бажання або відмова. Модель
 # вибирає лише серед прийнятих образів, що найменше разів не виконують її прохання (`ядро.суд.виконують_прохання`):
 # «прикраси хочу срібні» — а рука могла вибрати образ без прикрас поруч з образом із ними (Прогін-пачки-0612).
 ЇЇ_ПРОХАННЯ_НЕ_ВИКОНАНО = frozenset((
     "lead_metal_not_her_wish", "she_asked_jewellery_none_in_outfit", "she_asked_no_jewellery",
     "she_wanted_non_metal_jewellery",
+    "jewellery_metal_not_requested", "her_own_item_missing",
+    "requested_item_missing", "outfit_contains_refused_item",
 ))
 
 
