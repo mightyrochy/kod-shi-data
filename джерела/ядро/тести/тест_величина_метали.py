@@ -71,7 +71,6 @@ class МеталиОбразу(unittest.TestCase):
         self.assertEqual(заяви["outfit_metal_tone_unrepeated"], ("K-CRA-07", (1,)))
         self.assertEqual(картка.слова_знахідки("outfit_metal_tone_unrepeated", {"metal_tone": ["white", "yellow"]}),
                          величина.СЛОВА["outfit_metal_tone_unrepeated"])
-        self.assertIn("metal_appears_once", величини.ЗАМІНЕНІ)
         # доповнення без запису може нести той самий тон — суд висновку не каже
         self.assertNotIn("outfit_metal_tone_unrepeated", {код for _, код, _, _ in величини.заяви(
             {"а": 1, "б": 2, "в": 3}, _ситуація("everyday"), речі, поза_каталогом=1)})

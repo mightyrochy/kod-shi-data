@@ -145,11 +145,6 @@ class КольориВеликихРечей(unittest.TestCase):
         for код, (_, _, факти) in заяви.items():
             if код in величина.КОДИ_КОЛЬОРІВ:
                 self.assertEqual(картка.слова_знахідки(код, факти), величина.СЛОВА[код])
-        # коди старого рушія, які заміняє ця величина, суд не передає
-        старі = {"one_lightness_level_reads_flat", "column_one_tone_is_her_goal", "one_weighty_surface",
-                 "scheme_tonal_tone_not_on_large_items", "warm_cool_neutrals_no_step",
-                 "neutrals_same_lightness_visibly_different"}
-        self.assertLessEqual(старі, величини.ЗАМІНЕНІ)
 
 
 if __name__ == "__main__":

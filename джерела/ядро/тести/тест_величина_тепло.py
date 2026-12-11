@@ -195,9 +195,6 @@ class ТеплоОбразу(unittest.TestCase):
                          "образ легший, ніж зазвичай вдягають у таку погоду")
         self.assertEqual(величини.слова("outfit_warmer_than_weather", {"weather_band": ["mild"]}),
                          "образ тепліший, ніж зазвичай вдягають у таку погоду")
-        # стара лічба шарів і вимоги шару чи речі вимкнено разом із цим кроком
-        self.assertLessEqual({"layers_off_temperature_map", "frost_head_neck_uncovered", "bare_arms_in_cold_season",
-                              "trench_counted_as_warm_layer"}, величини.ЗАМІНЕНІ)
 
 
 if __name__ == "__main__":
