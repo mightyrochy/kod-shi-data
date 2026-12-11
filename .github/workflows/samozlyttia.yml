@@ -15,9 +15,6 @@ on:
   workflow_run:
     workflows: [збірка показу, стенди обгортки, перевіряльник коду, тести приладів, рецензія для самозлиття]
     types: [completed]
-  pull_request_target:
-    branches: [main]
-    types: [ready_for_review, labeled]
   issue_comment:
     types: [created]
   schedule:
@@ -58,25 +55,21 @@ jobs:
         run: |
           povtoryty=false
           case "$GITHUB_EVENT_NAME" in
-            pull_request_target)
-              jq -e --argjson repo "$REPO_ID" '
-                .pull_request.head.repo.id == $repo and .pull_request.user.login == "mightyrochy"
-                and (.action == "ready_for_review" or
-                     (.action == "labeled" and .label.name == "злити" and .sender.login == "mightyrochy"))
-              ' "$GITHUB_EVENT_PATH" >/dev/null || exit 0
-              if jq -e '.action == "ready_for_review"' "$GITHUB_EVENT_PATH" >/dev/null; then
-                povtoryty=true
-              fi
-              ;;
             workflow_run)
-              jq -e --argjson repo "$REPO_ID" '
-                .workflow_run.head_repository.id == $repo and
-                (.workflow_run.event | IN("pull_request", "pull_request_review", "pull_request_review_comment"))
-              ' "$GITHUB_EVENT_PATH" >/dev/null || exit 0
-              if jq -e '.workflow_run.event == "pull_request" and .workflow_run.path == ".github/workflows/zbirka.yml"' \
-                  "$GITHUB_EVENT_PATH" >/dev/null; then
-                povtoryty=true
-              fi
+              # Назва сигналу впливає лише на час обходу. Прилад читає автора, голову, мітку й рецензії з API.
+              povtoryty=$(jq -er --argjson repo "$REPO_ID" '
+                .workflow_run
+                | select(.head_repository.id == $repo)
+                | if .event == "pull_request" then
+                    if .path == ".github/workflows/samozlyttia-retsenziia.yml" then
+                      select(.conclusion == "skipped" and all(.pull_requests[]?; .head.repo.id == $repo)) |
+                      if .display_title == "готово до рецензії" then true
+                      elif .display_title == "мітка злити" and .actor.login == "mightyrochy" then false
+                      else empty end
+                    else .path == ".github/workflows/zbirka.yml" end
+                  elif .event | IN("pull_request_review", "pull_request_review_comment") then false
+                  else empty end | tostring
+              ' "$GITHUB_EVENT_PATH") || exit 0
               ;;
             issue_comment)
               nomer=$(jq -er '
@@ -107,14 +100,16 @@ jobs:
     steps:
       - name: дочекатися строку рецензії
         run: |
-          # Вихід з чернетки має свій таймер. Старт обов’язкової збірки не раніший за перший CI голови.
+          # Для виходу з чернетки рахуємо від створення сигналу, для обов’язкової збірки — від старту.
           zaraz=$(date +%s)
           pochatok="$zaraz"
-          if [[ "$GITHUB_EVENT_NAME" == workflow_run ]]; then
-            chas=$(jq -r '.workflow_run.run_started_at // empty' "$GITHUB_EVENT_PATH")
-            if [[ -n "$chas" ]]; then
-              pochatok=$(date -u -d "$chas" +%s)
-            fi
+          chas=$(jq -r '
+            .workflow_run
+            | if .path == ".github/workflows/samozlyttia-retsenziia.yml" then .created_at else .run_started_at end
+            | . // empty
+          ' "$GITHUB_EVENT_PATH")
+          if [[ -n "$chas" ]]; then
+            pochatok=$(date -u -d "$chas" +%s)
           fi
           sekund=$((pochatok + HVYLYNY_RETSENZII * 60 - zaraz))
           if (( sekund > 0 )); then
