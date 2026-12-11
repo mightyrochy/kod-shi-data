@@ -1,5 +1,5 @@
 {
- "про": "Рішення означенням: слова фрази поля → код. Ключ — головне слово (частина слова), далі послідовності слів, від довшої; «не_поле» — слова, з якими фраза не про це поле. Шкала руки тонша за слова описів: «short» не ділить щаблів, тож проміжок. «старшинство»: пара [точніший, розмитий] — коли опис каже обидва, лишається точніший. Код «a|b» — «не певний» між a і b. З кожного входження головного слова береться найдовша фраза, яку поле приймає: коротші — її ж слова.",
+ "про": "Рішення означенням: слова фрази поля → код. Ключ — головне слово (частина слова), далі послідовності слів, від довшої; «не_поле» — слова, з якими фраза не про це поле. Шкала руки тонша за слова описів: «short» не ділить щаблів, тож проміжок. «старшинство»: пара [точніший, розмитий] — коли опис каже обидва, лишається точніший. Код «a|b» — «не певний» між a і b. З кожного входження головного слова береться найдовша фраза, яку поле приймає: коротші — її ж слова. Поле з частин (neckline: shape і depth) — код «частина:код», слово може дати кілька: «crew» — округлий виріз біля шиї.",
  "sleeve_length": {
   "sleeve": {
    "below the elbow": "below_elbow",
@@ -201,6 +201,209 @@
    [
     "kitten|stiletto",
     "none"
+   ]
+  ]
+ },
+ "neckline": {
+  "neck": {
+   "crew": [
+    "shape:round",
+    "depth:neck"
+   ],
+   "crew-neck": [
+    "shape:round",
+    "depth:neck"
+   ],
+   "crewneck": [
+    "shape:round",
+    "depth:neck"
+   ],
+   "crew-style": [
+    "shape:round",
+    "depth:neck"
+   ],
+   "jewel": [
+    "shape:round",
+    "depth:neck"
+   ],
+   "turtleneck": [
+    "shape:collar",
+    "depth:neck"
+   ],
+   "turtleneck-style": [
+    "shape:collar",
+    "depth:neck"
+   ],
+   "mock": [
+    "shape:collar",
+    "depth:neck"
+   ],
+   "mock-neck": [
+    "shape:collar",
+    "depth:neck"
+   ],
+   "mock-turtleneck": [
+    "shape:collar",
+    "depth:neck"
+   ],
+   "funnel": [
+    "shape:collar",
+    "depth:neck"
+   ],
+   "funnel-style": [
+    "shape:collar",
+    "depth:neck"
+   ],
+   "funnel-neck": [
+    "shape:collar",
+    "depth:neck"
+   ],
+   "roll": [
+    "shape:collar",
+    "depth:neck"
+   ],
+   "polo": [
+    "shape:collar",
+    "depth:neck"
+   ],
+   "stand-up": [
+    "shape:collar",
+    "depth:neck"
+   ],
+   "standing": [
+    "shape:collar",
+    "depth:neck"
+   ],
+   "high": "depth:neck",
+   "high-neck": "depth:neck",
+   "high-necked": "depth:neck",
+   "v": "shape:v",
+   "v-neckline": "shape:v",
+   "v-neck": "shape:v",
+   "v-shaped": "shape:v",
+   "v-shape": "shape:v",
+   "wrap-style": "shape:v",
+   "surplice-style": "shape:v",
+   "deep": "depth:bust|underbust",
+   "low": "depth:bust|underbust",
+   "plunging": "depth:underbust|waist",
+   "plunges": "depth:underbust|waist",
+   "shallow": "depth:neck|collarbone",
+   "round": "shape:round",
+   "rounded": "shape:round",
+   "round-neck": "shape:round",
+   "curved": "shape:round",
+   "scoop": "shape:round|u",
+   "scooped": "shape:round|u",
+   "scoop-neck": "shape:round|u",
+   "scoop-style": "shape:round|u",
+   "scoop-shaped": "shape:round|u",
+   "scoop-necked": "shape:round|u",
+   "u-shaped": "shape:u",
+   "u-neck": "shape:u",
+   "u": "shape:u",
+   "square": "shape:square",
+   "square-cut": "shape:square",
+   "squared": "shape:square",
+   "squared-off": "shape:square",
+   "square-neck": "shape:square",
+   "boat": "shape:boat",
+   "boat-style": "shape:boat",
+   "boat-neck": "shape:boat",
+   "bateau": "shape:boat",
+   "slash": "shape:boat",
+   "sweetheart": "shape:sweetheart",
+   "sweetheart-style": "shape:sweetheart",
+   "sweetheart-shaped": "shape:sweetheart",
+   "sweetheart-like": "shape:sweetheart",
+   "halter": "shape:halter",
+   "halter-style": "shape:halter",
+   "halter-neck": "shape:halter",
+   "off-the-shoulder": "shape:off_shoulder",
+   "off-shoulder": "shape:off_shoulder",
+   "off the shoulder": "shape:off_shoulder",
+   "one-shoulder": "shape:one_shoulder",
+   "one shoulder": "shape:one_shoulder",
+   "cowl": "shape:draped",
+   "cowl-neck": "shape:draped",
+   "draped": "shape:draped",
+   "collared": "shape:collar",
+   "shirt": "shape:collar",
+   "shirt-style": "shape:collar",
+   "collarbone": "depth:collarbone",
+   "collarbones": "depth:collarbone"
+  },
+  "collar": {
+   "pointed": "shape:collar",
+   "spread": "shape:collar",
+   "polo": "shape:collar",
+   "shirt": "shape:collar",
+   "shirt-style": "shape:collar",
+   "classic": "shape:collar",
+   "notched": "shape:collar",
+   "turned-down": "shape:collar",
+   "stand": "shape:collar",
+   "stand-up": "shape:collar",
+   "band": "shape:collar",
+   "mandarin": "shape:collar",
+   "peter": "shape:collar",
+   "shawl": "shape:collar",
+   "button-down": "shape:collar",
+   "sailor": "shape:collar",
+   "fold-over": "shape:collar",
+   "folded": "shape:collar",
+   "fur": "shape:collar",
+   "faux-fur": "shape:collar",
+   "wide": "shape:collar",
+   "large": "shape:collar",
+   "oversized": "shape:collar"
+  },
+  "lapel": {
+   "lapel": "shape:collar",
+   "lapels": "shape:collar"
+  },
+  "не_поле": [
+   "necklace",
+   "necklaces",
+   "necktie",
+   "neckerchief",
+   "back",
+   "inner",
+   "inside",
+   "model's",
+   "wearer's",
+   "woman's",
+   "women's",
+   "collarless",
+   "jacket's",
+   "coat's",
+   "no",
+   "without"
+  ],
+  "старшинство": [
+   [
+    "shape:round",
+    "shape:round|u"
+   ],
+   [
+    "shape:u",
+    "shape:round|u"
+   ],
+   [
+    "depth:underbust|waist",
+    "depth:bust|underbust"
+   ],
+   [
+    "shape:collar",
+    "shape:v"
+   ],
+   [
+    "shape:collar",
+    "shape:round"
+   ],
+   [
+    "shape:boat",
+    "shape:round"
    ]
   ]
  }

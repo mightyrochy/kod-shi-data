@@ -20,7 +20,9 @@ def код_фрази(ф, р):
         пс = п.split(" ")
         for і in range(len(с) - len(пс) + 1):
             if с[і:і + len(пс)] == пс and not зайняті & set(range(і, і + len(пс))):
-                вихід.add(р[голова][п]); зайняті |= set(range(і, і + len(пс)))
+                к = р[голова][п]
+                вихід |= {к} if isinstance(к, str) else set(к)
+                зайняті |= set(range(і, і + len(пс)))
     return вихід
 def коди_опису(текст, поле, р):
     голови = tuple(г for г in р if г not in СЛУЖБОВІ_КЛЮЧІ)
@@ -43,10 +45,14 @@ if __name__ == "__main__":
             continue
         де = set(м[поле]["де"])
         свої = [з for з in зап if isinstance(з.get("місце"), str) and з["місце"] in де]
-        л, пари = collections.Counter(), collections.Counter()
-        for з in свої:
-            к = коди_опису(з["опис"], поле, р)
-            л["жодного" if not к else "один" if len(к) == 1 else "кілька"] += 1
-            if len(к) > 1:
-                пари[" + ".join(sorted(к))] += 1
-        print(поле, len(свої), dict(л), "кілька:", пари.most_common(6))
+        частини = м[поле]["значення"].get("частини") or {None: None}
+        for частина in частини:
+            л, пари = collections.Counter(), collections.Counter()
+            for з in свої:
+                к = коди_опису(з["опис"], поле, р)
+                if частина:
+                    к = {x for x in к if x.split(":")[0] == частина}
+                л["жодного" if not к else "один" if len(к) == 1 else "кілька"] += 1
+                if len(к) > 1:
+                    пари[" + ".join(sorted(к))] += 1
+            print(поле, частина or "", len(свої), dict(л), "кілька:", пари.most_common(6))
