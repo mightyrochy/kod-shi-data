@@ -14,6 +14,8 @@ def код_фрази(ф, р):
     голова = next((г for г in р if г not in СЛУЖБОВІ_КЛЮЧІ and any(Ф.є_голова(г, т) for т in с)), None)
     if голова is None:
         return set()
+    відомі = {x for п in р[голова] for x in п.split(" ")}
+    с = [т if т in відомі else _основа(т) for т in с]
     послідовності = sorted(р[голова], key=lambda п: -len(п.split(" ")))
     вихід, зайняті = set(), set()
     for п in послідовності:
@@ -24,6 +26,15 @@ def код_фрази(ф, р):
                 вихід |= {к} if isinstance(к, str) else set(к)
                 зайняті |= set(range(і, і + len(пс)))
     return вихід
+# «leaf-like», «zebra-print», «ribbed-looking», «mohair-blend» кажуть те саме, що основа: слово не знає рішення — його
+# основа без цього кінця.
+КІНЦІ = ("-like", "-style", "-inspired", "-shaped", "-patterned", "-print", "-printed", "-effect", "-look", "-looking",
+         "-blend", "-type")
+def _основа(т):
+    for к in КІНЦІ:
+        if len(т) > len(к) and т[-len(к):] == к:
+            return т[:-len(к)]
+    return т
 def коди_опису(текст, поле, р):
     голови = tuple(г for г in р if г not in СЛУЖБОВІ_КЛЮЧІ)
     вихід = set()
