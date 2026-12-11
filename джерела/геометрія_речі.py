@@ -1,7 +1,7 @@
 """Геометрія запису речі для суду посадки, країв і силуету."""
 import graph as ГР
 import колір_річ as _КР
-import colorspace as _cs
+import колір_простір_перетворення as _cs
 import фід_атрибути as _Ф
 import похибка_вимірів_тіла as _ПВТ
 

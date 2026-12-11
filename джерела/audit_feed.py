@@ -95,7 +95,7 @@ def _старий_лексикон(каталог, мін_n=3, мін_впевн
     """Стара реалізація — щоб різницю ПОКАЗАТИ, а не заявити."""
     import statistics
     from collections import defaultdict
-    from colorspace import lch, de00
+    from колір_простір_перетворення import lch, de00
     from колір_річ import точка_кольору
     гр = defaultdict(list)
     for c in каталог:

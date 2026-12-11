@@ -6,7 +6,9 @@ python3 -W ignore <шлях>/вимір.py"""
 import json, random, sys
 from collections import Counter
 sys.path.insert(0, "джерела")
-import palettes as П, colorspace as cs, міст_основи as МО, внутрішня_мова as ВМ  # noqa: E402
+import palettes as П, міст_основи as МО, внутрішня_мова as ВМ
+import колір_простір_перетворення as cs
+import колір_простір_риси  # noqa: E402
 осн, порядок = МО.ґратка_основ()
 поза = lambda ім: ВМ.код("color_name", ім) is None
 ім_ґр = Counter(осн[к][1] for к in порядок)
@@ -19,7 +21,7 @@ rnd = random.Random(26)
 очі = ["#4a2f1f", "#6b4a2b", "#7fa6c8", "#3d6e9e", "#5f8a5a", "#7b8b6a", "#8a9aa8", "#2e2a28", "#6a7f9a", "#9b8a5a"]
 кол = []
 for _ in range(300):
-    F = cs.features(cs.hx(rnd.choice(шк)), cs.hx(rnd.choice(вол)), cs.hx(rnd.choice(очі)))
+    F = колір_простір_риси.features(cs.hx(rnd.choice(шк)), cs.hx(rnd.choice(вол)), cs.hx(rnd.choice(очі)))
     кол += П.палітра_практична(F).get("кольори") or []
 ім = Counter(к["назва"] for к in кол)
 print("палітри: кольорів", len(кол), "· назва_як", Counter(к.get("назва_як") for к in кол).most_common(),

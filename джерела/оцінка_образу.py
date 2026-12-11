@@ -59,7 +59,7 @@ import сценарій as _СЦ
 import колір_світлота as _КС
 import фід_збагачення as _ФЗ
 import суд_чеклісти as _СЧ
-import colorspace as _cs
+import колір_простір_перетворення as _cs
 import verify as _V
 import palettes as _ПЛ
 import колір_річ as _КР

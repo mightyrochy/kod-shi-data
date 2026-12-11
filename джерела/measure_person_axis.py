@@ -17,7 +17,9 @@ import slots as _СЛОТИ
 import sys, os
 from collections import Counter, defaultdict
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)) or ".")
-import verify as V, colorspace as cs, trace as TR
+import verify as V, trace as TR
+import колір_простір_перетворення as cs
+import колір_простір_риси
 from палітра_запити import запит_у_фід
 from палітра_специфікація import специфікація
 import фід_розбір
@@ -73,7 +75,7 @@ def main():
 
     # ── людина → рядки запиту ──
     def рядки(гекси, схема, source):
-        Fp = cs.features(*[cs.hx(x) for x in гекси])
+        Fp = колір_простір_риси.features(*[cs.hx(x) for x in гекси])
         спец = специфікація(Fp, схема, _СЛОТИ.СЛОТИ_ВИМІРУ_ОСОБИ, source=source)
         return Fp, запит_у_фід(спец)
 

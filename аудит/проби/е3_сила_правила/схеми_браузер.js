@@ -8,7 +8,7 @@ const html = fs.readFileSync(сторінка, 'utf8');
 const штамп = (html.match(/const ЗБІРКА_ПОКАЗУ\s*=\s*"([^"]+)"/) || [])[1] || '';
 const проба = fs.readFileSync(path.join(__dirname, 'схеми_конструктор.py'), 'utf8');
 const входи = проба.slice(проба.indexOf('def випадки():'), проба.indexOf('\ndef старі_функції'));
-const код = 'import json, colorspace as К, areas as А, палітра_схеми as С\n' + входи +
+const код = 'import json, колір_простір_перетворення as К, areas as А, палітра_схеми as С\n' + входи +
   '\nрезультати = []\nfor назва, ім, args, kwargs in випадки():\n    з = getattr(С, ім)(*args, **kwargs)\n    for п in з:\n        assert п["сила"] == "default" and п["регістр"] == "репліка" and not п["блокує"], п\n        assert {"для_стиліста", "сила_нп_джерело", "блокує"} <= п.keys(), п\n    результати.append(dict(назва=назва, знахідки=з))\njson.dumps(результати,ensure_ascii=False)';
 let сервер, браузер;
 (async () => {

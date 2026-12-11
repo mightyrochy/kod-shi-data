@@ -13,7 +13,7 @@ import ядро_локально as я
 from ядро import під_день as п
 from ядро.відтінки import ВІДТІНКИ
 import verify, словник_кольору as СК
-from colorspace import lch
+from колір_простір_перетворення import lch
 from колір_тон import сім_ї_кольору
 р=я.речі()
 print("речей", len(р))

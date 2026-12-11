@@ -1016,13 +1016,13 @@ class Е3_ПолеБезПисача(unittest.TestCase):
         self.assertTrue(суд_чеклісти.вхід_є("довжина виробу в см", одна_точка, []))
 
     def test_вирок_країв_через_міст_оцінки(self):
-        import colorspace
+        import колір_простір_перетворення
         import міст_оцінка
         import протокол
 
         def річ(ід, вид, слот, hex_, маска):
             return dict(ід=ід, вид=вид, слот=слот, в_образі=True, принт="однотонний",
-                        вимір=dict(lab=colorspace.hx(hex_), hex=hex_), маска=маска)
+                        вимір=dict(lab=колір_простір_перетворення.hx(hex_), hex=hex_), маска=маска)
 
         сукня = dict(річ("ф1", "dress_generic", "сукня", "#375647", 0.45), довжина="коліно")
         пальто = dict(річ("ф2", "coat", "верхній_шар", "#6a594e", 0.50), довжина="коліно")
@@ -4660,7 +4660,7 @@ class БарвиЗаДрапуванням(unittest.TestCase):
         return виклик("палітри", dict(профіль, драп_сирий=драп, вибір_кольору=вибір))
 
     def test_одна_відповідь_міняє_ряд_нейтралей(self):
-        from colorspace import hx
+        from колір_простір_перетворення import hx
         from колір_річ import нейтраль
 
         драп = {"білий": "не бачу різниці", "метал": "золото", "барви": "приглушені"}
@@ -4689,7 +4689,7 @@ class БарвиЗаДрапуванням(unittest.TestCase):
 
 class Е3_БарвиВідОснови(unittest.TestCase):
     def test_зразки_тієї_самої_схеми_змінюються_разом_із_вікнами(self):
-        from colorspace import hx
+        from колір_простір_перетворення import hx
         from ядро.палітра_дня import портрет_і_палітра
         from ядро.ситуація import Ситуація
 
@@ -4720,7 +4720,7 @@ class Е3_БарвиВідОснови(unittest.TestCase):
         self.assertNotEqual(зразки[0][1:], зразки[1][1:])
 
     def test_точна_основа_поза_вікнами_лишається_орієнтиром_тону(self):
-        from colorspace import hx
+        from колір_простір_перетворення import hx
         from ядро.палітра_дня import портрет_і_палітра
         from ядро.ситуація import Ситуація
 
@@ -4745,7 +4745,7 @@ class Е3_БарвиВідОснови(unittest.TestCase):
                         self.assertTrue(any(фід_добір.підходить(hx(зразок), в) for в in план["вікна"]), зразок)
 
     def test_допустимий_зразок_тріади_зберігає_обрану_насиченість(self):
-        from colorspace import hx, lch
+        from колір_простір_перетворення import hx, lch
 
         with open("стенд_вх.json", encoding="utf-8") as файл:
             профіль = json.load(файл)
@@ -4761,7 +4761,7 @@ class Е3_БарвиВідОснови(unittest.TestCase):
             self.assertLess(середня, насичена)
 
     def test_світла_й_темна_основи_одного_тону_дають_різних_партнерів(self):
-        from colorspace import de00, hx
+        from колір_простір_перетворення import de00, hx
         from ядро.палітра_дня import портрет_і_палітра
         from ядро.ситуація import Ситуація
 
@@ -4815,7 +4815,7 @@ class Е3_БарвиВідОснови(unittest.TestCase):
                         self.assertEqual(гілка["зразки"][0], основа["база_hex"])
 
     def test_обраний_колір_має_ту_саму_роль_у_схемі_й_запиті(self):
-        from colorspace import hx
+        from колір_простір_перетворення import hx
         from колір_річ import нейтраль
         from ядро.палітра_дня import портрет_і_палітра
         from ядро.ситуація import Ситуація
@@ -5492,7 +5492,8 @@ class РішенняПродукту_Палітра(unittest.TestCase):
 class Річ_ОднаСімʼяКольору(unittest.TestCase):
     def test_сімʼя_та_сама_для_речі_риси_палітри_і_судді(self):
         """Річ-колір-межі, п.2, п.4 і п.6: один вердикт Lab для коду, риси, основи й образу."""
-        import colorspace as cs
+        import колір_простір_перетворення as cs
+        import колір_простір_риси
         import вибір_палітри as вибір
         import внутрішня_мова as мова
         import дріт_моделі as дріт
@@ -5503,7 +5504,7 @@ class Річ_ОднаСімʼяКольору(unittest.TestCase):
         import річ_з_фото
         from ядро import відтінки
 
-        підкладка = cs.features(cs.hx("#f3d9c6"), cs.hx("#2a1f1a"), cs.hx("#4a2f1f"))
+        підкладка = колір_простір_риси.features(cs.hx("#f3d9c6"), cs.hx("#2a1f1a"), cs.hx("#4a2f1f"))
         палітра = palettes.палітра_практична(підкладка)
         self.assertGreater(тон.тепло(cs.lch(cs.hx("#e4be50"))[2]), тон.тепло(cs.lch(cs.hx("#ecec61"))[2]))
         ґратка, порядок = основи.ґратка_основ()
@@ -5527,12 +5528,13 @@ class Річ_ОднаСімʼяКольору(unittest.TestCase):
 
 
     def test_рядок_палітри_вимагає_одночасно_дугу_схеми_й_бік_сімʼї(self):
-        import colorspace as cs
+        import колір_простір_риси as cs
+        import колір_простір_перетворення
         from палітра_запити import запит_у_фід
         from палітра_специфікація import специфікація
         from колір_простір_перетворення import lab_з_lch
 
-        риси = cs.features(*(cs.hx(колір) for колір in ("#f3d9c6", "#2a1f1a", "#4a2f1f")))
+        риси = cs.features(*(колір_простір_перетворення.hx(колір) for колір in ("#f3d9c6", "#2a1f1a", "#4a2f1f")))
         поза_дугою = lab_з_lch(50, 32, 180)
         вікно_поза_дугою = (48, 52, 31, 33, (175, 185))
         спец = специфікація(риси, "тональна", ("верх", "низ"))
@@ -5885,7 +5887,7 @@ class Ядро_ПоляФормиВСитуації(unittest.TestCase):
     def test_колір_губ_читає_суд(self):
         """Губи кольору виміряного верхнього шару зрізу: суд бачить тон у тон з макіяжем (K-MUA-01), без макіяжу — ні."""
         from dataclasses import replace
-        from colorspace import hx
+        from колір_простір_перетворення import hx
         from ядро import суд
         from ядро.поняття import Вирок, Образ, Факт
 

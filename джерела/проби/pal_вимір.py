@@ -34,7 +34,8 @@ K-PAL-01 має ЯДРО — те, що система пропонує як «�
 import json, pathlib, sys
 _КОРІНЬ = pathlib.Path(__file__).resolve().parent.parent
 if str(_КОРІНЬ) not in sys.path: sys.path.insert(0, str(_КОРІНЬ))
-import bridge as B, colorspace as cs, palettes as PAL, колір_образу as PL
+import bridge as B, palettes as PAL, колір_образу as PL
+import колір_простір_перетворення as cs
 import фід_добір as Ф
 
 

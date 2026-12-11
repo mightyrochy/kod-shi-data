@@ -1,7 +1,8 @@
 """А2 (рядок 1292): картки, де код каже «образ вийшов нейтральним», а в образі є річ, яку крамниця зве кольором.
 Запуск із джерела/."""
 import json, gzip, glob, os, sys
-sys.path.insert(0, "."); import colorspace as cs, palettes as P
+sys.path.insert(0, "."); import palettes as P
+import колір_простір_перетворення as cs
 Т = sys.argv[1] if len(sys.argv) > 1 else os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 НЕЙТР = {"black", "white", "grey", "graphite", "beige", "cream", "milky", "sand", "taupe", "camel", "latte", "cocoa", "brown",
          "chocolate", "silvery", "golden", "pearly", "creamy", "ivory", "nude", "unknown", None, "multi"}

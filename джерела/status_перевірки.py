@@ -183,7 +183,8 @@ def _нема_лексиконів():
     й не шукається."""
     try:
         import os as _os, tempfile as _tf
-        import colorspace as _cs, run_outfit as _RO
+        import run_outfit as _RO
+        import колір_простір_перетворення as _cs
         import фід_розбір, фід_слот, фід_добір
     except Exception as e:
         return True, "не вдалось порахувати: %s" % e
@@ -381,7 +382,8 @@ def _тонова_вісь_без_каталогу():
     вище порогу нейтралі). Доки таких мало, «вісь нічого не змінила» — це факт
     про каталог, а не про вісь, і плутати їх не можна."""
     try:
-        import colorspace as cs, run_outfit as RO
+        import run_outfit as RO
+        import колір_простір_перетворення as cs
         import колір_образу as _КОЛІР   # Н-02-01, сесія 4
     except Exception as e:
         return True, "не вдалось порахувати: %s" % e

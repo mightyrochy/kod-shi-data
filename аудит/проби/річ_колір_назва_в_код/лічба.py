@@ -49,7 +49,7 @@ warnings.filterwarnings("ignore")
 sys.path.insert(0, str(КОДУЄ))
 sys.path.insert(0, str(КОРІНЬ / "джерела"))
 import блоки  # noqa: E402
-import colorspace as простір  # noqa: E402
+import колір_простір_перетворення as простір  # noqa: E402
 import колір_тон as КТ  # noqa: E402
 from колір_простір_перетворення import lch  # noqa: E402
 from реєстр_правил import C as РЕЄСТР  # noqa: E402
@@ -136,10 +136,10 @@ def lab_манселла(H, V, C):
 def munsell_з_lab(lab):
     """Lab D65 → H/V/C тим самим шляхом, що `блоки.свотч_у_munsell` (там вхід — hex)."""
     xyz = простір.to_xyz(lab)
-    від = простір._множ(простір._BRADFORD, простір.БІЛІ["D65"])
-    до = простір._множ(простір._BRADFORD, простір.БІЛІ["C"])
-    lms = простір._множ(простір._BRADFORD, xyz)
-    xyz = простір._множ(простір._BRADFORD_ОБЕРНЕНА, tuple(lms[i] * до[i] / від[i] for i in range(3)))
+    від = простір.множ(простір.BRADFORD, простір.БІЛІ["D65"])
+    до = простір.множ(простір.BRADFORD, простір.БІЛІ["C"])
+    lms = простір.множ(простір.BRADFORD, xyz)
+    xyz = простір.множ(простір.BRADFORD_ОБЕРНЕНА, tuple(lms[i] * до[i] / від[i] for i in range(3)))
     xyY = colour.XYZ_to_xyY(xyz)
     V = float(colour.notation.munsell.munsell_value_ASTMD1535(float(xyY[2]) * 100))
     if V < 1:

@@ -35,7 +35,7 @@
 """
 import slots as _СЛОТИ
 from реєстр_правил import ТИПОВИЙ_НАМІР
-import colorspace as cs
+import колір_простір_перетворення as cs
 import колір_тон as _КТ   # лічба кола (середина дуги) — визначення в `колір_тон`
 from колір_простір_перетворення import lab_з_lch as _lab_з_lch   # LCh → Lab — визначення в модулі перетворення
 from palettes import НАСИЧЕНІСТЬ, хрома_за_насиченістю

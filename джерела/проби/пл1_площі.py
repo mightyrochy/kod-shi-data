@@ -5,12 +5,14 @@ import sys, os, json, collections
 if len(sys.argv) < 2:   # прилад над звітом стенда, не проба без входу: без звіту — «не виміряно», а не IndexError
     sys.exit(print("НЕ ВИМІРЯНО: потрібен звіт стенда РВ-6 аргументом (ZVIT_OUT рв6_стенда.txt)"))
 ТУТ = os.path.dirname(os.path.dirname(os.path.abspath(__file__))); sys.path.insert(0, ТУТ); os.chdir(ТУТ)
-import bridge as B, геометрія_речі as КМ, fit as ПС, outfit as O, colorspace as cs, gate_площі as G, суд_знань as PL
+import bridge as B, геометрія_речі as КМ, fit as ПС, outfit as O, gate_площі as G, суд_знань as PL
+import колір_простір_перетворення as cs
+import колір_простір_риси
 with open("стенд_вх.json") as файл:
     B.виклик("запити", json.dumps(dict(json.load(файл), сценарій=G.СЦЕНАРІЇ["офіс·18°C"], випадок="пл1")))
 кат = {x["id"]: x for x in B.каталог_останнього_пакета()}
 T = ПС.тіло(168.0, dict(плечі=98., груди=92., талія=74., стегна=99.))
-F = cs.features(cs.hx("#deb295"), cs.hx("#f1dbaa"), cs.hx("#759087"))
+F = колір_простір_риси.features(cs.hx("#deb295"), cs.hx("#f1dbaa"), cs.hx("#759087"))
 ПРАВИЛА = ("K-COL-01", "K-COL-02", "K-COL-05", "K-COL-06", "K-COMP-03", "площа")
 def знахідки(o):
     if isinstance(o, dict):

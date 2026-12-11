@@ -7,7 +7,8 @@ import sys
 
 К = Path(__file__).resolve().parents[3]
 sys.path.insert(0, str(К / "джерела"))
-import colorspace
+import колір_простір_перетворення
+import колір_простір_риси
 import палітра_нейтраль
 import bridge
 
@@ -22,7 +23,7 @@ def тест(назва, ок, дані=None):
     """Зберігає результат існуючої звірки та друкує її фактичні дані."""
     результати.append(dict(назва=назва, пройдено=bool(ок), дані=дані))
     print("✓" if ок else "✗", назва, дані, flush=True)
-env = dict(sys=sys, _json=json, _insp134=inspect, _cs135=colorspace, _P135=палітра_нейтраль, _B134=bridge, тест=тест)
+env = dict(sys=sys, _json=json, _insp134=inspect, _cs135=колір_простір_перетворення, колір_простір_риси=колір_простір_риси, _P135=палітра_нейтраль, _B134=bridge, тест=тест)
 exec(compile(ast.Module(body=main.body[початок:кінець], type_ignores=[]), "розділ_свідка", "exec"), env)
 Path(__file__).with_name("розділ-повтор.json").write_text(json.dumps(результати, ensure_ascii=False, indent=2), "utf8")
 assert результати and all(р["пройдено"] for р in результати)

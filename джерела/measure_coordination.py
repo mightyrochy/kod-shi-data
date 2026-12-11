@@ -19,7 +19,9 @@
 """
 import slots as _СЛОТИ
 import os, sys, tempfile
-import colorspace as cs, outfit as O, fit as ПС
+import outfit as O, fit as ПС
+import колір_простір_перетворення as cs
+import колір_простір_риси
 import фід_розбір
 import композитор_збирання as КМ, coordination as КО, run_outfit as ПО
 
@@ -49,7 +51,7 @@ def _каталог():
 
 
 def прогін():
-    F = cs.features(cs.hx("#e0bfa4"), cs.hx("#4a3528"), cs.hx("#6b7f8f"))
+    F = колір_простір_риси.features(cs.hx("#e0bfa4"), cs.hx("#4a3528"), cs.hx("#6b7f8f"))
     тіло = ПС.тіло(167, {"плечі": 98, "груди": 90, "талія": 72, "стегна": 100,
                          "коліно": 37, "литка": 35, "зап'ястя": 15.5})
     речі = _каталог()

@@ -7,7 +7,7 @@ if os.environ.get("PIP_DIR"): sys.path.insert(0, os.environ["PIP_DIR"])
 sys.path.insert(0, os.environ.get("КОРІНЬ", str(__import__("pathlib").Path(__file__).resolve().parents[3])) + "/джерела")
 import cv2, numpy as np
 from PIL import Image
-import портрет_вимір as ПВ, міст_вхід as МВ, face_features as ОЗ, colorspace as cs
+import портрет_вимір as ПВ, міст_вхід as МВ, face_features as ОЗ
 ОБЛ = cv2.CascadeClassifier(cv2.data.haarcascades + "haarcascade_frontalface_default.xml")
 ОКО = cv2.CascadeClassifier(cv2.data.haarcascades + "haarcascade_eye.xml")
 
@@ -54,7 +54,6 @@ def вирізати(img, р, сторона=64):
     return {"дані": base64.urlsafe_b64encode(к.tobytes()).decode().rstrip("="), "ширина": к.size[0], "висота": к.size[1]}
 
 def заявлені(вим):
-    hexx = lambda к: cs.to_hex(*вим[к]["lab"]) if hasattr(cs, "to_hex") else None
     F = МВ.features({"шкіра": ["#808080"], "волосся": ["#808080"], "очі": "#808080", "портрет_вимір": вим})[0]
     кл = ОЗ.класи(F); п = F["_meta"]["вимір_портрета"]["певні"]
     return {к: (кл[к] if п[к] else "не певна") for к in кл}, ОЗ._походження(F)

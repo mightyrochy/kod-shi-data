@@ -2,7 +2,9 @@
 import json, pathlib, sys
 К = pathlib.Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(К))
-import colorspace as cs, face_features as О, міст_вхід as М
+import face_features as О, міст_вхід as М
+import колір_простір_перетворення as cs
+import колір_простір_риси
 
 
 def main():
@@ -28,7 +30,7 @@ def main():
         помилки += [шлях.stem + ": спектро"] * int(вимір["очі"]["довіра"] != 1.0)
         F["_meta"]["protocol"] = "spectro"
         помилки += [шлях.stem + ": кеш"] * int(О.ознаки(F) is запис)
-    ручний = cs.features(cs.hx("#deb295"), cs.hx("#523321"), cs.hx("#735632"))
+    ручний = колір_простір_риси.features(cs.hx("#deb295"), cs.hx("#523321"), cs.hx("#735632"))
     помилки += ["ручний ввід"] * int(О.ознаки(ручний)["очі"]["джерело"] != "її слово")
     явний = О.ознаки(ручний, "model_hex")
     помилки += ["явне джерело"] * int(явний["очі"]["довіра"] or явний["очі"]["джерело"] != "оцінка моделі")

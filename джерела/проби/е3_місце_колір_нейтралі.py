@@ -2,11 +2,13 @@
 import sys
 from unittest.mock import patch
 sys.path.insert(0, ".")
-import outfit as О, колір_нейтралі as К, colorspace as Ц, палітра_запити as П
+import outfit as О, колір_нейтралі as К, палітра_запити as П
+import колір_простір_перетворення as Ц
+import колір_простір_риси
 
 def головна():
     """Зіставляє два суди на «так / ні / невідомо» із суперечливим старим near."""
-    особа = Ц.features(Ц.hx("#deb295"), Ц.hx("#f1dbaa"), Ц.hx("#759087"))
+    особа = колір_простір_риси.features(Ц.hx("#deb295"), Ц.hx("#f1dbaa"), Ц.hx("#759087"))
     for колір, правило in (("#bfbfbf", "K-COL-06-T"), ("#ff0000", "R-COL-16")):
         for слово in ("так", "ні", None):
             річ = dict(id="шарф", слот="шарф", hex=колір, площа=0.1)

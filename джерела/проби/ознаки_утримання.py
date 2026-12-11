@@ -4,14 +4,15 @@ import sys
 from unittest.mock import patch
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 import face_features as Ф
-import colorspace as С
+import колір_простір_перетворення as С
+import колір_простір_риси
 import вибір_палітри as В
 import палітра_температура as П
 
 
 def main():
     """Звіряє контракт утримання, фізичний контроль та звірку причини без факту."""
-    F = С.features(С.hx("#aa9977"), С.hx("#aa9977"), С.hx("#5e775e"), джерело="model_hex")
+    F = колір_простір_риси.features(С.hx("#aa9977"), С.hx("#aa9977"), С.hx("#5e775e"), джерело="model_hex")
     with patch.object(Ф, "рівень_контрасту", side_effect=AssertionError("поріг оцінки")):
         for назва in ("контраст", "очі", "шкіра", "волосся", "очі_кільце"):
             о = Ф.ознака_палітри(F, назва)

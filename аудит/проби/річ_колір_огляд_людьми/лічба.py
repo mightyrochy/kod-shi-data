@@ -52,7 +52,7 @@ from pathlib import Path
 
 КОРІНЬ = Path(__file__).resolve().parents[3]
 sys.path.insert(0, str(КОРІНЬ / "джерела"))
-import colorspace as CS  # noqa: E402
+import колір_простір_перетворення as CS  # noqa: E402
 import колір_тон as КТ  # noqa: E402
 from словник_кольору import СЛОВО, СІМ_Я  # noqa: E402
 
