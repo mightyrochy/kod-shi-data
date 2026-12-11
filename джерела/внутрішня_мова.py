@@ -2787,11 +2787,8 @@ def _опис_keep_by():
                                   "item_id, kind — kind code, color — colour code)",
     "open_neckline_on_top_or_one_high_neck": "an item with an open neckline on top (a cardigan, a jacket, a "
                                              "V-neck), or keep only one high neckline",
-    "outer_length_state_chosen_for_warmth": "length and state chosen for warmth, not proportion (values: "
-                                           "weather_band — the weather band code; share — from 0 to 1, how much of "
-                                           "the voice of the proportion rules the heat takes away, 1 is all of "
-                                           "it; suppressed_rules — ids of the proportion rules that lost "
-                                           "their voice in this outfit, empty when none of them applied)",
+    "outer_length_state_chosen_for_warmth": "the outer layer’s length and how it is worn are chosen for warmth "
+                                           "(values: weather_band — the weather band code)",
     "fill_power_without_fill_weight": "fill power without fill weight is no warmth measure",
     "ask_fill_weight_or_ignore_fill_power": "ask for the weight of the filling, or do not use fill power in "
                                             "the decision at all",
@@ -2839,6 +2836,8 @@ def _опис_keep_by():
                        "the pile)",
     "smoother_pile_if_width_unwanted": "a smoother pile if the width is unwanted",
     "quilting_geometry_visible_axis": "quilting geometry is a visible axis of volume",
+    "double_breasted_outer_can_be_worn_open": "a double-breasted outer layer can be worn open without its belt "
+                                           "(values: belt — none or detachable)",
     "detachable_hood_configuration_axis": "a detachable hood is a configuration choice",
     "remove_hood_when_no_volume_needed": "remove the hood when shoulder volume is not wanted",
     "shoulder_levers_vs_her_widest": "the outer layer's levers at the shoulders against the place where she "
