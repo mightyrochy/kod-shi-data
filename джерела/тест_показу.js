@@ -2747,44 +2747,45 @@ async function тестМоїхОбразівП(){
     }
     тест("кожен інструмент переліку `conversation_tools.ІНСТРУМЕНТИ` має виконавця в `інструментомП`",
          перелік.length > 0 && !безВиконавця.length, безВиконавця);
-    /* КУПІВЛЯ (#4689): дві однойменні речі каталогу — кожна зі своїм ід і видимим місцем «Варіант N» від кнопки до
-       перекладача; річ без кадру лишається в переліку під своїм номером зі штатним силуетом; ід їй не малюється */
+    /* Дві однойменні речі каталогу — кожна з оцінкою стилістки під своїм номером; річ без кадру лишається з силуетом. */
     const ідК = ["ж-тест-1@fixture.invalid", "ж-тест-2@fixture.invalid"];
-    const заяваК = (code, values, item_ids) => ({code, values: values || {}, item_ids: item_ids || []});
-    const пошукК = {варіанти: ідК.map((ід, н) => ({ід, назва: "Куртка джинсова жіноча", url: "https://fixture.invalid/" + (н + 1),
-                      ціна: 1000, фото: н ? ["https://fixture.invalid/кадр.jpg"] : [], slot: "outerwear", item_type: "jacket",
-                      вердикт: {повідомлення: {kind: "her_item_verdict",
-                                             statements: [заяваК(н ? "hem_on_her_body" : "hem_not_judged",
-                                                                 н ? {level: "стегно"} : {missing: "garment_length"})]}}})),
-                    повідомлення: {kind: "catalogue_search", statements: [заяваК("catalogue_variants_found", {count: 2}),
-                                                                           заяваК("buy_order_tie", {}, ідК)]}};
+    const назваК = "Куртка джинсова жіноча";
+    const пошукК = {варіанти: ідК.map((ід, н) => ({ід, номер: н + 1, назва: назваК,
+      url: "https://fixture.invalid/" + (н + 1), ціна: 1000, фото: н ? ["https://fixture.invalid/кадр.jpg"] : []})),
+      покупка: {items: [{id: 1, name: назваК, missing: [{input: "garment_length"}]},
+                        {id: 2, name: назваК, findings: [{code: "hem_on_her_body", values: {level: "hip"}}]}],
+                search: {result: "catalogue_variants_found", count: 2}}};
     const містК = w._міст;
-    w._міст = async (ім, д) => ім === "пошук_речі" ? JSON.parse(JSON.stringify(пошукК)) : містК(ім, д);
-    const модельК = w._модель;
-    /* Речення про однойменні варіанти називає обидві речі (видиме місце — їхній catalogue_position) і обидва вердикти */
-    const купівляК = п => Object.values(фактиМежі(п) || {}).some(х => х.state === "catalogue_variants_found");
-    w._модель = async п => {
-      if (!купівляК(п)) return модельК(п);
-      промпти.push(п);
-      const ф = фактиМежі(п), н = с => Object.keys(ф).filter(к => ф[к].state === с);
-      return відповідьМежі(ф, [{about: Object.fromEntries([...н("item"), ...н("hem_on_her_body"), ...н("hem_not_judged")]
-                                                             .map(к => [к, ф[к].state])),
-                               says: "Варіант 2 — довжину на тобі пораховано, варіант 1 — ні."}]);
+    w._міст = async (ім, д) => {
+      if (ім === "пошук_речі") return JSON.parse(JSON.stringify(пошукК));
+      if (ім === "стилістка") return обєктПітона('import sys, міст_стилістка as М; print(М.стилістка(sys.argv[1]))', д);
+      return містК(ім, д);
     };
+    const модельК = w.eval("модельЗадачіП");
+    const порадиК = ["Щоб порадити посадку, потрібна довжина виробу.", "Край закінчиться на стегні."];
+    let промптК = "";
+    w._покупка = async (п, _, __, ___, зг) => {
+      промптК = п;
+      зг.кадри = {надіслано: 0, дійшло: 0};
+      return [{type: "text", text: JSON.stringify({answer: "Знайшла дві куртки.",
+        items: [{id: 2, text: порадиК[1]}, {id: 1, text: порадиК[0]}]})}];
+    };
+    w.eval("модельЗадачіП = (...а) => window._покупка(...а)");
     промпти.length = 0;
     відповіді.push(хідІ("find_item", {item_type: "jacket"}));
     $("чат-поле").value = "знайди мені джинсову куртку";
     await w.eval("слатиЧатП()");
-    w._міст = містК; w._модель = модельК;
+    w._міст = містК;
+    w._модельЗадачіДоКупівлі = модельК;
+    w.eval("модельЗадачіП = window._модельЗадачіДоКупівлі");
     const рК = останні(), бК = бульбашки()[бульбашки().length - 1];
     const рядкиК = бК ? [...бК.querySelectorAll(".змінна-пара")] : [];
-    const промптК = промпти.find(купівляК) || "";
-    const річК = Object.values(фактиМежі(промптК) || {}).filter(х => х.state === "item");
-    тест("find_item: кожен знайдений варіант іде до перекладача під номером зі своїм видимим місцем, у порядку переліку; "
-         + "ід крамниці в тіло запиту не доходить",
-         JSON.stringify((((рК.інструмент || {}).catalogue_search || {}).variants || []).map(в => [в.item_id, в.catalogue_position]))
+    const річК = промптК ? JSON.parse(промптК).items : [];
+    тест("find_item: кожен знайдений варіант іде до стилістки під своїм номером, у порядку переліку; ід крамниці в запиті немає",
+         JSON.stringify(((рК.інструмент || {}).варіанти || []).map(в => [в.id, в.номер]))
            === JSON.stringify([[ідК[0], 1], [ідК[1], 2]])
-         && JSON.stringify(річК.map(х => х.catalogue_position)) === JSON.stringify([1, 2])
+         && JSON.stringify(річК.map(х => х.id)) === JSON.stringify([1, 2])
+         && w.eval("задачаПромптаП")(JSON.parse(промптК)) === "PURCHASE_ANSWER"
          && !/@fixture|fixture\.invalid/.test(промптК),
          [рК.інструмент, промптК.slice(-600)]);
     тест("find_item: однойменні рядки підписано «Варіант 1/2»; річ без кадру лишилась під своїм номером із силуетом; ід не видно",
@@ -2792,8 +2793,9 @@ async function тестМоїхОбразівП(){
          && рядкиК.map(р => (р.querySelector(".н .під") || {}).textContent).join("|") === "Варіант 1|Варіант 2"
          && !!рядкиК[0].querySelector("i.арка") && !рядкиК[0].querySelector("img")
          && !/@fixture/.test(бК.textContent), бК && бК.innerHTML.slice(0, 600));
-    тест("find_item: речення перекладача з видимим місцем однойменного товару доходить до неї",
-         !!бК && /Варіант 2 — довжину на тобі пораховано/.test(бК.textContent), бК && бК.textContent);
+    тест("find_item: оцінки повернулися в іншому порядку й лягли до своїх однойменних товарів",
+         рядкиК.map(р => р.querySelector(".змп-підпис")?.textContent).join("|") === порадиК.join("|"),
+         бК && бК.textContent);
     тест("без винятків", помилки.length === 0, помилки);
   }
 

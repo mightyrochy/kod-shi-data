@@ -1158,7 +1158,7 @@ class КомплектЧастинами(unittest.TestCase):
 class ВзуттяЗапису(unittest.TestCase):
     def test_у_мороз_взуття_закриває_лише_тепле_за_записом(self):
         """У мороз взуття дня закриває пара з теплом у записі: утеплення, а без нього — сезон крамниці (п.23 паспорта;
-        вісь K-WEA-07 `під_день`). Тепла пара цієї фікстури має гладку підошву, тож у мороз її знімає K-WEA-06, і пул
+        вісь K-WEA-04 `під_день`). Тепла пара цієї фікстури має гладку підошву, тож у мороз її знімає K-WEA-06, і пул
         називає взуття потрібним видом (`needed`), а не обов'язковим."""
         from pathlib import Path
 
@@ -1174,7 +1174,7 @@ class ВзуттяЗапису(unittest.TestCase):
         for смуга in ("frost", "deep_frost"):
             with self.subTest(смуга=смуга):
                 день = Ситуація(1, {"смуга_погоди": Факт(смуга, "її_слова", "мороз")})
-                тепло = {р["id"]: _вісь(читати(р), день, "K-WEA-07") for р in каталог}
+                тепло = {р["id"]: _вісь(читати(р), день, "K-WEA-04") for р in каталог}
                 self.assertEqual(тепло, {"ж-08779@favoriteshoes.com.ua": ("не", "shoes_not_warm"),
                                          "ж-10181@kasandra.ua": ("не", "shoes_not_warm"),
                                          "ж-09208@favoriteshoes.com.ua": ("так", None)})
@@ -1227,7 +1227,7 @@ class ВзуттяЗапису(unittest.TestCase):
         каталог = [_запис(ід, "взуття", тип=тип, фото=["https://example.org/boots.jpg"], мітки_речі=вхід["речі"][ід])
                    for ід, тип in вхід["типи"].items()]
         мороз = Ситуація(1, {"смуга_погоди": Факт("frost", "її_слова", "мороз")})
-        self.assertEqual({р["id"]: _вісь(читати(р), мороз, "K-WEA-07") for р in каталог},
+        self.assertEqual({р["id"]: _вісь(читати(р), мороз, "K-WEA-04") for р in каталог},
                          {"ж53-e544f8a5e20fa01d0a7a@emmeliedelage.com": ("не", "shoes_not_warm"),
                           "ж53-b97693af7aecc9eb430b@favoriteshoes.com.ua": ("не", "shoes_not_warm"),
                           "ж-09868@emmeliedelage.com": ("так", None)})
@@ -1298,7 +1298,7 @@ class ВзуттяЗапису(unittest.TestCase):
         замша без захисту — «у мокру погоду з умовою» (`аудит/ПРОДУКТ.md`, п.17) — лишається, умову ставить суд.
         Мокрий сніг із сіллю — сильна непогода (`сценарій.сильна_непогода`): замша відпадає, хіба що її запис збігся з
         її бажанням. Гладку підошву мороз знімає й без снігу (K-WEA-06, протектор запису); лофери в мороз не гріють
-        (K-WEA-07, утеплення запису)."""
+        (K-WEA-04, утеплення запису)."""
         from pathlib import Path
 
         from ядро import пул
@@ -1313,13 +1313,13 @@ class ВзуттяЗапису(unittest.TestCase):
                   "ж-09208@favoriteshoes.com.ua": "smooth_sole_on_ice"}
         мокрі = {"ж-09826@cultboutique.com.ua": "not_protected_from_wet"}
         очікуване = {
-            ("none", False): (["ж-08939@vittorossi.ua", "ж-09876@emmeliedelage.com"],
+            ("none", False): (["ж-08732@vittorossi.ua", "ж-09876@emmeliedelage.com"],
                              гладкі | {"ж-09826@cultboutique.com.ua": "smooth_sole_on_ice"}),
-            ("snow", False): (["ж-08939@vittorossi.ua", "ж-09876@emmeliedelage.com"], гладкі | мокрі),
+            ("snow", False): (["ж-08732@vittorossi.ua", "ж-09876@emmeliedelage.com"], гладкі | мокрі),
             ("sleet", False): (["ж-09876@emmeliedelage.com"],
                               гладкі | мокрі | {"ж-08704@emmeliedelage.com": "pile_on_wet_road",
-                                                "ж-08939@vittorossi.ua": "pile_on_wet_road"}),
-            ("sleet", True): (["ж-08939@vittorossi.ua", "ж-09876@emmeliedelage.com"], гладкі | мокрі),
+                                                "ж-08732@vittorossi.ua": "pile_on_wet_road"}),
+            ("sleet", True): (["ж-08732@vittorossi.ua", "ж-09876@emmeliedelage.com"], гладкі | мокрі),
         }
         # бажання — частковий запис «хочу замшеві»: замша, яку вона сама просить, лишається й у сильну непогоду
         замша = {"бажання": Факт(({"surface": ("short_pile",)},), "її_слова", "хочу замшеві")}
@@ -1335,7 +1335,7 @@ class ВзуттяЗапису(unittest.TestCase):
         """K-WEA-05 у суді — тим самим вироком осі, яким добір: уггі з ворсом без захисту в мороз зі снігом (сіль на
         дорозі) під день з умовою (`аудит/ПРОДУКТ.md`, п.17) — заява `pile_on_wet_road` без гейту з порадою просочити
         заздалегідь (`waterproof_before_wet_day`, складу не міняє); у мокрий сніг із сіллю (сильна непогода) — гейт, а
-        коли вона сама просила замшу — знову умова, а бажання лише про вид («хочу мокасини») — гейт. ДО: суд казав
+        коли вона сама просила замшу — знову умова, а бажання лише про вид («хочу такі») — гейт. ДО: суд казав
         про ворс лише гейт, а умови — ніде (з #5508 знахідку старого рушія K-WEA-05 суд не бере)."""
         from dataclasses import replace
         from pathlib import Path
@@ -1346,7 +1346,7 @@ class ВзуттяЗапису(unittest.TestCase):
 
         шлях = Path(__file__).with_name("фікстури") / "волога_взуття_мороз.json"
         вхід = json.loads(шлях.read_text(encoding="utf-8"))
-        уггі = "ж-08939@vittorossi.ua"
+        уггі = "ж-08732@vittorossi.ua"
         каталог = [_запис("plain", "сукня", тип="сукня", фото=["https://example.org/dress.jpg"]),
                    _запис(уггі, "взуття", тип=вхід["типи"][уггі], фото=["https://example.org/boots.jpg"],
                           мітки_речі=вхід["речі"][уггі])]
@@ -1355,7 +1355,7 @@ class ВзуттяЗапису(unittest.TestCase):
         образ, = розбір.прочитати(_збір(кандидати, "plain", уггі), "складання", кандидати)
         умова = [("pile_on_wet_road", None, "waterproof_before_wet_day")]
         замша = {"бажання": Факт(({"surface": ("short_pile",)},), "її_слова", "хочу замшеві")}
-        # «хочу мокасини» — бажання про вид, не про замшу: у сильну непогоду ворс лишається гейтом (рецензія Codex)
+        # «хочу такі» — бажання про вид, не про замшу: у сильну непогоду ворс лишається гейтом (рецензія Codex)
         вид = {"бажання": Факт(({"kind": (вхід["речі"][уггі]["код"]["kind"],)},), "її_слова", "хочу такі")}
         гейт = [("pile_on_wet_road", "гейт", None)]
         for опади, бажання, очікувано in (("snow", {}, умова), ("sleet", {}, гейт), ("sleet", замша, умова),
@@ -1388,7 +1388,7 @@ class ВзуттяЗапису(unittest.TestCase):
         from ядро.тести.тест_н2 import _запис, _збір
 
         вхід = json.loads((Path(__file__).with_name("фікстури") / "волога_взуття_мороз.json").read_text(encoding="utf-8"))
-        уггі = "ж-08939@vittorossi.ua"
+        уггі = "ж-08732@vittorossi.ua"
         поля = {"смуга_погоди": Факт("cool", "її_слова", "прохолодно"), "опади": Факт("rain", "її_слова", "дощ")}
         for код_пальта, про_пальто in (({"surface": "short_pile"}, ("K-OUT-45", "pile_on_wet_road")),
                                        ({}, ("K-WEA-01", "material_in_rain"))):
@@ -1701,9 +1701,9 @@ class ЇЇРічЗакриваєМісця(unittest.TestCase):
         self.assertEqual({р["ід"]: (р["межа"], р["причина"]) for р in з_нею.відкинуто},
                          {ід: ("її_річ", "her_item_in_slot") for ід in закриті})
         self.assertFalse({"верх", "сукня"} & set(з_нею.слоти))
-        self.assertFalse({н["слот"] for н in з_нею.нема_в_каталозі} & {"верх", "сукня"})
+        self.assertFalse({н["слот"] for н in з_нею.нестача} & {"верх", "сукня"})
         # Місце комплекту відкрите, але єдиний комплект каталогу без складу — нестача з її річчю за причину.
-        self.assertEqual([(н["є"], н["причина"]) for н in з_нею.нема_в_каталозі if н["слот"] == "комплект"],
+        self.assertEqual([(н["є"], н["причина"]) for н in з_нею.нестача if н["слот"] == "комплект"],
                          [(0, {"her_item_in_slot": 1})])
         self.assertEqual({слот: з_нею.слід[слот]["знято"] for слот in закриті.values()},
                          {слот: {"її_річ": 1} for слот in закриті.values()})
@@ -1775,3 +1775,41 @@ class ВидЗаписуВОписі(unittest.TestCase):
         self.assertEqual(запит._річ_для_опису(сукня({"kind": "dress"}))["type"], "dress")
         self.assertEqual(запит._річ_для_опису(сукня({"kind": {"uncertain": ["dress", "set"]}}))["type"], "suit")
         self.assertEqual(запит._річ_для_опису(сукня({"lining": "none"}))["type"], "suit")
+
+
+class ЧитанняПолівОкремо(unittest.TestCase):
+    """Перечитання виду речі каталогу (наряд #5787): відповідь — лише названі поля, означення — те саме, що в записі."""
+
+    def test_підказка_називає_лише_запрошені_поля_і_їхні_картки(self):
+        т = запис.підказка_полів(("kind",))
+        self.assertIn('{"code": {"kind": <value>}}', т)
+        self.assertIn("### kind", т)
+        self.assertNotIn("### dressiness", т)
+        self.assertNotIn("### heel_cm", т)
+        self.assertNotIn("Use the listed steps", т)
+
+    def test_означення_виду_каже_що_вид_це_товар_а_не_те_на_чому_він_на_фото(self):
+        о = запис.ВИЗНАЧЕННЯ["поля"]["kind"]["означення"]
+        self.assertIn("what the listing sells", о)
+        self.assertIn("is still that accessory", о)
+
+    def test_картки_брошки_і_заколки_для_волосся_знають_бант_на_шпильці_й_затиску(self):
+        межі = запис.ВИЗНАЧЕННЯ["поля"]["kind"]["значення"]["за_місцем"]
+        self.assertIn("bow on a pin is a brooch", межі["брошка"]["межі"]["brooch"])
+        self.assertIn("a hair bow on a barrette or clip is a hair_clip", межі["волосся"]["межі"]["hair_clip"])
+        self.assertIn("is not a headband", межі["головний_убір"]["межі"]["headband"])
+
+    def test_прочитати_поля_дає_лише_названі_поля(self):
+        бачили = {}
+
+        def модель(система, повідомлення, фото):
+            бачили["повідомлення"] = повідомлення
+            return json.dumps({"code": {"kind": "hair_clip", "colour": "unknown"}}, ensure_ascii=False)
+
+        знач, _ = запис.прочитати_поля(("kind",), "Бант на заколці", [b"x", b"y"], модель)
+        self.assertEqual(знач, {"kind": "hair_clip"})
+        self.assertIn("2 photo(s)", бачили["повідомлення"])
+
+    def test_частина_комплекту_читається_як_звичайна_річ(self):
+        п = запис.повідомлення_полів(("kind",), "Костюм", 3, None, ("jacket", 1, 2))
+        self.assertIn('Read only part 1 of 2, a "jacket"', п)

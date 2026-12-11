@@ -144,7 +144,7 @@ def зібрати(образ, вирок, опис, пул, фото_були, 
     if без_фото and not фото_були and not збій_опису:
         невідоме.append({"код": "description_written_without_photos"} if без_фото == "not_delivered"
                         else {"код": "description_photos_left_out", "причина": без_фото})
-    for пункт in пул.нема_в_каталозі:
+    for пункт in пул.нестача:
         невідоме.append({"код": "catalogue_slot_shortage", "слот": пункт["слот"], "є": пункт["є"]})
     заяви = []
     for з in вирок.заяви:
