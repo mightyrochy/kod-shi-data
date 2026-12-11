@@ -1,0 +1,44 @@
+── ПРОМПТ (2662 симв.) ──
+{"task": {"role": "You read the description of an outfit and list its items as data.", "rules": ["One object per item — garment, shoes, bag, accessory, jewelry — in the order of the description, with its words and hex.", "One item carries one thing — of two alternatives list the first; a note in brackets is not an item.", "Slot \"accessory\" is for an item no other slot fits.", "\"is_outfit\" says whether the description is an outfit: no — when in place of items it has a refusal, a question or a note."], "limits": ["Rely only on the input: do not invent what it does not contain.", "The answer is one JSON object following \"answer_schema\", without explanations and without ```."], "language": "English", "answer": "ITEM_LIST", "answer_schema": {"is_outfit": "yes|no", "items": [{"name": "<what the item is>", "details": "<its cut, length and fabric>", "slot": "top|bottom|dress|set|outerwear|shoes|bag|scarf|headwear|belt|tights|socks|jewelry|earrings|collar_necklace|necklace|brooch|bracelet|ring|glasses|gloves|watch|swimwear|underwear|accessory", "color_hex": "<#rrggbb or null>", "worn": "<true, or false when the description says the outfit goes without it>"}]}, "input": ["\"description\" — the outfit description"]}, "description": "Midi-length wool coat, structured fit with a dropped shoulder seam and straight silhouette, charcoal gray (#3e4448), heavy tweed weave.\nHigh-neck fitted turtleneck sweater, slim cut through the torso ending at the hip bone, cream beige (#f5f1e6), soft fine-gauge merino wool.\nStraight-leg wide trousers, relaxed thigh with a tapered ankle opening, stone gray (#8c928a), structured cotton-blend twill.\nChunky leather combat boot, mid-ankle height with a slight platform sole and rounded toe, dark taupe brown (#5e584f), full-grain suede.\nGold-tone hoop earrings, medium gauge with a brushed finish to catch diffused winter light, polished metal, mixed brass and recycled gold.\nThis outfit works because the structured wool coat and wide-leg trousers create an elongating vertical line that balances her 168cm height without relying on tight fit-and-flare labels. The neutral cream and stone palette harmonizes beautifully with her warm undertones, bringing out the richness of her hazel skin (#b48e77) and emerald eyes (#4a6b4b). By choosing a high neck and relaxed shoulders, the look subtly draws attention upward to the face rather than emphasizing specific body zones, perfect for a casual acquaintance walk in winter. The chunky boot grounds the entire ensemble with warmth and texture, ensuring comfort during the long stroll while maintaining a polished, sophisticated formality level between 3 and 4."}
+
+── ВІДПОВІДЬ (1190 симв., 5.1 с, HTTP 200) ──
+{
+  "is_outfit": "yes",
+  "items": [
+    {
+      "name": "wool coat",
+      "details": "midi-length structured fit with dropped shoulder seam and straight silhouette in heavy tweed weave",
+      "slot": "outerwear",
+      "color_hex": "#3e4448",
+      "worn": true
+    },
+    {
+      "name": "turtleneck sweater",
+      "details": "high-neck fitted slim cut through the torso ending at the hip bone made of soft fine-gauge merino wool",
+      "slot": "top",
+      "color_hex": "#f5f1e6",
+      "worn": true
+    },
+    {
+      "name": "trousers",
+      "details": "straight-leg wide cut with relaxed thigh and tapered ankle opening in structured cotton-blend twill",
+      "slot": "bottom",
+      "color_hex": "#8c928a",
+      "worn": true
+    },
+    {
+      "name": "combat boot",
+      "details": "chunky mid-ankle height with slight platform sole and rounded toe in full-grain suede",
+      "slot": "shoes",
+      "color_hex": "#5e584f",
+      "worn": true
+    },
+    {
+      "name": "hoop earrings",
+      "details": "medium gauge with brushed finish made of polished metal mixed brass and recycled gold",
+      "slot": "earrings",
+      "color_hex": null,
+      "worn": true
+    }
+  ]
+}

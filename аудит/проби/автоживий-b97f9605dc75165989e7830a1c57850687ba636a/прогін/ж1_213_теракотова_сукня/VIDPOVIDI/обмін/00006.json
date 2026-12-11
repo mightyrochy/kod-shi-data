@@ -1,0 +1,28 @@
+{
+ "версія": 1,
+ "запит": {
+  "model": "qwen/qwen3.5-9b",
+  "max_tokens": 4000,
+  "messages": [
+   {
+    "role": "user",
+    "content": [
+     {
+      "type": "text",
+      "text": "{\"task\": {\"role\": \"You are a personal stylist. Put together one outfit for her case.\", \"rules\": [\"Items one per line, garments first, then shoes and accessories: what it is, cut, length, color with its hex code, fabric.\", \"An outer layer only when the weather needs it; in the warm or hot band there is none.\", \"Last, why this outfit works, in 3–4 sentences.\"], \"limits\": [\"Do not name lightness numbers, body measurements or height in numbers, or body-type labels, and do not say you had limits.\", \"The answer is plain text laid out as the rules say, not JSON.\"], \"language\": \"English\", \"answer\": \"OUTFIT_TEXT\", \"input\": [\"\\\"case\\\" — her case: the occasion, where and when, the weather, the dress code, her wishes and refusals — as codes, her own words as quotes; do not take an item that goes against her refusals or her words\", \"\\\"goal_zones\\\" — the body zones she wants to draw the eye away from, with any goal; keep these zones quiet; the rest of the look follows goal\"]}, \"case\": {\"goal\": \"unknown\", \"goal_priorities\": \"unknown\", \"goal_zones\": \"unknown\", \"intent\": [], \"wishes\": \"unknown\", \"refusals\": \"unknown\", \"jewelry\": \"unknown\", \"makeup\": \"unknown\", \"palette_scheme\": \"unknown\", \"named_items\": [], \"day\": {\"occasion\": {\"value\": \"walk\", \"source\": \"вивела\"}, \"role\": {\"value\": \"acquaintance\", \"source\": \"вивела\"}, \"month\": \"unknown\", \"weekday\": \"unknown\", \"weather_band\": \"unknown\", \"wind_band\": \"unknown\", \"precipitation\": \"unknown\", \"formality\": {\"value\": [3, 4], \"source\": \"вивела\"}, \"movement\": {\"value\": \"walk\", \"source\": \"вивела\"}, \"walk_min\": \"unknown\", \"surface\": \"unknown\", \"duration_hours\": \"unknown\", \"season\": {\"value\": \"winter\", \"source\": \"дата\"}, \"formality_range\": {\"value\": [3, 4], \"source\": \"код\", \"from\": [\"formality\"]}, \"light\": \"unknown\", \"salt\": \"unknown\", \"dress_code\": \"unknown\", \"stages\": [], \"unknown\": [\"month\", \"weekday\", \"weather_band\", \"wind_band\", \"precipitation\", \"walk_min\", \"surface\", \"duration_hours\", \"light\", \"salt\", \"dress_code\"]}}}"
+     }
+    ]
+   }
+  ],
+  "temperature": 1
+ },
+ "відповідь": {
+  "status": 200,
+  "contentType": "application/json",
+  "headers": {
+   "x-model": "qwen/qwen3.5-9b"
+  },
+  "body": "{\"content\":[{\"type\":\"text\",\"text\":\"Charcoal wool coat, structured long-line silhouette falling to mid-calf, #36454F, heavy felted wool.\\nSlim-fit black midi skirt, A-line cut starting at the natural waist and flaring gently to the knee, #000000, soft stretch twill.\\nOversized white blouse, relaxed boxy cut with a dropped shoulder seam, #FFFFFF, breathable cotton-poplin blend.\\nBlack leather ankle boot, low block heel for comfort during walking, #1A1A1A, full-grain leather.\\nSimple silver hoop earrings and a thin gold necklace to add subtle shine without distraction.\\n\\nThis outfit works perfectly for a winter walk while meeting the smart-casual dress code between levels 3 and 4. The structured outer layer provides necessary warmth against the cold season without looking bulky, allowing for easy movement on any surface. The high-contrast pairing of the dark skirt and coat with the bright white blouse draws attention to the upper body and face, creating a polished acquaintance-appropriate look that feels effortless yet intentional.\"}],\"usage\":{\"input_tokens\":562,\"output_tokens\":222},\"stop_reason\":\"end_turn\"}",
+  "секунд": 2.827
+ }
+}

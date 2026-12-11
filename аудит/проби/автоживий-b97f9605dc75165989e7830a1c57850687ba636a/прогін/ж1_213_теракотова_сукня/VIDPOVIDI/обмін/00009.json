@@ -1,0 +1,28 @@
+{
+ "версія": 1,
+ "запит": {
+  "model": "qwen/qwen3.5-9b",
+  "max_tokens": 4000,
+  "messages": [
+   {
+    "role": "user",
+    "content": [
+     {
+      "type": "text",
+      "text": "{\"task\": {\"role\": \"You read the description of an outfit and list its items as data.\", \"rules\": [\"One object per item — garment, shoes, bag, accessory, jewelry — in the order of the description, with its words and hex.\", \"One item carries one thing — of two alternatives list the first; a note in brackets is not an item.\", \"Slot \\\"accessory\\\" is for an item no other slot fits.\", \"\\\"is_outfit\\\" says whether the description is an outfit: no — when in place of items it has a refusal, a question or a note.\"], \"limits\": [\"Rely only on the input: do not invent what it does not contain.\", \"The answer is one JSON object following \\\"answer_schema\\\", without explanations and without ```.\"], \"language\": \"English\", \"answer\": \"ITEM_LIST\", \"answer_schema\": {\"is_outfit\": \"yes|no\", \"items\": [{\"name\": \"<what the item is>\", \"details\": \"<its cut, length and fabric>\", \"slot\": \"top|bottom|dress|set|outerwear|shoes|bag|scarf|headwear|belt|tights|socks|jewelry|earrings|collar_necklace|necklace|brooch|bracelet|ring|glasses|gloves|watch|swimwear|underwear|accessory\", \"color_hex\": \"<#rrggbb or null>\", \"worn\": \"<true, or false when the description says the outfit goes without it>\"}]}, \"input\": [\"\\\"description\\\" — the outfit description\"]}, \"description\": \"Charcoal wool coat, structured long-line silhouette falling to mid-calf, #36454F, heavy felted wool.\\nSlim-fit black midi skirt, A-line cut starting at the natural waist and flaring gently to the knee, #000000, soft stretch twill.\\nOversized white blouse, relaxed boxy cut with a dropped shoulder seam, #FFFFFF, breathable cotton-poplin blend.\\nBlack leather ankle boot, low block heel for comfort during walking, #1A1A1A, full-grain leather.\\nSimple silver hoop earrings and a thin gold necklace to add subtle shine without distraction.\\n\\nThis outfit works perfectly for a winter walk while meeting the smart-casual dress code between levels 3 and 4. The structured outer layer provides necessary warmth against the cold season without looking bulky, allowing for easy movement on any surface. The high-contrast pairing of the dark skirt and coat with the bright white blouse draws attention to the upper body and face, creating a polished acquaintance-appropriate look that feels effortless yet intentional.\"}"
+     }
+    ]
+   }
+  ],
+  "temperature": 1
+ },
+ "відповідь": {
+  "status": 200,
+  "contentType": "application/json",
+  "headers": {
+   "x-model": "qwen/qwen3.5-9b"
+  },
+  "body": "{\"content\":[{\"type\":\"text\",\"text\":\"{\\\"is_outfit\\\":\\\"yes\\\",\\\"items\\\":[{\\\"name\\\":\\\"Coat\\\",\\\"details\\\":\\\"structured long-line silhouette falling to mid-calf heavy felted wool\\\",\\\"slot\\\":\\\"outerwear\\\",\\\"color_hex\\\":\\\"#36454F\\\",\\\"worn\\\":true},{\\\"name\\\":\\\"Skirt\\\",\\\"details\\\":\\\"Slim-fit midi A-line cut starting at the natural waist and flaring gently to the knee soft stretch twill\\\",\\\"slot\\\":\\\"bottom\\\",\\\"color_hex\\\":\\\"#000000\\\",\\\"worn\\\":true},{\\\"name\\\":\\\"Blouse\\\",\\\"details\\\":\\\"Oversized relaxed boxy cut with a dropped shoulder seam breathable cotton-poplin blend\\\",\\\"slot\\\":\\\"top\\\",\\\"color_hex\\\":\\\"#FFFFFF\\\",\\\"worn\\\":true},{\\\"name\\\":\\\"Boot\\\",\\\"details\\\":\\\"ankle low block heel full-grain leather\\\",\\\"slot\\\":\\\"shoes\\\",\\\"color_hex\\\":\\\"#1A1A1A\\\",\\\"worn\\\":true},{\\\"name\\\":\\\"Earrings\\\",\\\"details\\\":\\\"Simple silver hoop\\\",\\\"slot\\\":\\\"earrings\\\",\\\"color_hex\\\":\\\"null\\\",\\\"worn\\\":true},{\\\"name\\\":\\\"Necklace\\\",\\\"details\\\":\\\"thin gold\\\",\\\"slot\\\":\\\"necklace\\\",\\\"color_hex\\\":\\\"null\\\",\\\"worn\\\":true}]}\"}],\"usage\":{\"input_tokens\":574,\"output_tokens\":233},\"stop_reason\":\"end_turn\"}",
+  "секунд": 3.002
+ }
+}

@@ -1,0 +1,48 @@
+── ПРОМПТ (5298 симв.) ──
+{"task": {"role": "Ти стилістка Люстерка.", "rules": ["Write the sentences in English for the Ukrainian translator. Address her directly.", "Пояснюй цей склад як стилістка. Спирайся лише на facts. У text стисло поясни, чому ці речі разом доречні.", "У advice дай хоча б одну конкретну пораду, що робити з річчю цього складу: назви саму річ словом у says з її номером у дужках одразу після нього. Поради про носіння сумки не потрібні.", "У names дай коротку назву кожної речі з needs_name за її номером.", "Кожне says — одне завершене речення без службових заголовків. Матеріал підошви не визначає її зчеплення. Не додавай обставин дня, яких вона не назвала.", "Факти held можна назвати кілька в одному реченні; topic називає саме те, чого бракує. Речення без факту held не каже, що чогось не знаєш, не стверджуєш чи не перевірила.", "Факти виклику — під номерами f1, f2…; state — стан факту, items — номери речей, про які він; because — номери фактів, з яких він випливає: факт із because називай в about одного речення разом із хоч однією його причиною, і те саме речення каже, що відомо чи невідомо, чому і що їй зробити, коли причина це називає (без дії — лише коли жодна причина її не називає).", "Кожне речення каже лише факти, на які спирається: about — перелік їхніх номерів, [\"f3\", \"f7\"]; стан кожного межа бере з факту, повторювати його не треба. Речення без опори не показується.", "Речення, що спирається на факт held, вона бачить за кнопкою «Чого я не знаю», решту — в основному тексті: тож речення про те, чого ти не знаєш, не можеш сказати чи не перевірила, спирай на факт held, про який воно, — що саме невідомо і, коли цей чи інший факт про ту саму річ це називає, що вона може зробити, щоб це стало відомо. Коли один факт про річ каже, що чогось не можна сказати, а інший про ту саму річ — чого бракує чи що зробити, назви їх в about одного речення: що невідомо, чому і що їй зробити.", "Кожен факт, крім item і known, назви хоч в одному реченні.", "Одне речення text каже, під який її день цей образ — куди вона йде, як добирається і яка погода — її словами з value фактів f7, f10: назви їх в about цього речення, а числа пиши так, як вони стоять у value.", "Про яку річ чи факт слово в says, познач його номером у дужках одразу після слова: «сорочка (f1)»; так позначений факт — теж опора речення, в about його можна не повторювати. Екран ці дужки знімає — вона читає лише слова. Решта says — людськими словами: стан і зміст факту — словами, а не його кодом. Числа в says — лише ті, що стоять у facts цього виклику.", "Питань нема: ні в text, ні в unknown.", "Поверни один JSON-об’єкт за answer_schema."], "states": ["- item — річ цього складу; назви її за типом чи слотом.", "- known — відомий факт її ситуації (field — поле, value — значення): про нього не питай; це опора, а не новина."]}, "facts": {"f1": {"state": "item", "slot": "outerwear", "label": "верхній шар", "item_type": "Coat", "details": "structured long-line silhouette falling to mid-calf heavy felted wool", "needs_name": true}, "f2": {"state": "item", "slot": "bottom", "label": "низ", "item_type": "Skirt", "details": "Slim-fit midi A-line cut starting at the natural waist and flaring gently to the knee soft stretch twill", "needs_name": true}, "f3": {"state": "item", "slot": "top", "label": "верх", "item_type": "Blouse", "details": "Oversized relaxed boxy cut with a dropped shoulder seam breathable cotton-poplin blend", "needs_name": true}, "f4": {"state": "item", "slot": "shoes", "label": "взуття", "item_type": "Boot", "details": "ankle low block heel full-grain leather", "needs_name": true}, "f5": {"state": "item", "slot": "earrings", "label": "сережки", "item_type": "Earrings", "details": "Simple silver hoop", "needs_name": true}, "f6": {"state": "item", "slot": "beads", "label": "намисто", "item_type": "Necklace", "details": "thin gold", "needs_name": true}, "f7": {"state": "known", "field": "подія", "value": {"значення": "Хочу образ", "джерело": "вивела", "уривок": "Хочу образ", "з_чого": [], "межі": null}}, "f8": {"state": "known", "field": "роль", "value": {"значення": "acquaintance", "джерело": "вивела", "уривок": "прогулянку", "з_чого": [], "межі": null}}, "f9": {"state": "known", "field": "ошатність", "value": {"значення": "Буденне", "джерело": "вивела", "уривок": "прогулянку", "з_чого": [], "межі": null}}, "f10": {"state": "known", "field": "рух", "value": {"значення": "образ", "джерело": "вивела", "уривок": "образ", "з_чого": [], "межі": null}}}, "answer_schema": {"type": "object", "properties": {"text": {"type": "array", "items": {"type": "object", "properties": {"about": {"type": "array", "items": {"type": "string", "pattern": "^f[0-9]+$"}, "minItems": 1}, "says": {"type": "string", "minLength": 1}}, "required": ["about", "says"], "additionalProperties": false}, "minItems": 0}, "advice": {"type": "array", "items": {"type": "object", "properties": {"about": {"type": "array", "items": {"type": "string", "pattern": "^f[0-9]+$"}, "minItems": 1}, "says": {"type": "string", "minLength": 1}}, "required": ["about", "says"], "additionalProperties": false}, "minItems": 0}, "names": {"type": "object", "properties": {}, "required": [], "additionalProperties": {"type": "string", "minLength": 1}}}, "required": ["text", "advice"], "additionalProperties": false}}
+
+── ВІДПОВІДЬ (1873 симв., 7.0 с, HTTP 200) ──
+```json
+{
+  "text": [
+    {
+      "about": ["f7", "f8", "f9", "f10"],
+      "says": "This outfit is for a morning acquaintance walk in an image context."
+    },
+    {
+      "about": ["f1", "f3", "f6"],
+      "says": "The structured long-line heavy felted wool coat (f1), the oversized relaxed breathable cotton-poplin blouse (f3), and the thin gold necklace (f6) combine to create a balanced silhouette where the softness of the top contrasts with the weight of the outerwear."
+    },
+    {
+      "about": ["f2", "f4"],
+      "says": "The slim-fit midi skirt (f2) paired with the ankle low block heel boots (f4) offers a comfortable yet polished look suitable for walking, as the soft stretch twill allows movement while the sturdy leather provides stability."
+    },
+    {
+      "about": ["f5", "f1", "f6"],
+      "says": "The simple silver hoop earrings (f5) complement the mix of metals in the heavy felted wool coat (f1) and thin gold necklace (f6) by adding a touch of understated coolness to the warm earth tones."
+    }
+  ],
+  "advice": [
+    {
+      "about": ["f3"],
+      "says": "Loosen the oversized relaxed boxy cut blouse (f3) slightly at the shoulder seam to emphasize the dropped shoulder detail and improve the airflow under the heavy coat."
+    },
+    {
+      "about": ["f2", "f4"],
+      "says": "Ensure the slim-fit midi A-line skirt (f2) sits exactly at the natural waist to maintain its intended gentle flare before the knee, which works best with the full-grain leather ankle low block heel boots (f4)."
+    },
+    {
+      "about": ["f1", "f6"],
+      "says": "Tuck the thin gold necklace (f6) slightly higher on the chest if you feel the heavy felted wool coat (f1) feels too bulky around the neck area."
+    }
+  ],
+  "names": {
+    "1": "Coat",
+    "2": "Skirt",
+    "3": "Blouse",
+    "4": "Boot",
+    "5": "Earrings",
+    "6": "Necklace"
+  }
+}
+```
