@@ -468,6 +468,63 @@ def повідомлення_таблиці(опис, слова_крамниц�
     return "\n".join(т)
 
 
+# ---------------------------------------------------------------- читання окремих полів
+СИСТЕМНИЙ_ПОЛІВ = ("You re-read named fields of the code record of one clothing or accessory item from a Ukrainian "
+                   "online shop for a styling app, from the same photos and shop information as the full record. "
+                   "Answer with raw JSON only, no code fence, no commentary.")
+
+
+@lru_cache(maxsize=8)
+def підказка_полів(поля):
+    """Системний текст читання кількох полів запису (перечитання поля для каталогу, наряд #5787): ті самі картки полів і ті
+    самі правила щодо фото, слів крамниці й «unknown», що й у `підказка`, але відповідь — лише названі поля. Означення поля
+    одне: картку дає `_картка_поля`, як у повному записі."""
+    в = ВИЗНАЧЕННЯ
+    стани = в["стани_en"]
+    т = [СИСТЕМНИЙ_ПОЛІВ, "",
+         "=== ANSWER ===",
+         '{"code": {' + ", ".join(f'"{п}": <value>' for п in поля) + "}}",
+         "",
+         "=== RULES ===",
+         "- " + в["фото_і_крамниця_en"],
+         "- Read the shop's title, description, attributes and size table before filling the fields. Use explicit "
+         "product type, fabric name and construction details when the photos do not clearly contradict them.",
+         "- For a set, assess the set as a whole unless the item message names one part of it.",
+         f'- "unknown": {стани["unknown"]}.',
+         f'- uncertain: {стани["uncertain"]}.',
+         "",
+         "=== FIELDS ==="]
+    for поле in поля:
+        т += [_картка_поля(поле), ""]
+    return "\n".join(т[:-1]) + "\n"
+
+
+def повідомлення_полів(поля, слова_крамниці, фото_шт, таблиця=None, частина=None):
+    """Текст користувача для читання полів: слова крамниці, таблиця мірок, частина комплекту (як `повідомлення`) і перелік
+    лише названих полів."""
+    т = [f"Shop words{', size table' if таблиця else ''} and {фото_шт} photo(s) of one item follow.", "",
+         "=== SHOP WORDS ===", слова_крамниці or "(none)"]
+    if таблиця:
+        т += ["", "=== SIZE TABLE (from the shop; rows separated by ';') ===", таблиця]
+    if частина:
+        вид, номер, всього = частина
+        т += ["", "=== THIS ITEM ===",
+              f'The listing sells a set. Read only part {номер} of {всього}, a "{вид}", as one ordinary item, not the set. '
+              "The other pieces show only how it is worn."]
+    т += ["", "=== CHECKLIST ===", 'Write every field below in "code", in this order, with a value or "unknown".',
+          ", ".join(поля)]
+    return "\n".join(т)
+
+
+def прочитати_поля(поля, слова_крамниці, фото, модель, таблиця=None, частина=None):
+    """Одне читання названих полів речі (чи її частини): ({поле: значення коду}, відповідь розібрана як запис). Місце не
+    потрібне: поле читається за визначенням, а не за місцем (`розібрати` із `повний`)."""
+    поля = tuple(поля)
+    текст = модель(підказка_полів(поля), повідомлення_полів(поля, слова_крамниці, len(фото), таблиця, частина), фото)
+    відповідь = розібрати(текст, None)
+    return {п: відповідь["код"][п] for п in поля if п in відповідь["код"]}, відповідь
+
+
 # ---------------------------------------------------------------- перевірка значень
 class _Поза(ValueError):
     """Значення поза визначенням поля."""
@@ -492,6 +549,28 @@ def _число(в):
     if isinstance(в, bool) or not isinstance(в, (int, float)) or в < 0 or в != в or в == float("inf"):
         raise _Поза(f"очікувано невід'ємне число, а не {в!r}")
     return в
+
+
+def _форма_висоти(в):
+    """Перетворює записане слово висоти на число чи дві межі в сантиметрах."""
+    if not isinstance(в, str):
+        return в
+    форма = в.removeprefix("uncertain:")
+    тире = next((і for і, знак in enumerate(форма) if знак in ("–", "-")), None)
+    if тире is not None:
+        форма = f"[{форма[:тире]},{форма[тире + 1:]}]"
+    try:
+        значення = json.loads(форма)
+    except (ValueError, RecursionError):
+        return в
+    if форма == в:
+        return значення if type(значення) in (int, float) else в
+    if not isinstance(значення, list) or len(значення) != 2:
+        return в
+    від, до = map(_число, значення)
+    if від >= до:
+        raise _Поза(f"нижня межа має бути меншою за верхню: {в!r}")
+    return {НЕ_ПЕВНИЙ: [від, до]}
 
 
 _ТИРЕ = ("–", "-", " – ", " - ")
@@ -663,6 +742,8 @@ def поле_запису(поле, в, місце, *, повний=False):
     о = ПОЛЯ[поле]
     сп = о["значення"]
     try:
+        if поле == "heel_cm":
+            в = _форма_висоти(в)
         if isinstance(в, list) and len(в) == 1 and (_стан(в[0]) or в[0] in _НЕМА):
             в = в[0]  # ["unknown"] чи ["none"] — той самий стан, а не перелік
         if isinstance(в, list) and not в:

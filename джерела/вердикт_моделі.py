@@ -28,7 +28,7 @@ import формальність as _ФОРМ
 import реєстри as _РЕ
 import language_gate as _МГ
 import дріт_моделі as _Д
-import colorspace as _cs
+import колір_простір_перетворення as _cs
 import реєстр_константи as _РК
 import реєстр_намір as _РН
 import selection_policy as _ПВ

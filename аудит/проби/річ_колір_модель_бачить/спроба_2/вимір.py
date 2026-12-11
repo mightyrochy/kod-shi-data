@@ -30,7 +30,7 @@ import sys
 КОРІНЬ = os.path.abspath(os.path.join(ТУТ, "..", "..", "..", ".."))
 sys.path.insert(0, os.path.join(КОРІНЬ, "джерела"))
 
-import colorspace as CS  # noqa: E402
+import колір_простір_перетворення as CS  # noqa: E402
 import surface as П  # noqa: E402
 import verify as V  # noqa: E402
 import жнива_колір as ЖК  # noqa: E402

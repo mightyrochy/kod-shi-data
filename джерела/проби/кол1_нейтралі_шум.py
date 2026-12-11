@@ -9,7 +9,8 @@
 Запуск із теки `джерела`: `python3 проби/кол1_нейтралі_шум.py`."""
 import sys, pathlib, gzip, json, itertools, re
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent.parent))
-import colorspace as CS, колір_образу as К
+import колір_образу as К
+import колір_простір_перетворення as CS
 from реєстр_правил import C
 from фід_кадр_колір import НЕ_СВІДКИ
 корінь_файлу = lambda ф: re.sub(r"[_-]?\d+$", "", re.sub(r"_[0-9a-f]{8}-[0-9a-f-]{20,}$", "",

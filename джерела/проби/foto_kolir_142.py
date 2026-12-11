@@ -6,12 +6,13 @@
 Запуск: cd джерела && python3 проби/foto_kolir_142.py"""
 import collections, os, subprocess, sys, types
 ТУТ = os.path.dirname(os.path.dirname(os.path.abspath(__file__))); sys.path.insert(0, ТУТ); os.chdir(ТУТ)
-import фід_каталог as FK, фід_збагачення as FZ, verify as V, міст_основи as MO, palettes as PS, colorspace as CS
+import фід_каталог as FK, фід_збагачення as FZ, verify as V, міст_основи as MO, palettes as PS
+import колір_простір_перетворення as CS
 import фід_каталог
 import фід_розбір, фід_фото, фід_варіант as FV
 # ДО — файл main 94a5a47 цілим, а ядро відтоді перейменувало приватні імена (#1565, 23.10: `_СЕП_КОЛЬОРУ` → `СЕП_КОЛЬОРУ`, `V._у_дузі` → `у_дузі`, `слово_варіанта`
 # переїхало у `фід_кадр_колір`): старі імена — лише для цього завантаження, ядро не змінюють.
-for м in (фід_розбір, FZ, фід_фото, FV, V, CS):
+for м in (фід_розбір, FZ, фід_фото, FV, V):
     for н in [н for н in dir(м) if not н.startswith("_") and not hasattr(м, "_" + н)]:
         setattr(м, "_" + н, getattr(м, н))
 FV.слово_варіанта = __import__("фід_кадр_колір").слово_варіанта

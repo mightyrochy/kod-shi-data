@@ -6,7 +6,8 @@
 кольорової ролі темної основи не обрізається до нейтралі (`brief.колір_слота`). Запуск із `джерела`."""
 import sys, pathlib
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent.parent))
-import palettes as PAL, палітра_схеми as ПСХ, brief as Б, colorspace as cs, суд_від_моделі as СВ
+import palettes as PAL, палітра_схеми as ПСХ, brief as Б, суд_від_моделі as СВ
+import колір_простір_перетворення as cs
 
 дуга = (160.0, 184.0)
 сп = {с: dict(роль=р, L=[5, 95], C=[14.0, 34.0], дуга_тону=дуга)

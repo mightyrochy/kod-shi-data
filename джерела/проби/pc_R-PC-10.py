@@ -5,7 +5,9 @@ hex-вводі (se_L=None) та на «профілі з фото» (se_L = по
 рахує extract.zone_stats) — ДО (стеля 0.85 без родів шуму; max(se)) і ПІСЛЯ."""
 import sys, pathlib, random
 _К = pathlib.Path(__file__).resolve().parent.parent; sys.path.insert(0, str(_К))
-import colorspace as cs, extract as X, fit as ПС, колір_простір_надійність as _Н, суд_знань as PL  # поділ 20.09.2026: `gate_conclusions` читає сусідів зі СВОГО модуля — «до» патчить і фасад (через нього йдуть `outfit`, `колір_образу`), і модуль
+import extract as X, fit as ПС, колір_простір_надійність as _Н, суд_знань as PL
+import колір_простір_перетворення
+import колір_простір_риси
 from стенд_знімок import _знахідки_рекурсивно
 T = ПС.тіло(168, dict(плечі=98, груди=92, талія=74, стегна=99, високе_стегно=88))
 РЕЧІ = [dict(id="a", слот="верх", hex="#1c1a1a", назва="Гольф чорний", тип="гольф", верх_см=140, низ_см=95),
@@ -15,21 +17,21 @@ def _px(lab, σ, n=360, seed=1):
     r = random.Random(seed)
     return [(lab[0] + r.gauss(0, σ), lab[1] + r.gauss(0, 1), lab[2] + r.gauss(0, 1.5)) for _ in range(n)]
 def _профіль(σ=None):
-    F = cs.features(cs.hx("#deb295"), cs.hx("#f1dbaa"), cs.hx("#759087"))
+    F = колір_простір_риси.features(колір_простір_перетворення.hx("#deb295"), колір_простір_перетворення.hx("#f1dbaa"), колір_простір_перетворення.hx("#759087"))
     if σ:
         for k, hx in (("шкіра", "#deb295"), ("волосся", "#f1dbaa")):
-            F[k]["se_L"] = X.zone_stats(_px(cs.hx(hx), σ))["se_L"]
+            F[k]["se_L"] = X.zone_stats(_px(колір_простір_перетворення.hx(hx), σ))["se_L"]
     return F
 def _kclr02(F):
     в = PL.перевірити_образ(F, РЕЧІ, dict(нагода="робота", темп_c=18), тіло=T)
     z = next((z for _, z in _знахідки_рекурсивно(в) if z.get("правило") == "K-CLR-02"), None)
-    г = cs.gate_conclusions("uncontrolled", se_L=в["особа"].get("розкид"))   # як pipeline.підготувати → гейт_джерела
+    г = _Н.gate_conclusions("uncontrolled", se_L=в["особа"].get("розкид"))   # як pipeline.підготувати → гейт_джерела
     return ((z["сила"], z.get("сила_нп")) if z else ("нема", None), г["надійність"]["contrast"], г["утримано"])
-_НАД, _ПОХ = cs.надійність_контрасту, cs.похибка_контрасту
+_НАД, _ПОХ = _Н.надійність_контрасту, _Н.похибка_контрасту
 def _до():                                   # стан до правки: одна стеля, max(se)
-    cs.надійність_контрасту = _Н.надійність_контрасту = lambda source="uncontrolled", se_L=None: dict(надійність=cs.AXIS_RELIABILITY[source]["contrast"], регіональний_шум=None, чому="—")
-    cs.похибка_контрасту = _Н.похибка_контрасту = lambda *se: max([float(s) for s in se if s], default=None)
-def _після(): cs.надійність_контрасту = _Н.надійність_контрасту = _НАД; cs.похибка_контрасту = _Н.похибка_контрасту = _ПОХ
+    _Н.надійність_контрасту = lambda source="uncontrolled", se_L=None: dict(надійність=_Н.AXIS_RELIABILITY[source]["contrast"], регіональний_шум=None, чому="—")
+    _Н.похибка_контрасту = lambda *se: max([float(s) for s in se if s], default=None)
+def _після(): _Н.надійність_контрасту = _НАД; _Н.похибка_контрасту = _ПОХ
 rc = 0
 for назва, F in (("hex-ввід", _профіль()), ("фото σ=4", _профіль(4.0)), ("фото σ=10", _профіль(10.0))):
     se = F["шкіра"].get("se_L"), F["волосся"].get("se_L")

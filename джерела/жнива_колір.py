@@ -23,7 +23,7 @@
 (`маска_речі`); cv2/numpy — ліниво всередині функцій; фасад не імпортує."""
 import math
 import verify as V
-import colorspace as CS
+import колір_простір_перетворення as CS
 from звірка_збагачення import сім_я_слова
 from жнива_маски import маска_речі
 from жнива_фото import читати_bgr

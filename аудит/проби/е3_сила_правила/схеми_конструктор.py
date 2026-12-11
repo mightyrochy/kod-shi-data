@@ -13,7 +13,7 @@ from unittest.mock import patch
 
 КОРІНЬ = pathlib.Path(__file__).resolve().parents[3]
 sys.path.insert(0, str(КОРІНЬ / "джерела"))
-import colorspace as К
+import колір_простір_перетворення as К
 import areas as А
 import реєстр_правил as Р
 import палітра_схеми as С

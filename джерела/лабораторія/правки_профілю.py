@@ -28,7 +28,8 @@
 import os as _os, sys as _sys
 _sys.path.insert(0, _os.path.dirname(_os.path.dirname(_os.path.abspath(__file__))))
 import copy
-from colorspace import lch, hx, перерахувати_рису
+from колір_простір_перетворення import lch, hx
+from колір_простір_риси import перерахувати_рису
 import колір_образу as _КОЛІР
 from profile import Σ, контраст, σ_профілю, аудит
 
@@ -118,7 +119,7 @@ def вікна_біля_обличчя(F, source="protocolized"):
                 σ=σ_профілю(F, source))
 
 if __name__ == "__main__":
-    import colorspace as cs
+    import колір_простір_риси as cs
     F0 = cs.features((61.3,15.5,17.3), (70.0,4.4,26.8), (35.0,3.0,8.0),
                      from_photo=True, protocol="protocolized")
     def показати(назва, F):

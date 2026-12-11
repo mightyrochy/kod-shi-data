@@ -7,7 +7,8 @@
 import collections, gzip, json, os, sys
 sys.path.insert(0, os.getcwd())
 import warnings; warnings.filterwarnings("ignore")
-import фід_добір as ФД, colorspace as cs, колір_тон as КТ
+import фід_добір as ФД, колір_тон as КТ
+import колір_простір_перетворення as cs
 
 ТУТ = os.path.dirname(os.path.abspath(__file__))
 до, після = (json.load(gzip.open(ш, "rt", encoding="utf-8"))["запит_у_фід"] for ш in sys.argv[1:3])

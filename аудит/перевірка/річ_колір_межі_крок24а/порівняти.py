@@ -9,7 +9,8 @@ import collections, gzip, json, sys
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[3] / "джерела"))
-import колір_тон as Т, colorspace as КП  # noqa: E402
+import колір_тон as Т
+import колір_простір_перетворення as КП  # noqa: E402
 
 до, після = (json.load(gzip.open(ф, "rt")) for ф in sys.argv[1:3])
 полюси = [Т.з_кола_художника(п) for п in Т.РЕЄСТР["полюси_температури"]["val"]]

@@ -14,7 +14,7 @@ sys.path.insert(0, str(КОРІНЬ / "джерела"))
 import bridge as М
 import міст_основи as МО
 import колір_річ as КР
-import colorspace as КС
+import колір_простір_перетворення as КС
 import palettes as П
 import колір_образу as К
 

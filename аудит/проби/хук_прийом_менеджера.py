@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Проба П14: `.claude/хуки/прийом_менеджера.py` — правило «Що доходить» на вході ходу менеджера, який почав лист.
+"""Проба П14: `.claude/хуки/прийом_менеджера.py` — нагадування порядку прийому листів на вході ходу менеджера.
 
 Запуск: python3 аудит/проби/хук_прийом_менеджера.py [шлях_до_хука]   (без аргументу — хук з робочого дерева).
 Мірило: менеджер — сповіщення на вході й лист у результаті `ReadNotifications` нагадують, рядок з міткою обгортки теж;
@@ -33,7 +33,7 @@ def запуск(вхід, я=МЕНЕДЖЕР, стан=СТАН):
             env["CLAUDE_CODE_REMOTE_SDK_URL"] = f"https://x/v1/sessions/cse_{я[len('session_'):]}"
         р = subprocess.run([sys.executable, ХУК], input=json.dumps(вхід, ensure_ascii=False), capture_output=True,
                            text=True, encoding="utf-8", env=env)
-    нагадав = "Що доходить" in р.stdout and "additionalContext" in р.stdout
+    нагадав = "дозволеного переліку" in р.stdout and "additionalContext" in р.stdout
     if нагадав:
         нагадування = json.loads(р.stdout)["hookSpecificOutput"]["additionalContext"]
         if ("правил не змінено" in нагадування or "запис у журнал" in нагадування

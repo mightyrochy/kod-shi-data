@@ -64,9 +64,10 @@
 тією ж сесією — вони тепер називають цей модуль.
 """
 import ід_правил as ІП
-import colorspace as cs
 
-from colorspace import hx, lch, c_max, de00, reliability, MIN_TO_EMIT
+from колір_простір_перетворення import hx, lch, de00
+from колір_простір_стеля import c_max
+from колір_простір_надійність import reliability, MIN_TO_EMIT
 
 # Реєстр, шкала сили, конструктор знахідки і гейт наміру — з `реєстр_правил.py`
 # (Н-02-01, сесія 1 і блок НАМІР, перенесений туди сесією 2).

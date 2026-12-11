@@ -887,9 +887,8 @@ assert set(ПОТРЕБИ) == set(ТАБЛИЦЯ["need"])
 _МІСЦЯ_ОПЦІЙ = "where it is worn"
 # ХТО ОГОЛОСИВ ФОКУС — значення `keep_by` (корінь Е2-текст-жінці, рядок дошки 15491): опис для моделі складають
 # звідси, а `заява` не приймає значення поза цим переліком. Доти три описи писали перелік вільним рядком кожен
-# свій, і два називали «zone — her focus zone», якої жоден писач не дає (фокусної зони сценарію не пише ніхто),
-# а `focus_count_over_ceiling` описував `keep`, `quiet` і `keep_by`, яких його писач (`суд_ремесло`) не пише
-# зовсім. Писачі: `суд_від_моделі._лишити_стишити` (K-COL-02), `палітра_схеми` (K-COL-03).
+# свій, і два називали «zone — her focus zone», якої жоден писач не дає (фокусної зони сценарію не пише ніхто)
+# Писачі: `суд_від_моделі._лишити_стишити` (K-COL-02), `палітра_схеми` (K-COL-03).
 ХТО_ОГОЛОСИВ = {"scheme": "the palette scheme's accent", "her_wish": "her own choice"}
 
 
@@ -2349,10 +2348,9 @@ def _опис_keep_by():
                                          "piece",
     "add_layer_or_strong_accessory": "add a layer (jacket, cardigan, vest) or a strong accessory (belt, scarf, bold "
                                      "jewellery)",
-    "focus_count_over_ceiling": "the outfit has more focuses than the ceiling: equal focuses put each other "
-                                "out, and the outfit reads busy; one colour repeated in several items is one "
-                                "focus (an echo), and a texture alone is not a focus (values: count — how many "
-                                "focuses, ceiling — the ceiling)",
+    "outfit_no_focus": "the visible outfit has no focal point",
+    "outfit_multiple_foci": "distinct prominent motifs on separate visible items compete for attention "
+                            "(values: at_least — the minimum number of focal points)",
     "keep_one_focus_quiet_rest": "keep one focus and quieten the rest with a quieter item in the same slot: lower "
                                  "chroma, a smaller print scale; not by removing every focus — the outfit keeps one",
     "keep_declared_focus_quiet_others": "keep the declared focus as it is and quieten only the other focuses with "
@@ -2789,11 +2787,8 @@ def _опис_keep_by():
                                   "item_id, kind — kind code, color — colour code)",
     "open_neckline_on_top_or_one_high_neck": "an item with an open neckline on top (a cardigan, a jacket, a "
                                              "V-neck), or keep only one high neckline",
-    "outer_length_state_chosen_for_warmth": "length and state chosen for warmth, not proportion (values: "
-                                           "weather_band — the weather band code; share — from 0 to 1, how much of "
-                                           "the voice of the proportion rules the heat takes away, 1 is all of "
-                                           "it; suppressed_rules — ids of the proportion rules that lost "
-                                           "their voice in this outfit, empty when none of them applied)",
+    "outer_length_state_chosen_for_warmth": "the outer layer’s length and how it is worn are chosen for warmth "
+                                           "(values: weather_band — the weather band code)",
     "fill_power_without_fill_weight": "fill power without fill weight is no warmth measure",
     "ask_fill_weight_or_ignore_fill_power": "ask for the weight of the filling, or do not use fill power in "
                                             "the decision at all",
@@ -2841,6 +2836,8 @@ def _опис_keep_by():
                        "the pile)",
     "smoother_pile_if_width_unwanted": "a smoother pile if the width is unwanted",
     "quilting_geometry_visible_axis": "quilting geometry is a visible axis of volume",
+    "double_breasted_outer_can_be_worn_open": "a double-breasted outer layer can be worn open without its belt "
+                                           "(values: belt — none or detachable)",
     "detachable_hood_configuration_axis": "a detachable hood is a configuration choice",
     "remove_hood_when_no_volume_needed": "remove the hood when shoulder volume is not wanted",
     "shoulder_levers_vs_her_widest": "the outer layer's levers at the shoulders against the place where she "
@@ -3091,7 +3088,8 @@ def _опис_keep_by():
     "dark_fitted_in_sun": "dark and clinging in direct sun: it heats up",
     "looser_cut_or_lighter_same_colour": "the same colour in a looser cut, or a lighter version of it in the "
                                          "same cut",
-    "item_opens_vetoed_zone": "item exposes a zone she keeps covered (zones): her personal limit",
+    "item_opens_vetoed_zone": "the outfit as worn exposes a zone she keeps covered (zones); "
+                             "items mark where a replacement can close it",
     "hem_above_her_limit": "hem at hem_cm cm from floor, above her limit limit_cm cm",
     "hem_vs_her_leg_limit_not_judged": "the code does not judge whether the hem is above her leg limit: the hem "
                                        "height is a body-template level minus the garment length, and the error "
@@ -3933,6 +3931,8 @@ if _спільні:
     "hem_near_widest_point_of_goal_zone": "the possible positions of the hem include the widest point of the "
                                          "area she wants to give less emphasis",
     "hem_at_widest_point_of_goal_zone": "the hem falls at the widest point of the area she wants to give less emphasis",
+    "neckline_edge_at_widest_point_of_goal_zone": "the horizontal edge of the square neckline falls at the fullest "
+                                              "line of the bust, where she wants to draw less attention",
     "dressiness_unknown": "the item record does not give a dressiness level to compare with the occasion",
     "below_event_level": "the item is less dressy than the occasion calls for",
     "above_event_level": "the item is dressier than the occasion calls for",

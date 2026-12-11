@@ -4,7 +4,7 @@ import sys, re, json; sys.path.insert(0, sys.argv[1]); import os; os.chdir(sys.a
 д = open("тест_протоколу.py", encoding="utf8").read().splitlines()
 поч = next(i for i, р in enumerate(д) if р.startswith("import base64 as _б64ПВ"))
 кін = next(i for i, р in enumerate(д) if р.startswith("_кПВ = _портретПВ"))
-import colorspace as cs, міст_вхід as _МВ4
+import міст_вхід as _МВ4
 exec("\n".join(д[поч:кін]))
 import суд_чеклісти as СЧ
 for вол in ("#1c1c1c", "#0f0f10", "#b4b4b4"):
