@@ -164,6 +164,17 @@ class ТеплоОбразу(unittest.TestCase):
         self.assertNotIsInstance(вирок, Збій)
         self.assertNotIn("outfit_lighter_than_weather", [з.код for з in вирок.заяви])
 
+    def test_мороз_пояснює_довжину_й_носіння_верхнього_шару(self):
+        # ж7_мороз_без_відкритого, рука 1, filter_and_rank_01. Поля з каталогу записів цієї речі.
+        пальто = _одяг("ж53-01abb7c39deff1b37932@yulashop.com.ua", "верхній_шар", kind="coat", warmth="warm",
+                      construction="woven", sleeve_length="wrist", length="knee", front_closure="single_breasted")
+        код = "outer_length_state_chosen_for_warmth"
+        причини, _, _ = величини._причини([пальто], _погода("frost"))
+        self.assertEqual(причини[код], ({"weather_band": "frost"}, (пальто.ід,)))
+        self.assertEqual(величини.ПРАВИЛА[код], "K-OUT-01")
+        self.assertNotIn(код, величини._причини([пальто], _погода("cold"))[0])
+        self.assertNotIn(код, величини._причини([], _погода("frost"))[0])
+
     def test_речення_картки_тепла(self):
         self.assertEqual(величини.слова("outfit_lighter_than_weather", {"weather_band": ["cold"]}),
                          "образ легший, ніж зазвичай вдягають у таку погоду")

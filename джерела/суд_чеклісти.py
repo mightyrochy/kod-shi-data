@@ -397,7 +397,7 @@ def вхід_є(ключ, E, знахідки, реєстр=None, E_надвор
     Р = одна_на_річ(E)
     if ключ == "довжина виробу в см":
         краї = _речі_для_порівняння_країв(одна_на_річ(E_надворі) if E_надворі is not None else Р)
-        return bool(краї) and not _брак_країв(краї, знахідки)
+        return bool(краї) and not _брак_країв(краї)
     have = lambda f: any(e.get(f) not in (None, "", "solid", "однотон") for e in Р)
     return {
         "сонце": isinstance(сонце, bool),
@@ -743,28 +743,21 @@ def _брак_правила(z):
                 statements=list(z.get("заяви") or ()), items=list(z.get("речі") or ()))
 
 
-def _брак_країв(краї, записи):
-    """Вказує, чиї виміри потрібні п.17, за фактами K-OUT-03 і полями потрібних речей."""
-    поле = "довжина_виробу_см"
-    відсутні = {р["річ"]: None for р in краї if р.get(поле) is None}
-    причина = None
-    for з in записи or ():
-        if not isinstance(з, dict) or з.get("правило") != "K-OUT-03":
-            continue
-        for заява in з.get("заяви") or ():
-            if not isinstance(заява, dict) or заява.get("code") != "outer_edges_gap_not_judged":
-                continue
-            значення = заява.get("values") or {}
-            if значення.get("reason") != "edge_not_measured":
-                continue
-            причина = значення["reason"]
-            for річ in значення.get("items") or ():
-                if річ.get("item_id") and річ.get("length_cm") is None:
-                    відсутні[річ["item_id"]] = None
-    if not відсутні and not причина:
+def _брак_країв(краї):
+    """Називає відсутні чи непорівнянні виміри країв у п.17."""
+    from верхнє_довжина import довжина_виробу, розрив_країв
+
+    if not краї:
         return None
-    return _брак("layer_hems_apart", (поле,), ("checklist",), відсутні,
-                 **({"reason": причина} if причина else {}))
+    відсутні = [р["річ"] for р in краї if довжина_виробу(р)[0] is None]
+    поле = ("довжина_виробу_см",)
+    if відсутні:
+        return _брак("layer_hems_apart", поле, ("checklist",), відсутні, reason="edge_not_measured")
+    верх, *низ = краї
+    if not any(розрив_країв(верх, р)[0] is not None for р in низ):
+        return _брак("layer_hems_apart", поле, ("checklist",), (р["річ"] for р in краї),
+                     reason="measured_from_different_points")
+    return None
 
 
 ЧЕКЛІСТ_АКСЕСУАРІВ = [
@@ -978,7 +971,7 @@ def чеклісти(знахідки, E, сц=None, палітра=None, реє
             if _бп:
                 _нс = None
         if ід == 17 and not зн and not _нс:
-            брак_країв = _брак_країв(краї, _записи_правил(утримані_правила, правила))
+            брак_країв = _брак_країв(краї)
             if брак_країв:
                 _бп = (_бп or []) + [брак_країв]
         стан, чому = _певний_стан(зн, _нс, _бп)
