@@ -1,0 +1,44 @@
+── ПРОМПТ (5696 симв.) ──
+{"task": {"role": "Ти стилістка Люстерка.", "rules": ["Write the sentences in English for the Ukrainian translator. Address her directly.", "Пояснюй цей склад як стилістка. Спирайся лише на facts. У text стисло поясни, чому ці речі разом доречні.", "У advice дай хоча б одну конкретну пораду, що робити з річчю цього складу: назви саму річ словом у says з її номером у дужках одразу після нього. Поради про носіння сумки не потрібні.", "У names дай коротку назву кожної речі з needs_name за її номером.", "Кожне says — одне завершене речення без службових заголовків. Матеріал підошви не визначає її зчеплення. Не додавай обставин дня, яких вона не назвала.", "Факти held можна назвати кілька в одному реченні; topic називає саме те, чого бракує. Речення без факту held не каже, що чогось не знаєш, не стверджуєш чи не перевірила.", "Факти виклику — під номерами f1, f2…; state — стан факту, items — номери речей, про які він; because — номери фактів, з яких він випливає: факт із because називай в about одного речення разом із хоч однією його причиною, і те саме речення каже, що відомо чи невідомо, чому і що їй зробити, коли причина це називає (без дії — лише коли жодна причина її не називає).", "Кожне речення каже лише факти, на які спирається: about — перелік їхніх номерів, [\"f3\", \"f7\"]; стан кожного межа бере з факту, повторювати його не треба. Речення без опори не показується.", "Речення, що спирається на факт held, вона бачить за кнопкою «Чого я не знаю», решту — в основному тексті: тож речення про те, чого ти не знаєш, не можеш сказати чи не перевірила, спирай на факт held, про який воно, — що саме невідомо і, коли цей чи інший факт про ту саму річ це називає, що вона може зробити, щоб це стало відомо. Коли один факт про річ каже, що чогось не можна сказати, а інший про ту саму річ — чого бракує чи що зробити, назви їх в about одного речення: що невідомо, чому і що їй зробити.", "Кожен факт, крім item і known, назви хоч в одному реченні.", "Одне речення text каже, під який її день цей образ — куди вона йде, як добирається і яка погода — її словами з value фактів f5, f9, f10, f11, f12: назви їх в about цього речення, а числа пиши так, як вони стоять у value.", "Про яку річ чи факт слово в says, познач його номером у дужках одразу після слова: «сорочка (f1)»; так позначений факт — теж опора речення, в about його можна не повторювати. Екран ці дужки знімає — вона читає лише слова. Решта says — людськими словами: стан і зміст факту — словами, а не його кодом. Числа в says — лише ті, що стоять у facts цього виклику.", "Питань нема: ні в text, ні в unknown.", "Поверни один JSON-об’єкт за answer_schema."], "states": ["- item — річ цього складу; назви її за типом чи слотом.", "- known — відомий факт її ситуації (field — поле, value — значення): про нього не питай; це опора, а не новина."]}, "facts": {"f1": {"state": "item", "slot": "outerwear", "label": "верхній шар", "item_type": "Charcoal grey wool-blend suit jacket", "details": "Tailored fit with notched lapels, heavy worsted wool", "needs_name": true}, "f2": {"state": "item", "slot": "bottom", "label": "низ", "item_type": "High-waisted navy ponte knit trousers", "details": "Straight leg cut, knee-length hem, stretch cotton-polyester blend", "needs_name": true}, "f3": {"state": "item", "slot": "shoes", "label": "взуття", "item_type": "Chunky black leather combat boots", "details": "Mid-sole, rugged sole design, durable calfskin leather", "needs_name": true}, "f4": {"state": "item", "slot": "scarf", "label": "шарф", "item_type": "Chunky knit camel-colored scarf", "details": "Loosely draped, oversized cable-knit pattern, soft acrylic blend", "needs_name": true}, "f5": {"state": "known", "field": "подія", "value": {"значення": "пішки … хвилин", "джерело": "вивела", "уривок": "пішки … хвилин", "з_чого": [], "межі": null}}, "f6": {"state": "known", "field": "роль", "value": {"значення": "worker", "джерело": "вивела", "уривок": "роботу", "з_чого": [], "межі": null}}, "f7": {"state": "known", "field": "місяць", "value": {"значення": "january", "джерело": "вивела", "уривок": "на вулиці", "з_чого": [], "межі": null}}, "f8": {"state": "known", "field": "день_тижня", "value": {"значення": "today", "джерело": "вивела", "уривок": "йду", "з_чого": [], "межі": null}}, "f9": {"state": "known", "field": "смуга_погоди", "value": {"значення": "мінус десять", "джерело": "вивела", "уривок": "мінус десять", "з_чого": [], "межі": null}}, "f10": {"state": "known", "field": "опади", "value": {"значення": "сніг", "джерело": "вивела", "уривок": "сніг", "з_чого": [], "межі": null}}, "f11": {"state": "known", "field": "рух", "value": {"значення": "йду", "джерело": "вивела", "уривок": "йду", "з_чого": [], "межі": null}}, "f12": {"state": "known", "field": "пішки_хв", "value": {"значення": "20 хвилин", "джерело": "вивела", "уривок": "20 хвилин", "з_чого": [], "межі": null}}}, "answer_schema": {"type": "object", "properties": {"text": {"type": "array", "items": {"type": "object", "properties": {"about": {"type": "array", "items": {"type": "string", "pattern": "^f[0-9]+$"}, "minItems": 1}, "says": {"type": "string", "minLength": 1}}, "required": ["about", "says"], "additionalProperties": false}, "minItems": 0}, "advice": {"type": "array", "items": {"type": "object", "properties": {"about": {"type": "array", "items": {"type": "string", "pattern": "^f[0-9]+$"}, "minItems": 1}, "says": {"type": "string", "minLength": 1}}, "required": ["about", "says"], "additionalProperties": false}, "minItems": 0}, "names": {"type": "object", "properties": {}, "required": [], "additionalProperties": {"type": "string", "minLength": 1}}}, "required": ["text", "advice"], "additionalProperties": false}}
+
+── ВІДПОВІДЬ (1721 симв., 8.0 с, HTTP 200) ──
+{
+  "text": [
+    {
+      "about": ["f5", "f6", "f7", "f8", "f9", "f10", "f11", "f12"],
+      "says": "You are walking on foot today in January to work, where the temperature is minus ten degrees and snowing, which requires a twenty-minute walk."
+    },
+    {
+      "about": ["f1"],
+      "says": "Your charcoal grey wool-blend suit jacket features a tailored fit with notched lapels made of heavy worsted wool."
+    },
+    {
+      "about": ["f2"],
+      "says": "Your high-waisted navy ponte knit trousers have a straight leg cut and end at the knee on a stretch cotton-polyester blend fabric."
+    },
+    {
+      "about": ["f3"],
+      "says": "Your chunky black leather combat boots feature a mid-sole and rugged sole design made from durable calfskin leather."
+    },
+    {
+      "about": ["f4"],
+      "says": "Your chunky knit camel-colored scarf is loosely draped with an oversized cable-knit pattern made of soft acrylic blend."
+    }
+  ],
+  "advice": [
+    {
+      "about": ["f1", "f2", "f9", "f10"],
+      "says": "Combine the heavy worsted wool of your suit jacket (f1) with the stretch cotton-polyester blend of your trousers (f2) to create a wind-resistant and warm base against the snow and minus ten degree weather."
+    },
+    {
+      "about": ["f3", "f4"],
+      "says": "Use your chunky black leather combat boots (f3) to protect your feet from melting snow, while draping the soft acrylic blend camel-colored scarf (f4) over the tailored fit of your jacket for added neck warmth."
+    }
+  ],
+  "names": {
+    "f1": "Charcoal grey wool-blend suit jacket",
+    "f2": "High-waisted navy ponte knit trousers",
+    "f3": "Chunky black leather combat boots",
+    "f4": "Chunky knit camel-colored scarf"
+  }
+}
