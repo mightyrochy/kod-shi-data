@@ -351,6 +351,28 @@ def _число(в):
     return в
 
 
+def _форма_висоти(в):
+    """Перетворює записане слово висоти на число чи дві межі в сантиметрах."""
+    if not isinstance(в, str):
+        return в
+    форма = в.removeprefix("uncertain:")
+    тире = next((і for і, знак in enumerate(форма) if знак in ("–", "-")), None)
+    if тире is not None:
+        форма = f"[{форма[:тире]},{форма[тире + 1:]}]"
+    try:
+        значення = json.loads(форма)
+    except (ValueError, RecursionError):
+        return в
+    if форма == в:
+        return значення if type(значення) in (int, float) else в
+    if not isinstance(значення, list) or len(значення) != 2:
+        return в
+    від, до = map(_число, значення)
+    if від >= до:
+        raise _Поза(f"нижня межа має бути меншою за верхню: {в!r}")
+    return {НЕ_ПЕВНИЙ: [від, до]}
+
+
 _ТИРЕ = ("–", "-", " – ", " - ")
 
 
@@ -513,6 +535,8 @@ def поле_запису(поле, в, місце, *, повний=False):
     о = ПОЛЯ[поле]
     сп = о["значення"]
     try:
+        if поле == "heel_cm":
+            в = _форма_висоти(в)
         if isinstance(в, list) and len(в) == 1 and (_стан(в[0]) or в[0] in _НЕМА):
             в = в[0]  # ["unknown"] чи ["none"] — той самий стан, а не перелік
         if isinstance(в, list) and not в:
