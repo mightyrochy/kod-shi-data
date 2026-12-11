@@ -887,9 +887,8 @@ assert set(ПОТРЕБИ) == set(ТАБЛИЦЯ["need"])
 _МІСЦЯ_ОПЦІЙ = "where it is worn"
 # ХТО ОГОЛОСИВ ФОКУС — значення `keep_by` (корінь Е2-текст-жінці, рядок дошки 15491): опис для моделі складають
 # звідси, а `заява` не приймає значення поза цим переліком. Доти три описи писали перелік вільним рядком кожен
-# свій, і два називали «zone — her focus zone», якої жоден писач не дає (фокусної зони сценарію не пише ніхто),
-# а `focus_count_over_ceiling` описував `keep`, `quiet` і `keep_by`, яких його писач (`суд_ремесло`) не пише
-# зовсім. Писачі: `суд_від_моделі._лишити_стишити` (K-COL-02), `палітра_схеми` (K-COL-03).
+# свій, і два називали «zone — her focus zone», якої жоден писач не дає (фокусної зони сценарію не пише ніхто)
+# Писачі: `суд_від_моделі._лишити_стишити` (K-COL-02), `палітра_схеми` (K-COL-03).
 ХТО_ОГОЛОСИВ = {"scheme": "the palette scheme's accent", "her_wish": "her own choice"}
 
 
@@ -2349,10 +2348,9 @@ def _опис_keep_by():
                                          "piece",
     "add_layer_or_strong_accessory": "add a layer (jacket, cardigan, vest) or a strong accessory (belt, scarf, bold "
                                      "jewellery)",
-    "focus_count_over_ceiling": "the outfit has more focuses than the ceiling: equal focuses put each other "
-                                "out, and the outfit reads busy; one colour repeated in several items is one "
-                                "focus (an echo), and a texture alone is not a focus (values: count — how many "
-                                "focuses, ceiling — the ceiling)",
+    "outfit_no_focus": "the visible outfit has no focal point",
+    "outfit_multiple_foci": "distinct prominent motifs on separate visible items compete for attention "
+                            "(values: at_least — the minimum number of focal points)",
     "keep_one_focus_quiet_rest": "keep one focus and quieten the rest with a quieter item in the same slot: lower "
                                  "chroma, a smaller print scale; not by removing every focus — the outfit keeps one",
     "keep_declared_focus_quiet_others": "keep the declared focus as it is and quieten only the other focuses with "
