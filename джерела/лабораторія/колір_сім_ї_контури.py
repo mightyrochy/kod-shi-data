@@ -20,9 +20,8 @@ import sys
 if str(ДЖЕРЕЛА) not in sys.path:
     sys.path.insert(0, str(ДЖЕРЕЛА))
 
-from colorspace import (БІЛІ, _BRADFORD as BRADFORD,
-                       _BRADFORD_ОБЕРНЕНА as BRADFORD_ОБЕРНЕНА,
-                       _множ as множ, from_xyz, lch, у_коло_художника)
+from колір_простір_перетворення import БІЛІ, BRADFORD, BRADFORD_ОБЕРНЕНА, множ, from_xyz, lch
+from колір_тон import у_коло_художника
 
 
 ВХІД = Path(__file__).with_name("колір_сім_ї_межі.json")

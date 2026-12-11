@@ -8,7 +8,8 @@
 import glob, json, os, sys
 sys.path.insert(0, os.path.abspath("джерела"))
 os.chdir("джерела")
-import вибір_палітри as ВП, colorspace as cs, колір_річ as КР  # noqa: E402
+import вибір_палітри as ВП, колір_річ as КР
+import колір_простір_перетворення as cs  # noqa: E402
 тека = os.path.abspath(os.path.join("..", sys.argv[1])) if not os.path.isabs(sys.argv[1]) else sys.argv[1]
 вх0 = json.load(open("стенд_вх.json", encoding="utf-8"))
 вх0.pop("каталог", None)

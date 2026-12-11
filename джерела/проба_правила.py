@@ -28,7 +28,8 @@ import os
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 
 import areas
-import colorspace as cs
+import колір_простір_перетворення as cs
+import колір_простір_риси
 import fit as ПС
 import суд_знань as PL
 import outfit as O
@@ -42,7 +43,7 @@ import знахідка as ЗН
 
 
 def _особа():
-    return cs.features(cs.hx(ШКІРА), cs.hx(ВОЛОССЯ), cs.hx(ОЧІ))
+    return колір_простір_риси.features(cs.hx(ШКІРА), cs.hx(ВОЛОССЯ), cs.hx(ОЧІ))
 
 
 def _тіло():

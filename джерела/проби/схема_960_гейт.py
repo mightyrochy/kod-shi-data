@@ -8,7 +8,8 @@
 `python3 проби/схема_960_гейт.py`."""
 import sys, pathlib
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent.parent))
-import colorspace as cs, палітра_схеми as ПС
+import палітра_схеми as ПС
+import колір_простір_перетворення as cs
 import реєстр_правил as Р
 
 _т = ПС.СХЕМИ["приглушена_комплементарна"]["тон"](cs.lch(cs.hx("#6e2a2c"))[2])

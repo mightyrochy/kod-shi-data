@@ -223,8 +223,7 @@ def вибірка(о):
             "схема_відповіді": "answer_schema", "коди": "codes", "наприкінці": "now"}
 # ── СЛОВНИК КОДІВ ЗАЯВ (П-6) ────────────────────────────────────────────────
 # Списки, у яких код везе заяви (`{code, values}`): те, що знайшов код (`statements`), і його
-# ремонт (`fix`). Інших місць, де код говорить заявами з моделлю, нема — тож збирач шукає
-# коди лише під цими ключами, а не кожне поле `code` (у блокера `code` — вид блокера, не заява).
+# ремонт (`fix`). Окремий код `items[].day_limit.code` називає межу добору в запиті про покупку.
 # `style_rules` (ВМ-1): правила стилю промпта складання рук 1–2 — теж заяви (`дріт_моделі.пакет`).
 КЛЮЧІ_ЗАЯВ = ("statements", "fix", "style_rules")
 # ВМ-2: пункти чекліста суду їдуть кодами (`внутрішня_мова.ЧЕКЛІСТ_КОДИ`) у списках
@@ -284,7 +283,7 @@ def ключі_заяв(дані, описані=()):
 def коди_заяв(дані):
     """Усі коди заяв у даних виклику — порядком першої появи (обхід у глибину). Заява на
     дроті — код рядком або `{код: значення}` (`дріт_моделі.заяви`); повна форма
-    `{code, values}` читається теж."""
+    `{code, values}` читається теж. Річ у запиті про покупку може дати `day_limit.code`."""
     вих = []
     def _код(x):
         if isinstance(x, str):
@@ -296,14 +295,26 @@ def коди_заяв(дані):
                 к += [у for п in ЗНАЧЕННЯ_КОДАМИ[к[0]] for у in (зн.get(п) or []) if isinstance(у, str)]
             return к
         return []
-    def _обхід(в):
+    def _обхід(в, річ=False):
         if isinstance(в, dict):
             for к, v in в.items():
+                if в is дані and к == "items" and isinstance(v, (list, tuple)):
+                    for x in v:
+                        _обхід(x, річ=True)
+                    continue
+                if річ and к == "day_limit" and isinstance(v, dict) and isinstance(код := v.get("code"), str):
+                    вих.append(код)
+                    continue
                 if к == "missing" and isinstance(v, list):
                     # 4381: словник причин лише для цього виклику; вкладені заяви теж мають визначення.
                     for x in v:
                         вих.extend(_код(x))
                         _обхід(x)
+                    continue
+                if річ and к in ("findings", "supports") and isinstance(v, list):
+                    for x in v:
+                        if isinstance(x, dict) and "code" in x:
+                            вих.extend(_код(x))
                     continue
                 if к in КЛЮЧІ_ЗАЯВ and isinstance(v, list):
                     for x in v:

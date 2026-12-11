@@ -23,7 +23,7 @@
 правила, що спираються на пороги площі, у outfit.py утримуються (сила ≤ верифікація).
 """
 import math
-from colorspace import to_lab, de00, lch
+from колір_простір_перетворення import to_lab, de00, lch
 from силует_реєстр import ТИПОВИЙ_КРІЙ
 import похибка_вимірів_тіла as _ПОХ
 

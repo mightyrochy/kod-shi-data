@@ -57,7 +57,7 @@ import паспорт_поля as _ПП
 from внутрішня_мова import заглушка as _заглушка, порожнє as _порожнє, текст as _текст
 from річ_з_фото import її_речі_шару as _її_речі
 import palettes as _ПЛ
-import colorspace as _cs
+import колір_простір_перетворення as _cs
 import паспорт_нагоди as _ПН, нагода_з_показу as _НП
 from occasion import ВЕЧІРНІ_ПОРИ
 import сценарій as _СЦ

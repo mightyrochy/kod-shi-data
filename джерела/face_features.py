@@ -189,10 +189,11 @@ def ознаки(F, source=None):
     # Старі ручні профілі могли містити лише hex. Розкладаємо його тут для всіх читачів.
     for імʼя, риса in риси.items():
         if риса.get("hex") and any(k not in риса for k in ("L", "a", "b", "C", "h")):
-            import colorspace
+            import колір_простір_риси
+            import колір_простір_надійність
             try:
-                поля = colorspace.поля_риси(hx(риса["hex"]), "очі" if імʼя.startswith("очі") else імʼя,
-                                            довіра=colorspace.довіра_рис((F.get("_meta") or {}).get("protocol")))
+                поля = колір_простір_риси.поля_риси(hx(риса["hex"]), "очі" if імʼя.startswith("очі") else імʼя,
+                                            довіра=колір_простір_надійність.довіра_рис((F.get("_meta") or {}).get("protocol")))
             except ValueError:
                 риса["помилка_кольору"] = "hex риси не читається як #rrggbb"
             else:
@@ -306,8 +307,8 @@ def сиве(f):
 
 def _ахроматична_межа():
     """Межа C*, нижче якої тон риси не визначений (`colorspace.ACHROMATIC_C`); фасад читається ліниво — коло імпортів."""
-    import colorspace
-    return float(colorspace.ACHROMATIC_C)
+    import колір_простір_шкіра
+    return float(колір_простір_шкіра.ACHROMATIC_C)
 
 
 def рівень_контрасту(gap):

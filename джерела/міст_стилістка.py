@@ -2,7 +2,7 @@
 """Міст `стилістка`: промпт відповіді про образ або покупку й читання відповіді.
 
 Про образ передає її речі й паспорт. Про покупку передає оцінених кандидатів, прив'язки кадрів
-і доступні речі до пари. Обидві задачі читають текст через `ВІДПОВІДЬ_СТИЛІСТКИ`.
+і доступні речі до пари. Оцінки покупки читає за номерами варіантів, щоб кожна лягла на свою картку.
 Якщо читач відхилив відповідь, він повертає промпт одного повтору.
 """
 import json as _json
@@ -17,6 +17,7 @@ import внутрішня_мова as _ВМ
 import нагода_з_показу as _НП
 import пакет_моделі as _ПМ
 import міст_помічниця as _МП  # запобіжник обіцянки — один на обох (Е2-межі-показу)
+from ядро import читач
 
 ЗОВНІШНІ_ВХОДИ = {
     "питання": "вхід із показу (`стилісткаП`): її питання про образ — вільний текст від перекладача "
@@ -28,6 +29,7 @@ import міст_помічниця as _МП  # запобіжник обіцян
     "відповідь_моделі": "вхід із показу: сира відповідь моделі на промпт першого кроку",
     "мова_тексту": "вхід із показу: мова відповіді — English із мовним шаром, Ukrainian без нього",
     "покупка": "вихід ядра покупки: оцінені кандидати, фотоприв'язки, власні речі та варіанти до пари",
+    "номери_покупки": "видимі номери кандидатів того самого виклику, до яких читач прив'язує оцінки",
     "pairings": "варіанти до пари з добору поточного дня (ядро.покупка._пари)",
     "for_items": "видимі номери кандидатів, до яких можна запропонувати річ із добору (ядро.покупка._пари)",
     "search": "запитані коди й підсумок збігів у каталозі (ядро.покупка.пошук)",
@@ -69,7 +71,7 @@ import міст_помічниця as _МП  # запобіжник обіцян
     вхід=(
         _ВИМ.поле("question", треба=True),
         _ЗП.Поле("items", "every candidate, with its visible position, full description or available record, and findings for her",
-                 "address every candidate separately, in order, by its name or position"),
+                 "give each candidate its own text under its id; findings and supports use statement_codes"),
         _ЗП.Поле("photos", "photo ids in the actual attachment order, with the ids of items in each photo"),
         _ЗП.Поле("own_items", "items she explicitly said she owns, in her words"),
         _ЗП.Поле("pairings", "catalogue items from the existing selection, and which candidate each may be worn with"),
@@ -82,7 +84,7 @@ import міст_помічниця as _МП  # запобіжник обіцян
         "how it will sit on her body, including the hem and waistband where applicable, "
         "and what its colour or shine does in her palette.",
         "Use the attached photos to identify the clothes. Keep each decision with its own item.",
-        "If the only information about an item is her description, explain what can be said from those words "
+        "For source=her_words, explain what can be said from her description "
         "and ask for the specific photo or measurement needed to judge fit or other unknowns.",
         "Explain what the findings and any day_limit establish for the stated day. A day_limit comes from its "
         "catalogue selection: bad_record or unsupported_kind means the item could not be checked there. "
@@ -90,6 +92,7 @@ import міст_помічниця as _МП  # запобіжник обіцян
         "A colour finding alone never establishes fit. Distance from the face alone never establishes "
         "that the colour suits her. If a finding is withheld or missing, explain the reason and say "
         "what she can show or measure to resolve it. For missing item_slot, ask which kind or listed slot she means. "
+        "For missing outfit, explain only what needs another piece and matters for her decision. "
         "Never claim an exact size without the measurements.",
         "If she asks whether or which item to buy, include «Перед покупкою звір свої мірки з таблицею розмірів крамниці.» once.",
         "When she asks you to choose among items, pick one first only when you can name the decisive difference "
@@ -99,14 +102,45 @@ import міст_помічниця as _МП  # запобіжник обіцян
         "Suggest how to wear each item using her own things or the supplied catalogue pairing options. "
         "You can describe a general kind or colour of pairing. Only call a specific item hers or in the catalogue "
         "when it is given as such.",
-        "When the search result says there are no results, say so in the first sentence. "
-        "Don't substitute a near match or make an offer, price or link up.",
+        "If unread lists a photo, tell her which photo you could not assess and ask for a clearer view of the item. "
+        "Don't make an offer, price or link up.",
     ),
-    вихід="LOOK_ANSWER",
+    вихід="PURCHASE_ANSWER",
+    скелет={"answer": "Ukrainian reply to her question, including the comparison if she asked for one",
+            "items": [{"id": "candidate id from items", "text": "Ukrainian assessment of this candidate only"}]},
     межі=("лише_вхід", "для_неї", "без_чисел_тіла", "без_шкал"),
     мова_промпту="en",
-    відповідь_як="текст",
+    скелет_наприкінці=True,
 )
+
+
+def _прийняти_покупку(сира, номери, промпт):
+    """Звіряє, що кожна оцінка належить видимому кандидатові цього виклику."""
+    текст = {"type": "string", "minLength": 1}
+    оцінка = {"type": "object", "required": ["id", "text"],
+              "properties": {"id": {"type": "integer", "enum": номери}, "text": текст}}
+    схема = {"type": "object", "required": ["answer"], "properties": {
+        "answer": текст, "items": {"type": "array", "items": оцінка}}}
+    межа = читач.Межа("purchase_answer", схема, {"answer": читач.ЦІЛЕ, "items": читач.Елементи("id")})
+    прочитане = читач.читати(сира, межа)
+    відповідь = прочитане.прийняті.get("answer", "").strip()
+    оцінки = {в["id"]: в["text"].strip() for в in прочитане.прийняті.values()
+             if isinstance(в, dict) and not _МП.обіцяє(в["text"])}
+    відсутні = sorted(set(номери) - оцінки.keys())
+    помилки = [f"{в.поле}: {в.чому}" for в in прочитане.відкинуті]
+    if відсутні:
+        помилки.append("missing assessments for candidates " + ", ".join(map(str, відсутні)))
+    if відповідь and _МП.обіцяє(відповідь):
+        відповідь = ""
+        помилки.append("answer must answer the question now")
+    if any(р.startswith("duplicate_record:") for р in прочитане.журнал):
+        помилки.append("give exactly one assessment for each candidate")
+    причина = "; ".join(помилки) or None
+    вихід = {"відповідь": відповідь, "оцінки": оцінки, "причина": причина, "журнал": прочитане.журнал}
+    if причина and промпт:
+        форма = _СВ.СхемаВідповіді(ід="purchase_answer", назва=ПИТАННЯ_ПОКУПКИ.вихід)
+        вихід["промпт_повтору"] = форма.промпт_повтору(промпт, причина)
+    return вихід
 
 
 def _річ(р):
@@ -179,7 +213,10 @@ def стилістка(вхід):
     """Ендпойнт моста `стилістка` (два кроки, див. шапку модуля)."""
     d = _json.loads(вхід) if isinstance(вхід, str) else (вхід or {})
     if d.get("відповідь_моделі") is not None:
-        return _json.dumps(прийняти(d["відповідь_моделі"], d.get("промпт")), ensure_ascii=False)
+        відповідь, джерело = d["відповідь_моделі"], d.get("промпт")
+        результат = (_прийняти_покупку(відповідь, d["номери_покупки"], джерело) if "номери_покупки" in d
+                     else прийняти(відповідь, джерело))
+        return _json.dumps(результат, ensure_ascii=False)
     if not str(d.get("питання") or "").strip():
         return _json.dumps(dict(помилка="нема питання"), ensure_ascii=False)
     if d.get("покупка") is not None:

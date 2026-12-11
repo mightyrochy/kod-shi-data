@@ -46,7 +46,7 @@ import фід_слот as _ФС
 import фід_слот
 import фід_розбір
 import фід_каталог
-import colorspace as _cs
+import колір_простір_перетворення as _cs
 
 ОПИС = _ЗП.Оголошення(
     задача="опис",

@@ -33,13 +33,14 @@ import суд_палітри  # noqa: E402
 with contextlib.redirect_stdout(io.StringIO()):
     runpy.run_path("тест_протоколу.py", run_name="__main__")
 # Той самий образ і геометрія, що в §129 прилади/розділи_гейтів.py.
-import colorspace as cs  # noqa: E402
+import колір_простір_перетворення as cs
+import колір_простір_риси  # noqa: E402
 import fit  # noqa: E402
 import outfit  # noqa: E402
 import суд_огляд  # noqa: E402
 
 тіло = fit.тіло(168, dict(плечі=98, груди=92, талія=74, стегна=99, високе_стегно=88))
-профіль = cs.features(cs.hx("#deb295"), cs.hx("#f1dbaa"), cs.hx("#759087"))
+профіль = колір_простір_риси.features(cs.hx("#deb295"), cs.hx("#f1dbaa"), cs.hx("#759087"))
 речі = [dict(id="a", слот="верх", hex="#8a7f74", тип="светр", верх_см=140, низ_см=95),
         dict(id="b", слот="низ", hex="#5b4e4d", тип="штани", верх_см=100, низ_см=5),
         dict(id="c", слот="взуття", hex="#22201e", тип="черевики", верх_см=10, низ_см=0)]

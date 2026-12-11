@@ -169,7 +169,7 @@ def аркуш(тека, ім, ключі, записи, пп, підписи):
 
 
 def main():
-    import colorspace as CS
+    import колір_простір_перетворення as CS
     ап = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     ап.add_argument("--тека", default=os.path.join(КОРІНЬ, "аудит", "проби", "поверхня_212"))
     тека = ап.parse_args().тека

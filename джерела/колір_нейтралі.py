@@ -18,8 +18,9 @@ from колір_простір_надійність import ДЖЕРЕЛО_ФОТ
 from силует_реєстр import ТИПОВА_МЕТА
 from реєстр_правил import ТИПОВИЙ_НАМІР
 import внутрішня_мова as _ВМ
-import colorspace as cs
-from colorspace import hx, lch, reliability, MIN_TO_EMIT
+import колір_простір_стеля as cs
+from колір_простір_перетворення import hx, lch
+from колір_простір_надійність import reliability, MIN_TO_EMIT
 from реєстр_правил import C, зн as _зн, сила_за_корпусом, перезважити
 from колір_річ import (не_вимір, відношення, опора_b,
     без_входу_кольору, межі_кольору, нейтраль_меж,

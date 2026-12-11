@@ -1,5 +1,5 @@
 import json, glob, os, math, sys
-sys.path.insert(0, "."); import colorspace as cs
+sys.path.insert(0, "."); import колір_простір_перетворення as cs
 def хр(i):
     return i.get("hex") and i.get("color") not in ("golden", "silvery", "pearly") and cs.lch(cs.hx(i["hex"]))[1] >= 15
 def дж(t):

@@ -5,7 +5,8 @@
 Запуск із `джерела`: python3 проби/акцент_аксесуара_882.py"""
 import sys, pathlib
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent.parent))
-import colorspace as cs, аксесуари_структура as АС
+import аксесуари_структура as АС
+import колір_простір_перетворення as cs
 сумка = dict(id="сумка", слот="сумка", назва="Сумка червона", lab=cs.hx("#c8102e"))
 нейтр = [dict(id="верх", слот="верх", назва="Блуза чорна", lab=cs.hx("#202020")),
          dict(id="низ", слот="низ", назва="Штани сірі", lab=cs.hx("#777777"))]

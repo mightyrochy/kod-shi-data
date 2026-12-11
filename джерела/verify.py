@@ -21,7 +21,7 @@ L*79 — і ніщо в системі не заперечило.
 import re, math
 import сценарій as _ПОГОДА
 import словник_кольору as _СК
-from colorspace import lch, to_lab, hx, de00
+from колір_простір_перетворення import lch, to_lab, hx, de00
 from колір_тон import (in_arc as _in_arc, нормувати as _нормувати, зсув_за_ходом as _зсув_за_ходом,
                       ширина_дуги as _ширина_дуги, дуга_в_дузі as _дуга_в_дузі,
                       кругове_середнє as _кругове_середнє)

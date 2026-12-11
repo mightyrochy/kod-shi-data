@@ -16,10 +16,12 @@ warnings.simplefilter("ignore")
 КОРІНЬ = pathlib.Path(__file__).resolve().parents[2]
 код = pathlib.Path(sys.argv[sys.argv.index("--код") + 1]).resolve() if "--код" in sys.argv else КОРІНЬ / "джерела"
 os.chdir(код); sys.path.insert(0, str(код))
-import colorspace as К, fit as ПС, міст_основи as М, brief as Б, поломки as ПЛ
+import fit as ПС, міст_основи as М, brief as Б, поломки as ПЛ
+import колір_простір_перетворення as К
+import колір_простір_риси
 
 print(f"код: {код}")
-ознаки = К.features(К.hx("#deb295"), К.hx("#f1dbaa"), К.hx("#759087"))
+ознаки = колір_простір_риси.features(К.hx("#deb295"), К.hx("#f1dbaa"), К.hx("#759087"))
 ТІЛА = [("стенд", 168, dict(плечі=98, груди=92, талія=74, стегна=99, високе_стегно=88)),
         ("пісочний", 168, dict(плечі=98, груди=92, талія=72, стегна=100)),
         ("яблуко", 160, dict(плечі=104, груди=104, талія=88, стегна=112)),

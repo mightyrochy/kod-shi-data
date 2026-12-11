@@ -7,7 +7,7 @@
 import json as _json
 
 from знання_речі import ВЛАСТИВОСТІ
-from colorspace import hx
+from колір_простір_перетворення import hx
 import колір_річ as _КР_ТИП
 
 ОПИС = (
