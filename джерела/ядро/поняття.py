@@ -309,7 +309,7 @@ class Пул(_Поняття):
     речі: tuple = ()
     слоти: dict = field(default_factory=dict)
     відкинуто: tuple = ()
-    нема_в_каталозі: tuple = ()
+    нестача: tuple = ()
     сміливих: object = НЕВІДОМО
     бюджет: object = НЕВІДОМО
     записи: dict = field(default_factory=dict)
