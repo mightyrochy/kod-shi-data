@@ -211,6 +211,7 @@ const ЛИШЕ_МОЇ_ОБРАЗИ = process.argv[2] === "--мої-образи"
 const ЛИШЕ_СЛІД_ЗБОЮ = process.argv.includes('--слід-збою');
 const ЛИШЕ_РЯДОК_УМОВ = process.argv.includes('--рядок-умов');
 const ЛИШЕ_ПОРЯДОК_КАРТОК = process.argv.includes('--порядок-карток');
+const ЛИШЕ_КОД_РЕЧІ_ДО_ФОТО = process.argv.includes('--код-речі-до-фото');
 const файлПоказу = process.argv.slice(2).find(а => !а.startsWith('--'));
 const ЗІБРАНИЙ = файлПоказу ? path.resolve(файлПоказу) : null;
 const шаблон = зібратиШаблонПоказу(ЗІБРАНИЙ || path.join(__dirname, "показ.html"));
@@ -999,6 +1000,114 @@ async function звіритиЩабельПлиток(){
   } finally { дом.window.close(); if (ядро) ядро.закрити(); }
 }
 
+/* #5873: код її речі з чинного часткового запису (`названі_речі[].запис.kind`) доходить через `власніРечіЯдраП`
+   до читача фото (`річ_з_фото`), тримає підтвердження за місцем, не ламає старих записів (`що`/`матеріал`) і
+   приводить до `чия: "моя"` у Ситуації та тієї самої `її-ф1` у складі (`знання.закріплені_речі`). */
+async function звіритиКодРечіДоФотоП(){
+  розділ("#5873. Розмова: код її речі доходить до читача фото");
+  const {дом, w, d, помилки} = сторінка({url: "https://mightyrochy.github.io/kod-shi-data/показ.html#ядро=1&міст=http://localhost:8787&т=tok-a1"});
+  const міст = (() => {
+    const п = require('child_process').spawn('python3', ['-u', '-c',
+      'import sys, json, bridge\n'
+      + 'from ядро.ситуація import з_json\n'
+      + 'from ядро import знання\n'
+      + 'for р in sys.stdin:\n'
+      + '    з = json.loads(р)\n'
+      + '    if з["ім"] == "закріплені":\n'
+      + '        речі = знання.закріплені_речі(з_json(з["дані"]))\n'
+      + '        вих = [{"ід": х.ід, "слот": х.слот, "фото_ід": х.фото_ід, "назва": х.назва, "чия": х.чия} for х in речі]\n'
+      + '    else:\n'
+      + '        вих = json.loads(bridge.виклик(з["ім"], json.dumps(з["дані"], ensure_ascii=False)))\n'
+      + '    print(json.dumps(вих, ensure_ascii=False), flush=True)'],
+      {cwd: __dirname, stdio: ['pipe', 'pipe', 'inherit']});
+    const чекають = [];
+    let буфер = '';
+    п.stdout.setEncoding('utf8');
+    п.stdout.on('data', ш => {
+      буфер += ш;
+      let і;
+      while ((і = буфер.indexOf('\n')) >= 0){ const р = буфер.slice(0, і); буфер = буфер.slice(і + 1); чекають.shift()(JSON.parse(р)); }
+    });
+    return {виклик: (ім, дані) => new Promise(в => { чекають.push(в); п.stdin.write(JSON.stringify({ім, дані}) + '\n'); }),
+            закрити: () => п.kill()};
+  })();
+  try {
+    await чекатиСтарт(w);
+    /* Записані відповіді Прогін-пачки-1012-3/ж1_робота_блуза_фото__1/VIDPOVIDI/обмін/00001.json і 00002.json */
+    const слова = "хочу на роботу образ із моєю блузою з фото і костюмом-двійкою";
+    const відп00001 = '{"reply":"Зрозуміла: образ на роботу з твоєю блузою з фото та твоїм костюмом-двійкою. Якщо хочеш, скажи, яка надворі погода, але це можна й пропустити.","need":"case","facts":{"occasion":{"value":"work","words":[2,3]},"role":null,"month":null,"weekday":null,"weather_band":null,"precipitation":null,"formality":{"value":"neat","words":[2,3],"derived":true},"dress_code":null,"movement":null,"surface":null,"duration_h":null,"walk_min":null,"goal":null,"goal_extra":null,"goal_zones":null,"palette":null,"intent":null},"stages":[{"place":"office","words":[2,3]}],"named_items":[{"record":{"kind":["blouse"]},"name_words":[7],"hers":"yes","words":[6,7,8,9]},{"record":{"nickname":["suit"]},"name_words":[11],"hers":"yes","words":[10,11]}],"story":[{"text":"She is dressing for a work day.","about":"occasion","words":[2,3]},{"text":"She will wear her own blouse, shown in the photo.","about":"named_items","words":[6,7,8,9]},{"text":"She wants the look built with her two-piece suit.","about":"named_items","words":[10,11]}],"app_action":{"intent":"not_requested"}}';
+    const відп00002 = '{"items":[{"photo":"ф1","name":"Pale yellow button-up shirt","slot":"top","kind":"shirt","color":"yellow","fabric":"cotton","cut":"relaxed","length":null,"length_cm":null,"pattern":"solid","formality":"neat","owner":"mine","frame":{"left":85,"top":45,"right":920,"bottom":940}}]}';
+    const промптиФото = [];
+    let відповідьФото = відп00002;
+    w.__міст5873 = async (ім, дані) => міст.виклик(ім, дані);
+    w.__відпЯдра5873 = async () => ({текст: відп00001});
+    w.__фотоМодель5873 = async (промпт) => { промптиФото.push(JSON.parse(промпт)); return відповідьФото; };
+    w.eval(`ПРОФІЛЬ_СТВОРЕНО = true; режим('сценарій');
+      МІСТ_П.токен = 'tok-a1';
+      містП = (ім, дані) => window.__міст5873(ім, дані);
+      відповідьМоделіЯдруП = з => window.__відпЯдра5873(з);
+      модельРукиП = (...а) => window.__фотоМодель5873(...а);
+      пікселіРечіП = async () => null;
+      реплікоюП = async () => ({текст: ''});
+      ФОТО_ВКЛАДЕНІ_П = [{ід:'ф1', тип:'image/jpeg', дані:'AAAA', ширина:768, висота:1024}];
+      показатиРозмову();`);
+    d.getElementById("чат-поле").value = слова;
+    await w.eval("слатиЧатП()");
+    await w.eval("ЧЕРГА_РОЗМОВИ_ЯДРА_П");
+    const власніУЗапиті = промптиФото[0]?.her_items_in_words || [];
+    const ситуація = JSON.parse(w.eval("JSON.stringify(ситуаціяЯдраП())"));
+    const речіФото = ситуація?.сказала?.речі_з_фото?.значення || [];
+    const закріплені = await міст.виклик("закріплені", ситуація);
+    тест("#5873: запит до фото несе код виду чинного запису (blouse) і не вигадує виду для nickname",
+         власніУЗапиті.length === 2
+         && власніУЗапиті[0].item_type === "blouse" && власніУЗапиті[0].status === "has"
+         && власніУЗапиті[1].item_type === undefined && власніУЗапиті[1].status === "has",
+         власніУЗапиті);
+    тест("#5873: після записаної відповіді 00002 Ситуація зберігає її блузу з чия='моя'",
+         речіФото.length === 1 && речіФото[0].ід === "ф1"
+         && речіФото[0].слот === "верх" && речіФото[0].чия === "моя" && речіФото[0].закріплена === true,
+         речіФото);
+    тест("#5873: у складі стоїть та сама річ її-ф1 з назвою 'блуза' і чия='моя'",
+         закріплені.length === 1 && закріплені[0].ід === "її-ф1"
+         && закріплені[0].слот === "верх" && закріплені[0].фото_ід === "ф1"
+         && закріплені[0].назва === "блуза" && закріплені[0].чия === "моя",
+         закріплені);
+    /* Інші непідтверджені місця на фото з owner='mine' тримають чинну межу (чия='невідомо') */
+    відповідьФото = JSON.stringify({items: [
+      {photo: "ф1", name: "Pale yellow button-up shirt", slot: "top", kind: "shirt", color: "yellow",
+       fabric: "cotton", cut: "relaxed", length: null, length_cm: null, pattern: "solid", formality: "neat",
+       owner: "mine", frame: {left: 85, top: 45, right: 920, bottom: 520}},
+      {photo: "ф1", name: "Black tailored trousers", slot: "bottom", kind: "trousers", color: "black",
+       fabric: "wool", cut: "straight", length: "maxi", length_cm: null, pattern: "solid", formality: "neat",
+       owner: "mine", frame: {left: 120, top: 520, right: 880, bottom: 920}},
+      {photo: "ф1", name: "Black leather loafers", slot: "shoes", kind: "loafers", color: "black",
+       fabric: "leather", cut: null, length: null, length_cm: null, pattern: "solid", formality: "neat",
+       owner: "mine", frame: {left: 180, top: 900, right: 820, bottom: 990}}]});
+    const кілька = await w.eval("речіЗФотоШаромП([{ід:'ф1', тип:'image/jpeg', дані:'AAAA', ширина:768, висота:1024}], {own_items: власніРечіЯдраП()}, {речі_з_фото: []})");
+    const заСлотом = с => (кілька.речі_з_фото || []).find(р => р.слот === с);
+    тест("#5873: непідтверджені місця (низ, взуття) попри owner='mine' лишаються чия='невідомо'",
+         заСлотом("верх")?.чия === "моя" && заСлотом("низ")?.чия === "невідомо" && заСлотом("взуття")?.чия === "невідомо",
+         (кілька.речі_з_фото || []).map(р => ({ід: р.ід, слот: р.слот, чия: р.чия})));
+    /* Збережена поведінка старих записів (що/матеріал без запис) та записів із кількома кодами */
+    const старіЙНові = JSON.parse(w.eval(`(() => {
+      const с = ситуаціяЯдраП();
+      с.сказала.названі_речі = [
+        {уривок: 'моя шовкова блуза', назва: 'блуза', що: 'blouse', матеріал: 'silk', колір: 'blue', крамниця: 'Vovk', її_річ: true},
+        {уривок: 'мої туфлі чи лофери', назва: 'туфлі', запис: {kind: ['pumps', 'loafers'], material: ['leather', 'suede']}, її_річ: true},
+        {уривок: 'чужа спідниця', запис: {kind: ['skirt']}, її_річ: false}];
+      return JSON.stringify(власніРечіЯдраП());
+    })()`));
+    тест("#5873: старий запис (що/матеріал) і запис із кількома кодами (kind/material) працюють, чужі речі відсіяні",
+         старіЙНові.length === 2
+         && старіЙНові[0].item_type === "blouse" && старіЙНові[0].fabric === "silk"
+         && старіЙНові[0].color_name === "blue" && старіЙНові[0].shop?.free_text === "Vovk"
+         && JSON.stringify(старіЙНові[1].item_type) === '["pumps","loafers"]'
+         && JSON.stringify(старіЙНові[1].fabric) === '["leather","suede"]',
+         старіЙНові);
+    тест("без винятків", помилки.length === 0, помилки);
+  } finally { міст.закрити(); дом.window.close(); }
+}
+
 async function звіритиДеньОцінки(){
   розділ("#5313. Оцінка з розмови ядра судить її день і палітру");
   const {дом, w, d, помилки} = сторінка({url: "https://mightyrochy.github.io/kod-shi-data/показ.html#ядро=1&міст=http://localhost:8787&т=tok-a1"});
@@ -1358,8 +1467,14 @@ async function тестМоїхОбразівП(){
   if (ЛИШЕ_ОДНЕ_РОЗУМІННЯ){
     await звіритиОднеРозуміння();
     await звіритиЩабельПлиток();
+    await звіритиКодРечіДоФотоП();
     дійшлоДоКінця = true;
     console.log(провалів ? ("ВПАЛО " + провалів) : "ОДНЕ РОЗУМІННЯ: усе зелене");
+    process.exit(провалів ? 1 : 0);
+  }
+  if (ЛИШЕ_КОД_РЕЧІ_ДО_ФОТО){
+    await звіритиКодРечіДоФотоП();
+    дійшлоДоКінця = true;
     process.exit(провалів ? 1 : 0);
   }
   if (ЛИШЕ_ДЕНЬ_ОЦІНКИ){
@@ -1389,6 +1504,7 @@ async function тестМоїхОбразівП(){
   }
   await звіритиРядокУмовП();
   await звіритиПорядокКартокЯдраП();
+  await звіритиКодРечіДоФотоП();
   розділ("1. СТАРТ БЕЗ ХЕША: повна збірка");
   {
     const {w, d, помилки} = сторінка({url: "https://mightyrochy.github.io/kod-shi-data/показ.html"});
