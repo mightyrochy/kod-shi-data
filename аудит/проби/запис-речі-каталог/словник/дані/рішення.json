@@ -1,75 +1,207 @@
 {
-  "про": "Рішення означенням: слова фрази поля → код. Ключ — головне слово (частина слова), далі послідовності слів, від довшої; «не_поле» — слова, з якими фраза не про це поле. Шкала руки тонша за слова описів: «short» не ділить щаблів, тож проміжок. «старшинство»: пара [точніший, розмитий] — коли фраза опису каже обидва, лишається точніший.",
-  "sleeve_length": {
-    "sleeve": {
-      "below the elbow": "below_elbow",
-      "above the elbow": "above_elbow",
-      "past the wrist": "hand",
-      "over the hand": "hand",
-      "over the hands": "hand",
-      "three-quarter": "below_elbow",
-      "three-quarter-length": "below_elbow",
-      "mid-forearm": "below_elbow",
-      "elbow-length": "elbow",
-      "elbow": "elbow",
-      "wrist": "wrist",
-      "wrists": "wrist",
-      "full-length": "wrist",
-      "long": "wrist",
-      "long-sleeved": "wrist",
-      "long-sleeve": "wrist",
-      "longsleeve": "wrist",
-      "short": "shoulder–above_elbow",
-      "short-sleeved": "shoulder–above_elbow",
-      "short-sleeve": "shoulder–above_elbow",
-      "cap": "shoulder",
-      "sleeveless": "sleeveless",
-      "no": "sleeveless"
-    },
-    "strap": {
-      "spaghetti": "straps",
-      "thin": "straps",
-      "narrow": "straps",
-      "wide": "straps",
-      "shoulder": "straps",
-      "strapless": "sleeveless"
-    },
-    "не_поле": [
-      "leather",
-      "strappy",
-      "bag",
-      "watch",
-      "buckle",
-      "ankle",
-      "chain",
-      "crossbody",
-      "handle",
-      "sandal",
-      "sandals",
-      "shoe",
-      "shoes",
-      "heel",
-      "heels",
-      "bra",
-      "slingback"
-    ],
-    "старшинство": [
-      [
-        "straps",
-        "sleeveless"
-      ],
-      [
-        "shoulder",
-        "shoulder–above_elbow"
-      ],
-      [
-        "above_elbow",
-        "shoulder–above_elbow"
-      ],
-      [
-        "elbow",
-        "shoulder–above_elbow"
-      ]
-    ]
-  }
+ "про": "Рішення означенням: слова фрази поля → код. Ключ — головне слово (частина слова), далі послідовності слів, від довшої; «не_поле» — слова, з якими фраза не про це поле. Шкала руки тонша за слова описів: «short» не ділить щаблів, тож проміжок. «старшинство»: пара [точніший, розмитий] — коли опис каже обидва, лишається точніший. Код «a|b» — «не певний» між a і b. З кожного входження головного слова береться найдовша фраза, яку поле приймає: коротші — її ж слова.",
+ "sleeve_length": {
+  "sleeve": {
+   "below the elbow": "below_elbow",
+   "above the elbow": "above_elbow",
+   "past the wrist": "hand",
+   "over the hand": "hand",
+   "over the hands": "hand",
+   "three-quarter": "below_elbow",
+   "three-quarter-length": "below_elbow",
+   "mid-forearm": "below_elbow",
+   "elbow-length": "elbow",
+   "elbow": "elbow",
+   "wrist": "wrist",
+   "wrists": "wrist",
+   "full-length": "wrist",
+   "long": "wrist",
+   "long-sleeved": "wrist",
+   "long-sleeve": "wrist",
+   "longsleeve": "wrist",
+   "short": "shoulder–above_elbow",
+   "short-sleeved": "shoulder–above_elbow",
+   "short-sleeve": "shoulder–above_elbow",
+   "cap": "shoulder",
+   "sleeveless": "sleeveless",
+   "no": "sleeveless"
+  },
+  "strap": {
+   "spaghetti": "straps",
+   "thin": "straps",
+   "narrow": "straps",
+   "wide": "straps",
+   "shoulder": "straps",
+   "strapless": "sleeveless"
+  },
+  "не_поле": [
+   "leather",
+   "strappy",
+   "bag",
+   "watch",
+   "buckle",
+   "ankle",
+   "chain",
+   "crossbody",
+   "handle",
+   "sandal",
+   "sandals",
+   "shoe",
+   "shoes",
+   "heel",
+   "heels",
+   "bra",
+   "slingback"
+  ],
+  "старшинство": [
+   [
+    "straps",
+    "sleeveless"
+   ],
+   [
+    "shoulder",
+    "shoulder–above_elbow"
+   ],
+   [
+    "above_elbow",
+    "shoulder–above_elbow"
+   ],
+   [
+    "elbow",
+    "shoulder–above_elbow"
+   ]
+  ]
+ },
+ "heel_shape": {
+  "heel": {
+   "block": "block",
+   "chunky": "block",
+   "stacked": "block",
+   "square": "block",
+   "stiletto": "stiletto",
+   "stiletto-style": "stiletto",
+   "kitten": "kitten",
+   "kitten-style": "kitten",
+   "wedge": "wedge",
+   "cone": "cone",
+   "tapered": "cone",
+   "flared": "flared",
+   "sculpted": "sculpted",
+   "sculptural": "sculpted",
+   "spool": "flared",
+   "flat": "none",
+   "no": "none",
+   "no visible": "none",
+   "slim": "kitten|stiletto",
+   "thin": "kitten|stiletto",
+   "slender": "kitten|stiletto",
+   "high slim": "stiletto",
+   "high thin": "stiletto",
+   "high slender": "stiletto",
+   "low slim": "kitten",
+   "low thin": "kitten",
+   "low slender": "kitten",
+   "flat block": "block|none",
+   "flat stacked": "block|none",
+   "stiletto-style kitten": "kitten",
+   "slim block": "block",
+   "thin block": "block",
+   "slender block": "block",
+   "narrow block": "block",
+   "tapered block": "cone",
+   "tapering block": "cone",
+   "block-shaped": "block"
+  },
+  "sole": {
+   "flat": "none",
+   "wedge": "wedge"
+  },
+  "flats": {
+   "flats": "none",
+   "ballet": "none"
+  },
+  "wedge": {
+   "wedge": "wedge",
+   "wedges": "wedge"
+  },
+  "не_поле": [],
+  "старшинство": [
+   [
+    "stiletto",
+    "kitten|stiletto"
+   ],
+   [
+    "kitten",
+    "kitten|stiletto"
+   ],
+   [
+    "stiletto",
+    "sculpted"
+   ],
+   [
+    "kitten",
+    "sculpted"
+   ],
+   [
+    "block",
+    "sculpted"
+   ],
+   [
+    "cone",
+    "sculpted"
+   ],
+   [
+    "flared",
+    "sculpted"
+   ],
+   [
+    "wedge",
+    "sculpted"
+   ],
+   [
+    "stiletto",
+    "cone"
+   ],
+   [
+    "kitten",
+    "cone"
+   ],
+   [
+    "kitten|stiletto",
+    "cone"
+   ],
+   [
+    "stiletto",
+    "none"
+   ],
+   [
+    "kitten",
+    "none"
+   ],
+   [
+    "block",
+    "none"
+   ],
+   [
+    "cone",
+    "none"
+   ],
+   [
+    "flared",
+    "none"
+   ],
+   [
+    "wedge",
+    "none"
+   ],
+   [
+    "sculpted",
+    "none"
+   ],
+   [
+    "kitten|stiletto",
+    "none"
+   ]
+  ]
+ }
 }
