@@ -4765,7 +4765,7 @@
             "foot",
             "floor"
            ],
-           "description": "Hem landmark on the body, for example mid_thigh for mini or mid_calf for midi."
+           "description": "Landmark on the body at which the hem ends."
           },
           "cut": {
            "type": "string",
@@ -4832,7 +4832,7 @@
             "mirror",
             "sparkly"
            ],
-           "description": "Reflection of light; for sequins use trim=sequins."
+           "description": "How much light the surface reflects."
           },
           "trim": {
            "type": "string",
@@ -4860,7 +4860,7 @@
             "chain",
             "buttons"
            ],
-           "description": "Added embellishment. Sequins are sequins; rhinestones and other shine are different."
+           "description": "Type of added embellishment. Use its exact code even when it also reflects light."
           },
           "material": {
            "type": "string",
@@ -7431,8 +7431,12 @@
           "description": "add a layer (jacket, cardigan, vest) or a strong accessory (belt, scarf, bold jewellery)"
          },
          {
-          "const": "focus_count_over_ceiling",
-          "description": "the outfit has more focuses than the ceiling: equal focuses put each other out, and the outfit reads busy; one colour repeated in several items is one focus (an echo), and a texture alone is not a focus (values: count — how many focuses, ceiling — the ceiling)"
+          "const": "outfit_no_focus",
+          "description": "the visible outfit has no focal point"
+         },
+         {
+          "const": "outfit_multiple_foci",
+          "description": "distinct prominent motifs on separate visible items compete for attention (values: at_least — the minimum number of focal points)"
          },
          {
           "const": "keep_one_focus_quiet_rest",
@@ -8688,7 +8692,7 @@
          },
          {
           "const": "item_opens_vetoed_zone",
-          "description": "item exposes a zone she keeps covered (zones): her personal limit"
+          "description": "the outfit as worn exposes a zone she keeps covered (zones); items mark where a replacement can close it"
          },
          {
           "const": "hem_above_her_limit",

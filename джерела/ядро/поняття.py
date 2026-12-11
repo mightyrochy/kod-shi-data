@@ -236,6 +236,8 @@ class Ситуація(_Поняття):
     # `Ситуації` вони не входять (показ тримає лише її день); пише їх той самий Ч1 (`ситуація.з_профілем`).
     план: InitVar[dict | None] = None
     риси: InitVar[dict | None] = None
+    # Ключі відкинутих записів і лише її цитати. До фактів дня та запиту стилістки вони не входять.
+    не_прийнято: dict | None = field(default=None, metadata={"пропустити_none": True})
 
     @classmethod
     def з_json(кл, д):
@@ -259,6 +261,16 @@ class Ситуація(_Поняття):
         object.__setattr__(self, "сказала", _блок("Ситуація.сказала", self.сказала, ПОЛЯ_СКАЗАЛА, self._ДЖЕРЕЛА_СКАЗАЛА))
         object.__setattr__(self, "виведено", _блок("Ситуація.виведено", self.виведено, ПОЛЯ_ВИВЕДЕНО,
                                                    self._ДЖЕРЕЛА_ВИВЕДЕНО))
+        if self.не_прийнято is not None:
+            if not isinstance(self.не_прийнято, Mapping) or any(
+                not isinstance(ключ, str) or not isinstance(уривки, (list, tuple))
+                or any(not isinstance(уривок, str) for уривок in уривки)
+                for ключ, уривки in self.не_прийнято.items()
+            ):
+                raise ХибнеЗначення("Ситуація.не_прийнято: ключі записів і списки цитат")
+            object.__setattr__(self, "не_прийнято", MappingProxyType({
+                ключ: tuple(уривки) for ключ, уривки in self.не_прийнято.items()
+            }) if self.не_прийнято else None)
 
 
 ПОЛЯ_РЕЧІ = ("тип", "довжина", "довжина_виробу", "тканина", "сезон_тканини", "крій", "візерунок", "блиск", "ошатність", "колір",
@@ -309,7 +321,7 @@ class Пул(_Поняття):
     речі: tuple = ()
     слоти: dict = field(default_factory=dict)
     відкинуто: tuple = ()
-    нема_в_каталозі: tuple = ()
+    нестача: tuple = ()
     сміливих: object = НЕВІДОМО
     бюджет: object = НЕВІДОМО
     записи: dict = field(default_factory=dict)

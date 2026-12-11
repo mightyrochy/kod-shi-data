@@ -122,15 +122,14 @@ from пошук_речі import ПАРАМЕТРИ_ПОШУКУ
     },
     "find_item": {
         "робить": "знайти в каталозі точні збіги за кодами її опису й оцінити кожен для неї",
-        "для_моделі": "finds and assesses shop items matching all requested codes; use trim=sequins for sequins",
+        "для_моделі": "finds and assesses shop items that match all requested codes",
         "коли": "she asks to find an item in the catalogue",
         "вхід": {"type": "object", "additionalProperties": False, "required": ["item_type"],
                  "properties": ПАРАМЕТРИ_ПОШУКУ},
         "вихід": {"type": "object", "additionalProperties": False, "required": ["done"], "properties": {
             "done": {"type": "boolean", "description": "чи пошук відбувся"},
-            "покупка": {"type": "object", "description": "збіги з даними спільного суду й підсумок пошуку"},
-            "catalogue_search": {"type": "object", "description": "заяви про результат пошуку"}}},
-        "показ": "картка під реплікою: фото, назви та ціни збігів; оцінку кожної речі каже стилістка",
+            "покупка": {"type": "object", "description": "збіги з даними спільного суду й підсумок пошуку"}}},
+        "показ": "картка під реплікою: фото, назви, ціни й оцінки стилістки для кожного збігу",
         "функція": "знайтиРічП",
     },
     # ПАЛІТРА (екран «Палітра»): ті самі входи, що чипи рядів «Гама» й «Основа» з «хай обере стилістка»; без аргументів —

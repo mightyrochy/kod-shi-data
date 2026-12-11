@@ -311,6 +311,11 @@ def коди_заяв(дані):
                         вих.extend(_код(x))
                         _обхід(x)
                     continue
+                if річ and к in ("findings", "supports") and isinstance(v, list):
+                    for x in v:
+                        if isinstance(x, dict) and "code" in x:
+                            вих.extend(_код(x))
+                    continue
                 if к in КЛЮЧІ_ЗАЯВ and isinstance(v, list):
                     for x in v:
                         вих.extend(_код(x))
