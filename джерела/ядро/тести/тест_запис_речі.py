@@ -1516,7 +1516,8 @@ class ВзуттяЗапису(unittest.TestCase):
         добір = пул.зібрати(день, 1, 17, каталог)
         з = запит.запит("складання", добір, день, {})
         таблиця = json.loads(з.модель["messages"][0]["content"])["pool"]
-        self.assertEqual(таблиця["cols"], ["n", "price", "kind", "description", "warmth", "dressiness"])
+        self.assertEqual(таблиця["cols"], ["n", "price", "kind", "description", "warmth", "dressiness",
+                                           "shop_composition"])
         рядки = {добір.записи[р[0]].ід: dict(zip(таблиця["cols"], р)) for р in таблиця["rows"]}
         self.assertEqual({ід: р["warmth"] for ід, р in рядки.items()},
                          {"ж-08779@favoriteshoes.com.ua": "unknown", "ж-10181@kasandra.ua": "light insulation",
@@ -1525,6 +1526,47 @@ class ВзуттяЗапису(unittest.TestCase):
         self.assertEqual({ід: р["description"] for ід, р in рядки.items()},
                          {ід: вхід["речі"][ід]["опис"] for ід in вхід["типи"]})
         self.assertIn("demi-season", рядки["ж-08779@favoriteshoes.com.ua"]["description"])
+
+    def test_склад_зі_слів_крамниці_доходить_стилістці_окремою_колонкою(self):
+        """Опис першого кроку пишуть із кадрів, а волокна, шкіри, підкладки, підошви й металу на фото напевно не видно:
+        запис бере їх лише зі слів крамниці (наряд #5654, п.2), і стилістці вони доходять колонкою `shop_composition`
+        (погоджено #5652, коментар 7620722294 у #5816). Вхід — три пари перегляду 05.12: шкіра й повна підкладка зі
+        слів крамниці, волокно й підошва — «невідомо»; вихід — колонка пулу. Друга половина — лише засвідчене
+        крамницею: матеріал з фото, «не певна» підкладка, волокно без назви й частка «невідомо» не доходять, а речі без
+        засвідченого складу колонка не має."""
+        from pathlib import Path
+
+        from ядро import пул
+        from ядро.поняття import Ситуація
+        from ядро.тести.тест_н2 import _запис
+
+        шлях = Path(__file__).with_name("фікстури") / "тепло_взуття_мороз.json"
+        вхід = json.loads(шлях.read_text(encoding="utf-8"))
+        каталог = [_запис(ід, "взуття", тип=тип, фото=["https://example.org/boots.jpg"], мітки_речі=вхід["речі"][ід])
+                   for ід, тип in вхід["типи"].items()]
+        день = Ситуація(1, {"смуга_погоди": Факт("cold", "її_слова", "холодно")})
+        добір = пул.зібрати(день, 1, 17, каталог)
+        таблиця = json.loads(запит.запит("складання", добір, день, {}).модель["messages"][0]["content"])["pool"]
+        self.assertIn("shop_composition", таблиця["cols"])
+        рядки = {добір.записи[р[0]].ід: dict(zip(таблиця["cols"], р)) for р in таблиця["rows"]}
+        self.assertEqual({ід: р["shop_composition"] for ід, р in рядки.items()},
+                         dict.fromkeys(вхід["типи"], {"material": "leather", "lining": "full"}))
+
+        верх = річ.читати({"id": "ж-тест-3", "слот": "верх", "ціна": 900, "фото": ["c.jpg"], "мітки_речі": {
+            "код": {"kind": "blouse", "material": "textile", "lining": {"uncertain": ["none", "partial"]},
+                    "fiber": [{"fiber": "silk", "share": 90, "part": "shell"},
+                              {"fiber": "elastane", "share": "невідомо", "part": "shell"},
+                              {"fiber": "невідомо", "share": 100, "part": "lining"}],
+                    "metal": "невідомо"},
+            "крамниця": ["fiber", "lining", "metal"], "опис": "A silk blouse."}})
+        self.assertEqual(запит._рядок("#1·03", верх, {"за": None})["shop_composition"],
+                         {"fiber": [{"fiber": "silk", "share": 90, "part": "shell"},
+                                    {"fiber": "elastane", "part": "shell"}]})
+        без_складу = річ.читати({"id": "ж-тест-4", "слот": "верх", "ціна": 900, "фото": ["d.jpg"], "мітки_речі": {
+            "код": {"kind": "blouse", "material": "textile"}, "опис": "A blouse."}})
+        рядок = запит._рядок("#1·04", без_складу, {"за": None})
+        self.assertEqual(рядок["shop_composition"], "unknown")
+        self.assertNotIn("shop_composition", запит._колонки_з_фактом(запит._КОЛОНКИ, [рядок]))
 
     def test_утеплення_нема_цілим_полем_читають_як_ступінь_нема(self):
         """Запис каже відсутність утеплення кодом «none» цілим полем (`запис.поле_запису` зводить `{"degree": "none"}`
