@@ -2327,7 +2327,15 @@ class Е3_СудженняДоходитьДоСтилістки(unittest.TestCa
                 доставлено = дріт["verdict"][0]["findings"]
                 судження = [з for з in знахідки if not з.get("без_входу")
                             and {з.get("сила"), з.get("регістр")}.isdisjoint(("питання", "утримано"))]
-                self.assertIn(правило_сцени, {з["правило"] for з in судження})
+                if правило_сцени == "K-OUT-01":
+                    верхній_шар, = (адреси[р["id"]] for р in каталог if р["слот"] == "верхній_шар")
+                    про_тепло, = (з for з in доставлено if з["rule"] == правило_сцени)
+                    self.assertEqual(про_тепло["code"], "outer_length_state_chosen_for_warmth")
+                    self.assertEqual(про_тепло["values"], {"weather_band": "deep_frost"})
+                    self.assertEqual(про_тепло["items"], [верхній_шар])
+                    self.assertNotIn("strength", про_тепло)
+                else:
+                    self.assertIn(правило_сцени, {з["правило"] for з in судження})
                 пропущено = []
                 for з in судження:
                     правило = з["правило"]
