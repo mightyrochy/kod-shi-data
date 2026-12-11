@@ -33,6 +33,7 @@ Haiku 5.5 з `слід-проби/ціна_проходу.py` (міст `x-cost-
 import argparse
 import base64
 import datetime
+import fcntl
 import glob
 import gzip
 import hashlib
@@ -445,6 +446,9 @@ def запушити(тека, гілка, рядки, номер):
     return False
 
 
+ЗАМОК_ТЕКИ = []  # відкритий файл замка теки стану: живе, доки живе процес
+
+
 def головна():
     а = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     а.add_argument("--стан", default="/tmp/каталог")
@@ -469,6 +473,15 @@ def головна():
     ПІДПИСКА["увімкнено"] = арг.підписка
     ЛИШЕ_ОПИС["увімкнено"] = арг.лише_опис
     os.makedirs(арг.стан, exist_ok=True)
+    # Одна тека стану — один процес: другий, хоч і запущений через `setsid` (у `ps` інших команд його не видно),
+    # нічого не читає й не пише — два процеси на одній теці дали 3 412 подвійних описів (паспорт, 11.12).
+    замок_теки = open(os.path.join(арг.стан, ".замок"), "w")  # noqa: SIM115 — замок тримається до виходу процесу
+    try:
+        fcntl.flock(замок_теки, fcntl.LOCK_EX | fcntl.LOCK_NB)
+    except BlockingIOError:
+        print(f"СТОП: теку стану {арг.стан} тримає інший процес проходу", flush=True)
+        return 9
+    ЗАМОК_ТЕКИ.append(замок_теки)
     журнал = os.path.join(арг.стан, "журнал.jsonl")
 
     # --- пул і стан

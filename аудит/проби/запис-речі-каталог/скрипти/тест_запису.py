@@ -169,6 +169,23 @@ class ПовнийЗапис(unittest.TestCase):
         self.assertEqual((бракує["статус"], бракує["причина"]),
                          ("збій", "чинний код просить більше відповідей, ніж записано"))
 
+    def test_другий_процес_на_тій_самій_теці_нічого_не_робить(self):
+        """Теку стану тримає перший процес: другий не читає, не пише й моделі не кличе; інша тека — іде."""
+        import fcntl
+        with tempfile.TemporaryDirectory(prefix="запис-речі-") as тека:
+            перший = open(Path(тека) / ".замок", "w")
+            fcntl.flock(перший, fcntl.LOCK_EX | fcntl.LOCK_NB)
+            with (patch.object(sys, "argv", ["прохід_каталог.py", "--стан", тека]),
+                  patch.object(прохід.П, "рядки_каталогу", side_effect=AssertionError("читає каталог")),
+                  patch.object(прохід, "обробити", side_effect=AssertionError("обробляє"))):
+                self.assertEqual(прохід.головна(), 9)
+            self.assertEqual(sorted(п.name for п in Path(тека).iterdir()), [".замок"])
+            перший.close()
+        with tempfile.TemporaryDirectory(prefix="запис-речі-") as тека, \
+                patch.object(sys, "argv", ["прохід_каталог.py", "--стан", тека]), \
+                patch.multiple(прохід.П, рядки_каталогу=lambda: [], v1=lambda: {}, пул=lambda *_: ([], {})):
+            self.assertEqual(прохід.головна(), 0)
+
     def test_відповідь_до_зупинки_лишається_в_рядку_журналу(self):
         """До причини зупинки додається відповідь, яку вже встиг одержати прохід."""
         офер = {"ід": "ж-стоп", "слот": "верх"}
