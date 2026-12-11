@@ -54,6 +54,20 @@ class День:
     профіль: object = field(default=None, compare=False, repr=False)
     частини: dict = field(default_factory=dict, compare=False, repr=False)
 
+    def __post_init__(self):
+        """Приводить часткові записи, подані трійками, до спільної форми прохання."""
+        прохання = []
+        for запис in self.бажання:
+            if isinstance(запис, dict):
+                прохання.append(запис)
+                continue
+            джерело, частковий, крамниця = запис
+            рядок = {"source": джерело, "her_wish": частковий}
+            if крамниця is not None:
+                рядок["shop"] = крамниця
+            прохання.append(рядок)
+        object.__setattr__(self, "бажання", tuple(прохання))
+
 
 @dataclass(frozen=True)
 class ВирокДня:
