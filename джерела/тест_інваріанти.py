@@ -66,6 +66,7 @@ import фід_добір
     "supports": "опори вироку окремо від зауважень у запитах ремонту, вибору й опису (`ядро/запит.py`, `_образ`; РП-32)",
     "roles": "ролі речей опори вироку (`ядро/запит.py`, `_заяви`, з `ядро/знання.py`, `заяви`; РП-32)",
     "без_опису": "рядок збою з даних JS-картки (`показ/ядро.js`, `карткаЯдраНаЕкранП`)",
+    "відкрито": "стан розкривача section.open у JSON-виводі стенда `Е2_ТекстКарткиЯдра._показ`",
     "рядки_невідомого": "видимі рядки розкривача з DOM у JSON-виводі стенда `Е2_ТекстКарткиЯдра._показ`",
     "вибір_виду": "замін одного виду в запиті ремонту (`ядро/дані/добір.json`)",
     "stages": "етапи дня в JSON запиту Ч4 (`ядро/запит.py`, `_день`)",
@@ -1002,18 +1003,17 @@ class Е3_ПолеБезПисача(unittest.TestCase):
         self.assertFalse(суд_чеклісти.вхід_є("довжина виробу в см", [сукня, пальто, туфлі], []))
         виміряне_пальто = dict(пальто, довжина_виробу_см=93, довжина_виробу_точка="лінія_плеча", край_джерело="виріб")
         різні_точки = [dict(сукня, довжина_виробу_точка="талія"), виміряне_пальто]
-        (утримання,) = краї(різні_точки)
-        self.assertEqual(утримання["заяви"][0]["values"]["reason"], "measured_from_different_points")
-        чеклісти = суд_чеклісти.чеклісти([утримання], різні_точки)
+        (_, розрив), = краї(різні_точки)
+        self.assertEqual(розрив, (None, None, "measured_from_different_points"))
+        чеклісти = суд_чеклісти.чеклісти([], різні_точки)
         клітинка = next(п for п in чеклісти["надлишок"] if п["пункт"] == 17)
-        self.assertEqual((клітинка["стан"], клітинка["чому"]), ("утримано", утримання["чому"]))
-        self.assertNotIn("бракує", клітинка)
+        self.assertEqual(клітинка["стан"], "без входу")
+        self.assertEqual(клітинка["бракує"][0]["facts"]["reason"], "measured_from_different_points")
 
         одна_точка = [сукня, виміряне_пальто]
-        чеклісти = суд_чеклісти.чеклісти([утримання, *краї(одна_точка)], одна_точка)
-        клітинка = next(п for п in чеклісти["надлишок"] if п["пункт"] == 17)
-        self.assertEqual(клітинка["стан"], "провал")
-        self.assertIn("K-OUT-03", [правило for правило, _ in клітинка["знахідки"]])
+        (_, розрив), = краї(одна_точка)
+        self.assertEqual(розрив, (7, 2.54, "measured_same_point"))
+        self.assertTrue(суд_чеклісти.вхід_є("довжина виробу в см", одна_точка, []))
 
     def test_вирок_країв_через_міст_оцінки(self):
         import колір_простір_перетворення
@@ -1034,7 +1034,7 @@ class Е3_ПолеБезПисача(unittest.TestCase):
         for довжина_сукні, довжина_пальта, стан, відсутні in (
             (None, None, "без входу", {"її-ф1", "її-ф2"}),
             (100, None, "без входу", {"її-ф2"}),
-            (100, 70, "утримано", set()),
+            (100, 70, "пройдено", set()),
             (100, 60, "пройдено", set()),
             (100, None, "не стосується", set()),
         ):
@@ -1061,13 +1061,7 @@ class Е3_ПолеБезПисача(unittest.TestCase):
                 else:
                     self.assertFalse(брак)
                     self.assertNotIn("бракує", клітинка)
-                if стан == "утримано":
-                    (знахідка,) = (з for з in суд["суд"]["findings"]
-                                   if з.get("правило") == "K-OUT-03" and з.get("сила") == стан)
-                    (факт,) = знахідка["заяви"]
-                    self.assertEqual(знахідка["сила_нп"], 0)
-                    self.assertEqual(факт["code"], "outer_edges_gap_measured")
-                    self.assertEqual((факт["values"]["gap_cm"], факт["values"]["error_cm"]), (30, 21.34))
+                self.assertNotIn("K-OUT-03", {з.get("правило") for з in суд["суд"]["findings"]})
                 for крок in ("оцінка_промпт", "допит_промпт"):
                     відповідь = виклик("оцінка", dict(крок=крок, суд=суд, питання="Що з довжинами?"))
                     тіло = json.loads(відповідь["промпт"])
@@ -1075,23 +1069,22 @@ class Е3_ПолеБезПисача(unittest.TestCase):
                              for н in тіло["check"]["points"]}
                     номер, стан_факту = точки[код]
                     self.assertRegex(номер, r"^f[0-9]+$")
-                    self.assertEqual(стан_факту, {"пройдено": "passed", "утримано": "held", "без входу": "no_input",
+                    self.assertEqual(стан_факту, {"пройдено": "passed", "без входу": "no_input",
                                                  "не стосується": "not_applicable"}[стан])
                     self.assertEqual(точки["interest_sources"][1], "failed")
                     self.assertNotIn('"gap_cm"', відповідь["промпт"])
                     self.assertNotIn('"error_cm"', відповідь["промпт"])
                     self.assertNotIn('"length_cm"', відповідь["промпт"])
                     self.assertFalse(any("item_length_cm" in п.get("no_input", []) for п in тіло["unknown"]))
-                if стан in ("утримано", "пройдено"):
+                if стан == "пройдено":
                     відомий = next(н for н, ф in тіло["facts"].items() if ф.get("field") == "outfit")
                     дійсне = "Оцінила речі на фото разом."
                     хибне = "Подоли майже збігаються."
-                    невідоме = "Відступ між подолами не підтвердився."
                     обр = виклик("оцінка", dict(крок="оцінка", суд=суд, відповідь_моделі=json.dumps({
                         "answer": [{"about": {відомий: "known"}, "says": дійсне},
                                    {"about": {номер: "failed"}, "says": хибне},
                                    {"about": {"ф1": "item"}, "says": "Сукня мені подобається."}],
-                        "unknown": [{"about": {номер: стан_факту}, "says": невідоме}] if стан == "утримано" else [],
+                        "unknown": [],
                         "verdict": "wear_as_is",
                     })))
                     self.assertEqual(обр["картка"]["відповідь"], дійсне)
@@ -1099,17 +1092,6 @@ class Е3_ПолеБезПисача(unittest.TestCase):
                     self.assertIn("unknown_fact", обр["повтор"])
                     self.assertNotIn("ф1", обр["повтор"])
                     self.assertNotIn(хибне, json.dumps(обр["картка"], ensure_ascii=False))
-                    if стан == "утримано":
-                        self.assertEqual(обр["картка"]["не_знаю"][0]["текст"], невідоме)
-                        відповідь_без_країв = json.dumps({
-                            "answer": [{"about": {відомий: "known"}, "says": дійсне}],
-                            "verdict": "wear_as_is", "unknown": [],
-                        })
-                        без_країв = виклик("оцінка", dict(крок="оцінка", суд=суд, відповідь_моделі=відповідь_без_країв))
-                        пропущені = [п for п in без_країв["сторож"] if п["чому"] == "unknown_facts_not_told"]
-                        self.assertIn(номер, пропущені[0]["про"])
-                        self.assertIn(номер, без_країв["повтор"])
-                        self.assertEqual(без_країв["картка"]["відповідь"], дійсне)
 
     def test_пізнє_утримання_не_входить_до_перевірених(self):
         """Пізнє утримання знімає прохід, а справжній провал лишається в знаменнику."""
@@ -3327,14 +3309,13 @@ class Е2_ТекстКарткиЯдра(unittest.TestCase):
     ЗАПИСАНІ_ЗНАХІДКИ = (
         ("K-SIL-10", "midi_proportion_decided_by_shoes", {"heel_cm": 6.5},
          "міді — найризикованіша довжина, і пропорцію вирішує взуття"),
-        ("K-OUT-23", "outer_length_share_of_height", {"length_cm": 52, "share_pct": 31}, "довжина 52 см = 31 % зросту"),
         ("K-OUT-30", "layer_test_over_real_layers", {},
          "layer test: міряти поверх тих шарів, які реально носитимуться"),
-        ("K-OUT-46", "outer_length_state_chosen_for_warmth",
-         {"weather_band": "frost", "share": 1.0, "suppressed_rules": []},
+        ("K-OUT-01", "outer_length_state_chosen_for_warmth",
+         {"weather_band": "frost"},
          "довжина й стан обрані ПО ТЕПЛУ, не по пропорції"),
-        ("K-OUT-02", "long_item_on_short_height_ranked", {"height_cm": 154},
-         "довга річ на зрості 154 см: довжина входить у ранг, а не у фільтр"),
+        ("K-FIT-02", "item_longer_than_her_body", {"height_cm": 154},
+         "річ довша, ніж її тіло"),
         # ошатність образу — заявою `ядро/величини/ошатність.py`, що замінила старе «рівень 4.5 при 5–6» (у ній щаблі
         # словами)
         ("K-KOH-01", "outfit_dressiness_off_occasion",
@@ -3431,7 +3412,7 @@ class Е2_ТекстКарткиЯдра(unittest.TestCase):
         слова = {код: слова_знахідки(код, значення) for _, код, значення, _ in self.ЗАПИСАНІ_ЗНАХІДКИ}
         self.assertEqual(set(знахідки), {код for код, с in слова.items() if с})
         for код, ф in знахідки.items():
-            # і зважена знахідка посадки (`long_item_on_short_height_ranked`, вага 0.25) — її словами, а не дією
+            # і зважена знахідка посадки (`item_longer_than_her_body`, вага 0.25) — її словами, а не дією
             self.assertNotIn("values", ф)
             self.assertEqual((ф.get("label"), set(ф)), (слова[код], {"state", "items", "label"}))
         текст = json.dumps(тіло, ensure_ascii=False)
@@ -3451,7 +3432,7 @@ class Е2_ТекстКарткиЯдра(unittest.TestCase):
         self.assertNotIn("fit_action", json.dumps(тіло["task"], ensure_ascii=False))
         self.assertEqual([р["says"] for р in картка["речення"]["advice"]], [self.ПОРАДА])
         # зважена знахідка посадки — одним реченням в основному тексті, і лише вона з усіх знахідок
-        посадка, = (н for н, ф in факти.items() if ф["state"] == "long_item_on_short_height_ranked")
+        посадка, = (н for н, ф in факти.items() if ф["state"] == "item_longer_than_her_body")
         self.assertEqual([п for п in тіло["task"]["rules"] if п.startswith("Знахідку посадки")],
                          [f"Знахідку посадки {посадка} скажи одним реченням у text про цю річ; в advice її не "
                           "повторюй: там лише те, як носити цей образ."])
