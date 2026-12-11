@@ -29,7 +29,7 @@ def _вісь(річ_, ситуація, вісь):
     "from_shop": ["material", "insulation"],
     "shop_says": {"heel_shape": "stiletto"},
     "description": "Чорні замшеві черевики з еластичними вставками з боків."}, ensure_ascii=False)
-ВІДПОВІДЬ_БИТА = json.dumps({"code": {"kind": "moon_boots", "tread": "deep", "dressiness": "neat–home",
+ВІДПОВІДЬ_БИТА = json.dumps({"code": {"kind": "moon_boots", "tread": "deep", "dressiness": "dressy",
                                        "heel_cm": -2}}, ensure_ascii=False)
 
 
@@ -412,13 +412,13 @@ class Розбір(unittest.TestCase):
         """Крок 6 #5657: код каже «невідомо», а слово моделі не губиться: у `слова` — слова поля, що не лягли у форму
         (код), слова крамниці у відповіді моделі й слова частин; «unknown» і порожні об'єкти — не слова."""
         р = запис.розібрати(ВІДПОВІДЬ_БИТА, "взуття")
-        self.assertEqual(р["слова"], {"code": {"dressiness": "neat–home", "heel_cm": -2}})
+        self.assertEqual(р["слова"], {"code": {"dressiness": "dressy", "heel_cm": -2}})
         текст = json.dumps({"code": {"kind": "ankle_boots", "heel_cm": "not applicable: flat boots", "tread": "unknown",
                                      "details": [{"what": "unknown", "where": "unknown"}],
                                      "insulation": {"degree": "unknown", "filling": "unknown"}},
-                            "shop_says": {"dressiness": "neat–home", "fit": "unknown"}}, ensure_ascii=False)
+                            "shop_says": {"dressiness": "dressy", "fit": "unknown"}}, ensure_ascii=False)
         р = запис.розібрати(текст, "взуття")
-        self.assertEqual(р["слова"], {"code": {"heel_cm": "not applicable: flat boots"}, "shop_says": {"dressiness": "neat–home"}})
+        self.assertEqual(р["слова"], {"code": {"heel_cm": "not applicable: flat boots"}, "shop_says": {"dressiness": "dressy"}})
         # виведене поле модель не пише — що написала, лишається словом, а код його виводить сам
         self.assertEqual(запис.розібрати(ВІДПОВІДЬ_ЧЕРЕВИКИ, "взуття")["слова"], {"code": {"nickname": "chelsea"}})
         self.assertNotIn("слова", запис.розібрати(json.dumps({"code": {"kind": "ankle_boots", "tread": "lug"}}), "взуття"))
@@ -437,14 +437,14 @@ class Розбір(unittest.TestCase):
             with self.subTest(слово=слово):
                 р = запис.розібрати(json.dumps({"code": {"heel_cm": слово}}), "взуття")
                 self.assertEqual(р["код"]["heel_cm"], код)
-                self.assertEqual(bool(р.get("слова")), код == НЕВІДОМО)
+                self.assertEqual(bool(р.get("слова")), код == НЕВІДОМО and слово != "uncertain")  # «uncertain» — стан
 
     def test_слова_частини_комплекту_йдуть_у_слова_набору_за_номером(self):
         набір = json.dumps({"code": {"kind": "set", "parts": [{"kind": "jacket", "slot": "верхній_шар"},
                                                               {"kind": "trousers", "slot": "низ"}],
                                      "exposure": "none", "lining": "none", "collar": "none", "rise": "unknown"}})
         повні = {"exposure": "none", "lining": "none", "collar": "none", "rise": "unknown"}  # таблиця, а не огризок
-        частини = {"jacket": {"kind": "jacket", "length": "neat–home", **повні},
+        частини = {"jacket": {"kind": "jacket", "length": -2, **повні},
                    "trousers": {"kind": "trousers", "fit": "relaxed", **повні}}
 
         def модель(системний, текст, фото):
@@ -455,7 +455,7 @@ class Розбір(unittest.TestCase):
                     return json.dumps({"code": код, "shop_says": {"fit": "loose"} if вид == "trousers" else {}})
             return набір
         р = запис.записати(None, "Костюм", ("a.jpg",), модель)
-        self.assertEqual(р["слова"], {"parts": {"1": {"code": {"length": "neat–home"}}}})
+        self.assertEqual(р["слова"], {"parts": {"1": {"code": {"length": -2}}}})
         self.assertEqual(р["частини_запису"][1]["крамниця_каже"], {"fit": "loose"})  # слово крамниці частини не губиться
 
     def test_вид_поза_переліком_дістає_код_від_назви_і_місце_від_слова(self):
@@ -581,8 +581,8 @@ class Розбір(unittest.TestCase):
 
     def test_none_для_переліку_один_обʼєкт_списком_і_обʼєкт_без_відомої_частини(self):
         # Записане з проходу 40 речей: «немає ремінців» — none простого поля «кілька»; утеплення одним об'єктом
-        # у списку; принт, чиї частини всі «невідомо», — той самий стан «невідомо» без збою; порожній перелік — не
-        # значення (поле невідоме, збій видно).
+        # у списку; принт, чиї частини всі «невідомо», — той самий стан «невідомо» без збою; порожній перелік —
+        # «нема» (правило таблиці: «none» за порожній перелік), а не збій, що гасить поле (наряд #5654, після п.6).
         р = запис.розібрати(json.dumps({"code": {
             "kind": "ankle_boots", "shoe_straps": "none", "insulation": [{"degree": "warm", "filling": "unknown"}],
             "print": [{"motif": "unknown"}], "trim": ["unknown"], "details": [],
@@ -592,7 +592,7 @@ class Розбір(unittest.TestCase):
         self.assertEqual(к["insulation"], {"degree": "warm", "filling": НЕВІДОМО})
         self.assertEqual(к["print"], НЕВІДОМО)
         self.assertEqual(к["trim"], НЕВІДОМО)  # ["unknown"] — той самий стан, без збою
-        self.assertEqual(к.get("details", НЕВІДОМО), НЕВІДОМО)
+        self.assertEqual(к["details"], "none")
         self.assertEqual(к["fastening"], "none")  # головна частина «нема» — поле «нема»
         self.assertEqual(к["metal_tone"], "none")
         # «none» поля з частинами доходить і до виведених полів (прізвисько читає утеплення й частини комплекту)
@@ -602,7 +602,7 @@ class Розбір(unittest.TestCase):
         self.assertEqual(запис.розібрати(діапазон, "верх")["код"]["dressiness"], "neat–smart")
         бахрома = [{"what": "fringe", "where": "hem", "motif": "none"}]  # частина «нема» — бахрома без мотиву
         self.assertEqual(запис.розібрати(json.dumps({"code": {"trim": бахрома}}), "верх")["код"]["trim"], бахрома)
-        self.assertEqual(sorted(з.split(":")[0] for з in р["збої"]), ["details"])
+        self.assertEqual(р["збої"], [])
 
     def test_пункт_із_самих_невідомих_частин_не_збій_і_не_губить_відомих(self):
         # Таблиця каталогу 11.12: details {"what": "unknown", "where": "unknown"} — збій форми у 3 092 речах, handles —
@@ -619,6 +619,74 @@ class Розбір(unittest.TestCase):
         # частина поза визначенням чи порожній об'єкт — і далі збій форми, а не «невідомо»
         self.assertIsNotNone(запис.поле_запису("details", {"colour": "unknown"}, "верх", повний=True)[1])
         self.assertIsNotNone(запис.поле_запису("details", [{}], "верх", повний=True)[1])
+
+    def test_значення_поза_переліком_не_гасить_поля(self):
+        """Наряд #5654, абзац після п.6: значення поза переліком не гасить усього поля. Форми — з відповідей таблиці
+        каталогу 11.12 (журнал проходу): слово поза словником відтінків, слово крамниці (`midi`, `beige`), порожній
+        перелік, «не певний» з однаковими кандидатами, об'єкт з одним ключем, частина пункту поза визначенням,
+        частина комплекту назвою виду, проміжок шкали, написаний з другого кінця."""
+        def поле(п, в, місце="верх"):
+            return запис.поле_запису(п, в, місце, повний=True)
+
+        # Колір: слово поза словником лишається як є на своєму місці, названі правильно — теж.
+        колір = [{"shade": "black", "share": 0.7}, {"shade": "milky white", "share": 0.3}]
+        self.assertEqual(поле("colour", колір), (колір, None))
+        self.assertEqual(запис.поле_факту("colour", колір, "верх"), ([{"shade": "black", "share": 1}], None))
+        # основний відтінок поза словником: запис тримає обидва, а читач кольору з другого не вигадує
+        основний = [{"shade": "light_grayish_yellow", "share": 0.6}, {"shade": "black", "share": 0.4}]
+        self.assertEqual(поле("colour", основний), (основний, None))
+        self.assertEqual(запис.поле_факту("colour", основний, "верх"), (None, None))
+        # Слова крамниці: не збій, а слово крамниці як є.
+        р = запис.розібрати(json.dumps({"code": {"kind": "skirt", "length": "mid_calf"},
+                                        "shop_says": {"length": "midi", "colour": "beige", "print": [],
+                                                      "sleeve_length": "short sleeve (короткий рукав)"}}), "низ")
+        self.assertEqual(р["збої"], [])
+        self.assertEqual(р["крамниця_каже"], {"length": "midi", "colour": [{"shade": "beige"}],
+                                               "sleeve_length": "short sleeve (короткий рукав)"})
+        склад = "100% polyester shell, 100% viscose lining"
+        р = запис.розібрати(json.dumps({"code": {"kind": "coat"}, "shop_says": {"fiber": склад, "heel_cm": "low"}}),
+                            "верхній_шар")
+        self.assertEqual((р["збої"], р["крамниця_каже"]), ([], {"fiber": [склад], "heel_cm": "low"}))
+        # Порожній перелік — «нема»; «не певний» з однаковими кандидатами — цей кандидат; «uncertain» — «невідомо».
+        self.assertEqual(поле("shoe_straps", [], "взуття"), ("none", None))
+        self.assertEqual(поле("heel_cm", {"uncertain": [2.5, 2.5]}, "взуття"), (2.5, None))
+        self.assertEqual(поле("length", "uncertain"), (НЕВІДОМО, None))
+        # Об'єкт з одним ключем там, де значення — слово: його значення; ключ-стан — стан.
+        self.assertEqual(поле("shoe_straps", [{"kind": "ankle"}], "взуття"), (["ankle"], None))
+        self.assertEqual(поле("surface_zone", {"zone": "all_over"}), (["all_over"], None))
+        self.assertEqual(поле("worn_at", {"value": "none"}, "кольє"), ("none", None))
+        self.assertEqual(поле("shop_season", {"unknown": True}), (НЕВІДОМО, None))
+        self.assertEqual(поле("shoe_straps", [{"kind": "over_toes", "where": "vamp"}], "взуття"), (["over_toes"], None))
+        self.assertEqual(поле("worn_at", ["unknown", "unknown"], "кольє"), (НЕВІДОМО, None))
+        self.assertEqual(поле("worn_at", [{"from": "unknown", "to": "unknown"}], "пояс"), (НЕВІДОМО, None))
+        # Слово крамниці під назвою поля, якого нема у визначенні, лишається серед слів як є.
+        розбір = запис.розібрати(json.dumps({"code": {"kind": "belt"}, "shop_says": {"width": "3 cm"}}), "пояс")
+        self.assertEqual((розбір["збої"], розбір["слова"]), ([], {"shop_says": {"width": "3 cm"}}))
+        # Слова замість об'єкта частин і кілька значень поля «одне» лишаються в повному записі як названо.
+        відкрите = "open toe and open heel; the upper is an open mesh of cord"
+        self.assertEqual(поле("exposure", відкрите, "взуття"), (відкрите, None))
+        self.assertEqual(запис.поле_факту("exposure", відкрите, "взуття"), (None, None))
+        self.assertEqual(поле("construction", ["jersey", "knit"]), (["jersey", "knit"], None))
+        self.assertEqual(поле("colour", [{"shade": "black", "share": "unknown"}]), ([{"shade": "black"}], None))
+        # Пункт, який не читається, випадає сам; прочитані поруч лишаються, збій називає те, що випало.
+        ремінці = [{"part": "front tab", "placement": "vamp"}, "ankle"]
+        з, збій = поле("shoe_straps", ремінці, "взуття")
+        self.assertEqual(з, ["ankle"])
+        self.assertIn("front tab", збій)
+        # Частина пункту поза визначенням лишається в записі; читач бере лише свої частини.
+        деталі = [{"what": "pleats", "where": "front", "note": "pressed"}]
+        self.assertEqual(поле("details", деталі, "низ"), (деталі, None))
+        self.assertEqual(запис.поле_факту("details", деталі, "низ"), ([{"what": "pleats", "where": "front"}], None))
+        # Слово поза шкалою лишається як є; проміжок, написаний з другого кінця, — той самий проміжок.
+        self.assertEqual(поле("length", "upper thigh"), ("upper thigh", None))
+        self.assertEqual(запис.поле_факту("length", "upper thigh", "верх"), (None, None))
+        self.assertEqual(поле("length", "mid_calf–below_knee", "низ"), ("below_knee–mid_calf", None))
+        # Шкали оцінок закриті: слова поза щаблями ошатності запис не тримає.
+        self.assertEqual(поле("dressiness", "dressy")[0], НЕВІДОМО)
+        # Частина комплекту назвою виду — та сама частина; мірка числом рядком — число.
+        self.assertEqual([ч["kind"] for ч in поле("parts", ["jacket", {"kind": "trousers"}], "комплект")[0]],
+                         ["jacket", "trousers"])
+        self.assertEqual(поле("shop_measurements", [{"what": "garment_length", "value": "34"}])[0][0]["value"], 34)
 
     def test_не_json_нічого_не_вгадує(self):
         р = запис.розібрати("вибачте, не можу", "верх")
