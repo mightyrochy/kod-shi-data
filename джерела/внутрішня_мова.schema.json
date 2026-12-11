@@ -4765,7 +4765,7 @@
             "foot",
             "floor"
            ],
-           "description": "Hem landmark on the body, for example mid_thigh for mini or mid_calf for midi."
+           "description": "Landmark on the body at which the hem ends."
           },
           "cut": {
            "type": "string",
@@ -4832,7 +4832,7 @@
             "mirror",
             "sparkly"
            ],
-           "description": "Reflection of light; for sequins use trim=sequins."
+           "description": "How much light the surface reflects."
           },
           "trim": {
            "type": "string",
@@ -4860,7 +4860,7 @@
             "chain",
             "buttons"
            ],
-           "description": "Added embellishment. Sequins are sequins; rhinestones and other shine are different."
+           "description": "Type of added embellishment. Use its exact code even when it also reflects light."
           },
           "material": {
            "type": "string",

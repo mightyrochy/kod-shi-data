@@ -2452,7 +2452,7 @@ const стан = vm.createContext({console, МОДЕЛЬ_П: '', ЧЕРГА_РО
     assert.deepEqual(Array.from(вхід.кадри), ['ф2']);
     return {покупка: {}, варіанти: []};
   },
-  відповідьПокупкиШаромП: async () => 'Покупка',
+  відповідьПокупкиШаромП: async () => ({відповідь: 'Покупка', оцінки: {}}),
 });
 vm.runInContext(fs.readFileSync('показ/розмова_ядра.js', 'utf8'), стан);
 стан.викликРозмовиЯдромП = async () => ({в: {відповідь: {need: 'item', reply: 'Записала'}}});
@@ -2538,6 +2538,9 @@ vm.runInContext(fs.readFileSync('показ/розмова_ядра.js', 'utf8')
                 промпт = json.loads(вхід["промпт"])
                 self.assertEqual(промпт["photos"], [{"photo": н, "items": [н]} for н in range(1, 6)])
                 self.assertEqual([к["id"] for к in промпт["items"]], list(range(1, 6)))
+                коди = промпт["task"]["statement_codes"]
+                self.assertIn("edge_not_judged_error_unknown", коди)
+                self.assertEqual(промпт["answer_schema"]["items"][0].keys(), {"id", "text"})
                 self.assertEqual([з.args[0].ід for з in судити.call_args_list], іди)
                 self.assertTrue(all(з.kwargs["версія_ситуації"] == з.args[1].версія for з in судити.call_args_list))
                 for к in промпт["items"]:
@@ -2545,6 +2548,123 @@ vm.runInContext(fs.readFileSync('показ/розмова_ядра.js', 'utf8')
                     self.assertTrue({з["rule"] for з in к["findings"] if з["rule"]} <= суд.правила_речі())
                 self.assertEqual(промпт["pairings"][0]["name"], каталог[0]["назва"])
                 self.assertEqual(промпт["pairings"][0]["for_items"], list(range(1, 6)))
+
+    def test_оцінка_кожного_варіанта_доходить_до_своєї_картки(self):
+        from textwrap import dedent
+
+        питання = "Яку купити?"
+        номери = [1, 2]
+        запит = виклик("стилістка", {"питання": питання, "покупка": {"items": [{"id": н} for н in номери]}})
+        часткова = {"answer": "Порівняю обидві.", "items": [{"id": 2, "text": "Оцінка другої."}]}
+        перша = виклик("стилістка", {"відповідь_моделі": json.dumps(часткова), "номери_покупки": номери,
+                                     "промпт": запит["промпт"]})
+        self.assertIn("1", перша["причина"])
+        self.assertIn("format_error", json.loads(перша["промпт_повтору"]))
+        друга = {"answer": "Перша краще відповідає її меті.", "items": [
+            {"id": 2, "text": "Оцінка другої."}, {"id": 1, "text": "Оцінка першої."}]}
+        сира = "Пояснення для неї\n```json\n" + json.dumps(друга, ensure_ascii=False) + "\n```"
+        прийнята = виклик("стилістка", {"відповідь_моделі": сира, "номери_покупки": номери, "промпт": запит["промпт"]})
+        self.assertIsNone(прийнята["причина"])
+        self.assertEqual(прийнята["оцінки"], {"1": "Оцінка першої.", "2": "Оцінка другої."})
+        браузер = dedent(r"""
+            const assert = require('node:assert/strict');
+            const fs = require('node:fs');
+            const vm = require('node:vm');
+            const відповідь = JSON.parse(process.argv[1]);
+            const фото = [{ід: 'ф1'}, {ід: 'ф2'}];
+            let викликів = 0;
+            const стан = vm.createContext({console, датаЯдраП: () => '2026-11-13',
+              ЄДИНА_СТОРІНКА: false, зібратиВхід: () => ({}), ЧЕРГА_РОЗМОВИ_ЯДРА_П: Promise.resolve(),
+              записПокупкиЗФотоП: async (_, фото) => фото,
+              містП: async (ім, вхід) => ({збої: [], покупка: {items: [{id: 1}, {id: 2}]},
+                варіанти: вхід.кадри.map((ід, н) => ({номер: н + 1, назва: 'Річ', фото: [ід]}))}),
+              відповідьПокупкиШаромП: async (_, покупка, кадри) => {
+                викликів++;
+                assert.deepEqual(Array.from(покупка.items, р => р.id), [1, 2]);
+                if (кадри.length) assert.deepEqual(Array.from(кадри, ф => ф.ід), ['ф1', 'ф2']);
+                return відповідь;
+              }, ел: () => ({вузли: [], appendChild(д) { this.вузли.push(д); return д; }}),
+              підписБезНазвиП: () => '', урлФотоП: ф => ф, фотоВласноїРечіП: ід => ід,
+              рядокЗмінноїПари: (річ, {позиціяКупівлі}) => [позиціяКупівлі, річ.фото, річ.підпис],
+            });
+            for (const шлях of ['показ/розмова_ядра.js', 'показ/екран/інструмент.js'])
+              vm.runInContext(fs.readFileSync(шлях, 'utf8'), стан);
+            стан.ситуаціяЯдраП = () => null;
+            стан.речіЗФотоЯдромП = async () => {};
+            (async () => {
+              const порада = await стан.порадаПокупкиЯдромП('Яку купити?', фото, null, {}, () => true);
+              assert.equal(порада.текст, відповідь.відповідь);
+              const картка = стан.карткаІнструментаП(порада.інструмент);
+              assert.deepEqual(JSON.parse(JSON.stringify(картка.вузли)),
+                [[1, 'ф1', 'Оцінка першої.'], [2, 'ф2', 'Оцінка другої.']]);
+              const пошук = {tool: 'find_item', done: true, покупка: {items: [{id: 1}, {id: 2}]},
+                варіанти: [{номер: 1, фото: 'к1'}, {номер: 2, фото: 'к2'}]};
+              const знайдено = await стан.порадаПокупкиЯдромП('Знайди мені таку', [], пошук, {}, () => true);
+              const збіги = стан.карткаІнструментаП(знайдено.інструмент);
+              assert.deepEqual(JSON.parse(JSON.stringify(збіги.вузли)),
+                [[1, 'к1', 'Оцінка першої.'], [2, 'к2', 'Оцінка другої.']]);
+              пошук.покупка.search = {result: 'catalogue_has_none'};
+              пошук.варіанти = [];
+              const порожньо = await стан.порадаПокупкиЯдромП('Знайди мені таку', [], пошук, {}, () => true);
+              assert.match(порожньо.текст, /немає речі/);
+              assert.equal(порожньо.інструмент, null);
+              assert.equal(викликів, 2);
+            })().catch(e => { console.error(e); process.exitCode = 1; });
+        """)
+        результат = subprocess.run(["node", "-e", браузер, json.dumps(прийнята)], cwd=ТУТ, capture_output=True, text=True)
+        self.assertEqual(результат.returncode, 0, результат.stderr)
+
+    def test_опис_покупки_без_фото_йде_до_того_самого_суду(self):
+        from unittest.mock import patch
+        from ядро import ситуація, суд
+        from ядро.поняття import НазванаРіч
+
+        опис = "Чорна спідниця, поділ на литці"
+        запис = {"kind": ("skirt",), "length": ("mid_calf",)}
+        її_річ = НазванаРіч("Моя синя блуза", запис={"kind": ("blouse",)}, її_річ=True)
+        купівля = НазванаРіч(опис, запис=запис, колір="black", її_річ=False)
+        день = ситуація.скласти(2, {"названі_речі": [її_річ, купівля]}, self._ДАТА)
+        вхід = {"дія": "оцінити", "дата": self._ДАТА, "ситуація": день.в_json(), "речі": [],
+                "названі_покупки": [опис, її_річ.уривок]}
+        with patch.object(суд, "судити_річ", wraps=суд.судити_річ) as судити:
+            вихід = виклик("покупка", вхід)
+        судити.assert_called_once()
+        самий_запис = судити.call_args.args[0]
+        self.assertEqual(самий_запис.код["length"].значення, "mid_calf")
+        покупка = вихід["покупка"]
+        self.assertEqual([(к["description"], к["source"]) for к in покупка["items"]], [(опис, "her_words")])
+        self.assertEqual([к["name"] for к in покупка["own_items"]], [її_річ.уривок])
+        self.assertEqual(покупка["photos"], [])
+
+    def test_край_зі_скрина_крамниці_судиться_для_двох_тіл(self):
+        кадри = ["ф1", "ф2"]
+        питання = "Яку з цих речей купити?"
+        запит = json.loads(виклик("покупка", {"дія": "промпт_фото", "кадри": кадри, "питання": питання})["промпт"])
+        запис = запит["answer_schema"]["properties"]["items"]["items"]["properties"]["record"]
+        self.assertEqual(запис["properties"]["shop_measurements"]["items"]["required"], ["label", "value"])
+        фото = {"items": [
+            {"id": "штани", "photos": ["ф1"], "record": {"code": {"kind": "trousers", "silhouette": "straight",
+                "length": "floor", "colour": "black"}, "shop_measurements": [{"label": "Довжина крокового шва", "value": "81 см"}]}},
+            {"id": "спідниця", "photos": ["ф2"], "record": {"code": {"kind": "skirt", "silhouette": "a_line",
+                "length": "mid_calf", "colour": "dark_gray"}, "shop_measurements": [
+                    {"label": "Довжина виробу", "value": "81"},
+                    {"label": "Довжина спідниці", "value": "81 см"},
+                    {"label": "Довжина спідниці", "value": "82 см"}]}},
+        ]}
+        читання = виклик("покупка", {"дія": "прочитати_фото", "кадри": кадри,
+                                     "відповідь_моделі": json.dumps(фото, ensure_ascii=False)})
+        речі = читання["речі"]
+        self.assertEqual(речі[0]["мітки_речі"]["мірки_крамниці"]["довжина_виробу"],
+                         {"value": 81, "unit": "cm", "source": "крамниця", "reference": "пах", "uncertainty_cm": 2.0})
+        self.assertNotIn("мірки_крамниці", речі[1]["мітки_речі"])
+        for зріст, мірки in zip((151, 183), self._ТІЛА):
+            with self.subTest(зріст=зріст):
+                суд = виклик("покупка", {"дія": "оцінити", "дата": self._ДАТА, "речі": речі, "кадри": кадри,
+                                         "профіль": {"мірки": {**мірки, "зріст": зріст}}})
+                промпт = json.loads(виклик("стилістка", {"питання": питання, "покупка": суд["покупка"]})["промпт"])
+                self.assertEqual(промпт["photos"], [{"photo": 1, "items": [1]}, {"photo": 2, "items": [2]}])
+                коди = {з["code"] for з in промпт["items"][0]["findings"] if not з["withheld"]}
+                self.assertEqual("item_longer_than_her_body" in коди, зріст == 151)
 
     def test_пошук_показує_тільки_збіги_за_кодами_і_судить_кожен(self):
         from unittest.mock import patch
@@ -6006,6 +6126,9 @@ class Ядро_ДобірЗаНагодоюЙМетою(unittest.TestCase):
     Купівля_РічВаріант.test_брак_входу_доходить_окремо_для_кожної_речі,
     Купівля_РічВаріант.test_видиме_місце_доходить_і_після_повтору,
     Купівля_Ядро.test_фото_проходять_до_стилістки_усі_з_висновками_цього_ходу,
+    Купівля_Ядро.test_оцінка_кожного_варіанта_доходить_до_своєї_картки,
+    Купівля_Ядро.test_опис_покупки_без_фото_йде_до_того_самого_суду,
+    Купівля_Ядро.test_край_зі_скрина_крамниці_судиться_для_двох_тіл,
     Купівля_Ядро.test_пошук_показує_тільки_збіги_за_кодами_і_судить_кожен,
     Купівля_Ядро.test_фото_зберігає_невідоме_й_двозначне_місце,
     Купівля_Ядро.test_межа_тканини_й_ошатності_доходить_до_стилістки,
