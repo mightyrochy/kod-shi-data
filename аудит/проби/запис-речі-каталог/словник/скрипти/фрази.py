@@ -14,6 +14,8 @@ import os, json, re, sys, collections
 ДІЄСЛОВА = {"is", "are", "was", "were", "sit", "sits", "end", "ends", "reach", "reaches", "stop", "stops", "fall", "falls",
             "come", "comes", "run", "runs", "finish", "finishes", "extend", "extends", "measure", "measures", "rises",
             "hits", "hit", "lands", "grazes", "skims"}
+# Зворот «coat is worn over a fitted top» — про те, з чим річ показано, а не про неї: на цих словах він кінчається.
+ПОКАЗ = {"worn", "paired", "styled", "layered", "teamed", "combined", "tucked", "matched"}
 ГОЛОВИ = {"neckline": ("neck",), "sleeve_length": ("sleeve", "strap"), "heel_shape": ("heel",)}
 def описи(журнал):
     ост = {}
@@ -67,7 +69,7 @@ def фрази_з_місцем(текст, голови, після_голови
             yield (і, "перед", " ".join(с[п:і + 1]))
         if і + 1 < len(с) and с[і + 1] in ДІЄСЛОВА:
             кін = і + 2
-            while (кін < len(с) and кін - і <= ДОВЖИНА_ЗВОРОТУ and с[кін] not in МЕЖА_ЗВОРОТУ and с[кін] != "with"
+            while (кін < len(с) and кін - і <= ДОВЖИНА_ЗВОРОТУ and с[кін] not in МЕЖА_ЗВОРОТУ and с[кін] != "with" and с[кін] not in ПОКАЗ
                    and not (с[кін] == "," and кін + 1 < len(с) and с[кін + 1] in НОВЕ_РЕЧЕННЯ)):
                 кін += 1
             for к in range(кін, і + 2, -1):
