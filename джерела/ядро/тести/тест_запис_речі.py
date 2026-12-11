@@ -495,7 +495,8 @@ class Розбір(unittest.TestCase):
 
     def test_none_для_переліку_один_обʼєкт_списком_і_обʼєкт_без_відомої_частини(self):
         # Записане з проходу 40 речей: «немає ремінців» — none простого поля «кілька»; утеплення одним об'єктом
-        # у списку; принт, чиї частини всі «невідомо», і порожній перелік — не значення (поле невідоме, збій видно).
+        # у списку; принт, чиї частини всі «невідомо», — той самий стан «невідомо» без збою; порожній перелік — не
+        # значення (поле невідоме, збій видно).
         р = запис.розібрати(json.dumps({"code": {
             "kind": "ankle_boots", "shoe_straps": "none", "insulation": [{"degree": "warm", "filling": "unknown"}],
             "print": [{"motif": "unknown"}], "trim": ["unknown"], "details": [],
@@ -503,8 +504,7 @@ class Розбір(unittest.TestCase):
         к = р["код"]
         self.assertEqual(к["shoe_straps"], "none")
         self.assertEqual(к["insulation"], {"degree": "warm", "filling": НЕВІДОМО})
-        self.assertEqual(к.get("print", НЕВІДОМО), НЕВІДОМО)
-        self.assertEqual([з.split(":")[0] for з in р["збої"] if з.startswith("print")], ["print"])
+        self.assertEqual(к["print"], НЕВІДОМО)
         self.assertEqual(к["trim"], НЕВІДОМО)  # ["unknown"] — той самий стан, без збою
         self.assertEqual(к.get("details", НЕВІДОМО), НЕВІДОМО)
         self.assertEqual(к["fastening"], "none")  # головна частина «нема» — поле «нема»
@@ -516,7 +516,23 @@ class Розбір(unittest.TestCase):
         self.assertEqual(запис.розібрати(діапазон, "верх")["код"]["dressiness"], "neat–smart")
         бахрома = [{"what": "fringe", "where": "hem", "motif": "none"}]  # частина «нема» — бахрома без мотиву
         self.assertEqual(запис.розібрати(json.dumps({"code": {"trim": бахрома}}), "верх")["код"]["trim"], бахрома)
-        self.assertEqual(sorted(з.split(":")[0] for з in р["збої"]), ["details", "print"])
+        self.assertEqual(sorted(з.split(":")[0] for з in р["збої"]), ["details"])
+
+    def test_пункт_із_самих_невідомих_частин_не_збій_і_не_губить_відомих(self):
+        # Таблиця каталогу 11.12: details {"what": "unknown", "where": "unknown"} — збій форми у 3 092 речах, handles —
+        # у 1 898, pockets — у 1 765; у 83 відповідях такий пункт стояв поруч із відомими, і поле губило їх цілим.
+        невідоме = {"what": "unknown", "where": "unknown"}
+        for в in (невідоме, [невідоме], [невідоме, "unknown"]):
+            self.assertEqual(запис.поле_запису("details", в, "верх", повний=True), (НЕВІДОМО, None))
+        self.assertEqual(запис.поле_запису("details", [невідоме, {"what": "pleats", "where": "unknown"}], "низ",
+                                           повний=True), ([{"what": "pleats", "where": НЕВІДОМО}], None))
+        застібка = [{"means": "zip", "where": "front", "visibility": "visible"},
+                    {"means": "unknown", "where": "unknown", "visibility": "unknown"}]
+        з, збій = запис.поле_запису("fastening", застібка, "верхній_шар", повний=True)
+        self.assertEqual((з, збій), ([{"means": "zip", "where": "front", "visibility": "visible"}], None))
+        # частина поза визначенням чи порожній об'єкт — і далі збій форми, а не «невідомо»
+        self.assertIsNotNone(запис.поле_запису("details", {"colour": "unknown"}, "верх", повний=True)[1])
+        self.assertIsNotNone(запис.поле_запису("details", [{}], "верх", повний=True)[1])
 
     def test_не_json_нічого_не_вгадує(self):
         р = запис.розібрати("вибачте, не можу", "верх")
