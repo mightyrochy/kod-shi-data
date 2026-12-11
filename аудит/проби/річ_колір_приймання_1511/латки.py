@@ -10,7 +10,7 @@ from pathlib import Path
 ТЕКА = Path(sys.argv[1]).resolve()
 sys.path.insert(0, str(ТЕКА / "main" / "джерела"))
 from PIL import Image
-import colorspace as CS, колір_простір_перетворення as P, surface as S
+import колір_простір_перетворення as P, surface as S
 ЛАТКИ = {"1.1": (307, 467, 533, 733), "4.1": (517, 750, 617, 1083), "5.1": (412, 591, 536, 824),
          "8.1": (210, 250, 330, 390), "11.1": (160, 400, 300, 560), "13.1": (316, 618, 508, 1030),
          "23.1": (296, 296, 667, 889), "24.1": (260, 380, 330, 540), "29.1": (367, 583, 700, 950),
@@ -23,9 +23,9 @@ for к, рам in ЛАТКИ.items():
     пікс = list(з.getdata())
     labs = [P.to_lab(p) for p in пікс]
     м = tuple(statistics.median(l[i] for l in labs) for i in range(3))
-    hx = CS.hex_з_lab(м); rh = р[к]["hex"]
+    hx = P.hex_з_lab(м); rh = р[к]["hex"]
     rl = P.to_lab([int(rh[i:i + 2], 16) for i in (1, 3, 5)])
-    вих.append([к, ",".join(map(str, рам)), hx, S.слово_з_lab(м)[0], rh, р[к]["код_main"], "%.2f" % CS.de00(м, rl)])
+    вих.append([к, ",".join(map(str, рам)), hx, S.слово_з_lab(м)[0], rh, р[к]["код_main"], "%.2f" % P.de00(м, rl)])
 with open(т + "/латки.tsv", "w", encoding="utf-8", newline="") as ф:
     csv.writer(ф, delimiter="\t", lineterminator="\n").writerows(вих)
 for в in вих: print("\t".join(в))

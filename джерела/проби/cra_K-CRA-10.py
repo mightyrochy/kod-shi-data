@@ -10,7 +10,7 @@
 import sys, pathlib, json, collections
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent.parent))
 import bridge as B
-import colorspace as КС
+import колір_простір_перетворення as КС
 
 with open("стенд_вх.json", encoding="utf-8") as файл:
     вх = json.load(файл)

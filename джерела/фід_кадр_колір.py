@@ -57,7 +57,7 @@ import re
 from фід_збагачення import центр_вікна as _центр_вікна
 from фід_фото import файл_фото as _файл_фото
 import фід_розбір as _ФР
-import colorspace as _КС
+import колір_простір_перетворення as _КС
 from фід_власник_кадру import доказ_варіанта as _доказ_варіанта
 import колір_річ as _КР_ТИП
 

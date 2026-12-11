@@ -10,7 +10,7 @@ sys.path.insert(0, str(корінь / "джерела"))
 import feed as Ф
 import фід_каталог as ФК
 import колір_річ as К
-import colorspace as Ц
+import колір_простір_перетворення as Ц
 import композитор_річ as Р
 import outfit as О
 

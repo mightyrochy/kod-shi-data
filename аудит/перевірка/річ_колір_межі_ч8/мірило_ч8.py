@@ -15,7 +15,9 @@ from pathlib import Path
 КОРІНЬ = Path(__file__).resolve().parents[3]
 ДЕРЕВО = Path(sys.argv[1]).resolve()
 sys.path.insert(0, str(ДЕРЕВО / "джерела"))
-import colorspace as КП, колір_відношення as ВІД, колір_річ as КР, колір_простір_стеля as СТ
+import колір_відношення as ВІД, колір_річ as КР, колір_простір_стеля as СТ
+import колір_тон as КП
+import колір_простір_перетворення
 import колір_простір_індукція as ІНД, колір_простір_риси as РИС, колір_хрома as ХР, verify, міст_вхід as МВ
 
 
@@ -34,7 +36,7 @@ def ч(x):
          if р[1] is not None]
 слова = [(к, в) for к, в in sorted(verify.ЛЕКСИКОН.items())]
 n = len(точки)
-lch = [КП.lch(tuple(р[1])) for р in точки]
+lch = [колір_простір_перетворення.lch(tuple(р[1])) for р in точки]
 записи = [КР.запис_кольору(dict(lab=list(р[1]))) for р in точки]
 записи_слів = [КР.запис_кольору(КР.опора_вікна(L=в[0:2], C=в[2:4], дуга=в[4])) for _, в in слова]
 тотожне, перетин = {}, {}
@@ -67,7 +69,7 @@ for н in range(1, 10):
     F = МВ.features(dict(шкіра=d["skin"], волосся=d["hair"], очі=d["eyes"]))[0]
     тотожне["покриття_ж%d" % н] = ч(ВІД.relation_coverage(F))
     for rel in КП.RELATIONS:
-        риси["ж%d/%s" % (н, rel)] = ч(dict(resonance=КП.resonance(F, rel), brief=ВІД.brief(F, rel)))
+        риси["ж%d/%s" % (н, rel)] = ч(dict(resonance=РИС.resonance(F, rel), brief=ВІД.brief(F, rel)))
 перетин["риси"] = риси
 with gzip.open(sys.argv[2], "wt", encoding="utf-8") as ф:
     json.dump(dict(точок=n, слів=len(слова), тотожне=тотожне, перетин=перетин), ф, ensure_ascii=False, sort_keys=True)
