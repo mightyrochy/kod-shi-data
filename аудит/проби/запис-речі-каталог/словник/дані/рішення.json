@@ -843,8 +843,6 @@
    "roll": "turtleneck",
    "mock-turtleneck": "turtleneck",
    "shirt": "shirt_collar",
-   "point": "shirt_collar",
-   "pointed": "shirt_collar",
    "spread": "shirt_collar",
    "classic": "shirt_collar",
    "button-down": "shirt_collar",
@@ -878,7 +876,9 @@
    "sailor": "sailor",
    "collarless": "none",
    "no": "none",
-   "without": "none"
+   "without": "none",
+   "point collar": "shirt_collar",
+   "pointed collar": "shirt_collar"
   },
   "lapel": {
    "band": "band",
@@ -900,8 +900,6 @@
    "roll": "turtleneck",
    "mock-turtleneck": "turtleneck",
    "shirt": "shirt_collar",
-   "point": "shirt_collar",
-   "pointed": "shirt_collar",
    "spread": "shirt_collar",
    "classic": "shirt_collar",
    "button-down": "shirt_collar",
@@ -935,7 +933,9 @@
    "sailor": "sailor",
    "collarless": "none",
    "no": "none",
-   "without": "none"
+   "without": "none",
+   "point collar": "shirt_collar",
+   "pointed collar": "shirt_collar"
   },
   "turtleneck": {
    "band": "band",
@@ -957,8 +957,6 @@
    "roll": "turtleneck",
    "mock-turtleneck": "turtleneck",
    "shirt": "shirt_collar",
-   "point": "shirt_collar",
-   "pointed": "shirt_collar",
    "spread": "shirt_collar",
    "button-down": "shirt_collar",
    "shirt-style": "shirt_collar",
@@ -991,7 +989,9 @@
    "sailor": "sailor",
    "collarless": "none",
    "no": "none",
-   "without": "none"
+   "without": "none",
+   "point collar": "shirt_collar",
+   "pointed collar": "shirt_collar"
   },
   "neck": {
    "band": "band",
@@ -1013,8 +1013,6 @@
    "roll": "turtleneck",
    "mock-turtleneck": "turtleneck",
    "shirt": "shirt_collar",
-   "point": "shirt_collar",
-   "pointed": "shirt_collar",
    "spread": "shirt_collar",
    "button-down": "shirt_collar",
    "shirt-style": "shirt_collar",
@@ -1047,7 +1045,9 @@
    "sailor": "sailor",
    "collarless": "none",
    "no": "none",
-   "without": "none"
+   "without": "none",
+   "point collar": "shirt_collar",
+   "pointed collar": "shirt_collar"
   },
   "не_поле": [
    "collarbone",
@@ -1093,8 +1093,6 @@
    "roll": "turtleneck",
    "mock-turtleneck": "turtleneck",
    "shirt": "shirt_collar",
-   "point": "shirt_collar",
-   "pointed": "shirt_collar",
    "spread": "shirt_collar",
    "button-down": "shirt_collar",
    "shirt-style": "shirt_collar",
@@ -1127,7 +1125,9 @@
    "sailor": "sailor",
    "collarless": "none",
    "no": "none",
-   "without": "none"
+   "without": "none",
+   "point collar": "shirt_collar",
+   "pointed collar": "shirt_collar"
   },
   "перед_головою": [
    "alongside",
@@ -6460,6 +6460,7 @@
    "include",
    "includes",
    "including",
+   "matching",
    "mirror",
    "over",
    "paired",
@@ -6492,7 +6493,92 @@
    "ankle",
    "foot",
    "floor"
-  ]
+  ],
+  "голови_місць": {
+   "=mini": [
+    "сукня",
+    "низ",
+    "верхній_шар",
+    "комплект"
+   ],
+   "=midi": [
+    "сукня",
+    "низ",
+    "верхній_шар",
+    "комплект"
+   ],
+   "=maxi": [
+    "сукня",
+    "низ",
+    "верхній_шар",
+    "комплект"
+   ],
+   "=dress": [
+    "сукня",
+    "комплект"
+   ],
+   "=skirt": [
+    "низ",
+    "сукня",
+    "комплект"
+   ],
+   "=jumpsuit": [
+    "сукня",
+    "комплект"
+   ],
+   "=trousers": [
+    "низ",
+    "комплект"
+   ],
+   "=jeans": [
+    "низ",
+    "комплект"
+   ],
+   "=pants": [
+    "низ",
+    "комплект"
+   ],
+   "=shorts": [
+    "низ",
+    "комплект"
+   ],
+   "=coat": [
+    "верхній_шар",
+    "комплект"
+   ],
+   "=jacket": [
+    "верхній_шар",
+    "комплект"
+   ],
+   "=top": [
+    "верх",
+    "комплект"
+   ],
+   "=sweater": [
+    "верх",
+    "верхній_шар",
+    "комплект"
+   ],
+   "=cardigan": [
+    "верх",
+    "верхній_шар",
+    "комплект"
+   ],
+   "=blouse": [
+    "верх",
+    "комплект"
+   ],
+   "=shirt": [
+    "верх",
+    "верхній_шар",
+    "комплект"
+   ],
+   "=tunic": [
+    "верх",
+    "сукня",
+    "комплект"
+   ]
+  }
  },
  "print": {
   "=print": {
