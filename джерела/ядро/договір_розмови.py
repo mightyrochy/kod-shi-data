@@ -36,6 +36,7 @@ def _перелік(значення):
 _СЛОВА = {"type": "array", "items": {"type": "integer", "minimum": 1}, "minItems": 1,
           "description": "Numbers of her words this comes from (her numbered words in conversation)"}
 _БУЛЕВЕ = {"type": "boolean"}
+СХЕМУ_СТИЛІСТЦІ = "stylist_choice"
 # `about` речення → поле її Ситуації, яке воно описує.
 ПОЛЯ_ОПИСУ = {**{к: о["поле"] for к, о in ДАНІ["факти"].items()},
               "refusals": "відмови", "stages": "етапи", "wishes": "бажання", "named_items": "названі_речі"}
@@ -143,7 +144,15 @@ _З_КАРТКИ = {"type": "boolean", "const": True,
 
 
 def _факт(опис):
-    поля = {"value": _значення_факту(опис), "words": _СЛОВА, "derived": _БУЛЕВЕ}
+    значення = _значення_факту(опис)
+    if опис["поле"] == "схема":
+        значення["enum"].append(СХЕМУ_СТИЛІСТЦІ)
+        значення["description"] = (
+            "In her latest message, record the palette scheme she chooses, or "
+            f"{СХЕМУ_СТИЛІСТЦІ} if she explicitly leaves the scheme to the stylist. "
+            "Give her words and leave derived unset for delegation. Base and gamut have their own tool arguments."
+        )
+    поля = {"value": значення, "words": _СЛОВА, "derived": _БУЛЕВЕ}
     if опис["вид"] == "щабель":
         return _обʼєкт({**поля, "from_card": _З_КАРТКИ}, "value")
     return _обʼєкт(поля, "value", "words")

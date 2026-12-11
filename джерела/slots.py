@@ -56,14 +56,6 @@ def _слоти(*коди):
         "bracelet", "brooch", "ring", "glasses", "watch", "gloves",
     )
 )
-# Суд ремесла окремо бачить підвіску.
-СЛОТИ_ТРЕТЬОЇ_РЕЧІ_РЕМЕСЛА = (
-    _слоти(
-        "outerwear", "scarf", "belt", "headwear", "jewelry", "earrings", "necklace", "collar_necklace",
-        "ring", "bracelet", "brooch", "watch", "glasses",
-    )
-    + ("підвіска",)
-)
 # Контрольна рука впізнає також успадкований слот «комбінезон».
 СЛОТИ_ТІЛА_ПОЛОМОК = _слоти("top", "bottom", "dress", "outerwear") + ("комбінезон",)
 СЛОТИ_ПРИКРАС_ПОЛОМОК = _слоти("earrings", "necklace", "collar_necklace", "bracelet", "ring")
