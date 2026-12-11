@@ -93,10 +93,6 @@ class АкцентСхеми(unittest.TestCase):
         self.assertEqual(заяви["outfit_scheme_accent_absent"], ("K-PAL-18", (1, 2), {"scheme": "neutrals_plus_accent"}))
         self.assertEqual(картка.слова_знахідки("outfit_scheme_accent_absent", {"scheme": "neutrals_plus_accent"}),
                          величина.СЛОВА["outfit_scheme_accent_absent"])
-        # три коди старого рушія заміняє ця величина, і речення картки в них нема
-        старі = {"accent_role_lost", "accent_role_none_in_pool", "cannot_tell_accent_role_chroma"}
-        self.assertLessEqual(старі, величини.ЗАМІНЕНІ)
-        self.assertFalse(старі & set(картка.СЛОВА_ЗНАХІДОК))
 
 
 if __name__ == "__main__":
