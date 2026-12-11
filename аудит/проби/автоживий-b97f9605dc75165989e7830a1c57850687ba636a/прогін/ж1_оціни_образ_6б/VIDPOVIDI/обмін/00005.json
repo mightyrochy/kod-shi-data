@@ -1,0 +1,28 @@
+{
+ "версія": 1,
+ "запит": {
+  "model": "qwen/qwen3.5-9b",
+  "max_tokens": 4000,
+  "messages": [
+   {
+    "role": "user",
+    "content": [
+     {
+      "type": "text",
+      "text": "{\"task\": {\"role\": \"You are a personal stylist. Put together one outfit for her case.\", \"rules\": [\"Items one per line, garments first, then shoes and accessories: what it is, cut, length, color with its hex code, fabric.\", \"An outer layer only when the weather needs it; in the warm or hot band there is none.\", \"Last, why this outfit works, in 3–4 sentences.\"], \"limits\": [\"Do not name lightness numbers, body measurements or height in numbers, or body-type labels, and do not say you had limits.\", \"The answer is plain text laid out as the rules say, not JSON.\"], \"language\": \"English\", \"answer\": \"OUTFIT_TEXT\", \"input\": [\"\\\"case\\\" — her case: the occasion, where and when, the weather, the dress code, her wishes and refusals — as codes, her own words as quotes; do not take an item that goes against her refusals or her words\", \"\\\"goal_zones\\\" — the body zones she wants to draw the eye away from, with any goal; keep these zones quiet; the rest of the look follows goal\", \"\\\"person\\\" — facts about her from her photo and measurements, without conclusions: colors in hex (one per measurement), sizes in cm\"]}, \"case\": {\"her_day_in_words\": \"She is going to work in the office today.\", \"goal\": \"unknown\", \"goal_priorities\": \"unknown\", \"goal_zones\": \"unknown\", \"intent\": [], \"wishes\": \"unknown\", \"refusals\": \"unknown\", \"jewelry\": \"unknown\", \"makeup\": \"unknown\", \"palette_scheme\": \"unknown\", \"named_items\": [], \"day\": {\"occasion\": {\"value\": \"work\", \"source\": \"вивела\"}, \"role\": {\"value\": \"worker\", \"source\": \"вивела\"}, \"month\": \"unknown\", \"weekday\": \"unknown\", \"weather_band\": \"unknown\", \"wind_band\": \"unknown\", \"precipitation\": \"unknown\", \"formality\": \"unknown\", \"movement\": \"unknown\", \"walk_min\": \"unknown\", \"surface\": \"unknown\", \"duration_hours\": \"unknown\", \"season\": {\"value\": \"winter\", \"source\": \"дата\"}, \"formality_range\": \"unknown\", \"light\": \"unknown\", \"salt\": \"unknown\", \"dress_code\": \"unknown\", \"stages\": [{\"place\": \"unknown\", \"outdoors\": \"unknown\", \"part_of_day\": \"unknown\", \"source\": \"її_слова\"}], \"unknown\": [\"month\", \"weekday\", \"weather_band\", \"wind_band\", \"precipitation\", \"formality\", \"movement\", \"walk_min\", \"surface\", \"duration_hours\", \"formality_range\", \"light\", \"salt\", \"dress_code\"]}}, \"person\": {\"skin_hex\": \"#b48e77\", \"hair_hex\": \"#c4b3a4\", \"eyes_hex\": \"#4a6b4b\", \"height_cm\": 168, \"girths_cm\": {\"shoulders\": 98, \"bust\": 92, \"waist\": 74, \"hips\": 99}}}"
+     }
+    ]
+   }
+  ],
+  "temperature": 1
+ },
+ "відповідь": {
+  "status": 200,
+  "contentType": "application/json",
+  "headers": {
+   "x-model": "qwen/qwen3.5-9b"
+  },
+  "body": "{\"content\":[{\"type\":\"text\",\"text\":\"Structured wool-blend blazer, sharp shoulder cut, midi length in charcoal grey (#36454F), heavy woven fabric.\\nSilk-poplin blouse, relaxed collar, hip length in soft cream (#FFFDD0), smooth lightweight fabric.\\nWide-leg tailored trousers, straight leg, ankle length in dark slate blue (#1C2A38), fluid stretch wool fabric.\\nChunky leather ankle boots, block heel, mid-calf length in espresso brown (#3B2F2F), supple calfskin fabric.\\nPearl stud earrings and a simple gold pendant necklace to complement the warm skin tone without adding clutter.\\n\\nThis outfit works because the structured blazer provides professional polish while the flowing trousers and relaxed blouse balance the silhouette for comfortable all-day movement. The neutral palette of charcoal, cream, and deep blue flatters her warm skin and olive-toned eyes, creating a sophisticated yet approachable look suitable for an office setting. By avoiding any outer layer despite the winter season data, the focus remains on the quality of the tailoring and the harmony between the textures of wool, silk, and leather.\"}],\"usage\":{\"input_tokens\":690,\"output_tokens\":232},\"stop_reason\":\"end_turn\"}",
+  "секунд": 3.2
+ }
+}

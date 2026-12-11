@@ -1,0 +1,28 @@
+{
+ "версія": 1,
+ "запит": {
+  "model": "qwen/qwen3.5-9b",
+  "max_tokens": 4000,
+  "messages": [
+   {
+    "role": "user",
+    "content": [
+     {
+      "type": "text",
+      "text": "{\"task\": {\"role\": \"You read the description of an outfit and list its items as data.\", \"rules\": [\"One object per item — garment, shoes, bag, accessory, jewelry — in the order of the description, with its words and hex.\", \"One item carries one thing — of two alternatives list the first; a note in brackets is not an item.\", \"Slot \\\"accessory\\\" is for an item no other slot fits.\", \"\\\"is_outfit\\\" says whether the description is an outfit: no — when in place of items it has a refusal, a question or a note.\"], \"limits\": [\"Rely only on the input: do not invent what it does not contain.\", \"The answer is one JSON object following \\\"answer_schema\\\", without explanations and without ```.\"], \"language\": \"English\", \"answer\": \"ITEM_LIST\", \"answer_schema\": {\"is_outfit\": \"yes|no\", \"items\": [{\"name\": \"<what the item is>\", \"details\": \"<its cut, length and fabric>\", \"slot\": \"top|bottom|dress|set|outerwear|shoes|bag|scarf|headwear|belt|tights|socks|jewelry|earrings|collar_necklace|necklace|brooch|bracelet|ring|glasses|gloves|watch|swimwear|underwear|accessory\", \"color_hex\": \"<#rrggbb or null>\", \"worn\": \"<true, or false when the description says the outfit goes without it>\"}]}, \"input\": [\"\\\"description\\\" — the outfit description\"]}, \"description\": \"Structured wool blend blazer, tailored fit with padded shoulders, charcoal gray (#36454F), heavy woven wool.\\nCrisp cotton poplin blouse, relaxed collar and boxy silhouette, crisp white (#FFFFFF), breathable plain weave.\\nHigh-waisted wide-leg trousers, straight leg cut that flows to the ankle, dark navy (#000080), durable twill fabric.\\nLeather ankle boots with a low block heel, rounded toe and sturdy sole, rich black (#000000), smooth grained leather.\\nDelicate gold bar necklace, thin chain link design, polished yellow gold (#FFD700), solid metal.\\nThis outfit works because the structured blazer provides a professional barrier against the winter cold while maintaining a sharp office-appropriate silhouette. The wide-leg trousers elongate the figure and allow for comfortable movement throughout a busy workday without sacrificing style. Neutral tones create a cohesive, understated look that lets accessories shine, perfectly balancing the need for warmth with workplace formality.\"}"
+     }
+    ]
+   }
+  ],
+  "temperature": 1
+ },
+ "відповідь": {
+  "status": 200,
+  "contentType": "application/json",
+  "headers": {
+   "x-model": "qwen/qwen3.5-9b"
+  },
+  "body": "{\"content\":[{\"type\":\"text\",\"text\":\"{\\\"is_outfit\\\": \\\"yes\\\", \\\"items\\\": [{\\\"name\\\": \\\"blazer\\\", \\\"details\\\": \\\"tailored fit with padded shoulders\\\", \\\"slot\\\": \\\"outerwear\\\", \\\"color_hex\\\": \\\"#36454F\\\", \\\"worn\\\": true}, {\\\"name\\\": \\\"blouse\\\", \\\"details\\\": \\\"relaxed collar and boxy silhouette\\\", \\\"slot\\\": \\\"top\\\", \\\"color_hex\\\": \\\"#FFFFFF\\\", \\\"worn\\\": true}, {\\\"name\\\": \\\"trousers\\\", \\\"details\\\": \\\"high-waisted wide-leg straight leg cut that flows to the ankle\\\", \\\"slot\\\": \\\"bottom\\\", \\\"color_hex\\\": \\\"#000080\\\", \\\"worn\\\": true}, {\\\"name\\\": \\\"ankle boots\\\", \\\"details\\\": \\\"low block heel rounded toe sturdy sole smooth grained leather\\\", \\\"slot\\\": \\\"shoes\\\", \\\"color_hex\\\": \\\"#000000\\\", \\\"worn\\\": true}, {\\\"name\\\": \\\"necklace\\\", \\\"details\\\": \\\"delicate gold bar thin chain link design polished yellow gold solid metal\\\", \\\"slot\\\": \\\"jewelry\\\", \\\"color_hex\\\": \\\"#FFD700\\\", \\\"worn\\\": true}]}\"}],\"usage\":{\"input_tokens\":565,\"output_tokens\":243},\"stop_reason\":\"end_turn\"}",
+  "секунд": 3.093
+ }
+}
