@@ -2162,6 +2162,10 @@ def _опис_keep_by():
                               "code). Said only when the records make it certain; a colour beside a neutral is "
                               "not judged. Repair: for an item named, items for the same place that surely remove "
                               "it, each already tried in this outfit; taking one is your choice",
+    "outfit_analogous_no_value_step": "the colour scheme chosen for the day is analogous, and the named items "
+                                     "are in neighbouring colour families without a distinct step of lightness "
+                                     "between them (values: scheme — analogous). Said only when the records "
+                                     "make it certain. Describe how close the colours are in lightness in this outfit",
     "outfit_tonal_texture_uniform": "the colour scheme chosen for the day is tonal, where texture variation is "
                                     "obligatory, and all the large items of the outfit share one surface texture "
                                     "by their records (values: scheme — scheme code, surface — the surface "
