@@ -3030,10 +3030,8 @@ def _опис_keep_by():
                                        "template knee, cm from floor, when she keeps her legs covered; items — "
                                        "the garment)",
     "other_item_within_her_coverage": "another item within her coverage",
-    "large_item_repeats_makeup_colour": "a large item repeats the colour of her make-up (zone) at de00 ΔE00: "
-                                        "tone-on-tone with the lips, a slip unless it is the intent",
-    "neighbour_shade_or_declare_tone_on_tone": "take a neighbouring shade of the same hue, or keep it and declare "
-                                               "the tone-on-tone look as deliberate",
+    "large_item_repeats_makeup_colour": "a large garment repeats the chosen lip colour. Keep a deliberate match "
+                                        "or try a neighbouring shade",
     "fabric_formality_vs_cut": "fabric (fabric) is dressier or plainer than the cut (direction: higher|lower)",
     "same_item_fabric_level_or_cut_level": "the same item in fabric of level fabric_level, or the same cut at "
                                            "level cut_level (formality levels)",
@@ -4158,7 +4156,7 @@ _ВИД_НЕПЕРЕВІРЕНОГО = "card_unchecked"
 РЕМОНТ_СКЛАДУ = frozenset((
     "build_from_coat_inward", "carrier_itself_in_face_window", "cut_adds_volume_at_level", "cut_glides_over_level",
     "declare_break_or_register_covering_occasion", "keep_look_say_why_it_holds_day", "keep_two_three_carriers",
-    "lead_look_to_target_shape", "move_edge_to_cm", "needs_third_piece", "neighbour_shade_or_declare_tone_on_tone",
+    "lead_look_to_target_shape", "move_edge_to_cm", "needs_third_piece",
     "one_grammar_or_declared_break", "one_white", "remove_this_item", "walk_failed_blandness_points",
 ))
 РЕМОНТ_ПОРАДА = frozenset((
