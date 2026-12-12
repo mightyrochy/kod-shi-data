@@ -279,10 +279,10 @@
     following=true;ЧАТ_П.push(note);ЧАТ_ГОЛОСОМ_П=false;ФОТО_ВКЛАДЕНІ_П=[];input.value='';
     позначитиЗміну();показатиРозмову();зберегтиЧернетку();close();say('Збережено в нагоді.');schedule();
   }
+  function modelReady(){return !localNotes()&&!!МІСТ_П.токен;}
   function protectModel(ev){
     const b=ev.target.closest('#чат-слати,#зб-зібрати,#зб-пуск,#оц-оцінити');if(!b||b.disabled)return;
-    const official=location.hostname==='mightyrochy.github.io',custom=МІСТ_П.адреса&&МІСТ_П.адреса!==ТИПОВИЙ_МІСТ_П;
-    if((official||custom)&&МІСТ_П.токен)return;
+    if(modelReady())return;
     if(b.id==='чат-слати'&&!node('чат-поле').value.trim()&&!node('чат-вкладення').children.length)return;
     if(b.id==='оц-оцінити'&&!node('оц-фото')?.querySelector('img'))return;
     if((b.id==='зб-зібрати'||b.id==='зб-пуск')&&чогоБракує().length)return;
@@ -344,6 +344,6 @@
   const pair=window.createMirrorPair({node,ik,escape,button,money,tone,dialog,close,route,showExtra,closeExtras,
     available,hasCase,heading:setHeading,refresh:schedule,closeDrawer:()=>setDrawer(false),openDrawer:focus=>setDrawer(true,focus)});
   for(const [k,v] of Object.entries({...handlers,...pair.handlers}))actions.set(k,v);
-  window.MirrorRoom={pair,ik,escape,button,money,tone,dialog,close,route,showExtra,startWords,say,currentExtra:()=>extra,activeProfile,available,register:(k,fn)=>actions.set(k,fn),refresh:schedule};
+  window.MirrorRoom={pair,ik,escape,modelReady,button,money,tone,dialog,close,route,showExtra,startWords,say,currentExtra:()=>extra,activeProfile,available,register:(k,fn)=>actions.set(k,fn),refresh:schedule};
   start();
 })();

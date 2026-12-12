@@ -144,6 +144,11 @@
                       null
                     ]
                   },
+                  "hem_visible": {
+                    "description": "Is this item's hem visible as worn in this outfit? Leave unknown when uncertain.",
+                    "type": ["string", "null"],
+                    "enum": ["yes", "no", null]
+                  },
                   "visible_under_coat": {
                     "type": [
                       "string",
