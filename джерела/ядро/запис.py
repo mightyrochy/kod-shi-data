@@ -607,7 +607,7 @@ def _частина_комплекту(в, повний):
             код[поле] = значення
     if збої and not повний:
         raise _Поза("; ".join(збої))
-    return {"slot": місце, **код}, збої
+    return {"slot": місце, **_відкритість(код)}, збої
 
 
 def поле_запису(поле, в, місце, *, повний=False):
@@ -778,6 +778,32 @@ def _порожнє_слово(в):
     return в is None
 
 
+def _відкритість(код):
+    """Одна проєкція для опису, скриншота покупки та вже збережених ознак."""
+    if not any(п in код for п in ("toe_opening", "toe_contour", "heel_opening")):
+        return код
+    код = dict(код)
+    # Попередні запити про відкриті пальці перевіряють toe_shape=open.
+    # Окремо зберігаємо контур. З його форми закритість не випливає.
+    форма = код.get("toe_shape")
+    контури = ПОЛЯ["toe_contour"]["значення"]["коди"]
+    if код.get("toe_opening") == "open" and форма in контури and код.get("toe_contour") in (None, "unknown", НЕВІДОМО):
+        код["toe_contour"] = форма
+    if код.get("toe_opening") == "open":
+        код["toe_shape"] = "open"
+    elif форма == "open" and код.get("toe_opening") == "closed":
+        код["toe_opening"] = НЕВІДОМО
+        код["toe_shape"] = код.get("toe_contour") if код.get("toe_contour") in контури else НЕВІДОМО
+    elif форма in (None, "unknown", НЕВІДОМО) and код.get("toe_contour") in контури:
+        код["toe_shape"] = код["toe_contour"]
+    if код.get("heel_opening") == "open" and код.get("heel_back") in (None, НЕВІДОМО):
+        # Відкрита п’ята не свідчить, чи є ремінець. Обидва варіанти відкриті для погоди.
+        код["heel_back"] = {НЕ_ПЕВНИЙ: ["open", "strap"]}
+    if код.get("toe_opening") == "open" or код.get("heel_opening") == "open":
+        код["water_protection"] = "not_protected"
+    return код
+
+
 def розібрати(текст, місце):
     """Відповідь моделі → повний запис із кодом, джерелами, описом і збоями форми."""
     # Той самий читач, що на інших межах (`ядро.читач`): перший JSON-обʼєкт; огорожа й текст довкола — не вада.
@@ -794,6 +820,7 @@ def розібрати(текст, місце):
             код[поле] = значення
         if в == "uncertain" or ((збій or значення is None) and поле != "parts" and not _порожнє_слово(в)):
             слова.setdefault("code", {})[поле] = в  # слово моделі, яке не лягло у форму поля, не губиться (п.7 паспорта)
+    код = _відкритість(код)
     з_крамниці = [п for п in сире.get("from_shop") or [] if isinstance(п, str) and п in код
                   and "крамниця" in ПОЛЯ[п]["джерела"]] if isinstance(сире.get("from_shop"), list) else []
     крамниця = sorted({*з_крамниці, *(п for п in код if "фото" not in ПОЛЯ[п]["джерела"])},
@@ -1050,6 +1077,7 @@ def факти(запис):
     код = запис.get("код") if isinstance(запис, dict) else None
     if not isinstance(код, dict):
         return {}
+    код = _відкритість(код)
     крамниця = set(запис.get("крамниця") or ())
     вихід = {}
     for поле, з in код.items():
@@ -1169,19 +1197,6 @@ def з_опису(опис, відповідь, місце_речі=None, *, к�
         дані = {}
         додаткові = {п: в for п, в in код.items() if п not in ПОЛЯ}
         код = _без_крамниці(код)
-    # Попередні запити про відкриті пальці перевіряють toe_shape=open.
-    # Окремо зберігаємо контур. З його форми закритість не випливає.
-    форма = код.get("toe_shape")
-    контури = ПОЛЯ["toe_contour"]["значення"]["коди"]
-    if код.get("toe_opening") == "open" and форма in контури and код.get("toe_contour") in (None, "unknown", НЕВІДОМО):
-        код["toe_contour"] = форма
-    if код.get("toe_opening") == "open":
-        код["toe_shape"] = "open"
-    elif форма == "open" and код.get("toe_opening") == "closed":
-        код["toe_opening"] = НЕВІДОМО
-        код["toe_shape"] = код.get("toe_contour") if код.get("toe_contour") in контури else НЕВІДОМО
-    elif форма in (None, "unknown", НЕВІДОМО) and код.get("toe_contour") in контури:
-        код["toe_shape"] = код["toe_contour"]
     дані["code"] = {п: _форма_факту(п, в) for п, в in код.items()}
     дані["description"] = опис
     запис = розібрати(json.dumps(дані, ensure_ascii=False), місце_речі)

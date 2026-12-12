@@ -31,6 +31,33 @@ class ЗаписЗОпису(unittest.TestCase):
             self.assertEqual(факти["sleeve_length"].значення, "wrist")
             self.assertEqual(факти["dressiness"].джерело, "модель_каталогу")
 
+    def test_відкритий_носок_зі_скриншота_видно_відмові(self):
+        from ядро import під_день, річ
+
+        код = {"kind": "shoes", "toe_opening": "open", "toe_contour": "almond"}
+        купівля = запис.записати("взуття", {}, [], lambda *_: відповідь(код))
+        self.assertEqual(купівля["код"].get("toe_shape"), "open")
+        for дані in (купівля, {"місце": "взуття", "код": код}):
+            пара = річ.читати({"id": "пара", "слот": "взуття", "мітки_речі": дані})
+            self.assertTrue(під_день.відмова(пара, {"речі": [{"toe_shape": ["open"]}]}))
+            self.assertEqual(пара.код["toe_contour"].значення, "almond")
+        self.assertNotIn("toe_shape", код)
+
+    def test_відкриту_пяту_видно_погоді_без_вигаданого_ремінця(self):
+        from ядро import під_день, річ
+        from ядро.правила_речі import погода
+
+        код = {"kind": "clogs", "heel_opening": "open", "insulation": {"degree": "warm"}}
+        для_дня = під_день.День(погода="frost")
+        for дані in (запис.з_опису("Open back.", відповідь(код), "взуття"),
+                     {"місце": "взуття", "код": код, "повний_запис": True}):
+            пара = річ.читати({"id": "сабо", "слот": "взуття", "мітки_речі": дані})
+            self.assertEqual(погода._сезон_взуття(пара, для_дня), ("не", "item_failed_weather_of_day"))
+            self.assertEqual(пара.код["heel_back"].межі, ("open", "strap"))
+        for фіксація in ("open", "strap"):
+            відп = відповідь(dict(код, heel_back=фіксація))
+            self.assertEqual(запис.розібрати(відп, "взуття")["код"]["heel_back"], фіксація)
+
     def test_отвір_і_контур_носка_незалежні(self):
         опис = "An almond-shaped peep toe."
         слова = відповідь({"kind": "shoes", "toe_shape": "almond", "toe_opening": "open"})
