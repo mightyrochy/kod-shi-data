@@ -15,6 +15,7 @@
   Відмова — межа, а не побажання: річ знімає означення коду запису, що допускає порушення (рішення менеджера 07.12).
 """
 from dataclasses import dataclass, field, replace
+from functools import cached_property
 
 from . import знання, правила_речі, придатність
 from .договір_розмови import коди_поля_запису
@@ -53,6 +54,13 @@ class День:
     ситуація: object = field(default=None, compare=False, repr=False)
     профіль: object = field(default=None, compare=False, repr=False)
     частини: dict = field(default_factory=dict, compare=False, repr=False)
+
+    @cached_property
+    def вхід_схеми(self):
+        """Обрана схема й місця кольору, спільні для складу й усіх його примірок."""
+        from .величини.схема import вхід_схеми
+
+        return вхід_схеми(self.ситуація)
 
     def __post_init__(self):
         """Приводить часткові записи, подані трійками, до спільної форми прохання."""

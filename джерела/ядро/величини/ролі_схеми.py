@@ -13,7 +13,8 @@ from колір_річ import межі_кольору, не_вимір, нейт
 from колір_простір_перетворення import lch
 from внутрішня_мова import код_або_невідомо
 from реєстр_правил import REGISTRY, зн
-from ..поняття import Факт
+
+from .схема import Схема
 
 _ПРАВИЛО = "K-PAL-03"
 _НЕЙТРАЛЬ = "scheme_slot_neutral_item_coloured"
@@ -35,22 +36,13 @@ class Роль:
 
 @dataclass(frozen=True)
 class РоліСхеми:
-    автор: str | None
+    схема: Схема | None
     речі: dict
     брак: str | None = None
 
     @property
     def її_межа(self):
-        return self.автор in ("her", "conversation")
-
-
-def _автор(вибір, факт, схема):
-    автор = (вибір.get("обрала") or {}).get("scheme")
-    if автор:
-        return автор
-    if схема != "unknown" and факт.значення == схема:
-        return "conversation" if факт.джерело == "її_слова" else "her"
-    return None
+        return self.схема is not None and self.схема.її_вибір
 
 
 def _роль(річ, правило, схема):
@@ -89,26 +81,18 @@ def _роль(річ, правило, схема):
 
 def виміряти(речі, день, поза_каталогом=0, вдягнено=None):
     """Єдиний рахунок для суду, стану й кожної примірки ремонту."""
-    с = getattr(день, "ситуація", None)
-    if с is None:
+    if not речі:
         return РоліСхеми(None, {})
-    план = с.план_палітри or {}
-    спец = план.get("спец") or {}
-    слоти = спец.get("слоти") or {}
-    факт = с.сказала.get("схема", Факт())
-    if (план.get("дані") or {}).get("default_branch") or слоти.get("_траур") or not речі:
-        return РоліСхеми(None, {})
-    if not спец:
-        брак = "профіль.колір" if факт.джерело else None
-        return РоліСхеми(None, {}, брак)
-    схема = код_або_невідомо("palette_scheme", спец.get("схема", слоти.get("_схема")))
-    автор = _автор(план.get("вибір_схеми") or {}, факт, схема)
+    вхід = день.вхід_схеми
+    схема = вхід.схема
+    if схема is None:
+        return РоліСхеми(None, {}, вхід.брак)
     ролі = {}
     for р in речі:
-        сп = слоти.get(р.слот)
-        if isinstance(сп, dict) and (роль := _роль(р, сп, схема)):
+        сп = схема.слоти.get(р.слот)
+        if isinstance(сп, dict) and (роль := _роль(р, сп, схема.код)):
             ролі[р.ід] = роль
-    return РоліСхеми(автор, ролі)
+    return РоліСхеми(схема, ролі)
 
 
 def стани(вимір):
