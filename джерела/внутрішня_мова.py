@@ -569,6 +569,10 @@ def _список(елемент, опис, **ще):
 
 
 _ВІЛЬНИЙ = {"$ref": "#/$defs/free_text"}
+_СХЕМА_ВІЛЬНОГО_ТЕКСТУ = {"type": "object", "additionalProperties": False, "required": ["free_text", "lang"],
+                         "description": "Free text with its language.",
+                         "properties": {"free_text": {"type": "string"},
+                                        "lang": {"type": "string", "description": "BCP 47 language tag"}}}
 _АБО_НЕВІДОМО = lambda схема: {"oneOf": [схема, {"const": UNKNOWN}]}
 
 # Одна річ, про яку вона говорить: чого хоче, чого не хоче, від чого відмовилась. Кожна
@@ -613,44 +617,44 @@ _КОНТЕКСТ_ПОЛІВ = _Контекст(перелік=_перелік,
 # Ознаки її речі, які модель пише завжди — кодом або "unknown" (`схема()`: `required` у `own_item`).
 ЇЇ_РІЧ_КОДИ = ("slot", "item_type", "fabric")
 
-# ── КОМЕНТАР ДАЄ ТЕ САМЕ, ЩО КНОПКИ, І БІЛЬШЕ (КВ-1, слово власника 28.09) ─────────────
-# «Основний упор — на детальні враження в полі (текстом чи голосом)», кнопки — допоміжні. Отже
-# поле мусить нести все, що несуть дотики: обидві осі (`wear`, `mine`), аспекти зі знаком
-# (`reasons` — мінус, `good` — плюс), річ (`about_items`) — і те, чого дотик не скаже зовсім:
-# напрям (`shift`) і що замість (`wants`/`vetoes`). Що вона НАТИСНУЛА, перекладачка бачить у
-# КОНТЕКСТ.tapped — щоб зрозуміти «так, через це», але поля пише лише з її слів: зведення
-# «дотик ∪ слова» і розбіжність між ними рахує код (`зведенийВердиктП` у показі).
-_АСПЕКТИ_ОПИС = ("colour — колір; cut — фасон: крій, посадка, довжина, силует; combination — як речі "
-                 "поєднуються між собою; style — стиль, настрій, «не я»; occasion — доречність для нагоди "
-                 "чи місця; weather — погода, сезон; comfort — зручність: взуття, рух, тканина; price — "
-                 "ціна; photo — з фото не видно чи не зрозуміло, яка річ насправді; on_me — не певна, "
-                 "як це буде саме на ній; want_to_try — хоче спробувати, попри сумнів")
+# Дотики до картки допомагають зрозуміти слова коментаря. Показ зводить дотики й переклад.
+_АСПЕКТИ_ОПИС = ("cut covers fit, length and silhouette. combination covers how the items go together. "
+                 "style covers mood or personal style. occasion covers fit for the occasion or the place. weather includes the season. "
+                 "comfort includes ease of movement. photo covers clarity of the photo. on_me indicates uncertainty about "
+                 "how it will look on her. want_to_try indicates interest in trying it despite a doubt.")
 _ЗСУВ = lambda опис: _перелік("direction", опис)
 
-КОМЕНТАР_ВЕРДИКТУ = {
-    "wear": _перелік("verdict_wear", "чи вдягне вона цей образ, за її словами: as_is — так, як є; "
-                                     "one_change — якщо змінити одну річ; no — ні"),
-    "mine": _перелік("verdict_mine", "чи це її образ, за її словами: mine — саме її; pretty — гарний, "
-                                     "але не її; not_mine — не її"),
-    "reasons": _список(_перелік("verdict_aspect", "аспект"), "що їй заважає в образі: " + _АСПЕКТИ_ОПИС),
-    "good": _список(_перелік("verdict_aspect", "аспект"), "що в образі вдалось чи їй подобається; коди "
-                                                          "ті самі, що в reasons"),
+_ПОЛЯ_КОМЕНТАРЯ = {
+    "wear": _перелік("verdict_wear", "Whether she will wear this look. as_is means she would wear it as it is. "
+                                     "one_change means she would change one item first. no means she won't wear it."),
+    "mine": _перелік("verdict_mine", "Whether the look feels like her. mine means it does. "
+                                     "pretty means she likes the look but it doesn't feel like her. not_mine means it doesn't feel like her."),
+    "reasons": _список(_перелік("verdict_aspect", "Aspect"), "What bothers her in the look. " + _АСПЕКТИ_ОПИС),
+    "good": _список(_перелік("verdict_aspect", "Aspect"), "What works for her in the look."),
     "about_items": _список({
         "type": "object", "additionalProperties": False, "required": ["id"],
-        "properties": {"id": {"type": "string", "description": "id речі з переліку речей образу"},
-                       "opinion": _перелік("opinion", "як вона про цю річ"),
-                       "reasons": _список(_перелік("verdict_aspect", "аспект"), "чому; коди ті самі, "
-                                                                                 "що в reasons")}},
-        "речі образу, про які вона сказала"),
-    "shift": {"description": "куди, за її словами, зсунути наступний образ цього виходу",
+        "properties": {"id": {"type": "string", "description": "Local id from items."},
+                       "opinion": _перелік("opinion", "Whether she likes or dislikes the item."),
+                       "reasons": _список(_перелік("verdict_aspect", "Aspect"), "Why she likes or dislikes the item.")}},
+        "Items of this look she spoke about."),
+    "shift": {"description": "How she wants the next look for this outing to change.",
               "type": "object", "additionalProperties": False,
-              "properties": {"formality": _ЗСУВ("more — ошатніший; less — простіший"),
-                             "warmth": _ЗСУВ("more — тепліший; less — легший"),
-                             "attention": _ЗСУВ("more — помітніший, яскравіший; less — спокійніший")}},
-    "wants": _список({"$ref": "#/$defs/thing"}, "чого вона хотіла б натомість"),
-    "vetoes": _список({"$ref": "#/$defs/thing"}, "чого вона не хоче"),
-    "note": dict(_АБО_НЕВІДОМО(_ВІЛЬНИЙ), description="решта сказаного, що не лягає в поля вище"),
+              "properties": {"formality": _ЗСУВ("more means dressier. less means simpler."),
+                             "warmth": _ЗСУВ("more means warmer. less means lighter."),
+                             "attention": _ЗСУВ("more means more noticeable. less means calmer.")}},
+    "note": dict(_АБО_НЕВІДОМО(_ВІЛЬНИЙ), description="The rest of what she said that fits no field above."),
 }
+
+
+def схема_коментаря():
+    """Форма перекладу коментаря з вимогами за договором ядра."""
+    from ядро.договір_розмови import вимоги_коментаря
+
+    вимоги = вимоги_коментаря()
+    визначення = dict(вимоги.pop("$defs"), free_text=_СХЕМА_ВІЛЬНОГО_ТЕКСТУ)
+    return {"type": "object", "additionalProperties": False,
+            "properties": dict(_ПОЛЯ_КОМЕНТАРЯ, requirements=вимоги), "$defs": визначення}
+
 
 # ВИПРАВЛЕННЯ ПЕРЕЛІКУ РЕЧЕЙ ЇЇ СЛОВАМИ. Перелік «Що я бачу на фото» вона правила дотиками;
 # тут те саме словами: «там не штани, а вершкові ботильйони, чорні — запасні». Дія — тієї самої форми, що дотик
@@ -4330,6 +4334,8 @@ _СЛОВО_ЯДРА = "ядро досі пише українським сло
 def схема():
     """JSON Schema внутрішньої мови (draft 2020-12): переліки кодів — з `ТАБЛИЦЯ`."""
     from схема_відповіді import форма_мовного_шару as _форма_мовного_шару
+    коментар = схема_коментаря()
+    визначення_коментаря = коментар.pop("$defs")
     об = lambda поля, опис, **ще: dict({"type": "object", "description": опис,
                                         "additionalProperties": False, "properties": поля}, **ще)
     return {
@@ -4342,17 +4348,14 @@ def схема():
                        "те саме значення, крім дослівного коду поля; вільний текст — лише позначений "
                        "free_text. Таблиця «код → ключ ядра» — `внутрішня_мова.ТАБЛИЦЯ`.",
         "$defs": {
-            "free_text": {"type": "object", "additionalProperties": False, "required": ["free_text", "lang"],
-                          "description": "вільний текст — лише там, де без нього ніяк; мова названа",
-                          "properties": {"free_text": {"type": "string"},
-                                         "lang": {"type": "string", "description": "мова тексту, BCP 47"}}},
+            **визначення_коментаря,
             "thing": об(РІЧ_У_СЛОВАХ, "річ чи ознака, про яку вона говорить", required=["quote"]),
             # СЛОТ, ТИП І ТКАНИНА — ЗАВЖДИ, КОДОМ АБО "unknown": «своє взуття з фото» модель дала
             # лише `name` — річ трималась, а в паспорт не лягала (слота нема звідки, код слів не читає, п.12);
             # «замшеві чоботи» — без `fabric`, і K-WEA-01 (замша в дощ) речі входу не мала.
             "own_item": об(ЇЇ_РІЧ, "її власна річ", required=["name", "status", *ЇЇ_РІЧ_КОДИ]),
             "scenario": об(СЦЕНАРІЙ, "сценарій виходу з її слів цього ходу"),
-            "verdict_comment": об(КОМЕНТАР_ВЕРДИКТУ, "її коментар до образу"),
+            "verdict_comment": {**коментар, "description": "її коментар до образу"},
             "review_items_fix": об(ВИПРАВЛЕННЯ_ПЕРЕЛІКУ, "її слова про те, що не так у переліку речей з фото"),
             "catalog_item": об(РІЧ_КАТАЛОГУ, "річ каталогу", required=["id", "name"]),
             "stylist_reply": об(РЕПЛІКА, "що стилістка каже їй цього ходу, внутрішньою мовою"),

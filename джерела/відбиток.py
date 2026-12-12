@@ -297,9 +297,9 @@ def _входи_відкладеного_маршруту(файл, вузол):
                          for в in гілка.body if isinstance(в, ast.ImportFrom) and в.level == 0 and в.module
                          for ім in в.names}
             джерело = привезені.get(повернення.value.id)
-            if джерело:
-                yield файл, взірець.value.value
-                yield джерело
+            # Локальна функція (наприклад, вхід ядра) так само має адресу в JS.
+            yield файл, взірець.value.value
+            yield джерело or (файл, повернення.value.id)
 
 
 def входи_рядком(дерева, корінь=None):
