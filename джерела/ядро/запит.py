@@ -193,7 +193,7 @@ def _день(ситуація):
     if етап is not None and етап.місце != НЕВІДОМО:
         день["place"] = _значення(етап.місце)
     if not надворі(ситуація):
-        день["weather_scope"] = "All stated stages are indoors. Outside conditions do not constrain this outfit."
+        день["weather_scope"] = "All stated stages are indoors. Assess seasonal fabric separately from outdoor warmth and protection."
     день["unknown"] = [ключ for ключ, в in день.items() if в == "unknown"]
     return день
 
