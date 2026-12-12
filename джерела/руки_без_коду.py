@@ -30,7 +30,7 @@ import протокол as _ПР
 import внутрішня_мова as _ВМ
 import річ_з_фото as _РФ
 import brief as _БР
-from пакет_моделі import ПОЛЯ_МЕЖІ_НА_СЛОТ as _ПОЛЯ_МЕЖІ_НА_СЛОТ
+from каталог_коди import поля_межі_на_слот
 import паспорт_поля as _ПП
 # `випадок_кодами` і `паспорт_рядком` визначені в `портрет_вхід` (читач паспорта); тут — ті самі імена для викликачів
 from портрет_вхід import випадок_кодами, паспорт_рядком  # noqa: F401
@@ -118,7 +118,7 @@ from опис_її_речей import (
         _ВИМ.поле("case.her_words", як="meet every point"),
         _ЗП.Поле("case.formality", "dress band; origin in sources: " + _БР.ЩАБЛІ_EN),
         _ВИМ.поле("case.goal_zones"),
-        *_ПОЛЯ_МЕЖІ_НА_СЛОТ,
+        *поля_межі_на_слот(),
         _ЗП.Поле("photo_of_her", "a photo of her is attached", як="fit the outfit to her"),
         _ЗП.Поле("person", "facts about her from her photo and measurements, without conclusions: colors "
                            "in hex (one per measurement), sizes in cm"),

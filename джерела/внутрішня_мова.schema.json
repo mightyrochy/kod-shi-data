@@ -4,6 +4,416 @@
  "title": "Внутрішня мова Люстерка",
  "description": "Мова, якою говорять код і функціональні моделі. Коди — із закритих переліків; кожне поле має значення \"unknown\" (опори в словах людини нема — вигадувати не можна); null і рядки з x-форми-unknown (без регістру) — те саме значення, крім дослівного коду поля; вільний текст — лише позначений free_text. Таблиця «код → ключ ядра» — `внутрішня_мова.ТАБЛИЦЯ`.",
  "$defs": {
+  "item_record": {
+   "type": "object",
+   "properties": {
+    "kind": {
+     "type": "array",
+     "items": {
+      "type": "string",
+      "enum": [
+       "t_shirt",
+       "top",
+       "blouse",
+       "shirt",
+       "pullover",
+       "bodysuit",
+       "trousers",
+       "shorts",
+       "skirt",
+       "dress",
+       "jumpsuit",
+       "set",
+       "jacket",
+       "cardigan",
+       "vest",
+       "coat",
+       "outer_jacket",
+       "cape",
+       "kimono",
+       "shoes",
+       "loafers",
+       "moccasins",
+       "lace_ups",
+       "sneakers",
+       "plimsolls",
+       "sandals",
+       "mules",
+       "clogs",
+       "flip_flops",
+       "ankle_boots",
+       "boots",
+       "bag",
+       "clutch",
+       "backpack",
+       "belt_bag",
+       "beanie",
+       "beret",
+       "hat",
+       "bucket_hat",
+       "cap",
+       "headband",
+       "turban",
+       "balaclava",
+       "scarf",
+       "kerchief",
+       "triangle_scarf",
+       "snood",
+       "tie",
+       "detachable_collar",
+       "belt",
+       "chain_belt",
+       "corset_belt",
+       "tie_belt",
+       "studs",
+       "hoops",
+       "drops",
+       "cuff_earring",
+       "chain",
+       "pendant",
+       "beads",
+       "collar",
+       "bangle",
+       "cord",
+       "ring",
+       "brooch",
+       "hair_clip",
+       "hairband",
+       "hair_tie",
+       "hairpin",
+       "hair_comb",
+       "gloves",
+       "tights",
+       "socks",
+       "glasses",
+       "watch",
+       "swimsuit",
+       "underwear",
+       "pocket_square",
+       "bottom",
+       "outerwear",
+       "headwear",
+       "earrings",
+       "necklace",
+       "bracelet",
+       "hair",
+       "jewelry"
+      ]
+     },
+     "minItems": 1,
+     "description": "Item kinds. Her general word for several kinds is the code of their place, which stands for all of them: bottom — trousers, shorts, skirt; outerwear — jacket, cardigan, vest, coat, outer_jacket, cape, kimono; headwear — beanie, beret, hat, bucket_hat, cap, headband, turban, balaclava; earrings — studs, hoops, drops, cuff_earring; necklace — chain, pendant, beads, collar; bracelet — chain, beads, bangle, cord; hair — hair_clip, hairband, hair_tie, hairpin, hair_comb; jewelry — earrings, necklace, bracelet, ring, brooch, hair."
+    },
+    "nickname": {
+     "type": "array",
+     "items": {
+      "type": "string",
+      "enum": [
+       "suit",
+       "jeans",
+       "leggings",
+       "longsleeve",
+       "polo",
+       "hoodie",
+       "sweatshirt",
+       "turtleneck",
+       "sheath",
+       "trench",
+       "puffer",
+       "fur_coat",
+       "sheepskin_coat",
+       "over_knee_boots",
+       "chelsea",
+       "uggs",
+       "heeled_ankle_boots",
+       "heeled_sandals",
+       "pumps",
+       "wrap_scarf",
+       "baseball_cap",
+       "flat_cap"
+      ]
+     },
+     "minItems": 1
+    },
+    "material": {
+     "type": "array",
+     "items": {
+      "type": "string",
+      "enum": [
+       "textile",
+       "leather",
+       "faux_leather",
+       "fur",
+       "faux_fur",
+       "shearling",
+       "rubber",
+       "plastic",
+       "metal",
+       "glass",
+       "stone",
+       "pearls",
+       "organic",
+       "straw",
+       "suede",
+       "nubuck",
+       "patent_leather"
+      ]
+     },
+     "minItems": 1
+    },
+    "fiber": {
+     "type": "array",
+     "items": {
+      "type": "string",
+      "enum": [
+       "cotton",
+       "linen",
+       "wool",
+       "cashmere",
+       "alpaca",
+       "mohair",
+       "angora",
+       "silk",
+       "viscose",
+       "modal",
+       "lyocell",
+       "cupro",
+       "acetate",
+       "polyester",
+       "polyamide",
+       "acrylic",
+       "elastane",
+       "metallic_yarn"
+      ]
+     },
+     "minItems": 1
+    },
+    "fabric_type": {
+     "type": "array",
+     "items": {
+      "type": "string",
+      "enum": [
+       "plain",
+       "denim",
+       "satin",
+       "chiffon",
+       "crepe",
+       "organza",
+       "tulle",
+       "tweed",
+       "boucle",
+       "corduroy",
+       "velvet",
+       "velour",
+       "fleece",
+       "french_terry",
+       "jersey_fine",
+       "coating_wool",
+       "raincoat_fabric",
+       "jacquard",
+       "suiting",
+       "shirting",
+       "flannel",
+       "canvas",
+       "softshell",
+       "membrane",
+       "oxford"
+      ]
+     },
+     "minItems": 1
+    },
+    "surface": {
+     "type": "array",
+     "items": {
+      "type": "string",
+      "enum": [
+       "smooth",
+       "ribbed",
+       "short_pile",
+       "fluffy",
+       "looped",
+       "textured",
+       "quilted",
+       "grained",
+       "embossed",
+       "distressed"
+      ]
+     },
+     "minItems": 1
+    },
+    "shine": {
+     "type": "array",
+     "items": {
+      "type": "string",
+      "enum": [
+       "matte",
+       "silky",
+       "glossy",
+       "mirror",
+       "sparkly"
+      ]
+     },
+     "minItems": 1
+    },
+    "sheerness": {
+     "type": "array",
+     "items": {
+      "type": "string",
+      "enum": [
+       "opaque",
+       "semi_sheer",
+       "sheer"
+      ]
+     },
+     "minItems": 1
+    },
+    "print": {
+     "type": "array",
+     "items": {
+      "type": "string",
+      "enum": [
+       "stripes",
+       "check",
+       "polka_dot",
+       "floral",
+       "botanical",
+       "animal_skin",
+       "animals",
+       "geometric",
+       "abstract",
+       "ornament",
+       "camouflage",
+       "military_issue",
+       "monogram",
+       "lettering",
+       "hearts",
+       "stars",
+       "bow",
+       "figurative",
+       "ukrainian_ethno"
+      ]
+     },
+     "minItems": 1
+    },
+    "length": {
+     "type": "array",
+     "items": {
+      "type": "string",
+      "enum": [
+       "underbust",
+       "waist",
+       "high_hip",
+       "hip",
+       "mid_thigh",
+       "above_knee",
+       "knee",
+       "below_knee",
+       "mid_calf",
+       "low_calf",
+       "ankle",
+       "foot",
+       "floor"
+      ]
+     },
+     "minItems": 1
+    },
+    "sleeve_length": {
+     "type": "array",
+     "items": {
+      "type": "string",
+      "enum": [
+       "straps",
+       "sleeveless",
+       "shoulder",
+       "above_elbow",
+       "elbow",
+       "below_elbow",
+       "wrist",
+       "hand"
+      ]
+     },
+     "minItems": 1
+    },
+    "fit": {
+     "type": "array",
+     "items": {
+      "type": "string",
+      "enum": [
+       "tight",
+       "regular",
+       "relaxed",
+       "oversized"
+      ]
+     },
+     "minItems": 1
+    },
+    "shoe_height": {
+     "type": "array",
+     "items": {
+      "type": "string",
+      "enum": [
+       "mid_thigh",
+       "above_knee",
+       "knee",
+       "below_knee",
+       "mid_calf",
+       "low_calf",
+       "ankle",
+       "foot"
+      ]
+     },
+     "minItems": 1
+    },
+    "heel_shape": {
+     "type": "array",
+     "items": {
+      "type": "string",
+      "enum": [
+       "none",
+       "stiletto",
+       "kitten",
+       "block",
+       "cone",
+       "flared",
+       "wedge",
+       "sculpted"
+      ]
+     },
+     "minItems": 1
+    },
+    "toe_shape": {
+     "type": "array",
+     "items": {
+      "type": "string",
+      "enum": [
+       "round",
+       "almond",
+       "pointed",
+       "square",
+       "open"
+      ]
+     },
+     "minItems": 1
+    },
+    "metal_tone": {
+     "type": "array",
+     "items": {
+      "type": "string",
+      "enum": [
+       "none",
+       "yellow",
+       "white",
+       "rose",
+       "copper",
+       "black",
+       "mixed"
+      ]
+     },
+     "minItems": 1
+    }
+   },
+   "required": [],
+   "additionalProperties": false
+  },
   "free_text": {
    "type": "object",
    "additionalProperties": false,
@@ -11,14 +421,14 @@
     "free_text",
     "lang"
    ],
-   "description": "вільний текст — лише там, де без нього ніяк; мова названа",
+   "description": "Free text with its language.",
    "properties": {
     "free_text": {
      "type": "string"
     },
     "lang": {
      "type": "string",
-     "description": "мова тексту, BCP 47"
+     "description": "BCP 47 language tag"
     }
    }
   },
@@ -1328,11 +1738,10 @@
   },
   "verdict_comment": {
    "type": "object",
-   "description": "її коментар до образу",
    "additionalProperties": false,
    "properties": {
     "wear": {
-     "description": "чи вдягне вона цей образ, за її словами: as_is — так, як є; one_change — якщо змінити одну річ; no — ні",
+     "description": "Whether she will wear this look. as_is means she would wear it as it is. one_change means she would change one item first. no means she won't wear it.",
      "enum": [
       "as_is",
       "one_change",
@@ -1341,7 +1750,7 @@
      ]
     },
     "mine": {
-     "description": "чи це її образ, за її словами: mine — саме її; pretty — гарний, але не її; not_mine — не її",
+     "description": "Whether the look feels like her. mine means it does. pretty means she likes the look but it doesn't feel like her. not_mine means it doesn't feel like her.",
      "enum": [
       "mine",
       "pretty",
@@ -1350,10 +1759,10 @@
      ]
     },
     "reasons": {
-     "description": "що їй заважає в образі: colour — колір; cut — фасон: крій, посадка, довжина, силует; combination — як речі поєднуються між собою; style — стиль, настрій, «не я»; occasion — доречність для нагоди чи місця; weather — погода, сезон; comfort — зручність: взуття, рух, тканина; price — ціна; photo — з фото не видно чи не зрозуміло, яка річ насправді; on_me — не певна, як це буде саме на ній; want_to_try — хоче спробувати, попри сумнів",
+     "description": "What bothers her in the look. cut covers fit, length and silhouette. combination covers how the items go together. style covers mood or personal style. occasion covers fit for the occasion or the place. weather includes the season. comfort includes ease of movement. photo covers clarity of the photo. on_me indicates uncertainty about how it will look on her. want_to_try indicates interest in trying it despite a doubt.",
      "type": "array",
      "items": {
-      "description": "аспект",
+      "description": "Aspect",
       "enum": [
        "colour",
        "cut",
@@ -1371,10 +1780,10 @@
      }
     },
     "good": {
-     "description": "що в образі вдалось чи їй подобається; коди ті самі, що в reasons",
+     "description": "What works for her in the look.",
      "type": "array",
      "items": {
-      "description": "аспект",
+      "description": "Aspect",
       "enum": [
        "colour",
        "cut",
@@ -1392,7 +1801,7 @@
      }
     },
     "about_items": {
-     "description": "речі образу, про які вона сказала",
+     "description": "Items of this look she spoke about.",
      "type": "array",
      "items": {
       "type": "object",
@@ -1403,10 +1812,10 @@
       "properties": {
        "id": {
         "type": "string",
-        "description": "id речі з переліку речей образу"
+        "description": "Local id from items."
        },
        "opinion": {
-        "description": "як вона про цю річ",
+        "description": "Whether she likes or dislikes the item.",
         "enum": [
          "like",
          "dislike",
@@ -1414,10 +1823,10 @@
         ]
        },
        "reasons": {
-        "description": "чому; коди ті самі, що в reasons",
+        "description": "Why she likes or dislikes the item.",
         "type": "array",
         "items": {
-         "description": "аспект",
+         "description": "Aspect",
          "enum": [
           "colour",
           "cut",
@@ -1438,12 +1847,12 @@
      }
     },
     "shift": {
-     "description": "куди, за її словами, зсунути наступний образ цього виходу",
+     "description": "How she wants the next look for this outing to change.",
      "type": "object",
      "additionalProperties": false,
      "properties": {
       "formality": {
-       "description": "more — ошатніший; less — простіший",
+       "description": "more means dressier. less means simpler.",
        "enum": [
         "more",
         "less",
@@ -1451,7 +1860,7 @@
        ]
       },
       "warmth": {
-       "description": "more — тепліший; less — легший",
+       "description": "more means warmer. less means lighter.",
        "enum": [
         "more",
         "less",
@@ -1459,27 +1868,13 @@
        ]
       },
       "attention": {
-       "description": "more — помітніший, яскравіший; less — спокійніший",
+       "description": "more means more noticeable. less means calmer.",
        "enum": [
         "more",
         "less",
         "unknown"
        ]
       }
-     }
-    },
-    "wants": {
-     "description": "чого вона хотіла б натомість",
-     "type": "array",
-     "items": {
-      "$ref": "#/$defs/thing"
-     }
-    },
-    "vetoes": {
-     "description": "чого вона не хоче",
-     "type": "array",
-     "items": {
-      "$ref": "#/$defs/thing"
      }
     },
     "note": {
@@ -1491,9 +1886,255 @@
        "const": "unknown"
       }
      ],
-     "description": "решта сказаного, що не лягає в поля вище"
+     "description": "The rest of what she said that fits no field above."
+    },
+    "requirements": {
+     "type": "object",
+     "properties": {
+      "refusals": {
+       "type": "array",
+       "items": {
+        "oneOf": [
+         {
+          "type": "object",
+          "properties": {
+           "kind": {
+            "const": "item"
+           },
+           "record": {
+            "$ref": "#/$defs/item_record"
+           },
+           "words": {
+            "type": "array",
+            "items": {
+             "type": "integer",
+             "minimum": 1
+            },
+            "minItems": 1,
+            "description": "Numbers of her words this comes from (her numbered words in conversation)"
+           }
+          },
+          "required": [
+           "kind",
+           "record",
+           "words"
+          ],
+          "additionalProperties": false
+         },
+         {
+          "type": "object",
+          "properties": {
+           "kind": {
+            "const": "color_name"
+           },
+           "value": {
+            "type": "string",
+            "enum": [
+             "black",
+             "white",
+             "grey",
+             "graphite",
+             "beige",
+             "cream",
+             "milky",
+             "sand",
+             "taupe",
+             "camel",
+             "latte",
+             "cocoa",
+             "brown",
+             "chocolate",
+             "red",
+             "burgundy",
+             "cherry",
+             "raspberry",
+             "brick",
+             "terracotta",
+             "ginger",
+             "coral",
+             "orange",
+             "peach",
+             "yellow",
+             "lemon",
+             "mustard",
+             "golden",
+             "khaki",
+             "olive",
+             "green",
+             "pine_green",
+             "mint",
+             "turquoise",
+             "petrol",
+             "light_blue",
+             "denim_blue",
+             "blue",
+             "navy",
+             "lilac",
+             "purple",
+             "plum",
+             "magenta",
+             "fuchsia",
+             "pink",
+             "rose",
+             "powder_pink",
+             "silvery",
+             "pearly",
+             "creamy",
+             "mocha",
+             "cappuccino",
+             "powder",
+             "soft_pink",
+             "emerald",
+             "electric_blue"
+            ]
+           },
+           "words": {
+            "type": "array",
+            "items": {
+             "type": "integer",
+             "minimum": 1
+            },
+            "minItems": 1,
+            "description": "Numbers of her words this comes from (her numbered words in conversation)"
+           }
+          },
+          "required": [
+           "kind",
+           "value",
+           "words"
+          ],
+          "additionalProperties": false
+         },
+         {
+          "type": "object",
+          "properties": {
+           "kind": {
+            "const": "zone"
+           },
+           "value": {
+            "type": "string",
+            "enum": [
+             "neckline",
+             "back",
+             "arms",
+             "shoulders",
+             "legs",
+             "belly"
+            ]
+           },
+           "words": {
+            "type": "array",
+            "items": {
+             "type": "integer",
+             "minimum": 1
+            },
+            "minItems": 1,
+            "description": "Numbers of her words this comes from (her numbered words in conversation)"
+           }
+          },
+          "required": [
+           "kind",
+           "value",
+           "words"
+          ],
+          "additionalProperties": false
+         },
+         {
+          "type": "object",
+          "properties": {
+           "kind": {
+            "const": "feature"
+           },
+           "value": {
+            "const": "heels"
+           },
+           "words": {
+            "type": "array",
+            "items": {
+             "type": "integer",
+             "minimum": 1
+            },
+            "minItems": 1,
+            "description": "Numbers of her words this comes from (her numbered words in conversation)"
+           },
+           "max_cm": {
+            "type": "number",
+            "exclusiveMinimum": 0,
+            "maximum": 30
+           }
+          },
+          "required": [
+           "kind",
+           "value",
+           "words"
+          ],
+          "additionalProperties": false
+         },
+         {
+          "type": "object",
+          "properties": {
+           "kind": {
+            "const": "feature"
+           },
+           "value": {
+            "type": "string",
+            "enum": [
+             "large_print"
+            ]
+           },
+           "words": {
+            "type": "array",
+            "items": {
+             "type": "integer",
+             "minimum": 1
+            },
+            "minItems": 1,
+            "description": "Numbers of her words this comes from (her numbered words in conversation)"
+           }
+          },
+          "required": [
+           "kind",
+           "value",
+           "words"
+          ],
+          "additionalProperties": false
+         }
+        ]
+       },
+       "minItems": 0
+      },
+      "wishes": {
+       "type": "array",
+       "items": {
+        "type": "object",
+        "properties": {
+         "record": {
+          "$ref": "#/$defs/item_record"
+         },
+         "words": {
+          "type": "array",
+          "items": {
+           "type": "integer",
+           "minimum": 1
+          },
+          "minItems": 1,
+          "description": "Numbers of her words this comes from (her numbered words in conversation)"
+         }
+        },
+        "required": [
+         "record",
+         "words"
+        ],
+        "additionalProperties": false
+       },
+       "minItems": 0
+      }
+     },
+     "required": [],
+     "additionalProperties": false
     }
-   }
+   },
+   "description": "її коментар до образу"
   },
   "review_items_fix": {
    "type": "object",
