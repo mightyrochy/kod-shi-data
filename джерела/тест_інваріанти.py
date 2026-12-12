@@ -3130,8 +3130,8 @@ class Суд_СтильовіРеєстри(unittest.TestCase):
                 тіло = json.loads(вихід.модель["messages"][0]["content"])
                 вихід_суду, = тіло["verdict"]
                 стан = вихід_суду["checklist"]
-                self.assertIsNone(стан.get("excess.genre_dominant"))
-                self.assertEqual(стан["excess.formality_spread"], {"стан": "суджено", "результат": 0})
+                self.assertNotIn("excess.genre_dominant", стан)
+                self.assertIn(("excess.formality_spread", {"стан": "суджено", "результат": 0}), стан.items())
                 self.assertFalse({"K-KOH-04", "K-REG-01"} & {з["rule"] for з in вихід_суду["findings"]})
         # Сід записаної сцени с7.
         жереб = знання.жереб_поломок(день, 178637, {})
