@@ -12,6 +12,45 @@ def відповідь(код, опис="A plain description."):
     return json.dumps({"code": код, "description": опис})
 
 
+class JsonУПолях(unittest.TestCase):
+    def test_ціла_форма_і_вкладені_частини_зберігають_сирі_слова(self):
+        код = {"kind": "shirt", "fastening": json.dumps([{"means": "buttons", "where": "front"}]),
+               "details": [json.dumps([{"what": "pleats", "where": "front"}])],
+               "colour": json.dumps([{"shade": "black", "share": 1}])}
+        р = запис.з_опису("A shirt.", відповідь(код), "верх")
+        self.assertEqual(р["код"]["fastening"], [{"means": "buttons", "where": "front"}])
+        self.assertEqual(р["код"]["details"], [{"what": "pleats", "where": "front"}])
+        self.assertEqual(р["код"]["colour"], [{"shade": "black", "share": 1}])
+        for п in ("fastening", "details", "colour"):
+            self.assertEqual(р["слова"]["code"][п], код[п])
+
+    def test_текст_скаляри_неповний_json_і_невідомі_не_змінюються(self):
+        код = {"kind": '["shirt"]', "trim": 'prefix [{"what":"bow"}]',
+               "details": '[{"what":"pleats"}] trailing', "fastening": "unknown",
+               "new_detail": '[{"what":"bow"}]', "silhouette": '{"x":"straight"}', "exposure": '{"back":NaN}'}
+        self.assertEqual(запис._json_форми(код), код)
+        for в in ("unknown", "none", "невідомо", None, [], {}):
+            self.assertEqual(запис._json_форми({"trim": в}), {"trim": в})
+
+    def test_гардероб_не_дістає_складу_крамниці_після_розгортання(self):
+        частина = {"kind": "shirt", "material": "leather", "fiber": '[{"fiber":"wool","share":100}]',
+                   "insulation": '{"degree":"warm","filling":"fur"}', "shop_season": "winter"}
+        код = {"kind": "suit", "parts": json.dumps([частина]), **{к: в for к, в in частина.items() if к != "kind"}}
+        р = запис.з_опису("A set.", відповідь(код), "комплект")
+        self.assertFalse(р["крамниця"])
+        for ч in [р["код"], *р["код"].get("parts", [])]:
+            self.assertNotIn("fiber", ч)
+            self.assertNotIn("insulation", ч)
+            self.assertNotIn("shop_season", ч)
+            self.assertEqual(ч.get("material"), {НЕ_ПЕВНИЙ: ["leather", "faux_leather"]})
+
+    def test_каталог_зберігає_лише_явне_свідчення(self):
+        сире = {"code": {"kind": "shirt", "fiber": '[{"fiber":"wool","share":100}]'}, "from_shop": ["fiber"]}
+        р = запис.з_опису("A shirt.", json.dumps(сире), "верх", картка=True)
+        self.assertEqual(р["код"]["fiber"], [{"fiber": "wool", "share": 100}])
+        self.assertIn("fiber", р["крамниця"])
+
+
 class ЗаписЗОпису(unittest.TestCase):
     def test_два_входи_один_запис(self):
         опис = "A black shirt with long sleeves. No print. A green bag is in the background."
