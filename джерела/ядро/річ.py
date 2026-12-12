@@ -7,6 +7,7 @@ from pathlib import Path
 
 from .поняття import Збій, НЕВІДОМО, НЕ_ПЕВНИЙ, Річ, Факт
 from .запис import діє
+from .рисунок import мотив
 
 with Path(__file__).with_name("дані").joinpath("поля_речі.json").open(encoding="utf-8") as _файл:
     _ПОЛЯ = json.load(_файл)
@@ -363,6 +364,7 @@ def читати(запис):
         except (ValueError, TypeError, KeyError, IndexError, AttributeError) as помилка:
             поля["колір"] = Факт()
             збої.append(_заява("мітки_речі.код.colour", новий.get("код"), помилка))
+    поля["візерунок"] = мотив(код, поля["візерунок"])
     поля["ошатність"] = _ошатність_запису(код)
     фото = запис.get("фото") or ()
     if isinstance(фото, str):
