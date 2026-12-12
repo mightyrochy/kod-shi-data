@@ -53,7 +53,8 @@ class Свідчення(unittest.TestCase):
         self.assertEqual(мірки, {"глибина": {"value": [7, 9], "source": "крамниця", "unit": "cm"},
                                  "ширина": ширина})
         # непідтверджена параметром висота — не мірка крамниці для коду, а для стилістки — мірка тексту картки
-        self.assertIn({"what": "height", "value": 18}, описані)
+        self.assertIn(["height", 18], описані)
+        self.assertIn(["depth", "7–9"], описані)
 
     def test_непевні_рядки_не_стають_заявою_крамниці(self):
         рядки = [{"what": "insole_length", "value": 23, "size": "36"},

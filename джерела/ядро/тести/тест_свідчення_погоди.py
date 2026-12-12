@@ -77,8 +77,7 @@ class МіркиТекстуКартки(unittest.TestCase):
         товар, = записи_речей.вкласти([{"id": "1", "слот": "сукня", "фото_ід": "1"}], {"1": сукня})
         рядок = запит._рядок(1, річ.читати(json.loads(json.dumps(товар))), {"за": None})
         self.assertEqual(рядок["shop_measurements"], {"described": [
-            {"what": "garment_length", "value": 120, "size": "S", "from": "shoulder", "to": "hem"},
-            {"what": "model_height", "value": 178}]})
+            ["garment_length", 120, None, "S", "shoulder", "hem"], ["model_height", 178]]})
         колонки = запит._колонки_з_фактом(запит._КОЛОНКИ, [рядок])
         self.assertIn("described", запит._ключі_пулу(колонки)["shop_measurements"])
         без = {"місце": "сукня", "код": {"kind": "dress"}, "опис": "Long black dress."}
