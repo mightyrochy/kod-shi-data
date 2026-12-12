@@ -1202,6 +1202,13 @@ def _форма_факту(поле, в):
 
 
 def _без_крамниці(код):
+    """Також для частини одним об’єктом, списку частин і непевного складу."""
+    if isinstance(код, list):
+        return [_без_крамниці(ч) for ч in код]
+    if not isinstance(код, dict):
+        return код
+    if len(код) == 1 and next(iter(код)) in ("uncertain", НЕ_ПЕВНИЙ):
+        return {п: _без_крамниці(в) for п, в in код.items()}
     вихід = {}
     for п, в in код.items():
         if not _видиме(п):
@@ -1210,6 +1217,8 @@ def _без_крамниці(код):
             for пара in (["leather", "faux_leather"], ["fur", "faux_fur"]):
                 if в in пара or (isinstance(в, list) and len(в) == 1 and в[0] in пара):
                     в = {"uncertain": пара}
+        if п == "parts":
+            в = _без_крамниці(в)
         вихід[п] = в
     return вихід
 
@@ -1257,38 +1266,17 @@ def _json_форми(код):
             for п, в in код.items()}
 
 
-def _частини_з_опису(в, картка):
-    """Застосовує правила джерел і до однієї частини, і до альтернативних складів."""
-    if isinstance(в, list):
-        return [_частини_з_опису(ч, картка) for ч in в]
-    if not isinstance(в, dict):
-        return в
-    if len(в) == 1 and next(iter(в)) in ("uncertain", НЕ_ПЕВНИЙ):
-        return {п: _частини_з_опису(ч, картка) for п, ч in в.items()}
-    return _код_з_опису(в, картка)
-
-
-def _код_з_опису(код, картка):
-    код = dict(код) if картка else _без_крамниці(код)
-    if "parts" in код:
-        код["parts"] = _частини_з_опису(код["parts"], картка)
-    # Попередні запити про відкриті пальці перевіряють toe_shape=open.
-    # Окремо зберігаємо контур. З його форми закритість не випливає.
-    форма = код.get("toe_shape")
-    контури = ПОЛЯ["toe_contour"]["значення"]["коди"]
-    if код.get("toe_opening") == "open" and форма in контури and код.get("toe_contour") in (None, "unknown", НЕВІДОМО):
-        код["toe_contour"] = форма
-    if код.get("toe_opening") == "open":
-        код["toe_shape"] = "open"
-    elif форма == "open" and код.get("toe_opening") == "closed":
-        код["toe_opening"] = НЕВІДОМО
-        код["toe_shape"] = код.get("toe_contour") if код.get("toe_contour") in контури else НЕВІДОМО
-    elif форма in (None, "unknown", НЕВІДОМО) and код.get("toe_contour") in контури:
-        код["toe_shape"] = код["toe_contour"]
-    # Вода потрапить через отвір навіть попри обробку матеріалу.
-    if код.get("toe_opening") == "open" or код.get("heel_opening") == "open":
-        код["water_protection"] = "not_protected"
-    return код
+def _захист_від_води(код):
+    """Вода потрапить через отвір навіть попри обробку матеріалу."""
+    if isinstance(код, list):
+        for ч in код:
+            _захист_від_води(ч)
+    elif isinstance(код, dict):
+        if код.get("toe_opening") == "open" or код.get("heel_opening") == "open":
+            код["water_protection"] = "not_protected"
+        for п in ("parts", НЕ_ПЕВНИЙ):
+            if п in код:
+                _захист_від_води(код[п])
 
 
 def з_опису(опис, відповідь, місце_речі=None, *, картка=False):
@@ -1307,10 +1295,24 @@ def з_опису(опис, відповідь, місце_речі=None, *, к�
     if not картка:
         дані = {}
         додаткові = {п: в for п, в in код.items() if п not in ПОЛЯ}
-    код = _код_з_опису(код, картка)
+        код = _без_крамниці(код)
+    # Попередні запити про відкриті пальці перевіряють toe_shape=open.
+    # Окремо зберігаємо контур. З його форми закритість не випливає.
+    форма = код.get("toe_shape")
+    контури = ПОЛЯ["toe_contour"]["значення"]["коди"]
+    if код.get("toe_opening") == "open" and форма in контури and код.get("toe_contour") in (None, "unknown", НЕВІДОМО):
+        код["toe_contour"] = форма
+    if код.get("toe_opening") == "open":
+        код["toe_shape"] = "open"
+    elif форма == "open" and код.get("toe_opening") == "closed":
+        код["toe_opening"] = НЕВІДОМО
+        код["toe_shape"] = код.get("toe_contour") if код.get("toe_contour") in контури else НЕВІДОМО
+    elif форма in (None, "unknown", НЕВІДОМО) and код.get("toe_contour") in контури:
+        код["toe_shape"] = код["toe_contour"]
     дані["code"] = {п: _форма_факту(п, в) for п, в in код.items()}
     дані["description"] = опис
     запис = розібрати(json.dumps(дані, ensure_ascii=False), місце_речі)
+    _захист_від_води(запис["код"])
     if змінені or додаткові:
         запис.setdefault("слова", {}).setdefault("code", {}).update({**змінені, **додаткові})
     код = запис["код"]
