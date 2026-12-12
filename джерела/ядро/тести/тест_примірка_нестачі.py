@@ -1,0 +1,118 @@
+"""Відповідь із незавершеним складом → примірка → вибір стилістки → звичайний суд."""
+import json
+from unittest import TestCase
+from unittest.mock import patch
+
+from ядро import величини, під_день, пул, розбір, руки, суд
+from ядро.поняття import Збій, Ситуація
+from ядро.тести.тест_вимоги_дня import _рядок
+from ядро.тести.тест_склад_вимог import _номери
+
+
+def _відповідь(*склади):
+    return {"текст": json.dumps({"version": "1", "outfits": [
+        {"id": номер, "items": речі} for номер, речі in склади]})}
+
+
+class ПриміркаНестачі(TestCase):
+    def setUp(self):
+        self.день = Ситуація(1)
+        self.каталог = [_рядок(місце + тон, місце, kind=вид, metal_tone=тон)
+                        for місце, вид in (("сукня", "dress"), ("взуття", "shoes"))
+                        for тон in ("white", "yellow")]
+
+    def _добір(self, каталог):
+        self.пул = пул.зібрати(self.день, 1, 37, каталог)
+        номери = _номери(self.пул)
+        return tuple(номери[р["id"]] for р in каталог)
+
+    def _почати(self, *зріз):
+        self.обмін = руки._обмін("складання", self.пул, self.день, {}, {}, [], дозволені=зріз)
+        return next(self.обмін)
+
+    def test_на_тому_самому_пулі_інший_склад_має_іншу_вибірку(self):
+        # K-CRA-07. Метал фурнітури змінюється лише в основі. Друга пара поза першим зрізом.
+        біла, жовта, пара1, пара2 = self._добір(self.каталог)
+        перший = self._почати(біла, жовта, пара1)
+        self.assertNotIn(пара2, перший.номери)
+        неповні = _відповідь(("o1", [біла]), ("o2", [жовта]))
+        self.assertIsInstance(розбір.прочитати(неповні, "складання", self.пул), Збій)
+        with (patch.object(під_день, "судити", wraps=під_день.судити) as осі,
+              patch.object(величини, "з_ремонтом", wraps=величини.з_ремонтом) as ремонт):
+            повтор = self.обмін.send(неповні)
+            осі.assert_not_called()
+            ремонт.assert_not_called()
+        тіло = json.loads(повтор.модель["messages"][0]["content"])
+        self.assertEqual(тіло["retry"]["outfits"], [
+            {"id": "o1", "items": [біла], "missing": [{"kind": "shoes", "options": [пара1]}]},
+            {"id": "o2", "items": [жовта], "missing": [{"kind": "shoes", "options": [пара2]}]}])
+        self.assertEqual(set(повтор.номери), {біла, жовта, пара1, пара2})
+        with self.assertRaises(StopIteration) as кінець:
+            self.обмін.send(_відповідь(("o1", [біла, пара1]), ("o2", [жовта, пара2])))
+        образи = кінець.exception.value[0]
+        self.assertEqual(len(образи), 2)
+        for образ in образи:
+            вирок = суд.судити(образ, self.день, self.пул, {})
+            self.assertNotIsInstance(вирок, Збій)
+            self.assertFalse(any(з.правило == "K-CRA-07" for з in вирок.заяви))
+
+    def test_заміна_й_доповнення_показують_ті_самі_сумісні_варіанти(self):
+        каталог = [*self.каталог, _рядок("попередня", "взуття", kind="shoes")]
+        біла, жовта, пара1, пара2, стара = self._добір(каталог)
+        for основа, сумісна in ((біла, пара1), (жовта, пара2)):
+            with self.subTest(основа=основа):
+                образ, = розбір.прочитати(_відповідь(("o1", [основа, стара])), "складання", self.пул)
+                обмін = руки.заміна(образ, self.день, 37, каталог, {}, {}, [], "попередня", ())
+                запит = next(обмін)
+                тіло = json.loads(запит.модель["messages"][0]["content"])
+                self.assertEqual([р[0] for р in тіло["candidates"]["rows"]], [сумісна])
+                self.assertEqual(запит.номери, (сумісна,))
+                чернетка = {"id": "o1", "items": [основа], "worn": [{"item": основа, "hem_visible": "no"}]}
+                self._почати(основа, пара1, пара2, стара)
+                повтор = self.обмін.send({"текст": json.dumps({"version": "1", "outfits": [чернетка]})})
+                підказка, = json.loads(повтор.модель["messages"][0]["content"])["retry"]["outfits"]
+                self.assertEqual(підказка["worn"], чернетка["worn"])
+                варіант, = підказка["missing"]
+                self.assertEqual(set(варіант["options"]) - {стара}, set(запит.номери))
+
+    def test_без_сумісної_пари_не_дописує_її_і_зберігає_повний_образ(self):
+        біла, жовта, пара = self._добір(self.каталог[:-1])
+        self._почати(біла, жовта, пара)
+        відповідь = _відповідь(("o1", [біла, пара]), ("o2", [жовта]))
+        повтор = self.обмін.send(відповідь)
+        тіло = json.loads(повтор.модель["messages"][0]["content"])
+        self.assertEqual(тіло["retry"]["outfits"], [
+            {"id": "o2", "items": [жовта], "missing": [{"kind": "shoes", "options": []}]}])
+        with self.assertRaises(StopIteration) as кінець:
+            self.обмін.send(відповідь)
+        єдиний, = кінець.exception.value[0]
+        self.assertEqual(єдиний.номер, "o1")
+        self.assertEqual([р["н"] for р in єдиний.речі], [біла, пара])
+
+    def test_повтор_зберігає_першу_причину_відхилення_одного_номера(self):
+        біла, жовта, пара1, пара2 = self._добір(self.каталог)
+        self._почати(біла, жовта, пара1, пара2)
+        повтор = self.обмін.send(_відповідь(("o1", ["#99·99"]), ("o1", [біла])))
+        збій = json.loads(повтор.модель["messages"][0]["content"])["retry"]
+        self.assertIn("not in pool", збій["reason"])
+        self.assertNotIn("outfits", збій)
+
+    def test_менше_вікно_не_лишає_варіантів_без_адрес(self):
+        каталог = [self.каталог[0], *(dict(self.каталог[2], id=f"пара{і}") for і in range(6))]
+        сукня, пара, *_ = self._добір(каталог)
+
+        def повтор(модель):
+            обмін = руки._обмін("складання", self.пул, self.день, {}, модель, [], дозволені=(сукня, пара))
+            next(обмін)
+            виклик = обмін.send(_відповідь(("o1", [сукня])))
+            тіло = json.loads(виклик.модель["messages"][0]["content"])
+            чернетка, = тіло["retry"]["outfits"]
+            потреба, = чернетка["missing"]
+            self.assertTrue(set(потреба["options"]).issubset(виклик.номери))
+            return виклик.розмір["messages_utf16_units"], потреба["options"]
+
+        межа, варіанти = повтор({})
+        довжина, короткі = повтор({"межа_повідомлень": межа - 1})
+        self.assertLess(довжина, межа)
+        self.assertTrue(короткі)
+        self.assertEqual(короткі, варіанти[:len(короткі)])

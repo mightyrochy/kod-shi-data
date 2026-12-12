@@ -139,6 +139,8 @@
   "knit_gauge",
   "exposure",
   "fabric_type",
+  "shoulder_position",
+  "shoulder_symmetry",
   "shoulder_seam",
   "volume_zones",
   "fit_zones",
@@ -421,6 +423,60 @@
        "mixed": "two metal tones on one item"
       }
      }
+    }
+   }
+  },
+  "shoulder_position": {
+   "де": [
+    "верх",
+    "сукня",
+    "комплект",
+    "верхній_шар"
+   ],
+   "кратність": "одне",
+   "джерела": [
+    "фото",
+    "крамниця"
+   ],
+   "означення": "Design position of the shoulder seam relative to the shoulder point. Do not infer from armhole type or fit on the model.",
+   "значення": {
+    "коди": [
+     "at_shoulder",
+     "dropped",
+     "other",
+     "no_seam",
+     "different_sides"
+    ],
+    "межі": {
+     "at_shoulder": "at the natural shoulder point",
+     "dropped": "beyond the shoulder point down the arm",
+     "other": "explicit different position, e.g. moved inward",
+     "no_seam": "explicitly no conventional shoulder seam",
+     "different_sides": "the left and right seams occupy different positions"
+    }
+   }
+  },
+  "shoulder_symmetry": {
+   "де": [
+    "верх",
+    "сукня",
+    "комплект",
+    "верхній_шар"
+   ],
+   "кратність": "одне",
+   "джерела": [
+    "фото",
+    "крамниця"
+   ],
+   "означення": "Compare the shoulder lines only when both are described. Silence about asymmetry is unknown.",
+   "значення": {
+    "коди": [
+     "symmetric",
+     "asymmetric"
+    ],
+    "межі": {
+     "symmetric": "explicitly even on both sides",
+     "asymmetric": "a stated difference between the two shoulders"
     }
    }
   },

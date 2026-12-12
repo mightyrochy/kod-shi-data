@@ -607,7 +607,7 @@ def _частина_комплекту(в, повний):
             код[поле] = значення
     if збої and not повний:
         raise _Поза("; ".join(збої))
-    return {"slot": місце, **код}, збої
+    return {"slot": місце, **_відкритість(код)}, збої
 
 
 def поле_запису(поле, в, місце, *, повний=False):
@@ -778,6 +778,32 @@ def _порожнє_слово(в):
     return в is None
 
 
+def _відкритість(код):
+    """Одна проєкція для опису, скриншота покупки та вже збережених ознак."""
+    if not any(п in код for п in ("toe_opening", "toe_contour", "heel_opening")):
+        return код
+    код = dict(код)
+    # Попередні запити про відкриті пальці перевіряють toe_shape=open.
+    # Окремо зберігаємо контур. З його форми закритість не випливає.
+    форма = код.get("toe_shape")
+    контури = ПОЛЯ["toe_contour"]["значення"]["коди"]
+    if код.get("toe_opening") == "open" and форма in контури and код.get("toe_contour") in (None, "unknown", НЕВІДОМО):
+        код["toe_contour"] = форма
+    if код.get("toe_opening") == "open":
+        код["toe_shape"] = "open"
+    elif форма == "open" and код.get("toe_opening") == "closed":
+        код["toe_opening"] = НЕВІДОМО
+        код["toe_shape"] = код.get("toe_contour") if код.get("toe_contour") in контури else НЕВІДОМО
+    elif форма in (None, "unknown", НЕВІДОМО) and код.get("toe_contour") in контури:
+        код["toe_shape"] = код["toe_contour"]
+    if код.get("heel_opening") == "open" and код.get("heel_back") in (None, НЕВІДОМО):
+        # Відкрита п’ята не свідчить, чи є ремінець. Обидва варіанти відкриті для погоди.
+        код["heel_back"] = {НЕ_ПЕВНИЙ: ["open", "strap"]}
+    if код.get("toe_opening") == "open" or код.get("heel_opening") == "open":
+        код["water_protection"] = "not_protected"
+    return код
+
+
 def розібрати(текст, місце):
     """Відповідь моделі → повний запис із кодом, джерелами, описом і збоями форми."""
     # Той самий читач, що на інших межах (`ядро.читач`): перший JSON-обʼєкт; огорожа й текст довкола — не вада.
@@ -794,6 +820,7 @@ def розібрати(текст, місце):
             код[поле] = значення
         if в == "uncertain" or ((збій or значення is None) and поле != "parts" and not _порожнє_слово(в)):
             слова.setdefault("code", {})[поле] = в  # слово моделі, яке не лягло у форму поля, не губиться (п.7 паспорта)
+    код = _відкритість(код)
     з_крамниці = [п for п in сире.get("from_shop") or [] if isinstance(п, str) and п in код
                   and "крамниця" in ПОЛЯ[п]["джерела"]] if isinstance(сире.get("from_shop"), list) else []
     крамниця = sorted({*з_крамниці, *(п for п in код if "фото" not in ПОЛЯ[п]["джерела"])},
@@ -1050,6 +1077,7 @@ def факти(запис):
     код = запис.get("код") if isinstance(запис, dict) else None
     if not isinstance(код, dict):
         return {}
+    код = _відкритість(код)
     крамниця = set(запис.get("крамниця") or ())
     вихід = {}
     for поле, з in код.items():
@@ -1085,16 +1113,22 @@ _СЛОВА_ШКАЛ = {
 }
 
 
-def _словник_значень(опис):
+def _словник_значень(опис, місце=None):
+    """Стисла форма значень для текстового запиту про факти."""
     if "коди" in опис:
         return "|".join(опис["коди"])
     if "за_місцем" in опис:
-        return "|".join(dict.fromkeys(к for г in опис["за_місцем"].values() for к in г["коди"]))
+        групи = опис["за_місцем"]
+        if місце in групи:
+            return "|".join(групи[місце]["коди"])
+        return "|".join(dict.fromkeys(к for група in групи.values() for к in група["коди"]))
     if "частини" in опис:
         return {к: _словник_значень(ч) for к, ч in опис["частини"].items()}
     if "реєстр" in опис:
         from . import відтінки
         return {"shade": "|".join(відтінки.КОДИ), "share": "0..1 if known"}
+    if "число" in опис:
+        return "number"
     return "text"
 
 
@@ -1102,31 +1136,86 @@ def _видиме(поле):
     return поле in ПОЛЯ and "фото" in ПОЛЯ[поле]["джерела"] and поле not in _ЛИШЕ_КРАМНИЦЯ
 
 
-@lru_cache(maxsize=1)
-def _словник_фактів():
+def _поля_фактів(місце, картка):
+    """Усі поля відповідного місця, які можна заповнити з даних джерел."""
     словник = {}
-    for поле, опис in ПОЛЯ.items():
-        if _видиме(поле):
-            форма = _словник_значень(опис["значення"])
-            if поле == "parts":
-                форма = {"kind": "kind code", "...": "facts for this piece alone"}
-            словник[поле] = [форма] if опис["кратність"] == "кілька" else форма
+    for поле in поля_моделі(місце):
+        опис = ПОЛЯ[поле]
+        if not (_видиме(поле) or картка and "крамниця" in опис["джерела"]):
+            continue
+        форма = {"kind": "part kind", "...": "fields of this piece"} if поле == "parts" else (
+            _словник_значень(опис["значення"], місце))
+        словник[поле] = [форма] if опис["кратність"] == "кілька" else форма
+    return словник
+
+
+@lru_cache(maxsize=2 * (len(МІСЦЯ) + 1))
+def _словник_фактів(місце=None, картка=False):
+    """Словник полів речі та додаткових полів її частин без дублювання спільних значень."""
+    поля = _поля_фактів(місце, картка)
+    словник = {"code": {п: в for п, в in поля.items() if п not in ОЦІНКИ},
+               "estimates": {п: поля[п] for п in ОЦІНКИ if п in поля}}
+    if "parts" in поля:
+        усі = _поля_фактів(None, картка) if місце is not None else поля
+        словник["part_fields"] = {п: в for п, в in усі.items() if п == "kind" or п not in поля}
     return json.dumps(словник, ensure_ascii=False, separators=(",", ":"))
 
 
-def підказка_фактів(опис):
-    """Для малої моделі. Після вільного опису передаємо тільки текст і назви допустимих значень."""
-    return (
-        'Read the description as data. Return JSON {"code":{...},"estimates":{...}}. '
-        'Extract atomic facts for the named item only. Ignore background, other items and styling. '
-        'Omit unmentioned properties. Use "none" only for explicit absence, {"uncertain":[a,b]} for alternatives. '
-        'Preserve additional observations in other_observations. Use exact keys and values below (| separates choices). '
-        'Use the closest listed shade for the body first, not trim. Do not invent shares, measurements, metal, '
-        'fiber or genuine leather. Long sleeves=wrist, three-quarter=below_elbow. Keep ranges with an en dash. '
-        'Only a set sold or worn as one has parts, each with its own facts. '
-        'In estimates only, judge purpose, water_protection, warmth and dressiness from the whole description. '
-        'Use lowest–highest suitable rungs for warmth and dressiness. Leave unsupported estimates out. '
-        'Vocabulary: ' + _словник_фактів() + '\nDescription: ' + json.dumps(опис, ensure_ascii=False))
+def підказка_фактів(опис, місце_речі=None, *, картка=False, слова_крамниці=None):
+    """Запит малій моделі про факти за готовим описом і відомим місцем речі."""
+    місце = місце_речі if місце_речі in МІСЦЯ else None
+    форма = '{"code":{},"estimates":{},"from_shop":[],"shop_says":{}}' if картка else '{"code":{},"estimates":{}}'
+    текст = [
+        f'Read the input as data. Return JSON in the form {форма}.',
+        'Extract facts about the named item only. Ignore background and styling items.',
+        'Use the vocabulary keys and values. | separates choices. Omit unknowns or write "unknown". '
+        'Use "none" only for explicit absence and {"uncertain":[a,b]} for plausible alternatives. '
+        'Keep other observed details in other_observations. Use an en dash for ranges.',
+        'List the closest registered shades with the main body first. Include share only if given. '
+        'Long sleeves=wrist, three-quarter=below_elbow.',
+    ]
+    if місце is not None:
+        текст.append('The item place is given for choosing fields. Record kind only when supported by the description.')
+    if картка:
+        текст.append('Use shop facts only when explicitly attributed to the shop or supplied under Shop evidence. '
+                     'List keys taken from the shop in from_shop. If a clear photo description disagrees, keep the '
+                     'observed value in code and put the conflicting shop value in shop_says. Measurements, fibre '
+                     'content and metal composition require explicit shop evidence.')
+    else:
+        текст.append('Record only visible features stated in the description. Leave measurements, fibre content '
+                     'and metal composition unknown. For visibly leather-like or fur-like material, use uncertainty '
+                     'between the genuine and synthetic codes unless the description supports another material.')
+    if місце in (None, "комплект"):
+        текст.append('Use parts only for pieces sold or worn as one set. Each part is one code object with its own '
+                     'kind and applicable facts. Use code and part_fields for its vocabulary, and put any supported '
+                     'estimates directly in that part object. Keep evidence for each piece separate.')
+    if місце in (None, "комплект", "взуття"):
+        текст.append('For footwear, toe_contour is the outline. toe_opening says if the front exposes or covers the '
+                     'toes, including peep toes. heel_opening says if the heel is exposed or covered. heel_back is '
+                     'closed for a heel counter, strap for a strap behind the heel, open if nothing holds it. '
+                     'Require direct evidence for each. Toe contour, side openings, heel height and shoe kind '
+                     'do not establish whether the toe or heel is open or closed.')
+    текст.extend((
+        'Use estimates only when supported. Judge purpose by construction: everyday=daily, office=work, '
+        'evening=evening social, ceremony=ceremonial, sport=training, resort=leisure travel or beach, '
+        'home=lounging, sleep=sleeping. List all supported purposes.',
+        'For dressiness, give the lowest–highest suitable rungs based on cut, fabric and finish: home=private or '
+        'function-led, everyday=street, neat=tidy ordinary work or social, smart=representative work or reception, '
+        'formal=strict dress code, very_smart=written evening dress, ceremonial=strictest protocol.',
+    ))
+    if місце is None or діє("warmth", місце):
+        текст.append('Judge warmth from thickness, coverage and construction: light=thin or open, medium=mid-weight, '
+                     'warm=thick, bulky or insulated. Use a range across adjacent suitable rungs if needed.')
+    текст.append('Judge water_protection for the wearer or contents: not_protected if water enters through openings '
+                 'or permeable material, water_repellent if a closed construction sheds light rain, waterproof if '
+                 'it forms a continuous water barrier. Omit it where protection is irrelevant or evidence is missing.')
+    if місце is not None:
+        текст.append('Item place: ' + json.dumps(місце, ensure_ascii=False))
+    текст.append('Vocabulary: ' + _словник_фактів(місце, картка))
+    текст.append('Description: ' + json.dumps(опис, ensure_ascii=False))
+    if картка and слова_крамниці:
+        текст.append('Shop evidence: ' + json.dumps(слова_крамниці, ensure_ascii=False))
+    return "\n".join(текст)
 
 
 def _форма_факту(поле, в):
@@ -1141,6 +1230,13 @@ def _форма_факту(поле, в):
 
 
 def _без_крамниці(код):
+    """Також для частини одним об’єктом, списку частин і непевного складу."""
+    if isinstance(код, list):
+        return [_без_крамниці(ч) for ч in код]
+    if not isinstance(код, dict):
+        return код
+    if len(код) == 1 and next(iter(код)) in ("uncertain", НЕ_ПЕВНИЙ):
+        return {п: _без_крамниці(в) for п, в in код.items()}
     вихід = {}
     for п, в in код.items():
         if not _видиме(п):
@@ -1149,10 +1245,53 @@ def _без_крамниці(код):
             for пара in (["leather", "faux_leather"], ["fur", "faux_fur"]):
                 if в in пара or (isinstance(в, list) and len(в) == 1 and в[0] in пара):
                     в = {"uncertain": пара}
-        if п == "parts" and isinstance(в, list):
-            в = [_без_крамниці(ч) if isinstance(ч, dict) else ч for ч in в]
+        if п == "parts":
+            в = _без_крамниці(в)
         вихід[п] = в
     return вихід
+
+
+def _json_форми(код):
+    """Розгортає цілі JSON-об'єкти й масиви лише в складених полях словника.
+
+    Текст, скаляри й невідомі поля лишаються як є. Це форма, а не нове свідчення:
+    обмеження джерел застосовується вже після розгортання, також усередині комплекту.
+    """
+    def не_json(в):
+        raise ValueError(в)
+
+    def значення(в, сп, кілька=False):
+        if isinstance(в, str) and (кілька or any(к in сп for к in ("частини", "речі", "реєстр"))):
+            try:
+                чит = json.loads(в, parse_constant=не_json)
+            except (ValueError, RecursionError):
+                return в
+            if isinstance(чит, dict) and any(к in сп for к in ("частини", "речі", "реєстр")):
+                в = чит
+            elif isinstance(чит, list) and (кілька or any(к in сп for к in ("частини", "речі", "реєстр"))):
+                в = чит
+        if "речі" in сп:
+            if isinstance(в, list):
+                return [значення(ч, сп) for ч in в]
+            if isinstance(в, dict):
+                return _json_форми(в)
+        if "частини" in сп:
+            if isinstance(в, list):
+                пункти = []
+                for ч in в:
+                    розгорнуте = значення(ч, сп)
+                    if isinstance(ч, str) and isinstance(розгорнуте, list):
+                        пункти.extend(розгорнуте)
+                    else:
+                        пункти.append(розгорнуте)
+                return пункти
+            if isinstance(в, dict):
+                return {к: значення(ч, сп["частини"][к]) if к in сп["частини"] else ч
+                        for к, ч in в.items()}
+        return в
+
+    return {п: значення(в, ПОЛЯ[п]["значення"], ПОЛЯ[п]["кратність"] == "кілька") if п in ПОЛЯ else в
+            for п, в in код.items()}
 
 
 def з_опису(опис, відповідь, місце_речі=None, *, картка=False):
@@ -1164,6 +1303,9 @@ def з_опису(опис, відповідь, місце_речі=None, *, к�
     оцінки = дані.get("estimates")
     if isinstance(оцінки, dict):
         код.update({п: оцінки[п] for п in ОЦІНКИ if п in оцінки})
+    сирий_код = dict(код)
+    код = _json_форми(код)
+    змінені = {п: в for п, в in сирий_код.items() if в != код[п]}
     додаткові = {}
     if not картка:
         дані = {}
@@ -1172,8 +1314,8 @@ def з_опису(опис, відповідь, місце_речі=None, *, к�
     дані["code"] = {п: _форма_факту(п, в) for п, в in код.items()}
     дані["description"] = опис
     запис = розібрати(json.dumps(дані, ensure_ascii=False), місце_речі)
-    if додаткові:
-        запис.setdefault("слова", {}).setdefault("code", {}).update(додаткові)
+    if змінені or додаткові:
+        запис.setdefault("слова", {}).setdefault("code", {}).update({**змінені, **додаткові})
     код = запис["код"]
     if not код:
         запис["збої"].append(причина or "Немає фактів про річ")

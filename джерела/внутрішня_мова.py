@@ -1091,14 +1091,17 @@ def _опис_keep_by():
                                    "jewellery she wants; once she says \"silver\" or \"gold\", it appears",
     "her_own_choice_kept_as_is": "what she named herself stayed in the selection as it is",
     # ── КАРТКА ОБРАЗУ: ЦІНА НОСІННЯ ЗА ЦЕЙ ВИХІД ─────────────────
-    "heel_cost_on_surface": "the heel of this pair is a noticeable cost for the feet on this surface (values: "
-                            "surface — surface code)",
+    "heel_cost_on_surface": "relate the heel of this pair to her named surface and any supplied movement or walk "
+                            "duration. heel_cm is the shop's figure; heel_cm_estimate or heel_cm_range with "
+                            "heel_source photo is approximate. If heel_size is given, the shop measured that "
+                            "shoe size only. Leave comfort and the choice to her",
     "heel_cost_long_walk": "the heel of this pair is a noticeable cost for the feet on a long walk",
-    "heel_cost_long_day": "the heel of this pair is a noticeable cost for the feet over a long day on her "
-                          "feet",
-    # дорога пішки — та сама змінна тривалості, що в K-END-01 (тема-10, K-WEA-07): ціна за її хід пішки
-    "heel_cost_on_walk": "the heel of this pair is a noticeable cost for the feet on her way on foot (values: "
-                         "walk_min — minutes she walks on foot, heel_cm — heel height in cm)",
+    "heel_cost_long_day": "relate the heel of this pair to the activity named in movement. Use heel_cm as the "
+                          "shop's figure and any height with heel_source photo only as an estimate. If heel_size "
+                          "is given, the shop measured that shoe size only. Leave comfort and the choice to her",
+    "heel_cost_on_walk": "relate the heel of this pair to her walk, using walk_min if given. Use heel_cm as the "
+                         "shop's figure and any height with heel_source photo only as an estimate. If heel_size "
+                         "is given, the shop measured that shoe size only. Leave comfort and the choice to her",
     "not_a_ban_her_choice": "this is not a ban: the choice is hers",
     "flat_pair_removes_cost": "a low-heeled pair removes this cost",
     "swap_pair_example": "such a pair, for example: she can take it along and change shoes when she wants",
@@ -1506,8 +1509,6 @@ def _опис_keep_by():
                                           "than its budget allows",
     "cannot_tell_accent_muted_on_low_contrast": "so the code cannot tell whether the single accent colour is "
                                                 "muted enough for her low contrast",
-    "cannot_tell_item_side_near_face": "so the code cannot tell whether the item near the face lies on the "
-                                       "yellow-blue side opposite to her eyes",
     "cannot_tell_colour_families_over_limit": "so the code cannot tell whether the outfit holds more than three "
                                               "colour families",
     "cannot_tell_prints_share_colour": "so the code cannot tell whether the prints of the mix share a colour",
@@ -1865,8 +1866,8 @@ def _опис_keep_by():
                                  "whether it is dark and quiet enough for mourning (values: item — the item: item_id, kind and colour codes, or slot code; colour — colour word)",
     "heel_height_unknown_comfort_ceiling": "the pair has a heel, but the card does not say its height, so the code "
                                            "did not check it against the limit for a comfortable outing (values: item — the item: item_id, kind and colour codes; item_id)",
-    "heel_height_unknown_wear_cost": "the pair has a heel, but the card does not say its height, so the code does not "
-                                     "count the wearing cost for the feet (values: item — the item: item_id, kind and colour codes; item_id)",
+    "heel_height_unknown_wear_cost": "the item record gives no reliable heel height for a height-specific explanation "
+                                     "(values: item — the item's item_id, kind and colour codes; item_id)",
     # каблук без числа, але зі словом крамниці (вид, клас, смуга фільтра): суд називає слово, а не «висота невідома»
     # (Річ-запис-речі п.7; меж класу в см база знань не має — слово порога не доводить)
     "heel_named_comfort_ceiling": "the shop names the pair's heel in words, not in cm, so the code did not check it "
@@ -1884,8 +1885,9 @@ def _опис_keep_by():
     # ── погода й матеріал (`суд_погода`, `аксесуари_погода`) ──────────────────────
     # лід не стверджується: заяву дає смуга морозу (`суд_погода`, K-WEA-06), а не її слово про ожеледь — «а сьогодні
     # ожеледиця» вона читала, сказавши лише «сніг» (живий-як-людина-4, с8; корінь Е2-опора-пояснення)
-    "sole_grip_unknown_ice": "the card does not say whether the sole grips on ice, which a frosty day may bring "
-                             "(values: item — the item: item_id, kind and colour codes; item_id)",
+    "sole_grip_unknown_ice": "the tread is unknown, so grip on ice cannot be confirmed. Mention ice on her "
+                             "route only if she reported it (values: surface — reported ice, precipitation — "
+                             "snow or sleet, weather_band — the day’s weather band, each when known)",
     "no_light_outer_layer_in_catalogue": "no light outer layer for this occasion was found in the catalogue",
     "fabric_season_not_judged_indoors": "the code does not judge fabric seasonality indoors (values: slot — "
                                         "slot code)",
@@ -2035,15 +2037,11 @@ def _опис_keep_by():
                                    "the item's hue, chroma — its chroma)",
     "item_in_arc_or_neutral": "in this slot an item within the scheme's arc, or a neutral one (values: slot — "
                               "slot code)",
-    "farthest_colour_near_face": "near the face stands a colour from the region farthest from her axes: it "
-                                 "shares no characteristic with her; this is not a ban (values: slot — slot "
-                                 "code)",
+    "farthest_colour_near_face": "a colour near her face lies in the region opposite her pronounced palette axes",
     "move_colour_away_from_face": "move the same colour to a slot farther from the face, or take a colour of "
                                   "her palette in this slot (values: slot — slot code, far_slots — codes of "
                                   "the slots farther from the face)",
-    "off_palette_colour_near_face": "an item of a colour outside the windows of her palette stands near the "
-                                    "face (values: slot — slot code, nearness — nearness to the face from 0 "
-                                    "to 1)",
+    "off_palette_colour_near_face": "the listed items show a colour outside her palette windows near the face",
     "off_palette_colour_contrast_mismatch": "an off-palette colour has no carrier: the outfit's contrast is not hers "
                                             "(values: lightness_range — equal ends: measured; her_level; on_windows — "
                                             "from colour words, not measured)",
@@ -2067,8 +2065,7 @@ def _опис_keep_by():
                                         "range limit for her level; on_windows — true when the judgement "
                                         "rests on the windows of colour words, not on a measurement)",
     "separate_lightness_or_one_loud": "separate the colours' lightness, or keep one loud",
-    "accent_not_from_eyes": "the accent's hue is outside her eye family — the first move, not a requirement (values: "
-                            "hue — degrees)",
+    "accent_not_from_eyes": "the accent lies outside her eye colour family (eye_arcs). Echoing the eyes is optional",
     "complementary_pair_not_muted": "the outfit is led by a pair of opposite colours, and there are more loud "
                                     "colours than the move allows: one of the two should be muted or small "
                                     "(values: hue_gap — the hue spread in degrees, loud — how many are loud, "
@@ -2076,16 +2073,14 @@ def _опис_keep_by():
                                     "soft and both should be muted; on_windows — true when the judgement "
                                     "rests on the windows of colour words, not on a measurement)",
     "mute_one_colour_or_small_area": "mute one colour or keep it to a small area",
-    "loud_accent_on_low_contrast": "the outfit is her neutrals plus one accent, and the accent is loud on a "
-                                   "low contrast: it reads not as an accent but as a foreign spot (values: "
-                                   "chroma — the accent's chroma, loud_from — the chroma from which a colour "
-                                   "counts as loud)",
+    "loud_accent_on_low_contrast": "a vivid accent in the chosen neutral and accent scheme stands out against "
+                                   "her low contrast (on_windows marks an interval from a colour name)",
     "colour_block_on_low_contrast": "the large slots carry several colour families, which is colour blocking, "
                                     "and that is not among the moves for her contrast under this intention "
                                     "(values: families — family codes)",
     "one_colour_family_in_big_slots": "keep one colour family on large slots, the rest neutral",
-    "print_dominant_off_palette": "the dominant colour of this item's print is outside the windows of her "
-                                  "palette (values: slot — slot code, pattern — pattern code)",
+    "high_contrast_print_on_low_contrast": "the print has strong internal contrast against her low facial contrast",
+    "print_dominant_off_palette": "the dominant colour of the visible print lies outside her palette",
     "print_in_palette_or_solid": "in this slot a print whose dominant is in her palette, or a solid item "
                                  "(values: slot — slot code)",
     "drama_by_chroma_on_soft_palette": "her palette is soft, and the outfit is made dramatic by a loud colour "
@@ -2162,6 +2157,10 @@ def _опис_keep_by():
                               "code). Said only when the records make it certain; a colour beside a neutral is "
                               "not judged. Repair: for an item named, items for the same place that surely remove "
                               "it, each already tried in this outfit; taking one is your choice",
+    "outfit_analogous_no_value_step": "the colour scheme chosen for the day is analogous, and the named items "
+                                     "are in neighbouring colour families without a distinct step of lightness "
+                                     "between them (values: scheme — analogous). Said only when the records "
+                                     "make it certain. Describe how close the colours are in lightness in this outfit",
     "outfit_tonal_texture_uniform": "the colour scheme chosen for the day is tonal, where texture variation is "
                                     "obligatory, and all the large items of the outfit share one surface texture "
                                     "by their records (values: scheme — scheme code, surface — the surface "
@@ -2300,9 +2299,10 @@ def _опис_keep_by():
                                "pair does not describe the fit (values: runs — small, large or true_to_size)",
     "size_by_insole_measure": "take the number by the insole measurement from the card, not by the usual "
                               "size; a pair that cannot be tried on is not raised in rank for size",
-    "smooth_sole_on_ice": "a fully smooth sole at black-ice temperatures is a plain no for winter (values: "
-                          "weather_band — the day's weather band code"
-                          ")",
+    "smooth_sole_on_ice": "a fully smooth sole can slip on ice and is unsuitable for winter conditions. "
+                          "Mention ice on her route only if she reported it (values: surface — reported "
+                          "ice, precipitation — snow or sleet, weather_band — the day’s weather band, "
+                          "each when known)",
     "deep_multidirectional_tread": "a sole with a deep multidirectional tread",
     "summer_accessory_no_warmth": "the accessory's summer material gives no warmth in the cold: it can be "
                                   "worn, it just does not warm (values: material — material code, "
@@ -2964,8 +2964,6 @@ def _опис_keep_by():
     "wear_in_allowed_state": "wear it in one of the allowed states",
     "item_near_face_opposite_eye_side": "coloured item near the face on the yellow-blue side opposite to her "
                                         "eyes (item_side vs eyes)",
-    "eye_side_near_face_this_further": "keep the eyes' side near the face; this item further away or with a "
-                                       "neutral layer between",
     "camouflage_reads_as_position": "camouflage in wartime reads as a stance",
     "keep_only_deliberately": "keep only as a deliberate choice",
     "same_motif_family_not_separated": "two prints of one motif family with no separation (values: "
@@ -3855,6 +3853,7 @@ if _спільні:
     "necklace_edge_uncertain": "the possible lowest points of the necklace and depths of the neckline overlap, "
                                "so their edges may coincide",
     "necklace_edge_on_neckline": "the lowest point of the necklace coincides with the neckline edge",
+    "outfit_boot_shaft_at_widest_calf": "the visible top edge of the boot shaft sits at the widest part of the calf",
     "hem_position_unknown": "the item record does not say where the hem falls relative to the widest point of the "
                             "area she wants to give less emphasis",
     "hem_near_widest_point_of_goal_zone": "the possible positions of the hem include the widest point of the "
@@ -3904,7 +3903,7 @@ def код_пункту(ід):
 # ── ЯКІ МЕТИ ДАЮТЬ НАПРЯМ ──────────────────────────────────────
 # ОДИН ПЕРЕЛІК НА ВСЮ СИСТЕМУ. `fit.гармонізує` уже оголошував себе «одним перемикачем
 # на форму», але порівняння `мета == "лестити"` стояло ще у двох колірних місцях
-# (`колір_нейтралі.бік_b_біля_обличчя`, `палітра_нейтраль`) — три копії одного рішення.
+# (`ядро.величини.портрет`, `палітра_нейтраль`).
 # З появою четвертої мети («вище») копії розійшлися б мовчки: форма дала б напрям, а
 # колір — ні. Перелік лежить тут, поруч зі словником `goal`, бо це той самий словник
 # із іншого боку: які з його значень ПРОСЯТЬ напрям, а які лише міняють вісь уваги.
