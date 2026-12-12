@@ -12,7 +12,68 @@ def відповідь(код, опис="A plain description."):
     return json.dumps({"code": код, "description": опис})
 
 
+class JsonУПолях(unittest.TestCase):
+    def test_ціла_форма_і_вкладені_частини_зберігають_сирі_слова(self):
+        код = {"kind": "shirt", "fastening": json.dumps([{"means": "buttons", "where": "front"}]),
+               "details": [json.dumps([{"what": "pleats", "where": "front"}])],
+               "colour": json.dumps([{"shade": "black", "share": 1}])}
+        р = запис.з_опису("A shirt.", відповідь(код), "верх")
+        self.assertEqual(р["код"]["fastening"], [{"means": "buttons", "where": "front"}])
+        self.assertEqual(р["код"]["details"], [{"what": "pleats", "where": "front"}])
+        self.assertEqual(р["код"]["colour"], [{"shade": "black", "share": 1}])
+        for п in ("fastening", "details", "colour"):
+            self.assertEqual(р["слова"]["code"][п], код[п])
+
+    def test_текст_скаляри_неповний_json_і_невідомі_не_змінюються(self):
+        код = {"kind": '["shirt"]', "trim": 'prefix [{"what":"bow"}]',
+               "details": '[{"what":"pleats"}] trailing', "fastening": "unknown",
+               "new_detail": '[{"what":"bow"}]', "silhouette": '{"x":"straight"}', "exposure": '{"back":NaN}'}
+        self.assertEqual(запис._json_форми(код), код)
+        for в in ("unknown", "none", "невідомо", None, [], {}):
+            self.assertEqual(запис._json_форми({"trim": в}), {"trim": в})
+
+    def test_гардероб_не_дістає_складу_крамниці_після_розгортання(self):
+        частина = {"kind": "shirt", "material": "leather", "fiber": '[{"fiber":"wool","share":100}]',
+                   "insulation": '{"degree":"warm","filling":"fur"}', "shop_season": "winter"}
+        код = {"kind": "suit", "parts": json.dumps([частина]), **{к: в for к, в in частина.items() if к != "kind"}}
+        р = запис.з_опису("A set.", відповідь(код), "комплект")
+        self.assertFalse(р["крамниця"])
+        for ч in [р["код"], *р["код"].get("parts", [])]:
+            self.assertNotIn("fiber", ч)
+            self.assertNotIn("insulation", ч)
+            self.assertNotIn("shop_season", ч)
+            self.assertEqual(ч.get("material"), {НЕ_ПЕВНИЙ: ["leather", "faux_leather"]})
+
+    def test_каталог_зберігає_лише_явне_свідчення(self):
+        сире = {"code": {"kind": "shirt", "fiber": '[{"fiber":"wool","share":100}]'}, "from_shop": ["fiber"]}
+        р = запис.з_опису("A shirt.", json.dumps(сире), "верх", картка=True)
+        self.assertEqual(р["код"]["fiber"], [{"fiber": "wool", "share": 100}])
+        self.assertIn("fiber", р["крамниця"])
+
+
 class ЗаписЗОпису(unittest.TestCase):
+    def test_самотня_і_непевна_частина_без_картки(self):
+        блуза = {"kind": "blouse", "fiber": [{"fiber": "wool", "share": 100}]}
+        чоботи = {"kind": "boots", "heel_cm": 7, "water_resistance": "waterproof"}
+        for склад in (блуза, {"uncertain": [[блуза], [чоботи]]}):
+            р = запис.з_опису("Set.", відповідь({"kind": "set", "parts": склад}), "комплект")
+            частини = р["код"]["parts"]
+            варіанти = частини[НЕ_ПЕВНИЙ] if isinstance(частини, dict) else [частини]
+            for варіант in варіанти:
+                self.assertIn("kind", варіант[0])
+                self.assertFalse({"fiber", "heel_cm", "water_resistance"}.intersection(варіант[0]))
+
+    def test_відкритий_носок_або_пята_пропускає_воду(self):
+        for поле in ("toe_opening", "heel_opening"):
+            for картка in (False, True):
+                слова = відповідь({"kind": "sandals", поле: "open", "water_protection": "waterproof",
+                                   "water_resistance": "water_repellent"})
+                р = запис.з_опису("Open sandals.", слова, "взуття", картка=картка)
+                self.assertEqual(р["код"]["water_protection"], "not_protected")
+                self.assertEqual(р["код"].get("water_resistance"), "water_repellent" if картка else None)
+        р = запис.з_опису("Boots.", відповідь({"kind": "boots", "water_protection": "waterproof"}))
+        self.assertEqual(р["код"]["water_protection"], "waterproof")
+
     def test_два_входи_один_запис(self):
         опис = "A black shirt with long sleeves. No print. A green bag is in the background."
         слова = json.dumps({"description": "summary", "code": {
@@ -30,6 +91,64 @@ class ЗаписЗОпису(unittest.TestCase):
             self.assertEqual(факти["print"].значення, "none")
             self.assertEqual(факти["sleeve_length"].значення, "wrist")
             self.assertEqual(факти["dressiness"].джерело, "модель_каталогу")
+
+    def test_відкритий_носок_зі_скриншота_видно_відмові(self):
+        from ядро import під_день, річ
+
+        код = {"kind": "shoes", "toe_opening": "open", "toe_contour": "almond"}
+        купівля = запис.записати("взуття", {}, [], lambda *_: відповідь(код))
+        self.assertEqual(купівля["код"].get("toe_shape"), "open")
+        for дані in (купівля, {"місце": "взуття", "код": код}):
+            пара = річ.читати({"id": "пара", "слот": "взуття", "мітки_речі": дані})
+            self.assertTrue(під_день.відмова(пара, {"речі": [{"toe_shape": ["open"]}]}))
+            self.assertEqual(пара.код["toe_contour"].значення, "almond")
+        self.assertNotIn("toe_shape", код)
+
+    def test_відкриту_пяту_видно_погоді_без_вигаданого_ремінця(self):
+        from ядро import під_день, річ
+        from ядро.правила_речі import погода
+
+        код = {"kind": "clogs", "heel_opening": "open", "insulation": {"degree": "warm"}}
+        для_дня = під_день.День(погода="frost")
+        for дані in (запис.з_опису("Open back.", відповідь(код), "взуття"),
+                     {"місце": "взуття", "код": код, "повний_запис": True}):
+            пара = річ.читати({"id": "сабо", "слот": "взуття", "мітки_речі": дані})
+            self.assertEqual(погода._сезон_взуття(пара, для_дня), ("не", "item_failed_weather_of_day"))
+            self.assertEqual(пара.код["heel_back"].межі, ("open", "strap"))
+        for фіксація in ("open", "strap"):
+            відп = відповідь(dict(код, heel_back=фіксація))
+            self.assertEqual(запис.розібрати(відп, "взуття")["код"]["heel_back"], фіксація)
+
+    def test_відкритість_пяти_і_фіксація_окремі(self):
+        from ядро import під_день, річ
+        from ядро.правила_речі import погода
+
+        мороз = під_день.День(погода="frost")
+        for фіксація in ("closed", {НЕ_ПЕВНИЙ: ["closed", "strap"]}):
+            код = {"kind": "clogs", "heel_opening": "open", "heel_back": фіксація,
+                   "insulation": {"degree": "warm"}}
+            for дані in (запис.з_опису("Open heel.", відповідь(код), "взуття"),
+                         запис.записати("взуття", {}, [], lambda *_: відповідь(код)),
+                         {"місце": "взуття", "код": код, "повний_запис": True}):
+                with self.subTest(задник=фіксація, вхід=дані.get("повний_запис")):
+                    пара = річ.читати({"id": "сабо", "слот": "взуття", "мітки_речі": дані})
+                    self.assertEqual(пара.код["heel_opening"].значення, "open")
+                    self.assertEqual(погода._сезон_взуття(пара, мороз), ("не", "item_failed_weather_of_day"))
+
+    def test_отвір_і_контур_носка_незалежні(self):
+        опис = "An almond-shaped peep toe."
+        слова = відповідь({"kind": "shoes", "toe_shape": "almond", "toe_opening": "open"})
+        for р in (запис.з_опису(опис, слова), запис.з_опису(опис, слова, "взуття", картка=True)):
+            факти = запис.факти(р)
+            self.assertEqual(факти["toe_opening"].значення, "open")
+            self.assertEqual(факти["toe_contour"].значення, "almond")
+            self.assertEqual(факти["toe_shape"].значення, "open")
+        р = запис.з_опису("Round toe.", відповідь({"kind": "shoes", "toe_contour": "round"}))
+        self.assertNotIn("toe_opening", запис.факти(р))
+        слова = відповідь({"kind": "shoes", "toe_shape": "open", "toe_opening": "closed"})
+        р = запис.з_опису("Unclear.", слова)
+        self.assertNotIn("toe_opening", запис.факти(р))
+        self.assertNotIn("toe_shape", запис.факти(р))
 
     def test_невідомий_відтінок_не_перетворює_оздобу_на_основу(self):
         основа = {"shade": "black", "share": 0.8}
