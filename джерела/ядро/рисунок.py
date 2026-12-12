@@ -19,7 +19,8 @@ def мотив(код, запас):
     # Кілька мотивів чи спостереження без назви мотиву засвідчують рисунок. Усі складові лишаються в print.
     назви = {п["motif"] for п in дані if isinstance(п, dict) and isinstance(п.get("motif"), str)
              and п["motif"] not in (НЕВІДОМО, НЕ_ПЕВНИЙ, "none")}
-    назва = next(iter(назви)) if len(назви) == 1 and len(дані) == 1 else "принт"
+    from .назва_з_запису import назва_мотиву
+    назва = назва_мотиву(next(iter(назви))) if len(назви) == 1 and len(дані) == 1 else "принт"
     return replace(факт, значення=назва)
 
 
