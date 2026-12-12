@@ -397,7 +397,7 @@ This evidence informs composer instruction #7 about tone and pattern. The result
 | 2D female figure | horizontal-striped had to be **5.8%** broader to match |
 | 3D mannequin photographs (stereoscopic) | horizontal-striped had to be **10.7%** wider to match |
 
-The percentages above are reported points of subjective equality for distinct stimuli. Experiment 1 reported six observers. The exact comparisons, percentage bases and sample details have not been rechecked against the primary data. The mannequins do not establish an effect size on wearers.
+The percentages cited in the earlier `R-HELM-02` note are reported points of subjective equality for distinct stimuli. Experiment 1 reported six observers. The exact comparisons, percentage bases and sample details have not been rechecked against the primary data. The mannequins do not establish an effect size on wearers.
 
 **Source B. Koutsoumpis A, Economou E & van der Burg E (2021), *Helmholtz Versus Haute Couture: How Horizontal Stripes and Dark Clothes Make You Look Thinner*, Perception 50(9): 741–756.**
 
