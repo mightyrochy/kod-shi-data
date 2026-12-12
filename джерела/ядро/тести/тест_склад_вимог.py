@@ -175,9 +175,10 @@ class СкладВимог(TestCase):
         факти = json.loads(опис.модель["messages"][0]["content"])["facts"]
         про_речі = [н for н, факт in факти.items() if факт["state"] == "item"]
         чоботи, = [н for н in про_речі if факти[н]["slot"] == "shoes"]
-        інтерес, = [н for н, факт in факти.items() if факт["state"] == "interest_sources_below_floor"]
+        self.assertNotIn("interest_sources_below_floor", {факт["state"] for факт in факти.values()})
+        бажання, = [н for н, факт in факти.items() if факт.get("field") == "бажання"]
         колір, = [н for н, факт in факти.items() if факт["state"] == "held" and факт["field"] == "колір"]
-        відповідь = {"text": [{"about": [*про_речі, інтерес], "says": "Цей склад спокійний, без виразного акценту."},
+        відповідь = {"text": [{"about": [*про_речі, бажання], "says": "Я залишила твою блузу й сумку Арія та замінила чоботи."},
                               {"about": [колір], "says": "Я не змогла підтвердити кольори цих речей."}],
                      "advice": [{"about": [чоботи], "says": f"Приміряй чоботи ({чоботи}) перед виходом."}],
                      "names": {}}
