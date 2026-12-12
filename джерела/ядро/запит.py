@@ -172,6 +172,7 @@ def _назви_ошатності(значення):
 def _день(ситуація):
     """Переносить факти дня і всі етапи в одному місці."""
     from .ситуація import етап_події
+    from .під_день import надворі
 
     факти = {**ситуація.сказала, **ситуація.виведено}
     день = {дріт: _поле(факти[поле], _назви_ошатності if поле in ("ошатність", "смуга_ошатності") else None)
@@ -191,6 +192,8 @@ def _день(ситуація):
     етап = етап_події(ситуація)
     if етап is not None and етап.місце != НЕВІДОМО:
         день["place"] = _значення(етап.місце)
+    if not надворі(ситуація):
+        день["weather_scope"] = "All stated stages are indoors. Assess seasonal fabric separately from outdoor warmth and protection."
     день["unknown"] = [ключ for ключ, в in день.items() if в == "unknown"]
     return день
 
@@ -582,6 +585,8 @@ def _тепло(річ):
     «light or warm insulation»; нема — «unknown». Опис каже сезон словами крамниці, а судити тепло ключ `description`
     велить лише цією колонкою (рішення 03.12 (7)): без утеплення взуття в ній стояло б «unknown» на кожну пару (дошка
     17645)."""
+    if придатність.лише_захист(річ):
+        return "shell only, no confirmed insulating function"
     if "warmth" in (річ.код or {}):
         return _щабель(річ, "warmth")
     ступені = придатність.ступені_утеплення(річ)
@@ -1225,12 +1230,15 @@ def запит(вид, пул, ситуація, профіль, *, образи
         тіло["style_rules"] = _стани(ситуація, [пул.записи[н] for н in склад], профіль, пул.виконання)
     if вид in ("складання", "ремонт"):
         тіло["outfits_wanted"] = ДОБІР["скласти" if вид == "складання" else "після_ремонту"]
-    if вид == "складання" and "outerwear" in пул.обовʼязкові:
+    if вид == "складання" and any(іди and п["kind"] == "outerwear" and "her_wish" not in п
+                                    for п, іди in пул.вимоги):
         тіло["coat_required"] = True
     if вид in ("складання", "ремонт") and пул.потрібні:
         # Вид, якого день вимагає чи вона просила, а речі, що його закриває, у пулі нема: код
         # каже це наперед.
-        тіло["needed"] = [{"kind": п["kind"], "why": "the day needs this kind and the pool has no suitable item"}
+        тіло["needed"] = [{"kind": п["kind"], "why": "the available shell does not establish warmth for this day"}
+                          if (п["kind"] == "outerwear" and "her_wish" not in п and пул.виконання.бракує_тепла_верхнього) else
+                          {"kind": п["kind"], "why": "the day needs this kind and the pool has no suitable item"}
                           if "her_wish" not in п else
                           {**_прохання(п), "why": "the exact named item could not be included; another item cannot fulfill it"}
                           if "name" in п else
