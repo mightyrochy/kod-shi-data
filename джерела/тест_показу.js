@@ -6049,6 +6049,14 @@ async function тестМоїхОбразівП(){
       тест('17299: один підпис на справді відсутнє поле зі всіма його речами, без запасних повторів',
            блок?.querySelector('summary')?.textContent.endsWith('· 2') &&
            JSON.stringify(рядки) === JSON.stringify(['Колір · Сукня міді, Сумка на плече', 'Підошва · Черевики']), рядки);
+      const нестачаДня = {...дані, невідоме: [...дані.невідоме,
+        {код: 'day_kind_unavailable', вид: 'outerwear'},
+        {код: 'named_request_unfulfilled', назва: 'Сонце'}]};
+      w.eval('П.картки[0] = карткаЯдраНаЕкранП(' + JSON.stringify(нестачаДня) + ', 1); 0');
+      const проБрак = w.рендерКартку(0).textContent;
+      тест('6007. Жінка бачить нестачу дня поряд з невиконаним точним проханням',
+           проБрак.includes('Не вдалося підібрати верхній одяг з каталогу на твій день.') &&
+           проБрак.includes('Не вдалося додати «Сонце» до образу.') && !проБрак.includes('day_kind_unavailable'), проБрак);
       дані.дія_для_вибору = {kind: 'card_choice_item_colour_missing',
         statements: [{code: 'palette_scheme_item_colour_missing', item_ids: ['a']}]};
       const відШару = {text: [{says: 'Простий силует для зустрічі.'}], advice: [{says: 'Неси сумку на плечі.'}],
