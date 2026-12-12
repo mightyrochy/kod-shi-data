@@ -1,9 +1,10 @@
 """Сезон і будова справжніх пар у доборі та суді погоди дня."""
 import json
 import unittest
+from unittest.mock import patch
 from pathlib import Path
 
-from ядро import запит, під_день, покупка, пул, розбір, суд
+from ядро import вимоги, запит, під_день, покупка, пул, розбір, суд
 from ядро.поняття import НЕВІДОМО, Збій, НазванаРіч, Ситуація, Факт
 from ядро.річ import читати
 from ядро.тести.тест_н2 import _запис, _збір, _облік
@@ -174,11 +175,16 @@ class СезонВзуття(unittest.TestCase):
                 self.assertIn(чоботи["id"], _облік(добір))
                 self.assertEqual(добір.обовʼязкові, ("shoes",))
                 self.assertEqual(добір.бажані, ({"kind": "shoes", "her_wish": запис, **джерело},))
-                self.assertEqual(добір.потрібні, ())
+                self.assertEqual(добір.потрібні, ({"kind": "outerwear"},))
                 прочитане = розбір.прочитати(_збір(добір, сукня["id"], чоботи["id"]), "складання", добір)
                 self.assertNotIsInstance(прочитане, Збій)
                 образ, = прочитане
-                self.assertNotIsInstance(суд.судити(образ, день, добір, {}), Збій)
+                з_пулу = під_день.день(день, виконання=добір.виконання)
+                with patch.object(вимоги, "_підходить", side_effect=AssertionError("повторна звірка")):
+                    пара = добір.записи[_облік(добір)[чоботи["id"]]]
+                    вісь = під_день.судити(пара, з_пулу).осі
+                    self.assertIn(("K-WEA-04", "так", None), вісь)
+                    self.assertNotIsInstance(суд.судити(образ, день, добір, {}), Збій)
                 пропуск = розбір.прочитати(_збір(добір, сукня["id"]), "складання", добір)
                 self.assertIsInstance(пропуск, Збій)
                 self.assertIn("missing required kind shoes", пропуск.що)
@@ -248,14 +254,14 @@ class СезонВзуття(unittest.TestCase):
                 self.assertEqual(добір.обовʼязкові, ("shoes",))
                 self.assertEqual(добір.бажані, ({"kind": "shoes", "her_wish": запис, "shop": пара.крамниця,
                                                 "source": "named_items"},))
-                self.assertEqual(добір.потрібні, ())
+                self.assertEqual(добір.потрібні, ({"kind": "outerwear"},))
                 зріз = запит.запит("складання", добір, день, {})
                 self.assertNotIsInstance(зріз, Збій)
                 self.assertIn(_облік(добір)[пара.ід], зріз.номери)
                 тіло = json.loads(зріз.модель["messages"][0]["content"])
                 self.assertEqual(тіло["her_wishes"], [{"kind": "shoes", "record": {"kind": ["boots"]},
                                                        "shop": пара.крамниця}])
-                self.assertNotIn("needed", тіло)
+                self.assertEqual([п["kind"] for п in тіло["needed"]], ["outerwear"])
                 прочитане = розбір.прочитати(_збір(добір, сукня["id"], пара.ід), "складання", добір,
                                             дозволені=зріз.номери)
                 self.assertNotIsInstance(прочитане, Збій)
@@ -270,12 +276,13 @@ class СезонВзуття(unittest.TestCase):
         добір = пул.зібрати(загальне, 1, 3, основа + [уггі])
         self.assertNotIn(пара.ід, _облік(добір))
         self.assertEqual(добір.бажані, ())
-        self.assertEqual(добір.потрібні, ({"kind": "shoes", "her_wish": запис},))
+        self.assertEqual(добір.потрібні, ({"kind": "outerwear"}, {"kind": "shoes", "her_wish": запис}))
 
         з_назвою = Ситуація(1, {**загальне.сказала, "названі_речі": названі})
         добір = пул.зібрати(з_назвою, 1, 3, основа)
         self.assertEqual([п.get("source") for п in добір.бажані], [None, "named_items"])
-        self.assertEqual(добір.потрібні, ())
+        self.assertEqual(добір.потрібні, ({"kind": "outerwear"},))
+
 
 
 class ДоказВорсу(unittest.TestCase):
@@ -320,7 +327,7 @@ class ДоказВорсу(unittest.TestCase):
     def test_та_сама_тканина_крамниці_для_погоди_прохання_й_відмови(self):
         from ядро.правила_речі.основа import збіг
         from ядро.правила_речі.погода import волога
-        from ядро.величини.прохання import _неможливий_збіг
+        from ядро.вимоги import _неможливий_збіг
 
         for тканина, матеріал, інший in (("замша", "suede", "nubuck"), ("нубук", "nubuck", "suede")):
             річ = читати(_запис("п", "взуття", волокно=тканина,
