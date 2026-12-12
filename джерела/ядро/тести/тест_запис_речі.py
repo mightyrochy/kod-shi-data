@@ -1295,7 +1295,7 @@ class ВзуттяЗапису(unittest.TestCase):
         з = запит.запит("складання", добір, день, {})
         таблиця = json.loads(з.модель["messages"][0]["content"])["pool"]
         self.assertEqual(таблиця["cols"], ["n", "price", "kind", "description", "warmth", "dressiness",
-                                           "shop_composition"])
+                                           "shop_measurements", "shop_composition"])
         рядки = {добір.записи[р[0]].ід: dict(zip(таблиця["cols"], р)) for р in таблиця["rows"]}
         self.assertEqual({ід: р["warmth"] for ід, р in рядки.items()},
                          {"ж-08779@favoriteshoes.com.ua": "unknown", "ж-10181@kasandra.ua": "light insulation",

@@ -84,7 +84,8 @@ def _ключі_пулу(колонки):
         ("dressiness", "the item's dressiness: " + " < ".join(ШКАЛИ["ошатність"])
                        + "; a–b is a range, a or b is uncertain"),
         ("garment_length", "the shop's garment length; reference is where it is measured from"),
-        ("shop_measurements", "other garment measurements given by the shop"),
+        ("shop_measurements", "other garment measurements given by the shop; described lists the measurements from "
+                              "the shop's text, with size and where measured when known"),
         ("shop_composition", "what the shop states the item is made of: fibre with its share and part, material, "
                              "lining, sole material, metal; what the shop does not state is absent"),
         ("shop_weather", "Shop evidence for weather: season, insulation, filling or water resistance. "
@@ -294,9 +295,25 @@ def поломка_складання(ситуація, профіль, злам
             _людина(ситуація, профіль, "складання", знання.прогін_поломок(зламані)))
 
 
-def _компактні_мірки(мірки):
-    """Подає мірки речі без окремої таблиці розмірів."""
-    return {к: в for к, в in мірки.items() if к != "таблиця_мірок"} if isinstance(мірки, dict) else {}
+_ЧАСТИНИ_МІРКИ = ("what", "value", "to_value", "unit", "size", "from", "to")
+
+
+def _компактні_мірки(річ):
+    """Мірки крамниці для стилістки й опису: з параметрів фіду (`поля.мірки_крамниці`) без окремої таблиці розмірів, а
+    поруч, ключем `described`, — мірки, які крамниця дала текстом картки, а запис прочитав (`код.shop_measurements`):
+    параметри фіду мають мірки в небагатьох речей, і без цього ключа стилістка мірок тексту картки не бачила (напрям
+    #6058). Де джерела розходяться — обидва; мірка — лише з числом."""
+    мірки = річ.поля["мірки_крамниці"].значення
+    вихід = {к: в for к, в in мірки.items() if к != "таблиця_мірок"} if isinstance(мірки, dict) else {}
+    факт = (річ.код or {}).get("shop_measurements")
+    if факт is not None and факт.джерело == "крамниця" and isinstance(факт.значення, (list, tuple)):
+        описані = [{ч: м[ч] for ч in _ЧАСТИНИ_МІРКИ
+                    if isinstance(м.get(ч), (str, int, float)) and м[ч] not in (НЕВІДОМО, НЕ_ПЕВНИЙ, "unknown", "")}
+                   for м in факт.значення
+                   if isinstance(м, dict) and type(м.get("value")) in (int, float)]
+        if описані:
+            вихід["described"] = описані
+    return вихід
 
 
 def _річ_для_опису(річ):
@@ -320,7 +337,7 @@ def _річ_для_опису(річ):
     мірки = річ.поля["мірки_крамниці"].значення
     if isinstance(мірки, dict) and (таблиця := мірки.get("таблиця_мірок")):
         вихід["size_chart"] = таблиця
-    if компактні := _компактні_мірки(мірки):
+    if компактні := _компактні_мірки(річ):
         вихід["shop_measurements"] = компактні
     довжина = річ.поля["довжина_виробу"]
     if isinstance(довжина.значення, dict) and довжина.значення.get("unit") == "cm":
@@ -646,7 +663,7 @@ def _рядок(н, річ, кандидат):
             "warmth": _тепло(річ), "dressiness": _щабель(річ, "dressiness"),
             "palette_branch": палітра.get("branch") or "unknown",
             "garment_length": _значення(річ.поля["довжина_виробу"].значення),
-            "shop_measurements": _компактні_мірки(річ.поля["мірки_крамниці"].значення) or "unknown",
+            "shop_measurements": _компактні_мірки(річ) or "unknown",
             "shop_composition": _склад_крамниці(річ) or "unknown",
             "shop_weather": _погода_крамниці(річ) or "unknown",
             "reason": кандидат["за"] or {"code": "no_reason"},
