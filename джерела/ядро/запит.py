@@ -84,9 +84,9 @@ def _ключі_пулу(колонки):
         ("dressiness", "the item's dressiness: " + " < ".join(ШКАЛИ["ошатність"])
                        + "; a–b is a range, a or b is uncertain"),
         ("garment_length", "the shop's garment length; reference is where it is measured from"),
-        ("shop_measurements", "other garment measurements given by the shop; described lists the measurements from "
-                              "the shop's text as [what, value or range, unit, size, from, to]; null is not given; for "
-                              "several sizes, value spans them and size names the first–last"),
+        ("shop_measurements", "other garment measurements given by the shop; described lists garment and sleeve "
+                              "lengths from the shop's text as [what, value or range, unit, size, from, to]; null is "
+                              "not given; for several sizes, value spans them and size names the first–last"),
         ("shop_composition", "what the shop states the item is made of: fibre with its share and part, material, "
                              "lining, sole material, metal; what the shop does not state is absent"),
         ("shop_weather", "Shop evidence for weather: season, insulation, filling or water resistance. "
@@ -300,6 +300,9 @@ def поломка_складання(ситуація, профіль, злам
 # таблиці розмірів у кожному рядку забирали місце вікна, і запит складання вміщав на одну річ кожного виду менше за
 # підлогу (CI, `тест_інваріанти`, `test_стилістка_бачить_не_менше_20_речей_кожного_виду`).
 _ЧАСТИНИ_МІРКИ = ("what", "value", "unit", "size", "from", "to")
+# Стилістці — довжини виробу й рукава: з них вона судить пропорції й де край ляже на її зрості. Обхвати по розмірах —
+# посадка, її судить код (правила фігури); ріст моделі — про фото, не про річ. Усі мірки разом не вміщали підлоги.
+_МІРКИ_СТИЛІСТЦІ = ("garment_length", "sleeve_length")
 _НЕМА_МІРКИ = (НЕВІДОМО, НЕ_ПЕВНИЙ, "unknown", "")
 
 
@@ -308,15 +311,15 @@ def _частина_мірки(м, ч):
 
 
 def _мірки_рядком(мірки):
-    """Мірки тексту картки — [what, value, unit, size, from, to] на кожне «що, в чому, звідки, докуди»; чого крамниця не
-    дала — null, хвіст із null відкинуто. Кілька розмірів однієї мірки — один перелік: value — від найменшого до
-    найбільшого числа «a–b», size — перший і останній розмір, як їх назвала крамниця. Мірка без числа чи без назви, що
-    міряли, не йде."""
+    """Довжини виробу й рукава з тексту картки (`_МІРКИ_СТИЛІСТЦІ`) — [what, value, unit, size, from, to] на кожне «що,
+    в чому, звідки, докуди»; чого крамниця не дала — null, хвіст із null відкинуто. Кілька розмірів однієї мірки — один
+    перелік: value — від найменшого до найбільшого числа «a–b», size — перший і останній розмір, як їх назвала
+    крамниця. Мірка без числа не йде."""
     групи = {}
     for м in мірки:
         if not isinstance(м, dict) or type(м.get("value")) not in (int, float):
             continue
-        if not isinstance(м.get("what"), str) or м["what"] in _НЕМА_МІРКИ:
+        if м.get("what") not in _МІРКИ_СТИЛІСТЦІ:
             continue
         ключ = (м["what"], *(_частина_мірки(м, ч) for ч in ("unit", "from", "to")))
         групи.setdefault(ключ, []).append(м)
