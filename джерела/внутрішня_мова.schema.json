@@ -7040,7 +7040,7 @@
          },
          {
           "const": "farthest_colour_near_face",
-          "description": "near the face stands a colour from the region farthest from her axes: it shares no characteristic with her; this is not a ban (values: slot — slot code)"
+          "description": "a colour near her face lies in the region opposite her pronounced palette axes"
          },
          {
           "const": "move_colour_away_from_face",
@@ -7088,7 +7088,7 @@
          },
          {
           "const": "accent_not_from_eyes",
-          "description": "the accent's hue is outside her eye family — the first move, not a requirement (values: hue — degrees)"
+          "description": "the accent lies outside her eye colour family (eye_arcs). Echoing the eyes is optional"
          },
          {
           "const": "complementary_pair_not_muted",
@@ -7100,7 +7100,7 @@
          },
          {
           "const": "loud_accent_on_low_contrast",
-          "description": "the outfit is her neutrals plus one accent, and the accent is loud on a low contrast: it reads not as an accent but as a foreign spot (values: chroma — the accent's chroma, loud_from — the chroma from which a colour counts as loud)"
+          "description": "a vivid accent in the chosen neutral and accent scheme stands out against her low contrast (on_windows marks an interval from a colour name)"
          },
          {
           "const": "colour_block_on_low_contrast",
@@ -7111,8 +7111,12 @@
           "description": "keep one colour family on large slots, the rest neutral"
          },
          {
+          "const": "high_contrast_print_on_low_contrast",
+          "description": "the print has strong internal contrast against her low facial contrast"
+         },
+         {
           "const": "print_dominant_off_palette",
-          "description": "the dominant colour of this item's print is outside the windows of her palette (values: slot — slot code, pattern — pattern code)"
+          "description": "the dominant colour of the visible print lies outside her palette"
          },
          {
           "const": "print_in_palette_or_solid",
