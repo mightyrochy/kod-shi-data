@@ -122,14 +122,14 @@ class СезонВзуття(unittest.TestCase):
                 self.assertEqual(добір.обовʼязкові, ("shoes",))
                 self.assertEqual(добір.бажані, ({"kind": "shoes", "her_wish": запис, "shop": пара.крамниця,
                                                 "source": "named_items"},))
-                self.assertEqual(добір.потрібні, ())
+                self.assertEqual(добір.потрібні, ({"kind": "outerwear"},))
                 зріз = запит.запит("складання", добір, день, {})
                 self.assertNotIsInstance(зріз, Збій)
                 self.assertIn(_облік(добір)[пара.ід], зріз.номери)
                 тіло = json.loads(зріз.модель["messages"][0]["content"])
                 self.assertEqual(тіло["her_wishes"], [{"kind": "shoes", "record": {"kind": ["boots"]},
                                                        "shop": пара.крамниця}])
-                self.assertNotIn("needed", тіло)
+                self.assertEqual([п["kind"] for п in тіло["needed"]], ["outerwear"])
                 прочитане = розбір.прочитати(_збір(добір, сукня["id"], пара.ід), "складання", добір,
                                             дозволені=зріз.номери)
                 self.assertNotIsInstance(прочитане, Збій)
@@ -144,9 +144,9 @@ class СезонВзуття(unittest.TestCase):
         добір = пул.зібрати(загальне, 1, 3, основа + [уггі])
         self.assertNotIn(пара.ід, _облік(добір))
         self.assertEqual(добір.бажані, ())
-        self.assertEqual(добір.потрібні, ({"kind": "shoes", "her_wish": запис},))
+        self.assertEqual(добір.потрібні, ({"kind": "outerwear"}, {"kind": "shoes", "her_wish": запис}))
 
         з_назвою = Ситуація(1, {**загальне.сказала, "названі_речі": названі})
         добір = пул.зібрати(з_назвою, 1, 3, основа)
         self.assertEqual([п.get("source") for п in добір.бажані], [None, "named_items"])
-        self.assertEqual(добір.потрібні, ())
+        self.assertEqual(добір.потрібні, ({"kind": "outerwear"},))
