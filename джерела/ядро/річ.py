@@ -354,7 +354,8 @@ def читати(запис):
     except (ValueError, TypeError, KeyError, IndexError, AttributeError) as помилка:
         поля["колір"] = Факт()
         збої.append(_заява("колір", запис.get("колір_вимір"), помилка))
-    новий = запис.get("мітки_речі")
+    from .item_record import decode
+    новий = decode(запис.get("мітки_речі"))
     вкладені_мірки = новий.get("мірки_крамниці") if isinstance(новий, dict) else None
     мірки = запис.get("мірки_крамниці", вкладені_мірки)
     if мірки is not None:

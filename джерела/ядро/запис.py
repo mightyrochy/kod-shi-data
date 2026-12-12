@@ -18,6 +18,7 @@ from math import isclose
 from pathlib import Path
 
 from . import читач
+from .item_record import SLOT_CODES, internal_slot
 from .поняття import НЕВІДОМО, НЕ_ПЕВНИЙ, Факт
 
 with Path(__file__).with_name("дані").joinpath("мітки_речі.json").open(encoding="utf-8") as _файл:
@@ -593,7 +594,8 @@ def _частина_комплекту(в, повний):
         raise _Поза(f"частина комплекту — об'єкт із «kind», а не {в!r}")
     вид = зведений_вид(в["kind"])
     місця = місця_виду(вид) if вид else ()
-    місце = в.get("slot") if в.get("slot") in місця else місця[0] if len(місця) == 1 else НЕВІДОМО
+    slot = internal_slot(в.get("slot"))
+    місце = slot if slot in місця else місця[0] if len(місця) == 1 else НЕВІДОМО
     if not повний and місце == НЕВІДОМО:
         raise _Поза(f"вид частини {в['kind']!r} поза видами місць")
     код, збої = {}, []
@@ -1143,7 +1145,8 @@ def _поля_фактів(місце, картка):
         опис = ПОЛЯ[поле]
         if not (_видиме(поле) or картка and "крамниця" in опис["джерела"]):
             continue
-        форма = {"kind": "part kind", "...": "fields of this piece"} if поле == "parts" else (
+        форма = {"kind": "part kind", "slot": "|".join(SLOT_CODES[m] for m in МІСЦЯ),
+                 "...": "fields of this piece"} if поле == "parts" else (
             _словник_значень(опис["значення"], місце))
         словник[поле] = [форма] if опис["кратність"] == "кілька" else форма
     return словник
@@ -1210,7 +1213,7 @@ def підказка_фактів(опис, місце_речі=None, *, кар�
                  'or permeable material, water_repellent if a closed construction sheds light rain, waterproof if '
                  'it forms a continuous water barrier. Omit it where protection is irrelevant or evidence is missing.')
     if місце is not None:
-        текст.append('Item place: ' + json.dumps(місце, ensure_ascii=False))
+        текст.append('Item place: ' + json.dumps(SLOT_CODES[місце]))
     текст.append('Vocabulary: ' + _словник_фактів(місце, картка))
     текст.append('Description: ' + json.dumps(опис, ensure_ascii=False))
     if картка and слова_крамниці:
@@ -1229,24 +1232,24 @@ def _форма_факту(поле, в):
     return в
 
 
-def _без_крамниці(код):
+def _без_крамниці(код, *, part=False):
     """Також для частини одним об’єктом, списку частин і непевного складу."""
     if isinstance(код, list):
-        return [_без_крамниці(ч) for ч in код]
+        return [_без_крамниці(ч, part=part) for ч in код]
     if not isinstance(код, dict):
         return код
     if len(код) == 1 and next(iter(код)) in ("uncertain", НЕ_ПЕВНИЙ):
-        return {п: _без_крамниці(в) for п, в in код.items()}
+        return {п: _без_крамниці(в, part=part) for п, в in код.items()}
     вихід = {}
     for п, в in код.items():
-        if not _видиме(п):
+        if not _видиме(п) and not (part and п == "slot"):
             continue
         if п == "material":
             for пара in (["leather", "faux_leather"], ["fur", "faux_fur"]):
                 if в in пара or (isinstance(в, list) and len(в) == 1 and в[0] in пара):
                     в = {"uncertain": пара}
         if п == "parts":
-            в = _без_крамниці(в)
+            в = _без_крамниці(в, part=True)
         вихід[п] = в
     return вихід
 
