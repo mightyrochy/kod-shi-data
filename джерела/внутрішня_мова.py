@@ -1849,8 +1849,7 @@ def _опис_keep_by():
                                  "scale, so the code did not check whether they differ in scale",
     "lead_metal_rule_held_olive": "both metals suit her olive undertone, so the code requires no leading "
                                   "metal",
-    "item_holds_look_interest": "this item could be removed, but without it the outfit becomes empty, so the "
-                                "code keeps it (values: slot — slot code)",
+    "item_holds_look_interest": "this item contributes visual interest to the outfit (slot — slot code)",
     "which_white_suits_unknown": "which white suits her, optical or cream, cannot be seen from this photo; "
                                  "she can say what looks better near her face",
     "which_white_answer_no_side": "her answer about white does not say whether it is warm or cool, and the "
@@ -2224,6 +2223,8 @@ def _опис_keep_by():
                                       "code, chroma — the accessory's chroma, loud_from — the chroma from "
                                       "which a colour counts as loud)",
     # ГГ-1: опора, не зауваження — відлуння акценту гучним аксесуаром (K-COMP-05)
+    "accessories_share_shade": "these visible accessories are linked by a shared shade code (values: shade — "
+                               "the recorded colour range). Its role in the outfit is open",
     "accessory_echoes_accent": "a loud accessory in the tone of a loud item of the outfit is the second point of "
                                "the same accent, not a second accent (values: slot — the accessory's slot code, "
                                "accent_slot — slot code of the item it echoes)",
@@ -2928,9 +2929,6 @@ def _опис_keep_by():
                                 "easier",
     "long_day_items_unbearable": "over a long day (hours) items in these slots become unbearable in their own "
                                  "way: they demand attention while worn",
-    "shoe_type_outside_temp_band": "shoe type outside the day's weather band code band (weather_band"
-                                   ""
-                                   "; season — instead of both when she named no weather: the season of her day)",
     # пора року без градусів — руки чи плечі голі, і над ними нічого
     "sleeved_layer_over_bare_arms": "a layer with sleeves over it — a jacket, a cardigan or an outer layer",
     "take_from_day_band": "take from the day's band: types, or density den (DEN)",
@@ -3858,6 +3856,8 @@ if _спільні:
                             "area she wants to give less emphasis",
     "hem_near_widest_point_of_goal_zone": "the possible positions of the hem include the widest point of the "
                                          "area she wants to give less emphasis",
+    "outfit_visible_hems_aligned": "both hems are visible and their stated lengths match from the same reference "
+                                    "point. This is a neutral observation",
     "outfit_visible_hem_at_widest_point": "the visible hem of this top or upper part of the set crosses the widest "
                                           "line of a zone she wants to give less emphasis (values: zones — her goal "
                                           "zone codes)",
@@ -3877,8 +3877,6 @@ if _спільні:
     "above_event_level": "the item is dressier than the occasion calls for",
     "fabric_in_season_hand_2": "the item's fabric matches the day's weather band and was excluded by the deliberate "
                                "reversal of the fabric season rule",
-    "shoe_type_unknown": "the type of these shoes is unknown, so whether they suit the day's weather band is unknown "
-                         "(values: weather_band — the day's weather band code)",
     "season_off_temperature": "by its record's shop season this item is for another weather than the day's band "
                               "(values: weather_band — the day's weather band code)",
     "warmth_off_temperature": "by its record's warmth this item is too warm or too light for the day's weather band "
