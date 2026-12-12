@@ -141,6 +141,11 @@ def збіг(річ, частковий):
     if not isinstance(частковий, dict) or not частковий:
         return False
     for поле, коди in частковий.items():
+        # У розмові toe_shape означає і відкритість, і обрис. У записі відкритий носок теж має обрис.
+        if поле == "toe_shape" and кандидати(річ, "toe_contour"):
+            if певно(річ, "toe_contour", коди) or ("open" in коди and певно(річ, "toe_shape", ("open",))):
+                continue
+            return False
         факт = (річ.код or {}).get(поле)
         значення = () if факт is None else tuple(факт.межі or ()) if факт.значення == НЕ_ПЕВНИЙ else (факт.значення,)
         if not значення or значення == (НЕВІДОМО,):
