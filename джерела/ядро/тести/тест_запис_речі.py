@@ -364,6 +364,21 @@ class ЧитанняВРіч(unittest.TestCase):
         self.assertNotIn("sleeve_length", р_.код)
         self.assertEqual(р_.збої, ())
 
+    def test_кілька_кодів_у_полі_одного_значення_доходять_кандидатами(self):
+        # ж53-e7a09a48a0502d1a5fc2@andretan.ua, ж-03900@likeangel.com.ua, ж-00664@alot.com.ua: повний запис список
+        # зберігав, а добір діставав «нічого»
+        код = {"kind": "dress", "fabric_type": ["crepe", "satin"], "construction": ["jersey", "knit"],
+               "surface": ["short_pile", "textured"], "neckline": {"shape": ["v", "round"], "depth": "bust"},
+               "fit": ["regular", "regular"], "shine": ["silky", "not_a_code"]}
+        р = річ.читати({"id": "ж-тест-2", "слот": "сукня", "мітки_речі": {"місце": "сукня", "код": код,
+                                                                           "повний_запис": True}})
+        self.assertEqual(р.код["fabric_type"].межі, ("crepe", "satin"))
+        self.assertEqual(р.код["construction"].межі, ("jersey", "knit"))
+        self.assertEqual(р.код["surface"].межі, ("short_pile", "textured"))
+        self.assertEqual(р.код["neckline"].значення, {"shape": {НЕ_ПЕВНИЙ: ["v", "round"]}, "depth": "bust"})
+        self.assertEqual(р.код["fit"].значення, "regular")
+        self.assertNotIn("shine", р.код)  # код поза словником серед кандидатів — поле невідоме, як і було
+
     def test_збережене_значення_поза_переліком_не_доходить_до_речі(self):
         деталі = [{"what": "pleats"}, {"what": "laser-cut perforations"}]
         відповідь = json.dumps({"code": {"kind": "ankle_boots", "tread": "deep", "details": деталі}})
