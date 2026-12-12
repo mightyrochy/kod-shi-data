@@ -690,7 +690,9 @@ class ПередачаСуду(TestCase):
         стани = знання.стан_правил(день, речі, {})
         пункти = знання.стани_чекліста(день, речі, {}, стани)
         правила = знання.правила_чекліста(стани, пункти)
-        self.assertEqual(len(пункти), 61)
+        очікувані = {f"{група}.{назва}" for група, таблиця in знання.ЧЕКЛІСТИ.items() for назва in таблиця}
+        self.assertEqual(set(пункти), очікувані)
+        self.assertNotIn("excess.genre_dominant", пункти)
         self.assertEqual(пункти["excess.layering_depth"], {"стан": "суджено"})
         self.assertEqual(правила["K-CRA-06"], {"стан": "суджено"})
         self.assertEqual(пункти["context.event_role_known"], {"стан": "немає_входу", "поле": "роль"})
