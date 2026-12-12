@@ -1092,7 +1092,7 @@ def _ошатність_заяви(код_заяви, в):
        for к in ("lightness_spread_close", "lightness_spread_moderate", "lightness_spread_marked",
                  "lightness_spread_free", "makeup_widens_face_contrast")},
     "near_face_side": ("R-COL-16", ("pool:палітра_запити.запит_у_фід", "pool:композитор_слоти.кандидати_на_слот",
-                                    "judge:колір_нейтралі.бік_b_біля_обличчя")),
+                                    "judge:ядро.величини.портрет.причини")),
     # метал, який порахувала ПАЛІТРА, а не її слово (`from: her_choice` лишається)
     "jewellery_metal@palette": ("K-PAL-11", ("pool:palettes.рядки_у_фід",)),
     # рівень нагоди: смуга — число мовної моделі, ним ріжеться пул; той самий рівень — `day.formality`
