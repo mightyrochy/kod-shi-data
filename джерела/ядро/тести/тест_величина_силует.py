@@ -1,5 +1,4 @@
 """Шлях K-FIT-03 до суду й межі картки на записах каталогу і мірках записаної сцени."""
-import gzip
 import json
 from pathlib import Path
 from unittest import TestCase
@@ -19,8 +18,8 @@ from ядро.тести.тест_н2 import _відповідь, _облік
 class СилуетСкладу(TestCase):
     @classmethod
     def setUpClass(cls):
-        with gzip.open(КОРІНЬ / "каталог_записи_речей_v1.json.gz", "rt", encoding="utf-8") as файл:
-            записи = json.load(файл)
+        файл = Path(__file__).with_name("фікстури") / "силует_записані_краї_v1.json"
+        записи = json.loads(файл.read_text(encoding="utf-8"))["записи"]
         cls.записи = {ід: {"id": ід, "слот": записи[ід]["місце"], "ціна": 1200, "назва": ід,
                             "мітки_речі": записи[ід]}
                       for ід in (ВЕРХ, НИЗ, ШАР, КОМПЛЕКТ)}
