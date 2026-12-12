@@ -61,10 +61,10 @@ def річ_з_фото(вхід):
             if "відповідь_моделі" not in d:
                 return _json.dumps({"промпт": запис.підказка_фактів(опис, місце),
                                     "slot": SLOT_CODES.get(місце, "unknown")}, ensure_ascii=False)
-            мітки = запис.з_опису(опис, d["відповідь_моделі"], місце)
+            record = encode(запис.з_опису(опис, d["відповідь_моделі"], місце))
             if місце is not None:
-                мітки["джерело_місця"] = "фото"
-            return _json.dumps({"мітки_речі": encode(мітки)}, ensure_ascii=False)
+                record["slot_source"] = "photo"
+            return _json.dumps({"мітки_речі": record}, ensure_ascii=False)
         if d["опис_фото"] == "промпт":
             return _json.dumps(dict(промпт=_РФ.промпт_фото(d.get("фото"), d.get("власні"), d.get("помилка_формату"),
                                                            d.get("підпис_речі")),
