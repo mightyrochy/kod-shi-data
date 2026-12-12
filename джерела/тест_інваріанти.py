@@ -6478,6 +6478,8 @@ class ГардеробЗапис(unittest.TestCase):
         промпт = виклик("річ_з_фото", текст)["промпт"]
         давній_промпт = виклик("річ_з_фото", {к: в for к, в in текст.items() if к != "місце_речі"})["промпт"]
         поля = json.loads(промпт.split("Vocabulary: ")[1].splitlines()[0])["code"]
+        self.assertIn('Item place: "top"', промпт)
+        self.assertEqual(промпт, виклик("річ_з_фото", dict(текст, місце_речі="top"))["промпт"])
         self.assertIn(опис, промпт)
         self.assertLess(len(промпт), len(давній_промпт))
         self.assertIn("sleeve_length", поля)
@@ -6486,7 +6488,7 @@ class ГардеробЗапис(unittest.TestCase):
         факти = {"code": {"sleeve_length": "wrist", "fiber": ["cotton"], "length": "unknown"},
                  "from_shop": ["fiber"]}
         нова["мітки_речі"] = виклик("річ_з_фото", dict(текст, відповідь_моделі=json.dumps(факти)))["мітки_речі"]
-        self.assertEqual((нова["мітки_речі"]["місце"], нова["мітки_речі"]["джерело_місця"]), ("верх", "фото"))
+        self.assertEqual((нова["мітки_речі"]["slot"], нова["мітки_речі"]["slot_source"]), ("top", "photo"))
         с = ситуація.речі_з_фото(Ситуація(1, {}), [нова], ДАТА)
         с = ситуація.з_json(json.loads(json.dumps(с.в_json())))
         річ, = знання.закріплені_речі(с)

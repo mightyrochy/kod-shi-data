@@ -44,7 +44,7 @@ _ПОЛЯ_РЕЧІ = {
 # джерело — крамницю — раз називають ключі пулу (`_ключі_пулу`; Посадка, п.4). Колонок кодів, їхніх джерел
 # (`sources`) і стислого рядка нема: жоден факт про річ не йде стилістці двічі.
 _КОЛОНКИ = ("n", "price", "kind", "description", "warmth", "dressiness", "palette_branch", "garment_length",
-            "shop_measurements", "shop_composition", "reason", "rank_facts")
+            "shop_measurements", "shop_composition", "shop_weather", "reason", "rank_facts")
 # Колонки, які рядок пулу несе завжди: номер, ціна, місце й опис — без них речі не назвати, не скласти й не обрати;
 # решта колонок стоїть у запиті, лише коли хоч один надісланий рядок має в ній факт.
 _КОЛОНКИ_ЗАВЖДИ = ("n", "price", "kind", "description")
@@ -78,7 +78,7 @@ def _ключі_пулу(колонки):
     ключі = (
         ("n", "exact item number"),
         ("description", "visual description only. Treat fabric guesses as appearance. For composition use shop_composition. "
-                        "Judge warmth and dressiness only by the warmth and dressiness columns"),
+                        "Use the warmth and dressiness columns for estimates"),
         ("warmth", "the item's warmth: " + " < ".join(ШКАЛИ["тепло"]) + "; a–b is a range, a or b is uncertain; "
                    "an item without this scale (shoes, hats) shows its insulation instead: none, light or warm"),
         ("dressiness", "the item's dressiness: " + " < ".join(ШКАЛИ["ошатність"])
@@ -87,6 +87,9 @@ def _ключі_пулу(колонки):
         ("shop_measurements", "other garment measurements given by the shop"),
         ("shop_composition", "what the shop states the item is made of: fibre with its share and part, material, "
                              "lining, sole material, metal; what the shop does not state is absent"),
+        ("shop_weather", "Shop evidence for weather: season, insulation, filling or water resistance. "
+                         "Use alongside the warmth estimate. No statement means unknown. "
+                         "Warmth does not establish rain protection."),
         ("reason", "why this item is here, if known"),
         ("palette_branch", "palette match for this item"),
     )
@@ -612,6 +615,30 @@ def _склад_крамниці(річ):
     return вихід
 
 
+def _погода_крамниці(річ):
+    """Лише підтверджені параметри та заяви. Ступінь, обчислений за сезоном, не повторюємо за крамницею."""
+    вихід = {}
+    for поле in ("shop_season", "insulation", "water_resistance"):
+        факт = (річ.код or {}).get(поле)
+        if not факт or факт.джерело != "крамниця" or not факт.з_чого or факт.значення in (НЕВІДОМО, НЕ_ПЕВНИЙ):
+            continue
+        в = факт.значення
+        if поле == "shop_season" and isinstance(в, (list, tuple)) and в:
+            вихід["season"] = list(в)
+        elif поле == "water_resistance" and в in ("waterproof", "water_repellent", "not_protected"):
+            вихід[поле] = в
+        elif поле == "insulation":
+            if в == "none":
+                вихід[поле] = "none"
+            elif isinstance(в, dict):
+                наповнювач = в.get("filling")
+                if isinstance(наповнювач, str) and наповнювач not in (НЕВІДОМО, НЕ_ПЕВНИЙ, "none"):
+                    вихід["filling"] = наповнювач
+                elif в.get("degree") in ("none", "light", "warm"):
+                    вихід[поле] = в["degree"]
+    return вихід
+
+
 def _рядок(н, річ, кандидат):
     """Кандидат стилістці: опис запису речі й лише те, чого опис не каже (`_КОЛОНКИ`)."""
     палітра = кандидат.get("факти_рангу", {})
@@ -621,6 +648,7 @@ def _рядок(н, річ, кандидат):
             "garment_length": _значення(річ.поля["довжина_виробу"].значення),
             "shop_measurements": _компактні_мірки(річ.поля["мірки_крамниці"].значення) or "unknown",
             "shop_composition": _склад_крамниці(річ) or "unknown",
+            "shop_weather": _погода_крамниці(річ) or "unknown",
             "reason": кандидат["за"] or {"code": "no_reason"},
             "rank_facts": {к: в for к, в in палітра.items() if к != "branch"}}
 
