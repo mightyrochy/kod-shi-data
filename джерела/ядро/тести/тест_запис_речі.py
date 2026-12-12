@@ -593,6 +593,9 @@ class ВкластиЗаписиТест(unittest.TestCase):
             основа["ключ"] = {"фід": md5(шлях_фіду.read_bytes()).hexdigest()}
             шлях_таблиці = Path(тека) / таблиця.ІМ
             таблиця.записати(таблиця.із_записами_речей(основа, рядки, приєднані), шлях_таблиці)
+            with gzip.open(шлях_таблиці, "rt", encoding="utf-8") as stream:
+                record = json.load(stream)["зміни_записів"][0]["мітки_речі"]
+            self.assertEqual(record, {"slot": "bottom", "code": {"kind": "trousers"}})
             with (patch.object(таблиця, "_таблиця_поруч", return_value=шлях_таблиці),
                   patch.object(фід, "читати_збагачення") as збагачення):
                 відновлені = фід.база_прогону(шлях_фіду, 0, Path(тека) / "кеш.json", кешувати=False)["каталог"]
