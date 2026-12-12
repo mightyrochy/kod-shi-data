@@ -72,7 +72,7 @@ class МіркиТекстуКартки(unittest.TestCase):
             {"what": "garment_length", "value": 120, "size": "S", "from": "shoulder", "to": "hem",
              "method": "невідомо", "tolerance": "невідомо", "to_value": "невідомо"},
             {"what": "model_height", "value": 178, "size": "невідомо"},
-            {"what": "chest", "value": "невідомо"}]}
+            {"what": "chest", "value": "невідомо"}, {"what": "невідомо", "value": 40}, {"value": 30}]}
         сукня = {"місце": "сукня", "код": код, "опис": "Long black dress.", "крамниця": ["shop_measurements"]}
         товар, = записи_речей.вкласти([{"id": "1", "слот": "сукня", "фото_ід": "1"}], {"1": сукня})
         рядок = запит._рядок(1, річ.читати(json.loads(json.dumps(товар))), {"за": None})
