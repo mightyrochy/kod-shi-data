@@ -1271,16 +1271,19 @@ const ОЦІНКА_ФІГУРИ = {
         [підошва, [[98, 170], [190, 170], [190, 180], [98, 180]]]]
         .map(([к, т]) => [к, т.map(([x, y]) => [x + зсув, y])]))}};
 const ОЦІНКА_РЕЧІ = [
-  {photo: 'ф1', name: 'fitted blazer', slot: 'outerwear', color: 'khaki', cut: 'fitted', pattern: 'solid', formality: 6, in_outfit: true,
+  {photo: 'ф1', name: 'fitted blazer', description: 'fitted khaki blazer, plain weave, single-breasted', slot: 'outerwear', color: 'khaki', cut: 'fitted', pattern: 'solid', formality: 6, in_outfit: true,
    frame: {left: 150, top: 80, right: 850, bottom: 620}},
-  {photo: 'ф1', name: 'draped shirt', slot: 'top', color: 'light_blue', pattern: 'solid', formality: 5, in_outfit: true,
+  {photo: 'ф1', name: 'draped shirt', description: 'light blue draped shirt, plain', slot: 'top', color: 'light_blue', pattern: 'solid', formality: 5, in_outfit: true,
    frame: {left: 400, top: 130, right: 600, bottom: 510}},
-  {photo: 'ф1', name: 'leather mini skirt', slot: 'bottom', color: 'burgundy', length: 'mini', pattern: 'solid', formality: 6, in_outfit: true,
+  {photo: 'ф1', name: 'leather mini skirt', description: 'burgundy leather mini skirt', slot: 'bottom', color: 'burgundy', length: 'mini', pattern: 'solid', formality: 6, in_outfit: true,
    frame: {left: 240, top: 630, right: 760, bottom: 980}},
-  {photo: 'ф2', name: 'cream ankle boots', slot: 'shoes', color: 'cream', pattern: 'solid', formality: 6, in_outfit: true,
+  {photo: 'ф2', name: 'cream ankle boots', description: 'cream leather ankle boots', slot: 'shoes', color: 'cream', pattern: 'solid', formality: 6, in_outfit: true,
    frame: {left: 80, top: 230, right: 490, bottom: 850}},
-  {photo: 'ф2', name: 'burgundy ankle boots', slot: 'shoes', color: 'burgundy', pattern: 'solid', formality: 6, in_outfit: false,
+  {photo: 'ф2', name: 'burgundy ankle boots', description: 'burgundy leather ankle boots', slot: 'shoes', color: 'burgundy', pattern: 'solid', formality: 6, in_outfit: false,
    frame: {left: 510, top: 230, right: 920, bottom: 850}}];
+/* Записи речей сцени 6 з їхніх описів: показ питає запис кожної речі окремим викликом (`запис.підказка_фактів`),
+   як живий шлях; коди — зі словника запису. */
+const ФАКТИ_ОЦІНКИ = {"fitted khaki blazer, plain weave, single-breasted": {"code": {"kind": "blazer", "colour": [{"shade": "grayish_olive"}], "print": "none", "silhouette": "fitted", "length": "hip"}, "estimates": {"dressiness": "formal–very_smart", "purpose": ["office"]}}, "light blue draped shirt, plain": {"code": {"kind": "shirt", "colour": [{"shade": "light_blue"}], "print": "none", "fit": "regular"}, "estimates": {"dressiness": "neat–smart", "purpose": ["office"]}}, "burgundy leather mini skirt": {"code": {"kind": "skirt", "colour": [{"shade": "dark_purplish_red"}], "print": "none", "material": {"uncertain": ["leather", "faux_leather"]}, "length": "mid_thigh"}, "estimates": {"dressiness": "neat–formal"}}, "cream leather ankle boots": {"code": {"kind": "ankle_boots", "colour": [{"shade": "yellowish_white"}], "print": "none"}, "estimates": {"dressiness": "everyday"}}, "burgundy leather ankle boots": {"code": {"kind": "ankle_boots", "colour": [{"shade": "dark_purplish_red"}], "print": "none"}, "estimates": {"dressiness": "smart–formal"}}};
 /* П-4: відповіді помічниці й стилістки англійською (з шаром) — їхнім українським відповідником,
    як їх переклала б перекладачка; інше — null (далі — інші таблиці заглушки) */
 const українськоюВідповіді = т => {
@@ -2296,6 +2299,9 @@ function відповісти(текст) {
               текст: 'Based on the stylized images provided:\n' + '*   Left: ~200 (if 600px wide). No, wait. '.repeat(320)};
     return {тип: 'ОЦІНКА: речі на фото (повтор після обриву)', текст: JSON.stringify({items: ОЦІНКА_РЕЧІ})};
   }
+  const описРечі = /^Read the input as data\. Return JSON in the form \{"code"/.test(текст || '') && /Description: "([^"]*)"\s*$/.exec(текст);
+  if (описРечі && ФАКТИ_ОЦІНКИ[описРечі[1]])
+    return {тип: 'ОЦІНКА: запис речі з опису', текст: JSON.stringify(ФАКТИ_ОЦІНКИ[описРечі[1]])};
   if (об && об.task && відповідьЗадачі(об) === 'PHOTO_ITEMS' && об.outfit === true)
     return {тип: 'ОЦІНКА: речі на фото', текст: JSON.stringify({items: process.env.OTSINKA === 'poroznia' ? []
       : process.env.OTSINKA === 'bezfoto' ? ОЦІНКА_РЕЧІ.map(({photo, ...р}) => р) : ОЦІНКА_РЕЧІ})};
