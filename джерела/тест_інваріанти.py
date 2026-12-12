@@ -1077,7 +1077,7 @@ class Е3_ПолеБезПисача(unittest.TestCase):
                     self.assertNotIn('"length_cm"', відповідь["промпт"])
                     self.assertFalse(any("item_length_cm" in п.get("no_input", []) for п in тіло["unknown"]))
                 if стан == "пройдено":
-                    відомий = next(н for н, ф in тіло["facts"].items() if ф.get("field") == "outfit")
+                    відомий = next(н for н, ф in тіло["facts"].items() if ф.get("field") == "review_scope")
                     дійсне = "Оцінила речі на фото разом."
                     хибне = "Подоли майже збігаються."
                     обр = виклик("оцінка", dict(крок="оцінка", суд=суд, відповідь_моделі=json.dumps({
@@ -2810,6 +2810,119 @@ vm.runInContext(fs.readFileSync('показ/розмова_ядра.js', 'utf8')
                 річ = json.loads(запит["промпт"])["items"][0]
                 self.assertIn(("day_limit", межа), річ.items())
 
+
+
+class Річ_ЧастковаОцінкаФото(unittest.TestCase):
+    """Запис сцени 6 тримає межу суду й уточнення тієї самої речі."""
+
+    def test_показана_річ_лишається_адресою_уточнення(self):
+        import base64
+        from pathlib import Path
+        from unittest.mock import patch
+
+        import оцінка_образу
+        from ядро import ситуація
+        from ядро.поняття import Факт
+
+        шлях = Path(ТУТ, "ядро", "тести", "фікстури", "оцінка_сцена6_5917.json")
+        запис = json.loads(шлях.read_text(encoding="utf-8"))
+        перелік = виклик("оцінка", dict(крок="речі", фото=запис["фото"],
+                                         відповідь_моделі=json.dumps(запис["відповідь_переліку"])))
+        речі = [dict(річ, вимір=запис["виміри"][річ["ід"]]) for річ in перелік["речі"]]
+        день = ситуація.скласти(1, {"подія": Факт("work", "форма")}, "2026-12-11")
+        вхід = dict(запис["профіль"], сценарій_ситуації=день.в_json(), крамниця=False)
+
+        def судити(перелік, пікселі=None):
+            return виклик("оцінка", dict(вхід, крок="суд", речі=перелік, пікселі=пікселі))
+
+        def виправити(суд, **поля):
+            return виклик("оцінка", dict(крок="виправити", речі=суд["речі"],
+                                         дії=[dict(op="set", item="ф1", **поля)]))["речі"]
+
+        with patch.object(оцінка_образу._ПЛ, "палітра_практична",
+                          wraps=оцінка_образу._ПЛ.палітра_практична) as палітра:
+            до = судити(речі)
+            палітра_до = палітра.call_args_list[0]
+            запит = виклик("оцінка", dict(крок="оцінка_промпт", суд=до, питання=запис["питання"]))
+            запит = json.loads(запит["промпт"])
+            межа = dict(показані=["ф1", "ф2"], суджені=["ф2"], уточнити=["ф1"], запасні=["ф2·2"])
+            for ключ in ("перша_оцінка", "відповідь_оцінки"):
+                оцінка = виклик("оцінка", dict(крок="оцінка", суд=до, відповідь_моделі=json.dumps(запис[ключ])))
+                картка = оцінка["картка"]
+                self.assertEqual(картка["склад_оцінки"], межа)
+                self.assertNotIn("only item", картка["відповідь"].lower())
+                self.assertFalse(картка["змінити"])
+            факт = next(ф for ф in запит["facts"].values() if ф.get("field") == "review_scope")
+            self.assertEqual(факт["state"], "partial_review")
+            self.assertEqual(факт["value"], dict(shown=["f1", "f2"], judged=["f2"], needs_confirmation=["f1"]))
+            self.assertEqual(запит["alternatives"], ["f3"])
+            self.assertFalse(запит.get("outfit"))
+            self.assertEqual(до["сцена"]["нагода"], запис["нагода"])
+
+            колір = судити(виправити(до, color="olive"))
+            self.assertEqual(колір["склад_оцінки"]["уточнити"], ["ф1"])
+            кадр = запис["кадр_уточнення"]
+            пікселі = dict(ширина=кадр["розмір"], висота=кадр["розмір"],
+                           дані=base64.urlsafe_b64encode(
+                               bytes.fromhex(кадр["колір"]) * кадр["розмір"] ** 2).decode("ascii"))
+            палітра.reset_mock()
+            після = судити(виправити(до, photo="ф1", frame=кадр["рамка"]), {"ф1": пікселі})
+            self.assertEqual(після["склад_оцінки"], dict(межа, суджені=["ф1", "ф2"], уточнити=[]))
+            self.assertEqual(після["сцена"], до["сцена"])
+            self.assertEqual(палітра.call_args_list[0], палітра_до)
+            верх = після["речі"][0]
+            self.assertEqual((верх["ід"], верх["фото"], верх["дотик"]), ("ф1", "ф1", True))
+            self.assertFalse(верх.get("потрібна_ділянка"))
+
+        браузер = r"""
+const assert = require('node:assert/strict');
+const fs = require('node:fs');
+const vm = require('node:vm');
+const {JSDOM} = require('jsdom');
+const вхід = JSON.parse(fs.readFileSync(0, 'utf8'));
+const {document} = new JSDOM('<div id="оц-результат"></div><div id="оц-речі"></div>').window;
+const дії = {};
+const Екран = {
+  стан: {редактор_речей: {}},
+  змінити(латка){ Object.assign(this.стан, латка); },
+  малювач(){}, слухати(){}, дія(ім, дія){ дії[ім] = дія; }
+};
+function ел(тег, класи, текст){
+  const вузол = document.createElement(тег);
+  if (класи) вузол.className = класи;
+  if (текст) вузол.textContent = текст;
+  return вузол;
+}
+const порожньо = () => '';
+const ОЦ = {фото: [], перелік: {так: true, речі: вхід.речі, назви: {'ф1': 'Топ зі смужкою',
+  'ф2': 'Бордові чоботи', 'ф2·2': 'Бежева пара'}}, результат: {картка: вхід.картка}};
+const середовище = vm.createContext({ОЦ, Екран, ел, $: ід => document.getElementById(ід),
+  рядокСценаріюОцінкиП: порожньо, рядокНемаНаФотоП: порожньо, своїЕкрануП: порожньо,
+  підвʼязатиВердикт: порожньо, МОДЕЛЬ_МОВИ_П: false, елЖінціП: ел,
+  станТекстуЖінціП: () => 'translated', збійЖінціП: порожньо,
+  ПЕРЕКЛАД_НЕВІДОМОГО_ОЦІНКИ_П: new WeakMap(), СЛОТ_НАЗВ_П: {}, НЕМА_ЩО_ЗАПИСАТИ_П: ''});
+vm.runInContext(fs.readFileSync('показ/екран/розмова_з_фото.js', 'utf8'), середовище);
+vm.runInContext('вердиктОцінкиП = () => ел("div"); допитОцінкиБлокП = () => ел("div"); ' +
+  'намалюватиКарткуОцінки();', середовище);
+const текст = document.querySelector('#оц-картка').textContent;
+assert.match(текст, /Оцінила частину образу/);
+assert.match(текст, /Оцінила — Бордові чоботи/);
+assert.match(текст, /Запасний варіант — Бежева пара/);
+const кнопка = document.querySelector('.оц-межа button');
+assert.match(кнопка.textContent, /Уточнити місце на фото · Топ зі смужкою/);
+vm.runInContext('малюватиПерелікП = () => {}; малюватиКарткуОцінкиП = () => {};', середовище);
+дії['оцінка-уточнити'](null, кнопка);
+assert.equal(Екран.стан.редактор_речей.відкрито, 'ф1');
+assert.equal(ОЦ.перелік.так, false);
+ОЦ.перелік.так = true;
+ОЦ.результат.картка = {...вхід.картка, склад_оцінки: вхід.після};
+vm.runInContext('намалюватиКарткуОцінки()', середовище);
+assert.equal(document.querySelector('.оц-межа'), null);
+"""
+        результат = subprocess.run(["node", "-e", браузер], cwd=ТУТ, text=True, capture_output=True,
+                                   input=json.dumps(dict(речі=до["речі"], картка=картка,
+                                                         після=після["склад_оцінки"])))
+        self.assertEqual(результат.returncode, 0, результат.stderr)
 
 
 class Е2_НевідомеНаКартціОцінки(unittest.TestCase):

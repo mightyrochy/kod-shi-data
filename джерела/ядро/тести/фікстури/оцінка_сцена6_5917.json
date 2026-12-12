@@ -1,0 +1,123 @@
+{
+  "джерело": "Штучні дані для відтворення структури дефекту #5917",
+  "профіль": {},
+  "нагода": "робота",
+  "питання": {
+    "free_text": "Чи поєднуються деталі тестового образу?",
+    "lang": "uk"
+  },
+  "фото": [
+    {
+      "ід": "ф1",
+      "ширина": 600,
+      "висота": 800
+    },
+    {
+      "ід": "ф2",
+      "ширина": 600,
+      "висота": 600
+    }
+  ],
+  "відповідь_переліку": {
+    "items": [
+      {
+        "photo": "ф1",
+        "name": "test top",
+        "slot": "top",
+        "kind": null,
+        "color": "blue",
+        "pattern": "solid",
+        "formality": "neat",
+        "in_outfit": true,
+        "frame": {
+          "left": 290,
+          "top": 130,
+          "right": 660,
+          "bottom": 550
+        }
+      },
+      {
+        "photo": "ф2",
+        "name": "test dark boots",
+        "slot": "shoes",
+        "kind": "boots",
+        "color": "black",
+        "pattern": "solid",
+        "formality": "everyday",
+        "in_outfit": true,
+        "frame": {
+          "left": 500,
+          "top": 100,
+          "right": 740,
+          "bottom": 540
+        }
+      },
+      {
+        "photo": "ф2",
+        "name": "test light boots",
+        "slot": "shoes",
+        "kind": "boots",
+        "color": "cream",
+        "pattern": "solid",
+        "formality": "everyday",
+        "in_outfit": false,
+        "frame": {
+          "left": 90,
+          "top": 120,
+          "right": 410,
+          "bottom": 515
+        }
+      }
+    ]
+  },
+  "перша_оцінка": {
+    "answer": [
+      {
+        "about": {
+          "f1": "item"
+        },
+        "says": "I see the top."
+      }
+    ],
+    "verdict": "unknown",
+    "works": [],
+    "change": [],
+    "unknown": []
+  },
+  "відповідь_оцінки": {
+    "answer": [
+      {
+        "about": {
+          "f7": "known"
+        },
+        "says": "The boots are the only item in this outfit."
+      }
+    ],
+    "verdict": "unknown",
+    "works": [],
+    "change": [],
+    "unknown": []
+  },
+  "виміри": {
+    "ф1": {
+      "lab": null,
+      "причина": "item_region_color_dispute"
+    },
+    "ф2": {
+      "lab": null
+    },
+    "ф2·2": {
+      "lab": null
+    }
+  },
+  "кадр_уточнення": {
+    "колір": "284876",
+    "розмір": 12,
+    "рамка": {
+      "left": 310,
+      "top": 220,
+      "right": 380,
+      "bottom": 280
+    }
+  }
+}
