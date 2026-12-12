@@ -1,0 +1,28 @@
+{
+ "версія": 1,
+ "запит": {
+  "model": "claude-sonnet-5-5",
+  "max_tokens": 4000,
+  "messages": [
+   {
+    "role": "user",
+    "content": [
+     {
+      "type": "text",
+      "text": "{\"task\": {\"role\": \"You are a personal stylist. Put together one outfit for her case.\", \"rules\": [\"Items one per line, garments first, then shoes and accessories: what it is, cut, length, color with its hex code, fabric.\", \"An outer layer only when the weather needs it; in the warm or hot band there is none.\", \"Last, why this outfit works, in 3–4 sentences.\"], \"limits\": [\"Do not name lightness numbers, body measurements or height in numbers, or body-type labels, and do not say you had limits.\", \"The answer is plain text laid out as the rules say, not JSON.\"], \"language\": \"English\", \"answer\": \"OUTFIT_TEXT\", \"input\": [\"\\\"case\\\" — her case: the occasion, where and when, the weather, the dress code, her wishes and refusals — as codes, her own words as quotes; do not take an item that goes against her refusals or her words\", \"\\\"goal_zones\\\" — the body zones she wants to draw the eye away from, with any goal; keep these zones quiet; the rest of the look follows goal\"]}, \"case\": {\"her_day_in_words\": \"She is dressing for a date. The date is at a restaurant in the evening, at 19:30.\", \"goal\": \"unknown\", \"goal_priorities\": \"unknown\", \"goal_zones\": \"unknown\", \"intent\": [], \"wishes\": \"unknown\", \"refusals\": \"unknown\", \"jewelry\": \"unknown\", \"makeup\": \"unknown\", \"palette_scheme\": \"unknown\", \"named_items\": [], \"day\": {\"occasion\": {\"value\": \"date\", \"source\": \"її_слова\"}, \"role\": \"unknown\", \"month\": \"unknown\", \"weekday\": \"unknown\", \"weather_band\": \"unknown\", \"wind_band\": \"unknown\", \"precipitation\": \"unknown\", \"formality\": {\"value\": \"neat\", \"source\": \"вивела\"}, \"movement\": \"unknown\", \"walk_min\": \"unknown\", \"surface\": \"unknown\", \"duration_hours\": \"unknown\", \"season\": {\"value\": \"winter\", \"source\": \"дата\"}, \"formality_range\": {\"value\": \"smart\", \"source\": \"код\", \"from\": [\"formality\", \"stages.part_of_day\"]}, \"light\": {\"value\": \"evening\", \"source\": \"код\", \"from\": [\"stages.part_of_day\"]}, \"salt\": \"unknown\", \"dress_code\": \"unknown\", \"stages\": [{\"place\": \"restaurant_casual\", \"outdoors\": \"unknown\", \"part_of_day\": \"evening\", \"source\": \"її_слова\"}], \"place\": \"restaurant_casual\", \"unknown\": [\"role\", \"month\", \"weekday\", \"weather_band\", \"wind_band\", \"precipitation\", \"movement\", \"walk_min\", \"surface\", \"duration_hours\", \"salt\", \"dress_code\"]}}}"
+     }
+    ]
+   }
+  ],
+  "temperature": 1
+ },
+ "відповідь": {
+  "status": 200,
+  "contentType": "application/json",
+  "headers": {
+   "x-model": "claude:sonnet"
+  },
+  "body": "{\"content\":[{\"type\":\"text\",\"text\":\"Fitted knit midi dress, knee-to-mid-calf length, deep burgundy (#6D1F2F), soft merino wool blend with a slight stretch\\nTailored wool-blend coat, single-breasted, hits just below the knee, camel (#B88A5A), brushed wool\\nBlock-heel ankle boots, almond toe, 6 cm heel, black (#1C1C1C), smooth leather\\nSheer-matte tights, 30 denier, black (#1A1A1A), fine nylon-elastane blend\\nStructured mini top-handle bag, black (#1C1C1C), smooth leather\\nDelicate gold-tone drop earrings, small, short drop (#C9A24B), polished metal\\nThin leather gloves, wrist length, black (#1C1C1C), soft lambskin\\n\\nThis outfit works because the burgundy knit dress is polished enough for an evening restaurant date and warm enough for winter, while its rich color feels romantic without being fussy. The camel coat adds the outer layer a winter night calls for and keeps the look neat and smart, and the black boots, tights and bag ground everything in one clean, quiet base. The block heel makes the evening comfortable for walking and sitting, and the small gold earrings add a soft glow near the face as the single touch of shine.\"}],\"usage\":{\"input_tokens\":2085,\"output_tokens\":425},\"stop_reason\":\"end_turn\"}",
+  "секунд": 5.012
+ }
+}
