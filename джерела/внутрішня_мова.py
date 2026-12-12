@@ -2037,9 +2037,7 @@ def _опис_keep_by():
                                    "the item's hue, chroma — its chroma)",
     "item_in_arc_or_neutral": "in this slot an item within the scheme's arc, or a neutral one (values: slot — "
                               "slot code)",
-    "farthest_colour_near_face": "near the face stands a colour from the region farthest from her axes: it "
-                                 "shares no characteristic with her; this is not a ban (values: slot — slot "
-                                 "code)",
+    "farthest_colour_near_face": "a colour near her face lies in the region opposite her pronounced palette axes",
     "move_colour_away_from_face": "move the same colour to a slot farther from the face, or take a colour of "
                                   "her palette in this slot (values: slot — slot code, far_slots — codes of "
                                   "the slots farther from the face)",
@@ -2067,8 +2065,7 @@ def _опис_keep_by():
                                         "range limit for her level; on_windows — true when the judgement "
                                         "rests on the windows of colour words, not on a measurement)",
     "separate_lightness_or_one_loud": "separate the colours' lightness, or keep one loud",
-    "accent_not_from_eyes": "the accent's hue is outside her eye family — the first move, not a requirement (values: "
-                            "hue — degrees)",
+    "accent_not_from_eyes": "the accent lies outside her eye colour family (eye_arcs). Echoing the eyes is optional",
     "complementary_pair_not_muted": "the outfit is led by a pair of opposite colours, and there are more loud "
                                     "colours than the move allows: one of the two should be muted or small "
                                     "(values: hue_gap — the hue spread in degrees, loud — how many are loud, "
@@ -2076,16 +2073,14 @@ def _опис_keep_by():
                                     "soft and both should be muted; on_windows — true when the judgement "
                                     "rests on the windows of colour words, not on a measurement)",
     "mute_one_colour_or_small_area": "mute one colour or keep it to a small area",
-    "loud_accent_on_low_contrast": "the outfit is her neutrals plus one accent, and the accent is loud on a "
-                                   "low contrast: it reads not as an accent but as a foreign spot (values: "
-                                   "chroma — the accent's chroma, loud_from — the chroma from which a colour "
-                                   "counts as loud)",
+    "loud_accent_on_low_contrast": "a vivid accent in the chosen neutral and accent scheme stands out against "
+                                   "her low contrast (on_windows marks an interval from a colour name)",
     "colour_block_on_low_contrast": "the large slots carry several colour families, which is colour blocking, "
                                     "and that is not among the moves for her contrast under this intention "
                                     "(values: families — family codes)",
     "one_colour_family_in_big_slots": "keep one colour family on large slots, the rest neutral",
-    "print_dominant_off_palette": "the dominant colour of this item's print is outside the windows of her "
-                                  "palette (values: slot — slot code, pattern — pattern code)",
+    "high_contrast_print_on_low_contrast": "the print has strong internal contrast against her low facial contrast",
+    "print_dominant_off_palette": "the dominant colour of the visible print lies outside her palette",
     "print_in_palette_or_solid": "in this slot a print whose dominant is in her palette, or a solid item "
                                  "(values: slot — slot code)",
     "drama_by_chroma_on_soft_palette": "her palette is soft, and the outfit is made dramatic by a loud colour "
