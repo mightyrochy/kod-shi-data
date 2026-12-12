@@ -1226,7 +1226,7 @@ def _json_форми(код):
         raise ValueError(в)
 
     def значення(в, сп, кілька=False):
-        if isinstance(в, str) and в.lstrip().startswith(("{", "[")):
+        if isinstance(в, str) and (кілька or any(к in сп for к in ("частини", "речі", "реєстр"))):
             try:
                 чит = json.loads(в, parse_constant=не_json)
             except (ValueError, RecursionError):
