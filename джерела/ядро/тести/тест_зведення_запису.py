@@ -12,6 +12,46 @@ def відповідь(код, опис="A plain description."):
     return json.dumps({"code": код, "description": опис})
 
 
+class ЗаписЗОпису(unittest.TestCase):
+    def test_два_входи_один_запис(self):
+        опис = "A black shirt with long sleeves. No print. A green bag is in the background."
+        слова = json.dumps({"description": "summary", "code": {
+            "kind": "shirt", "colour": [{"shade": "black"}], "print": "none", "sleeve_length": "long",
+            "length": "unknown", "new_detail": "asymmetric seam"},
+            "estimates": {"dressiness": "everyday–neat"}})
+        її = запис.з_опису(опис, слова)
+        товар = запис.з_опису(опис, слова, "верх", картка=True)
+        self.assertEqual(її["код"], товар["код"])
+        for р in (її, товар):
+            self.assertEqual(р["опис"], опис)
+            self.assertEqual(р["слова"]["code"]["new_detail"], "asymmetric seam")
+            факти = запис.факти(р)
+            self.assertNotIn("length", факти)
+            self.assertEqual(факти["print"].значення, "none")
+            self.assertEqual(факти["sleeve_length"].значення, "wrist")
+            self.assertEqual(факти["dressiness"].джерело, "модель_каталогу")
+
+    def test_невідомий_відтінок_не_перетворює_оздобу_на_основу(self):
+        основа = {"shade": "black", "share": 0.8}
+        інший = {"shade": "unlisted", "share": 0.2}
+        for палітра, очікую in (([основа, інший], [основа]), ([інший, основа], None)):
+            р = запис.з_опису("Blouse.", відповідь({"kind": "blouse", "colour": палітра}))
+            self.assertEqual(р["код"]["colour"], палітра)
+            self.assertEqual(запис.поле_факту("colour", палітра, "верх"), (очікую, None))
+
+    def test_фото_не_є_свідченням_крамниці(self):
+        відп = json.dumps({"code": {"kind": "boots", "material": "leather", "lining": "full", "heel_cm": 7},
+                           "from_shop": ["heel_cm"], "shop_says": {"heel_cm": 7}})
+        її = запис.з_опису("Black boots.", відп)
+        self.assertEqual(її["крамниця"], [])
+        self.assertEqual(її["крамниця_каже"], {})
+        self.assertNotIn("heel_cm", її["код"])
+        self.assertNotIn("lining", її["код"])
+        self.assertEqual(її["код"]["material"], {НЕ_ПЕВНИЙ: ["leather", "faux_leather"]})
+        р = запис.з_опису("Black boots.", відп, "взуття", картка=True)
+        self.assertEqual(запис.факти(р)["heel_cm"].джерело, "крамниця")
+
+
 class ОднеЧитання(unittest.TestCase):
     def test_записувач_кличе_модель_раз_і_не_має_зведення(self):
         виклики = []
