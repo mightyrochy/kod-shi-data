@@ -3030,10 +3030,8 @@ def _опис_keep_by():
                                        "template knee, cm from floor, when she keeps her legs covered; items — "
                                        "the garment)",
     "other_item_within_her_coverage": "another item within her coverage",
-    "large_item_repeats_makeup_colour": "a large item repeats the colour of her make-up (zone) at de00 ΔE00: "
-                                        "tone-on-tone with the lips, a slip unless it is the intent",
-    "neighbour_shade_or_declare_tone_on_tone": "take a neighbouring shade of the same hue, or keep it and declare "
-                                               "the tone-on-tone look as deliberate",
+    "large_item_repeats_makeup_colour": "a large garment repeats the chosen lip colour. Keep a deliberate match "
+                                        "or try a neighbouring shade",
     "fabric_formality_vs_cut": "fabric (fabric) is dressier or plainer than the cut (direction: higher|lower)",
     "same_item_fabric_level_or_cut_level": "the same item in fabric of level fabric_level, or the same cut at "
                                            "level cut_level (formality levels)",
@@ -3861,6 +3859,17 @@ if _спільні:
                             "area she wants to give less emphasis",
     "hem_near_widest_point_of_goal_zone": "the possible positions of the hem include the widest point of the "
                                          "area she wants to give less emphasis",
+    "outfit_visible_hem_at_widest_point": "the visible hem of this top or upper part of the set crosses the widest "
+                                          "line of a zone she wants to give less emphasis (values: zones — her goal "
+                                          "zone codes)",
+    "outfit_visible_division_relative_to_midpoint": "the visible hem of this top divides the silhouette above or "
+                                                    "below the midpoint of her height (values: position — above or "
+                                                    "below)",
+    "outfit_vertical_creases": "visible pressed creases lead the eye along the trouser legs",
+    "outfit_open_layer_vertical_edges": "the open front edges of the outer layer give the outfit vertical lines",
+    "outfit_visible_colour_column": "the visible top and bottom agree in hue and lightness to make a continuous "
+                                    "colour column",
+    "outfit_leg_line_tonal_shoes": "the shoes continue the hue and lightness of the ankle-length or longer bottom",
     "hem_at_widest_point_of_goal_zone": "the hem falls at the widest point of the area she wants to give less emphasis",
     "neckline_edge_at_widest_point_of_goal_zone": "the horizontal edge of the square neckline falls at the fullest "
                                               "line of the bust, where she wants to draw less attention",
@@ -4147,7 +4156,7 @@ _ВИД_НЕПЕРЕВІРЕНОГО = "card_unchecked"
 РЕМОНТ_СКЛАДУ = frozenset((
     "build_from_coat_inward", "carrier_itself_in_face_window", "cut_adds_volume_at_level", "cut_glides_over_level",
     "declare_break_or_register_covering_occasion", "keep_look_say_why_it_holds_day", "keep_two_three_carriers",
-    "lead_look_to_target_shape", "move_edge_to_cm", "needs_third_piece", "neighbour_shade_or_declare_tone_on_tone",
+    "lead_look_to_target_shape", "move_edge_to_cm", "needs_third_piece",
     "one_grammar_or_declared_break", "one_white", "remove_this_item", "walk_failed_blandness_points",
 ))
 РЕМОНТ_ПОРАДА = frozenset((
