@@ -61,7 +61,7 @@ def _сезон_взуття(річ, д):
     """K-WEA-04: сезони крамниці й будова пари тримають смугу дня."""
     if річ.слот != "взуття" or д.погода in НЕМА:
         return None
-    if просить(річ, д, None, None):
+    if придатність.виняток_сезону(річ, д.бажання, д.погода):
         return ТАК, None
 
     if д.погода in придатність.СМУГИ_ТЕПЛА_ВЗУТТЯ:
@@ -69,7 +69,7 @@ def _сезон_взуття(річ, д):
         носок = певно(річ, "toe_shape", ("open",))
         пʼята = певно(річ, "heel_back", ("open", "strap"))
         if носок or пʼята:
-            return (ТАК, None) if носок and просить(річ, д, "toe_shape", "open") else (НЕ, "item_failed_weather_of_day")
+            return НЕ, "item_failed_weather_of_day"
         причина = придатність.причина(річ, д.погода)
         if причина == "shoes_not_warm":
             return НЕ, "shoes_not_warm"
@@ -138,7 +138,7 @@ def _підошва(річ, д):
         return МОВЧИТЬ, "sole_grip_unknown_ice", факти
     if протектор != "smooth":
         return ТАК, None
-    вибір = просить(річ, д, "tread", "smooth")
+    вибір = придатність.вибрана_пара(річ, д.бажання, "tread", "smooth")
     return (ТАК if вибір else НЕ), "smooth_sole_on_ice", факти
 
 
