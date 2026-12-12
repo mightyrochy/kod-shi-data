@@ -150,3 +150,43 @@ class СезонВзуття(unittest.TestCase):
         добір = пул.зібрати(з_назвою, 1, 3, основа)
         self.assertEqual([п.get("source") for п in добір.бажані], [None, "named_items"])
         self.assertEqual(добір.потрібні, ())
+
+
+class ДоказВорсу(unittest.TestCase):
+    def test_невідоме_не_домислюємо_а_захист_враховуємо(self):
+        from ядро import знання
+        from ядро.правила_речі.погода import волога
+
+        день = під_день.День(опади="rain")
+        for поля, тканина, ворс in (
+                ({}, "замша", True), ({}, "нубук", True), ({}, "замшева", False),
+                ({"surface": "smooth"}, "замша", False),
+                ({"material": "suede"}, None, True),
+                ({"surface": {"не_певний": ["short_pile", "smooth"]}}, None, False)):
+            with self.subTest(код=поля, тканина=тканина):
+                запис = _запис("р", "сукня", назва="замша", волокно=тканина,
+                                мітки_речі={"місце": "сукня", "код": поля})
+                річ = читати(запис)
+                self.assertEqual(знання.відоме_для_опису(річ).get("surface") == "short_pile", ворс)
+                self.assertEqual(волога(річ, день) is not None, ворс)
+        річ = читати(_запис("р", "взуття", мітки_речі={"місце": "взуття", "код": {
+            "surface": "short_pile", "water_resistance": "water_repellent"}}))
+        self.assertEqual(волога(річ, день), (під_день.ТАК, None))
+
+    def test_ворс_текстилю_не_доводить_замшу(self):
+        from ядро import знання
+        from ядро.правила_речі.погода import волога
+
+        код = {"material": "textile", "fabric_type": "velvet", "surface": "short_pile"}
+        річ = читати(_запис("р", "сукня", мітки_речі={"місце": "сукня", "код": код}))
+        self.assertEqual(знання.відоме_для_опису(річ)["surface"], "short_pile")
+        self.assertIsNone(волога(річ, під_день.День(опади="snow", сіль=True)))
+
+    def test_точно_названу_незахищену_пару_з_ворсом_судять_з_умовою(self):
+        from ядро.правила_речі.погода import волога
+
+        річ = читати(_запис("р", "взуття", мітки_речі={"місце": "взуття", "код": {
+            "surface": "short_pile", "water_resistance": "not_protected"}}))
+        прохання = {"source": "named_items", "name": "р", "item_id": "р", "her_wish": {}}
+        день = під_день.День(опади="downpour", непогода=True, бажання=(прохання,))
+        self.assertEqual(волога(річ, день), (під_день.ТАК, "pile_on_wet_road", {"precipitation": "downpour"}))
