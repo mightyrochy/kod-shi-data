@@ -1953,3 +1953,21 @@ class ЧитанняПолівОкремо(unittest.TestCase):
     def test_частина_комплекту_читається_як_звичайна_річ(self):
         п = запис.повідомлення_полів(("kind",), "Костюм", 3, None, ("jacket", 1, 2))
         self.assertIn('Read only part 1 of 2, a "jacket"', п)
+
+
+class ВимірФотоПротиЗапису(unittest.TestCase):
+    """Рамка на сусідній речі чи тлі дає вимір чужої сім'ї тону: колір лишається записом з опису (#6035, тред Codex)."""
+
+    def test_вимір_чужої_сімʼї_не_підміняє_відтінку_запису(self):
+        from ядро.річ import з_фото
+
+        синя = {"slot": "top", "code": {"kind": "shirt", "colour": [{"shade": "moderate_blue"}], "print": "none"},
+                "description": "blue shirt"}
+
+        def колір(lab, hx):
+            р = {"ід": "ф1", "фото": "ф1", "слот": "верх", "назва": "shirt", "мітки_речі": синя,
+                 "вимір": {"lab": list(lab), "hex": hx, "у_вікні": True, "частка": 0.9}}
+            return з_фото(р).поля["колір"].значення
+
+        self.assertEqual(колір((45, 60, 40), "#c0392b")["color"], "moderate_blue")
+        self.assertEqual(колір((40, 5, -40), "#2c5aa0")["lab"], (40.0, 5.0, -40.0))
