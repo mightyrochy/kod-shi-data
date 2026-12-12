@@ -52,6 +52,28 @@ class JsonУПолях(unittest.TestCase):
 
 
 class ЗаписЗОпису(unittest.TestCase):
+    def test_самотня_і_непевна_частина_без_картки(self):
+        блуза = {"kind": "blouse", "fiber": [{"fiber": "wool", "share": 100}]}
+        чоботи = {"kind": "boots", "heel_cm": 7, "water_resistance": "waterproof"}
+        for склад in (блуза, {"uncertain": [[блуза], [чоботи]]}):
+            р = запис.з_опису("Set.", відповідь({"kind": "set", "parts": склад}), "комплект")
+            частини = р["код"]["parts"]
+            варіанти = частини[НЕ_ПЕВНИЙ] if isinstance(частини, dict) else [частини]
+            for варіант in варіанти:
+                self.assertIn("kind", варіант[0])
+                self.assertFalse({"fiber", "heel_cm", "water_resistance"}.intersection(варіант[0]))
+
+    def test_відкритий_носок_або_пята_пропускає_воду(self):
+        for поле in ("toe_opening", "heel_opening"):
+            for картка in (False, True):
+                слова = відповідь({"kind": "sandals", поле: "open", "water_protection": "waterproof",
+                                   "water_resistance": "water_repellent"})
+                р = запис.з_опису("Open sandals.", слова, "взуття", картка=картка)
+                self.assertEqual(р["код"]["water_protection"], "not_protected")
+                self.assertEqual(р["код"].get("water_resistance"), "water_repellent" if картка else None)
+        р = запис.з_опису("Boots.", відповідь({"kind": "boots", "water_protection": "waterproof"}))
+        self.assertEqual(р["код"]["water_protection"], "waterproof")
+
     def test_два_входи_один_запис(self):
         опис = "A black shirt with long sleeves. No print. A green bag is in the background."
         слова = json.dumps({"description": "summary", "code": {
