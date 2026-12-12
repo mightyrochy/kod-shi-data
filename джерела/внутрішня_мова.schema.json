@@ -6784,7 +6784,7 @@
          },
          {
           "const": "item_holds_look_interest",
-          "description": "this item could be removed, but without it the outfit becomes empty, so the code keeps it (values: slot — slot code)"
+          "description": "this item contributes visual interest to the outfit (slot — slot code)"
          },
          {
           "const": "which_white_suits_unknown",
@@ -7249,6 +7249,10 @@
          {
           "const": "accessory_spends_chroma_budget",
           "description": "a loud accessory is not a trimming: its chroma spends from the accent budget even though there is no area behind it (values: slot — slot code, chroma — the accessory's chroma, loud_from — the chroma from which a colour counts as loud)"
+         },
+         {
+          "const": "accessories_share_shade",
+          "description": "these visible accessories are linked by a shared shade code (values: shade — the recorded colour range). Its role in the outfit is open"
          },
          {
           "const": "accessory_echoes_accent",
@@ -8397,10 +8401,6 @@
          {
           "const": "long_day_items_unbearable",
           "description": "over a long day (hours) items in these slots become unbearable in their own way: they demand attention while worn"
-         },
-         {
-          "const": "shoe_type_outside_temp_band",
-          "description": "shoe type outside the day's weather band code band (weather_band; season — instead of both when she named no weather: the season of her day)"
          },
          {
           "const": "sleeved_layer_over_bare_arms",
@@ -9845,10 +9845,6 @@
          {
           "const": "fabric_in_season_hand_2",
           "description": "the item's fabric matches the day's weather band and was excluded by the deliberate reversal of the fabric season rule"
-         },
-         {
-          "const": "shoe_type_unknown",
-          "description": "the type of these shoes is unknown, so whether they suit the day's weather band is unknown (values: weather_band — the day's weather band code)"
          },
          {
           "const": "season_off_temperature",

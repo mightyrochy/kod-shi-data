@@ -5879,8 +5879,8 @@ class РішенняПродукту_Опори(unittest.TestCase):
     def test_РП_32_стилістка_бачить_опори_окремо_від_зауважень(self):
         """Рішення власника 08.10 (ГГ-1, РП-32): у вироку суду опори — те, на чому образ стоїть, — ідуть окремо від
         зауважень, і стилістка бачить їх у запитах ремонту й вибору. Вхід — день с5 і каталог, де жовтий колір
-        стоїть у трьох зонах (туфлі, сумка, сережки) на сірій сукні й сірому пальті. Суд бачить, що аксесуар відлунює
-        акцент (K-ACC-01). Ремонт запускає розрив між ошатною сукнею й повсякденним пальтом. У каталозі є заміна пальта.
+        повторюється в записах видимих аксесуарів (туфлі, сумка, сережки) на сірій сукні й сірому пальті.
+        Ремонт запускає розрив між ошатною сукнею й повсякденним пальтом. У каталозі є заміна пальта.
         Назви речей не збігаються з їхніми id, як у каталозі крамниць. Колір речі — код відтінку її
         запису. Опору K-COL-05 «той самий тон у трьох зонах» (`accent_echoed`) суд з 10.12 не каже: реєстр суду з
         корпусу дає K-COL-05 «без входу» — посилання на K-COMP-05, а місця кольорової ділянки, її видимості й фокуса
@@ -5912,7 +5912,9 @@ class РішенняПродукту_Опори(unittest.TestCase):
             н, вид, ошатність = (пул["cols"].index(к) for к in ("n", "kind", "dressiness"))
             # Початковий склад бере повсякденне пальто. Ошатне пальто лишається в пулі як заміна.
             речі = [р[н] for р in пул["rows"] if р[вид] != "outerwear" or р[ошатність] == "everyday"]
-            return {"текст": json.dumps({"version": "1", "outfits": [{"id": "o1", "items": речі}]})}
+            видно = [{"item": р[н], "visible_under_coat": "yes"} for р in пул["rows"]
+                     if р[вид] in ("shoes", "bag", "earrings")]
+            return {"текст": json.dumps({"version": "1", "outfits": [{"id": "o1", "items": речі, "worn": видно}]})}
 
         протокол = SimpleNamespace(виклик=lambda запит: bridge.виклик("ядро", запит))
         _, журнал = обвязка.прогнати(протокол, обвязка.вхід_с5(розмова="РП32", каталог=каталог), скласти)
@@ -5930,16 +5932,19 @@ class РішенняПродукту_Опори(unittest.TestCase):
             розрив, = [з for з in вирок["findings"] if з["code"] == "outfit_dressiness_gap"]
             self.assertTrue(розрив["repair"], "розрив ошатності не має заміни")
         for вид, вироки in етапи.items():
+            self.assertTrue(вироки, вид)
             for вирок in вироки:
                 жовті = {н for н in вирок["items"] if види.get(н) in ("shoes", "bag", "earrings")}
                 self.assertEqual(len(жовті), 3, f"{вид}: склад без трьох жовтих речей")
                 опори = {о["code"]: о for о in вирок.get("supports", ())}
                 зауваження = {з["code"] for з in вирок["findings"]}
-                self.assertIn("accessory_echoes_accent", опори,
-                              f"{вид}: опори відлуння акценту стилістка не бачить; зауваження {sorted(зауваження)}")
-                self.assertNotIn("accent_echoed", опори, вид)
-                self.assertEqual(set(опори["accessory_echoes_accent"]["items"]), жовті, вид)
-                self.assertEqual({р["item"] for р in опори["accessory_echoes_accent"]["roles"]}, жовті, вид)
+                self.assertFalse({"accessory_echoes_accent", "accent_echoed"} & (зауваження | set(опори)), вид)
+                self.assertIn("accessories_share_shade", опори, вид)
+                опора = опори["accessories_share_shade"]
+                self.assertEqual(опора["values"], {"shade": "vivid_yellow"}, вид)
+                self.assertCountEqual(опора["items"], жовті, вид)
+                self.assertCountEqual(опора["roles"], [{"item": н, "role": "accessory"} for н in жовті], вид)
+                self.assertFalse({"weight", "repair", "register", "strength"} & set(опора), вид)
                 self.assertEqual(зауваження & set(опори), set(), f"{вид}: опора серед зауважень")
 
 
