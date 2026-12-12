@@ -379,6 +379,27 @@ class ЧитанняВРіч(unittest.TestCase):
         self.assertEqual(р.код["fit"].значення, "regular")
         self.assertNotIn("shine", р.код)  # код поза словником серед кандидатів — поле невідоме, як і було
 
+    def test_кандидати_списку_добір_знімає_суд_мовчить(self):
+        """Умова #5652 до #6060: її відмова знімає річ, коли зону відкриває хоч один кандидат, а суд образу (K-PC-08)
+        на «хоч один кандидат» зауваження не дає — лише на певно відкриту зону."""
+        from types import SimpleNamespace
+
+        from ядро import під_день
+        from ядро.величини import покриття
+
+        def сукня(форма):
+            код = {"kind": "dress", "neckline": {"shape": форма, "depth": "collarbone"}, "sleeve_length": "wrist",
+                   "sheerness": "opaque"}
+            return річ.читати({"id": "ж-тест-3", "слот": "сукня", "мітки_речі": {"місце": "сукня", "код": код,
+                                                                                  "повний_запис": True}})
+
+        день = SimpleNamespace(відмови={"зона": ["shoulders"]})
+        список = сукня(["round", "off_shoulder"])
+        self.assertEqual(під_день.відмова(список, день.відмови), "зона")
+        self.assertEqual(покриття.причини([список], день), ((), {"item_opens_vetoed_zone"}))
+        певна = сукня("off_shoulder")
+        self.assertEqual(покриття.причини([певна], день)[0][0][1], {"zones": ["shoulders"], "zone": "shoulders"})
+
     def test_збережене_значення_поза_переліком_не_доходить_до_речі(self):
         деталі = [{"what": "pleats"}, {"what": "laser-cut perforations"}]
         відповідь = json.dumps({"code": {"kind": "ankle_boots", "tread": "deep", "details": деталі}})
