@@ -2,6 +2,8 @@
    На вході саме профіль і слова жінки з README запису. Стенд не кличе модель. */
 const assert = require('node:assert/strict');
 const {spawnSync} = require('node:child_process');
+const {appendFileSync, copyFileSync, mkdtempSync, rmSync} = require('node:fs');
+const {tmpdir} = require('node:os');
 const path = require('node:path');
 
 const стенд = path.join(__dirname, 'рв6_стенд.js');
@@ -67,6 +69,32 @@ function перевіритиЗаглушкуПаспортаПриЖивійМ�
   console.log('✔ заглушка паспорта — лише там, де моделі нема');
 }
 
+function сумісністьПалітриЗапису(){
+  if (typeof станЗапитуПалітриП === 'function') return;
+  /* У збірці #5239 екран опирався на паспорт і зріз вибору. Новий стенд читає їх через
+     той самий інтерфейс готовності. Очікування її ноти лишається у П-7. */
+  window.станЗапитуПалітриП = () => {
+    const {об, ог, он} = зрізВиборуПалітриП();
+    return {готова: кольориЄП(), лишила: !!ПАСПОРТ_П && (!об || !ог || !он), ...стилісткаПалітриП()};
+  };
+  Object.defineProperty(window, 'ПАЛ_ПОКАЗАНЕ_РІШЕННЯ', {
+    get(){
+      const ст = window.станЗапитуПалітриП();
+      if (!ст.лишила) return ст.р;
+      const палітра = ПАЛ_МОВА_ШАРУ.filter(р => String(р?.де || '').startsWith('palette')
+        || р?.вхід?.['пал-стан'] || р?.вхід?.['пал-нота']);
+      const вхід = Object.assign({}, ...палітра.map(р => р.вхід || {}));
+      const чекає = р => р?.choice === 'pending';
+      const обере = р => р?.code === 'stylist_will_choose' || р?.values?.code === 'stylist_will_choose';
+      const станЧекає = вхід['пал-стан']?.statements?.some(чекає)
+        || палітра.some(з => з.заяви?.some(р => р.заяви?.some(чекає)));
+      const нотаЧекає = вхід['пал-нота']?.statements?.some(обере)
+        || палітра.some(з => з.заяви?.some(р => р.повідомлення === 'пал-нота' && р.заяви?.some(обере)));
+      return станЧекає || нотаЧекає ? undefined : ст.р;
+    },
+  });
+}
+
 перевіритиПлиткиНаЗаписі();
 перевіритиУривокНагодиНаЗаписі();
 перевіритиЗаглушкуПаспортаПриЖивійМоделі();
@@ -76,14 +104,24 @@ if (process.argv.includes('--плитки')) process.exit(0);
 const [показ, pyodide] = process.argv.slice(2);
 assert(показ && pyodide, 'Потрібні теки збірки #5239 і Pyodide');
 const обміни = path.join(__dirname, 'міст-розмова-ядро-0312', 'VIDPOVIDI', 'обмін');
-const прогін = spawnSync(process.execPath, [стенд,
-  'http://127.0.0.1:8767', показ, pyodide, '3'], {
-  env: {...process.env, MIST: 'spravzhnij', YADRO: '1', OTSINKA: '0', FOTO: '0', DO: 'kartky', SEED: '3',
-    SCENA: 'ж3_мороз_зміна_з_чату', ZHINKA: path.join(__dirname, 'жінки', 'ж3.json'),
-    CHAT_TEXT: 'на роботу в офіс, йду пішки 20 хвилин, надворі мінус вісім і сніг',
-    REPLAY_EXCHANGE: обміни, REPLAY_DATE: '2026-12-03T16:10:00Z'},
-  encoding: 'utf8', timeout: 240000,
-});
+
+const тека = mkdtempSync(path.join(tmpdir(), 'stend-5239-'));
+let прогін;
+try{
+  copyFileSync(path.join(показ, 'index.html'), path.join(тека, 'index.html'));
+  copyFileSync(path.join(показ, 'build.txt'), path.join(тека, 'build.txt'));
+  appendFileSync(path.join(тека, 'index.html'), '\n<script>(' + сумісністьПалітриЗапису.toString() + ')();</script>\n');
+  прогін = spawnSync(process.execPath, [стенд,
+    'http://127.0.0.1:8767', тека, pyodide, '3'], {
+    env: {...process.env, MIST: 'spravzhnij', YADRO: '1', OTSINKA: '0', FOTO: '0', DO: 'kartky', SEED: '3',
+      SCENA: 'ж3_мороз_зміна_з_чату', ZHINKA: path.join(__dirname, 'жінки', 'ж3.json'),
+      CHAT_TEXT: 'на роботу в офіс, йду пішки 20 хвилин, надворі мінус вісім і сніг',
+      REPLAY_EXCHANGE: обміни, REPLAY_DATE: '2026-12-03T16:10:00Z'},
+    encoding: 'utf8', timeout: 240000,
+  });
+}finally{
+  rmSync(тека, {recursive: true, force: true});
+}
 process.stdout.write(прогін.stdout || '');
 process.stderr.write(прогін.stderr || '');
 if (прогін.error) throw прогін.error;
