@@ -1884,8 +1884,9 @@ def _опис_keep_by():
     # ── погода й матеріал (`суд_погода`, `аксесуари_погода`) ──────────────────────
     # лід не стверджується: заяву дає смуга морозу (`суд_погода`, K-WEA-06), а не її слово про ожеледь — «а сьогодні
     # ожеледиця» вона читала, сказавши лише «сніг» (живий-як-людина-4, с8; корінь Е2-опора-пояснення)
-    "sole_grip_unknown_ice": "the card does not say whether the sole grips on ice, which a frosty day may bring "
-                             "(values: item — the item: item_id, kind and colour codes; item_id)",
+    "sole_grip_unknown_ice": "the tread is unknown, so grip on ice cannot be confirmed. Mention ice on her "
+                             "route only if she reported it (values: surface — reported ice, precipitation — "
+                             "snow or sleet, weather_band — the day’s weather band, each when known)",
     "no_light_outer_layer_in_catalogue": "no light outer layer for this occasion was found in the catalogue",
     "fabric_season_not_judged_indoors": "the code does not judge fabric seasonality indoors (values: slot — "
                                         "slot code)",
@@ -2300,9 +2301,10 @@ def _опис_keep_by():
                                "pair does not describe the fit (values: runs — small, large or true_to_size)",
     "size_by_insole_measure": "take the number by the insole measurement from the card, not by the usual "
                               "size; a pair that cannot be tried on is not raised in rank for size",
-    "smooth_sole_on_ice": "a fully smooth sole at black-ice temperatures is a plain no for winter (values: "
-                          "weather_band — the day's weather band code"
-                          ")",
+    "smooth_sole_on_ice": "a fully smooth sole can slip on ice and is unsuitable for winter conditions. "
+                          "Mention ice on her route only if she reported it (values: surface — reported "
+                          "ice, precipitation — snow or sleet, weather_band — the day’s weather band, "
+                          "each when known)",
     "deep_multidirectional_tread": "a sole with a deep multidirectional tread",
     "summer_accessory_no_warmth": "the accessory's summer material gives no warmth in the cold: it can be "
                                   "worn, it just does not warm (values: material — material code, "
