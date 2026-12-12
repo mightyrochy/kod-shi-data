@@ -37,7 +37,9 @@ from slots import ВЕЛИКІ_ПОВЕРХНІ
 import os
 import re
 import verify as _V
-from colorspace import hx, lch, c_max, у_коло_художника
+from колір_простір_перетворення import hx, lch
+from колір_простір_стеля import c_max
+from колір_тон import у_коло_художника
 from реєстр_правил import C, зн as _зн
 import внутрішня_мова as _ВМ
 import колір_відношення as _КВ
@@ -48,7 +50,7 @@ from колір_простір_перетворення import lab_з_lch as _la
 import functools as _functools
 import math as _матем
 import колір_простір_стеля as _КПС
-import colorspace as _C
+import колір_простір_перетворення as _C
 
 # ── ПОРОГИ УЧАСТІ, ВИВЕДЕНІ З `C` (живуть разом зі своїми споживачами) ──
 # NEAR_МІН — приобличчева вага, з якої елемент бере участь у K-CLR-02; єдиний

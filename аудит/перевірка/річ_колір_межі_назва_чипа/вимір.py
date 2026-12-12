@@ -2,7 +2,8 @@
 Точки — hex вибірки 40 речей (20261114) і решітка Lab; друкує: точок поза вікнами, слів не з родини точки."""
 import sys, csv, collections
 sys.path.insert(0, ".")
-import surface as S, colorspace as CS, колір_тон as КТ, словник_кольору as СК
+import surface as S, колір_тон as КТ, словник_кольору as СК
+import колір_простір_перетворення as CS
 рядки = list(csv.DictReader(open("../аудит/проби/річ_колір_один_колір_1411/вибірка_40.tsv", encoding="utf-8"), delimiter="\t"))
 точки = [CS.hx(р["hex"]) for р in рядки if р["hex"].startswith("#")]
 точки += [(L, a, b) for L in range(10, 100, 10) for a in range(-80, 81, 20) for b in range(-80, 81, 20)]

@@ -7,7 +7,8 @@
 import json, pathlib, sys
 _КОРІНЬ = pathlib.Path(__file__).resolve().parent.parent
 if str(_КОРІНЬ) not in sys.path: sys.path.insert(0, str(_КОРІНЬ))
-import bridge as B, colorspace as cs
+import bridge as B
+import колір_простір_перетворення as cs
 
 
 def стенд(гілка=0, **зміни):
@@ -65,7 +66,7 @@ def з_каталогу(кат, слот, умова):
     """
     for r in кат.values():
         if r.get("слот") != слот or not _КОЛІР.точка_кольору(r): continue
-        import colorspace as _cs
+        import колір_простір_перетворення as _cs
         L, C, h = _cs.lch(_КОЛІР.точка_кольору(r))
         if умова(L, C, h, r):
             return r

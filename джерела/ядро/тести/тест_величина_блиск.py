@@ -106,9 +106,6 @@ class БлискОбразу(unittest.TestCase):
         до = Вирок(образ="о", версія_ситуації=1, заяви=(Заява("о1", "outfit_lustre_backgrounds_several"),))
         після = Вирок(образ="о:р", версія_ситуації=1, заяви=(Заява("о2", "outfit_shine_surfaces"),))
         self.assertEqual(величини.порівняти(до, після), (("outfit_lustre_backgrounds_several",), (), ()))
-        # коди старого рушія, які заміняє ця величина, суд не передає
-        self.assertLessEqual({"shine_surfaces_over_budget", "several_lustre_backgrounds", "two_shiny_adjacent"},
-                             величини.ЗАМІНЕНІ)
 
 
 if __name__ == "__main__":

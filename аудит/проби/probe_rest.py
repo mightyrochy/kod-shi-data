@@ -11,7 +11,10 @@ def run(name, fn):
         print(f"  !! {name}: {type(e).__name__}: {str(e)[:220]}")
         tb = traceback.format_exc().splitlines()[-3:-1]; print("     ", ' | '.join(l.strip()[:120] for l in tb))
 
-import colorspace as cs, bridge as B, fit as ПС, hypergraph as HG, outfit as O, суд_від_моделі as PL
+import bridge as B, fit as ПС, hypergraph as HG, outfit as O, суд_від_моделі as PL
+import колір_простір_перетворення as cs
+import колір_простір_шкіра
+import колір_простір_риси
 import personal_palette as PP, palettes as PLS, палітра_специфікація as PAL, coordination as CO, аксесуари_суд as AC, верхнє_догляд as OU, face_contrast as FC, bases as BS, areas as AR
 from аксесуари_розмір import ворота_розміру
 
@@ -95,12 +98,12 @@ run("P22", p22)
 
 sec("P28 skin_pos")
 def p28():
-    print("  sig skin_pos", sig(cs.skin_pos))
+    print("  sig skin_pos", sig(колір_простір_шкіра.skin_pos))
     lab = cs.hx('#deb295')
     for prot in (None, 'uncontrolled'):
         try:
             random.seed(1)
-            r = cs.skin_pos(lab, protocol=prot) if 'protocol' in sig(cs.skin_pos) else cs.skin_pos(lab)
+            r = колір_простір_шкіра.skin_pos(lab, protocol=prot) if 'protocol' in sig(колір_простір_шкіра.skin_pos) else колір_простір_шкіра.skin_pos(lab)
             keys = {k: r[k] for k in r if 'ITA' in k or 'band' in k or 'смуга' in k}
             print(f"  protocol={prot}: {json.dumps(keys, ensure_ascii=False, default=str)[:300]}")
         except Exception as e: print("  ", prot, type(e).__name__, str(e)[:120])
@@ -108,7 +111,7 @@ run("P28", p28)
 
 sec("P29 personal_palette серіалізація / hex / дуги")
 def p29():
-    F = cs.features(cs.hx('#deb295'), cs.hx('#f1dbaa'), cs.hx('#759087'))
+    F = колір_простір_риси.features(cs.hx('#deb295'), cs.hx('#f1dbaa'), cs.hx('#759087'))
     P = PP.палітра(F)
     try: json.dumps(P, ensure_ascii=False); print("  json.dumps(палітра): OK")
     except Exception as e: print("  json.dumps(палітра): ПАДАЄ:", type(e).__name__, str(e)[:100])
@@ -185,7 +188,7 @@ run("P36", p36)
 
 sec("P37 K-KOH-05 регістри / чеклісти")
 def p37():
-    F = cs.features(cs.hx('#deb295'), cs.hx('#f1dbaa'), cs.hx('#759087'))
+    F = колір_простір_риси.features(cs.hx('#deb295'), cs.hx('#f1dbaa'), cs.hx('#759087'))
     речі = [dict(id='ф', слот='верх', hex='#ffffff', тип='футболка', площа=0.3, джерело_площі='геометрія'),
             dict(id='д', слот='низ', hex='#2b3a67', тип='джинси', площа=0.5, джерело_площі='геометрія'),
             dict(id='к', слот='взуття', hex='#eeeeee', тип='кеди', площа=0.2, джерело_площі='геометрія')]
@@ -211,7 +214,7 @@ def p38():
             try: print("  ", hx, FC.важіль_макіяжу(59.5, hx))
             except Exception as e2: print("  ", hx, type(e2).__name__, str(e2)[:100])
     print("  sig bases.ранг", sig(BS.ранг)[:160])
-    F = cs.features(cs.hx('#c9b183'), cs.hx('#6b4b2e'), cs.hx('#759087'))
+    F = колір_простір_риси.features(cs.hx('#c9b183'), cs.hx('#6b4b2e'), cs.hx('#759087'))
     print("  тепло_клас шкіри:", F.get('шкіра', {}).get('тепло_клас'), "вісь_знак_придатний:", F.get('шкіра', {}).get('вісь_знак_придатний'), "тепло_сила:", F.get('шкіра', {}).get('тепло_сила'))
     outs = {}
     for sz in (None, dict(метал='золото', білий='теплий', нейтралі='теплі'), dict(метал='срібло', білий='холодний', нейтралі='холодні')):

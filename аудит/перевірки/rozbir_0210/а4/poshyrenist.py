@@ -1,7 +1,8 @@
 # Поширеність вад А4 по прогонах: скільки прогонів (і рук) має кожну
 import json, gzip, os, re, sys, collections
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), '../../../../джерела'))
-import colorspace as cs, колір_образу as K
+import колір_образу as K
+import колір_простір_перетворення as cs
 R = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..')
 h = lambda x: tuple(int(x[i:i+2], 16) for i in (1, 3, 5))
 TOP = re.compile(r'блуз|сороч|\bтоп|футбол|светр|джемпер|гольф|водолаз|лонгслів|боді|кофт|майк|пуловер', re.I)

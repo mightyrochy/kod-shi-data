@@ -89,7 +89,7 @@ class СилуетКартки(unittest.TestCase):
         посадки — де модель її сказала."""
         межа = Межа(з_порадами=True)
         річ_ = межа.предмет("coat", label="пальто")
-        заява = {"код": "long_item_on_short_height_ranked", "вага": 0.25}
+        заява = {"код": "item_longer_than_her_body", "вага": 0.25}
         н = межа.знахідка(заява["код"], "ця річ довга для твого зросту", ("coat",))
         self.assertTrue(силует.лише_в_тексті(заява))
         self.assertFalse(силует.лише_в_тексті(dict(заява, вага=0)))
@@ -141,8 +141,8 @@ class ДовжинаВерхньогоПоТеплу(unittest.TestCase):
         from ядро import картка, запит
         from ядро.поняття import Вирок, Заява, Образ, Пул
         записи = {н: річ.читати(р) for н, р in self.ЗАПИСИ.items()}
-        заяви = tuple(Заява(ід=f"з{і}", код=к, адресат="картка", правило=п, значення={"факти": з})
-                      for і, (к, п, з) in enumerate(заяви))
+        заяви = tuple(Заява(ід=f"з{і}", код=к, адресат="картка", правило=п, речі=адреси, значення={"факти": з})
+                      for і, (к, п, з, адреси) in enumerate(заяви))
         образ = Образ("o1", 1, "каталог", 1, tuple({"н": н, "ід": р.ід} for н, р in записи.items()))
         склад = картка.зібрати(образ, Вирок("o1", 1, tuple(записи), заяви=заяви), None,
                                Пул(1, 3, 1, записи=записи), ())
@@ -158,7 +158,7 @@ class ДовжинаВерхньогоПоТеплу(unittest.TestCase):
 
     def test_довжину_верхнього_шару_по_теплу_пропорцією_не_пояснюють(self):
         тепло = ("outer_length_state_chosen_for_warmth", "K-OUT-01",
-                 {"weather_band": "frost", "share": 1.0, "suppressed_rules": ["K-OUT-02", "K-OUT-03"]})
+                 {"weather_band": "frost"}, ("2",))
         self.assertEqual(self._факти([тепло]), ([("dress", "cut"), ("dress", "length")], [["coat"]]))
         self.assertEqual(self._факти([]), ([("coat", "cut"), ("coat", "garment_length"), ("coat", "length"),
                                             ("dress", "cut"), ("dress", "length")], []))

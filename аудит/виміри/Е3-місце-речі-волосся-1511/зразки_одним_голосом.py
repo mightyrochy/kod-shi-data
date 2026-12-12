@@ -3,7 +3,8 @@
 # python3 -X utf8 аудит/виміри/Е3-місце-речі-волосся-1511/зразки_одним_голосом.py [--записати]
 import sys, os, json, glob
 sys.path.insert(0, "джерела")
-import colorspace as cs, міст_вхід as МВ
+import міст_вхід as МВ
+import колір_простір_перетворення as cs
 РІЗНІ_ПАСМА = {"ж1_дві_половини.json"}  # задумана з різними пасмами — лишається з кількома голосами
 for ш in sorted(glob.glob("аудит/проби/жінки/*.json")):
     ім = os.path.basename(ш); ж = json.load(open(ш, encoding="utf8")); h = ж["hair"]

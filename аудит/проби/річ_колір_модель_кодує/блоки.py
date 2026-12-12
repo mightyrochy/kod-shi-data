@@ -14,7 +14,7 @@ import sys
 ТЕКА = Path(__file__).resolve().parent
 КОРІНЬ = ТЕКА.parents[2]
 sys.path.insert(0, str(КОРІНЬ / "джерела"))
-import colorspace as простір
+import колір_простір_перетворення as простір
 
 
 def модуль(ім_я):
@@ -65,10 +65,10 @@ def свотч_у_munsell(hex):
     """
     colour = бібліотека()
     xyz = простір.to_xyz(простір.hx(hex))
-    від = простір._множ(простір._BRADFORD, простір.БІЛІ["D65"])
-    до = простір._множ(простір._BRADFORD, простір.БІЛІ["C"])
-    lms = простір._множ(простір._BRADFORD, xyz)
-    xyz = простір._множ(простір._BRADFORD_ОБЕРНЕНА,
+    від = простір.множ(простір.BRADFORD, простір.БІЛІ["D65"])
+    до = простір.множ(простір.BRADFORD, простір.БІЛІ["C"])
+    lms = простір.множ(простір.BRADFORD, xyz)
+    xyz = простір.множ(простір.BRADFORD_ОБЕРНЕНА,
                        tuple(lms[i] * до[i] / від[i] for i in range(3)))
     xyY = colour.XYZ_to_xyY(xyz)
     V = float(colour.notation.munsell.munsell_value_ASTMD1535(float(xyY[2]) * 100))

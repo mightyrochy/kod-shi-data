@@ -8,7 +8,7 @@
 """
 import slots as _СЛОТИ
 import os, re, json
-from colorspace import to_lab, lch, de00
+from колір_простір_перетворення import to_lab, lch, de00
 import verify as V
 import колір_тон as _КТ
 from колір_простір_перетворення import lab_з_lch

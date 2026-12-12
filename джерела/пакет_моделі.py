@@ -58,7 +58,7 @@ import знання_дріт as _ЗД
 import суд_погода as _A
 import profile as _PR_в
 import колір_річ as _КР_в
-import colorspace as _КС
+import колір_простір_перетворення as _КС
 import verify as _V_тк
 
 

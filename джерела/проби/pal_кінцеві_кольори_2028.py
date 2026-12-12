@@ -5,7 +5,7 @@ import pathlib
 import sys
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parents[1]))
 import bridge as М
-import colorspace as КС
+import колір_простір_перетворення as КС
 import колір_річ as КР
 import колір_відношення as КВ
 import palettes as П

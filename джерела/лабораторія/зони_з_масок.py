@@ -31,11 +31,13 @@
 import os as _os, sys as _sys
 _sys.path.insert(0, _os.path.dirname(_os.path.dirname(_os.path.abspath(__file__))))
 import math
-import colorspace as cs
-from colorspace import to_lab
+import колір_простір_шкіра as cs
+from колір_простір_перетворення import to_lab
 # Для `features_from_zones` (дописана нижче, Н-small-data-107): вона будує риси
 # простим шляхом і лише ДОДАЄ до них зонні числа, тож кличе ядро, а не дублює.
-from colorspace import КАСТ_ББ, de00, describe, features, lch
+from колір_простір_шкіра import КАСТ_ББ, describe
+from колір_простір_перетворення import de00, lch
+from колір_простір_риси import features
 from extract import reject_specular, reject_shadow, zone_stats
 
 # ── 1. ЕРОЗІЯ: крайові пікселі змішані з сусіднім матеріалом ──────────────────

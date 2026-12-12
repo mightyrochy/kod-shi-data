@@ -11,7 +11,7 @@
 Запуск із теки `джерела`: `python3 проби/н4_друге_фото_de.py`."""
 import sys, pathlib, gzip, json, re, itertools, statistics
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent.parent))
-import colorspace as CS
+import колір_простір_перетворення as CS
 
 КОРІНЬ = pathlib.Path(__file__).resolve().parent.parent
 ПОРІГ_ACC10, ПОРІГ_COL06 = 2.0, 6.0
