@@ -1276,6 +1276,19 @@ def з_опису(опис, відповідь, місце_речі=None, *, к�
         дані = {}
         додаткові = {п: в for п, в in код.items() if п not in ПОЛЯ}
         код = _без_крамниці(код)
+    # Попередні запити про відкриті пальці перевіряють toe_shape=open.
+    # Окремо зберігаємо контур. З його форми закритість не випливає.
+    форма = код.get("toe_shape")
+    контури = ПОЛЯ["toe_contour"]["значення"]["коди"]
+    if код.get("toe_opening") == "open" and форма in контури and код.get("toe_contour") in (None, "unknown", НЕВІДОМО):
+        код["toe_contour"] = форма
+    if код.get("toe_opening") == "open":
+        код["toe_shape"] = "open"
+    elif форма == "open" and код.get("toe_opening") == "closed":
+        код["toe_opening"] = НЕВІДОМО
+        код["toe_shape"] = код.get("toe_contour") if код.get("toe_contour") in контури else НЕВІДОМО
+    elif форма in (None, "unknown", НЕВІДОМО) and код.get("toe_contour") in контури:
+        код["toe_shape"] = код["toe_contour"]
     дані["code"] = {п: _форма_факту(п, в) for п, в in код.items()}
     дані["description"] = опис
     запис = розібрати(json.dumps(дані, ensure_ascii=False), місце_речі)
