@@ -37,6 +37,7 @@
   function receipt(items,d){const a=amount(items,d);return R.money(a.sum)+(a.unknown?' · без ціни '+a.unknown:'');}
   function photo(p){const src=imageUrl(p?.image);return '<span class="rack-photo">'+(src?'<img alt="'+e(p.name)+'" src="'+e(src)+'" loading="lazy" referrerpolicy="no-referrer">':'')+'<span class="rack-noimage">'+ik('вішак')+'<small>Фото відсутнє</small></span></span>';}
   document.addEventListener('error',ev=>{const im=ev.target;if(im?.tagName==='IMG'&&im.closest('.rack-photo'))im.hidden=true;},true);
+  function savedDescription(p){return p.мітки_речі?.description ?? p.мітки_речі?.опис;}
   function slim(p){return {id:p.id,name:p.name,price:p.price??null,shop:p.shop||'',slot:p.slot||'other',slotLabel:p.slotLabel||'',color:R.tone(p.color),hue:p.hue||'',image:p.image||'',url:safeLink(p.url),material:p.material||'',...(p.мітки_речі?{мітки_речі:p.мітки_речі}:{})};}
   async function lookup(id,profile){const d=await load(profile);
     return d.closet.find(p=>p.id===id)||d.outfit.sets.flat().find(p=>p.id===id)||d.saved.flatMap(r=>r.things).find(p=>p.id===id)||[d.compare.left,d.compare.right].find(p=>p?.id===id)||products.get(id)||await I.get(id);}
@@ -71,7 +72,7 @@
     R.dialog(p.name,'<div class="rack-detail">'+photo(p)+'<div><b>'+e(own?'Своя річ':cash(p))+'</b><small>'+e(p.shop||p.slotLabel)+'</small>'+(p.hue?'<p>'+e(p.hue)+'</p>':'')+(p.material?'<p>'+e(p.material)+'</p>':'')+(p.url?'<a class="studio-link" target="_blank" rel="noopener noreferrer" href="'+e(p.url)+'">До крамниці</a>':'')+'</div></div><div class="rack-actions">'+primary+
       (!['left','right','anchor','set'].includes(picker)?b('rack-candidate','Порівняти','',id):'')+
       (own&&p.id.startsWith('own-')&&p.image&&R.modelReady()
-        ?b('rack-describe',p.мітки_речі?.опис?'Оновити дані за описом без фото':'Надіслати фото й назву стилістці для опису','',id):'')+
+        ?b('rack-describe',savedDescription(p)?'Оновити дані за описом без фото':'Надіслати фото й назву стилістці для опису','',id):'')+
       (own?b('rack-remove-own','Прибрати з гардероба','',id):b('rack-own','Маю цю річ','',id))+'</div>');
   }
   async function describeOwn(id,button){
@@ -80,8 +81,8 @@
     button.disabled=true;
     try{
       let record;
-      if(p.мітки_речі?.опис){
-        record=await записЗаОписомП(p.мітки_речі.опис,{},p.мітки_речі.місце);
+      if(savedDescription(p)){
+        record=await записЗаОписомП(savedDescription(p),{},p.мітки_речі.slot ?? p.мітки_речі.місце);
       }else{
         const img=new Image();img.src=p.image;await img.decode();
         if(!current(ctx)||!button.isConnected)return;
@@ -89,7 +90,8 @@
         const response=await речіЗФотоШаромП([photo],{}, {речі_з_фото:[]},p.name);
         const [it]=response.речі_з_фото;
         if(!it?.опис)throw Error('На фото не вдалося розпізнати цю річ.');
-        record=it.мітки_речі||{опис:it.опис,місце:it.слот};
+        const step=response.запис?.факти?.find(entry=>entry.ід===it.ід);
+        record=it.мітки_речі||{description:it.опис,slot:step?.slot||'unknown'};
       }
       await change(d=>{
         const saved=d.closet.find(it=>it.id===id);
@@ -97,7 +99,7 @@
       },ctx.profile);
       if(current(ctx)&&button.isConnected){
         await item(id);
-        R.say(record.код?'Опис та дані речі збережено.':'Зберегла опис. Дані можна оновити без фото.');
+        R.say(record.code?'Опис та дані речі збережено.':'Зберегла опис. Дані можна оновити без фото.');
       }
     }finally{button.disabled=false;}
   }
