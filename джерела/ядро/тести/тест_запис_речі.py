@@ -385,15 +385,32 @@ class ЧитанняВРіч(unittest.TestCase):
 class КолірЗапису(unittest.TestCase):
     """Колір — коди відтінку моделі зору (`відтінки.py`): читач зводить ясну форму до визначення, хибне відкидає."""
 
-    def test_понад_чотири_коди_основний_і_три_найбільші(self):
+    def test_keep_all_print_shades_in_source_order(self):
         from ядро import відтінки
         в = [{"код": "black", "частка": 0.3}, {"код": "strong_orange_yellow", "частка": 0.25},
              {"код": "strong_red", "частка": 0.1}, {"код": "moderate_purplish_pink", "частка": 0.2},
              {"код": "moderate_green", "частка": 0.15}]
         мітка, збій = відтінки.перевірити({"в": в, "принт": True}, "фото")
         self.assertIsNone(збій)
-        self.assertEqual([к["код"] for к in мітка["значення"]],
-                         ["black", "strong_orange_yellow", "moderate_purplish_pink", "moderate_green"])
+        self.assertEqual(мітка["значення"], в)
+
+    def test_floral_dress_from_catalog_to_palette(self):
+        from ядро import барви_складу, річ
+        shades = [{"shade": "very_light_blue", "share": 0.6}, {"shade": "vivid_pink", "share": 0.1},
+                  {"shade": "white", "share": 0.1}, {"shade": "vivid_yellow", "share": 0.05},
+                  {"shade": "vivid_green", "share": 0.15}]
+        record = {"місце": "сукня", "код": {"kind": "dress", "colour": shades}}
+        dress = річ.читати({"id": "ж53-e9b42663beaeed223056@yulashop.com.ua", "слот": "сукня", "мітки_речі": record})
+        self.assertEqual(dress.код["colour"].в_json()["значення"], shades)
+        self.assertEqual(барви_складу.кольори(dress), tuple(барви_складу.відтінок(s["shade"]) for s in shades))
+
+    def test_total_includes_small_accents(self):
+        from ядро import відтінки
+        shades = [{"код": shade, "частка": 0.24}
+                  for shade in ("black", "white", "strong_red", "moderate_green", "vivid_yellow")]
+        value, error = відтінки.перевірити({"в": shades}, "фото")
+        self.assertIsNone(value)
+        self.assertEqual(error, "сума часток понад 1")
 
     def test_один_код_уся_річ(self):
         from ядро import відтінки

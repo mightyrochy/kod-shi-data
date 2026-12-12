@@ -147,7 +147,7 @@ def _картка_поля(поле):
                  'length, fit and all other fields by the same rules as for the whole item.')
     elif "реєстр" in сп:
         from . import відтінки
-        т.append('A list of {"shade": <code>, "share": <0..1>}, the main shade first, at most 4. Only codes from '
+        т.append('A list of {"shade": <code>, "share": <0..1>}, the main shade first. Include all visible shades of the item. Only codes from '
                  "this register; no exact code — the nearest listed one. Shade codes by hue family — " + "; ".join(f"{р}: " + ", ".join(к) for р, к in відтінки.групи().items()) + ".")
     elif "частини" in сп:
         т.append(("A list of objects" if форма == "several" else "An object") + " with parts: "
