@@ -1,5 +1,6 @@
 """Готова база каталогу та записи речей, які збирач вкладає в неї."""
 import gzip
+import hashlib
 import json
 import sys
 from functools import lru_cache
@@ -12,13 +13,44 @@ from . import місце_речі, запис
 _ЗАПИСИ = None
 
 
+def _плечі(код, джерела, відповіді):
+    """З’єднує готові відповіді за відбитком повного спостереження про шов."""
+    шов = код.get("shoulder_seam")
+    if not isinstance(шов, str):
+        return
+    адреса = hashlib.sha256(шов.encode()).hexdigest()
+    for поле, значення in відповіді.get(адреса, {}).items():
+        if поле not in код:
+            код[поле] = значення
+            if "shoulder_seam" in джерела and поле not in джерела:
+                джерела.append(поле)
+
+
+def _доповнити_плечі(записи, відповіді):
+    for р in записи.values():
+        код = р["код"]
+        _плечі(код, р.get("крамниця", []), відповіді)
+        склад = код.get("parts")
+        if not isinstance(склад, list):
+            continue
+        джерела = р.get("джерела_частин") or []
+        for н, ч in enumerate(склад):
+            звідки = джерела[н] if len(джерела) == len(склад) else {}
+            поля = звідки.get("крамниця", []) if звідки.get("kind") == ч.get("kind") else []
+            _плечі(ч, поля, відповіді)
+
+
 def записи():
     """Усі записи файла; нема файла — порожньо. Читає раз за процес."""
     global _ЗАПИСИ
     if _ЗАПИСИ is None:
         if ФАЙЛ.exists():
             with gzip.open(ФАЙЛ, "rt", encoding="utf-8") as файл:
-                _ЗАПИСИ = dict(json.loads(рядок) for рядок in файл)
+                усі = dict(json.loads(рядок) for рядок in файл)
+            шлях = Path(__file__).with_name("дані") / "плечові_шви.json"
+            with шлях.open(encoding="utf-8") as файл:
+                _доповнити_плечі(усі, json.load(файл))
+            _ЗАПИСИ = усі
         else:
             _ЗАПИСИ = {}
     return _ЗАПИСИ
