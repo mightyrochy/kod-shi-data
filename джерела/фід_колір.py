@@ -8,7 +8,7 @@
 """
 import io, statistics
 from collections import defaultdict
-from colorspace import to_lab, lch, de00
+from колір_простір_перетворення import to_lab, lch, de00
 from колір_образу import нейтраль
 from extract import reject_specular, reject_shadow, zone_stats
 import areas

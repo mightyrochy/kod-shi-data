@@ -36,7 +36,7 @@ import збирач_промптів as _ЗП  # пул складання та�
 import паспорт_основи as _ПО
 from колір_річ import колір_код   # слово кольору → код — у колір_річ (3.3: його читає й суд кольору)
 import каталог_коди as _КК
-import colorspace as _cs
+import колір_простір_перетворення as _cs
 import verify as _V
 import реєстри as _РЕ
 import протокол as _ПР
@@ -1023,9 +1023,7 @@ def заяви(список):
 
 
 def заяви_без_повтору(список):
-    """Заяви дроту без повтору змісту — код, значення й обставина дня на дроті (`key` різний у двох проходів суду): два
-    рівні 4.3 і 4.6 стають тим самим щаблем «smart», і `outfit_level_off_occasion` стояв при речі двічі (прогін наряду
-    «причини-за», ж3_театр_тріада)."""
+    """Залишає одну заяву на кожен код, значення й обставину дня після подання на дроті."""
     є, вих = set(), []
     for з in список or []:
         п = (з.get("code"), _json.dumps([з.get("values"), з.get("day_facts")], sort_keys=True, ensure_ascii=False,
@@ -1052,22 +1050,17 @@ _ОШАТНІСТЬ_ЗАЯВ = {
     "occasion_level": ("up_to",),
     "high_occasion_floor": ("from",),
     "bag_type_below_event_level": ("event_level",), "bag_of_event_level": ("event_level",),
-    "outfit_level_off_occasion": ("level", "target"),
     "leading_register_outside_occasion_band": ("register_band", "occasion_band"),
     "same_item_fabric_level_or_cut_level": ("fabric_level", "cut_level"),
 }
-_КРОКИ_ШКАЛИ = {"formality_spread_over_limit": ("spread", "limit"), "shoes_register_off_rest": ("steps_over", "limit"),
-                "shift_outfit_level": ("steps",)}
 
 
 def _ошатність_заяви(код_заяви, в):
-    """Значення заяви → ті самі значення на дріт: рівні шкали — щаблями, різниці кроків — геть.
+    """Подає рівні шкали ошатності щаблями в заяві на дріт.
     `occasion_level`: щабель — з верхньої межі (`up_to`) тим самим словником, що решта дроту
     (доти `level` брав «evening» для 8, а дріт — `formal`)."""
     if not isinstance(в, dict):
         return в
-    if код_заяви in _КРОКИ_ШКАЛИ:
-        в = {к: v for к, v in в.items() if к not in _КРОКИ_ШКАЛИ[код_заяви]}
     if код_заяви in _ОШАТНІСТЬ_ЗАЯВ:
         в = {к: (ошатність_словом(v) if к in _ОШАТНІСТЬ_ЗАЯВ[код_заяви] else v) for к, v in в.items()}
     if код_заяви == "occasion_level" and isinstance(в.get("up_to"), str):
@@ -1101,7 +1094,7 @@ def _ошатність_заяви(код_заяви, в):
     "near_face_side": ("R-COL-16", ("pool:палітра_запити.запит_у_фід", "pool:композитор_слоти.кандидати_на_слот",
                                     "judge:колір_нейтралі.бік_b_біля_обличчя")),
     # метал, який порахувала ПАЛІТРА, а не її слово (`from: her_choice` лишається)
-    "jewellery_metal@palette": ("K-PAL-11", ("pool:palettes.рядки_у_фід", "judge:суд_блиск.метали")),
+    "jewellery_metal@palette": ("K-PAL-11", ("pool:palettes.рядки_у_фід",)),
     # рівень нагоди: смуга — число мовної моделі, ним ріжеться пул; той самий рівень — `day.formality`
     "occasion_level": ("K-KOH-02", ("pool:композитор_придатні.поза_сценою", "pool:пакет_моделі.жорстке_відсічення",
                                     "pool:композитор_придатні.придатні", "pool:міст_пакет.пакет_каталогу",
@@ -1134,14 +1127,14 @@ def _ошатність_заяви(код_заяви, в):
     # СХЕМА-2: сам факт (центр вікна, площа, спільна роль) їде полем `person.palette.kind_colours`,
     # які види несуть колір — `colour_kinds`, основа — `base` (`факти_схеми`); наказу нема
     **{к: ("K-COL-01", ("pool:палітра_специфікація.поверхи", "pool:композитор_слоти.кандидати_на_слот",
-                        "judge:суд_від_моделі.акцент_образу", "judge:колір_світлота.перевірка_value",
+                        "judge:ядро.величини.акцент", "judge:колір_світлота.перевірка_value",
                         "wire:person.palette.scheme", "wire:person.palette.slot_roles",
                         "wire:person.palette.kind_colours"))
        for к in ("scheme_colours_by_kind", "scheme_no_kind_colours")},
-    "scheme_needs_colour": ("K-PAL-18", ("pool:міст_пакет.пакет_каталогу", "judge:суд_від_моделі.акцент_образу",
+    "scheme_needs_colour": ("K-PAL-18", ("pool:міст_пакет.пакет_каталогу", "judge:ядро.величини.акцент",
                                          "explain:палітра_схеми.повідомлення_схеми_жінці", "wire:person.palette.scheme",
                                          "wire:person.palette.colour_kinds")),
-    **{к: ("K-PAL-18", ("pool:міст_пакет.пакет_каталогу", "judge:суд_від_моделі.акцент_образу",
+    **{к: ("K-PAL-18", ("pool:міст_пакет.пакет_каталогу", "judge:ядро.величини.акцент",
                         "explain:палітра_схеми.повідомлення_схеми_жінці", "wire:person.palette.scheme"))
        for к in ("scheme_one_accent", "scheme_large_items_carry")},
     "base_is_outfit_colour": ("K-PAL-01", ("wire:person.palette.base",)),
@@ -1151,11 +1144,11 @@ def _ошатність_заяви(код_заяви, в):
     **{к: ("K-COL-05", ("judge:колір_хрома.відлуння",)) for к in ("accent_twice_or_in_focus",
                                                                   "accent_from_iris_near_face")},
     "area_shares_unequal": ("K-COL-07", ("judge:суд_від_моделі.перевірити_від_моделі",)),
-    "close_tones_need_texture": ("K-MAT-04", ("judge:суд_блиск.блиск_бюджет",)),
+    "close_tones_need_texture": ("K-MAT-04", ("judge:ядро.величини.кольори",)),
     "three_colour_families_max": ("K-COMP-03", ("judge:колір_хрома.сім_ї_образу",)),
     **{к: ("K-REG-01", ("judge:реєстри.перевірити", "wire:pool.register"))
        for к in ("one_register_one_quote", "registers_at_equal_weight")},
-    "one_focus_zone": ("K-CRA-02", ("judge:суд_ремесло.фокуси",)),
+    "one_focus_zone": ("K-CRA-02", ("judge:ядро.величини.фокус.фокуси",)),
     "shoes_level_and_mass": ("K-SHO-01", ("judge:аксесуари_взуття.взуття_і_поділ",)),
     # її прохання про взуття — `case.shoe_request` і `case.refusals` (з правилом поля в `task.input`)
     "shoes_her_request_first": ("K-SHO-01", ("judge:аксесуари_взуття.взуття_і_поділ", "wire:case.shoe_request",

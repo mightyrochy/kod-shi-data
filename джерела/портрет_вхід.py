@@ -2,7 +2,9 @@
 import json as _json
 import re as _re
 
-import colorspace as cs
+import колір_простір_риси as cs
+import колір_простір_надійність
+import колір_простір_стеля
 import колір_простір_перетворення as _КПП
 import face_features as _ОЗ
 import колорит_коду as _ККОД
@@ -66,9 +68,9 @@ def зсув_волосся(labs, ціль_L):
 def _джерело_кольору(d):
     """Перевіряє походження кольору; без поля це оцінка моделі портрета."""
     дж = d.get("source") or ДЖЕРЕЛО_ТИПОВЕ
-    if дж not in cs.AXIS_RELIABILITY:
+    if дж not in колір_простір_надійність.AXIS_RELIABILITY:
         raise ValueError("невідоме джерело кольору %r; відомі: %s"
-                         % (дж, ", ".join(sorted(cs.AXIS_RELIABILITY))))
+                         % (дж, ", ".join(sorted(колір_простір_надійність.AXIS_RELIABILITY))))
     return дж
 
 def колорит_входу(d):
@@ -109,12 +111,12 @@ def features(d, *, неповний_портрет=False):
     к = колорит_входу(d)
     if к:
         return _features_коду(d, к)
-    точки = [cs.hx(x) for x in шкіра(d)]
+    точки = [_КПП.hx(x) for x in шкіра(d)]
     ш = медіана_lab(точки) if точки or not неповний_портрет else None
     дж = _джерело_кольору(d)
     з_портрета = дж == ДЖЕРЕЛО_ТИПОВЕ
-    о = (None if з_портрета else cs.hx(d["очі"]) if d.get("очі") or not неповний_портрет else None)
-    вл = [cs.hx(x) for x in волосся(d, без_підстановки=неповний_портрет)]
+    о = (None if з_портрета else _КПП.hx(d["очі"]) if d.get("очі") or not неповний_портрет else None)
+    вл = [_КПП.hx(x) for x in волосся(d, без_підстановки=неповний_портрет)]
     if вл:
         вл = зсув_волосся(вл, d.get("L_волосся"))
     if ш is not None and d.get("L_шкіра") is not None:
@@ -137,7 +139,7 @@ def features(d, *, неповний_портрет=False):
                 F[_рс]["L_невизначеність"] = _невизн
     # Кільце — окрема риса з тим самим джерелом, що й решта портрета.
     if d.get("очі_кільце"):
-        F = cs.перерахувати_рису(F, "очі_кільце", cs.hx(d["очі_кільце"]), kind="очі")
+        F = cs.перерахувати_рису(F, "очі_кільце", _КПП.hx(d["очі_кільце"]), kind="очі")
     F["_meta"]["protocol"] = дж
     return F, ш, вл, о, точки
 
@@ -470,17 +472,17 @@ def застосувати_паспорт(d):
 
 def перефарбувати(hex_, L=None):
     """Той самий hex зі світлотою `L` (a*, b* незмінні); без `L` — нормалізований hex."""
-    lab = cs.hx(hex_)
+    lab = _КПП.hx(hex_)
     if L is not None:
         lab = (float(L), lab[1], lab[2])
-    r, g, b = cs.to_rgb(*lab)
+    r, g, b = _КПП.to_rgb(*lab)
     return "#%02x%02x%02x" % tuple(max(0, min(255, round(v * 255))) for v in (r, g, b))
 
 
 def hex_lch(L, C, h):
     """hex із LCh; хрома обрізається стелею `cs.c_max`, щоб колір був відтворюваний. Перетворення — модуля
     (`lab_з_lch`, `hex_з_lab`: канал обрізано до [0, 1] до округлення — те саме число, що обрізати після)."""
-    return _КПП.hex_з_lab(_КПП.lab_з_lch(L, min(C, cs.c_max(L, h)), h))
+    return _КПП.hex_з_lab(_КПП.lab_з_lch(L, min(C, колір_простір_стеля.c_max(L, h)), h))
 
 
 def чипи(_вхід=None):

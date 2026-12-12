@@ -2,7 +2,8 @@
 from pathlib import Path
 import sys
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
-import colorspace as С
+import колір_простір_перетворення as С
+import колір_простір_риси
 import перевірка_образу as К
 
 
@@ -10,7 +11,7 @@ def main():
     """Перевіряє межу моделі й фізичного виміру за старого аргументу викликача."""
     випадків = 0
     for дж in ("model_hex", "spectro"):
-        F = С.features(С.hx("#d7b59c"), С.hx("#30251e"), С.hx("#493024"), джерело=дж)
+        F = колір_простір_риси.features(С.hx("#d7b59c"), С.hx("#30251e"), С.hx("#493024"), джерело=дж)
         п = К.підготувати(F, source="uncontrolled", форма_повна=False)
         assert п["готово"], п.get("чому")
         г = п["особа"]["гейт_джерела"]

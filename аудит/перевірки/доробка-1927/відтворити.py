@@ -12,7 +12,7 @@ import sys
 код = дерево / "джерела"
 sys.path.insert(0, str(код))
 os.chdir(код)
-import colorspace as КС
+import колір_простір_перетворення as КС
 import outfit as О
 import колір_річ as КР
 import композитор_річ as КП

@@ -22,7 +22,7 @@ with contextlib.redirect_stdout(io.StringIO()):
 from звірка import (профіль, кат, її, s1, s2, s3, є, СЦЕН, ПЛОСКО, КРОКИ, ОДИН_АКЦЕНТ, ДВА_АКЦЕНТИ, БІЛЯ_ОБЛ,
                     ДАЛЕКИЙ, ТЕМНЕ_ВГОРІ, СВІТЛЕ_ВГОРІ, НЕЙТР_БЕЗ_КРОКУ, НЕЙТР_З_КРОКОМ)
 from звірка import _ід
-import colorspace as cs
+import колір_простір_перетворення as cs
 import суд_від_моделі as PL
 import palettes as ПЛ
 import оцінка_образу as О

@@ -5,7 +5,9 @@
 python3 -W ignore аудит/перевірка/річ_колір_межі_крок25/до_після.py <ревізія> > …/до_після.txt"""
 import collections, importlib.util, json, random, subprocess, sys, tempfile
 sys.path.insert(0, "джерела")
-import palettes as П, колір_річ as КР, фід_каталог as ФК, verify as V, colorspace as cs  # noqa: E402
+import palettes as П, колір_річ as КР, фід_каталог as ФК, verify as V  # noqa: E402
+from колір_простір_перетворення import hx, lab_з_lch
+from колір_простір_риси import features
 from колір_простір_перетворення import lch, hex_з_lab  # noqa: E402
 т = subprocess.run(["git", "show", f"{sys.argv[1]}:джерела/palettes.py"], check=True, capture_output=True).stdout
 ф = tempfile.NamedTemporaryFile(suffix=".py", delete=False); ф.write(т); ф.close()
@@ -31,7 +33,7 @@ print(f"\n1. назва (точки виміру): змінилось {sum(пе�
 for к, n in пер.most_common(25):
     print(f"  {к}: {n} — {'; '.join(пр[к])}")
 # ґратка основ ЛАБ-точок: вузли L 5–95 крок 5, C 0–80 крок 4, h крок 5
-сітка = [cs.lab_з_lch(L, C, h) if hasattr(cs, "lab_з_lch") else П.lab_з_lch(L, C, h)
+сітка = [lab_з_lch(L, C, h)
          for L in range(5, 100, 5) for C in range(0, 84, 4) for h in range(0, 360, 5)]
 рс = collections.Counter(f"{Д.назва(x)[0]} → {П.назва(x)[0]}" for x in сітка if Д.назва(x)[0] != П.назва(x)[0])
 print(f"   сітка LCh ({len(сітка)} вузлів): змінилось {sum(рс.values())} — {рс.most_common(12)}")
@@ -98,7 +100,7 @@ rnd = random.Random(25)
 очі = ["#4a2f1f", "#6b4a2b", "#7fa6c8", "#3d6e9e", "#5f8a5a", "#7b8b6a", "#8a9aa8", "#2e2a28", "#6a7f9a", "#9b8a5a"]
 змін, приклади = collections.Counter(), []
 for і in range(300):
-    F = cs.features(cs.hx(rnd.choice(шк)), cs.hx(rnd.choice(вол)), cs.hx(rnd.choice(очі)))
+    F = features(hx(rnd.choice(шк)), hx(rnd.choice(вол)), hx(rnd.choice(очі)))
     а = json.dumps(Д.палітра_практична(F), ensure_ascii=False, sort_keys=True, default=str)
     б = json.dumps(П.палітра_практична(F), ensure_ascii=False, sort_keys=True, default=str)
     змін[а == б] += 1

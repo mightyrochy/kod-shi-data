@@ -2,7 +2,10 @@
 import copy, json, os, pathlib, sys
 К = pathlib.Path(__file__).resolve().parent.parent
 sys.path.insert(0, os.environ.get("ОЗНАКИ_КОД", str(К)))
-import bases, colorspace as cs, outfit, personal_palette as PP, міст_вхід as МВ
+import bases, outfit, personal_palette as PP, міст_вхід as МВ
+import колір_простір_надійність as cs
+import колір_простір_риси
+import колір_простір_перетворення
 from палітра_специфікація import специфікація
 
 def розійшлись(x, вг):
@@ -21,7 +24,7 @@ def main():
         for режим in ("uncontrolled", "protocolized", "spectro", "hex", "шум"):
             дж = режим if режим in cs.AXIS_RELIABILITY else "uncontrolled"
             вх = dict(база, шкіра=ж["skin"], волосся=ж["hair"], очі=ж["eyes"], source=дж)
-            F = МВ.features(вх)[0] if режим != "hex" else cs.features(*map(cs.hx, (ж["skin"][0], ж["hair"][0], ж["eyes"])))
+            F = МВ.features(вх)[0] if режим != "hex" else колір_простір_риси.features(*map(колір_простір_перетворення.hx, (ж["skin"][0], ж["hair"][0], ж["eyes"])))
             if режим == "шум": F["шкіра"]["se_L"] = 4.0
             к = outfit.контраст_особи(F, дж); н = cs.reliability(дж)
             _, ранг = bases.ранг(F, {"чорний": ("#111111", "чорний")}, ["чорний"], контраст=к, надійність=н)

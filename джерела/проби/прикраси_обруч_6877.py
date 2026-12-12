@@ -5,7 +5,8 @@
 (крок 30 кореня Річ-колір-межі). Запуск: python3 джерела/проби/прикраси_обруч_6877.py"""
 import os, sys
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
-import colorspace as cs, palettes as ПЛ, вердикт_моделі as ВМ
+import palettes as ПЛ, вердикт_моделі as ВМ
+import колір_простір_перетворення as cs
 lab = cs.hx("#2e8b57")
 for слот, тип in (("каблучка", "каблучка"), ("прикраси", "прикраса"), ("прикраси", None), ("прикраси", "обруч"),
                   ("прикраси", "заколка"), ("прикраси", "бант")):

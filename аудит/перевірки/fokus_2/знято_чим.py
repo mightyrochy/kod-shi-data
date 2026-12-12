@@ -2,7 +2,8 @@
 знахідки, які модель назвала в «done» (fixed) цього образу, за кодом заяви. Запуск із джерела/:
 python3 ../аудит/перевірки/fokus_2/знято_чим.py <тека з ж*_*>"""
 import json, gzip, glob, os, sys, collections as K
-sys.path.insert(0, "."); import colorspace as cs, palettes as P
+sys.path.insert(0, "."); import palettes as P
+import колір_простір_перетворення as cs
 хр = lambda i: bool(i.get("hex")) and i.get("color") not in ("golden", "silvery", "pearly") and P._хроматична(cs.hx(i["hex"]))
 кл = lambda s: s if isinstance(s, str) else next(iter(s))
 def дж(t):

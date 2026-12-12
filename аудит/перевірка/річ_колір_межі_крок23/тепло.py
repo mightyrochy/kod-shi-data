@@ -12,7 +12,9 @@ from pathlib import Path
 КОРІНЬ = Path(__file__).resolve().parents[3]
 ДЕРЕВО = Path(sys.argv[1]).resolve()
 sys.path.insert(0, str(ДЕРЕВО / "джерела"))
-import colorspace as КП, колір_відношення as ВІД, колір_річ as КР, колір_простір_риси as РИС, palettes as П  # noqa: E402
+import колір_відношення as ВІД, колір_річ as КР, колір_простір_риси as РИС, palettes as П
+import колір_тон as КП
+import колір_простір_перетворення  # noqa: E402
 import міст_основи as МО, палітра_температура as ПТ  # noqa: E402
 
 
@@ -33,7 +35,7 @@ def ч(x):
 вих = dict(точки=[], пари=[], жінки={}, версії={}, нейтралі={к: ч(в["нейтраль_дуга"]) for к, в in ПТ.ТЕМП_НЕЙТРАЛІ.items()})
 for i, р in enumerate(точки):
     lab = tuple(float(x) for x in р[1])
-    L, C, h = КП.lch(lab)
+    L, C, h = колір_простір_перетворення.lch(lab)
     п = РИС.підтон_риси(lab) if нова_сигн else РИС.підтон_риси(lab[1], lab[2], h)
     вих["точки"].append([р[0], ч(КП.тепло(h)), п])
     вих["пари"].append(ч(ВІД.сила(записи[i], записи[(i + 1) % len(точки)], "warm_cool", певність=False)))

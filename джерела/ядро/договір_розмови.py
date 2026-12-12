@@ -36,6 +36,7 @@ def _перелік(значення):
 _СЛОВА = {"type": "array", "items": {"type": "integer", "minimum": 1}, "minItems": 1,
           "description": "Numbers of her words this comes from (her numbered words in conversation)"}
 _БУЛЕВЕ = {"type": "boolean"}
+СХЕМУ_СТИЛІСТЦІ = "stylist_choice"
 # `about` речення → поле її Ситуації, яке воно описує.
 ПОЛЯ_ОПИСУ = {**{к: о["поле"] for к, о in ДАНІ["факти"].items()},
               "refusals": "відмови", "stages": "етапи", "wishes": "бажання", "named_items": "названі_речі"}
@@ -143,7 +144,15 @@ _З_КАРТКИ = {"type": "boolean", "const": True,
 
 
 def _факт(опис):
-    поля = {"value": _значення_факту(опис), "words": _СЛОВА, "derived": _БУЛЕВЕ}
+    значення = _значення_факту(опис)
+    if опис["поле"] == "схема":
+        значення["enum"].append(СХЕМУ_СТИЛІСТЦІ)
+        значення["description"] = (
+            "In her latest message, record the palette scheme she chooses, or "
+            f"{СХЕМУ_СТИЛІСТЦІ} if she explicitly leaves the scheme to the stylist. "
+            "Give her words and leave derived unset for delegation. Base and gamut have their own tool arguments."
+        )
+    поля = {"value": значення, "words": _СЛОВА, "derived": _БУЛЕВЕ}
     if опис["вид"] == "щабель":
         return _обʼєкт({**поля, "from_card": _З_КАРТКИ}, "value")
     return _обʼєкт(поля, "value", "words")
@@ -251,25 +260,26 @@ def _обрізати(шматок):
     return шматок[початок:кінець]
 
 
-def уривок(номери, слова, поле, лише_остання=False):
+def уривок(номери, слова, поле, лише_остання=False, *, дослівно=False):
     """Номери її слів → (уривок її словами, чи всі слова з її останньої репліки). Номер поза її репліками (чи поза
     останньою, коли `лише_остання`) — `Хибне` лише цього запису. Суцільний ряд слів однієї репліки — її текст від
     першого слова до останнього; розрив — « … »."""
     if not isinstance(номери, list) or not номери:
         raise Хибне(поле, "expected numbers of her words")
-    ряд = sorted(set(номери))
-    for н in ряд:
-        if not (isinstance(н, int) and 1 <= н <= len(слова.межі)):
+    for н in номери:
+        if not (type(н) is int and 1 <= н <= len(слова.межі)):
             raise Хибне(поле, f"word {н} is not one of her words; her words are 1 to {len(слова.межі)}")
         if лише_остання and слова.межі[н - 1][0] != слова.остання:
             перше = next(і for і, м in enumerate(слова.межі, 1) if м[0] == слова.остання)
             raise Хибне(поле, f"word {н} is not from her latest message; its words are {перше} to {len(слова.межі)}")
+    ряд = sorted(set(номери))
     шматки, почато = [], ряд[0]
     for попередній, н in zip(ряд, ряд[1:] + [None]):
         if н is not None and н == попередній + 1 and слова.межі[н - 1][0] == слова.межі[попередній - 1][0]:
             continue
         репліка, початок, _ = слова.межі[почато - 1]
-        шматки.append(_обрізати(слова.тексти[репліка][початок:слова.межі[попередній - 1][2]]))
+        текст = слова.тексти[репліка][початок:слова.межі[попередній - 1][2]]
+        шматки.append(текст if дослівно else _обрізати(текст))
         почато = н
     текст = " … ".join(ш for ш in шматки if ш)
     if not текст:

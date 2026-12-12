@@ -38,7 +38,7 @@ import збирач_промптів as _ЗП
 import спільні_вимоги as _ВИМ
 import внутрішня_мова as _ВМ
 import дріт_моделі as _ДМ
-import colorspace as _cs
+import колір_простір_перетворення as _cs
 import колір_річ as _КР
 import колір_тон as _КТ
 import palettes as _ПЛ

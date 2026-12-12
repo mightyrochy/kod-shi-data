@@ -19,7 +19,8 @@ SRC = ROOT / "джерела"
 sys.path.insert(0, str(SRC))
 os.chdir(SRC)
 import bridge as B
-import colorspace as CS
+import колір_простір_перетворення as CS
+import колір_простір_риси
 import колір_річ as KR
 import колір_нейтралі as KN
 import колір_світлота as KL
@@ -131,7 +132,7 @@ def main():
     compare("світлота: одна поверхня", lambda: KL.перевірка_value([dict(white, площа=0.7)]))
     compare("контраст: у межах", lambda: KL.біля_обличчя([dict(white, L=65, lab=(65, 0, 0))],
                 dict(доступно=True, L_шкіри=70, value_gap=5)))
-    features = CS.features(CS.hx("#cba58e"), CS.hx("#1735c7"), CS.hx("#597170"))
+    features = колір_простір_риси.features(CS.hx("#cba58e"), CS.hx("#1735c7"), CS.hx("#597170"))
     features["оправа"] = dict(C=60.0, h=100.0)
     compare("хрома: площі волосся й оправи немає", lambda: KC.бюджет_хроми([red, red2], features))
     compare("відлуння: немає площі", lambda: KC.відлуння([red, red2]))

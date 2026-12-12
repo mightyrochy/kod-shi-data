@@ -67,7 +67,7 @@ Gray міряв ЛЮДСЬКІ оцінки «coordinated / matching / similar»
 import внутрішня_мова as _ВМ
 import math
 import statistics
-import colorspace as cs
+import колір_простір_перетворення as cs
 import колір_тон as _КТ   # лічба кола — визначення в `колір_тон`
 from колір_простір_перетворення import lab_з_lch as _lab_з_lch   # LCh → Lab — визначення в модулі перетворення
 import колір_образу as _КОЛІР, реєстр_правил as _РЕЄСТР   # Н-02-01, сесія 4
@@ -269,7 +269,7 @@ def розклад_пари(lab1, lab2):
     dab = cs.lch((0.0, a2 - a1, b2 - b1))[1]
     тон = math.sqrt(max(0.0, dab * dab - dC * dC))
     # різниця тонів для тексту K-COMP-04 — на колі художника (2.14-А, п.18), не кутом OKLab
-    dh = _КТ.відстань_тонів(cs.у_коло_художника(cs.lch(lab2)[2]), cs.у_коло_художника(cs.lch(lab1)[2]))
+    dh = _КТ.відстань_тонів(_КТ.у_коло_художника(cs.lch(lab2)[2]), _КТ.у_коло_художника(cs.lch(lab1)[2]))
     return dict(d_ok=round(math.hypot(dL, dab), 4),
                 інтенсивність=round(math.hypot(dL, dC), 4),
                 тон=round(тон, 4),

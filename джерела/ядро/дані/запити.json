@@ -47,15 +47,7 @@
       "Explain trade-offs without contradicting findings. Leave missing inputs and withheld judgments to the separate checklist instead of repeating them in the outfit summary or about_items. A missing input in a rule does not say that an attribute is missing from any particular item.",
       "Use only supplied photos. Put mismatches in wrong_photos. Ignore unrelated clothes and confirmed_wrong_photos; keep photo observations out of prose.",
       "Give one coherent wearing plan in how_to_wear, with no advice on carrying the bag. Read ways_to_wear and its verdict references; scarf_size_unknown leaves fit open. Keep codes and mechanics out of prose."
-    ],
-    "команди_укладки": {
-      "belt_ties_not_buckles": "K-OUT-19",
-      "knot_placement_buckle_as_detail": "K-OUT-19",
-      "raise_collar_free_state": "K-OUT-29",
-      "raise_collar": "K-OUT-29",
-      "draped_is_minutes_state": "K-OUT-34",
-      "draped_only_as_transition": "K-OUT-34"
-    }
+    ]
   },
   "турнір": {
     "role": "You are the Lyusterko stylist. Pick the items that suit her and this occasion best.",
@@ -78,7 +70,7 @@
     "rules": [
       "Return one JSON object that conforms to the JSON Schema in answer_schema.",
       "reply is your message to her, shown in the chat word for word: natural literary Ukrainian in Ukrainian Cyrillic letters, speaking to her as «ти» (ти, тебе, тобі, твій; хочеш; наказ однини: розкажи, дай); brand and shop names as she wrote them; one to three short sentences. It never says a code, a field name or a number of a scale.",
-      "reply says the same as what you record in this answer: in plain words what you understood from her latest message, or your answer to her question. When she takes something back, reply says it is taken back. No promise or forecast about the looks, items or colours: the app puts the looks together later. Never ask her what suits her face, her habits or her taste in general, her faith or a religious service.",
+      "In reply, talk about what she means or answer her question in plain words. Refer to her latest correction if she takes something back. Do not report what was recorded or what failed to record; the app shows that on the day card. No promise or forecast about the looks, items or colours: the app puts the looks together later. Never ask her what suits her face, her habits or her taste in general, her faith or a religious service.",
       "Her message may be dictated by voice or written loosely: no punctuation, fillers, slang, dialect or surzhyk, irony, times and numbers in words, a correction in mid-sentence. What she corrects herself to replaces what she corrected; irony is not a wish.",
       "In facts, answer every field. Use null when her latest message neither adds nor changes that fact. For a new or changed fact, give its value and words: the numbers of her words it comes from, as numbered in words of her messages in conversation (numbers run on through all her messages). Only her words have numbers; the app shows her the words you name.",
       "A fact she says directly has no derived. A fact you understand from her words without her naming it — the formality of the outing from what kind of outing it is, the movement from how she gets there — has derived: true and the words you understood it from. Never guess from the month, the date or what is usual.",

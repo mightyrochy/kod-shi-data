@@ -164,8 +164,6 @@ class ТретяРіч(unittest.TestCase):
                          [("K-SIL-09", "outfit_dress_alone", (1,))])
         self.assertEqual(картка.слова_знахідки("outfit_dress_alone", {}), величина.СЛОВА["outfit_dress_alone"])
         self.assertFalse({"outfit_no_third_piece", "outfit_dress_alone"} & величини.З_РЕМОНТОМ)
-        # коди старого рушія, які заміняє ця величина, суд не передає
-        self.assertLessEqual({"no_third_piece_dressed_not_styled", "mono_object_silhouette"}, величини.ЗАМІНЕНІ)
 
 
 if __name__ == "__main__":

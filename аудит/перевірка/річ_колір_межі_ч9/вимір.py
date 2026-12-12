@@ -12,7 +12,9 @@ import gzip, json, math, os, sys
 os.chdir(os.path.join(ДЕРЕВО, "джерела"))
 sys.path.insert(0, os.path.join(ДЕРЕВО, "джерела"))
 import warnings; warnings.filterwarnings("ignore")
-import colorspace as cs, verify as V, palettes as PS, personal_palette as PP
+import verify as V, palettes as PS, personal_palette as PP
+import колір_простір_перетворення as cs
+import колір_простір_риси
 import палітра_гамут as ПГ, палітра_запити as ПЗ, палітра_схеми as ПС, палітра_специфікація as ПСП, помада as ПМ
 import міст_вхід as МВ
 
@@ -36,7 +38,7 @@ for i, (ім, d) in enumerate(ЖІНКИ):
     F = МВ.features(dict(d, шкіра=d["шкіра_точки"]))[0]
     шкіри.append((ім, F, F["шкіра"]["h"]))
     Fм = МВ.features(dict(d, шкіра=d["шкіра_точки"]))[0]
-    cs.додати_макіяж(Fм, {"губи": МАКІЯЖ[i], "повіки": МАКІЯЖ[(i + 4) % 9], "рум'яна": МАКІЯЖ[(i + 2) % 9]})
+    колір_простір_риси.додати_макіяж(Fм, {"губи": МАКІЯЖ[i], "повіки": МАКІЯЖ[(i + 4) % 9], "рум'яна": МАКІЯЖ[(i + 2) % 9]})
     шкіри.append((ім + "+макіяж", Fм, Fм["шкіра"]["h"]))
 
 # palettes.знак_проксі, палітра_запити.тиск_знахідка — тон речі × тон шкіри

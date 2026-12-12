@@ -155,6 +155,22 @@ class Розбір(unittest.TestCase):
         self.assertEqual(запис.розібрати(ВІДПОВІДЬ_ЧЕРЕВИКИ, "взуття")["слова"], {"code": {"nickname": "chelsea"}})
         self.assertNotIn("слова", запис.розібрати(json.dumps({"code": {"kind": "ankle_boots", "tread": "lug"}}), "взуття"))
 
+    def test_слова_висоти_підбора_в_коді(self):
+        """Число й межі зі слів кроку 6 читаються як вимір у сантиметрах."""
+        for слово, код in (
+            ("5", 5), ("0", 0), ("3.5", 3.5),
+            ("4–6", {НЕ_ПЕВНИЙ: [4, 6]}), ("uncertain: 4–6", {НЕ_ПЕВНИЙ: [4, 6]}),
+            ("uncertain: [0.5, 2]", {НЕ_ПЕВНИЙ: [0.5, 2]}),
+            ({"uncertain": [4, 6]}, {НЕ_ПЕВНИЙ: [4, 6]}),
+            ("uncertain", НЕВІДОМО), ("not applicable", НЕВІДОМО),
+            (-2, НЕВІДОМО), (True, НЕВІДОМО), ("6–4", НЕВІДОМО), ("4–4", НЕВІДОМО),
+            ("up to 4", НЕВІДОМО), ("4 cm or flat", НЕВІДОМО),
+        ):
+            with self.subTest(слово=слово):
+                р = запис.розібрати(json.dumps({"code": {"heel_cm": слово}}), "взуття")
+                self.assertEqual(р["код"]["heel_cm"], код)
+                self.assertEqual(bool(р.get("слова")), код == НЕВІДОМО)
+
     def test_слова_частини_комплекту_йдуть_у_слова_набору_за_номером(self):
         набір = json.dumps({"code": {"kind": "set", "parts": [{"kind": "jacket", "slot": "верхній_шар"},
                                                               {"kind": "trousers", "slot": "низ"}]}})
@@ -1685,9 +1701,9 @@ class ЇЇРічЗакриваєМісця(unittest.TestCase):
         self.assertEqual({р["ід"]: (р["межа"], р["причина"]) for р in з_нею.відкинуто},
                          {ід: ("її_річ", "her_item_in_slot") for ід in закриті})
         self.assertFalse({"верх", "сукня"} & set(з_нею.слоти))
-        self.assertFalse({н["слот"] for н in з_нею.нема_в_каталозі} & {"верх", "сукня"})
+        self.assertFalse({н["слот"] for н in з_нею.нестача} & {"верх", "сукня"})
         # Місце комплекту відкрите, але єдиний комплект каталогу без складу — нестача з її річчю за причину.
-        self.assertEqual([(н["є"], н["причина"]) for н in з_нею.нема_в_каталозі if н["слот"] == "комплект"],
+        self.assertEqual([(н["є"], н["причина"]) for н in з_нею.нестача if н["слот"] == "комплект"],
                          [(0, {"her_item_in_slot": 1})])
         self.assertEqual({слот: з_нею.слід[слот]["знято"] for слот in закриті.values()},
                          {слот: {"її_річ": 1} for слот in закриті.values()})
@@ -1759,3 +1775,41 @@ class ВидЗаписуВОписі(unittest.TestCase):
         self.assertEqual(запит._річ_для_опису(сукня({"kind": "dress"}))["type"], "dress")
         self.assertEqual(запит._річ_для_опису(сукня({"kind": {"uncertain": ["dress", "set"]}}))["type"], "suit")
         self.assertEqual(запит._річ_для_опису(сукня({"lining": "none"}))["type"], "suit")
+
+
+class ЧитанняПолівОкремо(unittest.TestCase):
+    """Перечитання виду речі каталогу (наряд #5787): відповідь — лише названі поля, означення — те саме, що в записі."""
+
+    def test_підказка_називає_лише_запрошені_поля_і_їхні_картки(self):
+        т = запис.підказка_полів(("kind",))
+        self.assertIn('{"code": {"kind": <value>}}', т)
+        self.assertIn("### kind", т)
+        self.assertNotIn("### dressiness", т)
+        self.assertNotIn("### heel_cm", т)
+        self.assertNotIn("Use the listed steps", т)
+
+    def test_означення_виду_каже_що_вид_це_товар_а_не_те_на_чому_він_на_фото(self):
+        о = запис.ВИЗНАЧЕННЯ["поля"]["kind"]["означення"]
+        self.assertIn("what the listing sells", о)
+        self.assertIn("is still that accessory", о)
+
+    def test_картки_брошки_і_заколки_для_волосся_знають_бант_на_шпильці_й_затиску(self):
+        межі = запис.ВИЗНАЧЕННЯ["поля"]["kind"]["значення"]["за_місцем"]
+        self.assertIn("bow on a pin is a brooch", межі["брошка"]["межі"]["brooch"])
+        self.assertIn("a hair bow on a barrette or clip is a hair_clip", межі["волосся"]["межі"]["hair_clip"])
+        self.assertIn("is not a headband", межі["головний_убір"]["межі"]["headband"])
+
+    def test_прочитати_поля_дає_лише_названі_поля(self):
+        бачили = {}
+
+        def модель(система, повідомлення, фото):
+            бачили["повідомлення"] = повідомлення
+            return json.dumps({"code": {"kind": "hair_clip", "colour": "unknown"}}, ensure_ascii=False)
+
+        знач, _ = запис.прочитати_поля(("kind",), "Бант на заколці", [b"x", b"y"], модель)
+        self.assertEqual(знач, {"kind": "hair_clip"})
+        self.assertIn("2 photo(s)", бачили["повідомлення"])
+
+    def test_частина_комплекту_читається_як_звичайна_річ(self):
+        п = запис.повідомлення_полів(("kind",), "Костюм", 3, None, ("jacket", 1, 2))
+        self.assertIn('Read only part 1 of 2, a "jacket"', п)
