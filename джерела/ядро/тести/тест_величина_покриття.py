@@ -1,5 +1,4 @@
 """Покриття на речах записаного прогону 06.12; дії форми й носіння дозволяють звірити межу."""
-import gzip
 import json
 import unittest
 from pathlib import Path
@@ -8,7 +7,6 @@ from ядро import запит, картка, під_день, пул, розб
 from ядро.поняття import Збій, Ситуація
 from ядро.тести.тест_н2 import _запис, _облік, _збір
 
-_КОРІНЬ = Path(__file__).resolve().parents[3]
 _КОД = "item_opens_vetoed_zone"
 _СУКНЯ = "ж-14416@wearme.ua"
 _ШАР = "ж53-01abb7c39deff1b37932@yulashop.com.ua"
@@ -25,10 +23,8 @@ class Покриття(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
         """Читає записи речей образів «Мороз без відкритого» й «Звичайний день, кеди»."""
-        with gzip.open(_КОРІНЬ / "каталог_записи_речей_v1.json.gz", "rt", encoding="utf-8") as файл:
-            каталог = json.load(файл)
-        cls.записи = {ід: каталог[ід] for ід in (_СУКНЯ, _ШАР, _ЧОБОТИ, _ЗАМІНА_СУКНІ,
-                       _ВЕРХ_ДО_ТАЛІЇ, _НИЗ_СЕРЕДНІЙ, _НИЗ_ВИСОКИЙ)}
+        шлях = Path(__file__).parent / "фікстури" / "покриття_0612.json"
+        cls.записи = json.loads(шлях.read_text(encoding="utf-8"))
 
     def рядок(self, ід):
         """Переносить запис і його місце у вхід пулу."""
