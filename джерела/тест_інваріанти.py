@@ -1275,7 +1275,9 @@ class Ядро_ЧасткаКрамниці(unittest.TestCase):
         from collections import Counter
         from pathlib import Path
 
-        from ядро.пул import ДОБІР
+        from ядро import записи_речей, пул
+        from ядро.поняття import Ситуація
+        from ядро.рисунок import виразний
         from ядро.тести import обвязка
 
         запис = json.loads(Path("фікстури/пул_крамниці_с3.json").read_text(encoding="utf-8"))
@@ -1290,9 +1292,9 @@ class Ядро_ЧасткаКрамниці(unittest.TestCase):
             """Лічить рядки запиту складання руки 1 за видом."""
             вихід = виклик("ядро", {"дія": "почати", "вхід": dict(вхід, ситуація=день, модель=модель)})
             з = next(з for з in вихід["запити"] if з["рука"] == 1)
-            пул = json.loads(з["модель"]["messages"][0]["content"])["pool"]
-            місце = пул["cols"].index("kind")
-            return Counter(рядок[місце] for рядок in пул["rows"])
+            таблиця = json.loads(з["модель"]["messages"][0]["content"])["pool"]
+            місце = таблиця["cols"].index("kind")
+            return Counter(рядок[місце] for рядок in таблиця["rows"])
 
         # У записі є сукні з контрастним рисунком. За «помітно» вікно ріже весь вид,
         # за звичайної мети перед зрізом діє спільна квота на помітні речі.
@@ -1308,7 +1310,22 @@ class Ядро_ЧасткаКрамниці(unittest.TestCase):
         self.assertEqual(повний, {"bracelet": 32, "dress": 158})
         тло = частки(тихо, {})
         звично = частки(запис["ситуація"], {})
-        self.assertEqual(звично, тло + Counter(dress=ДОБІР["сміливих"][1]))
+        записи = записи_речей.вкласти(каталог)
+        усі = пул.зібрати(Ситуація.з_json(помітно), 1, вхід["сід"], записи)
+        виразні = {р.ід for р in усі.записи.values() if виразний(р)}
+        self.assertEqual(усі.сміливих, len(виразні))
+        self.assertEqual(тло + Counter(dress=len(виразні)), повний)
+        for день, частка in ((тихо, тло), (запис["ситуація"], звично)):
+            добір = пул.зібрати(Ситуація.з_json(день), 1, вхід["сід"], записи)
+            лишились = {р["ід"] for р in добір.речі}
+            відсів = виразні - лишились
+            self.assertCountEqual([(р["ід"], р["причина"]) for р in добір.відкинуто],
+                                  [(ід, "bold_dose") for ід in відсів])
+            self.assertCountEqual([р["ід"] for р in добір.речі] + list(відсів), [р["ід"] for р in усі.речі])
+            self.assertEqual(добір.сміливих, len(виразні & лишились))
+            self.assertEqual(частка, тло + Counter(dress=добір.сміливих))
+            self.assertEqual(частка + Counter(dress=len(відсів)), повний)
+        self.assertLess(тло["dress"], звично["dress"])
         self.assertLess(звично["dress"], повний["dress"])
         # Межа — під повним запитом (15,5 тис. знаків, коли рядок несе лише колонки з фактом: наряд
         # Ядро-запит-складання-обсяг), щоб зріз був.
