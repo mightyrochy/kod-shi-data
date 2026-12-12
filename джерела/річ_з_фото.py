@@ -360,6 +360,7 @@ def _канон(о, фото_ід):
     """Один обʼєкт моделі → поля речі за словниками; незнайоме слово — None, не здогад."""
     ош = _БР.число_щабля(о.get("ошатність"))
     return dict(фото=фото_ід,
+                опис=о["опис"].strip() if isinstance(о.get("опис"), str) else None,
                 назва=(" ".join(str(о.get("назва") or "").split())[:80] or None),
                 слот=_слово(о.get("слот"), СЛОТИ_РЕЧІ),
                 вид=(str(о.get("вид")).strip() if str(о.get("вид") or "").strip() in _ВМ.ТАБЛИЦЯ["item_type"] else None),  # код виду
@@ -559,13 +560,17 @@ def фото_речей():
                                    "«" + _ЗП.ПІДПИС_КАДРУ_EN % "<id>" + ":»", треба=True),
                 # «Оціни мій образ»: вона може показати поруч річ, яку думає вдягти НАТОМІСТЬ (`оцінка_образу._в_образі`)
                 _ЗП.Поле("outfit", "true: the photos show one outfit she has put together herself",
-                         вихід=("items[].in_outfit",), вихід_без=("items[].owner",),
+                         вихід=("items[].in_outfit", "items[].color", "items[].fabric", "items[].cut",
+                                "items[].length", "items[].length_cm", "items[].pattern", "items[].formality"),
+                         вихід_без=("items[].owner", "items[].description"),
                          як="\"in_outfit\" is true for items worn together in the outfit; false for an item shown as "
                             "an alternative to one of them; \"unknown\" when the photo does not show which of them she "
                             "wears (two pairs side by side, nothing on her)"),
                 # Р-1: на фото її речі стоять і чужі — знімок крамниці на моделі, вбрання, у якому
                 # сфотографовано її спідницю. Свідком «річ її» для коду є саме `owner` (`чи_її`), тож модель має право
                 # сказати «не знаю, чия»; без її слів «mine» не читається зовсім (`речі_з_відповіді_фото`).
+                _ЗП.Поле("caption", "her label for the single item to add to her wardrobe",
+                         як="return only that item, or an empty list if it cannot be identified"),
                 _ЗП.Поле("her_items_in_words", "her own items as she described them in words",
                          як="an item on a photo that is one of those with status \"has\" has owner \"mine\"; any other "
                             "item on her photos — a shop photo on a model, the outfit she wore for the shot — is not "
@@ -577,7 +582,8 @@ def фото_речей():
             ),
             # Причини рядків — у шапці `оцінка_образу` (розділ 2, «ЧОМУ ЦІ РЯДКИ»): там вони виміряні.
             правила=(
-                ("List every garment, pair of shoes, bag, accessory and piece of jewelry visible on her photos: one "
+                ("Unless a caption selects one item, list every garment, pair of shoes, bag, accessory and piece of jewelry "
+                 "visible on her photos: one "
                  "object per item. A garment under an open jacket is its own item, and so is each pair of shoes."),
                 ("Each photo is a separate picture: \"photo\" is the id from the label right before the image where the "
                  "item itself is drawn. An item seen on several photos is listed once, with the photo where it is seen best."),
@@ -593,6 +599,9 @@ def фото_речей():
             вихід="PHOTO_ITEMS",
             скелет={"items": [{
                 "photo": "<photo id>",
+                "description": "<Describe this item in detail in English as seen across the photos. A stylist "
+                               "will choose from your words without seeing the images. Distinguish the item "
+                               "from its surroundings and say when something is uncertain.>",
                 "name": "<short English name, as a shop would call the item>",
                 "slot": "<code from codes.slot>",
                 "kind": "<code from codes.item_type: exact kind read from the item's shape, or null>",
@@ -618,7 +627,7 @@ def фото_речей():
     return ФОТО_РЕЧЕЙ
 
 
-def промпт_фото(фото, власні=None, помилка=None):
+def промпт_фото(фото, власні=None, помилка=None, підпис=None):
     """Промпт задачі «речі з фото» рядком JSON. `фото` — [{ід, ширина, висота}] у порядку
     зображень; `власні` — `own_items` внутрішньої мови цього ходу (перекладач шару);
     `помилка` — причина, з якої попередню відповідь не прочитано (повтор, один)."""
@@ -626,8 +635,9 @@ def промпт_фото(фото, власні=None, помилка=None):
     import збирач_промптів as _ЗП
     ф = [dict(id=str(х.get("ід")), width=х.get("ширина"), height=х.get("висота"))
          for х in (фото or []) if isinstance(х, dict) and х.get("ід")]
+    коди = коди_полів()
     дані = {"photos": ф, "her_items_in_words": [в for в in (власні or []) if isinstance(в, dict)],
-            "codes": коди_полів(), "format_error": помилка}
+            "codes": {к: коди[к] for к in ("slot", "owner", "item_type")}, "caption": підпис, "format_error": помилка}
     return _json.dumps(_ЗП.зібрати(фото_речей(), дані), ensure_ascii=False)
 
 
@@ -673,7 +683,11 @@ def речі_з_відповіді_фото(відповідь, фото, дос
         if not isinstance(о, dict):
             незнайомі.append("items[%d]: не обʼєкт" % н)
             continue
-        р = {"фото": о.get("photo"), "назва": о.get("name"), "ошатність": о.get("formality"),
+        # Старі відповіді мали коди замість опису. Новому описові коди дає окремий текстовий виклик.
+        if isinstance(о.get("description"), str) and о["description"].strip():
+            о = {к: о.get(к) for к in ("photo", "description", "name", "slot", "kind", "owner", "frame")}
+        р = {"фото": о.get("photo"), "назва": о.get("name"), "опис": о.get("description"),
+             "ошатність": о.get("formality"),
              "вид": о.get("kind"), "чия": ключ_поля("owner", о.get("owner")) or "невідомо",
              "довжина_см": о.get("length_cm")}
         if о.get("kind") is not None and str(о.get("kind")).strip() not in _ВМ.ТАБЛИЦЯ["item_type"] \
@@ -2082,6 +2096,8 @@ def запис_каталогу(річ):
              назва=(річ.get("назва") or None),
              власна=True, чия=(річ.get("чия") or ЧИЯ_ТИПОВО), фото_ід=річ.get("фото"),
              закріплена=bool(річ.get("закріплена")))
+    if isinstance(річ.get("мітки_речі"), dict):
+        з["мітки_речі"] = річ["мітки_речі"]
     if lab or _КР.межі_кольору(вим) is not None:
         з.update(lab=tuple(lab) if lab else None,
                  hex=(_КР.hex_кольору(вим) or cs.hex_з_lab(tuple(lab))) if lab else None,

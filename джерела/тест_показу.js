@@ -1088,6 +1088,18 @@ async function звіритиКодРечіДоФотоП(){
     тест("#5873: непідтверджені місця (низ, взуття) попри owner='mine' лишаються чия='невідомо'",
          заСлотом("верх")?.чия === "моя" && заСлотом("низ")?.чия === "невідомо" && заСлотом("взуття")?.чия === "невідомо",
          (кілька.речі_з_фото || []).map(р => ({ід: р.ід, слот: р.слот, чия: р.чия})));
+    const опис = 'The pale yellow shirt has long sleeves with button cuffs.';
+    відповідьФото = JSON.stringify({items: [{photo: "ф2", name: "Yellow shirt", slot: "top", kind: "shirt",
+      description: опис, owner: "mine"}]});
+    const запитиФактів = [];
+    w.__фактиФото = п => { запитиФактів.push(п); return JSON.stringify({code: {kind: 'shirt', sleeve_length: 'wrist'}}); };
+    w.eval('модельМовиП = async п => window.__фактиФото(п)');
+    const додано = await w.eval("речіЗФотоШаромП([{ід:'ф2', тип:'image/jpeg', дані:'AAAA', ширина:768, висота:1024}], {own_items: власніРечіЯдраП()}, {речі_з_фото: речіЗФотоСитуаціїП()})");
+    const нова = додано.речі_з_фото.find(р => р.ід === 'ф2');
+    тест("Її річ має запис з опису, а попереднє фото не перечитане",
+      нова?.мітки_речі?.опис === опис && нова.мітки_речі.код.sleeve_length === 'wrist'
+      && запитиФактів.length === 1 && запитиФактів[0].includes(опис)
+      && додано.речі_з_фото.some(р => р.ід === 'ф1'), додано);
     /* Збережена поведінка старих записів (що/матеріал без запис) та записів із кількома кодами */
     const старіЙНові = JSON.parse(w.eval(`(() => {
       const с = ситуаціяЯдраП();
@@ -1104,6 +1116,29 @@ async function звіритиКодРечіДоФотоП(){
          && JSON.stringify(старіЙНові[1].item_type) === '["pumps","loafers"]'
          && JSON.stringify(старіЙНові[1].fabric) === '["leather","suede"]',
          старіЙНові);
+    const ключ = "дзеркало:речі:1:" + w.MirrorRoom.activeProfile();
+    const своєФото = "data:image/jpeg;base64,AAAA";
+    await w.писатиКв(ключ, {version: 1, closet: [{id: "own-1", name: "Моя блуза", image: своєФото,
+      slot: "top", hue: "лимонний"}], outfit: {sets: [[], []]}, saved: [], compare: {}});
+    w.Image = class { naturalWidth = 400; naturalHeight = 600; async decode(){} };
+    const дія = ім => d.querySelector('[data-ux="' + ім + '"]');
+    w.MirrorRoom.route("бібліотека");
+    дія("closet").click();
+    await чекатиНа(() => дія("rack-item"), "показати її збережену річ");
+    дія("rack-item").click();
+    await чекатиНа(() => дія("rack-describe"), "окрема згода на опис фото");
+    відповідьФото = JSON.stringify({items: [{photo: "ф1", name: "Shirt", kind: "shirt", slot: "top", description: опис}]});
+    const до = промптиФото.length;
+    for (let крок = 1; крок <= 2; крок++){
+      const кнопка = дія("rack-describe");
+      кнопка.click();
+      await чекатиНа(() => дія("rack-describe") && дія("rack-describe") !== кнопка, "зберегти запис гардеробу");
+    }
+    const [своя] = (await w.читатиКв(ключ)).closet;
+    тест("Гардероб зберігає запис і ручні дані, оновлення за описом не надсилає фото вдруге",
+         промптиФото.length === до + 1 && промптиФото[до].caption === своя.name && запитиФактів.length === 3
+         && своя.мітки_речі?.опис === опис && своя.мітки_речі.код.sleeve_length === "wrist"
+         && своя.image === своєФото && своя.hue === "лимонний" && своя.id === "own-1", своя);
     тест("без винятків", помилки.length === 0, помилки);
   } finally { міст.закрити(); дом.window.close(); }
 }

@@ -768,7 +768,8 @@ _пф = json.loads(_РФ1.промпт_фото(_ф))
 звірка("речі з фото: своя задача англійською, коди полів — у «codes», схема — останньою, без мітки «answer» у «task» "
        "(Е2-межі п.4: від мітки модель загортала відповідь)",
        "answer" not in _пф["task"] and list(_пф)[-1] == "answer_schema" and "items" in _пф["answer_schema"]
-       and not _кир(_пф) and set(_пф["codes"]) >= {"slot", "color", "owner"}
+       and not _кир(_пф) and set(_пф["codes"]) == {"slot", "item_type", "owner"}
+       and "description" in _пф["answer_schema"]["items"][0]
        and "format_error" not in _пф, str(list(_пф)))
 _вф = _РФ1.речі_з_відповіді_фото(json.dumps({"items": [
     {"photo": "ф1", "name": "skirt", "slot": "bottom", "color": "khaki", "fabric": "faux_leather", "cut": "a-line",
@@ -782,9 +783,10 @@ _р1, _р2 = _вф["речі_з_фото"]
        and _р2["ід"] == "ф1·2" and _р2["колір"] is None and _р2["чия"] == "невідомо"
        and _вф["незнайомі"] == ["items[1].color: код «mocha» поза переліком"] and _вф["причина"] is None, str(_вф)[:300])
 # Ошатність речі стилістка ставить кодом щабля, число шкали — код; число від неї не читається
-звірка("речі з фото: ошатність кодом щабля → число шкали кодом; у промпті нема шкали 1–10, коди — у «codes»",
+звірка("речі з фото: читає щабель старої відповіді, у новому запиті до зору оцінки немає",
        _р1["ошатність"] == 5 and "1–10" not in json.dumps(_пф, ensure_ascii=False)
-       and _пф["codes"].get("formality") == list(_БР.ЧИСЛО_ЩАБЛЯ)
+       and "formality" not in _пф["answer_schema"]["items"][0]
+       and _РФ1.коди_полів().get("formality") == list(_БР.ЧИСЛО_ЩАБЛЯ)
        and _РФ1.речі_з_відповіді_фото(json.dumps({"items": [{"photo": "ф1", "slot": "top", "formality": 6}]}),
                                       _ф)["речі_з_фото"][0].get("ошатність") is None, str(_р1.get("ошатність")))
 # «mine» без її речей словами в промпті — не свідок; кадр із трьох речей нічого не закріплює
