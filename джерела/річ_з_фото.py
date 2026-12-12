@@ -560,9 +560,8 @@ def фото_речей():
                                    "«" + _ЗП.ПІДПИС_КАДРУ_EN % "<id>" + ":»", треба=True),
                 # «Оціни мій образ»: вона може показати поруч річ, яку думає вдягти НАТОМІСТЬ (`оцінка_образу._в_образі`)
                 _ЗП.Поле("outfit", "true: the photos show one outfit she has put together herself",
-                         вихід=("items[].in_outfit", "items[].color", "items[].fabric", "items[].cut",
-                                "items[].length", "items[].length_cm", "items[].pattern", "items[].formality"),
-                         вихід_без=("items[].owner", "items[].description"),
+                         вихід=("items[].in_outfit",),
+                         вихід_без=("items[].owner",),
                          як="\"in_outfit\" is true for items worn together in the outfit; false for an item shown as "
                             "an alternative to one of them; \"unknown\" when the photo does not show which of them she "
                             "wears (two pairs side by side, nothing on her)"),
@@ -605,14 +604,6 @@ def фото_речей():
                 "name": "<short English name, as a shop would call the item>",
                 "slot": "<code from codes.slot>",
                 "kind": "<code from codes.item_type: exact kind read from the item's shape, or null>",
-                "color": "<code from codes.color: the main color of the item itself>",
-                "fabric": "<code from codes.fabric when the texture is visible, else null>",
-                "cut": "<code from codes.cut or null>",
-                "length": "<code from codes.length or null>",
-                # довжина виробу з картки крамниці на фото (наряд Функція-купити-річ): край на її зрості рахує код
-                "length_cm": "<the item's length in cm when the shop card or text on the photo states it, else null>",
-                "pattern": "<code from codes.pattern>",
-                "formality": "<code from codes.formality: the occasion step the item suits — " + _БР.ЩАБЛІ_EN + ">",
                 "in_outfit": "<true | false | unknown>",
                 "owner": "<code from codes.owner>",
                 "frame": {"left": "<0–1000>", "top": "<0–1000>", "right": "<0–1000>", "bottom": "<0–1000>"},
