@@ -327,6 +327,22 @@ def _колір_запису(код, запис):
     return Факт()
 
 
+def _mark_conflicts(facts, alternatives):
+    """Only mutually exclusive codes for the same item can turn a settled fact into two candidates."""
+    from .запис import ПОЛЯ as fields
+
+    if not isinstance(alternatives, dict):
+        return
+    for name, other in alternatives.items():
+        fact = facts.get(name)
+        if not fact or not isinstance(other, str) or not isinstance(fact.значення, str) or fact.значення == other:
+            continue
+        groups = fields[name]["значення"].get("exclusive", ())
+        if any(fact.значення in group and other in group for group in groups):
+            facts[name] = Факт(НЕ_ПЕВНИЙ, "код", з_чого=(f"code.{name}", f"shop_says.{name}"),
+                               межі=(fact.значення, other))
+
+
 def _назва_картки(запис):
     """Бере назву крамниці й залишає складений підпис запасним."""
     крамниці = запис.get("назва_крамниці")
@@ -372,6 +388,7 @@ def читати(запис):
         збої.append(_заява("мітки_речі", новий, "очікувано об’єкт запису"))
     elif isinstance(новий, dict) and "код" in новий:
         код, опис = _запис(новий, слот, збої)
+        _mark_conflicts(код, новий.get("крамниця_каже"))
         try:
             поля["колір"] = _колір_запису(код, запис)
         except (ValueError, TypeError, KeyError, IndexError, AttributeError) as помилка:
