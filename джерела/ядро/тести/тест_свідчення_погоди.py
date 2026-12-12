@@ -62,3 +62,27 @@ class Погода(unittest.TestCase):
         self.assertIn("shop_weather", тіло["pool_keys"])
         self.assertEqual(поля["description"], "Long black wool coat.")
         self.assertNotIn("~Утеплювач", str(рядок))
+
+
+class МіркиТекстуКартки(unittest.TestCase):
+    """ж-00004@vmma.com.ua: крамниця текстом картки дає довжину 120 см від плеча для S, параметрів мірок у фіді нема."""
+
+    def test_стилістка_бачить_мірки_тексту_картки(self):
+        код = {"kind": "dress", "shop_measurements": [
+            {"what": "garment_length", "value": 120, "size": "S", "from": "shoulder", "to": "hem",
+             "method": "невідомо", "tolerance": "невідомо", "to_value": "невідомо"},
+            {"what": "model_height", "value": 178, "size": "невідомо"},
+            {"what": "chest", "value": "невідомо"}, {"what": "невідомо", "value": 40}, {"value": 30},
+            {"what": "sleeve_length", "value": 63, "size": "XS"}, {"what": "sleeve_length", "value": 63.5, "size": "M"},
+            {"what": "sleeve_length", "value": 64, "size": "XL"}]}
+        сукня = {"місце": "сукня", "код": код, "опис": "Long black dress.", "крамниця": ["shop_measurements"]}
+        товар, = записи_речей.вкласти([{"id": "1", "слот": "сукня", "фото_ід": "1"}], {"1": сукня})
+        рядок = запит._рядок(1, річ.читати(json.loads(json.dumps(товар))), {"за": None})
+        self.assertEqual(рядок["shop_measurements"], {"described": [
+            ["garment_length", 120, None, "S", "shoulder", "hem"], ["sleeve_length", "63–64", None, "XS–XL"]]})
+        колонки = запит._колонки_з_фактом(запит._КОЛОНКИ, [рядок])
+        self.assertIn("described", запит._ключі_пулу(колонки)["shop_measurements"])
+        без = {"місце": "сукня", "код": {"kind": "dress"}, "опис": "Long black dress."}
+        товар, = записи_речей.вкласти([{"id": "2", "слот": "сукня", "фото_ід": "2"}], {"2": без})
+        self.assertEqual(запит._рядок(1, річ.читати(json.loads(json.dumps(товар))), {"за": None})["shop_measurements"],
+                         "unknown")
