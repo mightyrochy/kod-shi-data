@@ -5588,7 +5588,7 @@
          },
          {
           "const": "heel_cost_on_surface",
-          "description": "the heel of this pair is a noticeable cost for the feet on this surface (values: surface — surface code)"
+          "description": "relate the heel of this pair to her named surface and any supplied movement or walk duration. heel_cm is the shop's figure; heel_cm_estimate or heel_cm_range with heel_source photo is approximate. Leave comfort and the choice to her"
          },
          {
           "const": "heel_cost_long_walk",
@@ -5596,11 +5596,11 @@
          },
          {
           "const": "heel_cost_long_day",
-          "description": "the heel of this pair is a noticeable cost for the feet over a long day on her feet"
+          "description": "relate the heel of this pair to the activity named in movement. Use heel_cm as the shop's figure and any height with heel_source photo only as an estimate. Leave comfort and the choice to her"
          },
          {
           "const": "heel_cost_on_walk",
-          "description": "the heel of this pair is a noticeable cost for the feet on her way on foot (values: walk_min — minutes she walks on foot, heel_cm — heel height in cm)"
+          "description": "relate the heel of this pair to her walk, using walk_min if given. Use heel_cm as the shop's figure and any height with heel_source photo only as an estimate. Leave comfort and the choice to her"
          },
          {
           "const": "not_a_ban_her_choice",
@@ -6820,7 +6820,7 @@
          },
          {
           "const": "heel_height_unknown_wear_cost",
-          "description": "the pair has a heel, but the card does not say its height, so the code does not count the wearing cost for the feet (values: item — the item: item_id, kind and colour codes; item_id)"
+          "description": "the item record gives no reliable heel height for a height-specific explanation (values: item — the item's item_id, kind and colour codes; item_id)"
          },
          {
           "const": "heel_named_comfort_ceiling",

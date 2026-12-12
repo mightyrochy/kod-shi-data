@@ -1091,14 +1091,16 @@ def _опис_keep_by():
                                    "jewellery she wants; once she says \"silver\" or \"gold\", it appears",
     "her_own_choice_kept_as_is": "what she named herself stayed in the selection as it is",
     # ── КАРТКА ОБРАЗУ: ЦІНА НОСІННЯ ЗА ЦЕЙ ВИХІД ─────────────────
-    "heel_cost_on_surface": "the heel of this pair is a noticeable cost for the feet on this surface (values: "
-                            "surface — surface code)",
+    "heel_cost_on_surface": "relate the heel of this pair to her named surface and any supplied movement or walk "
+                            "duration. heel_cm is the shop's figure; heel_cm_estimate or heel_cm_range with "
+                            "heel_source photo is approximate. Leave comfort and the choice to her",
     "heel_cost_long_walk": "the heel of this pair is a noticeable cost for the feet on a long walk",
-    "heel_cost_long_day": "the heel of this pair is a noticeable cost for the feet over a long day on her "
-                          "feet",
-    # дорога пішки — та сама змінна тривалості, що в K-END-01 (тема-10, K-WEA-07): ціна за її хід пішки
-    "heel_cost_on_walk": "the heel of this pair is a noticeable cost for the feet on her way on foot (values: "
-                         "walk_min — minutes she walks on foot, heel_cm — heel height in cm)",
+    "heel_cost_long_day": "relate the heel of this pair to the activity named in movement. Use heel_cm as the "
+                          "shop's figure and any height with heel_source photo only as an estimate. Leave "
+                          "comfort and the choice to her",
+    "heel_cost_on_walk": "relate the heel of this pair to her walk, using walk_min if given. Use heel_cm as the "
+                         "shop's figure and any height with heel_source photo only as an estimate. Leave "
+                         "comfort and the choice to her",
     "not_a_ban_her_choice": "this is not a ban: the choice is hers",
     "flat_pair_removes_cost": "a low-heeled pair removes this cost",
     "swap_pair_example": "such a pair, for example: she can take it along and change shoes when she wants",
@@ -1865,8 +1867,8 @@ def _опис_keep_by():
                                  "whether it is dark and quiet enough for mourning (values: item — the item: item_id, kind and colour codes, or slot code; colour — colour word)",
     "heel_height_unknown_comfort_ceiling": "the pair has a heel, but the card does not say its height, so the code "
                                            "did not check it against the limit for a comfortable outing (values: item — the item: item_id, kind and colour codes; item_id)",
-    "heel_height_unknown_wear_cost": "the pair has a heel, but the card does not say its height, so the code does not "
-                                     "count the wearing cost for the feet (values: item — the item: item_id, kind and colour codes; item_id)",
+    "heel_height_unknown_wear_cost": "the item record gives no reliable heel height for a height-specific explanation "
+                                     "(values: item — the item's item_id, kind and colour codes; item_id)",
     # каблук без числа, але зі словом крамниці (вид, клас, смуга фільтра): суд називає слово, а не «висота невідома»
     # (Річ-запис-речі п.7; меж класу в см база знань не має — слово порога не доводить)
     "heel_named_comfort_ceiling": "the shop names the pair's heel in words, not in cm, so the code did not check it "
