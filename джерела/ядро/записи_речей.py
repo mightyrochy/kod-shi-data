@@ -88,12 +88,12 @@ def _підстави_крамниці(запис_речі):
         if поле == "water_resistance":
             цитата = доказ.get("цитата")
             if isinstance(цитата, str) and цитата and not цитата.isspace():
-                підстави[поле] = ["цитата"]
+                підстави[поле] = ["quote"]
             continue
         параметри = доказ.get("параметри")
         if isinstance(параметри, list) and параметри and all(
                 isinstance(п, list) and len(п) == 3 and type(п[0]) is int and п[0] >= 0 for п in параметри):
-            підстави[поле] = [f"параметри[{п[0]}]" for п in параметри]
+            підстави[поле] = [f"parameters[{п[0]}]" for п in параметри]
     return підстави
 
 
