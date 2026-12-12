@@ -3856,6 +3856,8 @@ if _спільні:
                             "area she wants to give less emphasis",
     "hem_near_widest_point_of_goal_zone": "the possible positions of the hem include the widest point of the "
                                          "area she wants to give less emphasis",
+    "outfit_visible_hems_aligned": "both hems are visible and their stated lengths match from the same reference "
+                                    "point. This is a neutral observation",
     "outfit_visible_hem_at_widest_point": "the visible hem of this top or upper part of the set crosses the widest "
                                           "line of a zone she wants to give less emphasis (values: zones — her goal "
                                           "zone codes)",
