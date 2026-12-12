@@ -173,14 +173,25 @@ def _значення(річ, поле):
     return факт.значення if факт is not None and факт.значення not in (НЕВІДОМО, НЕ_ПЕВНИЙ) else None
 
 
+def захист_від_води(річ):
+    """Лише пряме свідчення крамниці. Прогноз моделі про матеріал не визначає захисту."""
+    факт = річ.код.get("water_resistance")
+    if факт is not None and факт.джерело == "крамниця":
+        if факт.значення in ЗАХИСТ_ВІД_ВОЛОГИ:
+            return True
+        if факт.значення == "not_protected":
+            return False
+    return None
+
+
 def волога_взуття(річ, опади):
     """Чому взуття не тримає мокрої чи солоної дороги дня за своїм записом (код причини), або None."""
     if річ.слот != "взуття" or опади not in МОКРІ_ОПАДИ_ВЗУТТЯ:
         return None
-    захист = _значення(річ, "water_resistance")
-    if захист == "not_protected":
+    захист = захист_від_води(річ)
+    if захист is False:
         return "shoes_not_protected"
-    if _значення(річ, "surface") == "short_pile" and захист not in ЗАХИСТ_ВІД_ВОЛОГИ:
+    if _значення(річ, "surface") == "short_pile" and захист is not True:
         return "shoes_pile_wet"
     return None
 

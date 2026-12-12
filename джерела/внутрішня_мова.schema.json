@@ -7760,19 +7760,11 @@
          },
          {
           "const": "no_rain_layer_on_rainy_day",
-          "description": "the day is rainy, and no outer layer of the look keeps the rain off — a trench, a raincoat, a parka, a puffer or a coat; an umbrella is not counted as a layer (values: precipitation — the precipitation code, outer_moisture — none when there is no outer layer, no when its type keeps off neither rain nor cold: a jacket, a bomber, a vest, a cardigan or a poncho)"
-         },
-         {
-          "const": "possible_rain_layer_to_carry",
-          "description": "rain is only possible, and no outer layer of the look keeps it off — carry a rain layer in case it starts (values: precipitation — the precipitation code)"
+          "description": "the day has wet precipitation, and the shop explicitly says that each outer layer in the outfit lacks protection from precipitation (values: precipitation — the precipitation code, outer_moisture — no)"
          },
          {
           "const": "possible_rain_no_rain_layer",
           "description": "rain is only possible, and no outer layer of the look keeps it off (values: precipitation — the precipitation code)"
-         },
-         {
-          "const": "rain_outer_layer_over_look",
-          "description": "an outer layer that keeps off rain — a trench, a raincoat or a parka — over this look, or keep the look only when a known property of its items holds this day, and name that property"
          },
          {
           "const": "smooth_protected_leather_or_rubber_or_treat",
