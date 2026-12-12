@@ -147,5 +147,5 @@ class ПовторМеталуВШтатномуСуді(TestCase):
             пояснення_блиску.append(блиск.значення["ремонт"])
         до, після = пояснення_блиску
         self.assertIsInstance(до, str)
-        self.assertIn("немає перевіреної зміни", до)
+        self.assertEqual(до, "not_a_ban_her_choice")
         self.assertEqual(після, до)
