@@ -9,12 +9,17 @@ from pathlib import Path
 ТУТ = Path(__file__).resolve().parent
 КОРІНЬ = ТУТ.parents[3]
 sys.path.insert(0, str(КОРІНЬ / "джерела"))
+import ознаки  # noqa: E402
+import оцінка  # noqa: E402
+import вода  # noqa: E402
+import параметри  # noqa: E402
+import стопа  # noqa: E402
+import підошва  # noqa: E402
 from ядро import запис, відтінки, читач  # noqa: E402
 from ядро.поняття import НЕВІДОМО  # noqa: E402
 
 УТОЧНЕННЯ = json.loads((ТУТ / "уточнення.json").read_text())
 НАЗВИ = json.loads((ТУТ / "відтінки.json").read_text())
-ОЦІНКИ = json.loads(gzip.decompress((ТУТ / "оцінки.json.gz").read_bytes()))
 ВИНЯТКИ = json.loads((ТУТ / "описи.json").read_text())
 
 
@@ -77,38 +82,62 @@ def відповіді(рядок):
     return таблиця, вид
 
 
-def частини(код, вид, оцінки, правки):
+def частини(код, вид, правки):
     склад = код.get("parts")
     if not isinstance(склад, list) and код.get("kind") == "set":
         склад = вид.get("parts")
     if not isinstance(склад, list):
         return код.get("parts", "unknown")
     вихід = []
-    for ч in склад:
+    поправки = {п["номер"]: п for п in правки.get("поправки_частин", [])}
+    for н, ч in enumerate(склад):
+        зміна = поправки.get(н, {})
+        if зміна.get("дублікат"):
+            continue
         ч = dict(ч) if isinstance(ч, dict) else {"kind": ч}
         ч = {п: в for п, в in ч.items() if п not in запис.ВИВЕДЕНІ or п == "slot"}
+        if "kind" in зміна:
+            ч["kind"] = зміна["kind"]
         види = запис.місця_виду(ч["kind"]) if isinstance(ч.get("kind"), str) else ()
         if len(види) == 1:
             ч["slot"] = види[0]
-        ключ = (ч.get("kind"), ч.get("slot"))
-        збіг = [к for к in оцінки.get("частини", []) if (к["kind"], к["slot"]) == ключ]
-        if len(збіг) == 1 and sum(isinstance(п, dict) and п.get("kind") == ч.get("kind") for п in склад) <= 1:
-            ч.update(збіг[0])
+        for п in (*запис.ОЦІНКИ, "dressiness_basis"):
+            ч.pop(п, None)
         if "colour" in ч:
             ч["colour"] = палітра(ч["colour"], правки)
         вихід.append(ч)
     return вихід
 
 
+def джерела_частин(рядок, код, правки):
+    """Зіставляє окремі відповіді про складники. Слова про цілий комплект не успадковуються."""
+    склад = код.get("parts")
+    описи = рядок["запис"].get("частини_запису")
+    if not описи or not isinstance(склад, list):
+        return
+    сирі = рядок["сирі_відповіді"][-len(описи):]
+    дублікати = {п["номер"] for п in правки.get("поправки_частин", []) if п.get("дублікат")}
+    сирі = [т for н, т in enumerate(сирі) if н not in дублікати]
+    if len(сирі) != len(склад):
+        raise ValueError(f'Різний склад комплекту {рядок["ід"]}')
+    вихід = []
+    for сире, ч in zip(сирі, склад):
+        запис_частини = запис.розібрати(сире, ч["slot"])
+        поля = [п for п in запис_частини["крамниця"] if п != "kind"
+                and ч.get(п) not in (НЕВІДОМО, None, [], "none")
+                and ч[п] == запис_частини["код"].get(п)]
+        вихід.append({"kind": ч["kind"], "крамниця": поля})
+    return вихід
+
+
 def скласти(ід, рядок):
     з = рядок["запис"]
     правки = УТОЧНЕННЯ.get(ід, {})
-    оцінки = ОЦІНКИ[ід]
     дані, вид = відповіді(рядок)
     код = дані["code"]
     # Беремо сказане моделлю до втручання словника фраз. Він, зокрема, переносив рукави сусідньої речі.
     код["kind"] = з["код"].get("kind", НЕВІДОМО)
-    код["parts"] = частини(з["код"], вид, оцінки, правки)
+    код["parts"] = частини(з["код"], вид, правки)
     дані["from_shop"] = джерела = list(з["крамниця"])
     крамниця = дані.get("shop_says") or {}
     for поле in ("heel_cm", "lining"):
@@ -124,7 +153,6 @@ def скласти(ід, рядок):
     код["colour"] = палітра(сирий, правки)
     for поле in (*запис.ОЦІНКИ, "dressiness_basis"):
         код.pop(поле, None)
-    код.update(оцінки["річ"])
     первинні = {п: код.get(п) for п in правки if п in запис.ПОЛЯ}
     код.update({п: в for п, в in правки.items() if п in запис.ПОЛЯ})
     for поле, додати in правки.get("з_крамниці", {}).items():
@@ -140,7 +168,8 @@ def скласти(ід, рядок):
     if ід in БЕЗ_ПОКАЗУ:
         р["без_показу"] = БЕЗ_ПОКАЗУ[ід]
     р["картка"] = рядок["картка"]
-    р["оцінено"] = оцінки["джерело"]
+    if перелік := джерела_частин(рядок, р["код"], правки):
+        р["джерела_частин"] = перелік
     if "місце" in правки:
         первинні["місце"] = з["місце"]
     if первинні:
@@ -153,7 +182,9 @@ def скласти(ід, рядок):
     return р
 
 
-def зібрати(описи, факти, вихід):
+def зібрати(описи, факти, вихід, *, без_оцінок=False):
+    оцінки = {} if без_оцінок else json.loads(gzip.decompress((ТУТ / "оцінки.json.gz").read_bytes()))
+    картки = параметри.індекс(КОРІНЬ / "каталог_записи_v1.jsonl.gz", вода.ЗАЯВИ)
     перші = {}
     for ід, р in рядки(описи, історія=True):
         перші.setdefault(ід, set()).add((р["картка"], р["статус"], р.get("запис", {}).get("опис")))
@@ -168,6 +199,13 @@ def зібрати(описи, факти, вихід):
                 кількість[в["статус"]] += 1
                 continue
             р = скласти(ід, в)
+            параметри.доповнити(р, картки[ід])
+            стопа.доповнити(ід, р)
+            підошва.доповнити(р)
+            вода.звірити(ід, р)
+            ознаки.деталі(р)
+            if not без_оцінок:
+                оцінка.вкласти(р, оцінки.pop(ід))
             кількість["записів"] += 1
             збої.update(з.split(":")[0] for з in р["збої"])
             for п in ("kind", "colour", "sleeve_length", "length", "heel_cm", "dressiness", "fiber", "material"):
@@ -175,10 +213,15 @@ def зібрати(описи, факти, вихід):
                 if знач not in (None, НЕВІДОМО) and not помилка:
                     кількість[п] += 1
             файл.write((json.dumps([ід, р], ensure_ascii=False, separators=(",", ":")) + "\n").encode())
-    if перші or кількість["записів"] != len(ОЦІНКИ):
+    if перші or оцінки:
         raise ValueError("Не всі ID зведено")
     print(кількість, збої.most_common(12), hashlib.sha256(вихід.read_bytes()).hexdigest())
 
 
 if __name__ == "__main__":
-    зібрати(*map(Path, sys.argv[1:]))
+    import argparse
+    парсер = argparse.ArgumentParser(description=__doc__)
+    for назва in ("описи", "факти", "вихід"):
+        парсер.add_argument(назва, type=Path)
+    парсер.add_argument("--без-оцінок", action="store_true", help="вхід для партії.py підготувати")
+    зібрати(**vars(парсер.parse_args()))
