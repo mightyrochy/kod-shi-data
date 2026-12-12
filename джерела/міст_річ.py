@@ -54,15 +54,17 @@ def річ_з_фото(вхід):
             опис = d.get("опис_речі")
             if not isinstance(опис, str) or not опис.strip():
                 return _json.dumps({"помилка": "нема опису речі"})
-            місце = d.get("місце_речі")
-            if місце not in запис.МІСЦЯ:
+            from ядро.item_record import SLOT_CODES, encode, internal_slot
+            місце = internal_slot(d.get("місце_речі"))
+            if not isinstance(місце, str) or місце not in запис.МІСЦЯ:
                 місце = None
             if "відповідь_моделі" not in d:
-                return _json.dumps({"промпт": запис.підказка_фактів(опис, місце)}, ensure_ascii=False)
-            мітки = запис.з_опису(опис, d["відповідь_моделі"], місце)
+                return _json.dumps({"промпт": запис.підказка_фактів(опис, місце),
+                                    "slot": SLOT_CODES.get(місце, "unknown")}, ensure_ascii=False)
+            record = encode(запис.з_опису(опис, d["відповідь_моделі"], місце))
             if місце is not None:
-                мітки["джерело_місця"] = "фото"
-            return _json.dumps({"мітки_речі": мітки}, ensure_ascii=False)
+                record["slot_source"] = "photo"
+            return _json.dumps({"мітки_речі": record}, ensure_ascii=False)
         if d["опис_фото"] == "промпт":
             return _json.dumps(dict(промпт=_РФ.промпт_фото(d.get("фото"), d.get("власні"), d.get("помилка_формату"),
                                                            d.get("підпис_речі")),
