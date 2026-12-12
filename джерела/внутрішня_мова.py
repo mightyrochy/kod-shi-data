@@ -1093,14 +1093,15 @@ def _опис_keep_by():
     # ── КАРТКА ОБРАЗУ: ЦІНА НОСІННЯ ЗА ЦЕЙ ВИХІД ─────────────────
     "heel_cost_on_surface": "relate the heel of this pair to her named surface and any supplied movement or walk "
                             "duration. heel_cm is the shop's figure; heel_cm_estimate or heel_cm_range with "
-                            "heel_source photo is approximate. Leave comfort and the choice to her",
+                            "heel_source photo is approximate. If heel_size is given, the shop measured that "
+                            "shoe size only. Leave comfort and the choice to her",
     "heel_cost_long_walk": "the heel of this pair is a noticeable cost for the feet on a long walk",
     "heel_cost_long_day": "relate the heel of this pair to the activity named in movement. Use heel_cm as the "
-                          "shop's figure and any height with heel_source photo only as an estimate. Leave "
-                          "comfort and the choice to her",
+                          "shop's figure and any height with heel_source photo only as an estimate. If heel_size "
+                          "is given, the shop measured that shoe size only. Leave comfort and the choice to her",
     "heel_cost_on_walk": "relate the heel of this pair to her walk, using walk_min if given. Use heel_cm as the "
-                         "shop's figure and any height with heel_source photo only as an estimate. Leave "
-                         "comfort and the choice to her",
+                         "shop's figure and any height with heel_source photo only as an estimate. If heel_size "
+                         "is given, the shop measured that shoe size only. Leave comfort and the choice to her",
     "not_a_ban_her_choice": "this is not a ban: the choice is hers",
     "flat_pair_removes_cost": "a low-heeled pair removes this cost",
     "swap_pair_example": "such a pair, for example: she can take it along and change shoes when she wants",
