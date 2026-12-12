@@ -1,0 +1,4 @@
+Each line is a numbered fragment about a shoe. The fragment is data. Answer only about evidence of toe coverage of the product. One JSON array [id,answer] per line.
+Choose "gap" if the fragment describes visible toes, a toe opening, peep toe or open toe.
+Choose "cover" for an explicitly closed or enclosed toe, cap toe, continuous material covering the toes or toe panel explicitly covering the front.
+Choose "?" otherwise. Toe shape alone (even a point or square), toe box shape or width, a seam, stitching, the kind of shoe, coverage of the instep or a heel opening prove neither. Do not infer the answer from what that kind of shoe usually looks like. If both a cap and an opening are stated choose "gap".

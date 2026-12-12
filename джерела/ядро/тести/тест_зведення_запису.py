@@ -31,6 +31,21 @@ class ЗаписЗОпису(unittest.TestCase):
             self.assertEqual(факти["sleeve_length"].значення, "wrist")
             self.assertEqual(факти["dressiness"].джерело, "модель_каталогу")
 
+    def test_отвір_і_контур_носка_незалежні(self):
+        опис = "An almond-shaped peep toe."
+        слова = відповідь({"kind": "shoes", "toe_shape": "almond", "toe_opening": "open"})
+        for р in (запис.з_опису(опис, слова), запис.з_опису(опис, слова, "взуття", картка=True)):
+            факти = запис.факти(р)
+            self.assertEqual(факти["toe_opening"].значення, "open")
+            self.assertEqual(факти["toe_contour"].значення, "almond")
+            self.assertEqual(факти["toe_shape"].значення, "open")
+        р = запис.з_опису("Round toe.", відповідь({"kind": "shoes", "toe_contour": "round"}))
+        self.assertNotIn("toe_opening", запис.факти(р))
+        слова = відповідь({"kind": "shoes", "toe_shape": "open", "toe_opening": "closed"})
+        р = запис.з_опису("Unclear.", слова)
+        self.assertNotIn("toe_opening", запис.факти(р))
+        self.assertNotIn("toe_shape", запис.факти(р))
+
     def test_невідомий_відтінок_не_перетворює_оздобу_на_основу(self):
         основа = {"shade": "black", "share": 0.8}
         інший = {"shade": "unlisted", "share": 0.2}
