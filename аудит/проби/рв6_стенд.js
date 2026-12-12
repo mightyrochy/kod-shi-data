@@ -1283,6 +1283,8 @@ const ОЦІНКА_РЕЧІ = [
    frame: {left: 510, top: 230, right: 920, bottom: 850}}];
 /* Записи речей сцени 6 з їхніх описів: показ питає запис кожної речі окремим викликом (`запис.підказка_фактів`),
    як живий шлях; коди — зі словника запису. */
+/* Скільки опор «що вдало» суд дав останньому запиту оцінки: блок «Що вдало» на картці — лише з них. */
+let ОПОР_В_ЗАПИТІ_ОЦІНКИ = null;
 const ФАКТИ_ОЦІНКИ = {"fitted khaki blazer, plain weave, single-breasted": {"code": {"kind": "blazer", "colour": [{"shade": "grayish_olive"}], "print": "none", "silhouette": "fitted", "length": "hip"}, "estimates": {"dressiness": "formal–very_smart", "purpose": ["office"]}}, "light blue draped shirt, plain": {"code": {"kind": "shirt", "colour": [{"shade": "light_blue"}], "print": "none", "fit": "regular"}, "estimates": {"dressiness": "neat–smart", "purpose": ["office"]}}, "burgundy leather mini skirt": {"code": {"kind": "skirt", "colour": [{"shade": "dark_purplish_red"}], "print": "none", "material": {"uncertain": ["leather", "faux_leather"]}, "length": "mid_thigh"}, "estimates": {"dressiness": "neat–formal"}}, "cream leather ankle boots": {"code": {"kind": "ankle_boots", "colour": [{"shade": "yellowish_white"}], "print": "none"}, "estimates": {"dressiness": "everyday"}}, "burgundy leather ankle boots": {"code": {"kind": "ankle_boots", "colour": [{"shade": "dark_purplish_red"}], "print": "none"}, "estimates": {"dressiness": "smart–formal"}}};
 /* П-4: відповіді помічниці й стилістки англійською (з шаром) — їхнім українським відповідником,
    як їх переклала б перекладачка; інше — null (далі — інші таблиці заглушки) */
@@ -2323,6 +2325,7 @@ function відповісти(текст) {
     const у = речі.filter(р => образ.includes(р.id) && р.palette === 'in').map(р => р.id);
     const поза = речі.filter(р => образ.includes(р.id) && р.palette === 'out').map(р => р.id);
     const обличчя = речі.filter(р => образ.includes(р.id) && р.near_face).map(р => р.id);
+    ОПОР_В_ЗАПИТІ_ОЦІНКИ = (об.supported || []).length;
     const works = нумерована ? (об.supported || []).slice(0, 1).map(о => ({
       ...о, text: речення('These pieces work together.', ...о.items)})) :
       [{about: 'contrast', items: обличчя, text: т('Contrast near your face matches your own contrast.')}];
@@ -7622,11 +7625,15 @@ function підсумокМоделі(){
       (МОДЕЛЬ_ЖИВА || !о6.виміри.some(в => в.палітра === 'поза палітрою') || о6.сторож.some(х => /palette_not_in/.test(х)))
       && !/Усі кольори тут — твої|Every color here is yours/.test(о6.текст)
       && !(о6.виміри.some(в => в.палітра === 'поза палітрою') && /(усі|всі) кольори[^.]{0,40}(твої|палітр)/i.test(о6.текст)), о6.сторож);
-    ф('6: картка — відповідь першою → «Що вдало» → «Що змінити» → «Чого я не знаю» (згорнуто) → «Вдягнеш?»',
+    /* Спільний суд дає «що вдало» лише засвідченою опорою, а «що змінити» — лише зміною, що пройшла суд: блок є на
+       картці тоді й лише тоді, коли суд його дав (заглушка пише `works` тільки з `supported`). */
+    const блоки6 = [...((МОДЕЛЬ_ЖИВА || ОПОР_В_ЗАПИТІ_ОЦІНКИ) ? ['Що вдало'] : []),
+      ...((о6.зміни.length && !(МОДЕЛЬ_ЖИВА && !о6.порядок.includes('Що змінити'))) ? ['Що змінити'] : []), 'Чого я не знаю', 'Вдягнеш?'];
+    ф('6: картка — відповідь першою → «Що вдало» (є опора) → «Що змінити» (є зміна) → «Чого я не знаю» (згорнуто) → «Вдягнеш?»',
       /* рядок 1456: жива модель може не мати що змінити — блоку «Що змінити» тоді нема (4 з 4 живих ж6); порядок решти той самий */
-      о6.порядок[1] === 'Що вдало' && о6.порядок.filter(х => ['Що вдало', 'Що змінити', 'Чого я не знаю', 'Вдягнеш?'].includes(х))
-        .join('|') === ['Що вдало', ...((МОДЕЛЬ_ЖИВА && !о6.порядок.includes('Що змінити')) ? [] : ['Що змінити']), 'Чого я не знаю', 'Вдягнеш?'].join('|')
-      && о6.згорнуто, о6.порядок);
+      о6.порядок[1] === блоки6[0] && о6.порядок.filter(х => ['Що вдало', 'Що змінити', 'Чого я не знаю', 'Вдягнеш?'].includes(х))
+        .join('|') === блоки6.join('|')
+      && о6.згорнуто, [о6.порядок, ОПОР_В_ЗАПИТІ_ОЦІНКИ, о6.зміни.length]);
     ф('6: на картці нема номерів, hex, кодів правил і ідів фото',
       !НОМЕР.test(о6.текст) && !HEX.test(о6.текст) && !КОД.test(о6.текст) && !ІД_ОЦІНКИ.test(о6.текст), о6.текст.slice(0, 400));
     await знімок('otsinka_kartka', '#оц-картка');
