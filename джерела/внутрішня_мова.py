@@ -3858,6 +3858,7 @@ if _спільні:
     "necklace_edge_uncertain": "the possible lowest points of the necklace and depths of the neckline overlap, "
                                "so their edges may coincide",
     "necklace_edge_on_neckline": "the lowest point of the necklace coincides with the neckline edge",
+    "outfit_boot_shaft_at_widest_calf": "the visible top edge of the boot shaft sits at the widest part of the calf",
     "hem_position_unknown": "the item record does not say where the hem falls relative to the widest point of the "
                             "area she wants to give less emphasis",
     "hem_near_widest_point_of_goal_zone": "the possible positions of the hem include the widest point of the "

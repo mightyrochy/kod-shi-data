@@ -69,19 +69,35 @@ def закриває_вид(річ, вирок, смуга):
     return any(код_осі == правило and стан == ТАК for код_осі, стан, _ in вирок.осі)
 
 
+def _її_вибір_пари(річ, д, ознака=None, *, з_крамницею=False):
+    """З готових збігів читає точний вибір пари, названу ознаку або сезонний виняток крамниці."""
+    for і in д.звірка.збіги(річ):
+        прохання = д.бажання[і]
+        if прохання["source"] == "named_items" and (
+                прохання.get("item_id") == річ.ід or прохання.get("own") and річ.чия
+                or з_крамницею and прохання.get("shop")):
+            return True
+        if ознака is not None:
+            поле, значення = ознака
+            if значення in (прохання["her_wish"].get(поле) or ()):
+                return True
+    return False
+
+
 def _сезон_взуття(річ, д):
     """K-WEA-04: сезони крамниці й будова пари тримають смугу дня."""
     if річ.слот != "взуття" or д.погода in НЕМА:
         return None
-    if просить(річ, д, None, None):
+    мороз = д.погода in придатність.СМУГИ_ТЕПЛА_ВЗУТТЯ
+    носок = мороз and певно(річ, "toe_shape", ("open",))
+    if _її_вибір_пари(річ, д, ("toe_shape", "open") if носок else None, з_крамницею=True):
         return ТАК, None
 
-    if д.погода in придатність.СМУГИ_ТЕПЛА_ВЗУТТЯ:
+    if мороз:
         # Тема 10, XXVI.1: відкрите взуття не йде в січневий образ.
-        носок = певно(річ, "toe_shape", ("open",))
         пʼята = певно(річ, "heel_back", ("open", "strap"))
         if носок or пʼята:
-            return (ТАК, None) if носок and просить(річ, д, "toe_shape", "open") else (НЕ, "item_failed_weather_of_day")
+            return НЕ, "item_failed_weather_of_day"
         причина = придатність.причина(річ, д.погода)
         if причина == "shoes_not_warm":
             return НЕ, "shoes_not_warm"
@@ -150,7 +166,7 @@ def _підошва(річ, д):
         return МОВЧИТЬ, "sole_grip_unknown_ice", факти
     if протектор != "smooth":
         return ТАК, None
-    вибір = просить(річ, д, "tread", "smooth")
+    вибір = _її_вибір_пари(річ, д, ("tread", "smooth"))
     return (ТАК if вибір else НЕ), "smooth_sole_on_ice", факти
 
 
