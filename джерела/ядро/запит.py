@@ -10,7 +10,7 @@ from pathlib import Path
 from внутрішня_мова import КОДИ_БРАКУ_СХЕМИ
 from межа_текстів import ВІДОМЕ, ІдУТілі, Межа, пояснити_повтор
 from сценарій import МЕЖІ_СМУГ, МЕЖІ_СМУГ_ДЛЯ_МОДЕЛІ
-from . import додатки, задуми, знання, придатність, розбір, силует
+from . import відомі_пари, додатки, задуми, знання, придатність, розбір, силует
 from . import назва_з_запису
 from .поняття import Запит, Збій, НЕВІДОМО, НЕ_ПЕВНИЙ
 from .картка import ПОЛЯ_ДНЯ, значення_для_картки, слова_дня
@@ -57,6 +57,13 @@ _ЇЇ_РЕЧІ_СКЛАД = " Nothing else takes their places: build each outfit
 _ЇЇ_ПРОХАННЯ = ("She asked for the entries in her_wishes. For an entry with item, use that exact row in every outfit; "
                 "for a request by kind, use a row of that kind that matches the record. The matching rows carry "
                 "reason her_wish. A different row does not fulfill a named request in needed.")
+_ЗІСТАВЛЕННЯ_ПАР = (
+    "Use pair_context as styling evidence for the listed item numbers. Read the lightness step (value_step) and the "
+    "range of the absolute C* difference (chroma_gap) before hue. Order gaps only when one range is entirely below the other. "
+    "Closer intensity supports cohesion, and deliberate high-low contrast can serve her intent. "
+    "Consider cross_family_no_step and analogous_no_step when relating hues, and necklace_on_edge where the edges are visible. "
+    "Base eligibility on the stated day and her needs. Use only the facts supplied for each pair."
+)
 
 
 def _прохання(прохання, номер=None):
@@ -67,6 +74,13 @@ def _прохання(прохання, номер=None):
     if номер is not None:
         вихід["item"] = номер
     return вихід
+
+
+def _її_речі_у_запиті(тіло, ситуація, номери, *, складання=False):
+    """Везе її сталі речі окремо від рядків вибору."""
+    описи = знання.описи_закріплених(ситуація)
+    тіло["her_items"] = [{"n": н, **описи[н]} for н in номери]
+    тіло["task"]["rules"].append(_ЇЇ_РЕЧІ + (_ЇЇ_РЕЧІ_СКЛАД if складання else ""))
 
 
 def _ключі_пулу(колонки):
@@ -698,6 +712,8 @@ def _образ(образ, вирок, *, опис):
             if ключ in вихід:
                 вихід[ключ] = [{к: в for к, в in з.items() if в not in (None, [], (), {})} for з in вихід[ключ]]
     else:
+        if вирок.зіставлення:
+            вихід["pair_context"] = вирок.зіставлення
         вихід.update(caption=образ.підпис_en, day=образ.день_en)
         if образ.полюс != НЕВІДОМО:
             вихід["pole"] = образ.полюс
@@ -1182,11 +1198,7 @@ def запит(вид, пул, ситуація, профіль, *, образи
         "answer_schema": розбір.схема(вид),
     }
     if її:
-        # Її речі — тим самим описом, що в руках 3–4 (`знання.описи_закріплених`), окремо від рядків пулу: вибору в їхніх
-        # місцях нема, а в образ їх ставить код (`розбір._склад`).
-        описи = знання.описи_закріплених(ситуація)
-        тіло["her_items"] = [{"n": н, **описи[н]} for н in її]
-        тіло["task"]["rules"].append(_ЇЇ_РЕЧІ + (_ЇЇ_РЕЧІ_СКЛАД if повний_пул else ""))
+        _її_речі_у_запиті(тіло, ситуація, її, складання=повний_пул)
     if повний_пул and пул.бажані:
         адреси = {пул.записи[н].ід: н for н in номери}
         тіло["her_wishes"] = [_прохання(п, адреси.get(п.get("item_id"))) for п in пул.бажані]
@@ -1233,6 +1245,8 @@ def запит(вид, пул, ситуація, профіль, *, образи
     if образи:
         тіло["verdict"] = [_образ(о, вироки[о.ід], опис=вид == "опис") for о in образи]
         коди.extend(з.код for о in образи for з in вироки[о.ід].заяви)
+        if any(о.get("pair_context") for о in тіло["verdict"]):
+            тіло["task"]["rules"].append(_ЗІСТАВЛЕННЯ_ПАР)
     if вид == "ремонт" and доповнення:
         for вирок in тіло["verdict"]:
             if пропозиції := доповнення.get(вирок["id"]):
@@ -1342,6 +1356,21 @@ def запит(вид, пул, ситуація, профіль, *, образи
             "only supplied body measurements and take the direction of emphasis from silhouette.goal_from_her_words. "
             "A description shows the garment on the shop model. Check the fit on her during a fitting."]
 
+    @cache
+    def запас():
+        """Пам'ятає запасні адреси, які дозволено підставляти під час зрізу."""
+        if вид != "складання":
+            return ()
+        return _заміни_за_обсягом(усі_черги, надіслати, кандидати, пул, закріплені)
+
+    @cache
+    def підказки_складання():
+        """Рахує кожну можливу в запиті пару один раз для всіх проб вікна."""
+        if not її and not any(п.get("item_id") for п in пул.запитані):
+            return ()
+        адреси = tuple(dict.fromkeys((*номери, *(н for _, н in запас()), *її)))
+        return відомі_пари.підказки(пул, адреси, ситуація, зламані)
+
     def блоки_пулу(видимі):
         """Повертає блоки, істинні для речей після обрізання пакета."""
         if текстова_межа:
@@ -1355,10 +1384,16 @@ def запит(вид, пул, ситуація, профіль, *, образи
                 контейнер_тіла["body"] = тіло_із_силуетом
                 тіло["silhouette"] = знання_силуету
                 правила_запиту = правила_силуету
-            тіло["task"]["rules"] = правила_запиту
         речі = [пул.записи[н] for н in видимі]
         результат = {}
         if вид == "складання":
+            адреси = set(видимі).union(її)
+            пари = [п for п in підказки_складання() if адреси.issuperset(п["items"])]
+            if пари:
+                результат["pair_context"] = пари
+                правила_запиту = [*правила_запиту, _ЗІСТАВЛЕННЯ_ПАР]
+            else:
+                тіло.pop("pair_context", None)
             правила = _стани(ситуація, речі, профіль, пул.виконання)
             полюси, відсутні = задуми.доступні(речі, тіло["outfits_wanted"],
                                                     гілки=[кандидати[н].get("факти_рангу", {}).get("branch")
@@ -1374,6 +1409,7 @@ def запит(вид, пул, ситуація, профіль, *, образи
                 результат["break_kind"] = next(iter(розрив))
             else:
                 тіло.pop("break_kind", None)
+        тіло["task"]["rules"] = правила_запиту
         return результат
     if збій and not текстова_межа:
         тіло["format_error" if вид == "опис" else "retry"] = {"field": збій.поле, "reason": збій.що}
@@ -1394,11 +1430,6 @@ def запит(вид, пул, ситуація, профіль, *, образи
         if транспорт is not None and _розмір_повідомлень(текст, фото) > транспорт:
             межі.append("transport_utf16")
         return tuple(межі)
-
-    def запас():
-        if вид != "складання" or not повний_пул:
-            return ()
-        return _заміни_за_обсягом(усі_черги, надіслати, кандидати, пул, закріплені)
 
     текст, надіслано, брак = _під_вікно(
         тіло, поле_пулу, номери, рядок, групи, закріплені, перевищено, блоки_пулу, черга,
@@ -1729,6 +1760,14 @@ def _запит_відбору(вид, пул, ситуація, профіль,
                              "uncertain": "Only the supplied interval or bounds are known.",
                              "missing_input": "The rule could not be applied with the available inputs."},
     }
+    пари = відомі_пари.підказки(пул, (*номери, *пул.її_речі), ситуація, зламані)
+    if пари:
+        тіло["pair_context"] = пари
+        тіло["task"]["rules"].append(_ЗІСТАВЛЕННЯ_ПАР)
+        адреси = {н for пара in пари for н in пара["items"]}
+        її = [н for н in пул.її_речі if н in адреси]
+        if її:
+            _її_речі_у_запиті(тіло, ситуація, її)
     if збій:
         тіло["retry"] = {"field": збій.поле, "reason": збій.що}
     п = _вікно(модель, (), спроба)
