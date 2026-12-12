@@ -1506,8 +1506,6 @@ def _опис_keep_by():
                                           "than its budget allows",
     "cannot_tell_accent_muted_on_low_contrast": "so the code cannot tell whether the single accent colour is "
                                                 "muted enough for her low contrast",
-    "cannot_tell_item_side_near_face": "so the code cannot tell whether the item near the face lies on the "
-                                       "yellow-blue side opposite to her eyes",
     "cannot_tell_colour_families_over_limit": "so the code cannot tell whether the outfit holds more than three "
                                               "colour families",
     "cannot_tell_prints_share_colour": "so the code cannot tell whether the prints of the mix share a colour",
@@ -2041,9 +2039,7 @@ def _опис_keep_by():
     "move_colour_away_from_face": "move the same colour to a slot farther from the face, or take a colour of "
                                   "her palette in this slot (values: slot — slot code, far_slots — codes of "
                                   "the slots farther from the face)",
-    "off_palette_colour_near_face": "an item of a colour outside the windows of her palette stands near the "
-                                    "face (values: slot — slot code, nearness — nearness to the face from 0 "
-                                    "to 1)",
+    "off_palette_colour_near_face": "the listed items show a colour outside her palette windows near the face",
     "off_palette_colour_contrast_mismatch": "an off-palette colour has no carrier: the outfit's contrast is not hers "
                                             "(values: lightness_range — equal ends: measured; her_level; on_windows — "
                                             "from colour words, not measured)",
@@ -2964,8 +2960,6 @@ def _опис_keep_by():
     "wear_in_allowed_state": "wear it in one of the allowed states",
     "item_near_face_opposite_eye_side": "coloured item near the face on the yellow-blue side opposite to her "
                                         "eyes (item_side vs eyes)",
-    "eye_side_near_face_this_further": "keep the eyes' side near the face; this item further away or with a "
-                                       "neutral layer between",
     "camouflage_reads_as_position": "camouflage in wartime reads as a stance",
     "keep_only_deliberately": "keep only as a deliberate choice",
     "same_motif_family_not_separated": "two prints of one motif family with no separation (values: "
@@ -3895,7 +3889,7 @@ def код_пункту(ід):
 # ── ЯКІ МЕТИ ДАЮТЬ НАПРЯМ ──────────────────────────────────────
 # ОДИН ПЕРЕЛІК НА ВСЮ СИСТЕМУ. `fit.гармонізує` уже оголошував себе «одним перемикачем
 # на форму», але порівняння `мета == "лестити"` стояло ще у двох колірних місцях
-# (`колір_нейтралі.бік_b_біля_обличчя`, `палітра_нейтраль`) — три копії одного рішення.
+# (`ядро.величини.портрет`, `палітра_нейтраль`).
 # З появою четвертої мети («вище») копії розійшлися б мовчки: форма дала б напрям, а
 # колір — ні. Перелік лежить тут, поруч зі словником `goal`, бо це той самий словник
 # із іншого боку: які з його значень ПРОСЯТЬ напрям, а які лише міняють вісь уваги.

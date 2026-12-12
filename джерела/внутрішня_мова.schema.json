@@ -6255,10 +6255,6 @@
           "description": "so the code cannot tell whether the single accent colour is muted enough for her low contrast"
          },
          {
-          "const": "cannot_tell_item_side_near_face",
-          "description": "so the code cannot tell whether the item near the face lies on the yellow-blue side opposite to her eyes"
-         },
-         {
           "const": "cannot_tell_colour_families_over_limit",
           "description": "so the code cannot tell whether the outfit holds more than three colour families"
          },
@@ -7052,7 +7048,7 @@
          },
          {
           "const": "off_palette_colour_near_face",
-          "description": "an item of a colour outside the windows of her palette stands near the face (values: slot — slot code, nearness — nearness to the face from 0 to 1)"
+          "description": "the listed items show a colour outside her palette windows near the face"
          },
          {
           "const": "off_palette_colour_contrast_mismatch",
@@ -8477,10 +8473,6 @@
          {
           "const": "item_near_face_opposite_eye_side",
           "description": "coloured item near the face on the yellow-blue side opposite to her eyes (item_side vs eyes)"
-         },
-         {
-          "const": "eye_side_near_face_this_further",
-          "description": "keep the eyes' side near the face; this item further away or with a neutral layer between"
          },
          {
           "const": "camouflage_reads_as_position",
