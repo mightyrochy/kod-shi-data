@@ -1,0 +1,32 @@
+{
+  "післяРозмови": {
+    "підсумок": "не обрано",
+    "подробиці": "Ошатне",
+    "джерело": "Люстерко вивело з",
+    "підказка": "",
+    "плитка": "",
+    "письмовийКод": "semi_formal"
+  },
+  "післяПрибирання": {
+    "підсумок": "не обрано",
+    "подробиці": null,
+    "джерело": null,
+    "підказка": "",
+    "плитка": "",
+    "письмовийКод": "semi_formal"
+  }
+}
+AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
++ actual - expected
+
++ 'не обрано'
+- 'Ошатне'
+
+    at відтворити (/tmp/base/аудит/проби/ошатність-картки-дня/відтворення.cjs:103:12) {
+  generatedMessage: true,
+  code: 'ERR_ASSERTION',
+  actual: 'не обрано',
+  expected: 'Ошатне',
+  operator: 'strictEqual',
+  diff: 'simple'
+}
