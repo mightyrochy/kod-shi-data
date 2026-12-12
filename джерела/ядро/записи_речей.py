@@ -128,7 +128,7 @@ def _мірка(рядки):
             return None
         розмір = рядок.get("size")
         if розмір is not None:
-            if not isinstance(розмір, str) or not розмір.strip() or за_розміром.setdefault(розмір, в) != в:
+            if not isinstance(розмір, str) or not розмір or розмір.isspace() or за_розміром.setdefault(розмір, в) != в:
                 return None
         else:
             числа.append(в)
