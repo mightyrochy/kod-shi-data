@@ -53,6 +53,21 @@ class ТеплоОбразу(unittest.TestCase):
         self.assertEqual(величина.тепло_речі(_одяг("а", "низ", length="above_knee", **спідниця)), (0.0, 0.23))
         self.assertEqual(величина.тепло_речі(_одяг("б", "низ", length="mid_calf", **спідниця)), (0.23, inf))
 
+    def test_від_до_й_кандидати_запису_несуть_межі_всіх_своїх_щаблів(self):
+        # «від–до» шкали — тепло всіх щаблів між межами, а не мовчазна річ: міді (`below_knee–mid_calf`) — не легша
+        # за рядок, як і кожен її щабель; коротша за коліно — не тепліша
+        спідниця = dict(kind="skirt", construction="woven", warmth="warm")
+        self.assertEqual(величина.тепло_речі(_одяг("а", "низ", length="below_knee–mid_calf", **спідниця)),
+                         (0.23, inf))
+        self.assertEqual(величина.тепло_речі(_одяг("б", "низ", length="mid_thigh–above_knee", **спідниця)),
+                         (0.0, 0.23))
+        # «не певний» із «від–до» серед кандидатів — межі всіх кандидатів, а не лише того, що без тире
+        светр = dict(construction="knit", warmth="light")
+        self.assertEqual(величина.тепло_речі(_одяг("в", "верх", sleeve_length="shoulder–above_elbow", **светр)),
+                         (0.13, 0.25))
+        self.assertEqual(величина.тепло_речі(_одяг("г", "верх", sleeve_length={
+            "uncertain": ["shoulder–above_elbow", "sleeveless"]}, **светр)), (0.13, 0.25))
+
     def test_мовчазна_річ_не_нуль(self):
         # демісезонне пальто, шапка, шарф і річ без будови в записі рядка не мають — від нуля до безмежності; сумка
         # тепла не несе
