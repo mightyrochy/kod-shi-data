@@ -119,6 +119,22 @@ class ЗаписЗОпису(unittest.TestCase):
             відп = відповідь(dict(код, heel_back=фіксація))
             self.assertEqual(запис.розібрати(відп, "взуття")["код"]["heel_back"], фіксація)
 
+    def test_відкритість_пяти_і_фіксація_окремі(self):
+        from ядро import під_день, річ
+        from ядро.правила_речі import погода
+
+        мороз = під_день.День(погода="frost")
+        for фіксація in ("closed", {НЕ_ПЕВНИЙ: ["closed", "strap"]}):
+            код = {"kind": "clogs", "heel_opening": "open", "heel_back": фіксація,
+                   "insulation": {"degree": "warm"}}
+            for дані in (запис.з_опису("Open heel.", відповідь(код), "взуття"),
+                         запис.записати("взуття", {}, [], lambda *_: відповідь(код)),
+                         {"місце": "взуття", "код": код, "повний_запис": True}):
+                with self.subTest(задник=фіксація, вхід=дані.get("повний_запис")):
+                    пара = річ.читати({"id": "сабо", "слот": "взуття", "мітки_речі": дані})
+                    self.assertEqual(пара.код["heel_opening"].значення, "open")
+                    self.assertEqual(погода._сезон_взуття(пара, мороз), ("не", "item_failed_weather_of_day"))
+
     def test_отвір_і_контур_носка_незалежні(self):
         опис = "An almond-shaped peep toe."
         слова = відповідь({"kind": "shoes", "toe_shape": "almond", "toe_opening": "open"})
