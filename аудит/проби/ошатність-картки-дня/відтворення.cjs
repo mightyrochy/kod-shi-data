@@ -34,7 +34,7 @@ async function відтворити(){
     const помилки = [];
     сторінка.on('pageerror', е => помилки.push(е.message));
     await сторінка.route('**/*', маршрут => {
-      const url = маршрут.request().url();
+      const url = decodeURI(маршрут.request().url()).split('#')[0];
       return url === адреса ? маршрут.fulfill({body: html, contentType: 'text/html; charset=utf-8'}) : маршрут.abort();
     });
     await сторінка.exposeFunction('ядроПроби', async вхід => {
@@ -84,6 +84,9 @@ async function відтворити(){
     const післяРозмови = await стан();
     if (текаЗнімків){
       mkdirSync(текаЗнімків, {recursive: true});
+      /* Шухляда розмови затуляє сторінку — згортаємо її штатною запоною. */
+      if (await сторінка.evaluate(() => document.documentElement.dataset.drawer === 'open')) await сторінка.evaluate(() => document.getElementById('pair-curtain').click());
+      await сторінка.waitForFunction(() => document.documentElement.dataset.drawer !== 'open');
       await рядок.scrollIntoViewIfNeeded();
       await сторінка.screenshot({path: path.join(текаЗнімків, 'подробиці.png')});
       const умови = сторінка.locator('#mirror-work .pair-conditions');
