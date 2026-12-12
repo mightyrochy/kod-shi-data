@@ -85,7 +85,8 @@ def _ключі_пулу(колонки):
                        + "; a–b is a range, a or b is uncertain"),
         ("garment_length", "the shop's garment length; reference is where it is measured from"),
         ("shop_measurements", "other garment measurements given by the shop; described lists the measurements from "
-                              "the shop's text as [what, value or range, unit, size, from, to]; null is not given"),
+                              "the shop's text as [what, value or range, unit, size, from, to]; null is not given; for "
+                              "several sizes, value spans them and size names the first–last"),
         ("shop_composition", "what the shop states the item is made of: fibre with its share and part, material, "
                              "lining, sole material, metal; what the shop does not state is absent"),
         ("shop_weather", "Shop evidence for weather: season, insulation, filling or water resistance. "
@@ -295,27 +296,41 @@ def поломка_складання(ситуація, профіль, злам
             _людина(ситуація, профіль, "складання", знання.прогін_поломок(зламані)))
 
 
-# Мірка тексту картки рядком пулу — позиційно, без назв ключів у кожній мірці: ключі в кожній мірці кожного рядка
-# забирали місце вікна, і запит складання вміщав на одну річ кожного виду менше за підлогу.
+# Мірка тексту картки рядком пулу — позиційно, без назв ключів, і одна на те, що міряли, а не на кожен розмір: ключі й
+# таблиці розмірів у кожному рядку забирали місце вікна, і запит складання вміщав на одну річ кожного виду менше за
+# підлогу (CI, `тест_інваріанти`, `test_стилістка_бачить_не_менше_20_речей_кожного_виду`).
 _ЧАСТИНИ_МІРКИ = ("what", "value", "unit", "size", "from", "to")
 _НЕМА_МІРКИ = (НЕВІДОМО, НЕ_ПЕВНИЙ, "unknown", "")
 
 
-def _мірка_рядком(м):
-    """Мірка тексту картки — [what, value чи «від–до», unit, size, from, to]; чого крамниця не дала — null, хвіст
-    із null відкинуто. None — мірка без числа чи без назви, що міряли."""
-    if not isinstance(м, dict) or type(м.get("value")) not in (int, float):
-        return None
-    if not isinstance(м.get("what"), str) or м["what"] in _НЕМА_МІРКИ:
-        return None
-    значення = м["value"]
-    if type(м.get("to_value")) in (int, float) and м["to_value"] != м["value"]:
-        значення = f"{м['value']:g}–{м['to_value']:g}"
-    мірка = [м["what"], значення] + [м[ч] if isinstance(м.get(ч), (str, int, float)) and м[ч] not in _НЕМА_МІРКИ
-                                    else None for ч in _ЧАСТИНИ_МІРКИ[2:]]
-    while мірка[-1] is None:
-        мірка.pop()
-    return мірка
+def _частина_мірки(м, ч):
+    return м[ч] if isinstance(м.get(ч), (str, int, float)) and м[ч] not in _НЕМА_МІРКИ else None
+
+
+def _мірки_рядком(мірки):
+    """Мірки тексту картки — [what, value, unit, size, from, to] на кожне «що, в чому, звідки, докуди»; чого крамниця не
+    дала — null, хвіст із null відкинуто. Кілька розмірів однієї мірки — один перелік: value — від найменшого до
+    найбільшого числа «a–b», size — перший і останній розмір, як їх назвала крамниця. Мірка без числа чи без назви, що
+    міряли, не йде."""
+    групи = {}
+    for м in мірки:
+        if not isinstance(м, dict) or type(м.get("value")) not in (int, float):
+            continue
+        if not isinstance(м.get("what"), str) or м["what"] in _НЕМА_МІРКИ:
+            continue
+        ключ = (м["what"], *(_частина_мірки(м, ч) for ч in ("unit", "from", "to")))
+        групи.setdefault(ключ, []).append(м)
+    вихід = []
+    for (що, одиниця, звідки, докуди), група in групи.items():
+        числа = [ч for м in група for ч in (м["value"], м.get("to_value")) if type(ч) in (int, float)]
+        значення = min(числа) if min(числа) == max(числа) else f"{min(числа):g}–{max(числа):g}"
+        розміри = list(dict.fromkeys(р for м in група if (р := _частина_мірки(м, "size")) is not None))
+        розмір = розміри[0] if len(розміри) == 1 else f"{розміри[0]}–{розміри[-1]}" if розміри else None
+        мірка = [що, значення, одиниця, розмір, звідки, докуди]
+        while мірка[-1] is None:
+            мірка.pop()
+        вихід.append(мірка)
+    return вихід
 
 
 def _компактні_мірки(річ):
@@ -327,7 +342,7 @@ def _компактні_мірки(річ):
     вихід = {к: в for к, в in мірки.items() if к != "таблиця_мірок"} if isinstance(мірки, dict) else {}
     факт = (річ.код or {}).get("shop_measurements")
     if факт is not None and факт.джерело == "крамниця" and isinstance(факт.значення, (list, tuple)):
-        описані = [м for м in map(_мірка_рядком, факт.значення) if м]
+        описані = _мірки_рядком(факт.значення)
         if описані:
             вихід["described"] = описані
     return вихід

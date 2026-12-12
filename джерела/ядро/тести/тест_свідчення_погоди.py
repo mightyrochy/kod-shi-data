@@ -72,12 +72,15 @@ class МіркиТекстуКартки(unittest.TestCase):
             {"what": "garment_length", "value": 120, "size": "S", "from": "shoulder", "to": "hem",
              "method": "невідомо", "tolerance": "невідомо", "to_value": "невідомо"},
             {"what": "model_height", "value": 178, "size": "невідомо"},
-            {"what": "chest", "value": "невідомо"}, {"what": "невідомо", "value": 40}, {"value": 30}]}
+            {"what": "chest", "value": "невідомо"}, {"what": "невідомо", "value": 40}, {"value": 30},
+            {"what": "sleeve_length", "value": 63, "size": "XS"}, {"what": "sleeve_length", "value": 63.5, "size": "M"},
+            {"what": "sleeve_length", "value": 64, "size": "XL"}]}
         сукня = {"місце": "сукня", "код": код, "опис": "Long black dress.", "крамниця": ["shop_measurements"]}
         товар, = записи_речей.вкласти([{"id": "1", "слот": "сукня", "фото_ід": "1"}], {"1": сукня})
         рядок = запит._рядок(1, річ.читати(json.loads(json.dumps(товар))), {"за": None})
         self.assertEqual(рядок["shop_measurements"], {"described": [
-            ["garment_length", 120, None, "S", "shoulder", "hem"], ["model_height", 178]]})
+            ["garment_length", 120, None, "S", "shoulder", "hem"], ["model_height", 178],
+            ["sleeve_length", "63–64", None, "XS–XL"]]})
         колонки = запит._колонки_з_фактом(запит._КОЛОНКИ, [рядок])
         self.assertIn("described", запит._ключі_пулу(колонки)["shop_measurements"])
         без = {"місце": "сукня", "код": {"kind": "dress"}, "опис": "Long black dress."}
