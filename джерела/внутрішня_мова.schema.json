@@ -6840,7 +6840,7 @@
          },
          {
           "const": "sole_grip_unknown_ice",
-          "description": "the card does not say whether the sole grips on ice, which a frosty day may bring (values: item — the item: item_id, kind and colour codes; item_id)"
+          "description": "the tread is unknown, so grip on ice cannot be confirmed. Mention ice on her route only if she reported it (values: surface — reported ice, precipitation — snow or sleet, weather_band — the day’s weather band, each when known)"
          },
          {
           "const": "no_light_outer_layer_in_catalogue",
@@ -7360,7 +7360,7 @@
          },
          {
           "const": "smooth_sole_on_ice",
-          "description": "a fully smooth sole at black-ice temperatures is a plain no for winter (values: weather_band — the day's weather band code)"
+          "description": "a fully smooth sole can slip on ice and is unsuitable for winter conditions. Mention ice on her route only if she reported it (values: surface — reported ice, precipitation — snow or sleet, weather_band — the day’s weather band, each when known)"
          },
          {
           "const": "deep_multidirectional_tread",
