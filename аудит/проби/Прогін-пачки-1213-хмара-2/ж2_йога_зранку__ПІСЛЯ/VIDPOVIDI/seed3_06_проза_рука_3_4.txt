@@ -1,0 +1,17 @@
+── ПРОМПТ (2277 симв.) ──
+{"task": {"role": "You are a personal stylist. Put together one outfit for her case.", "rules": ["Items one per line, garments first, then shoes and accessories: what it is, cut, length, color with its hex code, fabric.", "An outer layer only when the weather needs it; in the warm or hot band there is none.", "Last, why this outfit works, in 3–4 sentences."], "limits": ["Do not name lightness numbers, body measurements or height in numbers, or body-type labels, and do not say you had limits.", "The answer is plain text laid out as the rules say, not JSON."], "language": "English", "answer": "OUTFIT_TEXT", "input": ["\"case\" — her case: the occasion, where and when, the weather, the dress code, her wishes and refusals — as codes, her own words as quotes; do not take an item that goes against her refusals or her words", "\"goal_zones\" — the body zones she wants to draw the eye away from, with any goal; keep these zones quiet; the rest of the look follows goal"]}, "case": {"her_day_in_words": "She is going to a yoga session. The yoga is in the morning.", "goal": "unknown", "goal_priorities": "unknown", "goal_zones": "unknown", "intent": [], "wishes": "unknown", "refusals": "unknown", "jewelry": "unknown", "makeup": "unknown", "palette_scheme": "unknown", "named_items": [], "day": {"occasion": {"value": "sport", "source": "вивела"}, "role": "unknown", "month": "unknown", "weekday": "unknown", "weather_band": "unknown", "wind_band": "unknown", "precipitation": "unknown", "formality": {"value": "home", "source": "вивела"}, "movement": {"value": "sport", "source": "вивела"}, "walk_min": "unknown", "surface": "unknown", "duration_hours": "unknown", "season": {"value": "winter", "source": "дата"}, "formality_range": {"value": "home", "source": "код", "from": ["formality", "stages.part_of_day"]}, "light": {"value": "daylight", "source": "код", "from": ["stages.part_of_day"]}, "salt": "unknown", "dress_code": "unknown", "stages": [{"place": "sport", "outdoors": "unknown", "part_of_day": "morning", "source": "її_слова", "occasion": "sport", "stage": 0, "formality_range": "home"}], "place": "sport", "unknown": ["role", "month", "weekday", "weather_band", "wind_band", "precipitation", "walk_min", "surface", "duration_hours", "salt", "dress_code"]}}}
+
+── ВІДПОВІДЬ (1180 симв., 5.3 с, HTTP 200) ──
+Fitted long-sleeve top, cropped to the hip, in soft sage green (#9CAF88), stretch cotton-modal jersey
+
+High-waisted full-length leggings, ankle length, in charcoal (#36454F), supportive stretch nylon-spandex blend
+
+Zip-front fitted performance jacket, hip length, in heather grey (#B8BCC2), brushed fleece-backed knit, for the chilly winter morning commute to the studio and for warming up before class
+
+Grip yoga socks, ankle height, in warm ivory (#F2EBDD), cotton blend with non-slip dots on the sole
+
+Hair tie, simple and slim, in charcoal (#36454F), soft elastic fabric
+
+Yoga mat strap tote, long and slim, in muted sand (#D8C8AA), washable cotton canvas
+
+This outfit works because the stretch fabrics move freely through every pose, and the soft, close-to-skin layers keep you comfortable from the cold morning outside to the warm studio. The calm sage, charcoal and grey palette feels quiet and relaxed, which suits the unhurried mood of morning yoga. The high waist on the leggings stays put through folds and twists, and the cropped top sits neatly over it so nothing rides up. The jacket comes off easily once you are warm, leaving you in a clean, simple base for class.
