@@ -83,7 +83,7 @@ class Підказка(unittest.TestCase):
         for поле in ("warmth", "water_protection", "purpose", "other_observations"):
             with self.subTest(поле=поле):
                 self.assertIn(f"### {поле} (", текст)
-        self.assertIn("Use a listed code when it fits. If no code fits, use your own words", текст)
+        self.assertIn("If no code covers it, use your own words", текст)
         відкрите = текст.split("### other_observations (", 1)[1].split("\n### ", 1)[0]
         self.assertIn("every further observable or stated fact about this item that no other field captures", відкрите)
         види = текст.split("### kind (", 1)[1].split("\n### ", 1)[0]
@@ -2100,3 +2100,40 @@ class ГлибинаСпини(unittest.TestCase):
     def test_запит_фактів_просить_глибину_спини(self):
         self.assertIn('"back_depth":"neck|collarbone|bust|underbust|waist|high_hip"',
                       запис.підказка_фактів("A dress.", "сукня"))
+
+
+class КодЗУточненням(unittest.TestCase):
+    """Значення — код словника й точніше слово моделі поруч, `{"value": код, "exact": слово}` (власник 13.12: «Можна
+    писати загальний матеріал а в скобках уточнення, якщо відомо. Там можна робити з усіма параметрами»): добір і суд
+    читають код, запис зберігає обидва. ДО: точне слово моделі було словом поза словником, і «без вовни» мериносовий
+    светр пропускало."""
+
+    def test_код_для_добору_уточнення_в_записі(self):
+        from ядро import під_день, придатність
+        from ядро.item_record import decode, encode
+        from ядро.записи_речей import вкласти
+
+        принт = {"value": "floral", "exact": "paisley"}
+        відповідь = json.dumps({"code": {"kind": {"value": "pullover", "exact": "polo jumper"},
+                                         "print": [{"motif": принт, "scale": "large"}],
+                                         "fabric_type": {"value": "plain", "exact": "gabardine"}}, "estimates": {}})
+        мітки = encode(запис.з_опису("A pullover with a large paisley print.", відповідь, "верх"))
+        self.assertEqual(decode(мітки)["код"]["print"][0]["motif"], принт)
+        р = річ.читати({"id": "1", "слот": "верх", "фото": ["x.jpg"], "мітки_речі": мітки})
+        self.assertEqual((р.код["kind"].значення, р.код["fabric_type"].значення), ("pullover", "plain"))
+        self.assertEqual(під_день.відмова(р, {"ознака": ["large_print"]}), "принт")
+        код = {"kind": "pullover", "fiber": [{"fiber": {"value": "wool", "exact": "merino"}, "share": 80, "part": "shell"},
+                                             {"fiber": "polyamide", "share": 20, "part": "shell"}]}
+        рядок, = вкласти([{"id": "2", "слот": "верх", "фото": ["x.jpg"]}],
+                         {"2": {"місце": "верх", "код": код, "повний_запис": True}})
+        р = річ.читати(рядок)
+        self.assertEqual(придатність.основне_волокно(р), "wool")
+        self.assertEqual(під_день.відмова(р, {"речі": ({"fiber": ("wool",)},)}), "запис")
+
+    def test_уточнення_без_коду_не_код(self):
+        значення, _ = запис.поле_факту("fabric_type", {"value": "gabardin", "exact": "x"}, "низ")
+        self.assertIsNone(значення)
+
+    def test_запити_просять_код_з_уточненням(self):
+        self.assertIn('{"value": <value>, "exact": <the exact word>}', запис.підказка_фактів("A dress.", "сукня"))
+        self.assertIn('{"value": <code>, "exact": <your word>}', запис.підказка(True))
