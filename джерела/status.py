@@ -193,7 +193,7 @@
     "areas", "bases", "body_shape", "bridge", "brief",
     # Записи похибки вимірів тіла: рівні шаблону `areas.РІВНІ` — їхні середні (рішення 06.11 «орієнтири тіла»).
     "похибка_вимірів_тіла",
-    "coordination", "extract", "face_contrast", "face_features",
+    "extract", "face_contrast", "face_features",
     "fit", "graph", "hypergraph", "language_gate",
     "outfit", "місце_речі", "palettes", "personal_palette",
     "profile", "status",
