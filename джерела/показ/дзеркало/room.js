@@ -112,7 +112,7 @@
     dialog('Оформлення','<div class="studio-theme-list">'+choices+'</div>');
   }
   const occasions=[['щоденне','звичайний день'],['робота','робота'],['побачення','побачення'],['свято','свято'],['театр','театр'],['спорт','спорт'],['подорож','подорож'],['','інше']];
-  function hasCase(){return !!(єВипадокП()||ЧАТ_П.length||ПАСПОРТ_П||(Екран.стан.сценарій||{}).рукою);}
+  function hasCase(){return !!(єВипадокП()||ЧАТ_П.length||ситуаціяЯдраП()||(Екран.стан.сценарій||{}).рукою);}
   function makeHome(){
     node('mirror-choices').innerHTML=occasions.map(([id,label])=>'<button type="button" data-ux="occasion" data-value="'+id+'" aria-pressed="false"><span>'+label+'</span></button>').join('');
   }
@@ -189,7 +189,7 @@
     for(const id of ['сц-увага','зб-питання','зб-статус'])move(node(id),feedback);
     if(!Екран.стан.аркуш||Екран.стан.аркуш.вузол!==node('ф-блок'))move(node('ф-блок'),node('ф-блок-місце'));
     move(node('чат-стрічка'),node('mirror-thread'));move(node('чат-ввід'),node('mirror-input'));move(node('чат-голос'),node('mirror-input'));move(node('чат-стан'),node('mirror-input'));
-    move(node('сц-швидкі'),node('mirror-suggestions'));move(node('ніг-дії'),node('mirror-step-actions'));
+    move(node('ніг-дії'),node('mirror-step-actions'));
     updateSend(inCase);placeNoteEdits();node('чат-ввід').hidden=false;
     node('pair-review-chat').hidden=!review;
     if(!inCase&&!extra)setHeading(titles[mode]||'Люстерко',mode==='бібліотека'?button('closet','Мої речі','вішак'):mode==='профіль'?button('access','Доступ'):button('face','До люстерка','назад'));

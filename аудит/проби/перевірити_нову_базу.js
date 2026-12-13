@@ -9,6 +9,12 @@ const {звіритиБазу, порівняти} = require('./храповик
 const {лічбаВердиктівФайла} = require('./звіт_вердиктів_стенда.js');
 
 const запис = path.join(__dirname, 'нічні/20261028/б1_концерт_стримано');
+// Зразок — запис старого шляху; приймання бере лише записи ядра (#6043), тож копія позначає шлях ядра.
+const шляхЯдра = тека => {
+  const файл = path.join(тека, 'повтор.json');
+  const паспорт = JSON.parse(fs.readFileSync(файл, 'utf8'));
+  fs.writeFileSync(файл, JSON.stringify({...паспорт, змінні: {...паспорт.змінні, YADRO: '1'}}));
+};
 const корінь = fs.mkdtempSync(path.join(os.tmpdir(), 'нова-база-'));
 const git = (...а) => {
   const р = spawnSync('git', а, {cwd: корінь, encoding: 'utf8'});
@@ -38,6 +44,7 @@ try {
   // Попередня база — та сама сцена 27.10 з відомою червоною 10274.
   const стара = path.join(корінь, 'аудит/проби/нічні/20261027/б1_концерт_стримано');
   fs.cpSync(запис, стара, {recursive: true});
+  шляхЯдра(стара);
   fs.rmSync(path.join(стара, 'походження.json'));
   const а = комітувати('база 27.10');
   assert.deepEqual(живийШлях(корінь), ['джерела', 'аудит/проби/жінки', 'аудит/проби/записаний_обмін.js',
@@ -55,6 +62,7 @@ try {
     const тека = path.join(наряд, 'б1_концерт_стримано');
     fs.rmSync(наряд, {recursive: true, force: true});
     fs.cpSync(запис, тека, {recursive: true});
+    шляхЯдра(тека);
     for (const ф of ['база.json', 'походження.json']) fs.rmSync(path.join(тека, ф));
     const р = JSON.parse(fs.readFileSync(path.join(тека, 'результат.json'), 'utf8'));
     fs.writeFileSync(path.join(тека, 'результат.json'), JSON.stringify({...р, sha, початок, rc: 1}, null, 1));

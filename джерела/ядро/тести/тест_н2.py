@@ -105,6 +105,39 @@ def _опис(образ, **поля):
 
 
 class ПалітраУШтатномуЗапуску(TestCase):
+    def test_екран_і_вибір_палітри_без_старого_суду(self):
+        from builtins import __import__ as завантажити
+        import bridge
+        from міст_основи import пакет
+
+        def імпорт(імʼя, *арг, **кварг):
+            self.assertNotIn(імʼя, {"перевірка_образу", "суд_знань"})
+            return завантажити(імʼя, *арг, **кварг)
+
+        вхід = {"шкіра": ["#edc4ad"], "волосся": ["#66412f"], "очі": "#6f7858", "source": "spectro",
+                "обхвати": {}, "сценарій": {"нагода": "робота", "місце": "офіс"}}
+        пакет.скинути()
+        self.addCleanup(пакет.скинути)
+        with patch("builtins.__import__", імпорт):
+            with self.subTest(шлях="екран"):
+                екран = json.loads(bridge.виклик("палітри", вхід))
+                self.assertEqual(екран, json.loads(bridge.виклик("палітри", вхід)))
+                self.assertEqual((екран["контраст"]["рівень"], екран["контраст"]["щілина"]), ("високий", 50.7))
+                self.assertEqual(len(екран["гілки"]), 6)
+                self.assertEqual(екран["гілки"][0]["зразки"][0], "#005657")
+                self.assertIn("K-IO-02", {слід["правило"] for слід in екран["слід_правил"]})
+
+            with self.subTest(шлях="вибір стилістки"):
+                модель = {"вікно": 100_000, "джерело_вікна": "model_docs", "вихід": 4_000}
+                хід = протокол.палітра({"вибір": вхід, "модель": модель})
+                self.addCleanup(протокол._СЕСІЇ.pop, хід["сесія"], None)
+                з, = хід["запити"]
+                промпт = json.loads(з["модель"]["messages"][0]["content"])
+                self.assertEqual([г["scheme"] for г in промпт["schemes"]], [
+                    "neutrals_plus_accent", "muted_complementary", "analogous", "tonal", "triad", "contrast_mismatch",
+                ])
+                self.assertEqual(промпт["bases"][0]["colour"], "turquoise")
+
     def _перший_запит(self, каталог, *, намір="conventional", схема=None, портрет=None, записи="нові", вибір=None):
         профіль = {"колір": (портрет if портрет is not None else
                              {"шкіра": ["#dbab95"], "волосся": ["#473227"], "очі": "#625448"}),
@@ -705,7 +738,7 @@ class ПередачаСуду(TestCase):
                 self.assertTrue(set(пункт["правила"]) <= правила.keys() | знання.ПРАВИЛА.keys())
 
 
-class МежіЧитачаТаБрифа(TestCase):
+class МежіЧитача(TestCase):
     def test_битий_контейнер_коміра_зберігає_адресу_і_сусідів(self):
         for ознаки, поле in (
             ([], "ознаки_зі_слів"),
@@ -730,30 +763,6 @@ class МежіЧитачаТаБрифа(TestCase):
         self.assertEqual(прочитано.поля["сезон_тканини"].значення, НЕВІДОМО)
         збій, = прочитано.збої
         self.assertEqual((збій.вид, збій.поле), ("bad_record", "сезон_за_чим"))
-
-    def test_публічний_бриф_кешує_слід_та_повертає_копію(self):
-        import brief
-        import міст_вхід
-        import міст_основи
-
-        вхід = {"шкіра": ["#dbab95"], "волосся": ["#473227"], "очі": "#625448",
-                "обхвати": {}, "схема": "нейтрали+акцент"}
-        риси, тіло, зріст, сценарій = міст_вхід.збірка(вхід, лише_палітра=True)
-        пакет, гілка, _, _ = міст_основи.пакет_гілки(вхід, риси, тіло, зріст, сценарій)
-        self.assertIsNotNone(гілка)
-        бриф = brief.бриф
-        бриф.скинути()
-        self.addCleanup(бриф.скинути)
-        до = бриф.лічильник.copy()
-        перший = бриф(пакет, гілка=гілка)
-        другий = бриф(пакет, гілка=гілка)
-        self.assertEqual(перший, другий)
-        self.assertIsNot(перший["правила"], другий["правила"])
-        self.assertEqual(бриф.лічильник["виклики"] - до["виклики"], 2)
-        self.assertEqual(бриф.лічильник["промахи"] - до["промахи"], 1)
-        бриф.скинути()
-        self.assertEqual(бриф(пакет, гілка=гілка), перший)
-        self.assertEqual(бриф.лічильник["промахи"] - до["промахи"], 2)
 
 
 class ЗаписІПул(TestCase):
@@ -2724,3 +2733,22 @@ def load_tests(loader, tests, pattern):
     for модуль in ("тест_склад_вимог", "тест_зріз_вимог", "тест_вимоги_дня"):
         tests.addTests(loader.loadTestsFromName(f"{__package__}.{модуль}"))
     return tests
+
+
+class ЗауваженняУКожномуОбразі(TestCase):
+    """Прогін 13.12 (#6083): зауваження з тим самим кодом і фактами в кожному образі правдиве, але вибору не дає.
+    Воно лишається при образі (на нього посилаються речення картки) з позначкою `in_every_outfit`."""
+
+    def test_позначка_лише_на_спільному(self):
+        from ядро import запит
+
+        def заява(ід, код, речі, values=None):
+            return {"id": ід, "code": код, "values": values or {}, "items": речі, "rule": "K-X", "repair": None}
+
+        тіло = {"set": {}, "verdict": [
+            {"id": "o1", "checklist": {}, "findings": [заява("f-o1-1", "sole_grip_unknown_ice", ["її-с1"]),
+                                                      заява("f-o1-2", "outfit_dressiness_gap", ["#1"])]},
+            {"id": "o2", "checklist": {}, "findings": [заява("f-o2-1", "sole_grip_unknown_ice", ["її-с1"])]}]}
+        запит._спільне_образів(тіло)
+        позначені = {з["id"] for о in тіло["verdict"] for з in о["findings"] if з.get("in_every_outfit")}
+        self.assertEqual(позначені, {"f-o1-1", "f-o2-1"})
