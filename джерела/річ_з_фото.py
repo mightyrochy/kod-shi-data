@@ -560,9 +560,8 @@ def фото_речей():
                                    "«" + _ЗП.ПІДПИС_КАДРУ_EN % "<id>" + ":»", треба=True),
                 # «Оціни мій образ»: вона може показати поруч річ, яку думає вдягти НАТОМІСТЬ (`оцінка_образу._в_образі`)
                 _ЗП.Поле("outfit", "true: the photos show one outfit she has put together herself",
-                         вихід=("items[].in_outfit", "items[].color", "items[].fabric", "items[].cut",
-                                "items[].length", "items[].length_cm", "items[].pattern", "items[].formality"),
-                         вихід_без=("items[].owner", "items[].description"),
+                         вихід=("items[].in_outfit",),
+                         вихід_без=("items[].owner",),
                          як="\"in_outfit\" is true for items worn together in the outfit; false for an item shown as "
                             "an alternative to one of them; \"unknown\" when the photo does not show which of them she "
                             "wears (two pairs side by side, nothing on her)"),
@@ -605,14 +604,6 @@ def фото_речей():
                 "name": "<short English name, as a shop would call the item>",
                 "slot": "<code from codes.slot>",
                 "kind": "<code from codes.item_type: exact kind read from the item's shape, or null>",
-                "color": "<code from codes.color: the main color of the item itself>",
-                "fabric": "<code from codes.fabric when the texture is visible, else null>",
-                "cut": "<code from codes.cut or null>",
-                "length": "<code from codes.length or null>",
-                # довжина виробу з картки крамниці на фото (наряд Функція-купити-річ): край на її зрості рахує код
-                "length_cm": "<the item's length in cm when the shop card or text on the photo states it, else null>",
-                "pattern": "<code from codes.pattern>",
-                "formality": "<code from codes.formality: the occasion step the item suits — " + _БР.ЩАБЛІ_EN + ">",
                 "in_outfit": "<true | false | unknown>",
                 "owner": "<code from codes.owner>",
                 "frame": {"left": "<0–1000>", "top": "<0–1000>", "right": "<0–1000>", "bottom": "<0–1000>"},
@@ -718,7 +709,7 @@ def речі_з_відповіді_фото(відповідь, фото, дос
                 and not _ВМ.невідомо(о.get("formality")):
             незнайомі.append("items[%d].formality: код «%s» поза переліком" % (н, о.get("formality")))
         if р["чия"] == "моя" and not (її and названі and any(
-                займають_одне(р["слот"], с) for с in названі)):
+                частина_названої(р["слот"], с) for с in названі)):
             р["чия"] = "невідомо"
         рамка = о.get("frame")
         if isinstance(рамка, dict):
@@ -809,6 +800,16 @@ _ЗАЙМАЄ = {"сукня": set(_СЛОТИ.БАЗОВИЙ_ОДЯГ),
 def займає(слот):
     """Слоти, які річ цього слота робить зайнятими в образі (сама — завжди)."""
     return set(_ЗАЙМАЄ.get(слот) or ()) | ({слот} if слот else set())
+
+
+# Комплект, який вона назвала своїм («мій костюм»), на кадрі — кілька речей: зір кладе жакет костюма у верхній шар,
+# жилет чи блузу — у верх, штани чи спідницю — у низ, і кожна з них лишається окремою річчю її гардероба. «Mine» моделі
+# досі тримався лише на місцях, які комплект займає (верх і низ), і жакет її костюма ставав «невідомо чиїм»: в образ
+# ішли жилет без рукавів і штани (проба «гардероб-фото» напряму #6058, кадр ж-07047).
+def частина_названої(слот, названий):
+    """Чи річ цього слота може бути річчю, яку вона назвала на цьому слоті: та сама річ на тому самому місці
+    (`займають_одне`) чи частина названого нею комплекту (`slots.ЧАСТИНИ_КОМПЛЕКТУ`)."""
+    return займають_одне(слот, названий) or (названий == "комплект" and слот in _СЛОТИ.ЧАСТИНИ_КОМПЛЕКТУ)
 
 
 def займають_одне(а, б):
