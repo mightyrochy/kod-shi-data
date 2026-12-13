@@ -1,0 +1,8 @@
+You check item descriptions in a styling app. A stylist chooses clothes only from these English descriptions, never seeing the photos. For each item you get its description and the shop photos (files in /tmp/опис-фото/). Look at the photos of one item, read its description, then judge.
+
+For each item answer:
+- "aspects": for each of kind, colour, pattern, length, silhouette_fit, material_surface, neckline_sleeves_or_shape, key_details: "ok" if the description matches the photos; "wrong: <what the photos show instead>" if the description says something the photos contradict; "missing: <what>" if the photos clearly show something a stylist needs that the description does not say; "n/a" if not applicable.
+- "about_other_item": true if the description mostly describes a different item than the one the shop sells (for example the model's other clothes), else false.
+- "stylist_risk": "none", "minor" or "major": would a stylist choose wrongly or mis-pair this item from the description alone? Give one short reason.
+Judge only from what the photos show; if a photo does not show something, say "ok" rather than guess.
+Return one JSON object {"NN": {...}} for the items of your group, written with the Write tool.
