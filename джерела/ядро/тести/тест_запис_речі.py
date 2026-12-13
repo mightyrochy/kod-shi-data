@@ -2201,3 +2201,36 @@ class ПоляДочитаніДляПравил(unittest.TestCase):
         вирок = суд.судити_річ(сукня, ситуації.ситуація("с5"), знання.профіль_суду(тіло))
         self.assertNotIn("візерунок", str(вирок.чекліст["K-PAL-10"].get("поле", "")))
         self.assertEqual(з["ж-12319@musthave.ua"]["код"]["length"], "low_calf–ankle")
+
+
+class ДочитуванняПолівПравил(unittest.TestCase):
+    """Запис за описом: поля, які читають правила корпусу про річ цього місця (`запис.поля_правил`), а перша відповідь
+    фактів їх не дала, модель дочитує з того самого опису одним викликом (`дочитати` моста). Дочитане ставиться лише там,
+    де запису бракувало поля. ДО: таке поле лишалось порожнім, і правило на ній мовчало («немає_входу»)."""
+
+    def test_міст_просить_і_дописує_лише_поля_без_входу(self):
+        import json
+        import міст_річ
+        from ядро import запис
+
+        self.assertIn("print", запис.поля_правил("верх"))
+        self.assertIn("tread", запис.поля_правил("взуття"))
+        self.assertNotIn("tread", запис.поля_правил("верх"))
+        опис = "A plain black cotton shirt with long sleeves and a buttoned front."
+        вхід = {"опис_фото": "факти", "опис_речі": опис, "місце_речі": "top"}
+        перша = json.dumps({"code": {"kind": "shirt", "sleeve_length": "wrist", "colour": [{"shade": "black"}]}})
+        р = json.loads(міст_річ.річ_з_фото(dict(вхід, відповідь_моделі=перша)))
+        поля = р["дочитати"]["поля"]
+        self.assertIn("print", поля)
+        self.assertNotIn("colour", поля)
+        self.assertIn("Answer only these fields", р["дочитати"]["промпт"])
+        self.assertIn(опис, р["дочитати"]["промпт"])
+        словник = json.loads(р["дочитати"]["промпт"].split("Vocabulary: ")[1].splitlines()[0])
+        self.assertLessEqual(set(словник["code"]) | set(словник["estimates"]), set(поля))
+        друга = json.dumps({"code": {"print": "none", "colour": [{"shade": "white"}], "shine": "unknown"}})
+        р2 = json.loads(міст_річ.річ_з_фото(dict(вхід, відповідь_моделі=перша, відповідь_дочитування=друга)))
+        self.assertNotIn("дочитати", р2)
+        код = р2["мітки_речі"]["code"]
+        self.assertEqual(код["print"], "none")
+        self.assertEqual(код["colour"], [{"shade": "black"}])
+        self.assertNotIn("shine", {к for к, в in код.items() if в != "unknown"})
