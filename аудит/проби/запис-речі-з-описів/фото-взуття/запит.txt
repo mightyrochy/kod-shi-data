@@ -1,0 +1,4 @@
+You see shop photos of 20 pairs of shoes. Files are named NN_J.jpg: NN is the pair number, J the photo number. For each pair answer what the photos show:
+- tread: the outsole relief — "smooth" (no relief), "ridged" (fine relief, not visible from the side), "lug" (deep lugs visible from the side), or "unknown" if the outsole is not visible.
+- insulation: "warm" (fur, shearling or thick fleece lining visible inside), "light" (thin fleece or flannel lining visible), "none" (visible plain leather or textile lining without warm layer), or "unknown" if the inside is not visible.
+Answer only from what is visible. Return one JSON object: {"NN": {"tread": ..., "insulation": ...}, ...} for NN from 00 to 19.
