@@ -197,11 +197,13 @@
    "значення": {
     "коди": [
      "notch",
-     "peak"
+     "peak",
+     "shawl"
     ],
     "межі": {
      "notch": "lapel meets the collar at an open notch",
-     "peak": "lapel point projects upward above the collar junction"
+     "peak": "lapel point projects upward above the collar junction",
+     "shawl": "continuous rounded lapel without a notch"
     }
    }
   },
@@ -333,7 +335,9 @@
      "centre",
      "hood",
      "hip",
-     "thigh"
+     "thigh",
+     "edge",
+     "vamp"
     ],
     "межі": {
      "neckline": "edge of the neck opening or collar",
@@ -358,7 +362,13 @@
      "centre": "main element of jewellery",
      "hood": "on the hood",
      "hip": "at the hip",
-     "thigh": "on the thigh"
+     "thigh": "on the thigh",
+     "edge": "along the edge",
+     "vamp": "front of shoe upper"
+    },
+    "синоніми": {
+     "sides": "side",
+     "hips": "hip"
     }
    }
   },
@@ -1816,7 +1826,11 @@
        "polyamide",
        "acrylic",
        "elastane",
-       "metallic_yarn"
+       "metallic_yarn",
+       "ramie",
+       "hemp",
+       "polyethylene",
+       "polyurethane"
       ],
       "межі": {
        "cotton": "cotton",
@@ -1836,9 +1850,18 @@
        "polyamide": "polyamide, nylon",
        "acrylic": "acrylic",
        "elastane": "elastane, spandex, lycra",
-       "metallic_yarn": "lurex, metallic thread"
+       "metallic_yarn": "lurex, metallic thread",
+       "ramie": "ramie bast fibre",
+       "hemp": "hemp fibre",
+       "polyethylene": "polyethylene fibre",
+       "polyurethane": "polyurethane in the shop composition"
       },
-      "синоніми": {"nylon": "polyamide", "spandex": "elastane", "tencel": "lyocell", "polyacrylic": "acrylic"}
+      "синоніми": {
+       "nylon": "polyamide",
+       "spandex": "elastane",
+       "tencel": "lyocell",
+       "polyacrylic": "acrylic"
+      }
      },
      "share": {
       "число": "%"
@@ -1950,7 +1973,16 @@
      "canvas",
      "softshell",
      "membrane",
-     "oxford"
+     "oxford",
+     "twill",
+     "taffeta",
+     "batiste",
+     "tapestry",
+     "muslin",
+     "bengaline",
+     "chambray",
+     "linen",
+     "voile"
     ],
     "межі": {
      "plain": "fabric is visible without a distinctive named or recognisable type",
@@ -1977,7 +2009,19 @@
      "canvas": "firm, closely woven plain cloth, typically heavier than shirting or Oxford cloth",
      "softshell": "a flexible technical shell fabric, typically with a woven face and a backing",
      "membrane": "a technical fabric with a membrane layer stated by the shop; shine alone does not show a membrane",
-     "oxford": "Oxford cloth, a woven basket structure with visible groups of yarns; distinguish it from plain shirting"
+     "oxford": "Oxford cloth, a woven basket structure with visible groups of yarns; distinguish it from plain shirting",
+     "twill": "twill weave with diagonal ribs",
+     "taffeta": "crisp smooth taffeta",
+     "batiste": "lightweight fine batiste",
+     "tapestry": "tapestry fabric",
+     "muslin": "light muslin",
+     "bengaline": "ribbed bengaline",
+     "chambray": "plain-weave chambray",
+     "linen": "linen fabric named as such, without any inference about fibre percentages",
+     "voile": "fine sheer voile"
+    },
+    "синоніми": {
+     "chino_twill": "twill"
     }
    },
    "невідомо": "the fabric is indistinct and the shop does not name its type"
@@ -2258,13 +2302,20 @@
        "printed",
        "woven_in",
        "knitted_in",
-       "dyed"
+       "dyed",
+       "embossed",
+       "embroidered"
       ],
       "межі": {
        "printed": "paint on the surface, the reverse is lighter",
        "woven_in": "pattern from the weave (jacquard, woven check), same or inverted on both sides",
        "knitted_in": "pattern of loops in another colour",
-       "dyed": "blurred transitions (tie-dye, gradient, wash)"
+       "dyed": "blurred transitions (tie-dye, gradient, wash)",
+       "embossed": "relief produced by embossing",
+       "embroidered": "embroidered motif"
+      },
+      "синоніми": {
+       "embroidery": "embroidered"
       }
      },
      "scale": {
@@ -2381,7 +2432,13 @@
        "hip",
        "thigh",
        "details",
-       "edge"
+       "edge",
+       "sole",
+       "vamp",
+       "bodice",
+       "skirt",
+       "collar",
+       "straps"
       ],
       "межі": {
        "neckline": "edge of the neck opening or collar",
@@ -2408,10 +2465,21 @@
        "hip": "at the hip",
        "thigh": "on the thigh",
        "details": "on individual construction details",
-       "edge": "along an edge or binding"
+       "edge": "along an edge or binding",
+       "sole": "on the sole",
+       "vamp": "front of shoe upper",
+       "bodice": "bodice of a garment",
+       "skirt": "skirt section",
+       "collar": "collar",
+       "straps": "on the straps"
+      },
+      "синоніми": {
+       "sides": "side",
+       "strap": "straps"
       }
      }
-    }
+    },
+    "назва_замість_об'єкта": "motif"
    },
    "невідомо": "the photo is blurry or shows only a fragment"
   },
@@ -2466,7 +2534,16 @@
        "logo",
        "military_insignia",
        "chain",
-       "buttons"
+       "buttons",
+       "buckle",
+       "zip",
+       "rivets",
+       "lettering",
+       "eyelets",
+       "braiding",
+       "stitching",
+       "fastening",
+       "hardware"
       ],
       "межі": {
        "embroidery": "threads stitched into the fabric as a picture",
@@ -2489,7 +2566,23 @@
        "logo": "patch, metal plate, embossing, printed brand mark or lettering",
        "military_insignia": "chevron, shoulder board, patch of the Armed Forces of Ukraine or a unit; vs logo: an army mark, not a brand",
        "chain": "decorative chain",
-       "buttons": "decorative buttons that do not fasten"
+       "buttons": "decorative buttons that do not fasten",
+       "buckle": "buckle used as trim",
+       "zip": "visible zip trim",
+       "rivets": "metal rivets",
+       "lettering": "decorative lettering",
+       "eyelets": "reinforced decorative holes",
+       "braiding": "decorative braid",
+       "stitching": "visible decorative stitching",
+       "fastening": "visible decorative fastening with no more specific code",
+       "hardware": "visible decorative hardware without a more specific form"
+      },
+      "синоніми": {
+       "buckles": "buckle",
+       "zipper": "zip",
+       "rivet": "rivets",
+       "appliqué": "applique",
+       "braided": "braiding"
       }
      },
      "where": {
@@ -2516,7 +2609,22 @@
        "centre",
        "hood",
        "hip",
-       "thigh"
+       "thigh",
+       "edge",
+       "vamp",
+       "ankle",
+       "collar",
+       "straps",
+       "armhole",
+       "chest",
+       "tongue",
+       "sole",
+       "footbed",
+       "top",
+       "instep",
+       "bodice",
+       "belt",
+       "crown"
       ],
       "межі": {
        "neckline": "edge of the neck opening or collar",
@@ -2541,7 +2649,28 @@
        "centre": "main element of jewellery",
        "hood": "on the hood",
        "hip": "at the hip",
-       "thigh": "on the thigh"
+       "thigh": "on the thigh",
+       "edge": "along the edge",
+       "vamp": "front of shoe upper",
+       "ankle": "around the ankle",
+       "collar": "collar",
+       "straps": "on the straps",
+       "armhole": "at the armhole",
+       "chest": "chest",
+       "tongue": "on the shoe tongue",
+       "sole": "on the sole",
+       "footbed": "on the footbed",
+       "top": "at the top",
+       "instep": "over the instep",
+       "bodice": "bodice of a garment",
+       "belt": "on the belt",
+       "crown": "on the crown"
+      },
+      "синоніми": {
+       "sides": "side",
+       "hips": "hip",
+       "armholes": "armhole",
+       "strap": "straps"
       }
      },
      "count": {
@@ -2551,7 +2680,9 @@
        "scattered",
        "solid"
       ],
-      "синоніми": {"two": "one"},
+      "синоніми": {
+       "two": "one"
+      },
       "межі": {
        "one": "one or two elements",
        "several": "from three to about ten separate elements",
@@ -2593,7 +2724,11 @@
        "stars",
        "bow",
        "figurative",
-       "ukrainian_ethno"
+       "ukrainian_ethno",
+       "scalloped",
+       "logo",
+       "bird",
+       "chevron"
       ],
       "межі": {
        "stripes": "lines in one direction; vs check: they do not cross",
@@ -2614,7 +2749,17 @@
        "stars": "stars as the main motif",
        "bow": "a bow as a shape or motif",
        "figurative": "people, objects, landscapes, scenes; vs animals and plants: other subject",
-       "ukrainian_ethno": "recognisable Ukrainian folk motif; use the evidence of the motif, its technique or shop identification"
+       "ukrainian_ethno": "recognisable Ukrainian folk motif; use the evidence of the motif, its technique or shop identification",
+       "scalloped": "repeated rounded scallops",
+       "logo": "a brand emblem",
+       "bird": "bird motif",
+       "chevron": "chevron motif"
+      },
+      "синоніми": {
+       "scallop": "scalloped",
+       "scalloped edge": "scalloped",
+       "heart": "hearts",
+       "star": "stars"
       }
      }
     }
@@ -2672,7 +2817,22 @@
        "tab",
        "shoulder_pads",
        "flap",
-       "bias"
+       "bias",
+       "pockets",
+       "flare",
+       "cuffs",
+       "straps",
+       "seam",
+       "darts",
+       "tie",
+       "taper",
+       "collar",
+       "zip",
+       "raglan",
+       "ribbing",
+       "fringe",
+       "vent",
+       "button_placket"
       ],
       "межі": {
        "pleats": "pressed even pleats; vs gathers: even and pressed",
@@ -2695,7 +2855,28 @@
        "tab": "adjusting strap",
        "shoulder_pads": "shaped raised shoulder",
        "flap": "bag flap over the opening",
-       "bias": "fabric cut diagonally across the grain, the bias cut"
+       "bias": "fabric cut diagonally across the grain, the bias cut",
+       "pockets": "pockets present, type in pockets",
+       "flare": "a flared section",
+       "cuffs": "sleeve or leg cuffs",
+       "straps": "garment straps",
+       "seam": "a visible construction seam",
+       "darts": "stitched darts shaping the piece",
+       "tie": "a tie as part of the cut",
+       "taper": "a section narrowing towards the end",
+       "collar": "a collar, type in collar",
+       "zip": "a zip as a construction detail",
+       "raglan": "raglan sleeve seam",
+       "ribbing": "a distinct section of rib knit",
+       "fringe": "fringe on the edge",
+       "vent": "a vent opening",
+       "button_placket": "placket with buttons"
+      },
+      "синоніми": {
+       "flared": "flare",
+       "tabs": "tab",
+       "tapered": "taper",
+       "ribs": "ribbing"
       }
      },
      "where": {
@@ -2722,7 +2903,23 @@
        "centre",
        "hood",
        "hip",
-       "thigh"
+       "thigh",
+       "skirt",
+       "vamp",
+       "edge",
+       "bodice",
+       "ankle",
+       "collar",
+       "chest",
+       "top",
+       "instep",
+       "legs",
+       "straps",
+       "sole",
+       "knee",
+       "armhole",
+       "crown",
+       "brim"
       ],
       "межі": {
        "neckline": "edge of the neck opening or collar",
@@ -2747,7 +2944,29 @@
        "centre": "main element of jewellery",
        "hood": "on the hood",
        "hip": "at the hip",
-       "thigh": "on the thigh"
+       "thigh": "on the thigh",
+       "skirt": "skirt section",
+       "vamp": "front of shoe upper",
+       "edge": "along the edge",
+       "bodice": "bodice of a garment",
+       "ankle": "around the ankle",
+       "collar": "collar",
+       "chest": "chest",
+       "top": "at the top",
+       "instep": "over the instep",
+       "legs": "along the legs",
+       "straps": "on the straps",
+       "sole": "on the sole",
+       "knee": "at the knee",
+       "armhole": "at the armhole",
+       "crown": "on the crown",
+       "brim": "on the brim"
+      },
+      "синоніми": {
+       "sides": "side",
+       "hips": "hip",
+       "armholes": "armhole",
+       "strap": "straps"
       }
      }
     }
@@ -2834,7 +3053,13 @@
        "clip_on",
        "toggle",
        "clip_catch",
-       "claw_clip"
+       "claw_clip",
+       "drawstring",
+       "pin",
+       "tab",
+       "clasp",
+       "hinge",
+       "belt"
       ],
       "межі": {
        "buttons": "button through a buttonhole",
@@ -2855,7 +3080,23 @@
        "clip_on": "holds the ear by a clip, no piercing",
        "toggle": "bar through a ring",
        "clip_catch": "hair clip with a latch",
-       "claw_clip": "spring-toothed hair claw"
+       "claw_clip": "spring-toothed hair claw",
+       "drawstring": "a cord drawn through a casing",
+       "pin": "a fastening pin",
+       "tab": "a fastening tab",
+       "clasp": "a clasp of unspecified type",
+       "hinge": "hinged fastening",
+       "belt": "a belt acting as the closure"
+      },
+      "синоніми": {
+       "tie": "ties",
+       "turn-lock": "twist_lock",
+       "turn_lock": "twist_lock",
+       "lace": "laces",
+       "lace-up": "laces",
+       "button": "buttons",
+       "hook-and-loop": "velcro",
+       "tabs": "tab"
       }
      },
      "where": {
@@ -2879,7 +3120,16 @@
        "flap",
        "band",
        "ends",
-       "centre"
+       "centre",
+       "ankle",
+       "top",
+       "vamp",
+       "hood",
+       "collar",
+       "straps",
+       "edge",
+       "instep",
+       "hip"
       ],
       "межі": {
        "neckline": "edge of the neck opening or collar",
@@ -2901,7 +3151,28 @@
        "flap": "bag flap",
        "band": "band or ribbon of a hat",
        "ends": "short ends of a scarf or belt",
-       "centre": "main element of jewellery"
+       "centre": "main element of jewellery",
+       "ankle": "around the ankle",
+       "top": "at the top",
+       "vamp": "front of shoe upper",
+       "hood": "on the hood",
+       "collar": "collar",
+       "straps": "on the straps",
+       "edge": "along the edge",
+       "instep": "over the instep",
+       "hip": "hip level"
+      },
+      "синоніми": {
+       "sides": "side",
+       "hips": "hip",
+       "strap": "straps",
+       "bag top": "top",
+       "top opening": "top",
+       "top edge": "top",
+       "bag top opening": "top",
+       "bag opening": "top",
+       "bag top edge": "top",
+       "ankle strap": "ankle"
       }
      },
      "visibility": {
@@ -2976,7 +3247,9 @@
        "ends",
        "centre",
        "hip",
-       "thigh"
+       "thigh",
+       "chest",
+       "inside"
       ],
       "межі": {
        "neckline": "edge of the neck opening or collar",
@@ -3000,7 +3273,13 @@
        "ends": "short ends of a scarf or belt",
        "centre": "main element of jewellery",
        "hip": "at the hip",
-       "thigh": "on the thigh"
+       "thigh": "on the thigh",
+       "chest": "chest",
+       "inside": "inside the item"
+      },
+      "синоніми": {
+       "sides": "side",
+       "hips": "hip"
       }
      },
      "count": {
@@ -3010,7 +3289,9 @@
        "scattered",
        "solid"
       ],
-      "синоніми": {"two": "one"},
+      "синоніми": {
+       "two": "one"
+      },
       "межі": {
        "one": "one or two elements",
        "several": "from three to about ten separate elements",
@@ -3121,7 +3402,8 @@
        "halter",
        "one_shoulder",
        "off_shoulder",
-       "draped"
+       "draped",
+       "straight"
       ],
       "межі": {
        "collar": "the collar defines the neckline",
@@ -3134,7 +3416,11 @@
        "halter": "straps meet at the neck",
        "one_shoulder": "one shoulder bare",
        "off_shoulder": "both shoulders bare, edge below the shoulders",
-       "draped": "soft folds on the bust"
+       "draped": "soft folds on the bust",
+       "straight": "a straight horizontal top edge"
+      },
+      "синоніми": {
+       "heart": "sweetheart"
       }
      },
      "depth": {
@@ -3154,7 +3440,8 @@
        "waist": "narrowest part of the torso above the navel; above the hip bones"
       }
      }
-    }
+    },
+    "назва_замість_об'єкта": "shape"
    },
    "невідомо": "the neckline is covered"
   },
@@ -3257,6 +3544,10 @@
      "puff": "volume at the shoulder",
      "flutter": "short flared piece over the shoulder",
      "batwing": "deep armhole to the waist"
+    },
+    "синоніми": {
+     "bell_flared": "flared",
+     "flare": "flared"
     }
    },
    "невідомо": "the arm is bent or covered"
@@ -3295,6 +3586,10 @@
      "cocoon": "widest in the middle, hem narrowed",
      "tapered": "narrows downwards",
      "mermaid": "narrow to the knee, sharp flare below"
+    },
+    "синоніми": {
+     "A-line": "a_line",
+     "trapeze": "a_line"
     }
    },
    "невідомо": "only part of the item is shown or it is folded",
@@ -3622,7 +3917,10 @@
      "winter",
      "all_season"
     ],
-    "синоніми": {"autumn": "spring_autumn", "fall": "spring_autumn"},
+    "синоніми": {
+     "autumn": "spring_autumn",
+     "fall": "spring_autumn"
+    },
     "межі": {
      "summer": "\"summer\"",
      "spring_autumn": "\"demi-season\", \"spring\", \"autumn\"",
@@ -3667,7 +3965,9 @@
      "resort",
      "home"
     ],
-    "синоніми": {"sleep": "home"},
+    "синоніми": {
+     "sleep": "home"
+    },
     "межі": {
      "everyday": "\"casual\", \"everyday\"",
      "office": "\"business\", \"office\"",
@@ -3983,6 +4283,19 @@
    },
    "не_певний": "from the photo — a range \"4–6\""
   },
+  "heel_max_cm": {
+   "де": [
+    "взуття"
+   ],
+   "кратність": "одне",
+   "джерела": [
+    "крамниця"
+   ],
+   "означення": "An upper bound only, as stated by the shop. The actual heel height is unknown.",
+   "значення": {
+    "число": "см"
+   }
+  },
   "heel_shape": {
    "де": [
     "взуття"
@@ -4004,7 +4317,9 @@
      "wedge",
      "sculpted"
     ],
-    "синоніми": {"flat": "none"},
+    "синоніми": {
+     "flat": "none"
+    },
     "межі": {
      "none": "flat sole, heel up to 1 cm",
      "stiletto": "thin, under 1 cm at the bottom, from 7 cm",
@@ -4108,7 +4423,7 @@
     "фото",
     "крамниця"
    ],
-   "означення": "Toe shape seen from above. With only side-view photos, use the shop’s explicit description or write unknown.",
+   "означення": "For compatibility, use open for an open toe. Otherwise give its contour when known. Always record contour separately in toe_contour.",
    "значення": {
     "коди": [
      "round",
@@ -4245,6 +4560,10 @@
      "crossed": "several straps cross over the foot; vs the rest: the crossing is visible",
      "t_bar": "lengthwise strap from toe to ankle joined to a cross strap; vs instep: has the lengthwise strap",
      "ankle": "strap closed around the leg above the heel bone; vs instep: above the foot"
+    },
+    "синоніми": {
+     "ankle strap": "ankle",
+     "instep strap": "instep"
     }
    }
   },
@@ -4287,7 +4606,8 @@
        "asymmetric": "one side of the opening is lower; vs the rest: the line is not mirrored"
       }
      }
-    }
+    },
+    "назва_замість_об'єкта": "depth"
    },
    "невідомо": "the shoe is seen only from the side or back"
   },
@@ -4310,7 +4630,9 @@
      "round",
      "barrel",
      "pouch",
-     "envelope"
+     "envelope",
+     "rectangle",
+     "rounded_rectangle"
     ],
     "межі": {
      "east_west": "rectangle wider than tall",
@@ -4321,7 +4643,14 @@
      "round": "circle or oval",
      "barrel": "barrel lying or standing",
      "pouch": "soft with a drawstring",
-     "envelope": "flat rectangle with a full-width flap"
+     "envelope": "flat rectangle with a full-width flap",
+     "rectangle": "rectangular body, orientation unspecified",
+     "rounded_rectangle": "rectangle with rounded corners"
+    },
+    "синоніми": {
+     "rectangular": "rectangle",
+     "trapezoid": "trapeze",
+     "rounded rectangle": "rounded_rectangle"
     }
    }
   },
@@ -4383,7 +4712,9 @@
        "scattered",
        "solid"
       ],
-      "синоніми": {"two": "one"},
+      "синоніми": {
+       "two": "one"
+      },
       "межі": {
        "one": "one or two elements",
        "several": "from three to about ten separate elements",
@@ -4606,7 +4937,9 @@
        "scattered",
        "solid"
       ],
-      "синоніми": {"two": "one"},
+      "синоніми": {
+       "two": "one"
+      },
       "межі": {
        "one": "one or two elements",
        "several": "from three to about ten separate elements",
@@ -4911,13 +5244,33 @@
   },
   "other_observations": {
    "де": [
-    "верх", "низ", "сукня", "комплект", "верхній_шар", "взуття", "сумка", "головний_убір", "шарф", "пояс",
-    "сережки", "кольє", "браслет", "каблучка", "брошка", "волосся", "інше"
+    "верх",
+    "низ",
+    "сукня",
+    "комплект",
+    "верхній_шар",
+    "взуття",
+    "сумка",
+    "головний_убір",
+    "шарф",
+    "пояс",
+    "сережки",
+    "кольє",
+    "браслет",
+    "каблучка",
+    "брошка",
+    "волосся",
+    "інше"
    ],
    "кратність": "одне",
-   "джерела": ["фото", "крамниця"],
+   "джерела": [
+    "фото",
+    "крамниця"
+   ],
    "означення": "In your own words, record every further observable or stated fact about this item that no other field captures. Attribute facts to the shop when they come from its text.",
-   "значення": {"текст": true}
+   "значення": {
+    "текст": true
+   }
   },
   "stretch": {
    "де": [
@@ -4962,6 +5315,103 @@
      "on_back",
      "on_waist"
     ]
+   }
+  },
+  "groove_layout": {
+   "де": [
+    "взуття"
+   ],
+   "кратність": "одне",
+   "джерела": [
+    "фото",
+    "крамниця"
+   ],
+   "означення": "Visible direction of the outsole grooves. Location alone does not give direction.",
+   "значення": {
+    "коди": [
+     "transverse",
+     "longitudinal",
+     "chevron",
+     "diagonal",
+     "circular",
+     "wavy",
+     "mixed"
+    ],
+    "межі": {
+     "transverse": "across the sole",
+     "longitudinal": "along the sole",
+     "chevron": "chevron or zigzag",
+     "diagonal": "oblique",
+     "circular": "circular or concentric",
+     "wavy": "waves",
+     "mixed": "multiple directions"
+    }
+   }
+  },
+  "sole_flex": {
+   "де": [
+    "взуття"
+   ],
+   "кратність": "одне",
+   "джерела": [
+    "крамниця"
+   ],
+   "означення": "Explicit statement about sole flexibility. Thickness and appearance do not establish it.",
+   "значення": {
+    "коди": [
+     "flexible",
+     "stiff",
+     "intermediate"
+    ],
+    "межі": {
+     "flexible": "flexible",
+     "stiff": "rigid",
+     "intermediate": "moderately flexible"
+    }
+   }
+  },
+  "sole_attachment": {
+   "де": [
+    "взуття"
+   ],
+   "кратність": "одне",
+   "джерела": [
+    "крамниця"
+   ],
+   "означення": "How the sole is attached to the upper. A visible seam alone does not establish the method.",
+   "значення": {
+    "коди": [
+     "cemented",
+     "stitched",
+     "welted",
+     "direct_moulded"
+    ],
+    "межі": {
+     "cemented": "glued",
+     "stitched": "sewn to upper",
+     "welted": "welted construction",
+     "direct_moulded": "moulded onto upper"
+    }
+   }
+  },
+  "resoling": {
+   "де": [
+    "взуття"
+   ],
+   "кратність": "одне",
+   "джерела": [
+    "крамниця"
+   ],
+   "означення": "Explicit statement about replacing the sole. Replaceable heel tips do not imply a replaceable sole.",
+   "значення": {
+    "коди": [
+     "yes",
+     "no"
+    ],
+    "межі": {
+     "yes": "replaceable sole",
+     "no": "sole cannot be replaced"
+    }
    }
   }
  }
