@@ -113,7 +113,7 @@ class ЗаписЗОпису(unittest.TestCase):
         for дані in (запис.з_опису("Open back.", відповідь(код), "взуття"),
                      {"місце": "взуття", "код": код, "повний_запис": True}):
             пара = річ.читати({"id": "сабо", "слот": "взуття", "мітки_речі": дані})
-            self.assertEqual(погода._сезон_взуття(пара, для_дня), ("не", "item_failed_weather_of_day"))
+            self.assertEqual(погода._сезон_і_будова(пара, для_дня), ("не", "item_failed_weather_of_day"))
             self.assertEqual(пара.код["heel_back"].межі, ("open", "strap"))
         for фіксація in ("open", "strap"):
             відп = відповідь(dict(код, heel_back=фіксація))
@@ -133,7 +133,7 @@ class ЗаписЗОпису(unittest.TestCase):
                 with self.subTest(задник=фіксація, вхід=дані.get("повний_запис")):
                     пара = річ.читати({"id": "сабо", "слот": "взуття", "мітки_речі": дані})
                     self.assertEqual(пара.код["heel_opening"].значення, "open")
-                    self.assertEqual(погода._сезон_взуття(пара, мороз), ("не", "item_failed_weather_of_day"))
+                    self.assertEqual(погода._сезон_і_будова(пара, мороз), ("не", "item_failed_weather_of_day"))
 
     def test_отвір_і_контур_носка_незалежні(self):
         опис = "An almond-shaped peep toe."
