@@ -2137,3 +2137,23 @@ class КодЗУточненням(unittest.TestCase):
     def test_запити_просять_код_з_уточненням(self):
         self.assertIn('{"value": <value>, "exact": <the exact word>}', запис.підказка_фактів("A dress.", "сукня"))
         self.assertIn('{"value": <code>, "exact": <your word>}', запис.підказка(True))
+
+
+class ТипСумки(unittest.TestCase):
+    """Тип сумки — окреме поле запису `bag_type` (власник 13.12: форми сумок «важлива властивість сумок»). ДО: вид
+    сумки в 1 450 записах був просто `bag`, а `bag_shape` каже лише обрис. Вхід — записи каталогу цілком."""
+
+    def test_тип_сумки_доходить_до_речі(self):
+        from ядро.записи_речей import записи
+
+        з = записи()
+        for ід, тип in (("ж53-8e1a8edeb56c68e4bf27@cultboutique.com.ua", "hobo"),
+                        ("ж53-13239b9384cd95439c35@favoriteshoes.com.ua", "baguette")):
+            with self.subTest(ід):
+                р = річ.читати({"id": ід, "слот": "сумка", "назва": ід, "ціна": 1000,
+                                "фото": ["https://example.org/x.jpg"], "мітки_речі": з[ід]})
+                self.assertEqual(р.код["bag_type"].значення, тип)
+
+    def test_запит_фактів_сумки_просить_тип(self):
+        self.assertIn('"bag_type":', запис.підказка_фактів("A bag.", "сумка"))
+        self.assertNotIn('"bag_type":', запис.підказка_фактів("A dress.", "сукня"))
