@@ -4816,7 +4816,7 @@ console.log(JSON.stringify(результат));
                           for п in ("ж-14651@wearme.ua", "ж-14655@wearme.ua", "ж-14653@wearme.ua")],
                          ["бежевий шарф", "бежевий шарф", "коричневий шарф"])
         self.assertEqual(Н.назва_речі({"kind": Факт("skirt", "фото")}, "низ", "pale_yellowish_pink")["з"],
-                         "бежеву спідницю")
+                         "білу спідницю")  # описи записів 13.12 (#5985) звуть його «white» — правило «назви_відтінків»
         self.assertEqual([Н.слово_ознаки("color", к) for к in ("light_brownish_gray", "light_brown", "moderate_brown",
                                                                 "brownish_gray", "moderate_pink")],
                          ["бежевий", "бежевий", "коричневий", "сірий", "рожевий"])
