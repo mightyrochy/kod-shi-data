@@ -1,0 +1,28 @@
+{
+ "версія": 1,
+ "запит": {
+  "model": "claude-sonnet-5-5",
+  "max_tokens": 4000,
+  "messages": [
+   {
+    "role": "user",
+    "content": [
+     {
+      "type": "text",
+      "text": "{\"task\": {\"role\": \"You read the description of an outfit and list its items as data.\", \"rules\": [\"One object per item — garment, shoes, bag, accessory, jewelry — in the order of the description, with its words and hex.\", \"One item carries one thing — of two alternatives list the first; a note in brackets is not an item.\", \"Slot \\\"accessory\\\" is for an item no other slot fits.\", \"\\\"is_outfit\\\" says whether the description is an outfit: no — when in place of items it has a refusal, a question or a note.\"], \"limits\": [\"Rely only on the input: do not invent what it does not contain.\", \"The answer is one JSON object following \\\"answer_schema\\\", without explanations and without ```.\"], \"language\": \"English\", \"answer\": \"ITEM_LIST\", \"answer_schema\": {\"is_outfit\": \"yes|no\", \"items\": [{\"name\": \"<what the item is>\", \"details\": \"<its cut, length and fabric>\", \"slot\": \"top|bottom|dress|set|outerwear|shoes|bag|scarf|headwear|belt|tights|socks|jewelry|earrings|collar_necklace|necklace|brooch|bracelet|ring|glasses|gloves|watch|swimwear|underwear|accessory\", \"color_hex\": \"<#rrggbb or null>\", \"worn\": \"<true, or false when the description says the outfit goes without it>\"}]}, \"input\": [\"\\\"description\\\" — the outfit description\"]}, \"description\": \"Tailored black crepe dress, knee-length, with a modest round neckline, long sleeves and a softly fitted waist, in charcoal black (#1C1C1E), matte viscose-blend crepe\\n\\nLong wool-blend coat, midi length, single-breasted with a clean collar, in deep charcoal (#2B2B2E), brushed wool (winter morning, so an outer layer is needed)\\n\\nOpaque tights, full length, in black (#111111), matte nylon-elastane, 80 denier\\n\\nClosed-toe leather pumps, low block heel, in black (#141414), smooth leather\\n\\nStructured leather handbag, medium, top handle with a small clasp, in black (#161616), matte leather\\n\\nSilver stud earrings, small round, in polished silver (#C0C0C0), sterling silver\\n\\nFine silver chain necklace with a small plain pendant, short length resting at the collarbone, in silver (#C8C8CC), sterling silver\\n\\nThin silver bangle, plain and smooth, in silver (#BFBFC4), sterling silver\\n\\nSoft wool scarf, folded loosely, in dark grey (#4A4A4F), fine merino, to be worn or carried as the cold requires\\n\\nWhy this outfit works: Black and charcoal tones keep the look solemn, neat and respectful for a close family member at a morning funeral, while the wool coat and scarf cover the winter cold. The dress has a quiet, continuous line with a modest neckline and sleeves, so nothing draws attention and the focus stays on the occasion. The silver jewellery you asked for is delicate and understated, and its cool tone stands out gently against the dark fabrics and suits the warm depth of your skin, hair and eyes. Low block heels and opaque tights make it comfortable and appropriate for standing and walking, whatever the ground turns out to be.\"}"
+     }
+    ]
+   }
+  ],
+  "temperature": 1
+ },
+ "відповідь": {
+  "status": 200,
+  "contentType": "application/json",
+  "headers": {
+   "x-model": "claude:sonnet"
+  },
+  "body": "{\"content\":[{\"type\":\"text\",\"text\":\"{\\\"is_outfit\\\":\\\"yes\\\",\\\"items\\\":[{\\\"name\\\":\\\"Tailored black crepe dress\\\",\\\"details\\\":\\\"knee-length, modest round neckline, long sleeves, softly fitted waist, matte viscose-blend crepe\\\",\\\"slot\\\":\\\"dress\\\",\\\"color_hex\\\":\\\"#1C1C1E\\\",\\\"worn\\\":true},{\\\"name\\\":\\\"Long wool-blend coat\\\",\\\"details\\\":\\\"midi length, single-breasted, clean collar, brushed wool\\\",\\\"slot\\\":\\\"outerwear\\\",\\\"color_hex\\\":\\\"#2B2B2E\\\",\\\"worn\\\":true},{\\\"name\\\":\\\"Opaque tights\\\",\\\"details\\\":\\\"full length, matte nylon-elastane, 80 denier\\\",\\\"slot\\\":\\\"tights\\\",\\\"color_hex\\\":\\\"#111111\\\",\\\"worn\\\":true},{\\\"name\\\":\\\"Closed-toe leather pumps\\\",\\\"details\\\":\\\"low block heel, smooth leather\\\",\\\"slot\\\":\\\"shoes\\\",\\\"color_hex\\\":\\\"#141414\\\",\\\"worn\\\":true},{\\\"name\\\":\\\"Structured leather handbag\\\",\\\"details\\\":\\\"medium, top handle with a small clasp, matte leather\\\",\\\"slot\\\":\\\"bag\\\",\\\"color_hex\\\":\\\"#161616\\\",\\\"worn\\\":true},{\\\"name\\\":\\\"Silver stud earrings\\\",\\\"details\\\":\\\"small round, polished sterling silver\\\",\\\"slot\\\":\\\"earrings\\\",\\\"color_hex\\\":\\\"#C0C0C0\\\",\\\"worn\\\":true},{\\\"name\\\":\\\"Fine silver chain necklace with a small plain pendant\\\",\\\"details\\\":\\\"short length resting at the collarbone, sterling silver\\\",\\\"slot\\\":\\\"necklace\\\",\\\"color_hex\\\":\\\"#C8C8CC\\\",\\\"worn\\\":true},{\\\"name\\\":\\\"Thin silver bangle\\\",\\\"details\\\":\\\"plain and smooth, sterling silver\\\",\\\"slot\\\":\\\"bracelet\\\",\\\"color_hex\\\":\\\"#BFBFC4\\\",\\\"worn\\\":true},{\\\"name\\\":\\\"Soft wool scarf\\\",\\\"details\\\":\\\"folded loosely, fine merino\\\",\\\"slot\\\":\\\"scarf\\\",\\\"color_hex\\\":\\\"#4A4A4F\\\",\\\"worn\\\":true}]}\"}],\"usage\":{\"input_tokens\":2293,\"output_tokens\":575},\"stop_reason\":\"end_turn\"}",
+  "секунд": 3.149
+ }
+}
