@@ -107,7 +107,9 @@ def _ключі_пулу(колонки):
                          "Use alongside the warmth estimate. No statement means unknown. "
                          "Warmth does not establish rain protection."),
         ("reason", "why this item is here, if known"),
-        ("palette_branch", "palette match for this item"),
+        ("palette_branch", "palette match for this item: in a palette window of the day, on its edge, outside — the "
+                           "item's colour is known and lies in none of today's windows — or unknown when its colour is "
+                           "not known"),
     )
     return {к: опис for к, опис in ключі if к in колонки}
 
@@ -722,13 +724,13 @@ def _рядок(н, річ, кандидат):
     палітра = кандидат.get("факти_рангу", {})
     return {"n": н, "price": _значення(річ.ціна), "kind": СЛОТИ[річ.слот], "description": _значення(річ.опис),
             "warmth": _тепло(річ), "dressiness": _щабель(річ, "dressiness"),
-            "palette_branch": палітра.get("branch") or "unknown",
+            "palette_branch": палітра.get("branch") or ("outside" if палітра.get("outside") else "unknown"),
             "garment_length": _значення(річ.поля["довжина_виробу"].значення),
             "shop_measurements": _компактні_мірки(річ) or "unknown",
             "shop_composition": _склад_крамниці(річ) or "unknown",
             "shop_weather": _погода_крамниці(річ) or "unknown",
             "reason": кандидат["за"] or {"code": "no_reason"},
-            "rank_facts": {к: в for к, в in палітра.items() if к != "branch"}}
+            "rank_facts": {к: в for к, в in палітра.items() if к not in ("branch", "outside")}}
 
 
 def _стани(ситуація, речі, профіль, виконання):
@@ -880,6 +882,19 @@ def _спільне_образів(тіло):
             тіло["set"]["shared_checklist"] = разом
             for образ in вироки:
                 образ["checklist"] = {к: в for к, в in образ["checklist"].items() if к not in разом}
+    if len(вироки) > 1:
+        # Зауваження, яке з тим самим кодом і фактами стоїть у кожному образі, правдиве, але вибору між образами не
+        # дає (прогін 13.12, #6083: пояснення тепла верхнього шару в мороз, висота підбора на прогулянці, невідомий
+        # протектор її кедів). Воно лишається при кожному образі — на нього посилаються речення картки, — а позначка
+        # каже стилістці, що образи ним не різняться.
+        def відбиток_заяви(з):
+            return з["code"], json.dumps(з.get("values"), ensure_ascii=False, sort_keys=True)
+
+        у_кожному = set.intersection(*({відбиток_заяви(з) for з in о["findings"]} for о in вироки))
+        for образ in вироки:
+            for заява in образ["findings"]:
+                if відбиток_заяви(заява) in у_кожному:
+                    заява["in_every_outfit"] = True
     знахідки = [з for о in вироки for з in о["findings"] if з["repair"]]
     відбитки = [json.dumps(з["repair"], ensure_ascii=False, sort_keys=True) for з in знахідки]
     повтори = Counter(відбитки)
@@ -1410,6 +1425,9 @@ def запит(вид, пул, ситуація, профіль, *, образи
     }
     if any(з["findings"] and any(р.get("withheld") for р in з["findings"]) for з in тіло.get("verdict", ())):
         тіло["knowledge_legend"]["withheld"] = "Judgment withheld. Keep the uncertainty. It is neither a finding to fix nor evidence of a pass."
+    if any(р.get("in_every_outfit") for з in тіло.get("verdict", ()) for р in з["findings"]):
+        тіло["knowledge_legend"]["in_every_outfit"] = ("The same finding stands in every offered outfit. It is true, but "
+                                                       "it does not tell the outfits apart.")
     if any(з.get("supports") for з in тіло.get("verdict", ())):
         тіло["knowledge_legend"]["supports"] = "What the outfit stands on, with each item's role. Information, not a remark: nothing to repair or accept."
 

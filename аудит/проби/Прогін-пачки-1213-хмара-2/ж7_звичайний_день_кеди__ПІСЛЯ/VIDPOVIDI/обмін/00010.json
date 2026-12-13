@@ -1,0 +1,28 @@
+{
+ "версія": 1,
+ "запит": {
+  "model": "claude-sonnet-5-5",
+  "max_tokens": 4000,
+  "messages": [
+   {
+    "role": "user",
+    "content": [
+     {
+      "type": "text",
+      "text": "{\"task\": {\"role\": \"You read the description of an outfit and list its items as data.\", \"rules\": [\"One object per item — garment, shoes, bag, accessory, jewelry — in the order of the description, with its words and hex.\", \"One item carries one thing — of two alternatives list the first; a note in brackets is not an item.\", \"Slot \\\"accessory\\\" is for an item no other slot fits.\", \"\\\"is_outfit\\\" says whether the description is an outfit: no — when in place of items it has a refusal, a question or a note.\"], \"limits\": [\"Rely only on the input: do not invent what it does not contain.\", \"The answer is one JSON object following \\\"answer_schema\\\", without explanations and without ```.\"], \"language\": \"English\", \"answer\": \"ITEM_LIST\", \"answer_schema\": {\"is_outfit\": \"yes|no\", \"items\": [{\"name\": \"<what the item is>\", \"details\": \"<its cut, length and fabric>\", \"slot\": \"top|bottom|dress|set|outerwear|shoes|bag|scarf|headwear|belt|tights|socks|jewelry|earrings|collar_necklace|necklace|brooch|bracelet|ring|glasses|gloves|watch|swimwear|underwear|accessory\", \"color_hex\": \"<#rrggbb or null>\", \"worn\": \"<true, or false when the description says the outfit goes without it>\"}]}, \"input\": [\"\\\"description\\\" — the outfit description\"]}, \"description\": \"Crew-neck sweater, hip length, deep navy (#1F2A44), soft merino-blend knit\\n\\nStraight-leg jeans, full length with a slightly cropped hem to show the sneakers, dark indigo (#2B3A55), stretch denim\\n\\nQuilted puffer coat, mid-thigh length, charcoal (#3A3D42), recycled nylon shell with insulated fill\\n\\nLow-top sneakers, white (#F8F8F6), canvas with a rubber sole (her own pair)\\n\\nCrew socks, mid-calf, heather grey (#8A8D91), thick cotton-wool blend\\n\\nBeanie, snug fit, camel (#B88A5A), ribbed wool knit\\n\\nScarf, long and loosely wrapped, camel (#B88A5A), soft brushed wool\\n\\nCrossbody bag, small, black (#1C1C1E), smooth faux leather, worn hands-free\\n\\nWhy this outfit works: It is made for a winter walk in the park followed by a quick supermarket stop. The puffer coat keeps you warm outside and comes off easily indoors, and the sweater underneath is comfortable enough to wear on its own. Dark, calm colors on the body keep the look quiet and easy to move in with the children, while the white sneakers you wanted give a fresh contrast. The camel hat and scarf add warmth near the face, and the hands-free bag keeps your arms free.\"}"
+     }
+    ]
+   }
+  ],
+  "temperature": 1
+ },
+ "відповідь": {
+  "status": 200,
+  "contentType": "application/json",
+  "headers": {
+   "x-model": "claude:sonnet"
+  },
+  "body": "{\"content\":[{\"type\":\"text\",\"text\":\"{\\\"is_outfit\\\":\\\"yes\\\",\\\"items\\\":[{\\\"name\\\":\\\"Crew-neck sweater\\\",\\\"details\\\":\\\"hip length, soft merino-blend knit\\\",\\\"slot\\\":\\\"top\\\",\\\"color_hex\\\":\\\"#1F2A44\\\",\\\"worn\\\":true},{\\\"name\\\":\\\"Straight-leg jeans\\\",\\\"details\\\":\\\"full length with a slightly cropped hem, stretch denim\\\",\\\"slot\\\":\\\"bottom\\\",\\\"color_hex\\\":\\\"#2B3A55\\\",\\\"worn\\\":true},{\\\"name\\\":\\\"Quilted puffer coat\\\",\\\"details\\\":\\\"mid-thigh length, recycled nylon shell with insulated fill\\\",\\\"slot\\\":\\\"outerwear\\\",\\\"color_hex\\\":\\\"#3A3D42\\\",\\\"worn\\\":true},{\\\"name\\\":\\\"Low-top sneakers\\\",\\\"details\\\":\\\"canvas with a rubber sole\\\",\\\"slot\\\":\\\"shoes\\\",\\\"color_hex\\\":\\\"#F8F8F6\\\",\\\"worn\\\":true},{\\\"name\\\":\\\"Crew socks\\\",\\\"details\\\":\\\"mid-calf, thick cotton-wool blend\\\",\\\"slot\\\":\\\"socks\\\",\\\"color_hex\\\":\\\"#8A8D91\\\",\\\"worn\\\":true},{\\\"name\\\":\\\"Beanie\\\",\\\"details\\\":\\\"snug fit, ribbed wool knit\\\",\\\"slot\\\":\\\"headwear\\\",\\\"color_hex\\\":\\\"#B88A5A\\\",\\\"worn\\\":true},{\\\"name\\\":\\\"Scarf\\\",\\\"details\\\":\\\"long and loosely wrapped, soft brushed wool\\\",\\\"slot\\\":\\\"scarf\\\",\\\"color_hex\\\":\\\"#B88A5A\\\",\\\"worn\\\":true},{\\\"name\\\":\\\"Crossbody bag\\\",\\\"details\\\":\\\"small, smooth faux leather, worn hands-free\\\",\\\"slot\\\":\\\"bag\\\",\\\"color_hex\\\":\\\"#1C1C1E\\\",\\\"worn\\\":true}]}\"}],\"usage\":{\"input_tokens\":2157,\"output_tokens\":486},\"stop_reason\":\"end_turn\"}",
+  "секунд": 2.788
+ }
+}
