@@ -1,0 +1,28 @@
+{
+ "версія": 1,
+ "запит": {
+  "model": "claude-sonnet-5-5",
+  "max_tokens": 4000,
+  "messages": [
+   {
+    "role": "user",
+    "content": [
+     {
+      "type": "text",
+      "text": "{\"task\": {\"role\": \"You read the description of an outfit and list its items as data.\", \"rules\": [\"One object per item — garment, shoes, bag, accessory, jewelry — in the order of the description, with its words and hex.\", \"One item carries one thing — of two alternatives list the first; a note in brackets is not an item.\", \"Slot \\\"accessory\\\" is for an item no other slot fits.\", \"\\\"is_outfit\\\" says whether the description is an outfit: no — when in place of items it has a refusal, a question or a note.\"], \"limits\": [\"Rely only on the input: do not invent what it does not contain.\", \"The answer is one JSON object following \\\"answer_schema\\\", without explanations and without ```.\"], \"language\": \"English\", \"answer\": \"ITEM_LIST\", \"answer_schema\": {\"is_outfit\": \"yes|no\", \"items\": [{\"name\": \"<what the item is>\", \"details\": \"<its cut, length and fabric>\", \"slot\": \"top|bottom|dress|set|outerwear|shoes|bag|scarf|headwear|belt|tights|socks|jewelry|earrings|collar_necklace|necklace|brooch|bracelet|ring|glasses|gloves|watch|swimwear|underwear|accessory\", \"color_hex\": \"<#rrggbb or null>\", \"worn\": \"<true, or false when the description says the outfit goes without it>\"}]}, \"input\": [\"\\\"description\\\" — the outfit description\"]}, \"description\": \"Tailored black crepe blazer-style coat dress, knee-length, long sleeves, in charcoal black (#1F1F23), matte wool crepe\\nFine-knit crew-neck top layered under the dress, hip-skimming, in soft black (#2A2A2E), merino wool\\nOpaque tights, full-length, in black (#141416), matte microfiber\\nLow block-heel closed pumps, almond toe, in black (#18181A), smooth leather\\nLong wool overcoat, single-breasted, mid-calf, in deep charcoal (#33343A), brushed wool\\nFine silver chain necklace with a small round pendant, in polished silver (#C0C0C8), sterling silver\\nSmall silver stud earrings, round, in brushed silver (#C4C4CC), sterling silver\\nSlim silver bangle, smooth, in satin silver (#BEBEC6), sterling silver\\nStructured top-handle bag, medium, in black (#1B1B1E), grained leather\\n\\nWhy this outfit works: A knee-length dress in matte black fabric gives the formal, respectful look a funeral calls for, and the long sleeves and layered knit keep her warm on a winter morning. The mid-calf wool overcoat covers the dress fully and adds warmth for time spent outdoors. Quiet tonal blacks and charcoals let the silver jewellery she asked for stand out softly, with the delicate pendant and studs adding a personal touch without feeling showy. Low block heels keep her steady and comfortable on a long, emotional morning, and the structured bag finishes the look in a polished, understated way.\"}"
+     }
+    ]
+   }
+  ],
+  "temperature": 1
+ },
+ "відповідь": {
+  "status": 200,
+  "contentType": "application/json",
+  "headers": {
+   "x-model": "claude:sonnet"
+  },
+  "body": "{\"content\":[{\"type\":\"text\",\"text\":\"{\\\"is_outfit\\\":\\\"yes\\\",\\\"items\\\":[{\\\"name\\\":\\\"Blazer-style coat dress\\\",\\\"details\\\":\\\"Tailored, knee-length, long sleeves, matte wool crepe\\\",\\\"slot\\\":\\\"dress\\\",\\\"color_hex\\\":\\\"#1F1F23\\\",\\\"worn\\\":true},{\\\"name\\\":\\\"Crew-neck top\\\",\\\"details\\\":\\\"Fine-knit, hip-skimming, merino wool, layered under the dress\\\",\\\"slot\\\":\\\"top\\\",\\\"color_hex\\\":\\\"#2A2A2E\\\",\\\"worn\\\":true},{\\\"name\\\":\\\"Opaque tights\\\",\\\"details\\\":\\\"Full-length, matte microfiber\\\",\\\"slot\\\":\\\"tights\\\",\\\"color_hex\\\":\\\"#141416\\\",\\\"worn\\\":true},{\\\"name\\\":\\\"Closed pumps\\\",\\\"details\\\":\\\"Low block heel, almond toe, smooth leather\\\",\\\"slot\\\":\\\"shoes\\\",\\\"color_hex\\\":\\\"#18181A\\\",\\\"worn\\\":true},{\\\"name\\\":\\\"Overcoat\\\",\\\"details\\\":\\\"Long, single-breasted, mid-calf, brushed wool\\\",\\\"slot\\\":\\\"outerwear\\\",\\\"color_hex\\\":\\\"#33343A\\\",\\\"worn\\\":true},{\\\"name\\\":\\\"Chain necklace with small round pendant\\\",\\\"details\\\":\\\"Fine silver chain, sterling silver\\\",\\\"slot\\\":\\\"necklace\\\",\\\"color_hex\\\":\\\"#C0C0C8\\\",\\\"worn\\\":true},{\\\"name\\\":\\\"Stud earrings\\\",\\\"details\\\":\\\"Small, round, sterling silver\\\",\\\"slot\\\":\\\"earrings\\\",\\\"color_hex\\\":\\\"#C4C4CC\\\",\\\"worn\\\":true},{\\\"name\\\":\\\"Bangle\\\",\\\"details\\\":\\\"Slim, smooth, sterling silver\\\",\\\"slot\\\":\\\"bracelet\\\",\\\"color_hex\\\":\\\"#BEBEC6\\\",\\\"worn\\\":true},{\\\"name\\\":\\\"Top-handle bag\\\",\\\"details\\\":\\\"Structured, medium, grained leather\\\",\\\"slot\\\":\\\"bag\\\",\\\"color_hex\\\":\\\"#1B1B1E\\\",\\\"worn\\\":true}]}\"}],\"usage\":{\"input_tokens\":2216,\"output_tokens\":543},\"stop_reason\":\"end_turn\"}",
+  "секунд": 2.967
+ }
+}
