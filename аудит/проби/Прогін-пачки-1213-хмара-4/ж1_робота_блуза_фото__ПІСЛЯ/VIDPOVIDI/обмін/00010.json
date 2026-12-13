@@ -1,0 +1,28 @@
+{
+ "версія": 1,
+ "запит": {
+  "model": "claude-sonnet-5-5",
+  "max_tokens": 4000,
+  "messages": [
+   {
+    "role": "user",
+    "content": [
+     {
+      "type": "text",
+      "text": "{\"task\": {\"role\": \"You are a personal stylist. Put together one outfit for her case.\", \"rules\": [\"Items one per line, garments first, then shoes and accessories: what it is, cut, length, color with its hex code, fabric.\", \"An outer layer only when the weather needs it; in the warm or hot band there is none.\", \"Last, why this outfit works, in 3–4 sentences.\"], \"limits\": [\"Do not name lightness numbers, body measurements or height in numbers, or body-type labels, and do not say you had limits.\", \"The answer is plain text laid out as the rules say, not JSON.\"], \"language\": \"English\", \"answer\": \"OUTFIT_TEXT\", \"input\": [\"\\\"case\\\" — her case: the occasion, where and when, the weather, the dress code, her wishes and refusals — as codes, her own words as quotes; do not take an item that goes against her refusals or her words\", \"\\\"goal_zones\\\" — the body zones she wants to draw the eye away from, with any goal; keep these zones quiet; the rest of the look follows goal\", \"\\\"her_items\\\" — her own items; \\\"photo\\\": true — also on the attached photos; they stay in the outfit as they are: build the rest around them, add nothing that takes the place of one of them, give each its own line with its \\\"color_hex\\\" or, when it has none, with no hex\"]}, \"case\": {\"her_day_in_words\": \"She is dressing for a work day. She wants to wear her own blouse from the photo. She wants to wear her two-piece suit with it.\", \"goal\": \"unknown\", \"goal_priorities\": \"unknown\", \"goal_zones\": \"unknown\", \"intent\": [], \"wishes\": \"unknown\", \"refusals\": \"unknown\", \"jewelry\": \"unknown\", \"makeup\": \"unknown\", \"palette_scheme\": \"unknown\", \"named_items\": [{\"record\": {\"kind\": [\"blouse\"]}, \"name\": \"unknown\", \"shop\": \"unknown\", \"color\": \"unknown\", \"owned\": true, \"source\": \"її_слова\"}, {\"record\": {\"nickname\": [\"suit\"]}, \"name\": \"unknown\", \"shop\": \"unknown\", \"color\": \"unknown\", \"owned\": true, \"source\": \"її_слова\"}], \"day\": {\"occasion\": {\"value\": \"work\", \"source\": \"її_слова\"}, \"role\": \"unknown\", \"month\": \"unknown\", \"weekday\": \"unknown\", \"weather_band\": \"unknown\", \"wind_band\": \"unknown\", \"precipitation\": \"unknown\", \"formality\": {\"value\": \"neat\", \"source\": \"вивела\"}, \"movement\": \"unknown\", \"walk_min\": \"unknown\", \"surface\": \"unknown\", \"duration_hours\": \"unknown\", \"season\": {\"value\": \"winter\", \"source\": \"дата\"}, \"formality_range\": {\"value\": \"neat\", \"source\": \"код\", \"from\": [\"formality\"]}, \"light\": \"unknown\", \"salt\": \"unknown\", \"dress_code\": \"unknown\", \"stages\": [], \"unknown\": [\"role\", \"month\", \"weekday\", \"weather_band\", \"wind_band\", \"precipitation\", \"movement\", \"walk_min\", \"surface\", \"duration_hours\", \"light\", \"salt\", \"dress_code\"]}}, \"her_items\": [{\"id\": \"її-ф1\", \"description\": \"Pale butter-yellow long-sleeve button-up shirt/blouse shown on a wooden hanger against a cream background. Classic pointed collar, full front placket with small matching yellow buttons, relaxed oversized fit with dropped shoulders, subtle tonal vertical stripe texture in a light linen-like fabric. Sleeves are long with gathered fullness at the cuffs and buttoned cuffs. Curved shirt-tail hem, slightly longer at the back. Matches her described blouse; whether it belongs to the two-piece set she mentioned is not visible.\", \"name\": \"Pale yellow oversized button-up blouse\", \"color\": \"yellow\", \"photo\": false}]}"
+     }
+    ]
+   }
+  ],
+  "temperature": 1
+ },
+ "відповідь": {
+  "status": 200,
+  "contentType": "application/json",
+  "headers": {
+   "x-model": "claude:sonnet"
+  },
+  "body": "{\"content\":[{\"type\":\"text\",\"text\":\"Pale yellow oversized button-up blouse (your own): relaxed fit, long sleeves, curved shirt-tail hem, light linen-like fabric, worn as it is, tucked loosely at the front or left out under the jacket\\n\\nYour two-piece suit, jacket (your own): worn as it is, open over the blouse\\n\\nYour two-piece suit, bottom piece (your own): worn as it is, with the blouse hem tucked in or skimming over the waistband\\n\\nLong single-breasted coat, hitting below the knee, charcoal grey #3A3D42, smooth wool blend\\n\\nPointed-toe leather loafers, flat, black #1C1C1C, smooth leather\\n\\nSlim leather belt, thin, black #1C1C1C, smooth leather, worn only if the blouse is tucked in\\n\\nSoft wool scarf, medium length, light oatmeal #D9CDB8, fine knit wool\\n\\nSmall structured tote, black #1C1C1C, matte leather\\n\\nWhy this outfit works: your blouse and suit stay the center of the look, and the soft yellow gives the neat suit a fresh, warm note on a winter work day. Black shoes and bag keep everything polished, and the charcoal coat and oatmeal scarf stay quiet so the blouse remains the focus. The relaxed blouse against the tailored suit gives an easy, put-together contrast that suits the office. If the weather turns out mild, the coat and scarf can simply be left at home.\"}],\"usage\":{\"input_tokens\":2467,\"output_tokens\":992},\"stop_reason\":\"end_turn\"}",
+  "секунд": 9.442
+ }
+}
