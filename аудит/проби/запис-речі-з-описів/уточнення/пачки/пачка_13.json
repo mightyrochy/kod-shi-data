@@ -1,0 +1,130 @@
+{
+"vocabulary": {
+"trim.where": {
+"neckline": "edge of the neck opening or collar",
+"shoulders": "from the neck to the shoulder seam",
+"sleeves": "sleeve from shoulder to cuff, cuff excluded",
+"cuffs": "bottom of the sleeve",
+"front": "front of the torso below the bust",
+"bust": "front at bust level",
+"back": "back side",
+"waist": "waistband or waist line of the item",
+"side": "side seams and sides",
+"hem": "bottom edge of the item",
+"all_over": "evenly over the whole item; vs separate zones: no zone without it",
+"pockets": "on pockets or flaps",
+"toe": "front part of footwear",
+"heel": "heel counter of footwear",
+"shaft": "part of a boot above the ankle",
+"handle": "bag handles or strap",
+"flap": "bag flap",
+"band": "band or ribbon of a hat",
+"ends": "short ends of a scarf or belt",
+"centre": "main element of jewellery",
+"hood": "on the hood",
+"hip": "at the hip",
+"thigh": "on the thigh",
+"edge": "along the edge",
+"vamp": "front of shoe upper",
+"ankle": "around the ankle",
+"collar": "collar",
+"straps": "on the straps",
+"armhole": "at the armhole",
+"chest": "chest",
+"tongue": "on the shoe tongue",
+"sole": "on the sole",
+"footbed": "on the footbed",
+"top": "at the top",
+"instep": "over the instep",
+"bodice": "bodice of a garment",
+"belt": "on the belt",
+"crown": "on the crown"
+},
+"vamp.depth": {
+"closed": "the upper covers the instep up to the ankle or laces; vs moderate: no instep skin visible",
+"moderate": "the upper edge crosses the instep, its lower part shows; vs deep: toe bases not visible",
+"deep": "the upper edge goes down to the toe bases, the gap between them shows; vs moderate: toe bases visible",
+"strappy": "no solid upper, straps hold the foot; vs deep: no solid toe"
+},
+"vamp.shape": {
+"round": "the edge is an arc; vs pointed: no angle in the middle",
+"pointed": "the edge meets in an angle towards the toe; vs round: an angle is visible",
+"straight": "the edge is a straight line across the foot; vs round: no curve",
+"asymmetric": "one side of the opening is lower; vs the rest: the line is not mirrored"
+},
+"waistline": {
+"empire": "under the bust",
+"natural": "at the natural waist",
+"dropped": "at the hips",
+"none": "no waist seam, belt, drawstring or elastic, even if fitted"
+},
+"worn_at": {
+"underbust": "on the fold under the bust; above the waist",
+"waist": "narrowest part of the torso above the navel; above the hip bones",
+"high_hip": "on the hip bones, where a jeans waistband sits; above the fullest line of the seat",
+"hip": "on the fullest line of the seat; above mid-thigh"
+}
+},
+"entries": {
+"1950": {
+"field": "trim.where",
+"word": "upper left"
+},
+"1951": {
+"field": "trim.where",
+"word": "upper left chest area above the pocket"
+},
+"1952": {
+"field": "trim.where",
+"word": "upper sides of the torso"
+},
+"1953": {
+"field": "trim.where",
+"word": "vamp border"
+},
+"1954": {
+"field": "trim.where",
+"word": "vamp centre"
+},
+"1955": {
+"field": "trim.where",
+"word": "waistband"
+},
+"1956": {
+"field": "trim.where",
+"word": "yoke"
+},
+"1957": {
+"field": "vamp.depth",
+"word": "shallow"
+},
+"1958": {
+"field": "vamp.shape",
+"word": "almond"
+},
+"1959": {
+"field": "vamp.shape",
+"word": "symmetric fan"
+},
+"1960": {
+"field": "vamp.shape",
+"word": "v"
+},
+"1961": {
+"field": "waistline",
+"word": "high"
+},
+"1962": {
+"field": "waistline",
+"word": "high, above the natural waist"
+},
+"1963": {
+"field": "waistline",
+"word": "underbust"
+},
+"1964": {
+"field": "worn_at",
+"word": "natural waist"
+}
+}
+}

@@ -1,0 +1,727 @@
+{
+"vocabulary": {
+"print.where": {
+"neckline": "edge of the neck opening or collar",
+"shoulders": "from the neck to the shoulder seam",
+"sleeves": "sleeve from shoulder to cuff, cuff excluded",
+"cuffs": "bottom of the sleeve",
+"front": "front of the torso below the bust",
+"bust": "front at bust level",
+"back": "back side",
+"waist": "waistband or waist line of the item",
+"side": "side seams and sides",
+"hem": "bottom edge of the item",
+"all_over": "evenly over the whole item; vs separate zones: no zone without it",
+"pockets": "on pockets or flaps",
+"toe": "front part of footwear",
+"heel": "heel counter of footwear",
+"shaft": "part of a boot above the ankle",
+"handle": "bag handles or strap",
+"flap": "bag flap",
+"band": "band or ribbon of a hat",
+"ends": "short ends of a scarf or belt",
+"centre": "main element of jewellery",
+"hood": "on the hood",
+"hip": "at the hip",
+"thigh": "on the thigh",
+"details": "on individual construction details",
+"edge": "along an edge or binding",
+"sole": "on the sole",
+"vamp": "front of shoe upper",
+"bodice": "bodice of a garment",
+"skirt": "skirt section",
+"collar": "collar",
+"straps": "on the straps"
+},
+"register.style": {
+"classic": "sartorial tailoring, structured cuts and classic footwear",
+"minimalism": "minimalist or Scandinavian restraint, clean lines and little ornament",
+"preppy": "Ivy and campus clothing such as polos, pleated skirts and collegiate knits",
+"streetwear": "casual urban clothing such as oversized graphic tees, hoodies and sneakers",
+"workwear": "Americana and utilitarian work clothing in denim, canvas or sturdy flannel",
+"athleisure": "sportswear worn as a style register, including track cuts and leggings",
+"romantic": "delicate fabrics, drape, florals, lace or ruffles",
+"boho": "loose layered cuts with craft details, fringe, crochet or folk references",
+"rock_grunge": "rock or grunge references such as biker construction, heavy boots or purposeful distressing",
+"quiet_luxury": "restrained styling where refined materials and finish provide the emphasis",
+"gorpcore": "outdoor technical clothing and functional trail details",
+"dramatic": "strong visual emphasis from bold proportions, line or contrast",
+"ukrainian_ethno": "recognisable Ukrainian folk motifs, materials or garment construction"
+},
+"rise": {
+"high": "at the waist or above",
+"mid": "between the waist and the hip bones",
+"low": "on the hip bones or below"
+},
+"settings.what": {
+"clear_stone": "colourless faceted (diamond, cubic zirconia, crystal)",
+"coloured_stone": "coloured faceted or cabochon",
+"pearls": "pearls",
+"enamel": "coloured glassy coating",
+"beads": "strung balls of glass, wood, stone",
+"organic": "coral, amber, mother-of-pearl"
+},
+"shine": {
+"matte": "no highlights",
+"silky": "soft diffused highlight",
+"glossy": "crisp highlight in a band",
+"mirror": "reflects surroundings (patent, polished metal, metallic)",
+"sparkly": "pinpoint sparks (lurex, sequins, rhinestones all over)"
+},
+"shoe_straps": {
+"toe_post": "strap comes out of the sole between the first and second toe; vs over_toes: runs between the toes, not across",
+"over_toes": "strap or band lies across the toes; vs instep: closer to the toe than to the ankle",
+"instep": "cross strap at mid-foot; vs ankle: does not wrap the leg above the heel bone",
+"crossed": "several straps cross over the foot; vs the rest: the crossing is visible",
+"t_bar": "lengthwise strap from toe to ankle joined to a cross strap; vs instep: has the lengthwise strap",
+"ankle": "strap closed around the leg above the heel bone; vs instep: above the foot"
+},
+"shop_measurements.what": {
+"garment_length": "from shoulder or waistband to hem",
+"sleeve_length": "from shoulder to edge",
+"chest": "garment chest circumference",
+"waist": "garment waist circumference",
+"hips": "garment hip circumference",
+"shoulder_width": "garment shoulder width",
+"outseam": "along the side seam",
+"inseam": "inside leg seam length",
+"heel_height": "cm",
+"platform_height": "cm",
+"shaft_height": "cm",
+"shaft_circumference": "cm",
+"insole_length": "cm",
+"height": "of an object (bag, jewellery)",
+"width": "of an object",
+"depth": "of an object",
+"chain_length": "cm",
+"diameter": "cm",
+"model_height": "cm",
+"model_size": "size",
+"head_circumference": "cm around the head where the hat sits",
+"density": "g/m² of the fabric; vs thickness: a shop number, not what is seen",
+"case_thickness": "mm of a watch case from glass to back; vs width: height above the wrist",
+"inside_chest": "inside chest circumference of the garment",
+"outside_chest": "outside chest circumference of the garment",
+"armhole": "armhole depth or circumference, with the measured dimension in method",
+"sleeve_room": "inside sleeve width or circumference, with the measured dimension in method",
+"shoulder_slope": "angle of shoulder slope as stated by the shop",
+"high_hip_circumference": "circumference at the high hip",
+"hem_allowance": "fabric allowance in the hem",
+"seam_allowance": "fabric allowance at the seam",
+"last_width": "width of the shoe last, with the point of measurement",
+"strap_drop": "vertical drop of a strap or handle from the bag, with its reference point",
+"adjust_range": "adjustable length or circumference; value is the lower endpoint and to_value is the upper endpoint",
+"hand_circumference": "hand circumference as listed for the glove",
+"hand_length": "hand length as listed for the glove",
+"glove_length": "length of the glove itself, with its reference point",
+"lug_to_lug": "watch case length from lug to lug",
+"bracelet_projection": "projection of the bracelet or strap beyond the watch case",
+"pendant_height": "height of the pendant itself, apart from the chain drop on the wearer",
+"jewellery_weight": "weight of the listed piece in grams",
+"ring_band_width": "width of the ring band",
+"ring_size": "ring size as stated by the shop, with the sizing system; use size for a letter label"
+}
+},
+"entries": {
+"1200": {
+"field": "print.where",
+"word": "bodice and skirt"
+},
+"1201": {
+"field": "print.where",
+"word": "bodice and sleeves"
+},
+"1202": {
+"field": "print.where",
+"word": "bodice front"
+},
+"1203": {
+"field": "print.where",
+"word": "bodice upper right side"
+},
+"1204": {
+"field": "print.where",
+"word": "bodice, sleeves, hips"
+},
+"1205": {
+"field": "print.where",
+"word": "body"
+},
+"1206": {
+"field": "print.where",
+"word": "buttons"
+},
+"1207": {
+"field": "print.where",
+"word": "chest"
+},
+"1208": {
+"field": "print.where",
+"word": "collar and sleeve cuffs"
+},
+"1209": {
+"field": "print.where",
+"word": "collar and tongue area strip"
+},
+"1210": {
+"field": "print.where",
+"word": "foot"
+},
+"1211": {
+"field": "print.where",
+"word": "footbed"
+},
+"1212": {
+"field": "print.where",
+"word": "forefoot strap"
+},
+"1213": {
+"field": "print.where",
+"word": "front and back"
+},
+"1214": {
+"field": "print.where",
+"word": "front and back panels"
+},
+"1215": {
+"field": "print.where",
+"word": "front, back, sleeves; densest at bust, waist and hips, thinning toward shoulders and arms"
+},
+"1216": {
+"field": "print.where",
+"word": "front, sleeves"
+},
+"1217": {
+"field": "print.where",
+"word": "gaps between blooms, sleeves, bodice, hips"
+},
+"1218": {
+"field": "print.where",
+"word": "hangs from short strap clipped to left side"
+},
+"1219": {
+"field": "print.where",
+"word": "hardware"
+},
+"1220": {
+"field": "print.where",
+"word": "hip and lower front"
+},
+"1221": {
+"field": "print.where",
+"word": "hip level row around the skirt"
+},
+"1222": {
+"field": "print.where",
+"word": "hip level row of small dotted circles"
+},
+"1223": {
+"field": "print.where",
+"word": "left cup"
+},
+"1224": {
+"field": "print.where",
+"word": "legs"
+},
+"1225": {
+"field": "print.where",
+"word": "lining"
+},
+"1226": {
+"field": "print.where",
+"word": "lower corners and bottom sides"
+},
+"1227": {
+"field": "print.where",
+"word": "lower left area"
+},
+"1228": {
+"field": "print.where",
+"word": "midfoot"
+},
+"1229": {
+"field": "print.where",
+"word": "midsection"
+},
+"1230": {
+"field": "print.where",
+"word": "outsole"
+},
+"1231": {
+"field": "print.where",
+"word": "outsole edge near forefoot"
+},
+"1232": {
+"field": "print.where",
+"word": "perforated suede pattern across vamp and sides"
+},
+"1233": {
+"field": "print.where",
+"word": "pull tab"
+},
+"1234": {
+"field": "print.where",
+"word": "separate zones"
+},
+"1235": {
+"field": "print.where",
+"word": "shoelaces"
+},
+"1236": {
+"field": "print.where",
+"word": "shoes"
+},
+"1237": {
+"field": "print.where",
+"word": "sides and lower panels"
+},
+"1238": {
+"field": "print.where",
+"word": "sole bottom"
+},
+"1239": {
+"field": "print.where",
+"word": "sole edge"
+},
+"1240": {
+"field": "print.where",
+"word": "sole underside"
+},
+"1241": {
+"field": "print.where",
+"word": "toe box and heel counter"
+},
+"1242": {
+"field": "print.where",
+"word": "tongue"
+},
+"1243": {
+"field": "print.where",
+"word": "torso"
+},
+"1244": {
+"field": "print.where",
+"word": "upper front"
+},
+"1245": {
+"field": "print.where",
+"word": "vamp and toe"
+},
+"1246": {
+"field": "print.where",
+"word": "vamp centre"
+},
+"1247": {
+"field": "print.where",
+"word": "yoke"
+},
+"1248": {
+"field": "print.where",
+"word": "yoke and shoulders"
+},
+"1249": {
+"field": "register.style",
+"word": "bohemian"
+},
+"1250": {
+"field": "register.style",
+"word": "casual"
+},
+"1251": {
+"field": "register.style",
+"word": "casual / comfort"
+},
+"1252": {
+"field": "register.style",
+"word": "casual / denim"
+},
+"1253": {
+"field": "register.style",
+"word": "casual denim"
+},
+"1254": {
+"field": "register.style",
+"word": "casual knit"
+},
+"1255": {
+"field": "register.style",
+"word": "casual knit with a wide collar"
+},
+"1256": {
+"field": "register.style",
+"word": "casual or relaxed summer style"
+},
+"1257": {
+"field": "register.style",
+"word": "casual_basic"
+},
+"1258": {
+"field": "register.style",
+"word": "casual_comfort"
+},
+"1259": {
+"field": "register.style",
+"word": "casual_cozy"
+},
+"1260": {
+"field": "register.style",
+"word": "casual_denim"
+},
+"1261": {
+"field": "register.style",
+"word": "casual_everyday"
+},
+"1262": {
+"field": "register.style",
+"word": "casual_knit"
+},
+"1263": {
+"field": "register.style",
+"word": "casual_knitwear"
+},
+"1264": {
+"field": "register.style",
+"word": "casual_minimal"
+},
+"1265": {
+"field": "register.style",
+"word": "casual_streetwear"
+},
+"1266": {
+"field": "register.style",
+"word": "casual_summer"
+},
+"1267": {
+"field": "register.style",
+"word": "casual_urban"
+},
+"1268": {
+"field": "register.style",
+"word": "cozy"
+},
+"1269": {
+"field": "register.style",
+"word": "equestrian"
+},
+"1270": {
+"field": "register.style",
+"word": "everyday"
+},
+"1271": {
+"field": "register.style",
+"word": "everyday casual"
+},
+"1272": {
+"field": "register.style",
+"word": "everyday casual denim"
+},
+"1273": {
+"field": "register.style",
+"word": "everyday denim"
+},
+"1274": {
+"field": "register.style",
+"word": "glamorous"
+},
+"1275": {
+"field": "register.style",
+"word": "glamorous minimal"
+},
+"1276": {
+"field": "register.style",
+"word": "grunge"
+},
+"1277": {
+"field": "register.style",
+"word": "luxury"
+},
+"1278": {
+"field": "register.style",
+"word": "luxury_logo"
+},
+"1279": {
+"field": "register.style",
+"word": "playful"
+},
+"1280": {
+"field": "register.style",
+"word": "playful_journal"
+},
+"1281": {
+"field": "register.style",
+"word": "resort"
+},
+"1282": {
+"field": "register.style",
+"word": "retro"
+},
+"1283": {
+"field": "register.style",
+"word": "retro_artisanal"
+},
+"1284": {
+"field": "register.style",
+"word": "retro_athletic"
+},
+"1285": {
+"field": "register.style",
+"word": "retro_mod_inferred"
+},
+"1286": {
+"field": "register.style",
+"word": "retro_modern"
+},
+"1287": {
+"field": "register.style",
+"word": "retro_sportswear"
+},
+"1288": {
+"field": "register.style",
+"word": "retro_terrace"
+},
+"1289": {
+"field": "register.style",
+"word": "sporty"
+},
+"1290": {
+"field": "register.style",
+"word": "urban"
+},
+"1291": {
+"field": "register.style",
+"word": "urban_outerwear"
+},
+"1292": {
+"field": "register.style",
+"word": "utilitarian"
+},
+"1293": {
+"field": "register.style",
+"word": "utility"
+},
+"1294": {
+"field": "register.style",
+"word": "vintage"
+},
+"1295": {
+"field": "register.style",
+"word": "western"
+},
+"1296": {
+"field": "register.style",
+"word": "western_inspired"
+},
+"1297": {
+"field": "rise",
+"word": "mid_to_high"
+},
+"1298": {
+"field": "rise",
+"word": "uncertain: mid or high"
+},
+"1299": {
+"field": "settings.what",
+"word": "crystal-like accents"
+},
+"1300": {
+"field": "shine",
+"word": "satin"
+},
+"1301": {
+"field": "shine",
+"word": "satin-like"
+},
+"1302": {
+"field": "shine",
+"word": "satiny"
+},
+"1303": {
+"field": "shine",
+"word": "semi-glossy"
+},
+"1304": {
+"field": "shine",
+"word": "semi_gloss"
+},
+"1305": {
+"field": "shoe_straps",
+"word": "..."
+},
+"1306": {
+"field": "shoe_straps",
+"word": "T-bar strap from sole across the foot to the ankle strap"
+},
+"1307": {
+"field": "shoe_straps",
+"word": "closed"
+},
+"1308": {
+"field": "shoe_straps",
+"word": "crisscross"
+},
+"1309": {
+"field": "shoe_straps",
+"word": "heel strap runs around the back of the ankle"
+},
+"1310": {
+"field": "shoe_straps",
+"word": "instep penny strap"
+},
+"1311": {
+"field": "shoe_straps",
+"word": "instep saddle strap"
+},
+"1312": {
+"field": "shoe_straps",
+"word": "midfoot"
+},
+"1313": {
+"field": "shoe_straps",
+"word": "no"
+},
+"1314": {
+"field": "shoe_straps",
+"word": "outer side"
+},
+"1315": {
+"field": "shoe_straps",
+"word": "several narrow straps cross diagonally over the toe"
+},
+"1316": {
+"field": "shoe_straps",
+"word": "shaft strap"
+},
+"1317": {
+"field": "shoe_straps",
+"word": "single ankle strap"
+},
+"1318": {
+"field": "shoe_straps",
+"word": "single ankle strap across the instep"
+},
+"1319": {
+"field": "shoe_straps",
+"word": "single strap around the heel from the sides"
+},
+"1320": {
+"field": "shoe_straps",
+"word": "slim ankle strap around the leg above the heel bone"
+},
+"1321": {
+"field": "shoe_straps",
+"word": "slingback"
+},
+"1322": {
+"field": "shoe_straps",
+"word": "strap"
+},
+"1323": {
+"field": "shoe_straps",
+"word": "strap closed around the leg above the heel bone"
+},
+"1324": {
+"field": "shoe_straps",
+"word": "strap closed around the leg above the heel bone; vs instep: above the foot"
+},
+"1325": {
+"field": "shoe_straps",
+"word": "thin strap along the inner arch"
+},
+"1326": {
+"field": "shoe_straps",
+"word": "thin strap around the back of the heel, fastened with a buckle"
+},
+"1327": {
+"field": "shoe_straps",
+"word": "thin strap closed around the leg above the heel bone"
+},
+"1328": {
+"field": "shoe_straps",
+"word": "toe"
+},
+"1329": {
+"field": "shoe_straps",
+"word": "wide hook-and-loop strap"
+},
+"1330": {
+"field": "shop_measurements.what",
+"word": "back"
+},
+"1331": {
+"field": "shop_measurements.what",
+"word": "back_length"
+},
+"1332": {
+"field": "shop_measurements.what",
+"word": "back_width"
+},
+"1333": {
+"field": "shop_measurements.what",
+"word": "belt_length"
+},
+"1334": {
+"field": "shop_measurements.what",
+"word": "belt_width"
+},
+"1335": {
+"field": "shop_measurements.what",
+"word": "brim"
+},
+"1336": {
+"field": "shop_measurements.what",
+"word": "buckle_size"
+},
+"1337": {
+"field": "shop_measurements.what",
+"word": "calf_half_circumference"
+},
+"1338": {
+"field": "shop_measurements.what",
+"word": "collar height"
+},
+"1339": {
+"field": "shop_measurements.what",
+"word": "collar_height"
+},
+"1340": {
+"field": "shop_measurements.what",
+"word": "crotch_seam"
+},
+"1341": {
+"field": "shop_measurements.what",
+"word": "cuff"
+},
+"1342": {
+"field": "shop_measurements.what",
+"word": "cuff_height"
+},
+"1343": {
+"field": "shop_measurements.what",
+"word": "cuff_length"
+},
+"1344": {
+"field": "shop_measurements.what",
+"word": "cuff_width"
+},
+"1345": {
+"field": "shop_measurements.what",
+"word": "details"
+},
+"1346": {
+"field": "shop_measurements.what",
+"word": "dial_size"
+},
+"1347": {
+"field": "shop_measurements.what",
+"word": "extras"
+},
+"1348": {
+"field": "shop_measurements.what",
+"word": "handle"
+},
+"1349": {
+"field": "shop_measurements.what",
+"word": "handle_drop"
+}
+}
+}

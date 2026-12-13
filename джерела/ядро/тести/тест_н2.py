@@ -2733,3 +2733,22 @@ def load_tests(loader, tests, pattern):
     for модуль in ("тест_склад_вимог", "тест_зріз_вимог", "тест_вимоги_дня"):
         tests.addTests(loader.loadTestsFromName(f"{__package__}.{модуль}"))
     return tests
+
+
+class ЗауваженняУКожномуОбразі(TestCase):
+    """Прогін 13.12 (#6083): зауваження з тим самим кодом і фактами в кожному образі правдиве, але вибору не дає.
+    Воно лишається при образі (на нього посилаються речення картки) з позначкою `in_every_outfit`."""
+
+    def test_позначка_лише_на_спільному(self):
+        from ядро import запит
+
+        def заява(ід, код, речі, values=None):
+            return {"id": ід, "code": код, "values": values or {}, "items": речі, "rule": "K-X", "repair": None}
+
+        тіло = {"set": {}, "verdict": [
+            {"id": "o1", "checklist": {}, "findings": [заява("f-o1-1", "sole_grip_unknown_ice", ["її-с1"]),
+                                                      заява("f-o1-2", "outfit_dressiness_gap", ["#1"])]},
+            {"id": "o2", "checklist": {}, "findings": [заява("f-o2-1", "sole_grip_unknown_ice", ["її-с1"])]}]}
+        запит._спільне_образів(тіло)
+        позначені = {з["id"] for о in тіло["verdict"] for з in о["findings"] if з.get("in_every_outfit")}
+        self.assertEqual(позначені, {"f-o1-1", "f-o2-1"})

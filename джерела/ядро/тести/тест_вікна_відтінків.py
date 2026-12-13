@@ -55,7 +55,7 @@ class ВідтінокУРядкуСтилістки(unittest.TestCase):
         відтінки = {
             ("grayish_purplish_blue", "dark_grayish_blue"): "на межі",
             ("black",): "ядро",
-            ("vivid_red",): "unknown",
+            ("vivid_red",): "outside",
         }
         день = під_день.день(cls.с, профіль=cls.профіль)
         рядки = протокол._каталог({"каталог": каталог_на_диску("каталог_повний.xml")})
@@ -90,7 +90,7 @@ class ВідтінокУРядкуСтилістки(unittest.TestCase):
                     self.assertEqual(рядок.get("palette_branch", "unknown"), гілка)
                 self.assertAlmostEqual(рядки["на межі"]["rank_facts"]["window_share"], 0.04)
                 self.assertEqual(рядки["ядро"]["rank_facts"]["window_share"], 1.0)
-                self.assertNotIn("window_share", рядки["unknown"].get("rank_facts") or {})
+                self.assertNotIn("window_share", рядки["outside"].get("rank_facts") or {})
 
 
     def test_непевний_запис_несе_всі_межі_суду(self):
