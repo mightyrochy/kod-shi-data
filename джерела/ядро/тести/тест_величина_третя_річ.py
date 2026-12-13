@@ -168,3 +168,46 @@ class ТретяРіч(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class НамірІЗаняттяДня(unittest.TestCase):
+    """Рішення менеджера 13.12 (#5652, 7680770914) за корпусом: K-CRA-01 BREAKS «deliberate minimalism», «strict uniform
+    codes»; тема 13 — так само K-SIL-09; K-PER-00 — за сміливого наміру вираз важить більше за «рівно один фокус».
+    Третя річ і «сукня сама» мовчать, коли вона просила тихого образу чи одяг задає заняття (дім, спорт); «кілька
+    фокусів» мовчить за наміру «помітно». Без названого наміру — як доти."""
+
+    def _день(self, **факти):
+        from ядро import під_день
+        from ядро.поняття import Факт, Ситуація
+
+        return під_день.День(погода="cool", опади=НЕВІДОМО, сіль=False,
+                             ситуація=Ситуація(1, {к: (Факт(в, "форма"),) if к == "намір" else Факт(в, "форма")
+                                                   for к, в in факти.items()}))
+
+    def test_тихий_образ_і_одяг_заняття_знімають_третю_річ(self):
+        пара = [_елемент("в", "верх", **_БЕЗ_ІНТЕРЕСУ), _елемент("н", "низ", **_БЕЗ_ІНТЕРЕСУ), _елемент("т", "взуття")]
+        сукня = [_елемент("с", "сукня", **_БЕЗ_ІНТЕРЕСУ), _елемент("т", "взуття")]
+        коди = lambda речі, д: {к for к, *_ in величина.причини(речі, д)[0]}
+        self.assertEqual(коди(пара, self._день()), {"outfit_no_third_piece"})
+        self.assertEqual(коди(сукня, self._день()), {"outfit_dress_alone"})
+        for факти in ({"мета": "conceal"}, {"подія": "home"}, {"подія": "sport"}):
+            with self.subTest(факти=факти):
+                self.assertEqual(коди(пара, self._день(**факти)), set())
+                self.assertEqual(коди(сукня, self._день(**факти)), set())
+        self.assertEqual(коди(пара, self._день(мета="express")), {"outfit_no_third_piece"})
+
+    def test_помітний_намір_знімає_кілька_фокусів(self):
+        from ядро.величини import фокус
+
+        мотив = {"print": [{"motif": "floral", "placement": "placed", "contrast": "high", "scale": "large",
+                            "where": "front"}]}
+        інший = {"print": [{"motif": "geometric", "placement": "placed", "contrast": "high", "scale": "large",
+                            "where": "front"}]}
+        речі = [_елемент("в", "верх", **мотив), _елемент("н", "низ", **інший)]
+        коди = lambda д: {к for к, *_ in фокус.причини(речі, д)[0]}
+        звичайно = коди(self._день())
+        self.assertEqual(звичайно, {"outfit_multiple_foci"})
+        for факти in ({"мета": "express"}, {"намір": "statement"}):
+            with self.subTest(факти=факти):
+                self.assertEqual(коди(self._день(**факти)), set())
+        self.assertEqual(коди(self._день(мета="conceal")), звичайно)
