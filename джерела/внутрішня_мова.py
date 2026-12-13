@@ -2726,9 +2726,8 @@ def _опис_keep_by():
     "fill_power_without_fill_weight": "fill power without fill weight is no warmth measure",
     "ask_fill_weight_or_ignore_fill_power": "ask for the weight of the filling, or do not use fill power in "
                                             "the decision at all",
-    "trench_counted_as_warm_layer": "a trench was counted as warmth, but it is for rain",
-    "warm_layer_under_or_instead_of_trench": "an insulated layer under the trench or instead of it, or "
-                                             "declare the wool version",
+    "trench_counted_as_warm_layer": "the shell does not establish warmth on its own",
+    "warm_layer_under_or_instead_of_trench": "check whether the rest of the outfit supplies the warmth she needs",
     "layer_closes_wet_windy_regime": "this layer covers the wet-and-windy gap of down and coats",
     "layer_declared_no_filling": "the item declares \"no filling\": do not count this layer as warm on a par "
                                  "with an insulated one of the same type",

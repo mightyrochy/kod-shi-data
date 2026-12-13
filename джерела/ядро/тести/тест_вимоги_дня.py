@@ -7,7 +7,7 @@ from unittest import TestCase
 from unittest.mock import patch
 
 from ядро import вимоги, додатки, запит, картка, під_день, придатність, пул, розбір, ситуація, суд
-from ядро.поняття import Збій, Ситуація, Факт
+from ядро.поняття import Етап, Збій, НазванаРіч, Ситуація, Факт
 from ядро.тести import ситуації
 from ядро.тести.величини_спільне import _план
 from ядро.тести.тест_н2 import _запис, _збір, _облік
@@ -120,6 +120,39 @@ class ВимогиДоКартки(TestCase):
             погода.assert_not_called()
         with self.subTest(крок="осі після пулу"):
             осі.assert_not_called()
+
+    def test_захисна_функція_не_підміняє_тепло_чи_її_точний_вибір(self):
+        назва = "Меркурій"
+        каталог = [_рядок("сукня", "сукня", kind="dress", warmth="warm"),
+                   _рядок("чоботи", "взуття", kind="boots", insulation={"degree": "warm"}),
+                   _рядок(назва, "верхній_шар", kind="coat", fabric_type="raincoat_fabric", insulation="none",
+                          thickness="thick", warmth="warm", front_closure="single_breasted")]
+        умови = {"смуга_погоди": Факт("frost", "форма"), "опади": Факт("rain", "форма"),
+                 "названі_речі": (НазванаРіч(назва, назва=назва, її_річ=False),)}
+        зал = Етап("в залі", надворі=False)
+        дорога = Етап("надворі", надворі=True)
+        for етапи in ((зал,), (зал, дорога), (зал, Етап("потім")), ()):
+            ззовні = етапи != (зал,)
+            день = Ситуація(1, {**умови, "етапи": етапи})
+            добір = пул.зібрати(день, 1, 37, каталог)
+            номер = _облік(добір)[назва]
+            тіло = self._запит("складання", день, добір)
+            self.assertEqual(тіло["her_wishes"][0]["item"], номер)
+            self.assertNotIn("coat_required", тіло)
+            self.assertEqual("weather_scope" in тіло["day"], not ззовні)
+            self.assertIn("shell only", запит._тепло(добір.записи[номер]))
+            self.assertEqual(bool(тіло.get("needed")), ззовні)
+            if ззовні:
+                self.assertIn("warmth", тіло["needed"][0]["why"])
+            образ = self._склад(добір, "сукня", "чоботи", назва)
+            вирок = self._суд(образ, день, добір)
+            self.assertEqual("K-OUT-20" in {з.правило for з in вирок.заяви}, ззовні)
+            self.assertEqual(вирок.чекліст["K-WEA-01"]["стан"] == "нема_чого", not ззовні)
+            показ = картка.зібрати(образ, вирок, None, добір, (), ситуація=день)
+            self.assertEqual([п.get("поле") for п in показ.невідоме if п["код"] == "day_kind_unavailable"],
+                             ["тепло"] if ззовні else [])
+            self.assertNotIn(_ПОВІДОМЛЕННЯ, {п["код"] for п in показ.невідоме})
+            self.assertEqual(день.сказала["смуга_погоди"].значення, "frost")
 
     def test_немає_саме_названої_пари_доходить_до_картки(self):
         день, каталог = self._мороз()
