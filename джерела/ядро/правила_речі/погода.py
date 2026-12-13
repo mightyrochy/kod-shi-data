@@ -120,15 +120,15 @@ def волога(річ, д, *, натуральна_шкіра=False):
     if not (д.опади in _ОПАДИ_МОКРІ or д.сіль):
         return None
     факти = {"precipitation": д.опади, **({"salt": True} if д.сіль else {})}
-    захист = код(річ, "water_resistance")
+    захист = придатність.захист_від_води(річ)
     дорога = річ.слот in ВОЛОГА_МІСЦЯ
-    if захист in придатність.ЗАХИСТ_ВІД_ВОЛОГИ:
+    if захист is True:
         return (ТАК, None) if дорога else None
     зовні = дорога or річ.слот == "верхній_шар"
     if ворс(річ, лише_шкіра=not зовні):
         прохання = просить(річ, д, "surface", ВОРС)
         # Бажання матеріалу залишає вибір інших пар. Лише точна назва вказує на цю незахищену річ.
-        if дорога and захист == "not_protected" and not просить(річ, д, None, None):
+        if дорога and захист is False and not просить(річ, д, None, None):
             return НЕ, "not_protected_from_wet", факти
         межа = зовні and д.непогода and not прохання
         if річ.слот == "верхній_шар":
@@ -138,7 +138,7 @@ def волога(річ, д, *, натуральна_шкіра=False):
         return (НЕ if межа else ТАК), "pile_on_wet_road", факти
     if not дорога:
         return None
-    if захист == "not_protected":
+    if захист is False:
         return НЕ, "not_protected_from_wet", факти
     return (ТАК, None) if код(річ, "surface") is not None else (МОВЧИТЬ, "wet_protection_unknown", факти)
 

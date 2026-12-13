@@ -2564,21 +2564,12 @@ def _опис_keep_by():
                                          "part of the warmth and the main carriers of colour (values: "
                                          "weather_band — the temperature, layers — layers the map asks for"
                                          ")",
-    # ДОЩ-1: K-WEA-01 — дощовий день, а верхнього шару від дощу в образі нема
-    "no_rain_layer_on_rainy_day": "the day is rainy, and no outer layer of the look keeps the rain off — a "
-                                  "trench, a raincoat, a parka, a puffer or a coat; an umbrella is not "
-                                  "counted as a layer (values: precipitation — the "
-                                  "precipitation code, outer_moisture — none when there is no outer layer, "
-                                  "no when its type keeps off neither rain nor cold: a jacket, a bomber, a "
-                                  "vest, a cardigan or a poncho)",
-    "possible_rain_layer_to_carry": "rain is only possible, and no outer layer of the look keeps it off — "
-                                     "carry a rain layer in case it starts (values: precipitation — the "
-                                     "precipitation code)",
+    # K-WEA-01 — у мокрий день крамниця прямо заперечує захист кожного наявного верхнього шару.
+    "no_rain_layer_on_rainy_day": "the day has wet precipitation, and the shop explicitly says that each outer layer "
+                                  "in the outfit lacks protection from precipitation (values: precipitation — the "
+                                  "precipitation code, outer_moisture — no)",
     "possible_rain_no_rain_layer": "rain is only possible, and no outer layer of the look keeps it off (values: "
                                    "precipitation — the precipitation code)",
-    "rain_outer_layer_over_look": "an outer layer that keeps off rain — a trench, a raincoat or a parka — over "
-                                  "this look, or keep the look only when a known property of its items holds this "
-                                  "day, and name that property",
     "smooth_protected_leather_or_rubber_or_treat": "replace it with smooth protected leather or rubber, or "
                                                    "treat it with a water repellent and accept the risk",
     # лишити образ — лише на відомій властивості його речей: «чому тримає день» без неї модель вигадувала обставину
