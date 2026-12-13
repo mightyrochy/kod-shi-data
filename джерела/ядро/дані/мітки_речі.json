@@ -2851,7 +2851,18 @@
        "ribbing",
        "fringe",
        "vent",
-       "button_placket"
+       "button_placket",
+       "perforations",
+       "panels",
+       "belt_loops",
+       "openwork",
+       "pull_tab",
+       "baffles",
+       "waistband",
+       "cable",
+       "godet",
+       "binding",
+       "gussets"
       ],
       "межі": {
        "pleats": "pressed even pleats; vs gathers: even and pressed",
@@ -2889,13 +2900,27 @@
        "ribbing": "a distinct section of rib knit",
        "fringe": "fringe on the edge",
        "vent": "a vent opening",
-       "button_placket": "placket with buttons"
+       "button_placket": "placket with buttons",
+       "perforations": "rows of small punched holes",
+       "panels": "separately cut panels sewn together as a visible design",
+       "belt_loops": "loops for a belt at the waistband",
+       "openwork": "open pattern of holes in knit or fabric; vs cutout: a pattern, not single openings",
+       "pull_tab": "loop or tab to pull on a shoe or zip; vs tab: not an adjusting strap",
+       "baffles": "stitched compartments of a quilted padded garment",
+       "waistband": "a separate band at the waist",
+       "cable": "cable-knit plaits",
+       "godet": "triangular inserts that flare a hem",
+       "binding": "fabric strip folded over an edge",
+       "gussets": "inserted pieces that add room at a seam"
       },
       "синоніми": {
        "flared": "flare",
        "tabs": "tab",
        "tapered": "taper",
-       "ribs": "ribbing"
+       "ribs": "ribbing",
+       "cable_pattern": "cable",
+       "belt loops": "belt_loops",
+       "pull tab": "pull_tab"
       }
      },
      "where": {
@@ -3594,7 +3619,8 @@
      "full",
      "cocoon",
      "tapered",
-     "mermaid"
+     "mermaid",
+     "wide"
     ],
     "межі": {
      "straight": "side lines nearly parallel; the waist is not visibly narrower than both bust and hips, and the hem is not clearly wider than the hips",
@@ -3604,7 +3630,8 @@
      "full": "volume from the waist by gathers, pleats or tulle",
      "cocoon": "widest in the middle, hem narrowed",
      "tapered": "narrows downwards",
-     "mermaid": "narrow to the knee, sharp flare below"
+     "mermaid": "narrow to the knee, sharp flare below",
+     "wide": "wide all the way down, not narrowing; vs flared: no widening towards the hem"
     },
     "синоніми": {
      "A-line": "a_line",
@@ -4119,7 +4146,17 @@
        "pendant_height",
        "jewellery_weight",
        "ring_band_width",
-       "ring_size"
+       "ring_size",
+       "rise",
+       "hem_width",
+       "leg_opening",
+       "slit_length",
+       "handle_length",
+       "strap_length",
+       "weight",
+       "sole_thickness",
+       "insole_width",
+       "temple_length"
       ],
       "межі": {
        "garment_length": "from shoulder or waistband to hem",
@@ -4164,7 +4201,17 @@
        "pendant_height": "height of the pendant itself, apart from the chain drop on the wearer",
        "jewellery_weight": "weight of the listed piece in grams",
        "ring_band_width": "width of the ring band",
-       "ring_size": "ring size as stated by the shop, with the sizing system; use size for a letter label"
+       "ring_size": "ring size as stated by the shop, with the sizing system; use size for a letter label",
+       "rise": "trousers or skirt rise, from the crotch seam to the top of the waistband",
+       "hem_width": "width of the hem or leg opening laid flat",
+       "leg_opening": "circumference of the trouser leg at the hem",
+       "slit_length": "length of a slit from its top to the hem",
+       "handle_length": "length of a bag handle or strap end to end",
+       "strap_length": "length of a strap end to end; vs strap_drop: the whole strap, not its drop",
+       "weight": "weight of the item in grams; vs jewellery_weight: not jewellery",
+       "sole_thickness": "thickness of the sole",
+       "insole_width": "width of the insole",
+       "temple_length": "length of a glasses temple"
       }
      },
      "value": {
