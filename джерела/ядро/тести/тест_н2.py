@@ -170,7 +170,7 @@ class ПалітраУШтатномуЗапуску(TestCase):
                 тіло, рядки = self._перший_запит(каталог, схема="аналогова", вибір=вибір)
                 волосся = [р for р in рядки if р["kind"] == "hair"]
                 self.assertEqual(len(волосся), 24)
-                self.assertEqual({р["palette_branch"] for р in волосся}, {"ядро"})
+                self.assertEqual({р["palette_branch"] for р in волосся}, {"window"})
                 self.assertEqual(тіло["person"]["palette"]["value"]["slot_roles"]["hair"], "accent")
         тіло, рядки = self._перший_запит(каталог, схема="аналогова", записи="без")
         self.assertEqual(тіло["person"]["palette"]["value"]["slot_roles"]["hair"], "accent")
@@ -186,7 +186,7 @@ class ПалітраУШтатномуЗапуску(TestCase):
         self.assertTrue(колір["value"]["default_branch"])
         self.assertEqual({х["wave"] for х in колір["value"]["window_waves"]}, {0, 1})
         рядок, = рядки
-        self.assertEqual(рядок["palette_branch"], "ядро")
+        self.assertEqual(рядок["palette_branch"], "window")
         self.assertEqual(рядок["rank_facts"]["wave"], 1)
         self.assertIn("break", тіло["poles_unavailable"])
 
