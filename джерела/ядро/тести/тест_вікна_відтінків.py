@@ -87,7 +87,7 @@ class ВідтінокУРядкуСтилістки(unittest.TestCase):
             with self.subTest(мета=день.сказала["мета"].значення):
                 рядки = self._рядки_стилістки(день)
                 for гілка, рядок in рядки.items():
-                    self.assertEqual(рядок.get("palette_branch", "unknown"), гілка)
+                    self.assertEqual(рядок.get("palette_branch", "unknown"), запит.ГІЛКИ_ДРОТОМ.get(гілка, гілка))
                 self.assertAlmostEqual(рядки["на межі"]["rank_facts"]["window_share"], 0.04)
                 self.assertEqual(рядки["ядро"]["rank_facts"]["window_share"], 1.0)
                 self.assertNotIn("window_share", рядки["outside"].get("rank_facts") or {})
