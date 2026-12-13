@@ -63,7 +63,7 @@ def рядки_тем():
                 continue
             к = [x.strip() for x in re.split(r"(?<!\\)\|", р.strip())[1:-1]]
             if шапка is None:
-                шапка = к if any("Де діє" in x for x in к) else None
+                шапка = [x.replace("Де правило діє", "Де діє") for x in к] if any(x in ("Де діє", "Де правило діє") for x in к) else None
                 continue
             if set("".join(к)) <= set("-: ") or len(к) != len(шапка):
                 continue
