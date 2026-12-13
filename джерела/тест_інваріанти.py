@@ -3032,7 +3032,7 @@ vm.runInContext(fs.readFileSync('показ/розмова_ядра.js', 'utf8')
              {"kind": "skirt", "fabric_type": "chiffon", "thickness": "thin", "warmth": "medium"},
              {"rule": "K-MAT-03", "code": "fabric_off_temperature"}),
             (мороз, "Літня спідниця", {"kind": "skirt", "shop_season": ["summer"]},
-             {"rule": "K-WEA-07", "code": "season_off_temperature"}),
+             {"rule": "K-WEA-04", "code": "season_off_temperature"}),
             (нагода, "Домашні шорти", {"kind": "shorts", "dressiness": "home"},
              {"rule": "K-KOH-07", "code": "below_event_level"}),
         )
@@ -6089,7 +6089,7 @@ class Ядро_ВидиДняУЗрізі(unittest.TestCase):
     @staticmethod
     def _придатна(ситуація, річ):
         """Чи річ обов'язкового виду під погоду дня за модулем правил про річ (`ядро/під_день.py`): жодна вісь погоди
-        (K-WEA-05, K-WEA-06, K-WEA-07, K-MAT-03) не каже «не». Для взуття це смуга типу й тепло запису, для верхнього
+        (K-WEA-05, K-WEA-06, K-WEA-04, K-MAT-03) не каже «не». Для взуття це смуга типу й тепло запису, для верхнього
         шару — тепло й закритість запису (`придатність.причина`); ошатність тут не судиться — пул, де під день речей
         менше за підлогу, бере щабель поряд."""
         from ядро import під_день
