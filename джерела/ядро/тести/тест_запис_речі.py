@@ -2216,6 +2216,11 @@ class ДочитуванняПолівПравил(unittest.TestCase):
         self.assertIn("print", запис.поля_правил("верх"))
         self.assertIn("tread", запис.поля_правил("взуття"))
         self.assertNotIn("tread", запис.поля_правил("верх"))
+        # поля, які читають осі `правила_речі` й величини без рядка в `правила.json` (ведуча каталогу, #6058): довжина
+        # верхнього шару (K-OUT-02, тепло), висота взуття (K-SHO-05, ноги), будова п'яти (K-WEA-04)
+        self.assertIn("length", запис.поля_правил("верхній_шар"))
+        self.assertIn("shoe_height", запис.поля_правил("взуття"))
+        self.assertIn("heel_opening", запис.поля_правил("взуття"))
         опис = "A plain black cotton shirt with long sleeves and a buttoned front."
         вхід = {"опис_фото": "факти", "опис_речі": опис, "місце_речі": "top"}
         перша = json.dumps({"code": {"kind": "shirt", "sleeve_length": "wrist", "colour": [{"shade": "black"}]}})
