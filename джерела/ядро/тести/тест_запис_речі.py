@@ -325,7 +325,7 @@ class ВиведенняЙРядокКандидата(unittest.TestCase):
         self.assertEqual((рядок["n"], рядок["price"], рядок["kind"], рядок["description"]),
                          ("#1·01", 3000, "shoes", р["опис"]))
         self.assertEqual((рядок["warmth"], рядок["dressiness"], рядок["palette_branch"], рядок["rank_facts"]),
-                         ("warm insulation", "everyday–neat", "ядро", {"wave": 0}))
+                         ("warm insulation", "everyday–neat", "window", {"wave": 0}))
         невизначена = річ.читати({"id": "ж-тест-2", "слот": "верх", "ціна": 900, "фото": ["b.jpg"], "мітки_речі": {
             "код": {"kind": "pullover", "warmth": {"uncertain": ["medium", "warm"]}}, "опис": "A wool pullover."}})
         self.assertEqual(запит._рядок("#1·02", невизначена, {"за": None})["warmth"], "medium or warm")

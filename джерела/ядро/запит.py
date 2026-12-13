@@ -107,9 +107,10 @@ def _ключі_пулу(колонки):
                          "Use alongside the warmth estimate. No statement means unknown. "
                          "Warmth does not establish rain protection."),
         ("reason", "why this item is here, if known"),
-        ("palette_branch", "palette match for this item: in a palette window of the day, on its edge, outside — the "
-                           "item's colour is known and lies in none of today's windows — or unknown when its colour is "
-                           "not known"),
+        ("palette_branch", "palette match for this item: window — in a palette window of the day; edge — on its "
+                           "edge; break — a known colour far from today's windows, offered as a deliberate break away "
+                           "from the face; outside — the item's colour is known and lies in none of today's windows; "
+                           "unknown — its colour is not known"),
     )
     return {к: опис for к, опис in ключі if к in колонки}
 
@@ -719,12 +720,17 @@ def _погода_крамниці(річ):
     return вихід
 
 
+# Гілка палітри пулу (`пул._палітра`) — кодом дроту: стилістка читає англійську, а не слова пулу.
+ГІЛКИ_ДРОТОМ = {"ядро": "window", "на межі": "edge", "розрив": "break"}
+
+
 def _рядок(н, річ, кандидат):
     """Кандидат стилістці: опис запису речі й лише те, чого опис не каже (`_КОЛОНКИ`)."""
     палітра = кандидат.get("факти_рангу", {})
     return {"n": н, "price": _значення(річ.ціна), "kind": СЛОТИ[річ.слот], "description": _значення(річ.опис),
             "warmth": _тепло(річ), "dressiness": _щабель(річ, "dressiness"),
-            "palette_branch": палітра.get("branch") or ("outside" if палітра.get("outside") else "unknown"),
+            "palette_branch": (ГІЛКИ_ДРОТОМ[палітра["branch"]] if палітра.get("branch")
+                               else "outside" if палітра.get("outside") else "unknown"),
             "garment_length": _значення(річ.поля["довжина_виробу"].значення),
             "shop_measurements": _компактні_мірки(річ) or "unknown",
             "shop_composition": _склад_крамниці(річ) or "unknown",
