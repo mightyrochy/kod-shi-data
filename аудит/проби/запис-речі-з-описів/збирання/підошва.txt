@@ -1,0 +1,6 @@
+Each JSON array describes exactly one outsole. Inputs in order: tread depth, groove direction, sole stiffness, attachment, resoling. Do not infer from the shoe kind, heel, material, thickness, visible stitching, flexibility not stated, styling, etc. Read the full short statements. Output one five-character code per row with exactly one letter for each of the following observations, x absent or uncertain for EACH one. Example "ltxxx" = deep lugs, transverse grooves, rest unknown.
+1. Clearly smooth with no relief s; explicitly fine/shallow ridges r; explicitly deep lugs or deep tread l; otherwise x. 'grooves' alone does not tell you depth.
+2. Groove layout: across the sole t; lengthwise g; chevron/herringbone or zigzag v; diagonal d; circular/concentric c; waves w; multidirectional m; otherwise x.
+3. Flexibility explicitly reported: flexible f; stiff s; intermediate m; otherwise x. If only a visual inference, looks stiff, appears flexible etc use x.
+4. Explicit attachment: cemented/glued g; sewn through s; welted w; moulded onto upper m; otherwise x. Decorative stitching, welt-like edge or molded sole without evidence of attachment means x.
+5. Explicit claim this pair can be resoled y, cannot n, otherwise x.
