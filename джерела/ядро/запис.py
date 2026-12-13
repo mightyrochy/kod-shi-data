@@ -224,7 +224,9 @@ def підказка(без_пропусків=False):
          "scarf_width when known. For headwear and gloves, record structure and warmth, with brim for headwear. "
          "For jewellery, include chain_length in shop_measurements when stated, the worn drop in drop, and the "
          "fastening type in fastening.means.",
-         "- Use a listed code when it fits. If no code fits, use your own words for the value or part of a value. "
+         "- Use a listed code when it fits. When the item is a narrower case of a listed code, write "
+         "{\"value\": <code>, \"exact\": <your word>}. If no code covers it, use your own words for the value or "
+         "part of a value. "
          "Use numbers for measurements and the listed steps for the warmth and dressiness ranges. "
          "Apply the colour register as specified in its field card.",
          f'- "unknown": {стани["unknown"]}.',
@@ -498,8 +500,17 @@ def _слова_обʼєктом(в):
     return isinstance(в, dict) and bool(в) and all(isinstance(x, str) and x and not x.isspace() for x in в.values())
 
 
+# Значення з уточненням: код словника й точніше слово моделі (власник 13.12: «Можна писати загальний матеріал а в
+# скобках уточнення, якщо відомо. Там можна робити з усіма параметрами»). Добір і суд читають код; повний запис зберігає
+# обидва; слова уточнення код не тлумачить.
+ЗНАЧЕННЯ, УТОЧНЕННЯ = "value", "exact"
+
+
 def _значення(сп, в, повний):
-    """Значення частини чи простого поля зі станами."""
+    """Значення частини чи простого поля зі станами. `{"value": код, "exact": слово}` — код; повний запис — обидва."""
+    if isinstance(в, dict) and set(в) == {ЗНАЧЕННЯ, УТОЧНЕННЯ}:
+        код = _значення(сп, в[ЗНАЧЕННЯ], повний)
+        return {ЗНАЧЕННЯ: код, УТОЧНЕННЯ: в[УТОЧНЕННЯ]} if повний else код
     в = _форма(сп, в)
     стан = _стан(в)
     if стан:
@@ -1240,7 +1251,8 @@ def підказка_фактів(опис, місце_речі=None, *, кар�
     текст = [
         f'Read the input as data. Return JSON in the form {форма}.',
         'Extract facts about the named item only. Ignore background and styling items.',
-        'Use the vocabulary keys and values. | separates choices. Omit unknowns or write "unknown". '
+        'Use the vocabulary keys and values. | separates choices. Omit unknowns or write "unknown". When the item is '
+        'a narrower case of a value, write {"value": <value>, "exact": <the exact word>}. '
         'Use "none" only for explicit absence and {"uncertain":[a,b]} for plausible alternatives. '
         'Keep other observed details in other_observations. Use an en dash for ranges.',
         'List the closest registered shades with the main body first. Include share only if given. '
