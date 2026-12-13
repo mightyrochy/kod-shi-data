@@ -326,7 +326,7 @@ def почати(вхід, *, поступово=False):
         показаний = вхід.get("вибір_стилістки") if каталог else None
         if показаний is not None and (not isinstance(показаний, dict) or not isinstance(показаний.get("вибір"), dict)):
             raise ХибнеЗначення("вибір_стилістки: очікувано прийняте рішення палітри")
-        вибір = палітра_дня.вхід_вибору(вхід, с) if каталог and показаний is None else None
+        вибір = палітра_дня.вхід_вибору(вхід, с, каталог) if каталог and показаний is None else None
         сід = int(вхід.get("сід") or 0)
     except (ValueError, OSError, KeyError, TypeError) as помилка:
         return _кінець(None, Збій(вид="вхід", частина="протокол", що=f"{type(помилка).__name__}: {помилка}"))
