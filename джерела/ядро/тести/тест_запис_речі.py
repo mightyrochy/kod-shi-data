@@ -2052,3 +2052,26 @@ class ЇїКостюмЗФото(unittest.TestCase):
         self.assertEqual({(р["слот"], р["чия"], р["закріплена"]) for р in речі},
                          {("верхній_шар", "моя", True), ("верх", "моя", True), ("низ", "моя", True),
                           ("взуття", "невідомо", False), ("сережки", "невідомо", False)})
+
+
+class ГлибинаСпини(unittest.TestCase):
+    """Відкриту спину запис казав лише текстом (`exposure.open_back`), і її «не відкривати спину» код виконати не міг.
+    Тепер запис має шкалу `exposure.back_depth` (шкала «тіло»): до якої висоти тулуба сягає відкрита спина. У 555
+    записах каталогу її вклала мала модель із тексту `open_back` (проба «спина» напряму #6058). Вхід —
+    записи каталогу цілком."""
+
+    def test_глибина_спини_доходить_до_речі(self):
+        from ядро.записи_речей import записи
+
+        з = записи()
+        for ід, глибина in (("ж-01565@brenda.ua", {НЕ_ПЕВНИЙ: ["underbust", "waist"]}),
+                            ("ж-01199@stolyarchuk.com.ua", {НЕ_ПЕВНИЙ: ["neck", "collarbone"]})):
+            with self.subTest(ід):
+                р = річ.читати({"id": ід, "слот": з[ід]["місце"], "назва": ід, "ціна": 1000,
+                                "фото": ["https://example.org/x.jpg"], "мітки_речі": з[ід]})
+                self.assertEqual(р.код["exposure"].значення["back_depth"], глибина)
+                self.assertIsInstance(р.код["exposure"].значення["open_back"], str)
+
+    def test_запит_фактів_просить_глибину_спини(self):
+        self.assertIn('"back_depth":"neck|collarbone|bust|underbust|waist|high_hip"',
+                      запис.підказка_фактів("A dress.", "сукня"))
