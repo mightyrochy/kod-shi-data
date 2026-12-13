@@ -10,7 +10,8 @@
 - лише мірки самого виробу й моделі: довжина виробу, рукава, ширина плечей, кроку й по боковому шву, зріст і розмір
   моделі;
 - мірки окремої частини комплекту не беруться: у записі вони стоять у частині;
-- мірка додається, лише якщо запис ще не мав такої самої мірки (що й розмір).
+- мірка додається, лише якщо запис ще не мав такої самої мірки (що й розмір); зріст і розмір моделі — лише якщо
+  запис не мав їх зовсім.
 
 Скрипт моделі не кличе.
 
@@ -36,6 +37,11 @@ def _число(v):
         return _число(float(str(v).replace(",", ".")))
     except ValueError:
         return None
+
+
+def _що(в):
+    """Код мірки: значення з уточненням ({"value", "exact"}) — за його кодом."""
+    return в.get("value") if isinstance(в, dict) else в
 
 
 def _ключ(м):
@@ -77,8 +83,10 @@ def main(архів):
             if ід in нові and isinstance(код, dict):
                 були = код.get("shop_measurements")
                 були = були if isinstance(були, list) else []
-                є = {(м.get("what"), str(м.get("size"))) for м in були if isinstance(м, dict)}
-                додано = [м for м in нові[ід] if (м["what"], м["size"]) not in є]
+                є = {(_що(м.get("what")), str(м.get("size"))) for м in були if isinstance(м, dict)}
+                є_що = {що for що, _ in є}
+                додано = [м for м in нові[ід] if (м["what"], м["size"]) not in є
+                          and not (м["what"] in ("model_height", "model_size") and м["what"] in є_що)]
                 if додано:
                     код["shop_measurements"] = [*були, *додано]
                     лік.update(м["what"] for м in додано)
