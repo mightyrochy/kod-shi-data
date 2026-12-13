@@ -42,7 +42,7 @@ window.createMirrorPair = function(R) {
     return '<div class="pair-fact '+css+'"'+атрибути+'><div>'+left+'</div><i aria-hidden="true">'+e(sign)+'</i><div>'+right+'</div></div>';
   }
   const fields=[['нагода','Нагода','сц-нагода'],['місце','Місце','сц-місце'],['дрес','Ошатність','сц-дрес'],['коли','Коли й погода',''],['макіяж','Макіяж','сц-макіяж'],['прикраси','Прикраси','сц-прикраси'],['мета','Мета','сц-мета']];
-  /* `#ядро=1`: «Люстерко зрозуміло» — вигляд Ситуації ядра (картка сценарію, Т36), а не старого паспорта: її уривок
+  /* «Люстерко зрозуміло» показує Ситуацію: її уривок
      ліворуч, назва поля й значення праворуч; виведене Люстерком (ошатність, рух, пора дня) так і підписане. Кожен рядок
      можна виправити («Змінити» — редактор того поля) чи прибрати («Прибрати» — `правкаЯдромП(поле, null)`): правка
      пише лише це поле з джерелом «форма» (наряд Розмова-одне-розуміння). «Твоїми словами» — сказане поза полями. */
@@ -70,36 +70,14 @@ window.createMirrorPair = function(R) {
     }
     return rows;
   }
-  function structuredFacts(){
-    const core=typeof картаСценаріюЯдраП==='function'?картаСценаріюЯдраП():null;
-    if(core)return coreFacts(core);
-    const passport=ПАСПОРТ_П;if(!passport)return [];
-    const facts={...passport.картка_запиту};
-    for(const [key,quote] of Object.entries(passport.цитати_полів||{})){
-      if(!facts[key]&&quote&&passport[key]!=null)facts[key]={значення:passport[key],джерело:'reading',уривок:quote};
-    }
-    const rows=[];
-    for(const [key,f] of Object.entries(facts)){
-      const meta=ОПИС_ПОЛІВ_П[key];
-      if(!meta||f?.значення==null||f.значення==='')continue;
-      const form=ЕЛЕМЕНТИ_ПОЛІВ_П.find(x=>x.ключ===key);
-      const edit=fields.find(([, ,id])=>id&&id===form?.ід);
-      const name=meta.назва_картки||edit?.[1],value=значенняЗаписаногоП(meta,f.значення)||f.уривок;
-      if(!name||!value)continue;
-      const sure=фактНаЇїСловахП(f),quote=f.уривок?'«'+e(f.уривок)+'»':f.джерело==='hand'?'Твій вибір':sure?'Твої слова':f.джерело==='default'?'Типове значення':'Припущення';
-      const ops=sure?'':'<div class="pair-inline">'+action('pair-agree','Так',key)+action('pair-remove','Прибрати',key)+'</div>';
-      rows.push(row(quote,sure?'=':'?', '<small>'+e(name)+'</small><strong>'+e(value)+'</strong>'+ops,sure?'':'assumption'));
-    }
-    for(const phrase of рядкиЗаписаногоП(passport).незаписано)rows.push(row('«'+e(phrase)+'»','?',action('write','Уточнити словами')));
-    return rows;
-  }
   function occasionLabel(){
     const value=полеВипадкуП('сц-нагода');
     return ДОВІДНИК.нагоди.find(x=>x.ключ===value)?.підпис||'';
   }
   function understood(){
     const utterances=ЧАТ_П.filter(n=>n.хто==='людина'&&n.текст&&(n.тема==='сценарій'||!n.тема));
-    const nativeFacts=structuredFacts();
+    const card=картаСценаріюЯдраП();
+    const nativeFacts=card?coreFacts(card):[];
     const selected=occasionLabel();
     let content='<div class="pair-column-titles"><span>Ти сказала</span><span>Люстерко зрозуміло</span></div>';
     if(selected&&!nativeFacts.length)content+=row('<strong>'+e(selected)+'</strong>','=',b('pair-edit',selected,'','нагода','studio-text pair-confirmed'),'key');
@@ -130,12 +108,6 @@ window.createMirrorPair = function(R) {
     if(!fields.some(([k])=>k===key))return;
     const native=document.querySelector('[data-редактор="ред-'+key+'"]');
     if(native)native.click();
-  }
-  function factDecision(key,keep){
-    const fact=ПАСПОРТ_П?.картка_запиту?.[key];if(!fact)return;
-    const binding=ЕЛЕМЕНТИ_ПОЛІВ_П.find(x=>x.ключ===key&&x.ід&&node(x.ід));
-    if(binding){записатиПолеВипадкуП(binding.ід,keep?fact.значення:'');рукаТоркнуласьП(binding.ід);поляЗміненоП();}
-    подіяРукиП(key,keep?fact.значення:null);показатиСценарій();зберегтиВипадок();R.refresh();
   }
   function nativePalette(){
     const host=node('mirror-my-colors');if(!host)return;
@@ -377,7 +349,7 @@ window.createMirrorPair = function(R) {
   function photo(){const field=node('ф-зріст')?.querySelector('input[type=file]');if(field)field.click();else{R.route('профіль',false);відкритиАркушПрофілю('ф-блок');}}
   function afterOccasion(key){if(!key)R.openDrawer(true);}
   const handlers={'pair-profile-done':async()=>{if(await завершитиОнбординг())stage('mirror');else відкритиБракПрофілюП();},'pair-name':()=>відкритиАркушПрофілю('проф-блок'),'pair-photos':()=>відкритиАркушПрофілю('ф-блок'),'pair-home':()=>stage('mirror'),'pair-occasion':()=>stage('occasion'),'pair-summary':()=>stage('understood'),'pair-photo':photo,'pair-edit':openEdit,'pair-save-case':()=>node('сц-зберегти').click(),
-    'pair-build':()=>{if(режимЕкрана()!=='сценарій')stage('understood');Екран.відЖінки('розуміння-так');node('зб-зібрати').click();},'pair-palette':()=>R.route('палітра'),'pair-agree':k=>factDecision(k,true),'pair-remove':k=>factDecision(k,false),'pair-core-remove':k=>{правкаЯдромП(k,null).then(()=>R.refresh());},
+    'pair-build':()=>{if(режимЕкрана()!=='сценарій')stage('understood');Екран.відЖінки('розуміння-так');node('зб-зібрати').click();},'pair-palette':()=>R.route('палітра'),'pair-core-remove':k=>{правкаЯдромП(k,null).then(()=>R.refresh());},
     'pair-correct-words':слова=>Екран.відЖінки('розуміння-поправити',слова),
     'pair-result':showProduct,'pair-retry-hand':()=>Екран.відЖінки('зібрати-ще'),
     'pair-reverse':pos=>{if(!П?.картки?.[Number(pos)])return;const key=cardKey(П,Number(pos));reverseKey=reverseKey===key?'':key;nativeVariants();},
