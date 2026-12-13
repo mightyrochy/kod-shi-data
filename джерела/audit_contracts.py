@@ -21,6 +21,8 @@
 Прогін: `python3 аудит_контрактів.py`
 """
 import ast, glob, os, re, sys, collections
+from importlib.util import resolve_name
+from pathlib import Path
 
 import ід_правил as ІП
 import корпус as КР
@@ -425,6 +427,92 @@ def _розведені_ключі(t_запис):
     return зап | _петля_пар(дерево) | _перейменовані_ключі(дерево), чит
 
 
+def _тестова_назва(імʼя):
+    return імʼя.startswith(("тест_", "test_")) or імʼя in {"тест", "тести", "test", "tests"}
+
+
+def _імпорти(дерево, пакет):
+    """Імена на рівні модуля для декораторів, анотацій і конструкторів."""
+    імена = {}
+    for вузол in дерево.body:
+        if isinstance(вузол, ast.Import):
+            for імпорт in вузол.names:
+                корінь = імпорт.name.split(".", 1)[0]
+                імена[імпорт.asname or корінь] = імпорт.name if імпорт.asname else корінь
+        elif isinstance(вузол, ast.ImportFrom):
+            модуль = resolve_name("." * вузол.level + (вузол.module or ""), пакет)
+            for імпорт in вузол.names:
+                імена[імпорт.asname or імпорт.name] = f"{модуль}.{імпорт.name}"
+    return імена
+
+
+def _імʼя_обʼєкта(вираз, імпорти):
+    ланки = []
+    while isinstance(вираз, ast.Attribute):
+        ланки.append(вираз.attr)
+        вираз = вираз.value
+    if isinstance(вираз, ast.Name):
+        return ".".join((імпорти.get(вираз.id, вираз.id), *reversed(ланки)))
+    return ""
+
+
+def _поля_датакласу(клас, імпорти):
+    """Прямі поля dataclass. Параметри ініціалізації й атрибути класу не серіалізуються."""
+    декоратори = (д.func if isinstance(д, ast.Call) else д for д in клас.decorator_list)
+    if not any(_імʼя_обʼєкта(д, імпорти) == "dataclasses.dataclass" for д in декоратори):
+        return
+    for вузол in клас.body:
+        if not isinstance(вузол, ast.AnnAssign) or not isinstance(вузол.target, ast.Name):
+            continue
+        тип = вузол.annotation.value if isinstance(вузол.annotation, ast.Subscript) else вузол.annotation
+        if _імʼя_обʼєкта(тип, імпорти) not in {"typing.ClassVar", "dataclasses.InitVar", "dataclasses.KW_ONLY"}:
+            yield вузол.target.id
+
+
+def _записи_ядра(дерево, імпорти, конструктори):
+    """Ключі словників і конструкторів із синтаксису живого модуля."""
+    _, блоки = _декларація(дерево)
+    for ключ in _позиції_ключа(дерево):
+        if (isinstance(ключ, ast.Constant) and isinstance(ключ.value, str)
+                and not any(початок <= ключ.lineno <= кінець for початок, кінець in блоки)):
+            yield ключ.value
+    for вузол in ast.walk(дерево):
+        if isinstance(вузол, ast.ClassDef):
+            yield from _поля_датакласу(вузол, імпорти)
+        elif isinstance(вузол, ast.Call) and _імʼя_обʼєкта(вузол.func, імпорти) in конструктори:
+            if not any(початок <= вузол.lineno <= кінець for початок, кінець in блоки):
+                yield from (к.arg for к in вузол.keywords if к.arg is not None)
+
+
+def _писачі_ядра(тека):
+    """{поле: модулі ядра} без тестових тек і файлів. Код модулів не виконується."""
+    корінь = Path(тека)
+    дерева = {}
+    класи = {"dict", "builtins.dict"}
+    for шлях in sorted((корінь / "ядро").rglob("*.py")):
+        відносний = шлях.relative_to(корінь).with_suffix("")
+        пакетний = шлях.stem == "__init__"
+        if any(_тестова_назва(частина) for частина in відносний.parts):
+            continue
+        if not пакетний and _прилади.прилад(шлях.name):
+            continue
+        дерево = ast.parse(шлях.read_text(encoding="utf-8"), filename=str(шлях))
+        модуль = ".".join(відносний.parts[:-1] if пакетний else відносний.parts)
+        пакет = модуль if пакетний else модуль.rpartition(".")[0]
+        імпорти = _імпорти(дерево, пакет)
+        for вузол in дерево.body:
+            if isinstance(вузол, (ast.ClassDef, ast.FunctionDef, ast.AsyncFunctionDef)):
+                імпорти[вузол.name] = f"{модуль}.{вузол.name}"
+            if isinstance(вузол, ast.ClassDef):
+                класи.add(імпорти[вузол.name])
+        дерева[відносний.as_posix()] = дерево, імпорти
+    запис = collections.defaultdict(set)
+    for модуль, (дерево, імпорти) in дерева.items():
+        for ключ in _записи_ядра(дерево, імпорти, класи):
+            запис[ключ].add(модуль)
+    return запис
+
+
 def поля():
     читання, запис = collections.defaultdict(set), collections.defaultdict(set)
     for м in МОДУЛІ:
@@ -495,6 +583,9 @@ def поля():
         _зап_розв, _чит_розв = _розведені_ключі(t_запис)
         for к in _зап_розв: запис[к].add(м)
         for к in _чит_розв: читання[к].add(м)
+    for ключ, модулі in _писачі_ядра(_ТЕКА).items():
+        if ключ in читання:
+            запис[ключ].update(модулі)
     сироти = {p: sorted(d) for p, d in читання.items()
               if p not in запис and p not in ЗОВНІШНІ and p not in _ОГОЛОШЕНІ
               and not НЕ_ПОЛЯ.search(p)}
