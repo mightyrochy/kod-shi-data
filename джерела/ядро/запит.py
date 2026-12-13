@@ -93,7 +93,9 @@ def _ключі_пулу(колонки):
                          "Use alongside the warmth estimate. No statement means unknown. "
                          "Warmth does not establish rain protection."),
         ("reason", "why this item is here, if known"),
-        ("palette_branch", "palette match for this item"),
+        ("palette_branch", "palette match for this item: in a palette window of the day, on its edge, outside — the "
+                           "item's colour is known and lies in none of today's windows — or unknown when its colour is "
+                           "not known"),
     )
     return {к: опис for к, опис in ключі if к in колонки}
 
@@ -703,13 +705,13 @@ def _рядок(н, річ, кандидат):
     палітра = кандидат.get("факти_рангу", {})
     return {"n": н, "price": _значення(річ.ціна), "kind": СЛОТИ[річ.слот], "description": _значення(річ.опис),
             "warmth": _тепло(річ), "dressiness": _щабель(річ, "dressiness"),
-            "palette_branch": палітра.get("branch") or "unknown",
+            "palette_branch": палітра.get("branch") or ("outside" if палітра.get("outside") else "unknown"),
             "garment_length": _значення(річ.поля["довжина_виробу"].значення),
             "shop_measurements": _компактні_мірки(річ) or "unknown",
             "shop_composition": _склад_крамниці(річ) or "unknown",
             "shop_weather": _погода_крамниці(річ) or "unknown",
             "reason": кандидат["за"] or {"code": "no_reason"},
-            "rank_facts": {к: в for к, в in палітра.items() if к != "branch"}}
+            "rank_facts": {к: в for к, в in палітра.items() if к not in ("branch", "outside")}}
 
 
 def _стани(ситуація, речі, профіль, виконання):
