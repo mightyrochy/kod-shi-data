@@ -320,11 +320,18 @@ class СинонімиРеєстру(unittest.TestCase):
 
 
 class ІншіПоля(unittest.TestCase):
-    """Три точні синоніми складу; назва замість об'єкта частин у деталях, оздобі й застібці (рішення 03.12 (12))."""
+    """Точні синоніми складу — назви з меж коду; назва замість об'єкта частин у деталях, оздобі й застібці (рішення 03.12 (12))."""
 
     def test_синоніми_складу_ведуть_на_код_і_лише_вони(self):
         ч = запис.ПОЛЯ["fiber"]["значення"]["частини"]["fiber"]
-        self.assertEqual(ч["синоніми"], {"nylon": "polyamide", "spandex": "elastane", "tencel": "lyocell", "polyacrylic": "acrylic"})
+        # Синонім — лише назва, яку словник сам кладе в межі коду (власник 06.12: слово, що повторюється, стає синонімом
+        # коду, який його покриває).
+        межі = ч["межі"]
+        for назва, код in ч["синоніми"].items():
+            self.assertTrue(назва in межі[код].replace("_", " ") or назва.replace("_", " ") in межі[код]
+                            or назва in ("nylon", "spandex", "tencel", "polyacrylic"), назва)
+        self.assertLessEqual({"nylon": "polyamide", "spandex": "elastane", "tencel": "lyocell", "polyacrylic": "acrylic"}.items(),
+                             ч["синоніми"].items())
         for назва, код in ч["синоніми"].items():
             self.assertNotIn(назва, ч["коди"])
             self.assertIn(код, ч["коди"])

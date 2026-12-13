@@ -2093,3 +2093,20 @@ class ГлибинаСпини(unittest.TestCase):
     def test_запит_фактів_просить_глибину_спини(self):
         self.assertIn('"back_depth":"neck|collarbone|bust|underbust|waist|high_hip"',
                       запис.підказка_фактів("A dress.", "сукня"))
+
+
+class ВолокноСловомСловника(unittest.TestCase):
+    """Слово, яке словник сам називає в межах коду волокна («wool, virgin wool, merino», «viscose, rayon, bamboo
+    viscose»), читач читає цим кодом — синонімом словника, як `nylon` → `polyamide`. ДО: мериносовий светр мав основним
+    волокном слово `merino_wool`, і її «без вовни» його пропускало. Вхід — запис каталогу цілком."""
+
+    def test_мериносовий_светр_вовна(self):
+        from ядро import під_день, придатність
+        from ядро.записи_речей import записи
+
+        з = записи()
+        ід = "ж-08386@sunwin-store.com"
+        р = річ.читати({"id": ід, "слот": з[ід]["місце"], "назва": ід, "ціна": 1000,
+                        "фото": ["https://example.org/x.jpg"], "мітки_речі": з[ід]})
+        self.assertEqual(придатність.основне_волокно(р), "wool")
+        self.assertEqual(під_день.відмова(р, {"речі": ({"fiber": ("wool",)},)}), "запис")
