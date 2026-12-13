@@ -3625,8 +3625,8 @@ _ОПИСИ_КЛІТИНОК = {
                     "each accent echoes at least twice or is the single focus (K-COL-05, K-COMP-05)"),
     "one_sprezzatura": ("в образі досить одного невимушеного штриха",
                         "at most one sprezzatura gesture (K-CRA-03)"),
-    "hem_off_widest_point": ("край речі минає найширше місце тієї ділянки, яку ти хочеш підкреслити",
-                             "no hem lands on the widest point of a body zone, when her goal asks for it (K-FIT-03)"),
+    "hem_off_widest_point": ("край речі минає найширше місце ділянки, від якої ти хочеш відвести погляд",
+                             "no visible edge crosses the widest line of a zone she wants to de-emphasize (K-FIT-03)"),
     "one_metal": ("метали в прикрасах узгоджені між собою",
                   "one metal, or a deliberate mix with a repeat (K-CRA-07, K-CRA-07-N)"),
     "genre_dominant": ("один стиль веде весь образ",
@@ -3852,9 +3852,8 @@ if _спільні:
                                          "area she wants to give less emphasis",
     "outfit_visible_hems_aligned": "both hems are visible and their stated lengths match from the same reference "
                                     "point. This is a neutral observation",
-    "outfit_visible_hem_at_widest_point": "the visible hem of this top or upper part of the set crosses the widest "
-                                          "line of a zone she wants to give less emphasis (values: zones — her goal "
-                                          "zone codes)",
+    "outfit_visible_hem_at_widest_point": "a visible hem in the outfit crosses the widest line of a zone she named "
+                                          "as one she wants to give less emphasis (values: zones — her goal zone codes)",
     "outfit_visible_division_relative_to_midpoint": "the visible hem of this top divides the silhouette above or "
                                                     "below the midpoint of her height (values: position — above or "
                                                     "below)",
@@ -3864,6 +3863,7 @@ if _спільні:
                                     "colour column",
     "outfit_leg_line_tonal_shoes": "the shoes continue the hue and lightness of the ankle-length or longer bottom",
     "hem_at_widest_point_of_goal_zone": "the hem falls at the widest point of the area she wants to give less emphasis",
+    # Один код K-FIT-03 для вирізу в осі дня й у величині силуету складу.
     "neckline_edge_at_widest_point_of_goal_zone": "the horizontal edge of the square neckline falls at the fullest "
                                               "line of the bust, where she wants to draw less attention",
     "dressiness_unknown": "the item record does not give a dressiness level to compare with the occasion",
