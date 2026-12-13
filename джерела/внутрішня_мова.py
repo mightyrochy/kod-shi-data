@@ -3846,6 +3846,9 @@ if _спільні:
                                "so their edges may coincide",
     "necklace_edge_on_neckline": "the lowest point of the necklace coincides with the neckline edge",
     "outfit_boot_shaft_at_widest_calf": "the visible top edge of the boot shaft sits at the widest part of the calf",
+    "legs_without_own_layer": "between the lowest hem and the top of the shoes the legs are certainly bare, with no "
+                              "tights or full-length trousers, on a day that needs an outer layer outdoors; the coat "
+                              "does not give the legs their own warm layer",
     "hem_position_unknown": "the item record does not say where the hem falls relative to the widest point of the "
                             "area she wants to give less emphasis",
     "hem_near_widest_point_of_goal_zone": "the possible positions of the hem include the widest point of the "
