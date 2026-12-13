@@ -282,15 +282,14 @@ class Розбір(unittest.TestCase):
         # у списку; принт, чиї частини всі «невідомо», і порожній перелік — не значення (поле невідоме, збій видно).
         р = запис.розібрати(json.dumps({"code": {
             "kind": "ankle_boots", "shoe_straps": "none", "insulation": [{"degree": "warm", "filling": "unknown"}],
-            "print": [{"motif": "unknown"}], "trim": ["unknown"], "details": [],
+            "print": [{"motif": "unknown"}], "details": ["unknown"],
             "fastening": [{"means": "none"}], "metal_tone": "none"}}), "взуття")
         к = р["код"]
         self.assertEqual(к["shoe_straps"], "none")
         self.assertEqual(к["insulation"], {"degree": "warm", "filling": НЕВІДОМО})
         self.assertEqual(к.get("print", НЕВІДОМО), НЕВІДОМО)
         self.assertEqual([з.split(":")[0] for з in р["збої"] if з.startswith("print")], ["print"])
-        self.assertEqual(к["trim"], НЕВІДОМО)  # ["unknown"] — той самий стан, без збою
-        self.assertEqual(к.get("details", НЕВІДОМО), НЕВІДОМО)
+        self.assertEqual(к["details"], НЕВІДОМО)  # ["unknown"] — той самий стан, без збою
         self.assertEqual(к["fastening"], "none")  # головна частина «нема» — поле «нема»
         self.assertEqual(к["metal_tone"], "none")
         # «none» поля з частинами доходить і до виведених полів (прізвисько читає утеплення й частини комплекту)
@@ -299,8 +298,8 @@ class Розбір(unittest.TestCase):
         діапазон = json.dumps({"code": {"dressiness": {"from": "neat", "to": "smart"}}})
         self.assertEqual(запис.розібрати(діапазон, "верх")["код"]["dressiness"], "neat–smart")
         бахрома = [{"what": "fringe", "where": "hem", "motif": "none"}]  # частина «нема» — бахрома без мотиву
-        self.assertEqual(запис.розібрати(json.dumps({"code": {"trim": бахрома}}), "верх")["код"]["trim"], бахрома)
-        self.assertEqual(sorted(з.split(":")[0] for з in р["збої"]), ["details", "print"])
+        self.assertEqual(запис.розібрати(json.dumps({"code": {"details": бахрома}}), "верх")["код"]["details"], бахрома)
+        self.assertEqual(sorted(з.split(":")[0] for з in р["збої"]), ["print"])
 
     def test_не_json_нічого_не_вгадує(self):
         р = запис.розібрати("вибачте, не можу", "верх")

@@ -12,7 +12,7 @@ class Виразність(unittest.TestCase):
         пальто = _одяг("пальто", "верхній_шар", kind="coat", surface="smooth", print="none",
                        colour=[{"shade": "dark_gray", "share": 1}])
         сукня = _одяг("сукня", "сукня", kind="dress", surface="ribbed", print="none",
-                      colour=[{"shade": "strong_blue", "share": 1}], trim=[{"what": "embroidery", "where": "hem"}])
+                      colour=[{"shade": "strong_blue", "share": 1}], details=[{"what": "embroidery", "where": "hem"}])
         речі = (пальто, сукня)
         розстебнуто = {пальто.ід: {"unbuttoned": "yes"}}
         невідомо = прочитати(речі, розстебнуто, 0)

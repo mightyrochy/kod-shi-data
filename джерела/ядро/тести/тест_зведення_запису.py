@@ -25,12 +25,12 @@ class JsonУПолях(unittest.TestCase):
             self.assertEqual(р["слова"]["code"][п], код[п])
 
     def test_текст_скаляри_неповний_json_і_невідомі_не_змінюються(self):
-        код = {"kind": '["shirt"]', "trim": 'prefix [{"what":"bow"}]',
+        код = {"kind": '["shirt"]', "pockets": 'prefix [{"what":"bow"}]',
                "details": '[{"what":"pleats"}] trailing', "fastening": "unknown",
                "new_detail": '[{"what":"bow"}]', "silhouette": '{"x":"straight"}', "exposure": '{"back":NaN}'}
         self.assertEqual(запис._json_форми(код), код)
         for в in ("unknown", "none", "невідомо", None, [], {}):
-            self.assertEqual(запис._json_форми({"trim": в}), {"trim": в})
+            self.assertEqual(запис._json_форми({"details": в}), {"details": в})
 
     def test_гардероб_не_дістає_складу_крамниці_після_розгортання(self):
         частина = {"kind": "shirt", "material": "leather", "fiber": '[{"fiber":"wool","share":100}]',
@@ -334,7 +334,7 @@ class ІншіПоля(unittest.TestCase):
         self.assertEqual(запис.поле_запису("fiber", [{"fiber": "leather", "share": 100, "part": "shell"}], "верх")[0], НЕВІДОМО)
 
     def test_назва_замість_об_єкта_дає_запис_з_невідомими_частинами(self):
-        for поле, назва in (("details", "pleats"), ("trim", "piping"), ("fastening", "buttons")):
+        for поле, назва in (("details", "pleats"), ("details", "piping"), ("fastening", "buttons")):
             головна = next(iter(запис.ПОЛЯ[поле]["значення"]["частини"]))
             значення, збій = запис.поле_запису(поле, [назва], "верх")
             self.assertIsNone(збій, (поле, збій))
@@ -342,14 +342,14 @@ class ІншіПоля(unittest.TestCase):
             self.assertEqual(запис.поле_запису(поле, назва, "верх")[1], None, поле)
 
     def test_слово_не_свого_поля_лишається_невідомо(self):
-        for поле, назва in (("details", "ribbed"), ("trim", "ruffles"), ("fastening", "ankle")):
+        for поле, назва in (("details", "ribbed"), ("fastening", "ankle")):
             значення, збій = запис.поле_запису(поле, [назва], "верх")
             self.assertEqual((значення, збій is not None), (НЕВІДОМО, True), поле)
 
     def test_назва_замість_об_єкта_лише_там_де_поле_це_дозволяє(self):
         значення, збій = запис.поле_запису("shop_measurements", ["chest"], "верх")
         self.assertEqual((значення, збій is not None), (НЕВІДОМО, True))
-        self.assertTrue(all(запис.ПОЛЯ[п]["значення"].get("назва_замість_об'єкта") for п in ("details", "trim", "fastening")))
+        self.assertTrue(all(запис.ПОЛЯ[п]["значення"].get("назва_замість_об'єкта") for п in ("details", "fastening")))
 
 
 if __name__ == "__main__":

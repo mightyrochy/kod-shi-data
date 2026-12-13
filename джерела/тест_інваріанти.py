@@ -2972,7 +2972,7 @@ vm.runInContext(fs.readFileSync('показ/розмова_ядра.js', 'utf8')
 
         каталог = []
         for (ід, назва, довжина, колір), оздоба in zip(self._СПІДНИЦІ, ("sequins", "sequins", "rhinestones", "none", "unknown")):
-            код = {"length": довжина, "colour": колір, "trim": оздоба, "shine": "sparkly"}
+            код = {"length": довжина, "colour": колір, "details": оздоба, "shine": "sparkly"}
             каталог.append({"id": f"{ід}@shop.example", "назва": назва, "слот": "низ",
                             "фото": [f"https://shop.example/{ід}.jpg"], "мітки_речі": self._запис(код)})
         запити = (
