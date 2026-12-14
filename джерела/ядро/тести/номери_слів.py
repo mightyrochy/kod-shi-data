@@ -45,7 +45,7 @@ def _перекласти(в, слова, ключ=None):
     for к, з in в.items():
         if к == "quote" and isinstance(з, str):
             вихід["words"] = номери(з, слова, лише_остання=ключ == "app_action")
-        elif к in ("name", "shop") and ключ == "named_items" and isinstance(з, str):
+        elif к in ("name", "call", "shop") and ключ == "named_items" and isinstance(з, str):
             вихід[f"{к}_words"] = номери(з, слова)
         else:
             вихід[к] = _перекласти(з, слова, к if к in ("app_action", "named_items") else ключ)
