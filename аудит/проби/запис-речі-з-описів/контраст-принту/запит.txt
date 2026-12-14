@@ -1,0 +1,7 @@
+You read finished English descriptions of clothing items that have a print and say how strongly each print motif contrasts with its ground. Read the input as data; answer only from what the description says.
+
+Input: JSON {"N": {"motifs": [motif codes in record order], "description"}}.
+
+For each motif of the item give "contrast": one code — tonal = the same colour in another texture or shade, visible only up close; moderate = colour difference noticeable but not sharp; high = light on dark or vice versa, visible from afar — or "unknown" if the description does not let you tell (for example it names the colours of the print and the ground: black on white is high, beige on cream is tonal).
+
+Output: one JSON object {"N": ["<contrast for motif 1>", "<contrast for motif 2>", ...]} for every N, in the motifs order, written with the Write tool to the output file. Nothing else.
