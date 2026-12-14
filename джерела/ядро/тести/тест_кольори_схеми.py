@@ -69,15 +69,19 @@ class Нейтраль(unittest.TestCase):
 class НейтраліКорпусу(unittest.TestCase):
     """K-COL-06: кемел, беж, бурий, олива, хакі, нейві, крем — нейтралі за назвою блоку ISCC–NBS, хоч тон у них є."""
 
-    def test_нейтралі_за_назвою_мають_тон_а_спірні_не_нейтралі(self):
+    def test_нейтралі_за_назвою_мають_тон_а_рудо_бурі_й_насичена_олива_ні(self):
         for код in ("light_yellowish_brown", "grayish_yellowish_brown", "moderate_brown", "dark_brown", "moderate_olive",
-                    "grayish_olive", "dark_olive_brown", "dark_blue", "dark_grayish_blue", "pale_yellow"):
+                    "grayish_olive", "dark_olive_brown", "dark_blue", "dark_grayish_blue", "pale_yellow",
+                    # бурі за іменником «brown» хоч якої хроми; нейві; олива-хакі; крем (рішення в #6204)
+                    "strong_brown", "deep_brown", "strong_yellowish_brown", "deep_yellowish_brown", "deep_blue",
+                    "dark_purplish_blue", "moderate_olive_green", "dark_olive_green", "grayish_olive_green",
+                    "dark_grayish_olive_green", "pale_orange_yellow"):
             self.assertTrue(к.нейтраль_за_назвою(код), код)
-        # без «green», без насичених бурих і рудих: назва не каже, нейтраль це чи колір
-        for код in ("strong_brown", "deep_yellowish_brown", "moderate_reddish_brown", "brownish_orange", "dark_olive_green",
-                    "strong_olive_green", "deep_blue", "pale_orange_yellow", "vivid_yellow", "moderate_blue"):
+        # рудо-бурі й іржа — бордо, марсала (K-COL-13); насичені зелені; індиго; решта барвних
+        for код in ("moderate_reddish_brown", "deep_reddish_brown", "brownish_orange", "strong_olive_green",
+                    "deep_olive_green", "deep_purplish_blue", "vivid_yellow", "moderate_blue"):
             self.assertFalse(к.нейтраль_за_назвою(код), код)
-        self.assertFalse(к._НЕЙТРАЛІ_ЗА_НАЗВОЮ & к._СПІРНІ)
+        self.assertFalse(к._НЕЙТРАЛІ_ЗА_НАЗВОЮ & к._ЗА_НАЗВОЮ_БАРВНІ)
 
     def test_у_чужій_схемі_нейтраль_у_своїй_колір_схеми(self):
         синя = к.кольори_схеми("тональна", тон("dark_blue"))
@@ -90,16 +94,17 @@ class НейтраліКорпусу(unittest.TestCase):
         self.assertEqual(к.клас_коду(синя, "dark_blue"), к.СХЕМА)
         self.assertEqual(к.клас_коду(беж, "dark_blue"), к.НЕЙТРАЛЬ)
 
-    def test_спірний_блок_лишається_барвним_решта_поза_схемою(self):
+    def test_рудо_бурий_і_насичена_олива_барвні_решта_поза_схемою(self):
         синя = к.кольори_схеми("тональна", тон("dark_blue"))
-        for код in ("strong_brown", "dark_olive_green", "moderate_reddish_brown"):
+        for код in ("deep_olive_green", "moderate_reddish_brown", "brownish_orange"):
             self.assertEqual(к.клас_коду(синя, код), к.РЕШТА, код)
 
     def test_у_нейтралі_акцент_кемел_лишається_нейтраллю_а_не_акцентом(self):
         помаранчева = к.кольори_схеми("нейтрали+акцент", тон("vivid_orange"))
         self.assertEqual(к.клас_коду(помаранчева, "light_yellowish_brown"), к.НЕЙТРАЛЬ)
         self.assertEqual(к.клас_коду(помаранчева, "vivid_orange"), к.АКЦЕНТ)
-        self.assertEqual(к.клас_коду(помаранчева, "strong_brown"), к.АКЦЕНТ)   # спірний — барвний, а не нейтраль
+        self.assertEqual(к.клас_коду(помаранчева, "strong_brown"), к.НЕЙТРАЛЬ)   # бурий за іменником — нейтраль
+        self.assertEqual(к.клас_коду(помаранчева, "brownish_orange"), к.АКЦЕНТ)   # іржа — барвна
 
     def test_нейтраль_за_назвою_не_акцент_у_тонах_речі(self):
         факт = річ("light_yellowish_brown").поля["колір"]

@@ -15,11 +15,11 @@ very_deep — ISCC-NBS: стовпці найвищої хроми, де тон 
 НЕЙТРАЛЬ — K-COL-06: «cool family (black, white, greys, navy) and warm (camel, beige, brown, cream, olive, khaki)». Два
 шляхи, обидва за блоками ISCC–NBS без нової смуги хроми. 1) Тону нема: блок ахроматичної родини чи нижче воріт тону
 K-COL-11 (C* центроїда < 8, `ВОРОТА_ТОНУ`). 2) Блок, який корпус називає нейтраллю за назвою (`_НЕЙТРАЛІ_ЗА_НАЗВОЮ`):
-бурі «brown», «yellowish brown», «olive brown» (кемел, беж, тауп, шоколад) без насичених; оливкові без «green»
-(олива, хакі); темно-сині «dark blue», «dark grayish blue», «blackish blue» (нейві); «pale yellow» (крем). Блоки, чия
-назва не каже, нейтраль це чи колір (насичені бурі й іржаві, рудо-бурі, оливково-зелені, «deep blue»,
-«pale orange yellow»), — `_СПІРНІ`: поки менеджер не вирішить, вони барвні, а не нейтралі (K-COL-06 тут `default`,
-`[convention]`). Нейтраль за назвою має тон і сім'ю: у схемі, чия сім'я її охоплює, вона — колір схеми (бежева тональна),
+бурі за іменником «brown» («brown», «yellowish brown», «olive brown»: кемел, беж, тауп, шоколад, коньяк) хоч якої
+хроми; оливкові (олива, хакі) без насичених «strong» і «deep olive green»; темно-сині («dark blue», «dark grayish
+blue», «blackish blue», «deep blue», «dark purplish blue» — нейві); «pale yellow» і «pale orange yellow» (крем).
+Блоки, чия назва каже колір, — `_ЗА_НАЗВОЮ_БАРВНІ`: рудо-бурі й іржа («reddish brown», «brownish orange» — бордо,
+марсала, каштан: K-COL-13) і насичені оливково-зелені; вони барвні (рішення ведучої в #6204). Нейтраль за назвою має тон і сім'ю: у схемі, чия сім'я її охоплює, вона — колір схеми (бежева тональна),
 в усіх інших — нейтраль.
 
 КЛАС РЕЧІ ДЛЯ СХЕМИ — один із: `схема` (сім'я речі — серед сімей схеми й гама, коли обрана, її), `акцент` (так само,
@@ -149,16 +149,17 @@ _НЕЙТРАЛІ_ЗА_НАЗВОЮ = frozenset({
     "grayish_yellowish_brown", "dark_grayish_yellowish_brown",
     "light_olive_brown", "moderate_olive_brown", "dark_olive_brown",
     "light_olive", "moderate_olive", "dark_olive", "light_grayish_olive", "grayish_olive", "dark_grayish_olive",
-    "dark_blue", "dark_grayish_blue", "blackish_blue",
-    "pale_yellow"})
-# Блоки, чию нейтральність назва не вирішує: питання до менеджера, доки він не відповів — барвні.
-_СПІРНІ = frozenset({
+    "dark_blue", "dark_grayish_blue", "blackish_blue", "deep_blue", "dark_purplish_blue",
     "strong_brown", "deep_brown", "strong_yellowish_brown", "deep_yellowish_brown",
+    "moderate_olive_green", "dark_olive_green", "grayish_olive_green", "dark_grayish_olive_green",
+    "pale_yellow", "pale_orange_yellow"})
+# Блоки, які за назвою лишаються барвними (рішення ведучої в #6204): рудо-бурі й іржа — бордо, марсала, каштан
+# (K-COL-13, примітка K-COL-06 «Dark brown in a palette»); насичені оливково-зелені — зелені.
+_ЗА_НАЗВОЮ_БАРВНІ = frozenset({
     "strong_reddish_brown", "deep_reddish_brown", "light_reddish_brown", "moderate_reddish_brown", "dark_reddish_brown",
     "light_grayish_reddish_brown", "grayish_reddish_brown", "dark_grayish_reddish_brown", "brownish_orange",
-    "strong_olive_green", "deep_olive_green", "moderate_olive_green", "dark_olive_green", "grayish_olive_green",
-    "dark_grayish_olive_green", "deep_blue", "pale_orange_yellow"})
-assert _НЕЙТРАЛІ_ЗА_НАЗВОЮ <= ВІДТІНКИ.keys() and _СПІРНІ <= ВІДТІНКИ.keys() and not _НЕЙТРАЛІ_ЗА_НАЗВОЮ & _СПІРНІ
+    "strong_olive_green", "deep_olive_green"})
+assert _НЕЙТРАЛІ_ЗА_НАЗВОЮ <= ВІДТІНКИ.keys() and _ЗА_НАЗВОЮ_БАРВНІ <= ВІДТІНКИ.keys() and not _НЕЙТРАЛІ_ЗА_НАЗВОЮ & _ЗА_НАЗВОЮ_БАРВНІ
 
 
 def нейтраль_за_назвою(код):
