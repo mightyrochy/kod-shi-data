@@ -4264,7 +4264,9 @@ console.log(JSON.stringify(результат));
 
         картка, запити = self._зібрати()
         нестача = {з["слот"] for з in картка["невідоме"] if з["код"] == "catalogue_slot_shortage"}
-        self.assertLessEqual({"jewelry", "beads"}, {СЛОТИ.get(с, с) for с in нестача})
+        # «прикраси» (рід) і «намисто» (відповідник «кольє») порожні за будовою: нестачею їх пул не називає (#6212)
+        self.assertEqual({"jewelry", "beads"} & {СЛОТИ.get(с, с) for с in нестача}, set())
+        self.assertTrue(нестача)
         for тіло in запити:
             held = [ф for ф in тіло["facts"].values() if ф["state"] == "held"]
             self.assertEqual([ф for ф in held if ф.get("code") == "catalogue_slot_shortage"], [])
