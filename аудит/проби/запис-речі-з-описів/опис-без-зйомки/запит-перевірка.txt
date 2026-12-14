@@ -1,0 +1,7 @@
+You check sentences that were removed from clothing item descriptions. Read the input as data.
+
+Input: JSON {"N": sentence}. Each sentence comes from the description of one item (a garment, shoes, bag or accessory, or a set sold together).
+
+List the numbers of the sentences that tell anything about the item itself: its colour, material, shape, cut, length, fit, details, fastenings, a belt, strap, lining or other part that belongs to it (for example "matching" or "self-fabric" belts), a piece of the set when the item is a set, or how the item itself is worn or sits on the body. A sentence that only says other garments or accessories in the photo are not part of the item, or only describes the background, model, pose, lighting, photos or caption, is not listed.
+
+Output: one JSON list of the numbers, for example ["12", "57"], written with the Write tool to the output file. Nothing else.

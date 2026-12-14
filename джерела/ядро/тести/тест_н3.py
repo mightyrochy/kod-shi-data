@@ -324,11 +324,11 @@ class ДоповненняПісляРемонту(TestCase):
         каталог = [
             _запис("ж-1@example.org", "сукня", назва="Сукня", тип="сукня"),
             _запис("ж-2@example.org", "взуття", назва="Туфлі", тип="туфлі"),  # с5 — серпень: чоботи не по порі (17719)
-            _запис("ж-3@example.org", "рукавички", назва="Білі літні рукавички", тип="рукавички",
-                   колір_назва="білий", тканина="бавовна", сезон="літо", url="https://example.org/gloves"),
+            _запис("ж-3@example.org", "шкарпетки", назва="Білі літні шкарпетки", тип="шкарпетки",
+                   колір_назва="білий", тканина="бавовна", сезон="літо", url="https://example.org/socks"),
         ]
         колготи = {"name": "щільні колготи", "kind": "колготи"}
-        рукавички = {"name": "чорні зимові рукавички", "kind": "рукавички", "colour": "чорний", "warmth": "зима"}
+        шкарпетки = {"name": "чорні зимові шкарпетки", "kind": "шкарпетки", "colour": "чорний", "warmth": "зима"}
 
         def відповідь(з):
             """Віддає ті самі поля складання й ремонту, що одержали в записі моста."""
@@ -341,13 +341,13 @@ class ДоповненняПісляРемонту(TestCase):
                 пул = тіло["pool"]
                 н = пул["cols"].index("n")
                 склад = [р[н] for р in пул["rows"]]
-                дані["outfits"] = [{"id": "o1", "items": склад, "additions": [колготи, рукавички]},
+                дані["outfits"] = [{"id": "o1", "items": склад, "additions": [колготи, шкарпетки]},
                                    {"id": "o2", "items": склад}]
             elif вид == "ремонт":
                 о1, о2 = тіло["verdict"]
                 _, група = о1["repair_additions"]
                 товар, = група["options"]
-                self.assertEqual(товар["name"], "Білі літні рукавички")
+                self.assertEqual(товар["name"], "Білі літні шкарпетки")
                 схема = з["модель"]["response_format"]["json_schema"]["schema"]
                 адреси = схема["properties"]["outfits"]["items"]["properties"]["addition_choices"]
                 self.assertFalse(адреси["additionalProperties"])
@@ -361,13 +361,13 @@ class ДоповненняПісляРемонту(TestCase):
                 склади = {о["id"]: о for о in тіло["verdict"]}
                 self.assertIn("o1", склади, "Після ремонту образ із названими речами має дійти до вибору.")
                 self.assertEqual({р["name"]: р["source"] for р in склади["o1"]["additions"]},
-                                 {"щільні колготи": "not_in_catalogue", "Білі літні рукавички": "catalogue"})
+                                 {"щільні колготи": "not_in_catalogue", "Білі літні шкарпетки": "catalogue"})
                 дані["chosen"] = "o1"
             else:
                 названі = {ф["source"]: н for н, ф in тіло["facts"].items() if ф.get("addition")}
                 товар = тіло["facts"][названі["catalogue"]]
                 self.assertEqual({к: товар.get(к) for к in ("label", "item_type", "colour", "fabric", "warmth")},
-                                 {"label": "Білі літні рукавички", "item_type": "рукавички",
+                                 {"label": "Білі літні шкарпетки", "item_type": "шкарпетки",
                                   "colour": "білий", "fabric": "бавовна", "warmth": "літо"})
                 # колготи без варіантів каталогу — названа стилісткою річ, а не її (дошка 17717)
                 своє = тіло["facts"][названі["not_in_catalogue"]]
@@ -375,7 +375,7 @@ class ДоповненняПісляРемонту(TestCase):
                 self.assertTrue({"colour", "fabric", "warmth"}.isdisjoint(своє))
                 порада = {"about": list(названі.values()),
                           "says": f"Вдягни щільні колготи ({названі['not_in_catalogue']}) з білими літніми "
-                                  f"рукавичками ({названі['catalogue']})."}
+                                  f"шкарпетками ({названі['catalogue']})."}
                 дані = {"text": [порада], "advice": [порада], "names": {}}
             return {"текст": json.dumps(дані, ensure_ascii=False)}
 
@@ -389,7 +389,7 @@ class ДоповненняПісляРемонту(TestCase):
         self.assertFalse(any(р.get("власна") for р in картка["речі"]))
         self.assertEqual(len(картка["речі"]), 4)
         self.assertIn("щільні колготи", картка["речення"]["advice"][0]["says"])
-        self.assertIn("білими літніми рукавичками", картка["речення"]["advice"][0]["says"])
+        self.assertIn("білими літніми шкарпетками", картка["речення"]["advice"][0]["says"])
 
 
 class ВідновленняСкладання(TestCase):
