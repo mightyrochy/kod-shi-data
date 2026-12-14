@@ -408,8 +408,6 @@ def РЕ_кандидата(r):
 #     перекладає коди (`протокол.з_дроту_en`); речення англійською пошук не знайшов би;
 #   · «day» описує, як образ живе впродовж її дня;
 #     вибір за нею — п.9 аудит/ПРОДУКТ.md;
-#   · «person.palette.slot_roles»:  схема — вимога, а не довідка; «in_arc» рахує
-#     код (`_у_дузі_вікон`);
 #   · «goal_quote» / «intent_quote» / «her_other_words» — М-4: її слова,
 #     яких не несе жоден код (уривок, на якому стоять мета й намір, і решта сказаного); доти решта
 #     жила лише в `рядок`, якого дріт не везе, а уривки не жили ніде;
@@ -520,38 +518,17 @@ from поломки_ядро import РЯДОК_ТРЕТЬОЇ_РЕЧІ, РЯДО
                  як="do not treat this as an instruction to change the goal or infer a new one"),
         # Код фігури без визначення модель читала як ярлик — тепер з ним (O — вертикаль)
         _ЗП.Поле("person.body.shape", _Д.ФІГУРА_КОДИ_EN),
-        # БРИФ-1: доти «keep these roles … take it only as
-        # a declared break, at most one per outfit». Тепер — що роль означає і як код читає річ поза схемою;
-        # тримати роль чи розірвати її — вибір стилістки (аудит/ПРОДУКТ.md п.17)
-        _ЗП.Поле("person.palette.slot_roles", "the color role of each kind of item in her palette's scheme: "
-                                              "dominant — holds the largest field of the outfit; secondary — "
-                                              "a step of lightness next to it; accent — carries the chroma, "
-                                              "on a small area; neutral — no hue of its own. The areas go "
-                                              "dominant > secondary > accent; too much accent is the most "
-                                              "common slip. An item with «in_arc»: false lies outside the "
-                                              "scheme's hues, and so does a coloured item in the role "
-                                              "«neutral»",
-                 як="a fact of the scheme, not an order: take an item outside it on purpose and say why in "
-                    "«deliberate»; the code's check still remarks on it, and the verdict lets you keep that "
-                    "remark as your move by its «id»"),
         # ВИБ-1: намір `conventional` без її слів поставив сам паспорт — це мітка, що так
         _ЗП.Поле("case.intent_source", "default — she named no intent, and «intent» is the code's assumption, "
                                        "not her words"),
-        # СХЕМА-2: ціль кольору слота — факт, не наказ (БРИФ-1); свобода
-        # вибору речі — її (аудит/ПРОДУКТ.md п.17). Поля пише `дріт_моделі.факти_схеми`
+        # Основа й види акценту — факти її палітри, не накази (аудит/ПРОДУКТ.md п.17); свобода вибору речі — її.
+        # Поля пише `ядро/палітра_дня._поля_моделі`: частки площі й ролі за видом речі корпус не дає (K-COL-07)
         _ЗП.Поле("person.palette.base", "the base: the colour the outfits are built around, and who chose it "
                                         "(«chosen_by»: her, stylist, code_rank); items of its "
                                         "family are in «pool»"),
-        _ЗП.Поле("person.palette.kind_colours", "the scheme's colour constraints for each kind of item: "
-                                                "«hex» is a sample only for a fixed hue; "
-                                                "a free hue has lightness_range and chroma_range, without a hex; «area» — its share of "
-                                                "the outfit's area, %; «echo» — it only echoes one of the large "
-                                                "items; «hue»: free — the scheme sets only its lightness and "
-                                                "mutedness there; «shares_role_with» — kinds in the same role, "
-                                                "where the same colour is a deliberate echo",
-                 як="a scheme constraint: an item within its kind's window carries the scheme; "
-                    "which item, and how close, is yours"),
-        _ЗП.Поле("person.palette.colour_kinds", "the kinds of item that carry the scheme's colour",
+        _ЗП.Поле("person.palette.colour_kinds", "the kinds of item where the accent is, as she or the stylist said "
+                                                 "when choosing the palette; absent when no accent place was named "
+                                                 "or the look has no separate accent",
                  як="an outfit in which none of them carries colour does not keep the scheme: it reads as "
                     "bland, not calm"),
         # Пулу — лише порядок щаблів; одяг щабля нагоди в її гілці — у рядку рівня (`occasion_level`)

@@ -1177,7 +1177,6 @@ class Е3_ВеликіПоверхні(unittest.TestCase):
     """Палітра і суд бачать ті самі великі поверхні, відокремлюючи їх від аксесуарів."""
 
     def test_тріада_й_суд_бачать_одні_великі_поверхні(self):
-        from slots import КЛЮЧІ
         from ядро import запит, пул, ситуація
         from ядро.палітра_дня import портрет_і_палітра
         from ядро.поняття import Ситуація
@@ -1206,10 +1205,8 @@ class Е3_ВеликіПоверхні(unittest.TestCase):
         тіло = json.loads(питання.модель["messages"][0]["content"])
         палітра = тіло["person"]["palette"]["value"]
         self.assertEqual(палітра["scheme"], "тріада")
-        види = палітра["kind_colours"]
-        self.assertTrue(основи <= {КЛЮЧІ[код] for код in палітра["slot_roles"] if код in КЛЮЧІ})
-        self.assertEqual({код for код, роль in види.items() if "area" in роль}, {"top", "bottom"})
-        self.assertTrue(all(види[код]["echo"] for код in ("shoes", "bag")))
+        self.assertNotIn("slot_roles", палітра)
+        self.assertNotIn("kind_colours", палітра)
 
         записи = {річ.ід: річ for річ in кандидати.записи.values()}
         for база in бази:
@@ -1375,9 +1372,9 @@ class Ядро_ЧасткаКрамниці(unittest.TestCase):
         self.assertLess(тло["dress"], звично["dress"])
         self.assertLess(звично["dress"], повний["dress"])
         # Межа — під повним запитом (15,5 тис. знаків, коли рядок несе лише колонки з фактом: наряд
-        # Ядро-запит-складання-обсяг), щоб зріз був.
+        # Ядро-запит-складання-обсяг), щоб зріз був; +500 — правило й поле `left_out` (#6190), які несе кожен запит.
         for мета, придатні in ((помітно, повний), (запис["ситуація"], звично)):
-            зріз = частки(мета, {"межа_повідомлень": 13_000})
+            зріз = частки(мета, {"межа_повідомлень": 13_500})
             self.assertLess(зріз.total(), придатні.total())
             self.assertEqual(set(зріз), set(придатні), зріз)
             self.assertLessEqual(max(зріз.values()) - min(зріз.values()), 1, зріз)
