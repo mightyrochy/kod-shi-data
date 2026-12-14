@@ -203,10 +203,10 @@ def підказка(без_пропусків=False):
          "=== RULES ===",
          "- " + в["фото_і_крамниця_en"],
          "- Read the shop's title, description, attributes and size table before filling the fields. Use explicit "
-         "product type, fabric name, construction details, pockets, fastenings and trim when the photos do not "
+         "product type, fabric name, construction details, embellishment, pockets and fastenings when the photos do not "
          "clearly contradict them. Mark the fields taken from the shop in from_shop. If a clear photo contradicts "
          "the shop, keep the photo's value and record the shop's value in shop_says.",
-         "- In details, pockets, fastening and trim, include each explicitly stated feature of this item, even when "
+         "- In details, pockets and fastening, include each explicitly stated feature of this item, even when "
          "hidden in the photos. For shop_season, include only the seasons named by the shop. In shop_measurements, "
          "use garment measurements, keeping model height and model size separate. Do not use the model's body "
          "measurements or treat a half-circumference as a circumference. Copy actual size labels, not units, "
@@ -231,7 +231,7 @@ def підказка(без_пропусків=False):
          "Apply the colour register as specified in its field card.",
          f'- "unknown": {стани["unknown"]}.',
          f'- uncertain: {стани["uncertain"]}.',
-         f'- "none": {стани["none"]}. Visible and absent (no print, no trim, no hood, no straps) is "none", never '
+         f'- "none": {стани["none"]}. Visible and absent (no print, no embellishment, no hood, no straps) is "none", never '
          '"unknown". Use "none" only if the shop explicitly states absence or the relevant area is visible and the '
          'feature is absent. An obscured, out-of-frame or indistinct area with no explicit shop statement is "unknown".',
          '- Use the same value format for "shop_says" as for that field (colour — a shade list).',

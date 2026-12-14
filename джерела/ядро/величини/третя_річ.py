@@ -14,8 +14,8 @@
   невідомо (`Образ.носіння`). Без верхнього шару видно все.
 - Ознака інтересу (K-CRA-01, гілка 2: «An unusual construction element (cutout, ruffle, sleeve treatment) or
   embellishment (beading, lace, embroidery) built into a two-piece outfit satisfies the rule without adding a
-  layer»): значення запису, які корпус називає (`details` cutout, ruffles; `trim` beads, lace, embroidery), — є;
-  запис прямо каже «none» у `details`, `trim` і `print` — нема; поле, про яке запис мовчить, і будь-яке інше значення
+  layer»): значення запису, які корпус називає (`details`: cutout, ruffles, beads, lace, embroidery), — є;
+  запис прямо каже «none» у `details` і `print` — нема; поле, про яке запис мовчить, і будь-яке інше значення
   (зокрема принт: джерело інтересу за K-INT-04) — невідомо: переліку «незвичайних» значень корпус не дає, лише
   приклади. Комплект — своїми частинами. Ознаку несе одяг на виду — великі речі й верхній шар: є — коли вона напевно
   в речі, що напевно на виду; нема — коли кожна така річ, що може бути на виду, каже «none»; сховане під шаром
@@ -61,7 +61,7 @@ from ..правила_речі import основа
 НЕ_ТРЕТІ = frozenset(("взуття",))
 # Ознака інтересу у великій речі (K-CRA-01, гілка 2) — значення запису, які називає корпус: «cutout, ruffle … beading,
 # lace, embroidery»; означення кодів — `дані/мітки_речі.json`.
-ОЗНАКИ_ІНТЕРЕСУ = {"details": frozenset(("cutout", "ruffles")), "trim": frozenset(("beads", "lace", "embroidery"))}
+ОЗНАКИ_ІНТЕРЕСУ = {"details": frozenset(("cutout", "ruffles", "beads", "lace", "embroidery"))}
 
 
 @dataclass(frozen=True)
@@ -105,7 +105,7 @@ def _елементів(річ):
 
 def інтерес_речі(річ):
     """Ознака інтересу в речі (K-CRA-01, гілка 2): «так» — запис напевно називає значення `ОЗНАКИ_ІНТЕРЕСУ` («не
-    певний» між переліками — невідомо); «ні» — запис каже «none» у `details`, `trim` і `print`; інакше «невідомо».
+    певний» між переліками — невідомо); «ні» — запис каже «none» у `details` і `print`; інакше «невідомо».
     Комплект — своїми частинами."""
     def стан(поле):
         стани = set()

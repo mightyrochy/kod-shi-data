@@ -19,11 +19,11 @@ _ПОЛЯ = {
     "pattern": ("print", "Motif in the fabric, or none if she expressly asks for a solid item."),
     "texture": ("surface", "Surface relief of the material."),
     "shine": ("shine", "How much light the surface reflects."),
-    "trim": ("trim", "Type of added embellishment. Use its exact code even when it also reflects light."),
+    "trim": ("details", "Construction detail or added embellishment. Use its exact code even when it also reflects light."),
     "material": ("material", "Main material."),
     "fabric_type": ("fabric_type", "Specific kind of fabric."),
 }
-_ЧАСТИНИ = {"print": "motif", "trim": "what"}
+_ЧАСТИНИ = {"print": "motif", "details": "what"}
 
 
 def _коди(поле):
