@@ -1,0 +1,28 @@
+{
+ "версія": 1,
+ "запит": {
+  "model": "claude-sonnet-5-5",
+  "max_tokens": 4000,
+  "messages": [
+   {
+    "role": "user",
+    "content": [
+     {
+      "type": "text",
+      "text": "{\"task\": {\"role\": \"You are a personal stylist. Put together one outfit for her case.\", \"rules\": [\"Items one per line, garments first, then shoes and accessories: what it is, cut, length, color with its hex code, fabric.\", \"An outer layer only when the weather needs it; in the warm or hot band there is none.\", \"Last, why this outfit works, in 3–4 sentences.\"], \"limits\": [\"Do not name lightness numbers, body measurements or height in numbers, or body-type labels, and do not say you had limits.\", \"The answer is plain text laid out as the rules say, not JSON.\"], \"language\": \"English\", \"answer\": \"OUTFIT_TEXT\", \"input\": [\"\\\"case\\\" — her case: the occasion, where and when, the weather, the dress code, her wishes and refusals — as codes, her own words as quotes; do not take an item that goes against her refusals or her words\", \"\\\"goal_zones\\\" — the body zones she wants to draw the eye away from, with any goal; keep these zones quiet; the rest of the look follows goal\", \"\\\"person\\\" — facts about her from her photo and measurements, without conclusions: colors in hex (one per measurement), sizes in cm\"]}, \"case\": {\"her_day_in_words\": \"A simple walk with the children in the park. Then a quick stop at the supermarket. An everyday, casual outing among strangers. She has white sneakers and wants to wear them.\", \"goal\": \"unknown\", \"goal_priorities\": \"unknown\", \"goal_zones\": \"unknown\", \"intent\": [], \"wishes\": \"unknown\", \"refusals\": \"unknown\", \"jewelry\": \"unknown\", \"makeup\": \"unknown\", \"palette_scheme\": \"unknown\", \"named_items\": [{\"record\": {\"kind\": [\"sneakers\"]}, \"name\": \"білі кеди\", \"shop\": \"unknown\", \"color\": \"white\", \"owned\": true, \"source\": \"її_слова\"}], \"day\": {\"occasion\": {\"value\": \"walk\", \"source\": \"її_слова\"}, \"role\": \"unknown\", \"month\": \"unknown\", \"weekday\": \"unknown\", \"weather_band\": \"unknown\", \"wind_band\": \"unknown\", \"precipitation\": \"unknown\", \"formality\": {\"value\": \"everyday\", \"source\": \"вивела\"}, \"movement\": {\"value\": \"walk\", \"source\": \"вивела\"}, \"walk_min\": \"unknown\", \"surface\": \"unknown\", \"duration_hours\": \"unknown\", \"season\": {\"value\": \"winter\", \"source\": \"дата\"}, \"formality_range\": {\"value\": \"everyday\", \"source\": \"код\", \"from\": [\"formality\"]}, \"light\": \"unknown\", \"salt\": \"unknown\", \"dress_code\": \"unknown\", \"stages\": [{\"place\": \"park\", \"outdoors\": true, \"part_of_day\": \"unknown\", \"source\": \"її_слова\", \"occasion\": \"walk\", \"stage\": 0, \"formality_range\": \"everyday\"}, {\"place\": \"unknown\", \"outdoors\": \"unknown\", \"part_of_day\": \"unknown\", \"source\": \"її_слова\", \"occasion\": \"everyday\", \"stage\": 1, \"formality_range\": \"everyday\"}], \"place\": \"park\", \"unknown\": [\"role\", \"month\", \"weekday\", \"weather_band\", \"wind_band\", \"precipitation\", \"walk_min\", \"surface\", \"duration_hours\", \"light\", \"salt\", \"dress_code\"]}}, \"person\": {\"skin_hex\": \"#e5bfad\", \"hair_hex\": \"#c4b3a4\", \"eyes_hex\": \"#9093bd\", \"height_cm\": 160, \"girths_cm\": {\"shoulders\": 100, \"bust\": 98, \"waist\": 88, \"hips\": 100}}}"
+     }
+    ]
+   }
+  ],
+  "temperature": 1
+ },
+ "відповідь": {
+  "status": 200,
+  "contentType": "application/json",
+  "headers": {
+   "x-model": "claude:sonnet"
+  },
+  "body": "{\"content\":[{\"type\":\"text\",\"text\":\"Season is winter, so an outer layer is needed.\\n\\nSoft crewneck sweater, relaxed fit, hip length, heather oatmeal #D8C8B4, mid-weight merino-cotton knit\\nStraight-leg jeans, high-rise, full ankle length, dark indigo #2F3B57, stretch denim\\nPadded puffer coat, straight cut, mid-thigh length, deep navy #243049, water-resistant nylon with a light fill\\nLow-profile sneakers, her own white ones, #FFFFFF, leather or canvas\\nWool-blend scarf, wide and loosely wrapped, dusty lavender #A9A8CC\\nKnit beanie, snug fit, soft grey-taupe #B5A89B, wool-acrylic blend\\nCrossbody bag, compact, stone #C9B8A6, soft faux leather\\n\\nWhy this outfit works: Her white sneakers are the starting point, and the dark indigo jeans and navy coat make them stand out crisply. The oatmeal sweater and taupe beanie echo the warmth of her hair and skin, while the dusty lavender scarf picks up the soft blue-violet of her eyes near her face. The relaxed sweater and straight lines keep everything easy and uncluttered, and nothing needs adjusting while she walks with the children. The padded coat, hands-free crossbody bag and stretch denim make the park and the quick supermarket stop comfortable and practical in winter.\"}],\"usage\":{\"input_tokens\":2383,\"output_tokens\":480},\"stop_reason\":\"end_turn\"}",
+  "секунд": 5.224
+ }
+}

@@ -1,0 +1,25 @@
+── ПРОМПТ (2686 симв.) ──
+{"task": {"role": "You are a personal stylist. Put together one outfit for her case.", "rules": ["Items one per line, garments first, then shoes and accessories: what it is, cut, length, color with its hex code, fabric.", "An outer layer only when the weather needs it; in the warm or hot band there is none.", "Last, why this outfit works, in 3–4 sentences."], "limits": ["Do not name lightness numbers, body measurements or height in numbers, or body-type labels, and do not say you had limits.", "The answer is plain text laid out as the rules say, not JSON."], "language": "English", "answer": "OUTFIT_TEXT", "input": ["\"case\" — her case: the occasion, where and when, the weather, the dress code, her wishes and refusals — as codes, her own words as quotes; do not take an item that goes against her refusals or her words", "\"goal_zones\" — the body zones she wants to draw the eye away from, with any goal; keep these zones quiet; the rest of the look follows goal", "\"person\" — facts about her from her photo and measurements, without conclusions: colors in hex (one per measurement), sizes in cm"]}, "case": {"her_day_in_words": "It is a work day. It is minus ten degrees outside. It is snowing. She walks to work for 20 minutes.", "goal": "unknown", "goal_priorities": "unknown", "goal_zones": "unknown", "intent": [], "wishes": "unknown", "refusals": "unknown", "jewelry": "unknown", "makeup": "unknown", "palette_scheme": "unknown", "named_items": [], "day": {"occasion": {"value": "work", "source": "вивела"}, "role": "unknown", "month": "unknown", "weekday": "unknown", "weather_band": {"value": "deep_frost", "source": "її_слова"}, "wind_band": "unknown", "precipitation": {"value": "snow", "source": "її_слова"}, "formality": {"value": "neat", "source": "вивела"}, "movement": {"value": "walk", "source": "вивела"}, "walk_min": {"value": 20, "source": "її_слова"}, "surface": "unknown", "duration_hours": "unknown", "season": {"value": "winter", "source": "дата"}, "formality_range": {"value": "neat", "source": "код", "from": ["formality"]}, "light": "unknown", "salt": {"value": true, "source": "код", "from": ["weather_band", "precipitation"]}, "dress_code": "unknown", "weather_band_range": "below -8 C", "stages": [{"place": "office", "outdoors": "unknown", "part_of_day": "unknown", "source": "її_слова", "occasion": "work", "stage": 0, "formality_range": "neat"}], "place": "office", "unknown": ["role", "month", "weekday", "wind_band", "surface", "duration_hours", "light", "dress_code"]}}, "person": {"skin_hex": "#caa38d", "hair_hex": "#221f1c", "eyes_hex": "#472911", "height_cm": 154, "girths_cm": {"shoulders": 90, "bust": 84, "waist": 64, "hips": 88}}}
+
+── ВІДПОВІДЬ (1837 симв., 7.8 с, HTTP 200) ──
+Fine-gauge merino turtleneck, slim fit, hip length, deep charcoal (#3A3D42), soft thermal merino wool
+
+Straight-leg trousers, high waist, full ankle length, black (#1C1C1E), heavy wool-blend twill with a warm brushed lining
+
+Thermal base layer leggings under the trousers, close fit, ankle length, dark gray (#4A4A4C), merino wool jersey
+
+Knee-high winter boots, low block heel with deep rubber lug sole, waterproof, black (#1A1A1A), water-resistant leather with a removable wool felt lining
+
+Wool-blend ankle socks over thick boot socks are not needed; instead, thick over-the-calf socks, warm taupe (#8B7D72), merino wool blend
+
+Single-breasted coat, tailored fit with a slight shape at the waist, knee length with a hood-free standing collar, deep espresso brown (#3B2A20), dense wool with a quilted insulated lining
+
+Knit beanie, close-fitting, warm cranberry (#8C2F3B), soft merino wool with a fleece lining
+
+Long scarf, wrapped twice at the neck, soft oatmeal (#CBB8A4), cashmere-wool blend
+
+Lined gloves, wrist length, black (#1C1C1E), leather with a cashmere lining
+
+Structured tote bag, medium size, with a top zip to keep snow out, dark chocolate (#4A3428), grained water-resistant leather
+
+This outfit works because every layer is built for minus ten and snow while still reading neat enough for the office. The tonal charcoal, black and espresso base keeps the look calm and polished, and the cranberry beanie adds a little warmth near the face that flatters her deep brown eyes and warm skin. The knee-length coat with a shaped waist and the high-waisted straight trousers create one long, clean line from shoulder to boot, which suits a compact frame without adding bulk. Lugged waterproof boots give her safe footing on salted, snowy pavement for the 20-minute walk, and the thermal layers can come off at the office desk.
