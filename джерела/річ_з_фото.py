@@ -593,8 +593,10 @@ def фото_речей():
             скелет={"items": [{
                 "photo": "<photo id>",
                 "description": "<Describe this item in detail in English as seen across the photos. A stylist "
-                               "will choose from your words without seeing the images. Distinguish the item "
-                               "from its surroundings and say when something is uncertain.>",
+                               "will choose from your words without seeing the images. Write only about the "
+                               "item: not the background, mannequin, model, pose, lighting, which photo shows "
+                               "what, other items worn with it or the caption. Say when something about the "
+                               "item is uncertain or hidden.>",
                 "name": "<short English name, as a shop would call the item>",
                 "slot": "<code from codes.slot>",
                 "kind": "<code from codes.item_type: exact kind read from the item's shape, or null>",
