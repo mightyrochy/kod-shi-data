@@ -1,4 +1,4 @@
-"""Кольори схеми — одне визначення (`ядро/кольори_схеми`): сім'ї тону словника відтінків, нейтраль нижче воріт тону,
+"""Кольори схеми — одне визначення (`ядро/кольори_схеми`): сім'ї тону словника відтінків, нейтралі K-COL-06,
 схеми на колі художника, гама, клас речі, порядок добору. Без моделі: вхід — блоки словника й записи речей."""
 import unittest
 from collections import Counter
@@ -56,13 +56,59 @@ class Нейтраль(unittest.TestCase):
         self.assertEqual(нижче, ["blackish_blue", "blackish_green", "dark_grayish_green", "pale_pink"])
         self.assertEqual(к.ВОРОТА_ТОНУ, 8.0)
 
-    def test_бурий_беж_і_олива_з_тоном_не_нейтралі(self):
+    def test_бурий_беж_і_олива_мають_тон_отже_не_нейтралі_без_тону(self):
+        # тон у них є (сім'я помаранчева чи жовта): нейтралями їх робить назва (`НейтраліКорпусу`), а не відсутність тону
         for код in ("moderate_brown", "light_yellowish_brown", "dark_olive_green", "dark_brown"):
             self.assertFalse(к.нейтральний_блок(код), код)
 
     def test_нейтраль_без_сімей(self):
         self.assertEqual(к.тони_блоку("white"), frozenset())
         self.assertEqual(к.тони_блоку("pale_pink"), frozenset())
+
+
+class НейтраліКорпусу(unittest.TestCase):
+    """K-COL-06: кемел, беж, бурий, олива, хакі, нейві, крем — нейтралі за назвою блоку ISCC–NBS, хоч тон у них є."""
+
+    def test_нейтралі_за_назвою_мають_тон_а_спірні_не_нейтралі(self):
+        for код in ("light_yellowish_brown", "grayish_yellowish_brown", "moderate_brown", "dark_brown", "moderate_olive",
+                    "grayish_olive", "dark_olive_brown", "dark_blue", "dark_grayish_blue", "pale_yellow"):
+            self.assertTrue(к.нейтраль_за_назвою(код), код)
+        # без «green», без насичених бурих і рудих: назва не каже, нейтраль це чи колір
+        for код in ("strong_brown", "deep_yellowish_brown", "moderate_reddish_brown", "brownish_orange", "dark_olive_green",
+                    "strong_olive_green", "deep_blue", "pale_orange_yellow", "vivid_yellow", "moderate_blue"):
+            self.assertFalse(к.нейтраль_за_назвою(код), код)
+        self.assertFalse(к._НЕЙТРАЛІ_ЗА_НАЗВОЮ & к._СПІРНІ)
+
+    def test_у_чужій_схемі_нейтраль_у_своїй_колір_схеми(self):
+        синя = к.кольори_схеми("тональна", тон("dark_blue"))
+        беж = к.кольори_схеми("тональна", тон("moderate_brown"))
+        for код in ("light_yellowish_brown", "moderate_olive", "dark_brown"):
+            self.assertEqual(к.клас_коду(синя, код), к.НЕЙТРАЛЬ, код)
+        self.assertEqual(к.клас_коду(беж, "light_yellowish_brown"), к.СХЕМА)
+        self.assertEqual(к.клас_коду(беж, "moderate_brown"), к.СХЕМА)
+        # нейві — колір схеми синьої тональної, нейтраль в усіх інших
+        self.assertEqual(к.клас_коду(синя, "dark_blue"), к.СХЕМА)
+        self.assertEqual(к.клас_коду(беж, "dark_blue"), к.НЕЙТРАЛЬ)
+
+    def test_спірний_блок_лишається_барвним_решта_поза_схемою(self):
+        синя = к.кольори_схеми("тональна", тон("dark_blue"))
+        for код in ("strong_brown", "dark_olive_green", "moderate_reddish_brown"):
+            self.assertEqual(к.клас_коду(синя, код), к.РЕШТА, код)
+
+    def test_у_нейтралі_акцент_кемел_лишається_нейтраллю_а_не_акцентом(self):
+        помаранчева = к.кольори_схеми("нейтрали+акцент", тон("vivid_orange"))
+        self.assertEqual(к.клас_коду(помаранчева, "light_yellowish_brown"), к.НЕЙТРАЛЬ)
+        self.assertEqual(к.клас_коду(помаранчева, "vivid_orange"), к.АКЦЕНТ)
+        self.assertEqual(к.клас_коду(помаранчева, "strong_brown"), к.АКЦЕНТ)   # спірний — барвний, а не нейтраль
+
+    def test_нейтраль_за_назвою_не_акцент_у_тонах_речі(self):
+        факт = річ("light_yellowish_brown").поля["колір"]
+        self.assertEqual(к.тони_речі(факт), {"orange", "yellow"})
+        self.assertEqual(к.тони_речі(факт, нейтралі_за_назвою=True), frozenset())
+
+    def test_гама_не_відсікає_нейтраль_за_назвою(self):
+        насичені = к.кольори_схеми("тональна", тон("moderate_brown"), гама="насичені")
+        self.assertEqual(к.клас_коду(насичені, "light_yellowish_brown"), к.НЕЙТРАЛЬ)
 
 
 class Схеми(unittest.TestCase):
@@ -105,7 +151,8 @@ class Схеми(unittest.TestCase):
         план = к.кольори_схеми("тональна", 167.1, основа_нейтраль=True)
         self.assertEqual((план["сім_ї"], план["нейтралі_в_схемі"], план["акцент"]), ((), True, None))
         self.assertEqual(к.клас_речі(план, річ("black").поля["колір"]), к.НЕЙТРАЛЬ)
-        self.assertEqual(к.клас_речі(план, річ("dark_blue").поля["колір"]), к.РЕШТА)
+        self.assertEqual(к.клас_речі(план, річ("vivid_red").поля["колір"]), к.РЕШТА)
+        self.assertEqual(к.клас_речі(план, річ("dark_blue").поля["колір"]), к.НЕЙТРАЛЬ)   # нейві — K-COL-06
         self.assertEqual(к.щабель(план, к.НЕЙТРАЛЬ), 0)
 
     def test_нейтральна_основа_інших_схем_бере_тон_риси(self):
@@ -131,7 +178,8 @@ class КласРечі(unittest.TestCase):
     def test_у_нейтралі_акцент_акцент_і_нейтраль(self):
         self.assertEqual(self.клас(self.акцентна, "vivid_red"), к.АКЦЕНТ)
         self.assertEqual(self.клас(self.акцентна, "white"), к.НЕЙТРАЛЬ)
-        self.assertEqual(self.клас(self.акцентна, "dark_blue"), к.РЕШТА)
+        self.assertEqual(self.клас(self.акцентна, "dark_blue"), к.НЕЙТРАЛЬ)   # нейві — нейтраль K-COL-06
+        self.assertEqual(self.клас(self.акцентна, "vivid_blue"), к.РЕШТА)
 
     def test_гама_частина_кольору_схеми_нейтралей_не_стосується(self):
         приглушена = к.кольори_схеми("тональна", тон("dark_blue"), гама="приглушені")
@@ -140,7 +188,7 @@ class КласРечі(unittest.TestCase):
         self.assertEqual(self.клас(приглушена, "black"), к.НЕЙТРАЛЬ)
         самі = к.кольори_схеми("тональна", тон("dark_blue"), гама="насичені")
         self.assertEqual(self.клас(самі, "vivid_blue"), к.СХЕМА)
-        self.assertEqual(self.клас(самі, "dark_grayish_blue"), к.РЕШТА)
+        self.assertEqual(self.клас(самі, "dark_grayish_blue"), к.НЕЙТРАЛЬ)   # інша гама, але нейві — нейтраль K-COL-06
 
     def test_гама_за_модифікатором_словника(self):
         групи = Counter(к.гама_коду(код) for код in ВІДТІНКИ)
