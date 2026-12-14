@@ -13,7 +13,7 @@ class Схема:
     місця: frozenset = frozenset()
     слоти: dict = field(default_factory=dict, compare=False)
     великі: bool = field(default=False, compare=False)
-    сімʼї: tuple = field(default=(), compare=False)
+    кольори: dict | None = field(default=None, compare=False)
     автор: str | None = field(default=None, compare=False)
 
     @property
@@ -55,7 +55,7 @@ def вхід_схеми(ситуація):
         хто = "conversation" if факт.джерело == "її_слова" else "her"
     великі = спец.get("поверхні") == "великі"
     місця = місця_акценту(план)
-    return ВхідСхеми(Схема(код, місця, слоти, великі, tuple(спец.get("сім_ї_схеми") or ()), хто))
+    return ВхідСхеми(Схема(код, місця, слоти, великі, план.get("кольори"), хто))
 
 
 def місця_акценту(план):
