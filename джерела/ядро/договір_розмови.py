@@ -172,7 +172,7 @@ _ПОЛЯ = {
                               "words"), 1),
     "refusals": _відмови(),
     "wishes": _список(_обʼєкт({"record": _ЗАПИС, "words": _СЛОВА}, "record", "words")),
-    "named_items": _список(_обʼєкт({"record": _ЗАПИС, "name_words": _СЛОВА, "shop_words": _СЛОВА,
+    "named_items": _список(_обʼєкт({"record": _ЗАПИС, "name_words": _СЛОВА, "call_words": _СЛОВА, "shop_words": _СЛОВА,
                                     "colour": _перелік(_РІЧ["color_name"]), "hers": _перелік(_РІЧ["hers"]),
                                     "words": _СЛОВА}, "words")),
     "story": _список(_обʼєкт({"text": _рядок(maxLength=400, description="One short English sentence"),
