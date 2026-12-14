@@ -2038,6 +2038,10 @@ def _опис_keep_by():
                                    "is a limit, not advice (values: scheme — scheme code, slot — slot code, "
                                    "role — the slot's role in the scheme, arc — the hue arc in degrees, hue — "
                                    "the item's hue, chroma — its chroma)",
+    "item_colour_outside_scheme": "the item's colour is outside the chosen scheme's colours: its colour family is not "
+                                  "one of the scheme's, and it is not a neutral (values: scheme — scheme code, "
+                                  "slot — slot code, families — the scheme's colour families, item_families — the "
+                                  "item's colour families)",
     "item_in_arc_or_neutral": "in this slot an item within the scheme's arc, or a neutral one (values: slot — "
                               "slot code)",
     "farthest_colour_near_face": "a colour near her face lies in the region opposite her pronounced palette axes",
