@@ -3290,7 +3290,7 @@ class Розмова_ОднеРозуміння(unittest.TestCase):
         self.assertEqual(запит["day"]["formality"], {"value": "neat", "source": "форма"})
         self.assertEqual(запит["day"]["formality_range"]["value"], "neat")
         self.assertNotIn("відмови.без_підборів", рядки)
-        self.assertEqual(запит["case"]["refusals"], "unknown")
+        self.assertEqual(запит["case"]["refusals"], "not_said")
         слова = запит["case"]["her_day_in_words"]
         for слово in ("dinner", "rain", "taxi"):
             self.assertIn(слово, слова.lower())
@@ -4264,7 +4264,9 @@ console.log(JSON.stringify(результат));
 
         картка, запити = self._зібрати()
         нестача = {з["слот"] for з in картка["невідоме"] if з["код"] == "catalogue_slot_shortage"}
-        self.assertLessEqual({"jewelry", "beads"}, {СЛОТИ.get(с, с) for с in нестача})
+        # «прикраси» (рід) і «намисто» (відповідник «кольє») порожні за будовою: нестачею їх пул не називає (#6212)
+        self.assertEqual({"jewelry", "beads"} & {СЛОТИ.get(с, с) for с in нестача}, set())
+        self.assertTrue(нестача)
         for тіло in запити:
             held = [ф for ф in тіло["facts"].values() if ф["state"] == "held"]
             self.assertEqual([ф for ф in held if ф.get("code") == "catalogue_slot_shortage"], [])
@@ -6395,7 +6397,7 @@ class Ядро_ПоляФормиВСитуації(unittest.TestCase):
         `version_of_day` (проба доставки плитки, #5588). R-MUA-04 — «дати їх до оцінки стилістці»: рівень і колір губ
         стоять у `case` запиту складання, решта запиту та сама."""
         база, макіяж = self.запити[None], self.запити["макіяж"]
-        self.assertEqual(база["case"]["makeup"], "unknown")
+        self.assertEqual(база["case"]["makeup"], "not_said")
         self.assertEqual(макіяж["case"]["makeup"]["value"], {"level": "noticeable", "lips": "#b0203a"})
         self.assertEqual({к: в for к, в in макіяж.items() if к not in ("case", "version_of_day")},
                          {к: в for к, в in база.items() if к not in ("case", "version_of_day")})
@@ -6626,7 +6628,9 @@ class Ядро_ДобірЗаНагодоюЙМетою(unittest.TestCase):
                 ситуація["сказала"]["мета"]["значення"] = мета
             тіло = self._складання(ситуація, каталог, профіль)
             прийнята = тіло["case"]["goal"]
-            self.assertEqual(прийнята.get("value") if isinstance(прийнята, dict) else прийнята, мета)
+            # мети вона не казала — «not_said», а не «unknown» (#6211)
+            self.assertEqual(прийнята.get("value") if isinstance(прийнята, dict) else прийнята,
+                             "not_said" if мета == "unknown" else мета)
             пул = тіло["pool"]
             колонка = пул["cols"].index("palette_branch")
             дози[мета] = sum(р[колонка] in ("на межі", "розрив", "edge", "break") for р in пул["rows"])
