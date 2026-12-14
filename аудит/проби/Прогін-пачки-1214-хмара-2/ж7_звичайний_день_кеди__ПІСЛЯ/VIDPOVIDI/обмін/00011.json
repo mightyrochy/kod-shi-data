@@ -1,0 +1,28 @@
+{
+ "версія": 1,
+ "запит": {
+  "model": "claude-sonnet-5-5",
+  "max_tokens": 4000,
+  "messages": [
+   {
+    "role": "user",
+    "content": [
+     {
+      "type": "text",
+      "text": "{\"task\": {\"role\": \"You read the description of an outfit and list its items as data.\", \"rules\": [\"One object per item — garment, shoes, bag, accessory, jewelry — in the order of the description, with its words and hex.\", \"One item carries one thing — of two alternatives list the first; a note in brackets is not an item.\", \"Slot \\\"accessory\\\" is for an item no other slot fits.\", \"\\\"is_outfit\\\" says whether the description is an outfit: no — when in place of items it has a refusal, a question or a note.\"], \"limits\": [\"Rely only on the input: do not invent what it does not contain.\", \"The answer is one JSON object following \\\"answer_schema\\\", without explanations and without ```.\"], \"language\": \"English\", \"answer\": \"ITEM_LIST\", \"answer_schema\": {\"is_outfit\": \"yes|no\", \"items\": [{\"name\": \"<what the item is>\", \"details\": \"<its cut, length and fabric>\", \"slot\": \"top|bottom|dress|set|outerwear|shoes|bag|scarf|headwear|belt|tights|socks|jewelry|earrings|collar_necklace|necklace|brooch|bracelet|ring|glasses|gloves|watch|swimwear|underwear|accessory\", \"color_hex\": \"<#rrggbb or null>\", \"worn\": \"<true, or false when the description says the outfit goes without it>\"}]}, \"input\": [\"\\\"description\\\" — the outfit description\"]}, \"description\": \"Relaxed crew-neck sweater, hip-length, dusty periwinkle #8C92B8, soft merino-blend knit\\n\\nStraight-leg pants, mid-rise, full length to the ankle bone, deep slate navy #3A4254, stretch cotton twill with a brushed fleece lining\\n\\nStraight-cut quilted parka, mid-thigh length, warm taupe #A89A8C, water-repellent nylon with light insulation\\n\\nWhite sneakers (the ones she owns), low-top, white #F7F7F5, canvas, worn with thick wool-blend socks in slate navy #3A4254\\n\\nWide knit scarf, oatmeal #D8CFC4, soft wool blend\\n\\nClose-fitting beanie, cream #EDE6DA, ribbed knit\\n\\nCrossbody bag, small to medium, worn at the hip, cocoa brown #7A6A5C, matte faux leather with a zip closure\\n\\nWhy this works: the dusty periwinkle sweater picks up the blue-violet of her eyes and sits softly against her warm skin and ash-toned hair. The straight, easy lines and the single slate-navy tone from waist to shoe keep the look calm and uncluttered. The taupe parka and oatmeal scarf add warmth without stealing attention, and the white sneakers brighten the look and tie in with the cream beanie. It is also practical for a December park walk with the children and a quick supermarket stop, since the layers come off easily indoors and the crossbody bag keeps her hands free.\"}"
+     }
+    ]
+   }
+  ],
+  "temperature": 1
+ },
+ "відповідь": {
+  "status": 200,
+  "contentType": "application/json",
+  "headers": {
+   "x-model": "claude:sonnet"
+  },
+  "body": "{\"content\":[{\"type\":\"text\",\"text\":\"{\\\"is_outfit\\\":\\\"yes\\\",\\\"items\\\":[{\\\"name\\\":\\\"Crew-neck sweater\\\",\\\"details\\\":\\\"Relaxed, hip-length, soft merino-blend knit\\\",\\\"slot\\\":\\\"top\\\",\\\"color_hex\\\":\\\"#8C92B8\\\",\\\"worn\\\":true},{\\\"name\\\":\\\"Straight-leg pants\\\",\\\"details\\\":\\\"Mid-rise, full length to the ankle bone, stretch cotton twill with a brushed fleece lining\\\",\\\"slot\\\":\\\"bottom\\\",\\\"color_hex\\\":\\\"#3A4254\\\",\\\"worn\\\":true},{\\\"name\\\":\\\"Parka\\\",\\\"details\\\":\\\"Straight-cut, quilted, mid-thigh length, water-repellent nylon with light insulation\\\",\\\"slot\\\":\\\"outerwear\\\",\\\"color_hex\\\":\\\"#A89A8C\\\",\\\"worn\\\":true},{\\\"name\\\":\\\"White sneakers\\\",\\\"details\\\":\\\"Low-top, canvas\\\",\\\"slot\\\":\\\"shoes\\\",\\\"color_hex\\\":\\\"#F7F7F5\\\",\\\"worn\\\":true},{\\\"name\\\":\\\"Wool-blend socks\\\",\\\"details\\\":\\\"Thick, wool-blend\\\",\\\"slot\\\":\\\"socks\\\",\\\"color_hex\\\":\\\"#3A4254\\\",\\\"worn\\\":true},{\\\"name\\\":\\\"Scarf\\\",\\\"details\\\":\\\"Wide knit, soft wool blend\\\",\\\"slot\\\":\\\"scarf\\\",\\\"color_hex\\\":\\\"#D8CFC4\\\",\\\"worn\\\":true},{\\\"name\\\":\\\"Beanie\\\",\\\"details\\\":\\\"Close-fitting, ribbed knit\\\",\\\"slot\\\":\\\"headwear\\\",\\\"color_hex\\\":\\\"#EDE6DA\\\",\\\"worn\\\":true},{\\\"name\\\":\\\"Crossbody bag\\\",\\\"details\\\":\\\"Small to medium, worn at the hip, matte faux leather with a zip closure\\\",\\\"slot\\\":\\\"bag\\\",\\\"color_hex\\\":\\\"#7A6A5C\\\",\\\"worn\\\":true}]}\"}],\"usage\":{\"input_tokens\":2189,\"output_tokens\":508},\"stop_reason\":\"end_turn\"}",
+  "секунд": 2.899
+ }
+}
