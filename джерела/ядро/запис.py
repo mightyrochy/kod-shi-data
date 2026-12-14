@@ -1319,7 +1319,8 @@ def підказка_фактів(опис, місце_речі=None, *, кар�
         'an item described in one solid colour or in solid colour blocks has print "none". Use "unknown" when '
         'the description does not let you tell, and {"uncertain":[a,b]} for plausible alternatives. '
         'Keep other observed details in other_observations. Use an en dash for ranges.',
-        'List the closest registered shades with the main body first. Include share only if given. '
+        'List the closest registered shades with the main body first. Include share only if given. colour_name is '
+        'the everyday colour word the description itself uses for the main body. '
         'Long sleeves=wrist, three-quarter=below_elbow.',
     ]
     if місце is not None:
@@ -1361,6 +1362,8 @@ def підказка_фактів(опис, місце_речі=None, *, кар�
         текст.append('Item place: ' + json.dumps(SLOT_CODES[місце]))
     if поля:
         текст.append('Answer only these fields, each with a value, "none" or "unknown": ' + ", ".join(поля) + '.')
+        if "colour" in поля:
+            текст.append('For colour, list shades of the colour the description itself names for the main body.')
         текст.append('Vocabulary: ' + _словник_полів(місце, картка, tuple(поля)))
     else:
         текст.append('Vocabulary: ' + _словник_фактів(місце, картка))
@@ -1476,4 +1479,29 @@ def з_опису(опис, відповідь, місце_речі=None, *, к�
     запис["місце"] = місце_речі
     запис["джерело_місця"] = "код" if місце_речі == місце_коду else "каталог"
     код.update(вивести(код, місце_речі))
+    if колір_суперечить_слову(код):
+        # Головний відтінок іншої родини, ніж колір, яким опис зве основу речі (давній прохід: опис «light grey», код
+        # сірувато-коричневий): колір невідомий, і дочитування (`поля_без_входу`) читає його ще раз.
+        запис.setdefault("слова", {}).setdefault("code", {})["colour"] = код["colour"]
+        код["colour"] = НЕВІДОМО
     return запис
+
+
+@lru_cache(maxsize=1)
+def _сім_ї_слів():
+    with Path(__file__).with_name("дані").joinpath("слова_кольору.json").open(encoding="utf-8") as ф:
+        return {слово: frozenset(сім_ї) for слово, сім_ї in json.load(ф)["сім_ї"].items()}
+
+
+def колір_суперечить_слову(код):
+    """Чи головний відтінок запису (найбільша частка, рівні — перший) з іншої родини реєстру, ніж буває колір, яким опис
+    зве основу речі (`colour_name`, `дані/слова_кольору.json`). Слова чи відтінка нема — не суперечить."""
+    from .відтінки import групи
+
+    слово, колір = код.get("colour_name"), код.get("colour")
+    сім_ї = _сім_ї_слів().get(слово) if isinstance(слово, str) else None
+    if not сім_ї or not isinstance(колір, list) or not колір or not all(isinstance(ч, dict) for ч in колір):
+        return False
+    головний = max(колір, key=lambda ч: ч.get("share") if isinstance(ч.get("share"), (int, float)) else 0).get("shade")
+    родина = next((р for р, коди in групи().items() if головний in коди), None)
+    return родина is not None and родина not in сім_ї

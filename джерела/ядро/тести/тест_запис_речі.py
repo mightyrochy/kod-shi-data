@@ -5,6 +5,7 @@
 """
 import json
 import unittest
+from pathlib import Path
 
 from ядро import запис, запит, річ
 from ядро.поняття import НЕВІДОМО, НЕ_ПЕВНИЙ, Факт
@@ -2306,3 +2307,33 @@ class КолірДавньогоПроходу(unittest.TestCase):
             головний = max(записи()[ід]["код"]["colour"], key=lambda ч: ч["share"])["shade"]
             self.assertEqual(головний, "light_gray", ід)
             self.assertEqual(Н.назва_речі({"kind": Факт(вид, "фото")}, слово, головний)["н"], f"сірий {слово}")
+
+
+class ЗвіркаКольоруЗіСловом(unittest.TestCase):
+    """Крок запису звіряє головний відтінок зі словом кольору опису (`colour_name`). ДО: давній прохід каталогу дав 438
+    записам код іншого кольору, ніж каже опис, — серед них опис «light grey», код сірувато-коричневий (#6058), — і ніщо
+    цього не ловило. Тепер такий колір невідомий, і дочитування читає його ще раз."""
+
+    def _запис(self, відтінок):
+        return запис.з_опису("A pullover in a soft heathered light grey.", json.dumps(
+            {"code": {"kind": "pullover", "colour": [{"shade": відтінок, "share": 1}], "colour_name": "grey"}}), "верх")
+
+    def test_сірий_опис_коричневий_код_дочитується(self):
+        р = self._запис("light_grayish_yellowish_brown")
+        self.assertEqual(р["код"]["colour"], "невідомо")
+        self.assertIn("colour", запис.поля_без_входу(р, "верх"))
+        друга = json.dumps({"code": {"colour": [{"shade": "light_gray", "share": 1}]}})
+        р = запис.дописати(р, запис.з_опису("A pullover in a soft heathered light grey.", друга, "верх"), ("colour",))
+        self.assertEqual(р["код"]["colour"], [{"shade": "light_gray", "share": 1}])
+
+    def test_сірий_опис_сірий_код_лишається(self):
+        self.assertEqual(self._запис("light_gray")["код"]["colour"], [{"shade": "light_gray", "share": 1}])
+
+    def test_слова_таблиці_й_словника_одні(self):
+        import словник_кольору
+        from ядро import відтінки
+
+        сім_ї = json.loads((Path(запис.__file__).with_name("дані") / "слова_кольору.json").read_text(encoding="utf-8"))
+        self.assertEqual(tuple(сім_ї["сім_ї"]), словник_кольору.КОДИ)
+        self.assertEqual(tuple(запис.ПОЛЯ["colour_name"]["значення"]["коди"]), словник_кольору.КОДИ)
+        self.assertLessEqual({р for с in сім_ї["сім_ї"].values() for р in с}, set(відтінки.групи()))
