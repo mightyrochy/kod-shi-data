@@ -12,6 +12,7 @@ import re
 from ядро import картка, знання, пул, протокол, під_день, річ, розбір, руки, суд, запит, читач, ситуація as ситуація_м
 from ядро import придатність
 from ядро.місце_речі import без_власних_речей
+from ядро.відтінки import ВІДТІНКИ
 from ядро.правила_речі import колір
 from ядро.тести import ситуації
 from ядро.поняття import Етап, Заява, НазванаРіч, Ситуація, Збій, Факт, НЕВІДОМО, НЕ_ПЕВНИЙ
@@ -136,10 +137,10 @@ class ПалітраУШтатномуЗапуску(TestCase):
                 self.addCleanup(протокол._СЕСІЇ.pop, хід["сесія"], None)
                 з, = хід["запити"]
                 промпт = json.loads(з["модель"]["messages"][0]["content"])
-                self.assertEqual([г["scheme"] for г in промпт["schemes"]], [
-                    "neutrals_plus_accent", "muted_complementary", "analogous", "tonal", "triad", "contrast_mismatch",
-                ])
-                self.assertEqual(промпт["bases"][0]["colour"], "turquoise")
+                # п'ять схем K-COL-03 у порядку надійності корпусу кодами, основи — усі блоки словника відтінків (#6213)
+                self.assertEqual(промпт["schemes"], ["neutrals_plus_accent", "tonal", "analogous", "muted_complementary",
+                                                     "triad"])
+                self.assertEqual({о["id"] for о in промпт["bases"]}, set(ВІДТІНКИ))
 
     def _перший_запит(self, каталог, *, намір="conventional", схема=None, портрет=None, записи="нові", вибір=None):
         профіль = {"колір": (портрет if портрет is not None else
@@ -190,8 +191,8 @@ class ПалітраУШтатномуЗапуску(TestCase):
         self.assertEqual(колір["source"], "код")
         self.assertTrue(колір["value"]["default_branch"])
         self.assertNotIn("window_waves", колір["value"])
-        self.assertEqual(колір["value"]["scheme_colours"]["accent"], "family_not_known")
-        self.assertEqual(колір["value"]["scheme_colours"]["families"], [])
+        # вибору нема — «не обрано»: тону з рис обличчя запит не вгадує (#6213)
+        self.assertEqual(колір["value"]["scheme_colours"], "family_not_known")
         рядок, = рядки
         self.assertNotIn("rank_facts", рядок)
         self.assertIn("break", тіло["poles_unavailable"])

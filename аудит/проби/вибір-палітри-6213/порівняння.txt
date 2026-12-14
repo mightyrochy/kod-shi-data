@@ -1,0 +1,53 @@
+#6213 · доказ записами до / після (ж3, ж2 йога, ж2 похорон; день і людина — з запису 14.12-3)
+
+ЗАПИТ ВИБОРУ ПАЛІТРИ
+
+ж3_мороз_зміна_з_чату: довжина 26215 → 35699; ключі до ['answer_schema', 'bases', 'case', 'day', 'person', 'reason_codes', 'schemes', 'task']; після ['accent_families', 'answer_schema', 'bases', 'case', 'day', 'person', 'reason_codes', 'schemes', 'task']
+  схеми до: [('neutrals_plus_accent', 1, 'usual', True), ('tonal', 2, 'usual', True), ('analogous', 3, 'usual', True), ('muted_complementary', 4, 'usual', True), ('triad', 5, 'usual', False), ('contrast_mismatch', 6, 'usual', False)]
+  схеми після: ['neutrals_plus_accent', 'tonal', 'analogous', 'muted_complementary', 'triad']
+  основ: 124 → 267; поля основи до ['colour', 'family', 'fit', 'id', 'lightness', 'rank', 'saturation', 'temperature']; після ['families', 'id', 'lightness', 'neutral', 'saturation']
+  людина до: ['axes', 'contrast', 'eyes', 'hair', 'skin', 'undertone']; після: ['axes', 'eyes', 'hair', 'skin', 'undertone']
+
+ж2_йога_зранку: довжина 26201 → 35714; ключі до ['answer_schema', 'bases', 'case', 'day', 'person', 'reason_codes', 'schemes', 'task']; після ['accent_families', 'answer_schema', 'bases', 'case', 'day', 'person', 'reason_codes', 'schemes', 'task']
+  схеми до: [('neutrals_plus_accent', 1, 'usual', True), ('tonal', 2, 'usual', True), ('analogous', 3, 'usual', True), ('muted_complementary', 4, 'usual', True), ('triad', 5, 'usual', False), ('contrast_mismatch', 6, 'usual', False)]
+  схеми після: ['neutrals_plus_accent', 'tonal', 'analogous', 'muted_complementary', 'triad']
+  основ: 124 → 267; поля основи до ['colour', 'family', 'fit', 'id', 'lightness', 'rank', 'saturation', 'temperature']; після ['families', 'id', 'lightness', 'neutral', 'saturation']
+  людина до: ['axes', 'contrast', 'eyes', 'hair', 'skin', 'undertone']; після: ['axes', 'eyes', 'hair', 'skin', 'undertone']
+
+ж2_похорон_срібло: довжина 26262 → 35775; ключі до ['answer_schema', 'bases', 'case', 'day', 'person', 'reason_codes', 'schemes', 'task']; після ['accent_families', 'answer_schema', 'bases', 'case', 'day', 'person', 'reason_codes', 'schemes', 'task']
+  схеми до: [('neutrals_plus_accent', 1, 'usual', True), ('tonal', 2, 'usual', True), ('analogous', 3, 'usual', True), ('muted_complementary', 4, 'usual', True), ('triad', 5, 'usual', False), ('contrast_mismatch', 6, 'usual', False)]
+  схеми після: ['neutrals_plus_accent', 'tonal', 'analogous', 'muted_complementary', 'triad']
+  основ: 124 → 267; поля основи до ['colour', 'family', 'fit', 'id', 'lightness', 'rank', 'saturation', 'temperature']; після ['families', 'id', 'lightness', 'neutral', 'saturation']
+  людина до: ['axes', 'contrast', 'eyes', 'hair', 'skin', 'undertone']; після: ['axes', 'eyes', 'hair', 'skin', 'undertone']
+
+ВІДПОВІДЬ СТИЛІСТКИ (сесія-виконавець) І ПРИЙНЯТИЙ ВИБІР
+
+ж3_мороз_зміна_з_чату: {"scheme": "neutrals_plus_accent", "scheme_reasons": ["why_her_eyes", "why_occasion", "why_weather"], "base": "dark_gray", "base_reasons": ["why_weather", "why_occasion"], "saturation": "medium", "accent": "blue", "accent_place": "jewellery"}
+  прийнято: схема нейтрали+акцент, основа dark_gray (темно-сірий (графітовий)), гама середні, сім'я акценту blue, місце акценту jewellery, відхилено []
+  кольори плану дня: {'схема': 'нейтрали+акцент', 'сім_ї': ['blue'], 'нейтралі_в_схемі': True, 'акцент': ['blue'], 'гама': 'середні', 'тон': None}
+
+ж2_йога_зранку: {"scheme": "tonal", "scheme_reasons": ["why_her_eyes", "why_occasion"], "base": "grayish_olive_green", "base_reasons": ["why_her_eyes"], "saturation": "muted", "accent_place": "none"}
+  прийнято: схема тональна, основа grayish_olive_green (сіруватий оливково-зелений), гама приглушені, сім'я акценту None, місце акценту none, відхилено []
+  кольори плану дня: {'схема': 'тональна', 'сім_ї': ['yellow_green'], 'нейтралі_в_схемі': False, 'акцент': None, 'гама': 'приглушені', 'тон': 122.3}
+
+ж2_похорон_срібло: {"scheme": "tonal", "scheme_reasons": ["why_occasion", "why_her_words"], "base": "black", "base_reasons": ["why_occasion"], "saturation": "muted", "accent_place": "jewellery"}
+  прийнято: схема тональна, основа black (чорний), гама приглушені, сім'я акценту None, місце акценту jewellery, відхилено []
+  кольори плану дня: {'схема': 'тональна', 'сім_ї': [], 'нейтралі_в_схемі': True, 'акцент': None, 'гама': 'приглушені', 'тон': None}
+
+ЗАПИТ СКЛАДАННЯ: palette і колонка scheme_colour першого запиту (сід 3)
+
+ж3_мороз_зміна_з_чату: схема нейтрали+акцент (за замовчуванням: True) → нейтрали+акцент (за замовчуванням: False)
+  scheme_colours до: {'families': [], 'neutrals': 'part_of_scheme', 'accent': 'family_not_known'}
+  scheme_colours після: {'families': ['blue'], 'neutrals': 'part_of_scheme', 'saturation': 'medium', 'accent': {'families': ['blue'], 'share': {'accent': 1, 'neutral': 3}}}
+  рядків 332 → 332; scheme_colour до {'neutral': 324, 'other': 8}; після {'accent': 30, 'neutral': 294, 'other': 8}
+
+ж2_йога_зранку: схема нейтрали+акцент (за замовчуванням: True) → тональна (за замовчуванням: False)
+  scheme_colours до: {'families': [], 'neutrals': 'part_of_scheme', 'accent': 'family_not_known'}
+  scheme_colours після: {'families': ['yellow_green'], 'neutrals': 'after_scheme_colours', 'saturation': 'muted'}
+  рядків 336 → 336; scheme_colour до {'neutral': 325, 'other': 11}; після {'scheme': 22, 'neutral': 303, 'other': 11}
+
+ж2_похорон_срібло: схема нейтрали+акцент (за замовчуванням: True) → тональна (за замовчуванням: False)
+  scheme_colours до: {'families': [], 'neutrals': 'part_of_scheme', 'accent': 'family_not_known'}
+  scheme_colours після: {'families': [], 'neutrals': 'part_of_scheme', 'saturation': 'muted'}
+  рядків 330 → 330; scheme_colour до {'neutral': 315, 'other': 12, 'unknown': 3}; після {'neutral': 315, 'other': 12, 'unknown': 3}
+

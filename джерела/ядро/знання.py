@@ -724,10 +724,13 @@ def хто_обрав_палітру(вхід):
 
 def вибір_палітри(вхід):
     """Окремий крок моделі, яка обирає палітру дня."""
-    from вибір_палітри import вибір_палітри as крок
     if not isinstance(вхід, dict):
         raise TypeError("palette input must be an object")
-    return json.loads(крок(вхід))
+    if вхід.get("опис_стану") is not None:  # стан для екрана — легасі-екран, поки показ не переведено на новий вибір
+        from вибір_палітри import вибір_палітри as стан
+        return json.loads(стан(вхід))
+    from вибір_дня import вибір_палітри as крок
+    return крок(вхід)
 
 
 def її_речі(речі):

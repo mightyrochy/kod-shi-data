@@ -85,10 +85,12 @@ def _палітра(тіло):
     if not бази:
         raise Провал("палітра: немає основ для вибору")
     база = бази[0]
-    рішення = {"base": база["id"], "base_reasons": ["why_first_advice"],
+    рішення = {"base": база["id"], "base_reasons": [],
                "saturation": "medium" if база["saturation"] == "any" else база["saturation"]}
     if схеми := тіло.get("schemes"):
-        рішення.update(scheme=схеми[0]["scheme"], scheme_reasons=["why_first_advice"])
+        рішення.update(scheme=схеми[0], scheme_reasons=[])
+    if сім_ї := тіло.get("accent_families"):
+        рішення["accent"] = сім_ї[0]
     return рішення
 
 
