@@ -463,3 +463,26 @@ class СезонТканиниЗаПороюРоку(unittest.TestCase):
         твід = self._річ("твід", "верхній_шар", kind="jacket", thickness="thick", fabric_type="tweed")
         self.assertEqual(self._вісь(твід, "2026-10-13", "cool"), "так")
         self.assertEqual(self._вісь(твід, "2026-07-13", "cool"), "не")
+
+
+class ВзуттяВМорозЗаТеплом(unittest.TestCase):
+    """Ведуча каталогу (#6058, 14.12): ~670 пар у мороз мовчали (`shoes_warmth_unknown`) — правило брало лише ступінь
+    утеплення й сезон крамниці, а оцінку тепла запису (`warmth`) — ні, хоч вона є майже в кожної пари. Коли утеплення
+    й сезону запис не каже, пару судить тепло запису тим самим порогом, що й верхній шар (`придатність.тепло_закриває`)."""
+
+    @staticmethod
+    def _пара(**код):
+        return читати({"id": "пара", "слот": "взуття", "назва": "пара", "ціна": 100,
+                       "мітки_речі": {"місце": "взуття", "код": {"kind": "boots", **код}}})
+
+    def test_тепло_запису_судить_пару_без_утеплення_й_сезону(self):
+        from ядро import придатність
+
+        for тепло, причина in (("warm", None), ("medium", "shoes_not_warm"), ("light", "shoes_not_warm")):
+            with self.subTest(тепло=тепло):
+                self.assertEqual(придатність.причина(self._пара(warmth=тепло), "frost"), причина)
+        self.assertEqual(придатність.причина(self._пара(), "deep_frost"), "shoes_warmth_unknown")
+        # утеплення й сезон крамниці кажуть першими
+        self.assertIsNone(придатність.причина(self._пара(warmth="light", insulation={"degree": "warm"}), "frost"))
+        self.assertEqual(придатність.причина(self._пара(warmth="warm", shop_season=["summer"]), "frost"),
+                         "shoes_not_warm")
