@@ -3350,15 +3350,6 @@ def _опис_keep_by():
                       "layers on the torso, a half is one more light removable layer; fabrics — fabric codes "
                       "for this temperature; outer_at_formality — true when the outer layer is held to the "
                       "outfit's formality too)",
-    "scheme_colours_by_kind": "the colours of the palette scheme by kind of item (values: scheme; kinds — per "
-                              "kind: hex; area — its share of the outfit's area, %; echo — true when it only "
-                              "echoes one of the large items and is not required; hue — fixed: the same hue, a "
-                              "touch lighter or darker, not another colour, free: the hue is free, keep the "
-                              "lightness and the mutedness; shares_role_with — kinds with the same role: the "
-                              "same colour there is a deliberate echo, to set them apart keep the role and "
-                              "change the lightness)",
-    "scheme_no_kind_colours": "this scheme has no colours by kind of item: the palette has no selection for it "
-                              "yet (values: scheme)",
     "mourning_scheme_dark_only": "on a mourning occasion the scheme's colours come only in their dark and quiet "
                                  "version; nothing light, bright or festive",
     "mourning_accent_not_asked": "a colour accent is not asked for here: an outfit without it at a funeral is "
