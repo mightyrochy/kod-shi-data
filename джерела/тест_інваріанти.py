@@ -6234,15 +6234,15 @@ class Ядро_ДоповненняКаталогу(unittest.TestCase):
         from ядро.тести import обвязка
         from ядро.тести.тест_н2 import _запис
 
-        рукавички = "ж-17611@example.org"
+        шкарпетки = "ж-17611@example.org"
         каталог = [
             _запис("ж-1@example.org", "сукня", назва="Сукня на бретелях", тип="сукня"),
             _запис("ж-2@example.org", "взуття", назва="Зимові чоботи", тип="чоботи"),
             _запис("ж-3@example.org", "верхній_шар", назва="Пальто", тип="пальто"),
             _запис("ж-4@example.org", "верх", назва="Сорочка", тип="сорочка"),
             _запис("ж-5@example.org", "верх", назва="Гольф", тип="светр"),
-            _запис(рукавички, "рукавички", назва="Чорні рукавички", тип="рукавички",
-                   url="https://example.org/gloves", колір_назва="чорний"),
+            _запис(шкарпетки, "шкарпетки", назва="Чорні шкарпетки", тип="шкарпетки",
+                   url="https://example.org/socks", колір_назва="чорний"),
         ]
         with open(Ядро_ВидиДняУЗрізі.ФОРМА, encoding="utf-8") as ф:
             форма = json.load(ф)
@@ -6261,14 +6261,14 @@ class Ядро_ДоповненняКаталогу(unittest.TestCase):
                 рядки = [dict(zip(тіло["pool"]["cols"], р)) for р in тіло["pool"]["rows"]]
                 self.assertEqual(sum(р["kind"] == "top" for р in рядки), 2)
                 дані = {"version": "1", "outfits": [{"id": "o1", "items": [р["n"] for р in рядки],
-                         "additions": [{"name": "чорні рукавички", "kind": "рукавички", "colour": "чорні"},
+                         "additions": [{"name": "чорні шкарпетки", "kind": "шкарпетки", "colour": "чорні"},
                                        {"name": "щільні колготи", "kind": "колготи"}]}]}
             elif вид == "ремонт":
                 образ, = тіло["verdict"]
                 товар, свої = образ["repair_additions"]
                 self.assertEqual(свої["options"], [])
                 кандидат, = товар["options"]
-                self.assertEqual(кандидат["name"], "Чорні рукавички")
+                self.assertEqual(кандидат["name"], "Чорні шкарпетки")
                 self.assertNotIn("url", кандидат)
                 дані = {"version": "1", "outfits": [{"id": "o1", "items": образ["items"],
                          "addition_choices": {товар["id"]: кандидат["n"]}}]}
@@ -6277,7 +6277,7 @@ class Ядро_ДоповненняКаталогу(unittest.TestCase):
             else:
                 товари = {ф["source"]: н for н, ф in тіло["facts"].items() if ф.get("addition")}
                 рядок = {"about": list(товари.values()),
-                         "says": f"Вдягни щільні колготи ({товари['not_in_catalogue']}) з чорними рукавичками "
+                         "says": f"Вдягни щільні колготи ({товари['not_in_catalogue']}) з чорними шкарпетками "
                                  f"({товари['catalogue']})."}
                 дані = {"text": [рядок], "advice": [рядок], "names": {}}
             return {"текст": json.dumps(дані, ensure_ascii=False)}
@@ -6289,16 +6289,16 @@ class Ядро_ДоповненняКаталогу(unittest.TestCase):
         картка, = (к for к in вихід["картки"] if к["рука"] == 1)
         self.assertEqual(len(картка["речі"]), 7)
         self.assertEqual(sum(р["слот"] == "верх" for р in картка["речі"]), 2)
-        товар, = (р for р in картка["речі"] if р["ід"] == рукавички)
+        товар, = (р for р in картка["речі"] if р["ід"] == шкарпетки)
         # колготи без варіантів каталогу — названа стилісткою річ, а не її: без `власна`/`чия` (дошка 17717)
         без_каталогу, = (р for р in картка["речі"] if р.get("без_каталогу"))
-        self.assertEqual(товар["url"], "https://example.org/gloves")
+        self.assertEqual(товар["url"], "https://example.org/socks")
         self.assertEqual(
             (без_каталогу["назва"], без_каталогу.get("власна"), без_каталогу.get("чия"), без_каталогу["url"]),
             ("щільні колготи", None, None, None))
         порада, = картка["речення"]["advice"]
         self.assertIn("щільні колготи", порада["says"])
-        self.assertIn("чорними рукавичками", порада["says"])
+        self.assertIn("чорними шкарпетками", порада["says"])
 
 
 class Ядро_ПоляФормиВСитуації(unittest.TestCase):
