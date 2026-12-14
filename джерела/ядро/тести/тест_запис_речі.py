@@ -2327,3 +2327,18 @@ class МісцеРукавичок(unittest.TestCase):
         добір = пул.зібрати(ситуації.ситуація("с8"), 1, 37, каталог)
         self.assertIn(ід, {р["ід"] for р in добір.речі})
         self.assertIn("рукавички", добір.слоти)
+
+
+class ОписЛишеПроРіч(unittest.TestCase):
+    """Опис речі каталогу каже лише про річ. ДО: ~7 % тексту описів були речення про зйомку й чужі речі на кадрі
+    («the dress is shown with black mary-jane style shoes …, but these are not part of the dress itself»). Вони
+    займали місце запиту складання, і новому виду (рукавичкам) не вистачало підлоги 20 (#6195). Сказане про річ
+    лишилося слово в слово. Вхід — записи каталогу цілком."""
+
+    def test_сукня_в_горох_без_чужого_взуття(self):
+        from ядро.записи_речей import записи
+
+        опис = записи()["ж-00112@vmma.com.ua"]["опис"]
+        self.assertNotIn("mary-jane", опис)
+        self.assertIn("The dress is a mini length, ending well above the knee.", опис)
+        self.assertIn("oversized white collar", опис)
