@@ -173,9 +173,9 @@ class ПалітраУШтатномуЗапуску(TestCase):
                 волосся = [р for р in рядки if р["kind"] == "hair"]
                 self.assertEqual(len(волосся), 24)
                 self.assertEqual({р["palette_branch"] for р in волосся}, {"window"})
-                self.assertEqual(тіло["person"]["palette"]["value"]["slot_roles"]["hair"], "accent")
+                self.assertNotIn("slot_roles", тіло["person"]["palette"]["value"])
         тіло, рядки = self._перший_запит(каталог, схема="аналогова", записи="без")
-        self.assertEqual(тіло["person"]["palette"]["value"]["slot_roles"]["hair"], "accent")
+        self.assertNotIn("slot_roles", тіло["person"]["palette"]["value"])
         self.assertEqual({р["kind"] for р in рядки}, {"dress", "hair"})
 
     def test_спільна_палітра_й_запасна_хвиля_в_першому_запиті(self):
@@ -1102,9 +1102,9 @@ class ДоговірН2(TestCase):
         колір = {"шкіра": ["#dbab95"], "волосся": ["#473227"], "очі": "#625448"}
         основа = {"база": "графіт", "база_назва": "графіт", "база_hex": "#4b4b4b", "база_тип": "нейтраль"}
 
-        def дріт(вибір, риси=колір):
+        def дріт(вибір, риси=колір, місце="other_accessories"):
             вхід = {"профіль": {"колір": риси, "палітра": {
-                "схема": "нейтрали+акцент", "вибір_кольору": вибір}}}
+                "схема": "нейтрали+акцент", "вибір_кольору": вибір, "місце_акценту": місце}}}
             риси, план = підготувати_портрет_і_палітру(вхід)
             self.assertFalse(any(в.get("обрана_основа") for в in план["вікна"]))
             день = з_входу(вхід, план_палітри=план, риси_портрета=риси)
@@ -1112,11 +1112,14 @@ class ДоговірН2(TestCase):
             return json.loads(з.модель["messages"][0]["content"])["person"]["palette"]["value"]
 
         повна = дріт(dict(основа, база_стилістки=True))
-        self.assertEqual({к: повна["slot_roles"][к] for к in ("shoes", "bag")},
-                         {"shoes": "accent", "bag": "accent"})
-        self.assertEqual(повна["kind_colours"]["shoes"]["area"], [5, 15])
-        self.assertEqual(повна["kind_colours"]["shoes"]["shares_role_with"], ["bag"])
-        self.assertEqual(повна["colour_kinds"], ["shoes", "bag", "belt", "headwear", "scarf", "jewelry"])
+        # Ролей кольору за видом речі в запиті нема: види акценту — лише з місця, яке назвала вона чи стилістка.
+        self.assertNotIn("slot_roles", повна)
+        self.assertNotIn("kind_colours", повна)
+        self.assertEqual(повна["colour_kinds"], ["shoes", "bag", "scarf", "belt"])
+        self.assertEqual(дріт(основа, місце="jewellery")["colour_kinds"],
+                         ["jewelry", "earrings", "collar_necklace", "bracelet", "ring", "brooch"])
+        for тихе in ("none", None, "на_шиї"):
+            self.assertNotIn("colour_kinds", дріт(основа, місце=тихе))
         self.assertEqual(повна["base"], {"colour": "graphite #4b4b4b", "chosen_by": "stylist", "role": "dominant"})
         self.assertEqual(дріт(основа)["base"], {"colour": "graphite #4b4b4b", "chosen_by": "unknown", "role": "dominant"})
         self.assertNotIn("base", дріт(None))

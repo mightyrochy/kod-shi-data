@@ -1177,7 +1177,6 @@ class Е3_ВеликіПоверхні(unittest.TestCase):
     """Палітра і суд бачать ті самі великі поверхні, відокремлюючи їх від аксесуарів."""
 
     def test_тріада_й_суд_бачать_одні_великі_поверхні(self):
-        from slots import КЛЮЧІ
         from ядро import запит, пул, ситуація
         from ядро.палітра_дня import портрет_і_палітра
         from ядро.поняття import Ситуація
@@ -1206,10 +1205,8 @@ class Е3_ВеликіПоверхні(unittest.TestCase):
         тіло = json.loads(питання.модель["messages"][0]["content"])
         палітра = тіло["person"]["palette"]["value"]
         self.assertEqual(палітра["scheme"], "тріада")
-        види = палітра["kind_colours"]
-        self.assertTrue(основи <= {КЛЮЧІ[код] for код in палітра["slot_roles"] if код in КЛЮЧІ})
-        self.assertEqual({код for код, роль in види.items() if "area" in роль}, {"top", "bottom"})
-        self.assertTrue(all(види[код]["echo"] for код in ("shoes", "bag")))
+        self.assertNotIn("slot_roles", палітра)
+        self.assertNotIn("kind_colours", палітра)
 
         записи = {річ.ід: річ for річ in кандидати.записи.values()}
         for база in бази:
