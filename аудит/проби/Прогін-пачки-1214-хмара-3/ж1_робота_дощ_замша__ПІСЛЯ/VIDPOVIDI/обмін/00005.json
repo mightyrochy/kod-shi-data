@@ -1,0 +1,28 @@
+{
+ "версія": 1,
+ "запит": {
+  "model": "claude-sonnet-5-5",
+  "max_tokens": 4000,
+  "messages": [
+   {
+    "role": "user",
+    "content": [
+     {
+      "type": "text",
+      "text": "{\"task\": {\"role\": \"You are a personal stylist. Put together one outfit for her case.\", \"rules\": [\"Items one per line, garments first, then shoes and accessories: what it is, cut, length, color with its hex code, fabric.\", \"An outer layer only when the weather needs it; in the warm or hot band there is none.\", \"Last, why this outfit works, in 3–4 sentences.\"], \"limits\": [\"Do not name lightness numbers, body measurements or height in numbers, or body-type labels, and do not say you had limits.\", \"The answer is plain text laid out as the rules say, not JSON.\"], \"language\": \"English\", \"answer\": \"OUTFIT_TEXT\", \"input\": [\"\\\"case\\\" — her case: the occasion, where and when, the weather, the dress code, her wishes and refusals — as codes, her own words as quotes; do not take an item that goes against her refusals or her words\", \"\\\"goal_zones\\\" — the body zones she wants to draw the eye away from, with any goal; keep these zones quiet; the rest of the look follows goal\", \"\\\"person\\\" — facts about her from her photo and measurements, without conclusions: colors in hex (one per measurement), sizes in cm\"]}, \"case\": {\"her_day_in_words\": \"She is going to work. She walks there. It rains all day. She will wear her suede boots.\", \"goal\": \"unknown\", \"goal_priorities\": \"unknown\", \"goal_zones\": \"unknown\", \"intent\": [], \"wishes\": \"unknown\", \"refusals\": \"unknown\", \"jewelry\": \"unknown\", \"makeup\": \"unknown\", \"palette_scheme\": \"unknown\", \"named_items\": [{\"record\": {\"kind\": [\"boots\"], \"material\": [\"suede\"]}, \"name\": \"замшеві чоботи\", \"shop\": \"unknown\", \"color\": \"unknown\", \"owned\": true, \"source\": \"її_слова\"}], \"day\": {\"occasion\": {\"value\": \"work\", \"source\": \"її_слова\"}, \"role\": {\"value\": \"worker\", \"source\": \"вивела\"}, \"month\": \"unknown\", \"weekday\": \"unknown\", \"weather_band\": {\"value\": \"cool\", \"source\": \"форма\"}, \"wind_band\": \"unknown\", \"precipitation\": {\"value\": \"rain\", \"source\": \"її_слова\"}, \"formality\": {\"value\": \"neat\", \"source\": \"вивела\"}, \"movement\": {\"value\": \"walk\", \"source\": \"вивела\"}, \"walk_min\": \"unknown\", \"surface\": \"unknown\", \"duration_hours\": \"unknown\", \"season\": {\"value\": \"winter\", \"source\": \"дата\"}, \"formality_range\": {\"value\": \"neat\", \"source\": \"код\", \"from\": [\"formality\"]}, \"light\": \"unknown\", \"salt\": \"unknown\", \"dress_code\": \"unknown\", \"weather_band_range\": \"10 to below 18 C\", \"stages\": [], \"unknown\": [\"month\", \"weekday\", \"wind_band\", \"walk_min\", \"surface\", \"duration_hours\", \"light\", \"salt\", \"dress_code\"]}}, \"person\": {\"skin_hex\": \"#b48e77\", \"hair_hex\": \"#c4b3a4\", \"eyes_hex\": \"#4a6b4b\", \"height_cm\": 168, \"girths_cm\": {\"shoulders\": 98, \"bust\": 92, \"waist\": 74, \"hips\": 99}}}"
+     }
+    ]
+   }
+  ],
+  "temperature": 1
+ },
+ "відповідь": {
+  "status": 200,
+  "contentType": "application/json",
+  "headers": {
+   "x-model": "claude:sonnet"
+  },
+  "body": "{\"content\":[{\"type\":\"text\",\"text\":\"Slim-cut charcoal wool-blend trousers, straight leg, full length just skimming the ankle, color charcoal #3A3D42, fabric wool-blend crepe with a water-resistant finish\\nFitted fine-knit merino sweater, crew neck, hip length, color soft oatmeal #D8CBB8, fabric merino wool\\nCollared silk-look blouse worn under the sweater, classic point collar, color ivory #F2EBDD, fabric crisp cotton poplin\\nSingle-breasted trench coat, knee length, belted, color deep olive #5A5F3C, fabric water-repellent gabardine cotton with a storm flap\\nSuede ankle boots, already owned, block heel, color warm taupe-brown #7A5C48, fabric suede, treated with waterproofing spray before leaving\\nStructured tote bag, medium size, color dark chocolate #3E2C23, fabric coated leather that wipes dry\\nCompact umbrella, full canopy, color black #1C1C1E, fabric windproof nylon\\nThin leather belt through the trouser loops, color dark chocolate #3E2C23, fabric smooth leather\\nSmall stud earrings, color soft gold #C9A66B, fabric polished metal\\n\\nWhy this outfit works: the neat, layered look suits the office, and the wool-blend trousers with their water-resistant finish stay comfortable on a cool, rainy walk. Trousers falling right at the ankle keep the hem clear of puddles and show off your suede boots without letting them soak up spray. The trench keeps the rain off while the oatmeal and ivory layers brighten the face next to your warm skin tone, and the olive echoes your green eyes. The earthy palette of taupe, chocolate and olive ties the boots, bag and coat together into one polished, weatherproof look.\"}],\"usage\":{\"input_tokens\":2257,\"output_tokens\":603},\"stop_reason\":\"end_turn\"}",
+  "секунд": 6.704
+ }
+}
