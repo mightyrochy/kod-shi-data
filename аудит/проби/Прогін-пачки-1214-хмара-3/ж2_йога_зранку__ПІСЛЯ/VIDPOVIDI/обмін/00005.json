@@ -1,0 +1,28 @@
+{
+ "версія": 1,
+ "запит": {
+  "model": "claude-sonnet-5-5",
+  "max_tokens": 4000,
+  "messages": [
+   {
+    "role": "user",
+    "content": [
+     {
+      "type": "text",
+      "text": "{\"task\": {\"role\": \"You are a personal stylist. Put together one outfit for her case.\", \"rules\": [\"Items one per line, garments first, then shoes and accessories: what it is, cut, length, color with its hex code, fabric.\", \"An outer layer only when the weather needs it; in the warm or hot band there is none.\", \"Last, why this outfit works, in 3–4 sentences.\"], \"limits\": [\"Do not name lightness numbers, body measurements or height in numbers, or body-type labels, and do not say you had limits.\", \"The answer is plain text laid out as the rules say, not JSON.\"], \"language\": \"English\", \"answer\": \"OUTFIT_TEXT\", \"input\": [\"\\\"case\\\" — her case: the occasion, where and when, the weather, the dress code, her wishes and refusals — as codes, her own words as quotes; do not take an item that goes against her refusals or her words\", \"\\\"goal_zones\\\" — the body zones she wants to draw the eye away from, with any goal; keep these zones quiet; the rest of the look follows goal\", \"\\\"person\\\" — facts about her from her photo and measurements, without conclusions: colors in hex (one per measurement), sizes in cm\"]}, \"case\": {\"her_day_in_words\": \"She has yoga in the morning.\", \"goal\": \"unknown\", \"goal_priorities\": \"unknown\", \"goal_zones\": \"unknown\", \"intent\": [], \"wishes\": \"unknown\", \"refusals\": \"unknown\", \"jewelry\": \"unknown\", \"makeup\": \"unknown\", \"palette_scheme\": \"unknown\", \"named_items\": [], \"day\": {\"occasion\": {\"value\": \"sport\", \"source\": \"вивела\"}, \"role\": \"unknown\", \"month\": \"unknown\", \"weekday\": \"unknown\", \"weather_band\": {\"value\": [\"deep_frost\", \"frost\", \"cold\"], \"source\": \"дата\"}, \"wind_band\": \"unknown\", \"precipitation\": \"unknown\", \"formality\": {\"value\": \"home\", \"source\": \"вивела\"}, \"movement\": {\"value\": \"sport\", \"source\": \"вивела\"}, \"walk_min\": \"unknown\", \"surface\": \"unknown\", \"duration_hours\": \"unknown\", \"season\": {\"value\": \"winter\", \"source\": \"дата\"}, \"formality_range\": {\"value\": \"home\", \"source\": \"код\", \"from\": [\"formality\", \"stages.part_of_day\"]}, \"light\": {\"value\": \"daylight\", \"source\": \"код\", \"from\": [\"stages.part_of_day\"]}, \"salt\": \"unknown\", \"dress_code\": \"unknown\", \"weather_band_range\": \"below 10 C\", \"stages\": [{\"place\": \"sport\", \"outdoors\": \"unknown\", \"part_of_day\": \"morning\", \"source\": \"її_слова\", \"occasion\": \"sport\", \"stage\": 0, \"formality_range\": \"home\"}], \"place\": \"sport\", \"unknown\": [\"role\", \"month\", \"weekday\", \"wind_band\", \"precipitation\", \"walk_min\", \"surface\", \"duration_hours\", \"salt\", \"dress_code\"]}}, \"person\": {\"skin_hex\": \"#b48e77\", \"hair_hex\": \"#716051\", \"eyes_hex\": \"#65663d\", \"height_cm\": 168, \"girths_cm\": {\"shoulders\": 98, \"bust\": 92, \"waist\": 74, \"hips\": 99}}}"
+     }
+    ]
+   }
+  ],
+  "temperature": 1
+ },
+ "відповідь": {
+  "status": 200,
+  "contentType": "application/json",
+  "headers": {
+   "x-model": "claude:sonnet"
+  },
+  "body": "{\"content\":[{\"type\":\"text\",\"text\":\"Fitted long-sleeve base layer top, hip-length, deep plum (#5B3A4E), moisture-wicking stretch jersey\\nHigh-waisted full-length leggings, ankle length, charcoal (#3A3A3F), compression-knit stretch fabric\\nCropped zip-front fleece-lined jacket, hip-skimming, olive green (#6B6B3F), soft brushed technical fleece\\nQuilted insulated puffer vest, hip-length, warm oatmeal (#CBB8A3), light nylon shell with recycled fill\\nLow-top training shoes, cushioned sole, off-white (#E8E2D8), breathable mesh and synthetic\\nThick ankle socks, charcoal heather (#55555A), merino-blend knit\\nEar-covering headband, wide, olive (#6B6B3F), stretch fleece\\nLightweight gloves, wrist length, charcoal (#3A3A3F), stretch knit with touchscreen fingertips\\nRoomy tote bag for a mat, oatmeal (#CBB8A3), water-resistant canvas\\n\\nWhy this outfit works: The plum base layer and charcoal leggings stay close to the body for freedom of movement, and the stretch fabrics let her flow through yoga poses comfortably. The fleece jacket and puffer vest add warmth for the cold winter morning commute and can come off once she is warming up. The plum picks up warm undertones in her skin and hair, while the olive echoes her eyes, so the palette feels harmonious and calm. The headband and gloves protect against the frost on the way to class.\"}],\"usage\":{\"input_tokens\":2257,\"output_tokens\":526},\"stop_reason\":\"end_turn\"}",
+  "секунд": 7.03
+ }
+}
