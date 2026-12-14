@@ -5782,6 +5782,10 @@ def _прохід_с7(cls, форма=None):
             кол = тіло["pool"]["cols"]
             види = {}
             for р in тіло["pool"]["rows"]:
+                # Верхній одяг без утеплення («shell only…») у мороз складачка не бере: порядок зрізу за кольором схеми
+                # ставить такий одяг на будь-яке місце ряду, і відповідач не мусить вгадувати.
+                if р[кол.index("kind")] == "outerwear" and "shell only" in str(р[кол.index("warmth")]):
+                    continue
                 види.setdefault(р[кол.index("kind")], []).append(р[кол.index("n")])
             треба = [в for в in ("dress", "shoes", "bag", "outerwear", "earrings") if в in види]
             образи = [{"id": f"o{і + 1}", "items": [види[в][і % len(види[в])] for в in треба]} for і in range(10)]
