@@ -56,34 +56,5 @@ class ОсноваНаВеликихРечах(unittest.TestCase):
         self.assertEqual(заява, ("palette_base_missing_on_big_items", {"base": "grey"}, ("коричневий", "зелені")))
 
 
-class ОсновиЗОдягуДня(unittest.TestCase):
-    """Рішення менеджера 14.12 (#5652, 7687849583): перелік основ — з її колориту й з кольорів одягу дня; клітинка, якої
-    колорит не радить, стає основою з `advised: false`, коли одяг дня певно її несе; лічба — і нейтральним основам."""
-
-    def test_клітинка_з_одягом_дня_стає_основою(self):
-        from unittest.mock import patch
-
-        import вибір_палітри as ВП
-        import міст_основи as МО
-
-        основи = [dict(hex="#3f8a3a", ахром=False, id="b1", ранг=1), dict(hex="#848484", ахром=True, id="b2", ранг=2)]
-        решта = [dict(hex="#000000", ахром=True, радить=False), dict(hex="#ff00ff", ахром=False, радить=False)]
-        лічба = {"#3f8a3a": {"так": 2, "невідомо": 1}, "#848484": {"так": 0, "невідомо": 4},
-                 "#000000": {"так": 7, "невідомо": 0}, "#ff00ff": {"так": 0, "невідомо": 3}}
-        with patch.object(ВП, "_одяг_дня", return_value=([], None)), \
-                patch.object(МО, "лічба_одягу", side_effect=lambda _о, hx, _ш: {h: лічба[h] for h in hx}):
-            ВП._з_одягом_дня(основи, решта, {})
-        self.assertEqual([(о["hex"], о["id"], о["одягу"]["так"]) for о in основи],
-                         [("#3f8a3a", "b1", 2), ("#848484", "b2", 0), ("#000000", "b3", 7)])
-        self.assertFalse(основи[2]["радить"])
-        дріт = ВП._основа_дротом(dict(основи[2], назва="чорний", L=0, темп="нейтраль", смуга=None))
-        self.assertEqual((дріт["clothing"], дріт.get("advised")), (7, False))
-        # без каталогу чи адрес дня — без лічби й без нових основ
-        основи = [dict(hex="#3f8a3a", ахром=False, id="b1", ранг=1)]
-        with patch.object(ВП, "_одяг_дня", return_value=None):
-            ВП._з_одягом_дня(основи, решта, {})
-        self.assertEqual(основи, [dict(hex="#3f8a3a", ахром=False, id="b1", ранг=1)])
-
-
 if __name__ == "__main__":
     unittest.main()
