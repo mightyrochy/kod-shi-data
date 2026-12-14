@@ -1,0 +1,28 @@
+{
+ "версія": 1,
+ "запит": {
+  "model": "claude-sonnet-5-5",
+  "max_tokens": 4000,
+  "messages": [
+   {
+    "role": "user",
+    "content": [
+     {
+      "type": "text",
+      "text": "{\"task\": {\"role\": \"You read the description of an outfit and list its items as data.\", \"rules\": [\"One object per item — garment, shoes, bag, accessory, jewelry — in the order of the description, with its words and hex.\", \"One item carries one thing — of two alternatives list the first; a note in brackets is not an item.\", \"Slot \\\"accessory\\\" is for an item no other slot fits.\", \"\\\"is_outfit\\\" says whether the description is an outfit: no — when in place of items it has a refusal, a question or a note.\"], \"limits\": [\"Rely only on the input: do not invent what it does not contain.\", \"The answer is one JSON object following \\\"answer_schema\\\", without explanations and without ```.\"], \"language\": \"English\", \"answer\": \"ITEM_LIST\", \"answer_schema\": {\"is_outfit\": \"yes|no\", \"items\": [{\"name\": \"<what the item is>\", \"details\": \"<its cut, length and fabric>\", \"slot\": \"top|bottom|dress|set|outerwear|shoes|bag|scarf|headwear|belt|tights|socks|jewelry|earrings|collar_necklace|necklace|brooch|bracelet|ring|glasses|gloves|watch|swimwear|underwear|accessory\", \"color_hex\": \"<#rrggbb or null>\", \"worn\": \"<true, or false when the description says the outfit goes without it>\"}]}, \"input\": [\"\\\"description\\\" — the outfit description\"]}, \"description\": \"Fitted long-sleeve base layer top, hip-length, deep plum (#5B3A4E), moisture-wicking stretch jersey\\nHigh-waisted full-length leggings, ankle length, charcoal (#3A3A3F), compression-knit stretch fabric\\nCropped zip-front fleece-lined jacket, hip-skimming, olive green (#6B6B3F), soft brushed technical fleece\\nQuilted insulated puffer vest, hip-length, warm oatmeal (#CBB8A3), light nylon shell with recycled fill\\nLow-top training shoes, cushioned sole, off-white (#E8E2D8), breathable mesh and synthetic\\nThick ankle socks, charcoal heather (#55555A), merino-blend knit\\nEar-covering headband, wide, olive (#6B6B3F), stretch fleece\\nLightweight gloves, wrist length, charcoal (#3A3A3F), stretch knit with touchscreen fingertips\\nRoomy tote bag for a mat, oatmeal (#CBB8A3), water-resistant canvas\\n\\nWhy this outfit works: The plum base layer and charcoal leggings stay close to the body for freedom of movement, and the stretch fabrics let her flow through yoga poses comfortably. The fleece jacket and puffer vest add warmth for the cold winter morning commute and can come off once she is warming up. The plum picks up warm undertones in her skin and hair, while the olive echoes her eyes, so the palette feels harmonious and calm. The headband and gloves protect against the frost on the way to class.\"}"
+     }
+    ]
+   }
+  ],
+  "temperature": 1
+ },
+ "відповідь": {
+  "status": 200,
+  "contentType": "application/json",
+  "headers": {
+   "x-model": "claude:sonnet"
+  },
+  "body": "{\"content\":[{\"type\":\"text\",\"text\":\"{\\\"is_outfit\\\":\\\"yes\\\",\\\"items\\\":[{\\\"name\\\":\\\"Fitted long-sleeve base layer top\\\",\\\"details\\\":\\\"Fitted, long-sleeve, hip-length, moisture-wicking stretch jersey\\\",\\\"slot\\\":\\\"top\\\",\\\"color_hex\\\":\\\"#5B3A4E\\\",\\\"worn\\\":true},{\\\"name\\\":\\\"High-waisted leggings\\\",\\\"details\\\":\\\"High-waisted, full-length, ankle length, compression-knit stretch fabric\\\",\\\"slot\\\":\\\"bottom\\\",\\\"color_hex\\\":\\\"#3A3A3F\\\",\\\"worn\\\":true},{\\\"name\\\":\\\"Zip-front fleece-lined jacket\\\",\\\"details\\\":\\\"Cropped, zip-front, hip-skimming, soft brushed technical fleece\\\",\\\"slot\\\":\\\"outerwear\\\",\\\"color_hex\\\":\\\"#6B6B3F\\\",\\\"worn\\\":true},{\\\"name\\\":\\\"Quilted insulated puffer vest\\\",\\\"details\\\":\\\"Quilted, hip-length, light nylon shell with recycled fill\\\",\\\"slot\\\":\\\"outerwear\\\",\\\"color_hex\\\":\\\"#CBB8A3\\\",\\\"worn\\\":true},{\\\"name\\\":\\\"Low-top training shoes\\\",\\\"details\\\":\\\"Low-top, cushioned sole, breathable mesh and synthetic\\\",\\\"slot\\\":\\\"shoes\\\",\\\"color_hex\\\":\\\"#E8E2D8\\\",\\\"worn\\\":true},{\\\"name\\\":\\\"Thick ankle socks\\\",\\\"details\\\":\\\"Thick, ankle length, merino-blend knit\\\",\\\"slot\\\":\\\"socks\\\",\\\"color_hex\\\":\\\"#55555A\\\",\\\"worn\\\":true},{\\\"name\\\":\\\"Ear-covering headband\\\",\\\"details\\\":\\\"Wide, ear-covering, stretch fleece\\\",\\\"slot\\\":\\\"headwear\\\",\\\"color_hex\\\":\\\"#6B6B3F\\\",\\\"worn\\\":true},{\\\"name\\\":\\\"Lightweight gloves\\\",\\\"details\\\":\\\"Lightweight, wrist length, stretch knit with touchscreen fingertips\\\",\\\"slot\\\":\\\"gloves\\\",\\\"color_hex\\\":\\\"#3A3A3F\\\",\\\"worn\\\":true},{\\\"name\\\":\\\"Roomy tote bag\\\",\\\"details\\\":\\\"Roomy, fits a mat, water-resistant canvas\\\",\\\"slot\\\":\\\"bag\\\",\\\"color_hex\\\":\\\"#CBB8A3\\\",\\\"worn\\\":true}]}\"}],\"usage\":{\"input_tokens\":2199,\"output_tokens\":640},\"stop_reason\":\"end_turn\"}",
+  "секунд": 3.53
+ }
+}
