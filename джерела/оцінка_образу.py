@@ -162,7 +162,7 @@ def _в_образі(о):
     return {"true": True, "false": False}.get(str(о.get("in_outfit")).strip().lower())
 
 
-_НЕВІДОМЕ_НОСІННЯ = {"hem_visible": "unknown", "visible_line": None}
+_НЕВІДОМЕ_НОСІННЯ = {"hem_visible": "unknown", "visible_line": None, "print_visible": None}
 
 
 def _спостереження_носіння(дані, слот, вдягнена):
@@ -173,6 +173,9 @@ def _спостереження_носіння(дані, слот, вдягне�
         ознаки["hem_visible"] = поділ if поділ in ("yes", "no") else _НЕВІДОМЕ_НОСІННЯ["hem_visible"]
     if "visible_line" in дані and вдягнена is True and слот in МІСЦЯ_ЛІНІЇ:
         ознаки["visible_line"] = лінія(дані["visible_line"])
+    if "print_visible" in дані and вдягнена is True:
+        рисунок = дані["print_visible"]
+        ознаки["print_visible"] = рисунок if рисунок in ("yes", "no") else None
     return ознаки
 
 
@@ -368,6 +371,8 @@ def виправити_речі(речі, дії, лічильник=0):
         if any(поле in поля and поля[поле] != р.get(поле) for поле in ("в_образі", "слот")):
             for поле in _НЕВІДОМЕ_НОСІННЯ:
                 р.pop(поле, None)
+        if "вид" in поля and поля["вид"] != р.get("вид"):
+            р.pop("print_visible", None)
         for поле, нове in поля.items():
             було = попередні.get(поле)
             if було == нове:
