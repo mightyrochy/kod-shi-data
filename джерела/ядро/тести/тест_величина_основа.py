@@ -6,6 +6,7 @@ from types import SimpleNamespace
 
 from ядро.величини import основа
 from ядро.річ import читати
+from ядро.палітра_дня import основа_вибору
 from ядро.тести.тест_н2 import _запис, _колір_запису
 
 _ЗЕЛЕНА = "#3f8a3a"
@@ -16,7 +17,7 @@ def _річ(ід, слот, lab, вид):
 
 
 def _день(hex_=_ЗЕЛЕНА):
-    return SimpleNamespace(ситуація=SimpleNamespace(план_палітри={"основа": {"hex": hex_}} if hex_ else {}))
+    return SimpleNamespace(ситуація=SimpleNamespace(план_палітри={"основа": основа_вибору({"база_hex": hex_})} if hex_ else {}))
 
 
 class ОсноваНаВеликихРечах(unittest.TestCase):
@@ -48,12 +49,25 @@ class ОсноваНаВеликихРечах(unittest.TestCase):
         self.assertNotIn(основа.КОД, величини.З_РЕМОНТОМ)
         self.assertIsNone(величини.слова(основа.КОД, {"base": "green"}))
 
-    def test_ахроматична_основа_має_своє_вікно(self):
+    def test_ахроматична_основа_без_коду_не_виключає_сірого(self):
         """Прогін 14.12-1, ж1_блуза: сіра основа, сірі речі в образі, а картка казала «Сірого немає на жодній великій
         речі» — вікно основи брало поріг кольору й ахроматичного не тримало (`міст_основи.вікно_основи`)."""
         self.assertEqual(list(основа.числа([self.коричневий, self.сірі], _день("#848484"))), [])
         заява, = основа.числа([self.коричневий, self.зелені], _день("#848484"))
-        self.assertEqual(заява, ("palette_base_missing_on_big_items", {"base": "grey"}, ("коричневий", "зелені")))
+        self.assertEqual(заява, ("palette_base_missing_on_big_items", {"base": "#848484"}, ("коричневий", "зелені")))
+
+    def test_інша_нейтраль_чи_невідоме_носіння_не_засвідчують_основу(self):
+        from ядро.відтінки import ВІДТІНКИ
+
+        def вибір(код):
+            return основа_вибору({"база": код, "база_hex": ВІДТІНКИ[код]["hex"]})
+
+        self.assertEqual(основа.носії([self.сірі], вибір("black")), ((), False, ("сірі",)))
+        self.assertEqual(основа.носії([self.сірі], вибір("medium_gray")), (("сірі",), False, ()))
+        self.assertEqual(основа.носії([self.сірі], вибір("medium_gray"),
+                                      {"сірі": {"visible_under_coat": "no"}}), ((), False, ()))
+        без_кольору = читати(_запис("річ", "верх"))
+        self.assertEqual(основа.носії([без_кольору], вибір("black")), ((), True, ()))
 
 
 if __name__ == "__main__":

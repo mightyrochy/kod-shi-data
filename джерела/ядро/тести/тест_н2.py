@@ -12,6 +12,7 @@ import re
 from ядро import картка, знання, пул, протокол, під_день, річ, розбір, руки, суд, запит, читач, ситуація as ситуація_м
 from ядро import придатність
 from ядро.місце_речі import без_власних_речей
+from ядро.відтінки import ВІДТІНКИ
 from ядро.правила_речі import колір
 from ядро.тести import ситуації
 from ядро.поняття import Етап, Заява, НазванаРіч, Ситуація, Збій, Факт, НЕВІДОМО, НЕ_ПЕВНИЙ
@@ -109,24 +110,20 @@ class ПалітраУШтатномуЗапуску(TestCase):
     def test_екран_і_вибір_палітри_без_старого_суду(self):
         from builtins import __import__ as завантажити
         import bridge
-        from міст_основи import пакет
 
         def імпорт(імʼя, *арг, **кварг):
-            self.assertNotIn(імʼя, {"перевірка_образу", "суд_знань"})
+            self.assertNotIn(імʼя, {"перевірка_образу", "суд_знань", "вибір_палітри", "палітра_специфікація", "міст_основи"})
             return завантажити(імʼя, *арг, **кварг)
 
         вхід = {"шкіра": ["#edc4ad"], "волосся": ["#66412f"], "очі": "#6f7858", "source": "spectro",
                 "обхвати": {}, "сценарій": {"нагода": "робота", "місце": "офіс"}}
-        пакет.скинути()
-        self.addCleanup(пакет.скинути)
         with patch("builtins.__import__", імпорт):
             with self.subTest(шлях="екран"):
                 екран = json.loads(bridge.виклик("палітри", вхід))
                 self.assertEqual(екран, json.loads(bridge.виклик("палітри", вхід)))
-                self.assertEqual((екран["контраст"]["рівень"], екран["контраст"]["щілина"]), ("високий", 50.7))
-                self.assertEqual(len(екран["гілки"]), 6)
-                self.assertEqual(екран["гілки"][0]["зразки"][0], "#005657")
-                self.assertIn("K-IO-02", {слід["правило"] for слід in екран["слід_правил"]})
+                from ядро.кольори_схеми import СХЕМИ
+                self.assertEqual([г["схема"] for г in екран["гілки"]], list(СХЕМИ))
+                self.assertEqual({б["ключ"] for р in екран["основи"].values() for б in р}, set(ВІДТІНКИ))
 
             with self.subTest(шлях="вибір стилістки"):
                 модель = {"вікно": 100_000, "джерело_вікна": "model_docs", "вихід": 4_000}
@@ -136,10 +133,10 @@ class ПалітраУШтатномуЗапуску(TestCase):
                 self.addCleanup(протокол._СЕСІЇ.pop, хід["сесія"], None)
                 з, = хід["запити"]
                 промпт = json.loads(з["модель"]["messages"][0]["content"])
-                self.assertEqual([г["scheme"] for г in промпт["schemes"]], [
-                    "neutrals_plus_accent", "muted_complementary", "analogous", "tonal", "triad", "contrast_mismatch",
-                ])
-                self.assertEqual(промпт["bases"][0]["colour"], "turquoise")
+                # п'ять схем K-COL-03 у порядку надійності корпусу кодами, основи — усі блоки словника відтінків (#6213)
+                self.assertEqual(промпт["schemes"], ["neutrals_plus_accent", "tonal", "analogous", "muted_complementary",
+                                                     "triad"])
+                self.assertEqual({о["id"] for о in промпт["bases"]}, set(ВІДТІНКИ))
 
     def _перший_запит(self, каталог, *, намір="conventional", схема=None, портрет=None, записи="нові", вибір=None):
         профіль = {"колір": (портрет if портрет is not None else
@@ -188,10 +185,10 @@ class ПалітраУШтатномуЗапуску(TestCase):
         тіло, рядки = self._перший_запит(каталог)
         колір = тіло["person"]["palette"]
         self.assertEqual(колір["source"], "код")
-        self.assertTrue(колір["value"]["default_branch"])
+        self.assertNotIn("scheme", колір["value"])
         self.assertNotIn("window_waves", колір["value"])
-        self.assertEqual(колір["value"]["scheme_colours"]["accent"], "family_not_known")
-        self.assertEqual(колір["value"]["scheme_colours"]["families"], [])
+        # вибору нема — «не обрано»: тону з рис обличчя запит не вгадує (#6213)
+        self.assertNotIn("scheme_colours", колір["value"])
         рядок, = рядки
         self.assertNotIn("rank_facts", рядок)
         self.assertIn("break", тіло["poles_unavailable"])
@@ -208,7 +205,7 @@ class ПалітраУШтатномуЗапуску(TestCase):
         тіло, рядки = self._перший_запит(каталог, намір="statement", схема="аналогова", вибір=основа)
         колір = тіло["person"]["palette"]["value"]
         self.assertEqual(колір["scheme"], "аналогова")
-        self.assertFalse(колір["default_branch"])
+        self.assertTrue({"default_branch", "practical"}.isdisjoint(колір))
         self.assertIn("blue", колір["scheme_colours"]["families"])
         кількість = Counter(р["kind"] for р in рядки)
         self.assertEqual(set(кількість), {"top", "bottom", "dress", "shoes"})
@@ -224,7 +221,11 @@ class ПалітраУШтатномуЗапуску(TestCase):
         """Шкіра не підставляється замість відсутнього волосся; колір речі лишається відомим."""
         каталог = [_запис("dress", "сукня", тип="сукня", мітки_речі=_колір_запису("сукня", (42, 3, 3)))]
         тіло, рядки = self._перший_запит(каталог, портрет={"шкіра": ["#dbab95"], "очі": "#625448"})
-        self.assertEqual(тіло["person"]["palette"], "unknown")
+        палітра = тіло["person"]["palette"]["value"]
+        self.assertNotIn("practical", палітра)
+        self.assertEqual(палітра["person"]["hair"]["status"], "withheld")
+        self.assertNotIn("estimate_hex", палітра["person"]["hair"])
+        self.assertEqual(палітра["person"]["skin"]["estimate_hex"], "#dbab95")
         рядок, = рядки
         # колонки без факту в жодному рядку запит не несе (наряд Ядро-запит-складання-обсяг): класу нема — нема й колонки
         self.assertEqual(рядок.get("scheme_colour", "unknown"), "unknown")
@@ -236,7 +237,9 @@ class ПалітраУШтатномуЗапуску(TestCase):
         риси, план = підготувати_портрет_і_палітру({"профіль": {
             "колір": {"шкіра": ["#dbab95"], "очі": "#625448", "колір_очей": "brown", "волосся": [None]},
         }})
-        self.assertIsNone(план)
+        self.assertIsNone(план["кольори"])
+        self.assertNotIn("scheme", план["дані"])
+        self.assertEqual(план["особа"]["eyes"]["family"], "brown")
         # очі з портрета — оцінка моделі під власним ім'ям, без L/a/b (корінь Річ-ознаки-обличчя): читач рис бачить
         # шкіру й очі, волосся нема; сім'я очей доходить із пакета ВХІД-V1
         self.assertEqual(set(ознаки(риси)["риси"]), {"шкіра", "очі"})
@@ -1131,10 +1134,16 @@ class ДоговірН2(TestCase):
                          ["jewelry", "earrings", "collar_necklace", "bracelet", "ring", "brooch"])
         for тихе in ("none", None, "на_шиї"):
             self.assertNotIn("colour_kinds", дріт(основа, місце=тихе))
-        self.assertEqual(повна["base"], {"colour": "graphite #4b4b4b", "chosen_by": "stylist", "role": "dominant"})
-        self.assertEqual(дріт(основа)["base"], {"colour": "graphite #4b4b4b", "chosen_by": "unknown", "role": "dominant"})
+        self.assertEqual(повна["base"], {"colour": "graphite #4b4b4b", "chosen_by": "stylist"})
+        self.assertEqual(дріт(основа)["base"], {"colour": "graphite #4b4b4b", "chosen_by": "unknown"})
         self.assertNotIn("base", дріт(None))
-        self.assertEqual(дріт(основа, {}), {"base": {"colour": "graphite #4b4b4b", "chosen_by": "unknown"}})
+        # Відсутність портрета не стирає її вибору і не визначає сім’ї акценту.
+        без_портрета = дріт(основа, {})
+        self.assertEqual(без_портрета["base"], дріт(основа)["base"])
+        self.assertEqual(без_портрета["scheme"], "нейтрали+акцент")
+        self.assertEqual(без_портрета["colour_kinds"], повна["colour_kinds"])
+        self.assertEqual(без_портрета["scheme_colours"]["accent"], "family_not_known")
+        self.assertNotIn("person", без_портрета)
 
     def test_ч4_комір_і_незалежні_опції_шарфа(self):
         for ознака in ("ревер", None, "без_коміра"):

@@ -29,6 +29,13 @@ import re
 from реєстр_правил import INTENT as _НАМІРИ
 
 UNKNOWN = _ЗАЯВИ.НЕВІДОМО
+
+# Спільні позначення рис обличчя та її слів про метал.
+ТЕМПЕРАТУРА = {"тепла": "warm", "холодна": "cool", "нейтральна": "neutral", "оливкова": "olive",
+                "не_стверджується": "not_asserted"}                                # протокол.ТЕМПЕРАТУРА_КЛАСИ
+МЕТАЛ = {"золото": "gold", "срібло": "silver", "і золото, і срібло": "gold_and_silver",
+          "обидва": "gold_and_silver"}
+
 ВЕРСІЯ = "lyusterko-internal-v1"
 
 # «НЕВІДОМО» ОДНЕ, ФОРМ У НЬОГО КІЛЬКА (кілька форм відповіді моделі): модель дає те
@@ -790,9 +797,8 @@ assert set(ПОТРЕБИ) == set(ТАБЛИЦЯ["need"])
     "palette_scheme_note": "пояснення властивостей цієї схеми; автор вибору й ранг задані лише полями заяви",
     # П-7: схему, основу й гаму, які вона лишила «хай обере стилістка», обирає
     # функціональна модель (`вибір_палітри`); слова «код» у цих рядках для неї нема (Ш-1 — теж).
-    "palette_default_scheme": "рядок на екрані «Палітра» про схему й основу, які вона лишила "
-                              "стилістці, поки стилістка їх не обрала або не змогла обрати: за чим "
-                              "тоді збирається образ і скільки схем радить стилістка",
+    "palette_default_scheme": "рядок на екрані «Палітра» про те, що обрано й що лишилося без вибору. "
+                              "Згадай лише названі частини та їхніх авторів із заяв",
     "palette_stylist_choice": "рядок на екрані «Палітра» про те, що вона лишила стилістці: що "
                               "стилістка обрала під цей вихід і чому, і що обрати інше можна самій",
     "palette_rarer_scheme": "пояснення біля плитки схеми; рідкість і вибір називай лише за заявами та їхніми полями",
@@ -1390,7 +1396,7 @@ def _опис_keep_by():
     "stylist_chose_scheme": "the stylist chose the scheme for this outing: items are picked for it and the "
                             "accent is checked against it (values: scheme — the scheme's name)",
     "stylist_chose_base": "the stylist chose the base, the outfit's main colour (values: base — the colour's "
-                          "name; shade — light, dark, absent means medium)",
+                          "name; shade — light or dark if known)",
     "stylist_chose_saturation": "the stylist chose the outfit's colour saturation (values: saturation — "
                                 "muted, medium, vivid)",
     "stylist_accent_place": "the stylist says where the look's accent is (values: accent_in — jewellery: the accent "
@@ -3665,6 +3671,8 @@ _ОПИСИ_КЛІТИНОК = {
     # палітра (K-PAL)
     "face_colour_in_windows": ("колір біля обличчя входить до твоєї палітри",
                                "the colour near the face lies in her palette windows (K-PAL-09, K-PAL-14)"),
+    "face_colour_in_scheme": ("колір біля обличчя входить до обраної палітри дня",
+                               "the colour near the face belongs to the chosen palette for the day (K-PAL-09)"),
     "colours_in_her_pairings": ("кольори образу пасують одне одному в межах твоєї палітри",
                                 "the colours of the outfit follow the logic of her pairings (K-PAL-15)"),
     "print_dominant_hers": ("провідний колір візерунка пасує твоїй палітрі",

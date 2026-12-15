@@ -93,10 +93,17 @@ def _ядро(вхід):
     return виклик(д)
 
 
+def _стан_палітри(вхід):
+    from екран_палітри import опис_стану
+
+    д = _json.loads(вхід) if isinstance(вхід, str) else (вхід or {})
+    return _json.dumps(опис_стану(д), ensure_ascii=False)
+
+
 def _маршрут(ім):
     match ім:
         case "палітри":
-            from міст_основи import палітри
+            from екран_палітри import палітри
             return палітри
         case "приміряння":
             from приміряння import приміряння
@@ -131,9 +138,8 @@ def _маршрут(ім):
         case "помічниця":
             from міст_помічниця import помічниця
             return помічниця
-        case "вибір_палітри":
-            from вибір_палітри import вибір_палітри
-            return вибір_палітри
+        case "стан_палітри":
+            return _стан_палітри
         case "пошук_речі":
             from пошук_речі import пошук
             return пошук
