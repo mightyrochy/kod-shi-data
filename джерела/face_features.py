@@ -200,7 +200,8 @@ def ознаки(F, source=None):
                 риси[імʼя] = dict(поля, **риса)
     шк = риси.get("шкіра") or {}
     підтон = dict(шк, значення=шк.get("undertone"),
-                  джерело=дж if шк else "типове", довіра=R["undertone"] if шк else 0.0)
+                  джерело=("її слово" if кол and "skin_undertone" in (кол.get("слово") or ()) else дж)
+                  if шк else "типове", довіра=R["undertone"] if шк else 0.0)
     профіль = dict(F, **риси)
     к = _контраст(профіль, source)
     if кол and к.get("надійність_контрасту") and R["contrast"] > к["надійність_контрасту"]["надійність"]:

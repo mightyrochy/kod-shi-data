@@ -70,7 +70,7 @@ class ПерелікБезРангів(unittest.TestCase):
 
     def test_людина_без_вікон_і_без_нових_чисел(self):
         особа = self.перелік["особа"]
-        self.assertEqual(set(особа) - {"metal"}, {"eyes", "hair", "skin", "undertone", "axes"})
+        self.assertEqual(set(особа) - {"metal", "clarity"}, {"eyes", "hair", "skin", "undertone"})
         self.assertEqual(_ключі(особа) & {"window", "ladder", "fit", "rank", "weight", "contrast"}, set())
 
     def test_неповний_портрет_не_підставляє_шкіру_й_волосся(self):

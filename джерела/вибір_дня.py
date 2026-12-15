@@ -78,11 +78,26 @@ def _риса(F, назва):
     return дріт
 
 
-def особа(F, самозвіт=None):
-    """Її колорит кодами й числами: очі, волосся, шкіра, підтон, осі, метал. Нічого, чого корпус не дає правилом."""
-    from face_features import ознаки, підтон_палітри, походження_на_дріт
-    from palettes import осі
+def _спостереження(колорит, поле, вісь):
+    """Походження належить окремому полю. Уточнення однієї риси не підтверджує сусідні."""
+    from колорит_коду import ДОВІРА_ОСЕЙ
 
+    значення = колорит["поля"].get(поле)
+    if значення is None:
+        return None
+    її = поле in (колорит.get("слово") or ())
+    return {"value": значення, "source": "self_report" if її else "model_code",
+            "status": "self_report" if її else "estimate",
+            "confidence": 1.0 if її else ДОВІРА_ОСЕЙ[вісь]}
+
+
+def особа(F, самозвіт=None):
+    """Один портрет для вибору палітри, складання, примірки й опису. Тема 2, П1.
+
+    Зберігаємо глибину кожної риси окремо. Середнє за довільним набором доступних
+    рис не встановлює класу жінки або сили контрасту.
+    """
+    from face_features import колорит, ознаки, підтон_палітри, походження_на_дріт
     from внутрішня_мова import МЕТАЛ, ТЕМПЕРАТУРА
 
     вих = {к: _риса(F, назва) for к, назва in (("eyes", "очі"), ("hair", "волосся"), ("skin", "шкіра"))}
@@ -91,10 +106,15 @@ def особа(F, самозвіт=None):
     підтон = підтон_палітри(F, самозвіт=самозвіт)
     клас = ТЕМПЕРАТУРА.get(підтон.get("клас"), "not_asserted")
     вих["undertone"] = {"class": клас, **походження_на_дріт(підтон)}
-    ос = осі(F, самозвіт=самозвіт)
-    вих["axes"] = {"lightness": ос["коди"]["value"], "clarity": ос["коди"]["chroma"]}
-    if ос.get("обидва_полюси_L"):
-        вих["axes"]["both_lightness_ends"] = True
+    if коди := колорит(F):
+        if "skin_undertone" in коди["поля"] and not підтон["доступно"]:
+            # Слабку оцінку коду зору не перетворюємо на hex-вимір чи нейтральний підтон.
+            вих["undertone"]["source"] = "model_code"
+        for риса, ключ in (("eyes", "eye_depth"), ("skin", "skin_depth"), ("hair", "hair_depth")):
+            if запис := _спостереження(коди, ключ, "value"):
+                вих[риса]["depth"] = запис
+        if ясність := _спостереження(коди, "clarity", "chroma"):
+            вих["clarity"] = ясність
     названий_метал = МЕТАЛ.get((самозвіт or {}).get("метал"))
     if названий_метал:
         вих["metal"] = list(МЕТАЛИ_ПРИКРАС) if названий_метал == "gold_and_silver" else [названий_метал]
@@ -239,7 +259,7 @@ def _оголошення():
                               "artist's colour wheel; empty: no hue), lightness L* 0-100, chroma C*, source and "
                               "confidence. Withheld values are unknown. Estimates, including estimate_hex from vision, "
                               "carry their own source and confidence. The portrait also gives her undertone class, "
-                              "lightness and clarity axes, the yellow-blue direction of the iris when known, and suitable "
+                              "reported depth of each feature, clarity, iris direction when known and suitable "
                               "metals",
                     треба=True),
             ЗП.Поле("case", "her words, wishes, refusals, intent, jewellery and makeup for today, with their sources. "
@@ -270,9 +290,8 @@ def _оголошення():
             "eyes point towards warmer, deeper and more saturated colours. Treat these as directions, using only iris "
             "evidence she has. A tan changes surface colour and leaves her undertone unchanged. Use current hair "
             "colour after dye or greying. Achromatic grey can guide lightness and serve as a neutral.",
-            "If her contrast is known to be low, prefer a muted accent. When her contrast is high, consider "
-            "neutrals_plus_accent first. Leave unknown contrast open.",
-            "Use the known colour axes and the confidence attached to the features. Leave missing traits open and use "
+            "Consider the lightness of skin, hair and eyes together. Keep uncertain or incomplete contrast open. "
+            "Use each feature with its own source and confidence. Leave missing traits open and use "
             "each portrait estimate with its stated certainty. Keep the palette free of personal colour seasons.",
             "For jewellery, warm colouring suggests gold, cool colouring suggests silver, and neutral supports either. "
             "Follow her stated choice of metal when she gave one. Use the makeup stated for the day; on a large garment "
