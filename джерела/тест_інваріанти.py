@@ -2782,7 +2782,11 @@ vm.runInContext(fs.readFileSync('показ/розмова_ядра.js', 'utf8')
             self.assertEqual(профіль["зріст"], self._ТІЛА[0]["зріст"])
         оцінена = dict(річ, вердикт=вихід["вердикт"])
         порада = виклик("стилістка", dict(питання="Чи пасує вона мені?", речі=[оцінена], фото_речей=[річ["фото"]]))
-        self.assertIn("edge_not_judged_error_unknown", порада["промпт"])
+        # Вона не називала зони. Стилістка дістає вимір і клас, числового висновку про ширину немає.
+        предмет, = json.loads(порада["промпт"])["items"]
+        self.assertEqual((предмет["length"], предмет["garment_length_cm"]), ("midi", 60))
+        self.assertFalse({"hem_at_widest_point_of_goal_zone", "edge_not_judged_error_unknown",
+                          "item_longer_than_her_body"} & {з["code"] for з in предмет["verdict"]["statements"]})
         self.assertEqual(вихід["вердикт"]["рівень"], "невідомо")
         без_мірок = виклик("річ_з_фото", вхід)["вердикт"]["повідомлення"]["statements"]
         self.assertIn("figure_needs_measurements", {з["code"] for з in без_мірок})
@@ -2835,7 +2839,10 @@ vm.runInContext(fs.readFileSync('показ/розмова_ядра.js', 'utf8')
                 self.assertEqual(промпт["photos"], [{"photo": н, "items": [н]} for н in range(1, 6)])
                 self.assertEqual([к["id"] for к in промпт["items"]], list(range(1, 6)))
                 коди = промпт["task"]["statement_codes"]
-                self.assertIn("edge_not_judged_error_unknown", коди)
+                self.assertNotIn("edge_not_judged_error_unknown", коди)
+                self.assertEqual([к["record"]["length"] for к in промпт["items"]],
+                                 [довжина for _, _, довжина, _ in self._СПІДНИЦІ])
+                self.assertFalse(any(з["rule"] == "K-FIT-03" for к in промпт["items"] for з in к["findings"]))
                 self.assertEqual(промпт["answer_schema"]["items"][0].keys(), {"id", "text"})
                 self.assertEqual([з.args[0].ід for з in судити.call_args_list], іди)
                 self.assertTrue(all(з.kwargs["версія_ситуації"] == з.args[1].версія for з in судити.call_args_list))

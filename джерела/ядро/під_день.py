@@ -86,6 +86,7 @@ class День:
     звірка: object = field(default=None, compare=False, repr=False)
     # Доповнення та речі поза пулом судимо на цьому дні один раз.
     свідчення: dict = field(default_factory=dict, compare=False, repr=False)
+    окрема_річ: bool = False  # Під час покупки відомий край виробу, але ще немає способу носіння.
 
     @cached_property
     def вхід_схеми(self):

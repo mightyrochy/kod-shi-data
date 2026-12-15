@@ -554,11 +554,13 @@ def фото_речей():
                                    "«" + _ЗП.ПІДПИС_КАДРУ_EN % "<id>" + ":»", треба=True),
                 # «Оціни мій образ»: вона може показати поруч річ, яку думає вдягти НАТОМІСТЬ (`оцінка_образу._в_образі`)
                 _ЗП.Поле("outfit", "true: the photos show one outfit she has put together herself",
-                         вихід=("items[].in_outfit",),
+                         вихід=("items[].in_outfit", "items[].hem_visible"),
                          вихід_без=("items[].owner",),
                          як="\"in_outfit\" is true for items worn together in the outfit; false for an item shown as "
                             "an alternative to one of them; \"unknown\" when the photo does not show which of them she "
-                            "wears (two pairs side by side, nothing on her)"),
+                            "wears. For a worn garment, hem_visible is yes only if its actual lower edge is visible "
+                            "as worn on the stated photo, no if visibly covered or tucked away, unknown if cropped, unclear or not worn. "
+                            "The garment being visible does not establish that its hem is visible."),
                 # Р-1: на фото її речі стоять і чужі — знімок крамниці на моделі, вбрання, у якому
                 # сфотографовано її спідницю. Свідком «річ її» для коду є саме `owner` (`чи_її`), тож модель має право
                 # сказати «не знаю, чия»; без її слів «mine» не читається зовсім (`речі_з_відповіді_фото`).
@@ -601,6 +603,7 @@ def фото_речей():
                 "slot": "<code from codes.slot>",
                 "kind": "<code from codes.item_type: exact kind read from the item's shape, or null>",
                 "in_outfit": "<true | false | unknown>",
+                "hem_visible": "<yes | no | unknown>",
                 "owner": "<code from codes.owner>",
                 "frame": {"left": "<0–1000>", "top": "<0–1000>", "right": "<0–1000>", "bottom": "<0–1000>"},
             }]},
