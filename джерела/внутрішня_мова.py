@@ -2188,6 +2188,9 @@ def _опис_keep_by():
                                             "records make the families and the missing step certain. Repair: for "
                                             "an item named, items for the same place that surely remove it, each "
                                             "already tried in this outfit; taking one is your choice",
+    "material_role_conflict": "The observed shape retention and folds of this finished garment contradict "
+                              "the material_role you assigned. Revise the intended line. This concerns the intended "
+                              "effect only, not garment quality or fit on her body.",
     "outfit_shine_surfaces": "the items named are shine surfaces by their records — pronounced shine, mirror "
                              "(patent, polished metal, metallic) or sparkle (lurex, sequins); jewellery, shoes and "
                              "the bag count on equal terms with fabric (values: count — how many). This is a "
@@ -3639,7 +3642,7 @@ _ОПИСИ_КЛІТИНОК = {
                        "one trend item in a lasting base, not a seasonal uniform (K-CRA-08)"),
     "fabric_cut_formality": ("тканина й крій речі однаково ошатні",
                              "the fabric and the cut of one item do not pull to different formality levels "
-                             "(K-MAT-02, K-MAT-01)"),
+                             "(K-MAT-01)"),
     "scale_to_person": ("розміри візерунків, прикрас і фактур пасують твоїм рисам",
                         "the scale of prints, accessories and textures matches her own scale (K-SIL-06)"),
     "layer_hems_apart": ("подоли верхнього й нижнього шарів помітно розходяться",
