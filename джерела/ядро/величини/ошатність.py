@@ -171,7 +171,7 @@ def _зауваження_ошатності(о):
                 номер = е["stage"]
                 if 0 <= номер < len(о.час):
                     час = о.час[номер]
-                    if час in _КОЛИ and о.час.count(час) == 1:
+                    if час in _КОЛИ and all(індекс == номер or інша != час for індекс, інша in enumerate(о.час)):
                         е["part_of_day"] = час
         yield "outfit_dressiness_off_occasion", факти, іди
 

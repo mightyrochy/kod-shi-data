@@ -94,6 +94,12 @@ class ЕтапиРізноїНагоди(unittest.TestCase):
         слова = картка.слова_знахідки("outfit_dressiness_off_occasion", факти)
         self.assertIn("увечері", слова)
         self.assertNotIn("вранці", слова)
+        # Якщо обидві нагоди ввечері, сама пора не відрізняє одну від іншої.
+        from dataclasses import replace
+        одна_пора = replace(о, час=("evening", "evening"))
+        код, факти, _ = next(величина._зауваження_ошатності(одна_пора))
+        self.assertEqual([е["stage"] for е in факти["stages"]], [1])
+        self.assertNotIn("увечері", картка.слова_знахідки(код, факти))
 
     def test_запит_не_призначає_першу_нагоду_всім_етапам(self):
         с = _день_етапів()
