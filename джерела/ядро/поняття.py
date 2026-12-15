@@ -450,6 +450,28 @@ class Заява(_Поняття):
     правило: str = None
     джерело: str = "код"
 
+    @property
+    def дії(self):
+        """Приміряні до складу адреси. Текст умови сам по собі не дає дії."""
+        варіанти = self.значення.get("ремонт")
+        if self.значення.get("утримано") or not isinstance(варіанти, (list, tuple)):
+            return ()
+        return tuple(ряд for ряд in варіанти if isinstance(ряд, dict)
+                     and (ряд.get("item") in self.речі or ряд.get("action") == "add")
+                     and isinstance(ряд.get("options"), (list, tuple)) and ряд["options"])
+
+    @property
+    def поради(self):
+        """Коди умов, передані самим правилом. Для складання й оцінки однакові."""
+        if self.значення.get("утримано"):
+            return ()
+        return tuple(self.значення.get("ремонт_заяви") or ())
+
+    @property
+    def потребує_ремонту(self):
+        """Зміна можлива за перевіреною дією або потрібна через порушену межу."""
+        return not self.значення.get("утримано") and (self.значення.get("регістр") == "гейт" or bool(self.дії))
+
 
 @dataclass(frozen=True)
 class Вирок(_Поняття):
