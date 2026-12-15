@@ -6,7 +6,6 @@
 """
 from dataclasses import dataclass
 
-from реєстр_намір import намір
 from slots import ЗНІМНІ_СЛОТИ_КОЛЬОРУ
 from .величини.акцент import нейтраль
 from . import поверхні
@@ -27,11 +26,12 @@ class Виразність:
 
     def достатньо(self, задум):
         """Лише доведена нижня межа. Сміливий задум потребує також рішення силуету або зміни регістру."""
-        from реєстр_намір import канон_намір, INTENT
+        from .намір import код
 
-        if not задум or канон_намір(задум) not in INTENT or канон_намір(задум) == "fashion_forward":
+        # XII.3: свідчення відомого джерела, без бала за кількість.
+        if код(задум) in (None, "fashion_forward"):
             return None
-        return True if len(self.джерела) >= намір(задум)["підлога"] else None
+        return True if self.джерела else None
 
 
 def прочитати(речі, вдягнено, поза_каталогом, *, вигляд=None):
