@@ -1198,17 +1198,7 @@ class ДоговірН2(TestCase):
         збій = запит.запит("ремонт", self.пул, self.день, {}, образи=(о,), вироки=вироки)
         self.assertEqual((збій.вид, збій.поле), ("схема", "verdict"))
 
-    def test_ч4_профіль_і_відсів_до_черги(self):
-        профіль = знання.профіль_суду({"мірки": {"зріст": 168, "обхвати": {
-            "плечі": 95, "груди": 91, "талія": 72, "стегна": 98}}})
-        день = Ситуація(1, {"намір": (Факт("conventional", "форма"),)})
-        з = запит.запит("складання", self.пул, день, профіль)
-        дріт = json.loads(з.модель["messages"][0]["content"])
-        тіло = дріт["person"]["body"]
-        self.assertEqual(тіло["height_cm"], 168)
-        вузол = next(р for р in тіло["statements"] if р["code"] == "body_knot")
-        for код in {"body_knot", *вузол["values"]["shared"], *вузол["values"]["own"]}:
-            self.assertTrue(дріт["task"]["statement_codes"][код])
+    def test_ч4_відсів_до_черги(self):
         звіт = []
         обмін = руки._обмін("ремонт", self.пул, self.день, {}, {"вікно": 1_000}, звіт,
                             образи=(self.образ,), вироки=self.вироки)
@@ -1544,19 +1534,81 @@ class ДоговірН2(TestCase):
         for вид in ("складання", "ремонт", "вибір", "опис"):
             self.assertEqual(self._дріт(вид)["answer_schema"], розбір.схема(вид))
 
-    def test_силует_має_поле_відповіді_в_кожному_запиті(self):
-        """Правило із запису #5239 адресує пояснення до справжнього поля кожної схеми."""
-        for вид, очікуване in (("складання", "caption"), ("ремонт", "caption"), ("вибір", "why"), ("опис", "text")):
-            with self.subTest(вид=вид), patch.object(запит.силует, "ознаки", return_value={"cut": True}):
-                дріт = self._дріт(вид)
-                правило, = [р for р in дріт["task"]["rules"] if "explain the silhouette in" in р]
-                поля = дріт["answer_schema"]["properties"]
-                адреса = очікуване
-                if вид in ("складання", "ремонт"):
-                    поля = поля["outfits"]["items"]["properties"]
-                    адреса = "each outfit's caption"
-                self.assertIn(f"explain the silhouette in {адреса}.", правило)
-                self.assertIn(очікуване, поля)
+    def test_силует_читає_лише_надані_мірки_й_мету(self):
+        """#6231, Посадка, пп. 7–8. Часткові мірки йдуть стилістці за класів і без них, а в описі є тільки мета."""
+        мірки = {"зріст": "168.25", "обхвати": {"талія": "72.4", "високе_стегно": 89, "литка": 36,
+                                             "груди": None},
+                 "рівні": {"талія": 105}, "аксесуарні": {"запʼястя": 16}}
+        каталог = _складений_каталог()
+        заборони = ("body_knot", "cuts_best_on_her", '"shape"', '"whr"', '"top_vs_bottom"')
+        for класи in (False, True):
+            сукня = каталог[0]
+            if класи:
+                сукня = dict(сукня, мітки_речі={**_ЗАПИС_СУКНІ, "код": {"kind": "dress", "silhouette": "fitted"}})
+            кандидати = пул.зібрати(self.день, 1, 37, [сукня, *каталог[1:]])
+            образ, = розбір.прочитати(_збір(кандидати, "dress", "boots"), "складання", кандидати)
+            for джерело in (None, "вивела", "її_слова"):
+                сказала = {"намір": (Факт("conventional", "форма"),)}
+                if джерело:
+                    сказала.update(мета=Факт("conceal", джерело, "хочу відвести погляд від талії"),
+                                   мета_зони=Факт(("waist",), джерело, ("талії",)))
+                день = replace(self.день, сказала={**self.день.сказала, **сказала})
+                for вид, адреса in (("складання", "each outfit's caption"), ("ремонт", "each outfit's caption"),
+                                   ("вибір", "why"), ("опис", "text")):
+                    with self.subTest(класи=класи, джерело=джерело, вид=вид):
+                        з = запит.запит(вид, кандидати, день, {"мірки": мірки}, образи=(образ,),
+                                       вироки={образ.ід: self.вирок})
+                        сире = з.модель["messages"][0]["content"]
+                        дріт = json.loads(сире)
+                        if вид == "опис":
+                            for ключ in ("height_cm", "girths_cm", "168.25", "72.4"):
+                                self.assertNotIn(ключ, сире)
+                        else:
+                            self.assertEqual(дріт["person"]["body"], {
+                                "height_cm": 168.25, "girths_cm": {"waist": 72.4, "high_hip": 89, "calf": 36}})
+                        for ключ in заборони:
+                            self.assertNotIn(ключ, сире)
+                        правила = " ".join(дріт["task"]["rules"])
+                        self.assertIn("describe the effect of the clothes neutrally", правила)
+                        self.assertEqual(bool(дріт.get("silhouette", {}).get("knowledge")), класи)
+                        ціль = дріт.get("silhouette", {}).get("goal_from_her_words", {})
+                        self.assertEqual(bool(ціль), джерело == "її_слова")
+                        if ціль:
+                            self.assertEqual(ціль["goal"]["quote"], сказала["мета"].уривок)
+                        if класи:
+                            self.assertIn(f"explain the silhouette in {адреса}.", правила)
+
+    def test_повні_мірки_не_перетворюються_на_тип_фігури(self):
+        мірки = {"зріст": 168, "обхвати": {"плечі": 95, "груди": 91, "талія": 72, "стегна": 98},
+                 "профіль": {"ярлик": "H/X межа", "whr": 0.73}}
+        день = Ситуація(1, {"намір": (Факт("conventional", "форма"),)})
+        з = запит.запит("складання", self.пул, день, мірки)
+        сире = з.модель["messages"][0]["content"]
+        тіло = json.loads(сире)["person"]["body"]
+        self.assertEqual(тіло, {"height_cm": 168, "girths_cm": {"shoulders": 95, "bust": 91, "waist": 72, "hips": 98}})
+        for ключ in ("HX", "H/X", "body_knot", "cuts_best_on_her"):
+            self.assertNotIn(ключ, сире)
+
+    def test_опис_довжини_несе_мірку_виробу_без_рівня_тіла(self):
+        факти = {"reference": "shoulder_line", "garment_min_cm": 151.4, "garment_max_cm": 152.4,
+                 "body_min_cm": 136.13, "body_max_cm": 143.13, "min_excess_cm": 8.27, "max_excess_cm": 9.27}
+        заява = Заява(ід="f-fit-1", код="item_longer_than_her_body", правило="K-FIT-03",
+                      речі=(self.адреси["dress"],), значення={"факти": факти, "регістр": "заувага", "ремонт": []})
+        вирок = replace(self.вирок, заяви=(заява,))
+        з = запит.запит("опис", self.пул, self.день, {}, образи=(self.образ,), вироки={вирок.образ: вирок})
+        висновок, = json.loads(з.модель["messages"][0]["content"])["verdict"][0]["findings"]
+        self.assertEqual(висновок["values"], {"reference": "shoulder_line",
+                                             "garment_min_cm": 151.4, "garment_max_cm": 152.4})
+
+    def test_відбір_отримує_ту_саму_проєкцію_обхватів_без_зросту(self):
+        профіль = {"обхвати": {"стегна": 96}, "висоти": {"щиколотка": 10}}
+        номери = tuple(self.адреси.values())
+        для_відбору = (запит.запит_оцінки(self.пул, self.день, профіль, номери, раунд=1, порція=1),
+                       запит.запит_турніру(self.пул, self.день, профіль, {"all": номери}, раунд=1, порція=1))
+        for з in для_відбору:
+            with self.subTest(вид=з.вид):
+                дріт = json.loads(з.модель["messages"][0]["content"])
+                self.assertEqual(дріт["person"]["body"], {"girths_cm": {"hips": 96}})
 
     def test_зайве_поле_обгортки_йде_в_журнал_а_склад_приймається(self):
         """Корінь Е2-межі, п.3: ключ обгортки поза схемою читач не читає — він нічого не відкидає й іде в журнал."""
