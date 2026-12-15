@@ -41,8 +41,8 @@ from ядро.відтінки import ВІДТІНКИ
     "why_weather": "fits the weather, season and light of the day",
     "why_her_words": "follows what she asked for",
 }
-ГАМИ = {"muted": "приглушені", "medium": "середні", "vivid": "насичені"}
-_ГАМА_КОД = {v: k for k, v in ГАМИ.items()}
+ГАМИ = кс.ГАМИ
+_ГАМА_КОД = кс.КОД_ГАМИ
 _МЕТАЛИ = {"warm": ("gold",), "cool": ("silver",), "neutral": ("gold", "silver")}
 МЕТАЛИ_ПРИКРАС = ("gold", "silver")
 _НА_ДРОТІ = {"нейтрали+акцент": "neutrals_plus_accent", "тональна": "tonal", "аналогова": "analogous",

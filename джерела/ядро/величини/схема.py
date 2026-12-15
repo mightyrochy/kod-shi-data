@@ -14,6 +14,11 @@ class Схема:
     великі: bool = field(default=False, compare=False)
     кольори: dict | None = field(default=None, compare=False)
     автор: str | None = field(default=None, compare=False)
+    автор_гами: str | None = field(default=None, compare=False)
+
+    @property
+    def її_гама(self):
+        return self.автор_гами in ("her", "conversation")
 
     @property
     def її_вибір(self):
@@ -43,11 +48,13 @@ def вхід_схеми(ситуація):
     if not схема:
         return ВхідСхеми(брак="палітра.схема" if getattr(факт, "джерело", None) else None)
     код = код_або_невідомо("palette_scheme", схема)
-    вибір = ((план.get("вибір_схеми") or {}).get("обрала") or {}).get("scheme")
+    автори = (план.get("вибір_схеми") or {}).get("обрала") or {}
+    вибір = автори.get("scheme")
     хто = автор(вибір) if вибір is not None else None
     if хто is None and код != "unknown" and getattr(факт, "значення", None) == код:
         хто = "conversation" if факт.джерело == "її_слова" else "her"
-    return ВхідСхеми(Схема(код, місця_акценту(план), схема in ВЕЛИКІ_СХЕМИ, план.get("кольори"), хто))
+    return ВхідСхеми(Схема(код, місця_акценту(план), схема in ВЕЛИКІ_СХЕМИ, план.get("кольори"), хто,
+                          автор(автори.get("saturation"))))
 
 
 def місця_акценту(план):
