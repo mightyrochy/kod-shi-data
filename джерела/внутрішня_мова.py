@@ -2193,19 +2193,11 @@ def _опис_keep_by():
     "material_role_conflict": "The observed shape retention and folds of this finished garment contradict "
                               "the material_role you assigned. Revise the intended line. This concerns the intended "
                               "effect only, not garment quality or fit on her body.",
-    "outfit_shine_surfaces": "the items named are shine surfaces by their records — pronounced shine, mirror "
-                             "(patent, polished metal, metallic) or sparkle (lurex, sequins); jewellery, shoes and "
-                             "the bag count on equal terms with fabric (values: count — how many). This is a "
-                             "number for your judgement, not a fault: the shine budget of one or two surfaces is "
-                             "a rule of thumb without a source, so the code sets no limit. Said from two surfaces "
-                             "on; no repair",
-    "outfit_lustre_backgrounds_several": "the items named have a soft lustre by their records (soft diffused "
-                                         "highlight: silk crepe, washed sateen); soft lustre is a background that "
-                                         "does not spend the shine budget, but there may only be one such "
-                                         "background per outfit (values: count — how many). Said only when the "
-                                         "records of two or more items name soft lustre for certain. Repair: for "
-                                         "an item named, items for the same place that surely remove it, each "
-                                         "already tried in this outfit; taking one is your choice",
+    "outfit_shine_surfaces": "count is the number of confirmed visible surfaces with pronounced, mirror or "
+                             "sparkling shine. This describes visual focus only. No limit or repair applies.",
+    "outfit_lustre_backgrounds_several": "count is the number of visible surfaces with confirmed soft lustre. "
+                                         "Several soft backgrounds compete. Consider a single such background. "
+                                         "Alternatives have been tried in this outfit.",
     "outfit_no_third_piece": "fewer than three pieces of this outfit are surely in view — a top and a bottom count "
                              "one each, a dress two, and a third piece is an outer layer, belt, scarf or jewellery; "
                              "besides the large items the outfit has only shoes; an item under the outer layer is "
@@ -3624,8 +3616,9 @@ _ОПИСИ_КЛІТИНОК = {
     "formality_spread": ("рівень ошатності речей узгоджений",
                          "the formality of the items spreads over at most 2 steps, or a high-low mix is declared "
                          "(K-KOH-02, K-SHO-03)"),
-    "shine_budget": ("блискучі поверхні врівноважені в образі",
-                     "at most 1–2 shiny surfaces (K-MAT-04, K-MAT-04-L, K-MAT-04-A)"),
+    "shine_budget": ("як помітний блиск і м’який полиск працюють у видимій частині образу",
+                     "Visible shine draws attention. Soft lustre can form one background across clothing and "
+                     "accessories (K-MAT-04, formerly also indexed as K-MAT-04-L and K-MAT-04-A)."),
     "print_budget": ("візерунки поєднуються за мотивом і масштабом",
                      "prints share a common thread and differ in scale (K-COL-10, R-PRN-03, R-PRN-02)"),
     "layering_depth": ("чітко видно перехід від одного шару до іншого",
