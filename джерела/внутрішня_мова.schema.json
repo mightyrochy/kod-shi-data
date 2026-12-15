@@ -8585,8 +8585,40 @@
           "description": "check the pair against the hemline: under a midi the shoes that work are the ones that continue the line of the leg — a tone matched to the leg, a lift, a narrow shaft"
          },
          {
+          "const": "print_quiet_background",
+          "description": "You used this fine or low-contrast pattern as background."
+         },
+         {
+          "const": "print_no_lead",
+          "description": "Only supporting roles were assigned. Consider which print should lead."
+         },
+         {
           "const": "print_shapes_echo_keep",
-          "description": "motifs of different families echo each other in shape, and the mix holds on that: keep it (values: shape — curved or angular, prints — pattern codes)"
+          "description": "Visible prints echo curved or angular forms. This describes shape only."
+         },
+         {
+          "const": "print_colour_echo",
+          "description": "Visible all-over prints share the listed shade codes."
+         },
+         {
+          "const": "print_different_scale",
+          "description": "Visible prints differ in scale. Values follow item order."
+         },
+         {
+          "const": "print_family_separated",
+          "description": "Related prints differ in scale and also in texture, value or chroma."
+         },
+         {
+          "const": "print_family_close",
+          "description": "Measurements of the same kind show close scales in related prints. A soft caution."
+         },
+         {
+          "const": "print_same_size",
+          "description": "Matching measurements show equal scales. Consider varying the scale."
+         },
+         {
+          "const": "print_several_leads",
+          "description": "You assigned the lead to several prints. Consider which should lead."
          },
          {
           "const": "print_mix_no_shared_colour",
