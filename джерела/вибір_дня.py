@@ -158,16 +158,20 @@ def основи(гама=None):
 
 def _її(вхід):
     """Що обрала вона: схема, основа (hex), гама, сім'я акценту, місце акценту; решта — стилістці."""
+    from ядро.палітра_дня import акцент_вибору, обраний_hex, основа_вибору
+
     вк = dict(вхід.get("вибір_кольору") or {})
     схема = str(вхід.get("схема") or "").strip() or None
-    основа = вк.get("база_hex") if not (вк.get("типова_основа") or вк.get("база_за_замовчуванням")) else None
+    основа = обраний_hex(вк)
+    барва = основа_вибору(вк) if основа not in _НЕМА else None
+    акцент = акцент_вибору(вк, барва) if схема in _НЕМА or схема == кс.СХЕМА_АКЦЕНТ else ()
     гама = вк.get("насиченість")
     сім_я = вхід.get("сім_я_акценту")
     місце = вхід.get("місце_акценту")
     return {"схема": None if схема in _НЕМА else схема, "база_hex": None if основа in _НЕМА else основа,
             "база_назва": вк.get("база_назва"), "гама": None if гама in _НЕМА else гама,
             "сім_я_акценту": сім_я if сім_я in кс.СІМ_Ї else None, "місце_акценту": None if місце in _НЕМА else місце,
-            "вк": вк, "автори": dict(вк.get("обрала") or {})}
+            "барва": барва, "акцент_чипа": акцент, "вк": вк, "автори": dict(вк.get("обрала") or {})}
 
 
 def _що_лишила(її):
@@ -184,15 +188,17 @@ def _що_лишила(її):
 
 def треба_обрати(вхід):
     """Чи лишила жінка вибір схеми, основи, гами або сім'ї єдиного акценту."""
-    її = _її(вхід)
-    return bool(_що_лишила(її) or (її["схема"] == кс.СХЕМА_АКЦЕНТ and not її["сім_я_акценту"]))
+    return _потрібен_вибір(_її(вхід))
+
+
+def _потрібен_вибір(її):
+    return bool(_що_лишила(її) or (її["схема"] == кс.СХЕМА_АКЦЕНТ
+                                  and not (її["акцент_чипа"] or її["сім_я_акценту"])))
 
 
 def _основа_її_дротом(її):
     """Для обраного блоку зберігає сім’ї та координати словника. Довільний колір вимірює за hex."""
-    from ядро.палітра_дня import основа_вибору
-
-    блок = основа_вибору(її["вк"])["блок"]
+    блок = її["барва"]["блок"]
     lab = ВІДТІНКИ[блок]["lab"] if блок else hx(її["база_hex"])
     сім_ї = sorted(кс.тони_блоку(блок)) if блок else list(_сім_ї_lab(lab))
     return {"colour": її["база_назва"] or її["база_hex"], "families": сім_ї,
@@ -217,10 +223,16 @@ def _fixed(її):
     if її["схема"] and її["схема"] in _НА_ДРОТІ:
         фіксоване["scheme"] = _НА_ДРОТІ[її["схема"]]
     if її["база_hex"]:
-        фіксоване["base"] = _основа_її_дротом(її)
+        колір = _основа_її_дротом(її)
+        if not її["акцент_чипа"]:
+            фіксоване["base"] = колір
+        elif її["схема"] == кс.СХЕМА_АКЦЕНТ:
+            фіксоване["accent_colour"] = колір
+        else:
+            фіксоване["colour"] = dict(колір, role_in_neutrals_plus_accent="accent")
     if її["гама"]:
         фіксоване["saturation"] = _ГАМА_КОД.get(її["гама"], її["гама"])
-    if її["сім_я_акценту"]:
+    if її["сім_я_акценту"] and not її["акцент_чипа"]:
         фіксоване["accent"] = її["сім_я_акценту"]
     if її["місце_акценту"]:
         фіксоване["accent_place"] = її["місце_акценту"]
@@ -273,7 +285,7 @@ def _оголошення():
                              "of the corpus (black, white, greys, navy, camel, beige, brown, cream, olive, khaki)",
                     треба=True),
             ЗП.Поле("accent_families", "hue families for the accent of neutrals_plus_accent"),
-            ЗП.Поле("fixed", "her choices of scheme, base, saturation, accent family or accent place; sources",
+            ЗП.Поле("fixed", "her choices of scheme, colour, saturation, accent family or accent place and their sources",
                     "keep; build around them",
                     без="No fixed constraints."),
             ЗП.Поле("reason_codes", "the only codes you may give as reasons, with their meaning", треба=True),
@@ -282,6 +294,9 @@ def _оголошення():
             "Choose only fields she left to you. Use one scheme from schemes, one base from bases, a saturation band, "
             "and a family from accent_families for neutrals_plus_accent. Give an accent place if you can decide it. "
             "Omit a field or use null when you leave it undecided. Keep every choice in fixed.",
+            "Keep fixed.accent_colour as the single accent. For fixed.colour use its stated role in "
+            "neutrals_plus_accent and use it as the base in any other scheme. The families of one fixed accent "
+            "describe the same colour. Leave its family unchanged and keep the supporting colours neutral.",
             "Weigh her colouring along with the occasion, intent, weather, light and what she told you. Treat not_said "
             "as an invitation to decide from the rest of her day. Give why_her_words only for an actual request she made.",
             "Use the scheme order as guidance. Eyes can echo in an accent, hair in a neutral, and skin in her white. "
@@ -324,8 +339,9 @@ def дані_промпта(пер):
         import statements as СТ
 
         автори = dict(її["автори"])
-        if "base" in фіксоване:
-            автори["base"] = автор_палітри(її["вк"], "base") or СТ.НЕВІДОМО
+        for ключ in ("base", "colour", "accent_colour"):
+            if ключ in фіксоване:
+                автори[ключ] = автор_палітри(її["вк"], "base") or СТ.НЕВІДОМО
         фіксоване["sources"] = {к: походження_автора(автори.get(к, СТ.НЕВІДОМО)) for к in фіксоване}
     день = пер["день"] or None
     return dict(person=пер["особа"], case=пер["випадок"] or None, **({"day": день} if день else {}),
@@ -433,9 +449,13 @@ def прийняти(вхід, відповідь=None, без_моделі=None
 
     її = _її(вхід)
     лишила = _що_лишила(її)
-    if not треба_обрати(вхід):
+    if not _потрібен_вибір(її):
         вона = {ч: ХТО_ВОНА for ч in ЧАСТИНИ}
-        return {"вибір": _вибір(її, її["схема"], None, її["сім_я_акценту"], її["гама"], вона, {}, її["місце_акценту"]),
+        сім_я = її["сім_я_акценту"]
+        if акцент := її["акцент_чипа"]:
+            вона["accent"] = ХТО_ВОНА
+            сім_я = акцент[0] if len(акцент) == 1 else None
+        return {"вибір": _вибір(її, її["схема"], None, сім_я, її["гама"], вона, {}, її["місце_акценту"]),
                 "лишила": [], "знахідки": [],
                 "відхилено": [], "без_моделі": None, "повідомлення": None}
     пер = перелік(вхід)
@@ -485,7 +505,12 @@ def прийняти(вхід, відповідь=None, без_моделі=None
 
     # СІМ'Я АКЦЕНТУ (лише «нейтралі + акцент»)
     сім_я = її["сім_я_акценту"]
-    if схема == кс.СХЕМА_АКЦЕНТ and not сім_я and об.get("accent"):
+    if схема == кс.СХЕМА_АКЦЕНТ and (акцент := її["акцент_чипа"]):
+        сім_я = акцент[0] if len(акцент) == 1 else None
+        обрала["accent"] = ХТО_ВОНА
+        if об.get("accent") and об["accent"] not in акцент:
+            відхилено.append("accent_conflicts_with_choice:%s · taken=her" % об["accent"])
+    elif схема == кс.СХЕМА_АКЦЕНТ and not сім_я and об.get("accent"):
         код = str(об.get("accent") or "").strip()
         if код in кс.СІМ_Ї:
             сім_я = код
@@ -531,6 +556,7 @@ def _вибір(її, схема, основа, сім_я, гама, обрал�
     """Вкладає прочитані частини у вибір, який читають план і показ."""
     вк = dict(її["вк"])
     if основа is not None:
+        вк.pop("база_з_речі", None)
         вк.pop("типова_основа", None)
         вк.pop("база_за_замовчуванням", None)
         вк.update(база=основа["id"], база_hex=ВІДТІНКИ[основа["id"]]["hex"], база_назва=ВІДТІНКИ[основа["id"]]["uk"],

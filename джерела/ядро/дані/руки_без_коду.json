@@ -33,7 +33,7 @@
    "answer": "OUTFIT_TEXT",
    "input": [
     "\"case\" — her case: the occasion, where and when, the weather, the dress code, her wishes and refusals — as codes, her own words as quotes; do not take an item that goes against her refusals or her words",
-    "\"main_color\" — the main color: chosen_by her, conversation (she asked for it in the chat), code (default), her_item_photo (model's reading of an item photo) or unknown (who chose it is not recorded); source carries its kind; build the outfit around it"
+    "\"main_color\" — her colour choice from the form or conversation. With role accent it is the single accent among neutrals. Otherwise it is the base colour; respect the chosen colour in its stated role"
    ]
   },
   "case+person": {
@@ -88,7 +88,7 @@
    "input": [
     "\"case\" — her case: the occasion, where and when, the weather, the dress code, her wishes and refusals — as codes, her own words as quotes; do not take an item that goes against her refusals or her words",
     "\"person\" — facts about her from her photo and measurements, without conclusions: colors in hex (one per measurement), sizes in cm",
-    "\"main_color\" — the main color: chosen_by her, conversation (she asked for it in the chat), code (default), her_item_photo (model's reading of an item photo) or unknown (who chose it is not recorded); source carries its kind; build the outfit around it"
+    "\"main_color\" — her colour choice from the form or conversation. With role accent it is the single accent among neutrals. Otherwise it is the base colour; respect the chosen colour in its stated role"
    ]
   },
   "case+main_color+her_items": {
@@ -106,7 +106,7 @@
    "answer": "OUTFIT_TEXT",
    "input": [
     "\"case\" — her case: the occasion, where and when, the weather, the dress code, her wishes and refusals — as codes, her own words as quotes; do not take an item that goes against her refusals or her words",
-    "\"main_color\" — the main color: chosen_by her, conversation (she asked for it in the chat), code (default), her_item_photo (model's reading of an item photo) or unknown (who chose it is not recorded); source carries its kind; build the outfit around it",
+    "\"main_color\" — her colour choice from the form or conversation. With role accent it is the single accent among neutrals. Otherwise it is the base colour; respect the chosen colour in its stated role",
     "\"her_items\" — her own items; \"photo\": true — also on the attached photos; they stay in the outfit as they are: build the rest around them, add nothing that takes the place of one of them, give each its own line with its \"color_hex\" or, when it has none, with no hex"
    ]
   },
@@ -145,7 +145,7 @@
    "input": [
     "\"case\" — her case: the occasion, where and when, the weather, the dress code, her wishes and refusals — as codes, her own words as quotes; do not take an item that goes against her refusals or her words",
     "\"person\" — facts about her from her photo and measurements, without conclusions: colors in hex (one per measurement), sizes in cm",
-    "\"main_color\" — the main color: chosen_by her, conversation (she asked for it in the chat), code (default), her_item_photo (model's reading of an item photo) or unknown (who chose it is not recorded); source carries its kind; build the outfit around it",
+    "\"main_color\" — her colour choice from the form or conversation. With role accent it is the single accent among neutrals. Otherwise it is the base colour; respect the chosen colour in its stated role",
     "\"her_items\" — her own items; \"photo\": true — also on the attached photos; they stay in the outfit as they are: build the rest around them, add nothing that takes the place of one of them, give each its own line with its \"color_hex\" or, when it has none, with no hex"
    ]
   }
@@ -370,7 +370,7 @@
      false
     ]
    ],
-   "рядок": "\"main_color\" — the main color: chosen_by her, conversation (she asked for it in the chat), code (default), her_item_photo (model's reading of an item photo) or unknown (who chose it is not recorded); source carries its kind; build the outfit around it",
+   "рядок": "\"main_color\" — her colour choice from the form or conversation. With role accent it is the single accent among neutrals. Otherwise it is the base colour; respect the chosen colour in its stated role",
    "без": null
   },
   {

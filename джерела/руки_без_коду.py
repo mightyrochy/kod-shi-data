@@ -127,10 +127,9 @@ from опис_її_речей import (
                                   "(standing out), fashion_forward (a bold fashion look, at least two sources of "
                                   "interest), editorial (an editorial construction, at least one source of "
                                   "interest); count limits do not apply to fashion_forward or editorial"),
-        _ЗП.Поле("main_color", "the main color: chosen_by her, conversation (she asked for it in the chat), "
-                               "code (default), her_item_photo (model's reading of an item photo) or unknown (who chose "
-                               "it is not recorded); source carries its kind",
-                 як="build the outfit around it"),
+        _ЗП.Поле("main_color", "her colour choice from the form or conversation. With role accent it is the "
+                               "single accent among neutrals. Otherwise it is the base colour",
+                 як="respect the chosen colour in its stated role"),
         _ЗП.Поле("her_items", "her own items; \"photo\": true — also on the attached photos",
                  як="they stay in the outfit as they are: build the rest around them, add nothing that "
                     "takes the place of one of them, give each its own line with its \"color_hex\" "
