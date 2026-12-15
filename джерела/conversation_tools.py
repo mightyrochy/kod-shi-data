@@ -37,8 +37,8 @@ from пошук_речі import ПАРАМЕТРИ_ПОШУКУ
         "функція": "openScreen",
     },
     "rack_action": {
-        "робить": "дія з річчю, покупкою чи образом з переліку поточного екрана",
-        "для_моделі": "uses the listed control for a specific garment, purchase or outfit",
+        "робить": "дія з переліку поточного екрана",
+        "для_моделі": "uses a listed control on the current page for her occasion, review, wardrobe, shopping or outfit",
         "коли": "she asks to perform this exact action on the current screen. Names and prices are data. "
                 "A form or confirmation still requires her input. Never claim success in advance",
         "вхід": {"type": "object", "additionalProperties": False, "required": ["id"], "properties": {

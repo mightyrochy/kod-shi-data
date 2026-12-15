@@ -359,21 +359,27 @@
   const handlers={talk:()=>goTalk(),speak:()=>editWords(true),write:()=>editWords(),face:goFace,cases:()=>route('сценарії'),assess:()=>route('оцінка'),library:()=>pair.dailyShelf(),profile:()=>route('профіль'),access,'edit-note':editNote,'save-note':saveNote,hand:k=>{M.set(k);close();},'close-sheet':close,occasion:chooseOccasion,
     'context-question':()=>{if(contextWords)startWords(contextWords);},'my-colors':personalColors, collapse:()=>{setDrawer(false);node('pair-handle').focus({preventScroll:true});},
     'ask-review':()=>{setDrawer(false);node('оц-питання').focus();},
-    'body-photo':()=>pair.handlers['pair-photo'](),'take-photo':()=>startWords('Збери образ під мою річ.',true)};
-  const pair=window.createMirrorPair({node,ik,escape,button,money,tone,dialog,close,route,showExtra,closeExtras,
+    themes:showThemes,'body-photo':()=>pair.handlers['pair-photo'](),'take-photo':()=>startWords('Збери образ під мою річ.',true)};
+  const pair=window.createMirrorPair({chooseOccasion,startWords,node,ik,escape,button,money,tone,dialog,close,route,showExtra,closeExtras,
     available,currentExtra:()=>extra,hasCase,heading:setHeading,refresh:schedule,closeDrawer:()=>setDrawer(false),openDrawer:focus=>setDrawer(true,focus)});
   for(const [k,v] of Object.entries({...handlers,...pair.handlers}))actions.set(k,v);
   function screens(){
     if(!available()||режимЕкрана()==='очікування'&&зрізЗбиранняП().зайнято)return [];
-    return pair.screens().filter(s=>actions.has(s.ід));
+    const menu=pair.screens(),found=window.Rack?.found();
+    if(found)menu.push(found);
+    return menu.filter(s=>actions.has(s.ід));
   }
   async function openScreen(id){
     const screen=screens().find(s=>s.ід===id);
     if(!screen)return null;
-    if(!screen.тут)await actions.get(id)();
+    if(!screen.тут||id==='write'){
+      close();закритиАркуш();
+      if(id!=='write')setDrawer(false);
+      await actions.get(id)();
+    }
     const reached=screens().find(s=>s.ід===id&&s.тут);
     if(!reached)return null;
-    setDrawer(false);
+    if(id!=='write')setDrawer(false);
     return reached.назва;
   }
   window.MirrorRoom={screens,openScreen,pair,ik,escape,modelReady,button,money,tone,dialog,close,route,showExtra,startWords,say,currentExtra:()=>extra,activeProfile,available,register:(k,fn)=>actions.set(k,fn),refresh:schedule};
