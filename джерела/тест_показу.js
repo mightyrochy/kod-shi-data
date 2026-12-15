@@ -364,7 +364,7 @@ async function звіритиСукнюЗКрамниці(){
     const питання = "Що скажеш про цю сукню? Чи буде вона мені личити?";
     const висновок = "Зелений колір сукні Amora тобі пасує. Крій підкреслить талію.";
     const ходи = [], запити = [], описи = [], суди = [];
-    let хід, каталог = [];
+    let хід, каталог = [], alternative;
     w.__містСукні = async (ім, дані) => {
       if (ім === "покупка" && дані.дія === "оцінити"){ суди.push(дані); дані = {...дані, каталог}; }
       return ядро.виклик(JSON.stringify(дані), ім);
@@ -384,7 +384,7 @@ async function звіритиСукнюЗКрамниці(){
       запити.push({тіло: JSON.parse(п), кадри: ф.map(к => к.ід)});
       const items = (запити.at(-1).тіло.items || []).map(р => ({
         id: р.id, text: р.id === 1 ? "Перевір довжину подолу." : "Перевір рукав."}));
-      return [{type: "text", text: JSON.stringify({answer: висновок, items: items.reverse()})}];
+      return [{type: "text", text: JSON.stringify({answer: висновок, items: items.reverse(), alternative})}];
     };
     w.eval(`КОЛІР = ${JSON.stringify(профіль.колір)};
       міркиПрофіляП = () => (${JSON.stringify(профіль.мірки)});
@@ -490,9 +490,46 @@ async function звіритиСукнюЗКрамниці(){
     тест("Власна річ зі старої версії надходить за описом, відсутня не підміняється товаром",
       імпорт?.[0]?.джерело==="гардероб"&&імпорт[0].опис.includes("зелена")&&імпорт[1]===null,імпорт);
     кнопка("rack-advice").click();
+    const поле = d.getElementById("чат-поле"), старе = поле.value;
+    let вибрано;
+    const натиснути = w.HTMLInputElement.prototype.click;
+    w.HTMLInputElement.prototype.click = function(){ if (this.type === "file") вибрано = this; };
     кнопка("rack-photo-buy").click();
-    тест("Порівняння фото готує одне питання без надсилання й старого вибору",
-      d.getElementById("чат-поле").value.startsWith("Яку з цих двох речей")&&!w.MirrorRoom.takeChoice(d.getElementById("чат-поле").value));
+    тест("Закриття вибору фото зберігає питання про обрані речі", старе && поле.value === старе && вибрано && !вибрано.multiple);
+    const доФото = запити.length;
+    w.eval("блобВБазу = async () => ({тип:'image/jpeg', дані:'BBBB'})");
+    кнопка("rack-photo-buy").click();
+    w.HTMLInputElement.prototype.click = натиснути;
+    Object.defineProperty(вибрано, "files", {value:[new w.File(["фото"], "сукня.jpg", {type:"image/jpeg"})]});
+    вибрано.dispatchEvent(new w.Event("change", {bubbles:true}));
+    await чекатиНа(()=>поле.value && поле.value !== старе, "Підготувати питання до одного фото");
+    тест("Одне фото з крамниці готує редаговане питання без надсилання і старого вибору",
+      w.eval("ФОТО_ВКЛАДЕНІ_П.length") === 1 && запити.length === доФото && !поле.value.includes(старе)
+      && поле.value.includes("личитиме") && !поле.value.includes("двох"));
+    каталог = [{...пара[0], id:"прихована", без_показу:true}, {...пара[0], id:"без-адреси", url:""},
+      {...пара[0], id:"інший-вид", мітки_речі:{місце:"сукня",код:{kind:"jumpsuit"}}}, ...пара];
+    const причина = "Поділ до коліна краще відкриє щиколотки.";
+    alternative = {id:3, reason:причина};
+    const буквально = "Чи пасує мені саме ця сукня? Покажи схожу, якщо вона краще сидітиме на талії.";
+    await сказати(буквально, {need:"look",question:"Чи пасує сукня для театру?",advice:{subject:"whole_outfit",use_day:true}});
+    const запит = запити.at(-1), картка = () => w.eval("ЧАТ_П.at(-1).інструмент");
+    const блок = () => [...d.querySelectorAll("#чат-стрічка .ші")].at(-1);
+    тест("Кнопка покупки передає повне питання, навіть коли діалог скоротив його до оцінки образу для театру",
+      запит.тіло.question === буквально && !запит.тіло.case, запит.тіло.question);
+    тест("Своє фото й одна пропозиція з поясненням, посиланням та ціною з каталогу",
+      запит.кадри.length === 1 && запит.тіло.items.length === 1 && запит.тіло.alternatives?.length === 2
+      && запит.тіло.alternatives.every(р=>Array.isArray(р.findings)) && картка()?.варіанти[0].фото_ід === запит.кадри[0]
+      && блок().querySelector('img[src*="BBBB"]') && блок().querySelector('a[href="https://example.org/0"]')
+      && картка()?.альтернатива?.ціна === 1400 && блок().textContent.includes(причина)
+      && !блок().textContent.includes("Варіант 1"), картка());
+    for (const варіант of [undefined, {id:2,reason:" "}, {id:77,reason:причина}]){
+      const до = запити.length;
+      alternative = варіант;
+      await сказати("А колір?", {need:"item",advice:{subject:"photo_item",use_day:false}});
+      тест("Одна порада за фото, коли " + (!варіант ? "немає заміни" : варіант.id === 2 ? "немає пояснення" : "товару немає серед запропонованих"),
+        запити.length === до + 1 && !картка()?.альтернатива && блок().textContent.includes(висновок) && блок().textContent.includes("Перевір довжину")
+        && !блок().querySelector("a") && !блок().textContent.includes("Варіант 1"));
+    }
     const вузол = d.createElement("p");
     w.текстЖінціП(вузол, "Крій тобі пасує. palette_scheme_note", "evaluation_verdict_failed");
     тест("Службовий код не видно й він не знищив висновок", вузол.textContent === "Крій тобі пасує.", вузол.textContent);

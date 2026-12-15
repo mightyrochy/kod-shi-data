@@ -283,6 +283,22 @@
     const options=side==='left'?b('rack-left',p?'Змінити':'Обрати в каталозі','пошук'):b('rack-right',p?'Змінити':'Обрати річ','плюс');
     return '<section><h2>'+(side==='left'?'У крамниці':'Для порівняння')+'</h2>'+(p?photo(p)+'<h3>'+e(p.name)+'</h3><small>'+e(p.shop||'Моя річ')+'</small><b>'+e(owned?'Є в гардеробі':cash(p))+'</b>':'<div class="rack-outline">'+ik(side==='left'?'сумка':'вішак',34)+'</div>')+options+'</section>';
   }
+  function shopPhoto(_,button){
+    const ask=photoId=>R.startWords('Чи личитиме мені ця річ? Є схожа, але краща для мене? Чому?',false,{shop:true,photoId});
+    // Дія з розмови не має жесту для відкриття системного вибору файлу.
+    if(!button){ask();return;}
+    const ctx=scope(),live=живийХідП(),input=document.createElement('input');
+    input.type='file';input.accept='image/*';
+    input.onchange=async()=>{
+      if(!input.files.length||!live()||!current(ctx))return;
+      if(ФОТО_ВКЛАДЕНІ_П.length||ВВІД_РОЗМОВИ_П.читань){
+        R.dialog('У чернетці вже є фото','<p>Надішли його або прибери, щоб додати інше.</p>');
+        return;
+      }
+      if(await вкластиФотоРечіП(input.files)&&live()&&ФОТО_ВКЛАДЕНІ_П.length===1)ask(ФОТО_ВКЛАДЕНІ_П[0].ід);
+    };
+    input.click();
+  }
   async function buy(ctx=scope()){
     const d=await load(ctx.profile);if(!current(ctx))return;picker='';const {left,right}=d.compare;
     const taken=owned(d,left),decision=taken?'Беру':d.compare.decision==='Відкласти'?'Відкласти':'';
@@ -291,7 +307,10 @@
       if(!taken&&own&&typeof left.price==='number')note='Своя річ заощадить '+cash(left)+'.';
       else if(typeof left.price==='number'&&typeof right.price==='number'){const diff=left.price-right.price;note=diff>0?'Перша дорожча на '+R.money(diff)+'.':diff<0?'Перша дешевша на '+R.money(-diff)+'.':'Ціна однакова.';}
     }
-    const intro='<div class="rack-pair"'+(left&&right?' data-relation="чи"':'')+'>'+compareHalf(left,'left',taken)+compareHalf(right,'right',own)+'</div>';
+    const photoEntry='<div class="rack-shop-photo">'+b('rack-photo-buy','Додати фото з магазину','камера','','studio-primary')+
+      '<p>Запитай, чи личить тобі річ. Якщо знайду в каталозі схожу, яка пасуватиме краще, поясню чому.</p></div>';
+    const intro=left||right?'<div class="rack-pair"'+(left&&right?' data-relation="чи"':'')+'>'+compareHalf(left,'left',taken)+compareHalf(right,'right',own)+'</div>':
+      '<div class="studio-menu">'+b('rack-left','Обрати в каталозі','пошук')+b('closet','Відкрити гардероб','вішак')+'</div>';
     let info='';
     if(left&&right)info='<div class="rack-summary">'+(note?'<b>'+e(note)+'</b>':'')+(left.slotLabel&&right.slotLabel?'<span>'+e(left.slotLabel+' · '+right.slotLabel)+'</span>':'')+'</div>';
     if(left){
@@ -303,7 +322,7 @@
     const question=taken?'Як носити «'+left.name+'»'+(right?' і «'+right.name+'»':'')+'?':
       left?'Чи варто купити «'+left.name+'»'+(typeof left.price==='number'?' за '+cash(left):'')+
       (right?(own?', якщо я вже маю «':', чи краще обрати «')+right.name+'»':'')+'?':'';
-    R.showExtra('buy','Купити чи ні?',intro+info+b('rack-photo-buy','Порівняти дві речі за фото','камера'),'',left?['Спитати про покупку',question,choice]:null);
+    R.showExtra('buy','Купити чи ні?',photoEntry+intro+info,'',left?['Спитати про покупку',question,choice]:null);
   }
   function compareOptions(){R.dialog('З чим порівняти?','<div class="studio-menu">'+b('rack-compare-own','З моєю річчю','вішак')+b('rack-compare-store','З річчю з каталогу','пошук')+'</div>');}
   function composePart(list,side,d){
@@ -471,7 +490,7 @@
       if(current(ctx))await buy(ctx);
     },
     'rack-advice':R.askContext,
-    'rack-photo-buy':(_,button)=>R.startWords('Яку з цих двох речей варто купити? Порівняй їх за фото.',!!button),
+    'rack-photo-buy':shopPhoto,
     'rack-own':async id=>{const ctx=scope(),use=picker;if(!ctx.profile)return;
       const p=await lookup(id,ctx.profile);if(!p)return;
       await change(d=>{if(!d.closet.some(q=>q.id===id))d.closet.unshift(slim(p));},ctx.profile);

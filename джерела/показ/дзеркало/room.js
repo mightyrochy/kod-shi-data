@@ -245,17 +245,19 @@
   }
   function askContext(){
     if(!contextWords)return;
-    startWords(contextWords);
-    pendingChoice=contextChoice?{items:contextChoice,words:contextWords,live:живийХідП()}:null;
+    startWords(contextWords,false,contextChoice?{items:contextChoice}:null);
   }
-  function takeChoice(text){
+  function takeChoice(text,photos){
     const choice=pendingChoice;pendingChoice=null;
-    return choice?.live()&&text.includes(choice.words)?choice.items:null;
+    if(!choice?.live())return null;
+    // Власне питання можна переписати повністю. Прив’язку тримає саме обране фото.
+    if(choice.photoId)return photos?.length===1&&photos[0].ід===choice.photoId?choice:null;
+    return text.includes(choice.words)?choice:null;
   }
-  function startWords(words,withPhoto=false){
+  function startWords(words,withPhoto=false,choice=null){
     close();goTalk(false);const field=node('чат-поле');
     if(pendingChoice?.live())field.value=field.value.replace(pendingChoice.words,'').trim();
-    pendingChoice=null;
+    pendingChoice=choice?{...choice,words,live:живийХідП()}:null;
     const draft=field.value.trim();if(!draft||!draft.includes(words))field.value=draft?draft+'\n'+words:words;field.dispatchEvent(new Event('input',{bubbles:true}));
     if(withPhoto)node('чат-фото-вхід').click();else field.focus({preventScroll:true});
   }

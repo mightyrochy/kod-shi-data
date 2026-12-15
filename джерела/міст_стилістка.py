@@ -30,6 +30,8 @@ from ядро import читач
     "мова_тексту": "вхід із показу: мова відповіді — English із мовним шаром, Ukrainian без нього",
     "покупка": "вихід ядра покупки: оцінені кандидати, фотоприв'язки, власні речі та варіанти до пари",
     "номери_покупки": "видимі номери кандидатів того самого виклику, до яких читач прив'язує оцінки",
+    "номери_замін": "доступні номери схожих товарів з каталогу в цьому виклику",
+    "alternatives": "оцінені речі того самого виду для необов’язкової заміни",
     "pairings": "варіанти до пари з добору поточного дня (ядро.покупка._пари)",
     "for_items": "видимі номери кандидатів, до яких можна запропонувати річ із добору (ядро.покупка._пари)",
     "search": "запитані коди й підсумок збігів у каталозі (ядро.покупка.пошук)",
@@ -75,6 +77,7 @@ from ядро import читач
                  "give each candidate its own text under its id; findings and supports use statement_codes"),
         _ЗП.Поле("photos", "photo ids in the actual attachment order, with the ids of items in each photo"),
         _ЗП.Поле("own_items", "items she explicitly said she owns, in her words"),
+        _ЗП.Поле("alternatives", "optional similar catalogue items assessed for the same person, separate from her photo"),
         _ЗП.Поле("pairings", "catalogue items from the existing selection, and which candidate each may be worn with"),
         _ЗП.Поле("search", "catalogue search result and the requested codes"),
         _ЗП.Поле("unread", "photos or items for which the app could not obtain a record"),
@@ -106,6 +109,10 @@ from ядро import читач
         "in the findings. Compare verified findings and keep missing or withheld findings unresolved. "
         "If the findings are equal, say in what they are equal. If there isn't enough to compare "
         "them, state what input would make a comparison possible.",
+        "Answer about her item first. Only if she wants a better option, you may select one from alternatives. "
+        "Use its exact id and explain in reason the specific advantage for her over the photographed item. "
+        "Omit alternative if none is demonstrably better, if evidence is missing or withheld, or if she only wants "
+        "an assessment. Never include alternatives in items or mention an alternative in the main answer.",
         "When she asks for pairings, suggest how to wear each item using her own things or the supplied catalogue pairing options. "
         "You can describe a general kind or colour of pairing. Only call a specific item hers or in the catalogue "
         "when it is given as such.",
@@ -114,27 +121,33 @@ from ядро import читач
     ),
     вихід="PURCHASE_ANSWER",
     скелет={"answer": "Ukrainian reply to her question, including the comparison if she asked for one",
-            "items": [{"id": "candidate id from items", "text": "Ukrainian assessment of this candidate only"}]},
+            "items": [{"id": "candidate id from items", "text": "Ukrainian assessment of this candidate only"}],
+            "alternative": {"id": "one id from alternatives, omit this object if none", "reason": "specific advantage in Ukrainian"}},
     межі=("лише_вхід", "для_неї", "без_чисел_тіла", "без_шкал"),
     мова_промпту="en",
     скелет_наприкінці=True,
 )
 
 
-def _прийняти_покупку(сира, номери, промпт):
+def _прийняти_покупку(сира, номери, промпт, заміни=()):
     """Звіряє, що кожна оцінка належить видимому кандидатові цього виклику."""
     текст = {"type": "string", "minLength": 1}
     оцінка = {"type": "object", "required": ["id", "text"],
               "properties": {"id": {"type": "integer", "enum": номери}, "text": текст}}
     схема = {"type": "object", "required": ["answer"], "properties": {
         "answer": текст, "items": {"type": "array", "items": оцінка}}}
-    межа = читач.Межа("purchase_answer", схема, {"answer": читач.ЦІЛЕ, "items": читач.Елементи("id")})
+    поля = {"answer": читач.ЦІЛЕ, "items": читач.Елементи("id")}
+    if заміни:
+        схема["properties"]["alternative"] = {"type": "object", "required": ["id", "reason"], "properties": {
+            "id": {"type": "integer", "enum": заміни}, "reason": текст}}
+        поля["alternative"] = читач.ЦІЛЕ
+    межа = читач.Межа("purchase_answer", схема, поля)
     прочитане = читач.читати(сира, межа)
     відповідь = прочитане.прийняті.get("answer", "").strip()
     оцінки = {в["id"]: в["text"].strip() for в in прочитане.прийняті.values()
-             if isinstance(в, dict) and not _МП.обіцяє(в["text"])}
+             if isinstance(в, dict) and "text" in в and в["id"] in номери and not _МП.обіцяє(в["text"])}
     відсутні = sorted(set(номери) - оцінки.keys())
-    помилки = [f"{в.поле}: {в.чому}" for в in прочитане.відкинуті]
+    помилки = [f"{в.поле}: {в.чому}" for в in прочитане.відкинуті if в.ключ != "alternative"]
     if відсутні:
         помилки.append("missing assessments for candidates " + ", ".join(map(str, відсутні)))
     if відповідь and _МП.обіцяє(відповідь):
@@ -144,6 +157,9 @@ def _прийняти_покупку(сира, номери, промпт):
         помилки.append("give exactly one assessment for each candidate")
     причина = "; ".join(помилки) or None
     вихід = {"відповідь": відповідь, "оцінки": оцінки, "причина": причина, "журнал": прочитане.журнал}
+    заміна = прочитане.прийняті.get("alternative")
+    if заміна and заміна["reason"].strip() and not _МП.обіцяє(заміна["reason"]):
+        вихід["заміна"] = {"номер": заміна["id"], "перевага": заміна["reason"].strip()}
     if причина and промпт:
         форма = _СВ.СхемаВідповіді(ід="purchase_answer", назва=ПИТАННЯ_ПОКУПКИ.вихід)
         вихід["промпт_повтору"] = форма.промпт_повтору(промпт, причина)
@@ -223,7 +239,7 @@ def стилістка(вхід):
     d = _json.loads(вхід) if isinstance(вхід, str) else (вхід or {})
     if d.get("відповідь_моделі") is not None:
         відповідь, джерело = d["відповідь_моделі"], d.get("промпт")
-        результат = (_прийняти_покупку(відповідь, d["номери_покупки"], джерело) if "номери_покупки" in d
+        результат = (_прийняти_покупку(відповідь, d["номери_покупки"], джерело, d.get("номери_замін")) if "номери_покупки" in d
                      else прийняти(відповідь, джерело))
         return _json.dumps(результат, ensure_ascii=False)
     if not str(d.get("питання") or "").strip():

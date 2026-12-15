@@ -1586,6 +1586,9 @@ html.mirror-ready .заява,html.mirror-ready #сц-увага{clip-path:none}
 .rack-photo,.rack-outline{position:relative;display:grid;place-items:center;overflow:hidden;width:100%;aspect-ratio:4/5;background:var(--wash);border-radius:var(--radius);color:var(--accent)}
 .rack-photo img{position:absolute;inset:0;display:block;height:100%;width:100%;object-fit:contain;background:#fff}
 .rack-noimage{display:grid;place-items:center;gap:6px;text-align:center;padding:4px}.rack-noimage small{font-size:.77rem;font-weight:400;color:var(--muted)}.rack-photo:has(img:not([hidden])) .rack-noimage{display:none}
+.rack-shop-photo{padding-block:12px 18px;border-bottom:1px solid var(--fine);margin-bottom:14px}
+.rack-shop-photo button{width:100%;min-height:48px}
+.rack-shop-photo p{margin:12px 0 0;color:var(--muted);line-height:1.45}
 .rack-outline{aspect-ratio:5/4;border:1px dashed var(--hair);background:transparent}.rack-outline .мі-ік{height:32px;width:32px;color:var(--muted)}
 .rack-detail{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,.9fr);gap:20px;align-items:center;margin:10px 0}.rack-detail>div{min-width:0;overflow-wrap:anywhere}.rack-detail b{font-size:1.16rem}.rack-detail small{margin-top:5px}.rack-detail p{margin:5px 0}.rack-detail .rack-photo{max-height:39dvh}
 .rack-actions{display:flex;flex-wrap:wrap;gap:6px 16px;align-items:center;margin:12px 0 15px}.rack-actions:empty{display:none}
