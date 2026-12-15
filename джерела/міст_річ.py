@@ -20,6 +20,7 @@ import внутрішня_мова as _ВМ
  "опис_фото": "вхід із показу (`речіЗФотоШаромП`): промпт, відповідь зору або факти за описом",
  "підпис_речі": "назва окремої речі під час додавання в гардероб",
  "опис_речі": "збережений опис однієї речі з фото для текстового виклику (`записЗаОписомП`)",
+ "photo_kind": "Item type from the vision step, when it identified this photo item",
  "місце_речі": "слот речі з відповіді зору для текстового виклику (`записЗаОписомП`)",
  "відповідь_дочитування": "вхід із показу (`записЗаОписомП`): відповідь моделі на запит `дочитати` — поля правил, яких "
                           "перша відповідь фактів не дала",
@@ -55,7 +56,7 @@ def річ_з_фото(вхід):
             опис = d.get("опис_речі")
             if not isinstance(опис, str) or not опис.strip():
                 return _json.dumps({"помилка": "нема опису речі"})
-            from ядро.item_record import SLOT_CODES, encode, internal_slot
+            from ядро.item_record import SLOT_CODES, encode, internal_slot, photo_kind_if_missing
             місце = internal_slot(d.get("місце_речі"))
             if not isinstance(місце, str) or місце not in запис.МІСЦЯ:
                 місце = None
@@ -69,6 +70,11 @@ def річ_з_фото(вхід):
             if поля and "відповідь_дочитування" in d:
                 р = запис.дописати(р, запис.з_опису(опис, d["відповідь_дочитування"], місце), поля)
                 поля = ()
+            photo_kind = d.get("photo_kind")
+            if isinstance(photo_kind, str) and any(
+                    field != "slot" and value != запис.НЕВІДОМО for field, value in р["код"].items()):
+                р["код"] = photo_kind_if_missing(р["код"], місце, photo_kind)
+                р.setdefault("слова", {})["photo_kind"] = photo_kind
             record = encode(р)
             if місце is not None:
                 record["slot_source"] = "photo"
