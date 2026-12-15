@@ -1168,8 +1168,6 @@ def _опис_keep_by():
                                   "colour was named, so the item was not checked against her palette; a colour in words "
                                   "makes the check possible",
     # ── РІЧ НА ПОКУПКУ: СУД ОДНІЄЇ РЕЧІ ТИМИ САМИМИ ПРАВИЛАМИ, ЩО Й ОБРАЗ (`суд_покупки`) ──
-    "figure_needs_measurements": "how the item sits on her body is not judged: she has not named her height and at "
-                                 "least three girths (shoulders, chest, waist, hips); with them it can be judged",
     "maxi_holds": "on her height the hem of this skirt falls to maxi, and maxi holds here: of the three supports "
                   "maxi needs (height, lift of the shoes or the skirt's own volume) it has one (values: by — volume)",
     "hem_on_her_body": "where the item's hem falls on her body at her height (values: level — body level code: "
