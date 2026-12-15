@@ -2839,8 +2839,8 @@ def _опис_keep_by():
                                             "the outfit's large items do not carry all of them; an accessory "
                                             "may echo a family but not be its only carrier (values: scheme — "
                                             "scheme code, families — how many families the scheme has, "
-                                            "present — how many of them are on the large items, missing — the "
-                                            "words of the families that are missing; accessories_only — the "
+                                            "present — how many are confirmed on visible large items, missing — "
+                                            "only families certainly absent on those items; accessories_only — "
                                             "families that are on accessories only)",
     "scheme_family_fix": "what to do for the scheme's family (values: family — the family's word; action — "
                          "replace: replace an item in the slot with it, add_layer: add it as a layer, "
