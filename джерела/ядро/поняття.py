@@ -322,6 +322,8 @@ class Річ(_Поняття):
     # показ малює фото власної речі лише з `фото_ід` (`показ/екран/картка.js`, `речіДляПоказуП`).
     фото_ід: str = field(default=None, metadata={"пропустити_none": True})
     чия: str = field(default=None, metadata={"пропустити_none": True})
+    # Дослівний підпис, названі коди та слова кадру, яких немає серед полів суду.
+    підпис_її: dict | None = field(default=None, metadata={"пропустити_none": True})
 
     def __post_init__(self):
         _без_чужих("Річ.поля", self.поля, ПОЛЯ_РЕЧІ)
