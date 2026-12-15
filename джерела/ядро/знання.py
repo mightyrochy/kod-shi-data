@@ -787,6 +787,31 @@ def _названі_на_місцях(ситуація, з_фото):
     return tuple(вибрані)
 
 
+def _merge_photo_facts(photo, spoken, named):
+    """Keep the full observation when a single component is merely confirmed.
+
+    The owner's partial statement stays in the caption. Never credit her with
+    details from the photograph, or assign a detail to another component.
+    """
+    from .договір_розмови import ЧАСТИНИ_ЗАПИСУ
+
+    merged = dict(photo)
+    for field, fact in spoken.items():
+        if field not in named:
+            continue
+        component = ЧАСТИНИ_ЗАПИСУ.get(field)
+        if field in photo and component:
+            previous = photo[field].значення
+            current = fact.значення
+            if isinstance(previous, tuple) and isinstance(current, tuple) and previous != current:
+                part = current[0] if len(current) == 1 else None
+                if (isinstance(part, dict) and component in part
+                        and any(isinstance(entry, dict) and part.items() <= entry.items() for entry in previous)):
+                    continue
+        merged[field] = fact
+    return merged
+
+
 def _названі_нею(ситуація, з_фото):
     """Її речі з фото (`з_фото`) і ті, які вона назвала словами як свої (`названі_речі`, `її_річ` — так), — `Річ` тим
     самим читачем: код названої — її частковий запис (`ситуація._запис_речі`), місце — з виду запису, коли вид стоїть
@@ -839,10 +864,14 @@ def _названі_нею(ситуація, з_фото):
         if "colour" in названо and поля["колір"].значення != НЕВІДОМО:  # колір — її слово, а не вимір фото
             поля = {**поля, "колір": replace(поля["колір"], джерело="її_слова", уривок=н.уривок)}
         if річ_фото is not None:
-            код = {**річ_фото.код, **{поле: ф for поле, ф in код.items() if поле in названо}}
+            код = _merge_photo_facts(річ_фото.код, код, названо)
             тип = ключ("item_type", getattr(код.get("kind"), "значення", None)) if "kind" in названо else None
             поля = {**річ_фото.поля, **({"тип": Факт(тип, "її_слова", н.уривок)} if тип else {}),
                     **({"колір": поля["колір"]} if "colour" in названо else {})}
+            if "print" in названо:
+                from .рисунок import мотив
+
+                поля["візерунок"] = мотив(код, поля["візерунок"])
             річ_її = replace(річ_фото, код=код, поля=поля, чия="моя", підпис_її=підпис)
             # назва — вид, який вона назвала, у називному з її запису (`назва_з_запису.назва`, як у речі каталогу): її
             # слово стоїть у відмінку її речення («з моєю блузою»), а картка називає річ
