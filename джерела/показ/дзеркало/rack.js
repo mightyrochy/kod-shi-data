@@ -262,11 +262,11 @@
   }
   // Читаємо власну річ лише з гардероба активного профілю. Фото й адресу крамниці не копіюємо.
   R.purchaseRows=async choice=>{
-    const ctx=scope(),d=await load(ctx.profile);
-    if(!current(ctx))return null;
-    return choice.map(({id,owned})=>{
-      if(!owned||!id.startsWith('own-'))return {id,owned};
-      const p=d.closet.find(item=>item.id===id);
+    const ctx=scope(),d=await читатиКв(key(ctx.profile));
+    if(!current(ctx)||d?.version!==1)return null;
+    return choice.map(({id})=>{
+      const p=d.closet.find(item=>item.id===id),owned=!!p;
+      if(!id.startsWith('own-')&&!id.startsWith('legacy-'))return {id,owned};
       if(!p)return null;
       return {id,owned,джерело:"гардероб",назва:p.name,мітки_речі:p.мітки_речі,
         опис:[savedDescription(p),p.slotLabel,p.hue,p.material].filter(Boolean).join(', ')};
@@ -299,10 +299,11 @@
       if(!taken)actions.push(decision==='Відкласти'?'<span>Відкладено</span>':b('rack-decide','Відкласти','зберегти','Відкласти'));
       info+=toolsLine([...actions,b('rack-advice','Спитати стилістку','розмова')]);
     }
-    const choice=[left,right].filter(Boolean).map(p=>({id:p.id,owned:p===right&&!!own}));
-    const question=left?'Чи варто купити «'+left.name+'»'+(typeof left.price==='number'?' за '+cash(left):'')+
+    const choice=[left,right].filter(Boolean).map(p=>({id:p.id,owned:owned(d,p)}));
+    const question=taken?'Як носити «'+left.name+'»'+(right?' і «'+right.name+'»':'')+'?':
+      left?'Чи варто купити «'+left.name+'»'+(typeof left.price==='number'?' за '+cash(left):'')+
       (right?(own?', якщо я вже маю «':', чи краще обрати «')+right.name+'»':'')+'?':'';
-    R.showExtra('buy','Купити чи ні?',intro+info+future('photo-buy','Порівняння двох фото'),'',left?['Спитати про покупку',question,choice]:null);
+    R.showExtra('buy','Купити чи ні?',intro+info+b('rack-photo-buy','Порівняти дві речі за фото','камера'),'',left?['Спитати про покупку',question,choice]:null);
   }
   function compareOptions(){R.dialog('З чим порівняти?','<div class="studio-menu">'+b('rack-compare-own','З моєю річчю','вішак')+b('rack-compare-store','З річчю з каталогу','пошук')+'</div>');}
   function composePart(list,side,d){
@@ -470,6 +471,7 @@
       if(current(ctx))await buy(ctx);
     },
     'rack-advice':R.askContext,
+    'rack-photo-buy':(_,button)=>R.startWords('Яку з цих двох речей варто купити? Порівняй їх за фото.',!!button),
     'rack-own':async id=>{const ctx=scope(),use=picker;if(!ctx.profile)return;
       const p=await lookup(id,ctx.profile);if(!p)return;
       await change(d=>{if(!d.closet.some(q=>q.id===id))d.closet.unshift(slim(p));},ctx.profile);

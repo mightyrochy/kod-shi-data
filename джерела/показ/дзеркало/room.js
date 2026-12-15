@@ -245,8 +245,6 @@
   }
   function askContext(){
     if(!contextWords)return;
-    const field=node('чат-поле');
-    if(pendingChoice?.live())field.value=field.value.replace(pendingChoice.words,'').trim();
     startWords(contextWords);
     pendingChoice=contextChoice?{items:contextChoice,words:contextWords,live:живийХідП()}:null;
   }
@@ -256,6 +254,8 @@
   }
   function startWords(words,withPhoto=false){
     close();goTalk(false);const field=node('чат-поле');
+    if(pendingChoice?.live())field.value=field.value.replace(pendingChoice.words,'').trim();
+    pendingChoice=null;
     const draft=field.value.trim();if(!draft||!draft.includes(words))field.value=draft?draft+'\n'+words:words;field.dispatchEvent(new Event('input',{bubbles:true}));
     if(withPhoto)node('чат-фото-вхід').click();else field.focus({preventScroll:true});
   }

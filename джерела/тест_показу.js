@@ -442,7 +442,7 @@ async function звіритиСукнюЗКрамниці(){
     const ключ = "дзеркало:речі:1:" + w.MirrorRoom.activeProfile();
     const своя = {id:"own-8", name:"Моя сукня", slot:"dress", slotLabel:"Сукня", hue:"синя",
       image:"data:image/jpeg;base64,PRIVATE", мітки_речі:{slot:"dress",code:{kind:"dress",length:"knee"}}};
-    await w.писатиКв(ключ, {version:1, closet:[своя], saved:[], outfit:{sets:[[],[]]},
+    await w.писатиКв(ключ, {version:1, closet:[своя,{id:'legacy-2', name:'Шовкова хустка', hue:'зелена'}], saved:[], outfit:{sets:[[],[]]},
       compare:{left:вибір("ліва"), right:вибір("права")}});
     w.MirrorRoom.pair.stage("mirror");
     const кнопка = дія => d.querySelector('[data-ux="'+дія+'"]');
@@ -481,6 +481,18 @@ async function звіритиСукнюЗКрамниці(){
     тест("Заміна другої сукні на власну змінює пораду, без пересилання приватного фото",
       останні().map(р=>р.id).join() === "ліва,own-8" && власна?.owned === true && Array.isArray(власна.findings)
       && власна.description?.includes("синя") && !JSON.stringify(суди.at(-1)).includes("PRIVATE"), власна);
+    кнопка("rack-decide").click();
+    await чекатиНа(()=>!кнопка("rack-decide"),"покупка збережена в гардеробі");
+    await сказати("А як носити обидві?", {need:"item",advice:{subject:"selected_items",use_day:false}});
+    тест("Уточнення після покупки бачить обидві речі в гардеробі",
+      запити.at(-1).тіло.items?.length===2&&запити.at(-1).тіло.items.every(p=>p.owned===true));
+    const імпорт=await w.MirrorRoom.purchaseRows([{id:"legacy-2",owned:true},{id:"legacy-видалена",owned:true}]);
+    тест("Власна річ зі старої версії надходить за описом, відсутня не підміняється товаром",
+      імпорт?.[0]?.джерело==="гардероб"&&імпорт[0].опис.includes("зелена")&&імпорт[1]===null,імпорт);
+    кнопка("rack-advice").click();
+    кнопка("rack-photo-buy").click();
+    тест("Порівняння фото готує одне питання без надсилання й старого вибору",
+      d.getElementById("чат-поле").value.startsWith("Яку з цих двох речей")&&!w.MirrorRoom.takeChoice(d.getElementById("чат-поле").value));
     const вузол = d.createElement("p");
     w.текстЖінціП(вузол, "Крій тобі пасує. palette_scheme_note", "evaluation_verdict_failed");
     тест("Службовий код не видно й він не знищив висновок", вузол.textContent === "Крій тобі пасує.", вузол.textContent);
