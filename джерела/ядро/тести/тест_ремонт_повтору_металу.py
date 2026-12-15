@@ -1,5 +1,6 @@
 """Неповторений тон на каталожних записах руки 1 ж2 та в контрольних примірках. Без виклику моделі."""
 import json
+from dataclasses import replace
 from pathlib import Path
 from unittest import TestCase
 
@@ -130,6 +131,7 @@ class ПовторМеталуВШтатномуСуді(TestCase):
                                                [{"текст": відповідь}])
         self.assertIsNone(збій)
         образ, кандидати, номери = self._склад("none", self.білі, [пальто])
+        образ = replace(образ, носіння=({"item": номери[комплект["id"]], "visible_under_coat": "yes"},))
         знайдено, ремонт = self._вихід(образ, кандидати)
         self.assertEqual(set(знайдено), {номери[ід] for ід in (_ПРЯЖКА, _ЖОВТІ, пальто["id"])})
         нова = номери[self.білі["id"]]
