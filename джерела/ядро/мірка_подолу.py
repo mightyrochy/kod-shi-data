@@ -86,7 +86,8 @@ def надлишок(річ, профіль):
         дані = {ключ: float(міра) for ключ, міра in межі.items()}
     except OverflowError:
         return None
-    дані.update(reference=відлік, body_source=джерело_тіла)
+    дані["reference"] = відлік
+    дані["body_source"] = джерело_тіла
     if джерело_тіла == "height_estimate":
         дані["body_uncertainty_kind"] = "one_standard_deviation"
     if джерело := next((к for к, д in SOURCES.items() if д == факт.джерело), None):
