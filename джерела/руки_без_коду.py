@@ -61,13 +61,9 @@ def особа(шкіра, волосся, очі, зріст=None, обхват
 
 
 def головний_колір(вибір):
-    """Колір, навколо якого будується образ, — у всіх чотирьох руках однаково.
-
-    Правило 3 (див. `brief.основний_колір`): доти обраний колір знали лише руки з кодом,
-    і різницю вердиктів приписували коду. Хто обрав — даними: «вона», «код, і вона не
-    міняла» (за замовчуванням ≠ вибір, `brief.бриф`), «колір її речі з фото»."""
-    б = (вибір or {}).get("база")
-    if not б:
+    """Головний колір і його автор для порівняння рук."""
+    автор = _ПП.автор_палітри(вибір, "base")
+    if not автор:
         return None
     слово = (вибір or {}).get("база_назва")
     о = {"name": (_ВМ.код("color_name", слово) or слово) if слово else _ВМ.UNKNOWN}
@@ -75,7 +71,6 @@ def головний_колір(вибір):
         о["hex"] = вибір["база_hex"]
     # хто обрав — одне місце, закрите за замовчуванням (`паспорт_поля.автор_палітри`): основа без позначки коду й без
     # запису її дії — «unknown», а не її рука (п.7)
-    автор = _ПП.автор_палітри(вибір, "base")
     о["chosen_by"] = "code" if автор == "code_rank" else автор
     о["source"] = _ПП.походження_автора(автор)
     return о
@@ -128,10 +123,9 @@ def її_речі(речі_паспорта, без_кадрів=False):
                                   "(standing out), fashion_forward (a bold fashion look, at least two sources of "
                                   "interest), editorial (an editorial construction, at least one source of "
                                   "interest); count limits do not apply to fashion_forward or editorial"),
-        _ЗП.Поле("main_color", "the main color: chosen_by her, conversation (she asked for it in the chat), "
-                               "code (default), her_item_photo (model's reading of an item photo) or unknown (who chose "
-                               "it is not recorded); source carries its kind",
-                 як="build the outfit around it"),
+        _ЗП.Поле("main_color", "her colour choice from the form or conversation. With role accent it is the "
+                               "single accent among neutrals. Otherwise it is the base colour",
+                 як="respect the chosen colour in its stated role"),
         _ЗП.Поле("her_items", "her own items; \"photo\": true — also on the attached photos",
                  як="they stay in the outfit as they are: build the rest around them, add nothing that "
                     "takes the place of one of them, give each its own line with its \"color_hex\" "

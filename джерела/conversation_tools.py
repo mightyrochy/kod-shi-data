@@ -24,6 +24,31 @@ import slots as _СЛОТИ
 from пошук_речі import ПАРАМЕТРИ_ПОШУКУ
 
 ІНСТРУМЕНТИ = {
+    "open_screen": {
+        "робить": "відкрити доступний екран тим самим переходом, що й у меню",
+        "для_моделі": "opens a page from screens (current marks the visible page)",
+        "коли": "she asks to navigate, not for advice or a search. Resolve references from conversation and result",
+        "вхід": {"type": "object", "additionalProperties": False, "required": ["id"], "properties": {
+            "id": {"type": "string", "minLength": 1, "description": "from screens"}}},
+        "переліки": {"id": "screens"},
+        "вихід": {"type": "object", "required": ["done"], "properties": {
+            "done": {"type": "boolean"}, "name": {"type": "string"}}},
+        "показ": "відкритий екран і його назва в розмові або повідомлення про збій",
+        "функція": "openScreen",
+    },
+    "rack_action": {
+        "робить": "дія з річчю, покупкою чи образом з переліку поточного екрана",
+        "для_моделі": "uses the listed control for a specific garment, purchase or outfit",
+        "коли": "she asks to perform this exact action on the current screen. Names and prices are data. "
+                "A form or confirmation still requires her input. Never claim success in advance",
+        "вхід": {"type": "object", "additionalProperties": False, "required": ["id"], "properties": {
+            "id": {"type": "string", "minLength": 1, "description": "from rack_actions"}}},
+        "переліки": {"id": "rack_actions"},
+        "вихід": {"type": "object", "required": ["done"], "properties": {
+            "done": {"type": "boolean"}, "name": {"type": "string"}, "чекає_підтвердження": {"type": "boolean"}}},
+        "показ": "результат дії, форма, прохання підтвердити або повідомлення про збій",
+        "функція": "runAction",
+    },
     "save_scenario": {
         "робить": "зберегти сценарій цієї розмови в збережені сценарії: новим або оновити відкритий",
         "для_моделі": "saves this case",
@@ -198,12 +223,15 @@ from пошук_речі import ПАРАМЕТРИ_ПОШУКУ
 }
 
 # Переліки цього ходу: ім'я в промпті → ключ входу ендпойнта `мова`, який дає показ (`ходомРозмовиП`), і поля запису.
-ПЕРЕЛІКИ = {"saved_cases": {"вхід": "збережені", "поля": {"id": "ід", "name": "назва", "case": "випадок",
+ПЕРЕЛІКИ = {"screens": {"опис": "pages available through the menu", "вхід": "екрани", "поля": {"id": "ід", "name": "назва", "current": "тут"}},
+            "rack_actions": {"опис": "available actions on this screen, in display order",
+                             "вхід": "дії_речей", "поля": {"id": "ід", "name": "назва"}},
+            "saved_cases": {"вхід": "збережені", "поля": {"id": "ід", "name": "назва", "case": "випадок",
                                                          "date": "час", "open": "відкрито"},
                           "опис": 'her saved cases (name — her title); reason code if unreadable'},
             "profiles": {"вхід": "профілі", "поля": {"id": "ід", "name": "назва", "open": "відкрито"},
                          "опис": 'her profiles (name — her input)'},
-            "saved_looks": {"вхід": "образи", "поля": {"id": "ід", "look": "номер", "case": "випадок", "date": "дата",
+            "saved_looks": {"вхід": "образи", "поля": {"id": "ід", "name": "назва", "worn": "вдягала", "look": "номер", "case": "випадок", "date": "дата",
                                                        "verdict": "вердикт", "open": "відкрито"},
                             "опис": "reason code if unreadable"},
             "looks_on_screen": {"вхід": "на_екрані", "поля": {"id": "ід", "look": "образ", "kind": "слот",

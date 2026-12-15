@@ -318,13 +318,20 @@ window.createMirrorPair = function(R) {
     node('mirror-native').hidden=!!extra;
     node('pair-latest').textContent='Запитай';
   }
+  // Лише переходи з відомим екраном призначення доступні з чату. Решта дій лишається на кнопках.
   const live=[
-    ['Образ',[['pair-occasion','Зібрати для нагоди'],['pair-summary','Умови нагоди'],['pair-palette','Барви образу'],['compose','Два варіанти вручну'],['assess','Оцінити моє вбрання'],['anchor','Підібрати під мою річ']]],
-    ['Речі',[['catalog','Знайти річ у крамницях'],['buy','Купити чи ні?'],['closet','Мої речі']]],
-    ['Моє',[['library','Мої образи та приміряння'],['cases','Мої нагоди'],['profile','Профіль і фото'],['pair-measures','Мої мірки'],['my-colors','Мої барви'],['pair-drape','Що мені до лиця']]],
+    ['Образ',[['pair-occasion','Зібрати для нагоди','occasion'],['pair-summary','Умови нагоди','understood'],['pair-palette','Барви образу','палітра'],['compose','Два варіанти вручну','compose'],['assess','Оцінити моє вбрання','оцінка'],['anchor','Підібрати під мою річ','anchor']]],
+    ['Речі',[['catalog','Знайти річ у крамницях','catalog'],['buy','Купити чи ні?','buy'],['closet','Мої речі','wardrobe']]],
+    ['Моє',[['library','Мої образи та приміряння','бібліотека'],['cases','Мої нагоди','сценарії'],['profile','Профіль і фото','профіль'],['pair-measures','Мої мірки'],['my-colors','Мої барви'],['pair-drape','Що мені до лиця']]],
     ['Розмова',[['write','Написати або надиктувати'],['access','Доступ до стилістки']]],
     ['Тестування',[['pair-test','Сліпий перегляд і відгуки']]]
   ];
+  function screens(){
+    const picking=['wardrobe','catalog'].includes(R.currentExtra()) && window.Rack?.purpose();
+    const current=picking ? (picking==='anchor' && R.currentExtra()==='wardrobe' ? 'anchor' : '') : document.documentElement.dataset.pairPage;
+    const pages=[['face','Люстерко','mirror'],...live.flatMap(([,items])=>items.filter(([, ,page])=>page))];
+    return pages.map(([ід,назва,page])=>({ід,назва,тут:current===page}));
+  }
   const planned=[
     ['wardrobe','Виділити речі з фото','Моє фото','Речі до гардероба','Підтвердити окремі речі з фотографії перед додаванням.'],
     ['closet-search','Пошук у моїх речах','Мій опис','Річ із гардероба','Знайти власну річ за описом у розмові.'],
@@ -363,5 +370,5 @@ window.createMirrorPair = function(R) {
     'pair-measures':()=>{R.route('профіль',false);відкритиАркушПрофілю('мір-блок');},'pair-drape':()=>{R.route('профіль',false);відкритиАркушПрофілю('др-блок');},features:()=>tools(false),'pair-plans':()=>tools(true),'pair-future':future};
   const dailyShelf=()=>{testingShelf=false;R.route('бібліотека');};
   document.addEventListener('click',event=>{if(event.target.closest('.біб-образ'))openingBlind=testingShelf;},true);
-  return {render,advance,dailyShelf,blindShelf:()=>testingShelf,afterOccasion,stage,handlers,person,relation,bodyPhoto,occasionLabel,swatches,tools};
+  return {render,screens,advance,dailyShelf,blindShelf:()=>testingShelf,afterOccasion,stage,handlers,person,relation,bodyPhoto,occasionLabel,swatches,tools};
 };

@@ -61,7 +61,7 @@ import колір_простір_перетворення as _cs
 import паспорт_нагоди as _ПН, нагода_з_показу as _НП
 from occasion import ВЕЧІРНІ_ПОРИ
 import сценарій as _СЦ
-import формальність as _ФОРМ_
+from ядро import драбина as _ФОРМ_
 import face_contrast as _KC
 import портрет_вхід as _ПВХ
 import outfit as _O
@@ -2976,25 +2976,14 @@ def прийняти_повідомлення(розмітка, відповід
 # обовʼязкове, фото, її нове повідомлення.
 import збирач_промптів as _ЗП_Р
 
-# Рядки полів сценарію англійською (п.12). Коди — ті самі переліки схеми (`внутрішня_мова.
-# СЦЕНАРІЙ`); нагода й місце — з підписами плиток довідника: це слова екрана, за якими модель
-# кладе її слово в код (М-1, В-1).
-# ДРАБИНА ОШАТНОСТІ ДЛЯ МОВНОЇ МОДЕЛІ (наряд 3.7) — та сама таблиця, що код щабля стилістці
-# (`brief.ЩАБЛІ_EN`) і смуга пулу (`формальність.ДРАБИНА`). ЩО БУЛО. Модель мала три переліки якорів: щаблі
-# одягом (`brief.ЯКОРІ_EN`), 31 звичну смугу місць і подій (`_смуги_місць_en` за `формальність.МІСЦЯ_ДІАПАЗОНИ`:
-# похорон, служба, прем'єра, весілля вдень 6–8 і ввечері 7–9) і 12 смуг дрес-кодів (`_смуги_дрес_кодів_en`), —
-# і вчилась, що ошатність дає назва події й година. ЩО ТЕПЕР. Кожен щабель — числа смуги, одяг, чия норма
-# ставить на нього вихід і звичайні приклади; правило одне для всіх нагод (`_ПРАВИЛО_ОШАТНОСТІ`).
-# КОД ЩАБЛЯ, НЕ ЧИСЛА. Доти кожен щабель ішов моделі з числами смуги, і вона відповідала парою
-# чисел: живий ПІСЛЯ 3.7 — через два щаблі в 5 з 10 сцен, Ф1 — 66 зі 160 викликів. Тепер щабель — код, а гілки
-# (ділова, світська) — кожна з одягом, нормою й прикладами: модель обирає один із семи кодів і гілку, а числа шкали
-# лишаються мірою коду (НП-в).
 def _драбина_en():
-    """Щаблі драбини рядком для моделі: «neat — business: одяг; standard: норма; e.g. приклади | social: …» · …
-    «standard:» замість «whose standard is» у кожній гілці — повтор (корінь Е2-промпти, п.5); що це, каже шапка драбини."""
-    гілка = lambda г: "%s%s; standard: %s%s" % (("%s: " % г["гілка"]) if г["гілка"] else "", г["одяг"],
-                                                         г["норма"], ("; e.g. " + г["приклади"]) if г["приклади"] else "")
-    return " · ".join("%s — %s" % (щ["код"], " | ".join(гілка(г) for г in щ["гілки"])) for щ in _ФОРМ_.ДРАБИНА)
+    """Ті самі норми для короткого ходу оцінки фото й для розмови."""
+    def норма(н):
+        назва = (н.гілка + " — ") if н.гілка else ""
+        вимоги = " (" + ", ".join(н.вимоги) + ")" if н.вимоги else ""
+        return назва + н.опис + вимоги
+
+    return " · ".join(щ.код + " — " + " | ".join(норма(н) for н in щ.норми) for щ in _ФОРМ_.ДРАБИНА)
 
 
 def _тлумачення_кодів_en(поле, описи):
@@ -3357,8 +3346,7 @@ def _коди_норми(поля=None):
     поля (хід плиток бере `ПОЛЯ_ХОДУ_ПЛИТОК`: решту `прийняти_хід_плиток` відкидає, тож модель їх не бачить)."""
     р = ["Fields without quote — the value alone, not {\"quote\", \"value\"}:",
          "- formality — %s" % _ПОЛЯ_EN["formality"],
-         "  · the ladder (step — its branches: clothes; standard: the norm that puts an outing on the step; ordinary "
-         "examples, not codes): %s" % _драбина_en(),
+         "  · the ladder (rung, branches, applicable standard and written requirements) — " + _драбина_en(),
          "- formality_branch — %s; %s" % (_ПОЛЯ_EN["formality_branch"], _тип_en(_ВМ.СЦЕНАРІЙ["formality_branch"]))]
     # МОВА-1 (02.10): `part_of_day` — службове, як ці два, але доти його рядка тут не було: модель не
     # бачила ні опису, ні кодів, і «вдень», «по обіді», «на обід» без години губились (проба
@@ -3485,18 +3473,11 @@ _ПРАВИЛО_ПРОФІЛЮ = (
 # вимога знімає здогад; її бажання — її (п.17). Година, частина доби, назва події, важливість і хто там буде —
 # не чинники: вони не кажуть, чия норма діє. Розкид — вибір щабля, а не смуги: смуга — рівно числа щабля.
 _ПРАВИЛО_ОШАТНОСТІ = (
-    "\"formality\" is in \"update\" on every turn once her words, the passport or \"chosen\" say what kind of "
-    "outing it is, also when it does not change; before that it is absent. It is the code of "
-    "one step of the ladder in \"codes\", and \"formality_branch\" with it when the step has a business and a "
-    "social branch, found by one rule for every outing, in this order. (1) A written "
-    "requirement — a dress code on the invitation, a written rule of the place — gives the step whose clothes "
-    "it asks for, and nothing below moves it. (2) Otherwise, the step whose standard in the ladder holds at this outing. (3) One step up when her look there is judged "
-    "on behalf of more than herself: she is evaluated (a job interview, an exam), or she represents others or "
-    "the occasion (she presents, gives a speech or a toast, leads the talks, is the hostess, the one "
-    "celebrated or the closest family of the one celebrated) — never above formal. (4) One step up or down "
-    "only when she says so: she wants to dress up; it is simple, nothing special. Never a reason for a step: "
-    "the part of the day, the event's name, how important, serious or nervous it is to her, who "
-    "will be there. She said nothing more — the step the rule gives.")
+    'Give "formality" in "update" when her words, the passport or "chosen" establish the outing, even if unchanged. '
+    'Return one ladder rung and, when known, its "formality_branch". Follow a written requirement. Otherwise use '
+    'the applicable standard, one rung higher up to formal when she represents others or her appearance is assessed. '
+    'Respect an explicit choice. The event name, time, importance and attendees alone do not determine the rung.')
+
 
 
 # НП-в (принцип власника 01.10: «код має знати те, що може точно порахувати»): видів,

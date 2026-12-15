@@ -99,12 +99,15 @@ class ЧеклістАксесуарів(unittest.TestCase):
         self.assertEqual(пункти["accessories.tights_link"], _нема())
 
     def test_відома_неремонтопридатність_і_здогад_про_шов(self):
-        for ід, стан in (("ж-10498@cultboutique.com.ua", _суджено(0)),
+        for ід, стан in (("ж-10498@cultboutique.com.ua", None),
                         ("ж-09845@emmeliedelage.com", _брак("resoleable"))):
             with self.subTest(ід=ід):
                 речі = [*self.речі[:2], self._зі_запису(ід), self.речі[3]]
                 дріт, _ = self._запит_і_картка(речі)
-                self.assertEqual(дріт["checklist"]["accessories.repairable_shoes"], стан)
+                if стан is None:
+                    self.assertNotIn("accessories.repairable_shoes", дріт["checklist"])
+                else:
+                    self.assertEqual(дріт["checklist"]["accessories.repairable_shoes"], стан)
 
     def test_дорога_живить_час_від_дня_але_досвід_її(self):
         self.день = Ситуація(1, {"пішки_хв": Факт(20, "форма")})

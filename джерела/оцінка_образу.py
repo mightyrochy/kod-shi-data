@@ -2,12 +2,12 @@
 """Оцінка видимої частини її образу. Речі, виправлення, суд ядра і передача доказів на картку."""
 from день_оцінки import підготувати
 from вирок_оцінки import ПРИЧИНА_ДІЛЯНКИ, сцена_для_моделі as _сцена_для_моделі, коди_нема_на_фото, показати, межі
-from заміни_оцінки import зміни_кроками, явний_вибір
+from заміни_оцінки import зміни_кроками
 from ядро import слово_кольору as _СЛК
 from ядро.лінія_носіння import МІСЦЯ_ЛІНІЇ, лінія
 from ядро.поняття import Збій
 from ядро.річ import з_фото, запис_фото
-from ядро.суд import судити_фото
+from ядро.суд import судити_фото, склад_фото
 from ядро.величини.силует import КРАЙ_НА_ЗОНІ, ВИРІЗ
 
 import slots as _СЛОТИ
@@ -55,8 +55,6 @@ def _довжини():
 
 # Код `причина`, коли речі названо, а фото ні (два фото й жодна річ без `photo`): див. `речі_з_відповіді`.
 ФОТО_НЕ_НАЗВАНО = "items_without_photo"
-# Код у `нотатки` речей: «запасна» без речі образу на її місці читається «кадр не показує» (`речі_з_відповіді`).
-ЗАПАСНА_БЕЗ_ОПОРИ = "alternative_without_worn_item"
 # Код у `нотатки` речей: слот моделі розійшовся з видом (`kind`), і слот узято з виду (`речі_з_відповіді`).
 СЛОТ_З_ВИДУ = "slot_from_kind"
 # Код у `нотатки` речей: точний дубль (те саме фото, ті самі коди й рамка) злито з першою (`речі_з_відповіді`).
@@ -274,20 +272,6 @@ def речі_з_відповіді(відповідь, фото, *, з_опис�
         у_кадрі[р["в_образі"]] = р
         вих["речі"].append(р)
     вих["без_речей"] = [ф for ф in фото_ід if not лічба.get(ф)]
-    # ЗАПАСНА БЕЗ РЕЧІ, ЯКІЙ ВОНА ЗАПАСНА: «false — річ, показана НАТОМІСТЬ іншої», а на її місці
-    # (`займають_одне`) жодної речі образу нема — сказане не має опори. Приклад: повтор формату дав
-    # `in_outfit: false` усім чотирьом речам, образ лишився порожнім (`no_item_with_slot`) і картки не було.
-    # Така річ — «кадр не показує» (None, як «unknown»): перша на своєму місці стає в образ, друга на тому ж
-    # місці лишається запасною (`скласти`), і модель оцінки бачить обидві у `worn_unknown`.
-    без_опори = []
-    for р in вих["речі"]:
-        if not з_описами and р["в_образі"] is False and р["слот"] and not any(
-                х is not р and х["в_образі"] is not False and займають_одне(х["слот"], р["слот"])
-                for х in вих["речі"]):
-            р["в_образі"] = None
-            без_опори.append(р["ід"])
-    if без_опори:
-        вих["нотатки"].append("%s: %s" % (ЗАПАСНА_БЕЗ_ОПОРИ, ",".join(без_опори)))
     # Два фото, а модель назвала речі й не сказала, на якому, — це не «на кадрах нема речей»,
     # а вада форми відповіді. Причина кодом (п.12) вмикає повтор формату в показі; після нього — заява з `why`.
     if not вих["речі"] and без_фото and без_фото == len(об["items"]):
@@ -435,40 +419,6 @@ def речі_для_слів(речі):
     return вих
 
 
-# ═══════════ 3. ОБРАЗ: ОДНА РІЧ НА МІСЦЕ, РЕШТА — ЇЇ ЗАПАСНІ ══════════════════════
-займають_одне = _РФ.займають_одне
-
-
-def скласти(речі):
-    """Речі з фото → (образ, запасні, конфлікти) ідами.
-
-    Образ — речі «in_outfit» по одній на місце в структурі (`займають_одне`). Друга річ на те
-    саме місце — не друга сукня в образі, а її запасна: код пробує її як зміну. Хто переміг,
-    названо в `конфлікти`. Її вибір має перевагу, далі діє порядок фото. Річ без слота в
-    образ не стає: їй нема місця, і це сказано."""
-    запасні, конфлікти, слоти = set(), [], {}
-    for р in sorted(речі or [], key=lambda р: not явний_вибір(р)):
-        if (р.get("вимір") or {}).get("причина") == ПРИЧИНА_ДІЛЯНКИ:
-            конфлікти.append(dict(річ=р["ід"], чому=ПРИЧИНА_ДІЛЯНКИ))
-            continue
-        сл = р.get("слот")
-        if not сл:
-            конфлікти.append(dict(річ=р["ід"], чому="no_slot"))
-            continue
-        if р.get("в_образі", True) is False:
-            запасні.add(р["ід"])
-            continue
-        хто = sorted(і for і, с in слоти.items() if займають_одне(сл, с))
-        if хто:
-            запасні.add(р["ід"])
-            конфлікти.append(dict(річ=р["ід"], чому="same_place", з=хто))
-            continue
-        слоти[р["ід"]] = сл
-    # Пріоритет змінює зайнятість місця, порядок показу й адреси лишаються з її переліку.
-    return ([р["ід"] for р in речі or () if р["ід"] in слоти],
-            [р["ід"] for р in речі or () if р["ід"] in запасні], конфлікти)
-
-
 # ═══════════ 4. СУД ОБРАЗУ ЦІЛИМ ════════════════════════════════════════════════
 # Сім'ї правил, на які спирається твердження «що вдало» (`about`): префікс ід правила. Це
 # коди корпусу, не слова: суперечність — знахідка з цим префіксом проти тих самих речей.
@@ -536,16 +486,7 @@ def сценарій_оцінки(екран, слова=None, ситуація=
     пора = _ВМ.ключ("part_of_day", с.get("part_of_day"))
     if "пора" not in сц and пора:
         сц["пора"], звідки["пора"] = пора, _ПП_о.ТЛУМАЧЕННЯ
-    # ── ОШАТНІСТЬ — ЧИСЛО МОВНОЇ МОДЕЛІ ─────────────────────────────────────────
-    # Після НП-в кроку 2 смугу ошатності дає ЛИШЕ число мовної моделі (`формальність.
-    # смуга_ошатності`): пресету нагоди нема. Перекладач `scenario` ставить `formality` і тут
-    # (той самий рядок полів, що на екрані сценарію), але сцена брала зі слів лише нагоду, місце,
-    # дрес-код, опади й градуси — і «Інше» + «гостею на весілля» судилось без смуги: ошатність 2
-    # на весіллі не давала жодної знахідки. Тепер її число стає `ошатність` сцени, як у паспорті.
-    # ── СМУГА ПЛИТКИ — ХОДОМ ПЛИТОК, ЯК НА ЕКРАНІ СЦЕНАРІЮ ─────────────────────────
-    # Плитка «Свято» без слів смуги не мала: на екрані сценарію число дає хід плиток мовної моделі, а
-    # тут його не кликав ніхто — ошатність 2 на святі судилась без знахідки. Тепер показ кличе той
-    # самий хід (`review_tiles`) і шле його `formality` полем `сценарій_плитки`; слова сильніші.
+    # Щабель і гілка надходять з однієї відповіді. Плитка не доповнює іншу норму зі слів.
     for джерело, звідси in ((с, _ПП_о.ТЛУМАЧЕННЯ), (плитки if isinstance(плитки, dict) else {}, "tiles")):
         ф = джерело.get("formality")
         if "ошатність" in сц or not isinstance(ф, dict):
@@ -556,6 +497,8 @@ def сценарій_оцінки(екран, слова=None, ситуація=
             continue
         if 1 <= min(a, b) and max(a, b) <= 10:
             сц["ошатність"], звідки["ошатність"] = [min(a, b), max(a, b)], звідси
+            if гілка := _ВМ.ключ("formality_branch", джерело.get("formality_branch")):
+                сц["гілка_ошатності"], звідки["гілка_ошатності"] = гілка, звідси
     for к, v in _день_із_ситуації(ситуація).items():
         if к not in сц:
             сц[к], звідки[к] = v, "situation"
@@ -729,17 +672,17 @@ def суд_кроками(d):
                                                                   d.get("пікселі_фото") or {}, шкіра))))
     for р in речі:
         р["біля_обличчя"] = _РФ.біля_обличчя(р)
-    образ, запасні, конфлікти = скласти(речі)
-    вих = dict(речі=речі, образ=образ, запасні=запасні, конфлікти=конфлікти,
-               межа_образу=_межа_образу(речі, образ),
-               сцена={к: v for к, v in сцен.items() if not str(к).startswith("_")},
+    вих = склад_фото(речі)
+    образ, запасні, межа = вих["образ"], вих["запасні"], вих["межа_образу"]
+    вих.update(речі=речі, сцена={к: v for к, v in сцен.items() if not str(к).startswith("_")},
                сцена_звідки=звідки, незнайомі_поля=незн)
     if not образ:
         вих.update(суд=dict(findings=[], blockers=[], checklist={}), рівень="unknown", зміни=[],
-                   без_входу=межі(речі, [], сцен), чому="no_item_with_slot")
+                   без_входу=межі(речі, образ, сцен, уточнити=межа["уточнити"]),
+                   чому="needs_confirmation" if межа["уточнити"] else "no_item_with_slot")
         return вих
     записи = {р["ід"]: з_фото(р) for р in речі if р["ід"] in образ or р["ід"] in запасні}
-    невідомих = len(set(вих["межа_образу"]["показані"]).difference(записи))
+    невідомих = len(межа["уточнити"])
     yield
     носіння = _носіння_з_кадру(речі, set(образ))
     виміри = {}
@@ -747,7 +690,7 @@ def суд_кроками(d):
                         носіння=tuple(з for з in носіння if з["item"] in образ), виміри=виміри)
     if isinstance(вирок, Збій):
         raise ValueError(вирок)
-    вих.update(показати(вирок, речі, сцен))
+    вих.update(показати(вирок, речі, сцен, межа))
     yield
     вих["зміни"], вих["зміни_звіт"] = yield from зміни_кроками(
         речі, записи, образ, запасні, вирок, день, профіль, невідомих=невідомих, носіння=носіння, виміри=виміри)
@@ -898,8 +841,7 @@ _НА_ФОТО = ("Judge the items in \"outfit\" for her question. A thing in \"
             "call the outfit incomplete for it, and leave it out of every text, unless her question asks about it; "
             "then answer from those outfit items.")
 _СПІЛЬНІ_ПРАВИЛА_ОЦІНКИ = (
-    "An item in \"worn_unknown\" is one of her options: speak of it as her choice between them, not "
-    "as what she is wearing.",
+    "Leave the wearing status of items in \"worn_unknown\" open until she confirms it.",
     _НА_ФОТО,
     "When the outfit fact shows a single item and its state is known, judge that item itself: its color with her palette and near her face, "
     "its cut and fabric, and her occasion and weather when she named them.",
@@ -937,8 +879,8 @@ _СПІЛЬНІ_ПРАВИЛА_ОЦІНКИ = (
                           "herself, without a photo: take what the list says about such an item over your own "
                           "reading of the photos", треба=True),
         _ЗП.Поле("outfit", "ids of the items you may judge. The outfit fact records shown (items identified as worn "
-                          "together), judged (items you may assess), and needs_confirmation (items whose location she "
-                          "can confirm by pointing to them on the photo). A held outfit fact means the assessment is "
+                          "together), judged (items you may assess), and needs_confirmation (items whose wearing "
+                          "status, slot or location she can clarify). A held outfit fact means the assessment is "
                           "partial. Do not describe the judged items as her entire outfit or say an item awaiting "
                           "confirmation is absent. Give no overall verdict while the outfit fact is held.", треба=True),
         _ЗП.Поле("alternatives", "ids of her items shown as alternatives, not worn in the outfit"),
@@ -951,8 +893,8 @@ _СПІЛЬНІ_ПРАВИЛА_ОЦІНКИ = (
                           '{"f1":"item"}; copy the actual reference and state from the facts.', треба=True),
         _ЗП.Поле("supported", "what works in the outfit by the code's check: an about code with the ids of the "
                               "outfit items the check supports it for"),
-        _ЗП.Поле("worn_unknown", "her items for which the photo does not show whether she wears them or "
-                                 "shows them as an alternative: the code put the first of them in the outfit"),
+        _ЗП.Поле("worn_unknown", "ids awaiting her choice between worn and alternative. Leave them out of "
+                                 "the assessment and all suggested changes"),
         _ЗП.Поле("changes", "changes the code has verified: together=true means all replacements form one "
                             "indivisible change; describe every pair, never suggest just one part. "
                             "Otherwise each replaces one outfit item (\"replace\") with her "
@@ -1251,26 +1193,16 @@ def невідоме_для_моделі(суд_):
     return вих
 
 
-def _межа_образу(речі, образ):
-    """Записаний склад і доступна суду частина з ідами речей для уточнення ділянки."""
-    показані = [р["ід"] for р in речі if р.get("в_образі", True) is True]
-    уточнити = [р["ід"] for р in речі if р.get("в_образі", True) is not False
-                and (р.get("вимір") or {}).get("причина") == ПРИЧИНА_ДІЛЯНКИ]
-    return dict(показані=показані, суджені=list(образ), уточнити=уточнити)
-
-
 def _межа_з_суду(суд_):
-    return суд_.get("межа_образу") or _межа_образу(суд_.get("речі") or [], суд_.get("образ") or [])
+    """Старий запис без межі показує саме той склад, який тоді судили."""
+    if межа := суд_.get("межа_образу"):
+        return межа
+    межа = склад_фото(суд_.get("речі") or [])["межа_образу"]
+    return dict(межа, суджені=list(суд_.get("образ") or []))
 
 
 def _коди_відсутнього_на_фото(суд_, лише_речі=False):
-    коди = коди_нема_на_фото(суд_.get("не_на_фото") or [], лише_речі=лише_речі)
-    межа = _межа_з_суду(суд_)
-    if not межа["уточнити"]:
-        return коди
-    слоти = {_ВМ.код("slot", р.get("слот")) for р in суд_.get("речі") or []
-             if р["ід"] in межа["уточнити"]}
-    return [код for код in коди if код not in слоти and код not in ("top_or_bottom", "more_pieces")]
+    return коди_нема_на_фото(суд_.get("не_на_фото") or [], лише_речі=лише_речі)
 
 
 def дані_оцінки(суд_, питання=None):
@@ -1290,7 +1222,7 @@ def дані_оцінки(суд_, питання=None):
     нема = _коди_відсутнього_на_фото(суд_)
     if нема:
         дані["not_in_photo"] = нема
-    не_видно = [р["ід"] for р in суд_.get("речі") or [] if р.get("в_образі", True) is None]
+    не_видно = _межа_з_суду(суд_).get("носіння")
     if не_видно:
         дані["worn_unknown"] = не_видно
     if питання and not _ВМ.невідомо((питання or {}).get("free_text") if isinstance(питання, dict) else питання):

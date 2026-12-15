@@ -332,7 +332,9 @@ async function оцінитиОбразП(зРозмови = false){
       const хп = await хідЕкрана;
       ОЦ.етапи.мова_шару.push(хп.запис);
       const ф = хп.запис.причина ? null : (хп.внутрішня || {}).formality;
-      if (ф && typeof ф === 'object') сценарійПлитки = {formality: ф};
+      if (ф && typeof ф === 'object'){
+        сценарійПлитки = {formality: ф, formality_branch: хп.внутрішня.formality_branch};
+      }
     }
     /* 2. Опис кожної речі й запис за описом */
     показатиСтанФотоОцінки('оцінка', 'дивлюсь_речі');

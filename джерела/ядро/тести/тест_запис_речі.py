@@ -1104,22 +1104,23 @@ class ОшатністьЗапису(unittest.TestCase):
 
     def test_щабель_речі_й_щабель_нагоди_одна_драбина(self):
         """Пп.17 і 28: щаблі й норми спільні з нагодою, означення в записі без речей-прикладів."""
-        from формальність import ДРАБИНА
+        from ядро.драбина import ДРАБИНА, ЩАБЛІ
 
         сп = запис.ПОЛЯ["dressiness"]["значення"]
-        self.assertEqual(сп["коди"], [щ["код"] for щ in ДРАБИНА])
-        self.assertEqual(запис.ШКАЛИ["ошатність"], [щ["код"] for щ in ДРАБИНА])
+        self.assertEqual(сп["коди"], list(ЩАБЛІ))
+        self.assertEqual(запис.ШКАЛИ["ошатність"], list(ЩАБЛІ))
+        шлях = Path(запис.__file__).with_name("дані") / "мітки_речі.json"
+        ознаки = json.loads(шлях.read_text(encoding="utf-8"))["поля"]["dressiness"]["значення"]["межі"]
         for щ in ДРАБИНА:
-            with self.subTest(щабель=щ["код"]):
-                означення = сп["межі"][щ["код"]]
-                for г in щ["гілки"]:
-                    self.assertIn(г["норма"], означення)
-                    self.assertNotIn(г["одяг"], означення)
-                if щ["вибиває"]:
-                    self.assertNotIn(щ["вибиває"], означення)
+            with self.subTest(щабель=щ.код):
+                норми = [f"{н.гілка} — {н.опис}" if н.гілка else н.опис for н in щ.норми]
+                self.assertEqual(сп["межі"][щ.код], f"Occasion standard: {'; '.join(норми)}. Item cues: {ознаки[щ.код]}")
         картка = запис._картка_поля("dressiness")
-        for приклад in ("a cocktail dress", "an evening gown", "pyjamas", "a hoodie", "an evening bag", "a train", "a corset"):
+        текст_норм = " ".join(н.опис for щ in ДРАБИНА for н in щ.норми)
+        for приклад in ("a cocktail dress", "an evening gown", "pyjamas", "a hoodie", "an evening bag", "a train", "a corset",
+                        "a workout", "a walk in the park", "a job interview", "a reception with protocol"):
             with self.subTest(приклад=приклад):
+                self.assertNotIn(приклад, текст_норм)
                 self.assertNotIn(приклад, картка)
 
 

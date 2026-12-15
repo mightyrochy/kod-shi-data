@@ -13,6 +13,7 @@
   let contextWords='', originator=null, extra='', pageMode='', headerKey='', scheduled=false, other=false;
   const titles={'сценарій':'Образ','профіль':'Мій профіль','старт':'Мій профіль','оцінка':'Оцінити вбрання','сценарії':'Мої нагоди','образи':'Образ','бібліотека':'Мої образи','палітра':'Барви','очікування':'Збираю образи'};
   const actions=new Map();
+  let screenProfile;
   // Five minutes away is a fresh visit; brief app switches keep the conversation uninterrupted.
   const resumeAfter=5*60*1000;
   let hiddenAt=null,introTimer=null,intro=null,opened=false;
@@ -50,13 +51,21 @@
   sheet.addEventListener('close',()=>{if(sheet.open)return;if(originator?.isConnected)originator.focus({preventScroll:true});originator=null;});
   sheet.addEventListener('click',ev=>{if(ev.target===sheet){const r=sheet.getBoundingClientRect();if(ev.clientX<r.left||ev.clientX>r.right||ev.clientY<r.top||ev.clientY>r.bottom)close();}});
   function say(text){node('mirror-chat-status').textContent=text;}
+  function showLatest(){
+    requestAnimationFrame(()=>{
+      const letter=node('mirror-letter');
+      if(letter.clientHeight)letter.scrollTop=letter.scrollHeight;
+    });
+  }
   function setDrawer(open,focus=false){
+    const wasOpen=drawerOpen;
     const home=document.documentElement.dataset.pairPage==='mirror';
     drawerOpen=!!open&&!home;const expanded=home||!mobile.matches||drawerOpen;
     document.documentElement.dataset.drawer=expanded?'open':'closed';
     node('pair-handle').setAttribute('aria-expanded',String(expanded));
     node('pair-curtain').hidden=!(mobile.matches&&drawerOpen);
     work.inert=mobile.matches&&drawerOpen;document.querySelector('.pair-mast').inert=work.inert;
+    if(!wasOpen&&drawerOpen&&following)showLatest();
     if(focus)node('чат-поле').focus({preventScroll:true});
   }
   function keyboardSpace(){
@@ -67,7 +76,7 @@
   window.visualViewport?.addEventListener('resize',keyboardSpace);
   mobile.addEventListener('change',()=>{keyboardSpace();setDrawer(false);schedule();});
   function available(){return !!Екран.стан.запущено;}
-  function closeExtras(){if(extra){extra='';offerContext();node('mirror-extras').replaceChildren();node('mirror-extras').hidden=true;delete document.documentElement.dataset.extra;headerKey='';}}
+  function closeExtras(){if(extra){if(extra==='replacement')window.Rack?.leaveReplacement();extra='';offerContext();node('mirror-extras').replaceChildren();node('mirror-extras').hidden=true;delete document.documentElement.dataset.extra;headerKey='';}}
   function route(mode,focus=true){
     if(!available())return;
     if(режимЕкрана()==='очікування'&&зрізЗбиранняП().зайнято){say('Триває збирання образу.');return;}
@@ -81,6 +90,7 @@
   }
   function showExtra(key, title, content,controls='',context=null){
     if(!available())return;
+    if(extra==='replacement')window.Rack?.leaveReplacement();
     if(Екран.стан.аркуш)закритиАркуш();close();
     const changed=extra!==key;extra=key;offerContext(context?.[0],context?.[1],context?.[2]);document.documentElement.dataset.extra=key;
     const el=node('mirror-extras');el.hidden=false;el.innerHTML=content;
@@ -185,6 +195,14 @@
       return;
     }
     const mode=режимЕкрана()||'сценарій';document.documentElement.dataset.room=mode;
+    if(screenProfile!==undefined&&screenProfile!==activeProfile()){
+      close();closeExtras();setDrawer(false);say('');
+      node('mirror-sheet-content').replaceChildren();
+      node('mirror-saved-manual').replaceChildren();
+      delete node('mirror-saved-manual').dataset.revision;
+      window.Rack?.resetScreen();
+    }
+    screenProfile=activeProfile();
     if(pageMode&&pageMode!==mode){closeExtras();setDrawer(false);say('');work.scrollTop=0;}
     pageMode=mode;
     const feedback=node('pair-feedback'),inCase=mode==='сценарій',review=mode==='оцінка'&&!extra;
@@ -206,7 +224,7 @@
     if(mode==='бібліотека'&&!extra){nativeSeals();node('mirror-saved-manual').hidden=pair.blindShelf();if(!pair.blindShelf())window.Rack?.library();}
     const last=ЧАТ_П.at(-1);
     if(last!==lastTurn&&last&&following&&(!mobile.matches||drawerOpen||document.documentElement.dataset.pairPage==='mirror')){
-      requestAnimationFrame(()=>{const letter=node('mirror-letter');letter.scrollTop=letter.scrollHeight;});
+      showLatest();
     }
     lastTurn=last;decorateChoices();renderPerson();
   }
@@ -289,7 +307,7 @@
     const note={хто:'людина',текст:text,тема:'сценарій',локальна:globalThis.crypto?.randomUUID?.()||Date.now().toString(36)};
     if(photos.length)note.фото=photos;
     if(ЧАТ_ГОЛОСОМ_П)note.голосом=true;
-    following=true;ЧАТ_П.push(note);ЧАТ_ГОЛОСОМ_П=false;ФОТО_ВКЛАДЕНІ_П=[];input.value='';
+    following=true;ЧАТ_П.push(note);новийВвідРозмовиП();
     позначитиЗміну();показатиРозмову();зберегтиЧернетку();close();say('Збережено в нагоді.');schedule();
   }
   function modelReady(){return !localNotes()&&!!МІСТ_П.токен;}
@@ -325,6 +343,7 @@
       const size=new ResizeObserver(()=>decorateChoices());size.observe(node('mirror-choices'));size.observe(node('аркуш'));size.observe(node('pair-scene'));size.observe(node('пал-картка'));
     }
     const handle=node('pair-handle'),letter=node('mirror-letter');
+    node('чат-слати').addEventListener('click',()=>{following=true;});
     handle.addEventListener('click',()=>{if(mobile.matches)setDrawer(!drawerOpen);});
     node('pair-curtain').addEventListener('click',()=>setDrawer(false));
     let y=null,lastSwipe=0;
@@ -332,7 +351,7 @@
     handle.addEventListener('touchend',ev=>{if(y===null)return;const delta=ev.changedTouches[0].clientY-y;y=null;
       if(Math.abs(delta)>25){lastSwipe=Date.now();setDrawer(delta<0);}},{passive:true});
     handle.addEventListener('click',ev=>{if(Date.now()-lastSwipe<400)ev.stopImmediatePropagation();},true);
-    letter.addEventListener('scroll',()=>{following=letter.scrollHeight-letter.scrollTop-letter.clientHeight<75;},{passive:true});
+    letter.addEventListener('scroll',()=>{if(letter.clientHeight)following=letter.scrollHeight-letter.scrollTop-letter.clientHeight<75;},{passive:true});
     for(const id of ['ф-зріст','ф-портрет'])if(node(id))new MutationObserver(schedule).observe(node(id),{subtree:true,childList:true,attributes:true,attributeFilter:['src']});
     document.addEventListener('keydown',ev=>{if(ev.key==='Escape'&&drawerOpen&&!sheet.open&&!Екран.стан.аркуш){setDrawer(false);handle.focus({preventScroll:true});}});
     document.addEventListener('click',protectModel,true);
@@ -356,8 +375,21 @@
     'ask-review':()=>{setDrawer(false);node('оц-питання').focus();},
     'body-photo':()=>pair.handlers['pair-photo'](),'take-photo':()=>startWords('Збери образ під мою річ.',true)};
   const pair=window.createMirrorPair({node,ik,escape,button,money,tone,dialog,close,route,showExtra,closeExtras,
-    available,hasCase,heading:setHeading,refresh:schedule,closeDrawer:()=>setDrawer(false),openDrawer:focus=>setDrawer(true,focus)});
+    available,currentExtra:()=>extra,hasCase,heading:setHeading,refresh:schedule,closeDrawer:()=>setDrawer(false),openDrawer:focus=>setDrawer(true,focus)});
   for(const [k,v] of Object.entries({...handlers,...pair.handlers}))actions.set(k,v);
-  window.MirrorRoom={pair,ik,escape,modelReady,button,money,tone,dialog,close,route,showExtra,startWords,say,currentExtra:()=>extra,activeProfile,available,register:(k,fn)=>actions.set(k,fn),refresh:schedule};
+  function screens(){
+    if(!available()||режимЕкрана()==='очікування'&&зрізЗбиранняП().зайнято)return [];
+    return pair.screens().filter(s=>actions.has(s.ід));
+  }
+  async function openScreen(id){
+    const screen=screens().find(s=>s.ід===id);
+    if(!screen)return null;
+    if(!screen.тут)await actions.get(id)();
+    const reached=screens().find(s=>s.ід===id&&s.тут);
+    if(!reached)return null;
+    setDrawer(false);
+    return reached.назва;
+  }
+  window.MirrorRoom={screens,openScreen,pair,ik,escape,modelReady,button,money,tone,dialog,close,route,showExtra,startWords,say,currentExtra:()=>extra,activeProfile,available,register:(k,fn)=>actions.set(k,fn),refresh:schedule};
   start();
 })();
