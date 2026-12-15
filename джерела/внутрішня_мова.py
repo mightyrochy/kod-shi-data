@@ -2198,9 +2198,6 @@ def _опис_keep_by():
     "outfit_lustre_backgrounds_several": "count is the number of visible surfaces with confirmed soft lustre. "
                                          "Several soft backgrounds compete. Consider a single such background. "
                                          "Alternatives have been tried in this outfit.",
-    "material_role_conflict": "The observed shape retention and folds of this finished garment contradict "
-                              "the material_role you assigned. Revise the intended line. This concerns the intended "
-                              "effect only, not garment quality or fit on her body.",
     "outfit_no_third_piece": "fewer than three pieces of this outfit are surely in view — a top and a bottom count "
                              "one each, a dress two, and a third piece is an outer layer, belt, scarf or jewellery; "
                              "besides the large items the outfit has only shoes; an item under the outer layer is "
