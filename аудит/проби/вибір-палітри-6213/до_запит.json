@@ -1,0 +1,711 @@
+{
+ "ж3_мороз_зміна_з_чату": {
+  "ключі": [
+   "answer_schema",
+   "bases",
+   "case",
+   "day",
+   "person",
+   "reason_codes",
+   "schemes",
+   "task"
+  ],
+  "день": [
+   "dress_code",
+   "duration_hours",
+   "formality",
+   "formality_range",
+   "light",
+   "month",
+   "movement",
+   "occasion",
+   "place",
+   "precipitation",
+   "role",
+   "salt",
+   "season",
+   "stages",
+   "surface",
+   "unknown",
+   "walk_min",
+   "weather_band",
+   "weather_band_range",
+   "weekday",
+   "wind_band"
+  ],
+  "людина": [
+   "axes",
+   "contrast",
+   "eyes",
+   "hair",
+   "skin",
+   "undertone"
+  ],
+  "схеми": [
+   {
+    "rank": 1,
+    "scheme": "neutrals_plus_accent",
+    "weight": "core",
+    "advised": true,
+    "reliability": 1,
+    "notes": [
+     {
+      "code": "light_dark_plus_accent_natural",
+      "values": {},
+      "recipient": "woman",
+      "source": "unknown",
+      "choice": "unknown",
+      "rank": null,
+      "item_ids": [],
+      "key": "s_28f6bc68c6be41fa31ee3841"
+     }
+    ]
+   },
+   {
+    "rank": 2,
+    "scheme": "muted_complementary",
+    "weight": "usual",
+    "advised": true,
+    "reliability": 4,
+    "notes": [
+     {
+      "code": "cleaner_side_against_base",
+      "values": {},
+      "recipient": "woman",
+      "source": "unknown",
+      "choice": "unknown",
+      "rank": null,
+      "item_ids": [],
+      "key": "s_24df94f0e95de295f92694d1"
+     },
+     {
+      "code": "contrast_takes_more_colour",
+      "values": {},
+      "recipient": "woman",
+      "source": "unknown",
+      "choice": "unknown",
+      "rank": null,
+      "item_ids": [],
+      "key": "s_9c7692631165be6e8cfd7ab1"
+     },
+     {
+      "code": "cleaner_side_needs_photo",
+      "values": {},
+      "recipient": "woman",
+      "source": "unknown",
+      "choice": "unknown",
+      "rank": null,
+      "item_ids": [],
+      "key": "s_d198c4d91601a54bf7f575a1"
+     }
+    ]
+   },
+   {
+    "rank": 3,
+    "scheme": "analogous",
+    "weight": "usual",
+    "advised": true,
+    "reliability": 3,
+    "notes": [
+     {
+      "code": "analogous_needs_jump",
+      "values": {},
+      "recipient": "woman",
+      "source": "unknown",
+      "choice": "unknown",
+      "rank": null,
+      "item_ids": [],
+      "key": "s_45981051abaf4a455e7faa34"
+     },
+     {
+      "code": "analogous_flat_on_vivid",
+      "values": {},
+      "recipient": "woman",
+      "source": "unknown",
+      "choice": "unknown",
+      "rank": null,
+      "item_ids": [],
+      "key": "s_dc8e596ff08b3c762f30b223"
+     }
+    ]
+   },
+   {
+    "rank": 4,
+    "scheme": "tonal",
+    "weight": "borderline",
+    "advised": true,
+    "reliability": 2,
+    "notes": [
+     {
+      "code": "tonal_only_wide_works",
+      "values": {},
+      "recipient": "woman",
+      "source": "unknown",
+      "choice": "unknown",
+      "rank": null,
+      "item_ids": [],
+      "key": "s_a30a8c931aa8ac8a4c8024ee"
+     },
+     {
+      "code": "tonal_narrow_flattens",
+      "values": {},
+      "recipient": "woman",
+      "source": "unknown",
+      "choice": "unknown",
+      "rank": null,
+      "item_ids": [],
+      "key": "s_9733fb3935a0ffc56f833962"
+     }
+    ]
+   },
+   {
+    "rank": 5,
+    "scheme": "triad",
+    "weight": "statement",
+    "advised": false,
+    "reliability": 5,
+    "notes": [
+     {
+      "code": "rarer_than_everyday",
+      "values": {},
+      "recipient": "woman",
+      "source": "unknown",
+      "choice": "unknown",
+      "rank": null,
+      "item_ids": [],
+      "key": "s_c98e186cf9c305ce3ef59b09"
+     },
+     {
+      "code": "triad_three_families_limit",
+      "values": {},
+      "recipient": "woman",
+      "source": "unknown",
+      "choice": "unknown",
+      "rank": null,
+      "item_ids": [],
+      "key": "s_c4846a484db119f9ed85d2a5"
+     }
+    ]
+   },
+   {
+    "rank": 6,
+    "scheme": "contrast_mismatch",
+    "weight": "statement",
+    "advised": false,
+    "notes": [
+     {
+      "code": "contrast_mismatch_levels",
+      "values": {
+       "look_level": "low",
+       "own_level": "high"
+      },
+      "recipient": "woman",
+      "source": "unknown",
+      "choice": "unknown",
+      "rank": null,
+      "item_ids": [],
+      "key": "s_2570e7bb88db65739900226a"
+     }
+    ]
+   }
+  ],
+  "основ": 145,
+  "поля_основи": [
+   "colour",
+   "family",
+   "fit",
+   "id",
+   "lightness",
+   "rank",
+   "saturation",
+   "temperature"
+  ],
+  "власний_вибір": null
+ },
+ "ж2_йога_зранку": {
+  "ключі": [
+   "answer_schema",
+   "bases",
+   "case",
+   "day",
+   "person",
+   "reason_codes",
+   "schemes",
+   "task"
+  ],
+  "день": [
+   "dress_code",
+   "duration_hours",
+   "formality",
+   "formality_range",
+   "light",
+   "month",
+   "movement",
+   "occasion",
+   "place",
+   "precipitation",
+   "role",
+   "salt",
+   "season",
+   "stages",
+   "surface",
+   "unknown",
+   "walk_min",
+   "weather_band",
+   "weather_band_range",
+   "weekday",
+   "wind_band"
+  ],
+  "людина": [
+   "axes",
+   "contrast",
+   "eyes",
+   "hair",
+   "skin",
+   "undertone"
+  ],
+  "схеми": [
+   {
+    "rank": 1,
+    "scheme": "tonal",
+    "weight": "core",
+    "advised": true,
+    "reliability": 2,
+    "notes": [
+     {
+      "code": "native_to_her_soft_contrast",
+      "values": {},
+      "recipient": "woman",
+      "source": "unknown",
+      "choice": "unknown",
+      "rank": null,
+      "item_ids": [],
+      "key": "s_b4e24be24690e5bf5c0b21d5"
+     },
+     {
+      "code": "same_fabric_reads_flat",
+      "values": {},
+      "recipient": "woman",
+      "source": "unknown",
+      "choice": "unknown",
+      "rank": null,
+      "item_ids": [],
+      "key": "s_229d4ad9e4d1cfebfeb30668"
+     }
+    ]
+   },
+   {
+    "rank": 2,
+    "scheme": "analogous",
+    "weight": "core",
+    "advised": true,
+    "reliability": 3,
+    "notes": [
+     {
+      "code": "same_calm_contrast",
+      "values": {},
+      "recipient": "woman",
+      "source": "unknown",
+      "choice": "unknown",
+      "rank": null,
+      "item_ids": [],
+      "key": "s_20bc85b9ffb3ac8031dd76f1"
+     },
+     {
+      "code": "analogous_close_to_tonal",
+      "values": {},
+      "recipient": "woman",
+      "source": "unknown",
+      "choice": "unknown",
+      "rank": null,
+      "item_ids": [],
+      "key": "s_158164a8c6a574b44d91991a"
+     }
+    ]
+   },
+   {
+    "rank": 3,
+    "scheme": "neutrals_plus_accent",
+    "weight": "usual",
+    "advised": true,
+    "reliability": 1,
+    "notes": [
+     {
+      "code": "accent_keep_muted",
+      "values": {},
+      "recipient": "woman",
+      "source": "unknown",
+      "choice": "unknown",
+      "rank": null,
+      "item_ids": [],
+      "key": "s_30358f58da2bb5a99829e599"
+     },
+     {
+      "code": "loud_accent_pulls_from_face",
+      "values": {},
+      "recipient": "woman",
+      "source": "unknown",
+      "choice": "unknown",
+      "rank": null,
+      "item_ids": [],
+      "key": "s_aed6766781b6d462830b0910"
+     }
+    ]
+   },
+   {
+    "rank": 4,
+    "scheme": "muted_complementary",
+    "weight": "borderline",
+    "advised": true,
+    "reliability": 4,
+    "notes": [
+     {
+      "code": "both_sides_muted",
+      "values": {},
+      "recipient": "woman",
+      "source": "unknown",
+      "choice": "unknown",
+      "rank": null,
+      "item_ids": [],
+      "key": "s_ed78081a0d24659a555a03f1"
+     },
+     {
+      "code": "boldest_everyday_move",
+      "values": {},
+      "recipient": "woman",
+      "source": "unknown",
+      "choice": "unknown",
+      "rank": null,
+      "item_ids": [],
+      "key": "s_147a456b0e5b8ee592c4c93c"
+     },
+     {
+      "code": "second_side_small_patch",
+      "values": {},
+      "recipient": "woman",
+      "source": "unknown",
+      "choice": "unknown",
+      "rank": null,
+      "item_ids": [],
+      "key": "s_1bbe2138c7b9286c9891509a"
+     },
+     {
+      "code": "pair_pulls_look_on_itself",
+      "values": {},
+      "recipient": "woman",
+      "source": "unknown",
+      "choice": "unknown",
+      "rank": null,
+      "item_ids": [],
+      "key": "s_103805b424ce823b70cb6750"
+     }
+    ]
+   },
+   {
+    "rank": 5,
+    "scheme": "triad",
+    "weight": "statement",
+    "advised": false,
+    "reliability": 5,
+    "notes": [
+     {
+      "code": "rarer_than_everyday",
+      "values": {},
+      "recipient": "woman",
+      "source": "unknown",
+      "choice": "unknown",
+      "rank": null,
+      "item_ids": [],
+      "key": "s_c98e186cf9c305ce3ef59b09"
+     },
+     {
+      "code": "triad_three_families_limit",
+      "values": {},
+      "recipient": "woman",
+      "source": "unknown",
+      "choice": "unknown",
+      "rank": null,
+      "item_ids": [],
+      "key": "s_c4846a484db119f9ed85d2a5"
+     }
+    ]
+   },
+   {
+    "rank": 6,
+    "scheme": "contrast_mismatch",
+    "weight": "statement",
+    "advised": false,
+    "notes": [
+     {
+      "code": "contrast_mismatch_levels",
+      "values": {
+       "look_level": "high",
+       "own_level": "low"
+      },
+      "recipient": "woman",
+      "source": "unknown",
+      "choice": "unknown",
+      "rank": null,
+      "item_ids": [],
+      "key": "s_6df43eb6c7b3d42b10153356"
+     }
+    ]
+   }
+  ],
+  "основ": 146,
+  "поля_основи": [
+   "colour",
+   "family",
+   "fit",
+   "id",
+   "lightness",
+   "rank",
+   "saturation",
+   "temperature"
+  ],
+  "власний_вибір": null
+ },
+ "ж2_похорон_срібло": {
+  "ключі": [
+   "answer_schema",
+   "bases",
+   "case",
+   "day",
+   "person",
+   "reason_codes",
+   "schemes",
+   "task"
+  ],
+  "день": [
+   "dress_code",
+   "duration_hours",
+   "formality",
+   "formality_range",
+   "light",
+   "month",
+   "movement",
+   "occasion",
+   "place",
+   "precipitation",
+   "role",
+   "salt",
+   "season",
+   "stages",
+   "surface",
+   "unknown",
+   "walk_min",
+   "weather_band",
+   "weather_band_range",
+   "weekday",
+   "wind_band"
+  ],
+  "людина": [
+   "axes",
+   "contrast",
+   "eyes",
+   "hair",
+   "skin",
+   "undertone"
+  ],
+  "схеми": [
+   {
+    "rank": 1,
+    "scheme": "tonal",
+    "weight": "core",
+    "advised": true,
+    "reliability": 2,
+    "notes": [
+     {
+      "code": "native_to_her_soft_contrast",
+      "values": {},
+      "recipient": "woman",
+      "source": "unknown",
+      "choice": "unknown",
+      "rank": null,
+      "item_ids": [],
+      "key": "s_b4e24be24690e5bf5c0b21d5"
+     },
+     {
+      "code": "same_fabric_reads_flat",
+      "values": {},
+      "recipient": "woman",
+      "source": "unknown",
+      "choice": "unknown",
+      "rank": null,
+      "item_ids": [],
+      "key": "s_229d4ad9e4d1cfebfeb30668"
+     }
+    ]
+   },
+   {
+    "rank": 2,
+    "scheme": "analogous",
+    "weight": "core",
+    "advised": true,
+    "reliability": 3,
+    "notes": [
+     {
+      "code": "same_calm_contrast",
+      "values": {},
+      "recipient": "woman",
+      "source": "unknown",
+      "choice": "unknown",
+      "rank": null,
+      "item_ids": [],
+      "key": "s_20bc85b9ffb3ac8031dd76f1"
+     },
+     {
+      "code": "analogous_close_to_tonal",
+      "values": {},
+      "recipient": "woman",
+      "source": "unknown",
+      "choice": "unknown",
+      "rank": null,
+      "item_ids": [],
+      "key": "s_158164a8c6a574b44d91991a"
+     }
+    ]
+   },
+   {
+    "rank": 3,
+    "scheme": "neutrals_plus_accent",
+    "weight": "usual",
+    "advised": true,
+    "reliability": 1,
+    "notes": [
+     {
+      "code": "accent_keep_muted",
+      "values": {},
+      "recipient": "woman",
+      "source": "unknown",
+      "choice": "unknown",
+      "rank": null,
+      "item_ids": [],
+      "key": "s_30358f58da2bb5a99829e599"
+     },
+     {
+      "code": "loud_accent_pulls_from_face",
+      "values": {},
+      "recipient": "woman",
+      "source": "unknown",
+      "choice": "unknown",
+      "rank": null,
+      "item_ids": [],
+      "key": "s_aed6766781b6d462830b0910"
+     }
+    ]
+   },
+   {
+    "rank": 4,
+    "scheme": "muted_complementary",
+    "weight": "borderline",
+    "advised": true,
+    "reliability": 4,
+    "notes": [
+     {
+      "code": "both_sides_muted",
+      "values": {},
+      "recipient": "woman",
+      "source": "unknown",
+      "choice": "unknown",
+      "rank": null,
+      "item_ids": [],
+      "key": "s_ed78081a0d24659a555a03f1"
+     },
+     {
+      "code": "boldest_everyday_move",
+      "values": {},
+      "recipient": "woman",
+      "source": "unknown",
+      "choice": "unknown",
+      "rank": null,
+      "item_ids": [],
+      "key": "s_147a456b0e5b8ee592c4c93c"
+     },
+     {
+      "code": "second_side_small_patch",
+      "values": {},
+      "recipient": "woman",
+      "source": "unknown",
+      "choice": "unknown",
+      "rank": null,
+      "item_ids": [],
+      "key": "s_1bbe2138c7b9286c9891509a"
+     },
+     {
+      "code": "pair_pulls_look_on_itself",
+      "values": {},
+      "recipient": "woman",
+      "source": "unknown",
+      "choice": "unknown",
+      "rank": null,
+      "item_ids": [],
+      "key": "s_103805b424ce823b70cb6750"
+     }
+    ]
+   },
+   {
+    "rank": 5,
+    "scheme": "triad",
+    "weight": "statement",
+    "advised": false,
+    "reliability": 5,
+    "notes": [
+     {
+      "code": "rarer_than_everyday",
+      "values": {},
+      "recipient": "woman",
+      "source": "unknown",
+      "choice": "unknown",
+      "rank": null,
+      "item_ids": [],
+      "key": "s_c98e186cf9c305ce3ef59b09"
+     },
+     {
+      "code": "triad_three_families_limit",
+      "values": {},
+      "recipient": "woman",
+      "source": "unknown",
+      "choice": "unknown",
+      "rank": null,
+      "item_ids": [],
+      "key": "s_c4846a484db119f9ed85d2a5"
+     }
+    ]
+   },
+   {
+    "rank": 6,
+    "scheme": "contrast_mismatch",
+    "weight": "statement",
+    "advised": false,
+    "notes": [
+     {
+      "code": "contrast_mismatch_levels",
+      "values": {
+       "look_level": "high",
+       "own_level": "low"
+      },
+      "recipient": "woman",
+      "source": "unknown",
+      "choice": "unknown",
+      "rank": null,
+      "item_ids": [],
+      "key": "s_6df43eb6c7b3d42b10153356"
+     }
+    ]
+   }
+  ],
+  "основ": 146,
+  "поля_основи": [
+   "colour",
+   "family",
+   "fit",
+   "id",
+   "lightness",
+   "rank",
+   "saturation",
+   "temperature"
+  ],
+  "власний_вибір": null
+ }
+}
