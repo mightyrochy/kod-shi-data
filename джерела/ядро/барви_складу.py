@@ -108,13 +108,15 @@ def placements(item):
         share = row.get("share")
         if type(share) in (int, float) and 0 < share <= entry.get("item_share", 1):
             entry["share"] = share
+        elif share is not None and share != UNKNOWN:
+            entry["invalid_share"] = True
         if entry not in bound:
             bound.append(entry)
     return tuple(bound)
 
 
 def print_shares(item, palette):
-    """Split out other parts only when every palette entry has an unambiguous role."""
+    """Return guaranteed print areas only if unassigned area cannot change the winner."""
     rows = placements(item)
     if not rows:
         return [entry["share"] for entry in palette]
@@ -122,23 +124,32 @@ def print_shares(item, palette):
     shares = {entry["shade"]: entry["share"] for entry in palette}
     groups = {}
     for row in rows:
+        if row.get("invalid_share"):
+            return None
         printed = row["role"] == "motif" or (
             row["role"] == "ground" and (row["part"] == "body" or row["part"] in pattern_parts))
         shade = row.get("shade")
         if printed and shade not in shares:
             return None
         groups.setdefault(shade, []).append((printed, row.get("share")))
-    result = []
+    bounds = []
     for shade, total in shares.items():
-        uses = groups.get(shade)
+        uses = groups.get(shade, ())
         if not uses:
-            return None
-        if all(printed for printed, _ in uses):
-            result.append(total)
-        elif not any(printed for printed, _ in uses):
-            result.append(0)
-        elif all(area is not None for _, area in uses) and round(sum(area for _, area in uses), 4) == round(total, 4):
-            result.append(sum(area for printed, area in uses if printed))
+            bounds.append((0, total))
+        elif all(area is None for _, area in uses):
+            # Only a role is given. A shade shared with trim has no known split.
+            bounds.append((total if all(p for p, _ in uses) else 0,
+                           total if any(p for p, _ in uses) else 0))
         else:
-            return None
-    return result
+            included = round(sum(area for printed, area in uses if printed and area is not None), 8)
+            excluded = round(sum(area for printed, area in uses if not printed and area is not None), 8)
+            upper = round(total - excluded, 8)
+            if included > upper:
+                return None
+            bounds.append((included, upper))
+    lower = [minimum for minimum, _ in bounds]
+    winner = max(range(len(lower)), key=lower.__getitem__)
+    if any(upper >= lower[winner] for i, (_, upper) in enumerate(bounds) if i != winner):
+        return None
+    return lower

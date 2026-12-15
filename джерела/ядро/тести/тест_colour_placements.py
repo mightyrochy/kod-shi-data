@@ -78,3 +78,16 @@ class ColourPlacements(unittest.TestCase):
         self.assertNotIn("item_share", belt)
         palette = item.код["colour"].значення
         self.assertEqual(colours.print_shares(item, palette), [p["share"] for p in palette])
+
+    def test_unassigned_area_may_change_the_dominant_shade(self):
+        record = {"місце": "верх", "код": {
+            "colour": [{"shade": "vivid_red", "share": .6}, {"shade": "white", "share": .4}],
+            "print": [{"motif": "floral", "contrast": "high", "placement": "all_over"}],
+            "colour_placements": [{"shade": "vivid_red", "role": "ground", "part": "body", "share": .1},
+                                  {"shade": "white", "role": "motif", "part": "body", "share": .4}]}}
+        for amount in (.1, .4, .7):
+            with self.subTest(amount=amount):
+                record["код"]["colour_placements"][0]["share"] = amount
+                self.assertEqual(check(read(record))[DOMINANT].стан()["стан"], "немає_входу")
+        record["код"]["colour_placements"][0]["share"] = .5
+        self.assertEqual(check(read(record))[DOMINANT].іди, ("item",))
