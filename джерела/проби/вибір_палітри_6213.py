@@ -79,7 +79,7 @@ def повторити(тека, відповідь, каталог):
     assert старий["day"] == вибір["day"], [к for к in старий["day"] if старий["day"][к] != вибір["day"].get(к)]
     assert вибір["day"] == складання["day"]
     assert вибір["case"] == складання["case"]
-    assert вибір["person"] == складання["person"]["palette"]["value"]["person"]
+    assert вибір["person"] == складання["person"]["colouring"]
     assert план["основа"]["блок"] == відповідь["base"]
     assert план["дані"]["scheme"] == _складання(складання)["схема"]
     assert "practical" not in _складання(складання)["поля_палітри"]
