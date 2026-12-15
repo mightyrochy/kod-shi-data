@@ -653,7 +653,139 @@ async function звіритиЧатМіжЕкранами(){
   } finally { ядро.закрити(); дом.window.close(); }
 }
 
+async function звіритиДіїРечей(){
+  розділ("Речі, покупки й ручні образи з кнопок та з розмови");
+  const {дом,w,d,помилки}=сторінка({url:"https://mightyrochy.github.io/kod-shi-data/показ.html#міст=http://localhost:8787&т=tok-a1&модель_мови=нема"});
+  const ядро=ядроПітонаПроцесом();
+  try{
+    await чекатиСтарт(w);
+    await w.eval("створитиПрофіль()");
+    const R=w.MirrorRoom, ключ="дзеркало:речі:1:"+R.activeProfile(), стан=()=>w.читатиКв(ключ);
+    const дія=(ім,батько=d)=>батько.querySelector('[data-ux="'+ім+'"]');
+    const екран=ім=>R.currentExtra()===ім;
+    const форма=ім=>d.getElementById(ім);
+    const сукня={id:"sku-1",name:"Сукня",shop:"Крамниця",price:1200,slot:"dress"};
+    const блуза={id:"own-2",name:"Блуза",slot:"top",image:"data:image/jpeg;base64,AAAA"};
+    await w.писатиКв(ключ,{version:1,closet:[блуза],outfit:{id:"",side:0,name:"",sets:[[],[]]},
+      saved:[],compare:{left:сукня,right:блуза,decision:""}});
+    let вибрати, слова, запит;
+    w.__містРечей=(ім,дані)=>ядро.виклик(JSON.stringify(дані));
+    w.__модельРечей=async з=>{
+      запит=JSON.parse(з.модель.messages[0].content);
+      const id=вибрати(запит.rack_actions||[])?.id||"unknown";
+      const хід={reply:"Спершу подивлюся.",need:"none",app_action:{intent:"requested",quote:слова,tool:{name:"rack_action",args:{id}}}};
+      return {текст:JSON.stringify(заДоговоромРозмови(номериСлів(хід,з),з.модель.response_format.json_schema.schema))};
+    };
+    w.eval("ПРОФІЛЬ_СТВОРЕНО=true; режим('сценарій'); містП=window.__містРечей; підняти_міст_показу=async()=>{}; відповідьМоделіЯдруП=window.__модельРечей");
+    async function сказати(текст,вибір){
+      слова=текст; вибрати=вибір; форма("чат-поле").value=текст;
+      await w.eval("слатиЧатП()");
+      return w.eval("ЧАТ_П.at(-1).інструмент");
+    }
+    await R.openScreen("buy");
+    дія("rack-decide").click();
+    await чекатиНа(()=>форма("mirror-extras").textContent.includes("У гардеробі"),"покупку додано");
+    await R.openScreen("closet");
+    дія("rack-item").click();
+    await чекатиНа(()=>дія("rack-remove-own"),"картка покупки");
+    дія("rack-remove-own").click(); дія("rack-delete-own").click();
+    await чекатиНа(()=>!форма("mirror-sheet").open,"видалення покупки");
+    await R.openScreen("buy");
+    тест("Після видалення покупки стан порівняння і підпис кнопки відповідають гардеробу",
+      !(await стан()).compare.decision && дія("rack-decide").textContent==="Беру");
+    const брати=список=>список.find(д=>д.name.includes("Беру"));
+    const взято=await сказати("Беру сукню",брати);
+    тест("Команда через ядро повернула покупку саме в цей гардероб і показала один результат",
+      взято?.done && (await стан()).closet.map(р=>р.id).join()==="sku-1,own-2"
+      && форма("mirror-extras").textContent.includes("У гардеробі") && !w.eval("ЧАТ_П.at(-1).текст")
+      && !!d.querySelector("#чат-стрічка .репліка:last-child .картка-інструмента")?.textContent,запит?.rack_actions);
+    if(!взято?.done)return;
+    await R.openScreen("closet");
+    const дляБлузи=слово=>список=>список.find(д=>д.name.includes("Блуза")&&д.name.includes(слово));
+    const запитПрибрати=await сказати("Прибери блузу",дляБлузи("Прибрати"));
+    тест("Видалення вимагає окремого підтвердження, знімок і кнопка підтвердження відсутні в переліку",
+      запитПрибрати?.чекає_підтвердження && !запитПрибрати.done && форма("mirror-sheet").open
+      && (await стан()).closet.length===2 && !/base64|rack-delete-own/.test(JSON.stringify(запит.rack_actions)));
+    дія("close-sheet",форма("mirror-sheet-content")).click();
+    тест("Відмова знімає запит підтвердження і зберігає річ",
+      запитПрибрати.скасовано && !запитПрибрати.чекає_підтвердження && (await стан()).closet.length===2);
+    const старий=дляБлузи("Прибрати")(запит.rack_actions).id;
+    await сказати("Додай блузу до образу",дляБлузи("Додати"));
+    const повтор=await w.eval("інструментомП")({name:"rack_action",args:{id:старий}},{});
+    тест("Вибір речі переживає перехід, а прострочена дія та скасоване видалення не виконуються",
+      екран("compose") && (await стан()).outfit.sets[0][0]?.id==="own-2" && !повтор.done && (await стан()).closet.length===2);
+    await сказати("Обери перший варіант",л=>л.find(д=>д.name.includes("Обрати")));
+    await сказати("Збережи образ",л=>л.find(д=>д.name.includes("Зберегти")));
+    const ф=форма("rack-save-form");
+    тест("Обраний варіант відкриває ту саму форму збереження",екран("manual-look")&&форма("mirror-sheet").open&&!!ф);
+    if(!ф)return;
+    ф.elements.name.value="На зустріч"; ф.requestSubmit();
+    await чекатиНа(()=>дія("rack-saved"),"ручний образ у бібліотеці");
+    await сказати("Відкрий образ на зустріч",л=>л.find(д=>д.name.includes("На зустріч")));
+    await сказати("Познач що вдягала",л=>л.find(д=>д.name.includes("Вдягала")));
+    const запис=(await стан()).saved[0];
+    тест("Відкрито ручний образ, позначку видно на екрані та записано в сховищі",
+      екран("saved") && запис.worn && запис.things[0].id==="own-2" && дія("rack-worn").textContent.includes("Зняти"),запис.name);
+    await R.openScreen("face");
+    const усі=await w.eval("інструментомП")({name:"looks",args:{}},{});
+    const вхід=await w.eval("екранРозмовиЯдраП()");
+    const ручний=вхід.образи.find(р=>р.назва===запис.name);
+    тест("Перелік образів на головному екрані й картка чату включають збережений вручну",
+      ручний?.вдягала && усі.looks.includes(ручний.ід) && усі.кількість===1
+      && w.eval("карткаІнструментаП")(усі).textContent.includes(запис.name),усі);
+    if(ручний){
+      const відкрито=await w.eval("інструментомП")({name:"looks",args:{id:ручний.ід}},{});
+      тест("Відкриття з переліку веде до того самого ручного образу",відкрито.done && екран("saved"));
+      await сказати("Редагуй образ",л=>л.find(д=>д.name.includes("Редагувати")));
+      const заміна=async()=>{
+        await сказати("Заміни блузу",л=>л.find(д=>д.name.includes("Замінити")));
+        дія("rack-set-own").click();
+        await чекатиНа(()=>екран("wardrobe"),"вибір заміни в гардеробі");
+        return сказати("Візьми сукню",л=>л.find(д=>д.name.includes("Додати")&&д.name.includes("Сукня")));
+      };
+      const перша=await заміна();
+      тест("До підтвердження заміни річ у варіанті та сама",перша?.чекає_підтвердження
+        && (await стан()).outfit.sets[0][0].id===блуза.id);
+      дія("rack-keep-piece").click();
+      await чекатиНа(()=>екран("compose"),"повернення до комплекту");
+      const друга=await заміна();
+      дія("rack-accept-replacement").click();
+      await чекатиНа(()=>друга.done,"завершення заміни");
+      тест("Прийняття другої заміни не підтвердило попередню і не перезаписало оригінал",
+        перша.скасовано && !перша.done && (await стан()).outfit.sets[0][0].id===сукня.id
+        && (await стан()).saved[0].things[0].id===блуза.id);
+      await сказати("Збережи як сукню",л=>л.find(д=>д.name.includes("Зберегти")));
+      const інша=await стан(), назва="Образ з іншої вкладки";
+      інша.revision="змінено"; інша.outfit.name=назва; інша.outfit.sets[0]=[сукня];
+      await w.писатиКв(ключ,інша);
+      const стара=форма("rack-save-form");
+      стара.elements.name.value="Стара форма";стара.requestSubmit();
+      await чекатиНа(()=>!форма("mirror-sheet").open || !стара.isConnected,"запис старої форми");
+      const новіДані=await стан();
+      тест("Стара форма не перезаписує чернетку й збережену річ іншої вкладки",
+        новіДані.outfit.name===назва && новіДані.saved[0].name===запис.name && новіДані.saved[0].things[0].id===блуза.id);
+      R.close();
+    }
+    await R.openScreen("closet");
+    await сказати("Додай мою річ",л=>л.find(д=>д.name.includes("Додати свою річ")));
+    const формаРечі=форма("rack-own-form");
+    формаРечі.elements.name.value="Берет";формаРечі.requestSubmit();
+    await чекатиНа(()=>форма("mirror-extras").textContent.includes("Берет"),"створення власної речі");
+    const прибрати=await сказати("Прибери берет",л=>л.find(д=>д.name.includes("Прибрати")&&д.name.includes("Берет")));
+    дія("rack-delete-own").click();
+    await чекатиНа(()=>прибрати?.done,"підтвердження видалення");
+    тест("Видалено саме додану річ, картку підтвердження оновлено",!прибрати.чекає_підтвердження
+      && (await стан()).closet.map(р=>р.id).join()==="sku-1,own-2");
+    await R.openScreen("buy");
+    await w.eval("створитиПрофіль()");
+    await чекатиНа(()=>!R.currentExtra(),"закрито покупку попереднього профілю");
+    тест("Зміна профілю прибирає попередню покупку й команди",!дія("rack-decide") && !форма("mirror-sheet").open);
+    тест("Речі без винятків",!помилки.length,помилки);
+  }finally{ядро.закрити();дом.window.close();}
+}
+
 async function звіритиОднеРозуміння(){
+  await звіритиДіїРечей();
   await звіритиЧатМіжЕкранами();
   розділ("ОДНЕ РОЗУМІННЯ: картка — вигляд Ситуації, рука править поле, збирання бере Ситуацію");
   const {дом, w, d, помилки} = сторінка({url: "https://mightyrochy.github.io/kod-shi-data/показ.html"});
