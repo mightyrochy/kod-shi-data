@@ -1133,7 +1133,6 @@ def _місця_запиту(вид, номери, групи, черга, ск�
 
 
 _ФОРМАТИ_РУК = {"складання": "outfit_assembly", "ремонт": "outfit_repair", "вибір": "outfit_choice"}
-_ВИДИ_ДОПОВНЕНЬ = (*види_доповнень.КОДИ, "other")
 
 
 def _формат_руки(вид, договір, номери, вироки):
@@ -1154,7 +1153,6 @@ def _формат_руки(вид, договір, номери, вироки):
             поля["accept"]["maxItems"] = 0
     else:
         рядок = поля["outfits"]["items"]["properties"]
-        рядок["additions"]["items"]["properties"]["kind"]["enum"] = list(_ВИДИ_ДОПОВНЕНЬ)
         if номери:
             рядок["items"]["items"]["enum"] = list(номери)
         варіанти = {}
@@ -1265,7 +1263,7 @@ def запит(вид, пул, ситуація, профіль, *, образи
             "relevant piece. Record print_visible for items with a single print and print_role for intended roles in "
             "expressive print pairs. Keep uncertain visibility null. Update worn after a change.")
     if вид == "складання":
-        тіло["addition_kinds"] = _ВИДИ_ДОПОВНЕНЬ
+        тіло["addition_kinds"] = види_доповнень.ВИБІР_ВИДУ
     if її:
         _її_речі_у_запиті(тіло, пул, її, складання=повний_пул)
     тіло["task"]["rules"].extend((силует.ПРАВИЛО_МЕТИ, силует.ПРАВИЛО_ТЕКСТУ))
