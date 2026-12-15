@@ -2645,8 +2645,15 @@ def _опис_keep_by():
     "shoes_continuing_leg_line": "check the pair against the hemline: under a midi the shoes that work are "
                                  "the ones that continue the line of the leg — a tone matched to the leg, a "
                                  "lift, a narrow shaft",
-    "print_shapes_echo_keep": "motifs of different families echo each other in shape, and the mix holds on "
-                              "that: keep it (values: shape — curved or angular, prints — pattern codes)",
+    "print_quiet_background": "You used this fine or low-contrast pattern as background.",
+    "print_no_lead": "Only supporting roles were assigned. Consider which print should lead.",
+    "print_shapes_echo_keep": "Visible prints echo curved or angular forms. This describes shape only.",
+    "print_colour_echo": "Visible all-over prints share the listed shade codes.",
+    "print_different_scale": "Visible prints differ in scale. Values follow item order.",
+    "print_family_separated": "Related prints differ in scale and also in texture, value or chroma.",
+    "print_family_close": "Measurements of the same kind show close scales in related prints. A soft caution.",
+    "print_same_size": "Matching measurements show equal scales. Consider varying the scale.",
+    "print_several_leads": "You assigned the lead to several prints. Consider which should lead.",
     "print_mix_no_shared_colour": "a mix of prints with no shared colour falls apart into two separate items "
                                   "(values: scale_spread — how far the scales are spread, from 0 to 1, when "
                                   "measured)",

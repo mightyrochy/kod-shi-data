@@ -168,6 +168,16 @@
                     "type": ["string", "null"],
                     "enum": ["yes", "no", null]
                   },
+                  "print_visible": {
+                    "description": "For an item with a single print, record whether the print itself is visible as worn in this outfit. Use null when uncertain.",
+                    "type": ["string", "null"],
+                    "enum": ["yes", "no", null]
+                  },
+                  "print_role": {
+                    "description": "In an expressive print pair, record the styling role you intend for this item's single visible print. Otherwise omit or use null.",
+                    "type": ["string", "null"],
+                    "enum": ["lead", "support", "background", null]
+                  },
                   "visible_under_coat": {
                     "type": [
                       "string",
