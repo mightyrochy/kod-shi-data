@@ -113,15 +113,23 @@ function перевірити() {
   assert.equal(обчислити(переклад, даніПерекладу), false);
   докази.push({ід: 'лічба_запасних_станів', вердикт: 'правда', коректна_лічба: true, хибна_лічба: false},
     {ід: 'переклад_без_пропусків', вердикт: 'правда', усе_перекладено: true, є_пропуск: false});
-  const діяПалітри = нові.find(з => з.назва.includes('інструмент виконався') && з.умова.includes('set_palette'));
-  const лист = {tool: {name: 'set_palette'}};
-  const х = {викликано: 'set_palette', інструмент: {done: false}, карток_інструмента: 1};
-  assert.equal(обчислити(діяПалітри, {лист, х}), false);
-  assert.equal(обчислити(діяПалітри, {лист, х: {...х, інструмент: {done: true}}}), true);
-  const видалення = {tool: {name: 'delete_scenario'}};
-  assert.equal(обчислити(діяПалітри, {лист: видалення, х: {...х, викликано: 'delete_scenario'}}), true);
-  докази.push({ід: 'палітра_із_завершеним_викликом', вердикт: 'правда',
-    невдалий_вибір: false, завершений_вибір: true, запит_підтвердження: true});
+  const {єРезультатДії} = require('./рв6_стенд.js');
+  const дія = (name, дані, х = {}) => єРезультатДії({name, args: {id: 'другий'}}, {
+    викликано: name, інструмент: {tool: name, done: true, ...дані}, карток_інструмента: 1, ...х});
+  assert.equal(дія('set_palette', {}), true);
+  assert.equal(дія('set_palette', {done: false}), false);
+  assert.equal(дія('set_palette', {tool: 'looks'}), false);
+  assert.equal(дія('set_palette', {}, {викликано: 'looks'}), false);
+  assert.equal(дія('set_palette', {}, {карток_інструмента: 0}), false);
+  assert.equal(дія('delete_scenario', {done: false, знайдено: false}), false);
+  assert.equal(дія('delete_scenario', {done: false, ід: 'другий', чекає_підтвердження: true}), true);
+  assert.equal(дія('open_screen', {}, {екран: 'перший'}), false);
+  assert.equal(дія('open_screen', {}, {екран: 'другий'}), true);
+  assert.equal(дія('looks', {відкрито: true, looks: ['перший']}), false);
+  assert.equal(дія('looks', {відкрито: true, looks: ['другий']}), true);
+  докази.push({ід: 'результат_дії_поточного_ходу', вердикт: 'правда',
+    невдала_дія: false, інша_картка: false, без_картки: false, інший_екран: false,
+    інший_образ: false, запит_підтвердження: true});
   /* #5672, ж1_робота_блуза_фото__1: дві звірки її блузи після видачі карток. */
   const їїРіч = {id: 'її-ф1', слот: 'верх', власна: true, ціна: null};
   const карткиЗЇїРіччю = [1, 2].map(рука => ({рука, речі: [їїРіч]}));
