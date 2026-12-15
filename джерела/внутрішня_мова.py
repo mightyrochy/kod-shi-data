@@ -1168,8 +1168,6 @@ def _опис_keep_by():
                                   "colour was named, so the item was not checked against her palette; a colour in words "
                                   "makes the check possible",
     # ── РІЧ НА ПОКУПКУ: СУД ОДНІЄЇ РЕЧІ ТИМИ САМИМИ ПРАВИЛАМИ, ЩО Й ОБРАЗ (`суд_покупки`) ──
-    "figure_needs_measurements": "how the item sits on her body is not judged: she has not named her height and at "
-                                 "least three girths (shoulders, chest, waist, hips); with them it can be judged",
     "maxi_holds": "on her height the hem of this skirt falls to maxi, and maxi holds here: of the three supports "
                   "maxi needs (height, lift of the shoes or the skirt's own volume) it has one (values: by — volume)",
     "hem_on_her_body": "where the item's hem falls on her body at her height (values: level — body level code: "
@@ -2190,6 +2188,9 @@ def _опис_keep_by():
                                             "records make the families and the missing step certain. Repair: for "
                                             "an item named, items for the same place that surely remove it, each "
                                             "already tried in this outfit; taking one is your choice",
+    "material_role_conflict": "The observed shape retention and folds of this finished garment contradict "
+                              "the material_role you assigned. Revise the intended line. This concerns the intended "
+                              "effect only, not garment quality or fit on her body.",
     "outfit_shine_surfaces": "count is the number of confirmed visible surfaces with pronounced, mirror or "
                              "sparkling shine. This describes visual focus only. No limit or repair applies.",
     "outfit_lustre_backgrounds_several": "count is the number of visible surfaces with confirmed soft lustre. "
@@ -3633,8 +3634,8 @@ _ОПИСИ_КЛІТИНОК = {
     "one_trend_item": ("модна деталь врівноважена тривкішою основою",
                        "one trend item in a lasting base, not a seasonal uniform (K-CRA-08)"),
     "fabric_cut_formality": ("тканина й крій речі однаково ошатні",
-                             "the fabric and the cut of one item do not pull to different formality levels "
-                             "(K-MAT-02, K-MAT-01)"),
+                             "Compare the formality of the fabric and cut (K-MAT-01). Shape retention or flow "
+                             "is a separate question about the intended silhouette (K-MAT-02)."),
     "scale_to_person": ("розміри візерунків, прикрас і фактур пасують твоїм рисам",
                         "the scale of prints, accessories and textures matches her own scale (K-SIL-06)"),
     "layer_hems_apart": ("подоли верхнього й нижнього шарів помітно розходяться",
