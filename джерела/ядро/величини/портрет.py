@@ -7,7 +7,7 @@
 from dataclasses import dataclass
 
 from внутрішня_мова import МЕТИ_З_НАПРЯМОМ, ТАБЛИЦЯ
-from колір_річ import межі_b
+from ..свідчення_барви import межі_b
 from місце_речі import ВЕРХНІЙ_ШАР, ФАКТИ_СЛОТА, ПІД_ВЕРХНІМ_ШАРОМ
 from силует_реєстр import ТИПОВА_МЕТА
 

@@ -8,7 +8,7 @@ from dataclasses import dataclass
 from itertools import product
 from math import radians, sin, sqrt
 
-from колір_річ import межі_кольору
+from .свідчення_барви import межі_кольору
 from колір_тон import відстань_тонів, у_коло_художника, ширина_дуги
 
 from .кольори_схеми import ВОРОТА_ТОНУ
