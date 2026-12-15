@@ -1137,7 +1137,7 @@ def _ошатність_заяви(код_заяви, в):
     "fabric_level_form_drape": ("K-MAT-06", ("maxim",)),
     **{к: ("K-ACC-01", ("judge:аксесуари_структура.аксесуар_як_структура", "maxim"))
        for к in ("bag_structured", "bag_may_be_soft", "jewellery_one_or_few_small", "loud_accessory_no_echo")},
-    **{к: ("K-FIT-03", ("judge:fit.краї", "judge:fit.довжина_проти_зросту")) for к in ("no_hem_at", "top_hem_at", "hem_at")},
+    **{к: ("K-FIT-03", ("judge:fit.краї",)) for к in ("no_hem_at", "top_hem_at", "hem_at")},
     **{к: ("K-BOD-02", ("judge:силует_суд.відповідність", "wire:person.body.zones"))
        for к in ("pair_wider_zone", "pair_even")},
     "volume_anchor": ("K-SIL-03", ("judge:силует_пропорції.об_єм",)),

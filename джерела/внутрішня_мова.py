@@ -1690,8 +1690,10 @@ def _опис_keep_by():
         "the code does not judge whether the volume has an anchor: the ease at the levels named is within "
         "the error of the measurements it rests on, or that error is not known (values: levels — codes of "
         "the body levels)",
-    "item_longer_than_her_body": "on her height the item is longer than her body from the shop's measuring point: the "
-                                 "hem pools on the floor (values: excess_cm)",
+    "item_longer_than_her_body": "the shop's length exceeds the distance from the same reference point to the floor "
+                                 "across the available ranges (min_excess_cm to max_excess_cm). For body_source "
+                                 "height_estimate this is an estimate from her height. Ask her to check the length "
+                                 "when trying it on. It does not establish how the garment will sit",
     "item_longer_than_her_body_not_judged":
         "the code does not judge whether on her height the item is longer than her body from the shop's measuring "
         "point: the excess is within the error of the item's edge and of that point on her body, or that error is "

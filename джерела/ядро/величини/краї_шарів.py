@@ -7,6 +7,8 @@
 from dataclasses import dataclass
 from itertools import product
 
+from ..мірка_подолу import межі_подолу
+
 _ЗБІГ = "outfit_visible_hems_aligned"
 ПРАВИЛА = {_ЗБІГ: "K-OUT-03"}
 ЧИСЛА = frozenset(ПРАВИЛА)
@@ -21,23 +23,6 @@ class Краї:
     шарів: int
 
 
-def _межі(значення):
-    return значення if isinstance(значення, (tuple, list)) else (значення, значення)
-
-
-def _мірка(річ):
-    """Вилка всіх можливих довжин, включно з розмірами, доки її розмір не вказано."""
-    факт = річ.поля.get("довжина_виробу")
-    м = факт.значення if факт else None
-    if not isinstance(м, dict) or м.get("unit") != "cm":
-        return None
-    точка, похибка = м.get("reference"), м.get("uncertainty_cm")
-    if not точка or похибка is None:
-        return None
-    межі = [_межі(м["value"]), *map(_межі, м.get("by_size", {}).values())]
-    return точка, min(а for а, _ in межі) - похибка, max(б for _, б in межі) + похибка
-
-
 def виміряти(речі, день, поза_каталогом=0, вдягнено=None):
     """Порівнюємо подоли тільки у вибраному складі. Видимість речі ще не означає видимості подолу."""
     зовні, під, брак = [], [], set()
@@ -49,7 +34,7 @@ def виміряти(речі, день, поза_каталогом=0, вдяг
         видно = як.get("hem_visible")
         if видно == "no" or not шар and як.get("visible_under_coat") == "no":
             continue
-        (зовні if шар else під).append((річ.ід, видно == "yes", _мірка(річ)))
+        (зовні if шар else під).append((річ.ід, видно == "yes", межі_подолу(річ)))
     збіги, рознесені = [], False
     for (а, видно_а, м), (б, видно_б, н) in product(зовні, під):
         if not (видно_а and видно_б):
