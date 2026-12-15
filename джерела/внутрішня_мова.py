@@ -3666,6 +3666,8 @@ _ОПИСИ_КЛІТИНОК = {
                            "the case passport was filled by the language model that saw the whole conversation "
                            "with her"),
     # палітра (K-PAL)
+    "face_colour_in_windows": ("колір біля обличчя входить до твоєї палітри",
+                               "the colour near the face lies in her palette windows (K-PAL-09, K-PAL-14)"),
     "face_colour_in_scheme": ("колір біля обличчя входить до обраної палітри дня",
                                "the colour near the face belongs to the chosen palette for the day (K-PAL-09)"),
     "colours_in_her_pairings": ("кольори образу пасують одне одному в межах твоєї палітри",
@@ -3735,7 +3737,7 @@ _ОПИСИ_КЛІТИНОК = {
     14: "one_trend_item", 15: "fabric_cut_formality", 16: "scale_to_person", 17: "layer_hems_apart",
     18: "repairs_not_opposed", 19: "near_face_weight", 20: "neutrals_tone_or_step", "B1": "interest_sources", "B2": "not_median_choice",
     "B3": "not_default_formula", "B4": "texture_adds", "B5": "silhouette_decided",
-    "B6": "not_same_for_anyone", "B7": "passport_from_talk", "P1": "face_colour_in_scheme",
+    "B6": "not_same_for_anyone", "B7": "passport_from_talk", "P1": "face_colour_in_windows",
     "P2": "colours_in_her_pairings", "P3": "print_dominant_hers", "P4": "off_palette_has_carrier",
     "P5": "grey_hair_eyes_lead", "P6": "context_keeps_edge_colour", "P7": "face_colour_eye_side",
     "P8": "scheme_chosen", "P9": "soft_palette_drama_by_lightness", "A1": "glove_sleeve_length", "A2": "tights_density", "A3": "tights_link",
