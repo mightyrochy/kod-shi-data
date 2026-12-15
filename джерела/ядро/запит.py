@@ -110,7 +110,7 @@ def _ключі_пулу(колонки):
         ("reason", "why this item is here, if known"),
         ("scheme_colour", "what the item's colour is for today's palette scheme: scheme — in a colour family of the "
                           "scheme (and in her chosen saturation); accent — in the accent family of the scheme; "
-                          "neutral — no hue to speak of; other — a known colour outside the scheme, offered with this "
+                          "neutral — a neutral background colour, which may have a hue; other — a known colour outside the scheme, offered with this "
                           "mark; unknown — its colour is not known"),
     )
     return {к: опис for к, опис in ключі if к in колонки}
