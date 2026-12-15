@@ -3643,8 +3643,8 @@ _ОПИСИ_КЛІТИНОК = {
     "one_trend_item": ("модна деталь врівноважена тривкішою основою",
                        "one trend item in a lasting base, not a seasonal uniform (K-CRA-08)"),
     "fabric_cut_formality": ("тканина й крій речі однаково ошатні",
-                             "the fabric and the cut of one item do not pull to different formality levels "
-                             "(K-MAT-01)"),
+                             "Compare the formality of the fabric and cut (K-MAT-01). Shape retention or flow "
+                             "is a separate question about the intended silhouette (K-MAT-02)."),
     "scale_to_person": ("розміри візерунків, прикрас і фактур пасують твоїм рисам",
                         "the scale of prints, accessories and textures matches her own scale (K-SIL-06)"),
     "layer_hems_apart": ("подоли верхнього й нижнього шарів помітно розходяться",
