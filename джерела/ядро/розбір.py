@@ -10,13 +10,19 @@ from pathlib import Path
 
 from внутрішня_мова import КОДИ_БРАКУ_СХЕМИ
 from межа_текстів import ІдУТілі, ПРЕДМЕТ, Межа as МежаТекстів
-from . import додатки, силует, читач
+from . import види_доповнень, додатки, силует, читач
 from .читач import ЦІЛЕ, Елементи, Межа, Хибне
 from .поняття import Образ, Збій, НЕВІДОМО
 
 НАРЯД = None
 with Path(__file__).with_name("дані").joinpath("відповіді.json").open(encoding="utf-8") as _файл:
     _СХЕМИ = json.load(_файл)
+
+_ДОДАТОК = _СХЕМИ["образи"]["properties"]["outfits"]["items"]["properties"]["additions"]["items"]
+_ДОДАТОК["properties"]["must_match"] = читач.БезПропусків({
+    "type": "object", "additionalProperties": False,
+    "properties": {поле: {"type": "string", "enum": коди} for поле, коди in види_доповнень.ВИМОГИ.items()},
+})
 
 _ВИДИ = {"складання": "образи", "ремонт": "образи", "вибір": "вибір", "опис": "опис", "перелік": "перелік",
          "турнір": "турнір", "оцінка": "оцінка", "заміна": "заміна"}
