@@ -35,6 +35,10 @@ _ОГОРОЖА = "```"
 СПИСОК = "expected one JSON object, got a JSON list"
 
 
+class БезПропусків(dict):
+    """Схема запису, в якому відкидання окремого поля змінює зміст решти."""
+
+
 class Хибне(ValueError):
     """Хибне значення одного запису: відкидає лише його."""
 
@@ -250,9 +254,13 @@ def _обʼєкт(значення, опис, поле, журнал):
         адреса = _адреса(поле, ключ)
         правило = поля.get(ключ, додаткові if isinstance(додаткові, dict) else None)
         if правило is None:
+            if isinstance(опис, БезПропусків):
+                raise Хибне(адреса, "unexpected field in a required condition")
             журнал.append(f"key_outside_schema:{адреса}")
             continue
         if _не_знаю(в, правило) and ключ not in обовʼязкові and not (в is None and _приймає_ніщо(правило)):
+            if isinstance(опис, БезПропусків) or isinstance(правило, БезПропусків):
+                raise Хибне(адреса, "a specified condition needs a known value")
             журнал.append(f"unknown_skipped:{адреса}")
             continue
         чисте[ключ] = за_схемою(в, правило, адреса, журнал)
@@ -294,7 +302,8 @@ def _розгорнути(опис, визначення):
     посилання = опис.get("$ref")
     if isinstance(посилання, str) and посилання[:len(_ВИЗНАЧЕННЯ)] == _ВИЗНАЧЕННЯ:
         return _розгорнути(визначення[посилання[len(_ВИЗНАЧЕННЯ):]], визначення)
-    return {к: _розгорнути(в, визначення) for к, в in опис.items() if к != "$defs"}
+    поля = {к: _розгорнути(в, визначення) for к, в in опис.items() if к != "$defs"}
+    return БезПропусків(поля) if isinstance(опис, БезПропусків) else поля
 
 
 def читати(текст, межа, прийняти=None):

@@ -381,3 +381,43 @@ def збігається_прохання(річ, прохання):
     if прохання.get("own") and not річ.чия:
         return False
     return _та_крамниця(річ, прохання) and збіг(річ, прохання["her_wish"])
+
+
+def щабель_стилістці(річ, поле):
+    """Щабель шкали запису речі назвою: «everyday–neat» — діапазон, «light or medium» — «не певний»; нема — «unknown»."""
+    факт = (річ.код or {}).get(поле)
+    if факт is None:
+        return "unknown"
+    if факт.значення == НЕ_ПЕВНИЙ and факт.межі:
+        return " or ".join(факт.межі)
+    return {НЕВІДОМО: "unknown", НЕ_ПЕВНИЙ: "uncertain"}.get(факт.значення, факт.значення)
+
+
+_УТЕПЛЕННЯ = {"none": "no", "light": "light", "warm": "warm"}
+
+
+def свідчення_тепла(річ):
+    """Спільне джерело для зіставлення обов’язкової ознаки й колонки запиту, рішення 03.12 (7)."""
+    from .правила_речі.основа import кандидати
+
+    if лише_захист(річ):
+        return "shell", ()
+    if "warmth" in (річ.код or {}):
+        return "warmth", кандидати(річ, "warmth")
+    return "insulation", ступені_утеплення(річ)
+
+
+def тепло_стилістці(річ):
+    """Тепло речі стилістці: щабель шкали `warmth` запису; у речі без цієї шкали (взуття, головний убір) — ступінь її
+    утеплення (`придатність.ступені_утеплення`): «light insulation», «warm insulation», «no insulation», «не певний» — як у шкали,
+    «light or warm insulation»; нема — «unknown». Опис каже сезон словами крамниці, а судити тепло ключ `description`
+    велить лише цією колонкою (рішення 03.12 (7)): без утеплення взуття в ній стояло б «unknown» на кожну пару (дошка
+    17645)."""
+    поле, ступені = свідчення_тепла(річ)
+    if поле == "shell":
+        return "shell only, no confirmed insulating function"
+    if поле == "warmth":
+        return щабель_стилістці(річ, поле)
+    if not ступені or not all(isinstance(с, str) and с in _УТЕПЛЕННЯ for с in ступені):
+        return "unknown"
+    return " or ".join(_УТЕПЛЕННЯ[с] for с in ступені) + " insulation"
