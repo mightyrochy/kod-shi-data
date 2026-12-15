@@ -1083,7 +1083,14 @@ class ДоговірН2(TestCase):
                 self.assertEqual(формат["name"], назва)
                 self.assertTrue(формат["strict"])
                 self.assertFalse(формат["schema"]["additionalProperties"])
-                self.assertEqual(промпт["answer_schema"], розбір.схема(вид))
+                if вид == "вибір":
+                    self.assertEqual(промпт["answer_schema"], розбір.схема(вид))
+                else:
+                    задуми = промпт["answer_schema"]["properties"]["outfits"]["items"]["properties"]["pole"]["enum"]
+                    self.assertEqual(задуми, формат["schema"]["properties"]["outfits"]["items"]["properties"]["pole"]["enum"])
+                    self.assertNotIn("filter_and_rank", задуми)
+                    if вид == "складання":
+                        self.assertEqual(задуми, [п["id"] for п in промпт["poles"]])
                 поля = формат["schema"]["properties"]
                 if вид == "вибір":
                     self.assertEqual(поля["chosen"]["enum"], [self.образ.номер])
@@ -1103,8 +1110,11 @@ class ДоговірН2(TestCase):
             текст = json.dumps(з, ensure_ascii=False)
             for неправда in ("in stock", "near_white_veto", "park"):
                 self.assertNotIn(неправда, текст)
-            біле = next(р for р in з["style_rules"] if р["id"] == "K-KOH-08")
-            self.assertEqual(біле["origin"]["source"], "норма_події")
+            # Навіть у старому записі з «нормою події» відомі тільки названі нагода й роль.
+            self.assertEqual(з["day"]["occasion"], {"value": "wedding", "source": "її_слова"})
+            self.assertEqual(з["day"]["role"], {"value": "guest", "source": "її_слова"})
+            self.assertNotIn("K-KOH-08", текст)
+            self.assertNotIn("near_white", текст)
 
     def test_правило_без_входу_не_як_діюче(self):
         """Т19. Правило без входу не є вимогою: у сандалів каблука не записано (Н4: вхід речі K-SHO-16 — каблук)."""
@@ -1192,8 +1202,13 @@ class ДоговірН2(TestCase):
                     запис, = образ["findings"]
                     self.assertEqual(дріт["fixes"][запис["repair_ref"]], ["Same repair"])
                     self.assertEqual(запис["items"], [адреса])
-                    self.assertEqual({**дріт["set"]["shared_checklist"], **образ["checklist"]},
-                                     вироки[образ["id"]].чекліст)
+                    звіт = вироки[образ["id"]].чекліст
+                    видимі = {**дріт["set"]["shared_checklist"], **образ["checklist"]}
+                    пропуски = {f"{г}.{к}" for г, пункти in знання.ЧЕКЛІСТИ.items()
+                                for к, п in пункти.items() if п["перевірка"] == "немає_каналу"}
+                    self.assertTrue(пропуски.intersection(звіт))
+                    self.assertEqual(видимі, {к: в for к, в in звіт.items() if к not in пропуски})
+                    self.assertNotIn("not_run_everywhere", дріт)
         вироки[о.ід] = replace(вироки[о.ід], склад=())
         збій = запит.запит("ремонт", self.пул, self.день, {}, образи=(о,), вироки=вироки)
         self.assertEqual((збій.вид, збій.поле), ("схема", "verdict"))
@@ -1532,7 +1547,16 @@ class ДоговірН2(TestCase):
     def test_запит_одним_збирачем(self):
         """Т40. Формат кожного запиту й перевірка мають ту саму схему."""
         for вид in ("складання", "ремонт", "вибір", "опис"):
-            self.assertEqual(self._дріт(вид)["answer_schema"], розбір.схема(вид))
+            схема = self._дріт(вид)["answer_schema"]
+            основа = розбір.схема(вид)
+            if вид in ("складання", "ремонт"):
+                ідея = схема["properties"]["outfits"]["items"]["properties"]["pole"]
+                дозволені = основа["properties"]["outfits"]["items"]["properties"]["pole"]["enum"]
+                self.assertTrue(ідея["enum"])
+                self.assertLess(set(ідея["enum"]), set(дозволені))
+                self.assertIn("filter_and_rank", дозволені)  # читач архіву лишився повним
+                ідея["enum"] = дозволені
+            self.assertEqual(схема, основа)
 
     def test_силует_читає_лише_надані_мірки_й_мету(self):
         """#6231, Посадка, пп. 7–8. Часткові мірки йдуть стилістці за класів і без них, а в описі є тільки мета."""
