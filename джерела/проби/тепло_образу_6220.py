@@ -13,7 +13,6 @@ from ядро.поняття import Пул, Збій
 from ядро.правила_речі.погода import закриває_вид
 from ядро.величини import порівняти, тепло
 
-_СЦЕНА = Path("аудит/проби/Прогін-пачки-1214-хмара-3/ж8_зима__ПІСЛЯ")
 _ОЗНАКИ_ШАРУ = ("kind", "warmth", "thickness", "length", "sleeve_length", "front_closure",
                 "insulation", "construction", "lining", "materials", "composition")
 
@@ -259,5 +258,5 @@ def проба(сцена):
 
 if __name__ == "__main__":
     параметри = argparse.ArgumentParser(description=__doc__)
-    параметри.add_argument("--записи", type=Path, default=Path(__file__).resolve().parents[2] / _СЦЕНА)
+    параметри.add_argument("--записи", type=Path, required=True, help="Тека ситуації з відповідями та результатом")
     print(json.dumps(для_json(проба(параметри.parse_args().записи)), ensure_ascii=False, indent=2, allow_nan=False))
