@@ -19,6 +19,7 @@ from pathlib import Path
 
 from . import читач
 from .item_record import SLOT_CODES, encode, internal_slot, photo_kind_if_missing
+from .драбина import ДРАБИНА
 from .поняття import НЕВІДОМО, НЕ_ПЕВНИЙ, Факт
 
 with Path(__file__).with_name("дані").joinpath("мітки_речі.json").open(encoding="utf-8") as _файл:
@@ -27,12 +28,10 @@ with Path(__file__).with_name("дані").joinpath("мітки_речі.json").o
 
 def _означення_ошатності(ознаки):
     """Спільні норми щаблів нагоди й ознаки тканини, крою та оздоби без речей-прикладів (паспорт, пп.17 і 28)."""
-    from формальність import ДРАБИНА
-
     означення = {}
     for щ in ДРАБИНА:
-        норми = "; ".join(f"{г['гілка']} — {г['норма']}" if г["гілка"] else г["норма"] for г in щ["гілки"])
-        означення[щ["код"]] = f"Occasion standard: {норми}. Item cues: {ознаки[щ['код']]}"
+        норми = "; ".join(f"{н.гілка} — {н.опис}" if н.гілка else н.опис for н in щ.норми)
+        означення[щ.код] = f"Occasion standard: {норми}. Item cues: {ознаки[щ.код]}"
     return означення
 
 

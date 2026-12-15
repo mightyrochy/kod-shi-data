@@ -90,6 +90,8 @@ class Факт(_Поняття):
     уривок: str = None
     з_чого: tuple = ()
     межі: object = None
+    # Підстава саме цього щабля. Зміна факту одночасно замінює або прибирає її.
+    гілка_ошатності: str | None = field(default=None, metadata={"пропустити_none": True})
 
     def __post_init__(self):
         object.__setattr__(self, "з_чого", tuple(self.з_чого))
@@ -145,6 +147,7 @@ class Етап(_ЗУривком):
     подія: str = НЕВІДОМО
     ошатність: object = НЕВІДОМО
     джерело: str = "її_слова"
+    гілка_ошатності: str | None = field(default=None, metadata={"пропустити_none": True})
 
 
 @dataclass(frozen=True)
