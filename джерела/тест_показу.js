@@ -535,7 +535,76 @@ function заДоговоромРозмови(дані, схема){
   return {app_action: {intent: "not_requested"}, ...дані,
           facts: {...Object.fromEntries(схема.properties.facts.required.map(поле => [поле, null])), ...дані.facts}};
 }
+async function звіритиЧатМіжЕкранами(){
+  розділ("Одна розмова між екранами");
+  const {дом, w, d, помилки} = сторінка({url: "https://mightyrochy.github.io/kod-shi-data/показ.html#міст=http://localhost:8787&т=tok-a1&модель_мови=нема"});
+  const ядро = ядроПітонаПроцесом();
+  try {
+    await чекатиСтарт(w);
+    const запити = [];
+    let хід;
+    w.__містСесії = (ім, дані) => ядро.виклик(JSON.stringify(дані));
+    w.__модельСесії = async з => {
+      запити.push(JSON.parse(з.модель.messages[0].content));
+      return {текст: JSON.stringify(заДоговоромРозмови(номериСлів(хід, з), з.модель.response_format.json_schema.schema))};
+    };
+    w.eval(`ПРОФІЛЬ_СТВОРЕНО = true; режим('профіль');
+      містП = window.__містСесії; підняти_міст_показу = async () => {}; відповідьМоделіЯдруП = window.__модельСесії;
+      помічникП = async () => ({текст:'Відкрий розділ «Мої речі».'});
+      реплікоюП = async д => ({текст:д.answer.free_text});`);
+    async function сказати(слова, дані){
+      хід = {reply:"Добре.", need:"none", ...дані};
+      d.getElementById("чат-поле").value = слова;
+      await w.eval("слатиЧатП()");
+      return запити.at(-1);
+    }
+    const перший = await сказати("Де мій гардероб?", {need:"app"});
+    const другий = await сказати("Відкрий його", {app_action:{intent:"requested",quote:"Відкрий його",
+      tool:{name:"open_screen",args:{id:"closet"}}}});
+    тест("Історія чату має її питання та відповідь, лише поточні слова можна дати як вимогу",
+      другий.conversation.length === 3 && другий.conversation[0].text === "Де мій гардероб?"
+      && другий.conversation[1].text.includes("Мої речі") && другий.conversation.filter(р=>р.words).length === 1,
+      другий.conversation);
+    тест("Модель бачить поточний екран та дійсні переходи без запланованих функцій і видалення",
+      перший.screens?.some(с=>с.id==="profile" && с.current) && перший.screens.some(с=>с.id==="closet")
+      && !перший.screens.some(с=>["rack-delete-own","pair-future"].includes(с.id)), перший.screens);
+    тест("Відкрито справжній гардероб, результат видно в стрічці",
+      w.MirrorRoom.currentExtra()==="wardrobe" && d.querySelector("#чат-стрічка .картка-інструмента")?.textContent.includes("Мої речі"),
+      w.MirrorRoom.currentExtra());
+    const третій = await сказати("А куди далі?");
+    тест("На наступному ході модель знає результат і фактичний екран, без дублів",
+      третій.conversation.at(-2)?.result?.tool === "open_screen" && третій.conversation.at(-2).result.done
+      && третій.screens.some(с=>с.id==="closet" && с.current)
+      && третій.conversation.filter(р=>р.text==="А куди далі?").length===1, третій.conversation);
+    тест("Довідка та навігація не змінили вимоги до образу", w.eval("словаЛюдиниП()") === "", w.eval("словаЛюдиниП()"));
+    const невідоме = await w.eval("інструментомП({name:'open_screen',args:{id:'rack-delete-own'}}, {})");
+    тест("Немає виконання довільної дії за її назвою", невідоме.done === false && w.MirrorRoom.currentExtra()==="wardrobe", невідоме);
+    const переходи = {};
+    for (const с of перший.screens || []){
+      const р = await w.eval("інструментомП")({name:"open_screen",args:{id:с.id}}, {});
+      переходи[с.id] = р.done && d.documentElement.dataset.pairPage;
+    }
+    const цілі = {face:"mirror","pair-occasion":"occasion","pair-summary":"understood","pair-palette":"палітра",
+      compose:"compose",assess:"оцінка",anchor:"wardrobe",catalog:"catalog",buy:"buy",closet:"wardrobe",
+      library:"бібліотека",cases:"сценарії",profile:"профіль"};
+    тест("Кожен перехід чату веде на відповідний екран меню",
+      Object.keys(цілі).length === Object.keys(переходи).length && Object.entries(цілі).every(([дія, ціль]) =>
+        переходи[дія] === ціль), переходи);
+    const чернетка = w.eval("станСценарію()");
+    w.eval("новийСценарій(true)");
+    const новий = await сказати("А де я?");
+    тест("Новий сценарій не запозичує попередню розмову", новий.conversation.length===1, новий.conversation);
+    w.eval("застосуватиСценарій")(чернетка);
+    const після = await сказати("Де були мої речі?");
+    тест("Чернетка відновлює результат без технічного журналу та байтів фото",
+      після.conversation.some(р=>р.result?.name==="Мої речі" && р.result.done) &&
+      !/мова_шару|викликів_моделі|base64/.test(JSON.stringify(після.conversation)), після.conversation);
+    тест("Без винятків", помилки.length === 0, помилки);
+  } finally { ядро.закрити(); дом.window.close(); }
+}
+
 async function звіритиОднеРозуміння(){
+  await звіритиЧатМіжЕкранами();
   розділ("ОДНЕ РОЗУМІННЯ: картка — вигляд Ситуації, рука править поле, збирання бере Ситуацію");
   const {дом, w, d, помилки} = сторінка({url: "https://mightyrochy.github.io/kod-shi-data/показ.html"});
   let ядро = null;
@@ -5475,8 +5544,9 @@ async function тестМоїхОбразівП(){
       тест("репліка сценарію оновлює її Ситуацію і плитку нагоди",
            w.eval("ситуаціяЯдраП()?.сказала?.подія?.значення") === "work"
            && полеСц($("сц-картка"), "сц-нагода") === "робота", запитиРозмови.at(-1)?.conversation);
-      тест("ядро дістає лише репліку про співбесіду без довідкових питань",
-           JSON.stringify(запитиРозмови.at(-1)?.conversation.map(р => р.text)) === '["співбесіда завтра о десятій"]',
+      тест("лише слова про співбесіду доступні для запису дня, а розмова пам’ятає довідку",
+           запитиРозмови.at(-1)?.conversation[0].context_only && запитиРозмови.at(-1).conversation[1].text.includes("капелюхів")
+           && JSON.stringify(запитиРозмови.at(-1).conversation.filter(р => р.words).map(р => р.text)) === '["співбесіда завтра о десятій"]',
            запитиРозмови.at(-1)?.conversation);
       тест("стрічка одна на обидва режими: чотири репліки, теми різні",
            w.eval("ЧАТ_П.length") === 4 && w.eval("ЧАТ_П.filter(р=>р.тема==='сценарій').length") === 2, w.eval("JSON.stringify(ЧАТ_П.map(р=>р.тема))"));

@@ -397,6 +397,6 @@
     chosenSide=0;await setPicker(0,target.id||'piece-'+j,ctx);if(current(ctx))await closet('set',ctx);
   }
   set('rack-copy-native',v=>substituteNative(v,true));
-  window.Rack={library,repaintArtwork,nativeWorn,toggleNativeWorn:once(toggleNativeWorn),substituteNative:once(substituteNative)};
+  window.Rack={forAnchor:()=>picker==='anchor',library,repaintArtwork,nativeWorn,toggleNativeWorn:once(toggleNativeWorn),substituteNative:once(substituteNative)};
 
 })();

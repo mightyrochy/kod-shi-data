@@ -342,8 +342,21 @@
     'ask-review':()=>{setDrawer(false);node('оц-питання').focus();},
     'body-photo':()=>pair.handlers['pair-photo'](),'take-photo':()=>startWords('Збери образ під мою річ.',true)};
   const pair=window.createMirrorPair({node,ik,escape,button,money,tone,dialog,close,route,showExtra,closeExtras,
-    available,hasCase,heading:setHeading,refresh:schedule,closeDrawer:()=>setDrawer(false),openDrawer:focus=>setDrawer(true,focus)});
+    available,currentExtra:()=>extra,hasCase,heading:setHeading,refresh:schedule,closeDrawer:()=>setDrawer(false),openDrawer:focus=>setDrawer(true,focus)});
   for(const [k,v] of Object.entries({...handlers,...pair.handlers}))actions.set(k,v);
-  window.MirrorRoom={pair,ik,escape,modelReady,button,money,tone,dialog,close,route,showExtra,startWords,say,currentExtra:()=>extra,activeProfile,available,register:(k,fn)=>actions.set(k,fn),refresh:schedule};
+  function screens(){
+    if(!available()||режимЕкрана()==='очікування'&&зрізЗбиранняП().зайнято)return [];
+    return pair.screens().filter(s=>actions.has(s.ід));
+  }
+  async function openScreen(id){
+    const screen=screens().find(s=>s.ід===id);
+    if(!screen)return null;
+    if(!screen.тут)await actions.get(id)();
+    const reached=screens().find(s=>s.ід===id&&s.тут);
+    if(!reached)return null;
+    setDrawer(false);
+    return reached.назва;
+  }
+  window.MirrorRoom={screens,openScreen,pair,ik,escape,modelReady,button,money,tone,dialog,close,route,showExtra,startWords,say,currentExtra:()=>extra,activeProfile,available,register:(k,fn)=>actions.set(k,fn),refresh:schedule};
   start();
 })();

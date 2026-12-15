@@ -11,6 +11,11 @@
 async function інструментомП(виклик, запис, смугаПалітри){
   const ім = виклик && виклик.name, а = (виклик && виклик.args) || {};
   try{
+    if (ім === 'open_screen'){
+      const name = await window.MirrorRoom?.openScreen(а.id);
+      if (!name) throw new Error('screen_unavailable');
+      return {tool: ім, done: true, name};
+    }
     if (ім === 'save_scenario'){
       const якНовий = а.as_new === true;
       const з = await зберегтиСценарій(якНовий ? '' : (СЦ.назва || ''), якНовий);

@@ -97,11 +97,8 @@ import сценарій as _ПОГОДА  # смуга вітру за бало�
         "One to four sentences, without headings or lists unless she asks for a list.",
         "If the answer is in neither \"app\" nor \"state\", say so in one sentence.",
         _ВИМ.БЕЗ_КАТАЛОГУ,
-        ("You cannot change anything in the app: tell her what to tap or type, quoting its label "
-         "from \"app\"."),
-        ("Do not promise to remember or take into account anything she writes here, or to add it to "
-         "an outfit: it does not go into building. If she describes her own item or a wish for her "
-         "outfits, tell her to write it in the chat on the case screen."),
+        "Explain the controls using labels from app. A previous result reports the outcome of an action. "
+        "Do not promise a change. The same chat is available across screens.",
         # мова відповіді — межа `для_неї` (договір людського виходу, `людський_вихід`, крок 3.6)
     ),
     вихід="APP_ANSWER",
@@ -186,8 +183,9 @@ def стан(с):
 
 def промпт(питання, довідка, стан_показу, розмова=None, мова_тексту=None):
     """Промпт моделі: її питання, розмова досі, довідка про застосунок і стан (див. шапку)."""
-    репліки = [{"from": "her" if р.get("хто") == "людина" else "you", "text": str(р.get("текст") or "")}
-               for р in розмова or [] if isinstance(р, dict) and str(р.get("текст") or "").strip()]
+    репліки = [{"from": "her" if р.get("хто") in ("людина", "вона") else "you", "text": str(р.get("текст") or ""),
+                **({"result": р["результат"]} if р.get("результат") else {})}
+               for р in розмова or [] if isinstance(р, dict) and (р.get("текст") or р.get("результат"))]
     дані = dict(question=str(питання or "").strip(), conversation=репліки,
                 app=str(довідка or "").strip(), state=стан(стан_показу))
     return _json.dumps(_ЗП.зібрати(ДОВІДКА, дані, мова_тексту=мова_тексту), ensure_ascii=False)
