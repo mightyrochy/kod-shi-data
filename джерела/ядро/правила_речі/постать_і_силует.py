@@ -50,16 +50,16 @@ def факти_дня(ситуація, _профіль, _прогін=None):
 def поділ(річ, д, краї):
     """Висновок і його адреси виникають разом. Перетин ще не доводить горизонтальної межі."""
     if not краї:
-        return None, ()
+        return None
     можливі = положення(річ, "length")
     if not можливі:
-        return (МОВЧИТЬ, "hem_position_unknown"), ()
+        return МОВЧИТЬ, "hem_position_unknown", ()
     на_зоні = tuple(краї[к] for к in можливі if к in краї and not просить(річ, д, "length", к))
     if not на_зоні:
-        return (ТАК, None), ()
+        return ТАК, None, ()
     if len(на_зоні) != len(можливі):
-        return (МОВЧИТЬ, "hem_near_widest_point_of_goal_zone"), ()
-    return (НЕ, "hem_at_widest_point_of_goal_zone"), на_зоні
+        return МОВЧИТЬ, "hem_near_widest_point_of_goal_zone", ()
+    return НЕ, "hem_at_widest_point_of_goal_zone", на_зоні
 
 
 ВИРІЗ = "neckline_edge_at_widest_point_of_goal_zone"
@@ -98,8 +98,8 @@ def краї_запису(річ, д):
     """Незалежні спостереження. Поділ та виріз однієї речі можуть влучити у різні зони."""
     горловина = виріз(річ, д) if річ.слот in (*МІСЦЯ_ВИРІЗУ, "верх") else None
     цілі = (д.частини.get("постать_і_силует") or {}).get("краї")
-    край, зони = поділ(річ, д, цілі)
-    return {"виріз": горловина, "поділ": край, "зони": зони}
+    край = поділ(річ, д, цілі)
+    return {"виріз": горловина, "поділ": край[:2] if край else None, "зони": край[2] if край else ()}
 
 
 def _край(річ, д):
