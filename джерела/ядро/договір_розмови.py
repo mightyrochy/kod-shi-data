@@ -164,7 +164,7 @@ _ПОЛЯ = {
     "reply": _рядок(maxLength=1200, description="Your Ukrainian message to her"),
     "need": _перелік(ПОТРЕБИ),
     "question": {"type": "string"},
-    "advice": _обʼєкт({"subject": _перелік(("photo_item", "described_item", "whole_outfit")),
+    "advice": _обʼєкт({"subject": _перелік(("photo_item", "described_item", "selected_items", "whole_outfit")),
                        "use_day": _БУЛЕВЕ}, "subject", "use_day"),
     "facts": _обʼєкт(_ФАКТИ, *_ФАКТИ),
     "stages": _список(_обʼєкт({"place": _перелік(ДАНІ["етап"]["place"]), "outdoors": _БУЛЕВЕ,

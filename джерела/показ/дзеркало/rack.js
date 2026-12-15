@@ -191,6 +191,18 @@
     await change(d=>{if(d.outfit.id!==draft||d.outfit.side!==side)return;const list=d.outfit.sets[side];if(!list.some(x=>x.id===id))list.push(slim(p));},ctx.profile);
     if(current(ctx)){R.close();await compose(ctx);}
   }
+  // Читаємо власну річ лише з гардероба активного профілю. Фото й адресу крамниці не копіюємо.
+  R.purchaseRows=async choice=>{
+    const ctx=scope(),d=await load(ctx.profile);
+    if(!current(ctx))return null;
+    return choice.map(({id,owned})=>{
+      if(!owned||!id.startsWith('own-'))return {id,owned};
+      const p=d.closet.find(item=>item.id===id);
+      if(!p)return null;
+      return {id,owned,джерело:"гардероб",назва:p.name,мітки_речі:p.мітки_речі,
+        опис:[savedDescription(p),p.slotLabel,p.hue,p.material].filter(Boolean).join(', ')};
+    });
+  };
   async function compareUse(id,side,ctx){const p=await lookup(id,ctx.profile);if(!p||!current(ctx))return;
     await change(d=>{d.compare[side]=slim(p);d.compare.decision='';},ctx.profile);if(current(ctx))await buy(ctx);}
   function compareHalf(p,side,owned=false){
@@ -208,7 +220,10 @@
     let info='';
     if(left&&right)info='<div class="rack-summary">'+(note?'<b>'+e(note)+'</b>':'')+(left.slotLabel&&right.slotLabel?'<span>'+e(left.slotLabel+' · '+right.slotLabel)+'</span>':'')+'</div>';
     if(left)info+=toolsLine([b('rack-decide',decision==='Беру'?'У гардеробі':'Беру','так','Беру','studio-primary'),b('rack-decide',decision==='Відкласти'?'Відкладено':'Відкласти','зберегти','Відкласти'),b('rack-advice','Спитати стилістку','розмова')]);
-    R.showExtra('buy','Купити чи ні?',intro+info+future('photo-buy','Порівняння двох фото'),'',left?['Спитати про покупку','Чи варто купити «'+left.name+'»'+(right?', якщо є «'+right.name+'»':'')+'?']:null);
+    const choice=[left,right].filter(Boolean).map(p=>({id:p.id,owned:p===right&&!!own}));
+    const question=left?'Чи варто купити «'+left.name+'»'+(typeof left.price==='number'?' за '+cash(left):'')+
+      (right?(own?', якщо я вже маю «':', чи краще обрати «')+right.name+'»':'')+'?':'';
+    R.showExtra('buy','Купити чи ні?',intro+info+future('photo-buy','Порівняння двох фото'),'',left?['Спитати про покупку',question,choice]:null);
   }
   function compareOptions(){R.dialog('З чим порівняти?','<div class="studio-menu">'+b('rack-compare-own','З моєю річчю','вішак')+b('rack-compare-store','З річчю з каталогу','пошук')+'</div>');}
   function composePart(list,side,d){
@@ -337,7 +352,7 @@
     'rack-candidate':id=>compareUse(id,'left',scope()),
     'rack-left':()=>searchPage('left'),'rack-right':compareOptions,'rack-compare-own':()=>closet('right'),'rack-compare-store':()=>searchPage('right'),
     'rack-decide':async v=>{const ctx=scope();await change(d=>{d.compare.decision=v;const p=d.compare.left;if(p&&v==='Беру'&&!d.closet.some(x=>x.id===p.id))d.closet.unshift(p);},ctx.profile);if(current(ctx))await buy(ctx);},
-    'rack-advice':async()=>{const ctx=scope(),{left,right}= (await load(ctx.profile)).compare;if(current(ctx)&&left)R.startWords('Чи варто купити «'+left.name+'»'+(typeof left.price==='number'?' за '+cash(left):'')+(right?', якщо маю на вибір «'+right.name+'»':'')+'?');},
+    'rack-advice':R.askContext,
     'rack-own':async id=>{const ctx=scope(),use=picker;if(!ctx.profile)return;
       const p=await lookup(id,ctx.profile);if(!p)return;
       await change(d=>{if(!d.closet.some(q=>q.id===id))d.closet.unshift(slim(p));},ctx.profile);
