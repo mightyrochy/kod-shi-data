@@ -2542,8 +2542,7 @@ class Е3_СудженняДоходитьДоСтилістки(unittest.TestCa
     """Записані склади: кожне судження доходить у запит ремонту з силою емітента."""
 
     def test_запит_несе_всі_судження_з_їхньою_силою(self):
-        from unittest.mock import patch
-        from ядро import знання, запит, річ, ситуація, суд
+        from ядро import запит, річ, ситуація, суд
         from ядро.поняття import Етап, Запит, Збій, Образ, Пул, Ситуація, Факт
 
         # Вимір Е3 «взуття:2» і приймання Н2, с8, з двома шарами на торсі.
@@ -2565,7 +2564,6 @@ class Е3_СудженняДоходитьДоСтилістки(unittest.TestCa
             ), мороз),
         )
 
-        судити_склад = знання._суд_складу
         for правило_сцени, каталог, день in сцени:
             with self.subTest(сцена=правило_сцени):
                 записи = {f"#{і}": річ.читати(рядок) for і, рядок in enumerate(каталог, 1)}
@@ -2573,25 +2571,16 @@ class Е3_СудженняДоходитьДоСтилістки(unittest.TestCa
                 рядки = tuple(dict(н=н, ід=запис.ід, за=None) for н, запис in записи.items())
                 образ = Образ("о1", 1, "модель", день.версія, речі=рядки, номер="o1")
                 пул = Пул(1, 1, день.версія, речі=рядки, записи=записи)
-                знахідки = []
-
-                def записати(*аргументи, дописати=знахідки.extend, **поля):
-                    результат = судити_склад(*аргументи, **поля)
-                    дописати(результат)
-                    return результат
-
-                with patch.object(знання, "_суд_складу", записати):
-                    вирок = суд.судити(образ, день, пул, {})
+                вирок = суд.судити(образ, день, пул, {})
                 self.assertNotIsInstance(вирок, Збій)
                 відповідь = запит.запит("ремонт", пул, день, {}, образи=(образ,), вироки={образ.ід: вирок})
                 self.assertIsInstance(відповідь, Запит)
                 дріт = json.loads(відповідь.в_json()["модель"]["messages"][0]["content"])
                 доставлено = дріт["verdict"][0]["findings"]
-                судження = [з for з in знахідки if not з.get("без_входу")
-                            and {з.get("сила"), з.get("регістр")}.isdisjoint(("питання", "утримано"))]
+                судження = [з for з in вирок.заяви if not з.значення.get("опора")]
                 if правило_сцени == "K-SHO-04":
                     # «Зібрати» лишає K-SHO-04 оцінці її образу з фото.
-                    self.assertNotIn(правило_сцени, {з["правило"] for з in знахідки})
+                    self.assertNotIn(правило_сцени, {з.правило for з in вирок.заяви})
                     self.assertNotIn(правило_сцени, {з["rule"] for з in доставлено})
                 elif правило_сцени == "K-OUT-01":
                     верхній_шар, = (адреси[р["id"]] for р in каталог if р["слот"] == "верхній_шар")
@@ -2600,31 +2589,17 @@ class Е3_СудженняДоходитьДоСтилістки(unittest.TestCa
                     self.assertEqual(про_тепло["values"], {"weather_band": "deep_frost"})
                     self.assertEqual(про_тепло["items"], [верхній_шар])
                     self.assertNotIn("strength", про_тепло)
-                else:
-                    self.assertIn(правило_сцени, {з["правило"] for з in судження})
-                пропущено = []
-                for з in судження:
-                    правило = з["правило"]
-                    if "не_передавати" in знання.ПРАВИЛА.get(правило, {}):
-                        self.assertNotIn(правило, {заява["rule"] for заява in доставлено})
-                        continue
-                    свідчення = {заява["code"]: запит._номери_заяви(заява.get("values") or {}, адреси)
-                                 for заява in з["заяви"] if заява.get("code")}
-                    передані = [заява for заява in доставлено
-                                if заява["rule"] == правило and заява["code"] in свідчення
-                                and заява["values"] == свідчення[заява["code"]]
-                                and not заява.get("withheld")]
-                    if not передані:
-                        пропущено.append((правило, sorted(свідчення)))
-                        continue
-                    for заява in передані:
-                        self.assertTrue(set(заява["items"]) <= set(адреси.values()))
-                    self.assertTrue(any(заява.get("strength") == з["сила"] for заява in передані),
-                                    f"{правило}: у записі запиту немає категорії {з['сила']}")
-                    словник = дріт["task"].get("statement_codes", {})
-                    self.assertTrue(any(словник.get(заява["code"])
-                                        for заява in передані), f"{правило}: у запиті немає суті")
-                self.assertEqual(пропущено, [], "судження, що не дійшли до запиту")
+                # Порівнюємо з усіма живими заявами, зокрема з утриманими. Адреса відрізняє дві
+                # однакові за кодом заяви на різних речах. Опори мають окрему частину запиту.
+                self.assertEqual([з.ід for з in судження], [з["id"] for з in доставлено])
+                for з, запис in zip(судження, доставлено, strict=True):
+                    self.assertEqual((запис["rule"], запис["code"]), (з.правило, з.код))
+                    self.assertEqual(запис["items"], list(з.речі))
+                    self.assertLessEqual(set(запис["items"]), set(адреси.values()))
+                    self.assertEqual(запис["values"], запит._номери_заяви(з.значення["факти"], адреси))
+                    self.assertEqual(запис.get("withheld"), з.значення.get("утримано"))
+                    self.assertEqual(запис.get("strength"), з.значення.get("сила"))
+                    self.assertTrue(дріт["task"].get("statement_codes", {}).get(з.код), з.код)
 
 
 class Купівля_РічВаріант(unittest.TestCase):
@@ -2820,7 +2795,11 @@ vm.runInContext(fs.readFileSync('показ/розмова_ядра.js', 'utf8')
             self.assertEqual(профіль["зріст"], self._ТІЛА[0]["зріст"])
         оцінена = dict(річ, вердикт=вихід["вердикт"])
         порада = виклик("стилістка", dict(питання="Чи пасує вона мені?", речі=[оцінена], фото_речей=[річ["фото"]]))
-        self.assertIn("edge_not_judged_error_unknown", порада["промпт"])
+        # Вона не називала зони. Стилістка дістає вимір і клас, числового висновку про ширину немає.
+        предмет, = json.loads(порада["промпт"])["items"]
+        self.assertEqual((предмет["length"], предмет["garment_length_cm"]), ("midi", 60))
+        self.assertFalse({"hem_at_widest_point_of_goal_zone", "edge_not_judged_error_unknown",
+                          "item_longer_than_her_body"} & {з["code"] for з in предмет["verdict"]["statements"]})
         self.assertEqual(вихід["вердикт"]["рівень"], "невідомо")
         без_мірок = виклик("річ_з_фото", вхід)["вердикт"]["повідомлення"]["statements"]
         self.assertIn("figure_needs_measurements", {з["code"] for з in без_мірок})
@@ -2873,7 +2852,10 @@ vm.runInContext(fs.readFileSync('показ/розмова_ядра.js', 'utf8')
                 self.assertEqual(промпт["photos"], [{"photo": н, "items": [н]} for н in range(1, 6)])
                 self.assertEqual([к["id"] for к in промпт["items"]], list(range(1, 6)))
                 коди = промпт["task"]["statement_codes"]
-                self.assertIn("edge_not_judged_error_unknown", коди)
+                self.assertNotIn("edge_not_judged_error_unknown", коди)
+                self.assertEqual([к["record"]["length"] for к in промпт["items"]],
+                                 [довжина for _, _, довжина, _ in self._СПІДНИЦІ])
+                self.assertFalse(any(з["rule"] == "K-FIT-03" for к in промпт["items"] for з in к["findings"]))
                 self.assertEqual(промпт["answer_schema"]["items"][0].keys(), {"id", "text"})
                 self.assertEqual([з.args[0].ід for з in судити.call_args_list], іди)
                 self.assertTrue(all(з.kwargs["версія_ситуації"] == з.args[1].версія for з in судити.call_args_list))

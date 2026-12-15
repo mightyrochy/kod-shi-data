@@ -1696,8 +1696,10 @@ def _опис_keep_by():
         "the code does not judge whether the volume has an anchor: the ease at the levels named is within "
         "the error of the measurements it rests on, or that error is not known (values: levels — codes of "
         "the body levels)",
-    "item_longer_than_her_body": "on her height the item is longer than her body from the shop's measuring point: the "
-                                 "hem pools on the floor (values: excess_cm)",
+    "item_longer_than_her_body": "the shop's length exceeds the distance from the same reference point to the floor "
+                                 "across the available ranges (min_excess_cm to max_excess_cm). For body_source "
+                                 "height_estimate this is an estimate from her height. Ask her to check the length "
+                                 "when trying it on. It does not establish how the garment will sit",
     "item_longer_than_her_body_not_judged":
         "the code does not judge whether on her height the item is longer than her body from the shop's measuring "
         "point: the excess is within the error of the item's edge and of that point on her body, or that error is "
@@ -3868,6 +3870,9 @@ if _спільні:
                                          "area she wants to give less emphasis",
     "outfit_visible_hems_aligned": "both hems are visible and their stated lengths match from the same reference "
                                     "point. This is a neutral observation",
+    "full_volume_without_visible_line": "both top and bottom carry volume and the reported styling shows no "
+                                         "defined waist, closer fit or exposed narrow point. A continuous outline "
+                                         "can be deliberate. Respect her comfort and coverage. No change is required.",
     "outfit_visible_hem_at_widest_point": "a visible hem in the outfit crosses the widest line of a zone she named "
                                           "as one she wants to give less emphasis (values: zones — her goal zone codes)",
     "outfit_visible_division_relative_to_midpoint": "the visible hem of this top divides the silhouette above or "

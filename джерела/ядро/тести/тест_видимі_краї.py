@@ -62,6 +62,14 @@ class ВидиміКраї(TestCase):
         self.assertLessEqual(факти, set(межа.мусить_у_тексті))
         self.assertEqual([межа.факти[ф]["items"] for ф in факти], [["f1"], ["f1"]])
 
+    def test_виріз_верху_в_образі_залежить_від_видимості_верху(self):
+        верх = _одяг("top", "верх", kind="blouse", length="hip", neckline=КВАДРАТ)
+        шар = _одяг("coat", "верхній_шар", kind="coat")
+        for видно, коди in (("yes", [ВИРІЗ]), ("no", [])):
+            з, *_ = self._склад(_день("bust"), (верх, _одяг("bottom", "низ", kind="skirt"), шар),
+                                {"item": "1", "visible_under_coat": видно, "hem_visible": "no"})
+            self.assertEqual([заява.код for заява in self._заяви(з)], коди)
+
     def test_видимість_вирізу_не_виводять_з_подолу(self):
         сукня = _одяг("dress", "сукня", kind="dress", length="mid_calf", neckline=КВАДРАТ)
         шар = _одяг("coat", "верхній_шар", kind="coat", neckline=КВАДРАТ)
@@ -101,7 +109,13 @@ class ВидиміКраї(TestCase):
         фото = суд.судити_фото({номер: сукня}, день, {}, носіння=(носіння,))
         for вирок in (склад, фото):
             self.assertCountEqual([(з.код, з.речі) for з in self._заяви(вирок)], [(ПОДІЛ, (номер,)), (ВИРІЗ, (номер,))])
-        self.assertTrue({ПОДІЛ, ВИРІЗ}.isdisjoint(з.код for з in self._заяви(суд.судити_річ(сукня, день, {}))))
+        # У покупці відомий клас краю цієї ж речі, але її ще не вдягали.
+        покупка = self._заяви(суд.судити_річ(сукня, день, {}))
+        self.assertCountEqual([з.код for з in покупка], ["hem_at_widest_point_of_goal_zone", ВИРІЗ])
+        self.assertTrue(all(з.речі == (сукня.ід,) for з in покупка))
+        self.assertEqual({з.код: з.значення["факти"]["zones"] for з in покупка},
+                         {"hem_at_widest_point_of_goal_zone": ["legs"], ВИРІЗ: ["bust"]})
+        self.assertFalse(self._заяви(суд.судити_річ(сукня, _день(), {})))
 
     def test_заміна_потребує_відомого_краю(self):
         міді = _одяг("midi", "сукня", kind="dress", length="mid_calf")

@@ -7294,7 +7294,7 @@
          },
          {
           "const": "item_longer_than_her_body",
-          "description": "on her height the item is longer than her body from the shop's measuring point: the hem pools on the floor (values: excess_cm)"
+          "description": "the shop's length exceeds the distance from the same reference point to the floor across the available ranges (min_excess_cm to max_excess_cm). For body_source height_estimate this is an estimate from her height. Ask her to check the length when trying it on. It does not establish how the garment will sit"
          },
          {
           "const": "item_longer_than_her_body_not_judged",
@@ -10527,6 +10527,10 @@
          {
           "const": "outfit_visible_hems_aligned",
           "description": "both hems are visible and their stated lengths match from the same reference point. This is a neutral observation"
+         },
+         {
+          "const": "full_volume_without_visible_line",
+          "description": "both top and bottom carry volume and the reported styling shows no defined waist, closer fit or exposed narrow point. A continuous outline can be deliberate. Respect her comfort and coverage. No change is required."
          },
          {
           "const": "outfit_visible_hem_at_widest_point",
