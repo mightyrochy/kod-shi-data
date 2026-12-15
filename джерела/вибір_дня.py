@@ -3,7 +3,7 @@
 Двокрокова розмова, як доти: крок 1 — промпт (`промпт`), крок 2 — приймання відповіді (`прийняти`). Код тут не вибирає
 й не ранжує: він дає стилістці факти й закриті переліки, а звіряє лише те, що можна точно перевірити.
 
-ЛЮДИНА — лише виміряні риси з джерелом і певністю: очі, волосся, шкіра (сім'я тону за визначенням `кольори_схеми`,
+ЛЮДИНА — відомі риси з джерелом і певністю: очі, волосся, шкіра (сім'я тону за визначенням `кольори_схеми`,
 світлота, хрома), підтон, осі світлоти й ясності (R-MUN-05), метал (K-PAL-11: теплий — золото, холодний — срібло,
 нейтральний — обидва; її слово перебиває — підтон уже читає його). Рівнів контрасту, «щілин» і вікон людини нема:
 корпус лишає ці правила прогалинами. Сім'я очей іде першою кандидаткою на акцент (K-PAL-02, K-PAL-06) — як
@@ -16,8 +16,7 @@
 позначка нейтралі (K-COL-06), без «fit» і рангу. СІМ'Ї АКЦЕНТУ — вісім сімей кола художника.
 
 ЩО ВОНА САМА СКАЗАЛА — її: схема, основа, гама, сім'я акценту, місце акценту стоять у `fixed`, вибір цього не міняє.
-ЩО СТИЛІСТКА НЕ ДАЛА — «не обрано» (`обрала = code_rank`: ні вона, ні стилістка), а не вгадка коду: суддя образу ставить
-пункт «без входу» (`вибір_палітри.для_суду`), план дня — гілку без вибору."""
+ЩО СТИЛІСТКА НЕ ДАЛА — «не обрано» (`обрала = code_rank`: ні вона, ні стилістка). План дня бере лише відомі частини."""
 import json
 
 from колір_простір_перетворення import hx, lch
@@ -28,10 +27,9 @@ from ядро.відтінки import ВІДТІНКИ
 ХТО_ВОНА, ХТО_СТИЛІСТКА, ХТО_КОД = "her", "stylist", "code_rank"
 ЧАСТИНИ = ("scheme", "base", "saturation")
 
-# Причини — закритий перелік (аудит/ПРОДУКТ.md п.12). Нема причин «контраст обличчя» (контрасту обличчя корпус не дає) і «перша
-# порада коду» (рангів нема). Кожна причина має звірку з фактом входу (`ЗВІРКА_ПРИЧИН`): знята — у `відхилено`.
+# Кожна причина має звірку з фактом входу (`ЗВІРКА_ПРИЧИН`): знята — у `відхилено`.
 ПРИЧИНИ = {
-    "why_her_eyes": "repeats or sets off the colour family of her eyes",
+    "why_her_eyes": "echoes a colour family of her eyes in the base or accent",
     "why_her_undertone": "sits on the warm or cool side of her colouring",
     "why_her_hair": "works with the colour of her hair",
     "why_her_metal": "goes with the metal of her jewellery today or the metal that suits her face",
@@ -43,17 +41,15 @@ from ядро.відтінки import ВІДТІНКИ
     "why_weather": "fits the weather, season and light of the day",
     "why_her_words": "follows what she asked for",
 }
-_ПРИЧИН_МАКС = 3
 ГАМИ = {"muted": "приглушені", "medium": "середні", "vivid": "насичені"}
 _ГАМА_КОД = {v: k for k, v in ГАМИ.items()}
 _МЕТАЛИ = {"warm": ("gold",), "cool": ("silver",), "neutral": ("gold", "silver")}
 МЕТАЛИ_ПРИКРАС = ("gold", "silver")
-_ТОНАЛЬНА = "тональна"
 _НА_ДРОТІ = {"нейтрали+акцент": "neutrals_plus_accent", "тональна": "tonal", "аналогова": "analogous",
              "приглушена_комплементарна": "muted_complementary", "тріада": "triad"}
 _З_ДРОТУ = {v: k for k, v in _НА_ДРОТІ.items()}
 assert set(_НА_ДРОТІ) == set(кс.СХЕМИ)
-_СІМ_Ї = tuple(sorted(кс._ЦЕНТР))      # вісім сімей кола художника
+_НЕМА = (None, "", [], {}, "unknown", "невідомо", "not_said")
 
 
 def _сім_ї_lab(lab):
@@ -70,25 +66,28 @@ def _риса(F, назва):
     дріт = походження_на_дріт(ознака)
     значення = ознака.get("значення")
     if ознака.get("доступно") and isinstance(значення, dict) and значення.get("L") is not None:
-        from колір_простір_перетворення import lab_з_lch
-
-        L, C, h = float(значення["L"]), float(значення["C"]), float(значення["h"])
-        lab = lab_з_lch(L, C, h)
-        дріт.update(families=list(_сім_ї_lab(lab)), lightness=round(L), chroma=round(C))
+        L, C, h = значення["L"], значення["C"], значення.get("h")
+        сім_ї = кс.сім_ї_тону(h) if h is not None and C >= кс.ВОРОТА_ТОНУ else ()
+        дріт.update(families=sorted(сім_ї), lightness=round(L), chroma=round(C))
+    elif оцінка := ознака.get("оцінка"):
+        сім_я = кс.сім_я_родини(оцінка["сім_я"])
+        if сім_я in кс.СІМ_Ї or сім_я is None:
+            дріт["families"] = [сім_я] if сім_я else []
     elif ознака.get("оцінка_hex"):
-        lab = hx(ознака["оцінка_hex"])
-        дріт.update(families=list(_сім_ї_lab(lab)), lightness=round(lab[0]))
+        дріт["families"] = list(_сім_ї_lab(hx(ознака["оцінка_hex"])))
     return дріт
 
 
 def особа(F, самозвіт=None):
     """Її колорит кодами й числами: очі, волосся, шкіра, підтон, осі, метал. Нічого, чого корпус не дає правилом."""
-    from face_features import підтон_палітри, походження_на_дріт
+    from face_features import ознаки, підтон_палітри, походження_на_дріт
     from palettes import осі
 
-    from дріт_моделі import ТЕМПЕРАТУРА
+    from дріт_моделі import МЕТАЛ, ТЕМПЕРАТУРА
 
     вих = {к: _риса(F, назва) for к, назва in (("eyes", "очі"), ("hair", "волосся"), ("skin", "шкіра"))}
+    бік = ознаки(F)["бік_очей"]["бік"]
+    вих["eyes"]["yellow_blue"] = "yellow" if бік > 0 else "blue" if бік < 0 else "none"
     підтон = підтон_палітри(F, самозвіт=самозвіт)
     клас = ТЕМПЕРАТУРА.get(підтон.get("клас"), "not_asserted")
     вих["undertone"] = {"class": клас, **походження_на_дріт(підтон)}
@@ -96,7 +95,10 @@ def особа(F, самозвіт=None):
     вих["axes"] = {"lightness": ос["коди"]["value"], "clarity": ос["коди"]["chroma"]}
     if ос.get("обидва_полюси_L"):
         вих["axes"]["both_lightness_ends"] = True
-    if клас in _МЕТАЛИ and підтон.get("доступно"):
+    названий_метал = МЕТАЛ.get((самозвіт or {}).get("метал"))
+    if названий_метал:
+        вих["metal"] = list(МЕТАЛИ_ПРИКРАС) if названий_метал == "gold_and_silver" else [названий_метал]
+    elif клас in _МЕТАЛИ and підтон.get("доступно"):
         вих["metal"] = list(_МЕТАЛИ[клас])
     return вих
 
@@ -107,6 +109,7 @@ def схеми():
 
 
 def _гама_дротом(код):
+    """Повертає слово гами зі словника або `any` для блоку без гами."""
     гама = кс.гама_коду(код)
     return "any" if гама is None else _ГАМА_КОД[гама]
 
@@ -122,11 +125,12 @@ def блок_дротом(код):
 
 
 def основи(гама=None):
-    """Основи для вибору: блоки словника; коли гаму вона обрала сама, — лише її смуга й нейтралі без смуги."""
+    """Подає блоки словника, у названій гамі лишає її барвні блоки й усі нейтралі."""
+    смуга = _ГАМА_КОД.get(гама)
     вих = []
     for код in ВІДТІНКИ:
         блок = блок_дротом(код)
-        if гама and блок["saturation"] not in ("any", _ГАМА_КОД[гама]):
+        if смуга and not блок["neutral"] and блок["saturation"] != смуга:
             continue
         вих.append(блок)
     return вих
@@ -136,17 +140,20 @@ def _її(вхід):
     """Що обрала вона: схема, основа (hex), гама, сім'я акценту, місце акценту; решта — стилістці."""
     вк = dict(вхід.get("вибір_кольору") or {})
     схема = str(вхід.get("схема") or "").strip() or None
-    гілка = None if вхід.get("гілка") is None else int(вхід["гілка"])
-    автори = (вхід.get("вибір_кольору") or {}).get("обрала") or {}
-    return {"схема": схема, "гілка": гілка, "база_hex": вк.get("база_hex") or None, "база_назва": вк.get("база_назва"),
-            "гама": вк.get("насиченість") or None, "сім_я_акценту": вхід.get("сім_я_акценту") or None,
-            "місце_акценту": вхід.get("місце_акценту") or None, "вк": вк, "автори": dict(автори)}
+    основа = вк.get("база_hex") if not (вк.get("типова_основа") or вк.get("база_за_замовчуванням")) else None
+    гама = вк.get("насиченість")
+    сім_я = вхід.get("сім_я_акценту")
+    місце = вхід.get("місце_акценту")
+    return {"схема": None if схема in _НЕМА else схема, "база_hex": None if основа in _НЕМА else основа,
+            "база_назва": вк.get("база_назва"), "гама": None if гама in _НЕМА else гама,
+            "сім_я_акценту": сім_я if сім_я in кс.СІМ_Ї else None, "місце_акценту": None if місце in _НЕМА else місце,
+            "вк": вк, "автори": dict(вк.get("обрала") or {})}
 
 
-def що_лишила(її):
+def _що_лишила(її):
     """Які частини вона лишила стилістці: підмножина `ЧАСТИНИ`."""
     лишила = []
-    if not її["схема"] and її["гілка"] is None:
+    if not її["схема"]:
         лишила.append("scheme")
     if not її["база_hex"]:
         лишила.append("base")
@@ -155,25 +162,33 @@ def що_лишила(її):
     return лишила
 
 
+def треба_обрати(вхід):
+    """Чи лишила жінка вибір схеми, основи, гами або сім'ї єдиного акценту."""
+    її = _її(вхід)
+    return bool(_що_лишила(її) or (її["схема"] == кс.СХЕМА_АКЦЕНТ and not її["сім_я_акценту"]))
+
+
 def _основа_її_дротом(її):
+    """Записує колір названої нею основи та його вимірні координати."""
     lab = hx(її["база_hex"])
     return {"colour": її["база_назва"] or її["база_hex"], "families": list(_сім_ї_lab(lab)),
             "lightness": round(lab[0]), "chroma": round(lch(tuple(lab))[1])}
 
 
 def _значення_ядра(факти):
-    """Знімає обгортку походження: відомі значення, без «unknown»."""
+    """Знімає обгортку походження для звірки причин, зберігає лише відомі значення."""
     дані = {к: (ф.get("value", ф) if isinstance(ф, dict) else ф) for к, ф in факти.items()}
-    return {к: ф for к, ф in дані.items() if ф not in (None, "", "unknown")}
+    return {к: ф for к, ф in дані.items() if ф not in _НЕМА}
 
 
 def _випадок_і_день(вхід):
-    """(нагода, день) — `case` і `day` з `Ситуації` (`запит.контекст_палітри`); чого не казала — нема."""
+    """Повертає `case` і `day` з `Ситуації` з походженням і `not_said`."""
     контекст = вхід.get("контекст_ядра") or {}
-    return tuple(_значення_ядра(контекст.get(к) or {}) for к in ("case", "day"))
+    return tuple(контекст.get(к) or {} for к in ("case", "day"))
 
 
 def _fixed(її):
+    """Переносить названі нею частини вибору на дріт моделі."""
     фіксоване = {}
     if її["схема"] and її["схема"] in _НА_ДРОТІ:
         фіксоване["scheme"] = _НА_ДРОТІ[її["схема"]]
@@ -183,23 +198,30 @@ def _fixed(її):
         фіксоване["saturation"] = _ГАМА_КОД.get(її["гама"], її["гама"])
     if її["сім_я_акценту"]:
         фіксоване["accent"] = її["сім_я_акценту"]
+    if її["місце_акценту"]:
+        фіксоване["accent_place"] = її["місце_акценту"]
     return фіксоване
 
 
 def перелік(вхід):
     """Усе, з чого складено крок 1 і чим судить крок 2: людина, день, схеми, основи, її вже обране."""
-    from портрет_вхід import збірка, самозвіт, застосувати_паспорт, нормалізувати_вхід
+    from ядро.палітра_дня import _колір_профілю
+    from портрет_вхід import features, нормалізувати_вхід, самозвіт
 
     її = _її(вхід)
-    d = нормалізувати_вхід(застосувати_паспорт(dict(вхід or {})))
-    F, _, _, _ = збірка(d, лише_палітра=True)
+    д, повний = _колір_профілю({"колір": {**вхід, "кільце": вхід.get("очі_кільце")}})
+    риси = features(д, неповний_портрет=not повний)[0]
     випадок, день = _випадок_і_день(вхід)
-    return {"її": її, "особа": особа(F, самозвіт(d)), "випадок": випадок, "день": день, "схеми": схеми(),
-            "основи": основи(її["гама"]), "сім_ї": list(_СІМ_Ї)}
+    портрет = особа(риси, самозвіт(нормалізувати_вхід(вхід)))
+    очі = портрет["eyes"].get("families") or ()
+    сім_ї = sorted(кс.СІМ_Ї, key=lambda сім_я: сім_я not in очі)
+    return {"її": її, "особа": портрет, "випадок": випадок, "день": день, "схеми": схеми(),
+            "основи": основи(її["гама"]), "сім_ї": сім_ї}
 
 
 # ── КРОК 1: ПРОМПТ ──────────────────────────────────────────────────────────
 def _оголошення():
+    """Дає стилістці факти, корпусні підказки й форму її вибору."""
     import збирач_промптів as ЗП
     import спільні_вимоги as ВИМ
     from паспорт_поля import ПОЛЯ_ПАСПОРТА
@@ -207,40 +229,54 @@ def _оголошення():
     місця = ПОЛЯ_ПАСПОРТА["місце_акценту"]["значення"]
     return ЗП.Оголошення(
         задача="вибір_палітри",
-        роль=ВИМ.РОЛЬ_ЗАСТОСУНКУ + " She left the colour scheme, the base colour or the accent of today's outfits "
-             "to you; you choose them.",
+        роль=ВИМ.РОЛЬ_ЗАСТОСУНКУ + " Choose the parts of today's palette she left to you.",
         вхід=(
             ЗП.Поле("person", "her colouring: for eyes, hair and skin — colour family (the families of the "
                               "artist's colour wheel; empty: no hue), lightness L* 0-100, chroma C*, source and "
-                              "confidence; withheld = not measured; estimate_hex = uncalibrated vision estimate, not "
-                              "measurement; undertone class and source; axes: lightness, clarity; suitable metal",
+                              "confidence. Withheld values are unknown. Estimates, including estimate_hex from vision, "
+                              "carry their own source and confidence. The portrait also gives her undertone class, "
+                              "lightness and clarity axes, the yellow-blue direction of the iris when known, and suitable "
+                              "metals",
                     треба=True),
-            ЗП.Поле("case", "today's occasion as codes, with her wishes, refusals, mood and words as the interpreter "
-                            "passed them; a field she did not name is absent", без="The occasion is not known yet."),
-            ЗП.Поле("day", "her day as facts: the season, the part of the day, the weather and precipitation, the "
-                           "dress code and the level of dress; a fact she did not name is absent"),
+            ЗП.Поле("case", "her words, wishes, refusals, intent, jewellery and makeup for today, with their sources. "
+                            "For not_said, she left this to your judgment. Treat unknown facts as missing evidence"),
+            ЗП.Поле("day", "the occasion and stages of her day, weather, season, light and dress code with their sources"),
             ЗП.Поле("schemes", "the five colour schemes, in the corpus order of reliability: the first is the most "
                                "reliable", треба=True),
             ЗП.Поле("bases", "base colours (the main colour of the look): id (the ISCC-NBS colour block, its English "
                              "name), families (the hue families of the wheel; empty: no hue), lightness L* 0-100, "
-                             "saturation band (any: a neutral fits every band), \"neutral\" — true for the neutrals "
+                             "saturation band from the block name (any: ungraded), \"neutral\" — true for the neutrals "
                              "of the corpus (black, white, greys, navy, camel, beige, brown, cream, olive, khaki)",
                     треба=True),
             ЗП.Поле("accent_families", "hue families for the accent of neutrals_plus_accent"),
-            ЗП.Поле("fixed", "what she chose herself; sources", "keep; build around them",
+            ЗП.Поле("fixed", "her choices of scheme, base, saturation, accent family or accent place; sources",
+                    "keep; build around them",
                     без="No fixed constraints."),
             ЗП.Поле("reason_codes", "the only codes you may give as reasons, with their meaning", треба=True),
         ),
         правила=(
-            "Choose what she left to you: one scheme from \"schemes\", one base from \"bases\" and, for "
-            "neutrals_plus_accent, one accent family from \"accent_families\".",
-            "Choose by her colouring and by her day: the occasion, the goal, the weather, the jewellery and her words "
-            "are yours to weigh. The order of \"schemes\" is the corpus order of reliability, not a ruling: any "
-            "scheme is allowed. The family of her eyes is the first candidate for the accent.",
-            "A neutral base (\"neutral\": true) goes with neutrals_plus_accent and tonal only; every other scheme "
-            "needs a base with a hue family.",
-            "\"saturation\" is the band of the look's colours; a coloured base brings its own band, with a neutral "
-            "base you choose it.",
+            "Choose only fields she left to you. Use one scheme from schemes, one base from bases, a saturation band, "
+            "and a family from accent_families for neutrals_plus_accent. Give an accent place if you can decide it. "
+            "Omit a field or use null when you leave it undecided. Keep every choice in fixed.",
+            "Weigh her colouring along with the occasion, intent, weather, light and what she told you. Treat not_said "
+            "as an invitation to decide from the rest of her day. Give why_her_words only for an actual request she made.",
+            "Use the scheme order as guidance. Eyes can echo in an accent, hair in a neutral, and skin in her white. "
+            "For neutrals_plus_accent, consider the eye families first and keep the other families available.",
+            "At conversational distance, lighter eyes point towards cooler, lighter and softer clothing colours. Darker "
+            "eyes point towards warmer, deeper and more saturated colours. Treat these as directions, using only iris "
+            "evidence she has. A tan changes surface colour and leaves her undertone unchanged. Use current hair "
+            "colour after dye or greying. Achromatic grey can guide lightness and serve as a neutral.",
+            "If her contrast is known to be low, prefer a muted accent. When her contrast is high, consider "
+            "neutrals_plus_accent first. Leave unknown contrast open.",
+            "Use the known colour axes and the confidence attached to the features. Leave missing traits open and use "
+            "each portrait estimate with its stated certainty. Keep the palette free of personal colour seasons.",
+            "For jewellery, warm colouring suggests gold, cool colouring suggests silver, and neutral supports either. "
+            "Follow her stated choice of metal when she gave one. Use the makeup stated for the day; on a large garment "
+            "avoid repeating the exact makeup colour unless it is a deliberate stylistic choice.",
+            "Neutrals are available in every saturation band. Use a base with a hue family for an analogous, "
+            "complementary or triadic scheme. A base without a hue family can be used with tonal or neutrals_plus_accent.",
+            "Choose saturation for the day separately from the base block. Choose a base in the selected band when "
+            "it is a coloured base and she left both choices open.",
         ),
         вихід="PALETTE_CHOICE",
         скелет={"scheme": "<code>", "scheme_reasons": ["<code>"], "base": "<id>", "base_reasons": ["<code>"],
@@ -249,8 +285,7 @@ def _оголошення():
                      "base": "id from \"bases\"", "base_reasons": "reason code",
                      "accent": "family from \"accent_families\"; only with neutrals_plus_accent",
                      "saturation": "band of the look's colours",
-                     "accent_place": "where the accent is: %s; jewellery when she named her jewellery or earrings "
-                                     "for it; omit if unsure" % ", ".join(місця)},
+                     "accent_place": "where the accent is: %s; omit if unsure" % ", ".join(місця)},
         межі=("лише_вхід",),
         мова_промпту="en",
         скелет_наприкінці=True,
@@ -280,22 +315,17 @@ def промпт(вхід):
     import збирач_промптів as ЗП
 
     її = _її(вхід)
-    лишила = що_лишила(її)
-    if not лишила and not _лишила_акцент(її):
+    if not треба_обрати(вхід):
         return {"нічого": True, "лишила": []}
     пер = перелік(вхід)
     return {"промпт": json.dumps(ЗП.зібрати(_оголошення(), дані_промпта(пер)), ensure_ascii=False),
-            "лишила": лишила, "схем": len(пер["схеми"]), "основ": len(пер["основи"])}
-
-
-def _лишила_акцент(її):
-    """Сім'ю акценту лишила стилістці, коли схема — «нейтралі + акцент», а її сім'ї акценту нема."""
-    return її["схема"] == "нейтрали+акцент" and not її["сім_я_акценту"]
+            "лишила": _що_лишила(її), "схем": len(пер["схеми"]), "основ": len(пер["основи"])}
 
 
 # ── КРОК 2: СУДДЯ ───────────────────────────────────────────────────────────
 def _назване_у(слова, *ключі):
-    return any((слова or {}).get(к) not in (None, "", [], {}, "unknown") for к in ключі)
+    """Перевіряє, чи бодай одне з полів має названий факт."""
+    return any((слова or {}).get(к) not in _НЕМА for к in ключі)
 
 
 def _факт_особи(*назви):
@@ -344,15 +374,15 @@ def _метал(ч, о, пер):
         _назване_у(пер.get("день"), "weather", "weather_band", "precipitation", "season", "part_of_day"),
         "day_weather=none"),
     "why_her_words": lambda ч, о, пер: (
-        any((пер.get("випадок") or {}).get(к) for к in ("wishes", "refusals", "her_words", "wish_quotes",
-                                                       "field_quotes", "goal_words", "intent_words")),
+        _назване_у(пер.get("випадок"), "wishes", "refusals", "her_words", "wish_quotes", "field_quotes", "goal_words",
+                  "intent_words"),
         "her_words=none"),
 }
 assert set(ЗВІРКА_ПРИЧИН) == set(ПРИЧИНИ)
 
 
 def _причини(сирі, ч, обране, пер, відхилено):
-    """Коди причин моделі → лише з `ПРИЧИНИ`, без повторів, не більше `_ПРИЧИН_МАКС`, за якими стоїть факт входу."""
+    """Залишає унікальні коди причин, за якими стоїть факт входу."""
     вих = []
     for к in (сирі if isinstance(сирі, list) else []):
         к = str(к).strip()
@@ -367,11 +397,7 @@ def _причини(сирі, ч, обране, пер, відхилено):
             вих.append(к)
         else:
             відхилено.append("reason_not_in_data:%s · %s · taken=none" % (к, факт))
-    return вих[:_ПРИЧИН_МАКС]
-
-
-def _відтінок(L):
-    return "light" if L >= 68 else ("dark" if L <= 32 else None)
+    return вих
 
 
 def прийняти(вхід, відповідь=None, без_моделі=None, промпт_кроку_1=None):
@@ -383,20 +409,21 @@ def прийняти(вхід, відповідь=None, без_моделі=None
     import схема_відповіді as СВ
 
     її = _її(вхід)
-    лишила = що_лишила(її)
-    потрібен_акцент = _лишила_акцент(її)
-    if not лишила and not потрібен_акцент:
+    лишила = _що_лишила(її)
+    if not треба_обрати(вхід):
         вона = {ч: ХТО_ВОНА for ч in ЧАСТИНИ}
         return {"вибір": _вибір(її, її["схема"], None, її["сім_я_акценту"], її["гама"], вона, {}, її["місце_акценту"]),
                 "лишила": [], "знахідки": [],
                 "відхилено": [], "без_моделі": None, "повідомлення": None}
     пер = перелік(вхід)
+    пер["випадок"] = _значення_ядра(пер["випадок"])
+    пер["день"] = _значення_ядра(пер["день"])
     відхилено = []
     чому_код = "no_model" if без_моделі is not None else None
     об = None
     if без_моделі is None:
         схема_відп = СВ.СХЕМИ_ВІДПОВІДІ["ВИБІР_ПАЛІТРИ"]
-        об, чому_не, _ = схема_відп.прочитати(str(відповідь or ""), треба=tuple(ч for ч in лишила if ч in ("scheme", "base")))
+        об, чому_не, _ = схема_відп.прочитати(str(відповідь or ""))
         if not isinstance(об, dict) and промпт_кроку_1:
             return {"промпт_повтору": схема_відп.промпт_повтору(промпт_кроку_1, чому_не), "причина": чому_не}
         if not isinstance(об, dict):
@@ -408,7 +435,7 @@ def прийняти(вхід, відповідь=None, без_моделі=None
     схема = її["схема"] if її["схема"] in _НА_ДРОТІ else None
     if "scheme" not in лишила:
         обрала["scheme"] = ХТО_ВОНА
-    elif без_моделі is None:
+    elif об.get("scheme"):
         код = _З_ДРОТУ.get(str(об.get("scheme") or "").strip())
         if код:
             схема, обрала["scheme"] = код, ХТО_СТИЛІСТКА
@@ -418,12 +445,12 @@ def прийняти(вхід, відповідь=None, без_моделі=None
 
     # ОСНОВА
     основа = None
-    if "base" in лишила and без_моделі is None:
+    if "base" in лишила and об.get("base"):
         код = str(об.get("base") or "").strip()
         блок = next((о for о in пер["основи"] if о["id"] == код), None)
         if блок is None:
             відхилено.append("base_outside_list:%s · taken=none" % (код or "none"))
-        elif (блок["neutral"] and схема not in (None, "нейтрали+акцент", _ТОНАЛЬНА)):
+        elif блок["neutral"] and not блок["families"] and схема not in (None, кс.СХЕМА_АКЦЕНТ, "тональна"):
             відхилено.append("neutral_base_outside_scheme:%s · %s · taken=none" % (код, _НА_ДРОТІ[схема]))
         elif not блок["neutral"] and not блок["families"]:
             відхилено.append("base_without_hue:%s · taken=none" % код)
@@ -435,9 +462,9 @@ def прийняти(вхід, відповідь=None, без_моделі=None
 
     # СІМ'Я АКЦЕНТУ (лише «нейтралі + акцент»)
     сім_я = її["сім_я_акценту"]
-    if схема == "нейтрали+акцент" and not сім_я and без_моделі is None:
+    if схема == кс.СХЕМА_АКЦЕНТ and not сім_я and об.get("accent"):
         код = str(об.get("accent") or "").strip()
-        if код in _СІМ_Ї:
+        if код in кс.СІМ_Ї:
             сім_я = код
             обрала["accent"] = ХТО_СТИЛІСТКА
         else:
@@ -447,19 +474,20 @@ def прийняти(вхід, відповідь=None, без_моделі=None
 
     # Причини схеми судяться за сім'ями, які вона несе: основи й акценту (K-PAL-02: очі — сім'я акценту чи основи)
     if обрала.get("scheme") == ХТО_СТИЛІСТКА:
-        несе = set(основа["families"] if основа else ()) | ({сім_я} if сім_я else set())
+        основа_схеми = основа or (_основа_її_дротом(її) if її["база_hex"] else {})
+        несе = set(основа_схеми.get("families", ())) | ({сім_я} if сім_я else set())
         причини["scheme"] = _причини(об.get("scheme_reasons"), "scheme", {"families": sorted(несе)}, пер, відхилено)
 
-    # ГАМА: колір основи несе свою смугу; нейтраль лишає гаму стилістці; без вибору — «не обрано»
+    # ГАМА — окремий вибір жінки чи стилістки.
     гама = її["гама"]
     if гама:
         обрала["saturation"] = ХТО_ВОНА
-    elif основа is not None and основа["saturation"] != "any":
-        гама, обрала["saturation"] = ГАМИ[основа["saturation"]], ХТО_СТИЛІСТКА
-    elif "saturation" in лишила and без_моделі is None and ГАМИ.get(str(об.get("saturation") or "").strip()):
-        гама, обрала["saturation"] = ГАМИ[str(об["saturation"]).strip()], ХТО_СТИЛІСТКА
     else:
-        обрала["saturation"] = ХТО_КОД
+        код = str(об.get("saturation") or "").strip()
+        гама = ГАМИ.get(код)
+        обрала["saturation"] = ХТО_СТИЛІСТКА if гама else ХТО_КОД
+        if код and гама is None:
+            відхилено.append("saturation_outside_list:%s · taken=none" % код)
 
     місце = її["місце_акценту"]
     if без_моделі is None and not місце and str(об.get("accent_place") or "").strip():
@@ -471,46 +499,50 @@ def прийняти(вхід, відповідь=None, без_моделі=None
             відхилено.append("accent_place_outside_list:%s · taken=none" % з_відповіді)
     вибір = _вибір(її, схема, основа, сім_я, гама, обрала, причини, місце)
     return {"вибір": вибір, "лишила": лишила, "знахідки": [], "відхилено": відхилено, "без_моделі": без_моделі,
-            "повідомлення": повідомлення(схема, основа, гама, обрала, причини, лишила, сім_я,
-                                         чому_код or ("outside_list" if відхилено else None), місце,
+            "повідомлення": повідомлення(схема, основа, гама, обрала, причини, лишила, чому_код,
+                                         місце if not її["місце_акценту"] else None,
                                          (пер.get("випадок") or {}).get("jewelry"))}
 
 
 def _вибір(її, схема, основа, сім_я, гама, обрала, причини, місце):
+    """Вкладає прочитані частини у вибір, який читають план і показ."""
     вк = dict(її["вк"])
     if основа is not None:
+        вк.pop("типова_основа", None)
+        вк.pop("база_за_замовчуванням", None)
         вк.update(база=основа["id"], база_hex=ВІДТІНКИ[основа["id"]]["hex"], база_назва=ВІДТІНКИ[основа["id"]]["uk"],
                   база_тип="нейтраль" if основа["neutral"] else "колір", база_стилістки=True)
     if обрала.get("saturation") == ХТО_СТИЛІСТКА and гама:
         вк["насиченість"] = гама
+        вк["обрала"] = {**її["автори"], "saturation": ХТО_СТИЛІСТКА}
     return {"схема": схема or її["схема"], "вибір_кольору": вк or None, "гама": гама, "обрала": обрала,
             "причини": причини, "місце_акценту": місце, "сім_я_акценту": сім_я}
 
 
-def повідомлення(схема, основа, гама, обрала, причини, лишила, сім_я=None, чому_код=None, місце=None, метал_прикрас=None):
+def повідомлення(схема, основа, гама, обрала, причини, лишила, чому_код=None, місце=None, метал_прикрас=None):
     """Рядок на екрані «Палітра» заявами про те, що вона лишила стилістці: що обрала стилістка й чому; чого не
     обрала — чесно. Речення пише мовна модель із заяв; без заяв рядка нема."""
     import внутрішня_мова as ВМ
 
-    назва = str(схема or "").replace("_", " ")
     заяви = []
+    чому = {"why": чому_код} if чому_код else {}
     if "scheme" in лишила:
         if обрала.get("scheme") == ХТО_СТИЛІСТКА:
-            заяви += [ВМ.заява("stylist_chose_scheme", scheme=_НА_ДРОТІ.get(схема, назва), part="scheme")] + \
+            заяви += [ВМ.заява("stylist_chose_scheme", scheme=_НА_ДРОТІ[схема], part="scheme")] + \
                      [ВМ.заява(к, part="scheme", choice="stylist", source="model") for к in причини.get("scheme") or []]
         else:
-            заяви.append(ВМ.заява("stylist_did_not_choose", part="scheme", why=(чому_код or "no_model")))
+            заяви.append(ВМ.заява("stylist_did_not_choose", part="scheme", **чому))
     if "base" in лишила:
         if обрала.get("base") == ХТО_СТИЛІСТКА and основа is not None:
-            з = {"base": ВІДТІНКИ[основа["id"]]["uk"]}
-            if _відтінок(основа["lightness"]):
-                з["shade"] = _відтінок(основа["lightness"])
-            заяви += [ВМ.заява("stylist_chose_base", part="base", **з)] + \
+            заяви += [ВМ.заява("stylist_chose_base", part="base", base=ВІДТІНКИ[основа["id"]]["uk"])] + \
                      [ВМ.заява(к, part="base", choice="stylist", source="model") for к in причини.get("base") or []]
         else:
-            заяви.append(ВМ.заява("stylist_did_not_choose", part="base", why=(чому_код or "no_model")))
-    if "saturation" in лишила and обрала.get("saturation") == ХТО_СТИЛІСТКА and (основа is None or основа["neutral"]):
-        заяви.append(ВМ.заява("stylist_chose_saturation", part="saturation", saturation=_ГАМА_КОД.get(гама, гама)))
+            заяви.append(ВМ.заява("stylist_did_not_choose", part="base", **чому))
+    if "saturation" in лишила:
+        if обрала.get("saturation") == ХТО_СТИЛІСТКА:
+            заяви.append(ВМ.заява("stylist_chose_saturation", part="saturation", saturation=_ГАМА_КОД[гама]))
+        else:
+            заяви.append(ВМ.заява("stylist_did_not_choose", part="saturation", **чому))
     from паспорт_поля import ПОЛЯ_ПАСПОРТА
     місця = ПОЛЯ_ПАСПОРТА["місце_акценту"]["значення"]
     if заяви and місце in місця and ХТО_СТИЛІСТКА in обрала.values():

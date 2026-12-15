@@ -92,7 +92,7 @@ def _рядок_вибору(ситуація, поле, брак, речі):
                 "palette_scheme_portrait_colours_incomplete", scheme=схема))
         return повідомлення("card_choice_missing_input", заява(
             "palette_scheme_needs_portrait", scheme=схема, action="add_portrait"))
-    if поле == "палітра.якір_тон":
+    if поле == "палітра.основа":
         return повідомлення("card_choice_anchor_missing", заява("palette_scheme_anchor_missing", scheme=схема))
     if іди := брак.get("речі"):
         предмети = [річ_заяви(dict(id=р["ід"], слот=р["слот"])) for р in речі if р["ід"] in іди]

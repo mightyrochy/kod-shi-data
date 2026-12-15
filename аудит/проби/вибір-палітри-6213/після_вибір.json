@@ -1,61 +1,12 @@
 {
  "ж3_мороз_зміна_з_чату": {
-  "відповідь": {
-   "scheme": "neutrals_plus_accent",
-   "scheme_reasons": [
-    "why_her_eyes",
-    "why_occasion",
-    "why_weather"
-   ],
-   "base": "dark_gray",
-   "base_reasons": [
-    "why_weather",
-    "why_occasion"
-   ],
-   "saturation": "medium",
-   "accent": "blue",
-   "accent_place": "jewellery"
+  "обрала": {
+   "scheme": "stylist",
+   "base": "stylist",
+   "accent": "stylist",
+   "saturation": "stylist"
   },
-  "прийнято": {
-   "вибір": {
-    "схема": "нейтрали+акцент",
-    "вибір_кольору": {
-     "база": "dark_gray",
-     "база_hex": "#545454",
-     "база_назва": "темно-сірий (графітовий)",
-     "база_тип": "нейтраль",
-     "база_стилістки": true,
-     "насиченість": "середні"
-    },
-    "гама": "середні",
-    "обрала": {
-     "scheme": "stylist",
-     "base": "stylist",
-     "accent": "stylist",
-     "saturation": "stylist"
-    },
-    "причини": {
-     "base": [
-      "why_weather",
-      "why_occasion"
-     ],
-     "scheme": [
-      "why_her_eyes",
-      "why_occasion",
-      "why_weather"
-     ]
-    },
-    "місце_акценту": "jewellery",
-    "сім_я_акценту": "blue"
-   },
-   "лишила": [
-    "scheme",
-    "base",
-    "saturation"
-   ],
-   "відхилено": []
-  },
-  "кольори_плану": {
+  "кольори": {
    "схема": "нейтрали+акцент",
    "сім_ї": [
     "blue"
@@ -64,442 +15,82 @@
    "акцент": [
     "blue"
    ],
+   "групи": [],
    "гама": "середні",
    "тон": null
   },
-  "повідомлення": [
-   {
-    "code": "stylist_chose_scheme",
-    "values": {
-     "scheme": "neutrals_plus_accent"
-    },
-    "recipient": "woman",
-    "source": "model",
-    "choice": "stylist",
-    "rank": null,
-    "item_ids": [],
-    "part": "scheme",
-    "key": "s_6b5bf3f6e39a801efc804faf"
-   },
-   {
-    "code": "why_her_eyes",
-    "values": {},
-    "recipient": "woman",
-    "source": "model",
-    "choice": "stylist",
-    "rank": null,
-    "item_ids": [],
-    "part": "scheme",
-    "key": "s_37d5ee9fcb3bb991dff394d6"
-   },
-   {
-    "code": "why_occasion",
-    "values": {},
-    "recipient": "woman",
-    "source": "model",
-    "choice": "stylist",
-    "rank": null,
-    "item_ids": [],
-    "part": "scheme",
-    "key": "s_22fc3d8ea8101a0b231ddf54"
-   },
-   {
-    "code": "why_weather",
-    "values": {},
-    "recipient": "woman",
-    "source": "model",
-    "choice": "stylist",
-    "rank": null,
-    "item_ids": [],
-    "part": "scheme",
-    "key": "s_1e3928a2dd4d5554c492f1c5"
-   },
-   {
-    "code": "stylist_chose_base",
-    "values": {
-     "base": "темно-сірий (графітовий)"
-    },
-    "recipient": "woman",
-    "source": "model",
-    "choice": "stylist",
-    "rank": null,
-    "item_ids": [],
-    "part": "base",
-    "key": "s_715f5de7c062910015b0197a"
-   },
-   {
-    "code": "why_weather",
-    "values": {},
-    "recipient": "woman",
-    "source": "model",
-    "choice": "stylist",
-    "rank": null,
-    "item_ids": [],
-    "part": "base",
-    "key": "s_dda770fbffde3a0b269d02bc"
-   },
-   {
-    "code": "why_occasion",
-    "values": {},
-    "recipient": "woman",
-    "source": "model",
-    "choice": "stylist",
-    "rank": null,
-    "item_ids": [],
-    "part": "base",
-    "key": "s_612a9a7fdb57f82b91f6dc91"
-   },
-   {
-    "code": "stylist_chose_saturation",
-    "values": {
-     "saturation": "medium"
-    },
-    "recipient": "woman",
-    "source": "model",
-    "choice": "stylist",
-    "rank": null,
-    "item_ids": [],
-    "part": "saturation",
-    "key": "s_29f17bc330ee47761ea5a144"
-   },
-   {
-    "code": "stylist_accent_place",
-    "values": {
-     "accent_in": "jewellery"
-    },
-    "recipient": "woman",
-    "source": "model",
-    "choice": "stylist",
-    "rank": null,
-    "item_ids": [],
-    "part": "scheme",
-    "key": "s_8abfdecce51375621f9eb638"
-   },
-   {
-    "code": "choose_another_if_wants",
-    "values": {},
-    "recipient": "woman",
-    "source": "unknown",
-    "choice": "unknown",
-    "rank": null,
-    "item_ids": [],
-    "key": "s_c87bfd9ed94cfe5ec9fe5750"
-   }
-  ]
- },
- "ж2_йога_зранку": {
-  "відповідь": {
-   "scheme": "tonal",
-   "scheme_reasons": [
-    "why_her_eyes",
+  "основа": "dark_gray",
+  "місце": "jewellery",
+  "причини": {
+   "base": [
+    "why_weather",
     "why_occasion"
    ],
-   "base": "grayish_olive_green",
-   "base_reasons": [
-    "why_her_eyes"
-   ],
-   "saturation": "muted",
-   "accent_place": "none"
+   "scheme": [
+    "why_her_eyes",
+    "why_occasion",
+    "why_weather"
+   ]
   },
-  "прийнято": {
-   "вибір": {
-    "схема": "тональна",
-    "вибір_кольору": {
-     "база": "grayish_olive_green",
-     "база_hex": "#4f5740",
-     "база_назва": "сіруватий оливково-зелений",
-     "база_тип": "нейтраль",
-     "база_стилістки": true,
-     "насиченість": "приглушені"
-    },
-    "гама": "приглушені",
-    "обрала": {
-     "scheme": "stylist",
-     "base": "stylist",
-     "saturation": "stylist"
-    },
-    "причини": {
-     "base": [
-      "why_her_eyes"
-     ],
-     "scheme": [
-      "why_her_eyes",
-      "why_occasion"
-     ]
-    },
-    "місце_акценту": "none",
-    "сім_я_акценту": null
-   },
-   "лишила": [
-    "scheme",
-    "base",
-    "saturation"
-   ],
-   "відхилено": []
+  "відхилено": []
+ },
+ "ж2_йога_зранку": {
+  "обрала": {
+   "scheme": "stylist",
+   "base": "stylist",
+   "saturation": "stylist"
   },
-  "кольори_плану": {
+  "кольори": {
    "схема": "тональна",
    "сім_ї": [
+    "yellow",
     "yellow_green"
    ],
    "нейтралі_в_схемі": false,
    "акцент": null,
+   "групи": [],
    "гама": "приглушені",
    "тон": 122.3
   },
-  "повідомлення": [
-   {
-    "code": "stylist_chose_scheme",
-    "values": {
-     "scheme": "tonal"
-    },
-    "recipient": "woman",
-    "source": "model",
-    "choice": "stylist",
-    "rank": null,
-    "item_ids": [],
-    "part": "scheme",
-    "key": "s_fe72e65142206225218648c8"
-   },
-   {
-    "code": "why_her_eyes",
-    "values": {},
-    "recipient": "woman",
-    "source": "model",
-    "choice": "stylist",
-    "rank": null,
-    "item_ids": [],
-    "part": "scheme",
-    "key": "s_37d5ee9fcb3bb991dff394d6"
-   },
-   {
-    "code": "why_occasion",
-    "values": {},
-    "recipient": "woman",
-    "source": "model",
-    "choice": "stylist",
-    "rank": null,
-    "item_ids": [],
-    "part": "scheme",
-    "key": "s_22fc3d8ea8101a0b231ddf54"
-   },
-   {
-    "code": "stylist_chose_base",
-    "values": {
-     "base": "сіруватий оливково-зелений"
-    },
-    "recipient": "woman",
-    "source": "model",
-    "choice": "stylist",
-    "rank": null,
-    "item_ids": [],
-    "part": "base",
-    "key": "s_7961fdae97d138464a76693c"
-   },
-   {
-    "code": "why_her_eyes",
-    "values": {},
-    "recipient": "woman",
-    "source": "model",
-    "choice": "stylist",
-    "rank": null,
-    "item_ids": [],
-    "part": "base",
-    "key": "s_a59007ce17679ebafd2a27eb"
-   },
-   {
-    "code": "stylist_chose_saturation",
-    "values": {
-     "saturation": "muted"
-    },
-    "recipient": "woman",
-    "source": "model",
-    "choice": "stylist",
-    "rank": null,
-    "item_ids": [],
-    "part": "saturation",
-    "key": "s_0a25a37eb3c0186c2cd6fda9"
-   },
-   {
-    "code": "stylist_accent_place",
-    "values": {
-     "accent_in": "none"
-    },
-    "recipient": "woman",
-    "source": "model",
-    "choice": "stylist",
-    "rank": null,
-    "item_ids": [],
-    "part": "scheme",
-    "key": "s_634da2e2e0860ecacaec76f3"
-   },
-   {
-    "code": "choose_another_if_wants",
-    "values": {},
-    "recipient": "woman",
-    "source": "unknown",
-    "choice": "unknown",
-    "rank": null,
-    "item_ids": [],
-    "key": "s_c87bfd9ed94cfe5ec9fe5750"
-   }
-  ]
+  "основа": "grayish_olive_green",
+  "місце": "none",
+  "причини": {
+   "base": [
+    "why_her_eyes"
+   ],
+   "scheme": [
+    "why_her_eyes",
+    "why_occasion"
+   ]
+  },
+  "відхилено": []
  },
  "ж2_похорон_срібло": {
-  "відповідь": {
-   "scheme": "tonal",
-   "scheme_reasons": [
-    "why_occasion",
-    "why_her_words"
-   ],
-   "base": "black",
-   "base_reasons": [
-    "why_occasion"
-   ],
-   "saturation": "muted",
-   "accent_place": "jewellery"
+  "обрала": {
+   "scheme": "stylist",
+   "base": "stylist",
+   "saturation": "stylist"
   },
-  "прийнято": {
-   "вибір": {
-    "схема": "тональна",
-    "вибір_кольору": {
-     "база": "black",
-     "база_hex": "#212121",
-     "база_назва": "чорний",
-     "база_тип": "нейтраль",
-     "база_стилістки": true,
-     "насиченість": "приглушені"
-    },
-    "гама": "приглушені",
-    "обрала": {
-     "scheme": "stylist",
-     "base": "stylist",
-     "saturation": "stylist"
-    },
-    "причини": {
-     "base": [
-      "why_occasion"
-     ],
-     "scheme": [
-      "why_occasion",
-      "why_her_words"
-     ]
-    },
-    "місце_акценту": "jewellery",
-    "сім_я_акценту": null
-   },
-   "лишила": [
-    "scheme",
-    "base",
-    "saturation"
-   ],
-   "відхилено": []
-  },
-  "кольори_плану": {
+  "кольори": {
    "схема": "тональна",
    "сім_ї": [],
    "нейтралі_в_схемі": true,
    "акцент": null,
+   "групи": [],
    "гама": "приглушені",
    "тон": null
   },
-  "повідомлення": [
-   {
-    "code": "stylist_chose_scheme",
-    "values": {
-     "scheme": "tonal"
-    },
-    "recipient": "woman",
-    "source": "model",
-    "choice": "stylist",
-    "rank": null,
-    "item_ids": [],
-    "part": "scheme",
-    "key": "s_fe72e65142206225218648c8"
-   },
-   {
-    "code": "why_occasion",
-    "values": {},
-    "recipient": "woman",
-    "source": "model",
-    "choice": "stylist",
-    "rank": null,
-    "item_ids": [],
-    "part": "scheme",
-    "key": "s_22fc3d8ea8101a0b231ddf54"
-   },
-   {
-    "code": "why_her_words",
-    "values": {},
-    "recipient": "woman",
-    "source": "model",
-    "choice": "stylist",
-    "rank": null,
-    "item_ids": [],
-    "part": "scheme",
-    "key": "s_2e6eb93f2ee23cf394fb584e"
-   },
-   {
-    "code": "stylist_chose_base",
-    "values": {
-     "base": "чорний",
-     "shade": "dark"
-    },
-    "recipient": "woman",
-    "source": "model",
-    "choice": "stylist",
-    "rank": null,
-    "item_ids": [],
-    "part": "base",
-    "key": "s_d236ffc7ad22052cd3a851b8"
-   },
-   {
-    "code": "why_occasion",
-    "values": {},
-    "recipient": "woman",
-    "source": "model",
-    "choice": "stylist",
-    "rank": null,
-    "item_ids": [],
-    "part": "base",
-    "key": "s_612a9a7fdb57f82b91f6dc91"
-   },
-   {
-    "code": "stylist_chose_saturation",
-    "values": {
-     "saturation": "muted"
-    },
-    "recipient": "woman",
-    "source": "model",
-    "choice": "stylist",
-    "rank": null,
-    "item_ids": [],
-    "part": "saturation",
-    "key": "s_0a25a37eb3c0186c2cd6fda9"
-   },
-   {
-    "code": "stylist_accent_place",
-    "values": {
-     "accent_in": "jewellery"
-    },
-    "recipient": "woman",
-    "source": "model",
-    "choice": "stylist",
-    "rank": null,
-    "item_ids": [],
-    "part": "scheme",
-    "key": "s_8abfdecce51375621f9eb638"
-   },
-   {
-    "code": "choose_another_if_wants",
-    "values": {},
-    "recipient": "woman",
-    "source": "unknown",
-    "choice": "unknown",
-    "rank": null,
-    "item_ids": [],
-    "key": "s_c87bfd9ed94cfe5ec9fe5750"
-   }
-  ]
+  "основа": "black",
+  "місце": "jewellery",
+  "причини": {
+   "base": [
+    "why_occasion"
+   ],
+   "scheme": [
+    "why_occasion",
+    "why_her_words"
+   ]
+  },
+  "відхилено": []
  }
 }

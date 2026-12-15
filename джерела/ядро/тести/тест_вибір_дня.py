@@ -63,13 +63,27 @@ class ПерелікБезРангів(unittest.TestCase):
     def test_гаму_якої_вона_обрала_звужує_смугу_і_лишає_нейтралі(self):
         основи = ВД.основи("приглушені")
         self.assertTrue(основи)
-        self.assertTrue(all(о["saturation"] in ("any", "muted") for о in основи))
-        self.assertIn("black", {о["id"] for о in основи})
+        self.assertTrue(all(о["saturation"] == "muted" for о in основи if not о["neutral"]))
+        self.assertEqual({о["id"] for о in основи if о["neutral"]},
+                         {о["id"] for о in self.перелік["основи"] if о["neutral"]})
+        self.assertIn("dark_blue", {о["id"] for о in основи})
 
     def test_людина_без_вікон_і_без_нових_чисел(self):
         особа = self.перелік["особа"]
         self.assertEqual(set(особа) - {"metal"}, {"eyes", "hair", "skin", "undertone", "axes"})
         self.assertEqual(_ключі(особа) & {"window", "ladder", "fit", "rank", "weight", "contrast"}, set())
+
+    def test_неповний_портрет_не_підставляє_шкіру_й_волосся(self):
+        пер = ВД.перелік(_вхід(шкіра=[], волосся=None))
+        for риса in ("hair", "skin"):
+            дані = пер["особа"][риса]
+            self.assertFalse(дані["available"])
+            self.assertFalse({"families", "lightness", "chroma", "estimate_hex"} & set(дані))
+        очі = пер["особа"]["eyes"]
+        self.assertEqual(очі["estimate_hex"], "#759087")
+        self.assertNotIn("lightness", очі)
+        self.assertEqual(пер["сім_ї"][:len(очі["families"])], очі["families"])
+        self.assertCountEqual(пер["сім_ї"], кс.СІМ_Ї)
 
     def test_промпт_без_рангів_ваг_і_нотаток_коду(self):
         р = ВД.вибір_палітри(_вхід())
@@ -97,12 +111,14 @@ class ПрийманняВідповіді(unittest.TestCase):
         self.assertEqual(р["вибір"]["обрала"]["base"], "code_rank")
         self.assertTrue(any(в.startswith("base_outside_list") for в in р["відхилено"]))
 
-    def test_нейтральна_основа_лише_з_нейтралями_з_акцентом_і_тональною(self):
+    def test_основа_без_тону_лише_з_нейтралями_з_акцентом_і_тональною(self):
         р = _крок2(_вхід(), scheme="triad", base="black")
         self.assertEqual(р["вибір"]["обрала"]["base"], "code_rank")
         self.assertTrue(any(в.startswith("neutral_base_outside_scheme") for в in р["відхилено"]))
         р = _крок2(_вхід(), scheme="tonal", base="black")
         self.assertEqual(р["вибір"]["обрала"]["base"], "stylist")
+        р = _крок2(_вхід(), scheme="analogous", base="dark_blue")
+        self.assertEqual(р["вибір"]["вибір_кольору"]["база"], "dark_blue")
 
     def test_сім_я_акценту_лише_для_нейтралей_з_акцентом(self):
         р = _крок2(_вхід(), scheme="neutrals_plus_accent", base="black", accent="red")
@@ -113,17 +129,43 @@ class ПрийманняВідповіді(unittest.TestCase):
         р = _крок2(_вхід(), scheme="tonal", base="strong_blue", accent="red")
         self.assertIsNone(р["вибір"]["сім_я_акценту"])
 
-    def test_гама_нейтралі_від_стилістки_кольорової_основи_від_її_смуги(self):
+    def test_гама_є_окремим_вибором(self):
         р = _крок2(_вхід(), base="moderate_red", saturation="vivid")
-        self.assertEqual(р["вибір"]["гама"], "середні", "кольорова основа несе свою смугу")
-        р = _крок2(_вхід(), base="black", saturation="muted")
-        self.assertEqual(р["вибір"]["гама"], "приглушені")
+        self.assertEqual(р["вибір"]["гама"], "насичені")
+        self.assertEqual(р["вибір"]["вибір_кольору"]["насиченість"], "насичені")
+        р = _крок2(_вхід(), base="moderate_red", saturation=None)
+        self.assertIsNone(р["вибір"]["гама"])
+        self.assertNotIn("насиченість", р["вибір"]["вибір_кольору"])
+
+    def test_зі_схемою_й_основою_стилістка_обирає_гаму_зі_збереженням_місця(self):
+        вхід = _вхід(схема="тональна", місце_акценту="jewellery",
+                     вибір_кольору={"база": "moderate_red", "база_hex": ВІДТІНКИ["moderate_red"]["hex"]})
+        self.assertTrue(ВД.треба_обрати(вхід))
+        р1 = ВД.вибір_палітри(вхід)
+        self.assertEqual(р1["лишила"], ["saturation"])
+        self.assertEqual(json.loads(р1["промпт"])["fixed"]["accent_place"], "jewellery")
+        р = _крок2(вхід, scheme="triad", base="black", saturation="vivid", accent_place="clothing")["вибір"]
+        self.assertEqual((р["схема"], р["вибір_кольору"]["база"], р["гама"], р["місце_акценту"]),
+                         ("тональна", "moderate_red", "насичені", "jewellery"))
 
     def test_причина_без_факту_у_вході_знімається(self):
         р = _крок2(_вхід(), scheme_reasons=["why_weather", "why_first_advice"])
         self.assertEqual(р["вибір"]["причини"]["scheme"], [])
         self.assertTrue(any(в.startswith("reason_not_in_data:why_weather") for в in р["відхилено"]))
         self.assertTrue(any(в.startswith("reason_outside_list:why_first_advice") for в in р["відхилено"]))
+
+    def test_not_said_лишено_стилістці_і_не_стає_причиною_прохань(self):
+        випадок = {"wishes": "not_said", "refusals": "not_said"}
+        день = {"season": {"value": "winter", "source": "date"}}
+        вхід = _вхід(контекст_ядра={"case": випадок, "day": день})
+        промпт = json.loads(ВД.вибір_палітри(вхід)["промпт"])
+        self.assertEqual((промпт["case"], промпт["day"]), (випадок, день))
+        р = _крок2(вхід, scheme_reasons=["why_her_words", "why_weather"])
+        self.assertEqual(р["вибір"]["причини"]["scheme"], ["why_weather"])
+        self.assertTrue(any(в.startswith("reason_not_in_data:why_her_words") for в in р["відхилено"]))
+        випадок["wishes"] = {"value": ["quiet colours"], "source": "conversation"}
+        р = _крок2(вхід, scheme_reasons=["why_her_words", "why_weather"])
+        self.assertEqual(р["вибір"]["причини"]["scheme"], ["why_her_words", "why_weather"])
 
     def test_очі_причина_схеми_за_сім_єю_акценту(self):
         """K-PAL-02: «очі» — сім'я акценту (чи основи) серед сімей очей; стенд: очі blue_green і green."""
@@ -146,6 +188,18 @@ class ПрийманняВідповіді(unittest.TestCase):
         self.assertIn("промпт_повтору", р)
         р = ВД.вибір_палітри(dict(_вхід(), відповідь_моделі="знову не json"))
         self.assertEqual(р["вибір"]["обрала"]["scheme"], "code_rank")
+
+    def test_часткова_відповідь_рівноцінна_null(self):
+        вхід = _вхід()
+        р1 = ВД.вибір_палітри(вхід)
+        for залишено, обране in (("scheme", {"base": "strong_blue", "saturation": "vivid"}),
+                                  ("base", {"scheme": "tonal", "saturation": "vivid"})):
+            with self.subTest(залишено=залишено):
+                р = ВД.вибір_палітри(dict(вхід, відповідь_моделі=json.dumps(обране), промпт=р1["промпт"]))
+                р_null = ВД.вибір_палітри(dict(вхід, відповідь_моделі=json.dumps({**обране, залишено: None})))
+                self.assertEqual(р, р_null)
+                self.assertEqual(р["вибір"]["обрала"][залишено], "code_rank")
+                self.assertTrue(all(р["вибір"]["обрала"][ключ] == "stylist" for ключ in обране))
 
     def test_що_вона_сказала_сама_лишається_її(self):
         вхід = _вхід(схема="аналогова", сім_я_акценту="blue",
@@ -212,7 +266,8 @@ class ПланДняЗКодуВибору(unittest.TestCase):
             _, план = палітра_дня.портрет_і_палітра(палітра_дня.з_вибором(вхід, р), с)
             к = план["кольори"]
             self.assertEqual((к["сім_ї"], к["акцент"], к["гама"]), очікувано)
-            self.assertFalse(план["дані"]["default_branch"])
+            self.assertEqual(план["дані"]["scheme"], р["вибір"]["схема"])
+            self.assertNotIn("default_branch", план["дані"])
 
     def test_без_вибору_план_дня_не_обрано(self):
         from ядро.тести import ситуації
@@ -229,9 +284,9 @@ class ПланДняЗКодуВибору(unittest.TestCase):
     """`кольори_схеми` бере тон основи й сім'ю акценту з вибраного коду, а не з рис обличчя; чого вибір не дав —
     «не обрано»."""
 
-    def _кольори(self, схема, основа, сім_я=None, обрана=True, гама=None):
-        вибір = {"база_hex": ВІДТІНКИ[основа]["hex"], "насиченість": гама} if основа else {}
-        return палітра_дня._кольори_схеми({"схема": схема}, вибір, сім_я, обрана)
+    def _кольори(self, схема, основа, сім_я=None, гама=None):
+        вибір = {"база": основа, "база_hex": ВІДТІНКИ[основа]["hex"], "насиченість": гама} if основа else {}
+        return палітра_дня.кольори_вибору(схема, вибір, сім_я)
 
     def test_тон_з_hex_основи(self):
         к = self._кольори("тональна", "strong_blue")
@@ -241,11 +296,13 @@ class ПланДняЗКодуВибору(unittest.TestCase):
         к = self._кольори("нейтрали+акцент", "black", "red")
         self.assertEqual((к["акцент"], к["нейтралі_в_схемі"]), (("red",), True))
 
-    def test_нейтральна_основа_без_сім_ї_акценту_не_обрано(self):
-        self.assertIsNone(self._кольори("нейтрали+акцент", "black"))
+    def test_відома_схема_лишається_без_вигаданої_сім_ї_акценту(self):
+        for основа in ("black", "strong_blue"):
+            к = self._кольори("нейтрали+акцент", основа)
+            self.assertEqual((к["схема"], к["акцент"], к["нейтралі_в_схемі"]), ("нейтрали+акцент", (), True))
 
-    def test_схема_за_замовчуванням_не_обрано(self):
-        self.assertIsNone(self._кольори("тональна", "strong_blue", обрана=False))
+    def test_відома_основа_без_схеми_не_вигадує_схему(self):
+        self.assertIsNone(self._кольори(None, "strong_blue"))
 
     def test_основи_нема_не_обрано(self):
         self.assertIsNone(self._кольори("тональна", None))
