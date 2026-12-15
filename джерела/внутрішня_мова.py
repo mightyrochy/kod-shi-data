@@ -2195,6 +2195,9 @@ def _опис_keep_by():
     "outfit_lustre_backgrounds_several": "count is the number of visible surfaces with confirmed soft lustre. "
                                          "Several soft backgrounds compete. Consider a single such background. "
                                          "Alternatives have been tried in this outfit.",
+    "material_role_conflict": "The observed shape retention and folds of this finished garment contradict "
+                              "the material_role you assigned. Revise the intended line. This concerns the intended "
+                              "effect only, not garment quality or fit on her body.",
     "outfit_no_third_piece": "fewer than three pieces of this outfit are surely in view — a top and a bottom count "
                              "one each, a dress two, and a third piece is an outer layer, belt, scarf or jewellery; "
                              "besides the large items the outfit has only shoes; an item under the outer layer is "
@@ -3634,7 +3637,7 @@ _ОПИСИ_КЛІТИНОК = {
                        "one trend item in a lasting base, not a seasonal uniform (K-CRA-08)"),
     "fabric_cut_formality": ("тканина й крій речі однаково ошатні",
                              "the fabric and the cut of one item do not pull to different formality levels "
-                             "(K-MAT-02, K-MAT-01)"),
+                             "(K-MAT-01)"),
     "scale_to_person": ("розміри візерунків, прикрас і фактур пасують твоїм рисам",
                         "the scale of prints, accessories and textures matches her own scale (K-SIL-06)"),
     "layer_hems_apart": ("подоли верхнього й нижнього шарів помітно розходяться",

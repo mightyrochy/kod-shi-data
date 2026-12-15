@@ -7929,6 +7929,10 @@
           "description": "count is the number of visible surfaces with confirmed soft lustre. Several soft backgrounds compete. Consider a single such background. Alternatives have been tried in this outfit."
          },
          {
+          "const": "material_role_conflict",
+          "description": "The observed shape retention and folds of this finished garment contradict the material_role you assigned. Revise the intended line. This concerns the intended effect only, not garment quality or fit on her body."
+         },
+         {
           "const": "outfit_no_third_piece",
           "description": "fewer than three pieces of this outfit are surely in view — a top and a bottom count one each, a dress two, and a third piece is an outer layer, belt, scarf or jewellery; besides the large items the outfit has only shoes; an item under the outer layer is in view when you say it shows or the layer is worn open — and the records of the garments in view (large items and the outer layer) say they carry no details, trim or print, and the day is not hot (values: visible_pieces — how many). No swap mends it: adding a third piece in view — an outer layer, belt, scarf or jewellery — is your choice"
          },
@@ -10166,7 +10170,7 @@
          },
          {
           "const": "fabric_cut_formality",
-          "description": "the fabric and the cut of one item do not pull to different formality levels (K-MAT-02, K-MAT-01)"
+          "description": "the fabric and the cut of one item do not pull to different formality levels (K-MAT-01)"
          },
          {
           "const": "scale_to_person",
