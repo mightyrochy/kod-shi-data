@@ -2457,6 +2457,7 @@
     "крамниця"
    ],
    "означення": "Pattern made with colour in the fabric itself (printed, woven, colour-knitted or dyed). Code openwork and lace under construction, and stripes on an added insert or waistband under details. Use botanical for recognisable stylised leaf or branch shapes and abstract when the shapes cannot be recognised. Record motif, technique, scale, line direction (stripes and lines only), placement, contrast. Write none when the item is one solid colour or solid colour panels: that is a known absence of pattern, not an unknown. Studs, rivets, rhinestones, sequins, beads and quilting stitches are details, not print, even when they form dots or a grid.",
+   "rule_inputs": ["motif", "scale", "placement", "contrast", "geometry", "where"],
    "значення": {
     "частини": {
      "motif": {
@@ -2716,6 +2717,7 @@
     "крамниця"
    ],
    "означення": "Construction details of the cut and embellishment added to the fabric — what, where, and for embellishment how many, scale and motif (what embroidery, appliqué or a rhinestone bow depicts) where they matter. For bags, record only a flap here; describe folds that shape a bag under its shape. Fastenings, pockets and collars are their own fields.",
+   "rule_inputs": ["what"],
    "значення": {
     "назва_замість_об'єкта": "what",
     "частини": {
@@ -3494,6 +3496,7 @@
     "крамниця"
    ],
    "означення": "Shape and depth of the neckline.",
+   "rule_inputs": ["shape", "depth"],
    "значення": {
     "частини": {
      "shape": {

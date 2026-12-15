@@ -2373,3 +2373,57 @@ class ЗвіркаКольоруЗіСловом(unittest.TestCase):
         self.assertEqual(tuple(сім_ї["сім_ї"]), словник_кольору.КОДИ)
         self.assertEqual(tuple(запис.ПОЛЯ["colour_name"]["значення"]["коди"]), словник_кольору.КОДИ)
         self.assertLessEqual({р for с in сім_ї["сім_ї"].values() for р in с}, set(відтінки.групи()))
+
+    def test_wardrobe_rechecks_repeated_shade_against_original_name(self):
+        import міст_річ as bridge
+
+        initial = [{"shade": "light_grayish_yellowish_brown", "share": 0.8}, {"shade": "black", "share": 0.2}]
+        request = {"опис_фото": "факти", "місце_речі": "top",
+                   "опис_речі": "A light grey pullover with black stripes.",
+                   "відповідь_моделі": json.dumps({"code": {"kind": "pullover", "colour_name": "grey",
+                                                           "colour": initial}})}
+        pending = json.loads(bridge.річ_з_фото(request))
+        self.assertIn("colour", pending["дочитати"]["поля"])
+        for retry_name in ({}, {"colour_name": "brown"}):
+            with self.subTest(retry_name=retry_name):
+                retry = json.dumps({"code": {"colour": initial, **retry_name}})
+                result = json.loads(bridge.річ_з_фото(dict(request, відповідь_дочитування=retry)))
+                self.assertNotIn("дочитати", result)
+                record = result["мітки_речі"]
+                self.assertEqual(record["code"]["colour"], "unknown")
+                self.assertEqual(record["code"]["colour_name"], "grey")
+                self.assertEqual(record["raw"]["code"]["colour"], initial)
+        corrected = [{"shade": "light_gray", "share": 0.8}, {"shade": "black", "share": 0.2}]
+        retry = json.dumps({"code": {"colour": corrected}})
+        result = json.loads(bridge.річ_з_фото(dict(request, відповідь_дочитування=retry)))
+        self.assertEqual(result["мітки_речі"]["code"]["colour"], corrected)
+
+    def test_retry_only_replaces_the_disputed_shade(self):
+        initial = [{"shade": "light_grayish_yellowish_brown", "share": 0.8}, {"shade": "white", "share": 0.2}]
+        description = "A light grey pullover with a white edge."
+        first = запис.з_опису(description, json.dumps({"code": {"colour_name": "grey", "colour": initial}}), "верх")
+        second = запис.з_опису(description, '{"code":{"colour":[{"shade":"light_gray"}]}}', "верх")
+        combined = запис.дописати(first, second, ("colour",))
+        self.assertEqual(combined["код"]["colour"], [{"shade": "light_gray", "share": 0.8}, initial[1]])
+        self.assertEqual(combined["слова"]["code"]["colour"], initial)
+
+    def test_missing_colour_requests_its_name_in_the_same_retry(self):
+        missing = запис.поля_без_входу({"код": {"kind": "pullover"}}, "верх")
+        self.assertIn("colour", missing)
+        self.assertIn("colour_name", missing)
+
+    def test_body_colour_is_independent_of_motif_area(self):
+        for body in ({"shade": "light_gray"}, {"shade": "light_gray", "share": 0.4}):
+            palette = [body, {"shade": "black", "share": 0.6}]
+            record = запис.з_опису("A light grey pullover covered with large black flowers.",
+                                   json.dumps({"code": {"colour_name": "grey", "colour": palette}}), "верх")
+            self.assertEqual(record["код"]["colour"], palette)
+
+    def test_single_retry_must_not_erase_a_different_region(self):
+        palette = [{"shade": "dark_brown", "share": 0.6}, {"shade": "light_gray", "share": 0.4}]
+        first = запис.з_опису("Grey ground, brown stripes.",
+                              json.dumps({"code": {"colour_name": "grey", "colour": palette}}), "верх")
+        retry = запис.з_опису("Grey ground, brown stripes.", '{"code":{"colour":[{"shade":"light_gray"}]}}', "верх")
+        record = запис.дописати(first, retry, ("colour",))
+        self.assertEqual(record["код"]["colour"], "невідомо")
+        self.assertEqual(record["слова"]["code"]["colour"], palette)

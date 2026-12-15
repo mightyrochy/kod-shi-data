@@ -94,7 +94,8 @@ from ядро import читач
         "and ask for the specific photo or measurement needed to judge fit or other unknowns.",
         "Explain what the findings and any day_limit establish for the stated day. A day_limit comes from its "
         "catalogue selection: bad_record or unsupported_kind means the item could not be checked there. "
-        "Treat an unjudged fit or outfit contour as unresolved.",
+        "When the same code occurs in both, explain it once. A recorded edge is a feature of the garment. "
+        "Whether it stays visible when worn depends on styling. Treat an unjudged fit or outfit contour as unresolved.",
         "A colour finding alone never establishes fit. Distance from the face alone never establishes "
         "that the colour suits her. If a finding is withheld or missing, explain the reason and say "
         "what she can show or measure to resolve it. For missing item_slot, ask which kind or listed slot she means. "
@@ -156,6 +157,8 @@ def _річ(р):
         о["photo"] = _РФ.ід_на_дріт(р["фото"])
     if р.get("назва"):
         о["name"] = р["назва"]
+    if (довжина := _РФ._довжина_см(р.get("довжина_см"))) is not None:
+        о["garment_length_cm"] = довжина
     колір = (р.get("вимір") or {}).get("слово") or р.get("колір")
     if колір:
         о["color"] = _РФ.код_поля("color", колір) or колір

@@ -18,7 +18,7 @@ from math import isclose
 from pathlib import Path
 
 from . import читач
-from .item_record import SLOT_CODES, internal_slot
+from .item_record import SLOT_CODES, encode, internal_slot, photo_kind_if_missing
 from .поняття import НЕВІДОМО, НЕ_ПЕВНИЙ, Факт
 
 with Path(__file__).with_name("дані").joinpath("мітки_речі.json").open(encoding="utf-8") as _файл:
@@ -375,6 +375,8 @@ def _форма(сп, в, кілька=False):
         if isinstance(значення, (str, int, float)) and not isinstance(значення, bool):
             return значення
         return в
+    if простий and isinstance(в, dict) and set(в) == {"value", "exact"}:
+        return _форма(сп, в["value"], кілька)
     if isinstance(в, dict) and "коди" in сп and простий:
         коди = [сп.get("синоніми", {}).get(x, x) for x in в.values() if isinstance(x, str)]
         коди = [к for к in коди if к in сп["коди"]]
@@ -900,6 +902,8 @@ def розібрати(текст, місце):
             код[поле] = значення
         if поле == "colour" and isinstance(в, list) and isinstance(значення, dict) and НЕ_ПЕВНИЙ in значення:
             слова.setdefault("code", {})[поле] = в
+        if isinstance(в, dict) and set(в) == {"value", "exact"}:
+            слова.setdefault("code", {})[поле] = в
         if в == "uncertain" or ((збій or значення is None) and поле != "parts" and not _порожнє_слово(в)):
             слова.setdefault("code", {})[поле] = в  # слово моделі, яке не лягло у форму поля, не губиться (п.7 паспорта)
     код = _відкритість(код)
@@ -1228,6 +1232,8 @@ def _поля_фактів(місце, картка):
         форма = {"kind": "part kind", "slot": "|".join(SLOT_CODES[m] for m in МІСЦЯ),
                  "...": "fields of this piece"} if поле == "parts" else (
             _словник_значень(опис["значення"], місце))
+        if not картка and isinstance(форма, dict) and "частини" in опис["значення"]:
+            форма = {key: форма[key] for key in _visible_components(поле)}
         словник[поле] = [форма] if опис["кратність"] == "кілька" else форма
     return словник
 
@@ -1247,9 +1253,13 @@ def _словник_фактів(місце=None, картка=False):
 def _словник_полів(місце, картка, поля):
     """Словник лише названих полів у тій самій формі, що `_словник_фактів`."""
     усі = _поля_фактів(місце, картка)
-    return json.dumps({"code": {п: усі[п] for п in поля if п in усі and п not in ОЦІНКИ},
-                       "estimates": {п: усі[п] for п in поля if п in усі and п in ОЦІНКИ}},
-                      ensure_ascii=False, separators=(",", ":"))
+    vocabulary = {"code": {key: усі[key] for key in поля if key in усі and key not in ОЦІНКИ},
+                  "estimates": {key: усі[key] for key in поля if key in усі and key in ОЦІНКИ}}
+    if "parts" in поля:
+        fields = {key for slot in МІСЦЯ for key in поля_правил(slot, картка)}
+        vocabulary["part_fields"] = {key: spec for key, spec in _поля_фактів(None, картка).items()
+                                     if key in fields and key != "parts"}
+    return json.dumps(vocabulary, ensure_ascii=False, separators=(",", ":"))
 
 
 # Поле запису, з якого річ (`річ.читати`) бере поле, що його читає правило (`правила.json`, «річ»).
@@ -1263,12 +1273,12 @@ with Path(__file__).with_name("дані").joinpath("поля_правил_ядр
     _ПОЛЯ_ОСЕЙ = json.load(_файл)
 
 
-@lru_cache(maxsize=len(МІСЦЯ) + 1)
-def поля_правил(місце):
+@lru_cache(maxsize=2 * (len(МІСЦЯ) + 1))
+def поля_правил(місце, картка=False):
     """Поля запису, які читають правила корпусу про річ цього місця, — ті, що модель може назвати з опису
     (`_поля_фактів`): рядки `правила.json` («код» і «річ») і поля, які справді читають осі `правила_речі` та величини
     складу (`дані/поля_правил_ядра.json`)."""
-    можна = _поля_фактів(місце, False)
+    можна = _поля_фактів(місце, картка)
     поля = []
     for правило in _ПРАВИЛА.values():
         слоти = правило.get("слоти")
@@ -1278,29 +1288,149 @@ def поля_правил(місце):
             if поле in можна and поле not in поля:
                 поля.append(поле)
     поля.extend(п for п in _ПОЛЯ_ОСЕЙ.get(місце, ()) if п in можна and п not in поля)
-    return tuple(поля)
+    return tuple(field for field in поля if not (місце == "комплект" and field == "length"))
 
 
-def поля_без_входу(запис_речі, місце):
-    """Поля правил (`поля_правил`), яких запис речі не дав: значення нема чи воно «невідомо»."""
-    код = (запис_речі or {}).get("код") or {}
-    return tuple(п for п in поля_правил(місце) if _порожнє(код.get(п)))
+def _readable(field, value, slot):
+    """Use the same projection as the production reader, including partial lists and uncertainty."""
+    if isinstance(value, Факт):
+        value = value.значення
+        if value == НЕ_ПЕВНИЙ:
+            return value
+    if value is None or value in _СТАНИ or value == "":
+        return None
+    accepted, error = поле_факту(field, value, slot)
+    return None if error or accepted in _СТАНИ else accepted
 
 
-def _порожнє(в):
-    в = в.значення if isinstance(в, Факт) else в
-    return в is None or в in _СТАНИ or в == ""
+def _components(field, value):
+    """Match structured entries by a unique, recognized key. Position is never identity."""
+    spec = ПОЛЯ[field]["значення"]
+    key = spec.get("назва_замість_об'єкта")
+    if not key and field != "parts":
+        return {}
+    rows = {}
+    for row in value if isinstance(value, list) else [value]:
+        if not isinstance(row, dict):
+            continue
+        if field == "parts":
+            kind, slot = зведений_вид(row.get("kind")), row.get("slot")
+            if not kind or slot == "комплект" or slot not in місця_виду(kind):
+                continue
+            name = (slot, kind)
+        else:
+            name = row.get(key)
+            if isinstance(name, dict):
+                name = name.get("value")
+            if not isinstance(name, str) or name not in spec["частини"][key].get("коди", ()):
+                continue
+        rows[name] = row if name not in rows else None
+    return {name: row for name, row in rows.items() if row is not None}
+
+
+def _visual_component(spec):
+    # Dimensionless fractions are visible. A physical size needs a measurement.
+    return spec.get("число") in (None, "0..1")
+
+
+def _visible_components(field):
+    return tuple(key for key, spec in ПОЛЯ[field]["значення"].get("частини", {}).items() if _visual_component(spec))
+
+
+def _gaps(field, row):
+    if field == "parts":
+        # Per-piece shop sources cannot be inferred from the set's source list.
+        return {key for key in поля_правил(row["slot"]) if key != "parts" and row.get(key) is None}
+    return {key for key in ПОЛЯ[field].get("rule_inputs", ()) if row.get(key) is None}
+
+
+def поля_без_входу(запис_речі, місце, *, картка=False):
+    """Ask once for unreadable rule inputs, including gaps within identifiable features."""
+    if місце not in МІСЦЯ:
+        return ()
+    record = запис_речі or {}
+    code = record.get("код") or {}
+    missing = []
+    rejected = record.get("слова", {}).get("code", {})
+    for field in поля_правил(місце, картка):
+        # Explicitly unobservable is an answer. Rejected evidence also normalizes to unknown.
+        if code.get(field) in _СТАНИ and field not in rejected:
+            continue
+        value = _readable(field, code.get(field), місце)
+        if value is None or any(_gaps(field, row) for row in _components(field, value).values()):
+            missing.append(field)
+    if "colour" in missing and "colour_name" not in missing and code.get("colour_name") is None:
+        missing.append("colour_name")
+    return tuple(missing)
+
+
+def _fill_components(field, original, current, candidate):
+    """Enrich a feature only when the two answers agree on all shared evidence."""
+    raw = _components(field, original)
+    other = _components(field, candidate)
+    for name, row in _components(field, current).items():
+        if name not in raw or name not in other:
+            continue
+        addition = other[name]
+        if any(row[key] != addition[key] for key in row.keys() & addition.keys()
+               if row[key] not in _СТАНИ and addition[key] not in _СТАНИ):
+            continue
+        for key in sorted(_gaps(field, row)):
+            if key not in addition or addition[key] in _СТАНИ or raw[name].get(key) not in (None, *_СТАНИ):
+                continue
+            if field == "parts" and _readable(key, addition[key], row["slot"]) is None:
+                continue
+            raw[name][key] = addition[key]
+
+
+def _derive(record):
+    code = record["код"]
+    for field in ВИВЕДЕНІ:
+        code.pop(field, None)
+    code.update(вивести(code, record.get("місце")))
 
 
 def дописати(запис_речі, дочитане, поля):
-    """Запис речі з полями `поля`, які дало дочитування (`з_опису` відповіді на `підказка_фактів(..., поля=…)`), — лише
-    там, де запис їх не мав. Решту дочитаного не беремо: повний запит уже відповів на неї."""
-    код = запис_речі.setdefault("код", {})
-    for поле in поля:
-        в = ((дочитане or {}).get("код") or {}).get(поле)
-        if _порожнє(код.get(поле)) and not _порожнє(в):
-            код[поле] = в
-    return запис_речі
+    """Merge only requested, readable evidence. The source belongs to the value."""
+    record, retry = запис_речі, дочитане or {}
+    code = record.setdefault("код", {})
+    slot = record.get("місце")
+    sources = set(record.get("крамниця", ()))
+    for field in поля:
+        value = retry.get("код", {}).get(field)
+        raw = retry.get("слова", {}).get("code", {}).get(field, value)
+        accepted = _readable(field, value, slot)
+        if raw is not None and (raw != value or (accepted is None and raw not in _СТАНИ)):
+            record.setdefault("слова", {}).setdefault("retry", {})[field] = raw
+        if accepted is None:
+            continue
+        current = _readable(field, code.get(field), slot)
+        shop = field in retry.get("крамниця", ())
+        if current is not None:
+            if shop == (field in sources):
+                _fill_components(field, code[field], current, accepted)
+            continue
+        previous = code.get(field)
+        if (isinstance(previous, dict) and НЕ_ПЕВНИЙ in previous
+                and not (isinstance(accepted, dict) and НЕ_ПЕВНИЙ in accepted)):
+            record.setdefault("слова", {}).setdefault("retry", {})[field] = raw
+            continue
+        if previous not in (None, *_СТАНИ):
+            original = encode({"код": {field: previous}})["code"][field]
+            record.setdefault("слова", {}).setdefault("code", {}).setdefault(field, original)
+        code[field] = _retry_palette(record, value) if field == "colour" else value
+        sources.discard(field)
+        if shop:
+            sources.add(field)
+        record.get("причини", {}).pop(field, None)
+        for key in ("причини", "крамниця_каже"):
+            if field in retry.get(key, {}):
+                record.setdefault(key, {})[field] = retry[key][field]
+    record["крамниця"] = sorted(sources, key=_ПОРЯДОК.__getitem__)
+    record["код"] = _відкритість(code)
+    _validate_colour(record)
+    _derive(record)
+    return record
 
 
 def підказка_фактів(опис, місце_речі=None, *, картка=False, слова_крамниці=None, поля=None):
@@ -1318,7 +1448,8 @@ def підказка_фактів(опис, місце_речі=None, *, кар�
         'flat sole gives heel_cm. Use "none" when the description states or plainly shows the feature is absent: '
         'an item described in one solid colour or in solid colour blocks has print "none". Use "unknown" when '
         'the description does not let you tell, and {"uncertain":[a,b]} for plausible alternatives. '
-        'Keep other observed details in other_observations. Use an en dash for ranges.',
+        'For structured features, include every supported attribute on the matching object. '
+        'Keep other observed details in other_observations. Use an en dash only on ordered scales.',
         'List the closest registered shades with the main body first. Include share only if given. colour_name is '
         'the everyday colour word the description itself uses for the main body. '
         'Long sleeves=wrist, three-quarter=below_elbow.',
@@ -1337,7 +1468,8 @@ def підказка_фактів(опис, місце_речі=None, *, кар�
     if місце in (None, "комплект"):
         текст.append('Use parts only for pieces sold or worn as one set. Each part is one code object with its own '
                      'kind and applicable facts. Use code and part_fields for its vocabulary, and put any supported '
-                     'estimates directly in that part object. Keep evidence for each piece separate.')
+                     'estimates directly in that part object. Keep evidence for each piece separate. '
+                     'Write hem length only in parts, never on the set.')
     if місце in (None, "комплект", "взуття"):
         текст.append('For footwear, toe_contour is the outline. toe_opening says if the front exposes or covers the '
                      'toes, including peep toes. heel_opening says if the heel is exposed or covered. heel_back is '
@@ -1363,7 +1495,8 @@ def підказка_фактів(опис, місце_речі=None, *, кар�
     if поля:
         текст.append('Answer only these fields, each with a value, "none" or "unknown": ' + ", ".join(поля) + '.')
         if "colour" in поля:
-            текст.append('For colour, list shades of the colour the description itself names for the main body.')
+            текст.append('For colour, check the main body against its colour word in the description. '
+                         'Keep the full palette, including other colours of the pattern and details.')
         текст.append('Vocabulary: ' + _словник_полів(місце, картка, tuple(поля)))
     else:
         текст.append('Vocabulary: ' + _словник_фактів(місце, картка))
@@ -1384,6 +1517,15 @@ def _форма_факту(поле, в):
     return в
 
 
+def _visual_parts(value, spec):
+    if isinstance(value, list):
+        return [_visual_parts(entry, spec) for entry in value]
+    if not isinstance(value, dict):
+        return value
+    return {key: _visual_parts(entry, spec) if key in ("uncertain", НЕ_ПЕВНИЙ) else entry
+            for key, entry in value.items() if _visual_component(spec.get(key, {}))}
+
+
 def _без_крамниці(код, *, part=False):
     """Також для частини одним об’єктом, списку частин і непевного складу."""
     if isinstance(код, list):
@@ -1397,9 +1539,13 @@ def _без_крамниці(код, *, part=False):
         if not _видиме(п) and not (part and п == "slot"):
             continue
         if п == "material":
-            for пара in (["leather", "faux_leather"], ["fur", "faux_fur"]):
-                if в in пара or (isinstance(в, list) and len(в) == 1 and в[0] in пара):
-                    в = {"uncertain": пара}
+            # A different JSON shape cannot make natural leather or fur identifiable from pixels.
+            material, _ = поле_факту(п, в, "інше")
+            for pair in (["leather", "faux_leather"], ["fur", "faux_fur"]):
+                if material in pair:
+                    в = {"uncertain": pair}
+        if п in ПОЛЯ and "частини" in ПОЛЯ[п]["значення"]:
+            в = _visual_parts(в, ПОЛЯ[п]["значення"]["частини"])
         if п == "parts":
             в = _без_крамниці(в, part=True)
         вихід[п] = в
@@ -1462,10 +1608,27 @@ def з_опису(опис, відповідь, місце_речі=None, *, к�
     код = _json_форми(код)
     змінені = {п: в for п, в in сирий_код.items() if в != код[п]}
     додаткові = {}
-    if not картка:
+    if картка:
+        # Mixed input: only explicitly attributed fields gain the extra permissions of a shop card.
+        sources = дані.get("from_shop")
+        sources = sources if isinstance(sources, list) else ()
+        for key in tuple(код):
+            if key in sources or код[key] in (None, *_СТАНИ):
+                continue
+            if key in _ЛИШЕ_КРАМНИЦЯ:
+                змінені[key] = сирий_код[key]
+                код.pop(key)
+            elif _видиме(key) and key != "parts":
+                visual = _без_крамниці({key: код[key]})
+                if visual.get(key) != код[key]:
+                    змінені[key] = сирий_код[key]
+                    код.update(visual)
+    else:
         дані = {}
         додаткові = {п: в for п, в in код.items() if п not in ПОЛЯ}
-        код = _без_крамниці(код)
+        visible = _без_крамниці(код)
+        змінені.update({key: сирий_код[key] for key in visible if visible[key] != код[key]})
+        код = visible
     дані["code"] = {п: _форма_факту(п, в) for п, в in код.items()}
     дані["description"] = опис
     запис = розібрати(json.dumps(дані, ensure_ascii=False), місце_речі)
@@ -1476,15 +1639,64 @@ def з_опису(опис, відповідь, місце_речі=None, *, к�
         запис["збої"].append(причина or "Немає фактів про річ")
     місце_коду = _місце_відповіді(код)
     місце_речі = місце_речі or місце_коду
+    if місце_речі == "комплект" and "length" in код:
+        # A jacket and trousers can each have a hem. A single response has no named owner.
+        запис.setdefault("слова", {}).setdefault("code", {})["length"] = сирий_код["length"]
+        код.pop("length")
+        запис["крамниця"] = [field for field in запис["крамниця"] if field != "length"]
     запис["місце"] = місце_речі
     запис["джерело_місця"] = "код" if місце_речі == місце_коду else "каталог"
-    код.update(вивести(код, місце_речі))
-    if колір_суперечить_слову(код):
-        # Головний відтінок іншої родини, ніж колір, яким опис зве основу речі (давній прохід: опис «light grey», код
-        # сірувато-коричневий): колір невідомий, і дочитування (`поля_без_входу`) читає його ще раз.
-        запис.setdefault("слова", {}).setdefault("code", {})["colour"] = код["colour"]
-        код["colour"] = НЕВІДОМО
+    _derive(запис)
+    _validate_colour(запис)
     return запис
+
+
+def record_description(description, answer, slot=None, *, shop=False, retry=None, photo_kind=None):
+    """One source policy for both answers. A retry consumes the single opportunity for completion."""
+    record = з_опису(description, answer, slot, картка=shop)
+    place = record.get("місце")
+    if isinstance(photo_kind, str) and any(
+            field not in ВИВЕДЕНІ and value != НЕВІДОМО for field, value in record["код"].items()):
+        record["код"] = photo_kind_if_missing(record["код"], place, photo_kind)
+        record.setdefault("слова", {})["photo_kind"] = photo_kind
+        _derive(record)
+    missing = поля_без_входу(record, place, картка=shop)
+    if retry is not None:
+        if missing:
+            дописати(record, з_опису(description, retry, place, картка=shop), missing)
+        return record, ()
+    return record, missing
+
+
+def _retry_palette(record, candidate):
+    """When only the body shade was corrected, keep the original shares and secondary shades."""
+    if not isinstance(candidate, list) or len(candidate) != 1:
+        return candidate
+    raw = record.get("слова", {})
+    original = raw.get("code", {}).get("colour")
+    if not isinstance(original, list) or len(original) < 2:
+        return candidate
+    previous, error = поле_запису("colour", original, record.get("місце"), повний=True)
+    if error or not isinstance(previous, list) or not колір_суперечить_слову(
+            {"colour": previous, "colour_name": record["код"].get("colour_name")}):
+        return candidate
+    shade = candidate[0]["shade"]
+    if any(entry.get("shade") == shade for entry in previous[1:]):
+        # A secondary shade may be the body. Do not erase another colour or assign it to a different area.
+        raw.setdefault("retry", {})["colour"] = candidate
+        return НЕВІДОМО
+    return [dict(previous[0], shade=shade), *previous[1:]]
+
+
+def _validate_colour(record):
+    """Check the combined evidence, including a colour word supplied only by the first response."""
+    code = record["код"]
+    if колір_суперечить_слову(code):
+        raw = record.setdefault("слова", {}).setdefault("code", {})
+        raw.setdefault("colour", code["colour"])
+        if raw["colour"] != code["colour"]:
+            record["слова"].setdefault("retry", {})["colour"] = code["colour"]
+        code["colour"] = НЕВІДОМО
 
 
 @lru_cache(maxsize=1)
@@ -1494,7 +1706,7 @@ def _сім_ї_слів():
 
 
 def колір_суперечить_слову(код):
-    """Чи головний відтінок запису (найбільша частка, рівні — перший) з іншої родини реєстру, ніж буває колір, яким опис
+    """Чи відтінок основи (перший за умовою запису) з іншої родини реєстру, ніж буває колір, яким опис
     зве основу речі (`colour_name`, `дані/слова_кольору.json`). Слова чи відтінка нема — не суперечить."""
     from .відтінки import групи
 
@@ -1502,6 +1714,6 @@ def колір_суперечить_слову(код):
     сім_ї = _сім_ї_слів().get(слово) if isinstance(слово, str) else None
     if not сім_ї or not isinstance(колір, list) or not колір or not all(isinstance(ч, dict) for ч in колір):
         return False
-    головний = max(колір, key=lambda ч: ч.get("share") if isinstance(ч.get("share"), (int, float)) else 0).get("shade")
+    головний = колір[0].get("shade")
     родина = next((р for р, коди in групи().items() if головний in коди), None)
     return родина is not None and родина not in сім_ї
