@@ -80,7 +80,15 @@ class РольЧипа(unittest.TestCase):
                 self.assertFalse(план["кольори"].get("обраний_акцент"))
 
     def test_давня_основа_з_речі_ігнорується_при_виборі_і_плануванні(self):
+        from автор_палітри import чинний_вибір, автор_палітри
+        from руки_без_коду import головний_колір
+
         чип = _чип(_СТИК, база_з_речі=True)
+        давня = dict(чип, насиченість="середні", обрала={"base": "her", "saturation": "conversation"})
+        self.assertIsNone(головний_колір(давня))
+        self.assertIsNone(автор_палітри(давня, "base"))
+        self.assertEqual(чинний_вибір(давня), {"насиченість": "середні", "обрала": {"saturation": "conversation"}})
+        self.assertIn("база", давня)
         вхід = _вхід(чип)
         _, план = палітра_дня.портрет_і_палітра(вхід, self.день)
         self.assertNotIn("основа", план)
