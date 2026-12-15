@@ -767,7 +767,9 @@ def _заяви(вирок, адреси, *, опис=False):
         if д.get("опора"):
             опори.append({**запис, "roles": д["ролі"]})
             continue
-        запис.update(register=д["регістр"], repair=д["ремонт"])
+        запис.update(register=д["регістр"], repair=list(з.дії) or None)
+        if поради := з.поради:
+            запис["advice"] = list(поради)
         for поле, ключ in (("сила", "strength"), ("вага", "weight"), ("утримано", "withheld"),
                            ("впевненість", "confidence")):
             if д.get(поле) is not None:
@@ -1334,7 +1336,7 @@ def запит(вид, пул, ситуація, профіль, *, образи
     коди = []
     if образи:
         тіло["verdict"] = [_образ(о, вироки[о.ід], опис=вид == "опис") for о in образи]
-        коди.extend(з.код for о in образи for з in вироки[о.ід].заяви)
+        коди.extend(код for о in образи for з in вироки[о.ід].заяви for код in (з.код, *з.поради))
         if any(о.get("pair_context") for о in тіло["verdict"]):
             тіло["task"]["rules"].append(_ЗІСТАВЛЕННЯ_ПАР)
     if вид == "ремонт" and доповнення:

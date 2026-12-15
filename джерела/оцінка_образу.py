@@ -990,7 +990,7 @@ _СПІЛЬНІ_ПРАВИЛА_ОЦІНКИ = (
         "your \"text\" with its own name: do not name it — when you speak of its kind or colour, they are "
         "its \"kind\" and \"color\" — and say why the change helps her.",
         "Name her item by its kind and colour.",
-        "\"change\": prefer her own alternatives; explain the change's benefit or how she can do the finding's fix.",
+        "\"change\": prefer her own alternatives; explain the change's benefit or how she can do the finding's fix. Use advice to explain conditions in answer. Advice alone does not justify a change.",
     )),
     вихід="ТЕКСТ_ОЦІНКИ",
     скелет={
@@ -1058,6 +1058,7 @@ def перевірка_для_моделі(суд_):
             "id": з.get("ід"), "rule": з.get("правило"), "register": _РЕГІСТР_КОД.get(з.get("регістр"), з.get("регістр")),
             "items": з.get("речі") or [], "statements": _заяви(з, "заяви"),
             "what": None if з.get("заяви") else _вільний(з.get("суть")),
+            "advice": _заяви(з, "поради"),
             "fix": _заяви(з, "ремонт_заяви") or (None if з.get("заяви") else _вільний(з.get("ремонт"))),
             "gate_on_her_item": (True if з.get("без_замків") else None)}.items() if v not in (None, "", [])})
     # блокер — кодом закритого переліку (`дріт_моделі._БЛОКЕР`); його суть словами їде лише тоді,
