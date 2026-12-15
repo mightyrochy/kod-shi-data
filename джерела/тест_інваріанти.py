@@ -5672,10 +5672,14 @@ class Річ_КолоритКодом(unittest.TestCase):
         return json.loads(вибір_палітри(профіль)["промпт"])
 
     def test_код_моделі_дає_запиту_світлоту_й_ясність_з_походженням(self):
-        for відповідь, осі in ((self.СВІТЛА, ("light", "soft")), (self.ГЛИБОКА, ("deep", "clear"))):
-            with self.subTest(осі=осі):
+        for відповідь in (self.СВІТЛА, self.ГЛИБОКА):
+            with self.subTest(ясність=відповідь["clarity"]):
                 особа = self._запит_палітри(self._профіль(відповідь))["person"]
-                self.assertEqual((особа["axes"]["lightness"], особа["axes"]["clarity"]), осі)
+                self.assertNotIn("axes", особа)
+                self.assertEqual(особа["clarity"]["value"], відповідь["clarity"])
+                for риса, ключ in (("skin", "skin_depth"), ("hair", "hair_depth"), ("eyes", "eye_depth")):
+                    self.assertEqual(особа[риса]["depth"]["value"], відповідь[ключ])
+                    self.assertEqual(особа[риса]["depth"]["source"], "model_code")
                 for риса in ("skin", "hair"):
                     запис = особа[риса]
                     self.assertEqual((запис["source"], запис["status"]), ("model_code", "estimate"))
@@ -5691,7 +5695,8 @@ class Річ_КолоритКодом(unittest.TestCase):
         очі = запит["person"]["eyes"]
         self.assertEqual(очі["status"], "withheld")
         self.assertIsNone(очі.get("family"))
-        self.assertEqual(запит["person"]["axes"]["lightness"], "light")
+        self.assertNotIn("depth", очі)
+        self.assertEqual(запит["person"]["skin"]["depth"]["value"], self.СВІТЛА["skin_depth"])
         self.assertTrue(запит["bases"])
 
     def test_палітра_не_класифікує_контраст_рис(self):
@@ -5700,7 +5705,7 @@ class Річ_КолоритКодом(unittest.TestCase):
         б = self._профіль(з_контрастом)
         запит = self._запит_палітри(а)
         self.assertEqual(запит, self._запит_палітри(б))
-        self.assertEqual(set(запит["person"]["axes"]), {"lightness", "clarity"})
+        self.assertNotIn("axes", запит["person"])
         self.assertNotIn("contrast", запит["person"])
         self.assertNotIn("контраст", виклик("палітри", а))
 
@@ -5712,8 +5717,13 @@ class Річ_КолоритКодом(unittest.TestCase):
         for вхід, очікуємо in ((профіль, "not_asserted"), (виправлено, "warm")):
             with self.subTest(підтон=очікуємо):
                 особа = self._запит_палітри(вхід)["person"]
-                self.assertEqual(особа["undertone"]["class"], очікуємо)
-                self.assertEqual(виклик("палітри", вхід)["підтон"]["клас"], очікуємо)
+                тон = особа["undertone"]
+                self.assertEqual(тон["class"], очікуємо)
+                self.assertEqual(тон["available"], вхід is виправлено)
+                self.assertEqual(тон["source"], "self_report" if вхід is виправлено else "model_code")
+                self.assertEqual(особа["hair"]["depth"]["source"], "model_code")
+                self.assertEqual(виклик("палітри", вхід)["підтон"],
+                                 {"клас": очікуємо, "самозвіт": вхід is виправлено})
 
     def test_відповідь_без_коду_глибин_не_стає_профілем(self):
         без = dict(self.СВІТЛА, skin_depth=None, hair_depth=None)
