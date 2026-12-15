@@ -144,16 +144,28 @@ def блок_дротом(код):
             "neutral": кс.нейтраль_коду(код).роль == "так"}
 
 
-def основи(гама=None):
-    """Подає блоки словника, у названій гамі лишає її барвні блоки й усі нейтралі."""
+def _перешкода_основі(блок, схема, гама):
+    """Роль у K-COL-03 і K-PAL-06 перевіряємо за тими ж ознаками блоку, які читає пул.
+
+    Лише для основи, яку обирає стилістка. Її власний колір має окреме авторство
+    й у схемі нейтралей може задавати акцент. Нейтраль K-COL-06 може мати тон.
+    """
+    if схема == кс.СХЕМА_АКЦЕНТ and not блок["neutral"]:
+        return "accent_scheme_requires_neutral_base"
+    if not блок["families"]:
+        if not блок["neutral"]:
+            return "base_without_hue"
+        if схема and схема not in (кс.СХЕМА_АКЦЕНТ, "тональна"):
+            return "neutral_base_outside_scheme"
     смуга = _ГАМА_КОД.get(гама)
-    вих = []
-    for код in ВІДТІНКИ:
-        блок = блок_дротом(код)
-        if смуга and not блок["neutral"] and блок["saturation"] != смуга:
-            continue
-        вих.append(блок)
-    return вих
+    if смуга and not блок["neutral"] and блок["saturation"] != смуга:
+        return "base_outside_saturation"
+    return None
+
+
+def основи(гама=None, схема=None):
+    """До відповіді відомі лише ті частини плану, які задала жінка."""
+    return [блок for код in ВІДТІНКИ if not _перешкода_основі(блок := блок_дротом(код), схема, гама)]
 
 
 def _її(вхід):
@@ -254,7 +266,7 @@ def перелік(вхід):
     очі = портрет["eyes"].get("families") or ()
     сім_ї = sorted(кс.СІМ_Ї, key=lambda сім_я: сім_я not in очі)
     return {"її": її, "особа": портрет, "випадок": випадок, "день": день, "схеми": схеми(),
-            "основи": основи(її["гама"]), "сім_ї": сім_ї}
+            "основи": основи(її["гама"], її["схема"]), "сім_ї": сім_ї}
 
 
 # ── КРОК 1: ПРОМПТ ──────────────────────────────────────────────────────────
@@ -284,7 +296,7 @@ def _оголошення():
             ЗП.Поле("bases", "base colours (the main colour of the look): id (the ISCC-NBS colour block, its English "
                              "name), families (the hue families of the wheel; empty: no hue), lightness L* 0-100, "
                              "saturation band from the block name (any: ungraded), \"neutral\" — true for the neutrals "
-                             "of the corpus (black, white, greys, navy, camel, beige, brown, cream, olive, khaki)",
+                             "of the corpus, including named neutrals with a hue family",
                     треба=True),
             ЗП.Поле("accent_families", "hue families for the accent of neutrals_plus_accent"),
             ЗП.Поле("fixed", "her choices of scheme, colour, saturation, accent family or accent place and their sources",
@@ -302,7 +314,8 @@ def _оголошення():
             "Weigh her colouring along with the occasion, intent, weather, light and what she told you. Treat not_said "
             "as an invitation to decide from the rest of her day. Give why_her_words only for an actual request she made.",
             "Use the scheme order as guidance. Eyes can echo in an accent, hair in a neutral, and skin in her white. "
-            "For neutrals_plus_accent, consider the eye families first and keep the other families available.",
+            "For neutrals_plus_accent choose a base marked neutral. Pick the single accent family separately. "
+            "Consider the eye families first and keep the other families available.",
             "At conversational distance, lighter eyes point towards cooler, lighter and softer clothing colours. Darker "
             "eyes point towards warmer, deeper and more saturated colours. Treat these as directions, using only iris "
             "evidence she has. A tan changes surface colour and leaves her undertone unchanged. Use current hair "
@@ -488,6 +501,17 @@ def прийняти(вхід, відповідь=None, без_моделі=None
             відхилено.append("scheme_outside_list:%s · taken=none" % (об.get("scheme") or "none"))
     обрала.setdefault("scheme", ХТО_КОД)
 
+    # ГАМА — окремий вибір жінки чи стилістки.
+    гама = її["гама"]
+    if гама:
+        обрала["saturation"] = ХТО_ВОНА
+    else:
+        код = str(об.get("saturation") or "").strip()
+        гама = ГАМИ.get(код)
+        обрала["saturation"] = ХТО_СТИЛІСТКА if гама else ХТО_КОД
+        if код and гама is None:
+            відхилено.append("saturation_outside_list:%s · taken=none" % код)
+
     # ОСНОВА
     основа = None
     if "base" in лишила and об.get("base"):
@@ -495,10 +519,8 @@ def прийняти(вхід, відповідь=None, без_моделі=None
         блок = next((о for о in пер["основи"] if о["id"] == код), None)
         if блок is None:
             відхилено.append("base_outside_list:%s · taken=none" % (код or "none"))
-        elif блок["neutral"] and not блок["families"] and схема not in (None, кс.СХЕМА_АКЦЕНТ, "тональна"):
-            відхилено.append("neutral_base_outside_scheme:%s · %s · taken=none" % (код, _НА_ДРОТІ[схема]))
-        elif not блок["neutral"] and not блок["families"]:
-            відхилено.append("base_without_hue:%s · taken=none" % код)
+        elif причина := _перешкода_основі(блок, схема, гама):
+            відхилено.append(f"{причина}:{код} · taken=none")
         else:
             основа = блок
             обрала["base"] = ХТО_СТИЛІСТКА
@@ -527,17 +549,6 @@ def прийняти(вхід, відповідь=None, без_моделі=None
         основа_схеми = основа or (_основа_її_дротом(її) if її["база_hex"] else {})
         несе = set(основа_схеми.get("families", ())) | ({сім_я} if сім_я else set())
         причини["scheme"] = _причини(об.get("scheme_reasons"), "scheme", {"families": sorted(несе)}, пер, відхилено)
-
-    # ГАМА — окремий вибір жінки чи стилістки.
-    гама = її["гама"]
-    if гама:
-        обрала["saturation"] = ХТО_ВОНА
-    else:
-        код = str(об.get("saturation") or "").strip()
-        гама = ГАМИ.get(код)
-        обрала["saturation"] = ХТО_СТИЛІСТКА if гама else ХТО_КОД
-        if код and гама is None:
-            відхилено.append("saturation_outside_list:%s · taken=none" % код)
 
     місце = її["місце_акценту"]
     if без_моделі is None and not місце and str(об.get("accent_place") or "").strip():
