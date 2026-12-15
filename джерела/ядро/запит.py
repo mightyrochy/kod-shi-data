@@ -1340,6 +1340,11 @@ def запит(вид, пул, ситуація, профіль, *, образи
         "kinds_missing": [СЛОТИ[р["слот"]] for р in пул.нестача if р["є"] == 0],
         "answer_schema": розбір.схема(вид),
     }
+    if вид in ("складання", "ремонт"):
+        тіло["task"]["rules"].append(
+            "Describe styling in worn, one row per relevant item. Record hem_visible and visible_under_coat "
+            "where styling affects the outline. When both halves have volume, report visible_line on each "
+            "relevant piece. Keep uncertain visibility null. Update these observations after a change.")
     if її:
         _її_речі_у_запиті(тіло, ситуація, її, складання=повний_пул)
     if повний_пул and пул.бажані:

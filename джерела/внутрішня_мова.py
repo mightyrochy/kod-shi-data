@@ -3857,6 +3857,9 @@ if _спільні:
                                          "area she wants to give less emphasis",
     "outfit_visible_hems_aligned": "both hems are visible and their stated lengths match from the same reference "
                                     "point. This is a neutral observation",
+    "full_volume_without_visible_line": "both top and bottom carry volume and the reported styling shows no "
+                                         "defined waist, closer fit or exposed narrow point. A continuous outline "
+                                         "can be deliberate. Respect her comfort and coverage. No change is required.",
     "outfit_visible_hem_at_widest_point": "a visible hem in the outfit crosses the widest line of a zone she named "
                                           "as one she wants to give less emphasis (values: zones — her goal zone codes)",
     "outfit_visible_division_relative_to_midpoint": "the visible hem of this top divides the silhouette above or "
