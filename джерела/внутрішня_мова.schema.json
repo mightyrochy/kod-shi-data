@@ -5493,6 +5493,53 @@
            "type": "string",
            "enum": [
             "none",
+            "pleats",
+            "gathers",
+            "draping",
+            "ruffles",
+            "tiers",
+            "slit",
+            "cutout",
+            "asymmetry",
+            "yoke",
+            "epaulettes",
+            "creases",
+            "peplum",
+            "corset",
+            "tucks",
+            "turn_ups",
+            "elastic",
+            "drawstring",
+            "tab",
+            "shoulder_pads",
+            "flap",
+            "bias",
+            "pockets",
+            "flare",
+            "cuffs",
+            "straps",
+            "seam",
+            "darts",
+            "tie",
+            "taper",
+            "collar",
+            "zip",
+            "raglan",
+            "ribbing",
+            "fringe",
+            "vent",
+            "button_placket",
+            "perforations",
+            "panels",
+            "belt_loops",
+            "openwork",
+            "pull_tab",
+            "baffles",
+            "waistband",
+            "cable",
+            "godet",
+            "binding",
+            "gussets",
             "embroidery",
             "lace",
             "applique",
@@ -5501,7 +5548,6 @@
             "rhinestones",
             "pearls",
             "studs",
-            "fringe",
             "tassels",
             "feathers",
             "fur_trim",
@@ -5515,7 +5561,6 @@
             "chain",
             "buttons",
             "buckle",
-            "zip",
             "rivets",
             "lettering",
             "eyelets",
@@ -5524,7 +5569,7 @@
             "fastening",
             "hardware"
            ],
-           "description": "Type of added embellishment. Use its exact code even when it also reflects light."
+           "description": "Construction detail or added embellishment. Use its exact code even when it also reflects light."
           },
           "material": {
            "type": "string",
@@ -7708,6 +7753,10 @@
           "description": "the item's hue is outside the chosen scheme's arc for this slot; the arc is a limit, not advice (values: scheme — scheme code, slot — slot code, role — the slot's role in the scheme, arc — the hue arc in degrees, hue — the item's hue, chroma — its chroma)"
          },
          {
+          "const": "item_colour_outside_scheme",
+          "description": "the item's colour is outside the chosen scheme's colours: its colour family is not one of the scheme's, and it is not a neutral (values: scheme — scheme code, slot — slot code, families — the scheme's colour families, item_families — the item's colour families)"
+         },
+         {
           "const": "item_in_arc_or_neutral",
           "description": "in this slot an item within the scheme's arc, or a neutral one (values: slot — slot code)"
          },
@@ -9716,14 +9765,6 @@
           "description": "the weather outside and the layers it asks for (values: weather_band; layers — how many layers on the torso, a half is one more light removable layer; fabrics — fabric codes for this temperature; outer_at_formality — true when the outer layer is held to the outfit's formality too)"
          },
          {
-          "const": "scheme_colours_by_kind",
-          "description": "the colours of the palette scheme by kind of item (values: scheme; kinds — per kind: hex; area — its share of the outfit's area, %; echo — true when it only echoes one of the large items and is not required; hue — fixed: the same hue, a touch lighter or darker, not another colour, free: the hue is free, keep the lightness and the mutedness; shares_role_with — kinds with the same role: the same colour there is a deliberate echo, to set them apart keep the role and change the lightness)"
-         },
-         {
-          "const": "scheme_no_kind_colours",
-          "description": "this scheme has no colours by kind of item: the palette has no selection for it yet (values: scheme)"
-         },
-         {
           "const": "mourning_scheme_dark_only",
           "description": "on a mourning occasion the scheme's colours come only in their dark and quiet version; nothing light, bright or festive"
          },
@@ -10454,6 +10495,10 @@
          {
           "const": "outfit_boot_shaft_at_widest_calf",
           "description": "the visible top edge of the boot shaft sits at the widest part of the calf"
+         },
+         {
+          "const": "palette_base_missing_on_big_items",
+          "description": "the base colour chosen for the outfit is certainly on none of its visible major items"
          },
          {
           "const": "lightest_item_on_goal_zone",

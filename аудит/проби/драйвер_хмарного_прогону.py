@@ -14,6 +14,14 @@ def лічба_жива(тека):
     return {"викликів": кількість, "usd": None, "вихід": None, "не200": None,
             "причина": "не лічено: ціна USD, вихідні токени та підсумок статусів сервера"}
 
+def поломка_руки_2(знімки):
+    """Заява ядра `hand_2_breakage` зі знімка збору: що навмисно зламано в контрольній руці 2. Нема знімка чи заяви — None."""
+    for файл in sorted(Path(знімки).glob("вихід_збору_seed*.json")):
+        for з in json.loads(файл.read_text(encoding="utf-8")).get("вироки_ядра") or []:
+            if з.get("заява") == "hand_2_breakage":
+                return {"правила": з.get("правила"), "коди": з.get("коди"), "місця": з.get("місця")}
+    return None
+
 def лічба_сервера(журнал, ч0, ч1):
     рядки = [json.loads(р) for р in журнал.read_text(encoding="utf-8").splitlines()] if журнал.exists() else []
     поч = time.strftime("%H:%M:%S", time.gmtime(ч0)); кін = time.strftime("%H:%M:%S", time.gmtime(ч1))
@@ -80,7 +88,8 @@ def main():
         записані_змінні = {к: env[к] for к in (*зм, "DO", "FOTO") if к in env and к != "CHAT_TEXT"}
         записані_змінні.update(MODEL=назва_моделі, MODEL_MOVA=назва_моделі)
         рез = {"початок": п0, "кінець": datetime.now(timezone.utc).isoformat(), "sha": SHA, "сцена": id_, "прохід": прох, "режим": режим,
-               "rc": rc, "секунд": round(ч1 - ч0), "змінні": записані_змінні, "claude_p": ціна}
+               "rc": rc, "секунд": round(ч1 - ч0), "змінні": записані_змінні, "claude_p": ціна,
+               "hand_2_breakage": поломка_руки_2(д / "знімки")}
         (д / "результат.json").write_text(json.dumps(рез, ensure_ascii=False, indent=1), encoding="utf-8")
         with open(ТЕКА / "done.txt", "a", encoding="utf-8") as f:
             f.write(json.dumps({"сцена": id_, "прохід": прох, "rc": rc, "секунд": рез["секунд"], "час": рез["кінець"], **ціна}, ensure_ascii=False) + "\n")

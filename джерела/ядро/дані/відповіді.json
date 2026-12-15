@@ -124,6 +124,20 @@
               },
               "minItems": 0
             },
+            "left_out": {
+              "description": "What she would wear or carry that day that you leave out of this outfit on purpose, and why, in a few words each; [] when you leave nothing out.",
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "what": {"type": "string", "minLength": 1},
+                  "why": {"type": "string", "minLength": 1}
+                },
+                "required": ["what", "why"],
+                "additionalProperties": false
+              },
+              "minItems": 0
+            },
             "worn": {
               "type": "array",
               "items": {

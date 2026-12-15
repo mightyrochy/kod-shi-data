@@ -1,0 +1,28 @@
+{
+ "версія": 1,
+ "запит": {
+  "model": "claude-sonnet-5-5",
+  "max_tokens": 4000,
+  "messages": [
+   {
+    "role": "user",
+    "content": [
+     {
+      "type": "text",
+      "text": "{\"task\": {\"role\": \"You read the description of an outfit and list its items as data.\", \"rules\": [\"One object per item — garment, shoes, bag, accessory, jewelry — in the order of the description, with its words and hex.\", \"One item carries one thing — of two alternatives list the first; a note in brackets is not an item.\", \"Slot \\\"accessory\\\" is for an item no other slot fits.\", \"\\\"is_outfit\\\" says whether the description is an outfit: no — when in place of items it has a refusal, a question or a note.\"], \"limits\": [\"Rely only on the input: do not invent what it does not contain.\", \"The answer is one JSON object following \\\"answer_schema\\\", without explanations and without ```.\"], \"language\": \"English\", \"answer\": \"ITEM_LIST\", \"answer_schema\": {\"is_outfit\": \"yes|no\", \"items\": [{\"name\": \"<what the item is>\", \"details\": \"<its cut, length and fabric>\", \"slot\": \"top|bottom|dress|set|outerwear|shoes|bag|scarf|headwear|belt|tights|socks|jewelry|earrings|collar_necklace|necklace|brooch|bracelet|ring|glasses|gloves|watch|swimwear|underwear|accessory\", \"color_hex\": \"<#rrggbb or null>\", \"worn\": \"<true, or false when the description says the outfit goes without it>\"}]}, \"input\": [\"\\\"description\\\" — the outfit description\"]}, \"description\": \"Black wool crepe dress, straight knee-length cut with a softly fitted waist, long sleeves and a modest round neckline, charcoal black #1f1f23\\nFine-gauge merino cardigan, slim fit, hip length, open front with a single dark button, deep black #18181b\\nOpaque matte tights, 60 denier, black #151517, microfiber knit\\nLeather ankle boots, low block heel, closed round toe, polished black #121214, smooth calfskin\\nLong wool coat, single-breasted, knee to mid-calf length, straight line, dark charcoal #2b2b30, brushed wool with a soft finish\\nSilver stud earrings, small round, polished silver #c0c0c8, sterling silver\\nFine silver chain necklace with a small plain pendant, 45 cm length, silver #c0c0c8, sterling silver\\nSlim silver bangle, smooth finish, silver #c0c0c8, sterling silver\\nStructured leather handbag, small, top handle, black #151517, matte leather\\nWhy this outfit works: Deep black from head to toe is the traditional, respectful choice for a close relative at a morning funeral, and the matte wool crepe keeps everything quiet and dignified. The straight dress with a softly defined waist is neat and comfortable for standing and sitting through the service, while the cardigan and the coat give warmth for a winter morning. The silver jewellery you asked for stays small and delicate, so it adds a gentle glimmer without drawing attention. Against your warm skin and soft brown hair, the charcoal-black tones look solemn and refined, and the simple pieces let you feel composed and appropriately dressed.\"}"
+     }
+    ]
+   }
+  ],
+  "temperature": 1
+ },
+ "відповідь": {
+  "status": 200,
+  "contentType": "application/json",
+  "headers": {
+   "x-model": "claude:sonnet"
+  },
+  "body": "{\"content\":[{\"type\":\"text\",\"text\":\"{\\\"is_outfit\\\":\\\"yes\\\",\\\"items\\\":[{\\\"name\\\":\\\"Dress\\\",\\\"details\\\":\\\"Wool crepe, straight knee-length cut with a softly fitted waist, long sleeves, modest round neckline\\\",\\\"slot\\\":\\\"dress\\\",\\\"color_hex\\\":\\\"#1f1f23\\\",\\\"worn\\\":true},{\\\"name\\\":\\\"Cardigan\\\",\\\"details\\\":\\\"Fine-gauge merino, slim fit, hip length, open front with a single dark button\\\",\\\"slot\\\":\\\"outerwear\\\",\\\"color_hex\\\":\\\"#18181b\\\",\\\"worn\\\":true},{\\\"name\\\":\\\"Tights\\\",\\\"details\\\":\\\"Opaque matte, 60 denier, microfiber knit\\\",\\\"slot\\\":\\\"tights\\\",\\\"color_hex\\\":\\\"#151517\\\",\\\"worn\\\":true},{\\\"name\\\":\\\"Ankle boots\\\",\\\"details\\\":\\\"Leather, low block heel, closed round toe, polished smooth calfskin\\\",\\\"slot\\\":\\\"shoes\\\",\\\"color_hex\\\":\\\"#121214\\\",\\\"worn\\\":true},{\\\"name\\\":\\\"Coat\\\",\\\"details\\\":\\\"Long wool, single-breasted, knee to mid-calf length, straight line, brushed wool with a soft finish\\\",\\\"slot\\\":\\\"outerwear\\\",\\\"color_hex\\\":\\\"#2b2b30\\\",\\\"worn\\\":true},{\\\"name\\\":\\\"Stud earrings\\\",\\\"details\\\":\\\"Small round, polished sterling silver\\\",\\\"slot\\\":\\\"earrings\\\",\\\"color_hex\\\":\\\"#c0c0c8\\\",\\\"worn\\\":true},{\\\"name\\\":\\\"Chain necklace\\\",\\\"details\\\":\\\"Fine sterling silver chain with a small plain pendant, 45 cm length\\\",\\\"slot\\\":\\\"necklace\\\",\\\"color_hex\\\":\\\"#c0c0c8\\\",\\\"worn\\\":true},{\\\"name\\\":\\\"Bangle\\\",\\\"details\\\":\\\"Slim, smooth finish, sterling silver\\\",\\\"slot\\\":\\\"bracelet\\\",\\\"color_hex\\\":\\\"#c0c0c8\\\",\\\"worn\\\":true},{\\\"name\\\":\\\"Handbag\\\",\\\"details\\\":\\\"Structured, small, top handle, matte leather\\\",\\\"slot\\\":\\\"bag\\\",\\\"color_hex\\\":\\\"#151517\\\",\\\"worn\\\":true}]}\"}],\"usage\":{\"input_tokens\":2226,\"output_tokens\":583},\"stop_reason\":\"end_turn\"}",
+  "секунд": 3.29
+ }
+}

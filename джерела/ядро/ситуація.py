@@ -72,6 +72,7 @@ def _річ(д, уривок, поле):
     return НазванаРіч(уривок(д["words"], f"{поле}.words"),
                       запис=_запис_речі(д["record"], поле) if "record" in д else НЕВІДОМО,
                       назва=уривок(д["name_words"], f"{поле}.name_words") if "name_words" in д else НЕВІДОМО,
+                      як_назвала=уривок(д["call_words"], f"{поле}.call_words") if "call_words" in д else НЕВІДОМО,
                       крамниця=уривок(д["shop_words"], f"{поле}.shop_words") if "shop_words" in д else НЕВІДОМО,
                       колір=д.get("colour", НЕВІДОМО),
                       її_річ={"yes": True, "no": False}.get(д.get("hers"), НЕВІДОМО))
@@ -1014,7 +1015,7 @@ def _не_записано(було, прочитане, слова, запис�
             for запис in записи:
                 номери = запис.get("words") if isinstance(запис, dict) else None
                 if isinstance(запис, dict):
-                    for ключ in ("name_words", "shop_words"):
+                    for ключ in ("name_words", "call_words", "shop_words"):
                         if ключ in запис:
                             договір_розмови.уривок(запис[ключ], слова, відкинуте.поле)
                 уривок, _ = договір_розмови.уривок(номери, слова, відкинуте.поле, дослівно=True)

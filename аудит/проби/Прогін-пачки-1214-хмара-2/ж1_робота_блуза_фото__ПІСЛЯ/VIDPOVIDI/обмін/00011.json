@@ -1,0 +1,28 @@
+{
+ "версія": 1,
+ "запит": {
+  "model": "claude-sonnet-5-5",
+  "max_tokens": 4000,
+  "messages": [
+   {
+    "role": "user",
+    "content": [
+     {
+      "type": "text",
+      "text": "{\"task\": {\"role\": \"You read the description of an outfit and list its items as data.\", \"rules\": [\"One object per item — garment, shoes, bag, accessory, jewelry — in the order of the description, with its words and hex.\", \"One item carries one thing — of two alternatives list the first; a note in brackets is not an item.\", \"Slot \\\"accessory\\\" is for an item no other slot fits.\", \"\\\"is_outfit\\\" says whether the description is an outfit: no — when in place of items it has a refusal, a question or a note.\"], \"limits\": [\"Rely only on the input: do not invent what it does not contain.\", \"The answer is one JSON object following \\\"answer_schema\\\", without explanations and without ```.\"], \"language\": \"English\", \"answer\": \"ITEM_LIST\", \"answer_schema\": {\"is_outfit\": \"yes|no\", \"items\": [{\"name\": \"<what the item is>\", \"details\": \"<its cut, length and fabric>\", \"slot\": \"top|bottom|dress|set|outerwear|shoes|bag|scarf|headwear|belt|tights|socks|jewelry|earrings|collar_necklace|necklace|brooch|bracelet|ring|glasses|gloves|watch|swimwear|underwear|accessory\", \"color_hex\": \"<#rrggbb or null>\", \"own\": \"<id from her_items or null>\", \"worn\": \"<true, or false when the description says the outfit goes without it>\"}]}, \"input\": [\"\\\"description\\\" — the outfit description\", \"\\\"her_items\\\" — her own items; an item of the description that is one of them gets its id in \\\"own\\\"\"]}, \"description\": \"Pale yellow button-up blouse, relaxed oversized cut with dropped shoulders, full sleeves with buttoned cuffs, longer rounded hem, butter yellow (no hex given), lightweight textured woven fabric\\n\\nSuit jacket, single-breasted tailored blazer, hip length, deep navy #24324A, fine wool twill\\n\\nSuit trousers, straight cut with a mid-rise waist, full length to the ankle bone, deep navy #24324A, fine wool twill, matching the jacket\\n\\nOvercoat, straight single-breasted cut, knee length, warm camel #B58B5E, wool-cashmere blend\\n\\nPointed-toe leather loafers, low block heel, cognac brown #8A5A3C, smooth leather\\n\\nStructured tote bag, medium size, top handles, cognac brown #8A5A3C, smooth leather\\n\\nClassic wristwatch, slim round case with thin strap, soft gold tone #C9A45C and tan leather strap #A47148, metal and leather\\n\\nScarf, folded loosely under the coat, cream #F2EBDD, soft merino wool\\n\\nWhy this works: The navy two-piece suit gives the neat, professional base the workday needs, and the butter-yellow blouse becomes a soft, warm focal point against it. The blouse's relaxed shape sits comfortably under the tailored jacket, with its longer rounded hem peeking out for a polished, intentional contrast. Camel, cognac and cream carry the warmth of the yellow through the winter layers without competing with it. The coat and scarf keep the look warm and put together for the commute, and everything comes off cleanly once she is at her desk.\", \"her_items\": [{\"id\": \"її-ф1\", \"name\": \"Pale yellow button-up blouse\"}]}"
+     }
+    ]
+   }
+  ],
+  "temperature": 1
+ },
+ "відповідь": {
+  "status": 200,
+  "contentType": "application/json",
+  "headers": {
+   "x-model": "claude:sonnet"
+  },
+  "body": "{\"content\":[{\"type\":\"text\",\"text\":\"{\\\"is_outfit\\\":\\\"yes\\\",\\\"items\\\":[{\\\"name\\\":\\\"Pale yellow button-up blouse\\\",\\\"details\\\":\\\"relaxed oversized cut with dropped shoulders, full sleeves with buttoned cuffs, longer rounded hem, lightweight textured woven fabric\\\",\\\"slot\\\":\\\"top\\\",\\\"color_hex\\\":null,\\\"own\\\":\\\"її-ф1\\\",\\\"worn\\\":true},{\\\"name\\\":\\\"Suit jacket\\\",\\\"details\\\":\\\"single-breasted tailored blazer, hip length, fine wool twill\\\",\\\"slot\\\":\\\"outerwear\\\",\\\"color_hex\\\":\\\"#24324A\\\",\\\"own\\\":null,\\\"worn\\\":true},{\\\"name\\\":\\\"Suit trousers\\\",\\\"details\\\":\\\"straight cut with a mid-rise waist, full length to the ankle bone, fine wool twill\\\",\\\"slot\\\":\\\"bottom\\\",\\\"color_hex\\\":\\\"#24324A\\\",\\\"own\\\":null,\\\"worn\\\":true},{\\\"name\\\":\\\"Overcoat\\\",\\\"details\\\":\\\"straight single-breasted cut, knee length, wool-cashmere blend\\\",\\\"slot\\\":\\\"outerwear\\\",\\\"color_hex\\\":\\\"#B58B5E\\\",\\\"own\\\":null,\\\"worn\\\":true},{\\\"name\\\":\\\"Pointed-toe leather loafers\\\",\\\"details\\\":\\\"low block heel, smooth leather\\\",\\\"slot\\\":\\\"shoes\\\",\\\"color_hex\\\":\\\"#8A5A3C\\\",\\\"own\\\":null,\\\"worn\\\":true},{\\\"name\\\":\\\"Structured tote bag\\\",\\\"details\\\":\\\"medium size, top handles, smooth leather\\\",\\\"slot\\\":\\\"bag\\\",\\\"color_hex\\\":\\\"#8A5A3C\\\",\\\"own\\\":null,\\\"worn\\\":true},{\\\"name\\\":\\\"Classic wristwatch\\\",\\\"details\\\":\\\"slim round case with thin strap, metal and leather\\\",\\\"slot\\\":\\\"watch\\\",\\\"color_hex\\\":\\\"#C9A45C\\\",\\\"own\\\":null,\\\"worn\\\":true},{\\\"name\\\":\\\"Scarf\\\",\\\"details\\\":\\\"folded loosely under the coat, soft merino wool\\\",\\\"slot\\\":\\\"scarf\\\",\\\"color_hex\\\":\\\"#F2EBDD\\\",\\\"own\\\":null,\\\"worn\\\":true}]}\"}],\"usage\":{\"input_tokens\":2321,\"output_tokens\":584},\"stop_reason\":\"end_turn\"}",
+  "секунд": 3.168
+ }
+}

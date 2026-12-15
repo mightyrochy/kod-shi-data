@@ -17,6 +17,7 @@
   "каблучка",
   "брошка",
   "волосся",
+  "рукавички",
   "інше"
  ],
  "місця_en": {
@@ -36,6 +37,7 @@
   "каблучка": "ring",
   "брошка": "brooch",
   "волосся": "hair accessory",
+  "рукавички": "gloves or mittens",
   "інше": "other accessory"
  },
  "групи": {
@@ -65,7 +67,8 @@
    "пояс",
    "сумка",
    "взуття",
-   "волосся"
+   "волосся",
+   "рукавички"
   ]
  },
  "шкали": {
@@ -172,7 +175,6 @@
   "surface_zone",
   "insulation",
   "print",
-  "trim",
   "jewellery_motif",
   "shop_measurements",
   "metal_tone",
@@ -225,6 +227,7 @@
     "каблучка",
     "брошка",
     "волосся",
+    "рукавички",
     "інше"
    ],
    "кратність": "одне",
@@ -264,6 +267,7 @@
     "каблучка",
     "брошка",
     "волосся",
+    "рукавички",
     "інше"
    ],
    "кратність": "одне",
@@ -303,6 +307,7 @@
     "каблучка",
     "брошка",
     "волосся",
+    "рукавички",
     "інше"
    ],
    "кратність": "кілька",
@@ -390,6 +395,7 @@
     "каблучка",
     "брошка",
     "волосся",
+    "рукавички",
     "інше"
    ],
    "кратність": "кілька",
@@ -623,6 +629,7 @@
     "каблучка",
     "брошка",
     "волосся",
+    "рукавички",
     "інше"
    ],
    "кратність": "одне",
@@ -653,6 +660,7 @@
     "каблучка",
     "брошка",
     "волосся",
+    "рукавички",
     "інше"
    ],
    "кратність": "одне",
@@ -682,6 +690,7 @@
     "каблучка",
     "брошка",
     "волосся",
+    "рукавички",
     "інше"
    ],
    "кратність": "одне",
@@ -711,6 +720,7 @@
     "каблучка",
     "брошка",
     "волосся",
+    "рукавички",
     "інше"
    ],
    "кратність": "одне",
@@ -741,6 +751,7 @@
     "каблучка",
     "брошка",
     "волосся",
+    "рукавички",
     "інше"
    ],
    "кратність": "одне",
@@ -771,6 +782,7 @@
     "каблучка",
     "брошка",
     "волосся",
+    "рукавички",
     "інше"
    ],
    "кратність": "одне",
@@ -869,6 +881,7 @@
     "каблучка",
     "брошка",
     "волосся",
+    "рукавички",
     "інше"
    ],
    "кратність": "одне",
@@ -899,6 +912,7 @@
     "каблучка",
     "брошка",
     "волосся",
+    "рукавички",
     "інше"
    ],
    "кратність": "кілька",
@@ -1016,6 +1030,7 @@
     "каблучка",
     "брошка",
     "волосся",
+    "рукавички",
     "інше"
    ],
    "кратність": "одне",
@@ -1038,6 +1053,7 @@
     "взуття",
     "головний_убір",
     "шарф",
+    "рукавички",
     "інше"
    ],
    "кратність": "одне",
@@ -1067,6 +1083,7 @@
     "взуття",
     "головний_убір",
     "шарф",
+    "рукавички",
     "інше"
    ],
    "кратність": "одне",
@@ -1132,6 +1149,7 @@
     "каблучка",
     "брошка",
     "волосся",
+    "рукавички",
     "інше"
    ],
    "кратність": "одне",
@@ -1157,6 +1175,7 @@
      "каблучка",
      "брошка",
      "волосся",
+     "рукавички",
      "інше"
     ]
    }
@@ -1179,6 +1198,7 @@
     "каблучка",
     "брошка",
     "волосся",
+    "рукавички",
     "інше"
    ],
    "кратність": "одне",
@@ -1533,9 +1553,19 @@
        "hair_comb": "гребінь"
       }
      },
+     "рукавички": {
+      "коди": [
+       "gloves"
+      ],
+      "межі": {
+       "gloves": "on the hands"
+      },
+      "назви": {
+       "gloves": "рукавички"
+      }
+     },
      "інше": {
       "коди": [
-       "gloves",
        "tights",
        "socks",
        "glasses",
@@ -1545,7 +1575,6 @@
        "pocket_square"
       ],
       "межі": {
-       "gloves": "on the hands",
        "tights": "from foot to waist",
        "socks": "from foot to calf or knee",
        "glasses": "on the face",
@@ -1555,7 +1584,6 @@
        "pocket_square": "a small folded cloth for the breast pocket of a jacket"
       },
       "назви": {
-       "gloves": "рукавички",
        "tights": "колготи",
        "socks": "шкарпетки",
        "glasses": "окуляри",
@@ -1677,6 +1705,7 @@
     "каблучка",
     "брошка",
     "волосся",
+    "рукавички",
     "інше"
    ],
    "кратність": "кілька",
@@ -1686,6 +1715,153 @@
    "означення": "Item shades from the core ISCC-NBS register with the share of each.",
    "значення": {
     "реєстр": "відтінки"
+   }
+  },
+  "colour_name": {
+   "де": [
+    "верх",
+    "низ",
+    "сукня",
+    "комплект",
+    "верхній_шар",
+    "взуття",
+    "сумка",
+    "головний_убір",
+    "шарф",
+    "пояс",
+    "сережки",
+    "кольє",
+    "браслет",
+    "каблучка",
+    "брошка",
+    "волосся",
+    "рукавички",
+    "інше"
+   ],
+   "кратність": "одне",
+   "джерела": [
+    "фото"
+   ],
+   "означення": "The everyday colour word the description itself uses for the main body of the item. It checks the main shade.",
+   "значення": {
+    "коди": [
+     "black",
+     "white",
+     "grey",
+     "graphite",
+     "beige",
+     "cream",
+     "milky",
+     "sand",
+     "taupe",
+     "camel",
+     "latte",
+     "cocoa",
+     "brown",
+     "chocolate",
+     "red",
+     "burgundy",
+     "cherry",
+     "raspberry",
+     "brick",
+     "terracotta",
+     "ginger",
+     "coral",
+     "orange",
+     "peach",
+     "yellow",
+     "lemon",
+     "mustard",
+     "golden",
+     "khaki",
+     "olive",
+     "sage",
+     "green",
+     "pine_green",
+     "mint",
+     "turquoise",
+     "petrol",
+     "light_blue",
+     "denim_blue",
+     "blue",
+     "navy",
+     "lilac",
+     "purple",
+     "plum",
+     "magenta",
+     "fuchsia",
+     "pink",
+     "rose",
+     "powder_pink",
+     "silvery",
+     "pearly",
+     "creamy",
+     "mocha",
+     "cappuccino",
+     "powder",
+     "soft_pink",
+     "emerald",
+     "electric_blue"
+    ],
+    "межі": {
+     "black": "black, jet, ink",
+     "white": "pure white, snow, optic white",
+     "grey": "grey of any depth: light grey, heather, charcoal, slate",
+     "graphite": "dark grey with a metallic or blue cast",
+     "beige": "beige, nude, oatmeal, greige",
+     "cream": "cream, ivory, ecru",
+     "milky": "milky or off-white",
+     "sand": "sand, stone, light khaki-beige",
+     "taupe": "taupe, mushroom, grey-brown",
+     "camel": "camel, tan, caramel",
+     "latte": "latte, light coffee",
+     "cocoa": "cocoa, medium cool brown",
+     "brown": "brown, cognac, walnut, coffee",
+     "chocolate": "chocolate, dark brown, espresso",
+     "red": "red, scarlet, crimson",
+     "burgundy": "burgundy, wine, bordeaux, maroon",
+     "cherry": "cherry, deep bright red",
+     "raspberry": "raspberry, pinkish red",
+     "brick": "brick, rust red",
+     "terracotta": "terracotta, clay, rust orange",
+     "ginger": "ginger, copper, rust",
+     "coral": "coral, salmon",
+     "orange": "orange, tangerine",
+     "peach": "peach, apricot",
+     "yellow": "yellow, sunflower",
+     "lemon": "lemon, pale bright yellow",
+     "mustard": "mustard, ochre",
+     "golden": "golden, gold-coloured fabric",
+     "khaki": "khaki, military green-brown",
+     "olive": "olive, moss",
+     "sage": "sage, grey-green, pistachio grey",
+     "green": "green, grass, bottle green",
+     "pine_green": "pine, forest, dark green",
+     "mint": "mint, pale green",
+     "turquoise": "turquoise, aqua, teal-blue",
+     "petrol": "petrol, teal, dark blue-green",
+     "light_blue": "light blue, sky, baby blue",
+     "denim_blue": "denim blue, indigo wash",
+     "blue": "blue, royal, cobalt",
+     "navy": "navy, dark blue, midnight",
+     "lilac": "lilac, lavender",
+     "purple": "purple, violet",
+     "plum": "plum, aubergine",
+     "magenta": "magenta",
+     "fuchsia": "fuchsia, hot pink",
+     "pink": "pink",
+     "rose": "rose, dusty pink",
+     "powder_pink": "powder pink, blush",
+     "silvery": "silver-coloured",
+     "pearly": "pearl, iridescent white",
+     "creamy": "creamy, buttery off-white",
+     "mocha": "mocha, milk chocolate",
+     "cappuccino": "cappuccino, light grey-brown",
+     "powder": "powder, pale blush beige",
+     "soft_pink": "soft pink, pastel pink",
+     "emerald": "emerald, jewel green",
+     "electric_blue": "electric blue, vivid cobalt"
+    }
    }
   },
   "metal_tone": {
@@ -1706,6 +1882,7 @@
     "каблучка",
     "брошка",
     "волосся",
+    "рукавички",
     "інше"
    ],
    "кратність": "одне",
@@ -1754,6 +1931,7 @@
     "каблучка",
     "брошка",
     "волосся",
+    "рукавички",
     "інше"
    ],
    "кратність": "одне",
@@ -1817,7 +1995,8 @@
     "пояс",
     "сумка",
     "взуття",
-    "волосся"
+    "волосся",
+    "рукавички"
    ],
    "кратність": "кілька",
    "джерела": [
@@ -1915,7 +2094,8 @@
     "пояс",
     "сумка",
     "взуття",
-    "волосся"
+    "волосся",
+    "рукавички"
    ],
    "кратність": "одне",
    "джерела": [
@@ -1958,7 +2138,8 @@
     "пояс",
     "сумка",
     "взуття",
-    "волосся"
+    "волосся",
+    "рукавички"
    ],
    "кратність": "одне",
    "джерела": [
@@ -2063,6 +2244,7 @@
     "каблучка",
     "брошка",
     "волосся",
+    "рукавички",
     "інше"
    ],
    "кратність": "одне",
@@ -2117,6 +2299,7 @@
     "каблучка",
     "брошка",
     "волосся",
+    "рукавички",
     "інше"
    ],
    "кратність": "одне",
@@ -2154,7 +2337,8 @@
     "пояс",
     "сумка",
     "взуття",
-    "волосся"
+    "волосся",
+    "рукавички"
    ],
    "кратність": "одне",
    "джерела": [
@@ -2188,7 +2372,8 @@
     "пояс",
     "сумка",
     "взуття",
-    "волосся"
+    "волосся",
+    "рукавички"
    ],
    "кратність": "одне",
    "джерела": [
@@ -2228,6 +2413,7 @@
     "каблучка",
     "брошка",
     "волосся",
+    "рукавички",
     "інше"
    ],
    "кратність": "одне",
@@ -2262,14 +2448,15 @@
     "пояс",
     "сумка",
     "взуття",
-    "волосся"
+    "волосся",
+    "рукавички"
    ],
    "кратність": "кілька",
    "джерела": [
     "фото",
     "крамниця"
    ],
-   "означення": "Pattern made with colour in the fabric itself (printed, woven, colour-knitted or dyed). Code openwork and lace under construction, and stripes on an added insert or waistband under trim. Use botanical for recognisable stylised leaf or branch shapes and abstract when the shapes cannot be recognised. Record motif, technique, scale, line direction (stripes and lines only), placement, contrast. Write none when the item is one solid colour or solid colour panels: that is a known absence of pattern, not an unknown.",
+   "означення": "Pattern made with colour in the fabric itself (printed, woven, colour-knitted or dyed). Code openwork and lace under construction, and stripes on an added insert or waistband under details. Use botanical for recognisable stylised leaf or branch shapes and abstract when the shapes cannot be recognised. Record motif, technique, scale, line direction (stripes and lines only), placement, contrast. Write none when the item is one solid colour or solid colour panels: that is a known absence of pattern, not an unknown. Studs, rivets, rhinestones, sequins, beads and quilting stitches are details, not print, even when they form dots or a grid.",
    "значення": {
     "частини": {
      "motif": {
@@ -2502,7 +2689,7 @@
    },
    "невідомо": "the photo is blurry or shows only a fragment"
   },
-  "trim": {
+  "details": {
    "де": [
     "верх",
     "низ",
@@ -2520,6 +2707,7 @@
     "каблучка",
     "брошка",
     "волосся",
+    "рукавички",
     "інше"
    ],
    "кратність": "кілька",
@@ -2527,12 +2715,59 @@
     "фото",
     "крамниця"
    ],
-   "означення": "Embellishment added to the fabric — what, where, how many, scale and motif (what embroidery, appliqué or rhinestone bow depicts) where they matter. Fastenings, pockets and collars are their own fields, not trim.",
+   "означення": "Construction details of the cut and embellishment added to the fabric — what, where, and for embellishment how many, scale and motif (what embroidery, appliqué or a rhinestone bow depicts) where they matter. For bags, record only a flap here; describe folds that shape a bag under its shape. Fastenings, pockets and collars are their own fields.",
    "значення": {
     "назва_замість_об'єкта": "what",
     "частини": {
      "what": {
       "коди": [
+       "pleats",
+       "gathers",
+       "draping",
+       "ruffles",
+       "tiers",
+       "slit",
+       "cutout",
+       "asymmetry",
+       "yoke",
+       "epaulettes",
+       "creases",
+       "peplum",
+       "corset",
+       "tucks",
+       "turn_ups",
+       "elastic",
+       "drawstring",
+       "tab",
+       "shoulder_pads",
+       "flap",
+       "bias",
+       "pockets",
+       "flare",
+       "cuffs",
+       "straps",
+       "seam",
+       "darts",
+       "tie",
+       "taper",
+       "collar",
+       "zip",
+       "raglan",
+       "ribbing",
+       "fringe",
+       "vent",
+       "button_placket",
+       "perforations",
+       "panels",
+       "belt_loops",
+       "openwork",
+       "pull_tab",
+       "baffles",
+       "waistband",
+       "cable",
+       "godet",
+       "binding",
+       "gussets",
        "embroidery",
        "lace",
        "applique",
@@ -2541,7 +2776,6 @@
        "rhinestones",
        "pearls",
        "studs",
-       "fringe",
        "tassels",
        "feathers",
        "fur_trim",
@@ -2555,7 +2789,6 @@
        "chain",
        "buttons",
        "buckle",
-       "zip",
        "rivets",
        "lettering",
        "eyelets",
@@ -2565,6 +2798,53 @@
        "hardware"
       ],
       "межі": {
+       "pleats": "pressed even pleats; vs gathers: even and pressed",
+       "gathers": "finely gathered fabric",
+       "draping": "loose diagonal folds fixed at one point",
+       "ruffles": "sewn-on wavy strips of fabric (ruffles, frills)",
+       "tiers": "horizontal sewn bands that widen downwards",
+       "slit": "a slit or vent at an edge",
+       "cutout": "an opening in the fabric other than the neckline",
+       "asymmetry": "left and right sides differ",
+       "yoke": "a separate panel at the shoulders or hips",
+       "epaulettes": "strips on the shoulders",
+       "creases": "pressed line down the front of trouser legs",
+       "peplum": "a short flared band below the waist",
+       "corset": "boning or lacing holds the torso",
+       "tucks": "visible stitched garment folds or raised darts; code quilting as quilted surface",
+       "turn_ups": "turned-up edge of a sleeve or leg",
+       "elastic": "elastic waistband or hem",
+       "drawstring": "cord in a channel",
+       "tab": "adjusting strap",
+       "shoulder_pads": "shaped raised shoulder",
+       "flap": "bag flap over the opening",
+       "bias": "fabric cut diagonally across the grain, the bias cut",
+       "pockets": "pockets present, type in pockets",
+       "flare": "a flared section",
+       "cuffs": "sleeve or leg cuffs",
+       "straps": "garment straps",
+       "seam": "a visible construction seam",
+       "darts": "stitched darts shaping the piece",
+       "tie": "a tie as part of the cut",
+       "taper": "a section narrowing towards the end",
+       "collar": "a collar, type in collar",
+       "zip": "a zip as a construction detail; visible zip trim",
+       "raglan": "raglan sleeve seam",
+       "ribbing": "a distinct section of rib knit",
+       "fringe": "fringe on the edge; a row of hanging threads or strips",
+       "vent": "a vent opening",
+       "button_placket": "placket with buttons",
+       "perforations": "rows of small punched holes",
+       "panels": "separately cut panels sewn together as a visible design",
+       "belt_loops": "loops for a belt at the waistband",
+       "openwork": "open pattern of holes in knit or fabric; vs cutout: a pattern, not single openings",
+       "pull_tab": "loop or tab to pull on a shoe or zip; vs tab: not an adjusting strap",
+       "baffles": "stitched compartments of a quilted padded garment",
+       "waistband": "a separate band at the waist",
+       "cable": "cable-knit plaits",
+       "godet": "triangular inserts that flare a hem",
+       "binding": "fabric strip folded over an edge",
+       "gussets": "inserted pieces that add room at a seam",
        "embroidery": "threads stitched into the fabric as a picture",
        "lace": "lace insert or trim on a non-lace fabric",
        "applique": "sewn-on shapes of another material",
@@ -2573,7 +2853,6 @@
        "rhinestones": "faceted shiny stones or crystals",
        "pearls": "pearly balls",
        "studs": "metal raised elements, spikes, eyelets",
-       "fringe": "a row of hanging threads or strips",
        "tassels": "tufts of thread, pompoms",
        "feathers": "feathers",
        "fur_trim": "a band of fur on an edge; vs fur material: only the edge",
@@ -2587,7 +2866,6 @@
        "chain": "decorative chain",
        "buttons": "decorative buttons that do not fasten",
        "buckle": "buckle used as trim",
-       "zip": "visible zip trim",
        "rivets": "metal rivets",
        "lettering": "decorative lettering",
        "eyelets": "reinforced decorative holes",
@@ -2601,7 +2879,14 @@
        "zipper": "zip",
        "rivet": "rivets",
        "appliqué": "applique",
-       "braided": "braiding"
+       "braided": "braiding",
+       "flared": "flare",
+       "tabs": "tab",
+       "tapered": "taper",
+       "ribs": "ribbing",
+       "cable_pattern": "cable",
+       "belt loops": "belt_loops",
+       "pull tab": "pull_tab"
       }
      },
      "where": {
@@ -2629,21 +2914,25 @@
        "hood",
        "hip",
        "thigh",
-       "edge",
+       "skirt",
        "vamp",
+       "edge",
+       "bodice",
        "ankle",
        "collar",
-       "straps",
-       "armhole",
        "chest",
-       "tongue",
-       "sole",
-       "footbed",
        "top",
        "instep",
-       "bodice",
-       "belt",
-       "crown"
+       "legs",
+       "straps",
+       "sole",
+       "knee",
+       "armhole",
+       "crown",
+       "brim",
+       "tongue",
+       "footbed",
+       "belt"
       ],
       "межі": {
        "neckline": "edge of the neck opening or collar",
@@ -2669,21 +2958,25 @@
        "hood": "on the hood",
        "hip": "at the hip",
        "thigh": "on the thigh",
-       "edge": "along the edge",
+       "skirt": "skirt section",
        "vamp": "front of shoe upper",
+       "edge": "along the edge",
+       "bodice": "bodice of a garment",
        "ankle": "around the ankle",
        "collar": "collar",
-       "straps": "on the straps",
-       "armhole": "at the armhole",
        "chest": "chest",
-       "tongue": "on the shoe tongue",
-       "sole": "on the sole",
-       "footbed": "on the footbed",
        "top": "at the top",
        "instep": "over the instep",
-       "bodice": "bodice of a garment",
-       "belt": "on the belt",
-       "crown": "on the crown"
+       "legs": "along the legs",
+       "straps": "on the straps",
+       "sole": "on the sole",
+       "knee": "at the knee",
+       "armhole": "at the armhole",
+       "crown": "on the crown",
+       "brim": "on the brim",
+       "tongue": "on the shoe tongue",
+       "footbed": "on the footbed",
+       "belt": "on the belt"
       },
       "синоніми": {
        "sides": "side",
@@ -2785,238 +3078,6 @@
    },
    "невідомо": "only part of the item is visible"
   },
-  "details": {
-   "де": [
-    "верх",
-    "низ",
-    "сукня",
-    "комплект",
-    "верхній_шар",
-    "взуття",
-    "сумка",
-    "головний_убір",
-    "шарф",
-    "пояс",
-    "сережки",
-    "кольє",
-    "браслет",
-    "каблучка",
-    "брошка",
-    "волосся",
-    "інше"
-   ],
-   "кратність": "кілька",
-   "джерела": [
-    "фото",
-    "крамниця"
-   ],
-   "означення": "Construction details of the cut — what and where. For bags, record only a flap here. Describe folds that shape a bag under its shape.",
-   "значення": {
-    "назва_замість_об'єкта": "what",
-    "частини": {
-     "what": {
-      "коди": [
-       "pleats",
-       "gathers",
-       "draping",
-       "ruffles",
-       "tiers",
-       "slit",
-       "cutout",
-       "asymmetry",
-       "yoke",
-       "epaulettes",
-       "creases",
-       "peplum",
-       "corset",
-       "tucks",
-       "turn_ups",
-       "elastic",
-       "drawstring",
-       "tab",
-       "shoulder_pads",
-       "flap",
-       "bias",
-       "pockets",
-       "flare",
-       "cuffs",
-       "straps",
-       "seam",
-       "darts",
-       "tie",
-       "taper",
-       "collar",
-       "zip",
-       "raglan",
-       "ribbing",
-       "fringe",
-       "vent",
-       "button_placket",
-       "perforations",
-       "panels",
-       "belt_loops",
-       "openwork",
-       "pull_tab",
-       "baffles",
-       "waistband",
-       "cable",
-       "godet",
-       "binding",
-       "gussets"
-      ],
-      "межі": {
-       "pleats": "pressed even pleats; vs gathers: even and pressed",
-       "gathers": "finely gathered fabric",
-       "draping": "loose diagonal folds fixed at one point",
-       "ruffles": "sewn-on wavy strips of fabric (ruffles, frills)",
-       "tiers": "horizontal sewn bands that widen downwards",
-       "slit": "a slit or vent at an edge",
-       "cutout": "an opening in the fabric other than the neckline",
-       "asymmetry": "left and right sides differ",
-       "yoke": "a separate panel at the shoulders or hips",
-       "epaulettes": "strips on the shoulders",
-       "creases": "pressed line down the front of trouser legs",
-       "peplum": "a short flared band below the waist",
-       "corset": "boning or lacing holds the torso",
-       "tucks": "visible stitched garment folds or raised darts; code quilting as quilted surface",
-       "turn_ups": "turned-up edge of a sleeve or leg",
-       "elastic": "elastic waistband or hem",
-       "drawstring": "cord in a channel",
-       "tab": "adjusting strap",
-       "shoulder_pads": "shaped raised shoulder",
-       "flap": "bag flap over the opening",
-       "bias": "fabric cut diagonally across the grain, the bias cut",
-       "pockets": "pockets present, type in pockets",
-       "flare": "a flared section",
-       "cuffs": "sleeve or leg cuffs",
-       "straps": "garment straps",
-       "seam": "a visible construction seam",
-       "darts": "stitched darts shaping the piece",
-       "tie": "a tie as part of the cut",
-       "taper": "a section narrowing towards the end",
-       "collar": "a collar, type in collar",
-       "zip": "a zip as a construction detail",
-       "raglan": "raglan sleeve seam",
-       "ribbing": "a distinct section of rib knit",
-       "fringe": "fringe on the edge",
-       "vent": "a vent opening",
-       "button_placket": "placket with buttons",
-       "perforations": "rows of small punched holes",
-       "panels": "separately cut panels sewn together as a visible design",
-       "belt_loops": "loops for a belt at the waistband",
-       "openwork": "open pattern of holes in knit or fabric; vs cutout: a pattern, not single openings",
-       "pull_tab": "loop or tab to pull on a shoe or zip; vs tab: not an adjusting strap",
-       "baffles": "stitched compartments of a quilted padded garment",
-       "waistband": "a separate band at the waist",
-       "cable": "cable-knit plaits",
-       "godet": "triangular inserts that flare a hem",
-       "binding": "fabric strip folded over an edge",
-       "gussets": "inserted pieces that add room at a seam"
-      },
-      "синоніми": {
-       "flared": "flare",
-       "tabs": "tab",
-       "tapered": "taper",
-       "ribs": "ribbing",
-       "cable_pattern": "cable",
-       "belt loops": "belt_loops",
-       "pull tab": "pull_tab"
-      }
-     },
-     "where": {
-      "коди": [
-       "neckline",
-       "shoulders",
-       "sleeves",
-       "cuffs",
-       "front",
-       "bust",
-       "back",
-       "waist",
-       "side",
-       "hem",
-       "all_over",
-       "pockets",
-       "toe",
-       "heel",
-       "shaft",
-       "handle",
-       "flap",
-       "band",
-       "ends",
-       "centre",
-       "hood",
-       "hip",
-       "thigh",
-       "skirt",
-       "vamp",
-       "edge",
-       "bodice",
-       "ankle",
-       "collar",
-       "chest",
-       "top",
-       "instep",
-       "legs",
-       "straps",
-       "sole",
-       "knee",
-       "armhole",
-       "crown",
-       "brim"
-      ],
-      "межі": {
-       "neckline": "edge of the neck opening or collar",
-       "shoulders": "from the neck to the shoulder seam",
-       "sleeves": "sleeve from shoulder to cuff, cuff excluded",
-       "cuffs": "bottom of the sleeve",
-       "front": "front of the torso below the bust",
-       "bust": "front at bust level",
-       "back": "back side",
-       "waist": "waistband or waist line of the item",
-       "side": "side seams and sides",
-       "hem": "bottom edge of the item",
-       "all_over": "evenly over the whole item; vs separate zones: no zone without it",
-       "pockets": "on pockets or flaps",
-       "toe": "front part of footwear",
-       "heel": "heel counter of footwear",
-       "shaft": "part of a boot above the ankle",
-       "handle": "bag handles or strap",
-       "flap": "bag flap",
-       "band": "band or ribbon of a hat",
-       "ends": "short ends of a scarf or belt",
-       "centre": "main element of jewellery",
-       "hood": "on the hood",
-       "hip": "at the hip",
-       "thigh": "on the thigh",
-       "skirt": "skirt section",
-       "vamp": "front of shoe upper",
-       "edge": "along the edge",
-       "bodice": "bodice of a garment",
-       "ankle": "around the ankle",
-       "collar": "collar",
-       "chest": "chest",
-       "top": "at the top",
-       "instep": "over the instep",
-       "legs": "along the legs",
-       "straps": "on the straps",
-       "sole": "on the sole",
-       "knee": "at the knee",
-       "armhole": "at the armhole",
-       "crown": "on the crown",
-       "brim": "on the brim"
-      },
-      "синоніми": {
-       "sides": "side",
-       "hips": "hip",
-       "armholes": "armhole",
-       "strap": "straps"
-      }
-     }
-    }
-   },
-   "невідомо": "only part of the item is visible"
-  },
   "front_closure": {
    "де": [
     "верх",
@@ -3066,6 +3127,7 @@
     "каблучка",
     "брошка",
     "волосся",
+    "рукавички",
     "інше"
    ],
    "кратність": "кілька",
@@ -3910,6 +3972,7 @@
     "каблучка",
     "брошка",
     "волосся",
+    "рукавички",
     "інше"
    ],
    "кратність": "одне",
@@ -3949,6 +4012,7 @@
     "каблучка",
     "брошка",
     "волосся",
+    "рукавички",
     "інше"
    ],
    "кратність": "кілька",
@@ -3994,6 +4058,7 @@
     "каблучка",
     "брошка",
     "волосся",
+    "рукавички",
     "інше"
    ],
    "кратність": "кілька",
@@ -4044,6 +4109,7 @@
     "каблучка",
     "брошка",
     "волосся",
+    "рукавички",
     "інше"
    ],
    "кратність": "кілька",
@@ -4093,6 +4159,7 @@
     "каблучка",
     "брошка",
     "волосся",
+    "рукавички",
     "інше"
    ],
    "кратність": "кілька",
@@ -4259,6 +4326,7 @@
     "каблучка",
     "брошка",
     "волосся",
+    "рукавички",
     "інше"
    ],
    "кратність": "кілька",
@@ -5239,6 +5307,7 @@
     "каблучка",
     "брошка",
     "волосся",
+    "рукавички",
     "інше"
    ],
    "кратність": "одне",
@@ -5291,6 +5360,7 @@
     "каблучка",
     "брошка",
     "волосся",
+    "рукавички",
     "інше"
    ],
    "кратність": "одне",
@@ -5333,6 +5403,7 @@
     "взуття",
     "головний_убір",
     "шарф",
+    "рукавички",
     "інше"
    ],
    "кратність": "одне",
@@ -5375,6 +5446,7 @@
     "каблучка",
     "брошка",
     "волосся",
+    "рукавички",
     "інше"
    ],
    "кратність": "одне",
@@ -5399,7 +5471,8 @@
     "пояс",
     "сумка",
     "взуття",
-    "волосся"
+    "волосся",
+    "рукавички"
    ],
    "кратність": "одне",
    "джерела": [

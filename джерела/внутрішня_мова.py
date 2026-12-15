@@ -2038,6 +2038,10 @@ def _опис_keep_by():
                                    "is a limit, not advice (values: scheme — scheme code, slot — slot code, "
                                    "role — the slot's role in the scheme, arc — the hue arc in degrees, hue — "
                                    "the item's hue, chroma — its chroma)",
+    "item_colour_outside_scheme": "the item's colour is outside the chosen scheme's colours: its colour family is not "
+                                  "one of the scheme's, and it is not a neutral (values: scheme — scheme code, "
+                                  "slot — slot code, families — the scheme's colour families, item_families — the "
+                                  "item's colour families)",
     "item_in_arc_or_neutral": "in this slot an item within the scheme's arc, or a neutral one (values: slot — "
                               "slot code)",
     "farthest_colour_near_face": "a colour near her face lies in the region opposite her pronounced palette axes",
@@ -3350,15 +3354,6 @@ def _опис_keep_by():
                       "layers on the torso, a half is one more light removable layer; fabrics — fabric codes "
                       "for this temperature; outer_at_formality — true when the outer layer is held to the "
                       "outfit's formality too)",
-    "scheme_colours_by_kind": "the colours of the palette scheme by kind of item (values: scheme; kinds — per "
-                              "kind: hex; area — its share of the outfit's area, %; echo — true when it only "
-                              "echoes one of the large items and is not required; hue — fixed: the same hue, a "
-                              "touch lighter or darker, not another colour, free: the hue is free, keep the "
-                              "lightness and the mutedness; shares_role_with — kinds with the same role: the "
-                              "same colour there is a deliberate echo, to set them apart keep the role and "
-                              "change the lightness)",
-    "scheme_no_kind_colours": "this scheme has no colours by kind of item: the palette has no selection for it "
-                              "yet (values: scheme)",
     "mourning_scheme_dark_only": "on a mourning occasion the scheme's colours come only in their dark and quiet "
                                  "version; nothing light, bright or festive",
     "mourning_accent_not_asked": "a colour accent is not asked for here: an outfit without it at a funeral is "
@@ -3846,6 +3841,8 @@ if _спільні:
                                "so their edges may coincide",
     "necklace_edge_on_neckline": "the lowest point of the necklace coincides with the neckline edge",
     "outfit_boot_shaft_at_widest_calf": "the visible top edge of the boot shaft sits at the widest part of the calf",
+    "palette_base_missing_on_big_items": "the base colour chosen for the outfit is certainly on none of its visible major "
+                                         "items",
     "lightest_item_on_goal_zone": "the visible item covering the zone she wants to draw attention away from is certainly "
                                   "lighter, by a step of lightness, than every other visible major item, so it pulls "
                                   "the eye there",
