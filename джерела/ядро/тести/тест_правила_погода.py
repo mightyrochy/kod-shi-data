@@ -310,60 +310,82 @@ class СезонВзуття(unittest.TestCase):
 
 
 class ДоказВорсу(unittest.TestCase):
-    def test_невідоме_не_домислюємо_а_захист_враховуємо(self):
+    def test_стара_колонка_не_засвідчує_ворсу_ані_матеріалу(self):
         from ядро import знання
-        from ядро.правила_речі.погода import волога
+        from ядро.правила_речі.основа import збіг
 
-        день = під_день.День(опади="rain")
-        for поля, тканина, ворс in (
-                ({}, "замша", True), ({}, "нубук", True), ({}, "замшева", False),
-                ({"surface": "smooth"}, "замша", False),
-                ({"material": "suede"}, None, True),
-                ({"surface": {"не_певний": ["short_pile", "smooth"]}}, None, False)):
-            with self.subTest(код=поля, тканина=тканина):
-                запис = _запис("р", "сукня", назва="замша", волокно=тканина,
-                                мітки_речі={"місце": "сукня", "код": поля})
-                річ = читати(запис)
-                self.assertEqual(знання.відоме_для_опису(річ).get("surface") == "short_pile", ворс)
-                self.assertEqual(волога(річ, день) is not None, ворс)
-        річ = читати(_запис("р", "взуття", мітки_речі={"місце": "взуття", "код": {
-            "surface": "short_pile", "water_resistance": "water_repellent"}}))
-        self.assertEqual(волога(річ, день), (під_день.ТАК, None))
+        пара = читати(_запис("р", "взуття", назва="замша", волокно="замша"))
+        for поле, значення in (("surface", "short_pile"), ("material", "suede"), ("material", "nubuck")):
+            with self.subTest(поле=поле, код=значення):
+                умова = {поле: (значення,)}
+                self.assertFalse(збіг(пара, умова))
+                self.assertFalse(вимоги._неможливий_збіг(пара, умова, НЕВІДОМО, ()))
+        день = під_день.День(опади="downpour", непогода="downpour")
+        self.assertNotIn("surface", знання.відоме_для_опису(пара))
+        self.assertEqual(під_день.судити(пара, день).свідчення["K-WEA-05"][:2],
+                         (під_день.МОВЧИТЬ, "wet_protection_unknown"))
 
-    def test_ворс_текстилю_не_доводить_замшу(self):
+    def test_поверхня_без_певного_матеріалу_не_дає_поради_чи_вето(self):
         from ядро import знання
-        from ядро.правила_речі.погода import волога
 
-        код = {"material": "textile", "fabric_type": "velvet", "surface": "short_pile"}
-        річ = читати(_запис("р", "сукня", мітки_речі={"місце": "сукня", "код": код}))
-        self.assertEqual(знання.відоме_для_опису(річ)["surface"], "short_pile")
-        self.assertIsNone(волога(річ, під_день.День(опади="snow", сіль=True)))
+        день = під_день.День(опади="downpour", непогода="downpour", сіль=True)
+        for місце in ("взуття", "сумка", "верхній_шар", "сукня"):
+            for код, ворс in (
+                    ({"surface": "short_pile"}, True),
+                    ({"surface": "short_pile", "material": "textile", "fabric_type": "velvet"}, True),
+                    ({"surface": "short_pile", "material": {"не_певний": ["suede", "faux_leather"]}}, True),
+                    ({"surface": {"не_певний": ["short_pile", "smooth"]}, "material": "leather"}, False)):
+                with self.subTest(місце=місце, код=код):
+                    запис = {"місце": місце, "код": код}
+                    річ = читати(_запис("р", місце, мітки_речі=запис))
+                    self.assertEqual(знання.відоме_для_опису(річ).get("surface") == "short_pile", ворс)
+                    вирок = під_день.судити(річ, день)
+                    self.assertNotEqual(вирок.вирок, під_день.НЕ)
+                    self.assertFalse({"pile_on_wet_road", "suede_under_salt_no_home_cleaning"}
+                                     & {причина for _, _, причина in вирок.осі})
 
-    def test_точно_названу_незахищену_пару_з_ворсом_судять_з_умовою(self):
+    def test_точно_названа_незахищена_замша_і_прохання_лише_про_вид(self):
         from ядро.правила_речі.погода import волога
 
         річ = читати(_запис("р", "взуття", мітки_речі={"місце": "взуття", "код": {
-            "surface": "short_pile", "water_resistance": "not_protected"}}))
-        прохання = {"source": "named_items", "name": "р", "item_id": "р", "her_wish": {}}
-        день = під_день.День(опади="downpour", непогода=True, бажання=(прохання,))
-        self.assertEqual(волога(річ, день), (під_день.ТАК, "pile_on_wet_road", {"precipitation": "downpour"}))
+            "kind": "boots", "material": "suede", "water_resistance": "not_protected"}}))
+        for прохання, вирок, причина in (
+                ({"name": "р", "item_id": "р", "her_wish": {}}, під_день.ТАК, "pile_on_wet_road"),
+                ({"her_wish": {"kind": ("boots",)}}, під_день.НЕ, "not_protected_from_wet"),
+                ({"her_wish": {"material": ("suede",)}}, під_день.НЕ, "not_protected_from_wet")):
+            with self.subTest(прохання=прохання):
+                день = під_день.День(опади="downpour", непогода="downpour",
+                                     бажання=({"source": "named_items", **прохання},))
+                self.assertEqual(волога(річ, день), (вирок, причина, {"precipitation": "downpour"}))
 
-    def test_та_сама_тканина_крамниці_для_погоди_прохання_й_відмови(self):
+    def test_мокрий_сніг_залежить_від_реагентів_і_засвідченого_захисту(self):
+        for сіль, захист, вирок in ((False, "unknown", під_день.ТАК), (True, "unknown", під_день.НЕ),
+                                     (True, "water_repellent", під_день.ТАК)):
+            with self.subTest(сіль=сіль, захист=захист):
+                день = Ситуація(1, {"смуга_погоди": Факт("frost", "форма"), "опади": Факт("sleet", "форма"),
+                                    "реагенти": Факт(сіль, "форма")})
+                запис = {"місце": "взуття", "код": {"material": "suede", "water_resistance": захист}}
+                річ = читати(_запис("р", "взуття", мітки_речі=запис))
+                в = під_день.судити(річ, під_день.день(день)).свідчення
+                self.assertEqual(в["K-WEA-05"][:2], (вирок, "pile_on_wet_road" if захист == "unknown" else None))
+                self.assertEqual("K-OUT-45" in в, сіль)
+
+    def test_матеріал_запису_для_погоди_прохання_й_відмови(self):
         from ядро.правила_речі.основа import збіг
         from ядро.правила_речі.погода import волога
         from ядро.вимоги import _неможливий_збіг
 
-        for тканина, матеріал, інший in (("замша", "suede", "nubuck"), ("нубук", "nubuck", "suede")):
-            річ = читати(_запис("п", "взуття", волокно=тканина,
-                                мітки_речі={"місце": "взуття", "код": {"kind": "boots"}}))
+        for матеріал, інший in (("suede", "nubuck"), ("nubuck", "suede")):
+            код = {"kind": "boots", "material": матеріал}
+            річ = читати(_запис("п", "взуття", мітки_речі={"місце": "взуття", "код": код}))
             for бажання, збігається, залишити in (
                     ({"material": (матеріал,)}, True, True),
                     ({"surface": ("short_pile",)}, True, True),
                     ({"kind": ("boots",)}, True, False),
                     ({"material": (інший,)}, False, False),
                     ({"material": (матеріал,), "kind": ("pumps",)}, False, False)):
-                with self.subTest(тканина=тканина, бажання=бажання):
-                    день = під_день.День(опади="downpour", непогода=True,
+                with self.subTest(матеріал=матеріал, бажання=бажання):
+                    день = під_день.День(опади="downpour", непогода="downpour",
                                          бажання=({"source": "wishes", "her_wish": бажання},))
                     self.assertEqual(збіг(річ, бажання), збігається)
                     self.assertEqual(_неможливий_збіг(річ, бажання, НЕВІДОМО, ()), not збігається)
@@ -371,7 +393,7 @@ class ДоказВорсу(unittest.TestCase):
                                                          "pile_on_wet_road", {"precipitation": "downpour"}))
 
     def test_прохання_тримає_в_пулі_саме_цю_тканину_з_порадою_суду(self):
-        пара = _запис("п", "взуття", волокно="замша", мітки_речі={"місце": "взуття", "код": {"kind": "boots"}})
+        пара = _запис("п", "взуття", мітки_речі={"місце": "взуття", "код": {"kind": "boots", "material": "suede"}})
         for матеріал, допуск in (("suede", True), ("nubuck", False)):
             день = Ситуація(1, {"опади": Факт("downpour", "форма"),
                                 "бажання": Факт(({"material": (матеріал,)},), "її_слова", матеріал)})

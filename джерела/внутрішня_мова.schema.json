@@ -9014,11 +9014,11 @@
          },
          {
           "const": "suede_under_salt_no_home_cleaning",
-          "description": "if road salt reaches suede, which a snowy frost may bring, it is not cleaned at home"
+          "description": "salt in slush can stain suede or nubuck"
          },
          {
           "const": "professional_cleaning_or_suede_spray",
-          "description": "professional cleaning rather than at home; a protective spray in thin coats after each wetting is only a hint"
+          "description": "follow the maker's care instructions or consult a professional cleaner"
          },
          {
           "const": "scheme_promised_accent_all_neutral",
@@ -9042,7 +9042,7 @@
          },
          {
           "const": "scheme_families_missing_on_big_items",
-          "description": "the scheme promises its colour families on the large items, and the outfit's large items do not carry all of them; an accessory may echo a family but not be its only carrier (values: scheme — scheme code, families — how many families the scheme has, present — how many are confirmed on visible large items, missing — only families certainly absent on those items; accessories_only — families that are on accessories only)"
+          "description": "a required family is missing from the visible outfit. In a triad, each family needs a large item. In a complementary pair, one family may be a small accent or muted. Check missing for the absent families and accessories_only for those seen only on accessories."
          },
          {
           "const": "scheme_family_fix",
@@ -9986,7 +9986,7 @@
          },
          {
           "const": "scheme_large_items_carry",
-          "description": "each colour family of the scheme sits on ITS OWN large item (top, bottom or dress, a second layer, the outer layer), in roughly equal areas; bag, shoes and jewellery may repeat one of them but do not carry the scheme by themselves: an outfit with colour only on accessories does not keep this scheme; with the metal — no more than three colour families; when choice is her, the scheme is her own explicit choice and an outfit whose large items miss a family the pool holds is a gate, not a remark (values: scheme; families — colour codes, or the shop's word when the colour has no code; choice — her when she picked the scheme herself)"
+          "description": "in a triad, each family needs its own large item. In a complementary pair, one family may be a small accent or muted. Choice her means she chose the scheme."
          },
          {
           "const": "scheme_needs_colour",
@@ -10295,10 +10295,6 @@
          {
           "const": "face_colour_in_windows",
           "description": "the colour near the face lies in her palette windows (K-PAL-09, K-PAL-14)"
-         },
-         {
-          "const": "face_colour_in_scheme",
-          "description": "the colour near the face belongs to the chosen palette for the day (K-PAL-09)"
          },
          {
           "const": "colours_in_her_pairings",

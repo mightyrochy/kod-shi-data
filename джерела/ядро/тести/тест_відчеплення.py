@@ -7,7 +7,8 @@ from unittest import TestCase
 from ядро import картка, запит, розбір, суд
 from ядро.поняття import Збій
 from ядро.тести.тест_величина_палітра import _склад
-from ядро.тести.тест_палітра_рисунка import _БАРВА
+
+_БАРВА = "item_colour_outside_scheme"
 
 
 def _старий_суд(кадр):
