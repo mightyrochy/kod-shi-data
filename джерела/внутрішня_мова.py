@@ -3854,6 +3854,10 @@ if _спільні:
     "necklace_edge_uncertain": "the possible lowest points of the necklace and depths of the neckline overlap, "
                                "so their edges may coincide",
     "necklace_edge_on_neckline": "the lowest point of the necklace coincides with the neckline edge",
+    "outfit_gap_between_hem_and_shoes": "a visible interval separates the lower hem from the footwear edge, without implying bare skin",
+    "outfit_hem_reaches_shoes": "the lower hem meets or covers the footwear edge",
+    "outfit_footwear_lighter_than_bottom": "the footwear may look too delicate for the weight and texture of the lower garment",
+    "outfit_footwear_heavier_than_bottom": "the footwear may outweigh the light fabric of the lower garment",
     "outfit_boot_shaft_at_widest_calf": "the visible top edge of the boot shaft sits at the widest part of the calf",
     "palette_base_missing_on_big_items": "the base colour chosen for the outfit is certainly on none of its visible major "
                                          "items",
