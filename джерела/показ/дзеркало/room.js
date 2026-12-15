@@ -276,7 +276,7 @@
     const note={хто:'людина',текст:text,тема:'сценарій',локальна:globalThis.crypto?.randomUUID?.()||Date.now().toString(36)};
     if(photos.length)note.фото=photos;
     if(ЧАТ_ГОЛОСОМ_П)note.голосом=true;
-    following=true;ЧАТ_П.push(note);ЧАТ_ГОЛОСОМ_П=false;ФОТО_ВКЛАДЕНІ_П=[];input.value='';
+    following=true;ЧАТ_П.push(note);новийВвідРозмовиП();
     позначитиЗміну();показатиРозмову();зберегтиЧернетку();close();say('Збережено в нагоді.');schedule();
   }
   function modelReady(){return !localNotes()&&!!МІСТ_П.токен;}
