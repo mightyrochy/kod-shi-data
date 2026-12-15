@@ -1284,7 +1284,10 @@ def поля_правил(місце):
 def поля_без_входу(запис_речі, місце):
     """Поля правил (`поля_правил`), яких запис речі не дав: значення нема чи воно «невідомо»."""
     код = (запис_речі or {}).get("код") or {}
-    return tuple(п for п in поля_правил(місце) if _порожнє(код.get(п)))
+    missing = tuple(п for п in поля_правил(місце) if _порожнє(код.get(п)))
+    if "colour" in missing and "colour_name" not in missing and _порожнє(код.get("colour_name")):
+        return (*missing, "colour_name")
+    return missing
 
 
 def _порожнє(в):
@@ -1299,7 +1302,9 @@ def дописати(запис_речі, дочитане, поля):
     for поле in поля:
         в = ((дочитане or {}).get("код") or {}).get(поле)
         if _порожнє(код.get(поле)) and not _порожнє(в):
-            код[поле] = в
+            код[поле] = _retry_palette(запис_речі, в) if поле == "colour" else в
+    if "colour" in поля or "colour_name" in поля:
+        _validate_colour(запис_речі)
     return запис_речі
 
 
@@ -1363,7 +1368,8 @@ def підказка_фактів(опис, місце_речі=None, *, кар�
     if поля:
         текст.append('Answer only these fields, each with a value, "none" or "unknown": ' + ", ".join(поля) + '.')
         if "colour" in поля:
-            текст.append('For colour, list shades of the colour the description itself names for the main body.')
+            текст.append('For colour, check the main body against its colour word in the description. '
+                         'Keep the full palette, including other colours of the pattern and details.')
         текст.append('Vocabulary: ' + _словник_полів(місце, картка, tuple(поля)))
     else:
         текст.append('Vocabulary: ' + _словник_фактів(місце, картка))
@@ -1479,12 +1485,39 @@ def з_опису(опис, відповідь, місце_речі=None, *, к�
     запис["місце"] = місце_речі
     запис["джерело_місця"] = "код" if місце_речі == місце_коду else "каталог"
     код.update(вивести(код, місце_речі))
-    if колір_суперечить_слову(код):
-        # Головний відтінок іншої родини, ніж колір, яким опис зве основу речі (давній прохід: опис «light grey», код
-        # сірувато-коричневий): колір невідомий, і дочитування (`поля_без_входу`) читає його ще раз.
-        запис.setdefault("слова", {}).setdefault("code", {})["colour"] = код["colour"]
-        код["colour"] = НЕВІДОМО
+    _validate_colour(запис)
     return запис
+
+
+def _retry_palette(record, candidate):
+    """When only the body shade was corrected, keep the original shares and secondary shades."""
+    if not isinstance(candidate, list) or len(candidate) != 1:
+        return candidate
+    raw = record.get("слова", {})
+    original = raw.get("code", {}).get("colour")
+    if not isinstance(original, list) or len(original) < 2:
+        return candidate
+    previous, error = поле_запису("colour", original, record.get("місце"), повний=True)
+    if error or not isinstance(previous, list) or not колір_суперечить_слову(
+            {"colour": previous, "colour_name": record["код"].get("colour_name")}):
+        return candidate
+    shade = candidate[0]["shade"]
+    if any(entry.get("shade") == shade for entry in previous[1:]):
+        # A secondary shade may be the body. Do not erase another colour or assign it to a different area.
+        raw.setdefault("retry", {})["colour"] = candidate
+        return НЕВІДОМО
+    return [dict(previous[0], shade=shade), *previous[1:]]
+
+
+def _validate_colour(record):
+    """Check the combined evidence, including a colour word supplied only by the first response."""
+    code = record["код"]
+    if колір_суперечить_слову(code):
+        raw = record.setdefault("слова", {}).setdefault("code", {})
+        raw.setdefault("colour", code["colour"])
+        if raw["colour"] != code["colour"]:
+            record["слова"].setdefault("retry", {})["colour"] = code["colour"]
+        code["colour"] = НЕВІДОМО
 
 
 @lru_cache(maxsize=1)
@@ -1494,7 +1527,7 @@ def _сім_ї_слів():
 
 
 def колір_суперечить_слову(код):
-    """Чи головний відтінок запису (найбільша частка, рівні — перший) з іншої родини реєстру, ніж буває колір, яким опис
+    """Чи відтінок основи (перший за умовою запису) з іншої родини реєстру, ніж буває колір, яким опис
     зве основу речі (`colour_name`, `дані/слова_кольору.json`). Слова чи відтінка нема — не суперечить."""
     from .відтінки import групи
 
@@ -1502,6 +1535,6 @@ def колір_суперечить_слову(код):
     сім_ї = _сім_ї_слів().get(слово) if isinstance(слово, str) else None
     if not сім_ї or not isinstance(колір, list) or not колір or not all(isinstance(ч, dict) for ч in колір):
         return False
-    головний = max(колір, key=lambda ч: ч.get("share") if isinstance(ч.get("share"), (int, float)) else 0).get("shade")
+    головний = колір[0].get("shade")
     родина = next((р for р, коди in групи().items() if головний in коди), None)
     return родина is not None and родина not in сім_ї
