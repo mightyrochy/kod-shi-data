@@ -158,6 +158,8 @@ def _склад(номери, пул, поле, дозволені, *, черн�
             raise Хибне(поле, f"missing required kind {вид}", для_повтору=для_повтору)
         if причина == "wish":
             raise Хибне(поле, f"required kind {вид} is not the one she asked for in her_wishes")
+        if пул.за_смугами:
+            raise Хибне(поле, f"selected items cannot meet required kind {вид} in any of the possible weather bands")
         raise Хибне(поле, f"required kind {вид} is not suitable for weather {пул.смуга_погоди}")
     _основа_складу(зайнято, поле)
     return tuple(склад)
