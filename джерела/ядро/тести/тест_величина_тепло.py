@@ -231,5 +231,69 @@ class ТеплоОбразу(unittest.TestCase):
                          "образ тепліший, ніж зазвичай вдягають у таку погоду")
 
 
+class СвідченняШарів(unittest.TestCase):
+    @staticmethod
+    def верх(ід, **ознаки):
+        return _одяг(ід, "верхній_шар", kind="coat", warmth="warm", **ознаки)
+
+    def test_довжина_й_будова_в_ремонті_не_диктують_наступну_річ(self):
+        до = self.верх("а", length="mid_thigh", sleeve_length="wrist", insulation={"degree": "warm"})
+        інша = self.верх("б", length="knee", sleeve_length="elbow")
+        без = self.верх("в", length="knee", sleeve_length="elbow", insulation="none")
+        а, б, в = (величина.тепло([р], _погода("deep_frost")) for р in (до, інша, без))
+        self.assertEqual(а.образ, б.образ)
+        self.assertTrue(величина.зберігає(а, б, до.ід, інша.ід))
+        self.assertEqual(величина.зміна_захисту(а, б), {"hem": ["mid_thigh", "knee"], "sleeve": ["wrist", "elbow"],
+                                                     "insulation": [[["warm"]], [None]]})
+        self.assertEqual(величина.зміна_захисту(б, в), {"insulation": [[None], [["none"]]]})
+        for день in (_погода("cold"), _погода(пора=frozenset({"frost", "deep_frost"}))):
+            self.assertEqual(величина.зміна_захисту(*(величина.тепло([р], день) for р in (до, інша))), {})
+
+    def test_фактичне_носіння_і_відсутність_носіння_дають_різні_висновки(self):
+        а = self.верх("а", front_closure="single_breasted")
+        б = self.верх("б", front_closure="open")
+        день = _погода("frost")
+        закрито = величина.тепло([а], день, вдягнено={"а": {"unbuttoned": "no"}})
+        відкрито = величина.тепло([а], день, вдягнено={"а": {"unbuttoned": "yes"}})
+        self.assertFalse(величина.зберігає(закрито, відкрито, None, None))
+        self.assertTrue(величина.зберігає(закрито, величина.тепло([а], день), None, None))
+        self.assertNotIn("outer_state", величина.причини([б], день)[0][-1][1])
+        з_другим = величина.тепло([а, б], день, вдягнено={"а": {"unbuttoned": "no"}})
+        self.assertTrue(величина.зберігає(закрито, з_другим, None, None))
+
+    def test_захист_частини_комплекту_має_адресу_комплекту(self):
+        р = _одяг("к", "комплект", parts=[{"slot": "верхній_шар", "kind": "coat", "length": "ankle",
+                                            "warmth": "warm", "sleeve_length": "wrist"}])
+        виміри = величини.виміри([р], _погода("frost"), вдягнено={"к": {"unbuttoned": "yes"}})
+        п = виміри[величина].покриття
+        self.assertEqual(п.розстібнуті, ("к",))
+        self.assertIsNotNone(п.поділ)
+
+    def test_мовчазний_шар_не_ховає_зміну_певної_нижньої_межі_цілого(self):
+        день = _погода("frost")
+        верх = self.верх("а", length="knee")
+        речі = [_одяг("ш", "інше", kind="scarf"), верх]
+        до = величина.тепло([*речі, _кардиган("к"), _кардиган("л")], день)
+        після = величина.тепло(речі, день)
+        self.assertEqual(до.образ[1], inf)
+        self.assertEqual(після.образ[1], inf)
+        self.assertGreaterEqual(до.образ[0], до.звичне[0])
+        self.assertLess(після.образ[0], після.звичне[0])
+        self.assertFalse(величина.зберігає(до, після, None, None))
+        self.assertTrue(величина.зберігає(після, до, None, None))
+        # Зміна способу утеплення без утрати доведеного висновку про ціле не дає окремого вето.
+        заміна = величина.тепло([речі[0], _пальто("б", "medium–warm")], день)
+        self.assertTrue(величина.зберігає(після, заміна, "а", "б"))
+
+    def test_поглиблення_тієї_самої_нестачі(self):
+        день = _погода("frost")
+        легше = величина.тепло([_сукня()], день)
+        тепліше = величина.тепло([_сукня(), _кардиган()], день)
+        self.assertEqual(легше.бік, "lighter")
+        self.assertEqual(тепліше.бік, "lighter")
+        self.assertFalse(величина.зберігає(тепліше, легше, None, None))
+        self.assertTrue(величина.зберігає(легше, тепліше, None, None))
+
+
 if __name__ == "__main__":
     unittest.main()
