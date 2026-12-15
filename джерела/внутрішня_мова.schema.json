@@ -5787,7 +5787,7 @@
       },
       {
        "const": "palette_default_scheme",
-       "description": "рядок на екрані «Палітра» про схему й основу, які вона лишила стилістці, поки стилістка їх не обрала або не змогла обрати: за чим тоді збирається образ і скільки схем радить стилістка"
+       "description": "рядок на екрані «Палітра» про те, що обрано й що лишилося без вибору. Згадай лише названі частини та їхніх авторів із заяв"
       },
       {
        "const": "palette_stylist_choice",
@@ -6778,7 +6778,7 @@
          },
          {
           "const": "stylist_chose_base",
-          "description": "the stylist chose the base, the outfit's main colour (values: base — the colour's name; shade — light, dark, absent means medium)"
+          "description": "the stylist chose the base, the outfit's main colour (values: base — the colour's name; shade — light or dark if known)"
          },
          {
           "const": "stylist_chose_saturation",
@@ -8746,7 +8746,7 @@
          },
          {
           "const": "outer_length_state_chosen_for_warmth",
-          "description": "the outer layer’s length and how it is worn are chosen for warmth (values: weather_band — the weather band code)"
+          "description": "in frost give warmth priority over proportion when choosing outerwear length and closure. Check repair outer_changes by option before changing a layer for appearance. Each pair shows before and after: longest confirmed hem or sleeve, front state, or possible insulation degrees per layer. Null means unknown. These facts alone do not measure warmth"
          },
          {
           "const": "fill_power_without_fill_weight",
@@ -10221,6 +10221,10 @@
           "description": "the colour near the face lies in her palette windows (K-PAL-09, K-PAL-14)"
          },
          {
+          "const": "face_colour_in_scheme",
+          "description": "the colour near the face belongs to the chosen palette for the day (K-PAL-09)"
+         },
+         {
           "const": "colours_in_her_pairings",
           "description": "the colours of the outfit follow the logic of her pairings (K-PAL-15)"
          },
@@ -10506,7 +10510,7 @@
          },
          {
           "const": "legs_without_own_layer",
-          "description": "between the lowest hem and the top of the shoes the legs are certainly bare, with no tights or full-length trousers, on a day that needs an outer layer outdoors; the coat does not give the legs their own warm layer"
+          "description": "the legs lack their own layer between the lower garment and the shoes on a day that needs outerwear. A closed outer layer may cover the gap"
          },
          {
           "const": "hem_position_unknown",

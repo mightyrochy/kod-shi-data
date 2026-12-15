@@ -31,6 +31,7 @@ import json as _json
 import re as _re
 
 import внутрішня_мова as _ВМ
+from внутрішня_мова import МЕТАЛ, ТЕМПЕРАТУРА
 import brief as _БР  # щаблі ошатності кодами для стилістки (НГ-3)
 import збирач_промптів as _ЗП  # пул складання таблицею (`таблиця`)
 import паспорт_основи as _ПО
@@ -64,8 +65,6 @@ _ДЕТАЛІ = {"з капюшоном": "hood", "з поясом": "belt", "о
            "корсетний": "corset", "на резинці": "elastic_waist", "сорочковий": "shirt_style",
            "з басками": "peplum", "з драпіруванням": "draped", "з запахом": "wrap"}  # пакет_моделі._деталі_речі
 КОНТРАСТ = {"низький": "low", "середній": "medium", "високий": "high"}              # протокол.ЛЮДИНА
-ТЕМПЕРАТУРА = {"тепла": "warm", "холодна": "cool", "нейтральна": "neutral", "оливкова": "olive",
-                "не_стверджується": "not_asserted"}                                # протокол.ТЕМПЕРАТУРА_КЛАСИ
 ДЖЕРЕЛО_ТЕМПЕРАТУРИ = {"фото": "photo", "самозвіт": "self_report", "утримано": "withheld"}
 СХЕМА = {"нейтрали+акцент": "neutrals_plus_accent", "тональна": "tonal", "аналогова": "analogous",
           "приглушена_комплементарна": "muted_complementary", "тріада": "triad",
@@ -93,8 +92,6 @@ _ПРИЙОМ = {"перегук_рис": "echo_features", "тон_у_тон": "
     "dramatize_soft": "make a soft palette dramatic by lightness contrast, texture and shine, not by chroma",
     "grey_hair": "re-measure: contrast, depth and chroma soften; grey becomes a neutral; the eyes are the main accent",
 }
-МЕТАЛ = {"золото": "gold", "срібло": "silver", "і золото, і срібло": "gold_and_silver",
-          "обидва": "gold_and_silver"}
 # Хто обрав основу образу (`пакет_моделі`: «основа.джерело»). Різниця «вона обрала сама» /
 # «стилістка обрала» / «код запропонував, вона не міняла» для моделі значуща — явний вибір жінки
 # сильніший за гейт коду, — але їхати вона мусить кодом, а не реченням (п.12).

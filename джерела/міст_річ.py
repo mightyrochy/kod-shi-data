@@ -56,7 +56,7 @@ def річ_з_фото(вхід):
             опис = d.get("опис_речі")
             if not isinstance(опис, str) or not опис.strip():
                 return _json.dumps({"помилка": "нема опису речі"})
-            from ядро.item_record import SLOT_CODES, encode, internal_slot, photo_kind_if_missing
+            from ядро.item_record import SLOT_CODES, encode, internal_slot
             місце = internal_slot(d.get("місце_речі"))
             if not isinstance(місце, str) or місце not in запис.МІСЦЯ:
                 місце = None
@@ -65,16 +65,9 @@ def річ_з_фото(вхід):
                                     "slot": SLOT_CODES.get(місце, "unknown")}, ensure_ascii=False)
             # ДОЧИТУВАННЯ: поля, які читають правила про річ цього місця, а відповідь їх не дала, модель дочитує з того
             # самого опису одним викликом (`дочитати`); показ шле його відповідь як `відповідь_дочитування`.
-            р = запис.з_опису(опис, d["відповідь_моделі"], місце)
-            поля = запис.поля_без_входу(р, р.get("місце"))
-            if поля and "відповідь_дочитування" in d:
-                р = запис.дописати(р, запис.з_опису(опис, d["відповідь_дочитування"], місце), поля)
-                поля = ()
-            photo_kind = d.get("photo_kind")
-            if isinstance(photo_kind, str) and any(
-                    field != "slot" and value != запис.НЕВІДОМО for field, value in р["код"].items()):
-                р["код"] = photo_kind_if_missing(р["код"], місце, photo_kind)
-                р.setdefault("слова", {})["photo_kind"] = photo_kind
+            р, поля = запис.record_description(
+                опис, d["відповідь_моделі"], місце, photo_kind=d.get("photo_kind"),
+                retry=(d["відповідь_дочитування"] or "") if "відповідь_дочитування" in d else None)
             record = encode(р)
             if місце is not None:
                 record["slot_source"] = "photo"
