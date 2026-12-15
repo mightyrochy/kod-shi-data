@@ -27,6 +27,10 @@ class ВидДоповнення(unittest.TestCase):
         коди = [*види_доповнень.КОДИ, "other"]
         self.assertEqual(поля["kind"]["enum"], коди)
         self.assertEqual(тіло["addition_kinds"], коди)
+        for код in ("chain", "beads"):
+            self.assertNotIn(код, коди)
+            self.assertIn(f"necklace.{код}", коди)
+            self.assertIn(f"bracelet.{код}", коди)
         self.assertNotIn("enum", поля["name"])
         обіцянка = тіло["answer_schema"]["properties"]["outfits"]["items"]["properties"]["additions"]
         self.assertEqual(обіцянка["items"]["properties"]["must_match"], поля["must_match"])
