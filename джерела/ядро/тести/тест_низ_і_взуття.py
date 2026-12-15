@@ -76,6 +76,36 @@ class НизІВзуття(unittest.TestCase):
         self.assertNotEqual(self._стан_пропорції(закрито), "суджено")
         self.assertEqual(self._заяви_маси(закрито), [])
 
+    def test_верхній_шар_вище_обох_країв_не_ховає_стик_без_даних_носіння(self):
+        основа = {"низ": _сукня(**_ТВІД), "взуття": _човники()}
+        for застібка in ("single_breasted", "open", "невідомо"):
+            with self.subTest(застібка=застібка):
+                шар = _запис("шар", "верхній_шар", kind="coat", length="hip", front_closure=застібка)
+                вирок = self._суд({**основа, "шар": шар})
+                self.assertEqual(self._стан_пропорції(вирок), "суджено")
+                self.assertEqual([(з.код, з.речі) for з in вирок.заяви if з.правило == _ПРОПОРЦІЯ],
+                                 [("outfit_gap_between_hem_and_shoes", ("низ", "взуття"))])
+                self.assertEqual(self._заяви_маси(вирок), [(_ЛЕГШЕ, ("низ", "взуття"))])
+
+    def test_явна_невидимість_важливіша_за_короткий_верхній_шар(self):
+        шар = _запис("шар", "верхній_шар", kind="coat", length="hip", front_closure="single_breasted")
+        речі = {"низ": _сукня(**_ТВІД), "взуття": _човники(), "шар": шар}
+        for носіння in ({"item": "низ", "hem_visible": "no"},
+                        {"item": "взуття", "visible_under_coat": "no"}):
+            with self.subTest(носіння=носіння):
+                вирок = self._суд(речі, (носіння,))
+                self.assertNotEqual(self._стан_пропорції(вирок), "суджено")
+                self.assertFalse(any(з.правило == _ПРОПОРЦІЯ for з in вирок.заяви))
+                self.assertEqual(self._заяви_маси(вирок), [])
+
+    def test_непевне_перекриття_верхнім_шаром_лишає_стик_невідомим(self):
+        шар = _запис("шар", "верхній_шар", kind="coat", length={"не_певний": ["hip", "floor"]},
+                     front_closure="single_breasted")
+        вирок = self._суд({"низ": _сукня(**_ТВІД), "взуття": _човники(), "шар": шар})
+        self.assertEqual(self._стан_пропорції(вирок), "немає_входу")
+        self.assertFalse(any(з.правило == _ПРОПОРЦІЯ for з in вирок.заяви))
+        self.assertEqual(self._заяви_маси(вирок), [])
+
     def test_один_низ_комплекту_має_адресу_комплекту(self):
         комплект = _запис("комплект", "комплект", kind="set", parts=[
             {"slot": "верх", "kind": "blouse"},
