@@ -1977,7 +1977,8 @@ function ходомРозмовиЯдра(розмова, схема){
   const відповідь = {reply: 'Записала.', need: 'none', facts: факти};
   if (схема?.required?.includes('app_action')) відповідь.app_action = {intent: 'not_requested'};
   if (слова === ПИТАННЯ_ОЦІНКИ_З_ЧАТУ)
-    return JSON.stringify({...відповідь, reply: 'Зараз подивлюся.', need: 'look', question: слова});
+    return JSON.stringify({...відповідь, reply: 'Зараз подивлюся.', need: 'look', question: слова,
+      ...(схема?.properties?.advice ? {advice: {subject: 'whole_outfit', use_day: true}} : {})});
   const робота = /робочий день/iu.exec(слова)?.[0];
   const офіс = /офіс\p{L}*/iu.exec(слова)?.[0];
   const ошатність = /business casual/iu.exec(слова)?.[0];
