@@ -86,6 +86,7 @@ class День:
     звірка: object = field(default=None, compare=False, repr=False)
     # Доповнення та речі поза пулом судимо на цьому дні один раз.
     свідчення: dict = field(default_factory=dict, compare=False, repr=False)
+    окрема_річ: bool = False  # Під час покупки відомий край виробу, але ще немає способу носіння.
 
     @cached_property
     def вхід_схеми(self):
@@ -501,7 +502,13 @@ def _показ(річ, _д):
     if isinstance(річ.ціна, (int, float)) and not isinstance(річ.ціна, bool) and річ.ціна <= 0:
         return НЕ, "no_price"
     if річ.слот not in СЛОТИ:
-        return НЕ, "unsupported_kind"
+        from .види_доповнень import види_речі
+
+        # Для доповнення без місця складання має бути визначено вид запису.
+        if len(види_речі(річ)) != 1:
+            return НЕ, "unsupported_kind"
+        if річ.url == НЕВІДОМО:
+            return НЕ, "missing_url"
     return ТАК, None
 
 
