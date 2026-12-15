@@ -26,7 +26,7 @@ import statements as _ЗАЯВИ
 import її_входи as _ЇВ
 import словник_кольору as _СК
 import re
-from реєстр_правил import INTENT as _НАМІРИ
+from ядро.намір import НАМІРИ as _НАМІРИ
 
 UNKNOWN = _ЗАЯВИ.НЕВІДОМО
 
