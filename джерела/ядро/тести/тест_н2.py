@@ -637,7 +637,8 @@ class ПередачаСуду(TestCase):
                     self.assertEqual(сукня["колір_не_вимір"], інтервал["колір_не_вимір"])
                     self.assertNotIn("lab", сукня)
                 self.assertNotIsInstance(вирок, Збій)
-                self.assertEqual(вирок.чекліст["excess.lightness_steps"], {"стан": "суджено", "результат": 0})
+                for ключ in ("K-COL-01", "excess.lightness_steps"):
+                    self.assertEqual(вирок.чекліст[ключ], {"стан": "нема_чого"})
                 знайдені, утримані = self._читачі(день, кандидати, образ, вирок, "K-COL-01")
                 self.assertEqual((знайдені, утримані), ([], []))
 
