@@ -326,16 +326,36 @@ window.createMirrorPair = function(R) {
     ['Розмова',[['write','Написати або надиктувати'],['access','Доступ до стилістки']]],
     ['Тестування',[['pair-test','Сліпий перегляд і відгуки']]]
   ];
+  const sheets={
+    'pair-name':'проф-блок','pair-photos':'ф-блок','pair-measures':'мір-блок',
+    'my-colors':'кол-блок','pair-drape':'др-блок','pair-extended':'мр-розширені','pair-settings':'пф-блок'
+  };
+  const profileActions=Object.fromEntries(Object.entries(sheets).filter(([key])=>key!=='my-colors').map(([key,block])=>[key,()=>{
+    R.route('профіль',false);відкритиАркушПрофілю(block);
+  }]));
+  const destinations=[['face','Люстерко','mirror'],...live.flatMap(([,items])=>items),
+    ['features','Можливості','features'],['pair-plans','Майбутні можливості','plans'],
+    ['pair-name','Як до мене звертатися'],['pair-photos','Фото профілю'],['pair-extended','Розширені мірки'],
+    ['pair-settings','Налаштування профілів'],['journal','Журнал'],['themes','Оформлення']];
   function screens(){
     const picking=['wardrobe','catalog'].includes(R.currentExtra()) && window.Rack?.purpose();
     const current=picking ? (picking==='anchor' && R.currentExtra()==='wardrobe' ? 'anchor' : '') : document.documentElement.dataset.pairPage;
-    const pages=[['face','Люстерко','mirror'],...live.flatMap(([,items])=>items.filter(([, ,page])=>page))];
-    return pages.map(([ід,назва,page])=>({ід,назва,тут:current===page}));
+    const blind=(testingShelf&&current==='бібліотека')||(testing&&current==='образи');
+    const sheet=Екран.стан.аркуш?.вузол?.id;
+    const dialog=node('mirror-sheet').open && node('mirror-sheet-title').textContent;
+    function reached(key,page){
+      if(dialog)return (key==='access'&&dialog==='Доступ до стилістки')||(key==='themes'&&dialog==='Оформлення');
+      if(sheet)return sheets[key]===sheet;
+      if(key==='write')return node('pair-handle').getAttribute('aria-expanded')==='true';
+      if(key==='journal')return current==='профіль'&&node('журнал').open;
+      if(key==='pair-test')return !!blind&&!R.currentExtra();
+      return !!page&&page===current&&!(key==='library'&&blind);
+    }
+    return destinations.map(([ід,назва,page])=>({ід,назва,тут:reached(ід,page)}));
   }
   const planned=[
     ['wardrobe','Виділити речі з фото','Моє фото','Речі до гардероба','Підтвердити окремі речі з фотографії перед додаванням.'],
     ['closet-search','Пошук у моїх речах','Мій опис','Річ із гардероба','Знайти власну річ за описом у розмові.'],
-    ['conversation','Дії в розмові','Мої слова','Дія у Люстерку','Поповнювати гардероб і завершувати вибір у шухляді розмови.'],
     ['two','Два образи від стилістки','Як просила','На крок сміливіше','Порівняти два добори від стилістки для однієї нагоди.'],
     ['weather','Прогноз для нагоди','Де й коли','Прогноз','Підставити прогноз для місця події та уточнити його.'],
     ['photo-buy','Порівняння двох фото перед покупкою','Перша річ','Друга річ','Порівняти дві покупки за фото з урахуванням мірок і барв.'],
@@ -355,8 +375,8 @@ window.createMirrorPair = function(R) {
   }
   function photo(){const field=node('ф-зріст')?.querySelector('input[type=file]');if(field)field.click();else{R.route('профіль',false);відкритиАркушПрофілю('ф-блок');}}
   function afterOccasion(key){if(!key)R.openDrawer(true);}
-  const handlers={'pair-profile-done':async()=>{if(await завершитиОнбординг())stage('mirror');else відкритиБракПрофілюП();},'pair-name':()=>відкритиАркушПрофілю('проф-блок'),'pair-photos':()=>відкритиАркушПрофілю('ф-блок'),'pair-home':()=>stage('mirror'),'pair-occasion':()=>stage('occasion'),'pair-summary':()=>stage('understood'),'pair-photo':photo,'pair-edit':openEdit,'pair-save-case':()=>node('сц-зберегти').click(),
-    'pair-build':()=>{if(режимЕкрана()!=='сценарій')stage('understood');Екран.відЖінки('розуміння-так');node('зб-зібрати').click();},'pair-palette':()=>R.route('палітра'),'pair-core-remove':k=>{правкаЯдромП(k,null).then(()=>R.refresh());},
+  const handlers={'pair-profile-done':async()=>{if(await завершитиОнбординг())stage('mirror');else відкритиБракПрофілюП();},...profileActions,'pair-home':()=>stage('mirror'),'pair-occasion':()=>stage('occasion'),'pair-summary':()=>stage('understood'),'pair-photo':photo,'pair-edit':openEdit,'pair-save-case':()=>node('сц-зберегти').click(),
+    'pair-build':()=>{if(режимЕкрана()!=='сценарій')stage('understood');Екран.відЖінки('розуміння-так');node('зб-зібрати').click();},'pair-palette':()=>R.route('палітра'),'pair-core-remove':k=>{return правкаЯдромП(k,null).then(()=>R.refresh());},
     'pair-correct-words':слова=>Екран.відЖінки('розуміння-поправити',слова),
     'pair-result':showProduct,'pair-retry-hand':()=>Екран.відЖінки('зібрати-ще'),
     'pair-reverse':pos=>{if(!П?.картки?.[Number(pos)])return;const key=cardKey(П,Number(pos));reverseKey=reverseKey===key?'':key;nativeVariants();},
@@ -367,8 +387,174 @@ window.createMirrorPair = function(R) {
     'pair-piece':value=>{const [i,j]=value.split('|').map(Number),host=node('mirror-look-sides'),p=host._pieces?.[j],html=host._itemDetails?.[j];if(П?.картки?.[i]!==host._card||!p||!html)return;R.dialog(p.назва||'Річ','<div class="pair-piece-detail">'+html+'</div>');bindPiecePhotos(node('mirror-sheet-content'),host._pieces,host._card);},
     'pair-native-replace':value=>{R.close();const [i,j]=value.split('|');node('замін-'+i+'-'+j)?.click();},
     'pair-own-piece':value=>{R.close();window.Rack?.substituteNative(value);},'pair-test':blind,'pair-goal':key=>{Екран.відЖінки('мета-обрати',key);R.refresh();},
-    'pair-measures':()=>{R.route('профіль',false);відкритиАркушПрофілю('мір-блок');},'pair-drape':()=>{R.route('профіль',false);відкритиАркушПрофілю('др-блок');},features:()=>tools(false),'pair-plans':()=>tools(true),'pair-future':future};
+    journal:()=>{R.route('профіль',false);node('журнал').open=true;node('журнал').scrollIntoView?.();},features:()=>tools(false),'pair-plans':()=>tools(true),'pair-future':future};
+  // Команди мають посилання на конкретні вузли й перевіряють результат на тому самому екрані.
+  function controls(host,add){
+    const mode=режимЕкрана();
+    const visible=el=>el&&host.contains(el)&&!el.disabled&&!el.closest('[hidden]')&&
+      !el.closest('[style*="display: none"],[style*="display:none"]');
+    function control(el,name,run,kind=''){
+      if(visible(el))add(el,name,()=>{
+        if(kind!=='чернетка')R.closeDrawer();
+        return run();
+      },kind,()=>visible(el));
+    }
+    function field(el,name){
+      control(el,name,()=>{
+        const parent=el.closest('details');
+        if(parent)parent.open=true;
+        el.focus();el.scrollIntoView?.({block:'center'});
+        return document.activeElement===el;
+      },'форма');
+    }
+    if(mode==='профіль'){
+      // Імена, коментарі й самі файли журналу залишаються на пристрої.
+      const picker=node('ж-вибір');
+      if(!picker.open){
+        control(picker,'Вибрати вердикти для вивантаження',()=>{picker.open=true;return picker.open;});
+        return;
+      }
+      const rows=ВИБІР_ВИВАНТАЖЕННЯ_П;
+      if(!rows?.length)return;
+      for(const id of ['жв-нові','жв-всі','жв-жодного']){
+        const button=node(id);
+        control(button,button.textContent+' · вердикти',()=>{
+          if(!picker.open||rows!==ВИБІР_ВИВАНТАЖЕННЯ_П)return false;
+          button.click();
+          return rows.every(row=>row.обрано===(id==='жв-всі'||id==='жв-нові'&&!row.вивантажений));
+        });
+      }
+      for(const [prefix,title] of [['д','День'],['п','Прогін'],['о','Образ']]){
+        const inputs=picker.querySelectorAll('input[id^="жв-'+prefix+'-"]');
+        inputs.forEach((box,n)=>{
+          const checked=box.checked;
+          control(box,(checked?'Зняти позначку':'Позначити')+' · '+title+' '+(n+1),()=>{
+            if(!picker.open||checked!==box.checked)return false;
+            box.click();return box.checked!==checked;
+          });
+        });
+      }
+      return;
+    }
+    if(mode==='оцінка'){
+      field(node('оц-фото').querySelector('.оц-плюс'),'Додати фото для оцінки');
+      field(node('оц-питання'),'Змінити питання про вбрання');
+      field(node('оц-нагода'),'Нагода й погода для оцінки');
+      for(const id of ['оц-нагода','оц-смуга']){
+        const select=node(id),title=id==='оц-нагода'?'Нагода':'Надворі';
+        for(const option of select.options){
+          if(option.selected||option.disabled)continue;
+          control(option,title+' для оцінки · '+option.textContent,()=>{
+            select.value=option.value;
+            select.dispatchEvent(new Event('change',{bubbles:true}));
+            return (id==='оц-нагода'?ОЦ.нагода:ОЦ.смуга)===option.value;
+          });
+        }
+      }
+      for(const chip of node('оц-опади').querySelectorAll('.чип')){
+        const before=ОЦ.опади;
+        control(chip,(chip.classList.contains('вибр')?'Зняти':'Опади для оцінки')+' · '+chip.textContent,()=>{
+          chip.click();return before!==ОЦ.опади;
+        });
+      }
+      const photos=ОЦ.фото.slice(),question=ОЦ.питання;
+      photos.forEach((photo,index)=>{
+        const button=node('оц-фото').querySelectorAll('button')[index];
+        control(button,'Прибрати фото '+(index+1)+' з оцінки',()=>{
+          if(ОЦ.фото[index]!==photo)return false;
+          button.click();return ОЦ.фото.length===photos.length-1;
+        });
+      });
+      if(photos.length&&!ОЦ.іде)control(node('оц-оцінити'),'Оцінити фото з форми',()=>{
+        if(ОЦ.іде||question!==ОЦ.питання||photos.length!==ОЦ.фото.length||photos.some((p,i)=>p!==ОЦ.фото[i]))return false;
+        node('оц-оцінити').click();
+        return ОЦ.іде;
+      },'запущено');
+      return;
+    }
+    if(mode==='сценарій'){
+      for(const el of host.querySelectorAll('button[data-ux]')){
+        const {ux:key,value=''}=el.dataset;
+        const invoke=()=>handlers[key](value);
+        if(key==='occasion')control(el,'Нагода · '+el.textContent,()=>{
+          R.chooseOccasion(value);return полеВипадкуП('сц-нагода')===value;
+        });
+        if(key==='pair-correct-words')control(el,'Уточнити незаписані слова · '+value,()=>{
+          R.startWords(value);return node('чат-поле').value.includes(value);
+        },'чернетка');
+        if(key==='pair-edit'){
+          const title=fields.find(([k])=>k===value)?.[1];
+          if(title)control(el,'Змінити · '+title,()=>{invoke();return Екран.стан.аркуш?.вузол?.id==='ред-'+value;},'форма');
+        }
+        if(key==='pair-save-case')control(el,'Назвати й зберегти нагоду',()=>{
+          invoke();return Екран.стан.аркуш?.вузол?.id==='сц-збер-форма';
+        },'форма');
+        if(key==='pair-goal')control(el,'Бажана увага · '+el.textContent,()=>{
+          invoke();return полеВипадкуП('сц-мета')===value;
+        });
+        if(key==='pair-core-remove')control(el,'Прибрати умову · '+value,async()=>{
+          await invoke();return !рядкиЯдраСловамиП(картаСценаріюЯдраП()||{}).some(r=>r.поле===value);
+        });
+      }
+      return;
+    }
+    if(mode!=='образи')return;
+    const i=Екран.стан.образ.поз,card=П?.картки?.[i];
+    if(!card)return;
+    const panel=node('mirror-look-sides');
+    const retry=card.збій?node('к-'+i)?.querySelector(':scope > button.studio-primary'):panel.querySelector('[data-ux="pair-retry-hand"]');
+    if(retry&&!зрізЗбиранняП().зайнято)control(retry,ДІЯ_ПОВТОРИТИ_РУКУ_П,async()=>{
+      const before=зрізЗбиранняП().почато;
+      await handlers['pair-retry-hand']();
+      const after=зрізЗбиранняП();
+      return after.зайнято||after.почато!==before&&after.успіх;
+    },'запущено');
+    for(const key of ['pair-result','pair-reload-image','pair-without-fitting','pair-photo','pair-fit']){
+      const el=panel.querySelector('[data-ux="'+key+'"]');
+      if(!el)continue;
+      control(el,el.textContent.trim()||'Фото на повний зріст',async()=>{
+        if(key==='pair-photo'){handlers['pair-photos']();return Екран.стан.аркуш?.вузол?.id==='ф-блок';}
+        await handlers[key](el.dataset.value);
+        if(key==='pair-fit')return показПриміркиП(i).іде;
+        if(key==='pair-result')return !testing;
+        if(key==='pair-without-fitting')return withoutFitting.has(card);
+        return !el.isConnected;
+      },key==='pair-photo'?'форма':key==='pair-fit'?'запущено':'');
+    }
+    if(!card.збій&&(testing||panel.querySelector('.pair-fitted'))&&
+       !panel.querySelector('[data-ux="pair-fit"]')&&!показПриміркиП(i).іде){
+      const fit=node('прмк-'+i);
+      control(fit,'Приміряти на себе',()=>{fit.click();return показПриміркиП(i).іде;},'запущено');
+    }
+    for(const id of ['пж-назад','пж-далі']){
+      const el=node(id);
+      control(el,el?.getAttribute('aria-label'),()=>{el.click();return Екран.стан.образ.поз!==i;});
+    }
+    const reset=node('обр-не-ця-повернути');
+    if(НЕ_ЦЯ_П.size)control(reset,'Повернути всі відхилені речі',()=>{reset.click();return !НЕ_ЦЯ_П.size;});
+    field(node('ком-'+i),'Залишити коментар про образ');
+    field(node('ку-'+i),'Додати зображення з файла чи за посиланням');
+    const questions=node('пит-картки-'+i);
+    if(questions&&!questions.open)control(questions,'Переглянути питання до образу',()=>{questions.open=true;return questions.open;});
+    const titles={верд:'Вдягнеш?',для_мене:'Для мене',аспекти:'Оцінка',чому:'Причина',річ:'Та сама річ на фото?'};
+    for(const el of host.querySelectorAll('#к-'+i+' .ряд[data-поле] .чип')){
+      const row=el.closest('[data-поле]'),title=titles[row.dataset.поле];
+      if(!title||row.dataset.поз!==String(i))continue;
+      const selected=el.classList.contains('вибр');
+      if(selected&&!['аспекти','чому'].includes(row.dataset.поле))continue;
+      control(el,(selected?'Зняти · ':'')+title+' · '+el.textContent,async()=>{
+        if(selected!==el.classList.contains('вибр'))return false;
+        const v=відповідь(i),version=v.зміна;
+        el.click();await v.пише;
+        return v.зміна!==version&&(!єЩоЗаписатиП(v)||v.записана_зміна===v.зміна);
+      });
+    }
+    const v=відповідь(i);
+    if(єЩоЗаписатиП(v))control(node('зап-'+i),'Записати вердикт',async()=>{
+      await готоваКарткаП(i);return v.записано&&v.записана_зміна===v.зміна;
+    });
+  }
   const dailyShelf=()=>{testingShelf=false;R.route('бібліотека');};
   document.addEventListener('click',event=>{if(event.target.closest('.біб-образ'))openingBlind=testingShelf;},true);
-  return {render,screens,advance,dailyShelf,blindShelf:()=>testingShelf,afterOccasion,stage,handlers,person,relation,bodyPhoto,occasionLabel,swatches,tools};
+  return {render,screens,controls,advance,dailyShelf,blindShelf:()=>testingShelf,afterOccasion,stage,handlers,person,relation,bodyPhoto,occasionLabel,swatches,tools};
 };

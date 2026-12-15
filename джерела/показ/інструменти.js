@@ -110,6 +110,7 @@ async function інструментомП(виклик, запис, смугаП
     if (ім === 'looks'){
       const пл = await відкритиОбразЗаІдП(а.id);
       if (пл === null) return {tool: ім, done: false, знайдено: false};
+      if (пл && window.MirrorRoom?.currentExtra()) window.MirrorRoom.route('образи');
       return {tool: ім, done: !!пл, відкрито: true, looks: пл ? [пл.ід] : []};
     }
     /* Ід з переліку ходу має вигляд «позиція·ід речі». Відкриваємо цю картку, як для дотику. */

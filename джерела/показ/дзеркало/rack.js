@@ -96,8 +96,32 @@
   function savedDescription(p){return p.мітки_речі?.description ?? p.мітки_речі?.опис;}
   function slim(p){return {id:p.id,name:p.name,...(p.owned?{owned:true}:{}),price:p.price??null,shop:p.shop||'',slot:p.slot||'other',slotLabel:p.slotLabel||'',color:R.tone(p.color),hue:p.hue||'',image:p.image||'',url:safeLink(p.url),material:p.material||'',...(p.мітки_речі?{мітки_речі:p.мітки_речі}:{})};}
   async function lookup(id,profile){const d=await load(profile);
+    if(R.currentExtra()==='found'){
+      const choice=shown.find(p=>p.id===id);
+      if(choice){
+        const own=d.closet.find(p=>p.id===id);
+        if(own)return own;
+        if(id.startsWith('own-')||id.startsWith('legacy-'))return null;
+        return products.get(id)||await I.get(id).catch(()=>null)||choice;
+      }
+    }
     return d.closet.find(p=>p.id===id)||d.outfit.sets.flat().find(p=>p.id===id)||d.saved.flatMap(r=>r.things).find(p=>p.id===id)||[d.compare.left,d.compare.right].find(p=>p?.id===id)||products.get(id)||await I.get(id);}
   function tile(p,action='rack-item',own=false){return '<button type="button" class="rack-tile" data-ux="'+action+'" data-value="'+e(p.id)+'">'+photo(p)+'<small>'+e(p.shop||p.slotLabel||'Своя річ')+'</small><b>'+e(p.name)+'</b><span>'+e(own?'У гардеробі':cash(p))+'</span></button>';}
+  // Однакові назви в різних крамницях можливі. Зберігаємо порядок і номери відповіді.
+  const lastSearch=()=>ЧАТ_П.findLast(r=>r.інструмент?.tool==='find_item')?.інструмент;
+  function found(){
+    const result=lastSearch();
+    if(!result?.done||!result.варіанти?.length)return null;
+    return {ід:'rack-found',назва:'Знайдені в розмові речі',тут:R.currentExtra()==='found'&&
+      result.варіанти.length===shown.length&&result.варіанти.every((p,i)=>p.id===shown[i].id)};
+  }
+  function showFound(result=lastSearch()){
+    if(!result?.done||!result.варіанти?.length||!ЧАТ_П.some(r=>r.інструмент===result))return false;
+    picker='';
+    shown=result.варіанти.map(p=>slim({id:p.id,name:p.назва,price:p.ціна,url:p.урл,image:p.фото}));
+    const grid=shown.map((p,i)=>'<div><strong>Варіант '+(i+1)+'</strong>'+tile(p)+'</div>').join('');
+    R.showExtra('found','Знайдені в розмові речі','<div class="rack-grid">'+grid+'</div>',b('catalog','Каталог','пошук'));
+  }
   function catalogTitle(){return ({left:'Річ із крамниці',right:'Друга річ',set:'Річ до образу',anchor:'Під одну річ'})[picker]||'Каталог';}
   function pickerBack(){return picker==='left'||picker==='right'?'buy':picker==='set'?'compose':picker==='anchor'?'anchor':'face';}
   let shelfSeed;
@@ -105,30 +129,41 @@
     shelfSeed=globalThis.crypto.getRandomValues(new Uint32Array(1))[0];
     picker=purpose;query='';offset=0;shown=[];
     R.showExtra('catalog',catalogTitle(),'<form id="rack-search" class="rack-search">'+ik('пошук')+'<label for="rack-query" class="rack-sr">Пошук речі</label><input type="search" enterkeyhint="search" id="rack-query" value="'+e(query)+'" placeholder="Назва, барва, ціна"><button class="studio-primary" type="submit">Знайти</button></form><div id="rack-results" aria-live="polite"></div>',b(pickerBack(),'Назад','назад'));
-    find(false);
+    return find(false);
   }
   async function find(more){
     const ticket=++seq,div=$('rack-results');if(!div)return;
     if(!more){offset=0;shown=[];div.textContent='Шукаю…';}
     try{
       const result=await I.search(query,{offset:more?offset:0,limit:18,seed:shelfSeed});
-      if(ticket!==seq||!div.isConnected)return;
+      if(ticket!==seq||!div.isConnected)return false;
       const fresh=result.results.map(slim);fresh.forEach(p=>products.set(p.id,p));shown=more?[...shown,...fresh]:fresh;total=result.total;offset=shown.length;
       if(!shown.length){div.innerHTML='<p>Нічого не знайдено.</p>';return;}
       let grid=div.querySelector('.rack-grid');
       if(!more||!grid){div.innerHTML='<p class="rack-count">'+new Intl.NumberFormat('uk-UA').format(total)+' · ціни каталогу</p><div class="rack-grid"></div>';grid=div.querySelector('.rack-grid');}
       grid.insertAdjacentHTML('beforeend',fresh.map(p=>tile(p)).join(''));div.querySelector('[data-ux="rack-more"]')?.remove();if(offset<total)div.insertAdjacentHTML('beforeend',b('rack-more','Ще речі','плюс'));
-    }catch{if(ticket===seq&&div.isConnected)div.innerHTML='<p>Каталог недоступний.</p>'+b('rack-retry','Повторити','оберт');}
+    }catch{if(ticket===seq&&div.isConnected)div.innerHTML='<p>Каталог недоступний.</p>'+b('rack-retry','Повторити','оберт');return false;}
   }
-  document.addEventListener('submit',ev=>{if(ev.target.id==='rack-search'){ev.preventDefault();query=$('rack-query').value.trim();find(false);}});
+  function search(words){
+    $('rack-query').value=words;
+    query=words.trim();
+    return find(false);
+  }
+  document.addEventListener('submit',ev=>{if(ev.target.id==='rack-search'){ev.preventDefault();search($('rack-query').value);}});
   // Картка і чат пропонують ті самі дії в поточному режимі вибору.
+  function targetSide(d){
+    return d.outfit.side ?? 0;
+  }
   function itemActions(p,d){
     const own=owned(d,p);
     const primary=picker==='left'||picker==='right'?['rack-use','Порівняти']:
       picker==='anchor'?['rack-anchor','Зібрати під цю річ']:['rack-add','Додати до образу'];
-    const list=[primary];
+    const pending=picker==='set'?replace:null;
+    const side=pending?.side??targetSide(d),target=pending?.native||d.outfit.sets[side];
+    if(primary[0]==='rack-add')primary[1]+=' · Варіант '+(side+1);
+    const list=primary[0]==='rack-add'&&target.some(q=>q.id===p.id)?[]:[primary];
     if(!picker)list.push(['rack-candidate','Порівняти']);
-    if(own&&p.id.startsWith('own-')&&p.image&&R.modelReady())
+    if(own&&(p.id.startsWith('own-')||p.id.startsWith('legacy-'))&&p.image&&R.modelReady())
       list.push(['rack-describe',savedDescription(p)?'Оновити дані за описом без фото':'Надіслати фото й назву стилістці для опису']);
     list.push(d.closet.some(it=>it.id===p.id)?['rack-remove-own','Прибрати з гардероба']:['rack-own','Маю цю річ']);
     return list;
@@ -254,7 +289,7 @@
     const p=await lookup(id,ctx.profile);
     if(!p||!current(ctx))return false;
     await change(d=>{
-      const list=d.outfit.sets[d.outfit.side];
+      const list=d.outfit.sets[targetSide(d)];
       if(list.some(x=>x.id===id))throw Error('Ця річ уже є в цьому варіанті.');
       list.push(slim(p));
     },ctx.profile,draft);
@@ -328,10 +363,20 @@
     R.dialog(p.name,'<div class="rack-detail">'+photo(p)+'<div><b>'+e(cash(p))+'</b><p>'+e(p.shop)+'</p></div></div>'+toolsLine([b('rack-replace','Замінити','оберт',value,'studio-primary'),b('rack-drop','Прибрати з варіанта '+(side+1),'',value)]));
   }
   let replace=null;
-  async function setPicker(side,old='',ctx=scope()){
-    if(![0,1].includes(side)||!current(ctx))return;
-    const back=chosenSide;await change(d=>{d.outfit.side=side;},ctx.profile);if(!current(ctx))return;
+  // І вибір комплекту, і вибір джерела задають той самий варіант для наступної речі.
+  async function selectSide(side,ctx){
+    if(![0,1].includes(side)||!current(ctx))return false;
+    const draft=await load(ctx.profile);
+    if(!current(ctx))return false;
+    if(targetSide(draft)!==side)await change(d=>{d.outfit.side=side;},ctx.profile,draft);
+    return current(ctx);
+  }
+  async function setPicker(side,old='',ctx=scope(),source=''){
+    const back=chosenSide;
+    if(!await selectSide(side,ctx))return false;
     replace=old?{side,id:old,profile:ctx.profile,back}:null;
+    if(source==='closet')return closet('set',ctx);
+    if(source==='catalog')return searchPage('set');
     R.dialog('Річ до образу','<div class="studio-menu">'+b('rack-set-store','З каталогу','пошук')+b('rack-set-own','З гардероба','вішак')+'</div>');
   }
   async function chooseSetItem(id){
@@ -367,7 +412,7 @@
   const saveTargets=new WeakMap();
   async function saveForm(selected){
     const ctx=scope(),d=await load(ctx.profile);if(!current(ctx))return;
-    const s=d.outfit,side=[0,1].includes(selected)?selected:s.side;
+    const s=d.outfit,side=[0,1].includes(selected)?selected:targetSide(d);
     let choices=s.sets.map((z,i)=>z.length?'<label><input type="radio" name="side" value="'+i+'" '+(side===i||!s.sets[side].length?'checked':'')+'>Варіант '+(i+1)+'</label>':'').join('');
     R.dialog('Зберегти образ','<form id="rack-save-form"><label>Назва<input name="name" maxlength="90" value="'+e(s.name)+'" required></label><div class="rack-which">'+choices+'</div><button class="studio-primary">Зберегти</button></form>');
     saveTargets.set($('rack-save-form'),{ctx,d});
@@ -436,7 +481,7 @@
       shelf(v.things)+details(v.things,d,null)+toolsLine([b('rack-worn',v.worn?'Зняти позначку «Вдягала»':'Позначити «Вдягала»','так',v.id),b('rack-edit-saved','Редагувати','',v.id)]),b('library','Мої образи','назад'),['Спитати про збережений образ','Що можна змінити в образі «'+v.name+'» з речами '+v.things.map(p=>'«'+p.name+'»').join(', ')+'?']);
   }
   const registrations={
-    catalog:()=>searchPage(),anchor:()=>closet('anchor'),buy:()=>buy(),closet:()=>closet(),compose:()=>compose(),
+    'rack-found':()=>showFound(),catalog:()=>searchPage(),anchor:()=>closet('anchor'),buy:()=>buy(),closet:()=>closet(),compose:()=>compose(),
     'rack-scan':()=>searchPage(picker||''),'rack-more':()=>find(true),'rack-retry':()=>find(false),'rack-item':item,'rack-new-own':ownForm,'rack-import':importOwn,'rack-describe':describeOwn,
     'rack-use':id=>compareUse(id,picker==='right'?'right':'left',scope()),
     'rack-candidate':async id=>{
@@ -477,12 +522,12 @@
       await change(d=>{d.outfit.sets.forEach(list=>{if(!list.some(q=>q.id===id))list.unshift(slim(p));});},ctx.profile);
       if(current(ctx))await compose(ctx);},
     'rack-add-side':side=>setPicker(Number(side)), 'rack-set-store':()=>searchPage('set'),'rack-set-own':()=>closet('set'),'rack-add':chooseSetItem,'rack-edit':editPiece,
-    'rack-choose':v=>chosen(Number(v)),'rack-save-chosen':v=>saveForm(Number(v)),
+    'rack-choose':async v=>{const ctx=scope(),side=Number(v);if(await selectSide(side,ctx))return chosen(side,ctx);},'rack-save-chosen':v=>saveForm(Number(v)),
     'rack-another':()=>{
       leaveReplacement();
       return replace?.native?closet('set'):replace&&setPicker(replace.side,replace.id);
     },'rack-accept-replacement':()=>finishReplacement(true),'rack-keep-piece':()=>finishReplacement(false),
-    'rack-own-instead':async v=>{const ctx=scope(),i=v.indexOf('|');await setPicker(Number(v.slice(0,i)),v.slice(i+1),ctx);if(current(ctx))return closet('set',ctx);},
+    'rack-own-instead':async v=>{const ctx=scope(),i=v.indexOf('|');return setPicker(Number(v.slice(0,i)),v.slice(i+1),ctx,'closet');},
     'rack-replace':v=>{const j=v.indexOf('|');return setPicker(Number(v.slice(0,j)),v.slice(j+1));},
     'rack-drop':async v=>{const ctx=scope(),j=v.indexOf('|'),side=Number(v.slice(0,j)),id=v.slice(j+1);await change(d=>{d.outfit.sets[side]=d.outfit.sets[side].filter(p=>p.id!==id);
       if(!d.outfit.sets[side].length&&side===(d.outfit.editSide??0)){
@@ -515,7 +560,11 @@
     })().finally(()=>{if(submit?.isConnected)submit.disabled=false;});
   });
   function repaintArtwork(){if(R.currentExtra()==='compose')compose();else if(R.currentExtra()==='manual-look')chosen(chosenSide);else if(R.currentExtra()==='saved'&&selectedRecord)saved(selectedRecord);else if(режимЕкрана()==='бібліотека')library();}
-  const nativeWorn=id=>!!cache.get(R.activeProfile())?.wornCards?.includes(id);
+  function nativeWorn(id){
+    const p=R.activeProfile();
+    if(p&&!cache.has(p)&&!handles.has(p))load(p).then(()=>{if(R.activeProfile()===p)R.refresh();}).catch(()=>{});
+    return !!cache.get(p)?.wornCards?.includes(id);
+  }
   async function toggleNativeWorn(id){
     const profile=R.activeProfile();
     if(!id||typeof П==='undefined'||!П?.картки?.some((_,i)=>ключЗаписуОбразуП(П)+'#'+i===id))return;
@@ -550,7 +599,7 @@
   const offered=new Map();
   let ticket=0;
   const controls=new Set([
-    'rack-scan','rack-more','rack-retry','rack-new-own','rack-left','rack-right','rack-decide',
+    'rack-import','rack-scan','rack-more','rack-retry','rack-new-own','rack-left','rack-right','rack-decide',
     'rack-add-side','rack-choose','rack-save-chosen','rack-save-outfit','rack-saved','rack-worn',
     'rack-replace','rack-own-instead','rack-edit-saved','rack-another','rack-keep-piece'
   ]);
@@ -558,42 +607,73 @@
     if(!R.available()||$('mirror-sheet').open||Екран.стан.аркуш)return null;
     if(R.currentExtra())return $('mirror-extras');
     if(режимЕкрана()==='бібліотека'&&!R.pair.blindShelf())return $('mirror-saved-manual');
-    if(режимЕкрана()==='образи')return $('mirror-look-sides');
+    if(режимЕкрана()==='образи')return $('е-образи');
+    if(режимЕкрана()==='оцінка')return $('е-оцінка');
+    if(режимЕкрана()==='профіль'&&$('журнал').open)return $('журнал');
+    if(режимЕкрана()==='сценарій'){
+      const page=document.documentElement.dataset.pairPage;
+      if(page==='understood')return $('pair-scene');
+      if(page==='occasion')return $('mirror-occasions');
+    }
     return null;
   }
-  async function chatActions(){
+  async function chatActions(words=''){
     offered.clear();
     const ctx=scope(),host=surface(),turn=++ticket;
     if(!ctx.profile||!host)return [];
+    const native=!ctx.screen&&['образи','оцінка','сценарій','профіль'].includes(ctx.mode);
+    const card=native&&ctx.mode==='образи'&&П?.картки?.[Екран.стан.образ.поз];
     let d;
-    try{d=await load(ctx.profile);}catch{return 'rack_actions_unreadable';}
+    try{if(!native||card)d=await load(ctx.profile);}catch{return 'rack_actions_unreadable';}
     if(!current(ctx)||host!==surface()||turn!==ticket)return [];
     const menu=[];
-    function offer(button,action,value,label,run){
+    function offer(button,action,value,label,run,kind,valid){
       const ід=turn+'-'+(menu.length+1);
       const назва=label.trim();
       menu.push({ід,назва});
-      offered.set(ід,{ctx,d,host,button,action,назва,value,run:run||(()=>registrations[action](value))});
+      offered.set(ід,{ctx,d,host,button,action,назва,value,card,kind,valid,run:run||(()=>registrations[action](value))});
     }
-    const items=new Map([...shown,...(d.saved.find(v=>v.id===selectedRecord)?.things||[]),
-      ...d.outfit.sets.flat(),...d.closet].map(p=>[p.id,p]));
+    if(native){
+      R.pair.controls(host,(el,name,run,kind,valid)=>offer(el,'screen','',name,run,kind,valid));
+      if(!card)return menu;
+    }
+    if(ctx.screen==='catalog'&&words.trim()){
+      offer($('rack-query'),'rack-search','','Шукати в каталозі за цим повідомленням',()=>search(words));
+    }
+    function sources(button,value,label){
+      const side=Number(value[0]),old=value.slice(2);
+      for(const [source,from] of [['closet','з гардероба'],['catalog','з каталогу']]){
+        offer(button,'rack-source',value,label+' · '+from,()=>setPicker(side,old,ctx,source));
+      }
+    }
+    const items=new Map([...d.closet,...d.outfit.sets.flat(),
+      ...(ctx.screen==='saved'?d.saved.find(v=>v.id===selectedRecord)?.things||[]:[]),
+      ...(['found','catalog'].includes(ctx.screen)?shown:[])].map(p=>[p.id,p]));
     for(const button of host.querySelectorAll('button[data-ux]:not(:disabled)')){
       const {ux:key,value=''}=button.dataset;
       if(button.closest('[hidden]'))continue;
-      if(key==='rack-item'){
+      if(key==='take-photo'||key==='rack-advice'||key==='rack-photo-buy'){
+        const label=key==='rack-photo-buy'?'Підготувати порівняння за фото':key==='take-photo'?'Підготувати питання про мою річ із фото':'Підготувати питання про покупку';
+        offer(button,key,value,label,async()=>{
+          if(key==='take-photo')R.startWords('Збери образ під мою річ.');
+          else await registrations[key]();
+          return !!$('чат-поле').value.trim();
+        },'чернетка');
+      }else if(key==='rack-item'){
         const p=items.get(value);if(!p)continue;
-        const title=[p.name,p.shop,p.hue,owned(d,p)?'Моя річ':cash(p)].filter(Boolean).join(' · ');
+        const title=[ctx.screen==='found'?'Варіант '+(shown.findIndex(it=>it.id===value)+1):'',p.name,p.shop,p.hue,owned(d,p)?'Моя річ':cash(p)].filter(Boolean).join(' · ');
         offer(button,key,value,'Переглянути · '+title);
         for(const [action,label] of itemActions(p,d)){
           // Надсилання фото потребує окремого дотику на картці.
-          if(action!=='rack-describe')offer(button,action,value,label+' · '+title);
+          if(action==='rack-describe')offer(button,'rack-item',value,'Відкрити картку для опису · '+title);
+          else offer(button,action,value,label+' · '+title);
         }
       }else if(key==='rack-edit'){
         const side=Number(value[0]),p=d.outfit.sets[side]?.find(it=>it.id===value.slice(2));
         if(!p)continue;
         const title=' · Варіант '+(side+1)+' · '+p.name;
         offer(button,key,value,'Переглянути'+title);
-        offer(button,'rack-replace',value,'Замінити'+title);
+        sources(button,value,'Замінити'+title);
         offer(button,'rack-drop',value,'Прибрати з комплекту'+title);
       }else if(controls.has(key)){
         let label=button.textContent.trim();
@@ -604,7 +684,8 @@
         if(key==='rack-decide')label+=' · '+d.compare.left.name+' · '+cash(d.compare.left);
         if(key==='rack-saved')label='Відкрити образ · '+d.saved.find(v=>v.id===value)?.name;
         if(key==='rack-worn'||key==='rack-edit-saved')label+=' · '+d.saved.find(v=>v.id===value)?.name;
-        offer(button,key,value,label);
+        if(key==='rack-add-side'||key==='rack-replace')sources(button,value,label);
+        else offer(button,key,value,label);
         if(key==='rack-right'){
           offer(button,'rack-compare-own','','Порівняти з моєю річчю');
           offer(button,'rack-compare-store','','Порівняти з річчю з каталогу');
@@ -623,18 +704,21 @@
     const op=offered.get(id);
     offered.clear();
     if(!op||!current(op.ctx)||op.host!==surface()||!op.host.contains(op.button)||op.button.disabled||op.button.closest('[hidden]')||
-       op.d!==cache.get(op.ctx.profile))return null;
+       (op.d&&op.d!==cache.get(op.ctx.profile))||
+       (op.card&&op.card!==П?.картки?.[Екран.стан.образ.поз])||(op.valid&&!op.valid()))return null;
     try{
-      if(await op.run()===false)return null;
+      const outcome=await op.run();
+      if(outcome===false||(op.kind!==undefined&&!outcome))return null;
     }catch(err){
       if(err.stale)reportFailure(op.ctx,err);
       throw err;
     }
     if(op.ctx.profile!==R.activeProfile())return null;
+    if(op.kind!==undefined)return {done:true,name:op.назва,...(op.kind?{[op.kind]:true}:{})};
     const sheet=$('mirror-sheet').open;
     const after=cache.get(op.ctx.profile);
     if(!sheet&&after===op.d&&current(op.ctx)&&op.host.contains(op.button)
-      &&!['pair-reverse','rack-more','rack-retry'].includes(op.action))return null;
+      &&!['pair-reverse','rack-search','rack-more','rack-retry'].includes(op.action))return null;
     if(['rack-retry','rack-more'].includes(op.action)&&$('rack-results')?.querySelector('[data-ux="rack-retry"]'))return null;
     const pending=sheet&&$('mirror-sheet-content').querySelector('[data-ux="rack-delete-own"],[data-ux="rack-confirm-edit"],[data-ux="rack-copy-native"]');
     const form=sheet&&!!$('mirror-sheet-content').querySelector('form');
@@ -649,6 +733,6 @@
     }
     return result;
   }
-  window.Rack={leaveReplacement,manualLooks,openManual,purpose:()=>picker,resetScreen,chatActions,runAction,library,repaintArtwork,nativeWorn,toggleNativeWorn:once(toggleNativeWorn),substituteNative:once(substituteNative)};
+  window.Rack={found,showFound,leaveReplacement,manualLooks,openManual,purpose:()=>picker,resetScreen,chatActions,runAction,library,repaintArtwork,nativeWorn,toggleNativeWorn:once(toggleNativeWorn),substituteNative:once(substituteNative)};
 
 })();
