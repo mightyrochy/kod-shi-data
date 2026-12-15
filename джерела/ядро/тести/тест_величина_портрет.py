@@ -146,6 +146,15 @@ class ПортретВСуді(TestCase):
             with self.subTest(біля=біля, видно=видно):
                 образ, кандидати, адреси = self._склад(день, профіль, сукні[0], біля, видно, додаткові=сукні)
                 вирок = суд.судити(образ, день, кандидати, профіль)
+                from вирок_оцінки import _чекліст
+                from оцінка_образу import перевірка_для_моделі
+
+                _, клітинки = _чекліст(вирок, [])
+                пункти = перевірка_для_моделі({"пункти": клітинки})["points"]
+                коди = {к for ряд in пункти.values() for к in ряд}
+                self.assertNotIn("face_colour_in_windows", коди)
+                self.assertEqual("face_colour_in_scheme" in пункти.get("failed", ()), видно == "yes")
+                self.assertEqual("face_colour_in_scheme" in пункти.get("passed", ()), видно == "no")
                 пункт = вирок.чекліст["palette.face_colour_in_scheme"]
                 self.assertEqual(пункт["стан"], "немає_входу" if видно is None else "суджено")
                 стара, нова = (адреси[назва] for назва in сукні)
