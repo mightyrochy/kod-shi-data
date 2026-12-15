@@ -37,6 +37,7 @@ _ЗАРАДИ_ТЕПЛА = "outer_length_state_chosen_for_warmth"
 ПРАВИЛА = {"outfit_lighter_than_weather": "K-WEA-01", "outfit_warmer_than_weather": "K-WEA-01",
            _ЗАРАДИ_ТЕПЛА: "K-OUT-01"}
 З_РЕМОНТОМ = frozenset(("outfit_lighter_than_weather",))
+ПІДКАЗКИ = frozenset((_ЗАРАДИ_ТЕПЛА,))
 # Речення картки — голосом стилістки, без чисел і назв шкали (`картка.СЛОВА_ЗНАХІДОК`).
 СЛОВА = {
     _ЗАРАДИ_ТЕПЛА: ("outer_state", {
