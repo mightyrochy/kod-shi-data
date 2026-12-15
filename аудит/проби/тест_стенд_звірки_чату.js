@@ -142,7 +142,7 @@ try{
     env: {...process.env, MIST: 'spravzhnij', YADRO: '1', OTSINKA: '0', FOTO: '0', DO: 'kartky', SEED: '3',
       SCENA: 'ж3_мороз_зміна_з_чату', ZHINKA: path.join(__dirname, 'жінки', 'ж3.json'),
       CHAT_TEXT: 'на роботу в офіс, йду пішки 20 хвилин, надворі мінус вісім і сніг',
-      REPLAY_EXCHANGE: обміни, REPLAY_DATE: '2026-12-03T16:10:00Z'},
+      REPLAY_EXCHANGE: обміни, REPLAY_DATE: '2026-12-03T16:10:00Z', REPLAY_PALETTE_VERSION: '5239'},
     encoding: 'utf8', timeout: 240000,
   });
 }finally{
@@ -157,6 +157,8 @@ assert.match(прогін.stdout, /^  ✔ чат заповнив плитки �
 assert.match(прогін.stdout, /^  ✔ чат ядра: межа про підбори відповідає її словам$/m);
 assert.match(прогін.stdout, /^  ✔ чат ядра: записана нагода показує уривок її слів$/m);
 assert.match(прогін.stdout, /^  ✔ чат ядра: у прийнятій репліці стилістки не більше одного питання$/m);
+assert.match(прогін.stdout, /^  ✔ екран «Палітра» відкрився рядком картки і дає рекомендовані основи/m);
+assert.match(прогін.stdout, /^  ✔ сім’я й тег нейтралі чипа відповідають коду, а рекомендовані нейтралі збігаються зі списком основ$/m);
 assert.match(прогін.stdout, /^  ✔ збирання ядра: у запиті моделі та сама межа про підбори$/m);
 const рядок = прогін.stdout.split('\n').find(р => р.startsWith('   ЧАТ ЯДРА · '));
 assert(рядок, 'Є дані прийнятої репліки');
