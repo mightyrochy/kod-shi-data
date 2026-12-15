@@ -106,11 +106,14 @@ class ПриміркаДоповнень(TestCase):
         товар = _товар(dict(слот="браслет", назва="Прикраса", мітки_речі={
             "місце": "браслет", "код": {"kind": "chain", "metal_tone": "white"}}), "б")
         назва = "Ланцюжок на шию"
-        self.assertEqual(self._пошук([{"name": назва, "kind": "chain"}], [товар]), [])
+        for код in ("chain", "beads"):
+            with self.subTest(код=код), self.assertRaisesRegex(ValueError, "unknown or ambiguous addition kind"):
+                self._пошук([{"name": назва, "kind": код}], [товар])
         запити = [{"name": назва, "kind": "necklace.chain"}, {"name": "Браслет", "kind": "браслет-ланцюжок"}]
         групи = self._пошук(запити, [товар])
         шия, рука = групи
-        self.assertEqual(шия["options"], [])
+        self.assertEqual(шия, {"id": "a1", **запити[0], "status": "not_in_catalogue", "options": []})
+        self.assertEqual((рука["id"], рука["status"]), ("a2", "offered"))
         self.assertEqual([р["name"] for р in рука["options"]], ["Прикраса"])
         self.assertEqual(рука["options"][0]["type"], "браслет-ланцюжок")
 
@@ -118,14 +121,25 @@ class ПриміркаДоповнень(TestCase):
         """Назва без товару лишається тільки для колгот."""
         названі = [{"name": назва, "kind": вид} for назва, вид in
                    (("пасок", "belt"), ("сережки", "drops"), ("колготи", "tights"))]
-        self.assertEqual(self._пошук(названі, [_товар(self.жовті, "жовті")]),
-                         [{"id": "a1", "name": "колготи", "kind": "tights", "options": []}])
+        каталог = [*self.склад, _товар(self.жовті, "жовті")]
+        добір = пул.зібрати(self.день, 1, 37, каталог)
+        образ, = розбір.прочитати(_збір(добір, *(р["id"] for р in self.склад)), "складання", добір)
+        групи = self._пропозиції(добір, каталог, образ, названі)
+        self.assertEqual(додатки.для_ремонту(групи),
+                         [{"id": "a1", **названі[0], "status": "no_pool_match", "options": []},
+                          {"id": "a2", **названі[1], "status": "no_outfit_match", "options": []},
+                          {"id": "a3", **названі[2], "status": "not_in_catalogue", "options": []}])
+        колготи, = додатки.вибрати(групи, {})
+        self.assertEqual((колготи["н"], колготи["назва"], колготи["без_каталогу"], колготи["url"]),
+                         ("a3", "колготи", True, None))
 
     def test_пошук_не_повертає_знятого_дозою(self):
         """Білий метал підходить до пряжки, але вона просила тихий образ."""
         сміливі = _товар(dict(self.білі, реєстр="statement"), "білі")
         self.день = Ситуація(1, {"мета": Факт("conceal", "форма")})
-        self.assertEqual(self._пошук([{"name": "сережки", "kind": "drops"}], [сміливі]), [])
+        запит = {"name": "сережки", "kind": "drops"}
+        self.assertEqual(self._пошук([запит], [сміливі]),
+                         [{"id": "a1", **запит, "status": "no_pool_match", "options": []}])
 
     def test_для_рукавичок_діють_відмова_і_суд(self):
         """До білої пряжки є рукавички з білим металом. Хутро вона відкинула."""
