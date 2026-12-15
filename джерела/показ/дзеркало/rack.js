@@ -82,7 +82,8 @@
     try{
       let record;
       if(savedDescription(p)){
-        record=await записЗаОписомП(savedDescription(p),{},p.мітки_речі.slot ?? p.мітки_речі.місце);
+        record=await записЗаОписомП(savedDescription(p),{},p.мітки_речі.slot ?? p.мітки_речі.місце,
+                                      p.мітки_речі.raw?.photo_kind);
       }else{
         const img=new Image();img.src=p.image;await img.decode();
         if(!current(ctx)||!button.isConnected)return;
@@ -91,7 +92,7 @@
         const [it]=response.речі_з_фото;
         if(!it?.опис)throw Error('На фото не вдалося розпізнати цю річ.');
         const step=response.запис?.факти?.find(entry=>entry.ід===it.ід);
-        record=it.мітки_речі||{description:it.опис,slot:step?.slot||'unknown'};
+        record=it.мітки_речі||{description:it.опис,slot:step?.slot||'unknown',raw:{photo_kind:it.вид}};
       }
       await change(d=>{
         const saved=d.closet.find(it=>it.id===id);

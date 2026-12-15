@@ -1134,10 +1134,16 @@ class ДоговірН2(TestCase):
                          ["jewelry", "earrings", "collar_necklace", "bracelet", "ring", "brooch"])
         for тихе in ("none", None, "на_шиї"):
             self.assertNotIn("colour_kinds", дріт(основа, місце=тихе))
-        self.assertEqual(повна["base"], {"colour": "graphite #4b4b4b", "chosen_by": "stylist", "role": "dominant"})
-        self.assertEqual(дріт(основа)["base"], {"colour": "graphite #4b4b4b", "chosen_by": "unknown", "role": "dominant"})
+        self.assertEqual(повна["base"], {"colour": "graphite #4b4b4b", "chosen_by": "stylist"})
+        self.assertEqual(дріт(основа)["base"], {"colour": "graphite #4b4b4b", "chosen_by": "unknown"})
         self.assertNotIn("base", дріт(None))
-        self.assertEqual(дріт(основа, {}), {"base": {"colour": "graphite #4b4b4b", "chosen_by": "unknown"}})
+        # Відсутність портрета не стирає її вибору і не визначає сім’ї акценту.
+        без_портрета = дріт(основа, {})
+        self.assertEqual(без_портрета["base"], дріт(основа)["base"])
+        self.assertEqual(без_портрета["scheme"], "нейтрали+акцент")
+        self.assertEqual(без_портрета["colour_kinds"], повна["colour_kinds"])
+        self.assertEqual(без_портрета["scheme_colours"]["accent"], "family_not_known")
+        self.assertNotIn("person", без_портрета)
 
     def test_ч4_комір_і_незалежні_опції_шарфа(self):
         for ознака in ("ревер", None, "без_коміра"):
