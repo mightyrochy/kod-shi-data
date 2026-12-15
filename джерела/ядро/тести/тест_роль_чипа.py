@@ -60,6 +60,16 @@ class РольЧипа(unittest.TestCase):
         self.assertEqual(план["кольори"]["акцент"], ("orange", "red"))
         self.assertEqual(план["поля_дроту"]["accent_colour"]["chosen_by"], "conversation")
 
+    def test_власний_hex_і_названий_блок_мають_однакову_роль(self):
+        """Іменні нейтралі й барви з тоном однієї сім’ї розрізняємо також без назви чипа."""
+        for код, акцент in (("deep_olive_green", True), ("moderate_olive_green", False),
+                            ("moderate_reddish_brown", True), ("moderate_brown", False)):
+            for база in ("custom", код):
+                with self.subTest(код=код, база=база):
+                    вхід = _вхід(_чип(код, база=база))
+                    _, план = палітра_дня.портрет_і_палітра(вхід, self.день)
+                    self.assertIs(bool(план["кольори"].get("обраний_акцент")), акцент)
+
     def test_нейтральний_і_спірний_hex_без_блоку_не_стає_акцентом(self):
         for код, hex in (("dark_blue", "#223450"), ("dark_reddish_brown", "#3d1619")):
             with self.subTest(hex=hex):
