@@ -420,7 +420,7 @@ def читати(запис):
 
 def запис_фото(р):
     """Застосовує її виправлення перед судом та перед запитом до стилістки."""
-    from .item_record import decode
+    from .item_record import decode, photo_kind_if_missing
     from .запис import зведений_вид, місця_виду
 
     слот = р.get("слот")
@@ -431,9 +431,12 @@ def запис_фото(р):
         вид = зведений_вид(р.get("вид"))
         код = {"kind": вид} if вид and слот in місця_виду(вид) else {}
         запис = {}
+    else:
+        код = photo_kind_if_missing(код, слот, р.get("вид"))
     своє = р.get("колір_її") or "колір" in виправлено or р.get("джерело") == "her"
     if своє:
-        код.pop("colour", None)
+        for field in ("colour", "colour_name", "colour_placements", "colour_regions", "colour_evidence"):
+            код.pop(field, None)
     запис.update(місце=слот, код=код)
     return запис
 
