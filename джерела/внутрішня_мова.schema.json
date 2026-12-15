@@ -4907,6 +4907,27 @@
       {
        "properties": {
         "name": {
+         "const": "rack_action"
+        },
+        "args": {
+         "type": "object",
+         "additionalProperties": false,
+         "required": [
+          "id"
+         ],
+         "properties": {
+          "id": {
+           "type": "string",
+           "minLength": 1,
+           "description": "from rack_actions"
+          }
+         }
+        }
+       }
+      },
+      {
+       "properties": {
+        "name": {
          "const": "save_scenario"
         },
         "args": {
@@ -5772,6 +5793,7 @@
       "name": {
        "enum": [
         "open_screen",
+        "rack_action",
         "save_scenario",
         "list_scenarios",
         "open_scenario",

@@ -327,7 +327,8 @@ window.createMirrorPair = function(R) {
     ['Тестування',[['pair-test','Сліпий перегляд і відгуки']]]
   ];
   function screens(){
-    const current=R.currentExtra()==='wardrobe' && window.Rack?.forAnchor() ? 'anchor' : document.documentElement.dataset.pairPage;
+    const picking=['wardrobe','catalog'].includes(R.currentExtra()) && window.Rack?.purpose();
+    const current=picking ? (picking==='anchor' && R.currentExtra()==='wardrobe' ? 'anchor' : '') : document.documentElement.dataset.pairPage;
     const pages=[['face','Люстерко','mirror'],...live.flatMap(([,items])=>items.filter(([, ,page])=>page))];
     return pages.map(([ід,назва,page])=>({ід,назва,тут:current===page}));
   }
