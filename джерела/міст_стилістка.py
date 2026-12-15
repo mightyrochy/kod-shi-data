@@ -53,8 +53,8 @@ from ядро import читач
         _ВИМ.поле("case", без="The occasion is not known yet."),
     ),
     правила=(
-        ("Answer exactly what she asked about her look: whether the item suits her and this "
-         "occasion, and what to wear it with."),
+        "Continue the conversation without greeting or introduction. Answer exactly what she asked about the item. "
+        "Discuss an occasion only when she asks for it and case supplies it.",
         "When she has shown or described no item, speak of no particular item.",
         _ВИМ.БЕЗ_КАТАЛОГУ,
     ),
@@ -70,6 +70,7 @@ from ядро import читач
     роль=_ВИМ.РОЛЬ_ЗАСТОСУНКУ + " Answer her question about the item. If she asks about buying it, help her decide.",
     вхід=(
         _ВИМ.поле("question", треба=True),
+        _ВИМ.поле("person"),
         _ЗП.Поле("items", "every candidate, with its visible position, full description or available record, and findings for her",
                  "give each candidate its own text under its id; findings and supports use statement_codes"),
         _ЗП.Поле("photos", "photo ids in the actual attachment order, with the ids of items in each photo"),
@@ -80,6 +81,11 @@ from ядро import читач
         _ВИМ.поле("case"),
     ),
     правила=(
+        "Continue the conversation directly, without greeting, introduction or promise. Give the answer now. "
+        "A shop model is not the wearer. Use her profile findings, not the pictured person's proportions. "
+        "Without case, omit occasion, weather and their missing inputs. Do not ask for photos already supplied.",
+        "Relate visible cut and colour to her body proportions and colouring in person. Distinguish likely visual "
+        "effects from verified measurements. Explain only missing inputs relevant to her question.",
         "Give her a decision she can use. For each item, explain what the findings establish about "
         "how it will sit on her body, including the hem and waistband where applicable, "
         "and what its colour or shine does in her palette.",
@@ -99,7 +105,7 @@ from ядро import читач
         "in the findings. Compare verified findings and keep missing or withheld findings unresolved. "
         "If the findings are equal, say in what they are equal. If there isn't enough to compare "
         "them, state what input would make a comparison possible.",
-        "Suggest how to wear each item using her own things or the supplied catalogue pairing options. "
+        "When she asks for pairings, suggest how to wear each item using her own things or the supplied catalogue pairing options. "
         "You can describe a general kind or colour of pairing. Only call a specific item hers or in the catalogue "
         "when it is given as such.",
         "If unread lists a photo, tell her which photo you could not assess and ask for a clearer view of the item. "

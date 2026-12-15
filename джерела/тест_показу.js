@@ -351,7 +351,94 @@ const УК_ЗАГЛУШКИ = {"Yes, it works.": "Так, це поєднанн�
                      "no input: occasion": "Немає входу: нагода.",
                      "no input: item shine, item kind; reason: photo field missing (blazer)": "Немає входу: блиск і вид жакета — з фото не прочитано."};
 
+/* Сценарій 14.12. Від поля чату до видимого тексту. Моделі повертають фіксовані відповіді,
+   а записи фото, профіль, суд, запит стилістці та картку готує продукт. */
+async function звіритиСукнюЗКрамниці(){
+  розділ("Сукня з крамниці після розмови про театр");
+  const {дом, w, d, помилки} = сторінка({url: "https://mightyrochy.github.io/kod-shi-data/показ.html#міст=http://localhost:8787&т=tok-a1"});
+  const ядро = ядроПітонаПроцесом();
+  try {
+    await чекатиСтарт(w);
+    const профіль = JSON.parse(fs.readFileSync(path.join(__dirname, "фікстури/профіль_ж3_с7.json"), "utf8"));
+    const питання = "Що скажеш про цю сукню? Чи буде вона мені личити?";
+    const висновок = "Зелений колір сукні Amora тобі пасує. Крій підкреслить талію.";
+    const ходи = [], запити = [], описи = [], суди = [];
+    let хід;
+    w.__містСукні = async (ім, дані) => {
+      if (ім === "покупка" && дані.дія === "оцінити"){ суди.push(дані); дані = {...дані, каталог: []}; }
+      return ядро.виклик(JSON.stringify(дані), ім);
+    };
+    w.__хідСукні = async з => {
+      ходи.push(JSON.parse(з.модель.messages[0].content));
+      return {текст: JSON.stringify(заДоговоромРозмови(номериСлів(хід, з), з.модель.response_format.json_schema.schema))};
+    };
+    w.__зірСукні = async (п, ф, і, с, зг) => {
+      зг.кадри = {надіслано: ф.length, дійшло: ф.length};
+      описи.push(ф[0].ід);
+      return JSON.stringify({items: [{id: "1", name: "Зелена сукня", photos: [ф[0].ід],
+        record: {code: {kind: "dress", length: "mid_calf", colour: [{shade: "dark_green", share: 1}]}}}]});
+    };
+    w.__порадаСукні = async (п, ф, і, с, зг) => {
+      зг.кадри = {надіслано: ф.length, дійшло: ф.length};
+      запити.push({тіло: JSON.parse(п), кадри: ф.map(к => к.ід)});
+      return [{type: "text", text: JSON.stringify({answer: висновок, items: [{id: 1, text: "Перевір довжину подолу."}]})}];
+    };
+    w.eval(`КОЛІР = ${JSON.stringify(профіль.колір)};
+      міркиПрофіляП = () => (${JSON.stringify(профіль.мірки)});
+      ПРОФІЛЬ_СТВОРЕНО = true; режим('сценарій');
+      містП = window.__містСукні; підняти_міст_показу = async () => {};
+      відповідьМоделіЯдруП = window.__хідСукні;
+      модельРукиП = window.__зірСукні; модельЗадачіП = window.__порадаСукні;
+      фотоДляЗапитуП = async ф => ф;`);
+    const сказати = async (слова, відповідь, ід) => {
+      хід = {reply: "Подивлюся.", ...відповідь};
+      if (ід) w.eval(`ФОТО_ВКЛАДЕНІ_П = [{ід:'${ід}', тип:'image/jpeg', дані:'AAAA', ширина:60, висота:80}]; показатиРозмову();`);
+      d.getElementById("чат-поле").value = слова;
+      await w.eval("слатиЧатП()");
+    };
+    await сказати("Іду до театру, мороз.", {need: "case", facts: {occasion: {value: "theatre", quote: "театру"},
+      weather_band: {value: "cold", quote: "мороз"}}});
+    const кроки = [
+      [питання, {need: "look", question: питання}, "ф1"],
+      ["Забудь про театр. Скажи чи пасує сукня мені", {need: "item", question: "Чи пасує сукня мені?",
+        named_items: [{quote: "сукня", record: {kind: ["dress"]}}]}],
+      ["Ось фото сукні з сайту магазину", {need: "none"}, "ф2"],
+      ["Ну то що?", {need: "item", advice: {subject: "photo_item", use_day: false}}],
+    ];
+    for (const [н, крок] of кроки.entries()){
+      await сказати(...крок);
+      const б = [...d.querySelectorAll("#чат-стрічка .ші")].at(-1)?.textContent || "";
+      const запис = w.eval("ЧАТ_П.at(-1)?.мова_шару?.[0]");
+      тест("Одна відповідь у чаті на «" + крок[0] + "»", w.eval("режимЕкрана()") === "сценарій"
+        && б.includes(висновок) && !б.includes("Подивлюся") && б.includes("Перевір довжину")
+        && запити.length === н + 1, {б, запис});
+      if (w.eval("режимЕкрана()") !== "сценарій") break;
+    }
+    тест("Стилістка бачить саме поточну сукню, суд і питання без старого дня",
+      запити.map(з => з.кадри.join()).join() === "ф1,ф1,ф2,ф2" && описи.join() === "ф1,ф2"
+      && запити.every(з => з.тіло.items[0]?.findings && !/theatre|cold/.test(JSON.stringify(з.тіло.case)))
+      && запити.at(-1).тіло.question.includes("пасує") && суди.every(с => с.профіль.мірки?.зріст)
+      && ходи.at(-1).conversation.some(р => р.photos?.includes("ф2"))
+      && ходи.at(-1).conversation.some(р => р.text.includes(висновок)), {описи, запитів: запити.length});
+    тест("Питання про себе не стерло картку дня", w.eval("ситуаціяЯдраП().сказала.подія.значення") === "theatre");
+    await сказати("А для театру?", {need: "item", question: "Чи пасує сукня для театру?",
+      advice: {subject: "photo_item", use_day: true}});
+    тест("За прямим запитом до тієї ж сукні повертається нагода",
+      запити.at(-1)?.кадри.join() === "ф2" && JSON.stringify(запити.at(-1).тіло.case || {}).includes("theatre"));
+    await сказати("А чорна спідниця міді?", {need: "item", question: "Чи пасуватиме чорна спідниця міді?",
+      advice: {subject: "described_item", use_day: false}, named_items: [
+        {quote: "чорна спідниця міді", record: {kind: ["skirt"]}, hers: "no"}]});
+    тест("Окремий опис іншої речі не запозичує фото сукні",
+      запити.at(-1)?.кадри.length === 0 && запити.at(-1).тіло.items[0]?.source === "her_words");
+    const вузол = d.createElement("p");
+    w.текстЖінціП(вузол, "Крій тобі пасує. palette_scheme_note", "evaluation_verdict_failed");
+    тест("Службовий код не видно й він не знищив висновок", вузол.textContent === "Крій тобі пасує.", вузол.textContent);
+    тест("Без винятків", помилки.length === 0, помилки);
+  } finally { ядро.закрити(); дом.window.close(); }
+}
+
 async function звіритиНамірОцінки(){
+  await звіритиСукнюЗКрамниці();
   розділ("20в. НАМІР РЕПЛІКИ З ФОТО І СЦЕНА ОЦІНКИ");
   const {дом, w, d, помилки} = сторінка({url: "https://mightyrochy.github.io/kod-shi-data/показ.html#міст=http://localhost:8787&т=tok-a1&модель_мови=нема"});
   const ядро = ядроПітонаПроцесом();
@@ -420,7 +507,7 @@ async function звіритиНамірОцінки(){
               formality: {value: "smart", quote: "в театрі", derived: true}},
       stages: [{place: "theatre", part_of_day: "evening", quote: "Увечері в театрі"}]
     };
-    await надіслати(слова, {need: "look", question: слова, ...день}, true);
+    await надіслати(слова, {need: "look", advice: {subject: "whole_outfit", use_day: true}, question: слова, ...день}, true);
     тест("фото й питання в розмові відкривають оцінку з тим самим кадром і питанням",
       w.eval("режимЕкрана()") === "оцінка" && w.eval("ОЦ.фото[0]?.ід") === "ф1" && $("оц-питання").value === слова,
       [w.eval("режимЕкрана()"), $("оц-питання").value]);
@@ -461,7 +548,8 @@ async function звіритиНамірОцінки(){
     маршрути.length = 0;
     await надіслати(питання, річ, false, "профіль");
     тест("питання про її річ словами лишає профіль відкритим, а вид і матеріал — у Ситуації",
-      маршрути.join() === "стилістка" && w.eval("режимЕкрана()") === "профіль"
+      маршрути.join() === "стилістка" && !w.eval("ЧАТ_П.at(-1).текст").includes("Добре.")
+      && w.eval("режимЕкрана()") === "профіль"
       && w.eval("власніРечіЯдраП()").some(р => р.item_type === "skirt" && р.fabric === "leather"),
       {маршрути, речі: w.eval("власніРечіЯдраП()")});
     тест("без винятків", помилки.length === 0, помилки);
@@ -493,7 +581,7 @@ const ВІДПОВІДЬ_А = {
 /* ядро в одному процесі Python на всю сцену: сесія ходу (`розмова` → `відповідь`) живе в його пам'яті */
 function ядроПітонаПроцесом(){
   const п = require('child_process').spawn('python3', ['-u', '-c',
-    'import sys, json, bridge\nfor р in sys.stdin:\n    print(json.dumps(json.loads(bridge.виклик("ядро", р)), ensure_ascii=False), flush=True)'],
+    'import sys, json, bridge\nfor р in sys.stdin:\n    ім, вхід = json.loads(р)\n    print(bridge.виклик(ім, вхід), flush=True)'],
     {cwd: __dirname, stdio: ['pipe', 'pipe', 'inherit']});
   const чекають = [];
   let буфер = '';
@@ -503,7 +591,7 @@ function ядроПітонаПроцесом(){
     let і;
     while ((і = буфер.indexOf('\n')) >= 0){ const р = буфер.slice(0, і); буфер = буфер.slice(і + 1); чекають.shift()(JSON.parse(р)); }
   });
-  return {виклик: вхід => new Promise(в => { чекають.push(в); п.stdin.write(JSON.stringify(JSON.parse(вхід)) + '\n'); }),
+  return {виклик: (вхід, ім = "ядро") => new Promise(в => { чекають.push(в); п.stdin.write(JSON.stringify([ім, вхід]) + '\n'); }),
           закрити: () => п.kill()};
 }
 /* складена відповідь з уривками-текстом → з номерами її слів, як відповідає модель: номери — з тих самих `words`
@@ -1111,7 +1199,7 @@ async function звіритиДеньОцінки(){
   try {
     await чекатиСтарт(w);
     const профіль = JSON.parse(fs.readFileSync(path.join(__dirname, "фікстури/профіль_ж3_с7.json"), "utf8"));
-    const моделі = [ВІДПОВІДЬ_А, {reply: "Зараз подивлюсь.", need: "look", question: "Оціни мій образ"}];
+    const моделі = [ВІДПОВІДЬ_А, {reply: "Зараз подивлюсь.", need: "look", advice: {subject: "whole_outfit", use_day: true}, question: "Оціни мій образ"}];
     const описи = [
       {photo: "ф1", name: "Green striped blazer", kind: "blazer", slot: "outerwear", in_outfit: true},
       {photo: "ф1", name: "Black trousers", kind: "trousers", slot: "bottom", in_outfit: true}];

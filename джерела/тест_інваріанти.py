@@ -2712,6 +2712,29 @@ class Купівля_Ядро(unittest.TestCase):
     def _запис(код):
         return {"місце": "низ", "код": {"kind": "skirt", **код}}
 
+    def test_сукня_з_фото_без_нагоди_доносить_стилістці_профіль(self):
+        with open("фікстури/профіль_ж3_с7.json", encoding="utf-8") as файл:
+            профіль = json.load(файл)
+        фото = {"items": [{"id": "1", "name": "Зелена сукня", "photos": ["ф1"],
+                           "record": {"code": {"kind": "dress", "length": "mid_calf",
+                                               "colour": [{"shade": "dark_green", "share": 1}]}}}]}
+        речі = виклик("покупка", {"дія": "прочитати_фото", "кадри": ["ф1"],
+                                    "відповідь_моделі": json.dumps(фото)})["речі"]
+        тіла = []
+        for зріст, мірки in zip((151, 183), self._ТІЛА):
+            профіль["мірки"] = dict(мірки, зріст=зріст)
+            суд = виклик("покупка", {"дія": "оцінити", "дата": self._ДАТА, "для_дня": False,
+                                     "речі": речі, "кадри": ["ф1"], "профіль": профіль})
+            запит = виклик("стилістка", {"питання": "Чи буде вона мені личити?", "покупка": суд["покупка"]})
+            дані = json.loads(запит["промпт"])
+            людина = дані.get("person", {})
+            self.assertEqual(людина.get("body", {}).get("height_cm"), зріст)
+            self.assertTrue(людина["colouring"] and людина["palette"]["value"]["practical"])
+            self.assertNotIn("weather_unknown", {в["code"] for в in дані["items"][0]["findings"]})
+            self.assertNotIn("day_limit", дані["items"][0])
+            тіла.append(людина["body"]["zones"])
+        self.assertNotEqual(*тіла)
+
     def test_власна_річ_і_її_фото_лишаються_в_наступному_ході(self):
         браузер = r"""
 const assert = require('node:assert/strict');

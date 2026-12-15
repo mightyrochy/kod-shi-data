@@ -175,7 +175,7 @@ class _Записи:
             прийняте = Факт(речення, "вивела", tuple(р["уривок"] for р in речення)) if речення else Факт()
         elif ключ == "app_action":
             прийняте = self._дія(д, уривок)
-        else:  # reply, need, question — текст ходу як є
+        else:  # поля ходу, які не змінюють записів дня
             прийняте = д
         self.свіжі.update(нові)
         return прийняте
@@ -214,7 +214,7 @@ def _етапи_й_речі(прийняті):
     if "story" in прийняті:
         нове["опис_дня"] = прийняті["story"]
     частини = {"need": прийняті.get("need", "none")}
-    for ключ, назва in (("reply", "reply"), ("question", "question"), ("app_action", "tool")):
+    for ключ, назва in (("reply", "reply"), ("question", "question"), ("advice", "advice"), ("app_action", "tool")):
         if прийняті.get(ключ):
             частини[назва] = прийняті[ключ]
     return нове, частини

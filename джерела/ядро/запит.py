@@ -1728,13 +1728,16 @@ def запит_розмови(ситуація, репліки, *, модель=
     задача = _ЗАДАЧІ["розмова"]
     правила = [*задача["rules"], "Use the code for the stated Celsius band and give the numbers of her words that "
                "state it: " + МЕЖІ_СМУГ_ДЛЯ_МОДЕЛІ]
+    if фото or any(р.get("фото") for р in репліки):
+        правила.extend(задача["photo_rules"])
     слова = договір_розмови.слова_її(репліки)
 
     def репліка(номер, р):
         if р.get("хто") != "вона":
             return {"who": "stylist", "text": р.get("текст", "")}
         нумеровані = договір_розмови.нумеровані(слова, номер)
-        return {"who": "her", "text": р.get("текст", ""), **({"words": нумеровані} if нумеровані else {})}
+        return {"who": "her", "text": р.get("текст", ""), **({"words": нумеровані} if нумеровані else {}),
+                **({"photos": р["фото"]} if р.get("фото") else {})}
 
     тіло = {"task": {"role": задача["role"], "rules": правила,
                      "answer_schema": _схема_розмови(інструменти)},
