@@ -1442,7 +1442,8 @@ def _свідчення_вдалого(суд_):
         if "accessories_share_shade" in коди:
             yield "colors_together", з["речі"]
         if коди.intersection(("outfit_vertical_creases", "outfit_open_layer_vertical_edges",
-                              "outfit_visible_colour_column", "outfit_leg_line_tonal_shoes")):
+                              "outfit_visible_colour_column", "outfit_leg_line_tonal_shoes",
+                              "outfit_tights_shoe_lightness", "outfit_tights_bottom_lightness")):
             yield "silhouette", з["речі"]
 
 

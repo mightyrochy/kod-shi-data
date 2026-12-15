@@ -3880,6 +3880,8 @@ if _спільні:
     "outfit_open_layer_vertical_edges": "the open front edges of the outer layer give the outfit vertical lines",
     "outfit_visible_colour_column": "the visible top and bottom agree in hue and lightness to make a continuous "
                                     "colour column",
+    "outfit_tights_shoe_lightness": "visible opaque tights and footwear are close in lightness, visually extending the leg line",
+    "outfit_tights_bottom_lightness": "visible opaque tights and the lower garment are close in lightness",
     "outfit_leg_line_tonal_shoes": "the shoes continue the hue and lightness of the ankle-length or longer bottom",
     "hem_at_widest_point_of_goal_zone": "the hem falls at the widest point of the area she wants to give less emphasis",
     # Один код K-FIT-03 для вирізу в осі дня й у величині силуету складу.
