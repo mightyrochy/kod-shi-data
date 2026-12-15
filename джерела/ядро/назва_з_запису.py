@@ -20,7 +20,7 @@ import json
 from pathlib import Path
 
 from .відтінки import ВІДТІНКИ
-from .запис import _ТИРЕ, назва_виду, зведений_вид
+from .запис import _ТИРЕ, назва_виду, зведений_вид, можливі_щаблі
 from .поняття import НЕВІДОМО, Факт
 from .річ import _КРАЙ_СУДУ
 
@@ -70,11 +70,14 @@ def _тепло_словами(значення):
         if варіанти and all(варіанти):
             return {"value": "непевно", "range": варіанти}
         return None
-    if isinstance(значення, str):
-        межі = [слова.get(к) for к in значення.split("–")]
-        if all(межі):
-            return " – ".join(межі)
-    return None
+    if значення == "shell_only":
+        return слова[значення]
+    щаблі = можливі_щаблі("тепло", значення)
+    if not щаблі:
+        return None
+    if len(щаблі) == 1:
+        return слова[щаблі[0]]
+    return {"min": слова[щаблі[0]], "max": слова[щаблі[-1]]}
 
 
 def _слово_тканини(поле, значення):
