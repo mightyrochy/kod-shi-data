@@ -1130,6 +1130,17 @@ def _умови_виду(пул, видимі):
     return [{"items": ряд, "weather_bands": list(смуги)} for смуги, ряд in групи.items()]
 
 
+def _вибір_доповнень(вироки):
+    """Адреси спробуваних товарів у пропозиціях цілого пакета або одного образу."""
+    варіанти = {}
+    for о in вироки:
+        for група in о.get("repair_additions", ()):
+            if група["options"]:
+                варіанти.setdefault(група["id"], []).extend(р["n"] for р in група["options"])
+    return {"type": "object", "additionalProperties": False, "properties": {
+        н: {"type": "string", "enum": адреси} for н, адреси in варіанти.items()}}
+
+
 def _формат_руки(вид, договір, номери, вироки):
     """Звужує схему локального декодера до дозволених кодів і адрес цього запиту."""
     схема = deepcopy(договір)
@@ -1150,17 +1161,14 @@ def _формат_руки(вид, договір, номери, вироки):
         рядок = поля["outfits"]["items"]["properties"]
         if номери:
             рядок["items"]["items"]["enum"] = list(номери)
-        варіанти = {}
         if вид == "ремонт" and образи:
             рядок["id"]["enum"] = образи
-            for о in вироки:
-                for група in о.get("repair_additions", ()):
-                    if група["options"]:
-                        варіанти.setdefault(група["id"], set()).update(р["n"] for р in група["options"])
-        рядок["addition_choices"]["properties"] = {
-            н: {"type": "string", "enum": sorted(значення)} for н, значення in варіанти.items()
-        }
-        рядок["addition_choices"]["additionalProperties"] = False
+            if "addition_choices" in рядок and len(образи) > 1:
+                # Спільні поля описані один раз. Для кожного id додатково звужуємо
+                # вибір до тих груп і адрес, які перевіряли саме з цим складом.
+                поля["outfits"]["items"]["anyOf"] = [
+                    {"properties": {"id": {"enum": [о["id"]]}, "addition_choices": _вибір_доповнень((о,))}}
+                    for о in вироки]
     return {"type": "json_schema", "json_schema": {"name": _ФОРМАТИ_РУК[вид], "strict": True, "schema": схема}}
 
 
@@ -1310,6 +1318,13 @@ def запит(вид, пул, ситуація, профіль, *, образи
         for вирок in тіло["verdict"]:
             if пропозиції := доповнення.get(вирок["id"]):
                 вирок["repair_additions"] = додатки.для_ремонту(пропозиції)
+    if вид == "ремонт":
+        # Той самий перелік адрес отримують стилістка й декодер. Читач звіряє
+        # вибір зі своєю групою зі складу, для якого виконували примірку.
+        рядок = тіло["answer_schema"]["properties"]["outfits"]["items"]["properties"]
+        вибір = _вибір_доповнень(тіло.get("verdict", ()))
+        if вибір["properties"]:
+            рядок["addition_choices"] = вибір
     if вид in ("складання", "ремонт", "вибір"):
         тіло["selection_policy"] = {"priority": ["her occasion, day and intent", "distinct outfit idea"],
                                     "findings_are_scores": False}
