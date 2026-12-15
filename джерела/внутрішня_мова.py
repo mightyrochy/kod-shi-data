@@ -2190,6 +2190,9 @@ def _опис_keep_by():
                                             "records make the families and the missing step certain. Repair: for "
                                             "an item named, items for the same place that surely remove it, each "
                                             "already tried in this outfit; taking one is your choice",
+    "material_role_conflict": "The observed shape retention and folds of this finished garment contradict "
+                              "the material_role you assigned. Revise the intended line. This concerns the intended "
+                              "effect only, not garment quality or fit on her body.",
     "outfit_shine_surfaces": "count is the number of confirmed visible surfaces with pronounced, mirror or "
                              "sparkling shine. This describes visual focus only. No limit or repair applies.",
     "outfit_lustre_backgrounds_several": "count is the number of visible surfaces with confirmed soft lustre. "
@@ -3633,8 +3636,8 @@ _ОПИСИ_КЛІТИНОК = {
     "one_trend_item": ("модна деталь врівноважена тривкішою основою",
                        "one trend item in a lasting base, not a seasonal uniform (K-CRA-08)"),
     "fabric_cut_formality": ("тканина й крій речі однаково ошатні",
-                             "the fabric and the cut of one item do not pull to different formality levels "
-                             "(K-MAT-02, K-MAT-01)"),
+                             "Compare the formality of the fabric and cut (K-MAT-01). Shape retention or flow "
+                             "is a separate question about the intended silhouette (K-MAT-02)."),
     "scale_to_person": ("розміри візерунків, прикрас і фактур пасують твоїм рисам",
                         "the scale of prints, accessories and textures matches her own scale (K-SIL-06)"),
     "layer_hems_apart": ("подоли верхнього й нижнього шарів помітно розходяться",
@@ -3860,6 +3863,9 @@ if _спільні:
                                          "area she wants to give less emphasis",
     "outfit_visible_hems_aligned": "both hems are visible and their stated lengths match from the same reference "
                                     "point. This is a neutral observation",
+    "full_volume_without_visible_line": "both top and bottom carry volume and the reported styling shows no "
+                                         "defined waist, closer fit or exposed narrow point. A continuous outline "
+                                         "can be deliberate. Respect her comfort and coverage. No change is required.",
     "outfit_visible_hem_at_widest_point": "a visible hem in the outfit crosses the widest line of a zone she named "
                                           "as one she wants to give less emphasis (values: zones — her goal zone codes)",
     "outfit_visible_division_relative_to_midpoint": "the visible hem of this top divides the silhouette above or "

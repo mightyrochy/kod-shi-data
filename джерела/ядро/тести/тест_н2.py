@@ -223,9 +223,11 @@ class ПалітраУШтатномуЗапуску(TestCase):
         тіло, рядки = self._перший_запит(каталог, портрет={"шкіра": ["#dbab95"], "очі": "#625448"})
         палітра = тіло["person"]["palette"]["value"]
         self.assertNotIn("practical", палітра)
-        self.assertEqual(палітра["person"]["hair"]["status"], "withheld")
-        self.assertNotIn("estimate_hex", палітра["person"]["hair"])
-        self.assertEqual(палітра["person"]["skin"]["estimate_hex"], "#dbab95")
+        self.assertNotIn("person", палітра)
+        портрет = тіло["person"]["colouring"]
+        self.assertEqual(портрет["hair"]["status"], "withheld")
+        self.assertNotIn("estimate_hex", портрет["hair"])
+        self.assertEqual(портрет["skin"]["estimate_hex"], "#dbab95")
         рядок, = рядки
         # колонки без факту в жодному рядку запит не несе (наряд Ядро-запит-складання-обсяг): класу нема — нема й колонки
         self.assertEqual(рядок.get("scheme_colour", "unknown"), "unknown")

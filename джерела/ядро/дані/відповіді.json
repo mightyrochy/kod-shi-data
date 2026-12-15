@@ -158,6 +158,11 @@
                       null
                     ]
                   },
+                  "visible_line": {
+                    "description": "If the upper and lower halves both have volume, record one line visible as worn on each of the relevant pieces, including visible outer layers and belts. Use none only if all these lines are known to be absent on that piece. Use null when uncertain or obscured.",
+                    "type": ["string", "null"],
+                    "enum": ["defined_waist", "closer_fit", "exposed_wrist", "exposed_neck", "exposed_ankle", "none", null]
+                  },
                   "hem_visible": {
                     "description": "Is this item's hem visible as worn in this outfit? Leave unknown when uncertain.",
                     "type": ["string", "null"],
@@ -184,6 +189,11 @@
                       "no",
                       null
                     ]
+                  },
+                  "material_role": {
+                    "description": "Only when your styling relies on this garment itself holding a firm outline without support (hold_shape) or falling in soft flowing folds (flow). State your intended effect, not a guess about the fabric. Otherwise omit.",
+                    "type": ["string", "null"],
+                    "enum": ["hold_shape", "flow", null]
                   },
                   "words": {
                     "type": [

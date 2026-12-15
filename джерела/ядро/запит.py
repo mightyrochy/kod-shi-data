@@ -278,7 +278,6 @@ def _палітра(ситуація, вид):
     план = getattr(ситуація, "план_палітри", None)
     if not план or вид not in ("складання", "опис"):
         return підсумок
-    особа = план.get("особа") or {}
     if вид == "опис":
         метал = (план.get("самозвіт") or {}).get("метал")
         if метал in ("золото", "срібло"):
@@ -286,8 +285,6 @@ def _палітра(ситуація, вид):
         return підсумок
 
     дані = {**підсумок["value"], **план.get("поля_дроту", {})}
-    if особа:
-        дані["person"] = особа
     if дані.get("scheme"):
         дані["scheme_colours"] = _кольори_дротом(план.get("кольори"))
     return {**підсумок, "value": дані}
@@ -343,11 +340,10 @@ def _людина(ситуація, профіль, вид, прогін=None):
             if фігура.get("заяви"):
                 тіло["statements"] = фігура["заяви"]
     людина = {"palette": _палітра(ситуація, вид), "body": тіло}
-    риси = getattr(ситуація, "риси_портрета", None)
-    if риси:
-        from face_features import для_моделі, ознаки
+    from .палітра_дня import портрет_для_стилістки
 
-        людина["colouring"] = для_моделі(ознаки(риси))
+    if портрет := портрет_для_стилістки(ситуація):
+        людина["colouring"] = портрет
     return людина
 
 
@@ -1316,6 +1312,11 @@ def запит(вид, пул, ситуація, профіль, *, образи
         "kinds_missing": [СЛОТИ[р["слот"]] for р in пул.нестача if р["є"] == 0],
         "answer_schema": deepcopy(розбір.схема(вид)),
     }
+    if вид in ("складання", "ремонт"):
+        тіло["task"]["rules"].append(
+            "Describe styling in worn, one row per relevant item. Record hem_visible and, "
+            "with outerwear, visible_under_coat for each item. When both halves have volume, give visible_line on each "
+            "relevant piece. Keep uncertain visibility null. Update these observations after a change.")
     if вид == "складання":
         тіло["addition_kinds"] = _ВИДИ_ДОПОВНЕНЬ
     if її:
