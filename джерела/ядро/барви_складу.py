@@ -1,7 +1,8 @@
 """Один запис видимих кольорів і обраної палітри для перевірок теми 2."""
 from dataclasses import dataclass, field
 
-from .відтінки import межі
+from .відтінки import блок as registered, межі
+from .поняття import НЕВІДОМО as UNKNOWN
 
 
 @dataclass(frozen=True)
@@ -76,3 +77,68 @@ def складу(речі, день, поза_каталогом, вдягнен
     видимість = видимість_речей(речі, вдягнено, врахувати_розстебнутий_шар=False)
     записи = {р.ід: кольори(р) for р in речі if видимість[р.ід] != "ні"} if палітра else {}
     return Барви(палітра, видимість, записи, поза_каталогом)
+
+
+def placements(item):
+    """Bind evidence by shade, not by palette order. Item shares are totals, never per-part estimates."""
+    facts = item.код or {}
+    rows = getattr(facts.get("colour_placements"), "значення", None)
+    palette = getattr(facts.get("colour"), "значення", None)
+    if not isinstance(rows, (tuple, list)):
+        return ()
+    shares = {entry["shade"]: entry.get("share") for entry in palette} if isinstance(palette, (tuple, list)) else {}
+    bound = []
+    for row in rows:
+        if not isinstance(row, dict) or not isinstance(row.get("part"), str) or not isinstance(row.get("role"), str):
+            continue
+        if row["role"] in (UNKNOWN, "none") or row["part"] in (UNKNOWN, "none"):
+            continue
+        entry = {"part": row["part"], "role": row["role"]}
+        shade = row.get("shade") or row.get("name")
+        key = registered(shade) if isinstance(shade, str) else None
+        if key is not None:
+            entry["shade"] = key
+            if shares.get(key) is not None:
+                entry["item_share"] = shares[key]
+        else:
+            name = row.get("name") or shade
+            if not isinstance(name, str) or name in ("unknown", UNKNOWN, "none"):
+                continue
+            entry["name"] = name
+        share = row.get("share")
+        if type(share) in (int, float) and 0 < share <= entry.get("item_share", 1):
+            entry["share"] = share
+        if entry not in bound:
+            bound.append(entry)
+    return tuple(bound)
+
+
+def print_shares(item, palette):
+    """Split out other parts only when every palette entry has an unambiguous role."""
+    rows = placements(item)
+    if not rows:
+        return [entry["share"] for entry in palette]
+    pattern_parts = {row["part"] for row in rows if row["role"] == "motif"}
+    shares = {entry["shade"]: entry["share"] for entry in palette}
+    groups = {}
+    for row in rows:
+        printed = row["role"] == "motif" or (
+            row["role"] == "ground" and (row["part"] == "body" or row["part"] in pattern_parts))
+        shade = row.get("shade")
+        if printed and shade not in shares:
+            return None
+        groups.setdefault(shade, []).append((printed, row.get("share")))
+    result = []
+    for shade, total in shares.items():
+        uses = groups.get(shade)
+        if not uses:
+            return None
+        if all(printed for printed, _ in uses):
+            result.append(total)
+        elif not any(printed for printed, _ in uses):
+            result.append(0)
+        elif all(area is not None for _, area in uses) and round(sum(area for _, area in uses), 4) == round(total, 4):
+            result.append(sum(area for printed, area in uses if printed))
+        else:
+            return None
+    return result

@@ -1321,6 +1321,9 @@ def підказка_фактів(опис, місце_речі=None, *, кар�
         'Keep other observed details in other_observations. Use an en dash for ranges.',
         'List the closest registered shades with the main body first. Include share only if given. colour_name is '
         'the everyday colour word the description itself uses for the main body. '
+        'For colour_placements link each visible part and role to its shade in colour. Use name for an unlisted '
+        'colour. Repeat a shade for separate uses. A placement share is its own fraction of the item, only if '
+        'explicitly given. Never copy an item shade share to its parts. Use face_a and face_b for reversible sides.',
         'Long sleeves=wrist, three-quarter=below_elbow.',
     ]
     if місце is not None:

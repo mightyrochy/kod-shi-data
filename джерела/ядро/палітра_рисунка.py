@@ -1,7 +1,7 @@
 """K-PAL-10 (тема 2). Основна барва принту та контраст його мотивів мають різні входи."""
 from колір_річ import нейтраль_меж, у_вікнах_палітри
 
-from .барви_складу import Висновок
+from .барви_складу import Висновок, print_shares
 from .запис import діє
 from .поняття import НЕ_ПЕВНИЙ
 from .порівняння_рисунків import _рисунки
@@ -29,11 +29,14 @@ def _домінанта(річ, принти, барви):
     частки = [в.get("share") for в in склад]
     if not all(type(ч) in (int, float) and 0 < ч <= 1 for ч in частки):
         return None
-    найбільша = max(частки)
+    printed = print_shares(річ, склад)
+    if not printed or not any(printed):
+        return None
+    найбільша = max(printed)
     # Неназвана частина теж може дорівнювати найбільшій або переважити її.
     if sum(частки) + найбільша <= 1:
         return None
-    провідні = [колір for колір, частка in zip(кольори, частки, strict=True) if частка == найбільша]
+    провідні = [колір for колір, частка in zip(кольори, printed, strict=True) if частка == найбільша]
     return провідні[0] if len(провідні) == 1 else None
 
 
