@@ -4886,6 +4886,27 @@
       {
        "properties": {
         "name": {
+         "const": "open_screen"
+        },
+        "args": {
+         "type": "object",
+         "additionalProperties": false,
+         "required": [
+          "id"
+         ],
+         "properties": {
+          "id": {
+           "type": "string",
+           "minLength": 1,
+           "description": "from screens"
+          }
+         }
+        }
+       }
+      },
+      {
+       "properties": {
+        "name": {
          "const": "save_scenario"
         },
         "args": {
@@ -5750,6 +5771,7 @@
      "properties": {
       "name": {
        "enum": [
+        "open_screen",
         "save_scenario",
         "list_scenarios",
         "open_scenario",
@@ -5787,7 +5809,7 @@
       },
       {
        "const": "palette_default_scheme",
-       "description": "рядок на екрані «Палітра» про схему й основу, які вона лишила стилістці, поки стилістка їх не обрала або не змогла обрати: за чим тоді збирається образ і скільки схем радить стилістка"
+       "description": "рядок на екрані «Палітра» про те, що обрано й що лишилося без вибору. Згадай лише названі частини та їхніх авторів із заяв"
       },
       {
        "const": "palette_stylist_choice",
@@ -6429,10 +6451,6 @@
           "description": "this item's colour is unknown, as neither a photo measured it nor a colour was named, so the item was not checked against her palette; a colour in words makes the check possible"
          },
          {
-          "const": "figure_needs_measurements",
-          "description": "how the item sits on her body is not judged: she has not named her height and at least three girths (shoulders, chest, waist, hips); with them it can be judged"
-         },
-         {
           "const": "maxi_holds",
           "description": "on her height the hem of this skirt falls to maxi, and maxi holds here: of the three supports maxi needs (height, lift of the shoes or the skirt's own volume) it has one (values: by — volume)"
          },
@@ -6778,7 +6796,7 @@
          },
          {
           "const": "stylist_chose_base",
-          "description": "the stylist chose the base, the outfit's main colour (values: base — the colour's name; shade — light, dark, absent means medium)"
+          "description": "the stylist chose the base, the outfit's main colour (values: base — the colour's name; shade — light or dark if known)"
          },
          {
           "const": "stylist_chose_saturation",
@@ -7294,7 +7312,7 @@
          },
          {
           "const": "item_longer_than_her_body",
-          "description": "on her height the item is longer than her body from the shop's measuring point: the hem pools on the floor (values: excess_cm)"
+          "description": "the shop's length exceeds the distance from the same reference point to the floor across the available ranges (min_excess_cm to max_excess_cm). For body_source height_estimate this is an estimate from her height. Ask her to check the length when trying it on. It does not establish how the garment will sit"
          },
          {
           "const": "item_longer_than_her_body_not_judged",
@@ -7921,12 +7939,16 @@
           "description": "the items named are neutrals of different families — one warm (camel, beige, brown, cream, olive, khaki), one cool (black, white, greys, navy) — within one step of lightness for certain; such a cross-family combination needs a clear step of lightness (values: none). The family is a prior for your explanation, not a filter. Said only when the records make the families and the missing step certain. Repair: for an item named, items for the same place that surely remove it, each already tried in this outfit; taking one is your choice"
          },
          {
+          "const": "material_role_conflict",
+          "description": "The observed shape retention and folds of this finished garment contradict the material_role you assigned. Revise the intended line. This concerns the intended effect only, not garment quality or fit on her body."
+         },
+         {
           "const": "outfit_shine_surfaces",
-          "description": "the items named are shine surfaces by their records — pronounced shine, mirror (patent, polished metal, metallic) or sparkle (lurex, sequins); jewellery, shoes and the bag count on equal terms with fabric (values: count — how many). This is a number for your judgement, not a fault: the shine budget of one or two surfaces is a rule of thumb without a source, so the code sets no limit. Said from two surfaces on; no repair"
+          "description": "count is the number of confirmed visible surfaces with pronounced, mirror or sparkling shine. This describes visual focus only. No limit or repair applies."
          },
          {
           "const": "outfit_lustre_backgrounds_several",
-          "description": "the items named have a soft lustre by their records (soft diffused highlight: silk crepe, washed sateen); soft lustre is a background that does not spend the shine budget, but there may only be one such background per outfit (values: count — how many). Said only when the records of two or more items name soft lustre for certain. Repair: for an item named, items for the same place that surely remove it, each already tried in this outfit; taking one is your choice"
+          "description": "count is the number of visible surfaces with confirmed soft lustre. Several soft backgrounds compete. Consider a single such background. Alternatives have been tried in this outfit."
          },
          {
           "const": "outfit_no_third_piece",
@@ -8581,8 +8603,40 @@
           "description": "check the pair against the hemline: under a midi the shoes that work are the ones that continue the line of the leg — a tone matched to the leg, a lift, a narrow shaft"
          },
          {
+          "const": "print_quiet_background",
+          "description": "You used this fine or low-contrast pattern as background."
+         },
+         {
+          "const": "print_no_lead",
+          "description": "Only supporting roles were assigned. Consider which print should lead."
+         },
+         {
           "const": "print_shapes_echo_keep",
-          "description": "motifs of different families echo each other in shape, and the mix holds on that: keep it (values: shape — curved or angular, prints — pattern codes)"
+          "description": "Visible prints echo curved or angular forms. This describes shape only."
+         },
+         {
+          "const": "print_colour_echo",
+          "description": "Visible all-over prints share the listed shade codes."
+         },
+         {
+          "const": "print_different_scale",
+          "description": "Visible prints differ in scale. Values follow item order."
+         },
+         {
+          "const": "print_family_separated",
+          "description": "Related prints differ in scale and also in texture, value or chroma."
+         },
+         {
+          "const": "print_family_close",
+          "description": "Measurements of the same kind show close scales in related prints. A soft caution."
+         },
+         {
+          "const": "print_same_size",
+          "description": "Matching measurements show equal scales. Consider varying the scale."
+         },
+         {
+          "const": "print_several_leads",
+          "description": "You assigned the lead to several prints. Consider which should lead."
          },
          {
           "const": "print_mix_no_shared_colour",
@@ -8746,7 +8800,7 @@
          },
          {
           "const": "outer_length_state_chosen_for_warmth",
-          "description": "the outer layer’s length and how it is worn are chosen for warmth (values: weather_band — the weather band code)"
+          "description": "in frost give warmth priority over proportion when choosing outerwear length and closure. Check repair outer_changes by option before changing a layer for appearance. Each pair shows before and after: longest confirmed hem or sleeve, front state, or possible insulation degrees per layer. Null means unknown. These facts alone do not measure warmth"
          },
          {
           "const": "fill_power_without_fill_weight",
@@ -8966,7 +9020,7 @@
          },
          {
           "const": "scheme_families_missing_on_big_items",
-          "description": "the scheme promises its colour families on the large items, and the outfit's large items do not carry all of them; an accessory may echo a family but not be its only carrier (values: scheme — scheme code, families — how many families the scheme has, present — how many of them are on the large items, missing — the words of the families that are missing; accessories_only — the families that are on accessories only)"
+          "description": "the scheme promises its colour families on the large items, and the outfit's large items do not carry all of them; an accessory may echo a family but not be its only carrier (values: scheme — scheme code, families — how many families the scheme has, present — how many are confirmed on visible large items, missing — only families certainly absent on those items; accessories_only — families that are on accessories only)"
          },
          {
           "const": "scheme_family_fix",
@@ -10130,7 +10184,7 @@
          },
          {
           "const": "shine_budget",
-          "description": "at most 1–2 shiny surfaces (K-MAT-04, K-MAT-04-L, K-MAT-04-A)"
+          "description": "Visible shine draws attention. Soft lustre can form one background across clothing and accessories (K-MAT-04, formerly also indexed as K-MAT-04-L and K-MAT-04-A)."
          },
          {
           "const": "print_budget",
@@ -10166,7 +10220,7 @@
          },
          {
           "const": "fabric_cut_formality",
-          "description": "the fabric and the cut of one item do not pull to different formality levels (K-MAT-02, K-MAT-01)"
+          "description": "Compare the formality of the fabric and cut (K-MAT-01). Shape retention or flow is a separate question about the intended silhouette (K-MAT-02)."
          },
          {
           "const": "scale_to_person",
@@ -10219,6 +10273,10 @@
          {
           "const": "face_colour_in_windows",
           "description": "the colour near the face lies in her palette windows (K-PAL-09, K-PAL-14)"
+         },
+         {
+          "const": "face_colour_in_scheme",
+          "description": "the colour near the face belongs to the chosen palette for the day (K-PAL-09)"
          },
          {
           "const": "colours_in_her_pairings",
@@ -10506,7 +10564,7 @@
          },
          {
           "const": "legs_without_own_layer",
-          "description": "between the lowest hem and the top of the shoes the legs are certainly bare, with no tights or full-length trousers, on a day that needs an outer layer outdoors; the coat does not give the legs their own warm layer"
+          "description": "the legs lack their own layer between the lower garment and the shoes on a day that needs outerwear. A closed outer layer may cover the gap"
          },
          {
           "const": "hem_position_unknown",
@@ -10519,6 +10577,10 @@
          {
           "const": "outfit_visible_hems_aligned",
           "description": "both hems are visible and their stated lengths match from the same reference point. This is a neutral observation"
+         },
+         {
+          "const": "full_volume_without_visible_line",
+          "description": "both top and bottom carry volume and the reported styling shows no defined waist, closer fit or exposed narrow point. A continuous outline can be deliberate. Respect her comfort and coverage. No change is required."
          },
          {
           "const": "outfit_visible_hem_at_widest_point",

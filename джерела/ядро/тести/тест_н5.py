@@ -122,15 +122,17 @@ class Н5(TestCase):
                     self.assertTrue(any(з["правило"] == "K-COL-03" for з in к.заяви_картки))
                     self.assertIsNone(к.дія_для_вибору)
                 else:
-                    self.assertEqual(стан, {"стан": "немає_входу", "поле": "профіль.колір"})
+                    self.assertEqual(стан, {"стан": "немає_входу", "поле": "палітра.основа"})
                     заява, = к.дія_для_вибору["statements"]
-                    self.assertEqual(заява["values"], {"scheme": "triad", "action": "add_portrait"})
+                    self.assertEqual(заява["values"], {"scheme": "triad"})
+                    self.assertEqual(заява["code"], "palette_scheme_anchor_missing")
                     self.assertFalse(any(з.get("поле") == "профіль.колір" for з in к.невідоме))
 
         давня_схема = Ситуація(1, {"схема": Факт("нема_такої", "форма")})
         _, план = знання.портрет_і_палітра({"профіль": профіль}, давня_схема)
         self.assertEqual(план["дані"]["unknown_scheme"], "нема_такої")
-        self.assertEqual(план["вибір_схеми"]["обрала"]["scheme"], "code_rank")
+        self.assertNotIn("вибір_схеми", план)
+        self.assertIsNone(план["кольори"])
 
     def test_сміливе_доходить_до_вибору(self):
         """Т45: модель бачить зауваження до сміливого образу і все одно може обрати його."""

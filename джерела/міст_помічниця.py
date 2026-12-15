@@ -185,7 +185,7 @@ def промпт(питання, довідка, стан_показу, розм
     """Промпт моделі: її питання, розмова досі, довідка про застосунок і стан (див. шапку)."""
     репліки = [{"from": "her" if р.get("хто") in ("людина", "вона") else "you", "text": str(р.get("текст") or ""),
                 **({"result": р["результат"]} if р.get("результат") else {})}
-               for р in розмова or [] if isinstance(р, dict) and (р.get("текст") or р.get("результат"))]
+               for р in розмова or [] if isinstance(р, dict) and (str(р.get("текст") or "").strip() or р.get("результат"))]
     дані = dict(question=str(питання or "").strip(), conversation=репліки,
                 app=str(довідка or "").strip(), state=стан(стан_показу))
     return _json.dumps(_ЗП.зібрати(ДОВІДКА, дані, мова_тексту=мова_тексту), ensure_ascii=False)
