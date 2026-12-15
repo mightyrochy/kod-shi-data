@@ -2727,8 +2727,11 @@ def _опис_keep_by():
                                   "item_id, kind — kind code, color — colour code)",
     "open_neckline_on_top_or_one_high_neck": "an item with an open neckline on top (a cardigan, a jacket, a "
                                              "V-neck), or keep only one high neckline",
-    "outer_length_state_chosen_for_warmth": "the outer layer’s length and how it is worn are chosen for warmth "
-                                           "(values: weather_band — the weather band code)",
+    "outer_length_state_chosen_for_warmth": "in frost give warmth priority over proportion when choosing outerwear "
+                                           "length and closure. Check repair outer_changes by option before changing "
+                                           "a layer for appearance. Each pair shows before and after: longest confirmed "
+                                           "hem or sleeve, front state, or possible insulation degrees per layer. "
+                                           "Null means unknown. These facts alone do not measure warmth",
     "fill_power_without_fill_weight": "fill power without fill weight is no warmth measure",
     "ask_fill_weight_or_ignore_fill_power": "ask for the weight of the filling, or do not use fill power in "
                                             "the decision at all",
@@ -3848,9 +3851,8 @@ if _спільні:
     "lightest_item_on_goal_zone": "the visible item covering the zone she wants to draw attention away from is certainly "
                                   "lighter, by a step of lightness, than every other visible major item, so it pulls "
                                   "the eye there",
-    "legs_without_own_layer": "between the lowest hem and the top of the shoes the legs are certainly bare, with no "
-                              "tights or full-length trousers, on a day that needs an outer layer outdoors; the coat "
-                              "does not give the legs their own warm layer",
+    "legs_without_own_layer": "the legs lack their own layer between the lower garment and the shoes on a day "
+                              "that needs outerwear. A closed outer layer may cover the gap",
     "hem_position_unknown": "the item record does not say where the hem falls relative to the widest point of the "
                             "area she wants to give less emphasis",
     "hem_near_widest_point_of_goal_zone": "the possible positions of the hem include the widest point of the "
