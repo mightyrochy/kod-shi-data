@@ -182,7 +182,7 @@
       let record;
       if(savedDescription(p)){
         record=await записЗаОписомП(savedDescription(p),{},p.мітки_речі.slot ?? p.мітки_речі.місце,
-                                      p.мітки_речі.raw?.photo_kind);
+                                      p.мітки_речі.raw?.photo_kind, p.мітки_речі.raw?.body_evidence);
       }else{
         const img=new Image();img.src=p.image;await img.decode();
         if(!current(ctx)||!button.isConnected)return;
