@@ -3612,7 +3612,8 @@ _ОПИСИ_КЛІТИНОК = {
                          "the formality of the items spreads over at most 2 steps, or a high-low mix is declared "
                          "(K-KOH-02, K-SHO-03)"),
     "shine_budget": ("як помітний блиск і м’який полиск працюють у видимій частині образу",
-                     "Visible shine draws attention. Soft lustre can form one background (K-MAT-04)."),
+                     "Visible shine draws attention. Soft lustre can form one background across clothing and "
+                     "accessories (K-MAT-04, formerly also indexed as K-MAT-04-L and K-MAT-04-A)."),
     "print_budget": ("візерунки поєднуються за мотивом і масштабом",
                      "prints share a common thread and differ in scale (K-COL-10, R-PRN-03, R-PRN-02)"),
     "layering_depth": ("чітко видно перехід від одного шару до іншого",
