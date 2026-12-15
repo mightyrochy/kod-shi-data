@@ -10,7 +10,8 @@ from pathlib import Path
 from внутрішня_мова import КОДИ_БРАКУ_СХЕМИ
 from межа_текстів import ВІДОМЕ, ІдУТілі, Межа, пояснити_повтор
 from сценарій import МЕЖІ_СМУГ, МЕЖІ_СМУГ_ДЛЯ_МОДЕЛІ
-from . import відомі_пари, додатки, задуми, знання, придатність, розбір, силует
+from .придатність import тепло_стилістці as _тепло, щабель_стилістці as _щабель
+from . import види_доповнень, відомі_пари, додатки, задуми, знання, придатність, розбір, силует
 from . import назва_з_запису
 from .поняття import Запит, Збій, НЕВІДОМО, НЕ_КАЗАЛА, НЕ_ПЕВНИЙ
 from .картка import ПОЛЯ_ДНЯ, значення_для_картки, слова_дня
@@ -668,35 +669,6 @@ def договір_картки(межа, мова, збій=None):
     return {"role": "Ти стилістка Люстерка.", "rules": правила, "states": стани + заяви}
 
 
-def _щабель(річ, поле):
-    """Щабель шкали запису речі назвою: «everyday–neat» — діапазон, «light or medium» — «не певний»; нема — «unknown»."""
-    факт = (річ.код or {}).get(поле)
-    if факт is None:
-        return "unknown"
-    if факт.значення == НЕ_ПЕВНИЙ and факт.межі:
-        return " or ".join(факт.межі)
-    return _значення(факт.значення)
-
-
-_УТЕПЛЕННЯ = {"none": "no", "light": "light", "warm": "warm"}
-
-
-def _тепло(річ):
-    """Тепло речі стилістці: щабель шкали `warmth` запису; у речі без цієї шкали (взуття, головний убір) — ступінь її
-    утеплення (`придатність.ступені_утеплення`): «light insulation», «warm insulation», «no insulation», «не певний» — як у шкали,
-    «light or warm insulation»; нема — «unknown». Опис каже сезон словами крамниці, а судити тепло ключ `description`
-    велить лише цією колонкою (рішення 03.12 (7)): без утеплення взуття в ній стояло б «unknown» на кожну пару (дошка
-    17645)."""
-    if придатність.лише_захист(річ):
-        return "shell only, no confirmed insulating function"
-    if "warmth" in (річ.код or {}):
-        return _щабель(річ, "warmth")
-    ступені = придатність.ступені_утеплення(річ)
-    if not ступені or not all(isinstance(с, str) and с in _УТЕПЛЕННЯ for с in ступені):
-        return "unknown"
-    return " or ".join(_УТЕПЛЕННЯ[с] for с in ступені) + " insulation"
-
-
 def _ознаки_коду(річ):
     """Готує факти картки з запису, точну висоту підбора передає лише зі свідчення крамниці."""
     from .під_день import точна_мірка_підбора
@@ -1198,10 +1170,11 @@ def _місця_запиту(вид, номери, групи, черга, ск�
 
 
 _ФОРМАТИ_РУК = {"складання": "outfit_assembly", "ремонт": "outfit_repair", "вибір": "outfit_choice"}
+_ВИДИ_ДОПОВНЕНЬ = (*види_доповнень.КОДИ, "other")
 
 
 def _формат_руки(вид, договір, номери, вироки):
-    """Звужує схему локального декодера до адрес, які везе цей запит."""
+    """Звужує схему локального декодера до дозволених кодів і адрес цього запиту."""
     схема = deepcopy(договір)
     поля = схема["properties"]
     образи = [о["id"] for о in вироки]
@@ -1215,6 +1188,7 @@ def _формат_руки(вид, договір, номери, вироки):
             поля["accept"]["maxItems"] = 0
     else:
         рядок = поля["outfits"]["items"]["properties"]
+        рядок["additions"]["items"]["properties"]["kind"]["enum"] = list(_ВИДИ_ДОПОВНЕНЬ)
         if номери:
             рядок["items"]["items"]["enum"] = list(номери)
         варіанти = {}
@@ -1327,9 +1301,11 @@ def запит(вид, пул, ситуація, профіль, *, образи
     }
     if вид in ("складання", "ремонт"):
         тіло["task"]["rules"].append(
-            "Describe styling in worn, one row per relevant item. Record hem_visible and visible_under_coat "
-            "where styling affects the outline. When both halves have volume, report visible_line on each "
+            "Describe styling in worn, one row per relevant item. Record hem_visible and, "
+            "with outerwear, visible_under_coat for each item. When both halves have volume, give visible_line on each "
             "relevant piece. Keep uncertain visibility null. Update these observations after a change.")
+    if вид == "складання":
+        тіло["addition_kinds"] = _ВИДИ_ДОПОВНЕНЬ
     if її:
         _її_речі_у_запиті(тіло, ситуація, її, складання=повний_пул)
     if повний_пул and пул.бажані:
