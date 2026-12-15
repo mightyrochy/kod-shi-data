@@ -16,10 +16,9 @@ from slots import ВЕЛИКІ_ПОВЕРХНІ
 
 
 def _точка(річ):
-    колір = річ.поля.get("колір")
-    if колір and isinstance(колір.значення, dict) and "відтінки" not in колір.значення:
-        return колір.значення.get("lab")
-    return None
+    from ..барви_складу import точка_факту
+
+    return точка_факту(річ.поля.get("колір"))
 
 
 def мовчить(код, річ):
