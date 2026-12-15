@@ -10,13 +10,14 @@ from dataclasses import dataclass
 _ПОМІТНІ = frozenset(("fashion_forward", "editorial", "statement"))
 
 
+_КОДИ = {к: к for к in НАМІРИ}
+_КОДИ.update({"fashion-forward": "fashion_forward", "comfort-first": "comfort_first",
+              "context-optimal": "context_optimal"})
+
+
 def код(значення):
-    """Старі записи вживають дефіс у тому самому коді наміру."""
-    if isinstance(значення, str):
-        назва = значення.strip().lower().replace("-", "_")
-        if назва in НАМІРИ:
-            return назва
-    return None
+    """Лише коди договору та їхній попередній запис із дефісом."""
+    return _КОДИ.get(значення) if isinstance(значення, str) else None
 
 
 @dataclass(frozen=True)
