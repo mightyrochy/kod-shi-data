@@ -56,6 +56,10 @@ class ПідставаОснови(TestCase):
         self.assertIsInstance(склад, СкладКартки)
         self.assertCountEqual(склад.суд["носії_основи"], носії)
         склад = СкладКартки.з_json(json.loads(json.dumps(склад.в_json())))
+        без_вироку = склад.в_json()
+        без_вироку.pop("суд")
+        раніше = запит.межа_картки(СкладКартки.з_json(без_вироку), self.день, записи=кандидати.записи)
+        self.assertFalse(any(ф.get("part") == "base" for ф in раніше.факти.values()))
         межа = запит.межа_картки(склад, self.день, записи=кандидати.записи)
         вибори = {ф["state"]: ф for ф in межа.факти.values() if ф["state"].startswith("stylist_chose_")}
         схема = вибори["stylist_chose_scheme"]
