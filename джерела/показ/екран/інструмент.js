@@ -92,10 +92,10 @@ function карткаІнструментаП(р){
     /* рядок речі — той самий, що в пари під ціною каблука (`рядокЗмінноїПари`: мініатюра, назва-посилання, крамниця ·
        ціна), у порядку, в якому код їх радить; нема жодної — карти без рядків: «нема» каже репліка */
     (р.варіанти || []).forEach((в, н) => к.appendChild(рядокЗмінноїПари(в, {позиціяКупівлі: в.номер || н + 1})));
-    if (р.варіанти?.length && window.Rack){
+    if (р.варіанти?.length && globalThis.Rack){
       const дія = к.appendChild(ел('button', 'текст', 'Відкрити знайдені речі'));
       дія.type = 'button';
-      дія.addEventListener('click', () => window.Rack.showFound(р));
+      дія.addEventListener('click', () => globalThis.Rack.showFound(р));
     }
   }
   else if (р.tool === 'purchase_photo' && р.done){

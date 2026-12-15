@@ -653,7 +653,7 @@
       const {ux:key,value=''}=button.dataset;
       if(button.closest('[hidden]'))continue;
       if(key==='take-photo'||key==='rack-advice'||key==='rack-photo-buy'){
-        const label=key==='rack-photo-buy'?'Підготувати порівняння за фото':key==='take-photo'?'Підготувати питання про мою річ із фото':'Підготувати питання про покупку';
+        const label=key==='rack-photo-buy'?'Запитати про річ із магазину за фото':key==='take-photo'?'Підготувати питання про мою річ із фото':'Підготувати питання про покупку';
         offer(button,key,value,label,async()=>{
           if(key==='take-photo')R.startWords('Збери образ під мою річ.');
           else await registrations[key]();
