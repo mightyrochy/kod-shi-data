@@ -122,6 +122,17 @@
 обидві речі. Для тверджень, що суперечать одне одному, потрібні обидва свідчення. Статистичної
 схожості окремого речення з правильною відповіддю недостатньо для вибору між ними.
 
+## Що можна звірити з фото
+
+Є 14 спільних ID в додатковій розмітці з незміненим описом і в 300 знімках з
+`ohliad-zapysu/foto`. Порівняли прогнози без навчання на крамниці кожної речі з двома
+незалежними читаннями одного збереженого кадру. GPT-6.1 Terra та GPT-6.2 Sol бачили лише
+фото й запитання. Із 42 запитань погодили конкретні значення в 32. На 9 пропозицій
+із балом від 0,9 вони обидва підтвердили 6, залишили неперевіреними 3. У ж-09027 та
+ж-09047 одна підошва не свідчить про закриту п'яту. Опис ж-09047 згадує п'ять фото.
+Це не доказ помилки опису. Серед погоджених відповідей про відкритість немає жодної
+відкритої п'яти або відкритих пальців. Переносити результат на все взуття не можна.
+
 ## Відтворення
 
 Запуск із цієї теки на Python 3.12 у чистому середовищі. Файли MiniLM завантажуються один раз.
@@ -143,6 +154,7 @@ echo '{"slot":"top","description":"The shirt is on a hanger. The collar is white
 echo '{"slot":"shoes","description":"These are black leather shoes. The toes are closed and square. The heel is open, with a thin slingback strap."}' | python evidence.py "$t" answer.npz
 python queue_items.py questions.jsonl.gz > "$t/packets.jsonl"
 python replay.py
+python photo.py
 python ownership.py "$t" answer.npz
 python ownership.py "$t" paired.npz
 python unseen.py "$t" answer.npz paired.npz
