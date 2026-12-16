@@ -2813,10 +2813,8 @@ def _опис_keep_by():
                                       "faster",
     "clean_after_each_outing_or_sturdier_layer": "clean it after every outing; for slush a sturdier outer "
                                                  "layer, and keep the wool for dry frost",
-    "suede_under_salt_no_home_cleaning": "if road salt reaches suede, which a snowy frost may bring, it is not cleaned "
-                                         "at home",
-    "professional_cleaning_or_suede_spray": "professional cleaning rather than at home; a protective spray in "
-                                            "thin coats after each wetting is only a hint",
+    "suede_under_salt_no_home_cleaning": "salt in slush can stain suede or nubuck",
+    "professional_cleaning_or_suede_spray": "follow the maker's care instructions or consult a professional cleaner",
     # ── ОБІЦЯНКА СХЕМИ ПАЛІТРИ (П-6: K-COL-03) ──
     "scheme_promised_accent_all_neutral": "the scheme promises neutrals and an accent, and not one measured "
                                           "item of the outfit carries colour: that is an unfulfilled scheme, "
@@ -2835,13 +2833,10 @@ def _опис_keep_by():
     "keep_one_coloured_rest_neutral": "keep one hue coloured, with its echo, and make the rest neutral of the same "
                                       "lightness band (values, when the accent is declared: keep — slot codes to "
                                       "keep coloured, quiet — slot codes to make neutral)",
-    "scheme_families_missing_on_big_items": "the scheme promises its colour families on the large items, and "
-                                            "the outfit's large items do not carry all of them; an accessory "
-                                            "may echo a family but not be its only carrier (values: scheme — "
-                                            "scheme code, families — how many families the scheme has, "
-                                            "present — how many are confirmed on visible large items, missing — "
-                                            "only families certainly absent on those items; accessories_only — "
-                                            "families that are on accessories only)",
+    "scheme_families_missing_on_big_items": "a required family is missing from the visible outfit. In a triad, "
+                                            "each family needs a large item. In a complementary pair, one family "
+                                            "may be a small accent or muted. Check missing for the absent families "
+                                            "and accessories_only for those seen only on accessories.",
     "scheme_family_fix": "what to do for the scheme's family (values: family — the family's word; action — "
                          "replace: replace an item in the slot with it, add_layer: add it as a layer, "
                          "rebuild: a separate top and bottom instead of a whole item, elsewhere: it exists "
@@ -3452,14 +3447,8 @@ def _опис_keep_by():
     "shown_before_last_resort": "items with «shown_before» stood in her outfits of the earlier set for this case: "
                                 "take one only when the pool has no other fitting item of the same kind — she "
                                 "asked for variety",
-    "scheme_large_items_carry": "each colour family of the scheme sits on ITS OWN large item (top, bottom or "
-                                "dress, a second layer, the outer layer), in roughly equal areas; bag, shoes and "
-                                "jewellery may repeat one of them but do not carry the scheme by themselves: an "
-                                "outfit with colour only on accessories does not keep this scheme; with the metal "
-                                "— no more than three colour families; when choice is her, the scheme is her own explicit "
-                                "choice and an outfit whose large items miss a family the pool holds is a gate, not a "
-                                "remark (values: scheme; families — colour codes, or the shop's word when the colour "
-                                "has no code; choice — her when she picked the scheme herself)",
+    "scheme_large_items_carry": "in a triad, each family needs its own large item. In a complementary pair, "
+                                "one family may be a small accent or muted. Choice her means she chose the scheme.",
     "scheme_needs_colour": "an outfit in which NO item carries colour does not keep this scheme — that is "
                            "blandness, not calm (values: scheme; colour_kinds — the kinds the scheme gives "
                            "colour)",
@@ -3674,8 +3663,6 @@ _ОПИСИ_КЛІТИНОК = {
     # палітра (K-PAL)
     "face_colour_in_windows": ("колір біля обличчя входить до твоєї палітри",
                                "the colour near the face lies in her palette windows (K-PAL-09, K-PAL-14)"),
-    "face_colour_in_scheme": ("колір біля обличчя входить до обраної палітри дня",
-                               "the colour near the face belongs to the chosen palette for the day (K-PAL-09)"),
     "colours_in_her_pairings": ("кольори образу пасують одне одному в межах твоєї палітри",
                                 "the colours of the outfit follow the logic of her pairings (K-PAL-15)"),
     "print_dominant_hers": ("провідний колір візерунка пасує твоїй палітрі",

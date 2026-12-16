@@ -30,11 +30,8 @@ def виразний(річ):
     from .річ import носії
 
     for ч in носії(річ):
-        if "print" not in (ч.код or {}):
-            if ч.поля["візерунок"].значення not in (НЕВІДОМО, НЕ_ПЕВНИЙ, "solid", "однотон", "однотонний"):
-                return True
-        elif any(п.get("contrast") == "high" and п.get("scale") in ("small", "medium", "large")
-                 for п in спостереження(ч) or ()):
+        if any(п.get("contrast") == "high" and п.get("scale") in ("small", "medium", "large")
+               for п in спостереження(ч) or ()):
             return True
     return False
 

@@ -113,18 +113,40 @@ class РемонтЗаПричиною(unittest.TestCase):
 
     def test_рівний_жереб_від_сіду_а_не_порядок_пулу(self):
         речі = [_річ("а", "верх", "everyday"), _річ("б", "низ", "everyday"), _річ("в", "взуття", "formal")]
-        заміни = _заміни(*(("взуття", щабель) for щабель in ("neat", "smart", "everyday–neat", "neat–smart",
-                                                             "everyday–smart", "neat")))
+        from hashlib import blake2s
+        from unittest.mock import patch
+
+        # Рівно дві повні вибірки однаково придатних адрес.
         скільки = величини.ДОБІР["вибір_виду"]
-        навпаки = dict(reversed(list(заміни.items())))
-        бачено = set()
-        for сід in range(40):
-            (ід, ряд), = величини.варіанти(речі, _день(), заміни, сід)["outfit_dressiness_gap"]
+        заміни = _заміни(*[("взуття", "neat")] * (2 * скільки))
+        код = "outfit_dressiness_gap"
+
+        def вибрати(пул, сід):
+            (ід, ряд), = величини.варіанти(речі, _день(), пул, сід)[код]
             self.assertEqual((ід, len(ряд)), ("в", скільки))
-            self.assertEqual(величини.варіанти(речі, _день(), навпаки, сід)["outfit_dressiness_gap"], ((ід, ряд),))
-            бачено.update(ряд)
-        # кожна придатна заміна випадає за якогось сіду — не перші з черги
-        self.assertEqual(бачено, set(заміни))
+            return ряд
+
+        # Інверсія кожного біта міняє порядок усіх жеребків на зворотний.
+        # Якщо адреса має перевагу понад жереб, дві половини вже не доповнюють одна одну.
+        class ОберненийВідбиток:
+            def __init__(self, *args, **kwargs):
+                self.відбиток = blake2s(*args, **kwargs).digest()
+
+            def digest(self):
+                return bytes(255 - байт for байт in self.відбиток)
+
+        входи = []
+        for сід in (0, 1):
+            with self.subTest(сід=сід):
+                with patch.object(величини, "blake2s", wraps=blake2s) as відбиток:
+                    прямий = вибрати(заміни, сід)
+                входи.append({виклик.args[0] for виклик in відбиток.call_args_list})
+                self.assertEqual(вибрати(dict(reversed(заміни.items())), сід), прямий)
+                with patch.object(величини, "blake2s", ОберненийВідбиток):
+                    обернений = вибрати(заміни, сід)
+                self.assertEqual(set(прямий + обернений), set(заміни))
+        self.assertEqual([len(ряд) for ряд in входи], [len(заміни)] * 2)
+        self.assertTrue(входи[0].isdisjoint(входи[1]), "сід руки змінює жереб кожної адреси")
 
     def test_ремонт_заяви_номерами_а_без_варіантів_ремонту_нема(self):
         речі = [_річ("а", "верх", "everyday"), _річ("б", "низ", "everyday"), _річ("в", "взуття", "formal")]
@@ -248,10 +270,8 @@ class ЛишеТеЩоКорпусДаєКоду(unittest.TestCase):
 
     РЕЧІ = ("ж-07026@feelyou.com.ua", "ж-09872@emmeliedelage.com", "ж-04773@alot.com.ua", "ж-13353@nyni.shop",
             "ж53-bfbd4cf0b212eaa924af@favoriteshoes.com.ua")
-    # правило → рішення реєстру суду з корпусу
-    НЕ_КОДОМ = {"K-CRA-04": "не кодом", "K-ACC-13": "не кодом", "K-SHO-10": "не кодом", "K-OUT-30": "не кодом",
-                "K-CRA-06": "не кодом", "K-SHO-04": "без входу", "K-COMP-05": "без входу", "K-COL-05": "без входу",
-                "K-OUT-24": "без входу"}
+    НЕ_КОДОМ = ("K-CRA-04", "K-ACC-13", "K-SHO-10", "K-OUT-30", "K-CRA-06", "K-SHO-04", "K-COMP-05",
+                "K-COL-05", "K-OUT-24")
 
     def test_суд_не_передає_правил_які_корпус_дає_стилістці_словом(self):
         from ядро import пул, розбір, суд
@@ -277,12 +297,12 @@ class ЛишеТеЩоКорпусДаєКоду(unittest.TestCase):
             self.assertNotIn(пункт, вирок.чекліст)
         self.assertIn("excess.single_focus", вирок.чекліст)   # K-CRA-02 у ньому суд і далі передає
 
-    def test_кожне_правило_позначено_причиною_з_рішенням_реєстру(self):
+    def test_правила_реєстру_не_потрапляють_у_чекліст_стилістки(self):
         from ядро import знання
 
-        for правило, рішення in self.НЕ_КОДОМ.items():
-            причина = знання.ПРАВИЛА[правило].get("не_передавати") or ""
-            self.assertTrue(причина.startswith(f"Реєстр суду з корпусу: {рішення}."), правило)
+        стан = {"стан": "суджено", "результат": 1}
+        чекліст = dict.fromkeys((*self.НЕ_КОДОМ, "K-SHO-02"), стан)
+        self.assertEqual(знання.для_стилістки(чекліст), {"K-SHO-02": стан})
 
 
 if __name__ == "__main__":
