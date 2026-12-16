@@ -1368,7 +1368,7 @@ async function звіритиКодРечіДоФотоП(){
     const ключ = "дзеркало:речі:1:" + w.MirrorRoom.activeProfile();
     const своєФото = "data:image/jpeg;base64,AAAA";
     await w.писатиКв(ключ, {version: 1, closet: [{id: "own-1", name: "Моя блуза", image: своєФото,
-      slot: "top", hue: "лимонний"}], outfit: {sets: [[], []]}, saved: [], compare: {}});
+      slot: "top", hue: "лимонний"}, {id: "own-2", name: "Сорочка", image: своєФото, slot: "top"}], outfit: {sets: [[], []]}, saved: [], compare: {}});
     w.Image = class { naturalWidth = 400; naturalHeight = 600; async decode(){} };
     const дія = ім => d.querySelector('[data-ux="' + ім + '"]');
     w.MirrorRoom.route("бібліотека");
@@ -1389,14 +1389,30 @@ async function звіритиКодРечіДоФотоП(){
          && своя.мітки_речі?.description === опис && своя.мітки_речі.code.sleeve_length === "wrist"
          && своя.image === своєФото && своя.hue === "лимонний" && своя.id === "own-1", своя);
     const flatDescription = "The pale yellow shirt has long sleeves with button cuffs.";
-    const flat = await w.eval('записЗаОписомП(' + JSON.stringify(flatDescription) + ', {}, "top", "shirt", [])');
-    const refreshed = await w.eval('записЗаОписомП(' + JSON.stringify(flat.description) +
-      ', {}, "top", "shirt", ' + JSON.stringify(flat.raw.body_evidence) + ')');
-    тест("Без видимої манжети на руці дочитування й оновлення зберігають опис і не вгадують зап’ясток",
-         [flat, refreshed].every(record => record.description === flatDescription &&
-           record.code.sleeve_length === "unknown" && record.raw.code.sleeve_length === "wrist" &&
-           record.code.print === "none" && record.raw.body_evidence.length === 0) &&
-         промптиФото.length === до + 1, {flat, refreshed});
+    w.MirrorRoom.route("бібліотека");
+    дія("closet").click();
+    const hanger = () => d.querySelector('[data-ux="rack-item"][data-value="own-2"]');
+    await чекатиНа(hanger, "show hanger photo");
+    hanger().click();
+    await чекатиНа(() => дія("rack-describe")?.dataset.value === "own-2", "describe the shirt");
+    відповідьФото = JSON.stringify({items: [{photo: "ф1", name: "Shirt", kind: "shirt", slot: "top",
+      description: flatDescription, body_evidence: []}]});
+    const extract = w.__фактиФото;
+    w.__фактиФото = () => { throw Error("temporary failure"); };
+    const describe = async () => {
+      const button = дія("rack-describe");
+      button.click();
+      await чекатиНа(() => дія("rack-describe") && дія("rack-describe") !== button, "save wardrobe record");
+      return (await w.читатиКв(ключ)).closet[1].мітки_речі;
+    };
+    const flat = await describe();
+    w.__фактиФото = extract;
+    const refreshed = await describe();
+    тест("Після збою обробки опису гардероб пам’ятає відсутність орієнтирів і не вгадує зап’ясток",
+         !flat.code && flat.description === flatDescription && flat.raw.body_evidence?.length === 0 &&
+         refreshed.description === flatDescription && refreshed.code?.sleeve_length === "unknown" &&
+         refreshed.raw.code.sleeve_length === "wrist" && refreshed.code.print === "none" &&
+         refreshed.raw.body_evidence.length === 0 && промптиФото.length === до + 2, {flat, refreshed});
     тест("без винятків", помилки.length === 0, помилки);
   } finally { міст.закрити(); дом.window.close(); }
 }
