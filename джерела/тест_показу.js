@@ -1333,9 +1333,9 @@ async function звіритиКодРечіДоФотоП(){
     тест("#5873: непідтверджені місця (низ, взуття) попри owner='mine' лишаються чия='невідомо'",
          заСлотом("верх")?.чия === "моя" && заСлотом("низ")?.чия === "невідомо" && заСлотом("взуття")?.чия === "невідомо",
          (кілька.речі_з_фото || []).map(р => ({ід: р.ід, слот: р.слот, чия: р.чия})));
-    const опис = 'The pale yellow shirt has long sleeves with button cuffs.';
+    const опис = 'The pale yellow shirt has long sleeves with button cuffs at the wrists.';
     відповідьФото = JSON.stringify({items: [{photo: "ф2", name: "Yellow shirt", slot: "top", kind: "shirt",
-      description: опис, owner: "mine"}]});
+      description: опис, body_evidence: ["cuff"], owner: "mine"}]});
     const запитиФактів = [];
     /* Друга відповідь — дочитування полів, які читають правила, а перша їх не дала (`запис.поля_без_входу`). */
     w.__фактиФото = п => { запитиФактів.push(п);
@@ -1376,7 +1376,7 @@ async function звіритиКодРечіДоФотоП(){
     await чекатиНа(() => дія("rack-item"), "показати її збережену річ");
     дія("rack-item").click();
     await чекатиНа(() => дія("rack-describe"), "окрема згода на опис фото");
-    відповідьФото = JSON.stringify({items: [{photo: "ф1", name: "Shirt", kind: "shirt", slot: "top", description: опис}]});
+    відповідьФото = JSON.stringify({items: [{photo: "ф1", name: "Shirt", kind: "shirt", slot: "top", description: опис, body_evidence: ["cuff"]}]});
     const до = промптиФото.length;
     for (let крок = 1; крок <= 2; крок++){
       const кнопка = дія("rack-describe");
@@ -1388,6 +1388,15 @@ async function звіритиКодРечіДоФотоП(){
          промптиФото.length === до + 1 && промптиФото[до].caption === своя.name && запитиФактів.length === 6
          && своя.мітки_речі?.description === опис && своя.мітки_речі.code.sleeve_length === "wrist"
          && своя.image === своєФото && своя.hue === "лимонний" && своя.id === "own-1", своя);
+    const flatDescription = "The pale yellow shirt has long sleeves with button cuffs.";
+    const flat = await w.eval('записЗаОписомП(' + JSON.stringify(flatDescription) + ', {}, "top", "shirt", [])');
+    const refreshed = await w.eval('записЗаОписомП(' + JSON.stringify(flat.description) +
+      ', {}, "top", "shirt", ' + JSON.stringify(flat.raw.body_evidence) + ')');
+    тест("Без видимої манжети на руці дочитування й оновлення зберігають опис і не вгадують зап’ясток",
+         [flat, refreshed].every(record => record.description === flatDescription &&
+           record.code.sleeve_length === "unknown" && record.raw.code.sleeve_length === "wrist" &&
+           record.code.print === "none" && record.raw.body_evidence.length === 0) &&
+         промптиФото.length === до + 1, {flat, refreshed});
     тест("без винятків", помилки.length === 0, помилки);
   } finally { міст.закрити(); дом.window.close(); }
 }
