@@ -1616,6 +1616,7 @@ class ДоговірН2(TestCase):
                         self.assertEqual(bool(ціль), джерело == "її_слова")
                         if ціль:
                             self.assertEqual(ціль["goal"]["quote"], сказала["мета"].уривок)
+                            self.assertEqual(ціль["goal"]["source"], "her_words")
                         if класи:
                             self.assertIn(f"explain the silhouette in {адреса}.", правила)
 
