@@ -19,6 +19,8 @@ from .поняття import Запит, Збій, НЕВІДОМО, НЕ_КАЗ�
 from .картка import ПОЛЯ_ДНЯ, значення_для_картки, слова_дня
 from .вимоги import Звірка, бажання as _бажання_дня
 from .пул import ДОБІР, СЛОТИ, черга_слота
+from .правила_речі.реєстри import реєстри_запису
+from .річ import носії as носії_речі
 
 НАРЯД = None
 with Path(__file__).with_name("дані").joinpath("запити.json").open(encoding="utf-8") as _файл:
@@ -47,7 +49,7 @@ _ПОЛЯ_РЕЧІ = {
 # (довжина виробу в см і решта мірок поля рядка `мірки_крамниці` доходять, як і доти; паспорт Посадка, п.17), а їхнє
 # джерело — крамницю — раз називають ключі пулу (`_ключі_пулу`; Посадка, п.4). Колонок кодів, їхніх джерел
 # (`sources`) і стислого рядка нема: жоден факт про річ не йде стилістці двічі.
-_КОЛОНКИ = ("n", "price", "kind", "description", "warmth", "dressiness", "scheme_colour", "garment_length",
+_КОЛОНКИ = ("n", "price", "kind", "description", "warmth", "dressiness", "register", "scheme_colour", "garment_length",
             "shop_measurements", "shop_composition", "shop_weather", "reason")
 # Колонки, які рядок пулу несе завжди: номер, ціна, місце й опис — без них речі не назвати, не скласти й не обрати;
 # решта колонок стоїть у запиті, лише коли хоч один надісланий рядок має в ній факт.
@@ -100,6 +102,9 @@ def _ключі_пулу(колонки):
                    "an item without this scale (shoes, hats) shows its insulation instead: none, light or warm"),
         ("dressiness", "the item's dressiness: " + " < ".join(ШКАЛИ["ошатність"])
                        + "; a–b is a range, a or b is uncertain"),
+        ("register", "the style registers the model read from the photo and the item evidence, each as code:confidence "
+                     "(h high, m medium, l low); a signal about the item's style, not a rule or a match to the "
+                     "occasion"),
         ("garment_length", "the shop's garment length; reference is where it is measured from"),
         ("shop_measurements", "other garment measurements given by the shop; described lists garment and sleeve "
                               "lengths from the shop's text as [what, value or range, unit, size, from, to]; null is "
@@ -775,11 +780,22 @@ def _погода_крамниці(річ):
 КОЛІР_ДРОТОМ = {"схема": "scheme", "акцент": "accent", "нейтраль": "neutral", "решта": "other", "невідомо": "unknown"}
 
 
+_ДОВІРА_ДРОТОМ = {"high": "h", "medium": "m", "low": "l"}
+
+
+def _реєстр(річ):
+    """Реєстри запису речі й частин її комплекту — «код:довіра» через кому (K-REG-03: сигнал, не ворота); лише коди
+    реєстрів корпусу, слова моделі поза ними й записи без довіри — ні (`правила_речі.реєстри.реєстри_запису`)."""
+    пари = dict.fromkeys(п for частина in носії_речі(річ) for п in реєстри_запису(частина))
+    return ",".join(f"{стиль}:{_ДОВІРА_ДРОТОМ[довіра]}" for стиль, довіра in пари)
+
+
 def _рядок(н, річ, кандидат):
     """Кандидат стилістці: опис запису речі й лише те, чого опис не каже (`_КОЛОНКИ`)."""
     колір = кандидат.get("факти_рангу", {}).get("колір")
     return {"n": н, "price": _значення(річ.ціна), "kind": СЛОТИ[річ.слот], "description": _значення(річ.опис),
             "warmth": _тепло(річ), "dressiness": _щабель(річ, "dressiness"),
+            "register": _реєстр(річ) or "unknown",
             "scheme_colour": КОЛІР_ДРОТОМ.get(колір, "unknown"),
             "garment_length": _значення(річ.поля["довжина_виробу"].значення),
             "shop_measurements": _компактні_мірки(річ) or "unknown",
