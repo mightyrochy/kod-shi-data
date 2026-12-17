@@ -67,9 +67,9 @@ class СмугиВиду(TestCase):
         self.assertIn("плащ", {р["ід"] for р in показ.речі})
         # знахідки коду зі словами для неї, а не «не знаю» (#6372)
         знахідки = {з["ід"]: з for з in показ.заяви_картки if з["код"] in ("day_kind_unavailable", "weather_from_date")}
-        self.assertEqual(знахідки["day_kind_unavailable:outerwear"]["значення"], {
+        self.assertEqual(знахідки["знахідка-вид-дня-outerwear"]["значення"], {
             "вид": "outerwear", "смуги": list(_ПОРИ[_ГРУДЕНЬ]), "частково": False, "випадок": "outerwear:тепло"})
-        self.assertEqual(знахідки["weather_from_date"]["значення"], {"смуги": list(_ПОРИ[_ГРУДЕНЬ])})
+        self.assertEqual(знахідки["знахідка-погода-з-дати"]["значення"], {"смуги": list(_ПОРИ[_ГРУДЕНЬ])})
         self.assertTrue(all(з["для_неї"] for з in знахідки.values()))
         self.assertFalse({"day_kind_unavailable", "weather_from_date"} & {п["код"] for п in показ.невідоме})
         self.assertNotIn("named_request_unfulfilled", {п["код"] for п in показ.невідоме})
