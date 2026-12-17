@@ -2890,6 +2890,10 @@ vm.runInContext(fs.readFileSync('показ/розмова_ядра.js', 'utf8')
                 self.assertNotIn("shop.example", json.dumps(дані))
                 if "trim" in опис:
                     self.assertEqual(журнал["без_коду"], {"trim": 1})
+                    # 17816: модель розмови дістає брак коду разом із «нема» — щоб не сказати «у каталозі нема»,
+                    # коли каталог лише не каже ознаки
+                    self.assertEqual(дані["search"]["without_code"], {"trim": 1})
+                    self.assertIn("catalogue_records_without_code", дані["statement_codes"])
 
     def test_фото_зберігає_невідоме_й_двозначне_місце(self):
         кадри = ["ф1", "ф2", "ф3"]

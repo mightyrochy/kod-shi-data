@@ -234,12 +234,8 @@
        "fine_knit",
        "chunky_knit",
        "cable_knit",
-       "openwork_knit",
        "waffle_knit",
-       "lurex_knit",
-       "lace",
-       "quilted_shell",
-       "sequin_fabric"
+       "quilted_shell"
       ]
      },
      "minItems": 1
@@ -5720,12 +5716,8 @@
             "fine_knit",
             "chunky_knit",
             "cable_knit",
-            "openwork_knit",
             "waffle_knit",
-            "lurex_knit",
-            "lace",
-            "quilted_shell",
-            "sequin_fabric"
+            "quilted_shell"
            ],
            "description": "Specific kind of fabric."
           }
@@ -5935,10 +5927,6 @@
       {
        "const": "her_item_verdict",
        "description": "вердикт про її власну річ: чи підійде вона під цей вихід"
-      },
-      {
-       "const": "catalogue_search",
-       "description": "що код знайшов у каталозі на її опис речі і котру з знайдених радить першою"
       },
       {
        "const": "her_item_softening",
@@ -6625,7 +6613,7 @@
          },
          {
           "const": "catalogue_records_without_code",
-          "description": "some catalogue items of this kind do not state this feature, so the code cannot tell whether they match and does not show them (values: field — the feature; count — how many items)"
+          "description": "some catalogue items of this kind do not state this feature, so the code cannot tell whether they match and does not show them; the catalogue does not say they lack it (search.without_code: each feature and how many items do not state it)"
          },
          {
           "const": "her_item_in_every_look",
