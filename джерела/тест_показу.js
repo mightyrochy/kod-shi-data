@@ -8955,6 +8955,37 @@ async function тестМоїхОбразівП(){
         draft.sets[0].map(p=>p.name).join()==="Своя сукня,Пасок"&&стан45(w).речі.join()==="ж-1@g.com,ж-2@g.com"&&!помилки.length,[draft,помилки]);
       w.close();
     }
+    /* #6394: позначка моделі опису «фото не те» кадру не ховає ні в ручному комплекті, ні на плитці бібліотеки */
+    {
+      const A = "https://img.example/1.jpg";
+      const пакет6394 = {...пакет45, збірка: "тест-6394", картки: [{...пакет45.картки[0],
+        речі: [{id: "ж-1@g.com", назва: "Сукня", ціна: 3000, слот: "сукня", фото: null},
+               {id: "ж-2@g.com", назва: "Пасок", ціна: 500, слот: "пояс", фото: A, фото_усі: [A]}],
+        фото_не_ті: ["ж-2@g.com"]}]};
+      const {w,d,помилки}=await відкритиПакет(пакет6394,{idb:new IDBFactory()});
+      w.eval("ПРОФІЛЬ_СТВОРЕНО=true; режим('образи')");
+      const R=w.MirrorRoom, key="дзеркало:речі:1:"+R.activeProfile();
+      const command=діяКартки(w);
+      await R.openScreen("closet");
+      await command("Додати свою річ");
+      const form=d.getElementById("rack-own-form");
+      form.elements.name.value="Своя сукня 2";form.elements.slot.value="dress";form.requestSubmit();
+      await чекатиНа(()=>R.currentExtra()==="wardrobe"&&!d.getElementById("mirror-sheet").open,"власна річ");
+      await R.openScreen("pair-test");
+      await command("До мого образу");
+      await command("Маю свою замість","Сукня");
+      await command("Додати до образу","Своя сукня 2");
+      d.querySelector('[data-ux="rack-accept-replacement"]').click();
+      await чекатиНа(()=>R.currentExtra()==="manual-look","прийнято заміну");
+      const чернетка=(await w.читатиКв(key)).outfit.sets[0];
+      тест("Річ із позначкою «фото не те» у ручному комплекті зберігає кадр",
+        чернетка.find(p=>p.id==="ж-2@g.com")?.image===A,чернетка);
+      const картка=w.eval("П.картки[0]");
+      const плитка=w.eval("плиткаБібліотекиП")({П:{картки:[картка]},ключ:"к"},0,картка,0,[]);
+      тест("Плитка бібліотеки бере першу річ із фото, хоч її позначила модель опису",
+        плитка.річ?.id==="ж-2@g.com"&&!помилки.length,[плитка.річ,помилки]);
+      w.close();
+    }
     /* (а) збереження → відновлення */
     {
       const {w, d, помилки} = await відкритиПакет(пакет45, {idb: new IDBFactory()});
