@@ -71,7 +71,7 @@ async function відкрити(розмір, {стан, живий} = {}){
   const цеМіст = u => decodeURIComponent(u.pathname).endsWith('/міст');
   await стор.route(u => u.origin === БАЗА && !цеМіст(u), async r => {
     const ім = decodeURIComponent(new URL(r.request().url()).pathname).replace(/^\//, '') || 'index.html';
-    const ф = path.join(КОРІНЬ, ім);
+    const ф = ім.startsWith('фікстура/') ? path.join(__dirname, ім) : path.join(КОРІНЬ, ім);
     if (!fs.existsSync(ф)) return r.fulfill({status: 404, body: 'нема ' + ім});
     await r.fulfill({status: 200, contentType: ім.endsWith('.html') ? 'text/html; charset=utf-8' : 'text/plain; charset=utf-8', body: fs.readFileSync(ф)});
   });
