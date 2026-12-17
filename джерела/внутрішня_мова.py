@@ -3821,6 +3821,13 @@ if _спільні:
     "type_unknown": "the type of this outer layer is unknown, so whether it is warm enough for the day's weather band "
                     "is unknown (values: weather_band — the day's weather band code)",
 })
+# Погода з дати (#6372): погоди вона не назвала, образ зібрано на всю пору; брак у каталозі — знахідка коду, не суду.
+ЗАЯВИ.update({
+    "day_kind_unavailable": "the catalogue has no item of a kind the day requires that works in some of the weather "
+                            "bands the date allows (values: case — which kind and whether only the strictest bands "
+                            "are unmet)",
+    "weather_from_date": "she did not name the weather, so the outfit is built for the season's possible weather",
+})
 # Правила дня в суді (`знання.ПРАВИЛА_ДНЯ`, осі `ядро/під_день`): причина, чому річ не тримає погоду дня за записом,
 # — тим самим кодом, яким добір її знімає; «невідомо» — утримана заява, яку закриває слово про річ чи день.
 ЗАЯВИ.update({

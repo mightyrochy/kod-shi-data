@@ -199,8 +199,10 @@ class ВимогиДоКартки(TestCase):
             self.assertEqual("K-OUT-20" in {з.правило for з in вирок.заяви}, ззовні)
             self.assertEqual(вирок.чекліст["K-WEA-01"]["стан"] == "нема_чого", not ззовні)
             показ = картка.зібрати(образ, вирок, None, добір, (), ситуація=день)
-            self.assertEqual([п.get("поле") for п in показ.невідоме if п["код"] == "day_kind_unavailable"],
-                             ["тепло"] if ззовні else [])
+            # брак виду дня — знахідка зі словами для неї (#6372), а не рядок «не знаю»
+            self.assertEqual([п["значення"]["випадок"] for п in показ.заяви_картки if п["код"] == "day_kind_unavailable"],
+                             ["outerwear:тепло"] if ззовні else [])
+            self.assertNotIn("day_kind_unavailable", {п["код"] for п in показ.невідоме})
             self.assertNotIn(_ПОВІДОМЛЕННЯ, {п["код"] for п in показ.невідоме})
             if слова is умови:
                 self.assertEqual(день.сказала["смуга_погоди"].значення, "frost")
@@ -227,8 +229,9 @@ class ВимогиДоКартки(TestCase):
         образ = self._склад(добір, "сукня")
         вирок = self._суд(образ, день, добір)
         показ = картка.зібрати(образ, вирок, None, добір, (), ситуація=день)
-        self.assertEqual([п["вид"] for п in показ.невідоме if п["код"] == "day_kind_unavailable"],
+        self.assertEqual([п["значення"]["вид"] for п in показ.заяви_картки if п["код"] == "day_kind_unavailable"],
                          ["shoes", "outerwear"])
+        self.assertNotIn("day_kind_unavailable", {п["код"] for п in показ.невідоме})
 
     def test_доповнення_проходить_ті_самі_осі_що_і_пул(self):
         """Сандалі й легкий жакет у продажу, але в мороз пул дня їх відсіює."""
@@ -263,8 +266,9 @@ class ВимогиДоКартки(TestCase):
         записаний = replace(образ, додатки=додані)
         вирок = self._суд(записаний, день, добір, каталог=каталог)
         показ = картка.зібрати(записаний, вирок, None, добір, (), ситуація=день)
-        self.assertEqual([п["вид"] for п in показ.невідоме if п["код"] == "day_kind_unavailable"],
+        self.assertEqual([п["значення"]["вид"] for п in показ.заяви_картки if п["код"] == "day_kind_unavailable"],
                          ["shoes", "outerwear"])
+        self.assertNotIn("day_kind_unavailable", {п["код"] for п in показ.невідоме})
 
     def test_власні_чоботи_закривають_місце_того_самого_дня(self):
         день = self._день("ж1_робота_дощ_замша")
