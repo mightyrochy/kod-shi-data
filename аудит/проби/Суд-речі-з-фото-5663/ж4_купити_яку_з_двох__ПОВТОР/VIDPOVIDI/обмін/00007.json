@@ -1,0 +1,28 @@
+{
+ "версія": 1,
+ "запит": {
+  "model": "claude-sonnet-5-5",
+  "max_tokens": 4000,
+  "messages": [
+   {
+    "role": "user",
+    "content": [
+     {
+      "type": "text",
+      "text": "{\"task\": {\"role\": \"You are a personal stylist. Put together one outfit for her case.\", \"rules\": [\"Items one per line, garments first, then shoes and accessories: what it is, cut, length, color with its hex code, fabric.\", \"An outer layer only when the weather needs it; in the warm or hot band there is none.\", \"Last, why this outfit works, in 3–4 sentences.\"], \"limits\": [\"Do not name lightness numbers, body measurements or height in numbers, or body-type labels, and do not say you had limits.\", \"The answer is plain text laid out as the rules say, not JSON.\"], \"language\": \"English\", \"answer\": \"OUTFIT_TEXT\", \"input\": [\"\\\"case\\\" — her case: the occasion, where and when, the weather, the dress code, her wishes and refusals — as codes, her own words as quotes; do not take an item that goes against her refusals or her words\", \"\\\"goal_zones\\\" — the body zones she wants to draw the eye away from, with any goal; keep these zones quiet; the rest of the look follows goal\"]}, \"case\": {\"goal\": \"not_said\", \"goal_priorities\": \"not_said\", \"goal_zones\": \"not_said\", \"intent\": [], \"wishes\": \"not_said\", \"refusals\": \"not_said\", \"jewelry\": \"not_said\", \"makeup\": \"not_said\", \"palette_scheme\": \"not_said\", \"named_items\": [], \"day\": {\"occasion\": \"unknown\", \"role\": \"unknown\", \"month\": \"unknown\", \"weekday\": \"unknown\", \"weather_band\": {\"value\": [\"deep_frost\", \"frost\", \"cold\"], \"source\": \"дата\"}, \"wind_band\": \"unknown\", \"precipitation\": \"unknown\", \"formality\": \"unknown\", \"movement\": \"unknown\", \"walk_min\": \"unknown\", \"surface\": \"unknown\", \"duration_hours\": \"unknown\", \"season\": {\"value\": \"winter\", \"source\": \"дата\"}, \"formality_range\": \"unknown\", \"light\": \"unknown\", \"salt\": \"unknown\", \"dress_code\": \"unknown\", \"weather_band_range\": \"below 10 C\", \"stages\": [], \"unknown\": [\"occasion\", \"role\", \"month\", \"weekday\", \"wind_band\", \"precipitation\", \"formality\", \"movement\", \"walk_min\", \"surface\", \"duration_hours\", \"formality_range\", \"light\", \"salt\", \"dress_code\"]}}}"
+     }
+    ]
+   }
+  ],
+  "temperature": 1
+ },
+ "відповідь": {
+  "status": 200,
+  "contentType": "application/json",
+  "headers": {
+   "x-model": "claude:sonnet"
+  },
+  "body": "{\"content\":[{\"type\":\"text\",\"text\":\"Fine-knit turtleneck sweater, slim cut, hip length, deep burgundy (#6D1F2F), merino wool\\nHigh-waisted wide-leg trousers, straight full cut, ankle-grazing length, charcoal grey (#3B3F45), heavy wool crepe\\nThermal-lined tights under the trousers, sheer-opaque, charcoal (#2E3238), wool-blend knit\\nTall boots, block heel, knee-high shaft, black (#1A1A1A), water-resistant leather with shearling lining\\nLong coat, single-breasted with a tailored shoulder, mid-calf length, camel (#B58B5A), double-faced wool-cashmere blend\\nScarf, oversized, cream (#EDE4D3), soft lambswool\\nGloves, wrist length, black (#1A1A1A), lined leather\\nKnit beanie, close fit, charcoal (#3B3F45), ribbed merino wool\\nStructured tote bag, medium size, black (#1A1A1A), grained leather\\n\\nThis outfit works because the weather is deep frost to cold, so every layer is chosen for warmth: merino next to the skin, lined trousers, shearling boots and a long wool-cashmere coat that covers everything down to mid-calf. The palette of burgundy, charcoal and camel is rich and calm, and the single warm accent of the sweater sits against neutral tones, so the look reads polished without effort. The wide-leg trousers and long coat create one clean vertical line, while the slim knit keeps the upper body neat rather than bulky. With no occasion or dress code given, the pieces stay versatile enough for work, errands or an evening out in winter.\"}],\"usage\":{\"input_tokens\":1960,\"output_tokens\":554},\"stop_reason\":\"end_turn\"}",
+  "секунд": 6.2
+ }
+}
