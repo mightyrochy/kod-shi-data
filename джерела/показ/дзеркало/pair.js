@@ -198,7 +198,7 @@ window.createMirrorPair = function(R) {
   function bindPiecePhotos(root,pieces,card){
     root.querySelectorAll('[data-pair-piece-photo]').forEach(img=>{
       const p=pieces[Number(img.dataset.pairPiecePhoto)];if(!p)return;
-      підставитиКадр(img,p,()=>{const text=document.createElement('span');text.textContent=p.назва||'Фото недоступне';img.replaceWith(text);});
+      підставитиКадрПлитки(img,p);
     });
   }
   function nativeVariants(){
