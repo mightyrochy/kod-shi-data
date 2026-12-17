@@ -103,7 +103,7 @@ class Застосувати(unittest.TestCase):
         self.assertEqual(код["kind"], "pullover")  # поле крамниці лишається її
         self.assertEqual(стало["з_фото"]["крамниця_інакше"], {"kind": "blouse"})
         self.assertEqual(код["thickness"], "thin")
-        self.assertEqual(код["fabric_type"], НЕВІДОМО)
+        self.assertEqual(код["fabric_type"], "fleece")  # слово фото поза переліком не стирає відомого
         self.assertEqual(стало["слова"]["code"], {"fabric_type": "loopback"})
         self.assertEqual(код["print"], [{"motif": "stripes", "technique": "knitted", "direction": "horizontal",
                                          "scale": "small", "contrast": НЕВІДОМО, "placement": НЕВІДОМО}])
@@ -137,6 +137,20 @@ class Застосувати(unittest.TestCase):
     def test_жоден_кадр_не_про_ціль(self):
         стало = зф.застосувати(ЗАПИС, читання({"thickness": {"value": "thin"}}, кадри=("other_item", "other_colour")))
         self.assertEqual(стало, ЗАПИС)
+
+    def test_невидиме_на_фото_не_стирає_відомого(self):
+        чоботи = {"місце": "взуття", "код": {"kind": "boots", "insulation": {"degree": "warm", "filling": "fur"},
+                                            "tread": "lug", "material": "leather"}}
+        стало = зф.застосувати(чоботи, читання({
+            "insulation": {"degree": {"not_visible": True}, "filling": {"not_visible": True}},
+            "tread": {"other": "zigzag"}, "material": {"value": "leather"}}))
+        self.assertEqual(стало["код"]["insulation"], {"degree": "warm", "filling": "fur"})
+        self.assertEqual(стало["код"]["tread"], "lug")
+        self.assertEqual(стало["слова"]["code"]["tread"], "zigzag")
+        self.assertNotIn("insulation", стало["з_фото"]["поля"])
+        частково = зф.застосувати(чоботи, читання({
+            "insulation": {"degree": {"not_visible": True}, "filling": {"value": "wool"}}}))
+        self.assertEqual(частково["код"]["insulation"], {"degree": "warm", "filling": "wool"})
 
     def test_відкритий_носок_та_сама_проєкція(self):
         сандалі = {"місце": "взуття", "код": {"kind": "sandals", "toe_opening": "open", "toe_shape": "open"},
