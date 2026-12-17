@@ -1,0 +1,242 @@
+{
+ "про": "Слово її кольору → блоки ISCC–NBS словника відтінків (`відтінки.json`), якими колір речі записано. Один зміст для відмови (`під_день._колір_відмови`), суду (`величини/прохання`) і названої речі (`придатність.зіставити_названу`): усі йдуть через `слово_кольору.збіг_речі`. Лише слова, яких нема у `ПЕВНІ` (≥20 точок вжитку: вікно, `вжиток_кольору`) і чиє слово не є словом однієї з 12 сімей модуля (`словник_кольору.КОД_СІМ_Ї_МОДУЛЯ`): їх колір судить сам словник, а тут — ні. Блоки обрано за назвами ISCC–NBS (родина + тон: dark, light, pale, grayish…); відповідність слова блокам — читання назв, не вимір; нове слово додають сюди рядком, без умов у коді.",
+ "не_колір": {
+  "silvery": "метал/блиск: колір блоками ISCC — світло-сірі речі, відмова «без срібного» зняла б усі сірі; веде метал/фініш (`метал_її_прикрас`, блиск запису)",
+  "golden": "метал/блиск: так само, жовті блоки ≠ золотий метал",
+  "pearly": "блиск/перламутр, не відтінок"
+ },
+ "слова": {
+  "cream": [
+   "yellowish_white",
+   "pale_yellow",
+   "pale_orange_yellow"
+  ],
+  "creamy": [
+   "yellowish_white",
+   "pale_yellow",
+   "pale_orange_yellow"
+  ],
+  "sand": [
+   "light_grayish_yellowish_brown",
+   "light_yellowish_brown",
+   "grayish_yellow",
+   "yellowish_gray"
+  ],
+  "camel": [
+   "moderate_yellowish_brown",
+   "strong_yellowish_brown",
+   "light_yellowish_brown",
+   "light_brown",
+   "moderate_brown"
+  ],
+  "latte": [
+   "light_grayish_yellowish_brown",
+   "light_grayish_brown",
+   "light_brown",
+   "light_yellowish_brown"
+  ],
+  "cappuccino": [
+   "light_grayish_yellowish_brown",
+   "light_grayish_brown",
+   "light_brown",
+   "moderate_yellowish_brown"
+  ],
+  "cocoa": [
+   "moderate_brown",
+   "grayish_brown",
+   "moderate_yellowish_brown",
+   "dark_grayish_brown"
+  ],
+  "mocha": [
+   "moderate_brown",
+   "grayish_brown",
+   "dark_grayish_brown",
+   "moderate_yellowish_brown"
+  ],
+  "cherry": [
+   "strong_red",
+   "deep_red",
+   "very_deep_red",
+   "dark_red"
+  ],
+  "raspberry": [
+   "vivid_purplish_red",
+   "strong_purplish_red",
+   "deep_purplish_red",
+   "deep_purplish_pink"
+  ],
+  "brick": [
+   "strong_reddish_brown",
+   "moderate_reddish_brown",
+   "deep_reddish_brown",
+   "dark_reddish_orange",
+   "grayish_red"
+  ],
+  "terracotta": [
+   "moderate_reddish_orange",
+   "dark_reddish_orange",
+   "strong_reddish_brown",
+   "moderate_reddish_brown",
+   "brownish_orange"
+  ],
+  "ginger": [
+   "deep_reddish_orange",
+   "strong_reddish_orange",
+   "brownish_orange",
+   "strong_reddish_brown",
+   "deep_orange"
+  ],
+  "coral": [
+   "vivid_yellowish_pink",
+   "strong_yellowish_pink",
+   "deep_yellowish_pink",
+   "vivid_reddish_orange"
+  ],
+  "peach": [
+   "light_yellowish_pink",
+   "pale_yellowish_pink",
+   "moderate_yellowish_pink",
+   "light_orange"
+  ],
+  "lemon": [
+   "vivid_yellow",
+   "brilliant_yellow",
+   "strong_yellow",
+   "light_yellow",
+   "brilliant_greenish_yellow",
+   "vivid_greenish_yellow"
+  ],
+  "mustard": [
+   "deep_yellow",
+   "dark_yellow",
+   "moderate_yellow",
+   "deep_orange_yellow",
+   "moderate_orange_yellow"
+  ],
+  "khaki": [
+   "light_olive",
+   "moderate_olive",
+   "dark_olive",
+   "grayish_olive",
+   "light_grayish_olive",
+   "moderate_olive_green",
+   "light_olive_brown",
+   "moderate_olive_brown"
+  ],
+  "pine_green": [
+   "dark_green",
+   "very_dark_green",
+   "deep_green",
+   "blackish_green",
+   "dark_grayish_green"
+  ],
+  "mint": [
+   "light_green",
+   "very_light_green",
+   "pale_green",
+   "very_pale_green",
+   "light_bluish_green",
+   "very_light_bluish_green"
+  ],
+  "petrol": [
+   "dark_greenish_blue",
+   "deep_greenish_blue",
+   "very_dark_greenish_blue",
+   "dark_bluish_green",
+   "deep_bluish_green"
+  ],
+  "denim_blue": [
+   "moderate_blue",
+   "dark_blue",
+   "deep_blue",
+   "grayish_blue",
+   "dark_grayish_blue",
+   "moderate_purplish_blue"
+  ],
+  "navy": [
+   "dark_blue",
+   "blackish_blue",
+   "dark_purplish_blue"
+  ],
+  "lilac": [
+   "very_light_violet",
+   "light_violet",
+   "pale_violet",
+   "light_purple",
+   "very_light_purple",
+   "pale_purple"
+  ],
+  "plum": [
+   "dark_reddish_purple",
+   "very_dark_reddish_purple",
+   "deep_reddish_purple",
+   "dark_purple",
+   "very_dark_purple",
+   "dark_purplish_red",
+   "very_dark_purplish_red"
+  ],
+  "magenta": [
+   "vivid_reddish_purple",
+   "strong_reddish_purple",
+   "vivid_purplish_red",
+   "strong_purplish_red",
+   "brilliant_purplish_pink"
+  ],
+  "fuchsia": [
+   "vivid_purplish_red",
+   "strong_purplish_red",
+   "brilliant_purplish_pink",
+   "strong_purplish_pink",
+   "vivid_reddish_purple",
+   "deep_purplish_pink"
+  ],
+  "rose": [
+   "strong_pink",
+   "moderate_pink",
+   "deep_pink",
+   "light_pink",
+   "moderate_purplish_pink",
+   "grayish_pink"
+  ],
+  "powder_pink": [
+   "pale_pink",
+   "grayish_pink",
+   "pale_yellowish_pink",
+   "grayish_yellowish_pink",
+   "light_grayish_red"
+  ],
+  "powder": [
+   "pale_pink",
+   "grayish_pink",
+   "pale_yellowish_pink",
+   "grayish_yellowish_pink",
+   "light_grayish_red"
+  ],
+  "soft_pink": [
+   "pale_pink",
+   "light_pink",
+   "pinkish_white",
+   "grayish_pink",
+   "pale_purplish_pink",
+   "pale_yellowish_pink"
+  ],
+  "emerald": [
+   "vivid_green",
+   "brilliant_green",
+   "strong_green",
+   "deep_green",
+   "vivid_bluish_green",
+   "strong_bluish_green",
+   "deep_bluish_green",
+   "brilliant_bluish_green"
+  ],
+  "electric_blue": [
+   "vivid_blue",
+   "brilliant_blue",
+   "strong_blue",
+   "brilliant_greenish_blue",
+   "vivid_purplish_blue",
+   "brilliant_purplish_blue"
+  ]
+ }
+}
