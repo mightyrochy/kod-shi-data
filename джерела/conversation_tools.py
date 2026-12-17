@@ -21,7 +21,7 @@ import copy
 import re
 
 import slots as _СЛОТИ
-from пошук_речі import ПАРАМЕТРИ_ПОШУКУ
+from ядро.пошук_покупки import ПАРАМЕТРИ as ПАРАМЕТРИ_ПОШУКУ
 
 ІНСТРУМЕНТИ = {
     "open_screen": {
@@ -145,17 +145,45 @@ from пошук_речі import ПАРАМЕТРИ_ПОШУКУ
         "показ": "картка під реплікою: розуміння підтверджено — тим самим підписом, що в кнопки «так»",
         "функція": "підтвердитиРозумінняП",
     },
+    # СУД РЕЧІ, ПОШУК, ДОВІДКА (рішення менеджера 17.12, «одне вікно»; наряд #5663): їх виконує ядро посеред ходу
+    # (`ядро/інструменти_розмови.py`) і віддає результат тій самій моделі розмови — вона відповідає їй сама. Показ
+    # дістає лише картку результату (`частини.результат`), власного виконавця в `інструментомП` у них нема.
+    "judge_item": {
+        "робить": "оцінити для неї річ з її фото чи з її опису тим самим судом однієї речі, що й добір",
+        "для_моделі": "reads the item from her photos and judges it for her body, colouring and, when asked, her day",
+        "коли": "she asks about a particular item: how it suits her, its colour or cut, whether or which to buy, "
+                "what to wear it with",
+        "вхід": {"type": "object", "additionalProperties": False, "properties": {
+            "photos": {"type": "array", "items": {"type": "string", "minLength": 1},
+                       "description": "ids of her photos of the item, from photos of her messages"},
+            "item_words": {"type": "array", "items": {"type": "integer", "minimum": 1},
+                           "description": "numbers of her words naming the item when there is no photo of it"},
+            "for_day": {"type": "boolean", "description": "true only when she asks about it for her day"}}},
+        "вихід": {"type": "object", "required": ["done"], "properties": {
+            "done": {"type": "boolean", "description": "чи річ прочитано й оцінено"}}},
+        "показ": "без картки: відповідь моделі з результату суду",
+        "ядро": True,
+    },
     "find_item": {
         "робить": "знайти в каталозі точні збіги за кодами її опису й оцінити кожен для неї",
         "для_моделі": "finds and assesses shop items that match all requested codes",
         "коли": "she asks to find an item in the catalogue",
         "вхід": {"type": "object", "additionalProperties": False, "required": ["item_type"],
                  "properties": ПАРАМЕТРИ_ПОШУКУ},
-        "вихід": {"type": "object", "additionalProperties": False, "required": ["done"], "properties": {
+        "вихід": {"type": "object", "required": ["done"], "properties": {
             "done": {"type": "boolean", "description": "чи пошук відбувся"},
-            "покупка": {"type": "object", "description": "збіги з даними спільного суду й підсумок пошуку"}}},
-        "показ": "картка під реплікою: фото, назви, ціни й оцінки стилістки для кожного збігу",
-        "функція": "знайтиРічП",
+            "варіанти": {"type": "array", "description": "знайдені речі для картки: ід, номер, назва, урл, ціна, фото"}}},
+        "показ": "картка під реплікою: фото, назви й ціни кожного збігу; оцінку каже відповідь моделі",
+        "ядро": True,
+    },
+    "app_help": {
+        "робить": "дати моделі довідку застосунку й стан її екрана, щоб вона відповіла, як ним користуватися",
+        "для_моделі": "gives the app guide and the state of her screen",
+        "коли": "she asks how the app works or what she can do in it",
+        "вхід": {"type": "object", "additionalProperties": False, "properties": {}},
+        "вихід": {"type": "object", "required": ["done"], "properties": {"done": {"type": "boolean"}}},
+        "показ": "без картки: відповідь моделі з довідки",
+        "ядро": True,
     },
     # ПАЛІТРА (екран «Палітра»): ті самі входи, що чипи рядів «Гама» й «Основа» з «хай обере стилістка»; без аргументів —
     # лише показати (порахувати, коли ще нема). Ключі — з переліку ходу `palette_options`, як чипи рядів: гами завжди,
@@ -287,7 +315,7 @@ def коди_для_промпту(*, підготувати_основи=False)
     return tuple(р)
 
 
-_ТИПИ = {"object": dict, "string": str, "boolean": bool, "array": list}
+_ТИПИ = {"object": dict, "string": str, "boolean": bool, "array": list, "integer": int}
 
 
 def _вади_значення(значення, схема, шлях):

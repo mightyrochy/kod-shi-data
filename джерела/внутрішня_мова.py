@@ -1229,7 +1229,7 @@ def _опис_keep_by():
     "colour_role_not_judged": "whether the item's colour is a neutral base or an accent was not judged (values: "
                               "missing — colour_measure: neither a measurement nor a shop colour word places it "
                               "on one side; a photo of the item in daylight lets it be judged)",
-    # ── «ЗНАЙДИ МЕНІ ТАКУ»: ПОШУК У КАТАЛОЗІ (`пошук_речі`) ──
+    # ── «ЗНАЙДИ МЕНІ ТАКУ»: ПОШУК У КАТАЛОЗІ (`find_item`, `ядро.інструменти_розмови`) ──
     "catalogue_variants_found": "the catalogue has items that match every code of her description; each is shown "
                                 "with the code's judgement for her (values: count — how many; asked — the codes "
                                 "of her description)",
