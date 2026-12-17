@@ -2,8 +2,8 @@
 import json
 from unittest import TestCase
 
-from ядро import запит, картка, пул, розбір, руки, суд
-from ядро.поняття import Збій, Ситуація
+from ядро import запит, картка, ситуація, пул, розбір, руки, суд
+from ядро.поняття import Збій, Факт
 from ядро.тести.тест_н2 import _відповідь, _облік, _запис
 
 
@@ -31,7 +31,8 @@ class ТеплоОпису(TestCase):
         return {поле: факт[поле] for поле in ("warmth", "insulation") if поле in факт}
 
     def _звірити(self, код, тепло_пулу, очікувані):
-        день = Ситуація(1)
+        # тепло й утеплення речі йдуть у запит картки лише тоді, коли в її дні є погода (#6352)
+        день = ситуація.скласти(1, {"опади": Факт("none", "форма")}, None)
         виріб = "item-coat"
         каталог = [
             _товар("item-dress", "Сукня", "сукня", kind="dress", warmth="light"),
@@ -80,7 +81,7 @@ class ТеплоОпису(TestCase):
             ({"insulation": {"degree": "light"}}, "light insulation", {"insulation": {"degree": "легке утеплення"}}),
             ({"warmth": "unknown"}, "unknown", {}),
             ({"warmth": "unknown", "insulation": {"filling": "down"}}, "unknown", {"insulation": {"filling": "пух"}}),
-            ({"warmth": "light–warm"}, "light–warm", {"warmth": {"min": "дає мало тепла", "max": "тепла річ"}}),
+            ({"warmth": "light–warm"}, "light–warm", {}),  # тепло-діапазон у запит картки не йде (#6352)
             ({"warmth": {"uncertain": ["light", "medium–warm"]}}, "light or medium–warm",
              {"warmth": {"value": "непевно", "range": ["дає мало тепла", {"min": "середній рівень тепла", "max": "тепла річ"}]}}),
             ({"warmth": "warm", "fabric_type": "raincoat_fabric"}, "shell only, no confirmed insulating function",

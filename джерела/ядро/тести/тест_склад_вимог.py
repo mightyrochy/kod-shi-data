@@ -176,7 +176,7 @@ class СкладВимог(TestCase):
         про_речі = [н for н, факт in факти.items() if факт["state"] == "item"]
         чоботи, = [н for н in про_речі if факти[н]["slot"] == "shoes"]
         self.assertNotIn("interest_sources_below_floor", {факт["state"] for факт in факти.values()})
-        бажання, = [н for н, факт in факти.items() if факт.get("field") == "бажання"]
+        бажання, = [н for н, факт in факти.items() if факт["state"] == "her_request"]
         колір, = [н for н, факт in факти.items() if факт["state"] == "held" and факт["field"] == "колір"]
         відповідь = {"text": [{"about": [*про_речі, бажання], "says": "Я залишила твою блузу й сумку Арія та замінила чоботи."},
                               {"about": [колір], "says": "Я не змогла підтвердити кольори цих речей."}],
