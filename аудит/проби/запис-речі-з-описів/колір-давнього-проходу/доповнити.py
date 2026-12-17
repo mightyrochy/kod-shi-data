@@ -22,8 +22,7 @@ light_grayish_brown, light_purplish_gray, yellowish_gray, grayish_brown), які
 з опису — лише відбір; рішення — два окремі читання того самого запиту: `відповіді-слово.json`,
 `відповіді-слово-перевірка.json`.
 
-Скрипт міняє код головного відтінку (частка лишається) лише там, де обидва читання назвали той самий новий код. Моделі
-не кличе.
+Для багатоколірних речей зміна основи не може забрати барву іншої ділянки. Висновки звірки й цитати в palette-review.json.
 
 З кореня репозиторію: python3 аудит/проби/запис-речі-з-описів/колір-давнього-проходу/доповнити.py джерела/каталог_записи_речей_v2.jsonl.gz
 """
@@ -44,7 +43,54 @@ def _частка(ч):
     return в if isinstance(в, (int, float)) and not isinstance(в, bool) else 0
 
 
+def reviewed_palette(entry):
+    """Rename a shade only when it describes the same area. Otherwise retain the distinct colour."""
+    before, after = entry["original"], entry["revision"]
+    if entry["keep_distinct"]:
+        old, body = next((a["shade"], b["shade"]) for a, b in zip(before, after, strict=True) if a != b)
+        # Neither the lost accent nor the newly identified ground has a reliable individual share.
+        others = [part for part in before if part["shade"] not in (old, body)]
+        return [{"shade": body}, {"shade": old}, *others]
+    totals = {}
+    for part in after:
+        shade = part["shade"]
+        if shade not in totals:
+            totals[shade] = dict(part)
+        elif "share" in part and "share" in totals[shade]:
+            totals[shade]["share"] = round(totals[shade]["share"] + part["share"], 4)
+        else:
+            totals[shade].pop("share", None)
+    return list(totals.values())
+
+
+def apply_review(record, entry):
+    code = record["код"]
+    if "revision" in entry:
+        palette = reviewed_palette(entry)
+        if code["colour"] not in (entry["original"], entry["revision"], palette):
+            raise ValueError("Palette changed since the review")
+        code["colour"] = palette
+    sources = {"description": record["опис"], "colour_regions": code.get("colour_regions")}
+    placements = []
+    for reading in entry.get("review", []):
+        for quote in reading["quotes"]:
+            for source, text in quote.items():
+                if not text or text not in sources[source]:
+                    raise ValueError("The palette evidence changed since the review")
+    for row in entry.get("placements", []):
+        if len(row["proofs"]) < 2:
+            raise ValueError("A placement needs independent evidence")
+        for proof in row["proofs"].values():
+            for source, text in proof.items():
+                if not text or text not in sources[source]:
+                    raise ValueError("The source text changed since the review")
+        placements.append(row["binding"])
+    if placements:
+        code["colour_placements"] = placements
+
+
 def main(архів):
+    review = json.loads((ТУТ / "palette-review.json").read_text(encoding="utf-8"))
     нові = {}
     for вибір, перше, друге in ПРОХОДИ:
         вибір = json.loads((ТУТ / вибір).read_text(encoding="utf-8"))
@@ -59,10 +105,18 @@ def main(архів):
         for рядок in ф:
             і, запис = json.loads(рядок)
             колір = (запис.get("код") or {}).get("colour")
-            if і in нові and isinstance(колір, list) and колір and all(isinstance(ч, dict) for ч in колір):
+            if і in review:
+                original = dict(запис["код"])
+                apply_review(запис, review[і])
+                if original != запис["код"]:
+                    лік["записів"] += 1
+                    лік["перегляд палітри й розміщення"] += 1
+            elif і in нові and isinstance(колір, list) and колір and all(isinstance(ч, dict) for ч in колір):
                 було, стало = нові[і]
                 головний = max(колір, key=_частка)
                 if головний.get("shade") == було:
+                    if any(part["shade"] == стало for part in колір):
+                        raise ValueError(f"Review the distinct colours of {і} before replacing a shade")
                     головний["shade"] = стало
                     лік[f"{було} → {стало}"] += 1
                     лік["записів"] += 1

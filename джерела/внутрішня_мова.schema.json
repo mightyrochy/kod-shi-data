@@ -229,7 +229,13 @@
        "bengaline",
        "chambray",
        "linen",
-       "voile"
+       "voile",
+       "rib_knit",
+       "fine_knit",
+       "chunky_knit",
+       "cable_knit",
+       "waffle_knit",
+       "quilted_shell"
       ]
      },
      "minItems": 1
@@ -5044,6 +5050,39 @@
       {
        "properties": {
         "name": {
+         "const": "judge_item"
+        },
+        "args": {
+         "type": "object",
+         "additionalProperties": false,
+         "properties": {
+          "photos": {
+           "type": "array",
+           "items": {
+            "type": "string",
+            "minLength": 1
+           },
+           "description": "ids of her photos of the item, from photos of her messages"
+          },
+          "item_words": {
+           "type": "array",
+           "items": {
+            "type": "integer",
+            "minimum": 1
+           },
+           "description": "numbers of her words naming the item when there is no photo of it"
+          },
+          "for_day": {
+           "type": "boolean",
+           "description": "true only when she asks about it for her day"
+          }
+         }
+        }
+       }
+      },
+      {
+       "properties": {
+        "name": {
          "const": "find_item"
         },
         "args": {
@@ -5672,11 +5711,29 @@
             "bengaline",
             "chambray",
             "linen",
-            "voile"
+            "voile",
+            "rib_knit",
+            "fine_knit",
+            "chunky_knit",
+            "cable_knit",
+            "waffle_knit",
+            "quilted_shell"
            ],
            "description": "Specific kind of fabric."
           }
          }
+        }
+       }
+      },
+      {
+       "properties": {
+        "name": {
+         "const": "app_help"
+        },
+        "args": {
+         "type": "object",
+         "additionalProperties": false,
+         "properties": {}
         }
        }
       },
@@ -5801,7 +5858,9 @@
         "new_scenario",
         "switch_profile",
         "confirm_case",
+        "judge_item",
         "find_item",
+        "app_help",
         "set_palette",
         "looks",
         "change_look"
@@ -5868,10 +5927,6 @@
       {
        "const": "her_item_verdict",
        "description": "вердикт про її власну річ: чи підійде вона під цей вихід"
-      },
-      {
-       "const": "catalogue_search",
-       "description": "що код знайшов у каталозі на її опис речі і котру з знайдених радить першою"
       },
       {
        "const": "her_item_softening",
@@ -6558,7 +6613,7 @@
          },
          {
           "const": "catalogue_records_without_code",
-          "description": "some catalogue items of this kind do not state this feature, so the code cannot tell whether they match and does not show them (values: field — the feature; count — how many items)"
+          "description": "some catalogue items of this kind do not state this feature, so the code cannot tell whether they match and does not show them; the catalogue does not say they lack it (search.without_code: each feature and how many items do not state it)"
          },
          {
           "const": "her_item_in_every_look",
@@ -7599,10 +7654,6 @@
          {
           "const": "no_light_outer_layer_in_catalogue",
           "description": "no light outer layer for this occasion was found in the catalogue"
-         },
-         {
-          "const": "fabric_season_not_judged_indoors",
-          "description": "the code does not judge fabric seasonality indoors (values: slot — slot code)"
          },
          {
           "const": "long_hem_rain_ground_unknown",
@@ -9097,14 +9148,6 @@
           "description": "change the outfit's composition, not one item"
          },
          {
-          "const": "fabric_out_of_season",
-          "description": "the item's fabric reads out of season: the day is warmer or colder than its band, which is semantics rather than a thermometer (values: weather_band — the day's temperature, band — the fabric's band from and to, direction — warmer or colder, fabrics — fabric codes; season — instead of both when she named no weather: the season of her day, and band is then absent)"
-         },
-         {
-          "const": "same_item_in_day_band_fabric",
-          "description": "the same item in a fabric of the day's band, or the same colour and cut without the seasonal fabric"
-         },
-         {
           "const": "look_split_in_half",
           "description": "the item's line splits the look in half (ratio = top:bottom)"
          },
@@ -9491,10 +9534,6 @@
          {
           "const": "opposite_metal_near_face",
           "description": "put the metal opposite to her warmth near the face (values: metal — the metal to put, lead — the leading one now)"
-         },
-         {
-          "const": "same_item_in_opposite_season_fabric",
-          "description": "the same item in a fabric of the opposite season (values: band — from and to, °C)"
          },
          {
           "const": "volume_top_and_bottom_no_anchor",
@@ -10537,6 +10576,14 @@
           "description": "the type of this outer layer is unknown, so whether it is warm enough for the day's weather band is unknown (values: weather_band — the day's weather band code)"
          },
          {
+          "const": "day_kind_unavailable",
+          "description": "the catalogue has no item of a kind the day requires that works in some of the weather bands the date allows (values: case — which kind and whether only the strictest bands are unmet)"
+         },
+         {
+          "const": "weather_from_date",
+          "description": "she did not name the weather, so the outfit is built for the season's possible weather"
+         },
+         {
           "const": "not_protected_from_wet",
           "description": "by its record this item is not protected from water, and the day brings a wet or salted road (values: weather_band — the day's weather band code; precipitation — the day's precipitation code; salt — the road is salted)"
          },
@@ -10661,10 +10708,6 @@
           "description": "the item is dressier than the occasion calls for"
          },
          {
-          "const": "fabric_in_season_hand_2",
-          "description": "the item's fabric matches the day's weather band and was excluded by the deliberate reversal of the fabric season rule"
-         },
-         {
           "const": "season_off_temperature",
           "description": "by its record's shop season this item is for another weather than the day's band (values: weather_band — the day's weather band code)"
          },
@@ -10677,12 +10720,8 @@
           "description": "by its record's thickness this item is too heavy or too thin for the day's weather band (values: weather_band — the day's weather band code)"
          },
          {
-          "const": "fabric_off_temperature",
-          "description": "by its record's fabric or main fibre this item is for another season than the day's weather band (values: weather_band — the day's weather band code)"
-         },
-         {
           "const": "weather_unknown",
-          "description": "the record says nothing of this item's weather — no fabric, fibre, shop season, warmth or thickness — so whether it suits the day's weather band is unknown (values: weather_band — the day's weather band code)"
+          "description": "the record says nothing of this item's weather — no shop season, warmth or thickness — so whether it suits the day's weather band is unknown (values: weather_band — the day's weather band code)"
          }
         ]
        },

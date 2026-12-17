@@ -33,6 +33,16 @@ class НеКазала(TestCase):
         self.assertEqual({п: випадок[п] for п in ПОЛЯ if п not in ("refusals", "makeup")},
                          {п: НЕ_КАЗАЛА for п in ПОЛЯ if п not in ("refusals", "makeup")})
 
+    def test_метал_її_словами_не_зветься_не_казала(self):
+        """Прогін 17.12-1, ж2_похорон: «She wants silver jewellery» — бажання несли `metal_tone: white`, а `jewelry` —
+        «not_said». `jewelry` бере те саме визначення металу її прикрас, що й суд (`знання.метал_її_прикрас`)."""
+        день = Ситуація(1, {"бажання": Факт(({"kind": ["studs", "chain"], "metal_tone": ["white"]},), "її_слова", "хочу срібні прикраси")})
+        випадок = запит._випадок(день)
+        self.assertEqual(випадок["jewelry"], {"value": "silver", "source": "її_слова"})
+        плитка = Ситуація(1, {"бажання": Факт(({"metal_tone": ["white"]},), "її_слова", "срібні"),
+                              "прикраси": Факт("gold", "форма")})
+        self.assertEqual(запит._випадок(плитка)["jewelry"], {"value": "gold", "source": "форма"})
+
     def test_умова_дня_лишається_unknown(self):
         день = запит._день(Ситуація(1))
         self.assertEqual(день["weather_band"], "unknown")

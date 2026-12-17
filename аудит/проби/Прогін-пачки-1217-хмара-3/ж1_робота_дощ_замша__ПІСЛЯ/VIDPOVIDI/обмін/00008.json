@@ -1,0 +1,28 @@
+{
+ "версія": 1,
+ "запит": {
+  "model": "claude-sonnet-5-5",
+  "max_tokens": 4000,
+  "messages": [
+   {
+    "role": "user",
+    "content": [
+     {
+      "type": "text",
+      "text": "{\"task\": {\"role\": \"You read the description of an outfit and list its items as data.\", \"rules\": [\"One object per item — garment, shoes, bag, accessory, jewelry — in the order of the description, with its words and hex.\", \"One item carries one thing — of two alternatives list the first; a note in brackets is not an item.\", \"Slot \\\"accessory\\\" is for an item no other slot fits.\", \"\\\"is_outfit\\\" says whether the description is an outfit: no — when in place of items it has a refusal, a question or a note.\"], \"limits\": [\"Rely only on the input: do not invent what it does not contain.\", \"The answer is one JSON object following \\\"answer_schema\\\", without explanations and without ```.\"], \"language\": \"English\", \"answer\": \"ITEM_LIST\", \"answer_schema\": {\"is_outfit\": \"yes|no\", \"items\": [{\"name\": \"<what the item is>\", \"details\": \"<its cut, length and fabric>\", \"slot\": \"top|bottom|dress|set|outerwear|shoes|bag|scarf|headwear|belt|tights|socks|jewelry|earrings|collar_necklace|necklace|brooch|bracelet|ring|glasses|gloves|watch|swimwear|underwear|accessory\", \"color_hex\": \"<#rrggbb or null>\", \"worn\": \"<true, or false when the description says the outfit goes without it>\"}]}, \"input\": [\"\\\"description\\\" — the outfit description\"]}, \"description\": \"Slim-fit trousers, ankle-length, charcoal navy (#2F3A4A), wool-blend crepe\\nFine-knit crew-neck sweater, hip-length, soft cream (#EDE4D6), merino wool\\nTailored single-breasted coat, knee-length, deep olive (#4F5B3F), water-repellent wool-blend twill\\nAnkle boots (her own), suede, mid-brown (#6B4A36), with a weather-protective spray applied before leaving\\nCompact umbrella, full size, dark forest green (#2E4A35), waterproof nylon\\nLeather tote bag, structured, deep chestnut (#5A3A28), water-resistant coated leather\\nScarf, long and lightweight, muted sage (#9DAA8C), soft wool\\n\\nWhy this outfit works: The cool, rainy winter day calls for wool layers, and the water-repellent coat keeps the office look polished while you walk in. The ankle-length trousers stay clear of puddles and sit neatly over your suede boots, which are the one piece you wanted to wear. The cream sweater brings brightness near your face and the sage scarf echoes your green eyes, while the deep olive, navy and brown tones sit harmoniously with your warm skin and soft hair color. Treat the boots with protective spray beforehand so the suede stays safe in the rain.\"}"
+     }
+    ]
+   }
+  ],
+  "temperature": 1
+ },
+ "відповідь": {
+  "status": 200,
+  "contentType": "application/json",
+  "headers": {
+   "x-model": "claude:sonnet"
+  },
+  "body": "{\"content\":[{\"type\":\"text\",\"text\":\"{\\\"is_outfit\\\":\\\"yes\\\",\\\"items\\\":[{\\\"name\\\":\\\"Slim-fit trousers\\\",\\\"details\\\":\\\"ankle-length, wool-blend crepe\\\",\\\"slot\\\":\\\"bottom\\\",\\\"color_hex\\\":\\\"#2F3A4A\\\",\\\"worn\\\":true},{\\\"name\\\":\\\"Fine-knit crew-neck sweater\\\",\\\"details\\\":\\\"hip-length, merino wool\\\",\\\"slot\\\":\\\"top\\\",\\\"color_hex\\\":\\\"#EDE4D6\\\",\\\"worn\\\":true},{\\\"name\\\":\\\"Tailored single-breasted coat\\\",\\\"details\\\":\\\"knee-length, water-repellent wool-blend twill\\\",\\\"slot\\\":\\\"outerwear\\\",\\\"color_hex\\\":\\\"#4F5B3F\\\",\\\"worn\\\":true},{\\\"name\\\":\\\"Ankle boots\\\",\\\"details\\\":\\\"suede, treated with weather-protective spray\\\",\\\"slot\\\":\\\"shoes\\\",\\\"color_hex\\\":\\\"#6B4A36\\\",\\\"worn\\\":true},{\\\"name\\\":\\\"Compact umbrella\\\",\\\"details\\\":\\\"full size, waterproof nylon\\\",\\\"slot\\\":\\\"accessory\\\",\\\"color_hex\\\":\\\"#2E4A35\\\",\\\"worn\\\":true},{\\\"name\\\":\\\"Leather tote bag\\\",\\\"details\\\":\\\"structured, water-resistant coated leather\\\",\\\"slot\\\":\\\"bag\\\",\\\"color_hex\\\":\\\"#5A3A28\\\",\\\"worn\\\":true},{\\\"name\\\":\\\"Scarf\\\",\\\"details\\\":\\\"long and lightweight, soft wool\\\",\\\"slot\\\":\\\"scarf\\\",\\\"color_hex\\\":\\\"#9DAA8C\\\",\\\"worn\\\":true}]}\"}],\"usage\":{\"input_tokens\":2127,\"output_tokens\":417},\"stop_reason\":\"end_turn\"}",
+  "секунд": 2.495
+ }
+}

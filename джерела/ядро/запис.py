@@ -18,7 +18,7 @@ from math import isclose
 from pathlib import Path
 
 from . import читач
-from .item_record import SLOT_CODES, encode, internal_slot, photo_kind_if_missing
+from .item_record import BODY_REFERENCES, GARMENT_SLOTS, SLOT_CODES, encode, internal_slot, photo_kind_if_missing
 from .драбина import ДРАБИНА
 from .поняття import НЕВІДОМО, НЕ_ПЕВНИЙ, Факт
 
@@ -1033,7 +1033,8 @@ def _умови_прізвиська(к):
     return {
         "suit": lambda: вид == "set" and костюм(),
         "jeans": lambda: вид == "trousers" and різн == "denim",
-        "leggings": lambda: вид == "trousers" and _зн(к, "fit") == "tight" and _зн(к, "construction") == "jersey",
+        "leggings": lambda: вид == "trousers" and _зн(к, "fit") == "tight"
+                            and _зн(к, "construction") in ("jersey", "knit"),
         "longsleeve": lambda: вид == "t_shirt" and _зн(к, "sleeve_length") in ("wrist", "hand"),
         "polo": lambda: вид == "t_shirt" and _зн(к, "collar") == "shirt_collar" and any(
             isinstance(x, dict) and x.get("means") == "buttons" and x.get("where") == "neckline"
@@ -1060,6 +1061,13 @@ def _умови_прізвиська(к):
         "baseball_cap": lambda: вид == "cap" and _зн(к, "structure") == "soft",
         "flat_cap": lambda: вид == "cap" and _зн(к, "structure") == "rigid",
     }
+
+
+# Поля, які читають умови прізвиська (`_умови_прізвиська`): прізвиськом річ зве вона й картка, тож запис з фото читає
+# і їх (`запис_з_фото.переліки`). Тест звіряє перелік з умовами.
+ПОЛЯ_ПРІЗВИСЬКА = ("kind", "fabric_type", "material", "colour", "extras", "fastening", "fit", "construction",
+                   "sleeve_length", "collar", "hood", "silhouette", "length", "front_closure", "insulation",
+                   "shoe_height", "heel_shape", "heel_cm", "scarf_width", "structure")
 
 
 def прізвисько(код):
@@ -1458,7 +1466,7 @@ def дописати(запис_речі, дочитане, поля):
     return record
 
 
-def підказка_фактів(опис, місце_речі=None, *, картка=False, слова_крамниці=None, поля=None):
+def підказка_фактів(опис, місце_речі=None, *, картка=False, слова_крамниці=None, поля=None, references=None):
     """Запит малій моделі про факти за готовим описом і відомим місцем речі. `поля` — дочитування: словник і відповідь
     лише цих полів (`поля_без_входу`)."""
     місце = місце_речі if місце_речі in МІСЦЯ else None
@@ -1469,16 +1477,25 @@ def підказка_фактів(опис, місце_речі=None, *, кар�
         'Use the vocabulary keys and values. | separates choices. When the item is '
         'a narrower case of a value, write {"value": <value>, "exact": <the exact word>}. '
         'Write every vocabulary field that applies to this kind of item: a value, "none" or "unknown". A field '
-        'the description answers is never left out: a stated hem position gives length, a stated heel height or a '
-        'flat sole gives heel_cm. Use "none" when the description states or plainly shows the feature is absent: '
+        'the description answers is never left out. Use "none" when the feature is visibly or explicitly absent: '
         'an item described in one solid colour or in solid colour blocks has print "none". Use "unknown" when '
         'the description does not let you tell, and {"uncertain":[a,b]} for plausible alternatives. '
         'For structured features, include every supported attribute on the matching object. '
         'Keep other observed details in other_observations. Use an en dash only on ordered scales.',
         'List the closest registered shades with the main body first. Include share only if given. colour_name is '
         'the everyday colour word the description itself uses for the main body. '
-        'Long sleeves=wrist, three-quarter=below_elbow.',
+        'For colour_placements link each visible part and role to its shade in colour. Use name for an unlisted '
+        'colour. Repeat a shade for separate uses. A placement share is its own fraction of the item, only if '
+        'explicitly given. Never copy an item shade share to its parts. Use face_a and face_b for reversible sides.',
     ]
+    if references is None:
+        текст.append('A stated hem position gives length, a stated heel height or a flat sole gives heel_cm. '
+                     'Long sleeves=wrist, three-quarter=below_elbow.')
+    else:
+        текст.append('Visible references on the worn garment: ' + json.dumps(references) +
+                     '. Only record length with hem, an arm endpoint with cuff, fit or fit_zones with fit, '
+                     'and rise with waistband. Otherwise use unknown. Straps and sleeveless are visible without '
+                     'an arm endpoint. A style word alone does not locate a garment on a body.')
     if місце is not None:
         текст.append('The item place is given for choosing fields. Record kind only when supported by the description.')
     if картка:
@@ -1551,14 +1568,21 @@ def _visual_parts(value, spec):
             for key, entry in value.items() if _visual_component(spec.get(key, {}))}
 
 
-def _без_крамниці(код, *, part=False):
+def _without_reference(field, value, references):
+    if references is None or field not in BODY_REFERENCES or BODY_REFERENCES[field] in references:
+        return False
+    style = value.get("value") if isinstance(value, dict) else value
+    return not (field == "sleeve_length" and style in ("straps", "sleeveless"))
+
+
+def _без_крамниці(код, *, part=False, references=None):
     """Також для частини одним об’єктом, списку частин і непевного складу."""
     if isinstance(код, list):
-        return [_без_крамниці(ч, part=part) for ч in код]
+        return [_без_крамниці(ч, part=part, references=references) for ч in код]
     if not isinstance(код, dict):
         return код
     if len(код) == 1 and next(iter(код)) in ("uncertain", НЕ_ПЕВНИЙ):
-        return {п: _без_крамниці(в, part=part) for п, в in код.items()}
+        return {п: _без_крамниці(в, part=part, references=references) for п, в in код.items()}
     вихід = {}
     for п, в in код.items():
         if not _видиме(п) and not (part and п == "slot"):
@@ -1572,7 +1596,10 @@ def _без_крамниці(код, *, part=False):
         if п in ПОЛЯ and "частини" in ПОЛЯ[п]["значення"]:
             в = _visual_parts(в, ПОЛЯ[п]["значення"]["частини"])
         if п == "parts":
-            в = _без_крамниці(в, part=True)
+            # A reference for the whole set cannot identify which piece it belongs to.
+            в = _без_крамниці(в, part=True, references=[] if references is not None else None)
+        if _without_reference(п, в, references):
+            в = "unknown"
         вихід[п] = в
     return вихід
 
@@ -1620,7 +1647,7 @@ def _json_форми(код):
             for п, в in код.items()}
 
 
-def з_опису(опис, відповідь, місце_речі=None, *, картка=False):
+def з_опису(опис, відповідь, місце_речі=None, *, картка=False, references=None):
     """Запис текстового кроку. Каталог передає відповідь з окремим свідченням крамниці."""
     дані, _, причина = читач.перший_обʼєкт(відповідь)
     дані = дані or {}
@@ -1651,7 +1678,7 @@ def з_опису(опис, відповідь, місце_речі=None, *, к�
     else:
         дані = {}
         додаткові = {п: в for п, в in код.items() if п not in ПОЛЯ}
-        visible = _без_крамниці(код)
+        visible = _без_крамниці(код, references=references)
         змінені.update({key: сирий_код[key] for key in visible if visible[key] != код[key]})
         код = visible
     дані["code"] = {п: _форма_факту(п, в) for п, в in код.items()}
@@ -1676,9 +1703,13 @@ def з_опису(опис, відповідь, місце_речі=None, *, к�
     return запис
 
 
-def record_description(description, answer, slot=None, *, shop=False, retry=None, photo_kind=None):
+def record_description(description, answer, slot=None, *, shop=False, retry=None, photo_kind=None, references=None):
     """One source policy for both answers. A retry consumes the single opportunity for completion."""
-    record = з_опису(description, answer, slot, картка=shop)
+    if shop or (slot is not None and slot not in GARMENT_SLOTS):
+        references = None
+    record = з_опису(description, answer, slot, картка=shop, references=references)
+    if references is not None:
+        record.setdefault("слова", {})["body_evidence"] = references
     place = record.get("місце")
     if isinstance(photo_kind, str) and any(
             field not in ВИВЕДЕНІ and value != НЕВІДОМО for field, value in record["код"].items()):
@@ -1686,9 +1717,13 @@ def record_description(description, answer, slot=None, *, shop=False, retry=None
         record.setdefault("слова", {})["photo_kind"] = photo_kind
         _derive(record)
     missing = поля_без_входу(record, place, картка=shop)
+    if references is not None:
+        # A second reading of the same description cannot reveal missing landmarks.
+        missing = tuple(f for f in missing if not _without_reference(f, None, references)
+                        or (f == "sleeve_length" and f not in record["код"]))
     if retry is not None:
         if missing:
-            дописати(record, з_опису(description, retry, place, картка=shop), missing)
+            дописати(record, з_опису(description, retry, place, картка=shop, references=references), missing)
         return record, ()
     return record, missing
 

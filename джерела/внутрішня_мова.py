@@ -812,7 +812,6 @@ assert set(ПОТРЕБИ) == set(ТАБЛИЦЯ["need"])
                            "радимо, але можна», і під кольором губ, який вона назвала сама. Вибору "
                            "не блокує ніколи — рамку «вибір лишається твій» дописує сам екран",
     "her_item_verdict": "вердикт про її власну річ: чи підійде вона під цей вихід",
-    "catalogue_search": "що код знайшов у каталозі на її опис речі і котру з знайдених радить першою",
     "her_item_softening": "рядок під її річчю на картці: річ стоїть у кожному образі, і чим решта "
                           "образу її пом'якшує",
     "no_photo_reason": "рядок біля речі на картці: чому в неї нема знімка",
@@ -1229,15 +1228,16 @@ def _опис_keep_by():
     "colour_role_not_judged": "whether the item's colour is a neutral base or an accent was not judged (values: "
                               "missing — colour_measure: neither a measurement nor a shop colour word places it "
                               "on one side; a photo of the item in daylight lets it be judged)",
-    # ── «ЗНАЙДИ МЕНІ ТАКУ»: ПОШУК У КАТАЛОЗІ (`пошук_речі`) ──
+    # ── «ЗНАЙДИ МЕНІ ТАКУ»: ПОШУК У КАТАЛОЗІ (`find_item`, `ядро.інструменти_розмови`) ──
     "catalogue_variants_found": "the catalogue has items that match every code of her description; each is shown "
                                 "with the code's judgement for her (values: count — how many; asked — the codes "
                                 "of her description)",
     "catalogue_has_none": "the catalogue has no item that matches every code of her description; nothing similar "
                           "is offered in its place (values: asked — the codes of her description)",
     "catalogue_records_without_code": "some catalogue items of this kind do not state this feature, so the code "
-                                      "cannot tell whether they match and does not show them (values: field — the "
-                                      "feature; count — how many items)",
+                                      "cannot tell whether they match and does not show them; the catalogue does "
+                                      "not say they lack it (search.without_code: each feature and how many items "
+                                      "do not state it)",
     # ── ЇЇ РІЧ НА КАРТЦІ: ЧИМ РЕШТА ОБРАЗУ ЇЇ ПОМʼЯКШУЄ (`річ_з_фото.помʼякшення`) ──
     "her_item_in_every_look": "she chose this item herself, so it stands in every outfit",
     "colour_unknown_rest_not_matched": "this item's colour is unknown, as neither a photo measured it nor "
@@ -1898,8 +1898,6 @@ def _опис_keep_by():
                              "route only if she reported it (values: surface — reported ice, precipitation — "
                              "snow or sleet, weather_band — the day’s weather band, each when known)",
     "no_light_outer_layer_in_catalogue": "no light outer layer for this occasion was found in the catalogue",
-    "fabric_season_not_judged_indoors": "the code does not judge fabric seasonality indoors (values: slot — "
-                                        "slot code)",
     "long_hem_rain_ground_unknown": "the code does not know whether a long hem touches the wet ground in the "
                                     "rain: \"maxi\" means both ankle and floor (values: slots — slot codes)",
     # ── верхній шар (`верхнє_*`) ───────────────────────────────────────────────
@@ -2869,16 +2867,6 @@ def _опис_keep_by():
     "change_items_meeting_at_knot": "change the items meeting at the knot",
     "change_what_lies_on_body_zone": "change what lies on that body zone",
     "change_outfit_composition": "change the outfit's composition, not one item",
-    # ── ТКАНИНА НЕ ПО СЕЗОНУ (П-6: K-MAT-03) ──
-    "fabric_out_of_season": "the item's fabric reads out of season: the day is warmer or colder than its "
-                            "band, which is semantics rather than a thermometer (values: weather_band — the "
-                            "day's temperature, band — the fabric's band from and to, direction — warmer or "
-                            "colder, fabrics — fabric codes"
-                            ""
-                            "; season — instead of both when she named no weather: the season of her day, and band "
-                            "is then absent)",
-    "same_item_in_day_band_fabric": "the same item in a fabric of the day's band, or the same colour and cut "
-                                    "without the seasonal fabric",
     # ── П-6 хвиля 5: посадка, край, поділ, носіння, розмір аксесуарів, погода, інтерес — що і як полагодити ──
     "look_split_in_half": "the item's line splits the look in half (ratio = top:bottom)",
     "move_dividing_line_cm": "move the dividing line to ~cm from the floor: tuck in, shorter top or another "
@@ -3061,8 +3049,6 @@ def _опис_keep_by():
     "cut_clings_at_level": "a cut that clings at this level",
     "opposite_metal_near_face": "put the metal opposite to her warmth near the face (values: metal — the metal "
                                 "to put, lead — the leading one now)",
-    "same_item_in_opposite_season_fabric": "the same item in a fabric of the opposite season (values: band — "
-                                           "from and to, °C)",
     "volume_top_and_bottom_no_anchor": "a loose cut both on top and at the bottom, with no fitted level",
     "registers_at_equal_weight": "mix styles freely: several style languages sound at equal weight, none leads",
     "loud_accessory_no_echo": "the bag or jewellery in a loud colour that nothing else in the outfit repeats; the "
@@ -3821,6 +3807,13 @@ if _спільні:
     "type_unknown": "the type of this outer layer is unknown, so whether it is warm enough for the day's weather band "
                     "is unknown (values: weather_band — the day's weather band code)",
 })
+# Погода з дати (#6372): погоди вона не назвала, образ зібрано на всю пору; брак у каталозі — знахідка коду, не суду.
+ЗАЯВИ.update({
+    "day_kind_unavailable": "the catalogue has no item of a kind the day requires that works in some of the weather "
+                            "bands the date allows (values: case — which kind and whether only the strictest bands "
+                            "are unmet)",
+    "weather_from_date": "she did not name the weather, so the outfit is built for the season's possible weather",
+})
 # Правила дня в суді (`знання.ПРАВИЛА_ДНЯ`, осі `ядро/під_день`): причина, чому річ не тримає погоду дня за записом,
 # — тим самим кодом, яким добір її знімає; «невідомо» — утримана заява, яку закриває слово про річ чи день.
 ЗАЯВИ.update({
@@ -3879,17 +3872,13 @@ if _спільні:
     "dressiness_unknown": "the item record does not give a dressiness level to compare with the occasion",
     "below_event_level": "the item is less dressy than the occasion calls for",
     "above_event_level": "the item is dressier than the occasion calls for",
-    "fabric_in_season_hand_2": "the item's fabric matches the day's weather band and was excluded by the deliberate "
-                               "reversal of the fabric season rule",
     "season_off_temperature": "by its record's shop season this item is for another weather than the day's band "
                               "(values: weather_band — the day's weather band code)",
     "warmth_off_temperature": "by its record's warmth this item is too warm or too light for the day's weather band "
                               "(values: weather_band — the day's weather band code)",
     "thickness_off_temperature": "by its record's thickness this item is too heavy or too thin for the day's weather "
                                  "band (values: weather_band — the day's weather band code)",
-    "fabric_off_temperature": "by its record's fabric or main fibre this item is for another season than the day's "
-                              "weather band (values: weather_band — the day's weather band code)",
-    "weather_unknown": "the record says nothing of this item's weather — no fabric, fibre, shop season, warmth or "
+    "weather_unknown": "the record says nothing of this item's weather — no shop season, warmth or "
                        "thickness — so whether it suits the day's weather band is unknown (values: weather_band — the "
                        "day's weather band code)",
 })
@@ -4088,7 +4077,7 @@ def визначення_заяв(коди):
     **{к: dict(recipient="journal") for к in (
         "rule_input_missing", "edge_not_judged_error_unknown", "outer_edges_gap_not_judged",
         "skin_band_not_judged", "waistline_hidden_by_top_not_judged", "dividing_line_within_error",
-        "photo_colour_noise_above_visible_difference", "fabric_season_not_judged_indoors",
+        "photo_colour_noise_above_visible_difference",
         "front_v_depth_no_body_input", "shoe_cut_irrelevant_leg_covered",
         "measured_contour_widths", "measured_waist_ease_and_contour", "measured_dividing_line_depends_on_size",
         "outer_ease_not_in_feed", "outer_shoulder_not_measured", "item_length_unknown_edge_default",
@@ -4139,12 +4128,6 @@ def визначення_заяв(коди):
     "daytime_shine",
 ))
 _ВИД_НЕПЕРЕВІРЕНОГО = "card_unchecked"
-
-# ЧОГО НЕ ДАСТЬ НІХТО, КРІМ ЇЇ ВІДПОВІДІ (доповнення менеджера 26.11 до наряду Шар-текстів-наново, (б); розклад
-# `аудит/звіти/не-знаю-2611/РОЗКЛАД.md`, група Г): заява, що річ не закріплена, бо бракує її слова — чия річ у кадрі
-# чи яке це місце. Межа текстів (`межа_текстів.Межа.питати_її`) дозволяє про таку заяву одне питання й каже її одним
-# реченням: шість «ти його не згадала, тож я не знаю, чи він твій» (по одній на річ у кадрі) ставали шістьма «не знаю».
-ЇЙ_ВІДПОВІСТИ = frozenset(("her_item_not_named_others_in_frame", "her_item_slot_unclear"))
 
 КОДИ_БРАКУ_СХЕМИ = frozenset(("palette_scheme_needs_portrait", "palette_scheme_portrait_colours_incomplete",
                              "palette_scheme_anchor_missing", "palette_scheme_item_colour_missing"))

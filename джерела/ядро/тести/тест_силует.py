@@ -63,7 +63,8 @@ class СилуетКартки(unittest.TestCase):
         self.assertEqual((факти["f2"]["field"], факти["f2"]["items"], факти["f3"]["field"]),
                          ("length", ["f1"], "silhouette_goal"))
         self.assertEqual([р["about"] for р in опис.речення["text"]], [{"f2": "known", "f1": "item"}])
-        self.assertEqual([р["чому"] for р in опис.розбіжності], [])
+        # її мета силуету обов'язкова (#6352): речення про клас краю без неї просить повтору, а не зараховане
+        self.assertEqual([р["чому"] for р in опис.розбіжності], ["facts_not_told"])
         _, опис = self._картка(("f2", "f3"))
         self.assertEqual(([sorted(р["about"]) for р in опис.речення["text"]], list(опис.розбіжності)),
                          ([["f1", "f2", "f3"]], []))
@@ -73,6 +74,13 @@ class СилуетКартки(unittest.TestCase):
         правило = силует.правила_картки(межа)[0]
         self.assertIn("номер речі код візьме з його items", правило)
         self.assertNotIn("вкажи номери речі", правило)
+        # обов'язкового речення про крій чи край нема, знань силуету в запиті картки нема (#6352)
+        правила = " ".join(силует.правила_картки(межа))
+        self.assertNotIn("окреме речення про видиму форму", правила)
+        self.assertNotIn(силует.ЗНАННЯ[0][:30], правила)
+        self.assertIn("Її мету силуету", правила)
+        self.assertIn("У тексті не називай її мірок", правила)
+        self.assertIn("f3", межа.мусить_у_тексті)
 
     def test_мета_без_краю_не_обґрунтовує_силует(self):
         _, опис = self._картка(("f1", "f3"))
@@ -159,8 +167,16 @@ class ДовжинаВерхньогоПоТеплу(unittest.TestCase):
         тепло = ("outer_length_state_chosen_for_warmth", "K-OUT-01",
                  {"weather_band": "frost"}, ("2",))
         self.assertEqual(self._факти([тепло]), ([("dress", "cut"), ("dress", "length")], [["coat"]]))
-        self.assertEqual(self._факти([]), ([("coat", "cut"), ("coat", "garment_length"), ("coat", "length"),
+        self.assertEqual(self._факти([]), ([("coat", "cut"), ("coat", "length"),
                                             ("dress", "cut"), ("dress", "length")], []))
+
+    def test_мірка_крамниці_від_тіла_не_йде_на_картку(self):
+        """Прогін 17.12-1, ж2_йога: на картці «за словами крамниці, вона має від 70 до 76 см від лінії плеча» — запит
+        картки ніс сиру мірку крамниці `garment_length` поруч з орієнтиром на тілі `length`. Довжина йде на картку лише
+        орієнтиром (паспорт Е2, п.11); мірку від лінії плеча читають пул і стилістка складання."""
+        класи, _ = self._факти([])
+        self.assertIn(("coat", "length"), класи)
+        self.assertNotIn(("coat", "garment_length"), класи)
 
 
 class МіркиТілаНеВКартці(unittest.TestCase):

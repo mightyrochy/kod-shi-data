@@ -45,6 +45,11 @@ async function зберегтиФотоП(вид, файл){
   if (!файл) return;
   const ключ = ключФото(вид);
   try{
+    const фото = await прочитатиФотоП(файл);
+    фото.close?.();
+  }catch(err){ показатиЗбійЗапису('photo_unreadable', err); return; }
+  if (ключ !== ключФото(вид)) return;
+  try{
     await змінитиФотоП(вид, ключ, с => с.put(файл, ключ));
   }catch(err){ показатиЗбійЗапису('not_saved', err); return; }
   if (ключ !== ключФото(вид)) return;

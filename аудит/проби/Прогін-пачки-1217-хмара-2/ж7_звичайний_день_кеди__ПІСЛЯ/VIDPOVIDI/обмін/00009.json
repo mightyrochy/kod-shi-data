@@ -1,0 +1,28 @@
+{
+ "версія": 1,
+ "запит": {
+  "model": "claude-sonnet-5-5",
+  "max_tokens": 4000,
+  "messages": [
+   {
+    "role": "user",
+    "content": [
+     {
+      "type": "text",
+      "text": "{\"task\": {\"role\": \"You read the description of an outfit and list its items as data.\", \"rules\": [\"One object per item — garment, shoes, bag, accessory, jewelry — in the order of the description, with its words and hex.\", \"One item carries one thing — of two alternatives list the first; a note in brackets is not an item.\", \"Slot \\\"accessory\\\" is for an item no other slot fits.\", \"\\\"is_outfit\\\" says whether the description is an outfit: no — when in place of items it has a refusal, a question or a note.\"], \"limits\": [\"Rely only on the input: do not invent what it does not contain.\", \"The answer is one JSON object following \\\"answer_schema\\\", without explanations and without ```.\"], \"language\": \"English\", \"answer\": \"ITEM_LIST\", \"answer_schema\": {\"is_outfit\": \"yes|no\", \"items\": [{\"name\": \"<what the item is>\", \"details\": \"<its cut, length and fabric>\", \"slot\": \"top|bottom|dress|set|outerwear|shoes|bag|scarf|headwear|belt|tights|socks|jewelry|earrings|collar_necklace|necklace|brooch|bracelet|ring|glasses|gloves|watch|swimwear|underwear|accessory\", \"color_hex\": \"<#rrggbb or null>\", \"worn\": \"<true, or false when the description says the outfit goes without it>\"}]}, \"input\": [\"\\\"description\\\" — the outfit description\"]}, \"description\": \"Thermal base layer, fitted long-sleeve crew neck, hip length, warm oatmeal beige #D8C8B4, merino wool blend\\nChunky knit sweater, relaxed straight cut with a round neck, hip length, soft dusty blue #8A93B8, wool-acrylic blend\\nStraight-leg trousers, mid-rise, full length to the ankle, charcoal gray #4A4A50, stretch cotton twill with a fleece lining\\nInsulated puffer coat, straight cut with a stand collar, mid-thigh length, deep navy #2B3047, water-repellent nylon with down fill\\nWhite sneakers #FFFFFF, low-top, leather, worn with thick wool socks in heather gray #A9A9AE\\nBeanie, snug fit, warm taupe #B8A596, soft merino wool\\nScarf, wide and long, wrapped loosely at the neck, dusty blue #8A93B8, brushed wool\\nGloves, knit with a touch-screen fingertip, charcoal gray #4A4A50, wool with fleece lining\\nCrossbody bag, medium size, hands-free, deep navy #2B3047, water-resistant nylon\\n\\nThis outfit works because every layer is built for the cold, yet the look stays easy and comfortable for a long walk with the children and a quick supermarket stop. The dusty blue of the sweater and scarf echoes her eye color and sits softly against her warm skin and light hair, while the oatmeal and taupe tones keep the face area gentle. Her white sneakers are the bright note that ties into the clean, casual feel, and the dark navy coat and charcoal trousers give a calm, balanced base. The crossbody bag keeps her hands free for the kids and for shopping.\"}"
+     }
+    ]
+   }
+  ],
+  "temperature": 1
+ },
+ "відповідь": {
+  "status": 200,
+  "contentType": "application/json",
+  "headers": {
+   "x-model": "claude:sonnet"
+  },
+  "body": "{\"content\":[{\"type\":\"text\",\"text\":\"{\\\"is_outfit\\\":\\\"yes\\\",\\\"items\\\":[{\\\"name\\\":\\\"Thermal base layer\\\",\\\"details\\\":\\\"fitted long-sleeve crew neck, hip length, merino wool blend\\\",\\\"slot\\\":\\\"top\\\",\\\"color_hex\\\":\\\"#D8C8B4\\\",\\\"worn\\\":true},{\\\"name\\\":\\\"Chunky knit sweater\\\",\\\"details\\\":\\\"relaxed straight cut with a round neck, hip length, wool-acrylic blend\\\",\\\"slot\\\":\\\"top\\\",\\\"color_hex\\\":\\\"#8A93B8\\\",\\\"worn\\\":true},{\\\"name\\\":\\\"Straight-leg trousers\\\",\\\"details\\\":\\\"mid-rise, full length to the ankle, stretch cotton twill with a fleece lining\\\",\\\"slot\\\":\\\"bottom\\\",\\\"color_hex\\\":\\\"#4A4A50\\\",\\\"worn\\\":true},{\\\"name\\\":\\\"Insulated puffer coat\\\",\\\"details\\\":\\\"straight cut with a stand collar, mid-thigh length, water-repellent nylon with down fill\\\",\\\"slot\\\":\\\"outerwear\\\",\\\"color_hex\\\":\\\"#2B3047\\\",\\\"worn\\\":true},{\\\"name\\\":\\\"White sneakers\\\",\\\"details\\\":\\\"low-top, leather\\\",\\\"slot\\\":\\\"shoes\\\",\\\"color_hex\\\":\\\"#FFFFFF\\\",\\\"worn\\\":true},{\\\"name\\\":\\\"Thick wool socks\\\",\\\"details\\\":\\\"thick wool\\\",\\\"slot\\\":\\\"socks\\\",\\\"color_hex\\\":\\\"#A9A9AE\\\",\\\"worn\\\":true},{\\\"name\\\":\\\"Beanie\\\",\\\"details\\\":\\\"snug fit, soft merino wool\\\",\\\"slot\\\":\\\"headwear\\\",\\\"color_hex\\\":\\\"#B8A596\\\",\\\"worn\\\":true},{\\\"name\\\":\\\"Scarf\\\",\\\"details\\\":\\\"wide and long, wrapped loosely at the neck, brushed wool\\\",\\\"slot\\\":\\\"scarf\\\",\\\"color_hex\\\":\\\"#8A93B8\\\",\\\"worn\\\":true},{\\\"name\\\":\\\"Gloves\\\",\\\"details\\\":\\\"knit with a touch-screen fingertip, wool with fleece lining\\\",\\\"slot\\\":\\\"gloves\\\",\\\"color_hex\\\":\\\"#4A4A50\\\",\\\"worn\\\":true},{\\\"name\\\":\\\"Crossbody bag\\\",\\\"details\\\":\\\"medium size, hands-free, water-resistant nylon\\\",\\\"slot\\\":\\\"bag\\\",\\\"color_hex\\\":\\\"#2B3047\\\",\\\"worn\\\":true}]}\"}],\"usage\":{\"input_tokens\":2255,\"output_tokens\":632},\"stop_reason\":\"end_turn\"}",
+  "секунд": 3.346
+ }
+}

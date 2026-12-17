@@ -102,7 +102,7 @@ window.createMirrorPair = function(R) {
   function stage(name){
     if(!stages.has(name)||!R.available())return;
     pendingPage=name;R.route('сценарій',false);if(режимЕкрана()!=='сценарій'){pendingPage=null;return;}page=name;pendingPage=null;R.closeDrawer();
-    render('сценарій','');node('mirror-work').scrollTop=0;
+    render('сценарій','');наПочатокЕкранаП();
   }
   function openEdit(key){
     if(!fields.some(([k])=>k===key))return;
@@ -198,7 +198,7 @@ window.createMirrorPair = function(R) {
   function bindPiecePhotos(root,pieces,card){
     root.querySelectorAll('[data-pair-piece-photo]').forEach(img=>{
       const p=pieces[Number(img.dataset.pairPiecePhoto)];if(!p)return;
-      підставитиКадр(img,p,()=>{const text=document.createElement('span');text.textContent=p.назва||'Фото недоступне';img.replaceWith(text);},відхиленняКадруРечі(card,p));
+      підставитиКадр(img,p,()=>{const text=document.createElement('span');text.textContent=p.назва||'Фото недоступне';img.replaceWith(text);});
     });
   }
   function nativeVariants(){
@@ -210,7 +210,7 @@ window.createMirrorPair = function(R) {
     target.hidden=!c||!!c.збій;
     if(target.hidden)return;
     const fitted=photoURL(кадрПоказуП(c)),pieces=речіДляПоказуП(c),key=cardKey(П,i);
-    const кадрРечі=p=>кадриРечі(p,відхиленняКадруРечі(c,p)).find(photoURL);
+    const кадрРечі=p=>кадриРечі(p).find(photoURL);
     const tiles=pieces.map((p,j)=>'<button type="button" data-ux="pair-piece" data-value="'+i+'|'+j+'" aria-label="'+e(p.назва||'Річ')+'">'+pieceImage(p,j)+'</button>').join('');
     const fitState=показПриміркиП(i),fitMessage=node('прм-'+i)?.textContent||'';
     const fitting=fitState.іде||(!testing&&(pendingBuild||freshPack===П)&&!fittingAttempts.has(c)&&!fitted&&automaticFittingCard(c));
@@ -253,7 +253,7 @@ window.createMirrorPair = function(R) {
     const oldArt=reveal?.host;
     const carryArt=oldArt?.isConnected&&(target._card===c||node('mirror-making')?.contains(oldArt));
     target._itemDetails=itemRows;target._pieces=pieces;target._card=c;
-    const signature=[key,testing,M.get(),worn,reverseKey,recent,itemRows,picture,tiles,попередження,JSON.stringify(pieces.map(p=>кадриРечі(p,відхиленняКадруРечі(c,p)))),bodyPhoto(),entry?.дата,group?.нагода].join('·');
+    const signature=[key,testing,M.get(),worn,reverseKey,recent,itemRows,picture,tiles,попередження,JSON.stringify(pieces.map(p=>кадриРечі(p))),bodyPhoto(),entry?.дата,group?.нагода].join('·');
     if(target._renderKey===signature)return;target._renderKey=signature;
     place(target,попередження+spread+stampButton+recent+'<div class="pair-outfit-grid pair-reverse-pieces" aria-label="Речі образу">'+tiles+'</div>'+
       (testing?action('pair-result','До мого образу'):''));
@@ -303,7 +303,7 @@ window.createMirrorPair = function(R) {
       node('mirror-heading').hidden=false;
       if(mode==='бібліотека'&&testingShelf&&!extra){
         R.heading('Сліпий перегляд',action('library','Мої образи'));host.hidden=false;
-        place(host,(БІБЛІОТЕКА_П.плитки.length?'':'<p>Ще немає образів для перегляду.</p>')+action('pair-occasion','Зібрати для нагоди')+' '+action('pair-future','Кабінет тестувальниці · у планах','tester'));
+        place(host,action('pair-occasion','Зібрати для нагоди')+' '+action('pair-future','Кабінет тестувальниці · у планах','tester'));
       }
       if(mode==='профіль'&&!extra){
         host.hidden=false;

@@ -1,0 +1,25 @@
+── ПРОМПТ (2345 симв.) ──
+{"task": {"role": "You are a personal stylist. Put together one outfit for her case.", "rules": ["Items one per line, garments first, then shoes and accessories: what it is, cut, length, color with its hex code, fabric.", "An outer layer only when the weather needs it; in the warm or hot band there is none.", "Last, why this outfit works, in 3–4 sentences."], "limits": ["Do not name lightness numbers, body measurements or height in numbers, or body-type labels, and do not say you had limits.", "The answer is plain text laid out as the rules say, not JSON."], "language": "English", "answer": "OUTFIT_TEXT", "input": ["\"case\" — her case: the occasion, where and when, the weather, the dress code, her wishes and refusals — as codes, her own words as quotes; do not take an item that goes against her refusals or her words", "\"goal_zones\" — the body zones she wants to draw the eye away from, with any goal; keep these zones quiet; the rest of the look follows goal"]}, "case": {"her_day_in_words": "Just a walk with the children in the park. She will also pop into a supermarket. She has white sneakers and wants to wear them.", "goal": "not_said", "goal_priorities": "not_said", "goal_zones": "not_said", "intent": [], "wishes": "not_said", "refusals": "not_said", "jewelry": "not_said", "makeup": "not_said", "palette_scheme": "not_said", "named_items": [{"record": {"kind": ["sneakers"]}, "name": "білі кеди", "shop": "unknown", "color": "white", "owned": true, "source": "її_слова"}], "day": {"occasion": {"value": "walk", "source": "її_слова"}, "role": "unknown", "month": "unknown", "weekday": "unknown", "weather_band": {"value": ["deep_frost", "frost", "cold"], "source": "дата"}, "wind_band": "unknown", "precipitation": "unknown", "movement": {"value": "walk", "source": "вивела"}, "walk_min": "unknown", "surface": "unknown", "duration_hours": "unknown", "season": {"value": "winter", "source": "дата"}, "light": "unknown", "salt": "unknown", "dress_code": "unknown", "weather_band_range": "below 10 C", "stages": [{"place": "park", "outdoors": true, "part_of_day": "unknown", "source": "її_слова", "occasion": "walk", "stage": 0, "formality_range": "everyday"}], "place": "park", "unknown": ["role", "month", "weekday", "wind_band", "precipitation", "walk_min", "surface", "duration_hours", "light", "salt", "dress_code"]}}}
+
+── ВІДПОВІДЬ (1429 симв., 6.0 с, HTTP 200) ──
+Thermal long-sleeve top, fitted crew neck, hip length, oatmeal beige (#D8C8B0), merino-blend knit
+
+Chunky knit sweater, relaxed crew neck, hip length, soft heather grey (#B8B8B8), wool-blend
+
+Straight-leg jeans, high waist, full ankle length, dark indigo (#2E3A56), stretch denim with a fleece lining
+
+Warm thermal socks, mid-calf, cream (#EDE6D6), wool-blend
+
+White sneakers, classic low-top, white (#FFFFFF), leather or canvas (her own pair)
+
+Long puffer coat, straight cut with a hood, knee length, charcoal (#3A3D42), water-resistant shell with insulated fill
+
+Knit beanie, snug fit, camel (#B89B72), soft wool
+
+Knit scarf, wide and long, wrapped once, cream (#EDE6D6), wool-blend
+
+Lined gloves, touchscreen-friendly, charcoal (#3A3D42), knit with fleece lining
+
+Roomy crossbody bag, soft structure, black (#1E1E1E), faux leather, with space for snacks and shopping
+
+This outfit works because it keeps her warm in freezing park weather while still letting her wear the white sneakers she wants, with thick socks and a fleece-lined jean to make up for the low-cut shoe. The layers come off easily in the warm supermarket, so she stays comfortable through both stops. Soft neutrals in oatmeal, grey, cream and camel look calm and put together, and the dark denim and white sneakers keep it fresh and casual. The long coat, practical gloves and hands-free crossbody make chasing after the children and doing a quick shop simple.

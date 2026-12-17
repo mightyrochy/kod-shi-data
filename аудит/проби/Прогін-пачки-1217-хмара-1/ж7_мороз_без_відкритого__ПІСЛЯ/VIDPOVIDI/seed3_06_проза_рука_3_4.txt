@@ -1,0 +1,27 @@
+── ПРОМПТ (2600 симв.) ──
+{"task": {"role": "You are a personal stylist. Put together one outfit for her case.", "rules": ["Items one per line, garments first, then shoes and accessories: what it is, cut, length, color with its hex code, fabric.", "An outer layer only when the weather needs it; in the warm or hot band there is none.", "Last, why this outfit works, in 3–4 sentences."], "limits": ["Do not name lightness numbers, body measurements or height in numbers, or body-type labels, and do not say you had limits.", "The answer is plain text laid out as the rules say, not JSON."], "language": "English", "answer": "OUTFIT_TEXT", "input": ["\"case\" — her case: the occasion, where and when, the weather, the dress code, her wishes and refusals — as codes, her own words as quotes; do not take an item that goes against her refusals or her words", "\"goal_zones\" — the body zones she wants to draw the eye away from, with any goal; keep these zones quiet; the rest of the look follows goal"]}, "case": {"her_day_in_words": "She walks to her office for work. It is minus fifteen outside. It is snowing. She wants a warm, closed look. She wants winter boots and a coat in the look.", "goal": "not_said", "goal_priorities": "not_said", "goal_zones": "not_said", "intent": [], "wishes": "not_said", "refusals": "not_said", "jewelry": "not_said", "makeup": "not_said", "palette_scheme": "not_said", "named_items": [{"record": {"kind": ["boots"]}, "name": "зимовими чоботами", "shop": "unknown", "color": "unknown", "owned": "unknown", "source": "її_слова"}, {"record": {"kind": ["coat"]}, "name": "пальтом", "shop": "unknown", "color": "unknown", "owned": "unknown", "source": "її_слова"}], "day": {"occasion": {"value": "work", "source": "її_слова"}, "role": {"value": "worker", "source": "вивела"}, "month": "unknown", "weekday": "unknown", "weather_band": {"value": "deep_frost", "source": "її_слова"}, "wind_band": "unknown", "precipitation": {"value": "snow", "source": "її_слова"}, "movement": {"value": "walk", "source": "вивела"}, "walk_min": "unknown", "surface": "unknown", "duration_hours": "unknown", "season": {"value": "winter", "source": "дата"}, "light": "unknown", "salt": {"value": true, "source": "код", "from": ["weather_band", "precipitation"]}, "dress_code": "unknown", "weather_band_range": "below -8 C", "stages": [{"place": "office", "outdoors": "unknown", "part_of_day": "unknown", "source": "її_слова", "occasion": "work", "stage": 0, "formality_range": "neat"}], "place": "office", "unknown": ["month", "weekday", "wind_band", "walk_min", "surface", "duration_hours", "light", "dress_code"]}}}
+
+── ВІДПОВІДЬ (1659 симв., 6.6 с, HTTP 200) ──
+Thermal base-layer top, fitted crew neck, long sleeve, hip length, warm ivory (#EDE4D3), merino wool
+
+Chunky turtleneck sweater, relaxed fit, hip length, deep charcoal (#3A3D42), wool and cashmere blend
+
+High-waisted straight trousers, ankle length, slightly roomy so a thermal layer fits underneath, dark navy (#1F2A44), heavy wool twill with a warm lining
+
+Thermal tights, opaque, full length, worn under the trousers, black (#1A1A1A), brushed fleece-lined knit
+
+Wool-blend overcoat, single-breasted, long cut to mid-calf, camel (#B58B5A), dense brushed wool with a quilted lining
+
+Winter boots, ankle-high lace-up with a lugged rubber sole, waterproof and insulated, black (#1C1C1C), treated leather with a faux-shearling lining
+
+Wool socks, thick, mid-calf height, heather grey (#8C8F94), merino blend
+
+Knit beanie, snug fit, ear-covering, deep charcoal (#3A3D42), ribbed wool
+
+Long scarf, wrapped twice around the neck, camel-beige (#C9AE8A), soft brushed wool
+
+Lined gloves, full-length fingers, black (#1A1A1A), leather with a cashmere lining
+
+Structured tote, roomy and closed-top, dark brown (#4A3426), water-resistant treated leather
+
+This outfit works because every layer is closed and insulated, from the merino base under the turtleneck to the lined boots and mid-calf coat, which suits a snowy walk at deep-frost temperatures. The dark charcoal and navy keep the look neat and office-appropriate, while the camel coat and scarf add a warm, polished contrast. The waterproof, lugged-sole boots handle snow and salt, and the treated leather bag holds up to wet weather. Her wish for a warm, closed look with a coat and winter boots is met in full.

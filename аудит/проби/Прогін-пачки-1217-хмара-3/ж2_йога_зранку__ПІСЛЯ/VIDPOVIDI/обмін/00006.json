@@ -1,0 +1,28 @@
+{
+ "версія": 1,
+ "запит": {
+  "model": "claude-sonnet-5-5",
+  "max_tokens": 4000,
+  "messages": [
+   {
+    "role": "user",
+    "content": [
+     {
+      "type": "text",
+      "text": "{\"task\": {\"role\": \"You are a personal stylist. Put together one outfit for her case.\", \"rules\": [\"Items one per line, garments first, then shoes and accessories: what it is, cut, length, color with its hex code, fabric.\", \"An outer layer only when the weather needs it; in the warm or hot band there is none.\", \"Last, why this outfit works, in 3–4 sentences.\"], \"limits\": [\"Do not name lightness numbers, body measurements or height in numbers, or body-type labels, and do not say you had limits.\", \"The answer is plain text laid out as the rules say, not JSON.\"], \"language\": \"English\", \"answer\": \"OUTFIT_TEXT\", \"input\": [\"\\\"case\\\" — her case: the occasion, where and when, the weather, the dress code, her wishes and refusals — as codes, her own words as quotes; do not take an item that goes against her refusals or her words\", \"\\\"goal_zones\\\" — the body zones she wants to draw the eye away from, with any goal; keep these zones quiet; the rest of the look follows goal\"]}, \"case\": {\"her_day_in_words\": \"She is going to a yoga session. The yoga is in the morning.\", \"goal\": \"not_said\", \"goal_priorities\": \"not_said\", \"goal_zones\": \"not_said\", \"intent\": [], \"wishes\": \"not_said\", \"refusals\": \"not_said\", \"jewelry\": \"not_said\", \"makeup\": \"not_said\", \"palette_scheme\": \"not_said\", \"named_items\": [], \"day\": {\"occasion\": {\"value\": \"sport\", \"source\": \"вивела\"}, \"role\": \"unknown\", \"month\": \"unknown\", \"weekday\": \"unknown\", \"weather_band\": {\"value\": [\"deep_frost\", \"frost\", \"cold\"], \"source\": \"дата\"}, \"wind_band\": \"unknown\", \"precipitation\": \"unknown\", \"movement\": {\"value\": \"sport\", \"source\": \"вивела\"}, \"walk_min\": \"unknown\", \"surface\": \"unknown\", \"duration_hours\": \"unknown\", \"season\": {\"value\": \"winter\", \"source\": \"дата\"}, \"light\": {\"value\": \"daylight\", \"source\": \"код\", \"from\": [\"stages.part_of_day\"]}, \"salt\": \"unknown\", \"dress_code\": \"unknown\", \"weather_band_range\": \"below 10 C\", \"stages\": [{\"place\": \"sport\", \"outdoors\": \"unknown\", \"part_of_day\": \"morning\", \"source\": \"її_слова\", \"occasion\": \"sport\", \"stage\": 0, \"formality_range\": \"home\"}], \"place\": \"sport\", \"unknown\": [\"role\", \"month\", \"weekday\", \"wind_band\", \"precipitation\", \"walk_min\", \"surface\", \"duration_hours\", \"salt\", \"dress_code\"]}}}"
+     }
+    ]
+   }
+  ],
+  "temperature": 1
+ },
+ "відповідь": {
+  "status": 200,
+  "contentType": "application/json",
+  "headers": {
+   "x-model": "claude:sonnet"
+  },
+  "body": "{\"content\":[{\"type\":\"text\",\"text\":\"Long-sleeve base layer top, fitted, hip length, deep plum (#5B2A4A), moisture-wicking stretch jersey with brushed interior\\nYoga leggings, high-waisted full-length, charcoal (#3A3D42), four-way stretch nylon-spandex blend\\nFleece-lined zip jacket, relaxed fit, hip length, soft heather gray (#9A9CA3), midweight technical fleece\\nGrip yoga socks, ankle length, warm oatmeal (#CBB8A0), cotton-blend with non-slip sole dots\\nInsulated slip-on boots for the commute, ankle height, dark charcoal (#2B2B2E), water-resistant knit with fleece lining\\nKnit beanie, snug fit, deep plum (#5B2A4A), soft merino-blend wool\\nKnit gloves, wrist length, heather gray (#9A9CA3), stretch wool-blend\\nLong scarf, wide loop, oatmeal (#CBB8A0), soft brushed acrylic-wool blend\\nTote-style yoga mat bag, structured, deep plum (#5B2A4A), water-resistant canvas\\n\\nThis outfit works because the stretchy, breathable base layers let her move freely through the session, while the fleece jacket, beanie, gloves, scarf and boots keep her warm on the cold winter morning commute and come off easily once she is at the studio. The calm plum, charcoal and gray palette feels cohesive and relaxed, suited to a quiet morning practice. Grip socks are packed for the mat, and the roomy bag keeps everything together so she arrives comfortable and ready to settle in.\"}],\"usage\":{\"input_tokens\":2079,\"output_tokens\":550},\"stop_reason\":\"end_turn\"}",
+  "секунд": 5.681
+ }
+}

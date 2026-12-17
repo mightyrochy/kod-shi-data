@@ -64,6 +64,35 @@ class ЧитачіРисунка(TestCase):
                 рахунок = величини.виміри((верх, низ), день, вдягнено=вдягнено)
                 self.assertEqual(рахунок[фокус][0], іди)
 
+    def test_носіння_єдиного_рисунка_комплекту(self):
+        мотив = dict(_ПРИНТ, placement="placed", where="front", scale="large")
+        верх = {"slot": "верх", "kind": "shirt", "print": [мотив]}
+        низ = {"slot": "низ", "kind": "trousers", "print": "none"}
+        комплект = _одяг("к", "комплект", parts=[верх, низ])
+        інша = _одяг("с", "сумка", print=[dict(мотив, motif="animals")])
+        for показано, іди in (("yes", ("к", "с")), ("no", ("с",))):
+            як = {"к": {"print_visible": показано, "print_role": "lead"}}
+            вигляд = поверхні.прочитати((комплект, інша), як)
+            self.assertEqual(фокус.фокуси((комплект, інша), вигляд=вигляд)[0], іди)
+            self.assertEqual([п.роль for п in вигляд.рисунки if п.ід == "к"],
+                             ["lead"] if показано == "yes" else [])
+        сховано = {"к": {"visible_under_coat": "no", "print_visible": "yes", "print_role": "lead"}}
+        self.assertFalse(поверхні.прочитати((комплект,), сховано).рисунки)
+
+    def test_носіння_не_обирає_між_рисунками_частин(self):
+        мотив = dict(_ПРИНТ, placement="placed", where="front")
+        for другий in (None, [dict(мотив, motif="animals")]):
+            низ = {"slot": "низ", "kind": "trousers"}
+            if другий is not None:
+                низ["print"] = другий
+            комплект = _одяг("к", "комплект", parts=[
+                {"slot": "верх", "kind": "shirt", "print": [мотив]}, низ])
+            без = поверхні.прочитати((комплект,)).рисунки
+            self.assertEqual(len(без), 2)
+            for показано in ("no", "yes"):
+                як = {"к": {"print_visible": показано, "print_role": "lead"}}
+                self.assertEqual(поверхні.прочитати((комплект,), як).рисунки, без)
+
     def test_добір_і_суд_бачать_ту_саму_частину_комплекту(self):
         from ядро.рисунок import виразний
 

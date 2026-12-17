@@ -306,7 +306,8 @@ class ЦінаПідбора(unittest.TestCase):
                     межа = запит.межа_картки(готова, день, записи=кандидати.записи)
                     факт, = [ф for ф in межа.факти.values() if ф["state"] == код]
                     self.assertTrue(факт["label"].startswith(речення), факт["label"])
-                    self.assertEqual(межа.факти["f1"]["shop_measurements"]["каблук"], мірка)
+                    # сантиметрів крамниці в запиті картки нема (#6352): висота — словом ознаки `heel` і в самій знахідці
+                    self.assertNotIn("shop_measurements", межа.факти["f1"])
                     self.assertEqual(межа.факти["f1"].get("heel"), None if розмір else висота)
 
     def test_стояння_чи_поверхня_з_відомим_підбором_у_вироку(self):
