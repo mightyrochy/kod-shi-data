@@ -1717,6 +1717,134 @@
     "реєстр": "відтінки"
    }
   },
+  "colour_placements": {
+   "де": [
+    "верх",
+    "низ",
+    "сукня",
+    "комплект",
+    "верхній_шар",
+    "взуття",
+    "сумка",
+    "головний_убір",
+    "шарф",
+    "пояс",
+    "сережки",
+    "кольє",
+    "браслет",
+    "каблучка",
+    "брошка",
+    "волосся",
+    "рукавички",
+    "інше"
+   ],
+   "кратність": "кілька",
+   "джерела": [
+    "фото"
+   ],
+   "означення": "Colour by visible part and role. A local share is the fraction of the whole item occupied by this placement, only when explicitly stated.",
+   "значення": {
+    "частини": {
+     "role": {
+      "коди": [
+       "ground",
+       "motif",
+       "panel",
+       "trim",
+       "lining",
+       "hardware",
+       "detail"
+      ],
+      "межі": {
+       "ground": "Main surface or field behind the motif on this part",
+       "motif": "Pattern elements, including embroidered designs",
+       "panel": "Distinct block, panel or reversible face",
+       "trim": "Edging, piping or decorative border",
+       "lining": "Inner layer",
+       "hardware": "Metalwork and fasteners",
+       "detail": "Other distinct detail"
+      }
+     },
+     "part": {
+      "коди": [
+       "face_a",
+       "face_b",
+       "body",
+       "front",
+       "back",
+       "side",
+       "sleeve",
+       "collar",
+       "cuff",
+       "hem",
+       "hood",
+       "waist",
+       "pocket",
+       "belt",
+       "strap",
+       "handle",
+       "lining",
+       "upper",
+       "heel",
+       "sole",
+       "toe",
+       "frame",
+       "lens",
+       "clasp",
+       "button",
+       "stone",
+       "band",
+       "skirt",
+       "bodice",
+       "leg",
+       "other"
+      ],
+      "межі": {
+       "face_a": "First face of a reversible item",
+       "face_b": "Other face of a reversible item",
+       "body": "Main surface, including an all-over print",
+       "front": "front",
+       "back": "back",
+       "side": "side",
+       "sleeve": "sleeve",
+       "collar": "collar",
+       "cuff": "cuff",
+       "hem": "hem",
+       "hood": "hood",
+       "waist": "waist",
+       "pocket": "pocket",
+       "belt": "belt",
+       "strap": "strap",
+       "handle": "handle",
+       "lining": "lining",
+       "upper": "upper",
+       "heel": "heel",
+       "sole": "sole",
+       "toe": "toe",
+       "frame": "frame",
+       "lens": "lens",
+       "clasp": "clasp",
+       "button": "button",
+       "stone": "stone",
+       "band": "band",
+       "skirt": "skirt",
+       "bodice": "bodice",
+       "leg": "leg",
+       "other": "other"
+      }
+     },
+     "shade": {
+      "текст": "shade code from colour"
+     },
+     "name": {
+      "текст": "literal colour if unregistered"
+     },
+     "share": {
+      "число": "0..1"
+     }
+    }
+   }
+  },
   "colour_name": {
    "де": [
     "верх",

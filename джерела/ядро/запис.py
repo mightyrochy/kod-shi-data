@@ -1483,7 +1483,10 @@ def підказка_фактів(опис, місце_речі=None, *, кар�
         'For structured features, include every supported attribute on the matching object. '
         'Keep other observed details in other_observations. Use an en dash only on ordered scales.',
         'List the closest registered shades with the main body first. Include share only if given. colour_name is '
-        'the everyday colour word the description itself uses for the main body.',
+        'the everyday colour word the description itself uses for the main body. '
+        'For colour_placements link each visible part and role to its shade in colour. Use name for an unlisted '
+        'colour. Repeat a shade for separate uses. A placement share is its own fraction of the item, only if '
+        'explicitly given. Never copy an item shade share to its parts. Use face_a and face_b for reversible sides.',
     ]
     if references is None:
         текст.append('A stated hem position gives length, a stated heel height or a flat sole gives heel_cm. '
