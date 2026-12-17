@@ -107,13 +107,15 @@ def _сезон_і_будова(річ, д):
     утеплення = придатність.ступені_утеплення(річ)
     if утеплення == ("warm",):
         return (ТАК, None) if д.погода in _СМУГИ_СЕЗОНУ_ВЗУТТЯ["winter"] else (НЕ, "warmth_off_temperature")
+    if утеплення and all(в in ("none", "light", "warm") for в in утеплення):
+        return ТАК, None
+    # Сезон крамниці — лише свідчення про утеплення всередині, коли запис утеплення не каже (власник 17.12; паспорт
+    # Річ-запис-речі, п.29): відоме утеплення сезоном не перекривають.
     сезони = код(річ, "shop_season")
     if isinstance(сезони, (tuple, list)) and сезони and all(
             isinstance(сезон, str) and сезон in _СМУГИ_СЕЗОНУ_ВЗУТТЯ for сезон in сезони):
         тримає = any(д.погода in _СМУГИ_СЕЗОНУ_ВЗУТТЯ[сезон] for сезон in сезони)
         return (ТАК, None) if тримає else (НЕ, "season_off_temperature")
-    if утеплення and all(в in ("none", "light", "warm") for в in утеплення):
-        return ТАК, None
     return МОВЧИТЬ, "weather_unknown"
 
 
