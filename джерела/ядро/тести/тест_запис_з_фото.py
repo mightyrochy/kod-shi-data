@@ -109,6 +109,12 @@ class Застосувати(unittest.TestCase):
         стало = зф.застосувати(ЗАПИС, читання({"thickness": {"value": "thin"}}, кадри=("other_item", "other_colour")))
         self.assertEqual(стало, ЗАПИС)
 
+    def test_відкритий_носок_та_сама_проєкція(self):
+        сандалі = {"місце": "взуття", "код": {"kind": "sandals", "toe_opening": "open", "toe_shape": "open"},
+                   "крамниця": ["kind"]}
+        стало = зф.застосувати(сандалі, читання({"toe_shape": {"value": "square (straight end)"}}))
+        self.assertEqual((стало["код"]["toe_shape"], стало["код"]["toe_contour"]), ("open", "square"))
+
     def test_правила_читають_запис_з_фото(self):
         стало = зф.застосувати(ЗАПИС, читання({"length": {"between": ["hip", "mid_thigh"]},
                                                "thickness": {"value": "thin"}}))
