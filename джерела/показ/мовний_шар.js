@@ -1501,8 +1501,8 @@ function єЗаписЗаОписомП(мітки, опис){
     && Object.entries(мітки?.code || {}).some(([п, в]) => п !== 'slot' && в !== 'unknown');
 }
 /* Другий крок можна повторити за збереженим описом і місцем речі. Він не дістає кадрів, рамок чи сусідніх речей. */
-async function записЗаОписомП(опис, запис, місце){
-  const вхід = {опис_фото: 'факти', опис_речі: опис, місце_речі: місце};
+async function записЗаОписомП(опис, запис, місце, photoKind, bodyEvidence){
+  const вхід = {опис_фото: 'факти', опис_речі: опис, місце_речі: місце, photo_kind: photoKind, body_evidence: bodyEvidence};
   const п = await містП('річ_з_фото', вхід);
   if (!п?.промпт) throw new Error(п?.помилка || 'item_prompt_missing');
   запис.slot = п.slot;
@@ -1531,13 +1531,15 @@ async function записЗаОписомП(опис, запис, місце){
 async function записатиОписиРечейП(речі, фото, запис, повтор = false){
   for (const р of речі){
     if (!р.опис || !фото.some(ф => ф.ід === р.фото)) continue;
-    if (єЗаписЗаОписомП(р.мітки_речі, р.опис)) continue;
+    const sameView = !Array.isArray(р.body_evidence) ||
+      JSON.stringify(р.body_evidence) === JSON.stringify(р.мітки_речі?.raw?.body_evidence);
+    if (sameView && єЗаписЗаОписомП(р.мітки_речі, р.опис)) continue;
     delete р.мітки_речі;
     for (let спроба = 1; спроба <= (повтор ? 2 : 1); спроба++){
       const крок = {ід: р.ід, спроба};
       (запис.факти ||= []).push(крок);
       try{
-        р.мітки_речі = await записЗаОписомП(р.опис, крок, р.слот);
+        р.мітки_речі = await записЗаОписомП(р.опис, крок, р.слот, р.вид, р.body_evidence);
         break;
       }catch(збій){
         крок.причина = String(збій.message || збій);

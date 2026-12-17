@@ -5,7 +5,7 @@
 кожного етапу й однією заявою називає етапи, яким образ не пасує; етап без нагоди — запис мовчить."""
 import unittest
 
-from ядро import запит, під_день
+from ядро import запит, знання, картка, під_день
 from ядро.величини import ошатність as величина
 from ядро.правила_речі import ошатність as правило
 from ядро.тести import ситуації
@@ -18,7 +18,7 @@ def _день_етапів(формальність_вечері="smart", без
     вечеря = {"place": "restaurant_upscale", "outdoors": False, "part_of_day": "evening",
               "quote": "ввечері святкова вечеря в ресторані"}
     if not без_нагоди_вечері:
-        вечеря.update(occasion="celebration", formality=формальність_вечері)
+        вечеря.update(occasion="celebration", formality=формальність_вечері, formality_branch="social")
     факти = {"occasion": ситуації._ф("work", "робота"), "formality": ситуації._ф("neat", "робота")}
     if дрес_код:
         факти["dress_code"] = ситуації._ф(дрес_код, "вечеря")
@@ -89,6 +89,32 @@ class ЕтапиРізноїНагоди(unittest.TestCase):
         факти = заяви["outfit_dressiness_off_occasion"]
         self.assertEqual(факти["direction"], "below")
         self.assertEqual([е["stage"] for е in факти["stages"]], [1])
+
+        self.assertNotIn("occasion", факти)
+        слова = картка.слова_знахідки("outfit_dressiness_off_occasion", факти)
+        self.assertIn("увечері", слова)
+        self.assertNotIn("вранці", слова)
+        # Якщо обидві нагоди ввечері, сама пора не відрізняє одну від іншої.
+        from dataclasses import replace
+        одна_пора = replace(о, час=("evening", "evening"))
+        код, факти, _ = next(величина._зауваження_ошатності(одна_пора))
+        self.assertEqual([е["stage"] for е in факти["stages"]], [1])
+        self.assertNotIn("увечері", картка.слова_знахідки(код, факти))
+
+    def test_запит_не_призначає_першу_нагоду_всім_етапам(self):
+        с = _день_етапів()
+        день = запит._день(с)
+        self.assertNotIn("ошатність", знання.день_правил(с))
+        for поле in ("formality", "formality_range"):
+            self.assertNotIn(поле, день)
+            self.assertNotIn(поле, день["unknown"])
+        self.assertEqual([е["formality_range"] for е in день["stages"]], ["neat", "formal"])
+        # У наступній розмові потрібні початкові щаблі. Підйом на вечір уже є в смузі, яку бачить стилістка.
+        self.assertEqual([(е["occasion"], е["formality"]) for е in запит._записано(с)["stages"]],
+                         [("work", "neat"), ("celebration", "smart")])
+        вимога = запит._день(_день_етапів(дрес_код="cocktail"))
+        self.assertIn("formality_range", вимога)
+        self.assertTrue(all("formality_range" not in е for е in вимога["stages"]))
 
     def test_образ_що_пасує_кожному_етапу_мовчить(self):
         # Вечір підіймає виведений щабель (K-KOH-06): smart увечері — formal. Речі neat–formal пасують обом етапам.

@@ -664,6 +664,7 @@ class ВкластиЗаписиТест(unittest.TestCase):
 
 class СилуетЗапису(unittest.TestCase):
     def test_крій_і_край_мають_одне_джерело_а_мірка_лишається_окремою(self):
+        from ядро.тести.порівняння_записів import старий_запис
         from ядро import знання
 
         каталог = {"id": "coat", "слот": "верхній_шар", "фото": "https://example.org/coat.jpg", "крій": "straight",
@@ -673,7 +674,7 @@ class СилуетЗапису(unittest.TestCase):
         з_фото = річ.читати(каталог)
         self.assertEqual(з_фото.поля["крій"], Факт("fitted", "фото"))
         self.assertEqual(з_фото.поля["довжина"], Факт("міді", "фото"))
-        для_суду = знання.старий_запис(з_фото)
+        для_суду = старий_запис(з_фото)
         self.assertEqual((для_суду["довжина_рівень"], для_суду["довжина_джерело"]), ("міді", "фото"))
         self.assertNotIn("довжина_рівень_крамниці", для_суду)
         self.assertEqual(для_суду["довжина_виробу_см"], 104)
@@ -745,24 +746,22 @@ class ЗамшаДвомаСпособами(unittest.TestCase):
                     self.assertEqual({н for н, р in self.речі.items() if під_день.бажана(р, д)}, очікувано)
 
     def test_замша_в_зливу_не_під_день_доки_вона_не_просила_ворсу(self):
-        """K-WEA-05: ворс без захисту від вологи в зливу — не під день, крім замші, яку вона сама попросила, будь-яким
-        способом; «хочу шкіряні» — не прохання про ворс."""
+        """Збіг її слів про ворс не доводить вразливість синтетичної поверхні."""
         from ядро import під_день
-        from ядро.правила_речі import погода
 
-        злива = під_день.День(опади="downpour", непогода="downpour")
-        for назва in sorted(self.З_ВОРСОМ):
-            with self.subTest(річ=назва):
-                self.assertEqual(погода._вологе(self.речі[назва], злива),
-                                 (під_день.НЕ, "pile_on_wet_road", {"precipitation": "downpour"}))
+        для_догляду = self.З_ВОРСОМ - {"екошкіра з ворсом"}
         шкіряні = ("шкіряні", {"material": ["leather"]}, set())
-        for слова, частковий, очікувано in (*self.ОЧІКУВАНО[:2], шкіряні):
+        for слова, частковий, очікувано in (("без прохання", {}, set()), *self.ОЧІКУВАНО[:2], шкіряні):
             for назва in sorted(self.З_ВОРСОМ):
                 with self.subTest(бажання=слова, річ=назва):
-                    д = під_день.День(опади="downpour", непогода="downpour", бажання=(("wishes", частковий, None),))
-                    вирок = під_день.ТАК if назва in очікувано else під_день.НЕ
-                    self.assertEqual(погода._вологе(self.речі[назва], д),
-                                     (вирок, "pile_on_wet_road", {"precipitation": "downpour"}))
+                    бажання = (("wishes", частковий, None),) if частковий else ()
+                    д = під_день.День(опади="downpour", непогода="downpour", бажання=бажання)
+                    в = під_день.судити(self.речі[назва], д).свідчення["K-WEA-05"]
+                    if назва in для_догляду:
+                        вирок = під_день.ТАК if назва in очікувано else під_день.НЕ
+                        self.assertEqual(в, (вирок, "pile_on_wet_road", {"precipitation": "downpour"}))
+                    else:
+                        self.assertEqual(в[:2], (під_день.ТАК, None))
 
 
 class ВідмоваЙБажанняЗапису(unittest.TestCase):
@@ -1104,26 +1103,55 @@ class ОшатністьЗапису(unittest.TestCase):
 
     def test_щабель_речі_й_щабель_нагоди_одна_драбина(self):
         """Пп.17 і 28: щаблі й норми спільні з нагодою, означення в записі без речей-прикладів."""
-        from формальність import ДРАБИНА
+        from ядро.драбина import ДРАБИНА, ЩАБЛІ
 
         сп = запис.ПОЛЯ["dressiness"]["значення"]
-        self.assertEqual(сп["коди"], [щ["код"] for щ in ДРАБИНА])
-        self.assertEqual(запис.ШКАЛИ["ошатність"], [щ["код"] for щ in ДРАБИНА])
+        self.assertEqual(сп["коди"], list(ЩАБЛІ))
+        self.assertEqual(запис.ШКАЛИ["ошатність"], list(ЩАБЛІ))
+        шлях = Path(запис.__file__).with_name("дані") / "мітки_речі.json"
+        ознаки = json.loads(шлях.read_text(encoding="utf-8"))["поля"]["dressiness"]["значення"]["межі"]
         for щ in ДРАБИНА:
-            with self.subTest(щабель=щ["код"]):
-                означення = сп["межі"][щ["код"]]
-                for г in щ["гілки"]:
-                    self.assertIn(г["норма"], означення)
-                    self.assertNotIn(г["одяг"], означення)
-                if щ["вибиває"]:
-                    self.assertNotIn(щ["вибиває"], означення)
+            with self.subTest(щабель=щ.код):
+                норми = [f"{н.гілка} — {н.опис}" if н.гілка else н.опис for н in щ.норми]
+                self.assertEqual(сп["межі"][щ.код], f"Occasion standard: {'; '.join(норми)}. Item cues: {ознаки[щ.код]}")
         картка = запис._картка_поля("dressiness")
-        for приклад in ("a cocktail dress", "an evening gown", "pyjamas", "a hoodie", "an evening bag", "a train", "a corset"):
+        текст_норм = " ".join(н.опис for щ in ДРАБИНА for н in щ.норми)
+        for приклад in ("a cocktail dress", "an evening gown", "pyjamas", "a hoodie", "an evening bag", "a train", "a corset",
+                        "a workout", "a walk in the park", "a job interview", "a reception with protocol"):
             with self.subTest(приклад=приклад):
+                self.assertNotIn(приклад, текст_норм)
                 self.assertNotIn(приклад, картка)
 
 
 class ВерхнійШарЗапису(unittest.TestCase):
+    def test_тепло_верхнього_шару_не_залежить_від_типу_крамниці(self):
+        from ядро import пул, суд
+        from ядро.поняття import Ситуація
+        from ядро.тести.тест_н2 import _запис
+
+        for смуга, вид, вирок_осі in (
+            ("cold", None, ("так", None)),
+            ("deep_frost", None, ("мовчить", "type_unknown")),
+            ("deep_frost", {"не_певний": ["coat", "cardigan"]}, ("мовчить", "type_unknown")),
+            ("deep_frost", "coat", ("так", None)),
+        ):
+            with self.subTest(смуга=смуга, вид=вид):
+                день = Ситуація(1, {"смуга_погоди": Факт(смуга, "форма")})
+                код = {"warmth": "warm", "front_closure": "single_breasted"}
+                if вид is not None:
+                    код["kind"] = вид
+                для_суду = [] if вирок_осі[1] is None else [(вирок_осі[1], "утримано")]
+                for тип in ("пальто", "блейзер"):
+                    with self.subTest(тип=тип):
+                        рядок = _запис("річ", "верхній_шар", тип=тип,
+                                       мітки_речі={"місце": "верхній_шар", "код": код})
+                        добір = пул.зібрати(день, 1, 17, [рядок])
+                        self.assertEqual([р["ід"] for р in добір.речі], ["річ"])
+                        self.assertEqual(добір.осі_речей["річ"]["K-WEA-04"][:2], вирок_осі)
+                        вирок = суд.судити_річ(річ.читати(рядок), день, {})
+                        self.assertEqual([(з.код, з.значення["регістр"]) for з in вирок.заяви
+                                          if з.правило == "K-WEA-04"], для_суду)
+
     def test_у_мороз_добір_читає_вид_і_тепло_із_запису(self):
         """У мороз закритий верхній одяг визначає вид запису разом із теплом. Пальто, про тепло якого запис мовчить
         (ж-05296), іде в пул лише тому, що під день речей місця менше за підлогу, — після засвідченого, і це видно в
@@ -1419,12 +1447,8 @@ class ВзуттяЗапису(unittest.TestCase):
                           "ж53-b97693af7aecc9eb430b@favoriteshoes.com.ua": "no insulation",
                           "ж-09868@emmeliedelage.com": "warm insulation"})
 
-    def test_тип_верхнього_без_тепла_запису_на_холод_мовчить(self):
-        """Дошка 17763: на холод теплова мітка типу каталогу (`суд_погода.ТЕПЛОВІ_ФУНКЦІЇ`) лише відкидає, а «так» дає
-        тепло запису (K-OUT-16: теплової достатності з загальної оцінки речі не вирахувати; K-OUT-27: невідоме лишається
-        невідомим). Вхід — шість справжніх записів верхнього шару; вихід — вісь K-WEA-04 у холод і чи річ закриває вид.
-        ДО (`main` 832c6cba21): кардиган, жилет і куртка, чий запис тепла мовчить, — «так» з назви типу (52 речі з 3267
-        верхнього шару каталогу)."""
+    def test_верхній_шар_без_тепла_запису_на_холод_мовчить(self):
+        """Шість записів верхнього шару з дошки 17763. За відсутності тепла в записі вісь K-WEA-04 утримується."""
         from pathlib import Path
 
         from ядро import придатність
@@ -1442,7 +1466,7 @@ class ВзуттяЗапису(unittest.TestCase):
                          {"ж-01710@rito.ua": мовчить, "ж-01643@vilni.store": мовчить, "ж-15698@wearme.ua": мовчить,
                           "ж53-7a65d8613a8fcd70ecdd@maxa.ua": ("так", None),
                           "ж-04762@dolcedonna.com.ua": ("не", "outerwear_not_warm"),
-                          "ж-01656@sarahberlin.com": ("не", "outerwear_not_warm")})
+                          "ж-01656@sarahberlin.com": мовчить})
         self.assertEqual({ід for ід, р in речі.items() if придатність.причина(р, "cold") is None},
                          {"ж53-7a65d8613a8fcd70ecdd@maxa.ua"})
 
@@ -1551,43 +1575,36 @@ class ВзуттяЗапису(unittest.TestCase):
                     self.assertFalse(суд.потребує_ремонту(replace(вирок, заяви=tuple(заяви))))
 
 
-    def test_ворс_у_дощ_одна_заява_осі(self):
-        """Ворс за записом або за нормалізованою тканиною крамниці має одну умову догляду (дошка 17761).
-        Вона має зберегтися і для одягу без коду поверхні, коли старий суд відчеплено."""
-        from pathlib import Path
-
-        from ядро import пул, розбір, суд
+    def test_замша_в_дощ_умова_за_матеріалом_і_місцем(self):
+        """У звичайний дощ кожна підтверджена замша отримує одну пораду без заяв про сіль."""
+        from ядро import знання, пул, розбір, суд
         from ядро.поняття import Ситуація
         from ядро.тести.тест_н2 import _запис, _збір
 
-        вхід = json.loads((Path(__file__).with_name("фікстури") / "волога_взуття_мороз.json").read_text(encoding="utf-8"))
-        уггі = "ж-08732@vittorossi.ua"
-        поля = {"смуга_погоди": Факт("cool", "її_слова", "прохолодно"), "опади": Факт("rain", "її_слова", "дощ")}
-        for код_пальта in ({"surface": "short_pile"}, {}):
+        день = Ситуація(1, {"опади": Факт("rain", "форма")})
+        for код_пальта, ворс, догляд in (({}, False, False), ({"surface": "short_pile"}, True, False),
+                                         ({"material": "suede"}, True, True)):
             with self.subTest(код_пальта=код_пальта):
-                каталог = [_запис("сукня", "сукня", тип="сукня", волокно="замша", фото=["https://example.org/dress.jpg"]),
-                           _запис(уггі, "взуття", тип=вхід["типи"][уггі], волокно="замша",
-                                  фото=["https://example.org/boots.jpg"], мітки_речі=вхід["речі"][уггі]),
-                           _запис("пальто", "верхній_шар", тип="пальто", волокно="замша",
-                                  фото=["https://example.org/coat.jpg"],
-                                  мітки_речі={"місце": "верхній_шар", "код": код_пальта})]
-                кандидати = пул.зібрати(Ситуація(1), 1, 37, каталог)
-                образ, = розбір.прочитати(_збір(кандидати, "сукня", уггі, "пальто"), "складання", кандидати)
+                каталог = [_запис(ід, місце, волокно="замша", мітки_речі={"місце": місце, "код": код})
+                           for ід, місце, код in (("сукня", "сукня", {"material": "suede"}),
+                                                ("чоботи", "взуття", {"material": "leather", "surface": "short_pile"}),
+                                                ("сумка", "сумка", {"material": "nubuck"}),
+                                                ("пальто", "верхній_шар", код_пальта))]
+                кандидати = пул.зібрати(день, 1, 37, каталог)
+                образ, = розбір.прочитати(_збір(кандидати, *(р["id"] for р in каталог)), "складання", кандидати)
                 адреса = {р["ід"]: р["н"] for р in кандидати.речі}
-                вирок = суд.судити(образ, Ситуація(1, поля), кандидати, {})
-                про_вологу = sorted((з.правило, з.код, з.речі) for з in вирок.заяви
-                                    if з.код in ("material_in_rain", "material_on_salted_road", "pile_on_wet_road"))
-                self.assertEqual(про_вологу, sorted([
-                    ("K-OUT-45", "pile_on_wet_road", (адреса["пальто"],)),
-                    ("K-WEA-05", "pile_on_wet_road", (адреса["сукня"],)),
-                    ("K-WEA-05", "pile_on_wet_road", (адреса[уггі],))]))
-                for заява in вирок.заяви:
-                    if заява.код == "pile_on_wet_road":
-                        self.assertEqual(заява.значення["ремонт"], "waterproof_before_wet_day")
-                from ядро import знання
-                for ід in адреса:
-                    self.assertEqual(знання.відоме_для_опису(кандидати.записи[адреса[ід]])["surface"], "short_pile")
-
+                вирок = суд.судити(образ, день, кандидати, {})
+                про_вологу = [(з.правило, з.речі, з.код, з.значення["ремонт"]) for з in вирок.заяви
+                              if з.правило == "K-OUT-45" or з.код in (
+                                  "material_in_rain", "material_on_salted_road", "pile_on_wet_road")]
+                очікувано = {"сукня": "K-WEA-01-M", "чоботи": "K-WEA-05", "сумка": "K-WEA-08"}
+                if догляд:
+                    очікувано["пальто"] = "K-WEA-01-M"
+                self.assertCountEqual(про_вологу, [(к, (адреса[ід],), "pile_on_wet_road", "waterproof_before_wet_day")
+                                                  for ід, к in очікувано.items()])
+                for ід, н in адреса.items():
+                    опис = знання.відоме_для_опису(кандидати.записи[н])
+                    self.assertEqual(опис.get("surface") == "short_pile", ід != "пальто" or ворс)
 
     def test_гладка_підошва_взимку_й_на_ожеледиці(self):
         """K-WEA-06: гладка підошва — «однозначне „ні“ для зими» (тема 10 корпусу, р.1620–1623; рішення менеджера 06.12):
@@ -1946,17 +1963,16 @@ class СезонТканиниЗаКорпусом(unittest.TestCase):
 
 
 class ВидЗаписуВОписі(unittest.TestCase):
-    def test_тип_речі_в_описі_з_виду_запису_а_слово_крамниці_лише_де_запис_мовчить(self):
-        """Сукня, яку крамниця зве «костюм» (ж-04508@stolyarchuk.com.ua, прогін пачки 06.12-2): тип речі в запиті
-        опису — вид запису `dress`, а не `suit` зі слова крамниці поруч із ним (вада 11 області «каталог і добір», дошка
-        17705). Запис виду не каже чи не певний — тип зі слова крамниці, як і доти."""
-        def сукня(код):
-            return річ.читати({"id": "ж-тест-4", "слот": "сукня", "тип": "костюм", "назва": "Костюм", "ціна": 2000,
-                               "фото": ["c.jpg"], "мітки_речі": {"місце": "сукня", "код": код}})
-
-        self.assertEqual(запит._річ_для_опису(сукня({"kind": "dress"}))["type"], "dress")
-        self.assertEqual(запит._річ_для_опису(сукня({"kind": {"uncertain": ["dress", "set"]}}))["type"], "suit")
-        self.assertEqual(запит._річ_для_опису(сукня({"lining": "none"}))["type"], "suit")
+    def test_тип_речі_в_описі_з_того_ж_запису_що_й_назва(self):
+        """Ж-04508. Стара колонка крамниці не може підтвердити жоден з непевних видів."""
+        for код, вид in (({"kind": "dress"}, "dress"), ({"kind": {"uncertain": ["dress", "set"]}}, "unknown"),
+                         ({"lining": "none"}, "unknown")):
+            for слово in ("костюм", "сукня"):
+                with self.subTest(код=код, слово=слово):
+                    запис = річ.читати({"id": "ж-тест-4", "слот": "сукня", "тип": слово, "назва": "Костюм",
+                                        "ціна": 2000, "фото": ["c.jpg"],
+                                        "мітки_речі": {"місце": "сукня", "код": код}})
+                    self.assertEqual(запит._річ_для_опису(запис)["type"], вид)
 
 
 class ЧитанняПолівОкремо(unittest.TestCase):
@@ -2373,3 +2389,57 @@ class ЗвіркаКольоруЗіСловом(unittest.TestCase):
         self.assertEqual(tuple(сім_ї["сім_ї"]), словник_кольору.КОДИ)
         self.assertEqual(tuple(запис.ПОЛЯ["colour_name"]["значення"]["коди"]), словник_кольору.КОДИ)
         self.assertLessEqual({р for с in сім_ї["сім_ї"].values() for р in с}, set(відтінки.групи()))
+
+    def test_wardrobe_rechecks_repeated_shade_against_original_name(self):
+        import міст_річ as bridge
+
+        initial = [{"shade": "light_grayish_yellowish_brown", "share": 0.8}, {"shade": "black", "share": 0.2}]
+        request = {"опис_фото": "факти", "місце_речі": "top",
+                   "опис_речі": "A light grey pullover with black stripes.",
+                   "відповідь_моделі": json.dumps({"code": {"kind": "pullover", "colour_name": "grey",
+                                                           "colour": initial}})}
+        pending = json.loads(bridge.річ_з_фото(request))
+        self.assertIn("colour", pending["дочитати"]["поля"])
+        for retry_name in ({}, {"colour_name": "brown"}):
+            with self.subTest(retry_name=retry_name):
+                retry = json.dumps({"code": {"colour": initial, **retry_name}})
+                result = json.loads(bridge.річ_з_фото(dict(request, відповідь_дочитування=retry)))
+                self.assertNotIn("дочитати", result)
+                record = result["мітки_речі"]
+                self.assertEqual(record["code"]["colour"], "unknown")
+                self.assertEqual(record["code"]["colour_name"], "grey")
+                self.assertEqual(record["raw"]["code"]["colour"], initial)
+        corrected = [{"shade": "light_gray", "share": 0.8}, {"shade": "black", "share": 0.2}]
+        retry = json.dumps({"code": {"colour": corrected}})
+        result = json.loads(bridge.річ_з_фото(dict(request, відповідь_дочитування=retry)))
+        self.assertEqual(result["мітки_речі"]["code"]["colour"], corrected)
+
+    def test_retry_only_replaces_the_disputed_shade(self):
+        initial = [{"shade": "light_grayish_yellowish_brown", "share": 0.8}, {"shade": "white", "share": 0.2}]
+        description = "A light grey pullover with a white edge."
+        first = запис.з_опису(description, json.dumps({"code": {"colour_name": "grey", "colour": initial}}), "верх")
+        second = запис.з_опису(description, '{"code":{"colour":[{"shade":"light_gray"}]}}', "верх")
+        combined = запис.дописати(first, second, ("colour",))
+        self.assertEqual(combined["код"]["colour"], [{"shade": "light_gray", "share": 0.8}, initial[1]])
+        self.assertEqual(combined["слова"]["code"]["colour"], initial)
+
+    def test_missing_colour_requests_its_name_in_the_same_retry(self):
+        missing = запис.поля_без_входу({"код": {"kind": "pullover"}}, "верх")
+        self.assertIn("colour", missing)
+        self.assertIn("colour_name", missing)
+
+    def test_body_colour_is_independent_of_motif_area(self):
+        for body in ({"shade": "light_gray"}, {"shade": "light_gray", "share": 0.4}):
+            palette = [body, {"shade": "black", "share": 0.6}]
+            record = запис.з_опису("A light grey pullover covered with large black flowers.",
+                                   json.dumps({"code": {"colour_name": "grey", "colour": palette}}), "верх")
+            self.assertEqual(record["код"]["colour"], palette)
+
+    def test_single_retry_must_not_erase_a_different_region(self):
+        palette = [{"shade": "dark_brown", "share": 0.6}, {"shade": "light_gray", "share": 0.4}]
+        first = запис.з_опису("Grey ground, brown stripes.",
+                              json.dumps({"code": {"colour_name": "grey", "colour": palette}}), "верх")
+        retry = запис.з_опису("Grey ground, brown stripes.", '{"code":{"colour":[{"shade":"light_gray"}]}}', "верх")
+        record = запис.дописати(first, retry, ("colour",))
+        self.assertEqual(record["код"]["colour"], "невідомо")
+        self.assertEqual(record["слова"]["code"]["colour"], palette)

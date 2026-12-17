@@ -11,9 +11,20 @@
 async function інструментомП(виклик, запис, смугаПалітри){
   const ім = виклик && виклик.name, а = (виклик && виклик.args) || {};
   try{
+    if (ім === 'rack_action'){
+      const результат = await window.Rack?.runAction(а.id);
+      if (!результат) throw new Error('rack_action_unavailable');
+      return Object.assign(результат, {tool: ім});
+    }
+    if (ім === 'open_screen'){
+      const name = await window.MirrorRoom?.openScreen(а.id);
+      if (!name) throw new Error('screen_unavailable');
+      return {tool: ім, done: true, name};
+    }
     if (ім === 'save_scenario'){
       const якНовий = а.as_new === true;
       const з = await зберегтиСценарій(якНовий ? '' : (СЦ.назва || ''), якНовий);
+      if (!з) return {tool: ім, done: false};
       return {tool: ім, done: true, as_new: якНовий, name: з.назва, час: з.час};
     }
     /* Збережені сценарії — ті самі функції, що й «Збережені» (`бібліотека.js`): перелік (`оновитиСценарії`, рядки —
@@ -87,11 +98,19 @@ async function інструментомП(виклик, запис, смугаП
     if (ім === 'looks' && а.id == null){
       await оновитиБібліотеку();
       if (БІБЛІОТЕКА_П.стан && БІБЛІОТЕКА_П.стан !== 'порожньо') throw new Error(БІБЛІОТЕКА_П.стан);
-      return {tool: ім, done: true, looks: БІБЛІОТЕКА_П.плитки.map(пл => пл.ід), кількість: БІБЛІОТЕКА_П.плитки.length};
+      const ручні = await window.Rack?.manualLooks() || [];
+      const looks = БІБЛІОТЕКА_П.плитки.concat(ручні).map(пл => пл.ід);
+      return {tool: ім, done: true, looks, кількість: looks.length, ручні};
+    }
+    if (ім === 'looks' && а.id.startsWith('manual:')){
+      const образ = await window.Rack?.openManual(а.id);
+      return образ ? {tool: ім, done: true, відкрито: true, looks: [а.id], ручні: [образ], name: образ.назва}
+        : {tool: ім, done: false, знайдено: false};
     }
     if (ім === 'looks'){
       const пл = await відкритиОбразЗаІдП(а.id);
       if (пл === null) return {tool: ім, done: false, знайдено: false};
+      if (пл && window.MirrorRoom?.currentExtra()) window.MirrorRoom.route('образи');
       return {tool: ім, done: !!пл, відкрито: true, looks: пл ? [пл.ід] : []};
     }
     /* Ід з переліку ходу має вигляд «позиція·ід речі». Відкриваємо цю картку, як для дотику. */

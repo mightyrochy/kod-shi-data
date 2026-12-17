@@ -112,6 +112,26 @@ let ВИПАДОК_ПІДТВЕРДЖЕНО_П = false;
 const ФОТО_Є = {портрет:false, зріст:false}; let ЗМІНА_ФОТО_П = 0;   // що лежить у слотах — для рядка стану ші
 const темаРепліки = р => (р && р.тема) || 'сценарій';
 
+/* Історія для діалогу охоплює всі екрани поточного сценарію. Картка дії — частина відповіді.
+   Передаємо лише показаний результат, без журналів, адрес, байтів фото і внутрішніх записів покупки. */
+function історіяДіалогуП(стрічка, поточна){
+  return стрічка.filter(р => р.хто === 'людина' || р.хто === 'ші').map(р => {
+    const текст = String(р.текст || (р.фото?.length ? ПИТАННЯ_ФОТО_П : ''));
+    const хід = {хто: р.хто === 'людина' ? 'вона' : 'стилістка', текст};
+    if (р !== поточна && темаРепліки(р) === 'довідка') хід.довідка = true;
+    if (р.фото?.length) хід.фото = р.фото.map(ф => ф.ід);
+    const д = р.інструмент;
+    if (р.хто === 'ші' && д?.tool){
+      хід.результат = {tool: д.tool, done: д.done === true};
+      if (д.чекає_підтвердження) хід.результат.awaiting_confirmation = true;
+      if (д.name) хід.результат.name = д.name;
+      if (Number.isInteger(д.кількість)) хід.результат.count = д.кількість;
+      if (д.варіанти?.length) хід.результат.items = д.варіанти.map(в =>
+        ({number: в.номер, name: в.назва, advice: в.підпис, price: в.ціна}));
+    }
+    return хід;
+  }).filter(р => р.текст || р.результат);
+}
 function людськихРеплікП(){ return ЧАТ_П.filter(р=>р.хто === 'людина').length; }
 function реплікиСценарію(){ return ЧАТ_П.filter(р=>темаРепліки(р) === 'сценарій'); }
 
@@ -182,22 +202,43 @@ function реплікаЗФотоП(р){
 }
 /* ВКЛАДЕНІ ФОТО — ДАНІ ЛОГІКИ, ЕКРАН ЇХ ЛИШЕ ПОКАЗУЄ (`екран/розмова.js`). Файли дія екрана дає списком, подій і
    вузлів логіка не бачить; про зміну каже `показатиРозмову()`. Нечитане фото лишає слід і код напису рядка стану. */
+/* Поле, голос та вкладення належать одному незавершеному повідомленню. Перехід між
+   екранами його не міняє. Надсилання, зміна профілю або сценарію починають нове. */
+let ВВІД_РОЗМОВИ_П = {номер: 0, читань: 0};
+function новийВвідРозмовиП(){
+  ВВІД_РОЗМОВИ_П = {номер: ВВІД_РОЗМОВИ_П.номер + 1, читань: 0};
+  ФОТО_ВКЛАДЕНІ_П = [];
+  ЧАТ_ГОЛОСОМ_П = false;
+  СТАН_РОЗМОВИ_П.напис = '';
+}
 async function вкластиФотоРечіП(файли){
-  const ф = [...(файли || [])].filter(x=>x && /^image\//.test(x.type || 'image/'));
-  for (const файл of ф){
-    try{
-      const б = await блобВБазу(файл);
-      ФОТО_ВКЛАДЕНІ_П.push({ід: наступнийІдФотоП(), тип: б.тип || 'image/jpeg', дані: б.дані,
-                           ширина: б.ширина || null, висота: б.висота || null});
-    }catch(err){ збійЖінціП(null, 'photo_unreadable', err); написРозмовиП('збій_фото'); }
-  }
+  const ф = [...(файли || [])];
+  if (!ф.length) return;
+  const ввід = ВВІД_РОЗМОВИ_П, живий = живийХідП();
+  const чинний = () => ввід === ВВІД_РОЗМОВИ_П && живий();
+  ввід.читань++;
   показатиРозмову();
+  try{
+    for (const файл of ф){
+      try{
+        const б = await блобВБазу(файл);
+        if (!чинний()) return;
+        ФОТО_ВКЛАДЕНІ_П.push({ід: наступнийІдФотоП(), тип: б.тип || 'image/jpeg', дані: б.дані,
+                             ширина: б.ширина || null, висота: б.висота || null});
+      }catch(err){
+        if (!чинний()) return;
+        збійЖінціП(null, 'photo_unreadable', err); написРозмовиП('збій_фото');
+      }
+    }
+    return true;
+  }finally{
+    ввід.читань--;
+    if (чинний()) показатиРозмову();
+  }
 }
 function прибратиВкладенняП(ід){
   ФОТО_ВКЛАДЕНІ_П = ФОТО_ВКЛАДЕНІ_П.filter(ф=>ф.ід !== ід); показатиРозмову();
 }
-/* поза сценарієм фото речі нема куди прийняти: вхід в інший режим їх знімає (показ — той, хто кличе) */
-function скинутиВкладенняП(){ ФОТО_ВКЛАДЕНІ_П = []; }
 /* чи репліку, що лежить у полі, надиктовано: ставить голос, знімає порожнє поле */
 function реплікуНадиктованоП(так){ ЧАТ_ГОЛОСОМ_П = !!так; }
 
@@ -239,10 +280,10 @@ AN ITEM IN WORDS: she can also describe her own item without a photo; the stylis
 VOICE: next to the photo button there is a microphone — here in the chat and on the outfit card under the verdict field. The first tap starts recording and the second stops it; while she speaks, the text appears in the field at once and is appended to what is already written, so she can correct it by hand. It goes nowhere by itself: {send} sends the message, {record_verdict} records the verdict. The voice is recognised not by Lyusterko but by the browser's service (Google in Chrome, Apple on iPhone), and the sound goes to it; only the text it returns lands in the field. Where recognition is unavailable or the microphone is blocked, the button says so and suggests the microphone on the phone's keyboard, which types into the same field. The owner's report shows that a comment or a message was dictated.
 At the top of the screen are {saved} (a list: a tap opens a case, {delete} needs two taps) and {new_case} (a clean screen). An unsaved draft survives a page reload.
 
-PALETTE — a separate screen, opened from the {row_palette} row of the card. It is computed from her colours, so it needs read colours; the colour maths starts here, and the first time it takes up to a minute. Gamut ({gamut_options}), base — the main colour the outfit stands on ({stylist_chooses} lets the code pick; {recommended} marks the code's recommendation), and colour scheme — the branches legitimate for her colouring; without a choice the code takes the first. At the top is {to_case}.
+PALETTE — a separate screen opened from the {row_palette} row. She can pick a gamut ({gamut_options}), a base colour or a colour scheme. The base colours come from the shade dictionary. With {stylist_chooses}, the stylist makes that part of the choice for her and her day. The screen shows who chose each part and which parts are still open. At the top is {to_case}.
 
 BUILDING takes two to three minutes, longer the first time (an environment of about 15 MB loads). Without the access token (the owner's link ending with #token) neither the chat nor building works.
-WAITING SCREEN: a loom weaving cloth in the colours of the chosen palette (the base as the thread, the accent as towel stripes) and four windows that clear up with the stages of building: the code gathers candidates, a model composes outfits, the code checks them, a model picks and describes them from photos of the chosen items. The chat field works here too.
+WAITING SCREEN: a loom weaving cloth with the palette's chosen base colour as the thread and four windows that clear up with the stages of building: the code gathers candidates, a model composes outfits, the code checks them, a model picks and describes them from photos of the chosen items. The chat field works here too.
 
 OUTFITS (tab): four cards, one per screen, in random order. A card has a collage of item photos, the list of items with shop links and prices, {total}, {why_look}, {how_to_wear} and {try_on} (draws her in these items from her full-length photo; it costs a model call; a picture can also be added by hand). The verdict: {will_wear} ({wear_options}) → {yours_or_pretty} → the main part: a large field for her impressions in her own words, typed or dictated, under a question that follows her two answers (before them it reads {verdict_question}; after them it asks what makes the outfit hers, what is missing for it to be hers, or what is in the way and what the outfit should have been) → optionally, below the field, one tap on short words, the same for every verdict ({aspect_options}): {aspects_plus} after «as it is» with «hers» or no second answer, {aspects_minus} otherwise; and the mark {not_this} on the item that is wrong → {record_verdict}. Above the cards: {change_case} returns to the main screen, {build_again} gives four new outfits for the same case, {all_outfits} opens the library, and {open_case} restores the case the outfit was built from.
 LIBRARY ({all_outfits}): the built outfits grouped by case; a tap opens an outfit again, and judging it again adds a new record while the previous one stays. Below is the verdict log of this phone with {copy_verdicts} to pass them to the owner. If there are latest outfits, {latest_outfits} is at the top.`;
@@ -273,7 +314,7 @@ function написиДовідкиП(){
     build: 'Зібрати образи', to_profile: 'До профілю', save_case: 'Зберегти сценарій', update: 'Оновити',
     save_as_new: 'Зберегти як новий', your_item: 'твоя річ', item_from_photo: 'річ з фото',
     record_verdict: 'Записати вердикт', gamut_options: ГАМИ,
-    recommended: 'радимо', to_case: '← До сценарію', total: 'Разом', why_look: 'Чому цей образ',
+    to_case: '← До сценарію', total: 'Разом', why_look: 'Чому цей образ',
     how_to_wear: 'Як це носити', try_on: 'Приміряти на себе', will_wear: 'Вдягнеш?',
     wear_options: ВЕРДИКТ_П.map(ч => ч.ярлик),
     yours_or_pretty: 'Це саме твоє — чи просто гарний образ?', verdict_question: ПИТАННЯ_ПОЛЯ_П.start,
@@ -310,8 +351,9 @@ const ПРИКЛАДИ_СЦЕНАРІЮ = ['Іду на побачення в р
 /* Коротко для рядка картки: лише те, що вона обрала; нічого — «хай обере стилістка». */
 function палітраКоротко(){
   const вк = ВИБІР.вибір_кольору || {}, сл = ВИБІР.слова || {}, ч = [];
-  if (вк.база) ч.push('основа: ' + (сл.база || вк.база_назва || вк.база_hex));
-  if (ВИБІР.гілка != null || ВИБІР.схема) ч.push('схема: ' + (сл.схема || (ВИБІР.схема ? String(ВИБІР.схема).replace(/_/g, ' ') : 'гілка ' + ВИБІР.гілка)));
+  if (вк.база_hex && !вк.типова_основа && !вк.база_за_замовчуванням)
+    ч.push('основа: ' + (сл.база || вк.база_назва || вк.база_hex));
+  if (ВИБІР.схема) ч.push('схема: ' + (сл.схема || схемаСловомП(ВИБІР.схема)));
   if (вк.насиченість) ч.push('гама: ' + вк.насиченість);
   return ч.join(' · ');
 }
@@ -336,7 +378,7 @@ function станДляШі(збереженіОбрази){
   try{ сценарій = зібратиВхід().сценарій || {}; }catch(e){ console.warn('стан для помічниці без полів сценарію:', e); }
   const вк = ВИБІР.вибір_кольору || {};
   return {
-    екран: режимЕкрана(), крок: режимЕкрана() === 'старт' ? крокЕкрана() + 1 : null,
+    екран: window.MirrorRoom?.currentExtra() || режимЕкрана(), крок: режимЕкрана() === 'старт' ? крокЕкрана() + 1 : null,
     профіль: {назва: (акт && акт.назва) || null, профілів: ПРОФІЛІ.length, створено: !!ПРОФІЛЬ_СТВОРЕНО,
               кольори: !!КОЛІР.шкіра, зріст: число(мірки.зріст),
               обхвати: Object.fromEntries(ПОЛЯ_ОБХВАТІВ.map(([, к]) => [к, число(мірки.обхвати[к])])),
@@ -373,7 +415,7 @@ function скоротитиДовідкуП(дані){
   return 'довідка_історія:1';
 }
 async function помічникП(текст, мова){
-  const розмова = ЧАТ_П.slice(0, -1).map(р=>({хто: р.хто, текст: String(р.текст || '')}));
+  const розмова = історіяДіалогуП(ЧАТ_П.slice(0, -1));
   /* збережені образи — той самий перелік, що «Усі образи» й інструмент `looks` (`прочитатиБібліотекуП`) */
   const бібліотека = await прочитатиБібліотекуП();
   const р1 = await містП('помічниця', {питання: String(текст || ''), довідка: довідкаП(),

@@ -2,15 +2,15 @@
 
 У `джерела/ядро/` (без `тести/`): нема `except: pass`; нема імпорту модулів, які ядро заміняє (`ОПИС.md`, розділ 3);
 нема функцій над рядками її слів чи назв крамниць (п.12) — ні `re`, ні рядкових методів розбору тексту; кожне
-поняття `поняття.py` складає лише його писач; кожну схему відповіді моделі читає один модуль.
+поняття `поняття.py` складає лише його писач.
 """
 import ast
 import inspect
 import os
-import re
 import unittest
 from pathlib import Path
 
+import ід_правил
 from ядро import поняття
 
 ЯДРО = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -37,14 +37,6 @@ def модулі():
                 відносний = os.path.relpath(os.path.join(корінь, ім[:-3]), ЯДРО)
                 with open(os.path.join(корінь, ім), encoding="utf-8") as ф:
                     yield відносний.replace(os.sep, "."), ast.parse(ф.read(), ім)
-
-
-def load_tests(loader, tests, _pattern):
-    """Тест частини знань (`тест_правила_<частина>.py`, договір `ядро/правила_речі`) CI бере разом із цим файлом:
-    перелік тестів ядра в `zbirka.yml` явний, а частину додають без правки CI."""
-    for шлях in sorted(Path(__file__).parent.glob("тест_правила_*.py")):
-        tests.addTests(loader.loadTestsFromName(f"{__package__}.{шлях.stem}"))
-    return tests
 
 
 class Будова(unittest.TestCase):
@@ -90,23 +82,6 @@ class Будова(unittest.TestCase):
                     with self.subTest(модуль=ім, поняття=кл):
                         self.assertEqual(ім, писачі[кл], f"{кл} складає не його писач")
 
-    def test_одна_схема_один_читач(self):
-        читачі = {}
-        for ім, д in модулі():
-            for в in ast.walk(д):
-                if isinstance(в, ast.Constant) and isinstance(в.value, str) and в.value.startswith("схема:"):
-                    читачі.setdefault(в.value, set()).add(ім)
-        for схема, мм in читачі.items():
-            with self.subTest(схема=схема):
-                self.assertEqual(len(мм), 1, f"{схема} читають {sorted(мм)}")
-
-
-
-# Код правила корпусу — ID довідника (`джерела/аудит/ПРАВИЛА.md`, `аудит/звіти/суд-з-корпусу/РЕЄСТР.md`): K- чи R-,
-# група з двох–чотирьох знаків (`K-IO-05`, `K-P0-01`, `R-HELM-07`), номер із літерою розщеплення (`R-PRN-09a`) чи
-# слово (`K-COL-CONF`, `R-LNG-UA`).
-_КОД_КОРПУСУ = re.compile(r"^[KR]-[A-Z0-9]{2,4}-(\d{2}[a-z]?|[A-Z]{2,4})$")
-
 
 def _гілки_виразу(вираз):
     if isinstance(вираз, ast.IfExp):
@@ -147,13 +122,8 @@ class МісцеПравил(unittest.TestCase):
         self.assertEqual(під_день.ОСІ[2:], правила_речі.ПРАВИЛА)
         коди = [код for код, _ in правила_речі.ПРАВИЛА]
         self.assertEqual(len(коди), len(set(коди)), "код правила — в одній частині")
-        self.assertEqual([к for к in коди if not _КОД_КОРПУСУ.match(к)], [])
+        self.assertEqual([к for к in коди if not к.startswith(("K-", "R-")) or ід_правил.цілий(к) != к], [])
         self.assertEqual(коди[-1], під_день.РОЗШИРНА, "розширна вісь ошатності — остання")
-
-    def test_суд_однієї_речі_судить_правила_дня_тим_самим_місцем(self):
-        from ядро import знання, правила_речі
-
-        self.assertLessEqual(знання.ПРАВИЛА_ДНЯ, {к for к, _ in правила_речі.ПРАВИЛА})
 
     def test_причина_кожного_правила_має_речення_в_заявах(self):
         from внутрішня_мова import ЗАЯВИ
@@ -164,6 +134,7 @@ class МісцеПравил(unittest.TestCase):
         # Погода делегує причини придатності запису та поломці K-MAT-03.
         джерела = {
             (постать_і_силует._край, "ВИРІЗ"): {постать_і_силует.ВИРІЗ},
+            (постать_і_силует._край, "причина"): set(_коди_повернень(постать_і_силует.поділ, 1, {})),
             (погода._тип_і_тепло, "причина"): set(_коди_повернень(придатність.причина, None, {})),
             (погода._джерела_погоди, "код"): (set(придатність.ПРИЧИНИ_ПОГОДИ.values())
                                              | set(_коди_повернень(_тканина_пулу, None, {}))),

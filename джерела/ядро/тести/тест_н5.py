@@ -122,20 +122,27 @@ class Н5(TestCase):
                     self.assertTrue(any(з["правило"] == "K-COL-03" for з in к.заяви_картки))
                     self.assertIsNone(к.дія_для_вибору)
                 else:
-                    self.assertEqual(стан, {"стан": "немає_входу", "поле": "профіль.колір"})
+                    self.assertEqual(стан, {"стан": "немає_входу", "поле": "палітра.основа"})
                     заява, = к.дія_для_вибору["statements"]
-                    self.assertEqual(заява["values"], {"scheme": "triad", "action": "add_portrait"})
+                    self.assertEqual(заява["values"], {"scheme": "triad"})
+                    self.assertEqual(заява["code"], "palette_scheme_anchor_missing")
                     self.assertFalse(any(з.get("поле") == "профіль.колір" for з in к.невідоме))
 
         давня_схема = Ситуація(1, {"схема": Факт("нема_такої", "форма")})
         _, план = знання.портрет_і_палітра({"профіль": профіль}, давня_схема)
         self.assertEqual(план["дані"]["unknown_scheme"], "нема_такої")
-        self.assertEqual(план["вибір_схеми"]["обрала"]["scheme"], "code_rank")
+        self.assertNotIn("вибір_схеми", план)
+        self.assertIsNone(план["кольори"])
 
     def test_сміливе_доходить_до_вибору(self):
         """Т45: модель бачить зауваження до сміливого образу і все одно може обрати його."""
         день = Ситуація(1, {"намір": (Факт("statement", "форма"),)})
-        каталог = [*_складений_каталог(), _запис("bold", "сукня", тип="сукня", візерунок="леопард")]
+        каталог = _складений_каталог()
+        код = {"kind": "dress", "fabric_type": "chiffon", "thickness": "thin", "surface": "smooth",
+               "print": [{"motif": "floral", "contrast": "high", "scale": "large", "placement": "all_over"}]}
+        каталог.append(_запис("bold", "сукня", мітки_речі={"місце": "сукня", "код": код}))
+        чоботи = next(р for р in каталог if р["id"] == "boots")
+        чоботи["мітки_речі"] = {"місце": "взуття", "код": {"kind": "boots", "shoe_height": "knee"}}
         вхід = обвязка.вхід_с5(каталог=каталог, ситуація=день.в_json())
         відбиток_сміливого = []
 
@@ -154,20 +161,11 @@ class Н5(TestCase):
             if запит["вид"] == "вибір":
                 сміливий, = (о for о in тіло["verdict"] if о["id"] == "o2")
                 self.assertEqual(сміливий["items"], відбиток_сміливого)
-                self.assertTrue(сміливий["findings"])
+                self.assertIn("outfit_footwear_heavier_than_bottom", {з["code"] for з in сміливий["findings"]})
                 return _відповідь(chosen="o2")
             return _складач(запит)
 
-        справжні = знання.заяви
-
-        def заяви(склад, *args, **kwargs):
-            yield from справжні(склад, *args, **kwargs)
-            if {р["ід"] for р in склад} == {"bold", "boots"}:   # склад o2 руки 1
-                yield "K-COL-05", "accent_orphan", (склад[0]["н"],), {
-                    "факти": {}, "ремонт": None, "вага": 0.5, "регістр": "репліка"}
-
-        with patch.object(знання, "заяви", заяви):
-            вихід, _ = обвязка.прогнати(протокол, вхід, модель)
+        вихід, _ = обвязка.прогнати(протокол, вхід, модель)
         к, = (к for к in вихід["картки"] if к["рука"] == 1)
         self.assertEqual((к["образ"], к["вирок"]), ("o2", "o2"))
 

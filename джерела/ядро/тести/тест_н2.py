@@ -12,6 +12,7 @@ import re
 from ядро import картка, знання, пул, протокол, під_день, річ, розбір, руки, суд, запит, читач, ситуація as ситуація_м
 from ядро import придатність
 from ядро.місце_речі import без_власних_речей
+from ядро.відтінки import ВІДТІНКИ
 from ядро.правила_речі import колір
 from ядро.тести import ситуації
 from ядро.поняття import Етап, Заява, НазванаРіч, Ситуація, Збій, Факт, НЕВІДОМО, НЕ_ПЕВНИЙ
@@ -109,24 +110,20 @@ class ПалітраУШтатномуЗапуску(TestCase):
     def test_екран_і_вибір_палітри_без_старого_суду(self):
         from builtins import __import__ as завантажити
         import bridge
-        from міст_основи import пакет
 
         def імпорт(імʼя, *арг, **кварг):
-            self.assertNotIn(імʼя, {"перевірка_образу", "суд_знань"})
+            self.assertNotIn(імʼя, {"перевірка_образу", "суд_знань", "вибір_палітри", "палітра_специфікація", "міст_основи"})
             return завантажити(імʼя, *арг, **кварг)
 
         вхід = {"шкіра": ["#edc4ad"], "волосся": ["#66412f"], "очі": "#6f7858", "source": "spectro",
                 "обхвати": {}, "сценарій": {"нагода": "робота", "місце": "офіс"}}
-        пакет.скинути()
-        self.addCleanup(пакет.скинути)
         with patch("builtins.__import__", імпорт):
             with self.subTest(шлях="екран"):
                 екран = json.loads(bridge.виклик("палітри", вхід))
                 self.assertEqual(екран, json.loads(bridge.виклик("палітри", вхід)))
-                self.assertEqual((екран["контраст"]["рівень"], екран["контраст"]["щілина"]), ("високий", 50.7))
-                self.assertEqual(len(екран["гілки"]), 6)
-                self.assertEqual(екран["гілки"][0]["зразки"][0], "#005657")
-                self.assertIn("K-IO-02", {слід["правило"] for слід in екран["слід_правил"]})
+                from ядро.кольори_схеми import СХЕМИ
+                self.assertEqual([г["схема"] for г in екран["гілки"]], list(СХЕМИ))
+                self.assertEqual({б["ключ"] for р in екран["основи"].values() for б in р}, set(ВІДТІНКИ))
 
             with self.subTest(шлях="вибір стилістки"):
                 модель = {"вікно": 100_000, "джерело_вікна": "model_docs", "вихід": 4_000}
@@ -136,10 +133,10 @@ class ПалітраУШтатномуЗапуску(TestCase):
                 self.addCleanup(протокол._СЕСІЇ.pop, хід["сесія"], None)
                 з, = хід["запити"]
                 промпт = json.loads(з["модель"]["messages"][0]["content"])
-                self.assertEqual([г["scheme"] for г in промпт["schemes"]], [
-                    "neutrals_plus_accent", "muted_complementary", "analogous", "tonal", "triad", "contrast_mismatch",
-                ])
-                self.assertEqual(промпт["bases"][0]["colour"], "turquoise")
+                # п'ять схем K-COL-03 у порядку надійності корпусу кодами, основи — усі блоки словника відтінків (#6213)
+                self.assertEqual(промпт["schemes"], ["neutrals_plus_accent", "tonal", "analogous", "muted_complementary",
+                                                     "triad"])
+                self.assertEqual({о["id"] for о in промпт["bases"]}, set(ВІДТІНКИ))
 
     def _перший_запит(self, каталог, *, намір="conventional", схема=None, портрет=None, записи="нові", вибір=None):
         профіль = {"колір": (портрет if портрет is not None else
@@ -188,10 +185,10 @@ class ПалітраУШтатномуЗапуску(TestCase):
         тіло, рядки = self._перший_запит(каталог)
         колір = тіло["person"]["palette"]
         self.assertEqual(колір["source"], "код")
-        self.assertTrue(колір["value"]["default_branch"])
+        self.assertNotIn("scheme", колір["value"])
         self.assertNotIn("window_waves", колір["value"])
-        self.assertEqual(колір["value"]["scheme_colours"]["accent"], "family_not_known")
-        self.assertEqual(колір["value"]["scheme_colours"]["families"], [])
+        # вибору нема — «не обрано»: тону з рис обличчя запит не вгадує (#6213)
+        self.assertNotIn("scheme_colours", колір["value"])
         рядок, = рядки
         self.assertNotIn("rank_facts", рядок)
         self.assertIn("break", тіло["poles_unavailable"])
@@ -208,7 +205,7 @@ class ПалітраУШтатномуЗапуску(TestCase):
         тіло, рядки = self._перший_запит(каталог, намір="statement", схема="аналогова", вибір=основа)
         колір = тіло["person"]["palette"]["value"]
         self.assertEqual(колір["scheme"], "аналогова")
-        self.assertFalse(колір["default_branch"])
+        self.assertTrue({"default_branch", "practical"}.isdisjoint(колір))
         self.assertIn("blue", колір["scheme_colours"]["families"])
         кількість = Counter(р["kind"] for р in рядки)
         self.assertEqual(set(кількість), {"top", "bottom", "dress", "shoes"})
@@ -224,7 +221,13 @@ class ПалітраУШтатномуЗапуску(TestCase):
         """Шкіра не підставляється замість відсутнього волосся; колір речі лишається відомим."""
         каталог = [_запис("dress", "сукня", тип="сукня", мітки_речі=_колір_запису("сукня", (42, 3, 3)))]
         тіло, рядки = self._перший_запит(каталог, портрет={"шкіра": ["#dbab95"], "очі": "#625448"})
-        self.assertEqual(тіло["person"]["palette"], "unknown")
+        палітра = тіло["person"]["palette"]["value"]
+        self.assertNotIn("practical", палітра)
+        self.assertNotIn("person", палітра)
+        портрет = тіло["person"]["colouring"]
+        self.assertEqual(портрет["hair"]["status"], "withheld")
+        self.assertNotIn("estimate_hex", портрет["hair"])
+        self.assertEqual(портрет["skin"]["estimate_hex"], "#dbab95")
         рядок, = рядки
         # колонки без факту в жодному рядку запит не несе (наряд Ядро-запит-складання-обсяг): класу нема — нема й колонки
         self.assertEqual(рядок.get("scheme_colour", "unknown"), "unknown")
@@ -236,7 +239,9 @@ class ПалітраУШтатномуЗапуску(TestCase):
         риси, план = підготувати_портрет_і_палітру({"профіль": {
             "колір": {"шкіра": ["#dbab95"], "очі": "#625448", "колір_очей": "brown", "волосся": [None]},
         }})
-        self.assertIsNone(план)
+        self.assertIsNone(план["кольори"])
+        self.assertNotIn("scheme", план["дані"])
+        self.assertEqual(план["особа"]["eyes"]["family"], "brown")
         # очі з портрета — оцінка моделі під власним ім'ям, без L/a/b (корінь Річ-ознаки-обличчя): читач рис бачить
         # шкіру й очі, волосся нема; сім'я очей доходить із пакета ВХІД-V1
         self.assertEqual(set(ознаки(риси)["риси"]), {"шкіра", "очі"})
@@ -295,7 +300,7 @@ class ПортретУШтатномуСуді(TestCase):
             with self.subTest(назва=назва):
                 вхід = обвязка.вхід_с5(розмова=назва, каталог=каталог, факти={"подія": "everyday"},
                                        профіль={"в": "ВХІД-V1", "колір": колір})
-                with patch.object(знання, "_суд_складу", wraps=знання._суд_складу) as виклик, \
+                with patch.object(знання, "заяви", wraps=знання.заяви) as виклик, \
                         patch.object(суд, "судити", wraps=суд.судити) as суди, \
                         patch.object(суд_палітри, "бюджет_і_відлуння", side_effect=AssertionError("старий бюджет")):
                     фінал, обміни = обвязка.прогнати(протокол, вхід, відповідь)
@@ -306,8 +311,8 @@ class ПортретУШтатномуСуді(TestCase):
                 # Суд знань кожної руки бачить ті самі риси й профіль, що прийшли в її суд.
                 self.assertTrue(виклик.call_args_list)
                 for в in виклик.call_args_list:
-                    self.assertEqual(в.args[0].риси_портрета or {}, F)
-                    self.assertNotIn("профіль", в.args[2])
+                    self.assertEqual(в.args[2].риси_портрета or {}, F)
+                    self.assertNotIn("профіль", в.args[4])
                 # Те саме обмеження суду й запиту діє з портретом і без. Оцінка кольору з фото
                 # не замінює вимірів тону та хроми волосся і не дає приводу для ремонту.
                 if F:
@@ -613,6 +618,7 @@ class ПередачаСуду(TestCase):
     def test_одна_велика_поверхня_не_вхід_світлоти_і_на_інтервалі(self):
         """Одна річ — один рівень світлоти за означенням, не вхід K-COL-01 (корпус, тема 4): величина кольорів
         (`ядро/величини/кольори.py`) про сукню з прикрасами не каже нічого — ні на виміряному кольорі, ні на вікні."""
+        from ядро.тести.порівняння_записів import старий_запис
         вимір = dict(колір_тип="вимір", колір_джерело="фото", lab=[40, 0, 0], hex="#5e5e5e")
         інтервал = dict(колір_тип="інтервал",
                         колір_не_вимір={"свідок": "shop_word", "вікно": (27, 72, 0, 7, None)})
@@ -623,16 +629,17 @@ class ПередачаСуду(TestCase):
                 день = Ситуація(1, {}, {})
                 кандидати = пул.зібрати(день, 1, 37, рядки)
                 образ, = розбір.прочитати(_збір(кандидати, "dress", "jewel"), "складання", кандидати)
-                with patch.object(знання, "_суд_складу", wraps=знання._суд_складу) as виклик:
+                with patch.object(знання, "заяви", wraps=знання.заяви) as виклик:
                     вирок = суд.судити(образ, день, кандидати, {})
                     виклик.assert_called_once()
-                сукня = next(р for р in виклик.call_args.args[1] if р["id"] == "dress")
+                сукня = старий_запис(next(р for р in виклик.call_args.args[3] if р.ід == "dress"))
                 self.assertEqual(сукня["колір_тип"], колір["колір_тип"])
                 if колір is інтервал:
                     self.assertEqual(сукня["колір_не_вимір"], інтервал["колір_не_вимір"])
                     self.assertNotIn("lab", сукня)
                 self.assertNotIsInstance(вирок, Збій)
-                self.assertEqual(вирок.чекліст["excess.lightness_steps"], {"стан": "суджено", "результат": 0})
+                for ключ in ("K-COL-01", "excess.lightness_steps"):
+                    self.assertEqual(вирок.чекліст[ключ], {"стан": "нема_чого"})
                 знайдені, утримані = self._читачі(день, кандидати, образ, вирок, "K-COL-01")
                 self.assertEqual((знайдені, утримані), ([], []))
 
@@ -661,7 +668,7 @@ class ПередачаСуду(TestCase):
                           "nested": [{"item_ids": ["#1·01", "#1·01", "unknown"], "slot": "dress"}]})
 
     def test_гілки_кольору_та_пункти_не_ділять_стан_за_порядком(self):
-        def образи(одяг, сумка, взуття=40, *, світлота_низу=40, відомий_колір_взуття=True):
+        def образи(одяг, сумка, взуття=40, *, світлота_низу=40, відомий_колір_взуття=True, за_записом=False):
             склад = [(і, слот, тип, світлота_низу if слот == "низ" else 40) for і, слот, тип in одяг]
             склад += [("shoes", "взуття", "лофери", взуття), ("bag", "сумка", "сумка", сумка)]
             рядки = []
@@ -670,11 +677,14 @@ class ПередачаСуду(TestCase):
                              else ([світлота, 0, 0], "#d4d4d4" if світлота == 85 else "#5e5e5e"))
                 колір = ({} if і == "shoes" and not відомий_колір_взуття else
                          dict(колір_тип="вимір", колір_джерело="фото", lab=lab, hex=hex_))
+                if за_записом and слот in ("верх", "низ"):
+                    код = {"colour": [{"shade": "black" if слот == "верх" else "white", "share": 1}]}
+                    колір = {"мітки_речі": {"місце": слот, "код": код}}
                 рядки.append(_запис(і, слот, тип=тип, волокно="бавовна", **колір))
             день = Ситуація(1, {}, {})
             кандидати = пул.зібрати(день, 1, 37, рядки)
             о, = розбір.прочитати(_збір(кандидати, *(р["id"] for р in рядки)), "складання", кандидати)
-            with patch.object(знання, "_суд_складу", wraps=знання._суд_складу) as виклик:
+            with patch.object(знання, "заяви", wraps=знання.заяви) as виклик:
                 в = суд.судити(о, день, кандидати, {})
                 виклик.assert_called_once()
             self.assertNotIsInstance(в, Збій)
@@ -700,13 +710,16 @@ class ПередачаСуду(TestCase):
                 в = образи(сукня, "red", відомий_колір_взуття=False)[-1]
                 self.assertNotIn("excess.accent_echo", в.чекліст)
                 self.assertFalse(any(з.правило == "K-COL-05" for з in в.заяви))
-                # світлота з фото однієї речі між кадрами різниться більше за крок (`ΔL_шум_нейтралей`): одного рівня
-                # двох виміряних речей величина кольорів (`ядро/величини/кольори.py`) не каже.
+                # Без меж виміру зі спільного кадру точки не доводять єдиної світлоти.
                 день, п, о, в = образи(пара, 40)
                 знайдені, утримані = self._читачі(день, п, о, в, "K-COL-01")
                 self.assertEqual((знайдені, утримані), ([], []))
                 self.assertEqual(в.чекліст["excess.lightness_steps"], {"стан": "немає_входу", "поле": "світлота або фактура великих речей"})
+                # Навіть далекі точки без спільного кадру не дають висновку.
                 в = образи(пара, 40, світлота_низу=85)[-1]
+                self.assertEqual(в.чекліст["excess.lightness_steps"]["стан"], "немає_входу")
+                # Дві відомі ділянки словника доводять крок за обох порядків обходу.
+                в = образи(пара, 40, за_записом=True)[-1]
                 self.assertEqual(в.чекліст["excess.lightness_steps"], {"стан": "суджено", "результат": 0})
                 self.assertFalse(any(з.правило == "K-COL-01" for з in в.заяви))
                 в = образи(пара, 85)[-1]
@@ -816,6 +829,7 @@ class ЗаписІПул(TestCase):
             self.assertEqual(прочитано.поля["тканина"], Факт(волокно, "крамниця"))
 
     def test_шість_записів_o6_проходять_штатний_пул(self):
+        """Звіряє склад o6 та опис до і після записаної зміни носіння."""
         іди = (
             self._СУКНЯ_O6, "ж-05273@bella-bicchi.com",
             "ж-09421@favoriteshoes.com.ua", "ж-08039@welfare.ua",
@@ -847,15 +861,12 @@ class ЗаписІПул(TestCase):
         опис, _ = json.JSONDecoder().raw_decode(текст.lstrip())
         self.assertEqual(опис["outfit"]["id"], "o6")
 
-        def пари(дріт):
-            return {р["item"]: [{"code": з["code"], "values": з["values"]} for з in р["statements"]]
-                    for р in дріт["ways_to_wear"] if "statements" in р}
-
         пальто, шарф = іди[1], іди[4]
         старі = dict(zip(іди, (р["n"] for р in опис["outfit"]["items"]), strict=True))
-        очікувано = пари(опис)
-        зняті_команди = {"raise_collar_free_state", "raise_collar"}
-        self.assertLessEqual(зняті_команди, {з["code"] for з in очікувано[старі[пальто]]})
+        старі_опції = {р["item"]: {з["code"] for з in р["statements"]}
+                      for р in опис["ways_to_wear"] if "statements" in р}
+        self.assertLessEqual({"raise_collar_free_state", "raise_collar"}, старі_опції[старі[пальто]])
+        self.assertIn("scarf_size_unknown", старі_опції[старі[шарф]])
         без_джерела = записи[пальто].copy()
         self.assertEqual(без_джерела.pop("комір"), "ревер")
         # Пул — без смуги дня: пальто o6 на deep_frost не гріє за записом (K-WEA-04, `ядро/під_день`), і пул його не
@@ -870,20 +881,27 @@ class ЗаписІПул(TestCase):
                 склад = [адреси[ід] for ід in іди]
                 відповідь = _відповідь(outfits=[{"id": "o6", "items": склад}])
                 образ, = розбір.прочитати(відповідь, "складання", кандидати)
-                вирок = суд.судити(образ, день, кандидати, {})
-                запрошення = запит.запит("опис", кандидати, день, {}, образи=(образ,),
-                                         вироки={"o6": вирок}, без_фото=True)
-                дріт = json.loads(запрошення.модель["messages"][0]["content"])
-                self.assertEqual([р["n"] for р in дріт["outfit"]["items"]], склад)
-                фактичні = пари(дріт)
-                пари_шарфа = фактичні[адреси[шарф]]
-                самопосилання = next(з["values"] for з in пари_шарфа if з["code"] == "scarf_size_unknown")
-                self.assertEqual(самопосилання["item"]["item_id"], адреси[шарф])
-                self.assertEqual(самопосилання["item_id"], адреси[шарф])
-                самопосилання["item"]["item_id"] = самопосилання["item_id"] = старі[шарф]
-                self.assertEqual(пари_шарфа, очікувано[старі[шарф]])
-                команди_пальта = {з["code"] for з in фактичні.get(адреси[пальто], ())}
-                self.assertTrue(зняті_команди.isdisjoint(команди_пальта), команди_пальта)
+
+                def дріт_опису(образ):
+                    """Повертає запит опису й звіряє в ньому склад o6."""
+                    вирок = суд.судити(образ, день, кандидати, {})
+                    запрошення = запит.запит("опис", кандидати, день, {}, образи=(образ,),
+                                             вироки={образ.ід: вирок}, без_фото=True)
+                    дріт = json.loads(запрошення.модель["messages"][0]["content"])
+                    self.assertEqual([р["n"] for р in дріт["outfit"]["items"]], склад)
+                    return дріт
+
+                self.assertNotIn("ways_to_wear", дріт_опису(образ))
+                if оригінал:
+                    носіння = [{"item": адреси[шарф], "near_face": "yes"}]
+                    відповідь = _відповідь(outfits=[{"id": "o6", "items": склад, "worn": носіння}])
+                    образ, = розбір.прочитати(відповідь, "складання", кандидати)
+                    self.assertEqual(дріт_опису(образ)["ways_to_wear"], носіння)
+                    змінене = [dict(носіння[0], near_face="no")]
+                    відповідь = _відповідь(outfits=[{"id": "o6", "items": склад, "worn": змінене}])
+                    новий, = розбір.прочитати(відповідь, "ремонт", кандидати, образи=(образ,))
+                    self.assertEqual(новий.попередник, образ.ід)
+                    self.assertEqual(дріт_опису(новий)["ways_to_wear"], змінене)
 
     def test_бите_поле_речі_не_валить_збирання(self):
         """Т11. Битий каблук у повному каталозі має адресу поля."""
@@ -902,6 +920,7 @@ class ЗаписІПул(TestCase):
 
     def test_одне_визначення_каблука(self):
         """Т12. Одне свідчення для суду, фактів картки й старого запису. Оцінка фото не стає точною міркою."""
+        from ядро.тести.порівняння_записів import старий_запис
         from ядро import під_день
 
         пари = [з for з in self.каталог if з["слот"] == "взуття" and з.get("каблук_см") is not None]
@@ -925,13 +944,17 @@ class ЗаписІПул(TestCase):
                     self.assertEqual(під_день.каблук(р, з_джерелом=True), ((мірка, мірка), "shop"))
                 self.assertEqual(запит._ознаки_коду(р)["heel"], "unknown" if висота is None else висота)
                 self.assertNotIn("heel", запит._рядок("n", р, {"за": None}))
-                self.assertEqual(знання.старий_запис(р).get("каблук_см"), висота)
+                self.assertEqual(старий_запис(р).get("каблук_см"), висота)
         self.assertTrue({"shop", "photo"} <= джерела)
 
     def test_знята_річ_має_причину(self):
         """Т13. Облік охоплює повний каталог."""
         п = self.кандидати
+        # Кожен ід рівно в одній частині обліку: основний пул, доповнення під день або відсів.
         разом = Counter(р["ід"] for р in (*п.речі, *п.відкинуто))
+        разом.update(п.резерв_доповнень)
+        self.assertTrue(set(п.резерв_доповнень).isdisjoint(р.ід for р in п.записи.values()))
+        self.assertEqual(len(п.резерв_доповнень), sum(п.слід.get("інше", {}).get("у_пулі", {}).values()))
         self.assertEqual(разом, Counter(р["id"] for р in self.каталог))
         self.assertTrue(all(р["межа"] and р["причина"] for р in п.відкинуто))
 
@@ -1074,7 +1097,14 @@ class ДоговірН2(TestCase):
                 self.assertEqual(формат["name"], назва)
                 self.assertTrue(формат["strict"])
                 self.assertFalse(формат["schema"]["additionalProperties"])
-                self.assertEqual(промпт["answer_schema"], розбір.схема(вид))
+                if вид == "вибір":
+                    self.assertEqual(промпт["answer_schema"], розбір.схема(вид))
+                else:
+                    задуми = промпт["answer_schema"]["properties"]["outfits"]["items"]["properties"]["pole"]["enum"]
+                    self.assertEqual(задуми, формат["schema"]["properties"]["outfits"]["items"]["properties"]["pole"]["enum"])
+                    self.assertNotIn("filter_and_rank", задуми)
+                    if вид == "складання":
+                        self.assertEqual(задуми, [п["id"] for п in промпт["poles"]])
                 поля = формат["schema"]["properties"]
                 if вид == "вибір":
                     self.assertEqual(поля["chosen"]["enum"], [self.образ.номер])
@@ -1094,8 +1124,11 @@ class ДоговірН2(TestCase):
             текст = json.dumps(з, ensure_ascii=False)
             for неправда in ("in stock", "near_white_veto", "park"):
                 self.assertNotIn(неправда, текст)
-            біле = next(р for р in з["style_rules"] if р["id"] == "K-KOH-08")
-            self.assertEqual(біле["origin"]["source"], "норма_події")
+            # Навіть у старому записі з «нормою події» відомі тільки названі нагода й роль.
+            self.assertEqual(з["day"]["occasion"], {"value": "wedding", "source": "її_слова"})
+            self.assertEqual(з["day"]["role"], {"value": "guest", "source": "її_слова"})
+            self.assertNotIn("K-KOH-08", текст)
+            self.assertNotIn("near_white", текст)
 
     def test_правило_без_входу_не_як_діюче(self):
         """Т19. Правило без входу не є вимогою: у сандалів каблука не записано (Н4: вхід речі K-SHO-16 — каблук)."""
@@ -1131,12 +1164,19 @@ class ДоговірН2(TestCase):
                          ["jewelry", "earrings", "collar_necklace", "bracelet", "ring", "brooch"])
         for тихе in ("none", None, "на_шиї"):
             self.assertNotIn("colour_kinds", дріт(основа, місце=тихе))
-        self.assertEqual(повна["base"], {"colour": "graphite #4b4b4b", "chosen_by": "stylist", "role": "dominant"})
-        self.assertEqual(дріт(основа)["base"], {"colour": "graphite #4b4b4b", "chosen_by": "unknown", "role": "dominant"})
+        self.assertEqual(повна["base"], {"colour": "graphite #4b4b4b", "chosen_by": "stylist"})
+        self.assertEqual(дріт(основа)["base"], {"colour": "graphite #4b4b4b", "chosen_by": "unknown"})
         self.assertNotIn("base", дріт(None))
-        self.assertEqual(дріт(основа, {}), {"base": {"colour": "graphite #4b4b4b", "chosen_by": "unknown"}})
+        # Відсутність портрета не стирає її вибору і не визначає сім’ї акценту.
+        без_портрета = дріт(основа, {})
+        self.assertEqual(без_портрета["base"], дріт(основа)["base"])
+        self.assertEqual(без_портрета["scheme"], "нейтрали+акцент")
+        self.assertEqual(без_портрета["colour_kinds"], повна["colour_kinds"])
+        self.assertEqual(без_портрета["scheme_colours"]["accent"], "family_not_known")
+        self.assertNotIn("person", без_портрета)
 
-    def test_ч4_комір_і_незалежні_опції_шарфа(self):
+    def test_ч4_комір_і_шарф_без_записаного_носіння(self):
+        """Звіряє факт коміра й опис шарфа без носіння та мірок."""
         for ознака in ("ревер", None, "без_коміра"):
             with self.subTest(ознака=ознака):
                 верхні = {"комір": ознака} if ознака else {}
@@ -1146,24 +1186,26 @@ class ДоговірН2(TestCase):
                 self.пул = пул.зібрати(self.день, 1, 37, каталог)
                 self.образ, = розбір.прочитати(
                     _збір(self.пул, "dress", "boots", "coat", "scarf"), "складання", self.пул)
-                coat, scarf = (_облік(self.пул)[к] for к in ("coat", "scarf"))
+                адреси = _облік(self.пул)
+                coat = адреси["coat"]
                 факт = self.пул.записи[coat].поля["комір"]
                 self.assertEqual((факт.значення, факт.джерело),
                                  (ознака or НЕВІДОМО, "крамниця" if ознака else None))
                 with patch.object(знання, "заяви", return_value=()):
                     self.вироки = {self.образ.ід: суд.судити(self.образ, self.день, self.пул, {})}
-                варіанти = {x["item"]: [з["code"] for з in x["statements"]]
-                            for x in self._дріт("опис")["ways_to_wear"]}
-                self.assertIn("scarf_size_unknown", варіанти[scarf])
-                self.assertNotIn(coat, варіанти)
+                дріт = self._дріт("опис")
+                self.assertNotIn("ways_to_wear", дріт)
+                шарф = next(р for р in дріт["outfit"]["items"] if р["n"] == адреси["scarf"])
+                self.assertTrue({"shop_measurements", "garment_length", "size_chart"}.isdisjoint(шарф))
         готовий = річ.читати(_запис("coat", "верхній_шар", комір="без_коміра"))
         self.assertEqual(готовий.поля["комір"].з_чого, ("комір",))
 
     def test_ч4_збіг_вироку_і_стиснення_ремонту(self):
         о = replace(self.образ, ід="o2", номер="o2")
         адреса = self.адреси["dress"]
+        дія = [{"action": "add", "options": [self.адреси["belt"]]}]
         знахідка = ("K-KOH-08", "near_white_at_guest_wedding", (адреса,),
-                    {"факти": {}, "ремонт": ["Same repair"], "регістр": "гейт"})
+                    {"факти": {}, "ремонт": дія, "регістр": "гейт"})
         with patch.object(знання, "заяви", return_value=[знахідка]):
             вироки = {і.ід: суд.судити(і, self.день, self.пул, {}) for і in (self.образ, о)}
         # Вибір везе ті самі вироки, тож стискається так само (приймання Н2 на 7f5e9d88, знахідка 1).
@@ -1172,28 +1214,23 @@ class ДоговірН2(TestCase):
                 з = запит.запит(вид, self.пул, self.день, {}, образи=(self.образ, о), вироки=вироки)
                 дріт = json.loads(з.модель["messages"][0]["content"])
                 self.assertTrue(дріт["task"]["statement_codes"]["near_white_at_guest_wedding"])
-                self.assertEqual(list(дріт["fixes"].values()), [["Same repair"]])
+                self.assertEqual(list(дріт["fixes"].values()), [дія])
                 for образ in дріт["verdict"]:
                     запис, = образ["findings"]
-                    self.assertEqual(дріт["fixes"][запис["repair_ref"]], ["Same repair"])
+                    self.assertEqual(дріт["fixes"][запис["repair_ref"]], дія)
                     self.assertEqual(запис["items"], [адреса])
-                    self.assertEqual({**дріт["set"]["shared_checklist"], **образ["checklist"]},
-                                     вироки[образ["id"]].чекліст)
+                    звіт = вироки[образ["id"]].чекліст
+                    видимі = {**дріт["set"]["shared_checklist"], **образ["checklist"]}
+                    пропуски = {f"{г}.{к}" for г, пункти in знання.ЧЕКЛІСТИ.items()
+                                for к, п in пункти.items() if п["перевірка"] == "немає_каналу"}
+                    self.assertTrue(пропуски.intersection(звіт))
+                    self.assertEqual(видимі, {к: в for к, в in звіт.items() if к not in пропуски})
+                    self.assertNotIn("not_run_everywhere", дріт)
         вироки[о.ід] = replace(вироки[о.ід], склад=())
         збій = запит.запит("ремонт", self.пул, self.день, {}, образи=(о,), вироки=вироки)
         self.assertEqual((збій.вид, збій.поле), ("схема", "verdict"))
 
-    def test_ч4_профіль_і_відсів_до_черги(self):
-        профіль = знання.профіль_суду({"мірки": {"зріст": 168, "обхвати": {
-            "плечі": 95, "груди": 91, "талія": 72, "стегна": 98}}})
-        день = Ситуація(1, {"намір": (Факт("conventional", "форма"),)})
-        з = запит.запит("складання", self.пул, день, профіль)
-        дріт = json.loads(з.модель["messages"][0]["content"])
-        тіло = дріт["person"]["body"]
-        self.assertEqual(тіло["height_cm"], 168)
-        вузол = next(р for р in тіло["statements"] if р["code"] == "body_knot")
-        for код in {"body_knot", *вузол["values"]["shared"], *вузол["values"]["own"]}:
-            self.assertTrue(дріт["task"]["statement_codes"][код])
+    def test_ч4_відсів_до_черги(self):
         звіт = []
         обмін = руки._обмін("ремонт", self.пул, self.день, {}, {"вікно": 1_000}, звіт,
                             образи=(self.образ,), вироки=self.вироки)
@@ -1527,21 +1564,92 @@ class ДоговірН2(TestCase):
     def test_запит_одним_збирачем(self):
         """Т40. Формат кожного запиту й перевірка мають ту саму схему."""
         for вид in ("складання", "ремонт", "вибір", "опис"):
-            self.assertEqual(self._дріт(вид)["answer_schema"], розбір.схема(вид))
+            схема = self._дріт(вид)["answer_schema"]
+            основа = розбір.схема(вид)
+            if вид in ("складання", "ремонт"):
+                ідея = схема["properties"]["outfits"]["items"]["properties"]["pole"]
+                дозволені = основа["properties"]["outfits"]["items"]["properties"]["pole"]["enum"]
+                self.assertTrue(ідея["enum"])
+                self.assertLess(set(ідея["enum"]), set(дозволені))
+                self.assertIn("filter_and_rank", дозволені)  # читач архіву лишився повним
+                ідея["enum"] = дозволені
+            self.assertEqual(схема, основа)
 
-    def test_силует_має_поле_відповіді_в_кожному_запиті(self):
-        """Правило із запису #5239 адресує пояснення до справжнього поля кожної схеми."""
-        for вид, очікуване in (("складання", "caption"), ("ремонт", "caption"), ("вибір", "why"), ("опис", "text")):
-            with self.subTest(вид=вид), patch.object(запит.силует, "ознаки", return_value={"cut": True}):
-                дріт = self._дріт(вид)
-                правило, = [р for р in дріт["task"]["rules"] if "explain the silhouette in" in р]
-                поля = дріт["answer_schema"]["properties"]
-                адреса = очікуване
-                if вид in ("складання", "ремонт"):
-                    поля = поля["outfits"]["items"]["properties"]
-                    адреса = "each outfit's caption"
-                self.assertIn(f"explain the silhouette in {адреса}.", правило)
-                self.assertIn(очікуване, поля)
+    def test_силует_читає_лише_надані_мірки_й_мету(self):
+        """#6231, Посадка, пп. 7–8. Часткові мірки йдуть стилістці за класів і без них, а в описі є тільки мета."""
+        мірки = {"зріст": "168.25", "обхвати": {"талія": "72.4", "високе_стегно": 89, "литка": 36,
+                                             "груди": None},
+                 "рівні": {"талія": 105}, "аксесуарні": {"запʼястя": 16}}
+        каталог = _складений_каталог()
+        заборони = ("body_knot", "cuts_best_on_her", '"shape"', '"whr"', '"top_vs_bottom"')
+        for класи in (False, True):
+            сукня = каталог[0]
+            if класи:
+                сукня = dict(сукня, мітки_речі={**_ЗАПИС_СУКНІ, "код": {"kind": "dress", "silhouette": "fitted"}})
+            кандидати = пул.зібрати(self.день, 1, 37, [сукня, *каталог[1:]])
+            образ, = розбір.прочитати(_збір(кандидати, "dress", "boots"), "складання", кандидати)
+            for джерело in (None, "вивела", "її_слова"):
+                сказала = {"намір": (Факт("conventional", "форма"),)}
+                if джерело:
+                    сказала.update(мета=Факт("conceal", джерело, "хочу відвести погляд від талії"),
+                                   мета_зони=Факт(("waist",), джерело, ("талії",)))
+                день = replace(self.день, сказала={**self.день.сказала, **сказала})
+                for вид, адреса in (("складання", "each outfit's caption"), ("ремонт", "each outfit's caption"),
+                                   ("вибір", "why"), ("опис", "text")):
+                    with self.subTest(класи=класи, джерело=джерело, вид=вид):
+                        з = запит.запит(вид, кандидати, день, {"мірки": мірки}, образи=(образ,),
+                                       вироки={образ.ід: self.вирок})
+                        сире = з.модель["messages"][0]["content"]
+                        дріт = json.loads(сире)
+                        if вид == "опис":
+                            for ключ in ("height_cm", "girths_cm", "168.25", "72.4"):
+                                self.assertNotIn(ключ, сире)
+                        else:
+                            self.assertEqual(дріт["person"]["body"], {
+                                "height_cm": 168.25, "girths_cm": {"waist": 72.4, "high_hip": 89, "calf": 36}})
+                        for ключ in заборони:
+                            self.assertNotIn(ключ, сире)
+                        правила = " ".join(дріт["task"]["rules"])
+                        self.assertIn("describe the effect of the clothes neutrally", правила)
+                        self.assertEqual(bool(дріт.get("silhouette", {}).get("knowledge")), класи)
+                        ціль = дріт.get("silhouette", {}).get("goal_from_her_words", {})
+                        self.assertEqual(bool(ціль), джерело == "її_слова")
+                        if ціль:
+                            self.assertEqual(ціль["goal"]["quote"], сказала["мета"].уривок)
+                        if класи:
+                            self.assertIn(f"explain the silhouette in {адреса}.", правила)
+
+    def test_повні_мірки_не_перетворюються_на_тип_фігури(self):
+        мірки = {"зріст": 168, "обхвати": {"плечі": 95, "груди": 91, "талія": 72, "стегна": 98},
+                 "профіль": {"ярлик": "H/X межа", "whr": 0.73}}
+        день = Ситуація(1, {"намір": (Факт("conventional", "форма"),)})
+        з = запит.запит("складання", self.пул, день, мірки)
+        сире = з.модель["messages"][0]["content"]
+        тіло = json.loads(сире)["person"]["body"]
+        self.assertEqual(тіло, {"height_cm": 168, "girths_cm": {"shoulders": 95, "bust": 91, "waist": 72, "hips": 98}})
+        for ключ in ("HX", "H/X", "body_knot", "cuts_best_on_her"):
+            self.assertNotIn(ключ, сире)
+
+    def test_опис_довжини_несе_мірку_виробу_без_рівня_тіла(self):
+        факти = {"reference": "shoulder_line", "garment_min_cm": 151.4, "garment_max_cm": 152.4,
+                 "body_min_cm": 136.13, "body_max_cm": 143.13, "min_excess_cm": 8.27, "max_excess_cm": 9.27}
+        заява = Заява(ід="f-fit-1", код="item_longer_than_her_body", правило="K-FIT-03",
+                      речі=(self.адреси["dress"],), значення={"факти": факти, "регістр": "заувага", "ремонт": []})
+        вирок = replace(self.вирок, заяви=(заява,))
+        з = запит.запит("опис", self.пул, self.день, {}, образи=(self.образ,), вироки={вирок.образ: вирок})
+        висновок, = json.loads(з.модель["messages"][0]["content"])["verdict"][0]["findings"]
+        self.assertEqual(висновок["values"], {"reference": "shoulder_line",
+                                             "garment_min_cm": 151.4, "garment_max_cm": 152.4})
+
+    def test_відбір_отримує_ту_саму_проєкцію_обхватів_без_зросту(self):
+        профіль = {"обхвати": {"стегна": 96}, "висоти": {"щиколотка": 10}}
+        номери = tuple(self.адреси.values())
+        для_відбору = (запит.запит_оцінки(self.пул, self.день, профіль, номери, раунд=1, порція=1),
+                       запит.запит_турніру(self.пул, self.день, профіль, {"all": номери}, раунд=1, порція=1))
+        for з in для_відбору:
+            with self.subTest(вид=з.вид):
+                дріт = json.loads(з.модель["messages"][0]["content"])
+                self.assertEqual(дріт["person"]["body"], {"girths_cm": {"hips": 96}})
 
     def test_зайве_поле_обгортки_йде_в_журнал_а_склад_приймається(self):
         """Корінь Е2-межі, п.3: ключ обгортки поза схемою читач не читає — він нічого не відкидає й іде в журнал."""
@@ -1643,19 +1751,21 @@ class СудОднієїРечі(TestCase):
         пальто = річ.читати(self.рядки[1])
         вирок = суд.судити_річ(пальто, self.день, {})
         self.assertEqual(вирок.чекліст["K-OUT-02"], {"стан": "немає_входу", "поле": "зріст"})
-        self.assertIn("висоти", вирок.чекліст["excess.hem_off_widest_point"]["поле"])
+        self.assertEqual(вирок.чекліст["excess.hem_off_widest_point"], {"стан": "немає_входу", "поле": "length"})
         self.assertFalse([з for з in вирок.заяви if з.правило == "K-OUT-02"])
 
     def test_межа_дня_заявою(self):
         """Погоду речі судить вісь K-WEA-04 модуля `під_день` — те саме визначення, що в доборі (`придатність.причина`
-        для верхнього шару в мороз): не закриває вид — заява-гейт з кодом причини; тепла не засвідчено — утримана заява
-        про невідоме. Пальто без тепла запису — теж утримано: мітка типу лише відкидає, «так» дає тепло запису (дошка
-        17763). Поза морозом запис без погоди (ні сезону, ні тепла, ні тканини) мовчить — утримано, не гейт."""
+        для верхнього шару в мороз): недостатнє тепло запису дає гейт. Невідомий вид чи тепло дають утриману заяву.
+        Поза морозом запис без погоди (ні сезону, ні тепла, ні тканини) дає утриману заяву."""
         мороз = ситуації.ситуація("с8")
-        тепле = {"місце": "верхній_шар", "код": {"warmth": "warm"}}
+        def запис(**код):
+            return {"місце": "верхній_шар", "код": код}
+
         речі = {ід: річ.читати(_запис(ід, "верхній_шар", **поля)) for ід, поля in
-                (("blazer", {"тип": "блейзер"}), ("plain", {}), ("coat", {"тип": "пальто"}),
-                 ("warm_coat", {"тип": "пальто", "мітки_речі": тепле}))}
+                (("blazer", {"тип": "блейзер", "мітки_речі": запис(warmth="light")}), ("plain", {}),
+                 ("coat", {"тип": "пальто", "мітки_речі": запис(kind="coat")}),
+                 ("warm_coat", {"тип": "пальто", "мітки_речі": запис(kind="coat", warmth="warm")}))}
         очікувано = {"blazer": [("K-WEA-04", "outerwear_not_warm", "картка", "гейт")],
                      "plain": [("K-WEA-04", "type_unknown", "невідоме", "утримано")],
                      "coat": [("K-WEA-04", "outerwear_warmth_unknown", "невідоме", "утримано")], "warm_coat": []}
@@ -1669,7 +1779,7 @@ class СудОднієїРечі(TestCase):
                 self.assertFalse([з for з in вирок.заяви if з.правило is None])
         from внутрішня_мова import ЗАЯВИ
         self.assertLessEqual({"outerwear_not_warm", "type_unknown"}, ЗАЯВИ.keys())
-        сухо = суд.судити_річ(речі["blazer"], self.день, {})
+        сухо = суд.судити_річ(речі["plain"], self.день, {})
         self.assertEqual([(з.правило, з.код, з.значення["регістр"]) for з in сухо.заяви
                           if з.правило in знання.ПРАВИЛА_ДНЯ], [("K-WEA-04", "weather_unknown", "утримано")])
         self.assertEqual(сухо.чекліст["K-MAT-03"]["стан"], "немає_входу")
@@ -1757,19 +1867,11 @@ class СудОднієїРечі(TestCase):
         self.assertNotIn("K-TST-01", текст)
         self.assertTrue(set(знання.стан_правил(self.день, речі, self.профіль)) <= set(знання.ПРАВИЛА))
 
-    def test_розширна_вісь_ошатності_лишається_старому_суду(self):
-        """Ошатність складу (K-KOH-07) суд судить старим шляхом: «не» її розширної осі пул сам бере ярусом до підлоги
-        (`під_день.РОЗШИРНА`), тож у складі така річ — не помилка складу й гейтом не стає."""
-        from ядро import правила_речі, під_день
-
-        self.assertEqual(set(знання.ПРАВИЛА_ДНЯ),
-                         {код for код, _ in правила_речі.ПРАВИЛА} - {під_день.РОЗШИРНА, "K-FIT-03"})
-        self.assertNotIn(під_день.РОЗШИРНА, знання.ПРАВИЛА_ДНЯ)
-
     def test_її_річ_не_під_день_реплікою(self):
         """Її власна річ (`Річ.чия`), що не під день, — та сама заява, але реплікою, а не гейтом: її явний вибір
         сильніший за гейт коду (`аудит/ПРОДУКТ.md`, п.9), тож ремонту складу вона не кличе."""
-        блейзер = replace(річ.читати(_запис("blazer", "верхній_шар", тип="блейзер")), чия="моя")
+        запис = {"місце": "верхній_шар", "код": {"warmth": "light"}}
+        блейзер = replace(річ.читати(_запис("blazer", "верхній_шар", тип="блейзер", мітки_речі=запис)), чия="моя")
         вирок = суд.судити_річ(блейзер, ситуації.ситуація("с8"), {})
         self.assertEqual([(з.код, з.значення["регістр"]) for з in вирок.заяви if з.правило == "K-WEA-04"],
                          [("outerwear_not_warm", "репліка")])
@@ -1824,17 +1926,14 @@ class ОшатністьСудуІзЗапису(TestCase):
         рівень = заяви["outfit_dressiness_off_occasion"]["факти"]
         # рівень — спільний щабель проміжків речей (паспорт Річ-запис-речі, п.17(в); `ядро/величини/ошатність.py`)
         self.assertEqual(рівень, {"direction": "below", "level": ["smart", "smart"], "occasion": ["formal", "formal"]})
+        self.assertNotIn("below_event_level", заяви)
         # старий рушій ошатності образу вимкнено тим самим кроком: його кодів у вироку нема
         self.assertFalse(set(заяви) & {"outfit_level_off_occasion", "formality_spread_over_limit",
                                         "shoes_register_off_rest"})
 
 
 class КласРемонту(TestCase):
-    """Ремонт моделі кличе лише зміна складу (наряд Область-складання-й-суд, вада 10; рішення диспетчера 06.12).
-
-    ДО: у холод і мороз K-OUT-30 «міряти зимовий верхній шар поверх светра» — порада примірки, якої картка не
-    показує, — кликала ремонт моделі на кожній руці: Sonnet 05.12 — 30–45 с на руку, у 3 з 4 записаних запитів
-    ремонту інших причин не було (ж8 руки 1–2, ж3 рука 1)."""
+    """Суд кличе ремонт за приміряною дією або порушеною межею, а умови передає як поради."""
 
     _ЧЕРГА = (("coat", "верхній_шар", "пальто"), ("sweater", "верх", "светр"), ("trousers", "низ", "штани"),
               ("boots", "взуття", "черевики"))
@@ -1857,31 +1956,65 @@ class КласРемонту(TestCase):
         self.assertNotIsInstance(вирок, Збій)
         return вирок
 
-    def test_рішення_класу_на_записаних_кодах(self):
-        import внутрішня_мова as вм
+    def test_умови_з_осей_доходять_до_оцінки_як_поради(self):
+        """Кожна чинна умова проходить від відповіді осі через суд до оцінки з адресою речі."""
+        from вирок_оцінки import _заяви
 
-        self.assertFalse(вм.РЕМОНТ_СКЛАДУ & вм.РЕМОНТ_ПОРАДА)
-        self.assertLessEqual(вм.РЕМОНТ_СКЛАДУ | вм.РЕМОНТ_ПОРАДА, set(вм.ЗАЯВИ))
-        # Вхід — ремонт і коди заяв із записаних запитів ремонту Sonnet 05.12 (ж8 руки 1–2, ж3 рука 1) і пулу ядра.
-        for ремонт, коди, склад in (
-                (None, (), False),
-                ("measure_winter_outer_over_sweater", ("measure_winter_outer_over_sweater",), False),
-                ("waterproof_before_wet_day", ("waterproof_before_wet_day", "raise_collar"), False),
-                ("заміна", (), True),
-                ("remove_this_item", ("remove_this_item",), True),
-                ("x", ("measure_winter_outer_over_sweater", "needs_third_piece"), True),
-                ("x", ("code_without_class",), True)):     # код поза класом — склад, як було до класу
-            with self.subTest(коди=коди):
-                self.assertIs(вм.ремонт_міняє_склад(ремонт, коди), склад)
+        черевики = річ.читати(self._каталог()[-1])
+        день = Ситуація(1)
+        профіль = знання.профіль_суду({})
+        for причина, порада in під_день.УМОВИ.items():
+            with self.subTest(причина=причина):
+                # Підставляємо відповідь однієї осі, щоб перевірити спільний хід суду для всіх умов.
+                with patch.object(знання, "_осі", return_value={"K-SHO-16": (під_день.ТАК, причина, {})}):
+                    вирок = суд.судити_річ(черевики, день, профіль)
+                з, = [з for з in вирок.заяви if з.правило == "K-SHO-16"]
+                self.assertEqual(з.код, причина)
+                self.assertEqual(з.дії, ())
+                self.assertEqual(з.поради, (порада,))
+                self.assertFalse(з.потребує_ремонту)
+                окремо = replace(вирок, заяви=(з,))
+                self.assertFalse(суд.потребує_ремонту(окремо))
+                запис, = запит._заяви(окремо, {})[0]
+                self.assertIsNone(запис["repair"])
+                self.assertEqual(запис["advice"], [порада])
+                без_входу = []
+                знахідка, = _заяви(окремо, без_входу)["findings"]
+                self.assertEqual(без_входу, [])
+                self.assertEqual([т["code"] for т in знахідка["заяви"]], [причина])
+                self.assertEqual([(п["code"], п["item_ids"]) for п in знахідка["поради"]],
+                                 [(порада, [черевики.ід])])
+
+    def test_приміряні_дії_й_гейт_кличуть_ремонт_до_утримання(self):
+        """Заміну й додавання суд приймає з варіантами, гейт діє самостійно, утримання скасовує дію заяви."""
+        from ядро.поняття import Вирок
+
+        заміна = {"item": "#1", "options": ["#2"]}
+        додавання = {"action": "add", "options": ["#3"]}
+        порада = "measure_winter_outer_over_sweater"
+        for ремонт, регістр, дії, потреба in (
+                ([заміна], "репліка", (заміна,), True),
+                ([додавання], "репліка", (додавання,), True),
+                ([{"item": "#2", "options": ["#3"]}, {"action": "add", "options": []}], "репліка", (), False),
+                ("remove_this_item", "репліка", (), False),
+                (None, "гейт", (), True)):
+            for утримано in (False, True):
+                with self.subTest(ремонт=ремонт, регістр=регістр, утримано=утримано):
+                    з = Заява("г1", "dress_code_requires_type", речі=("#1",), значення={
+                        "факти": {}, "регістр": регістр, "ремонт": ремонт, "ремонт_заяви": [порада],
+                        "утримано": утримано})
+                    self.assertEqual(з.дії, () if утримано else дії)
+                    self.assertEqual(з.поради, () if утримано else (порада,))
+                    self.assertIs(з.потребує_ремонту, потреба and not утримано)
+                    вирок = Вирок("о1", 1, склад=("#1",), заяви=(з,))
+                    self.assertIs(суд.потребує_ремонту(вирок), потреба and not утримано)
 
     def test_порада_примірки_не_кличе_ремонту_а_заміна_й_гейт_кличуть(self):
         холод = self._вирок("cold")
         з_ремонтом = [з for з in холод.заяви if з.значення["ремонт"] and not з.значення.get("утримано")]
-        # порада примірки K-OUT-30 («міряти поверх светра», `measure_winter_outer_over_sweater`) — правило, яке корпус
-        # дає стилістці словом, а не кодом: суд її не передає (`дані/правила.json`, «не_передавати»); клас її ремонту —
-        # `test_рішення_класу_на_записаних_кодах`
+        # Пораду примірки K-OUT-30 корпус дає стилістці словом (`дані/правила.json`, «не_передавати»).
         self.assertEqual([(з.правило, з.код) for з in з_ремонтом], [])
-        self.assertFalse(суд.потребує_ремонту(холод))      # ДО кроку класу ремонту: True — лише порада примірки
+        self.assertFalse(суд.потребує_ремонту(холод))
         мякий = self._вирок("mild")     # важкий твід у м'який день — на смугу тепліше за тканину
         заміна = [з for з in мякий.заяви if з.код == "fabric_off_temperature" and not з.значення.get("утримано")]
         self.assertTrue(заміна)
@@ -2044,19 +2177,14 @@ class ПогодаРуки1Запису(TestCase):
                                      {"K-WEA-06": "суджено", "K-WEA-04": "суджено", "K-MAT-03": "нема_чого"})
 
     def test_знахідки_старого_рушія_правил_дня_ядро_не_бере(self):
-        # Рушій лишається старому шляху без правок (шлях (а)): правило дня, яке він ще судить, у заяви ядра не
-        # доходить — лише вісь `під_день`.
-        справжній = знання._суд_складу
-
-        def з_рушієм(*а, **к):
-            yield from справжній(*а, **к)
-            for правило in sorted(знання.ПРАВИЛА_ДНЯ):
-                yield {"правило": правило, "регістр": "гейт", "сила": "гейт", "речі": ["ж-14416@wearme.ua"],
-                       "заяви": [{"code": "engine_only_code", "values": {}}]}
-
-        with patch.object(знання, "_суд_складу", з_рушієм):
+        # У суді більше немає входу довільних старих знахідок. Сторонній
+        # гейт не повинен ані народитися в рушії, ані дійти до її картки.
+        self.assertFalse(hasattr(знання, "_поломка_акценту"))
+        self.assertFalse(hasattr(знання, "старий_запис"))
+        with patch("реєстр_правил.обмежити_вагу") as зважити, patch("поломки_ядро.відсіяти") as відсіяти:
             вирок, _ = self._вирок("ж7_мороз_без_відкритого", "frost")
-        self.assertNotIn("engine_only_code", {з.код for з in вирок.заяви})
+        зважити.assert_not_called()
+        відсіяти.assert_not_called()
         self.assertEqual([з for з in вирок.заяви if з.правило in self.погода], [])
 
 
@@ -2102,6 +2230,7 @@ class КлючіДня(TestCase):
         """Вада 10 області каталогу: «Скільки уваги» (`аудит/ПРОДУКТ.md`, п.9: тихо / звично / помітно) Ситуація тримає
         кодом (conceal, flatter, express), а `регістр_уваги` чекає слова плитки («приховати», «експресія»), зони — так
         само (belly → «живіт»). Перевіряємо переклад на вході старого регістру окремо від жеребу пулу."""
+        from ядро.тести.порівняння_записів import старий_запис
         from регістр_уваги import ранг_уваги
 
         каталог = [пул.читати(_запис(f"верх-{і}", "верх", тип="блуза", lab=lab, колір_тип="вимір",
@@ -2114,7 +2243,7 @@ class КлючіДня(TestCase):
                 if мета:
                     с = ситуація_м.правка(с, "мета", мета, "2026-12-06")
                 день = знання.день_правил(с)
-                self.assertEqual(tuple(ранг_уваги(знання.старий_запис(р), день.get("мета"), слот=р.слот,
+                self.assertEqual(tuple(ранг_уваги(старий_запис(р), день.get("мета"), слот=р.слот,
                                                  зони_мети=день.get("мета_зони")) for р in каталог), ранги)
         с = ситуація_м.порожня("2026-12-06")
         for поле, значення in (("мета", "conceal"), ("мета_зони", ["belly"])):
@@ -2162,7 +2291,8 @@ class МеталЇїПрохання(TestCase):
                 for з in вирок.заяви if з.правило in ("K-COL-06-M", "K-PAL-11")]
 
     def test_метал_прикраси_з_тону_запису(self):
-        метал = {р["id"]: знання.старий_запис(річ.читати(р)).get("метал") for р in [*self.склад, self.срібні]}
+        from ядро.тести.порівняння_записів import старий_запис
+        метал = {р["id"]: старий_запис(річ.читати(р)).get("метал") for р in [*self.склад, self.срібні]}
         # пряжка ременя — тон запису `white`, але метал біля обличчя судять лише на прикрасах (`добір.json`, «прикраси»)
         self.assertEqual(метал, {"ж53-966f9172413225a20210@morandi.ua": None,
                                  "ж53-fcca880d0b7aafec4711@welfare.ua": None, "ж-10389@giardini-shoes.com": None,
@@ -2298,7 +2428,7 @@ class БлискУдень(TestCase):
         self.каталог, self.межа = ([_запис(р["id"], р["слот"], тип=р["тип"], фото=р["фото"], мітки_речі=р["запис"])
                                     for р in вхід[ключ]] for ключ in ("речі", "межа"))
 
-    def _вирок(self, текст, етапи, каталог=None, погода=None):
+    def _вирок(self, текст, етапи, каталог=None, погода=None, видно="yes"):
         """Вирок суду на весь склад `каталог` у день її слів `текст` з етапами `етапи` (робота, погода `погода`; без
         погоди — пул бере весь склад: пляжна спідниця й костюм у паєтки руки 1 ж8_зима в мороз не під день)."""
         факти = {"occasion": ситуації._ф("work", "на роботу")}
@@ -2310,6 +2440,9 @@ class БлискУдень(TestCase):
         кандидати = пул.зібрати(день, 1, 37, self.каталог if каталог is None else каталог)
         іди = [р["ід"] for р in кандидати.речі]
         образ, = розбір.прочитати(_збір(кандидати, *іди), "складання", кандидати)
+        if видно is not None:
+            образ = replace(образ, носіння=tuple({"item": р["н"], "visible_under_coat": видно}
+                                                 for р in образ.речі if кандидати.записи[р["н"]].слот == "комплект"))
         вирок = суд.судити(образ, день, кандидати, {})
         self.assertNotIsInstance(вирок, Збій)
         self.склад = образ, кандидати, день
@@ -2319,6 +2452,11 @@ class БлискУдень(TestCase):
     def _блиск(вирок, ід):
         return [(з.код, [ід[н] for н in з.речі], з.значення["факти"], з.адресат, bool(з.значення.get("утримано")))
                 for з in вирок.заяви if з.правило == "K-KOH-06"]
+
+    def test_невідомий_і_закритий_шар_не_дає_денного_блиску(self):
+        for видно in (None, "no"):
+            вирок, _ = self._вирок("іду на роботу вдень", self._НАЗВАНО_ДЕНЬ, видно=видно)
+            self.assertFalse(any(з.код == "daytime_shine" for з in вирок.заяви))
 
     def test_удень_паєтки_так_а_сережка_й_спідниця_ні(self):
         вирок, ід = self._вирок("іду на роботу вдень", self._НАЗВАНО_ДЕНЬ)
@@ -2666,14 +2804,6 @@ class СкладанняОбразУвесь(TestCase):
         for правило in self._правила():
             self.assertIsNone(re.search(r"\d+\s*[–-]\s*\d+\s+items|\bAim for\b|\bat least \d|\bmore items\b",
                                         правило), правило)
-
-
-
-def load_tests(loader, tests, pattern):
-    """У CI договір Н2 перевіряємо на зрізі, складі, ремонті й картці."""
-    for модуль in ("тест_склад_вимог", "тест_зріз_вимог", "тест_вимоги_дня"):
-        tests.addTests(loader.loadTestsFromName(f"{__package__}.{модуль}"))
-    return tests
 
 
 class ЗауваженняУКожномуОбразі(TestCase):
