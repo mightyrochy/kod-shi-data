@@ -14,6 +14,7 @@ For each item:
    - {"other": "<your word>"} — none of the allowed values fits.
    Fabric type and fabric construction are absent for items that are not textile (leather, suede, fur, plastic, metal); thickness still applies to them.
    For a list field (several things), "value" may be a list of allowed values.
+   "details" is a list of things, each with its own place: answer it as a list [{"what": "<value>", "where": "<value>"}, …], or {"absent": true}.
 5. "colour": {"body": "<shade>", "parts": {"<part>": "<shade>"}} — shade names from this register only: <реєстр>. Body = the main surface of the target.
 6. "notes": anything else you see about the target, in your own words, one thing per string.
 Never describe garments or accessories worn with the target, the background, the model or the photo.
