@@ -1,0 +1,28 @@
+{
+ "версія": 1,
+ "запит": {
+  "model": "claude-sonnet-5-5",
+  "max_tokens": 4000,
+  "messages": [
+   {
+    "role": "user",
+    "content": [
+     {
+      "type": "text",
+      "text": "{\"task\": {\"role\": \"You are a personal stylist. Put together one outfit for her case.\", \"rules\": [\"Items one per line, garments first, then shoes and accessories: what it is, cut, length, color with its hex code, fabric.\", \"An outer layer only when the weather needs it; in the warm or hot band there is none.\", \"Last, why this outfit works, in 3–4 sentences.\"], \"limits\": [\"Do not name lightness numbers, body measurements or height in numbers, or body-type labels, and do not say you had limits.\", \"The answer is plain text laid out as the rules say, not JSON.\"], \"language\": \"English\", \"answer\": \"OUTFIT_TEXT\", \"input\": [\"\\\"case\\\" — her case: the occasion, where and when, the weather, the dress code, her wishes and refusals — as codes, her own words as quotes; do not take an item that goes against her refusals or her words\", \"\\\"goal_zones\\\" — the body zones she wants to draw the eye away from, with any goal; keep these zones quiet; the rest of the look follows goal\"]}, \"case\": {\"her_day_in_words\": \"She is dressing for her grandfather's funeral. The funeral is on Thursday morning. She wants silver jewellery.\", \"goal\": \"not_said\", \"goal_priorities\": \"not_said\", \"goal_zones\": \"not_said\", \"intent\": [], \"wishes\": {\"value\": [{\"kind\": [\"studs\", \"hoops\", \"drops\", \"cuff_earring\", \"chain\", \"pendant\", \"beads\", \"collar\", \"bangle\", \"cord\", \"ring\", \"brooch\", \"hair_clip\", \"hairband\", \"hair_tie\", \"hairpin\", \"hair_comb\"], \"metal_tone\": [\"white\"]}], \"source\": \"її_слова\"}, \"refusals\": \"not_said\", \"jewelry\": {\"value\": \"silver\", \"source\": \"її_слова\"}, \"makeup\": \"not_said\", \"palette_scheme\": \"not_said\", \"named_items\": [], \"day\": {\"occasion\": {\"value\": \"mourning\", \"source\": \"її_слова\"}, \"role\": {\"value\": \"mourner_close\", \"source\": \"вивела\"}, \"month\": \"unknown\", \"weekday\": {\"value\": \"thursday\", \"source\": \"її_слова\"}, \"weather_band\": {\"value\": [\"deep_frost\", \"frost\", \"cold\"], \"source\": \"дата\"}, \"wind_band\": \"unknown\", \"precipitation\": \"unknown\", \"movement\": \"unknown\", \"walk_min\": \"unknown\", \"surface\": \"unknown\", \"duration_hours\": \"unknown\", \"season\": {\"value\": \"winter\", \"source\": \"дата\"}, \"light\": {\"value\": \"daylight\", \"source\": \"код\", \"from\": [\"stages.part_of_day\"]}, \"salt\": \"unknown\", \"dress_code\": \"unknown\", \"weather_band_range\": \"below 10 C\", \"stages\": [{\"place\": \"funeral\", \"outdoors\": \"unknown\", \"part_of_day\": \"morning\", \"source\": \"її_слова\", \"occasion\": \"mourning\", \"stage\": 0, \"formality_range\": \"formal\", \"formality_branch\": \"social\"}], \"place\": \"funeral\", \"unknown\": [\"month\", \"wind_band\", \"precipitation\", \"movement\", \"walk_min\", \"surface\", \"duration_hours\", \"salt\", \"dress_code\"]}}}"
+     }
+    ]
+   }
+  ],
+  "temperature": 1
+ },
+ "відповідь": {
+  "status": 200,
+  "contentType": "application/json",
+  "headers": {
+   "x-model": "claude:sonnet"
+  },
+  "body": "{\"content\":[{\"type\":\"text\",\"text\":\"Black wool crepe tailored trousers, straight leg, full length to the ankle, black (#1C1C1E), lined wool crepe\\nSoft black merino crew-neck sweater, fitted but not tight, hip length, black (#222222), fine-gauge merino wool\\nBlack wool coat, single-breasted, knee length, charcoal black (#2A2A2D), heavy wool-cashmere blend\\nBlack leather ankle boots, low block heel, closed round toe, black (#111111), smooth leather with a warm lining\\nBlack wool scarf, wide and softly draped, black (#262626), brushed wool\\nBlack leather gloves, wrist length, black (#1A1A1A), cashmere-lined leather\\nSilver stud earrings, small and round, silver (#C0C0C0), polished sterling silver\\nFine silver chain necklace with a small pendant, short length at the collarbone, silver (#C0C0C0), sterling silver\\nSlim silver band ring, silver (#C0C0C0), sterling silver\\nBlack structured tote bag, medium size, black (#1B1B1B), matte leather\\n\\nThis outfit is right for a close family funeral on a cold winter morning: it is formal, entirely in black, and quiet in a way that is respectful without being fussy. The warm wool coat, scarf, gloves and lined boots keep her comfortable outdoors in the frost, while the fine merino and tailored trousers stay clean and understated underneath. The silver jewellery she asked for is delicate and small, so it adds a gentle glint of light without drawing attention away from the day. The simple, even column of black gives a calm, composed look that she can wear through the service and the gathering afterward.\"}],\"usage\":{\"input_tokens\":2261,\"output_tokens\":550},\"stop_reason\":\"end_turn\"}",
+  "секунд": 5.785
+ }
+}
