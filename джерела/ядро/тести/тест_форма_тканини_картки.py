@@ -31,7 +31,10 @@ class ФормаТканиниКартки(unittest.TestCase):
 
         склад, межа, номер = self._межа(річ_запису)
         факт = межа.факти[номер]
-        self.assertEqual(факт["cut"], "трапеція")
+        # крій — факт вигляду речі (`запит.ПОЛЯ_ВИГЛЯДУ`, #6412), а не ознака факту речі
+        self.assertNotIn("cut", факт)
+        self.assertEqual([ф["value"] for ф in межа.факти.values() if ф.get("field") == "cut" and номер in ф["items"]],
+                         ["трапеція"])
         # форма тканини в запит картки не йде (#6352): тканина — лише з погодою дня, а структура й спадання — ніколи
         self.assertNotIn("structure", факт)
         self.assertNotIn("drape", факт)
