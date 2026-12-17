@@ -159,8 +159,16 @@ class ДовжинаВерхньогоПоТеплу(unittest.TestCase):
         тепло = ("outer_length_state_chosen_for_warmth", "K-OUT-01",
                  {"weather_band": "frost"}, ("2",))
         self.assertEqual(self._факти([тепло]), ([("dress", "cut"), ("dress", "length")], [["coat"]]))
-        self.assertEqual(self._факти([]), ([("coat", "cut"), ("coat", "garment_length"), ("coat", "length"),
+        self.assertEqual(self._факти([]), ([("coat", "cut"), ("coat", "length"),
                                             ("dress", "cut"), ("dress", "length")], []))
+
+    def test_мірка_крамниці_від_тіла_не_йде_на_картку(self):
+        """Прогін 17.12-1, ж2_йога: на картці «за словами крамниці, вона має від 70 до 76 см від лінії плеча» — запит
+        картки ніс сиру мірку крамниці `garment_length` поруч з орієнтиром на тілі `length`. Довжина йде на картку лише
+        орієнтиром (паспорт Е2, п.11); мірку від лінії плеча читають пул і стилістка складання."""
+        класи, _ = self._факти([])
+        self.assertIn(("coat", "length"), класи)
+        self.assertNotIn(("coat", "garment_length"), класи)
 
 
 class МіркиТілаНеВКартці(unittest.TestCase):
