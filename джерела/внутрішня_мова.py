@@ -3869,6 +3869,11 @@ if _спільні:
     # Один код K-FIT-03 для вирізу в осі дня й у величині силуету складу.
     "neckline_edge_at_widest_point_of_goal_zone": "the horizontal edge of the square neckline falls at the fullest "
                                               "line of the bust, where she wants to draw less attention",
+    # K-KOH-10 — м'яка вісь добору: суд складу цього речення поки не пише (`правила_речі.М_ЯКІ`).
+    "more_exposed_zones_than_the_day_allows": "the item leaves more body zones bare than her day calls for: legs, "
+                                              "décolleté and shoulders or back each count as one zone, and a day or "
+                                              "business setting admits one, an evening two (values: zones — the bare "
+                                              "zone codes; allowed — how many zones the day admits)",
     "dressiness_unknown": "the item record does not give a dressiness level to compare with the occasion",
     "below_event_level": "the item is less dressy than the occasion calls for",
     "above_event_level": "the item is dressier than the occasion calls for",

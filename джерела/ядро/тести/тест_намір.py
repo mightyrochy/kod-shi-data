@@ -32,7 +32,7 @@ class Намір(TestCase):
         останній = Факт("conventional", "її_слова", "хочу звичний образ")
         self.assertEqual(намір.прочитати(Ситуація(1, {"намір": (перший,)})).увага, "noticeable")
         день = Ситуація(2, {"намір": (перший, останній)})
-        self.assertEqual(намір.прочитати(день), намір.Задум("conventional", None))
+        self.assertEqual(намір.прочитати(день), намір.Задум("conventional", None, ("conventional",)))
 
     def test_окрема_зона_без_наміру(self):
         """Зона для крою лишається в запиті без відповіді про увагу."""
@@ -48,4 +48,4 @@ class Намір(TestCase):
     def test_давній_запис_із_дефісом(self):
         """Дефіс у давньому записі зберігає значення помітного задуму."""
         день = Ситуація(1, {"намір": (Факт("fashion-forward", "форма"),)})
-        self.assertEqual(намір.прочитати(день), намір.Задум("fashion_forward", "noticeable"))
+        self.assertEqual(намір.прочитати(день), намір.Задум("fashion_forward", "noticeable", ("fashion_forward",)))
