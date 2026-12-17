@@ -1,0 +1,28 @@
+{
+ "версія": 1,
+ "запит": {
+  "model": "claude-sonnet-5-5",
+  "max_tokens": 4000,
+  "messages": [
+   {
+    "role": "user",
+    "content": [
+     {
+      "type": "text",
+      "text": "{\"task\": {\"role\": \"You are a personal stylist. Put together one outfit for her case.\", \"rules\": [\"Items one per line, garments first, then shoes and accessories: what it is, cut, length, color with its hex code, fabric.\", \"An outer layer only when the weather needs it; in the warm or hot band there is none.\", \"Last, why this outfit works, in 3–4 sentences.\"], \"limits\": [\"Do not name lightness numbers, body measurements or height in numbers, or body-type labels, and do not say you had limits.\", \"The answer is plain text laid out as the rules say, not JSON.\"], \"language\": \"English\", \"answer\": \"OUTFIT_TEXT\", \"input\": [\"\\\"case\\\" — her case: the occasion, where and when, the weather, the dress code, her wishes and refusals — as codes, her own words as quotes; do not take an item that goes against her refusals or her words\", \"\\\"goal_zones\\\" — the body zones she wants to draw the eye away from, with any goal; keep these zones quiet; the rest of the look follows goal\", \"\\\"person\\\" — facts about her from her photo and measurements, without conclusions: colors in hex (one per measurement), sizes in cm\"]}, \"case\": {\"her_day_in_words\": \"She is going to work. She will get there on foot. It will rain all day. She will wear her suede boots.\", \"goal\": \"not_said\", \"goal_priorities\": \"not_said\", \"goal_zones\": \"not_said\", \"intent\": [], \"wishes\": \"not_said\", \"refusals\": \"not_said\", \"jewelry\": \"not_said\", \"makeup\": \"not_said\", \"palette_scheme\": \"not_said\", \"named_items\": [{\"record\": {\"kind\": [\"boots\"], \"material\": [\"suede\"]}, \"name\": \"замшеві чоботи\", \"shop\": \"unknown\", \"color\": \"unknown\", \"owned\": true, \"source\": \"її_слова\"}], \"day\": {\"occasion\": {\"value\": \"work\", \"source\": \"її_слова\"}, \"role\": \"unknown\", \"month\": \"unknown\", \"weekday\": \"unknown\", \"weather_band\": {\"value\": \"cool\", \"source\": \"форма\"}, \"wind_band\": \"unknown\", \"precipitation\": {\"value\": \"rain\", \"source\": \"її_слова\"}, \"formality\": \"unknown\", \"movement\": {\"value\": \"walk\", \"source\": \"вивела\"}, \"walk_min\": \"unknown\", \"surface\": \"unknown\", \"duration_hours\": \"unknown\", \"season\": {\"value\": \"winter\", \"source\": \"дата\"}, \"formality_range\": \"unknown\", \"light\": \"unknown\", \"salt\": \"unknown\", \"dress_code\": \"unknown\", \"weather_band_range\": \"10 to below 18 C\", \"stages\": [], \"unknown\": [\"role\", \"month\", \"weekday\", \"wind_band\", \"formality\", \"walk_min\", \"surface\", \"duration_hours\", \"formality_range\", \"light\", \"salt\", \"dress_code\"]}}, \"person\": {\"skin_hex\": \"#b48e77\", \"hair_hex\": \"#c4b3a4\", \"eyes_hex\": \"#4a6b4b\", \"height_cm\": 168, \"girths_cm\": {\"shoulders\": 98, \"bust\": 92, \"waist\": 74, \"hips\": 99}}}"
+     }
+    ]
+   }
+  ],
+  "temperature": 1
+ },
+ "відповідь": {
+  "status": 200,
+  "contentType": "application/json",
+  "headers": {
+   "x-model": "claude:sonnet"
+  },
+  "body": "{\"content\":[{\"type\":\"text\",\"text\":\"Slim straight-leg trousers, ankle-length, in charcoal gray (#4A4E57), wool-blend crepe with a slight water-resistant finish\\n\\nFitted crew-neck knit top, hip-skimming length, in warm cream (#EDE3D3), fine merino\\n\\nTailored single-breasted blazer-cardigan alternative: soft knit blazer, hip length, in deep forest green (#2F4A3A), dense wool jersey\\n\\nKnee-high-to-mid-calf suede boots, your own, low block heel, in a deep neutral tone you already own (suggested: taupe-brown #6B5646), suede\\n\\nLong trench-style raincoat, knee-to-mid-calf length, in stone beige (#B8A58C), water-repellent cotton-gabardine with a hood\\n\\nLarge structured tote, water-resistant, in dark brown (#4A3A2F), coated canvas with leather trim\\n\\nCompact umbrella, full-size canopy, in dark green (#2F4A3A), waterproof nylon\\n\\nFine scarf, in soft sage (#9CAF98), light wool-silk blend\\n\\nWhy this outfit works: The cool, rainy day calls for a water-repellent trench over a warm wool layer, and the ankle-length trousers keep hems clear of puddles while showing off your suede boots. The cream knit near your face brightens your warm skin tone and softens against your light hair, while the forest green and sage echo the green of your eyes. The muted, tonal palette stays polished and office-appropriate without being fussy. The coated tote and umbrella protect your things on the walk, so the whole look stays practical from door to desk.\"}],\"usage\":{\"input_tokens\":2240,\"output_tokens\":537},\"stop_reason\":\"end_turn\"}",
+  "секунд": 6.181
+ }
+}
