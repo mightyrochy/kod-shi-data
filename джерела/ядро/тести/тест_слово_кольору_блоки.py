@@ -28,16 +28,11 @@ class СловоКольоруБлоки(TestCase):
         self.assertEqual(без_суду, [])
         self.assertEqual({СЛОВО[к] for к in ("silvery", "golden", "pearly")}, set(НЕ_КОЛІР))
 
-    def test_блоки_існують_і_не_дублюють_виміряні_слова(self):
-        from ядро.вжиток_кольору import ПЕВНІ
-        from ядро.слово_кольору import _сім_ї
-
+    def test_блоки_існують_і_слово_або_судить_або_не_колір(self):
         for слово, блоки in БЛОКИ_СЛОВА.items():
             with self.subTest(слово=слово):
                 self.assertTrue(блоки)
                 self.assertFalse(блоки - set(ВІДТІНКИ), блоки - set(ВІДТІНКИ))
-                self.assertNotIn(слово, ПЕВНІ)
-                self.assertFalse(_сім_ї(слово))
                 self.assertNotIn(слово, НЕ_КОЛІР)
 
     def test_добір_суд_і_названа_річ_читають_слово_однаково(self):
@@ -65,3 +60,16 @@ class СловоКольоруБлоки(TestCase):
                 with self.subTest(код=код, блок=блок):
                     запис = річ.читати(_рядок(блок))
                     self.assertEqual(збіг_речі(запис, (код,)).можливий, False)
+
+    def test_виміряна_точка_без_блоку_судиться_ділянкою_словника(self):
+        """Колір речі лише з виміру фото (`lab`) — ділянка словника, найближча до точки; слово судить її блок."""
+        from types import SimpleNamespace
+
+        for код, слово_блок, чужий in (("black", "black", "white"), ("white", "white", "black"),
+                                       ("navy", "dark_blue", "white")):
+            запис = SimpleNamespace(код=None, поля={"колір": Факт({"lab": tuple(ВІДТІНКИ[слово_блок]["lab"])}, "фото")})
+            with self.subTest(код=код):
+                self.assertTrue(збіг_речі(запис, (код,)).можливий)
+            чужа = SimpleNamespace(код=None, поля={"колір": Факт({"lab": tuple(ВІДТІНКИ[чужий]["lab"])}, "фото")})
+            with self.subTest(код=код, чужий=чужий):
+                self.assertFalse(збіг_речі(чужа, (код,)).можливий)
