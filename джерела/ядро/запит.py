@@ -1212,6 +1212,7 @@ def _потреби_запиту(пул):
             тепло = п["kind"] == "outerwear" and пул.виконання.бракує_тепла_верхнього
             рядок = {"kind": п["kind"],
                      "why": "the available shell does not establish warmth for this day" if тепло
+                     else "the day needs this kind and no pool item meets it in these weather bands" if "смуга" in п
                      else "the day needs this kind and the pool has no suitable item"}
             if "смуга" in п:
                 рядок["weather_bands"] = [п["смуга"]]
@@ -1539,9 +1540,11 @@ def запит(вид, пул, ситуація, профіль, *, образи
                 правила_запиту = [*правила_запиту,
                     "In kind_coverage, each listed item can meet its required kind only in the indicated "
                     "weather bands. An empty list means it cannot meet that requirement on its own. "
-                    "Weather bands from the date are alternative conditions for the same day, and each required "
-                    "kind must be met in every one of them: choose an item that works in all the bands, not one "
-                    "that works in only some. Items of a required kind that are not listed here work in every band."]
+                    "Weather bands from the date are alternative conditions for the same day, and the code checks "
+                    "each required kind in every one of them. Every outfit has each required kind: take the item "
+                    "that meets it in all the bands when the pool has one; when it has none, take the item that meets "
+                    "it in the most bands, and the card says in words which bands stay open. Items of a required "
+                    "kind that are not listed here work in every band."]
             else:
                 тіло.pop("kind_coverage", None)
         if вид == "складання":
