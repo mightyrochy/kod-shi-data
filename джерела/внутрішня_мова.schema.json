@@ -5044,6 +5044,39 @@
       {
        "properties": {
         "name": {
+         "const": "judge_item"
+        },
+        "args": {
+         "type": "object",
+         "additionalProperties": false,
+         "properties": {
+          "photos": {
+           "type": "array",
+           "items": {
+            "type": "string",
+            "minLength": 1
+           },
+           "description": "ids of her photos of the item, from photos of her messages"
+          },
+          "item_words": {
+           "type": "array",
+           "items": {
+            "type": "integer",
+            "minimum": 1
+           },
+           "description": "numbers of her words naming the item when there is no photo of it"
+          },
+          "for_day": {
+           "type": "boolean",
+           "description": "true only when she asks about it for her day"
+          }
+         }
+        }
+       }
+      },
+      {
+       "properties": {
+        "name": {
          "const": "find_item"
         },
         "args": {
@@ -5683,6 +5716,18 @@
       {
        "properties": {
         "name": {
+         "const": "app_help"
+        },
+        "args": {
+         "type": "object",
+         "additionalProperties": false,
+         "properties": {}
+        }
+       }
+      },
+      {
+       "properties": {
+        "name": {
          "const": "set_palette"
         },
         "args": {
@@ -5801,7 +5846,9 @@
         "new_scenario",
         "switch_profile",
         "confirm_case",
+        "judge_item",
         "find_item",
+        "app_help",
         "set_palette",
         "looks",
         "change_look"
