@@ -1146,10 +1146,36 @@ def _умови_виду(пул, видимі):
         if СЛОТИ.get(річ.слот) not in потрібні:
             continue
         умови = пул.за_смугами.get(річ.ід) or {}
-        діють = tuple(с for с, в in умови.items() if в["виконує"])
+        діють = пул.закриття.get(річ.ід, ())
         if len(діють) != len(умови):
             групи.setdefault(діють, []).append(н)
     return [{"items": ряд, "weather_bands": list(смуги)} for смуги, ряд in групи.items()]
+
+
+def _потреби_запиту(пул):
+    """Що день чи вона просила, а речі, що це закриває, у пулі нема. Потреба дня за кількома можливими смугами —
+    один рядок на вид, із смугами, у яких вид нічим закрити (#6372)."""
+    за_видом, вихід = {}, []
+    for п in пул.потрібні:
+        if "her_wish" in п:
+            if "name" in п:
+                вихід.append({**_прохання(п), "why": "the exact named item could not be included; another item "
+                                                      "cannot fulfill it"})
+            else:
+                вихід.append({**_прохання(п), "why": "she asked for it, and no pool item of this kind matches it "
+                                                      "for this day"})
+        elif п["kind"] in за_видом:
+            за_видом[п["kind"]].setdefault("weather_bands", []).append(п["смуга"])
+        else:
+            тепло = п["kind"] == "outerwear" and пул.виконання.бракує_тепла_верхнього
+            рядок = {"kind": п["kind"],
+                     "why": "the available shell does not establish warmth for this day" if тепло
+                     else "the day needs this kind and the pool has no suitable item"}
+            if "смуга" in п:
+                рядок["weather_bands"] = [п["смуга"]]
+            за_видом[п["kind"]] = рядок
+            вихід.append(рядок)
+    return вихід
 
 
 def _вибір_доповнень(вироки):
@@ -1322,14 +1348,7 @@ def запит(вид, пул, ситуація, профіль, *, образи
     if вид in ("складання", "ремонт") and пул.потрібні:
         # Вид, якого день вимагає чи вона просила, а речі, що його закриває, у пулі нема: код
         # каже це наперед.
-        тіло["needed"] = [{"kind": п["kind"], "why": "the available shell does not establish warmth for this day"}
-                          if (п["kind"] == "outerwear" and "her_wish" not in п and пул.виконання.бракує_тепла_верхнього) else
-                          {"kind": п["kind"], "why": "the day needs this kind and the pool has no suitable item"}
-                          if "her_wish" not in п else
-                          {**_прохання(п), "why": "the exact named item could not be included; another item cannot fulfill it"}
-                          if "name" in п else
-                          {**_прохання(п), "why": "she asked for it, and no pool item of this kind matches it for this day"}
-                          for п in пул.потрібні]
+        тіло["needed"] = _потреби_запиту(пул)
     коди = []
     if образи:
         тіло["verdict"] = [_образ(о, вироки[о.ід], опис=вид == "опис") for о in образи]
@@ -1478,7 +1497,9 @@ def запит(вид, пул, ситуація, профіль, *, образи
                 правила_запиту = [*правила_запиту,
                     "In kind_coverage, each listed item can meet its required kind only in the indicated "
                     "weather bands. An empty list means it cannot meet that requirement on its own. "
-                    "Weather bands from the date describe alternative conditions for the same day."]
+                    "Weather bands from the date are alternative conditions for the same day, and each required "
+                    "kind must be met in every one of them: choose an item that works in all the bands, not one "
+                    "that works in only some. Items of a required kind that are not listed here work in every band."]
             else:
                 тіло.pop("kind_coverage", None)
         if вид == "складання":

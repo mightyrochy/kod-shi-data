@@ -48,7 +48,9 @@ class СмугиВиду(TestCase):
         добір, запит, вирок, показ = шлях_плаща()
         self.assertIn("плащ", фікстури._облік(добір))
         self.assertNotIn("плащ", добір.допустимі)
-        self.assertIn(({"kind": "outerwear"}, ()), добір.вимоги)
+        # #6372: за кількох можливих смуг умова — своя на кожну смугу, а не одна «будь-яка».
+        for смуга in _ПОРИ[_ГРУДЕНЬ]:
+            self.assertIn(({"kind": "outerwear", "смуга": смуга}, ()), добір.вимоги)
         self.assertEqual(добір.за_смугами["плащ"], {
             смуга: {"стан": "так", "правило": None, "причина": None, "виконує": False}
             for смуга in _ПОРИ[_ГРУДЕНЬ]})
@@ -58,12 +60,23 @@ class СмугиВиду(TestCase):
         потреба, = запит["needed"]
         self.assertEqual(потреба["kind"], "outerwear")
         self.assertIn("warmth", потреба["why"])
+        self.assertEqual(потреба["weather_bands"], list(_ПОРИ[_ГРУДЕНЬ]))
         вибір, = запит["her_wishes"]
         self.assertEqual(вибір["item"], фікстури._облік(добір)["плащ"])
         self.assertIn("K-OUT-20", {з.правило for з in вирок.заяви})
         self.assertIn("плащ", {р["ід"] for р in показ.речі})
-        self.assertIn({"код": "day_kind_unavailable", "вид": "outerwear", "поле": "тепло"}, показ.невідоме)
+        self.assertIn({"код": "day_kind_unavailable", "вид": "outerwear", "смуги": list(_ПОРИ[_ГРУДЕНЬ]),
+                       "частково": False, "поле": "тепло"}, показ.невідоме)
+        self.assertIn({"код": "weather_from_date", "смуги": list(_ПОРИ[_ГРУДЕНЬ])}, показ.невідоме)
         self.assertNotIn("named_request_unfulfilled", {п["код"] for п in показ.невідоме})
+
+    def test_названа_смуга_лишає_одну_умову_без_смуги(self):
+        """Одна відома смуга — умова виду як була, і картка не каже, що погоди не названо (#6372)."""
+        добір, запит, _, показ = шлях_плаща(смуга="frost")
+        self.assertIn(({"kind": "outerwear"}, ()), добір.вимоги)
+        self.assertFalse([у for у, _ in добір.вимоги if "смуга" in у])
+        self.assertEqual(добір.смуги_з_дати, ())
+        self.assertNotIn("weather_from_date", {п["код"] for п in показ.невідоме})
 
     def test_умови_лише_для_видимих_частково_придатних_речей(self):
         """Зі зміною вікна запиту в умовах лишаються тільки адреси з нового вікна."""
@@ -90,6 +103,7 @@ class СмугиВиду(TestCase):
         self.assertEqual(запит["her_wishes"][0]["item"], фікстури._облік(добір)["плащ"])
         self.assertNotIn("K-OUT-20", {з.правило for з in вирок.заяви})
         self.assertNotIn("day_kind_unavailable", {п["код"] for п in показ.невідоме})
+        self.assertNotIn("weather_from_date", {п["код"] for п in показ.невідоме})
 
     def test_сезонний_добір_збігається_з_явними_смугами(self):
         """Кожна сезонна смуга зберігає допуск і виконання для різних речей."""
