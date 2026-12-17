@@ -3307,7 +3307,7 @@ class Е2_ТекстКарткиЯдра(unittest.TestCase):
             картка, запити = self._зібрати(режим="знахідки")
         тіло = запити[-1]
         факти = тіло["facts"]
-        # `weather_from_date` і `day_kind_unavailable` — знахідки коду про пору й каталог, а не суду (#6372)
+        # `weather_from_date` і `day_kind_unavailable` — знахідки коду про погоду дня й каталог, а не суду (#6372, #6433)
         службові = {"item", "known", "held", "stylist_choice", "weather_from_date", "day_kind_unavailable"}
         знахідки = {ф["state"]: ф for ф in факти.values() if ф["state"] not in службові}
         слова = {код: слова_знахідки(код, значення) for _, код, значення, _ in self.ЗАПИСАНІ_ЗНАХІДКИ}
@@ -6329,11 +6329,8 @@ class Ядро_Рука2ВхідЗЯдра(unittest.TestCase):
 
         if з["вид"] == "складання":
             кол = тіло["pool"]["cols"]
-            # Погода з дати (#6372): обов'язковий вид мусить бути закритий у кожній можливій смузі, а речі, що закривають
-            # його лише в частині смуг, запит називає в `kind_coverage` — відповідач бере першу, якої там нема.
-            часткові = {н for п in тіло.get("kind_coverage", ()) for н in п["items"]}
             види = {}
-            for р in sorted(тіло["pool"]["rows"], key=lambda р: р[кол.index("n")] in часткові):
+            for р in тіло["pool"]["rows"]:
                 види.setdefault(р[кол.index("kind")], р[кол.index("n")])
             return відп(outfits=[{"id": "o1", "items": list(види.values())}])
         if з["вид"] == "ремонт":
