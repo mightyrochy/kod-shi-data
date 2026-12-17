@@ -138,7 +138,7 @@ class ПроханняОбразу(TestCase):
         чужі = _річ("boots", "взуття", kind="boots", material="suede")
         знахідка = _для_прохання([чужі], день)["her_own_item_missing"]
         self.assertEqual(знахідка[0], ())
-        self.assertEqual(знахідка[1]["факти"]["request_words"], ("взуття … замшеві чоботи",))
+        self.assertEqual(знахідка[1]["факти"]["request_words"], ("взуття — замшеві чоботи",))
         її, = знання.закріплені_речі(день)
         self.assertEqual((її.ід, її.чия), ("її-с1", "моя"))
         self.assertEqual(_для_прохання([її], день), {})
