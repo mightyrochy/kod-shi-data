@@ -5,7 +5,7 @@ import unittest
 from ядро import під_день, пул
 from ядро.поняття import Етап, Факт, НазванаРіч, Ситуація
 from ядро.правила_речі import відкритість as в, М_ЯКІ
-from ядро.правила_речі.основа import НЕ, ТАК
+from ядро.правила_речі.основа import НЕ, ТАК, склади
 from ядро.річ import читати
 from ядро.тести.тест_н2 import _запис
 
@@ -76,6 +76,30 @@ class Зони(unittest.TestCase):
             "kind": "set", "parts": [{"slot": "низ", "kind": "shorts", "length": "mid_thigh"},
                                      {"slot": "верх", "kind": "top", "neckline": {"shape": "v", "depth": "bust"}}]}}))
         self.assertEqual(в.відкриті_зони(комплект), ("legs", "decollete"))
+
+    def test_не_певний_склад_комплекту_рахує_кожен_склад_окремо(self):
+        """Рецензія Codex на #6431: частини взаємовиключних складів разом не бувають — міні з закритим верхом чи довгий
+        низ з декольте відкриває одну зону, а не дві."""
+        міні = {"slot": "низ", "kind": "shorts", "length": "mid_thigh"}
+        закритий = {"slot": "верх", "kind": "top", "neckline": {"shape": "round", "depth": "collarbone"}}
+        довгий = {"slot": "низ", "kind": "trousers", "length": "ankle"}
+        декольте = {"slot": "верх", "kind": "top", "neckline": {"shape": "v", "depth": "bust"}}
+        комплект = читати(_запис("кн", "комплект", мітки_речі={"місце": "комплект", "код": {
+            "kind": "set", "parts": {"не_певний": [[міні, закритий], [довгий, декольте]]}}}))
+        self.assertEqual(len(склади(комплект)), 2)
+        self.assertEqual(len(в.відкриті_зони(комплект)), 1)
+        для = _ситуація(Етап(уривок="в офісі", частина_дня="day", місце="office"), подія="work")
+        self.assertEqual(_вирок(комплект, для), (ТАК, None))
+
+    def test_не_певний_склад_відкриває_певно_лише_коли_відкриває_кожен_склад(self):
+        міні = {"slot": "низ", "kind": "shorts", "length": "mid_thigh"}
+        декольте = {"slot": "верх", "kind": "top", "neckline": {"shape": "v", "depth": "bust"}}
+        закритий = {"slot": "верх", "kind": "top", "neckline": {"shape": "round", "depth": "collarbone"}}
+        комплект = читати(_запис("кп", "комплект", мітки_речі={"місце": "комплект", "код": {
+            "kind": "set", "parts": {"не_певний": [[міні, декольте], [міні, декольте, закритий]]}}}))
+        self.assertEqual(в.відкриті_зони(комплект), ("legs", "decollete"))
+        для = _ситуація(Етап(уривок="в офісі", частина_дня="day", місце="office"), подія="work")
+        self.assertEqual(_вирок(комплект, для)[:2], (НЕ, ПРИЧИНА))
 
 
 class День(unittest.TestCase):
