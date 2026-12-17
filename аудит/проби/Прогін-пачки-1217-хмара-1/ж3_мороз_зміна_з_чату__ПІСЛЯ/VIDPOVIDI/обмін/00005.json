@@ -1,0 +1,28 @@
+{
+ "версія": 1,
+ "запит": {
+  "model": "claude-sonnet-5-5",
+  "max_tokens": 4000,
+  "messages": [
+   {
+    "role": "user",
+    "content": [
+     {
+      "type": "text",
+      "text": "{\"task\": {\"role\": \"You are a personal stylist. Put together one outfit for her case.\", \"rules\": [\"Items one per line, garments first, then shoes and accessories: what it is, cut, length, color with its hex code, fabric.\", \"An outer layer only when the weather needs it; in the warm or hot band there is none.\", \"Last, why this outfit works, in 3–4 sentences.\"], \"limits\": [\"Do not name lightness numbers, body measurements or height in numbers, or body-type labels, and do not say you had limits.\", \"The answer is plain text laid out as the rules say, not JSON.\"], \"language\": \"English\", \"answer\": \"OUTFIT_TEXT\", \"input\": [\"\\\"case\\\" — her case: the occasion, where and when, the weather, the dress code, her wishes and refusals — as codes, her own words as quotes; do not take an item that goes against her refusals or her words\", \"\\\"goal_zones\\\" — the body zones she wants to draw the eye away from, with any goal; keep these zones quiet; the rest of the look follows goal\", \"\\\"person\\\" — facts about her from her photo and measurements, without conclusions: colors in hex (one per measurement), sizes in cm\"]}, \"case\": {\"her_day_in_words\": \"She is dressing for a day at work in the office. She walks to work on foot, about 20 minutes. Outside it is minus eight degrees. It is snowing outside.\", \"goal\": \"not_said\", \"goal_priorities\": \"not_said\", \"goal_zones\": \"not_said\", \"intent\": [], \"wishes\": \"not_said\", \"refusals\": \"not_said\", \"jewelry\": \"not_said\", \"makeup\": \"not_said\", \"palette_scheme\": \"not_said\", \"named_items\": [], \"day\": {\"occasion\": {\"value\": \"work\", \"source\": \"її_слова\"}, \"role\": {\"value\": \"worker\", \"source\": \"вивела\"}, \"month\": \"unknown\", \"weekday\": \"unknown\", \"weather_band\": {\"value\": \"frost\", \"source\": \"її_слова\"}, \"wind_band\": \"unknown\", \"precipitation\": {\"value\": \"snow\", \"source\": \"її_слова\"}, \"movement\": {\"value\": \"walk\", \"source\": \"вивела\"}, \"walk_min\": {\"value\": 20, \"source\": \"її_слова\"}, \"surface\": \"unknown\", \"duration_hours\": \"unknown\", \"season\": {\"value\": \"winter\", \"source\": \"дата\"}, \"light\": \"unknown\", \"salt\": {\"value\": true, \"source\": \"код\", \"from\": [\"weather_band\", \"precipitation\"]}, \"dress_code\": \"unknown\", \"weather_band_range\": \"-8 to below 2 C\", \"stages\": [{\"place\": \"office\", \"outdoors\": \"unknown\", \"part_of_day\": \"unknown\", \"source\": \"її_слова\", \"occasion\": \"work\", \"stage\": 0, \"formality_range\": \"neat\"}], \"place\": \"office\", \"unknown\": [\"month\", \"weekday\", \"wind_band\", \"surface\", \"duration_hours\", \"light\", \"dress_code\"]}}, \"person\": {\"skin_hex\": \"#caa38d\", \"hair_hex\": \"#221f1c\", \"eyes_hex\": \"#5d6088\", \"height_cm\": 168, \"girths_cm\": {\"shoulders\": 98, \"bust\": 92, \"waist\": 74, \"hips\": 99}}}"
+     }
+    ]
+   }
+  ],
+  "temperature": 1
+ },
+ "відповідь": {
+  "status": 200,
+  "contentType": "application/json",
+  "headers": {
+   "x-model": "claude:sonnet"
+  },
+  "body": "{\"content\":[{\"type\":\"text\",\"text\":\"Fine-knit merino turtleneck sweater, hip-skimming length, deep plum #5B3A5E, soft merino wool\\nHigh-waisted straight-leg trousers, full length to the ankle bone, charcoal #3C3F46, wool-blend flannel with a thermal lining\\nOpaque fleece-lined tights, matching the trousers, charcoal #3C3F46, soft brushed knit (worn under the trousers)\\nLong single-breasted wool coat, below-the-knee length, with a notch collar, deep navy #26304A, dense wool-cashmere blend\\nWaterproof lug-sole ankle boots, mid-calf-free ankle height, with a shearling lining, dark espresso #3B2A22, treated leather with a rubber sole\\nChunky scarf, wide and long, wrapped loosely, dusty blue-grey #7C879E, soft lambswool\\nKnitted beanie, snug fit, cuffed, deep plum #5B3A5E, merino wool\\nLined gloves, wrist length, dark espresso #3B2A22, leather with a cashmere lining\\nStructured tote bag, medium size, worn on the shoulder, charcoal #3C3F46, water-resistant coated canvas\\n\\nThis outfit works because every layer answers the minus eight degrees and snow: the thermal trousers, fleece-lined tights, wool coat and shearling-lined boots keep her warm over a 20-minute walk, while the rubber sole grips wet pavement and resists salt. The plum sweater and the dusty blue-grey scarf bring a rich contrast that flatters her warm skin tone, dark hair and muted blue-violet eyes, and the plum beanie echoes the sweater so the look feels deliberate. Charcoal trousers and a navy coat keep the whole silhouette clean and neat, which suits the office. Once she is inside, the coat, scarf, beanie and gloves come off and the sweater and trousers look polished on their own.\"}],\"usage\":{\"input_tokens\":2268,\"output_tokens\":650},\"stop_reason\":\"end_turn\"}",
+  "секунд": 6.184
+ }
+}
