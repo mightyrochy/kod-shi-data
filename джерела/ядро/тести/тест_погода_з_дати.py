@@ -10,7 +10,7 @@ import json
 from pathlib import Path
 from unittest import TestCase
 
-from ядро import картка, пул, розбір, суд, ситуація, знання
+from ядро import запит, картка, пул, розбір, суд, ситуація, знання
 from ядро.тести.тест_н2 import _облік
 
 ФІКСТУРА = Path(__file__).resolve().parent / "фікстури" / "погода_з_дати_1217.json.gz"
@@ -150,6 +150,7 @@ class БракНаКартці(TestCase):
         випадок, профіль, добір = пул_сцени(дані, без=без)
         образ = образ_сцени(опис, добір)
         вирок = суд.судити(образ, випадок, добір, профіль)
+        self.випадок = випадок
         return добір, картка.зібрати(образ, вирок, None, добір, (), ситуація=випадок)
 
     def test_нема_пальта_на_мороз_але_є_на_холод(self):
@@ -159,9 +160,23 @@ class БракНаКартці(TestCase):
                    if р.слот == "верхній_шар" and "frost" in повний.закриття[р.ід]}
         self.assertTrue(морозні)
         добір, показ = self._картка(морозні)
-        self.assertIn({"код": "day_kind_unavailable", "вид": "outerwear", "смуги": ["deep_frost", "frost"],
-                       "частково": True}, показ.невідоме)
-        self.assertIn({"код": "weather_from_date", "смуги": СМУГИ}, показ.невідоме)
+        знахідки = {з["ід"]: з for з in показ.заяви_картки}
+        брак = знахідки["day_kind_unavailable:outerwear"]
+        self.assertEqual(брак["значення"], {"вид": "outerwear", "смуги": ["deep_frost", "frost"], "частково": True,
+                                            "випадок": "outerwear:частково"})
+        self.assertEqual(брак["для_неї"], "на найсильніший холод, який буває в цю пору, "
+                                          "теплого верхнього одягу в каталозі не знайшлося")
+        self.assertEqual(знахідки["weather_from_date"]["значення"], {"смуги": СМУГИ})
+        self.assertEqual(знахідки["weather_from_date"]["для_неї"],
+                         "погоди вона не назвала, тож образ зібрано на будь-яку погоду, яка буває в цю пору")
+        self.assertFalse({"day_kind_unavailable", "weather_from_date"} & {п["код"] for п in показ.невідоме})
+        # у запит картки обидві йдуть знахідками зі словами для неї: без градусів і назв смуг
+        межа = запит.межа_картки(показ, self.випадок)
+        мітки = {межа.факти[межа.реєстр[ід]]["state"]: межа.факти[межа.реєстр[ід]]["label"]
+                 for ід in ("day_kind_unavailable:outerwear", "weather_from_date")}
+        self.assertEqual(мітки, {"day_kind_unavailable": брак["для_неї"],
+                                 "weather_from_date": знахідки["weather_from_date"]["для_неї"]})
+        self.assertNotIn("frost", json.dumps(межа.факти, ensure_ascii=False))
 
     def test_картка_без_браку_каже_лише_що_погоди_не_названо(self):
         дані, опис = _образ(ЙОГА, 4)
@@ -169,6 +184,6 @@ class БракНаКартці(TestCase):
         образ = образ_сцени(опис, добір)
         вирок = суд.судити(образ, випадок, добір, профіль)
         показ = картка.зібрати(образ, вирок, None, добір, (), ситуація=випадок)
-        коди = {п["код"] for п in показ.невідоме}
+        коди = {п["код"] for п in показ.заяви_картки}
         self.assertNotIn("day_kind_unavailable", коди)
         self.assertIn("weather_from_date", коди)
