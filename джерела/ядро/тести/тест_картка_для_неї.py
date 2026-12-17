@@ -92,7 +92,7 @@ class КарткаДляНеї(TestCase):
         self.assertNotIn("Знання", правила)
 
     def test_тканина_й_тепло_лише_коли_в_дні_є_погода(self):
-        ознаки = ("fabric_type", "fiber", "material", "warmth", "sole", "insulation", "fabric_season")
+        ознаки = ("fabric_type", "fiber", "material", "warmth", "sole", "insulation")
         _, межа = self._межа()
         for ф in self._речі_запиту(межа):
             self.assertEqual([о for о in ознаки if о in ф], [], ф["label"])

@@ -239,7 +239,7 @@ def _день(ситуація):
     if етап is not None and етап.місце != НЕВІДОМО:
         день["place"] = _значення(етап.місце)
     if not надворі(ситуація):
-        день["weather_scope"] = "All stated stages are indoors. Assess seasonal fabric separately from outdoor warmth and protection."
+        день["weather_scope"] = "All stated stages are indoors. Outdoor warmth and protection do not apply."
     день["unknown"] = [ключ for ключ, в in день.items() if в == "unknown"]
     return день
 
@@ -551,7 +551,7 @@ def межа_картки(картка, ситуація, *, записи=None, 
         for к in _НЕ_ДЛЯ_КАРТКИ:
             ознаки.pop(к, None)
         if запис or доповнення:
-            # тканина, матеріал, сезон тканини й підошва — теж словом, а не кодом запису «wool», «lug» (прогін
+            # тканина, матеріал і підошва — теж словом, а не кодом запису «wool», «lug» (прогін
             # пачки 07.12, вада 2; `Е2-текст-жінці`, п.11): коду без слова у факті нема. Без погоди в її дні вони
             # не йдуть зовсім, а тепло-діапазон («від середнього до теплого») не йде й тоді: це не слово про річ
             for п in назва_з_запису.ДЛЯ_ПОГОДИ:
