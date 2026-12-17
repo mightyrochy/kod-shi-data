@@ -22,10 +22,10 @@ const РОЗ = process.env.РОЗМІР || 'к1280', СУФ = ({телефон: 
   await стор.waitForFunction(() => typeof Екран !== 'undefined' && !!Екран.стан.запущено, null, {timeout: 180000});
   await стор.click('#mirror-intro button').catch(() => {}); await пауза(800);
   /* профіль: ім'я, кольори, обхвати, портрет */
-  await стор.setInputFiles('#ф-портрет input[type=file]', {name: 'portret.jpg', mimeType: 'image/jpeg', buffer: fs.readFileSync(ПОРТРЕТ)}); await пауза(3000); await скинути();
+  await стор.setInputFiles('#ф-портрет input[type=file]', {name: 'portret.jpg', mimeType: 'image/jpeg', buffer: fs.readFileSync(ПОРТРЕТ)}); await пауза(+(process.env.ЧЕКАТИ_ПОРТРЕТ || 15000)); await скинути();
   await рядок('Твої кольори'); for (let i = 0; i < 3; i++) await стор.locator('#аркуш select').nth(i).selectOption({index: 3}); await стор.click('#аркуш-готово'); await пауза(500);
   await рядок('Обхвати'); { const в = [168, 38, 92, 72, 98]; for (let i = 0; i < 5; i++) await стор.locator('#аркуш input').nth(i).fill(String(в[i])); await стор.click('#аркуш-готово'); await пауза(500); }
-  await стор.click('[data-ux=pair-profile-done]'); await пауза(1500);
+  await стор.click('[data-ux=pair-profile-done]'); /* «Зберегти й продовжити» дочитує кольори з портрета й лише тоді веде на головний: ждемо його, інакше він пізніше витягне зі сторінки оцінки */ await стор.waitForFunction(() => /Зібрати образ/.test(document.querySelector('#mirror-work').innerText), null, {timeout: 60000}); await пауза(800);
   /* «Оцінити вбрання» */
   await стор.locator('[data-ux=assess]:visible').first().click(); await пауза(1200); await зн('01_оцінити_порожньо');
   const до = await стор.evaluate(() => ({кнопкаВимкнена: document.getElementById('оц-оцінити').disabled}));

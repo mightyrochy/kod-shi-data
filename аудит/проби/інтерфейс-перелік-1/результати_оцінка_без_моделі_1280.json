@@ -4,6 +4,10 @@
   "warning: model · retry http_503 · stage=інше · attempt=1 · no_limit_headers · body={\"error\":{\"type\":\"стенд\",\"message\":\"моделі нема\"}}",
   "error: Failed to load resource: the server responded with a status of 503 (Service Unavailable)",
   "warning: model · retry http_503 · stage=інше · attempt=2 · no_limit_headers · body={\"error\":{\"type\":\"стенд\",\"message\":\"моделі нема\"}}",
+  "error: Failed to load resource: the server responded with a status of 503 (Service Unavailable)",
+  "warning: model · retry http_503 · stage=мова · ХІД_РОЗМОВИ · attempt=1 · no_limit_headers · body={\"error\":{\"type\":\"стенд\",\"message\":\"моделі нема\"}}",
+  "error: Failed to load resource: the server responded with a status of 503 (Service Unavailable)",
+  "warning: model · retry http_503 · stage=мова · ХІД_РОЗМОВИ · attempt=2 · no_limit_headers · body={\"error\":{\"type\":\"стенд\",\"message\":\"моделі нема\"}}",
   "error: Failed to load resource: the server responded with a status of 503 (Service Unavailable)"
  ],
  "рез": {
@@ -17,32 +21,29 @@
    "текстДо": "Можливості Оцінити вбрання До люстерка Твоє фото + Речі на фото Після оцінки тут з’являться розпізнані речі. Що оцінити? Сказати Нагода й погода Оцінити"
   },
   "події": [
-   "5 с: воркер · колір · н=4 · почато",
-   "5 с: воркер · колір · н=4 · python 0.0 с",
-   "7 с: воркер · колір · н=5 · почато",
-   "7 с: воркер · колір · н=5 · python 0.0 с",
-   "30 с: Failed to load resource: the server responded with a status of 503 (Service Unavailable)"
+   "1 с: воркер · мова · н=17 · почато",
+   "1 с: воркер · мова · н=17 · python 0.0 с",
+   "1 с: Failed to load resource: the server responded with a status of 503 (Service Unavailable)",
+   "1 с: model · retry http_503 · stage=мова · ХІД_РОЗМОВИ · attempt=1 · no_limit_headers · body={\"error\":{\"type\":\"стенд\",\"messag",
+   "13 с: Failed to load resource: the server responded with a status of 503 (Service Unavailable)",
+   "13 с: model · retry http_503 · stage=мова · ХІД_РОЗМОВИ · attempt=2 · no_limit_headers · body={\"error\":{\"type\":\"стенд\",\"messag",
+   "21 с: Failed to load resource: the server responded with a status of 503 (Service Unavailable)"
   ],
-  "подійКаталогу": 74,
+  "подійКаталогу": 106,
   "хід": [
    {
     "с": 10,
-    "т": "Зібрати образ Оцінити вбрання Мої образи Під мою річ Купити чи ні? Знайти річ Мої речі Зібрати вручну Можливості · У планах"
+    "т": "Можливості Оцінити вбрання До люстерка Твоє фото Речі на фото Після оцінки тут з’являться розпізнані речі. Що оцінити? Сказати Нагода й погода Оцінити Читаю твоє питання…"
    }
   ],
   "секунд": 30,
-  "кінцевийТекст": "Зібрати образ Оцінити вбрання Мої образи Під мою річ Купити чи ні? Знайти річ Мої речі Зібрати вручну Можливості · У планах",
+  "кінцевийТекст": "Можливості Оцінити вбрання До люстерка Твоє фото Речі на фото Після оцінки тут з’являться розпізнані речі. Що оцінити? Сказати Нагода й погода Оцінити Читаю твоє питання…",
   "кнопки": [
-   "pair-occasion|Зібрати образ",
-   "assess|Оцінити вбрання",
-   "library|Мої образи",
-   "anchor|Під мою річ",
-   "buy|Купити чи ні?",
-   "catalog|Знайти річ",
-   "closet|Мої речі",
-   "compose|Зібрати вручну",
    "features|Можливості",
-   "pair-plans|У планах"
+   "face|До люстерка",
+   "фото-дія-17|",
+   "mirror-review-mic|Сказати",
+   "оц-оцінити|Оцінити"
   ],
   "здоровя": {
    "прокруткаВбік": false,
