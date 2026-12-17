@@ -147,8 +147,9 @@ class ВирокДня:
     за_смугами: dict = field(default_factory=dict)
 
     @property
-    def виконує_вид(self):
-        return any(в["виконує"] for в in self.за_смугами.values())
+    def закриває_в(self):
+        """Смуги, у яких річ закриває свій вид: одне джерело для пулу, складу, ремонту й картки (#6372)."""
+        return tuple(с for с, в in self.за_смугами.items() if в["виконує"])
 
     @property
     def осі(self):

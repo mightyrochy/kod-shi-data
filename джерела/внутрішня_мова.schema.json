@@ -10592,6 +10592,14 @@
           "description": "the type of this outer layer is unknown, so whether it is warm enough for the day's weather band is unknown (values: weather_band — the day's weather band code)"
          },
          {
+          "const": "day_kind_unavailable",
+          "description": "the catalogue has no item of a kind the day requires that works in some of the weather bands the date allows (values: case — which kind and whether only the strictest bands are unmet)"
+         },
+         {
+          "const": "weather_from_date",
+          "description": "she did not name the weather, so the outfit is built for the season's possible weather"
+         },
+         {
           "const": "not_protected_from_wet",
           "description": "by its record this item is not protected from water, and the day brings a wet or salted road (values: weather_band — the day's weather band code; precipitation — the day's precipitation code; salt — the road is salted)"
          },
