@@ -24,23 +24,34 @@ def _шкала(в):
 def main(тека, вихід):
     тека = Path(тека).resolve()
     рядки, лік = [], {"записів": 0, "без опису": 0, "без коду": 0}
+    відповіді = {}
+    for файл in (тека / "код").glob("код_*.json"):
+        сире = json.loads(файл.read_text(encoding="utf-8"))
+        if isinstance(сире, dict) and all(isinstance(в, dict) for в in сире.values()) and "code" not in сире:
+            відповіді.update({ід: json.dumps(в, ensure_ascii=False) for ід, в in сире.items()})  # пачка {ід: відповідь}
+        else:
+            відповіді[файл.stem[4:]] = json.dumps(сире, ensure_ascii=False)  # одна річ, файл код_<номер>.json
     for файл in sorted(тека.glob("опис_*.json")):
         for відповідь in json.loads(файл.read_text(encoding="utf-8")):
             ід, опис = відповідь.get("id"), відповідь.get("description")
             if ід not in записи() or not isinstance(опис, str) or not опис.strip():
                 лік["без опису"] += 1
                 continue
-            код = тека / "код" / f"код_{ід.split('@')[0]}.json"
-            if not код.exists():
+            код = відповіді.get(ід) or відповіді.get(ід.split("@")[0])
+            if код is None:
                 лік["без коду"] += 1
                 continue
-            новий = запис.з_опису(опис, код.read_text(encoding="utf-8"), записи()[ід].get("місце"), картка=True)
+            новий = запис.з_опису(опис, код, записи()[ід].get("місце"), картка=True)
             ошатність = _шкала(відповідь.get("dressiness"))
             if ошатність:
                 значення, збій = запис.поле_запису("dressiness", ошатність, новий["місце"], повний=True)
                 if not збій:
                     новий["код"]["dressiness"] = значення
-            новий["кадри"] = [к.get("shows") for к in відповідь.get("photos") or [] if isinstance(к, dict)]
+            підстава = відповідь.get("dressiness_basis")
+            if isinstance(підстава, str) and підстава.strip():
+                новий["код"]["dressiness_basis"] = підстава
+            новий["кадри"] = [{"річ": к.get("item"), "колір": к.get("colour")} if "item" in к else к.get("shows")
+                              for к in відповідь.get("photos") or [] if isinstance(к, dict)]
             новий["опис_з"] = "фото"
             рядки.append(json.dumps([ід, новий], ensure_ascii=False, separators=(",", ":")))
             лік["записів"] += 1
