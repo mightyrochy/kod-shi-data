@@ -84,4 +84,4 @@ class Дорога(unittest.TestCase):
         self.assertFalse(день.є_вулиця)
         self.assertIs(день.сіль, False)
         self.assertIsNone(день.непогода)
-        self.assertEqual((день.погода, день.опади, день.пора), (НЕВІДОМО, НЕВІДОМО, frozenset()))
+        self.assertEqual((день.погода, день.опади), (НЕВІДОМО, НЕВІДОМО))

@@ -183,10 +183,6 @@ def _повнота(склад, пул, поле, образ=None):
             raise Хибне(поле, f"missing required kind {вид}", для_повтору=для_повтору, бракує=вид)
         if причина == "wish":
             raise Хибне(поле, f"required kind {вид} is not the one she asked for in her_wishes")
-        if пул.за_смугами:
-            нема = пул.виконання.смуги_без_закриття(вид, речі)
-            raise Хибне(поле, f"selected items cannot meet required kind {вид} in every possible weather band, "
-                              f"not met in: {', '.join(нема)}")
         raise Хибне(поле, f"required kind {вид} is not suitable for weather {пул.смуга_погоди}")
     _основа_складу({СЛОТИ[р.слот] for р in речі}, поле)
 

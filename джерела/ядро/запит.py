@@ -198,21 +198,17 @@ def _день(ситуація):
     from .ситуація import етап_події
     from .під_день import надворі, нагоди_етапів
 
-    факти = {**ситуація.сказала, **ситуація.виведено}
+    # Погода дня — одна: її слово, а без нього — звичайна для місяця (`Ситуація.смуга_погоди_дня`), джерело «дата»; стилістка
+    # читає її як названу. Дороги надворі нема — погоди дня нема, і норма місяця її не додає.
+    погода = ситуація.смуга_погоди_дня if надворі(ситуація) else ситуація.сказала["смуга_погоди"]
+    факти = {**ситуація.сказала, **ситуація.виведено, "смуга_погоди": погода}
     день = {дріт: _поле(факти[поле], _назви_ошатності if поле in ("ошатність", "смуга_ошатності") else None)
             for поле, дріт in _ПОЛЯ_ДНЯ.items()}
     # Смуга погоди — ще й її межа в градусах: те саме визначення (`сценарій.МЕЖІ_СМУГ`), за яким модель розмови кладе
     # градуси її слів у смугу. Без нього стилістка бачить лише слово «cool» чи «cold», а градуси — лише ті, які жінка
     # назвала (рішення менеджера 10.12 в наряді області «каталог і добір»: температуру дня стилістка бачить сама).
-    смуга = факти["смуга_погоди"].значення
-    from .під_день import _смуги_пори
-
-    пора = _смуги_пори(ситуація) if надворі(ситуація) else ()
-    смуги_дня = придатність.смуги_дня(смуга, пора)
-    if смуга not in МЕЖІ_СМУГ and смуги_дня:
-        день["weather_band"] = {"value": list(смуги_дня), "source": "дата"}
-    if смуги_дня:
-        від, до = МЕЖІ_СМУГ[смуги_дня[0]][0], МЕЖІ_СМУГ[смуги_дня[-1]][1]
+    if погода.значення in МЕЖІ_СМУГ:
+        від, до = МЕЖІ_СМУГ[погода.значення]
         день["weather_band_range"] = (f"below {до} C" if від is None else f"{від} C and above" if до is None
                                       else f"{від} to below {до} C")
     етапи = ситуація.сказала["етапи"]
@@ -1204,47 +1200,21 @@ def _місця_запиту(вид, номери, групи, черга, ск�
 _ФОРМАТИ_РУК = {"складання": "outfit_assembly", "ремонт": "outfit_repair", "вибір": "outfit_choice"}
 
 
-def _умови_виду(пул, видимі):
-    """Групуємо лише видимі адреси з обмеженим покриттям вимоги за смугами пори."""
-    if not пул.за_смугами:
-        return []
-    групи = {}
-    потрібні = set(пул.обовʼязкові)
-    for н in видимі:
-        річ = пул.записи[н]
-        if СЛОТИ.get(річ.слот) not in потрібні:
-            continue
-        умови = пул.за_смугами.get(річ.ід) or {}
-        діють = пул.закриття.get(річ.ід, ())
-        if len(діють) != len(умови):
-            групи.setdefault(діють, []).append(н)
-    return [{"items": ряд, "weather_bands": list(смуги)} for смуги, ряд in групи.items()]
-
-
 def _потреби_запиту(пул):
-    """Що день чи вона просила, а речі, що це закриває, у пулі нема. Потреба дня за кількома можливими смугами —
-    один рядок на вид, із смугами, у яких вид нічим закрити (#6372)."""
-    за_видом, вихід = {}, []
+    """Що день чи вона просила, а речі, що це закриває, у пулі нема."""
+    вихід = []
     for п in пул.потрібні:
-        if "her_wish" in п:
-            if "name" in п:
-                вихід.append({**_прохання(п), "why": "the exact named item could not be included; another item "
-                                                      "cannot fulfill it"})
-            else:
-                вихід.append({**_прохання(п), "why": "she asked for it, and no pool item of this kind matches it "
-                                                      "for this day"})
-        elif п["kind"] in за_видом:
-            за_видом[п["kind"]].setdefault("weather_bands", []).append(п["смуга"])
-        else:
+        if "her_wish" not in п:
             тепло = п["kind"] == "outerwear" and пул.виконання.бракує_тепла_верхнього
-            рядок = {"kind": п["kind"],
-                     "why": "the available shell does not establish warmth for this day" if тепло
-                     else "the day needs this kind and no pool item meets it in these weather bands" if "смуга" in п
-                     else "the day needs this kind and the pool has no suitable item"}
-            if "смуга" in п:
-                рядок["weather_bands"] = [п["смуга"]]
-            за_видом[п["kind"]] = рядок
-            вихід.append(рядок)
+            вихід.append({"kind": п["kind"],
+                          "why": "the available shell does not establish warmth for this day" if тепло
+                          else "the day needs this kind and the pool has no suitable item"})
+        elif "name" in п:
+            вихід.append({**_прохання(п), "why": "the exact named item could not be included; another item "
+                                                  "cannot fulfill it"})
+        else:
+            вихід.append({**_прохання(п), "why": "she asked for it, and no pool item of this kind matches it "
+                                                  "for this day"})
     return вихід
 
 
@@ -1561,19 +1531,6 @@ def запит(вид, пул, ситуація, профіль, *, образи
             if повний_пул and пул.бажані:
                 адреси = {пул.записи[н].ід: н for н in видимі}
                 результат["her_wishes"] = [_прохання(п, адреси.get(п.get("item_id"))) for п in пул.бажані]
-        if повний_пул:
-            if умови := _умови_виду(пул, видимі):
-                результат["kind_coverage"] = умови
-                правила_запиту = [*правила_запиту,
-                    "In kind_coverage, each listed item can meet its required kind only in the indicated "
-                    "weather bands. An empty list means it cannot meet that requirement on its own. "
-                    "Weather bands from the date are alternative conditions for the same day, and the code checks "
-                    "each required kind in every one of them. Every outfit has each required kind: take the item "
-                    "that meets it in all the bands when the pool has one; when it has none, take the item that meets "
-                    "it in the most bands, and the card says in words which bands stay open. Items of a required "
-                    "kind that are not listed here work in every band."]
-            else:
-                тіло.pop("kind_coverage", None)
         if вид == "складання":
             пари = підказки_складання(видимі)
             if пари:
