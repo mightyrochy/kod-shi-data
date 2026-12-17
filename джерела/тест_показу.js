@@ -118,7 +118,7 @@ const чекатиНа = async (умова, опис, ліміт = 8000, кро�
   const початок = Date.now();
   while (!умова()) {
     if (Date.now() - початок >= ліміт) {
-      console.log("  (не дочекались за " + ліміт + " мс: " + опис + ")");
+      тест("Не дочекались за " + ліміт + " мс", false, опис);
       return false;
     }
     await пауза(крок);
@@ -1144,7 +1144,6 @@ async function звіритиЩабельПлиток(){
     w.eval(`window.__викликиЯдра = []; window.__моделі = 0; window.__поза = [];
       ПРОФІЛЬ_СТВОРЕНО = true; режим('сценарій');
       МІСТ_П.токен = 'tok-a1';
-      чогоБракує = () => [];
       немаВизначальнихП = () => true;
       транспортМостуП = async (ім, вхід) => {
         const д = JSON.parse(вхід), запис = {дія: д.дія, вхід: д.вхід, т0: Date.now()};
@@ -1169,10 +1168,18 @@ async function звіритиЩабельПлиток(){
       .find(р => р.поле === 'ошатність') || null)`));
     const бульбашок = () => w.eval("ЧАТ_П.length");
 
+    w.document.getElementById("зб-зібрати").click();
+    const підказка = () => w.document.getElementById("зб-статус").textContent;
+    await чекатиНа(() => підказка().includes("нагоду"), "порожній профіль і нагода без підказки після запуску");
+    const порожняНагода = підказка();
     w.__відповіді.push(обмін.сцени.theatre.відповідь);
     торкнутись('сц-нагода', 'театр');
     торкнутись('сц-пора', 'вечір');
     await w.eval("ЧЕРГА_РОЗМОВИ_ЯДРА_П");
+    тест("після вибору події попередня підказка просить лише решту даних",
+         порожняНагода.includes("нагоду") && !підказка().includes("нагоду") && підказка().includes("кольори"),
+         [порожняНагода, підказка()]);
+    w.eval("чогоБракує = () => []");
     const розмова = w.__викликиЯдра.find(в => в.дія === 'розмова');
     тест("два дотики — дві правки й один виклик розмови без її репліки, без інструментів, одна відповідь моделі",
          дії() === "правка,правка,розмова,відповідь" && w.__моделі === 1 && розмова.вхід.лише_щабель === true
@@ -1241,6 +1248,20 @@ async function звіритиЩабельПлиток(){
     тест("прибрала код на картці — та сама подія дістає щабель одним викликом",
          дії() === "правка,розмова,відповідь" && w.__моделі === моделейДо + 1 && щабель().джерело === "вивела"
          && JSON.stringify(щабель().значення) === "[5,6]", {дії: дії(), щабель: щабель()});
+    торкнутись('сц-дрес', 'smart_casual');
+    торкнутись('сц-пора', 'вечір');
+    торкнутись('сц-опади', 'сніг');
+    торкнутись('сц-мета-важливо', 'вище');
+    await w.eval("ЧЕРГА_РОЗМОВИ_ЯДРА_П");
+    const умови = w.eval("рядкиЯдраСловамиП(картаСценаріюЯдраП())");
+    тест("вибрані пора й опади видно в підсумку нагоди",
+         умови.some(р => р.поле === "частина_дня" && р.значення === "ввечері")
+         && умови.some(р => р.поле === "опади" && р.значення === "Сніг")
+         && умови.some(р => р.поле === "мета_важливо" && р.значення === "Довша лінія"), умови);
+    const доЗняття = w.eval("полеВипадкуП('сц-дрес')");
+    await w.eval("правкаЯдромП('ошатність', null)");
+    тест("прибирання ошатності з картки очищає дрес-код у формі",
+         доЗняття === "smart_casual" && !рядок() && !w.eval("полеВипадкуП('сц-дрес')"), рядок());
     тест("без винятків", помилки.length === 0, помилки);
   } finally { дом.window.close(); if (ядро) ядро.закрити(); }
 }
@@ -1333,9 +1354,9 @@ async function звіритиКодРечіДоФотоП(){
     тест("#5873: непідтверджені місця (низ, взуття) попри owner='mine' лишаються чия='невідомо'",
          заСлотом("верх")?.чия === "моя" && заСлотом("низ")?.чия === "невідомо" && заСлотом("взуття")?.чия === "невідомо",
          (кілька.речі_з_фото || []).map(р => ({ід: р.ід, слот: р.слот, чия: р.чия})));
-    const опис = 'The pale yellow shirt has long sleeves with button cuffs.';
+    const опис = 'The pale yellow shirt has long sleeves with button cuffs at the wrists.';
     відповідьФото = JSON.stringify({items: [{photo: "ф2", name: "Yellow shirt", slot: "top", kind: "shirt",
-      description: опис, owner: "mine"}]});
+      description: опис, body_evidence: ["cuff"], owner: "mine"}]});
     const запитиФактів = [];
     /* Друга відповідь — дочитування полів, які читають правила, а перша їх не дала (`запис.поля_без_входу`). */
     w.__фактиФото = п => { запитиФактів.push(п);
@@ -1368,7 +1389,7 @@ async function звіритиКодРечіДоФотоП(){
     const ключ = "дзеркало:речі:1:" + w.MirrorRoom.activeProfile();
     const своєФото = "data:image/jpeg;base64,AAAA";
     await w.писатиКв(ключ, {version: 1, closet: [{id: "own-1", name: "Моя блуза", image: своєФото,
-      slot: "top", hue: "лимонний"}], outfit: {sets: [[], []]}, saved: [], compare: {}});
+      slot: "top", hue: "лимонний"}, {id: "own-2", name: "Сорочка", image: своєФото, slot: "top"}], outfit: {sets: [[], []]}, saved: [], compare: {}});
     w.Image = class { naturalWidth = 400; naturalHeight = 600; async decode(){} };
     const дія = ім => d.querySelector('[data-ux="' + ім + '"]');
     w.MirrorRoom.route("бібліотека");
@@ -1376,7 +1397,7 @@ async function звіритиКодРечіДоФотоП(){
     await чекатиНа(() => дія("rack-item"), "показати її збережену річ");
     дія("rack-item").click();
     await чекатиНа(() => дія("rack-describe"), "окрема згода на опис фото");
-    відповідьФото = JSON.stringify({items: [{photo: "ф1", name: "Shirt", kind: "shirt", slot: "top", description: опис}]});
+    відповідьФото = JSON.stringify({items: [{photo: "ф1", name: "Shirt", kind: "shirt", slot: "top", description: опис, body_evidence: ["cuff"]}]});
     const до = промптиФото.length;
     for (let крок = 1; крок <= 2; крок++){
       const кнопка = дія("rack-describe");
@@ -1388,6 +1409,31 @@ async function звіритиКодРечіДоФотоП(){
          промптиФото.length === до + 1 && промптиФото[до].caption === своя.name && запитиФактів.length === 6
          && своя.мітки_речі?.description === опис && своя.мітки_речі.code.sleeve_length === "wrist"
          && своя.image === своєФото && своя.hue === "лимонний" && своя.id === "own-1", своя);
+    const flatDescription = "The pale yellow shirt has long sleeves with button cuffs.";
+    w.MirrorRoom.route("бібліотека");
+    дія("closet").click();
+    const hanger = () => d.querySelector('[data-ux="rack-item"][data-value="own-2"]');
+    await чекатиНа(hanger, "show hanger photo");
+    hanger().click();
+    await чекатиНа(() => дія("rack-describe")?.dataset.value === "own-2", "describe the shirt");
+    відповідьФото = JSON.stringify({items: [{photo: "ф1", name: "Shirt", kind: "shirt", slot: "top",
+      description: flatDescription, body_evidence: []}]});
+    const extract = w.__фактиФото;
+    w.__фактиФото = () => { throw Error("temporary failure"); };
+    const describe = async () => {
+      const button = дія("rack-describe");
+      button.click();
+      await чекатиНа(() => дія("rack-describe") && дія("rack-describe") !== button, "save wardrobe record");
+      return (await w.читатиКв(ключ)).closet[1].мітки_речі;
+    };
+    const flat = await describe();
+    w.__фактиФото = extract;
+    const refreshed = await describe();
+    тест("Після збою обробки опису гардероб пам’ятає відсутність орієнтирів і не вгадує зап’ясток",
+         !flat.code && flat.description === flatDescription && flat.raw.body_evidence?.length === 0 &&
+         refreshed.description === flatDescription && refreshed.code?.sleeve_length === "unknown" &&
+         refreshed.raw.code.sleeve_length === "wrist" && refreshed.code.print === "none" &&
+         refreshed.raw.body_evidence.length === 0 && промптиФото.length === до + 2, {flat, refreshed});
     тест("без винятків", помилки.length === 0, помилки);
   } finally { міст.закрити(); дом.window.close(); }
 }
@@ -1662,6 +1708,14 @@ async function звіритиПрофільБезПортрета(){
     const вибори = [...$("кол-колорит").querySelectorAll("select")];
     let ядро = null;
     if (вибори.length === 8) {
+      w.eval("містП = async () => { throw new Error('offline'); }");
+      for (const вибір of вибори.slice(0, 2)){
+        обрати(вибір, вибір.options[2].value);
+        await w.eval("ЧЕРГА_КОЛОРИТУ_П");
+        await відпустити();
+      }
+      тест("повторний збій кольорів не залишає непідтвердженого вибору в списках",
+           вибори.every(в => !в.value) && !!$("кол-стан").textContent, вибори.map(в => в.value));
       мостКольорів(w);
       const обратиГлибину = (поле, код) => обрати(вибори.find(в => в.dataset.поле === поле), код);
       обратиГлибину("skin_depth", "mid_light");
@@ -3784,17 +3838,42 @@ async function тестМоїхОбразівП(){
       return "data:image/jpeg;base64," + "A".repeat(50000); };
     const р2 = await w.eval("блобВБазу(new Blob(['x'], {type:'image/jpeg'}))");
     тест("легке фото — одна ітерація, якість 0.85", JSON.stringify(якості) === "[0.85]" && р2.якість === 0.85, якості);
-    /* канвас недоступний → фолбек `_блобВБазуЯкЄ`. Сам FileReader у jsdom
-       примхливий до Blob, тому перевіряємо не байти, а те, що фолбек
-       ВИКЛИКАЄТЬСЯ і зменшення не ковтає помилку мовчки. */
-    w.createImageBitmap = async () => { throw new Error("нема"); };
-    let фолбек = 0;
-    w.eval("window._старий = _блобВБазуЯкЄ;");
-    w._блобВБазуЯкЄ_перехоплення = () => { фолбек++; return Promise.resolve({тип:"image/jpeg", дані:"ЯКЄ"}); };
-    w.eval("_блобВБазуЯкЄ = (б)=>window._блобВБазуЯкЄ_перехоплення(б);");
-    const р3 = await w.eval("блобВБазу(new window.Blob([new Uint8Array([1,2,3])], {type:'image/jpeg'}))");
-    тест("без createImageBitmap — фото йде як є через фолбек (не тиша)",
-         фолбек === 1 && р3.дані === "ЯКЄ" && !р3.ширина, [фолбек, р3]);
+    // Помилка декодування не є дозволом відправити початкові байти.
+    w.createImageBitmap = async () => { throw new Error("image decode failed"); };
+    w.Image = class { async decode(){ throw new Error("image decode failed"); } };
+    w.URL.createObjectURL = () => "blob:test";
+    w.URL.revokeObjectURL = () => {};
+    w.eval("window.пошкоджене = new File(['oops'], 'test.jpg', {type:'image/jpeg'})");
+    await w.eval("показатиОцінку(); додатиФотоОцінкиП([пошкоджене])");
+    тест("Зіпсоване фото не відкриває оцінку", w.eval("!ОЦ.фото.length") && d.getElementById("оц-оцінити").disabled);
+    await w.eval("вкластиФотоРечіП([пошкоджене])");
+    тест("Зіпсоване фото не потрапляє в чат", w.eval("!ФОТО_ВКЛАДЕНІ_П.length"));
+    w.Image = class { async decode(){ this.naturalWidth = 30; this.naturalHeight = 40; } };
+    const р3 = await w.eval("блобВБазу(new Blob(['x'], {type:'image/jpeg'}))");
+    тест("Коли браузер читає фото тільки через Image, в чат іде перевірене зображення", р3.ширина===30 && р3.висота===40, р3.тип);
+    await w.eval("додатиФотоОцінкиП(Array.from({length:7}, () => new File(['jpeg'], 'test.jpg', {type:'image/jpeg'})))");
+    const кадри = () => d.querySelectorAll('#оц-фото img').length;
+    тест("Сьомий кадр не додається, під знімками видно межу", кадри() === 6
+         && /6/.test(d.querySelector('#оц-фото [role=status]')?.textContent), кадри());
+    w.eval("ОЦ.питання = 'Який крій?'; ОЦ.перелік = {так:true}; ОЦ.результат = {}");
+    d.querySelector('#оц-фото button').click();
+    тест("Видалення одного фото скидає стару пораду та перелік, лишає питання і решту фото",
+         кадри() === 5 && !!d.querySelector('#оц-фото .оц-плюс') && !d.querySelector('#оц-фото [role=status]')
+         && w.eval("!ОЦ.перелік && !ОЦ.результат && ОЦ.питання === 'Який крій?'"), кадри());
+    for (let i = 0; i < 5; i++) d.querySelector('#оц-фото button').click();
+    тест("Без знімків оцінка знову вимкнена", кадри() === 0 && d.getElementById("оц-оцінити").disabled, кадри());
+    /* Два окремі вибори файлів, перший ще читається. Ширини розрізняють кадри й порядок. */
+    w.createImageBitmap = async файл => ({width: файл.name === 'а.jpg' ? 31 : 52, height: 70});
+    const вибратиДва = () => w.eval(`Promise.all(['а.jpg','б.jpg'].map(назва =>
+      додатиФотоОцінкиП([new File(['jpeg'], назва, {type:'image/jpeg'})])))`);
+    await вибратиДва();
+    const вкладення = () => w.eval("ОЦ.фото.map(ф => ф.ід + '/' + ф.ширина).join(',')");
+    тест("Два послідовні вибори до завершення читання зберігають обидва кадри в порядку вибору",
+         кадри() === 2 && вкладення() === 'ф1/31,ф2/52', вкладення());
+    const старі = вибратиДва();
+    w.eval("ОЦ = новаОцінкаП(); показатиОцінку()");
+    await старі;
+    тест("Після зміни оцінки попередні фото не переходять у нову", !вкладення() && кадри() === 0, вкладення());
   }
 
   розділ("2ґ. РОЗМІР ЗАПИТУ КОД ЗНАЄ ДО ВІДПРАВКИ (413 прогону власника 25.09, наряд Л-2)");
@@ -8467,8 +8546,8 @@ async function тестМоїхОбразівП(){
          w.eval("НЕ_ЦЯ_П.has('ж-1@g.com', П.картки[0].рука)") && р1.classList.contains("замінити")
          && картка().querySelectorAll(".відп-заміни").length === 0,
          [кнопки()[0].textContent, р1.className]);
-    await чекатиНа(() => w.eval("!ЗАМІНИ_П.has(П.картки[0]) && П.картки[0].етапи.заміни?.at(-1)?.чому === 'заміни_нема'"),
-                   "ядро не віддало причину відсутності заміни");
+    await чекатиНа(() => w.eval("!ЗАМІНИ_П.has(П.картки[0]) && П.картки[0].етапи.заміни?.at(-1)?.помилка === 'replacement_unknown_source_or_slot'"),
+                   "відсутній запис про невідоме джерело заміни");
     тест("невідомий вхід не підмінюється поточним сценарієм: речі лишилися, причина в етапі",
          w.eval("П.картки[0].речі[0].id") === "ж-1@g.com"
          && w.eval("П.картки[0].етапи.заміни[0].помилка") === "replacement_unknown_source_or_slot"

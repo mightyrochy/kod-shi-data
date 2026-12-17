@@ -506,6 +506,19 @@ def з_фото(р):
     барва = прочитати(вимір)
     річ, виміряно = _читати_кадр(р, барва)
     підпис = {}
+    saved = р.get("мітки_речі")
+    raw = saved.get("raw") if isinstance(saved, dict) else None
+    if isinstance(raw, dict) and "body_evidence" in raw:
+        from .item_record import BODY_REFERENCES, body_evidence
+
+        visible = body_evidence(raw["body_evidence"])
+        labels = {"length": "hem_position", "sleeve_length": "sleeve_endpoint",
+                  "fit": "fit", "rise": "waistband_height"}
+        missing = [label for field, label in labels.items()
+                   if діє(field, річ.слот) and BODY_REFERENCES[field] not in visible
+                   and field not in річ.код]
+        if missing:
+            підпис["unverified_in_photos"] = missing
     if р.get("назва"):
         підпис["name"] = р["назва"]
     if not інша:

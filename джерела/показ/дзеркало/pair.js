@@ -102,7 +102,7 @@ window.createMirrorPair = function(R) {
   function stage(name){
     if(!stages.has(name)||!R.available())return;
     pendingPage=name;R.route('сценарій',false);if(режимЕкрана()!=='сценарій'){pendingPage=null;return;}page=name;pendingPage=null;R.closeDrawer();
-    render('сценарій','');node('mirror-work').scrollTop=0;
+    render('сценарій','');наПочатокЕкранаП();
   }
   function openEdit(key){
     if(!fields.some(([k])=>k===key))return;
@@ -303,7 +303,7 @@ window.createMirrorPair = function(R) {
       node('mirror-heading').hidden=false;
       if(mode==='бібліотека'&&testingShelf&&!extra){
         R.heading('Сліпий перегляд',action('library','Мої образи'));host.hidden=false;
-        place(host,(БІБЛІОТЕКА_П.плитки.length?'':'<p>Ще немає образів для перегляду.</p>')+action('pair-occasion','Зібрати для нагоди')+' '+action('pair-future','Кабінет тестувальниці · у планах','tester'));
+        place(host,action('pair-occasion','Зібрати для нагоди')+' '+action('pair-future','Кабінет тестувальниці · у планах','tester'));
       }
       if(mode==='профіль'&&!extra){
         host.hidden=false;

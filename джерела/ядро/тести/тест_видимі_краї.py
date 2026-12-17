@@ -82,6 +82,37 @@ class ВидиміКраї(TestCase):
                 знахідки = [(з.код, н) for з in self._заяви(вирок) for н in з.речі]
                 self.assertCountEqual(знахідки, [(ВИРІЗ, н) for н in адреси])
 
+    def test_жакет_комплекту_може_закривати_виріз_сукні(self):
+        сукня = {"kind": "dress", "neckline": КВАДРАТ}
+        жакет = {"kind": "jacket", "neckline": "none"}
+        окремо = (_одяг("dress", "сукня", **сукня), _одяг("jacket", "верхній_шар", **жакет))
+        комплект = _одяг("set", "комплект", parts=[dict(сукня, slot="сукня"), dict(жакет, slot="верхній_шар")])
+        for склад in (окремо, (комплект,)):
+            with self.subTest(склад=склад):
+                вирок, *_ = self._склад(_день("bust"), склад, {"item": str(len(склад)), "visible_under_coat": "yes"})
+                self.assertEqual(self._заяви(вирок), [])
+                self.assertEqual(вирок.чекліст[ПУНКТ], {"стан": "немає_входу", "поле": "visible_under_coat"})
+
+    def test_єдиний_поділ_частини_адресується_комплектові(self):
+        спідниця = {"kind": "skirt", "slot": "низ", "length": "mid_calf"}
+        пояс = {"kind": "belt", "slot": "пояс"}
+        комплект = _одяг("set", "комплект", parts=[спідниця, пояс])
+        вирок, *_ = self._склад(_день("legs"), (комплект,), {"item": "1", "hem_visible": "yes"})
+        self.assertEqual([(з.код, з.речі) for з in self._заяви(вирок)], [(ПОДІЛ, ("1",))])
+
+    def test_розстебнутий_невидимий_шар_не_дає_вертикальних_країв(self):
+        верх = _одяг("top", "верх", kind="blouse")
+        низ = _одяг("bottom", "низ", kind="trousers")
+        жакет = _одяг("jacket", "верхній_шар", kind="jacket")
+        пальто = _одяг("coat", "верхній_шар", kind="coat")
+        день = ситуація.правка(Ситуація(1), "мета_важливо", ["taller"], "2026-12-12")
+        for видно, адреси in (("yes", [("3",)]), ("no", [])):
+            with self.subTest(видно=видно):
+                вирок, *_ = self._склад(день, (верх, низ, жакет, пальто),
+                                        {"item": "3", "unbuttoned": "yes", "visible_under_coat": видно},
+                                        {"item": "4", "unbuttoned": "no"})
+                self.assertEqual([з.речі for з in вирок.заяви if з.код == "outfit_open_layer_vertical_edges"], адреси)
+
     def test_чекліст_відрізняє_брак_входу_від_відсутньої_зони(self):
         міді = _одяг("midi", "сукня", kind="dress", length="mid_calf")
         невідома = _одяг("unknown", "сукня", kind="dress")
