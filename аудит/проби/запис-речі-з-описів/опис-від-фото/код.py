@@ -3,8 +3,8 @@
 про тканину, підкладку й утеплення можуть лише уточнити (п.6). Моделі скрипт не кличе.
 
 З `джерела/`: python3 ../аудит/проби/запис-речі-з-описів/опис-від-фото/код.py <фід.xml> <тека>
-Читає <тека>/пачка_<N>.json і <тека>/опис_<N>.json першого кроку, пише <тека>/код/запит_<ід>.txt; відповідь моделі —
-<тека>/код/код_<ід>.json."""
+Читає <тека>/опис_<N>.json першого кроку, пише <тека>/код/запит_<N>.txt — до 8 речей одного місця, словник раз на
+пачку; відповідь моделі — <тека>/код/код_<N>.json {ід: відповідь}."""
 import json
 import os
 import sys
@@ -27,33 +27,43 @@ def слова_крамниці(оффер):
                               ("description", оффер.get("опис")), ("parameters", параметри)) if в}
 
 
-def тепло_фото(тепло):
-    """Тепло з фото — те, що бачила модель; змінити його можуть лише слова крамниці про тканину, підкладку й утеплення."""
-    if not isinstance(тепло, dict):
-        return ""
-    return ("\nWarmth seen in the photos: " + json.dumps(тепло) + ". Keep it as warmth unless the shop evidence about "
-            "fabric, lining or insulation contradicts it or adds to it.")
+_ПАЧКА = 8  # описів одного місця в одному запиті: словник таблиці спільний, тож він іде раз на пачку, а не на річ
+
+
+def _запит(місце, речі, вихід):
+    """Запит коду для кількох речей одного місця: правила й словник `підказка_фактів` один раз, далі речі з описом,
+    словами крамниці й теплом з фото. Тепло з фото уточнюють лише слова крамниці про тканину, підкладку й утеплення."""
+    загальне = запис.підказка_фактів("", місце, картка=True)
+    загальне = загальне[:загальне.rindex("\nDescription: ")]
+    return (загальне + "\nWarmth: each item has the warmth seen in its photos. Keep it as warmth unless the item's shop "
+            "evidence about fabric, lining or insulation contradicts it or adds to it.\nItems: "
+            + json.dumps(речі, ensure_ascii=False)
+            + "\n\nAnswer every item separately, from its own description and shop evidence only. Write one JSON "
+            "object {<id>: <answer in the form above>} with the Write tool to " + str(вихід) + '. Reply only "done".')
 
 
 def main(фід, тека):
     тека = Path(тека).resolve()
     (тека / "код").mkdir(exist_ok=True)
     оффери = {о["id"]: о for о in фід_розбір.читати_yml(фід)[0]}
-    н = 0
+    за_місцем = {}
     for файл in sorted(тека.glob("опис_*.json")):
         for відповідь in json.loads(файл.read_text(encoding="utf-8")):
             ід = відповідь.get("id")
             опис = відповідь.get("description")
             if ід not in записи() or not isinstance(опис, str) or not опис.strip():
                 continue
-            місце = записи()[ід].get("місце")
-            вихід = тека / "код" / f"код_{ід.split('@')[0]}.json"
-            текст = (запис.підказка_фактів(опис, місце, картка=True, слова_крамниці=слова_крамниці(оффери.get(ід, {})))
-                     + тепло_фото(відповідь.get("warmth"))
-                     + f"\n\nWrite only the JSON answer with the Write tool to {вихід}. Reply only \"done\".")
-            (тека / "код" / f"запит_{ід.split('@')[0]}.txt").write_text(текст, encoding="utf-8")
+            за_місцем.setdefault(записи()[ід].get("місце"), []).append(
+                {"id": ід, "description": опис, "shop_evidence": слова_крамниці(оффери.get(ід, {})),
+                 "photo_warmth": відповідь.get("warmth")})
+    н = 0
+    for місце, речі in за_місцем.items():
+        for початок in range(0, len(речі), _ПАЧКА):
+            вихід = тека / "код" / f"код_{н}.json"
+            (тека / "код" / f"запит_{н}.txt").write_text(
+                _запит(місце, речі[початок:початок + _ПАЧКА], вихід), encoding="utf-8")
             н += 1
-    print(н, "запитів")
+    print(н, "запитів,", sum(len(р) for р in за_місцем.values()), "речей")
 
 
 if __name__ == "__main__":
