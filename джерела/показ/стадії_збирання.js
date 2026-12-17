@@ -1,8 +1,21 @@
 /* Види відмови картки, які також читає бібліотека збережених образів. */
 const ВИДИ_ЗБОЮ_РУКИ_П = {hand_off_schema: 'hand_off_schema', hand_no_outfit: 'hand_no_outfit',
   hand_not_accepted: 'hand_not_accepted', hand_step_failed: 'hand_step_failed', card_failed: 'card_failed'};
+/* Бракувало речі виду, без якого образ не складається (`ядро/розбір.py`: «missing required kind shoes»): картка каже
+   який вид, а не просить повторити — те саме складання дасть той самий брак. Слова — `ШАБЛОНИ_ЗБОЮ_П.hand_missing_*`;
+   вид без слів — загальний шаблон, причини не вигадано (#6411). */
+const ШАБЛОНИ_БРАКУ_ВИДУ_П = {shoes: 'hand_missing_shoes', bag: 'hand_missing_bag', outerwear: 'hand_missing_outerwear',
+  headwear: 'hand_missing_headwear', scarf: 'hand_missing_scarf', gloves: 'hand_missing_gloves',
+  tights: 'hand_missing_tights', necklace: 'hand_missing_necklace', jewelry: 'hand_missing_jewelry'};
 function відмоваРукиДляЕкранаП(збій){
   const причина = збій.що || збій.чому || збій.вид;
+  const брак = /missing required kind (\w+)/.exec(String(збій.що || ''));
+  if (брак) return {причина, шаблон: ШАБЛОНИ_БРАКУ_ВИДУ_П[брак[1]] || 'hand_missing_kind', можнаПовторити: false};
+  if (збій.частина && збій.частина !== 'модель' && !ВИДИ_ЗБОЮ_РУКИ_П[збій.вид]){
+    /* збій самого ядра (`частина` — його): причину знає код, а слів для неї нема — картка каже лише, що образ не
+       вийшов, без вигаданої причини й без прохання повторити (#6411) */
+    return {причина, шаблон: 'hand_failed_unknown', можнаПовторити: false};
+  }
   const модель = збій.частина === 'модель' && Object.hasOwn(ВИДИ_ЗБОЮ_МОДЕЛІ_П, збій.вид)
     ? збій.вид : видЗбоюЗПричиниП(причина);
   const шаблонРуки = збій.вид ? ВИДИ_ЗБОЮ_РУКИ_П[збій.вид] || 'hand_step_failed' : 'hand_unfinished';
