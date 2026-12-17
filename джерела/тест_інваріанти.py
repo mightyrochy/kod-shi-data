@@ -1543,9 +1543,9 @@ class Посадка_ОдинКрай(unittest.TestCase):
                 (номер_краю, край), = класи_краю
                 self.assertEqual((край["value"], край["source"]), ("міді", "фото"))
                 self.assertNotIn("length", факти[край["items"][0]])
-                мірка, = (ф for ф in факти.values() if ф.get("field") == "garment_length")
-                self.assertEqual((мірка["items"], мірка["source"], мірка["value"]["довжина_виробу_см"]),
-                                 (край["items"], "крамниця", 104))
+                # сира мірка крамниці від точки на тілі на картку не йде: довжина — лише орієнтир на тілі (прогін 17.12-1,
+                # ж2_йога: «від 70 до 76 см від лінії плеча»; `Е2-текст-жінці`, п.11)
+                self.assertEqual([ф for ф in факти.values() if ф.get("field") == "garment_length"], [])
                 self.assertEqual([ф for ф in факти.values() if ф.get("field") == "silhouette_measurements"], [])
                 self.assertNotIn("girths_cm", промпт)
                 # знахідку, якої модель не сказала й після повтору, картка каже рядком межі (п.4; дошка 17701)
