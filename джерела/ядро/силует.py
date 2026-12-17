@@ -22,9 +22,11 @@ _КРІЙ_СЛОВАМИ = _ДАНІ["крій_словами"]
 _ПОСАДКА = _ПОСАДКА_ВЕЛИЧИНИ | {ЗАДОВГА}
 _СМ_ТІЛА = {"height_cm", "body_min_cm", "body_max_cm", "min_excess_cm", "max_excess_cm"}
 _КЛАСИ = {"крій": "cut", "довжина": "length"}
+_ЇЇ_ВІДПОВІДЬ = ("її_слова", "форма")
 _ПОЛЯ_МЕТИ = {"мета": "goal", "мета_важливо": "priorities", "мета_зони": "zones"}
-ПРАВИЛО_МЕТИ = ("Emphasize or conceal a body area only when asked in silhouette.goal_from_her_words. Without such a "
-                "goal, describe the effect of the clothes neutrally when discussing silhouette.")
+ПРАВИЛО_МЕТИ = ("Emphasize or conceal a body area only when asked in silhouette.goal_from_her_words (her own words, or a "
+                "tile she chose: see its source). Without such a goal, describe the effect of the clothes neutrally when "
+                "discussing silhouette.")
 ПРАВИЛО_МІРОК = ("Use only the supplied height and girths to reason about her proportions. Where the measurements "
                  "needed for a claim are missing, describe only the clothes. A shop image does not establish fit on her.")
 ПРАВИЛО_ТЕКСТУ = "Keep body measurements and body-shape labels out of the text."
@@ -59,11 +61,16 @@ def мірки(профіль):
 
 
 def мета(ситуація):
-    """Подає мету щодо силуету, яку вона озвучила в розмові."""
-    факти = ситуація.сказала
-    return {дріт: {"value": факт.значення, "quote": факт.уривок}
+    """Подає мету щодо силуету, яку вона озвучила: словами чи рукою на плитці — те, що судять добір і суд
+    (`мета_дня`). Уривок — коли мета з її слів; рука на плитці уривка не має (`source`: звідки факт). Мету, яку
+    лише вивела модель (`вивела`), стилістці силуету не подаємо: «лише її слова» (#6231, Посадка, пп. 7–8)."""
+    from .мета_дня import ДЖЕРЕЛО_ДРОТОМ, мета_дня
+
+    факти = мета_дня(ситуація).факти
+    return {дріт: {"value": факт.значення, **({"quote": факт.уривок} if факт.уривок else {}),
+                   "source": ДЖЕРЕЛО_ДРОТОМ[факт.джерело]}
             for поле, дріт in _ПОЛЯ_МЕТИ.items()
-            if (факт := факти[поле]).джерело == "її_слова" and факт.значення not in (None, НЕВІДОМО, НЕ_ПЕВНИЙ)}
+            if (факт := факти.get(поле)) and факт.джерело in _ЇЇ_ВІДПОВІДЬ}
 
 
 def контекст(ситуація, *, класи=False):
