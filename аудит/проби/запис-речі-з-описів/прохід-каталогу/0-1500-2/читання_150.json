@@ -1,0 +1,69 @@
+[
+  {
+    "id": "ж-00125@rito.ua",
+    "photos": [
+      {"photo": "ж-00125_0.jpg", "shows": "yes"},
+      {"photo": "ж-00125_1.jpg", "shows": "yes"},
+      {"photo": "ж-00125_2.jpg", "shows": "yes"}
+    ],
+    "item": "Maxi wrap dress, sleeveless, with a V-neck, a self-fabric tie sash at the waist and a slit in the front of the skirt.",
+    "parts": [
+      {"part": "body", "status": "visible"},
+      {"part": "neckline", "status": "visible"},
+      {"part": "sleeve", "status": "absent"},
+      {"part": "waist", "status": "visible"},
+      {"part": "fastening", "status": "visible"},
+      {"part": "hem", "status": "visible"},
+      {"part": "back", "status": "not_visible"}
+    ],
+    "fields": {
+      "fabric_type": {"between": ["crepe", "jersey_fine"]},
+      "kind": {"value": "dress"},
+      "front_closure": {"value": "wrap"},
+      "thickness": {"value": "thin"},
+      "print": {
+        "motif": {"value": "geometric"},
+        "scale": {"value": "medium"},
+        "contrast": {"value": "high"},
+        "placement": {"value": "all_over"}
+      },
+      "shine": {"between": ["matte", "silky"]},
+      "surface": {"value": "smooth"},
+      "material": {"value": "textile"},
+      "construction": {"between": ["woven", "jersey"]},
+      "details": [
+        {"what": "slit", "where": "skirt"},
+        {"what": "tie", "where": "waist"}
+      ],
+      "length": {"between": ["ankle", "foot"]},
+      "metal_tone": {"absent": true},
+      "neckline": {
+        "shape": {"value": "v"},
+        "depth": {"between": ["collarbone", "bust"]}
+      },
+      "sleeve_length": {"value": "sleeveless"},
+      "sheerness": {"value": "opaque"},
+      "fit": {"between": ["regular", "relaxed"]},
+      "extras": {"absent": true},
+      "fastening": {
+        "means": {"value": "ties"},
+        "where": {"value": "waist"}
+      },
+      "collar": {"value": "none"},
+      "hood": {"absent": true},
+      "silhouette": {"between": ["straight", "a_line"]},
+      "structure": {"value": "soft"}
+    },
+    "colour": {
+      "body": "white",
+      "parts": {"print": "black"}
+    },
+    "notes": [
+      "Shop variant colour is not stated (null); the photos show a white base with a black print, which is the target's name colourway.",
+      "The shop name says viscose; the fibre is not visible in the photos, so the fabric type is given as a between-answer.",
+      "The print is nested rounded rectangles in black on white, repeated over the whole dress, including the tie sash.",
+      "The waist tie is made from the dress fabric and is part of the target, not a separate accessory.",
+      "Front skirt slit runs from the hem up to about mid-thigh."
+    ]
+  }
+]
