@@ -101,12 +101,12 @@ def вибір(образ, пул, рядки, ситуація, профіль,
 def вигадана(образ, сід, ситуація, профіль, модель, стара, слот, слова, спроба, збій):
     """Просить руку 3 або 4 описати одну нову річ у складі, який вона вже запропонувала."""
     тіло = {
-        "task": {
+        "task": запит.мовою_картки({
             "role": "Describe one new item to replace the indicated piece in the outfit you styled.",
             "rules": ["Keep every other item and follow her request and the kind of item in replacement.",
                       "Return is_outfit: yes and exactly one new worn item. It must not be her own.",
                       "If no replacement suits her, return is_outfit: no and an empty items list."],
-        },
+        }, модель),
         "case": {**запит._випадок(ситуація), "day": запит._день(ситуація)},
         "knowledge_legend": {"not_said": запит._ЛЕГЕНДА_НЕ_КАЗАЛА},
         "person": запит._особа(ситуація, профіль) if образ.рука == 3 else None,

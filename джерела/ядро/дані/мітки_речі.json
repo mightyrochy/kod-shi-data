@@ -570,9 +570,16 @@
     "фото",
     "крамниця"
    ],
-   "означення": "Room for a normal step given the length, cut and slit. Describe the evidence from construction, shop information or movement in the photos.",
+   "означення": "Room for a normal step given the length, cut and slit.",
    "значення": {
-    "текст": true
+    "коди": [
+     "free",
+     "restricted"
+    ],
+    "межі": {
+     "free": "nothing in the length and cut limits a normal step: the hem ends above the knee, or the width, flare, pleats or a slit open for the step",
+     "restricted": "the hem ends below the knee with a narrow, straight line and no slit or pleat that opens: the step is shortened"
+    }
    }
   },
   "hold_security": {
@@ -588,9 +595,16 @@
     "фото",
     "крамниця"
    ],
-   "означення": "What holds a strapless upper in place or a foot in the shoe. Describe stay, grip, straps, counter or any visible gap and how securely the item appears to hold.",
+   "означення": "What holds a strapless upper in place or a foot in the shoe.",
    "значення": {
-    "текст": true
+    "коди": [
+     "secure",
+     "may_slip"
+    ],
+    "межі": {
+     "secure": "straps, a closure, a waistband, elastic, a stay or grip, or a closed heel counter hold it in place in normal movement",
+     "may_slip": "only the fit holds it: a strapless upper without stay or grip, an open or backless heel without a strap, a loose band"
+    }
    }
   },
   "hem_finish": {

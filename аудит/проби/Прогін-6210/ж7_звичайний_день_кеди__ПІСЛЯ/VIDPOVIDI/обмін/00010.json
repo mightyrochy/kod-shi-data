@@ -1,0 +1,28 @@
+{
+ "версія": 1,
+ "запит": {
+  "model": "claude-sonnet-5-5",
+  "max_tokens": 4000,
+  "messages": [
+   {
+    "role": "user",
+    "content": [
+     {
+      "type": "text",
+      "text": "{\"task\": {\"role\": \"You read the description of an outfit and list its items as data.\", \"rules\": [\"One object per item — garment, shoes, bag, accessory, jewelry — in the order of the description, with its words and hex.\", \"One item carries one thing — of two alternatives list the first; a note in brackets is not an item.\", \"Slot \\\"accessory\\\" is for an item no other slot fits.\", \"\\\"is_outfit\\\" says whether the description is an outfit: no — when in place of items it has a refusal, a question or a note.\"], \"limits\": [\"Rely only on the input: do not invent what it does not contain.\", \"The answer is one JSON object following \\\"answer_schema\\\", without explanations and without ```.\"], \"language\": \"Ukrainian\", \"answer\": \"ITEM_LIST\", \"answer_schema\": {\"is_outfit\": \"yes|no\", \"items\": [{\"name\": \"<what the item is>\", \"details\": \"<its cut, length and fabric>\", \"slot\": \"top|bottom|dress|set|outerwear|shoes|bag|scarf|headwear|belt|tights|socks|jewelry|earrings|collar_necklace|necklace|brooch|bracelet|ring|glasses|gloves|watch|swimwear|underwear|accessory\", \"color_hex\": \"<#rrggbb or null>\", \"worn\": \"<true, or false when the description says the outfit goes without it>\"}]}, \"input\": [\"\\\"description\\\" — the outfit description\"]}, \"description\": \"Thermal base layer: fitted long-sleeve crew-neck top, hip length, ivory (#F2EDE4), fine merino wool\\n\\nSweater: relaxed crew-neck pullover, hip length, dusty periwinkle (#7F84B0), soft wool-blend knit\\n\\nTrousers: straight-leg, ankle length, deep navy (#2F3446), brushed fleece-lined stretch twill\\n\\nCoat: hooded puffer, mid-thigh length, midnight navy (#2B3250), recycled nylon shell with down fill\\n\\nSneakers: low-top lace-up sneakers, white (#F8F8F6), canvas with a warm removable insole (her own white sneakers)\\n\\nSocks: thick crew-length socks, heather grey (#B9B4B0), merino-blend wool\\n\\nHat: close-fitting folded-cuff beanie, oatmeal (#D8CCBC), soft wool knit\\n\\nScarf: long wide scarf, lavender grey (#C9CBE0), brushed wool-blend\\n\\nGloves: touchscreen-friendly gloves, wrist length, midnight navy (#2B3250), fleece-lined knit\\n\\nBag: zip-top crossbody bag, taupe (#A89484), water-resistant nylon\\n\\nWhy this outfit works: The three thin layers under the puffer hold warmth in frost, and the sweater comes off easily in the supermarket's heat. The ankle-length trousers keep her white sneakers visible, and the thick socks keep her feet comfortable. The periwinkle and lavender tones pick up the cool blue of her eyes and sit softly against her warm skin. The navy base keeps the look calm and uncluttered. The crossbody bag leaves her hands free for the children and the shopping.\"}"
+     }
+    ]
+   }
+  ],
+  "temperature": 1
+ },
+ "відповідь": {
+  "status": 200,
+  "contentType": "application/json",
+  "headers": {
+   "x-model": "claude:sonnet"
+  },
+  "body": "{\"content\":[{\"type\":\"text\",\"text\":\"{\\\"is_outfit\\\":\\\"yes\\\",\\\"items\\\":[{\\\"name\\\":\\\"Термо-топ базового шару\\\",\\\"details\\\":\\\"приталений, з довгим рукавом і круглим вирізом, довжина до стегон, тонка вовна мериноса\\\",\\\"slot\\\":\\\"top\\\",\\\"color_hex\\\":\\\"#F2EDE4\\\",\\\"worn\\\":true},{\\\"name\\\":\\\"Светр\\\",\\\"details\\\":\\\"вільний пуловер з круглим вирізом, довжина до стегон, м'який трикотаж із вовняної суміші\\\",\\\"slot\\\":\\\"top\\\",\\\"color_hex\\\":\\\"#7F84B0\\\",\\\"worn\\\":true},{\\\"name\\\":\\\"Штани\\\",\\\"details\\\":\\\"прямого крою, довжина до щиколотки, начесаний стрейчевий твіл на флісовій підкладці\\\",\\\"slot\\\":\\\"bottom\\\",\\\"color_hex\\\":\\\"#2F3446\\\",\\\"worn\\\":true},{\\\"name\\\":\\\"Пуховик\\\",\\\"details\\\":\\\"з капюшоном, довжина до середини стегна, оболонка з переробленого нейлону, пуховий наповнювач\\\",\\\"slot\\\":\\\"outerwear\\\",\\\"color_hex\\\":\\\"#2B3250\\\",\\\"worn\\\":true},{\\\"name\\\":\\\"Кросівки\\\",\\\"details\\\":\\\"низькі, на шнурівці, канвас зі знімною теплою устілкою\\\",\\\"slot\\\":\\\"shoes\\\",\\\"color_hex\\\":\\\"#F8F8F6\\\",\\\"worn\\\":true},{\\\"name\\\":\\\"Шкарпетки\\\",\\\"details\\\":\\\"товсті, довжина до середини гомілки, вовняна суміш із мериносом\\\",\\\"slot\\\":\\\"socks\\\",\\\"color_hex\\\":\\\"#B9B4B0\\\",\\\"worn\\\":true},{\\\"name\\\":\\\"Шапка\\\",\\\"details\\\":\\\"приталена біні з відвороткою, м'який вовняний трикотаж\\\",\\\"slot\\\":\\\"headwear\\\",\\\"color_hex\\\":\\\"#D8CCBC\\\",\\\"worn\\\":true},{\\\"name\\\":\\\"Шарф\\\",\\\"details\\\":\\\"довгий широкий, начесана вовняна суміш\\\",\\\"slot\\\":\\\"scarf\\\",\\\"color_hex\\\":\\\"#C9CBE0\\\",\\\"worn\\\":true},{\\\"name\\\":\\\"Рукавички\\\",\\\"details\\\":\\\"сенсорні, довжина до зап'ястя, трикотаж на флісовій підкладці\\\",\\\"slot\\\":\\\"gloves\\\",\\\"color_hex\\\":\\\"#2B3250\\\",\\\"worn\\\":true},{\\\"name\\\":\\\"Сумка через плече\\\",\\\"details\\\":\\\"із застібкою-блискавкою зверху, водостійкий нейлон\\\",\\\"slot\\\":\\\"bag\\\",\\\"color_hex\\\":\\\"#A89484\\\",\\\"worn\\\":true}]}\"}],\"usage\":{\"input_tokens\":2277,\"output_tokens\":733},\"stop_reason\":\"end_turn\"}",
+  "секунд": 5.639
+ }
+}
