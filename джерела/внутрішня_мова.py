@@ -3792,8 +3792,9 @@ if _спільні:
 # Межа дня однієї речі (`ядро/придатність.причина`, суд однієї речі `ядро/суд.судити_річ`): код — причина, чому річ
 # обов'язкового виду не закриває свій вид у смузі дня; той самий код пул пише в «відкинуто» з межею «вид_дня».
 ЗАЯВИ.update({
-    "shoes_not_warm": "by their record these shoes do not warm in this frost: insulation none or light, or a shop "
-                      "season without winter (values: weather_band — the day's weather band code)",
+    "shoes_not_warm": "by their record these shoes do not warm in this frost: insulation none or light, or no known "
+                      "insulation and a warmth estimate that does not close the frost (a shop season without winter "
+                      "counts only when the record gives neither insulation nor warmth) (values: weather_band — the day's weather band code)",
     "shoes_warmth_unknown": "the record does not say whether these shoes warm in this frost: neither insulation nor "
                             "the shop season is known (values: weather_band — the day's weather band code)",
     "outerwear_not_closed": "in this frost this outer layer does not close the outfit: by its kind it is neither a "

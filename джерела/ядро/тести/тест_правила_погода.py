@@ -527,5 +527,13 @@ class ВзуттяВМорозЗаТеплом(unittest.TestCase):
         self.assertEqual(придатність.причина(self._пара(), "deep_frost"), "shoes_warmth_unknown")
         # утеплення й сезон крамниці кажуть першими
         self.assertIsNone(придатність.причина(self._пара(warmth="light", insulation={"degree": "warm"}), "frost"))
-        self.assertEqual(придатність.причина(self._пара(warmth="warm", shop_season=["summer"]), "frost"),
+        # сезон крамниці без «winter» — свідчення, лише коли мовчить і тепло запису (п.29; #6434): тепло, що закриває
+        # мороз, пару тримає, тепло, що не закриває, і мовчання тепла — знімають
+        self.assertIsNone(придатність.причина(self._пара(warmth="warm", shop_season=["summer"]), "frost"))
+        self.assertIsNone(придатність.причина(self._пара(warmth={"не_певний": ["medium", "warm"]}, shop_season=["spring_autumn"]), "frost"))
+        self.assertEqual(придатність.причина(self._пара(warmth="medium", shop_season=["spring_autumn"]), "frost"),
+                         "shoes_not_warm")
+        self.assertEqual(придатність.причина(self._пара(shop_season=["spring_autumn"]), "frost"), "shoes_not_warm")
+        # відоме «none» тепло запису не перекриває (118 пар, #6434, — рішення про це за менеджером)
+        self.assertEqual(придатність.причина(self._пара(warmth={"не_певний": ["medium", "warm"]}, insulation={"degree": "none"}), "frost"),
                          "shoes_not_warm")
