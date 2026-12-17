@@ -1479,7 +1479,8 @@ def підказка_фактів(опис, місце_речі=None, *, кар�
         'Write every vocabulary field that applies to this kind of item: a value, "none" or "unknown". A field '
         'the description answers is never left out. Use "none" when the feature is visibly or explicitly absent: '
         'an item described in one solid colour or in solid colour blocks has print "none". Use "unknown" when '
-        'the description does not let you tell, and {"uncertain":[a,b]} for plausible alternatives. '
+        'the description does not let you tell, and {"uncertain":[a,b]} when its words fall between two '
+        'neighbouring values or fit both. '
         'For structured features, include every supported attribute on the matching object. '
         'Keep other observed details in other_observations. Use an en dash only on ordered scales.',
         'List the closest registered shades with the main body first. Include share only if given. colour_name is '
