@@ -73,21 +73,39 @@ async function зменшенаКопіяП(джерело, сторона){
           якість: КОПІЯ_ПРИМІРКИ_ЯКІСТЬ, символів: дані.length, дані};
 }
 
-async function блобВБазу(блоб){
+/* Непрочитане фото не є вкладенням. Браузер може підтримувати формат
+   у звичайному зображенні, навіть коли createImageBitmap не вміє його читати. */
+async function прочитатиФотоП(файл){
+  if (!файл || !файл.size || (файл.type && !файл.type.startsWith('image/'))) throw new Error('photo_unreadable');
+  if (typeof createImageBitmap === 'function'){
+    try{ return await createImageBitmap(файл); }
+    catch(e){ console.warn('Фото читаю через Image', e); }
+  }
+  const адреса = URL.createObjectURL(файл);
   try{
-    if (!блоб || !блоб.type || !блоб.type.startsWith('image/')) return await _блобВБазуЯкЄ(блоб);
-    const бм = await createImageBitmap(блоб);
-    const м = Math.min(1, МАКС_СТОРОНА_П / Math.max(бм.width, бм.height));
-    const w = Math.max(1, Math.round(бм.width * м)), h = Math.max(1, Math.round(бм.height * м));
+    const фото = new Image();
+    фото.src = адреса;
+    await фото.decode();
+    if (!фото.naturalWidth || !фото.naturalHeight) throw new Error('photo_unreadable');
+    return фото;
+  }finally{ URL.revokeObjectURL(адреса); }
+}
+
+async function блобВБазу(блоб){
+  const бм = await прочитатиФотоП(блоб);
+  const ширина = бм.naturalWidth || бм.width, висота = бм.naturalHeight || бм.height;
+  try{
+    const м = Math.min(1, МАКС_СТОРОНА_П / Math.max(ширина, висота));
+    const w = Math.max(1, Math.round(ширина * м)), h = Math.max(1, Math.round(висота * м));
     const кан = document.createElement('canvas'); кан.width = w; кан.height = h;
     кан.getContext('2d').drawImage(бм, 0, 0, w, h);
-    if (бм.close) бм.close();
     for (const я of ЯКОСТІ_ФОТО_П){
       const дані = кан.toDataURL('image/jpeg', я).split(',')[1];
       if (дані.length <= МАКС_СИМВОЛІВ_ФОТО || я === ЯКОСТІ_ФОТО_П[ЯКОСТІ_ФОТО_П.length - 1])
         return {тип:'image/jpeg', дані, ширина:w, висота:h, якість:я};
     }
   }catch(e){ console.warn('фото не зменшилось, шлю як є:', e); }
+  finally{ бм.close?.(); }
   return await _блобВБазуЯкЄ(блоб);
 }
 
