@@ -605,7 +605,7 @@
     if(!current(ctx)||card!==П?.картки?.[pos]||document.documentElement.dataset.pairLooks==='blind')return false;
     const native=речіДляПоказуП(card).map((p,i)=>slim({
       id:p.id||'piece-'+i,name:p.назва||'Річ',price:p.ціна,shop:p.id?.includes('@')?крамниця(p.id):'',
-      slot:p.слот,owned:p.власна,image:card.фото_не_ті?.includes(p.id)?'':p.фото,color:p.hex,url:p.урл}));
+      slot:p.слот,owned:p.власна,image:кадриРечі(p)[0]||'',color:p.hex,url:p.урл}));
     replace={side:0,id:native[j].id,profile:ctx.profile,back:0,native,draft:JSON.stringify(d.outfit)};
     if(d.outfit.sets[0].length){
       replace.token=makeId();
