@@ -37,11 +37,12 @@ class ВидимістьПодолуФото(TestCase):
         фото = [{"ід": "ф1"}]
         промпт = json.loads(json.loads(оцінка({"крок": "речі_промпт", "фото": фото}))["промпт"])
         self.assertEqual(промпт["answer_schema"]["items"][0]["hem_visible"], "<yes | no | unknown>")
+        self.assertNotIn("body_evidence", промпт["answer_schema"]["items"][0])
         for поля in ({}, {"підпис": "сукня"}):
             with self.subTest(поля=поля):
                 промпт = json.loads(промпт_фото(фото, **поля))
                 self.assertCountEqual(промпт["answer_schema"]["items"][0],
-                                      ("photo", "description", "name", "slot", "kind", "owner", "frame"))
+                                      ("photo", "description", "name", "slot", "kind", "owner", "frame", "body_evidence"))
 
     def test_бачений_поділ_дає_заяву_про_сукню_на_фото(self):
         річ = self._розпізнати({"hem_visible": "yes"})
