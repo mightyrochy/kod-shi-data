@@ -233,10 +233,7 @@ function рядкиНевідомогоОцінкиП(вузол, картка){
   const свої = своїЕкрануП();
   for (const р of картка.не_знаю || []){
     if (!р.текст && !р.запасний_текст) continue;
-    const стан = станТекстуЖінціП(р.текст, свої);
-    const запас = стан !== 'translated' && р.запасний_текст;
-    if (запас) збійЖінціП(null, 'evaluation_unknown_failed', 'text_rejected: ' + стан);
-    вузол.appendChild(елЖінціП('div', null, запас || р.текст, 'evaluation_unknown_failed', свої));
+    вузол.appendChild(елАбоЗапасЖінціП('div', null, р.текст, р.запасний_текст, 'evaluation_unknown_failed', свої));
   }
 }
 
