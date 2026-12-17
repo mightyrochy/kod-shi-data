@@ -147,8 +147,10 @@ class ЦінаПідбора(unittest.TestCase):
                  {"weather_band": "deep_frost", "heel_source": "photo", "heel_cm_estimate": 10.0,
                   "walk_min": 20, "movement": "walk"}),
                 ("ж7_звичайний_день_кеди", "ж53-fe2644e92401383cc451@vittorossi.ua", "heel_cost_on_walk",
-                 {"heel_source": "photo", "heel_cm_estimate": 7.5, "movement": "walk"}),
-                ("ж2_йога_зранку", "ж-09228@favoriteshoes.com.ua", "heel_cost_long_day", {"heel_source": "photo", "heel_cm_estimate": 9.0, "movement": "sport"})):
+                 {"weather_band": "cold", "heel_source": "photo", "heel_cm_estimate": 7.5, "movement": "walk"}),
+                ("ж2_йога_зранку", "ж-09228@favoriteshoes.com.ua", "heel_cost_long_day",
+                 {"weather_band": "cold", "heel_source": "photo", "heel_cm_estimate": 9.0, "movement": "sport"})):
+            # Погоди дня ж7 і ж2 не називають: одна погода з норми листопада — `cold` (#6433), і заява несе її, як ж8
             with self.subTest(сцена=сцена):
                 день = _день(сцена)
                 пара = пари[ід]
@@ -360,8 +362,8 @@ class ЦінаПідбора(unittest.TestCase):
         пара = next(р for р in _пари() if р.ід == "ж-08676@cultboutique.com.ua")
         вирок = суд.судити_річ(пара, день_з_травою, знання.профіль_суду({}))
         self.assertEqual([(з.код, з.значення["факти"]) for з in вирок.заяви if з.правило == "K-SHO-16"],
-                         [("heel_cost_on_surface", {"heel_source": "photo", "heel_cm_estimate": 9.0,
-                                                    "movement": "walk", "surface": "grass"})])
+                         [("heel_cost_on_surface", {"weather_band": "cold", "heel_source": "photo",
+                                                    "heel_cm_estimate": 9.0, "movement": "walk", "surface": "grass"})])
 
     def test_пул_той_самий_з_віссю_й_без(self):
         """Правило про ціну пари не відсуває: пул руки 1 зі всіх пар на сценах з ходою — ті самі пари з віссю K-SHO-16
