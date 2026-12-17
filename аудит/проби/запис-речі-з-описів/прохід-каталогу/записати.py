@@ -4,7 +4,9 @@
 З кореня репозиторію:
 python3 аудит/проби/запис-речі-з-описів/прохід-каталогу/записати.py джерела/каталог_записи_речей_v2.jsonl.gz <читання>…
 Читання — `.json` чи `.json.gz`: перелік відповідей моделі з «id» чи об'єкт {ід: відповідь}. Перше читання першої
-порції (два окремі читання) — `порція-1/читання.json`, ключ «1»: скрипт бере його. Моделі не кличе.
+порції (два окремі читання) — `порція-1/читання.json`, ключ «1»: скрипт бере його. Речі з `не_записувати.json` поруч
+із читанням ({ід: чому}) — читання, яким виконавець не певен (кадри однієї речі могли відійти сусідній), — лишаються
+як були. Моделі не кличе.
 """
 import gzip
 import json
@@ -22,8 +24,10 @@ def читання(шлях):
     if isinstance(сире, dict) and "1" in сире and isinstance(сире["1"], dict):
         сире = сире["1"]
     if isinstance(сире, list):
-        return {в["id"]: в for в in сире if isinstance(в, dict) and isinstance(в.get("id"), str)}
-    return {ід: в for ід, в in сире.items() if isinstance(в, dict)}
+        сире = {в["id"]: в for в in сире if isinstance(в, dict) and isinstance(в.get("id"), str)}
+    сумнівні = шлях.with_name("не_записувати.json")
+    без = json.loads(сумнівні.read_text(encoding="utf-8")) if сумнівні.exists() else {}
+    return {ід: в for ід, в in сире.items() if isinstance(в, dict) and ід not in без}
 
 
 def main(архів, *шляхи):

@@ -34,6 +34,15 @@ class Відповіді(unittest.TestCase):
                                "sleeve_length": НЕВІДОМО, "metal_tone": "none", "fabric_type": НЕВІДОМО})
         self.assertEqual(слова, {"fabric_type": "heavy cotton jersey"})
 
+    def test_значення_без_обгортки(self):
+        код, слова = зф.код_полів({"fabric_type": [{"value": "denim"}], "fit": "tight",
+                                   "construction": ["knit", "jersey"], "thickness": [{"between": ["thin", "medium"]}]},
+                                  "низ")
+        self.assertEqual((код["fabric_type"], код["fit"], код["thickness"]),
+                         ("denim", "tight", {НЕ_ПЕВНИЙ: ["thin", "medium"]}))
+        self.assertEqual(код["construction"], ["knit", "jersey"])
+        self.assertEqual(слова, {})
+
     def test_значення_поза_переліком_лишається_словом(self):
         код, слова = зф.код_полів({"fabric_type": {"value": "loopback cotton"}}, "верх")
         self.assertEqual((код, слова), ({"fabric_type": НЕВІДОМО}, {"fabric_type": "loopback cotton"}))
