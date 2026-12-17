@@ -148,6 +148,9 @@ class Етап(_ЗУривком):
     ошатність: object = НЕВІДОМО
     джерело: str = "її_слова"
     гілка_ошатності: str | None = field(default=None, metadata={"пропустити_none": True})
+    # True — щабель етапу вивела модель з норми його нагоди (`formality_derived`): його смугу рахує норма; None — щабель
+    # сказала вона сама чи його задала письмова вимога: смуга етапу — він сам.
+    ошатність_вивела: bool | None = field(default=None, metadata={"пропустити_none": True})
 
 
 @dataclass(frozen=True)
