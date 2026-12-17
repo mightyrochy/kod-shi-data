@@ -1898,8 +1898,6 @@ def _опис_keep_by():
                              "route only if she reported it (values: surface — reported ice, precipitation — "
                              "snow or sleet, weather_band — the day’s weather band, each when known)",
     "no_light_outer_layer_in_catalogue": "no light outer layer for this occasion was found in the catalogue",
-    "fabric_season_not_judged_indoors": "the code does not judge fabric seasonality indoors (values: slot — "
-                                        "slot code)",
     "long_hem_rain_ground_unknown": "the code does not know whether a long hem touches the wet ground in the "
                                     "rain: \"maxi\" means both ankle and floor (values: slots — slot codes)",
     # ── верхній шар (`верхнє_*`) ───────────────────────────────────────────────
@@ -2869,16 +2867,6 @@ def _опис_keep_by():
     "change_items_meeting_at_knot": "change the items meeting at the knot",
     "change_what_lies_on_body_zone": "change what lies on that body zone",
     "change_outfit_composition": "change the outfit's composition, not one item",
-    # ── ТКАНИНА НЕ ПО СЕЗОНУ (П-6: K-MAT-03) ──
-    "fabric_out_of_season": "the item's fabric reads out of season: the day is warmer or colder than its "
-                            "band, which is semantics rather than a thermometer (values: weather_band — the "
-                            "day's temperature, band — the fabric's band from and to, direction — warmer or "
-                            "colder, fabrics — fabric codes"
-                            ""
-                            "; season — instead of both when she named no weather: the season of her day, and band "
-                            "is then absent)",
-    "same_item_in_day_band_fabric": "the same item in a fabric of the day's band, or the same colour and cut "
-                                    "without the seasonal fabric",
     # ── П-6 хвиля 5: посадка, край, поділ, носіння, розмір аксесуарів, погода, інтерес — що і як полагодити ──
     "look_split_in_half": "the item's line splits the look in half (ratio = top:bottom)",
     "move_dividing_line_cm": "move the dividing line to ~cm from the floor: tuck in, shorter top or another "
@@ -3061,8 +3049,6 @@ def _опис_keep_by():
     "cut_clings_at_level": "a cut that clings at this level",
     "opposite_metal_near_face": "put the metal opposite to her warmth near the face (values: metal — the metal "
                                 "to put, lead — the leading one now)",
-    "same_item_in_opposite_season_fabric": "the same item in a fabric of the opposite season (values: band — "
-                                           "from and to, °C)",
     "volume_top_and_bottom_no_anchor": "a loose cut both on top and at the bottom, with no fitted level",
     "registers_at_equal_weight": "mix styles freely: several style languages sound at equal weight, none leads",
     "loud_accessory_no_echo": "the bag or jewellery in a loud colour that nothing else in the outfit repeats; the "
@@ -3886,17 +3872,13 @@ if _спільні:
     "dressiness_unknown": "the item record does not give a dressiness level to compare with the occasion",
     "below_event_level": "the item is less dressy than the occasion calls for",
     "above_event_level": "the item is dressier than the occasion calls for",
-    "fabric_in_season_hand_2": "the item's fabric matches the day's weather band and was excluded by the deliberate "
-                               "reversal of the fabric season rule",
     "season_off_temperature": "by its record's shop season this item is for another weather than the day's band "
                               "(values: weather_band — the day's weather band code)",
     "warmth_off_temperature": "by its record's warmth this item is too warm or too light for the day's weather band "
                               "(values: weather_band — the day's weather band code)",
     "thickness_off_temperature": "by its record's thickness this item is too heavy or too thin for the day's weather "
                                  "band (values: weather_band — the day's weather band code)",
-    "fabric_off_temperature": "by its record's fabric or main fibre this item is for another season than the day's "
-                              "weather band (values: weather_band — the day's weather band code)",
-    "weather_unknown": "the record says nothing of this item's weather — no fabric, fibre, shop season, warmth or "
+    "weather_unknown": "the record says nothing of this item's weather — no shop season, warmth or "
                        "thickness — so whether it suits the day's weather band is unknown (values: weather_band — the "
                        "day's weather band code)",
 })
@@ -4095,7 +4077,7 @@ def визначення_заяв(коди):
     **{к: dict(recipient="journal") for к in (
         "rule_input_missing", "edge_not_judged_error_unknown", "outer_edges_gap_not_judged",
         "skin_band_not_judged", "waistline_hidden_by_top_not_judged", "dividing_line_within_error",
-        "photo_colour_noise_above_visible_difference", "fabric_season_not_judged_indoors",
+        "photo_colour_noise_above_visible_difference",
         "front_v_depth_no_body_input", "shoe_cut_irrelevant_leg_covered",
         "measured_contour_widths", "measured_waist_ease_and_contour", "measured_dividing_line_depends_on_size",
         "outer_ease_not_in_feed", "outer_shoulder_not_measured", "item_length_unknown_edge_default",

@@ -49,7 +49,8 @@ class Н5(TestCase):
                 пара = next(р for р in к.речі if р["ід"] == "boots")
                 self.assertEqual(відомі[капелюх["н"]]["fiber"], "cashmere")
                 self.assertEqual(відомі[капелюх["н"]]["fabric_type"], "boucle")
-                self.assertTrue(відомі[капелюх["н"]]["fabric_season"])
+                # тканина — факт речі, а не суд сезону (власник 17.12; паспорт Річ-запис-речі, п.29)
+                self.assertNotIn("fabric_season", відомі[капелюх["н"]])
                 підошва = {**({"material": коди} if коди else {}), **({"tread": протектор} if протектор else {})}
                 self.assertEqual(відомі[пара["н"]].get("sole", {}), підошва)
                 правила = " ".join(тіло["task"]["rules"])
