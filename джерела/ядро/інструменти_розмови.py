@@ -64,6 +64,9 @@ def _з_кодами(покупка_):
     коди = [ф["code"] for р in покупка_.get("items") or () for ключ in ("findings", "supports")
             for ф in р.get(ключ) or () if isinstance(ф.get("code"), str)]
     коди += [р["day_limit"]["code"] for р in покупка_.get("items") or () if isinstance(р.get("day_limit"), dict)]
+    пошук = покупка_.get("search") or {}
+    коди += [пошук["result"]] if "result" in пошук else []
+    коди += ["catalogue_records_without_code"] if пошук.get("without_code") else []
     return {**покупка_, **({"statement_codes": визначення_заяв(коди)} if коди else {})}
 
 

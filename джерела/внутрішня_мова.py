@@ -812,7 +812,6 @@ assert set(ПОТРЕБИ) == set(ТАБЛИЦЯ["need"])
                            "радимо, але можна», і під кольором губ, який вона назвала сама. Вибору "
                            "не блокує ніколи — рамку «вибір лишається твій» дописує сам екран",
     "her_item_verdict": "вердикт про її власну річ: чи підійде вона під цей вихід",
-    "catalogue_search": "що код знайшов у каталозі на її опис речі і котру з знайдених радить першою",
     "her_item_softening": "рядок під її річчю на картці: річ стоїть у кожному образі, і чим решта "
                           "образу її пом'якшує",
     "no_photo_reason": "рядок біля речі на картці: чому в неї нема знімка",
@@ -1236,8 +1235,9 @@ def _опис_keep_by():
     "catalogue_has_none": "the catalogue has no item that matches every code of her description; nothing similar "
                           "is offered in its place (values: asked — the codes of her description)",
     "catalogue_records_without_code": "some catalogue items of this kind do not state this feature, so the code "
-                                      "cannot tell whether they match and does not show them (values: field — the "
-                                      "feature; count — how many items)",
+                                      "cannot tell whether they match and does not show them; the catalogue does "
+                                      "not say they lack it (search.without_code: each feature and how many items "
+                                      "do not state it)",
     # ── ЇЇ РІЧ НА КАРТЦІ: ЧИМ РЕШТА ОБРАЗУ ЇЇ ПОМʼЯКШУЄ (`річ_з_фото.помʼякшення`) ──
     "her_item_in_every_look": "she chose this item herself, so it stands in every outfit",
     "colour_unknown_rest_not_matched": "this item's colour is unknown, as neither a photo measured it nor "
