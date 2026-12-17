@@ -1,0 +1,28 @@
+{
+ "версія": 1,
+ "запит": {
+  "model": "claude-sonnet-5-5",
+  "max_tokens": 4000,
+  "messages": [
+   {
+    "role": "user",
+    "content": [
+     {
+      "type": "text",
+      "text": "{\"task\": {\"role\": \"You read the description of an outfit and list its items as data.\", \"rules\": [\"One object per item — garment, shoes, bag, accessory, jewelry — in the order of the description, with its words and hex.\", \"One item carries one thing — of two alternatives list the first; a note in brackets is not an item.\", \"Slot \\\"accessory\\\" is for an item no other slot fits.\", \"\\\"is_outfit\\\" says whether the description is an outfit: no — when in place of items it has a refusal, a question or a note.\"], \"limits\": [\"Rely only on the input: do not invent what it does not contain.\", \"The answer is one JSON object following \\\"answer_schema\\\", without explanations and without ```.\"], \"language\": \"English\", \"answer\": \"ITEM_LIST\", \"answer_schema\": {\"is_outfit\": \"yes|no\", \"items\": [{\"name\": \"<what the item is>\", \"details\": \"<its cut, length and fabric>\", \"slot\": \"top|bottom|dress|set|outerwear|shoes|bag|scarf|headwear|belt|tights|socks|jewelry|earrings|collar_necklace|necklace|brooch|bracelet|ring|glasses|gloves|watch|swimwear|underwear|accessory\", \"color_hex\": \"<#rrggbb or null>\", \"own\": \"<id from her_items or null>\", \"worn\": \"<true, or false when the description says the outfit goes without it>\"}]}, \"input\": [\"\\\"description\\\" — the outfit description\", \"\\\"her_items\\\" — her own items; an item of the description that is one of them gets its id in \\\"own\\\"\"]}, \"description\": \"Pale butter-yellow oversized button-up blouse, relaxed cut with dropped shoulders and a curved shirttail hem, long sleeves with pleated button cuffs, woven linen-look fabric (your own, no hex, worn as it is)\\n\\nYour two-piece suit, jacket and matching bottom, worn as it is (your own, no hex)\\n\\nLong single-breasted coat, straight cut, mid-calf length, deep charcoal #3A3F47, wool-cashmere blend\\n\\nAnkle boots, sleek round toe, low block heel, black #1F1F1F, smooth leather with a warm lining and grippy sole\\n\\nFine crew socks, ankle length, graphite #4A4A4A, merino blend\\n\\nWide scarf, folded loosely at the neck, sage green #8A9A7B, soft wool\\n\\nLeather gloves, wrist length, black #1F1F1F, lined with wool\\n\\nWhy this works: your butter-yellow blouse brings a soft, warm note under the suit, so the work look feels fresh in a cold season. The charcoal coat and black boots keep everything neat and business-appropriate, while the sage scarf picks up the green of your eyes and sits well with the warm yellow. The long coat and lined boots, gloves and merino socks keep you warm through deep frost, and the blouse and suit stay uncrushed and presentable once you are inside the office.\", \"her_items\": [{\"id\": \"її-ф1\", \"name\": \"Pale yellow oversized button-up blouse\"}]}"
+     }
+    ]
+   }
+  ],
+  "temperature": 1
+ },
+ "відповідь": {
+  "status": 200,
+  "contentType": "application/json",
+  "headers": {
+   "x-model": "claude:sonnet"
+  },
+  "body": "{\"content\":[{\"type\":\"text\",\"text\":\"{\\\"is_outfit\\\":\\\"yes\\\",\\\"items\\\":[{\\\"name\\\":\\\"Pale butter-yellow oversized button-up blouse\\\",\\\"details\\\":\\\"Relaxed cut with dropped shoulders and a curved shirttail hem, long sleeves with pleated button cuffs, woven linen-look fabric\\\",\\\"slot\\\":\\\"top\\\",\\\"color_hex\\\":null,\\\"own\\\":\\\"її-ф1\\\",\\\"worn\\\":true},{\\\"name\\\":\\\"Two-piece suit\\\",\\\"details\\\":\\\"Jacket and matching bottom, worn as it is\\\",\\\"slot\\\":\\\"set\\\",\\\"color_hex\\\":null,\\\"own\\\":null,\\\"worn\\\":true},{\\\"name\\\":\\\"Long single-breasted coat\\\",\\\"details\\\":\\\"Straight cut, mid-calf length, wool-cashmere blend\\\",\\\"slot\\\":\\\"outerwear\\\",\\\"color_hex\\\":\\\"#3A3F47\\\",\\\"own\\\":null,\\\"worn\\\":true},{\\\"name\\\":\\\"Ankle boots\\\",\\\"details\\\":\\\"Sleek round toe, low block heel, smooth leather with a warm lining and grippy sole\\\",\\\"slot\\\":\\\"shoes\\\",\\\"color_hex\\\":\\\"#1F1F1F\\\",\\\"own\\\":null,\\\"worn\\\":true},{\\\"name\\\":\\\"Fine crew socks\\\",\\\"details\\\":\\\"Ankle length, merino blend\\\",\\\"slot\\\":\\\"socks\\\",\\\"color_hex\\\":\\\"#4A4A4A\\\",\\\"own\\\":null,\\\"worn\\\":true},{\\\"name\\\":\\\"Wide scarf\\\",\\\"details\\\":\\\"Folded loosely at the neck, soft wool\\\",\\\"slot\\\":\\\"scarf\\\",\\\"color_hex\\\":\\\"#8A9A7B\\\",\\\"own\\\":null,\\\"worn\\\":true},{\\\"name\\\":\\\"Leather gloves\\\",\\\"details\\\":\\\"Wrist length, lined with wool\\\",\\\"slot\\\":\\\"gloves\\\",\\\"color_hex\\\":\\\"#1F1F1F\\\",\\\"own\\\":null,\\\"worn\\\":true}]}\"}],\"usage\":{\"input_tokens\":2224,\"output_tokens\":757},\"stop_reason\":\"end_turn\"}",
+  "секунд": 4.421
+ }
+}

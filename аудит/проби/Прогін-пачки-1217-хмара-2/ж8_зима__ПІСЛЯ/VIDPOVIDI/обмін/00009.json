@@ -1,0 +1,28 @@
+{
+ "версія": 1,
+ "запит": {
+  "model": "claude-sonnet-5-5",
+  "max_tokens": 4000,
+  "messages": [
+   {
+    "role": "user",
+    "content": [
+     {
+      "type": "text",
+      "text": "{\"task\": {\"role\": \"You read the description of an outfit and list its items as data.\", \"rules\": [\"One object per item — garment, shoes, bag, accessory, jewelry — in the order of the description, with its words and hex.\", \"One item carries one thing — of two alternatives list the first; a note in brackets is not an item.\", \"Slot \\\"accessory\\\" is for an item no other slot fits.\", \"\\\"is_outfit\\\" says whether the description is an outfit: no — when in place of items it has a refusal, a question or a note.\"], \"limits\": [\"Rely only on the input: do not invent what it does not contain.\", \"The answer is one JSON object following \\\"answer_schema\\\", without explanations and without ```.\"], \"language\": \"English\", \"answer\": \"ITEM_LIST\", \"answer_schema\": {\"is_outfit\": \"yes|no\", \"items\": [{\"name\": \"<what the item is>\", \"details\": \"<its cut, length and fabric>\", \"slot\": \"top|bottom|dress|set|outerwear|shoes|bag|scarf|headwear|belt|tights|socks|jewelry|earrings|collar_necklace|necklace|brooch|bracelet|ring|glasses|gloves|watch|swimwear|underwear|accessory\", \"color_hex\": \"<#rrggbb or null>\", \"worn\": \"<true, or false when the description says the outfit goes without it>\"}]}, \"input\": [\"\\\"description\\\" — the outfit description\"]}, \"description\": \"Thermal base layer: fitted long-sleeve crew neck, hip length, ivory (#F2EBDD), fine merino wool\\nSweater: slim mock-neck pullover, hip length, burgundy (#6B1F2E), fine-gauge merino wool\\nTrousers: high-waisted straight-leg, full ankle length, charcoal (#3A3A3F), lined wool blend\\nCoat: single-breasted insulated coat with hood, knee length, dark chocolate (#3B2A20), water-repellent wool-blend shell with warm padding\\nBoots: ankle boots with a low block heel and a lugged rubber sole, espresso (#2B2420), waterproof treated leather with shearling lining\\nSocks: mid-calf, charcoal (#4A4A4F), thick merino wool\\nScarf: long and wide, wrapped at the neck, camel (#C19A6B), wool-cashmere blend\\nHat: close-fitting knit beanie, burgundy (#6B1F2E), wool\\nGloves: lined, wrist length, espresso (#2B2420), leather with a cashmere lining\\n\\nThe merino base layer and insulated coat keep you comfortable through 20 minutes of snowy walking in deep frost. The waterproof boots with a grippy sole handle wet pavement and salt. The one continuous dark column of trousers, boots and coat gives a long, uninterrupted line, while the burgundy sweater and camel scarf add warmth near your face, which suits your dark hair and brown eyes. Indoors, the coat comes off and the sweater and trousers read neat and office-appropriate.\"}"
+     }
+    ]
+   }
+  ],
+  "temperature": 1
+ },
+ "відповідь": {
+  "status": 200,
+  "contentType": "application/json",
+  "headers": {
+   "x-model": "claude:sonnet"
+  },
+  "body": "{\"content\":[{\"type\":\"text\",\"text\":\"{\\\"is_outfit\\\":\\\"yes\\\",\\\"items\\\":[{\\\"name\\\":\\\"Thermal base layer\\\",\\\"details\\\":\\\"fitted long-sleeve crew neck, hip length, fine merino wool\\\",\\\"slot\\\":\\\"top\\\",\\\"color_hex\\\":\\\"#F2EBDD\\\",\\\"worn\\\":true},{\\\"name\\\":\\\"Sweater\\\",\\\"details\\\":\\\"slim mock-neck pullover, hip length, fine-gauge merino wool\\\",\\\"slot\\\":\\\"top\\\",\\\"color_hex\\\":\\\"#6B1F2E\\\",\\\"worn\\\":true},{\\\"name\\\":\\\"Trousers\\\",\\\"details\\\":\\\"high-waisted straight-leg, full ankle length, lined wool blend\\\",\\\"slot\\\":\\\"bottom\\\",\\\"color_hex\\\":\\\"#3A3A3F\\\",\\\"worn\\\":true},{\\\"name\\\":\\\"Coat\\\",\\\"details\\\":\\\"single-breasted insulated coat with hood, knee length, water-repellent wool-blend shell with warm padding\\\",\\\"slot\\\":\\\"outerwear\\\",\\\"color_hex\\\":\\\"#3B2A20\\\",\\\"worn\\\":true},{\\\"name\\\":\\\"Boots\\\",\\\"details\\\":\\\"ankle boots with a low block heel and a lugged rubber sole, waterproof treated leather with shearling lining\\\",\\\"slot\\\":\\\"shoes\\\",\\\"color_hex\\\":\\\"#2B2420\\\",\\\"worn\\\":true},{\\\"name\\\":\\\"Socks\\\",\\\"details\\\":\\\"mid-calf, thick merino wool\\\",\\\"slot\\\":\\\"socks\\\",\\\"color_hex\\\":\\\"#4A4A4F\\\",\\\"worn\\\":true},{\\\"name\\\":\\\"Scarf\\\",\\\"details\\\":\\\"long and wide, wrapped at the neck, wool-cashmere blend\\\",\\\"slot\\\":\\\"scarf\\\",\\\"color_hex\\\":\\\"#C19A6B\\\",\\\"worn\\\":true},{\\\"name\\\":\\\"Hat\\\",\\\"details\\\":\\\"close-fitting knit beanie, wool\\\",\\\"slot\\\":\\\"headwear\\\",\\\"color_hex\\\":\\\"#6B1F2E\\\",\\\"worn\\\":true},{\\\"name\\\":\\\"Gloves\\\",\\\"details\\\":\\\"lined, wrist length, leather with a cashmere lining\\\",\\\"slot\\\":\\\"gloves\\\",\\\"color_hex\\\":\\\"#2B2420\\\",\\\"worn\\\":true}]}\"}],\"usage\":{\"input_tokens\":2207,\"output_tokens\":586},\"stop_reason\":\"end_turn\"}",
+  "секунд": 3.152
+ }
+}
