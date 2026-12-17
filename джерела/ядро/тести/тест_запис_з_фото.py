@@ -1,4 +1,6 @@
 """Запис речі з фото (#6058): відповідь моделі про поля, які читають правила, → код запису за погодженим форматом."""
+import ast
+import inspect
 import unittest
 from copy import deepcopy
 
@@ -46,6 +48,14 @@ class Відповіді(unittest.TestCase):
         self.assertEqual(код["neckline"], {"shape": "v", "depth": {НЕ_ПЕВНИЙ: ["collarbone", "bust"]}})
         self.assertEqual(слова, {})
 
+    def test_пункт_переліку_зберігає_неназвані_частини(self):
+        з_застібкою = {"місце": "верхній_шар", "код": {"kind": "coat", "fastening": [
+            {"means": "snaps", "where": "front", "visibility": "concealed"}]}}
+        стало = зф.застосувати(з_застібкою, читання({"fastening": [{"means": "snaps", "where": "front"},
+                                                                  {"means": "zip", "where": "front"}]}))
+        self.assertEqual(стало["код"]["fastening"], [{"means": "snaps", "where": "front", "visibility": "concealed"},
+                                                     {"means": "zip", "where": "front"}])
+
     def test_деталі_парами_й_нерівні_переліки(self):
         пари, _ = зф.код_полів({"details": [{"what": "slit", "where": "side"}, {"what": "pockets", "where": "front"}]},
                                "верх")
@@ -56,9 +66,11 @@ class Відповіді(unittest.TestCase):
         self.assertEqual(нерівні["details"], [{"what": "ruffles", "where": НЕВІДОМО},
                                               {"what": "elastic", "where": НЕВІДОМО}])
 
-    def test_переліки_лише_полів_правил_без_оцінок(self):
+    def test_переліки_полів_правил_її_слів_і_прізвиська_без_оцінок(self):
+        from ядро.договір_розмови import ЧАСТИНИ_ЗАПИСУ
         переліки = зф.переліки("верх")
-        self.assertTrue(set(переліки) <= set(запис.поля_правил("верх")))
+        self.assertTrue(set(переліки) <= {*запис.поля_правил("верх"), *ЧАСТИНИ_ЗАПИСУ, *запис.ПОЛЯ_ПРІЗВИСЬКА})
+        self.assertTrue({п for п in запис.поля_правил("верх") if зф.перелік(п, "верх")} - зф.ОЦІНКИ <= set(переліки))
         self.assertFalse(set(переліки) & зф.ОЦІНКИ)
         self.assertIn("medium (ordinary shirting or suiting, medium folds)", переліки["thickness"])
 
@@ -114,6 +126,23 @@ class Застосувати(unittest.TestCase):
                    "крамниця": ["kind"]}
         стало = зф.застосувати(сандалі, читання({"toe_shape": {"value": "square (straight end)"}}))
         self.assertEqual((стало["код"]["toe_shape"], стало["код"]["toe_contour"]), ("open", "square"))
+
+    def test_прізвисько_з_полів_фото(self):
+        лосини = {"місце": "низ", "код": {"kind": "trousers", "fit": "regular", "construction": "woven",
+                                         "nickname": "jeans"}, "крамниця": ["kind"]}
+        стало = зф.застосувати(лосини, читання({"fit": {"value": "tight"}, "construction": {"value": "jersey"}}))
+        self.assertEqual(стало["код"]["nickname"], "leggings")
+        вязані = зф.застосувати(лосини, читання({"fit": {"value": "tight"}, "construction": {"value": "knit"}}))
+        self.assertEqual(вязані["код"]["nickname"], "leggings")  # в'язані тісні штани — теж лосини
+        self.assertIn("fit", зф.переліки("низ"))
+        self.assertIn("sheerness", зф.переліки("низ"))
+
+    def test_поля_прізвиська_ті_що_читають_умови(self):
+        дерево = ast.parse(inspect.getsource(запис._умови_прізвиська))
+        поля = {в.args[1].value for в in ast.walk(дерево) if isinstance(в, ast.Call) and isinstance(в.func, ast.Name)
+                and в.func.id in ("_зн", "_є") and len(в.args) > 1 and isinstance(в.args[1], ast.Constant)}
+        поля |= {"heel_cm"} if any(isinstance(в, ast.Name) and в.id == "_каблук" for в in ast.walk(дерево)) else set()
+        self.assertEqual(set(запис.ПОЛЯ_ПРІЗВИСЬКА), поля)
 
     def test_правила_читають_запис_з_фото(self):
         стало = зф.застосувати(ЗАПИС, читання({"length": {"between": ["hip", "mid_thigh"]},

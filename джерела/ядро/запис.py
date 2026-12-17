@@ -1033,7 +1033,8 @@ def _умови_прізвиська(к):
     return {
         "suit": lambda: вид == "set" and костюм(),
         "jeans": lambda: вид == "trousers" and різн == "denim",
-        "leggings": lambda: вид == "trousers" and _зн(к, "fit") == "tight" and _зн(к, "construction") == "jersey",
+        "leggings": lambda: вид == "trousers" and _зн(к, "fit") == "tight"
+                            and _зн(к, "construction") in ("jersey", "knit"),
         "longsleeve": lambda: вид == "t_shirt" and _зн(к, "sleeve_length") in ("wrist", "hand"),
         "polo": lambda: вид == "t_shirt" and _зн(к, "collar") == "shirt_collar" and any(
             isinstance(x, dict) and x.get("means") == "buttons" and x.get("where") == "neckline"
@@ -1060,6 +1061,13 @@ def _умови_прізвиська(к):
         "baseball_cap": lambda: вид == "cap" and _зн(к, "structure") == "soft",
         "flat_cap": lambda: вид == "cap" and _зн(к, "structure") == "rigid",
     }
+
+
+# Поля, які читають умови прізвиська (`_умови_прізвиська`): прізвиськом річ зве вона й картка, тож запис з фото читає
+# і їх (`запис_з_фото.переліки`). Тест звіряє перелік з умовами.
+ПОЛЯ_ПРІЗВИСЬКА = ("kind", "fabric_type", "material", "colour", "extras", "fastening", "fit", "construction",
+                   "sleeve_length", "collar", "hood", "silhouette", "length", "front_closure", "insulation",
+                   "shoe_height", "heel_shape", "heel_cm", "scarf_width", "structure")
 
 
 def прізвисько(код):
