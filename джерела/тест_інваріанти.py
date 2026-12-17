@@ -857,10 +857,13 @@ class Ядро_ВзуттяНаМорозіЗаТеплом(unittest.TestCase):
         каталог = [self._пара("none", insulation="none"), self._пара("легке", warmth="light"),
                    self._пара("літнє", shop_season=["summer"]), self._пара("тепле", warmth="warm"),
                    self._пара("черевик", "ankle_boots", insulation="none"),
-                   self._пара("лофери", "loafers", warmth="warm"), self._пара("гладка", tread="smooth"),
+                   self._пара("лофери", "loafers", warmth="warm"),
+                   self._пара("мокасини_хутро", "moccasins", insulation={"degree": "warm"}),
+                   self._пара("гладка", tread="smooth"),
                    self._пара("протектор_невідомий", tread="невідомо")]
         в_пулі, відкинуто = self._пул("frost", каталог)
-        self.assertEqual(в_пулі, {"none", "легке", "літнє", "тепле", "черевик", "протектор_невідомий"})
+        self.assertEqual(в_пулі, {"none", "легке", "літнє", "тепле", "черевик", "мокасини_хутро",
+                                  "протектор_невідомий"})
         self.assertEqual(відкинуто, {("лофери", "K-WEA-04", "shoes_not_boots"), ("гладка", "K-WEA-06", "smooth_sole_on_ice")})
 
     def test_сильний_мороз_вимагає_тепла_запису(self):
