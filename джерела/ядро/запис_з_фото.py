@@ -84,7 +84,17 @@ def _коди(поле, місце, частина=None):
 
 
 def _відповідь(відп, коди):
-    """Відповідь моделі про одне поле чи частину → (значення у формі відповіді моделі запису, слово поза переліком)."""
+    """Відповідь моделі про одне поле чи частину → (значення у формі відповіді моделі запису, слово поза переліком).
+    Значення без обгортки (`"denim"`, `["satin", "fine_knit"]`) і обгортки переліком (`[{"value": "denim"}]`) — те
+    саме `{"value": …}`: частина читачів наряду #6343 писала так, і форма не гасить прочитаного."""
+    if isinstance(відп, list) and відп and all(isinstance(x, dict) for x in відп):
+        if all(set(x) == {"value"} for x in відп):
+            відп = {"value": [з for x in відп for з in (x["value"] if isinstance(x["value"], list) else [x["value"]])]}
+        elif len(відп) == 1:
+            відп = відп[0]
+    if isinstance(відп, (str, int, float)) and not isinstance(відп, bool) or (
+            isinstance(відп, list) and відп and all(isinstance(x, str) for x in відп)):
+        відп = {"value": відп}
     if not isinstance(відп, dict):
         return "unknown", відп
     if "value" in відп:
