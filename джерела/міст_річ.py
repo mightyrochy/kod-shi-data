@@ -20,6 +20,7 @@ import внутрішня_мова as _ВМ
  "опис_фото": "вхід із показу (`речіЗФотоШаромП`): промпт, відповідь зору або факти за описом",
  "підпис_речі": "назва окремої речі під час додавання в гардероб",
  "опис_речі": "збережений опис однієї речі з фото для текстового виклику (`записЗаОписомП`)",
+ "body_evidence": "Visible body references for this garment from the vision step",
  "photo_kind": "Item type from the vision step, when it identified this photo item",
  "місце_речі": "слот речі з відповіді зору для текстового виклику (`записЗаОписомП`)",
  "відповідь_дочитування": "вхід із показу (`записЗаОписомП`): відповідь моделі на запит `дочитати` — поля правил, яких "
@@ -57,24 +58,27 @@ def річ_з_фото(вхід):
             опис = d.get("опис_речі")
             if not isinstance(опис, str) or not опис.strip():
                 return _json.dumps({"помилка": "нема опису речі"})
-            from ядро.item_record import SLOT_CODES, encode, internal_slot
+            from ядро.item_record import GARMENT_SLOTS, SLOT_CODES, body_evidence, encode, internal_slot
             місце = internal_slot(d.get("місце_речі"))
             if not isinstance(місце, str) or місце not in запис.МІСЦЯ:
                 місце = None
+            references = None
+            if "body_evidence" in d and (місце is None or місце in GARMENT_SLOTS):
+                references = body_evidence(d["body_evidence"])
             if "відповідь_моделі" not in d:
-                return _json.dumps({"промпт": запис.підказка_фактів(опис, місце),
+                return _json.dumps({"промпт": запис.підказка_фактів(опис, місце, references=references),
                                     "slot": SLOT_CODES.get(місце, "unknown")}, ensure_ascii=False)
             # ДОЧИТУВАННЯ: поля, які читають правила про річ цього місця, а відповідь їх не дала, модель дочитує з того
             # самого опису одним викликом (`дочитати`); показ шле його відповідь як `відповідь_дочитування`.
             р, поля = запис.record_description(
-                опис, d["відповідь_моделі"], місце, photo_kind=d.get("photo_kind"),
+                опис, d["відповідь_моделі"], місце, photo_kind=d.get("photo_kind"), references=references,
                 retry=(d["відповідь_дочитування"] or "") if "відповідь_дочитування" in d else None)
             record = encode(р)
             if місце is not None:
                 record["slot_source"] = "photo"
             вихід = {"мітки_речі": record}
             if поля:
-                вихід["дочитати"] = {"промпт": запис.підказка_фактів(опис, р.get("місце"), поля=поля), "поля": list(поля)}
+                вихід["дочитати"] = {"промпт": запис.підказка_фактів(опис, р.get("місце"), поля=поля, references=references), "поля": list(поля)}
             return _json.dumps(вихід, ensure_ascii=False)
         if d["опис_фото"] == "промпт":
             return _json.dumps(dict(промпт=_РФ.промпт_фото(d.get("фото"), d.get("власні"), d.get("помилка_формату"),

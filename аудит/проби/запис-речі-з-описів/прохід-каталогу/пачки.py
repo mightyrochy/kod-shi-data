@@ -1,5 +1,6 @@
 """Пачки проходу каталогу методом від фото (#6058, рішення менеджера 7791788436): речі одного місця по 8–10 з кадрами,
-переліки полів, які для цього місця читають правила, і запит малій моделі із зором. Моделі скрипт не кличе.
+переліки полів, які для цього місця читають правила (`ядро.запис_з_фото.переліки`), і запит малій моделі із зором.
+Моделі скрипт не кличе.
 
 З `джерела/`: python3 ../аудит/проби/запис-речі-з-описів/прохід-каталогу/пачки.py <фід.xml> <тека> <від> <до> [<розмір>]
 Речі каталогу беруться в порядку ід (`записи_речей`), з <від> до <до>, без речей «інше» й комплектів. Кадри
@@ -12,34 +13,12 @@ import sys
 from pathlib import Path
 
 sys.path.insert(0, os.getcwd())
-from ядро import запис, відтінки  # noqa: E402
+from ядро import відтінки  # noqa: E402
+from ядро.запис_з_фото import переліки  # noqa: E402
 from ядро.записи_речей import записи  # noqa: E402
 from фід_каталог import база_прогону  # noqa: E402
 
 ТУТ = Path(__file__).resolve().parent
-_ОЦІНКИ = {"dressiness", "warmth", "water_resistance", "water_protection", "shop_season", "shop_occasion", "purpose",
-           "breathability", "care", "shop_measurements", "fiber", "metal", "fineness", "plating", "uniform_status",
-           "denier", "colour"}
-_ПІДПОЛЯ = {"print": ["motif", "scale", "contrast", "placement"], "details": ["what", "where"],
-            "neckline": ["shape", "depth"], "fastening": ["means", "where"]}
-
-
-def перелік(поле, місце):
-    """Коди поля з короткою межею (довга межа — лише код)."""
-    сп = запис.ПОЛЯ[поле]["значення"]
-    if поле == "kind":
-        сп = сп["за_місцем"].get(місце, {})
-    if "коди" in сп:
-        межі = сп.get("межі") or {}
-        return [к if not межі.get(к) or len(межі[к]) > 45 else f"{к} ({межі[к]})" for к in сп["коди"]]
-    if "частини" in сп:
-        return {ч: list(сп["частини"][ч].get("коди") or ()) for ч in _ПІДПОЛЯ.get(поле, list(сп["частини"]))
-                if isinstance(сп["частини"].get(ч), dict)}
-    return None
-
-
-def переліки(місце):
-    return {п: сп for п in запис.поля_правил(місце) if п not in _ОЦІНКИ and (сп := перелік(п, місце))}
 
 
 def запит(пачка, вихід):

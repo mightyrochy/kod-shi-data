@@ -6,6 +6,7 @@ from unittest.mock import patch
 from ядро import величини, під_день, пул, розбір, руки, суд
 from ядро.поняття import Збій, Ситуація
 from ядро.тести.тест_вимоги_дня import _рядок
+from ядро.тести.тест_н2 import _відповідь as _відповідь_з_полями
 from ядро.тести.тест_склад_вимог import _номери
 
 
@@ -88,6 +89,77 @@ class ПриміркаНестачі(TestCase):
         єдиний, = кінець.exception.value[0]
         self.assertEqual(єдиний.номер, "o1")
         self.assertEqual([р["н"] for р in єдиний.речі], [біла, пара])
+
+    def test_названі_сережки_входять_до_примірки_взуття_і_лишаються_в_образі(self):
+        _, сукня, пара = self._добір(self.каталог[:-1])
+        сережки = [{"name": "Сережки", "kind": "drops"}]
+        for носіння in ([], [{"item": "a1", "near_face": "yes"}]):
+            with self.subTest(носіння=носіння):
+                self._почати(сукня, пара)
+                рядок = {"id": "o1", "items": [сукня], "additions": сережки}
+                if носіння:
+                    рядок["worn"] = носіння
+                контроль = {"id": "o2", "items": [сукня]}
+                повтор = self.обмін.send(_відповідь_з_полями(outfits=[рядок, контроль]))
+                підказки = json.loads(повтор.модель["messages"][0]["content"])["retry"]["outfits"]
+                self.assertEqual(підказки, [
+                    {**рядок, "missing": [{"kind": "shoes", "options": [пара]}]},
+                    {**контроль, "missing": [{"kind": "shoes", "options": []}]},
+                ])
+                with self.assertRaises(StopIteration) as кінець:
+                    self.обмін.send(_відповідь_з_полями(outfits=[dict(рядок, items=[сукня, пара])]))
+                образ, = кінець.exception.value[0]
+                додаток, = образ.додатки
+                self.assertEqual((додаток["н"], додаток["назва"], додаток["без_каталогу"]), ("a1", "Сережки", True))
+                self.assertEqual(образ.носіння, tuple(носіння))
+                вирок = суд.судити(образ, self.день, self.пул, {})
+                self.assertNotIsInstance(вирок, Збій)
+                self.assertFalse(any(з.правило == "K-CRA-07" for з in вирок.заяви))
+                self.assertEqual(вирок.чекліст["excess.one_metal"], {"стан": "немає_входу", "поле": "metal_tone"})
+
+    def test_носіння_за_чужою_адресою_не_дає_примірки(self):
+        _, сукня, пара = self._добір(self.каталог[:-1])
+        self._почати(сукня, пара)
+        рядок = {"id": "o1", "items": [сукня], "additions": [{"name": "Сережки", "kind": "drops"}],
+                 "worn": [{"item": "a2", "near_face": "yes"}]}
+        повтор = self.обмін.send(_відповідь_з_полями(outfits=[рядок]))
+        self.assertNotIn("outfits", json.loads(повтор.модель["messages"][0]["content"])["retry"])
+        with self.assertRaises(StopIteration) as кінець:
+            self.обмін.send(_відповідь_з_полями(outfits=[dict(рядок, items=[сукня, пара])]))
+        збій = кінець.exception.value[0]
+        self.assertIsInstance(збій, Збій)
+        self.assertIn("item outside outfit", збій.що)
+
+    def test_названі_сережки_у_продажу_не_вдягнені_до_вибору(self):
+        _, сукня, пара, сумка, сережки = self._добір([
+            *self.каталог[:-1],
+            _рядок("сумка", "сумка", kind="bag", metal_tone="yellow"),
+            dict(_рядок("сережки", "сережки", kind="drops", metal_tone="white"),
+                 url="https://example.org/сережки"),
+        ])
+        for носіння in ([], [{"item": "a1", "near_face": "yes"}]):
+            with self.subTest(носіння=носіння):
+                self._почати(сукня, пара, сумка, сережки)
+                рядок = {"id": "o1", "items": [сукня, сумка], "additions": [{"name": "Сережки", "kind": "drops"}]}
+                if носіння:
+                    рядок["worn"] = носіння
+                повтор = self.обмін.send(_відповідь_з_полями(outfits=[рядок]))
+                підказка = json.loads(повтор.модель["messages"][0]["content"])["retry"]
+                if носіння:
+                    self.assertNotIn("outfits", підказка)
+                    continue
+                склад, = підказка["outfits"]
+                self.assertEqual(склад["items"], [сукня, сумка])
+                self.assertEqual(склад["missing"], [{"kind": "shoes", "options": []}])
+                with self.assertRaises(StopIteration) as кінець:
+                    self.обмін.send(_відповідь_з_полями(outfits=[dict(рядок, items=[сукня, сумка, пара])]))
+                образ, = кінець.exception.value[0]
+                self.assertFalse(образ.додатки)
+                self.assertEqual(образ.запити_доповнень, tuple(рядок["additions"]))
+                вирок = суд.судити(образ, self.день, self.пул, {})
+                self.assertNotIsInstance(вирок, Збій)
+                заява, = [з for з in вирок.заяви if з.правило == "K-CRA-07"]
+                self.assertEqual(заява.речі, (пара,))
 
     def test_повтор_зберігає_першу_причину_відхилення_одного_номера(self):
         біла, жовта, пара1, пара2 = self._добір(self.каталог)

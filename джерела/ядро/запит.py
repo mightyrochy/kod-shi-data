@@ -1494,6 +1494,10 @@ def запит(вид, пул, ситуація, профіль, *, образи
         тіло["retry"]["instruction"] = (
             "For each unfinished outfit in retry.outfits, options were checked separately with its items. "
             "Choose for each missing need from its own options. If none works, revise the outfit.")
+        if any(о.get("additions") for о in приміряні):
+            тіло["retry"]["instruction"] += (
+                " Keep additions in their original order and preserve worn references when completing that outfit."
+                " A request awaiting catalogue choice is not yet a worn item.")
     п = _вікно(модель, фото, спроба)
     if isinstance(п, Збій):
         return п
