@@ -3792,11 +3792,17 @@ if _спільні:
 # Межа дня однієї речі (`ядро/придатність.причина`, суд однієї речі `ядро/суд.судити_річ`): код — причина, чому річ
 # обов'язкового виду не закриває свій вид у смузі дня; той самий код пул пише в «відкинуто» з межею «вид_дня».
 ЗАЯВИ.update({
-    "shoes_not_warm": "by their record these shoes do not warm in this frost: insulation none or light, or no known "
-                      "insulation and a warmth estimate that does not close the frost (a shop season without winter "
-                      "counts only when the record gives neither insulation nor warmth) (values: weather_band — the day's weather band code)",
-    "shoes_warmth_unknown": "the record does not say whether these shoes warm in this frost: neither insulation nor "
-                            "the shop season is known (values: weather_band — the day's weather band code)",
+    "shoes_not_warm": "by their record these shoes do not warm in this deep frost (below -8): insulation none or light, "
+                      "or no known insulation and a warmth estimate that does not close the frost (a shop season "
+                      "without winter counts only when the record gives neither insulation nor warmth) (values: "
+                      "weather_band — the day's weather band code)",
+    "shoes_not_boots": "in this frost (-8 to +2 and below) the closed outfit needs a closed boot or ankle boot, and by "
+                       "its record these shoes are another kind (values: weather_band — the day's weather band code)",
+    "shoes_type_unknown": "the record does not say whether these shoes are a boot or an ankle boot, which a frost day "
+                          "needs (values: weather_band — the day's weather band code)",
+    "shoes_warmth_unknown": "the record does not say whether these shoes warm in this deep frost: neither insulation "
+                            "nor the shop season nor warmth is known (values: weather_band — the day's weather band "
+                            "code)",
     "outerwear_not_closed": "in this frost this outer layer does not close the outfit: by its kind it is neither a "
                             "coat nor an outer jacket, or its front edges do not meet (values: weather_band — the "
                             "day's weather band code)",

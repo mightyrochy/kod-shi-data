@@ -128,7 +128,7 @@ class СезонВзуття(unittest.TestCase):
                                      ("тепле", "hot", "warmth_off_temperature"),
                                      ("демісезон", "hot", "season_off_temperature"),
                                      ("літо без утеплення в записі", "cold", "season_off_temperature"),
-                                     ("літо", "frost", "shoes_not_warm")):
+                                     ("літо", "frost", "shoes_not_boots")):
             with self.subTest(пара=назва, смуга=смуга):
                 ситуація = Ситуація(1, {"смуга_погоди": Факт(смуга, "форма")})
                 запис = self._без_утеплення("літо") if назва == "літо без утеплення в записі" else self.каталог[назва]
@@ -166,11 +166,15 @@ class СезонВзуття(unittest.TestCase):
         for назва, причина in (("відкрита_пʼята", "item_failed_weather_of_day"),
                                ("відкритий_носок", "item_failed_weather_of_day"),
                                ("тепла_відкрита_пʼята", "item_failed_weather_of_day"),
-                               ("демісезон", "shoes_not_warm")):
+                               ("зима", "shoes_not_boots")):
             with self.subTest(пара=назва):
                 вирок = під_день.судити(self.пари[назва], день)
                 self.assertIn(("K-WEA-04", "не", причина), вирок.осі)
                 self.assertEqual([п for п, _, _ in вирок.осі].count("K-WEA-04"), 1)
+        # закритий чобіт без утеплення закриває мороз; тепла вимагає лише сильний мороз (п.16, #6434)
+        self.assertIn(("K-WEA-04", "так", None), під_день.судити(self.пари["демісезон"], день).осі)
+        глибокий = під_день.день(Ситуація(1, {"смуга_погоди": Факт("deep_frost", "форма")}))
+        self.assertIn(("K-WEA-04", "не", "shoes_not_warm"), під_день.судити(self.пари["демісезон"], глибокий).осі)
 
     def test_названу_нею_пару_лишено_в_пулі(self):
         """Її прохання пропускає зимові лофери в теплий день."""
@@ -276,11 +280,12 @@ class СезонВзуття(unittest.TestCase):
         self.assertTrue(сезонний_гейт(неоднозначна), неоднозначна["findings"])
 
     def test_названа_пара_закриває_взуття_на_мороз(self):
-        """#5773 P2: названа демісезонна пара виконує прохання від пулу до суду."""
+        """#5773 P2: названа демісезонна пара виконує прохання від пулу до суду. Тепла вимагає лише сильний мороз
+        (паспорт Річ-запис-речі, п.16, #6434): у `frost` її й без назви тримає закритий чобіт."""
         пара = self.пари["демісезон"]
         запис = {"kind": ("boots",)}
         названі = (НазванаРіч("ці чоботи з Favorite Shoes", запис=запис, крамниця=пара.крамниця),)
-        погода = Факт("frost", "форма")
+        погода = Факт("deep_frost", "форма")
         день = Ситуація(1, {"смуга_погоди": погода, "названі_речі": названі})
         сукня = _запис("сукня", "сукня", тип="сукня")
         уггі = self.уггі
@@ -509,31 +514,56 @@ class ТканинаНеМаєПориРоку(unittest.TestCase):
 
 
 class ВзуттяВМорозЗаТеплом(unittest.TestCase):
-    """Ведуча каталогу (#6058, 14.12): ~670 пар у мороз мовчали (`shoes_warmth_unknown`) — правило брало лише ступінь
-    утеплення й сезон крамниці, а оцінку тепла запису (`warmth`) — ні, хоч вона є майже в кожної пари. Коли утеплення
-    й сезону запис не каже, пару судить тепло запису тим самим порогом, що й верхній шар (`придатність.тепло_закриває`)."""
+    """Паспорт Річ-запис-речі, п.16 (менеджер 17.12, #6434; корпус K-WEA-07): на −8…+2 вид закриває закритий чобіт чи
+    черевик, ступеня утеплення код не вимагає; у сильний мороз пару судить утеплення, сезон крамниці й тепло запису
+    (`придатність.тепло_закриває`; #6058, 14.12: без тепла запису ~670 пар мовчали)."""
 
     @staticmethod
     def _пара(**код):
         return читати({"id": "пара", "слот": "взуття", "назва": "пара", "ціна": 100,
                        "мітки_речі": {"місце": "взуття", "код": {"kind": "boots", **код}}})
 
-    def test_тепло_запису_судить_пару_без_утеплення_й_сезону(self):
+    def test_закритий_чобіт_закриває_мороз_без_вимоги_утеплення(self):
+        """Паспорт Річ-запис-речі, п.16 (менеджер 17.12, #6434): на −8…+2 вид закриває закритий чобіт чи черевик;
+        ступеня утеплення код не вимагає й записаного «none» не знімає. ДО: потрібне було «warm» чи зимове."""
+        from ядро import придатність
+
+        for код in ({}, {"warmth": "light"}, {"insulation": {"degree": "none"}}, {"insulation": "none"},
+                    {"warmth": "medium", "shop_season": ["spring_autumn"]}, {"shop_season": ["summer"]}):
+            with self.subTest(код=код):
+                self.assertIsNone(придатність.причина(self._пара(**код), "frost"))
+        self.assertIsNone(придатність.причина(читати({"id": "п", "слот": "взуття", "назва": "п", "ціна": 100,
+                          "мітки_речі": {"місце": "взуття", "код": {"kind": "ankle_boots"}}}), "frost"))
+        # інший вид чи невідомий вид вид не закриває
+        for вид, причина in (("loafers", "shoes_not_boots"), ("sneakers", "shoes_not_boots"),
+                             ({"не_певний": ["boots", "loafers"]}, "shoes_not_boots"), ("невідомо", "shoes_type_unknown")):
+            with self.subTest(вид=вид):
+                пара = читати({"id": "п", "слот": "взуття", "назва": "п", "ціна": 100,
+                               "мітки_речі": {"місце": "взуття", "код": {"kind": вид, "warmth": "warm"}}})
+                self.assertEqual(придатність.причина(пара, "frost"), причина)
+        self.assertIsNone(придатність.причина(читати({"id": "п", "слот": "взуття", "назва": "п", "ціна": 100,
+                          "мітки_речі": {"місце": "взуття", "код": {"kind": {"не_певний": ["boots", "ankle_boots"]}}}}),
+                          "frost"))
+
+    def test_тепло_запису_судить_пару_у_сильний_мороз(self):
         from ядро import придатність
 
         for тепло, причина in (("warm", None), ("medium", "shoes_not_warm"), ("light", "shoes_not_warm")):
             with self.subTest(тепло=тепло):
-                self.assertEqual(придатність.причина(self._пара(warmth=тепло), "frost"), причина)
+                self.assertEqual(придатність.причина(self._пара(warmth=тепло), "deep_frost"), причина)
         self.assertEqual(придатність.причина(self._пара(), "deep_frost"), "shoes_warmth_unknown")
         # утеплення й сезон крамниці кажуть першими
-        self.assertIsNone(придатність.причина(self._пара(warmth="light", insulation={"degree": "warm"}), "frost"))
+        self.assertIsNone(придатність.причина(self._пара(warmth="light", insulation={"degree": "warm"}), "deep_frost"))
         # сезон крамниці без «winter» — свідчення, лише коли мовчить і тепло запису (п.29; #6434): тепло, що закриває
         # мороз, пару тримає, тепло, що не закриває, і мовчання тепла — знімають
-        self.assertIsNone(придатність.причина(self._пара(warmth="warm", shop_season=["summer"]), "frost"))
-        self.assertIsNone(придатність.причина(self._пара(warmth={"не_певний": ["medium", "warm"]}, shop_season=["spring_autumn"]), "frost"))
-        self.assertEqual(придатність.причина(self._пара(warmth="medium", shop_season=["spring_autumn"]), "frost"),
+        self.assertIsNone(придатність.причина(self._пара(warmth="warm", shop_season=["summer"]), "deep_frost"))
+        self.assertIsNone(придатність.причина(self._пара(warmth={"не_певний": ["medium", "warm"]},
+                                                         shop_season=["spring_autumn"]), "deep_frost"))
+        self.assertEqual(придатність.причина(self._пара(warmth="medium", shop_season=["spring_autumn"]), "deep_frost"),
                          "shoes_not_warm")
-        self.assertEqual(придатність.причина(self._пара(shop_season=["spring_autumn"]), "frost"), "shoes_not_warm")
-        # відоме «none» тепло запису не перекриває (118 пар, #6434, — рішення про це за менеджером)
-        self.assertEqual(придатність.причина(self._пара(warmth={"не_певний": ["medium", "warm"]}, insulation={"degree": "none"}), "frost"),
+        self.assertEqual(придатність.причина(self._пара(shop_season=["spring_autumn"]), "deep_frost"),
+                         "shoes_not_warm")
+        # відоме «none» тепло запису не перекриває
+        self.assertEqual(придатність.причина(self._пара(warmth={"не_певний": ["medium", "warm"]},
+                                                        insulation={"degree": "none"}), "deep_frost"),
                          "shoes_not_warm")
