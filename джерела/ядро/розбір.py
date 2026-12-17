@@ -180,13 +180,9 @@ def _повнота(склад, пул, поле, образ=None):
         if причина == "missing":
             брак = tuple(в for в, чому in пропуски if чому == "missing")
             для_повтору = (образ, брак) if образ is not None and склад else None
-            raise Хибне(поле, f"missing required kind {вид}", для_повтору=для_повтору)
+            raise Хибне(поле, f"missing required kind {вид}", для_повтору=для_повтору, бракує=вид)
         if причина == "wish":
             raise Хибне(поле, f"required kind {вид} is not the one she asked for in her_wishes")
-        if пул.за_смугами:
-            нема = пул.виконання.смуги_без_закриття(вид, речі)
-            raise Хибне(поле, f"selected items cannot meet required kind {вид} in every possible weather band, "
-                              f"not met in: {', '.join(нема)}")
         raise Хибне(поле, f"required kind {вид} is not suitable for weather {пул.смуга_погоди}")
     _основа_складу({СЛОТИ[р.слот] for р in речі}, поле)
 
@@ -637,7 +633,8 @@ def замінити(образ, пул, прибрати, додати, дже�
         if {р["ід"] for р in речі}.intersection(р["ід"] for р in образ.додатки or ()):
             raise Хибне("swap", "replacement duplicates an addition")
     except Хибне as помилка:
-        return Збій("схема", "розбір", помилка.поле, помилка.чому)
+        return Збій("схема", "розбір", помилка.поле, помилка.чому,
+                        дані={"бракує": помилка.бракує} if помилка.бракує else None)
     носіння = носіння_примірки(образ.носіння, {прибрати: пул.записи[прибрати]},
                                {додати: пул.записи[додати]} if додати is not None else {})
     return Образ(ід=f"{образ.ід}:{джерело}", номер=образ.номер, рука=образ.рука, джерело=джерело,
@@ -669,10 +666,11 @@ def замінити_без_коду(образ, прибрати, нова, с�
         try:
             види = {СЛОТИ[р["слот"]] for р in речі}
             if СЛОТИ[стара["слот"]] == "shoes" and "shoes" not in види:
-                raise Хибне("items", "missing required kind shoes")
+                raise Хибне("items", "missing required kind shoes", бракує="shoes")
             _основа_складу(види, "items")
         except Хибне as помилка:
-            return Збій("схема", "розбір", помилка.поле, помилка.чому)
+            return Збій("схема", "розбір", помилка.поле, помилка.чому,
+                        дані={"бракує": помилка.бракує} if помилка.бракує else None)
     else:
         if (not нова.get("id") or нова["id"] in склад or нова.get("її")
                 or нова.get("слот") != (слот_нової or стара["слот"]) or not нова.get("назва")

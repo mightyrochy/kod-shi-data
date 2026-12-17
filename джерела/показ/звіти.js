@@ -350,7 +350,7 @@ function звітВердиктів(вс, коли){
       + '`corpus · rules_without_id=`, `catalogue`, `verdict`, `try_on`, `build`. '
       + 'ЗНАЧЕННЯ ПІСЛЯ «=» — ТЕЖ КОДИ Й ЧИСЛА (рядок 205, Ч-9): `pool · cuts=` називає причину '
       + 'кодом (`no_price`, `not_clothing_for_occasion`, `shoes_off_temperature`, '
-      + '`fabric_off_temperature`, `set_only_in_own_slot`, `marked_not_this`, '
+      + '`set_only_in_own_slot`, `marked_not_this`, '
       + '`wet_weather_material_veto`, `no_photo_shop_forbids`, `no_photo_none_opened`, `mourning_*`, '
       + 'а `person_veto:<слово>` і `person_hard_no:<слово>` несуть після двокрапки ЇЇ слово); '
       + '`choice_rejected · why=` — `choice_not_taken · outfit= · structural_blocker=` або '
