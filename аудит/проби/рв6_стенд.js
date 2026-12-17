@@ -7155,9 +7155,10 @@ function підсумокМоделі(){
       }, ОЦІНКА_ФІГУРИ[ід]);
       фото.push({name: 'obraz_' + ід + '.jpg', mimeType: 'image/jpeg', buffer: Buffer.from(б64, 'base64')});
     }
+    if (process.env.OTSINKA_FOTO){ фото.length = 0; for (const ф of process.env.OTSINKA_FOTO.split(',')) фото.push({name: path.basename(ф).replace(/[^\x20-\x7e]/g, 'x'), mimeType: 'image/jpeg', buffer: fs.readFileSync(ф)}); }
     await стор.setInputFiles('#оц-файл', фото);
-    await чекатиСтан(стор, 'фото оцінки: 2', () => ОЦ.фото.length === 2, null, 30000);
-    await стор.fill('#оц-питання', 'Чи поєднуються ці кольори між собою і чи підійдуть вони мені?');
+    await чекатиСтан(стор, 'фото оцінки: ' + фото.length, н => ОЦ.фото.length === н, фото.length, 30000);
+    await стор.fill('#оц-питання', process.env.OTSINKA_PYTANNIA || 'Чи поєднуються ці кольори між собою і чи підійдуть вони мені?');
     await знімок('otsinka_ekran', '#е-оцінка');
     const т0 = Date.now();
     let ДОТИК_О = 0, ДОТИК_ОСТАННІЙ_О = 0, ТАК_О = 0;
@@ -7263,6 +7264,15 @@ function підсумокМоделі(){
       await стор.click('#оц-так');
     }
     await чекатиСтан(стор, 'оцінка завершена (результат чи помилка)', () => !ОЦ.іде && (ОЦ.результат || (ОЦ.етапи || {}).помилка), null, 600000);
+    if (process.env.OTSINKA_DUMP){
+      await с(3000);
+      const д = await стор.evaluate(() => JSON.stringify({етапи: ОЦ.етапи, результат: ОЦ.результат, збої: ЖУРНАЛ_ЗБОЇВ_ЖІНЦІ_П,
+        картка_екран: (document.getElementById('оц-картка') || {}).innerText || ''}, null, 1));
+      fs.writeFileSync(process.env.OTSINKA_DUMP, д, 'utf8');
+      console.log('   ДАМП оцінки → ' + process.env.OTSINKA_DUMP);
+      await знімок('otsinka_kartka_dump', '#е-оцінка');
+      await браузер.close(); process.exit(0);
+    }
     /* РЯДОК 5813: час до картки від «Так» і від останнього дотику; `втрачено_мс` — скільки роботи ланцюга пропало на обрив */
     if (process.env.OTSINKA_DOTYK !== undefined){
       await чекатиСтан(стор, 'картка оцінки видна (#оц-картка, OTSINKA_DOTYK)', ВИДНО_ЕЛЕМЕНТ, '#оц-картка', 60000);
