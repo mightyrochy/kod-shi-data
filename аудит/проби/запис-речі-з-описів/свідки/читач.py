@@ -60,7 +60,7 @@ def кадри_речі(річ, кадри):
 
 def claude(модель, система, вміст, де, час=1500):
     вхід = json.dumps({"type": "user", "message": {"role": "user", "content": вміст}}) + "\n"
-    r = subprocess.run(["claude", "-p", "--model", модель, "--effort", "high", "--tools", "", "--strict-mcp-config",
+    r = subprocess.run(["claude", "-p", "--model", модель, "--effort", os.environ.get("EFFORT", "high"), "--tools", "", "--strict-mcp-config",
                         "--no-session-persistence", "--input-format", "stream-json", "--output-format", "stream-json",
                         "--verbose", "--system-prompt", система],
                        input=вхід, capture_output=True, text=True, timeout=час, cwd=str(де),
