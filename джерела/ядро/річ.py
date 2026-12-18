@@ -146,6 +146,8 @@ def _перевірити_мірку(поле, факт):
         return
     if факт.get("unit") != "cm" or not _числа_мірки(значення):
         raise ValueError("очікувано скінченне число або впорядковану вилку в сантиметрах")
+    if "name" in факт and (not isinstance(факт["name"], str) or not факт["name"]):
+        raise ValueError("очікувано назву мірки так, як її дала крамниця")
     if поле == "довжина_виробу":
         точка, похибка = факт.get("reference"), факт.get("uncertainty_cm")
         if точка is not None and (not isinstance(точка, str) or not точка):

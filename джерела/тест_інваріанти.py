@@ -2583,7 +2583,8 @@ vm.runInContext(fs.readFileSync('показ/розмова_ядра.js', 'utf8')
                                      "відповідь_моделі": json.dumps(фото, ensure_ascii=False)})
         речі = читання["речі"]
         self.assertEqual(речі[0]["мітки_речі"]["мірки_крамниці"]["довжина_виробу"],
-                         {"value": 81, "unit": "cm", "source": "крамниця", "reference": "пах", "uncertainty_cm": 2.0})
+                         {"value": 81, "unit": "cm", "source": "крамниця", "name": "Довжина крокового шва",
+                          "reference": "пах", "uncertainty_cm": 2.0})
         self.assertNotIn("мірки_крамниці", речі[1]["мітки_речі"])
         for зріст, мірки in zip((151, 183), self._ТІЛА):
             with self.subTest(зріст=зріст):
