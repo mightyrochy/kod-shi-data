@@ -10553,11 +10553,19 @@
          },
          {
           "const": "shoes_not_warm",
-          "description": "by their record these shoes do not warm in this frost: insulation none or light, or a shop season without winter (values: weather_band — the day's weather band code)"
+          "description": "by their record these shoes do not warm in this deep frost (below -8): insulation none or light, or no known insulation and a warmth estimate that does not close the frost (a shop season without winter counts only when the record gives neither insulation nor warmth) (values: weather_band — the day's weather band code)"
+         },
+         {
+          "const": "shoes_not_boots",
+          "description": "in this frost (-8 to +2 and below) the closed outfit needs a closed boot or ankle boot, and by its record these shoes are another kind (values: weather_band — the day's weather band code)"
+         },
+         {
+          "const": "shoes_type_unknown",
+          "description": "the record does not say whether these shoes are a boot or an ankle boot, which a frost day needs (values: weather_band — the day's weather band code)"
          },
          {
           "const": "shoes_warmth_unknown",
-          "description": "the record does not say whether these shoes warm in this frost: neither insulation nor the shop season is known (values: weather_band — the day's weather band code)"
+          "description": "the record does not say whether these shoes warm in this deep frost: neither insulation nor the shop season nor warmth is known (values: weather_band — the day's weather band code)"
          },
          {
           "const": "outerwear_not_closed",
