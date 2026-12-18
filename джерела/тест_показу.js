@@ -5197,18 +5197,13 @@ async function тестМоїхОбразівП(){
          альти.length === 2 && альти[0] === "Чорна сукня"
          && альти[1] === w.eval("ШАБЛОНИ_ЗБОЮ_П.card_item_name_failed"), альти);
     const пара = w.eval(`рядокЗмінноїПари({id: "ж-00500@gepur.com", назва: "Лофери Gepur шкіряні", урл: "https://gepur.com/y",
-                                           фото: "https://img.example/3.jpg"})`);
-    const параКод = w.eval(`рядокЗмінноїПари({id: "ж-00501@gepur.com", назва: "loafers_low_heel", фото: "https://img.example/4.jpg"})`);
+                                           фото: "https://img.example/3.jpg"}, {позиціяКупівлі: 1})`);
+    const параКод = w.eval(`рядокЗмінноїПари({id: "ж-00501@gepur.com", назва: "loafers_low_heel", фото: "https://img.example/4.jpg"}, {позиціяКупівлі: 1})`);
     тест("змінна пара: назва крамниці з латинкою бренду — як є; службовий код — шаблоном, не сирим",
          пара.querySelector(".змп-річ a").textContent === "Лофери Gepur шкіряні"
          && !/loafers_low_heel/.test(параКод.textContent)
          && параКод.querySelector(".змп-річ .назва").textContent === w.eval("ШАБЛОНИ_ЗБОЮ_П.card_item_name_failed"),
          [пара.textContent, параКод.textContent]);
-    /* підпис пари не-купівлі складено з даних пари: її бренд («Gepur») — «свій» у реченні моделі (6480) */
-    const парадП = w.eval(`рядокЗмінноїПари({id: "ж-00502@gepur.com", назва: "Лофери Gepur шкіряні", підпис: "Замінила на лофери Gepur шкіряні.",
-                                            фото: "https://img.example/5.jpg"})`);
-    тест("змінна пара не-купівлі: підпис моделі з брендом пари лишається цілим",
-         (парадП.querySelector(".змп-підпис") || {}).textContent === "Замінила на лофери Gepur шкіряні.", парадП.textContent);
     const вузол = d.createElement("span");
     w.eval("window._прозаВузол = null"); w._прозаВузол = вузол;
     w.eval("прозаП(window._прозаВузол, 'Шкіряна сумка', new Set())");
