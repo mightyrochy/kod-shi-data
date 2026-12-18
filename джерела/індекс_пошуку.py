@@ -95,7 +95,8 @@ def _вид_запису(native):
     вид=(мітки.get("код") or {}).get("kind")
     if isinstance(вид,dict):
         вид=вид.get("value")
-    return назва_виду(вид,мітки.get("місце")) if isinstance(вид,str) else None
+    місце=мітки.get("місце")
+    return назва_виду(вид,місце if isinstance(місце,str) else None) if isinstance(вид,str) else None
 
 
 def tags_for(offer, native, raw_slot, material):
