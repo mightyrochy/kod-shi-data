@@ -1,0 +1,28 @@
+{
+ "версія": 1,
+ "запит": {
+  "model": "claude-sonnet-5-5",
+  "max_tokens": 4000,
+  "messages": [
+   {
+    "role": "user",
+    "content": [
+     {
+      "type": "text",
+      "text": "{\"task\": {\"role\": \"You are a personal stylist. Put together one outfit for her case.\", \"rules\": [\"Items one per line, garments first, then shoes and accessories: what it is, cut, length, color with its hex code, fabric.\", \"An outer layer only when the weather needs it; in the warm or hot band there is none.\", \"Last, why this outfit works, in 3–4 sentences.\"], \"limits\": [\"Do not name lightness numbers, body measurements or height in numbers, or body-type labels, and do not say you had limits.\", \"The answer is plain text laid out as the rules say, not JSON.\"], \"language\": \"English\", \"answer\": \"OUTFIT_TEXT\", \"input\": [\"\\\"case\\\" — her case: the occasion, where and when, the weather, the dress code, her wishes and refusals — as codes, her own words as quotes; do not take an item that goes against her refusals or her words\", \"\\\"goal_zones\\\" — the body zones she wants to draw the eye away from, with any goal; keep these zones quiet; the rest of the look follows goal\"]}, \"case\": {\"her_day_in_words\": \"She is dressing for a workday at the office. She walks to work for 20 minutes. It is minus eight outside. It is snowing.\", \"goal\": \"not_said\", \"goal_priorities\": \"not_said\", \"goal_zones\": \"not_said\", \"intent\": [], \"wishes\": \"not_said\", \"refusals\": \"not_said\", \"jewelry\": \"not_said\", \"makeup\": \"not_said\", \"palette_scheme\": \"not_said\", \"named_items\": [], \"day\": {\"occasion\": {\"value\": \"work\", \"source\": \"її_слова\"}, \"role\": {\"value\": \"worker\", \"source\": \"вивела\"}, \"month\": \"unknown\", \"weekday\": \"unknown\", \"weather_band\": {\"value\": \"frost\", \"source\": \"її_слова\"}, \"wind_band\": \"unknown\", \"precipitation\": {\"value\": \"snow\", \"source\": \"її_слова\"}, \"movement\": {\"value\": \"walk\", \"source\": \"вивела\"}, \"walk_min\": {\"value\": 20, \"source\": \"її_слова\"}, \"surface\": \"unknown\", \"duration_hours\": \"unknown\", \"season\": {\"value\": \"winter\", \"source\": \"дата\"}, \"light\": \"unknown\", \"salt\": {\"value\": true, \"source\": \"код\", \"from\": [\"weather_band\", \"precipitation\"]}, \"dress_code\": \"unknown\", \"weather_band_range\": \"-8 to below 2 C\", \"stages\": [{\"place\": \"office\", \"outdoors\": \"unknown\", \"part_of_day\": \"unknown\", \"source\": \"її_слова\", \"occasion\": \"work\", \"stage\": 0, \"formality_range\": \"neat\", \"formality_branch\": \"business\"}], \"place\": \"office\", \"unknown\": [\"month\", \"weekday\", \"wind_band\", \"surface\", \"duration_hours\", \"light\", \"dress_code\"]}}}"
+     }
+    ]
+   }
+  ],
+  "temperature": 1
+ },
+ "відповідь": {
+  "status": 200,
+  "contentType": "application/json",
+  "headers": {
+   "x-model": "claude:sonnet"
+  },
+  "body": "{\"content\":[{\"type\":\"text\",\"text\":\"Fine-gauge merino turtleneck sweater, regular fit, hip length, deep burgundy #6D1F2E, merino wool\\nHigh-waisted wool-blend trousers, straight leg, full length to the ankle bone, charcoal #3A3D42, lined wool twill\\nThermal base layer leggings under the trousers, ankle length, black #1C1C1E, merino blend\\nKnee-length wool-blend coat, tailored with a notch collar, camel #B58B5E, double-faced wool with a wind-resistant finish\\nWaterproof leather ankle boots with a lug sole, black #1A1A1A, treated leather with a rubber outsole and a warm lining\\nThick ribbed knit socks, mid-calf, heather grey #8A8D91, wool blend\\nKnit beanie, close fit, charcoal #3A3D42, wool with a fleece lining\\nLong scarf, oversized, cream #EDE3D0, soft wool-cashmere blend\\nLined leather gloves, wrist length, black #1C1C1E, leather with a fleece lining\\nStructured tote bag, medium size, black #1A1A1A, water-resistant coated leather\\n\\nThis outfit keeps her warm and dry through a 20-minute walk in minus eight degrees and snow, with a thermal layer, a lined coat, a hat, gloves and a scarf. The lug-sole waterproof boots grip wet pavement and stand up to salt, and the full-length trousers keep slush off her ankles. Once she is inside, the merino turtleneck and tailored trousers look neat and businesslike, and the coat comes off easily. The burgundy against charcoal and camel gives a polished, warm winter palette.\"}],\"usage\":{\"input_tokens\":2118,\"output_tokens\":562},\"stop_reason\":\"end_turn\"}",
+  "секунд": 6.051
+ }
+}
