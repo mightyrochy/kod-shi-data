@@ -2670,6 +2670,12 @@ def _опис_keep_by():
     "print_family_close": "Measurements of the same kind show close scales in related prints. A soft caution.",
     "print_same_size": "Matching measurements show equal scales. Consider varying the scale.",
     "print_several_leads": "You assigned the lead to several prints. Consider which should lead.",
+    "print_power_clash": "two visible prints have no shared colour (not even a shared colour family) and no scale "
+                         "contract, and she did not name a bold intent: the prints compete instead of "
+                         "being a deliberate move. Consider giving them a shared colour or a clear scale difference",
+    "print_clash_needs_anchor": "two visible prints have no shared colour and no scale contract, and she named a bold "
+                                "intent, but the outfit has no visible solid neutral item to rest the eye on: a "
+                                "deliberate print clash needs a calm solid neutral anchor",
     "print_mix_no_shared_colour": "a mix of prints with no shared colour falls apart into two separate items "
                                   "(values: scale_spread — how far the scales are spread, from 0 to 1, when "
                                   "measured)",
@@ -4139,6 +4145,10 @@ def визначення_заяв(коди):
     # Її слова дня бачить стилістка в запиті й сама зважує, чи жінка просила такий стиль (рішення ведучої складання й
     # суду, #6544; так само т6 §3.7a): жінці код цього не каже, бо не знає, чи вона просила.
     "outfit_costume_one_genre": dict(recipient="stylist"),
+    # Корпус не називає ремонту зіткнення рисунків (R-PRN-05 — soft), тож заява йде стилістці й вирішує вона (рішення
+    # ведучої складання й суду, #6578).
+    "print_power_clash": dict(recipient="stylist"),
+    "print_clash_needs_anchor": dict(recipient="stylist"),
 }
 
 # ЇЙ У «НЕПЕРЕВІРЕНОМУ» — ПЕРЕЛІК ДОЗВОЛУ, А НЕ ЗАБОРОНИ (наряд `Прогін-текст-службове`, вади 3 і 10 живих

@@ -8838,6 +8838,14 @@
           "description": "You assigned the lead to several prints. Consider which should lead."
          },
          {
+          "const": "print_power_clash",
+          "description": "two visible prints have no shared colour (not even a shared colour family) and no scale contract, and she did not name a bold intent: the prints compete instead of being a deliberate move. Consider giving them a shared colour or a clear scale difference"
+         },
+         {
+          "const": "print_clash_needs_anchor",
+          "description": "two visible prints have no shared colour and no scale contract, and she named a bold intent, but the outfit has no visible solid neutral item to rest the eye on: a deliberate print clash needs a calm solid neutral anchor"
+         },
+         {
           "const": "print_mix_no_shared_colour",
           "description": "a mix of prints with no shared colour falls apart into two separate items (values: scale_spread — how far the scales are spread, from 0 to 1, when measured)"
          },
