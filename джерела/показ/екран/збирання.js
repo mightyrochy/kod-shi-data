@@ -133,7 +133,7 @@ let ГОДИННИК_ЗБИРАННЯ = null;
   const оп = полеВипадкуП('сц-опади');
   const опл = ОПАДИ.find(([о_])=>о_ === оп) || null;
   const пункт = (ікона, назва, значення) => {
-    const д = ел('div'); д.appendChild(іконка(ікона)); д.appendChild(елЖінціП('b', null, значення, undefined, своїЕкрануП())); { const тн = document.createTextNode(''); текстЖінціП(тн, назва, undefined, undefined, 'data'); д.appendChild(тн); } к.appendChild(д);
+    const д = ел('div'); д.appendChild(іконка(ікона)); д.appendChild(елЖінціП('b', null, значення, undefined)); { const тн = document.createTextNode(''); текстЖінціП(тн, назва, undefined, 'data'); д.appendChild(тн); } к.appendChild(д);
   };
   if (н) пункт(ІКОНИ_НАГОД[н.ключ] || 'день', 'сценарій', н.підпис);
   const відч = відчуттяКарткиП();

@@ -14,7 +14,7 @@ function чипП(текст, обрано, дія, зразки, додКлас
     сп.forEach(х=>{ const i = document.createElement('i'); i.style.background = х; з.appendChild(i); });
     ч.appendChild(з);
   }
-  const тв = document.createTextNode(''); текстЖінціП(тв, текст, undefined, undefined, 'data'); ч.appendChild(тв);
+  const тв = document.createTextNode(''); текстЖінціП(тв, текст, undefined, 'data'); ч.appendChild(тв);
   ч.onclick = дія;
   ч.onkeydown = е=>{ if (е.key === 'Enter' || е.key === ' '){ е.preventDefault(); дія(); } };
   return ч;
