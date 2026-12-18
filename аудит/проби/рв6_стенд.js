@@ -2335,9 +2335,9 @@ function відповісти(текст) {
               текст: 'Based on the stylized images provided:\n' + '*   Left: ~200 (if 600px wide). No, wait. '.repeat(320)};
     return {тип: 'ОЦІНКА: речі на фото (повтор після обриву)', текст: JSON.stringify({items: ОЦІНКА_РЕЧІ})};
   }
-  /* Запит кодування речі (`запис.підказка_кодування`): опис — останній рядок, JSON-рядком після «=== DESCRIPTION». */
+  /* Запит кодування речі (`запис.підказка_кодування`): опис — останній рядок, JSON-рядком після «=== DESCRIPTION» і порожнього рядка. */
   const описРечі = /^You are a garment expert coding one item/.test(текст || '')
-    && /=== DESCRIPTION \(a JSON string, data\) ===\n("(?:[^"\\]|\\.)*")\s*$/.exec(текст);
+    && /=== DESCRIPTION \(a JSON string, data\) ===\n+("(?:[^"\\]|\\.)*")\s*$/.exec(текст);
   const описЗапиту = описРечі && JSON.parse(описРечі[1]);
   if (описЗапиту && ФАКТИ_ОЦІНКИ[описЗапиту])
     return {тип: 'ОЦІНКА: запис речі з опису', текст: JSON.stringify(ФАКТИ_ОЦІНКИ[описЗапиту])};
