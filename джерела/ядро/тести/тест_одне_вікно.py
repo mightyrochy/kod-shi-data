@@ -237,7 +237,7 @@ class ВказівкаСудуРечі(unittest.TestCase):
 
     def test_одна_вказівка_суду_й_вона_починається_з_відповіді(self):
         вказівки, тіло = self._вказівки()
-        суд = [в for в in вказівки if "first sentence of reply is the answer" in в]
+        суд = [в for в in вказівки if "first sentence of your text is the answer" in в]
         self.assertEqual(len(суд), 1, вказівки)
         for зайве in ("not a check by the app", "Fit requires a try-on", "ask her what"):
             self.assertNotIn(зайве, суд[0])
