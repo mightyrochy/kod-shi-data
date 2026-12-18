@@ -3488,7 +3488,7 @@ def _опис_keep_by():
 # ~1 350 знаків кирилиці від коду на виклик. ЩО ТЕПЕР. На дроті — код порушення
 # (`language_gate.КОДИ_ПОРУШЕНЬ`: ід правила гейта → код) і збіги з її тексту; що не так і що
 # натомість, модель читає у визначенні коду. Українські `суть` і `дозволено` лишаються в гейті —
-# для звіту власника; ід правил у визначеннях кодів порушень мови на дріт не йдуть (Р-1, мова_046); ід у визначеннях
+# для звіту власника; ід правил у визначеннях кодів порушень мови на дріт не йдуть (Р-1); ід у визначеннях
 # `ЗАЯВИ` лишаються — це код внутрішньої мови (п.12), обидві моделі читають їх у `statement_codes`.
 ПОРУШЕННЯ_МОВИ = {
     "russian_in_text": "Russian in the text for her: a Russian word, ending or letter. Instead: the same "
@@ -3541,7 +3541,7 @@ def _опис_keep_by():
     "type_label_mechanism": "a typology label used as a MECHANISM rather than a vocabulary bridge. Instead: "
                             "the bridge translated into axes — the label outside, the axes inside (R-TYP-05)",
 }
-# ід правил у дужках — довідка для читача коду; на дріт вони не йдуть (Р-1, проба мова_046): визначення
+# ід правил у дужках — довідка для читача коду; на дріт вони не йдуть (Р-1): визначення
 # коду, що їде моделі, закінчується словами «натомість», а не «(R-NVB-02)».
 import re as _re_
 ПОРУШЕННЯ_МОВИ = {к: _re_.sub(r"\s*\((?:[RK]-[A-Z]+-[A-Z0-9]+(?:, )?)+\)\s*$", "", в) for к, в in ПОРУШЕННЯ_МОВИ.items()}
@@ -3881,6 +3881,12 @@ if _спільні:
                                               "décolleté and shoulders or back each count as one zone, and a day or "
                                               "business setting admits one, an evening two (values: zones — the bare "
                                               "zone codes; allowed — how many zones the day admits)",
+    # K-PUR-01 — виняток продукту про вузьке призначення: м'яка вісь (`правила_речі.М_ЯКІ`), суд складу цього речення поки не
+    # пише; сон поза домом — межа.
+    "narrow_purpose_off_the_occasion": "the item is made for one narrow purpose that her day does not name: beach or "
+                                       "holiday, home, sport or sleep (values: purpose — the item's purpose codes)",
+    "sleepwear_off_home": "the item is sleepwear and her day is not at home (values: purpose — the item's purpose "
+                          "codes)",
     "dressiness_unknown": "the item record does not give a dressiness level to compare with the occasion",
     "below_event_level": "the item is less dressy than the occasion calls for",
     "above_event_level": "the item is dressier than the occasion calls for",
@@ -4241,16 +4247,6 @@ def нота(*частини):
             continue
         вих.extend(ч if isinstance(ч, list) else [ч])
     return вих or None
-
-
-def дописати_ноту(карта, ключ, *частини):
-    """Заяви ДОПИСУЮТЬСЯ до ноти, яка вже стоїть у карті `ноти_слотів`, а не затирають її:
-    два місця кажуть про один слот (`композитор_збирання` до добору, `міст_пакет` після).
-    Віддає ноту слота, яка стала."""
-    нова = нота(карта.get(ключ), *частини)
-    if нова:
-        карта[ключ] = нова
-    return карта.get(ключ)
 
 
 # ПОВІДОМЛЕННЯ — те, що код віддає показу замість готової фрази. `ключ` каже, у яке

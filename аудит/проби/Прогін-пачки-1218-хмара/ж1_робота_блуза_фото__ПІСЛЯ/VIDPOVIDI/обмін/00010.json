@@ -1,0 +1,28 @@
+{
+ "версія": 1,
+ "запит": {
+  "model": "claude-sonnet-5-5",
+  "max_tokens": 4000,
+  "messages": [
+   {
+    "role": "user",
+    "content": [
+     {
+      "type": "text",
+      "text": "{\"task\": {\"role\": \"You read the description of an outfit and list its items as data.\", \"rules\": [\"One object per item — garment, shoes, bag, accessory, jewelry — in the order of the description, with its words and hex.\", \"One item carries one thing — of two alternatives list the first; a note in brackets is not an item.\", \"Slot \\\"accessory\\\" is for an item no other slot fits.\", \"\\\"is_outfit\\\" says whether the description is an outfit: no — when in place of items it has a refusal, a question or a note.\"], \"limits\": [\"Rely only on the input: do not invent what it does not contain.\", \"The answer is one JSON object following \\\"answer_schema\\\", without explanations and without ```.\"], \"language\": \"Ukrainian\", \"answer\": \"ITEM_LIST\", \"answer_schema\": {\"is_outfit\": \"yes|no\", \"items\": [{\"name\": \"<what the item is>\", \"details\": \"<its cut, length and fabric>\", \"slot\": \"top|bottom|dress|set|outerwear|shoes|bag|scarf|headwear|belt|tights|socks|jewelry|earrings|collar_necklace|necklace|brooch|bracelet|ring|glasses|gloves|watch|swimwear|underwear|accessory\", \"color_hex\": \"<#rrggbb or null>\", \"own\": \"<id from her_items or null>\", \"worn\": \"<true, or false when the description says the outfit goes without it>\"}]}, \"input\": [\"\\\"description\\\" — the outfit description\", \"\\\"her_items\\\" — her own items; an item of the description that is one of them gets its id in \\\"own\\\"\"]}, \"description\": \"Pale butter-yellow button-up blouse, relaxed straight cut with rounded shirttail hem, long sleeves with buttoned cuffs, #F3E5A5, lightweight textured woven fabric (your own, worn as it is)\\n\\nYour two-piece suit, jacket and matching bottom, worn as it is, no hex\\n\\nLong single-breasted overcoat, straight cut, hitting below the knee, charcoal #3A3F47, dense wool-cashmere blend\\n\\nAnkle boots, block heel, almond toe, near-black #2B2B2B, smooth leather with a grippy sole\\n\\nLong soft scarf, draped loosely, sage green #7D947C, brushed merino wool\\n\\nLined gloves, slim fit, wrist length, near-black #2B2B2B, leather with a soft knit lining\\n\\nWhy this works: your butter-yellow blouse is the bright spot of the look, and the suit over it makes a polished, professional base for the office. The charcoal coat and near-black boots keep everything grounded and warm enough for frosty weather, while the sage scarf near your face picks up the green of your eyes and sits well with your warm tones. The long coat line and sleek boots give an uninterrupted vertical line, so the whole outfit looks clean and composed. Everything is easy to layer and wear all day, from the cold commute to the desk.\", \"her_items\": [{\"id\": \"її-ф1\", \"name\": \"Pale Yellow Button-Up Blouse\"}]}"
+     }
+    ]
+   }
+  ],
+  "temperature": 1
+ },
+ "відповідь": {
+  "status": 200,
+  "contentType": "application/json",
+  "headers": {
+   "x-model": "claude:sonnet"
+  },
+  "body": "{\"content\":[{\"type\":\"text\",\"text\":\"{\\\"is_outfit\\\":\\\"yes\\\",\\\"items\\\":[{\\\"name\\\":\\\"Блуза на ґудзиках\\\",\\\"details\\\":\\\"вільний прямий крій із заокругленим подовженим низом, довгі рукави з манжетами на ґудзиках, легка фактурна тканина\\\",\\\"slot\\\":\\\"top\\\",\\\"color_hex\\\":\\\"#F3E5A5\\\",\\\"own\\\":\\\"її-ф1\\\",\\\"worn\\\":true},{\\\"name\\\":\\\"Дводільний костюм\\\",\\\"details\\\":\\\"жакет і підібраний до нього низ\\\",\\\"slot\\\":\\\"set\\\",\\\"color_hex\\\":null,\\\"own\\\":null,\\\"worn\\\":true},{\\\"name\\\":\\\"Довге пальто\\\",\\\"details\\\":\\\"однобортне, прямий крій, нижче коліна, щільна вовняно-кашемірова суміш\\\",\\\"slot\\\":\\\"outerwear\\\",\\\"color_hex\\\":\\\"#3A3F47\\\",\\\"own\\\":null,\\\"worn\\\":true},{\\\"name\\\":\\\"Черевики на щиколотку\\\",\\\"details\\\":\\\"блочний підбор, мигдалеподібний носок, гладка шкіра, рифлена підошва\\\",\\\"slot\\\":\\\"shoes\\\",\\\"color_hex\\\":\\\"#2B2B2B\\\",\\\"own\\\":null,\\\"worn\\\":true},{\\\"name\\\":\\\"Довгий м'який шарф\\\",\\\"details\\\":\\\"вільно задрапірований, щітковась мериносова вовна\\\",\\\"slot\\\":\\\"scarf\\\",\\\"color_hex\\\":\\\"#7D947C\\\",\\\"own\\\":null,\\\"worn\\\":true},{\\\"name\\\":\\\"Рукавички на підкладці\\\",\\\"details\\\":\\\"приталені, довжиною до зап'ястя, шкіра з м'якою трикотажною підкладкою\\\",\\\"slot\\\":\\\"gloves\\\",\\\"color_hex\\\":\\\"#2B2B2B\\\",\\\"own\\\":null,\\\"worn\\\":true}]}\"}],\"usage\":{\"input_tokens\":2219,\"output_tokens\":688},\"stop_reason\":\"end_turn\"}",
+  "секунд": 6.175
+ }
+}

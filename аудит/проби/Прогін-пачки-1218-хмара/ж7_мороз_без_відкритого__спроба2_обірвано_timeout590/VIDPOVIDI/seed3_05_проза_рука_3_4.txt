@@ -1,0 +1,23 @@
+── ПРОМПТ (2927 симв.) ──
+{"task": {"role": "You are a personal stylist. Put together one outfit for her case.", "rules": ["Items one per line, garments first, then shoes and accessories: what it is, cut, length, color with its hex code, fabric.", "An outer layer only when the weather needs it; in the warm or hot band there is none.", "Last, why this outfit works, in 3–4 sentences."], "limits": ["Do not name lightness numbers, body measurements or height in numbers, or body-type labels, and do not say you had limits.", "The answer is plain text laid out as the rules say, not JSON."], "language": "English", "answer": "OUTFIT_TEXT", "input": ["\"case\" — her case: the occasion, where and when, the weather, the dress code, her wishes and refusals — as codes, her own words as quotes; do not take an item that goes against her refusals or her words", "\"goal_zones\" — the body zones she wants to draw the eye away from, with any goal; keep these zones quiet; the rest of the look follows goal", "\"person\" — facts about her from her photo and measurements, without conclusions: colors in hex (one per measurement), sizes in cm"]}, "case": {"her_day_in_words": "She is going to work at the office. She is walking there. It is minus fifteen outside. It is snowing. She wants a warm, closed look. She wants winter boots and a coat in the look.", "goal": "not_said", "goal_priorities": "not_said", "goal_zones": "not_said", "intent": [], "wishes": "not_said", "refusals": "not_said", "jewelry": "not_said", "makeup": "not_said", "palette_scheme": "not_said", "named_items": [{"record": {"kind": ["boots"]}, "name": "зимовими чоботами", "shop": "unknown", "color": "unknown", "owned": false, "source": "її_слова"}, {"record": {"kind": ["coat"]}, "name": "пальтом", "shop": "unknown", "color": "unknown", "owned": false, "source": "її_слова"}], "day": {"occasion": {"value": "work", "source": "її_слова"}, "role": "unknown", "month": "unknown", "weekday": "unknown", "weather_band": {"value": "deep_frost", "source": "її_слова"}, "wind_band": "unknown", "precipitation": {"value": "snow", "source": "її_слова"}, "movement": {"value": "walk", "source": "вивела"}, "walk_min": "unknown", "surface": "unknown", "duration_hours": "unknown", "season": {"value": "winter", "source": "дата"}, "light": "unknown", "salt": {"value": true, "source": "код", "from": ["weather_band", "precipitation"]}, "dress_code": "unknown", "weather_band_range": "below -8 C", "stages": [{"place": "office", "outdoors": false, "part_of_day": "unknown", "source": "її_слова", "occasion": "work", "stage": 0, "formality_range": "neat", "formality_branch": "business"}], "place": "office", "unknown": ["role", "month", "weekday", "wind_band", "walk_min", "surface", "duration_hours", "light", "dress_code"]}}, "person": {"skin_hex": "#e5bfad", "hair_hex": "#c4b3a4", "eyes_hex": "#9093bd", "height_cm": 160, "girths_cm": {"shoulders": 100, "bust": 98, "waist": 88, "hips": 100}}}
+
+── ВІДПОВІДЬ (1627 симв., 6.2 с, HTTP 200) ──
+Fitted turtleneck sweater, regular length to the hip, charcoal grey (#4A4F57), fine merino wool
+
+Straight-leg trousers, full length to the ankle, deep navy (#26324A), thick wool crepe with a warm brushed lining
+
+Thermal opaque tights under the trousers, ankle length, black (#1C1C1E), soft cotton-blend knit
+
+Single-breasted coat, below-the-knee length, with a notch collar and a belt left loosely tied, dusty lavender-grey (#8C8AA8), dense wool-cashmere blend
+
+Winter ankle boots, mid-calf height, with a lugged rubber sole and a waterproof lining, black (#1C1C1E), sealed leather with a wool-felt lining
+
+Knit beanie, snug fit, soft grey (#B5B0AA), wool with a fleece lining
+
+Long scarf, wrapped twice at the neck, pale taupe (#C4B3A4), thick wool
+
+Lined gloves, wrist length, black (#1C1C1E), leather with a cashmere lining
+
+Large tote bag, structured shape, worn on the shoulder, dark charcoal (#33363D), water-resistant coated canvas
+
+This outfit works because every layer is made for minus fifteen and snow: the thermal tights, the lined trousers, the wool sweater and the long coat cover her fully, and the waterproof boots keep her feet dry and warm on a snowy walk. The navy and charcoal base looks neat and business-appropriate for the office, while the dusty lavender-grey coat picks up the soft blue-violet of her eyes. The taupe scarf echoes her hair color and brings warmth near her face, and the straight, uncluttered lines under a loosely belted coat keep the look calm and polished. Once she is inside, the coat, scarf, hat and gloves come off and the sweater and trousers still read as a complete office look.

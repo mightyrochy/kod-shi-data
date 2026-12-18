@@ -106,5 +106,8 @@
       "Keep every fact she stated about her day, what she refused and what she asked for; drop greetings and repetition.",
       "Never add a fact she did not state."
     ]
+  },
+  "фото_речі": {
+    "retry": "Return a full answer by answer_schema. The app keeps every item of previous_answer except the items in rejected: give each of those items again, fixed by its reason; the app takes only those items from this answer. When previous_answer is not a JSON object, give every item."
   }
 }

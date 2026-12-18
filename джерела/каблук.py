@@ -113,7 +113,7 @@ def _текст(назва, параметри=None, url=None):
     """
     п = параметри or {}
     ч = [назва or "", п.get("тип") or "", п.get("звідки_взято") or "",
-         url or п.get("джерело_url") or ""]
+         url or ""]
     return " ".join(ч).lower()
 
 

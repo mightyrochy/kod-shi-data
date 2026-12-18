@@ -149,7 +149,7 @@ def _відмови():
 # її рука, звіряє `ситуація._Записи`.
 _З_КАРТКИ = {"type": "boolean", "const": True,
             "description": "true when you understood it from the occasion she chose on the card (situation_so_far, "
-                           "source hand), not from her words; then no words"}
+                           "source hand), not from her words; then no words and no derived (it is derived by construction)"}
 
 
 def _факт(опис):
