@@ -21,6 +21,7 @@ import copy
 import re
 
 import slots as _СЛОТИ
+from ядро.договір_розмови import РІЧ_З_ЇЇ_СЛІВ as _РІЧ_З_ЇЇ_СЛІВ
 from ядро.пошук_покупки import ПАРАМЕТРИ as ПАРАМЕТРИ_ПОШУКУ
 
 ІНСТРУМЕНТИ = {
@@ -149,16 +150,25 @@ from ядро.пошук_покупки import ПАРАМЕТРИ as ПАРАМ�
     # (`ядро/інструменти_розмови.py`) і віддає результат тій самій моделі розмови — вона відповідає їй сама. Показ
     # дістає лише картку результату (`частини.результат`), власного виконавця в `інструментомП` у них нема.
     "judge_item": {
-        "робить": "оцінити для неї річ з її фото чи з її опису тим самим судом однієї речі, що й добір",
-        "для_моделі": "reads the item from her photos and judges it for her body, colouring and, when asked, her day",
+        "робить": "оцінити для неї річ — з її фото, з її слів чи з образу на екрані — тим самим судом однієї речі, що й добір",
+        "для_моделі": "reads the item from her photos, from her words or from her screen and judges it for her body, "
+                      "colouring and, when asked, her day",
         "коли": "she asks about a particular item: how it suits her, its colour or cut, whether or which to buy, "
                 "what to wear it with",
+        # Річ береться з самого виклику: фото, її слова про річ — записані моделлю, або ід речей образів на екрані. День
+        # тут не джерело: річ, про яку вона лише питає, днем не записується.
         "вхід": {"type": "object", "additionalProperties": False, "properties": {
             "photos": {"type": "array", "items": {"type": "string", "minLength": 1},
                        "description": "ids of her photos of the item, from photos of her messages"},
-            "item_words": {"type": "array", "items": {"type": "integer", "minimum": 1},
-                           "description": "numbers of her words naming the item when there is no photo of it"},
+            "item": {**_РІЧ_З_ЇЇ_СЛІВ,
+                     "description": "the item she names in words and has no photo of, written like a named item: "
+                                    "record is what she said it is, colour and hers as she said, words are the "
+                                    "numbers of her words about it"},
+            "screen_items": {"type": "array", "minItems": 1, "items": {"type": "string", "minLength": 1},
+                             "description": "ids from looks_on_screen: the items of the looks she sees now that "
+                                            "she asks about"},
             "for_day": {"type": "boolean", "description": "true only when she asks about it for her day"}}},
+        "переліки": {"screen_items": "looks_on_screen"},
         "вихід": {"type": "object", "required": ["done"], "properties": {
             "done": {"type": "boolean", "description": "чи річ прочитано й оцінено"}}},
         "показ": "без картки: відповідь моделі з результату суду",
@@ -271,8 +281,19 @@ from ядро.пошук_покупки import ПАРАМЕТРИ as ПАРАМ�
                                 "опис": "gamuts and available bases"}}
 
 
-def _вхід(ім, підготувати_основи):
+def _без_посилань(схема):
+    """Схема без `$ref`: форма, що не несе `$defs` (старий мовний шар), бачить запис речі лише як об'єкт."""
+    if isinstance(схема, dict):
+        return {"type": "object"} if "$ref" in схема else {к: _без_посилань(з) for к, з in схема.items()}
+    if isinstance(схема, list):
+        return [_без_посилань(з) for з in схема]
+    return схема
+
+
+def _вхід(ім, підготувати_основи, з_записом=False):
     вхід = ІНСТРУМЕНТИ[ім]["вхід"]
+    if not з_записом:
+        вхід = _без_посилань(вхід)
     if ім != "set_palette" or not підготувати_основи:
         return вхід
     підготовка = {"type": "boolean", "const": True, "description":
@@ -281,11 +302,12 @@ def _вхід(ім, підготувати_основи):
     return {**вхід, "properties": {**вхід["properties"], "prepare_base": підготовка}}
 
 
-def схема_виклику(*, підготувати_основи=False):
-    """JSON Schema частини `tool` відповіді ходу: один виклик інструмента з переліку з його аргументами."""
+def схема_виклику(*, підготувати_основи=False, з_записом=False):
+    """JSON Schema частини `tool` відповіді ходу: один виклик інструмента з переліку з його аргументами. `з_записом` —
+    схема ядра, що несе `$defs.item_record` і посилається на нього (запис речі в аргументі `judge_item.item`)."""
     return {"type": "object", "additionalProperties": False, "required": ["name"],
             "description": "one call of a tool listed under Tools in codes, only when her new message asks the app to do it",
-            "oneOf": [{"properties": {"name": {"const": ім}, "args": copy.deepcopy(_вхід(ім, підготувати_основи))}}
+            "oneOf": [{"properties": {"name": {"const": ім}, "args": copy.deepcopy(_вхід(ім, підготувати_основи, з_записом))}}
                       for ім in ІНСТРУМЕНТИ],
             "properties": {"name": {"enum": list(ІНСТРУМЕНТИ)}, "args": {"type": "object"}}}
 
@@ -418,8 +440,9 @@ def звірити_переліки(результат, d):
         частина = ІНСТРУМЕНТИ[виклик["name"]].get("частини", {}).get(арг)
         є = [з[ПЕРЕЛІКИ[ім]["поля"]["id"]] for з in _перелік(d, ім)
              if частина is None or з.get(ПЕРЕЛІКИ[ім]["поля"]["part"]) == частина]
-        if ід is not None and ід not in є:
-            вади.append("tool.args.%s: %s is not an id of %s; ids: %s" % (арг, ід, ім, ", ".join(є) or "none"))
+        for один in ід if isinstance(ід, list) else () if ід is None else (ід,):
+            if один not in є:
+                вади.append("tool.args.%s: %s is not an id of %s; ids: %s" % (арг, один, ім, ", ".join(є) or "none"))
     if not вади:
         return результат
     р = dict(результат, частини={к: в for к, в in результат["частини"].items() if к != "tool"})
@@ -441,7 +464,15 @@ def для_ядра(d):
     палітра = _перелік(d, "palette_options")
     частини = [о.get("частина") for о in палітра]
     підготувати_основи = "gamut" in частини and "base" not in частини
+    # ід речі образу на екрані → ід речі в каталозі: модель бачить лише перший, суд ядра бере річ за другим
+    речі_екрана = {}
+    for з in _перелік(d, "looks_on_screen"):
+        if isinstance(з.get("річ"), str) and з["річ"]:
+            речі_екрана[з["ід"]] = з["річ"]
+        elif з.get("вигадана") is True:   # описана річ без крамниці: каталогу не має, суд бере те, що на картці
+            речі_екрана[з["ід"]] = {"назва": str(з.get("назва") or ""), "слот": з.get("слот"),
+                                    "деталі": str(з.get("деталі") or "")}
     return {"перелік": list(коди_для_промпту(підготувати_основи=підготувати_основи)[1:]),
-            "схема": схема_виклику(підготувати_основи=підготувати_основи),
-            "переліки": переліки_промпту(d), "ід": ід}
+            "схема": схема_виклику(підготувати_основи=підготувати_основи, з_записом=True),
+            "переліки": переліки_промпту(d), "ід": ід, "речі_екрана": речі_екрана}
 

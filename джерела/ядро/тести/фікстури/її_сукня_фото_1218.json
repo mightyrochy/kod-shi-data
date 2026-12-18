@@ -1,0 +1,241 @@
+{
+ "джерело": "Прохід через міст 18.12 (PR #6490), `запис/обміни.jsonl` виклики 2–3 і `запис-2/стан_idb_кінець.json`: перше повідомлення «оцю свою синю сукню» + фото; відповідь читання фото (виклик 3) — шість речей, сукня `owner mine`; `власні` — її слова, як пішли в запит фото; запис сукні (`мітки_речі`) — з Ситуації кінця проходу.",
+ "названі_речі": [
+  {
+   "уривок": "оцю свою синю сукню",
+   "запис": {
+    "kind": [
+     "dress"
+    ]
+   },
+   "назва": "невідомо",
+   "як_назвала": "свою синю сукню",
+   "крамниця": "невідомо",
+   "колір": "blue",
+   "її_річ": true,
+   "джерело": "її_слова"
+  }
+ ],
+ "власні": [
+  {
+   "name": {
+    "free_text": "оцю свою синю сукню",
+    "lang": "uk"
+   },
+   "status": "has",
+   "item_type": "dress",
+   "color_name": "blue"
+  }
+ ],
+ "фото": [
+  {
+   "id": "ф1",
+   "width": 620,
+   "height": 970
+  }
+ ],
+ "відповідь_фото": "{\"items\":[{\"photo\":\"ф1\",\"body_evidence\":[\"hem\",\"fit\"],\"description\":\"Navy blue long jersey dress with a fitted bodice and a flared, flowing skirt. It has a keyhole-style neckline with a decorative embroidered placket in turquoise, orange and white zigzag patterns, with a ring pendant at the end and beaded strands near the neck. Only the lower part of the neckline is visible. A border of gold-and-black printed fabric shows at the hem, which looks like a layered underskirt.\",\"name\":\"Navy embroidered long dress\",\"slot\":\"dress\",\"kind\":\"dress_generic\",\"owner\":\"mine\",\"frame\":{\"left\":110,\"top\":0,\"right\":720,\"bottom\":985}},{\"photo\":\"ф1\",\"body_evidence\":[\"cuff\",\"fit\"],\"description\":\"Black sheer chiffon long open jacket or overlay with long semi-sheer sleeves. It hangs open at the front in long flowing panels that reach nearly to the hem of the dress. The fabric is lightweight and translucent.\",\"name\":\"Black sheer open long jacket\",\"slot\":\"outerwear\",\"kind\":\"jacket\",\"owner\":\"unknown\",\"frame\":{\"left\":20,\"top\":0,\"right\":560,\"bottom\":960}},{\"photo\":\"ф1\",\"body_evidence\":[],\"description\":\"Red semi-sheer, textured scarf or panel with a subtle tonal print. It hangs loosely down the front right side of the dress, with a draped, gathered shape and an uneven lower edge. It may be a dupatta or an underlayer, which is uncertain.\",\"name\":\"Red printed sheer drape\",\"slot\":\"scarf\",\"kind\":\"scarf_generic\",\"owner\":\"unknown\",\"frame\":{\"left\":275,\"top\":150,\"right\":480,\"bottom\":880}},{\"photo\":\"ф1\",\"body_evidence\":[],\"description\":\"Draped scarf or dupatta with a geometric chevron print in blue, turquoise and black. It hangs down the left side of the body in a narrow vertical panel.\",\"name\":\"Blue geometric print scarf\",\"slot\":\"scarf\",\"kind\":\"scarf_generic\",\"owner\":\"unknown\",\"frame\":{\"left\":65,\"top\":100,\"right\":165,\"bottom\":855}},{\"photo\":\"ф1\",\"body_evidence\":[],\"description\":\"Thin gold-tone bangles stacked on the left wrist.\",\"name\":\"Gold bangles\",\"slot\":\"bracelet\",\"kind\":\"bracelet\",\"owner\":\"unknown\",\"frame\":{\"left\":135,\"top\":315,\"right\":215,\"bottom\":375}},{\"photo\":\"ф1\",\"body_evidence\":[],\"description\":\"Thin delicate bracelet with a small triangle charm on the right wrist.\",\"name\":\"Triangle charm bracelet\",\"slot\":\"bracelet\",\"kind\":\"bracelet\",\"owner\":\"unknown\",\"frame\":{\"left\":415,\"top\":305,\"right\":465,\"bottom\":355}}]}",
+ "мітки_речі_ф1": {
+  "slot": "dress",
+  "code": {
+   "material": "textile",
+   "construction": "jersey",
+   "fabric_type": "jersey_fine",
+   "exposure": {
+    "open_back": "unknown",
+    "open_shoulders": "unknown",
+    "midriff_exposure": "none",
+    "cutout_where": "keyhole-style neckline",
+    "slit_height": "none"
+   },
+   "shoulder_position": "unknown",
+   "shoulder_symmetry": "unknown",
+   "fit_zones": "fitted bodice, flared flowing skirt",
+   "hem_finish": "border of gold-and-black printed fabric showing at hem, looks like layered underskirt",
+   "dressiness_basis": "jersey knit with embroidered ethnic trim and beads; ordinary social wear",
+   "colour_regions": "navy body; placket turquoise, orange and white; hem border gold and black",
+   "colour_evidence": "description names navy blue, turquoise, orange, white, gold and black",
+   "register": [
+    {
+     "style": "ukrainian_ethno",
+     "confidence": "medium"
+    },
+    {
+     "style": "boho",
+     "confidence": "low"
+    }
+   ],
+   "details": [
+    {
+     "what": "embroidery",
+     "where": "neckline",
+     "count": "solid",
+     "scale": "medium",
+     "motif": "geometric"
+    },
+    {
+     "what": "beads",
+     "where": "neckline",
+     "count": "several",
+     "scale": "small"
+    },
+    {
+     "what": "tiers",
+     "where": "hem",
+     "count": "one_or_two",
+     "scale": "medium"
+    },
+    {
+     "what": "flare",
+     "where": "skirt",
+     "count": "solid",
+     "scale": "large"
+    },
+    {
+     "what": "panels",
+     "where": "front",
+     "count": "one_or_two",
+     "scale": "medium"
+    }
+   ],
+   "collar": "none",
+   "pockets": "unknown",
+   "structure": "soft",
+   "drape": "fluid",
+   "surface": "smooth",
+   "print": [
+    {
+     "motif": "geometric",
+     "technique": "embroidered",
+     "scale": "medium",
+     "direction": "diagonal",
+     "placement": "placed",
+     "contrast": "high",
+     "density": "dense",
+     "geometry": "angles",
+     "where": "neckline"
+    },
+    {
+     "motif": "ornament",
+     "technique": "printed",
+     "scale": "medium",
+     "direction": "horizontal",
+     "placement": "border",
+     "contrast": "high",
+     "density": "dense",
+     "geometry": "mixed",
+     "where": "hem"
+    }
+   ],
+   "metal_tone": "unknown",
+   "hardware_tones": [
+    {
+     "part": "ring pendant",
+     "tone": "unknown"
+    }
+   ],
+   "kind": "dress",
+   "colour": [
+    {
+     "shade": "dark_blue"
+    },
+    {
+     "shade": "strong_greenish_blue"
+    },
+    {
+     "shade": "strong_orange"
+    },
+    {
+     "shade": "white"
+    },
+    {
+     "shade": "strong_yellowish_brown"
+    },
+    {
+     "shade": "black"
+    }
+   ],
+   "colour_placements": [
+    {
+     "role": "ground",
+     "part": "body",
+     "shade": "dark_blue",
+     "name": "navy blue"
+    },
+    {
+     "role": "trim",
+     "part": "front",
+     "shade": "strong_greenish_blue",
+     "name": "turquoise"
+    },
+    {
+     "role": "trim",
+     "part": "front",
+     "shade": "strong_orange",
+     "name": "orange"
+    },
+    {
+     "role": "trim",
+     "part": "front",
+     "shade": "white",
+     "name": "white"
+    },
+    {
+     "role": "trim",
+     "part": "hem",
+     "shade": "strong_yellowish_brown",
+     "name": "gold"
+    },
+    {
+     "role": "trim",
+     "part": "hem",
+     "shade": "black",
+     "name": "black"
+    }
+   ],
+   "colour_name": "navy",
+   "shine": "matte",
+   "sheerness": "opaque",
+   "thickness": "medium",
+   "front_closure": "closed",
+   "fastening": "unknown",
+   "hood": "none",
+   "neckline": {
+    "shape": "u",
+    "depth": "unknown"
+   },
+   "sleeve_length": "unknown",
+   "armhole": "unknown",
+   "sleeve_shape": "unknown",
+   "silhouette": "flared",
+   "fit": "unknown",
+   "waistline": "unknown",
+   "length": "unknown",
+   "extras": "unknown",
+   "other_observations": "Keyhole-style neckline with embroidered placket in zigzag patterns, ring pendant at the end of the placket, beaded strands near the neck. Only the lower part of the neckline is visible. Gold-and-black printed border at hem resembles a layered underskirt.",
+   "dressiness": "everyday–neat",
+   "warmth": "medium",
+   "purpose": [
+    "everyday",
+    "evening"
+   ],
+   "slot": "dress",
+   "stretch": "stretch"
+  },
+  "complete": true,
+  "from_shop": [],
+  "shop_says": {},
+  "description": "Navy blue long jersey dress with a fitted bodice and a flared, flowing skirt. It has a keyhole-style neckline with a decorative embroidered placket in turquoise, orange and white zigzag patterns, with a ring pendant at the end and beaded strands near the neck. Only the lower part of the neckline is visible. A border of gold-and-black printed fabric shows at the hem, which looks like a layered underskirt.",
+  "errors": [
+   "extras: порожній перелік"
+  ],
+  "slot_source": "photo",
+  "raw": {
+   "body_evidence": [
+    "fit",
+    "hem"
+   ],
+   "photo_kind": "dress_generic"
+  }
+ }
+}

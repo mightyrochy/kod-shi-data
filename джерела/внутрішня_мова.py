@@ -2138,14 +2138,26 @@ def _опис_keep_by():
     # ── АКЦЕНТ СХЕМИ СКЛАДЕНОГО ОБРАЗУ (`ядро/величини/акцент.py`; корпус K-PAL-18) — роль нейтралі кольору кожної речі
     # з її запису ──
     "outfit_scheme_accent_absent": "the colour scheme chosen for the day gives the accent to some places of the "
-                                   "outfit, and every item in those places is a neutral for certain, so the "
-                                   "outfit carries no colour accent (values: scheme — scheme code). An accent is "
-                                   "a colour that cannot be a neutral; there is no chroma threshold. Said only "
-                                   "when each such item is surely a neutral by its record: an item whose colour "
-                                   "may be a colour, an item whose record is silent or an addition from outside "
-                                   "the catalogue keeps it unsaid. Repair: for an item named, items for the same "
-                                   "place whose colour cannot be a neutral, each already tried in this outfit; "
-                                   "taking one is your choice",
+                                   "outfit, and the outfit carries no colour accent there: either no item of the "
+                                   "outfit stands in those places, or every item in them is a neutral for certain "
+                                   "(values: scheme — scheme code; pool — \"held\" only when this judgement "
+                                   "saw the pool of the hand and it held an item for those places whose colour "
+                                   "cannot be a neutral, so keeping none is a choice against the scheme, not a "
+                                   "shortage of stock; absent when the judgement had no pool and says nothing "
+                                   "about it). An accent is a colour that cannot be a "
+                                   "neutral; there is no chroma threshold. Said only when each item there is "
+                                   "surely a neutral by its record: an item whose colour may be a colour, an item "
+                                   "whose record is silent, an addition from outside the catalogue, and — for the "
+                                   "jewellery places — jewellery she named herself keep it unsaid. Repair: for an "
+                                   "item named, items for the same place whose colour cannot be a neutral, each "
+                                   "already tried in this outfit; taking one is your choice. An empty place has no "
+                                   "repair: adding an item is the stylist's choice, the code does not ask for it",
+    "outfit_scheme_accent_absent_no_pool_item": "the colour scheme chosen for the day gives the accent to some "
+                                                "places of the outfit, the outfit carries no colour accent there, "
+                                                "and the pool of this hand holds no item for those places whose "
+                                                "colour cannot be a neutral: a shortage of stock in the "
+                                                "catalogue, not a choice against the scheme — do not blame the "
+                                                "selection (values: scheme — scheme code). No repair",
     "outfit_value_flat": "the large items of the outfit (tops, bottoms, dresses, sets, outer layers) sit within one "
                          "step of lightness for certain and share one surface texture, so the outfit reads flat "
                          "(values: surface — the surface texture code). A step is a lightness difference of 10 on "
@@ -4102,7 +4114,7 @@ def визначення_заяв(коди):
         "item_length_unknown_outside_contour", "dividing_line_item_length_unknown", "cut_unknown_form_default",
         "items_register_unknown", "size_is_label_not_fit", "dress_formality_no_photo_score",
         "item_type_unknown_dress_code_unchecked", "photo_shared_by_other_products",
-        "scheme_promised_accent_all_neutral")},
+        "scheme_promised_accent_all_neutral", "outfit_scheme_accent_absent_no_pool_item")},
     **{"cannot_tell_" + к: dict(recipient="journal") for к in (
         "item_holds_scheme_hue", "accent_role_chroma", "complementary_pair_leads", "look_follows_her_combinations",
         "item_carries_interest", "items_intensity_match", "accent_echoed", "look_contrast_matches_hers",

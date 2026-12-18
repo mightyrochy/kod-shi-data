@@ -35,9 +35,10 @@ class ColourPlacements(unittest.TestCase):
                                       {"role": "motif", "shade": "white", "part": "body"},
                                       {"role": "detail", "name": "pewter", "part": "belt"}]}
         description = "Black dress with white flowers, black cuff edging and a pewter belt."
-        prompt = records.підказка_фактів(description, "сукня")
-        self.assertIn("colour_placements", json.loads(prompt.split("Vocabulary: ")[1].splitlines()[0])["code"])
-        item = read(decode(encode(records.з_опису(description, json.dumps({"code": code}), "сукня"))))
+        prompt = records.підказка_кодування(description, "сукня")
+        self.assertIn(records._картка_поля("colour_placements"), prompt)
+        self.assertNotIn("share", records._картка_поля("colour_placements"))
+        item = read(decode(encode(records.з_опису(description, json.dumps({"code": code, "basis": {}}), "сукня"))))
         rows = placements(item)
         self.assertEqual([(row["part"], row["role"]) for row in rows],
                          [("body", "ground"), ("cuff", "trim"), ("body", "motif"), ("belt", "detail")])

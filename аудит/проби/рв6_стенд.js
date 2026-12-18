@@ -382,7 +382,7 @@ let провалів = 0;
      FOTO_STEND=1 — намальоване фото речі в чаті тим самим входом, що FOTO_RECHI (без файлу ззовні);
      DO=kartky     — завершити після знімка і запису виданих карток.
      SMUGA_POGODY=<код> — вибрати смугу поля «Надворі» в аркуші нагоди перед розмовою.
-     SMUGA_VITRU=<0|1|2>, REAGENTY=<0|1> — плитки «Вітер» і «Реагенти на дорогах» того самого аркуша (наряд
+     SMUGA_VITRU=<calm|moderate|strong>, REAGENTY=<0|1> — плитки «Вітер» і «Реагенти на дорогах» того самого аркуша (наряд
        Ядро-поля-форми-в-ситуації: «чи на вітер і сіль образ інший, ніж без них»).
      OTSINKA=0     — пропустити сцену 6 (Л-6, «Оціни мій образ»: два фото → оцінка → картка);
      OTSINKA=poroznia — сцена 6, коли модель відповіла `{"items": []}` (рядок 239): чесне повідомлення замість картки;
@@ -1315,11 +1315,11 @@ const ОЦІНКА_РЕЧІ = [
    frame: {left: 80, top: 230, right: 490, bottom: 850}},
   {photo: 'ф2', name: 'burgundy ankle boots', description: 'burgundy leather ankle boots', slot: 'shoes', color: 'burgundy', pattern: 'solid', formality: 6, in_outfit: false,
    frame: {left: 510, top: 230, right: 920, bottom: 850}}];
-/* Записи речей сцени 6 з їхніх описів: показ питає запис кожної речі окремим викликом (`запис.підказка_фактів`),
-   як живий шлях; коди — зі словника запису. */
+/* Записи речей сцени 6 з їхніх описів: показ питає запис кожної речі окремим викликом (`запис.підказка_кодування`),
+   як живий шлях; коди — з кодбука запису. */
 /* Скільки опор «що вдало» суд дав останньому запиту оцінки: блок «Що вдало» на картці — лише з них. */
 let ОПОР_В_ЗАПИТІ_ОЦІНКИ = null;
-const ФАКТИ_ОЦІНКИ = {"fitted khaki blazer, plain weave, single-breasted": {"code": {"kind": "blazer", "colour": [{"shade": "grayish_olive"}], "print": "none", "silhouette": "fitted", "length": "hip"}, "estimates": {"dressiness": "formal–very_smart", "purpose": ["office"]}}, "light blue draped shirt, plain": {"code": {"kind": "shirt", "colour": [{"shade": "light_blue"}], "print": "none", "fit": "regular"}, "estimates": {"dressiness": "neat–smart", "purpose": ["office"]}}, "burgundy leather mini skirt": {"code": {"kind": "skirt", "colour": [{"shade": "dark_purplish_red"}], "print": "none", "material": {"uncertain": ["leather", "faux_leather"]}, "length": "mid_thigh"}, "estimates": {"dressiness": "neat–formal"}}, "cream leather ankle boots": {"code": {"kind": "ankle_boots", "colour": [{"shade": "yellowish_white"}], "print": "none"}, "estimates": {"dressiness": "everyday"}}, "burgundy leather ankle boots": {"code": {"kind": "ankle_boots", "colour": [{"shade": "dark_purplish_red"}], "print": "none"}, "estimates": {"dressiness": "smart–formal"}}};
+const ФАКТИ_ОЦІНКИ = {"fitted khaki blazer, plain weave, single-breasted": {"code": {"kind": "blazer", "colour": [{"shade": "grayish_olive"}], "print": "none", "silhouette": "fitted", "length": "hip", "dressiness": "formal–very_smart", "purpose": ["office"]}, "basis": {}}, "light blue draped shirt, plain": {"code": {"kind": "shirt", "colour": [{"shade": "light_blue"}], "print": "none", "fit": "regular", "dressiness": "neat–smart", "purpose": ["office"]}, "basis": {}}, "burgundy leather mini skirt": {"code": {"kind": "skirt", "colour": [{"shade": "dark_purplish_red"}], "print": "none", "material": {"uncertain": ["leather", "faux_leather"]}, "length": "mid_thigh", "dressiness": "neat–formal"}, "basis": {}}, "cream leather ankle boots": {"code": {"kind": "ankle_boots", "colour": [{"shade": "yellowish_white"}], "print": "none", "dressiness": "everyday"}, "basis": {}}, "burgundy leather ankle boots": {"code": {"kind": "ankle_boots", "colour": [{"shade": "dark_purplish_red"}], "print": "none", "dressiness": "smart–formal"}, "basis": {}}};
 /* П-4: відповіді помічниці й стилістки англійською (з шаром) — їхнім українським відповідником,
    як їх переклала б перекладачка; інше — null (далі — інші таблиці заглушки) */
 const українськоюВідповіді = т => {
@@ -2335,9 +2335,12 @@ function відповісти(текст) {
               текст: 'Based on the stylized images provided:\n' + '*   Left: ~200 (if 600px wide). No, wait. '.repeat(320)};
     return {тип: 'ОЦІНКА: речі на фото (повтор після обриву)', текст: JSON.stringify({items: ОЦІНКА_РЕЧІ})};
   }
-  const описРечі = /^Read the input as data\. Return JSON in the form \{"code"/.test(текст || '') && /Description: "([^"]*)"\s*$/.exec(текст);
-  if (описРечі && ФАКТИ_ОЦІНКИ[описРечі[1]])
-    return {тип: 'ОЦІНКА: запис речі з опису', текст: JSON.stringify(ФАКТИ_ОЦІНКИ[описРечі[1]])};
+  /* Запит кодування речі (`запис.підказка_кодування`): опис — останній рядок, JSON-рядком після «=== DESCRIPTION» і порожнього рядка. */
+  const описРечі = /^You are a garment expert coding one item/.test(текст || '')
+    && /=== DESCRIPTION \(a JSON string, data\) ===\n+("(?:[^"\\]|\\.)*")\s*$/.exec(текст);
+  const описЗапиту = описРечі && JSON.parse(описРечі[1]);
+  if (описЗапиту && ФАКТИ_ОЦІНКИ[описЗапиту])
+    return {тип: 'ОЦІНКА: запис речі з опису', текст: JSON.stringify(ФАКТИ_ОЦІНКИ[описЗапиту])};
   if (об && об.task && відповідьЗадачі(об) === 'PHOTO_ITEMS' && об.outfit === true)
     return {тип: 'ОЦІНКА: речі на фото', текст: JSON.stringify({items: process.env.OTSINKA === 'poroznia' ? []
       : process.env.OTSINKA === 'bezfoto' ? ОЦІНКА_РЕЧІ.map(({photo, ...р}) => р) : ОЦІНКА_РЕЧІ})};
