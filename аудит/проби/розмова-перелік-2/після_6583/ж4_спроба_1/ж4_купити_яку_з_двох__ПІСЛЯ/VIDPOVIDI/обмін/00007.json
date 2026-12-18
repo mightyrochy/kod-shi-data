@@ -1,0 +1,28 @@
+{
+ "версія": 1,
+ "запит": {
+  "model": "claude-sonnet-5-5",
+  "max_tokens": 4000,
+  "messages": [
+   {
+    "role": "user",
+    "content": [
+     {
+      "type": "text",
+      "text": "{\"task\": {\"role\": \"You are a personal stylist. Put together one outfit for her case.\", \"rules\": [\"Items one per line, garments first, then shoes and accessories: what it is, cut, length, color with its hex code, fabric.\", \"An outer layer only when the weather needs it; in the warm or hot band there is none.\", \"Last, why this outfit works, in 3–4 sentences.\"], \"limits\": [\"Do not name lightness numbers, body measurements or height in numbers, or body-type labels, and do not say you had limits.\", \"The answer is plain text laid out as the rules say, not JSON.\"], \"language\": \"English\", \"answer\": \"OUTFIT_TEXT\", \"input\": [\"\\\"case\\\" — her case: the occasion, where and when, the weather, the dress code, her wishes and refusals — as codes, her own words as quotes; do not take an item that goes against her refusals or her words\", \"\\\"goal_zones\\\" — the body zones she wants to draw the eye away from, with any goal; keep these zones quiet; the rest of the look follows goal\"]}, \"case\": {\"goal\": \"not_said\", \"goal_priorities\": \"not_said\", \"goal_zones\": \"not_said\", \"intent\": [], \"wishes\": \"not_said\", \"refusals\": \"not_said\", \"jewelry\": \"not_said\", \"makeup\": \"not_said\", \"palette_scheme\": \"not_said\", \"named_items\": [], \"day\": {\"occasion\": \"unknown\", \"role\": \"unknown\", \"month\": \"unknown\", \"weekday\": \"unknown\", \"weather_band\": {\"value\": \"frost\", \"source\": \"дата\"}, \"wind_band\": \"unknown\", \"precipitation\": \"unknown\", \"formality\": \"unknown\", \"movement\": \"unknown\", \"walk_min\": \"unknown\", \"surface\": \"unknown\", \"duration_hours\": \"unknown\", \"season\": {\"value\": \"winter\", \"source\": \"дата\"}, \"formality_range\": \"unknown\", \"light\": \"unknown\", \"salt\": \"unknown\", \"dress_code\": \"unknown\", \"weather_band_range\": \"-8 to below 2 C\", \"stages\": [], \"unknown\": [\"occasion\", \"role\", \"month\", \"weekday\", \"wind_band\", \"precipitation\", \"formality\", \"movement\", \"walk_min\", \"surface\", \"duration_hours\", \"formality_range\", \"light\", \"salt\", \"dress_code\"]}}}"
+     }
+    ]
+   }
+  ],
+  "temperature": 1
+ },
+ "відповідь": {
+  "status": 200,
+  "contentType": "application/json",
+  "headers": {
+   "x-model": "claude:sonnet"
+  },
+  "body": "{\"content\":[{\"type\":\"text\",\"text\":\"Insulated wool coat, single-breasted, knee-length, charcoal (#36454F), heavy wool-cashmere blend\\nThermal merino base layer, fitted crew neck, hip-length, ivory (#F2EDE4), fine-gauge merino\\nChunky turtleneck sweater, relaxed fit, hip-length, oatmeal (#D8CBB5), wool-alpaca knit\\nHigh-waisted straight-leg trousers, full-length, deep navy (#1F2A44), lined wool twill\\nOpaque fleece-lined tights, worn under the trousers, black (#1A1A1A), soft microfiber\\nInsulated ankle boots, lug-sole, waterproof, dark brown (#3E2C23), treated leather with shearling lining\\nWool-blend beanie, snug fit, camel (#B88B5A), soft merino-blend knit\\nLong scarf, generous wrap, heather gray (#9A9A9A), brushed wool\\nLined gloves, touchscreen-friendly fingertips, black (#1A1A1A), leather with cashmere lining\\nStructured crossbody bag, medium size, dark brown (#3E2C23), smooth leather\\n\\nThis outfit is built for frost, so every layer earns its place: a thin merino base, a thick knit, and a lined wool coat trap heat without feeling bulky. The tonal palette of navy, oatmeal, and charcoal with warm brown and camel accents looks calm and put together, and it works for nearly any plans you may have. The straight trousers and relaxed sweater create a clean, easy line, while the hat, scarf, and gloves keep the extremities warm. Waterproof, lug-soled boots add grip and insulation for cold, possibly slippery ground.\"}],\"usage\":{\"input_tokens\":1953,\"output_tokens\":579},\"stop_reason\":\"end_turn\"}",
+  "секунд": 6.048
+ }
+}
