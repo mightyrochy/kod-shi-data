@@ -1,0 +1,18 @@
+{
+ "час": "2026-12-18T12:00:31.774Z",
+ "секунд": 1.8,
+ "статус": 200,
+ "помилка": null,
+ "запит": [
+  {
+   "type": "image",
+   "media_type": "image/jpeg",
+   "base64_симв": 61292
+  },
+  {
+   "type": "text",
+   "text": "{\"task\": {\"role\": \"Photo 1 is a woman. Dress her in the outfit below.\", \"rules\": [\"Change only the clothes on photo 1: her face, body, pose, hands, hair, light, background, framing and angle stay exactly as on photo 1.\", \"One image with one frame: the same single woman filling the frame, in the proportions of photo 1.\"], \"limits\": [\"Rely only on the input: do not invent what it does not contain.\", \"The answer is one image and no text.\"], \"input\": [\"\\\"items_without_photo\\\" — the outfit items that have no photo, with all that is known about them; she wears them too: draw them from this description\", \"\\\"how_to_wear\\\" — how the items are worn; follow it\"]}, \"items_without_photo\": [{\"slot\": \"top\", \"name\": \"Светр з V-вирізом\", \"color\": \"unknown\", \"color_hex\": \"#6D1F34\", \"details\": \"тонкої в'язки, трохи приталений, довжина до стегон, мериносова вовна\"}, {\"slot\": \"bottom\", \"name\": \"Атласна спідниця міді\", \"color\": \"unknown\", \"color_hex\": \"#1C1C1E\", \"details\": \"крій по косій, довжина до середини литки, матовий атласний крепе\"}, {\"slot\": \"tights\", \"name\": \"Матові колготки\", \"color\": \"unknown\", \"color_hex\": \"#222222\", \"details\": \"напівпрозорі матові, 40 den, суміш нейлону та еластану\"}, {\"slot\": \"outerwear\", \"name\": \"Тренч з поясом\", \"color\": \"unknown\", \"color_hex\": \"#B58B5A\", \"details\": \"однобортний, довжина до коліна, з поясом, водовідштовхувальна бавовняна габардин\"}, {\"slot\": \"shoes\", \"name\": \"Черевики на блочному каблуці\", \"color\": \"unknown\", \"color_hex\": \"#1A1A1A\", \"details\": \"мигдалеподібний носок, блочний каблук 6 см, водостійка шкіра\"}, {\"slot\": \"accessory\", \"name\": \"Компактна парасолька\", \"color\": \"unknown\", \"color_hex\": \"#111111\", \"details\": \"автоматична, водонепроникний тканий купол\"}, {\"slot\": \"bag\", \"name\": \"Структурована сумка\", \"color\": \"unknown\", \"color_hex\": \"#1A1A1A\", \"details\": \"гладка шкіра\"}, {\"slot\": \"earrings\", \"name\": \"Сережки-краплі\", \"color\": \"unknown\", \"color_hex\": \"#C9A24B\", \"details\": \"маленькі та тонкі, полірований метал\"}], \"how_to_wear\": [\"Зав’яжи пояс тренча на талії, щоб приталений светр під ним не губив форму.\", \"Одягни сережки і залиш шию відкритою, бо V-виріз светра гарно покаже їхній блиск.\"]}"
+  }
+ ],
+ "відповідь": "I can't generate images, so I can't produce the edited photo of her in this outfit. This app needs an image-generation or image-editing model for this step."
+}

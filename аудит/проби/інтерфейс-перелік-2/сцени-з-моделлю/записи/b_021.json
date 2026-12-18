@@ -1,0 +1,18 @@
+{
+ "час": "2026-12-18T11:56:26.173Z",
+ "секунд": 3.5,
+ "статус": 200,
+ "помилка": null,
+ "запит": [
+  {
+   "type": "image",
+   "media_type": "image/jpeg",
+   "base64_симв": 61292
+  },
+  {
+   "type": "text",
+   "text": "{\"task\": {\"role\": \"Photo 1 is a woman. Dress her in the outfit below.\", \"rules\": [\"Change only the clothes on photo 1: her face, body, pose, hands, hair, light, background, framing and angle stay exactly as on photo 1.\", \"One image with one frame: the same single woman filling the frame, in the proportions of photo 1.\"], \"limits\": [\"Rely only on the input: do not invent what it does not contain.\", \"The answer is one image and no text.\"], \"input\": [\"\\\"items_without_photo\\\" — the outfit items that have no photo, with all that is known about them; she wears them too: draw them from this description\", \"\\\"how_to_wear\\\" — how the items are worn; follow it\"]}, \"items_without_photo\": [{\"slot\": \"dress\", \"name\": \"Сукня з запахом\", \"color\": \"unknown\", \"color_hex\": \"#6E2A3B\", \"details\": \"V-подібний виріз, довгі рукави, довжина трохи нижче коліна, м'який матовий джерсі-креп з легкою еластичністю\"}, {\"slot\": \"tights\", \"name\": \"Матові колготи\", \"color\": \"unknown\", \"color_hex\": \"#2B2523\", \"details\": \"матова текстура, тонкий трикотаж із нейлону\"}, {\"slot\": \"outerwear\", \"name\": \"Тренч з поясом\", \"color\": \"unknown\", \"color_hex\": \"#B08457\", \"details\": \"однобортний з поясом, довжина до коліна, водовідштовхувальна бавовняна габардина\"}, {\"slot\": \"shoes\", \"name\": \"Черевики на блоці\", \"color\": \"unknown\", \"color_hex\": \"#3B2A22\", \"details\": \"мигдалеподібний носок, стійкий блочний підбор, водостійко оброблена гладка шкіра\"}, {\"slot\": \"bag\", \"name\": \"Структурована сумка\", \"color\": \"unknown\", \"color_hex\": \"#3B2A22\", \"details\": \"структурована, середньо-коротка шлейка, гладка шкіра\"}, {\"slot\": \"earrings\", \"name\": \"Тонкі підвіски\", \"color\": \"unknown\", \"color_hex\": \"#C9A24B\", \"details\": \"тонкі видовжені, поліроване метал\"}, {\"slot\": \"accessory\", \"name\": \"Складна парасолька\", \"color\": \"unknown\", \"color_hex\": \"#2B2B33\", \"details\": \"однотонна, водовідштовхувальний нейлон\"}], \"how_to_wear\": [\"Зав’яжи пояс тренча на талії поверх запаху сукні, щоб силует лишався чітким навіть у теплі п’ятнадцять градусів.\", \"Одягни сережки без іншої біжутерії: сукня матова, тому їхній поліровані блиск вистачить для охайного образу.\"]}"
+  }
+ ],
+ "відповідь": "I can't generate images, so I can't dress her in this outfit. This app gave me only text output, and a picture of the new look would need an image-generation model.\n\nFor the styling itself, the plan is a burgundy (#6E2A3B) wrap dress with a V-neck, long sleeves and a hem just below the knee. Over it goes a camel (#B08457) belted trench, tied at the waist. She'd wear matte dark tights (#2B2523) and dark brown (#3B2A22) block-heel boots with almond toes. A structured dark brown leather bag, thin polished gold drop earrings (#C9A24B) and a charcoal folding umbrella (#2B2B33) complete it."
+}
