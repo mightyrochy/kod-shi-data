@@ -3144,8 +3144,8 @@ async function тестМоїхОбразівП(){
         промпти.push(п);
         const р = відповіді.shift();
         if (!р) throw new Error("Немає відповіді в тесті інструментів");
-        /* інструмент ядра (пошук, довідка): та сама модель відповідає з його результату одним полем `reply` */
-        if (тіло.tool_result) return {текст: JSON.stringify({reply: р.reply})};
+        /* інструмент ядра (пошук, довідка): та сама модель відповідає з його результату звичайним текстом */
+        if (тіло.tool_result) return {текст: р.reply};
         const quote = тіло.conversation.filter(р => р.words).at(-1)?.text;
         const дані = {reply: р.reply, need: р.tool?.name === "find_item" ? "item" : р.tool?.name === "app_help" ? "app" : "none",
           ...(р.tool ? {app_action: {intent: "requested", quote, tool: р.tool}} : {})};
@@ -6120,7 +6120,7 @@ async function тестМоїхОбразівП(){
         const тіло = JSON.parse(з.модель.messages[0].content);
         запитиРозмови.push(тіло);
         if (тіло.tool_result && збійРезультату) return {збій: збійРезультату};
-        if (тіло.tool_result) return {текст: JSON.stringify(відповідьРезультату)};
+        if (тіло.tool_result) return {текст: відповідьРезультату.reply ?? "{}"};
         return {текст: JSON.stringify(заДоговоромРозмови(номериСлів(хід, з), з.модель.response_format.json_schema.schema))};
       };
       w.__містПанелі = async (ім, вх) => {
