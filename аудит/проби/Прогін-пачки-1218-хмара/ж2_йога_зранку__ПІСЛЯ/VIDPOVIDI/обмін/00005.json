@@ -1,0 +1,28 @@
+{
+ "версія": 1,
+ "запит": {
+  "model": "claude-sonnet-5-5",
+  "max_tokens": 4000,
+  "messages": [
+   {
+    "role": "user",
+    "content": [
+     {
+      "type": "text",
+      "text": "{\"task\": {\"role\": \"You are a personal stylist. Put together one outfit for her case.\", \"rules\": [\"Items one per line, garments first, then shoes and accessories: what it is, cut, length, color with its hex code, fabric.\", \"An outer layer only when the weather needs it; in the warm or hot band there is none.\", \"Last, why this outfit works, in 3–4 sentences.\"], \"limits\": [\"Do not name lightness numbers, body measurements or height in numbers, or body-type labels, and do not say you had limits.\", \"The answer is plain text laid out as the rules say, not JSON.\"], \"language\": \"English\", \"answer\": \"OUTFIT_TEXT\", \"input\": [\"\\\"case\\\" — her case: the occasion, where and when, the weather, the dress code, her wishes and refusals — as codes, her own words as quotes; do not take an item that goes against her refusals or her words\", \"\\\"goal_zones\\\" — the body zones she wants to draw the eye away from, with any goal; keep these zones quiet; the rest of the look follows goal\", \"\\\"person\\\" — facts about her from her photo and measurements, without conclusions: colors in hex (one per measurement), sizes in cm\"]}, \"case\": {\"her_day_in_words\": \"She is going to a yoga session. The yoga is in the morning.\", \"goal\": \"not_said\", \"goal_priorities\": \"not_said\", \"goal_zones\": \"not_said\", \"intent\": [], \"wishes\": \"not_said\", \"refusals\": \"not_said\", \"jewelry\": \"not_said\", \"makeup\": \"not_said\", \"palette_scheme\": \"not_said\", \"named_items\": [], \"day\": {\"occasion\": {\"value\": \"sport\", \"source\": \"вивела\"}, \"role\": \"unknown\", \"month\": \"unknown\", \"weekday\": \"unknown\", \"weather_band\": {\"value\": \"frost\", \"source\": \"дата\"}, \"wind_band\": \"unknown\", \"precipitation\": \"unknown\", \"movement\": {\"value\": \"sport\", \"source\": \"вивела\"}, \"walk_min\": \"unknown\", \"surface\": \"unknown\", \"duration_hours\": \"unknown\", \"season\": {\"value\": \"winter\", \"source\": \"дата\"}, \"light\": {\"value\": \"daylight\", \"source\": \"код\", \"from\": [\"stages.part_of_day\"]}, \"salt\": \"unknown\", \"dress_code\": \"unknown\", \"weather_band_range\": \"-8 to below 2 C\", \"stages\": [{\"place\": \"sport\", \"outdoors\": \"unknown\", \"part_of_day\": \"morning\", \"source\": \"її_слова\", \"occasion\": \"sport\", \"stage\": 0, \"formality_range\": \"home\"}], \"place\": \"sport\", \"unknown\": [\"role\", \"month\", \"weekday\", \"wind_band\", \"precipitation\", \"walk_min\", \"surface\", \"duration_hours\", \"salt\", \"dress_code\"]}}, \"person\": {\"skin_hex\": \"#b48e77\", \"hair_hex\": \"#716051\", \"eyes_hex\": \"#65663d\", \"height_cm\": 168, \"girths_cm\": {\"shoulders\": 98, \"bust\": 92, \"waist\": 74, \"hips\": 99}}}"
+     }
+    ]
+   }
+  ],
+  "temperature": 1
+ },
+ "відповідь": {
+  "status": 200,
+  "contentType": "application/json",
+  "headers": {
+   "x-model": "claude:sonnet"
+  },
+  "body": "{\"content\":[{\"type\":\"text\",\"text\":\"Thermal base-layer long-sleeve top, fitted, hip length, deep sage green #6B7F5E, merino wool blend\\nCropped zip-front track jacket is not needed; see outer layer below\\nHigh-waisted full-length leggings, fitted, ankle length, charcoal #3A3D40, brushed-interior stretch nylon-spandex\\nQuilted insulated jacket, relaxed straight cut, hip length, warm taupe #8C7B6B, water-resistant nylon with light synthetic fill\\nGrippy yoga socks, ankle length, heather grey #9A9A9A, cotton-blend with non-slip soles\\nSlip-on insulated boots for the walk, ankle height, dark brown #4A3B30, water-resistant suede-look with fleece lining\\nKnit beanie, close fit, slouch-free, oatmeal #CDBFAE, soft wool-acrylic blend\\nSoft knit scarf, long, loosely wrapped, mushroom #B7A898, merino-acrylic blend\\n\\nThis outfit works because the layers are practical for a frosty morning: the merino base and brushed leggings keep you warm while you move, and the quilted jacket, boots, beanie and scarf come off easily at the studio. The deep sage top echoes the olive tone of your eyes, and the taupe and oatmeal neutrals sit softly against your warm skin and brown hair without competing. The dark, even leggings and the straight, relaxed jacket make a calm, uninterrupted line that is comfortable for stretching and easy to move in. Grippy socks are ready for the mat, so you can change quickly and settle into class.\"}],\"usage\":{\"input_tokens\":2201,\"output_tokens\":540},\"stop_reason\":\"end_turn\"}",
+  "секунд": 6.263
+ }
+}
