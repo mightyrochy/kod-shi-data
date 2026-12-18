@@ -210,9 +210,9 @@ class СудРечіЗФото(unittest.TestCase):
             із_зонами = self._суд(ситуація.правка(ситуація.порожня("2026-12-14"), "мета_зони", ["legs"], "2026-12-14"))
         finally:
             globals()["_запис_сукні"] = стара
-        self.assertEqual([(ф["rule"], ф["code"]) for ф in із_зонами["findings"]],
-                         [("K-FIT-03", "hem_at_widest_point_of_goal_zone")])
-        self.assertEqual(без_зон["findings"], [])
+        крій = lambda річ: [(ф["rule"], ф["code"]) for ф in річ["findings"] if ф["rule"] == "K-FIT-03"]
+        self.assertEqual(крій(із_зонами), [("K-FIT-03", "hem_at_widest_point_of_goal_zone")])
+        self.assertEqual(крій(без_зон), [], "без її зон уваги крій на фігурі не судиться; колір судять інші правила")
         self.assertIn({"rule": "R-CHEV-08", "input": "мета або мета_зони"}, без_зон["missing"],
                       "без її зон уваги крій на фігурі не судився — модель має це знати")
         self.assertNotIn({"rule": "R-CHEV-08", "input": "мета або мета_зони"}, із_зонами["missing"])
@@ -222,7 +222,8 @@ class СудРечіЗФото(unittest.TestCase):
         модель = Модель(_виклик("judge_item", {"photos": ["ф1"], "for_day": False}), зір=self._зір_прогону())
         _, _, ч = _хід({"репліки": РЕПЛІКИ, "ситуація": None, "дата": "2026-12-14", "профіль": _профіль_ж3()}, модель)
         суд = ч["журнал_інструмента"]["суд"]
-        self.assertEqual([(р["item"], р["findings"]) for р in суд], [(1, [])])
+        # Виріз сукні біля обличчя — одне визначення з K-PAL-09 (#6592): колір проти очей код судить і без образу.
+        self.assertEqual([(р["item"], р["findings"]) for р in суд], [(1, ["item_near_face_opposite_eye_side"])])
         self.assertIn("мета або мета_зони", суд[0]["missing"])
 
 class ВказівкаСудуРечі(unittest.TestCase):
@@ -242,6 +243,8 @@ class ВказівкаСудуРечі(unittest.TestCase):
         for зайве in ("not a check by the app", "Fit requires a try-on", "ask her what"):
             self.assertNotIn(зайве, суд[0])
         self.assertIn("never say it was not measured", суд[0])
+        # #6592: поле вироку й речення про нього — одним кроком; без кодів-слів і готових фраз.
+        self.assertIn("checked_by_code lists the rules the app checked about this item", суд[0])
 
     def test_оцінка_з_фото_доходить_до_суду_як_її_колорит(self):
         _, тіло = self._вказівки()
