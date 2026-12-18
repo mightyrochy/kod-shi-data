@@ -339,7 +339,7 @@
       if(!taken)actions.push(decision==='Відкласти'?'<span>Відкладено</span>':b('rack-decide','Відкласти','зберегти','Відкласти'));
       info+=toolsLine([...actions,b('rack-advice','Спитати стилістку','розмова')]);
     }
-    R.showExtra('buy','Купити чи ні?',intro+info+future('photo-buy','Порівняння двох фото'),'',left?['Спитати про покупку','Чи варто купити «'+left.name+'»'+(right?', якщо є «'+right.name+'»':'')+'?']:null);
+    R.showExtra('buy','Купити чи ні?',intro+info,'',left?['Спитати про покупку','Чи варто купити «'+left.name+'»'+(right?', якщо є «'+right.name+'»':'')+'?']:null);
   }
   function compareOptions(){R.dialog('З чим порівняти?','<div class="studio-menu">'+b('rack-compare-own','З моєю річчю','вішак')+b('rack-compare-store','З річчю з каталогу','пошук')+'</div>');}
   function composePart(list,side,d){
@@ -679,8 +679,8 @@
     for(const button of host.querySelectorAll('button[data-ux]:not(:disabled)')){
       const {ux:key,value=''}=button.dataset;
       if(button.closest('[hidden]'))continue;
-      if(key==='take-photo'||key==='rack-advice'||key==='rack-photo-buy'){
-        const label=key==='rack-photo-buy'?'Запитати про річ із магазину за фото':key==='take-photo'?'Підготувати питання про мою річ із фото':'Підготувати питання про покупку';
+      if(key==='take-photo'||key==='rack-advice'){
+        const label=key==='take-photo'?'Підготувати питання про мою річ із фото':'Підготувати питання про покупку';
         offer(button,key,value,label,async()=>{
           if(key==='take-photo')R.startWords('Збери образ під мою річ.');
           else await registrations[key]();
