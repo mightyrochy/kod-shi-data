@@ -151,17 +151,13 @@ window.createMirrorPair = function(R) {
     if(reveal&&(reveal.host!==art||reveal.theme!==M.get())){reveal.stop();reveal=null;}
     if(art&&!reveal){
       const start=Number(art.dataset.started)||buildStarted||Date.now();
-      reveal=M.reveal(art,{startedAt:start,stage:workStage(mode,s)});
+      reveal=M.reveal(art,{startedAt:start,stage:workStage(mode)});
       if(mode==='образи')R.refresh();
     }
-    reveal?.setStage(workStage(mode,s));
+    reveal?.setStage(workStage(mode));
   }
-  function workStage(mode,s){
-    if(mode==='очікування'){
-      const code=(s.основна||s.спільна)?.код;
-      if(['choice','repair','completeness_repair','description','language_layer'].includes(code)||Number(s.основний_етап??s.етап)>=2)return 2;
-      return s.руки||['pool_building','item_scoring','item_tournament','assembly','assembly_by_code'].includes(code)?1:0;
-    }
+  function workStage(mode){
+    if(mode==='очікування')return 0;
     const state=показПриміркиП(Number(Екран.стан.образ?.поз||0));
     if(['повернення','мова','підпис','не_повернуто'].includes(state.код)||!state.іде)return 5;
     return state.малює||['за_фото','за_описом','повтор'].includes(state.код)?4:3;
