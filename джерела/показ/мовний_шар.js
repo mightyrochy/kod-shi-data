@@ -1480,24 +1480,20 @@ async function записЗаОписомП(опис, запис, місце, ph
   return р.мітки_речі;
 }
 /* Один запис на адресу речі. Збій стосується лише її опису, готові записи з розмови не перечитуємо. */
-async function записатиОписиРечейП(речі, фото, запис, повтор = false){
+async function записатиОписиРечейП(речі, фото, запис){
   for (const р of речі){
     if (!р.опис || !фото.some(ф => ф.ід === р.фото)) continue;
     const sameView = !Array.isArray(р.body_evidence) ||
       JSON.stringify(р.body_evidence) === JSON.stringify(р.мітки_речі?.raw?.body_evidence);
     if (sameView && єЗаписЗаОписомП(р.мітки_речі, р.опис)) continue;
     delete р.мітки_речі;
-    for (let спроба = 1; спроба <= (повтор ? 2 : 1); спроба++){
-      const крок = {ід: р.ід, спроба};
-      (запис.факти ||= []).push(крок);
-      try{
-        р.мітки_речі = await записЗаОписомП(р.опис, крок, р.слот, р.вид, р.body_evidence);
-        break;
-      }catch(збій){
-        крок.причина = String(збій.message || збій);
-        console.warn('photo_items · facts', р.ід, крок.причина);
-        if (крок.причина !== 'item_record_missing') break;
-      }
+    const крок = {ід: р.ід, спроба: 1};
+    (запис.факти ||= []).push(крок);
+    try{
+      р.мітки_речі = await записЗаОписомП(р.опис, крок, р.слот, р.вид, р.body_evidence);
+    }catch(збій){
+      крок.причина = String(збій.message || збій);
+      console.warn('photo_items · facts', р.ід, крок.причина);
     }
   }
 }
