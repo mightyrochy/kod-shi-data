@@ -1,21 +1,13 @@
 <!doctype html>
 <!--
-  показ.html · v5 — люстерко
-  Візуальна система v3 «Полотно й нитка» (уночі «Музейне золото») за посібником
-  української айдентики; токени й правила — джерела/ІНТЕРФЕЙС.md.
-  Логіка v5: профіль створюється раз — три кроки знайомства
-  (про тебе з ім'ям → що тобі до лиця → фігура) — і далі правиться з вкладки
-  «Профіль»: огляд рядками з прев'ю, кожен рядок відкриває свій редактор аркушем
-  знизу; чотири вкладки під великим пальцем: Сценарій · Образи · Оцінити · Профіль
-  (третя — «Оціни мій образ»);
-  головний екран — розмова зі стилісткою: поки її нема, поле стоїть аркушем листа посеред
-  екрана, далі — стрічка реплік, у кінці якої картка сценарію з рядками, питанням
-  «Усе правильно?» і дією «Зібрати образи»; рядки правляться аркушем знизу; над
-  полем — швидкі відповіді на те, чого стилістка ще не знає; палітра — власний
-  екран; очікування — ткацький верстат у кольорах обраної палітри; на ноутбуці
-  (≥ 900 px) — рейка розділів ліворуч, поле під розмовою, картка праворуч
-  (`розмістити_розкладку`, ті самі вузли); чотири образи через міст → вердикти
-  в IndexedDB (пакет ВЕРДИКТИ-ПОКАЗ-V3).
+  показ.html — Люстерко. Один шар показу: розмітка тут, оболонка `показ/дзеркало/` — єдине, що показує екрани.
+  Вузли стоять на своїх місцях і не переїжджають (аркуш знизу — єдиний виняток: редактор на час правки);
+  екрани — секції `#е-*` усередині `#mirror-native`, одну з них показує `Екран.стан` (режим, сторінка, додатковий
+  екран); перехід між екранами — одна функція `MirrorRoom.go`. Опис екранів і переходів — `джерела/ІНТЕРФЕЙС.md`.
+  Візуальна система «Полотно й нитка» — токени й правила в `показ.css`.
+  Профіль створюється раз — три кроки знайомства (про тебе з ім'ям → що тобі до лиця → фігура) — і далі правиться
+  з огляду: рядки з прев'ю, кожен відкриває свій редактор аркушем знизу. Чотири образи через міст → вердикти в
+  IndexedDB (пакет ВЕРДИКТИ-ПОКАЗ-V3).
   Фрагмент адреси несе лише параметри мосту й моделі (#міст=…&т=…&модель=…);
   пакет образів у ньому не читається (рішення 11824). Службові дані
   (збірка, каталог, токени, діагноз) видно лише під #службове=1.
@@ -25,8 +17,6 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content">
 <meta name="theme-color" content="#F4F0E8">
-<script>/* тема з пам'яті телефона — до першого малювання, щоб не блимало */
-(function(){try{var т=localStorage.getItem('люстерко-тема');if(т)document.documentElement.dataset.тема=т}catch(e){}})();</script>
 <title>люстерко</title>
 <link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%2064%2064'%3E%3Cpath%20d='M14%204h36l10%2010v46H4V14z'%20fill='%231B1A17'/%3E%3Cpath%20d='M14%2052h36'%20stroke='%23D6B45C'%20stroke-width='3'/%3E%3Ctext%20x='32'%20y='44'%20text-anchor='middle'%20font-family='Georgia,serif'%20font-size='32'%20fill='%23FBF9F4'%3E%D0%BB%3C/text%3E%3C/svg%3E">
 <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
@@ -62,110 +52,12 @@
     <div class="studio-choices" id="mirror-choices" role="group" aria-label="Нагода"></div>
     <div id="pair-case-next" class="pair-actions"></div>
    </div>
-   <div id="pair-feedback" hidden></div>
-   <div id="mirror-extras" hidden></div><div id="mirror-native"></div>
-  </div>
- </main>
- <button id="pair-curtain" type="button" aria-label="Згорнути розмову" tabindex="-1" hidden></button>
- <aside id="mirror-conversation" class="pair-drawer" aria-label="Розмова з Люстерком">
-  <button type="button" id="pair-handle" aria-controls="mirror-letter" aria-expanded="false"><i aria-hidden="true"></i><span id="pair-latest">Запитай</span></button>
-  <div id="mirror-letter" class="studio-talk-scroll">
-   <div class="pair-chat-head"><strong>Розмова</strong><button type="button" data-ux="collapse" aria-label="Згорнути розмову">×</button></div>
-   <div class="pair-chat-tools"><button type="button" data-ux="pair-occasion">Нагода</button><button type="button" data-ux="assess">Оцінити вбрання</button><button type="button" data-ux="features">Усі дії</button></div>
-   <div id="pair-chat-context" hidden><button type="button" data-ux="context-question"></button></div>
-   <div id="mirror-thread" class="studio-thread">
-    <div id="pair-chat-welcome" class="репліка ші" hidden><strong>Привіт, я Люстерко.</strong><p>Допоможу з образом, стилем і користуванням Люстерком. Запитуй.</p></div>
-   </div><div id="mirror-suggestions"></div>
-  </div>
-  <div id="mirror-input"></div><div id="mirror-chat-status" role="status"></div>
-  <div id="pair-review-chat" hidden><button type="button" data-ux="ask-review">Моє питання про вбрання</button></div>
- </aside>
-</div>
-<dialog id="mirror-sheet" class="studio-sheet" aria-labelledby="mirror-sheet-title">
- <div class="studio-sheet-head"><h2 id="mirror-sheet-title"></h2><button type="button" data-ux="close-sheet" aria-label="Закрити">×</button></div>
- <div id="mirror-sheet-content"></div>
-</dialog>
-<svg aria-hidden="true" width="0" height="0" class="studio-icons" xmlns="http://www.w3.org/2000/svg"><defs>
- <symbol id="мі-розмова" viewBox="0 0 24 24"><path d="M3.5 4.5h17v12h-10L5 21v-4.5H3.5zM7.5 9h9m-9 3h5"/></symbol>
- <symbol id="мі-люстерко" viewBox="0 0 24 24"><ellipse cx="12" cy="9" rx="6.8" ry="7.6"/><path d="M12 16.6V22m-2.9 0h5.8M8.4 8.6c.1-2.3 1.4-3.7 3.4-4"/></symbol>
- <symbol id="мі-збірка" viewBox="0 0 24 24"><path d="M3 5.5h6.3L12 7l2.6-1.5H21v14h-6.4L12 21l-2.7-1.5H3zM12 7v14"/></symbol>
- <symbol id="мі-камера" viewBox="0 0 24 24"><path d="M2.5 7.5h4l2-3h6.8l2 3h4.2V20h-19z"/><circle cx="12" cy="13" r="3.6"/></symbol>
- <symbol id="мі-сумка" viewBox="0 0 24 24"><path d="M4.2 8h15.6l1.1 13H3.1zM8.2 9V6a3.8 3.8 0 0 1 7.6 0v3"/></symbol>
- <symbol id="мі-вішак" viewBox="0 0 24 24"><path d="M9 6a3 3 0 1 1 5.3 1.9L12 10v1.5l8.3 5.4c1 .7.8 2.1-.6 2.1H4.3c-1.4 0-1.6-1.4-.6-2.1l8.3-5.4"/></symbol>
- <symbol id="мі-шафа" viewBox="0 0 24 24"><rect x="4" y="3" width="16" height="17" rx="1"/><path d="M12 3v17m-3-9v3m6-3v3M6 20v2m12-2v2"/></symbol>
- <symbol id="мі-пошук" viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6.8"/><path d="m15.8 15.8 5 5"/></symbol>
- <symbol id="мі-міра" viewBox="0 0 24 24"><path d="m3 16 13-13 5 5L8 21zM13.6 5.5l2 2m-5 1 1.5 1.5m-4.4 1.4 2 2"/></symbol>
- <symbol id="мі-назад" viewBox="0 0 24 24"><path d="m14.5 4.5-7 7.5 7 7.5"/></symbol>
- <symbol id="мі-рух" viewBox="0 0 24 24"><path d="M8.5 5.5 15 12l-6.5 6.5"/></symbol>
- <symbol id="мі-далі" viewBox="0 0 24 24"><path d="M12 19V5m-6 6 6-6 6 6"/></symbol>
- <symbol id="мі-людина" viewBox="0 0 24 24"><circle cx="12" cy="8" r="3.6"/><path d="M5 20v-2a7 7 0 0 1 14 0v2"/></symbol>
- <symbol id="мі-голос" viewBox="0 0 24 24"><rect x="8.7" y="2" width="6.6" height="12.5" rx="3.3"/><path d="M5.5 10v1.5a6.5 6.5 0 0 0 13 0V10M12 18v4m-3 0h6"/></symbol>
- <symbol id="мі-барви" viewBox="0 0 24 24"><circle cx="8.3" cy="10.2" r="5.5"/><circle cx="15.5" cy="13.8" r="5.5"/></symbol>
- <symbol id="мі-зберегти" viewBox="0 0 24 24"><path d="M6 3h12v18l-6-4.3L6 21z"/></symbol>
- <symbol id="мі-оберт" viewBox="0 0 24 24"><path d="M4 10a8 7 0 1 1 .8 6.3M3.7 5.7V10h4.5"/></symbol>
- <symbol id="мі-плюс" viewBox="0 0 24 24"><path d="M12 4v16M4 12h16"/></symbol>
- <symbol id="мі-так" viewBox="0 0 24 24"><path d="m3 12 5.5 5.6L21 5.8"/></symbol>
-</defs></svg>
-
-<div id="нова-версія" role="status" hidden><span>Є новіша версія Люстерка.</span> <button type="button" id="нова-версія-кн">Оновити</button></div>
-
-<svg style="display:none" aria-hidden="true">
-  <symbol id="і-день" viewBox="0 0 24 24"><path d="M5 8h11v6a5 5 0 0 1-5 5H10a5 5 0 0 1-5-5V8z"/><path d="M16 10h2a2 2 0 0 1 0 4h-2M4 22h14"/></symbol>
-  <symbol id="і-робота" viewBox="0 0 24 24"><rect x="3" y="8" width="18" height="12" rx="2"/><path d="M9 8V6h6v2M3 13h18"/></symbol>
-  <symbol id="і-побачення" viewBox="0 0 24 24"><path d="M12 20s-7-4.6-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.4-7 10-7 10z"/></symbol>
-  <symbol id="і-свято" viewBox="0 0 24 24"><path d="M12 3l2.7 5.6 6.1.8-4.5 4.3 1.1 6.1L12 17l-5.4 2.8 1.1-6.1L3.2 9.4l6.1-.8z"/></symbol>
-  <symbol id="і-весілля" viewBox="0 0 24 24"><circle cx="9" cy="13" r="5.5"/><circle cx="15" cy="13" r="5.5"/><path d="M11 5l1-2 1 2"/></symbol>
-  <symbol id="і-траур" viewBox="0 0 24 24"><path d="M4 20C4 11 10 5 20 4c-1 10-7 16-16 16z"/><path d="M4 20l9-9"/></symbol>
-  <symbol id="і-театр" viewBox="0 0 24 24"><path d="M9 18V5l11-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="17" cy="16" r="3"/></symbol>
-  <symbol id="і-спорт" viewBox="0 0 24 24"><path d="M13 2L4 14h7l-1 8 10-13h-7z"/></symbol>
-  <symbol id="і-подорож" viewBox="0 0 24 24"><path d="M2.5 12.5l19-8.5-8.5 19-2.5-8z"/><path d="M10.5 15l6-6"/></symbol>
-  <symbol id="і-сонце" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M4.9 19.1L7 17M17 7l2.1-2.1"/></symbol>
-  <symbol id="і-дощ" viewBox="0 0 24 24"><path d="M7 15a4 4 0 0 1-.5-8A6 6 0 0 1 18 8a3.5 3.5 0 0 1 0 7H7z"/><path d="M8 18l-1 3M12 18l-1 3M16 18l-1 3"/></symbol>
-  <symbol id="і-сніг" viewBox="0 0 24 24"><path d="M12 3v18M4.2 7.5l15.6 9M4.2 16.5l15.6-9M12 3l-2 2M12 3l2 2M12 21l-2-2M12 21l2-2"/></symbol>
-  <symbol id="і-пора" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></symbol>
-  <symbol id="і-темп" viewBox="0 0 24 24"><path d="M10 4a2 2 0 0 1 4 0v9.5a4 4 0 1 1-4 0z"/><path d="M12 9v5"/></symbol>
-  <symbol id="і-вітер" viewBox="0 0 24 24"><path d="M3 8h10a2.5 2.5 0 1 0-2.5-2.5M3 13h14a2.5 2.5 0 1 1-2.5 2.5M3 18h7a2 2 0 1 1-2 2"/></symbol>
-  <symbol id="і-місце" viewBox="0 0 24 24"><path d="M12 21s-6.5-5.6-6.5-11a6.5 6.5 0 0 1 13 0c0 5.4-6.5 11-6.5 11z"/><circle cx="12" cy="10" r="2.2"/></symbol>
-  <symbol id="і-ошатність" viewBox="0 0 24 24"><path d="M12 6a2 2 0 1 1 2-2M12 6l-9 6.5a1 1 0 0 0 .6 1.8h16.8a1 1 0 0 0 .6-1.8L12 6z"/></symbol>
-  <symbol id="і-стрілка" viewBox="0 0 24 24"><path d="M5 12h13M13 6.5l5.5 5.5-5.5 5.5"/></symbol>
-  <symbol id="і-мікрофон" viewBox="0 0 24 24"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5.5 11.5a6.5 6.5 0 0 0 13 0M12 18v3M8.5 21h7"/></symbol>
-  <symbol id="і-плюс" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
-  <symbol id="і-хрестик" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></symbol>
-  <symbol id="і-галочка" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M8 12.5l2.5 2.5 5.5-6"/></symbol>
-  <symbol id="і-тема" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><path d="M12 4a8 8 0 0 1 0 16z" fill="currentColor" stroke="none"/></symbol>
-  <symbol id="і-розмова" viewBox="0 0 24 24"><path d="M4 5.5A1.5 1.5 0 0 1 5.5 4h13A1.5 1.5 0 0 1 20 5.5v9a1.5 1.5 0 0 1-1.5 1.5H10l-4.5 4v-4h-.5A1.5 1.5 0 0 1 4 14.5z"/><path d="M8 9h8M8 12h5"/></symbol>
-  <!-- «Оцінити» — лупа з галочкою: розглянути її власний образ і сказати вердикт -->
-  <symbol id="і-оцінка" viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.3 15.3L21 21"/><path d="M7.8 10.8l2.2 2.2 3.7-4.3"/></symbol>
-  <symbol id="і-фото" viewBox="0 0 24 24"><path d="M4 8.5A1.5 1.5 0 0 1 5.5 7h2.3l1.5-2h5.4l1.5 2h2.3A1.5 1.5 0 0 1 20 8.5v9a1.5 1.5 0 0 1-1.5 1.5h-13A1.5 1.5 0 0 1 4 17.5z"/><circle cx="12" cy="13" r="3.4"/></symbol>
-</svg>
-
-<!-- РЕЙКА НОУТБУКА (v5.2): видна від 900 px; розділи, дії бібліотеки й список
-     збережених переносить сюди `розмістити_розкладку` — ті самі вузли, що й на
-     телефоні, без другого набору кнопок. -->
-<aside class="бік" id="бік" aria-label="Розділи">
-  <button class="бік-знак" id="бік-знак" type="button" aria-label="люстерко — на головний екран">люстерко</button>
-  <div id="бік-нав"></div>
-  <div id="бік-дії"></div>
-  <div class="бік-розділ" id="бік-сценарії-блок" hidden><div class="бік-назва">Збережені сценарії</div><div id="бік-сценарії"></div></div>
-  <div class="бік-низ"><button type="button" class="текст" id="бік-тема"><span id="бік-тема-текст">Ніч</span></button></div>
-</aside>
-
-<div class="колонка" id="колонка">
-
-<header class="шапка">
-  <button class="знак" id="знак" type="button" aria-label="люстерко — на головний екран">люстерко</button>
-  <div class="шапка-право">
-    <!-- бібліотека сценаріїв — словами, лише на сценарії (`режим`); на ноутбуці
-         `розмістити_розкладку` забирає цей блок у рейку й повертає сюди ж -->
-    <div id="шапка-дії-місце"><div class="шапка-дії" id="шапка-дії" hidden>
-      <button type="button" class="текст" id="сц-відкрити">Збережені</button>
-      <button type="button" class="текст" id="сц-новий">Новий<span class="лише-широко"> сценарій</span></button>
-    </div></div>
-    <!-- тема — на кожному екрані -->
-    <button type="button" class="тема" id="тема-кнопка" aria-label="Темна тема"><svg class="і"><use href="#і-тема"/></svg><span class="тихо-слово" id="тема-текст">Ніч</span></button>
-  </div>
-</header>
-<div id="збій-панель"><div class="статус" id="збій-стан" role="alert"></div><button type="button" class="текст" id="збій-прибрати">Зрозуміло</button></div>
+   <div id="pair-feedback" hidden>
+    <div class="увага" id="сц-увага" hidden></div>
+    <div class="статус" id="зб-питання" role="status" hidden>Куди ти йдеш? Обери нагоду — і я зберу образи.</div>
+    <div class="статус" id="зб-статус" role="status" aria-live="polite" aria-atomic="true"></div>
+   </div>
+   <div id="mirror-extras" hidden></div><div id="mirror-native">
 
 <!-- НИТКА ПОСТУПУ — лише для першого знайомства (режим «старт»): три кроки, після
      яких профіль створено. Далі профіль правиться на вкладці «Профіль». -->
@@ -327,53 +219,53 @@
   <div class="список">
     <button type="button" class="рядок" data-аркуш="пф-блок" data-назва="Налаштування"><span class="н"><b>Люди на цьому телефоні</b><small>кожна зі своїми фото й сценаріями</small></span><span class="прев" id="ог-налаштування"></span></button>
   </div>
+<details class="заява" id="журнал">
+  <summary>
+    <h3>Вердикти на цьому телефоні<span id="ж-ліч"></span></h3>
+    <p>Відкрий, щоб зберегти їх файлом або скопіювати.</p>
+  </summary>
+  <div id="ж-список" class="статус"></div>
+  <div class="ряд">
+    <button class="тихо" id="ж-файл" type="button">Зберегти всі вердикти файлом</button>
+    <button class="тихо" id="ж-копія" type="button">Скопіювати всі вердикти</button>
+  </div>
+  <p class="статус" id="ж-підказ">Файл — щоб прикріпити його до повідомлення: у ньому лежить усе, нічого не обрізано.
+    Копія — той самий журнал таблицею, як доти; вона зручна, коли вердиктів мало.</p>
+  <!-- ВИБІР, ЩО ВИВАНТАЖИТИ. Не новий екран і не нова
+       розкладка (аудит/ПРОДУКТ.md п.7): той самий блок журналу, згорнутий аркушем, —
+       відкривається лише коли власник справді хоче вибирати. Кнопка «Зберегти всі»
+       вище лишається на місці й першою: вибір ДОДАЄТЬСЯ до наявного шляху, а не
+       заміняє його (п.9 — усе можливе доступне для вибору). -->
+  <details id="ж-вибір">
+    <summary>Вибрати, що вивантажити — за днями, прогонами й образами</summary>
+    <div class="ряд">
+      <button class="текст" id="жв-нові" type="button">Лише не вивантажені</button>
+      <button class="текст" id="жв-всі" type="button">Позначити всі</button>
+      <button class="текст" id="жв-жодного" type="button">Зняти всі</button>
+    </div>
+    <div id="жв-список"></div>
+    <div class="ряд">
+      <button class="тихо" id="жв-файл" type="button">Зберегти позначене файлом</button>
+    </div>
+  </details>
+  <div class="статус" id="ж-стан"></div>
+  <pre id="ж-пакет" style="display:none"></pre>
+</details>
 </section>
 
-<!-- ── СЦЕНАРІЙ — головний екран (v4.2). Одна річ головна: розмова. Те, що
-     стилістка зрозуміла, лежить КАРТКОЮ СЦЕНАРІЮ з рядками; тап по рядку
-     відкриває під ним редактор із тими самими плитками й списками. Кнопка
-     «Зібрати образи» стоїть під карткою, а не в панелі: панель унизу несе лише
-     поле розмови й вкладки. ──────────────────────────────────────────────── -->
+<!-- ── СЦЕНАРІЙ — картка-носій (`#сц-картка`) стоїть схованою: у ній живуть значення полів нагоди й редактори, які
+     відкриває аркуш знизу. Жінка бачить головний екран і сторінки нагоди в `#pair-scene`. «Зібрати образи» й «Зберегти
+     нагоду» — дії-функції (`зібрати`, `збереження-відкрити`), кнопок у розмітці нема. ────────────────────── -->
 <section id="е-випадок" class="екран">
-  <div class="вступ" id="сц-вступ">
-    <h1 id="сц-заголовок">Куди ти <em>збираєшся?</em></h1>
-  </div>
-  <div id="сц-увага-місце"><div class="увага" id="сц-увага" hidden></div></div>
 
-  <!-- АРКУШ ЛИСТА (v5). Поки розмови нема, поле стоїть ТУТ, посеред екрана, —
-       великим вікном Кричевського з фактурою «біле по білому»: це головний
-       елемент екрана, а не рядок унизу. Щойно розмова почалась, малювач `місце-розмови`
-       переносить те саме поле в панель, де воно лишається великим, але
-       пришвартованим: місце потрібне стрічці й картці. -->
-  <div class="аркуш-письма" id="сц-лист" hidden>
-    <div id="сц-лист-місце"></div>
-  </div>
-
-  <!-- Сюди малювач `місце-розмови` переносить ЄДИНУ стрічку реплік: на решті
-       екранів вона живе в панелі, тут — в екрані й завжди розгорнута. -->
-  <div class="розмова" id="сц-розмова"></div>
 
   <!-- КАРТКА СЦЕНАРІЮ — стоїть У СТРІЧЦІ, одразу за останньою реплікою: те, що
        стилістка зрозуміла, рядками; тап по рядку відкриває редактор АРКУШЕМ знизу
        (`перемкнутиРедактор`), редактори живуть тут схованими й на час правки
        переїжджають в аркуш. Дія «Зібрати образи» — всередині картки: при тому,
        до чого належить. -->
-  <div id="сц-картка-місце">
   <div class="паспорт" id="сц-картка" hidden>
     <div class="пс-шапка"><b id="сц-назва">Новий сценарій</b><small id="сц-назва-стан"></small></div>
-
-    <!-- 4941: дії перед змінними рядками паспорта — початкова кнопка не ховається під панеллю. -->
-    <div class="пс-дія">
-      <button class="далі зі-стрілкою головна" id="зб-зібрати" type="button"><span>Зібрати образи</span><svg class="і" style="width:18px;height:18px"><use href="#і-стрілка"/></svg></button>
-      <!-- «Оціни мій образ» стояла тут кнопкою (наряд Л-6) і губилась унизу екрана під
-           прикладами: слово власника 28.09 — вхід переїхав на панель швидкого доступу
-           четвертою вкладкою «Оцінити» (`#вк-оцінка`), тут його більше нема. -->
-      <div class="статус" id="зб-питання" role="status" hidden>Куди ти йдеш? Обери нагоду — і я зберу образи.</div>
-      <div id="зб-картка"><div class="статус" id="зб-статус" role="status" aria-live="polite" aria-atomic="true"></div></div>
-      <div class="пс-дрібні"><button class="текст" id="сц-зберегти" type="button">Зберегти сценарій</button>
-        <!-- один натиск — порожня форма, розмова й день ядра цього сценарію (`очиститиСценарійП`) -->
-        <button class="текст" id="сц-очистити" type="button">Очистити</button></div>
-    </div>
 
     <!-- ЗАПИСАНЕ: рядки з переліку полів запису (малювач `записане-її`): дорога, час на ногах, рух, місяць, година…
          й «Не записано» — її слова, яких код не взяв у жодне поле. Нема що показати — нема рядків. -->
@@ -483,15 +375,11 @@
 
 
   </div>
-  </div>
-
-  <div id="сц-приклади"></div>
-  <div class="ряд" id="сц-рукою-ряд"><button class="текст" id="сц-рукою-показати" type="button">Або заповнити рукою</button></div>
 
   <!-- форма збереження живе тут схованою і відкривається аркушем знизу -->
   <div class="сц-збер" id="сц-збер-форма" hidden>
     <label class="поле" for="сц-назва-поле"><span>Назва сценарію</span></label>
-    <input type="text" id="сц-назва-поле" placeholder="напр., побачення в ресторані">
+    <input type="text" id="сц-назва-поле" placeholder="Назва нагоди">
     <div class="ряд">
       <button class="мал" id="сц-збер-оновити" type="button">Оновити</button>
       <button class="мал тихо" id="сц-збер-новий" type="button">Зберегти як новий</button>
@@ -504,11 +392,11 @@
 
 <!-- ── ПАЛІТРА — окремий екран: кольорова математика підіймається лише тут. ── -->
 <section id="е-палітра" class="екран">
-  <div class="ряд"><button class="текст назад" id="пал-назад" type="button">← До сценарію</button></div>
   <div class="вступ">
     <h1>Палітра образу.</h1>
     <p id="пал-вступ">Основа — головний колір, на якому стоїть образ. Не знаєш — лиши «хай обере стилістка».</p>
   </div>
+  <div id="mirror-my-colors"></div>
   <div id="пал-картка">
     <div class="статус" id="пал-стан"></div>
     <div id="пал-порожньо" hidden><button class="тихо" id="пал-кольори" type="button">Додати кольори в профілі</button></div>
@@ -530,38 +418,42 @@
      хочеш знати?» → нагода й погода (необов'язково; порожні НЕ вигадуються й не підставляються
      типовими) → «Оцінити»; відповідь — однією карткою (`малюватиКарткуОцінкиП`). -->
 <section id="е-оцінка" class="екран">
-  <div class="ряд"><button class="текст назад" id="оц-назад" type="button">← До сценарію</button></div>
   <div class="вступ">
     <h1>Оціни мій образ.</h1>
     <p>Сфотографуй образ цілим або кожну річ окремо.</p>
   </div>
-  <div class="розділ оц-поле">
-    <div class="поле-назва">Фото образу</div>
-    <div class="оц-фото" id="оц-фото"></div>
-    <input type="file" id="оц-файл" accept="image/*" multiple hidden>
+  <div class="studio-assessment">
+    <div class="розділ оц-поле">
+      <div class="поле-назва">Твоє фото</div>
+      <div class="оц-фото" id="оц-фото"></div>
+      <input type="file" id="оц-файл" accept="image/*" multiple hidden>
+    </div>
+    <section class="pair-review-read"><h3>Речі на фото</h3><div class="pair-read-empty">Після оцінки тут з’являться розпізнані речі.</div><div class="оц-речі studio-assessed-items" id="оц-речі" hidden></div></section>
   </div>
   <div class="розділ оц-поле">
-    <label class="поле-назва" for="оц-питання">Що хочеш знати?</label>
+    <label class="поле-назва" for="оц-питання">Що оцінити?</label>
     <textarea class="коробка" id="оц-питання" rows="2" placeholder="необов'язково"></textarea>
+    <button type="button" class="studio-text" id="mirror-review-mic"><svg class="мі-ік" width="17" height="17" aria-hidden="true"><use href="#мі-голос"/></svg><span>Сказати</span></button><small class="studio-voice-hint" role="status"></small>
   </div>
-  <div class="розділ оц-поле">
-    <div class="поле-назва">Нагода й погода <small class="оц-необов">необов'язково</small></div>
-    <label class="поле" for="оц-нагода"><span>Нагода</span><select id="оц-нагода"></select></label>
+  <details class="studio-weather">
+    <summary>Нагода й погода</summary>
+    <div class="розділ оц-поле">
+      <label class="поле" for="оц-нагода"><span>Нагода</span><select id="оц-нагода"></select></label>
     <div class="умови">
       <div class="пілюля"><svg class="і"><use href="#і-темп"/></svg><label for="оц-смуга">Надворі</label>
         <select id="оц-смуга"><option value="">Не знаю</option><option value="deep_frost">Сильний мороз</option><option value="frost">Мороз</option><option value="cold">Холодно</option><option value="cool">Прохолодно</option><option value="mild">Помірно тепло</option><option value="warm">Тепло</option><option value="hot">Спека</option></select></div>
     </div>
     <div class="ряд оц-опади" id="оц-опади"></div>
-  </div>
+    </div>
+  </details>
   <div class="пс-дія оц-дія"><button class="далі головна" id="оц-оцінити" type="button">Оцінити</button></div>
   <div class="статус" id="оц-стан"></div>
-  <div class="оц-речі" id="оц-речі" hidden></div>
   <div id="оц-результат"></div>
+  <div id="mirror-review-list"></div>
 </section>
 
 <!-- ── ЗБЕРЕЖЕНІ СЦЕНАРІЇ — підекран сценарію. ───────────────────────────── -->
 <section id="е-сценарії" class="екран">
-  <div class="ряд"><button class="текст назад" id="сцн-назад" type="button">← До сценарію</button></div>
   <div class="вступ">
     <h1>Збережені сценарії.</h1>
     <p>Тапни, щоб відкрити: змінити, зберегти як новий або зібрати образи знову.</p>
@@ -578,29 +470,13 @@
     <p id="оч-текст">Перебираємо тисячі речей з українських крамниць.</p>
     <p class="підказка" id="оч-зараз"></p>
   </div>
-  <!-- ТКАЦЬКИЙ ВЕРСТАТ (v5): навій, нитки основи, човник на межі, полотно, що
-       намотується донизу, з рушниковими смугами в кольорах обраної палітри. Усе
-       рухається лише через transform — див. малювач «верстат» (`екран/збирання.js`). -->
-  <div class="верстат" id="ткання" data-щабель="0" aria-hidden="true">
-    <div class="полотно">
-      <div class="бердо"></div>
-      <div class="уток л"></div><div class="уток п"></div>
-      <div class="доріжка"><div class="човник"></div></div>
-      <div class="вікно"><div class="тканина" id="тканина"></div></div>
-    </div>
-  </div>
-  <div class="стани" id="стани">
-    <i></i><span>Ще туманно</span>
-    <i></i><span>Проступають обриси</span>
-    <i></i><span>Вимальовується</span>
-    <i></i><span>Готово</span>
-  </div>
+  <div id="mirror-making"></div>
   <div class="мета" id="оч-мета"></div>
-  <div id="рамки"></div>
 </section>
 
 <!-- ── ОБРАЗИ ───────────────────────────────────────────────────────────── -->
 <section id="е-образи" class="екран">
+  <div id="mirror-look-sides"></div>
   <div class="вступ">
     <h1 id="обр-заголовок">Твої образи.</h1>
     <p id="обр-підпис">Вердикт — за тобою.</p>
@@ -635,40 +511,9 @@
     <h1>Усі образи.</h1>
     <p>За випадками. Тапни образ, щоб переглянути його знову чи змінити свій вибір — попередній лишається.</p>
   </div>
+  <div id="mirror-saved-manual"></div>
   <div id="біб-список"></div>
   <div class="статус" id="біб-стан"></div>
-<details class="заява" id="журнал">
-  <summary>
-    <h3>Вердикти на цьому телефоні<span id="ж-ліч"></span></h3>
-    <p>Відкрий, щоб зберегти їх файлом або скопіювати.</p>
-  </summary>
-  <div id="ж-список" class="статус"></div>
-  <div class="ряд">
-    <button class="тихо" id="ж-файл" type="button">Зберегти всі вердикти файлом</button>
-    <button class="тихо" id="ж-копія" type="button">Скопіювати всі вердикти</button>
-  </div>
-  <p class="статус" id="ж-підказ">Файл — щоб прикріпити його до повідомлення: у ньому лежить усе, нічого не обрізано.
-    Копія — той самий журнал таблицею, як доти; вона зручна, коли вердиктів мало.</p>
-  <!-- ВИБІР, ЩО ВИВАНТАЖИТИ. Не новий екран і не нова
-       розкладка (аудит/ПРОДУКТ.md п.7): той самий блок журналу, згорнутий аркушем, —
-       відкривається лише коли власник справді хоче вибирати. Кнопка «Зберегти всі»
-       вище лишається на місці й першою: вибір ДОДАЄТЬСЯ до наявного шляху, а не
-       заміняє його (п.9 — усе можливе доступне для вибору). -->
-  <details id="ж-вибір">
-    <summary>Вибрати, що вивантажити — за днями, прогонами й образами</summary>
-    <div class="ряд">
-      <button class="текст" id="жв-нові" type="button">Лише не вивантажені</button>
-      <button class="текст" id="жв-всі" type="button">Позначити всі</button>
-      <button class="текст" id="жв-жодного" type="button">Зняти всі</button>
-    </div>
-    <div id="жв-список"></div>
-    <div class="ряд">
-      <button class="тихо" id="жв-файл" type="button">Зберегти позначене файлом</button>
-    </div>
-  </details>
-  <div class="статус" id="ж-стан"></div>
-  <pre id="ж-пакет" style="display:none"></pre>
-</details>
 </section>
 
 
@@ -682,12 +527,101 @@
   <pre id="зб-діагноз" style="display:none"></pre>
   <pre id="зб-калібрування" style="display:none"></pre>
 </details>
-
+<div id="mirror-step-actions">
+<div class="дії" id="ніг-дії">
+  <button class="тихо" id="н-назад" type="button">Назад</button>
+  <button class="далі зі-стрілкою" id="н-далі" type="button"><span id="н-далі-текст">Далі</span><svg class="і" style="width:18px;height:18px"><use href="#і-стрілка"/></svg></button>
 </div>
+</div>
+</div>
+  </div>
+ </main>
+ <button id="pair-curtain" type="button" aria-label="Згорнути розмову" tabindex="-1" hidden></button>
+ <aside id="mirror-conversation" class="pair-drawer" aria-label="Розмова з Люстерком">
+  <button type="button" id="pair-handle" aria-controls="mirror-letter" aria-expanded="false"><i aria-hidden="true"></i><span id="pair-latest">Запитай</span></button>
+  <div id="mirror-letter" class="studio-talk-scroll">
+   <div class="pair-chat-head"><strong>Розмова</strong><button type="button" data-ux="collapse" aria-label="Згорнути розмову">×</button></div>
+   <div class="pair-chat-tools"><button type="button" data-ux="pair-occasion">Нагода</button><button type="button" data-ux="assess">Оцінити вбрання</button><button type="button" data-ux="features">Усі дії</button></div>
+   <div id="pair-chat-context" hidden><button type="button" data-ux="context-question"></button></div>
+   <div id="mirror-thread" class="studio-thread">
+    <div id="pair-chat-welcome" class="репліка ші" hidden><strong>Привіт, я Люстерко.</strong><p>Допоможу з образом, стилем і користуванням Люстерком. Запитуй.</p></div>
+    <div id="чат-стрічка"></div>
+   </div>
+  </div>
+  <div id="mirror-input">
+<div class="чат-ввід" id="чат-ввід">
+  <div class="чат-вкладення" id="чат-вкладення"></div>
+  <textarea aria-label="Куди ти збираєшся?" id="чат-поле" rows="1" placeholder="Куди ти збираєшся?"></textarea>
+  <div class="чат-низ"><label class="фото-речі" id="чат-фото" title="Додати фото речі"><svg class="і"><use href="#і-фото"/></svg><span class="тихо-слово">Додати фото речі</span><input type="file" accept="image/*" multiple id="чат-фото-вхід"></label><button type="button" id="чат-мікрофон" class="мікрофон" aria-pressed="false" aria-label="Сказати голосом"><svg class="і"><use href="#і-мікрофон"/></svg></button><button type="button" id="чат-слати" class="слати" aria-label="Надіслати"><svg class="і"><use href="#і-стрілка"/></svg></button></div>
+</div>
+<div id="чат-голос" class="статус"></div>
+<div id="чат-стан" class="статус"></div>
+</div><div id="mirror-chat-status" role="status"></div>
+  <div id="pair-review-chat" hidden><button type="button" data-ux="ask-review">Моє питання про вбрання</button></div>
+ </aside>
+</div>
+<dialog id="mirror-sheet" class="studio-sheet" aria-labelledby="mirror-sheet-title">
+ <div class="studio-sheet-head"><h2 id="mirror-sheet-title"></h2><button type="button" data-ux="close-sheet" aria-label="Закрити">×</button></div>
+ <div id="mirror-sheet-content"></div>
+</dialog>
+<svg aria-hidden="true" width="0" height="0" class="studio-icons" xmlns="http://www.w3.org/2000/svg"><defs>
+ <symbol id="мі-розмова" viewBox="0 0 24 24"><path d="M3.5 4.5h17v12h-10L5 21v-4.5H3.5zM7.5 9h9m-9 3h5"/></symbol>
+ <symbol id="мі-люстерко" viewBox="0 0 24 24"><ellipse cx="12" cy="9" rx="6.8" ry="7.6"/><path d="M12 16.6V22m-2.9 0h5.8M8.4 8.6c.1-2.3 1.4-3.7 3.4-4"/></symbol>
+ <symbol id="мі-збірка" viewBox="0 0 24 24"><path d="M3 5.5h6.3L12 7l2.6-1.5H21v14h-6.4L12 21l-2.7-1.5H3zM12 7v14"/></symbol>
+ <symbol id="мі-камера" viewBox="0 0 24 24"><path d="M2.5 7.5h4l2-3h6.8l2 3h4.2V20h-19z"/><circle cx="12" cy="13" r="3.6"/></symbol>
+ <symbol id="мі-сумка" viewBox="0 0 24 24"><path d="M4.2 8h15.6l1.1 13H3.1zM8.2 9V6a3.8 3.8 0 0 1 7.6 0v3"/></symbol>
+ <symbol id="мі-вішак" viewBox="0 0 24 24"><path d="M9 6a3 3 0 1 1 5.3 1.9L12 10v1.5l8.3 5.4c1 .7.8 2.1-.6 2.1H4.3c-1.4 0-1.6-1.4-.6-2.1l8.3-5.4"/></symbol>
+ <symbol id="мі-шафа" viewBox="0 0 24 24"><rect x="4" y="3" width="16" height="17" rx="1"/><path d="M12 3v17m-3-9v3m6-3v3M6 20v2m12-2v2"/></symbol>
+ <symbol id="мі-пошук" viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6.8"/><path d="m15.8 15.8 5 5"/></symbol>
+ <symbol id="мі-міра" viewBox="0 0 24 24"><path d="m3 16 13-13 5 5L8 21zM13.6 5.5l2 2m-5 1 1.5 1.5m-4.4 1.4 2 2"/></symbol>
+ <symbol id="мі-назад" viewBox="0 0 24 24"><path d="m14.5 4.5-7 7.5 7 7.5"/></symbol>
+ <symbol id="мі-рух" viewBox="0 0 24 24"><path d="M8.5 5.5 15 12l-6.5 6.5"/></symbol>
+ <symbol id="мі-далі" viewBox="0 0 24 24"><path d="M12 19V5m-6 6 6-6 6 6"/></symbol>
+ <symbol id="мі-людина" viewBox="0 0 24 24"><circle cx="12" cy="8" r="3.6"/><path d="M5 20v-2a7 7 0 0 1 14 0v2"/></symbol>
+ <symbol id="мі-голос" viewBox="0 0 24 24"><rect x="8.7" y="2" width="6.6" height="12.5" rx="3.3"/><path d="M5.5 10v1.5a6.5 6.5 0 0 0 13 0V10M12 18v4m-3 0h6"/></symbol>
+ <symbol id="мі-барви" viewBox="0 0 24 24"><circle cx="8.3" cy="10.2" r="5.5"/><circle cx="15.5" cy="13.8" r="5.5"/></symbol>
+ <symbol id="мі-зберегти" viewBox="0 0 24 24"><path d="M6 3h12v18l-6-4.3L6 21z"/></symbol>
+ <symbol id="мі-оберт" viewBox="0 0 24 24"><path d="M4 10a8 7 0 1 1 .8 6.3M3.7 5.7V10h4.5"/></symbol>
+ <symbol id="мі-плюс" viewBox="0 0 24 24"><path d="M12 4v16M4 12h16"/></symbol>
+ <symbol id="мі-так" viewBox="0 0 24 24"><path d="m3 12 5.5 5.6L21 5.8"/></symbol>
+</defs></svg>
 
-<!-- ПРАВА ПАНЕЛЬ НОУТБУКА (v5.2): від 1180 px сюди переїжджає картка сценарію,
-     а на профілі — фото. Порожня — схована. -->
-<aside class="правий" id="правий" hidden><div id="правий-місце"></div></aside>
+<div id="збій-панель"><div class="статус" id="збій-стан" role="alert"></div><button type="button" class="текст" id="збій-прибрати">Зрозуміло</button></div>
+
+<div id="нова-версія" role="status" hidden><span>Є новіша версія Люстерка.</span> <button type="button" id="нова-версія-кн">Оновити</button></div>
+
+<svg style="display:none" aria-hidden="true">
+  <symbol id="і-день" viewBox="0 0 24 24"><path d="M5 8h11v6a5 5 0 0 1-5 5H10a5 5 0 0 1-5-5V8z"/><path d="M16 10h2a2 2 0 0 1 0 4h-2M4 22h14"/></symbol>
+  <symbol id="і-робота" viewBox="0 0 24 24"><rect x="3" y="8" width="18" height="12" rx="2"/><path d="M9 8V6h6v2M3 13h18"/></symbol>
+  <symbol id="і-побачення" viewBox="0 0 24 24"><path d="M12 20s-7-4.6-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.4-7 10-7 10z"/></symbol>
+  <symbol id="і-свято" viewBox="0 0 24 24"><path d="M12 3l2.7 5.6 6.1.8-4.5 4.3 1.1 6.1L12 17l-5.4 2.8 1.1-6.1L3.2 9.4l6.1-.8z"/></symbol>
+  <symbol id="і-весілля" viewBox="0 0 24 24"><circle cx="9" cy="13" r="5.5"/><circle cx="15" cy="13" r="5.5"/><path d="M11 5l1-2 1 2"/></symbol>
+  <symbol id="і-траур" viewBox="0 0 24 24"><path d="M4 20C4 11 10 5 20 4c-1 10-7 16-16 16z"/><path d="M4 20l9-9"/></symbol>
+  <symbol id="і-театр" viewBox="0 0 24 24"><path d="M9 18V5l11-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="17" cy="16" r="3"/></symbol>
+  <symbol id="і-спорт" viewBox="0 0 24 24"><path d="M13 2L4 14h7l-1 8 10-13h-7z"/></symbol>
+  <symbol id="і-подорож" viewBox="0 0 24 24"><path d="M2.5 12.5l19-8.5-8.5 19-2.5-8z"/><path d="M10.5 15l6-6"/></symbol>
+  <symbol id="і-сонце" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M4.9 19.1L7 17M17 7l2.1-2.1"/></symbol>
+  <symbol id="і-дощ" viewBox="0 0 24 24"><path d="M7 15a4 4 0 0 1-.5-8A6 6 0 0 1 18 8a3.5 3.5 0 0 1 0 7H7z"/><path d="M8 18l-1 3M12 18l-1 3M16 18l-1 3"/></symbol>
+  <symbol id="і-сніг" viewBox="0 0 24 24"><path d="M12 3v18M4.2 7.5l15.6 9M4.2 16.5l15.6-9M12 3l-2 2M12 3l2 2M12 21l-2-2M12 21l2-2"/></symbol>
+  <symbol id="і-пора" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></symbol>
+  <symbol id="і-темп" viewBox="0 0 24 24"><path d="M10 4a2 2 0 0 1 4 0v9.5a4 4 0 1 1-4 0z"/><path d="M12 9v5"/></symbol>
+  <symbol id="і-вітер" viewBox="0 0 24 24"><path d="M3 8h10a2.5 2.5 0 1 0-2.5-2.5M3 13h14a2.5 2.5 0 1 1-2.5 2.5M3 18h7a2 2 0 1 1-2 2"/></symbol>
+  <symbol id="і-місце" viewBox="0 0 24 24"><path d="M12 21s-6.5-5.6-6.5-11a6.5 6.5 0 0 1 13 0c0 5.4-6.5 11-6.5 11z"/><circle cx="12" cy="10" r="2.2"/></symbol>
+  <symbol id="і-ошатність" viewBox="0 0 24 24"><path d="M12 6a2 2 0 1 1 2-2M12 6l-9 6.5a1 1 0 0 0 .6 1.8h16.8a1 1 0 0 0 .6-1.8L12 6z"/></symbol>
+  <symbol id="і-стрілка" viewBox="0 0 24 24"><path d="M5 12h13M13 6.5l5.5 5.5-5.5 5.5"/></symbol>
+  <symbol id="і-мікрофон" viewBox="0 0 24 24"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5.5 11.5a6.5 6.5 0 0 0 13 0M12 18v3M8.5 21h7"/></symbol>
+  <symbol id="і-плюс" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+  <symbol id="і-хрестик" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></symbol>
+  <symbol id="і-галочка" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M8 12.5l2.5 2.5 5.5-6"/></symbol>
+  <symbol id="і-тема" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><path d="M12 4a8 8 0 0 1 0 16z" fill="currentColor" stroke="none"/></symbol>
+  <symbol id="і-розмова" viewBox="0 0 24 24"><path d="M4 5.5A1.5 1.5 0 0 1 5.5 4h13A1.5 1.5 0 0 1 20 5.5v9a1.5 1.5 0 0 1-1.5 1.5H10l-4.5 4v-4h-.5A1.5 1.5 0 0 1 4 14.5z"/><path d="M8 9h8M8 12h5"/></symbol>
+  <!-- «Оцінити» — лупа з галочкою: розглянути її власний образ і сказати вердикт -->
+  <symbol id="і-оцінка" viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.3 15.3L21 21"/><path d="M7.8 10.8l2.2 2.2 3.7-4.3"/></symbol>
+  <symbol id="і-фото" viewBox="0 0 24 24"><path d="M4 8.5A1.5 1.5 0 0 1 5.5 7h2.3l1.5-2h5.4l1.5 2h2.3A1.5 1.5 0 0 1 20 8.5v9a1.5 1.5 0 0 1-1.5 1.5h-13A1.5 1.5 0 0 1 4 17.5z"/><circle cx="12" cy="13" r="3.4"/></symbol>
+</svg>
+
+
+
 
 
 
@@ -702,53 +636,6 @@
   <div class="аркуш-шапка"><h2 id="аркуш-назва"></h2><button type="button" class="текст" id="аркуш-скасувати">скасувати</button></div>
   <div id="аркуш-тіло"></div>
   <button class="далі готово" id="аркуш-готово" type="button">Готово</button>
-</div>
-
-<div class="панель" id="ніг">
-  <div class="колонка">
-    <!-- РОЗМОВА — головний вхід, і вона є на кожному екрані. На порожньому
-         сценарії поле стоїть в екрані аркушем листа; далі — тут, великим. Деінде
-         поле згорнуте в пілюлю з останньою відповіддю: тап розгортає стрічку й поле. -->
-    <div class="ші" id="ші-панель">
-      <button type="button" class="пілюля-ші" id="ші-пілюля" hidden><i></i><span id="ші-пілюля-текст">Спитати стилістку</span></button>
-      <div id="ші-аркуш" hidden>
-        <div class="ряд ші-аркуш-верх"><button type="button" class="текст" id="ші-згорнути">згорнути</button></div>
-        <div id="ші-стрічка"><div id="чат-стрічка"></div></div>
-      </div>
-      <!-- ШВИДКІ ВІДПОВІДІ: намистини з довідника на те, чого стилістка ще не знає -->
-      <div id="ші-поле-місце">
-        <div class="чат-ввід" id="чат-ввід">
-          <!-- ФОТО РЕЧІ: вкладення цієї репліки мініатюрами над полем;
-               кнопка — поруч із «надіслати», тож вона їде разом із полем і в
-               аркуш листа, і в панель (малювач `місце-розмови` переносить увесь вузол). -->
-          <div class="чат-вкладення" id="чат-вкладення"></div>
-          <textarea aria-label="Куди ти збираєшся?" id="чат-поле" rows="1" placeholder="Куди ти збираєшся?"></textarea>
-          <!-- ГОЛОС: мікрофон стоїть ПОРУЧ із фото й «Надіслати»,
-               а не замість них. Продиктоване лягає в поле для правки й НІКОЛИ не йде
-               саме — надсилає вона дотиком, як і написане рукою. -->
-          <div class="чат-низ"><label class="фото-речі" id="чат-фото" title="Додати фото речі"><svg class="і"><use href="#і-фото"/></svg><span class="тихо-слово">Додати фото речі</span><input type="file" accept="image/*" multiple id="чат-фото-вхід"></label><button type="button" id="чат-мікрофон" class="мікрофон" aria-pressed="false" aria-label="Сказати голосом"><svg class="і"><use href="#і-мікрофон"/></svg></button><button type="button" id="чат-слати" class="слати" aria-label="Надіслати"><svg class="і"><use href="#і-стрілка"/></svg></button></div>
-        </div>
-        <!-- Рядок голосу їде ЗА ПОЛЕМ (малювач `місце-розмови` переносить обидва вузли):
-             у панелі й в аркуші листа він мусить стояти під тим самим полем. -->
-        <div id="чат-голос" class="статус"></div>
-      </div>
-      <div id="чат-стан" class="статус"></div>
-    </div>
-    <div class="дії" id="ніг-дії">
-      <button class="тихо" id="н-назад" type="button">Назад</button>
-      <button class="далі зі-стрілкою" id="н-далі" type="button"><span id="н-далі-текст">Далі</span><svg class="і" style="width:18px;height:18px"><use href="#і-стрілка"/></svg></button>
-    </div>
-    <!-- ВКЛАДКИ — чотири розділи, названі словами й з іконками, під великим пальцем.
-         Поточна позначена «ї» — двома золотими крапками. Напис четвертої — «Оцінити»:
-         «Оціни мій образ» у 77 px смуги на 360 px ламається на три рядки, повне слово
-         лишилось у `title`/`aria-label`. -->
-    <nav class="вкладки" id="вкладки" aria-label="Розділи">
-      <button type="button" id="вк-сценарій"><svg class="і"><use href="#і-розмова"/></svg><span>Сценарій</span></button>
-      <button type="button" id="вк-образи"><svg class="і"><use href="#і-ошатність"/></svg><span>Образи</span></button>
-      <button type="button" id="вк-оцінка" title="Оціни мій образ"><svg class="і"><use href="#і-оцінка"/></svg><span>Оцінити</span></button>
-      <span id="смуга-профілів"><button type="button" id="пф-кнопка"><i id="пф-ініціали">·</i><span>Профіль</span></button></span>
-    </nav>
-  </div>
 </div>
 
 <script src="показ/стан.js"></script>
@@ -801,7 +688,6 @@
 <script src="показ/екран/усі_образи.js"></script>
 <script src="показ/екран/міст.js"></script>
 <script src="показ/екран/палітра.js"></script>
-<script src="показ/екран/тема.js"></script>
 <script src="показ/екран/перегляд.js"></script>
 <script src="показ/екран/службове.js"></script>
 <script src="показ/екран/збій.js"></script>

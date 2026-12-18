@@ -69,7 +69,7 @@
             linear-gradient(var(--межа-темна),var(--межа-темна)) 0 100%/100% 1px no-repeat,
             repeating-linear-gradient(90deg,var(--межа-темна) 0 1px,transparent 1px 5px) 0 50%/100% 3px no-repeat;
 }
-/* ніч — музейне золото на глибокому тлі; вмикається системою або кнопкою */
+/* ніч — музейне золото на глибокому тлі; вмикається системою */
 @media (prefers-color-scheme:dark){
   :root:not([data-тема="світла"]){
     color-scheme:dark;
@@ -79,26 +79,19 @@
     --фактура:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='32' height='32' viewBox='0 0 32 32'><g fill='none' stroke='%23EDE6D6' stroke-opacity='.055'><path d='M16 3l2.6 10.4L29 16l-10.4 2.6L16 29l-2.6-10.4L3 16l10.4-2.6z'/><path d='M0 16h3M29 16h3M16 0v3M16 29v3'/></g></svg>");
     --витинанка:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 160 160'><g fill='%23EDE6D6' fill-opacity='.13'><rect x='78' y='44' width='4' height='104'/><path d='M54 148h52l-8 10H62z'/><g id='a'><path d='M79 130c-26-2-42-16-46-42 24 4 40 18 46 42z'/><path d='M79 102c-22-4-34-16-36-40 20 6 32 18 36 40z'/><path d='M79 76c-16-4-24-14-26-32 14 4 22 14 26 32z'/><circle cx='34' cy='56' r='4'/></g><use href='%23a' transform='matrix(-1 0 0 1 160 0)'/><path d='M80 6l5 13 13-5-5 13 13 5-13 5 5 13-13-5-5 13-5-13-13 5 5-13-13-5 13-5-5-13 13 5z'/></g></svg>")}
 }
-:root[data-тема="темна"]{
-  color-scheme:dark;
-  --полотно:#141517;--аркуш:#1D1F23;--папір:#25282D;--чорнило:#EDE6D6;--олівець:#A79F91;
-  --межа:#30343A;--межа-темна:#4A4F58;--золото:#D6B45C;--золото-2:#EAD18E;--на-золоті:#17181A;--сигнал:#E48C74;
-  --кнопка-тло:linear-gradient(160deg,var(--золото-2),var(--золото));--кнопка-текст:var(--на-золоті);
-  --фактура:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='32' height='32' viewBox='0 0 32 32'><g fill='none' stroke='%23EDE6D6' stroke-opacity='.055'><path d='M16 3l2.6 10.4L29 16l-10.4 2.6L16 29l-2.6-10.4L3 16l10.4-2.6z'/><path d='M0 16h3M29 16h3M16 0v3M16 29v3'/></g></svg>");
-  --витинанка:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 160 160'><g fill='%23EDE6D6' fill-opacity='.13'><rect x='78' y='44' width='4' height='104'/><path d='M54 148h52l-8 10H62z'/><g id='a'><path d='M79 130c-26-2-42-16-46-42 24 4 40 18 46 42z'/><path d='M79 102c-22-4-34-16-36-40 20 6 32 18 36 40z'/><path d='M79 76c-16-4-24-14-26-32 14 4 22 14 26 32z'/><circle cx='34' cy='56' r='4'/></g><use href='%23a' transform='matrix(-1 0 0 1 160 0)'/><path d='M80 6l5 13 13-5-5 13 13 5-13 5 5 13-13-5-5 13-5-13-13 5 5-13-13-5 13-5-5-13 13 5z'/></g></svg>")}
 
 /* ── ВІКНО КРИЧЕВСЬКОГО: скошені верхні кути + кайма в 1 px. ────────────
    clip-path ріже й межу, тож кайма малюється окремо — кільцем (evenodd), яке
    лягає над вмістом і не ловить дотиків. Без підтримки evenodd кільце просто
    не малюється (@supports), а форма лишається. */
-.картка,.плитка,.заява,.біб-образ,.рамка,#пал-основа .чип:has(.зразки),button.тихо,.сцн-відкрити,.паспорт,.приклад,.репліка.ші{
+.картка,.плитка,.заява,.біб-образ,.рамка,#пал-основа .чип:has(.зразки),button.тихо,.сцн-відкрити,.паспорт,.репліка.ші{
   --вікно:polygon(var(--ск) 0,calc(100% - var(--ск)) 0,100% var(--ск),100% 100%,0 100%,0 var(--ск));
   --кайма:polygon(evenodd,var(--ск) 0,calc(100% - var(--ск)) 0,100% var(--ск),100% 100%,0 100%,0 var(--ск),
     1px calc(var(--ск) + .4px),1px calc(100% - 1px),calc(100% - 1px) calc(100% - 1px),calc(100% - 1px) calc(var(--ск) + .4px),
     calc(100% - var(--ск) - .4px) 1px,calc(var(--ск) + .4px) 1px);
   position:relative;isolation:isolate;clip-path:var(--вікно)}
 .картка::after,.плитка::after,.заява::after,.біб-образ::after,.рамка::before,#пал-основа .чип:has(.зразки)::after,
-button.тихо::after,.сцн-відкрити::after,.паспорт::after,.приклад::after,.репліка.ші::after{
+button.тихо::after,.сцн-відкрити::after,.паспорт::after,.репліка.ші::after{
   content:"";position:absolute;inset:0;z-index:3;pointer-events:none;background:var(--кайма-колір,var(--межа))}
 @supports (clip-path:polygon(evenodd,0 0,1px 0,1px 1px)){
   .картка::after,.плитка::after,.заява::after,.біб-образ::after,.рамка::before,#пал-основа .чип:has(.зразки)::after,
@@ -116,7 +109,7 @@ button.тихо::after,.сцн-відкрити::after,.паспорт::after,.�
 html{-webkit-text-size-adjust:100%;background:var(--полотно)}
 body{margin:0;background:var(--полотно);color:var(--чорнило);
   font:16px/1.55 var(--текст);-webkit-font-smoothing:antialiased;padding:0 0 184px;overflow-x:hidden}
-.колонка{max-width:680px;margin-inline:auto;padding:0 20px}
+
 h1,h2,h3{font-family:var(--дисплей);font-weight:500;margin:0;letter-spacing:0;
   font-variation-settings:"CONT" var(--контраст);text-wrap:balance}
 h1{font-size:34px;line-height:1.1;letter-spacing:-.005em}
@@ -130,66 +123,22 @@ a{color:var(--чорнило);text-decoration-color:var(--межа-темна);t
 svg.і{width:22px;height:22px;stroke:currentColor;fill:none;stroke-width:1.5;stroke-linecap:square;stroke-linejoin:miter;flex:0 0 auto}
 
 /* ── ШАПКА: знак — саме слово титульним шрифтом, під ним золота нитка. ── */
-.шапка{display:flex;align-items:flex-end;justify-content:flex-start;gap:10px;padding:16px 0 10px}
+
 .знак{font:500 30px/1 var(--дисплей);font-variation-settings:"CONT" 600;letter-spacing:.01em;color:var(--чорнило);
   background:none;border:0;padding:0 0 9px;cursor:pointer;position:relative}
 .знак::after{content:"";position:absolute;left:0;right:0;bottom:0;height:2px;background:var(--золото);
   transform-origin:left;animation:нитка .9s cubic-bezier(.2,.7,.2,1) .15s both}
 @keyframes нитка{from{transform:scaleX(0)}to{transform:scaleX(1)}}
-/* ── ТКАЦЬКИЙ ВЕРСТАТ (v5): поки збираються образи, тчеться полотно в кольорах
-      обраної палітри. Навій угорі, нитки основи, човник ходить по межі,
-      полотно намотується донизу, зі щаблями збирання його стає більше.
-      ЧОМУ ЛИШЕ transform. Головний потік на цьому екрані зайнятий Pyodide,
-      і все, що рахує він, завмирає (виміряно на телефоні власника). Chrome веде
-      transform-анімації на композиторі: човник, уток, бердо й полотно рухаються
-      transform-ом, кольори й довжина полотна міняються не частіше, ніж щаблі.
-      ЧВЕРТЬ НА ЩАБЕЛЬ (власник, 21.09.2026): смуга полотна — 96 % поля, зсув
-      падає на 25 % за щабель, тож «Ще туманно» тче чверть, «Проступають
-      обриси» — половину, «Вимальовується» — три чверті, готово — усе поле.
-      Доти смуга була 64 % і на «Вимальовується» уток ледь доходив до
-      половини, хоч образи вже майже зібрані. Верхні 4 % лишаються під навій
-      і човник: інакше `overflow:hidden` зрізав би їх на останньому щаблі. */
-.верстат{--нитка:var(--олівець);--акцент:var(--золото);position:relative;height:236px;margin:14px 0 4px;overflow:hidden;
-  background:repeating-linear-gradient(90deg,var(--межа-темна) 0 1px,transparent 1px 8px)}
-.верстат::before{content:"";position:absolute;left:0;right:0;top:0;height:6px;background:var(--чорнило);opacity:.9}
-.верстат .полотно{position:absolute;left:0;right:0;bottom:0;height:96%;transform:translateY(var(--зсув,75%));
-  transition:transform 1.6s cubic-bezier(.2,.7,.2,1);will-change:transform}
-.верстат[data-щабель="0"] .полотно{--зсув:75%}
-.верстат[data-щабель="1"] .полотно{--зсув:50%}
-.верстат[data-щабель="2"] .полотно{--зсув:25%}
-.верстат[data-щабель="3"] .полотно{--зсув:0%}
-.верстат .бердо{position:absolute;left:-4px;right:-4px;top:-3px;height:3px;background:var(--чорнило);
-  animation:бити 1.15s ease-in-out infinite;will-change:transform}
+
 @keyframes бити{0%,42%{transform:translateY(0)}50%{transform:translateY(2px)}58%,92%{transform:translateY(0)}100%{transform:translateY(2px)}}
-.верстат .доріжка{position:absolute;left:0;top:-8px;width:calc(100% - 36px);height:12px;
-  animation:човник 1.15s ease-in-out infinite alternate;will-change:transform}
+
 @keyframes човник{to{transform:translateX(100%)}}
-.верстат .човник{position:absolute;left:0;top:0;width:36px;height:12px;background:var(--акцент);
-  clip-path:polygon(0 50%,14% 0,86% 0,100% 50%,86% 100%,14% 100%)}
-.верстат .човник::after{content:"";position:absolute;left:14px;right:14px;top:4px;height:4px;background:var(--чорнило);opacity:.8}
-.верстат .уток{position:absolute;left:0;right:0;top:-2px;height:2px;background:var(--нитка);will-change:transform}
-.верстат .уток.л{transform-origin:left;animation:уток-л 2.3s linear infinite}
-.верстат .уток.п{transform-origin:right;animation:уток-п 2.3s linear infinite}
+
 @keyframes уток-л{0%{transform:scaleX(0)}50%{transform:scaleX(1)}50.01%,100%{transform:scaleX(0)}}
 @keyframes уток-п{0%,50%{transform:scaleX(0)}100%{transform:scaleX(1)}}
-.верстат .вікно{position:absolute;inset:0;overflow:hidden}
-.верстат .тканина{position:absolute;left:0;right:0;top:0;height:200%;will-change:transform;
-  animation:намотувати 46s linear infinite;
-  /* полотняне переплетення: шашечки по нитках основи, між рядами утоку — нитка полотна */
-  background:
-    repeating-linear-gradient(0deg,transparent 0 7px,var(--полотно) 7px 8px),
-    repeating-conic-gradient(var(--нитка) 0 25%,transparent 0 50%) 0 0/8px 8px}
+
 @keyframes намотувати{from{transform:translateY(-50%)}to{transform:translateY(0)}}
 /* рушникові смуги: чорна нитка з решіткою акценту, тонкі — самим акцентом */
-.верстат .смуга{position:absolute;left:0;right:0;height:14px;background:var(--чорнило)}
-.верстат .смуга::before{content:"";position:absolute;inset:2px 0;background:
-  repeating-linear-gradient(45deg,var(--акцент) 0 1.5px,transparent 1.5px 9px),
-  repeating-linear-gradient(-45deg,var(--акцент) 0 1.5px,transparent 1.5px 9px)}
-.верстат .смуга.тонка{height:4px}.верстат .смуга.тонка::before{display:none}
-.верстат .смуга.акцентна{background:var(--акцент);height:3px}.верстат .смуга.акцентна::before{display:none}
-.верстат.тихо .доріжка,.верстат.тихо .уток,.верстат.тихо .бердо,.верстат.тихо .тканина{animation-play-state:paused}
-@media (prefers-reduced-motion:reduce){.верстат *{animation:none!important}}
-
 
 /* ── НИТКА ПОСТУПУ: намисто. Пройдене — чорна намистина, поточне — золота. ─ */
 .поступ{margin:8px 0 2px}
@@ -248,54 +197,12 @@ html:has(#нова-версія:not([hidden])){scroll-padding-top:56px}
 #сц-мета-зони-плитки[hidden]{display:none}
 .мітка{font:500 20px/1.25 var(--дисплей);font-variation-settings:"CONT" 260;margin:22px 0 8px}
 
-/* ── ВКЛАДКИ ВНИЗУ: чотири розділи під великим пальцем; поточна — «ї». ───── */
-.вкладки{display:grid;grid-template-columns:repeat(4,1fr);gap:4px;margin-top:8px;padding:8px 0 10px;position:relative}
-.вкладки::before{content:"";position:absolute;left:0;right:0;top:0;height:1px;background:var(--межа)}
-.вкладки button{min-height:44px;background:none;border:0;clip-path:none;padding:6px 4px 2px;color:var(--олівець);
-  display:flex;flex-direction:column;align-items:center;gap:4px;font:500 11.5px/1.2 var(--текст);position:relative}
-.вкладки button svg.і{width:22px;height:22px;stroke-width:1.4}
-.вкладки button i{width:22px;height:22px;border-radius:50%;background:var(--олівець);color:var(--полотно);
-  font:600 9px/22px var(--текст);font-style:normal;letter-spacing:.04em;text-align:center;text-transform:uppercase}
-.вкладки button.тут{color:var(--чорнило)}
-.вкладки button.тут i{background:var(--чорнило)}
-.вкладки button.тут::after{content:"";position:absolute;left:50%;bottom:-7px;width:4px;height:4px;border-radius:50%;
-  margin-left:-7px;background:var(--золото);box-shadow:6px 0 0 var(--золото)}
-#смуга-профілів{display:contents}
-#тема-кнопка{display:inline-flex;align-items:center;gap:8px}
-#тема-кнопка svg.і{width:18px;height:18px}
-
-/* ── ШАПКА: дії бібліотеки сценаріїв — словами, лише на сценарії ────────────── */
-.шапка{justify-content:space-between}
-.шапка-дії{display:flex;gap:16px;padding-bottom:9px}
-.шапка-дії[hidden]{display:none}
-.шапка-дії button.текст{font-size:13.5px;padding:4px 0}
-.шапка-дії button[hidden]{display:none}
-/* ── ТЕМА — КРУЖОК У ШАПЦІ НА КОЖНОМУ ЕКРАНІ (власник, 22.09.2026) ──────────
-      У v5 перемикач сховався в «Налаштування» профілю — і власник його не
-      знайшов («пропала кнопка»): два тапи вглиб і підпис, який читався як щось
-      про профілі. Повернуто туди, де він був до v5: праворуч у шапці, поруч із
-      діями сценарію. Вузол лишається ОДИН (`#тема-кнопка`), тож рейка ноутбука
-      (`#бік-тема`) і далі клацає саме його, а не другу копію з власним станом. */
-.шапка-право{display:flex;align-items:flex-end;gap:14px}
-.тема{width:44px;height:44px;border-radius:50%;padding:0;background:none;border:1px solid var(--межа-темна);color:var(--чорнило);
-  display:inline-flex;align-items:center;justify-content:center;cursor:pointer;margin-bottom:4px;clip-path:none;flex:0 0 auto}
-.тема svg.і{width:18px;height:18px}
-/* підпис «Ніч»/«День» лишається для читача екрана й для рейки ноутбука */
+/* Підпис лишається для читача екрана. */
 .тихо-слово{position:absolute;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip-path:inset(50%);white-space:nowrap;border:0}
 
-/* ── ПОЛЕ РОЗМОВИ (v5): головний елемент. На порожньому сценарії — аркуш листа
-      посеред екрана (`#сц-лист`); далі й на решті екранів — вікно в панелі. Поле
-      одне (`#чат-ввід`), його переносить `розмістити_поле`. ──────────────────── */
+/* ── СТРІЧКА РОЗМОВИ: репліки. Поле одне (`#чат-ввід`), живе в `#mirror-input`. ─────────────── */
 .ші{position:relative}
-.пілюля-ші{display:flex;align-items:center;gap:10px;width:100%;text-align:left;background:var(--аркуш);border:1px solid var(--межа-темна);
-  border-radius:999px;clip-path:none;padding:11px 16px;color:var(--олівець);font:400 14px/1.35 var(--текст);min-height:44px}
-.пілюля-ші[hidden]{display:none}
-.пілюля-ші i{flex:0 0 auto;width:4px;height:4px;border-radius:50%;background:var(--золото);box-shadow:6px 0 0 var(--золото);margin-right:6px}
-.пілюля-ші span{overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
-#ші-аркуш[hidden]{display:none}
-.ші-аркуш-верх{justify-content:flex-end;margin:0 0 4px}
-.ші-аркуш-верх button{padding:4px 0;font-size:12.5px}
-#ші-стрічка{max-height:46vh;overflow:auto;margin:0 0 8px;padding:2px 0;overscroll-behavior:contain}
+
 #чат-стрічка{display:flex;flex-direction:column;gap:8px}
 #чат-стрічка:empty{display:none}
 .репліка{max-width:88%;padding:11px 14px;font-size:15px;line-height:1.5;white-space:pre-line}
@@ -305,12 +212,7 @@ html:has(#нова-версія:not([hidden])){scroll-padding-top:56px}
 .репліка .порада-нота{display:block;margin-top:6px;font-size:12.5px;color:var(--олівець)}
 .репліка .картка-інструмента{display:block;margin-top:6px;padding:6px 10px;border-radius:10px;border:1px solid var(--олівець);font-size:13px}
 /* вікно Кричевського з каймою-кільцем — та сама техніка, що в картках */
-.вікно-розмови,.аркуш-письма{position:relative;isolation:isolate;
-  clip-path:polygon(var(--ск) 0,calc(100% - var(--ск)) 0,100% var(--ск),100% 100%,0 100%,0 var(--ск))}
-.вікно-розмови::after,.аркуш-письма::after{content:"";position:absolute;inset:0;z-index:3;pointer-events:none;background:var(--межа-темна);
-  clip-path:polygon(evenodd,var(--ск) 0,calc(100% - var(--ск)) 0,100% var(--ск),100% 100%,0 100%,0 var(--ск),
-    1px calc(var(--ск) + .4px),1px calc(100% - 1px),calc(100% - 1px) calc(100% - 1px),calc(100% - 1px) calc(var(--ск) + .4px),
-    calc(100% - var(--ск) - .4px) 1px,calc(var(--ск) + .4px) 1px)}
+
 .чат-ввід{display:flex;gap:8px;align-items:flex-end}
 .чат-ввід[hidden]{display:none}
 .чат-ввід textarea{flex:1;margin:0;padding:10px 0;border:0;background:none;font:400 17px/1.4 var(--текст);color:var(--чорнило);
@@ -337,8 +239,7 @@ html:has(#нова-версія:not([hidden])){scroll-padding-top:56px}
 /* у рядку розмови мікрофон рівний «Надіслати» — два однакові дотики поруч */
 .чат-низ .мікрофон{width:48px;height:48px}
 .чат-низ .мікрофон svg.і{width:22px;height:22px}
-.аркуш-письма .мікрофон{width:54px;height:54px}
-.аркуш-письма .мікрофон svg.і{width:24px;height:24px}
+
 /* рядок голосу під полем: чесність, «слухаю», і причина, коли не вмикається */
 .голос-ряд{display:flex;align-items:center;gap:12px;margin:10px 0 0}
 .голос-ряд .підпис-голосу{font-size:13.5px;color:var(--олівець);line-height:1.4}
@@ -349,7 +250,7 @@ html:has(#нова-версія:not([hidden])){scroll-padding-top:56px}
 .фото-речі svg.і{width:22px;height:22px;stroke-width:1.6}
 .фото-речі input{position:absolute;width:1px;height:1px;opacity:0;pointer-events:none}
 .фото-речі[hidden]{display:none}
-.аркуш-письма .фото-речі{width:54px;height:54px}
+
 .чат-вкладення{display:flex;gap:8px;flex-wrap:wrap}
 .чат-вкладення:empty{display:none}
 .вкладення{position:relative;width:64px;height:64px;flex:0 0 auto}
@@ -357,14 +258,12 @@ html:has(#нова-версія:not([hidden])){scroll-padding-top:56px}
 .вкладення button{position:absolute;top:-8px;right:-8px;width:26px;height:26px;padding:0;border-radius:50%;clip-path:none;
   background:var(--чорнило);color:var(--полотно);border:0;display:inline-flex;align-items:center;justify-content:center}
 .вкладення button svg.і{width:14px;height:14px}
-.панель .чат-ввід:has(.чат-вкладення:not(:empty)){flex-wrap:wrap}
-.панель .чат-ввід .чат-вкладення{flex:1 0 100%}
+
 /* фото в її репліці: мініатюри над словами; без слів — лише фото */
-/* ── «ОЦІНИ МІЙ ОБРАЗ» (Л-6): вхід — вкладка панелі, фото з «+», картка тим самим візерунком ── */
+/* ── «ОЦІНИ МІЙ ОБРАЗ» (Л-6): вхід — дія на головному, фото з «+», картка тим самим візерунком ── */
 .оц-фото{display:flex;flex-wrap:wrap;gap:14px;margin-top:4px}
 .оц-плюс{width:64px;height:64px;display:flex;align-items:center;justify-content:center;border:1px dashed var(--межа-темна);
   border-radius:6px;font:300 30px/1 var(--текст);color:var(--олівець);background:var(--аркуш);cursor:pointer}
-.оц-необов{font:400 12.5px var(--текст);color:var(--олівець);margin-left:6px}
 .оц-поле .поле{margin-top:4px}
 .оц-опади{margin-top:10px;gap:8px}
 .оц-дія{padding:18px 0 0}
@@ -415,18 +314,9 @@ html:has(#нова-версія:not([hidden])){scroll-padding-top:56px}
 .фото-репліки{display:flex;gap:6px;flex-wrap:wrap;margin:0 0 6px}
 .фото-репліки:last-child{margin:0}
 .фото-репліки img{width:84px;height:84px;object-fit:cover;display:block;border-radius:6px}
-/* у панелі поле — вікно на два рядки */
-.панель .чат-ввід{--ск:14px;background:var(--аркуш);padding:12px 8px 8px 16px;min-height:88px}
+
 /* в аркуші листа — велике: вікно — сам аркуш, поле стовпчиком, нота ліворуч від кнопки */
-.аркуш-письма{--ск:18px;background:var(--аркуш) var(--фактура);margin-top:20px;padding:18px 18px 12px;min-height:250px;display:flex;flex-direction:column}
-.аркуш-письма[hidden]{display:none}
-#сц-лист-місце{display:flex;flex-direction:column;flex:1}
-.аркуш-письма .чат-ввід{flex-direction:column;align-items:stretch;flex:1;gap:8px}
-.аркуш-письма .чат-ввід textarea{font-size:18px;line-height:1.5;min-height:160px;max-height:none;padding:0}
-.аркуш-письма .чат-ввід textarea::placeholder{font-size:18px}
-.аркуш-письма .чат-низ{justify-content:flex-end}
-.аркуш-письма .слати{width:54px;height:54px}
-.аркуш-письма .слати svg.і{width:24px;height:24px}
+
 #чат-стан{margin:6px 0 0}
 /* швидкі відповіді над полем: намистини одним рядом, прокрутка вбік */
 .швидкі{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;padding:2px 20px 10px;margin:0 -20px}
@@ -439,16 +329,13 @@ html:has(#нова-версія:not([hidden])){scroll-padding-top:56px}
 
 /* ── СЦЕНАРІЙ: розмова, картка в стрічці, приклади під аркушем ─────────────── */
 .вступ#сц-вступ{padding-bottom:0}
-html.широко .вступ#сц-вступ,html.широко #е-огляд .профіль-шапка{padding-top:0}
+
 .вступ#сц-вступ h1{font-size:44px;line-height:1.05}
 .розмова{margin-top:14px}
 .розмова #чат-стрічка{gap:10px}
 .розмова:empty{display:none}
 /* приклади — живі речення, якими вона б і написала; без напису над ними */
-#сц-приклади{display:flex;flex-direction:column;gap:8px;margin-top:20px}
-#сц-приклади:empty{display:none}
-.приклад{--ск:10px;display:block;width:100%;text-align:left;background:var(--аркуш);color:var(--чорнило);border:0;
-  padding:13px 16px;font:400 15px/1.4 var(--текст);cursor:pointer}
+
 .увага{display:flex;gap:12px;align-items:flex-start;background:var(--папір);padding:14px 16px;margin-top:14px;font-size:14px;line-height:1.5;
   clip-path:polygon(12px 0,calc(100% - 12px) 0,100% 12px,100% 100%,0 100%,0 12px)}
 .увага[hidden]{display:none}
@@ -479,9 +366,7 @@ html.широко .вступ#сц-вступ,html.широко #е-огляд .
 .пс-дія{padding:14px 16px 0}
 .пс-дія button.головна{width:100%;margin:0;padding:15px 20px;font-size:15.5px;background:var(--кнопка-тло);color:var(--кнопка-текст);
   clip-path:polygon(10px 0,calc(100% - 10px) 0,100% 10px,100% 100%,0 100%,0 10px)}
-.пс-дрібні{display:flex;justify-content:center;gap:18px;padding-top:10px}
-.пс-дрібні button.текст{font-size:13px;padding:4px 0}
-#сц-рукою-ряд{margin:12px 0 0}
+
 .сц-збер .поле{margin-top:0}
 .сц-збер[hidden]{display:none}
 button.назад{padding:14px 0 0;font-size:14px}
@@ -497,7 +382,6 @@ button.назад{padding:14px 0 0;font-size:14px}
 /* ── АРКУШ ЗНИЗУ: вікно Кричевського, що підіймається над екраном ─────────── */
 .заслона{position:fixed;inset:0;background:rgba(27,26,23,.38);z-index:40}
 .заслона[hidden]{display:none}
-:root[data-тема="темна"] .заслона{background:rgba(0,0,0,.55)}
 .аркуш{position:fixed;left:0;right:0;bottom:0;z-index:50;background:var(--аркуш);
   clip-path:polygon(16px 0,calc(100% - 16px) 0,100% 16px,100% 100%,0 100%,0 16px);
   padding:0 20px calc(16px + env(safe-area-inset-bottom));max-height:88vh;overflow:auto;overscroll-behavior:contain;
@@ -559,8 +443,6 @@ html.аркуш-відкрито{overflow:hidden}
 .рядок .прев.фото i{display:inline-block;width:26px;height:34px;background:var(--папір) var(--фактура);clip-path:polygon(6px 0,100% 0,100% 100%,0 100%,0 6px)}
 .рядок .прев.фото i.є{background:var(--папір) var(--фактура) center/cover no-repeat}
 
-
-
 /* ── РОЗШИРЕНІ НАЛАШТУВАННЯ ПРОФІЛЮ: сітка необовʼязкових вимірів ──────────── */
 .розширені{display:grid;grid-template-columns:1fr 1fr;gap:10px 22px;margin-top:14px}
 .розширені label{display:grid;grid-template-columns:auto auto 1fr;align-items:baseline;gap:0 8px}
@@ -585,7 +467,7 @@ html:not([data-режим="старт"]) .лише-старт{display:none}
 .сцена .площина{position:absolute;right:-20px;top:6%;width:60%;height:46%;z-index:0;
   background:var(--фактура),var(--папір);clip-path:polygon(9% 0,91% 0,100% 12%,100% 100%,0 100%,0 12%)}
 .сцена .слот-портрет{position:absolute;right:6%;top:0;width:56%;z-index:2}
-.сцена .слот-зріст{position:absolute;left:0;bottom:0;width:43%;z-index:3}
+.сцена .слот-зріст{position:absolute;left:0;bottom:0;width:37%;z-index:3}
 .слот{position:relative;isolation:isolate;display:block;width:100%;overflow:hidden;cursor:pointer;
   background:var(--фактура),var(--аркуш);clip-path:var(--вікно)}
 .слот::after{content:"";position:absolute;inset:0;z-index:3;pointer-events:none;background:var(--межа-темна);clip-path:var(--кайма)}
@@ -735,9 +617,6 @@ button.як-слово{min-height:24px;background:none;border:0;padding:0;font:i
   border-bottom:1px solid var(--межа-темна)}
 .ан b{font:400 11px var(--текст);color:var(--олівець)}
 
-
-
-
 /* ── ДИПТИХ ДРАПІРОВКИ: обличчя у вікні між двома полями. ─────────────── */
 .диптих{display:flex;overflow:hidden;border:1px solid var(--межа);margin-top:10px}
 .стулка{flex:1;position:relative;cursor:pointer;padding:0;background:none;border:0;border-radius:0;display:block;color:inherit;clip-path:none}
@@ -826,7 +705,7 @@ button.як-слово{min-height:24px;background:none;border:0;padding:0;font:i
       нерівно. Мережка внизу — лоадер: нитки основи стоять, прутики
       затягуються ряд за рядом зі щаблями збирання. ────────────────────── */
 @property --чисто{syntax:"<percentage>";inherits:false;initial-value:0%}
-#рамки{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:18px 0 6px}
+
 .рамка{--ск:12px;aspect-ratio:3/4.2;background:var(--фактура),var(--аркуш);overflow:hidden}
 .рамка span{display:none}
 .рамка::after{content:"";position:absolute;inset:-4px;z-index:2;pointer-events:none;
@@ -836,16 +715,7 @@ button.як-слово{min-height:24px;background:none;border:0;padding:0;font:i
   -webkit-mask-image:radial-gradient(circle at 50% 8%,transparent var(--чисто),#000 calc(var(--чисто) + 40%));
   mask-image:radial-gradient(circle at 50% 8%,transparent var(--чисто),#000 calc(var(--чисто) + 40%));
   transition:opacity .9s ease-out,--чисто 1.4s ease-out}
-#рамки[data-щабель="1"] .рамка::after{--чисто:34%;opacity:.9}
-#рамки[data-щабель="2"] .рамка::after{--чисто:72%;opacity:.8}
-#рамки[data-щабель="3"] .рамка::after{--чисто:120%;opacity:0}
 
-.стани{display:grid;grid-template-columns:auto 1fr;gap:9px 18px;align-items:center;margin:6px 0 16px}
-.стани i{width:11px;height:11px;border-radius:50%;border:1px solid var(--межа-темна);background:var(--полотно)}
-.стани span{font-size:13px;color:var(--олівець)}
-.стани i.було{background:var(--чорнило);border-color:var(--чорнило)}
-.стани i.тут{background:var(--золото);border-color:var(--золото);box-shadow:0 0 0 3px var(--полотно),0 0 0 4px var(--золото)}
-.стани span.тут{color:var(--чорнило);font-weight:500}
 .мета{display:flex;gap:6px;justify-content:space-between;padding:14px 0;position:relative}
 .мета::before,.мета::after{content:"";position:absolute;left:0;right:0;height:5px;background:var(--мережка);opacity:.9}
 .мета::before{top:0}.мета::after{bottom:0}
@@ -1082,14 +952,6 @@ pre{background:var(--аркуш);border:1px solid var(--межа);padding:12px;
 #службове.видно{display:block}
 #службове summary{cursor:pointer}
 
-/* ── ПАНЕЛЬ УНИЗУ: поле розмови (або пілюля), дії знайомства, вкладки. ────── */
-.панель{position:fixed;left:0;right:0;bottom:0;background:var(--полотно);z-index:20}
-.панель::before{content:"";position:absolute;left:0;right:0;top:0;height:5px;background:var(--мережка);opacity:.9}
-.панель .колонка{padding-top:12px;padding-bottom:calc(8px + env(safe-area-inset-bottom))}
-.панель .дії{display:flex;align-items:center;gap:12px;margin-top:10px}
-.панель button.далі{flex:1;padding:15px 20px;background:var(--кнопка-тло);color:var(--кнопка-текст);
-  clip-path:polygon(10px 0,calc(100% - 10px) 0,100% 10px,100% 100%,0 100%,0 10px)}
-
 /* ── ПЕРЕГЛЯД НА ВЕСЬ ЕКРАН ────────────────────────────────────────────── */
 .перегляд{position:fixed;inset:0;z-index:60;background:#111;display:flex;align-items:center;justify-content:center;padding:0}
 .перегляд[hidden]{display:none}
@@ -1109,56 +971,22 @@ pre{background:var(--аркуш);border:1px solid var(--межа);padding:12px;
      інакше чорний текст на чорному тлі, і стану «на заміну» не видно (стенд 10.10, рядок 4120) */
   .річ .замін:not(.вибр):hover{color:var(--чорнило);border-color:var(--чорнило)}
   .біб-образ:hover{--кайма-колір:var(--чорнило)}
-  .тема:hover{border-color:var(--чорнило)}
+  
 }
 @media (min-width:600px){
   h1{font-size:44px}
   .плитки{grid-template-columns:repeat(4,1fr)}
   .сцена{aspect-ratio:1/.9}
-  .колонка{padding:0 24px}
+  
 }
 
-/* ── НОУТБУК (v5.2): три колонки замість вузької мобільної з порожніми боками.
-      ≥ 900 px — рейка розділів ліворуч (ті самі вкладки, «Новий сценарій»,
-      «Збережені» і список збережених) і центральна колонка, у якій поле стоїть
-      під розмовою, а не смугою на всю ширину; ≥ 1180 px — ще права панель, куди
-      переїжджає картка сценарію (на профілі — фото). Вузли переносить
-      `розмістити_розкладку`; тут лише те, де вони стоять. ─────────────────── */
-.бік,.правий{display:none}
-.лише-широко{display:none}
 @media (min-width:900px){
-  html.широко .лише-широко{display:inline}
-  body{display:grid;grid-template-columns:232px minmax(0,720px);justify-content:center;column-gap:44px;padding:0 32px;min-height:100vh}
-  body>.колонка{grid-column:2;max-width:none;width:100%;padding:26px 0 0;display:flex;flex-direction:column;min-height:100vh;box-sizing:border-box}
-  body>.колонка>*{flex:0 0 auto}
-  header.шапка{display:none}
-  #нова-версія{grid-column:1/-1;grid-row:1}
-  .бік{display:flex;flex-direction:column;grid-column:1;position:sticky;top:0;height:100vh;box-sizing:border-box;padding:26px 0 22px}
-  .бік-знак{font:500 28px/1 var(--дисплей);font-variation-settings:"CONT" 600;letter-spacing:.01em;color:var(--чорнило);background:none;border:0;
-    padding:0 12px 9px;text-align:left;position:relative;clip-path:none;align-self:flex-start;cursor:pointer}
-  .бік-знак::after{content:"";position:absolute;left:12px;right:0;bottom:0;height:2px;background:var(--золото)}
-  .бік .вкладки{display:flex;flex-direction:column;gap:2px;margin:28px 0 0;padding:0}
-  .бік .вкладки::before{display:none}
-  .бік .вкладки button{flex-direction:row;justify-content:flex-start;gap:12px;padding:10px 12px;font:500 15px/1.2 var(--текст);color:var(--олівець);
-    clip-path:polygon(8px 0,100% 0,100% 100%,0 100%,0 8px);width:100%;text-align:left;letter-spacing:0}
-  .бік .вкладки button svg.і{width:20px;height:20px}
-  .бік .вкладки button i{width:20px;height:20px;font-size:8px;line-height:20px}
-  .бік .вкладки button.тут{background:var(--аркуш);color:var(--чорнило)}
-  .бік .вкладки button.тут::after{position:static;margin-left:auto;bottom:auto;left:auto}
-  .бік .шапка-дії{flex-direction:column;align-items:flex-start;gap:0;padding:18px 12px 0}
-  .бік .шапка-дії button.текст{font-size:14px;padding:6px 0}
-  .бік-розділ{padding:22px 12px 0;min-height:0;overflow:auto}
-  .бік-розділ[hidden]{display:none}
-  .бік-назва{font:400 13px/1.3 var(--текст);color:var(--олівець);margin-bottom:6px}
-  .бік-сцн{display:block;width:100%;text-align:left;background:none;border:0;clip-path:none;padding:7px 0;color:var(--чорнило);
-    font:400 14.5px/1.3 var(--текст);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;cursor:pointer}
-  .бік-сцн.тут{font-weight:500;text-decoration:underline;text-decoration-color:var(--золото);text-underline-offset:4px}
-  .бік-низ{margin-top:auto;padding:12px 12px 0;display:flex;align-items:center;justify-content:space-between}
-  .бік-низ button.текст{font-size:13.5px}
+  
+  
+  
+
   /* поле — під розмовою в самій колонці, а не смугою на всю ширину */
-  body>.колонка>.панель{position:sticky;bottom:0;left:auto;right:auto;margin-top:auto;z-index:20}
-  .панель>.колонка{min-height:0;display:block;padding:12px 0 16px;max-width:none}
-  .панель .вкладки{display:none}
+
   /* аркуш — вікно посеред екрана, не смуга знизу */
   .аркуш{left:50%;right:auto;bottom:auto;top:50%;transform:translate(-50%,-50%);width:min(600px,92vw);max-height:86vh;padding:0 28px 26px;
     clip-path:polygon(16px 0,calc(100% - 16px) 0,100% 16px,100% calc(100% - 16px),calc(100% - 16px) 100%,16px 100%,0 calc(100% - 16px),0 16px);
@@ -1166,21 +994,13 @@ pre{background:var(--аркуш);border:1px solid var(--межа);padding:12px;
   .аркуш .ручка{display:none}
   .аркуш-шапка{padding-top:26px}
   .сцена{max-width:520px}
-  #рамки{gap:14px}
+  
   #біб-список{display:grid;grid-template-columns:1fr 1fr;gap:10px}
   /* картка образу — колаж ліворуч, речі й слово стилістки праворуч */
   .картка{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);column-gap:8px;align-items:start}
   .картка>*{grid-column:2}
   .картка>.к-шапка,.картка>.не-вийшло,.картка>.змінна-пара,.картка>.полотно{grid-column:1/-1}
   .картка>.колаж-поле{grid-column:1;grid-row:2/span 40}
-}
-@media (min-width:1180px){
-  body{grid-template-columns:232px minmax(0,680px) 320px}
-  .правий{display:block;grid-column:3;position:sticky;top:24px;align-self:start;max-height:calc(100vh - 48px);overflow:auto;padding-top:26px}
-  .правий[hidden]{display:none}
-  .правий .паспорт{margin-top:0}
-  .правий .увага{margin:0 0 12px}
-  .правий #ф-блок .сцена{max-width:none}
 }
 @media (prefers-reduced-motion:reduce){
   *,*::before,*::after{animation:none !important;transition:none !important}
@@ -1194,6 +1014,10 @@ input:focus-visible,select:focus-visible,textarea:focus-visible{
   outline:2px solid var(--золото);outline-offset:2px}
 label:has(input:focus-visible),.слот:has(input:focus-visible){
   outline:2px solid var(--золото);outline-offset:-3px}
+/* фокус ставиться один раз — на обгортці; власне кільце поля всередині неї давало другу рамку поверх першої */
+label:has(input:focus-visible) input:focus-visible,.слот:has(input:focus-visible) input:focus-visible,
+#аркуш label:has(input:focus-visible) input:focus-visible,#аркуш .слот:has(input:focus-visible) input:focus-visible{outline:none}
+.розширені label:has(input:focus-visible){outline-offset:6px}
 .лише-читач{position:absolute;width:1px;height:1px;padding:0;margin:-1px;
   overflow:hidden;clip-path:inset(50%);white-space:nowrap;border:0}
 
@@ -1410,9 +1234,6 @@ html.mirror-ready :is(button,input,select,textarea,h1,h2,h3){font-family:var(--b
 .studio-thread .репліка.ші{justify-self:start;padding:1px 0 0 41px;min-height:30px;margin:0}
 .studio-thread .репліка.ші::before{display:block;content:"";position:absolute;top:0;left:0;width:30px;height:30px;background:var(--speaker-mark) center/contain no-repeat}
 .studio-thread .репліка .і{width:16px;height:16px}
-#mirror-suggestions:has(#сц-швидкі:empty),#mirror-suggestions:has(#сц-швидкі[hidden]){display:none}
-#mirror-suggestions #сц-швидкі{margin:8px 0 16px;display:flex;gap:8px;flex-wrap:wrap}
-#mirror-suggestions #сц-швидкі button{padding:6px 12px;border:1px solid var(--hair);border-radius:18px;min-height:40px;font-size:.89rem}
 #mirror-input #чат-ввід{display:grid;grid-template-columns:1fr;position:relative;margin:0 32px 0 0;padding:10px 12px 7px;box-shadow:none;clip-path:none;border:1.5px solid var(--ink);border-radius:4px 18px 18px 18px;background:transparent;color:var(--ink)}
 [data-hand=klyny] :is(#mirror-input #чат-ввід,.studio-thread .репліка.вона){border-radius:2px 12px 12px 12px}
 #mirror-input #чат-ввід:focus-within{box-shadow:0 0 0 .7px var(--ink)}
@@ -1514,17 +1335,17 @@ html.mirror-ready :is(button,input,select,textarea,h1,h2,h3){font-family:var(--b
  @keyframes mirror-slide{from{opacity:.2;transform:translate(13px,-6px)}to{opacity:1;transform:none}}
  @media(max-width:999px){html[data-view=talk] .studio-talk-scroll,html:not([data-view=talk]) .studio-main-in{animation:mirror-turn .32s ease-out;transform-origin:50% 0}@keyframes mirror-turn{from{opacity:.65;transform:perspective(600px) rotateY(-5deg)}to{opacity:1;transform:none}}}
 }
-body>#бік,body>#правий,.mirror-ready #бік,.mirror-ready #правий,.mirror-ready #ніг,.mirror-ready .шапка,.mirror-ready #сц-лист,.mirror-ready #сц-вступ,.mirror-ready #сц-приклади,.mirror-ready #сц-рукою-ряд,.mirror-ready #ткання,.mirror-ready #службове:not([open]),.mirror-empty-case #сц-увага-місце{display:none!important}
-html.mirror-ready #колонка{max-width:none;width:100%;padding:0;margin:0;min-height:0;display:block;grid-column:auto}
+.mirror-ready #службове:not([open]){display:none!important}
+
 html.mirror-ready .екран{padding:0;margin:0;max-width:none;min-width:0;animation:none}
 html.mirror-ready .екран>.вступ h1,html.mirror-ready .екран>.вступ>p:empty,html.mirror-ready #е-огляд .профіль-шапка h1{display:none}html.mirror-ready .екран>.вступ{padding:0;margin:0}.mirror-ready #е-сценарії>.вступ,.mirror-ready #е-бібліотека>.вступ,.mirror-ready #е-оцінка>.вступ,.mirror-ready #е-профіль>.вступ,.mirror-ready #е-образи #обр-підпис,.mirror-ready #е-образи .вступ h1{display:none}
-.mirror-ready #е-оцінка>#оц-назад,.mirror-ready #е-оцінка>.ряд:first-child,.mirror-ready #е-сценарії>.ряд:first-child,.mirror-ready #е-палітра>.ряд:first-child{display:none}
+
 html.mirror-ready .розділ{border-color:var(--fine);padding:14px 0;margin:0}.mirror-ready .підказка,.mirror-ready .мета{color:var(--muted)}
 html.mirror-ready .паспорт{margin:0;background:var(--surface);border:1px solid var(--hair);border-radius:var(--radius);padding:0 16px;box-shadow:none;clip-path:none}
 .mirror-ready .пс-шапка{display:none}.mirror-ready .ряд-паспорта{display:grid;grid-template-columns:minmax(0,.88fr) minmax(0,1.12fr);gap:14px;align-items:center;border-color:var(--fine);min-height:49px}
 .mirror-ready .ряд-паспорта span,.mirror-ready .ряд-паспорта b{font-family:"Hand Geologica",sans-serif;overflow-wrap:anywhere}
 html.mirror-ready :is(.далі,.головна){background:var(--accent);color:#fffaf0;border:1px solid var(--accent);padding:11px 17px;border-radius:var(--radius);clip-path:none;font:600 1rem/1.25 "Hand Geologica",sans-serif;min-height:44px}
-html.mirror-ready :is(.дії-образів,.ряд,.пс-дрібні) button,html.mirror-ready button.текст,html.mirror-ready button.тихо{min-height:42px;color:var(--accent);font-family:"Hand Geologica",sans-serif}
+html.mirror-ready :is(.дії-образів,.ряд) button,html.mirror-ready button.текст,html.mirror-ready button.тихо{min-height:42px;color:var(--accent);font-family:"Hand Geologica",sans-serif}
 html.mirror-ready .аркуш{border-radius:var(--radius) var(--radius) 0 0;border:1px solid var(--hair);background:var(--surface);padding-bottom:max(17px,env(safe-area-inset-bottom))}
 .studio-assessment,.studio-look-pair,.rack-pair{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(13px,2.5vw,34px);align-items:start}
 .studio-assessment{position:relative;border-block:1px solid var(--hair);padding-block:12px}.studio-assessment:before,.studio-look-pair:before,.rack-pair:before{content:"";position:absolute;left:50%;top:0;bottom:0;width:1px;background:var(--fine)}
@@ -1543,8 +1364,8 @@ html.mirror-ready{--дисплей:"Hand Geologica","Hand Geologica",sans-serif;
 .studio #сц-картка .ряд-паспорта{grid-template-columns:minmax(70px,.78fr) minmax(0,1.12fr) 12px;gap:8px;align-items:center;border-top:1px solid var(--fine);padding:11px 3px;min-height:50px}
 .studio #сц-картка .ряд-паспорта>span{font-size:.9rem}.studio #сц-картка .ряд-паспорта>b{font-size:1rem}.studio #сц-картка .ряд-паспорта::after{grid-column:3;grid-row:1}
 .studio #сц-картка .пс-дія{display:flex;flex-wrap:wrap;align-items:center;gap:5px 12px;padding:12px 0;border-top:1px solid var(--hair)}
-.studio #сц-картка .пс-дія #зб-зібрати{width:auto;flex:1;min-width:126px}.studio #сц-картка .пс-дрібні{padding:0}.studio #сц-картка .пс-дрібні button{font-size:.87rem;min-height:42px}
-.studio #сц-картка :is(#зб-картка:has(#зб-статус:empty),#зб-питання[hidden]){display:none}.studio #сц-картка #зб-картка:not(:has(#зб-статус:empty)){order:2;width:100%}
+.studio #сц-картка .пс-дія #зб-зібрати{width:auto;flex:1;min-width:126px}
+.studio #сц-картка #зб-питання[hidden]{display:none}
 .studio #сц-увага{font-size:.9rem;line-height:1.35;border:0;border-inline-start:3px solid var(--accent);background:var(--wash);padding:10px 13px;margin:0 0 14px;color:var(--ink)}
 .studio #е-огляд .профіль-шапка{padding:0 0 10px;min-height:0}.studio #ог-ініціали{display:none}
 .studio #е-огляд .мітка{font:550 1.25rem/1.18 "Hand Geologica","Hand Geologica",sans-serif;font-variation-settings:var(--hand-axes);text-transform:none;letter-spacing:-.025em;margin-top:15px}
@@ -1573,7 +1394,7 @@ html.mirror-ready .заява,html.mirror-ready #сц-увага{clip-path:none}
 .studio-sheet textarea{width:100%;min-height:110px;resize:vertical;background:var(--surface);color:var(--ink);font:400 17px/1.45 var(--body-font);border:1.5px solid var(--ink);border-radius:4px 18px 18px;padding:10px 12px}
 
 .studio-voice-hint{display:block;font-size:.83rem;color:var(--muted)}.studio-voice-hint:empty{display:none}
-.mirror-review-spread #mirror-conversation :is(#mirror-thread,#mirror-suggestions,.studio-reply){display:none}
+.mirror-review-spread #mirror-conversation :is(#mirror-thread,.studio-reply){display:none}
 .mirror-review-spread #mirror-review-source .поле-назва{display:none}
 .mirror-review-spread .studio-assessment{display:block;border:0;padding:0}.mirror-review-spread .studio-assessment::before{display:none}
 .mirror-review-spread #mirror-review-source .розділ{border:0;padding:0}
@@ -1719,6 +1540,8 @@ html .studio.pair-app .studio-work{display:block;height:auto;grid-row:2;grid-col
 .pair-review-read h3{margin:0 0 12px;font-size:1rem}.pair-read-empty{font-size:.85rem;color:var(--muted)}.pair-review-read:has(#оц-речі:not([hidden]):not(:empty)) .pair-read-empty{display:none}
 html[data-room=сценарій] #mirror-native,html[data-pair-looks=compare] :is(#картки,#горталка){display:none}
 #pair-feedback :empty{margin:0}
+/* Головний екран бачить лише «Для добору додай…» (`#сц-увага`); питання й статус збирання — на умовах нагоди. */
+html[data-pair-page="mirror"] #pair-feedback>:not(#сц-увага){display:none}
 .pair-drawer{position:relative;z-index:8;display:flex;flex-direction:column;min-width:0;min-height:0;background:var(--bg);border-top:1.5px solid var(--ink);padding:0 var(--pair-pad) max(6px,env(safe-area-inset-bottom))}
 .studio #pair-handle{display:flex;justify-content:center;align-items:center;gap:8px;min-height:40px;width:100%;padding:5px;line-height:1.2;color:var(--muted)}
 #pair-handle i{display:block;background:var(--hair);width:24px;height:3px;border-radius:8px;flex:none}
@@ -1990,7 +1813,6 @@ html[data-pair-page=mirror] .pair-app #mirror-input #чат-поле { min-heigh
 .pair-app .pair-mast { grid-template-columns:minmax(110px,1fr) minmax(60px,120px) auto; }
 .pair-my { white-space:nowrap; }
 #pair-profile-finish { position:sticky; top:0; z-index:2; padding-block:8px; background:var(--bg); }
-#аркуш #pair-profile-finish { background:var(--surface); }
 #pair-profile-finish[hidden] { display:none; }
 #pair-profile-finish button {
   width:100%; min-height:49px; padding:9px 15px; white-space:nowrap; clip-path:none;
@@ -2051,7 +1873,7 @@ html[data-pair-page=mirror] .pair-app #mirror-input #чат-поле { min-heigh
 
 /* Пара очікування має власну висоту; старі рамки не є ще одним результатом. */
 .pair-app #mirror-making { height:auto; border:0; background:transparent; margin:18px 0; }
-.pair-app :is(#стани,#рамки) { display:none; }
+
 .pair-app .pair-person-photo:has(img),.pair-app .pair-fitted { padding:0; border:0; }
 .pair-app :is(.pair-person-photo,.pair-fitted)>img { width:100%; height:100%; object-fit:cover; object-position:center top; }
 .pair-app :is(.pair-progress,.pair-outfit)>section { display:flex; flex-direction:column; }
@@ -2088,7 +1910,6 @@ html[data-pair-looks=product] .pair-app #е-образи:not(:has(.pair-fitted))
 .кол-ознака select{min-width:0;width:100%;border:0;border-bottom:1px solid var(--олівець);padding:4px 24px 4px 0;background-color:transparent;font:500 15px/1.3 var(--текст)}
 .кол-ознака-хто{font-size:11px;color:var(--олівець);white-space:nowrap}
 @media (max-width:420px){.кол-ознака{grid-template-columns:96px 1fr}.кол-ознака-хто{grid-column:2}}
-
 
 /* Вибір схеми — плитками, без дубльованого переліку пояснень під ними. */
 .pair-app :is(#пал-рідші,#пал-нота) { display:none; }
