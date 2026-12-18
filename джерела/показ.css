@@ -173,6 +173,8 @@ svg.і{width:22px;height:22px;stroke:currentColor;fill:none;stroke-width:1.5;str
 #збій-панель:has(#збій-стан:empty){display:none}
 #збій-панель .статус{margin:0 0 8px}
 .ряд{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:10px 0}
+/* ряди текстових дій переносяться рядами, а напис кнопки не ламається на кілька рядків */
+:is(.ряд,.дії-образів,.rack-actions,.пс-дія)>button.текст{white-space:nowrap}
 /* На широкому екрані кнопку тримає липкий ряд над нижньою панеллю. На телефоні смуга кнопки є другим
    рядком сітки: усі керування гортаються над нею, а вона не рухається з їхнім вмістом. */
 :root{--смуга-запису:calc(var(--панель-у-вікні, 0px) + 60px)}
@@ -876,7 +878,7 @@ img.образ{max-width:100%;border:1px solid var(--межа);display:block}
   overflow:hidden;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}
 .змп-річ .під{font-size:12px;color:var(--олівець);margin-top:2px}
 .змп-річ .під .ціна{font-variant-numeric:tabular-nums;color:var(--чорнило)}
-.дії-образів{display:flex;gap:18px;margin-top:10px}
+.дії-образів{display:flex;flex-wrap:wrap;gap:0 18px;margin-top:10px}
 /* туман на примірянні — те саме вікно замість майбутньої картинки */
 .полотно .туман-примірки{width:min(64%,240px);margin:10px auto 4px;--чисто:0%}
 .полотно .туман-примірки::after{opacity:.96;animation:дихає 3.6s ease-in-out infinite}
