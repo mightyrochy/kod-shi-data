@@ -3353,9 +3353,11 @@ async function тестМоїхОбразівП(){
       w.MirrorRoom.close();
     }
     плитки[0].click();
-    {const лист=d.getElementById('mirror-sheet'),назва=плитки[0].getAttribute('aria-label');
-     тест('діалог речі: назва стоїть один раз — заголовком, не тричі підряд',
-       лист.textContent.split(назва).length-1===1&&!лист.querySelector('.pair-piece-detail img[alt]:not([alt=""])'),лист.textContent);}
+    {const лист=d.getElementById('mirror-sheet'),назва=плитки[0].getAttribute('aria-label'),копія=лист.cloneNode(true);
+     /* `.назва-плитки` — назва на місці кадру, поки він не відкрився (#6458); коли кадр є, її нема, тож рахуємо без неї. */
+     копія.querySelectorAll('.назва-плитки').forEach(н=>н.remove());
+     тест('діалог речі: назва стоїть один раз — заголовком, не тричі підряд (без назви на місці кадру, що ще не відкрився)',
+       копія.textContent.split(назва).length-1===1&&!лист.querySelector('.pair-piece-detail img[alt]:not([alt=""])'),копія.textContent);}
     w.MirrorRoom.close();
     /* Заміна з діалогу — виклик `замінитиРічП(поз, ід)`, а не клік по прихованій кнопці: у виклик лягає позиція картки,
        що стоїть на екрані, й ід речі, а картка в цю мить справді перед жінкою (`карткаПередЖінкою`). */
