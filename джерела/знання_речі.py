@@ -161,7 +161,7 @@ def певне(x):
             ("kind", рід, ІМЕННИК),
             ("type", тип_свого_роду(_ВМ.код("item_type", x["тип"]) if x.get("тип") else None, рід), ІМЕННИК),
             ("set_half", _ЧАСТИНА.get(x.get("частина")), КОД),
-            ("photos", x.get("фото_номери"), КОД), ("no_photo", True if x.get("без_кадру") else None, КОД),
+            ("photos", x.get("фото_номери"), КОД),
             ("hers", True if x.get("її_річ") else None, КОД)):
         if певність and значення not in (None, "", []):
             вих[ключ] = значення
