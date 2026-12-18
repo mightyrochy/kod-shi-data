@@ -31,7 +31,7 @@ from колір_простір_стеля import c_max
 from колір_простір_надійність import reliability, MIN_TO_EMIT
 from колір_простір_перетворення import de00
 from колір_простір_шкіра import describe
-import outfit as O
+import palettes as O
 import сценарій as _ПОГОДА
 import внутрішня_мова as _ВМ_П
 import палітра_температура as _ПТ
