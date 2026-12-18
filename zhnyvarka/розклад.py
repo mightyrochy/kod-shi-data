@@ -6,9 +6,9 @@ import re
 import shlex
 
 РЕЄСТР = {
-    "t": None, "прав": ["5620"], "джерело": "план §3.2; обмежений бюджет #1370",
-    "val": {"SHOPS": "ricamare.com.ua", "TRANSPORT": "браузер", "CEILING": "25",
-            "SECONDS": "180", "PARALLEL": "1", "PAUSE": "2"},
+    "t": None, "прав": ["5620"], "джерело": "повний щотижневий прохід, #6549",
+    "val": {"SHOPS": "усі", "TRANSPORT": "http,браузер", "CEILING": "0",
+            "SECONDS": "900", "PARALLEL": "3", "PAUSE": "0.8"},
 }
 
 
@@ -29,7 +29,7 @@ def _ланцюжок(схема):
     if ж.get("needs") != "schedule-readiness" or ж.get("continue-on-error", "false") != "false":
         return False
     умова = "always() && (github.event_name == 'workflow_dispatch' || (github.event_name == 'schedule' && needs.schedule-readiness.outputs.ready == 'true'))"
-    if ж.get("if") != умова or ж.get("timeout-minutes") != "${{ github.event_name == 'schedule' && 10 || 340 }}":
+    if ж.get("if") != умова or ж.get("timeout-minutes") != "340":
         return False
     відновлення = [і for і, к in enumerate(кроки) if к.get("id") == "restore"]
     жнива = [і for і, к in enumerate(кроки) if к.get("id") == "harvest"]
