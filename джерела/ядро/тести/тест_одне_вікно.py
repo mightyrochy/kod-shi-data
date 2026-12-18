@@ -206,6 +206,30 @@ class СудРечіЗФото(unittest.TestCase):
         self.assertEqual([(р["item"], р["findings"]) for р in суд], [(1, [])])
         self.assertIn("мета або мета_зони", суд[0]["missing"])
 
+class ВказівкаСудуРечі(unittest.TestCase):
+    """#6585: «личить чи ні» — відповідь першим реченням. Вказівка `judge_item` — одна й ціла: перша фраза — відповідь,
+    оцінка з фото в `person.colouring` — її колорит, застережень, що не міняють відповіді, нема."""
+
+    def _вказівки(self):
+        модель = Модель(_виклик("judge_item", {"photos": ["ф1"], "for_day": False}))
+        _хід({"репліки": РЕПЛІКИ, "ситуація": None, "дата": "2026-12-18", "профіль": ПРОФІЛЬ_ГЛИБОКИЙ}, модель)
+        тіло = next(т for т in модель.тіла if "tool_result" in т)
+        return [п for п in json.dumps(тіло["task"], ensure_ascii=False).split('", "') if "judge_item:" in п], тіло
+
+    def test_одна_вказівка_суду_й_вона_починається_з_відповіді(self):
+        вказівки, тіло = self._вказівки()
+        суд = [в for в in вказівки if "first sentence of reply is the answer" in в]
+        self.assertEqual(len(суд), 1, вказівки)
+        for зайве in ("not a check by the app", "Fit requires a try-on", "ask her what"):
+            self.assertNotIn(зайве, суд[0])
+        self.assertIn("never say it was not measured", суд[0])
+
+    def test_оцінка_з_фото_доходить_до_суду_як_її_колорит(self):
+        _, тіло = self._вказівки()
+        колорит = тіло["tool_result"]["person"]["colouring"]
+        self.assertEqual({к: колорит[к]["status"] for к in ("eyes", "hair", "skin")},
+                         {"eyes": "estimate", "hair": "estimate", "skin": "estimate"})
+
 
 if __name__ == "__main__":
     unittest.main()
