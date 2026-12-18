@@ -989,8 +989,9 @@ pre{background:var(--аркуш);border:1px solid var(--межа);padding:12px;
 
   /* поле — під розмовою в самій колонці, а не смугою на всю ширину */
 
-  /* аркуш — вікно посеред екрана, не смуга знизу */
-  .аркуш{left:50%;right:auto;bottom:auto;top:50%;transform:translate(-50%,-50%);width:min(600px,92vw);max-height:86vh;padding:0 28px 26px;
+  /* аркуш — вікно посеред екрана, не смуга знизу: `top:50%` разом із `bottom:auto`; будь-який інший `bottom` стискає
+     висоту до «пів екрана мінус поле», і вміст ховається за прокрутку. Стеля — майже весь екран. */
+  .аркуш{left:50%;right:auto;bottom:auto;top:50%;transform:translate(-50%,-50%);width:min(600px,92vw);max-height:calc(100dvh - 16px);padding:0 28px 26px;
     clip-path:polygon(16px 0,calc(100% - 16px) 0,100% 16px,100% calc(100% - 16px),calc(100% - 16px) 100%,16px 100%,0 calc(100% - 16px),0 16px);
     animation:зʼява .18s ease-out both}
   .аркуш .ручка{display:none}
@@ -1376,7 +1377,7 @@ html.mirror-ready .аркуш .плитка{clip-path:none;overflow:visible;min-
 html.mirror-ready .аркуш .плитка::before{display:none}html.mirror-ready .аркуш .плитка.вибр,html.mirror-ready .аркуш .плитка.обрано{background:transparent;color:var(--ink)}
 html.mirror-ready .аркуш .плитка[data-paint]::after{display:block;background:none;clip-path:none}
 html.mirror-ready .аркуш{z-index:60}
-@media(min-width:1000px){html.mirror-ready .аркуш{bottom:clamp(20px,7vh,65px);max-height:80dvh;padding-inline:24px}}
+@media(min-width:1000px){html.mirror-ready .аркуш{padding-inline:24px}}
 
 html[data-hand=klyny] :is(body,.studio-choices button,.studio-prompt,.studio-thread .репліка,#mirror-input #чат-поле){font-variation-settings:"SHRP" 100}
 .studio .studio-brand .hand-wordmark{color:inherit}
