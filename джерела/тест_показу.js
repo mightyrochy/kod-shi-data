@@ -640,6 +640,17 @@ async function звіритиЧатМіжЕкранами(){
            наступний.conversation.length === 1 && ядерні.length > 0
            && ядерні.every(в => !(в.вхід && в.вхід.ситуація && в.вхід.ситуація.сказала && Object.keys(в.вхід.ситуація.сказала).length))
            && !JSON.stringify(ядерні).includes("Ще одне питання"), {розмова: наступний.conversation, ядерні: ядерні.length});
+      /* вітання — те саме, що на першому вході: його показує `дзеркало/pair.js` (`#pair-chat-welcome`) на головному екрані,
+         коли в розмові нема реплік; «Нова розмова» лише спорожнює розмову, тексту не копіює */
+      w.eval("режим('сценарій')");
+      await чекатиНа(() => d.documentElement.dataset.pairPage === "mirror", "головний екран не відкрився");
+      w.eval("ЧАТ_П.push({хто: 'людина', текст: 'Старе.'}); показатиРозмову()");
+      await чекатиНа(() => d.getElementById("pair-chat-welcome").hidden, "вітання лишилось при розмові");
+      d.getElementById("розмова-нова").click(); d.getElementById("розмова-нова").click();
+      await чекатиНа(() => !d.getElementById("pair-chat-welcome").hidden, "після «Нової розмови» вітання не показано");
+      тест("після «Нової розмови» на головному екрані видно вітання «Привіт, я Люстерко», як на першому вході",
+           !d.getElementById("pair-chat-welcome").hidden && /Привіт, я Люстерко/.test(d.getElementById("pair-chat-welcome").textContent)
+           && w.eval("ЧАТ_П.length") === 0, d.getElementById("pair-chat-welcome").hidden);
     }
     const відкрито = await w.eval("відкритиСценарій")(ід);
     const відновлено = () => w.eval("JSON.stringify(історіяДіалогуП(ЧАТ_П))");

@@ -7,6 +7,7 @@ const {chromium}=require('playwright');
   const errs=[];p.on('pageerror',e=>errs.push(e.message.slice(0,90)));
   await p.goto(`file:///tmp/shots/${f}.html`);
   await p.waitForTimeout(9000);
+  await p.evaluate(()=>{ПРОФІЛЬ_СТВОРЕНО=true;режим('сценарій');});await p.waitForTimeout(800);
   await p.evaluate(()=>{try{ЧАТ_П.push({хто:'людина',текст:'Іду в театр, надворі мороз.'},{хто:'ші',текст:'Тоді вдягни щось тепле, але елегантне.'});показатиРозмову();}catch(e){console.log(e.message)}});
   const st=await p.evaluate(()=>document.documentElement.dataset.pairPage+'|'+document.querySelector('#pair-handle')?.offsetWidth);
   if(w<500){await p.click('#pair-handle').catch(e=>console.log('handle',e.message.slice(0,60)));await p.waitForTimeout(800);}
