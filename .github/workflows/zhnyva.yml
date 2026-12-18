@@ -19,9 +19,9 @@ on:
         type: string
         default: "http,браузер"
       ceiling:
-        description: "карток на магазин за запуск"
+        description: "карток на магазин за запуск (0 — без межі)"
         type: string
-        default: "300"
+        default: "0"
       seconds:
         description: "бюджет секунд на магазин"
         type: string
