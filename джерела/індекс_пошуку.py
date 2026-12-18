@@ -88,9 +88,19 @@ def extract_runtime(package, directory):
             raise ValueError("У пакеті відсутній файл "+name)
 
 
+def _вид_запису(native):
+    """Українське слово виду речі з її запису (`мітки_речі.код.kind`), а не з назви крамниці: вид має одного автора."""
+    from ядро.запис import назва_виду
+    мітки=native.get("мітки_речі") or {}
+    вид=(мітки.get("код") or {}).get("kind")
+    if isinstance(вид,dict):
+        вид=вид.get("value")
+    return назва_виду(вид,мітки.get("місце")) if isinstance(вид,str) else None
+
+
 def tags_for(offer, native, raw_slot, material):
     params=offer["параметри"]
-    fields=[raw_slot, native.get("тип"), native.get("рід_тканини_слово"), native.get("волокно"),material,
+    fields=[raw_slot, _вид_запису(native), native.get("рід_тканини_слово"), native.get("волокно"),material,
             native.get("текстура"),native.get("крій"),native.get("рукав_слово"),native.get("метал"),
             native.get("довжина_рівень"), native.get("візерунок"),native.get("виріз_тип")]
     fields.extend(params.get(k) for k in ("тип","категорія_магазину","матеріал_родина","сезон","~сезон","~теги (магазин)",
