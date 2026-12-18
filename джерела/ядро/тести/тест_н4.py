@@ -889,11 +889,23 @@ class Н4(unittest.TestCase):
                 self.assertTrue(any("from the card alone, with from_card: true instead of words" in п
                                     for п in тіло["task"]["rules"]))
                 self.assertEqual(тіло["situation_so_far"]["facts"]["occasion"]["source"], "hand")
-                try:
-                    г.send({"текст": с["відповідь"]})
-                except StopIteration as кінець:
-                    нова, збій, частини = кінець.value
-                self.assertIsNone(збій)
+                # Щабель з картки виведений за побудовою: відповідь без `derived` приймається з першого разу (як у
+                # записаному обміні `аудит/проби/розмова-перелік-1/обміни/с3_003.json`), з `derived: false` — ні.
+                без = json.loads(с["відповідь"])
+                без["facts"]["formality"].pop("derived", None)
+                суперечить = json.loads(с["відповідь"])
+                суперечить["facts"]["formality"]["derived"] = False
+                for текст, прийнято in ((json.dumps(суперечить), False), (json.dumps(без), True), (с["відповідь"], True)):
+                    г = ч1.хід({"репліки": с["репліки"], "ситуація": день.в_json(), "дата": с["дата"], "модель": None,
+                                "лише_щабель": True})
+                    next(г)
+                    try:
+                        г.send({"текст": текст})
+                        нова = None  # відкинуто: генератор просить повтору, а не кінчається
+                    except StopIteration as кінець:
+                        нова, збій, частини = кінець.value
+                        self.assertIsNone(збій)
+                    self.assertEqual(нова is not None, прийнято)
                 щабель = нова.сказала["ошатність"]
                 self.assertEqual((щабель.джерело, щабель.з_чого, щабель.уривок), ("вивела", ("подія",), None))
                 self.assertEqual(частини, {"formality": json.loads(с["відповідь"])["facts"]["formality"]["value"]})
