@@ -1354,17 +1354,17 @@ async function звіритиКодРечіДоФотоП(){
     відповідьФото = JSON.stringify({items: [{photo: "ф2", name: "Yellow shirt", slot: "top", kind: "shirt",
       description: опис, body_evidence: ["cuff"], owner: "mine"}]});
     const запитиФактів = [];
-    /* Друга відповідь — дочитування полів, які читають правила, а перша їх не дала (`запис.поля_без_входу`). */
+    /* Один запит кодування на річ: відповідь — код і підстава, другого читання нема. */
     w.__фактиФото = п => { запитиФактів.push(п);
-      return JSON.stringify(/Answer only these fields/.test(п) ? {code: {print: 'none'}} : {code: {kind: 'shirt', sleeve_length: 'wrist'}}); };
+      return JSON.stringify({code: {kind: 'shirt', sleeve_length: 'wrist', print: 'none'}, basis: {print: 'silence'}}); };
     w.eval('модельМовиП = async п => window.__фактиФото(п)');
     const додано = await w.eval("речіЗФотоШаромП([{ід:'ф2', тип:'image/jpeg', дані:'AAAA', ширина:768, висота:1024}], {own_items: власніРечіЯдраП()}, {речі_з_фото: речіЗФотоСитуаціїП()})");
     const нова = додано.речі_з_фото.find(р => р.ід === 'ф2');
-    тест("Її річ має запис з опису, поле правил дочитане другим викликом, а попереднє фото не перечитане",
+    тест("Її річ має запис з опису одним запитом кодування, а попереднє фото не перечитане",
       нова?.мітки_речі?.description === опис && нова.мітки_речі.code.sleeve_length === 'wrist'
       && нова.мітки_речі.code.print === 'none'
-      && запитиФактів.length === 2 && запитиФактів[0].includes(опис)
-      && /Answer only these fields[^\n]*: [^\n]*print/.test(запитиФактів[1]) && запитиФактів[1].includes(опис)
+      && запитиФактів.length === 1 && запитиФактів[0].includes(опис) && запитиФактів[0].includes('=== CODEBOOK ===')
+      && !/Answer only these fields/.test(запитиФактів[0])
       && додано.речі_з_фото.some(р => р.ід === 'ф1'), додано);
     /* Збережена поведінка старих записів (що/матеріал без запис) та записів із кількома кодами */
     const старіЙНові = JSON.parse(w.eval(`(() => {
@@ -1402,7 +1402,7 @@ async function звіритиКодРечіДоФотоП(){
     }
     const [своя] = (await w.читатиКв(ключ)).closet;
     тест("Гардероб зберігає запис і ручні дані, оновлення за описом не надсилає фото вдруге",
-         промптиФото.length === до + 1 && промптиФото[до].caption === своя.name && запитиФактів.length === 6
+         промптиФото.length === до + 1 && промптиФото[до].caption === своя.name && запитиФактів.length === 3
          && своя.мітки_речі?.description === опис && своя.мітки_речі.code.sleeve_length === "wrist"
          && своя.image === своєФото && своя.hue === "лимонний" && своя.id === "own-1", своя);
     const flatDescription = "The pale yellow shirt has long sleeves with button cuffs.";
@@ -1452,8 +1452,7 @@ async function звіритиДеньОцінки(){
     w.__фактиОцінки = п => {
       факти.push(п);
       const н = описи.findIndex(р => п.includes(р.name));
-      const дочитування = п.includes("\nAnswer only these fields");
-      return JSON.stringify({code: дочитування ? {print: принти[н]} : {kind: описи[н].kind, colour: барви[н]}});
+      return JSON.stringify({code: {kind: описи[н].kind, colour: барви[н], print: принти[н]}});
     };
     const оцінкаПітона = дані => обєктПітона('import sys, bridge; print(bridge.виклик("оцінка", sys.argv[1]))', дані);
     let вхідСуду, суд, запит, запитПалітри;
@@ -1490,14 +1489,9 @@ async function звіритиДеньОцінки(){
     const прийнято = await w.eval("стилісткаОбираєП()");
     w.eval("ФОТО_ВКЛАДЕНІ_П = [{ід:'ф1', тип:'image/jpeg', дані:'AAAA', ширина:60, висота:80}]; показатиРозмову();");
     await сказати("Оціни мій образ");
-    тест("Повний запит і дочитування кожної речі мають лише її опис, суд отримав обидва записи з одного кадру",
-      факти.length === 4 && факти.every((п, крок) => {
-        const н = Math.floor(крок / 2);
-        const поляДочитування = п.match(/^Answer only these fields[^:]*: ([^\n]+)\.$/m)?.[1].split(", ");
-        const потрібніПоля = поляДочитування?.includes("print") && !поляДочитування.includes("colour");
-        return п.includes(описи[н].name) && !п.includes(описи[1-н].name)
-          && (крок % 2 === 0 ? !поляДочитування : потрібніПоля);
-      })
+    тест("Запит кодування кожної речі має лише її опис, суд отримав обидва записи з одного кадру",
+      факти.length === 2 && факти.every((п, н) => п.includes(описи[н].name) && !п.includes(описи[1-н].name)
+        && !/Answer only these fields/.test(п))
       && вхідСуду?.речі?.length === 2 && вхідСуду.речі.every((р, н) =>
         р.ід === ["ф1", "ф1·2"][н] && р.фото === "ф1" && р.мітки_речі?.description === описи[н].name
         && р.мітки_речі.code.kind === ["jacket", "trousers"][н]
