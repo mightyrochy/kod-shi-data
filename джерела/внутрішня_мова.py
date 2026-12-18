@@ -2978,6 +2978,24 @@ def _опис_keep_by():
     "wear_in_allowed_state": "wear it in one of the allowed states",
     "item_near_face_opposite_eye_side": "coloured item near the face on the yellow-blue side opposite to her "
                                         "eyes (item_side vs eyes)",
+    "item_colour_toward_eye_class": "support: the item's lightness and saturation class (ISCC-NBS word) goes the "
+                                    "way her eye class leads (light eyes: lighter, less saturated; deep eyes: "
+                                    "darker, more saturated); values eyes (light/deep), lightness and saturation "
+                                    "(toward/middle/away), eyes_source. A direction by class, never a verdict",
+    "item_colour_away_from_eye_class": "the item's lightness or saturation class goes against the way her eye "
+                                       "class leads (light eyes: lighter, less saturated; deep eyes: darker, more "
+                                       "saturated); values as in item_colour_toward_eye_class. A direction by "
+                                       "class (R-COL-17, hint for shades), not a verdict that it does not suit her",
+    "item_colour_in_her_palette": "support: the item's colour lies inside the windows of her practitioner palette "
+                                  "(lightness, chroma, family side; the numbers are a hint)",
+    "item_colour_outside_her_palette_near_face": "the item's colour lies outside the windows of her practitioner "
+                                                 "palette and the item sits at the neckline (values: slot, outside "
+                                                 "- lightness, chroma, tone): palette colours belong near the "
+                                                 "face, this one farther from it. Not a verdict that it does not "
+                                                 "suit her",
+    "item_colour_outside_her_palette_far_from_face": "support: the item's colour lies outside the windows of her "
+                                                     "practitioner palette and the item sits far from the face "
+                                                     "(values: slot, outside): the place for such a colour",
     "camouflage_reads_as_position": "camouflage in wartime reads as a stance",
     "keep_only_deliberately": "keep only as a deliberate choice",
     "same_motif_family_not_separated": "two prints of one motif family with no separation (values: "

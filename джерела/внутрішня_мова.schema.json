@@ -9450,6 +9450,26 @@
           "description": "coloured item near the face on the yellow-blue side opposite to her eyes (item_side vs eyes)"
          },
          {
+          "const": "item_colour_toward_eye_class",
+          "description": "support: the item's lightness and saturation class (ISCC-NBS word) goes the way her eye class leads (light eyes: lighter, less saturated; deep eyes: darker, more saturated); values eyes (light/deep), lightness and saturation (toward/middle/away), eyes_source. A direction by class, never a verdict"
+         },
+         {
+          "const": "item_colour_away_from_eye_class",
+          "description": "the item's lightness or saturation class goes against the way her eye class leads (light eyes: lighter, less saturated; deep eyes: darker, more saturated); values as in item_colour_toward_eye_class. A direction by class (R-COL-17, hint for shades), not a verdict that it does not suit her"
+         },
+         {
+          "const": "item_colour_in_her_palette",
+          "description": "support: the item's colour lies inside the windows of her practitioner palette (lightness, chroma, family side; the numbers are a hint)"
+         },
+         {
+          "const": "item_colour_outside_her_palette_near_face",
+          "description": "the item's colour lies outside the windows of her practitioner palette and the item sits at the neckline (values: slot, outside - lightness, chroma, tone): palette colours belong near the face, this one farther from it. Not a verdict that it does not suit her"
+         },
+         {
+          "const": "item_colour_outside_her_palette_far_from_face",
+          "description": "support: the item's colour lies outside the windows of her practitioner palette and the item sits far from the face (values: slot, outside): the place for such a colour"
+         },
+         {
           "const": "camouflage_reads_as_position",
           "description": "camouflage in wartime reads as a stance"
          },

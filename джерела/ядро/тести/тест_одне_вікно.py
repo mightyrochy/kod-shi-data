@@ -210,9 +210,9 @@ class СудРечіЗФото(unittest.TestCase):
             із_зонами = self._суд(ситуація.правка(ситуація.порожня("2026-12-14"), "мета_зони", ["legs"], "2026-12-14"))
         finally:
             globals()["_запис_сукні"] = стара
-        self.assertEqual([(ф["rule"], ф["code"]) for ф in із_зонами["findings"]],
-                         [("K-FIT-03", "hem_at_widest_point_of_goal_zone")])
-        self.assertEqual(без_зон["findings"], [])
+        крій = lambda річ: [(ф["rule"], ф["code"]) for ф in річ["findings"] if ф["rule"] == "K-FIT-03"]
+        self.assertEqual(крій(із_зонами), [("K-FIT-03", "hem_at_widest_point_of_goal_zone")])
+        self.assertEqual(крій(без_зон), [], "без її зон уваги крій на фігурі не судиться; колір судять інші правила")
         self.assertIn({"rule": "R-CHEV-08", "input": "мета або мета_зони"}, без_зон["missing"],
                       "без її зон уваги крій на фігурі не судився — модель має це знати")
         self.assertNotIn({"rule": "R-CHEV-08", "input": "мета або мета_зони"}, із_зонами["missing"])
