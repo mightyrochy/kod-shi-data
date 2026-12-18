@@ -1,0 +1,134 @@
+{
+ "час": "2026-12-18T08:43:20.670Z",
+ "с": 5.7,
+ "статус": 200,
+ "помилка": null,
+ "кадрів": 0,
+ "запит": {
+  "task": {
+   "role": "You are a personal stylist. Put together one outfit for her case.",
+   "…": "правила й схема відповіді — сталі, не записано"
+  },
+  "case": {
+   "her_day_in_words": "She is going on a date tomorrow evening at a restaurant. Rain is expected, and she confirms it will rain after all. The temperature is about plus eight. She will go by taxi. She will wear her own black jeans. She wants a nice blouse to go with the jeans. She does not want the blouse to be red. The restaurant is Georgian, in the city centre, and it is her first time there.",
+   "goal": "not_said",
+   "goal_priorities": "not_said",
+   "goal_zones": "not_said",
+   "intent": [],
+   "wishes": "not_said",
+   "refusals": {
+    "value": {
+     "колір": [
+      "red"
+     ]
+    },
+    "source": "її_слова"
+   },
+   "jewelry": "not_said",
+   "makeup": "not_said",
+   "palette_scheme": "not_said",
+   "named_items": [
+    {
+     "record": {
+      "nickname": [
+       "jeans"
+      ]
+     },
+     "name": "чорних джинсах",
+     "shop": "unknown",
+     "color": "black",
+     "owned": true,
+     "source": "її_слова"
+    },
+    {
+     "record": {
+      "kind": [
+       "blouse"
+      ]
+     },
+     "name": "блузу",
+     "shop": "unknown",
+     "color": "unknown",
+     "owned": false,
+     "source": "її_слова"
+    }
+   ],
+   "day": {
+    "occasion": {
+     "value": "date",
+     "source": "її_слова"
+    },
+    "role": "unknown",
+    "month": "unknown",
+    "weekday": "unknown",
+    "weather_band": {
+     "value": "cold",
+     "source": "її_слова"
+    },
+    "wind_band": "unknown",
+    "precipitation": {
+     "value": "rain",
+     "source": "її_слова"
+    },
+    "movement": {
+     "value": "sit",
+     "source": "вивела"
+    },
+    "walk_min": "unknown",
+    "surface": "unknown",
+    "duration_hours": "unknown",
+    "season": {
+     "value": "winter",
+     "source": "дата"
+    },
+    "light": {
+     "value": "evening",
+     "source": "код",
+     "from": [
+      "stages.part_of_day"
+     ]
+    },
+    "salt": "unknown",
+    "dress_code": "unknown",
+    "weather_band_range": "2 to below 10 C",
+    "stages": [
+     {
+      "place": "restaurant_casual",
+      "outdoors": false,
+      "part_of_day": "evening",
+      "source": "її_слова",
+      "occasion": "date",
+      "stage": 0,
+      "formality_range": "smart",
+      "formality_branch": "social"
+     }
+    ],
+    "place": "restaurant_casual",
+    "unknown": [
+     "role",
+     "month",
+     "weekday",
+     "wind_band",
+     "walk_min",
+     "surface",
+     "duration_hours",
+     "salt",
+     "dress_code"
+    ]
+   }
+  },
+  "person": {
+   "skin_hex": "#b58e6e",
+   "hair_hex": "#785f3c",
+   "eyes_hex": "#805b41",
+   "height_cm": 168,
+   "girths_cm": {
+    "shoulders": 38,
+    "bust": 92,
+    "waist": 72,
+    "hips": 98
+   }
+  }
+ },
+ "відповідь": "Silk-blend satin blouse, relaxed fit with a soft V-neckline, hip-length, long sleeves, deep emerald green (#1F6B54), silk-viscose satin\nStraight-leg jeans, her own, full ankle length, black (#111111), stretch denim\nWool-blend coat, single-breasted, tailored fit, knee length, camel (#B98B5E), wool with a touch of cashmere\nAnkle boots, almond toe, low block heel, black (#141414), waterproof smooth leather\nStructured shoulder bag, compact, black (#1A1A1A), smooth leather with a wipeable finish\nCompact umbrella, black (#161616), water-repellent nylon\nThin gold hoop earrings, small, warm gold (#C9A24B), polished metal\nSoft scarf, wide, loosely draped, warm taupe (#A58B73), fine merino wool\n\nWhy this outfit works: The emerald blouse is a rich, elegant choice that suits a date at a Georgian restaurant, and it stays well away from red as you asked. The color also brings out the warmth of your skin, hair and eyes, while the black jeans keep the look polished and easy. For eight degrees and rain, the camel wool coat and merino scarf keep you warm during the taxi rides, and waterproof boots and an umbrella handle the wet pavement. Once you sit down, you can take off the coat and the satin blouse will look lovely on its own."
+}

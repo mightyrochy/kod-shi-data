@@ -1,0 +1,28 @@
+{
+ "версія": 1,
+ "запит": {
+  "model": "claude-sonnet-5-5",
+  "max_tokens": 4000,
+  "messages": [
+   {
+    "role": "user",
+    "content": [
+     {
+      "type": "text",
+      "text": "{\"task\": {\"role\": \"You read the description of an outfit and list its items as data.\", \"rules\": [\"One object per item — garment, shoes, bag, accessory, jewelry — in the order of the description, with its words and hex.\", \"One item carries one thing — of two alternatives list the first; a note in brackets is not an item.\", \"Slot \\\"accessory\\\" is for an item no other slot fits.\", \"\\\"is_outfit\\\" says whether the description is an outfit: no — when in place of items it has a refusal, a question or a note.\"], \"limits\": [\"Rely only on the input: do not invent what it does not contain.\", \"The answer is one JSON object following \\\"answer_schema\\\", without explanations and without ```.\"], \"language\": \"Ukrainian\", \"answer\": \"ITEM_LIST\", \"answer_schema\": {\"is_outfit\": \"yes|no\", \"items\": [{\"name\": \"<what the item is>\", \"details\": \"<its cut, length and fabric>\", \"slot\": \"top|bottom|dress|set|outerwear|shoes|bag|scarf|headwear|belt|tights|socks|jewelry|earrings|collar_necklace|necklace|brooch|bracelet|ring|glasses|gloves|watch|swimwear|underwear|accessory\", \"color_hex\": \"<#rrggbb or null>\", \"worn\": \"<true, or false when the description says the outfit goes without it>\"}]}, \"input\": [\"\\\"description\\\" — the outfit description\"]}, \"description\": \"Fine-gauge merino turtleneck sweater, regular fit, hip length, deep burgundy #6D1F2E, merino wool\\nHigh-waisted wool-blend trousers, straight leg, full length to the ankle bone, charcoal #3A3D42, lined wool twill\\nThermal base layer leggings under the trousers, ankle length, black #1C1C1E, merino blend\\nKnee-length wool-blend coat, tailored with a notch collar, camel #B58B5E, double-faced wool with a wind-resistant finish\\nWaterproof leather ankle boots with a lug sole, black #1A1A1A, treated leather with a rubber outsole and a warm lining\\nThick ribbed knit socks, mid-calf, heather grey #8A8D91, wool blend\\nKnit beanie, close fit, charcoal #3A3D42, wool with a fleece lining\\nLong scarf, oversized, cream #EDE3D0, soft wool-cashmere blend\\nLined leather gloves, wrist length, black #1C1C1E, leather with a fleece lining\\nStructured tote bag, medium size, black #1A1A1A, water-resistant coated leather\\n\\nThis outfit keeps her warm and dry through a 20-minute walk in minus eight degrees and snow, with a thermal layer, a lined coat, a hat, gloves and a scarf. The lug-sole waterproof boots grip wet pavement and stand up to salt, and the full-length trousers keep slush off her ankles. Once she is inside, the merino turtleneck and tailored trousers look neat and businesslike, and the coat comes off easily. The burgundy against charcoal and camel gives a polished, warm winter palette.\"}"
+     }
+    ]
+   }
+  ],
+  "temperature": 1
+ },
+ "відповідь": {
+  "status": 200,
+  "contentType": "application/json",
+  "headers": {
+   "x-model": "claude:sonnet"
+  },
+  "body": "{\"content\":[{\"type\":\"text\",\"text\":\"{\\\"is_outfit\\\":\\\"yes\\\",\\\"items\\\":[{\\\"name\\\":\\\"Светр-водолазка\\\",\\\"details\\\":\\\"тонкої в'язки, звичайний крій, довжина до стегон, мериносова вовна\\\",\\\"slot\\\":\\\"top\\\",\\\"color_hex\\\":\\\"#6D1F2E\\\",\\\"worn\\\":true},{\\\"name\\\":\\\"Штани\\\",\\\"details\\\":\\\"з високою талією, прямі, повної довжини до кісточки, підкладка, вовняна саржа зі вовняної суміші\\\",\\\"slot\\\":\\\"bottom\\\",\\\"color_hex\\\":\\\"#3A3D42\\\",\\\"worn\\\":true},{\\\"name\\\":\\\"Термолеггінси базового шару\\\",\\\"details\\\":\\\"під штанами, довжиною до щиколотки, мериносова суміш\\\",\\\"slot\\\":\\\"tights\\\",\\\"color_hex\\\":\\\"#1C1C1E\\\",\\\"worn\\\":true},{\\\"name\\\":\\\"Пальто\\\",\\\"details\\\":\\\"довжиною до коліна, приталене, з виїмчастим коміром, двостороння вовна з вітрозахисним просоченням\\\",\\\"slot\\\":\\\"outerwear\\\",\\\"color_hex\\\":\\\"#B58B5E\\\",\\\"worn\\\":true},{\\\"name\\\":\\\"Черевики на щиколотку\\\",\\\"details\\\":\\\"водонепроникні, шкіряні, з протекторною підошвою, оброблена шкіра, гумова підошва, тепла підкладка\\\",\\\"slot\\\":\\\"shoes\\\",\\\"color_hex\\\":\\\"#1A1A1A\\\",\\\"worn\\\":true},{\\\"name\\\":\\\"Шкарпетки\\\",\\\"details\\\":\\\"товсті, в'язані в рубчик, до середини литки, вовняна суміш\\\",\\\"slot\\\":\\\"socks\\\",\\\"color_hex\\\":\\\"#8A8D91\\\",\\\"worn\\\":true},{\\\"name\\\":\\\"В'язана шапка-біні\\\",\\\"details\\\":\\\"щільного прилягання, вовна з флісовою підкладкою\\\",\\\"slot\\\":\\\"headwear\\\",\\\"color_hex\\\":\\\"#3A3D42\\\",\\\"worn\\\":true},{\\\"name\\\":\\\"Шарф\\\",\\\"details\\\":\\\"довгий, оверсайз, м'яка суміш вовни та кашеміру\\\",\\\"slot\\\":\\\"scarf\\\",\\\"color_hex\\\":\\\"#EDE3D0\\\",\\\"worn\\\":true},{\\\"name\\\":\\\"Рукавички\\\",\\\"details\\\":\\\"на підкладці, довжиною до зап'ястя, шкіра з флісовою підкладкою\\\",\\\"slot\\\":\\\"gloves\\\",\\\"color_hex\\\":\\\"#1C1C1E\\\",\\\"worn\\\":true},{\\\"name\\\":\\\"Сумка-тоут\\\",\\\"details\\\":\\\"структурована, середнього розміру, водостійка шкіра з покриттям\\\",\\\"slot\\\":\\\"bag\\\",\\\"color_hex\\\":\\\"#1A1A1A\\\",\\\"worn\\\":true}]}\"}],\"usage\":{\"input_tokens\":2245,\"output_tokens\":766},\"stop_reason\":\"end_turn\"}",
+  "секунд": 6.332
+ }
+}
