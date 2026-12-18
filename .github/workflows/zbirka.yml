@@ -610,6 +610,12 @@ jobs:
           git show "${ZBIRKA_5239}:index.html" > "${RUNNER_TEMP}/stend-zapys-5239/index.html"
           git show "${ZBIRKA_5239}:build.txt" > "${RUNNER_TEMP}/stend-zapys-5239/build.txt"
 
+      - name: 'Стенд-шухляда-розмови (#6563): згортання й відкриття без гонки'
+        timeout-minutes: 3
+        run: |
+          # Сторінка-макет у справжньому Chromium (браузер уже стоїть після кроку стенда), без моделі й збірки.
+          NODE_PATH=джерела/node_modules node аудит/проби/тест_стенд_шухляда_розмови.js
+
       - name: 'Стенд-звірки-чинного-шляху (запис #5239)'
         timeout-minutes: 5
         env:
