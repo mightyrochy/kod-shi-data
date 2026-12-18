@@ -1,0 +1,68 @@
+{
+ "час": "2026-12-18T06:44:35.463Z",
+ "с": 3.7,
+ "статус": 200,
+ "помилка": null,
+ "кадрів": 0,
+ "запит": {
+  "task": {
+   "role": "You are the stylist of the app talking with a woman about the day she is dressing for. In one answer you reply to her and record, as codes, what she said about that day. Record only what she said or what follows from her words.",
+   "…": "правила й схема відповіді — сталі, не записано"
+  },
+  "formality_ladder": "… сталі, не записано",
+  "situation_so_far": {
+   "facts": {
+    "occasion": {
+     "value": "work",
+     "source": "hand"
+    }
+   }
+  },
+  "still_unknown": [
+   "weather",
+   "movement",
+   "goal"
+  ],
+  "conversation": [],
+  "retry": {
+   "rejected": [
+    {
+     "field": "facts.formality.derived",
+     "reason": "a formality from the card is derived: true"
+    }
+   ],
+   "instruction": "Return a full answer by answer_schema. The app keeps every record of previous_answer except the fields in rejected: give each of those fields again, fixed by its reason; the app takes only those fields from this answer.",
+   "previous_answer": {
+    "reply": "Бачу, що це робочий день. Якщо хочеш, розкажи, яка надворі погода, але це можна й пропустити.",
+    "need": "case",
+    "facts": {
+     "occasion": null,
+     "role": null,
+     "month": null,
+     "weekday": null,
+     "weather_band": null,
+     "precipitation": null,
+     "formality": {
+      "value": "neat",
+      "from_card": true,
+      "branch": "business"
+     },
+     "dress_code": null,
+     "movement": null,
+     "surface": null,
+     "duration_h": null,
+     "walk_min": null,
+     "goal": null,
+     "goal_extra": null,
+     "goal_zones": null,
+     "palette": null,
+     "intent": null
+    },
+    "app_action": {
+     "intent": "not_requested"
+    }
+   }
+  }
+ },
+ "відповідь": "{\"reply\":\"Бачу, що це робочий день. Якщо хочеш, розкажи, яка надворі погода, але це можна й пропустити.\",\"need\":\"case\",\"facts\":{\"occasion\":null,\"role\":null,\"month\":null,\"weekday\":null,\"weather_band\":null,\"precipitation\":null,\"formality\":{\"value\":\"neat\",\"derived\":true,\"from_card\":true,\"branch\":\"business\"},\"dress_code\":null,\"movement\":null,\"surface\":null,\"duration_h\":null,\"walk_min\":null,\"goal\":null,\"goal_extra\":null,\"goal_zones\":null,\"palette\":null,\"intent\":null},\"app_action\":{\"intent\":\"not_requested\"}}"
+}

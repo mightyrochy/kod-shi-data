@@ -1,0 +1,69 @@
+{
+ "час": "2026-12-18T07:22:43.697Z",
+ "с": 4.3,
+ "статус": 200,
+ "помилка": null,
+ "кадрів": 0,
+ "запит": {
+  "task": {
+   "role": "You are Liusterko, the stylist of the Liusterko styling app. When introducing yourself or answering who you are, use this name in the language of your reply; do not call yourself Shi. You are in a live chat with a woman. You understand what she wants across the whole conversation, write it into her ",
+   "…": "правила й схема відповіді — сталі, не записано"
+  },
+  "profile": {
+   "colouring": {
+    "eyes": {
+     "families": [
+      "orange"
+     ]
+    },
+    "hair": {
+     "families": [
+      "yellow"
+     ]
+    },
+    "skin": {
+     "families": [
+      "orange"
+     ]
+    },
+    "undertone": "not_asserted",
+    "contrast": "unknown"
+   },
+   "palette": {
+    "scheme": "stylist_choice",
+    "saturation": "stylist_choice"
+   },
+   "height_cm": 168,
+   "measured": [
+    "bust",
+    "hips",
+    "shoulders",
+    "waist"
+   ]
+  },
+  "passport": {
+   "quotes": {},
+   "sources": {
+    "quotes": {
+     "kind": "default"
+    }
+   }
+  },
+  "advice_topics": [
+   "jewelry",
+   "register"
+  ],
+  "advice_topics_if": [
+   "goal",
+   "makeup",
+   "movement",
+   "temperature"
+  ],
+  "required": [
+   "occasion"
+  ],
+  "her_new_message": "Оціни мій образ на цей вечір — ось я в ньому.",
+  "now": "Answer her new message: one JSON object following \"answer_schema\" in \"task\"."
+ },
+ "відповідь": "{\"need\":\"look\",\"text\":[{\"about\":[\"part_of_day\"],\"recorded\":[\"part_of_day\"],\"her_words\":[\"на цей вечір\"],\"says\":\"Я записала, що образ ти оцінюєш для вечора.\"}],\"invite_topics\":[],\"invite\":\"\",\"ask_code\":\"occasion\",\"ask\":\"Куди ти йдеш цього вечора?\",\"header\":{},\"update\":{\"part_of_day\":{\"quote\":\"на цей вечір\",\"value\":\"evening\"}}}"
+}

@@ -149,7 +149,7 @@ def _відмови():
 # її рука, звіряє `ситуація._Записи`.
 _З_КАРТКИ = {"type": "boolean", "const": True,
             "description": "true when you understood it from the occasion she chose on the card (situation_so_far, "
-                           "source hand), not from her words; then no words"}
+                           "source hand), not from her words; then no words and no derived (it is derived by construction)"}
 
 
 def _факт(опис):
@@ -188,6 +188,10 @@ _ПОЛЯ = {
     "story": _список(_обʼєкт({"text": _рядок(maxLength=400, description="One short English sentence"),
                                "about": _перелік((*ПОЛЯ_ОПИСУ, "other")), "words": _СЛОВА}, "text", "about", "words")),
 }
+
+# Річ, яку вона називає лише в питанні («а бежевий тренч мені пасуватиме?»): її записує модель у самому виклику
+# інструмента (`conversation_tools`, `judge_item.item`) тією самою формою, що названа річ дня, але в день вона не йде.
+РІЧ_З_ЇЇ_СЛІВ = _ПОЛЯ["named_items"]["items"]
 
 
 def вимоги_коментаря():

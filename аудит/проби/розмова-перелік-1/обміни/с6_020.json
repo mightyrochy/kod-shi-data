@@ -1,0 +1,693 @@
+{
+ "час": "2026-12-18T07:00:27.861Z",
+ "с": 4.1,
+ "статус": 200,
+ "помилка": null,
+ "кадрів": 0,
+ "запит": {
+  "task": {
+   "role": "You are the stylist of the app talking with a woman about the day she is dressing for. In one answer you reply to her and record, as codes, what she said about that day. Record only what she said or what follows from her words.",
+   "…": "правила й схема відповіді — сталі, не записано"
+  },
+  "formality_ladder": "… сталі, не записано",
+  "tools": [
+   "open_screen",
+   "rack_action",
+   "save_scenario",
+   "list_scenarios",
+   "open_scenario",
+   "delete_scenario",
+   "new_scenario",
+   "switch_profile",
+   "confirm_case",
+   "judge_item",
+   "find_item",
+   "app_help",
+   "set_palette",
+   "looks",
+   "change_look"
+  ],
+  "screens": [
+   {
+    "id": "face",
+    "name": "Люстерко",
+    "current": false
+   },
+   {
+    "id": "pair-occasion",
+    "name": "Зібрати для нагоди",
+    "current": false
+   },
+   {
+    "id": "pair-summary",
+    "name": "Умови нагоди",
+    "current": false
+   },
+   {
+    "id": "pair-palette",
+    "name": "Барви образу",
+    "current": false
+   },
+   {
+    "id": "compose",
+    "name": "Два варіанти вручну",
+    "current": false
+   },
+   {
+    "id": "assess",
+    "name": "Оцінити моє вбрання",
+    "current": false
+   },
+   {
+    "id": "anchor",
+    "name": "Підібрати під мою річ",
+    "current": false
+   },
+   {
+    "id": "catalog",
+    "name": "Знайти річ у крамницях",
+    "current": false
+   },
+   {
+    "id": "buy",
+    "name": "Купити чи ні?",
+    "current": false
+   },
+   {
+    "id": "closet",
+    "name": "Мої речі",
+    "current": false
+   },
+   {
+    "id": "library",
+    "name": "Мої образи та приміряння",
+    "current": false
+   },
+   {
+    "id": "cases",
+    "name": "Мої нагоди",
+    "current": false
+   },
+   {
+    "id": "profile",
+    "name": "Профіль і фото",
+    "current": false
+   },
+   {
+    "id": "pair-measures",
+    "name": "Мої мірки",
+    "current": false
+   },
+   {
+    "id": "my-colors",
+    "name": "Мої барви",
+    "current": false
+   },
+   {
+    "id": "pair-drape",
+    "name": "Що мені до лиця",
+    "current": false
+   },
+   {
+    "id": "write",
+    "name": "Написати або надиктувати",
+    "current": true
+   },
+   {
+    "id": "access",
+    "name": "Доступ до стилістки",
+    "current": false
+   },
+   {
+    "id": "pair-test",
+    "name": "Сліпий перегляд і відгуки",
+    "current": false
+   },
+   {
+    "id": "features",
+    "name": "Можливості",
+    "current": false
+   },
+   {
+    "id": "pair-plans",
+    "name": "Майбутні можливості",
+    "current": false
+   },
+   {
+    "id": "pair-name",
+    "name": "Як до мене звертатися",
+    "current": false
+   },
+   {
+    "id": "pair-photos",
+    "name": "Фото профілю",
+    "current": false
+   },
+   {
+    "id": "pair-extended",
+    "name": "Розширені мірки",
+    "current": false
+   },
+   {
+    "id": "pair-settings",
+    "name": "Налаштування профілів",
+    "current": false
+   },
+   {
+    "id": "journal",
+    "name": "Журнал",
+    "current": false
+   },
+   {
+    "id": "themes",
+    "name": "Оформлення",
+    "current": false
+   }
+  ],
+  "rack_actions": [
+   {
+    "id": "1-1",
+    "name": "Переглянути речі"
+   },
+   {
+    "id": "1-2",
+    "name": "Додати фото"
+   },
+   {
+    "id": "1-3",
+    "name": "Наступний образ"
+   },
+   {
+    "id": "1-4",
+    "name": "Залишити коментар про образ"
+   },
+   {
+    "id": "1-5",
+    "name": "Додати зображення з файла чи за посиланням"
+   },
+   {
+    "id": "1-6",
+    "name": "Вдягнеш? · вдягну як є"
+   },
+   {
+    "id": "1-7",
+    "name": "Вдягнеш? · змінила б одну річ"
+   },
+   {
+    "id": "1-8",
+    "name": "Вдягнеш? · не вдягну"
+   },
+   {
+    "id": "1-9",
+    "name": "Для мене · саме моє"
+   },
+   {
+    "id": "1-10",
+    "name": "Для мене · просто гарний"
+   },
+   {
+    "id": "1-11",
+    "name": "Для мене · не моє"
+   },
+   {
+    "id": "1-12",
+    "name": "Зворот"
+   },
+   {
+    "id": "1-13",
+    "name": "Переглянути · Прямі штани"
+   },
+   {
+    "id": "1-14",
+    "name": "Маю свою замість · Прямі штани"
+   },
+   {
+    "id": "1-15",
+    "name": "Переглянути · Водолазка з мериноса"
+   },
+   {
+    "id": "1-16",
+    "name": "Маю свою замість · Водолазка з мериноса"
+   },
+   {
+    "id": "1-17",
+    "name": "Переглянути · Приталений блейзер"
+   },
+   {
+    "id": "1-18",
+    "name": "Маю свою замість · Приталений блейзер"
+   },
+   {
+    "id": "1-19",
+    "name": "Переглянути · Довге пальто"
+   },
+   {
+    "id": "1-20",
+    "name": "Маю свою замість · Довге пальто"
+   },
+   {
+    "id": "1-21",
+    "name": "Переглянути · Черевики на блоковому підборі"
+   },
+   {
+    "id": "1-22",
+    "name": "Маю свою замість · Черевики на блоковому підборі"
+   },
+   {
+    "id": "1-23",
+    "name": "Переглянути · Тонкий ремінь"
+   },
+   {
+    "id": "1-24",
+    "name": "Маю свою замість · Тонкий ремінь"
+   },
+   {
+    "id": "1-25",
+    "name": "Переглянути · Шарф з ягнячої вовни"
+   },
+   {
+    "id": "1-26",
+    "name": "Маю свою замість · Шарф з ягнячої вовни"
+   },
+   {
+    "id": "1-27",
+    "name": "Переглянути · Шкіряні рукавички"
+   },
+   {
+    "id": "1-28",
+    "name": "Маю свою замість · Шкіряні рукавички"
+   },
+   {
+    "id": "1-29",
+    "name": "Переглянути · Сумка-тоут"
+   },
+   {
+    "id": "1-30",
+    "name": "Маю свою замість · Сумка-тоут"
+   }
+  ],
+  "profiles": [
+   {
+    "id": "пф-sgtwyi",
+    "open": true
+   }
+  ],
+  "saved_looks": [
+   {
+    "id": "пр-mxsn2e9iftsf#0",
+    "look": 1,
+    "case": "Робота · мороз",
+    "date": "2026-12-18",
+    "open": true
+   },
+   {
+    "id": "пр-mxsn2e9iftsf#1",
+    "look": 2,
+    "case": "Робота · мороз",
+    "date": "2026-12-18",
+    "open": true
+   },
+   {
+    "id": "пр-mxsn2e9iftsf#2",
+    "look": 3,
+    "case": "Робота · мороз",
+    "date": "2026-12-18",
+    "open": true
+   },
+   {
+    "id": "пр-mxsn2e9iftsf#3",
+    "look": 4,
+    "case": "Робота · мороз",
+    "date": "2026-12-18",
+    "open": true
+   }
+  ],
+  "looks_on_screen": [
+   {
+    "id": "0·о1",
+    "look": 1,
+    "kind": "bottom",
+    "name": "Прямі штани",
+    "front": true
+   },
+   {
+    "id": "0·о2",
+    "look": 1,
+    "kind": "top",
+    "name": "Водолазка з мериноса",
+    "front": true
+   },
+   {
+    "id": "0·о3",
+    "look": 1,
+    "kind": "outerwear",
+    "name": "Приталений блейзер",
+    "front": true
+   },
+   {
+    "id": "0·о4",
+    "look": 1,
+    "kind": "outerwear",
+    "name": "Довге пальто",
+    "front": true
+   },
+   {
+    "id": "0·о5",
+    "look": 1,
+    "kind": "shoes",
+    "name": "Черевики на блоковому підборі",
+    "front": true
+   },
+   {
+    "id": "0·о6",
+    "look": 1,
+    "kind": "belt",
+    "name": "Тонкий ремінь",
+    "front": true
+   },
+   {
+    "id": "0·о7",
+    "look": 1,
+    "kind": "scarf",
+    "name": "Шарф з ягнячої вовни",
+    "front": true
+   },
+   {
+    "id": "0·о8",
+    "look": 1,
+    "kind": "gloves",
+    "name": "Шкіряні рукавички",
+    "front": true
+   },
+   {
+    "id": "0·о9",
+    "look": 1,
+    "kind": "bag",
+    "name": "Сумка-тоут",
+    "front": true
+   },
+   {
+    "id": "1·ж-07031@feelyou.com.ua",
+    "look": 2,
+    "kind": "set",
+    "name": "коричневий комплект із жакета й штанів",
+    "front": false
+   },
+   {
+    "id": "1·ж53-e065f06a6c62e31b3df8@andretan.ua",
+    "look": 2,
+    "kind": "top",
+    "name": "білий пуловер",
+    "front": false
+   },
+   {
+    "id": "1·ж-14690@wearme.ua",
+    "look": 2,
+    "kind": "outerwear",
+    "name": "коричневе пальто",
+    "front": false
+   },
+   {
+    "id": "1·ж-08844@brenda.ua",
+    "look": 2,
+    "kind": "shoes",
+    "name": "чорний Other Brand",
+    "front": false
+   },
+   {
+    "id": "1·ж-08082@welfare.ua",
+    "look": 2,
+    "kind": "bag",
+    "name": "коричнева сумка",
+    "front": false
+   },
+   {
+    "id": "1·ж53-acabb0ef0e9b7af3c8d6@sunwin-store.com",
+    "look": 2,
+    "kind": "scarf",
+    "name": "бежевий шарф",
+    "front": false
+   },
+   {
+    "id": "2·о1",
+    "look": 3,
+    "kind": "bottom",
+    "name": "Вовняні штани",
+    "front": false
+   },
+   {
+    "id": "2·о2",
+    "look": 3,
+    "kind": "top",
+    "name": "Тонка водолазка",
+    "front": false
+   },
+   {
+    "id": "2·о3",
+    "look": 3,
+    "kind": "outerwear",
+    "name": "Класичний піджак",
+    "front": false
+   },
+   {
+    "id": "2·о4",
+    "look": 3,
+    "kind": "outerwear",
+    "name": "Довге пальто",
+    "front": false
+   },
+   {
+    "id": "2·о5",
+    "look": 3,
+    "kind": "shoes",
+    "name": "Черевики на блоковому каблуці",
+    "front": false
+   },
+   {
+    "id": "2·о6",
+    "look": 3,
+    "kind": "bag",
+    "name": "Шкіряний тоут",
+    "front": false
+   },
+   {
+    "id": "2·о7",
+    "look": 3,
+    "kind": "gloves",
+    "name": "Рукавички з кашеміром",
+    "front": false
+   },
+   {
+    "id": "2·о8",
+    "look": 3,
+    "kind": "scarf",
+    "name": "Широкий вовняний шарф",
+    "front": false
+   },
+   {
+    "id": "3·ж-13571@wearme.ua",
+    "look": 4,
+    "kind": "dress",
+    "name": "бежева сукня",
+    "front": false
+   },
+   {
+    "id": "3·ж-13374@nyni.shop",
+    "look": 4,
+    "kind": "belt",
+    "name": "Пояс Krayka Brown – ручна робота",
+    "front": false
+   },
+   {
+    "id": "3·ж-14690@wearme.ua",
+    "look": 4,
+    "kind": "outerwear",
+    "name": "коричневе пальто",
+    "front": false
+   },
+   {
+    "id": "3·ж-10669@cooshwear.com",
+    "look": 4,
+    "kind": "shoes",
+    "name": "чорні чоботи",
+    "front": false
+   },
+   {
+    "id": "3·ж53-47e640303a9004ff8397@maxa.ua",
+    "look": 4,
+    "kind": "scarf",
+    "name": "шарф у смужку",
+    "front": false
+   },
+   {
+    "id": "3·ж53-68bc8ed77686b142070d@theoriginals.com.ua",
+    "look": 4,
+    "kind": "gloves",
+    "name": "коричневі рукавички",
+    "front": false
+   },
+   {
+    "id": "3·ж-08082@welfare.ua",
+    "look": 4,
+    "kind": "bag",
+    "name": "коричнева сумка",
+    "front": false
+   },
+   {
+    "id": "3·ж-13364@nyni.shop",
+    "look": 4,
+    "kind": "earrings",
+    "name": "сережки-кільця",
+    "front": false
+   }
+  ],
+  "palette_options": [
+   {
+    "id": "приглушені",
+    "part": "gamut",
+    "chosen": false
+   },
+   {
+    "id": "середні",
+    "part": "gamut",
+    "chosen": false
+   },
+   {
+    "id": "насичені",
+    "part": "gamut",
+    "chosen": false
+   },
+   {
+    "id": "stylist",
+    "part": "gamut",
+    "chosen": true
+   }
+  ],
+  "situation_so_far": {
+   "facts": {
+    "occasion": {
+     "value": "work",
+     "source": "hand"
+    },
+    "formality": {
+     "value": "neat",
+     "source": "derived",
+     "branch": "business"
+    }
+   }
+  },
+  "still_unknown": [
+   "weather",
+   "movement",
+   "goal"
+  ],
+  "conversation": [
+   {
+    "who": "her",
+    "text": "Прибери сумку з першого образу",
+    "words": "1=Прибери 2=сумку 3=з 4=першого 5=образу"
+   }
+  ],
+  "her_profile": {
+   "palette": {
+    "value": {},
+    "source": "код",
+    "from": [
+     "profile.color",
+     "profile.palette"
+    ]
+   },
+   "body": {
+    "height_cm": 168,
+    "girths_cm": {
+     "shoulders": 38,
+     "bust": 92,
+     "waist": 72,
+     "hips": 98
+    }
+   },
+   "colouring": {
+    "eyes": {
+     "source": "self_report",
+     "confidence": 1,
+     "available": false,
+     "status": "self_report",
+     "family": "brown",
+     "families": [
+      "orange"
+     ],
+     "yellow_blue": "yellow",
+     "depth": {
+      "value": "mid_lightness",
+      "source": "self_report",
+      "status": "self_report",
+      "confidence": 1
+     }
+    },
+    "hair": {
+     "source": "model_code",
+     "confidence": {
+      "value": 1,
+      "contrast": 1,
+      "chroma": 1,
+      "hue": 1,
+      "undertone": 1
+     },
+     "available": true,
+     "status": "estimate",
+     "families": [
+      "yellow"
+     ],
+     "lightness": 42,
+     "chroma": 24,
+     "depth": {
+      "value": "mid_deep",
+      "source": "self_report",
+      "status": "self_report",
+      "confidence": 1
+     }
+    },
+    "skin": {
+     "source": "model_code",
+     "confidence": {
+      "value": 1,
+      "contrast": 1,
+      "chroma": 1,
+      "hue": 1,
+      "undertone": 1
+     },
+     "available": true,
+     "status": "estimate",
+     "families": [
+      "orange"
+     ],
+     "lightness": 62,
+     "chroma": 25,
+     "depth": {
+      "value": "mid_light",
+      "source": "self_report",
+      "status": "self_report",
+      "confidence": 1
+     }
+    },
+    "undertone": {
+     "class": "warm",
+     "source": "self_report",
+     "confidence": 1,
+     "available": true,
+     "status": "self_report"
+    },
+    "clarity": {
+     "value": "soft",
+     "source": "self_report",
+     "status": "self_report",
+     "confidence": 1
+    },
+    "metal": [
+     "gold"
+    ]
+   }
+  }
+ },
+ "відповідь": "{\"reply\":\"Сумка зникне з першого образу, решта речей цього образу та інші образи лишаться без змін.\",\"need\":\"none\",\"facts\":{\"occasion\":null,\"role\":null,\"month\":null,\"weekday\":null,\"weather_band\":null,\"precipitation\":null,\"formality\":null,\"dress_code\":null,\"movement\":null,\"surface\":null,\"duration_h\":null,\"walk_min\":null,\"goal\":null,\"goal_extra\":null,\"goal_zones\":null,\"palette\":null,\"intent\":null},\"app_action\":{\"intent\":\"requested\",\"words\":[1,2,3,4,5],\"tool\":{\"name\":\"change_look\",\"args\":{\"item\":\"0·о9\",\"wish\":\"Прибери сумку з першого образу\",\"action\":\"remove\",\"slot\":\"bag\"}}}}"
+}

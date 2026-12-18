@@ -1,0 +1,18 @@
+{
+ "час": "2026-12-18T08:09:23.167Z",
+ "секунд": 2.2,
+ "статус": 200,
+ "помилка": null,
+ "запит": [
+  {
+   "type": "image",
+   "media_type": "image/jpeg",
+   "base64_симв": 61292
+  },
+  {
+   "type": "text",
+   "text": "{\"task\": {\"role\": \"Photo 1 is a woman. Dress her in the outfit below.\", \"rules\": [\"Change only the clothes on photo 1: her face, body, pose, hands, hair, light, background, framing and angle stay exactly as on photo 1.\", \"One image with one frame: the same single woman filling the frame, in the proportions of photo 1.\"], \"limits\": [\"Rely only on the input: do not invent what it does not contain.\", \"The answer is one image and no text.\"], \"input\": [\"\\\"items_without_photo\\\" — the outfit items that have no photo, with all that is known about them; she wears them too: draw them from this description\", \"\\\"how_to_wear\\\" — how the items are worn; follow it\"]}, \"items_without_photo\": [{\"slot\": \"dress\", \"name\": \"Трикотажна міді\", \"color\": \"unknown\", \"color_hex\": \"#6D1F2F\", \"details\": \"приталена, трикотажна, вузькі довгі рукави, м'який круглий виріз, подол трохи нижче коліна, тонкий джерсі з мериносової суміші\"}, {\"slot\": \"tights\", \"name\": \"Матові колготи\", \"color\": \"unknown\", \"color_hex\": \"#1C1C1E\", \"details\": \"непрозорі, щільно облягають, гладка фактура, матове мікроволокно\"}, {\"slot\": \"shoes\", \"name\": \"Водостійкі черевики\", \"color\": \"unknown\", \"color_hex\": \"#1A1A1A\", \"details\": \"мигдалеподібний носок, низький блоковий підбор, гладке халявка трохи вище щиколотки, водостійка гладка шкіра\"}, {\"slot\": \"outerwear\", \"name\": \"Тренч з поясом\", \"color\": \"unknown\", \"color_hex\": \"#B8A58C\", \"details\": \"однобортний з поясом, довжина до середини литки, водовідштовхувальна бавовняна габардин\"}, {\"slot\": \"accessory\", \"name\": \"Складна парасолька\", \"color\": \"unknown\", \"color_hex\": \"#222222\", \"details\": \"водонепроникний нейлоновий купол\"}, {\"slot\": \"bag\", \"name\": \"Лакова сумка\", \"color\": \"unknown\", \"color_hex\": \"#1A1A1A\", \"details\": \"з лаковим глянцевим оздобленням, гладка шкіра\"}, {\"slot\": \"earrings\", \"name\": \"Золоті підвіски\", \"color\": \"unknown\", \"color_hex\": \"#C9A24B\", \"details\": \"коротка довжина, метал, матове брашоване золото\"}], \"how_to_wear\": [\"Зав’яжи пояс тренча на талії, щоб підкреслити приталений силует сукні, а в ресторані просто зніми тренч, і сукня сама створить охайний образ.\", \"Одягни сережки і залиш шию відкритою: м’який круглий виріз сукні добре покаже їхню легку довжину.\"]}"
+  }
+ ],
+ "відповідь": "I can't generate images, so I can't produce the edited photo of her in this outfit. This model only returns text, and the app needs an image-generation model for this request."
+}
