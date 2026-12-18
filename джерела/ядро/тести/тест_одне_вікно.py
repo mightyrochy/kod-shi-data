@@ -243,6 +243,8 @@ class ВказівкаСудуРечі(unittest.TestCase):
         for зайве in ("not a check by the app", "Fit requires a try-on", "ask her what"):
             self.assertNotIn(зайве, суд[0])
         self.assertIn("never say it was not measured", суд[0])
+        # #6592: поле вироку й речення про нього — одним кроком; без кодів-слів і готових фраз.
+        self.assertIn("checked_by_code lists the rules the app checked about this item", суд[0])
 
     def test_оцінка_з_фото_доходить_до_суду_як_її_колорит(self):
         _, тіло = self._вказівки()
