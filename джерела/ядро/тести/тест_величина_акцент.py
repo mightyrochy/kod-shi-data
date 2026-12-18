@@ -2,6 +2,7 @@
 Моделей тест не кличе."""
 import json
 import unittest
+from dataclasses import replace
 
 from ядро.жереб_поломок import СТАН_ДНЯ
 from ядро import запит, знання, картка, кольори_схеми, пул, розбір, річ, суд, величини
@@ -166,7 +167,7 @@ class АкцентДвохРук(unittest.TestCase):
 
     def test_справжня_і_хибна_заяви_доходять_до_запиту_ремонту(self):
         for відтінок, рука, код, факти in (
-                ("black", 1, "outfit_scheme_accent_absent", {"scheme": "neutrals_plus_accent"}),
+                ("black", 1, "outfit_scheme_accent_absent", {"scheme": "neutrals_plus_accent", "pool": "held"}),
                 ("dark_bluish_green", 2, "neutral_item_in_slot", {"slot": "shoes"})):
             with self.subTest(відтінок=відтінок):
                 рядки = [_рядок("туфлі", "взуття", відтінок)]
@@ -267,7 +268,7 @@ class АкцентПорожніхМісць(unittest.TestCase):
                 заяви, адреси = self._заяви(заміни=[заміна], місце_акценту=місце)
                 # образ — сорочка й штани; адреса — образ цілим, ремонту нема (додати річ — вибір стилістки)
                 self.assertEqual(заяви, [(self.ЗАЯВА, "картка", (адреси["сорочка"], адреси["штани"]),
-                                          {"scheme": "neutrals_plus_accent"}, None)])
+                                          {"scheme": "neutrals_plus_accent", "pool": "held"}, None)])
 
     def test_порожнє_місце_без_кольорової_речі_в_пулі_нестача_каталогу(self):
         for місце, пул_речей in (("jewellery", [_рядок("сережки", "сережки", "medium_gray"),
@@ -302,7 +303,8 @@ class АкцентПорожніхМісць(unittest.TestCase):
                                   {"scheme": "neutrals_plus_accent"}, None)])
         заяви, адреси = self._заяви(рядки, заміни=[_рядок("туфлі2", "взуття", "medium_gray"),
                                                     _рядок("жовті", "взуття", "strong_yellow")])
-        self.assertEqual(заяви, [(self.ЗАЯВА, "картка", (адреси["туфлі"],), {"scheme": "neutrals_plus_accent"},
+        self.assertEqual(заяви, [(self.ЗАЯВА, "картка", (адреси["туфлі"],),
+                                  {"scheme": "neutrals_plus_accent", "pool": "held"},
                                   [{"item": адреси["туфлі"], "options": [адреси["жовті"]]}])])
 
     def test_кольорова_річ_образу_акцент_тримає_пул_не_питають(self):
@@ -313,8 +315,16 @@ class АкцентПорожніхМісць(unittest.TestCase):
         речі = [_колір("в", "верх", "medium_gray")]
         день = _день_схеми()
         self.assertIsNone(день.колір_у_пулі(_схема().місця))
-        (код, _, іди, _), = величина.причини(речі, день)[0]
+        (код, факти, іди, _), = величина.причини(речі, день)[0]
         self.assertEqual((код, tuple(іди)), (self.ЗАЯВА, ("в",)))
+        # Заява каже лише те, що суд знав: пулу він не мав — про нього в значеннях нічого (`pool` нема), і так для
+        # кожного стану `колір_у_пулі`: True — `pool: held`, False — другий код, None — без поля.
+        self.assertEqual(факти, {"scheme": "neutrals_plus_accent"})
+        for кольорова, очікувано in ((True, (self.ЗАЯВА, {"scheme": "neutrals_plus_accent", "pool": "held"})),
+                                     (False, (self.НЕМА_В_ПУЛІ, {"scheme": "neutrals_plus_accent"}))):
+            з_пулом = replace(день, раз_на_день={}, пул=(_колір("к", "взуття", "strong_yellow" if кольорова else "black"),))
+            (код, факти, _, _), = величина.причини(речі, з_пулом)[0]
+            self.assertEqual((код, факти), очікувано)
         self.assertEqual(величина.БЕЗ_АКЦЕНТУ, {self.ЗАЯВА, self.НЕМА_В_ПУЛІ})
         self.assertEqual(величини.З_РЕМОНТОМ & величина.БЕЗ_АКЦЕНТУ, {self.ЗАЯВА})
         for код in величина.БЕЗ_АКЦЕНТУ:
