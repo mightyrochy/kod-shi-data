@@ -104,13 +104,35 @@ class КолірРечіПроти_її_колориту(TestCase):
         без_колориту = перевірено(_річ(_профіль(колорит=False), _сукня()))
         self.assertFalse({"K-PAL-09", "K-PAL-17", "R-COL-17"} & без_колориту.keys())
 
-    def test_колір_біля_обличчя_проти_очей_невідомого_місця_не_судили(self):
-        """Очі жовтого боку, синя сукня: R-COL-16 судить лише там, де місце речі біля обличчя відоме. Сукня його не має
-        без образу — «суджено, 0» про правило було б неправдою, і в `checked_by_code` його нема."""
-        синя = _річ(_профіль(), _сукня("vivid_blue"))
-        self.assertNotIn("R-COL-16", {п["rule"] for п in синя["checked_by_code"]})
+    def test_колір_проти_очей_судить_той_самий_виріз_що_й_палітра(self):
+        """«Біля обличчя» — одне визначення (`портрет.місце_слота`): сукня й верх без образу несуть виріз, тож R-COL-16
+        судить їх так само, як K-PAL-09 каже про них «біля обличчя». Очі жовтого боку, синя сукня — холодний відтінок."""
+        for слот in ("сукня", "верх"):
+            синя = _річ(_профіль(), _сукня("vivid_blue", слот=слот))
+            self.assertEqual(_коди(синя)[("R-COL-16", "item_near_face_opposite_eye_side")],
+                             {"item_side": "cool", "eyes": "warm"}, слот)
+            self.assertIn("R-COL-16", {п["rule"] for п in синя["checked_by_code"]}, слот)
+            self.assertIn(("K-PAL-09", "item_colour_outside_her_palette_near_face"), _коди(синя), слот)
         зелена = _річ(_профіль(), _сукня())
-        self.assertIn("R-COL-16", {п["rule"] for п in зелена["checked_by_code"]})
+        self.assertEqual(next(п["found"] for п in зелена["checked_by_code"] if п["rule"] == "R-COL-16"), 0)
+
+    def test_низ_далеко_від_обличчя_колір_проти_очей_не_судять(self):
+        """Низ — далеко від обличчя в тій самій таблиці слотів: R-COL-16 не знаходить у нього нічого, K-PAL-09 каже «далеко»."""
+        синя = _річ(_профіль(), _сукня("vivid_blue", слот="низ"))
+        self.assertFalse([в for в in синя["findings"] if в["rule"] == "R-COL-16"])
+        self.assertIn(("K-PAL-09", "item_colour_outside_her_palette_far_from_face"), _коди(синя, "supports"))
+
+    def test_блок_кольору_що_перетинає_межу_вікна_не_каже_ні_поза_ні_в(self):
+        """Слово ISCC — блок відтінків. «Поза» лише коли поза вікнами весь блок; блок на межі вікна — «невідомо»:
+        ні заяви про палітру, ні «суджено», а в `missing` — колір речі."""
+        річ = _річ(_профіль(), _сукня("brilliant_greenish_blue"))
+        палітра = {"item_colour_in_her_palette", "item_colour_outside_her_palette_near_face",
+                   "item_colour_outside_her_palette_far_from_face"}
+        self.assertFalse([в for в in річ["findings"] + річ["supports"] if в["code"] in палітра])
+        self.assertFalse({"K-PAL-09", "K-PAL-17"} & {п["rule"] for п in річ["checked_by_code"]})
+        self.assertIn("колір речі", {м.get("input") for м in річ["missing"]})
+        поза = _річ(_профіль(), _сукня("brilliant_green"))
+        self.assertIn(("K-PAL-09", "item_colour_outside_her_palette_near_face"), _коди(поза))
 
     def test_схема_не_її_про_схему_мовчить_а_не_питає(self):
         """K-PAL-03 і K-PAL-02 — лише за схемою, яку назвала вона сама: без неї суд про них не каже й не питає."""

@@ -2990,12 +2990,12 @@ def _опис_keep_by():
                                   "(lightness, chroma, family side; the numbers are a hint)",
     "item_colour_outside_her_palette_near_face": "the item's colour lies outside the windows of her practitioner "
                                                  "palette and the item sits at the neckline (values: slot, outside "
-                                                 "- lightness, chroma, tone): palette colours belong near the "
-                                                 "face, this one farther from it. Not a verdict that it does not "
-                                                 "suit her",
+                                                 "- lightness, chroma, tone), every possible shade of the recorded "
+                                                 "colour being outside the windows. The windows are a hint without "
+                                                 "draping (K-PAL-01), not a verdict that it does not suit her",
     "item_colour_outside_her_palette_far_from_face": "support: the item's colour lies outside the windows of her "
                                                      "practitioner palette and the item sits far from the face "
-                                                     "(values: slot, outside): the place for such a colour",
+                                                     "(values: slot, outside): such a colour is not at the face",
     "camouflage_reads_as_position": "camouflage in wartime reads as a stance",
     "keep_only_deliberately": "keep only as a deliberate choice",
     "same_motif_family_not_separated": "two prints of one motif family with no separation (values: "

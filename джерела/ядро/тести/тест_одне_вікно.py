@@ -222,7 +222,8 @@ class СудРечіЗФото(unittest.TestCase):
         модель = Модель(_виклик("judge_item", {"photos": ["ф1"], "for_day": False}), зір=self._зір_прогону())
         _, _, ч = _хід({"репліки": РЕПЛІКИ, "ситуація": None, "дата": "2026-12-14", "профіль": _профіль_ж3()}, модель)
         суд = ч["журнал_інструмента"]["суд"]
-        self.assertEqual([(р["item"], р["findings"]) for р in суд], [(1, [])])
+        # Виріз сукні біля обличчя — одне визначення з K-PAL-09 (#6592): колір проти очей код судить і без образу.
+        self.assertEqual([(р["item"], р["findings"]) for р in суд], [(1, ["item_near_face_opposite_eye_side"])])
         self.assertIn("мета або мета_зони", суд[0]["missing"])
 
 class ВказівкаСудуРечі(unittest.TestCase):
