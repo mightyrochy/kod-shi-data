@@ -249,6 +249,15 @@ class ВказівкаСудуРечі(unittest.TestCase):
         self.assertEqual({к: колорит[к]["status"] for к in ("eyes", "hair", "skin")},
                          {"eyes": "estimate", "hair": "estimate", "skin": "estimate"})
 
+    def test_вказівка_пояснює_available_false_у_рисі_з_оцінкою(self):
+        """#6585: очі приходять зі `status: estimate` і `available: false` (нема точної світлоти й хроми — так тримає
+        палітра, `тест_підстава_очей`); вказівка суду каже, що це не «очі невідомі»."""
+        вказівки, тіло = self._вказівки()
+        очі = тіло["tool_result"]["person"]["colouring"]["eyes"]
+        self.assertEqual((очі["status"], очі["available"]), ("estimate", False))
+        self.assertIn("available false on a trait with status estimate", " ".join(вказівки))
+
+
 
 def _каталог_стенда(копій=1):
     """Каталог стенда (`каталог_brief.xml`) записами ядра; `копій` > 1 множить кожен запис під новим ід — каталог, у якому
