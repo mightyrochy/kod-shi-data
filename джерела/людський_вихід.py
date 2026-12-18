@@ -51,7 +51,8 @@ _РІД_Я = "я підібрала, я б додала"
 МОВА_EN = "Write in the language of \"language\", whatever language she writes in or asks for."
 # Лише коли «language» — українська (`MODEL_MOVA=нема`, хід розмови й порада мовного шару): перекладати нікому.
 УКРАЇНСЬКА_EN = ("In Ukrainian, address her informally, with the familiar singular, never the polite plural, and a "
-                 "command to her in the singular too; speaking of yourself, use the feminine grammatical gender.")
+                 "command to her in the singular too; speaking of yourself, use the feminine grammatical gender. Write every "
+                 "word in Ukrainian Cyrillic with no Latin letter at all, not even V: say it in words.")
 ФАКТИ_EN = "Plain human words, without item numbers, ids, hex codes or markdown."
 МОВА_УКРАЇНСЬКА = "Ukrainian"
 
