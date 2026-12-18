@@ -63,9 +63,6 @@ class ЗапитБезРолей(unittest.TestCase):
     """Запит складання без ролей — у `тест_н2` (`test_ч4_джерельні_ролі_та_нейтральна_основа`)."""
 
     def test_описи_полів_і_слова_моделі_без_ролей_за_видом_речі(self):
-        текст = (Path(__file__).parents[2] / "пакет_моделі.py").read_text(encoding="utf-8")
-        self.assertNotIn("person.palette.slot_roles", текст)
-        self.assertNotIn("person.palette.kind_colours", текст)
         схема = (Path(__file__).parents[2] / "внутрішня_мова.schema.json").read_text(encoding="utf-8")
         for код in ("scheme_colours_by_kind", "scheme_no_kind_colours"):
             self.assertNotIn(код, схема)

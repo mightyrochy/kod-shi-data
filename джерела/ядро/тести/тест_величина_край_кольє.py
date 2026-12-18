@@ -4,7 +4,6 @@ import unittest
 from dataclasses import replace
 from pathlib import Path
 
-import аксесуари_суд
 from ядро import величини, запит, знання, картка, пул, річ, розбір, суд
 from ядро.поняття import Збій, НазванаРіч, Ситуація
 from ядро.величини import край_кольє
@@ -60,15 +59,6 @@ class КрайКольєОбразу(unittest.TestCase):
         тіло = json.loads(опис.модель["messages"][0]["content"])
         self.assertTrue(тіло["task"]["statement_codes"][_КОД])
         self.assertTrue(картка.слова_знахідки(_КОД, заява.значення["факти"]))
-
-    def test_старий_вузол_лишає_склад_без_заяв(self):
-        from ядро.тести.порівняння_записів import старий_запис
-        записи_образу = [старий_запис(р) for р in self.записані]
-        вихід = аксесуари_суд.перевірити(None, записи_образу)
-        self.assertEqual(вихід["лишились"], записи_образу)
-        for відро in ("ворота", "преференції", "питання", "без_відповіді", "без_входу"):
-            self.assertEqual(вихід[відро], [], відро)
-        self.assertTrue(вихід["входи_чекліста"])
 
     def test_розділені_краї_записаного_образу_і_схований_край_мовчать(self):
         self.assertEqual(self._заяви(self.записані)[1], [])

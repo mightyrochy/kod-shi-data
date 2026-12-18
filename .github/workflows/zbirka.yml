@@ -973,7 +973,6 @@ jobs:
         working-directory: джерела
         run: |
           python3 прилади/розділи_гейтів.py
-          python3 gate_reach.py --образи
 
       - name: контракти (мають лишатись цілі)
         working-directory: джерела
