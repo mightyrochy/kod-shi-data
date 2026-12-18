@@ -1,0 +1,38 @@
+{
+ "час": "2026-12-18T12:10:29.066Z",
+ "секунд": 3,
+ "статус": 200,
+ "помилка": null,
+ "запит": [
+  {
+   "type": "image",
+   "media_type": "image/jpeg",
+   "base64_симв": 61292
+  },
+  {
+   "type": "text",
+   "text": "(image not delivered)"
+  },
+  {
+   "type": "text",
+   "text": "(image not delivered)"
+  },
+  {
+   "type": "text",
+   "text": "(image not delivered)"
+  },
+  {
+   "type": "text",
+   "text": "(image not delivered)"
+  },
+  {
+   "type": "text",
+   "text": "(image not delivered)"
+  },
+  {
+   "type": "text",
+   "text": "{\"task\": {\"role\": \"Photo 1 is a woman. Dress her in the outfit below.\", \"rules\": [\"Change only the clothes on photo 1: her face, body, pose, hands, hair, light, background, framing and angle stay exactly as on photo 1.\", \"One image with one frame: the same single woman filling the frame, in the proportions of photo 1.\"], \"limits\": [\"Rely only on the input: do not invent what it does not contain.\", \"The answer is one image and no text.\"], \"input\": [\"\\\"item_photos\\\" — the items on the attached photos after photo 1, with their photo numbers; take from each photo only the item named for it: the photo may show a whole outfit on a model; draw its color, cut, length and texture as on the photo\", \"\\\"items_without_photo\\\" — the outfit items that have no photo, with all that is known about them; she wears them too: draw them from this description\", \"\\\"how_to_wear\\\" — how the items are worn; follow it\"]}, \"item_photos\": [{\"photo\": 2, \"slot\": \"dress\", \"name\": \"коричнева сукня\", \"color\": \"unknown\"}, {\"photo\": 3, \"slot\": \"outerwear\", \"name\": \"коричневе пальто\", \"color\": \"unknown\"}, {\"photo\": 4, \"slot\": \"shoes\", \"name\": \"чорні чоботи\", \"color\": \"unknown\"}, {\"photo\": 5, \"slot\": \"bag\", \"name\": \"коричнева сумка\", \"color\": \"unknown\"}, {\"photo\": 6, \"slot\": \"earrings\", \"name\": \"сережки-підвіски\", \"color\": \"unknown\"}], \"items_without_photo\": [{\"slot\": \"unknown\", \"name\": \"Непрозорі колготки\", \"color\": \"unknown\"}, {\"slot\": \"unknown\", \"name\": \"Складана парасолька\", \"color\": \"unknown\"}], \"how_to_wear\": [\"Одягни колготки під коричневу сукню, щоб ноги були закриті в прохолодний день.\", \"Носи коричневе пальто застебнутим, бо поділ у нього видно, а коричнева сукня під ним не видно.\", \"Вдягни сережки-підвіски, бо коричнева сукня однотонна й близько до обличчя, тож сережки будуть помітні.\", \"Візьми з собою складану парасольку, бо буде дощ.\"]}"
+  }
+ ],
+ "відповідь": "I can't return an image: I only produce text, so I can't dress the woman in photo 1 in this outfit. Photos 2-6 (dress, coat, boots, bag, earrings) also never arrived, so the colors and cuts of those items are unknown.\n\nTo get the result, send this request to an image-editing model together with all six photos. It should dress her in the brown dress over opaque tights, the buttoned brown coat, black boots, the brown bag, the drop earrings and a folding umbrella, with her face, pose, hair, light and background unchanged."
+}

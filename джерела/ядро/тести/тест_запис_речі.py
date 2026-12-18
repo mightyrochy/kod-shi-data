@@ -358,7 +358,8 @@ class ЧитанняВРіч(unittest.TestCase):
         self.assertEqual(р_.код["material"], Факт("leather", "крамниця"))
         self.assertEqual(р_.код["tread"], Факт("lug", "фото"))
         self.assertEqual(р_.код["nickname"], Факт("chelsea", "код", з_чого=("kind",)))
-        self.assertEqual(р_.код["toe_shape"], Факт(НЕ_ПЕВНИЙ, "фото", межі=("round", "almond")))
+        self.assertEqual(р_.код["toe_shape"], Факт(НЕ_ПЕВНИЙ, "код", з_чого=("toe_opening", "toe_contour"),
+                                                  межі=("round", "almond")))
         self.assertEqual(р_.поля["колір"].значення["color"], "black")
         self.assertEqual(р["код"]["sleeve_length"], "wrist")
         self.assertNotIn("sleeve_length", р_.код)
@@ -1999,15 +2000,14 @@ class ВидЗаписуВОписі(unittest.TestCase):
 
 
 class ЧитанняПолівОкремо(unittest.TestCase):
-    """Перечитання виду речі каталогу (наряд #5787): відповідь — лише названі поля, означення — те саме, що в записі."""
+    """Перечитання виду речі каталогу (наряд #5787): означення — те саме, що в записі; питання поза кодбуком — тим самим запитом."""
 
-    def test_підказка_називає_лише_запрошені_поля_і_їхні_картки(self):
-        т = запис.підказка_полів(("kind",))
-        self.assertIn('{"code": {"kind": <value>}}', т)
+    def test_питання_поза_кодбуком_ставлять_тим_самим_запитом_із_карткою_поля(self):
+        т = запис.підказка_кодування("A hair bow on a clip.", "волосся", поля=("kind",))
         self.assertIn("### kind", т)
         self.assertNotIn("### dressiness", т)
         self.assertNotIn("### heel_cm", т)
-        self.assertNotIn("Use the listed steps", т)
+        self.assertIn("A hair bow on a clip.", т)
 
     def test_означення_виду_каже_що_вид_це_товар_а_не_те_на_чому_він_на_фото(self):
         о = запис.ВИЗНАЧЕННЯ["поля"]["kind"]["означення"]
@@ -2019,21 +2019,6 @@ class ЧитанняПолівОкремо(unittest.TestCase):
         self.assertIn("bow on a pin is a brooch", межі["брошка"]["межі"]["brooch"])
         self.assertIn("a hair bow on a barrette or clip is a hair_clip", межі["волосся"]["межі"]["hair_clip"])
         self.assertIn("is not a headband", межі["головний_убір"]["межі"]["headband"])
-
-    def test_прочитати_поля_дає_лише_названі_поля(self):
-        бачили = {}
-
-        def модель(система, повідомлення, фото):
-            бачили["повідомлення"] = повідомлення
-            return json.dumps({"code": {"kind": "hair_clip", "colour": "unknown"}}, ensure_ascii=False)
-
-        знач, _ = запис.прочитати_поля(("kind",), "Бант на заколці", [b"x", b"y"], модель)
-        self.assertEqual(знач, {"kind": "hair_clip"})
-        self.assertIn("2 photo(s)", бачили["повідомлення"])
-
-    def test_частина_комплекту_читається_як_звичайна_річ(self):
-        п = запис.повідомлення_полів(("kind",), "Костюм", 3, None, ("jacket", 1, 2))
-        self.assertIn('Read only part 1 of 2, a "jacket"', п)
 
 
 class ВимірФотоПротиЗапису(unittest.TestCase):
@@ -2135,9 +2120,10 @@ class ГлибинаСпини(unittest.TestCase):
                 self.assertEqual(р.код["exposure"].значення["back_depth"], глибина)
                 self.assertIsInstance(р.код["exposure"].значення["open_back"], str)
 
-    def test_запит_фактів_просить_глибину_спини(self):
-        self.assertIn('"back_depth":"neck|collarbone|bust|underbust|waist|high_hip"',
-                      запис.підказка_фактів("A dress.", "сукня"))
+    def test_запит_кодування_питає_глибину_спини(self):
+        картка = запис._картка_поля("exposure")
+        self.assertIn("back_depth", картка)
+        self.assertIn(картка, запис.підказка_кодування("A dress.", "сукня"))
 
 
 class КодЗУточненням(unittest.TestCase):
@@ -2172,8 +2158,8 @@ class КодЗУточненням(unittest.TestCase):
         значення, _ = запис.поле_факту("fabric_type", {"value": "gabardin", "exact": "x"}, "низ")
         self.assertIsNone(значення)
 
-    def test_запити_просять_код_з_уточненням(self):
-        self.assertIn('{"value": <value>, "exact": <the exact word>}', запис.підказка_фактів("A dress.", "сукня"))
+    def test_запит_фото_просить_код_з_уточненням(self):
+        # Запит кодування за описом лишається тим, що довели (код і «silence»); розбір читає й `{"value", "exact"}`.
         self.assertIn('{"value": <code>, "exact": <your word>}', запис.підказка(True))
 
 
@@ -2192,9 +2178,9 @@ class ТипСумки(unittest.TestCase):
                                 "фото": ["https://example.org/x.jpg"], "мітки_речі": з[ід]})
                 self.assertEqual(р.код["bag_type"].значення, тип)
 
-    def test_запит_фактів_сумки_просить_тип(self):
-        self.assertIn('"bag_type":', запис.підказка_фактів("A bag.", "сумка"))
-        self.assertNotIn('"bag_type":', запис.підказка_фактів("A dress.", "сукня"))
+    def test_запит_кодування_сумки_питає_тип(self):
+        self.assertIn(запис._картка_поля("bag_type"), запис.підказка_кодування("A bag.", "сумка"))
+        self.assertNotIn(запис._картка_поля("bag_type"), запис.підказка_кодування("A dress.", "сукня"))
 
 
 class ВзуттяДочитанеЗОпису(unittest.TestCase):
@@ -2243,12 +2229,12 @@ class ПоляДочитаніДляПравил(unittest.TestCase):
         self.assertIsNotNone(запис.межі_шкали("тіло", з["ж-12319@musthave.ua"]["код"]["length"]))
 
 
-class ДочитуванняПолівПравил(unittest.TestCase):
-    """Запис за описом: поля, які читають правила корпусу про річ цього місця (`запис.поля_правил`), а перша відповідь
-    фактів їх не дала, модель дочитує з того самого опису одним викликом (`дочитати` моста). Дочитане ставиться лише там,
-    де запису бракувало поля. ДО: таке поле лишалось порожнім, і правило на ній мовчало («немає_входу»)."""
+class ПоляПравилУЗапитіКодування(unittest.TestCase):
+    """Поля, які читають правила корпусу про річ цього місця (`запис.поля_правил`), кодувальниця питає з усіма іншими:
+    один запит на опис, без другого читання. ДО: перша відповідь «фактів» не мала частини полів, і їх дочитувала
+    друга модель з того самого опису; «опис мовчить» тепер остаточне."""
 
-    def test_міст_просить_і_дописує_лише_поля_без_входу(self):
+    def test_міст_дає_один_запит_і_відповідь_без_дочитування(self):
         import json
         import міст_річ
         from ядро import запис
@@ -2261,24 +2247,24 @@ class ДочитуванняПолівПравил(unittest.TestCase):
         self.assertIn("length", запис.поля_правил("верхній_шар"))
         self.assertIn("shoe_height", запис.поля_правил("взуття"))
         self.assertIn("heel_opening", запис.поля_правил("взуття"))
+        # форму підбора й носка правила читають, а питають осі, з яких їх рахує код
+        self.assertIn("heel_thickness", запис.поля_правил("взуття"))
+        self.assertIn("toe_opening", запис.поля_правил("взуття"))
+        self.assertNotIn("heel_shape", запис.поля_правил("взуття"))
         опис = "A plain black cotton shirt with long sleeves and a buttoned front."
         вхід = {"опис_фото": "факти", "опис_речі": опис, "місце_речі": "top"}
-        перша = json.dumps({"code": {"kind": "shirt", "sleeve_length": "wrist", "colour": [{"shade": "black"}]}})
-        р = json.loads(міст_річ.річ_з_фото(dict(вхід, відповідь_моделі=перша)))
-        поля = р["дочитати"]["поля"]
-        self.assertIn("print", поля)
-        self.assertNotIn("colour", поля)
-        self.assertIn("Answer only these fields", р["дочитати"]["промпт"])
-        self.assertIn(опис, р["дочитати"]["промпт"])
-        словник = json.loads(р["дочитати"]["промпт"].split("Vocabulary: ")[1].splitlines()[0])
-        self.assertLessEqual(set(словник["code"]) | set(словник["estimates"]), set(поля))
-        друга = json.dumps({"code": {"print": "none", "colour": [{"shade": "white"}], "shine": "unknown"}})
-        р2 = json.loads(міст_річ.річ_з_фото(dict(вхід, відповідь_моделі=перша, відповідь_дочитування=друга)))
-        self.assertNotIn("дочитати", р2)
-        код = р2["мітки_речі"]["code"]
-        self.assertEqual(код["print"], "none")
+        запит = json.loads(міст_річ.річ_з_фото(dict(вхід)))
+        self.assertEqual(запит["промпт"], запис.підказка_кодування(опис, "верх"))
+        for поле in запис.поля_правил("верх"):
+            self.assertIn(запис._картка_поля(поле), запит["промпт"])
+        відповідь = json.dumps({"code": {"kind": "shirt", "sleeve_length": "wrist", "colour": [{"shade": "black"}]},
+                                "basis": {"kind": "shirt"}})
+        р = json.loads(міст_річ.річ_з_фото(dict(вхід, відповідь_моделі=відповідь)))
+        self.assertNotIn("частини", р)
+        self.assertNotIn("дочитати", р)
+        код = р["мітки_речі"]["code"]
         self.assertEqual(код["colour"], [{"shade": "black"}])
-        self.assertNotIn("shine", {к for к, в in код.items() if в != "unknown"})
+        self.assertNotIn("print", код)  # поле, якого відповідь не дала, не дописує друга модель
 
 
 class МіркиЗТекстуКартки(unittest.TestCase):
@@ -2389,19 +2375,16 @@ class ОписЛишеПроРіч(unittest.TestCase):
 class ЗвіркаКольоруЗіСловом(unittest.TestCase):
     """Крок запису звіряє головний відтінок зі словом кольору опису (`colour_name`). ДО: давній прохід каталогу дав 438
     записам код іншого кольору, ніж каже опис, — серед них опис «light grey», код сірувато-коричневий (#6058), — і ніщо
-    цього не ловило. Тепер такий колір невідомий, і дочитування читає його ще раз."""
+    цього не ловило. Тепер такий колір невідомий, а слово моделі лишається в `слова`; другого читання нема."""
 
     def _запис(self, відтінок):
         return запис.з_опису("A pullover in a soft heathered light grey.", json.dumps(
             {"code": {"kind": "pullover", "colour": [{"shade": відтінок, "share": 1}], "colour_name": "grey"}}), "верх")
 
-    def test_сірий_опис_коричневий_код_дочитується(self):
+    def test_сірий_опис_коричневий_код_невідомий(self):
         р = self._запис("light_grayish_yellowish_brown")
         self.assertEqual(р["код"]["colour"], "невідомо")
-        self.assertIn("colour", запис.поля_без_входу(р, "верх"))
-        друга = json.dumps({"code": {"colour": [{"shade": "light_gray", "share": 1}]}})
-        р = запис.дописати(р, запис.з_опису("A pullover in a soft heathered light grey.", друга, "верх"), ("colour",))
-        self.assertEqual(р["код"]["colour"], [{"shade": "light_gray", "share": 1}])
+        self.assertEqual(р["слова"]["code"]["colour"], [{"shade": "light_grayish_yellowish_brown", "share": 1}])
 
     def test_сірий_опис_сірий_код_лишається(self):
         self.assertEqual(self._запис("light_gray")["код"]["colour"], [{"shade": "light_gray", "share": 1}])
@@ -2423,35 +2406,17 @@ class ЗвіркаКольоруЗіСловом(unittest.TestCase):
                    "опис_речі": "A light grey pullover with black stripes.",
                    "відповідь_моделі": json.dumps({"code": {"kind": "pullover", "colour_name": "grey",
                                                            "colour": initial}})}
-        pending = json.loads(bridge.річ_з_фото(request))
-        self.assertIn("colour", pending["дочитати"]["поля"])
-        for retry_name in ({}, {"colour_name": "brown"}):
-            with self.subTest(retry_name=retry_name):
-                retry = json.dumps({"code": {"colour": initial, **retry_name}})
-                result = json.loads(bridge.річ_з_фото(dict(request, відповідь_дочитування=retry)))
-                self.assertNotIn("дочитати", result)
-                record = result["мітки_речі"]
-                self.assertEqual(record["code"]["colour"], "unknown")
-                self.assertEqual(record["code"]["colour_name"], "grey")
-                self.assertEqual(record["raw"]["code"]["colour"], initial)
+        result = json.loads(bridge.річ_з_фото(request))
+        self.assertNotIn("дочитати", result)
+        record = result["мітки_речі"]
+        self.assertEqual(record["code"]["colour"], "unknown")
+        self.assertEqual(record["code"]["colour_name"], "grey")
+        self.assertEqual(record["raw"]["code"]["colour"], initial)
         corrected = [{"shade": "light_gray", "share": 0.8}, {"shade": "black", "share": 0.2}]
-        retry = json.dumps({"code": {"colour": corrected}})
-        result = json.loads(bridge.річ_з_фото(dict(request, відповідь_дочитування=retry)))
+        request["відповідь_моделі"] = json.dumps({"code": {"kind": "pullover", "colour_name": "grey",
+                                                          "colour": corrected}})
+        result = json.loads(bridge.річ_з_фото(request))
         self.assertEqual(result["мітки_речі"]["code"]["colour"], corrected)
-
-    def test_retry_only_replaces_the_disputed_shade(self):
-        initial = [{"shade": "light_grayish_yellowish_brown", "share": 0.8}, {"shade": "white", "share": 0.2}]
-        description = "A light grey pullover with a white edge."
-        first = запис.з_опису(description, json.dumps({"code": {"colour_name": "grey", "colour": initial}}), "верх")
-        second = запис.з_опису(description, '{"code":{"colour":[{"shade":"light_gray"}]}}', "верх")
-        combined = запис.дописати(first, second, ("colour",))
-        self.assertEqual(combined["код"]["colour"], [{"shade": "light_gray", "share": 0.8}, initial[1]])
-        self.assertEqual(combined["слова"]["code"]["colour"], initial)
-
-    def test_missing_colour_requests_its_name_in_the_same_retry(self):
-        missing = запис.поля_без_входу({"код": {"kind": "pullover"}}, "верх")
-        self.assertIn("colour", missing)
-        self.assertIn("colour_name", missing)
 
     def test_body_colour_is_independent_of_motif_area(self):
         for body in ({"shade": "light_gray"}, {"shade": "light_gray", "share": 0.4}):
@@ -2459,12 +2424,3 @@ class ЗвіркаКольоруЗіСловом(unittest.TestCase):
             record = запис.з_опису("A light grey pullover covered with large black flowers.",
                                    json.dumps({"code": {"colour_name": "grey", "colour": palette}}), "верх")
             self.assertEqual(record["код"]["colour"], palette)
-
-    def test_single_retry_must_not_erase_a_different_region(self):
-        palette = [{"shade": "dark_brown", "share": 0.6}, {"shade": "light_gray", "share": 0.4}]
-        first = запис.з_опису("Grey ground, brown stripes.",
-                              json.dumps({"code": {"colour_name": "grey", "colour": palette}}), "верх")
-        retry = запис.з_опису("Grey ground, brown stripes.", '{"code":{"colour":[{"shade":"light_gray"}]}}', "верх")
-        record = запис.дописати(first, retry, ("colour",))
-        self.assertEqual(record["код"]["colour"], "невідомо")
-        self.assertEqual(record["слова"]["code"]["colour"], palette)

@@ -43,10 +43,8 @@ import реєстри as _РЕ
 import протокол as _ПР
 import selection_policy as _ПВ
 import паспорт_поля as _ПП
-import колір_образу as _КО
 import сценарій as _ПОГОДА  # смуга вітру й сіль на дорозі — читачі плиток погоди
 import знання_речі as _ЗН
-import fit as _ПС
 import palettes as _ПЛ
 import колір_річ as _КР_ТИП
 import пара_взуття as _ПАРА  # каблук і підошва пари — одне визначення (Річ-запис-речі п.7)

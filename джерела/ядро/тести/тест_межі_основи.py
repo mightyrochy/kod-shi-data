@@ -25,12 +25,11 @@ class МежіОснови(unittest.TestCase):
             self.перевірити(річ.читати(рядки[0]))
         self.assertEqual(сире, копія)
 
-    def test_гардероб_і_картка(self):
+    def test_гардероб(self):
         дані = json.dumps({"code": {"kind": "pullover", "colour": ПАЛІТРА}})
-        for картка in (False, True):
-            з = запис.з_опису("A brown pullover with white trim.", дані, "верх", картка=картка)
-            self.перевірити(річ.читати({"id": "1", "слот": "верх", "мітки_речі": з}))
-            self.assertEqual(з["слова"]["code"]["colour"], ПАЛІТРА)
+        з = запис.з_опису("A brown pullover with white trim.", дані, "верх")
+        self.перевірити(річ.читати({"id": "1", "слот": "верх", "мітки_речі": з}))
+        self.assertEqual(з["слова"]["code"]["colour"], ПАЛІТРА)
 
     def test_невідомий_кандидат_не_робить_іншого_певним(self):
         for коди in (["black", "not_a_shade"], ["black", "black"], ["white"]):

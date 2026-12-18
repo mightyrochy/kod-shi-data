@@ -2464,6 +2464,12 @@ def _опис_keep_by():
                                     "items, register — the genre's code)",
     "one_genre_quote_rest_her_base": "keep one genre quote, the rest from her own base, or break the genre "
                                      "with another register",
+    "outfit_costume_one_genre": "every item of the outfit declares the same genre reference, so the outfit reads as "
+                                "a costume: a genre is quoted by one item on a calm base, not worn as a uniform "
+                                "(values: genres — the register codes every item shares: ukrainian_ethno, gorpcore, "
+                                "rock_grunge, athleisure, streetwear). The code does not know whether she asked for "
+                                "this style: her words of the day are in the request, so if she asked for this style "
+                                "herself, keeping it is right",
     # ── ОШАТНІСТЬ СКЛАДЕНОГО ОБРАЗУ (`ядро/величини/ошатність.py`; паспорт Річ-запис-речі, п.17) — рівень образу з
     # проміжків його речей, щаблями драбини; у ядрі заміняють три коди старого рушія нижче ──
     "outfit_dressiness_gap": "the outfit's items share no dressiness step, and their ranges lie more than two "
@@ -4130,6 +4136,9 @@ def визначення_заяв(коди):
     **{к: dict(choice="code_rank", source="default") for к in ("scheme_taken_by_default", "stylist_did_not_choose",
         "first_scheme_of_advice", "base_from_her_features")},
     "stylist_will_choose": dict(choice="pending"),
+    # Її слова дня бачить стилістка в запиті й сама зважує, чи жінка просила такий стиль (рішення ведучої складання й
+    # суду, #6544; так само т6 §3.7a): жінці код цього не каже, бо не знає, чи вона просила.
+    "outfit_costume_one_genre": dict(recipient="stylist"),
 }
 
 # ЇЙ У «НЕПЕРЕВІРЕНОМУ» — ПЕРЕЛІК ДОЗВОЛУ, А НЕ ЗАБОРОНИ (наряд `Прогін-текст-службове`, вади 3 і 10 живих

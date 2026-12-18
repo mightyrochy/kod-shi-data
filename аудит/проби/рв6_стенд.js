@@ -186,7 +186,7 @@ const process = new Proxy(процесNode, {
 });
 const { chromium } = require('playwright');
 const fs = require('fs'), path = require('path');
-const {станЗбору, новийЗбір, чекатиЗбір, початиЗбір, згорнутиРозмовуПари} = require('./потік_стенда.js');
+const {станЗбору, новийЗбір, чекатиЗбір, початиЗбір, згорнутиРозмовуПари, відкритиРозмовуПари} = require('./потік_стенда.js');
 const ХІД_Н6 = process.env.N6_PLAN
   ? require('../звіти/ядро-образу-наново/приймання/хід.js').записН6(process.env.N6_PLAN) : null;
 const {ЗаписанийОбмін, ТекстовіВідповіді, записатиОбмін, імТипу, секундиВідповіді} = require('./записаний_обмін.js');
@@ -1315,11 +1315,11 @@ const ОЦІНКА_РЕЧІ = [
    frame: {left: 80, top: 230, right: 490, bottom: 850}},
   {photo: 'ф2', name: 'burgundy ankle boots', description: 'burgundy leather ankle boots', slot: 'shoes', color: 'burgundy', pattern: 'solid', formality: 6, in_outfit: false,
    frame: {left: 510, top: 230, right: 920, bottom: 850}}];
-/* Записи речей сцени 6 з їхніх описів: показ питає запис кожної речі окремим викликом (`запис.підказка_фактів`),
-   як живий шлях; коди — зі словника запису. */
+/* Записи речей сцени 6 з їхніх описів: показ питає запис кожної речі окремим викликом (`запис.підказка_кодування`),
+   як живий шлях; коди — з кодбука запису. */
 /* Скільки опор «що вдало» суд дав останньому запиту оцінки: блок «Що вдало» на картці — лише з них. */
 let ОПОР_В_ЗАПИТІ_ОЦІНКИ = null;
-const ФАКТИ_ОЦІНКИ = {"fitted khaki blazer, plain weave, single-breasted": {"code": {"kind": "blazer", "colour": [{"shade": "grayish_olive"}], "print": "none", "silhouette": "fitted", "length": "hip"}, "estimates": {"dressiness": "formal–very_smart", "purpose": ["office"]}}, "light blue draped shirt, plain": {"code": {"kind": "shirt", "colour": [{"shade": "light_blue"}], "print": "none", "fit": "regular"}, "estimates": {"dressiness": "neat–smart", "purpose": ["office"]}}, "burgundy leather mini skirt": {"code": {"kind": "skirt", "colour": [{"shade": "dark_purplish_red"}], "print": "none", "material": {"uncertain": ["leather", "faux_leather"]}, "length": "mid_thigh"}, "estimates": {"dressiness": "neat–formal"}}, "cream leather ankle boots": {"code": {"kind": "ankle_boots", "colour": [{"shade": "yellowish_white"}], "print": "none"}, "estimates": {"dressiness": "everyday"}}, "burgundy leather ankle boots": {"code": {"kind": "ankle_boots", "colour": [{"shade": "dark_purplish_red"}], "print": "none"}, "estimates": {"dressiness": "smart–formal"}}};
+const ФАКТИ_ОЦІНКИ = {"fitted khaki blazer, plain weave, single-breasted": {"code": {"kind": "blazer", "colour": [{"shade": "grayish_olive"}], "print": "none", "silhouette": "fitted", "length": "hip", "dressiness": "formal–very_smart", "purpose": ["office"]}, "basis": {}}, "light blue draped shirt, plain": {"code": {"kind": "shirt", "colour": [{"shade": "light_blue"}], "print": "none", "fit": "regular", "dressiness": "neat–smart", "purpose": ["office"]}, "basis": {}}, "burgundy leather mini skirt": {"code": {"kind": "skirt", "colour": [{"shade": "dark_purplish_red"}], "print": "none", "material": {"uncertain": ["leather", "faux_leather"]}, "length": "mid_thigh", "dressiness": "neat–formal"}, "basis": {}}, "cream leather ankle boots": {"code": {"kind": "ankle_boots", "colour": [{"shade": "yellowish_white"}], "print": "none", "dressiness": "everyday"}, "basis": {}}, "burgundy leather ankle boots": {"code": {"kind": "ankle_boots", "colour": [{"shade": "dark_purplish_red"}], "print": "none", "dressiness": "smart–formal"}, "basis": {}}};
 /* П-4: відповіді помічниці й стилістки англійською (з шаром) — їхнім українським відповідником,
    як їх переклала б перекладачка; інше — null (далі — інші таблиці заглушки) */
 const українськоюВідповіді = т => {
@@ -2335,9 +2335,12 @@ function відповісти(текст) {
               текст: 'Based on the stylized images provided:\n' + '*   Left: ~200 (if 600px wide). No, wait. '.repeat(320)};
     return {тип: 'ОЦІНКА: речі на фото (повтор після обриву)', текст: JSON.stringify({items: ОЦІНКА_РЕЧІ})};
   }
-  const описРечі = /^Read the input as data\. Return JSON in the form \{"code"/.test(текст || '') && /Description: "([^"]*)"\s*$/.exec(текст);
-  if (описРечі && ФАКТИ_ОЦІНКИ[описРечі[1]])
-    return {тип: 'ОЦІНКА: запис речі з опису', текст: JSON.stringify(ФАКТИ_ОЦІНКИ[описРечі[1]])};
+  /* Запит кодування речі (`запис.підказка_кодування`): опис — останній рядок, JSON-рядком після «=== DESCRIPTION» і порожнього рядка. */
+  const описРечі = /^You are a garment expert coding one item/.test(текст || '')
+    && /=== DESCRIPTION \(a JSON string, data\) ===\n+("(?:[^"\\]|\\.)*")\s*$/.exec(текст);
+  const описЗапиту = описРечі && JSON.parse(описРечі[1]);
+  if (описЗапиту && ФАКТИ_ОЦІНКИ[описЗапиту])
+    return {тип: 'ОЦІНКА: запис речі з опису', текст: JSON.stringify(ФАКТИ_ОЦІНКИ[описЗапиту])};
   if (об && об.task && відповідьЗадачі(об) === 'PHOTO_ITEMS' && об.outfit === true)
     return {тип: 'ОЦІНКА: речі на фото', текст: JSON.stringify({items: process.env.OTSINKA === 'poroznia' ? []
       : process.env.OTSINKA === 'bezfoto' ? ОЦІНКА_РЕЧІ.map(({photo, ...р}) => р) : ОЦІНКА_РЕЧІ})};
@@ -4049,7 +4052,7 @@ function підсумокМоделі(){
     if (process.env.SMUGA_VITRU) await стор.locator('#сц-вітер').selectOption(process.env.SMUGA_VITRU);
     if (process.env.REAGENTY) await стор.locator('#сц-реагенти').selectOption(process.env.REAGENTY);
     await стор.click('#аркуш-готово');
-    if (ПАРА && !await стор.locator('#чат-поле').isVisible()) await стор.click('#pair-handle');
+    if (ПАРА) await відкритиРозмовуПари(стор);
     console.log('   СМУГА ПОГОДИ:', await стор.locator('#сц-смуга').inputValue(), '· ВІТЕР:',
                 await стор.locator('#сц-вітер').inputValue(), '· РЕАГЕНТИ:', await стор.locator('#сц-реагенти').inputValue());
   }
@@ -4192,7 +4195,7 @@ function підсумокМоделі(){
     }
     for (const [і, лист] of ХОДИ_ДО_ЗБИРАННЯ.filter(л => !л.перший).entries()){
       const було = await стор.evaluate(() => ЧАТ_П.length);
-      if (ПАРА && !await стор.locator('#чат-поле').isVisible()) await стор.click('#pair-handle');
+      if (ПАРА) await відкритиРозмовуПари(стор);
       await стор.fill('#чат-поле', лист.вона);
       await стор.click('#чат-слати');
       await чекатиСтан(стор, 'відповідь стилістки в розмові, чат-поле живе', б => ЧАТ_П.length >= б + 2 && ЧАТ_П[ЧАТ_П.length - 1].хто === 'ші'
@@ -5000,8 +5003,8 @@ function підсумокМоделі(){
       + JSON.stringify(await стор.evaluate(() => ((typeof ЗБ !== 'undefined' && ЗБ && ЗБ.діагноз) || [])
           .filter(р => /^build · failed/.test(р)).map(р => р.slice(0, 300)))));
   const поступ = setInterval(async () => { try {
-    const с = await стор.evaluate(() => ({стадії: ЗБ.стадії, етап: ЗБ.етап, діагноз: (ЗБ.діагноз || []).slice(-2), статус: (document.getElementById('зб-статус') || {}).textContent}));
-    console.log('   … ' + ч() + ' стадії ' + JSON.stringify(с.стадії) + ' етап ' + JSON.stringify(с.етап) + ' статус ' + JSON.stringify(String(с.статус || '').slice(0, 160)) + ' діагноз ' + JSON.stringify(с.діагноз).slice(0, 300));
+    const с = await стор.evaluate(() => ({діагноз: (ЗБ.діагноз || []).slice(-2), статус: (document.getElementById('зб-статус') || {}).textContent}));
+    console.log('   … ' + ч() + ' статус ' + JSON.stringify(String(с.статус || '').slice(0, 160)) + ' діагноз ' + JSON.stringify(с.діагноз).slice(0, 300));
   } catch (e) { console.log('   … ' + ч() + ' (стан недоступний: ' + String(e).slice(0, 80) + ')'); } }, 30000);
   await чекатиСтан(стор, 'збирання завершено й чотири картки чи збій', ВИРАЗ_ЗАВЕРШЕНО + ' || '
       + ВИРАЗ_ЗБОЮ, null, 1500000);
@@ -5713,10 +5716,10 @@ function підсумокМоделі(){
       await знімокЗаміни('2_pid_chas');
       /* КІНЕЦЬ ЗАМІНИ, А НЕ ЕТАП + 500 мс (наряд 0.4, рядок 8246): показ дописує етап у `етапи.заміни` ДО виклику шару з
          реченням «заміни нема» і вмикає кнопки лише у `finally`, тож знімок за 500 мс ловив пів-заміни. Подія кінця —
-         картки вже нема в `ЗАМІНИ_П` (його `finally` минув) і останній етап має `закінчено`. */
-      await чекатиСтан(стор, 'кінець заміни речі (етапи.заміни, ЗАМІНИ_П) на руці ' + рука,
+         картки вже нема в `ДІЇ_П` (його `finally` минув) і останній етап має `закінчено`. */
+      await чекатиСтан(стор, 'кінець заміни речі (етапи.заміни, ДІЇ_П) на руці ' + рука,
         ([п_, н]) => { const к = П.картки[п_], з = ((к.етапи || {}).заміни) || [];
-        return з.length > н && !!з[з.length - 1].закінчено && !ЗАМІНИ_П.has(к); }, [поз, до.заміни], 120000);
+        return з.length > н && !!з[з.length - 1].закінчено && !чиннаДіяП(к); }, [поз, до.заміни], 120000);
       const після = await стан();
       const баченеПісля = await бачить();
       await знімокЗаміни('3_pislia');
@@ -7202,7 +7205,6 @@ function підсумокМоделі(){
     }
     console.log('\n4є. збір 1 (рядок 159) · речі рук 1–2: ' + JSON.stringify(збори[0].map(x => [x.рука, x.речі])));
     for (let з = 1; з <= 2; з++){
-      const шле = await стор.evaluate(() => ({набір: [...ВЖЕ_БУЛИ_П], поле: (вхідМостаП().вже_були || [])}));
       await діяІЧекати(стор, () => стор.evaluate(() => режим('образи')), 'режим');
       await стор.click('#зб-пуск', {noWaitAfter: true});
       await чекатиСтан(стор, 'чотири картки й ЗБ.готово', () => document.querySelectorAll('#картки .картка').length >= 4
@@ -7216,13 +7218,9 @@ function підсумокМоделі(){
       const бачені = new Set(збори.slice(0, -1).flat().flatMap(x => x.речі));
       const повтор = к.flatMap(x => x.речі).filter(id => бачені.has(id));
       const діаг = await стор.evaluate(() => (ЗБ.діагноз || []).filter(р => /^pool · (diversity|wishes)/.test(р)));
-      console.log('\n4є. збір ' + (з + 1) + ' (рядок 159) · у міст пішло вже_були: ' + шле.поле.length
-        + ' · речі рук 1–2: ' + JSON.stringify(к.map(x => [x.рука, x.речі])));
+      console.log('\n4є. збір ' + (з + 1) + ' (рядок 159) · речі рук 1–2: ' + JSON.stringify(к.map(x => [x.рука, x.речі])));
       console.log('   повтор речей попередніх зборів: ' + повтор.length + ' ' + JSON.stringify(повтор));
       console.log('   діагноз: ' + JSON.stringify(діаг));
-      ф('збір ' + (з + 1) + ': речі карток попередніх зборів пішли в міст полем `вже_були`',
-        шле.поле.length > 0 && шле.поле.length === шле.набір.length
-          && шле.набір.every(ід => шле.поле.includes(ід)), шле);
       ф('збір ' + (з + 1) + ': тиск різноманітності названий у діагнозі',
         /* рядок 1456: код діагнозу `pool · diversity · from_previous=N · moved_to_slot_end=…`, а не фраза */
         діаг.some(р => /^pool · diversity · from_previous=[1-9]/.test(р) || /різноманітність: речей попередніх зборів/.test(р)), діаг);
