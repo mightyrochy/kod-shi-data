@@ -46,7 +46,7 @@ const ок = (назва, умова, деталь) => { перевірки.push
   р = await прогін([ОБІРВАНА, ЦІЛА, ДРУГА]);
   ок('обірвана відповідь: той самий запит ще раз із причиною', !р.збій && р.виклики.length === 3
      && р.виклики[1] === р.виклики[0] + '\nYour previous answer could not be read: ' + р.запис.повтор_форми[0].причина
-        + '. Answer again with the same facts as one complete raw JSON object in the same form. Change no fact and add none.',
+        + '. Answer again as one complete raw JSON object in the same form.',
      [р.виклики.length, р.збій, р.запис.повтор_форми]);
   ок('повтор лагодить: запис має факти з повтору', р.результат && р.результат.code.kind === 'shirt', р.результат && р.результат.code.kind);
 
@@ -63,7 +63,7 @@ const ок = (назва, умова, деталь) => { перевірки.push
   ок('дочитування: зламана форма — той самий запит за тими самими полями ще раз із причиною',
      !р.збій && р.виклики.length === 3 && повторДочитування.length === 1
      && р.виклики[2] === р.виклики[1] + '\nYour previous answer could not be read: ' + повторДочитування[0].причина
-        + '. Answer again with the same facts as one complete raw JSON object in the same form. Change no fact and add none.'
+        + '. Answer again as one complete raw JSON object in the same form.'
      && р.виклики[1].includes('Answer only these fields'),
      [р.виклики.length, р.збій, повторДочитування]);
   ок('дочитування: повтор дописав поле', р.результат && р.результат.code.shine === 'matte', р.результат && р.результат.code.shine);
