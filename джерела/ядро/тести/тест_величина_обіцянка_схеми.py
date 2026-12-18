@@ -271,7 +271,9 @@ class ОбіцянкаСхеми(unittest.TestCase):
                 вирок = суд.судити(образ, с, добір, {})
                 заява, = [з for з in вирок.заяви if з.правило == "K-PAL-18"
                           or з.код == "scheme_promised_accent_all_neutral"]
-                self.assertEqual(заява.код, "outfit_scheme_accent_absent")
+                # пул руки без кольорової речі на цьому місці — нестача каталогу, а не вибір проти схеми (#6531)
+                self.assertEqual(заява.код, "outfit_scheme_accent_absent" if заміни
+                                 else "outfit_scheme_accent_absent_no_pool_item")
                 номери = {р["ід"]: р["н"] for р in добір.речі}
                 очікування = [{"item": номери["туфлі"], "options": [номери["жовті"]]}] if заміни else None
                 self.assertEqual(заява.значення["ремонт"], очікування)
@@ -314,7 +316,8 @@ class ОбіцянкаСхеми(unittest.TestCase):
         с = _ситуація()
         верх, низ = одяг("верх", "верх", "medium_gray"), одяг("низ", "низ", "medium_gray")
         for колір, справні, зламані in (
-                ("medium_gray", ["outfit_scheme_accent_absent"], []),
+                # у пулі руки кольорової речі нема: заява про нестачу каталогу, не про вибір
+                ("medium_gray", ["outfit_scheme_accent_absent_no_pool_item"], []),
                 ("vivid_yellow", [], ["neutral_item_in_slot"])):
             with self.subTest(колір=колір):
                 добір, образ = скласти(с, (верх, низ, _взуття(колір)), "верх", "низ", "туфлі", рука=2)

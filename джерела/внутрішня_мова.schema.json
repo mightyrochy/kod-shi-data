@@ -8103,7 +8103,11 @@
          },
          {
           "const": "outfit_scheme_accent_absent",
-          "description": "the colour scheme chosen for the day gives the accent to some places of the outfit, and every item in those places is a neutral for certain, so the outfit carries no colour accent (values: scheme — scheme code). An accent is a colour that cannot be a neutral; there is no chroma threshold. Said only when each such item is surely a neutral by its record: an item whose colour may be a colour, an item whose record is silent or an addition from outside the catalogue keeps it unsaid. Repair: for an item named, items for the same place whose colour cannot be a neutral, each already tried in this outfit; taking one is your choice"
+          "description": "the colour scheme chosen for the day gives the accent to some places of the outfit, and the outfit carries no colour accent there: either no item of the outfit stands in those places, or every item in them is a neutral for certain (values: scheme — scheme code; pool — \"held\" only when this judgement saw the pool of the hand and it held an item for those places whose colour cannot be a neutral, so keeping none is a choice against the scheme, not a shortage of stock; absent when the judgement had no pool and says nothing about it). An accent is a colour that cannot be a neutral; there is no chroma threshold. Said only when each item there is surely a neutral by its record: an item whose colour may be a colour, an item whose record is silent, an addition from outside the catalogue, and — for the jewellery places — jewellery she named herself keep it unsaid. Repair: for an item named, items for the same place whose colour cannot be a neutral, each already tried in this outfit; taking one is your choice. An empty place has no repair: adding an item is the stylist's choice, the code does not ask for it"
+         },
+         {
+          "const": "outfit_scheme_accent_absent_no_pool_item",
+          "description": "the colour scheme chosen for the day gives the accent to some places of the outfit, the outfit carries no colour accent there, and the pool of this hand holds no item for those places whose colour cannot be a neutral: a shortage of stock in the catalogue, not a choice against the scheme — do not blame the selection (values: scheme — scheme code). No repair"
          },
          {
           "const": "outfit_value_flat",
