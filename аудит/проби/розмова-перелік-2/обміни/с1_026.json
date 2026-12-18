@@ -1,0 +1,123 @@
+{
+ "час": "2026-12-18T11:52:57.597Z",
+ "с": 5,
+ "статус": 200,
+ "помилка": null,
+ "кадрів": 0,
+ "запит": {
+  "task": {
+   "role": "You are a personal stylist. Put together one outfit for her case.",
+   "…": "правила й схема відповіді — сталі, не записано"
+  },
+  "case": {
+   "her_day_in_words": "Tomorrow evening she is going on a date at a restaurant. Rain is expected. It is about +8 degrees. She will go by taxi. She will wear her own black jeans. She wants a nice blouse to go with the jeans. She does not want the blouse to be red. The restaurant is Georgian and in the city centre. It is her first time at this restaurant.",
+   "goal": "not_said",
+   "goal_priorities": "not_said",
+   "goal_zones": "not_said",
+   "intent": [],
+   "wishes": "not_said",
+   "refusals": {
+    "value": {
+     "колір": [
+      "red"
+     ]
+    },
+    "source": "її_слова"
+   },
+   "jewelry": "not_said",
+   "makeup": "not_said",
+   "palette_scheme": "not_said",
+   "named_items": [
+    {
+     "record": {
+      "nickname": [
+       "jeans"
+      ]
+     },
+     "name": "своїх чорних джинсах",
+     "shop": "unknown",
+     "color": "black",
+     "owned": true,
+     "source": "її_слова"
+    },
+    {
+     "record": {
+      "kind": [
+       "blouse"
+      ]
+     },
+     "name": "гарну блузу",
+     "shop": "unknown",
+     "color": "unknown",
+     "owned": false,
+     "source": "її_слова"
+    }
+   ],
+   "day": {
+    "occasion": {
+     "value": "date",
+     "source": "її_слова"
+    },
+    "role": "unknown",
+    "month": "unknown",
+    "weekday": {
+     "value": "tomorrow",
+     "source": "її_слова"
+    },
+    "weather_band": {
+     "value": "cold",
+     "source": "її_слова"
+    },
+    "wind_band": "unknown",
+    "precipitation": {
+     "value": "rain",
+     "source": "її_слова"
+    },
+    "movement": {
+     "value": "sit",
+     "source": "вивела"
+    },
+    "walk_min": "unknown",
+    "surface": "unknown",
+    "duration_hours": "unknown",
+    "season": {
+     "value": "winter",
+     "source": "дата"
+    },
+    "light": {
+     "value": "evening",
+     "source": "код",
+     "from": [
+      "stages.part_of_day"
+     ]
+    },
+    "salt": "unknown",
+    "dress_code": "unknown",
+    "weather_band_range": "2 to below 10 C",
+    "stages": [
+     {
+      "place": "unknown",
+      "outdoors": false,
+      "part_of_day": "evening",
+      "source": "її_слова",
+      "occasion": "date",
+      "stage": 0,
+      "formality_range": "smart",
+      "formality_branch": "social"
+     }
+    ],
+    "unknown": [
+     "role",
+     "month",
+     "wind_band",
+     "walk_min",
+     "surface",
+     "duration_hours",
+     "salt",
+     "dress_code"
+    ]
+   }
+  }
+ },
+ "відповідь": "Silk-feel satin blouse, relaxed fit with a soft V-neckline, long sleeves, hip length, deep emerald green (#046307), fluid satin crepe\nStraight-leg jeans, full length, black (#111111), her own, stretch denim\nTailored wool-blend coat, single-breasted, knee length, camel (#B88A5A), brushed wool blend\nAnkle boots, almond toe, block heel of medium height, ankle height, black (#161616), smooth leather with a water-resistant finish\nSmall structured shoulder bag, top handle with a strap, black (#141414), smooth leather\nFine drop earrings, small gold (#C9A24B), polished metal\nThin scarf, light wrap, ivory (#F2EAD8), soft wool-silk blend\n\nWhy this outfit works: The emerald blouse is dressy enough for a first date and sits beautifully with her black jeans, and it avoids red entirely. The wool-blend coat handles the cold evening, and the water-resistant boots are practical for the rain on the short taxi hops and the walk to the door. Everything is easy to sit in for a long Georgian dinner, so she can stay comfortable and relaxed. The gold earrings and ivory scarf add a warm glow near the face, which suits a candlelit restaurant."
+}

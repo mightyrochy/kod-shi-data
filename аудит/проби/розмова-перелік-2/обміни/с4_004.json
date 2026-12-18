@@ -1,0 +1,477 @@
+{
+ "час": "2026-12-18T11:55:43.872Z",
+ "с": 6.3,
+ "статус": 200,
+ "помилка": null,
+ "кадрів": 0,
+ "запит": {
+  "task": {
+   "role": "You are the stylist of the app talking with a woman about the day she is dressing for. In one answer you reply to her and record, as codes, what she said about that day. Record only what she said or what follows from her words.",
+   "…": "правила й схема відповіді — сталі, не записано"
+  },
+  "formality_ladder": "… сталі, не записано",
+  "tools": [
+   "open_screen",
+   "rack_action",
+   "save_scenario",
+   "list_scenarios",
+   "open_scenario",
+   "delete_scenario",
+   "new_scenario",
+   "switch_profile",
+   "confirm_case",
+   "judge_item",
+   "find_item",
+   "app_help",
+   "set_palette",
+   "looks",
+   "change_look"
+  ],
+  "screens": [
+   {
+    "id": "face",
+    "name": "Люстерко",
+    "current": false
+   },
+   {
+    "id": "pair-occasion",
+    "name": "Зібрати для нагоди",
+    "current": false
+   },
+   {
+    "id": "pair-summary",
+    "name": "Умови нагоди",
+    "current": true
+   },
+   {
+    "id": "pair-palette",
+    "name": "Барви образу",
+    "current": false
+   },
+   {
+    "id": "compose",
+    "name": "Два варіанти вручну",
+    "current": false
+   },
+   {
+    "id": "assess",
+    "name": "Оцінити моє вбрання",
+    "current": false
+   },
+   {
+    "id": "anchor",
+    "name": "Підібрати під мою річ",
+    "current": false
+   },
+   {
+    "id": "catalog",
+    "name": "Знайти річ у крамницях",
+    "current": false
+   },
+   {
+    "id": "buy",
+    "name": "Купити чи ні?",
+    "current": false
+   },
+   {
+    "id": "closet",
+    "name": "Мої речі",
+    "current": false
+   },
+   {
+    "id": "library",
+    "name": "Мої образи та приміряння",
+    "current": false
+   },
+   {
+    "id": "cases",
+    "name": "Мої нагоди",
+    "current": false
+   },
+   {
+    "id": "profile",
+    "name": "Профіль і фото",
+    "current": false
+   },
+   {
+    "id": "pair-measures",
+    "name": "Мої мірки",
+    "current": false
+   },
+   {
+    "id": "my-colors",
+    "name": "Мої барви",
+    "current": false
+   },
+   {
+    "id": "pair-drape",
+    "name": "Що мені до лиця",
+    "current": false
+   },
+   {
+    "id": "write",
+    "name": "Написати або надиктувати",
+    "current": true
+   },
+   {
+    "id": "access",
+    "name": "Доступ до стилістки",
+    "current": false
+   },
+   {
+    "id": "pair-test",
+    "name": "Сліпий перегляд і відгуки",
+    "current": false
+   },
+   {
+    "id": "features",
+    "name": "Можливості",
+    "current": false
+   },
+   {
+    "id": "pair-plans",
+    "name": "Майбутні можливості",
+    "current": false
+   },
+   {
+    "id": "pair-name",
+    "name": "Як до мене звертатися",
+    "current": false
+   },
+   {
+    "id": "pair-photos",
+    "name": "Фото профілю",
+    "current": false
+   },
+   {
+    "id": "pair-extended",
+    "name": "Розширені мірки",
+    "current": false
+   },
+   {
+    "id": "pair-settings",
+    "name": "Налаштування профілів",
+    "current": false
+   },
+   {
+    "id": "journal",
+    "name": "Журнал",
+    "current": false
+   },
+   {
+    "id": "themes",
+    "name": "Оформлення",
+    "current": false
+   }
+  ],
+  "rack_actions": [
+   {
+    "id": "2-1",
+    "name": "Змінити · Нагода"
+   },
+   {
+    "id": "2-2",
+    "name": "Прибрати умову · подія"
+   },
+   {
+    "id": "2-3",
+    "name": "Змінити · Місце"
+   },
+   {
+    "id": "2-4",
+    "name": "Прибрати умову · місце"
+   },
+   {
+    "id": "2-5",
+    "name": "Змінити · Коли й погода"
+   },
+   {
+    "id": "2-6",
+    "name": "Прибрати умову · частина_дня"
+   },
+   {
+    "id": "2-7",
+    "name": "Змінити · Коли й погода"
+   },
+   {
+    "id": "2-8",
+    "name": "Прибрати умову · смуга_погоди"
+   },
+   {
+    "id": "2-9",
+    "name": "Уточнити незаписані слова · Довго стоятиму"
+   },
+   {
+    "id": "2-10",
+    "name": "Прибрати умову · рух"
+   },
+   {
+    "id": "2-11",
+    "name": "Уточнити незаписані слова · суботу"
+   },
+   {
+    "id": "2-12",
+    "name": "Прибрати умову · день_тижня"
+   },
+   {
+    "id": "2-13",
+    "name": "Уточнити незаписані слова · весілля подруги"
+   },
+   {
+    "id": "2-14",
+    "name": "Прибрати умову · роль"
+   },
+   {
+    "id": "2-15",
+    "name": "Бажана увага · Тихо"
+   },
+   {
+    "id": "2-16",
+    "name": "Бажана увага · Звично"
+   },
+   {
+    "id": "2-17",
+    "name": "Бажана увага · Помітно"
+   },
+   {
+    "id": "2-18",
+    "name": "Змінити · Місце"
+   },
+   {
+    "id": "2-19",
+    "name": "Змінити · Ошатність"
+   },
+   {
+    "id": "2-20",
+    "name": "Змінити · Коли й погода"
+   },
+   {
+    "id": "2-21",
+    "name": "Змінити · Макіяж"
+   },
+   {
+    "id": "2-22",
+    "name": "Змінити · Прикраси"
+   },
+   {
+    "id": "2-23",
+    "name": "Змінити · Мета"
+   },
+   {
+    "id": "2-24",
+    "name": "Назвати й зберегти нагоду"
+   }
+  ],
+  "profiles": [
+   {
+    "id": "пф-b6wp4s",
+    "open": true
+   }
+  ],
+  "palette_options": [
+   {
+    "id": "приглушені",
+    "part": "gamut",
+    "chosen": false
+   },
+   {
+    "id": "середні",
+    "part": "gamut",
+    "chosen": false
+   },
+   {
+    "id": "насичені",
+    "part": "gamut",
+    "chosen": false
+   },
+   {
+    "id": "stylist",
+    "part": "gamut",
+    "chosen": true
+   }
+  ],
+  "situation_so_far": {
+   "facts": {
+    "occasion": {
+     "value": "wedding_guest",
+     "source": "her_words",
+     "quote": "весілля подруги"
+    },
+    "role": {
+     "value": "guest",
+     "source": "derived",
+     "quote": "весілля подруги"
+    },
+    "weekday": {
+     "value": "saturday",
+     "source": "her_words",
+     "quote": "суботу"
+    },
+    "weather_band": {
+     "value": "warm",
+     "source": "her_words",
+     "quote": "градусів двадцять три"
+    },
+    "formality": {
+     "value": "smart",
+     "source": "derived",
+     "quote": "весілля подруги",
+     "branch": "social"
+    },
+    "movement": {
+     "value": "stand",
+     "source": "her_words",
+     "quote": "Довго стоятиму"
+    }
+   },
+   "stages": [
+    {
+     "place": "wedding",
+     "outdoors": "unknown",
+     "part_of_day": "day",
+     "occasion": "wedding_guest",
+     "formality": "smart",
+     "formality_branch": "social",
+     "formality_derived": true,
+     "source": "her_words",
+     "quote": "суботу вдень весілля подруги"
+    }
+   ],
+   "story": [
+    {
+     "text": "She is going to a friend's wedding on Saturday during the day.",
+     "about": "stages",
+     "quote": "суботу вдень весілля подруги"
+    },
+    {
+     "text": "It will be warm, about 23 degrees.",
+     "about": "weather_band",
+     "quote": "буде тепло, градусів двадцять три"
+    },
+    {
+     "text": "She will be standing for a long time at the ceremony.",
+     "about": "movement",
+     "quote": "Довго стоятиму на церемонії"
+    }
+   ]
+  },
+  "still_unknown": [],
+  "conversation": [
+   {
+    "who": "her",
+    "text": "У суботу вдень весілля подруги, буде тепло, градусів двадцять три. Довго стоятиму на церемонії.",
+    "words": "1=У 2=суботу 3=вдень 4=весілля 5=подруги, 6=буде 7=тепло, 8=градусів 9=двадцять 10=три. 11=Довго 12=стоятиму 13=на 14=церемонії."
+   },
+   {
+    "who": "stylist",
+    "text": "Зрозуміла: суботнє весілля подруги вдень, близько двадцяти трьох градусів тепла, і на церемонії тобі довго стояти. Якщо хочеш, розкажи, чого ти хочеш від образу, наприклад що підкреслити чи приховати, а можеш і пропустити."
+   },
+   {
+    "who": "her",
+    "text": "Знайди мені в каталозі бежеві туфлі.",
+    "words": "15=Знайди 16=мені 17=в 18=каталозі 19=бежеві 20=туфлі."
+   }
+  ],
+  "her_profile": {
+   "palette": {
+    "value": {},
+    "source": "код",
+    "from": [
+     "profile.color",
+     "profile.palette"
+    ]
+   },
+   "body": {
+    "height_cm": 168,
+    "girths_cm": {
+     "shoulders": 38,
+     "bust": 92,
+     "waist": 72,
+     "hips": 98
+    }
+   },
+   "colouring": {
+    "eyes": {
+     "source": "self_report",
+     "confidence": 1,
+     "available": false,
+     "status": "self_report",
+     "family": "brown",
+     "families": [
+      "orange"
+     ],
+     "yellow_blue": "yellow",
+     "depth": {
+      "value": "mid_lightness",
+      "source": "self_report",
+      "status": "self_report",
+      "confidence": 1
+     }
+    },
+    "hair": {
+     "source": "model_code",
+     "confidence": {
+      "value": 1,
+      "contrast": 1,
+      "chroma": 1,
+      "hue": 1,
+      "undertone": 1
+     },
+     "available": true,
+     "status": "estimate",
+     "families": [
+      "yellow"
+     ],
+     "lightness": 42,
+     "chroma": 24,
+     "depth": {
+      "value": "mid_deep",
+      "source": "self_report",
+      "status": "self_report",
+      "confidence": 1
+     }
+    },
+    "skin": {
+     "source": "model_code",
+     "confidence": {
+      "value": 1,
+      "contrast": 1,
+      "chroma": 1,
+      "hue": 1,
+      "undertone": 1
+     },
+     "available": true,
+     "status": "estimate",
+     "families": [
+      "orange"
+     ],
+     "lightness": 62,
+     "chroma": 25,
+     "depth": {
+      "value": "mid_light",
+      "source": "self_report",
+      "status": "self_report",
+      "confidence": 1
+     }
+    },
+    "undertone": {
+     "class": "warm",
+     "source": "self_report",
+     "confidence": 1,
+     "available": true,
+     "status": "self_report"
+    },
+    "clarity": {
+     "value": "soft",
+     "source": "self_report",
+     "status": "self_report",
+     "confidence": 1
+    },
+    "metal": [
+     "gold"
+    ]
+   }
+  }
+ },
+ "відповідь": "{\"reply\":\"Це пошук у каталозі крамниць: покажу бежеві туфлі, які підходять під твій запит.\",\"need\":\"none\",\"facts\":{\"occasion\":null,\"role\":null,\"month\":null,\"weekday\":null,\"weather_band\":null,\"precipitation\":null,\"formality\":null,\"dress_code\":null,\"movement\":null,\"surface\":null,\"duration_h\":null,\"walk_min\":null,\"goal\":null,\"goal_extra\":null,\"goal_zones\":null,\"palette\":null,\"intent\":null},\"app_action\":{\"intent\":\"requested\",\"words\":[15,16,17,18,19,20],\"tool\":{\"name\":\"find_item\",\"args\":{\"item_type\":\"shoes\",\"colour\":\"light_grayish_yellowish_brown\"}}}}"
+}

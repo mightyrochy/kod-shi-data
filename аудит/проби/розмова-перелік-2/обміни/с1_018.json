@@ -1,0 +1,291 @@
+{
+ "час": "2026-12-18T11:50:54.023Z",
+ "с": 1.9,
+ "статус": 200,
+ "помилка": null,
+ "кадрів": 0,
+ "запит": {
+  "task": {
+   "role": "Describe one new item to replace the indicated piece in the outfit you styled.",
+   "…": "правила й схема відповіді — сталі, не записано"
+  },
+  "case": {
+   "her_day_in_words": "Tomorrow evening she is going on a date at a restaurant. Rain is forecast. It will be about +8 degrees. She will go by taxi. She will wear her own black jeans. She wants a nice blouse to go with the jeans. She does not want the blouse to be red. The restaurant is Georgian and in the city centre. It is her first time at this restaurant.",
+   "goal": "not_said",
+   "goal_priorities": "not_said",
+   "goal_zones": "not_said",
+   "intent": [],
+   "wishes": "not_said",
+   "refusals": {
+    "value": {
+     "колір": [
+      "red"
+     ]
+    },
+    "source": "її_слова"
+   },
+   "jewelry": "not_said",
+   "makeup": "not_said",
+   "palette_scheme": "not_said",
+   "named_items": [
+    {
+     "record": {
+      "nickname": [
+       "jeans"
+      ]
+     },
+     "name": "своїх чорних джинсах",
+     "shop": "unknown",
+     "color": "black",
+     "owned": true,
+     "source": "її_слова"
+    },
+    {
+     "record": {
+      "kind": [
+       "blouse"
+      ]
+     },
+     "name": "гарну блузу",
+     "shop": "unknown",
+     "color": "unknown",
+     "owned": false,
+     "source": "її_слова"
+    }
+   ],
+   "day": {
+    "occasion": {
+     "value": "date",
+     "source": "її_слова"
+    },
+    "role": "unknown",
+    "month": "unknown",
+    "weekday": "unknown",
+    "weather_band": {
+     "value": "cold",
+     "source": "її_слова"
+    },
+    "wind_band": "unknown",
+    "precipitation": {
+     "value": "rain",
+     "source": "її_слова"
+    },
+    "movement": {
+     "value": "sit",
+     "source": "вивела"
+    },
+    "walk_min": "unknown",
+    "surface": "unknown",
+    "duration_hours": "unknown",
+    "season": {
+     "value": "winter",
+     "source": "дата"
+    },
+    "light": {
+     "value": "evening",
+     "source": "код",
+     "from": [
+      "stages.part_of_day"
+     ]
+    },
+    "salt": "unknown",
+    "dress_code": "unknown",
+    "weather_band_range": "2 to below 10 C",
+    "stages": [
+     {
+      "place": "unknown",
+      "outdoors": false,
+      "part_of_day": "evening",
+      "source": "її_слова",
+      "occasion": "date",
+      "stage": 0,
+      "formality_range": "smart",
+      "formality_branch": "social"
+     }
+    ],
+    "unknown": [
+     "role",
+     "month",
+     "weekday",
+     "wind_band",
+     "walk_min",
+     "surface",
+     "duration_hours",
+     "salt",
+     "dress_code"
+    ]
+   }
+  },
+  "knowledge_legend": {
+   "not_said": "She did not speak of this. Nothing is missing: you decide it from her day in her words, the occasion, the weather and the stages."
+  },
+  "person": null,
+  "outfit": [
+   {
+    "н": "о1",
+    "назва": "Блузка",
+    "деталі": "приталена, довгі рукави, м'яко драпірований V-подібний виріз, довжина до стегон, шовк-атлас",
+    "слот": "верх",
+    "hex": "#046307",
+    "назва_жінці": "Атласна блузка"
+   },
+   {
+    "н": "о2",
+    "назва": "Джинси",
+    "деталі": "прямого крою, повна довжина до щиколотки, темний денім",
+    "слот": "низ",
+    "hex": "#1A1A1A",
+    "назва_жінці": "Темні джинси"
+   },
+   {
+    "н": "о3",
+    "назва": "Пальто",
+    "деталі": "приталене, однобортне, довжина до коліна, брашована вовна з водовідштовхувальним просоченням",
+    "слот": "верхній_шар",
+    "hex": "#B98B5E",
+    "назва_жінці": "Приталене пальто"
+   },
+   {
+    "н": "о4",
+    "назва": "Черевики",
+    "деталі": "до щиколотки, мигдалеподібний носок, низький блочний каблук, гладка шкіра, груба гумова підошва",
+    "слот": "взуття",
+    "hex": "#111111",
+    "назва_жінці": "Черевики на блоці"
+   },
+   {
+    "н": "о5",
+    "назва": "Шкіряна сумка на плече",
+    "деталі": "структурована, компактна, з верхнім клапаном, гладка шкіра",
+    "слот": "сумка",
+    "hex": "#2B1418",
+    "назва_жінці": "Сумка з клапаном"
+   },
+   {
+    "н": "о6",
+    "назва": "Парасолька",
+    "деталі": "компактна, складана, водонепроникний нейлон",
+    "слот": "аксесуар",
+    "hex": "#000000",
+    "назва_жінці": "Складана парасолька"
+   },
+   {
+    "н": "о7",
+    "назва": "Сережки-краплі",
+    "деталі": "маленькі та тонкі, полірований метал",
+    "слот": "сережки",
+    "hex": "#C9A24B",
+    "назва_жінці": "Сережки-краплі"
+   },
+   {
+    "н": "о8",
+    "назва": "Шарф",
+    "деталі": "м'який, легкий і широкий, тонка мериносова вовна",
+    "слот": "шарф",
+    "hex": "#F2EBDD",
+    "назва_жінці": "Мериносовий шарф"
+   }
+  ],
+  "replacement": {
+   "old": "о4",
+   "kind": "shoes",
+   "wish": "У цьому образі заміни взуття на щось без підбора."
+  },
+  "answer_schema": {
+   "type": "object",
+   "properties": {
+    "is_outfit": {
+     "type": "string",
+     "enum": [
+      "yes",
+      "no"
+     ]
+    },
+    "items": {
+     "type": "array",
+     "minItems": 0,
+     "items": {
+      "type": "object",
+      "properties": {
+       "name": {
+        "type": "string",
+        "minLength": 1
+       },
+       "details": {
+        "type": [
+         "string",
+         "null"
+        ]
+       },
+       "slot": {
+        "type": "string",
+        "enum": [
+         "top",
+         "bottom",
+         "dress",
+         "set",
+         "outerwear",
+         "shoes",
+         "bag",
+         "scarf",
+         "headwear",
+         "belt",
+         "tights",
+         "socks",
+         "jewelry",
+         "earrings",
+         "collar_necklace",
+         "necklace",
+         "brooch",
+         "bracelet",
+         "ring",
+         "glasses",
+         "gloves",
+         "watch",
+         "swimwear",
+         "underwear",
+         "accessory"
+        ]
+       },
+       "color_hex": {
+        "type": [
+         "string",
+         "null"
+        ]
+       },
+       "own": {
+        "type": [
+         "string",
+         "null"
+        ]
+       },
+       "worn": {
+        "type": [
+         "boolean",
+         "string"
+        ],
+        "enum": [
+         true,
+         false,
+         "true",
+         "false"
+        ]
+       }
+      },
+      "required": [
+       "name",
+       "slot"
+      ],
+      "additionalProperties": false
+     }
+    }
+   },
+   "required": [
+    "is_outfit",
+    "items"
+   ],
+   "additionalProperties": false
+  }
+ },
+ "відповідь": "{\"is_outfit\":\"yes\",\"items\":[{\"name\":\"Лофери з гладкої шкіри на пласкій підошві\",\"details\":\"закриті, мигдалеподібний носок, без підбора, гладка чорна шкіра, груба рифлена гумова підошва для вологої погоди\",\"slot\":\"shoes\",\"color_hex\":\"#111111\",\"own\":\"no\",\"worn\":true}]}"
+}
