@@ -5,9 +5,14 @@
 """
 from dataclasses import dataclass
 
+from .мета_дня import мета_дня
+
 # Словник внутрішньої мови. Немає наміру за замовчуванням.
 НАМІРИ = ("conventional", "fashion_forward", "editorial", "statement", "comfort_first", "context_optimal")
 _ПОМІТНІ = frozenset(("fashion_forward", "editorial", "statement"))
+# Вісь «увага» (K-PER-00): помітні наміри проти стриманих (`conventional` — основа, `comfort_first` і `context_optimal`
+# додають до неї своє: стелю каблука, вужчий допуск смуги). Суперечать лише ці дві групи; в одній групі наміри діють разом.
+_СТРИМАНІ = frozenset(НАМІРИ) - _ПОМІТНІ
 
 
 _КОДИ = {к: к for к in НАМІРИ}
@@ -24,6 +29,7 @@ def код(значення):
 class Задум:
     намір: str | None
     увага: str | None
+    наміри: tuple = ()
 
     @property
     def тихо(self):
@@ -38,14 +44,38 @@ class Задум:
         return {"attention": self.увага} if self.увага else {}
 
 
+def чинні(історія):
+    """Наміри по ходах («новий доповнює, про те саме новіше сильніше») → чинні: відомі коди в порядку слів; новий намір
+    іншої групи осі «увага» знімає наміри першої, наміри однієї групи лишаються разом. Невідомий код не чинний."""
+    результат = []
+    for факт in _кортеж(історія):
+        к = код(getattr(факт, "значення", None))
+        if к is None:
+            continue
+        результат = [х for х in результат if (х in _ПОМІТНІ) == (к in _ПОМІТНІ) and х != к]
+        результат.append(к)
+    return tuple(результат)
+
+
+def _кортеж(історія):
+    return історія if isinstance(історія, tuple) else ()
+
+
+def _головний(наміри):
+    """Намір, яким судять знання з одним `intent`: останній, що додає своє до `conventional`; інакше він сам."""
+    for к in reversed(наміри):
+        if к != "conventional":
+            return к
+    return наміри[-1] if наміри else None
+
+
 def прочитати(ситуація):
     сказала = getattr(ситуація, "сказала", None) or {}
-    мета = getattr(сказала.get("мета"), "значення", None)
-    історія = сказала.get("намір")
-    останнє = історія[-1] if isinstance(історія, tuple) and історія else None
-    намір = код(getattr(останнє, "значення", None))
+    мета = мета_дня(ситуація).мета
+    наміри = чинні(сказала.get("намір"))
+    намір = _головний(наміри)
     if мета == "conceal":
-        return Задум(намір, "quiet")
-    if мета == "express" or намір in _ПОМІТНІ:
-        return Задум(намір, "noticeable")
-    return Задум(намір, None)
+        return Задум(намір, "quiet", наміри)
+    if мета == "express" or any(к in _ПОМІТНІ for к in наміри):
+        return Задум(намір, "noticeable", наміри)
+    return Задум(намір, None, наміри)

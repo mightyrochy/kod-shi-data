@@ -638,7 +638,7 @@
     if(режимЕкрана()==='оцінка')return $('е-оцінка');
     if(режимЕкрана()==='профіль'&&$('журнал').open)return $('журнал');
     if(режимЕкрана()==='сценарій'){
-      const page=document.documentElement.dataset.pairPage;
+      const page=екранЖінки();
       if(page==='understood')return $('pair-scene');
       if(page==='occasion')return $('mirror-occasions');
     }

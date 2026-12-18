@@ -3,7 +3,11 @@
 // The object in the centre stays in place while the conversation opens below it.
 window.createMirrorPair = function(R) {
   const {node,button:b,escape:e,ik,money,tone}=R, M=window.MirrorMaterial;
-  let page='mirror', modeSeen='', testing=false, caseIdentity='', pendingPage=null;
+  /* Сторінка сценарію живе в стані екрана (`Екран.стан.сторінка`); тут лише слід: який режим рендер бачив і чи сторінку
+     щойно задано переходом (тоді вхід у режим її не скидає на типову). */
+  let modeSeen='', testing=false, caseIdentity='', forced=false;
+  const page=()=>Екран.стан.сторінка;
+  const setPage=name=>Екран.змінити({сторінка:name});
   const stages=new Set(['mirror','occasion','understood']);
   const host=node('pair-scene'), choices=node('mirror-occasions');
   const byText=id=>node(id)?.textContent.trim()||'';
@@ -99,15 +103,15 @@ window.createMirrorPair = function(R) {
       '<div class="pair-links">'+action('pair-palette','Барви образу')+action('pair-save-case','Зберегти нагоду')+'</div>'+
       '<div class="pair-actions">'+action('pair-build','Так, збирай','',true)+action('compose','Зібрати вручну')+'</div>';
   }
+  /* Сторінку сценарію задає перехід: стан міняється до малювання, а не після. */
+  function enter(name){forced=true;modeSeen='сценарій';setPage(name);}
   function stage(name){
-    if(!stages.has(name)||!R.available())return;
-    pendingPage=name;R.route('сценарій',false);if(режимЕкрана()!=='сценарій'){pendingPage=null;return;}page=name;pendingPage=null;R.closeDrawer();
-    render('сценарій','');наПочатокЕкранаП();
+    if(!stages.has(name))return;
+    R.go({mode:'сценарій',page:name,top:true});
   }
   function openEdit(key){
     if(!fields.some(([k])=>k===key))return;
-    const native=document.querySelector('[data-редактор="ред-'+key+'"]');
-    if(native)native.click();
+    перемкнутиРедактор('ред-'+key);
   }
   function nativePalette(){
     const host=node('mirror-my-colors');if(!host)return;
@@ -192,14 +196,26 @@ window.createMirrorPair = function(R) {
       e(frame==='error'?'Не вдалося відкрити зображення.':fitMessage||ШАБЛОНИ_ЗБОЮ_П.tryon_not_ready)+'</p>'+retry+
       (track?action('pair-without-fitting','Переглянути речі',String(index)):'')+'</div>';
   }
-  function pieceImage(p,j,cls=''){
-    return '<img class="'+cls+'" data-pair-piece-photo="'+j+'" alt="'+e(p.назва||'Річ')+'">';
+  /* `named` — плитка, де назву каже лише картинка; у діалозі речі назва вже стоїть заголовком, тож картинка лишається
+     без власного напису (alt порожній, а коли знімок не відкрився — «Фото недоступне»), а назва в рядку одна. */
+  function pieceImage(p,j,cls='',named=true){
+    return '<img class="'+cls+'" data-pair-piece-photo="'+j+'" alt="'+(named?e(p.назва||'Річ'):'')+'">';
   }
-  function bindPiecePhotos(root,pieces,card){
+  function bindPiecePhotos(root,pieces,card,named=true){
     root.querySelectorAll('[data-pair-piece-photo]').forEach(img=>{
       const p=pieces[Number(img.dataset.pairPiecePhoto)];if(!p)return;
-      підставитиКадр(img,p,()=>{const text=document.createElement('span');text.textContent=p.назва||'Фото недоступне';img.replaceWith(text);});
+      підставитиКадрПлитки(img,p);
     });
+  }
+  /* Назва речі в рядку діалогу вже є в його заголовку: з розмітки картки лишаються ціна, крамниця й пояснення; посилання
+     з назвою стає посиланням «До крамниці». */
+  function withoutName(html){
+    if(!html)return html;
+    const box=document.createElement('template');box.innerHTML=html;
+    const first=box.content.firstElementChild;
+    if(first?.matches('.назва'))first.remove();
+    else if(first?.matches('a'))first.textContent='До крамниці';
+    return box.innerHTML;
   }
   function nativeVariants(){
     const target=node('mirror-look-sides');
@@ -246,9 +262,9 @@ window.createMirrorPair = function(R) {
     function itemPreview(p){return image(кадрРечі(p),p.назва||'Річ','pair-swap-photo')+'<strong>'+e(p.назва||'Річ')+'</strong>'+(typeof p.ціна==='number'?'<small>'+e(money(p.ціна))+'</small>':'');}
     const itemRows=pieces.map((p,j)=>{
       const shop=/^https?:\/\//i.test(p.урл||'')?'<a class="studio-link" href="'+e(p.урл)+'" target="_blank" rel="noopener noreferrer">До крамниці</a>':'';
-      const replace=node('замін-'+i+'-'+j);
+      const replace=!testing&&замінюванаРічП(p);
       const native=node('к-'+i)?.querySelectorAll('.список>.річ .н')[j]?.innerHTML;
-      return pieceImage(p,j,'pair-swap-photo')+(native||((typeof p.ціна==='number'?'<small>'+e(money(p.ціна))+'</small>':'')+shop))+(!testing?'<div class="pair-inline">'+(replace?action('pair-native-replace','Не ця · замінити',i+'|'+j):'')+action('pair-own-piece','Маю свою',i+'|'+j)+'</div>':'');
+      return pieceImage(p,j,'pair-swap-photo',false)+(withoutName(native)||((typeof p.ціна==='number'?'<small>'+e(money(p.ціна))+'</small>':'')+shop))+(!testing?'<div class="pair-inline">'+(replace?action('pair-native-replace','Не ця · замінити',i+'|'+j):'')+action('pair-own-piece','Маю свою',i+'|'+j)+'</div>':'');
     });
     const oldArt=reveal?.host;
     const carryArt=oldArt?.isConnected&&(target._card===c||node('mirror-making')?.contains(oldArt));
@@ -270,20 +286,22 @@ window.createMirrorPair = function(R) {
     R.route('бібліотека');testingShelf=true;R.refresh();
   }
   function render(mode,extra){
-    if(modeSeen!==mode){if(mode==='сценарій')page=pendingPage||(R.hasCase()?'understood':'mirror');modeSeen=mode;}
+    if(modeSeen!==mode){if(mode==='сценарій'&&!forced)setPage(R.hasCase()?'understood':'mirror');modeSeen=mode;}
     const identity=(typeof АКТИВНИЙ==='string'?АКТИВНИЙ:'')+'/'+(СЦ?.ід||'');
-    if(identity!==caseIdentity){caseIdentity=identity;if(!pendingPage&&mode==='сценарій')page=R.hasCase()?'understood':'mirror';}
+    if(identity!==caseIdentity){caseIdentity=identity;if(!forced&&mode==='сценарій')setPage(R.hasCase()?'understood':'mirror');}
     const status=зрізЗбиранняП().статус||{};
-    if(mode==='сценарій'&&!pendingPage&&['збій','збій_каталогу'].includes(status.код)){
-      const sig=status.код+'/'+status.подій;if(failureEvent!==sig){failureEvent=sig;page='understood';}
+    if(mode==='сценарій'&&!forced&&['збій','збій_каталогу'].includes(status.код)){
+      const sig=status.код+'/'+status.подій;if(failureEvent!==sig){failureEvent=sig;setPage('understood');}
     }
+    forced=false;
     if(mode==='образи'&&openingBlind){testing=true;openingBlind=false;}
     if(mode!=='образи'){testing=false;reverseKey='';if(mode!=='очікування')openingBlind=false;}
     if(mode!=='бібліотека')testingShelf=false;
     const inCase=mode==='сценарій'&&!extra;
-    document.documentElement.dataset.pairPage=extra||(inCase?page:mode);
-    choices.hidden=!inCase||page!=='occasion';host.hidden=!inCase;
-    node('pair-chat-welcome').hidden=!inCase||page!=='mirror'||ЧАТ_П.length>0;
+    const here=page();
+    document.documentElement.dataset.pairPage=екранЖінки();
+    choices.hidden=!inCase||here!=='occasion';host.hidden=!inCase;
+    node('pair-chat-welcome').hidden=!inCase||here!=='mirror'||ЧАТ_П.length>0;
     const finish=node('pair-profile-finish');
     const profile=!extra&&(mode==='профіль'||mode==='старт')?зрізПрофіляП():null;
     finish.hidden=!profile||profile.профілі.створено;
@@ -294,11 +312,11 @@ window.createMirrorPair = function(R) {
       if(hint.textContent!==message)текстЖінціП(hint,message);
     }
     if(inCase){
-      const title=page==='understood'?'Моя нагода':page==='occasion'?'Куди збираємось?':'';
+      const title=here==='understood'?'Моя нагода':here==='occasion'?'Куди збираємось?':'';
       node('mirror-heading').hidden=!title;
       if(title)R.heading(title,action('pair-home','До люстерка'));
-      place(host,page==='mirror'?home():page==='understood'?understood():'');
-      if(page==='occasion')place(node('pair-case-next'),action('pair-summary','До умов нагоди','',true)+action('write','Сказати своїми словами'));
+      place(host,here==='mirror'?home():here==='understood'?understood():'');
+      if(here==='occasion')place(node('pair-case-next'),action('pair-summary','До умов нагоди','',true)+action('write','Сказати своїми словами'));
     }else {
       node('mirror-heading').hidden=false;
       if(mode==='бібліотека'&&testingShelf&&!extra){
@@ -339,7 +357,7 @@ window.createMirrorPair = function(R) {
     ['pair-settings','Налаштування профілів'],['journal','Журнал'],['themes','Оформлення']];
   function screens(){
     const picking=['wardrobe','catalog'].includes(R.currentExtra()) && window.Rack?.purpose();
-    const current=picking ? (picking==='anchor' && R.currentExtra()==='wardrobe' ? 'anchor' : '') : document.documentElement.dataset.pairPage;
+    const current=picking ? (picking==='anchor' && R.currentExtra()==='wardrobe' ? 'anchor' : '') : екранЖінки();
     const blind=(testingShelf&&current==='бібліотека')||(testing&&current==='образи');
     const sheet=Екран.стан.аркуш?.вузол?.id;
     const dialog=node('mirror-sheet').open && node('mirror-sheet-title').textContent;
@@ -375,8 +393,12 @@ window.createMirrorPair = function(R) {
   }
   function photo(){const field=node('ф-зріст')?.querySelector('input[type=file]');if(field)field.click();else{R.route('профіль',false);відкритиАркушПрофілю('ф-блок');}}
   function afterOccasion(key){if(!key)R.openDrawer(true);}
-  const handlers={'pair-profile-done':async()=>{if(await завершитиОнбординг())stage('mirror');else відкритиБракПрофілюП();},...profileActions,'pair-home':()=>stage('mirror'),'pair-occasion':()=>stage('occasion'),'pair-summary':()=>stage('understood'),'pair-photo':photo,'pair-edit':openEdit,'pair-save-case':()=>node('сц-зберегти').click(),
-    'pair-build':()=>{if(режимЕкрана()!=='сценарій')stage('understood');Екран.відЖінки('розуміння-так');node('зб-зібрати').click();},'pair-palette':()=>R.route('палітра'),'pair-core-remove':k=>{return правкаЯдромП(k,null).then(()=>R.refresh());},
+  const handlers={'pair-profile-done':async()=>{
+      const from=екранЖінки();
+      if(!await завершитиОнбординг()){відкритиБракПрофілюП();return;}
+      if(екранЖінки()===from)stage('mirror');
+    },...profileActions,'pair-home':()=>stage('mirror'),'pair-occasion':()=>stage('occasion'),'pair-summary':()=>stage('understood'),'pair-photo':photo,'pair-edit':openEdit,'pair-save-case':()=>Екран.відЖінки('збереження-відкрити'),
+    'pair-build':()=>{if(режимЕкрана()!=='сценарій')stage('understood');Екран.відЖінки('розуміння-так');if(!R.guard('зб-зібрати'))Екран.відЖінки('зібрати');},'pair-palette':()=>R.route('палітра'),'pair-core-remove':k=>{return правкаЯдромП(k,null).then(()=>R.refresh());},
     'pair-correct-words':слова=>Екран.відЖінки('розуміння-поправити',слова),
     'pair-result':showProduct,'pair-retry-hand':()=>Екран.відЖінки('зібрати-ще'),
     'pair-reverse':pos=>{if(!П?.картки?.[Number(pos)])return;const key=cardKey(П,Number(pos));reverseKey=reverseKey===key?'':key;nativeVariants();},
@@ -384,8 +406,12 @@ window.createMirrorPair = function(R) {
     'pair-reload-image':value=>{const c=П?.картки?.[Number(value)];if(c){decodedImages.delete(c);R.refresh();}},
     'pair-without-fitting':value=>{const c=П?.картки?.[Number(value)];if(c){withoutFitting.add(c);R.refresh();node('mirror-look-sides')?.querySelector('.pair-outfit-grid')?.scrollIntoView?.({block:'nearest'});}},
     'pair-fit':value=>{const i=Number(value),card=П?.картки?.[i];if(card){withoutFitting.delete(card);void приміряти(i);}},
-    'pair-piece':value=>{const [i,j]=value.split('|').map(Number),host=node('mirror-look-sides'),p=host._pieces?.[j],html=host._itemDetails?.[j];if(П?.картки?.[i]!==host._card||!p||!html)return;R.dialog(p.назва||'Річ','<div class="pair-piece-detail">'+html+'</div>');bindPiecePhotos(node('mirror-sheet-content'),host._pieces,host._card);},
-    'pair-native-replace':value=>{R.close();const [i,j]=value.split('|');node('замін-'+i+'-'+j)?.click();},
+    'pair-piece':value=>{const [i,j]=value.split('|').map(Number),host=node('mirror-look-sides'),p=host._pieces?.[j],html=host._itemDetails?.[j];if(П?.картки?.[i]!==host._card||!p||!html)return;R.dialog(p.назва||'Річ','<div class="pair-piece-detail">'+html+'</div>');bindPiecePhotos(node('mirror-sheet-content'),host._pieces,host._card,false);},
+    'pair-native-replace':value=>{
+      R.close();const [i,j]=value.split('|').map(Number),host=node('mirror-look-sides'),p=host._pieces?.[j];
+      if(!p||П?.картки?.[i]!==host._card)return;
+      замінитиРічП(i,p.id).catch(err=>збійЖінціП(null,'card_controls_failed',err));
+    },
     'pair-own-piece':value=>{R.close();window.Rack?.substituteNative(value);},'pair-test':blind,'pair-goal':key=>{Екран.відЖінки('мета-обрати',key);R.refresh();},
     journal:()=>{R.route('профіль',false);node('журнал').open=true;node('журнал').scrollIntoView?.();},features:()=>tools(false),'pair-plans':()=>tools(true),'pair-future':future};
   // Команди мають посилання на конкретні вузли й перевіряють результат на тому самому екрані.
@@ -467,7 +493,7 @@ window.createMirrorPair = function(R) {
       });
       if(photos.length&&!ОЦ.іде)control(node('оц-оцінити'),'Оцінити фото з форми',()=>{
         if(ОЦ.іде||question!==ОЦ.питання||photos.length!==ОЦ.фото.length||photos.some((p,i)=>p!==ОЦ.фото[i]))return false;
-        node('оц-оцінити').click();
+        if(!R.guard('оц-оцінити'))Екран.відЖінки('оцінка-оцінити');
         return ОЦ.іде;
       },'запущено');
       return;
@@ -556,5 +582,5 @@ window.createMirrorPair = function(R) {
   }
   const dailyShelf=()=>{testingShelf=false;R.route('бібліотека');};
   document.addEventListener('click',event=>{if(event.target.closest('.біб-образ'))openingBlind=testingShelf;},true);
-  return {render,screens,controls,advance,dailyShelf,blindShelf:()=>testingShelf,afterOccasion,stage,handlers,person,relation,bodyPhoto,occasionLabel,swatches,tools};
+  return {render,screens,controls,advance,dailyShelf,blindShelf:()=>testingShelf,afterOccasion,stage,enter,handlers,person,relation,bodyPhoto,occasionLabel,swatches,tools};
 };

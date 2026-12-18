@@ -3814,12 +3814,12 @@ if _спільні:
     "type_unknown": "the type of this outer layer is unknown, so whether it is warm enough for the day's weather band "
                     "is unknown (values: weather_band — the day's weather band code)",
 })
-# Погода з дати (#6372): погоди вона не назвала, образ зібрано на всю пору; брак у каталозі — знахідка коду, не суду.
+# Брак виду дня в каталозі (#6372) і одна погода дня (#6433): знахідки коду про каталог і про погоду, не суду.
 ЗАЯВИ.update({
-    "day_kind_unavailable": "the catalogue has no item of a kind the day requires that works in some of the weather "
-                            "bands the date allows (values: case — which kind and whether only the strictest bands "
-                            "are unmet)",
-    "weather_from_date": "she did not name the weather, so the outfit is built for the season's possible weather",
+    "day_kind_unavailable": "the catalogue has no item of a kind the day requires (values: case — which kind and "
+                            "whether the shell is unproven warm enough)",
+    "weather_from_date": "she did not name the weather, so the outfit is built for the weather usual for this month "
+                         "(values: band — the weather band code the day was built for)",
 })
 # Правила дня в суді (`знання.ПРАВИЛА_ДНЯ`, осі `ядро/під_день`): причина, чому річ не тримає погоду дня за записом,
 # — тим самим кодом, яким добір її знімає; «невідомо» — утримана заява, яку закриває слово про річ чи день.
@@ -3876,6 +3876,11 @@ if _спільні:
     # Один код K-FIT-03 для вирізу в осі дня й у величині силуету складу.
     "neckline_edge_at_widest_point_of_goal_zone": "the horizontal edge of the square neckline falls at the fullest "
                                               "line of the bust, where she wants to draw less attention",
+    # K-KOH-10 — м'яка вісь добору: суд складу цього речення поки не пише (`правила_речі.М_ЯКІ`).
+    "more_exposed_zones_than_the_day_allows": "the item leaves more body zones bare than her day calls for: legs, "
+                                              "décolleté and shoulders or back each count as one zone, and a day or "
+                                              "business setting admits one, an evening two (values: zones — the bare "
+                                              "zone codes; allowed — how many zones the day admits)",
     "dressiness_unknown": "the item record does not give a dressiness level to compare with the occasion",
     "below_event_level": "the item is less dressy than the occasion calls for",
     "above_event_level": "the item is dressier than the occasion calls for",

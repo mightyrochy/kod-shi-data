@@ -10585,11 +10585,11 @@
          },
          {
           "const": "day_kind_unavailable",
-          "description": "the catalogue has no item of a kind the day requires that works in some of the weather bands the date allows (values: case — which kind and whether only the strictest bands are unmet)"
+          "description": "the catalogue has no item of a kind the day requires (values: case — which kind and whether the shell is unproven warm enough)"
          },
          {
           "const": "weather_from_date",
-          "description": "she did not name the weather, so the outfit is built for the season's possible weather"
+          "description": "she did not name the weather, so the outfit is built for the weather usual for this month (values: band — the weather band code the day was built for)"
          },
          {
           "const": "not_protected_from_wet",
@@ -10702,6 +10702,10 @@
          {
           "const": "neckline_edge_at_widest_point_of_goal_zone",
           "description": "the horizontal edge of the square neckline falls at the fullest line of the bust, where she wants to draw less attention"
+         },
+         {
+          "const": "more_exposed_zones_than_the_day_allows",
+          "description": "the item leaves more body zones bare than her day calls for: legs, décolleté and shoulders or back each count as one zone, and a day or business setting admits one, an evening two (values: zones — the bare zone codes; allowed — how many zones the day admits)"
          },
          {
           "const": "dressiness_unknown",

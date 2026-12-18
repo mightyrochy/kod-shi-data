@@ -11,6 +11,7 @@ from внутрішня_мова import КОДИ_БРАКУ_СХЕМИ
 from межа_текстів import ВІДОМЕ, ПРОХАННЯ, ІдУТілі, Межа, пояснити_повтор
 from сценарій import МЕЖІ_СМУГ, МЕЖІ_СМУГ_ДЛЯ_МОДЕЛІ
 from .придатність import тепло_стилістці as _тепло, щабель_стилістці as _щабель
+from .мета_дня import ДЖЕРЕЛО_ДРОТОМ
 from . import види_доповнень, відомі_пари, додатки, задуми, знання, придатність, розбір, силует
 from . import назва_з_запису
 from .драбина import ДРАБИНА, один_щабель, щабель_смуги
@@ -18,6 +19,8 @@ from .поняття import Запит, Збій, НЕВІДОМО, НЕ_КАЗ�
 from .картка import ПОЛЯ_ДНЯ, значення_для_картки, слова_дня
 from .вимоги import Звірка, бажання as _бажання_дня
 from .пул import ДОБІР, СЛОТИ, черга_слота
+from .правила_речі.реєстри import реєстри_запису
+from .річ import носії as носії_речі
 
 НАРЯД = None
 with Path(__file__).with_name("дані").joinpath("запити.json").open(encoding="utf-8") as _файл:
@@ -46,7 +49,7 @@ _ПОЛЯ_РЕЧІ = {
 # (довжина виробу в см і решта мірок поля рядка `мірки_крамниці` доходять, як і доти; паспорт Посадка, п.17), а їхнє
 # джерело — крамницю — раз називають ключі пулу (`_ключі_пулу`; Посадка, п.4). Колонок кодів, їхніх джерел
 # (`sources`) і стислого рядка нема: жоден факт про річ не йде стилістці двічі.
-_КОЛОНКИ = ("n", "price", "kind", "description", "warmth", "dressiness", "scheme_colour", "garment_length",
+_КОЛОНКИ = ("n", "price", "kind", "description", "warmth", "dressiness", "register", "scheme_colour", "garment_length",
             "shop_measurements", "shop_composition", "shop_weather", "reason")
 # Колонки, які рядок пулу несе завжди: номер, ціна, місце й опис — без них речі не назвати, не скласти й не обрати;
 # решта колонок стоїть у запиті, лише коли хоч один надісланий рядок має в ній факт.
@@ -99,6 +102,9 @@ def _ключі_пулу(колонки):
                    "an item without this scale (shoes, hats) shows its insulation instead: none, light or warm"),
         ("dressiness", "the item's dressiness: " + " < ".join(ШКАЛИ["ошатність"])
                        + "; a–b is a range, a or b is uncertain"),
+        ("register", "the style registers the model read from the photo and the item evidence, each as code:confidence "
+                     "(h high, m medium, l low); a signal about the item's style, not a rule or a match to the "
+                     "occasion"),
         ("garment_length", "the shop's garment length; reference is where it is measured from"),
         ("shop_measurements", "other garment measurements given by the shop; described lists garment and sleeve "
                               "lengths from the shop's text as [what, value or range, unit, size, from, to]; null is "
@@ -198,21 +204,17 @@ def _день(ситуація):
     from .ситуація import етап_події
     from .під_день import надворі, нагоди_етапів
 
-    факти = {**ситуація.сказала, **ситуація.виведено}
+    # Погода дня — одна: її слово, а без нього — звичайна для місяця (`Ситуація.смуга_погоди_дня`), джерело «дата»; стилістка
+    # читає її як названу. Дороги надворі нема — погоди дня нема, і норма місяця її не додає.
+    погода = ситуація.смуга_погоди_дня if надворі(ситуація) else ситуація.сказала["смуга_погоди"]
+    факти = {**ситуація.сказала, **ситуація.виведено, "смуга_погоди": погода}
     день = {дріт: _поле(факти[поле], _назви_ошатності if поле in ("ошатність", "смуга_ошатності") else None)
             for поле, дріт in _ПОЛЯ_ДНЯ.items()}
     # Смуга погоди — ще й її межа в градусах: те саме визначення (`сценарій.МЕЖІ_СМУГ`), за яким модель розмови кладе
     # градуси її слів у смугу. Без нього стилістка бачить лише слово «cool» чи «cold», а градуси — лише ті, які жінка
     # назвала (рішення менеджера 10.12 в наряді області «каталог і добір»: температуру дня стилістка бачить сама).
-    смуга = факти["смуга_погоди"].значення
-    from .під_день import _смуги_пори
-
-    пора = _смуги_пори(ситуація) if надворі(ситуація) else ()
-    смуги_дня = придатність.смуги_дня(смуга, пора)
-    if смуга not in МЕЖІ_СМУГ and смуги_дня:
-        день["weather_band"] = {"value": list(смуги_дня), "source": "дата"}
-    if смуги_дня:
-        від, до = МЕЖІ_СМУГ[смуги_дня[0]][0], МЕЖІ_СМУГ[смуги_дня[-1]][1]
+    if погода.значення in МЕЖІ_СМУГ:
+        від, до = МЕЖІ_СМУГ[погода.значення]
         день["weather_band_range"] = (f"below {до} C" if від is None else f"{від} C and above" if до is None
                                       else f"{від} to below {до} C")
     етапи = ситуація.сказала["етапи"]
@@ -546,8 +548,10 @@ def межа_картки(картка, ситуація, *, записи=None, 
             форми = назва_з_запису.назва(запис) if запис else None
             if форми:
                 ознаки.pop("item_type", None)
+            # назва вигаданої речі без запису — слова моделі її мовою, а не код типу: мітка їй — за слотом
+            тип = None if описана and not запис else ознаки.get("item_type")
             назва = форми["н"] if форми else (описана and р.get("назва_жінці")
-                                              or межа.назва_типу(ознаки.get("item_type"), р["слот"]))
+                                              or межа.назва_типу(тип, р["слот"]))
         for к in _НЕ_ДЛЯ_КАРТКИ:
             ознаки.pop(к, None)
         if запис or доповнення:
@@ -645,6 +649,14 @@ def межа_картки(картка, ситуація, *, записи=None, 
 
 
 _МАРКЕР_КАРТКИ = "Поверни один JSON-об’єкт за answer_schema."
+
+
+def мовою_картки(задача, модель):
+    """Задача, що пише назву чи опис вигаданої речі рук 3–4 для запиту картки, — мовою тексту картки: те, що картка
+    скаже їй реченням, приходить до моделі вже тими словами, а не англійським описом, який вона переписала б із
+    латиницею (#6210; `Е2-текст-жінці`, п.11). Мову дає той самий `мова_картки`, що й `договір_картки`; без «uk»
+    (перекладачка ноутбука, картка без тексту) задача лишається як оголошена."""
+    return dict(задача, language="Ukrainian") if (модель or {}).get("мова_картки") == "uk" else задача
 
 
 def договір_картки(межа, мова, збій=None):
@@ -768,11 +780,22 @@ def _погода_крамниці(річ):
 КОЛІР_ДРОТОМ = {"схема": "scheme", "акцент": "accent", "нейтраль": "neutral", "решта": "other", "невідомо": "unknown"}
 
 
+_ДОВІРА_ДРОТОМ = {"high": "h", "medium": "m", "low": "l"}
+
+
+def _реєстр(річ):
+    """Реєстри запису речі й частин її комплекту — «код:довіра» через кому (K-REG-03: сигнал, не ворота); лише коди
+    реєстрів корпусу, слова моделі поза ними й записи без довіри — ні (`правила_речі.реєстри.реєстри_запису`)."""
+    пари = dict.fromkeys(п for частина in носії_речі(річ) for п in реєстри_запису(частина))
+    return ",".join(f"{стиль}:{_ДОВІРА_ДРОТОМ[довіра]}" for стиль, довіра in пари)
+
+
 def _рядок(н, річ, кандидат):
     """Кандидат стилістці: опис запису речі й лише те, чого опис не каже (`_КОЛОНКИ`)."""
     колір = кандидат.get("факти_рангу", {}).get("колір")
     return {"n": н, "price": _значення(річ.ціна), "kind": СЛОТИ[річ.слот], "description": _значення(річ.опис),
             "warmth": _тепло(річ), "dressiness": _щабель(річ, "dressiness"),
+            "register": _реєстр(річ) or "unknown",
             "scheme_colour": КОЛІР_ДРОТОМ.get(колір, "unknown"),
             "garment_length": _значення(річ.поля["довжина_виробу"].значення),
             "shop_measurements": _компактні_мірки(річ) or "unknown",
@@ -1194,47 +1217,21 @@ def _місця_запиту(вид, номери, групи, черга, ск�
 _ФОРМАТИ_РУК = {"складання": "outfit_assembly", "ремонт": "outfit_repair", "вибір": "outfit_choice"}
 
 
-def _умови_виду(пул, видимі):
-    """Групуємо лише видимі адреси з обмеженим покриттям вимоги за смугами пори."""
-    if not пул.за_смугами:
-        return []
-    групи = {}
-    потрібні = set(пул.обовʼязкові)
-    for н in видимі:
-        річ = пул.записи[н]
-        if СЛОТИ.get(річ.слот) not in потрібні:
-            continue
-        умови = пул.за_смугами.get(річ.ід) or {}
-        діють = пул.закриття.get(річ.ід, ())
-        if len(діють) != len(умови):
-            групи.setdefault(діють, []).append(н)
-    return [{"items": ряд, "weather_bands": list(смуги)} for смуги, ряд in групи.items()]
-
-
 def _потреби_запиту(пул):
-    """Що день чи вона просила, а речі, що це закриває, у пулі нема. Потреба дня за кількома можливими смугами —
-    один рядок на вид, із смугами, у яких вид нічим закрити (#6372)."""
-    за_видом, вихід = {}, []
+    """Що день чи вона просила, а речі, що це закриває, у пулі нема."""
+    вихід = []
     for п in пул.потрібні:
-        if "her_wish" in п:
-            if "name" in п:
-                вихід.append({**_прохання(п), "why": "the exact named item could not be included; another item "
-                                                      "cannot fulfill it"})
-            else:
-                вихід.append({**_прохання(п), "why": "she asked for it, and no pool item of this kind matches it "
-                                                      "for this day"})
-        elif п["kind"] in за_видом:
-            за_видом[п["kind"]].setdefault("weather_bands", []).append(п["смуга"])
-        else:
+        if "her_wish" not in п:
             тепло = п["kind"] == "outerwear" and пул.виконання.бракує_тепла_верхнього
-            рядок = {"kind": п["kind"],
-                     "why": "the available shell does not establish warmth for this day" if тепло
-                     else "the day needs this kind and no pool item meets it in these weather bands" if "смуга" in п
-                     else "the day needs this kind and the pool has no suitable item"}
-            if "смуга" in п:
-                рядок["weather_bands"] = [п["смуга"]]
-            за_видом[п["kind"]] = рядок
-            вихід.append(рядок)
+            вихід.append({"kind": п["kind"],
+                          "why": "the available shell does not establish warmth for this day" if тепло
+                          else "the day needs this kind and the pool has no suitable item"})
+        elif "name" in п:
+            вихід.append({**_прохання(п), "why": "the exact named item could not be included; another item "
+                                                  "cannot fulfill it"})
+        else:
+            вихід.append({**_прохання(п), "why": "she asked for it, and no pool item of this kind matches it "
+                                                  "for this day"})
     return вихід
 
 
@@ -1551,19 +1548,6 @@ def запит(вид, пул, ситуація, профіль, *, образи
             if повний_пул and пул.бажані:
                 адреси = {пул.записи[н].ід: н for н in видимі}
                 результат["her_wishes"] = [_прохання(п, адреси.get(п.get("item_id"))) for п in пул.бажані]
-        if повний_пул:
-            if умови := _умови_виду(пул, видимі):
-                результат["kind_coverage"] = умови
-                правила_запиту = [*правила_запиту,
-                    "In kind_coverage, each listed item can meet its required kind only in the indicated "
-                    "weather bands. An empty list means it cannot meet that requirement on its own. "
-                    "Weather bands from the date are alternative conditions for the same day, and the code checks "
-                    "each required kind in every one of them. Every outfit has each required kind: take the item "
-                    "that meets it in all the bands when the pool has one; when it has none, take the item that meets "
-                    "it in the most bands, and the card says in words which bands stay open. Items of a required "
-                    "kind that are not listed here work in every band."]
-            else:
-                тіло.pop("kind_coverage", None)
         if вид == "складання":
             пари = підказки_складання(видимі)
             if пари:
@@ -1665,7 +1649,7 @@ def _драбина():
                                           for н in щ.норми]} for щ in ДРАБИНА]
 
 
-_ДЖЕРЕЛА_РОЗМОВИ = {"її_слова": "her_words", "вивела": "derived", "форма": "hand", "фото": "photo"}
+_ДЖЕРЕЛА_РОЗМОВИ = ДЖЕРЕЛО_ДРОТОМ
 
 
 def _записане(факт, значення=None):
@@ -1703,6 +1687,7 @@ def _записано(ситуація):
                                                 ("formality", один_щабель(*е.ошатність)
                                                  if е.ошатність != НЕВІДОМО else None),
                                                 ("formality_branch", е.гілка_ошатності),
+                                                ("formality_derived", е.ошатність_вивела),
                                                 ("source", _ДЖЕРЕЛА_РОЗМОВИ.get(е.джерело, е.джерело)),
                                                 ("quote", е.уривок or None)) if в is not None} for е in етапи]
     відмови = сказала["відмови"]
@@ -1746,10 +1731,11 @@ def _ще_невідомо(ситуація):
     """Що допомогло б образам і ще не записано — теми запрошення (код знає, що невідомо; слова пише модель)."""
     с = ситуація.сказала
     невідомо = lambda *поля: all(с[п].значення == НЕВІДОМО for п in поля)  # noqa: E731
+    from .мета_дня import мета_дня
     етапи = с["етапи"]
     місця = етапи == НЕВІДОМО or all(е.місце == НЕВІДОМО for е in етапи)
     return [т for т, так in (("occasion", невідомо("подія") and місця), ("weather", невідомо("смуга_погоди")),
-                             ("movement", невідомо("рух", "пішки_хв")), ("goal", невідомо("мета"))) if так]
+                             ("movement", невідомо("рух", "пішки_хв")), ("goal", not мета_дня(ситуація).відома)) if так]
 
 
 def _текст_розмови(тіло):
@@ -1863,9 +1849,9 @@ def контекст_палітри(ситуація):
 
 def _промпт_палітри(промпт, ситуація):
     """Її колорит, перелік основ і схему відповіді складає виробник палітри за дверима знання, а її день і випадок —
-    Ч4 з `Ситуації`, тими самими `_день` і `_випадок`, що в рук: чого вона не казала, стоїть «unknown» (с5 на стенді
-    Н4: старий паспорт давав стилістці палітри `weather_band: warm` з серпня, а руки — «unknown»). Вимоги нагоди
-    (`occasion_requirements`) — знання коду про нагоду, не її слова, тож лишаються."""
+    Ч4 з `Ситуації`, тими самими `_день` і `_випадок`, що в рук: чого вона не казала, у `day` стоїть «unknown», у `case` —
+    «not_said» (с5 на стенді Н4: старий паспорт давав стилістці палітри `weather_band: warm` з серпня, а руки —
+    «unknown»). Вимоги нагоди (`occasion_requirements`) — знання коду про нагоду, не її слова, тож лишаються."""
     try:
         тіло = json.loads(промпт)
     except ValueError:
@@ -2114,7 +2100,7 @@ def запит_без_коду(вид, рука, сід, ситуація, пр�
     переліку над її прозою. Вікно міряє та сама міра, що в рук 1–2 (`_вікно`, `_розмір`).
 
     `її_речі` — її речі з фото повним описом кодами (`знання.її_речі`, 17109): в образі вони стоять як є, а перелік
-    позначає їх своїм id («own»)."""
+    позначає їх своїм id («own»). Перелік пише назву й опис речей мовою тексту картки (`мовою_картки`, #6210)."""
     if вид == "образ":
         дані = {"case": {**_випадок(ситуація), "day": _день(ситуація)}, "main_color": _основа(ситуація),
                 "person": _особа(ситуація, профіль_сирий or {}) if рука == 3 else None,
@@ -2123,10 +2109,10 @@ def запит_без_коду(вид, рука, сід, ситуація, пр�
         тіло = {"task": dict(БЕЗ_КОДУ["образ"][ключ], input=_вхід_образу(дані)),
                 **{к: дані[к] for к in БЕЗ_КОДУ["порядок"][ключ]}}
     elif вид == "перелік" and опис and її_речі:
-        тіло = {"task": БЕЗ_КОДУ["перелік_її"]["task"], "description": опис,
+        тіло = {"task": мовою_картки(БЕЗ_КОДУ["перелік_її"]["task"], модель), "description": опис,
                 "her_items": [{к: р[к] for к in ("id", "name") if к in р} for р in її_речі]}
     elif вид == "перелік" and опис:
-        тіло = {"task": БЕЗ_КОДУ["перелік"]["task"], "description": опис}
+        тіло = {"task": мовою_картки(БЕЗ_КОДУ["перелік"]["task"], модель), "description": опис}
     else:
         return Збій("схема", "запит", вид, "a hand without code asks for an outfit or for the list of its description")
     текст = json.dumps(тіло, ensure_ascii=False)
