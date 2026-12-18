@@ -186,7 +186,7 @@ const process = new Proxy(процесNode, {
 });
 const { chromium } = require('playwright');
 const fs = require('fs'), path = require('path');
-const {станЗбору, новийЗбір, чекатиЗбір, початиЗбір, згорнутиРозмовуПари} = require('./потік_стенда.js');
+const {станЗбору, новийЗбір, чекатиЗбір, початиЗбір, згорнутиРозмовуПари, відкритиРозмовуПари} = require('./потік_стенда.js');
 const ХІД_Н6 = process.env.N6_PLAN
   ? require('../звіти/ядро-образу-наново/приймання/хід.js').записН6(process.env.N6_PLAN) : null;
 const {ЗаписанийОбмін, ТекстовіВідповіді, записатиОбмін, імТипу, секундиВідповіді} = require('./записаний_обмін.js');
@@ -4052,7 +4052,7 @@ function підсумокМоделі(){
     if (process.env.SMUGA_VITRU) await стор.locator('#сц-вітер').selectOption(process.env.SMUGA_VITRU);
     if (process.env.REAGENTY) await стор.locator('#сц-реагенти').selectOption(process.env.REAGENTY);
     await стор.click('#аркуш-готово');
-    if (ПАРА && !await стор.locator('#чат-поле').isVisible()) await стор.click('#pair-handle');
+    if (ПАРА) await відкритиРозмовуПари(стор);
     console.log('   СМУГА ПОГОДИ:', await стор.locator('#сц-смуга').inputValue(), '· ВІТЕР:',
                 await стор.locator('#сц-вітер').inputValue(), '· РЕАГЕНТИ:', await стор.locator('#сц-реагенти').inputValue());
   }
@@ -4195,7 +4195,7 @@ function підсумокМоделі(){
     }
     for (const [і, лист] of ХОДИ_ДО_ЗБИРАННЯ.filter(л => !л.перший).entries()){
       const було = await стор.evaluate(() => ЧАТ_П.length);
-      if (ПАРА && !await стор.locator('#чат-поле').isVisible()) await стор.click('#pair-handle');
+      if (ПАРА) await відкритиРозмовуПари(стор);
       await стор.fill('#чат-поле', лист.вона);
       await стор.click('#чат-слати');
       await чекатиСтан(стор, 'відповідь стилістки в розмові, чат-поле живе', б => ЧАТ_П.length >= б + 2 && ЧАТ_П[ЧАТ_П.length - 1].хто === 'ші'

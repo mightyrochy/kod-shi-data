@@ -36,9 +36,37 @@ async function початиЗбір(стор, до, дотик, timeout){
   return чекатиЗбір(стор, до, 'старт', timeout);
 }
 
+/* Шухляда розмови пари сама закривається, коли жінка переходить на інший екран (`setDrawer(false)` у `room.js`: збір,
+   нова сторінка сценарію, режим). Тому «видно? → клацни» — гонка: кнопка зникає між питанням і дотиком, і дотик чекає
+   на невидиму кнопку до таймауту (#6563). Тут перевірка й дотик — один синхронний шматок у сторінці, а після дотику
+   чекаємо стану, який ставить продукт, а не часу: кнопки згортання не видно (шухляда закрита), або поле чату видно
+   (шухляда відкрита). Закрита сама чи закрита дотиком — стан той самий, і це не помилка. Видимість — як у Playwright:
+   є коробка й visibility visible. */
+const КНОПКА_ЗГОРТАННЯ = '#mirror-conversation [data-ux="collapse"]';
+const ПЕРЕМИКАЧІ_РОЗМОВИ = '#pair-handle, #ші-пілюля';
+const ПОЛЕ_ЧАТУ = '#чат-поле';
+
 async function згорнутиРозмовуПари(стор){
-  const закрити = стор.locator('#mirror-conversation [data-ux="collapse"]');
-  if (await закрити.isVisible()) await закрити.click();
+  await стор.evaluate(вибір => {
+    const е = document.querySelector(вибір);
+    if (е && е.getClientRects().length > 0 && getComputedStyle(е).visibility === 'visible') е.click();
+  }, КНОПКА_ЗГОРТАННЯ);
+  await стор.waitForFunction(вибір => {
+    const е = document.querySelector(вибір);
+    return !е || е.getClientRects().length === 0 || getComputedStyle(е).visibility !== 'visible';
+  }, КНОПКА_ЗГОРТАННЯ);
 }
 
-module.exports = {станЗбору, новийЗбір, чекатиЗбір, початиЗбір, згорнутиРозмовуПари};
+async function відкритиРозмовуПари(стор){
+  await стор.evaluate(({поле, перемикачі}) => {
+    const видно = е => !!е && е.getClientRects().length > 0 && getComputedStyle(е).visibility === 'visible';
+    if (видно(document.querySelector(поле))) return;
+    [...document.querySelectorAll(перемикачі)].find(видно)?.click();
+  }, {поле: ПОЛЕ_ЧАТУ, перемикачі: ПЕРЕМИКАЧІ_РОЗМОВИ});
+  await стор.waitForFunction(поле => {
+    const е = document.querySelector(поле);
+    return !!е && е.getClientRects().length > 0 && getComputedStyle(е).visibility === 'visible';
+  }, ПОЛЕ_ЧАТУ);
+}
+
+module.exports = {станЗбору, новийЗбір, чекатиЗбір, початиЗбір, згорнутиРозмовуПари, відкритиРозмовуПари};

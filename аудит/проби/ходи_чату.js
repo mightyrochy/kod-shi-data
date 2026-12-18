@@ -1,9 +1,10 @@
 const {чекатиСтан} = require('../../джерела/проби/очікування.js');
+const {відкритиРозмовуПари} = require('./потік_стенда.js');
 
 async function сказатиВЧат(стор, текст){
   текст = текст.trim();
   const поле = стор.locator('#чат-поле');
-  if (!await поле.isVisible()) await стор.locator('#pair-handle:visible, #ші-пілюля:visible').first().click();
+  await відкритиРозмовуПари(стор);
   const було = await стор.evaluate(() => ({реплік: ЧАТ_П.length, відповідей: СТАН_РОЗМОВИ_П.відповідей}));
   await поле.fill(текст);
   await стор.locator('#чат-слати').click();
