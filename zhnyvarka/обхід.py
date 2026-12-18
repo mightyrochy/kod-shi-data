@@ -213,7 +213,7 @@ def main(argv=None):
     ап.add_argument("--магазини", default="усі")
     ап.add_argument("--транспорт", default="http,браузер")
     ап.add_argument("--циклів", type=int, default=6)
-    ап.add_argument("--стеля", type=int, default=300)
+    ап.add_argument("--стеля", type=int, default=0, help="карток на магазин за цикл (0 — без стелі: скільки встигне бюджет секунд, решту дійде наступний цикл; #6523)")
     ап.add_argument("--секунд-на-магазин", type=int, default=900)
     ап.add_argument("--паралельно", type=int, default=2)
     ап.add_argument("--секунд-на-цикл", type=int, default=None)
