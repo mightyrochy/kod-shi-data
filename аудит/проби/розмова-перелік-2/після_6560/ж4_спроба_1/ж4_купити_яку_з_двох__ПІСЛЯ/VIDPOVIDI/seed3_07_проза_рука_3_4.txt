@@ -1,0 +1,19 @@
+── ПРОМПТ (1935 симв.) ──
+{"task": {"role": "You are a personal stylist. Put together one outfit for her case.", "rules": ["Items one per line, garments first, then shoes and accessories: what it is, cut, length, color with its hex code, fabric.", "An outer layer only when the weather needs it; in the warm or hot band there is none.", "Last, why this outfit works, in 3–4 sentences."], "limits": ["Do not name lightness numbers, body measurements or height in numbers, or body-type labels, and do not say you had limits.", "The answer is plain text laid out as the rules say, not JSON."], "language": "English", "answer": "OUTFIT_TEXT", "input": ["\"case\" — her case: the occasion, where and when, the weather, the dress code, her wishes and refusals — as codes, her own words as quotes; do not take an item that goes against her refusals or her words", "\"goal_zones\" — the body zones she wants to draw the eye away from, with any goal; keep these zones quiet; the rest of the look follows goal"]}, "case": {"goal": "not_said", "goal_priorities": "not_said", "goal_zones": "not_said", "intent": [], "wishes": "not_said", "refusals": "not_said", "jewelry": "not_said", "makeup": "not_said", "palette_scheme": "not_said", "named_items": [], "day": {"occasion": "unknown", "role": "unknown", "month": "unknown", "weekday": "unknown", "weather_band": {"value": "frost", "source": "дата"}, "wind_band": "unknown", "precipitation": "unknown", "formality": "unknown", "movement": "unknown", "walk_min": "unknown", "surface": "unknown", "duration_hours": "unknown", "season": {"value": "winter", "source": "дата"}, "formality_range": "unknown", "light": "unknown", "salt": "unknown", "dress_code": "unknown", "weather_band_range": "-8 to below 2 C", "stages": [], "unknown": ["occasion", "role", "month", "weekday", "wind_band", "precipitation", "formality", "movement", "walk_min", "surface", "duration_hours", "formality_range", "light", "salt", "dress_code"]}}}
+
+── ВІДПОВІДЬ (1179 симв., 5.0 с, HTTP 200) ──
+Fine-gauge merino turtleneck, slim fit, hip length, deep burgundy (#6B1E2E), soft wool knit
+
+Straight-leg trousers, high waist, full length to the ankle bone, charcoal (#3A3D42), wool-blend flannel
+
+Long wrap coat, knee-to-mid-calf length, notch lapel, camel (#B88A5A), wool-cashmere blend
+
+Ankle boots, block heel, almond toe, black (#1C1C1C), smooth leather with a grippy rubber sole
+
+Wide scarf, oversized, folded at the neck, oatmeal (#D9C8AE), soft lambswool
+
+Leather gloves, wrist length, cashmere lining, black (#1C1C1C), supple leather
+
+Structured shoulder bag, medium size, clean lines, black (#1C1C1C), matte leather
+
+Because the day is frosty and the occasion is not specified, this outfit is warm and polished enough to move between work, errands and an evening out. The merino turtleneck and flannel trousers keep the look in one calm, tonal flow, while the camel coat brings a clean, elongating line over the top. The oatmeal scarf adds softness near the face, and the black boots, gloves and bag ground everything with a quiet, consistent finish. The rich burgundy against the neutral coat and charcoal feels warm and put together without needing any extra detail.
