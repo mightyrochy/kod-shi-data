@@ -7,8 +7,10 @@
     python3 аудит/проби/запис-речі-з-описів/грамотно/шкали.py код     # -> коди-шкали/<ід>.json
     python3 аудит/проби/запис-речі-з-описів/грамотно/шкали.py лічба   # -> шкали.json
     python3 аудит/проби/запис-речі-з-описів/грамотно/шкали.py чинний  # -> чинний-щаблі.json (увесь каталог, лише код)
+    python3 аудит/проби/запис-речі-з-описів/грамотно/шкали.py пороги  # -> пороги.json (увесь каталог, лише код)
 """
 import collections
+import itertools
 import json
 import sys
 from concurrent.futures import ThreadPoolExecutor
@@ -144,6 +146,63 @@ def чинний(родини, запис):
     return вихід
 
 
+ГЛИБИНА = ["neck", "collarbone", "bust", "underbust", "waist"]
+НИЗ_І_СУКНЯ, ВЕРХ = {"сукня", "низ"}, {"верх", "верхній_шар"}
+# Пороги, які читають правила й величини (`входи/читачі/README.md`): назва, поле, ключ, шкала, умова, місця.
+ПОРОГИ = [
+    ("довжина ≤ коліно (відмова зони, покриття)", "length", None, "length", lambda щ, ш: щ <= ш.index("knee"), НИЗ_І_СУКНЯ),
+    ("довжина ≤ вище коліна (покриття)", "length", None, "length", lambda щ, ш: щ <= ш.index("above_knee"), НИЗ_І_СУКНЯ),
+    ("довжина = середина литки (K-FIT-03)", "length", None, "length", lambda щ, ш: щ == ш.index("mid_calf"), НИЗ_І_СУКНЯ),
+    ("довжина ≥ щиколотка (лінія ноги)", "length", None, "length", lambda щ, ш: щ >= ш.index("ankle"), НИЗ_І_СУКНЯ),
+    ("верх ≤ талія (живіт)", "length", None, "length", lambda щ, ш: щ <= ш.index("waist"), ВЕРХ),
+    ("верх = стегно (K-FIT-03)", "length", None, "length", lambda щ, ш: щ == ш.index("hip"), ВЕРХ),
+    ("виріз ≥ груди (відмова зони, покриття)", "neckline", "depth", "depth", lambda щ, ш: щ >= ш.index("bust"), None),
+    ("виріз ≥ ключиці (покриття)", "neckline", "depth", "depth", lambda щ, ш: щ >= ш.index("collarbone"), None),
+    ("рукав ≤ плече (відмова зони, покриття)", "sleeve_length", None, "sleeve_length",
+     lambda щ, ш: щ <= ш.index("shoulder"), None),
+    ("рукав ≤ вище ліктя (покриття)", "sleeve_length", None, "sleeve_length",
+     lambda щ, ш: щ <= ш.index("above_elbow"), None),
+    ("рукав ≤ лікоть", "sleeve_length", None, "sleeve_length", lambda щ, ш: щ <= ш.index("elbow"), None),
+    ("посадка = оверсайз (K-OUT-38)", "fit", None, "fit", lambda щ, ш: щ == ш.index("oversized"), None),
+    ("посадка ≥ вільна", "fit", None, "fit", lambda щ, ш: щ >= ш.index("relaxed"), None),
+    ("посадка = тісна", "fit", None, "fit", lambda щ, ш: щ == ш.index("tight"), None),
+    ("блиск ≥ глянець", "shine", None, "shine", lambda щ, ш: щ >= ш.index("glossy"), None),
+    ("блиск ≥ шовковистий", "shine", None, "shine", lambda щ, ш: щ >= ш.index("silky"), None),
+    ("товщина = товста", "thickness", None, "thickness", lambda щ, ш: щ == ш.index("thick"), None),
+    ("товщина = тонка", "thickness", None, "thickness", lambda щ, ш: щ == ш.index("thin"), None),
+]
+
+
+def пороги(родини, запис):
+    """Чинний код каталогу: чи стоїть та сама річ в іншому кольорі по різні боки порога, який читає правило."""
+    шкали_порогів = dict(ЧИННІ_ШКАЛИ, depth=ГЛИБИНА)
+    вихід = {}
+    for назва, поле, ключ, шкала, умова, місця in ПОРОГИ:
+        порядок = шкали_порогів[шкала]
+
+        def бік(ід, поле=поле, ключ=ключ, порядок=порядок, умова=умова):
+            значення = set(грамотно.давні.сирі(запис[ід]["код"].get(поле), ключ) or [])
+            if not значення or not значення <= set(порядок):
+                return None
+            боки = {умова(порядок.index(з), порядок) for з in значення}
+            return боки.pop() if len(боки) == 1 else None
+
+        лік = collections.Counter()
+        for родина in родини:
+            if місця and запис[родина[0]]["місце"] not in місця:
+                continue
+            for а, б in itertools.combinations(родина, 2):
+                бік_а, бік_б = бік(а), бік(б)
+                if бік_а is None or бік_б is None:
+                    лік["хоч одна не певна"] += 1
+                elif бік_а == бік_б:
+                    лік["по один бік"] += 1
+                else:
+                    лік["по різні боки"] += 1
+        вихід[назва] = dict(лік)
+    return вихід
+
+
 def головна(дія):
     _, запис = грамотно.сестри.каталог()
     вибране = json.loads((ТЕКА / "вибірка.json").read_text(encoding="utf-8"))
@@ -165,6 +224,12 @@ def головна(дія):
         вихід = чинний(родини, запис)
         (ТЕКА / "чинний-щаблі.json").write_text(json.dumps(вихід, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
         print(json.dumps(вихід, ensure_ascii=False))
+    elif дія == "пороги":
+        родини = json.loads((грамотно.СЕСТРИ / "родини.json").read_text(encoding="utf-8"))
+        вихід = пороги(родини, запис)
+        (ТЕКА / "пороги.json").write_text(json.dumps(вихід, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
+        for назва, лік in вихід.items():
+            print(назва, лік)
     else:
         raise SystemExit(__doc__)
 
