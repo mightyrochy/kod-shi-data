@@ -1,0 +1,1081 @@
+{
+ "час": "2026-12-18T08:42:51.278Z",
+ "с": 9.7,
+ "статус": 200,
+ "помилка": null,
+ "кадрів": 0,
+ "запит": {
+  "task": {
+   "role": "You are the stylist of the app talking with a woman about the day she is dressing for. In one answer you reply to her and record, as codes, what she said about that day. Record only what she said or what follows from her words.",
+   "…": "правила й схема відповіді — сталі, не записано"
+  },
+  "formality_ladder": "… сталі, не записано",
+  "tools": [
+   "open_screen",
+   "rack_action",
+   "save_scenario",
+   "list_scenarios",
+   "open_scenario",
+   "delete_scenario",
+   "new_scenario",
+   "switch_profile",
+   "confirm_case",
+   "judge_item",
+   "find_item",
+   "app_help",
+   "set_palette",
+   "looks",
+   "change_look"
+  ],
+  "screens": [
+   {
+    "id": "face",
+    "name": "Люстерко",
+    "current": false
+   },
+   {
+    "id": "pair-occasion",
+    "name": "Зібрати для нагоди",
+    "current": false
+   },
+   {
+    "id": "pair-summary",
+    "name": "Умови нагоди",
+    "current": false
+   },
+   {
+    "id": "pair-palette",
+    "name": "Барви образу",
+    "current": false
+   },
+   {
+    "id": "compose",
+    "name": "Два варіанти вручну",
+    "current": false
+   },
+   {
+    "id": "assess",
+    "name": "Оцінити моє вбрання",
+    "current": false
+   },
+   {
+    "id": "anchor",
+    "name": "Підібрати під мою річ",
+    "current": false
+   },
+   {
+    "id": "catalog",
+    "name": "Знайти річ у крамницях",
+    "current": false
+   },
+   {
+    "id": "buy",
+    "name": "Купити чи ні?",
+    "current": false
+   },
+   {
+    "id": "closet",
+    "name": "Мої речі",
+    "current": false
+   },
+   {
+    "id": "library",
+    "name": "Мої образи та приміряння",
+    "current": false
+   },
+   {
+    "id": "cases",
+    "name": "Мої нагоди",
+    "current": false
+   },
+   {
+    "id": "profile",
+    "name": "Профіль і фото",
+    "current": false
+   },
+   {
+    "id": "pair-measures",
+    "name": "Мої мірки",
+    "current": false
+   },
+   {
+    "id": "my-colors",
+    "name": "Мої барви",
+    "current": false
+   },
+   {
+    "id": "pair-drape",
+    "name": "Що мені до лиця",
+    "current": false
+   },
+   {
+    "id": "write",
+    "name": "Написати або надиктувати",
+    "current": true
+   },
+   {
+    "id": "access",
+    "name": "Доступ до стилістки",
+    "current": false
+   },
+   {
+    "id": "pair-test",
+    "name": "Сліпий перегляд і відгуки",
+    "current": false
+   },
+   {
+    "id": "features",
+    "name": "Можливості",
+    "current": false
+   },
+   {
+    "id": "pair-plans",
+    "name": "Майбутні можливості",
+    "current": false
+   },
+   {
+    "id": "pair-name",
+    "name": "Як до мене звертатися",
+    "current": false
+   },
+   {
+    "id": "pair-photos",
+    "name": "Фото профілю",
+    "current": false
+   },
+   {
+    "id": "pair-extended",
+    "name": "Розширені мірки",
+    "current": false
+   },
+   {
+    "id": "pair-settings",
+    "name": "Налаштування профілів",
+    "current": false
+   },
+   {
+    "id": "journal",
+    "name": "Журнал",
+    "current": false
+   },
+   {
+    "id": "themes",
+    "name": "Оформлення",
+    "current": false
+   }
+  ],
+  "rack_actions": [
+   {
+    "id": "6-1",
+    "name": "Переглянути речі"
+   },
+   {
+    "id": "6-2",
+    "name": "Додати фото"
+   },
+   {
+    "id": "6-3",
+    "name": "Наступний образ"
+   },
+   {
+    "id": "6-4",
+    "name": "Залишити коментар про образ"
+   },
+   {
+    "id": "6-5",
+    "name": "Додати зображення з файла чи за посиланням"
+   },
+   {
+    "id": "6-6",
+    "name": "Вдягнеш? · вдягну як є"
+   },
+   {
+    "id": "6-7",
+    "name": "Вдягнеш? · змінила б одну річ"
+   },
+   {
+    "id": "6-8",
+    "name": "Вдягнеш? · не вдягну"
+   },
+   {
+    "id": "6-9",
+    "name": "Для мене · саме моє"
+   },
+   {
+    "id": "6-10",
+    "name": "Для мене · просто гарний"
+   },
+   {
+    "id": "6-11",
+    "name": "Для мене · не моє"
+   },
+   {
+    "id": "6-12",
+    "name": "Зворот"
+   },
+   {
+    "id": "6-13",
+    "name": "Переглянути · Атласна блуза"
+   },
+   {
+    "id": "6-14",
+    "name": "Маю свою замість · Атласна блуза"
+   },
+   {
+    "id": "6-15",
+    "name": "Переглянути · Прямі джинси"
+   },
+   {
+    "id": "6-16",
+    "name": "Маю свою замість · Прямі джинси"
+   },
+   {
+    "id": "6-17",
+    "name": "Переглянути · Приталене пальто"
+   },
+   {
+    "id": "6-18",
+    "name": "Маю свою замість · Приталене пальто"
+   },
+   {
+    "id": "6-19",
+    "name": "Переглянути · Шкіряні черевики"
+   },
+   {
+    "id": "6-20",
+    "name": "Маю свою замість · Шкіряні черевики"
+   },
+   {
+    "id": "6-21",
+    "name": "Переглянути · Структурована сумка"
+   },
+   {
+    "id": "6-22",
+    "name": "Маю свою замість · Структурована сумка"
+   },
+   {
+    "id": "6-23",
+    "name": "Переглянути · Мериносовий шарф"
+   },
+   {
+    "id": "6-24",
+    "name": "Маю свою замість · Мериносовий шарф"
+   },
+   {
+    "id": "6-25",
+    "name": "Переглянути · Золоті кільця"
+   },
+   {
+    "id": "6-26",
+    "name": "Маю свою замість · Золоті кільця"
+   }
+  ],
+  "profiles": [
+   {
+    "id": "пф-3byo8i",
+    "open": true
+   }
+  ],
+  "saved_looks": [
+   {
+    "id": "пр-mxsqoek49jus#0",
+    "look": 1,
+    "case": "Побачення · Заклад · вечір · холодно · дощ",
+    "date": "2026-12-18",
+    "open": true
+   },
+   {
+    "id": "пр-mxsqoek49jus#1",
+    "look": 2,
+    "case": "Побачення · Заклад · вечір · холодно · дощ",
+    "date": "2026-12-18",
+    "open": true
+   },
+   {
+    "id": "пр-mxsqoek49jus#2",
+    "look": 3,
+    "case": "Побачення · Заклад · вечір · холодно · дощ",
+    "date": "2026-12-18",
+    "open": true
+   },
+   {
+    "id": "пр-mxsqoek49jus#3",
+    "look": 4,
+    "case": "Побачення · Заклад · вечір · холодно · дощ",
+    "date": "2026-12-18",
+    "open": true
+   }
+  ],
+  "looks_on_screen": [
+   {
+    "id": "0·о1",
+    "look": 1,
+    "kind": "top",
+    "name": "Атласна блуза",
+    "front": true
+   },
+   {
+    "id": "0·о2",
+    "look": 1,
+    "kind": "bottom",
+    "name": "Прямі джинси",
+    "front": true
+   },
+   {
+    "id": "0·о3",
+    "look": 1,
+    "kind": "outerwear",
+    "name": "Приталене пальто",
+    "front": true
+   },
+   {
+    "id": "0·о4",
+    "look": 1,
+    "kind": "shoes",
+    "name": "Шкіряні черевики",
+    "front": true
+   },
+   {
+    "id": "0·о5",
+    "look": 1,
+    "kind": "bag",
+    "name": "Структурована сумка",
+    "front": true
+   },
+   {
+    "id": "0·о6",
+    "look": 1,
+    "kind": "scarf",
+    "name": "Мериносовий шарф",
+    "front": true
+   },
+   {
+    "id": "0·о7",
+    "look": 1,
+    "kind": "earrings",
+    "name": "Золоті кільця",
+    "front": true
+   },
+   {
+    "id": "1·о1",
+    "look": 2,
+    "kind": "top",
+    "name": "Атласна блуза",
+    "front": false
+   },
+   {
+    "id": "1·о2",
+    "look": 2,
+    "kind": "bottom",
+    "name": "Чорні прямі джинси",
+    "front": false
+   },
+   {
+    "id": "1·о3",
+    "look": 2,
+    "kind": "shoes",
+    "name": "Черевики на блочному підборі",
+    "front": false
+   },
+   {
+    "id": "1·о4",
+    "look": 2,
+    "kind": "outerwear",
+    "name": "Приталене пальто",
+    "front": false
+   },
+   {
+    "id": "1·о5",
+    "look": 2,
+    "kind": "bag",
+    "name": "Маленька сумка через плече",
+    "front": false
+   },
+   {
+    "id": "1·о6",
+    "look": 2,
+    "kind": "earrings",
+    "name": "Сережки-краплі",
+    "front": false
+   }
+  ],
+  "palette_options": [
+   {
+    "id": "приглушені",
+    "part": "gamut",
+    "chosen": false
+   },
+   {
+    "id": "середні",
+    "part": "gamut",
+    "chosen": false
+   },
+   {
+    "id": "насичені",
+    "part": "gamut",
+    "chosen": false
+   },
+   {
+    "id": "stylist",
+    "part": "gamut",
+    "chosen": true
+   }
+  ],
+  "situation_so_far": {
+   "facts": {
+    "occasion": {
+     "value": "date",
+     "source": "her_words",
+     "quote": "побачення"
+    },
+    "weather_band": {
+     "value": "cool",
+     "source": "her_words",
+     "quote": "плюс п’ятнадцять"
+    },
+    "precipitation": {
+     "value": "none",
+     "source": "her_words",
+     "quote": "сухо"
+    },
+    "formality": {
+     "value": "neat",
+     "source": "derived",
+     "quote": "побачення в ресторан",
+     "branch": "social"
+    },
+    "movement": {
+     "value": "sit",
+     "source": "derived",
+     "quote": "поїду на таксі"
+    }
+   },
+   "stages": [
+    {
+     "place": "restaurant_casual",
+     "outdoors": false,
+     "part_of_day": "evening",
+     "occasion": "date",
+     "formality": "neat",
+     "formality_branch": "social",
+     "formality_derived": true,
+     "source": "her_words",
+     "quote": "ввечері йду на побачення в ресторан"
+    }
+   ],
+   "refusals": [
+    {
+     "kind": "color_name",
+     "value": "red",
+     "source": "her_words",
+     "quote": "не червону"
+    }
+   ],
+   "named_items": [
+    {
+     "record": {
+      "nickname": [
+       "jeans"
+      ]
+     },
+     "name": "чорних джинсах",
+     "colour": "black",
+     "hers": true,
+     "quote": "у своїх чорних джинсах"
+    },
+    {
+     "record": {
+      "kind": [
+       "blouse"
+      ]
+     },
+     "name": "блузу",
+     "hers": false,
+     "quote": "хочу до них гарну блузу"
+    }
+   ],
+   "story": [
+    {
+     "text": "She is going on a date tomorrow evening at a restaurant.",
+     "about": "occasion",
+     "quote": "Завтра ввечері йду на побачення в ресторан"
+    },
+    {
+     "text": "She asks what if tomorrow is about plus fifteen degrees.",
+     "about": "weather_band",
+     "quote": "А якщо завтра буде сухо і плюс п’ятнадцять"
+    },
+    {
+     "text": "She asks what if tomorrow is dry.",
+     "about": "precipitation",
+     "quote": "А якщо завтра буде сухо"
+    },
+    {
+     "text": "She will go by taxi.",
+     "about": "movement",
+     "quote": "поїду на таксі"
+    },
+    {
+     "text": "She will wear her own black jeans.",
+     "about": "named_items",
+     "quote": "Буду у своїх чорних джинсах"
+    },
+    {
+     "text": "She wants a nice blouse to go with the jeans.",
+     "about": "named_items",
+     "quote": "хочу до них гарну блузу"
+    },
+    {
+     "text": "She does not want the blouse to be red.",
+     "about": "refusals",
+     "quote": "але тільки не червону"
+    },
+    {
+     "text": "The restaurant is Georgian, in the city centre, and it is her first time there.",
+     "about": "other",
+     "quote": "Ресторан грузинський, у центрі. Я там уперше"
+    }
+   ]
+  },
+  "still_unknown": [
+   "goal"
+  ],
+  "conversation": [
+   {
+    "who": "her",
+    "text": "Завтра ввечері йду на побачення в ресторан. Обіцяють дощ і плюс вісім, поїду на таксі. Буду у своїх чорних джинсах, хочу до них гарну блузу, але тільки не червону.",
+    "words": "1=Завтра 2=ввечері 3=йду 4=на 5=побачення 6=в 7=ресторан. 8=Обіцяють 9=дощ 10=і 11=плюс 12=вісім, 13=поїду 14=на 15=таксі. 16=Буду 17=у 18=своїх 19=чорних 20=джинсах, 21=хочу 22=до 23=них 24=гарну 25=блузу, 26=але 27=тільки 28=не 29=червону."
+   },
+   {
+    "who": "stylist",
+    "text": "Зрозуміла: завтра ввечері побачення в ресторані, дощ і близько +8, їдеш таксі. Чорні джинси твої, а до них потрібна гарна блуза, тільки не червона. Якщо хочеш, скажи, яке враження хочеш справити, а можеш і пропустити."
+   },
+   {
+    "who": "her",
+    "text": "Ресторан грузинський, у центрі. Я там уперше.",
+    "words": "30=Ресторан 31=грузинський, 32=у 33=центрі. 34=Я 35=там 36=уперше."
+   },
+   {
+    "who": "stylist",
+    "text": "Зрозуміла: грузинський ресторан у центрі, і ти там уперше. Якщо хочеш, скажи, яке враження хочеш справити, а можеш і пропустити."
+   },
+   {
+    "who": "her",
+    "text": "Добре, збери мені образи.",
+    "words": "37=Добре, 38=збери 39=мені 40=образи."
+   },
+   {
+    "who": "stylist",
+    "text": "Гаразд, беру твій вечір: побачення в грузинському ресторані в центрі, дощ і близько +8, таксі, чорні джинси та блуза не червона."
+   },
+   {
+    "who": "her",
+    "text": "У цьому образі заміни взуття на щось без підбора.",
+    "context_only": true
+   },
+   {
+    "who": "stylist",
+    "text": "Підбираю для цього образу взуття без підбора замість шкіряних черевиків.",
+    "result": {
+     "tool": "change_look",
+     "done": false
+    },
+    "context_only": true
+   },
+   {
+    "who": "her",
+    "text": "А якщо завтра буде сухо і плюс п’ятнадцять?",
+    "words": "41=А 42=якщо 43=завтра 44=буде 45=сухо 46=і 47=плюс 48=п’ятнадцять?"
+   },
+   {
+    "who": "stylist",
+    "text": "Сухий день і близько +15 потребує меншого захисту від дощу й холоду. Образи на екрані зібрані для попереднього дня, з дощем і +8. Кнопка «Зібрати ще раз» збере образи для сухого дня з +15, а ці залишаться в «Усі образи»."
+   },
+   {
+    "who": "her",
+    "text": "Чому в першому образі саме ця сумка?",
+    "words": "49=Чому 50=в 51=першому 52=образі 53=саме 54=ця 55=сумка?"
+   }
+  ],
+  "removed_by_hand": [
+   "день_тижня"
+  ],
+  "her_profile": {
+   "palette": {
+    "value": {},
+    "source": "код",
+    "from": [
+     "profile.color",
+     "profile.palette"
+    ]
+   },
+   "body": {
+    "height_cm": 168,
+    "girths_cm": {
+     "shoulders": 38,
+     "bust": 92,
+     "waist": 72,
+     "hips": 98
+    }
+   },
+   "colouring": {
+    "eyes": {
+     "source": "self_report",
+     "confidence": 1,
+     "available": false,
+     "status": "self_report",
+     "family": "brown",
+     "families": [
+      "orange"
+     ],
+     "yellow_blue": "yellow",
+     "depth": {
+      "value": "mid_lightness",
+      "source": "self_report",
+      "status": "self_report",
+      "confidence": 1
+     }
+    },
+    "hair": {
+     "source": "model_code",
+     "confidence": {
+      "value": 1,
+      "contrast": 1,
+      "chroma": 1,
+      "hue": 1,
+      "undertone": 1
+     },
+     "available": true,
+     "status": "estimate",
+     "families": [
+      "yellow"
+     ],
+     "lightness": 42,
+     "chroma": 24,
+     "depth": {
+      "value": "mid_deep",
+      "source": "self_report",
+      "status": "self_report",
+      "confidence": 1
+     }
+    },
+    "skin": {
+     "source": "model_code",
+     "confidence": {
+      "value": 1,
+      "contrast": 1,
+      "chroma": 1,
+      "hue": 1,
+      "undertone": 1
+     },
+     "available": true,
+     "status": "estimate",
+     "families": [
+      "orange"
+     ],
+     "lightness": 62,
+     "chroma": 25,
+     "depth": {
+      "value": "mid_light",
+      "source": "self_report",
+      "status": "self_report",
+      "confidence": 1
+     }
+    },
+    "undertone": {
+     "class": "warm",
+     "source": "self_report",
+     "confidence": 1,
+     "available": true,
+     "status": "self_report"
+    },
+    "clarity": {
+     "value": "soft",
+     "source": "self_report",
+     "status": "self_report",
+     "confidence": 1
+    },
+    "metal": [
+     "gold"
+    ]
+   }
+  },
+  "tool_result": {
+   "tool": "judge_item",
+   "done": true,
+   "for_day": false,
+   "items": [
+    {
+     "id": 1,
+     "findings": [],
+     "supports": [],
+     "missing": [
+      {
+       "rule": "K-PAL-10",
+       "input": "візерунок"
+      },
+      {
+       "rule": "R-CHEV-08",
+       "input": "мета або мета_зони"
+      },
+      {
+       "rule": "excess.scale_to_person",
+       "input": "масштаб_відн"
+      },
+      {
+       "rule": "palette.print_dominant_hers",
+       "input": "візерунок"
+      }
+     ],
+     "name": "Структурована сумка",
+     "record": {},
+     "description": "Структурована сумка — маленька структурована форма, зерниста шкіра",
+     "source": "her_words"
+    }
+   ],
+   "photos": [],
+   "own_items": [
+    {
+     "record": {
+      "nickname": [
+       "jeans"
+      ]
+     },
+     "name": "у своїх чорних джинсах",
+     "shop": "unknown",
+     "color": "black",
+     "owned": true,
+     "source": "її_слова"
+    }
+   ],
+   "person": {
+    "palette": {
+     "value": {},
+     "source": "код",
+     "from": [
+      "profile.color",
+      "profile.palette"
+     ]
+    },
+    "body": {
+     "height_cm": 168,
+     "girths_cm": {
+      "shoulders": 38,
+      "bust": 92,
+      "waist": 72,
+      "hips": 98
+     }
+    },
+    "colouring": {
+     "eyes": {
+      "source": "self_report",
+      "confidence": 1,
+      "available": false,
+      "status": "self_report",
+      "family": "brown",
+      "families": [
+       "orange"
+      ],
+      "yellow_blue": "yellow",
+      "depth": {
+       "value": "mid_lightness",
+       "source": "self_report",
+       "status": "self_report",
+       "confidence": 1
+      }
+     },
+     "hair": {
+      "source": "model_code",
+      "confidence": {
+       "value": 1,
+       "contrast": 1,
+       "chroma": 1,
+       "hue": 1,
+       "undertone": 1
+      },
+      "available": true,
+      "status": "estimate",
+      "families": [
+       "yellow"
+      ],
+      "lightness": 42,
+      "chroma": 24,
+      "depth": {
+       "value": "mid_deep",
+       "source": "self_report",
+       "status": "self_report",
+       "confidence": 1
+      }
+     },
+     "skin": {
+      "source": "model_code",
+      "confidence": {
+       "value": 1,
+       "contrast": 1,
+       "chroma": 1,
+       "hue": 1,
+       "undertone": 1
+      },
+      "available": true,
+      "status": "estimate",
+      "families": [
+       "orange"
+      ],
+      "lightness": 62,
+      "chroma": 25,
+      "depth": {
+       "value": "mid_light",
+       "source": "self_report",
+       "status": "self_report",
+       "confidence": 1
+      }
+     },
+     "undertone": {
+      "class": "warm",
+      "source": "self_report",
+      "confidence": 1,
+      "available": true,
+      "status": "self_report"
+     },
+     "clarity": {
+      "value": "soft",
+      "source": "self_report",
+      "status": "self_report",
+      "confidence": 1
+     },
+     "metal": [
+      "gold"
+     ]
+    }
+   },
+   "pairings": [
+    {
+     "name": "Блуза з пишними рукавами Гуера",
+     "for_items": [
+      1
+     ],
+     "description": "The caption names a blouse with voluminous sleeves, \"Guera\" (Гуера in Cyrillic).\n\nThe blouse is a fitted, shirt-style top in a vivid magenta or fuchsia shade. The fabric looks like a smooth, crisp cotton or cotton-blend poplin with a matte finish and enough body to hold its shape. It has a classic collar that stands up slightly at the back and lies open at the front, with a narrow button placket running down the center front. The buttons are concealed or tone-on-tone, so they blend into the fabric.\n\nThe defining feature is the sleeves. They are long, very full balloon sleeves that gather tightly at the wrist, forming a snug cuff band that is not visibly fastened with a button. Above the cuff the fabric billows out generously, and the fullness is concentrated around the upper arm and shoulder, with a gathered, rounded silhouette. In the back view the sleeves look like they taper from a wide puffed shoulder area down toward the forearm, so the sleeve appears to be roughly three-quarter length or slightly longer, depending on how the arm is positioned.\n\nAt the waist the blouse has a peplum-like cut. A long fabric tie belt, the same magenta as the blouse, wraps around the waist and fastens in a front bow or knot. The tie ends hang down to about mid-thigh. The bodice is fitted through the waist and the section below the tie flares slightly over the hips, which adds structure and a defined waistline.\n\nThe hem appears to end at or just below the waist, so the blouse is cropped or short-line rather than tunic-length. The overall look is structured, feminine, and bold, with strong color, dramatic sleeve volume, and a cinched, tailored waist."
+    },
+    {
+     "name": "Блуза жіноча класична база довгий рукав",
+     "for_items": [
+      1
+     ],
+     "description": "The item named in the caption is a women's classic basic blouse with long sleeves (Ukrainian: \"Блуза жіноча класична база довгий рукав\"). It is a long-sleeved top in a muted sage green, with a soft matte fabric that looks like a lightly textured woven blend with a subtle herringbone or twill feel. The neckline is a simple round crew neck, sitting close to the base of the neck, and the shoulders are set in with a fitted, clean seam. The body is relaxed but not oversized, falling straight to the hip with a slightly loose, easy drape. The long sleeves are fairly full at the upper arm and narrow toward the wrist, where they gather into a close cuff or hem with a small elastic-like finish. There appear to be no visible buttons, pockets, collar, or embellishments on the front, giving it a minimal, understated look."
+    },
+    {
+     "name": "Шорти CHOCO вовняні",
+     "for_items": [
+      1
+     ],
+     "description": "The item is a pair of high-waisted brown shorts with a matte, dense wool-look fabric in a warm chocolate or mocha shade. In the flat-lay photo on a white background, the front has a smooth waistband and two vertical seam lines running from the waist down through the panels, which give the shorts a slightly structured, A-line shape. The hem has a layered, flared look: a second, shorter piece of the same fabric sits beneath the outer edge and peeks out at the bottom, so the shorts read somewhat like a short skirt with a overlay. The back, shown in the same flat-lay photo, has a plain high waist with no visible decoration.\n\nOn the model, the shorts sit at the natural waist or just above it and end high on the thigh. The fabric looks soft and slightly textured, with a subtle fuzziness rather than a glossy finish, and it holds its shape without clinging. The seams are clean and understated, with no visible pockets, belt loops, or hardware in the photos."
+    },
+    {
+     "name": "Молочні подовжені штани-палаццо з віскозою",
+     "for_items": [
+      1
+     ],
+     "description": "The item in the caption is the wide-leg palazzo trousers, which are a creamy off-white, close to milk-white. They have a high waist and long, straight legs that flare gradually from the hip to a full, floor-length hem that covers the ankles and nearly reaches the shoes. The front has pleats at the waistband that fall into a sharp center crease down each leg, giving a tailored, structured look. The fabric appears smooth and matte, with a soft, fluid drape that suggests a lightweight woven blend, consistent with the viscose mentioned in the caption. The waistband sits neatly at the natural waist and looks flat and clean."
+    },
+    {
+     "name": "Сукня з високою горловиною бежева",
+     "for_items": [
+      1
+     ],
+     "description": "The item named in the caption is a beige high-neck dress (Сукня з високою горловиною бежева, which translates to \"beige dress with a high neckline\"). It is a knitted, long-sleeved midi-length dress in a soft, heathered oatmeal or light beige tone, with subtle flecks of darker and lighter yarn giving it a slightly textured, melange look. The fabric appears fine-gauge, soft and fuzzy, consistent with a wool or wool-blend knit.\n\nThe defining feature is the funnel or roll neckline, a tall turtleneck-style collar that sits high around the neck and folds softly outward at the top. The collar is ribbed, and the ribbing continues down the cuffs of the long fitted sleeves and along the hem, which falls to about mid-calf or just below the knee.\n\nThe silhouette is straight and column-like. The bodice is close-fitting through the chest and shoulders without a visible waist seam or belt, and the dress skims the body down to a slightly narrower A-line-to-straight hem with no visible slit, pockets, buttons, or embellishment. The shoulder seams sit at the natural shoulder line, and the sleeves are set-in and fitted to the forearm, ending in narrow ribbed cuffs."
+    },
+    {
+     "name": "Сукня",
+     "for_items": [
+      1
+     ],
+     "description": "The dress is black, with long, full sleeves that gather into fitted cuffs at the wrist. It has a loose, blouson-style bodice and a rounded neckline at the front, where a short tie or cord hangs from the center. A matching fabric sash ties at the waist and falls to the sides, which gives the dress a defined waist. The skirt is straight to slightly flared and reaches roughly to the mid-calf.\n\nThe dress is decorated with embroidery in red, orange, yellow, and green. On the upper sleeves and the shoulder area, the embroidery forms curving, paisley-like motifs with stylized flowers and leaves. On the front and back of the skirt, a large oval medallion sits near the hem on each side, with a scalloped red-orange border, a yellow-green inner band, and dense floral and leaf designs. The embroidery is bold and high in contrast against the black fabric. The fabric appears to be a matte, lightweight woven material, possibly linen or a linen blend, with a slightly textured surface."
+    },
+    {
+     "name": "Костюм штани палаццо + жилетка бургунді",
+     "for_items": [
+      1
+     ],
+     "description": "The item is a burgundy two-piece suit set: a sleeveless waistcoat (vest) and high-rise palazzo trousers, both in the same deep wine-red shade and fabric.\n\nThe waistcoat has a deep V-neckline and armholes cut high on the sides. It is single-breasted and fastens down the front with four small dark buttons, visible in several of the photos. Its fitted silhouette follows the body through princess-style seams, and it ends at the natural waist with a shallow, pointed hem at the front and a slightly longer back. The fabric looks like a smooth, matte woven material with a gentle drape and no visible pattern, texture, or embellishment.\n\nThe trousers are wide-legged palazzo cut, with a high waist and a flat front, though they are pleated at the waistband. Double pleats fall from the waist over the hips, giving structure at the top before the fabric flows freely down the legs. Side pockets are set into the seams, and the front has a concealed fastening at the waist. The legs are long and straight, with a generous width from hip to hem, and the hem falls to the floor, pooling slightly at the ankle. The trousers share the vest's matte finish and color, so the two pieces read as a coordinated suit."
+    },
+    {
+     "name": "Рожевий костюм із шортами прямого крою",
+     "for_items": [
+      1
+     ],
+     "description": "The item is a pink two-piece lounge set, consisting of a zip-front bomber-style jacket and matching straight-cut shorts. Both pieces are made from a bright, saturated pink terry-type fabric with a raised, embossed all-over pattern of small repeating logo-like motifs.\n\nThe jacket has a stand-up ribbed collar in a slightly deeper pink, a full-length front zipper with a small metal pull at the top, and long sleeves finished with matching ribbed cuffs. The hem is also a ribbed band in the same deeper pink, which sits at the waist. The chest has a small rectangular patch pocket with a tonal embossed label or logo at the center. The fabric has a soft, plush texture visible in the close-up detail.\n\nThe shorts have an elasticized pull-on waistband in the same pink fabric, a straight, relaxed leg with a short inseam, and a contrasting deeper pink trim along the edges of the legs. They appear to sit at the upper thigh and have the same embossed pattern as the jacket.\n\nBoth pieces are displayed on a dress form against a plain light background, so the set reads as a coordinated, matching outfit in one uniform color."
+    },
+    {
+     "name": "Жіночий однотонний пуховик casual з качиним пухом та пером Basic",
+     "for_items": [
+      1
+     ],
+     "description": "The jacket is a single-colour, cream or ivory piece with a matte-to-slightly-satin finish. It has a tall stand-up collar and a full-length front zipper with a light, flat tape. Its surface is quilted in an embossed geometric pattern of angled, trapezoidal channels that form a V-shaped, lattice-like design across the chest, sides, sleeves, and back. The pattern is most visible in the back view and the close-up, where the raised channels stand out against the flatter panels between them.\n\nThe cut is relaxed and boxy, with long, straight sleeves that end in plain cuffs. At the front there are two wide patch-style pockets set low on the torso, with the quilted pattern continuing over them. A horizontal band runs across the lower body, and the hem appears slightly longer at the back, falling somewhat below the hip. The silhouette is loose and roomy through the torso, and the jacket looks light and padded rather than structured. The images do not show the fill itself, so the down and feather content described in the caption cannot be confirmed visually."
+    },
+    {
+     "name": "Жіноче вовняне пальто бордо, класичний стиль, англійський комір Rafaello",
+     "for_items": [
+      1
+     ],
+     "description": "The item is a long, double-breasted women's coat in a deep burgundy or wine color with a matte, wool-like finish. The caption describes it as a classic wool coat with an English collar, and the photos show a notched lapel with wide, sharp lapels that fold across the chest.\n\nThe coat is double-breasted, with two columns of four large, self-covered buttons in the same burgundy as the fabric. The most distinctive feature is the waist: a band of vertical pleats or gathered ribbing sits between the chest buttons and the hips, cinching the silhouette at the waist. The shoulders are strongly structured with padded, squared-off shoulder pads that give a pronounced, tailored line. The sleeves are long and fairly straight, with a button detail at the cuff, which is visible in the back view.\n\nThe coat falls to a long, column-like length, reaching roughly to the ankle or just above it. The front is smooth and unadorned below the waist, and the side view shows a slit at the back hem. A rectangular beige label with dark lettering is stitched to the outside of the left sleeve cuff, and a small branded tag is visible at the shoulder seam."
+    },
+    {
+     "name": "Челсі осінні бежеві з натурального спилку-замші",
+     "for_items": [
+      1
+     ],
+     "description": "These are beige Chelsea boots in suede, the style the caption describes as autumn beige genuine split-leather suede. The upper is a soft, matte taupe-beige with a fine nap and a slightly warm, greige tone. Each boot has a pull-on construction with a tall shaft that rises to just below the knee. On the inner sides, a band of lighter cream-beige elastic runs from the top of the shaft down toward the sole, creating the classic Chelsea gusset. A small loop of the same suede sits at the back of the collar as a pull tab. The toe is rounded and fairly full, and the vamp is smooth and unadorned.\n\nThe sole is a chunky lug style with a low, sturdy block heel of roughly 3 to 4 centimeters. It has two layers: a darker taupe outsole with deep, widely spaced treads, and a lighter cream-colored midsole band that runs around the edge of the sole. The overall look is sleek but heavy-set, with a stacked, slightly rugged profile. In the model photos, the boots are worn beneath cuffed dark-wash jeans, and the suede's muted tone reads as a neutral that pairs with the beige jacket and white top, though the other clothing is not part of this item."
+    },
+    {
+     "name": "Жіночі черевики Attizzare велюрові коричневі",
+     "for_items": [
+      1
+     ],
+     "description": "The item is a pair of women's ankle boots in brown suede, matching the caption's description of brown velour (suede). The upper is a soft, slightly napped tan-brown suede that looks like a warm camel or taupe. The boots have a chunky platform sole in a lighter, dusty pink-beige rubber with deep, evenly spaced ribbing along the sides and a star-shaped tread pattern on the underside. The sole is thick, lifting the heel and toe well off the ground.\n\nThe shaft is short, reaching just above the ankle, and the collar is trimmed with a fold-over band of cream-beige faux shearling with tight, curly fleece texture. The collar's inner side shows the same soft fleece lining. Across the front of the boot, two lengths of chunky, braided knit cord in a pinkish-cream, slightly fuzzy yarn cross over the top of the vamp and tie in front, fastened with small metal hooks or eyelets. The toe is rounded and moc-style, with a stitched seam outlining a slightly raised panel of suede. A small suede pull loop sits at the back of the heel, and a thin stitched seam runs down the side of the upper."
+    },
+    {
+     "name": "Пасок з пірʼям шоколад",
+     "for_items": [
+      1
+     ],
+     "description": "The item is a chocolate-brown feather belt. It is a wide band of matte-satin ribbon, roughly 4 to 5 centimeters across, in a warm, slightly mauve-tinged chocolate shade. It sits at the natural waist, over the sweater. At the front, a small gold-toned emblem or logo is set into the ribbon just off center. Along the lower edge of the ribbon, a dense band of soft, fluffy feathers in the same chocolate tone hangs down and overlaps the top of the garment beneath. The feathers look full and slightly wispy, with fine, curling barbs, and they fall unevenly, giving a textured, airy edge. In the back views, the belt is tied in a loose bow at the center back, with two long satin tails that hang nearly to the hem of the skirt. The feather trim continues around the back, though it looks sparser there, with a few individual plumes escaping near the knot. The ribbon has a smooth, slightly sheen finish that catches light softly, and it is cinched snugly enough to hold its shape at the waist."
+    },
+    {
+     "name": "Пасок з пірʼям слива",
+     "for_items": [
+      1
+     ],
+     "description": "The item is a plum-colored belt with feather trim. It is a wide sash of smooth, matte-satin fabric in a deep, saturated eggplant-purple shade. In the photos it sits at the waist, with the band fitting snugly around the natural waistline. A soft, full fringe of feathers, dyed to match the belt, hangs from its lower edge and falls over the hips. The feathers look like ostrich plumes: long, fluffy, and dense, with a slight wispy movement. The belt ties at the back in a bow with short tails, visible in the side view, and the satin has a subtle sheen where it catches the light. The overall look is luxurious and evening-appropriate, with the feather trim adding texture and volume to the waist."
+    },
+    {
+     "name": "Берет класичний з кашеміром чорний",
+     "for_items": [
+      1
+     ],
+     "description": "The item is a black classic beret made of a soft, brushed material that looks like wool blended with cashmere. It has a matte finish with a slightly fuzzy surface. The crown is a smooth, rounded dome with a faint seam running around where it meets the band. A small, flat stem of the same fabric sits at the top center, a traditional feature of French-style berets. The base has a slightly raised, folded rim that gives the hat a neat, finished edge and a little structure. There are no buckles, pins, embroidery, or other decoration, and the color is a deep, even black throughout.\n\nIn the two styled photos, a model wears the beret pushed slightly to one side and set close to the head, with the crown sitting high and the back and sides following the shape of the skull. The fabric looks soft and light enough to sit neatly without bulk. In the third photo, the beret is shown alone on a plain light background from a side angle, which makes its profile clear: a broad, slightly domed top that tapers to a narrower band, with the stem at the apex and the rim along the bottom."
+    },
+    {
+     "name": "Берет класичний з кашеміром коричневий",
+     "for_items": [
+      1
+     ],
+     "description": "The item is a classic beret in a warm brown shade, and the caption (in Ukrainian) indicates it is made with cashmere.\n\nIn the worn photos, the beret sits high and slightly tilted on the head, with a fairly structured, rounded crown that flares out evenly around the edge. It has a small, neat stem or nub at the top center, which is characteristic of a traditional beret. The fabric looks soft and slightly brushed, with a fine, matte nap that catches the light in a subdued way, consistent with a wool-cashmere blend. Its color is a deep chocolate or espresso brown, with subtle tonal variation where the light falls on it.\n\nIt has a flat, circular top that slopes down to a folded, slightly raised band around the base. The brim is soft rather than stiff, and the surface looks dense and evenly finished, with no visible patterns, logos, embellishments, or hardware. The stem at the crown is a small, ribbed or knitted-looking knob in the same brown.\n\nOverall, this is a plain, minimal beret with a soft, dense, brushed texture, a rounded and fairly full silhouette, and a uniform dark brown color."
+    },
+    {
+     "name": "Вовняний двосторонній шарф бордового кольору Кені",
+     "for_items": [
+      1
+     ],
+     "description": "The item is a red neck scarf, shown folded into a crossed, loosely wrapped shape against a plain white background. The outer side is a glossy, slightly sheen-finished quilted fabric with a diagonal diamond stitch pattern. Its color is a deep, saturated red that leans toward burgundy in the shadowed folds. The reverse side shows at the upper folded edge, where it has a dense, curly pile in a darker wine-red shade, resembling sherpa or teddy-style fleece. This visible lining supports the caption's description of a reversible scarf. A small rectangular tag or logo plate is visible near the lower end, and the fleece edge peeks out along the border of the tail. The outer shell looks like a smooth synthetic or satin-like material rather than a knitted or woven wool, so the appearance doesn't clearly confirm the \"wool\" in the caption. The piece is compact and padded, suggesting a warm, structured accessory rather than a lightweight one."
+    },
+    {
+     "name": "Шарф кашемір двосторонній",
+     "for_items": [
+      1
+     ],
+     "description": "The item is a long, rectangular scarf in a double-sided cashmere-style fabric, with one face in a warm sand or beige tone and the other in a pale grayish-white or cool ivory. In the photo the model drapes it diagonally across her shoulders and chest, so the beige side shows across the front and the lighter side falls behind and along the arm on the right of the image. The fabric looks soft, smooth and slightly brushed, with a fine, even weave and a subtle matte sheen typical of cashmere or cashmere-blend wool. Both edges are finished with a neat, straight hem, and the short ends are left open as long, slightly uneven fringe in the same color as the beige side, with a few threads visible where the fringe meets the body of the fabric. A small rectangular label or tag is stitched near one lower corner on the lighter side. The scarf is wide and generously sized, enough to wrap around the shoulders or fold into a shawl. Its color blocks meet along a soft diagonal line, and the overall look is neutral, understated and suitable for layering over darker knitwear, as the model is wearing a charcoal-gray knit dress with a high neck."
+    },
+    {
+     "name": "Сережки TEXTURA золоті",
+     "for_items": [
+      1
+     ],
+     "description": "The caption names a pair of TEXTURA earrings, but only one earring appears in the photo. It is a gold-toned hoop, roughly the size of a small bangle, with a glossy, polished finish. The outer surface has a subtle, uneven, organic texture with soft ridges and dips that catch the light, which fits the name TEXTURA. The hoop closes with a hinged latch at the top: a small curved clasp with a visible pin, the kind used on hinged huggie-style hoops. On the inside of the band, the word \"BECOME\" is engraved in capital letters. Only part of the word is clearly legible in this shot, with the first letter partly hidden by the curve of the hoop."
+    },
+    {
+     "name": "Зелені кліпси з логотипом",
+     "for_items": [
+      1
+     ],
+     "description": "Caption: \"Зелені кліпси з логотипом\" (green clip-on earrings with logo).\n\nThe photo shows a pair of round, flat earrings set against a plain light grey background. Each piece is a shiny, glossy disc in a deep green shade, close to a dark teal or bottle green. The surface has a lacquered, enamel-like finish that catches the light softly. Each disc carries the white \"miu miu\" wordmark, set in a stacked, two-line arrangement with the letters in a rounded, slightly stylized sans-serif. The two earrings are identical and sit side by side, both facing the camera. The edges look smooth and slightly raised, with no visible stones or extra decoration. The backs are not shown, so the fastening type cannot be confirmed from this image, though the caption describes them as clip-ons."
+    },
+    {
+     "name": "Чокер з річних перлів Ptashka Gold",
+     "for_items": [
+      1
+     ],
+     "description": "The item is a choker strung from small, round freshwater pearls, as the Ukrainian caption \"Чокер з річних перлів\" indicates. In the photo it lies in a shallow arc draped over a brown, smooth stone, with the beads closely spaced in a single strand. The pearls are a soft, creamy white with a slight warm tint and a gentle sheen, and they look fairly uniform in size and shape.\n\nAt the center of the strand hangs a small gold-toned charm, a compact, curved element that looks like a small loop or hook. It has a polished, warm metallic finish that contrasts with the pearls and stands out against the dark brown background. The overall look is delicate and minimal, with the thin strand and the single small gold accent as the only decorative details."
+    },
+    {
+     "name": "Чокер Елейн з кришталевих страз пудровий",
+     "for_items": [
+      1
+     ],
+     "description": "The item is a choker of pale pink crystal rhinestones with long black satin ribbon ties. In the product photo on a plain white background, the band is a row of closely set pink crystals, mostly oval and round, in a light powder-pink tone. They sit in gold-toned settings or links, which show between the stones. At the center top, a small black satin bow ties the band together, and from it hang four long, narrow black ribbon tails, two on each side, that fall well past the bottom of the band, ending in pointed or angled tips. The ribbon has a matte-to-soft sheen and looks like a grosgrain or satin weave.\n\nIn the first photo, a model wears the choker snugly around her neck, with the crystals catching light along the band. The ribbon ends are tied at the back of her neck and hang down over her bare upper back, with the black fur of a wrap or coat on her shoulders. The choker sits close to the neck, so the ribbons are the main visible feature below the band."
+    },
+    {
+     "name": "Браслет комбінований з камінням (Other Brand) Other Brand",
+     "for_items": [
+      1
+     ],
+     "description": "The bracelet is a rigid, open cuff with a smooth, polished yellow-gold finish. Its cross-section looks round, so it reads as a thick wire or tube bent into a C-shape, with a clear gap at the back of the wrist. Along the outer face of the cuff runs a narrow dark strip, deep navy or black, that looks like an inlaid band or dark stone setting, and it contrasts sharply with the gold. At the front of the bracelet, where it sits on the top of the wrist, there is a raised ornamental element: several stacked rings or bands in silver-grey and dark tones wound around the cuff, giving it a knotted, coiled look. Its metal appears lighter and cooler than the gold, so it may be a different metal or finish. The caption mentions stones, but I cannot make out any distinct gemstones in these photos, only the dark inlay and the banded detail, so I can't confirm the exact stones or how many there are. In the photos the bracelet is worn on a slender woman's wrist, with a blurred blue-and-white background suggesting a sunny outdoor setting."
+    },
+    {
+     "name": "Браслет Rockstud зі шкіри",
+     "for_items": [
+      1
+     ],
+     "description": "The item is a Rockstud leather bracelet, shown in a bright hot pink, close to neon, with a matte, smooth-grained leather finish. It is a narrow strap, roughly a centimeter wide, that closes with a gold-tone rectangular buckle. The buckle has a squared frame and a central tongue, and the strap passes through it with a short keeper loop on the side.\n\nThe strap is decorated with the Rockstud motif. Along both edges run small pyramid-shaped studs, and across the top surface sit four round, domed gold-tone studs spaced evenly, with a pair of small holes near the buckle end for adjusting the fit. The studs look slightly bronzed or antiqued rather than bright yellow gold, matching the buckle's metal tone."
+    },
+    {
+     "name": "Золота каблучка Ice Cube",
+     "for_items": [
+      1
+     ],
+     "description": "The image shows a women's wedding-style band in a silvery white metal, most likely white gold or platinum, with a polished, slightly satin-finished surface. The band is fairly wide, roughly 4 mm, and has a flat-topped, faceted profile. Its outer surface is divided into a row of five square-set sections, each framed by a raised, angular bezel. Between the sections are narrower vertical bars with beveled edges, which give the ring a stepped, geometric look that matches the \"Ice Cube\" name in the caption.\n\nFive small round, colorless stones sit in the square settings across the top of the band. The center stone is slightly larger than the other four, and all of them are set flush or slightly raised within their frames, with a visible rim around each one. The stones appear to be diamonds, catching light with a bright, white sparkle. The inside of the band is not visible in the photo, so its finish and any engraving cannot be judged."
+    },
+    {
+     "name": "Потрійна каблучка із кристалами",
+     "for_items": [
+      1
+     ],
+     "description": "The item is a ring, and the caption (in Ukrainian, \"Потрійна каблучка із кристалами\") calls it a triple ring set with crystals. What appears in the photo is a single ring that combines three bands into one piece.\n\nThe ring is shown against a plain light grey background, photographed from the side so the band's layered construction is clearly visible. It has three intertwined bands that cross over one another in a loose criss-cross pattern, forming an open, wrapped look.\n\nThe bands differ in metal and finish. The top band is a warm yellow gold tone with a smooth, polished surface and a slightly rounded profile. The bottom band is a cool silver or white metal, also smooth and polished, and it sits behind the gold band where the two cross. A third band runs through the middle, and it is set with small round clear crystals or stones along its length. These stones look like brilliant-cut sparkling stones, and they are arranged in a single row with tiny prong or bead settings. The middle band appears to be silver-toned, which sits between the gold and the lower silver band.\n\nThe lowest band is also fully set with a continuous row of small round clear stones, set closely together in a pavé-like line. This band appears silver or platinum toned, and it gives the ring its most sparkling area along the lower edge.\n\nOverall, the ring is medium-width, with a bold, sculptural profile that is wider than a simple band. The mix of yellow and white metals, combined with the rows of clear crystals, gives it a glamorous, layered look. The stones are colorless and reflect light, and the piece appears to be a fashion or costume style rather than a fine jewelry piece, judging by the uniform sparkle and the lightweight, polished metal finish."
+    },
+    {
+     "name": "Золотиста брошка із декором",
+     "for_items": [
+      1
+     ],
+     "description": "The item is a gold-tone brooch, and the caption (\"Золотиста брошка із декором,\" Ukrainian for \"gold-colored brooch with decoration\") matches what is shown.\n\nThe brooch has an elongated, roughly oval-to-diamond silhouette, about twice as wide as it is tall, with pointed tips at both ends. Its base metal is a warm gold tone with a slightly antiqued, lightly burnished finish, and its openwork and filigree-like detailing give it an ornate, vintage-inspired look.\n\nAt the centre sits a large, round, lustrous off-white faux pearl set within a gold ring of tiny beaded or scalloped metalwork. Radiating outward from the centre are gold rosette or floral motifs, and the surrounding frame is studded with small clear crystals or rhinestones in a pavé-like arrangement. On either side of the centre, a pair of larger round, pale pearl-like stones is set in a clustered group with smaller clear stones around them, adding to the symmetry. The outer tips are edged with more small sparkling stones, and the back of the piece is not visible, so the fastening (pin or clasp) cannot be confirmed from these images."
+    },
+    {
+     "name": "В’язана троянда-брошка біла",
+     "for_items": [
+      1
+     ],
+     "description": "The item named in the caption is the white knitted rose brooch, the white flower that sits on the cardigan. Its body is a fine, slightly textured white knit with a rounded, layered look, made of several loosely gathered, petal-like folds that wrap around a small center. It is pinned or attached to the front left shoulder and upper chest area of the pink cardigan, and in several photos it sits just above the pink tulle-like rose, partly overlapping it. Its edges are soft and ruffled, and the knit is open enough that light passes through in places, giving it a delicate, airy appearance.\n\nThe white rose is the bloom closest to the shoulder, and in the close-up shots its fabric looks like a fine mohair or similar knit, with a slightly fuzzy, matte surface rather than a glossy one."
+    },
+    {
+     "name": "Обруч Дейзі айворі",
+     "for_items": [
+      1
+     ],
+     "description": "This is an ivory headband in a padded, wide style, which the caption identifies as the \"Daisy\" design. The band is covered in a cream fabric with a faint sheen, and it curves into a smooth arch. Its outer surface carries the decoration: several daisy-like flowers with five or six petals, each embroidered in metallic silver-grey thread and set with a faceted grey crystal at the center. Between the flowers are round, prong-set crystals in a smoky grey tone, each framed in gold-toned metal. The flowers and stones appear evenly spaced along the top and down both sides, with a few partly hidden at the far edges in the first photo. The inner side of the band is lined with a plain, slightly ribbed cream fabric, and the ends show the thin structural frame beneath the padding. In the second photo, a small label is visible on the inside edge, but its text is too small and blurred to read."
+    },
+    {
+     "name": "Бант Маргарет зі стразами зелений",
+     "for_items": [
+      1
+     ],
+     "description": "The item is a green hair bow with crystal embellishment, and its caption names it as the \"Margaret\" bow in green. It is a single hair accessory, a bow with a metal clip on the back.\n\nThe bow's loops are made of a bright, lime-leaning green satin with a smooth, slightly glossy surface. The fabric is folded into two wide, rounded loops that flare outward and upward, with soft creases where the satin gathers at the center. A narrow black satin band wraps the middle, forming the knot that holds the loops together.\n\nBeneath the knot, long black ostrich feathers hang down on both sides. They are full and fluffy, fanning out and tapering to fine, wispy tips, and they cover much of the lower half of the bow.\n\nAcross the center of the bow, a sprig-like arrangement of crystals sits over the green satin and the black knot. The stones are marquise-cut, pointed at both ends, and set in a pattern that splays outward from the middle like a branch or leaf spray. They appear clear or pale, with gold-toned accents mixed in among them, giving a sparkly, slightly warm glint.\n\nOn the reverse side, the bow is attached to a gold-toned metal barrette clip with two spring arms and a flat plate, and a small label on the clip is engraved with the name \"ELENA HONCH.\"\n\nIn the first photo, the bow is worn in a low ponytail. A separate black satin bow with crystal sprigs sits above it at the top of the ponytail, along with a hoop earring visible at the side."
+    },
+    {
+     "name": "Рожеві рукавички зі шкіри з биркою",
+     "for_items": [
+      1
+     ],
+     "description": "The item is a pair of pink leather gloves, and the caption (in Ukrainian) describes them as pink leather gloves with a tag. Both gloves are shown laid out flat side by side on a plain light gray background, palms facing the viewer, fingers pointing upward.\n\nThe gloves are a vivid, saturated fuchsia or raspberry pink. The leather has a smooth, slightly glossy finish. Across the back of each glove and fingers, there is a tone-on-tone floral pattern, likely laser-cut or perforated, with stylized flower and leaf outlines that appear to be a darker magenta or burgundy stitched or pressed design. The pattern runs over the fingers and extends down onto the hand area.\n\nEach glove has five fingers and a thumb that splays outward from the side. The cuffs are short, ending at the wrist, and each has a small thin cord or drawstring with a little knot or tab at the lower edge, which appears to be used to cinch or adjust the opening. The stitching is visible along the finger seams in a matching tone. The gloves look like a short, fitted style rather than long opera-length gloves.\n\nNo visible tag is clearly legible in these images, though the caption mentions one."
+    },
+    {
+     "name": "Шкіряні чорні рукавички з хутром лисиці",
+     "for_items": [
+      1
+     ],
+     "description": "The item is a pair of women's leather gloves in black, with a fur cuff of fox fur. Each glove is made of smooth, black, lightly sheened leather (it looks like lambskin or similar fine leather) and has five separate fingers with a thumb, cut to a close, fitted shape. The gloves appear unlined or lightly lined and are shown laid flat, palm side up, on a plain light grey background, with the fingers pointing downward and the wrists toward the top of the frame.\n\nThe cuffs are a wide band of fox fur that sits above the leather hand portion. The fur is long-haired and full, with a layered coloring that runs from darker brown and charcoal at the base near the leather to lighter cream, beige and silvery-white toward the top edge. The tips of the guard hairs are pale, giving the fur a soft, frosted, multi-toned look. The fur band is substantial, roughly the width of the hand section, and appears to be attached directly to the leather at the wrist opening, so the gloves read as a classic leather glove with a fur gauntlet or trim.\n\nThe overall look is luxurious and winter-oriented, with a sleek, dark leather hand combined with a voluminous, natural-toned fur cuff."
+    }
+   ],
+   "unread": []
+  }
+ },
+ "відповідь": "{\"reply\":\"Для цього пункту в застосунку немає перевірки, тож це мій погляд стилістки: маленька структурована сумка зі зернистої шкіри тримає форму й додає образу акуратності. Колір сумки мені невідомий, тому не скажу, як він лягає на твоє тепле м'яке забарвлення, а розмір на тобі можна оцінити лише з розмірів самої сумки: надішли фото або назви колір і розмір. Те, як такий крій працює на твоїй фігурі, залежить від того, на що ти хочеш звернути увагу або відвести її, то на що саме?\"}"
+}
