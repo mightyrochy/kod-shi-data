@@ -10,12 +10,14 @@ def схема(фото):
     рядок = {"type": "string", "minLength": 1}
     код = {"type": "object", "properties": {поле: {} for поле in запис.поля_моделі(None)}, "additionalProperties": {}}
     мірка = {"type": "object", "required": ["label", "value"], "properties": {"label": рядок, "value": рядок}}
+    # Порядок полів — порядок відповіді моделі. Вкладене стоїть першим, а річ і запис закінчуються простим полем
+    # (рядок чи перелік рядків): тоді кінець речі — одна закривна дужка, а не стос, де модель губить одну (#6593).
+    запис_речі = {"type": "object", "required": ["code"], "properties": {
+        "code": код, "shop_says": код, "from_shop": {"type": "array", "items": рядок},
+        "shop_measurements": {"type": "array", "items": мірка}, "description": рядок}}
     значення = {
-        "id": рядок, "name": рядок,
+        "record": запис_речі, "id": рядок, "name": рядок,
         "photos": {"type": "array", "minItems": 1, "items": {"type": "string", "enum": list(фото)}},
-        "record": {"type": "object", "required": ["code"], "properties": {
-            "code": код, "from_shop": {"type": "array", "items": рядок}, "shop_says": код, "description": рядок,
-            "shop_measurements": {"type": "array", "items": мірка}}},
     }
     return {"type": "object", "required": ["items"], "properties": {"items": {
         "type": "array", "items": {"type": "object", "required": ["id", "photos", "record"],
