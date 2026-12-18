@@ -1234,16 +1234,16 @@ def _текст_другої_відповіді(відп, спроба=1):
     код бере його цілим. Порожнє й JSON, що не є її текстом, — не відповідь. Лише ціле `{"reply": "…"}` — звичка
     моделі, якій перша відповідь ходу була JSON, — лягає текстом `reply`: жінка не бачить сирого об'єкта."""
     текст = (відп or {}).get("текст")
-    текст = текст.strip() if isinstance(текст, str) else ""
-    if not текст:
+    if not isinstance(текст, str) or not текст:
         return None, Збій("порожньо", "ситуація", None, "the second answer is empty", спроба=спроба)
-    if текст[0] in "{[":
-        try:
-            о = json.loads(текст)
-        except ValueError:
-            о = None
-        if isinstance(о, dict) and set(о) == {"reply"} and isinstance(о["reply"], str) and о["reply"].strip():
-            return о["reply"].strip(), None
+    try:
+        значення = json.loads(текст)
+    except ValueError:
+        return текст, None
+    if isinstance(значення, dict) and set(значення) == {"reply"} and isinstance(значення["reply"], str) \
+            and значення["reply"]:
+        return значення["reply"], None
+    if isinstance(значення, (dict, list)):
         return None, Збій("не_текст", "ситуація", None, "the second answer is a JSON value, not her message",
                           спроба=спроба)
     return текст, None
