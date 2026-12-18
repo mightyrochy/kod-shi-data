@@ -5225,6 +5225,11 @@ async function тестМоїхОбразівП(){
          && !/loafers_low_heel/.test(параКод.textContent)
          && параКод.querySelector(".змп-річ .назва").textContent === w.eval("ШАБЛОНИ_ЗБОЮ_П.card_item_name_failed"),
          [пара.textContent, параКод.textContent]);
+    /* підпис пари не-купівлі складено з даних пари: її бренд («Gepur») — «свій» у реченні моделі (6480) */
+    const парадП = w.eval(`рядокЗмінноїПари({id: "ж-00502@gepur.com", назва: "Лофери Gepur шкіряні", підпис: "Замінила на лофери Gepur шкіряні.",
+                                            фото: "https://img.example/5.jpg"})`);
+    тест("змінна пара не-купівлі: підпис моделі з брендом пари лишається цілим",
+         (парадП.querySelector(".змп-підпис") || {}).textContent === "Замінила на лофери Gepur шкіряні.", парадП.textContent);
     const вузол = d.createElement("span");
     w.eval("window._прозаВузол = null"); w._прозаВузол = вузол;
     w.eval("прозаП(window._прозаВузол, 'Шкіряна сумка', new Set())");
