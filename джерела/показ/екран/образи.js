@@ -118,7 +118,7 @@ function малюватиРядокВипадку(шматки){
     const s = ел('span');
     const ік = іконкаШматкаВипадку(ш);
     if (ік) s.appendChild(іконка(ік));
-    const тв = document.createTextNode(''); текстЖінціП(тв, ш.текст, 'card_scheme_failed', своїЕкрануП(), 'data'); s.appendChild(тв); к.appendChild(s);
+    const тв = document.createTextNode(''); текстЖінціП(тв, ш.текст, 'card_scheme_failed', 'data'); s.appendChild(тв); к.appendChild(s);
   });
 }
 function разомРядок(рз, сума){
@@ -139,7 +139,7 @@ function межіЯдраП(){
   const е = $('обр-межі'); if (!е) return;
   const уривки = межіЯдраП();
   текстЖінціП(е, уривки.length ? 'Твої межі враховано: ' + уривки.map(у => '«' + у + '»').join(', ') + '.' : '',
-              undefined, своїЕкрануП());
+              undefined);
   е.style.display = уривки.length ? 'block' : 'none';
 });
 
