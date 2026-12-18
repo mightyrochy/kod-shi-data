@@ -18,7 +18,8 @@ def _день_етапів(формальність_вечері="smart", без
     вечеря = {"place": "restaurant_upscale", "outdoors": False, "part_of_day": "evening",
               "quote": "ввечері святкова вечеря в ресторані"}
     if not без_нагоди_вечері:
-        вечеря.update(occasion="celebration", formality=формальність_вечері, formality_branch="social")
+        вечеря.update(occasion="celebration", formality=формальність_вечері, formality_branch="social",
+                       formality_derived=True)
     факти = {"occasion": ситуації._ф("work", "робота"), "formality": ситуації._ф("neat", "робота")}
     if дрес_код:
         факти["dress_code"] = ситуації._ф(дрес_код, "вечеря")

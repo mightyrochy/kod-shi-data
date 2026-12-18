@@ -204,7 +204,7 @@ window.createMirrorPair = function(R) {
   function bindPiecePhotos(root,pieces,card,named=true){
     root.querySelectorAll('[data-pair-piece-photo]').forEach(img=>{
       const p=pieces[Number(img.dataset.pairPiecePhoto)];if(!p)return;
-      підставитиКадр(img,p,()=>{const text=document.createElement('span');text.textContent=(named&&p.назва)||'Фото недоступне';img.replaceWith(text);});
+      підставитиКадрПлитки(img,p);
     });
   }
   /* Назва речі в рядку діалогу вже є в його заголовку: з розмітки картки лишаються ціна, крамниця й пояснення; посилання

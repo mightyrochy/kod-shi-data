@@ -3399,6 +3399,57 @@ async function тестМоїхОбразівП(){
     дом.window.close();
   }
 
+  розділ("1п-б. ПЛИТКА РЕЧІ БЕЗ КАДРУ ПОКАЗУЄ НАЗВУ, А НЕ ПОРОЖНЕЧУ (#6458)");
+  {
+    /* ЩО ЦЕ ЛОВИТЬ. Живий прохід 17.12: у третьому образі перша плитка звороту порожня — ні кадру, ні назви. `<img>`,
+       що вантажиться, не показує нічого (ні кадру, ні `alt`), а назву на плитку ставило лише вичерпання ряду —
+       після 12 с на кадр і ще стільки на друге коло. Хост, що взяв з'єднання й мовчить (подій нема), лишав плитку
+       порожньою на понад хвилину. Тепер назва стоїть із першого малювання, поки кадр не відкрився. У jsdom картинок
+       ніхто не вантажить: подію кадру, як і в розділі вище, кидає прилад, а розмір кадру (`naturalWidth`) задає він. */
+    const {w,d,дом,помилки}=сторінка();
+    await чекатиНа(()=>w.MirrorRoom?.available(), 'Люстерко не відкрилося');
+    w.eval(`П={ід:'плитка-6458',картки:[{рука:'1',текст:'Образ',опис:'',речі:[
+      {id:'t@0',назва:'Біла футболка',фото:'https://example.com/a.jpg',фото_усі:['https://example.com/a.jpg','https://example.com/b.jpg'],ціна:100},
+      {id:'t@1',назва:'Чорна сумка',фото:'https://example.com/c.jpg',ціна:100},
+      {id:'t@2',назва:'Теплі колготки',фото:null,ціна:100}]}]};
+      Екран.змінити({образ:{поз:0}});
+      document.getElementById('картки').replaceChildren(рендерКартку(0));
+      MirrorRoom.route('образи');`);
+    const host=d.getElementById('mirror-look-sides');
+    await чекатиНа(()=>host.querySelector('[data-ux=pair-piece]'), 'нема плиток комплекту');
+    const плитки=[...host.querySelectorAll('[data-ux=pair-piece]')];
+    const видиме=т=>[...т.childNodes].filter(в=>в.nodeType===1&&!/position:\s*absolute/.test(в.getAttribute('style')||'')||в.nodeType===3&&в.textContent.trim());
+    const текстПлитки=т=>видиме(т).map(в=>в.textContent).join('').trim();
+    тест('кадр ще вантажиться — на плитці стоїть назва речі, а не порожнеча',
+      текстПлитки(плитки[0])==='Біла футболка'&&текстПлитки(плитки[1])==='Чорна сумка', плитки.map(т=>т.innerHTML));
+    тест('річ без жодного кадру — назва одразу, без картинки',
+      текстПлитки(плитки[2])==='Теплі колготки'&&!плитки[2].querySelector('img'), плитки[2].innerHTML);
+    const і0=плитки[0].querySelector('img');
+    і0.dispatchEvent(new w.Event('error'));
+    тест('кадр не відкрився, є наступний — назва лишається, ряд іде далі',
+      текстПлитки(плитки[0])==='Біла футболка'&&і0.src==='https://example.com/b.jpg', [плитки[0].innerHTML,і0.src]);
+    Object.defineProperty(і0,'naturalWidth',{value:1,configurable:true});
+    Object.defineProperty(і0,'complete',{value:true,configurable:true});
+    і0.dispatchEvent(new w.Event('load'));
+    тест('кадр «відкрився» пікселем-заглушкою — картинкою не вважається: назва лишається',
+      текстПлитки(плитки[0])==='Біла футболка', плитки[0].innerHTML);
+    Object.defineProperty(і0,'naturalWidth',{value:900,configurable:true});
+    і0.dispatchEvent(new w.Event('load'));
+    тест('кадр відкрився з картинкою — назва йде, кадр на місці плитки',
+      текстПлитки(плитки[0])===''&&!/position:\s*absolute/.test(і0.getAttribute('style')||'')&&і0.isConnected, плитки[0].innerHTML);
+    const і1=плитки[1].querySelector('img');
+    for(let n=0;n<2;n++)і1.dispatchEvent(new w.Event('error'));
+    тест('усі кадри мертві — кадр іде, назва лишається: плитка не порожня',
+      !плитки[1].querySelector('img')&&текстПлитки(плитки[1])==='Чорна сумка', плитки[1].innerHTML);
+    host.querySelectorAll('[data-ux=pair-piece]')[2].click();
+    тест('діалог речі без кадру показує назву річчю, а не порожнє поле',
+      d.getElementById('mirror-sheet-title').textContent==='Теплі колготки'&&!d.querySelector('#mirror-sheet-content img'),
+      d.getElementById('mirror-sheet-content').innerHTML.slice(0,300));
+    w.MirrorRoom.close();
+    тест('без винятків',помилки.length===0,помилки);
+    дом.window.close();
+  }
+
   розділ("1р. ЗБИРАННЯ: деталі від початку, одна примірка, великий готовий кадр");
   {
     const {w,d,дом,помилки}=сторінка();
