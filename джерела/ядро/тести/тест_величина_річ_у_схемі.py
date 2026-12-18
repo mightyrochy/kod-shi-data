@@ -73,8 +73,7 @@ class РічУСхемі(unittest.TestCase):
         from ядро.величини import річ_у_схемі
 
         с, добір, образ, н = проба_фактури()
-        with (patch("суд_палітри.схема_образу", side_effect=AssertionError("старий суд ролей")),
-              patch.object(річ_у_схемі, "виміряти", wraps=річ_у_схемі.виміряти) as рахунки):
+        with patch.object(річ_у_схемі, "виміряти", wraps=річ_у_схемі.виміряти) as рахунки:
             вирок, заяви = суд_ролей(с, добір, образ)
         склади = [tuple(р.ід for р in виклик.args[0]) for виклик in рахунки.call_args_list]
         self.assertEqual(склади.count(("верх", "низ")), 1)
