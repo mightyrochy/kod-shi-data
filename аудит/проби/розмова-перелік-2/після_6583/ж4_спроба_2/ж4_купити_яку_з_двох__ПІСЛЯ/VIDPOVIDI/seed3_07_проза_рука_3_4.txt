@@ -1,0 +1,23 @@
+── ПРОМПТ (2242 симв.) ──
+{"task": {"role": "You are a personal stylist. Put together one outfit for her case.", "rules": ["Items one per line, garments first, then shoes and accessories: what it is, cut, length, color with its hex code, fabric.", "An outer layer only when the weather needs it; in the warm or hot band there is none.", "Last, why this outfit works, in 3–4 sentences."], "limits": ["Do not name lightness numbers, body measurements or height in numbers, or body-type labels, and do not say you had limits.", "The answer is plain text laid out as the rules say, not JSON."], "language": "English", "answer": "OUTFIT_TEXT", "input": ["\"case\" — her case: the occasion, where and when, the weather, the dress code, her wishes and refusals — as codes, her own words as quotes; do not take an item that goes against her refusals or her words", "\"goal_zones\" — the body zones she wants to draw the eye away from, with any goal; keep these zones quiet; the rest of the look follows goal", "\"person\" — facts about her from her photo and measurements, without conclusions: colors in hex (one per measurement), sizes in cm"]}, "case": {"goal": "not_said", "goal_priorities": "not_said", "goal_zones": "not_said", "intent": [], "wishes": "not_said", "refusals": "not_said", "jewelry": "not_said", "makeup": "not_said", "palette_scheme": "not_said", "named_items": [], "day": {"occasion": "unknown", "role": "unknown", "month": "unknown", "weekday": "unknown", "weather_band": {"value": "frost", "source": "дата"}, "wind_band": "unknown", "precipitation": "unknown", "formality": "unknown", "movement": "unknown", "walk_min": "unknown", "surface": "unknown", "duration_hours": "unknown", "season": {"value": "winter", "source": "дата"}, "formality_range": "unknown", "light": "unknown", "salt": "unknown", "dress_code": "unknown", "weather_band_range": "-8 to below 2 C", "stages": [], "unknown": ["occasion", "role", "month", "weekday", "wind_band", "precipitation", "formality", "movement", "walk_min", "surface", "duration_hours", "formality_range", "light", "salt", "dress_code"]}}, "person": {"skin_hex": "#573c33", "hair_hex": "#221f1c", "eyes_hex": "#472911", "height_cm": 165, "girths_cm": {"shoulders": 112, "bust": 114, "waist": 104, "hips": 114}}}
+
+── ВІДПОВІДЬ (1494 симв., 9.0 с, HTTP 200) ──
+Fine-knit sweater, relaxed V-neck, hip-length, deep burgundy #6B1F2E, merino wool blend
+
+Thermal base layer, fitted crew-neck long-sleeve tee, hip-length, warm ivory #F2E9DA, soft cotton-modal jersey
+
+High-rise trousers, straight leg with a soft pleat front, full length to the ankle bone, charcoal #3A3D40, wool-blend flannel
+
+Single-breasted coat, softly structured shoulders, straight, falls below the knee, camel #B88A5A, wool-cashmere blend
+
+Ankle boots, almond toe, low block heel, mid-calf-height shaft cut just above the ankle, espresso brown #3B2A22, smooth leather with a warm lining
+
+Scarf, wide and generously sized, draped loosely, forest green #2F5D46, soft wool
+
+Knit beanie, close fit with a folded cuff, charcoal #3A3D40, merino wool
+
+Gloves, slim fit, wrist length, espresso brown #3B2A22, lined leather
+
+Shoulder bag, structured medium size, top handle with a strap, espresso brown #3B2A22, grained leather
+
+Why this outfit works: The long camel coat and straight, full-length trousers create one continuous vertical line, which keeps the silhouette clean and balanced while giving real warmth in frost. The burgundy, camel and forest green are deep, rich tones that flatter your dark hair, eyes and warm skin, and the ivory layer near the face brightens the look. The softly draped knit and the flannel trousers skim the body rather than cling, so you stay comfortable and move easily. The layers trap heat, and the hat, gloves and scarf cover the points where cold gets in.
