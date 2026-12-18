@@ -3874,6 +3874,12 @@ if _спільні:
                                               "décolleté and shoulders or back each count as one zone, and a day or "
                                               "business setting admits one, an evening two (values: zones — the bare "
                                               "zone codes; allowed — how many zones the day admits)",
+    # K-PUR-01 — виняток продукту про вузьке призначення: м'яка вісь (`правила_речі.М_ЯКІ`), суд складу цього речення поки не
+    # пише; сон поза домом — межа.
+    "narrow_purpose_off_the_occasion": "the item is made for one narrow purpose that her day does not name: beach or "
+                                       "holiday, home, sport or sleep (values: purpose — the item's purpose codes)",
+    "sleepwear_off_home": "the item is sleepwear and her day is not at home (values: purpose — the item's purpose "
+                          "codes)",
     "dressiness_unknown": "the item record does not give a dressiness level to compare with the occasion",
     "below_event_level": "the item is less dressy than the occasion calls for",
     "above_event_level": "the item is dressier than the occasion calls for",
