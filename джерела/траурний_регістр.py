@@ -344,17 +344,4 @@ def _блиск_кодом(v):
     return v if isinstance(v, int) and not isinstance(v, bool) and 0 <= v <= 3 else None
 
 
-def святкова_оздоба(r):
-    """КОД святкової оздоби речі або None — лише з кодів запису, слів назви не читає.
-
-    `sequin_class` — блиск 3 за шкалою (паєтки, стрази) у будь-якому слоті; обруч і прикраса не з металу —
-    ще й візерунок-код «квітковий» чи «вишивка»: `decorated_hoop` / `decorated_jewellery`. Оздоба, якої
-    коди не називають (пір'я, фатин, бісер…), — невідома, і пул її не знімає."""
-    бл = _блиск_кодом(r.get("блиск"))
-    if бл is not None and бл >= БЛИСК_ПАЄТКИ:
-        return "sequin_class"
-    обруч = str(r.get("тип") or "") in ТИПИ_ТРАУРНОГО_РЕГІСТРУ
-    if (обруч or _прикраса_не_з_металу(r)) and str(r.get("візерунок") or "") in потреба_події(траур=True)["оздоблені_візерунки"]:
-        return "decorated_hoop" if обруч else "decorated_jewellery"
-    return None
 

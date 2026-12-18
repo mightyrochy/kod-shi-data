@@ -1,0 +1,28 @@
+{
+ "версія": 1,
+ "запит": {
+  "model": "claude-sonnet-5-5",
+  "max_tokens": 4000,
+  "messages": [
+   {
+    "role": "user",
+    "content": [
+     {
+      "type": "text",
+      "text": "{\"task\": {\"role\": \"You are a personal stylist. Put together one outfit for her case.\", \"rules\": [\"Items one per line, garments first, then shoes and accessories: what it is, cut, length, color with its hex code, fabric.\", \"An outer layer only when the weather needs it; in the warm or hot band there is none.\", \"Last, why this outfit works, in 3–4 sentences.\"], \"limits\": [\"Do not name lightness numbers, body measurements or height in numbers, or body-type labels, and do not say you had limits.\", \"The answer is plain text laid out as the rules say, not JSON.\"], \"language\": \"English\", \"answer\": \"OUTFIT_TEXT\", \"input\": [\"\\\"case\\\" — her case: the occasion, where and when, the weather, the dress code, her wishes and refusals — as codes, her own words as quotes; do not take an item that goes against her refusals or her words\", \"\\\"goal_zones\\\" — the body zones she wants to draw the eye away from, with any goal; keep these zones quiet; the rest of the look follows goal\"]}, \"case\": {\"her_day_in_words\": \"It is a working day. She spends the day at the office.\", \"goal\": \"not_said\", \"goal_priorities\": \"not_said\", \"goal_zones\": \"not_said\", \"intent\": [], \"wishes\": \"not_said\", \"refusals\": \"not_said\", \"jewelry\": \"not_said\", \"makeup\": \"not_said\", \"palette_scheme\": \"not_said\", \"named_items\": [], \"day\": {\"occasion\": {\"value\": \"work\", \"source\": \"її_слова\"}, \"role\": \"unknown\", \"month\": \"unknown\", \"weekday\": \"unknown\", \"weather_band\": \"unknown\", \"wind_band\": \"unknown\", \"precipitation\": \"unknown\", \"movement\": \"unknown\", \"walk_min\": \"unknown\", \"surface\": \"unknown\", \"duration_hours\": \"unknown\", \"season\": {\"value\": \"winter\", \"source\": \"дата\"}, \"light\": \"unknown\", \"salt\": \"unknown\", \"dress_code\": \"unknown\", \"stages\": [{\"place\": \"office\", \"outdoors\": false, \"part_of_day\": \"unknown\", \"source\": \"її_слова\", \"occasion\": \"work\", \"stage\": 0, \"formality_range\": \"neat\", \"formality_branch\": \"business\"}], \"place\": \"office\", \"weather_scope\": \"All stated stages are indoors. Outdoor warmth and protection do not apply.\", \"unknown\": [\"role\", \"month\", \"weekday\", \"weather_band\", \"wind_band\", \"precipitation\", \"movement\", \"walk_min\", \"surface\", \"duration_hours\", \"light\", \"salt\", \"dress_code\"]}}}"
+     }
+    ]
+   }
+  ],
+  "temperature": 1
+ },
+ "відповідь": {
+  "status": 200,
+  "contentType": "application/json",
+  "headers": {
+   "x-model": "claude:sonnet"
+  },
+  "body": "{\"content\":[{\"type\":\"text\",\"text\":\"Tailored trousers, straight leg, full length to the ankle bone, charcoal (#3A3F47), wool-blend crepe\\n\\nSilk-blend blouse, relaxed fit with a soft point collar, hip length, ivory (#F2EDE4), matte fabric\\n\\nFine-gauge merino cardigan, open front, mid-hip length, dusty navy (#2F3E56), merino knit\\n\\nLeather loafers, almond toe, low block heel, deep burgundy (#5A1F2B), smooth calfskin\\n\\nSlim leather belt, thin buckle, in matching burgundy (#5A1F2B), smooth calfskin\\n\\nSmall pair of stud earrings, pearl-toned (#E8E2D6), freshwater pearl\\n\\nWhy this outfit works: The case is a winter day entirely indoors at the office, so a layered, breathable look in wool, silk and merino keeps her comfortable without a coat. The neat, tonal palette of charcoal, navy and ivory reads polished and business-appropriate, while the burgundy loafers and belt add one considered note of color. The straight trousers and open cardigan create clean vertical lines that move easily through a long working day. Simple pearl studs finish the look quietly without distracting from the work.\"}],\"usage\":{\"input_tokens\":2041,\"output_tokens\":408},\"stop_reason\":\"end_turn\"}",
+  "секунд": 4.682
+ }
+}

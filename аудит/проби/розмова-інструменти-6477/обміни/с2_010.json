@@ -1,0 +1,487 @@
+{
+ "час": "2026-12-18T08:49:49.169Z",
+ "с": 3.8,
+ "статус": 200,
+ "помилка": null,
+ "кадрів": 0,
+ "запит": {
+  "task": {
+   "role": "You are the stylist of the app talking with a woman about the day she is dressing for. In one answer you reply to her and record, as codes, what she said about that day. Record only what she said or what follows from her words.",
+   "…": "правила й схема відповіді — сталі, не записано"
+  },
+  "formality_ladder": "… сталі, не записано",
+  "tools": [
+   "open_screen",
+   "rack_action",
+   "save_scenario",
+   "list_scenarios",
+   "open_scenario",
+   "delete_scenario",
+   "new_scenario",
+   "switch_profile",
+   "confirm_case",
+   "judge_item",
+   "find_item",
+   "app_help",
+   "set_palette",
+   "looks",
+   "change_look"
+  ],
+  "screens": [
+   {
+    "id": "face",
+    "name": "Люстерко",
+    "current": false
+   },
+   {
+    "id": "pair-occasion",
+    "name": "Зібрати для нагоди",
+    "current": false
+   },
+   {
+    "id": "pair-summary",
+    "name": "Умови нагоди",
+    "current": true
+   },
+   {
+    "id": "pair-palette",
+    "name": "Барви образу",
+    "current": false
+   },
+   {
+    "id": "compose",
+    "name": "Два варіанти вручну",
+    "current": false
+   },
+   {
+    "id": "assess",
+    "name": "Оцінити моє вбрання",
+    "current": false
+   },
+   {
+    "id": "anchor",
+    "name": "Підібрати під мою річ",
+    "current": false
+   },
+   {
+    "id": "catalog",
+    "name": "Знайти річ у крамницях",
+    "current": false
+   },
+   {
+    "id": "buy",
+    "name": "Купити чи ні?",
+    "current": false
+   },
+   {
+    "id": "closet",
+    "name": "Мої речі",
+    "current": false
+   },
+   {
+    "id": "library",
+    "name": "Мої образи та приміряння",
+    "current": false
+   },
+   {
+    "id": "cases",
+    "name": "Мої нагоди",
+    "current": false
+   },
+   {
+    "id": "profile",
+    "name": "Профіль і фото",
+    "current": false
+   },
+   {
+    "id": "pair-measures",
+    "name": "Мої мірки",
+    "current": false
+   },
+   {
+    "id": "my-colors",
+    "name": "Мої барви",
+    "current": false
+   },
+   {
+    "id": "pair-drape",
+    "name": "Що мені до лиця",
+    "current": false
+   },
+   {
+    "id": "write",
+    "name": "Написати або надиктувати",
+    "current": true
+   },
+   {
+    "id": "access",
+    "name": "Доступ до стилістки",
+    "current": false
+   },
+   {
+    "id": "pair-test",
+    "name": "Сліпий перегляд і відгуки",
+    "current": false
+   },
+   {
+    "id": "features",
+    "name": "Можливості",
+    "current": false
+   },
+   {
+    "id": "pair-plans",
+    "name": "Майбутні можливості",
+    "current": false
+   },
+   {
+    "id": "pair-name",
+    "name": "Як до мене звертатися",
+    "current": false
+   },
+   {
+    "id": "pair-photos",
+    "name": "Фото профілю",
+    "current": false
+   },
+   {
+    "id": "pair-extended",
+    "name": "Розширені мірки",
+    "current": false
+   },
+   {
+    "id": "pair-settings",
+    "name": "Налаштування профілів",
+    "current": false
+   },
+   {
+    "id": "journal",
+    "name": "Журнал",
+    "current": false
+   },
+   {
+    "id": "themes",
+    "name": "Оформлення",
+    "current": false
+   }
+  ],
+  "rack_actions": [
+   {
+    "id": "8-1",
+    "name": "Змінити · Нагода"
+   },
+   {
+    "id": "8-2",
+    "name": "Прибрати умову · подія"
+   },
+   {
+    "id": "8-3",
+    "name": "Змінити · Місце"
+   },
+   {
+    "id": "8-4",
+    "name": "Прибрати умову · місце"
+   },
+   {
+    "id": "8-5",
+    "name": "Змінити · Коли й погода"
+   },
+   {
+    "id": "8-6",
+    "name": "Прибрати умову · смуга_погоди"
+   },
+   {
+    "id": "8-7",
+    "name": "Прибрати умову · день_тижня"
+   },
+   {
+    "id": "8-8",
+    "name": "Бажана увага · Тихо"
+   },
+   {
+    "id": "8-9",
+    "name": "Бажана увага · Звично"
+   },
+   {
+    "id": "8-10",
+    "name": "Бажана увага · Помітно"
+   },
+   {
+    "id": "8-11",
+    "name": "Змінити · Місце"
+   },
+   {
+    "id": "8-12",
+    "name": "Змінити · Ошатність"
+   },
+   {
+    "id": "8-13",
+    "name": "Змінити · Коли й погода"
+   },
+   {
+    "id": "8-14",
+    "name": "Змінити · Макіяж"
+   },
+   {
+    "id": "8-15",
+    "name": "Змінити · Прикраси"
+   },
+   {
+    "id": "8-16",
+    "name": "Змінити · Мета"
+   },
+   {
+    "id": "8-17",
+    "name": "Назвати й зберегти нагоду"
+   }
+  ],
+  "saved_cases": [
+   {
+    "id": "сц-mxsqyjm0lvi5",
+    "case": "Робота · офіс · прохолодно",
+    "date": "2026-12-18",
+    "open": true
+   }
+  ],
+  "profiles": [
+   {
+    "id": "пф-b97ywu",
+    "name": "Оля",
+    "open": true
+   }
+  ],
+  "palette_options": [
+   {
+    "id": "приглушені",
+    "part": "gamut",
+    "chosen": false
+   },
+   {
+    "id": "середні",
+    "part": "gamut",
+    "chosen": false
+   },
+   {
+    "id": "насичені",
+    "part": "gamut",
+    "chosen": false
+   },
+   {
+    "id": "stylist",
+    "part": "gamut",
+    "chosen": true
+   }
+  ],
+  "situation_so_far": {
+   "facts": {
+    "occasion": {
+     "value": "work",
+     "source": "her_words",
+     "quote": "звичайний робочий день"
+    },
+    "weekday": {
+     "value": "tomorrow",
+     "source": "her_words",
+     "quote": "Завтра"
+    },
+    "weather_band": {
+     "value": "cool",
+     "source": "her_words",
+     "quote": "прохолодно"
+    },
+    "formality": {
+     "value": "neat",
+     "source": "derived",
+     "quote": "звичайний робочий день в офісі",
+     "branch": "business"
+    }
+   },
+   "stages": [
+    {
+     "place": "office",
+     "outdoors": "unknown",
+     "part_of_day": "unknown",
+     "occasion": "work",
+     "formality": "neat",
+     "formality_branch": "business",
+     "formality_derived": true,
+     "source": "her_words",
+     "quote": "робочий день в офісі"
+    }
+   ],
+   "story": [
+    {
+     "text": "Tomorrow is an ordinary workday at the office.",
+     "about": "occasion",
+     "quote": "Завтра звичайний робочий день в офісі"
+    },
+    {
+     "text": "It will be cool.",
+     "about": "weather_band",
+     "quote": "буде прохолодно"
+    },
+    {
+     "text": "She likes calm colours.",
+     "about": "other",
+     "quote": "Я люблю спокійні кольори"
+    }
+   ]
+  },
+  "still_unknown": [
+   "movement",
+   "goal"
+  ],
+  "conversation": [
+   {
+    "who": "her",
+    "text": "Завтра звичайний робочий день в офісі, буде прохолодно.",
+    "words": "1=Завтра 2=звичайний 3=робочий 4=день 5=в 6=офісі, 7=буде 8=прохолодно."
+   },
+   {
+    "who": "stylist",
+    "text": "Зрозуміла: завтра звичайний робочий день в офісі, і надворі буде прохолодно. Якщо хочеш, розкажи, чи доведеться багато ходити, але це можна й пропустити."
+   },
+   {
+    "who": "her",
+    "text": "Мені подобається, як ти це розумієш. Я люблю спокійні кольори.",
+    "words": "9=Мені 10=подобається, 11=як 12=ти 13=це 14=розумієш. 15=Я 16=люблю 17=спокійні 18=кольори."
+   },
+   {
+    "who": "stylist",
+    "text": "Дякую, мені приємно! Ти любиш спокійні кольори, це зрозуміло. Якщо хочеш, скажи, що для тебе важливіше завтра: зручність чи бездоганний вигляд, але це можна пропустити."
+   },
+   {
+    "who": "her",
+    "text": "Збережи цю нагоду.",
+    "words": "19=Збережи 20=цю 21=нагоду."
+   },
+   {
+    "who": "stylist",
+    "text": "Відкриваю твою збережену нагоду про офіс.",
+    "result": {
+     "tool": "open_scenario",
+     "done": true
+    }
+   },
+   {
+    "who": "her",
+    "text": "Видали збережену нагоду про офіс.",
+    "words": "22=Видали 23=збережену 24=нагоду 25=про 26=офіс."
+   },
+   {
+    "who": "stylist",
+    "text": "Я покажу картку з кнопкою видалення цієї нагоди. Вона зникне лише тоді, коли ти сама натиснеш на цю кнопку.",
+    "result": {
+     "tool": "delete_scenario",
+     "done": false,
+     "awaiting_confirmation": true
+    }
+   },
+   {
+    "who": "her",
+    "text": "Так, видали її.",
+    "words": "27=Так, 28=видали 29=її."
+   }
+  ],
+  "her_profile": {
+   "palette": {
+    "value": {},
+    "source": "код",
+    "from": [
+     "profile.color",
+     "profile.palette"
+    ]
+   },
+   "body": {
+    "height_cm": 168,
+    "girths_cm": {
+     "shoulders": 38,
+     "bust": 92,
+     "waist": 72,
+     "hips": 98
+    }
+   },
+   "colouring": {
+    "eyes": {
+     "source": "self_report",
+     "confidence": 1,
+     "available": false,
+     "status": "self_report",
+     "family": "brown",
+     "families": [
+      "orange"
+     ],
+     "yellow_blue": "yellow",
+     "depth": {
+      "value": "mid_lightness",
+      "source": "self_report",
+      "status": "self_report",
+      "confidence": 1
+     }
+    },
+    "hair": {
+     "source": "model_code",
+     "confidence": {
+      "value": 1,
+      "contrast": 1,
+      "chroma": 1,
+      "hue": 1,
+      "undertone": 1
+     },
+     "available": true,
+     "status": "estimate",
+     "families": [
+      "yellow"
+     ],
+     "lightness": 42,
+     "chroma": 24,
+     "depth": {
+      "value": "mid_deep",
+      "source": "self_report",
+      "status": "self_report",
+      "confidence": 1
+     }
+    },
+    "skin": {
+     "source": "model_code",
+     "confidence": {
+      "value": 1,
+      "contrast": 1,
+      "chroma": 1,
+      "hue": 1,
+      "undertone": 1
+     },
+     "available": true,
+     "status": "estimate",
+     "families": [
+      "orange"
+     ],
+     "lightness": 62,
+     "chroma": 25,
+     "depth": {
+      "value": "mid_light",
+      "source": "self_report",
+      "status": "self_report",
+      "confidence": 1
+     }
+    },
+    "undertone": {
+     "class": "warm",
+     "source": "self_report",
+     "confidence": 1,
+     "available": true,
+     "status": "self_report"
+    },
+    "clarity": {
+     "value": "soft",
+     "source": "self_report",
+     "status": "self_report",
+     "confidence": 1
+    },
+    "metal": [
+     "gold"
+    ]
+   }
+  }
+ },
+ "відповідь": "{\"reply\":\"Покажу картку з кнопкою видалення цієї нагоди. Нагода зникне лише тоді, коли ти сама натиснеш на цю кнопку.\",\"need\":\"none\",\"facts\":{\"occasion\":null,\"role\":null,\"month\":null,\"weekday\":null,\"weather_band\":null,\"precipitation\":null,\"formality\":null,\"dress_code\":null,\"movement\":null,\"surface\":null,\"duration_h\":null,\"walk_min\":null,\"goal\":null,\"goal_extra\":null,\"goal_zones\":null,\"palette\":null,\"intent\":null},\"app_action\":{\"intent\":\"requested\",\"words\":[27,28,29],\"tool\":{\"name\":\"delete_scenario\",\"args\":{\"id\":\"сц-mxsqyjm0lvi5\"}}}}"
+}
