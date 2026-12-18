@@ -13,7 +13,7 @@ from колір_простір_стеля import c_max
 from колір_тон import in_arc as _in_arc
 import колір_тон as _КТ
 from колір_простір_перетворення import lab_з_lch
-from колір_образу import нейтраль
+from колір_річ import нейтраль
 import колір_відношення as _КВ
 import колір_річ as _КР
 import фід_розбір as _ФР

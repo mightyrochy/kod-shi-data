@@ -55,7 +55,7 @@ import каталог_коди as _КК
 import palettes as _ПЛ
 from ядро import свідчення_барви as _КР
 import реєстр_правил as _РП
-import силует_крої as _СК
+import силует_реєстр as _СК
 import фід_збагачення as _ФЗ
 import фід_атрибути as _ФА
 
