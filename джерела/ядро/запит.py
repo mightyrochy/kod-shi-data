@@ -108,9 +108,10 @@ def _ключі_пулу(колонки):
                      "(h high, m medium, l low); a signal about the item's style, not a rule or a match to the "
                      "occasion"),
         ("garment_length", "the shop's garment length; reference is where it is measured from"),
-        ("shop_measurements", "other garment measurements given by the shop; described lists garment and sleeve "
-                              "lengths from the shop's text as [what, value or range, unit, size, from, to]; null is "
-                              "not given; for several sizes, value spans them and size names the first–last"),
+        ("shop_measurements", "other garment measurements the shop gives, as it names them: name is the shop's own "
+                              "name of the measurement; reference, when present, is where it is measured from "
+                              "(absent: the shop does not say). A sleeve, from the waist, to the waist or "
+                              "front-top length is a part of the item, not its garment length"),
         ("shop_composition", "what the shop states the item is made of: fibre with its share and part, material, "
                              "lining, sole material, metal; what the shop does not state is absent"),
         ("shop_weather", "Shop evidence for weather: season, insulation, filling or water resistance. "
@@ -338,59 +339,13 @@ def _людина(ситуація, профіль, вид):
     return людина
 
 
-# Мірка тексту картки рядком пулу — позиційно, без назв ключів, і одна на те, що міряли, а не на кожен розмір: ключі й
-# таблиці розмірів у кожному рядку забирали місце вікна, і запит складання вміщав на одну річ кожного виду менше за
-# підлогу (CI, `тест_інваріанти`, `test_стилістка_бачить_не_менше_20_речей_кожного_виду`).
-_ЧАСТИНИ_МІРКИ = ("what", "value", "unit", "size", "from", "to")
-# Стилістці — довжини виробу й рукава: з них вона судить пропорції й де край ляже на її зрості. Обхвати по розмірах —
-# посадка, її судить код (правила фігури); ріст моделі — про фото, не про річ. Усі мірки разом не вміщали підлоги.
-_МІРКИ_СТИЛІСТЦІ = ("garment_length", "sleeve_length")
-_НЕМА_МІРКИ = (НЕВІДОМО, НЕ_ПЕВНИЙ, "unknown", "")
-
-
-def _частина_мірки(м, ч):
-    return м[ч] if isinstance(м.get(ч), (str, int, float)) and м[ч] not in _НЕМА_МІРКИ else None
-
-
-def _мірки_рядком(мірки):
-    """Довжини виробу й рукава з тексту картки (`_МІРКИ_СТИЛІСТЦІ`) — [what, value, unit, size, from, to] на кожне «що,
-    в чому, звідки, докуди»; чого крамниця не дала — null, хвіст із null відкинуто. Кілька розмірів однієї мірки — один
-    перелік: value — від найменшого до найбільшого числа «a–b», size — перший і останній розмір, як їх назвала
-    крамниця. Мірка без числа не йде."""
-    групи = {}
-    for м in мірки:
-        if not isinstance(м, dict) or type(м.get("value")) not in (int, float):
-            continue
-        if м.get("what") not in _МІРКИ_СТИЛІСТЦІ:
-            continue
-        ключ = (м["what"], *(_частина_мірки(м, ч) for ч in ("unit", "from", "to")))
-        групи.setdefault(ключ, []).append(м)
-    вихід = []
-    for (що, одиниця, звідки, докуди), група in групи.items():
-        числа = [ч for м in група for ч in (м["value"], м.get("to_value")) if type(ч) in (int, float)]
-        значення = min(числа) if min(числа) == max(числа) else f"{min(числа):g}–{max(числа):g}"
-        розміри = list(dict.fromkeys(р for м in група if (р := _частина_мірки(м, "size")) is not None))
-        розмір = розміри[0] if len(розміри) == 1 else f"{розміри[0]}–{розміри[-1]}" if розміри else None
-        мірка = [що, значення, одиниця, розмір, звідки, докуди]
-        while мірка[-1] is None:
-            мірка.pop()
-        вихід.append(мірка)
-    return вихід
-
-
 def _компактні_мірки(річ):
-    """Мірки крамниці для стилістки й опису: з параметрів фіду (`поля.мірки_крамниці`) без окремої таблиці розмірів, а
-    поруч, ключем `described`, — мірки, які крамниця дала текстом картки, а запис прочитав (`код.shop_measurements`):
-    параметри фіду мають мірки в небагатьох речей, і без цього ключа стилістка мірок тексту картки не бачила (напрям
-    #6058). Де джерела розходяться — обидва; мірка — лише з числом і назвою, що міряли."""
+    """Мірки крамниці для стилістки й опису: лише від коду (`поля.мірки_крамниці`, фід: параметри, таблиця й текст картки)
+    без окремої таблиці розмірів. Кожна мірка — з назвою, як її дала крамниця (`name`), і точкою відліку (`reference`),
+    коли назва її каже. Мірок, які модель переписала зі слів картки (`код.shop_measurements`), тут нема: вони губили
+    назву, і «довжина переду верх» ставала довжиною виробу (#6588)."""
     мірки = річ.поля["мірки_крамниці"].значення
-    вихід = {к: в for к, в in мірки.items() if к != "таблиця_мірок"} if isinstance(мірки, dict) else {}
-    факт = (річ.код or {}).get("shop_measurements")
-    if факт is not None and факт.джерело == "крамниця" and isinstance(факт.значення, (list, tuple)):
-        описані = _мірки_рядком(факт.значення)
-        if описані:
-            вихід["described"] = описані
-    return вихід
+    return {к: в for к, в in мірки.items() if к != "таблиця_мірок"} if isinstance(мірки, dict) else {}
 
 
 def _річ_для_опису(річ):
