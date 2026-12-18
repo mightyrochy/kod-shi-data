@@ -40,7 +40,9 @@ def виклик(з):
                         "--no-session-persistence", "--input-format", "stream-json", "--output-format", "stream-json",
                         "--verbose", "--system-prompt", СИСТЕМА],
                        input=вхід, capture_output=True, text=True, timeout=900, cwd=відповіді,
-                       env=dict(os.environ, CLAUDE_CODE_DISABLE_NONESSENTIAL_TRAFFIC="1"))
+                       env=dict(os.environ, CLAUDE_CODE_DISABLE_NONESSENTIAL_TRAFFIC="1",
+                                # Кадри речі більше ніхто не читає: запис у кеш лише подвоює ціну входу.
+                                DISABLE_PROMPT_CACHING="1"))
     підсумок = None
     for рядок in r.stdout.splitlines():
         try:
