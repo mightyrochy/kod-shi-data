@@ -1,0 +1,313 @@
+{
+ "час": "2026-12-18T06:46:15.608Z",
+ "с": 8.2,
+ "статус": 200,
+ "помилка": null,
+ "кадрів": 0,
+ "запит": {
+  "task": {
+   "role": "You are the stylist of the app talking with a woman about the day she is dressing for. In one answer you reply to her and record, as codes, what she said about that day. Record only what she said or what follows from her words.",
+   "…": "правила й схема відповіді — сталі, не записано"
+  },
+  "formality_ladder": "… сталі, не записано",
+  "tools": [
+   "open_screen",
+   "rack_action",
+   "save_scenario",
+   "list_scenarios",
+   "open_scenario",
+   "delete_scenario",
+   "new_scenario",
+   "switch_profile",
+   "confirm_case",
+   "judge_item",
+   "find_item",
+   "app_help",
+   "set_palette",
+   "looks",
+   "change_look"
+  ],
+  "screens": [
+   {
+    "id": "face",
+    "name": "Люстерко",
+    "current": true
+   },
+   {
+    "id": "pair-occasion",
+    "name": "Зібрати для нагоди",
+    "current": false
+   },
+   {
+    "id": "pair-summary",
+    "name": "Умови нагоди",
+    "current": false
+   },
+   {
+    "id": "pair-palette",
+    "name": "Барви образу",
+    "current": false
+   },
+   {
+    "id": "compose",
+    "name": "Два варіанти вручну",
+    "current": false
+   },
+   {
+    "id": "assess",
+    "name": "Оцінити моє вбрання",
+    "current": false
+   },
+   {
+    "id": "anchor",
+    "name": "Підібрати під мою річ",
+    "current": false
+   },
+   {
+    "id": "catalog",
+    "name": "Знайти річ у крамницях",
+    "current": false
+   },
+   {
+    "id": "buy",
+    "name": "Купити чи ні?",
+    "current": false
+   },
+   {
+    "id": "closet",
+    "name": "Мої речі",
+    "current": false
+   },
+   {
+    "id": "library",
+    "name": "Мої образи та приміряння",
+    "current": false
+   },
+   {
+    "id": "cases",
+    "name": "Мої нагоди",
+    "current": false
+   },
+   {
+    "id": "profile",
+    "name": "Профіль і фото",
+    "current": false
+   },
+   {
+    "id": "pair-measures",
+    "name": "Мої мірки",
+    "current": false
+   },
+   {
+    "id": "my-colors",
+    "name": "Мої барви",
+    "current": false
+   },
+   {
+    "id": "pair-drape",
+    "name": "Що мені до лиця",
+    "current": false
+   },
+   {
+    "id": "write",
+    "name": "Написати або надиктувати",
+    "current": true
+   },
+   {
+    "id": "access",
+    "name": "Доступ до стилістки",
+    "current": false
+   },
+   {
+    "id": "pair-test",
+    "name": "Сліпий перегляд і відгуки",
+    "current": false
+   },
+   {
+    "id": "features",
+    "name": "Можливості",
+    "current": false
+   },
+   {
+    "id": "pair-plans",
+    "name": "Майбутні можливості",
+    "current": false
+   },
+   {
+    "id": "pair-name",
+    "name": "Як до мене звертатися",
+    "current": false
+   },
+   {
+    "id": "pair-photos",
+    "name": "Фото профілю",
+    "current": false
+   },
+   {
+    "id": "pair-extended",
+    "name": "Розширені мірки",
+    "current": false
+   },
+   {
+    "id": "pair-settings",
+    "name": "Налаштування профілів",
+    "current": false
+   },
+   {
+    "id": "journal",
+    "name": "Журнал",
+    "current": false
+   },
+   {
+    "id": "themes",
+    "name": "Оформлення",
+    "current": false
+   }
+  ],
+  "profiles": [
+   {
+    "id": "пф-tzt6gh",
+    "open": true
+   }
+  ],
+  "palette_options": [
+   {
+    "id": "приглушені",
+    "part": "gamut",
+    "chosen": false
+   },
+   {
+    "id": "середні",
+    "part": "gamut",
+    "chosen": false
+   },
+   {
+    "id": "насичені",
+    "part": "gamut",
+    "chosen": false
+   },
+   {
+    "id": "stylist",
+    "part": "gamut",
+    "chosen": true
+   }
+  ],
+  "situation_so_far": {
+   "facts": {}
+  },
+  "still_unknown": [
+   "occasion",
+   "weather",
+   "movement",
+   "goal"
+  ],
+  "conversation": [
+   {
+    "who": "her",
+    "text": "У суботу вдень весілля подруги, буде тепло, градусів двадцять три. Довго стоятиму на церемонії.",
+    "words": "1=У 2=суботу 3=вдень 4=весілля 5=подруги, 6=буде 7=тепло, 8=градусів 9=двадцять 10=три. 11=Довго 12=стоятиму 13=на 14=церемонії."
+   }
+  ],
+  "her_profile": {
+   "palette": {
+    "value": {},
+    "source": "код",
+    "from": [
+     "profile.color",
+     "profile.palette"
+    ]
+   },
+   "body": {
+    "height_cm": 168,
+    "girths_cm": {
+     "shoulders": 38,
+     "bust": 92,
+     "waist": 72,
+     "hips": 98
+    }
+   },
+   "colouring": {
+    "eyes": {
+     "source": "self_report",
+     "confidence": 1,
+     "available": false,
+     "status": "self_report",
+     "family": "brown",
+     "families": [
+      "orange"
+     ],
+     "yellow_blue": "yellow",
+     "depth": {
+      "value": "mid_lightness",
+      "source": "self_report",
+      "status": "self_report",
+      "confidence": 1
+     }
+    },
+    "hair": {
+     "source": "model_code",
+     "confidence": {
+      "value": 1,
+      "contrast": 1,
+      "chroma": 1,
+      "hue": 1,
+      "undertone": 1
+     },
+     "available": true,
+     "status": "estimate",
+     "families": [
+      "yellow"
+     ],
+     "lightness": 42,
+     "chroma": 24,
+     "depth": {
+      "value": "mid_deep",
+      "source": "self_report",
+      "status": "self_report",
+      "confidence": 1
+     }
+    },
+    "skin": {
+     "source": "model_code",
+     "confidence": {
+      "value": 1,
+      "contrast": 1,
+      "chroma": 1,
+      "hue": 1,
+      "undertone": 1
+     },
+     "available": true,
+     "status": "estimate",
+     "families": [
+      "orange"
+     ],
+     "lightness": 62,
+     "chroma": 25,
+     "depth": {
+      "value": "mid_light",
+      "source": "self_report",
+      "status": "self_report",
+      "confidence": 1
+     }
+    },
+    "undertone": {
+     "class": "warm",
+     "source": "self_report",
+     "confidence": 1,
+     "available": true,
+     "status": "self_report"
+    },
+    "clarity": {
+     "value": "soft",
+     "source": "self_report",
+     "status": "self_report",
+     "confidence": 1
+    },
+    "metal": [
+     "gold"
+    ]
+   }
+  }
+ },
+ "відповідь": "{\"reply\":\"Весілля подруги в суботу вдень, тепло, близько двадцяти трьох градусів, і довга церемонія на ногах. Якщо хочеш, розкажи, що для тебе найважливіше в образі, але це можна й пропустити.\",\"need\":\"case\",\"facts\":{\"occasion\":{\"value\":\"wedding_guest\",\"words\":[4,5]},\"role\":{\"value\":\"guest\",\"words\":[4,5],\"derived\":true},\"month\":null,\"weekday\":{\"value\":\"saturday\",\"words\":[2]},\"weather_band\":{\"value\":\"warm\",\"words\":[8,9,10]},\"precipitation\":null,\"formality\":{\"value\":\"smart\",\"words\":[4,5],\"derived\":true,\"branch\":\"social\"},\"dress_code\":null,\"movement\":{\"value\":\"stand\",\"words\":[11,12]},\"surface\":null,\"duration_h\":null,\"walk_min\":null,\"goal\":null,\"goal_extra\":null,\"goal_zones\":null,\"palette\":null,\"intent\":null},\"stages\":[{\"place\":\"wedding\",\"part_of_day\":\"day\",\"occasion\":\"wedding_guest\",\"formality\":\"smart\",\"formality_branch\":\"social\",\"formality_derived\":true,\"words\":[3,4,5]}],\"story\":[{\"text\":\"She is going to a friend's wedding.\",\"about\":\"occasion\",\"words\":[4,5]},{\"text\":\"It takes place on Saturday.\",\"about\":\"weekday\",\"words\":[2]},{\"text\":\"The ceremony is in the daytime.\",\"about\":\"stages\",\"words\":[3,4]},{\"text\":\"It will be warm, about twenty-three degrees.\",\"about\":\"weather_band\",\"words\":[6,7,8,9,10]},{\"text\":\"She will stand for a long time at the ceremony.\",\"about\":\"movement\",\"words\":[11,12,13,14]}],\"app_action\":{\"intent\":\"not_requested\"}}"
+}

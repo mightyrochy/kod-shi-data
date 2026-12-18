@@ -1,0 +1,18 @@
+{
+ "час": "2026-12-18T12:10:46.769Z",
+ "секунд": 2.2,
+ "статус": 200,
+ "помилка": null,
+ "запит": [
+  {
+   "type": "image",
+   "media_type": "image/jpeg",
+   "base64_симв": 61292
+  },
+  {
+   "type": "text",
+   "text": "{\"task\": {\"role\": \"Photo 1 is a woman. Dress her in the outfit below.\", \"rules\": [\"Change only the clothes on photo 1: her face, body, pose, hands, hair, light, background, framing and angle stay exactly as on photo 1.\", \"One image with one frame: the same single woman filling the frame, in the proportions of photo 1.\"], \"limits\": [\"Rely only on the input: do not invent what it does not contain.\", \"The answer is one image and no text.\"], \"input\": [\"\\\"items_without_photo\\\" — the outfit items that have no photo, with all that is known about them; she wears them too: draw them from this description\", \"\\\"how_to_wear\\\" — how the items are worn; follow it\"]}, \"items_without_photo\": [{\"slot\": \"dress\", \"name\": \"Сукня з запахом\", \"color\": \"unknown\", \"color_hex\": \"#6D2434\", \"details\": \"V-подібний виріз, довгі рукави, подол трохи нижче коліна, матовий віскозний креп\"}, {\"slot\": \"tights\", \"name\": \"Прозорі колготки\", \"color\": \"unknown\", \"color_hex\": \"#2B2420\", \"details\": \"20 den, нейлон\"}, {\"slot\": \"outerwear\", \"name\": \"Тренч з поясом\", \"color\": \"unknown\", \"color_hex\": \"#B58B5A\", \"details\": \"однобортний, довжина до коліна, з поясом, водовідштовхувальна бавовняна габардинова тканина\"}, {\"slot\": \"shoes\", \"name\": \"Черевики на блочному підборі\", \"color\": \"unknown\", \"color_hex\": \"#3E2A21\", \"details\": \"середній блочний підбор, мигдалеподібний носок, водостійка гладка шкіра\"}, {\"slot\": \"bag\", \"name\": \"Структурована сумка\", \"color\": \"unknown\", \"color_hex\": \"#3E2A21\", \"details\": \"гладка шкіра\"}, {\"slot\": \"earrings\", \"name\": \"Золоті кільця\", \"color\": \"unknown\", \"color_hex\": \"#C9A24B\", \"details\": \"металеві, полірований теплий золотий колір\"}, {\"slot\": \"accessory\", \"name\": \"Складна парасолька\", \"color\": \"unknown\", \"color_hex\": \"#2E2E36\", \"details\": \"водонепроникний нейлон\"}], \"how_to_wear\": [\"Затягни пояс тренча на талії й залиш видимим V-подібний виріз сукні, щоб силует лишився зібраним.\", \"Коли зайдеш у ресторан, познімай тренч і повісь його на гачок, щоб показати сукню з запахом.\", \"Залиш сережки єдиною блискучою деталлю поряд із матовою сукнею, щоб блиск був помітним, але не зайвим.\"]}"
+  }
+ ],
+ "відповідь": "I can't produce an image in this setup, only text, so I can't dress the woman in photo 1 in the new outfit. Please run this request through an image-editing model. The task JSON can be passed to it unchanged."
+}

@@ -799,6 +799,8 @@ def зміни_для_моделі(суд_):
     вих = []
     for с in суд_.get("зміни") or []:
         з = {"id": с["ід"], "replace": [с["ціль"]], "removes": с.get("знято") or [], "adds": с.get("додано") or []}
+        if с.get("зменшено"):
+            з["lowers"] = с["зменшено"]
         if с.get("складові"):
             з["replace"] = [ч["ціль"] for ч in с["складові"]]
             з["replacements"] = [{"replace": ч["ціль"], "with_own": ч["нова"]} for ч in с["складові"]]
@@ -898,8 +900,8 @@ _СПІЛЬНІ_ПРАВИЛА_ОЦІНКИ = (
         _ЗП.Поле("changes", "changes the code has verified: together=true means all replacements form one "
                             "indivisible change; describe every pair, never suggest just one part. "
                             "Otherwise each replaces one outfit item (\"replace\") with her "
-                            "alternative or a shop item (its kind and color as codes); removes and adds — the "
-                            "findings it takes away and brings"),
+                            "alternative or a shop item (its kind and color as codes); removes, lowers and adds — the "
+                            "findings it takes away, makes weaker and brings"),
         _ЗП.Поле("unknown", "inputs the code has no value for, so nothing that needs them was judged: "
                             "no_input — the inputs, why — the reason code, items — her items concerned"),
     ),

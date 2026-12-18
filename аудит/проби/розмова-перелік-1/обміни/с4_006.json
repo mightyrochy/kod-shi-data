@@ -1,0 +1,587 @@
+{
+ "час": "2026-12-18T06:47:37.925Z",
+ "с": 3.8,
+ "статус": 200,
+ "помилка": null,
+ "кадрів": 0,
+ "запит": {
+  "task": {
+   "role": "You are the stylist of the app talking with a woman about the day she is dressing for. In one answer you reply to her and record, as codes, what she said about that day. Record only what she said or what follows from her words.",
+   "…": "правила й схема відповіді — сталі, не записано"
+  },
+  "formality_ladder": "… сталі, не записано",
+  "tools": [
+   "open_screen",
+   "rack_action",
+   "save_scenario",
+   "list_scenarios",
+   "open_scenario",
+   "delete_scenario",
+   "new_scenario",
+   "switch_profile",
+   "confirm_case",
+   "judge_item",
+   "find_item",
+   "app_help",
+   "set_palette",
+   "looks",
+   "change_look"
+  ],
+  "screens": [
+   {
+    "id": "face",
+    "name": "Люстерко",
+    "current": false
+   },
+   {
+    "id": "pair-occasion",
+    "name": "Зібрати для нагоди",
+    "current": false
+   },
+   {
+    "id": "pair-summary",
+    "name": "Умови нагоди",
+    "current": true
+   },
+   {
+    "id": "pair-palette",
+    "name": "Барви образу",
+    "current": false
+   },
+   {
+    "id": "compose",
+    "name": "Два варіанти вручну",
+    "current": false
+   },
+   {
+    "id": "assess",
+    "name": "Оцінити моє вбрання",
+    "current": false
+   },
+   {
+    "id": "anchor",
+    "name": "Підібрати під мою річ",
+    "current": false
+   },
+   {
+    "id": "catalog",
+    "name": "Знайти річ у крамницях",
+    "current": false
+   },
+   {
+    "id": "buy",
+    "name": "Купити чи ні?",
+    "current": false
+   },
+   {
+    "id": "closet",
+    "name": "Мої речі",
+    "current": false
+   },
+   {
+    "id": "library",
+    "name": "Мої образи та приміряння",
+    "current": false
+   },
+   {
+    "id": "cases",
+    "name": "Мої нагоди",
+    "current": false
+   },
+   {
+    "id": "profile",
+    "name": "Профіль і фото",
+    "current": false
+   },
+   {
+    "id": "pair-measures",
+    "name": "Мої мірки",
+    "current": false
+   },
+   {
+    "id": "my-colors",
+    "name": "Мої барви",
+    "current": false
+   },
+   {
+    "id": "pair-drape",
+    "name": "Що мені до лиця",
+    "current": false
+   },
+   {
+    "id": "write",
+    "name": "Написати або надиктувати",
+    "current": true
+   },
+   {
+    "id": "access",
+    "name": "Доступ до стилістки",
+    "current": false
+   },
+   {
+    "id": "pair-test",
+    "name": "Сліпий перегляд і відгуки",
+    "current": false
+   },
+   {
+    "id": "features",
+    "name": "Можливості",
+    "current": false
+   },
+   {
+    "id": "pair-plans",
+    "name": "Майбутні можливості",
+    "current": false
+   },
+   {
+    "id": "pair-name",
+    "name": "Як до мене звертатися",
+    "current": false
+   },
+   {
+    "id": "pair-photos",
+    "name": "Фото профілю",
+    "current": false
+   },
+   {
+    "id": "pair-extended",
+    "name": "Розширені мірки",
+    "current": false
+   },
+   {
+    "id": "pair-settings",
+    "name": "Налаштування профілів",
+    "current": false
+   },
+   {
+    "id": "journal",
+    "name": "Журнал",
+    "current": false
+   },
+   {
+    "id": "themes",
+    "name": "Оформлення",
+    "current": false
+   },
+   {
+    "id": "rack-found",
+    "name": "Знайдені в розмові речі",
+    "current": false
+   }
+  ],
+  "rack_actions": [
+   {
+    "id": "3-1",
+    "name": "Змінити · Нагода"
+   },
+   {
+    "id": "3-2",
+    "name": "Прибрати умову · подія"
+   },
+   {
+    "id": "3-3",
+    "name": "Змінити · Місце"
+   },
+   {
+    "id": "3-4",
+    "name": "Прибрати умову · місце"
+   },
+   {
+    "id": "3-5",
+    "name": "Змінити · Коли й погода"
+   },
+   {
+    "id": "3-6",
+    "name": "Прибрати умову · частина_дня"
+   },
+   {
+    "id": "3-7",
+    "name": "Змінити · Коли й погода"
+   },
+   {
+    "id": "3-8",
+    "name": "Прибрати умову · смуга_погоди"
+   },
+   {
+    "id": "3-9",
+    "name": "Прибрати умову · рух"
+   },
+   {
+    "id": "3-10",
+    "name": "Прибрати умову · день_тижня"
+   },
+   {
+    "id": "3-11",
+    "name": "Прибрати умову · роль"
+   },
+   {
+    "id": "3-12",
+    "name": "Бажана увага · Тихо"
+   },
+   {
+    "id": "3-13",
+    "name": "Бажана увага · Звично"
+   },
+   {
+    "id": "3-14",
+    "name": "Бажана увага · Помітно"
+   },
+   {
+    "id": "3-15",
+    "name": "Змінити · Місце"
+   },
+   {
+    "id": "3-16",
+    "name": "Змінити · Ошатність"
+   },
+   {
+    "id": "3-17",
+    "name": "Змінити · Коли й погода"
+   },
+   {
+    "id": "3-18",
+    "name": "Змінити · Макіяж"
+   },
+   {
+    "id": "3-19",
+    "name": "Змінити · Прикраси"
+   },
+   {
+    "id": "3-20",
+    "name": "Змінити · Мета"
+   },
+   {
+    "id": "3-21",
+    "name": "Назвати й зберегти нагоду"
+   }
+  ],
+  "profiles": [
+   {
+    "id": "пф-tzt6gh",
+    "open": true
+   }
+  ],
+  "palette_options": [
+   {
+    "id": "приглушені",
+    "part": "gamut",
+    "chosen": false
+   },
+   {
+    "id": "середні",
+    "part": "gamut",
+    "chosen": false
+   },
+   {
+    "id": "насичені",
+    "part": "gamut",
+    "chosen": false
+   },
+   {
+    "id": "stylist",
+    "part": "gamut",
+    "chosen": true
+   }
+  ],
+  "situation_so_far": {
+   "facts": {
+    "occasion": {
+     "value": "wedding_guest",
+     "source": "her_words",
+     "quote": "весілля подруги"
+    },
+    "role": {
+     "value": "guest",
+     "source": "derived",
+     "quote": "весілля подруги"
+    },
+    "weekday": {
+     "value": "saturday",
+     "source": "her_words",
+     "quote": "суботу"
+    },
+    "weather_band": {
+     "value": "warm",
+     "source": "her_words",
+     "quote": "градусів двадцять три"
+    },
+    "formality": {
+     "value": "smart",
+     "source": "derived",
+     "quote": "весілля подруги",
+     "branch": "social"
+    },
+    "movement": {
+     "value": "stand",
+     "source": "her_words",
+     "quote": "Довго стоятиму"
+    }
+   },
+   "stages": [
+    {
+     "place": "wedding",
+     "outdoors": "unknown",
+     "part_of_day": "day",
+     "occasion": "wedding_guest",
+     "formality": "smart",
+     "formality_branch": "social",
+     "formality_derived": true,
+     "source": "her_words",
+     "quote": "вдень весілля подруги"
+    }
+   ],
+   "story": [
+    {
+     "text": "She is going to a friend's wedding.",
+     "about": "occasion",
+     "quote": "весілля подруги"
+    },
+    {
+     "text": "It takes place on Saturday.",
+     "about": "weekday",
+     "quote": "суботу"
+    },
+    {
+     "text": "The ceremony is in the daytime.",
+     "about": "stages",
+     "quote": "вдень весілля"
+    },
+    {
+     "text": "It will be warm, about twenty-three degrees.",
+     "about": "weather_band",
+     "quote": "буде тепло, градусів двадцять три"
+    },
+    {
+     "text": "She will stand for a long time at the ceremony.",
+     "about": "movement",
+     "quote": "Довго стоятиму на церемонії"
+    }
+   ]
+  },
+  "still_unknown": [
+   "goal"
+  ],
+  "conversation": [
+   {
+    "who": "her",
+    "text": "У суботу вдень весілля подруги, буде тепло, градусів двадцять три. Довго стоятиму на церемонії.",
+    "words": "1=У 2=суботу 3=вдень 4=весілля 5=подруги, 6=буде 7=тепло, 8=градусів 9=двадцять 10=три. 11=Довго 12=стоятиму 13=на 14=церемонії."
+   },
+   {
+    "who": "stylist",
+    "text": "Весілля подруги в суботу вдень, тепло, близько двадцяти трьох градусів, і довга церемонія на ногах. Якщо хочеш, розкажи, що для тебе найважливіше в образі, але це можна й пропустити."
+   },
+   {
+    "who": "her",
+    "text": "Знайди мені в каталозі бежеві туфлі.",
+    "words": "15=Знайди 16=мені 17=в 18=каталозі 19=бежеві 20=туфлі."
+   },
+   {
+    "who": "stylist",
+    "text": "Знайшлося 18 бежевих туфель. Найкраще для довгої церемонії на ногах підійдуть «Туфлі бежеві» Vitto Rossi Premium: каблук лише 4 см, а крамниця сама вказує їх і для весілля. Балетки без підбору надто прості для такої нагоди, а пари з каблуком 9–11 см на весь день стоячи дадуть найбільше навантаження.",
+    "result": {
+     "tool": "find_item",
+     "done": true,
+     "items": [
+      {
+       "number": 1,
+       "name": "LeBERDES Туфлі бежеві",
+       "price": 4455
+      },
+      {
+       "number": 2,
+       "name": "LeBERDES Туфлі молочні",
+       "price": 4725
+      },
+      {
+       "number": 3,
+       "name": "LeBERDES Туфлі бежеві",
+       "price": 6450
+      },
+      {
+       "number": 4,
+       "name": "Туфлі-слінгбеки жіночі",
+       "price": 22710
+      },
+      {
+       "number": 5,
+       "name": "Балетки жіночі бежеві",
+       "price": 25050
+      },
+      {
+       "number": 6,
+       "name": "Слінгбеки бежеві NELA",
+       "price": 5900
+      },
+      {
+       "number": 7,
+       "name": "Балетки бежеві ORBY",
+       "price": 6500
+      },
+      {
+       "number": 8,
+       "name": "Балетки з вишивкою бежеві LONA",
+       "price": 5800
+      },
+      {
+       "number": 9,
+       "name": "Балетки жіночі, REMONTE, екошкіра/текстиль, колір бежевий",
+       "price": 2765
+      },
+      {
+       "number": 10,
+       "name": "Балетки замшеві (Other Brand) Other Brand",
+       "price": 3870
+      },
+      {
+       "number": 11,
+       "name": "Туфлі шкіряні (Other Brand) Other Brand",
+       "price": 4930
+      },
+      {
+       "number": 12,
+       "name": "Туфлі Bav шкіряні бежеві",
+       "price": 2500
+      },
+      {
+       "number": 13,
+       "name": "Балетки напівпрозорі в сітку з круглим мисом",
+       "price": 4200
+      },
+      {
+       "number": 14,
+       "name": "Туфлі Doves бежеві",
+       "price": 11450
+      },
+      {
+       "number": 15,
+       "name": "Лаковані слінгбеки з бежевої шкіри",
+       "price": 9200
+      },
+      {
+       "number": 16,
+       "name": "Жіночі туфлі бежеві шкіряні",
+       "price": 3539
+      },
+      {
+       "number": 17,
+       "name": "Туфлі бежеві",
+       "price": 6798
+      },
+      {
+       "number": 18,
+       "name": "Балетки бежеві",
+       "price": 5398
+      }
+     ]
+    }
+   },
+   {
+    "who": "her",
+    "text": "Покажи мою палітру.",
+    "words": "21=Покажи 22=мою 23=палітру."
+   }
+  ],
+  "her_profile": {
+   "palette": {
+    "value": {},
+    "source": "код",
+    "from": [
+     "profile.color",
+     "profile.palette"
+    ]
+   },
+   "body": {
+    "height_cm": 168,
+    "girths_cm": {
+     "shoulders": 38,
+     "bust": 92,
+     "waist": 72,
+     "hips": 98
+    }
+   },
+   "colouring": {
+    "eyes": {
+     "source": "self_report",
+     "confidence": 1,
+     "available": false,
+     "status": "self_report",
+     "family": "brown",
+     "families": [
+      "orange"
+     ],
+     "yellow_blue": "yellow",
+     "depth": {
+      "value": "mid_lightness",
+      "source": "self_report",
+      "status": "self_report",
+      "confidence": 1
+     }
+    },
+    "hair": {
+     "source": "model_code",
+     "confidence": {
+      "value": 1,
+      "contrast": 1,
+      "chroma": 1,
+      "hue": 1,
+      "undertone": 1
+     },
+     "available": true,
+     "status": "estimate",
+     "families": [
+      "yellow"
+     ],
+     "lightness": 42,
+     "chroma": 24,
+     "depth": {
+      "value": "mid_deep",
+      "source": "self_report",
+      "status": "self_report",
+      "confidence": 1
+     }
+    },
+    "skin": {
+     "source": "model_code",
+     "confidence": {
+      "value": 1,
+      "contrast": 1,
+      "chroma": 1,
+      "hue": 1,
+      "undertone": 1
+     },
+     "available": true,
+     "status": "estimate",
+     "families": [
+      "orange"
+     ],
+     "lightness": 62,
+     "chroma": 25,
+     "depth": {
+      "value": "mid_light",
+      "source": "self_report",
+      "status": "self_report",
+      "confidence": 1
+     }
+    },
+    "undertone": {
+     "class": "warm",
+     "source": "self_report",
+     "confidence": 1,
+     "available": true,
+     "status": "self_report"
+    },
+    "clarity": {
+     "value": "soft",
+     "source": "self_report",
+     "status": "self_report",
+     "confidence": 1
+    },
+    "metal": [
+     "gold"
+    ]
+   }
+  }
+ },
+ "відповідь": "{\"reply\":\"Показує твою палітру барв, з яких складатимуться образи.\",\"need\":\"none\",\"facts\":{\"occasion\":null,\"role\":null,\"month\":null,\"weekday\":null,\"weather_band\":null,\"precipitation\":null,\"formality\":null,\"dress_code\":null,\"movement\":null,\"surface\":null,\"duration_h\":null,\"walk_min\":null,\"goal\":null,\"goal_extra\":null,\"goal_zones\":null,\"palette\":null,\"intent\":null},\"app_action\":{\"intent\":\"requested\",\"words\":[21,22,23],\"tool\":{\"name\":\"set_palette\",\"args\":{}}}}"
+}

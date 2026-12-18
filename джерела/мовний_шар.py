@@ -63,7 +63,7 @@ import сценарій as _СЦ
 from ядро import драбина as _ФОРМ_
 import face_contrast as _KC
 import портрет_вхід as _ПВХ
-import outfit as _O
+import palettes as _O
 import дріт_моделі as _ДМ
 import statements as З
 import картка_запиту as _КЗ

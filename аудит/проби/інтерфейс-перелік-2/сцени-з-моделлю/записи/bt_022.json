@@ -1,0 +1,18 @@
+{
+ "час": "2026-12-18T12:01:25.678Z",
+ "секунд": 2.2,
+ "статус": 200,
+ "помилка": null,
+ "запит": [
+  {
+   "type": "image",
+   "media_type": "image/jpeg",
+   "base64_симв": 61292
+  },
+  {
+   "type": "text",
+   "text": "{\"task\": {\"role\": \"Photo 1 is a woman. Dress her in the outfit below.\", \"rules\": [\"Change only the clothes on photo 1: her face, body, pose, hands, hair, light, background, framing and angle stay exactly as on photo 1.\", \"One image with one frame: the same single woman filling the frame, in the proportions of photo 1.\"], \"limits\": [\"Rely only on the input: do not invent what it does not contain.\", \"The answer is one image and no text.\"], \"input\": [\"\\\"items_without_photo\\\" — the outfit items that have no photo, with all that is known about them; she wears them too: draw them from this description\", \"\\\"how_to_wear\\\" — how the items are worn; follow it\"]}, \"items_without_photo\": [{\"slot\": \"dress\", \"name\": \"Сукня міді з запахом\", \"color\": \"unknown\", \"color_hex\": \"#6B2D3C\", \"details\": \"приталена, V-подібний виріз, рукави три чверті, довжина від коліна до середини литки, м'який матовий трикотажний креп\"}, {\"slot\": \"outerwear\", \"name\": \"Приталене пальто\", \"color\": \"unknown\", \"color_hex\": \"#B98B5E\", \"details\": \"приталене вовняне з домішками, однобортне, довжина до коліна, водовідштовхувальне покриття\"}, {\"slot\": \"tights\", \"name\": \"Тонкі колготи\", \"color\": \"unknown\", \"color_hex\": \"#8A6A52\", \"details\": \"тонкі матово-прозорі, дрібного в'язання, нейлон\"}, {\"slot\": \"shoes\", \"name\": \"Черевики на блоку\", \"color\": \"unknown\", \"color_hex\": \"#3B2A22\", \"details\": \"до щиколотки, мигдалеподібний носок, підбор 6 см, гладка шкіра з водостійкою обробкою\"}, {\"slot\": \"bag\", \"name\": \"Структурована сумка\", \"color\": \"unknown\", \"color_hex\": \"#9A5B32\", \"details\": \"структурована, невелика, зерниста шкіра\"}, {\"slot\": \"accessory\", \"name\": \"Складана парасолька\", \"color\": \"unknown\", \"color_hex\": \"#4A3328\", \"details\": \"компактна, водостійкий нейлон\"}, {\"slot\": \"earrings\", \"name\": \"Сережки-підвіски\", \"color\": \"unknown\", \"color_hex\": \"#C9A24B\", \"details\": \"невеликі, полірований метал\"}, {\"slot\": \"belt\", \"name\": \"Тонкий ремінь\", \"color\": \"unknown\", \"color_hex\": \"#6B2D3C\", \"details\": \"носиться на талії запаху сукні, гладка шкіра\"}], \"how_to_wear\": [\"Підпережи сукню тонким ременем на талії запаху, щоб приталений силует тримався і під пальтом.\", \"Зроби сережки єдиним блиском образу: полірований метал гарно виглядає на матовій сукні.\"]}"
+  }
+ ],
+ "відповідь": "I can't generate images, so I can't produce the edited photo. This app request needs an image-generation model that accepts a photo as input, and I can only reply with text."
+}

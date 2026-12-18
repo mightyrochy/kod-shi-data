@@ -1,0 +1,470 @@
+{
+ "час": "2026-12-18T11:56:02.676Z",
+ "с": 6.1,
+ "статус": 200,
+ "помилка": null,
+ "кадрів": 0,
+ "запит": {
+  "task": {
+   "role": "You are the stylist of the app talking with a woman about the day she is dressing for. In one answer you reply to her and record, as codes, what she said about that day. Record only what she said or what follows from her words.",
+   "…": "правила й схема відповіді — сталі, не записано"
+  },
+  "formality_ladder": "… сталі, не записано",
+  "tools": [
+   "open_screen",
+   "rack_action",
+   "save_scenario",
+   "list_scenarios",
+   "open_scenario",
+   "delete_scenario",
+   "new_scenario",
+   "switch_profile",
+   "confirm_case",
+   "judge_item",
+   "find_item",
+   "app_help",
+   "set_palette",
+   "looks",
+   "change_look"
+  ],
+  "screens": [
+   {
+    "id": "face",
+    "name": "Люстерко",
+    "current": false
+   },
+   {
+    "id": "pair-occasion",
+    "name": "Зібрати для нагоди",
+    "current": false
+   },
+   {
+    "id": "pair-summary",
+    "name": "Умови нагоди",
+    "current": true
+   },
+   {
+    "id": "pair-palette",
+    "name": "Барви образу",
+    "current": false
+   },
+   {
+    "id": "compose",
+    "name": "Два варіанти вручну",
+    "current": false
+   },
+   {
+    "id": "assess",
+    "name": "Оцінити моє вбрання",
+    "current": false
+   },
+   {
+    "id": "anchor",
+    "name": "Підібрати під мою річ",
+    "current": false
+   },
+   {
+    "id": "catalog",
+    "name": "Знайти річ у крамницях",
+    "current": false
+   },
+   {
+    "id": "buy",
+    "name": "Купити чи ні?",
+    "current": false
+   },
+   {
+    "id": "closet",
+    "name": "Мої речі",
+    "current": false
+   },
+   {
+    "id": "library",
+    "name": "Мої образи та приміряння",
+    "current": false
+   },
+   {
+    "id": "cases",
+    "name": "Мої нагоди",
+    "current": false
+   },
+   {
+    "id": "profile",
+    "name": "Профіль і фото",
+    "current": false
+   },
+   {
+    "id": "pair-measures",
+    "name": "Мої мірки",
+    "current": false
+   },
+   {
+    "id": "my-colors",
+    "name": "Мої барви",
+    "current": false
+   },
+   {
+    "id": "pair-drape",
+    "name": "Що мені до лиця",
+    "current": false
+   },
+   {
+    "id": "write",
+    "name": "Написати або надиктувати",
+    "current": true
+   },
+   {
+    "id": "access",
+    "name": "Доступ до стилістки",
+    "current": false
+   },
+   {
+    "id": "pair-test",
+    "name": "Сліпий перегляд і відгуки",
+    "current": false
+   },
+   {
+    "id": "features",
+    "name": "Можливості",
+    "current": false
+   },
+   {
+    "id": "pair-plans",
+    "name": "Майбутні можливості",
+    "current": false
+   },
+   {
+    "id": "pair-name",
+    "name": "Як до мене звертатися",
+    "current": false
+   },
+   {
+    "id": "pair-photos",
+    "name": "Фото профілю",
+    "current": false
+   },
+   {
+    "id": "pair-extended",
+    "name": "Розширені мірки",
+    "current": false
+   },
+   {
+    "id": "pair-settings",
+    "name": "Налаштування профілів",
+    "current": false
+   },
+   {
+    "id": "journal",
+    "name": "Журнал",
+    "current": false
+   },
+   {
+    "id": "themes",
+    "name": "Оформлення",
+    "current": false
+   }
+  ],
+  "rack_actions": [
+   {
+    "id": "3-1",
+    "name": "Змінити · Нагода"
+   },
+   {
+    "id": "3-2",
+    "name": "Прибрати умову · подія"
+   },
+   {
+    "id": "3-3",
+    "name": "Змінити · Місце"
+   },
+   {
+    "id": "3-4",
+    "name": "Прибрати умову · місце"
+   },
+   {
+    "id": "3-5",
+    "name": "Змінити · Коли й погода"
+   },
+   {
+    "id": "3-6",
+    "name": "Прибрати умову · смуга_погоди"
+   },
+   {
+    "id": "3-7",
+    "name": "Змінити · Коли й погода"
+   },
+   {
+    "id": "3-8",
+    "name": "Прибрати умову · опади"
+   },
+   {
+    "id": "3-9",
+    "name": "Уточнити незаписані слова · Завтра"
+   },
+   {
+    "id": "3-10",
+    "name": "Прибрати умову · день_тижня"
+   },
+   {
+    "id": "3-11",
+    "name": "Бажана увага · Тихо"
+   },
+   {
+    "id": "3-12",
+    "name": "Бажана увага · Звично"
+   },
+   {
+    "id": "3-13",
+    "name": "Бажана увага · Помітно"
+   },
+   {
+    "id": "3-14",
+    "name": "Змінити · Місце"
+   },
+   {
+    "id": "3-15",
+    "name": "Змінити · Ошатність"
+   },
+   {
+    "id": "3-16",
+    "name": "Змінити · Коли й погода"
+   },
+   {
+    "id": "3-17",
+    "name": "Змінити · Макіяж"
+   },
+   {
+    "id": "3-18",
+    "name": "Змінити · Прикраси"
+   },
+   {
+    "id": "3-19",
+    "name": "Змінити · Мета"
+   },
+   {
+    "id": "3-20",
+    "name": "Назвати й зберегти нагоду"
+   }
+  ],
+  "profiles": [
+   {
+    "id": "пф-9xebuk",
+    "open": true
+   }
+  ],
+  "palette_options": [
+   {
+    "id": "приглушені",
+    "part": "gamut",
+    "chosen": false
+   },
+   {
+    "id": "середні",
+    "part": "gamut",
+    "chosen": false
+   },
+   {
+    "id": "насичені",
+    "part": "gamut",
+    "chosen": false
+   },
+   {
+    "id": "stylist",
+    "part": "gamut",
+    "chosen": true
+   }
+  ],
+  "situation_so_far": {
+   "facts": {
+    "occasion": {
+     "value": "theatre",
+     "source": "her_words",
+     "quote": "в театр"
+    },
+    "weekday": {
+     "value": "tomorrow",
+     "source": "her_words",
+     "quote": "Завтра"
+    },
+    "weather_band": {
+     "value": "cold",
+     "source": "her_words",
+     "quote": "Плюс вісім"
+    },
+    "precipitation": {
+     "value": "none",
+     "source": "her_words",
+     "quote": "без дощу"
+    },
+    "formality": {
+     "value": "neat",
+     "source": "derived",
+     "quote": "в театр",
+     "branch": "social"
+    }
+   },
+   "stages": [
+    {
+     "place": "theatre",
+     "outdoors": "unknown",
+     "part_of_day": "unknown",
+     "occasion": "theatre",
+     "formality": "neat",
+     "formality_branch": "social",
+     "formality_derived": true,
+     "source": "her_words",
+     "quote": "в театр"
+    }
+   ],
+   "story": [
+    {
+     "text": "The outing is tomorrow.",
+     "about": "weekday",
+     "quote": "Завтра"
+    },
+    {
+     "text": "She is going to the theatre.",
+     "about": "occasion",
+     "quote": "йду в театр"
+    },
+    {
+     "text": "It will be plus eight degrees outside.",
+     "about": "weather_band",
+     "quote": "Плюс вісім"
+    },
+    {
+     "text": "There will be no rain.",
+     "about": "precipitation",
+     "quote": "без дощу"
+    }
+   ]
+  },
+  "still_unknown": [],
+  "conversation": [
+   {
+    "who": "her",
+    "text": "Завтра йду в театр, на вулиці буде плюс вісім.",
+    "words": "1=Завтра 2=йду 3=в 4=театр, 5=на 6=вулиці 7=буде 8=плюс 9=вісім."
+   },
+   {
+    "who": "stylist",
+    "text": "Театр завтра, а надворі буде плюс вісім, тож дорогою буде прохолодно. Якщо хочеш, розкажи, як ти добиратимешся: пішки чи авто. Але це можна й пропустити."
+   },
+   {
+    "who": "her",
+    "text": "Плюс вісім і без дощу.",
+    "words": "10=Плюс 11=вісім 12=і 13=без 14=дощу."
+   },
+   {
+    "who": "stylist",
+    "text": "Зрозуміла: плюс вісім і без дощу, тож на вулиці буде прохолодно, але сухо."
+   },
+   {
+    "who": "her",
+    "text": "А ще я хочу чорні туфлі.",
+    "words": "15=А 16=ще 17=я 18=хочу 19=чорні 20=туфлі."
+   }
+  ],
+  "her_profile": {
+   "palette": {
+    "value": {},
+    "source": "код",
+    "from": [
+     "profile.color",
+     "profile.palette"
+    ]
+   },
+   "body": {
+    "height_cm": 168,
+    "girths_cm": {
+     "shoulders": 38,
+     "bust": 92,
+     "waist": 72,
+     "hips": 98
+    }
+   },
+   "colouring": {
+    "eyes": {
+     "source": "self_report",
+     "confidence": 1,
+     "available": false,
+     "status": "self_report",
+     "family": "brown",
+     "families": [
+      "orange"
+     ],
+     "yellow_blue": "yellow",
+     "depth": {
+      "value": "mid_lightness",
+      "source": "self_report",
+      "status": "self_report",
+      "confidence": 1
+     }
+    },
+    "hair": {
+     "source": "model_code",
+     "confidence": {
+      "value": 1,
+      "contrast": 1,
+      "chroma": 1,
+      "hue": 1,
+      "undertone": 1
+     },
+     "available": true,
+     "status": "estimate",
+     "families": [
+      "yellow"
+     ],
+     "lightness": 42,
+     "chroma": 24,
+     "depth": {
+      "value": "mid_deep",
+      "source": "self_report",
+      "status": "self_report",
+      "confidence": 1
+     }
+    },
+    "skin": {
+     "source": "model_code",
+     "confidence": {
+      "value": 1,
+      "contrast": 1,
+      "chroma": 1,
+      "hue": 1,
+      "undertone": 1
+     },
+     "available": true,
+     "status": "estimate",
+     "families": [
+      "orange"
+     ],
+     "lightness": 62,
+     "chroma": 25,
+     "depth": {
+      "value": "mid_light",
+      "source": "self_report",
+      "status": "self_report",
+      "confidence": 1
+     }
+    },
+    "undertone": {
+     "class": "warm",
+     "source": "self_report",
+     "confidence": 1,
+     "available": true,
+     "status": "self_report"
+    },
+    "clarity": {
+     "value": "soft",
+     "source": "self_report",
+     "status": "self_report",
+     "confidence": 1
+    },
+    "metal": [
+     "gold"
+    ]
+   }
+  }
+ },
+ "відповідь": "Вибач, не можу відповісти у форматі."
+}

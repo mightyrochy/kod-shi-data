@@ -1,0 +1,28 @@
+{
+ "версія": 1,
+ "запит": {
+  "model": "claude-sonnet-5-5",
+  "max_tokens": 4000,
+  "messages": [
+   {
+    "role": "user",
+    "content": [
+     {
+      "type": "text",
+      "text": "{\"task\": {\"role\": \"You read the description of an outfit and list its items as data.\", \"rules\": [\"One object per item — garment, shoes, bag, accessory, jewelry — in the order of the description, with its words and hex.\", \"One item carries one thing — of two alternatives list the first; a note in brackets is not an item.\", \"Slot \\\"accessory\\\" is for an item no other slot fits.\", \"\\\"is_outfit\\\" says whether the description is an outfit: no — when in place of items it has a refusal, a question or a note.\"], \"limits\": [\"Rely only on the input: do not invent what it does not contain.\", \"The answer is one JSON object following \\\"answer_schema\\\", without explanations and without ```.\"], \"language\": \"Ukrainian\", \"answer\": \"ITEM_LIST\", \"answer_schema\": {\"is_outfit\": \"yes|no\", \"items\": [{\"name\": \"<what the item is>\", \"details\": \"<its cut, length and fabric>\", \"slot\": \"top|bottom|dress|set|outerwear|shoes|bag|scarf|headwear|belt|tights|socks|jewelry|earrings|collar_necklace|necklace|brooch|bracelet|ring|glasses|gloves|watch|swimwear|underwear|accessory\", \"color_hex\": \"<#rrggbb or null>\", \"worn\": \"<true, or false when the description says the outfit goes without it>\"}]}, \"input\": [\"\\\"description\\\" — the outfit description\"]}, \"description\": \"Thermal base-layer long-sleeve top, fitted, hip length, deep sage green #6B7F5E, merino wool blend\\nCropped zip-front track jacket is not needed; see outer layer below\\nHigh-waisted full-length leggings, fitted, ankle length, charcoal #3A3D40, brushed-interior stretch nylon-spandex\\nQuilted insulated jacket, relaxed straight cut, hip length, warm taupe #8C7B6B, water-resistant nylon with light synthetic fill\\nGrippy yoga socks, ankle length, heather grey #9A9A9A, cotton-blend with non-slip soles\\nSlip-on insulated boots for the walk, ankle height, dark brown #4A3B30, water-resistant suede-look with fleece lining\\nKnit beanie, close fit, slouch-free, oatmeal #CDBFAE, soft wool-acrylic blend\\nSoft knit scarf, long, loosely wrapped, mushroom #B7A898, merino-acrylic blend\\n\\nThis outfit works because the layers are practical for a frosty morning: the merino base and brushed leggings keep you warm while you move, and the quilted jacket, boots, beanie and scarf come off easily at the studio. The deep sage top echoes the olive tone of your eyes, and the taupe and oatmeal neutrals sit softly against your warm skin and brown hair without competing. The dark, even leggings and the straight, relaxed jacket make a calm, uninterrupted line that is comfortable for stretching and easy to move in. Grippy socks are ready for the mat, so you can change quickly and settle into class.\"}"
+     }
+    ]
+   }
+  ],
+  "temperature": 1
+ },
+ "відповідь": {
+  "status": 200,
+  "contentType": "application/json",
+  "headers": {
+   "x-model": "claude:sonnet"
+  },
+  "body": "{\"content\":[{\"type\":\"text\",\"text\":\"{\\\"is_outfit\\\":\\\"yes\\\",\\\"items\\\":[{\\\"name\\\":\\\"Термо лонгслів базового шару\\\",\\\"details\\\":\\\"приталений, довжина до стегон, довгі рукави, мериносова вовна з домішками\\\",\\\"slot\\\":\\\"top\\\",\\\"color_hex\\\":\\\"#6B7F5E\\\",\\\"worn\\\":true},{\\\"name\\\":\\\"Спортивна куртка на блискавці\\\",\\\"details\\\":\\\"вкорочена, на блискавці спереду\\\",\\\"slot\\\":\\\"outerwear\\\",\\\"color_hex\\\":null,\\\"worn\\\":false},{\\\"name\\\":\\\"Легінси\\\",\\\"details\\\":\\\"з високою талією, приталені, довжина до щиколоток, еластичний нейлон зі спандексом, начесана внутрішня сторона\\\",\\\"slot\\\":\\\"bottom\\\",\\\"color_hex\\\":\\\"#3A3D40\\\",\\\"worn\\\":true},{\\\"name\\\":\\\"Стьобана утеплена куртка\\\",\\\"details\\\":\\\"вільний прямий крій, довжина до стегон, водостійкий нейлон з легким синтетичним утеплювачем\\\",\\\"slot\\\":\\\"outerwear\\\",\\\"color_hex\\\":\\\"#8C7B6B\\\",\\\"worn\\\":true},{\\\"name\\\":\\\"Шкарпетки для йоги\\\",\\\"details\\\":\\\"до щиколоток, бавовняна суміш з антиковзними підошвами\\\",\\\"slot\\\":\\\"socks\\\",\\\"color_hex\\\":\\\"#9A9A9A\\\",\\\"worn\\\":true},{\\\"name\\\":\\\"Утеплені черевики без застібок\\\",\\\"details\\\":\\\"висота до щиколоток, водостійка замшеподібна тканина з флісовою підкладкою\\\",\\\"slot\\\":\\\"shoes\\\",\\\"color_hex\\\":\\\"#4A3B30\\\",\\\"worn\\\":true},{\\\"name\\\":\\\"В'язана шапка-біні\\\",\\\"details\\\":\\\"щільно прилягає, без слауч-посадки, м'яка суміш вовни та акрилу\\\",\\\"slot\\\":\\\"headwear\\\",\\\"color_hex\\\":\\\"#CDBFAE\\\",\\\"worn\\\":true},{\\\"name\\\":\\\"М'який в'язаний шарф\\\",\\\"details\\\":\\\"довгий, вільно обмотаний, суміш мериноса та акрилу\\\",\\\"slot\\\":\\\"scarf\\\",\\\"color_hex\\\":\\\"#B7A898\\\",\\\"worn\\\":true}]}\"}],\"usage\":{\"input_tokens\":2224,\"output_tokens\":971},\"stop_reason\":\"end_turn\"}",
+  "секунд": 7.951
+ }
+}

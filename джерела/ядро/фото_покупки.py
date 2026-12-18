@@ -22,8 +22,9 @@ def схема(фото):
                                   "properties": значення}}}}
 
 
-def підготувати(фото, питання):
-    """Один запит зору для всіх кандидатів, з тією самою карткою запису, що в каталозі."""
+def підготувати(фото, питання, повтор=None):
+    """Один запит зору для всіх кандидатів, з тією самою карткою запису, що в каталозі. `повтор` — `retry` запиту:
+    відкинуті читачем записи першої відповіді з причиною (`запит.запит_фото_речі`, `читач.повтор`)."""
     умова = ("The attached photos show the items she asks about. Return every distinct item she is considering. "
              "Use one record for several views of the same item. Give each distinct candidate its own record, "
              "even when garments are of the same kind or appear in the same picture. Identify photos by their "
@@ -32,7 +33,8 @@ def підготувати(фото, питання):
              "using the exact label and value, with their units and any stated sizes. Omit unreadable measurements "
              "and measurements of the person in the photo. Never infer a garment measurement from its image. "
              "Use these codebook rules inside each item's record.")
-    промпт = {"task": умова, "question": питання, "answer_schema": схема(фото), "codebook": запис.підказка()}
+    промпт = {"task": умова, "question": питання, "answer_schema": схема(фото), "codebook": запис.підказка(),
+              **({"retry": повтор} if повтор else {})}
     return {"промпт": json.dumps(промпт, ensure_ascii=False), "підписи": {ф: f"Photo {ф}" for ф in фото}}
 
 
@@ -47,18 +49,18 @@ def _мірки_зі_скрина(рядки, місце):
     return мірки_крамниці({"параметри": параметри}, місце)
 
 
-def прийняти(відповідь, фото):
-    """Зберігає відповідь зору спільним читачем і прив'язує річ до її реальних фото."""
+def прочитати(відповідь, фото):
+    """Відповідь зору → `Прочитане` спільним читачем (`читач.читати`): кожна річ — окремий запис за своїм `id`, а
+    відкинуте йде на повтор з причиною (`читач.повтор`) разом з усією відповіддю, коли в ній нема JSON-об'єкта."""
     from . import читач
 
     фото = tuple(dict.fromkeys(фото))
     межа = читач.Межа("purchase_photo", схема(фото), {"items": читач.Елементи("id")})
 
-    def прочитати(ключ, дані):
+    def прочитати_річ(ключ, дані):
         іди_фото = tuple(dict.fromkeys(дані["photos"]))
         сирий = дані["record"]
-        текст = json.dumps(сирий, ensure_ascii=False)
-        мітки = запис.записати(None, "", іди_фото, lambda *_: текст)
+        мітки = запис.з_готового(сирий)
         вид = мітки["код"].get("kind", НЕВІДОМО)
         місце = мітки["місце"]
         if місце in запис.МІСЦЯ and сирий.get("shop_measurements"):
@@ -72,14 +74,19 @@ def прийняти(відповідь, фото):
             річ["потрібне_місце"] = місце[НЕ_ПЕВНИЙ]
         return річ
 
-    прочитане = читач.читати(відповідь, межа, прочитати)
+    return читач.читати(відповідь, межа, прочитати_річ)
+
+
+def речі(прочитане, фото):
+    """Прочитане → речі, прив'язані до її реальних фото, кадри без речі й збої читача."""
+    фото = tuple(dict.fromkeys(фото))
     порядок = {ф: номер for номер, ф in enumerate(фото)}
-    речі = sorted(прочитане.прийняті.values(), key=lambda р: min(порядок[ф] for ф in р["кадри"]))
+    знайдені = sorted(прочитане.прийняті.values(), key=lambda р: min(порядок[ф] for ф in р["кадри"]))
     використано = set()
-    for номер, р in enumerate(речі, 1):
+    for номер, р in enumerate(знайдені, 1):
         використано.update(р["кадри"])
         р.update(ід=f'{р["кадри"][0]}·{номер}', фото=р["кадри"][0], покупка_з_фото=True,
                  чия="хочу купити", закріплена=False)
     непрочитані = [ф for ф in фото if ф not in використано]
-    return {"речі": речі, "непрочитані": непрочитані,
+    return {"речі": знайдені, "непрочитані": непрочитані,
             "збої": [з.чому for з in прочитане.відкинуті], "журнал": list(прочитане.журнал)}

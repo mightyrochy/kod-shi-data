@@ -1,0 +1,28 @@
+{
+ "версія": 1,
+ "запит": {
+  "model": "claude-sonnet-5-5",
+  "max_tokens": 4000,
+  "messages": [
+   {
+    "role": "user",
+    "content": [
+     {
+      "type": "text",
+      "text": "{\"task\": {\"role\": \"You read the description of an outfit and list its items as data.\", \"rules\": [\"One object per item — garment, shoes, bag, accessory, jewelry — in the order of the description, with its words and hex.\", \"One item carries one thing — of two alternatives list the first; a note in brackets is not an item.\", \"Slot \\\"accessory\\\" is for an item no other slot fits.\", \"\\\"is_outfit\\\" says whether the description is an outfit: no — when in place of items it has a refusal, a question or a note.\"], \"limits\": [\"Rely only on the input: do not invent what it does not contain.\", \"The answer is one JSON object following \\\"answer_schema\\\", without explanations and without ```.\"], \"language\": \"Ukrainian\", \"answer\": \"ITEM_LIST\", \"answer_schema\": {\"is_outfit\": \"yes|no\", \"items\": [{\"name\": \"<what the item is>\", \"details\": \"<its cut, length and fabric>\", \"slot\": \"top|bottom|dress|set|outerwear|shoes|bag|scarf|headwear|belt|tights|socks|jewelry|earrings|collar_necklace|necklace|brooch|bracelet|ring|glasses|gloves|watch|swimwear|underwear|accessory\", \"color_hex\": \"<#rrggbb or null>\", \"worn\": \"<true, or false when the description says the outfit goes without it>\"}]}, \"input\": [\"\\\"description\\\" — the outfit description\"]}, \"description\": \"Fitted long-sleeve thermal base layer, hip length, deep charcoal (#36454F), moisture-wicking merino-blend jersey\\nHigh-waisted full-length leggings, ankle length, black (#1C1C1C), brushed stretch nylon-spandex blend\\nQuilted zip-up warm-up jacket, hip length, heather grey (#8E8E93), insulated fleece-lined softshell\\nGrip yoga socks, ankle length, warm ivory (#EDE6D6), cotton blend with non-slip sole\\nSlip-on insulated boots for the commute, ankle height, dark taupe (#5B4E46), water-resistant knit with fleece lining\\nEar-covering headband, slim, sage green (#9CAF88), soft fleece\\nKnit gloves, wrist length, black (#1C1C1C), stretch wool blend\\nRoomy tote bag, shoulder carry, dark taupe (#5B4E46), canvas with a wipe-clean lining, to hold your mat and a water bottle\\n\\nThis outfit works because the layers are made for a frosty morning commute and still come off easily once you reach the studio. The thermal top and leggings stay close to the body and stretch freely, so every pose feels supported and unrestricted. The deep charcoal, black and soft grey keep the look calm and cohesive, with the sage headband adding a gentle touch of color. Slip-on boots, grip socks and a roomy tote make the transition from street to mat simple.\"}"
+     }
+    ]
+   }
+  ],
+  "temperature": 1
+ },
+ "відповідь": {
+  "status": 200,
+  "contentType": "application/json",
+  "headers": {
+   "x-model": "claude:sonnet"
+  },
+  "body": "{\"content\":[{\"type\":\"text\",\"text\":\"{\\\"is_outfit\\\":\\\"yes\\\",\\\"items\\\":[{\\\"name\\\":\\\"Термо-лонгслів\\\",\\\"details\\\":\\\"приталений, з довгим рукавом, довжина до стегон, мериносовий трикотаж із відведенням вологи\\\",\\\"slot\\\":\\\"top\\\",\\\"color_hex\\\":\\\"#36454F\\\",\\\"worn\\\":true},{\\\"name\\\":\\\"Легінси\\\",\\\"details\\\":\\\"з високою талією, повної довжини до щиколотки, начісна еластична суміш нейлону та спандексу\\\",\\\"slot\\\":\\\"bottom\\\",\\\"color_hex\\\":\\\"#1C1C1C\\\",\\\"worn\\\":true},{\\\"name\\\":\\\"Стьобана куртка на блискавці для розминки\\\",\\\"details\\\":\\\"довжина до стегон, утеплений софтшел на флісовій підкладці\\\",\\\"slot\\\":\\\"outerwear\\\",\\\"color_hex\\\":\\\"#8E8E93\\\",\\\"worn\\\":true},{\\\"name\\\":\\\"Шкарпетки для йоги з грипом\\\",\\\"details\\\":\\\"до щиколотки, бавовняна суміш із неслизькою підошвою\\\",\\\"slot\\\":\\\"socks\\\",\\\"color_hex\\\":\\\"#EDE6D6\\\",\\\"worn\\\":true},{\\\"name\\\":\\\"Утеплені черевики без застібок\\\",\\\"details\\\":\\\"висота до щиколотки, водостійкий трикотаж із флісовою підкладкою\\\",\\\"slot\\\":\\\"shoes\\\",\\\"color_hex\\\":\\\"#5B4E46\\\",\\\"worn\\\":true},{\\\"name\\\":\\\"Пов'язка на голову, що закриває вуха\\\",\\\"details\\\":\\\"вузька, м'який фліс\\\",\\\"slot\\\":\\\"headwear\\\",\\\"color_hex\\\":\\\"#9CAF88\\\",\\\"worn\\\":true},{\\\"name\\\":\\\"Трикотажні рукавички\\\",\\\"details\\\":\\\"до зап'ястя, еластична вовняна суміш\\\",\\\"slot\\\":\\\"gloves\\\",\\\"color_hex\\\":\\\"#1C1C1C\\\",\\\"worn\\\":true},{\\\"name\\\":\\\"Містка сумка-шопер\\\",\\\"details\\\":\\\"носіння на плечі, канва з підкладкою, яку легко протирати\\\",\\\"slot\\\":\\\"bag\\\",\\\"color_hex\\\":\\\"#5B4E46\\\",\\\"worn\\\":true}]}\"}],\"usage\":{\"input_tokens\":2171,\"output_tokens\":605},\"stop_reason\":\"end_turn\"}",
+  "секунд": 5.343
+ }
+}

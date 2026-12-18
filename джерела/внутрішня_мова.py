@@ -2138,14 +2138,26 @@ def _опис_keep_by():
     # ── АКЦЕНТ СХЕМИ СКЛАДЕНОГО ОБРАЗУ (`ядро/величини/акцент.py`; корпус K-PAL-18) — роль нейтралі кольору кожної речі
     # з її запису ──
     "outfit_scheme_accent_absent": "the colour scheme chosen for the day gives the accent to some places of the "
-                                   "outfit, and every item in those places is a neutral for certain, so the "
-                                   "outfit carries no colour accent (values: scheme — scheme code). An accent is "
-                                   "a colour that cannot be a neutral; there is no chroma threshold. Said only "
-                                   "when each such item is surely a neutral by its record: an item whose colour "
-                                   "may be a colour, an item whose record is silent or an addition from outside "
-                                   "the catalogue keeps it unsaid. Repair: for an item named, items for the same "
-                                   "place whose colour cannot be a neutral, each already tried in this outfit; "
-                                   "taking one is your choice",
+                                   "outfit, and the outfit carries no colour accent there: either no item of the "
+                                   "outfit stands in those places, or every item in them is a neutral for certain "
+                                   "(values: scheme — scheme code; pool — \"held\" only when this judgement "
+                                   "saw the pool of the hand and it held an item for those places whose colour "
+                                   "cannot be a neutral, so keeping none is a choice against the scheme, not a "
+                                   "shortage of stock; absent when the judgement had no pool and says nothing "
+                                   "about it). An accent is a colour that cannot be a "
+                                   "neutral; there is no chroma threshold. Said only when each item there is "
+                                   "surely a neutral by its record: an item whose colour may be a colour, an item "
+                                   "whose record is silent, an addition from outside the catalogue, and — for the "
+                                   "jewellery places — jewellery she named herself keep it unsaid. Repair: for an "
+                                   "item named, items for the same place whose colour cannot be a neutral, each "
+                                   "already tried in this outfit; taking one is your choice. An empty place has no "
+                                   "repair: adding an item is the stylist's choice, the code does not ask for it",
+    "outfit_scheme_accent_absent_no_pool_item": "the colour scheme chosen for the day gives the accent to some "
+                                                "places of the outfit, the outfit carries no colour accent there, "
+                                                "and the pool of this hand holds no item for those places whose "
+                                                "colour cannot be a neutral: a shortage of stock in the "
+                                                "catalogue, not a choice against the scheme — do not blame the "
+                                                "selection (values: scheme — scheme code). No repair",
     "outfit_value_flat": "the large items of the outfit (tops, bottoms, dresses, sets, outer layers) sit within one "
                          "step of lightness for certain and share one surface texture, so the outfit reads flat "
                          "(values: surface — the surface texture code). A step is a lightness difference of 10 on "
@@ -2452,6 +2464,12 @@ def _опис_keep_by():
                                     "items, register — the genre's code)",
     "one_genre_quote_rest_her_base": "keep one genre quote, the rest from her own base, or break the genre "
                                      "with another register",
+    "outfit_costume_one_genre": "every item of the outfit declares the same genre reference, so the outfit reads as "
+                                "a costume: a genre is quoted by one item on a calm base, not worn as a uniform "
+                                "(values: genres — the register codes every item shares: ukrainian_ethno, gorpcore, "
+                                "rock_grunge, athleisure, streetwear). The code does not know whether she asked for "
+                                "this style: her words of the day are in the request, so if she asked for this style "
+                                "herself, keeping it is right",
     # ── ОШАТНІСТЬ СКЛАДЕНОГО ОБРАЗУ (`ядро/величини/ошатність.py`; паспорт Річ-запис-речі, п.17) — рівень образу з
     # проміжків його речей, щаблями драбини; у ядрі заміняють три коди старого рушія нижче ──
     "outfit_dressiness_gap": "the outfit's items share no dressiness step, and their ranges lie more than two "
@@ -2652,6 +2670,12 @@ def _опис_keep_by():
     "print_family_close": "Measurements of the same kind show close scales in related prints. A soft caution.",
     "print_same_size": "Matching measurements show equal scales. Consider varying the scale.",
     "print_several_leads": "You assigned the lead to several prints. Consider which should lead.",
+    "print_power_clash": "two visible prints have no shared colour (not even a shared colour family) and no scale "
+                         "contract, and she did not name a bold intent: the prints compete instead of "
+                         "being a deliberate move. Consider giving them a shared colour or a clear scale difference",
+    "print_clash_needs_anchor": "two visible prints have no shared colour and no scale contract, and she named a bold "
+                                "intent, but the outfit has no visible solid neutral item to rest the eye on: a "
+                                "deliberate print clash needs a calm solid neutral anchor",
     "print_mix_no_shared_colour": "a mix of prints with no shared colour falls apart into two separate items "
                                   "(values: scale_spread — how far the scales are spread, from 0 to 1, when "
                                   "measured)",
@@ -3488,7 +3512,7 @@ def _опис_keep_by():
 # ~1 350 знаків кирилиці від коду на виклик. ЩО ТЕПЕР. На дроті — код порушення
 # (`language_gate.КОДИ_ПОРУШЕНЬ`: ід правила гейта → код) і збіги з її тексту; що не так і що
 # натомість, модель читає у визначенні коду. Українські `суть` і `дозволено` лишаються в гейті —
-# для звіту власника; ід правил у визначеннях кодів порушень мови на дріт не йдуть (Р-1, мова_046); ід у визначеннях
+# для звіту власника; ід правил у визначеннях кодів порушень мови на дріт не йдуть (Р-1); ід у визначеннях
 # `ЗАЯВИ` лишаються — це код внутрішньої мови (п.12), обидві моделі читають їх у `statement_codes`.
 ПОРУШЕННЯ_МОВИ = {
     "russian_in_text": "Russian in the text for her: a Russian word, ending or letter. Instead: the same "
@@ -3541,7 +3565,7 @@ def _опис_keep_by():
     "type_label_mechanism": "a typology label used as a MECHANISM rather than a vocabulary bridge. Instead: "
                             "the bridge translated into axes — the label outside, the axes inside (R-TYP-05)",
 }
-# ід правил у дужках — довідка для читача коду; на дріт вони не йдуть (Р-1, проба мова_046): визначення
+# ід правил у дужках — довідка для читача коду; на дріт вони не йдуть (Р-1): визначення
 # коду, що їде моделі, закінчується словами «натомість», а не «(R-NVB-02)».
 import re as _re_
 ПОРУШЕННЯ_МОВИ = {к: _re_.sub(r"\s*\((?:[RK]-[A-Z]+-[A-Z0-9]+(?:, )?)+\)\s*$", "", в) for к, в in ПОРУШЕННЯ_МОВИ.items()}
@@ -3881,6 +3905,12 @@ if _спільні:
                                               "décolleté and shoulders or back each count as one zone, and a day or "
                                               "business setting admits one, an evening two (values: zones — the bare "
                                               "zone codes; allowed — how many zones the day admits)",
+    # K-PUR-01 — виняток продукту про вузьке призначення: м'яка вісь (`правила_речі.М_ЯКІ`), суд складу цього речення поки не
+    # пише; сон поза домом — межа.
+    "narrow_purpose_off_the_occasion": "the item is made for one narrow purpose that her day does not name: beach or "
+                                       "holiday, home, sport or sleep (values: purpose — the item's purpose codes)",
+    "sleepwear_off_home": "the item is sleepwear and her day is not at home (values: purpose — the item's purpose "
+                          "codes)",
     "dressiness_unknown": "the item record does not give a dressiness level to compare with the occasion",
     "below_event_level": "the item is less dressy than the occasion calls for",
     "above_event_level": "the item is dressier than the occasion calls for",
@@ -4096,7 +4126,7 @@ def визначення_заяв(коди):
         "item_length_unknown_outside_contour", "dividing_line_item_length_unknown", "cut_unknown_form_default",
         "items_register_unknown", "size_is_label_not_fit", "dress_formality_no_photo_score",
         "item_type_unknown_dress_code_unchecked", "photo_shared_by_other_products",
-        "scheme_promised_accent_all_neutral")},
+        "scheme_promised_accent_all_neutral", "outfit_scheme_accent_absent_no_pool_item")},
     **{"cannot_tell_" + к: dict(recipient="journal") for к in (
         "item_holds_scheme_hue", "accent_role_chroma", "complementary_pair_leads", "look_follows_her_combinations",
         "item_carries_interest", "items_intensity_match", "accent_echoed", "look_contrast_matches_hers",
@@ -4112,6 +4142,13 @@ def визначення_заяв(коди):
     **{к: dict(choice="code_rank", source="default") for к in ("scheme_taken_by_default", "stylist_did_not_choose",
         "first_scheme_of_advice", "base_from_her_features")},
     "stylist_will_choose": dict(choice="pending"),
+    # Її слова дня бачить стилістка в запиті й сама зважує, чи жінка просила такий стиль (рішення ведучої складання й
+    # суду, #6544; так само т6 §3.7a): жінці код цього не каже, бо не знає, чи вона просила.
+    "outfit_costume_one_genre": dict(recipient="stylist"),
+    # Корпус не називає ремонту зіткнення рисунків (R-PRN-05 — soft), тож заява йде стилістці й вирішує вона (рішення
+    # ведучої складання й суду, #6578).
+    "print_power_clash": dict(recipient="stylist"),
+    "print_clash_needs_anchor": dict(recipient="stylist"),
 }
 
 # ЇЙ У «НЕПЕРЕВІРЕНОМУ» — ПЕРЕЛІК ДОЗВОЛУ, А НЕ ЗАБОРОНИ (наряд `Прогін-текст-службове`, вади 3 і 10 живих
@@ -4241,16 +4278,6 @@ def нота(*частини):
             continue
         вих.extend(ч if isinstance(ч, list) else [ч])
     return вих or None
-
-
-def дописати_ноту(карта, ключ, *частини):
-    """Заяви ДОПИСУЮТЬСЯ до ноти, яка вже стоїть у карті `ноти_слотів`, а не затирають її:
-    два місця кажуть про один слот (`композитор_збирання` до добору, `міст_пакет` після).
-    Віддає ноту слота, яка стала."""
-    нова = нота(карта.get(ключ), *частини)
-    if нова:
-        карта[ключ] = нова
-    return карта.get(ключ)
 
 
 # ПОВІДОМЛЕННЯ — те, що код віддає показу замість готової фрази. `ключ` каже, у яке

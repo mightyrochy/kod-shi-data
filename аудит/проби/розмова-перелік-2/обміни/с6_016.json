@@ -1,0 +1,2044 @@
+{
+ "час": "2026-12-18T11:49:17.128Z",
+ "с": 9.5,
+ "статус": 200,
+ "помилка": null,
+ "кадрів": 0,
+ "запит": {
+  "version": "1",
+  "task": {
+   "role": "You are the Lyusterko stylist. Choose one of the offered outfits for her.",
+   "…": "правила й схема відповіді — сталі, не записано"
+  },
+  "version_of_day": 3,
+  "case": {
+   "goal": "not_said",
+   "goal_priorities": "not_said",
+   "goal_zones": "not_said",
+   "intent": [],
+   "wishes": "not_said",
+   "refusals": "not_said",
+   "jewelry": "not_said",
+   "makeup": "not_said",
+   "palette_scheme": "not_said",
+   "named_items": []
+  },
+  "day": {
+   "occasion": {
+    "value": "work",
+    "source": "форма"
+   },
+   "role": "unknown",
+   "month": "unknown",
+   "weekday": "unknown",
+   "weather_band": {
+    "value": "frost",
+    "source": "дата"
+   },
+   "wind_band": "unknown",
+   "precipitation": "unknown",
+   "formality": {
+    "value": "neat",
+    "source": "вивела",
+    "from": [
+     "occasion"
+    ]
+   },
+   "movement": "unknown",
+   "walk_min": "unknown",
+   "surface": "unknown",
+   "duration_hours": "unknown",
+   "season": {
+    "value": "winter",
+    "source": "дата"
+   },
+   "formality_range": {
+    "value": "neat",
+    "source": "код",
+    "from": [
+     "formality",
+     "occasion"
+    ]
+   },
+   "light": "unknown",
+   "salt": "unknown",
+   "dress_code": "unknown",
+   "weather_band_range": "-8 to below 2 C",
+   "formality_branch": {
+    "value": "business",
+    "source": "вивела",
+    "from": [
+     "occasion"
+    ]
+   },
+   "stages": [],
+   "unknown": [
+    "role",
+    "month",
+    "weekday",
+    "wind_band",
+    "precipitation",
+    "movement",
+    "walk_min",
+    "surface",
+    "duration_hours",
+    "light",
+    "salt",
+    "dress_code"
+   ]
+  },
+  "person": {
+   "palette": {
+    "value": {
+     "scheme": "нейтрали+акцент",
+     "choice_reasons": {
+      "base": [
+       "why_her_hair",
+       "why_her_undertone",
+       "why_weather"
+      ],
+      "scheme": [
+       "why_occasion",
+       "why_her_undertone"
+      ]
+     }
+    },
+    "source": "стилістка",
+    "from": [
+     "profile.color",
+     "profile.palette"
+    ]
+   },
+   "body": {
+    "height_cm": 168,
+    "girths_cm": {
+     "shoulders": 38,
+     "bust": 92,
+     "waist": 72,
+     "hips": 98
+    }
+   },
+   "colouring": {
+    "eyes": {
+     "source": "self_report",
+     "confidence": 1,
+     "available": false,
+     "status": "self_report",
+     "family": "brown",
+     "families": [
+      "orange"
+     ],
+     "yellow_blue": "yellow",
+     "depth": {
+      "value": "mid_lightness",
+      "source": "self_report",
+      "status": "self_report",
+      "confidence": 1
+     }
+    },
+    "hair": {
+     "source": "model_code",
+     "confidence": {
+      "value": 1,
+      "contrast": 1,
+      "chroma": 1,
+      "hue": 1,
+      "undertone": 1
+     },
+     "available": true,
+     "status": "estimate",
+     "families": [
+      "yellow"
+     ],
+     "lightness": 42,
+     "chroma": 24,
+     "depth": {
+      "value": "mid_deep",
+      "source": "self_report",
+      "status": "self_report",
+      "confidence": 1
+     }
+    },
+    "skin": {
+     "source": "model_code",
+     "confidence": {
+      "value": 1,
+      "contrast": 1,
+      "chroma": 1,
+      "hue": 1,
+      "undertone": 1
+     },
+     "available": true,
+     "status": "estimate",
+     "families": [
+      "orange"
+     ],
+     "lightness": 62,
+     "chroma": 25,
+     "depth": {
+      "value": "mid_light",
+      "source": "self_report",
+      "status": "self_report",
+      "confidence": 1
+     }
+    },
+    "undertone": {
+     "class": "warm",
+     "source": "self_report",
+     "confidence": 1,
+     "available": true,
+     "status": "self_report"
+    },
+    "clarity": {
+     "value": "soft",
+     "source": "self_report",
+     "status": "self_report",
+     "confidence": 1
+    },
+    "metal": [
+     "gold"
+    ]
+   }
+  },
+  "candidates": {
+   "cols": [
+    "n",
+    "price",
+    "kind",
+    "description",
+    "warmth",
+    "dressiness",
+    "register",
+    "scheme_colour",
+    "shop_measurements",
+    "shop_composition",
+    "shop_weather"
+   ],
+   "rows": [
+    [
+     "#820·01",
+     151,
+     "top",
+     "The item is a **black long-sleeve button-up shirt** with a classic collar that lies flat against the neckline. It has a front placket with a row of small matching black buttons running from the collar to the hem. The cuffs are buttoned, and the sleeves are long and fairly full. The fabric looks matte with a subtle, slightly crinkled surface, which fits the crepe texture named in the caption. The cut is loose and relaxed, with a straight hem that falls past the hips.",
+     "light–medium",
+     "everyday–smart",
+     "classic:h,minimalism:m",
+     "neutral",
+     "unknown",
+     {
+      "material": "textile"
+     },
+     "unknown"
+    ],
+    [
+     "#1212·01",
+     1155,
+     "top",
+     "The item is an oversized knit sweater-tunic in a pale cream or ivory shade with a faint pinkish undertone. The knit looks soft and fairly fine, with a subtle textured surface. It has a high, funnel-style neck that stands up close to the throat, dropped shoulders, and long, relaxed sleeves. The sleeves are gathered into wide ribbed cuffs, and the body is finished with a matching ribbed hem. The garment hangs loosely and falls to mid-thigh, which gives it the proportions of a tunic rather than a standard sweater. The cut is roomy through the torso and sleeves, and the fabric drapes without clinging. The color in the photo may be shifted by the lighting, so the true shade could differ somewhat from what the images show.",
+     "medium–warm",
+     "everyday–neat",
+     "classic:m",
+     "accent",
+     "unknown",
+     "unknown",
+     "unknown"
+    ],
+    [
+     "#721·02",
+     1990,
+     "bottom",
+     "The item is a midi-length pencil skirt in a beige and black gingham check, made of what looks like a viscose-blend woven fabric with a slightly crisp, structured drape. The caption names it as a business skirt in beige-and-black checks by the brand Ivata, and the images show only the skirt itself on the model, so the description below covers that garment alone.\n\nThe skirt has a high waist with a narrow self-fabric belt that runs through belt loops around the waistband and fastens at the front with a small metal buckle. The front is a single-breasted button placket running from the waistband to the hem, with six round, silver-toned buttons with a faceted or engraved finish. Two large patch pockets sit on the front at hip height, each with a flap that closes over the pocket and is cut in the same check. The pocket flaps are set so the check is positioned on the diagonal, giving a visually different pattern from the vertical check of the skirt body.\n\nThe check is a bold gingham-style plaid with tan or camel squares alternating with black squares, with fine lighter lines running through the tan areas. The pattern is aligned at the seams and placket so it reads as continuous across the front. The skirt is cut close to the body through the hip and tapers slightly to a straight hem that falls to just below the knee. From the back, the skirt is smooth, with a center back seam and a short vent or slit at the lower back hem. There are no visible ruffles, embellishments, or prints beyond the check and the metal hardware.",
+     "medium",
+     "everyday–smart",
+     "classic:m,workwear:l",
+     "neutral",
+     "unknown",
+     {
+      "fiber": [
+       {
+        "fiber": "viscose",
+        "share": 100,
+        "part": "shell"
+       }
+      ],
+      "material": "textile"
+     },
+     "unknown"
+    ],
+    [
+     "#768·02",
+     1255,
+     "bottom",
+     "The item is a straight midi skirt in a light heathered grey knit with a soft, brushed, slightly fuzzy texture. It falls in a narrow, columnar line from a fitted waist to just below the calf, with no visible gathers, pleats, or flare. The waistband looks like a continuation of the same knit, and the skirt appears to be cut close through the hips and thighs. A vertical slit opens at one side of the hem, reaching above the knee, which adds ease to the walking stride.",
+     "medium–warm",
+     "everyday–smart",
+     "minimalism:m,classic:l",
+     "neutral",
+     "unknown",
+     {
+      "fiber": [
+       {
+        "fiber": "alpaca",
+        "part": "shell"
+       }
+      ],
+      "material": "textile"
+     },
+     "unknown"
+    ],
+    [
+     "#45·03",
+     1255,
+     "dress",
+     "The item is a women's warm knitted dress, and in the photo it is a long-sleeved midi sweater dress in a heathered beige or camel knit. The knit has a mottled, marled texture, with flecks of lighter and darker fibers that give it a soft, slightly fuzzy look. It has a high roll turtleneck collar that folds down a little at the top, and fitted, ribbed cuffs at the wrists. The body follows a straight, close-fitting silhouette that falls to mid-calf, and the hem has a wide ribbed band. The sleeves are set-in and fairly full through the upper arm. The fabric appears thick and cozy, with a relaxed drape that suggests a chunky or medium-weight knit.",
+     "warm",
+     "everyday–neat",
+     "minimalism:m",
+     "neutral",
+     "unknown",
+     "unknown",
+     "unknown"
+    ],
+    [
+     "#175·03",
+     1755,
+     "dress",
+     "The dress is a black midi dress in a fine vertical-ribbed knit with a soft, matte finish. The bodice is close-fitting and comes up to a high turtleneck with a folded roll collar. It has long, fitted sleeves that end at the wrist. The waistline is defined by the seam where the bodice meets the skirt. From there the skirt flares gently outward in a half-sun cut, with the fullness increasing toward the hem. The hem falls at mid-calf to just below the knee, so the length is midi. The ribbing runs vertically through both the bodice and the skirt, and the fabric looks stretchy enough to follow the body's shape through the upper half before opening into the flare.",
+     "medium",
+     "everyday–smart",
+     "minimalism:m",
+     "neutral",
+     "unknown",
+     "unknown",
+     "unknown"
+    ],
+    [
+     "#287·03",
+     1840,
+     "dress",
+     "The item is a long-sleeved, fitted dress in a dark chocolate brown, as the caption \"Сукня №1033 шоколад\" indicates. It has a close-fitting silhouette that follows the body through the bust, waist, and hips, with a straight, narrow skirt that falls to about the ankle. The fabric is a fine vertical rib knit, with narrow ridges running from the neckline to the hem. The ribbing gives it a subtle texture and suggests a stretchy, soft, fairly lightweight knit. The neckline is a high, rounded crew or boat neck that sits at the base of the throat, and the long sleeves are close-fitting, extending to the wrists. The dress has no visible buttons, zips, collar, or embellishment, and the back appears plain. In one view the wearer's hands rest at her sides in a way that may indicate side seam pockets, but they are not clearly visible.",
+     "light–medium",
+     "everyday–smart",
+     "minimalism:m",
+     "neutral",
+     "unknown",
+     {
+      "material": "textile"
+     },
+     "unknown"
+    ],
+    [
+     "#8·05",
+     1955,
+     "outerwear",
+     "The item is a black quilted jacket with a diamond (rhombus) stitch pattern. It is a long, mid-thigh-length piece with a matte finish and a padded, insulated look. The diagonal quilting covers the body and sleeves in an even lattice, with the lines crossing to form raised diamond shapes. It has a deep, full hood that stands away from the neck and frames the face, and the front appears to close with an overlap. A matching self-fabric tie belt cinches the waist and is knotted at the front, giving the silhouette a slightly defined shape above a fuller, straight-falling lower body. The long sleeves are fairly close-fitting at the wrist, and the side seams suggest pockets set into the quilted panels. The overall impression is a warm, mid-weight winter outerwear piece with a sleek, tailored finish.",
+     "medium–warm",
+     "everyday–smart",
+     "unknown",
+     "neutral",
+     "unknown",
+     "unknown",
+     "unknown"
+    ],
+    [
+     "#70·05",
+     5289,
+     "outerwear",
+     "The coat is a long, midi-length black overcoat that falls to mid-calf, extending well past the knee. It has a structured notched lapel collar and a front that closes with what appears to be a double-breasted arrangement of dark buttons, with a fastening visible near the upper chest and another at the waist. The body is straight-cut and loose-fitting, with a smooth, matte, slightly textured fabric that looks like wool or a wool blend with a soft, opaque finish. Angled flap pockets sit at the hips. The sleeves are long and set in a tailored way, but the cuffs are not clearly visible in these photos, so I cannot confirm the buttons on the sleeves named in the caption, though the sleeve area shows the same dark, tailored styling as the rest of the coat.",
+     "medium–warm",
+     "everyday–formal",
+     "classic:h,minimalism:l",
+     "neutral",
+     "unknown",
+     {
+      "lining": "full"
+     },
+     "unknown"
+    ],
+    [
+     "#617·05",
+     32900,
+     "outerwear",
+     "Hooded camel wool double-side coat Dakota: a long, wrap-style coat in a warm camel (light tan-brown) wool blend with a contrasting heathered grey reverse side that shows at the oversized hood and the lapels. The outer shell is a smooth, slightly brushed camel fabric with a soft, dense appearance. The hood is very wide and sits in a draped, funnel-like shape that folds back at the shoulders, and its inside is the grey fabric, so the two-tone reversibility is clearly visible when the hood or collar is turned down. The front is an open wrap closure: the two fronts cross over and are secured with a matching self-fabric tie belt, which is the same camel on the outside and grey on the inside, knotted or looped at the waist. The coat has long set-in sleeves with plain, unadorned cuffs and no visible buttons. Two large, patch-style pockets sit low on the front, set slightly outward, with flat flaps finished in a neat edge stitch; the pockets are generous in size and open at an angle. The length falls to mid-calf or just below, giving a long, robe-like silhouette, and the seams are clean and minimal, with a straight, relaxed fit through the body that skims rather than clings. The overall look is minimalist, soft and cozy, with a tonal camel-and-grey palette. In the styled photos it is worn over a grey high-neck top, with a belt tied at the waist, and the grey interior and hood provide a contrasting accent against the camel.",
+     "medium–warm",
+     "everyday–smart",
+     "minimalism:h,quiet_luxury:m",
+     "neutral",
+     "unknown",
+     {
+      "fiber": [
+       {
+        "fiber": "wool",
+        "share": 70,
+        "part": "shell"
+       },
+       {
+        "fiber": "cashmere",
+        "share": 30,
+        "part": "shell"
+       }
+      ],
+      "material": "textile"
+     },
+     "unknown"
+    ],
+    [
+     "#707·05",
+     2955,
+     "outerwear",
+     "The coat is a long, camel-toned outer garment with a smooth, matte, slightly structured surface that looks like wool or a wool blend. In the images it falls well below the knee, nearly to the ankle. Its wrap style is clear from the back: a self-fabric belt sits at the natural waist and ties at the back, with long, loose ends hanging down over the coat's back panel. The sleeves are full and set in with a soft, relaxed shoulder line, and the body is loose and straight, with no visible shaping at the waist beyond the belt. A slit runs up from the hem on the side, and a patch pocket is set low on the side at hip level. The back view shows no collar or lapels, so the neckline and front closure cannot be seen in these photos.",
+     "medium–warm",
+     "everyday–smart",
+     "classic:m",
+     "neutral",
+     "unknown",
+     {
+      "material": "textile"
+     },
+     "unknown"
+    ],
+    [
+     "#69·06",
+     7500,
+     "shoes",
+     "The item is a pair of knee-high riding boots in black pebbled leather. The shafts are tall and straight, with a slightly flared, unadorned top edge and no visible zipper, buckle, or lacing, so they appear to pull on. A seam runs up the back of each shaft, and a small leather tab sits at the back of the upper near the ankle. The toes are round and full, and the boots sit on a thick black rubber lug sole with a low, squared block heel of roughly a few centimeters. The leather has a fine, grained texture with a soft matte finish, and the stitching and panel lines are tonal, so the boots look minimal and sleek. The photos show only the outer surfaces, so the interior lining, which the caption describes as fleece, is not visible.",
+     "medium–warm",
+     "everyday–smart",
+     "minimalism:m,classic:l",
+     "neutral",
+     "unknown",
+     {
+      "material": "leather"
+     },
+     "unknown"
+    ],
+    [
+     "#369·06",
+     5268,
+     "shoes",
+     "The boots are black suede, mid-calf in height, with a thick black platform sole. The upper is smooth, matte suede, and a band of dark shearling or faux fur lines the top opening and shows as a soft, fluffy edge around the collar. On the outer side of the shaft, a vertical zipper runs from the collar down to about the midpoint of the leg. Its metal pull sits at the top and has a black leather or synthetic tab with a small loop. A short, rounded tab also appears at the back of the collar. The rounded toe has a slightly bulbous shape, and the sole is a chunky black rubber platform with deep, widely spaced lugs along the edge and bottom for grip. The front and side views show a clean seam running down the shaft, and the overall look is minimal and monochrome.",
+     "warm",
+     "everyday–neat",
+     "minimalism:m",
+     "neutral",
+     "unknown",
+     {
+      "fiber": [
+       {
+        "fiber": "wool",
+        "part": "lining"
+       }
+      ],
+      "material": "suede",
+      "sole_material": "eva"
+     },
+     {
+      "season": [
+       "spring_autumn",
+       "winter"
+      ]
+     }
+    ],
+    [
+     "#427·06",
+     2968,
+     "shoes",
+     "The item is a pair of black Chelsea-style boots with a chunky lug sole. The uppers are smooth, lightly polished black leather with a soft sheen and no visible branding, print, or hardware. Each boot has a black elastic panel set into the inner sides of the shaft, and a short pull tab sits at the back top edge of each boot. The shafts rise to around mid-calf, and the rounded, slightly squared toes have a plain, unadorned finish. The sole is thick and heavily treated, with a deep tread of rectangular lugs on the outer edge and a stitched or ridged detail running along the welt where the sole meets the upper. The sole and outsole are black as well, so the whole boot reads as one dark tone.",
+     "warm",
+     "everyday–neat",
+     "classic:m",
+     "neutral",
+     "unknown",
+     {
+      "material": "leather",
+      "sole_material": "rubber"
+     },
+     "unknown"
+    ],
+    [
+     "#518·06",
+     7850,
+     "shoes",
+     "The item is a pair of tall black suede boots, which the caption identifies as winter boots from LeBERDES. They rise well above the knee, and the shaft is long and fairly narrow through the calf, so they fit close to the leg. The suede has a soft, matte, velvety finish with no visible sheen or pattern.\n\nThe toe is rounded and blunt, and the sole is a thick black rubber platform with a chunky, slightly lugged profile. The heel is a low block, roughly 4 to 5 centimeters high, with a small metallic-looking detail on its back face. There is a short stitched seam where the shaft meets the foot.\n\nA silver-toned metal zipper runs up the inner side of each boot, with a small pull tab near the top of the shaft. At the back of the upper shaft, there is a narrow strip of black leather or faux leather with a small buckle or strap detail near the top, and a section of elastic or pleated stretch panel above it that allows the boot to flex and fit the calf. The top edge of the shaft is finished with a clean, plain binding. No lining, laces, or embellishments are visible.",
+     "medium–warm",
+     "everyday–neat",
+     "unknown",
+     "neutral",
+     {
+      "устілка": {
+       "value": 23,
+       "source": "крамниця",
+       "unit": "cm"
+      },
+      "каблук": {
+       "value": 5,
+       "unit": "cm",
+       "source": "крамниця"
+      },
+      "платформа": {
+       "value": 2,
+       "source": "крамниця",
+       "unit": "cm"
+      }
+     },
+     {
+      "material": "suede"
+     },
+     {
+      "season": [
+       "winter"
+      ]
+     }
+    ],
+    [
+     "#320·07",
+     7840,
+     "bag",
+     "The item in the caption is a black tote bag made of smooth, pebbled leather with a structured, boxy shape. It has a pair of rounded, dark-finished top handles that rise from the top edge and meet at the front and back, with a slim metal ring and gold-toned hardware where they attach. The front panel carries a small gold-toned brand wordmark centered just below the handle join, and the bag has short, clean seams with a flat base and gently squared corners. A small round gold-toned charm with an embossed monogram logo hangs from a short strap-and-ring fitting on the right side of the bag's front handle area. The photo also shows a detachable crossbody or shoulder strap, rolled up and wrapped in white protective paper or tape, lying to the left of the bag. The strap appears to be a slim, long leather or leather-look strap with gold-toned clips that connect to the bag's side D-rings. The overall look is minimal, polished, and suitable for everyday or office use, with a neutral studio background emphasizing the bag's sleek black color and gold hardware.",
+     "unknown",
+     "everyday–formal",
+     "classic:m,minimalism:m",
+     "neutral",
+     "unknown",
+     {
+      "material": "leather"
+     },
+     "unknown"
+    ],
+    [
+     "#625·07",
+     2699,
+     "bag",
+     "This is a cream-colored women's shoulder bag in a half-moon, hobo-style silhouette, made of pebbled leather with a soft, slightly textured grain. The body is rounded and slouchy, with a full, gently curved base that tapers up toward a narrow, rolled top handle. The handle is padded and sculpted, with a soft fold where it meets the body. A silver-tone zipper runs around the top edge of the bag, and a small round leather tab with a silver-tone ring hangs from the zipper pull, adding a minimal accent. The second photo shows a long, adjustable crossbody strap with silver-tone clasps at each end, attached to small hardware on the sides of the handle area, so the bag can be carried over the shoulder or as a handbag. The interior is lined with a taupe or greige fabric and includes a zippered pocket along one side, with a small leather-look tab and a label near the bottom edge. The photos show no visible monograms, logos, or prints on the exterior, and the overall look is clean and understated. The photos don't include a scale reference, so the exact dimensions can't be determined from them.",
+     "unknown",
+     "everyday–smart",
+     "minimalism:m",
+     "accent",
+     "unknown",
+     {
+      "material": "leather"
+     },
+     "unknown"
+    ],
+    [
+     "#818·07",
+     3550,
+     "bag",
+     "The item is a dark chocolate-brown shoulder bag with a structured, boxy silhouette. The body is made of suede with a soft, napped texture, and its horizontal rectangular shape has gently rounded corners and a flat base. Two long, slim, smooth-grained handles in matching brown leather-look material rise from the top of the bag and join the body at the front and back, creating a tall loop that sits on the shoulder. The front panel has a raised, piped edge that forms a shallow pocket-like flap, and a full-length zipper runs around the top of the bag. Two silver-tone zipper pulls sit at the center front, each attached to a narrow brown leather tab that hangs down the front of the bag. On the left end, a short brown leather strap with a small metal buckle or tab fastens to the side, and the stitching and edges are neat throughout. The interior is lined with a cream or beige fabric, has a small zippered pocket on the inner back wall, and is fairly spacious for its size. The hardware is consistently silver-toned. In the lifestyle photo, the bag is set on a gray floor beside a model, and it appears to be a small-to-medium everyday size that would sit comfortably under the arm or on the shoulder.",
+     "unknown",
+     "everyday–smart",
+     "minimalism:l",
+     "neutral",
+     "unknown",
+     {
+      "material": "suede"
+     },
+     {
+      "season": [
+       "spring_autumn"
+      ]
+     }
+    ],
+    [
+     "#926·07",
+     9800,
+     "bag",
+     "The item is a structured tote bag in a warm tan or camel-brown pebbled leather. Its body is roughly trapezoidal, wider at the bottom and tapering toward the top, with angled side panels that give it a sculpted, slightly winged silhouette. The front and back are smooth, and the grain is visible on the leather. Two rounded top handles in the same brown leather rise from the top edge, and a small rectangular tab with a metal logo plate sits at the top center of the front panel. A thin embossed or printed mark appears just above the front panel's top edge.\n\nA long, flat crossbody strap is attached at the sides and runs diagonally across the front. It is also brown leather, with gold-tone metal hardware including a buckle and adjustment slider. A round gold-tone charm with interlocking \"MK\" lettering hangs from the strap near the front, and the hardware on the bag, such as the rings and clasps, matches that gold finish. The bag is shown against a plain light gray background, with no visible interior, zipper, or closure details.",
+     "unknown",
+     "everyday–formal",
+     "classic:m",
+     "neutral",
+     "unknown",
+     {
+      "material": "leather"
+     },
+     "unknown"
+    ],
+    [
+     "#15·08",
+     590,
+     "belt",
+     "The caption describes a women's belt, the Welfare VI 27 in black, and the first image matches that description. It shows a slim black leather-look belt, roughly 2 to 2.5 centimeters wide, with a smooth, slightly matte black front and a tan or caramel-brown suede-like lining visible along the back edge where the strap curls. The edges have a neat double row of contrasting stitching running along both sides. The belt is coiled loosely in a circle on a white background. The buckle is the most prominent feature: a polished silver-toned metal frame in a rounded, elongated rectangular or oval shape with a smooth, thick profile, fastened with a simple tongue pin. A single small hole is visible near the far end of the strap, and the tail end is finished with a small metal keeper loop in the same silver tone as the buckle. The overall look is minimal, slim, and dressy-casual.",
+     "unknown",
+     "everyday–formal",
+     "minimalism:m,classic:l",
+     "neutral",
+     {
+      "described": [
+       [
+        "garment_length",
+        100
+       ]
+      ]
+     },
+     {
+      "material": "leather"
+     },
+     "unknown"
+    ],
+    [
+     "#56·08",
+     950,
+     "belt",
+     "The item is a belt in a beige, caramel-tan shade, which the caption describes as made of genuine leather in one size. It is worn at the natural waist over the white ribbed knit dress. It appears slim to moderate in width, with a smooth, matte surface and no visible stitching pattern, perforations, or embellishment. The buckle is rectangular with squared edges and a central bar, in the same tan leather or a closely matching tone, and the belt passes through it and cinches the waist. The loose end hangs down the front of the dress, falling past the hip and toward the thigh, with a slightly tapered tip. In the close-up shots the strap looks firm enough to hold its shape at the waist, with a clean, even edge.",
+     "unknown",
+     "everyday–smart",
+     "minimalism:m",
+     "neutral",
+     "unknown",
+     {
+      "material": "leather"
+     },
+     "unknown"
+    ],
+    [
+     "#51·10",
+     755,
+     "scarf",
+     "The item in the photo is a chunky, oversized scarf in white or off-white, and the caption (translated from Ukrainian, \"Voluminous scarf with dreads\") describes it as having fringed ends. It is draped loosely around the model's neck and shoulders, with a long, wide body that falls past the waist. The knit or woven fabric looks soft, brushed, and somewhat fluffy, with a slightly textured, almost mohair-like surface that catches the light and has a matte finish. The thickness is substantial, so the scarf appears warm and cozy rather than lightweight.\n\nAlong both short ends are long, thick, straight fringe strands, the \"dreads\" referred to in the caption. The fringe is dense and hangs down to about the model's hip level, with individual strands that look twisted or loosely bound and seem to be the same white material as the scarf body. In the image, the scarf reads as a bright, high-contrast accent against the grey outerwear and a neutral studio background.",
+     "warm",
+     "everyday–neat",
+     "romantic:l",
+     "neutral",
+     "unknown",
+     "unknown",
+     "unknown"
+    ],
+    [
+     "#136·10",
+     1080,
+     "scarf",
+     "This is a women's scarf, labeled in the caption as the Welfare MI29 in brown. The scarf is a solid, medium-to-dark chocolate or espresso brown with a soft, slightly heathered look, suggesting a napped wool-blend or cashmere-like knit or woven fabric. The surface appears smooth and dense with a gentle, matte finish and no visible pattern, print, logo, or embellishment.\n\nThe scarf is rectangular and long, loosely crumpled into a rounded bundle at the upper part of the frame, with one end draped down and across the white background. The fabric looks lightweight to medium in weight, with soft folds that suggest it would drape easily around the neck. Its edges appear finished straight, and at both ends there are long, untwisted fringe tassels in the same brown. The fringe is evenly spaced, fairly long relative to the scarf's width, and appears to be made of the same yarn as the body, with a slightly fuzzy texture.\n\nOverall, it is a plain, classic, understated scarf in warm brown, with fringed ends and a soft, cozy-looking texture.",
+     "medium",
+     "everyday–neat",
+     "minimalism:m,classic:m",
+     "neutral",
+     "unknown",
+     {
+      "fiber": [
+       {
+        "fiber": "wool",
+        "part": "shell"
+       }
+      ],
+      "material": "textile"
+     },
+     "unknown"
+    ],
+    [
+     "#2·19",
+     15000,
+     "gloves",
+     "The item is a pair of leather gloves with fur trim, shown laid flat on a plain light grey background. The caption, in Ukrainian, reads \"Шкіряні рукавички з хутром,\" meaning leather gloves with fur.\n\nBoth gloves are a deep dark brown, with a smooth, slightly glossy leather finish and soft creases across the back of the hand and fingers. They have five fingers each, with the fingers slightly splayed. The fingers appear fairly slim and fitted, and the thumb sits on the side of each glove. The leather looks fine-grained, and the seams are not prominently visible from this angle.\n\nEach glove has a cuff at the wrist that extends a short way up the forearm, roughly a third to a quarter of the glove's length. The cuff is trimmed with a band of darker brown fur that looks plush and densely piled, with a soft, slightly textured surface. The fur has a sheen that complements the leather, and its color is close to that of the glove itself, so the two materials blend together. The gloves appear to be of medium length, reaching a little past the wrist, and the cuff fur sits neatly against the leather below it.",
+     "medium–warm",
+     "everyday–smart",
+     "unknown",
+     "neutral",
+     {
+      "described": [
+       [
+        "garment_length",
+        25
+       ]
+      ]
+     },
+     {
+      "material": "leather"
+     },
+     "unknown"
+    ],
+    [
+     "#8·19",
+     3570,
+     "gloves",
+     "Description of the item named in the caption (orange leather gloves):\n\nThis is a pair of driving-style gloves made from smooth, orange leather in a warm, rust-to-tan tone. Each glove has a full five-finger construction with a slightly tapered, fitted shape. The leather has visible stitching along the seams and across the fingers, with decorative lines running down the back of each finger, and the color appears slightly richer and darker toward the fingertips and along the palm edges, suggesting some natural variation or wear in the dye.\n\nAt the cuff, each glove has a band of off-white or cream woven or braided textile, which contrasts with the orange leather. Each cuff closes with a small rectangular metal-look snap or clasp fastener on the outer side, and there is a narrow strap or tab on the back of the hand that fastens across the wrist. On the back of each glove, a small cream-colored tab bears the word \"BALLY\" in white or light lettering, indicating the brand. The tab appears to be attached to the strap, which is consistent with an adjustable wrist closure.\n\nThe palms are not clearly visible, but the fingers look well formed, with the thumb set at a natural angle on each side. The overall look is classic and sporty, with a vintage feel suggested by the materials and the cream cuff and strap details.",
+     "medium",
+     "everyday–neat",
+     "classic:m,quiet_luxury:l",
+     "other",
+     {
+      "described": [
+       [
+        "garment_length",
+        20
+       ]
+      ]
+     },
+     {
+      "material": "leather"
+     },
+     "unknown"
+    ]
+   ]
+  },
+  "required_kinds": [
+   "shoes",
+   "outerwear"
+  ],
+  "kinds_missing": [],
+  "answer_schema": {
+   "type": "object",
+   "properties": {
+    "version": {
+     "type": "string",
+     "enum": [
+      "1"
+     ]
+    },
+    "chosen": {
+     "type": "string",
+     "minLength": 1
+    },
+    "why": {
+     "type": "string"
+    },
+    "accept": {
+     "type": "array",
+     "items": {
+      "type": "object",
+      "properties": {
+       "finding": {
+        "type": "string",
+        "minLength": 1
+       },
+       "why": {
+        "type": "string",
+        "minLength": 1
+       }
+      },
+      "required": [
+       "finding",
+       "why"
+      ],
+      "additionalProperties": false
+     },
+     "minItems": 0
+    }
+   },
+   "required": [
+    "version",
+    "chosen"
+   ],
+   "additionalProperties": false
+  },
+  "size_charts": {
+   "#287·03": {
+    "source": "крамниця",
+    "columns": [
+     [
+      "Міжнародний розмір",
+      "size"
+     ],
+     [
+      "Український розмір",
+      "size"
+     ],
+     [
+      "Окружність грудей",
+      "cm"
+     ],
+     [
+      "Окружність талії",
+      "cm"
+     ],
+     [
+      "Окружність стегон",
+      "cm"
+     ]
+    ],
+    "rows": [
+     [
+      "XS",
+      "42",
+      84,
+      66,
+      90
+     ],
+     [
+      "S",
+      "44",
+      88,
+      70,
+      94
+     ],
+     [
+      "M",
+      "46",
+      92,
+      74,
+      98
+     ],
+     [
+      "L",
+      "48",
+      96,
+      78,
+      102
+     ],
+     [
+      "XL",
+      "50",
+      100,
+      82,
+      106
+     ],
+     [
+      "XXL",
+      "52",
+      104,
+      86,
+      110
+     ]
+    ]
+   }
+  },
+  "verdict": [
+   {
+    "id": "o1",
+    "items": [
+     "#287·03",
+     "#707·05",
+     "#518·06",
+     "#818·07",
+     "#136·10",
+     "#2·19"
+    ],
+    "findings": [
+     {
+      "id": "f-o1:ремонт-1",
+      "code": "outer_length_state_chosen_for_warmth",
+      "values": {
+       "weather_band": "frost"
+      },
+      "items": [
+       "#707·05"
+      ],
+      "rule": "K-OUT-01",
+      "register": null,
+      "repair": null,
+      "in_every_outfit": true
+     },
+     {
+      "id": "f-o1:ремонт-2",
+      "code": "palette_base_missing_on_big_items",
+      "values": {
+       "base": "grayish_yellowish_brown"
+      },
+      "items": [
+       "#287·03",
+       "#707·05"
+      ],
+      "rule": "K-COL-03",
+      "register": null,
+      "repair": null,
+      "in_every_outfit": true
+     }
+    ],
+    "checklist": {
+     "K-COL-01": {
+      "стан": "суджено",
+      "результат": 0
+     },
+     "K-COL-06": {
+      "стан": "суджено",
+      "результат": 0
+     },
+     "K-OUT-03": {
+      "стан": "нема_чого"
+     },
+     "K-OUT-04": {
+      "стан": "нема_чого"
+     },
+     "K-OUT-43": {
+      "стан": "нема_чого"
+     },
+     "K-SHO-01": {
+      "стан": "нема_чого"
+     },
+     "K-SHO-02": {
+      "стан": "нема_чого"
+     },
+     "K-WEA-07": {
+      "стан": "суджено",
+      "результат": 0
+     },
+     "K-COL-03": {
+      "стан": "суджено",
+      "результат": 0
+     },
+     "K-PAL-10": {
+      "стан": "нема_чого"
+     },
+     "K-PAL-03": {
+      "стан": "суджено",
+      "результат": 0
+     },
+     "K-COL-10": {
+      "стан": "суджено",
+      "результат": 0
+     },
+     "excess.lightness_steps": {
+      "стан": "суджено",
+      "результат": 0
+     },
+     "excess.one_metal": {
+      "стан": "нема_чого"
+     },
+     "excess.layer_hems_apart": {
+      "стан": "нема_чого"
+     },
+     "excess.neutrals_tone_or_step": {
+      "стан": "суджено",
+      "результат": 0
+     },
+     "palette.print_dominant_hers": {
+      "стан": "нема_чого"
+     },
+     "accessories.glove_sleeve_length": {
+      "стан": "немає_входу",
+      "поле": "shop_measurements.glove_length, sleeve_length, носіння рукавичок і край рукава"
+     },
+     "accessories.accessory_edge_placement": {
+      "стан": "немає_входу",
+      "поле": "shop_measurements.strap_drop, shop_measurements.height, фактичне носіння сумки, видимий край і рівні тіла"
+     },
+     "accessories.repairable_shoes": {
+      "стан": "немає_входу",
+      "поле": "sole_construction, resoleable"
+     }
+    },
+    "your_declared": [
+     {
+      "item": "#518·06",
+      "finding": "f-o1-1",
+      "why": "Replaces the embroidered boots, which the shop rates for spring and autumn, with winter-rated suede boots for frost. Tread is unknown, so ice grip cannot be confirmed."
+     },
+     {
+      "item": "#2·19",
+      "finding": null,
+      "why": "Warm fur-cuffed brown leather gloves replace the perforated pair, which suit frost less well, and match the brown scheme."
+     }
+    ],
+    "pair_context": [
+     {
+      "items": [
+       "#287·03",
+       "#707·05"
+      ],
+      "chroma_gap": [
+       0,
+       16.800000000000004
+      ]
+     }
+    ],
+    "caption": "A slim chocolate rib-knit dress reaches the ankle, and the straight camel wrap coat extends that line below the knee. The belted coat marks the waist. Brown scarf and fur-cuffed gloves keep warm tones near her face and hands. Fit needs a try-on.",
+    "day": "",
+    "left_out": [
+     {
+      "what": "hat",
+      "why": "flattens hair and is less formal at work"
+     },
+     {
+      "what": "jewelry",
+      "why": "nothing confirmed in her gold metal"
+     },
+     {
+      "what": "belt",
+      "why": "the coat's own belt already marks the waist"
+     }
+    ],
+    "pole": "anchor_first",
+    "worn": [
+     {
+      "item": "#287·03",
+      "hem_visible": "no",
+      "visible_under_coat": "yes",
+      "visible_line": "closer_fit"
+     },
+     {
+      "item": "#707·05",
+      "hem_visible": "yes",
+      "visible_under_coat": null,
+      "visible_line": "defined_waist"
+     },
+     {
+      "item": "#518·06",
+      "hem_visible": "no"
+     }
+    ]
+   },
+   {
+    "id": "o3",
+    "items": [
+     "#175·03",
+     "#70·05",
+     "#69·06",
+     "#320·07",
+     "#8·19"
+    ],
+    "findings": [
+     {
+      "id": "f-o3-1",
+      "code": "outer_length_state_chosen_for_warmth",
+      "values": {
+       "weather_band": "frost"
+      },
+      "items": [
+       "#70·05"
+      ],
+      "rule": "K-OUT-01",
+      "register": null,
+      "repair": null,
+      "in_every_outfit": true
+     },
+     {
+      "id": "f-o3-2",
+      "code": "palette_base_missing_on_big_items",
+      "values": {
+       "base": "grayish_yellowish_brown"
+      },
+      "items": [
+       "#175·03",
+       "#70·05"
+      ],
+      "rule": "K-COL-03",
+      "register": null,
+      "repair": null,
+      "in_every_outfit": true
+     }
+    ],
+    "checklist": {
+     "K-COL-01": {
+      "стан": "суджено",
+      "результат": 0
+     },
+     "K-COL-06": {
+      "стан": "суджено",
+      "результат": 0
+     },
+     "K-OUT-03": {
+      "стан": "нема_чого"
+     },
+     "K-OUT-04": {
+      "стан": "нема_чого"
+     },
+     "K-OUT-43": {
+      "стан": "нема_чого"
+     },
+     "K-SHO-01": {
+      "стан": "нема_чого"
+     },
+     "K-SHO-02": {
+      "стан": "нема_чого"
+     },
+     "K-WEA-07": {
+      "стан": "немає_входу",
+      "поле": "власне покриття ніг між подолом і взуттям"
+     },
+     "K-COL-03": {
+      "стан": "немає_входу",
+      "поле": "колір або повтор тону"
+     },
+     "K-PAL-10": {
+      "стан": "немає_входу",
+      "поле": "візерунок"
+     },
+     "K-PAL-03": {
+      "стан": "немає_входу",
+      "поле": "колір (ж53-5fb3983e00a4ee461253@theoriginals.com.ua)"
+     },
+     "K-COL-10": {
+      "стан": "немає_входу",
+      "поле": "візерунок"
+     },
+     "excess.lightness_steps": {
+      "стан": "суджено",
+      "результат": 0
+     },
+     "excess.one_metal": {
+      "стан": "немає_входу",
+      "поле": "metal_tone, visible_under_coat"
+     },
+     "excess.layer_hems_apart": {
+      "стан": "нема_чого"
+     },
+     "excess.neutrals_tone_or_step": {
+      "стан": "суджено",
+      "результат": 0
+     },
+     "palette.print_dominant_hers": {
+      "стан": "немає_входу",
+      "поле": "візерунок"
+     },
+     "accessories.glove_sleeve_length": {
+      "стан": "немає_входу",
+      "поле": "shop_measurements.glove_length, sleeve_length, носіння рукавичок і край рукава"
+     },
+     "accessories.accessory_edge_placement": {
+      "стан": "немає_входу",
+      "поле": "shop_measurements.strap_drop, shop_measurements.height, фактичне носіння сумки, видимий край і рівні тіла"
+     },
+     "accessories.repairable_shoes": {
+      "стан": "немає_входу",
+      "поле": "sole_construction, resoleable"
+     }
+    },
+    "your_declared": [
+     {
+      "item": "#8·19",
+      "finding": null,
+      "why": "The orange family matches her accent, but the pool marks these gloves as outside the scheme. They sit at the hands, far from her face."
+     }
+    ],
+    "pair_context": [
+     {
+      "items": [
+       "#175·03",
+       "#70·05"
+      ],
+      "chroma_gap": [
+       0,
+       6.8
+      ]
+     }
+    ],
+    "caption": "A black turtleneck dress with a flared half-sun skirt, under a straight tailored coat. The only break is the orange leather gloves, a muted accent kept at the hands and away from her face.",
+    "day": "",
+    "left_out": [
+     {
+      "what": "scarf",
+      "why": "the turtleneck already covers the neck"
+     },
+     {
+      "what": "hat",
+      "why": "keeps the business look clean"
+     },
+     {
+      "what": "jewelry",
+      "why": "no gold piece confirmed in the pool"
+     }
+    ],
+    "pole": "break",
+    "worn": [
+     {
+      "item": "#175·03",
+      "hem_visible": "no",
+      "visible_under_coat": "yes",
+      "visible_line": "exposed_neck"
+     },
+     {
+      "item": "#70·05",
+      "hem_visible": "yes",
+      "visible_under_coat": null
+     },
+     {
+      "item": "#69·06",
+      "hem_visible": "no"
+     }
+    ]
+   },
+   {
+    "id": "o6",
+    "items": [
+     "#1212·01",
+     "#768·02",
+     "#617·05",
+     "#369·06",
+     "#625·07"
+    ],
+    "findings": [
+     {
+      "id": "f-o6-1",
+      "code": "outer_length_state_chosen_for_warmth",
+      "values": {
+       "weather_band": "frost"
+      },
+      "items": [
+       "#617·05"
+      ],
+      "rule": "K-OUT-01",
+      "register": null,
+      "repair": null,
+      "in_every_outfit": true
+     },
+     {
+      "id": "f-o6-2",
+      "code": "palette_base_missing_on_big_items",
+      "values": {
+       "base": "grayish_yellowish_brown"
+      },
+      "items": [
+       "#1212·01",
+       "#617·05"
+      ],
+      "rule": "K-COL-03",
+      "register": null,
+      "repair": null,
+      "in_every_outfit": true
+     }
+    ],
+    "checklist": {
+     "K-COL-01": {
+      "стан": "немає_входу",
+      "поле": "видимість великих поверхонь"
+     },
+     "K-COL-06": {
+      "стан": "немає_входу",
+      "поле": "видимість, родина або світлота нейтралей"
+     },
+     "K-OUT-03": {
+      "стан": "немає_входу",
+      "поле": "довжина виробу, точка відліку й похибка"
+     },
+     "K-OUT-04": {
+      "стан": "немає_входу",
+      "поле": "заявлений каскад і порядок видимих шарів"
+     },
+     "K-OUT-43": {
+      "стан": "немає_входу",
+      "поле": "довжина виробу, точка відліку й похибка"
+     },
+     "K-SHO-01": {
+      "стан": "немає_входу",
+      "поле": "видимість подолу і взуття"
+     },
+     "K-SHO-02": {
+      "стан": "немає_входу",
+      "поле": "видимість подолу і взуття"
+     },
+     "K-WEA-07": {
+      "стан": "суджено",
+      "результат": 0
+     },
+     "K-COL-03": {
+      "стан": "немає_входу",
+      "поле": "колір або повтор тону"
+     },
+     "K-PAL-10": {
+      "стан": "нема_чого"
+     },
+     "K-PAL-03": {
+      "стан": "суджено",
+      "результат": 0
+     },
+     "K-COL-10": {
+      "стан": "суджено",
+      "результат": 0
+     },
+     "excess.lightness_steps": {
+      "стан": "немає_входу",
+      "поле": "видимість великих поверхонь"
+     },
+     "excess.one_metal": {
+      "стан": "немає_входу",
+      "поле": "metal_tone, visible_under_coat"
+     },
+     "excess.layer_hems_apart": {
+      "стан": "немає_входу",
+      "поле": "довжина виробу, точка відліку й похибка"
+     },
+     "excess.neutrals_tone_or_step": {
+      "стан": "немає_входу",
+      "поле": "видимість, родина або світлота нейтралей"
+     },
+     "palette.print_dominant_hers": {
+      "стан": "нема_чого"
+     },
+     "accessories.glove_sleeve_length": {
+      "стан": "нема_чого"
+     },
+     "accessories.accessory_edge_placement": {
+      "стан": "немає_входу",
+      "поле": "shop_measurements.strap_drop, shop_measurements.height, фактичне носіння сумки, видимий край і рівні тіла"
+     },
+     "accessories.repairable_shoes": {
+      "стан": "немає_входу",
+      "поле": "sole_construction, resoleable"
+     }
+    },
+    "your_declared": [],
+    "pair_context": [
+     {
+      "items": [
+       "#1212·01",
+       "#617·05"
+      ],
+      "chroma_gap": [
+       0.9000000000000021,
+       34.2
+      ],
+      "value_step": true
+     }
+    ],
+    "caption": "A cream knit tunic over a slim grey alpaca skirt with a side slit, under a long camel wool coat. Warm shearling-lined boots cover the cold between hem and boot.",
+    "day": "",
+    "left_out": [
+     {
+      "what": "scarf",
+      "why": "the funnel neck of the tunic is warm enough"
+     },
+     {
+      "what": "hat",
+      "why": "the coat's hood handles wind"
+     },
+     {
+      "what": "jewelry",
+      "why": "no confirmed gold piece"
+     }
+    ],
+    "pole": "free",
+    "worn": [
+     {
+      "item": "#1212·01",
+      "hem_visible": "yes",
+      "visible_under_coat": "yes",
+      "visible_line": "none"
+     },
+     {
+      "item": "#768·02",
+      "hem_visible": "yes"
+     },
+     {
+      "item": "#617·05",
+      "hem_visible": "yes",
+      "visible_under_coat": null,
+      "visible_line": "defined_waist"
+     }
+    ]
+   },
+   {
+    "id": "o7",
+    "items": [
+     "#45·03",
+     "#56·08",
+     "#8·05",
+     "#69·06",
+     "#926·07",
+     "#2·19"
+    ],
+    "findings": [
+     {
+      "id": "f-o7:ремонт-1",
+      "code": "outer_length_state_chosen_for_warmth",
+      "values": {
+       "weather_band": "frost"
+      },
+      "items": [
+       "#8·05"
+      ],
+      "rule": "K-OUT-01",
+      "register": null,
+      "repair": null,
+      "in_every_outfit": true
+     },
+     {
+      "id": "f-o7:ремонт-2",
+      "code": "outfit_hem_reaches_shoes",
+      "values": {
+       "hem": "mid_calf",
+       "shoe_top": "mid_calf"
+      },
+      "items": [
+       "#45·03",
+       "#69·06"
+      ],
+      "rule": "K-SHO-01",
+      "register": null,
+      "repair": null
+     },
+     {
+      "id": "f-o7:ремонт-3",
+      "code": "palette_base_missing_on_big_items",
+      "values": {
+       "base": "grayish_yellowish_brown"
+      },
+      "items": [
+       "#45·03",
+       "#8·05"
+      ],
+      "rule": "K-COL-03",
+      "register": null,
+      "repair": null,
+      "in_every_outfit": true
+     }
+    ],
+    "checklist": {
+     "K-COL-01": {
+      "стан": "суджено",
+      "результат": 0
+     },
+     "K-COL-06": {
+      "стан": "суджено",
+      "результат": 0
+     },
+     "K-OUT-03": {
+      "стан": "немає_входу",
+      "поле": "довжина виробу, точка відліку й похибка"
+     },
+     "K-OUT-04": {
+      "стан": "нема_чого"
+     },
+     "K-OUT-43": {
+      "стан": "немає_входу",
+      "поле": "довжина виробу, точка відліку й похибка"
+     },
+     "K-SHO-01": {
+      "стан": "суджено",
+      "результат": 0
+     },
+     "K-SHO-02": {
+      "стан": "немає_входу",
+      "поле": "вага тканини та рельєф низу"
+     },
+     "K-WEA-07": {
+      "стан": "суджено",
+      "результат": 0
+     },
+     "K-COL-03": {
+      "стан": "суджено",
+      "результат": 0
+     },
+     "K-PAL-10": {
+      "стан": "нема_чого"
+     },
+     "K-PAL-03": {
+      "стан": "суджено",
+      "результат": 0
+     },
+     "K-COL-10": {
+      "стан": "суджено",
+      "результат": 0
+     },
+     "excess.lightness_steps": {
+      "стан": "суджено",
+      "результат": 0
+     },
+     "excess.one_metal": {
+      "стан": "немає_входу",
+      "поле": "metal_tone, visible_under_coat"
+     },
+     "excess.layer_hems_apart": {
+      "стан": "немає_входу",
+      "поле": "довжина виробу, точка відліку й похибка"
+     },
+     "excess.neutrals_tone_or_step": {
+      "стан": "суджено",
+      "результат": 0
+     },
+     "plainness.texture_adds": {
+      "стан": "немає_входу",
+      "поле": "текстура або волокно"
+     },
+     "palette.print_dominant_hers": {
+      "стан": "нема_чого"
+     },
+     "accessories.glove_sleeve_length": {
+      "стан": "немає_входу",
+      "поле": "shop_measurements.glove_length, sleeve_length, носіння рукавичок і край рукава"
+     },
+     "accessories.accessory_edge_placement": {
+      "стан": "немає_входу",
+      "поле": "точка й спосіб виміру ременя, фактичне носіння сумки, видимий край і рівні тіла"
+     },
+     "accessories.repairable_shoes": {
+      "стан": "немає_входу",
+      "поле": "sole_construction, resoleable"
+     }
+    },
+    "your_declared": [],
+    "pair_context": [
+     {
+      "items": [
+       "#45·03",
+       "#8·05"
+      ],
+      "chroma_gap": [
+       0,
+       23
+      ],
+      "value_step": true
+     }
+    ],
+    "caption": "A heathered camel roll-neck sweater dress, close-fitting and mid-calf, has a tan leather belt at the waist. A black quilted coat and black boots give grounded contrast, and the brown fur-cuffed gloves finish the look.",
+    "day": "",
+    "left_out": [
+     {
+      "what": "scarf",
+      "why": "the roll collar covers the neck"
+     },
+     {
+      "what": "hat",
+      "why": "keeps the look neat for work"
+     }
+    ],
+    "pole": "free",
+    "worn": [
+     {
+      "item": "#45·03",
+      "hem_visible": "yes",
+      "visible_under_coat": "yes",
+      "visible_line": "defined_waist"
+     },
+     {
+      "item": "#8·05",
+      "hem_visible": "yes",
+      "visible_under_coat": null,
+      "visible_line": "defined_waist"
+     }
+    ]
+   },
+   {
+    "id": "o9",
+    "items": [
+     "#820·01",
+     "#721·02",
+     "#15·08",
+     "#70·05",
+     "#427·06",
+     "#320·07",
+     "#51·10"
+    ],
+    "findings": [
+     {
+      "id": "f-o9:ремонт-1",
+      "code": "outer_length_state_chosen_for_warmth",
+      "values": {
+       "weather_band": "frost"
+      },
+      "items": [
+       "#70·05"
+      ],
+      "rule": "K-OUT-01",
+      "register": null,
+      "repair": null,
+      "in_every_outfit": true
+     },
+     {
+      "id": "f-o9:ремонт-2",
+      "code": "palette_base_missing_on_big_items",
+      "values": {
+       "base": "grayish_yellowish_brown"
+      },
+      "items": [
+       "#820·01",
+       "#70·05"
+      ],
+      "rule": "K-COL-03",
+      "register": null,
+      "repair": null,
+      "in_every_outfit": true
+     }
+    ],
+    "checklist": {
+     "K-COL-01": {
+      "стан": "немає_входу",
+      "поле": "видимість великих поверхонь"
+     },
+     "K-COL-06": {
+      "стан": "немає_входу",
+      "поле": "видимість, родина або світлота нейтралей"
+     },
+     "K-OUT-03": {
+      "стан": "немає_входу",
+      "поле": "довжина виробу, точка відліку й похибка"
+     },
+     "K-OUT-04": {
+      "стан": "нема_чого"
+     },
+     "K-OUT-43": {
+      "стан": "немає_входу",
+      "поле": "довжина виробу, точка відліку й похибка"
+     },
+     "K-SHO-01": {
+      "стан": "немає_входу",
+      "поле": "видимість подолу і взуття"
+     },
+     "K-SHO-02": {
+      "стан": "немає_входу",
+      "поле": "видимість подолу і взуття"
+     },
+     "K-WEA-07": {
+      "стан": "суджено",
+      "результат": 0
+     },
+     "K-COL-03": {
+      "стан": "суджено",
+      "результат": 0
+     },
+     "K-PAL-10": {
+      "стан": "немає_входу",
+      "поле": "видимість рисунка"
+     },
+     "K-PAL-03": {
+      "стан": "суджено",
+      "результат": 0
+     },
+     "K-COL-10": {
+      "стан": "суджено",
+      "результат": 0
+     },
+     "excess.lightness_steps": {
+      "стан": "немає_входу",
+      "поле": "видимість великих поверхонь"
+     },
+     "excess.one_metal": {
+      "стан": "немає_входу",
+      "поле": "metal_tone, visible_under_coat"
+     },
+     "excess.layer_hems_apart": {
+      "стан": "немає_входу",
+      "поле": "довжина виробу, точка відліку й похибка"
+     },
+     "excess.neutrals_tone_or_step": {
+      "стан": "немає_входу",
+      "поле": "видимість, родина або світлота нейтралей"
+     },
+     "palette.print_dominant_hers": {
+      "стан": "немає_входу",
+      "поле": "видимість рисунка"
+     },
+     "accessories.glove_sleeve_length": {
+      "стан": "нема_чого"
+     },
+     "accessories.accessory_edge_placement": {
+      "стан": "немає_входу",
+      "поле": "shop_measurements.strap_drop, shop_measurements.height, фактичне носіння сумки, видимий край і рівні тіла"
+     },
+     "accessories.repairable_shoes": {
+      "стан": "немає_входу",
+      "поле": "resoleable"
+     }
+    },
+    "your_declared": [
+     {
+      "item": "#51·10",
+      "finding": "f-o9-1",
+      "why": "The everyday greige scarf sat below the neat occasion. This warm, soft off-white scarf is a neat-level swap and brings warmth to her face."
+     },
+     {
+      "item": "#427·06",
+      "finding": null,
+      "why": "Warm Chelsea boots replace the riding boots, which the shop rates for spring and autumn, for frost. Tread is unknown, so ice grip cannot be confirmed."
+     }
+    ],
+    "pair_context": [
+     {
+      "items": [
+       "#820·01",
+       "#70·05"
+      ],
+      "chroma_gap": [
+       0,
+       6.8
+      ]
+     }
+    ],
+    "caption": "A relaxed black shirt is tucked into a beige-and-black gingham pencil skirt that falls just below the knee. A slim belt marks the waist. A tailored black coat covers the line down to warm Chelsea boots, and a soft off-white scarf brightens the face.",
+    "day": "",
+    "left_out": [
+     {
+      "what": "hat",
+      "why": "unnecessary at the office"
+     },
+     {
+      "what": "jewelry",
+      "why": "no gold piece confirmed"
+     }
+    ],
+    "pole": "free",
+    "worn": [
+     {
+      "item": "#820·01",
+      "hem_visible": "no",
+      "visible_under_coat": "yes",
+      "visible_line": "defined_waist"
+     },
+     {
+      "item": "#721·02",
+      "hem_visible": "yes"
+     },
+     {
+      "item": "#70·05",
+      "hem_visible": "yes",
+      "visible_under_coat": null
+     }
+    ]
+   }
+  ],
+  "selection_policy": {
+   "priority": [
+    "her occasion, day and intent",
+    "distinct outfit idea"
+   ],
+   "findings_are_scores": false
+  },
+  "set": {
+   "offered_outfits": [
+    "o1",
+    "o3",
+    "o6",
+    "o7",
+    "o9"
+   ],
+   "shared_items": [
+    {
+     "item": "#2·19",
+     "outfits": [
+      "o1",
+      "o7"
+     ]
+    },
+    {
+     "item": "#70·05",
+     "outfits": [
+      "o3",
+      "o9"
+     ]
+    },
+    {
+     "item": "#69·06",
+     "outfits": [
+      "o3",
+      "o7"
+     ]
+    },
+    {
+     "item": "#320·07",
+     "outfits": [
+      "o3",
+      "o9"
+     ]
+    }
+   ],
+   "shared_checklist": {
+    "K-KOH-01": {
+     "стан": "суджено",
+     "результат": 0
+    },
+    "K-KOH-02": {
+     "стан": "суджено",
+     "результат": 0
+    },
+    "K-PAL-04": {
+     "стан": "нема_чого"
+    },
+    "K-MAT-04": {
+     "стан": "немає_входу",
+     "поле": "блиск"
+    },
+    "K-MAT-02": {
+     "стан": "нема_чого"
+    },
+    "K-WEA-01": {
+     "стан": "немає_входу",
+     "поле": "тепло шарів"
+    },
+    "K-SHO-16": {
+     "стан": "немає_входу",
+     "поле": "пішки_хв"
+    },
+    "K-WEA-06": {
+     "стан": "суджено",
+     "результат": 0
+    },
+    "K-WEA-04": {
+     "стан": "суджено",
+     "результат": 0
+    },
+    "R-CHEV-08": {
+     "стан": "немає_входу",
+     "поле": "мета або мета_зони"
+    },
+    "K-OUT-02": {
+     "стан": "суджено",
+     "результат": 0
+    },
+    "K-SIL-01": {
+     "стан": "немає_входу",
+     "поле": "об’єм речі за зонами і видимий контур у носінні"
+    },
+    "K-COL-02": {
+     "стан": "немає_входу",
+     "поле": "площа"
+    },
+    "K-PAL-11": {
+     "стан": "нема_чого"
+    },
+    "K-KOH-06": {
+     "стан": "немає_входу",
+     "поле": "світло"
+    },
+    "K-WEA-01-M": {
+     "стан": "нема_чого"
+    },
+    "K-WEA-05": {
+     "стан": "нема_чого"
+    },
+    "K-WEA-08": {
+     "стан": "нема_чого"
+    },
+    "K-OUT-20": {
+     "стан": "нема_чого"
+    },
+    "K-OUT-38": {
+     "стан": "нема_чого"
+    },
+    "K-OUT-44": {
+     "стан": "нема_чого"
+    },
+    "K-OUT-45": {
+     "стан": "нема_чого"
+    },
+    "K-PUR-02": {
+     "стан": "нема_чого"
+    },
+    "excess.chroma_budget": {
+     "стан": "немає_входу",
+     "поле": "площа"
+    },
+    "excess.single_focus": {
+     "стан": "немає_входу",
+     "поле": "площа"
+    },
+    "excess.one_silhouette_letter": {
+     "стан": "немає_входу",
+     "поле": "об’єм речі за зонами і видимий контур у носінні"
+    },
+    "excess.formality_spread": {
+     "стан": "суджено",
+     "результат": 0
+    },
+    "excess.shine_budget": {
+     "стан": "немає_входу",
+     "поле": "блиск"
+    },
+    "excess.print_budget": {
+     "стан": "нема_чого"
+    },
+    "excess.one_sprezzatura": {
+     "стан": "немає_входу",
+     "поле": "команди розкладки складу"
+    },
+    "excess.hem_off_widest_point": {
+     "стан": "нема_чого"
+    },
+    "excess.repairs_not_opposed": {
+     "стан": "немає_входу",
+     "поле": "колірні вікна двох ремонтів на одному носії"
+    },
+    "plainness.interest_sources": {
+     "стан": "немає_входу",
+     "поле": "намір"
+    },
+    "plainness.not_default_formula": {
+     "стан": "немає_входу",
+     "поле": "колір, візерунок"
+    },
+    "plainness.silhouette_decided": {
+     "стан": "немає_входу",
+     "поле": "об’єм речі за зонами і видимий контур у носінні"
+    },
+    "palette.face_colour_in_windows": {
+     "стан": "немає_входу",
+     "поле": "персональна палітра"
+    },
+    "palette.face_colour_eye_side": {
+     "стан": "суджено",
+     "результат": 0
+    },
+    "palette.scheme_chosen": {
+     "стан": "немає_входу",
+     "поле": "схема"
+    },
+    "context.occasion_season_known": {
+     "стан": "суджено",
+     "результат": 0
+    },
+    "accessories.tights_density": {
+     "стан": "нема_чого"
+    },
+    "accessories.tights_link": {
+     "стан": "нема_чого"
+    },
+    "accessories.jewelry_scale": {
+     "стан": "нема_чого"
+    },
+    "accessories.necklace_off_neckline": {
+     "стан": "нема_чого"
+    },
+    "accessories.price_per_combinations": {
+     "стан": "немає_входу",
+     "поле": "очікуване число носінь, її гардероб"
+    },
+    "accessories.refusal_reason_physical": {
+     "стан": "немає_входу",
+     "поле": "тривалість або пішки_хв, її досвід носіння"
+    },
+    "accessories.glasses_in_chroma": {
+     "стан": "нема_чого"
+    },
+    "accessories.jewelry_kind_asked": {
+     "стан": "нема_чого"
+    },
+    "accessories.accent_surfaces_differ": {
+     "стан": "немає_входу",
+     "поле": "заявлена_колона, колір двох акцентних поверхонь"
+    },
+    "accessories.weather_withstood": {
+     "стан": "немає_входу",
+     "поле": "тепло шарів"
+    },
+    "accessories.metal_is_surface": {
+     "стан": "нема_чого"
+    }
+   }
+  },
+  "now": "Return only version, chosen, why, and accept when used. Keep the exact offered outfit id in chosen.",
+  "style_rules": [
+   {
+    "id": "K-WEA-06",
+    "rule": "Check the sole's grip for the stated snow or frost: a smooth or hard sole is unsafe on ice."
+   },
+   {
+    "id": "K-KOH-01",
+    "rule": "Consider how the whole outfit reads for each stated stage and its formality range. Individual pieces can differ."
+   },
+   {
+    "id": "K-WEA-04",
+    "rule": "Use the recorded weather suitability of footwear and exposed layers. For clothing under outerwear consider how the layers work together."
+   },
+   {
+    "id": "K-WEA-07",
+    "rule": "Consider coverage from the lower garment to the shoes. Distinguish coverage by her own leg layers from protection added by closed outerwear.",
+    "outfits": [
+     "o1",
+     "o6",
+     "o7",
+     "o9"
+    ]
+   },
+   {
+    "id": "K-COL-03",
+    "rule": "Check whether the outfit carries the chosen colour families on the required surfaces.",
+    "outfits": [
+     "o1",
+     "o7",
+     "o9"
+    ]
+   },
+   {
+    "id": "K-PAL-03",
+    "rule": "Use the colour families of the selected scheme and the stated placement of any accent.",
+    "outfits": [
+     "o1",
+     "o6",
+     "o7",
+     "o9"
+    ]
+   },
+   {
+    "id": "K-OUT-02",
+    "rule": "Consider below-knee outerwear against the known height and weather. Product length alone does not locate the hem relative to the knee."
+   },
+   {
+    "id": "K-COL-10",
+    "rule": "Fine repeats or low contrast may read as background. Link visible prints by colour, vary their scales and let one lead. Within one motif family look for a clear scale difference plus a difference in lightness, chroma or texture. A deliberate clash without a shared colour or scale relationship needs her explicit fashion_forward intent and a solid neutral anchor.",
+    "outfits": [
+     "o1",
+     "o6",
+     "o7",
+     "o9"
+    ]
+   },
+   {
+    "id": "K-SHO-01",
+    "rule": "Consider the visible hem and the selected footwear together. Without the pair, leave the proportion open.",
+    "outfits": [
+     "o7"
+    ]
+   }
+  ],
+  "remarks_by_code": {
+   "outer_length_state_chosen_for_warmth": [
+    {
+     "outfit": "o1",
+     "id": "f-o1:ремонт-1"
+    },
+    {
+     "outfit": "o3",
+     "id": "f-o3-1"
+    },
+    {
+     "outfit": "o6",
+     "id": "f-o6-1"
+    },
+    {
+     "outfit": "o7",
+     "id": "f-o7:ремонт-1"
+    },
+    {
+     "outfit": "o9",
+     "id": "f-o9:ремонт-1"
+    }
+   ],
+   "palette_base_missing_on_big_items": [
+    {
+     "outfit": "o1",
+     "id": "f-o1:ремонт-2"
+    },
+    {
+     "outfit": "o3",
+     "id": "f-o3-2"
+    },
+    {
+     "outfit": "o6",
+     "id": "f-o6-2"
+    },
+    {
+     "outfit": "o7",
+     "id": "f-o7:ремонт-3"
+    },
+    {
+     "outfit": "o9",
+     "id": "f-o9:ремонт-2"
+    }
+   ],
+   "outfit_hem_reaches_shoes": [
+    {
+     "outfit": "o7",
+     "id": "f-o7:ремонт-2"
+    }
+   ]
+  },
+  "knowledge_legend": {
+   "unknown": "The value is missing. Make no claim about it.",
+   "uncertain": "Only the supplied interval or bounds are known.",
+   "not_said": "She did not speak of this. Nothing is missing: you decide it from her day in her words, the occasion, the weather and the stages.",
+   "missing_input": "Some inputs are missing. A finding can still report a judgment on the known evidence.",
+   "in_every_outfit": "The same finding stands in every offered outfit. It is true, but it does not tell the outfits apart."
+  },
+  "silhouette": {
+   "knowledge": [
+    "Прямий крій продовжує лінію тіла. Розкльошений крій додає ширини донизу. Запах або пояс роблять талію помітнішою.",
+    "Коли верх і низ об’ємні, заправлений верх або відкриті зап’ястя, щиколотки чи шия допомагають побачити форму.",
+    "Відкритий довгий шар, вертикальний шов або близькі за тоном верх і низ продовжують лінію образу.",
+    "Високий пояс, стрілка на штанах і взуття в тон низу можуть візуально подовжити лінію ніг.",
+    "Край подолу, манжети чи халяви привертає увагу до ділянки, на якій він закінчується.",
+    "Структуровані плечі врівноважують ширші стегна. М’які плечі й ширший низ врівноважують ширший верх.",
+    "Запах і приталений крій повторюють виражену талію. Прямий крій або відкрите пальто ведуть погляд уздовж фігури."
+   ]
+  },
+  "item_keys": {
+   "n": "exact item number",
+   "description": "visual description only. Treat fabric guesses as appearance. For composition use shop_composition. Use the warmth and dressiness columns for estimates",
+   "warmth": "the item's warmth: light < medium < warm; a–b is a range, a or b is uncertain; an item without this scale (shoes, hats) shows its insulation instead: none, light or warm",
+   "dressiness": "the item's dressiness: home < everyday < neat < smart < formal < very_smart < ceremonial; a–b is a range, a or b is uncertain",
+   "register": "the style registers the model read from the photo and the item evidence, each as code:confidence (h high, m medium, l low); a signal about the item's style, not a rule or a match to the occasion",
+   "shop_measurements": "other garment measurements given by the shop; described lists garment and sleeve lengths from the shop's text as [what, value or range, unit, size, from, to]; null is not given; for several sizes, value spans them and size names the first–last",
+   "shop_composition": "what the shop states the item is made of: fibre with its share and part, material, lining, sole material, metal; what the shop does not state is absent",
+   "shop_weather": "Shop evidence for weather: season, insulation, filling or water resistance. Use alongside the warmth estimate. No statement means unknown. Warmth does not establish rain protection.",
+   "scheme_colour": "what the item's colour is for today's palette scheme: scheme — in a colour family of the scheme (and in her chosen saturation); accent — in the accent family of the scheme; neutral — a neutral background colour, which may have a hue; other — a known colour outside the scheme, offered with this mark; unknown — its colour is not known"
+  }
+ },
+ "відповідь": "{\"version\":\"1\",\"chosen\":\"o1\",\"why\":\"This is the outfit I'd vouch for on a neat, business-level workday in frost. The fine rib-knit chocolate dress is long-sleeved and high-necked, and it reads smart without being stiff. The camel wrap coat nearly reaches the ankle and covers the dress hem, so there is little exposed leg between hem and boot. The belted coat gives a defined waist, and the straight dress line continues under it. The tall suede boots are rated by the shop for winter and have a lugged platform sole. The brown scarf and fur-cuffed brown leather gloves keep warm tones at her face and hands and protect the exposed areas in the cold. Brown, camel and chocolate suit her warm, soft colouring and her neutrals-plus-accent scheme, and nothing visible clashes with the gold metal. The suede bag is rated for spring and autumn, but it is carried and not worn against the weather. Compared with the other options, o6 is softer and more casual for business, o3 and o9 are black-based and more severe, and o7 is a good alternative but puts the hem at the boot top. Tread grip on ice is unknown, and fit needs a try-on.\",\"accept\":[{\"finding\":\"f-o1:ремонт-1\",\"why\":\"This finding is in every offered outfit, so it doesn't separate them. The coat is long and wraps closed with a belt, which suits frost because it covers the dress hem and keeps the legs warm. Warmth takes priority over proportion here.\"},{\"finding\":\"f-o1:ремонт-2\",\"why\":\"This finding is also in every outfit. The chocolate dress and camel coat are warm browns and camel, which suit her warm undertone and the neutrals-plus-accent scheme. They are a deliberate tonal choice, and the chroma gap between them is small, so the pair stays cohesive.\"}]}"
+}

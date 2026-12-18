@@ -278,11 +278,13 @@
    "означення": "How strongly the surface relief reads in close and overall views.",
    "значення": {
     "коди": [
+     "none",
      "subtle",
      "distinct",
      "dominant"
     ],
     "межі": {
+     "none": "smooth surface, no relief",
      "subtle": "slight relief mainly legible in close view",
      "distinct": "relief clearly visible without controlling the whole appearance",
      "dominant": "relief defines how the item reads in the overall view"
@@ -1698,8 +1700,7 @@
    "значення": {
     "речі": true
    },
-   "невідомо": "parts are neither visible on the photo nor named by the shop",
-   "не_певний": "the shop names a part that is not on the photo — write the part, source shop"
+   "невідомо": "no piece of the set can be told"
   },
   "colour": {
    "де": [
@@ -1726,7 +1727,7 @@
    "джерела": [
     "фото"
    ],
-   "означення": "Item shades from the core ISCC-NBS register with the share of each.",
+   "означення": "Item shades from the core ISCC-NBS register, the main one first.",
    "значення": {
     "реєстр": "відтінки"
    }
@@ -1756,7 +1757,7 @@
    "джерела": [
     "фото"
    ],
-   "означення": "Colour by visible part and role. A local share is the fraction of the whole item occupied by this placement, only when explicitly stated.",
+   "означення": "Colour by visible part and role.",
    "значення": {
     "частини": {
      "role": {
@@ -1852,9 +1853,6 @@
      },
      "name": {
       "текст": "literal colour if unregistered"
-     },
-     "share": {
-      "число": "0..1"
      }
     }
    }
@@ -4151,7 +4149,7 @@
      "not_protected": "water reaches the wearer or contents through openings or permeable material"
     }
    },
-   "невідомо": "neither the material nor the construction can be told from the photos and the shop text, or the item neither covers the body nor carries things (jewellery, belt, hair accessory)"
+   "невідомо": "neither the material nor the construction can be told"
   },
   "shop_season": {
    "де": [
@@ -4589,16 +4587,81 @@
     "число": "см"
    }
   },
+  "heel_height_by_eye": {
+   "де": [
+    "взуття"
+   ],
+   "кратність": "одне",
+   "джерела": [
+    "фото"
+   ],
+   "означення": "Heel height in cm as the description estimates it; 0 for a flat sole.",
+   "значення": {
+    "число": "cm"
+   },
+   "не_певний": "between two heights — a range \"from–to\""
+  },
+  "heel_thickness": {
+   "де": [
+    "взуття"
+   ],
+   "кратність": "одне",
+   "джерела": [
+    "фото"
+   ],
+   "означення": "How thick the heel is where it meets the ground.",
+   "значення": {
+    "коди": [
+     "none",
+     "thin",
+     "medium",
+     "thick"
+    ],
+    "межі": {
+     "none": "no separate heel: a flat sole or a wedge",
+     "thin": "about 1 cm across or less",
+     "medium": "between thin and thick",
+     "thick": "about as wide as the heel of the foot"
+    }
+   }
+  },
+  "heel_profile": {
+   "де": [
+    "взуття"
+   ],
+   "кратність": "одне",
+   "джерела": [
+    "фото"
+   ],
+   "означення": "Outline of the heel from the side, from its top to the ground.",
+   "значення": {
+    "коди": [
+     "none",
+     "straight",
+     "tapered",
+     "flared",
+     "waisted",
+     "wedge"
+    ],
+    "межі": {
+     "none": "a flat sole, no heel",
+     "straight": "the same width from top to ground",
+     "tapered": "narrows towards the ground",
+     "flared": "widens towards the ground",
+     "waisted": "narrows in the middle and widens again at the ground",
+     "wedge": "one piece with the sole from heel to toe"
+    }
+   }
+  },
   "heel_shape": {
    "де": [
     "взуття"
    ],
    "кратність": "одне",
    "джерела": [
-    "фото",
-    "крамниця"
+    "код"
    ],
-   "означення": "Outline of the heel from the side.",
+   "означення": "Heel shape in one word; derived by code from heel_thickness, heel_profile and the height (heel_cm of the shop, else heel_height_by_eye).",
    "значення": {
     "коди": [
      "none",
@@ -4713,10 +4776,9 @@
    ],
    "кратність": "одне",
    "джерела": [
-    "фото",
-    "крамниця"
+    "код"
    ],
-   "означення": "For compatibility, use open for an open toe. Otherwise give its contour when known. Always record contour separately in toe_contour.",
+   "означення": "Open when toe_opening is open, otherwise the value of toe_contour; derived by code.",
    "значення": {
     "коди": [
      "round",
@@ -4825,7 +4887,8 @@
      "strap": "strap behind the heel",
      "open": "nothing holds the heel"
     }
-   }
+   },
+   "невідомо": "no direct evidence for this feature"
   },
   "shoe_straps": {
    "де": [

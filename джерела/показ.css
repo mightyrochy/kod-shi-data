@@ -69,16 +69,6 @@
             linear-gradient(var(--межа-темна),var(--межа-темна)) 0 100%/100% 1px no-repeat,
             repeating-linear-gradient(90deg,var(--межа-темна) 0 1px,transparent 1px 5px) 0 50%/100% 3px no-repeat;
 }
-/* ніч — музейне золото на глибокому тлі; вмикається системою */
-@media (prefers-color-scheme:dark){
-  :root:not([data-тема="світла"]){
-    color-scheme:dark;
-    --полотно:#141517;--аркуш:#1D1F23;--папір:#25282D;--чорнило:#EDE6D6;--олівець:#A79F91;
-    --межа:#30343A;--межа-темна:#4A4F58;--золото:#D6B45C;--золото-2:#EAD18E;--на-золоті:#17181A;--сигнал:#E48C74;
-    --кнопка-тло:linear-gradient(160deg,var(--золото-2),var(--золото));--кнопка-текст:var(--на-золоті);
-    --фактура:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='32' height='32' viewBox='0 0 32 32'><g fill='none' stroke='%23EDE6D6' stroke-opacity='.055'><path d='M16 3l2.6 10.4L29 16l-10.4 2.6L16 29l-2.6-10.4L3 16l10.4-2.6z'/><path d='M0 16h3M29 16h3M16 0v3M16 29v3'/></g></svg>");
-    --витинанка:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 160 160'><g fill='%23EDE6D6' fill-opacity='.13'><rect x='78' y='44' width='4' height='104'/><path d='M54 148h52l-8 10H62z'/><g id='a'><path d='M79 130c-26-2-42-16-46-42 24 4 40 18 46 42z'/><path d='M79 102c-22-4-34-16-36-40 20 6 32 18 36 40z'/><path d='M79 76c-16-4-24-14-26-32 14 4 22 14 26 32z'/><circle cx='34' cy='56' r='4'/></g><use href='%23a' transform='matrix(-1 0 0 1 160 0)'/><path d='M80 6l5 13 13-5-5 13 13 5-13 5 5 13-13-5-5 13-5-13-13 5 5-13-13-5 13-5-5-13 13 5z'/></g></svg>")}
-}
 
 /* ── ВІКНО КРИЧЕВСЬКОГО: скошені верхні кути + кайма в 1 px. ────────────
    clip-path ріже й межу, тож кайма малюється окремо — кільцем (evenodd), яке
@@ -989,8 +979,9 @@ pre{background:var(--аркуш);border:1px solid var(--межа);padding:12px;
 
   /* поле — під розмовою в самій колонці, а не смугою на всю ширину */
 
-  /* аркуш — вікно посеред екрана, не смуга знизу */
-  .аркуш{left:50%;right:auto;bottom:auto;top:50%;transform:translate(-50%,-50%);width:min(600px,92vw);max-height:86vh;padding:0 28px 26px;
+  /* аркуш — вікно посеред екрана, не смуга знизу: `top:50%` разом із `bottom:auto`; будь-який інший `bottom` стискає
+     висоту до «пів екрана мінус поле», і вміст ховається за прокрутку. Стеля — майже весь екран. */
+  .аркуш{left:50%;right:auto;bottom:auto;top:50%;transform:translate(-50%,-50%);width:min(600px,92vw);max-height:calc(100dvh - 16px);padding:0 28px 26px;
     clip-path:polygon(16px 0,calc(100% - 16px) 0,100% 16px,100% calc(100% - 16px),calc(100% - 16px) 100%,16px 100%,0 calc(100% - 16px),0 16px);
     animation:зʼява .18s ease-out both}
   .аркуш .ручка{display:none}
@@ -1349,17 +1340,15 @@ html.mirror-ready .паспорт{margin:0;background:var(--surface);border:1px 
 html.mirror-ready :is(.далі,.головна){background:var(--accent);color:#fffaf0;border:1px solid var(--accent);padding:11px 17px;border-radius:var(--radius);clip-path:none;font:600 1rem/1.25 "Hand Geologica",sans-serif;min-height:44px}
 html.mirror-ready :is(.дії-образів,.ряд) button,html.mirror-ready button.текст,html.mirror-ready button.тихо{min-height:42px;color:var(--accent);font-family:"Hand Geologica",sans-serif}
 html.mirror-ready .аркуш{border-radius:var(--radius) var(--radius) 0 0;border:1px solid var(--hair);background:var(--surface);padding-bottom:max(17px,env(safe-area-inset-bottom))}
-.studio-assessment,.studio-look-pair,.rack-pair{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(13px,2.5vw,34px);align-items:start}
-.studio-assessment{position:relative;border-block:1px solid var(--hair);padding-block:12px}.studio-assessment:before,.studio-look-pair:before,.rack-pair:before{content:"";position:absolute;left:50%;top:0;bottom:0;width:1px;background:var(--fine)}
+.studio-assessment,.rack-pair{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(13px,2.5vw,34px);align-items:start}
+.studio-assessment{position:relative;border-block:1px solid var(--hair);padding-block:12px}.studio-assessment:before,.rack-pair:before{content:"";position:absolute;left:50%;top:0;bottom:0;width:1px;background:var(--fine)}
 .studio-assessment>.оц-поле{margin:0;border:0!important;padding:0!important}.studio-assessed-items{grid-column:2}.studio-assessment .коробка{min-height:100px}.studio-assessment #оц-фото{margin:9px 0}
 .studio-weather{margin-top:16px;border-bottom:1px solid var(--fine);padding:8px 0}.студія-усі{display:flex}
 #mirror-making{height:clamp(195px,30vw,370px);background:var(--surface);border-block:1px solid var(--hair)}#mirror-making svg{height:100%;width:100%}
 #mirror-my-colors{padding:12px 0;border-block:1px solid var(--hair);margin-bottom:16px}.studio-tone-title{font-weight:650}.studio-tone-list{display:flex;gap:12px;flex-wrap:wrap}.studio-tone-list button{min-height:40px;display:flex;gap:6px;align-items:center}.studio-tone-list i{width:18px;height:18px;border:1px solid var(--hair);border-radius:50%}
-.studio-look-pair{position:relative}.studio-look-pair img{height:clamp(170px,27vw,290px);width:100%;object-fit:contain;background:#fff}.studio-look-pair b{display:block;margin-bottom:6px}.studio-print{display:flex;align-items:center;gap:20px;padding:18px;background:var(--wash)}
+.studio-print{display:flex;align-items:center;gap:20px;padding:18px;background:var(--wash)}
 #mirror-step-actions #ніг-дії{gap:14px;align-items:center;margin-block:15px}#mirror-step-actions #н-далі{margin-inline-start:auto}
 
-.studio-look-pair .studio-real-collage{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:3px;align-items:center}
-.studio-look-pair .studio-real-collage img{width:100%;max-height:115px;min-height:0;object-fit:contain;background:#fff}
 .studio-print ul{font-size:.91rem;padding-left:17px;margin:4px 0}.studio-native-seal{display:flex;align-items:center;margin-inline-start:auto}
 .studio-person span .мі-ік{width:16px;height:16px;stroke-width:1.5}
 html.mirror-ready{--дисплей:"Hand Geologica","Hand Geologica",sans-serif;--ск:var(--radius)}
@@ -1378,7 +1367,7 @@ html.mirror-ready .аркуш .плитка{clip-path:none;overflow:visible;min-
 html.mirror-ready .аркуш .плитка::before{display:none}html.mirror-ready .аркуш .плитка.вибр,html.mirror-ready .аркуш .плитка.обрано{background:transparent;color:var(--ink)}
 html.mirror-ready .аркуш .плитка[data-paint]::after{display:block;background:none;clip-path:none}
 html.mirror-ready .аркуш{z-index:60}
-@media(min-width:1000px){html.mirror-ready .аркуш{bottom:clamp(20px,7vh,65px);max-height:80dvh;padding-inline:24px}}
+@media(min-width:1000px){html.mirror-ready .аркуш{padding-inline:24px}}
 
 html[data-hand=klyny] :is(body,.studio-choices button,.studio-prompt,.studio-thread .репліка,#mirror-input #чат-поле){font-variation-settings:"SHRP" 100}
 .studio .studio-brand .hand-wordmark{color:inherit}
@@ -1396,10 +1385,6 @@ html.mirror-ready .заява,html.mirror-ready #сц-увага{clip-path:none}
 .studio-sheet textarea{width:100%;min-height:110px;resize:vertical;background:var(--surface);color:var(--ink);font:400 17px/1.45 var(--body-font);border:1.5px solid var(--ink);border-radius:4px 18px 18px;padding:10px 12px}
 
 .studio-voice-hint{display:block;font-size:.83rem;color:var(--muted)}.studio-voice-hint:empty{display:none}
-.mirror-review-spread #mirror-conversation :is(#mirror-thread,.studio-reply){display:none}
-.mirror-review-spread #mirror-review-source .поле-назва{display:none}
-.mirror-review-spread .studio-assessment{display:block;border:0;padding:0}.mirror-review-spread .studio-assessment::before{display:none}
-.mirror-review-spread #mirror-review-source .розділ{border:0;padding:0}
 
 [data-hand=klyny] .studio .studio-reply button,[data-hand=klyny] #mirror-input #чат-ввід .чат-низ #чат-слати.studio-note-action{border-radius:5px}
 [data-hand=vytynanka] :is(.studio button.studio-primary,.studio-sheet .studio-primary,#mirror-input #чат-слати:not(:disabled):not(.порожньо)){background:#930111;border-color:#930111;color:#faf6ea}
@@ -1535,9 +1520,12 @@ html .studio.pair-app .studio-work{display:block;height:auto;grid-row:2;grid-col
 .pair-review-read .оц-назва{grid-column:3;grid-row:2}
 .pair-review-read .оц-замість{grid-column:3;grid-row:3}
 .pair-review-read .оц-х{grid-column:4;grid-row:1/3}
+/* Розворот має вісь лише там, де є дві колонки. Коли речі на фото стають під фото, осі нема: тло одне, без середньої риски й
+   прикраси осі (вони пишуться вище для кожної «руки» окремо, тож тут перебиваються вужчим вибором). */
 @media (max-width:760px){
- .pair-app .studio-assessment:has(#оц-речі:not([hidden]):not(:empty)){grid-template-columns:minmax(0,1fr)}
- .pair-app .studio-assessment:has(#оц-речі:not([hidden]):not(:empty))::before{display:none}
+ .pair-app .studio-assessment:has(#оц-речі:not([hidden]):not(:empty)){grid-template-columns:minmax(0,1fr);background:var(--pair-ground)}
+ .pair-app .studio-assessment:has(#оц-речі:not([hidden]):not(:empty))::before,
+ .pair-app .studio-assessment:has(#оц-речі:not([hidden]):not(:empty))::after{display:none}
 }
 .pair-review-read h3{margin:0 0 12px;font-size:1rem}.pair-read-empty{font-size:.85rem;color:var(--muted)}.pair-review-read:has(#оц-речі:not([hidden]):not(:empty)) .pair-read-empty{display:none}
 html[data-room=сценарій] #mirror-native,html[data-pair-looks=compare] :is(#картки,#горталка){display:none}

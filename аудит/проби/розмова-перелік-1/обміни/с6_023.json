@@ -1,0 +1,271 @@
+{
+ "час": "2026-12-18T07:00:44.968Z",
+ "с": 1.7,
+ "статус": 200,
+ "помилка": null,
+ "кадрів": 0,
+ "запит": {
+  "task": {
+   "role": "Describe one new item to replace the indicated piece in the outfit you styled.",
+   "…": "правила й схема відповіді — сталі, не записано"
+  },
+  "case": {
+   "goal": "not_said",
+   "goal_priorities": "not_said",
+   "goal_zones": "not_said",
+   "intent": [],
+   "wishes": "not_said",
+   "refusals": "not_said",
+   "jewelry": "not_said",
+   "makeup": "not_said",
+   "palette_scheme": "not_said",
+   "named_items": [],
+   "day": {
+    "occasion": {
+     "value": "work",
+     "source": "форма"
+    },
+    "role": "unknown",
+    "month": "unknown",
+    "weekday": "unknown",
+    "weather_band": {
+     "value": "frost",
+     "source": "дата"
+    },
+    "wind_band": "unknown",
+    "precipitation": "unknown",
+    "formality": {
+     "value": "neat",
+     "source": "вивела",
+     "from": [
+      "occasion"
+     ]
+    },
+    "movement": "unknown",
+    "walk_min": "unknown",
+    "surface": "unknown",
+    "duration_hours": "unknown",
+    "season": {
+     "value": "winter",
+     "source": "дата"
+    },
+    "formality_range": {
+     "value": "neat",
+     "source": "код",
+     "from": [
+      "formality",
+      "occasion"
+     ]
+    },
+    "light": "unknown",
+    "salt": "unknown",
+    "dress_code": "unknown",
+    "weather_band_range": "-8 to below 2 C",
+    "formality_branch": {
+     "value": "business",
+     "source": "вивела",
+     "from": [
+      "occasion"
+     ]
+    },
+    "stages": [],
+    "unknown": [
+     "role",
+     "month",
+     "weekday",
+     "wind_band",
+     "precipitation",
+     "movement",
+     "walk_min",
+     "surface",
+     "duration_hours",
+     "light",
+     "salt",
+     "dress_code"
+    ]
+   }
+  },
+  "knowledge_legend": {
+   "not_said": "She did not speak of this. Nothing is missing: you decide it from her day in her words, the occasion, the weather and the stages."
+  },
+  "person": {
+   "skin_hex": "#b58e6e",
+   "hair_hex": "#785f3c",
+   "eyes_hex": "#805b41",
+   "height_cm": 168,
+   "girths_cm": {
+    "shoulders": 38,
+    "bust": 92,
+    "waist": 72,
+    "hips": 98
+   }
+  },
+  "outfit": [
+   {
+    "н": "о1",
+    "назва": "Класичні штани",
+    "деталі": "прямий крій, повна довжина до кісточки, вовняний крепв середньої щільності, вовняна суміш",
+    "слот": "низ",
+    "hex": "#3A3F47",
+    "назва_жінці": "Прямі штани"
+   },
+   {
+    "н": "о2",
+    "назва": "Водолазка",
+    "деталі": "тонка в'язка, приталений силует, довжина до стегон, вовна мериноса",
+    "слот": "верх",
+    "hex": "#EDE4D3",
+    "назва_жінці": "Водолазка з мериноса"
+   },
+   {
+    "н": "о3",
+    "назва": "Однобортний блейзер",
+    "деталі": "приталений крій, довжина до стегон, структурований вовняний твіл",
+    "слот": "верхній_шар",
+    "hex": "#1F4E52",
+    "назва_жінці": "Приталений блейзер"
+   },
+   {
+    "н": "о4",
+    "назва": "Довге пальто",
+    "деталі": "прямий крій, довжина нижче коліна, вовняно-кашеміровий матеріал",
+    "слот": "верхній_шар",
+    "hex": "#B88A5A",
+    "назва_жінці": "Довге пальто"
+   },
+   {
+    "н": "о5",
+    "назва": "Черевики на щиколотку",
+    "деталі": "низький блочний підбор, мигдалеподібний носок, гладка шкіра",
+    "слот": "взуття",
+    "hex": "#4A3326",
+    "назва_жінці": "Черевики на блоковому підборі"
+   },
+   {
+    "н": "о6",
+    "назва": "Ремінь",
+    "деталі": "тонкий, гладка шкіра, невелика пряжка у золотистому тоні",
+    "слот": "пояс",
+    "hex": "#4A3326",
+    "назва_жінці": "Тонкий ремінь"
+   },
+   {
+    "н": "о7",
+    "назва": "Шарф",
+    "деталі": "об'ємний, м'який, ягнячa вовна",
+    "слот": "шарф",
+    "hex": "#CDBFA8",
+    "назва_жінці": "Шарф з ягнячої вовни"
+   },
+   {
+    "н": "о8",
+    "назва": "Шкіряні рукавички",
+    "деталі": "на підкладці, м'яка шкіра напа",
+    "слот": "рукавички",
+    "hex": "#4A3326",
+    "назва_жінці": "Шкіряні рукавички"
+   }
+  ],
+  "replacement": {
+   "old": "о5",
+   "kind": "shoes",
+   "wish": "Заміни в першому образі взуття на інше"
+  },
+  "answer_schema": {
+   "type": "object",
+   "properties": {
+    "is_outfit": {
+     "type": "string",
+     "enum": [
+      "yes",
+      "no"
+     ]
+    },
+    "items": {
+     "type": "array",
+     "minItems": 0,
+     "items": {
+      "type": "object",
+      "properties": {
+       "name": {
+        "type": "string",
+        "minLength": 1
+       },
+       "details": {
+        "type": [
+         "string",
+         "null"
+        ]
+       },
+       "slot": {
+        "type": "string",
+        "enum": [
+         "top",
+         "bottom",
+         "dress",
+         "set",
+         "outerwear",
+         "shoes",
+         "bag",
+         "scarf",
+         "headwear",
+         "belt",
+         "tights",
+         "socks",
+         "jewelry",
+         "earrings",
+         "collar_necklace",
+         "necklace",
+         "brooch",
+         "bracelet",
+         "ring",
+         "glasses",
+         "gloves",
+         "watch",
+         "swimwear",
+         "underwear",
+         "accessory"
+        ]
+       },
+       "color_hex": {
+        "type": [
+         "string",
+         "null"
+        ]
+       },
+       "own": {
+        "type": [
+         "string",
+         "null"
+        ]
+       },
+       "worn": {
+        "type": [
+         "boolean",
+         "string"
+        ],
+        "enum": [
+         true,
+         false,
+         "true",
+         "false"
+        ]
+       }
+      },
+      "required": [
+       "name",
+       "slot"
+      ],
+      "additionalProperties": false
+     }
+    }
+   },
+   "required": [
+    "is_outfit",
+    "items"
+   ],
+   "additionalProperties": false
+  }
+ },
+ "відповідь": "{\"is_outfit\":\"yes\",\"items\":[{\"name\":\"Зимові черевики челсі на блоковому підборі\",\"details\":\"гладка шкіра, мигдалеподібний носок, низький блочний підбор, утеплена підкладка, рифлена підошва для морозу й слизьких поверхонь, висота до щиколотки\",\"slot\":\"shoes\",\"color_hex\":\"#2B2623\",\"own\":null,\"worn\":true}]}"
+}

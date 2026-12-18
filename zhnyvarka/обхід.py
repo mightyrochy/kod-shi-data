@@ -213,7 +213,7 @@ def main(argv=None):
     ап.add_argument("--магазини", default="усі")
     ап.add_argument("--транспорт", default="http,браузер")
     ап.add_argument("--циклів", type=int, default=6)
-    ап.add_argument("--стеля", type=int, default=300)
+    ап.add_argument("--стеля", type=int, default=0, help="карток на магазин за цикл (0 — без стелі: скільки встигне бюджет секунд, решту дійде наступний цикл; #6523)")
     ап.add_argument("--секунд-на-магазин", type=int, default=900)
     ап.add_argument("--паралельно", type=int, default=2)
     ап.add_argument("--секунд-на-цикл", type=int, default=None)
@@ -301,8 +301,6 @@ def main(argv=None):
         с.писати_записи(шапка, записи)
         с.писати_xml(с.скласти(шапка, записи, с.кадри_маніфест.читати()))
         print("каталог:", dict(лічби), flush=True)
-        subprocess.run([sys.executable, str(ТЕКА.parent / "джерела/жнива_кадри.py"), "--галереї",
-                        "--черга-вихід", str(Path(а.журнал) / "черга_галерей.tsv")], check=True)
 
 
 def перелік_крамниць(а):

@@ -666,7 +666,7 @@ class Виконавець:
         await сторінка.route("**/*", lambda route: route.abort() if route.request.resource_type in ("image", "media", "font") else route.continue_())
         n = 0
         for url in адреси:
-            if n >= self.a.стеля:
+            if self.a.стеля and n >= self.a.стеля:
                 л["нотатка"] += f"стеля {self.a.стеля}; "
                 break
             n += 1
@@ -731,7 +731,7 @@ class Виконавець:
                 self._пиши(ш, {"url": к["url"], "хеш": hashlib.md5(json.dumps(p, sort_keys=True).encode()).hexdigest()[:12],
                                "дата": datetime.date.today().isoformat(), "стан": стан, "бал": к["бал"], "поля_є": к["поля_є"], "картка": к,
                                "рецепт": підпис, "записи": записи})
-                if л["відкрито"] >= self.a.стеля:
+                if self.a.стеля and л["відкрито"] >= self.a.стеля:
                     позначити(self.корінь, р["домен"], False, n, префікси[0], підпис)
                     л["нотатка"] += f"стеля {self.a.стеля}; "; return
             n += 1
@@ -757,7 +757,7 @@ class Виконавець:
         return адреси
 
     async def _sitemap_адреси(self, контекст, р, л, корінь):
-        """Усі loc із sitemap (індекс → до 12 підмап); з regex речі — лише збіги, без нього — все, крім явного сміття (картку відсіє гейт)."""
+        """Усі loc із sitemap (індекс → до 60 підмап, адрес без стелі); з regex речі — лише збіги, без нього — все, крім явного сміття (картку відсіє гейт)."""
         рх = re.compile(р["річ_regex"]) if р.get("річ_regex") else None
         адреси = []
         try:
@@ -765,7 +765,7 @@ class Виконавець:
             мапи = re.findall(r"(?im)^sitemap:\s*(\S+)", т) if код == 200 else []
             мапи = мапи or [корінь + "/sitemap.xml"]
             черга, бачені = list(мапи), set()
-            while черга and len(бачені) < 12:
+            while черга and len(бачені) < 60:
                 м = черга.pop(0)
                 if м in бачені: continue
                 бачені.add(м)
@@ -787,11 +787,13 @@ class Виконавець:
             if р.get("мова") and р["мова"] != "/" and р["мова"].strip("/") not in urlparse(a).path.split("/"):
                 continue
             вих.append(a)
-        return вих[:3000]
+        return вих
 
     async def _список_адреси(self, контекст, р, л, корінь):
         """Розділи з меню стартової → сторінки з пагінацією → посилання з картинкою і ціною поруч."""
+        import жниварка as ж
         ш_стан, стан = self._стан(р["домен"])
+        до = time.time() + self.a.секунд_на_магазин * 0.5       # перелік — не більше половини бюджету, решту дійде курсор
         сторінка = await контекст.new_page()
         await сторінка.route("**/*", lambda route: route.abort() if route.request.resource_type in ("image", "media", "font") else route.continue_())
         адреси, розділи = [], []
@@ -810,29 +812,41 @@ class Виконавець:
                     continue
                 б = (3 if _РОЗДІЛ_ТАК.search(п["text"] + " " + шлях) else 0) - (1 if len([x for x in шлях.split("/") if x]) >= 3 else 0)
                 if б > 0: бали[u] = max(бали.get(u, 0), б)
-            розділи = [u for u, _ in sorted(бали.items(), key=lambda x: (-x[1], len(x[0])))][:self.a.розділів]
+            розділи = [u for u, _ in sorted(бали.items(), key=lambda x: (-x[1], len(x[0])))][:self.a.розділів or ж.РОЗДІЛІВ_МАКС]
             if р.get("мова") and р["мова"] != "/":
                 розділи = [u for u in розділи if р["мова"].strip("/") in urlparse(u).path.split("/")] or розділи
             рх = re.compile(р["річ_regex"]) if р.get("річ_regex") else None
-            for роз in розділи:
+            межа_стор = self.a.сторінок or ж.МЕЖА_СТОРІНОК_РОЗДІЛУ
+            сьогодні, марних, час_вийшов = datetime.date.today(), 0, False
+            for номер_розділу, роз in enumerate(розділи):
+                if time.time() > до or (not self.a.розділів and номер_розділу >= ж.РОЗДІЛІВ_МІН and марних >= ж.МАРНИХ_ПОСПІЛЬ):
+                    час_вийшов = time.time() > до
+                    break
                 було = стан["розділи"].get(роз)
-                if isinstance(було, dict) and було.get("стан") == "готово" and було.get("адреси") is not None \
-                   and (datetime.date.today() - datetime.date.fromisoformat(було.get("дата", "2000-01-01"))).days < 7:
+                свіже = isinstance(було, dict) and (сьогодні - datetime.date.fromisoformat(було.get("дата", "2000-01-01"))).days < 7
+                if свіже and було.get("стан") == "готово" and було.get("адреси") is not None:
                     адреси += було["адреси"]                    # обхід свіжий — беремо збережені адреси, картки добере журнал
+                    марних = 0 if було["адреси"] else марних + 1
                     continue
-                адреси_розділу = []
-                сторінок = 0
-                url = роз
-                бач = set()
-                while url and сторінок < self.a.сторінок:
+                адреси_розділу, url, сторінок = [], роз, 0
+                if свіже and було.get("наступна"):             # обхід урвався на часі: далі від збереженої сторінки
+                    адреси_розділу = list(було.get("адреси") or [])
+                    url, сторінок = було["наступна"], int(було.get("сторінок") or 0)
+                    адреси += адреси_розділу
+                бач, відвідані = set(адреси_розділу), set()
+                while url and сторінок < межа_стор:
+                    if time.time() > до:
+                        час_вийшов = True; break               # стан розділу вже збережено разом із `наступна`
                     сторінок += 1
+                    відвідані.add(url)
                     try:
                         await сторінка.goto(url, wait_until="domcontentloaded", timeout=40_000)
                         try: await сторінка.wait_for_load_state("networkidle", timeout=6_000)
                         except Exception: pass  # noqa
                         пос = await сторінка.evaluate(ВИТЯГ_ПОСИЛАНЬ)
+                        html_сторінки = await сторінка.content()
                     except Exception as e:  # noqa
-                        л["збій"] += 1; стан["помилки"].append(f"{url}: {str(e)[:80]}"); break
+                        л["збій"] += 1; стан["помилки"].append(f"{url}: {str(e)[:80]}"); url = None; break
                     нові = 0
                     for п in пос:
                         u = п["href"].split("#")[0]
@@ -841,16 +855,17 @@ class Виконавець:
                         схоже = (п["img"] and _ЦІНА.search(п["near"] or "")) or (рх and рх.search(urlparse(u).path + ("?" + urlparse(u).query if urlparse(u).query else "")))
                         if схоже and not (рх and not рх.search(urlparse(u).path + ("?" + urlparse(u).query if urlparse(u).query else ""))):
                             бач.add(u); адреси.append(u); адреси_розділу.append(u); нові += 1
-                    # наступна сторінка: посилання з пагінацією, номер більший за поточний
-                    наст = None
-                    for п in пос:
-                        m = _ПАГІНАЦІЯ.search(п["href"])
-                        if m and домен_із(п["href"]) == р["домен"]:
-                            num = int(re.findall(r"\d+", m.group(0))[-1])
-                            if num == сторінок + 1: наст = п["href"]; break
-                    url = наст if нові else None
-                стан["розділи"][роз] = {"стан": "готово" if not url else f"стор.{сторінок}", "адреси": адреси_розділу,
-                                        "дата": datetime.date.today().isoformat()}
+                    # наступна сторінка — той самий читач пагінації, що в жниварці: посилання, rel=next або зразок
+                    наст = ж.наступна_сторінка(html_сторінки, сторінка.url, сторінок, корінь, нові)[0] if нові else None
+                    url = наст if наст and наст not in відвідані else None
+                    стан["розділи"][роз] = {"стан": "готово" if not url else f"стор.{сторінок}", "наступна": url, "сторінок": сторінок,
+                                            "адреси": адреси_розділу, "дата": сьогодні.isoformat()}
+                    записати_json(Path(ш_стан), стан)         # після кожної сторінки: обрив за часом не губить пройдене
+                марних = 0 if адреси_розділу else марних + 1
+                if час_вийшов:
+                    break
+            if час_вийшов:
+                л["нотатка"] += f"перелік розділів не завершено (час): адрес {len(адреси)}, далі з курсора наступного запуску; "
         except Exception as e:  # noqa
             л["нотатка"] += "пошук: " + str(e).splitlines()[0][:80] + "; "
         finally:
@@ -965,9 +980,10 @@ def main(argv=None):
     п.add_argument("--транспорт", default="http,браузер", help="які транспорти брати: http,браузер | дім")
     п.add_argument("--паралельно", type=int, default=3)
     п.add_argument("--секунд-на-магазин", type=int, default=900)
-    п.add_argument("--стеля", type=int, default=300, help="карток на магазин за один запуск")
-    п.add_argument("--розділів", type=int, default=12)
-    п.add_argument("--сторінок", type=int, default=6, help="сторінок пагінації на розділ")
+    п.add_argument("--стеля", type=int, default=0, help="карток на магазин за один запуск (0 — без стелі: скільки встигне "
+                   "бюджет секунд, решту дійде наступний запуск за журналом; #6523)")
+    п.add_argument("--розділів", type=int, default=0, help="розділів на магазин (0 — за розміром крамниці: до 80, доки розділи дають нові адреси)")
+    п.add_argument("--сторінок", type=int, default=0, help="сторінок пагінації на розділ (0 — до останньої)")
     п.add_argument("--пауза", type=float, default=0.8)
     п.add_argument("--видимо", action="store_true")
     п.add_argument("--заглушка", default=os.environ.get("ZHNYVARKA_ЗАГЛУШКА", None),
@@ -1000,7 +1016,7 @@ def main(argv=None):
             лог("розвідка.py не поруч (%s) — старт = https://домен/" % e)
             for р in рецепти:
                 р["старт"] = р.get("старт") or "https://" + р["домен"] + "/"
-    лог(f"{ВЕРСІЯ} · рецептів {len(рецепти)} · транспорт {a.транспорт} · паралельно {a.паралельно} · стеля {a.стеля} · бюджет {a.секунд_на_магазин} с")
+    лог(f"{ВЕРСІЯ} · рецептів {len(рецепти)} · транспорт {a.транспорт} · паралельно {a.паралельно} · стеля {a.стеля or "за розміром"} · бюджет {a.секунд_на_магазин} с")
     в = Виконавець(a)
     asyncio.run(в.усі(рецепти))
     лог("готово: сирі/ · огляд/ · зведення_жнив.tsv")

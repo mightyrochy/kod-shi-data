@@ -49,15 +49,6 @@ def _шлях(шлях, ключ):
     return шлях + "/" + str(ключ).replace("~", "~0").replace("/", "~1")
 
 
-def додаток_бюджету(промпт):
-    """Уся винесена ціна нового знання лишається всередині чинного cap пулу."""
-    ключі = {поле: {к: р for к, р in (промпт.get(поле) or {}).items()
-                    if к in ("knowledge", "color_range")}
-             for поле in ("pool_keys", "item_keys")}
-    return dict(knowledge_legend=промпт["knowledge_legend"], join=ОПИС,
-                key_descriptions={к: р for к, р in ключі.items() if р})
-
-
 def _типові(секції):
     """Вкоротити лише хвости однакових фактів із явним правилом читачу."""
     from collections import Counter

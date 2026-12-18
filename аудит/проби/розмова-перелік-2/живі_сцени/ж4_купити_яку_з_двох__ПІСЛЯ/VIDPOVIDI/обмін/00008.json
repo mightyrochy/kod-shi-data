@@ -1,0 +1,28 @@
+{
+ "версія": 1,
+ "запит": {
+  "model": "claude-sonnet-5-5",
+  "max_tokens": 4000,
+  "messages": [
+   {
+    "role": "user",
+    "content": [
+     {
+      "type": "text",
+      "text": "{\"task\": {\"role\": \"You are a personal stylist. Put together one outfit for her case.\", \"rules\": [\"Items one per line, garments first, then shoes and accessories: what it is, cut, length, color with its hex code, fabric.\", \"An outer layer only when the weather needs it; in the warm or hot band there is none.\", \"Last, why this outfit works, in 3–4 sentences.\"], \"limits\": [\"Do not name lightness numbers, body measurements or height in numbers, or body-type labels, and do not say you had limits.\", \"The answer is plain text laid out as the rules say, not JSON.\"], \"language\": \"English\", \"answer\": \"OUTFIT_TEXT\", \"input\": [\"\\\"case\\\" — her case: the occasion, where and when, the weather, the dress code, her wishes and refusals — as codes, her own words as quotes; do not take an item that goes against her refusals or her words\", \"\\\"goal_zones\\\" — the body zones she wants to draw the eye away from, with any goal; keep these zones quiet; the rest of the look follows goal\", \"\\\"person\\\" — facts about her from her photo and measurements, without conclusions: colors in hex (one per measurement), sizes in cm\"]}, \"case\": {\"goal\": \"not_said\", \"goal_priorities\": \"not_said\", \"goal_zones\": \"not_said\", \"intent\": [], \"wishes\": \"not_said\", \"refusals\": \"not_said\", \"jewelry\": \"not_said\", \"makeup\": \"not_said\", \"palette_scheme\": \"not_said\", \"named_items\": [], \"day\": {\"occasion\": \"unknown\", \"role\": \"unknown\", \"month\": \"unknown\", \"weekday\": \"unknown\", \"weather_band\": {\"value\": \"frost\", \"source\": \"дата\"}, \"wind_band\": \"unknown\", \"precipitation\": \"unknown\", \"formality\": \"unknown\", \"movement\": \"unknown\", \"walk_min\": \"unknown\", \"surface\": \"unknown\", \"duration_hours\": \"unknown\", \"season\": {\"value\": \"winter\", \"source\": \"дата\"}, \"formality_range\": \"unknown\", \"light\": \"unknown\", \"salt\": \"unknown\", \"dress_code\": \"unknown\", \"weather_band_range\": \"-8 to below 2 C\", \"stages\": [], \"unknown\": [\"occasion\", \"role\", \"month\", \"weekday\", \"wind_band\", \"precipitation\", \"formality\", \"movement\", \"walk_min\", \"surface\", \"duration_hours\", \"formality_range\", \"light\", \"salt\", \"dress_code\"]}}, \"person\": {\"skin_hex\": \"#573c33\", \"hair_hex\": \"#221f1c\", \"eyes_hex\": \"#472911\", \"height_cm\": 165, \"girths_cm\": {\"shoulders\": 112, \"bust\": 114, \"waist\": 104, \"hips\": 114}}}"
+     }
+    ]
+   }
+  ],
+  "temperature": 1
+ },
+ "відповідь": {
+  "status": 200,
+  "contentType": "application/json",
+  "headers": {
+   "x-model": "claude:sonnet"
+  },
+  "body": "{\"content\":[{\"type\":\"text\",\"text\":\"Merino sweater, relaxed fit with a mock neck, hip length, in deep burgundy (#6D1F2F), fine-gauge merino wool\\nTrousers, high-rise straight leg with a soft front pleat, full length to the ankle bone, in dark charcoal (#33363B), brushed wool flannel\\nWool coat, single-breasted with a straight, softly structured line, knee length, in camel (#B88A55), heavy wool-cashmere blend\\nAnkle boots, block heel about 5 cm, round toe, in dark espresso (#2A1C15), leather with a warm lining and grippy rubber sole\\nScarf, wide and long, draped loosely at the neck, in warm cream (#E9DFCB), soft lambswool\\nGloves, classic wrist length, in dark espresso (#2A1C15), leather with a cashmere lining\\nBeanie, slightly slouchy fold-cuff, in charcoal (#33363B), ribbed merino wool\\nBelt-free tote bag, structured and medium size, in espresso (#2A1C15), smooth leather\\n\\nWhy this outfit works: The deep burgundy, camel and cream are rich, warm tones that suit your dark hair, brown eyes and deep skin, so your face looks bright against the winter grey. The sweater and trousers keep a clean, uninterrupted vertical line, and the straight trousers and knee-length coat add easy balance and a polished finish. Every layer is made for frost: wool, cashmere and a lined boot keep you warm without bulk. The tonal neutrals in the coat, trousers and boots mix easily, so the look suits work, errands or an evening out.\"}],\"usage\":{\"input_tokens\":2087,\"output_tokens\":953},\"stop_reason\":\"end_turn\"}",
+  "секунд": 9.216
+ }
+}

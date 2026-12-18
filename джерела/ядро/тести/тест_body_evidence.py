@@ -19,11 +19,9 @@ def vision(**fields):
     return json.loads(reply)["речі_з_фото"][0]
 
 
-def facts(evidence, answer=ANSWER, retry=None, slot="dress"):
+def facts(evidence, answer=ANSWER, slot="dress"):
     request = {"опис_фото": "факти", "опис_речі": DESCRIPTION, "місце_речі": slot,
                "body_evidence": evidence, "відповідь_моделі": json.dumps({"code": answer})}
-    if retry is not None:
-        request["відповідь_дочитування"] = json.dumps({"code": retry})
     return json.loads(bridge(request))
 
 
@@ -39,7 +37,6 @@ class BodyEvidence(unittest.TestCase):
         for field in ("length", "fit", "sleeve_length"):
             self.assertEqual(record["code"][field], "unknown")
             self.assertEqual(record["raw"]["code"][field], ANSWER[field])
-            self.assertNotIn(field, result["дочитати"]["поля"])
         photo["мітки_речі"] = record
         item = items.з_фото(photo)
         self.assertEqual(positions(item, "length"), ())
@@ -71,8 +68,8 @@ class BodyEvidence(unittest.TestCase):
         first = {"kind": "dress", "length": {"uncertain": ["knee", "ankle"]}}
         self.assertEqual(facts([], first)["мітки_речі"]["code"]["length"], "unknown")
 
-    def test_retry_and_structure(self):
-        dress = facts([], {"kind": "dress"}, ANSWER)["мітки_речі"]
+    def test_structure(self):
+        dress = facts([], {"kind": "dress"})["мітки_речі"]
         self.assertIn(dress["code"].get("length"), (None, "unknown"))
         for style in ("straps", "sleeveless"):
             dress = facts([], dict(ANSWER, sleeve_length=style))["мітки_речі"]
