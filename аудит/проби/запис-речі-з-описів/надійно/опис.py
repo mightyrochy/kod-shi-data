@@ -1,7 +1,7 @@
 """Опис речі від фото для доказу #6473: одне читання, короткий запит, тексту крамниці модель не бачить.
 
 Кадри (до шести, JPEG, довший бік до 1568 px) ідуть у повідомленні напряму; інструментів і запиту обгортки нема.
-Підпис — лише вид речі, як його вже визначив код (`тип` у `речі.json`): назва крамниці несе твердження («на широких
+Підпис — лише вид речі з її запису (`kind`; у `речі.json` — «вид»): назва крамниці несе твердження («на широких
 бретелях», «з ангори»), і модель переказує їх як побачене.
 
     python3 опис.py <тека кадрів> <тека відповідей> <модель> <зусилля> [ід,ід]
@@ -13,16 +13,17 @@ from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 
 ТУТ = Path(__file__).resolve().parent
-ЗАПИТ = ("Look carefully at these photos and describe in detail the item named in the caption: only what you see of "
-         "the item itself. Say also how warm it is (light, medium or warm) and which outfits it suits, from the least "
-         "dressy to the most dressy (home, everyday, neat, smart, formal, very smart, ceremonial). Write plain prose. "
-         "Another model will lay your words out into a code table for an app that recommends clothes to people "
-         "depending on their looks, the weather and the occasion.")
+ЗАПИТ = ("Look carefully at these photos and describe in full detail, in English, the item named in the caption, so "
+         "that a stylist who will never see the photos can picture it exactly. Describe only the item itself: nothing "
+         "about the background, the model or mannequin, the photos, the caption, other items or what to wear it "
+         "with; where a part of the item is hidden, just say that this part is not visible. Write plain prose. End "
+         "with two lines of values only: \"Warmth:\" light, medium or warm; \"Dressiness:\" the range it suits, "
+         "from lowest to highest, on the scale home, everyday, neat, smart, formal, very smart, ceremonial.")
 СИСТЕМА = "You describe clothing items from shop photos."
 
 
 def підпис(річ):
-    return річ["тип"].replace("_без_уточнення", "").replace("_", " ")
+    return річ["вид"].replace("_", " ")
 
 
 def виклик(з):

@@ -1,88 +1,88 @@
-"""Таблиця коду для доказу #6473: лише поля, які читають правила, і лише видиме.
+"""Кодбук доказу #6473: повна таблиця місця речі — кожне питання, яке модель може закрити з опису.
 
-Перелік полів місця — `поля_правил_ядра.json`; означення й значення — `мітки_речі.json`. Того, чого на фото не видно
-напевно (`НЕ_З_ОПИСУ`), модель не питають: це дані крамниці. Підбор — три питання (висота, товщина, обрис) замість
-одного поля-назви `heel_shape`, де «stiletto» й «kitten» різнились лише висотою.
+Питання, означення й межі значень беруться з таблиці продукту (`джерела/ядро/дані/мітки_речі.json`) тим самим
+друком, яким її бачить модель від фото (`запис._картка_поля`); полів не добирають і не ріжуть. Поза кодбуком лише
+те, що має іншого автора: слова крамниці (`запис._ЛИШЕ_КРАМНИЦЯ`) і виведене кодом.
 
-    python3 таблиця.py        # поля кожного місця й розмір таблиці
+Одна правка таблиці — підбор. `heel_shape` змішує товщину, обрис і висоту («stiletto» — тонкий від 7 см, «kitten» —
+тонкий до 7 см), а висота є ще в `heel_cm`. Тут підбор питають трьома осями, кожна про одне; слово `heel_shape` для
+чинних читачів рахує код (`форма_підбора`).
+
+    python3 таблиця.py            # розмір кодбука кожного місця
 """
-import json
+import sys
 from pathlib import Path
 
-ДАНІ = Path(__file__).resolve().parents[4] / "джерела" / "ядро" / "дані"
-М = json.loads((ДАНІ / "мітки_речі.json").read_text(encoding="utf-8"))
-ПРАВИЛА = json.loads((ДАНІ / "поля_правил_ядра.json").read_text(encoding="utf-8"))
-МІСЦЯ = ("взуття", "сукня", "верх", "низ", "верхній_шар", "сумка", "головний_убір", "шарф")
-НЕ_З_ОПИСУ = {"parts", "fiber", "lining", "insulation", "water_resistance", "shop_season", "heel_cm", "heel_shape",
-              "heel_back", "toe_shape", "fabric_type"}
-НОВІ = {
-    "heel_height": ("How tall the heel is. One value.", {
-        "flat": "no heel or a heel up to about 1.5 cm", "low": "about 2 to 4 cm", "mid": "about 5 to 7 cm",
-        "high": "about 8 cm or more"}),
-    "heel_cm_by_eye": ("The heel height in centimetres only if the description gives a number: the number or the "
-                       "range it gives.", None),
-    "heel_thickness": ("How thick the heel is at its narrowest, seen from the side. One value.", {
-        "none": "no separate heel (flat sole or wedge)", "thin": "pin-like, about a finger's width or less",
-        "medium": "clearly thicker than a pin, clearly narrower than the back of the shoe",
-        "thick": "about as wide as the back of the shoe"}),
-    "heel_profile": ("Outline of the heel from the side. One value.", {
-        "none": "no separate heel", "straight": "the same width from top to bottom", "tapered": "narrows downwards",
-        "flared": "widens towards the base, including a heel that narrows in the middle and widens again",
-        "wedge": "one piece with the sole from heel to toe"}),
+sys.path.insert(0, str(Path(__file__).resolve().parents[4] / "джерела"))
+from ядро import запис  # noqa: E402
+
+ПІДБОР = {
+    "heel_height_by_eye": ("### heel_height_by_eye (one; from photo)\n"
+                           "Heel height in cm as the description estimates it; 0 for a flat sole.\n"
+                           'a number (cm); between two — {"uncertain": [from, to]}'),
+    "heel_thickness": ("### heel_thickness (one; from photo)\n"
+                       "How thick the heel is where it meets the ground.\n"
+                       "- none: no separate heel: a flat sole or a wedge\n"
+                       "- thin: about 1 cm across or less\n"
+                       "- medium: between thin and thick\n"
+                       "- thick: about as wide as the heel of the foot"),
+    "heel_profile": ("### heel_profile (one; from photo)\n"
+                     "Outline of the heel from the side, from its top to the ground.\n"
+                     "- none: a flat sole, no heel\n"
+                     "- straight: the same width from top to ground\n"
+                     "- tapered: narrows towards the ground\n"
+                     "- flared: widens towards the ground\n"
+                     "- waisted: narrows in the middle and widens again at the ground\n"
+                     "- wedge: one piece with the sole from heel to toe"),
 }
-ДОДАТИ = {"взуття": ["heel_height", "heel_cm_by_eye", "heel_thickness", "heel_profile", "toe_contour", "toe_opening"]}
-УСІМ = ("fit", "dressiness")
 
 
 def поля(місце):
-    п = [к for к in ПРАВИЛА.get(місце, [])
-         if к not in НЕ_З_ОПИСУ and к in М["поля"] and "фото" in М["поля"][к]["джерела"] and місце in М["поля"][к]["де"]]
-    п += ДОДАТИ.get(місце, [])
-    п += [к for к in УСІМ if місце in М["поля"][к]["де"]]
-    return list(dict.fromkeys(п))
+    """Поля кодбука місця в порядку таблиці; три осі підбора стоять на місці `heel_shape`."""
+    перелік = []
+    for поле in запис.поля_моделі(місце):
+        if not запис._видиме(поле) or поле in запис.ВИВЕДЕНІ:
+            continue
+        перелік.extend(ПІДБОР) if поле == "heel_shape" else перелік.append(поле)
+    return перелік
 
 
-def _коди(зн):
-    if "коди" in зн:
-        return {к: зн.get("межі", {}).get(к, "") for к in зн["коди"]}
-    if "шкала" in зн:
-        return {к: "" for к in М["шкали"][зн["шкала"]]}
-    return None
+def картка(поле):
+    return ПІДБОР.get(поле) or запис._картка_поля(поле)
 
 
-def картка(поле, місце):
-    """Питання й відповіді одного поля, як їх бачить модель-перекладач."""
-    if поле in НОВІ:
-        питання, коди = НОВІ[поле]
-        return {"question": питання, "values": коди or "a number or a range in cm, or unknown"}
-    значення = М["поля"][поле]["значення"]
-    питання = М["поля"][поле]["означення"].split(". ")[0].rstrip(".") + "."
-    if поле == "kind":
-        за_місцем = значення["за_місцем"].get(місце)
-        return {"question": "The type of item.", "values": {к: за_місцем["межі"].get(к, "") for к in за_місцем["коди"]}}
-    if поле in ("dressiness", "warmth"):
-        що = "dressy outfit the description says it suits" if поле == "dressiness" else "warm the description says it is"
-        return {"question": f"The least and the most {що}: a list of two values of the scale, [from, to]; the same "
-                            "value twice if it names one.",
-                "values": list(_коди(значення))}
-    if "частини" in значення:
-        частини = значення["частини"]
-        перша = next((ч for ч in ("what", "motif", "shape") if ч in частини), list(частини)[0])
-        коди = _коди(частини[перша])
-        if поле in ("details", "print"):
-            return {"question": питання + " A list of [value, quote] pairs, one per thing the description names. "
-                                          "Empty list if the description names none; an item it calls plain or "
-                                          "solid-coloured has no print.",
-                    "values": list(коди) if поле == "details" else коди}
-        return {"question": f"{питання} Give the {перша}.", "values": коди}
-    return {"question": питання, "values": _коди(значення)}
+def кодбук(місце):
+    return "\n\n".join(картка(поле) for поле in поля(місце))
 
 
-def таблиця(місце):
-    return {п: картка(п, місце) for п in поля(місце)}
+def рід(поле):
+    """«код» — одне значення з переліку чи шкали (порівнюване), «текст», «будова» — перелік об'єктів, «число»."""
+    if поле in ПІДБОР:
+        return "число" if поле == "heel_height_by_eye" else "код"
+    опис = запис.ПОЛЯ[поле]
+    значення = опис["значення"]
+    if "текст" in значення:
+        return "текст"
+    if "число" in значення:
+        return "число"
+    if опис["кратність"] == "кілька" or any(к in значення for к in ("частини", "реєстр", "речі")):
+        return "будова"
+    return "код"
+
+
+def форма_підбора(висота_см, товщина, профіль):
+    """Слово `heel_shape` чинної таблиці з трьох осей; висота — з крамниці, а без неї на око."""
+    if профіль == "wedge":
+        return "wedge"
+    if профіль == "none" or (висота_см is not None and висота_см <= 1):
+        return "none"
+    if товщина == "thin":
+        return None if висота_см is None else ("stiletto" if висота_см >= 7 else "kitten")
+    return {"straight": "block", "tapered": "cone", "flared": "flared", "waisted": "sculpted"}.get(профіль)
 
 
 if __name__ == "__main__":
-    for місце in МІСЦЯ:
-        т = таблиця(місце)
-        print(місце, len(т), list(т), len(json.dumps(т, ensure_ascii=False)))
+    for м in ("взуття", "сукня", "верх", "низ", "верхній_шар", "сумка", "головний_убір", "шарф"):
+        п = поля(м)
+        print(м, len(п), "полів,", len(кодбук(м)), "знаків;", {р: sum(рід(x) == р for x in п)
+                                                              for р in ("код", "будова", "текст", "число")})
