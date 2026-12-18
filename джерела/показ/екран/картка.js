@@ -522,7 +522,7 @@ function рендерКартку(поз){
       if (замінюванаРічП(x)){
         const кн = ел('button', 'замін'); кн.type='button'; кн.dataset.id = x.id; кн.id = 'замін-' + поз + '-' + ір;
         виглядКнопкиЗаміниП(кн, false);
-        if (НЕ_ЦЯ_П.has(String(x.id), к.рука)){ виглядКнопкиЗаміниП(кн, true); о.classList.add('замінити'); }
+        if (річПозначенаЗаміноюП(поз, x.id)){ виглядКнопкиЗаміниП(кн, true); о.classList.add('замінити'); }
         о.appendChild(кн);
       } else о.appendChild(ел('span'));
       сп.appendChild(о);
