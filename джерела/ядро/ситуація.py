@@ -147,8 +147,8 @@ class _Записи:
                 if not self.подія_рукою:
                     raise Хибне(f"{ключ}.from_card", "the occasion is not one she chose on the card; give the numbers "
                                                     "of her words")
-                if д.get("derived") is not True:
-                    raise Хибне(f"{ключ}.derived", "a formality from the card is derived: true")
+                if д.get("derived") is False:  # позначку «виведено» ставить код: щабель з картки виведений за побудовою
+                    raise Хибне(f"{ключ}.derived", "a formality from the card is not stated by her; omit derived")
                 прийняте = Факт(значення, "вивела", з_чого=("подія",))
             else:
                 if ключ == "facts.palette" and значення == договір_розмови.СХЕМУ_СТИЛІСТЦІ and д.get("derived"):
