@@ -1556,7 +1556,7 @@ html[data-pair-page="mirror"] #pair-feedback>:not(#сц-увага){display:none
  .pair-app .pair-mast{grid-area:1/2;padding-inline:clamp(25px,4vw,66px);grid-template-columns:minmax(160px,1fr) 155px 55px}
  html .studio.pair-app .studio-work{grid-area:2/2}
  .studio .pair-drawer{grid-column:1;grid-row:1/3;z-index:1;padding:25px 21px 21px;border-top:0;border-right:1.5px solid var(--ink)}
- .studio #pair-handle,.pair-chat-head button,.studio #pair-curtain{display:none}
+ .studio #pair-handle,.pair-chat-head [data-ux=collapse],.studio #pair-curtain{display:none}
  .pair-drawer .studio-talk-scroll{padding-bottom:22px}
  .pair-chat-head{min-height:42px;padding-bottom:13px;border-bottom:1px solid var(--hair)}
  .pair-topline{margin:12px 0}.pair-hand-frame .pair-image{height:clamp(190px,29vh,300px)}
@@ -1798,7 +1798,7 @@ html[data-pair-page=mirror] .studio.pair-app .studio-work { grid-area:3/1; max-h
 html[data-pair-page=mirror] .studio.pair-app .pair-drawer { grid-area:2/1; position:relative; inset:auto; height:auto; min-height:240px; border:1px solid var(--ink); margin:8px var(--pair-pad); padding:12px; box-shadow:none; }
 html[data-pair-page=mirror] #mirror-letter { display:block; flex:1; min-height:100px; }
 #pair-chat-welcome p { margin:5px 0 0; }
-html[data-pair-page=mirror] :is(#pair-handle,.pair-chat-head button,.pair-chat-tools,.pair-topline) { display:none; }
+html[data-pair-page=mirror] :is(#pair-handle,.pair-chat-head [data-ux=collapse],.pair-chat-tools,.pair-topline) { display:none; }
 html[data-pair-page=mirror] .pair-app #mirror-input #чат-поле { min-height:70px; }
 .pair-app .pair-mast { grid-template-columns:minmax(110px,1fr) minmax(60px,120px) auto; }
 .pair-my { white-space:nowrap; }
@@ -1907,3 +1907,5 @@ html[data-pair-looks=product] .pair-app #е-образи:not(:has(.pair-fitted))
 .reveal-finishing .hand-building :is(.vt-pr,.sh,.pl,.pol,.kl-ch,.shar.zhov path,.shar.zel path) { transition-duration:.12s; }
 
 .hand-building .kl-ch { transform-box:fill-box; transform-origin:center; }
+
+.pair-chat-head #розмова-нова{width:auto;height:auto;margin-left:auto;margin-right:6px;min-height:42px;padding:6px 12px;font-size:.82rem;white-space:nowrap;border:1px solid var(--fine);border-radius:20px;background:none;clip-path:none}.pair-chat-head #розмова-нова::after{display:none}
