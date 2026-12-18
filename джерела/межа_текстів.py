@@ -166,6 +166,17 @@ def письмо_поза_знаком(проза, дозволені=frozenset(
     return вих
 
 
+def подвійні_знаки(текст):
+    """Знаки одного факту двічі поспіль («{f31:з} {f31:о}»): назву речі код ставить раз, а не двічі поряд («бежевий пуловер
+    бежевим пуловером», #6601); лише пробіли між ними. Повертає такі пари як у тексті."""
+    знайдено, попередній = [], None
+    for з in ЗНАК_ТЕКСТУ.finditer(текст):
+        if попередній and попередній.group(1) == з.group(1) and not текст[попередній.end():з.start()].strip():
+            знайдено.append(текст[попередній.start():з.end()])
+        попередній = з
+    return знайдено
+
+
 def зняти_посилання(текст):
     """(текст для показу, номери посилань по порядку, номери фактів поза формою посилання)."""
     номери = []
@@ -453,6 +464,9 @@ class Межа:
             if про not in причини[чому]:
                 причини[чому].append(про)
 
+        for пара in подвійні_знаки(текст):
+            причина("bad_sign", пара)
+
         def проза(шматок):
             вихід.append(шматок)
             for голе in письмо_поза_знаком(шматок):
@@ -489,7 +503,8 @@ class Межа:
             "unknown_fact": "a sign names a fact that is not in the data (%s): use only the numbers the data gives",
             "unknown_word": "a sign names a word of hers that does not exist (%s): her words are {w<number>} with a "
                             "number from her messages in conversation, no case letter",
-            "bad_sign": "a brace outside a sign (%s): a sign is {f3:з}, {f3:к} or {w7}",
+            "bad_sign": "a brace outside a sign, or one sign twice in a row (%s): a sign is {f3:з}, {f3:к} or {w7}, and a "
+                        "thing is named by it once, not twice side by side",
             "latin_in_text": "Latin letters outside a sign (%s): a name of a thing, a brand or a shop and her words go "
                              "only by a sign — {f3:з}, {f3:к}, {w7}; write every other word in Ukrainian Cyrillic with no "
                              "Latin letter at all, not even V: say it in words",
@@ -651,6 +666,7 @@ class Межа:
         if not (isinstance(про, dict) and про and isinstance(ч.get("says"), str) and ч["says"].strip()):
             return None, dict(частина=де, чому="invalid_sentence",
                               зняте=ч["says"] if isinstance(ч, dict) and isinstance(ч.get("says"), str) else ч)
+        подвійні = подвійні_знаки(ч["says"])
         сире = self.назви_замість_знаків(" ".join(ч["says"].split()))
         if self.без_адрес_пулу and any(_АДРЕСА_ПУЛУ.search(str(н)) for н in про):
             return None, dict(частина=де, чому="pool_address", зняте=сире, about=dict(про))
@@ -667,6 +683,7 @@ class Межа:
         чому = ("unknown_fact" if чужі else "state_against_fact" if всупереч
                 else "reference_form" if поза_формою or not текст
                 else "code_in_text" if коди
+                else "bad_sign" if подвійні
                 else "latin_in_text" if латинка
                 else "unrecorded_number" if числа
                 else "question_not_allowed" if питання and (де != "text" or not any(
@@ -674,7 +691,7 @@ class Межа:
                 else "too_many_questions" if питання > 1 else None)
         if чому:
             return None, dict(частина=де, чому=чому, зняте=сире, about=dict(про), посилання=посилання,
-                              про=чужі or всупереч or поза_формою or коди or латинка or числа or опора)
+                              про=чужі or всупереч or поза_формою or коди or подвійні or латинка or числа or опора)
         return dict(about={н: self.факти[н]["state"] for н in опора}, says=текст), None
 
     def розділ(self, речення, де):
@@ -798,6 +815,7 @@ _ЧОМУ = {
     "wrong_photo_fact": "у wrong_photos потрібен перелік номерів надісланих кадрів, які не відповідають речам",
     "state_against_fact": "в about названо інший стан, ніж у факту (%s): стан межа бере з факту, іншого не називай",
     "code_in_text": "у says стоїть код із фактів (%s): скажи це словами",
+    "bad_sign": "один знак речі двічі поспіль (%s): назву речі ставить знак раз, а не двічі поряд",
     "latin_in_text": "у says є латинські літери поза знаком (%s): пиши кожне слово українською кирилицею, навіть V — "
                      "словами (трикутний виріз); назву речі — лише знаком {номер:відмінок}",
     "reference_form": "номер факту в says стоїть не посиланням (%s): лише в дужках одразу після слова, «сорочка "
