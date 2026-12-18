@@ -69,16 +69,6 @@
             linear-gradient(var(--межа-темна),var(--межа-темна)) 0 100%/100% 1px no-repeat,
             repeating-linear-gradient(90deg,var(--межа-темна) 0 1px,transparent 1px 5px) 0 50%/100% 3px no-repeat;
 }
-/* ніч — музейне золото на глибокому тлі; вмикається системою */
-@media (prefers-color-scheme:dark){
-  :root:not([data-тема="світла"]){
-    color-scheme:dark;
-    --полотно:#141517;--аркуш:#1D1F23;--папір:#25282D;--чорнило:#EDE6D6;--олівець:#A79F91;
-    --межа:#30343A;--межа-темна:#4A4F58;--золото:#D6B45C;--золото-2:#EAD18E;--на-золоті:#17181A;--сигнал:#E48C74;
-    --кнопка-тло:linear-gradient(160deg,var(--золото-2),var(--золото));--кнопка-текст:var(--на-золоті);
-    --фактура:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='32' height='32' viewBox='0 0 32 32'><g fill='none' stroke='%23EDE6D6' stroke-opacity='.055'><path d='M16 3l2.6 10.4L29 16l-10.4 2.6L16 29l-2.6-10.4L3 16l10.4-2.6z'/><path d='M0 16h3M29 16h3M16 0v3M16 29v3'/></g></svg>");
-    --витинанка:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 160 160'><g fill='%23EDE6D6' fill-opacity='.13'><rect x='78' y='44' width='4' height='104'/><path d='M54 148h52l-8 10H62z'/><g id='a'><path d='M79 130c-26-2-42-16-46-42 24 4 40 18 46 42z'/><path d='M79 102c-22-4-34-16-36-40 20 6 32 18 36 40z'/><path d='M79 76c-16-4-24-14-26-32 14 4 22 14 26 32z'/><circle cx='34' cy='56' r='4'/></g><use href='%23a' transform='matrix(-1 0 0 1 160 0)'/><path d='M80 6l5 13 13-5-5 13 13 5-13 5 5 13-13-5-5 13-5-13-13 5 5-13-13-5 13-5-5-13 13 5z'/></g></svg>")}
-}
 
 /* ── ВІКНО КРИЧЕВСЬКОГО: скошені верхні кути + кайма в 1 px. ────────────
    clip-path ріже й межу, тож кайма малюється окремо — кільцем (evenodd), яке
@@ -989,8 +979,9 @@ pre{background:var(--аркуш);border:1px solid var(--межа);padding:12px;
 
   /* поле — під розмовою в самій колонці, а не смугою на всю ширину */
 
-  /* аркуш — вікно посеред екрана, не смуга знизу */
-  .аркуш{left:50%;right:auto;bottom:auto;top:50%;transform:translate(-50%,-50%);width:min(600px,92vw);max-height:86vh;padding:0 28px 26px;
+  /* аркуш — вікно посеред екрана, не смуга знизу: `top:50%` разом із `bottom:auto`; будь-який інший `bottom` стискає
+     висоту до «пів екрана мінус поле», і вміст ховається за прокрутку. Стеля — майже весь екран. */
+  .аркуш{left:50%;right:auto;bottom:auto;top:50%;transform:translate(-50%,-50%);width:min(600px,92vw);max-height:calc(100dvh - 16px);padding:0 28px 26px;
     clip-path:polygon(16px 0,calc(100% - 16px) 0,100% 16px,100% calc(100% - 16px),calc(100% - 16px) 100%,16px 100%,0 calc(100% - 16px),0 16px);
     animation:зʼява .18s ease-out both}
   .аркуш .ручка{display:none}
@@ -1376,7 +1367,7 @@ html.mirror-ready .аркуш .плитка{clip-path:none;overflow:visible;min-
 html.mirror-ready .аркуш .плитка::before{display:none}html.mirror-ready .аркуш .плитка.вибр,html.mirror-ready .аркуш .плитка.обрано{background:transparent;color:var(--ink)}
 html.mirror-ready .аркуш .плитка[data-paint]::after{display:block;background:none;clip-path:none}
 html.mirror-ready .аркуш{z-index:60}
-@media(min-width:1000px){html.mirror-ready .аркуш{bottom:clamp(20px,7vh,65px);max-height:80dvh;padding-inline:24px}}
+@media(min-width:1000px){html.mirror-ready .аркуш{padding-inline:24px}}
 
 html[data-hand=klyny] :is(body,.studio-choices button,.studio-prompt,.studio-thread .репліка,#mirror-input #чат-поле){font-variation-settings:"SHRP" 100}
 .studio .studio-brand .hand-wordmark{color:inherit}
