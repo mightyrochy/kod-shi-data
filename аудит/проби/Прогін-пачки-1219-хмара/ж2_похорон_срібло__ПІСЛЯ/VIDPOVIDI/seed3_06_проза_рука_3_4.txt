@@ -1,0 +1,25 @@
+── ПРОМПТ (2606 симв.) ──
+{"task": {"role": "You are a personal stylist. Put together one outfit for her case.", "rules": ["Items one per line, garments first, then shoes and accessories: what it is, cut, length, color with its hex code, fabric.", "An outer layer only when the weather needs it; in the warm or hot band there is none.", "Last, why this outfit works, in 3–4 sentences."], "limits": ["Do not name lightness numbers, body measurements or height in numbers, or body-type labels, and do not say you had limits.", "The answer is plain text laid out as the rules say, not JSON."], "language": "English", "answer": "OUTFIT_TEXT", "input": ["\"case\" — her case: the occasion, where and when, the weather, the dress code, her wishes and refusals — as codes, her own words as quotes; do not take an item that goes against her refusals or her words", "\"goal_zones\" — the body zones she wants to draw the eye away from, with any goal; keep these zones quiet; the rest of the look follows goal"]}, "case": {"her_day_in_words": "She is dressing for her grandfather's funeral. The funeral is on Thursday. The funeral is in the morning. She wants silver jewellery.", "goal": "not_said", "goal_priorities": "not_said", "goal_zones": "not_said", "intent": [], "wishes": {"value": [{"kind": ["studs", "hoops", "drops", "cuff_earring", "chain", "pendant", "beads", "collar", "bangle", "cord", "ring", "brooch", "hair_clip", "hairband", "hair_tie", "hairpin", "hair_comb"], "metal_tone": ["white"]}], "source": "її_слова"}, "refusals": "not_said", "jewelry": {"value": "silver", "source": "її_слова"}, "makeup": "not_said", "palette_scheme": "not_said", "named_items": [], "day": {"occasion": {"value": "mourning", "source": "її_слова"}, "role": {"value": "close_family", "source": "вивела"}, "month": "unknown", "weekday": {"value": "thursday", "source": "її_слова"}, "weather_band": {"value": "frost", "source": "дата"}, "wind_band": "unknown", "precipitation": "unknown", "movement": "unknown", "walk_min": "unknown", "surface": "unknown", "duration_hours": "unknown", "season": {"value": "winter", "source": "дата"}, "light": {"value": "daylight", "source": "код", "from": ["stages.part_of_day"]}, "salt": "unknown", "dress_code": "unknown", "weather_band_range": "-8 to below 2 C", "stages": [{"place": "funeral", "outdoors": "unknown", "part_of_day": "morning", "source": "її_слова", "occasion": "mourning", "stage": 0, "formality_range": "smart", "formality_branch": "social"}], "place": "funeral", "unknown": ["month", "wind_band", "precipitation", "movement", "walk_min", "surface", "duration_hours", "salt", "dress_code"]}}}
+
+── ВІДПОВІДЬ (1470 симв., 6.4 с, HTTP 200) ──
+Wool crepe tailored trousers, straight leg, full length to the shoe, charcoal black (#25262A), lined wool crepe
+
+Fine merino knit sweater, crew neck, hip length, soft black (#1E1F22), merino wool
+
+Long wool coat, single-breasted, knee to mid-calf length, deep charcoal (#2F3135), wool-cashmere blend
+
+Leather ankle boots, block heel of about 5 cm, almond toe, black (#111112), smooth calf leather with a non-slip sole
+
+Thick opaque tights under the trousers, ankle length, black (#141414), soft stretch knit
+
+Wool scarf, wide, folded loosely at the neck, dark grey (#4A4C50), fine brushed wool
+
+Leather gloves, wrist length, black (#121213), lined in soft cashmere
+
+Silver stud earrings, small polished round studs, silver (#C0C0C0), sterling silver
+
+Silver pendant necklace, fine chain, 45 cm drop with a small plain disc, silver (#C0C0C0), sterling silver
+
+Structured tote bag, medium, black (#151516), matte leather
+
+This outfit suits a morning funeral in freezing winter weather: the layers keep her warm during what may be a long time outdoors, and the muted dark palette is respectful and appropriate for close family. The clean, simple lines and matte fabrics keep the look quiet and dignified, while the polished silver studs and delicate pendant give her the silver jewellery she wanted without drawing attention. The block-heeled boots with a grippy sole are steady on cold, possibly icy ground, and the coat and scarf finish the look in a smart, composed way.
