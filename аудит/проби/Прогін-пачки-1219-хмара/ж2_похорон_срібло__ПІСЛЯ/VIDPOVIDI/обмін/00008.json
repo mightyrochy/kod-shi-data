@@ -1,0 +1,28 @@
+{
+ "версія": 1,
+ "запит": {
+  "model": "claude-sonnet-5-5",
+  "max_tokens": 4000,
+  "messages": [
+   {
+    "role": "user",
+    "content": [
+     {
+      "type": "text",
+      "text": "{\"task\": {\"role\": \"You read the description of an outfit and list its items as data.\", \"rules\": [\"One object per item — garment, shoes, bag, accessory, jewelry — in the order of the description, with its words and hex.\", \"One item carries one thing — of two alternatives list the first; a note in brackets is not an item.\", \"Slot \\\"accessory\\\" is for an item no other slot fits.\", \"\\\"is_outfit\\\" says whether the description is an outfit: no — when in place of items it has a refusal, a question or a note.\"], \"limits\": [\"Rely only on the input: do not invent what it does not contain.\", \"The answer is one JSON object following \\\"answer_schema\\\", without explanations and without ```.\"], \"language\": \"Ukrainian\", \"answer\": \"ITEM_LIST\", \"answer_schema\": {\"is_outfit\": \"yes|no\", \"items\": [{\"name\": \"<what the item is>\", \"details\": \"<its cut, length and fabric>\", \"slot\": \"top|bottom|dress|set|outerwear|shoes|bag|scarf|headwear|belt|tights|socks|jewelry|earrings|collar_necklace|necklace|brooch|bracelet|ring|glasses|gloves|watch|swimwear|underwear|accessory\", \"color_hex\": \"<#rrggbb or null>\", \"worn\": \"<true, or false when the description says the outfit goes without it>\"}]}, \"input\": [\"\\\"description\\\" — the outfit description\"]}, \"description\": \"Tailored black wool-crepe trousers, straight leg, full length to the ankle, color charcoal black #1C1C1E, fabric wool crepe with a soft matte finish\\n\\nFine-knit turtleneck sweater, slim fit, hip length, color deep black #151517, fabric merino wool\\n\\nTailored longline coat, single-breasted, knee length, color black #1A1A1C, fabric heavy wool-cashmere blend\\n\\nClosed-toe ankle boots, block heel of moderate height, color black #111111, fabric smooth leather with a matte finish\\n\\nSheer-free thermal tights are not needed under trousers; wear thin black merino socks, color black #141414, fabric merino wool\\n\\nSilver hoop earrings, small and slim, color silver #C0C0C0, fabric polished sterling silver\\n\\nSilver pendant necklace, fine chain with a small plain pendant, short length resting just above the turtleneck neckline, color silver #C0C0C0, fabric sterling silver\\n\\nBlack leather gloves, lined, wrist length, color black #121212, fabric soft leather with a cashmere lining\\n\\nWhy this outfit works: Head-to-toe black is the traditional, respectful choice for a close family member at a funeral, and the smart tailoring keeps it formal without drawing attention. The wool coat, merino layers and lined gloves keep her warm through a freezing winter morning, which matters if she is standing outdoors. The turtleneck's matte, quiet surface gives the silver jewellery she asked for a calm backdrop, so the hoops and pendant add a gentle shine without feeling showy. The deep black also sits softly against her warm skin and brown hair, keeping the whole look serious and composed.\"}"
+     }
+    ]
+   }
+  ],
+  "temperature": 1
+ },
+ "відповідь": {
+  "status": 200,
+  "contentType": "application/json",
+  "headers": {
+   "x-model": "claude:sonnet"
+  },
+  "body": "{\"content\":[{\"type\":\"text\",\"text\":\"{\\\"is_outfit\\\":\\\"yes\\\",\\\"items\\\":[{\\\"name\\\":\\\"Класичні штани\\\",\\\"details\\\":\\\"прямий крій, повна довжина до щиколотки, вовняний креп з м'яким матовим покриттям\\\",\\\"slot\\\":\\\"bottom\\\",\\\"color_hex\\\":\\\"#1C1C1E\\\",\\\"worn\\\":true},{\\\"name\\\":\\\"Светр з високим коміром (водолазка)\\\",\\\"details\\\":\\\"тонка в'язка, приталений крій, довжина до стегон, мериносова вовна\\\",\\\"slot\\\":\\\"top\\\",\\\"color_hex\\\":\\\"#151517\\\",\\\"worn\\\":true},{\\\"name\\\":\\\"Пальто\\\",\\\"details\\\":\\\"класичний крій, подовжене, однобортне, довжина до коліна, щільна суміш вовни та кашеміру\\\",\\\"slot\\\":\\\"outerwear\\\",\\\"color_hex\\\":\\\"#1A1A1C\\\",\\\"worn\\\":true},{\\\"name\\\":\\\"Черевики\\\",\\\"details\\\":\\\"закритий носок, до щиколотки, блоковий каблук помірної висоти, гладка шкіра з матовим покриттям\\\",\\\"slot\\\":\\\"shoes\\\",\\\"color_hex\\\":\\\"#111111\\\",\\\"worn\\\":true},{\\\"name\\\":\\\"Тонкі шкарпетки\\\",\\\"details\\\":\\\"тонкі, мериносова вовна\\\",\\\"slot\\\":\\\"socks\\\",\\\"color_hex\\\":\\\"#141414\\\",\\\"worn\\\":true},{\\\"name\\\":\\\"Срібні сережки-кільця\\\",\\\"details\\\":\\\"маленькі та тонкі, поліроване стерлінгове срібло\\\",\\\"slot\\\":\\\"earrings\\\",\\\"color_hex\\\":\\\"#C0C0C0\\\",\\\"worn\\\":true},{\\\"name\\\":\\\"Срібне кольє з підвіскою\\\",\\\"details\\\":\\\"тонкий ланцюжок з маленькою гладкою підвіскою, коротка довжина, лежить трохи вище горловини водолазки, стерлінгове срібло\\\",\\\"slot\\\":\\\"necklace\\\",\\\"color_hex\\\":\\\"#C0C0C0\\\",\\\"worn\\\":true},{\\\"name\\\":\\\"Шкіряні рукавички\\\",\\\"details\\\":\\\"на підкладці, довжина до зап'ястя, м'яка шкіра з кашеміровою підкладкою\\\",\\\"slot\\\":\\\"gloves\\\",\\\"color_hex\\\":\\\"#121212\\\",\\\"worn\\\":true}]}\"}],\"usage\":{\"input_tokens\":2306,\"output_tokens\":646},\"stop_reason\":\"end_turn\"}",
+  "секунд": 5.643
+ }
+}
