@@ -25,10 +25,10 @@ def _профіль(**поля):
 
 
 class ПравилаВОдномуМісці(unittest.TestCase):
-    def test_усі_вісім_правил_названі_тут(self):
+    def test_правила_названі_тут(self):
         self.assertEqual(set(її_барви.ПРАВИЛА.values()),
                          {"K-COND-02", "K-TIME-01", "R-CHEV-04", "R-CHEV-12", "R-CHEV-18", "R-MUA-02", "R-MUN-05",
-                          "R-PC-04"})
+                          "R-PC-04", "K-PAL-09"})
 
 
 class ПідтонКлючОчі(unittest.TestCase):
