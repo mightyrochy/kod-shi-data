@@ -1,0 +1,28 @@
+{
+ "версія": 1,
+ "запит": {
+  "model": "claude-sonnet-5-5",
+  "max_tokens": 4000,
+  "messages": [
+   {
+    "role": "user",
+    "content": [
+     {
+      "type": "text",
+      "text": "{\"task\": {\"role\": \"You are a personal stylist. Put together one outfit for her case.\", \"rules\": [\"Items one per line, garments first, then shoes and accessories: what it is, cut, length, color with its hex code, fabric.\", \"An outer layer only when the weather needs it; in the warm or hot band there is none.\", \"Last, why this outfit works, in 3–4 sentences.\"], \"limits\": [\"Do not name lightness numbers, body measurements or height in numbers, or body-type labels, and do not say you had limits.\", \"The answer is plain text laid out as the rules say, not JSON.\"], \"language\": \"English\", \"answer\": \"OUTFIT_TEXT\", \"input\": [\"\\\"case\\\" — her case: the occasion, where and when, the weather, the dress code, her wishes and refusals — as codes, her own words as quotes; do not take an item that goes against her refusals or her words\", \"\\\"goal_zones\\\" — the body zones she wants to draw the eye away from, with any goal; keep these zones quiet; the rest of the look follows goal\"]}, \"case\": {\"her_day_in_words\": \"She is going to work. She is going on foot. It will rain all day. She will wear her suede boots.\", \"goal\": \"not_said\", \"goal_priorities\": \"not_said\", \"goal_zones\": \"not_said\", \"intent\": [], \"wishes\": \"not_said\", \"refusals\": \"not_said\", \"jewelry\": \"not_said\", \"makeup\": \"not_said\", \"palette_scheme\": \"not_said\", \"named_items\": [{\"record\": {\"kind\": [\"boots\"], \"material\": [\"suede\"]}, \"name\": \"замшеві чоботи\", \"shop\": \"unknown\", \"color\": \"unknown\", \"owned\": true, \"source\": \"її_слова\"}], \"day\": {\"occasion\": {\"value\": \"work\", \"source\": \"її_слова\"}, \"role\": \"unknown\", \"month\": \"unknown\", \"weekday\": \"unknown\", \"weather_band\": {\"value\": \"cool\", \"source\": \"форма\"}, \"wind_band\": \"unknown\", \"precipitation\": {\"value\": \"rain\", \"source\": \"її_слова\"}, \"movement\": {\"value\": \"walk\", \"source\": \"вивела\"}, \"walk_min\": \"unknown\", \"surface\": \"unknown\", \"duration_hours\": \"unknown\", \"season\": {\"value\": \"winter\", \"source\": \"дата\"}, \"light\": \"unknown\", \"salt\": \"unknown\", \"dress_code\": \"unknown\", \"weather_band_range\": \"10 to below 18 C\", \"stages\": [{\"place\": \"office\", \"outdoors\": \"unknown\", \"part_of_day\": \"unknown\", \"source\": \"її_слова\", \"occasion\": \"work\", \"stage\": 0, \"formality_range\": \"neat\", \"formality_branch\": \"business\"}], \"place\": \"office\", \"unknown\": [\"role\", \"month\", \"weekday\", \"wind_band\", \"walk_min\", \"surface\", \"duration_hours\", \"light\", \"salt\", \"dress_code\"]}}}"
+     }
+    ]
+   }
+  ],
+  "temperature": 1
+ },
+ "відповідь": {
+  "status": 200,
+  "contentType": "application/json",
+  "headers": {
+   "x-model": "claude:sonnet"
+  },
+  "body": "{\"content\":[{\"type\":\"text\",\"text\":\"Tailored wool-blend trousers, straight leg, full length just grazing the ankle, charcoal gray (#3E4249), water-resistant stretch wool twill\\nFine-knit merino crew-neck sweater, hip length, slim relaxed fit, soft cream (#EDE6D6), merino wool\\nCrisp poplin button-up shirt worn under the sweater, collar showing, classic cut, pale blue (#BFD3E6), cotton poplin\\nSingle-breasted trench coat, knee length, belted, deep navy (#1F2A44), waterproof gabardine with a storm flap\\nSuede ankle boots, low block heel, chestnut brown (#7B5233), suede, treated with a water-repellent spray before leaving\\nCompact umbrella, full-size canopy, black (#111111), windproof nylon\\nStructured tote bag with a zip top, medium size, dark brown (#4A3426), water-resistant coated leather\\nThin scarf, long, loosely wrapped, soft gray (#B8BCC2), lightweight wool\\n\\nThis outfit suits a cool, rainy day at the office and a walk there on foot. The trousers, sweater and shirt form a neat business look in calm, layered neutrals, while the waterproof trench keeps her dry without losing polish. The chestnut suede boots, her own choice, warm up the cool palette, and the full-length trousers sit over the boot tops so splashes stay off the suede. The zip-top bag and windproof umbrella keep everything practical, so she arrives composed and dry.\"}],\"usage\":{\"input_tokens\":2184,\"output_tokens\":509},\"stop_reason\":\"end_turn\"}",
+  "секунд": 6.414
+ }
+}

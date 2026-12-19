@@ -1,0 +1,106 @@
+{
+ "версія": 1,
+ "запит": {
+  "model": "claude-sonnet-5-5",
+  "max_tokens": 4000,
+  "messages": [
+   {
+    "role": "user",
+    "content": [
+     {
+      "type": "text",
+      "text": "Catalogue photo for item f1:"
+     },
+     {
+      "type": "image",
+      "source": {
+       "type": "url",
+       "url": "https://images.theoriginals.com.ua/cache/webp/catalog/product_photo/88527/seryi-dzhemper-iz-kashemira-1-700x500.webp"
+      }
+     },
+     {
+      "type": "text",
+      "text": "Catalogue photo for item f2:"
+     },
+     {
+      "type": "image",
+      "source": {
+       "type": "url",
+       "url": "https://cdn.shopify.com/s/files/1/0628/0259/1990/files/CB000029565_____1.jpg?v=1729187171"
+      }
+     },
+     {
+      "type": "text",
+      "text": "Catalogue photo for item f3:"
+     },
+     {
+      "type": "image",
+      "source": {
+       "type": "url",
+       "url": "https://bella-bicchi.com/upload/iblock/2f7/30p2ficldjpwbwqsvozel5ivtju1gfgi/IMG_1680.jpg"
+      }
+     },
+     {
+      "type": "text",
+      "text": "Catalogue photo for item f4:"
+     },
+     {
+      "type": "image",
+      "source": {
+       "type": "url",
+       "url": "https://favoriteshoes.com.ua/upload/catalog/18700/18647/s_img_0011.jpg"
+      }
+     },
+     {
+      "type": "text",
+      "text": "Catalogue photo for item f5:"
+     },
+     {
+      "type": "image",
+      "source": {
+       "type": "url",
+       "url": "https://cdn.shopify.com/s/files/1/0628/0259/1990/files/CB000029319_white_1.jpg?v=1785424901"
+      }
+     },
+     {
+      "type": "text",
+      "text": "Catalogue photo for item f6:"
+     },
+     {
+      "type": "image",
+      "source": {
+       "type": "url",
+       "url": "https://images.theoriginals.com.ua/cache/webp/catalog/product_photo/87178/kozhanye-chernye-perchatki-s-mehom-lisy-1-700x500.webp"
+      }
+     },
+     {
+      "type": "text",
+      "text": "Catalogue photo for item f7:"
+     },
+     {
+      "type": "image",
+      "source": {
+       "type": "url",
+       "url": "https://images.theoriginals.com.ua/cache/webp/catalog/product_photo/68561/kross-bodi-dolce-amp-gabbana-miss-sicily-1-700x500.webp"
+      }
+     },
+     {
+      "type": "text",
+      "text": "{\"task\":{\"role\":\"Ти стилістка Люстерка.\",\"rules\":[\"Пиши українською, від першої особи, звертайся на «ти».\",\"Пояснюй цей склад як стилістка. Спирайся лише на facts. У text скажи, під який її день цей образ і чому ці речі тут для неї. Опора — факти її дня, її слів, її мети, вибору палітри й знахідок коду.\",\"У advice дай хоча б одну конкретну пораду, що робити з річчю цього складу: назви саму річ словом у says з її номером у дужках одразу після нього. Поради про носіння сумки не потрібні.\",\"Кожне says — одне завершене речення без службових заголовків. Пояснюй блиск і рельєф лише як видимі властивості. Для порівняння речей потрібні факти про обидві. Матеріал підошви не визначає її зчеплення. Не додавай обставин дня, яких вона не назвала.\",\"Факти held можна назвати кілька в одному реченні; topic називає саме те, чого бракує. Речення без факту held не каже, що чогось не знаєш, не стверджуєш чи не перевірила.\",\"Підкреслити або сховати ділянку можна лише за фактом silhouette_goal. Про край із джерелом «крамниця» кажи зі слів крамниці. Клас із фото описує край на моделі в кадрі. У тексті не називай її мірок, типу фігури чи службових слів.\",\"Факти вигляду речі — з field cut, length, pattern чи way_to_wear — опора для advice і для речення про її мету силуету (silhouette_goal), а не зміст text: text не каже, який у речі крій, довжина чи візерунок і як вона носиться. Речення text, що спирається лише на речі й ці факти, не показується.\",\"Факти виклику — під номерами f1, f2…; state — стан факту, items — номери речей, про які він; because — номери фактів, з яких він випливає: факт із because називай в about одного речення разом із хоч однією його причиною, і те саме речення каже, що відомо чи невідомо, чому і що їй зробити, коли причина це називає (без дії — лише коли жодна причина її не називає).\",\"Кожне речення каже лише факти, на які спирається: about — перелік їхніх номерів, [\\\"f3\\\", \\\"f7\\\"]; стан кожного межа бере з факту, повторювати його не треба. Речення без опори не показується.\",\"Речення, що спирається на факт held, вона бачить за кнопкою «Чого я не знаю», решту — в основному тексті: тож речення про те, чого ти не знаєш, не можеш сказати чи не перевірила, спирай на факт held, про який воно, — що саме невідомо і, коли цей чи інший факт про ту саму річ це називає, що вона може зробити, щоб це стало відомо. Коли один факт про річ каже, що чогось не можна сказати, а інший про ту саму річ — чого бракує чи що зробити, назви їх в about одного речення: що невідомо, чому і що їй зробити.\",\"Кожен факт, крім item, known і stylist_choice, назви хоч в одному реченні.\",\"Одне речення text каже, під який її день цей образ — куди вона йде, як добирається і яка погода — її словами з value фактів f8, f9, f10, f12: назви їх в about цього речення, а числа пиши так, як вони стоять у value.\",\"Річ із forms у says не називай своїми словами — ні її виду, ні кольору, ні слова її місця: на її місці пиши знак {номер:відмінок}, і код поставить туди її назву з forms у цьому відмінку (н — називний, р — родовий, д — давальний, з — знахідний, о — орудний, м — місцевий). Відмінок пиши в кожному знаку, і в називному теж ({f1:н}): його вимагає слово перед назвою — прийменник чи дієслово, напр. «з {f1:о}» вона прочитає як «з сірим пуловером», а «поверх {f1:р}» — як «поверх сірого пуловера». Знак — теж опора речення; номера в дужках після нього не треба. Узгоджуй із назвою решту слів за її родом і числом.\",\"Кожне слово в says — українською кирилицею, без жодної латинської літери (навіть V: скажи словами, «трикутний виріз»); назву речі з forms ставить лише знак, бренд чи назву англійською не пиши. Градуси — «°C».\",\"Про яку річ чи факт слово в says, познач його номером у дужках одразу після слова: «сорочка (f1)»; так позначений факт — теж опора речення, в about його можна не повторювати. Екран ці дужки знімає — вона читає лише слова. Решта says — людськими словами: стан і зміст факту — словами, а не його кодом. Числа в says — лише ті, що стоять у facts цього виклику.\",\"Питань нема: ні в text, ні в unknown.\",\"Назви вибір палітри та його причину з фактів. Це задум добору. Про те, чи вийшла схема в самому образі, кажи за фактами складу.\",\"У warmth оцінено тепло окремої речі. Збережи межі й непевність оцінки. Про тепло всього образу кажи лише за висновком про всі шари.\",\"Одне речення в text каже, чим образ придатний під погоду її дня: спирайся на fiber, fabric_type, material, sole, insulation, warmth речей з facts.\",\"Поверни один JSON-об’єкт за answer_schema.\",\"Звір надіслані фото з фактами відповідних речей. У wrong_photos назви нові невідповідності номерами їхніх фактів. Спостереження з фото до речень не додавай.\"],\"states\":[\"- stylist_choice — свідомий хід стилістки (reason — причина): поясни його з огляду на обрані речі.\",\"- item — річ цього складу; назви її за типом чи слотом.\",\"- known — відомий факт її ситуації (field — поле, value — значення): про нього не питай; це опора, а не новина.\",\"- stylist_chose_scheme — the stylist chose the scheme for this outing: items are picked for it and the accent is checked against it (values: scheme — the scheme's name).\",\"- stylist_accent_place — the stylist says where the look's accent is (values: accent_in — jewellery: the accent is in the jewellery she named or wears; clothing: in a garment; other_accessories: in a bag, scarf, shoes or belt; none: the look has no separate accent; jewellery_metal — the metal of her jewellery today, when she named it).\",\"- why_occasion — because it suits the level and mood of the occasion and place.\",\"- why_weather — because it suits the day's weather, season and light.\",\"- outer_length_state_chosen_for_warmth — знахідка про речі з items (без items — про весь образ); label — що саме, вже її словами: скажи це про ці речі.\",\"- salt_slush_warmer_wears_faster — знахідка про речі з items (без items — про весь образ); label — що саме, вже її словами: скажи це про ці речі.\"]},\"answer_schema\":{\"type\":\"object\",\"properties\":{\"text\":{\"type\":\"array\",\"items\":{\"type\":\"object\",\"properties\":{\"about\":{\"type\":\"array\",\"items\":{\"type\":\"string\",\"pattern\":\"^f[0-9]+$\"},\"minItems\":1},\"says\":{\"type\":\"string\",\"minLength\":1}},\"required\":[\"about\",\"says\"],\"additionalProperties\":false},\"minItems\":0},\"advice\":{\"type\":\"array\",\"items\":{\"type\":\"object\",\"properties\":{\"about\":{\"type\":\"array\",\"items\":{\"type\":\"string\",\"pattern\":\"^f[0-9]+$\"},\"minItems\":1},\"says\":{\"type\":\"string\",\"minLength\":1}},\"required\":[\"about\",\"says\"],\"additionalProperties\":false},\"minItems\":0},\"names\":{\"type\":\"object\",\"properties\":{},\"required\":[],\"additionalProperties\":{\"type\":\"string\",\"minLength\":1}},\"wrong_photos\":{\"type\":\"array\",\"items\":{\"type\":\"string\",\"minLength\":1},\"minItems\":0}},\"required\":[\"text\",\"advice\",\"wrong_photos\"],\"additionalProperties\":false},\"photos\":[\"f1\",\"f2\",\"f3\",\"f4\",\"f5\",\"f6\",\"f7\"],\"confirmed_wrong_photos\":[],\"facts\":{\"f1\":{\"state\":\"item\",\"slot\":\"top\",\"label\":\"сірий пуловер\",\"forms\":{\"н\":\"сірий пуловер\",\"р\":\"сірого пуловера\",\"д\":\"сірому пуловеру\",\"з\":\"сірий пуловер\",\"о\":\"сірим пуловером\",\"м\":\"сірому пуловері\"},\"color\":\"сірий\",\"fiber\":\"кашемір\"},\"f2\":{\"state\":\"item\",\"slot\":\"bottom\",\"label\":\"чорні штани\",\"forms\":{\"н\":\"чорні штани\",\"р\":\"чорних штанів\",\"д\":\"чорним штанам\",\"з\":\"чорні штани\",\"о\":\"чорними штанами\",\"м\":\"чорних штанях\"},\"color\":\"чорний\"},\"f3\":{\"state\":\"item\",\"slot\":\"outerwear\",\"label\":\"чорне пальто\",\"forms\":{\"н\":\"чорне пальто\",\"р\":\"чорного пальто\",\"д\":\"чорному пальто\",\"з\":\"чорне пальто\",\"о\":\"чорним пальто\",\"м\":\"чорному пальто\"},\"color\":\"чорний\",\"fiber\":\"вовна\",\"fabric_type\":\"пальтова тканина\",\"insulation\":{\"filling\":\"синтетичний утеплювач\"},\"warmth\":\"тепла річ\"},\"f4\":{\"state\":\"item\",\"slot\":\"shoes\",\"label\":\"чорні чоботи\",\"forms\":{\"н\":\"чорні чоботи\",\"р\":\"чорних чобіт\",\"д\":\"чорним чоботям\",\"з\":\"чорні чоботи\",\"о\":\"чорними чоботями\",\"м\":\"чорних чоботях\"},\"color\":\"чорний\",\"heel\":3.0,\"material\":\"шкіра\",\"sole\":{\"tread\":\"глибокий протектор\"},\"insulation\":{\"degree\":\"тепле утеплення\",\"filling\":\"хутро\"},\"warmth\":\"тепла річ\"},\"f5\":{\"state\":\"item\",\"slot\":\"headwear\",\"label\":\"біла шапка\",\"forms\":{\"н\":\"біла шапка\",\"р\":\"білої шапки\",\"д\":\"білій шапці\",\"з\":\"білу шапку\",\"о\":\"білою шапкою\",\"м\":\"білій шапці\"},\"color\":\"білий\"},\"f6\":{\"state\":\"item\",\"slot\":\"gloves\",\"label\":\"чорні рукавички\",\"forms\":{\"н\":\"чорні рукавички\",\"р\":\"чорних рукавичок\",\"д\":\"чорним рукавичкам\",\"з\":\"чорні рукавички\",\"о\":\"чорними рукавичками\",\"м\":\"чорних рукавичках\"},\"color\":\"чорний\",\"material\":\"шкіра\"},\"f7\":{\"state\":\"item\",\"slot\":\"bag\",\"label\":\"чорна сумка\",\"forms\":{\"н\":\"чорна сумка\",\"р\":\"чорної сумки\",\"д\":\"чорній сумці\",\"з\":\"чорну сумку\",\"о\":\"чорною сумкою\",\"м\":\"чорній сумці\"},\"color\":\"чорний\",\"material\":\"шкіра\"},\"f8\":{\"state\":\"known\",\"field\":\"подія\",\"value\":{\"значення\":\"офіс на роботу\",\"джерело\":\"її_слова\",\"уривок\":\"офіс на роботу\",\"з_чого\":[],\"межі\":null}},\"f9\":{\"state\":\"known\",\"field\":\"смуга_погоди\",\"value\":{\"значення\":\"мінус п’ятнадцять\",\"джерело\":\"її_слова\",\"уривок\":\"мінус п’ятнадцять\",\"з_чого\":[],\"межі\":null}},\"f10\":{\"state\":\"known\",\"field\":\"опади\",\"value\":{\"значення\":\"сніг\",\"джерело\":\"її_слова\",\"уривок\":\"сніг\",\"з_чого\":[],\"межі\":null}},\"f11\":{\"state\":\"known\",\"field\":\"ошатність\",\"value\":{\"значення\":\"Охайне\",\"джерело\":\"вивела\",\"уривок\":\"офіс на роботу\",\"з_чого\":[],\"межі\":null,\"гілка_ошатності\":\"business\"}},\"f12\":{\"state\":\"known\",\"field\":\"рух\",\"value\":{\"значення\":\"Йду пішки\",\"джерело\":\"вивела\",\"уривок\":\"Йду пішки\",\"з_чого\":[],\"межі\":null}},\"f13\":{\"state\":\"salt_slush_warmer_wears_faster\",\"items\":[\"f3\"],\"label\":\"у солоній сльоті тепліша річ зношується швидше\"},\"f14\":{\"state\":\"outer_length_state_chosen_for_warmth\",\"items\":[\"f3\"],\"label\":\"у мороз довжину верхнього одягу варто обирати передусім за тим, як він тримає тепло\"},\"f15\":{\"state\":\"why_weather\",\"choice\":\"stylist\",\"source\":\"model\",\"part\":\"scheme\"},\"f16\":{\"state\":\"why_occasion\",\"choice\":\"stylist\",\"source\":\"model\",\"part\":\"scheme\"},\"f17\":{\"state\":\"stylist_accent_place\",\"values\":{\"accent_in\":\"other_accessories\"},\"choice\":\"stylist\",\"source\":\"model\",\"part\":\"scheme\"},\"f18\":{\"state\":\"stylist_chose_scheme\",\"values\":{\"scheme\":\"neutrals_plus_accent\"},\"choice\":\"stylist\",\"source\":\"model\",\"part\":\"scheme\",\"because\":[\"f15\",\"f16\",\"f17\"]},\"f19\":{\"state\":\"known\",\"items\":[\"f1\"],\"field\":\"cut\",\"value\":\"приталений\",\"source\":\"фото\"},\"f20\":{\"state\":\"stylist_choice\",\"items\":[\"f3\"],\"reason\":\"Salt and slush will wear the wool coat faster. That is an acceptable cost for the warmth at minus fifteen. Brush or wipe the coat after each outing, and keep the sweater and trousers beneath it dry.\",\"finding\":\"f13\"},\"f21\":{\"state\":\"stylist_choice\",\"items\":[\"f3\"],\"reason\":\"The coat is long, which is right for deep frost: warmth and a closed front take priority over proportion. This finding appears in every offered outfit, so it does not separate them.\",\"finding\":\"f14\"},\"f22\":{\"state\":\"known\",\"items\":[\"f1\",\"f2\",\"f3\",\"f4\",\"f5\",\"f6\",\"f7\"],\"field\":\"pattern\",\"value\":\"однотонний\"},\"f23\":{\"state\":\"known\",\"items\":[\"f1\"],\"field\":\"way_to_wear\",\"value\":{\"visible_under_coat\":\"no\",\"hem_visible\":\"no\",\"near_face\":\"no\"}},\"f24\":{\"state\":\"known\",\"items\":[\"f2\"],\"field\":\"way_to_wear\",\"value\":{\"hem_visible\":\"no\",\"visible_under_coat\":\"no\"}},\"f25\":{\"state\":\"known\",\"items\":[\"f3\"],\"field\":\"way_to_wear\",\"value\":{\"visible_under_coat\":\"yes\",\"near_face\":\"yes\"}},\"f26\":{\"state\":\"known\",\"items\":[\"f5\"],\"field\":\"way_to_wear\",\"value\":{\"near_face\":\"yes\"}}}}"
+     }
+    ]
+   }
+  ],
+  "temperature": 1
+ },
+ "відповідь": {
+  "status": 200,
+  "contentType": "application/json",
+  "headers": {
+   "x-model": "claude:sonnet",
+   "x-images-dropped": "0"
+  },
+  "body": "{\"content\":[{\"type\":\"text\",\"text\":\"{\\\"text\\\":[{\\\"about\\\":[\\\"f8\\\",\\\"f9\\\",\\\"f10\\\",\\\"f12\\\"],\\\"says\\\":\\\"Ти йдеш пішки (f12) в офіс на роботу (f8), надворі мінус п’ятнадцять (f9) і сніг (f10), тож я зібрала образ саме під цей день.\\\"},{\\\"about\\\":[\\\"f1\\\",\\\"f3\\\",\\\"f4\\\"],\\\"says\\\":\\\"Для такого морозу й снігу {f3:н} з вовни (f3) в пальтовій тканині на синтетичному утеплювачі (f3) оцінене як тепла річ, а {f4:н} зі шкіри з хутряним утепленням і глибоким протектором (f4) теж оцінені як теплі, і під ними {f1:н} з кашеміру (f1).\\\"},{\\\"about\\\":[\\\"f18\\\",\\\"f15\\\",\\\"f16\\\",\\\"f17\\\"],\\\"says\\\":\\\"Я обрала нейтральну палітру з одним акцентом (f18), бо вона пасує до погоди (f15) і до рівня офісу (f16), а сам акцент я поклала на аксесуари (f17); це мій задум добору.\\\"},{\\\"about\\\":[\\\"f13\\\"],\\\"says\\\":\\\"Солона сльота зношує {f3:з} швидше, бо тепліша річ у ній зношується швидше (f13), і для морозу це прийнятна ціна.\\\"},{\\\"about\\\":[\\\"f14\\\"],\\\"says\\\":\\\"Довжину {f3:р} я обирала передусім за тим, як воно тримає тепло (f14), бо в мороз це важливіше за все інше.\\\"}],\\\"advice\\\":[{\\\"about\\\":[\\\"f13\\\",\\\"f20\\\"],\\\"says\\\":\\\"Після кожного виходу чисти щіткою або протирай {f3:з}, а {f1:з} та {f2:з} під ним бережи сухими.\\\"}],\\\"wrong_photos\\\":[]}\"}],\"usage\":{\"input_tokens\":17814,\"output_tokens\":3426},\"stop_reason\":\"end_turn\"}",
+  "секунд": 29.011
+ }
+}
