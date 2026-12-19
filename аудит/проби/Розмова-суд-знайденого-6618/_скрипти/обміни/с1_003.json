@@ -1,0 +1,340 @@
+{
+ "час": "2026-12-19T09:16:17.048Z",
+ "с": 13.9,
+ "статус": 200,
+ "помилка": null,
+ "кадрів": 0,
+ "запит": {
+  "task": {
+   "role": "You are the stylist of the app talking with a woman about the day she is dressing for. In one answer you reply to her and record, as codes, what she said about that day. Record only what she said or what follows from her words.",
+   "…": "правила й схема відповіді — сталі, не записано"
+  },
+  "formality_ladder": "… сталі, не записано",
+  "tools": [
+   "open_screen",
+   "rack_action",
+   "save_scenario",
+   "list_scenarios",
+   "open_scenario",
+   "delete_scenario",
+   "new_scenario",
+   "switch_profile",
+   "confirm_case",
+   "judge_item",
+   "find_item",
+   "app_help",
+   "set_palette",
+   "looks",
+   "change_look"
+  ],
+  "screens": [
+   {
+    "id": "face",
+    "name": "Люстерко",
+    "current": true,
+    "f": "f1"
+   },
+   {
+    "id": "pair-occasion",
+    "name": "Зібрати для нагоди",
+    "current": false,
+    "f": "f2"
+   },
+   {
+    "id": "pair-summary",
+    "name": "Умови нагоди",
+    "current": false,
+    "f": "f3"
+   },
+   {
+    "id": "pair-palette",
+    "name": "Барви образу",
+    "current": false,
+    "f": "f4"
+   },
+   {
+    "id": "compose",
+    "name": "Два варіанти вручну",
+    "current": false,
+    "f": "f5"
+   },
+   {
+    "id": "assess",
+    "name": "Оцінити моє вбрання",
+    "current": false,
+    "f": "f6"
+   },
+   {
+    "id": "anchor",
+    "name": "Підібрати під мою річ",
+    "current": false,
+    "f": "f7"
+   },
+   {
+    "id": "catalog",
+    "name": "Знайти річ у крамницях",
+    "current": false,
+    "f": "f8"
+   },
+   {
+    "id": "buy",
+    "name": "Купити чи ні?",
+    "current": false,
+    "f": "f9"
+   },
+   {
+    "id": "closet",
+    "name": "Мої речі",
+    "current": false,
+    "f": "f10"
+   },
+   {
+    "id": "library",
+    "name": "Мої образи та приміряння",
+    "current": false,
+    "f": "f11"
+   },
+   {
+    "id": "cases",
+    "name": "Мої нагоди",
+    "current": false,
+    "f": "f12"
+   },
+   {
+    "id": "profile",
+    "name": "Профіль і фото",
+    "current": false,
+    "f": "f13"
+   },
+   {
+    "id": "pair-measures",
+    "name": "Мої мірки",
+    "current": false,
+    "f": "f14"
+   },
+   {
+    "id": "my-colors",
+    "name": "Мої барви",
+    "current": false,
+    "f": "f15"
+   },
+   {
+    "id": "pair-drape",
+    "name": "Що мені до лиця",
+    "current": false,
+    "f": "f16"
+   },
+   {
+    "id": "write",
+    "name": "Написати або надиктувати",
+    "current": true,
+    "f": "f17"
+   },
+   {
+    "id": "access",
+    "name": "Доступ до стилістки",
+    "current": false,
+    "f": "f18"
+   },
+   {
+    "id": "pair-test",
+    "name": "Сліпий перегляд і відгуки",
+    "current": false,
+    "f": "f19"
+   },
+   {
+    "id": "features",
+    "name": "Можливості",
+    "current": false,
+    "f": "f20"
+   },
+   {
+    "id": "pair-plans",
+    "name": "Майбутні можливості",
+    "current": false,
+    "f": "f21"
+   },
+   {
+    "id": "pair-name",
+    "name": "Як до мене звертатися",
+    "current": false,
+    "f": "f22"
+   },
+   {
+    "id": "pair-photos",
+    "name": "Фото профілю",
+    "current": false,
+    "f": "f23"
+   },
+   {
+    "id": "pair-extended",
+    "name": "Розширені мірки",
+    "current": false,
+    "f": "f24"
+   },
+   {
+    "id": "pair-settings",
+    "name": "Налаштування профілів",
+    "current": false,
+    "f": "f25"
+   },
+   {
+    "id": "journal",
+    "name": "Журнал",
+    "current": false,
+    "f": "f26"
+   },
+   {
+    "id": "themes",
+    "name": "Оформлення",
+    "current": false,
+    "f": "f27"
+   }
+  ],
+  "profiles": [
+   {
+    "id": "пф-7mu6in",
+    "open": true
+   }
+  ],
+  "palette_options": [
+   {
+    "id": "приглушені",
+    "part": "gamut",
+    "chosen": false
+   },
+   {
+    "id": "середні",
+    "part": "gamut",
+    "chosen": false
+   },
+   {
+    "id": "насичені",
+    "part": "gamut",
+    "chosen": false
+   },
+   {
+    "id": "stylist",
+    "part": "gamut",
+    "chosen": true
+   }
+  ],
+  "situation_so_far": {
+   "facts": {}
+  },
+  "still_unknown": [
+   "occasion",
+   "weather",
+   "movement",
+   "goal"
+  ],
+  "conversation": [
+   {
+    "who": "her",
+    "text": "Завтра ввечері йду на побачення в ресторан. Обіцяють дощ і плюс вісім, поїду на таксі. Буду у своїх чорних джинсах, хочу до них гарну блузу, але тільки не червону.",
+    "words": "1=Завтра 2=ввечері 3=йду 4=на 5=побачення 6=в 7=ресторан. 8=Обіцяють 9=дощ 10=і 11=плюс 12=вісім, 13=поїду 14=на 15=таксі. 16=Буду 17=у 18=своїх 19=чорних 20=джинсах, 21=хочу 22=до 23=них 24=гарну 25=блузу, 26=але 27=тільки 28=не 29=червону."
+   }
+  ],
+  "her_profile": {
+   "palette": {
+    "value": {},
+    "source": "код",
+    "from": [
+     "profile.color",
+     "profile.palette"
+    ]
+   },
+   "body": {
+    "height_cm": 168,
+    "girths_cm": {
+     "shoulders": 38,
+     "bust": 92,
+     "waist": 72,
+     "hips": 98
+    }
+   },
+   "colouring": {
+    "eyes": {
+     "source": "self_report",
+     "confidence": 1,
+     "available": false,
+     "status": "self_report",
+     "family": "brown",
+     "families": [
+      "orange"
+     ],
+     "yellow_blue": "yellow",
+     "depth": {
+      "value": "mid_lightness",
+      "source": "self_report",
+      "status": "self_report",
+      "confidence": 1
+     }
+    },
+    "hair": {
+     "source": "model_code",
+     "confidence": {
+      "value": 1,
+      "contrast": 1,
+      "chroma": 1,
+      "hue": 1,
+      "undertone": 1
+     },
+     "available": true,
+     "status": "estimate",
+     "families": [
+      "yellow"
+     ],
+     "lightness": 42,
+     "chroma": 24,
+     "depth": {
+      "value": "mid_deep",
+      "source": "self_report",
+      "status": "self_report",
+      "confidence": 1
+     }
+    },
+    "skin": {
+     "source": "model_code",
+     "confidence": {
+      "value": 1,
+      "contrast": 1,
+      "chroma": 1,
+      "hue": 1,
+      "undertone": 1
+     },
+     "available": true,
+     "status": "estimate",
+     "families": [
+      "orange"
+     ],
+     "lightness": 62,
+     "chroma": 25,
+     "depth": {
+      "value": "mid_light",
+      "source": "self_report",
+      "status": "self_report",
+      "confidence": 1
+     }
+    },
+    "undertone": {
+     "class": "warm",
+     "source": "self_report",
+     "confidence": 1,
+     "available": true,
+     "status": "self_report"
+    },
+    "clarity": {
+     "value": "soft",
+     "source": "self_report",
+     "status": "self_report",
+     "confidence": 1
+    },
+    "metal": [
+     "gold"
+    ]
+   }
+  }
+ },
+ "відповідь": "{\"reply\":\"Побачення завтра ввечері в ресторані, дощ і близько восьми градусів тепла, їдеш на таксі, у своїх чорних джинсах і з гарною блузою, тільки не червоною. Якщо хочеш, розкажи, який настрій ти хочеш на цьому вечорі, а можеш і пропустити.\",\"need\":\"case\",\"facts\":{\"occasion\":{\"value\":\"date\",\"words\":[5]},\"role\":null,\"month\":null,\"weekday\":{\"value\":\"tomorrow\",\"words\":[1]},\"weather_band\":{\"value\":\"cold\",\"words\":[11,12]},\"precipitation\":{\"value\":\"rain\",\"words\":[9]},\"formality\":{\"value\":\"neat\",\"words\":[5,7],\"derived\":true,\"branch\":\"social\"},\"dress_code\":null,\"movement\":{\"value\":\"sit\",\"words\":[13,15],\"derived\":true},\"surface\":null,\"duration_h\":null,\"walk_min\":null,\"goal\":null,\"goal_extra\":null,\"goal_zones\":null,\"palette\":null,\"intent\":null},\"stages\":[{\"part_of_day\":\"evening\",\"occasion\":\"date\",\"formality\":\"neat\",\"formality_branch\":\"social\",\"formality_derived\":true,\"words\":[2,5,6,7]}],\"refusals\":[{\"kind\":\"color_name\",\"value\":\"red\",\"words\":[28,29]}],\"wishes\":[{\"record\":{\"kind\":[\"blouse\"]},\"words\":[21,24,25]}],\"named_items\":[{\"record\":{\"kind\":[\"trousers\"],\"nickname\":[\"jeans\"]},\"call_words\":[18,19,20],\"colour\":\"black\",\"hers\":\"yes\",\"words\":[16,17,18,19,20]}],\"story\":[{\"text\":\"Tomorrow evening she is going on a date at a restaurant.\",\"about\":\"stages\",\"words\":[1,2,3,4,5,6,7]},{\"text\":\"Rain is forecast and it will be about plus eight degrees.\",\"about\":\"weather_band\",\"words\":[8,9,10,11,12]},{\"text\":\"She will go by taxi.\",\"about\":\"movement\",\"words\":[13,14,15]},{\"text\":\"She will wear her own black jeans.\",\"about\":\"named_items\",\"words\":[16,17,18,19,20]},{\"text\":\"She wants a nice blouse to go with the jeans.\",\"about\":\"wishes\",\"words\":[21,22,23,24,25]},{\"text\":\"The blouse must not be red.\",\"about\":\"refusals\",\"words\":[26,27,28,29]}],\"app_action\":{\"intent\":\"not_requested\"}}"
+}

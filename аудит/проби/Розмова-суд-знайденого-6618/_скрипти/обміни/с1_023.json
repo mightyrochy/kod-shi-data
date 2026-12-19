@@ -1,0 +1,789 @@
+{
+ "час": "2026-12-19T09:21:09.941Z",
+ "с": 4.6,
+ "статус": 200,
+ "помилка": null,
+ "кадрів": 0,
+ "запит": {
+  "task": {
+   "role": "You are the stylist of the app talking with a woman about the day she is dressing for. In one answer you reply to her and record, as codes, what she said about that day. Record only what she said or what follows from her words.",
+   "…": "правила й схема відповіді — сталі, не записано"
+  },
+  "formality_ladder": "… сталі, не записано",
+  "tools": [
+   "open_screen",
+   "rack_action",
+   "save_scenario",
+   "list_scenarios",
+   "open_scenario",
+   "delete_scenario",
+   "new_scenario",
+   "switch_profile",
+   "confirm_case",
+   "judge_item",
+   "find_item",
+   "app_help",
+   "set_palette",
+   "looks",
+   "change_look"
+  ],
+  "screens": [
+   {
+    "id": "face",
+    "name": "Люстерко",
+    "current": false,
+    "f": "f1"
+   },
+   {
+    "id": "pair-occasion",
+    "name": "Зібрати для нагоди",
+    "current": false,
+    "f": "f2"
+   },
+   {
+    "id": "pair-summary",
+    "name": "Умови нагоди",
+    "current": false,
+    "f": "f3"
+   },
+   {
+    "id": "pair-palette",
+    "name": "Барви образу",
+    "current": false,
+    "f": "f4"
+   },
+   {
+    "id": "compose",
+    "name": "Два варіанти вручну",
+    "current": false,
+    "f": "f5"
+   },
+   {
+    "id": "assess",
+    "name": "Оцінити моє вбрання",
+    "current": false,
+    "f": "f6"
+   },
+   {
+    "id": "anchor",
+    "name": "Підібрати під мою річ",
+    "current": false,
+    "f": "f7"
+   },
+   {
+    "id": "catalog",
+    "name": "Знайти річ у крамницях",
+    "current": false,
+    "f": "f8"
+   },
+   {
+    "id": "buy",
+    "name": "Купити чи ні?",
+    "current": false,
+    "f": "f9"
+   },
+   {
+    "id": "closet",
+    "name": "Мої речі",
+    "current": false,
+    "f": "f10"
+   },
+   {
+    "id": "library",
+    "name": "Мої образи та приміряння",
+    "current": false,
+    "f": "f11"
+   },
+   {
+    "id": "cases",
+    "name": "Мої нагоди",
+    "current": false,
+    "f": "f12"
+   },
+   {
+    "id": "profile",
+    "name": "Профіль і фото",
+    "current": false,
+    "f": "f13"
+   },
+   {
+    "id": "pair-measures",
+    "name": "Мої мірки",
+    "current": false,
+    "f": "f14"
+   },
+   {
+    "id": "my-colors",
+    "name": "Мої барви",
+    "current": false,
+    "f": "f15"
+   },
+   {
+    "id": "pair-drape",
+    "name": "Що мені до лиця",
+    "current": false,
+    "f": "f16"
+   },
+   {
+    "id": "write",
+    "name": "Написати або надиктувати",
+    "current": true,
+    "f": "f17"
+   },
+   {
+    "id": "access",
+    "name": "Доступ до стилістки",
+    "current": false,
+    "f": "f18"
+   },
+   {
+    "id": "pair-test",
+    "name": "Сліпий перегляд і відгуки",
+    "current": false,
+    "f": "f19"
+   },
+   {
+    "id": "features",
+    "name": "Можливості",
+    "current": false,
+    "f": "f20"
+   },
+   {
+    "id": "pair-plans",
+    "name": "Майбутні можливості",
+    "current": false,
+    "f": "f21"
+   },
+   {
+    "id": "pair-name",
+    "name": "Як до мене звертатися",
+    "current": false,
+    "f": "f22"
+   },
+   {
+    "id": "pair-photos",
+    "name": "Фото профілю",
+    "current": false,
+    "f": "f23"
+   },
+   {
+    "id": "pair-extended",
+    "name": "Розширені мірки",
+    "current": false,
+    "f": "f24"
+   },
+   {
+    "id": "pair-settings",
+    "name": "Налаштування профілів",
+    "current": false,
+    "f": "f25"
+   },
+   {
+    "id": "journal",
+    "name": "Журнал",
+    "current": false,
+    "f": "f26"
+   },
+   {
+    "id": "themes",
+    "name": "Оформлення",
+    "current": false,
+    "f": "f27"
+   }
+  ],
+  "rack_actions": [
+   {
+    "id": "4-1",
+    "name": "Переглянути речі",
+    "f": "f28"
+   },
+   {
+    "id": "4-2",
+    "name": "Додати фото",
+    "f": "f29"
+   },
+   {
+    "id": "4-3",
+    "name": "Наступний образ",
+    "f": "f30"
+   },
+   {
+    "id": "4-4",
+    "name": "Залишити коментар про образ",
+    "f": "f31"
+   },
+   {
+    "id": "4-5",
+    "name": "Додати зображення з файла чи за посиланням",
+    "f": "f32"
+   },
+   {
+    "id": "4-6",
+    "name": "Вдягнеш? · вдягну як є",
+    "f": "f33"
+   },
+   {
+    "id": "4-7",
+    "name": "Вдягнеш? · змінила б одну річ",
+    "f": "f34"
+   },
+   {
+    "id": "4-8",
+    "name": "Вдягнеш? · не вдягну",
+    "f": "f35"
+   },
+   {
+    "id": "4-9",
+    "name": "Для мене · саме моє",
+    "f": "f36"
+   },
+   {
+    "id": "4-10",
+    "name": "Для мене · просто гарний",
+    "f": "f37"
+   },
+   {
+    "id": "4-11",
+    "name": "Для мене · не моє",
+    "f": "f38"
+   },
+   {
+    "id": "4-12",
+    "name": "Зворот",
+    "f": "f39"
+   },
+   {
+    "id": "4-13",
+    "name": "Переглянути · штани",
+    "f": "f40"
+   },
+   {
+    "id": "4-14",
+    "name": "Маю свою замість · штани",
+    "f": "f41"
+   },
+   {
+    "id": "4-15",
+    "name": "Переглянути · блуза з абстрактним візерунком та з геометричним візерунком",
+    "f": "f42"
+   },
+   {
+    "id": "4-16",
+    "name": "Маю свою замість · блуза з абстрактним візерунком та з геометричним візерунком",
+    "f": "f43"
+   },
+   {
+    "id": "4-17",
+    "name": "Переглянути · коричневе пальто",
+    "f": "f44"
+   },
+   {
+    "id": "4-18",
+    "name": "Маю свою замість · коричневе пальто",
+    "f": "f45"
+   },
+   {
+    "id": "4-19",
+    "name": "Переглянути · чорні чоботи",
+    "f": "f46"
+   },
+   {
+    "id": "4-20",
+    "name": "Маю свою замість · чорні чоботи",
+    "f": "f47"
+   }
+  ],
+  "profiles": [
+   {
+    "id": "пф-7mu6in",
+    "open": true
+   }
+  ],
+  "saved_looks": [
+   {
+    "id": "пр-mxu7j74rw04d#0",
+    "look": 1,
+    "case": "Побачення · вечір · холодно · дощ",
+    "date": "2026-12-19",
+    "open": true
+   },
+   {
+    "id": "пр-mxu7j74rw04d#1",
+    "look": 2,
+    "case": "Побачення · вечір · холодно · дощ",
+    "date": "2026-12-19",
+    "open": true
+   },
+   {
+    "id": "пр-mxu7j74rw04d#2",
+    "look": 3,
+    "case": "Побачення · вечір · холодно · дощ",
+    "date": "2026-12-19",
+    "open": true
+   },
+   {
+    "id": "пр-mxu7j74rw04d#3",
+    "look": 4,
+    "case": "Побачення · вечір · холодно · дощ",
+    "date": "2026-12-19",
+    "open": true
+   }
+  ],
+  "looks_on_screen": [
+   {
+    "id": "0·ж-16064@wearme.ua",
+    "look": 1,
+    "kind": "top",
+    "name": "блуза з абстрактним візерунком та з геометричним візерунком",
+    "front": true,
+    "f": "f48"
+   },
+   {
+    "id": "0·ж-14725@wearme.ua",
+    "look": 1,
+    "kind": "outerwear",
+    "name": "коричневе пальто",
+    "front": true,
+    "f": "f49"
+   },
+   {
+    "id": "0·ж53-2a98969ad274bbb329e6@vittorossi.ua",
+    "look": 1,
+    "kind": "shoes",
+    "name": "чорні чоботи",
+    "front": true,
+    "f": "f50"
+   },
+   {
+    "id": "1·о1",
+    "look": 2,
+    "kind": "top",
+    "name": "Шовкова блуза з вирізом",
+    "front": false,
+    "f": "f51"
+   },
+   {
+    "id": "1·о2",
+    "look": 2,
+    "kind": "bottom",
+    "name": "Прямі джинси",
+    "front": false,
+    "f": "f52"
+   },
+   {
+    "id": "1·о3",
+    "look": 2,
+    "kind": "shoes",
+    "name": "Черевики на блоковому підборі",
+    "front": false,
+    "f": "f53"
+   },
+   {
+    "id": "1·о4",
+    "look": 2,
+    "kind": "outerwear",
+    "name": "Довге вовняне пальто",
+    "front": false,
+    "f": "f54"
+   },
+   {
+    "id": "1·о5",
+    "look": 2,
+    "kind": "scarf",
+    "name": "Шарф із мерино",
+    "front": false,
+    "f": "f55"
+   },
+   {
+    "id": "1·о6",
+    "look": 2,
+    "kind": "bag",
+    "name": "Структурована сумка",
+    "front": false,
+    "f": "f56"
+   },
+   {
+    "id": "1·о7",
+    "look": 2,
+    "kind": "earrings",
+    "name": "Золоті кільця",
+    "front": false,
+    "f": "f57"
+   },
+   {
+    "id": "2·ж-02332@stolyarchuk.com.ua",
+    "look": 3,
+    "kind": "top",
+    "name": "коричнева блуза",
+    "front": false,
+    "f": "f58"
+   },
+   {
+    "id": "2·ж-11127@theoriginals.com.ua",
+    "look": 3,
+    "kind": "outerwear",
+    "name": "сіро-синє пальто",
+    "front": false,
+    "f": "f59"
+   },
+   {
+    "id": "2·ж53-91c87153dd5c467d2f67@welfare.ua",
+    "look": 3,
+    "kind": "shoes",
+    "name": "чорні чоботи",
+    "front": false,
+    "f": "f50"
+   },
+   {
+    "id": "2·ж53-6b81ddfcbb861b618fab@theoriginals.com.ua",
+    "look": 3,
+    "kind": "bag",
+    "name": "коричнева сумка",
+    "front": false,
+    "f": "f60"
+   },
+   {
+    "id": "2·ж-11750@theoriginals.com.ua",
+    "look": 3,
+    "kind": "earrings",
+    "name": "сережки-гвоздики",
+    "front": false,
+    "f": "f61"
+   },
+   {
+    "id": "3·о1",
+    "look": 4,
+    "kind": "top",
+    "name": "Атласна блуза з вирізом",
+    "front": false,
+    "f": "f62"
+   },
+   {
+    "id": "3·о2",
+    "look": 4,
+    "kind": "bottom",
+    "name": "Прямі джинси",
+    "front": false,
+    "f": "f52"
+   },
+   {
+    "id": "3·о3",
+    "look": 4,
+    "kind": "outerwear",
+    "name": "Приталене пальто",
+    "front": false,
+    "f": "f63"
+   },
+   {
+    "id": "3·о4",
+    "look": 4,
+    "kind": "shoes",
+    "name": "Шкіряні черевики",
+    "front": false,
+    "f": "f64"
+   },
+   {
+    "id": "3·о5",
+    "look": 4,
+    "kind": "bag",
+    "name": "Структурована сумка",
+    "front": false,
+    "f": "f56"
+   },
+   {
+    "id": "3·о6",
+    "look": 4,
+    "kind": "earrings",
+    "name": "Тонкі сережки-підвіски",
+    "front": false,
+    "f": "f65"
+   },
+   {
+    "id": "3·о7",
+    "look": 4,
+    "kind": "accessory",
+    "name": "Компактна парасолька",
+    "front": false,
+    "f": "f66"
+   }
+  ],
+  "palette_options": [
+   {
+    "id": "приглушені",
+    "part": "gamut",
+    "chosen": false
+   },
+   {
+    "id": "середні",
+    "part": "gamut",
+    "chosen": false
+   },
+   {
+    "id": "насичені",
+    "part": "gamut",
+    "chosen": false
+   },
+   {
+    "id": "stylist",
+    "part": "gamut",
+    "chosen": true
+   }
+  ],
+  "situation_so_far": {
+   "facts": {
+    "occasion": {
+     "value": "date",
+     "source": "her_words",
+     "quote": "побачення"
+    },
+    "weather_band": {
+     "value": "cold",
+     "source": "her_words",
+     "quote": "плюс вісім"
+    },
+    "precipitation": {
+     "value": "rain",
+     "source": "her_words",
+     "quote": "дощ"
+    },
+    "formality": {
+     "value": "neat",
+     "source": "derived",
+     "quote": "побачення в ресторан",
+     "branch": "social"
+    },
+    "movement": {
+     "value": "sit",
+     "source": "derived",
+     "quote": "поїду на таксі"
+    }
+   },
+   "stages": [
+    {
+     "place": "unknown",
+     "outdoors": "unknown",
+     "part_of_day": "evening",
+     "occasion": "date",
+     "formality": "neat",
+     "formality_branch": "social",
+     "formality_derived": true,
+     "source": "her_words",
+     "quote": "ввечері йду на побачення в ресторан"
+    }
+   ],
+   "refusals": [
+    {
+     "kind": "color_name",
+     "value": "red",
+     "source": "her_words",
+     "quote": "не червону"
+    }
+   ],
+   "wishes": {
+    "value": [
+     {
+      "kind": [
+       "blouse"
+      ]
+     }
+    ],
+    "source": "her_words",
+    "quote": [
+     "хочу до них гарну блузу"
+    ]
+   },
+   "named_items": [
+    {
+     "record": {
+      "kind": [
+       "trousers"
+      ],
+      "nickname": [
+       "jeans"
+      ]
+     },
+     "name": "своїх чорних джинсах",
+     "colour": "black",
+     "hers": true,
+     "quote": "Буду у своїх чорних джинсах"
+    }
+   ],
+   "story": [
+    {
+     "text": "Tomorrow evening she is going on a date at a restaurant.",
+     "about": "stages",
+     "quote": "Завтра ввечері йду на побачення в ресторан"
+    },
+    {
+     "text": "Rain is forecast and it will be about plus eight degrees.",
+     "about": "weather_band",
+     "quote": "Обіцяють дощ і плюс вісім"
+    },
+    {
+     "text": "She will go by taxi.",
+     "about": "movement",
+     "quote": "поїду на таксі"
+    },
+    {
+     "text": "She will wear her own black jeans.",
+     "about": "named_items",
+     "quote": "Буду у своїх чорних джинсах"
+    },
+    {
+     "text": "She wants a nice blouse to go with the jeans.",
+     "about": "wishes",
+     "quote": "хочу до них гарну блузу"
+    },
+    {
+     "text": "The blouse must not be red.",
+     "about": "refusals",
+     "quote": "але тільки не червону"
+    },
+    {
+     "text": "The restaurant is Georgian, in the city centre, and it is her first time there.",
+     "about": "other",
+     "quote": "Ресторан грузинський, у центрі. Я там уперше"
+    }
+   ]
+  },
+  "still_unknown": [],
+  "conversation": [
+   {
+    "who": "her",
+    "text": "Завтра ввечері йду на побачення в ресторан. Обіцяють дощ і плюс вісім, поїду на таксі. Буду у своїх чорних джинсах, хочу до них гарну блузу, але тільки не червону.",
+    "words": "1=Завтра 2=ввечері 3=йду 4=на 5=побачення 6=в 7=ресторан. 8=Обіцяють 9=дощ 10=і 11=плюс 12=вісім, 13=поїду 14=на 15=таксі. 16=Буду 17=у 18=своїх 19=чорних 20=джинсах, 21=хочу 22=до 23=них 24=гарну 25=блузу, 26=але 27=тільки 28=не 29=червону."
+   },
+   {
+    "who": "stylist",
+    "text": "Побачення завтра ввечері в ресторані, дощ і близько восьми градусів тепла, їдеш на таксі, у своїх чорних джинсах і з гарною блузою, тільки не червоною. Якщо хочеш, розкажи, який настрій ти хочеш на цьому вечорі, а можеш і пропустити."
+   },
+   {
+    "who": "her",
+    "text": "Ресторан грузинський, у центрі. Я там уперше.",
+    "words": "30=Ресторан 31=грузинський, 32=у 33=центрі. 34=Я 35=там 36=уперше."
+   },
+   {
+    "who": "stylist",
+    "text": "Грузинський ресторан у центрі, і ти там уперше — гарний вибір для побачення. Дякую, що розповіла."
+   },
+   {
+    "who": "her",
+    "text": "Добре, збери мені образи.",
+    "words": "37=Добре, 38=збери 39=мені 40=образи."
+   },
+   {
+    "who": "stylist",
+    "text": "Добре, беру до уваги побачення в грузинському ресторані, дощ і твої чорні джинси."
+   },
+   {
+    "who": "her",
+    "text": "У цьому образі заміни взуття на щось без підбора.",
+    "words": "41=У 42=цьому 43=образі 44=заміни 45=взуття 46=на 47=щось 48=без 49=підбора."
+   }
+  ],
+  "removed_by_hand": [
+   "день_тижня"
+  ],
+  "her_profile": {
+   "palette": {
+    "value": {},
+    "source": "код",
+    "from": [
+     "profile.color",
+     "profile.palette"
+    ]
+   },
+   "body": {
+    "height_cm": 168,
+    "girths_cm": {
+     "shoulders": 38,
+     "bust": 92,
+     "waist": 72,
+     "hips": 98
+    }
+   },
+   "colouring": {
+    "eyes": {
+     "source": "self_report",
+     "confidence": 1,
+     "available": false,
+     "status": "self_report",
+     "family": "brown",
+     "families": [
+      "orange"
+     ],
+     "yellow_blue": "yellow",
+     "depth": {
+      "value": "mid_lightness",
+      "source": "self_report",
+      "status": "self_report",
+      "confidence": 1
+     }
+    },
+    "hair": {
+     "source": "model_code",
+     "confidence": {
+      "value": 1,
+      "contrast": 1,
+      "chroma": 1,
+      "hue": 1,
+      "undertone": 1
+     },
+     "available": true,
+     "status": "estimate",
+     "families": [
+      "yellow"
+     ],
+     "lightness": 42,
+     "chroma": 24,
+     "depth": {
+      "value": "mid_deep",
+      "source": "self_report",
+      "status": "self_report",
+      "confidence": 1
+     }
+    },
+    "skin": {
+     "source": "model_code",
+     "confidence": {
+      "value": 1,
+      "contrast": 1,
+      "chroma": 1,
+      "hue": 1,
+      "undertone": 1
+     },
+     "available": true,
+     "status": "estimate",
+     "families": [
+      "orange"
+     ],
+     "lightness": 62,
+     "chroma": 25,
+     "depth": {
+      "value": "mid_light",
+      "source": "self_report",
+      "status": "self_report",
+      "confidence": 1
+     }
+    },
+    "undertone": {
+     "class": "warm",
+     "source": "self_report",
+     "confidence": 1,
+     "available": true,
+     "status": "self_report"
+    },
+    "clarity": {
+     "value": "soft",
+     "source": "self_report",
+     "status": "self_report",
+     "confidence": 1
+    },
+    "metal": [
+     "gold"
+    ]
+   }
+  }
+ },
+ "відповідь": "{\"reply\":\"Замінюю взуття в цьому образі на пару без підбора.\",\"need\":\"none\",\"facts\":{\"occasion\":null,\"role\":null,\"month\":null,\"weekday\":null,\"weather_band\":null,\"precipitation\":null,\"formality\":null,\"dress_code\":null,\"movement\":null,\"surface\":null,\"duration_h\":null,\"walk_min\":null,\"goal\":null,\"goal_extra\":null,\"goal_zones\":null,\"palette\":null,\"intent\":null},\"app_action\":{\"intent\":\"requested\",\"words\":[41,42,43,44,45,46,47,48,49],\"tool\":{\"name\":\"change_look\",\"args\":{\"item\":\"0·ж53-2a98969ad274bbb329e6@vittorossi.ua\",\"wish\":\"У цьому образі заміни взуття на щось без підбора.\",\"action\":\"replace\",\"slot\":\"shoes\"}}}}"
+}
