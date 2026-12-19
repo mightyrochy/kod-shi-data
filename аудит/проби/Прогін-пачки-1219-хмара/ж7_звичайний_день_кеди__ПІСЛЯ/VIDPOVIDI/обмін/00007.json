@@ -1,0 +1,28 @@
+{
+ "версія": 1,
+ "запит": {
+  "model": "claude-sonnet-5-5",
+  "max_tokens": 4000,
+  "messages": [
+   {
+    "role": "user",
+    "content": [
+     {
+      "type": "text",
+      "text": "{\"task\": {\"role\": \"You are a personal stylist. Put together one outfit for her case.\", \"rules\": [\"Items one per line, garments first, then shoes and accessories: what it is, cut, length, color with its hex code, fabric.\", \"An outer layer only when the weather needs it; in the warm or hot band there is none.\", \"Last, why this outfit works, in 3–4 sentences.\"], \"limits\": [\"Do not name lightness numbers, body measurements or height in numbers, or body-type labels, and do not say you had limits.\", \"The answer is plain text laid out as the rules say, not JSON.\"], \"language\": \"English\", \"answer\": \"OUTFIT_TEXT\", \"input\": [\"\\\"case\\\" — her case: the occasion, where and when, the weather, the dress code, her wishes and refusals — as codes, her own words as quotes; do not take an item that goes against her refusals or her words\", \"\\\"goal_zones\\\" — the body zones she wants to draw the eye away from, with any goal; keep these zones quiet; the rest of the look follows goal\"]}, \"case\": {\"her_day_in_words\": \"She is going for a walk with her children. The walk is in a park, with a quick stop at a supermarket. It is a simple everyday outing among strangers. She will be walking around. She has white sneakers and wants to wear them.\", \"goal\": \"not_said\", \"goal_priorities\": \"not_said\", \"goal_zones\": \"not_said\", \"intent\": [], \"wishes\": \"not_said\", \"refusals\": \"not_said\", \"jewelry\": \"not_said\", \"makeup\": \"not_said\", \"palette_scheme\": \"not_said\", \"named_items\": [{\"record\": {\"kind\": [\"sneakers\"]}, \"name\": \"білі кеди\", \"shop\": \"unknown\", \"color\": \"white\", \"owned\": true, \"source\": \"її_слова\"}], \"day\": {\"occasion\": {\"value\": \"walk\", \"source\": \"її_слова\"}, \"role\": \"unknown\", \"month\": \"unknown\", \"weekday\": \"unknown\", \"weather_band\": {\"value\": \"frost\", \"source\": \"дата\"}, \"wind_band\": \"unknown\", \"precipitation\": \"unknown\", \"movement\": {\"value\": \"walk\", \"source\": \"вивела\"}, \"walk_min\": \"unknown\", \"surface\": \"unknown\", \"duration_hours\": \"unknown\", \"season\": {\"value\": \"winter\", \"source\": \"дата\"}, \"light\": \"unknown\", \"salt\": \"unknown\", \"dress_code\": \"unknown\", \"weather_band_range\": \"-8 to below 2 C\", \"stages\": [{\"place\": \"park\", \"outdoors\": true, \"part_of_day\": \"unknown\", \"source\": \"її_слова\", \"occasion\": \"walk\", \"stage\": 0, \"formality_range\": \"everyday\"}], \"place\": \"park\", \"unknown\": [\"role\", \"month\", \"weekday\", \"wind_band\", \"precipitation\", \"walk_min\", \"surface\", \"duration_hours\", \"light\", \"salt\", \"dress_code\"]}}}"
+     }
+    ]
+   }
+  ],
+  "temperature": 1
+ },
+ "відповідь": {
+  "status": 200,
+  "contentType": "application/json",
+  "headers": {
+   "x-model": "claude:sonnet"
+  },
+  "body": "{\"content\":[{\"type\":\"text\",\"text\":\"Straight-leg jeans, full length to the ankle, dark indigo (#2F3B52), heavyweight stretch denim lined with brushed fleece\\n\\nThermal base-layer top, fitted crew neck, hip length, heather gray (#B8BCC4), merino wool blend\\n\\nChunky crewneck sweater, relaxed fit, hip length, oatmeal cream (#E3D8C6), soft wool-blend knit\\n\\nLong puffer coat, straight cut, mid-thigh to knee length, deep forest green (#2E4A3A), water-resistant quilted nylon with warm synthetic fill\\n\\nWhite sneakers, low-top, her own pair (#FFFFFF), leather, worn with thick wool-blend socks in charcoal (#4A4D55)\\n\\nKnit beanie, snug fit, camel (#B88A5A), soft wool\\n\\nLong scarf, wide, wrapped loosely, oatmeal and camel check (#D9C7A8), brushed wool\\n\\nLined gloves, touchscreen-friendly fingertips, charcoal (#3C3F46), knit wool with fleece lining\\n\\nRoomy crossbody bag, medium size, dark brown (#4A3426), smooth faux leather\\n\\nThis outfit works because it keeps her warm in frosty park weather through layers she can adjust, with a thermal base, a cozy sweater and a long puffer coat. Her white sneakers stay the star at the hem, and the thick socks and fleece-lined jeans keep her feet and legs comfortable on a long walk. The soft neutral and forest green palette is calm and easy, and it looks good against winter scenery. The crossbody bag keeps her hands free for the children and the quick supermarket stop, so the whole look stays simple, practical, and easy to move in.\"}],\"usage\":{\"input_tokens\":2195,\"output_tokens\":582},\"stop_reason\":\"end_turn\"}",
+  "секунд": 6.77
+ }
+}
