@@ -309,7 +309,12 @@ class ВхідСуду(unittest.TestCase):
         self.assertIsNone(збій)
         р = модель.результат
         self.assertIs(р.get("done"), True, р)
-        self.assertEqual([і["name"] for і in р["items"]], [запис["назва"]])
+        # назва речі каталогу в факті для моделі — з її запису, а не рядок крамниці (#6620)
+        from ядро import назва_з_запису, річ
+
+        форми = назва_з_запису.назва(річ.читати(запис))
+        self.assertEqual([і["name"] for і in р["items"]], [форми["н"]])
+        self.assertNotEqual(форми["н"], запис["назва"])
         self.assertEqual(с.сказала["названі_речі"], "невідомо")
 
     def test_описана_річ_образу_без_крамниці_судиться_за_карткою(self):
