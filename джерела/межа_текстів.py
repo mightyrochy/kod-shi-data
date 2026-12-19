@@ -110,10 +110,11 @@ _НОМЕР_ВАРІАНТА = re.compile(r"\bваріант\s*\d", re.I)
 # ставить форму назви з її запису (`ядро/назва_з_запису.py`) у цьому відмінку. Договір просить відмінок у кожному знаку
 # (`Межа._правило_знаку`); знак без нього межа читає називним.
 ЗНАК_НАЗВИ = re.compile(r"\{\s*(f\d+)\s*(?::\s*([нрдзом]))?\s*\}")
-# Знак тексту жінці в розмові (наряд #6568; картка на цю межу — наступним кроком): «{f3:з}» — назва факту у відмінку (н р д з о м), «{f3:к}» —
-# його рядок як є (назва в крамниці, бренд), «{w7}» — її слово номер 7 в її написанні (`ядро/договір_розмови.уривок`).
+# Знак тексту жінці в розмові (наряд #6568, #6606; картка на цю межу — наступним кроком): «{f3:біла блуза}» — слово, яке
+# модель ставить, і воно мусить бути однією з шести форм факту (`forms`; код перевіряє точний збіг, а не відмінок);
+# «{f3:к}» — його рядок як є (назва в крамниці, бренд), «{w7}» — її слово номер 7 в її написанні (`ядро/договір_розмови.уривок`).
 # Усе, що модель каже про річ, бренд, крамницю чи її слова, — лише знаком; решта тексту — українською, без латинки.
-ЗНАК_ТЕКСТУ = re.compile(r"\{\s*([fw]\d+)\s*(?::\s*([нрдзомк]))?\s*\}")
+ЗНАК_ТЕКСТУ = re.compile(r"\{\s*([fw]\d+)\s*(?::([^{}]*))?\}")
 _ЗАЛИШОК_ЗНАКУ = re.compile(r"[{}]")
 _КІНЕЦЬ_РЕЧЕННЯ = ".!?…\n"
 _КРАЙ_СЛОВА = ",.;:!?…«»\"“”„()[]—–"
@@ -164,6 +165,17 @@ def письмо_поза_знаком(проза, дозволені=frozenset(
         if any(ч.lower().lstrip("0123456789") not in дозволені for ч in хибні):
             вих.append(голе)
     return вих
+
+
+def _форма_факту(форми, слово):
+    """Слово знака → форма факту з `forms`, коли воно збігається з нею літера в літеру (велика перша літера на початку
+    речення теж: «Біла блуза» — «біла блуза»); інакше None. Відмінка код не тлумачить — лише звіряє рядок."""
+    if not форми or not слово:
+        return None
+    for форма in форми.values():
+        if слово in (форма, форма[:1].upper() + форма[1:]):
+            return форма
+    return None
 
 
 def подвійні_знаки(текст):
@@ -478,9 +490,10 @@ class Межа:
         for з in ЗНАК_ТЕКСТУ.finditer(текст):
             проза(текст[кінець:з.start()])
             кінець = з.end()
-            номер, відмінок = з.group(1), з.group(2)
+            номер, вміст = з.group(1), з.group(2)
+            вміст = " ".join(вміст.split()) if вміст is not None else None
             if номер[0] == "w":
-                її = слово(int(номер[1:])) if слово and відмінок is None else None
+                її = слово(int(номер[1:])) if слово and вміст is None else None
                 if її is None:
                     причина("unknown_word", з.group(0))
                 else:
@@ -488,7 +501,18 @@ class Межа:
                 continue
             факт = self.факти.get(номер) or {}
             форми = факт.get("forms") if isinstance(факт.get("forms"), dict) else None
-            рядок = (факт.get("label") or (форми or {}).get("н")) if відмінок == "к" or not форми else форми.get(відмінок or "н")
+            if not факт:
+                причина("unknown_fact", з.group(0))
+                continue
+            if вміст == "к":
+                рядок = факт.get("label") or (форми or {}).get("н")
+            else:
+                рядок = _форма_факту(форми, вміст)
+                if not рядок:
+                    причина("wrong_form", "%s: %s" % (номер, " / ".join(dict.fromkeys(форми.values())) if форми
+                                                      else "«%s» has no forms, only {%s:к}; if you meant another "
+                                                           "thing, use its own number" % (факт.get("label") or "", номер)))
+                    continue
             if not рядок:
                 причина("unknown_fact", з.group(0))
                 continue
@@ -503,10 +527,12 @@ class Межа:
             "unknown_fact": "a sign names a fact that is not in the data (%s): use only the numbers the data gives",
             "unknown_word": "a sign names a word of hers that does not exist (%s): her words are {w<number>} with a "
                             "number from her messages in conversation, no case letter",
-            "bad_sign": "a brace outside a sign, or one sign twice in a row (%s): a sign is {f3:з}, {f3:к} or {w7}, and a "
+            "wrong_form": "a sign holds a word that is not a form of that fact (%s): between the colon and the brace "
+                          "put exactly one of the listed forms, the one the sentence needs, letter for letter",
+            "bad_sign": "a brace outside a sign, or one sign twice in a row (%s): a sign is {f<number>:<form>}, {f<number>:к} or {w<number>}, and a "
                         "thing is named by it once, not twice side by side",
             "latin_in_text": "Latin letters outside a sign (%s): a name of a thing, a brand or a shop and her words go "
-                             "only by a sign — {f3:з}, {f3:к}, {w7}; write every other word in Ukrainian Cyrillic with no "
+                             "only by a sign — {f<number>:<form>}, {f<number>:к}, {w<number>}; write every other word in Ukrainian Cyrillic with no "
                              "Latin letter at all, not even V: say it in words",
         }
         return None, "; ".join(слова[ч] % ", ".join(про) for ч, про in причини.items())
