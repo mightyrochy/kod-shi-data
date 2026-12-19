@@ -1,0 +1,496 @@
+{
+ "час": "2026-12-19T09:21:17.191Z",
+ "с": 2.9,
+ "статус": 200,
+ "помилка": null,
+ "кадрів": 0,
+ "запит": {
+  "task": {
+   "role": "Choose one catalogue replacement for the indicated item in the outfit you styled.",
+   "…": "правила й схема відповіді — сталі, не записано"
+  },
+  "case": {
+   "her_day_in_words": "Tomorrow evening she is going on a date at a restaurant. Rain is forecast and it will be about plus eight degrees. She will go by taxi. She will wear her own black jeans. She wants a nice blouse to go with the jeans. The blouse must not be red. The restaurant is Georgian, in the city centre, and it is her first time there.",
+   "goal": "not_said",
+   "goal_priorities": "not_said",
+   "goal_zones": "not_said",
+   "intent": [],
+   "wishes": {
+    "value": [
+     {
+      "kind": [
+       "blouse"
+      ]
+     }
+    ],
+    "source": "її_слова"
+   },
+   "refusals": {
+    "value": {
+     "колір": [
+      "red"
+     ]
+    },
+    "source": "її_слова"
+   },
+   "jewelry": "not_said",
+   "makeup": "not_said",
+   "palette_scheme": "not_said",
+   "named_items": [
+    {
+     "record": {
+      "kind": [
+       "trousers"
+      ],
+      "nickname": [
+       "jeans"
+      ]
+     },
+     "name": "своїх чорних джинсах",
+     "shop": "unknown",
+     "color": "black",
+     "owned": true,
+     "source": "її_слова"
+    }
+   ]
+  },
+  "day": {
+   "occasion": {
+    "value": "date",
+    "source": "її_слова"
+   },
+   "role": "unknown",
+   "month": "unknown",
+   "weekday": "unknown",
+   "weather_band": {
+    "value": "cold",
+    "source": "її_слова"
+   },
+   "wind_band": "unknown",
+   "precipitation": {
+    "value": "rain",
+    "source": "її_слова"
+   },
+   "movement": {
+    "value": "sit",
+    "source": "вивела"
+   },
+   "walk_min": "unknown",
+   "surface": "unknown",
+   "duration_hours": "unknown",
+   "season": {
+    "value": "winter",
+    "source": "дата"
+   },
+   "light": {
+    "value": "evening",
+    "source": "код",
+    "from": [
+     "stages.part_of_day"
+    ]
+   },
+   "salt": "unknown",
+   "dress_code": "unknown",
+   "weather_band_range": "2 to below 10 C",
+   "stages": [
+    {
+     "place": "unknown",
+     "outdoors": "unknown",
+     "part_of_day": "evening",
+     "source": "її_слова",
+     "occasion": "date",
+     "stage": 0,
+     "formality_range": "smart",
+     "formality_branch": "social"
+    }
+   ],
+   "unknown": [
+    "role",
+    "month",
+    "weekday",
+    "wind_band",
+    "walk_min",
+    "surface",
+    "duration_hours",
+    "salt",
+    "dress_code"
+   ]
+  },
+  "knowledge_legend": {
+   "not_said": "She did not speak of this. Nothing is missing: you decide it from her day in her words, the occasion, the weather and the stages."
+  },
+  "person": {
+   "palette": {
+    "value": {
+     "scheme": "нейтрали+акцент",
+     "choice_reasons": {
+      "base": [
+       "why_her_eyes",
+       "why_her_hair",
+       "why_her_undertone",
+       "why_weather"
+      ],
+      "scheme": [
+       "why_occasion",
+       "why_her_undertone",
+       "why_her_words"
+      ]
+     },
+     "base": {
+      "colour": "помірний коричневий #704b34",
+      "chosen_by": "stylist"
+     },
+     "colour_kinds": [
+      "jewelry",
+      "earrings",
+      "collar_necklace",
+      "bracelet",
+      "ring",
+      "brooch"
+     ],
+     "scheme_colours": {
+      "families": [
+       "orange"
+      ],
+      "neutrals": "part_of_scheme",
+      "saturation": "medium",
+      "accent": {
+       "families": [
+        "orange"
+       ]
+      }
+     }
+    },
+    "source": "стилістка",
+    "from": [
+     "profile.color",
+     "profile.palette"
+    ]
+   },
+   "body": {
+    "height_cm": 168,
+    "girths_cm": {
+     "shoulders": 38,
+     "bust": 92,
+     "waist": 72,
+     "hips": 98
+    }
+   },
+   "colouring": {
+    "eyes": {
+     "source": "self_report",
+     "confidence": 1,
+     "available": false,
+     "status": "self_report",
+     "family": "brown",
+     "families": [
+      "orange"
+     ],
+     "yellow_blue": "yellow",
+     "depth": {
+      "value": "mid_lightness",
+      "source": "self_report",
+      "status": "self_report",
+      "confidence": 1
+     }
+    },
+    "hair": {
+     "source": "model_code",
+     "confidence": {
+      "value": 1,
+      "contrast": 1,
+      "chroma": 1,
+      "hue": 1,
+      "undertone": 1
+     },
+     "available": true,
+     "status": "estimate",
+     "families": [
+      "yellow"
+     ],
+     "lightness": 42,
+     "chroma": 24,
+     "depth": {
+      "value": "mid_deep",
+      "source": "self_report",
+      "status": "self_report",
+      "confidence": 1
+     }
+    },
+    "skin": {
+     "source": "model_code",
+     "confidence": {
+      "value": 1,
+      "contrast": 1,
+      "chroma": 1,
+      "hue": 1,
+      "undertone": 1
+     },
+     "available": true,
+     "status": "estimate",
+     "families": [
+      "orange"
+     ],
+     "lightness": 62,
+     "chroma": 25,
+     "depth": {
+      "value": "mid_light",
+      "source": "self_report",
+      "status": "self_report",
+      "confidence": 1
+     }
+    },
+    "undertone": {
+     "class": "warm",
+     "source": "self_report",
+     "confidence": 1,
+     "available": true,
+     "status": "self_report"
+    },
+    "clarity": {
+     "value": "soft",
+     "source": "self_report",
+     "status": "self_report",
+     "confidence": 1
+    },
+    "metal": [
+     "gold"
+    ]
+   }
+  },
+  "replacement": {
+   "old": "#523·04",
+   "kind": "shoes",
+   "wish": "У цьому образі заміни взуття на щось без підбора."
+  },
+  "outfit": {
+   "cols": [
+    "n",
+    "price",
+    "kind",
+    "description",
+    "warmth",
+    "dressiness",
+    "register",
+    "scheme_colour",
+    "shop_measurements",
+    "shop_composition",
+    "shop_weather",
+    "reason"
+   ],
+   "rows": [
+    [
+     "#42·01",
+     1255,
+     "top",
+     "This is a long-sleeved blouse with an faux wrap (surplice-style) front, described in the Ukrainian caption as \"Блуза з імітацією запаху.\" In the photo, the blouse is made of a lustrous, satin-like fabric with a smooth, slightly fluid drape, in an off-white or cream base color. It is covered in an all-over abstract print of black brushstroke-like marks, which look like stylized V-shaped or chevron strokes scattered in irregular rows across the body and sleeves.\n\nThe neckline is a deep V with a wide, soft collar that lies open, and the front panels overlap diagonally from the neck toward the waist, creating the wrap look without an actual tie. The silhouette is relaxed but tailored, with the fabric skimming the upper body and ending at about hip level, where it is worn tucked into or over black trousers. The long sleeves are set fairly full at the shoulder and narrow toward the wrist, finishing in a cuff that appears to close with a button. The overall look is polished and understated, with the high-contrast print as the main visual feature.",
+     "light–medium",
+     "everyday–smart",
+     "classic:h,romantic:l",
+     "neutral",
+     "unknown",
+     {
+      "fiber": [
+       {
+        "fiber": "silk",
+        "part": "shell"
+       }
+      ],
+      "material": "textile"
+     },
+     "unknown",
+     {
+      "code": "her_wish",
+      "source": "код",
+      "from": [
+       "wishes",
+       "kind"
+      ]
+     }
+    ],
+    [
+     "#953·03",
+     2955,
+     "outerwear",
+     "The coat is a long, camel-toned outer garment with a smooth, matte, slightly structured surface that looks like wool or a wool blend. In the images it falls well below the knee, nearly to the ankle. Its wrap style is clear from the back: a self-fabric belt sits at the natural waist and ties at the back, with long, loose ends hanging down over the coat's back panel. The sleeves are full and set in with a soft, relaxed shoulder line, and the body is loose and straight, with no visible shaping at the waist beyond the belt. A slit runs up from the hem on the side, and a patch pocket is set low on the side at hip level. The back view shows no collar or lapels, so the neckline and front closure cannot be seen in these photos.",
+     "medium–warm",
+     "everyday–smart",
+     "classic:m",
+     "neutral",
+     "unknown",
+     {
+      "material": "textile"
+     },
+     "unknown",
+     {
+      "code": "no_reason"
+     }
+    ],
+    [
+     "#523·04",
+     15658,
+     "shoes",
+     "The item is a pair of knee-high boots (the caption, \"Сапоги,\" is Russian for boots, and the code VS000096799 is an internal product code). Each boot is made of smooth black leather with a soft, slightly slouched finish that gathers loosely around the ankle and calf. The shaft rises well above the knee, and the top edge is clean and unembellished. The toe is sharply pointed, and the boot sits on a very slender stiletto heel that looks to be around 10 cm tall, finished in matching black. Near the ankle on the outer side, a thin strap wraps across the boot and fastens with a small metal buckle or ring hardware in a muted gold tone, giving a minimal, streamlined detail. The overall look is sleek, formal-leaning, and fitted, with a polished, glossy leather surface. In the styled photos, the boots are worn with a black long-sleeved fitted turtleneck top and a black mini skirt with a textured or quilted finish, and the boots are shown with bare legs, pulled up over the knee.",
+     "medium–warm",
+     "neat–formal",
+     "classic:m,dramatic:l",
+     "neutral",
+     "unknown",
+     {
+      "material": "leather",
+      "sole_material": "polyurethane"
+     },
+     {
+      "season": [
+       "spring_autumn"
+      ]
+     },
+     {
+      "code": "no_reason"
+     }
+    ]
+   ]
+  },
+  "candidates": {
+   "cols": [
+    "n",
+    "price",
+    "kind",
+    "description",
+    "warmth",
+    "dressiness",
+    "register",
+    "scheme_colour",
+    "shop_measurements",
+    "shop_composition",
+    "shop_weather",
+    "reason"
+   ],
+   "rows": [
+    [
+     "#423·04",
+     56650,
+     "shoes",
+     "The caption \"Чоботи жіночі\" means \"Women's boots,\" so the item is a pair of women's knee-high boots, shown in three photos from different angles.\n\nThese are tall, over-the-knee-length boots in glossy black leather with a smooth, polished finish that catches soft highlights along the shaft. The shaft is straight and fitted, rising from the ankle to well above the knee, with a slightly wider opening at the top and no visible zipper, buckle, or lacing, so they appear to pull on. The toe is rounded and almost squared, with a clean, low-profile vamp and no stitching details or ornaments visible on the front. The heel is a chunky block heel of medium height, roughly 6 to 7 cm, with a rounded cylindrical shape and a smooth black finish that matches the upper. In the rear view, a small red accent is visible near the bottom of the heel counter, which appears to be a tiny branded or decorative detail. The sole edge is thin and dark, and the overall look is minimal, sleek, and unadorned, with a simple silhouette that would suit both dressy and casual outfits.",
+     "medium–warm",
+     "everyday–smart",
+     "classic:m,minimalism:m",
+     "neutral",
+     {
+      "каблук": {
+       "source": "крамниця",
+       "unit": "cm",
+       "value": 6.5
+      }
+     },
+     {
+      "material": "leather"
+     },
+     "unknown",
+     {
+      "code": "no_reason"
+     }
+    ],
+    [
+     "#664·04",
+     2915,
+     "shoes",
+     "The item is a women's slip-on penny loafer in a rich chocolate brown suede with a soft, matte, velvety nap. It has a low, flat block heel of roughly a centimeter, finished with a dark, slightly textured black rubber sole with a thin, clean edge. The rounded, squared-off toe has a modest, slightly chunky profile, and the upper is a single piece of suede that rises to a low, close-fitting collar with no laces, buckles, or other closures. Across the front of the vamp runs a raised strap, a classic penny-loafer detail, and it carries a row of three small stitched bars that give it a tailored, understated finish. A small stitched detail and a subtle brand mark appear on the back quarter near the heel. From the top-down view, the interior lining and footbed are a darker brown, and the insole bears a small gold-toned Tamaris logo. The overall look is minimal, casual, and classic, with the warm, earthy color standing out as the most distinctive feature.",
+     "light–medium",
+     "everyday–smart",
+     "classic:h,minimalism:m",
+     "neutral",
+     "unknown",
+     {
+      "material": "textile",
+      "lining": "partial"
+     },
+     {
+      "season": [
+       "spring_autumn"
+      ]
+     },
+     {
+      "code": "no_reason"
+     }
+    ],
+    [
+     "#64·04",
+     10850,
+     "shoes",
+     "The item is a pair of black knee-high boots in smooth, glossy leather with a soft sheen. They have a pointed toe and a slim stiletto heel, which looks to be roughly 8 to 9 centimeters tall. The shaft is full and slouches softly, with fabric-like gathers that pool around the lower leg and ankle. At the top of the back of each boot is a small leather pull tab, and the rim of the shaft is clean and unembellished. A seam runs along the front where the foot section meets the upper, and the foot itself is cut close with a low, sharp point. From the rear, the heel counter is smooth and has a small metallic-toned plate near the base of the heel. The back of the shaft has a subtle center seam and a slight V-shaped notch above the heel. The boots show no visible buckles, zippers, laces, or decorative hardware beyond the pull tabs and the small heel plate, so the overall look is minimal and sleek. The caption identifies them as autumn boots, and the leather's matte-to-satin finish and close-fitting profile fit that seasonal description.",
+     "medium",
+     "neat–formal",
+     "classic:m,minimalism:m",
+     "neutral",
+     {
+      "устілка": {
+       "value": 23,
+       "source": "крамниця",
+       "unit": "cm"
+      },
+      "каблук": {
+       "value": 8,
+       "unit": "cm",
+       "source": "крамниця"
+      }
+     },
+     {
+      "material": "leather"
+     },
+     {
+      "season": [
+       "spring_autumn"
+      ]
+     },
+     {
+      "code": "no_reason"
+     }
+    ]
+   ]
+  },
+  "answer_schema": {
+   "type": "object",
+   "properties": {
+    "item": {
+     "type": [
+      "string",
+      "null"
+     ]
+    }
+   },
+   "required": [
+    "item"
+   ],
+   "additionalProperties": false
+  },
+  "her_items": [
+   {
+    "n": "її-с1",
+    "record": {
+     "kind": [
+      "trousers"
+     ],
+     "nickname": [
+      "jeans"
+     ]
+    },
+    "name": "своїх чорних джинсах",
+    "color": "black",
+    "photo": false
+   }
+  ],
+  "silhouette": {
+   "knowledge": [
+    "Прямий крій продовжує лінію тіла. Розкльошений крій додає ширини донизу. Запах або пояс роблять талію помітнішою.",
+    "Коли верх і низ об’ємні, заправлений верх або відкриті зап’ястя, щиколотки чи шия допомагають побачити форму.",
+    "Відкритий довгий шар, вертикальний шов або близькі за тоном верх і низ продовжують лінію образу.",
+    "Високий пояс, стрілка на штанах і взуття в тон низу можуть візуально подовжити лінію ніг.",
+    "Край подолу, манжети чи халяви привертає увагу до ділянки, на якій він закінчується.",
+    "Структуровані плечі врівноважують ширші стегна. М’які плечі й ширший низ врівноважують ширший верх.",
+    "Запах і приталений крій повторюють виражену талію. Прямий крій або відкрите пальто ведуть погляд уздовж фігури."
+   ]
+  }
+ },
+ "відповідь": "{\"item\":\"#664·04\"}"
+}
