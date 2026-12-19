@@ -148,6 +148,7 @@ assert all((k + str(v)).isascii() for k, v in ЗАГОЛОВКИ.items()), "за
 # з читачем фіду було фейл-кейсом П3. Тека джерел лежить поруч у репозиторії; без неї жниварка не стартує.
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "джерела"))
 from фід_слот import вид_речі as _вид_речі, НЕ_ОДЯГ, ІМЕНА_СЛОТІВ    # noqa: E402
+from фід_розбір import ЛИШОК_ПОЛЯ, наявність_за_схемою    # noqa: E402
 СЛОВНИКИ_ЗВІДКИ = "фід_слот.вид_речі"
 
 # П13: поза слотами — річ не може стати частиною образу, і слот розділу її не рятує.
@@ -910,7 +911,8 @@ def yml_фід(транспорт, url, лог, стеля):
         вих.append(dict(канал="yml:%s" % urlparse(url).path.split("/")[-1][:30],
                         url=канонічна(o.findtext("url") or "", url),
                         сирий=dict(id=o.get("id"), group_id=o.get("group_id") or o.findtext("group_id"),
-                                   available=o.get("available"), назва=назва, ціна=o.findtext("price"),
+                                   available=o.get("available"),
+                                   лишки=[(п, o.findtext(п)) for п in ЛИШОК_ПОЛЯ], назва=назва, ціна=o.findtext("price"),
                                    ціна_стара=o.findtext("oldprice"), валюта=o.findtext("currencyId"),
                                    категорія=шлях(o.findtext("categoryId")), vendor=o.findtext("vendor"),
                                    vendorCode=o.findtext("vendorCode") or o.findtext("article"),
@@ -2438,12 +2440,9 @@ def факти_yml(с, база):
         if kk and v and kk not in хар:
             хар[kk] = v
     розміри = [x.strip().upper() for x in re.split(r"[,;|/]", хар.get("розмір", "")) if x.strip()][:20]
-    дост = None
-    a = (с.get("available") or "").strip().lower()
-    if a in ("true", "1"):
-        дост = True
-    elif a in ("false", "0", ""):
-        дост = False
+    # R-FEED-03 [strong]: одне читання наявності з розбором фіду (`фід_розбір.наявність_за_схемою`): лишок перемагає
+    # `available`, `склад` і `true` — є, порожній рядок — нема, атрибута й лишку нема — невідомо (було: нема).
+    дост, _гілка_наявності = наявність_за_схемою(с.get("available"), с.get("лишки") or ())
     return [dict(назва=розекранувати(с.get("назва") or ""), назва_джерело="yml",
                  опис=(с.get("опис") or "")[:8000] or None, ціна=_ціна_число(с.get("ціна")),
                  ціна_стара=_ціна_число(с.get("ціна_стара")), валюта=(с.get("валюта") or "").upper() or None,
