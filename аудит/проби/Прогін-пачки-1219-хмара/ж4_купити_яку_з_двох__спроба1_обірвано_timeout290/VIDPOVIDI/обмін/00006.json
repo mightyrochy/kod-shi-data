@@ -1,0 +1,28 @@
+{
+ "версія": 1,
+ "запит": {
+  "model": "claude-sonnet-5-5",
+  "max_tokens": 4000,
+  "messages": [
+   {
+    "role": "user",
+    "content": [
+     {
+      "type": "text",
+      "text": "{\"task\": {\"role\": \"You are a personal stylist. Put together one outfit for her case.\", \"rules\": [\"Items one per line, garments first, then shoes and accessories: what it is, cut, length, color with its hex code, fabric.\", \"An outer layer only when the weather needs it; in the warm or hot band there is none.\", \"Last, why this outfit works, in 3–4 sentences.\"], \"limits\": [\"Do not name lightness numbers, body measurements or height in numbers, or body-type labels, and do not say you had limits.\", \"The answer is plain text laid out as the rules say, not JSON.\"], \"language\": \"English\", \"answer\": \"OUTFIT_TEXT\", \"input\": [\"\\\"case\\\" — her case: the occasion, where and when, the weather, the dress code, her wishes and refusals — as codes, her own words as quotes; do not take an item that goes against her refusals or her words\", \"\\\"goal_zones\\\" — the body zones she wants to draw the eye away from, with any goal; keep these zones quiet; the rest of the look follows goal\", \"\\\"person\\\" — facts about her from her photo and measurements, without conclusions: colors in hex (one per measurement), sizes in cm\"]}, \"case\": {\"goal\": \"not_said\", \"goal_priorities\": \"not_said\", \"goal_zones\": \"not_said\", \"intent\": [], \"wishes\": \"not_said\", \"refusals\": \"not_said\", \"jewelry\": \"not_said\", \"makeup\": \"not_said\", \"palette_scheme\": \"not_said\", \"named_items\": [], \"day\": {\"occasion\": \"unknown\", \"role\": \"unknown\", \"month\": \"unknown\", \"weekday\": \"unknown\", \"weather_band\": {\"value\": \"frost\", \"source\": \"дата\"}, \"wind_band\": \"unknown\", \"precipitation\": \"unknown\", \"formality\": \"unknown\", \"movement\": \"unknown\", \"walk_min\": \"unknown\", \"surface\": \"unknown\", \"duration_hours\": \"unknown\", \"season\": {\"value\": \"winter\", \"source\": \"дата\"}, \"formality_range\": \"unknown\", \"light\": \"unknown\", \"salt\": \"unknown\", \"dress_code\": \"unknown\", \"weather_band_range\": \"-8 to below 2 C\", \"stages\": [], \"unknown\": [\"occasion\", \"role\", \"month\", \"weekday\", \"wind_band\", \"precipitation\", \"formality\", \"movement\", \"walk_min\", \"surface\", \"duration_hours\", \"formality_range\", \"light\", \"salt\", \"dress_code\"]}}, \"person\": {\"skin_hex\": \"#573c33\", \"hair_hex\": \"#221f1c\", \"eyes_hex\": \"#472911\", \"height_cm\": 165, \"girths_cm\": {\"shoulders\": 112, \"bust\": 114, \"waist\": 104, \"hips\": 114}}}"
+     }
+    ]
+   }
+  ],
+  "temperature": 1
+ },
+ "відповідь": {
+  "status": 200,
+  "contentType": "application/json",
+  "headers": {
+   "x-model": "claude:sonnet"
+  },
+  "body": "{\"content\":[{\"type\":\"text\",\"text\":\"Merino crew-neck sweater, hip-length, relaxed fit with a slightly lowered shoulder, deep burgundy #6B1E2E, fine-gauge merino wool\\n\\nStraight-leg trousers, high rise, full length to the ankle, charcoal #34363B, wool-blend suiting with a soft brushed finish\\n\\nLong single-breasted coat, mid-calf length, softly structured shoulder, camel #B88A5A, wool-cashmere blend\\n\\nAnkle boots, block heel, round toe, dark espresso #2B1D17, lined smooth leather\\n\\nScarf, long and generous, cream #E9DFCB, soft lambswool\\n\\nGloves, wrist length, black #221F1C, leather with a warm knit lining\\n\\nStructured tote, medium size, chocolate #4A3228, grained leather\\n\\nWhy this outfit works: The warm camel coat, cream scarf and burgundy knit sit richly against her deep skin, dark hair and brown eyes, and keep the look bright in frosty winter light. Straight, uninterrupted lines from the coat and trousers give a clean, elegant column, while the relaxed sweater skims the body without clinging. The layers of wool and cashmere, lined boots and gloves keep her properly warm in freezing weather. Because the occasion is open, the polished but understated pieces suit anything from work to an evening out.\"}],\"usage\":{\"input_tokens\":2134,\"output_tokens\":1037},\"stop_reason\":\"end_turn\"}",
+  "секунд": 10.106
+ }
+}
