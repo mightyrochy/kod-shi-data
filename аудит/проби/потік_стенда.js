@@ -36,37 +36,40 @@ async function початиЗбір(стор, до, дотик, timeout){
   return чекатиЗбір(стор, до, 'старт', timeout);
 }
 
-/* Шухляда розмови пари сама закривається, коли жінка переходить на інший екран (`setDrawer(false)` у `room.js`: збір,
-   нова сторінка сценарію, режим). Тому «видно? → клацни» — гонка: кнопка зникає між питанням і дотиком, і дотик чекає
-   на невидиму кнопку до таймауту (#6563). Тут перевірка й дотик — один синхронний шматок у сторінці, а після дотику
-   чекаємо стану, який ставить продукт, а не часу: кнопки згортання не видно (шухляда закрита), або поле чату видно
-   (шухляда відкрита). Закрита сама чи закрита дотиком — стан той самий, і це не помилка. Видимість — як у Playwright:
-   є коробка й visibility visible. */
+/* Шухляда розмови пари сама закривається, коли жінка переходить на інший екран чи на телефонну ширину (`setDrawer(false)`
+   у `room.js`: збір, нова сторінка сценарію, режим, зміна `mobile`). Тому «видно? → клацни» — гонка (#6563): кнопка
+   зникає між питанням і дотиком. І «кнопки не видно» — не «шухляда закрита» (#6629): одразу після зміни розміру вікна
+   сторінка вже вузька, а продукт ще не отримав зміну й не закрив шухляду — кнопки нема, шухляда відкрита.
+   Тому чекаємо стану, який ставить сам показ: `html[data-drawer]` (`open`/`closed`, `setDrawer`) і `html[data-pair-page]`.
+   Шухляда лишається відкритою назавжди — і це не помилка — на широкому екрані та на головному екрані (`mirror`); там
+   нічого згортати. На телефонній ширині іншого екрана згорнута шухляда — `data-drawer=closed`; поки вона `open`, а
+   кнопку згортання видно, дотикаємось (дотик ідемпотентний). Ширина — та сама, що `mobile` у `room.js`. Видимість — як
+   у Playwright: є коробка й visibility visible. Дотик і перевірка — в одній сторінці, без розриву між ними. */
 const КНОПКА_ЗГОРТАННЯ = '#mirror-conversation [data-ux="collapse"]';
 const ПЕРЕМИКАЧІ_РОЗМОВИ = '#pair-handle, #ші-пілюля';
 const ПОЛЕ_ЧАТУ = '#чат-поле';
+const ТЕЛЕФОННА_ШИРИНА = '(max-width: 999px)';
 
 async function згорнутиРозмовуПари(стор){
-  await стор.evaluate(вибір => {
-    const е = document.querySelector(вибір);
+  await стор.waitForFunction(({кнопка, ширина}) => {
+    const корінь = document.documentElement;
+    if (!matchMedia(ширина).matches || корінь.dataset.pairPage === 'mirror') return true;
+    if (корінь.dataset.drawer === 'closed') return true;
+    const е = document.querySelector(кнопка);
     if (е && е.getClientRects().length > 0 && getComputedStyle(е).visibility === 'visible') е.click();
-  }, КНОПКА_ЗГОРТАННЯ);
-  await стор.waitForFunction(вибір => {
-    const е = document.querySelector(вибір);
-    return !е || е.getClientRects().length === 0 || getComputedStyle(е).visibility !== 'visible';
-  }, КНОПКА_ЗГОРТАННЯ);
+    return false;
+  }, {кнопка: КНОПКА_ЗГОРТАННЯ, ширина: ТЕЛЕФОННА_ШИРИНА}, {polling: 'raf'});
 }
 
 async function відкритиРозмовуПари(стор){
-  await стор.evaluate(({поле, перемикачі}) => {
+  await стор.waitForFunction(({поле, перемикачі, ширина}) => {
     const видно = е => !!е && е.getClientRects().length > 0 && getComputedStyle(е).visibility === 'visible';
-    if (видно(document.querySelector(поле))) return;
+    const корінь = document.documentElement;
+    const завждиВідкрита = !matchMedia(ширина).matches || корінь.dataset.pairPage === 'mirror';
+    if (завждиВідкрита || корінь.dataset.drawer === 'open') return видно(document.querySelector(поле));
     [...document.querySelectorAll(перемикачі)].find(видно)?.click();
-  }, {поле: ПОЛЕ_ЧАТУ, перемикачі: ПЕРЕМИКАЧІ_РОЗМОВИ});
-  await стор.waitForFunction(поле => {
-    const е = document.querySelector(поле);
-    return !!е && е.getClientRects().length > 0 && getComputedStyle(е).visibility === 'visible';
-  }, ПОЛЕ_ЧАТУ);
+    return false;
+  }, {поле: ПОЛЕ_ЧАТУ, перемикачі: ПЕРЕМИКАЧІ_РОЗМОВИ, ширина: ТЕЛЕФОННА_ШИРИНА}, {polling: 'raf'});
 }
 
 module.exports = {станЗбору, новийЗбір, чекатиЗбір, початиЗбір, згорнутиРозмовуПари, відкритиРозмовуПари};
