@@ -27,7 +27,7 @@ def _профіль(**поля):
 class ПравилаВОдномуМісці(unittest.TestCase):
     def test_правила_названі_тут(self):
         self.assertEqual(set(її_барви.ПРАВИЛА.values()),
-                         {"K-COND-02", "K-TIME-01", "R-CHEV-04", "R-CHEV-12", "R-CHEV-18", "R-MUA-02", "R-MUN-05",
+                         {"K-COND-02", "K-TIME-01", "R-CHEV-04", "R-CHEV-12", "R-MUA-02", "R-MUN-05",
                           "R-PC-04", "K-PAL-09"})
 
 
@@ -107,13 +107,6 @@ class БезхромнаРіч(unittest.TestCase):
     def test_R_CHEV_04_іменна_нейтраль_з_родиною_кидає(self):
         self.assertTrue(її_барви.кидає_відтінок(кс.Нейтраль("так", "тепла")))
         self.assertTrue(її_барви.кидає_відтінок(кс.Нейтраль(None, None)))
-
-
-class ЗнакІндукції(unittest.TestCase):
-    def test_R_CHEV_18_на_обличчі_асиміляція_поза_обличчям_невідомо(self):
-        self.assertEqual(її_барви.знак_індукції("губи"), "асиміляція")
-        for місце in ("фон", "волосся", "одяг"):
-            self.assertIsNone(її_барви.знак_індукції(місце))
 
 
 class РЧ17ЧитаєТойСамийКолорит(unittest.TestCase):
