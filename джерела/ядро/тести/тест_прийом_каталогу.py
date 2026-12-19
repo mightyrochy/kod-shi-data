@@ -70,16 +70,18 @@ class РозбірФіду(unittest.TestCase):
         self.assertEqual(ключі["P1"], ("551", "явний"))
         self.assertEqual(ключі["R1"], ("A-1", "явний"))
         self.assertEqual(self.за_ід["R1"]["group_id"], self.за_ід["R2"]["group_id"])
-        self.assertEqual(ключі["S1"][1], "відновлений")
-        self.assertEqual(ключі["S1"][0], ключі["S2"][0])
+        # Без явного ключа зі слів назви його не відновлюють (#6625): «Топ, розмір S» і «Топ, розмір M» — два дизайни.
+        self.assertEqual(ключі["S1"], ("S1", "нерозвʼязаний"))
+        self.assertEqual(ключі["S2"], ("S2", "нерозвʼязаний"))
+        self.assertFalse(hasattr(фід, "стем_назви"))
 
     def test_R_FEED_02_покриття_частки_груп_і_нерозвязані_окремо(self):
         д = self.діаг
         self.assertEqual(д["оферів_поза_наявністю"], 2)          # P1: порожнє → нема; R2: лишок 0 → нема; R1: лишок 5 → є; S1 — невідомо
         self.assertEqual(д["оферів_у_лічбі"] + д["оферів_поза_наявністю"], д["офферів"])
         self.assertEqual(sum(д["ключ_моделі_частки"].values()), 1.0)
-        self.assertGreater(д["ключ_моделі_частки"]["відновлений"], 0)
-        self.assertEqual(д["оферів_нерозвʼязаних"], 0)
+        self.assertEqual(set(д["ключ_моделі_частки"]), {"явний", "нерозвʼязаний"})
+        self.assertEqual(д["оферів_нерозвʼязаних"], 2)                      # S1, S2: ключа фід не дав
         self.assertEqual(д["груп_підтверджених"], len({о["group_id"] for о in self.офери
                                                        if фід.вид_ключа(о["ключ_гілка"]) == "явний" and о["available"] is not False}))
 
