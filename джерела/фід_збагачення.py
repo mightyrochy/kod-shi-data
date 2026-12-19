@@ -8,10 +8,10 @@
 """
 import slots as _СЛОТИ
 import os, re, json
-from колір_простір_перетворення import to_lab, lch, de00
+from ядро.вимір_кольору import to_lab, lch, de00
 import verify as V
 import колір_тон as _КТ
-from колір_простір_перетворення import lab_з_lch
+from ядро.вимір_кольору import lab_з_lch
 from фід_розбір import (СЕП_КОЛЬОРУ as _СЕП_КОЛЬОРУ)
 from фід_слот import (вид_речі)
 import колір_річ as _КР
