@@ -214,7 +214,8 @@ def _оголошення():
                               "confidence. Withheld values are unknown. Estimates, including estimate_hex from vision, "
                               "carry their own source and confidence. The portrait also gives her undertone class, "
                               "reported depth of each feature, clarity, iris direction when known and suitable "
-                              "metals",
+                              "metals. Hair marked re_measure (grey or dyed) changes with time: do not build on its "
+                              "colour",
                     треба=True),
             ЗП.Поле("case", "her words, wishes, refusals, intent, jewellery and makeup for today, with their sources. "
                             "For not_said, she left this to your judgment. Treat unknown facts as missing evidence"),
