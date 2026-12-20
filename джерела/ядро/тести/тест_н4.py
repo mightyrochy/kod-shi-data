@@ -381,6 +381,48 @@ class Н4(unittest.TestCase):
                 self.assertIsNone(збій)
                 self.assertEqual(частини["tool"]["args"], аргументи)
 
+    def test_підготовлений_хід_палітри_доповнює_записи_без_нової_версії(self):
+        """Друга відповідь тієї самої репліки дістає вже прийнятий день і записує нові поля (#6671)."""
+        import conversation_tools
+
+        дата = "2026-12-20"
+        репліки = її("Дощ. Беру собаку. Їду на таксі. Хочу приглушену гаму й сірувату основу")
+        початкова = ч1.порожня(дата)
+        гама = {"ід": "приглушені", "частина": "gamut"}
+
+        def хід(день, аргументи, екран, **дані):
+            """Проводить відповідь на тій самій репліці через звичайний читач ядра."""
+            г = ч1.хід({"дата": дата, "репліки": репліки, "ситуація": день.в_json(),
+                        "інструменти": conversation_tools.для_ядра(екран)})
+            з = next(г)
+            в = {"reply": "Гаразд.", "need": "none", "app_action": {
+                "intent": "requested", "words": [7, 8, 9, 10, 11, 12],
+                "tool": {"name": "set_palette", "args": аргументи}}, **дані}
+            with self.assertRaises(StopIteration) as кінець:
+                г.send({"текст": json.dumps(в)})
+            return json.loads(з.модель["messages"][0]["content"]), кінець.exception.value
+
+        опади = {"value": "rain", "words": [1]}
+        опис = [{"text": "She is taking her dog with her.", "about": "other", "words": [2, 3]}]
+        _, (перша, збій, частини) = хід(початкова, {"gamut": "приглушені", "prepare_base": True},
+                                     {"палітра": [гама]}, facts={"precipitation": опади}, story=опис)
+        self.assertIsNone(збій)
+        self.assertTrue(частини["tool"]["args"]["prepare_base"])
+        self.assertEqual(перша.версія, початкова.версія + 1)
+        екран = {"палітра": [гама, {"ід": "grayish_blue", "частина": "base"}], "палітра_підготовлена": True}
+        вибір = {"base": "grayish_blue", "gamut": "приглушені"}
+        рух = {"value": "sit", "words": [4, 5, 6]}
+        for дані in ({"facts": {"movement": рух}}, {"facts": {"movement": рух, "precipitation": опади}, "story": опис}):
+            with self.subTest(повторено="story" in дані):
+                тіло, (друга, збій, частини) = хід(перша, вибір, екран, **дані)
+                self.assertIn("Дощ", json.dumps(тіло["situation_so_far"], ensure_ascii=False))
+                self.assertIsNone(збій)
+                self.assertEqual(друга.версія, перша.версія)
+                self.assertEqual(друга.сказала["опади"], перша.сказала["опади"])
+                self.assertEqual(друга.сказала["опис_дня"], перша.сказала["опис_дня"])
+                self.assertEqual(друга.сказала["рух"].значення, "sit")
+                self.assertEqual(частини["tool"]["args"], вибір)
+
     def test_ожеледиця_її_словом_поверхня_лід(self):
         """ФАКТИ-ДНЯ п.9 (наряд Суд-наново, тема 10): ризик ожеледиці — факт лише з поверхні Ситуації, а поверхня
         не мала значення для льоду, і «ожеледиця» лишалась тільки в описі дня. Тепер `surface` має код `ice`: договір
