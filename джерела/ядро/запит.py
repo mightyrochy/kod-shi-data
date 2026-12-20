@@ -295,9 +295,10 @@ def _випадок(ситуація):
 
 
 def _палітра(ситуація, вид):
+    """Подає відомі поля палітри, потрібні цій моделі."""
     підсумок = _поле(ситуація.виведено["палітра_дня"])
     план = getattr(ситуація, "план_палітри", None)
-    if not план or вид not in ("складання", "опис"):
+    if not план:
         return підсумок
     if вид == "опис":
         метал = (план.get("самозвіт") or {}).get("метал")
@@ -305,6 +306,13 @@ def _палітра(ситуація, вид):
             return {"metal": "gold" if метал == "золото" else "silver", "metal_from": "her_words"}
         return підсумок
 
+    if вид in ("ремонт", "вибір"):
+        значення = підсумок.get("value") if isinstance(підсумок, dict) else None
+        місця = (план.get("поля_дроту") or {}).get("colour_kinds")
+        if isinstance(значення, dict) and місця:
+            return {**підсумок, "value": {**значення, "colour_kinds": місця}}
+    if вид != "складання":
+        return підсумок
     дані = {**підсумок["value"], **план.get("поля_дроту", {})}
     if дані.get("scheme"):
         дані["scheme_colours"] = _кольори_дротом(план.get("кольори"))
@@ -1450,6 +1458,11 @@ def запит(вид, пул, ситуація, профіль, *, образи
         "missing_input": ("Some inputs are missing. A finding can still report a judgment on the known evidence."
                           if образи else "The rule could not be applied with the available inputs."),
     }
+    if вид in ("ремонт", "вибір"):
+        палітра = тіло["person"]["palette"]
+        значення = палітра.get("value") if isinstance(палітра, dict) else None
+        if isinstance(значення, dict) and значення.get("colour_kinds"):
+            тіло["knowledge_legend"]["colour_kinds"] = "Planned alternatives for one accent, not proof of it."
     if any(з["findings"] and any(р.get("withheld") for р in з["findings"]) for з in тіло.get("verdict", ())):
         тіло["knowledge_legend"]["withheld"] = "Judgment withheld. Keep the uncertainty. It is neither a finding to fix nor evidence of a pass."
     if any(р.get("in_every_outfit") for з in тіло.get("verdict", ()) for р in з["findings"]):

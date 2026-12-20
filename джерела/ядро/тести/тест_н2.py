@@ -1160,6 +1160,138 @@ class ДоговірН2(TestCase):
         self.assertEqual(без_портрета["scheme_colours"]["accent"], "family_not_known")
         self.assertNotIn("person", без_портрета)
 
+    def test_запити_несуть_лише_заплановані_місця_акценту(self):
+        """Руки отримують план місць окремо від барв речей, вироків і номерів дозволеного вибору."""
+        палітра = {"схема": "нейтрали+акцент", "сім_я_акценту": "yellow", "схема_стилістки": True,
+                   "вибір_кольору": {"база": "графіт", "база_назва": "графіт", "база_hex": "#4b4b4b",
+                                    "база_тип": "нейтраль", "база_стилістки": True}}
+
+        def день(вибір, джерело="стилістка"):
+            """Готує план із записаного профілю звичайним шляхом."""
+            риси, план = підготувати_портрет_і_палітру({"профіль": {"палітра": вибір}})
+            return ситуація_м.з_профілем(self.день, план, риси, джерело_палітри=джерело)
+
+        з_місцем = день(dict(палітра, місце_акценту="other_accessories"))
+        каталог = []
+        for ід, слот, відтінок in (("dress", "сукня", "black"), ("boots", "взуття", "black"),
+                                    ("bright", "сумка", "strong_yellow"), ("quiet", "сумка", "black")):
+            код = {"colour": [{"shade": відтінок, "share": 1}]}
+            if ід == "dress":
+                код["kind"] = "dress"
+            каталог.append(_запис(ід, слот, мітки_речі={"місце": слот, "код": код}))
+        кандидати = пул.зібрати(з_місцем, 1, 37, каталог)
+        адреси = _облік(кандидати)
+        образи = розбір.прочитати(_відповідь(outfits=[
+            {"id": о, "items": [адреси[і] for і in ("dress", "boots", сумка)]}
+            for о, сумка in (("o1", "bright"), ("o2", "quiet"))]), "складання", кандидати)
+        вироки = {о.ід: суд.судити(о, з_місцем, кандидати, {}) for о in образи}
+        коди = [{з.код for з in вироки[о.ід].заяви} for о in образи]
+        self.assertNotIn("outfit_scheme_accent_absent", коди[0])
+        self.assertIn("outfit_scheme_accent_absent", коди[1])
+
+        def дріт(вид, ситуація):
+            """Читає серіалізований запит і формат відповіді моделі."""
+            склади = образи[:1] if вид == "опис" else образи
+            з = запит.запит(вид, кандидати, ситуація, {}, образи=склади, вироки=вироки, без_фото=True,
+                            дозволені=адреси.values(), модель={"вікно": 30_000, "вихід": 4_000})
+            self.assertNotIsInstance(з, Збій)
+            self.assertLessEqual(з.розмір["json_tokens_estimate"] + 4_000, 30_000)
+            return json.loads(з.модель["messages"][0]["content"]), з.модель.get("response_format")
+
+        без_місця = день(палітра)
+        for вид in ("складання", "ремонт", "вибір", "опис"):
+            тіло, формат = дріт(вид, з_місцем)
+            вихідний, вихідний_формат = дріт(вид, без_місця)
+            with self.subTest(вид=вид):
+                план = тіло["person"]["palette"]
+                self.assertEqual(план["source"], "стилістка")
+                if вид == "складання":
+                    self.assertEqual(план["value"]["base"]["chosen_by"], "stylist")
+                else:
+                    self.assertNotIn("base", план["value"])
+                self.assertNotIn("slot_roles", план["value"])
+                self.assertNotIn("kind_colours", план["value"])
+                if вид == "опис":
+                    self.assertNotIn("colour_kinds", план["value"])
+                    self.assertNotIn("colour_kinds", тіло["knowledge_legend"])
+                else:
+                    self.assertEqual(план["value"].pop("colour_kinds", None), ["shoes", "bag", "scarf", "belt"])
+                    if вид == "складання":
+                        self.assertNotIn("colour_kinds", тіло["knowledge_legend"])
+                    else:
+                        пояснення = тіло["knowledge_legend"].pop("colour_kinds")
+                        self.assertEqual(пояснення, "Planned alternatives for one accent, not proof of it.")
+                self.assertEqual(тіло, вихідний)
+                self.assertEqual(формат, вихідний_формат)
+                if вид in ("ремонт", "вибір"):
+                    self.assertEqual(тіло["set"]["offered_outfits"], [о.номер for о in образи])
+                    колонки = тіло["candidates"]["cols"]
+                    барви = {р[колонки.index("n")]: р[колонки.index("scheme_colour")]
+                             for р in тіло["candidates"]["rows"]}
+                    self.assertEqual(set(барви), set(адреси.values()))
+                    self.assertEqual(барви[адреси["bright"]], "accent")
+                    self.assertEqual(барви[адреси["quiet"]], "neutral")
+
+        її_вибір = dict(палітра, місце_акценту="other_accessories", схема_стилістки=False,
+                        вибір_кольору=dict(палітра["вибір_кольору"], база_стилістки=False, обрала={"base": "her"}))
+        for вид in ("складання", "ремонт", "вибір"):
+            with self.subTest(авторство=вид):
+                тіло, _ = дріт(вид, день(її_вибір, "код"))
+                план = тіло["person"]["palette"]
+                self.assertEqual(план["source"], "код")
+                self.assertEqual(план["value"].get("colour_kinds"), ["shoes", "bag", "scarf", "belt"])
+                if вид == "складання":
+                    self.assertEqual(план["value"]["base"]["chosen_by"], "her")
+                else:
+                    self.assertNotIn("base", план["value"])
+
+        описи_картки = []
+        образ = образи[0]
+        for ситуація in (з_місцем, без_місця):
+            склад = картка.зібрати(образ, вироки[образ.ід], None, кандидати, (), ситуація=ситуація)
+            обмін = руки._обмін("опис", кандидати, ситуація, {}, {"мова_картки": "uk"}, [],
+                                образи=(образ,), вироки=вироки, склад_картки=склад)
+            вміст = next(обмін).модель["messages"][0]["content"]
+            обмін.close()
+            self.assertIn("facts", json.loads(вміст))
+            self.assertNotIn("colour_kinds", вміст)
+            описи_картки.append(вміст)
+        self.assertEqual(*описи_картки)
+
+        з_металом = replace(з_місцем, план=dict(з_місцем.план_палітри, самозвіт={"метал": "срібло"}))
+        тіло, _ = дріт("опис", з_металом)
+        self.assertEqual(тіло["person"]["palette"], {"metal": "silver", "metal_from": "her_words"})
+        self.assertNotIn("colour_kinds", тіло["knowledge_legend"])
+
+        for факт, очікувана in (
+            (Факт(НЕВІДОМО), "unknown"),
+            (Факт("тональна", "код", з_чого=("профіль.палітра",)),
+             {"value": "тональна", "source": "код", "from": ["profile.palette"]}),
+        ):
+            невідома = replace(з_місцем, виведено=dict(з_місцем.виведено, палітра_дня=факт),
+                               план=з_місцем.план_палітри)
+            for вид in ("ремонт", "вибір", "опис"):
+                with self.subTest(вид=вид, невідома=очікувана):
+                    тіло, _ = дріт(вид, невідома)
+                    self.assertEqual(тіло["person"]["palette"], очікувана)
+                    self.assertNotIn("colour_kinds", тіло["knowledge_legend"])
+
+        інші_плани = (
+            (dict(палітра, місце_акценту="none"), None),
+            (dict(палітра, місце_акценту="на_шиї"), None),
+            ({"вибір_кольору": {**палітра["вибір_кольору"], "база_за_замовчуванням": True}}, None),
+            ({"місце_акценту": "jewellery"}, ["jewelry", "earrings", "collar_necklace", "bracelet", "ring", "brooch"]),
+        )
+        for профіль, місця in інші_плани:
+            for вид in ("складання", "ремонт", "вибір", "опис"):
+                with self.subTest(вид=вид, профіль=профіль):
+                    тіло, _ = дріт(вид, день(профіль))
+                    план = тіло["person"]["palette"]["value"]
+                    self.assertEqual(план.get("colour_kinds"), місця if вид != "опис" else None)
+                    if "схема" not in профіль:
+                        for поле in ("scheme", "scheme_colours", "base", "accent_colour"):
+                            self.assertNotIn(поле, план)
+
     def test_ч4_комір_і_шарф_без_записаного_носіння(self):
         """Звіряє факт коміра й опис шарфа без носіння та мірок."""
         for ознака in ("ревер", None, "без_коміра"):
