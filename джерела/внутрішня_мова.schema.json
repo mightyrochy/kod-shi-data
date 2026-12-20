@@ -9230,6 +9230,10 @@
           "description": "a required family is missing from the visible outfit. In a triad, each family needs a large item. In a complementary pair, one family may be a small accent or muted. Check missing for the absent families and accessories_only for those seen only on accessories."
          },
          {
+          "const": "scheme_complementary_pair_not_muted_for_soft_portrait",
+          "description": "the soft portrait calls for muted colours at both poles of the chosen complementary pair, including repeats. Items are the visibly unmuted carriers. A suggestion only."
+         },
+         {
           "const": "scheme_family_fix",
           "description": "what to do for the scheme's family (values: family — the family's word; action — replace: replace an item in the slot with it, add_layer: add it as a layer, rebuild: a separate top and bottom instead of a whole item, elsewhere: it exists only in slots this outfit does not have, assortment_gap: the selection has no large items of this family, and that is not a choice against the scheme; slot — slot code)"
          },

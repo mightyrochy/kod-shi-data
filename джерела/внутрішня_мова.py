@@ -2859,6 +2859,9 @@ def _опис_keep_by():
                                             "each family needs a large item. In a complementary pair, one family "
                                             "may be a small accent or muted. Check missing for the absent families "
                                             "and accessories_only for those seen only on accessories.",
+    "scheme_complementary_pair_not_muted_for_soft_portrait": "the soft portrait calls for muted colours at both "
+                                                            "poles of the chosen complementary pair, including repeats. "
+                                                            "Items are the visibly unmuted carriers. A suggestion only.",
     "scheme_family_fix": "what to do for the scheme's family (values: family — the family's word; action — "
                          "replace: replace an item in the slot with it, add_layer: add it as a layer, "
                          "rebuild: a separate top and bottom instead of a whole item, elsewhere: it exists "
