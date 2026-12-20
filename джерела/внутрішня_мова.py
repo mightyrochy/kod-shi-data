@@ -1411,7 +1411,7 @@ def _опис_keep_by():
     "why_her_contrast": "because it keeps her own light-dark contrast of the face",
     "why_her_eyes": "because it echoes or sets off her eye colour",
     "why_her_undertone": "because it is on the same warm or cool side as her colouring",
-    "why_her_hair": "because it suits her hair colour",
+    "why_her_hair": "taking her hair into account",
     "why_her_metal": "because it suits her jewellery metal today or the metal that suits her",
     "why_goal_flatter": "because the outfit should flatter her",
     "why_goal_conceal": "because it draws the eye away from the body zone she named, or, when she named "

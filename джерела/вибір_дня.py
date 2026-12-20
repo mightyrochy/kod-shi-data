@@ -32,7 +32,7 @@ from ядро.її_барви import колорит, МЕТАЛИ_ПРИКРАС
 ПРИЧИНИ = {
     "why_her_eyes": "echoes a colour family of her eyes in the base or accent",
     "why_her_undertone": "sits on the warm or cool side of her colouring",
-    "why_her_hair": "works with the colour of her hair",
+    "why_her_hair": "considers her hair",
     "why_her_metal": "goes with the metal of her jewellery today or the metal that suits her face",
     "why_goal_flatter": "the look should flatter her",
     "why_goal_conceal": "the look draws the eye away from the zones in «goal_zones», or, without them, "
@@ -227,6 +227,9 @@ def _оголошення():
                              "saturation band from the block name (any: ungraded), \"neutral\" — true for the neutrals "
                              "of the corpus, including named neutrals with a hue family",
                     треба=True),
+            ЗП.Поле("hair_neutral_comparison", "stated or estimated hair depth and neutral examples for comparing "
+                    "lightness only. Keep deliberate contrast available. This evidence does not establish a hue match "
+                    "or colour temperature"),
             ЗП.Поле("accent_families", "hue families for the accent of neutrals_plus_accent"),
             ЗП.Поле("fixed", "her choices of scheme, colour, saturation, accent family or accent place and their sources",
                     "keep; build around them",
@@ -274,6 +277,20 @@ def _оголошення():
     )
 
 
+def _нейтралі_за_волоссям(пер):
+    from ядро import нейтралі_волосся
+
+    факт = нейтралі_волосся.підстава(пер["особа"])
+    if факт is None:
+        return None
+    напрям = факт["lightness"]
+    схема = пер["її"]["схема"]
+    коди = [о["id"] for о in пер["основи"] if нейтралі_волосся.світлота_нейтралі(о["id"]) == напрям
+            and (схема not in кс.СХЕМИ or схема in нейтралі_волосся.схеми_нейтралі(о["id"]))]
+    return {"depth": факт["depth"], "lightness": {"світлі": "light", "темні": "dark"}[напрям],
+            "neutral_examples": коди} if коди else None
+
+
 def дані_промпта(пер):
     """Перелік → дані входу оголошення (коди й числа)."""
     її = пер["її"]
@@ -289,6 +306,7 @@ def дані_промпта(пер):
         фіксоване["sources"] = {к: походження_автора(автори.get(к, СТ.НЕВІДОМО)) for к in фіксоване}
     день = пер["день"] or None
     return dict(person=пер["особа"], case=пер["випадок"] or None, **({"day": день} if день else {}),
+                hair_neutral_comparison=_нейтралі_за_волоссям(пер),
                 schemes=пер["схеми"], bases=пер["основи"], accent_families=пер["сім_ї"], fixed=фіксоване,
                 reason_codes=dict(ПРИЧИНИ))
 
