@@ -2168,12 +2168,12 @@ def _опис_keep_by():
                          "or an addition from outside the catalogue keeps it unsaid. Repair: for an item named, "
                          "items for the same place that surely remove it, each already tried in this outfit; "
                          "taking one is your choice",
-    "outfit_value_scattered": "the large items of the outfit stand on more than three distinct steps of lightness "
-                              "for certain, each item a step of 10 on the L* scale away from every other, so the "
-                              "lightness reads as noise rather than as two or three steps (values: none). Said "
-                              "only when the records make it certain. Repair: for an item named, items for the "
-                              "same place that surely remove it, each already tried in this outfit; taking one is "
-                              "your choice",
+    "outfit_value_scattered": "at least four visible major colour surfaces are known to stand on separate lightness "
+                              "steps, with a difference of at least 10 on the L* scale between every pair in each "
+                              "confirmed group of four. Separate garments sold together count as separate surfaces "
+                              "and have one item address. The lightness reads as noise (values: none). "
+                              "Repair: for an item named, items for the same place that surely remove it, each already "
+                              "tried in this outfit; taking one is your choice",
     "outfit_tonal_hue_split": "the colour scheme chosen for the day is tonal — one hue on the large items — and the "
                               "large items named are of different hues for certain: two colours of different hue, "
                               "or two neutrals of different families, warm and cool (values: scheme — scheme "
