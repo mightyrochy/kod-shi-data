@@ -181,6 +181,34 @@ def _fixed(її):
     return фіксоване
 
 
+def підстава_акценту_очей(особа):
+    """Відомі родини очей для поради. Оцінка названої родини має власну довіру, окрему від hex."""
+    from колір_простір_надійність import MIN_TO_EMIT
+
+    очі = особа["eyes"]
+    стан = очі["status"]
+    довіра = очі.get("confidence")
+    if isinstance(довіра, dict):
+        довіра = довіра.get("hue")
+    родини = спільні_родини(кс.СІМ_Ї, очі.get("families") or ())
+    if (стан not in ("measured", "self_report", "estimate") or (стан == "estimate" and not очі.get("family"))
+            or not родини or (довіра or 0) < MIN_TO_EMIT):
+        return None
+    ясність = особа.get("clarity") or {}
+    мʼяка = ясність.get("value") == "soft" if ясність.get("value") and (
+        ясність.get("confidence") or 0) >= MIN_TO_EMIT else None
+    глибина = очі.get("depth") or {}
+    if глибина.get("value") not in ("light", "deep") or (глибина.get("confidence") or 0) < MIN_TO_EMIT:
+        глибина = None
+    return {"families": родини, "source": очі["source"], "status": стан, "confidence": довіра,
+            "soft_portrait": мʼяка, "eye_depth": глибина}
+
+
+def спільні_родини(перші, другі):
+    """Стик може належати кільком родинам. Порада називає лише спільні."""
+    return sorted(set(перші).intersection(другі))
+
+
 def перелік(вхід):
     """Усе, з чого складено крок 1 і чим судить крок 2: людина, день, схеми, основи, її вже обране."""
     from ядро.її_барви import колір_профілю
@@ -194,7 +222,7 @@ def перелік(вхід):
     очі = портрет["eyes"].get("families") or ()
     сім_ї = sorted(кс.СІМ_Ї, key=lambda сім_я: сім_я not in очі)
     return {"її": її, "особа": портрет, "випадок": випадок, "день": день, "схеми": схеми(),
-            "основи": основи(її["гама"], її["схема"]), "сім_ї": сім_ї}
+            "основи": основи(її["гама"], її["схема"]), "сім_ї": сім_ї, "акцент_очей": підстава_акценту_очей(портрет)}
 
 
 # ── КРОК 1: ПРОМПТ ──────────────────────────────────────────────────────────
@@ -228,6 +256,10 @@ def _оголошення():
                              "of the corpus, including named neutrals with a hue family",
                     треба=True),
             ЗП.Поле("accent_families", "hue families for the accent of neutrals_plus_accent"),
+            ЗП.Поле("eye_accent", "the same evidence used for the eye-family swatch suggestion on her screen: "
+                                  "shared hue families, source, status and confidence, soft_portrait and eye_depth "
+                                  "when supported. Light eye depth suggests lighter swatches and deep suggests darker "
+                                  "ones in the same chosen saturation band"),
             ЗП.Поле("fixed", "her choices of scheme, colour, saturation, accent family or accent place and their sources",
                     "keep; build around them",
                     без="No fixed constraints."),
@@ -244,7 +276,10 @@ def _оголошення():
             "as an invitation to decide from the rest of her day. Give why_her_words only for an actual request she made.",
             "Use the scheme order as guidance. Eyes can echo in an accent, hair in a neutral, and skin in her white. "
             "For neutrals_plus_accent choose a base marked neutral. Pick the single accent family separately. "
-            "Consider the eye families first and keep the other families available.",
+            "Consider the eye families first and keep the other families available. When giving the eye-accent "
+            "suggestion from eye_accent, explain the shared family. An eye family does not establish an exact iris "
+            "colour match. Without eye_accent there is no reliable basis for this specific swatch suggestion. "
+            "With soft_portrait true, muted colours can be suggested within her choices.",
             "At conversational distance, lighter eyes point towards cooler, lighter and softer clothing colours. Darker "
             "eyes point towards warmer, deeper and more saturated colours. Treat these as directions, using only iris "
             "evidence she has. A tan changes surface colour and leaves her undertone unchanged. Use current hair "
@@ -290,7 +325,7 @@ def дані_промпта(пер):
     день = пер["день"] or None
     return dict(person=пер["особа"], case=пер["випадок"] or None, **({"day": день} if день else {}),
                 schemes=пер["схеми"], bases=пер["основи"], accent_families=пер["сім_ї"], fixed=фіксоване,
-                reason_codes=dict(ПРИЧИНИ))
+                eye_accent=пер.get("акцент_очей"), reason_codes=dict(ПРИЧИНИ))
 
 
 def промпт(вхід):

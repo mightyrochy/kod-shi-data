@@ -636,6 +636,20 @@ button.як-слово{min-height:24px;background:none;border:0;padding:0;font:i
 .стрічка i.порожня{border:1px dashed var(--межа-темна);background:none}
 .стрічка-підпис{font-size:13px;color:var(--олівець)}
 /* основа — віяло вікон: зразок великий, назва під ним */
+#пал-акцент-очей .поле-назва{margin:0 0 6px}
+#пал-акцент-пояснення{margin:0}
+#пал-акцент-зразки{flex-wrap:nowrap;align-items:stretch;overflow-x:auto;padding:4px 2px 8px;
+  scrollbar-width:thin;scrollbar-color:var(--олівець) transparent}
+#пал-акцент-зразки:empty{display:none}
+#пал-акцент-зразки .чип{display:flex;flex:0 0 clamp(126px,34vw,145px);flex-direction:column;align-items:stretch;
+  justify-content:flex-start;gap:6px;padding:7px 8px 9px;border-radius:9px;font-size:.84rem;line-height:1.3;
+  text-align:left;white-space:normal;background:var(--аркуш);color:var(--чорнило);overflow:hidden}
+#пал-акцент-зразки .чип.вибр{border-color:var(--чорнило);box-shadow:inset 0 0 0 1px var(--чорнило)}
+#пал-акцент-зразки .чип.вибр::before{content:none}
+#пал-акцент-зразки .чип .зразки{display:block}
+#пал-акцент-зразки .чип .зразки i{display:block;width:100%;height:46px;border-radius:4px;clip-path:none}
+#пал-акцент-зразки small{display:block;color:var(--олівець);font-size:.9em}
+
 #пал-основа,#пал-основа details>.ряд{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:12px 0 0}
 #пал-основа details{grid-column:1/-1;width:100%;margin-top:6px}
 #пал-основа details>summary{font-size:14px;color:var(--чорнило);cursor:pointer;list-style:none;padding:8px 0;

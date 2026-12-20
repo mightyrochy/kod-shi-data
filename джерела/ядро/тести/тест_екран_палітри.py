@@ -11,7 +11,7 @@ from ядро.відтінки import ВІДТІНКИ
 from ядро.кольори_схеми import СХЕМИ
 from ядро.палітра_дня import з_вибором, кольори_вибору, портрет_і_палітра
 from ядро.ситуація import порожня
-from вибір_дня import прийняти
+from вибір_дня import блок_дротом, дані_промпта, перелік, прийняти
 
 
 class ЕкранПалітри(unittest.TestCase):
@@ -28,6 +28,71 @@ class ЕкранПалітри(unittest.TestCase):
         self.assertEqual({(з["code"], з["choice"], з["rank"], з["values"]["value"]) for з in заяви},
                          {("palette_choice_part", "pending", None, None)})
         self.assertNotIn("пал-нота", стан["повідомлення"])
+
+    def test_порада_за_відомою_родиною_очей_не_міняє_переліку(self):
+        зелений = json.loads(bridge.виклик("палітри", {"колір_очей": "green"}))
+        синій = json.loads(bridge.виклик("палітри", {"колір_очей": "blue"}))
+        self.assertEqual(зелений["основи"], синій["основи"])
+        self.assertEqual(зелений["акцент_очей"]["families"], ["green"])
+        self.assertEqual(синій["акцент_очей"]["families"], ["blue"])
+        self.assertNotEqual(зелений["акцент_очей"]["зразки"], синій["акцент_очей"]["зразки"])
+
+    def test_порада_утримує_ненадійний_або_відсутній_колір(self):
+        for колір in ({}, {"очі": "#759087"}, {"очі": "#759087", "source": "uncontrolled"},
+                      {"очі": "#77aee5", "колір_очей": "blue", "колорит": {
+                          "поля": {"skin_depth": "mid_deep", "hair_depth": "deep", "eye_family": None},
+                          "невідомо": {"eye_family": "hidden"}}}):
+            with self.subTest(колір=колір):
+                меню = json.loads(bridge.виклик("палітри", колір))
+                self.assertIsNone(меню["акцент_очей"])
+                self.assertEqual(sum(map(len, меню["основи"].values())), len(ВІДТІНКИ))
+
+    def test_порада_спільна_зі_стилісткою_і_шанує_стик_та_нейтралі(self):
+        колір = {"очі": "#5b98b8", "source": "spectro"}
+        меню = json.loads(bridge.виклик("палітри", колір))
+        порада = меню["акцент_очей"]
+        self.assertEqual((порада["families"], порада["source"], порада["status"]),
+                         (["blue", "blue_green"], "spectro", "measured"))
+        спільна = дані_промпта(перелік(колір))["eye_accent"]
+        self.assertEqual(спільна, {к: порада[к] for к in спільна})
+        очікувані = {код for код in ВІДТІНКИ if not (блок := блок_дротом(код))["neutral"]
+                     and set(блок["families"]).intersection(спільна["families"])}
+        self.assertEqual(set(порада["зразки"]), очікувані)
+        self.assertTrue(any(len(назви) == 2 for назви in порада["зразки"].values()))
+        self.assertIsNone(дані_промпта(перелік({"очі": "#759087"}))["eye_accent"])
+
+    def test_її_відповідь_переважає_старий_зразок_і_мякість_окрема_від_родини(self):
+        поля = {"skin_depth": "mid_deep", "hair_depth": "deep", "eye_family": "green"}
+        колір = {"очі": "#77aee5", "колір_очей": "blue", "колорит": {"поля": поля, "слово": ["eye_family"]}}
+        поради = []
+        for ясність in (None, "clear", "soft"):
+            поля["clarity"] = ясність
+            порада = json.loads(bridge.виклик("палітри", колір))["акцент_очей"]
+            self.assertEqual((порада["families"], порада["source"], порада["status"]),
+                             (["green"], "self_report", "self_report"))
+            поради.append(порада)
+        self.assertEqual([п["soft_portrait"] for п in поради], [None, False, True])
+        self.assertTrue(all(п["зразки"] == поради[0]["зразки"] for п in поради))
+
+    def test_напрям_світлоти_не_змінює_гаму_чи_перелік_споріднених_зразків(self):
+        for родина, глибина, ясність, очікувані in (
+            ("brown", "deep", "soft", {"dark_reddish_brown", "dark_yellowish_pink", "dark_grayish_reddish_brown"}),
+            ("blue", "light", "clear", {"pale_blue", "very_pale_purple"}),
+        ):
+            with self.subTest(родина=родина, глибина=глибина):
+                поля = {"skin_depth": "mid_deep", "hair_depth": "deep", "eye_family": родина,
+                        "eye_depth": глибина, "clarity": ясність}
+                колір = {"колорит": {"поля": поля}}
+                меню = json.loads(bridge.виклик("палітри", колір))
+                порада = меню["акцент_очей"]
+                self.assertEqual(порада["eye_depth"]["value"], глибина)
+                self.assertLessEqual(очікувані, set(порада["за_світлотою"]))
+                self.assertLess(set(порада["за_світлотою"]), set(порада["зразки"]))
+                поля.pop("eye_depth")
+                без_глибини = json.loads(bridge.виклик("палітри", колір))
+                self.assertEqual(меню["основи"], без_глибини["основи"])
+                self.assertEqual(порада["зразки"], без_глибини["акцент_очей"]["зразки"])
+                self.assertEqual(без_глибини["акцент_очей"]["за_світлотою"], [])
 
     def test_рішення_та_кольори_плану_на_екрані(self):
         прийнято = прийняти({"шкіра": ["#deb295"], "волосся": ["#e5cd99"], "очі": "#759087"},
