@@ -10,7 +10,7 @@ from pathlib import Path
 
 from внутрішня_мова import ПОТРЕБИ
 from .драбина import ДРАБИНА, ГІЛКИ, ЩАБЛІ
-from .читач import ЦІЛЕ, ПОЛЯ, Межа, Хибне
+from .читач import ЦІЛЕ, ПОЛЯ, БезПропусків, Межа, Хибне
 
 
 with Path(__file__).with_name("дані").joinpath("ситуація_v1.json").open(encoding="utf-8") as _файл:
@@ -207,6 +207,9 @@ def схема(інструменти=None):
     for варіант in виклик.get("oneOf", ()):
         опис = варіант["properties"]
         аргументи = опис["args"]
+        if інструменти.get("палітра_підготовлена") and опис["name"].get("const") == "set_palette":
+            аргументи = БезПропусків({**аргументи, "required": ["base"]})
+            опис = {**опис, "args": аргументи}
         обовʼязкові = ["name", "args"] if аргументи.get("required") else ["name"]
         варіанти.append(_обʼєкт(опис, *обовʼязкові))
     наміри = [_обʼєкт({"intent": {"const": "not_requested"}}, "intent")]
