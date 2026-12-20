@@ -637,6 +637,7 @@ button.як-слово{min-height:24px;background:none;border:0;padding:0;font:i
 .стрічка-підпис{font-size:13px;color:var(--олівець)}
 /* основа — віяло вікон: зразок великий, назва під ним */
 #пал-основа,#пал-основа details>.ряд{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:12px 0 0}
+#пал-брак-тону{grid-column:1/-1}
 #пал-основа details{grid-column:1/-1;width:100%;margin-top:6px}
 #пал-основа details>summary{font-size:14px;color:var(--чорнило);cursor:pointer;list-style:none;padding:8px 0;
   text-decoration:underline;text-decoration-color:var(--золото);text-underline-offset:4px}

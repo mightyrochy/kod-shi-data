@@ -57,6 +57,7 @@ const схемаСловомП = схема => схема === 'нейтрали+
 
 function намалюватиПалітру(){
   if (!ПАЛІТРА) return;
+  const фокус = document.activeElement?.dataset?.ключ;
   const з = зрізВиборуПалітриП();
   const акцент = з.кольори?.обраний_акцент;
   const го = $('пал-основа'); го.innerHTML = '';
@@ -77,6 +78,41 @@ function намалюватиПалітру(){
     гс.appendChild(чипПалітри('палітра-схема', схема, схемаСловомП(схема) + (стилістка ? ' · стилістка' : ''),
       з.ог && з.схема === схема, null, стилістка ? 'стилістка' : null));
   }
+  $('пал-брак-тону')?.remove();
+  if (з.бракує_тону){
+    const пояснення = елЖінціП('div', 'підказка',
+      'Від цієї основи не виходить побудувати обрану схему. Спробуй кольорову основу, щоб побачити поєднання.');
+    пояснення.id = 'пал-брак-тону';
+    const вибрані = [го, гс].map(ряд => ряд.querySelector('.чип.вибр[data-ключ]'));
+    const робочаОбласть = $('mirror-work');
+    const межі = робочаОбласть?.getBoundingClientRect();
+    const верх = межі?.height ? межі.top : 0, низ = межі?.height ? межі.bottom : window.innerHeight;
+    const видно = ч => {
+      if (!ч) return false;
+      const п = ч.getBoundingClientRect();
+      return п.height > 0 && п.bottom > верх && п.top < низ;
+    };
+    const чип = вибрані.find(ч => видно(ч) && ч.dataset.ключ === фокус) || вибрані.find(видно);
+    if (чип){
+      const чипи = [...чип.parentElement.children].filter(ч => ч.dataset.ключ?.startsWith('палітра-основа:'));
+      const і = чипи.indexOf(чип);
+      const колонки = і < 0 ? 1 : getComputedStyle(го).gridTemplateColumns.split(' ').length;
+      const перший = і < 0 ? чип : чипи[і - і % колонки];
+      const останній = і < 0 ? чип : чипи[Math.min(чипи.length - 1, і - і % колонки + колонки - 1)];
+      останній.after(пояснення);
+      if (пояснення.getBoundingClientRect().bottom > низ){
+        перший.before(пояснення);
+      }
+      чип.setAttribute('aria-describedby', пояснення.id);
+      const ч = чип.getBoundingClientRect(), п = пояснення.getBoundingClientRect();
+      if (межі?.height && Math.max(ч.bottom, п.bottom) - Math.min(ч.top, п.top) <= межі.height){
+        const зсув = Math.max(0, ч.bottom - низ, п.bottom - низ) || Math.min(0, ч.top - верх, п.top - верх);
+        if (зсув) робочаОбласть.scrollTop += зсув > 0 ? Math.ceil(зсув) : Math.floor(зсув);
+      }
+    }else{
+      $('пал-стан').after(пояснення);
+    }
+  }
   $('пал-роль')?.remove();
   if (акцент){
     const пояснення = елЖінціП('div', 'підказка',
@@ -96,6 +132,15 @@ function намалюватиПалітру(){
   намалюватиПідтонПалітри(ПАЛІТРА.підтон);
 }
 Екран.малювач('палітра', ['палітра'], () => наМісціПалітри(намалюватиПалітру));
+$('mirror-work')?.addEventListener('scroll', е => {
+  if (е.currentTarget.scrollTop !== 0 || режимЕкрана() !== 'палітра') return;
+  const пояснення = $('пал-брак-тону'), підсумок = $('пал-стан');
+  if (пояснення && підсумок && пояснення.previousElementSibling !== підсумок){
+    const чип = пояснення.parentElement.querySelector('[aria-describedby="пал-брак-тону"]');
+    чип?.removeAttribute('aria-describedby');
+    підсумок.after(пояснення);
+  }
+}, {passive: true});
 
 function карткаПалітриП(к, код){
   if (!ПАЛІТРА){ к.appendChild(ел('div')).textContent = НАПИСИ_СТАНУ_ПАЛІТРИ[код] || ''; return к; }

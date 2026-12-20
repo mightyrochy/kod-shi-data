@@ -18,6 +18,7 @@
 ЩО ВОНА САМА СКАЗАЛА — її: схема, основа, гама, сім'я акценту, місце акценту стоять у `fixed`, вибір цього не міняє.
 ЩО СТИЛІСТКА НЕ ДАЛА — «не обрано» (`обрала = code_rank`: ні вона, ні стилістка). План дня бере лише відомі частини."""
 import json
+from functools import lru_cache
 
 from колір_простір_перетворення import hx, lch
 
@@ -51,9 +52,12 @@ assert set(_НА_ДРОТІ) == set(кс.СХЕМИ)
 _НЕМА = (None, "", [], {}, "unknown", "невідомо", "not_said")
 
 
-def схеми():
-    """П'ять схем K-COL-03 у порядку надійності корпусу — кодами, без рангу."""
-    return [_НА_ДРОТІ[с] for с in кс.СХЕМИ]
+def схеми(її=None):
+    """Схеми K-COL-03 у порядку корпусу, для фіксованої барви — лише здійсненні."""
+    from ядро.палітра_дня import кольори_вибору
+
+    return [_НА_ДРОТІ[с] for с in кс.СХЕМИ if not її or її["схема"] or not її["база_hex"]
+            or кольори_вибору(с, її["вк"], її["сім_я_акценту"]) is not None]
 
 
 def _гама_дротом(код):
@@ -72,6 +76,15 @@ def блок_дротом(код):
             "neutral": кс.нейтраль_коду(код).роль == "так"}
 
 
+@lru_cache(maxsize=len(ВІДТІНКИ) * len(кс.СХЕМИ))
+def _блок_дає_кольори_схеми(код, схема):
+    """Спільний розрахунок для скінченних пар схеми й словникового блоку."""
+    from ядро.палітра_дня import кольори_вибору
+
+    вибір = {"база": код, "база_hex": ВІДТІНКИ[код]["hex"]}
+    return кольори_вибору(схема, вибір) is not None
+
+
 def _перешкода_основі(блок, схема, гама):
     """Роль у K-COL-03 і K-PAL-06 перевіряємо за тими ж ознаками блоку, які читає пул.
 
@@ -80,11 +93,10 @@ def _перешкода_основі(блок, схема, гама):
     """
     if схема == кс.СХЕМА_АКЦЕНТ and not блок["neutral"]:
         return "accent_scheme_requires_neutral_base"
-    if not блок["families"]:
-        if not блок["neutral"]:
-            return "base_without_hue"
-        if схема and схема not in (кс.СХЕМА_АКЦЕНТ, "тональна"):
-            return "neutral_base_outside_scheme"
+    if not блок["families"] and not блок["neutral"]:
+        return "base_without_hue"
+    if схема in кс.СХЕМИ and not _блок_дає_кольори_схеми(блок["id"], схема):
+        return "neutral_base_outside_scheme"
     смуга = _ГАМА_КОД.get(гама)
     if смуга and not блок["neutral"] and блок["saturation"] != смуга:
         return "base_outside_saturation"
@@ -193,7 +205,7 @@ def перелік(вхід):
     портрет = колорит(риси, самозвіт(нормалізувати_вхід(вхід)))
     очі = портрет["eyes"].get("families") or ()
     сім_ї = sorted(кс.СІМ_Ї, key=lambda сім_я: сім_я not in очі)
-    return {"її": її, "особа": портрет, "випадок": випадок, "день": день, "схеми": схеми(),
+    return {"її": її, "особа": портрет, "випадок": випадок, "день": день, "схеми": схеми(її),
             "основи": основи(її["гама"], її["схема"]), "сім_ї": сім_ї}
 
 
@@ -220,8 +232,7 @@ def _оголошення():
             ЗП.Поле("case", "her words, wishes, refusals, intent, jewellery and makeup for today, with their sources. "
                             "For not_said, she left this to your judgment. Treat unknown facts as missing evidence"),
             ЗП.Поле("day", "the occasion and stages of her day, weather, season, light and dress code with their sources"),
-            ЗП.Поле("schemes", "the five colour schemes, in the corpus order of reliability: the first is the most "
-                               "reliable", треба=True),
+            ЗП.Поле("schemes", "colour schemes available to you, in the corpus order of reliability", треба=True),
             ЗП.Поле("bases", "base colours (the main colour of the look): id (the ISCC-NBS colour block, its English "
                              "name), families (the hue families of the wheel; empty: no hue), lightness L* 0-100, "
                              "saturation band from the block name (any: ungraded), \"neutral\" — true for the neutrals "
@@ -424,10 +435,12 @@ def прийняти(вхід, відповідь=None, без_моделі=None
         обрала["scheme"] = ХТО_ВОНА
     elif об.get("scheme"):
         код = _З_ДРОТУ.get(str(об.get("scheme") or "").strip())
-        if код:
-            схема, обрала["scheme"] = код, ХТО_СТИЛІСТКА
-        else:
+        if not код:
             відхилено.append("scheme_outside_list:%s · taken=none" % (об.get("scheme") or "none"))
+        elif _НА_ДРОТІ[код] not in пер["схеми"]:
+            відхилено.append(f"scheme_requires_base_hue:{_НА_ДРОТІ[код]} · taken=none")
+        else:
+            схема, обрала["scheme"] = код, ХТО_СТИЛІСТКА
     обрала.setdefault("scheme", ХТО_КОД)
 
     # ГАМА — окремий вибір жінки чи стилістки.
@@ -455,6 +468,13 @@ def прийняти(вхід, відповідь=None, без_моделі=None
             обрала["base"] = ХТО_СТИЛІСТКА
             причини["base"] = _причини(об.get("base_reasons"), "base", блок, пер, відхилено)
     обрала.setdefault("base", ХТО_ВОНА if "base" not in лишила else ХТО_КОД)
+
+    if обрала["scheme"] == ХТО_СТИЛІСТКА and схема != "тональна" and "base" in лишила and основа is None:
+        from ядро.палітра_дня import кольори_вибору
+
+        if кольори_вибору(схема, {}) is None:
+            відхилено.append(f"scheme_requires_base_hue:{_НА_ДРОТІ[схема]} · taken=none")
+            схема, обрала["scheme"] = None, ХТО_КОД
 
     # СІМ'Я АКЦЕНТУ (лише «нейтралі + акцент»)
     сім_я = її["сім_я_акценту"]
