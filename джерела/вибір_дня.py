@@ -219,10 +219,11 @@ def перелік(вхід):
     риси = features(д, неповний_портрет=not повний)[0]
     випадок, день = _випадок_і_день(вхід)
     портрет = колорит(риси, самозвіт(нормалізувати_вхід(вхід)))
-    очі = портрет["eyes"].get("families") or ()
+    акцент_очей = підстава_акценту_очей(портрет)
+    очі = (акцент_очей or {}).get("families", ())
     сім_ї = sorted(кс.СІМ_Ї, key=lambda сім_я: сім_я not in очі)
     return {"її": її, "особа": портрет, "випадок": випадок, "день": день, "схеми": схеми(),
-            "основи": основи(її["гама"], її["схема"]), "сім_ї": сім_ї, "акцент_очей": підстава_акценту_очей(портрет)}
+            "основи": основи(її["гама"], її["схема"]), "сім_ї": сім_ї, "акцент_очей": акцент_очей}
 
 
 # ── КРОК 1: ПРОМПТ ──────────────────────────────────────────────────────────
@@ -276,9 +277,10 @@ def _оголошення():
             "as an invitation to decide from the rest of her day. Give why_her_words only for an actual request she made.",
             "Use the scheme order as guidance. Eyes can echo in an accent, hair in a neutral, and skin in her white. "
             "For neutrals_plus_accent choose a base marked neutral. Pick the single accent family separately. "
-            "Consider the eye families first and keep the other families available. When giving the eye-accent "
-            "suggestion from eye_accent, explain the shared family. An eye family does not establish an exact iris "
-            "colour match. Without eye_accent there is no reliable basis for this specific swatch suggestion. "
+            "When eye_accent is present, consider its families first and keep the other families available. "
+            "Use eye_accent as evidence for why_her_eyes in the scheme or base. "
+            "Explain a shared family from eye_accent as a related colour. An eye family does not establish an exact "
+            "iris colour match. If eye_accent is missing, use the general family list and the other evidence. "
             "With soft_portrait true, muted colours can be suggested within her choices.",
             "At conversational distance, lighter eyes point towards cooler, lighter and softer clothing colours. Darker "
             "eyes point towards warmer, deeper and more saturated colours. Treat these as directions, using only iris "
@@ -359,10 +361,11 @@ def _факт_особи(*назви):
 
 
 def _очі(ч, обране, пер):
-    """Причина «очі»: сім'я основи чи акценту — серед сімей очей (K-PAL-02)."""
-    очі = set((пер["особа"].get("eyes") or {}).get("families") or ())
-    свої = set((обране or {}).get("families") or ())
-    return bool(очі & свої), "%s_families=%s · eyes=%s" % (ч, ",".join(sorted(свої)) or "none", ",".join(sorted(очі)) or "none")
+    """Причина «очі» потребує спільної родини з тією самою підставою, що й підказка екрана (K-PAL-02)."""
+    очі = (пер.get("акцент_очей") or {}).get("families", ())
+    свої = (обране or {}).get("families") or ()
+    return bool(спільні_родини(очі, свої)), "%s_families=%s · eyes=%s" % (
+        ч, ",".join(sorted(свої)) or "none", ",".join(очі) or "none")
 
 
 def _мета(код):

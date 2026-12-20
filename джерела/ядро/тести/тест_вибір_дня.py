@@ -82,8 +82,16 @@ class ПерелікБезРангів(unittest.TestCase):
         очі = пер["особа"]["eyes"]
         self.assertEqual(очі["estimate_hex"], "#759087")
         self.assertNotIn("lightness", очі)
-        self.assertEqual(пер["сім_ї"][:len(очі["families"])], очі["families"])
-        self.assertCountEqual(пер["сім_ї"], кс.СІМ_Ї)
+        self.assertIsNone(пер["акцент_очей"])
+        self.assertEqual(пер["сім_ї"], list(кс.СІМ_Ї))
+
+    def test_порядок_родин_акценту_залежить_від_надійної_підстави(self):
+        for джерело, родини in (("model_hex", ()), ("uncontrolled", ()), ("spectro", ("blue_green", "green"))):
+            with self.subTest(джерело=джерело):
+                перелік = ВД.перелік(_вхід(source=джерело))
+                self.assertEqual((перелік["акцент_очей"] or {}).get("families", []), list(родини))
+                очікувані = [*родини, *(сім_я for сім_я in кс.СІМ_Ї if сім_я not in родини)]
+                self.assertEqual(ВД.дані_промпта(перелік)["accent_families"], очікувані)
 
     def test_промпт_без_рангів_ваг_і_нотаток_коду(self):
         р = ВД.вибір_палітри(_вхід())
@@ -169,11 +177,31 @@ class ПрийманняВідповіді(unittest.TestCase):
 
     def test_очі_причина_схеми_за_сім_єю_акценту(self):
         """K-PAL-02: «очі» — сім'я акценту (чи основи) серед сімей очей; стенд: очі blue_green і green."""
-        р = _крок2(_вхід(), scheme="neutrals_plus_accent", base="black", accent="blue_green",
+        вхід = _вхід(source="spectro")
+        р = _крок2(вхід, scheme="neutrals_plus_accent", base="black", accent="blue_green",
                    scheme_reasons=["why_her_eyes"])
         self.assertEqual(р["вибір"]["причини"]["scheme"], ["why_her_eyes"])
-        р = _крок2(_вхід(), scheme="neutrals_plus_accent", base="black", accent="red", scheme_reasons=["why_her_eyes"])
+        р = _крок2(вхід, scheme="neutrals_plus_accent", base="black", accent="red", scheme_reasons=["why_her_eyes"])
         self.assertEqual(р["вибір"]["причини"]["scheme"], [])
+
+    def test_надійна_родина_потрібна_для_пояснення_і_схеми_і_основи(self):
+        відповідь_жінки = {"поля": {"skin_depth": "mid_deep", "hair_depth": "deep", "eye_family": "green"},
+                          "слово": ["eye_family"]}
+        for вхід, прийняті in (
+            (_вхід(source="model_hex"), []),
+            (_вхід(source="uncontrolled"), []),
+            (_вхід(source="spectro"), ["why_her_eyes"]),
+            (_вхід(колорит=відповідь_жінки, колір_очей="blue"), ["why_her_eyes"]),
+        ):
+            with self.subTest(джерело=вхід.get("source"), слово=вхід.get("колорит")):
+                р = _крок2(вхід, base="vivid_green", scheme_reasons=["why_her_eyes"], base_reasons=["why_her_eyes"])
+                вибір = р["вибір"]
+                self.assertEqual(вибір["схема"], "тональна")
+                self.assertEqual(вибір["вибір_кольору"]["база"], "vivid_green")
+                self.assertEqual(вибір["причини"], {"scheme": прийняті, "base": прийняті})
+        перелік = ВД.перелік(_вхід(колорит=відповідь_жінки, колір_очей="blue"))
+        self.assertEqual(перелік["акцент_очей"]["source"], "self_report")
+        self.assertEqual(перелік["сім_ї"][0], "green")
 
     def test_без_моделі_нічого_не_обрано_а_не_вгадано(self):
         р = ВД.вибір_палітри(dict(_вхід(), без_моделі="мережа"))
