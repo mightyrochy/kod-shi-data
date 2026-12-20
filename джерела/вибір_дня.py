@@ -91,6 +91,16 @@ def _перешкода_основі(блок, схема, гама):
     return None
 
 
+def білу_основу_можна_обрати(схема, основа, акцент_чипа):
+    """Окремий вибір білого не затирає акцент у полі кольору або основу до визначення схеми."""
+    if акцент_чипа or _перешкода_основі(блок_дротом("white"), схема, None):
+        return False
+    if схема is not None or not основа:
+        return True
+    код = основа.get("база")
+    return код in ("white", "yellowish_white") and основа.get("база_hex") == ВІДТІНКИ[код]["hex"]
+
+
 def основи(гама=None, схема=None):
     """До відповіді відомі лише ті частини плану, які задала жінка."""
     return [блок for код in ВІДТІНКИ if not _перешкода_основі(блок := блок_дротом(код), схема, гама)]
@@ -219,6 +229,8 @@ def _оголошення():
                     треба=True),
             ЗП.Поле("case", "her words, wishes, refusals, intent, jewellery and makeup for today, with their sources. "
                             "For not_said, she left this to your judgment. Treat unknown facts as missing evidence"),
+            ЗП.Поле("white_preference", "her direct comparison of whites: two example shade codes, the preferred "
+                                       "code if stated, and its source. The examples are not the profile's comparison tiles"),
             ЗП.Поле("day", "the occasion and stages of her day, weather, season, light and dress code with their sources"),
             ЗП.Поле("schemes", "the five colour schemes, in the corpus order of reliability: the first is the most "
                                "reliable", треба=True),
@@ -259,6 +271,12 @@ def _оголошення():
             "complementary or triadic scheme. A base without a hue family can be used with tonal or neutrals_plus_accent.",
             "Choose saturation for the day separately from the base block. Choose a base in the selected band when "
             "it is a coloured base and she left both choices open.",
+            "Use a stated white_preference as an optional basis for a white base only if she delegated that choice "
+            "and the selected scheme accepts a hue-free base. Keep her chosen scheme, base and accent. "
+            "If the scheme needs colour families or the chosen colour is the accent, leave the whites as examples. "
+            "Skin depth, undertone and metal do not establish a personal white. "
+            "A missing preference or no perceived difference gives neither example priority. "
+            "The preference does not establish a measured effect on her skin or catalogue availability.",
         ),
         вихід="PALETTE_CHOICE",
         скелет={"scheme": "<code>", "scheme_reasons": ["<code>"], "base": "<id>", "base_reasons": ["<code>"],
@@ -300,8 +318,11 @@ def промпт(вхід):
     її = _її(вхід)
     if not треба_обрати(вхід):
         return {"нічого": True, "лишила": []}
+    from портрет_вхід import підстава_білого
+
     пер = перелік(вхід)
-    return {"промпт": json.dumps(ЗП.зібрати(_оголошення(), дані_промпта(пер)), ensure_ascii=False),
+    дані = {**дані_промпта(пер), "white_preference": підстава_білого(вхід)}
+    return {"промпт": json.dumps(ЗП.зібрати(_оголошення(), дані), ensure_ascii=False),
             "лишила": _що_лишила(її), "схем": len(пер["схеми"]), "основ": len(пер["основи"])}
 
 

@@ -293,6 +293,26 @@ def нормалізувати_вхід(d):
     return d
 
 
+def підстава_білого(вхід):
+    """Пряма відповідь про білий, через ту саму нормалізацію, що й решта драпірування."""
+    from face_features import відповідь_каналу
+
+    драп = вхід.get("самозвіт") or вхід.get("драп_сирий") or вхід.get("драп")
+    білий = нормувати_елісітацію(драп)["самозвіт"].get("білий")
+    напрям = відповідь_каналу("білий", білий)
+    приклади = ["white", "yellowish_white"]
+    if напрям:
+        if напрям > 0:
+            приклади.reverse()
+        return {"status": "preferred", "preferred": приклади[0], "examples": приклади, "source": "self_report"}
+    відповідь = str(білий or "").strip().lower()
+    if відповідь in ("не бачу різниці", "однаково", "обидва", "both", "no_difference"):
+        return {"status": "no_difference", "preferred": None, "examples": приклади, "source": "self_report"}
+    стан = "unsure" if напрям == 0 else "unknown"
+    return {"status": стан, "preferred": None, "examples": приклади,
+            "source": "self_report" if стан == "unsure" else None}
+
+
 def застосувати_паспорт(d):
     """Паспорт випадку — єдине джерело випадку для коду, чотирьох рук, опису й журналу.
     Що не заповнене — з обраного сценарію (дефолти вже в pipeline.паспорт_з_json)."""
