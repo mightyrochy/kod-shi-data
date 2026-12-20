@@ -705,6 +705,163 @@ async function звіритиЧатМіжЕкранами(){
   } finally { ядро.закрити(); дом.window.close(); }
 }
 
+async function звіритиПозиціїРучнихОбразів(){
+  розділ("Однакові номери речей у різних ручних образах");
+  const річ = (name, шлях) => ({
+    id:"a1", name, price:120, slot:"other",
+    image:"https://fixture.invalid/"+шлях+".jpg", url:"https://fixture.invalid/"+шлях
+  });
+  const парасоля = річ("Парасоля","umbrella"), колготки = річ("Колготки","tights");
+  for(const [зворотний,єЧернетка] of [[false,false],[true,false],[false,true],[true,true]]){
+    const {дом,w,d,помилки}=сторінка({url:"https://mightyrochy.github.io/kod-shi-data/показ.html#модель_мови=нема"});
+    try{
+      await чекатиСтарт(w);
+      await w.eval("створитиПрофіль()");
+      w.eval("ПРОФІЛЬ_СТВОРЕНО=true; режим('бібліотека')");
+      const R=w.MirrorRoom, Rack=w.Rack, ключ="дзеркало:речі:1:"+R.activeProfile();
+      const стан=()=>w.читатиКв(ключ);
+      const чернетка=[річ("Стороння чернетка","draft"),річ("Другий варіант","other")];
+      const записи=[{id:"rain",name:"Перший образ",things:[парасоля]},
+        {id:"cold",name:"Другий образ",things:[колготки]}];
+      await w.писатиКв(ключ,{version:1,closet:[],saved:зворотний?записи:[...записи].reverse(),
+        outfit:{id:"",name:"",side:0,sets:єЧернетка?чернетка.map(р=>[р]):[[],[]]},compare:{left:null,right:null,decision:""}});
+      const аркуш=d.getElementById("mirror-sheet"), вміст=d.getElementById("mirror-sheet-content");
+      const назва=d.getElementById("mirror-sheet-title");
+      const дія=(ім,вузол=d)=>вузол.querySelector('[data-ux="'+ім+'"]');
+      const меню=async(початок,ім)=> (await Rack.chatActions()).find(д=>д.назва.startsWith(початок)&&д.назва.includes(ім));
+      const картка=()=>[назва.textContent,вміст.querySelector("img")?.src,вміст.querySelector("a")?.href];
+      const таСама=(р)=>картка().join("|")===[р.name,р.image,р.url].join("|");
+      const таСамаПозиція=р=>картка().slice(0,2).join("|")===[р.name,р.image].join("|");
+      const порядок=(зворотний?"парасоля перша на полиці":"колготки перші на полиці")+
+        (єЧернетка?" зі сторонньою чернеткою":" без чернетки");
+
+      for(const запис of записи){
+        await Rack.openManual("manual:"+запис.id);
+        const [р]=запис.things;
+        дія("rack-item").click();
+        await чекатиНа(()=>аркуш.open,"картка збереженої речі");
+        тест(порядок+" · кнопка відкриває "+р.name,таСама(р),картка());
+        R.close();
+      }
+      await Rack.openManual("manual:cold");
+      const перегляд=await меню("Переглянути","Колготки");
+      const відкрито=await Rack.runAction(перегляд?.ід);
+      тест(порядок+" · у розмові назва, фото й посилання відповідають вибраній плитці",
+        перегляд?.назва.includes("Колготки")&&відкрито?.done&&таСама(колготки),[перегляд,картка()]);
+      R.close();
+      if(!єЧернетка){
+        const порівняти=await меню("Порівняти","Колготки");
+        const результат=await Rack.runAction(порівняти?.ід);
+        тест(порядок+" · порівняння бере саме колготки",
+          результат?.done&&(await стан()).compare.left?.name==="Колготки",(await стан()).compare.left?.name);
+        await Rack.openManual("manual:cold");
+        дія("rack-item").click();
+        await чекатиНа(()=>аркуш.open&&дія("rack-add",вміст),"дію додавання до чернетки");
+        дія("rack-add",вміст).click();
+        await чекатиНа(()=>R.currentExtra()==="compose","вибрану річ додано до чернетки");
+        тест(порядок+" · кнопка переносить колготки в чернетку",
+          (await стан()).outfit.sets[0][0]?.name==="Колготки",(await стан()).outfit.sets[0][0]?.name);
+        continue;
+      }
+
+      const мати=await меню("Маю цю річ","Колготки");
+      const додано=await Rack.runAction(мати?.ід);
+      const [копія]=(await стан()).closet;
+      тест(порядок+" · дія «Маю цю річ» у розмові записує другу вибрану річ",
+        додано?.done&&копія?.name===колготки.name&&копія.image===колготки.image&&копія.url===колготки.url,копія);
+      await Rack.openManual("manual:rain");
+      const матиПарасолю=await меню("Маю цю річ","Парасоля");
+      тест(порядок+" · колготки в гардеробі не роблять парасолю своєю",!!матиПарасолю,матиПарасолю);
+      дія("rack-item").click();
+      await чекатиНа(()=>аркуш.open,"картка парасолі для гардероба");
+      дія("rack-own",вміст)?.click();
+      if(дія("rack-own",вміст)&&аркуш.open)await чекатиНа(()=>!аркуш.open,"парасоля у гардеробі");
+      R.close();
+      тест(порядок+" · кнопка додає парасолю окремо від колготок",
+        (await стан()).closet.map(р=>р.name).join("|")==="Парасоля|Колготки",(await стан()).closet.map(р=>р.name));
+
+      const стараПлитка=дія("rack-item").cloneNode(true);
+      const старийХід=await меню("Переглянути","Парасоля");
+      await Rack.openManual("manual:cold");
+      const extra=d.getElementById("mirror-extras");
+      extra.appendChild(стараПлитка);
+      стараПлитка.click();
+      await відпустити();
+      тест(порядок+" · стара кнопка й дія розмови не діють в іншому збереженому образі",
+        !аркуш.open&&!(await Rack.runAction(старийХід?.ід)),картка());
+      стараПлитка.remove();
+      R.close();
+
+      дія("rack-worn").click();
+      await чекатиНа(()=>дія("rack-worn").textContent.includes("Зняти"),"позначку вдягала збережено");
+      дія("rack-item").click();
+      await чекатиНа(()=>аркуш.open,"картка після зміни редакції");
+      тест(порядок+" · після позначки «Вдягала» плитка відкриває колготки",таСама(колготки),картка());
+      R.close();
+
+      await R.openScreen("compose");
+      const другийДодати=[...extra.querySelectorAll('[data-ux="rack-add-side"]')][1];
+      другийДодати.click();
+      await чекатиНа(()=>аркуш.open,"меню джерел другого варіанта");
+      R.close();
+      const іншийВаріант=await меню("Переглянути · Варіант 2","Другий варіант");
+      const відкритоВаріант=await Rack.runAction(іншийВаріант?.ід);
+      тест(порядок+" · чернетка відкриває точну позицію другого варіанта",
+        відкритоВаріант?.done&&таСамаПозиція(чернетка[1]),[іншийВаріант,картка()]);
+      R.close();
+
+      await Rack.openManual("manual:cold");
+      дія("rack-edit-saved").click();
+      await чекатиНа(()=>дія("rack-confirm-edit",вміст),"підтвердження заміни сторонньої чернетки");
+      дія("rack-confirm-edit",вміст).click();
+      await чекатиНа(()=>R.currentExtra()==="compose","відкрита для редагування копія образу");
+      дія("rack-edit").click();
+      await чекатиНа(()=>аркуш.open,"картка речі в редакторі");
+      тест(порядок+" · після редагування відкрито копію колготок",
+        таСамаПозиція(колготки)&&(await стан()).outfit.id==="cold",картка());
+      R.close();
+      const заміна=await меню("Замінити","Колготки");
+      const відкрилоДжерело=await Rack.runAction(заміна?.ід);
+      тест(порядок+" · заміна в меню адресована позиції колготок",
+        відкрилоДжерело?.done&&/з гардероба/.test(заміна?.назва||"")&&R.currentExtra()==="wardrobe",заміна);
+      тест(порядок+" · копія колготок у гардеробі не є новою заміною для своїх колготок",
+        !(await меню("Додати до образу","Колготки")));
+      const запропоновано=await меню("Додати до образу","Парасоля");
+      const перевіркаЗаміни=await Rack.runAction(запропоновано?.ід);
+      тест(порядок+" · іншу річ з тим самим старим номером можна запропонувати як заміну",
+        перевіркаЗаміни?.чекає_підтвердження&&extra.textContent.includes("Колготки")&&extra.textContent.includes("Парасоля")&&
+        (await стан()).outfit.sets[0][0].name==="Колготки",перевіркаЗаміни);
+      if(перевіркаЗаміни?.чекає_підтвердження){
+        дія("rack-keep-piece",extra).click();
+        await чекатиНа(()=>R.currentExtra()==="compose","повернення після скасування заміни");
+        дія("rack-edit",extra).click();
+        await чекатиНа(()=>аркуш.open,"картка після скасування заміни");
+        тест(порядок+" · скасування заміни зберігає чинну плитку колготок",таСамаПозиція(колготки),картка());
+        R.close();
+        const повторнаЗаміна=await меню("Замінити","Колготки");
+        await Rack.runAction(повторнаЗаміна?.ід);
+        const повторнаПарасоля=await меню("Додати до образу","Парасоля");
+        await Rack.runAction(повторнаПарасоля?.ід);
+        дія("rack-accept-replacement",extra).click();
+        await чекатиНа(()=>R.currentExtra()==="compose","прийнята заміна в чернетці");
+        const після=await стан();
+        тест(порядок+" · заміна змінює лише вибрану позицію в чернетці",
+          після.outfit.sets[0][0].name==="Парасоля"&&після.saved.find(з=>з.id==="cold").things[0].name==="Колготки",
+          [після.outfit.sets[0][0].name,після.saved.map(з=>з.things[0].name)]);
+        дія("rack-save-outfit",extra).click();
+        await чекатиНа(()=>d.getElementById("rack-save-form"),"форма збереження зміненого образу");
+        d.getElementById("rack-save-form").requestSubmit();
+        await чекатиНа(()=>!аркуш.open,"образ збережено");
+        await Rack.openManual("manual:cold");
+        дія("rack-item").click();
+        await чекатиНа(()=>аркуш.open,"картка речі після повторного збереження");
+        тест(порядок+" · повторне збереження відкриває парасолю з другого запису",таСама(парасоля),картка());
+      }
+      тест(порядок+" · без винятків",!помилки.length,помилки);
+    }finally{дом.window.close();}
+  }
+}
+
 async function звіритиДіїРечей(){
   розділ("Речі, покупки й ручні образи з кнопок та з розмови");
   const {дом,w,d,помилки}=сторінка({url:"https://mightyrochy.github.io/kod-shi-data/показ.html#міст=http://localhost:8787&т=tok-a1&модель_мови=нема"});
@@ -868,6 +1025,7 @@ async function звіритиДіїРечей(){
 
 async function звіритиОднеРозуміння(){
   await звіритиДіїРечей();
+  await звіритиПозиціїРучнихОбразів();
   await звіритиЧатМіжЕкранами();
   розділ("ОДНЕ РОЗУМІННЯ: картка — вигляд Ситуації, рука править поле, збирання бере Ситуацію");
   const {дом, w, d, помилки} = сторінка({url: "https://mightyrochy.github.io/kod-shi-data/показ.html"});
@@ -1488,10 +1646,10 @@ async function звіритиКодРечіДоФотоП(){
     const flatDescription = "The pale yellow shirt has long sleeves with button cuffs.";
     w.MirrorRoom.route("бібліотека");
     дія("closet").click();
-    const hanger = () => d.querySelector('[data-ux="rack-item"][data-value="own-2"]');
+    const hanger = () => [...d.querySelectorAll('[data-ux="rack-item"]')].find(п => п.textContent.includes("Сорочка"));
     await чекатиНа(hanger, "show hanger photo");
     hanger().click();
-    await чекатиНа(() => дія("rack-describe")?.dataset.value === "own-2", "describe the shirt");
+    await чекатиНа(() => дія("rack-describe") && d.getElementById("mirror-sheet-title").textContent === "Сорочка", "describe the shirt");
     відповідьФото = JSON.stringify({items: [{photo: "ф1", name: "Shirt", kind: "shirt", slot: "top",
       description: flatDescription, body_evidence: []}]});
     const extract = w.__фактиФото;
@@ -2136,6 +2294,12 @@ async function тестМоїхОбразівП(){
     await звіритиОдинШар();
     дійшлоДоКінця = true;
     process.exit(провалів ? 1 : 0);
+  }
+  if (process.argv.includes("--позиції-образів")){
+    await звіритиПозиціїРучнихОбразів();
+    дійшлоДоКінця = true;
+    process.exitCode = провалів ? 1 : 0;
+    return;
   }
   if (ЛИШЕ_МОЇ_ОБРАЗИ){
     await тестМоїхОбразівП();
