@@ -1,0 +1,16 @@
+[
+  {"назва": "різні іди", "а": {"id": "sku", "url": "https://a.test/1"}, "б": {"id": "інша", "url": "https://a.test/1"}, "та_сама": false},
+  {"назва": "ід порожній", "а": {"id": ""}, "б": {"id": ""}, "та_сама": false},
+  {"назва": "доказів нема", "а": {"id": "sku"}, "б": {"id": "sku", "url": "https://a.test/1", "image": "https://example.test/frame.jpg", "hue": "чорний"}, "та_сама": true},
+  {"назва": "той самий варіант в адресі, інше фото й слово", "а": {"id": "sku", "url": "https://a.test/p?variant=7", "image": "https://example.test/frame.jpg", "hue": "чорний"}, "б": {"id": "sku", "url": "https://a.test/p?variant=7&utm=x", "image": "https://a.test/2.jpg", "hue": "білий"}, "та_сама": true},
+  {"назва": "інший номер variant — може бути лише розмір", "а": {"id": "sku", "url": "https://a.test/p?variant=7", "hue": "чорний"}, "б": {"id": "sku", "url": "https://a.test/p?variant=8", "hue": "чорна"}, "та_сама": true},
+  {"назва": "той самий кадр: інший запит, www і схема", "а": {"id": "sku", "image": "https://www.a.test/i.jpg?v=1", "hue": "сірий"}, "б": {"id": "sku", "image": "http://A.test/i.jpg?v=2", "hue": "графіт"}, "та_сама": true},
+  {"назва": "той самий кадр: кирилиця в адресі закодована й ні", "а": {"id": "sku", "image": "https://a.test/фото 1.jpg", "hue": "сірий"}, "б": {"id": "sku", "image": "https://a.test/%D1%84%D0%BE%D1%82%D0%BE%201.jpg", "hue": "білий"}, "та_сама": true},
+  {"назва": "різні кольори attribute_ за різних кадрів", "а": {"id": "sku", "url": "https://a.test/p?attribute_pa_color=bilyi", "image": "https://a.test/1.jpg"}, "б": {"id": "sku", "url": "https://a.test/p?attribute_pa_color=seryi", "image": "https://a.test/2.jpg"}, "та_сама": false},
+  {"назва": "нове фото тієї самої речі, ціна й адреса інші", "а": {"id": "sku", "url": "https://a.test/old", "image": "https://a.test/1.jpg", "hue": "Бордовий"}, "б": {"id": "sku", "url": "https://a.test/new", "image": "https://a.test/2.jpg", "hue": "бордо"}, "та_сама": true},
+  {"назва": "ід перейшов на інший колір: інше фото, інше слово", "а": {"id": "sku", "url": "https://www.sunwin-store.com/shop/svetr-zhinochyi-933gy/", "image": "https://a.test/1.jpg", "hue": "білий"}, "б": {"id": "sku", "url": "https://www.sunwin-store.com/shop/svetr-zhinochyi-933bgd/?attribute_pa_color=seryiy", "image": "https://a.test/2.jpg", "hue": "темно-сірий"}, "та_сама": false},
+  {"назва": "ширше слово вужчому не суперечить", "а": {"id": "sku", "image": "https://a.test/1.jpg", "hue": "бежевий"}, "б": {"id": "sku", "image": "https://a.test/2.jpg", "hue": "світло-бежевий"}, "та_сама": true},
+  {"назва": "рід слова", "а": {"id": "sku", "hue": "біла"}, "б": {"id": "sku", "hue": "білий"}, "та_сама": true},
+  {"назва": "слова нема з одного боку", "а": {"id": "sku", "image": "https://a.test/1.jpg", "hue": ""}, "б": {"id": "sku", "image": "https://a.test/2.jpg", "hue": "чорний"}, "та_сама": true},
+  {"назва": "бита адреса", "а": {"id": "sku", "url": "не адреса", "image": "data:image/png;base64,AA", "hue": "чорний"}, "б": {"id": "sku", "url": "", "image": "data:image/png;base64,AA", "hue": "білий"}, "та_сама": false}
+]
