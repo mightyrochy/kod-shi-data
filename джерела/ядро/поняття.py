@@ -96,6 +96,8 @@ class Факт(_Поняття):
     # Підстава саме цього щабля. Зміна факту одночасно замінює або прибирає її.
     гілка_ошатності: str | None = field(default=None, metadata={"пропустити_none": True})
 
+    уривки_умов: dict | None = field(default=None, metadata={"пропустити_none": True})
+
     def __post_init__(self):
         object.__setattr__(self, "з_чого", tuple(self.з_чого))
         if isinstance(self.уривок, list):
@@ -514,7 +516,7 @@ class Вирок(_Поняття):
     """Суд над одним складом: заяви й чекліст у трьох станах. Пише Ч6."""
     ПИСАЧ = "суд"
     _ВКЛАДЕНІ = {"заяви": lambda с: tuple(Заява.з_json(з) for з in с), "зіставлення": tuple, "склад": tuple,
-                 "носії_основи": tuple}
+                 "носії_основи": tuple, "носії_акценту": lambda с: tuple(map(tuple, с))}
     образ: str
     версія_ситуації: int
     склад: tuple = ()
@@ -530,6 +532,9 @@ class Вирок(_Поняття):
 
     # Речі, на яких суд підтвердив вибрану основу. Без виміру немає права її називати.
     носії_основи: tuple | None = field(default=None, metadata={"пропустити_none": True})
+
+    # Пари (адреса, ід) видимих носіїв, підтверджених K-PAL-18.
+    носії_акценту: tuple | None = field(default=None, metadata={"пропустити_none": True})
 
     # Лише для наступної примірки в цьому ж суді. Як план Ситуації, не є полем JSON.
     свідчення: InitVar[tuple | None] = None
