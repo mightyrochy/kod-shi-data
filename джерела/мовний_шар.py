@@ -3887,10 +3887,11 @@ def профіль_кодами(вхід):
     if all(в.get(к) for к in ("шкіра", "волосся", "очі")):
         from face_features import ознака_палітри
         from портрет_вхід import features, нормалізувати_вхід, самозвіт
-        from вибір_дня import особа, _fixed, _її
+        from вибір_дня import _fixed, _її
+        from ядро.її_барви import колорит as _колорит
 
         риси, *_ = features(в)
-        о = особа(риси, самозвіт(нормалізувати_вхід(в)))
+        о = _колорит(риси, самозвіт(нормалізувати_вхід(в)))
         о.pop("metal", None)
         о["undertone"] = о["undertone"]["class"]
         for риса in ("eyes", "hair", "skin"):
