@@ -1172,7 +1172,7 @@ async function звіритиДіїРечей(){
     await R.openScreen("closet");
     await сказати("Додай мою річ",л=>л.find(д=>д.name.includes("Додати свою річ")));
     const формаРечі=форма("rack-own-form");
-    формаРечі.elements.name.value="Берет";формаРечі.requestSubmit();
+    формаРечі.elements.name.value="Берет";формаРечі.elements.slot.value="other";формаРечі.requestSubmit();
     await чекатиНа(()=>форма("mirror-extras").textContent.includes("Берет"),"створення власної речі");
     const прибрати=await сказати("Прибери берет",л=>л.find(д=>д.name.includes("Прибрати")&&д.name.includes("Берет")));
     дія("rack-delete-own").click();
@@ -1673,6 +1673,35 @@ async function звіритиЩабельПлиток(){
   } finally { дом.window.close(); if (ядро) ядро.закрити(); }
 }
 
+/* Справжній міст процесом Python; «закріплені» й «поля» — ядро напряму: речі складу і всі поля запису. */
+function мостомПайтонаП(){
+  const п = require('child_process').spawn('python3', ['-u', '-c',
+    'import sys, json, bridge\n'
+    + 'from ядро.ситуація import з_json\n'
+    + 'from ядро import запис, знання\n'
+    + 'for р in sys.stdin:\n'
+    + '    з = json.loads(р)\n'
+    + '    if з["ім"] == "закріплені":\n'
+    + '        речі = знання.закріплені_речі(з_json(з["дані"]))\n'
+    + '        вих = [{"ід": х.ід, "слот": х.слот, "фото_ід": х.фото_ід, "назва": х.назва, "чия": х.чия} for х in речі]\n'
+    + '    elif з["ім"] == "поля":\n'
+    + '        вих = sorted({п for м in запис.МІСЦЯ for п in запис.поля_моделі(м)})\n'
+    + '    else:\n'
+    + '        вих = json.loads(bridge.виклик(з["ім"], json.dumps(з["дані"], ensure_ascii=False)))\n'
+    + '    print(json.dumps(вих, ensure_ascii=False), flush=True)'],
+    {cwd: __dirname, stdio: ['pipe', 'pipe', 'inherit']});
+  const чекають = [];
+  let буфер = '';
+  п.stdout.setEncoding('utf8');
+  п.stdout.on('data', ш => {
+    буфер += ш;
+    let і;
+    while ((і = буфер.indexOf('\n')) >= 0){ const р = буфер.slice(0, і); буфер = буфер.slice(і + 1); чекають.shift()(JSON.parse(р)); }
+  });
+  return {виклик: (ім, дані) => new Promise(в => { чекають.push(в); п.stdin.write(JSON.stringify({ім, дані}) + '\n'); }),
+          закрити: () => п.kill()};
+}
+
 /* #5873: код її речі з чинного часткового запису (`названі_речі[].запис.kind`) доходить через `власніРечіЯдраП`
    до читача фото (`річ_з_фото`), тримає підтвердження за місцем, не ламає старих записів (`що`/`матеріал`) і
    приводить до `чия: "моя"` у Ситуації та тієї самої `її-ф1` у складі (`знання.закріплені_речі`). */
@@ -1680,31 +1709,7 @@ async function звіритиКодРечіДоФотоП(){
   await звіритиКешКопійФото();
   розділ("#5873. Розмова: код її речі доходить до читача фото");
   const {дом, w, d, помилки} = сторінка({url: "https://mightyrochy.github.io/kod-shi-data/показ.html#міст=http://localhost:8787&т=tok-a1"});
-  const міст = (() => {
-    const п = require('child_process').spawn('python3', ['-u', '-c',
-      'import sys, json, bridge\n'
-      + 'from ядро.ситуація import з_json\n'
-      + 'from ядро import знання\n'
-      + 'for р in sys.stdin:\n'
-      + '    з = json.loads(р)\n'
-      + '    if з["ім"] == "закріплені":\n'
-      + '        речі = знання.закріплені_речі(з_json(з["дані"]))\n'
-      + '        вих = [{"ід": х.ід, "слот": х.слот, "фото_ід": х.фото_ід, "назва": х.назва, "чия": х.чия} for х in речі]\n'
-      + '    else:\n'
-      + '        вих = json.loads(bridge.виклик(з["ім"], json.dumps(з["дані"], ensure_ascii=False)))\n'
-      + '    print(json.dumps(вих, ensure_ascii=False), flush=True)'],
-      {cwd: __dirname, stdio: ['pipe', 'pipe', 'inherit']});
-    const чекають = [];
-    let буфер = '';
-    п.stdout.setEncoding('utf8');
-    п.stdout.on('data', ш => {
-      буфер += ш;
-      let і;
-      while ((і = буфер.indexOf('\n')) >= 0){ const р = буфер.slice(0, і); буфер = буфер.slice(і + 1); чекають.shift()(JSON.parse(р)); }
-    });
-    return {виклик: (ім, дані) => new Promise(в => { чекають.push(в); п.stdin.write(JSON.stringify({ім, дані}) + '\n'); }),
-            закрити: () => п.kill()};
-  })();
+  const міст = мостомПайтонаП();
   try {
     await чекатиСтарт(w);
     /* Записані відповіді Прогін-пачки-1012-3/ж1_робота_блуза_фото__1/VIDPOVIDI/обмін/00001.json і 00002.json */
@@ -1790,7 +1795,7 @@ async function звіритиКодРечіДоФотоП(){
     const фактиФото = w.__фактиФото;
     w.__фактиФото = п => { запитиФактів.push(п);
       return JSON.stringify(/Answer only these fields/.test(п) ? {code: {print: 'none'}} : {code: {kind: 'dress', silhouette: 'fitted'}}); };
-    const сукні = await w.eval("речіЗФотоШаромП([{ід:'ф1', тип:'image/jpeg', дані:'AAAA', ширина:620, висота:970}], {own_items: власніРечіЯдраП()}, {речі_з_фото: []}, undefined, true)");
+    const сукні = await w.eval("речіЗФотоШаромП([{ід:'ф1', тип:'image/jpeg', дані:'AAAA', ширина:620, висота:970}], {own_items: власніРечіЯдраП()}, {речі_з_фото: []}, true)");
     const сукня = (сукні.речі_з_фото || []).find(р => р.слот === "сукня");
     тест("#6491: сукня з кадру, яку вона назвала, — її закріплена річ; решта шести речей кадру — не її",
          сукні.речі_з_фото.length === 6 && сукня?.чия === "моя" && сукня.закріплена === true
@@ -1819,56 +1824,194 @@ async function звіритиКодРечіДоФотоП(){
          && JSON.stringify(старіЙНові[1].item_type) === '["pumps","loafers"]'
          && JSON.stringify(старіЙНові[1].fabric) === '["leather","suede"]',
          старіЙНові);
-    const ключ = "дзеркало:речі:1:" + w.MirrorRoom.activeProfile();
-    const своєФото = "data:image/jpeg;base64,AAAA";
-    await w.писатиКв(ключ, {version: 1, closet: [{id: "own-1", name: "Моя блуза", image: своєФото,
-      slot: "top", hue: "лимонний"}, {id: "own-2", name: "Сорочка", image: своєФото, slot: "top"}], outfit: {sets: [[], []]}, saved: [], compare: {}});
-    w.Image = class { naturalWidth = 400; naturalHeight = 600; async decode(){} };
-    const дія = ім => d.querySelector('[data-ux="' + ім + '"]');
-    w.MirrorRoom.route("бібліотека");
-    дія("closet").click();
-    await чекатиНа(() => дія("rack-item"), "показати її збережену річ");
-    дія("rack-item").click();
-    await чекатиНа(() => дія("rack-describe"), "окрема згода на опис фото");
-    відповідьФото = JSON.stringify({items: [{photo: "ф1", name: "Shirt", kind: "shirt", slot: "top", description: опис, body_evidence: ["cuff"]}]});
-    const до = промптиФото.length;
-    for (let крок = 1; крок <= 2; крок++){
-      const кнопка = дія("rack-describe");
-      кнопка.click();
-      await чекатиНа(() => дія("rack-describe") && дія("rack-describe") !== кнопка, "зберегти запис гардеробу");
-    }
-    const [своя] = (await w.читатиКв(ключ)).closet;
-    тест("Гардероб зберігає запис і ручні дані, оновлення за описом не надсилає фото вдруге",
-         промптиФото.length === до + 1 && промптиФото[до].caption === своя.name && запитиФактів.length === 3
-         && своя.мітки_речі?.description === опис && своя.мітки_речі.code.sleeve_length === "wrist"
-         && своя.image === своєФото && своя.hue === "лимонний" && своя.id === "own-1", своя);
-    const flatDescription = "The pale yellow shirt has long sleeves with button cuffs.";
-    w.MirrorRoom.route("бібліотека");
-    дія("closet").click();
-    const hanger = () => [...d.querySelectorAll('[data-ux="rack-item"]')].find(п => п.textContent.includes("Сорочка"));
-    await чекатиНа(hanger, "show hanger photo");
-    hanger().click();
-    await чекатиНа(() => дія("rack-describe") && d.getElementById("mirror-sheet-title").textContent === "Сорочка", "describe the shirt");
-    відповідьФото = JSON.stringify({items: [{photo: "ф1", name: "Shirt", kind: "shirt", slot: "top",
-      description: flatDescription, body_evidence: []}]});
-    const extract = w.__фактиФото;
-    w.__фактиФото = () => { throw Error("temporary failure"); };
-    const describe = async () => {
-      const button = дія("rack-describe");
-      button.click();
-      await чекатиНа(() => дія("rack-describe") && дія("rack-describe") !== button, "save wardrobe record");
-      return (await w.читатиКв(ключ)).closet[1].мітки_речі;
-    };
-    const flat = await describe();
-    w.__фактиФото = extract;
-    const refreshed = await describe();
-    тест("Після збою обробки опису гардероб пам’ятає відсутність орієнтирів і не вгадує зап’ясток",
-         !flat.code && flat.description === flatDescription && flat.raw.body_evidence?.length === 0 &&
-         refreshed.description === flatDescription && refreshed.code?.sleeve_length === "unknown" &&
-         refreshed.raw.code.sleeve_length === "wrist" && refreshed.code.print === "none" &&
-         refreshed.raw.body_evidence.length === 0 && промптиФото.length === до + 2, {flat, refreshed});
     тест("без винятків", помилки.length === 0, помилки);
   } finally { міст.закрити(); дом.window.close(); }
+}
+
+/* #6714: своя річ у гардеробі дістає запис сама — після «Додати», після обриву й одна на дві вкладки; у розмову й суд
+   іде цей запис, а фото вдруге не читають. Сховище — таке, яке пише чинна версія: речі без запису, з самим описом і
+   вже записана. Моделі підставлено, міст справжній. */
+async function звіритиЗаписСвоєїРечіП(){
+  розділ("#6714. Гардероб: додала — і запис уже є");
+  const міст = мостомПайтонаП(), idb = new IDBFactory(), вікна = [];
+  const поля = await міст.виклик("поля");
+  const фото = "data:image/jpeg;base64,AAAA";
+  const кодом = відоме => JSON.stringify({code: {...Object.fromEntries(поля.map(п => [п, "unknown"])), ...відоме},
+                                          basis: Object.fromEntries(Object.keys(відоме).map(п => [п, п === "kind" ? "shirt" : "silence"]))});
+  const зір = [], коди = [], замки = new Map();
+  let модельФото = async ({caption}) => JSON.stringify({items: [{photo: "ф1", name: "item", kind: "shirt", slot: "top",
+    description: "A plain shirt named " + caption + ".", body_evidence: []}]});
+  let модельКоду = async () => кодом({kind: "shirt", print: "none"});
+  /* замок вкладок, спільний для всіх вікон, як у браузері */
+  const locks = {request(ім, дія){ const крок = (замки.get(ім) || Promise.resolve()).then(дія);
+    замки.set(ім, крок.catch(() => {})); return крок; }};
+  const відкрити = async (база = idb, зЗамком = true) => {
+    const {w, d, помилки} = сторінка({url: "https://mightyrochy.github.io/kod-shi-data/показ.html#міст=http://localhost:8787&т=tok-a1", idb: база});
+    вікна.push(w);
+    if (зЗамком) Object.defineProperty(w.navigator, "locks", {value: locks, configurable: true});
+    w.__міст = (ім, дані) => міст.виклик(ім, дані);
+    w.__зір = async п => { const з = JSON.parse(п); зір.push(з.caption); return модельФото(з); };
+    w.__код = async п => { коди.push(п); return модельКоду(п); };
+    w.Image = class { naturalWidth = 400; naturalHeight = 600; async decode(){} };
+    w.HTMLCanvasElement.prototype.getContext = () => ({fillRect(){}, drawImage(){}});
+    w.HTMLCanvasElement.prototype.toDataURL = () => фото;
+    w.eval("ПРОФІЛЬ_СТВОРЕНО = true; МІСТ_П.токен = 'tok-a1'; містП = (ім, дані) => window.__міст(ім, дані);"
+      + "модельРукиП = (...а) => window.__зір(...а); модельМовиП = (...а) => window.__код(...а);");
+    await чекатиСтарт(w);
+    const ключ = "дзеркало:речі:1:" + w.MirrorRoom.activeProfile();
+    return {w, d, помилки, ключ, шафа: async () => (await w.читатиКв(ключ)).closet,
+      гардероб: async () => { await w.MirrorRoom.openScreen("closet"); return d.getElementById("mirror-extras"); },
+      рядок: ід => d.querySelector('[data-own-record="' + ід + '"]')?.textContent};
+  };
+  /* умова читає сховище, тож чекаємо й на неї саму */
+  const дочекатись = async (умова, опис) => {
+    for (const кінець = Date.now() + 8000; Date.now() < кінець; await пауза(25)) if (await умова()) return;
+    тест("Не дочекались", false, опис);
+  };
+  const готова = р => р?.мітки_речі?.code?.kind === "shirt";
+  try {
+    const а = await відкрити();
+    const записана = {id: "own-3", name: "Записана", image: фото, slot: "top", hue: "", мітки_речі:
+      {description: "old", slot: "top", code: {kind: "blouse", print: "none"}, raw: {}}};
+    await а.w.писатиКв(а.ключ, {version: 1, revision: "r1", saved: [], compare: {left: null, right: null, decision: ""},
+      outfit: {name: "", side: 0, sets: [[], []], id: ""}, closet: [
+        {id: "legacy-1", name: "Стара сорочка", image: фото, slot: "top", hue: "лимонний"},
+        {id: "own-2", name: "Описана", image: фото, slot: "top", мітки_речі: {description: "A described shirt.", slot: "top",
+          raw: {photo_kind: "shirt", body_evidence: []}}},
+        записана, {id: "sku-1@shop", name: "Каталожна", catalog: true, shop: "Shop", image: "", slot: "top"}]});
+    const екран = await а.гардероб();
+    await а.w.MirrorOwnRecord.wake();
+    тест("Доки вона не бачила рядка про фото, старі речі моделі не йдуть, а картка каже, що опису ще нема",
+         !зір.length && !коди.length && а.рядок("legacy-1") === "Опису ще нема" && а.рядок("own-3") === "У гардеробі", [зір, екран.textContent]);
+    а.d.querySelector('[data-ux="rack-new-own"]').click();
+    await чекатиНа(() => а.d.getElementById("rack-own-form"), "форма своєї речі");
+    const текстФорми = а.d.getElementById("rack-own-form").textContent;
+    а.w.MirrorRoom.close();
+    await а.w.MirrorOwnRecord.wake();
+    тест("Форма каже про фото до «Додати», а закрита форма нічого не відправляє",
+         текстФорми.includes("Стилістка побачить фото, щоб описати річ.") && !зір.length && !коди.length, текстФорми);
+
+    let пустити;
+    const звичайний = модельФото;
+    модельФото = async з => { await new Promise(так => { пустити = так; }); return звичайний(з); };
+    const додати = async (вікно, назва, зФото) => {
+      await вікно.гардероб();
+      вікно.d.querySelector('[data-ux="rack-new-own"]').click();
+      await чекатиНа(() => вікно.d.getElementById("rack-own-form"), "форма");
+      const ф = вікно.d.getElementById("rack-own-form"), брати = вікно.w.FormData.prototype.get;
+      ф.elements.name.value = назва; ф.elements.slot.value = "top";
+      вікно.w.FormData.prototype.get = function(ім){ return ім === "image" ? (зФото ? {size: 9, type: "image/png"} : null) : брати.call(this, ім); };
+      вікно.w.URL.createObjectURL = () => "blob:x"; вікно.w.URL.revokeObjectURL = () => {};
+      ф.requestSubmit();
+      await чекатиНа(() => !вікно.d.getElementById("mirror-sheet").open, "форму закрито");
+      вікно.w.FormData.prototype.get = брати;
+    };
+    await додати(а, "Нова сорочка", true);
+    await чекатиНа(() => пустити, "фото пішло моделі");
+    const [нова] = await а.шафа();
+    тест("Після «Додати» річ одразу в гардеробі, а модель ще працює",
+         нова.name === "Нова сорочка" && !нова.мітки_речі && а.рядок(нова.id) === "Описується…" && зір.join() === "Нова сорочка", [нова, зір]);
+    const показана = а.d.querySelector('[data-own-record="' + нова.id + '"]'), редакція = (await а.w.читатиКв(а.ключ)).revision;
+    модельФото = звичайний; пустити();
+    await дочекатись(async () => (await а.шафа()).slice(0, 3).every(готова), "записи без другого дотику");
+    await чекатиНа(() => показана.textContent === "У гардеробі", "картка готова");
+    const після = await а.w.читатиКв(а.ключ);
+    тест("Запис з'явився без другого дотику; старі речі дістали його теж, а записаної не чіпали",
+         після.closet.slice(0, 3).every(готова) && JSON.stringify(після.closet[3]) === JSON.stringify(записана)
+         && зір.join() === "Нова сорочка,Стара сорочка" && коди.length === 3 && !після.closet[4].мітки_речі, [зір, коди.length, після.closet]);
+    тест("Її назва, вид і барва лишились, редакція гардероба й плитка — ті самі",
+         після.closet[1].name === "Стара сорочка" && після.closet[1].hue === "лимонний" && після.closet[1].slot === "top"
+         && після.revision === редакція && показана.isConnected, після.closet[1]);
+
+    /* без фото: лише назва й вид; «звичайне» моделі фактом не стає */
+    await додати(а, "Льняна сорочка", false);
+    await дочекатись(async () => (await а.шафа())[0].мітки_речі, "запис без фото");
+    const [безФото] = await а.шафа();
+    тест("Без фото запис — з назви та виду, решта невідома",
+         зір.length === 2 && безФото.мітки_речі.description === "Льняна сорочка. Верх." && безФото.мітки_речі.code.print === "unknown"
+         && безФото.мітки_речі.slot === "top", безФото.мітки_речі);
+
+    /* обрив після опису: фото вдруге не йде */
+    модельКоду = () => new Promise(() => {});
+    await додати(а, "Обірвана", true);
+    await дочекатись(async () => (await а.шафа())[0].мітки_речі?.description, "опис збережено до обриву");
+    а.w.close(); замки.clear();
+    модельКоду = async () => кодом({kind: "shirt", print: "none"});
+    const доПовтору = зір.length, б = await відкрити();
+    await б.w.MirrorOwnRecord.wake();
+    await дочекатись(async () => готова((await б.шафа())[0]), "запис після повторного відкриття");
+    тест("Закрила сторінку — запис доробився при наступному відкритті, фото вдруге не йшло", зір.length === доПовтору, зір);
+
+    /* модель недоступна: річ є, спроб не лічено, повертається мережа — доробляється */
+    модельФото = () => { throw б.w.eval("new ЗбійМоделіП('ліміт_доби', 429, 'model · http=429')"); };
+    await додати(б, "Без моделі", true);
+    await чекатиНа(() => б.d.querySelector("[data-own-record]")?.textContent === "Опису ще нема", "картка без опису");
+    const чекає = (await б.шафа())[0];
+    модельФото = звичайний;
+    б.w.dispatchEvent(new б.w.Event("online"));
+    await дочекатись(async () => готова((await б.шафа())[0]), "запис, коли модель повернулась");
+    тест("Модель недоступна — річ у гардеробі без опису, а коли модель знову є, запис доробився",
+         чекає.name === "Без моделі" && !чекає.recordTry && !чекає.мітки_речі, чекає);
+
+    /* збій однієї речі не тримає іншої */
+    модельФото = async з => { if (з.caption === "Вада") return '{"items": []}'; return звичайний(з); };
+    await додати(б, "Вада", true);
+    await додати(б, "Сусідня", true);
+    await дочекатись(async () => { const [с, в] = await б.шафа(); return готова(с) && в.recordTry; }, "сусідня записана");
+    const вада = (await б.шафа())[1];
+    тест("Збій однієї речі лишає її на потім і не тримає іншої", вада.recordTry.count === 1 && !вада.мітки_речі, вада);
+
+    /* дві вкладки: одна пише, друга бачить готове */
+    модельФото = звичайний;
+    const в = await відкрити();
+    const доДвох = [зір.length, коди.length];
+    await додати(б, "Спільна", true);
+    await Promise.all([б.w.MirrorOwnRecord.wake(), в.w.MirrorOwnRecord.wake()]);
+    await дочекатись(async () => готова((await б.шафа())[0]), "спільна річ");
+    await в.w.MirrorOwnRecord.wake();
+    тест("Дві вкладки не пишуть двічі", зір.length === доДвох[0] + 1 && коди.length === доДвох[1] + 1, [доДвох, зір.length, коди.length]);
+
+    /* образ під річ із гардероба */
+    const [своя] = await в.шафа(), кадрів = зір.length;
+    await в.гардероб();
+    const кнопка = [...в.d.querySelectorAll('[data-ux="rack-item"]')].find(п => п.textContent.includes("Спільна"));
+    кнопка.click();
+    await чекатиНа(() => в.d.querySelector('[data-ux="rack-ask-look"]'), "дія на картці");
+    в.d.querySelector('[data-ux="rack-ask-look"]').click();
+    await чекатиНа(() => в.w.eval("ФОТО_ВКЛАДЕНІ_П.length") === 1, "річ у розмові");
+    const запити = [];
+    в.w.__розмова = async з => { запити.push(з); return {текст: JSON.stringify({reply: "Гаразд.", need: "case", facts: {}, stages: [],
+      named_items: [], story: [], app_action: {intent: "not_requested"}})}; };
+    в.w.eval("відповідьМоделіЯдруП = з => window.__розмова(з)");
+    тест("Слова в полі називають її річ", в.d.getElementById("чат-поле").value === "Збери образ під мою річ «Спільна».",
+         в.d.getElementById("чат-поле").value);
+    await в.w.eval("слатиЧатП()");
+    const ситуація = JSON.parse(в.w.eval("JSON.stringify(ситуаціяЯдраП())"));
+    const [річ] = ситуація?.сказала?.речі_з_фото?.значення || [];
+    const тіло = JSON.parse(запити[0].модель.messages[0].content);
+    тест("У розмову йде готовий запис, а не нове читання фото",
+         зір.length === кадрів && річ?.з_гардероба === своя.id && річ.закріплена === true
+         && JSON.stringify(річ.мітки_речі) === JSON.stringify(своя.мітки_речі) && !(запити[0].фото || []).length
+         && тіло.her_wardrobe_items?.[0]?.photo === річ.ід, {річ, фото: запити[0].фото, речі: тіло.her_wardrobe_items});
+    const закріплені = await міст.виклик("закріплені", ситуація);
+    тест("Збирання бере її річ із цього запису", закріплені.length === 1 && закріплені[0].слот === "верх" && закріплені[0].чия === "моя", закріплені);
+    const збережена = в.w.eval("JSON.stringify(реплікаЗФотоП(ЧАТ_П.find(р => р.фото)).фото[0].гардероб.id)");
+    тест("Після перезавантаження репліка пам'ятає, що річ із гардероба", JSON.parse(збережена) === своя.id, збережена);
+
+    /* без замка браузера двічі не записано: друга відповідь на вже записану річ відпадає */
+    const база = new IDBFactory(), г = await відкрити(база, false);
+    await г.w.писатиКв(г.ключ, {version: 1, describeNotice: true, saved: [], compare: {}, outfit: {sets: [[], []]},
+      closet: [{id: "own-9", name: "Одна", image: "", slot: "top"}]});
+    const ґ = await відкрити(база, false);
+    let номер = 0;
+    модельКоду = async () => { const мій = ++номер; await new Promise(так => setTimeout(так, мій * 40));
+      return кодом({kind: мій === 1 ? "shirt" : "blouse"}); };
+    await Promise.all([г.w.MirrorOwnRecord.wake(), ґ.w.MirrorOwnRecord.wake()]);
+    await дочекатись(async () => (await г.шафа())[0].мітки_речі, "запис без замка");
+    await new Promise(так => setTimeout(так, 150));
+    тест("Без замка браузера записаної речі вдруге не переписано", готова((await г.шафа())[0]), (await г.шафа())[0].мітки_речі.code.kind);
+    тест("без винятків", [а, б, в, г, ґ].every(x => !x.помилки.length), [а, б, в, г, ґ].map(x => x.помилки));
+  } finally { міст.закрити(); вікна.forEach(w => w.close()); }
 }
 
 async function звіритиКешКопійФото(){
@@ -2809,6 +2952,11 @@ async function звіритиРедакціюВидалення(){
     process.exitCode = провалів ? 1 : 0;
     return;
   }
+  if (process.argv.includes("--своя-річ")){
+    await звіритиЗаписСвоєїРечіП();
+    дійшлоДоКінця = true;
+    process.exit(провалів ? 1 : 0);
+  }
   if (process.argv.includes("--сховище-гардероба")){
     await звіритиСховищеГардероба();
     дійшлоДоКінця = true;
@@ -2875,6 +3023,7 @@ async function звіритиРедакціюВидалення(){
   await звіритиРядокУмовП();
   await звіритиПорядокКартокЯдраП();
   await звіритиКодРечіДоФотоП();
+  await звіритиЗаписСвоєїРечіП();
   await звіритиЗбійМоделіНаШляхах();
   розділ("1. СТАРТ БЕЗ ХЕША: повна збірка");
   {

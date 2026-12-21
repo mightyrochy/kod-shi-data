@@ -1828,6 +1828,14 @@ def запит_розмови(ситуація, репліки, *, модель=
     if any(р.get("довідка") or р.get("результат") for р in репліки[від:]):
         правила.append("Use context_only and result for references, never as day requirements or new actions. "
                        "Trust result.done over intentions. Only numbered words can supply facts.")
+    фото = фото_розмови(репліки[від:])
+    з_записом, речі_гардероба = знання.речі_гардероба(ситуація)
+    if речі_гардероба:
+        # річ із її гардероба вже описана: замість кадру запит везе її запис
+        фото = tuple(ф for ф in фото if ф not in з_записом)
+        тіло["her_wardrobe_items"] = речі_гардероба
+        правила.append("her_wardrobe_items are her own things she attached from her wardrobe, by the photo id in her "
+                       "message. Their records stand in for the photos, which are not attached.")
     прибрала = ситуація.сказала["прибрала"]
     if прибрала.значення != НЕВІДОМО:
         тіло["removed_by_hand"] = list(прибрала.значення)
@@ -1842,7 +1850,7 @@ def запит_розмови(ситуація, репліки, *, модель=
                          "instruction": задача["second_retry"] if результат is not None else задача["retry"]}
         if попередня_відповідь is not None:
             тіло["retry"]["previous_answer"] = попередня_відповідь
-    return _запит_мови("розмова", тіло, ситуація, модель, спроба, фото=кадри_чату(фото_розмови(репліки[від:])),
+    return _запит_мови("розмова", тіло, ситуація, модель, спроба, фото=кадри_чату(фото),
                        ключ="розмова-результат" if результат is not None else "розмова",
                        текстом=результат is not None)
 
