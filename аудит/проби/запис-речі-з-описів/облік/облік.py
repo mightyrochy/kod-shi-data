@@ -6,6 +6,7 @@
           Слів, яких нема в жодному рядку, код не тлумачить: повертає їх моделі один раз — записати чи назвати порожніми.
 
     python3 облік.py вибірка            # жереб -> вибірка.json
+    python3 облік.py чинна|облік вдруге # друге читання 24 речей -> відповіді/<рука>-2/
     python3 облік.py чинна|облік [ід,…] # виклики моделі за підпискою -> відповіді/<рука>/<ід>.json; готові пропускає
 """
 import gzip, json, os, random, re, subprocess, sys
@@ -135,8 +136,8 @@ def рука_чинна(р):
             "частини": частини, "ціна": ціна, "модель": хто}
 
 
-def зробити(рука, р):
-    шлях = ТУТ / "відповіді" / рука / f'{р["id"]}.json'
+def зробити(рука, р, раз=""):
+    шлях = ТУТ / "відповіді" / (рука + раз) / f'{р["id"]}.json'
     if шлях.exists():
         return
     try:
@@ -152,6 +153,8 @@ if __name__ == "__main__":
     if sys.argv[1] == "вибірка":
         (ТУТ / "вибірка.json").write_text(json.dumps(жереб(), ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
     else:
-        речі = [р for р in усі() if len(sys.argv) < 3 or р["id"] in sys.argv[2].split(",")]
+        раз = "-2" if sys.argv[2:] == ["вдруге"] else ""  # друге читання кожної другої справжньої речі
+        речі = [р for р in усі() if "правда" not in р][::2] if раз else [
+            р for р in усі() if len(sys.argv) < 3 or р["id"] in sys.argv[2].split(",")]
         with ThreadPoolExecutor(int(os.environ.get("НИТОК", 12))) as п:
-            list(п.map(lambda р: зробити(sys.argv[1], р), речі))
+            list(п.map(lambda р: зробити(sys.argv[1], р, раз), речі))
