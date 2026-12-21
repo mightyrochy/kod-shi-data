@@ -5,7 +5,7 @@ import json
 import math
 from pathlib import Path
 
-from .поняття import Збій, НЕВІДОМО, НЕ_ПЕВНИЙ, Річ, Факт
+from .поняття import Збій, НЕВІДОМО, НЕ_ПЕВНИЙ, НЕ_СТОСУЄТЬСЯ, Річ, Факт
 from .запис import діє
 from .рисунок import мотив
 
@@ -247,7 +247,7 @@ def _запис(новий, слот, збої):
     поки в записі нема відповідей, з яких їх рахують (`запис.вивести`)."""
     from . import запис as _з
 
-    сирий = _з.код_читача(новий)
+    сирий = новий.get("код")
     if not isinstance(сирий, dict):
         збої.append(_заява("мітки_речі.код", сирий, "очікувано об’єкт коду"))
         return {}, НЕВІДОМО
@@ -470,11 +470,11 @@ def _її_колір(р):
 def запис_фото(р):
     """Застосовує її виправлення перед судом та перед запитом до стилістки."""
     from .item_record import decode, photo_kind_if_missing
-    from .запис import зведений_вид, код_читача, місця_виду
+    from .запис import зведений_вид, місця_виду
 
     слот = р.get("слот")
     запис = dict(decode(р.get("мітки_речі")) or {})
-    код = dict(код_читача(запис) or {})
+    код = dict(запис.get("код") or {})
     if _інша_річ(р):
         вид = зведений_вид(р.get("вид"))
         код = {"kind": вид} if вид and слот in місця_виду(вид) else {}
@@ -485,7 +485,11 @@ def запис_фото(р):
         запис.pop("опис", None)
         for field in ("colour", "colour_name", "colour_placements", "colour_regions", "colour_evidence"):
             код.pop(field, None)
-    запис.update(місце=слот, код=код)
+    # «не стосується» — не факт про річ: судові й стилістці таку клітинку не передають, і в частині комплекту теж.
+    if isinstance(код.get("parts"), list):
+        код["parts"] = [{п: в for п, в in ч.items() if в != НЕ_СТОСУЄТЬСЯ} if isinstance(ч, dict) else ч
+                        for ч in код["parts"]]
+    запис.update(місце=слот, код={п: в for п, в in код.items() if в != НЕ_СТОСУЄТЬСЯ})
     return запис
 
 
