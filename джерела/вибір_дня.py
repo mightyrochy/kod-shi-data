@@ -217,6 +217,9 @@ def _оголошення():
                               "metals. Hair marked re_measure (grey or dyed) changes with time: do not build on its "
                               "colour",
                     треба=True),
+            ЗП.Поле("value_comparison", "optional comparison from three separate skin, hair and eye depths, with sources. "
+                     "similar_first suggests comparing close lightness first; different_first suggests comparing light and dark first. "
+                     "compare gives neither option priority. Keep her choices. This advice does not establish an effect or prescribe a scheme"),
             ЗП.Поле("case", "her words, wishes, refusals, intent, jewellery and makeup for today, with their sources. "
                             "For not_said, she left this to your judgment. Treat unknown facts as missing evidence"),
             ЗП.Поле("day", "the occasion and stages of her day, weather, season, light and dress code with their sources"),
@@ -287,8 +290,11 @@ def дані_промпта(пер):
             if ключ in фіксоване:
                 автори[ключ] = автор_палітри(її["вк"], "base") or СТ.НЕВІДОМО
         фіксоване["sources"] = {к: походження_автора(автори.get(к, СТ.НЕВІДОМО)) for к in фіксоване}
+    from ядро.порівняння_світлот import підстава as порівняння_світлот
+
     день = пер["день"] or None
-    return dict(person=пер["особа"], case=пер["випадок"] or None, **({"day": день} if день else {}),
+    return dict(value_comparison=порівняння_світлот(пер["особа"]),
+                person=пер["особа"], case=пер["випадок"] or None, **({"day": день} if день else {}),
                 schemes=пер["схеми"], bases=пер["основи"], accent_families=пер["сім_ї"], fixed=фіксоване,
                 reason_codes=dict(ПРИЧИНИ))
 
