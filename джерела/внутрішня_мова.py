@@ -2208,8 +2208,11 @@ def _опис_keep_by():
     "outfit_shine_surfaces": "count is the number of confirmed visible surfaces with pronounced, mirror or "
                              "sparkling shine. This describes visual focus only. No limit or repair applies.",
     "outfit_lustre_backgrounds_several": "count is the number of visible surfaces with confirmed soft lustre. "
-                                         "Several soft backgrounds compete. Consider a single such background. "
-                                         "Alternatives have been tried in this outfit.",
+                                         "A single soft background is a style habit, not a checked limit. No "
+                                         "repair applies.",
+    "outfit_tonal_relief": "the large garments of this outfit are surely in one hue and lightness. relief: "
+                           "contrast — smooth and raised surfaces meet; same — their relief is alike, so the outfit "
+                           "reads calm and even (K-MAT-04). Information only. No repair applies.",
     "outfit_no_third_piece": "fewer than three pieces of this outfit are surely in view — a top and a bottom count "
                              "one each, a dress two, and a third piece is an outer layer, belt, scarf or jewellery; "
                              "besides the large items the outfit has only shoes; an item under the outer layer is "
