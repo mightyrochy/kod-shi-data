@@ -64,7 +64,9 @@ _ЇЇ_РЕЧІ_СКЛАД = " Nothing else takes their places: build each outfit
 # Рядок точної речі й рядки виду, що закривають her_wishes, захищає та сама перевірка, що й склад.
 _ЇЇ_ПРОХАННЯ = ("She asked for the entries in her_wishes. For an entry with item, use that exact row in every outfit; "
                 "for a request by kind, use a row of that kind that matches the record. The matching rows carry "
-                "reason her_wish. A different row does not fulfill a named request in needed.")
+                "reason her_wish. An entry with set_items can also be fulfilled by any of those set rows: "
+                "each contains a verified matching part. Include the whole set once, using its row number. "
+                "A different row does not fulfill a named request in needed.")
 _ЗІСТАВЛЕННЯ_ПАР = (
     "Use pair_context as styling evidence for the listed item numbers. Read the lightness step (value_step) and the "
     "range of the absolute C* difference (chroma_gap) before hue. Order gaps only when one range is entirely below the other. "
@@ -77,6 +79,8 @@ _ЗІСТАВЛЕННЯ_ПАР = (
 def _прохання(прохання, номер=None):
     """Передає засвідчену назву, частковий запис та адресу точного рядка, коли річ є в пулі."""
     вихід = {к: прохання[к] for к in ("kind", "name", "shop", "color") if прохання.get(к) is not None}
+    if прохання.get("standalone"):
+        вихід["standalone"] = прохання["standalone"]
     вихід["record"] = {поле: list(коди) if isinstance(коди, tuple) else коди
                        for поле, коди in прохання["her_wish"].items()}
     if номер is not None:
@@ -550,8 +554,21 @@ def межа_картки(картка, ситуація, *, записи=None, 
             межа.день[н] = слова
     # її прохання — її слова й речі цього складу, що його закривають; обов'язковий факт: картка каже, що почула, а
     # коли речей нема — чого в складі для цього нема (#6352)
-    for уривок, речі in _прохання_жінки(картка, ситуація, записи).items():
-        н = межа.факт(ПРОХАННЯ, dict(quote=уривок), [номери[ном] for ном in речі])
+    прохання = _прохання_жінки(картка, ситуація, записи)
+    частини = {}
+    for р in картка.речі:
+        for збіг in р.get("частини_прохань", ()):
+            уривок = збіг["quote"]
+            опора = {к: в for к, в in збіг.items() if к not in ("parts_by_layout", "positions")}
+            частини.setdefault(уривок, []).append(dict(
+                опора, parts_by_layout=збіг["positions"], item=номери[р["н"]], sold_as_set=True))
+            if р["н"] not in прохання.setdefault(уривок, []):
+                прохання[уривок].append(р["н"])
+    for уривок, речі in прохання.items():
+        дані = {"quote": уривок}
+        if уривок in частини:
+            дані["set_parts"] = частини[уривок]
+        н = межа.факт(ПРОХАННЯ, дані, [номери[ном] for ном in речі])
         межа.мусить_у_тексті.append(н)
     for з in картка.заяви_картки:
         # знахідка суду — лише її словами (`картка.СЛОВА_ЗНАХІДОК`); без них у картку не йде (Е2-текст-жінці, п.13)
@@ -1117,17 +1134,19 @@ def _номери_вимог(пул, кандидати, доступні, за�
     вимоги = пул.виконання.групи
     if not вимоги:
         return set()
-    за_видом = {вид: [] for вид in вимоги}
+    за_видом = {вид: [] for вид in (*вимоги, "set")}
     for н in кандидати:
         вид = СЛОТИ[пул.записи[н].слот]
         if вид in за_видом:
             за_видом[вид].append(н)
     номери = set()
     for вид, групи in вимоги.items():
-        ряд = черга(за_видом[вид])
+        ряд = черга(за_видом[вид]) if за_видом[вид] else ()
+        if вид != "set" and за_видом["set"]:
+            ряд = (*ряд, *черга(за_видом["set"]))
         for іди in групи:
             підходять = [н for н in ряд if пул.записи[н].ід in іди]
-            if закріплені.isdisjoint(підходять) and номери.isdisjoint(підходять):
+            if підходять and закріплені.isdisjoint(підходять) and номери.isdisjoint(підходять):
                 номери.add(next((н for н in підходять if н in доступні), підходять[0]))
     return номери
 
@@ -1534,7 +1553,18 @@ def запит(вид, пул, ситуація, профіль, *, образи
                 результат["pool_keys" if вид == "складання" else "item_keys"] = _ключі_пулу(поля)
             if повний_пул and пул.бажані:
                 адреси = {пул.записи[н].ід: н for н in видимі}
-                результат["her_wishes"] = [_прохання(п, адреси.get(п.get("item_id"))) for п in пул.бажані]
+                вимоги = []
+                for п, іди in пул.виконання.умови:
+                    if not іди or "her_wish" not in п:
+                        continue
+                    вимога = _прохання(п, адреси.get(п.get("item_id")))
+                    if "kind" in п["her_wish"] and "set" not in п["her_wish"]["kind"]:
+                        комплекти = [адреси[ід] for ід in іди if ід in адреси
+                                     and пул.записи[адреси[ід]].слот == "комплект"]
+                        if комплекти:
+                            вимога["set_items"] = комплекти
+                    вимоги.append(вимога)
+                результат["her_wishes"] = вимоги
         if вид == "складання":
             пари = підказки_складання(видимі)
             if пари:

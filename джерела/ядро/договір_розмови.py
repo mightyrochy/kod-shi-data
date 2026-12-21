@@ -183,6 +183,7 @@ _ПОЛЯ = {
     "refusals": _відмови(),
     "wishes": _список(_обʼєкт({"record": _ЗАПИС, "words": _СЛОВА}, "record", "words")),
     "named_items": _список(_обʼєкт({"record": _ЗАПИС, "name_words": _СЛОВА, "call_words": _СЛОВА, "shop_words": _СЛОВА,
+                                    "standalone_words": _СЛОВА,
                                     "colour": _перелік(_РІЧ["color_name"]), "hers": _перелік(_РІЧ["hers"]),
                                     "words": _СЛОВА}, "words")),
     "story": _список(_обʼєкт({"text": _рядок(maxLength=400, description="One short English sentence"),
@@ -191,7 +192,9 @@ _ПОЛЯ = {
 
 # Річ, яку вона називає лише в питанні («а бежевий тренч мені пасуватиме?»): її записує модель у самому виклику
 # інструмента (`conversation_tools`, `judge_item.item`) тією самою формою, що названа річ дня, але в день вона не йде.
-РІЧ_З_ЇЇ_СЛІВ = _ПОЛЯ["named_items"]["items"]
+_НАЗВАНА_РІЧ = _ПОЛЯ["named_items"]["items"]
+РІЧ_З_ЇЇ_СЛІВ = {**_НАЗВАНА_РІЧ, "properties": {
+    к: в for к, в in _НАЗВАНА_РІЧ["properties"].items() if к != "standalone_words"}}
 
 
 def вимоги_коментаря():

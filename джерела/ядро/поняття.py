@@ -169,6 +169,7 @@ class НазванаРіч(_ЗУривком):
     колір: str = НЕВІДОМО
     її_річ: object = НЕВІДОМО
     джерело: str = "її_слова"
+    окремо_словами: str | None = field(default=None, metadata={"пропустити_none": True})
 
     @property
     def впізнана(self):
