@@ -1,6 +1,7 @@
 """Ч2. Читає готовий запис каталогу й зберігає походження фактів."""
 from dataclasses import replace
 from functools import lru_cache
+import hashlib
 import json
 import math
 from pathlib import Path
@@ -396,6 +397,38 @@ def названа(додаток):
     вид = Факт(коди[0], "стилістка") if len(коди) == 1 else Факт(НЕ_ПЕВНИЙ, "стилістка", межі=коди)
     return Річ(ід=додаток["ід"], слот=додаток["слот"], джерело_слота="стилістка",
                назва=додаток["назва"], код={"kind": вид})
+
+
+def відбиток_барви(річ):
+    """Стислий доказ кольору зі спільного читача картки й повторного суду."""
+    def частини(склад):
+        if isinstance(склад, (list, tuple)):
+            барви = [частини(частина) for частина in склад]
+            return барви if any(барва is not None for барва in барви) else None
+        if isinstance(склад, dict):
+            if НЕ_ПЕВНИЙ in склад:
+                варіанти = частини(склад[НЕ_ПЕВНИЙ])
+                return {НЕ_ПЕВНИЙ: варіанти} if варіанти is not None else None
+            барва, вкладені = склад.get("colour"), частини(склад.get("parts"))
+            if барва is not None or вкладені is not None:
+                return [склад.get("kind"), барва, вкладені]
+        return None
+
+    код = річ.код.get("colour")
+    склад = річ.код.get("parts")
+    факт = річ.поля["колір"]
+    значення = факт.межі if факт.значення == НЕ_ПЕВНИЙ else факт.значення
+    if isinstance(значення, dict) and факт.джерело in ("фото", "крамниця"):
+        вимір = {ключ: значення[ключ] for ключ in
+                 ("lab", "hex", "L", "family", "color", "відтінки", "вікно", "принт") if ключ in значення}
+    else:
+        вимір = None
+    дані = [[код.значення, код.межі] if код else None,
+            частини(склад.межі if склад.значення == НЕ_ПЕВНИЙ else склад.значення) if склад else None,
+            вимір or None]
+    if all(частина is None for частина in дані):
+        return "v1:unknown"
+    return "v1:" + hashlib.sha256(json.dumps(дані, sort_keys=True, separators=(",", ":")).encode()).hexdigest()[:24]
 
 
 def читати(запис):
