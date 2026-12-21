@@ -173,9 +173,12 @@ def _родини(місце, вид, поле):
                 for з in поле("front_closure") or ("single_breasted", "double_breasted", "open")} | (
                     {_МОВЧИТЬ} if set(поле("insulation_degree")) & {"light", "warm"} else set())
     if місце == "низ":
-        return {"спідниця" if вид == "skirt" else "шорти" if вид == "shorts" else
-                "штани" if б not in ("knit", "jersey") else "штани_трикотаж" if б == "jersey" else _МОВЧИТЬ
-                for б in будова}
+        if вид in ("skirt", "shorts"):
+            return {"спідниця" if вид == "skirt" else "шорти"}
+        # саме в'язаних штанів таблиця не має — межі з прямих і трикотажних, що вкривають ті самі ноги
+        return {родина for б in будова for родина in
+                (("штани", "штани_трикотаж") if б == "knit" else
+                 ("штани_трикотаж",) if б == "jersey" else ("штани",))}
     return {{("сукня", "dress"): "сукня", ("взуття", "boots"): "чоботи", ("взуття", "ankle_boots"): "черевики",
              ("інше", "socks"): "шкарпетки", ("рукавички", "gloves"): "рукавички",
              ("інше", "tights"): "колготи"}.get((місце, вид), "туфлі" if місце == "взуття" else _МОВЧИТЬ)}
