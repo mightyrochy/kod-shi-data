@@ -1,5 +1,4 @@
 {
-  "K-KOH-08": {"не_передавати": "Реєстр суду, тема 12, рішення 03.12. Нагоду й роль передаємо як факти дня. Норми рідкісних подій тлумачить стилістка."},
   "K-SHO-16": {"обсяг": "річ", "ситуація": ["пішки_хв"], "річ": ["каблук"], "слоти": ["взуття"], "опис": "Relate the known heel height to her stated walk, standing or other movement and any known surface. Distinguish the shop's measurement from a photo estimate and leave comfort and the choice to her."},
   "K-WEA-06": {"обсяг": "річ", "ситуація": ["опади", "смуга_погоди"], "коли": {"опади": ["snow", "sleet"], "смуга_погоди": ["frost", "deep_frost"]}, "код": ["tread"], "слоти": ["взуття"], "опис": "Check the sole's grip for the stated snow or frost: a smooth or hard sole is unsafe on ice."},
   "K-KOH-01": {"перевірка": "нагода_образу", "опис": "Consider how the whole outfit reads for each stated stage and its formality range. Individual pieces can differ."},
@@ -19,6 +18,8 @@
   "K-COL-10": {"річ": ["колір", "візерунок"], "опис": "Fine repeats or low contrast may read as background. Link visible prints by colour, vary their scales and let one lead. Within one motif family look for a clear scale difference plus a difference in lightness, chroma or texture. A deliberate clash without a shared colour or scale relationship needs her explicit fashion_forward intent and a solid neutral anchor."},
   "K-COL-02": {"річ": ["колір"], "зовнішнє": ["площа"], "опис": "Check the chroma budget on measured surfaces."},
   "K-PAL-11": {"обсяг": "річ", "ситуація": ["палітра_дня"], "код": ["metal_tone"], "слоти": ["прикраси", "сережки", "намисто", "кольє", "браслет", "каблучка", "брошка"], "опис": "Check the actual jewellery metal against the known palette."},
+  "K-CRA-01": {"гілки": {"outfit_no_third_piece": "третя_річ"}, "джерело": "ядро.величини.третя_річ"},
+  "K-SIL-09": {"гілки": {"outfit_dress_alone": "третя_річ"}, "джерело": "ядро.величини.третя_річ"},
   "K-CRA-02": {"гілки": {"outfit_multiple_foci": "фокуси", "outfit_no_focus": "фокуси"}, "джерело": "ядро.величини.фокус.фокуси"},
   "K-COL-05": {"гілки": {"accent_orphan": "сирота", "accent_echoed": "тон", "accent_echo_over_ceiling": "тон"}, "джерело": "суд_від_моделі.бюджет_і_відлуння / колір_хрома.відлуння", "не_передавати": "Реєстр суду з корпусу: без входу. Правило — посилання на K-COMP-05 (тема 4)."},
   "K-COL-01": {"спільна_перевірка": "excess.lightness_steps", "джерело": "величини.кольори"},
@@ -49,7 +50,7 @@
   "R-COL-17": {"обсяг": "річ", "лише_річ": "Клас кольору окремої речі проти класу її очей — напрям, не вирок (тема 2, рішення 06.12). Склад образу правило не судить: стану в ньому нема."},
   "K-PAL-16": {"спільна_перевірка": "palette.context_keeps_edge_colour"},
   "R-COL-16": {"обсяг": "річ", "спільна_перевірка": "palette.face_colour_eye_side"},
-  "K-KOH-06": {"обсяг": "річ", "ситуація": ["світло"], "код": ["shine"], "слоти": ["верх", "низ", "сукня", "комплект", "верхній_шар", "взуття", "сумка", "головний_убір"], "опис": "Check mirror or sparkling shine on clothing, shoes, bag or headwear against known daylight: in the daytime such shine reads as an evening focus."},
+  "K-KOH-06": {"обсяг": "річ", "ситуація": ["світло"], "код": ["shine"], "слоти": ["верх", "низ", "сукня", "комплект", "верхній_шар", "взуття", "сумка", "головний_убір"]},
   "K-ACC-07": {"спільна_перевірка": "context.wardrobe_known"},
   "K-PC-06": {"спільна_перевірка": "context.life_transition_known"},
   "K-REG-05": {"спільна_перевірка": "context.declared_break_known"},
