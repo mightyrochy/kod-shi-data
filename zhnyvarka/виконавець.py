@@ -229,10 +229,11 @@ def домен_із(url):
 
 
 def адреса(url):
-    """Одна адреса для всіх мовних версій тієї самої сторінки; параметри варіанта лишаються."""
+    """Одна адреса для всіх мовних версій тієї самої сторінки; параметри варіанта лишаються, рекламні мітки — ні."""
     ч = urlsplit(url)
     шлях = re.sub(r"^/(?:ua|uk|ru|en)/", "/", ч.path).rstrip("/")
-    return urlunsplit(("https", ч.netloc.lower().removeprefix("www."), шлях, ч.query, ""))
+    return urlunsplit(("https", ч.netloc.lower().removeprefix("www."), шлях,
+                       "&".join(п for п in ч.query.split("&") if not п.startswith(("utm_", "sc_content="))), ""))
 
 
 def одна_версія(адреси, мова):
