@@ -873,23 +873,21 @@ async function звіритиПропозиціїРучногоОбразу(){
     const адреса="https://www.sunwin-store.com/shop/hustinka-zhinocha-z-vovnoyu-yagnyati-ta-kashemirom-zimova-";
     const основа={id:"ж53-6c1e8a5d377e6f2754a9@sunwin-store.com",name:"Хустинка",price:1300,shop:"sunwin-store.com",
       image:"https://www.sunwin-store.com/wp-content/uploads/2026/10/4020_burgundy_4.webp"};
-    const давня={...основа,hue:"айворі",url:адреса+"4020rd"};
+    const давня={...основа,hue:"айворі",url:адреса+"4020rd",image:"https://www.sunwin-store.com/wp-content/uploads/2026/09/4020_ivory_1.webp"};
     const свіжа={...основа,hue:"бургунді",url:адреса+"4020bl/?attribute_pa_color=burgundi",color:"#812741"};
-    const безПідстави={id:"same@fixture.invalid",name:"Пальто",url:"https://fixture.invalid/coat",price:700};
-    const порожнійВаріант={...безПідстави,id:"empty@fixture.invalid",url:безПідстави.url+"?variant="};
-    const короткийHEX={...безПідстави,id:"hex@fixture.invalid",color:"#aBc"};
-    const назваВласної={...свіжа,id:"own-coat@fixture.invalid"};
-    const збереження=[
-      ["old",давня],["same",{...свіжа,hue:"інше слово",price:1600}],
-      ["unknown",{...основа,hue:"невідомий"}],["swatch",{...свіжа,hue:"той самий напис",color:"#ffeeaa"}],
-      ["short",{...свіжа,url:адреса+"4020bl/"}],
-      ["own",{id:"own-1",name:"Власна блуза"}],["legacy",{id:"legacy-1",name:"Перенесена річ"}],
-      ["photo",{...свіжа,image:"https://fixture.invalid/another.webp"}],
-      ["bare",безПідстави],["no-swatch",{...свіжа,color:""}],["empty",порожнійВаріант],
-      ["own-prefix",{...назваВласної,url:давня.url}],
-      ["hex-same",{...короткийHEX,color:"#AaBbCc"}],["hex-different",{...короткийHEX,color:"#abd"}]
+    const новийКадр="https://fixture.invalid/another.webp", безАдреси={...основа,image:новийКадр,hue:"невідомий"};
+    const голий={id:"same@fixture.invalid",name:"Пальто",url:"https://fixture.invalid/coat",price:700};
+    // Своя, коли ніщо не доводить іншого кольору: крамниця міняє ціну, фото, назву барви й адресу, а річ лишається.
+    const підстави=[
+      ["same",{...свіжа,hue:"інше слово",price:1600},true],["photo",{...свіжа,image:новийКадр},true],
+      ["photo-page",{...свіжа,url:адреса+"4020bl/",image:новийКадр},true],["short",{...свіжа,url:адреса+"4020bl/",hue:""},true],
+      ["swatch",{...свіжа,image:новийКадр,color:"#ffeeaa"},true],["bare",{...голий,price:900},true],
+      ["unknown",безАдреси,false],["slug",{...свіжа,url:адреса+"4020bl/?attribute_pa_color=aivori",hue:"",image:новийКадр},false],
+      ["recolour",{...свіжа,url:адреса+"4020bl/",hue:"айворі",image:новийКадр},false],
+      ["own",{id:"own-1",name:"Власна блуза"},true],["legacy",{id:"legacy-1",name:"Перенесена річ"},true]
     ];
-    await w.писатиКв(ключ,{version:1,closet:[{...давня},{...збереження[5][1]},{...збереження[6][1]},{...безПідстави},{...порожнійВаріант},{...назваВласної},{...короткийHEX}],
+    const збереження=[["old",давня],...підстави];
+    await w.писатиКв(ключ,{version:1,closet:[{...давня},{id:"own-1",name:"Власна блуза"},{id:"legacy-1",name:"Перенесена річ"},{...голий}],
       saved:збереження.map(([id,р])=>({id,name:id,things:[р]})),
       outfit:{id:"",name:"",side:0,sets:[[],[давня]]},compare:{}});
     await w.eval("(async()=>{ПРОФІЛЬ_СТВОРЕНО=true;await писатиАктивний();})()");
@@ -933,7 +931,7 @@ async function звіритиПропозиціїРучногоОбразу(){
     тест("Порівняння зберігає обидва варіанти з тим самим ID",
       пара.left?.url===давня.url&&пара.right?.url===свіжа.url,пара);
 
-    for(const [ід,своя] of [["same",true],["unknown",false],["swatch",false],["short",false],["own",true],["legacy",true],["photo",false],["bare",false],["no-swatch",true],["empty",false],["own-prefix",false],["hex-same",true],["hex-different",false]]){
+    for(const [ід,,своя] of підстави){
       await відкрити(ід);
       await картка();
       тест("Підстава власності · "+ід,!!дія("rack-remove-own",sheet)===своя,sheet.textContent);
@@ -943,8 +941,8 @@ async function звіритиПропозиціїРучногоОбразу(){
     await виконати("Маю цю річ");
     const неповна=(await стан()).saved.find(р=>р.id==="unknown").things[0];
     await відкрити("unknown");
-    тест("Пряма копія без адреси має власний зв’язок і не зливається з новою пропозицією",
-      !!неповна.instanceId&&!!await меню("Прибрати з гардероба")&&!await меню("Маю цю річ")&&
+    тест("Копія іншого кольору без адреси стоїть у гардеробі поруч із новою пропозицією",
+      неповна.hue==="невідомий"&&!!await меню("Прибрати з гардероба")&&!await меню("Маю цю річ")&&
       (await стан()).closet.filter(р=>р.id===давня.id).length===2,неповна);
 
     await R.openScreen("compose");

@@ -131,25 +131,13 @@
   // Номери частин картки діють лише в ній. Товар і запис гардероба мають постійні іди.
   const catalogId=p=>p.catalog===true||!!p.shop||p.id.includes('@');
   const wardrobeId=p=>!catalogId(p)&&(p.id.startsWith('own-')||p.id.startsWith('legacy-'));
-  function sampleColor(p){
-    if(typeof p.color!=='string'||!/^#(?:[a-f0-9]{3}|[a-f0-9]{6})$/i.test(p.color))return '';
-    const color=p.color.toLowerCase();
-    return color.length===4?'#'+[...color.slice(1)].map(digit=>digit.repeat(2)).join(''):color;
-  }
-  const variantAddress=url=>!!url&&[...new URL(url).searchParams].some(([k,v])=>
-    v.trim()&&(k==='variant'||(k.startsWith('attribute_')&&k!=='attribute_')));
+  // Частину картки без постійного іда впізнаємо лише за зв'язком копії, товар каталогу — за `та_сама_річ.js`.
   function sameThing(a,b){
     if(!a||!b)return false;
     if(a===b)return true;
     if(a.instanceId||b.instanceId)return !!a.instanceId&&a.instanceId===b.instanceId;
-    if(a.id!==b.id)return false;
-    if(wardrobeId(a)||wardrobeId(b))return wardrobeId(a)&&wardrobeId(b);
-    if(!catalogId(a)||!catalogId(b))return false;
-    const url=safeLink(a.url);
-    if(!url||url!==safeLink(b.url))return false;
-    const colorA=sampleColor(a),colorB=sampleColor(b),imageA=safeLink(a.image),imageB=safeLink(b.image);
-    if((colorA&&colorB&&colorA!==colorB)||(imageA&&imageB&&imageA!==imageB))return false;
-    return variantAddress(url)||(!!colorA&&colorA===colorB)||(!!imageA&&imageA===imageB);
+    if(wardrobeId(a)||wardrobeId(b))return a.id===b.id&&wardrobeId(a)&&wardrobeId(b);
+    return catalogId(a)&&catalogId(b)&&таСамаРічКаталогуП(a,b);
   }
   const closetItem=(d,p)=>d.closet.find(it=>sameThing(it,p));
   const owned=(d,p)=>!!p&&(p.owned===true||!!closetItem(d,p));
@@ -191,9 +179,7 @@
     return sameThing(choice,fresh)?fresh:choice;
   }
   function linkInstance(p){
-    if(p.instanceId||wardrobeId(p))return;
-    const url=safeLink(p.url);
-    if(!catalogId(p)||!url||!(variantAddress(url)||sampleColor(p)||safeLink(p.image)))p.instanceId=makeId();
+    if(!p.instanceId&&!wardrobeId(p)&&!catalogId(p))p.instanceId=makeId();
   }
   function copyPiece(p){
     linkInstance(p);
@@ -236,11 +222,7 @@
     try{
       const result=await I.search(query,{offset:more?offset:0,limit:18,seed:shelfSeed});
       if(ticket!==seq||!div.isConnected)return false;
-      const fresh=result.results.map(p=>{
-        const piece=slim({...p,catalog:true});
-        linkInstance(piece);
-        return piece;
-      });fresh.forEach(p=>products.set(p.id,p));shown=more?[...shown,...fresh]:fresh;total=result.total;offset=shown.length;
+      const fresh=result.results.map(p=>slim({...p,catalog:true}));fresh.forEach(p=>products.set(p.id,p));shown=more?[...shown,...fresh]:fresh;total=result.total;offset=shown.length;
       if(!shown.length){div.innerHTML='<p>Нічого не знайдено.</p>';return;}
       let grid=div.querySelector('.rack-grid');
       if(!more||!grid){div.innerHTML='<p class="rack-count">'+new Intl.NumberFormat('uk-UA').format(total)+' · ціни каталогу</p><div class="rack-grid"></div>';grid=div.querySelector('.rack-grid');}

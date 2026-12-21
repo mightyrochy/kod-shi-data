@@ -7,7 +7,8 @@ const assert = require('node:assert/strict'), fs = require('node:fs');
    NODE_PATH=джерела/node_modules node аудит/проби/пара_чернетка.js --profile-dom */
 function стендПрофілів(момент, {наявнаЧернетка = false, зДругоїПлитки = false} = {}) {
   const vm = require('node:vm'), path = require('node:path');
-  const код = fs.readFileSync(path.join(__dirname, '../../джерела/показ/дзеркало/rack.js'), 'utf8');
+  const код = ['та_сама_річ.js', 'дзеркало/rack.js']
+    .map(ім => fs.readFileSync(path.join(__dirname, '../../джерела/показ', ім), 'utf8')).join('\n');
   const річ = профіль => ({id: 'piece', name: 'Річ ' + профіль, color: '#f0ede5', slot: 'top'});
   const новий = профіль => ({version: 1, closet: [], saved: [{id: 'saved', name: 'Комплект ' + профіль, things: [річ(профіль)]}],
     outfit: {name: '', side: 0, sets: [наявнаЧернетка ? [{id: 'draft-' + профіль}] : [],
