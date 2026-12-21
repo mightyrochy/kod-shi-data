@@ -36,6 +36,12 @@ def _сумку_названо(д, _речі):
     return сказала("намір", *_АКЦЕНТ)(д, _речі)
 
 
+def _враження_чи_дрес_код(д, речі):
+    """Форма носка — ознака враження, а не ошатність: говорити про неї є сенс, коли вона сама просить помітний образ чи
+    назвала письмову вимогу до одягу. Довшу лінію з гострим носком каже K-SHO-04."""
+    return сказала("намір", *_АКЦЕНТ)(д, речі) or сказала("письмовий_код")(д, речі)
+
+
 def _спідниця_в_холод(д, речі):
     return погода(*_СИРОСТІ)(д, речі) and будь(є("сукня"), є("низ", "kind", "skirt"))(д, речі)
 
@@ -58,7 +64,7 @@ def _штани_в_повну(_д, речі):
     Слово("K-SHO-12",
           "Toe shape is a quiet cue, not formality: a pointed toe carries the line on, a round or square one ends it and reads "
           "softer or sturdier.",
-          є("взуття", "toe_shape", "pointed", "square", "round", "almond", "open"), (СКЛАДАННЯ,)),
+          усі(_враження_чи_дрес_код, є("взуття", "toe_shape", "pointed", "square", "round", "almond", "open")), (СКЛАДАННЯ,)),
     Слово("K-HOS-01",
           "It is cool and legs show under skirts and dresses: add tights and say why, their weight matching the cloth: sheer "
           "for light or evening fabrics, denser for wool, tweed, knit or thick leather.",
