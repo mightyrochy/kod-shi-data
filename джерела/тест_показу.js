@@ -1894,7 +1894,7 @@ async function звіритиЗаписСвоєїРечіП(){
     let пустити;
     const звичайний = модельФото;
     модельФото = async з => { await new Promise(так => { пустити = так; }); return звичайний(з); };
-    const додати = async (вікно, назва, зФото) => {
+    const додати = async (вікно, назва, зФото, закрити = false) => {
       await вікно.гардероб();
       вікно.d.querySelector('[data-ux="rack-new-own"]').click();
       await чекатиНа(() => вікно.d.getElementById("rack-own-form"), "форма");
@@ -1903,6 +1903,7 @@ async function звіритиЗаписСвоєїРечіП(){
       вікно.w.FormData.prototype.get = function(ім){ return ім === "image" ? (зФото ? {size: 9, type: "image/png"} : null) : брати.call(this, ім); };
       вікно.w.URL.createObjectURL = () => "blob:x"; вікно.w.URL.revokeObjectURL = () => {};
       ф.requestSubmit();
+      if (закрити) вікно.w.MirrorRoom.close();
       await чекатиНа(() => !вікно.d.getElementById("mirror-sheet").open, "форму закрито");
       вікно.w.FormData.prototype.get = брати;
     };
@@ -1930,6 +1931,11 @@ async function звіритиЗаписСвоєїРечіП(){
     тест("Без фото запис — з назви та виду, решта невідома",
          зір.length === 2 && безФото.мітки_речі.description === "Льняна сорочка. Верх." && безФото.мітки_речі.code.print === "unknown"
          && безФото.мітки_речі.slot === "top", безФото.мітки_речі);
+
+    await додати(а, "Кинута форма", true, true);
+    await дочекатись(async () => { const [р] = await а.шафа(); return р.name === "Кинута форма" && готова(р); }, "річ із закритої форми");
+    тест("Закрила аркуш одразу після «Додати», поки фото читається, — річ однаково в гардеробі", зір.length === 3, зір);
+    зір.pop();
 
     /* обрив після опису: фото вдруге не йде */
     модельКоду = () => new Promise(() => {});

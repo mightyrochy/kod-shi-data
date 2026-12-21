@@ -357,7 +357,7 @@
     field.addEventListener('input',()=>{field.setCustomValidity('');note.textContent='';},{once:true});
     field.focus();
   }
-  function ownForm(){R.dialog('Своя річ','<form id="rack-own-form"><label>Фото<input type="file" name="image" accept="image/*"></label><div class="rack-sampler" hidden><canvas aria-label="Вибрати відтінок на фото"></canvas><small>Торкнися фото, щоб узяти відтінок.</small></div><label>Назва<input name="name" required maxlength="110" autocomplete="off"></label><label>Вид речі<select name="slot" required><option value="">Обери вид</option>'+Object.entries(catalogOptions).map(([k,n])=>'<option value="'+k+'">'+n+'</option>').join('')+'</select></label><div class="rack-fields"><label>Барва<input name="hue" maxlength="45"></label><label>Відтінок<input type="color" name="swatch" value="#796e60"><input type="hidden" name="color" value=""></label></div><p>Стилістка побачить фото, щоб описати річ.</p><button class="studio-primary" type="submit">Додати</button></form>');}
+  function ownForm(){R.dialog('Своя річ','<form id="rack-own-form"><label>Фото<input type="file" name="image" accept="image/*"></label><div class="rack-sampler" hidden><canvas aria-label="Вибрати відтінок на фото"></canvas><small>Торкнися фото, щоб узяти відтінок.</small></div><label>Назва<input name="name" required maxlength="110" autocomplete="off"></label><label>Вид речі<select name="slot" required><option value="">Обери вид</option>'+Object.entries(catalogOptions).map(([k,n])=>'<option value="'+k+'">'+n+'</option>').join('')+'</select></label><div class="rack-fields"><label>Барва<input name="hue" maxlength="45"></label><label>Відтінок<input type="color" name="swatch" value="#796e60"><input type="hidden" name="color" value=""></label></div><small>Стилістка побачить фото, щоб описати річ.</small><button class="studio-primary" type="submit">Додати</button></form>');}
   document.addEventListener('input',ev=>{
     if(ev.target.matches('#rack-own-form [name=swatch]'))ev.target.form.elements.color.value=ev.target.value;
   });
@@ -727,11 +727,11 @@
           if(current(ctx)&&form.isConnected)formError(form.elements.image,'Фото не прочиталось. Спробуй інше.');
           return;
         }
-        if(!current(ctx)||!form.isConnected||!$('mirror-sheet').open)return;
         const p={id:'own-'+makeId(),name,image,shop:'',price:null,slot:fd.get('slot'),slotLabel:catalogOptions[fd.get('slot')],color:fd.get('color'),hue:String(fd.get('hue')||'').trim(),url:'',material:''};
         await change(d=>{d.closet.unshift(p);d.describeNotice=true;},pid);
         void MirrorOwnRecord.wake();
-        if(!current(ctx))return;await closet(use,ctx);return;}
+        // Поки фото читалось, вона могла закрити форму чи відкрити наступну: річ уже її, а відкритого не чіпаємо.
+        if(!current(ctx)||$('mirror-sheet').open&&!form.isConnected)return;await closet(use,ctx);return;}
       const target=saveTargets.get(form);
       if(!target||!current(target.ctx))return;
       const side=Number(fd.get('side'));if(![0,1].includes(side))return;
