@@ -23,6 +23,7 @@ from ядро.вимір_кольору import hx, lch
 
 from ядро import кольори_схеми as кс
 from ядро.відтінки import ВІДТІНКИ
+from ядро.її_барви import колорит, МЕТАЛИ_ПРИКРАС, сім_ї_lab
 
 ХТО_ВОНА, ХТО_СТИЛІСТКА, ХТО_КОД = "her", "stylist", "code_rank"
 ЧАСТИНИ = ("scheme", "base", "saturation")
@@ -43,84 +44,11 @@ from ядро.відтінки import ВІДТІНКИ
 }
 ГАМИ = кс.ГАМИ
 _ГАМА_КОД = кс.КОД_ГАМИ
-_МЕТАЛИ = {"warm": ("gold",), "cool": ("silver",), "neutral": ("gold", "silver")}
-МЕТАЛИ_ПРИКРАС = ("gold", "silver")
 _НА_ДРОТІ = {"нейтрали+акцент": "neutrals_plus_accent", "тональна": "tonal", "аналогова": "analogous",
              "приглушена_комплементарна": "muted_complementary", "тріада": "triad"}
 _З_ДРОТУ = {v: k for k, v in _НА_ДРОТІ.items()}
 assert set(_НА_ДРОТІ) == set(кс.СХЕМИ)
 _НЕМА = (None, "", [], {}, "unknown", "невідомо", "not_said")
-
-
-def _сім_ї_lab(lab):
-    """Сім'ї тону кольору за визначенням схеми: порожньо — тону нема (C* нижче воріт K-COL-11); стик — дві."""
-    _, C, h = lch(tuple(lab))
-    return () if C < кс.ВОРОТА_ТОНУ else tuple(sorted(кс.сім_ї_тону(h)))
-
-
-def _риса(F, назва):
-    """Очі, волосся чи шкіра на дріт: джерело й певність, сім'я тону, світлота, хрома; без виміру — лише оцінка зору."""
-    from face_features import ознака_палітри, походження_на_дріт
-
-    ознака = ознака_палітри(F, назва)
-    дріт = походження_на_дріт(ознака)
-    значення = ознака.get("значення")
-    if ознака.get("доступно") and isinstance(значення, dict) and значення.get("L") is not None:
-        L, C, h = значення["L"], значення["C"], значення.get("h")
-        сім_ї = кс.сім_ї_тону(h) if h is not None and C >= кс.ВОРОТА_ТОНУ else ()
-        дріт.update(families=sorted(сім_ї), lightness=round(L), chroma=round(C))
-    elif оцінка := ознака.get("оцінка"):
-        сім_я = кс.сім_я_родини(оцінка["сім_я"])
-        if сім_я in кс.СІМ_Ї or сім_я is None:
-            дріт["families"] = [сім_я] if сім_я else []
-    elif ознака.get("оцінка_hex"):
-        дріт["families"] = list(_сім_ї_lab(hx(ознака["оцінка_hex"])))
-    return дріт
-
-
-def _спостереження(колорит, поле, вісь):
-    """Походження належить окремому полю. Уточнення однієї риси не підтверджує сусідні."""
-    from колорит_коду import ДОВІРА_ОСЕЙ
-
-    значення = колорит["поля"].get(поле)
-    if значення is None:
-        return None
-    її = поле in (колорит.get("слово") or ())
-    return {"value": значення, "source": "self_report" if її else "model_code",
-            "status": "self_report" if її else "estimate",
-            "confidence": 1.0 if її else ДОВІРА_ОСЕЙ[вісь]}
-
-
-def особа(F, самозвіт=None):
-    """Один портрет для вибору палітри, складання, примірки й опису. Тема 2, П1.
-
-    Зберігаємо глибину кожної риси окремо. Середнє за довільним набором доступних
-    рис не встановлює класу жінки або сили контрасту.
-    """
-    from face_features import колорит, ознаки, підтон_палітри, походження_на_дріт
-    from внутрішня_мова import МЕТАЛ, ТЕМПЕРАТУРА
-
-    вих = {к: _риса(F, назва) for к, назва in (("eyes", "очі"), ("hair", "волосся"), ("skin", "шкіра"))}
-    бік = ознаки(F)["бік_очей"]["бік"]
-    вих["eyes"]["yellow_blue"] = "yellow" if бік > 0 else "blue" if бік < 0 else "none"
-    підтон = підтон_палітри(F, самозвіт=самозвіт)
-    клас = ТЕМПЕРАТУРА.get(підтон.get("клас"), "not_asserted")
-    вих["undertone"] = {"class": клас, **походження_на_дріт(підтон)}
-    if коди := колорит(F):
-        if "skin_undertone" in коди["поля"] and not підтон["доступно"]:
-            # Слабку оцінку коду зору не перетворюємо на hex-вимір чи нейтральний підтон.
-            вих["undertone"]["source"] = "model_code"
-        for риса, ключ in (("eyes", "eye_depth"), ("skin", "skin_depth"), ("hair", "hair_depth")):
-            if запис := _спостереження(коди, ключ, "value"):
-                вих[риса]["depth"] = запис
-        if ясність := _спостереження(коди, "clarity", "chroma"):
-            вих["clarity"] = ясність
-    названий_метал = МЕТАЛ.get((самозвіт or {}).get("метал"))
-    if названий_метал:
-        вих["metal"] = list(МЕТАЛИ_ПРИКРАС) if названий_метал == "gold_and_silver" else [названий_метал]
-    elif клас in _МЕТАЛИ and підтон.get("доступно"):
-        вих["metal"] = list(_МЕТАЛИ[клас])
-    return вих
 
 
 def схеми():
@@ -214,7 +142,7 @@ def _основа_її_дротом(її):
     """Для обраного блоку зберігає сім’ї та координати словника. Довільний колір вимірює за hex."""
     блок = її["барва"]["блок"]
     lab = ВІДТІНКИ[блок]["lab"] if блок else hx(її["база_hex"])
-    сім_ї = sorted(кс.тони_блоку(блок)) if блок else list(_сім_ї_lab(lab))
+    сім_ї = sorted(кс.тони_блоку(блок)) if блок else list(сім_ї_lab(lab))
     return {"colour": її["база_назва"] or її["база_hex"], "families": сім_ї,
             "lightness": round(lab[0]), "chroma": round(lch(tuple(lab))[1])}
 
@@ -255,14 +183,14 @@ def _fixed(її):
 
 def перелік(вхід):
     """Усе, з чого складено крок 1 і чим судить крок 2: людина, день, схеми, основи, її вже обране."""
-    from ядро.палітра_дня import _колір_профілю
+    from ядро.її_барви import колір_профілю
     from портрет_вхід import features, нормалізувати_вхід, самозвіт
 
     її = _її(вхід)
-    д, повний = _колір_профілю({"колір": {**вхід, "кільце": вхід.get("очі_кільце")}})
+    д, повний = колір_профілю({"колір": {**вхід, "кільце": вхід.get("очі_кільце")}})
     риси = features(д, неповний_портрет=not повний)[0]
     випадок, день = _випадок_і_день(вхід)
-    портрет = особа(риси, самозвіт(нормалізувати_вхід(вхід)))
+    портрет = колорит(риси, самозвіт(нормалізувати_вхід(вхід)))
     очі = портрет["eyes"].get("families") or ()
     сім_ї = sorted(кс.СІМ_Ї, key=lambda сім_я: сім_я not in очі)
     return {"її": її, "особа": портрет, "випадок": випадок, "день": день, "схеми": схеми(),
@@ -286,7 +214,8 @@ def _оголошення():
                               "confidence. Withheld values are unknown. Estimates, including estimate_hex from vision, "
                               "carry their own source and confidence. The portrait also gives her undertone class, "
                               "reported depth of each feature, clarity, iris direction when known and suitable "
-                              "metals",
+                              "metals. Hair marked re_measure (grey or dyed) changes with time: do not build on its "
+                              "colour",
                     треба=True),
             ЗП.Поле("case", "her words, wishes, refusals, intent, jewellery and makeup for today, with their sources. "
                             "For not_said, she left this to your judgment. Treat unknown facts as missing evidence"),

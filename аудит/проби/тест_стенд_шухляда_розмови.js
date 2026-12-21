@@ -1,7 +1,8 @@
-/* Стенд-шухляда-розмови (#6563): шухляда розмови пари сама закривається, коли жінка переходить на інший екран, тож
-   «видно? → клацни» у стенді — гонка, і дотик чекає на невидиму кнопку. Тест: справжній Chromium, сторінка-макет з
-   тим самим станом, що в `room.js` (`html[data-drawer]`, кнопка згортання, поле чату, перемикач). Без моделі й збірки.
-   Гонку вставляє обгортка: щойно стенд побачив кнопку (чи її відсутність), шухляда міняє стан, як це робить продукт.
+/* Стенд-шухляда-розмови (#6563, #6629): шухляда розмови пари сама закривається, коли жінка переходить на інший екран чи
+   на телефонну ширину. «Видно? → клацни» — гонка (#6563); «кнопки не видно» ≠ «шухляда закрита» (#6629: одразу після
+   зміни ширини сторінка вже вузька, а продукт ще не закрив шухляду). Стенд чекає стану, який ставить продукт
+   (html[data-drawer], html[data-pair-page]). Тест: справжній Chromium, сторінка-макет з тим самим станом, що в
+   «room.js», і з тим самим запізненням зміни ширини (window.затримкаЗміни). Без моделі й збірки.
    Запуск: NODE_PATH=джерела/node_modules node аудит/проби/тест_стенд_шухляда_розмови.js */
 const assert = require('node:assert/strict');
 const { chromium } = require('playwright');
@@ -25,11 +26,18 @@ const СТОРІНКА = `<!doctype html><meta charset=utf-8><style>
   window.шухляда(true);
   document.querySelector('[data-ux=collapse]').onclick = () => window.шухляда(false);
   document.getElementById('pair-handle').onclick = () => window.шухляда(true);
-  /* Як у room.js: перехід на телефонну ширину закриває шухляду (mobile.addEventListener change → setDrawer(false)),
-     а кнопку згортання на широкому екрані не видно (CSS продукту: pair-chat-head button — лише на телефоні). */
-  const телефон = matchMedia('(max-width: 700px)');
+  /* Як у room.js: ширина «mobile» — (max-width: 999px); зміна ширини закриває шухляду на телефоні й розкриває її на
+     широкому екрані (mobile.addEventListener change → setDrawer(false), а «expanded» на широкому — завжди), кнопку
+     згортання на широкому екрані не видно. Продукт дізнається про зміну ширини не в мить зміни: matches уже нова, а
+     подія приходить пізніше, через window.затримкаЗміни мс (на CI — скільки завгодно). Це й є гонка #6629. */
+  const телефон = matchMedia('(max-width: 999px)');
+  window.затримкаЗміни = 0; window.змін = 0;
   const кнопка = () => document.querySelector('[data-ux=collapse]').style.display = телефон.matches ? '' : 'none';
-  телефон.addEventListener('change', () => { кнопка(); window.шухляда(false); });
+  let було = телефон.matches;
+  addEventListener('resize', () => setTimeout(() => {
+    if (телефон.matches === було) return;
+    було = телефон.matches; кнопка(); window.шухляда(!телефон.matches); window.змін++;
+  }, window.затримкаЗміни));
   кнопка();
 </script>`;
 
@@ -92,16 +100,52 @@ function зГонкою(стор, після){
       await стор.close();
     }
   });
-  await перевірка('перехід на телефонну ширину закриває шухляду після появи кнопки (стенд §4б): 20 прогонів без таймауту', async () => {
-    for (let і = 0; і < 20; і++){
-      const стор = await нова(true);
-      await стор.setViewportSize({width: 1000, height: 800});
-      await стор.evaluate(() => window.шухляда(true));
-      await стор.setViewportSize({width: 390, height: 844});
+  /* Вікно спершу широке (шухляда розкрита, подію зміни продукт уже обробив), потім телефонне. */
+  const вузьке = async (затримка, ширина = 390) => {
+    const стор = await нова(true);
+    await стор.setViewportSize({width: 1000, height: 800});
+    await стор.waitForFunction(() => window.змін === 1 && document.documentElement.dataset.drawer === 'open');
+    await стор.evaluate(з => { window.затримкаЗміни = з; }, затримка);
+    await стор.setViewportSize({width: ширина, height: 844});
+    return стор;
+  };
+  await перевірка('телефонна ширина: продукт ще не почув зміни — шухляда відкрита, кнопки нема; згортання чекає закритої шухляди', async () => {
+    const стор = await вузьке(40);
+    const до = await стор.evaluate(() => ({шухляда: document.documentElement.dataset.drawer,
+      кнопка: document.querySelector('[data-ux=collapse]').getClientRects().length}));
+    assert.deepEqual(до, {шухляда: 'open', кнопка: 0}, 'гонка не відтворена: продукт уже обробив зміну');
+    await згорнутиРозмовуПари(стор);
+    assert.equal(await стан(стор), 'closed');
+  });
+  await перевірка('перехід на телефонну ширину закриває шухляду після появи кнопки (стенд §4б): продукт чує зміну через 0–64 мс, 200 прогонів, шухляда завжди закрита', async () => {
+    for (let і = 0; і < 200; і++){
+      const стор = await вузьке([0, 4, 8, 16, 24, 32, 48, 64][і % 8]);
       await згорнутиРозмовуПари(стор);
       assert.equal(await стан(стор), 'closed', 'прогін ' + і);
       await стор.close();
     }
+  });
+  await перевірка('широкий екран: шухляда назавжди розкрита, згортати нічого — без чекання', async () => {
+    const стор = await нова(true);
+    await стор.setViewportSize({width: 1000, height: 800});
+    await стор.waitForFunction(() => window.змін === 1);
+    await згорнутиРозмовуПари(стор);
+    assert.equal(await стан(стор), 'open');
+    await відкритиРозмовуПари(стор);
+    assert.equal(await стан(стор), 'open');
+  });
+  await перевірка('головний екран на телефоні: шухляда розкрита, кнопки нема — згортати нічого, без чекання', async () => {
+    const стор = await нова(true);
+    await стор.evaluate(() => { document.documentElement.dataset.pairPage = 'mirror'; document.querySelector('[data-ux=collapse]').style.display = 'none'; });
+    await згорнутиРозмовуПари(стор);
+    assert.equal(await стан(стор), 'open');
+  });
+  await перевірка('після переходу на телефонну ширину шухляда закрита; відкриття перемикачем дочекається відкритої', async () => {
+    const стор = await вузьке(0);
+    await стор.waitForFunction(() => window.змін === 2);
+    assert.equal(await стан(стор), 'closed');
+    await відкритиРозмовуПари(стор);
+    assert.equal(await стан(стор), 'open');
   });
   await перевірка('кнопка є, а дотик не закрив шухляду — це збій, а не мовчки', async () => {
     const стор = await нова(true);
