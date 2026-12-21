@@ -1,0 +1,85 @@
+"""Тепло й погода: слова й позначки, які потрібні стилістці, бо код цього не вирішує (теми 4, 10, 11). Саму придатність
+речі до погоди судить `правила_речі/погода.py`, тепло складеного — `величини/тепло.py`.
+
+- K-WEA-03 — «garment L* below ~55 and fit class cling», «same colour, looser cut … first and lighter colour, same cut
+  second». Число 55 корпус сам зве неперевіреним (T4), тож воно лише ставить позначку й нічого не знімає. Чи буде жінка на
+  прямому сонці, у Ситуації поля нема: слово віддає це її словам, а позначка каже тільки про річ.
+- K-WEA-08 — «шовкова хустка взимку під пальтом цілком носиться — вона просто не виконує теплової функції».
+- K-OUT-01 — у мороз довжину й стан верхнього шару вирішує тепло, а не пропорції; складене перевіряє `величини/тепло.py`.
+- K-OUT-16 — тепло речі не обіцяє, що тепло буде їй.
+- K-OUT-20 — плащова оболонка захищає, а не гріє.
+- K-OUT-24 — «шкіра стримує вітер, а утеплювач гріє». Ознаки вітрозахисту запис ще не має (#6473), тож правило доходить
+  словом і лише тоді, коли вона сказала про сильний вітер у холод."""
+from ..відтінки import ВІДТІНКИ
+from ..правила_речі.погода import прикраса_шиї
+from ..придатність import ПІД_ВЕРХНІМ, ТЕПЛО_СМУГИ, лише_захист
+from . import ВИБІР, РЕМОНТ, СКЛАДАННЯ, Позначка, Слово
+from .умови import погода, сказала, усі, є
+
+ТЕМНЕ_НА_СОНЦІ = 55   # K-WEA-03, L*
+_МОРОЗ = погода("frost", "deep_frost")
+
+
+def _світлота(річ):
+    """L* основного кольору речі; None — запис кольору не певний."""
+    колір = річ.поля["колір"].значення if "колір" in річ.поля else None
+    if not isinstance(колір, dict):
+        return None
+    точка = колір.get("lab") or ВІДТІНКИ.get(колір.get("color"), {}).get("lab")
+    return точка[0] if точка else None
+
+
+def _спека_вдень(д):
+    """Спека, а надворі вона не лише ввечері чи вночі. Частини дня не сказала — сонце можливе."""
+    if д.погода != "hot":
+        return False
+    етапи = д.ситуація.сказала["етапи"] if д.ситуація is not None else ()
+    надворі = [е for е in етапи if е.надворі is not False] if isinstance(етапи, tuple) else ()
+    return not надворі or any(е.частина_дня not in ("evening", "night") for е in надворі)
+
+
+def _гріє_на_сонці(д, річ):
+    крій = річ.код.get("fit")
+    if not (_спека_вдень(д) and річ.слот in ПІД_ВЕРХНІМ and крій is not None and крій.значення == "tight"):
+        return False
+    світлота = _світлота(річ)
+    return світлота is not None and світлота < ТЕМНЕ_НА_СОНЦІ
+
+
+def _лише_прикраса(д, річ):
+    return д.погода in ТЕПЛО_СМУГИ and прикраса_шиї(річ, д.погода)
+
+
+def _серед(ознака):
+    return lambda д, речі: any(ознака(д, р) for р in речі)
+
+
+ПОЗНАЧКИ = (
+    Позначка("K-WEA-03", "hot in direct sun", _гріє_на_сонці),
+    Позначка("K-WEA-08", "decorative, not warm", _лише_прикраса),
+)
+СЛОВА = (
+    Слово("K-WEA-03",
+          "Only if her words put her in direct sun: instead of a piece noted hot in direct sun take the same dark colour in a "
+          "looser cut, or a lighter colour in the close cut.",
+          _серед(_гріє_на_сонці)),
+    Слово("K-WEA-08",
+          "In the cold a light scarf or kerchief is decoration under the coat. Where her neck needs protection, choose a warm "
+          "scarf.",
+          _серед(_лише_прикраса), (СКЛАДАННЯ, РЕМОНТ)),
+    Слово("K-OUT-01",
+          "In frost keep the coat closed and never shorten, open or drape it for proportions: warmth decides its length and "
+          "state.",
+          усі(_МОРОЗ, є("верхній_шар")), (СКЛАДАННЯ,)),
+    Слово("K-OUT-16",
+          "Say what each layer adds. Never promise that she will be warm or name a temperature a piece is good for.",
+          _МОРОЗ, (ВИБІР,)),
+    Слово("K-OUT-20",
+          "A trench or raincoat blocks rain and wind but does not warm: in the cold put a warm layer beneath it or take a warm "
+          "coat.",
+          _серед(lambda д, р: д.погода in ТЕПЛО_СМУГИ and р.слот == "верхній_шар" and лише_захист(р)), (СКЛАДАННЯ, РЕМОНТ)),
+    Слово("K-OUT-24",
+          "In strong wind a dense outer shell stops the wind and the filling warms; thickness alone does not protect. Only the "
+          "shop's own words prove a windproof shell.",
+          усі(погода(*ТЕПЛО_СМУГИ), сказала("смуга_вітру", "strong"), є("верхній_шар"))),
+)
