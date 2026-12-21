@@ -8991,7 +8991,11 @@
          },
          {
           "const": "outer_will_not_fit_over_bulky",
-          "description": "the outer layer will not fit over the bulky item under it (values: outer — the layer, under — the item under it: item_id, kind — kind code, color — colour code)"
+          "description": "the outer layer has less room than the loose item under it, so when fastened it will bunch the fabric and pull: a closer item under it, a roomier layer, or wear the layer open if the weather allows"
+         },
+         {
+          "const": "thick_layer_under_thin_outer",
+          "description": "a thick item sits under a thin outer layer and will push through it: layers lie well when the thinner one is underneath"
          },
          {
           "const": "thin_fitted_top_under_or_bulky_without_jacket",
@@ -9083,7 +9087,7 @@
          },
          {
           "const": "outer_edges_nearly_coincide",
-          "description": "the edges of the outer layer and of the item under it almost coincide (values: gap_cm — the difference between the edges, direction — outer_longer: the outer layer is longer and this can be altered; outer_shorter: it is shorter and there is no alteration)"
+          "description": "the visible hem under the outer layer ends almost where the outer layer ends, which looks accidental; a clear difference either way reads as meant (values: direction — outer_longer: the outer layer can be shortened; outer_shorter: only another item helps; same_level: both end at the same body level; level — that level; gap_cm — the smallest difference by the shop's measurements)"
          },
          {
           "const": "shorten_outer_or_other_outer",
@@ -9111,7 +9115,7 @@
          },
          {
           "const": "volume_not_cancelled_by_volume",
-          "description": "volume is not cancelled by volume"
+          "description": "a bulky outer layer over a wide bottom or a full dress, with no waist, closer fit or bare leg in sight, hides the figure: a calmer bottom or a shorter layer. A shape she chose on purpose can stay (values: bulk — cut, pile or filling of the layer)"
          },
          {
           "const": "lower_inner_volume_or_shorten_outer",
@@ -9130,8 +9134,8 @@
           "description": "quilting geometry is a visible axis of volume"
          },
          {
-          "const": "double_breasted_outer_can_be_worn_open",
-          "description": "a double-breasted outer layer can be worn open without its belt (values: belt — none or detachable)"
+          "const": "double_breasted_belt_hangs_when_open",
+          "description": "this double-breasted layer is worn open, but its belt is sewn on and will hang loose: fasten the layer or tie the belt"
          },
          {
           "const": "detachable_hood_configuration_axis",
@@ -9163,7 +9167,7 @@
          },
          {
           "const": "jacket_peeks_under_coat",
-          "description": "the jacket peeks out under the coat"
+          "description": "the tailored jacket shows below the outer layer worn over it (values: edge — hem or sleeve). A longer outer layer covers it; a deliberately cropped one can stay"
          },
          {
           "const": "longer_outer_layer",

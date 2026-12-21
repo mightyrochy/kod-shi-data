@@ -2746,8 +2746,11 @@ def _опис_keep_by():
     "measure_winter_outer_over_sweater": "fit a winter outer layer over a sweater, not a T-shirt",
     "belt_makes_ease_interval": "a belt makes the ease a range: the item passes the ladder of eases at "
                                 "several levels",
-    "outer_will_not_fit_over_bulky": "the outer layer will not fit over the bulky item under it (values: outer — the "
-                                     "layer, under — the item under it: item_id, kind — kind code, color — colour code)",
+    "outer_will_not_fit_over_bulky": "the outer layer has less room than the loose item under it, so when fastened it will "
+                                     "bunch the fabric and pull: a closer item under it, a roomier layer, or wear the layer "
+                                     "open if the weather allows",
+    "thick_layer_under_thin_outer": "a thick item sits under a thin outer layer and will push through it: layers lie well "
+                                    "when the thinner one is underneath",
     "thin_fitted_top_under_or_bulky_without_jacket": "under a fitted layer a thin top that follows the figure "
                                                      "(a shirt, a fine knit), or the bulky jumper without the "
                                                      "jacket, or with a loose cut on top",
@@ -2785,10 +2788,11 @@ def _опис_keep_by():
     "shorter_outer_or_fitted_version": "a shorter outer layer, or this one fitted at the waist",
     "outer_length_share_of_height": "the outer layer's length as a share of her height (values: length_cm — "
                                     "the length, share_pct — the share as a percentage)",
-    "outer_edges_nearly_coincide": "the edges of the outer layer and of the item under it almost coincide "
-                                   "(values: gap_cm — the difference between the edges, direction — "
-                                   "outer_longer: the outer layer is longer and this can be altered; "
-                                   "outer_shorter: it is shorter and there is no alteration)",
+    "outer_edges_nearly_coincide": "the visible hem under the outer layer ends almost where the outer layer ends, which "
+                                   "looks accidental; a clear difference either way reads as meant (values: direction — "
+                                   "outer_longer: the outer layer can be shortened; outer_shorter: only another item "
+                                   "helps; same_level: both end at the same body level; level — that level; gap_cm — "
+                                   "the smallest difference by the shop's measurements)",
     "shorten_outer_or_other_outer": "shorten the outer layer to a clean difference (this moves the pockets, "
                                     "the lapels and the fastening), or another item in the outer-layer slot",
     "change_bottom_or_other_outer": "change the skirt or the dress, since the outer layer cannot be "
@@ -2797,7 +2801,9 @@ def _опис_keep_by():
     "edge_violation_terminal": "edge conflict terminal: it cannot be lengthened",
     "shorten_outer_layer": "shorten the outer layer",
     "other_item_lower_edge_slot": "another item in the lower-edge slot",
-    "volume_not_cancelled_by_volume": "volume is not cancelled by volume",
+    "volume_not_cancelled_by_volume": "a bulky outer layer over a wide bottom or a full dress, with no waist, closer fit or "
+                                      "bare leg in sight, hides the figure: a calmer bottom or a shorter layer. A shape she "
+                                      "chose on purpose can stay (values: bulk — cut, pile or filling of the layer)",
     "lower_inner_volume_or_shorten_outer": "lower the inner volume — straight or narrow jeans, a skirt that "
                                            "follows the figure — or shorten the outer layer and leave the "
                                            "bottom as it is",
@@ -2805,8 +2811,8 @@ def _опис_keep_by():
                        "the pile)",
     "smoother_pile_if_width_unwanted": "a smoother pile if the width is unwanted",
     "quilting_geometry_visible_axis": "quilting geometry is a visible axis of volume",
-    "double_breasted_outer_can_be_worn_open": "a double-breasted outer layer can be worn open without its belt "
-                                           "(values: belt — none or detachable)",
+    "double_breasted_belt_hangs_when_open": "this double-breasted layer is worn open, but its belt is sewn on and will "
+                                            "hang loose: fasten the layer or tie the belt",
     "detachable_hood_configuration_axis": "a detachable hood is a configuration choice",
     "remove_hood_when_no_volume_needed": "remove the hood when shoulder volume is not wanted",
     "shoulder_levers_vs_her_widest": "the outer layer's levers at the shoulders against the place where she "
@@ -2819,7 +2825,8 @@ def _опис_keep_by():
                                                     "fullest point",
     "front_shelf_across_bust_deeper_v": "the front lies as a shelf across the bust, so a deeper V is needed: "
                                         "a lower fastening or a revere",
-    "jacket_peeks_under_coat": "the jacket peeks out under the coat",
+    "jacket_peeks_under_coat": "the tailored jacket shows below the outer layer worn over it (values: edge — hem or "
+                               "sleeve). A longer outer layer covers it; a deliberately cropped one can stay",
     "longer_outer_layer": "a longer outer layer: a short coat over tailoring fails by construction",
     "outer_shoulder_off_body": "the outer layer's shoulder does not meet the body (values: direction — wider: "
                                "wider, still repairable; narrower: narrower, with no repair)",
