@@ -9066,6 +9066,34 @@
           "description": "oversize lets wind in: do not count it as warmth"
          },
          {
+          "const": "close_winter_layer_needs_room",
+          "description": "a close-cut winter outer layer without stretch: whether it closes over the sweater worn under it is known only by trying it on"
+         },
+         {
+          "const": "close_cut_limits_arms",
+          "description": "a close-cut outer layer without stretch on a day with much movement: it sits cleaner and gives the arms less room"
+         },
+         {
+          "const": "raise_and_cross_arms_when_trying",
+          "description": "when trying it on, raise the arms and bring them together in front"
+         },
+         {
+          "const": "set_in_shoulder_hard_to_alter",
+          "description": "a set-in sleeve: the shoulder is the costliest place to alter, so it is checked first when trying on"
+         },
+         {
+          "const": "high_closed_front_across_bust",
+          "description": "she wants less attention on the bust, and this outer layer closes high and flat across it (values: collar — the collar, front_closure — how the front closes)"
+         },
+         {
+          "const": "outer_layer_widens_shoulders",
+          "description": "she wants less attention on the shoulders, and this outer layer adds width there (values: detail — what adds it)"
+         },
+         {
+          "const": "raised_pockets_at_hips",
+          "description": "she wants less attention on the hips, and this outer layer has raised pockets there (values: pockets — their kinds)"
+         },
+         {
           "const": "through_quilting_slightly_colder",
           "description": "through-stitched quilting is slightly colder; a tiebreak only"
          },

@@ -86,7 +86,7 @@ class Обсяг(TestCase):
     def test_обʼємний_шар_над_широким_низом(self):
         self.assertEqual(self._над(), (({"bulk": "cut"}, ("п", "н")), "суджено"))
         self.assertEqual(self._над(fit="relaxed"), (({"bulk": "filling"}, ("п", "н")), "суджено"))
-        self.assertEqual(self._над(fit="relaxed", surface="fluffy"), (({"bulk": "pile"}, ("п", "н")), "суджено"))
+        self.assertEqual(self._над(fit="relaxed", surface="fluffy", surface_prominence="distinct"), (({"bulk": "pile"}, ("п", "н")), "суджено"))
 
     def test_два_розвʼязки_й_видима_лінія(self):
         """Вужчий низ, коротший шар, відкрита нога, названа лінія — об'єм уже врівноважено."""

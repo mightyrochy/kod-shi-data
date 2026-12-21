@@ -2781,6 +2781,19 @@ def _опис_keep_by():
     "wool_declared_goes_higher": "wool in the composition is declared: in the cold this layer ranks above the "
                                  "rest of its type",
     "oversize_lets_wind_in": "oversize lets wind in: do not count it as warmth",
+    "close_winter_layer_needs_room": "a close-cut winter outer layer without stretch: whether it closes over the sweater "
+                                     "worn under it is known only by trying it on",
+    "close_cut_limits_arms": "a close-cut outer layer without stretch on a day with much movement: it sits cleaner and "
+                             "gives the arms less room",
+    "raise_and_cross_arms_when_trying": "when trying it on, raise the arms and bring them together in front",
+    "set_in_shoulder_hard_to_alter": "a set-in sleeve: the shoulder is the costliest place to alter, so it is checked "
+                                     "first when trying on",
+    "high_closed_front_across_bust": "she wants less attention on the bust, and this outer layer closes high and flat "
+                                     "across it (values: collar — the collar, front_closure — how the front closes)",
+    "outer_layer_widens_shoulders": "she wants less attention on the shoulders, and this outer layer adds width there "
+                                    "(values: detail — what adds it)",
+    "raised_pockets_at_hips": "she wants less attention on the hips, and this outer layer has raised pockets there "
+                              "(values: pockets — their kinds)",
     "through_quilting_slightly_colder": "through-stitched quilting is slightly colder; a tiebreak only",
     "outer_warmth_note": "a note about the warmth of the outer layer (values: note — the text of the note)",
     "long_item_on_short_height_ranked": "a long item on a petite height: the length goes into the ranking, "
