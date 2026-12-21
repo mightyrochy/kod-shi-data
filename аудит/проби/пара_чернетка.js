@@ -15,6 +15,8 @@ function стендПрофілів(момент, {наявнаЧернетка 
   const черга = {}, записано = [], прочитано = [], екран = [], обробники = {}, події = {};
   const кнопка = (дія, значення) => ({dataset: {ux: дія, value: значення}});
   let профіль = 'A', підтвердження;
+  const аркуш = {open: false, addEventListener() {}};
+  const форма = {id: 'rack-save-form', querySelector: () => null};
   const R = {activeProfile: () => профіль, currentExtra: () => 'wardrobe',
     register: (дія, fn) => { обробники[дія] = fn; }, escape: String, ik: () => '', tone: x => x,
     button: (дія, _, __, значення) => {
@@ -24,19 +26,38 @@ function стендПрофілів(момент, {наявнаЧернетка 
     money: String, pair: {occasionLabel: () => ''}, route: () => екран.push('library'), showExtra: () => екран.push('screen'), close: () => екран.push('close'),
     dialog: title => екран.push(title), say: () => екран.push('say')};
   const context = {window: {MirrorRoom: R, MirrorMaterial: {seal: () => ''}, MirrorIndex: {get: async () => null}},
-    document: {addEventListener: (тип, fn) => { (події[тип] ||= []).push(fn); }, getElementById: () => null},
+    document: {addEventListener: (тип, fn) => { (події[тип] ||= []).push(fn); }, getElementById: id => ({'mirror-sheet': аркуш, 'rack-save-form': форма}[id] || null)},
+    режимЕкрана: () => 'дзеркало',
     FormData: class {get(k) { return {name: 'Оновлений комплект', side: '0'}[k]; }}, URL, localStorage: {getItem: () => null},
     читатиКв: ключ => new Promise(done => {
       const id = ключ.at(-1); прочитано.push(id);
       const release = () => done(structuredClone(стани[id]));
       if (момент === 'читання' && !черга.read) черга.read = release; else release();
     }),
-    дб: async () => ({transaction() {
-      const tx = {abort: () => tx.onabort(), objectStore: () => ({
+    дб: async () => ({transaction(_store, mode) {
+      let aborted = false;
+      const tx = {abort: () => { aborted = true; queueMicrotask(() => tx.onabort()); }, objectStore: () => ({
         get(ключ) {
-          const req = {result: structuredClone(стани[ключ.at(-1)])};
-          const release = () => req.onsuccess();
-          if (момент === 'читання транзакції' && !черга.get) черга.get = release; else queueMicrotask(release);
+          const id = ключ.at(-1);
+          const req = {};
+          const release = () => {
+            req.result = structuredClone(стани[id]);
+            req.onsuccess();
+            if (mode === 'readonly' && req.result !== undefined && !aborted) tx.oncomplete();
+          };
+          if (mode === 'readonly') {
+            прочитано.push(id);
+            if (момент === 'читання' && !черга.read) черга.read = release; else queueMicrotask(release);
+          } else if (момент === 'читання транзакції' && !черга.get) черга.get = release;
+          else queueMicrotask(release);
+          return req;
+        },
+        getKey(ключ) {
+          const req = {result: Object.hasOwn(стани, ключ.at(-1)) ? ключ : undefined};
+          queueMicrotask(() => {
+            req.onsuccess();
+            if (mode === 'readonly' && !aborted) tx.oncomplete();
+          });
           return req;
         },
         put(value, ключ) {
@@ -53,7 +74,7 @@ function стендПрофілів(момент, {наявнаЧернетка 
     підтвердження: () => підтвердження,
     перечитати: id => context.читатиКв('дзеркало:речі:1:' + id),
     зберегти: () => {
-      for (const fn of події.submit) fn({target: {id: 'rack-save-form', querySelector: () => null}, preventDefault() {}});
+      for (const fn of події.submit) fn({target: форма, preventDefault() {}});
     }};
 }
 
@@ -66,6 +87,7 @@ async function межаПрофілю() {
       const {стати, початковий, черга, записано, прочитано, екран, натиснути, перечитати, зберегти} = стендПрофілів(момент);
       const wait = натиснути(дія, значення);
       if (момент === 'читання') {
+        await наступнийТакт();
         assert.equal(typeof черга.read, 'function', дія + ': перше читання вже почалось');
         стати('B'); черга.read();
       }
@@ -75,10 +97,11 @@ async function межаПрофілю() {
         стати('B'); черга.write();
       }
       await wait;
-      assert.deepEqual(прочитано, ['A'], дія + ': читає лише початковий профіль');
+      assert.deepEqual(прочитано, дія === 'rack-edit-saved' && момент !== 'читання' ? ['A', 'A'] : ['A'],
+        дія + ': читає лише початковий профіль');
       const уА = await перечитати('A');
       assert.deepEqual(await перечитати('B'), початковий.B, дія + ': інший профіль не змінено');
-      const скасовано = дія === 'rack-anchor' && момент === 'читання';
+      const скасовано = момент === 'читання';
       assert.deepEqual(записано, скасовано ? [] : ['A'], дія + ': запис ізольований');
       assert.equal(екран.length > 0, момент === 'без перемикання', дія + ': екран іншого профілю не оновлено');
       if (скасовано) assert.deepEqual(уА, початковий.A);
@@ -91,7 +114,7 @@ async function межаПрофілю() {
           assert.equal(уА.outfit.id, 'saved');
           assert.notEqual(уА.outfit.sets[0], уА.saved[0].things);
           assert.notEqual(уА.outfit.sets[0][0], уА.saved[0].things[0]);
-          стати('A'); зберегти();
+          стати('A'); await натиснути('rack-save-outfit', ''); зберегти();
           await наступнийТакт();
           const після = await перечитати('A');
           assert.equal(після.saved.length, 1, 'збереження оновлює той самий запис');
@@ -108,23 +131,29 @@ async function межаПрофілю() {
 
   for (const [момент, крок] of [['читання транзакції', 'get'], ['запис', 'write']]) {
     const явне = стендПрофілів(момент, {наявнаЧернетка: true});
+    await явне.натиснути('rack-save-outfit', '');
     явне.зберегти();
     await наступнийТакт();
     assert.equal(typeof явне.черга[крок], 'function', 'явне збереження вже почалося');
     явне.стати('B'); явне.черга[крок]();
     await наступнийТакт();
     const уА = await явне.перечитати('A');
-    assert.deepEqual(уА.saved[0].things, [{id: 'draft-A'}]);
-    assert.equal(уА.saved[0].name, 'Оновлений комплект');
-    assert.deepEqual(уА.outfit.sets, [[], []]);
+    if (крок === 'get') {
+      assert.deepEqual(уА, явне.початковий.A, 'перемикання до запису скасовує транзакцію');
+    } else {
+      assert.deepEqual(уА.saved[0].things, [{id: 'draft-A'}]);
+      assert.equal(уА.saved[0].name, 'Оновлений комплект');
+      assert.deepEqual(уА.outfit.sets, [[], []]);
+    }
     assert.deepEqual(await явне.перечитати('B'), явне.початковий.B);
-    assert.deepEqual(явне.записано, ['A']);
-    assert.deepEqual(явне.екран, []);
+    assert.deepEqual(явне.записано, крок === 'get' ? [] : ['A']);
+    assert.deepEqual(явне.екран, ['Зберегти образ']);
   }
   console.log('Пара: явне збереження — 2/2 при перемиканні під час транзакції.');
 
   const доПідтвердження = стендПрофілів('читання', {наявнаЧернетка: true});
   const очікування = доПідтвердження.натиснути('rack-edit-saved', 'saved');
+  await наступнийТакт();
   доПідтвердження.стати('B'); доПідтвердження.черга.read();
   await очікування;
   assert.deepEqual(доПідтвердження.екран, [], 'Б не отримує діалог про чернетку А');
@@ -161,12 +190,13 @@ async function межаПрофілю() {
 
   const паралельнаЧернетка = стендПрофілів('читання');
   const заміна = паралельнаЧернетка.натиснути('rack-edit-saved', 'saved');
+  await наступнийТакт();
   паралельнаЧернетка.черга.read();
   паралельнаЧернетка.стани.A.outfit.sets[0].push({id: 'нова-річ'});
   await заміна;
   assert.deepEqual(паралельнаЧернетка.записано, [], 'не замінює чернетку, що виникла після першого читання');
   assert.deepEqual(паралельнаЧернетка.стани.A.outfit.sets[0], [{id: 'нова-річ'}]);
-  assert.deepEqual(паралельнаЧернетка.екран, ['Не вдалося зберегти']);
+  assert.deepEqual(паралельнаЧернетка.екран, ['Не вдалося виконати дію']);
 
   const післяПеремикання = стендПрофілів('читання транзакції', {наявнаЧернетка: true});
   await післяПеремикання.натиснути('rack-edit-saved', 'saved');
@@ -274,7 +304,7 @@ async function клікЗБібліотеки() {
       await редагуватиЗбережене(перша, 'saved');
       const стараЗгода = await кнопка(перша, підтвердити);
 
-      const новийІд = зміна === 'інша чернетка' ? 'інший' : 'чернетка';
+      const новийІд = зміна === 'інша чернетка' ? 'інший' : зміна === 'порожня чернетка' ? '' : 'чернетка';
       if (зміна === 'інша чернетка') {
         await редагуватиЗбережене(друга, 'інший');
         await натиснути(друга, підтвердити);
@@ -294,9 +324,10 @@ async function клікЗБібліотеки() {
       assert.equal(стараЗгода.closest('dialog').open, true);
       стараЗгода.click();
       const повідомлення = () => перша.document.querySelector('#mirror-sheet-title').textContent;
-      await чекати(() => повідомлення() === 'Не вдалося зберегти' || перша.MirrorRoom.currentExtra() === 'compose', 'стара згода не завершилася');
-      assert.equal(перша.MirrorRoom.currentExtra(), 'saved', зміна + ' не повинна бути перезаписана');
-      assert.match(перша.document.querySelector('#mirror-sheet-content').textContent, /Чернетка змінилася.*підтвердити заміну/);
+      await чекати(() => повідомлення() === 'Не вдалося виконати дію' || перша.MirrorRoom.currentExtra() === 'compose', 'стара згода не завершилася');
+      assert.equal(перша.MirrorRoom.currentExtra(), '', зміна + ' лишається, екран повернувся до бібліотеки');
+      assert.equal(перша.eval('режимЕкрана()'), 'бібліотека');
+      assert.match(перша.document.querySelector('#mirror-sheet-content').textContent, /Дані змінилися.*Відкрий розділ ще раз/);
       const відновлена = await відкрити();
       assert.deepEqual(await відновлена.читатиКв(ключ('A')), змінена, зміна + ' переживає повторне відкриття');
       assert.deepEqual(await відновлена.читатиКв(ключ('B')), дані('B'));
