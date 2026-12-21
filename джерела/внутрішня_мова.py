@@ -3939,7 +3939,6 @@ if _спільні:
     "open_toe_against_dress_code": "the written dress code asks for closed shoes, and these show the toes (values: "
                                    "dress_code — the code)",
     # Танці — корпус, тема 6 §3.7a (`правила_речі/рух.py`).
-    "step_too_narrow_to_dance": "she will dance, and this item shortens her step",
     "may_slip_while_dancing": "she will dance, and only the fit holds this item in place, so it may slip",
     # K-PUR-01 — виняток продукту про вузьке призначення: м'яка вісь (`правила_речі.М_ЯКІ`), суд складу цього речення поки не
     # пише; сон поза домом — межа.
