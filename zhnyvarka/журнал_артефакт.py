@@ -1,4 +1,4 @@
-"""Відновлює журнал цього workflow/ref з GitHub artifact, поза git і без нових секретів."""
+"""Відновлює журнал однієї крамниці з останнього GitHub artifact цього workflow/ref, поза git і без нових секретів."""
 import hashlib
 import json
 import os
@@ -18,17 +18,17 @@ def розпакувати(архів, корінь, ідентичність):
             if not шлях.is_relative_to(корінь.resolve()) or ім.split('/')[0] not in {
                     "ідентичність.json", "сирі", "проходи", "зведення_жнив.tsv", "жнива_лог.txt"}:
                 raise ValueError("ARTIFACT_INVALID_PATH")
-            if not ім.endswith('/') and Path(ім).suffix not in {".json", ".jsonl", ".sqlite3", ".body", ".tsv", ".txt"}:
+            if not ім.endswith('/') and Path(ім).suffix not in {".json", ".jsonl", ".sqlite3", ".gz", ".tsv", ".txt"}:
                 raise ValueError("ARTIFACT_INVALID_TYPE")
         запис.extractall(корінь)
 
 
 def main():
-    """Обирає останній не прострочений artifact тільки цього workflow/ref."""
-    ідентичність = {к: os.environ[к] for к in ("GITHUB_REPOSITORY", "GITHUB_WORKFLOW_REF", "GITHUB_REF")}
-    ідентичність["schema"] = 1
+    """Обирає останній не прострочений artifact крамниці `HARVEST_SHOP` тільки цього workflow/ref."""
+    ідентичність = {к: os.environ[к] for к in ("GITHUB_REPOSITORY", "GITHUB_WORKFLOW_REF", "GITHUB_REF", "HARVEST_SHOP")}
+    ідентичність["schema"] = 2
     відбиток = hashlib.sha256(json.dumps(ідентичність, sort_keys=True).encode()).hexdigest()[:24]
-    назва = "zhnyva-journal-" + відбиток
+    назва = "zhnyva-journal-%s-%s" % (ідентичність["HARVEST_SHOP"], відбиток)
     корінь = Path(os.environ["RUNNER_TEMP"]) / "жнива-журнал"
     корінь.mkdir(parents=True, exist_ok=True)
     команда = ["gh", "api", f"repos/{os.environ['GITHUB_REPOSITORY']}/actions/artifacts"]
@@ -42,7 +42,7 @@ def main():
             архів.seek(0); розпакувати(архів, корінь, ідентичність)
         print("RESTORED", останній["id"])
     else:
-        print("NO_CURRENT_JOURNAL: missing/expired; source UNKNOWN, fresh discovery required")
+        print("NO_CURRENT_JOURNAL: missing/expired; source UNKNOWN, new round")
     (корінь / "ідентичність.json").write_text(json.dumps(ідентичність, ensure_ascii=False), encoding="utf-8")
     with open(os.environ["GITHUB_OUTPUT"], "a", encoding="utf-8") as вихід:
         вихід.write("artifact=" + назва + "\n")
