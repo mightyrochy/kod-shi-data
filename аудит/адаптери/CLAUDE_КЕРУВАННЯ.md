@@ -14,7 +14,7 @@
 - Наряд і стан — issue (`gh api`, шлях `repos/mightyrochy/kod-shi-data/issues`): створити — `-f title=<назва> -F
   body=@<файл> -f 'labels[]=наряд'`; змінити тіло — `-X PATCH …/issues/<N> -F body=@<файл>`; коментар —
   `…/issues/<N>/comments -F body=@<файл>`; мітка — `…/issues/<N>/labels -f 'labels[]=<мітка>'`; закрити — `-X PATCH
-  …/issues/<N> -f state=closed`. Тіло — до 65 536 знаків; «@codex» у тексті не пишуть (ядро, «Чого не робить ніхто»).
+  …/issues/<N> -f state=closed`. Тіло — до 65 536 знаків; «@codex» у тексті не пишуть (ядро, «Межі»).
 - Диспетчер: модель, рівень та імена моделей — `аудит/МОДЕЛІ.md`, «Яка модель»; системне — `аудит/ДИСПЕТЧЕР.md` і
   гілка передачі.
 - Пульс диспетчера: `create_trigger(persistent_session_id=<id>, cron_expression="0 * * * *",
