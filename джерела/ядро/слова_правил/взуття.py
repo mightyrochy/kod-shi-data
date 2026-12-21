@@ -58,8 +58,8 @@ def _штани_в_повну(_д, речі):
 
 СЛОВА = (
     Слово("K-SHO-04",
-          "She wants a longer line: prefer a visible shoe close in tone to her leg or the bottom and a pointed toe; an ankle "
-          "strap or a sharply contrasting shoe cuts it.",
+          "She wants a longer line: prefer a visible shoe close in tone to her leg or the bottom, a pointed toe and a low "
+          "vamp; an ankle strap, a high vamp, a standing-out boot edge or a sharply contrasting shoe cuts it.",
           усі(_довша_лінія, є("взуття")), (СКЛАДАННЯ,)),
     Слово("K-SHO-12",
           "Toe shape is a quiet cue, not formality: a pointed toe carries the line on, a round or square one ends it and reads "
