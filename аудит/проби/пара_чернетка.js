@@ -40,12 +40,30 @@ function стендПрофілів(момент, {наявнаЧернетка 
       const release = () => done(structuredClone(стани[id]));
       if (момент === 'читання' && !черга.read) черга.read = release; else release();
     }),
-    дб: async () => ({transaction() {
-      const tx = {abort: () => queueMicrotask(() => tx.onabort()), objectStore: () => ({
+    дб: async () => ({transaction(_store, mode) {
+      let aborted = false;
+      const tx = {abort: () => { aborted = true; queueMicrotask(() => tx.onabort()); }, objectStore: () => ({
         get(ключ) {
-          const req = {result: structuredClone(стани[ключ.at(-1)])};
-          const release = () => req.onsuccess();
-          if (момент === 'читання транзакції' && !черга.get) черга.get = release; else queueMicrotask(release);
+          const id = ключ.at(-1);
+          const req = {};
+          const release = () => {
+            req.result = structuredClone(стани[id]);
+            req.onsuccess();
+            if (mode === 'readonly' && req.result !== undefined && !aborted) tx.oncomplete();
+          };
+          if (mode === 'readonly') {
+            прочитано.push(id);
+            if (момент === 'читання' && !черга.read) черга.read = release; else queueMicrotask(release);
+          } else if (момент === 'читання транзакції' && !черга.get) черга.get = release;
+          else queueMicrotask(release);
+          return req;
+        },
+        getKey(ключ) {
+          const req = {result: Object.hasOwn(стани, ключ.at(-1)) ? ключ : undefined};
+          queueMicrotask(() => {
+            req.onsuccess();
+            if (mode === 'readonly' && !aborted) tx.oncomplete();
+          });
           return req;
         },
         put(value, ключ) {
@@ -82,6 +100,7 @@ async function межаПрофілю() {
         стендПрофілів(момент, {зДругоїПлитки: дія !== 'rack-edit-saved'});
       const wait = натиснути(дія, значення);
       if (момент === 'читання') {
+        await наступнийТакт();
         assert.equal(typeof черга.read, 'function', дія + ': перше читання вже почалось');
         стати('B'); черга.read();
       }
@@ -91,8 +110,8 @@ async function межаПрофілю() {
         стати('B'); черга.write();
       }
       await wait;
-      const читання = дія === 'rack-edit-saved' ? ['A', 'A'] : ['A'];
-      assert.deepEqual(прочитано, читання, дія + ': читає лише початковий профіль');
+      assert.deepEqual(прочитано, дія === 'rack-edit-saved' && момент !== 'читання' ? ['A', 'A'] : ['A'],
+        дія + ': читає лише початковий профіль');
       const уА = await перечитати('A');
       assert.deepEqual(await перечитати('B'), початковий.B, дія + ': інший профіль не змінено');
       const скасовано = момент === 'читання';
@@ -151,6 +170,7 @@ async function межаПрофілю() {
 
   const доПідтвердження = стендПрофілів('читання', {наявнаЧернетка: true});
   const очікування = доПідтвердження.натиснути('rack-edit-saved', 'saved');
+  await наступнийТакт();
   доПідтвердження.стати('B'); доПідтвердження.черга.read();
   await очікування;
   assert.deepEqual(доПідтвердження.екран, [], 'Б не отримує діалог про чернетку А');
@@ -187,6 +207,7 @@ async function межаПрофілю() {
 
   const паралельнаЧернетка = стендПрофілів('читання');
   const заміна = паралельнаЧернетка.натиснути('rack-edit-saved', 'saved');
+  await наступнийТакт();
   паралельнаЧернетка.черга.read();
   паралельнаЧернетка.стани.A.outfit.sets[0].push({id: 'нова-річ'});
   await заміна;
@@ -338,8 +359,7 @@ async function клікЗБібліотеки() {
       assert.equal(стараЗгода.closest('dialog').open, true);
       стараЗгода.click();
       const повідомлення = () => перша.document.querySelector('#mirror-sheet-title').textContent;
-      await чекати(() => повідомлення() === 'Не вдалося виконати дію' || перша.MirrorRoom.currentExtra() === 'compose',
-        'стара згода не завершилася');
+      await чекати(() => повідомлення() === 'Не вдалося виконати дію' || перша.MirrorRoom.currentExtra() === 'compose', 'стара згода не завершилася');
       assert.equal(перша.MirrorRoom.currentExtra(), '', зміна + ' лишається, екран повернувся до бібліотеки');
       assert.equal(перша.eval('режимЕкрана()'), 'бібліотека');
       assert.match(перша.document.querySelector('#mirror-sheet-content').textContent, /Дані змінилися.*Відкрий розділ ще раз/);
