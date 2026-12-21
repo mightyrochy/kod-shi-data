@@ -428,6 +428,28 @@
       ]
      },
      "minItems": 1
+    },
+    "register": {
+     "type": "array",
+     "items": {
+      "type": "string",
+      "enum": [
+       "classic",
+       "minimalism",
+       "preppy",
+       "streetwear",
+       "workwear",
+       "athleisure",
+       "romantic",
+       "boho",
+       "rock_grunge",
+       "quiet_luxury",
+       "gorpcore",
+       "dramatic",
+       "ukrainian_ethno"
+      ]
+     },
+     "minItems": 1
     }
    },
    "required": [],
@@ -8538,6 +8560,10 @@
           "description": "every item of the outfit declares the same genre reference, so the outfit reads as a costume: a genre is quoted by one item on a calm base, not worn as a uniform (values: genres — the register codes every item shares: ukrainian_ethno, gorpcore, rock_grunge, athleisure, streetwear). The code does not know whether she asked for this style: her words of the day are in the request, so if she asked for this style herself, keeping it is right"
          },
          {
+          "const": "outfit_styles_pull_apart",
+          "description": "two style registers that pull against each other each hold at least two visible pieces, so neither reads as a quote (values: registers — the codes of the two registers). A convention, not a fault: keep it if it is your one deliberate break, otherwise let one register lead and leave a single piece of the other"
+         },
+         {
           "const": "outfit_dressiness_gap",
           "description": "the outfit's items share no dressiness step, and their ranges lie more than two steps apart; the items named sit on either side of the gap (values: lower — the highest step the most casual item reaches; upper — the lowest step the dressiest item starts at). An item set apart on purpose is a deliberate high-low only as a single break, anchored by a repeated colour or an explicit focus, with everything else fitting well: declare it. Repair: for an item named, items for the same place, each already tried in this outfit: swapped in, it closes the gap, or narrows it when no single swap can; taking one is your choice"
          },
@@ -8991,7 +9017,11 @@
          },
          {
           "const": "outer_will_not_fit_over_bulky",
-          "description": "the outer layer will not fit over the bulky item under it (values: outer — the layer, under — the item under it: item_id, kind — kind code, color — colour code)"
+          "description": "the outer layer has less room than the loose item under it, so when fastened it will bunch the fabric and pull: a closer item under it, a roomier layer, or wear the layer open if the weather allows"
+         },
+         {
+          "const": "thick_layer_under_thin_outer",
+          "description": "a thick item sits under a thin outer layer and will push through it: layers lie well when the thinner one is underneath"
          },
          {
           "const": "thin_fitted_top_under_or_bulky_without_jacket",
@@ -9062,6 +9092,34 @@
           "description": "oversize lets wind in: do not count it as warmth"
          },
          {
+          "const": "close_winter_layer_needs_room",
+          "description": "a close-cut winter outer layer without stretch: whether it closes over the sweater worn under it is known only by trying it on"
+         },
+         {
+          "const": "close_cut_limits_arms",
+          "description": "a close-cut outer layer without stretch on a day with much movement: it sits cleaner and gives the arms less room"
+         },
+         {
+          "const": "raise_and_cross_arms_when_trying",
+          "description": "when trying it on, raise the arms and bring them together in front"
+         },
+         {
+          "const": "set_in_shoulder_hard_to_alter",
+          "description": "a set-in sleeve: the shoulder is the costliest place to alter, so it is checked first when trying on"
+         },
+         {
+          "const": "high_closed_front_across_bust",
+          "description": "she wants less attention on the bust, and this outer layer closes high and flat across it (values: collar — the collar, front_closure — how the front closes)"
+         },
+         {
+          "const": "outer_layer_widens_shoulders",
+          "description": "she wants less attention on the shoulders, and this outer layer adds width there (values: detail — what adds it)"
+         },
+         {
+          "const": "raised_pockets_at_hips",
+          "description": "she wants less attention on the hips, and this outer layer has raised pockets there (values: pockets — their kinds)"
+         },
+         {
           "const": "through_quilting_slightly_colder",
           "description": "through-stitched quilting is slightly colder; a tiebreak only"
          },
@@ -9083,7 +9141,7 @@
          },
          {
           "const": "outer_edges_nearly_coincide",
-          "description": "the edges of the outer layer and of the item under it almost coincide (values: gap_cm — the difference between the edges, direction — outer_longer: the outer layer is longer and this can be altered; outer_shorter: it is shorter and there is no alteration)"
+          "description": "the visible hem under the outer layer ends almost where the outer layer ends, which looks accidental; a clear difference either way reads as meant (values: direction — outer_longer: the outer layer can be shortened; outer_shorter: only another item helps; same_level: both end at the same body level; level — that level; gap_cm — the smallest difference by the shop's measurements)"
          },
          {
           "const": "shorten_outer_or_other_outer",
@@ -9111,7 +9169,7 @@
          },
          {
           "const": "volume_not_cancelled_by_volume",
-          "description": "volume is not cancelled by volume"
+          "description": "a bulky outer layer over a wide bottom or a full dress, with no waist, closer fit or bare leg in sight, hides the figure: a calmer bottom or a shorter layer. A shape she chose on purpose can stay (values: bulk — cut, pile or filling of the layer)"
          },
          {
           "const": "lower_inner_volume_or_shorten_outer",
@@ -9130,8 +9188,8 @@
           "description": "quilting geometry is a visible axis of volume"
          },
          {
-          "const": "double_breasted_outer_can_be_worn_open",
-          "description": "a double-breasted outer layer can be worn open without its belt (values: belt — none or detachable)"
+          "const": "double_breasted_belt_hangs_when_open",
+          "description": "this double-breasted layer is worn open, but its belt is sewn on and will hang loose: fasten the layer or tie the belt"
          },
          {
           "const": "detachable_hood_configuration_axis",
@@ -9163,7 +9221,7 @@
          },
          {
           "const": "jacket_peeks_under_coat",
-          "description": "the jacket peeks out under the coat"
+          "description": "the tailored jacket shows below the outer layer worn over it (values: edge — hem or sleeve). A longer outer layer covers it; a deliberately cropped one can stay"
          },
          {
           "const": "longer_outer_layer",
@@ -10860,6 +10918,26 @@
          {
           "const": "more_exposed_zones_than_the_day_allows",
           "description": "the item leaves more body zones bare than her day calls for: legs, décolleté and shoulders or back each count as one zone, and a day or business setting admits one, an evening two (values: zones — the bare zone codes; allowed — how many zones the day admits)"
+         },
+         {
+          "const": "outfit_more_exposed_zones_than_the_day_allows",
+          "description": "the outfit's items together leave more body zones bare than her day calls for, though each item alone is fine: legs, décolleté and shoulders or back each count as one zone; close one of them, or keep it if she wants it so (values: zones — the bare zone codes; allowed — how many zones the day admits)"
+         },
+         {
+          "const": "hem_too_short_for_dress_code",
+          "description": "the hem is shorter than the written dress code asks for (values: dress_code — the code)"
+         },
+         {
+          "const": "open_toe_against_dress_code",
+          "description": "the written dress code asks for closed shoes, and these show the toes (values: dress_code — the code)"
+         },
+         {
+          "const": "step_too_narrow_to_dance",
+          "description": "she will dance, and this item shortens her step"
+         },
+         {
+          "const": "may_slip_while_dancing",
+          "description": "she will dance, and only the fit holds this item in place, so it may slip"
          },
          {
           "const": "narrow_purpose_off_the_occasion",

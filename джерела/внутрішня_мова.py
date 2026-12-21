@@ -2470,6 +2470,10 @@ def _опис_keep_by():
                                 "rock_grunge, athleisure, streetwear). The code does not know whether she asked for "
                                 "this style: her words of the day are in the request, so if she asked for this style "
                                 "herself, keeping it is right",
+    "outfit_styles_pull_apart": "two style registers that pull against each other each hold at least two visible pieces, "
+                                "so neither reads as a quote (values: registers — the codes of the two registers). A "
+                                "convention, not a fault: keep it if it is your one deliberate break, otherwise let one "
+                                "register lead and leave a single piece of the other",
     # ── ОШАТНІСТЬ СКЛАДЕНОГО ОБРАЗУ (`ядро/величини/ошатність.py`; паспорт Річ-запис-речі, п.17) — рівень образу з
     # проміжків його речей, щаблями драбини; у ядрі заміняють три коди старого рушія нижче ──
     "outfit_dressiness_gap": "the outfit's items share no dressiness step, and their ranges lie more than two "
@@ -2746,8 +2750,11 @@ def _опис_keep_by():
     "measure_winter_outer_over_sweater": "fit a winter outer layer over a sweater, not a T-shirt",
     "belt_makes_ease_interval": "a belt makes the ease a range: the item passes the ladder of eases at "
                                 "several levels",
-    "outer_will_not_fit_over_bulky": "the outer layer will not fit over the bulky item under it (values: outer — the "
-                                     "layer, under — the item under it: item_id, kind — kind code, color — colour code)",
+    "outer_will_not_fit_over_bulky": "the outer layer has less room than the loose item under it, so when fastened it will "
+                                     "bunch the fabric and pull: a closer item under it, a roomier layer, or wear the layer "
+                                     "open if the weather allows",
+    "thick_layer_under_thin_outer": "a thick item sits under a thin outer layer and will push through it: layers lie well "
+                                    "when the thinner one is underneath",
     "thin_fitted_top_under_or_bulky_without_jacket": "under a fitted layer a thin top that follows the figure "
                                                      "(a shirt, a fine knit), or the bulky jumper without the "
                                                      "jacket, or with a loose cut on top",
@@ -2778,6 +2785,19 @@ def _опис_keep_by():
     "wool_declared_goes_higher": "wool in the composition is declared: in the cold this layer ranks above the "
                                  "rest of its type",
     "oversize_lets_wind_in": "oversize lets wind in: do not count it as warmth",
+    "close_winter_layer_needs_room": "a close-cut winter outer layer without stretch: whether it closes over the sweater "
+                                     "worn under it is known only by trying it on",
+    "close_cut_limits_arms": "a close-cut outer layer without stretch on a day with much movement: it sits cleaner and "
+                             "gives the arms less room",
+    "raise_and_cross_arms_when_trying": "when trying it on, raise the arms and bring them together in front",
+    "set_in_shoulder_hard_to_alter": "a set-in sleeve: the shoulder is the costliest place to alter, so it is checked "
+                                     "first when trying on",
+    "high_closed_front_across_bust": "she wants less attention on the bust, and this outer layer closes high and flat "
+                                     "across it (values: collar — the collar, front_closure — how the front closes)",
+    "outer_layer_widens_shoulders": "she wants less attention on the shoulders, and this outer layer adds width there "
+                                    "(values: detail — what adds it)",
+    "raised_pockets_at_hips": "she wants less attention on the hips, and this outer layer has raised pockets there "
+                              "(values: pockets — their kinds)",
     "through_quilting_slightly_colder": "through-stitched quilting is slightly colder; a tiebreak only",
     "outer_warmth_note": "a note about the warmth of the outer layer (values: note — the text of the note)",
     "long_item_on_short_height_ranked": "a long item on a petite height: the length goes into the ranking, "
@@ -2785,10 +2805,11 @@ def _опис_keep_by():
     "shorter_outer_or_fitted_version": "a shorter outer layer, or this one fitted at the waist",
     "outer_length_share_of_height": "the outer layer's length as a share of her height (values: length_cm — "
                                     "the length, share_pct — the share as a percentage)",
-    "outer_edges_nearly_coincide": "the edges of the outer layer and of the item under it almost coincide "
-                                   "(values: gap_cm — the difference between the edges, direction — "
-                                   "outer_longer: the outer layer is longer and this can be altered; "
-                                   "outer_shorter: it is shorter and there is no alteration)",
+    "outer_edges_nearly_coincide": "the visible hem under the outer layer ends almost where the outer layer ends, which "
+                                   "looks accidental; a clear difference either way reads as meant (values: direction — "
+                                   "outer_longer: the outer layer can be shortened; outer_shorter: only another item "
+                                   "helps; same_level: both end at the same body level; level — that level; gap_cm — "
+                                   "the smallest difference by the shop's measurements)",
     "shorten_outer_or_other_outer": "shorten the outer layer to a clean difference (this moves the pockets, "
                                     "the lapels and the fastening), or another item in the outer-layer slot",
     "change_bottom_or_other_outer": "change the skirt or the dress, since the outer layer cannot be "
@@ -2797,7 +2818,9 @@ def _опис_keep_by():
     "edge_violation_terminal": "edge conflict terminal: it cannot be lengthened",
     "shorten_outer_layer": "shorten the outer layer",
     "other_item_lower_edge_slot": "another item in the lower-edge slot",
-    "volume_not_cancelled_by_volume": "volume is not cancelled by volume",
+    "volume_not_cancelled_by_volume": "a bulky outer layer over a wide bottom or a full dress, with no waist, closer fit or "
+                                      "bare leg in sight, hides the figure: a calmer bottom or a shorter layer. A shape she "
+                                      "chose on purpose can stay (values: bulk — cut, pile or filling of the layer)",
     "lower_inner_volume_or_shorten_outer": "lower the inner volume — straight or narrow jeans, a skirt that "
                                            "follows the figure — or shorten the outer layer and leave the "
                                            "bottom as it is",
@@ -2805,8 +2828,8 @@ def _опис_keep_by():
                        "the pile)",
     "smoother_pile_if_width_unwanted": "a smoother pile if the width is unwanted",
     "quilting_geometry_visible_axis": "quilting geometry is a visible axis of volume",
-    "double_breasted_outer_can_be_worn_open": "a double-breasted outer layer can be worn open without its belt "
-                                           "(values: belt — none or detachable)",
+    "double_breasted_belt_hangs_when_open": "this double-breasted layer is worn open, but its belt is sewn on and will "
+                                            "hang loose: fasten the layer or tie the belt",
     "detachable_hood_configuration_axis": "a detachable hood is a configuration choice",
     "remove_hood_when_no_volume_needed": "remove the hood when shoulder volume is not wanted",
     "shoulder_levers_vs_her_widest": "the outer layer's levers at the shoulders against the place where she "
@@ -2819,7 +2842,8 @@ def _опис_keep_by():
                                                     "fullest point",
     "front_shelf_across_bust_deeper_v": "the front lies as a shelf across the bust, so a deeper V is needed: "
                                         "a lower fastening or a revere",
-    "jacket_peeks_under_coat": "the jacket peeks out under the coat",
+    "jacket_peeks_under_coat": "the tailored jacket shows below the outer layer worn over it (values: edge — hem or "
+                               "sleeve). A longer outer layer covers it; a deliberately cropped one can stay",
     "longer_outer_layer": "a longer outer layer: a short coat over tailoring fails by construction",
     "outer_shoulder_off_body": "the outer layer's shoulder does not meet the body (values: direction — wider: "
                                "wider, still repairable; narrower: narrower, with no repair)",
@@ -3923,6 +3947,19 @@ if _спільні:
                                               "décolleté and shoulders or back each count as one zone, and a day or "
                                               "business setting admits one, an evening two (values: zones — the bare "
                                               "zone codes; allowed — how many zones the day admits)",
+    "outfit_more_exposed_zones_than_the_day_allows": "the outfit's items together leave more body zones bare than her day "
+                                                     "calls for, though each item alone is fine: legs, décolleté and "
+                                                     "shoulders or back each count as one zone; close one of them, or "
+                                                     "keep it if she wants it so (values: zones — the bare zone codes; "
+                                                     "allowed — how many zones the day admits)",
+    # K-KOH-05 — складники письмового дрес-коду, м'яка вісь (`правила_речі/дрес_код.py`).
+    "hem_too_short_for_dress_code": "the hem is shorter than the written dress code asks for (values: dress_code — the "
+                                    "code)",
+    "open_toe_against_dress_code": "the written dress code asks for closed shoes, and these show the toes (values: "
+                                   "dress_code — the code)",
+    # Танці — корпус, тема 6 §3.7a (`правила_речі/рух.py`).
+    "step_too_narrow_to_dance": "she will dance, and this item shortens her step",
+    "may_slip_while_dancing": "she will dance, and only the fit holds this item in place, so it may slip",
     # K-PUR-01 — виняток продукту про вузьке призначення: м'яка вісь (`правила_речі.М_ЯКІ`), суд складу цього речення поки не
     # пише; сон поза домом — межа.
     "narrow_purpose_off_the_occasion": "the item is made for one narrow purpose that her day does not name: beach or "
@@ -4162,6 +4199,8 @@ def визначення_заяв(коди):
     # Її слова дня бачить стилістка в запиті й сама зважує, чи жінка просила такий стиль (рішення ведучої складання й
     # суду, #6544; так само т6 §3.7a): жінці код цього не каже, бо не знає, чи вона просила.
     "outfit_costume_one_genre": dict(recipient="stylist"),
+    # Таблиця пар теми 13 — звичай без міри (K-REG-05, #6730): вибір, а не вада, тож зважує стилістка.
+    "outfit_styles_pull_apart": dict(recipient="stylist"),
     # Корпус не називає ремонту зіткнення рисунків (R-PRN-05 — soft), тож заява йде стилістці й вирішує вона (рішення
     # ведучої складання й суду, #6578).
     "print_power_clash": dict(recipient="stylist"),
