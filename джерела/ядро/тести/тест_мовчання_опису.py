@@ -1,5 +1,6 @@
 """Мовчання опису (наряд #6626, корінь `Річ-запис-речі`): що означає мовчання опису про ознаку, каже таблиця
-(`дані/мітки_речі.json`: `мовчання`, `слова_опису`, `умова`), а ставить відповідь код (`запис.застосувати_мовчання`).
+(`дані/мітки_речі.json`: `мовчання`, `умова`), а ставить відповідь код (`запис.застосувати_мовчання`). Що поставила таблиця,
+читачі бачать як «невідомо» (`запис.код_читача`).
 Моделей тест не кличе: відповіді моделі й описи — записаний текст; файл записів каталогу читає прямо."""
 import copy
 import gzip
@@ -7,7 +8,8 @@ import json
 import unittest
 from pathlib import Path
 
-from ядро import запис
+from ядро import записи_речей, запис, пошук_покупки, річ
+from ядро.величини import метали
 from ядро.поняття import НЕВІДОМО, НЕ_ПЕВНИЙ, НЕ_СТОСУЄТЬСЯ
 
 ФАЙЛ = Path(__file__).resolve().parents[2] / "каталог_записи_речей_v2.jsonl.gz"
@@ -106,10 +108,18 @@ class Правило(unittest.TestCase):
 
     def test_різні_відповіді_на_ту_саму_тишу_стають_однією(self):
         """Та сама річ в іншому кольорі: «none» в одної, «невідомо» в другої — тиша опису одна й відповідь одна."""
-        одна = _після({"pockets": "none", "hood": "none", "fastening": "none"}, слова=_тиша("fastening"))
+        одна = _після({"pockets": "none", "hood": "none", "fastening": "none"},
+                      слова=_тиша("pockets", "hood", "fastening"))
         друга = _після({"pockets": НЕВІДОМО, "hood": НЕВІДОМО, "fastening": НЕВІДОМО})
         self.assertEqual(одна["код"], друга["код"])
-        self.assertEqual(одна["код"], {"pockets": "none", "hood": "none", "fastening": НЕВІДОМО})
+        self.assertEqual(одна["код"], {"pockets": НЕВІДОМО, "hood": "none", "fastening": НЕВІДОМО})
+        self.assertEqual(одна["з_мовчання"], друга["з_мовчання"])  # і позначка та сама: «none» з тиші — припущення
+
+    def test_кишені_мовчання_не_стає_нема(self):
+        """Бічних кишень на фото часто не видно: таблиця каже про кишені «невідомо» (рішення ведучої #6626)."""
+        р = _після({"pockets": НЕВІДОМО})
+        self.assertEqual(р["код"]["pockets"], НЕВІДОМО)
+        self.assertNotIn("з_мовчання", р)
 
     def test_причина_hidden_й_not_applicable_лишаються(self):
         р = _після({"hood": НЕВІДОМО, "pockets": НЕВІДОМО, "fastening": НЕВІДОМО},
@@ -140,6 +150,22 @@ class Правило(unittest.TestCase):
         self.assertEqual(друга["hood"], НЕВІДОМО)  # каптура в низу нема в таблиці
         self.assertEqual(р["з_мовчання"], [[1, "hood"]])
         self.assertNotIn("basis", р["слова"]["parts"]["1"])
+
+    def test_комплект_причини_частини_тримають_і_в_файлі(self):
+        р = _запис({"parts": [{"slot": "верх", "kind": "jacket", "hood": НЕВІДОМО}]}, місце="комплект",
+                   частини_запису=[{"причини": {"hood": "hidden"}}])
+        запис.застосувати_мовчання(р)
+        self.assertEqual(р["код"]["parts"][0]["hood"], НЕВІДОМО)
+        self.assertNotIn("з_мовчання", р)
+
+    def test_комплект_закодовані_частини_несуть_свої_позначки(self):
+        перша = json.dumps({"code": {"kind": "set", "parts": [{"kind": "jacket", "slot": "верх", "hood": "unknown"},
+                                                             {"kind": "trousers", "slot": "низ"}]}})
+        частини = [json.dumps({"code": {"kind": "jacket", "hood": "unknown", "print": "unknown"}}),
+                   json.dumps({"code": {"kind": "trousers", "print": "striped"}})]
+        р, чекає = запис.record_description("A jacket and trousers.", перша, "комплект", part_answers=частини)
+        self.assertEqual(чекає, ())
+        self.assertEqual(sorted(п for п in р["з_мовчання"] if isinstance(п, list)), [[1, "hood"], [1, "print"]])
 
     def test_правило_нерухома_точка(self):
         один = _після({"hood": НЕВІДОМО, "fastening": "none", "lapel_type": "none", "collar": "band",
@@ -220,11 +246,65 @@ class Читачі(unittest.TestCase):
         self.assertEqual(р["слова"]["basis"], {"collar": "a band collar"})
 
     def test_none_словами_опису_з_відповіді_моделі_лишається(self):
-        відповідь = json.dumps({"code": {"kind": "blouse", "fastening": "none"},
-                                "basis": {"fastening": "pulls on over the head, no buttons"}})
+        відповідь = json.dumps({"code": {"kind": "blouse", "fastening": "none", "print": "none"},
+                                "basis": {"fastening": "pulls on over the head, no buttons", "print": "solid black"}})
         р = запис.з_опису("A blouse that pulls on over the head, no buttons.", відповідь, "верх")
         self.assertEqual(р["код"]["fastening"], "none")
         self.assertNotIn("з_мовчання", р)
+
+
+def _річ(код, слот="верх", **решта):
+    return річ.читати({"id": "т", "слот": слот, "мітки_речі": {"місце": слот, "код": код, "повний_запис": True,
+                                                            "крамниця": [], **решта}})
+
+
+class Припущення(unittest.TestCase):
+    """«none», який поставила таблиця (`з_мовчання`), — не доказ: жоден читач не робить із нього ні «без візерунка» для
+    неї, ні підстави відмовити речі чи відсіяти її. «none», який сказала модель словами опису, читають, як і досі."""
+
+    ПОЛЯ = {"print": "none", "hood": "none", "waistline": "none", "metal_tone": "none"}
+
+    def test_річ_не_знає_того_чого_опис_не_казав(self):
+        р = _річ({"kind": "blouse", **self.ПОЛЯ}, з_мовчання=list(self.ПОЛЯ))
+        self.assertEqual(set(self.ПОЛЯ) & set(р.код), set())
+        self.assertNotEqual(р.поля["візерунок"].значення, "solid")
+        self.assertNotEqual(метали.тони_металу(р), {"none"})
+
+    def test_none_словами_опису_лишається_нема(self):
+        р = _річ({"kind": "blouse", **self.ПОЛЯ})
+        self.assertEqual({п: р.код[п].значення for п in ("hood", "waistline", "metal_tone")},
+                         {"hood": "none", "waistline": "none", "metal_tone": "none"})
+        self.assertEqual(р.поля["візерунок"].значення, "solid")
+
+    def test_стилістці_й_судді_припущення_не_їде(self):
+        збережене = {"ід": "т", "слот": "верх", "мітки_речі": {
+            "місце": "верх", "код": {"kind": "blouse", "print": "none", "hood": "none"}, "з_мовчання": ["print"]}}
+        код = річ.запис_фото(збережене)["код"]
+        self.assertEqual((код["print"], код["hood"]), (НЕВІДОМО, "none"))
+        self.assertEqual(збережене["мітки_речі"]["код"]["print"], "none")  # збережене не міняється
+
+    def test_пошук_однотонної_не_бере_припущення_за_доказ(self):
+        def рядок(ід, **решта):
+            return {"id": ід, "слот": "верх", "мітки_речі": {"місце": "верх", "код": {"kind": "blouse", "print": "none"},
+                                                           **решта}}
+        варіанти, без_коду = пошук_покупки.знайти([рядок("сказано"), рядок("припущено", з_мовчання=["print"])],
+                                                 {"pattern": "none"})
+        self.assertEqual([в["id"] for в in варіанти], ["сказано"])
+        self.assertEqual(без_коду, {"pattern": 1})
+
+    def test_комплект_припущення_в_частині_теж_невідомо(self):
+        р = _річ({"kind": "set", "parts": [{"slot": "верх", "kind": "jacket", "hood": "none", "print": "none"}]},
+                 слот="комплект", з_мовчання=[[1, "hood"]])
+        частина = річ.частини(р)[0]
+        self.assertNotIn("hood", частина.код)
+        self.assertIn("print", частина.код)
+
+    def test_позначка_доїжджає_з_файла_до_рядка_каталогу(self):
+        джерело = {"т": {"місце": "верх", "код": {"kind": "blouse", "print": "none"}, "крамниця": [], "повний_запис": True,
+                         "з_мовчання": ["print"]}}
+        [рядок] = записи_речей.вкласти([{"id": "т", "слот": "верх"}], джерело)
+        self.assertEqual(рядок["мітки_речі"].get("з_мовчання"), ["print"])
+        self.assertNotEqual(річ.читати(рядок).поля["візерунок"].значення, "solid")
 
 
 class Архів(unittest.TestCase):

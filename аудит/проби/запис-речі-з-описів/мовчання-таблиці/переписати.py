@@ -28,7 +28,7 @@ def переписати(шлях):
             ід, річ = json.loads(рядок)
             if isinstance(річ, dict) and isinstance(річ.get("код"), dict):
                 запис.застосувати_мовчання(річ)
-                за_полем.update(п.split(".")[-1] for п in річ.get("з_мовчання", ()))
+                за_полем.update(п if isinstance(п, str) else п[1] for п in річ.get("з_мовчання", ()))
             рядки.append(json.dumps([ід, річ], ensure_ascii=False, separators=(",", ":")))
     with open(шлях, "wb") as сирий, gzip.GzipFile(fileobj=сирий, mode="wb", mtime=0) as файл:
         файл.write(("\n".join(рядки) + "\n").encode("utf-8"))
