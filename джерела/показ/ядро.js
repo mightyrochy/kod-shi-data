@@ -304,7 +304,8 @@ async function вибірПалітриЯдромП(профіль, ситуац
   if (в.збій){ запис.помилка = запис.помилка || в.збій.вид; console.warn('core · palette · ' + JSON.stringify(в.збій)); }
   return Object.assign({}, в.палітра, {виклик: запис});
 }
-async function відповідьМоделіЯдруП(з){
+async function відповідьМоделіЯдруП(з, {живий = () => true, джерелаФото = фотоРозмовиП()} = {}){
+  if (!живий()) return null;
   const т0 = Date.now();
   try{
     const м = з.модель || {};
@@ -315,10 +316,11 @@ async function відповідьМоделіЯдруП(з){
        підпис «not available», а не мовчки інший кадр. */
     const кадр = async ф => {
       if (ф.url) return {type: 'image', source: {type: 'url', url: ф.url}};
-      const с = await фотоДоСторониП(фотоЗаІдП(ф.ід), ф.сторона);
+      const с = await фотоДоСторониП(джерелаФото.find(с => с.ід === ф.ід) || null, ф.сторона);
       return с && с.дані ? {type: 'image', source: {type: 'base64', media_type: с.тип || 'image/jpeg', data: с.дані}} : null;
     };
     const зображення = await Promise.all(фото.map(кадр));
+    if (!живий()) return null;
     const блоки = підписатиКадри(зображення,
       фото.map(ф => ф.url ? 'Catalogue photo for item ' + ф.n : 'Photo ' + ф.n));
     блоки.push({type: 'text', text: ((м.messages || [])[0] || {}).content || ''});
