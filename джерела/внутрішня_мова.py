@@ -3887,6 +3887,11 @@ if _спільні:
     "outfit_hem_reaches_shoes": "the lower hem meets or covers the footwear edge",
     "outfit_footwear_lighter_than_bottom": "the footwear may look too delicate for the weight and texture of the lower garment",
     "outfit_footwear_heavier_than_bottom": "the footwear may outweigh the light fabric of the lower garment",
+    "outfit_leg_line_high_vamp": "a closed, high-cut shoe stands out against the visible leg and cuts the longer line "
+                                 "she asked for near the ankle",
+    "outfit_leg_line_shoe_edge": "the top edge of the boot stands out against the visible leg or tights and divides "
+                                 "the longer line she asked for",
+    "outfit_leg_line_low_vamp": "the low-cut shoe carries the visible line of the leg towards the toes",
     "outfit_boot_shaft_at_widest_calf": "the visible top edge of the boot shaft sits at the widest part of the calf",
     "palette_base_missing_on_big_items": "the base colour chosen for the outfit is certainly on none of its visible major "
                                          "items",

@@ -7,8 +7,9 @@ import unittest
 from pathlib import Path
 
 from ядро import величини, під_день, пул, розбір, суд
+from ядро import ситуація as ситуація_м
 from ядро.поняття import Збій, Факт, Ситуація
-from ядро.річ import читати
+from ядро.річ import читати, з_фото
 from ядро.тести.тест_н2 import _запис
 from ядро.величини import ноги
 
@@ -119,6 +120,71 @@ class НогиМаютьСвійШар(unittest.TestCase):
         заяви, _ = ноги.причини([комплект, взуття], день)
         self.assertEqual(заяви[0][2], (комплект.ід, взуття.ід))
 
+
+
+class ЛініяНоги(unittest.TestCase):
+    """K-SHO-07, K-SHO-08, K-SHO-11 (тема 10, §II.1, III.2): край взуття ділить ногу лише там, де вона просить довшої
+    лінії, ногу над взуттям видно й край певно відрізняється від шкіри чи колготок на крок світлоти."""
+    _ШКІРА = {"skin": {"depth": {"value": "mid_light"}}}
+    _ЧОРНЕ = [{"shade": "black", "share": 1}]
+
+    def _річ(self, ід, місце, **код):
+        return з_фото({"ід": ід, "фото": "ф1", "слот": місце, "мітки_речі": {"місце": місце, "код": код}})
+
+    def _склад(self, взуття, низ=None, колготи=None):
+        речі = {"низ": низ or self._річ("низ", "сукня", kind="dress", length="knee", colour=self._ЧОРНЕ),
+                "взуття": взуття}
+        if колготи:
+            речі["колготи"] = колготи
+        return речі
+
+    def _туфлі(self, виріз, **код):
+        return self._річ("взуття", "взуття", kind="shoes", shoe_height="foot", vamp={"depth": виріз, "shape": "round"},
+                         **{"colour": self._ЧОРНЕ, **код})
+
+    def _чоботи(self, **код):
+        return self._річ("взуття", "взуття", kind="boots", shoe_height="ankle", **{"colour": self._ЧОРНЕ, **код})
+
+    def _суд(self, речі, мета=("taller",), портрет=_ШКІРА):
+        факти = {"мета_важливо": Факт(мета, "форма")} if мета else {}
+        ситуація = ситуація_м.з_профілем(Ситуація(1, факти), None, портрет)
+        вирок = суд.судити_фото(речі, ситуація, {})
+        self.assertNotIsInstance(вирок, Збій)
+        return {з.код for з in вирок.заяви if з.правило in ("K-SHO-07", "K-SHO-08")}, вирок.чекліст
+
+    def test_високий_виріз_і_халява_ламають_лінію_коли_вона_просить_довшу(self):
+        for назва, взуття, код in (("лофери", self._туфлі("closed"), "outfit_leg_line_high_vamp"),
+                                   ("черевики", self._чоботи(), "outfit_leg_line_shoe_edge")):
+            with self.subTest(назва):
+                коди, чекліст = self._суд(self._склад(взуття))
+                self.assertEqual(коди, {код})
+
+    def test_низький_виріз_веде_лінію_і_є_лише_опорою(self):
+        коди, чекліст = self._суд(self._склад(self._туфлі("deep")))
+        self.assertEqual(коди, {"outfit_leg_line_low_vamp"})
+        self.assertEqual(чекліст["K-SHO-07"]["стан"], "суджено")
+
+    def test_без_її_прохання_під_довгим_подолом_й_з_колготками_в_тон_мовчить(self):
+        колготи = self._річ("колготи", "інше", kind="tights", sheerness="opaque", colour=self._ЧОРНЕ)
+        довга = self._річ("низ", "сукня", kind="dress", length="floor", colour=self._ЧОРНЕ)
+        for назва, речі, мета in (("без прохання", self._склад(self._туфлі("closed")), ()),
+                                  ("подол у підлогу", self._склад(self._туфлі("closed"), низ=довга), ("taller",)),
+                                  ("чорні колготки", self._склад(self._чоботи(), колготи=колготи), ("taller",))):
+            with self.subTest(назва):
+                self.assertEqual(self._суд(речі, мета)[0], set())
+
+    def test_без_входу_не_знає(self):
+        прозорі = self._річ("колготи", "інше", kind="tights", sheerness="sheer", colour=self._ЧОРНЕ)
+        for назва, речі, портрет, поле in (
+                ("без портрета", self._склад(self._туфлі("closed")), None, "світлота її шкіри"),
+                ("прозорі колготки", self._склад(self._туфлі("closed"), колготи=прозорі), self._ШКІРА,
+                 "колір колготок на нозі"),
+                ("виріз не записано", self._склад(self._річ("взуття", "взуття", kind="shoes", shoe_height="foot",
+                                                            colour=self._ЧОРНЕ)), self._ШКІРА, "vamp")):
+            with self.subTest(назва):
+                коди, чекліст = self._суд(речі, портрет=портрет)
+                self.assertEqual(коди, set())
+                self.assertEqual(чекліст["K-SHO-07"], {"стан": "немає_входу", "поле": поле})
 
 if __name__ == "__main__":
     unittest.main()
