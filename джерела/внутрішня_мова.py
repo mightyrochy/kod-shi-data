@@ -1111,6 +1111,10 @@ def _опис_keep_by():
     "heel_cost_on_walk": "relate the heel of this pair to her walk, using walk_min if given. Use heel_cm as the "
                          "shop's figure and any height with heel_source photo only as an estimate. If heel_size "
                          "is given, the shop measured that shoe size only. Leave comfort and the choice to her",
+    "short_step_on_walk": "the length and cut of this item shorten a normal step on a day she walks or moves (values: "
+                          "walk_min). Leave comfort and the choice to her",
+    "may_slip_on_walk": "only the fit holds this item in place, so it may slip on a day she walks or moves (values: "
+                        "walk_min). Leave comfort and the choice to her",
     "not_a_ban_her_choice": "this is not a ban: the choice is hers",
     "flat_pair_removes_cost": "a low-heeled pair removes this cost",
     "swap_pair_example": "such a pair, for example: she can take it along and change shoes when she wants",

@@ -372,5 +372,42 @@ class ЦінаПідбора(unittest.TestCase):
                 self.assertEqual(з, без)
 
 
+class ХодаРічЧиТримає(unittest.TestCase):
+    """K-END-01: крок, який вкорочує річ, і пара, що тримається лише посадкою, — порада лише в день, коли вона ходить."""
+
+    def _вирок(self, місце, поле, значення, пішки):
+        from ядро import під_день, правила_речі
+        from ядро.поняття import Факт, Ситуація
+        from ядро.річ import читати
+
+        річ = читати({"id": "р", "слот": місце, "назва": "р", "ціна": 1000,
+                      "мітки_речі": {"місце": місце, "код": {поле: значення} if значення else {}}})
+        факти = {} if пішки is None else {"пішки_хв": Факт(пішки, "форма")}
+        вирок = dict(правила_речі.ПРАВИЛА)["K-END-01"](річ, під_день.день(Ситуація(1, факти)))
+        return вирок and вирок[:2]
+
+    def test_крок_і_фіксація_в_день_ходи(self):
+        for місце, поле, значення, причина in (
+                ("низ", "stride_room", "restricted", "short_step_on_walk"),
+                ("взуття", "hold_security", "may_slip", "may_slip_on_walk")):
+            with self.subTest(причина):
+                self.assertEqual(self._вирок(місце, поле, значення, 40), ("так", причина))
+
+    def test_без_ходи_вільний_крок_і_мовчання_запису_не_кажуть_нічого(self):
+        for назва, аргументи in (("не ходить", ("низ", "stride_room", "restricted", 0)),
+                                 ("про день нічого", ("низ", "stride_room", "restricted", None)),
+                                 ("крок вільний", ("низ", "stride_room", "free", 40)),
+                                 ("запис мовчить", ("взуття", "hold_security", None, 40))):
+            with self.subTest(назва):
+                self.assertIsNone(self._вирок(*аргументи))
+
+    def test_жінка_читає_причину_а_не_код(self):
+        from ядро import картка
+
+        слова = картка.слова_знахідки("short_step_on_walk", {"cost": "short_step_on_walk", "walk_min": 40})
+        self.assertIn("вкорочує крок", слова)
+        self.assertIn("40 хв", слова)
+
+
 if __name__ == "__main__":
     unittest.main()
