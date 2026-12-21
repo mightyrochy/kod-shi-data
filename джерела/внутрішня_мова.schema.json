@@ -428,6 +428,28 @@
       ]
      },
      "minItems": 1
+    },
+    "register": {
+     "type": "array",
+     "items": {
+      "type": "string",
+      "enum": [
+       "classic",
+       "minimalism",
+       "preppy",
+       "streetwear",
+       "workwear",
+       "athleisure",
+       "romantic",
+       "boho",
+       "rock_grunge",
+       "quiet_luxury",
+       "gorpcore",
+       "dramatic",
+       "ukrainian_ethno"
+      ]
+     },
+     "minItems": 1
     }
    },
    "required": [],
@@ -8538,6 +8560,10 @@
           "description": "every item of the outfit declares the same genre reference, so the outfit reads as a costume: a genre is quoted by one item on a calm base, not worn as a uniform (values: genres — the register codes every item shares: ukrainian_ethno, gorpcore, rock_grunge, athleisure, streetwear). The code does not know whether she asked for this style: her words of the day are in the request, so if she asked for this style herself, keeping it is right"
          },
          {
+          "const": "outfit_styles_pull_apart",
+          "description": "two style registers that pull against each other each hold at least two visible pieces, so neither reads as a quote (values: registers — the codes of the two registers). A convention, not a fault: keep it if it is your one deliberate break, otherwise let one register lead and leave a single piece of the other"
+         },
+         {
           "const": "outfit_dressiness_gap",
           "description": "the outfit's items share no dressiness step, and their ranges lie more than two steps apart; the items named sit on either side of the gap (values: lower — the highest step the most casual item reaches; upper — the lowest step the dressiest item starts at). An item set apart on purpose is a deliberate high-low only as a single break, anchored by a repeated colour or an explicit focus, with everything else fitting well: declare it. Repair: for an item named, items for the same place, each already tried in this outfit: swapped in, it closes the gap, or narrows it when no single swap can; taking one is your choice"
          },
@@ -10860,6 +10886,26 @@
          {
           "const": "more_exposed_zones_than_the_day_allows",
           "description": "the item leaves more body zones bare than her day calls for: legs, décolleté and shoulders or back each count as one zone, and a day or business setting admits one, an evening two (values: zones — the bare zone codes; allowed — how many zones the day admits)"
+         },
+         {
+          "const": "outfit_more_exposed_zones_than_the_day_allows",
+          "description": "the outfit's items together leave more body zones bare than her day calls for, though each item alone is fine: legs, décolleté and shoulders or back each count as one zone; close one of them, or keep it if she wants it so (values: zones — the bare zone codes; allowed — how many zones the day admits)"
+         },
+         {
+          "const": "hem_too_short_for_dress_code",
+          "description": "the hem is shorter than the written dress code asks for (values: dress_code — the code)"
+         },
+         {
+          "const": "open_toe_against_dress_code",
+          "description": "the written dress code asks for closed shoes, and these show the toes (values: dress_code — the code)"
+         },
+         {
+          "const": "step_too_narrow_to_dance",
+          "description": "she will dance, and this item shortens her step"
+         },
+         {
+          "const": "may_slip_while_dancing",
+          "description": "she will dance, and only the fit holds this item in place, so it may slip"
          },
          {
           "const": "narrow_purpose_off_the_occasion",
