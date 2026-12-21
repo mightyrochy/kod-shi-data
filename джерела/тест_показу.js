@@ -1973,6 +1973,111 @@ async function звіритиПрофільБезПортрета(){
    потім свій колір — картка каже її словами: не hex губ (сторож його відкидав, і на місці рядка стояв шаблон збою
    «Підсумок твоєї нагоди не відобразився») і не значення поля «ні». Сходинку віддає підставлений міст `помади` у
    формі ендпойнта (`помада.сходинки`: hex великими, як у даних продукту). */
+async function звіритиСтатусПропозиції(){
+  розділ("Статус конкретної пропозиції в поточній видачі");
+  const {дом,w,d,помилки}=сторінка({url:"https://mightyrochy.github.io/kod-shi-data/показ.html#модель_мови=нема"});
+  try{
+    await чекатиСтарт(w);
+    await w.eval("створитиПрофіль()");
+    const R=w.MirrorRoom, Rack=w.Rack, ключ="дзеркало:речі:1:"+R.activeProfile();
+    const модель={id:"coat@test.invalid",name:"Пальто",shop:"Крамниця",slot:"coat"};
+    const старе={...модель,price:90,url:"https://test.invalid/old"};
+    const рядки=[
+      {...модель,hue:"сірий",price:150,url:"https://test.invalid/grey",available:true,sourceDate:"2026-12-01"},
+      {...модель,id:"coat-blue@test.invalid",hue:"синій",price:200,url:"https://test.invalid/blue",available:false,sourceDate:"2026-12-02"},
+      {...модель,id:"coat-black@test.invalid",hue:"чорний",price:null,url:"https://test.invalid/black",available:null},
+      {...модель,hue:"бежевий",price:250,url:"https://test.invalid/beige",sourceDate:"2026-02-30"}
+    ];
+    await w.писатиКв(ключ,{version:1,closet:[старе],saved:[],outfit:{name:"",id:"",side:0,sets:[[],[]]},compare:{}});
+    let збій=false, читання=0;
+    w.MirrorIndex.search=async (_,{offset})=>{
+      if(збій)throw Error("Синтетичний збій індексу");
+      return {results:offset?рядки.slice(offset):рядки.slice(0,1),total:рядки.length};
+    };
+    w.MirrorIndex.get=async()=>{читання++;return старе;};
+    await w.eval("(async()=>{ПРОФІЛЬ_СТВОРЕНО=true;await писатиАктивний();})()");
+    d.querySelector("#mirror-intro[open] button")?.click();
+    R.route("сценарій");
+    const sheet=d.getElementById("mirror-sheet"), dialog=d.getElementById("mirror-sheet-content");
+    const дія=(ім,вузол=d)=>вузол.querySelector('[data-ux="'+ім+'"]');
+    const плитки=()=>[...d.querySelectorAll('#rack-results [data-ux="rack-item"]')];
+    const статус=()=>dialog.querySelector(".rack-offer-status");
+    const посилання=()=>dialog.querySelector("a")?.href;
+    async function відкритиКаталог(){
+      await R.openScreen("features");
+      const кнопка=()=>дія("catalog",d.getElementById("mirror-extras"));
+      await чекатиНа(кнопка,"каталог у Можливостях");
+      if(!кнопка())throw Error(JSON.stringify({режим:w.eval("режимЕкрана()"),профіль:R.activeProfile(),
+        екрани:R.screens(),помилки,діалог:sheet.textContent}));
+      кнопка().click();
+      await чекатиНа(()=>плитки().length===1,"перша сторінка видачі");
+    }
+    await відкритиКаталог();
+    const перша=плитки()[0];
+    if(!перша)throw Error(JSON.stringify({екран:R.currentExtra(),стан:d.getElementById("mirror-extras").textContent,діалог:sheet.textContent,помилки}));
+    перша.click();
+    await чекатиНа(()=>sheet.open,"перша картка пропозиції");
+    тест("Картка бере стан, дату, адресу й ціну одного рядка, навіть за наявності старої власної речі",
+      статус()?.textContent==="За даними каталогу: у наявності"&&
+      статус().nextElementSibling?.textContent==="Дата запису в каталозі: 01.12.2026"&&
+      статус().nextElementSibling.nextElementSibling?.href===рядки[0].url&&dialog.textContent.includes("150 ₴"),
+      dialog.textContent);
+    R.close();
+    дія("rack-more").click();
+    await чекатиНа(()=>плитки().length===4,"довантажено інші варіанти");
+    тест("Статус не фільтрує видачу й перша плитка переживає довантаження",плитки()[0]===перша);
+    const команда=(await Rack.chatActions()).find(д=>д.назва.startsWith("Переглянути")&&д.назва.includes("синій"));
+    const відкрито=await Rack.runAction(команда?.ід);
+    тест("Відкриття з розмови бере саме синій рядок з однаковою назвою",
+      відкрито?.done&&статус()?.textContent==="За даними каталогу: немає в наявності"&&
+      посилання()===рядки[1].url&&dialog.textContent.includes("200 ₴"),dialog.textContent);
+    R.close();
+    for(const n of [2,3]){
+      плитки()[n].click();
+      await чекатиНа(()=>sheet.open,"картка з невідомим станом");
+      тест("Невідомий стан і сумнівна або відсутня дата · "+рядки[n].hue,
+        статус()?.textContent==="За даними каталогу: наявність не вказано"&&посилання()===рядки[n].url&&
+        !dialog.textContent.includes("Дата запису"),dialog.textContent);
+      R.close();
+    }
+    збій=true;
+    d.getElementById("rack-search").requestSubmit();
+    await чекатиНа(()=>дія("rack-retry"),"помилка читання каталогу");
+    перша.click();
+    тест("Збій читання прибирає плитки та не відкриває давню пропозицію",!плитки().length&&!sheet.open);
+    збій=false;
+    дія("rack-retry").click();
+    await чекатиНа(()=>плитки().length===1,"повтор читання каталогу");
+    плитки()[0].click();
+    await чекатиНа(()=>sheet.open,"актуальна картка після відмови");
+    дія("rack-add",dialog).click();
+    await чекатиНа(()=>R.currentExtra()==="compose","додано вибрану пропозицію");
+    const дані=await w.читатиКв(ключ), додана=дані.outfit.sets[0][0];
+    тест("Дія використовує той самий рядок без перенесення статусу й дати",
+      додана?.url===рядки[0].url&&додана.price===150&&!("available" in додана)&&!("sourceDate" in додана),додана);
+    await R.openScreen("closet");
+    дія("rack-item").click();
+    await чекатиНа(()=>sheet.open,"картка своєї речі");
+    тест("У гардеробі своя стара річ відкривається за своєю адресою і без статусу пропозиції",
+      !статус()&&посилання()===старе.url&&!помилки.length,dialog.textContent);
+    R.close();
+    await відкритиКаталог();
+    плитки()[0].click();
+    await чекатиНа(()=>sheet.open,"повернення до каталогу");
+    тест("Після повернення працює поточний рядок, без читання товару за ID",посилання()===рядки[0].url&&!!статус()&&читання===0);
+    R.close();
+    дія("rack-more").click();
+    await чекатиНа(()=>плитки().length===4,"свіжа видача довантажена");
+    плитки()[2].click();
+    await чекатиНа(()=>sheet.open,"картка для гардероба");
+    дія("rack-own",dialog).click();
+    await чекатиНа(()=>!sheet.open,"додано до гардероба");
+    const своя=(await w.читатиКв(ключ)).closet.find(р=>р.id===рядки[2].id);
+    тест("Маю цю річ не зберігає товарний статус у гардеробі",
+      своя?.url===рядки[2].url&&!("available" in своя)&&!("sourceDate" in своя),своя);
+  }finally{дом.window.close();}
+}
+
 async function звіритиРядокУмовП(){
   розділ("15в. РЯДОК ПІДСУМКУ УМОВ — СЛОВАМИ ПЛИТОК, НЕ ЗНАЧЕННЯМИ ПОЛІВ (Е2-текст-жінці, п.14)");
   const {w, d, помилки} = сторінка({url: "https://mightyrochy.github.io/kod-shi-data/показ.html"});
@@ -2192,6 +2297,12 @@ async function тестМоїхОбразівП(){
     дійшлоДоКінця = true;
     process.exit(провалів ? 1 : 0);
   }
+  if (process.argv.includes("--статус-пропозиції")){
+    await звіритиСтатусПропозиції();
+    дійшлоДоКінця = true;
+    process.exitCode = провалів ? 1 : 0;
+    return;
+  }
   await звіритиОдинШар();
   await звіритиСлідЗбоюПоказу();
   await звіритиПриміркуЗМертвимФото();
@@ -2200,6 +2311,7 @@ async function тестМоїхОбразівП(){
     process.exit(провалів ? 1 : 0);
   }
   await звіритиРядокУмовП();
+  await звіритиСтатусПропозиції();
   await звіритиПорядокКартокЯдраП();
   await звіритиКодРечіДоФотоП();
   await звіритиЗбійМоделіНаШляхах();
