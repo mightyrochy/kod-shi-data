@@ -2413,7 +2413,8 @@ def _опис_keep_by():
     "requested_item_missing": "the outfit has no item that matches a recorded request "
                               "(values: requests — partial item records, request_words — her recorded words)",
     "outfit_contains_refused_item": "the indicated item contradicts a refusal she stated for today "
-                                    "(values: refusals — recorded limits, reason — category, request_words — her recorded words)",
+                                    "(values: refusals — recorded limits, refusal_ids — IDs of individually established "
+                                    "violated limits, reason — category, request_words — her recorded words for those limits)",
     "she_asked_jewellery_none_in_outfit": "she asked for jewellery with this outfit, yet the outfit has none "
                                           "(values: wish — the code of the jewellery she asked for, request_words — "
                                           "her recorded words when available)",
