@@ -282,6 +282,59 @@ class ВхідСуду(unittest.TestCase):
                            "профіль": _профіль_ж3(), "каталог": каталог or ()}, модель, екран)
         return модель, с, збій, ч
 
+    def test_нульова_ціна_пари_не_є_безкоштовною_пропозицією(self):
+        from барва_пропозиції import факти_барви_пропозиції
+        from ядро.інструменти_розмови import _підтверджена_ціна_пари
+
+        for а, б in ((0, None), (None, 0.0), (0, 0.0), (100, 100.0)):
+            self.assertTrue(_підтверджена_ціна_пари(а, б))
+        for значення in (True, False, "", -1, float("nan"), float("inf"), "0", 100):
+            self.assertFalse(_підтверджена_ціна_пари(значення, None))
+            self.assertFalse(_підтверджена_ціна_пари(0, значення))
+        self.assertFalse(_підтверджена_ціна_пари(100, 101))
+
+        каталог = [
+            {"id": f"{бік}@variant.test", "назва": "Сукня", "слот": "сукня", "ціна": ціна,
+             "мітки_речі": {"місце": "сукня", "код": {"kind": "dress", "colour": [{"shade": барва, "share": 1}]}}}
+            for бік, ціна, барва in (("left", 0.0, "black"), ("right", None, "dark_brown"))
+        ]
+        пара = {бік: {"name": р["назва"], "catalogue_id": р["id"], "price": ціна,
+                      "colour_evidence": факти_барви_пропозиції(р, р)}
+                for бік, р, ціна in zip(("left", "right"), каталог, (None, 0))}
+        репліка = {"хто": "вона", "текст": "Що краще для мене з двох?", "порівняння": пара}
+        модель, _, збій, _ = self._хід({"compare_variants": True, "for_day": True}, [репліка], каталог=каталог)
+        self.assertIsNone(збій)
+        речі = модель.результат["items"]
+        self.assertEqual([р["record"]["colour"][0]["shade"] for р in речі], ["black", "dark_brown"])
+        self.assertEqual(речі[0]["day_limit"]["code"], "no_price")
+        self.assertTrue(all(р.get("price") is None for р in речі))
+        # Стрічка з давньою прикріпленою ціною 0 теж показує моделі відсутність,
+        # а сирий рядок з нулем ще доходить до перевірки дня.
+        self.assertTrue(all(р.get("price") is None for р in модель.тіла[0]["conversation"][-1]["comparison_variants"]))
+
+    def test_відбиток_барви_складу_з_альтернативами(self):
+        from copy import deepcopy
+        from барва_пропозиції import факти_барви_пропозиції
+        from індекс_пошуку import prepare
+
+        офер = {"id": "set@test", "назва": "Комплект", "параметри": {"колір_джерело": "param"},
+                "колір_сирий": "Blue", "ціна": 30}
+        річ = {"колір_назва": "синій", "колір_hex_фото": "#112266", "мітки_речі": {"код": {
+            "parts": {"не_певний": [[{"kind": "top", "colour": [{"shade": "blue", "share": 1}]}],
+                                    [{"kind": "top", "colour": [{"shade": "grey", "share": 1}]}]]}}}}
+        оригінал = факти_барви_пропозиції(офер, річ)
+        self.assertEqual(prepare(офер, річ, {})[15], оригінал[2])
+        for індекс in range(2):
+            інша = deepcopy(річ)
+            інша["мітки_речі"]["код"]["parts"]["не_певний"][індекс][0]["colour"][0]["share"] = 0.7
+            self.assertNotEqual(факти_барви_пропозиції(офер, інша)[2], оригінал[2])
+        інша = deepcopy(річ)
+        інша["мітки_речі"]["код"]["parts"]["не_певний"][0][0]["description"] = "Новий опис"
+        інша["колір_hex_фото"] = "#ffffff"
+        інша["колір_назва"] = "білий"
+        self.assertEqual(факти_барви_пропозиції({**офер, "id": "інший", "ціна": 90}, інша)[2], оригінал[2])
+        self.assertNotEqual(факти_барви_пропозиції({**офер, "колір_сирий": "Grey"}, річ)[2], оригінал[2])
+
     def test_однакові_назви_й_ціни_не_підміняють_сторону_порівняння(self):
         """Суд бере запис за повним ID, у модельному дроті лишається адреса сторони."""
         каталог = [
@@ -291,13 +344,18 @@ class ВхідСуду(unittest.TestCase):
             for і, к in enumerate(("black", "yellowish_white", "dark_brown"))
         ]
 
+        from барва_пропозиції import факти_барви_пропозиції
+
         def сторона(р):
-            return {"name": р["назва"], "catalogue_id": р["id"], "url": р["url"], "price": р["ціна"]}
+            return {"name": р["назва"], "catalogue_id": р["id"], "url": р["url"], "price": р["ціна"],
+                    "colour_evidence": факти_барви_пропозиції(р, р)}
 
         ліва, біла, коричнева = map(сторона, каталог)
+        змінена = {**каталог[1], "мітки_речі": {"код": {"colour": [{"shade": "dark_brown", "share": 1}]}}}
         for права, колір in ((біла, "yellowish_white"), (коричнева, "dark_brown"),
                               ({**коричнева, "owned": True, "record": каталог[2]["мітки_речі"]}, "dark_brown"),
-                              ({**біла, "url": коричнева["url"]}, None)):
+                              ({**біла, "url": коричнева["url"]}, None),
+                              ({**біла, "colour_evidence": факти_барви_пропозиції(змінена, змінена)}, None)):
             with self.subTest(права=права):
                 репліка = {"хто": "вона", "текст": "Що краще для мене з двох?",
                            "порівняння": {"left": ліва, "right": права}}
@@ -310,6 +368,7 @@ class ВхідСуду(unittest.TestCase):
                 перевірені = {р["side"]: р["record"]["colour"][0]["shade"] for р in результат["items"]}
                 self.assertEqual(перевірені, {"left": "black", **({"right": колір} if колір else {})})
                 self.assertNotIn("variant.test", json.dumps(модель.тіла))
+                self.assertNotIn("colour_evidence", json.dumps(модель.тіла))
                 if колір is None:
                     self.assertEqual(результат["not_judged"], [{"side": "right", "reason": "catalogue_variant_changed"}])
                 else:
@@ -317,11 +376,13 @@ class ВхідСуду(unittest.TestCase):
                     self.assertEqual((права_річ["name"], права_річ["owned"]), ("Сукня", права.get("owned", False)))
 
     def test_відсутня_ліва_і_попередня_пара_не_стають_новим_порівнянням(self):
+        from барва_пропозиції import факти_барви_пропозиції
+
         річ = {"id": "right", "назва": "Сукня", "слот": "сукня",
                "мітки_речі": {"місце": "сукня", "код": {"kind": "dress"}}}
         репліка = {"хто": "вона", "текст": "Що краще для мене з двох?", "порівняння": {
             "left": {"name": "Стара сукня", "catalogue_id": "missing"},
-            "right": {"name": "Сукня", "catalogue_id": "right"}}}
+            "right": {"name": "Сукня", "catalogue_id": "right", "colour_evidence": факти_барви_пропозиції(річ, річ)}}}
         модель, _, збій, _ = self._хід({"compare_variants": True}, [репліка], каталог=[річ])
         self.assertIsNone(збій)
         self.assertEqual([р["side"] for р in модель.результат["items"]], ["right"])

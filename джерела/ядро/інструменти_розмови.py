@@ -92,6 +92,17 @@ def порівняння_репліки(репліки):
     return next((р.get("порівняння") for р in reversed(репліки) if р.get("хто") == "вона"), None)
 
 
+def _підтверджена_ціна_пари(а, б):
+    """Числовий нуль фіду та відсутня ціна індексу рівнозначні."""
+    from math import isfinite
+
+    def чинна(ціна):
+        return (ціна is None or type(ціна) is int and ціна >= 0
+                or type(ціна) is float and isfinite(ціна) and ціна >= 0)
+
+    return чинна(а) and чинна(б) and (а or None) == (б or None)
+
+
 def _суд_порівняння(арг, с, вхід, репліки):
     """Поточна підтверджена пара, окремо від речей екрана, пошуку й фото."""
     пара = порівняння_репліки(репліки)
@@ -99,6 +110,14 @@ def _суд_порівняння(арг, с, вхід, репліки):
         return {"done": False, "reason": "no_attached_comparison"}, {}
     каталог = _каталог(вхід)
     за_ід = {р["id"]: р for р in каталог if isinstance(р, dict) and р.get("id")}
+    from фід_розбір import офери_фіду
+    from барва_пропозиції import факти_барви_пропозиції
+
+    шлях = вхід.get("каталог")
+    потрібні = {сторона.get("catalogue_id") for сторона in пара.values()
+                if isinstance(сторона, dict) and not сторона.get("owned")}
+    офери = ({р["id"]: р for р in офери_фіду(шлях) if р["id"] in потрібні}
+             if шлях and not isinstance(шлях, list) else за_ід)
     рядки, сторони, відсутні = [], [], []
     for бік in ("left", "right"):
         варіант = пара.get(бік)
@@ -114,7 +133,9 @@ def _суд_порівняння(арг, с, вхід, репліки):
         elif запис is None:
             причина = "own_record_missing" if власна else "not_in_catalogue"
         elif not власна and (("url" in варіант and (варіант["url"] or "") != (запис.get("url") or ""))
-                             or ("price" in варіант and варіант["price"] != запис.get("ціна"))):
+                             or not _підтверджена_ціна_пари(варіант.get("price"), запис.get("ціна"))
+                             or варіант.get("colour_evidence") !=
+                             факти_барви_пропозиції(офери.get(запис["id"], {}), запис)):
             причина = "catalogue_variant_changed"
         elif not (запис.get("мітки_речі") or {}).get("код"):
             причина = "item_record_missing"

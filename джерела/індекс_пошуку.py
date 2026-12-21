@@ -22,11 +22,11 @@ import tempfile
 from urllib.parse import urlsplit
 import zipfile
 
+from барва_пропозиції import факти_барви_пропозиції
+
 
 MODULES = re.compile(("const\\s+МОДУЛІ_ПОКАЗУ"+r'\s*=\s*"([a-zA-Z0-9+/=]+)"').encode())
-COLORS = re.compile(r"#[a-fA-F0-9]{6}\Z")
 STOP_TAGS = {"одяг", "наявність", "джерело", "приклад", "жіночий", "жіноча", "жіночі", "особливості", "one", "size"}
-COLOR_NO_INFO = {"не названо", "невідомо", "невідомий", "не визначено", "не вказано", "відсутній", "уточнюйте"}
 SLOTS = {
     "верх":"top", "низ":"bottom", "верхній_шар":"coat", "сукня":"dress", "взуття":"shoes",
     "сумка":"bag", "шарф":"scarf", "прикраси":"jewels", "браслет":"jewels", "сережки":"jewels", "каблучка":"jewels",
@@ -132,13 +132,7 @@ def prepare(offer, native, blocked):
     slot=SLOTS.get(original_slot, "other")
     name=text(native.get("назва_показу") or offer.get("назва_показу") or offer["назва"])
     shop=text(offer.get("магазин"))
-    native_hue=text(native.get("колір_назва") or offer.get("колір_назва"))
-    hue="" if native_hue.lower() in COLOR_NO_INFO else native_hue
-    swatch=""
-    for value in (native.get("колір_hex_фото"),params.get("свотч_hex")):
-        if isinstance(value,str) and COLORS.fullmatch(value.strip()):
-            swatch=value.strip().lower()
-            break
+    hue,swatch,colour_facts=факти_барви_пропозиції(offer,native)
     native_price=offer.get("ціна")
     price=None
     if isinstance(native_price,(int,float)) and math.isfinite(native_price) and native_price>0:
@@ -160,7 +154,7 @@ def prepare(offer, native, blocked):
     material=best_material(offer,native)
     harvested=text(params.get("знято"))
     return [identifier,name,slot,original_slot,shop,price,swatch,hue,web_url(offer.get("url")),images,
-            tags_for(offer,native,original_slot,material), material, available, harvested, bool(native)]
+            tags_for(offer,native,original_slot,material), material, available, harvested, bool(native), colour_facts]
 
 
 def order_rows(rows):

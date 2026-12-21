@@ -1815,7 +1815,7 @@ def запит_розмови(ситуація, репліки, *, модель=
         фото = [ф for ф in (р.get("фото") or ()) if isinstance(ф, str) and ф]
         варіанти = р.get("порівняння") or {}
         порівняння = [{"side": бік, "name": в.get("name"), "owned": в.get("owned") is True,
-                       **{к: в[к] for к in ("price", "shop", "catalogue_colour_label", "limitation") if в.get(к) is not None}}
+                       **{к: в[к] for к in ("price", "shop", "catalogue_colour_label", "limitation") if в.get(к) is not None and (к != "price" or (type(в[к]) is int or type(в[к]) is float and isfinite(в[к])) and в[к] > 0)}}
                       for бік in ("left", "right") if isinstance(в := варіанти.get(бік), dict)]
         return {"who": "her", "text": р.get("текст", ""), **({"words": нумеровані} if нумеровані else {}),
                 **({"comparison_variants": порівняння} if порівняння else {}),

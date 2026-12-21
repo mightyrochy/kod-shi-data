@@ -549,12 +549,23 @@ async function звіритиПокупкиДляПорівняння(){
       id:"compare-"+i+"@variant.test",назва:"Однакова сукня",слот:"сукня",ціна:1000,
       url:"https://variant.test/dress?variant="+i,мітки_речі:{місце:"сукня",код:{kind:"dress",colour:[{shade,share:1}]}}
     }));
-    const варіант=р=>({id:р.id,name:р.назва,price:р.ціна,slot:"dress",url:р.url,shop:"Крамниця"});
+    const барви=["чорний","молочний","коричневий"];
+    каталог.forEach((р,i)=>{р.колір_назва=барви[i];р.параметри={};});
+    const докази=new Map();
+    function варіант(р){
+      const k=JSON.stringify(р);
+      if(!докази.has(k))докази.set(k,обєктПітона(
+        "import sys,json; from барва_пропозиції import факти_барви_пропозиції; p=json.loads(sys.argv[1]); print(json.dumps(факти_барви_пропозиції(p,p)))",р));
+      const [hue,color,colourFacts]=докази.get(k);
+      return {id:р.id,name:р.назва,price:р.ціна,slot:"dress",url:р.url,shop:"Крамниця",
+        hue,color,colourFacts,colour_evidence:[hue,color,colourFacts],available:true,inEngine:true};
+    }
     const дія=ім=>d.querySelector('[data-ux="'+ім+'"]');
     w.MirrorIndex.get=async id=>{
       const товар=каталог.find(р=>р.id===id);
-      return товар?{...варіант(товар),available:true,inEngine:true,hue:({"black":"чорний","yellowish_white":"молочний","dark_brown":"dark_brown"})[товар.мітки_речі.код.colour[0].shade]}:null;
+      return товар?варіант(товар):null;
     };
+    w.MirrorIndex.search=async()=>({results:каталог.map(варіант),total:каталог.length});
     const тіла=[];
     w.__містПорівняння=(ім,дані)=>ядро.виклик(JSON.stringify(дані.дія==="розмова"
       ? {...дані,вхід:{...дані.вхід,каталог}} : дані));
@@ -631,6 +642,95 @@ async function звіритиПокупкиДляПорівняння(){
     d.querySelector(".порівняння-репліки button").click();
     await чекатиНа(()=>d.getElementById("чат-стан").textContent.includes("актуальні варіанти"),"повтор зі зміненою ціною");
     тест("Зміна ціни до повтору вимагає переобрання",!d.querySelector(".вкладення-порівняння"));
+    каталог[1].ціна=1000;
+    await w.писатиКв(ключ,стан);
+    const першаПара=w.eval("ЧАТ_П.find(р=>р.порівняння)");
+    for(const [поле,нове] of [["колір_назва","фіолетовий"],["колір_hex_фото","#442288"],["колір_сирий","plum"]]){
+      каталог[1][поле]=нове;
+      await w.Rack.repeatComparison(першаПара);
+      тест("Повтор вимагає переобрання при зміні лише "+поле,!d.querySelector(".вкладення-порівняння"));
+      if(d.querySelector(".вкладення-порівняння"))w.eval("прибратиПорівнянняП()");
+      if(поле==="колір_назва")каталог[1][поле]=барви[1];
+      else delete каталог[1][поле];
+    }
+    await w.Rack.repeatComparison(першаПара);
+    каталог[1].мітки_речі.код.colour[0].shade="dark_brown";
+    const перед=тіла.length;
+    await w.eval("слатиЧатП()");
+    тест("Перед надсиланням перевіряється зміна лише коду барви",
+      тіла.length===перед&&!d.querySelector(".вкладення-порівняння"));
+    await R.openScreen("face");
+    await R.openScreen("buy");
+    for(const ім of ["rack-advice","context-question"]){
+      w.eval("написРозмовиП('')");
+      дія(ім).click();
+      await чекатиНа(()=>d.getElementById("чат-стан").textContent.includes("актуальні варіанти"),ім+" попереджає");
+      тест(ім+" не підміняє правий варіант",!d.querySelector(".вкладення-порівняння"));
+    }
+    тест("Права змінилася, ліву ще можна взяти",!!дія("rack-decide")&&
+      d.getElementById("mirror-extras").textContent.includes("Обери річ у каталозі ще раз"));
+    дія("rack-right").click();
+    дія("rack-compare-store").click();
+    await чекатиНа(()=>d.querySelectorAll('#mirror-extras [data-ux="rack-item"]').length===3,"повторний вибір з каталогу");
+    d.querySelectorAll('#mirror-extras [data-ux="rack-item"]')[1].click();
+    await чекатиНа(()=>дія("rack-use"),"картка для повторного вибору справа");
+    дія("rack-use").click();
+    await чекатиНа(()=>R.currentExtra()==="buy","ще раз обрано праву");
+    тест("Явний вибір актуальної пропозиції записує нову підставу",
+      (await w.читатиКв(ключ)).compare.right.colour_evidence[2]===варіант(каталог[1]).colourFacts);
+    const брати=дія("rack-decide");
+    каталог[0].колір_hex_фото="#553311";
+    брати.click();
+    await чекатиНа(()=>d.getElementById("mirror-sheet").open,"ліва змінила лише hex");
+    тест("Беру не записує стару ліву барву",(await w.читатиКв(ключ)).closet.length===0);
+    R.close();
+    delete каталог[0].колір_hex_фото;
+    каталог[1].колір_hex_фото="#665522";
+    await R.openScreen("buy");
+    дія("rack-decide").click();
+    await чекатиНа(()=>d.getElementById("mirror-extras").textContent.includes("У гардеробі"),"куплено ліву");
+    тест("Зміна тільки правої не блокує купівлю лівої",
+      (await w.читатиКв(ключ)).closet.map(р=>р.id).join()===каталог[0].id);
+
+    const ключБезЦіни="дзеркало:речі:1:перевірка-ціни";
+    каталог[0].ціна=0;
+    каталог[1].ціна=null;
+    await w.писатиКв(ключБезЦіни,{...стан,compare:{
+      left:{...варіант(каталог[0]),price:0},right:{...варіант(каталог[1]),price:null}}});
+    w.eval("АКТИВНИЙ='перевірка-ціни'");
+    await R.openScreen("face");
+    const зІндексу=w.MirrorIndex.get;
+    w.MirrorIndex.get=async id=>{
+      const р=await зІндексу(id);
+      return р&&id===каталог[0].id?{...р,price:null}:р&&id===каталог[1].id&&р.price===null?{...р,price:0}:р;
+    };
+    await R.openScreen("buy");
+    const поверхня=d.getElementById("mirror-extras").textContent;
+    тест("Нуль і відсутня ціна рівнозначні з обох боків у порівнянні",
+      !поверхня.includes("актуальні")&&поверхня.match(/Ціну не вказано/g)?.length===2&&!!дія("rack-decide"),поверхня);
+    поле.value="";
+    поле.dispatchEvent(new w.Event("input",{bubbles:true}));
+    дія("rack-advice").click();
+    await чекатиНа(()=>d.querySelector(".вкладення-порівняння"),"дві речі без ціни");
+    const чернеткаБезЦіни=w.eval("чернеткаПорівнянняП()");
+    тест("Порада не називає відсутню ціну нулем",
+      Object.values(чернеткаБезЦіни.варіанти).every(р=>р.price===null)&&
+      !чернеткаБезЦіни.текст.includes(" за ")&&
+      !d.querySelector(".вкладення-порівняння")?.textContent.includes("0 ₴"),чернеткаБезЦіни);
+    await w.eval("слатиЧатП()");
+    тест("Суд отримує обидві барви без ціни",
+      тіла.at(-1)?.tool_result?.items?.map(р=>р.record.colour[0].shade).join()==="black,dark_brown"&&
+      тіла.findLast(т=>т.conversation?.at(-1).comparison_variants)?.conversation.at(-1).comparison_variants.every(р=>р.price===undefined));
+    const параБезЦіни=w.eval("ЧАТ_П.findLast(р=>р.порівняння)");
+    for(const некоректна of [false,"",-1,NaN,"0",300]){
+      каталог[1].ціна=некоректна;
+      await w.Rack.repeatComparison(параБезЦіни);
+      тест("Відсутня ціна не дорівнює "+String(некоректна),!d.querySelector(".вкладення-порівняння"));
+    }
+    каталог[1].ціна=null;
+    дія("rack-decide").click();
+    await чекатиНа(()=>d.getElementById("mirror-extras").textContent.includes("У гардеробі"),"нуль збережено як відсутність");
+    тест("Беру з давнім нулем записує відсутню ціну",(await w.читатиКв(ключБезЦіни)).closet[0]?.price===null);
 
   } finally {ядро.закрити();дом.window.close();}
 }
@@ -2242,6 +2342,12 @@ async function тестМоїхОбразівП(){
   }
   if (ЛИШЕ_НЕ_ЗАПИСАНО){
     await звіритиОднеРозуміння();
+    дійшлоДоКінця = true;
+    process.exitCode = провалів ? 1 : 0;
+    return;
+  }
+  if (process.argv.includes("--барва-порівняння")){
+    await звіритиПокупкиДляПорівняння();
     дійшлоДоКінця = true;
     process.exitCode = провалів ? 1 : 0;
     return;

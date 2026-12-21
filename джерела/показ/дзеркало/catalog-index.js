@@ -115,9 +115,9 @@ window.MirrorIndex = (() => {
   }
   function asProduct(row) {
     if (!row) return null;
-    const [id,name,slot,slotLabel,shop,price,color,hue,url,photos,tagText,material,available,sourceDate,inEngine] = row;
+    const [id,name,slot,slotLabel,shop,price,color,hue,url,photos,tagText,material,available,sourceDate,inEngine,colourFacts] = row;
     return {id,offerId:id.split("@")[0],name,slot,slotLabel,shop,price,currency:"UAH",color,hue,url,
-      image:photos[0] || "",photos:[...photos],tags:tagText.split(" ").filter(Boolean),material,available,sourceDate,inEngine};
+      image:photos[0] || "",photos:[...photos],tags:tagText.split(" ").filter(Boolean),material,available,sourceDate,inEngine,colourFacts};
   }
   async function get(id) {
     if (typeof id !== "string" || !id) return null;
