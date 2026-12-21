@@ -1,14 +1,16 @@
 """Слова корпусу стилістці (`ядро/слова_правил`): правило доходить у запит, коли воно до речі, і мовчить, коли ні."""
 import sys
 import unittest
+from dataclasses import replace
 from pathlib import Path
 from unittest.mock import patch
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
 
-from ядро import під_день, слова_правил  # noqa: E402
+from ядро import запит, під_день, слова_правил  # noqa: E402
 from ядро.слова_правил import умови  # noqa: E402
-from ядро.слова_правил import Слово  # noqa: E402
+from ядро.поняття import Річ  # noqa: E402
+from ядро.слова_правил import Позначка, Слово  # noqa: E402
 from ядро.тести.ситуації import ситуація  # noqa: E402
 
 
@@ -50,6 +52,15 @@ class СловаПравил(unittest.TestCase):
             self.assertEqual(слова_правил.для("складання", self.кафе, (сумка,)), [])
             self.assertEqual(слова_правил.для_образів("ремонт", self.кафе, {"o1": [сумка], "o2": [пальто]}),
                              [{"id": "X-02", "rule": "Say it about bags.", "outfits": ["o1"]}])
+
+    def test_позначка_стоїть_у_рядку_речі(self):
+        позначка = Позначка("X-03", "slippery on ice", lambda д, річ: д.лід and річ.слот == "взуття")
+        взуття, верх = (Річ(ід=слот, слот=слот) for слот in ("взуття", "верх"))
+        лід = replace(self.мороз, лід=True)
+        with patch.object(слова_правил, "ПОЗНАЧКИ", (позначка,)):
+            self.assertEqual(запит._рядок(1, взуття, {"за": None}, лід)["notes"], ["slippery on ice"])
+            self.assertEqual(запит._рядок(1, верх, {"за": None}, лід)["notes"], [])
+            self.assertEqual(запит._рядок(1, взуття, {"за": None}, replace(self.мороз, лід=False))["notes"], [])
 
     def test_кожне_слово_корпусу(self):
         """Правило названо раз, речення — англійське й коротке: запит складання вже на межі вікна."""
