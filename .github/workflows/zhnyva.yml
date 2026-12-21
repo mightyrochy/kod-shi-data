@@ -56,7 +56,8 @@ jobs:
     timeout-minutes: 345
     strategy:
       fail-fast: false
-      max-parallel: 12
+      # Решта черги Actions — для PR; повний обхід із шістьма — до 13 годин
+      max-parallel: 6
       matrix:
         shop: ${{ fromJSON(needs.shops.outputs.list) }}
     env:
