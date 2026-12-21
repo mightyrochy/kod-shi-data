@@ -1,0 +1,28 @@
+{
+ "версія": 1,
+ "запит": {
+  "model": "claude-sonnet-5-5",
+  "max_tokens": 4000,
+  "messages": [
+   {
+    "role": "user",
+    "content": [
+     {
+      "type": "text",
+      "text": "{\"task\": {\"role\": \"You read the description of an outfit and list its items as data.\", \"rules\": [\"One object per item — garment, shoes, bag, accessory, jewelry — in the order of the description, with its words and hex.\", \"One item carries one thing — of two alternatives list the first; a note in brackets is not an item.\", \"Slot \\\"accessory\\\" is for an item no other slot fits.\", \"\\\"is_outfit\\\" says whether the description is an outfit: no — when in place of items it has a refusal, a question or a note.\"], \"limits\": [\"Rely only on the input: do not invent what it does not contain.\", \"The answer is one JSON object following \\\"answer_schema\\\", without explanations and without ```.\"], \"language\": \"Ukrainian\", \"answer\": \"ITEM_LIST\", \"answer_schema\": {\"is_outfit\": \"yes|no\", \"items\": [{\"name\": \"<what the item is>\", \"details\": \"<its cut, length and fabric>\", \"slot\": \"top|bottom|dress|set|outerwear|shoes|bag|scarf|headwear|belt|tights|socks|jewelry|earrings|collar_necklace|necklace|brooch|bracelet|ring|glasses|gloves|watch|swimwear|underwear|accessory\", \"color_hex\": \"<#rrggbb or null>\", \"worn\": \"<true, or false when the description says the outfit goes without it>\"}]}, \"input\": [\"\\\"description\\\" — the outfit description\"]}, \"description\": \"Wide-leg trousers, high-waisted, full length to the shoe, charcoal (#3A3D42), heavy wool crepe with a soft drape\\nFine-knit sweater, relaxed fit with a V-neckline, hip length, deep teal (#1F5C63), merino wool\\nLong-sleeve base layer, close fit, thin crew neck worn under the sweater, ivory (#EDE6D8), cotton-modal jersey\\nLong coat, single-breasted with a straight line, hem at mid-calf, deep camel (#A87B4F), thick wool-cashmere blend\\nAnkle boots, low block heel, round toe, lined for cold weather, black (#1A1A1A), smooth leather with a grippy sole\\nScarf, wide and long, loosely wrapped, burgundy (#6E2234), soft lambswool\\nKnit gloves, wrist length, black (#1A1A1A), wool with a fleece lining\\nShoulder bag, structured, medium size, black (#1A1A1A), matte leather\\nSmall hoop earrings, gold tone (#C9A24B), polished metal\\n\\nThis outfit works because the frost calls for warm layers, and the thin base layer, mid-weight sweater and long wool coat trap heat without stiffness. The deep teal, camel and burgundy are rich colors that suit her deep skin, dark hair and warm brown eyes, and the gold earrings pick up the warmth near her face. The straight trousers and the long coat's clean vertical line keep the look smooth and balanced from top to bottom, while the relaxed sweater skims over the middle without clinging. Black boots, gloves and bag ground the look and keep it practical for a cold winter day.\"}"
+     }
+    ]
+   }
+  ],
+  "temperature": 1
+ },
+ "відповідь": {
+  "status": 200,
+  "contentType": "application/json",
+  "headers": {
+   "x-model": "claude:sonnet"
+  },
+  "body": "{\"content\":[{\"type\":\"text\",\"text\":\"{\\\"is_outfit\\\":\\\"yes\\\",\\\"items\\\":[{\\\"name\\\":\\\"Широкі штани\\\",\\\"details\\\":\\\"завищена талія, повна довжина до взуття, щільний вовняний крепе з м'яким драпіруванням\\\",\\\"slot\\\":\\\"bottom\\\",\\\"color_hex\\\":\\\"#3A3D42\\\",\\\"worn\\\":true},{\\\"name\\\":\\\"Светр тонкої в'язки\\\",\\\"details\\\":\\\"вільний крій, V-подібний виріз, довжина до стегон, мериносова вовна\\\",\\\"slot\\\":\\\"top\\\",\\\"color_hex\\\":\\\"#1F5C63\\\",\\\"worn\\\":true},{\\\"name\\\":\\\"Базовий лонгслів\\\",\\\"details\\\":\\\"приталений крій, тонкий круглий виріз, одягається під светр, бавовняно-модальний трикотаж\\\",\\\"slot\\\":\\\"top\\\",\\\"color_hex\\\":\\\"#EDE6D8\\\",\\\"worn\\\":true},{\\\"name\\\":\\\"Довге пальто\\\",\\\"details\\\":\\\"однобортне, прямий силует, довжина до середини литки, щільна вовняно-кашемірова суміш\\\",\\\"slot\\\":\\\"outerwear\\\",\\\"color_hex\\\":\\\"#A87B4F\\\",\\\"worn\\\":true},{\\\"name\\\":\\\"Черевики до щиколотки\\\",\\\"details\\\":\\\"низький блочний підбор, круглий носок, утеплені, гладка шкіра, підошва з надійним протектором\\\",\\\"slot\\\":\\\"shoes\\\",\\\"color_hex\\\":\\\"#1A1A1A\\\",\\\"worn\\\":true},{\\\"name\\\":\\\"Шарф\\\",\\\"details\\\":\\\"широкий і довгий, вільно обмотаний, м'яка ягнячa вовна\\\",\\\"slot\\\":\\\"scarf\\\",\\\"color_hex\\\":\\\"#6E2234\\\",\\\"worn\\\":true},{\\\"name\\\":\\\"В'язані рукавички\\\",\\\"details\\\":\\\"довжина до зап'ястя, вовна з флісовою підкладкою\\\",\\\"slot\\\":\\\"gloves\\\",\\\"color_hex\\\":\\\"#1A1A1A\\\",\\\"worn\\\":true},{\\\"name\\\":\\\"Сумка на плече\\\",\\\"details\\\":\\\"структурована, середнього розміру, матова шкіра\\\",\\\"slot\\\":\\\"bag\\\",\\\"color_hex\\\":\\\"#1A1A1A\\\",\\\"worn\\\":true},{\\\"name\\\":\\\"Маленькі сережки-кільця\\\",\\\"details\\\":\\\"золотистий тон, полірований метал\\\",\\\"slot\\\":\\\"earrings\\\",\\\"color_hex\\\":\\\"#C9A24B\\\",\\\"worn\\\":true}]}\"}],\"usage\":{\"input_tokens\":2292,\"output_tokens\":676},\"stop_reason\":\"end_turn\"}",
+  "секунд": 6.142
+ }
+}

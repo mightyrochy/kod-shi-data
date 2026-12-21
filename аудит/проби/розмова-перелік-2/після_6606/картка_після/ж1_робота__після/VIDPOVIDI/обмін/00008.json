@@ -1,0 +1,28 @@
+{
+ "версія": 1,
+ "запит": {
+  "model": "claude-sonnet-5-5",
+  "max_tokens": 4000,
+  "messages": [
+   {
+    "role": "user",
+    "content": [
+     {
+      "type": "text",
+      "text": "{\"task\": {\"role\": \"You read the description of an outfit and list its items as data.\", \"rules\": [\"One object per item — garment, shoes, bag, accessory, jewelry — in the order of the description, with its words and hex.\", \"One item carries one thing — of two alternatives list the first; a note in brackets is not an item.\", \"Slot \\\"accessory\\\" is for an item no other slot fits.\", \"\\\"is_outfit\\\" says whether the description is an outfit: no — when in place of items it has a refusal, a question or a note.\"], \"limits\": [\"Rely only on the input: do not invent what it does not contain.\", \"The answer is one JSON object following \\\"answer_schema\\\", without explanations and without ```.\"], \"language\": \"Ukrainian\", \"answer\": \"ITEM_LIST\", \"answer_schema\": {\"is_outfit\": \"yes|no\", \"items\": [{\"name\": \"<what the item is>\", \"details\": \"<its cut, length and fabric>\", \"slot\": \"top|bottom|dress|set|outerwear|shoes|bag|scarf|headwear|belt|tights|socks|jewelry|earrings|collar_necklace|necklace|brooch|bracelet|ring|glasses|gloves|watch|swimwear|underwear|accessory\", \"color_hex\": \"<#rrggbb or null>\", \"worn\": \"<true, or false when the description says the outfit goes without it>\"}]}, \"input\": [\"\\\"description\\\" — the outfit description\"]}, \"description\": \"Tailored wool-blend trousers, straight leg, full length to the ankle bone, charcoal (#3A3F47), stretch wool crepe\\nFine-gauge merino turtleneck, slightly fitted, hip length, soft ivory (#EDE6D8), merino wool\\nSingle-breasted blazer, tailored with a softly defined waist, hip length, deep forest green (#2F4A3A), wool twill\\nLong straight wool coat, single-breasted, knee to mid-calf length, camel (#B08D6A), double-faced wool\\nBlock-heel ankle boots, almond toe, 5 cm heel, black (#1C1C1C), smooth leather\\nStructured tote bag, medium size, taupe (#8B7B6E), grained leather\\nSoft scarf, wide and lightweight, muted sage (#9DAA94), cashmere blend\\nSlim leather gloves, wrist length, black (#1C1C1C), lined leather\\nSmall stud earrings, pearl-tone (#E8E2D6), polished finish\\n\\nWhy this outfit works: The neat, tailored layers keep the look office-appropriate and business-polished while the wool coat, turtleneck and lined gloves keep her warm in freezing winter temperatures. The deep forest green blazer echoes her green eyes, and the warm camel coat and ivory knit flatter her warm-toned skin and soft ash-toned hair without washing her out. The straight, full-length trousers and the softly waisted blazer create one clean, continuous line from shoulder to heel. The block heel is stable on cold, possibly slippery pavements yet still polished enough for the office.\"}"
+     }
+    ]
+   }
+  ],
+  "temperature": 1
+ },
+ "відповідь": {
+  "status": 200,
+  "contentType": "application/json",
+  "headers": {
+   "x-model": "claude:sonnet"
+  },
+  "body": "{\"content\":[{\"type\":\"text\",\"text\":\"{\\\"is_outfit\\\":\\\"yes\\\",\\\"items\\\":[{\\\"name\\\":\\\"Класичні штани\\\",\\\"details\\\":\\\"прямий крій, повна довжина до кісточки, еластична вовняна креп-тканина (суміш вовни)\\\",\\\"slot\\\":\\\"bottom\\\",\\\"color_hex\\\":\\\"#3A3F47\\\",\\\"worn\\\":true},{\\\"name\\\":\\\"Водолазка\\\",\\\"details\\\":\\\"тонкої в'язки, злегка приталена, довжина до стегон, мериносова вовна\\\",\\\"slot\\\":\\\"top\\\",\\\"color_hex\\\":\\\"#EDE6D8\\\",\\\"worn\\\":true},{\\\"name\\\":\\\"Однобортний блейзер\\\",\\\"details\\\":\\\"приталений з м'яко окресленою талією, довжина до стегон, вовняний твіл\\\",\\\"slot\\\":\\\"outerwear\\\",\\\"color_hex\\\":\\\"#2F4A3A\\\",\\\"worn\\\":true},{\\\"name\\\":\\\"Довге пальто\\\",\\\"details\\\":\\\"прямий крій, однобортне, довжина від коліна до середини литки, вовна двостороннього плетіння (double-faced)\\\",\\\"slot\\\":\\\"outerwear\\\",\\\"color_hex\\\":\\\"#B08D6A\\\",\\\"worn\\\":true},{\\\"name\\\":\\\"Черевики на блочному підборі\\\",\\\"details\\\":\\\"мигдалеподібний носок, підбір 5 см, гладка шкіра, до щиколотки\\\",\\\"slot\\\":\\\"shoes\\\",\\\"color_hex\\\":\\\"#1C1C1C\\\",\\\"worn\\\":true},{\\\"name\\\":\\\"Структурована сумка-тоут\\\",\\\"details\\\":\\\"середній розмір, зерниста шкіра\\\",\\\"slot\\\":\\\"bag\\\",\\\"color_hex\\\":\\\"#8B7B6E\\\",\\\"worn\\\":true},{\\\"name\\\":\\\"М'який шарф\\\",\\\"details\\\":\\\"широкий і легкий, суміш з кашеміром\\\",\\\"slot\\\":\\\"scarf\\\",\\\"color_hex\\\":\\\"#9DAA94\\\",\\\"worn\\\":true},{\\\"name\\\":\\\"Тонкі шкіряні рукавички\\\",\\\"details\\\":\\\"довжина до зап'ястя, шкіра на підкладці\\\",\\\"slot\\\":\\\"gloves\\\",\\\"color_hex\\\":\\\"#1C1C1C\\\",\\\"worn\\\":true},{\\\"name\\\":\\\"Маленькі сережки-цвяшки\\\",\\\"details\\\":\\\"колір перлини, полірована поверхня\\\",\\\"slot\\\":\\\"earrings\\\",\\\"color_hex\\\":\\\"#E8E2D6\\\",\\\"worn\\\":true}]}\"}],\"usage\":{\"input_tokens\":2273,\"output_tokens\":668},\"stop_reason\":\"end_turn\"}",
+  "секунд": 6.321
+ }
+}

@@ -867,6 +867,7 @@ async function звіритиДіїРечей(){
 }
 
 async function звіритиОднеРозуміння(){
+  await звіритиСховищеГардероба();
   await звіритиДіїРечей();
   await звіритиЧатМіжЕкранами();
   розділ("ОДНЕ РОЗУМІННЯ: картка — вигляд Ситуації, рука править поле, збирання бере Ситуацію");
@@ -1321,6 +1322,7 @@ async function звіритиЩабельПлиток(){
    до читача фото (`річ_з_фото`), тримає підтвердження за місцем, не ламає старих записів (`що`/`матеріал`) і
    приводить до `чия: "моя"` у Ситуації та тієї самої `її-ф1` у складі (`знання.закріплені_речі`). */
 async function звіритиКодРечіДоФотоП(){
+  await звіритиКешКопійФото();
   розділ("#5873. Розмова: код її речі доходить до читача фото");
   const {дом, w, d, помилки} = сторінка({url: "https://mightyrochy.github.io/kod-shi-data/показ.html#міст=http://localhost:8787&т=tok-a1"});
   const міст = (() => {
@@ -1512,6 +1514,55 @@ async function звіритиКодРечіДоФотоП(){
          refreshed.raw.body_evidence.length === 0 && промптиФото.length === до + 2, {flat, refreshed});
     тест("без винятків", помилки.length === 0, помилки);
   } finally { міст.закрити(); дом.window.close(); }
+}
+
+async function звіритиКешКопійФото(){
+  const {дом,w}=сторінка({url:"https://mightyrochy.github.io/kod-shi-data/показ.html"});
+  try{
+    const р=await w.eval(`(async()=>{
+      const префікс='A'.repeat(24);
+      const перше={ід:'ф1',тип:'image/jpeg',дані:префікс+'AAAA',ширина:1000,висота:1000};
+      const друге={...перше,ід:'ф2',дані:префікс+'BBBB'};
+      const рівне={...перше,ід:'ф3'};
+      let виклики=0, збій=false;
+      _зменшитиБ64П=async (дані,тип,сторона)=>{
+        виклики++;
+        await Promise.resolve();
+        if(збій)throw Error('синтетичний збій');
+        return {дані:дані.slice(-4)+тип.slice(-3)+сторона,тип:'image/jpeg',ширина:сторона,висота:сторона};
+      };
+      const пара=await Promise.all([перше,друге,рівне].map(ф=>фотоДоСторониП(ф,768)));
+      const післяПари=виклики;
+      const менша=await фотоДоСторониП(перше,512);
+      const png=await фотоДоСторониП({...рівне,тип:'image/png'},768);
+      const повтор=await фотоДоСторониП(перше,768);
+      const післяПовтору=виклики;
+      const зіпсоване={...перше,дані:префікс+'CCCC'};
+      збій=true;
+      const fallback=await Promise.all([зіпсоване,{...зіпсоване,ід:'ф4'}].map(ф=>фотоДоСторониП(ф,768)));
+      збій=false;
+      const відновлено=await фотоДоСторониП(зіпсоване,768);
+      for(let i=0;i<12;i++)await фотоДоСторониП({...перше,дані:префікс+i},768);
+      const передВитісненням=виклики;
+      await фотоДоСторониП(перше,768);
+      const витіснено=виклики===передВитісненням+1;
+      const велике={...перше,дані:'A'.repeat(1024*1024+1)};
+      const передВеликим=виклики;
+      const великийРезультат=await Promise.all([велике,{...велике,ід:'ф5'}].map(ф=>фотоДоСторониП(ф,768)));
+      const великийПовтор=await фотоДоСторониП(велике,768);
+      return {пара,післяПари,менша,png,повтор,післяПовтору,fallback,відновлено,витіснено,
+        одинВеликий:виклики===передВеликим+1 && великийРезультат.map(ф=>ф.ід).join()==='ф1,ф5'
+          && великийПовтор.дані===великийРезультат[1].дані};
+    })()`);
+    тест("Кеш фото розрізняє байти й повертає ід кожного кадру",
+      р.пара.map(ф=>ф.ід+":"+ф.дані).join()==="ф1:AAAApeg768,ф2:BBBBpeg768,ф3:AAAApeg768" && р.післяПари===2,р.пара);
+    тест("Повтор фото використовує копію для того самого MIME і сторони",
+      р.менша.дані==="AAAApeg512" && р.png.дані==="AAAApng768" && р.повтор.дані==="AAAApeg768" && р.післяПовтору===4,р);
+    тест("Збій копії повертає кожен оригінал і дозволяє повторити перетворення",
+      р.fallback.map(ф=>ф.ід).join()==="ф1,ф4" && р.fallback.every(ф=>ф.дані.endsWith("CCCC"))
+      && р.відновлено.дані==="CCCCpeg768",р.fallback);
+    тест("Недавній кеш витісняє записи й повторно використовує велику копію",р.витіснено && р.одинВеликий);
+  }finally{дом.window.close();}
 }
 
 async function звіритиДеньОцінки(){
@@ -1888,7 +1939,96 @@ async function звіритиЗбійМоделіНаШляхах(){
   } finally { ядро.закрити(); дом.window.close(); }
 }
 
+async function звіритиДавнюПлиткуОбразу(){
+  const idb = new IDBFactory();
+  const url = "https://mightyrochy.github.io/kod-shi-data/показ.html";
+  const а = сторінка({url,idb}), б = сторінка({url,idb});
+  try{
+    await чекатиСтарт(а.w);
+    await чекатиСтарт(б.w);
+    await б.w.eval("ПРОФІЛЬ_СТВОРЕНО=true; оновитиБібліотеку()");
+    const плиткаЗІнструмента = ід => б.w.eval(`(async()=>{
+      const відповідь=await інструментомП({name:'looks',args:{id:${JSON.stringify(ід)}}},{});
+      const картка=карткаІнструментаП(JSON.parse(JSON.stringify(відповідь)));
+      return {відповідь, плиток:картка.querySelectorAll('.біб-образ').length,
+        фото:картка.querySelector('img')?.src.slice(-4), випадок:картка.querySelector('small')?.textContent};
+    })()`);
+    await а.w.eval(`ПРОФІЛЬ_СТВОРЕНО=true;
+      П={прогін:новийІдПрогону(),знімок:{вхід:{}},картки:['перша','стара'].map((ід,позиція)=>карткаЯдраНаЕкранП({
+        рука:позиція+1,позиція,запис_заміни:{},суд:{носії_основи:[ід]},речі:[{ід,назва:ід,слот:'сукня'}]
+      }))};
+      П.випадок_рядок='Випадок · Давній підпис';
+      П.картки[1].етапи.повернення={символів:27};
+      П.картки[1].картинка='data:image/jpeg;base64,QUFB';
+      рендер(); показатиОбраз(1); ЗАПИС_ОБРАЗУ_П`);
+    const ід = а.w.eval("П.прогін+'#1'");
+    const порожнійКеш = await плиткаЗІнструмента(ід);
+    тест("Відкриття через looks заповнює плитку навіть після порожнього переліку",
+      порожнійКеш.плиток===1 && порожнійКеш.фото==="QUFB" && порожнійКеш.випадок?.includes("Давній підпис")
+      && JSON.stringify(порожнійКеш.відповідь)===JSON.stringify({tool:"looks",done:true,відкрито:true,looks:[ід]}),порожнійКеш);
+    await б.w.eval("оновитиБібліотеку();");
+    б.w.eval("П=null;");
+    const плитка = б.d.getElementById("біб-образ-1");
+    const заміна = await а.w.eval(`
+      перекладачкаКарткиЯдраП=()=>false;
+      містП=async (_,дані)=>{
+        if(дані.дія!=='заміна'||дані.вхід.прибрати!=='стара')throw Error('не та заміна');
+        const к={...П.картки[1].ядро,вирок:'новий-образ',суд:{носії_основи:['заміна']},
+          речі:[{ід:'заміна',назва:'Біла сукня',слот:'сукня'}],речення:{text:[{says:'Тепер біла сукня.',about:{}}]}};
+        return {кінець:true,картки:[к]};
+      };
+      замінитиРічП(1,'стара',{})`);
+    тест("Заміна у вкладці А записана справжнім шляхом", заміна==="замінено", заміна);
+    await а.w.eval(`П.випадок_рядок='Випадок · Чинний підпис';
+      П.картки[1].етапи.повернення={символів:27}; П.картки[1].картинка='data:image/jpeg;base64,QkJC';
+      (async()=>{
+        await зберегтиОбраз();
+        const [запис]=await усіОбрази();
+        await tx(await дб(),'образи','readwrite',s=>s.put({...запис,час:'2000-01-01T00:00:00.000Z'},запис.ключ));
+      })()`);
+    плитка.click();
+    await чекатиНа(()=>б.w.eval("!!П"), "відкрито стару плитку");
+    await б.w.eval("ЗАПИС_ОБРАЗУ_П");
+    const записи = await а.w.eval("усіОбрази()");
+    const побачено = б.w.eval("JSON.stringify(П.картки[1])");
+    const чинна = записи[0].П.картки[1];
+    const картка = JSON.parse(побачено);
+    тест("Стара плитка відкриває чинну позицію й зберігає заміну",
+      картка.речі[0].id==="заміна" && чинна.речі[0].id==="заміна"
+      && JSON.stringify(картка.етапи.суд)===JSON.stringify(чинна.етапи.суд)
+      && б.d.getElementById("к-1").textContent.includes("Тепер біла сукня.")
+      && записи[0].час > "2000-01-01T00:00:00.000Z",
+      {відкрито: картка.речі[0].id, збережено: чинна.речі[0].id, опис: картка.опис, час: записи[0].час});
+    const застарілийКеш = await плиткаЗІнструмента(ід);
+    тест("Копія результату looks показує чинний підпис і кадр за тією самою адресою",
+      застарілийКеш.плиток===1 && застарілийКеш.фото==="QkJC" && застарілийКеш.випадок?.includes("Чинний підпис")
+      && застарілийКеш.відповідь.looks[0]===ід,застарілийКеш);
+    const неправильна = await б.w.eval("відкритиОбразЗаІдП(П.прогін+'#01')");
+    тест("Відкриття приймає лише канонічну позицію",неправильна===null);
+    const перехід = await б.w.eval(`(async()=>{
+      let відпустити; ЗАПИС_ОБРАЗУ_П=new Promise(р=>відпустити=р);
+      const відкриття=відкритиОбразЗаІдП(П.прогін+'#0');
+      режим('сценарій'); відпустити();
+      return [await відкриття,режимЕкрана()];
+    })()`);
+    тест("Затримане відкриття не скасовує новий перехід",перехід[0]===false && перехід[1]==="сценарій",перехід);
+    const плиткаПередЗняттям = б.d.getElementById("біб-образ-1");
+    await а.w.eval("(async()=>tx(await дб(),'образи','readwrite',s=>s.delete(П.прогін)))()");
+    б.w.eval("П=null");
+    плиткаПередЗняттям.click();
+    await новаЧергаОбразів(б.w);
+    тест("Стара плитка видаленого запису не відтворює його",
+      б.w.eval("П===null") && (await а.w.eval("усіОбрази()")).length===0);
+  }finally{а.дом.window.close();б.дом.window.close();}
+}
+async function новаЧергаОбразів(w){
+  await відпустити();
+  await w.eval("ЗАПИС_ОБРАЗУ_П");
+  await w.eval("(async()=>tx(await дб(),'образи','readonly',s=>s.getAll()))()");
+}
+
 async function звіритиПорядокКартокЯдраП(){
+  await звіритиДавнюПлиткуОбразу();
   розділ("ПОРЯДОК КАРТОК ЯДРА — ЗА ПОЗИЦІЄЮ, А НЕ ЗА ПРИХОДОМ (ж8_зима: рука 1 — «Третій образ»)");
   /* Ядро ставить руки на позиції перестановкою за сідом (`ядро/протокол.py`, `_відповідь`), а руки 3–4 без каталогу
      приходять першими. Запис брав картки в порядку приходу, тож рука 1 з позиції 0 ставала третьою. */
@@ -2077,6 +2217,75 @@ async function звіритиОдинШар(){
   }
 }
 
+async function звіритиСховищеГардероба(){
+  розділ("Сховище гардероба: версія, наявність ключа й перервана транзакція");
+  for(const mode of ['missing','v1','v2','v2-no-revision','race','race-no-revision','race-new-v1','race-missing','abort-read','abort','abort-action','null','undefined']){
+    const {w,d,помилки}=сторінка();
+    try {
+      await чекатиСтарт(w);
+      await w.eval('створитиПрофіль()');
+      const R=w.MirrorRoom, rack=w.Rack, key='дзеркало:речі:1:'+R.activeProfile();
+      const db=await w.дб();
+      const exists=async()=>await w.tx(db,'кв','readonly',store=>store.getKey(key))===key;
+      const v1={version:1,closet:[{id:"own-first",name:"Власна блуза"}],saved:[{id:"first",name:"Перший образ",things:[]}],outfit:{id:"",side:0,name:"",sets:[[],[]]},compare:{left:null,right:null,decision:""},extra:{поле:"залишити"}};
+      const v2={...v1,version:2,revision:"other",future:{поле:"невідоме"}};
+      if(!['missing','race-new-v1'].includes(mode))await w.писатиКв(key,mode==='v2'?v2:mode==='v2-no-revision'?{...v2,revision:undefined}:mode==='null'?null:mode==='undefined'?undefined:v1);
+      w.eval("ПРОФІЛЬ_СТВОРЕНО=true;П={прогін:'test',картки:[{рука:1,речі:[]}]};режим('образи')");
+      if(['v2','v2-no-revision','null','undefined'].includes(mode)){
+        await R.openScreen("closet");
+        тест(mode+" · замість порожнього гардероба повідомлено про збій",
+          R.currentExtra()!=="wardrobe"&&d.getElementById("mirror-sheet").textContent.includes("гардероб"));
+        R.close();
+      }
+      const id=w.eval("ключЗаписуОбразуП(П)+'#0'");
+      if(mode.startsWith('race')){
+        await R.openScreen("closet");
+        if(R.currentExtra()!=="wardrobe")throw Error("Не відкрито гардероб");
+        if(mode==="race-new-v1")await w.писатиКв(key,v1);
+        else if(mode==="race-missing")await w.tx(db,"кв","readwrite",store=>store.delete(key));
+        else await w.писатиКв(key,mode==='race'?v2:{...v2,revision:undefined});
+      }
+      const before=await w.читатиКв(key);
+      const existed=await exists();
+      if(mode.startsWith('abort')){
+        const action=mode==='abort-action';
+        let injected=false;
+        const original=db.transaction.bind(db);
+        db.transaction=function(stores,mode,...args){
+          const t=original(stores,mode,...args);
+          if(stores==='кв'&&mode===(action?'readwrite':'readonly')){
+            const grab=t.objectStore.bind(t);
+            t.objectStore=function(name){
+              const s=grab(name),read=s.get.bind(s);
+              s.get=k=>{const request=read(k);if(k===key){injected=true;t.abort();}return request};
+              return s;
+            };
+          }
+          return t;
+        };
+        let failed=false;
+        try {if(action)await rack.toggleNativeWorn(id);else if(mode==='abort-read')await rack.manualLooks();else await w.читатиКв(key)}catch(e){failed=true; console.log("Збій читання",e.вид||e.message||String(e))}
+        db.transaction=original;
+        тест(action?"Перерване читання у транзакції запису без нового винятку й втрати даних":"Збій читання відхиляє обіцянку",injected&&(action?!failed:failed)&&JSON.stringify(await w.читатиКв(key))===JSON.stringify(before));
+        if(mode==='abort-read')тест("Після збою гардероб можна прочитати повторно",(await rack.manualLooks()).some(v=>v.назва==="Перший образ"));
+        continue;
+      }
+      await rack.toggleNativeWorn(id);
+      const after=await w.читатиКв(key);
+      const known=mode==='v1'||mode==='missing';
+      const ok=known ? after?.version===1&&after.wornCards?.includes(id)&&after.closet.length===Number(existed)&&after.saved.length===Number(existed)&&(!existed||after.extra?.поле==="залишити")
+        : (await exists())===existed&&JSON.stringify(after)===JSON.stringify(before);
+      тест(mode,ok&&!помилки.length,{existed,before:before?.version,after:after?.version,closet:after?.closet?.length,saved:after?.saved?.length,помилки});
+      if(mode==='v2-no-revision'){
+        await w.писатиКв(key,v1);
+        await R.openScreen("closet");
+        тест("Після відновлення v1 гардероб відкривається в тому ж профілі",
+          R.currentExtra()==="wardrobe"&&d.getElementById("mirror-extras").textContent.includes("Власна блуза"));
+      }
+    } finally {w.close()}
+  }
+}
+
 async function тестМоїхОбразівП(){
   розділ("17625. У «МОЇХ ОБРАЗАХ» ВИДНО ВСІ ЧОТИРИ Й ВЕРДИКТ НА ТРЕТІЙ");
   const файл = path.join(__dirname, "фікстури", "мої_образи_а2.json");
@@ -2139,6 +2348,12 @@ async function тестМоїхОбразівП(){
   }
   if (ЛИШЕ_МОЇ_ОБРАЗИ){
     await тестМоїхОбразівП();
+    дійшлоДоКінця = true;
+    process.exitCode = провалів ? 1 : 0;
+    return;
+  }
+  if (process.argv.includes("--сховище-гардероба")){
+    await звіритиСховищеГардероба();
     дійшлоДоКінця = true;
     process.exitCode = провалів ? 1 : 0;
     return;

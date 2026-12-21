@@ -4098,7 +4098,6 @@ def визначення_заяв(коди):
  'state_chosen_by_lapel': 'the state of the outer layer is chosen by its lapel (breast) type',
  'subtraction_pass': 'the subtraction pass ran',
  'suede_under_salt_home_cleaning_forbidden': 'suede under salt: home cleaning is forbidden',
- 'tan_does_not_move_family_arcs': 'a tan does not move the arcs of the families (checked, not claimed)',
  'thermal_function_suppresses_proportion': 'the thermal function suppresses the proportion',
  'tights_controlled_variable': 'tights are a controlled variable',
  'two_sided_target_torso_leg': 'two-sided target: the torso-to-leg proportion',

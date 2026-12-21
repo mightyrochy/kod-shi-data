@@ -1,0 +1,21 @@
+── ПРОМПТ (2164 симв.) ──
+{"task": {"role": "You are a personal stylist. Put together one outfit for her case.", "rules": ["Items one per line, garments first, then shoes and accessories: what it is, cut, length, color with its hex code, fabric.", "An outer layer only when the weather needs it; in the warm or hot band there is none.", "Last, why this outfit works, in 3–4 sentences."], "limits": ["Do not name lightness numbers, body measurements or height in numbers, or body-type labels, and do not say you had limits.", "The answer is plain text laid out as the rules say, not JSON."], "language": "English", "answer": "OUTFIT_TEXT", "input": ["\"case\" — her case: the occasion, where and when, the weather, the dress code, her wishes and refusals — as codes, her own words as quotes; do not take an item that goes against her refusals or her words", "\"goal_zones\" — the body zones she wants to draw the eye away from, with any goal; keep these zones quiet; the rest of the look follows goal"]}, "case": {"her_day_in_words": "It is a working day at the office.", "goal": "not_said", "goal_priorities": "not_said", "goal_zones": "not_said", "intent": [], "wishes": "not_said", "refusals": "not_said", "jewelry": "not_said", "makeup": "not_said", "palette_scheme": "not_said", "named_items": [], "day": {"occasion": {"value": "work", "source": "її_слова"}, "role": "unknown", "month": "unknown", "weekday": "unknown", "weather_band": "unknown", "wind_band": "unknown", "precipitation": "unknown", "movement": "unknown", "walk_min": "unknown", "surface": "unknown", "duration_hours": "unknown", "season": {"value": "winter", "source": "дата"}, "light": "unknown", "salt": "unknown", "dress_code": "unknown", "stages": [{"place": "office", "outdoors": false, "part_of_day": "unknown", "source": "її_слова", "occasion": "work", "stage": 0, "formality_range": "neat", "formality_branch": "business"}], "place": "office", "weather_scope": "All stated stages are indoors. Outdoor warmth and protection do not apply.", "unknown": ["role", "month", "weekday", "weather_band", "wind_band", "precipitation", "movement", "walk_min", "surface", "duration_hours", "light", "salt", "dress_code"]}}}
+
+── ВІДПОВІДЬ (1412 симв., 8.6 с, HTTP 200) ──
+Tailored trousers, straight leg, full length to the top of the shoe, charcoal (#3A3F47), wool-blend suiting with a slight stretch
+
+Blouse, softly structured with a concealed placket and a gentle collar, hip-skimming length, ivory (#F2EDE4), silk-blend crepe
+
+Fine-gauge crew-neck sweater, regular fit, hip length, worn over the blouse with the collar showing, deep burgundy (#6B1F33), merino wool
+
+Leather belt, slim, matte finish with a small plain buckle, dark espresso (#3B2A22), smooth calf leather
+
+Loafers, almond toe, low block heel, dark espresso (#3B2A22), polished leather
+
+Socks, ankle-length, sheer-to-fine knit, charcoal (#3A3F47), cotton-wool blend
+
+Watch, slim round case with a thin strap, soft gold tone (#B79A5B) with a dark espresso (#3B2A22) leather strap
+
+Small stud earrings, round, pearl-white (#EDE8DC), freshwater pearl
+
+Why this works: It is an office day in winter spent entirely indoors, so a layered knit over a crisp blouse keeps you warm in air-conditioned or drafty rooms without needing a coat for the day itself. The charcoal trousers, ivory blouse and burgundy sweater form a calm, business-neat palette, with the burgundy adding a confident touch of color near the face. The espresso belt, loafers and watch strap repeat one rich neutral so the look reads polished and cohesive. Every piece is comfortable enough for sitting, walking between meetings and long hours at a desk.
