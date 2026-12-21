@@ -82,9 +82,9 @@ class УРозмові(unittest.TestCase):
             with self.subTest(фото=фото):
                 модель = self._суд(фото)
                 self.assertEqual([з.вид for з in модель.запити], ["розмова", "розмова"], "фото вдруге не читають")
-                self.assertEqual([з.фото for з in модель.запити], [(), ()])
+                self.assertEqual([[к["ід"] for к in з.фото] for з in модель.запити], [["ф1"] if фото else []] * 2)
                 річ, = модель.тіла[0]["her_wardrobe_items"]
-                self.assertEqual((річ["photo"], річ["description"]), ("ф1", ОПИС))
+                self.assertEqual((річ["photo"], річ["has_photo"], річ["description"]), ("ф1", фото, ОПИС))
                 суджена, = модель.результат["items"]
                 self.assertEqual(суджена["record"]["kind"], "shirt")
                 self.assertEqual(модель.результат["unread"], [])
