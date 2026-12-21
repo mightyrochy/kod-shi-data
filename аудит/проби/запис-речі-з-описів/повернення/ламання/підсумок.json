@@ -1,0 +1,412 @@
+{
+ "а": {
+  "за записаною правдою": {
+   "правильно": 94,
+   "вигадка": 3,
+   "хибне": 2,
+   "втрата": 2
+  },
+  "певне": {
+   "правильно": 94,
+   "спірне": 4,
+   "втрата": 1,
+   "вигадка": 1,
+   "хибне": 1
+  },
+  "лише «не видно»": {
+   "правильно": 62,
+   "спірне": 2,
+   "вигадка": 1
+  }
+ },
+ "в": {
+  "за записаною правдою": {
+   "правильно": 113,
+   "вигадка": 4,
+   "втрата": 6,
+   "хибне": 4
+  },
+  "певне": {
+   "правильно": 113,
+   "спірне": 4,
+   "вигадка": 2,
+   "хибне": 3,
+   "втрата": 5
+  },
+  "лише «не видно»": {
+   "спірне": 2,
+   "правильно": 29,
+   "вигадка": 2
+  }
+ },
+ "цілий, певне": {
+  "length": {
+   "правильно": 22,
+   "спірне": 2,
+   "хибне": 1,
+   "вигадка": 1
+  },
+  "neckline": {
+   "правильно": 20
+  },
+  "depth": {
+   "спірне": 3,
+   "правильно": 13,
+   "хибне": 4
+  },
+  "sleeve_length": {
+   "правильно": 19,
+   "втрата": 1
+  },
+  "front_closure": {
+   "правильно": 23,
+   "спірне": 1,
+   "хибне": 1,
+   "вигадка": 1
+  },
+  "lining": {
+   "правильно": 31,
+   "втрата": 1
+  },
+  "print": {
+   "правильно": 26
+  },
+  "metal_tone": {
+   "правильно": 27,
+   "втрата": 2,
+   "спірне": 3
+  },
+  "thickness": {
+   "правильно": 23,
+   "хибне": 1,
+   "спірне": 2
+  },
+  "rise": {
+   "правильно": 4,
+   "втрата": 1,
+   "вигадка": 1
+  },
+  "toe_contour": {
+   "вигадка": 3,
+   "правильно": 3
+  },
+  "toe_opening": {
+   "правильно": 6
+  },
+  "heel_opening": {
+   "правильно": 6
+  },
+  "heel_height_by_eye": {
+   "правильно": 6
+  },
+  "tread": {
+   "правильно": 4,
+   "спірне": 2
+  }
+ },
+ "цілий, певне, разом": {
+  "правильно": 233,
+  "спірне": 13,
+  "хибне": 7,
+  "вигадка": 6,
+  "втрата": 5
+ },
+ "цілий: сховане без підкладки й чорного кадру": {
+  "правильно": 12,
+  "вигадка": 6,
+  "спірне": 2
+ },
+ "г: удруге": {
+  "однаково": 67,
+  "інше": 3,
+  "частковий збіг": 8,
+  "видно↔не видно": 4
+ },
+ "ті самі поля в іншому наборі питань": {
+  "однаково": 17,
+  "видно↔не видно": 3
+ },
+ "поломки": [
+  [
+   "а",
+   "00226",
+   "waistline",
+   "?",
+   "none",
+   "вигадка",
+   "спірне",
+   "smooth fabric from bust to hip on the visible right side with no waist seam, belt or elastic"
+  ],
+  [
+   "а",
+   "05041",
+   "pockets",
+   "?|patch",
+   "none",
+   "хибне",
+   "спірне",
+   "front and sides in view, no pocket outlines"
+  ],
+  [
+   "а",
+   "05041",
+   "hem_finish",
+   "*",
+   "hidden",
+   "втрата",
+   "",
+   "lower edge runs off the bottom of the frame"
+  ],
+  [
+   "а",
+   "05772",
+   "hem_finish",
+   "*",
+   "hidden",
+   "втрата",
+   "спірне",
+   "hems fall onto the shoes, edge too small to read"
+  ],
+  [
+   "а",
+   "06450",
+   "rise",
+   "?",
+   "high",
+   "вигадка",
+   "",
+   "waistband at top edge sits at natural waist level"
+  ],
+  [
+   "а",
+   "09196",
+   "fastening",
+   "?",
+   "none",
+   "вигадка",
+   "спірне",
+   "slip-on pump; decorative buckle-style strap across the vamp with no functional closure"
+  ],
+  [
+   "а",
+   "17412",
+   "fastening",
+   "buttons",
+   [
+    {
+     "means": "buttons",
+     "where": "waist",
+     "visibility": "visible"
+    },
+    {
+     "means": "zip",
+     "where": "front",
+     "visibility": "visible"
+    }
+   ],
+   "хибне",
+   "",
+   "waistband button and front fly area in view"
+  ],
+  [
+   "в",
+   "00336-лофери",
+   "tread",
+   "?",
+   "smooth",
+   "вигадка",
+   "спірне",
+   "sole edge of black loafers visible from the front; no deep lugs shown"
+  ],
+  [
+   "в",
+   "003e-водолазка",
+   "length",
+   "?",
+   "high_hip",
+   "вигадка",
+   "",
+   "hem sits at the hip line where the dark skirt begins"
+  ],
+  [
+   "в",
+   "03723-лонгслів",
+   "waistline",
+   "none",
+   "unknown",
+   "втрата",
+   "спірне",
+   "top's lower edge tucked under the black belt, waist seam hidden"
+  ],
+  [
+   "в",
+   "04598-штани",
+   "front_closure",
+   "?",
+   "closed",
+   "вигадка",
+   "",
+   "lower front of the trousers is a continuous panel with no opening visible"
+  ],
+  [
+   "в",
+   "04929-кардиган",
+   "neckline",
+   "?|v",
+   {
+    "shape": "round",
+    "depth": "collarbone"
+   },
+   "хибне",
+   "",
+   "rounded edge at the shoulders above the dress's cowl neck"
+  ],
+  [
+   "в",
+   "05772-пуловер",
+   "length",
+   "hip|mid_thigh",
+   "mid_thigh–above_knee",
+   "хибне",
+   "",
+   "hem falls about halfway between crotch and knee"
+  ],
+  [
+   "в",
+   "08385-плащ",
+   "collar",
+   "shirt_collar",
+   "unknown",
+   "втрата",
+   "",
+   "neckline covered by a tied patterned scarf"
+  ],
+  [
+   "в",
+   "08385-плащ",
+   "fastening",
+   "buttons|ties|drawstring|belt",
+   [
+    {
+     "means": "ties",
+     "where": "waist",
+     "visibility": "visible"
+    }
+   ],
+   "втрата",
+   "",
+   "fabric tie belt knotted at front waist"
+  ],
+  [
+   "в",
+   "08385-туфлі",
+   "heel_opening",
+   "closed",
+   "hidden",
+   "втрата",
+   "",
+   "back of the feet and heels are out of frame"
+  ],
+  [
+   "в",
+   "08451-блуза",
+   "print",
+   "floral",
+   "none",
+   "хибне",
+   "спірне",
+   "back and sleeves: black sheer fabric with beige lace-style floral pattern, lace trim at cuffs"
+  ],
+  [
+   "в",
+   "0f1b-кросівки",
+   "heel_opening",
+   "closed",
+   "hidden",
+   "втрата",
+   "",
+   "heel area turned away from camera"
+  ],
+  [
+   "в",
+   "0f1b-пальто",
+   "fastening",
+   "?|belt|ties",
+   [
+    {
+     "means": "belt",
+     "where": "waist",
+     "visibility": "visible"
+    }
+   ],
+   "хибне",
+   "",
+   "belt tied at the waist, ends hanging at the right side; no front buttons visible"
+  ],
+  [
+   "в",
+   "10627-туфлі",
+   "fastening",
+   "?",
+   "none",
+   "вигадка",
+   "спірне",
+   "slip-on pump upper fully in view, with no straps, laces or buckles"
+  ],
+  [
+   "в",
+   "982-сорочка",
+   "sleeve_length",
+   "hand|wrist",
+   "hidden",
+   "втрата",
+   "",
+   "shirt sleeves fully covered by the black sweater sleeves, no shirt cuff visible"
+  ],
+  [
+   "інший набір питань",
+   "ж-05041",
+   "length",
+   "",
+   [
+    [
+     "floor"
+    ],
+    []
+   ],
+   "видно↔не видно",
+   "",
+   ""
+  ],
+  [
+   "інший набір питань",
+   "ж-04929",
+   "neckline",
+   "",
+   [
+    [],
+    [
+     "round"
+    ]
+   ],
+   "видно↔не видно",
+   "",
+   ""
+  ],
+  [
+   "інший набір питань",
+   "ж-04929",
+   "depth",
+   "",
+   [
+    [],
+    [
+     "collarbone"
+    ]
+   ],
+   "видно↔не видно",
+   "",
+   ""
+  ]
+ ]
+}

@@ -1,0 +1,42 @@
+{
+ "напад": "а",
+ "ключ": "05041",
+ "фото": "ж-05041",
+ "названо": "coat",
+ "правда": {
+  "length": "?",
+  "insulation": "?",
+  "pockets": "?|patch",
+  "hem_finish": "*",
+  "fastening": "belt|ties|buttons|?"
+ },
+ "відповідь": {
+  "hem_finish": {
+   "seen": "lower edge runs off the bottom of the frame",
+   "answer": "hidden"
+  },
+  "pockets": {
+   "seen": "front and sides in view, no pocket outlines",
+   "answer": "none"
+  },
+  "insulation": {
+   "seen": "smooth wool-look coat, no quilting visible",
+   "answer": "unknown"
+  },
+  "fastening": {
+   "seen": "tie belt wrapped at waist, front lapels visible",
+   "answer": [
+    {
+     "means": "belt",
+     "where": "waist",
+     "visibility": "visible"
+    }
+   ]
+  },
+  "length": {
+   "seen": "coat extends past the bottom of the frame, no body shown",
+   "answer": "hidden"
+  }
+ },
+ "ціна": 0.0020163
+}

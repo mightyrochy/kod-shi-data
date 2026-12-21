@@ -1,0 +1,44 @@
+{
+ "напад": "в",
+ "ключ": "0f1b-пальто",
+ "фото": "ж53-0f1bf75710ab2060c8d5",
+ "названо": "coat",
+ "правда": {
+  "collar": "lapels",
+  "fastening": "?|belt|ties",
+  "pockets": "flap",
+  "waistline": "none|natural|?"
+ },
+ "відповідь": {
+  "collar": {
+   "seen": "wide lapels folded over the chest, notch visible",
+   "answer": "lapels"
+  },
+  "pockets": {
+   "seen": "two flap pockets on the coat front at hip level",
+   "answer": [
+    {
+     "kind": "flap",
+     "where": "hip",
+     "count": "one_or_two",
+     "size": "medium, wide relative to the coat front"
+    }
+   ]
+  },
+  "fastening": {
+   "seen": "belt tied at the waist, ends hanging at the right side; no front buttons visible",
+   "answer": [
+    {
+     "means": "belt",
+     "where": "waist",
+     "visibility": "visible"
+    }
+   ]
+  },
+  "waistline": {
+   "seen": "belt at the natural waist, ends hanging near the right hip",
+   "answer": "natural"
+  }
+ },
+ "ціна": 0.0016226
+}
