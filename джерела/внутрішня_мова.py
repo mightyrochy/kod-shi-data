@@ -3927,6 +3927,24 @@ if _спільні:
     # пише; сон поза домом — межа.
     "narrow_purpose_off_the_occasion": "the item is made for one narrow purpose that her day does not name: beach or "
                                        "holiday, home, sport or sleep (values: purpose — the item's purpose codes)",
+    # K-P0-01 — межа дня за її словом про рух.
+    "narrow_step_on_active_day": "the hem ends below the knee with a narrow line and no opening, so it shortens her step, "
+                                 "and she said the day has dancing, much walking or sport (values: movement)",
+    "may_slip_on_active_day": "only the fit holds this strapless item up, and she said the day has dancing, much walking "
+                              "or sport (values: movement)",
+    "freedom_of_movement_unknown": "the item record does not say whether this long skirt or dress leaves room for a full "
+                                   "step, or what holds this strapless item up",
+    # K-MAT-06, R-PRN-07, K-FIT-04 — м'які осі добору за її метою: суд складу цих речень не пише (`правила_речі.М_ЯКІ`).
+    "clings_to_goal_zone": "the item is tight over an area she wants to give less emphasis (values: zones — her goal zone "
+                           "codes)",
+    "cling_at_goal_zone_unknown": "the item record does not say how closely the item fits over an area she wants to give "
+                                  "less emphasis",
+    "motif_on_goal_zone": "a separate motif or a border lies on an area she wants to give less emphasis (values: zones — "
+                          "her goal zone codes)",
+    "motif_position_unknown": "the item record does not say where its motif lies relative to an area she wants to give "
+                              "less emphasis",
+    "low_rise_against_longer_line": "the low rise shortens the leg line, and she asked for a longer line",
+    "rise_unknown": "the item record does not give the rise of the bottom",
     "sleepwear_off_home": "the item is sleepwear and her day is not at home (values: purpose — the item's purpose "
                           "codes)",
     "dressiness_unknown": "the item record does not give a dressiness level to compare with the occasion",
