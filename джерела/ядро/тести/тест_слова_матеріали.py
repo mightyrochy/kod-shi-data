@@ -53,6 +53,7 @@ class СловаМатеріалів(unittest.TestCase):
         self.assertNotIn("K-OUT-18", _коди(self.мороз, пальто("а")), "порівнювати нема з чим")
         self.assertNotIn("K-OUT-18", _коди(self.мороз, пальто("а"), пальто("б", вид="jacket")))
         self.assertNotIn("K-OUT-18", _коди(self.мороз, пальто("а"), пальто("б", частка=None)), "частки не названо")
+        self.assertNotIn("K-OUT-18", _коди(self.спека, пальто("а"), пальто("б")), "у спеку пальта не обирають")
 
     def test_чиста_обробка_на_робочий_чи_ошатний_день(self):
         self.assertIn("T3-17", _коди(self.мороз))
@@ -96,10 +97,10 @@ class ПозначкаРисунка(unittest.TestCase):
 
     def test_чужий_колір_і_різкий_рисунок(self):
         м_яка = self._день()
-        self.assertIn("print louder than her face", _позначки(м_яка, self._верх("vivid_red")))
-        self.assertNotIn("print louder than her face", _позначки(м_яка, self._верх("vivid_red", "tonal")))
+        self.assertIn("loud print for her face", _позначки(м_яка, self._верх("vivid_red")))
+        self.assertNotIn("loud print for her face", _позначки(м_яка, self._верх("vivid_red", "tonal")))
         кольори = [_позначки(м_яка, self._верх(б, "tonal")) for б in ("vivid_red", "light_pink")]
-        self.assertIn(["print colour outside her palette"], кольори)
+        self.assertIn(["off-palette print"], кольори)
         self.assertIn([], кольори, "колір з її палітри позначки не має")
 
     def test_мовчить(self):
