@@ -50,7 +50,7 @@ from сценарій import ПАЛЬТОВІ_СМУГИ
 from .. import придатність
 from ..дорога import МОКРІ
 from ..мета_дня import мета_дня
-from .основа import НЕ, ТАК, ШКІРА_З_ВОРСОМ, замша_чи_нубук, код, певно, розгорнути
+from .основа import НЕ, ТАК, ШКІРА_З_ВОРСОМ, замша_чи_нубук, код, певне, певно, розгорнути
 
 # «Так» з причиною — річ під день з умовою: причина → порада, яку суд додає до заяви про неї. Коди причин і порад —
 # ті, що вже є у `внутрішня_мова` (тексти «тренч гріє від дощу», «оверсайз пускає вітер», «сольова сльота», «замша під
@@ -85,9 +85,10 @@ _РУХЛИВІ = frozenset({"walk_a_lot", "dance", "kneel", "sport"})
 _ГЛУХИЙ_КОМІР = ("turtleneck", "band")
 _ВІДКРИТИЙ_КОМІР = ("lapels", "shawl")
 _ГЛУХА_ЗАСТІБКА = ("double_breasted", "closed")
-_БІЛЯ_ШИЇ = frozenset({"neckline", "collar", "shoulders"})
-_КИШЕНЯ_ДОДАЄ = frozenset({"patch", "flap"})
-_КИШЕНЯ_ХОВАЄТЬСЯ = frozenset({"welt", "in_seam", "slant"})
+_БІЛЯ_ШИЇ = ("neckline", "collar", "shoulders")
+_НА_КАПЮШОНІ = (*_БІЛЯ_ШИЇ, "hood")     # пришитий капюшон лежить на плечах завжди
+_КИШЕНЯ_ДОДАЄ = ("patch", "flap")
+_КИШЕНЯ_ХОВАЄТЬСЯ = ("welt", "in_seam", "slant")
 
 
 def факти_дня(ситуація, _профіль, _прогін=None):
@@ -173,7 +174,7 @@ def _ширина_вгорі(річ):
     капюшон = код(річ, "hood")
     for деталь in _складові(річ, "details"):
         що, де = деталь.get("what"), деталь.get("where")
-        if що == "shoulder_pads" or що == "fur_trim" and (де in _БІЛЯ_ШИЇ or де == "hood" and капюшон == "yes"):
+        if що == "shoulder_pads" or що == "fur_trim" and певне(де, _БІЛЯ_ШИЇ if капюшон != "yes" else _НА_КАПЮШОНІ):
             return що
     if any(д.get("what") == "fur_collar" and д.get("detachable") == "no" for д in _складові(річ, "extras")):
         return "fur_collar"
@@ -196,13 +197,13 @@ def _кишені(річ, д):
     """K-OUT-46 (м'яке): накладна кишеня чи клапан на стегні, коли вона відводить погляд від стегон."""
     if річ.слот != МІСЦЕ or "hips" not in _факти(д)["зони"]:
         return None
-    на_стегні = {к.get("kind") for к in _складові(річ, "pockets") if к.get("where") == "hip"}
-    зайві = sorted(к for к in на_стегні if isinstance(к, str) and к in _КИШЕНЯ_ДОДАЄ)
+    на_стегні = [к.get("kind") for к in _складові(річ, "pockets") if певне(к.get("where"), ("hip",))]
+    зайві = sorted({вид for к in на_стегні if певне(к, _КИШЕНЯ_ДОДАЄ) for вид in розгорнути(к)})
     if зайві:
         if _назвала(річ, д):
             return ТАК, None
         return НЕ, "raised_pockets_at_hips", {"pockets": зайві}
-    return (ТАК, None) if на_стегні and на_стегні <= _КИШЕНЯ_ХОВАЄТЬСЯ else None
+    return (ТАК, None) if на_стегні and all(певне(к, _КИШЕНЯ_ХОВАЄТЬСЯ) for к in на_стегні) else None
 
 
 def _сіль(річ, д):

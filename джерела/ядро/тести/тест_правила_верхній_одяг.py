@@ -220,6 +220,7 @@ class ЗаЇїЗоною(unittest.TestCase):
                 (dict(details=опушка, hood="detachable"), None),
                 (dict(details=[{"what": "fur_trim", "where": "neckline"}]), НЕ),
                 (dict(details=[{"what": "fur_trim", "where": "cuffs"}]), None),
+                (dict(details=[{"what": "fur_trim", "where": {"не_певний": ["cuffs", "neckline"]}}]), None),
                 (dict(extras=[{"what": "fur_collar", "detachable": "no"}]), НЕ),
                 (dict(extras=[{"what": "fur_collar", "detachable": "yes"}]), None),
                 (dict(details="none"), None), (dict(armhole="raglan"), None), ({}, None)):
@@ -230,7 +231,9 @@ class ЗаЇїЗоною(unittest.TestCase):
         д = _зона("hips")
         for види, де, вирок in ((("patch",), "hip", НЕ), (("flap", "welt"), "hip", НЕ), (("in_seam",), "hip", ТАК),
                                 (("welt",), "hip", ТАК), (("patch",), "front", None), (("flap",), "bust", None),
-                                (("невідомо",), "hip", None)):
+                                (("невідомо",), "hip", None), (({"не_певний": ["patch", "flap"]},), "hip", НЕ),
+                                (({"не_певний": ["patch", "welt"]},), "hip", None),
+                                (("patch",), {"не_певний": ["hip", "front"]}, None)):
             with self.subTest(види=види, де=де):
                 кишені = [{"kind": вид, "where": де} for вид in види]
                 self.assertEqual(self._вирок("K-OUT-46", д, pockets=кишені), вирок)
