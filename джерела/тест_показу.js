@@ -713,6 +713,9 @@ async function звіритиПорадуРучногоОбразу(){
     await w.eval("створитиПрофіль()");
     const R=w.MirrorRoom, Rack=w.Rack, ключ="дзеркало:речі:1:"+R.activeProfile();
     const стан=()=>w.читатиКв(ключ);
+    const браслет={id:"bracelet@fixture.invalid",url:"https://fixture.invalid/bracelet?variant=2",price:null,available:true};
+    const попереднєGet=w.MirrorIndex.get.bind(w.MirrorIndex);
+    w.MirrorIndex.get=async id=>id===браслет.id?браслет:попереднєGet(id);
     const сукня={id:"own-dress",name:"Своя сукня",slot:"сукня"};
     const старий={id:"old",name:"Старий образ",things:[{id:"a1",name:"Стара парасоля"}]};
     await w.писатиКв(ключ,{version:1,closet:[сукня,{id:"own-raincoat",name:"Свій дощовик"}],saved:[старий],outfit:{side:0,sets:[[],[]]},compare:{}});
@@ -721,7 +724,7 @@ async function звіритиПорадуРучногоОбразу(){
         {id:"dress@fixture.invalid",назва:"Сукня",ціна:3000,слот:"сукня"},
         {id:"belt@fixture.invalid",назва:"Пасок",ціна:500,слот:"пояс"},
         {id:"a1",назва:"Парасоля",без_каталогу:true,ціна:null,слот:"інше"},
-        {id:"bracelet@fixture.invalid",назва:"Браслет",ціна:null,слот:"прикраси"}
+        {id:${JSON.stringify(браслет.id)},урл:${JSON.stringify(браслет.url)},назва:"Браслет",ціна:null,слот:"прикраси"}
       ]}]}; режим("образи")`);
     d.documentElement.dataset.pairLooks="product";
     const extra=d.getElementById("mirror-extras"), sheet=d.getElementById("mirror-sheet");
@@ -756,11 +759,12 @@ async function звіритиПорадуРучногоОбразу(){
     тест("На картці немає дії порівняння поради",
       !кнопка("rack-candidate",sheet)&&!!кнопка("rack-own",sheet),sheet.textContent);
     R.close();
+    тест("Відкритий образ веде до того самого браслета",extra.querySelector("a.studio-link")?.href===браслет.url);
     await команда("Порівняти","Браслет");
     await команда("Беру","Браслет");
     await Rack.openManual("manual:"+образ.id);
     тест("Купівля браслета прибирає єдиний товар без ціни, порада зберігається",
-      !extra.textContent.includes("без ціни")&&(await стан()).closet.some(р=>р.name==="Браслет"),extra.textContent);
+      !extra.textContent.includes("без ціни")&&(await стан()).closet.some(р=>р.id===браслет.id&&р.name==="Браслет"&&р.url===браслет.url&&р.price===null),extra.textContent);
     await команда("Маю цю річ","Парасоля");
     const після=await стан();
     тест("Маю цю річ створює власну парасолю й зберігає походження поради",
