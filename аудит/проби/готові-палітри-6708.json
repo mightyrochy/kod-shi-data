@@ -8,6 +8,7 @@
      "база": "light_yellowish_brown",
      "гама": "приглушені",
      "сім_я_акценту": "blue",
+     "темне": "strong_yellowish_brown",
      "акцент": "pale_blue",
      "білий": "yellowish_white",
      "метал": "gold"
@@ -48,43 +49,37 @@
       "код": "palette_base_echoes_hair",
       "роль": "основа",
       "риса": "волосся",
-      "джерело": "model_code",
-      "речення": "Основа повторює колір твого волосся."
+      "джерело": "model_code"
      },
      {
       "код": "palette_accent_echoes_eyes",
       "роль": "акцент",
       "риса": "очі",
-      "джерело": "model_hex",
-      "речення": "Акцент повторює колір твоїх очей."
+      "джерело": "model_hex"
      },
      {
       "код": "palette_dark_from_face",
       "роль": "темне",
       "риса": "очі",
-      "джерело": "model_code",
-      "речення": "Темний колір орієнтується на найтемніше у твоєму обличчі — твої очі."
+      "джерело": "model_code"
      },
      {
       "код": "palette_accent_muted_low_contrast",
       "роль": "акцент",
       "риса": "контраст",
-      "джерело": "model_code",
-      "речення": "Акцент приглушений: контраст твоїх рис м'який."
+      "джерело": "model_code"
      },
      {
       "код": "palette_white_from_undertone",
       "роль": "білий",
       "риса": "підтон",
-      "джерело": "self_report",
-      "речення": "Білий — за підтоном твоєї шкіри."
+      "джерело": "self_report"
      },
      {
       "код": "palette_metal_her_word",
       "роль": "метал",
       "риса": "її_слово",
-      "джерело": "self_report",
-      "речення": "Метал назвала ти."
+      "джерело": "self_report"
      }
     ],
     "заміни": {
@@ -176,6 +171,86 @@
      "метал": [
       "silver"
      ]
+    },
+    "повідомлення": {
+     "kind": "ready_palette_why",
+     "statements": [
+      {
+       "code": "palette_base_echoes_hair",
+       "values": {
+        "role": "base",
+        "feature": "hair"
+       },
+       "recipient": "woman",
+       "source": "unknown",
+       "choice": "unknown",
+       "rank": null,
+       "item_ids": [],
+       "key": "s_222cbaf57b992622a14de907"
+      },
+      {
+       "code": "palette_accent_echoes_eyes",
+       "values": {
+        "role": "accent",
+        "feature": "eyes"
+       },
+       "recipient": "woman",
+       "source": "unknown",
+       "choice": "unknown",
+       "rank": null,
+       "item_ids": [],
+       "key": "s_205c4e4d06e19e710918ac4b"
+      },
+      {
+       "code": "palette_dark_from_face",
+       "values": {
+        "role": "dark",
+        "feature": "eyes"
+       },
+       "recipient": "woman",
+       "source": "unknown",
+       "choice": "unknown",
+       "rank": null,
+       "item_ids": [],
+       "key": "s_8f8852327ef91e52bdf11064"
+      },
+      {
+       "code": "palette_accent_muted_low_contrast",
+       "values": {
+        "role": "accent"
+       },
+       "recipient": "woman",
+       "source": "unknown",
+       "choice": "unknown",
+       "rank": null,
+       "item_ids": [],
+       "key": "s_e35c1e83b3f126e532895063"
+      },
+      {
+       "code": "palette_white_from_undertone",
+       "values": {
+        "role": "white"
+       },
+       "recipient": "woman",
+       "source": "unknown",
+       "choice": "unknown",
+       "rank": null,
+       "item_ids": [],
+       "key": "s_7413550bf4d90e91bdb429f1"
+      },
+      {
+       "code": "palette_metal_her_word",
+       "values": {
+        "role": "metal"
+       },
+       "recipient": "woman",
+       "source": "unknown",
+       "choice": "her",
+       "rank": null,
+       "item_ids": [],
+       "key": "s_a40c17426ee5ad43f5a88db6"
+      }
+     ]
     }
    },
    {
@@ -183,6 +258,7 @@
     "вибір": {
      "схема": "тональна",
      "база": "light_yellowish_brown",
+     "темне": "strong_yellowish_brown",
      "білий": "yellowish_white",
      "метал": "gold"
     },
@@ -216,36 +292,31 @@
       "код": "palette_base_echoes_hair",
       "роль": "основа",
       "риса": "волосся",
-      "джерело": "model_code",
-      "речення": "Основа повторює колір твого волосся."
+      "джерело": "model_code"
      },
      {
       "код": "palette_dark_from_face",
       "роль": "темне",
       "риса": "очі",
-      "джерело": "model_code",
-      "речення": "Темний колір орієнтується на найтемніше у твоєму обличчі — твої очі."
+      "джерело": "model_code"
      },
      {
       "код": "palette_contrast_low",
       "роль": "схема",
       "риса": "контраст",
-      "джерело": "model_code",
-      "речення": "Контраст твоїх рис м'який, і палітра його повторює."
+      "джерело": "model_code"
      },
      {
       "код": "palette_white_from_undertone",
       "роль": "білий",
       "риса": "підтон",
-      "джерело": "self_report",
-      "речення": "Білий — за підтоном твоєї шкіри."
+      "джерело": "self_report"
      },
      {
       "код": "palette_metal_her_word",
       "роль": "метал",
       "риса": "її_слово",
-      "джерело": "self_report",
-      "речення": "Метал назвала ти."
+      "джерело": "self_report"
      }
     ],
     "заміни": {
@@ -296,6 +367,8 @@
      ],
      "темне": [
       "light_olive_brown",
+      "deep_orange",
+      "brownish_orange",
       "moderate_yellowish_brown",
       "moderate_olive_brown",
       "strong_brown",
@@ -305,21 +378,28 @@
       "moderate_olive",
       "moderate_brown",
       "grayish_brown",
+      "dark_reddish_orange",
       "grayish_olive",
+      "deep_reddish_orange",
       "dark_yellowish_brown",
+      "moderate_reddish_brown",
       "deep_brown",
       "grayish_reddish_brown",
+      "strong_reddish_brown",
       "grayish_olive_green",
       "dark_grayish_yellowish_brown",
       "moderate_olive_green",
       "dark_olive_brown",
       "dark_olive",
+      "strong_olive_green",
       "dark_brown",
       "dark_grayish_olive",
       "dark_grayish_brown",
       "dark_grayish_reddish_brown",
       "dark_grayish_olive_green",
-      "dark_olive_green"
+      "dark_olive_green",
+      "dark_reddish_brown",
+      "deep_olive_green"
      ],
      "білий": [
       "white",
@@ -331,6 +411,73 @@
      "метал": [
       "silver"
      ]
+    },
+    "повідомлення": {
+     "kind": "ready_palette_why",
+     "statements": [
+      {
+       "code": "palette_base_echoes_hair",
+       "values": {
+        "role": "base",
+        "feature": "hair"
+       },
+       "recipient": "woman",
+       "source": "unknown",
+       "choice": "unknown",
+       "rank": null,
+       "item_ids": [],
+       "key": "s_222cbaf57b992622a14de907"
+      },
+      {
+       "code": "palette_dark_from_face",
+       "values": {
+        "role": "dark",
+        "feature": "eyes"
+       },
+       "recipient": "woman",
+       "source": "unknown",
+       "choice": "unknown",
+       "rank": null,
+       "item_ids": [],
+       "key": "s_8f8852327ef91e52bdf11064"
+      },
+      {
+       "code": "palette_contrast_low",
+       "values": {
+        "role": "scheme"
+       },
+       "recipient": "woman",
+       "source": "unknown",
+       "choice": "unknown",
+       "rank": null,
+       "item_ids": [],
+       "key": "s_e13d870d95b8780d074bba0f"
+      },
+      {
+       "code": "palette_white_from_undertone",
+       "values": {
+        "role": "white"
+       },
+       "recipient": "woman",
+       "source": "unknown",
+       "choice": "unknown",
+       "rank": null,
+       "item_ids": [],
+       "key": "s_7413550bf4d90e91bdb429f1"
+      },
+      {
+       "code": "palette_metal_her_word",
+       "values": {
+        "role": "metal"
+       },
+       "recipient": "woman",
+       "source": "unknown",
+       "choice": "her",
+       "rank": null,
+       "item_ids": [],
+       "key": "s_a40c17426ee5ad43f5a88db6"
+      }
+     ]
     }
    },
    {
@@ -339,6 +486,7 @@
      "схема": "аналогова",
      "база": "pale_blue",
      "гама": "приглушені",
+     "темне": "grayish_blue",
      "акцент": "grayish_purple",
      "білий": "yellowish_white",
      "метал": "gold"
@@ -379,43 +527,37 @@
       "код": "palette_base_echoes_eyes",
       "роль": "основа",
       "риса": "очі",
-      "джерело": "model_hex",
-      "речення": "Основа повторює колір твоїх очей."
+      "джерело": "model_hex"
      },
      {
       "код": "palette_accent_scheme_partner",
       "роль": "акцент",
       "риса": "очі",
-      "джерело": "model_hex",
-      "речення": "Акцент — пара до основи за цією схемою."
+      "джерело": "model_hex"
      },
      {
       "код": "palette_dark_from_face",
       "роль": "темне",
       "риса": "очі",
-      "джерело": "model_code",
-      "речення": "Темний колір орієнтується на найтемніше у твоєму обличчі — твої очі."
+      "джерело": "model_code"
      },
      {
       "код": "palette_accent_muted_low_contrast",
       "роль": "акцент",
       "риса": "контраст",
-      "джерело": "model_code",
-      "речення": "Акцент приглушений: контраст твоїх рис м'який."
+      "джерело": "model_code"
      },
      {
       "код": "palette_white_from_undertone",
       "роль": "білий",
       "риса": "підтон",
-      "джерело": "self_report",
-      "речення": "Білий — за підтоном твоєї шкіри."
+      "джерело": "self_report"
      },
      {
       "код": "palette_metal_her_word",
       "роль": "метал",
       "риса": "її_слово",
-      "джерело": "self_report",
-      "речення": "Метал назвала ти."
+      "джерело": "self_report"
      }
     ],
     "заміни": {
@@ -499,6 +641,86 @@
      "метал": [
       "silver"
      ]
+    },
+    "повідомлення": {
+     "kind": "ready_palette_why",
+     "statements": [
+      {
+       "code": "palette_base_echoes_eyes",
+       "values": {
+        "role": "base",
+        "feature": "eyes"
+       },
+       "recipient": "woman",
+       "source": "unknown",
+       "choice": "unknown",
+       "rank": null,
+       "item_ids": [],
+       "key": "s_b3b65dd78e426e55e06d7107"
+      },
+      {
+       "code": "palette_accent_scheme_partner",
+       "values": {
+        "role": "accent",
+        "feature": "eyes"
+       },
+       "recipient": "woman",
+       "source": "unknown",
+       "choice": "unknown",
+       "rank": null,
+       "item_ids": [],
+       "key": "s_eaa0911831ab0df29bab1298"
+      },
+      {
+       "code": "palette_dark_from_face",
+       "values": {
+        "role": "dark",
+        "feature": "eyes"
+       },
+       "recipient": "woman",
+       "source": "unknown",
+       "choice": "unknown",
+       "rank": null,
+       "item_ids": [],
+       "key": "s_8f8852327ef91e52bdf11064"
+      },
+      {
+       "code": "palette_accent_muted_low_contrast",
+       "values": {
+        "role": "accent"
+       },
+       "recipient": "woman",
+       "source": "unknown",
+       "choice": "unknown",
+       "rank": null,
+       "item_ids": [],
+       "key": "s_e35c1e83b3f126e532895063"
+      },
+      {
+       "code": "palette_white_from_undertone",
+       "values": {
+        "role": "white"
+       },
+       "recipient": "woman",
+       "source": "unknown",
+       "choice": "unknown",
+       "rank": null,
+       "item_ids": [],
+       "key": "s_7413550bf4d90e91bdb429f1"
+      },
+      {
+       "code": "palette_metal_her_word",
+       "values": {
+        "role": "metal"
+       },
+       "recipient": "woman",
+       "source": "unknown",
+       "choice": "her",
+       "rank": null,
+       "item_ids": [],
+       "key": "s_a40c17426ee5ad43f5a88db6"
+      }
+     ]
     }
    },
    {
@@ -507,6 +729,7 @@
      "схема": "тріада",
      "база": "pale_blue",
      "гама": "приглушені",
+     "темне": "grayish_blue",
      "акцент": "light_grayish_red",
      "білий": "yellowish_white",
      "метал": "gold"
@@ -547,43 +770,37 @@
       "код": "palette_base_echoes_eyes",
       "роль": "основа",
       "риса": "очі",
-      "джерело": "model_hex",
-      "речення": "Основа повторює колір твоїх очей."
+      "джерело": "model_hex"
      },
      {
       "код": "palette_accent_scheme_partner",
       "роль": "акцент",
       "риса": "очі",
-      "джерело": "model_hex",
-      "речення": "Акцент — пара до основи за цією схемою."
+      "джерело": "model_hex"
      },
      {
       "код": "palette_dark_from_face",
       "роль": "темне",
       "риса": "очі",
-      "джерело": "model_code",
-      "речення": "Темний колір орієнтується на найтемніше у твоєму обличчі — твої очі."
+      "джерело": "model_code"
      },
      {
       "код": "palette_accent_muted_low_contrast",
       "роль": "акцент",
       "риса": "контраст",
-      "джерело": "model_code",
-      "речення": "Акцент приглушений: контраст твоїх рис м'який."
+      "джерело": "model_code"
      },
      {
       "код": "palette_white_from_undertone",
       "роль": "білий",
       "риса": "підтон",
-      "джерело": "self_report",
-      "речення": "Білий — за підтоном твоєї шкіри."
+      "джерело": "self_report"
      },
      {
       "код": "palette_metal_her_word",
       "роль": "метал",
       "риса": "її_слово",
-      "джерело": "self_report",
-      "речення": "Метал назвала ти."
+      "джерело": "self_report"
      }
     ],
     "заміни": {
@@ -697,10 +914,91 @@
      "метал": [
       "silver"
      ]
+    },
+    "повідомлення": {
+     "kind": "ready_palette_why",
+     "statements": [
+      {
+       "code": "palette_base_echoes_eyes",
+       "values": {
+        "role": "base",
+        "feature": "eyes"
+       },
+       "recipient": "woman",
+       "source": "unknown",
+       "choice": "unknown",
+       "rank": null,
+       "item_ids": [],
+       "key": "s_b3b65dd78e426e55e06d7107"
+      },
+      {
+       "code": "palette_accent_scheme_partner",
+       "values": {
+        "role": "accent",
+        "feature": "eyes"
+       },
+       "recipient": "woman",
+       "source": "unknown",
+       "choice": "unknown",
+       "rank": null,
+       "item_ids": [],
+       "key": "s_eaa0911831ab0df29bab1298"
+      },
+      {
+       "code": "palette_dark_from_face",
+       "values": {
+        "role": "dark",
+        "feature": "eyes"
+       },
+       "recipient": "woman",
+       "source": "unknown",
+       "choice": "unknown",
+       "rank": null,
+       "item_ids": [],
+       "key": "s_8f8852327ef91e52bdf11064"
+      },
+      {
+       "code": "palette_accent_muted_low_contrast",
+       "values": {
+        "role": "accent"
+       },
+       "recipient": "woman",
+       "source": "unknown",
+       "choice": "unknown",
+       "rank": null,
+       "item_ids": [],
+       "key": "s_e35c1e83b3f126e532895063"
+      },
+      {
+       "code": "palette_white_from_undertone",
+       "values": {
+        "role": "white"
+       },
+       "recipient": "woman",
+       "source": "unknown",
+       "choice": "unknown",
+       "rank": null,
+       "item_ids": [],
+       "key": "s_7413550bf4d90e91bdb429f1"
+      },
+      {
+       "code": "palette_metal_her_word",
+       "values": {
+        "role": "metal"
+       },
+       "recipient": "woman",
+       "source": "unknown",
+       "choice": "her",
+       "rank": null,
+       "item_ids": [],
+       "key": "s_a40c17426ee5ad43f5a88db6"
+      }
+     ]
     }
    }
   ],
-  "готові_брак": null
+  "готові_брак": null,
+  "взята": null
  },
  "карі очі, темне волосся, її білий — оптичний, метал — срібло": {
   "готові": [
@@ -711,6 +1009,8 @@
      "база": "dark_gray",
      "гама": "середні",
      "сім_я_акценту": "orange",
+     "темне": "black",
+     "світле": "medium_gray",
      "акцент": "dark_reddish_brown",
      "білий": "white",
      "метал": "silver"
@@ -757,50 +1057,43 @@
       "код": "palette_base_hair_lightness_undertone",
       "роль": "основа",
       "риса": "волосся",
-      "джерело": "model_code",
-      "речення": "Основа така ж світла чи темна, як твоє волосся, але без його теплого тону: підтон шкіри в тебе холодний."
+      "джерело": "model_code"
      },
      {
       "код": "palette_accent_echoes_eyes",
       "роль": "акцент",
       "риса": "очі",
-      "джерело": "model_hex",
-      "речення": "Акцент повторює колір твоїх очей."
+      "джерело": "model_hex"
      },
      {
       "код": "palette_dark_from_face",
       "роль": "темне",
       "риса": "очі",
-      "джерело": "model_code",
-      "речення": "Темний колір орієнтується на найтемніше у твоєму обличчі — твої очі."
+      "джерело": "model_code"
      },
      {
       "код": "palette_light_from_face",
       "роль": "світле",
       "риса": "шкіра",
-      "джерело": "model_code",
-      "речення": "Світлий колір орієнтується на найсвітліше у твоєму обличчі — твоя шкіра."
+      "джерело": "model_code"
      },
      {
       "код": "palette_saturation_from_clarity",
       "роль": "акцент",
       "риса": "ясність",
-      "джерело": "model_code",
-      "речення": "Насиченість акценту така, як у кольорах твого обличчя."
+      "джерело": "model_code"
      },
      {
       "код": "palette_white_her_word",
       "роль": "білий",
       "риса": "її_слово",
-      "джерело": "self_report",
-      "речення": "Білий той, який ти назвала своїм."
+      "джерело": "self_report"
      },
      {
       "код": "palette_metal_her_word",
       "роль": "метал",
       "риса": "її_слово",
-      "джерело": "self_report",
-      "речення": "Метал назвала ти."
+      "джерело": "self_report"
      }
     ],
     "заміни": {
@@ -929,6 +1222,99 @@
      "метал": [
       "gold"
      ]
+    },
+    "повідомлення": {
+     "kind": "ready_palette_why",
+     "statements": [
+      {
+       "code": "palette_base_hair_lightness_undertone",
+       "values": {
+        "role": "base",
+        "feature": "hair"
+       },
+       "recipient": "woman",
+       "source": "unknown",
+       "choice": "unknown",
+       "rank": null,
+       "item_ids": [],
+       "key": "s_f319b40fd4fc3c93fea6e191"
+      },
+      {
+       "code": "palette_accent_echoes_eyes",
+       "values": {
+        "role": "accent",
+        "feature": "eyes"
+       },
+       "recipient": "woman",
+       "source": "unknown",
+       "choice": "unknown",
+       "rank": null,
+       "item_ids": [],
+       "key": "s_205c4e4d06e19e710918ac4b"
+      },
+      {
+       "code": "palette_dark_from_face",
+       "values": {
+        "role": "dark",
+        "feature": "eyes"
+       },
+       "recipient": "woman",
+       "source": "unknown",
+       "choice": "unknown",
+       "rank": null,
+       "item_ids": [],
+       "key": "s_8f8852327ef91e52bdf11064"
+      },
+      {
+       "code": "palette_light_from_face",
+       "values": {
+        "role": "light",
+        "feature": "skin"
+       },
+       "recipient": "woman",
+       "source": "unknown",
+       "choice": "unknown",
+       "rank": null,
+       "item_ids": [],
+       "key": "s_b8ab652f7a364551624653aa"
+      },
+      {
+       "code": "palette_saturation_from_clarity",
+       "values": {
+        "role": "accent"
+       },
+       "recipient": "woman",
+       "source": "unknown",
+       "choice": "unknown",
+       "rank": null,
+       "item_ids": [],
+       "key": "s_7229f3c21400e2c1c0e05698"
+      },
+      {
+       "code": "palette_white_her_word",
+       "values": {
+        "role": "white"
+       },
+       "recipient": "woman",
+       "source": "unknown",
+       "choice": "her",
+       "rank": null,
+       "item_ids": [],
+       "key": "s_14c3277f56bdddc6cb94805d"
+      },
+      {
+       "code": "palette_metal_her_word",
+       "values": {
+        "role": "metal"
+       },
+       "recipient": "woman",
+       "source": "unknown",
+       "choice": "her",
+       "rank": null,
+       "item_ids": [],
+       "key": "s_a40c17426ee5ad43f5a88db6"
+      }
+     ]
     }
    },
    {
@@ -936,6 +1322,8 @@
     "вибір": {
      "схема": "тональна",
      "база": "dark_gray",
+     "темне": "black",
+     "світле": "medium_gray",
      "білий": "white",
      "метал": "silver"
     },
@@ -975,36 +1363,31 @@
       "код": "palette_base_hair_lightness_undertone",
       "роль": "основа",
       "риса": "волосся",
-      "джерело": "model_code",
-      "речення": "Основа така ж світла чи темна, як твоє волосся, але без його теплого тону: підтон шкіри в тебе холодний."
+      "джерело": "model_code"
      },
      {
       "код": "palette_dark_from_face",
       "роль": "темне",
       "риса": "очі",
-      "джерело": "model_code",
-      "речення": "Темний колір орієнтується на найтемніше у твоєму обличчі — твої очі."
+      "джерело": "model_code"
      },
      {
       "код": "palette_light_from_face",
       "роль": "світле",
       "риса": "шкіра",
-      "джерело": "model_code",
-      "речення": "Світлий колір орієнтується на найсвітліше у твоєму обличчі — твоя шкіра."
+      "джерело": "model_code"
      },
      {
       "код": "palette_white_her_word",
       "роль": "білий",
       "риса": "її_слово",
-      "джерело": "self_report",
-      "речення": "Білий той, який ти назвала своїм."
+      "джерело": "self_report"
      },
      {
       "код": "palette_metal_her_word",
       "роль": "метал",
       "риса": "її_слово",
-      "джерело": "self_report",
-      "речення": "Метал назвала ти."
+      "джерело": "self_report"
      }
     ],
     "заміни": {
@@ -1058,6 +1441,74 @@
      "метал": [
       "gold"
      ]
+    },
+    "повідомлення": {
+     "kind": "ready_palette_why",
+     "statements": [
+      {
+       "code": "palette_base_hair_lightness_undertone",
+       "values": {
+        "role": "base",
+        "feature": "hair"
+       },
+       "recipient": "woman",
+       "source": "unknown",
+       "choice": "unknown",
+       "rank": null,
+       "item_ids": [],
+       "key": "s_f319b40fd4fc3c93fea6e191"
+      },
+      {
+       "code": "palette_dark_from_face",
+       "values": {
+        "role": "dark",
+        "feature": "eyes"
+       },
+       "recipient": "woman",
+       "source": "unknown",
+       "choice": "unknown",
+       "rank": null,
+       "item_ids": [],
+       "key": "s_8f8852327ef91e52bdf11064"
+      },
+      {
+       "code": "palette_light_from_face",
+       "values": {
+        "role": "light",
+        "feature": "skin"
+       },
+       "recipient": "woman",
+       "source": "unknown",
+       "choice": "unknown",
+       "rank": null,
+       "item_ids": [],
+       "key": "s_b8ab652f7a364551624653aa"
+      },
+      {
+       "code": "palette_white_her_word",
+       "values": {
+        "role": "white"
+       },
+       "recipient": "woman",
+       "source": "unknown",
+       "choice": "her",
+       "rank": null,
+       "item_ids": [],
+       "key": "s_14c3277f56bdddc6cb94805d"
+      },
+      {
+       "code": "palette_metal_her_word",
+       "values": {
+        "role": "metal"
+       },
+       "recipient": "woman",
+       "source": "unknown",
+       "choice": "her",
+       "rank": null,
+       "item_ids": [],
+       "key": "s_a40c17426ee5ad43f5a88db6"
+      }
+     ]
     }
    },
    {
@@ -1066,6 +1517,7 @@
      "схема": "аналогова",
      "база": "deep_brown",
      "гама": "середні",
+     "світле": "light_brown",
      "акцент": "moderate_purplish_red",
      "білий": "white",
      "метал": "silver"
@@ -1106,43 +1558,37 @@
       "код": "palette_base_echoes_eyes",
       "роль": "основа",
       "риса": "очі",
-      "джерело": "model_hex",
-      "речення": "Основа повторює колір твоїх очей."
+      "джерело": "model_hex"
      },
      {
       "код": "palette_accent_scheme_partner",
       "роль": "акцент",
       "риса": "очі",
-      "джерело": "model_hex",
-      "речення": "Акцент — пара до основи за цією схемою."
+      "джерело": "model_hex"
      },
      {
       "код": "palette_light_from_face",
       "роль": "світле",
       "риса": "шкіра",
-      "джерело": "model_code",
-      "речення": "Світлий колір орієнтується на найсвітліше у твоєму обличчі — твоя шкіра."
+      "джерело": "model_code"
      },
      {
       "код": "palette_saturation_from_clarity",
       "роль": "акцент",
       "риса": "ясність",
-      "джерело": "model_code",
-      "речення": "Насиченість акценту така, як у кольорах твого обличчя."
+      "джерело": "model_code"
      },
      {
       "код": "palette_white_her_word",
       "роль": "білий",
       "риса": "її_слово",
-      "джерело": "self_report",
-      "речення": "Білий той, який ти назвала своїм."
+      "джерело": "self_report"
      },
      {
       "код": "palette_metal_her_word",
       "роль": "метал",
       "риса": "її_слово",
-      "джерело": "self_report",
-      "речення": "Метал назвала ти."
+      "джерело": "self_report"
      }
     ],
     "заміни": {
@@ -1265,6 +1711,86 @@
      "метал": [
       "gold"
      ]
+    },
+    "повідомлення": {
+     "kind": "ready_palette_why",
+     "statements": [
+      {
+       "code": "palette_base_echoes_eyes",
+       "values": {
+        "role": "base",
+        "feature": "eyes"
+       },
+       "recipient": "woman",
+       "source": "unknown",
+       "choice": "unknown",
+       "rank": null,
+       "item_ids": [],
+       "key": "s_b3b65dd78e426e55e06d7107"
+      },
+      {
+       "code": "palette_accent_scheme_partner",
+       "values": {
+        "role": "accent",
+        "feature": "eyes"
+       },
+       "recipient": "woman",
+       "source": "unknown",
+       "choice": "unknown",
+       "rank": null,
+       "item_ids": [],
+       "key": "s_eaa0911831ab0df29bab1298"
+      },
+      {
+       "code": "palette_light_from_face",
+       "values": {
+        "role": "light",
+        "feature": "skin"
+       },
+       "recipient": "woman",
+       "source": "unknown",
+       "choice": "unknown",
+       "rank": null,
+       "item_ids": [],
+       "key": "s_b8ab652f7a364551624653aa"
+      },
+      {
+       "code": "palette_saturation_from_clarity",
+       "values": {
+        "role": "accent"
+       },
+       "recipient": "woman",
+       "source": "unknown",
+       "choice": "unknown",
+       "rank": null,
+       "item_ids": [],
+       "key": "s_7229f3c21400e2c1c0e05698"
+      },
+      {
+       "code": "palette_white_her_word",
+       "values": {
+        "role": "white"
+       },
+       "recipient": "woman",
+       "source": "unknown",
+       "choice": "her",
+       "rank": null,
+       "item_ids": [],
+       "key": "s_14c3277f56bdddc6cb94805d"
+      },
+      {
+       "code": "palette_metal_her_word",
+       "values": {
+        "role": "metal"
+       },
+       "recipient": "woman",
+       "source": "unknown",
+       "choice": "her",
+       "rank": null,
+       "item_ids": [],
+       "key": "s_a40c17426ee5ad43f5a88db6"
+      }
+     ]
     }
    },
    {
@@ -1273,6 +1799,7 @@
      "схема": "приглушена_комплементарна",
      "база": "deep_brown",
      "гама": "середні",
+     "світле": "light_brown",
      "акцент": "very_dark_bluish_green",
      "білий": "white",
      "метал": "silver"
@@ -1313,43 +1840,37 @@
       "код": "palette_base_echoes_eyes",
       "роль": "основа",
       "риса": "очі",
-      "джерело": "model_hex",
-      "речення": "Основа повторює колір твоїх очей."
+      "джерело": "model_hex"
      },
      {
       "код": "palette_accent_scheme_partner",
       "роль": "акцент",
       "риса": "очі",
-      "джерело": "model_hex",
-      "речення": "Акцент — пара до основи за цією схемою."
+      "джерело": "model_hex"
      },
      {
       "код": "palette_light_from_face",
       "роль": "світле",
       "риса": "шкіра",
-      "джерело": "model_code",
-      "речення": "Світлий колір орієнтується на найсвітліше у твоєму обличчі — твоя шкіра."
+      "джерело": "model_code"
      },
      {
       "код": "palette_saturation_from_clarity",
       "роль": "акцент",
       "риса": "ясність",
-      "джерело": "model_code",
-      "речення": "Насиченість акценту така, як у кольорах твого обличчя."
+      "джерело": "model_code"
      },
      {
       "код": "palette_white_her_word",
       "роль": "білий",
       "риса": "її_слово",
-      "джерело": "self_report",
-      "речення": "Білий той, який ти назвала своїм."
+      "джерело": "self_report"
      },
      {
       "код": "palette_metal_her_word",
       "роль": "метал",
       "риса": "її_слово",
-      "джерело": "self_report",
-      "речення": "Метал назвала ти."
+      "джерело": "self_report"
      }
     ],
     "заміни": {
@@ -1357,11 +1878,8 @@
       "dark_brown",
       "moderate_brown",
       "strong_brown",
-      "strong_reddish_brown",
       "dark_grayish_brown",
-      "grayish_brown",
-      "dark_reddish_orange",
-      "deep_reddish_orange"
+      "grayish_brown"
      ],
      "акцент": [
       "dark_bluish_green",
@@ -1447,6 +1965,86 @@
      "метал": [
       "gold"
      ]
+    },
+    "повідомлення": {
+     "kind": "ready_palette_why",
+     "statements": [
+      {
+       "code": "palette_base_echoes_eyes",
+       "values": {
+        "role": "base",
+        "feature": "eyes"
+       },
+       "recipient": "woman",
+       "source": "unknown",
+       "choice": "unknown",
+       "rank": null,
+       "item_ids": [],
+       "key": "s_b3b65dd78e426e55e06d7107"
+      },
+      {
+       "code": "palette_accent_scheme_partner",
+       "values": {
+        "role": "accent",
+        "feature": "eyes"
+       },
+       "recipient": "woman",
+       "source": "unknown",
+       "choice": "unknown",
+       "rank": null,
+       "item_ids": [],
+       "key": "s_eaa0911831ab0df29bab1298"
+      },
+      {
+       "code": "palette_light_from_face",
+       "values": {
+        "role": "light",
+        "feature": "skin"
+       },
+       "recipient": "woman",
+       "source": "unknown",
+       "choice": "unknown",
+       "rank": null,
+       "item_ids": [],
+       "key": "s_b8ab652f7a364551624653aa"
+      },
+      {
+       "code": "palette_saturation_from_clarity",
+       "values": {
+        "role": "accent"
+       },
+       "recipient": "woman",
+       "source": "unknown",
+       "choice": "unknown",
+       "rank": null,
+       "item_ids": [],
+       "key": "s_7229f3c21400e2c1c0e05698"
+      },
+      {
+       "code": "palette_white_her_word",
+       "values": {
+        "role": "white"
+       },
+       "recipient": "woman",
+       "source": "unknown",
+       "choice": "her",
+       "rank": null,
+       "item_ids": [],
+       "key": "s_14c3277f56bdddc6cb94805d"
+      },
+      {
+       "code": "palette_metal_her_word",
+       "values": {
+        "role": "metal"
+       },
+       "recipient": "woman",
+       "source": "unknown",
+       "choice": "her",
+       "rank": null,
+       "item_ids": [],
+       "key": "s_a40c17426ee5ad43f5a88db6"
+      }
+     ]
     }
    },
    {
@@ -1455,6 +2053,7 @@
      "схема": "тріада",
      "база": "deep_brown",
      "гама": "середні",
+     "світле": "light_brown",
      "акцент": "very_dark_yellowish_green",
      "білий": "white",
      "метал": "silver"
@@ -1495,43 +2094,37 @@
       "код": "palette_base_echoes_eyes",
       "роль": "основа",
       "риса": "очі",
-      "джерело": "model_hex",
-      "речення": "Основа повторює колір твоїх очей."
+      "джерело": "model_hex"
      },
      {
       "код": "palette_accent_scheme_partner",
       "роль": "акцент",
       "риса": "очі",
-      "джерело": "model_hex",
-      "речення": "Акцент — пара до основи за цією схемою."
+      "джерело": "model_hex"
      },
      {
       "код": "palette_light_from_face",
       "роль": "світле",
       "риса": "шкіра",
-      "джерело": "model_code",
-      "речення": "Світлий колір орієнтується на найсвітліше у твоєму обличчі — твоя шкіра."
+      "джерело": "model_code"
      },
      {
       "код": "palette_saturation_from_clarity",
       "роль": "акцент",
       "риса": "ясність",
-      "джерело": "model_code",
-      "речення": "Насиченість акценту така, як у кольорах твого обличчя."
+      "джерело": "model_code"
      },
      {
       "код": "palette_white_her_word",
       "роль": "білий",
       "риса": "її_слово",
-      "джерело": "self_report",
-      "речення": "Білий той, який ти назвала своїм."
+      "джерело": "self_report"
      },
      {
       "код": "palette_metal_her_word",
       "роль": "метал",
       "риса": "її_слово",
-      "джерело": "self_report",
-      "речення": "Метал назвала ти."
+      "джерело": "self_report"
      }
     ],
     "заміни": {
@@ -1543,28 +2136,9 @@
       "grayish_brown",
       "dark_grayish_purple",
       "blackish_purple",
-      "dark_reddish_purple",
-      "very_dark_reddish_purple",
-      "dark_purple",
-      "very_dark_purple",
       "grayish_violet",
-      "dark_violet",
       "dark_purplish_blue",
-      "grayish_purplish_blue",
-      "deep_reddish_purple",
-      "very_deep_reddish_purple",
-      "moderate_violet",
-      "very_deep_purple",
-      "deep_purple",
-      "moderate_purplish_blue",
-      "deep_purplish_blue",
-      "deep_violet",
-      "strong_violet",
-      "vivid_reddish_purple",
-      "strong_purplish_blue",
-      "vivid_purple",
-      "vivid_violet",
-      "vivid_purplish_blue"
+      "grayish_purplish_blue"
      ],
      "акцент": [
       "very_dark_green",
@@ -1672,10 +2246,382 @@
      "метал": [
       "gold"
      ]
+    },
+    "повідомлення": {
+     "kind": "ready_palette_why",
+     "statements": [
+      {
+       "code": "palette_base_echoes_eyes",
+       "values": {
+        "role": "base",
+        "feature": "eyes"
+       },
+       "recipient": "woman",
+       "source": "unknown",
+       "choice": "unknown",
+       "rank": null,
+       "item_ids": [],
+       "key": "s_b3b65dd78e426e55e06d7107"
+      },
+      {
+       "code": "palette_accent_scheme_partner",
+       "values": {
+        "role": "accent",
+        "feature": "eyes"
+       },
+       "recipient": "woman",
+       "source": "unknown",
+       "choice": "unknown",
+       "rank": null,
+       "item_ids": [],
+       "key": "s_eaa0911831ab0df29bab1298"
+      },
+      {
+       "code": "palette_light_from_face",
+       "values": {
+        "role": "light",
+        "feature": "skin"
+       },
+       "recipient": "woman",
+       "source": "unknown",
+       "choice": "unknown",
+       "rank": null,
+       "item_ids": [],
+       "key": "s_b8ab652f7a364551624653aa"
+      },
+      {
+       "code": "palette_saturation_from_clarity",
+       "values": {
+        "role": "accent"
+       },
+       "recipient": "woman",
+       "source": "unknown",
+       "choice": "unknown",
+       "rank": null,
+       "item_ids": [],
+       "key": "s_7229f3c21400e2c1c0e05698"
+      },
+      {
+       "code": "palette_white_her_word",
+       "values": {
+        "role": "white"
+       },
+       "recipient": "woman",
+       "source": "unknown",
+       "choice": "her",
+       "rank": null,
+       "item_ids": [],
+       "key": "s_14c3277f56bdddc6cb94805d"
+      },
+      {
+       "code": "palette_metal_her_word",
+       "values": {
+        "role": "metal"
+       },
+       "recipient": "woman",
+       "source": "unknown",
+       "choice": "her",
+       "rank": null,
+       "item_ids": [],
+       "key": "s_a40c17426ee5ad43f5a88db6"
+      }
+     ]
     }
    }
   ],
-  "готові_брак": null
+  "готові_брак": null,
+  "взята": {
+   "ід": "neutrals_plus_accent-dark_gray-very_dark_red",
+   "вибір": {
+    "схема": "нейтрали+акцент",
+    "база": "dark_gray",
+    "гама": "середні",
+    "сім_я_акценту": "red",
+    "темне": "black",
+    "світле": "medium_gray",
+    "акцент": "very_dark_red",
+    "білий": "white",
+    "метал": "silver"
+   },
+   "кольори": [
+    {
+     "роль": "основа",
+     "ключ": "dark_gray",
+     "назва": "темно-сірий (графітовий)",
+     "hex": "#545454"
+    },
+    {
+     "роль": "темне",
+     "ключ": "black",
+     "назва": "чорний",
+     "hex": "#212121"
+    },
+    {
+     "роль": "світле",
+     "ключ": "medium_gray",
+     "назва": "середньо-сірий",
+     "hex": "#878686"
+    },
+    {
+     "роль": "акцент",
+     "ключ": "very_dark_red",
+     "назва": "дуже темний червоний",
+     "hex": "#3f0d21"
+    },
+    {
+     "роль": "білий",
+     "ключ": "white",
+     "назва": "білий",
+     "hex": "#eaeae9"
+    },
+    {
+     "роль": "метал",
+     "ключ": "silver",
+     "назва": "срібло"
+    }
+   ],
+   "чому": [
+    {
+     "код": "palette_base_hair_lightness_undertone",
+     "роль": "основа",
+     "риса": "волосся",
+     "джерело": "model_code"
+    },
+    {
+     "код": "palette_dark_from_face",
+     "роль": "темне",
+     "риса": "очі",
+     "джерело": "model_code"
+    },
+    {
+     "код": "palette_light_from_face",
+     "роль": "світле",
+     "риса": "шкіра",
+     "джерело": "model_code"
+    },
+    {
+     "код": "palette_saturation_from_clarity",
+     "роль": "акцент",
+     "риса": "ясність",
+     "джерело": "model_code"
+    },
+    {
+     "код": "palette_white_her_word",
+     "роль": "білий",
+     "риса": "її_слово",
+     "джерело": "self_report"
+    },
+    {
+     "код": "palette_metal_her_word",
+     "роль": "метал",
+     "риса": "її_слово",
+     "джерело": "self_report"
+    }
+   ],
+   "заміни": {
+    "основа": [
+     "dark_bluish_gray",
+     "dark_greenish_gray",
+     "brownish_gray",
+     "olive_gray",
+     "dark_purplish_gray",
+     "dark_reddish_gray",
+     "dark_grayish_green",
+     "dark_grayish_blue",
+     "grayish_brown",
+     "grayish_olive",
+     "grayish_olive_green",
+     "moderate_brown",
+     "moderate_olive_green",
+     "moderate_olive_brown",
+     "moderate_olive",
+     "deep_yellowish_brown",
+     "strong_brown"
+    ],
+    "темне": [
+     "bluish_black",
+     "greenish_black",
+     "olive_black",
+     "purplish_black",
+     "brownish_black",
+     "blackish_blue",
+     "reddish_black",
+     "blackish_green",
+     "dark_grayish_olive_green",
+     "dark_grayish_olive",
+     "dark_grayish_brown",
+     "dark_olive_brown",
+     "dark_blue",
+     "dark_olive",
+     "dark_purplish_blue",
+     "dark_yellowish_brown",
+     "dark_olive_green",
+     "dark_brown",
+     "dark_reddish_brown",
+     "very_dark_reddish_purple",
+     "very_dark_purplish_red",
+     "deep_blue",
+     "deep_brown"
+    ],
+    "світле": [
+     "bluish_gray",
+     "purplish_gray",
+     "light_brownish_gray",
+     "greenish_gray",
+     "reddish_gray",
+     "light_olive_gray",
+     "light_grayish_brown",
+     "light_grayish_olive",
+     "light_grayish_yellowish_brown",
+     "light_gray",
+     "light_purplish_gray",
+     "light_bluish_gray",
+     "pinkish_gray",
+     "light_reddish_brown",
+     "light_greenish_gray",
+     "light_brown",
+     "yellowish_gray",
+     "light_yellowish_brown",
+     "dark_yellowish_pink",
+     "dark_pink",
+     "light_reddish_purple",
+     "dark_purplish_pink",
+     "moderate_yellowish_pink",
+     "moderate_pink",
+     "moderate_reddish_orange",
+     "moderate_purplish_pink",
+     "light_olive_brown",
+     "light_olive",
+     "pale_pink",
+     "purplish_white",
+     "bluish_white",
+     "pinkish_white",
+     "white",
+     "greenish_white",
+     "yellowish_white",
+     "pale_orange_yellow",
+     "light_yellowish_pink",
+     "light_pink",
+     "pale_yellow",
+     "light_purplish_pink"
+    ],
+    "акцент": [
+     "very_dark_purplish_red",
+     "dark_reddish_brown",
+     "very_dark_reddish_purple",
+     "dark_purplish_red",
+     "dark_reddish_purple",
+     "dark_red",
+     "moderate_reddish_brown",
+     "moderate_purplish_red",
+     "moderate_reddish_purple",
+     "dark_reddish_orange",
+     "moderate_red",
+     "light_reddish_brown",
+     "moderate_reddish_orange",
+     "dark_purplish_pink",
+     "dark_pink",
+     "light_reddish_purple",
+     "dark_yellowish_pink",
+     "moderate_purplish_pink",
+     "moderate_pink",
+     "moderate_yellowish_pink",
+     "light_purplish_pink",
+     "light_pink",
+     "light_yellowish_pink"
+    ],
+    "білий": [
+     "purplish_white",
+     "pinkish_white",
+     "bluish_white",
+     "greenish_white",
+     "yellowish_white"
+    ],
+    "метал": [
+     "gold"
+    ]
+   },
+   "повідомлення": {
+    "kind": "ready_palette_why",
+    "statements": [
+     {
+      "code": "palette_base_hair_lightness_undertone",
+      "values": {
+       "role": "base",
+       "feature": "hair"
+      },
+      "recipient": "woman",
+      "source": "unknown",
+      "choice": "unknown",
+      "rank": null,
+      "item_ids": [],
+      "key": "s_f319b40fd4fc3c93fea6e191"
+     },
+     {
+      "code": "palette_dark_from_face",
+      "values": {
+       "role": "dark",
+       "feature": "eyes"
+      },
+      "recipient": "woman",
+      "source": "unknown",
+      "choice": "unknown",
+      "rank": null,
+      "item_ids": [],
+      "key": "s_8f8852327ef91e52bdf11064"
+     },
+     {
+      "code": "palette_light_from_face",
+      "values": {
+       "role": "light",
+       "feature": "skin"
+      },
+      "recipient": "woman",
+      "source": "unknown",
+      "choice": "unknown",
+      "rank": null,
+      "item_ids": [],
+      "key": "s_b8ab652f7a364551624653aa"
+     },
+     {
+      "code": "palette_saturation_from_clarity",
+      "values": {
+       "role": "accent"
+      },
+      "recipient": "woman",
+      "source": "unknown",
+      "choice": "unknown",
+      "rank": null,
+      "item_ids": [],
+      "key": "s_7229f3c21400e2c1c0e05698"
+     },
+     {
+      "code": "palette_white_her_word",
+      "values": {
+       "role": "white"
+      },
+      "recipient": "woman",
+      "source": "unknown",
+      "choice": "her",
+      "rank": null,
+      "item_ids": [],
+      "key": "s_14c3277f56bdddc6cb94805d"
+     },
+     {
+      "code": "palette_metal_her_word",
+      "values": {
+       "role": "metal"
+      },
+      "recipient": "woman",
+      "source": "unknown",
+      "choice": "her",
+      "rank": null,
+      "item_ids": [],
+      "key": "s_a40c17426ee5ad43f5a88db6"
+     }
+    ]
+   }
+  }
  },
  "зелені очі, чорне волосся, підтону не сказала": {
   "готові": [
@@ -1686,6 +2632,7 @@
      "база": "black",
      "гама": "насичені",
      "сім_я_акценту": "green",
+     "світле": "light_gray",
      "акцент": "strong_green"
     },
     "кольори": [
@@ -1713,36 +2660,31 @@
       "код": "palette_base_echoes_hair",
       "роль": "основа",
       "риса": "волосся",
-      "джерело": "model_code",
-      "речення": "Основа повторює колір твого волосся."
+      "джерело": "model_code"
      },
      {
       "код": "palette_accent_echoes_eyes",
       "роль": "акцент",
       "риса": "очі",
-      "джерело": "model_hex",
-      "речення": "Акцент повторює колір твоїх очей."
+      "джерело": "model_hex"
      },
      {
       "код": "palette_light_from_face",
       "роль": "світле",
       "риса": "шкіра",
-      "джерело": "model_code",
-      "речення": "Світлий колір орієнтується на найсвітліше у твоєму обличчі — твоя шкіра."
+      "джерело": "model_code"
      },
      {
       "код": "palette_saturation_from_clarity",
       "роль": "акцент",
       "риса": "ясність",
-      "джерело": "model_code",
-      "речення": "Насиченість акценту така, як у кольорах твого обличчя."
+      "джерело": "model_code"
      },
      {
       "код": "palette_contrast_high",
       "роль": "схема",
       "риса": "контраст",
-      "джерело": "model_code",
-      "речення": "Контраст твоїх рис виразний, і палітра його повторює."
+      "джерело": "model_code"
      }
     ],
     "заміни": {
@@ -1870,13 +2812,82 @@
       "dark_grayish_blue",
       "deep_yellowish_brown"
      ]
+    },
+    "повідомлення": {
+     "kind": "ready_palette_why",
+     "statements": [
+      {
+       "code": "palette_base_echoes_hair",
+       "values": {
+        "role": "base",
+        "feature": "hair"
+       },
+       "recipient": "woman",
+       "source": "unknown",
+       "choice": "unknown",
+       "rank": null,
+       "item_ids": [],
+       "key": "s_222cbaf57b992622a14de907"
+      },
+      {
+       "code": "palette_accent_echoes_eyes",
+       "values": {
+        "role": "accent",
+        "feature": "eyes"
+       },
+       "recipient": "woman",
+       "source": "unknown",
+       "choice": "unknown",
+       "rank": null,
+       "item_ids": [],
+       "key": "s_205c4e4d06e19e710918ac4b"
+      },
+      {
+       "code": "palette_light_from_face",
+       "values": {
+        "role": "light",
+        "feature": "skin"
+       },
+       "recipient": "woman",
+       "source": "unknown",
+       "choice": "unknown",
+       "rank": null,
+       "item_ids": [],
+       "key": "s_b8ab652f7a364551624653aa"
+      },
+      {
+       "code": "palette_saturation_from_clarity",
+       "values": {
+        "role": "accent"
+       },
+       "recipient": "woman",
+       "source": "unknown",
+       "choice": "unknown",
+       "rank": null,
+       "item_ids": [],
+       "key": "s_7229f3c21400e2c1c0e05698"
+      },
+      {
+       "code": "palette_contrast_high",
+       "values": {
+        "role": "scheme"
+       },
+       "recipient": "woman",
+       "source": "unknown",
+       "choice": "unknown",
+       "rank": null,
+       "item_ids": [],
+       "key": "s_ec50e4365546a40d18b476bf"
+      }
+     ]
     }
    },
    {
     "ід": "tonal-black",
     "вибір": {
      "схема": "тональна",
-     "база": "black"
+     "база": "black",
+     "світле": "light_gray"
     },
     "кольори": [
      {
@@ -1897,15 +2908,13 @@
       "код": "palette_base_echoes_hair",
       "роль": "основа",
       "риса": "волосся",
-      "джерело": "model_code",
-      "речення": "Основа повторює колір твого волосся."
+      "джерело": "model_code"
      },
      {
       "код": "palette_light_from_face",
       "роль": "світле",
       "риса": "шкіра",
-      "джерело": "model_code",
-      "речення": "Світлий колір орієнтується на найсвітліше у твоєму обличчі — твоя шкіра."
+      "джерело": "model_code"
      }
     ],
     "заміни": {
@@ -1963,6 +2972,37 @@
       "dark_reddish_gray",
       "dark_grayish_green"
      ]
+    },
+    "повідомлення": {
+     "kind": "ready_palette_why",
+     "statements": [
+      {
+       "code": "palette_base_echoes_hair",
+       "values": {
+        "role": "base",
+        "feature": "hair"
+       },
+       "recipient": "woman",
+       "source": "unknown",
+       "choice": "unknown",
+       "rank": null,
+       "item_ids": [],
+       "key": "s_222cbaf57b992622a14de907"
+      },
+      {
+       "code": "palette_light_from_face",
+       "values": {
+        "role": "light",
+        "feature": "skin"
+       },
+       "recipient": "woman",
+       "source": "unknown",
+       "choice": "unknown",
+       "rank": null,
+       "item_ids": [],
+       "key": "s_b8ab652f7a364551624653aa"
+      }
+     ]
     }
    },
    {
@@ -1971,6 +3011,7 @@
      "схема": "аналогова",
      "база": "deep_green",
      "гама": "насичені",
+     "світле": "yellowish_gray",
      "акцент": "strong_greenish_blue"
     },
     "кольори": [
@@ -1998,29 +3039,25 @@
       "код": "palette_base_echoes_eyes",
       "роль": "основа",
       "риса": "очі",
-      "джерело": "model_hex",
-      "речення": "Основа повторює колір твоїх очей."
+      "джерело": "model_hex"
      },
      {
       "код": "palette_accent_scheme_partner",
       "роль": "акцент",
       "риса": "очі",
-      "джерело": "model_hex",
-      "речення": "Акцент — пара до основи за цією схемою."
+      "джерело": "model_hex"
      },
      {
       "код": "palette_light_from_face",
       "роль": "світле",
       "риса": "шкіра",
-      "джерело": "model_code",
-      "речення": "Світлий колір орієнтується на найсвітліше у твоєму обличчі — твоя шкіра."
+      "джерело": "model_code"
      },
      {
       "код": "palette_saturation_from_clarity",
       "роль": "акцент",
       "риса": "ясність",
-      "джерело": "model_code",
-      "речення": "Насиченість акценту така, як у кольорах твого обличчя."
+      "джерело": "model_code"
      }
     ],
     "заміни": {
@@ -2115,22 +3152,86 @@
       "strong_brown",
       "deep_yellowish_green"
      ]
+    },
+    "повідомлення": {
+     "kind": "ready_palette_why",
+     "statements": [
+      {
+       "code": "palette_base_echoes_eyes",
+       "values": {
+        "role": "base",
+        "feature": "eyes"
+       },
+       "recipient": "woman",
+       "source": "unknown",
+       "choice": "unknown",
+       "rank": null,
+       "item_ids": [],
+       "key": "s_b3b65dd78e426e55e06d7107"
+      },
+      {
+       "code": "palette_accent_scheme_partner",
+       "values": {
+        "role": "accent",
+        "feature": "eyes"
+       },
+       "recipient": "woman",
+       "source": "unknown",
+       "choice": "unknown",
+       "rank": null,
+       "item_ids": [],
+       "key": "s_eaa0911831ab0df29bab1298"
+      },
+      {
+       "code": "palette_light_from_face",
+       "values": {
+        "role": "light",
+        "feature": "skin"
+       },
+       "recipient": "woman",
+       "source": "unknown",
+       "choice": "unknown",
+       "rank": null,
+       "item_ids": [],
+       "key": "s_b8ab652f7a364551624653aa"
+      },
+      {
+       "code": "palette_saturation_from_clarity",
+       "values": {
+        "role": "accent"
+       },
+       "recipient": "woman",
+       "source": "unknown",
+       "choice": "unknown",
+       "rank": null,
+       "item_ids": [],
+       "key": "s_7229f3c21400e2c1c0e05698"
+      }
+     ]
     }
    },
    {
-    "ід": "muted_complementary-deep_green-vivid_purplish_red",
+    "ід": "muted_complementary-grayish_green-vivid_purplish_red",
     "вибір": {
      "схема": "приглушена_комплементарна",
-     "база": "deep_green",
+     "база": "grayish_green",
      "гама": "насичені",
+     "темне": "blackish_green",
+     "світле": "yellowish_gray",
      "акцент": "vivid_purplish_red"
     },
     "кольори": [
      {
       "роль": "основа",
-      "ключ": "deep_green",
-      "назва": "глибокий зелений",
-      "hex": "#00462a"
+      "ключ": "grayish_green",
+      "назва": "сіруватий зелений",
+      "hex": "#5c716a"
+     },
+     {
+      "роль": "темне",
+      "ключ": "blackish_green",
+      "назва": "чорнуватий зелений",
+      "hex": "#16211d"
      },
      {
       "роль": "світле",
@@ -2150,55 +3251,38 @@
       "код": "palette_base_echoes_eyes",
       "роль": "основа",
       "риса": "очі",
-      "джерело": "model_hex",
-      "речення": "Основа повторює колір твоїх очей."
+      "джерело": "model_hex"
      },
      {
       "код": "palette_accent_scheme_partner",
       "роль": "акцент",
       "риса": "очі",
-      "джерело": "model_hex",
-      "речення": "Акцент — пара до основи за цією схемою."
+      "джерело": "model_hex"
+     },
+     {
+      "код": "palette_dark_from_face",
+      "роль": "темне",
+      "риса": "волосся",
+      "джерело": "model_code"
      },
      {
       "код": "palette_light_from_face",
       "роль": "світле",
       "риса": "шкіра",
-      "джерело": "model_code",
-      "речення": "Світлий колір орієнтується на найсвітліше у твоєму обличчі — твоя шкіра."
+      "джерело": "model_code"
      },
      {
       "код": "palette_saturation_from_clarity",
       "роль": "акцент",
       "риса": "ясність",
-      "джерело": "model_code",
-      "речення": "Насиченість акценту така, як у кольорах твого обличчя."
+      "джерело": "model_code"
      }
     ],
     "заміни": {
      "основа": [
-      "dark_green",
-      "very_deep_yellowish_green",
-      "very_dark_green",
-      "very_dark_yellowish_green",
-      "dark_yellowish_green",
-      "deep_yellowish_green",
-      "deep_olive_green",
-      "dark_olive_green",
-      "strong_green",
-      "moderate_green",
-      "dark_grayish_olive_green",
-      "moderate_olive_green",
       "grayish_olive_green",
-      "strong_olive_green",
-      "grayish_green",
-      "deep_yellow_green",
-      "vivid_green",
-      "moderate_yellowish_green",
-      "strong_yellowish_green",
-      "moderate_yellow_green",
       "grayish_yellow_green",
-      "strong_yellow_green"
+      "moderate_olive_green"
      ],
      "акцент": [
       "strong_purplish_red",
@@ -2228,6 +3312,44 @@
       "vivid_orange",
       "brilliant_orange"
      ],
+     "темне": [
+      "greenish_black",
+      "olive_black",
+      "bluish_black",
+      "black",
+      "blackish_blue",
+      "dark_grayish_olive_green",
+      "dark_grayish_olive",
+      "dark_grayish_green",
+      "purplish_black",
+      "brownish_black",
+      "dark_grayish_blue",
+      "dark_olive_green",
+      "reddish_black",
+      "dark_olive",
+      "dark_olive_brown",
+      "dark_grayish_yellowish_brown",
+      "dark_blue",
+      "dark_grayish_brown",
+      "deep_olive_green",
+      "deep_green",
+      "dark_purplish_blue",
+      "very_deep_yellowish_green",
+      "very_deep_purplish_red",
+      "dark_yellowish_brown",
+      "deep_purplish_red",
+      "very_deep_reddish_purple",
+      "deep_blue",
+      "deep_reddish_purple",
+      "dark_brown",
+      "deep_yellowish_brown",
+      "deep_brown",
+      "deep_reddish_brown",
+      "very_deep_red",
+      "strong_reddish_brown",
+      "deep_red",
+      "vivid_red"
+     ],
      "світле": [
       "light_gray",
       "pinkish_gray",
@@ -2245,81 +3367,115 @@
       "purplish_white",
       "bluish_white",
       "pale_pink",
-      "light_olive_gray",
-      "light_grayish_olive",
-      "light_brownish_gray",
-      "medium_gray",
-      "light_grayish_brown",
-      "greenish_gray",
-      "reddish_gray",
-      "bluish_gray",
-      "purplish_gray",
-      "light_brown",
       "brilliant_yellowish_green",
       "strong_yellowish_pink",
       "brilliant_orange",
       "brilliant_green",
       "strong_orange",
-      "grayish_yellowish_brown",
       "strong_pink",
-      "light_olive",
       "vivid_yellowish_pink",
-      "strong_yellowish_green",
-      "light_olive_brown",
       "vivid_orange",
-      "moderate_yellowish_brown",
       "vivid_yellowish_green",
-      "brownish_orange",
       "deep_yellowish_pink",
       "vivid_pink",
       "deep_pink",
-      "strong_reddish_orange",
       "brilliant_purplish_pink",
-      "deep_orange",
-      "strong_yellowish_brown",
-      "vivid_reddish_orange",
       "deep_purplish_pink",
-      "strong_purplish_pink",
-      "strong_green",
-      "vivid_green",
-      "olive_gray",
-      "grayish_olive",
-      "brownish_gray",
-      "grayish_olive_green",
-      "dark_gray",
-      "dark_greenish_gray",
-      "grayish_brown",
-      "strong_red",
-      "dark_reddish_gray",
-      "dark_bluish_gray",
-      "dark_purplish_gray",
-      "moderate_olive",
-      "moderate_brown",
-      "moderate_olive_green",
-      "moderate_olive_brown",
-      "deep_reddish_orange",
-      "strong_purplish_red",
-      "strong_brown",
-      "strong_reddish_purple",
-      "deep_yellowish_green",
-      "vivid_reddish_purple"
+      "strong_purplish_pink"
+     ]
+    },
+    "повідомлення": {
+     "kind": "ready_palette_why",
+     "statements": [
+      {
+       "code": "palette_base_echoes_eyes",
+       "values": {
+        "role": "base",
+        "feature": "eyes"
+       },
+       "recipient": "woman",
+       "source": "unknown",
+       "choice": "unknown",
+       "rank": null,
+       "item_ids": [],
+       "key": "s_b3b65dd78e426e55e06d7107"
+      },
+      {
+       "code": "palette_accent_scheme_partner",
+       "values": {
+        "role": "accent",
+        "feature": "eyes"
+       },
+       "recipient": "woman",
+       "source": "unknown",
+       "choice": "unknown",
+       "rank": null,
+       "item_ids": [],
+       "key": "s_eaa0911831ab0df29bab1298"
+      },
+      {
+       "code": "palette_dark_from_face",
+       "values": {
+        "role": "dark",
+        "feature": "hair"
+       },
+       "recipient": "woman",
+       "source": "unknown",
+       "choice": "unknown",
+       "rank": null,
+       "item_ids": [],
+       "key": "s_666dcc7a44fc4adb7942d0c5"
+      },
+      {
+       "code": "palette_light_from_face",
+       "values": {
+        "role": "light",
+        "feature": "skin"
+       },
+       "recipient": "woman",
+       "source": "unknown",
+       "choice": "unknown",
+       "rank": null,
+       "item_ids": [],
+       "key": "s_b8ab652f7a364551624653aa"
+      },
+      {
+       "code": "palette_saturation_from_clarity",
+       "values": {
+        "role": "accent"
+       },
+       "recipient": "woman",
+       "source": "unknown",
+       "choice": "unknown",
+       "rank": null,
+       "item_ids": [],
+       "key": "s_7229f3c21400e2c1c0e05698"
+      }
      ]
     }
    },
    {
-    "ід": "triad-deep_green-deep_reddish_orange",
+    "ід": "triad-grayish_green-deep_reddish_orange",
     "вибір": {
      "схема": "тріада",
-     "база": "deep_green",
+     "база": "grayish_green",
      "гама": "насичені",
+     "темне": "blackish_green",
+     "світле": "yellowish_gray",
      "акцент": "deep_reddish_orange"
     },
     "кольори": [
      {
       "роль": "основа",
-      "ключ": "deep_green",
-      "назва": "глибокий зелений",
-      "hex": "#00462a"
+      "ключ": "grayish_green",
+      "назва": "сіруватий зелений",
+      "hex": "#5c716a"
+     },
+     {
+      "роль": "темне",
+      "ключ": "blackish_green",
+      "назва": "чорнуватий зелений",
+      "hex": "#16211d"
      },
      {
       "роль": "світле",
@@ -2339,113 +3495,48 @@
       "код": "palette_base_echoes_eyes",
       "роль": "основа",
       "риса": "очі",
-      "джерело": "model_hex",
-      "речення": "Основа повторює колір твоїх очей."
+      "джерело": "model_hex"
      },
      {
       "код": "palette_accent_scheme_partner",
       "роль": "акцент",
       "риса": "очі",
-      "джерело": "model_hex",
-      "речення": "Акцент — пара до основи за цією схемою."
+      "джерело": "model_hex"
+     },
+     {
+      "код": "palette_dark_from_face",
+      "роль": "темне",
+      "риса": "волосся",
+      "джерело": "model_code"
      },
      {
       "код": "palette_light_from_face",
       "роль": "світле",
       "риса": "шкіра",
-      "джерело": "model_code",
-      "речення": "Світлий колір орієнтується на найсвітліше у твоєму обличчі — твоя шкіра."
+      "джерело": "model_code"
      },
      {
       "код": "palette_saturation_from_clarity",
       "роль": "акцент",
       "риса": "ясність",
-      "джерело": "model_code",
-      "речення": "Насиченість акценту така, як у кольорах твого обличчя."
+      "джерело": "model_code"
      }
     ],
     "заміни": {
      "основа": [
-      "dark_green",
-      "very_deep_yellowish_green",
-      "very_dark_green",
-      "very_dark_yellowish_green",
-      "deep_bluish_green",
-      "dark_bluish_green",
-      "dark_yellowish_green",
-      "very_dark_bluish_green",
-      "deep_yellowish_green",
-      "deep_olive_green",
-      "dark_olive_green",
-      "strong_green",
-      "moderate_green",
-      "dark_grayish_olive_green",
-      "strong_bluish_green",
-      "moderate_olive_green",
       "grayish_olive_green",
-      "moderate_bluish_green",
-      "strong_olive_green",
-      "grayish_green",
       "grayish_olive",
-      "deep_yellow_green",
-      "vivid_green",
-      "vivid_bluish_green",
-      "dark_blue",
-      "moderate_yellowish_green",
-      "strong_yellowish_green",
-      "grayish_purplish_blue",
-      "deep_blue",
-      "moderate_blue",
-      "dark_purplish_blue",
-      "grayish_violet",
       "light_grayish_olive",
-      "blackish_purple",
-      "moderate_purplish_blue",
-      "dark_violet",
-      "strong_blue",
-      "dark_grayish_purple",
-      "moderate_yellow_green",
-      "moderate_violet",
       "grayish_yellow_green",
-      "dark_purple",
-      "deep_purplish_blue",
-      "vivid_blue",
-      "very_dark_purple",
-      "strong_yellow_green",
-      "grayish_purple",
-      "strong_purplish_blue",
-      "strong_violet",
-      "dark_greenish_yellow",
-      "very_dark_reddish_purple",
-      "deep_violet",
-      "dark_reddish_purple",
+      "moderate_olive_green",
       "pale_purplish_blue",
-      "deep_purple",
-      "moderate_purple",
-      "deep_greenish_yellow",
-      "very_deep_purple",
+      "grayish_purplish_blue",
+      "grayish_purple",
       "pale_violet",
+      "grayish_violet",
       "grayish_reddish_purple",
-      "vivid_purplish_blue",
-      "light_purplish_blue",
-      "very_deep_reddish_purple",
-      "vivid_violet",
-      "very_dark_purplish_red",
-      "strong_purple",
-      "deep_reddish_purple",
-      "vivid_purple",
-      "light_violet",
-      "moderate_reddish_purple",
-      "brilliant_purplish_blue",
-      "very_deep_purplish_red",
-      "brilliant_violet",
-      "strong_reddish_purple",
-      "vivid_reddish_purple",
-      "pale_reddish_purple",
-      "dark_purplish_red",
-      "light_reddish_purple",
-      "deep_purplish_red",
-      "deep_purplish_pink"
+      "dark_grayish_purple",
+      "pale_reddish_purple"
      ],
      "акцент": [
       "strong_reddish_brown",
@@ -2488,6 +3579,50 @@
       "brilliant_purple",
       "vivid_violet"
      ],
+     "темне": [
+      "greenish_black",
+      "olive_black",
+      "bluish_black",
+      "black",
+      "blackish_blue",
+      "dark_grayish_olive_green",
+      "dark_grayish_olive",
+      "dark_grayish_green",
+      "purplish_black",
+      "brownish_black",
+      "dark_grayish_blue",
+      "dark_olive_green",
+      "reddish_black",
+      "dark_olive",
+      "dark_olive_brown",
+      "dark_grayish_yellowish_brown",
+      "dark_blue",
+      "dark_grayish_brown",
+      "deep_olive_green",
+      "deep_green",
+      "dark_purplish_blue",
+      "very_deep_yellowish_green",
+      "very_deep_purplish_red",
+      "dark_yellowish_brown",
+      "deep_purplish_red",
+      "very_deep_reddish_purple",
+      "deep_blue",
+      "very_deep_purple",
+      "deep_reddish_purple",
+      "deep_purplish_blue",
+      "dark_brown",
+      "deep_violet",
+      "deep_purple",
+      "deep_yellowish_brown",
+      "deep_brown",
+      "vivid_violet",
+      "vivid_purplish_blue",
+      "deep_reddish_brown",
+      "very_deep_red",
+      "strong_reddish_brown",
+      "deep_red",
+      "vivid_red"
+     ],
      "світле": [
       "light_gray",
       "pinkish_gray",
@@ -2505,75 +3640,98 @@
       "purplish_white",
       "bluish_white",
       "pale_pink",
-      "light_olive_gray",
-      "light_grayish_olive",
-      "light_brownish_gray",
-      "medium_gray",
-      "light_grayish_brown",
-      "greenish_gray",
-      "reddish_gray",
-      "bluish_gray",
-      "purplish_gray",
-      "light_brown",
       "brilliant_yellowish_green",
       "strong_yellowish_pink",
       "brilliant_orange",
       "brilliant_green",
       "strong_orange",
-      "grayish_yellowish_brown",
       "strong_pink",
-      "light_olive",
       "vivid_yellowish_pink",
-      "strong_yellowish_green",
-      "light_olive_brown",
       "vivid_orange",
-      "moderate_yellowish_brown",
       "vivid_yellowish_green",
-      "brownish_orange",
       "deep_yellowish_pink",
       "vivid_pink",
       "deep_pink",
-      "strong_reddish_orange",
       "brilliant_purplish_pink",
-      "deep_orange",
-      "strong_yellowish_brown",
-      "vivid_reddish_orange",
       "deep_purplish_pink",
       "brilliant_purple",
       "strong_purplish_pink",
-      "strong_green",
-      "brilliant_violet",
-      "vivid_green",
-      "olive_gray",
-      "grayish_olive",
-      "brownish_gray",
-      "grayish_olive_green",
-      "dark_gray",
-      "dark_greenish_gray",
-      "grayish_brown",
-      "strong_red",
-      "dark_reddish_gray",
-      "dark_bluish_gray",
-      "dark_purplish_gray",
-      "moderate_olive",
-      "moderate_brown",
-      "moderate_olive_green",
-      "moderate_olive_brown",
-      "strong_purplish_red",
-      "strong_brown",
-      "strong_reddish_purple",
-      "strong_purple",
-      "deep_yellowish_green",
-      "strong_purplish_blue",
-      "vivid_purplish_red",
-      "vivid_reddish_purple"
+      "brilliant_violet"
+     ]
+    },
+    "повідомлення": {
+     "kind": "ready_palette_why",
+     "statements": [
+      {
+       "code": "palette_base_echoes_eyes",
+       "values": {
+        "role": "base",
+        "feature": "eyes"
+       },
+       "recipient": "woman",
+       "source": "unknown",
+       "choice": "unknown",
+       "rank": null,
+       "item_ids": [],
+       "key": "s_b3b65dd78e426e55e06d7107"
+      },
+      {
+       "code": "palette_accent_scheme_partner",
+       "values": {
+        "role": "accent",
+        "feature": "eyes"
+       },
+       "recipient": "woman",
+       "source": "unknown",
+       "choice": "unknown",
+       "rank": null,
+       "item_ids": [],
+       "key": "s_eaa0911831ab0df29bab1298"
+      },
+      {
+       "code": "palette_dark_from_face",
+       "values": {
+        "role": "dark",
+        "feature": "hair"
+       },
+       "recipient": "woman",
+       "source": "unknown",
+       "choice": "unknown",
+       "rank": null,
+       "item_ids": [],
+       "key": "s_666dcc7a44fc4adb7942d0c5"
+      },
+      {
+       "code": "palette_light_from_face",
+       "values": {
+        "role": "light",
+        "feature": "skin"
+       },
+       "recipient": "woman",
+       "source": "unknown",
+       "choice": "unknown",
+       "rank": null,
+       "item_ids": [],
+       "key": "s_b8ab652f7a364551624653aa"
+      },
+      {
+       "code": "palette_saturation_from_clarity",
+       "values": {
+        "role": "accent"
+       },
+       "recipient": "woman",
+       "source": "unknown",
+       "choice": "unknown",
+       "rank": null,
+       "item_ids": [],
+       "key": "s_7229f3c21400e2c1c0e05698"
+      }
      ]
     }
    }
   ],
   "готові_брак": {
    "код": "palette_ready_partial",
-   "речення": "Палітри зібрано з того, що відомо.",
    "риси": [
     {
      "риса": "підтон",
@@ -2581,33 +3739,55 @@
       "білий",
       "метал"
      ],
-     "код": "palette_undertone_unknown",
-     "речення": "Невідомо, теплий чи холодний підтон шкіри."
+     "код": "palette_undertone_unknown"
     }
-   ]
-  }
+   ],
+   "повідомлення": {
+    "kind": "ready_palettes_missing",
+    "statements": [
+     {
+      "code": "palette_ready_partial",
+      "values": {},
+      "recipient": "woman",
+      "source": "unknown",
+      "choice": "unknown",
+      "rank": null,
+      "item_ids": [],
+      "key": "s_7c2a16e09e8cf81c75c0ca61"
+     },
+     {
+      "code": "palette_undertone_unknown",
+      "values": {},
+      "recipient": "woman",
+      "source": "unknown",
+      "choice": "unknown",
+      "rank": null,
+      "item_ids": [],
+      "key": "s_355894ade7a94d35844d7e11"
+     }
+    ]
+   }
+  },
+  "взята": null
  },
  "без рис": {
   "готові": [],
   "готові_брак": {
    "код": "palette_traits_missing",
-   "речення": "Щоб зібрати палітру для тебе, бракує кольорів твого обличчя.",
    "риси": [
     {
      "риса": "очі",
      "ролі": [
       "акцент"
      ],
-     "код": "palette_eyes_unknown",
-     "речення": "Невідомий колір очей."
+     "код": "palette_eyes_unknown"
     },
     {
      "риса": "волосся",
      "ролі": [
       "основа"
      ],
-     "код": "palette_hair_unknown",
-     "речення": "Невідомий колір волосся."
+     "код": "palette_hair_unknown"
     },
     {
      "риса": "підтон",
@@ -2615,10 +3795,59 @@
       "білий",
       "метал"
      ],
-     "код": "palette_undertone_unknown",
-     "речення": "Невідомо, теплий чи холодний підтон шкіри."
+     "код": "palette_undertone_unknown"
     }
-   ]
-  }
+   ],
+   "повідомлення": {
+    "kind": "ready_palettes_missing",
+    "statements": [
+     {
+      "code": "palette_traits_missing",
+      "values": {},
+      "recipient": "woman",
+      "source": "unknown",
+      "choice": "unknown",
+      "rank": null,
+      "item_ids": [],
+      "key": "s_ff72b26ba7db8757c892222a"
+     },
+     {
+      "code": "palette_eyes_unknown",
+      "values": {
+       "feature": "eyes"
+      },
+      "recipient": "woman",
+      "source": "unknown",
+      "choice": "unknown",
+      "rank": null,
+      "item_ids": [],
+      "key": "s_2deab4451b2fb1f4a3efd6bc"
+     },
+     {
+      "code": "palette_hair_unknown",
+      "values": {
+       "feature": "hair"
+      },
+      "recipient": "woman",
+      "source": "unknown",
+      "choice": "unknown",
+      "rank": null,
+      "item_ids": [],
+      "key": "s_0e424b2c107b262f96763698"
+     },
+     {
+      "code": "palette_undertone_unknown",
+      "values": {},
+      "recipient": "woman",
+      "source": "unknown",
+      "choice": "unknown",
+      "rank": null,
+      "item_ids": [],
+      "key": "s_355894ade7a94d35844d7e11"
+     }
+    ]
+   }
+  },
+  "взята": null
  }
 }

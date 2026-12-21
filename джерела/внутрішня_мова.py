@@ -802,6 +802,9 @@ assert set(ПОТРЕБИ) == set(ТАБЛИЦЯ["need"])
     "palette_stylist_choice": "рядок на екрані «Палітра» про те, що вона лишила стилістці: що "
                               "стилістка обрала під цей вихід і чому, і що обрати інше можна самій",
     "palette_rarer_scheme": "пояснення біля плитки схеми; рідкість і вибір називай лише за заявами та їхніми полями",
+    "ready_palette_why": "одне речення на картці готової палітри: чому ці кольори — її. Кольорів не називай: їх видно поруч",
+    "ready_palettes_missing": "рядок біля готових палітр: чого про її кольори не знаємо й тому чого в палітрах нема, "
+                              "або чому палітр нема зовсім",
     "card_scheme": "рядок на картці образу про обіцянку схеми палітри",
     "card_occasion": "рядок на картці образу про те, що зроблено для цієї нагоди",
     "card_wear_cost": "рядок на картці образу про ціну носіння за цей вихід",
@@ -909,6 +912,49 @@ def _опис_keep_by():
     "palette_choice_part": "the current state of this palette part: part is scheme, base or saturation; "
                            "values.value is its actual value, or null while pending; choice is its author. "
                            "State only this part, do not invent a future choice after it has been made.",
+    # Готові палітри (#6708): підстави кожного кольору й чого бракує; рахує `ядро/готові_палітри.py`.
+    "palette_base_echoes_hair": "the base colour of this ready palette repeats her hair colour",
+    "palette_base_grey_hair": "the base is a grey neutral because her hair is grey: it is softer on her than black or brown",
+    "palette_base_hair_lightness_undertone": "the base is as light or dark as her hair but without its warm tone, "
+                                             "because her skin undertone is cool",
+    "palette_base_hair_lightness": "the base is as light or dark as her hair",
+    "palette_base_echoes_eyes": "the base repeats her eye colour",
+    "palette_base_her_word": "she named the base colour herself",
+    "palette_accent_echoes_eyes": "the accent repeats her eye colour",
+    "palette_accent_scheme_partner": "the accent is the partner colour that this palette's scheme gives to the base",
+    "palette_accent_her_word": "she named the accent colour herself",
+    "palette_accent_muted_low_contrast": "the accent is muted because the light-dark contrast of her features is low",
+    "palette_accent_muted_opposite": "the accent is muted because the base is already a strong colour of a far "
+                                     "family: only one of the two may be loud",
+    "palette_saturation_from_clarity": "the accent is as saturated as the colours of her own features",
+    "palette_saturation_her_word": "she named the saturation herself",
+    "palette_saturation_from_her_base": "the accent is as saturated as the base she named",
+    "palette_dark_from_face": "the dark colour is about as dark as the darkest of her features (values.feature: hair, "
+                              "eyes or skin)",
+    "palette_light_from_face": "the light colour is about as light as the lightest of her features (values.feature: "
+                               "hair, eyes or skin)",
+    "palette_white_her_word": "the white is the one she said suits her",
+    "palette_white_either": "she sees no difference between creamy and pure white on herself: either works",
+    "palette_white_from_undertone": "the white follows her skin undertone",
+    "palette_metal_her_word": "she named the jewellery metal herself",
+    "palette_metal_either": "both gold and silver suit her",
+    "palette_metal_from_undertone": "the jewellery metal follows her skin undertone",
+    "palette_contrast_boundary": "the light-dark contrast of her features is between two levels, so she is offered both "
+                                 "a calm one-colour palette and one with an accent",
+    "palette_contrast_low": "the light-dark contrast of her features is low and this calm palette repeats it",
+    "palette_contrast_high": "the light-dark contrast of her features is high and this palette with an accent repeats it",
+    "palette_contrast_lips": "her lip colour today raises the contrast of her face by one step, so the dark (values.role: "
+                             "dark) or light colour of this palette goes one step further",
+    "palette_traits_missing": "no ready palette could be put together: too little is known about her colouring",
+    "palette_words_conflict": "no ready palette: the scheme and colours she chose do not fit together; changing the "
+                              "scheme or one of the colours helps",
+    "palette_ready_partial": "the ready palettes lack some roles because part of her colouring is unknown",
+    "palette_eyes_unknown": "her eye colour is unknown, so no accent can repeat it",
+    "palette_eyes_without_hue": "her eyes have no single hue, so no accent repeats them",
+    "palette_hair_unknown": "her hair colour is unknown, so there is no base from it",
+    "palette_hair_changed": "her hair colour has changed and the new one is unknown, so there is no base from it",
+    "palette_undertone_unknown": "whether her skin undertone is warm or cool is unknown, so no white and no metal are "
+                                 "named; saying which white or metal suits her fills this",
     # Причини мети (3841): означення тільки на межі моделі, факти лишаються кодами.
     "goal_default_no_weights": "no goal weights were supplied: flatter is the system default, not her choice. "
                                "It assumes she wants to please; this is not neutral or universal (theme-6 1.6)",
@@ -3972,76 +4018,6 @@ def визначення_заяв(коди):
     не губиться мовчки — він стоїть у словнику з `None`, і `тест_протоколу.py` цього не пускає."""
     return {к: ЗАЯВИ.get(к) for к in dict.fromkeys(коди)}
 
-
-
-# ПІДСТАВИ ГОТОВОЇ ПАЛІТРИ (#6708): код → (визначення для стилістки, речення їй). Рахує `ядро/готові_палітри.py`; у
-# реченні `{риса}` — слова `РИСИ_ПАЛІТРИ`. Словник окремий від `ЗАЯВИ`: у схему дроту моделей не йде.
-РИСИ_ПАЛІТРИ = {"волосся": "твоє волосся", "очі": "твої очі", "шкіра": "твоя шкіра"}
-ПІДСТАВИ_ПАЛІТРИ = {
- "palette_base_echoes_hair": ("the base neutral repeats her hair colour",
-                              "Основа повторює колір твого волосся."),
- "palette_base_grey_hair": ("her hair is grey: a grey neutral replaces black and brown as the base",
-                            "Основа сіра, як твоя сивина: вона м'якша за чорне й коричневе."),
- "palette_base_hair_lightness_undertone": ("the base keeps the lightness of her hair, not its warm tone, because her "
-                                           "skin undertone is cool",
-                                           "Основа така ж світла чи темна, як твоє волосся, але без його теплого тону: "
-                                           "підтон шкіри в тебе холодний."),
- "palette_base_hair_lightness": ("the base neutral has the lightness of her hair",
-                                 "Основа така ж світла чи темна, як твоє волосся."),
- "palette_base_echoes_eyes": ("the base repeats her eye colour", "Основа повторює колір твоїх очей."),
- "palette_base_her_word": ("she named the base colour herself", "Основу назвала ти."),
- "palette_accent_echoes_eyes": ("the accent repeats her eye colour", "Акцент повторює колір твоїх очей."),
- "palette_accent_scheme_partner": ("the accent is the partner colour the scheme gives to the base",
-                                   "Акцент — пара до основи за цією схемою."),
- "palette_accent_her_word": ("she named the accent colour herself", "Колір акценту назвала ти."),
- "palette_accent_muted_low_contrast": ("the accent is muted because the contrast of her features is low",
-                                       "Акцент приглушений: контраст твоїх рис м'який."),
- "palette_saturation_from_clarity": ("the accent is as saturated as the colours of her features",
-                                     "Насиченість акценту така, як у кольорах твого обличчя."),
- "palette_saturation_her_word": ("she named the saturation herself", "Насиченість вибрала ти."),
- "palette_saturation_from_her_base": ("the accent is as saturated as the base she named",
-                                      "Насиченість акценту така, як в основи, яку назвала ти."),
- "palette_dark_from_face": ("the dark colour is taken from the darkest of her features",
-                            "Темний колір орієнтується на найтемніше у твоєму обличчі — {риса}."),
- "palette_light_from_face": ("the light colour is taken from the lightest of her features",
-                             "Світлий колір орієнтується на найсвітліше у твоєму обличчі — {риса}."),
- "palette_white_her_word": ("the white is the one she said suits her", "Білий той, який ти назвала своїм."),
- "palette_white_either": ("she sees no difference between warm and cool white: either works",
-                          "Тобі пасує і молочний, і чисто-білий: різниці ти не бачиш."),
- "palette_white_from_undertone": ("the white follows her skin undertone", "Білий — за підтоном твоєї шкіри."),
- "palette_metal_her_word": ("she named the metal herself", "Метал назвала ти."),
- "palette_metal_either": ("both gold and silver suit her", "Тобі пасують і золото, і срібло."),
- "palette_metal_from_undertone": ("the metal follows her skin undertone", "Метал — за підтоном твоєї шкіри."),
- "palette_contrast_boundary": ("the contrast of her features is on the boundary: both the tonal scheme and neutrals "
-                               "with an accent are offered",
-                               "Контраст твоїх рис на межі, тож є і спокійна палітра, і палітра з акцентом."),
- "palette_contrast_low": ("the contrast of her features is low: a tonal scheme repeats it",
-                          "Контраст твоїх рис м'який, і палітра його повторює."),
- "palette_contrast_high": ("the contrast of her features is high: neutrals with an accent repeat it",
-                           "Контраст твоїх рис виразний, і палітра його повторює."),
-}
-# ЧОГО БРАКУЄ ГОТОВІЙ ПАЛІТРІ: та сама пара; `palette_traits_missing` — палітр нема, `palette_ready_partial` — є не всі ролі.
-БРАК_ПАЛІТРИ = {
- "palette_traits_missing": ("no ready palette: too little is known about her colouring",
-                            "Щоб зібрати палітру для тебе, бракує кольорів твого обличчя."),
- "palette_words_conflict": ("no ready palette: her own words about the palette do not fit together in one scheme",
-                            "Те, що ти вибрала для палітри, разом не сходиться: зміни схему або один із кольорів."),
- "palette_ready_partial": ("ready palettes lack some roles: part of her colouring is unknown",
-                           "Палітри зібрано з того, що відомо."),
- "palette_eyes_unknown": ("her eye colour is unknown", "Невідомий колір очей."),
- "palette_eyes_without_hue": ("her eyes have no single hue an accent could repeat",
-                              "Колір очей не дає одного тону для акценту."),
- "palette_hair_unknown": ("her hair colour is unknown", "Невідомий колір волосся."),
- "palette_hair_changed": ("her hair colour changed and is not measured anew",
-                          "Колір волосся змінився, а нового ще не знаємо."),
- "palette_undertone_unknown": ("her skin undertone is unknown", "Невідомо, теплий чи холодний підтон шкіри."),
-}
-
-
-def речення_палітри(код, риса=None):
-    """Речення їй для підстави чи браку готової палітри."""
-    _, речення = ПІДСТАВИ_ПАЛІТРИ.get(код) or БРАК_ПАЛІТРИ[код]
-    return речення.format(риса=РИСИ_ПАЛІТРИ.get(риса, риса))
 
 
 # ЯРЛИКИ СЛІДУ ПРАВИЛ — КОДИ, А НЕ ФРАЗИ (аудит/ПРОДУКТ.md п.12, кошик В)
