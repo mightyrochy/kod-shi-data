@@ -4,8 +4,8 @@ import re as _re
 
 import колір_простір_риси as cs
 import колір_простір_надійність
-import колір_простір_стеля
-import колір_простір_перетворення as _КПП
+from ядро import вимір_кольору
+from ядро import вимір_кольору as _КПП
 import face_features as _ОЗ
 import колорит_коду as _ККОД
 from statements import НЕВІДОМО
@@ -420,7 +420,7 @@ def перефарбувати(hex_, L=None):
 def hex_lch(L, C, h):
     """hex із LCh; хрома обрізається стелею `cs.c_max`, щоб колір був відтворюваний. Перетворення — модуля
     (`lab_з_lch`, `hex_з_lab`: канал обрізано до [0, 1] до округлення — те саме число, що обрізати після)."""
-    return _КПП.hex_з_lab(_КПП.lab_з_lch(L, min(C, колір_простір_стеля.c_max(L, h)), h))
+    return _КПП.hex_з_lab(_КПП.lab_з_lch(L, min(C, вимір_кольору.c_max(L, h)), h))
 
 
 def чипи(_вхід=None):
