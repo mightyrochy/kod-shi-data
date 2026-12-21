@@ -8,6 +8,7 @@
 """
 import argparse
 import collections
+import gzip
 import json
 from pathlib import Path
 import sys
@@ -20,7 +21,6 @@ import річ_каталогу as рк
 import складальник as с
 from журнал_карток import прочитати
 from журнал_проходу import коло_дочитано
-from woo_варіанти import читати_json_gz, писати_json_gz
 
 ТУТ = Path(__file__).resolve().parent
 ДЖЕРЕЛА = ТУТ.parent / "джерела"
@@ -65,14 +65,15 @@ def зняти_кадри(речі, секунд):
 def прибрати_виміри(ід_зниклих):
     """Знімає збагачення й виміри кадрів зниклих речей."""
     for ім, гілка in (("каталог_збагачення.json.gz", None), ("каталог_кадри.json.gz", "записи")):
-        шлях = str(ДЖЕРЕЛА / ім)
-        дані = читати_json_gz(шлях)
+        шлях = ДЖЕРЕЛА / ім
+        дані = json.loads(gzip.decompress(шлях.read_bytes()))
         виміри = дані[гілка] if гілка else дані
         зайві = [к for к in виміри if к.split("@")[0] in ід_зниклих]
         for к in зайві:
             del виміри[к]
         if зайві:
-            писати_json_gz(дані, шлях, **({} if гілка else {"sort_keys": True, "separators": (",", ":")}))
+            вид = {} if гілка else {"sort_keys": True, "separators": (",", ":")}
+            шлях.write_bytes(gzip.compress(json.dumps(дані, ensure_ascii=False, **вид).encode("utf-8"), 9, mtime=0))
 
 
 def текст_звіту(звіт):

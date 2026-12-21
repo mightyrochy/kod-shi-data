@@ -2434,6 +2434,22 @@ def факти_woo(т, база, рецепт=None, нормувати_кадр=
                  артикул=(т.get("sku") or None), group_id=str(т.get("parent") or т.get("id") or ""))]
 
 
+def факти_платформи(домен, т, база):
+    """Товар JSON Shopify чи Woo → (факти за варіантами, чи слова кольорів і кадри дослівні з платформи).
+
+    Крамниця Woo з рецептом кольору, чий товар прийшов без варіацій, — (None, False): чий кадр, невідомо.
+    """
+    if "variants" in т:
+        from shopify_варіанти import читати_рецепти
+        рецепт = читати_рецепти().get(домен)
+        return факти_shopify(т, база, рецепт), рецепт is not None
+    рецепт = woo_рецепт(домен)
+    дослівно = варіанти_woo(т, база, рецепт) is not None
+    if рецепт and not дослівно and any((а.get("taxonomy") or а.get("name")) == рецепт["колір"] for а in т.get("attributes") or []):
+        return None, False
+    return факти_woo(т, база, рецепт), дослівно
+
+
 def атр_назва(т, таксономія):
     """Напис атрибута (його `name`) за кодом таксономії — щоб не класти колір двічі в сирі характеристики."""
     return next((a.get("name") for a in т.get("attributes") or [] if a.get("taxonomy") == таксономія), None)
