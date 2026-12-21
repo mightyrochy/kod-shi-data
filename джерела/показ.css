@@ -848,6 +848,8 @@ img.образ{max-width:100%;border:1px solid var(--межа);display:block}
 .полотно .перегляд-відкрити{display:block;max-width:100%;padding:0;border:0;background:none;clip-path:none;cursor:zoom-in}
 .полотно .перегляд-відкрити::after{display:none}
 .не-вийшло{padding:6px 18px 0;color:var(--олівець);font-size:15px;line-height:1.5}
+/* «Повторити» під причиною збою — з тим самим полем, що й текст картки */
+.studio .картка>button.studio-primary{margin:12px 18px 0}
 /* змінна пара під ціною каблука (рядок 181): вигляд рядка речі, але окремим блоком —
    не в образі, не в «Разом», не в колажі, без «не ця» */
 .змінна-пара{padding:2px 18px 0}
@@ -980,7 +982,7 @@ pre{background:var(--аркуш);border:1px solid var(--межа);padding:12px;
   
   #біб-список{display:grid;grid-template-columns:1fr 1fr;gap:10px}
   /* картка образу — колаж ліворуч, речі й слово стилістки праворуч */
-  .картка{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);column-gap:8px;align-items:start}
+  .картка:has(>.колаж-поле){display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);column-gap:8px;align-items:start}
   .картка>*{grid-column:2}
   .картка>.к-шапка,.картка>.не-вийшло,.картка>.змінна-пара,.картка>.полотно{grid-column:1/-1}
   .картка>.колаж-поле{grid-column:1;grid-row:2/span 40}
