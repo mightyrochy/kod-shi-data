@@ -220,7 +220,12 @@ from ядро.пошук_покупки import ПАРАМЕТРИ as ПАРАМ�
         "вихід": {"type": "object", "additionalProperties": False, "required": ["done"], "properties": {
             "done": {"type": "boolean", "description": "чи палітру пораховано й обрано все назване"},
             "збій": {"type": "string", "description": "чому палітри нема: кольорів профілю нема чи бракує, збій"},
-            "не_обрано": {"type": "array", "description": "частини, чийого ключа вже нема в ряду"}}},
+            "не_обрано": {"type": "array", "items": {"enum": ["base", "gamut"]},
+                          "description": "частини, чийого ключа вже нема в ряду"},
+            "застосовано": {"type": "object", "additionalProperties": False, "properties": {
+                "base": {"type": "string", "minLength": 1},
+                "gamut": {"type": "string", "minLength": 1}},
+                "description": "застосовані ключі названих частин; stylist передає вибір стилістці"}}},
         "показ": "картка під реплікою: та сама стрічка обраного, що на екрані «Палітра», і гама; без кольорів профілю — "
                  "той самий напис, що на екрані",
         "функція": "обратиПалітруП",
