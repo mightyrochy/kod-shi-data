@@ -14,7 +14,7 @@ import tempfile
 import unittest
 from unittest import mock
 
-ЖНИВАРКА = Path(__file__).resolve().parents[1] / "zhnyvarka"
+ЖНИВАРКА = Path(__file__).resolve().parent
 sys.path.insert(0, str(ЖНИВАРКА))
 import виконавець  # noqa: E402
 import жниварка  # noqa: E402

@@ -374,7 +374,7 @@ jobs:
           update-environment: false
 
       - name: жнива доходять до каталогу (записані сторінки крамниць)
-        working-directory: джерела
+        working-directory: zhnyvarka
         env:
           PYTHON: ${{ steps.zhnyva_python.outputs.python-path }}
         run: |
