@@ -344,7 +344,7 @@ class ЧергаЗаЇїМетою(unittest.TestCase):
 
 
 class РухДня(unittest.TestCase):
-    """K-P0-01: її слово про довгу ходьбу чи спорт — межа; виведений рух і мовчання запису нічого не знімають."""
+    """K-P0-01: її слово про танець, довгу ходьбу чи спорт — межа; виведений рух і мовчання запису нічого не знімають."""
 
     ВУЗЬКА = {"kind": "dress", "length": "mid_calf", "stride_room": "restricted"}
 
@@ -356,12 +356,12 @@ class РухДня(unittest.TestCase):
         сукня = _код("a", "сукня", **self.ВУЗЬКА)
         бюстьє = _код("b", "верх", kind="top", hold_security="may_slip", sleeve_length="sleeveless",
                       neckline={"shape": "sweetheart", "depth": "bust"})
-        for рух in ("walk_a_lot", "sport"):
+        for рух in ("dance", "walk_a_lot", "sport"):
             for р, причина in ((сукня, "narrow_step_on_active_day"), (бюстьє, "may_slip_on_active_day")):
                 with self.subTest(рух=рух, ід=р.ід):
                     в, вісь = self._вісь(р, _дня(рух=рух))
                     self.assertEqual((в.вирок, вісь), (НЕ, (НЕ, причина)))
-        for рух in ("sit", "walk", "dance"):  # танці — K-PUR-03
+        for рух in ("sit", "walk"):
             self.assertIsNone(self._вісь(сукня, _дня(рух=рух))[1])
 
     def test_не_знає_й_мовчить(self):
