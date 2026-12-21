@@ -52,7 +52,7 @@ _ПОЛЯ_РЕЧІ = {
 # джерело — крамницю — раз називають ключі пулу (`_ключі_пулу`; Посадка, п.4). Колонок кодів, їхніх джерел
 # (`sources`) і стислого рядка нема: жоден факт про річ не йде стилістці двічі.
 _КОЛОНКИ = ("n", "price", "kind", "description", "warmth", "dressiness", "register", "scheme_colour", "garment_length",
-            "shop_measurements", "shop_composition", "shop_weather", "reason")
+            "shop_measurements", "shop_composition", "shop_weather", "notes", "reason")
 # Колонки, які рядок пулу несе завжди: номер, ціна, місце й опис — без них речі не назвати, не скласти й не обрати;
 # решта колонок стоїть у запиті, лише коли хоч один надісланий рядок має в ній факт.
 _КОЛОНКИ_ЗАВЖДИ = ("n", "price", "kind", "description")
@@ -117,6 +117,7 @@ def _ключі_пулу(колонки):
         ("shop_weather", "Shop evidence for weather: season, insulation, filling or water resistance. "
                          "Use alongside the warmth estimate. No statement means unknown. "
                          "Warmth does not establish rain protection."),
+        ("notes", "facts about this item for her and today; each is a reason to weigh, never a ban"),
         ("reason", "why this item is here, if known"),
         ("scheme_colour", "what the item's colour is for today's palette scheme: scheme — in a colour family of the "
                           "scheme (and in her chosen saturation); accent — in the accent family of the scheme; "
@@ -749,8 +750,8 @@ def _реєстр(річ):
     return ",".join(f"{стиль}:{_ДОВІРА_ДРОТОМ[довіра]}" for стиль, довіра in пари)
 
 
-def _рядок(н, річ, кандидат):
-    """Кандидат стилістці: опис запису речі й лише те, чого опис не каже (`_КОЛОНКИ`)."""
+def _рядок(н, річ, кандидат, день=None):
+    """Кандидат стилістці: опис запису речі й лише те, чого опис не каже (`_КОЛОНКИ`); без дня позначок про неї нема."""
     колір = кандидат.get("факти_рангу", {}).get("колір")
     return {"n": н, "price": _значення(річ.ціна), "kind": СЛОТИ[річ.слот], "description": _значення(річ.опис),
             "warmth": _тепло(річ), "dressiness": _щабель(річ, "dressiness"),
@@ -760,6 +761,7 @@ def _рядок(н, річ, кандидат):
             "shop_measurements": _компактні_мірки(річ) or "unknown",
             "shop_composition": _склад_крамниці(річ) or "unknown",
             "shop_weather": _погода_крамниці(річ) or "unknown",
+            "notes": слова_правил.позначки(день, річ) if день is not None else [],
             "reason": кандидат["за"] or {"code": "no_reason"}}
 
 
@@ -1317,9 +1319,16 @@ def запит(вид, пул, ситуація, профіль, *, образи
             групи.setdefault(пул.записи[н].слот, []).append(н)
 
     @cache
+    def день_запиту():
+        """День один на запит: його факти від складу, який міряє підгонка, не залежать."""
+        from . import під_день
+
+        return під_день.день(ситуація, профіль=профіль, виконання=пул.виконання)
+
+    @cache
     def сирий(н):
         """Будує рядок кандидата лише для речі, яка знадобилася."""
-        return _рядок(н, пул.записи[н], кандидати[н])
+        return _рядок(н, пул.записи[н], кандидати[н], день_запиту())
 
     @cache
     def стиснений(н):
@@ -1486,13 +1495,6 @@ def запит(вид, пул, ситуація, профіль, *, образи
     @cache
     def має_класи(н):
         return bool(силует.ознаки(пул.записи[н]))
-
-    @cache
-    def день_запиту():
-        """День один на запит: його факти від складу, який міряє підгонка, не залежать."""
-        from . import під_день
-
-        return під_день.день(ситуація, профіль=профіль, виконання=пул.виконання)
 
     if вид != "складання" and not текстова_межа:
         тіло["style_rules"] += слова_правил.для_образів(
@@ -1996,7 +1998,7 @@ def _запит_відбору(вид, пул, ситуація, профіль,
     from . import під_день
 
     день = під_день.день(ситуація, профіль=профіль, виконання=пул.виконання)
-    сирі = {н: _рядок(н, пул.записи[н], кандидати[н]) for н in номери}
+    сирі = {н: _рядок(н, пул.записи[н], кандидати[н], день) for н in номери}
     колонки = _колонки_з_фактом(_КОЛОНКИ, сирі.values())
 
     def рядки(нн):
