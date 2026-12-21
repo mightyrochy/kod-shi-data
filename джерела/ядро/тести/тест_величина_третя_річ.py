@@ -195,8 +195,9 @@ class ТретяРіч(unittest.TestCase):
         # без рядків носіння речей під шаром суд не знає, чи їх видно, — мовчить
         self.assertNotIn("outfit_no_third_piece", {к for _, к, _, _ in величини.заяви(адреси, ситуація, речі)})
         сукня = tuple(величини.заяви({"с": 1}, ситуація, [_елемент("с", "сукня", **_БЕЗ_ІНТЕРЕСУ)]))
-        self.assertEqual([(правило, код, номери) for правило, код, номери, _ in сукня],
-                         [("K-SIL-09", "outfit_dress_alone", (1,))])
+        # сама сукня на мінус десять — ще й легша за погоду, хоч би яка тепла
+        self.assertEqual({(правило, код, номери) for правило, код, номери, _ in сукня},
+                         {("K-SIL-09", "outfit_dress_alone", (1,)), ("K-WEA-01", "outfit_lighter_than_weather", (1,))})
         self.assertEqual(картка.слова_знахідки("outfit_dress_alone", {}), величина.СЛОВА["outfit_dress_alone"])
         self.assertFalse({"outfit_no_third_piece", "outfit_dress_alone"} & величини.З_РЕМОНТОМ)
 
