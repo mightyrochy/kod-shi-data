@@ -80,6 +80,8 @@ function карткаІнструментаП(р){
     const кн = к.appendChild(ел('button', 'текст', 'Так, видалити')); кн.type = 'button'; кн.dataset.ключ = р.ід;
     кн.onclick = () => Екран.відЖінки('збережений-видалити-так', р);
   }
+  else if (р.tool === 'delete_scenario' && р.збій === 'scenario_changed')
+    текстЖінціП(к, ПІДТВЕРДЖЕННЯ_ЗАСТАРІЛО_П);
   else if (р.tool === 'delete_scenario' && р.done)
     текстЖінціП(к, підписЗНазвоюП(['Сценарій «', назва, '» видалено.']), 'tool_scenario_deleted_failed');
   else if (р.tool === 'new_scenario' && р.done)

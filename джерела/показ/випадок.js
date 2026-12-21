@@ -123,6 +123,17 @@ function історіяДіалогуП(стрічка, поточна){
     const д = р.інструмент;
     if (р.хто === 'ші' && д?.tool){
       хід.результат = {tool: д.tool, done: д.done === true};
+      if (д.tool === 'set_palette'){
+        const частини = ['base', 'gamut'];
+        const не = Array.isArray(д.не_обрано) ? частини.filter(к => д.не_обрано.includes(к)) : [];
+        const застосовано = {};
+        for (const к of частини){
+          const ключ = д.застосовано?.[к];
+          if (typeof ключ === 'string' && ключ && !не.includes(к)) застосовано[к] = ключ;
+        }
+        if (Object.keys(застосовано).length) хід.результат.applied = застосовано;
+        if (не.length) хід.результат.not_applied = не;
+      }
       if (д.чекає_підтвердження) хід.результат.awaiting_confirmation = true;
       if (д.name) хід.результат.name = д.name;
       if (Number.isInteger(д.кількість)) хід.результат.count = д.кількість;

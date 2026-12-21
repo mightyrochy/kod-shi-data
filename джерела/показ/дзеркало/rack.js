@@ -12,42 +12,82 @@
   const cache=new Map(),handles=new Map(),products=new Map();
   let picker='',query='',offset=0,seq=0,shown=[],total=0,selectedRecord=null,chosenSide=null,actionSeq=0;
   const future=(key,name)=>b('pair-future',name+' · у планах','',key,'studio-text pair-planned');
+  const absent=new WeakSet();
+  const unreadable=()=>Object.assign(Error('Не вдалося прочитати гардероб і ручні образи. Нічого не змінено. Спробуй відкрити розділ ще раз.'),{rackStorage:true});
+  // Читаємо і значення, і наявність ключа в одній транзакції.
+  async function storage(p,edit){
+    const id=key(p);
+    try{
+      const db=await дб();
+      return await new Promise((ok,no)=>{
+        const tx=db.transaction('кв',edit?'readwrite':'readonly');
+        let state;
+        tx.oncomplete=()=>ok(state);
+        tx.onabort=()=>no(unreadable());
+        const store=tx.objectStore('кв'),get=store.get(id);
+        function use(value,missing){
+          try{
+            if(missing){
+              state=blank();
+              absent.add(state);
+            }else{
+              if(value?.version!==1||!Array.isArray(value.closet)||!Array.isArray(value.saved)||
+                !Array.isArray(value.outfit?.sets?.[0])||!Array.isArray(value.outfit.sets[1])||!value.compare)
+                throw unreadable();
+              state=value;
+            }
+            if(edit){
+              edit(state);
+              state.revision=makeId();
+              store.put(state,id);
+              absent.delete(state);
+            }
+          }catch(err){no(err);tx.abort();}
+        }
+        get.onsuccess=()=>{
+          if(get.result!==undefined)use(get.result,false);
+          else{
+            try{
+              const exists=store.getKey(id);
+              exists.onsuccess=()=>use(undefined,exists.result===undefined);
+            }catch{no(unreadable());tx.abort();}
+          }
+        };
+      });
+    }catch(err){
+      cache.delete(p);
+      throw err?.rackStorage||err?.stale ? err : err instanceof Error ? err : unreadable();
+    }
+  }
   async function load(p){
-    if(!p)return blank();
+    if(!p)throw Error('Профіль ще завантажується.');
     if(!cache.has(p)&&!handles.has(p)){
-      const promise=читатиКв(key(p)).then(v=>{if(!cache.has(p))cache.set(p,v?.version===1?v:blank());return cache.get(p);}).finally(()=>handles.delete(p));
+      const promise=storage(p).then(v=>{
+        if(!cache.has(p))cache.set(p,v);
+        return cache.get(p);
+      }).finally(()=>handles.delete(p));
       handles.set(p,promise);
     }
     return cache.get(p)||handles.get(p);
   }
-  // Звіряємо саме стан, на якому була показана дія, у транзакції запису.
+  // Звіряємо показаний стан і змінюємо запис лише після успішного читання в транзакції.
   async function change(edit,p,expected=cache.get(p)){
     if(!p)throw Error('Профіль ще завантажується.');
     expected ||= await load(p);
-    const db=await дб();
-    return new Promise((ok,no)=>{
-      const tx=db.transaction('кв','readwrite'),store=tx.objectStore('кв'),get=store.get(key(p));let updated;
-      get.onsuccess=()=>{
-        try{
-          updated=get.result?.version===1?get.result:blank();
-          if(p!==R.activeProfile())throw Error('Профіль змінився.');
-          if(updated.revision!==expected.revision){
-            cache.delete(p);
-            throw Object.assign(Error('Дані змінилися. Відкрий розділ ще раз.'),{stale:true});
-          }
-          edit(updated);
-          updated.revision=makeId();
-          store.put(updated,key(p));
-        }catch(err){tx.abort();no(err);}
-      };
-      tx.oncomplete=()=>{cache.set(p,updated);ok(updated);};tx.onerror=()=>no(tx.error);tx.onabort=()=>no(tx.error||Error('Не вдалося зберегти.'));
+    const updated=await storage(p,state=>{
+      if(p!==R.activeProfile())throw Error('Профіль змінився.');
+      if(state.revision!==expected.revision||absent.has(state)!==absent.has(expected))
+        throw Object.assign(Error('Дані змінилися. Відкрий розділ ще раз.'),{stale:true});
+      edit(state);
     });
+    cache.set(p,updated);
+    return updated;
   }
   const scope=()=>({profile:R.activeProfile(),screen:R.currentExtra(),mode:режимЕкрана()});
   const current=ctx=>!!ctx.profile&&ctx.profile===R.activeProfile()&&ctx.screen===R.currentExtra()&&ctx.mode===режимЕкрана();
   function reportFailure(ctx,err){
     if(!current(ctx))return;
-    if(err.stale)R.route('бібліотека');
+    if(err?.stale)R.route('бібліотека');
     R.dialog('Не вдалося виконати дію','<p>'+e(err?.message||'Перевір доступ до пам’яті браузера.')+'</p>');
   }
   function once(action){
@@ -86,15 +126,18 @@
   const set=(name,fn)=>R.register(name,once(confirmed(name,fn)));
   function resetScreen(){
     ++seq;++actionSeq;shown=[];picker='';query='';replace=null;editConfirmation=null;
-    selectedRecord=null;chosenSide=null;offered.clear();pendingCard=null;
+    selectedRecord=null;chosenSide=null;shownSearch=null;offered.clear();pendingCard=null;
   }
   // Номери частин картки діють лише в ній. Товар і запис гардероба мають постійні іди.
-  const hasStableId=p=>p.без_каталогу!==true&&(p.catalog===true||!!p.shop||p.id.includes('@')||p.id.startsWith('own-')||p.id.startsWith('legacy-'));
+  const catalogId=p=>p.без_каталогу!==true&&(p.catalog===true||!!p.shop||p.id.includes('@'));
+  const wardrobeId=p=>p.без_каталогу!==true&&!catalogId(p)&&(p.id.startsWith('own-')||p.id.startsWith('legacy-'));
+  // Частину картки без постійного іда впізнаємо лише за зв'язком копії, товар каталогу — за `та_сама_річ.js`.
   function sameThing(a,b){
     if(!a||!b)return false;
     if(a===b)return true;
     if(a.instanceId||b.instanceId)return !!a.instanceId&&a.instanceId===b.instanceId;
-    return hasStableId(a)&&hasStableId(b)&&a.id===b.id;
+    if(wardrobeId(a)||wardrobeId(b))return a.id===b.id&&wardrobeId(a)&&wardrobeId(b);
+    return catalogId(a)&&catalogId(b)&&таСамаРічКаталогуП(a,b);
   }
   const closetItem=(d,p)=>d.closet.find(it=>sameThing(it,p));
   const owned=(d,p)=>!!p&&(p.owned===true||!!closetItem(d,p));
@@ -131,11 +174,12 @@
     if(!choice||R.currentExtra()!=='found')return choice;
     const own=closetItem(d,choice);
     if(own)return own;
-    if(value.startsWith('own-')||value.startsWith('legacy-'))return null;
-    return products.get(value)||await I.get(value).catch(()=>null)||choice;
+    if(wardrobeId(choice))return null;
+    const fresh=products.get(value)||await I.get(value).catch(()=>null);
+    return sameThing(choice,fresh)?fresh:choice;
   }
   function linkInstance(p){
-    if(!hasStableId(p)&&!p.instanceId)p.instanceId=makeId();
+    if(!p.instanceId&&!wardrobeId(p)&&!catalogId(p))p.instanceId=makeId();
   }
   function copyPiece(p){
     linkInstance(p);
@@ -147,16 +191,18 @@
   }
   function tile(p,value=p.id,own=false){return '<button type="button" class="rack-tile" data-ux="rack-item" data-value="'+e(value)+'">'+photo(p)+'<small>'+e(p.shop||p.slotLabel||'Своя річ')+'</small><b>'+e(p.name)+'</b><span>'+e(own?'У гардеробі':cash(p))+'</span></button>';}
   // Однакові назви в різних крамницях можливі. Зберігаємо порядок і номери відповіді.
+  let shownSearch;
   const lastSearch=()=>ЧАТ_П.findLast(r=>r.інструмент?.tool==='find_item')?.інструмент;
   function found(){
     const result=lastSearch();
     if(!result?.done||!result.варіанти?.length)return null;
     return {ід:'rack-found',назва:'Знайдені в розмові речі',тут:R.currentExtra()==='found'&&
-      result.варіанти.length===shown.length&&result.варіанти.every((p,i)=>p.id===shown[i].id)};
+      result===shownSearch};
   }
   function showFound(result=lastSearch()){
     if(!result?.done||!result.варіанти?.length||!ЧАТ_П.some(r=>r.інструмент===result))return false;
     picker='';
+    shownSearch=result;
     shown=result.варіанти.map(p=>slim({id:p.id,name:p.назва,price:p.ціна,url:p.урл,image:p.фото}));
     const grid=shown.map((p,i)=>'<div><strong>Варіант '+(i+1)+'</strong>'+tile(p)+'</div>').join('');
     R.showExtra('found','Знайдені в розмові речі','<div class="rack-grid">'+grid+'</div>',b('catalog','Каталог','пошук'));
@@ -203,7 +249,7 @@
     if(primary[0]==='rack-add')primary[1]+=' · Варіант '+(side+1);
     const list=(primary[0]==='rack-add'&&target.some(q=>sameThing(q,p)))||(primary[0]==='rack-use'&&p.без_каталогу===true)?[]:[primary];
     if(!picker&&p.без_каталогу!==true)list.push(['rack-candidate','Порівняти']);
-    if(inCloset&&(p.id.startsWith('own-')||p.id.startsWith('legacy-'))&&inCloset.image&&R.modelReady())
+    if(inCloset&&wardrobeId(inCloset)&&inCloset.image&&R.modelReady())
       list.push(['rack-describe',savedDescription(inCloset)?'Оновити дані за описом без фото':'Надіслати фото й назву стилістці для опису']);
     list.push(inCloset?['rack-remove-own','Прибрати з гардероба',closetValue]:['rack-own','Маю цю річ']);
     return list;
@@ -291,7 +337,7 @@
     await change(d=>{
       d.imports ||= [];
       if(d.imports.includes(old.pid))return;
-      for(const it of items)if(!d.closet.some(existing=>existing.id===it.id))d.closet.push(it);
+      for(const it of items)if(!closetItem(d,it))d.closet.push(it);
       d.imports.push(old.pid);
     },profile);
     if(current(ctx))await closet(use,ctx);
@@ -512,18 +558,23 @@
       }
       const empty=$('біб-стан');
       if(empty)empty.hidden=БІБЛІОТЕКА_П.стан==='порожньо'&&(emptyShelf||d.saved.length>0);
-    }).catch(()=>{el.textContent='Пам’ять браузера недоступна.';});
+    }).catch(err=>{
+      if(p!==R.activeProfile()||!el.isConnected)return;
+      delete el.dataset.revision;
+      el.textContent=err?.message||unreadable().message;
+      const empty=$('біб-стан');
+      if(empty&&БІБЛІОТЕКА_П.стан==='порожньо')empty.hidden=true;
+    });
   }
   let editConfirmation=null;
   async function editSaved(id,ctx,expectedDraft){
     if(!ctx.profile)return;
     if(expectedDraft===undefined){
       // Інша вкладка може змінити чернетку після того, як load() заповнив кеш.
-      const state=await читатиКв(key(ctx.profile));
-      const outfit=state?.version===1?state.outfit:blank().outfit;
+      const {outfit}=await storage(ctx.profile);
+      if(!current(ctx))return;
       expectedDraft=JSON.stringify(outfit);
       if(outfit.sets.some(list=>list.length)){
-        if(!current(ctx))return;
         const token=makeId();
         editConfirmation={id,ctx,token,expectedDraft};
         R.dialog('Замінити чернетку комплекту?',toolsLine([b('rack-confirm-edit','Замінити','',token,'studio-primary'),b('close-sheet','Залишити чернетку')]));
@@ -546,17 +597,21 @@
   async function manualLooks(){
     const profile=R.activeProfile();
     if(!profile)return [];
-    const d=cache.get(profile)||await читатиКв(key(profile));
-    if(profile!==R.activeProfile()||d?.version!==1)return [];
+    const d=await storage(profile);
+    if(profile!==R.activeProfile())return [];
     return d.saved.map(v=>({ід:'manual:'+v.id,назва:v.name,вдягала:!!v.worn,
       відкрито:R.currentExtra()==='saved'&&selectedRecord===v.id}));
   }
   async function openManual(id){
     const ctx=scope();
-    const record=(await manualLooks()).find(v=>v.ід===id);
+    if(!ctx.profile)return null;
+    const d=await storage(ctx.profile);
+    const record=d.saved.find(v=>'manual:'+v.id===id);
     if(!record||!current(ctx))return null;
-    await saved(id.slice('manual:'.length),ctx);
-    return R.activeProfile()===ctx.profile&&R.currentExtra()==='saved'&&'manual:'+selectedRecord===id?record:null;
+    cache.set(ctx.profile,d);
+    await saved(record.id,ctx);
+    return R.activeProfile()===ctx.profile&&R.currentExtra()==='saved'&&'manual:'+selectedRecord===id
+      ?{ід:id,назва:record.name,вдягала:!!record.worn,відкрито:true}:null;
   }
   async function saved(id,ctx=scope()){
     const d=await load(ctx.profile);if(!current(ctx))return;
@@ -680,10 +735,10 @@
       if(current(ctx)){R.route('бібліотека');library();}
     })().finally(()=>{if(submit?.isConnected)submit.disabled=false;});
   });
-  function repaintArtwork(){if(R.currentExtra()==='compose')compose();else if(R.currentExtra()==='manual-look')chosen(chosenSide);else if(R.currentExtra()==='saved'&&selectedRecord)saved(selectedRecord);else if(режимЕкрана()==='бібліотека')library();}
+  const repaintArtwork=once(async()=>{if(R.currentExtra()==='compose')await compose();else if(R.currentExtra()==='manual-look')await chosen(chosenSide);else if(R.currentExtra()==='saved'&&selectedRecord)await saved(selectedRecord);else if(режимЕкрана()==='бібліотека')library();});
   function nativeWorn(id){
     const p=R.activeProfile();
-    if(p&&!cache.has(p)&&!handles.has(p))load(p).then(()=>{if(R.activeProfile()===p)R.refresh();}).catch(()=>{});
+    if(p&&!cache.has(p)&&!handles.has(p))load(p).then(()=>{if(R.activeProfile()===p)R.refresh();}).catch(err=>{if(R.activeProfile()===p)R.say(err?.message||unreadable().message);});
     return !!cache.get(p)?.wornCards?.includes(id);
   }
   async function toggleNativeWorn(id){
@@ -832,7 +887,7 @@
       const outcome=await op.run();
       if(outcome===false||(op.kind!==undefined&&!outcome))return null;
     }catch(err){
-      if(err.stale)reportFailure(op.ctx,err);
+      if(err?.stale)reportFailure(op.ctx,err);
       throw err;
     }
     if(op.ctx.profile!==R.activeProfile())return null;
