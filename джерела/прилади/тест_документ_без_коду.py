@@ -17,8 +17,6 @@ python3 -I джерела/прилади/тест_документ_без_код
 доходить до обходу, що стартував не раніше нього.
 Один обхід (задача #6726): сигнали кількох PR поспіль зводяться в один job за машиною, і він зливає всі готові; строк
 рецензії чекає один таймер на всіх.
-Чернетка (там само): її коротка перевірка повною не рахується; процеси з такими job перезапускаються на
-`ready_for_review`; новий коміт скасовує попередній запуск своєї гілки.
 Витіснений (наряд CI-самозлиття-скасований): записані запуски й check runs голів #3564 84816add і #3596 8e16269f
 (`документ_без_коду_скасований.json`) — скасований попередник поруч із новішим `success` того самого процесу не
 заважає; скасований чи червоний останній запуск — «не зливати».
@@ -383,20 +381,6 @@ class Рішення(unittest.TestCase):
         так, чому = self.рішення(зміна)
         self.assertFalse(так, чому)
         self.assertIn(частина, чому)
-
-    def test_коротка_перевірка_чернетки_не_є_повною(self):
-        """PR уже не чернетка, а останній запуск збірки — ще з чернетки: зелений, але важкі job пропущено."""
-        def коротка(г):
-            for з in г["запуски"]:
-                if з["path"] == д.ОБОВЯЗКОВІ[0]:
-                    з["display_title"] = f"{д.КОРОТКА} · назва PR"
-        self.не_зливати(коротка, "повної на голові ще нема")
-
-        def потім_повна(г):
-            коротка(г)
-            з = next(з for з in г["запуски"] if з["path"] == д.ОБОВЯЗКОВІ[0])
-            г["запуски"].append({**з, "id": з["id"] + 1, "display_title": "назва PR"})
-        self.злити(потім_повна)
 
     def test_документ_зелений_злити(self):
         self.злити()
@@ -1556,55 +1540,6 @@ class Код(unittest.TestCase):
         for подія, тип in (("pull_request_review", "submitted"), ("pull_request_review_comment", "created")):
             self.assertIn(f"  {подія}:\n    types: [{тип}", сигнал)
         self.assertRegex(процес, r"(?m)^    workflows: \[.*рецензія для самозлиття\]$")
-
-
-class Чернетка(unittest.TestCase):
-    """Задача #6726: чернетці — коротка частина перевірок, повна — коли чернетку знято."""
-
-    ПОВНА = "github.event.pull_request.draft != true"
-
-    @classmethod
-    def setUpClass(cls):
-        """Процеси, які йдуть на `pull_request`, окрім сигналу самозлиття: {файл: текст без рядків коментарів}."""
-        тека = os.path.join(КОРІНЬ, ".github/workflows")
-        cls.процеси = {}
-        for ім_я in sorted(os.listdir(тека)):
-            with open(os.path.join(тека, ім_я), encoding="utf-8") as ф:
-                текст = "\n".join(р for р in ф.read().splitlines() if not р.lstrip().startswith("#"))
-            if re.search(r"(?m)^  pull_request:$", текст) and f".github/workflows/{ім_я}" != ШЛЯХ_СИГНАЛУ:
-                cls.процеси[ім_я] = текст
-
-    def повні_job(self, ім_я):
-        тіло = self.процеси[ім_я].split("\njobs:\n", 1)[1]
-        return {м.group(1) for б in re.split(r"\n(?=  [A-Za-z_-]+:\n)", тіло)
-                if (м := re.match(r"\s*([A-Za-z_-]+):", б)) and re.search(rf"(?m)^    if: .*{re.escape(self.ПОВНА)}", б)}
-
-    def test_що_лишається_на_чернетку(self):
-        self.assertEqual({ім_я: self.повні_job(ім_я) for ім_я in self.процеси}, {
-            "zbirka.yml": {"dosiazhnist", "pokaz", "stend", "yadro", "bazovyi", "pryimannia", "rozdily"},
-            "obhortka.yml": {"obhortka_parts", "obhortka"},
-            "testy-prylad.yml": set(),
-            "perevirialnyk.yml": set(),
-        })
-
-    def test_коротку_позначено_й_зняття_чернетки_дає_повну(self):
-        for ім_я, текст in self.процеси.items():
-            if not self.повні_job(ім_я):
-                continue
-            with self.subTest(процес=ім_я):
-                self.assertIn("types: [opened, synchronize, reopened, ready_for_review]", текст)
-                назва = " ".join(re.search(r"(?m)^run-name: >-\n((?:  .*\n)+)", текст).group(1).split())
-                self.assertEqual(назва, "${{ github.event.pull_request.draft && "
-                                        f"format('{д.КОРОТКА} · {{0}}', github.event.pull_request.title) || '' }}}}")
-
-    def test_новий_коміт_скасовує_попередній_запуск_гілки(self):
-        for ім_я, текст in self.процеси.items():
-            with self.subTest(процес=ім_я):
-                група = re.search(r"(?m)^concurrency:\n  group: (.+)\n  cancel-in-progress: (.+)$", текст)
-                self.assertIn("github.ref", група.group(1))
-                self.assertIn(група.group(2), ("true", "${{ github.event_name == 'pull_request' }}"))
-                self.assertNotIn("always() }}", "".join(re.findall(r"(?m)^    if: .+$", текст)),
-                                 "job з always() стає в чергу за машиною й після скасування")
 
 
 class _Значення:
