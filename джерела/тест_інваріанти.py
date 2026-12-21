@@ -2897,6 +2897,103 @@ for (const файл of ['мовний_шар.js', 'оцінка.js', 'екран
             self.assertIn(факти[н].get("topic") or "Теми факту в запиті немає", запасний)
 
 
+class Е2_ВибірПалітриВРозмові(unittest.TestCase):
+    def test_застосовані_частини_палітри_доходять_до_запиту(self):
+        import conversation_tools
+        from екран_палітри import опис_стану, палітри
+        from ядро import запит, ситуація
+
+        браузер = r'''
+const fs = require('node:fs');
+const vm = require('node:vm');
+const к = vm.createContext({
+  ДОВІДНИК: {показ: {СІМ_Ї_ПОРЯДОК: []}, плитки_поради: {makeup: [], jewelry: []}},
+  ГАМИ: ['приглушені', 'середні', 'насичені'],
+  ПАЛІТРА: JSON.parse(fs.readFileSync(0, 'utf8')),
+  ВИБІР: {смуга: 'середні'}, словоПалітри() {}
+});
+for (const ім of ['випадок.js', 'палітра.js', 'інструменти.js'])
+  vm.runInContext(fs.readFileSync('показ/' + ім, 'utf8'), к);
+к.змінаПалітриП = () => {};
+к.ключСтилісткиП = () => '';
+vm.runInContext(`(async () => {
+  const палітра = перелікиПалітриП();
+  const виклик = {name: 'set_palette', args: {base: 'moderate_blue', gamut: 'приглушені'}};
+  // Поки відповідь у дорозі, дотик перемикає ряд і показаний ключ основи зникає.
+  обратиГамуПалітриП('насичені', 'her');
+  const частково = await інструментомП(виклик);
+  const вибір = {...ВИБІР.вибір_кольору};
+  const картки = [частково,
+                  await інструментомП({name: 'set_palette', args: {base: 'moderate_blue'}}),
+                  await інструментомП({name: 'set_palette', args: {base: 'stylist'}}),
+                  await інструментомП({name: 'set_palette', args: {}})];
+  обратиГамуПалітриП('середні', 'her');
+  картки.push(await інструментомП(виклик));
+  const вибір_двох = {...ВИБІР, вибір_кольору: {...ВИБІР.вибір_кольору}};
+  обратиГамуПалітриП('середні', 'her');
+  картки.push(await інструментомП({name: 'set_palette', args: {base: 'moderate_blue', gamut: 'stylist'}}));
+  const з_основою = {...ВИБІР.вибір_кольору};
+  картки.push({tool: 'set_palette', done: false, не_обрано: ['base', 'журнал'], внутрішнє: 'журнал'});
+  const чат = картки.map(інструмент => ({хто: 'ші', текст: '', інструмент}));
+  const її = {хто: 'людина', текст: 'Що вдалося обрати?'};
+  // Чернетка й бібліотека зберігають та відкривають стрічку через цю саму функцію.
+  const відкрито = JSON.parse(JSON.stringify(чат.map(реплікаЗФотоП))).map(реплікаЗФотоП);
+  return {палітра, виклик, вибір, з_основою, вибір_двох, картки, репліки: історіяДіалогуП([...відкрито, її], її)};
+})()`, к).then(в => process.stdout.write(JSON.stringify(в))).catch(помилка => {
+  console.error(помилка);
+  process.exitCode = 1;
+});
+'''
+        палітра = json.loads(палітри({}))
+        основа = next(о for о in палітра["основи"]["кольори"] if о["ключ"] == "moderate_blue")
+        вхід = json.dumps({"основи": {"кольори": [основа]}}, ensure_ascii=False)
+        вихід = subprocess.run(["node", "-e", браузер], input=вхід, cwd=ТУТ,
+                               text=True, encoding="utf8", capture_output=True)
+        self.assertEqual(вихід.returncode, 0, вихід.stderr)
+        дані = json.loads(вихід.stdout)
+        екран = {"палітра": дані["палітра"]}
+        інструменти = conversation_tools.для_ядра(екран)
+        for аргумент, ключ in дані["виклик"]["args"].items():
+            self.assertIn(ключ, інструменти["ід"]["set_palette"][аргумент])
+        self.assertEqual(дані["вибір"], {"насиченість": "приглушені", "обрала": {"saturation": "conversation"}})
+
+        self.assertEqual(дані["з_основою"]["база"], "moderate_blue")
+        self.assertEqual(дані["з_основою"]["обрала"], {"base": "conversation"})
+        self.assertNotIn("насиченість", дані["з_основою"])
+
+        вибір_двох = дані["вибір_двох"]
+        self.assertEqual(вибір_двох["смуга"], "приглушені")
+        стан = опис_стану({"її": вибір_двох, "стилістка": None})["вибір"]
+        self.assertEqual(стан["вибір_кольору"]["база"], "moderate_blue")
+        self.assertEqual(стан["вибір_кольору"]["база_hex"], основа["hex"])
+        self.assertEqual(стан["гама"], "приглушені")
+        self.assertEqual(стан["обрала"], {"scheme": "pending", "base": "conversation", "saturation": "conversation"})
+
+        очікувано = [
+            {"tool": "set_palette", "done": False, "applied": {"gamut": "приглушені"}, "not_applied": ["base"]},
+            {"tool": "set_palette", "done": False, "not_applied": ["base"]},
+            {"tool": "set_palette", "done": True, "applied": {"base": "stylist"}},
+            {"tool": "set_palette", "done": True},
+            {"tool": "set_palette", "done": True, "applied": {"base": "moderate_blue", "gamut": "приглушені"}},
+            {"tool": "set_palette", "done": True, "applied": {"base": "moderate_blue", "gamut": "stylist"}},
+            {"tool": "set_palette", "done": False, "not_applied": ["base"]},
+        ]
+        дата = "2026-12-20"
+        репліки = дані["репліки"]
+        хід = ситуація.хід({"репліки": репліки, "дата": дата, "інструменти": інструменти})
+        for з in (next(хід), запит.запит_зведення(ситуація.порожня(дата), репліки[:-1])):
+            with self.subTest(запит=з.вид):
+                тіло = json.loads(з.модель["messages"][0]["content"])
+                self.assertEqual([р["result"] for р in тіло["conversation"] if р["who"] == "stylist"], очікувано)
+
+        схема = conversation_tools.ІНСТРУМЕНТИ["set_palette"]["вихід"]["properties"]
+        for картка, результат in zip(дані["картки"][:-1], очікувано):
+            self.assertLessEqual(картка.keys() - {"tool"}, схема.keys())
+            self.assertEqual(картка.get("застосовано"), результат.get("applied"))
+            if "застосовано" in картка:
+                self.assertLessEqual(картка["застосовано"].keys(), схема["застосовано"]["properties"].keys())
+
+
 class Розмова_ОднеРозуміння(unittest.TestCase):
     """Наряд Розмова-одне-розуміння, «Головне правило»: що зрозуміло про її день, живе лише в Ситуації ядра; пишуть її
     один виклик моделі на репліку й її рука (одне поле, джерело «форма»), читають картка й збирання.
@@ -6548,6 +6645,7 @@ class Ядро_Рука2ВхідЗЯдра(unittest.TestCase):
     Розмова_ДіяНаОбраз.test_незаписане_дослівно_і_без_прийнятого,
     Розмова_ДіяНаОбраз.test_ручна_правка_місця_знімає_цитату_етапу,
     Розмова_ДіяНаОбраз.test_запис_5298_явний_намір_і_кожен_факт,
+    Е2_ВибірПалітриВРозмові.test_застосовані_частини_палітри_доходять_до_запиту,
     Ядро_НевідомеСвогоДня.test_підошва_потрібна_на_льоду_а_не_сухого_дня,
     Ядро_ВзуттяНаМорозіЗаТеплом.test_закритий_чобіт_закриває_мороз_без_вимоги_утеплення,
     Ядро_ВзуттяНаМорозіЗаТеплом.test_сильний_мороз_вимагає_тепла_запису,
