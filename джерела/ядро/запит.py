@@ -64,9 +64,9 @@ _ЇЇ_РЕЧІ_СКЛАД = " Nothing else takes their places: build each outfit
 # Рядок точної речі й рядки виду, що закривають her_wishes, захищає та сама перевірка, що й склад.
 _ЇЇ_ПРОХАННЯ = ("She asked for the entries in her_wishes. For an entry with item, use that exact row in every outfit; "
                 "for a request by kind, use a row of that kind that matches the record. The matching rows carry "
-                "reason her_wish. An entry with set_items can also be fulfilled by any of those set rows: "
-                "each contains a verified matching part. Include the whole set once, using its row number. "
-                "A different row does not fulfill a named request in needed.")
+                "reason her_wish. A different row does not fulfill a named request in needed.")
+_ЇЇ_ПРОХАННЯ_ЧАСТИНА = ("An entry with set_items can also be fulfilled by any of those set rows: "
+                        "each contains a verified matching part. Include the whole set once, using its row number.")
 _ЗІСТАВЛЕННЯ_ПАР = (
     "Use pair_context as styling evidence for the listed item numbers. Read the lightness step (value_step) and the "
     "range of the absolute C* difference (chroma_gap) before hue. Order gaps only when one range is entirely below the other. "
@@ -1374,8 +1374,13 @@ def запит(вид, пул, ситуація, профіль, *, образи
     тіло["task"]["rules"].extend((силует.ПРАВИЛО_МЕТИ, силует.ПРАВИЛО_ТЕКСТУ))
     if вид != "опис":
         тіло["task"]["rules"].append(силует.ПРАВИЛО_МІРОК)
+    комплекти_пулу = set()
     if повний_пул and пул.бажані:
         тіло["task"]["rules"].append(_ЇЇ_ПРОХАННЯ)
+        комплекти_пулу = {пул.записи[н].ід for н in номери if пул.записи[н].слот == "комплект"}
+        if any(not комплекти_пулу.isdisjoint(іди) and "kind" in п.get("her_wish", {})
+               and "set" not in п["her_wish"]["kind"] for п, іди in пул.виконання.умови):
+            тіло["task"]["rules"].append(_ЇЇ_ПРОХАННЯ_ЧАСТИНА)
     if вид in ("опис", "ремонт", "вибір") and any(
         пул.записи[н].поля["мірки_крамниці"].джерело
         or (isinstance(довжина := пул.записи[н].поля["довжина_виробу"].значення, dict)
@@ -1559,8 +1564,7 @@ def запит(вид, пул, ситуація, профіль, *, образи
                         continue
                     вимога = _прохання(п, адреси.get(п.get("item_id")))
                     if "kind" in п["her_wish"] and "set" not in п["her_wish"]["kind"]:
-                        комплекти = [адреси[ід] for ід in іди if ід in адреси
-                                     and пул.записи[адреси[ід]].слот == "комплект"]
+                        комплекти = [адреси[ід] for ід in іди if ід in адреси and ід in комплекти_пулу]
                         if комплекти:
                             вимога["set_items"] = комплекти
                     вимоги.append(вимога)
