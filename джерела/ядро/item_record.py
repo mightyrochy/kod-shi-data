@@ -9,7 +9,7 @@ KEYS = {
     "complete": "повний_запис", "from_shop": "крамниця", "shop_says": "крамниця_каже",
     "part_sources": "джерела_частин", "shop_evidence": "підстави_крамниці",
     "errors": "збої", "why": "причини", "raw": "слова", "calls": "викликів",
-    "part_records": "частини_запису", "shop_measurements": "мірки_крамниці",
+    "part_records": "частини_запису", "shop_measurements": "мірки_крамниці", "from_silence": "з_мовчання",
 }
 
 

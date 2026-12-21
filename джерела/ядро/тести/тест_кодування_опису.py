@@ -8,7 +8,7 @@ from pathlib import Path
 
 from ядро import запис, річ
 from ядро.item_record import encode
-from ядро.поняття import НЕВІДОМО, НЕ_ПЕВНИЙ
+from ядро.поняття import НЕВІДОМО, НЕ_ПЕВНИЙ, НЕ_СТОСУЄТЬСЯ
 
 ДОКАЗ = Path(__file__).resolve().parents[3] / "аудит" / "проби" / "запис-речі-з-описів" / "надійно"
 МІСЦЯ_РЕЧЕЙ = {р["id"].split("@")[0]: р["місце"] for р in json.loads((ДОКАЗ / "речі.json").read_text(encoding="utf-8"))}
@@ -48,12 +48,22 @@ class СтоВідповідейБезВтрат(unittest.TestCase):
             for поле, в in збережене["код"].items():
                 if поле in ("heel_shape", "toe_shape") or not isinstance(в, (str, int)) or в == "n/a":
                     continue
+                if в in ("none", "unknown"):
+                    # Модель не дала значення: що мовчання означає, каже таблиця (`запис.застосувати_мовчання`, #6626).
+                    with self.subTest(f"{Path(шлях).name} {поле}"):
+                        self.assertIn(р["код"][поле], ("none", НЕВІДОМО, НЕ_СТОСУЄТЬСЯ))
+                    continue
                 очікуване = (НЕВІДОМО if в in ("unknown", "uncertain") else [в] if запис.ПОЛЯ[поле]["кратність"] == "кілька" and в != "none"
                              else в)
                 if поле == "material" and в in ("leather", "fur"):
                     # Натуральну шкіру чи хутро з фото не впізнати: код лишає пару «справжнє чи штучне» (`_без_крамниці`).
                     очікуване = {НЕ_ПЕВНИЙ: [в, "faux_" + в]}
                 отримане = р["код"][поле]
+                if отримане in (НЕВІДОМО, НЕ_СТОСУЄТЬСЯ) and отримане != очікуване:
+                    # Слово моделі «No closure. …» — відповідь «нема» з поясненням; її замінила таблиця, слово лишилось.
+                    with self.subTest(f"{Path(шлях).name} {поле}"):
+                        self.assertEqual(р["слова"]["code"][поле], в)
+                    continue
                 if isinstance(в, str) and "–" in в:
                     отримане, очікуване = set(отримане.split("–")), set(в.split("–"))  # проміжок тіла знизу вгору
                 with self.subTest(f"{Path(шлях).name} {поле}"):
@@ -73,6 +83,12 @@ class СтоВідповідейБезВтрат(unittest.TestCase):
                     continue
                 бачили.add(очікувана)
                 with self.subTest(f"{Path(шлях).name} {поле}"):
+                    if очікувана == "not_said" and р["код"][поле] != НЕВІДОМО:
+                        # Опис мовчить: відповідь дає таблиця (`запис.застосувати_мовчання`), а причина відпадає з нею.
+                        self.assertIn(р["код"][поле], ("none", НЕ_СТОСУЄТЬСЯ))
+                        self.assertIn(поле, р["з_мовчання"])
+                        self.assertNotIn(поле, р.get("причини", {}))
+                        continue
                     self.assertEqual(р["код"][поле], НЕВІДОМО)
                     self.assertEqual(р["причини"][поле], очікувана)
         self.assertEqual(бачили, {"hidden", "not_said", "not_applicable"})
@@ -113,7 +129,7 @@ class СтоВідповідейБезВтрат(unittest.TestCase):
             збережене, _, р = _прочитати(шлях)
             підстави = р["слова"]["basis"]
             for поле, слова in збережене["підстава"].items():
-                if р["код"].get(поле) in (None, НЕВІДОМО):
+                if р["код"].get(поле) in (None, НЕВІДОМО) or поле in р.get("з_мовчання", ()):
                     continue
                 with self.subTest(f"{Path(шлях).name} {поле}"):
                     self.assertEqual(підстави[поле], слова)
