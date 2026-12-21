@@ -1,11 +1,14 @@
 """K-COL-03 (тема 4: «Check whether the outfit carries the chosen colour families on the required surfaces»): основа
 палітри, яку обрали вона чи стилістка, мусить бути хоч на одній великій речі образу (прогін 13.12-4: картка
 називала основу, якої в образі не було)."""
+from dataclasses import replace
 import unittest
 from types import SimpleNamespace
 
 from ядро.величини import основа
+from ядро.відтінки import ВІДТІНКИ
 from ядро.річ import читати
+from ядро.поняття import Факт
 from ядро.палітра_дня import основа_вибору
 from ядро.тести.тест_н2 import _запис, _колір_запису
 
@@ -68,6 +71,79 @@ class ОсноваНаВеликихРечах(unittest.TestCase):
                                       {"сірі": {"visible_under_coat": "no"}}), ((), False, ()))
         без_кольору = читати(_запис("річ", "верх"))
         self.assertEqual(основа.носії([без_кольору], вибір("black")), ((), True, ()))
+
+    def test_комплект_дає_адресу_за_видимою_великою_частиною_кожного_складу(self):
+        def барва(код):
+            return [{"shade": код, "share": 1}]
+
+        сукня = {"kind": "dress", "colour": барва("black")}
+        сірі = {"kind": "trousers", "colour": барва("medium_gray")}
+        шарф = {"kind": "scarf", "colour": барва("black")}
+        пальто = {"kind": "coat", "colour": барва("black")}
+        невідома = {"kind": "dress"}
+        без_місця = {"kind": "невідомо", "colour": барва("black")}
+        вибір = основа_вибору({"база": "black", "база_hex": "#212121"})
+        for частини, верх, носіння, очікування in (
+            ([шарф], "black", {}, ((), False, ())),
+            ([], "black", {}, ((), True, ())),
+            ([], "black", {"visible_under_coat": "no"}, ((), False, ())),
+            ([сукня, невідома], "medium_gray", {}, (("компл",), False, ())),
+            ([невідома, пальто], "medium_gray", {}, (("компл",), False, ())),
+            ([невідома, пальто], барва("medium_gray"), {}, ((), True, ())),
+            ([пальто], барва("medium_gray"), {}, ((), True, ())),
+            ([пальто], барва("turquoise"), {}, ((), True, ())),
+            ([сірі], барва("turquoise"), {}, ((), True, ())),
+            ([сірі, шарф], None, {}, ((), True, ())),
+            ([пальто, сірі], барва("black"), {}, (("компл",), False, ())),
+            ([dict(пальто, parts=[шарф])], барва("medium_gray"), {}, ((), True, ())),
+            ([пальто], [{"shade": "medium_gray", "share": 0.8}, {"shade": "black", "share": 0.2}], {}, (("компл",), False, ())),
+            ([пальто, невідома], None, {}, (("компл",), False, ())),
+            ([сукня, пальто], "medium_gray", {"visible_under_coat": "no"}, ((), False, ())),
+            ([сірі, шарф], "black", {}, ((), True, ())),
+            ([сірі, шарф], {"uncertain": ["black", "medium_gray"]}, {}, ((), True, ())),
+            ([сірі, шарф], "medium_gray", {}, ((), False, ("компл",))),
+            ([сірі, без_місця], "medium_gray", {}, ((), True, ())),
+            ({"uncertain": [[сукня], [пальто]]}, "medium_gray", {}, (("компл",), False, ())),
+            ({"uncertain": [[пальто], [сукня]]}, "medium_gray", {}, (("компл",), False, ())),
+            ({"uncertain": [[сукня], [сірі]]}, "medium_gray", {}, ((), True, ())),
+            ({"uncertain": [[сірі], [шарф]]}, "medium_gray", {}, ((), True, ())),
+        ):
+            with self.subTest(частини=частини, верх=верх):
+                комплект = читати(_запис("компл", "комплект", мітки_речі={"місце": "комплект", "повний_запис": True, "код": {
+                    "kind": "set", "colour": [{"shade": верх}] if isinstance(верх, str) else верх, "parts": частини}}))
+                if верх == барва("turquoise") and частини == [сірі]:
+                    self.assertNotIn("colour", комплект.код)
+                    self.assertEqual(основа.носії([комплект], вибір), ((), True, ()))
+                if верх == барва("turquoise"):
+                    # Давні каталожні записи вже можуть містити непідтриманий іменований відтінок.
+                    комплект = replace(комплект, код={**комплект.код, "colour": Факт(верх, "фото")})
+                self.assertEqual(основа.носії([комплект], вибір, {"компл": носіння}), очікування)
+
+    def test_суперечність_повному_розподілу_барв_комплекту(self):
+        self.assertFalse(основа._повні_частки([{"share": 1}, {"share": 0}]))
+        коричнева = "light_grayish_yellowish_brown"
+        рожева = "pale_yellowish_pink"
+        світла = "pale_pink"
+        for барви, колір, верхній_шар, є in (
+            ([(коричнева, 0.7), (рожева, 0.3)], світла, False, False),
+            ([(коричнева, 0.9), (рожева, 0.1)], світла, True, False),
+            ([("moderate_olive", 0.8), ("dark_olive", 0.2)], "dark_olive", False, True),
+            ([("moderate_yellowish_brown", 0.85), ("light_brown", 0.15)], "light_brown", True, True),
+            ([(коричнева, 0.7), (рожева, 0.2999999999999999)], світла, False, True),
+            ([(коричнева, 0.7), (рожева, None)], світла, False, True),
+            ([(коричнева, 0.1), (рожева, 0.2), ("medium_gray", 0.7)], світла, False, False),
+            ([(коричнева, 0.1), (рожева, 0.2), (світла, 0.7)], світла, False, True),
+            ([(коричнева, 0.8), ("strong_blue", 0.2)], "pale_blue", True, True),
+        ):
+            with self.subTest(барви=барви, колір=колір, верхній_шар=верхній_шар):
+                частина = {"kind": "coat" if верхній_шар else "dress",
+                           "colour": [{"shade": колір, "share": 1}]}
+                комплект = читати(_запис("компл", "комплект", мітки_речі={
+                    "місце": "комплект", "повний_запис": True,
+                    "код": {"kind": "set", "parts": [{"kind": "dress"}, частина],
+                            "colour": [{"shade": к, **({"share": ч} if ч is not None else {})} for к, ч in барви]}}))
+                вибір = основа_вибору({"база": колір, "база_hex": ВІДТІНКИ[колір]["hex"]})
+                self.assertEqual(основа.носії([комплект], вибір), (("компл",), False, ()) if є else ((), True, ()))
 
 
 if __name__ == "__main__":
