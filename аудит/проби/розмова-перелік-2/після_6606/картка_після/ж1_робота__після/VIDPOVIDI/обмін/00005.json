@@ -1,0 +1,28 @@
+{
+ "версія": 1,
+ "запит": {
+  "model": "claude-sonnet-5-5",
+  "max_tokens": 4000,
+  "messages": [
+   {
+    "role": "user",
+    "content": [
+     {
+      "type": "text",
+      "text": "{\"task\": {\"role\": \"You are a personal stylist. Put together one outfit for her case.\", \"rules\": [\"Items one per line, garments first, then shoes and accessories: what it is, cut, length, color with its hex code, fabric.\", \"An outer layer only when the weather needs it; in the warm or hot band there is none.\", \"Last, why this outfit works, in 3–4 sentences.\"], \"limits\": [\"Do not name lightness numbers, body measurements or height in numbers, or body-type labels, and do not say you had limits.\", \"The answer is plain text laid out as the rules say, not JSON.\"], \"language\": \"English\", \"answer\": \"OUTFIT_TEXT\", \"input\": [\"\\\"case\\\" — her case: the occasion, where and when, the weather, the dress code, her wishes and refusals — as codes, her own words as quotes; do not take an item that goes against her refusals or her words\", \"\\\"goal_zones\\\" — the body zones she wants to draw the eye away from, with any goal; keep these zones quiet; the rest of the look follows goal\", \"\\\"person\\\" — facts about her from her photo and measurements, without conclusions: colors in hex (one per measurement), sizes in cm\"]}, \"case\": {\"her_day_in_words\": \"It is a working day at the office.\", \"goal\": \"not_said\", \"goal_priorities\": \"not_said\", \"goal_zones\": \"not_said\", \"intent\": [], \"wishes\": \"not_said\", \"refusals\": \"not_said\", \"jewelry\": \"not_said\", \"makeup\": \"not_said\", \"palette_scheme\": \"not_said\", \"named_items\": [], \"day\": {\"occasion\": {\"value\": \"work\", \"source\": \"її_слова\"}, \"role\": \"unknown\", \"month\": \"unknown\", \"weekday\": \"unknown\", \"weather_band\": {\"value\": \"frost\", \"source\": \"дата\"}, \"wind_band\": \"unknown\", \"precipitation\": \"unknown\", \"movement\": \"unknown\", \"walk_min\": \"unknown\", \"surface\": \"unknown\", \"duration_hours\": \"unknown\", \"season\": {\"value\": \"winter\", \"source\": \"дата\"}, \"light\": \"unknown\", \"salt\": \"unknown\", \"dress_code\": \"unknown\", \"weather_band_range\": \"-8 to below 2 C\", \"stages\": [{\"place\": \"office\", \"outdoors\": \"unknown\", \"part_of_day\": \"unknown\", \"source\": \"її_слова\", \"occasion\": \"work\", \"stage\": 0, \"formality_range\": \"neat\", \"formality_branch\": \"business\"}], \"place\": \"office\", \"unknown\": [\"role\", \"month\", \"weekday\", \"wind_band\", \"precipitation\", \"movement\", \"walk_min\", \"surface\", \"duration_hours\", \"light\", \"salt\", \"dress_code\"]}}, \"person\": {\"skin_hex\": \"#b48e77\", \"hair_hex\": \"#c4b3a4\", \"eyes_hex\": \"#4a6b4b\", \"height_cm\": 168, \"girths_cm\": {\"shoulders\": 98, \"bust\": 92, \"waist\": 74, \"hips\": 99}}}"
+     }
+    ]
+   }
+  ],
+  "temperature": 1
+ },
+ "відповідь": {
+  "status": 200,
+  "contentType": "application/json",
+  "headers": {
+   "x-model": "claude:sonnet"
+  },
+  "body": "{\"content\":[{\"type\":\"text\",\"text\":\"Tailored wool-blend trousers, straight leg, full length to the ankle bone, charcoal (#3A3F47), stretch wool crepe\\nFine-gauge merino turtleneck, slightly fitted, hip length, soft ivory (#EDE6D8), merino wool\\nSingle-breasted blazer, tailored with a softly defined waist, hip length, deep forest green (#2F4A3A), wool twill\\nLong straight wool coat, single-breasted, knee to mid-calf length, camel (#B08D6A), double-faced wool\\nBlock-heel ankle boots, almond toe, 5 cm heel, black (#1C1C1C), smooth leather\\nStructured tote bag, medium size, taupe (#8B7B6E), grained leather\\nSoft scarf, wide and lightweight, muted sage (#9DAA94), cashmere blend\\nSlim leather gloves, wrist length, black (#1C1C1C), lined leather\\nSmall stud earrings, pearl-tone (#E8E2D6), polished finish\\n\\nWhy this outfit works: The neat, tailored layers keep the look office-appropriate and business-polished while the wool coat, turtleneck and lined gloves keep her warm in freezing winter temperatures. The deep forest green blazer echoes her green eyes, and the warm camel coat and ivory knit flatter her warm-toned skin and soft ash-toned hair without washing her out. The straight, full-length trousers and the softly waisted blazer create one clean, continuous line from shoulder to heel. The block heel is stable on cold, possibly slippery pavements yet still polished enough for the office.\"}],\"usage\":{\"input_tokens\":2223,\"output_tokens\":537},\"stop_reason\":\"end_turn\"}",
+  "секунд": 7.102
+ }
+}

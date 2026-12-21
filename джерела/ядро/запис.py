@@ -197,7 +197,10 @@ def підказка(без_пропусків=False):
     """Спільний системний текст із усіма полями запису, також префікс кешу моделі. `без_пропусків` — запис речі
     (`записати`: відтворення давніх проб): кожне поле, що стосується речі, у відповіді (значення, «none» чи «unknown» з
     причиною в `why`), а не мовчки пропущене (крок 4а наряду #5657); зоровий запит покупки (`фото_покупки`) бере
-    текст без цього — його відповідь має власну схему."""
+    текст без цього — його відповідь має власну схему.
+
+    Т9-8: кожен запит несе весь словник (`ВИЗНАЧЕННЯ`) і свою схему відповіді з `unknown`/`uncertain`; слово поза словником
+    лишається в записі (`розібрати`), а не відкидається. Вимір на ≥200 речах — міра цього правила, окремий від коду."""
     в = ВИЗНАЧЕННЯ
     стани = в["стани_en"]
     why = '"why": {<field>: <short reason>}, ' if без_пропусків else ""
@@ -928,6 +931,17 @@ def розібрати(текст, місце):
             слова.setdefault("code", {})[поле] = в
         if в == "uncertain" or ((збій or значення is None) and поле != "parts" and not _порожнє_слово(в)):
             слова.setdefault("code", {})[поле] = в  # слово моделі, яке не лягло у форму поля, не губиться (п.7 паспорта)
+        # R-FP-01 [default]: категорія й ознака — окремі осі. Назва виду, що вже несе ознаку (`wrap_dress`, `slip_dress`),
+        # зводиться до коду виду (`dress`), а ознака не губиться: слово моделі лишається в `слова.code.kind`.
+        if поле == "kind" and isinstance(в, str) and isinstance(значення, str) and в != значення:
+            слова.setdefault("code", {})[поле] = в
+        # R-ONT-05 [soft]: `parts` — частини КОМПЛЕКТУ (місце «комплект» або `kind: set`), не частини одного предмета. Комір, капюшон, кишені речі — прямі поля
+        # (`collar`, `hood`, `pockets`, `neckline`, `details`). Перелік `parts` на речі не-комплекті не сплющує її в
+        # комплект: частини лишаються словом моделі в `слова.code.parts`, а збій називає причину.
+        if (поле == "parts" and місце != "комплект" and сире["code"].get("kind") != "set"
+                and not _порожнє_слово(в) and в != "none"):
+            збої.append("parts: частини одного предмета не сплющують у parts — комір, капюшон, кишені йдуть прямими полями")
+            слова.setdefault("code", {})[поле] = в
     код = _відкритість(код)
     з_крамниці = [п for п in сире.get("from_shop") or [] if isinstance(п, str) and п in код
                   and "крамниця" in ПОЛЯ[п]["джерела"]] if isinstance(сире.get("from_shop"), list) else []
@@ -1492,7 +1506,7 @@ def застосувати_мовчання(запис, питали=None):
 # що значить поле й де його межі, каже його картка в `дані/мітки_речі.json`.
 ЗАПИТ_КОДУВАННЯ = """You are a garment expert coding one item for a styling app. You get its description, written by someone who looked at the shop's photos; you do not see the photos. Below is the codebook: every question about this kind of item, with its definition and its values.
 
-Answer every question as an expert who has read and understood the whole description. Work each answer out from everything it says about the item - its kind, cut, lengths, widths, materials and construction - and from what an expert knows follows from them, not only from sentences that use the codebook's words. Choose the value whose definition fits.
+Answer every question as an expert who has read and understood the whole description. Work each answer out from everything it says about the item - its kind, cut, lengths, widths, materials and construction - and from what an expert knows follows from them, not only from sentences that use the codebook's words. Choose the value whose definition fits. If no listed value fits, write your own word rather than forcing a listed one; if two fit, answer {"uncertain": [first, second]}.
 
 The description is meant to be complete for what the photos show. Where it describes a part and mentions no such feature there, the feature is absent ("none"); a property it does not mention is the ordinary one for such an item. The basis of such an answer is the word "silence".
 
