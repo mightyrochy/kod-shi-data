@@ -1,8 +1,14 @@
 name: збірка показу
+# Чернетка дістає коротку перевірку (задача #6726): перевірка джерел без збірок, стендів і записаних сцен. Запуск чернетки названо «коротка перевірка
+# чернетки …» — прилад самозлиття повною його не вважає; повна йде на `ready_for_review`.
+run-name: >-
+  ${{ github.event.pull_request.draft &&
+      format('коротка перевірка чернетки · {0}', github.event.pull_request.title) || '' }}
 
 on:
   pull_request:
     branches: [main]
+    types: [opened, synchronize, reopened, ready_for_review]
   push:
     branches: [main]
     paths:
@@ -402,7 +408,7 @@ jobs:
     permissions:
       contents: read
     needs: zminy
-    if: needs.zminy.outputs.produkt == 'true' && needs.zminy.outputs.perevirenyi_run == ''
+    if: needs.zminy.outputs.produkt == 'true' && needs.zminy.outputs.perevirenyi_run == '' && github.event.pull_request.draft != true
     runs-on: ubuntu-24.04
     steps:
       - uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5 # v4.3.1
@@ -473,7 +479,7 @@ jobs:
     permissions:
       contents: read
     needs: zminy
-    if: (needs.zminy.outputs.produkt == 'true' || needs.zminy.outputs.zapysy == 'true') && needs.zminy.outputs.perevirenyi_run == ''
+    if: (needs.zminy.outputs.produkt == 'true' || needs.zminy.outputs.zapysy == 'true') && needs.zminy.outputs.perevirenyi_run == '' && github.event.pull_request.draft != true
     runs-on: ubuntu-24.04
     steps:
       - uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5 # v4.3.1
@@ -535,7 +541,7 @@ jobs:
     permissions:
       contents: read
     needs: [zminy, pokaz]
-    if: needs.zminy.outputs.produkt == 'true' && needs.zminy.outputs.perevirenyi_run == ''
+    if: needs.zminy.outputs.produkt == 'true' && needs.zminy.outputs.perevirenyi_run == '' && github.event.pull_request.draft != true
     runs-on: ubuntu-24.04
     steps:
       - uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5 # v4.3.1
@@ -644,7 +650,7 @@ jobs:
     permissions:
       contents: read
     needs: zminy
-    if: needs.zminy.outputs.produkt == 'true' && needs.zminy.outputs.perevirenyi_run == ''
+    if: needs.zminy.outputs.produkt == 'true' && needs.zminy.outputs.perevirenyi_run == '' && github.event.pull_request.draft != true
     runs-on: ubuntu-24.04
     steps:
       - uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5 # v4.3.1
@@ -701,7 +707,7 @@ jobs:
       contents: read
     name: базовий показ main для записаних сцен
     needs: zminy
-    if: (needs.zminy.outputs.produkt == 'true' || needs.zminy.outputs.zapysy == 'true') && needs.zminy.outputs.perevirenyi_run == ''
+    if: (needs.zminy.outputs.produkt == 'true' || needs.zminy.outputs.zapysy == 'true') && needs.zminy.outputs.perevirenyi_run == '' && github.event.pull_request.draft != true
     # Повну збірку базового main кожна з 10 частин записаного живого шляху робила сама (мед 5,2 хв × 10 на запуск —
     # чверть хвилин раннерів тижня 01–08.11, а раннерів 20 на всіх: черга PR). Тепер її робить один джоб паралельно з
     # перевіркою джерел, частини беруть готовий показ (`аудит/перевірка/ci_час_0811/`).
@@ -778,7 +784,7 @@ jobs:
       contents: read
       pull-requests: read
     needs: [zminy, pokaz, bazovyi]
-    if: (needs.zminy.outputs.produkt == 'true' || needs.zminy.outputs.zapysy == 'true') && needs.zminy.outputs.perevirenyi_run == ''
+    if: (needs.zminy.outputs.produkt == 'true' || needs.zminy.outputs.zapysy == 'true') && needs.zminy.outputs.perevirenyi_run == '' && github.event.pull_request.draft != true
     # 3.12.1 (байткод Pyodide) є в versions-manifest лише для 24.04; на 26.04 setup-python падає (прогін 42342674729)
     runs-on: ubuntu-24.04
     timeout-minutes: 40
@@ -933,7 +939,7 @@ jobs:
       contents: read
     name: розділи й контракти
     needs: zminy
-    if: needs.zminy.outputs.produkt == 'true' && needs.zminy.outputs.perevirenyi_run == ''
+    if: needs.zminy.outputs.produkt == 'true' && needs.zminy.outputs.perevirenyi_run == '' && github.event.pull_request.draft != true
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5 # v4.3.1
