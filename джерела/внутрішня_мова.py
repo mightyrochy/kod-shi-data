@@ -2077,6 +2077,10 @@ def _опис_keep_by():
                                         "rests on the windows of colour words, not on a measurement)",
     "separate_lightness_or_one_loud": "separate the colours' lightness, or keep one loud",
     "accent_not_from_eyes": "the accent lies outside her eye colour family (eye_arcs). Echoing the eyes is optional",
+    "print_colour_not_hers": "the main colour of this print lies outside her colour windows (K-PAL-10). "
+                             "Advice only: the print may still be worth it away from her face",
+    "print_sharper_than_face": "this is a high-contrast print while the contrast of her face is low (K-PAL-10): a "
+                               "softer print would sit closer to her. Advice only",
     "complementary_pair_not_muted": "the outfit is led by a pair of opposite colours, and there are more loud "
                                     "colours than the move allows: one of the two should be muted or small "
                                     "(values: hue_gap — the hue spread in degrees, loud — how many are loud, "
