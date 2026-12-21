@@ -867,6 +867,7 @@ async function звіритиДіїРечей(){
 }
 
 async function звіритиОднеРозуміння(){
+  await звіритиСховищеГардероба();
   await звіритиДіїРечей();
   await звіритиЧатМіжЕкранами();
   розділ("ОДНЕ РОЗУМІННЯ: картка — вигляд Ситуації, рука править поле, збирання бере Ситуацію");
@@ -2216,6 +2217,75 @@ async function звіритиОдинШар(){
   }
 }
 
+async function звіритиСховищеГардероба(){
+  розділ("Сховище гардероба: версія, наявність ключа й перервана транзакція");
+  for(const mode of ['missing','v1','v2','v2-no-revision','race','race-no-revision','race-new-v1','race-missing','abort-read','abort','abort-action','null','undefined']){
+    const {w,d,помилки}=сторінка();
+    try {
+      await чекатиСтарт(w);
+      await w.eval('створитиПрофіль()');
+      const R=w.MirrorRoom, rack=w.Rack, key='дзеркало:речі:1:'+R.activeProfile();
+      const db=await w.дб();
+      const exists=async()=>await w.tx(db,'кв','readonly',store=>store.getKey(key))===key;
+      const v1={version:1,closet:[{id:"own-first",name:"Власна блуза"}],saved:[{id:"first",name:"Перший образ",things:[]}],outfit:{id:"",side:0,name:"",sets:[[],[]]},compare:{left:null,right:null,decision:""},extra:{поле:"залишити"}};
+      const v2={...v1,version:2,revision:"other",future:{поле:"невідоме"}};
+      if(!['missing','race-new-v1'].includes(mode))await w.писатиКв(key,mode==='v2'?v2:mode==='v2-no-revision'?{...v2,revision:undefined}:mode==='null'?null:mode==='undefined'?undefined:v1);
+      w.eval("ПРОФІЛЬ_СТВОРЕНО=true;П={прогін:'test',картки:[{рука:1,речі:[]}]};режим('образи')");
+      if(['v2','v2-no-revision','null','undefined'].includes(mode)){
+        await R.openScreen("closet");
+        тест(mode+" · замість порожнього гардероба повідомлено про збій",
+          R.currentExtra()!=="wardrobe"&&d.getElementById("mirror-sheet").textContent.includes("гардероб"));
+        R.close();
+      }
+      const id=w.eval("ключЗаписуОбразуП(П)+'#0'");
+      if(mode.startsWith('race')){
+        await R.openScreen("closet");
+        if(R.currentExtra()!=="wardrobe")throw Error("Не відкрито гардероб");
+        if(mode==="race-new-v1")await w.писатиКв(key,v1);
+        else if(mode==="race-missing")await w.tx(db,"кв","readwrite",store=>store.delete(key));
+        else await w.писатиКв(key,mode==='race'?v2:{...v2,revision:undefined});
+      }
+      const before=await w.читатиКв(key);
+      const existed=await exists();
+      if(mode.startsWith('abort')){
+        const action=mode==='abort-action';
+        let injected=false;
+        const original=db.transaction.bind(db);
+        db.transaction=function(stores,mode,...args){
+          const t=original(stores,mode,...args);
+          if(stores==='кв'&&mode===(action?'readwrite':'readonly')){
+            const grab=t.objectStore.bind(t);
+            t.objectStore=function(name){
+              const s=grab(name),read=s.get.bind(s);
+              s.get=k=>{const request=read(k);if(k===key){injected=true;t.abort();}return request};
+              return s;
+            };
+          }
+          return t;
+        };
+        let failed=false;
+        try {if(action)await rack.toggleNativeWorn(id);else if(mode==='abort-read')await rack.manualLooks();else await w.читатиКв(key)}catch(e){failed=true; console.log("Збій читання",e.вид||e.message||String(e))}
+        db.transaction=original;
+        тест(action?"Перерване читання у транзакції запису без нового винятку й втрати даних":"Збій читання відхиляє обіцянку",injected&&(action?!failed:failed)&&JSON.stringify(await w.читатиКв(key))===JSON.stringify(before));
+        if(mode==='abort-read')тест("Після збою гардероб можна прочитати повторно",(await rack.manualLooks()).some(v=>v.назва==="Перший образ"));
+        continue;
+      }
+      await rack.toggleNativeWorn(id);
+      const after=await w.читатиКв(key);
+      const known=mode==='v1'||mode==='missing';
+      const ok=known ? after?.version===1&&after.wornCards?.includes(id)&&after.closet.length===Number(existed)&&after.saved.length===Number(existed)&&(!existed||after.extra?.поле==="залишити")
+        : (await exists())===existed&&JSON.stringify(after)===JSON.stringify(before);
+      тест(mode,ok&&!помилки.length,{existed,before:before?.version,after:after?.version,closet:after?.closet?.length,saved:after?.saved?.length,помилки});
+      if(mode==='v2-no-revision'){
+        await w.писатиКв(key,v1);
+        await R.openScreen("closet");
+        тест("Після відновлення v1 гардероб відкривається в тому ж профілі",
+          R.currentExtra()==="wardrobe"&&d.getElementById("mirror-extras").textContent.includes("Власна блуза"));
+      }
+    } finally {w.close()}
+  }
+}
+
 async function тестМоїхОбразівП(){
   розділ("17625. У «МОЇХ ОБРАЗАХ» ВИДНО ВСІ ЧОТИРИ Й ВЕРДИКТ НА ТРЕТІЙ");
   const файл = path.join(__dirname, "фікстури", "мої_образи_а2.json");
@@ -2278,6 +2348,12 @@ async function тестМоїхОбразівП(){
   }
   if (ЛИШЕ_МОЇ_ОБРАЗИ){
     await тестМоїхОбразівП();
+    дійшлоДоКінця = true;
+    process.exitCode = провалів ? 1 : 0;
+    return;
+  }
+  if (process.argv.includes("--сховище-гардероба")){
+    await звіритиСховищеГардероба();
     дійшлоДоКінця = true;
     process.exitCode = провалів ? 1 : 0;
     return;
