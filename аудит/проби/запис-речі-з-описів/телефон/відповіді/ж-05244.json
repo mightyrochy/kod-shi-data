@@ -1,0 +1,152 @@
+{
+ "один кадр": {
+  "shoulder_position": {
+   "seen": "shoulder seams sit at the top of the model's shoulders",
+   "answer": "at_shoulder"
+  },
+  "drape": {
+   "seen": "wool-look coating with some body, moderate folds at sleeves and lapel",
+   "answer": "medium"
+  },
+  "surface": {
+   "seen": "fine, even coating face with no visible relief in the clear photo",
+   "answer": "smooth"
+  },
+  "print": {
+   "seen": "navy dots on cream ground, spaced apart, all over the coat including sleeves and lapels",
+   "answer": [
+    {
+     "motif": "polka_dot",
+     "technique": "printed",
+     "scale": "small",
+     "placement": "all_over",
+     "contrast": "high",
+     "motif_size_cm": {
+      "uncertain": [
+       2.5,
+       3.5
+      ]
+     },
+     "repeat_cm": {
+      "uncertain": [
+       5,
+       8
+      ]
+     },
+     "density": "open",
+     "geometry": "curves",
+     "where": "all_over"
+    }
+   ]
+  },
+  "shine": {
+   "seen": "soft wool surface with no highlights",
+   "answer": "matte"
+  },
+  "thickness": {
+   "seen": "wool coat fabric with rounded folds at lapel and sleeves",
+   "answer": "thick"
+  },
+  "front_closure": {
+   "seen": "front edge closed from lapel to hem with a single front overlap; fastening not clearly visible",
+   "answer": "single_breasted"
+  },
+  "neckline": {
+   "seen": "lapel collar frames the neck; a dotted blouse collar covers part of the neck opening",
+   "answer": {
+    "shape": "collar",
+    "depth": "neck"
+   }
+  },
+  "sleeve_length": {
+   "seen": "sleeves end at the wrist, with the hand emerging from the cuff",
+   "answer": "wrist"
+  },
+  "silhouette": {
+   "seen": "straight-cut coat with parallel sides, shown in a turned three-quarter pose",
+   "answer": "uncertain"
+  },
+  "fit": {
+   "seen": "follows the body without strain, shoulder seam on the shoulder",
+   "answer": "regular"
+  },
+  "length": {
+   "seen": "hem falls between the lower and middle calf",
+   "answer": "low_calf–mid_calf"
+  }
+ },
+ "телефон": {
+  "shoulder_position": {
+   "seen": "shoulder seams sit at the top of the arm on the coat",
+   "answer": "at_shoulder"
+  },
+  "drape": {
+   "seen": "coat hangs close to the body with moderate folds at the sleeves and front",
+   "answer": "medium"
+  },
+  "surface": {
+   "seen": "wool-like coat face with no clear relief at this distance",
+   "answer": "smooth"
+  },
+  "print": {
+   "seen": "navy polka dots spread evenly over the whole coat on a cream ground",
+   "answer": {
+    "motif": "polka_dot",
+    "technique": "printed",
+    "scale": "small",
+    "placement": "all_over",
+    "contrast": "high",
+    "motif_size_cm": {
+     "uncertain": [
+      2,
+      4
+     ]
+    },
+    "repeat_cm": {
+     "uncertain": [
+      5,
+      8
+     ]
+    },
+    "density": "open",
+    "geometry": "curves",
+    "where": "all_over"
+   }
+  },
+  "shine": {
+   "seen": "fabric shows no highlights",
+   "answer": "matte"
+  },
+  "thickness": {
+   "seen": "heavy coat fabric with large rounded folds at the sleeves and collar",
+   "answer": "thick"
+  },
+  "front_closure": {
+   "seen": "front edges meet down the centre, with one hand holding the upper front",
+   "answer": "single_breasted"
+  },
+  "neckline": {
+   "seen": "notched lapels and collar frame the neck and reach about collarbone level",
+   "answer": {
+    "shape": "collar",
+    "depth": "collarbone"
+   }
+  },
+  "sleeve_length": {
+   "seen": "sleeves end at the wrist, with hands emerging below",
+   "answer": "wrist"
+  },
+  "silhouette": {
+   "seen": "coat is straight without a waist, but the model is turned at an angle",
+   "answer": "uncertain"
+  },
+  "fit": {
+   "seen": "shoulders sit on the body and the coat follows the figure without strain",
+   "answer": "regular"
+  },
+  "length": {
+   "seen": "hem falls below the knee and stops around mid-calf",
+   "answer": "below_knee–mid_calf"
+  }
+ }
+}
