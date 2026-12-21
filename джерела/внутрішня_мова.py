@@ -3974,6 +3974,76 @@ def визначення_заяв(коди):
 
 
 
+# ПІДСТАВИ ГОТОВОЇ ПАЛІТРИ (#6708): код → (визначення для стилістки, речення їй). Рахує `ядро/готові_палітри.py`; у
+# реченні `{риса}` — слова `РИСИ_ПАЛІТРИ`. Словник окремий від `ЗАЯВИ`: у схему дроту моделей не йде.
+РИСИ_ПАЛІТРИ = {"волосся": "твоє волосся", "очі": "твої очі", "шкіра": "твоя шкіра"}
+ПІДСТАВИ_ПАЛІТРИ = {
+ "palette_base_echoes_hair": ("the base neutral repeats her hair colour",
+                              "Основа повторює колір твого волосся."),
+ "palette_base_grey_hair": ("her hair is grey: a grey neutral replaces black and brown as the base",
+                            "Основа сіра, як твоя сивина: вона м'якша за чорне й коричневе."),
+ "palette_base_hair_lightness_undertone": ("the base keeps the lightness of her hair, not its warm tone, because her "
+                                           "skin undertone is cool",
+                                           "Основа така ж світла чи темна, як твоє волосся, але без його теплого тону: "
+                                           "підтон шкіри в тебе холодний."),
+ "palette_base_hair_lightness": ("the base neutral has the lightness of her hair",
+                                 "Основа така ж світла чи темна, як твоє волосся."),
+ "palette_base_echoes_eyes": ("the base repeats her eye colour", "Основа повторює колір твоїх очей."),
+ "palette_base_her_word": ("she named the base colour herself", "Основу назвала ти."),
+ "palette_accent_echoes_eyes": ("the accent repeats her eye colour", "Акцент повторює колір твоїх очей."),
+ "palette_accent_scheme_partner": ("the accent is the partner colour the scheme gives to the base",
+                                   "Акцент — пара до основи за цією схемою."),
+ "palette_accent_her_word": ("she named the accent colour herself", "Колір акценту назвала ти."),
+ "palette_accent_muted_low_contrast": ("the accent is muted because the contrast of her features is low",
+                                       "Акцент приглушений: контраст твоїх рис м'який."),
+ "palette_saturation_from_clarity": ("the accent is as saturated as the colours of her features",
+                                     "Насиченість акценту така, як у кольорах твого обличчя."),
+ "palette_saturation_her_word": ("she named the saturation herself", "Насиченість вибрала ти."),
+ "palette_saturation_from_her_base": ("the accent is as saturated as the base she named",
+                                      "Насиченість акценту така, як в основи, яку назвала ти."),
+ "palette_dark_from_face": ("the dark colour is taken from the darkest of her features",
+                            "Темний колір орієнтується на найтемніше у твоєму обличчі — {риса}."),
+ "palette_light_from_face": ("the light colour is taken from the lightest of her features",
+                             "Світлий колір орієнтується на найсвітліше у твоєму обличчі — {риса}."),
+ "palette_white_her_word": ("the white is the one she said suits her", "Білий той, який ти назвала своїм."),
+ "palette_white_either": ("she sees no difference between warm and cool white: either works",
+                          "Тобі пасує і молочний, і чисто-білий: різниці ти не бачиш."),
+ "palette_white_from_undertone": ("the white follows her skin undertone", "Білий — за підтоном твоєї шкіри."),
+ "palette_metal_her_word": ("she named the metal herself", "Метал назвала ти."),
+ "palette_metal_either": ("both gold and silver suit her", "Тобі пасують і золото, і срібло."),
+ "palette_metal_from_undertone": ("the metal follows her skin undertone", "Метал — за підтоном твоєї шкіри."),
+ "palette_contrast_boundary": ("the contrast of her features is on the boundary: both the tonal scheme and neutrals "
+                               "with an accent are offered",
+                               "Контраст твоїх рис на межі, тож є і спокійна палітра, і палітра з акцентом."),
+ "palette_contrast_low": ("the contrast of her features is low: a tonal scheme repeats it",
+                          "Контраст твоїх рис м'який, і палітра його повторює."),
+ "palette_contrast_high": ("the contrast of her features is high: neutrals with an accent repeat it",
+                           "Контраст твоїх рис виразний, і палітра його повторює."),
+}
+# ЧОГО БРАКУЄ ГОТОВІЙ ПАЛІТРІ: та сама пара; `palette_traits_missing` — палітр нема, `palette_ready_partial` — є не всі ролі.
+БРАК_ПАЛІТРИ = {
+ "palette_traits_missing": ("no ready palette: too little is known about her colouring",
+                            "Щоб зібрати палітру для тебе, бракує кольорів твого обличчя."),
+ "palette_words_conflict": ("no ready palette: her own words about the palette do not fit together in one scheme",
+                            "Те, що ти вибрала для палітри, разом не сходиться: зміни схему або один із кольорів."),
+ "palette_ready_partial": ("ready palettes lack some roles: part of her colouring is unknown",
+                           "Палітри зібрано з того, що відомо."),
+ "palette_eyes_unknown": ("her eye colour is unknown", "Невідомий колір очей."),
+ "palette_eyes_without_hue": ("her eyes have no single hue an accent could repeat",
+                              "Колір очей не дає одного тону для акценту."),
+ "palette_hair_unknown": ("her hair colour is unknown", "Невідомий колір волосся."),
+ "palette_hair_changed": ("her hair colour changed and is not measured anew",
+                          "Колір волосся змінився, а нового ще не знаємо."),
+ "palette_undertone_unknown": ("her skin undertone is unknown", "Невідомо, теплий чи холодний підтон шкіри."),
+}
+
+
+def речення_палітри(код, риса=None):
+    """Речення їй для підстави чи браку готової палітри."""
+    _, речення = ПІДСТАВИ_ПАЛІТРИ.get(код) or БРАК_ПАЛІТРИ[код]
+    return речення.format(риса=РИСИ_ПАЛІТРИ.get(риса, риса))
+
+
 # ЯРЛИКИ СЛІДУ ПРАВИЛ — КОДИ, А НЕ ФРАЗИ (аудит/ПРОДУКТ.md п.12, кошик В)
 # `trace.запис` писав `ярлик` фразою коду («перепад світлоти не той», «прийом «%s» активний»): вона їхала у слід
 # правил файлу вердиктів і в `labels=` діагнозу звіту власника. Тепер `ярлик` — код з цього словника, а речення про
