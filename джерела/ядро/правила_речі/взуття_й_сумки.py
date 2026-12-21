@@ -15,12 +15,13 @@ K-END-01 (тема 10, XXV) так само каже ціну носіння с�
 належить суду складеного образу (паспорт Річ-запис-речі, п.32).
 """
 from ..сказане import пішки_хв
-from .основа import МОВЧИТЬ, ТАК, код, просить, розгорнути
+from .основа import МОВЧИТЬ, ТАК, кандидати, код, просить, розгорнути
 
 _ХОДА = ("walk", "walk_a_lot")
 _НА_НОГАХ = (*_ХОДА, "stand", "dance", "sport")
 _РУХ_КРОКУ = (*_ХОДА, "dance", "sport")
 _МІСЦЯ_КРОКУ = ("верх", "низ", "сукня", "комплект", "верхній_шар", "взуття")
+_З_ЗАДНИКОМ = frozenset(("boots", "ankle_boots"))
 УМОВИ = dict.fromkeys(("heel_cost_on_surface", "heel_cost_on_walk", "heel_cost_long_day", "short_step_on_walk",
                        "may_slip_on_walk"), "not_a_ban_her_choice")
 
@@ -129,7 +130,10 @@ def _крок_і_фіксація(річ, д):
     факти = {"walk_min": пішки} if пішки else {}
     if код(річ, "stride_room") == "restricted" and not просить(річ, д, "stride_room", "restricted"):
         return ТАК, "short_step_on_walk", {**факти, "cost": "short_step_on_walk"}
-    if код(річ, "hold_security") == "may_slip" and not просить(річ, д, "hold_security", "may_slip"):
+    # Чобіт і черевик тримає закритий задник (означення `hold_security`): «may_slip» на них — помилка запису.
+    види = set(кандидати(річ, "kind"))
+    if (код(річ, "hold_security") == "may_slip" and not (види and види <= _З_ЗАДНИКОМ)
+            and not просить(річ, д, "hold_security", "may_slip")):
         return ТАК, "may_slip_on_walk", {**факти, "cost": "may_slip_on_walk"}
     return None
 
