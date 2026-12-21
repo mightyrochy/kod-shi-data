@@ -283,7 +283,7 @@ class ВхідСуду(unittest.TestCase):
         return модель, с, збій, ч
 
     def test_річ_із_питання_судиться_без_запису_в_день(self):
-        # слова 2–4: «бежевий тренч мені»; запис і колір — те, що написала модель, код слів не тлумачить
+        # Слова 2–3: «бежевий тренч». Запис і колір дає модель разом із номерами слів.
         модель, с, збій, ч = self._хід({"item": {"record": {"kind": ["coat"]}, "colour": "beige",
                                                   "hers": "no", "words": [2, 3]}})
         self.assertIsNone(збій)
@@ -293,6 +293,10 @@ class ВхідСуду(unittest.TestCase):
         self.assertEqual(р["items"][0]["record"]["kind"], "coat")
         self.assertEqual(с.сказала["названі_речі"], "невідомо", "питання про річ не стає фактом її дня")
         self.assertEqual(ч["reply"], "Сукня тобі пасує: зелений гріє твою теплу шкіру.")
+        правила = модель.тіла[0]["task"]["rules"]
+        вказівка = next(п for п in правила if "When need is item, request judge_item" in п)
+        self.assertNotIn("item_words", вказівка)
+        self.assertIn("item.words", вказівка)
 
     def test_слова_про_річ_мають_бути_її_словами(self):
         модель, *_ = self._хід({"item": {"record": {"kind": ["coat"]}, "words": [40, 41]}})
