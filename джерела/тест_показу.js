@@ -735,6 +735,177 @@ async function звіритиПокупкиДляПорівняння(){
   } finally {ядро.закрити();дом.window.close();}
 }
 
+async function звіритиВласніСторониПорівняння(){
+  розділ("Належність і чинність власних сторін порівняння");
+  const {дом,w,d}=сторінка({url:"https://mightyrochy.github.io/kod-shi-data/показ.html#міст=http://localhost:8787&т=tok-a1&модель_мови=нема"});
+  const ядро=ядроПітонаПроцесом();
+  try{
+    await чекатиСтарт(w);
+    await w.eval("створитиПрофіль()");
+    const R=w.MirrorRoom;
+    const ключ="дзеркало:речі:1:"+R.activeProfile();
+    w.eval("ПРОФІЛЬ_СТВОРЕНО=true; режим('сценарій')");
+    const пасок={id:"belt@local.test",name:"Пасок",shop:"local.test",price:1000,
+      url:"https://local.test/belt",hue:"сірий",color:"#666",colour_evidence:["сірий","#666","офер"]};
+    const айворі={id:"scarf@local.test",name:"Хустка 4020rd",shop:"local.test",price:1300,
+      url:"https://local.test/scarf?variant=4020rd",hue:"айворі",color:"#ffe",image:"https://local.test/4020rd.jpg"};
+    const бургунді={...айворі,name:"Хустка 4020bl",url:"https://local.test/scarf?variant=4020bl",
+      hue:"бургунді",color:"#623",image:"https://local.test/4020bl.jpg"};
+    const стан={version:1,revision:"перша",closet:[айворі],saved:[],outfit:{side:0,sets:[[],[]]},
+      compare:{left:пасок,right:айворі,decision:""}};
+    w.MirrorIndex.get=async id=>id===пасок.id?пасок:null;
+    const дія=ім=>d.querySelector('[data-ux="'+ім+'"]');
+    const чернетка=()=>w.eval("чернеткаПорівнянняП()");
+    const очистити=()=>w.eval("прибратиПорівнянняП(); написРозмовиП('')");
+    const бутиВідмові=()=>d.getElementById("чат-стан").textContent.includes("актуальні варіанти");
+    const дочекатисяВибору=()=>чекатиНа(()=>чернетка()||бутиВідмові(),"порада або повідомлення про зміну");
+    async function показати(дані){
+      const профіль="синтетичне-порівняння-"+ ++номер;
+      w.eval("АКТИВНИЙ="+JSON.stringify(профіль));
+      const ключ="дзеркало:речі:1:"+профіль;
+      await w.писатиКв(ключ,дані);
+      await R.openScreen("face");
+      await R.openScreen("buy");
+      return ключ;
+    }
+    let номер=0;
+    await w.писатиКв(ключ,стан);
+    await R.openScreen("buy");
+    дія("rack-advice").click();
+    await чекатиНа(чернетка,"власна копія не залежить від крамниці");
+    тест("Стара копія з підтвердженими ознаками дає пораду",чернетка().варіанти.right.name===айворі.name);
+    const репліка=w.eval("(()=>{const р=JSON.parse(JSON.stringify({хто:'людина',текст:'Чи варто купити?',порівняння:чернеткаПорівнянняП().варіанти}));ЧАТ_П.push(р);return р})()");
+    очистити();
+    await w.Rack.repeatComparison(репліка);
+    тест("Незмінена власна копія під тим самим ідом повторюється",чернетка()?.варіанти.right.name===айворі.name);
+    очистити();
+    const запити=[];
+    w.__містВласноїПари=(ім,дані)=>ядро.виклик(JSON.stringify(дані));
+    w.__модельВласноїПари=async з=>{
+      запити.push(JSON.parse(з.модель.messages[0].content));
+      return {текст:JSON.stringify(заДоговоромРозмови({reply:"Добре.",need:"none"},
+        з.модель.response_format.json_schema.schema))};
+    };
+    w.eval("містП=window.__містВласноїПари; підняти_міст_показу=async()=>{}; відповідьМоделіЯдруП=window.__модельВласноїПари");
+    await w.Rack.repeatComparison(репліка);
+    await w.eval("слатиЧатП()");
+    тест("Запит моделі містить власну річ у поточній та давній репліках без персональних прив’язок",
+      запити[0]?.conversation.filter(р=>р.comparison_variants?.some(в=>в.name===айворі.name)).length===2&&
+      !JSON.stringify(запити).match(/own_id|own_instance|4020rd\.jpg|scarf@local|variant=/));
+    const історія=w.eval("історіяДіалогуП(ЧАТ_П)");
+    тест("Історія для застосунку не містить персональної прив’язки варіанта",
+      !JSON.stringify(історія).match(/own_id|own_instance|4020rd\.jpg|scarf@local/));
+    const безПідстави=JSON.parse(JSON.stringify(репліка));
+    delete безПідстави.порівняння.right.own_instance;
+    w.__стараПара=безПідстави;
+    w.eval("ЧАТ_П.push(window.__стараПара)");
+    await w.Rack.repeatComparison(безПідстави);
+    тест("Старий повтор без достатньої підстави зупиняється",!чернетка()&&бутиВідмові());
+    очистити();
+    await w.писатиКв(ключ,{...стан,revision:"інша",closet:[бургунді]});
+    await w.Rack.repeatComparison(репліка);
+    тест("Повтор не підміняє власну річ під тим самим ідом",!чернетка()&&бутиВідмові());
+    очистити();
+    for(const бік of ["right","left"]){
+      const compare=бік==="right"?стан.compare:{left:айворі,right:пасок,decision:""};
+      const збережений=await показати({...стан,compare,closet:[бургунді]});
+      for(const ім of ["rack-advice","context-question"]){
+        очистити();
+        дія(ім).click();
+        await дочекатисяВибору();
+        тест(ім+" відмовляє, якщо власну річ замінили ("+бік+")",!чернетка()&&бутиВідмові());
+      }
+      if(бік==="right"){
+        дія("rack-decide").click();
+        await чекатиНа(()=>d.getElementById("mirror-extras").textContent.includes("У гардеробі"),"купівля лівої при зміні правої");
+        тест("Зміна власної правої дозволяє взяти окрему ліву", (await w.читатиКв(збережений)).closet.some(р=>р.id===пасок.id));
+      }
+    }
+    const вилучена=await показати({...стан,compare:{...стан.compare,left:{...айворі,owned:true},right:пасок}});
+    await w.писатиКв(вилучена,{...стан,revision:"інша",compare:{...стан.compare,left:{...айворі,owned:true},right:пасок},closet:[]});
+    очистити();
+    дія("rack-advice").click();
+    await дочекатисяВибору();
+    тест("Вилучення власної лівої речі зупиняє пораду",!чернетка()&&бутиВідмові());
+    const поточна=await показати(стан);
+    очистити();
+    дія("context-question").click();
+    await чекатиНа(чернетка,"чинна власна права перед надсиланням");
+    await w.писатиКв(поточна,{...стан,revision:"інша"});
+    await w.eval("слатиЧатП()");
+    тест("Перед надсиланням інша редакція відкликає власну пару",!чернетка()&&бутиВідмові());
+    for(const id of ["own-синтетична","legacy-синтетична"]){
+      const своя={id,name:"Моя хустка",hue:"синя",color:"#459",price:null};
+      await показати({...стан,closet:[своя],compare:{...стан.compare,right:своя}});
+      очистити();
+      дія("rack-advice").click();
+      await дочекатисяВибору();
+      тест(id+" можна порівняти без запиту до магазину",чернетка()?.варіанти.right.owned===true);
+    }
+    const зПримірником={...айворі,instanceId:"примірник-А"};
+    const вибраний=await показати({...стан,closet:[зПримірником],compare:{...стан.compare,right:null}});
+    дія("rack-right").click();
+    дія("rack-compare-own").click();
+    await чекатиНа(()=>дія("rack-item"),"власна річ у гардеробі");
+    дія("rack-item").click();
+    await чекатиНа(()=>дія("rack-use"),"картка власного примірника");
+    дія("rack-use").click();
+    await чекатиНа(()=>R.currentExtra()==="buy"&&дія("rack-advice"),"власний примірник у парі");
+    const вибір=await w.читатиКв(вибраний);
+    тест("Вибір через гардероб зберігає номер примірника",вибір.compare.right?.instanceId===зПримірником.instanceId);
+    очистити();
+    дія("rack-advice").click();
+    await дочекатисяВибору();
+    тест("Порада після вибору примірника з гардероба готується",чернетка()?.варіанти.right.name===айворі.name);
+
+    const get=w.MirrorIndex.get;
+    let почався, відпуститиЗапит;
+    const читання=new Promise(ok=>{почався=ok;});
+    w.MirrorIndex.get=async id=>{
+      await new Promise(ok=>{відпуститиЗапит=ok; почався();});
+      return get(id);
+    };
+    const доНадсилання=w.eval("ЧАТ_П.length");
+    const надсилання=w.eval("слатиЧатП()");
+    await читання;
+    очистити();
+    відпуститиЗапит();
+    await надсилання;
+    w.MirrorIndex.get=get;
+    тест("Відкликання під час асинхронної звірки зупиняє надсилання",
+      !чернетка()&&w.eval("ЧАТ_П.length")===доНадсилання);
+
+    await показати({...стан,compare:{...стан.compare,right:зПримірником},
+      closet:[{...зПримірником,instanceId:"примірник-Б"}]});
+    очистити();
+    дія("rack-advice").click();
+    await дочекатисяВибору();
+    тест("Заміна лише номера примірника вимагає переобрання",!чернетка()&&бутиВідмові());
+    for(const зміна of [{hue:"кремовий"},{shop:"Інше джерело"},{url:"https://local.test/scarf?variant=інший"},{price:900}]){
+      await показати({...стан,closet:[{...айворі,...зміна}]});
+      очистити();
+      дія("rack-advice").click();
+      await дочекатисяВибору();
+      тест("Підпис власної копії перевіряє "+Object.keys(зміна)[0],!чернетка()&&бутиВідмові());
+    }
+    await показати({...стан,closet:[{...айворі,color:"#FFFFEE"}]});
+    очистити();
+    дія("rack-advice").click();
+    await дочекатисяВибору();
+    тест("Еквівалентний свотч власної копії дає ту саму пораду",чернетка()?.варіанти.right.name===айворі.name);
+    for(const [query,доказ] of [["utm_source=лист",false],["variant=",false],["variant=4020rd",true],
+      ["attribute_pa_color=ivory",true],["attribute_=ivory",false]]){
+      const копія={...айворі,url:"https://local.test/scarf?"+query,color:"",image:""};
+      await показати({...стан,closet:[копія],compare:{...стан.compare,right:копія}});
+      очистити();
+      дія("rack-advice").click();
+      await дочекатисяВибору();
+      тест("Підстава старої копії з "+query,доказ?чернетка()?.варіанти.right.name===айворі.name:!чернетка()&&бутиВідмові());
+    }
+
+  }finally{ядро.закрити();дом.window.close();}
+}
+
 async function звіритиЧатМіжЕкранами(){
   розділ("Одна розмова між екранами");
   const {дом, w, d, помилки} = сторінка({url: "https://mightyrochy.github.io/kod-shi-data/показ.html#міст=http://localhost:8787&т=tok-a1&модель_мови=нема"});
@@ -2348,6 +2519,7 @@ async function тестМоїхОбразівП(){
   }
   if (process.argv.includes("--барва-порівняння")){
     await звіритиПокупкиДляПорівняння();
+    await звіритиВласніСторониПорівняння();
     дійшлоДоКінця = true;
     process.exitCode = провалів ? 1 : 0;
     return;
@@ -2356,6 +2528,7 @@ async function тестМоїхОбразівП(){
     await звіритиОднеРозуміння();
     await звіритиЩабельПлиток();
     await звіритиПокупкиДляПорівняння();
+    await звіритиВласніСторониПорівняння();
     await звіритиКодРечіДоФотоП();
     дійшлоДоКінця = true;
     console.log(провалів ? ("ВПАЛО " + провалів) : "ОДНЕ РОЗУМІННЯ: усе зелене");
