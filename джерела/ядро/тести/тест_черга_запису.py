@@ -121,6 +121,20 @@ class Стани(ЗАрхівом):
         self.покласти({"а": {**self.зразки[0], "без_показу": "На кадрах інша річ."}})
         self.assertEqual(self.чому(річ("а", 1), річ("а", 1, 2))[0], Ч.ЗАСТАРІЛА)
 
+    def test_чинний_запис_із_json_замість_слів_іде_в_чергу_і_лишається_доки_нема_нового(self):
+        поганий = {**self.зразки[1], "опис": 'In English:\n\n{"code": {"kind": "jacket"}, "shop_says": {}}'}
+        self.покласти({"а": self.зразки[0], "б": поганий})
+        речі = [річ("а"), річ("б")]
+        стан, чому = Ч.стани(речі, Ч.Архів(self.файл))["б"]
+        self.assertEqual((стан, чому), (Ч.ЗАСТАРІЛА, "не пройшла приймання: форма: опис — JSON замість слів"))
+
+        def не_вийшло(_):
+            raise НеЗаписано("фото не відкрилось")
+        self.assertEqual(self.запуск(речі, не_вийшло)[1], ["б"])
+        self.assertEqual(Ч.Архів(self.файл).записи["б"], поганий)
+        self.assertEqual(self.запуск(речі)[1], ["б"])
+        self.assertEqual(self.запуск(речі)[1], [])
+
     def test_річ_яку_нема_чим_показати_у_чергу_не_йде(self):
         підсумок, бачив = self.запуск([річ("нова", чому_ні=Ч.НЕМА_КАДРУ), річ("а", чому_ні=Ч.ПОВТОР)])
         self.assertEqual((підсумок.записано, бачив), ([], []))
@@ -284,6 +298,21 @@ class Приймання(unittest.TestCase):
                 self.assertRegex(вади(запис, Вхід(self.ід))[0], "^форма: ")
         self.assertRegex(self.причини(heel_cm=-2)[0], "^форма: heel_cm")
         self.assertRegex(self.причини(блиск="matte")[0], "^форма: блиск")
+
+    def test_json_замість_слів(self):
+        опис = self.запис["опис"]
+        for шлях, зміна in (
+                ("опис", {"опис": '{"code": {"kind": "jacket"}}'}),
+                ("опис", {"опис": опис + ' {"code": {"kind": "jacket"}, "from_shop": ["kind"]}'}),
+                ("слова.code.fastening", {"слова": {"code": {"fastening": '[{"means": "lace", "where": "front"}]'}}}),
+                ("слова.code.settings", {"слова": {"code": {"settings": "[]"}}}),
+                ("крамниця_каже.colour.1.shade", {"крамниця_каже": {"colour": [{"shade": 'list: [{"shade": "white"}]'}]}})):
+            with self.subTest(зміна=зміна):
+                self.assertEqual(вади({**self.запис, **зміна}, Вхід(self.ід)), (f"форма: {шлях} — JSON замість слів",))
+        for зміна in ({"опис": опис + " Sizes [36], {s}, [as shown] and 5."}, {"слова": {"code": {"slit": "5"}}},
+                      {"збої": ['shop_says.neckline: {"shape": 1}']}):
+            with self.subTest(зміна=зміна):
+                self.assertEqual(вади({**self.запис, **зміна}, Вхід(self.ід)), ())
 
     def test_місце_і_повнота(self):
         self.assertRegex(вади({**self.запис, "місце": "невідомо", "код": {**self.запис["код"], "kind": "невідомо"}},
