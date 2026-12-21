@@ -1189,12 +1189,16 @@ class ДоговірН2(TestCase):
         self.assertNotIn("outfit_scheme_accent_absent", коди[0])
         self.assertIn("outfit_scheme_accent_absent", коди[1])
 
-        def дріт(вид, ситуація):
-            """Читає серіалізований запит і формат відповіді моделі."""
+        def сирий(вид, ситуація, модель=None):
+            """Готовий запит моделі для заданих меж."""
             склади = образи[:1] if вид == "опис" else образи
             з = запит.запит(вид, кандидати, ситуація, {}, образи=склади, вироки=вироки, без_фото=True,
-                            дозволені=адреси.values(), модель={"вікно": 30_000, "вихід": 4_000})
+                            дозволені=адреси.values(), модель=модель or {"вікно": 30_000, "вихід": 4_000})
             self.assertNotIsInstance(з, Збій)
+            return з
+
+        def дріт(вид, ситуація):
+            з = сирий(вид, ситуація)
             self.assertLessEqual(з.розмір["json_tokens_estimate"] + 4_000, 30_000)
             return json.loads(з.модель["messages"][0]["content"]), з.модель.get("response_format")
 
@@ -1205,10 +1209,12 @@ class ДоговірН2(TestCase):
             with self.subTest(вид=вид):
                 план = тіло["person"]["palette"]
                 self.assertEqual(план["source"], "стилістка")
-                if вид == "складання":
-                    self.assertEqual(план["value"]["base"]["chosen_by"], "stylist")
-                else:
+                очікувана = {"colour": "graphite #4b4b4b", "chosen_by": "stylist"}
+                if вид == "опис":
                     self.assertNotIn("base", план["value"])
+                else:
+                    self.assertEqual(план["value"]["base"], очікувана)
+                self.assertNotIn("accent_colour", план["value"])
                 self.assertNotIn("slot_roles", план["value"])
                 self.assertNotIn("kind_colours", план["value"])
                 if вид == "опис":
@@ -1240,15 +1246,44 @@ class ДоговірН2(TestCase):
                 план = тіло["person"]["palette"]
                 self.assertEqual(план["source"], "код")
                 self.assertEqual(план["value"].get("colour_kinds"), ["shoes", "bag", "scarf", "belt"])
-                if вид == "складання":
-                    self.assertEqual(план["value"]["base"]["chosen_by"], "her")
-                else:
-                    self.assertNotIn("base", план["value"])
+                self.assertEqual(план["value"].get("base"), {"colour": "graphite #4b4b4b", "chosen_by": "her"})
+                self.assertNotIn("accent_colour", план["value"])
 
-        описи_картки = []
+        def вміст(з):
+            return з.модель["messages"][0]["content"]
+
+        for вид in ("ремонт", "вибір"):
+            for ключ, автор in (("base", "stylist"), ("accent_colour", "conversation")):
+                with self.subTest(вид=вид, ключ=ключ):
+                    план = з_місцем.план_палітри
+                    поля = {к: в for к, в in план["поля_дроту"].items() if к not in ("base", "accent_colour")}
+                    без = replace(з_місцем, план={**план, "поля_дроту": поля})
+                    пара = {"colour": "graphite #4b4b4b", "chosen_by": автор}
+                    з_нею = replace(без, план={**план, "поля_дроту": {**поля, ключ: пара}})
+                    а, б = сирий(вид, без), сирий(вид, з_нею)
+                    тіло = json.loads(вміст(б))
+                    self.assertEqual(тіло["person"]["palette"]["value"].pop(ключ), пара)
+                    self.assertEqual(тіло, json.loads(вміст(а)))
+                    self.assertEqual(а.номери, б.номери)
+                    self.assertEqual(а.модель["response_format"], б.модель["response_format"])
+                    for нетипове in ({}, {ключ: {"colour": "#4b4b4b"}},
+                                     {"base": пара, "accent_colour": пара}, {ключ: "unknown"}):
+                        стан = replace(без, план={**план, "поля_дроту": {**поля, **нетипове}})
+                        self.assertEqual(вміст(сирий(вид, стан)), вміст(а))
+                    for межа in ("context_tokens", "messages_utf16_units", "обидві"):
+                        з_межами = {"вихід": 4000, "вікно": 30000, "межа_повідомлень": 396000}
+                        if межа != "messages_utf16_units":
+                            з_межами["вікно"] = б.розмір["json_tokens_estimate"] + 4000 - (межа == "context_tokens")
+                        if межа != "context_tokens":
+                            з_межами["межа_повідомлень"] = б.розмір["messages_utf16_units"] - (межа == "messages_utf16_units")
+                        self.assertEqual(вміст(сирий(вид, з_нею, з_межами)), вміст(б if межа == "обидві" else а))
+
+        описи_картки, судить_акцент = [], []
         образ = образи[0]
         for ситуація in (з_місцем, без_місця):
             склад = картка.зібрати(образ, вироки[образ.ід], None, кандидати, (), ситуація=ситуація)
+            межа = запит.межа_картки(склад, ситуація, записи=кандидати.записи)
+            судить_акцент.append(getattr(межа, "судить_акцент", False))
             обмін = руки._обмін("опис", кандидати, ситуація, {}, {"мова_картки": "uk"}, [],
                                 образи=(образ,), вироки=вироки, склад_картки=склад)
             вміст = next(обмін).модель["messages"][0]["content"]
@@ -1256,7 +1291,16 @@ class ДоговірН2(TestCase):
             self.assertIn("facts", json.loads(вміст))
             self.assertNotIn("colour_kinds", вміст)
             описи_картки.append(вміст)
-        self.assertEqual(*описи_картки)
+        з_місцем_опис, без_місця_опис = map(json.loads, описи_картки)
+        примітка = "Задум схеми й основи можна пояснити разом без згадки речей."
+        правила = з_місцем_опис["task"]["rules"]
+        if судить_акцент == [True, False]:
+            self.assertEqual(правила.count(примітка), 1)
+            self.assertNotIn(примітка, без_місця_опис["task"]["rules"])
+            правила.remove(примітка)
+        else:
+            self.assertEqual(*описи_картки)
+        self.assertEqual(з_місцем_опис, без_місця_опис)
 
         з_металом = replace(з_місцем, план=dict(з_місцем.план_палітри, самозвіт={"метал": "срібло"}))
         тіло, _ = дріт("опис", з_металом)
