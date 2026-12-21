@@ -745,14 +745,16 @@ class Межа:
             return None, dict(частина=де, чому=чому, зняте=сире, about=dict(про), посилання=посилання,
                               про=чужі or хибні_форми or всупереч or поза_формою or коди or подвійні or латинка or числа or опора)
         носії = [н for н in опора if self.факти[н]["state"] == НОСІЇ_АКЦЕНТУ]
-        if носії:
-            речі = {н for н in опора if self.факти[н]["state"] == ПРЕДМЕТ}
+        речі = {н for н in опора if self.факти[н]["state"] == ПРЕДМЕТ}
+        інша_опора = {р for н in опора if н not in носії for р in self.факти[н].get("items", ())}
+        змішана_схема = (self.судить_акцент and bool(речі) and
+                         any(self.факти[н]["state"] == "stylist_chose_scheme" for н in опора))
+        if носії or змішана_схема:
             підтверджені = {р for н in носії for р in self.факти[н].get("items", ())}
-            інша_опора = {р for н in опора if н not in носії for р in self.факти[н].get("items", ())}
             зайві = речі - підтверджені - інша_опора
             if зайві or not речі & підтверджені:
                 return None, dict(частина=де, чому="accent_item_mismatch", зняте=сире, about=dict(про),
-                                  посилання=посилання, про=sorted(зайві) or носії)
+                                  посилання=посилання, про=sorted(зайві) or носії or опора)
         return dict(about={н: self.факти[н]["state"] for н in опора}, says=текст), None
 
     def розділ(self, речення, де):
@@ -886,8 +888,7 @@ _ЧОМУ = {
     "unrecorded_number": "у says є число, якого нема серед дозволених фактів (%s)",
     "question_not_allowed": "питання поза фактом стану ask або в unknown",
     "too_many_questions": "кілька питань в одному реченні",
-    "accent_item_mismatch": "у реченні (%s) назви носія акценту з items факту outfit_accent_carriers, а для "
-                            "іншої речі наведи її власний факт або опиши її окремим реченням",
+    "accent_item_mismatch": "для речення (%s) поясни вибір схеми й опиши річ в окремих реченнях",
     "reason_missing": "факт із because (%s) жодне речення не каже разом із хоч однією його причиною в about",
     "question_not_last": "питання не останнім реченням text",
     "required_question_missing": "нема питання про факт стану ask (%s) останнім реченням text",
