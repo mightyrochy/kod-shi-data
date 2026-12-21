@@ -1813,7 +1813,12 @@ def запит_розмови(ситуація, репліки, *, модель=
             return {"who": "stylist", "text": р.get("текст", "")}
         нумеровані = договір_розмови.нумеровані(слова, номер)
         фото = [ф for ф in (р.get("фото") or ()) if isinstance(ф, str) and ф]
+        варіанти = р.get("порівняння") or {}
+        порівняння = [{"side": бік, "name": в.get("name"), "owned": в.get("owned") is True,
+                       **{к: в[к] for к in ("price", "shop", "catalogue_colour_label", "limitation") if в.get(к) is not None}}
+                      for бік in ("left", "right") if isinstance(в := варіанти.get(бік), dict)]
         return {"who": "her", "text": р.get("текст", ""), **({"words": нумеровані} if нумеровані else {}),
+                **({"comparison_variants": порівняння} if порівняння else {}),
                 **({"photos": фото} if фото else {})}
 
     тіло = {"task": {"role": роль, "rules": правила,
@@ -1828,6 +1833,12 @@ def запит_розмови(ситуація, репліки, *, модель=
     if any(р.get("довідка") or р.get("результат") for р in репліки[від:]):
         правила.append("Use context_only and result for references, never as day requirements or new actions. "
                        "Trust result.done over intentions. Only numbered words can supply facts.")
+    остання = next((р for р in reversed(тіло["conversation"]) if р["who"] == "her"), {})
+    if остання.get("comparison_variants"):
+        правила.append("Only compare sides with evidence. Say when a side or a needed feature could not be judged."
+                       if результат is not None else
+                       "When answering about the comparison attached to the current message, call judge_item with "
+                       "compare_variants true. The catalogue colour label is an index caption, not proof of colour.")
     прибрала = ситуація.сказала["прибрала"]
     if прибрала.значення != НЕВІДОМО:
         тіло["removed_by_hand"] = list(прибрала.значення)

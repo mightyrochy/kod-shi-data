@@ -335,8 +335,10 @@
     let info='';
     if(left&&right)info='<div class="rack-summary">'+(note?'<b>'+e(note)+'</b>':'')+(left.slotLabel&&right.slotLabel?'<span>'+e(left.slotLabel+' · '+right.slotLabel)+'</span>':'')+'</div>';
     if(left){
-      const actions=[taken?b('closet','У гардеробі','так'):b('rack-decide','Беру','так','Беру','studio-primary')];
-      if(!taken)actions.push(decision==='Відкласти'?'<span>Відкладено</span>':b('rack-decide','Відкласти','зберегти','Відкласти'));
+      const дія=вибір=>JSON.stringify({вибір,id:left.id,url:left.url,price:left.price,revision:d.revision});
+      const actions=[taken?b('closet','У гардеробі','так'):b('rack-decide','Беру','так',дія('Беру'),'studio-primary')];
+      if(!taken)actions.push(decision==='Відкласти'?'<span>Відкладено</span>':b('rack-decide','Відкласти','зберегти',дія('Відкласти')));
+      if(right&&!taken)info+='<p>«Беру» додасть ліву річ у гардероб.</p>';
       info+=toolsLine([...actions,b('rack-advice','Спитати стилістку','розмова')]);
     }
     R.showExtra('buy','Купити чи ні?',intro+info,'',left?['Спитати про покупку','Чи варто купити «'+left.name+'»'+(right?', якщо є «'+right.name+'»':'')+'?']:null);
@@ -497,6 +499,43 @@
     R.showExtra('saved',v.name,R.pair.relation('<div class="pair-eyebrow">Образ</div>'+(first?photo(first):''),'','<div class="pair-eyebrow">Зворот</div>'+reverse(v,d),'pair-record')+
       shelf(v.things)+details(v.things,d,null)+toolsLine([b('rack-worn',v.worn?'Зняти позначку «Вдягала»':'Позначити «Вдягала»','так',v.id),b('rack-edit-saved','Редагувати','',v.id)]),b('library','Мої образи','назад'),['Спитати про збережений образ','Що можна змінити в образі «'+v.name+'» з речами '+v.things.map(p=>'«'+p.name+'»').join(', ')+'?']);
   }
+  async function звіритиКаталожнуСторону({catalogue_id:id,url,price}){
+    const товар=await I.get(id).catch(()=>null);
+    const changed=товар&&(товар.id!==id||safeLink(товар.url)!==safeLink(url)||товар.price!==price||товар.available===false);
+    return {товар,changed,limitation:changed?'catalogue_variant_changed':
+      товар?.inEngine===false||(!товар&&id?.includes('@'))?'not_in_catalogue':undefined};
+  }
+  async function repeatComparison(репліка){
+    const профіль=R.activeProfile(), ввід=ВВІД_РОЗМОВИ_П;
+    const пара=репліка.порівняння;
+    if(!профіль||!пара||!ЧАТ_П.includes(репліка))return;
+    const чинне=async()=>{
+      const дані=await читатиКв(key(профіль));
+      return профіль===R.activeProfile()&&ЧАТ_П.includes(репліка)&&
+        Object.values(пара).every(р=>!р.owned||дані?.closet?.some(своя=>
+          своя.id===р.own_id&&(своя.instanceId??null)===(р.own_instance??null)&&
+          JSON.stringify(своя.мітки_речі)===JSON.stringify(р.record)));
+    };
+    if(!await чинне()||ввід!==ВВІД_РОЗМОВИ_П){
+      if(ввід===ВВІД_РОЗМОВИ_П)написРозмовиП('застаріле_порівняння');
+      return;
+    }
+    let застаріло=false;
+    const сторони=await Promise.all(Object.entries(пара).map(async ([бік,р])=>{
+      if(р.owned)return [бік,р];
+      const {товар,changed,limitation}=await звіритиКаталожнуСторону(р);
+      if(changed||!товар)застаріло=true;
+      return [бік,{...р,limitation:limitation||(!товар?'not_in_catalogue':undefined),
+        catalogue_colour_label:товар&&!changed?підписБарвиП(товар.hue):undefined}];
+    }));
+    if(ввід!==ВВІД_РОЗМОВИ_П||!await чинне()||ввід!==ВВІД_РОЗМОВИ_П)return;
+    if(застаріло){
+      написРозмовиП('застаріле_порівняння');
+      return;
+    }
+    R.startWords(репліка.текст);
+    додатиПорівнянняП(Object.fromEntries(сторони),чинне);
+  }
   const registrations={
     'rack-found':()=>showFound(),catalog:()=>searchPage(),anchor:()=>closet('anchor'),buy:()=>buy(),closet:()=>closet(),compose:()=>compose(),
     'rack-scan':()=>searchPage(picker||''),'rack-more':()=>find(true),'rack-retry':()=>find(false),'rack-item':item,'rack-new-own':ownForm,'rack-import':importOwn,'rack-describe':describeOwn,
@@ -506,9 +545,18 @@
       if(current(ctx))return compareUse(id,d.closet.some(it=>it.id===id)?'right':'left',ctx);
     },
     'rack-left':()=>searchPage('left'),'rack-right':compareOptions,'rack-compare-own':()=>closet('right'),'rack-compare-store':()=>searchPage('right'),
-    'rack-decide':async v=>{
-      const ctx=scope();
+    'rack-decide':async значення=>{
+      const ctx=scope(), показано=JSON.parse(значення), v=показано.вибір;
+      if(v==='Беру'&&(показано.url||показано.id.includes('@'))){
+        const {товар,changed}=await звіритиКаталожнуСторону({...показано,catalogue_id:показано.id});
+        if(!current(ctx))return false;
+        if(!товар||changed)
+          throw Object.assign(Error('Вибери ліву річ у каталозі ще раз, щоб підтвердити її актуальні дані.'),{stale:true});
+      }
       await change(d=>{
+        const {left}=d.compare;
+        if(d.revision!==показано.revision||left?.id!==показано.id||left?.url!==показано.url||left?.price!==показано.price)
+          throw Object.assign(Error('Покупка змінилася. Відкрий її ще раз.'),{stale:true});
         const p=d.compare.left;
         if(!p||owned(d,p)||!['Беру','Відкласти'].includes(v))throw Error('Перевір вибір покупки.');
         if(v==='Беру')d.closet.unshift(p);
@@ -516,7 +564,30 @@
       },ctx.profile);
       if(current(ctx))await buy(ctx);
     },
-    'rack-advice':async()=>{const ctx=scope(),{left,right}= (await load(ctx.profile)).compare;if(current(ctx)&&left)R.startWords('Чи варто купити «'+left.name+'»'+(typeof left.price==='number'?' за '+cash(left):'')+(right?', якщо маю на вибір «'+right.name+'»':'')+'?');},
+    'rack-advice':async()=>{
+      const ctx=scope(), дані=await load(ctx.profile), {left,right}=дані.compare;
+      if(!current(ctx)||!left)return;
+      const підпис=({compare,closet})=>JSON.stringify([compare.left,compare.right,
+        ...[compare.left,compare.right].map(p=>p&&closet.find(q=>q.id===p.id)||null)]);
+      const було=підпис(дані);
+      const редакція=дані.revision;
+      const живаПара=async()=>{
+        const зараз=await читатиКв(key(ctx.profile));
+        return ctx.profile===R.activeProfile()&&зараз?.revision===редакція&&зараз?.compare&&підпис(зараз)===було;
+      };
+      const варіанти=Object.fromEntries(await Promise.all(Object.entries({left,right}).filter(([,p])=>p).map(async ([side,p])=>{
+        const власна=дані.closet.find(q=>q.id===p.id);
+        const р=власна||p, owned=!!власна||p.owned===true;
+        const {товар,changed,limitation}=owned?{}:await звіритиКаталожнуСторону({...р,catalogue_id:р.id});
+        return [side,{name:р.name,owned,price:owned?null:р.price,shop:owned?undefined:р.shop,
+          catalogue_colour_label:товар&&!changed?підписБарвиП(товар.hue):undefined,limitation,
+          ...(owned?{record:р.мітки_речі,own_id:р.id,own_instance:р.instanceId}:{catalogue_id:р.id,url:safeLink(р.url)})}];
+      })));
+      if(!current(ctx)||!await живаПара()||!current(ctx))return false;
+      R.startWords('Чи варто купити «'+left.name+'»'+(typeof left.price==='number'?' за '+cash(left):'')+
+        (right?', якщо маю на вибір «'+right.name+'»':'')+'?');
+      додатиПорівнянняП(варіанти,живаПара);
+    },
     'rack-own':async id=>{const ctx=scope(),use=picker;if(!ctx.profile)return;
       const p=await lookup(id,ctx.profile);if(!p)return;
       await change(d=>{if(!d.closet.some(q=>q.id===id))d.closet.unshift(slim(p));},ctx.profile);
@@ -760,6 +831,6 @@
     }
     return result;
   }
-  window.Rack={found,showFound,leaveReplacement,manualLooks,openManual,purpose:()=>picker,resetScreen,chatActions,runAction,library,repaintArtwork,nativeWorn,toggleNativeWorn:once(toggleNativeWorn),substituteNative:once(substituteNative)};
+  window.Rack={repeatComparison,found,showFound,leaveReplacement,manualLooks,openManual,purpose:()=>picker,resetScreen,chatActions,runAction,library,repaintArtwork,nativeWorn,toggleNativeWorn:once(toggleNativeWorn),substituteNative:once(substituteNative)};
 
 })();

@@ -276,11 +276,67 @@ class ВхідСуду(unittest.TestCase):
 
     ПИТАННЯ = [{"хто": "вона", "текст": "А бежевий тренч мені пасуватиме?"}]
 
-    def _хід(self, арг, репліки=None, екран=None, каталог=None):
-        модель = Модель(_виклик("judge_item", {"for_day": False, **арг}, слова=(1, 2, 3, 4, 5)))
+    def _хід(self, арг, репліки=None, екран=None, каталог=None, слова=(1, 2, 3, 4, 5)):
+        модель = Модель(_виклик("judge_item", {"for_day": False, **арг}, слова=слова))
         с, збій, ч = _хід({"репліки": репліки or self.ПИТАННЯ, "ситуація": None, "дата": "2026-12-18",
                            "профіль": _профіль_ж3(), "каталог": каталог or ()}, модель, екран)
         return модель, с, збій, ч
+
+    def test_однакові_назви_й_ціни_не_підміняють_сторону_порівняння(self):
+        """Суд бере запис за повним ID, у модельному дроті лишається адреса сторони."""
+        каталог = [
+            {"id": f"{і}@variant.test", "назва": "Сукня", "слот": "сукня", "ціна": 1000,
+             "url": f"https://variant.test/dress?variant={і}", "мітки_речі":
+                 {"місце": "сукня", "код": {"kind": "dress", "colour": [{"shade": к, "share": 1}]}}}
+            for і, к in enumerate(("black", "yellowish_white", "dark_brown"))
+        ]
+
+        def сторона(р):
+            return {"name": р["назва"], "catalogue_id": р["id"], "url": р["url"], "price": р["ціна"]}
+
+        ліва, біла, коричнева = map(сторона, каталог)
+        for права, колір in ((біла, "yellowish_white"), (коричнева, "dark_brown"),
+                              ({**коричнева, "owned": True, "record": каталог[2]["мітки_речі"]}, "dark_brown"),
+                              ({**біла, "url": коричнева["url"]}, None)):
+            with self.subTest(права=права):
+                репліка = {"хто": "вона", "текст": "Що краще для мене з двох?",
+                           "порівняння": {"left": ліва, "right": права}}
+                # Модель помилково вибрала запис зі слів. Прикріплений запит судиться за своїм джерелом.
+                арг = {"item": {"record": {"kind": ["coat"]}, "words": [1, 2]}}
+                модель, _, збій, _ = self._хід(арг, [репліка], каталог=каталог)
+                self.assertIsNone(збій)
+                результат = модель.результат
+                self.assertEqual(результат["comparison_complete"], колір is not None)
+                перевірені = {р["side"]: р["record"]["colour"][0]["shade"] for р in результат["items"]}
+                self.assertEqual(перевірені, {"left": "black", **({"right": колір} if колір else {})})
+                self.assertNotIn("variant.test", json.dumps(модель.тіла))
+                if колір is None:
+                    self.assertEqual(результат["not_judged"], [{"side": "right", "reason": "catalogue_variant_changed"}])
+                else:
+                    права_річ = результат["items"][1]
+                    self.assertEqual((права_річ["name"], права_річ["owned"]), ("Сукня", права.get("owned", False)))
+
+    def test_відсутня_ліва_і_попередня_пара_не_стають_новим_порівнянням(self):
+        річ = {"id": "right", "назва": "Сукня", "слот": "сукня",
+               "мітки_речі": {"місце": "сукня", "код": {"kind": "dress"}}}
+        репліка = {"хто": "вона", "текст": "Що краще для мене з двох?", "порівняння": {
+            "left": {"name": "Стара сукня", "catalogue_id": "missing"},
+            "right": {"name": "Сукня", "catalogue_id": "right"}}}
+        модель, _, збій, _ = self._хід({"compare_variants": True}, [репліка], каталог=[річ])
+        self.assertIsNone(збій)
+        self.assertEqual([р["side"] for р in модель.результат["items"]], ["right"])
+        self.assertEqual(модель.результат["not_judged"], [{"side": "left", "reason": "not_in_catalogue"}])
+        пара = репліка["порівняння"]
+        переставлена = {**репліка, "порівняння": {"left": пара["right"], "right": пара["left"]}}
+        модель, _, збій, _ = self._хід({"compare_variants": True}, [переставлена], каталог=[річ])
+        self.assertIsNone(збій)
+        self.assertEqual([р["side"] for р in модель.результат["items"]], ["left"])
+        self.assertEqual(модель.результат["not_judged"], [{"side": "right", "reason": "not_in_catalogue"}])
+        наступна = {"хто": "вона", "текст": "Що ще можна змінити сьогодні?"}
+        модель, _, збій, _ = self._хід({"compare_variants": True}, [репліка, наступна], каталог=[річ], слова=(7, 8, 9, 10, 11))
+        self.assertIsNone(збій)
+        self.assertEqual(модель.результат["reason"], "no_attached_comparison")
+        self.assertNotIn("comparison_variants", модель.тіла[0]["conversation"][-1])
 
     def test_річ_із_питання_судиться_без_запису_в_день(self):
         # слова 2–4: «бежевий тренч мені»; запис і колір — те, що написала модель, код слів не тлумачить

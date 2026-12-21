@@ -87,6 +87,62 @@ def _з_кодами(покупка_):
     return {**покупка_, **({"statement_codes": визначення_заяв(коди)} if коди else {})}
 
 
+def порівняння_репліки(репліки):
+    """Тільки пара, прикріплена до останньої її репліки."""
+    return next((р.get("порівняння") for р in reversed(репліки) if р.get("хто") == "вона"), None)
+
+
+def _суд_порівняння(арг, с, вхід, репліки):
+    """Поточна підтверджена пара, окремо від речей екрана, пошуку й фото."""
+    пара = порівняння_репліки(репліки)
+    if not isinstance(пара, dict) or "left" not in пара:
+        return {"done": False, "reason": "no_attached_comparison"}, {}
+    каталог = _каталог(вхід)
+    за_ід = {р["id"]: р for р in каталог if isinstance(р, dict) and р.get("id")}
+    рядки, сторони, відсутні = [], [], []
+    for бік in ("left", "right"):
+        варіант = пара.get(бік)
+        if not isinstance(варіант, dict):
+            continue
+        власна = варіант.get("owned") is True
+        код = варіант.get("record")
+        запис = ({"id": f"owned-{бік}", "назва": варіант.get("name"), "слот": код.get("місце"), "мітки_речі": код}
+                 if власна and isinstance(код, dict) else за_ід.get(варіант.get("catalogue_id")) if not власна else None)
+        причина = None
+        if not власна and варіант.get("limitation") in ("catalogue_variant_changed", "not_in_catalogue"):
+            причина = варіант["limitation"]
+        elif запис is None:
+            причина = "own_record_missing" if власна else "not_in_catalogue"
+        elif not власна and (("url" in варіант and (варіант["url"] or "") != (запис.get("url") or ""))
+                             or ("price" in варіант and варіант["price"] != запис.get("ціна"))):
+            причина = "catalogue_variant_changed"
+        elif not (запис.get("мітки_речі") or {}).get("код"):
+            причина = "item_record_missing"
+        if причина:
+            відсутні.append({"side": бік, "reason": причина})
+            continue
+        if any(з["id"] == запис["id"] for з in рядки):
+            відсутні.append({"side": бік, "reason": "duplicate_variant"})
+            continue
+        рядки.append({**запис, "фото": ()})
+        сторони.append((бік, власна))
+    для_дня = арг.get("for_day") is True
+    if not рядки:
+        return {"done": False, "reason": "no_comparison_records", "not_judged": відсутні}, {}
+    оцінено = покупка.оцінити(_вхід_суду(вхід, с, для_дня), рядки, знайдене=True)
+    покупки = оцінено["покупка"]
+    покупки.pop("pairings", None)
+    за_номером = dict(enumerate(сторони, 1))
+    for р in покупки["items"]:
+        бік, власна = за_номером[р["id"]]
+        р.update(side=бік, owned=власна)
+    результат = {"done": True, "for_day": для_дня, **_з_кодами(покупки),
+                 "comparison_complete": not відсутні and len(рядки) == 2}
+    if відсутні:
+        результат["not_judged"] = відсутні
+    return результат, {"суд_порівняння": [бік for бік, _ in сторони]}
+
+
 def _суд(арг, с, вхід, репліки, модель):
     """judge_item: її речі з фото, її слова про річ (записані моделлю в виклику) й речі образів на екрані → запис кожної
     → суд однієї речі проти її тіла й кольору (і дня, коли вона питає про день). Звідки річ — каже сам виклик; день
@@ -197,6 +253,9 @@ def вмістити(результат, не_вміщається):
     речі = результат.get("items")
     if not isinstance(речі, list) or not не_вміщається(результат):
         return результат, None
+    if "comparison_complete" in результат:
+        return {k: v for k, v in результат.items() if k in ("tool", "for_day")} | {
+            "done": False, "reason": "comparison_result_too_large"}, 0
     нижче, вище = 0, len(речі) - 1   # найбільше k, з яким запит іще вміщається: нижче — вміщається, вище — перевірити
     if не_вміщається(_до_кількості(результат, 0)):
         return {k: v for k, v in результат.items() if k in ("tool", "for_day")} | {"done": False, "reason": "result_too_large"}, 0
@@ -215,8 +274,12 @@ def виконати(виклик, с, вхід, репліки, модель=No
     ім, арг = виклик["name"], виклик.get("args") or {}
     картка, журнал = None, {}
     try:
-        if ім == "judge_item":
+        if ім == "judge_item" and (арг.get("compare_variants") is True or порівняння_репліки(репліки)):
+            результат, журнал = _суд_порівняння(арг, с, вхід, репліки)
+        elif ім == "judge_item":
             с, результат, журнал = yield from _суд(арг, с, вхід, репліки, модель)
+        elif ім == "find_item" and порівняння_репліки(репліки):
+            результат = {"done": False, "reason": "attached_comparison_is_not_search"}
         elif ім == "find_item":
             результат, картка, журнал = _пошук(арг, с, вхід)
         elif ім == "app_help":

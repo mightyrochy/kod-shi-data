@@ -5056,6 +5056,10 @@
          "type": "object",
          "additionalProperties": false,
          "properties": {
+          "compare_variants": {
+           "type": "boolean",
+           "description": "true to judge the attached comparison as a whole; use this instead of other item sources"
+          },
           "photos": {
            "type": "array",
            "items": {

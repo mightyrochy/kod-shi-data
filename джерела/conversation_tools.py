@@ -158,6 +158,7 @@ from ядро.пошук_покупки import ПАРАМЕТРИ as ПАРАМ�
         # Річ береться з самого виклику: фото, її слова про річ — записані моделлю, або ід речей образів на екрані. День
         # тут не джерело: річ, про яку вона лише питає, днем не записується.
         "вхід": {"type": "object", "additionalProperties": False, "properties": {
+            "compare_variants": {"type": "boolean", "description": "true to judge the attached comparison as a whole; use this instead of other item sources"},
             "photos": {"type": "array", "items": {"type": "string", "minLength": 1},
                        "description": "ids of her photos of the item, from photos of her messages"},
             "item": {**_РІЧ_З_ЇЇ_СЛІВ,

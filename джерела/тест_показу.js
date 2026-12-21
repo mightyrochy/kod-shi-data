@@ -538,6 +538,103 @@ function заДоговоромРозмови(дані, схема){
   return {app_action: {intent: "not_requested"}, ...дані,
           facts: {...Object.fromEntries(схема.properties.facts.required.map(поле => [поле, null])), ...дані.facts}};
 }
+async function звіритиПокупкиДляПорівняння(){
+  const {дом,w,d}=сторінка({url:"https://mightyrochy.github.io/kod-shi-data/показ.html#міст=http://localhost:8787&т=tok-a1&модель_мови=нема"});
+  const ядро=ядроПітонаПроцесом();
+  try{
+    await чекатиСтарт(w);
+    await w.eval("створитиПрофіль()");
+    const R=w.MirrorRoom, ключ="дзеркало:речі:1:"+R.activeProfile();
+    const каталог=["black","yellowish_white","dark_brown"].map((shade,i)=>({
+      id:"compare-"+i+"@variant.test",назва:"Однакова сукня",слот:"сукня",ціна:1000,
+      url:"https://variant.test/dress?variant="+i,мітки_речі:{місце:"сукня",код:{kind:"dress",colour:[{shade,share:1}]}}
+    }));
+    const варіант=р=>({id:р.id,name:р.назва,price:р.ціна,slot:"dress",url:р.url,shop:"Крамниця"});
+    const дія=ім=>d.querySelector('[data-ux="'+ім+'"]');
+    w.MirrorIndex.get=async id=>{
+      const товар=каталог.find(р=>р.id===id);
+      return товар?{...варіант(товар),available:true,inEngine:true,hue:({"black":"чорний","yellowish_white":"молочний","dark_brown":"dark_brown"})[товар.мітки_речі.код.colour[0].shade]}:null;
+    };
+    const тіла=[];
+    w.__містПорівняння=(ім,дані)=>ядро.виклик(JSON.stringify(дані.дія==="розмова"
+      ? {...дані,вхід:{...дані.вхід,каталог}} : дані));
+    w.__модельПорівняння=async з=>{
+      const запит=JSON.parse(з.модель.messages[0].content);
+      тіла.push(запит);
+      if(запит.tool_result) return {текст:"Друга сукня підходить краще."};
+      if(!запит.conversation.at(-1)?.comparison_variants)
+        return {текст:JSON.stringify(заДоговоромРозмови({reply:"Добре.",need:"none"},з.модель.response_format.json_schema.schema))};
+      const хід={reply:"Звірю сукні.",need:"none",app_action:{intent:"requested",
+        quote:"Чи варто купити",tool:{name:"judge_item",args:{compare_variants:true}}}};
+      return {текст:JSON.stringify(заДоговоромРозмови(номериСлів(хід,з),з.модель.response_format.json_schema.schema))};
+    };
+    w.eval("ПРОФІЛЬ_СТВОРЕНО=true; режим('сценарій'); містП=window.__містПорівняння; підняти_міст_показу=async()=>{}; відповідьМоделіЯдруП=window.__модельПорівняння");
+    const стан={version:1,closet:[],saved:[],outfit:{name:"",side:0,sets:[[],[]],id:""},
+      compare:{left:варіант(каталог[0]),right:варіант(каталог[1]),decision:""}};
+    await w.писатиКв(ключ,стан);
+    await R.openScreen("buy");
+    дія("rack-advice").click();
+    await чекатиНа(()=>d.querySelector(".вкладення-порівняння"),"видима пара");
+    тест("Підпис барви пропускає українські апострофи і приховує технічні значення",
+      ["мʼятний","м’ятний","м'ятний"].every(слово=>w.підписБарвиП(слово)===слово) &&
+      ["yellowish_white","pink","unknown","#554433"].every(слово=>!w.підписБарвиП(слово)));
+    тест("Порада про покупку лише готує видиму чернетку до ручного надсилання",тіла.length===0);
+    const поле=d.getElementById("чат-поле");
+    поле.value="Куди зберегти улюблений образ?";
+    поле.dispatchEvent(new w.Event("input",{bubbles:true}));
+    тест("Редагування слів відкликає прикріплену пару",!d.querySelector(".вкладення-порівняння"));
+    await R.openScreen("buy");
+    дія("rack-advice").click();
+    await чекатиНа(()=>d.querySelector(".вкладення-порівняння"),"повторний вибір");
+    R.startWords("Що ще є у гардеробі?");
+    тест("Окремий початок чернетки відкликає прикріплену пару",!d.querySelector(".вкладення-порівняння"));
+    поле.value="";
+    поле.dispatchEvent(new w.Event("input",{bubbles:true}));
+    await R.openScreen("buy");
+    дія("rack-advice").click();
+    await чекатиНа(()=>d.querySelector(".вкладення-порівняння"),"підтверджена пара");
+    w.eval("ФОТО_ВКЛАДЕНІ_П = [{ід:'ф1', тип:'image/jpeg', дані:'AAAA', ширина:60, висота:80}]; показатиРозмову()");
+    await w.eval("слатиЧатП()");
+    тест("Фото й порівняння разом зупиняють надсилання та лишають обидва вкладення",
+      тіла.length===0 && d.querySelector(".вкладення-порівняння")
+      && d.querySelector("#чат-вкладення [data-ключ='ф1']")
+      && d.getElementById("чат-стан").textContent.includes("прибери фото або порівняння"));
+    d.querySelector("#чат-вкладення [data-ключ='ф1'] button").click();
+    await w.eval("слатиЧатП()");
+    const результат=тіла.at(-1)?.tool_result;
+    тест("Суд отримав обидва фактичні варіанти, порада не записала покупку",
+      результат?.items.map(р=>р.side+":"+р.record.colour[0].shade).join()==="left:black,right:yellowish_white"
+      && тіла[0].conversation.at(-1).comparison_variants.map(р=>р.catalogue_colour_label).join()==="чорний,молочний"
+      && !JSON.stringify(тіла).includes("variant.test") && (await w.читатиКв(ключ)).closet.length===0, результат);
+    await R.openScreen("buy");
+    дія("context-question").click();
+    await чекатиНа(()=>d.querySelector(".вкладення-порівняння"),"пара з другого входу");
+    await w.писатиКв(ключ,{...стан,revision:"інша-вкладка",compare:{...стан.compare,right:варіант(каталог[2])}});
+    const було=тіла.length;
+    await w.eval("слатиЧатП()");
+    тест("Підмінена в іншій вкладці пара не рушає до суду",тіла.length===було && !d.querySelector(".вкладення-порівняння"));
+    w.eval("ЧАТ_П = JSON.parse(JSON.stringify(ЧАТ_П.map(реплікаЗФотоП))); новийВвідРозмовиП(); показатиРозмову()");
+    d.querySelector(".порівняння-репліки button").click();
+    await чекатиНа(()=>d.querySelector(".вкладення-порівняння"),"повтор збереженої пари");
+    await w.eval("слатиЧатП()");
+    тест("Явний повтор після збереження лишає праву річ початкової репліки",
+      тіла.at(-1)?.tool_result?.items[1]?.record.colour[0].shade==="yellowish_white");
+    d.querySelector(".порівняння-репліки button").click();
+    await чекатиНа(()=>d.querySelector(".вкладення-порівняння"),"пара перед вибором лише фото");
+    w.eval("ФОТО_ВКЛАДЕНІ_П = [{ід:'ф2', тип:'image/jpeg', дані:'AAAA', ширина:60, висота:80}]; показатиРозмову()");
+    d.querySelector(".вкладення-порівняння button").click();
+    await w.eval("слатиЧатП()");
+    const лишеФото=тіла.at(-1)?.conversation.at(-1);
+    тест("Після відкликання пари надсилається тільки вибране фото",
+      лишеФото?.photos?.join()==="ф2" && !лишеФото.comparison_variants);
+    каталог[1].ціна=1400;
+    d.querySelector(".порівняння-репліки button").click();
+    await чекатиНа(()=>d.getElementById("чат-стан").textContent.includes("актуальні варіанти"),"повтор зі зміненою ціною");
+    тест("Зміна ціни до повтору вимагає переобрання",!d.querySelector(".вкладення-порівняння"));
+
+  } finally {ядро.закрити();дом.window.close();}
+}
+
 async function звіритиЧатМіжЕкранами(){
   розділ("Одна розмова між екранами");
   const {дом, w, d, помилки} = сторінка({url: "https://mightyrochy.github.io/kod-shi-data/показ.html#міст=http://localhost:8787&т=tok-a1&модель_мови=нема"});
@@ -2152,6 +2249,7 @@ async function тестМоїхОбразівП(){
   if (ЛИШЕ_ОДНЕ_РОЗУМІННЯ){
     await звіритиОднеРозуміння();
     await звіритиЩабельПлиток();
+    await звіритиПокупкиДляПорівняння();
     await звіритиКодРечіДоФотоП();
     дійшлоДоКінця = true;
     console.log(провалів ? ("ВПАЛО " + провалів) : "ОДНЕ РОЗУМІННЯ: усе зелене");
