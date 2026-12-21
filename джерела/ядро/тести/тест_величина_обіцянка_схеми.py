@@ -175,17 +175,17 @@ class ОбіцянкаСхеми(unittest.TestCase):
         self.assertFalse(заява.значення["факти"]["outside_family"])
         self.assertEqual(вирок.чекліст["K-COL-03"], {"стан": "суджено", "результат": 0})
 
-    def test_у_тріаді_аксесуар_не_заміщає_велику_річ(self):
+    def test_у_тріаді_взуття_несе_полюс_до_заміни(self):
         from ядро.величини.обіцянка_схеми import виміряти
 
         день = _тріада("vivid_yellowish_pink", гама="насичені")
         речі = tuple(map(річ.читати, (одяг("верх", "верх", "grayish_blue"),
                                     одяг("низ", "низ", "vivid_yellow"), _взуття("vivid_orange"))))
         вимір = виміряти(речі, день)
-        self.assertEqual(вимір.факти["present"], 2)
-        self.assertEqual(вимір.факти["missing"], ["orange", "red"])
-        self.assertEqual(вимір.факти["accessories_only"], ["orange"])
-        self.assertEqual(вимір.іди, ("верх", "низ"))
+        self.assertEqual(max(map(len, вимір.покриття)), 3)
+        self.assertIsNone(вимір.факти)
+        після = виміряти((*речі[:2], річ.читати(_взуття("black"))), день)
+        self.assertEqual(після.факти["missing"], ["orange", "red"])
 
     def test_певна_нестача_лишається_реплікою_на_картці(self):
         с = _ситуація(великі=True)

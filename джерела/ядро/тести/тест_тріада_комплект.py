@@ -2,7 +2,7 @@
 from json import dumps, loads
 from unittest import TestCase
 
-from ядро import картка, полюси_комплекту, поверхні, річ, розбір, суд
+from ядро import запит, картка, полюси_комплекту, поверхні, річ, розбір, суд
 from ядро.поняття import Вирок
 from ядро.тести.тест_н2 import _облік, _запис
 from ядро.тести.тест_величина_обіцянка_схеми import _тріада, _взуття, одяг, скласти
@@ -32,9 +32,9 @@ class ТріадаКомплекту(TestCase):
         for частини, видно, є, непевно in (
             ([self.сорочка, self.шапка], "yes", 3, False),
             ([self.сорочка, self.шапка], "no", 2, False),
-            ([self.шапка, self.шарф], None, 2, False),
+            ([self.шапка, self.шарф], None, 3, False),
             ([], None, 2, True),
-            ({"uncertain": [[self.сорочка], [self.шапка]]}, None, 2, True),
+            ({"uncertain": [[self.сорочка], [self.шапка]]}, None, 3, False),
             ({"uncertain": [[self.сорочка, self.шапка], [інша]]}, None, 3, False),
             ({"uncertain": [[інша], [self.шапка, self.сорочка]]}, None, 3, False),
         ):
@@ -48,7 +48,7 @@ class ТріадаКомплекту(TestCase):
         речі = tuple(map(річ.читати, (self.верх, _комплект("xx-105", [
             self.сорочка, _частина("trousers", "vivid_yellow")], []))))
         вимір = виміряти(речі, self.день)
-        self.assertEqual(max(map(len, вимір.покриття)), 2)
+        self.assertEqual(max(map(len, вимір.покриття)), 3)
 
     def test_суперечливий_повний_колір_і_прихована_частина(self):
         пальто = _частина("coat", "vivid_orange")
@@ -73,7 +73,8 @@ class ТріадаКомплекту(TestCase):
         комплект = _комплект("xx-105", [self.шарф, self.шапка], [{"shade": "black", "share": 1}])
         речі = tuple(map(річ.читати, (self.верх, self.низ, комплект)))
         вимір = виміряти(речі, self.день)
-        self.assertNotIn("accessories_only", вимір.факти)
+        self.assertIsNone(вимір.факти)
+        self.assertTrue(вимір.брак_входу)
         self.assertNotIn("xx-105", вимір.іди)
 
     def test_невидимість_не_змінює_певно_іншу_родину(self):
@@ -84,13 +85,87 @@ class ТріадаКомплекту(TestCase):
         речі = (комплект, пальто)
         вигляд = поверхні.прочитати(речі)
         групи = self.день.вхід_схеми.схема.кольори["групи"]
-        self.assertEqual(полюси_комплекту.рядок(комплект, речі, вигляд, {}, групи),
-                         ((None, False, False), False))
+        варіанти = полюси_комплекту.варіанти(комплект, речі, вигляд, {}, групи)
+        self.assertTrue(all(not адресувати for _, адресувати in варіанти))
+        self.assertTrue(all(стани == (None, False, False) for рядки, _ in варіанти for _, стани in рядки))
+
+    def test_одна_барва_на_двох_адресах_не_дає_двох_полюсів(self):
+        спільна = "light_yellowish_brown"
+        взуття = _взуття(спільна)
+        шарф = _запис("xx-110", "шарф", мітки_речі={
+            "місце": "шарф", "код": _частина("scarf", спільна)})
+        речі = tuple(map(річ.читати, (self.верх, взуття, шарф)))
+        вимір = виміряти(речі, self.день)
+        self.assertEqual(max(map(len, вимір.покриття)), 2)
+        self.assertEqual(вимір.певний_брак, 1)
+
+    def test_дві_частини_з_можливою_однаковою_барвою(self):
+        межова = "light_yellowish_brown"
+        комплект = _комплект("xx-105", [_частина("beanie", межова), {"kind": "scarf", "colour": [
+            {"shade": межова, "share": 0.5}, {"shade": "vivid_orange", "share": 0.5}]}], [])
+        речі = tuple(map(річ.читати, (self.верх, комплект)))
+        вимір = виміряти(речі, self.день)
+        self.assertEqual(max(map(len, вимір.покриття)), 2)
+        self.assertIsNone(вимір.факти)
+        self.assertTrue(вимір.брак_входу)
+        self.assertEqual(max(map(len, виміряти((*речі, річ.читати(self.низ)), self.день).покриття)), 3)
+
+    def test_недоведена_барва_смуги_не_дає_ані_збігу_ані_браку(self):
+        чорна = {"shade": "black", "share": 0.99}
+        смуга = {"shade": "vivid_orange", "share": 0.01}
+        for барви in ([чорна, смуга], [смуга, чорна], [{"shade": "black", "share": 0.6}],
+                      [{"shade": "black"}, {"shade": "vivid_orange"}],
+                      [смуга], [{"shade": "black", "share": 0.2}, {"shade": "medium_gray", "share": 0.3}]):
+            for пакування in (False, True):
+                зразок = _комплект("xx-105", [{"kind": "scarf", "colour": барви}], []) if пакування else _запис(
+                    "xx-105", "шарф", мітки_речі={"місце": "шарф", "код": {"kind": "scarf", "colour": барви}})
+                речі = tuple(map(річ.читати, (self.верх, self.низ, зразок)))
+                вимір = виміряти(речі, self.день)
+                self.assertEqual(max(map(len, вимір.покриття)), 2)
+                self.assertTrue(вимір.брак_входу)
+                self.assertFalse(вимір.без_кольору)
+                self.assertIsNone(вимір.факти)
+
+    def test_одна_родина_для_всіх_барв_частини(self):
+        частина = {"kind": "scarf", "colour": [
+            {"shade": "vivid_orange", "share": 0.6}, {"shade": "strong_orange", "share": 0.4}]}
+        речі = tuple(map(річ.читати, (self.верх, self.низ, _комплект("xx-105", [частина], []))))
+        self.assertEqual(max(map(len, виміряти(речі, self.день).покриття)), 3)
+
+    def test_заміна_на_видимий_жакет_без_кольору_адресує_брак_запису(self):
+        from dataclasses import replace
+
+        с = self.день.ситуація
+        жакет = _запис("xx-110", "верхній_шар", мітки_речі={
+            "місце": "верхній_шар", "код": _частина("jacket", "vivid_orange")})
+        без_кольору = _запис("xx-111", "верхній_шар", мітки_речі={
+            "місце": "верхній_шар", "код": {"kind": "jacket"}})
+        взуття = _взуття("black")
+        добір, образ = скласти(с, (self.верх, self.низ, взуття, жакет, без_кольору),
+                               "xx-101", "xx-102", "туфлі", "xx-110")
+        адреси = _облік(добір)
+        зміна = розбір.замінити(образ, добір, адреси["xx-110"], адреси["xx-111"], "заміна")
+        носіння = tuple({"item": адреси[ід], "visible_under_coat": "yes"} for ід in ("xx-101", "xx-102"))
+        зміна = replace(зміна, носіння=носіння)
+        вирок = суд.судити(зміна, с, добір, {})
+        self.assertEqual(вирок.брак_схеми, {"речі": ("xx-111",)})
+        показ = картка.зібрати(зміна, вирок, None, добір, (), ситуація=с)
+        межа = запит.межа_картки(показ, с, записи=добір.записи)
+        факт, = [ф for ф in межа.факти.values() if ф["state"] == "palette_scheme_item_colour_missing"]
+        self.assertEqual(факт["items"], [межа.реєстр["xx-111"]])
+        прихований = replace(зміна, носіння=(*носіння, {"item": адреси["xx-111"], "visible_under_coat": "no"}))
+        self.assertIsNone(суд.судити(прихований, с, добір, {}).брак_схеми)
+        уже_повна = tuple(map(річ.читати, (self.верх, self.низ, _взуття("vivid_orange"), без_кольору)))
+        вдягнено = {р.ід: {"visible_under_coat": "yes"} for р in уже_повна[:-1]}
+        повна = виміряти(уже_повна, self.день, вдягнено=вдягнено)
+        self.assertEqual(max(map(len, повна.покриття)), 3)
+        self.assertFalse(повна.без_кольору)
 
     def test_остаточний_суд_картка_і_заміна(self):
         с = self.день.ситуація
         добрий = _комплект("xx-105", [self.сорочка, self.шапка])
-        поганий = _комплект("xx-106", [self.шарф, self.шапка])
+        поганий = _комплект("xx-106", [_частина("scarf", "black"), _частина("beanie", "black")],
+                            [{"shade": "black", "share": 1}])
         взуття = _взуття("medium_gray")
         добір, образ = скласти(с, (self.верх, self.низ, взуття, добрий, поганий),
                                "xx-101", "xx-102", "туфлі", "xx-105")
@@ -108,5 +183,12 @@ class ТріадаКомплекту(TestCase):
             зауваження = [з for з in показ.заяви_картки if з["код"] == "scheme_families_missing_on_big_items"]
             self.assertEqual(bool(зауваження), є)
             if є:
-                self.assertNotIn("xx-106", зауваження[0]["речі"])
-                self.assertEqual(зауваження[0]["значення"]["accessories_only"], ["orange"])
+                self.assertNotIn("accessories_only", зауваження[0]["значення"])
+                self.assertEqual(зауваження[0]["для_неї"], "в образі видно не всі кольори обраної схеми")
+                ремонт = запит.запит("ремонт", добір, с, {}, образи=(поточний,),
+                                      вироки={поточний.ід: вирок}, без_фото=True)
+                правила = loads(ремонт.модель["messages"][0]["content"])["task"]["rules"]
+                self.assertTrue(any("Preserve the triad" in правило and "visible items and set parts" in правило
+                                    for правило in правила))
+                self.assertFalse(any("Preserve a scheme she explicitly chose on the large items" in правило
+                                     for правило in правила))
