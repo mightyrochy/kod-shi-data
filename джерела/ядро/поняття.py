@@ -93,6 +93,8 @@ class Факт(_Поняття):
     # Підстава саме цього щабля. Зміна факту одночасно замінює або прибирає її.
     гілка_ошатності: str | None = field(default=None, metadata={"пропустити_none": True})
 
+    уривки_умов: dict | None = field(default=None, metadata={"пропустити_none": True})
+
     def __post_init__(self):
         object.__setattr__(self, "з_чого", tuple(self.з_чого))
         if isinstance(self.уривок, list):
