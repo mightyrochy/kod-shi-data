@@ -881,8 +881,8 @@ class Н4(unittest.TestCase):
                             "фото": с["фото"], "інструменти": conversation_tools.для_ядра(обмін["екран"])})
                 тіло = next(г).модель["messages"][0]["content"]
                 тіло = json.loads(тіло if isinstance(тіло, str) else тіло[0]["text"])
-                self.assertTrue(any(п.startswith("A thing she names: hers is yes when she speaks of it as a given of "
-                                                 "her day") for п in тіло["task"]["rules"]))
+                self.assertTrue(any("A thing she names: hers is yes when she speaks of it as a given of her day" in п
+                                    for п in тіло["task"]["rules"]))
                 try:
                     г.send({"текст": с["відповідь"]})
                 except StopIteration as кінець:
@@ -1324,7 +1324,7 @@ class Н4(unittest.TestCase):
 
         речі = [{"ід": "ф1", "назва": "спідниця", "слот": "низ", "закріплена": True, "фото": "ф1", "колір": "синій",
                  "матеріал": "вовна"}]
-        її = знання.її_речі(речі)
+        її = знання.її_речі(ч1.речі_з_фото(ч1.порожня(ситуації.ДАТА), речі, ситуації.ДАТА))
         self.assertEqual(її, ({"id": "її-ф1", "name": "спідниця", "color": "blue", "fabric": "wool",
                               "photo": False},))
         for рука in (3, 4):
