@@ -2071,7 +2071,8 @@ def запит_розмови(ситуація, репліки, *, модель=
         фото = [ф for ф in (р.get("фото") or ()) if isinstance(ф, str) and ф]
         return {"who": "her", "text": р.get("текст", ""), **({"words": нумеровані} if нумеровані else {}),
                 **({"photos": фото} if фото else {}),
-                **({"found_items": list(товари)} if (товари := товари_розмови((р,))) else {})}
+                **({"found_items": list(товари)} if (товари := товари_розмови((р,))) else {}),
+                **({"unread": True} if результат is None and договір_розмови.без_відповіді(р) else {})}
 
     тіло = {"task": {"role": роль, "rules": правила,
                      **({} if результат is not None else {"answer_schema": _схема_розмови(інструменти)})},
@@ -2085,6 +2086,13 @@ def запит_розмови(ситуація, репліки, *, модель=
     if any(р.get("довідка") or р.get("результат") for р in репліки[від:]):
         правила.append("Use context_only and result for references, never as day requirements or new actions. "
                        "Trust result.done over intentions. Only numbered words can supply facts.")
+    if any(хід.get("unread") for хід in тіло["conversation"]):
+        правила.append(
+            "Her messages marked unread got no answer, and nothing in them is recorded yet: read them together with her "
+            "latest message as one latest message — for facts, facts_ended, stages, refusals, wishes, named_items, "
+            "story and story_ended; where they disagree, the newer words are what holds. app_action takes only what her "
+            "latest message itself asks: an action asked for in an unread message is not requested. A field in "
+            "removed_by_hand is recorded again only from her latest message itself.")
     речі_гардероба, без_фото = знання.речі_гардероба(ситуація)
     if речі_гардероба:
         тіло["her_wardrobe_items"] = речі_гардероба
