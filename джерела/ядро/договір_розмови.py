@@ -184,6 +184,9 @@ _ПОЛЯ = {
     "wishes": _список(_обʼєкт({"record": _ЗАПИС, "words": _СЛОВА}, "record", "words")),
     "named_items": _список(_обʼєкт({"record": _ЗАПИС, "name_words": _СЛОВА, "call_words": _СЛОВА, "shop_words": _СЛОВА,
                                     "colour": _перелік(_РІЧ["color_name"]), "hers": _перелік(_РІЧ["hers"]),
+                                    "item": _рядок(description="The id of the exact thing she means, from "
+                                                               "situation_so_far.items_from_photos, found_items, "
+                                                               "looks_on_screen or an item already recorded"),
                                     "words": _СЛОВА}, "words")),
     "story": _список(_обʼєкт({"text": _рядок(maxLength=400, description="One short English sentence"),
                                "about": _перелік((*ПОЛЯ_ОПИСУ, "other")), "words": _СЛОВА}, "text", "about", "words")),
@@ -191,7 +194,9 @@ _ПОЛЯ = {
 
 # Річ, яку вона називає лише в питанні («а бежевий тренч мені пасуватиме?»): її записує модель у самому виклику
 # інструмента (`conversation_tools`, `judge_item.item`) тією самою формою, що названа річ дня, але в день вона не йде.
-РІЧ_З_ЇЇ_СЛІВ = _ПОЛЯ["named_items"]["items"]
+# Посилання `item` там нема: річ із фото, пошуку й екрана цей інструмент бере своїми аргументами.
+РІЧ_З_ЇЇ_СЛІВ = {**_ПОЛЯ["named_items"]["items"],
+                 "properties": {к: в for к, в in _ПОЛЯ["named_items"]["items"]["properties"].items() if к != "item"}}
 
 
 def вимоги_коментаря():
