@@ -233,8 +233,8 @@ def _блиск_удень(д, річ):
           "At a wedding, no white or ivory as the main colour unless the couple asks.",
           усі(_у_гостях, _весілля), (СКЛАДАННЯ, РЕМОНТ, ВИБІР, ОПИС)),
     Слово("K-OCC-01",
-          "Funeral or mourning: black or another dark shade before a mid-tone, no shine near the face. Follow the family's "
-          "custom; if she says the loss is distant or long past, this eases. Never question her timing.",
+          "Funeral or mourning: no shine near the face. Follow the family's custom; if she says the loss is distant or long "
+          "past, this eases. Never question her timing.",
           жалоба, (СКЛАДАННЯ, РЕМОНТ, ВИБІР, ОПИС)),
     Слово("T5-1",
           "Some services ask for a covered head, shoulders or arms, or other shoes. Follow what she or the hosts said; if nothing "

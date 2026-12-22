@@ -103,11 +103,12 @@ class Гучність(unittest.TestCase):
     def test_за_словом_і_ділянкою_блоку(self):
         for чекаємо, коди in ((нагода.СВІТЛЕ, "white light_gray pale_blue light_grayish_yellowish_brown grayish_pink"),
                               (нагода.ЯСКРАВЕ, "vivid_red strong_blue deep_orange vivid_yellow"),
-                              (нагода.ТИХЕ, "black medium_gray deep_red deep_green dark_blue moderate_blue light_brown")):
+                              (нагода.ТЕМНЕ, "black dark_gray dark_reddish_gray deep_red deep_green dark_blue moderate_brown"),
+                              (нагода.СЕРЕДНЄ, "medium_gray moderate_blue light_brown light_brownish_gray dark_greenish_yellow")):
             for код in коди.split():
                 with self.subTest(код):
                     self.assertEqual(нагода.гучність(код), чекаємо)
-        self.assertEqual({нагода.гучність(к) for к in ВІДТІНКИ}, {нагода.СВІТЛЕ, нагода.ЯСКРАВЕ, нагода.ТИХЕ})
+        self.assertEqual({нагода.гучність(к) for к in ВІДТІНКИ}, {нагода.СВІТЛЕ, нагода.ЯСКРАВЕ, нагода.СЕРЕДНЄ, нагода.ТЕМНЕ})
 
 
 class НижчийЯрус(unittest.TestCase):
@@ -120,7 +121,32 @@ class НижчийЯрус(unittest.TestCase):
             with self.subTest(ід):
                 self.assertIsNone(_вирок("K-OCC-01", ід))
                 self.assertEqual(_вирок("K-OCC-01-M", ід), (НЕ, "not_quiet_in_mourning"))
-        self.assertEqual(_вирок("K-OCC-01-M", "ж-11043@skripka.com.ua"), (ТАК, None), "коричнева сумка")
+        self.assertEqual(_вирок("K-OCC-01-M", "ж-11043@skripka.com.ua"), (ТАК, None), "темно-коричнева сумка")
+
+    def test_середнє_нижче_за_темне(self):
+        """«Black is traditional; other dark shades are accepted»: темне — без зауваження, середнє — не вето, а нижче."""
+        for ід, що in (("ж-08473@bella-bicchi.com", "сіро-бежеве"), ("ж-01794@wearme.ua", "кемелове"),
+                       ("ж-03510@vilni.store", "зеленаво-жовте"), ("ж-18071@sunwin-store.com", "середньо-сіре пальто")):
+            with self.subTest(що):
+                self.assertEqual(_вирок("K-OCC-01", ід), (ТАК, None))
+                self.assertEqual(_вирок("K-OCC-01-M", ід), (НЕ, "not_quiet_in_mourning"))
+        for ід, що in (("ж53-7199f4c7287f7969cbaa@feelyou.com.ua", "темно-вишневий гольф"),
+                       ("ж-06317@sunwin-store.com", "темно-коричневі штани"),
+                       ("ж53-ae040d6b1d74c5e325fd@theoriginals.com.ua", "темно-синій джемпер із білим коміром")):
+            with self.subTest(що):
+                self.assertEqual(_вирок("K-OCC-01-M", ід), (ТАК, None))
+
+    def test_світле_в_темному_одязі_більше_за_деталь(self):
+        """Чорно-біла сукня без рисунка не тиха; світла деталь до кроку частки — тиха; часток нема — не судимо."""
+        сукня = _річ("ж53-31d3767a1b1616eae163@dolcedonna.com.ua")
+        for біле, чекаємо in ((0.4, НЕ), (0.2, НЕ), (0.1, ТАК), (None, ТАК)):
+            чорне = None if біле is None else round(1 - біле, 2)
+            кольори = [{"shade": "black", "share": чорне}, {"shade": "white", "share": біле}]
+            запис = {**записи_речей.записи()[сукня.ід]}
+            запис["код"] = {**запис["код"], "colour": кольори, "pattern": []}
+            річ = читати({"id": "р", "слот": "сукня", "назва": "р", "мітки_речі": запис})
+            with self.subTest(біле):
+                self.assertEqual(dict(нагода.ПРАВИЛА)["K-OCC-01-M"](річ, _похорон())[0], чекаємо)
 
     def test_контрастний_рисунок_по_темній_сукні(self):
         ід = "ж-15954@wearme.ua"
@@ -138,7 +164,7 @@ class НижчийЯрус(unittest.TestCase):
 class Слово(unittest.TestCase):
     def test_складання_не_повторює_того_що_вже_зробив_код(self):
         слово, = [с["rule"] for с in слова_правил.для("складання", _похорон(), ()) if с["id"] == "K-OCC-01"]
-        self.assertNotIn("bright or pale", слово)
+        self.assertNotIn("dark", слово)
         self.assertIn("no shine near the face", слово)
 
 
