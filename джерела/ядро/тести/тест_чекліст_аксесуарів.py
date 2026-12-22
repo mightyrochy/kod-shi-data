@@ -83,16 +83,13 @@ class ЧеклістАксесуарів(unittest.TestCase):
     def test_колготки_й_край_сумки_не_пункти_чекліста_а_слово_стилістці(self):
         дріт, _ = self._запит_і_картка([*self.речі, self._зі_запису("ж-08138@welfare.ua")])
         self.assertFalse({"accessories.accessory_edge_placement", "accessories.tights_density",
-                          "accessories.tights_link"} & set(дріт["checklist"]))
-        self.assertEqual(дріт["checklist"]["accessories.glove_sleeve_length"], _нема())
+                          "accessories.tights_link", "accessories.glove_sleeve_length"} & set(дріт["checklist"]))
 
-    def test_вид_рукавички_й_оправи_читається_записом(self):
+    def test_вид_оправи_читається_записом(self):
         речі = tuple(річ.читати(self._зі_запису(ід)) for ід in
                      ("ж53-eb51032b81c884853cb7@nyni.shop", "ж53-efd19870990d765bccac@gepur.com"))
         стани = знання.стан_правил(self.день, речі, {})
         пункти = знання.стани_чекліста(self.день, речі, {}, стани)
-        self.assertEqual(пункти["accessories.glove_sleeve_length"],
-                         _брак("shop_measurements.glove_length", "носіння рукавичок і край рукава"))
         self.assertEqual(пункти["accessories.glasses_in_chroma"],
                          _брак("носіння оправи біля обличчя", "видима площа оправи"))
 
