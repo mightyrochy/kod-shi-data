@@ -12,7 +12,7 @@ from ядро.тести.тест_н2 import _запис
 
 ФІКСТУРА = json.loads(Path(__file__).with_name("фікстури").joinpath("корпус_ґ_6921.json").read_text(encoding="utf-8"))
 СПІЛЬНІ = {"K-COMP-02", "K-VAR-01"}
-НА_ПУЛІ = {*СПІЛЬНІ, "K-CRA-03", "K-REG-01"}  # у `ПУЛ` є сорочка й чужі стилі
+НА_ПУЛІ = {*СПІЛЬНІ, "K-CRA-03", "K-REG-01", "K-INT-04"}  # у `ПУЛ` сорочка, чужі стилі й жодного джерела інтересу
 
 
 def _річ(слот, вид, *реєстри, **код):
@@ -56,15 +56,15 @@ class СловаНагоди(unittest.TestCase):
     def test_звичайний_день_лише_спільні_речення_й_вони_короткі(self):
         день = _день(подія="everyday")
         self.assertEqual(_коди(день), НА_ПУЛІ)
-        self.assertEqual(_коди(день, _річ("сукня", "dress", "classic")), СПІЛЬНІ)
+        self.assertEqual(_коди(день, _річ("сукня", "dress", "classic", details=[{"what": "lace"}])), СПІЛЬНІ)
         знаків = sum(len(json.dumps({"id": с.код, "rule": с.текст})) for с in нагода.СЛОВА if с.код in НА_ПУЛІ)
-        self.assertLessEqual(знаків, 700)
+        self.assertLessEqual(знаків, 850)
 
     def test_формула_лише_початок_у_кожному_дні(self):
         """K-COMP-07 і K-SYS-09: і тихий день дістає те саме застереження."""
         for день in (_день(), _день(мета="conceal")):
             речення, = [п["rule"] for п in слова_правил.для("складання", день, ПУЛ) if п["id"] == "K-VAR-01"]
-            self.assertIn("only a start", речення)
+            self.assertIn("is a start", речення)
 
     def test_провідний_стиль_лише_коли_стилі_чужі(self):
         """K-REG-01: класику з мінімалізмом корпус змішує вільно, а кросівки athleisure під класичними штанами — цитата."""
@@ -74,6 +74,28 @@ class СловаНагоди(unittest.TestCase):
             коди = _коди(_день(), *речі, вид="ремонт")
             self.assertEqual("K-REG-01" in коди, чужі)
             self.assertIn("K-COMP-02", коди, "K-CRA-02: один фокус — у кожному образі")
+
+    def test_нейтральному_й_гладкому_просить_джерело_інтересу_але_не_тихому_дню(self):
+        def слово(день):
+            return [п["rule"] for вид in ("складання", "ремонт") for п in слова_правил.для(вид, день, ПУЛ)
+                    if п["id"] == "K-INT-04"]
+
+        складання, ремонт = слово(_день())
+        self.assertEqual(складання, ремонт)
+        self.assertIn("fashion-forward two, one being shape or register", складання)
+        self.assertEqual(слово(_день(мета="conceal")), [])
+
+    def test_образ_із_джерелом_інтересу_про_нього_не_чує(self):
+        """K-INT-04 — мінімум: рисунок, рельєф, барва чи оздоба в одязі вже є ним; сміливому наміру треба двох."""
+        верх, низ = (_річ(с, в, print="none", surface_prominence="none") for с, в in (("верх", "shirt"), ("низ", "trousers")))
+        рубчик = _річ("низ", "skirt", surface_prominence="distinct")
+        мереживо = _річ("верх", "blouse", details=[{"what": "lace"}])
+        for речі, є in (((верх, низ), True), ((верх, рубчик), False), ((мереживо, низ), False),
+                        ((верх, низ, мереживо), True), ((_річ("взуття", "boots"),), False)):
+            with self.subTest([р.ід for р in речі]):
+                self.assertEqual("K-INT-04" in _коди(_день(), *речі, вид="ремонт"), є)
+        сміливий = _день(намір=(Факт("fashion_forward", "форма"),))
+        self.assertIn("K-INT-04", _коди(сміливий, верх, рубчик, вид="ремонт"))
 
     def test_подія(self):
         for код, день in (("K-KOH-08", _день(подія="wedding_guest")),
@@ -120,6 +142,14 @@ class СловаНагоди(unittest.TestCase):
                                ("жалоба", _день(подія="mourning"), False)):
             with self.subTest(назва):
                 self.assertEqual("K-CRA-03" in _коди(день), є)
+        for назва, день, є in (("formal", _норма("formal"), True), ("very_smart", _норма("very_smart"), True),
+                               ("співбесіда", _норма("formal", подія="job_interview"), True), ("neat", _норма("neat"), False),
+                               ("різні етапи", _норма("neat", "formal"), False), ("щабель невідомий", _день(), False),
+                               ("жалоба", _норма("formal", подія="mourning"), False),
+                               ("храм", _норма("formal", подія="church"), False)):
+            with self.subTest("строго: " + назва):
+                self.assertEqual("K-CRA-03B" in _коди(день), є)
+                self.assertEqual("K-CRA-03B" in _коди(день, _річ("сукня", "dress")), False)
 
     def test_танці_лише_там_де_запис_мовчить(self):
         день = _день(рух="dance")
@@ -163,7 +193,7 @@ class СловаНагоди(unittest.TestCase):
             день = _день(намір=(Факт(був, "форма"), Факт(став, "форма")))
             self.assertFalse(сміливі & {п["id"] for п in слова_правил.для("складання", день, ПУЛ)}, (був, став))
         знов = _день(намір=(Факт("conventional", "форма"), Факт("fashion_forward", "форма")))
-        self.assertTrue(сміливі <= {п["id"] for п in слова_правил.для("складання", знов, ПУЛ)})
+        self.assertTrue(сміливі - {"K-ACC-13"} <= {п["id"] for п in слова_правил.для("складання", знов, ПУЛ)})
 
     def test_слово_господаря_за_кожного_письмового_коду(self):
         """K-KOH-05: складники — лише кодів, які має корпус; слово господаря веде всюди."""

@@ -52,11 +52,25 @@ class СловаПостаті(unittest.TestCase):
         self.assertEqual(_коди(_день(), _річ("низ", **тверда)), {"K-MAT-02"})
         self.assertEqual(_коди(_день(), _річ("низ", silhouette="a_line")), set())
 
-    def test_міді_й_халява(self):
-        міді, чоботи = _річ("низ", "м", kind="skirt", length="mid_calf"), _річ("взуття", "ч", shoe_height="knee")
-        self.assertEqual(_коди(_день(), міді, чоботи), {"K-SIL-10"})
-        self.assertEqual(_коди(_день(), міді, _річ("взуття", "т", shoe_height="foot")), set())
-        self.assertEqual(_коди(_день(), _річ("низ", "ш", kind="trousers", length="mid_calf"), чоботи), set())
+    def test_край_спідниці(self):
+        """K-SIL-10: міні, міді й максі — кожна має своє застереження; довжина до коліна його не має."""
+        for довжина, є in (("mid_thigh", True), ("above_knee", False), ("knee", False), ("mid_calf", True), ("floor", True)):
+            with self.subTest(довжина=довжина):
+                self.assertEqual(_коди(_день(), _річ("низ", довжина, kind="skirt", length=довжина)),
+                                 {"K-SIL-10"} if є else set())
+        self.assertEqual(_коди(_день(), _річ("низ", "ш", kind="trousers", length="mid_calf")), set())
+
+    def test_сукня_й_третя_річ(self):
+        """K-SIL-09: про третю річ до сукні стилістка чує, поки складає; складений образ судить величина."""
+        self.assertEqual(_коди(_день(), _річ("сукня", kind="dress")), {"K-SIL-09"})
+        self.assertEqual(_коди(_день(), _річ("сукня", kind="dress"), вид="ремонт"), set())
+        self.assertEqual(_коди(_день(), ШИРОКИЙ_ВЕРХ), set())
+
+    def test_пояс_має_передумову(self):
+        """K-ACC-02: передумова стосується кожного пояса, а не лише мети «вища»; каже її суд складеного образу."""
+        for вид in ("ремонт", "вибір"):
+            self.assertEqual(_коди(_день(), _річ("пояс"), вид=вид), {"K-ACC-02"})
+            self.assertEqual(_коди(_день(), _річ("верх"), вид=вид), set())
 
     def test_складений_образ(self):
         for вид in ("ремонт", "вибір"):
@@ -74,14 +88,14 @@ class СловаПостаті(unittest.TestCase):
         речі = (_річ("низ", "а", kind="trousers", rise="high", length="mid_calf"), _річ("взуття", "б"),
                 _річ("пояс", "в", worn_at="waist"))
         self.assertEqual(_коди(_день(**ВИЩЕ), *речі),
-                         {"K-BOD-05", "K-SIL-04", "K-SIL-07", "K-FIT-04", "K-ACC-02", "т6 §3.1c"})
+                         {"K-BOD-05", "K-SIL-04", "K-SIL-07", "K-FIT-04", "т6 §3.1c"})
         self.assertEqual(_коди(_день(), *речі), set())
         self.assertEqual(_коди(_день(**ВИЩЕ), _річ("низ", "г")), {"K-BOD-05", "K-SIL-04"})
 
     def test_звичайний_день_не_довший_за_800_знаків(self):
         """Без її мети частина додає щонайбільше близько 800 знаків, хоч би які речі були в пулі."""
         загальні = [с for с in постать.СЛОВА if "складання" in с.запити and с.код not in
-                    {"K-BOD-02", "K-MAT-06", "R-HELM-07", "K-COL-08", "K-BOD-05", "K-SIL-04", "K-SIL-07", "K-FIT-04", "K-ACC-02", "т6 §3.1c"}]
+                    {"K-BOD-02", "K-MAT-06", "R-HELM-07", "K-COL-08", "K-BOD-05", "K-SIL-04", "K-SIL-07", "K-FIT-04", "т6 §3.1c"}]
         self.assertLessEqual(sum(len(с.текст) + 30 for с in загальні), 800)
 
 
