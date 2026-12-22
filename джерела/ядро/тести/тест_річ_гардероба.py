@@ -31,15 +31,15 @@ def _у_розмову(записано, фото=True, досі=(), **річ):
         {"ід": "ф1", "фото": фото, "річ": {**ФОРМА, "record": записано, **річ}}])["речі_з_фото"]
 
 
-СИНЯ = _запис({"kind": "shirt", "print": "none", "colour": [{"shade": "deep_blue", "share": 1}]}, {"print": "silence"})
+СИНЯ = _запис({"kind": "shirt", "material": ["cotton"], "colour": [{"shade": "deep_blue", "share": 1}]}, {"material": "silence"})
 
 
 class Прийом(unittest.TestCase):
     def test_без_фото_мовчання_опису_не_стає_фактом(self):
-        self.assertEqual(_прийнято(СИНЯ)["мітки_речі"]["code"]["print"], "none")
+        self.assertEqual(_прийнято(СИНЯ)["мітки_речі"]["code"]["material"], "cotton")
         без_фото = _прийнято(СИНЯ, photo=False)["мітки_речі"]
-        self.assertEqual((без_фото["code"]["print"], без_фото["code"]["kind"]), ("unknown", "shirt"))
-        self.assertEqual(без_фото["raw"]["basis"], {"print": "silence"})
+        self.assertEqual((без_фото["code"]["material"], без_фото["code"]["kind"]), ("unknown", "shirt"))
+        self.assertEqual(без_фото["raw"]["basis"], {"material": "silence"})
 
     def test_вид_іншого_місця_не_переписує_її_вибору(self):
         прийнято = _прийнято(_запис({"kind": "skirt", "print": "none"}))["мітки_речі"]
