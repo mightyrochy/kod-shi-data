@@ -3232,6 +3232,29 @@ async function звіритиОдинШар(){
   }
 }
 
+async function звіритиПропозиціюРечіЕкрана(){
+  розділ("РІЧ З ЕКРАНА Й «ТА САМА РІЧ»");
+  const {дом, w} = await відкритиПакет({в: "ПОКАЗ-V1", картки: []});
+  try {
+    const річ = {ід: "sku", слот: "верх", назва: "Светр", url: "https://example.test/sweater?variant=1",
+                 фото: ["https://example.test/sweater.jpg"], барва: "білий"};
+    const рядки = w.eval(`(() => {
+      П.картки = [${JSON.stringify(річ)}, ${JSON.stringify({...річ, url: "https://example.test/new", барва: undefined})}].map(р =>
+        карткаЯдраНаЕкранП({рука: 1, версія_ситуації: 1, речі: [р]}, 1));
+      режим("образи");
+      return наЕкраніП().map(({ід, річ, url, image, hue}) => ({ід, річ, url, image, hue}));
+    })()`);
+    тест("Річ екрана несе адресу, перший кадр і слово кольору своєї картки", JSON.stringify(рядки) === JSON.stringify([
+      {ід: "0·sku", річ: "sku", url: річ.url, image: річ.фото[0], hue: "білий"},
+      {ід: "1·sku", річ: "sku", url: "https://example.test/new", image: річ.фото[0]}]), рядки);
+    /* ту саму таблицю звіряє ядро (`ядро/тести/тест_одне_вікно.py`) */
+    for (const в of JSON.parse(fs.readFileSync(path.join(__dirname, "ядро/тести/та_сама_річ.json"), "utf8")))
+      тест("та сама річ: " + в.назва, w.таСамаРічКаталогуП(в.а, в.б) === в.та_сама && w.таСамаРічКаталогуП(в.б, в.а) === в.та_сама, в);
+  } finally {
+    дом.window.close();
+  }
+}
+
 async function звіритиСховищеГардероба(){
   розділ("Сховище гардероба: версія, наявність ключа й перервана транзакція");
   for(const mode of ['missing','v1','v2','v2-no-revision','race','race-no-revision','race-new-v1','race-missing','abort-read','abort','abort-action','null','undefined']){
@@ -3503,6 +3526,12 @@ async function звіритиРедакціюВидалення(){
   }
   if (ЛИШЕ_МОЇ_ОБРАЗИ){
     await тестМоїхОбразівП();
+    дійшлоДоКінця = true;
+    process.exitCode = провалів ? 1 : 0;
+    return;
+  }
+  if (process.argv.includes("--пропозиція-з-екрана")){
+    await звіритиПропозиціюРечіЕкрана();
     дійшлоДоКінця = true;
     process.exitCode = провалів ? 1 : 0;
     return;
@@ -10166,6 +10195,7 @@ async function звіритиРедакціюВидалення(){
     тест("без винятків", помилки.length === 0, помилки);
   }
 
+  await звіритиПропозиціюРечіЕкрана();
   await тестМоїхОбразівП();
   await тестЧогоТутНемаП();
 
