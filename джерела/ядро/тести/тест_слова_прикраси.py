@@ -64,11 +64,28 @@ class СловаПрикрас(unittest.TestCase):
         self.assertIn("K-CRA-12", _коди(_день(), хустка, вид="ремонт"))
         self.assertNotIn("K-CRA-12", _коди(_день(), хустка))
         self.assertNotIn("K-CRA-12", _коди(_день(), _річ("шарф", kind="scarf"), вид="ремонт"))
-        self.assertIn("K-ACC-09", _коди(_день(), брошка, ВЕРХ, вид="вибір"))
+        for вид in ("вибір", "опис"):
+            self.assertIn("K-ACC-09", _коди(_день(), брошка, ВЕРХ, вид=вид))
         self.assertNotIn("K-ACC-09", _коди(_день(), брошка, _річ("верх", thickness="thick"), вид="вибір"))
         self.assertNotIn("K-ACC-09", _коди(_день(), _річ("брошка", material="textile"), ВЕРХ, вид="вибір"))
         self.assertNotIn("K-ACC-09", _коди(_день(), брошка, _річ("верх"), вид="вибір"), "товщина невідома")
         self.assertNotIn("K-ACC-09", _коди(_день(), брошка, ВЕРХ))
+
+    def test_легший_камінь_коли_вона_хоче_тихого(self):
+        прозорий, непрозорий = (_річ("сережки", kind="studs", settings=[{"what": "clear_stone", "transparency": т}])
+                                for т in ("transparent", "opaque"))
+        тихо = _день(мета="conceal")
+        self.assertIn("K-JEW-03", _коди(тихо, прозорий, непрозорий))
+        self.assertNotIn("K-JEW-03", _коди(_день(), прозорий, непрозорий))
+        self.assertNotIn("K-JEW-03", _коди(тихо, прозорий))
+        self.assertNotIn("K-JEW-03", _коди(тихо, непрозорий, СЕРЕЖКИ), "прозорість не записано")
+
+    def test_зайве_в_ремонті_від_трьох_аксесуарів(self):
+        троє = (КОЛЬЄ, СЕРЕЖКИ, _річ("пояс"))
+        self.assertIn("K-CRA-04", _коди(_день(), *троє, вид="ремонт"))
+        self.assertNotIn("K-CRA-04", _коди(_день(), *троє[:2], ВЕРХ, вид="ремонт"))
+        self.assertNotIn("K-CRA-04", _коди(_день(намір=(Факт("statement", "форма"),)), *троє, вид="ремонт"))
+        self.assertNotIn("K-CRA-04", _коди(_день(), *троє))
 
     def test_сильний_акцент_на_її_прохання(self):
         self.assertIn("K-ACC-13", _коди(_день(намір=(Факт("statement", "форма"),))))

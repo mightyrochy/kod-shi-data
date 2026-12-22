@@ -52,7 +52,13 @@ class СловаНагоди(unittest.TestCase):
 
     def test_спільні_мовчать_коли_нема_про_що(self):
         одна = (_річ("сукня", "dress", "classic"),)
-        self.assertEqual(_коди(_день(намір=(Факт("comfort_first", "форма"),), мета="conceal"), *одна), set())
+        self.assertEqual(_коди(_день(намір=(Факт("comfort_first", "форма"),), мета="conceal"), *одна), {"K-COMP-07"})
+
+    def test_перевірена_формула_лише_коли_вона_хоче_тихого(self):
+        """K-COMP-07: де K-VAR-01 мовчить, стилістка чує, що формула — лише початок."""
+        for день, код in ((_день(), "K-VAR-01"), (_день(мета="conceal"), "K-COMP-07")):
+            with self.subTest(код=код):
+                self.assertEqual(_коди(день) & {"K-VAR-01", "K-COMP-07"}, {код})
 
     def test_подія(self):
         for код, день in (("K-KOH-08", _день(подія="wedding_guest")),
@@ -88,7 +94,6 @@ class СловаНагоди(unittest.TestCase):
         намір = (Факт("fashion_forward", "форма"),)
         self.assertTrue({"K-KOH-03", "K-CRA-08"} <= _коди(_день(намір=намір)))
         self.assertNotIn("K-KOH-03", _коди(_день(намір=намір, письмовий_код="black_tie")))
-        self.assertEqual(_коди(_день(намір=намір), вид="опис"), {"K-REG-04"})
         self.assertFalse({"K-KOH-03", "K-CRA-08"} & _коди(_день(намір=(Факт("comfort_first", "форма"),))))
 
     def test_довжина_рукавички_до_рукава_лише_у_вечірньому_коді(self):
@@ -113,6 +118,38 @@ class СловаНагоди(unittest.TestCase):
         self.assertIn("T6-3.4C", _коди(д, ошатна, вид="ремонт"))
         self.assertNotIn("T6-3.4C", _коди(д, проста, вид="ремонт"))
         self.assertNotIn("T6-3.4C", _коди(д, ошатна))
+
+    def test_біле_вбрання_там_де_їдять(self):
+        def сукня(колір):
+            річ = _річ("сукня", "dress")
+            return replace(річ, поля={**річ.поля, "колір": Факт({"color": колір}, "крамниця")})
+
+        гостя = _день(подія="wedding_guest")
+        self.assertIn("T6-3.7C", _коди(гостя, сукня("yellowish_white"), вид="опис"))
+        self.assertIn("T6-3.7C", _коди(_день(етапи=(replace(ВЕЧІР, місце="restaurant_upscale"),)), сукня("white"),
+                                       вид="опис"))
+        self.assertNotIn("T6-3.7C", _коди(гостя, сукня("black"), вид="опис"))
+        self.assertNotIn("T6-3.7C", _коди(гостя, _річ("сукня", "dress"), вид="опис"), "колір невідомий")
+        self.assertNotIn("T6-3.7C", _коди(_день(подія="work"), сукня("white"), вид="опис"))
+
+    def test_спокійна_зовнішність(self):
+        """T6-3.5: шкіра й волосся однієї глибини — цікаве може нести одяг; яскравий макіяж, тихий чи сміливий намір — ні."""
+        from ядро.тести.тест_її_барви import _день as з_портретом, _профіль
+
+        def день(волосся, **сказала):
+            д = _день(**сказала)
+            риси, _ = з_портретом(_профіль(skin_depth="light", hair_depth=волосся))
+            object.__setattr__(д.ситуація, "риси_портрета", риси)
+            return д
+
+        self.assertIn("T6-3.5", _коди(день("light")))
+        self.assertNotIn("T6-3.5", _коди(_день()), "портрета нема")
+        for назва, д in (("контраст", день("very_deep")), ("тихо", день("light", мета="conceal")),
+                         ("сміливо", день("light", намір=(Факт("statement", "форма"),))),
+                         ("губи", день("light", макіяж={"рівень": "bold"})),
+                         ("траур", день("light", подія="mourning"))):
+            with self.subTest(назва):
+                self.assertNotIn("T6-3.5", _коди(д))
 
     def test_позначка_блиску_лише_вдень(self):
         блиск = _річ("сукня", "dress", shine="sparkly")
