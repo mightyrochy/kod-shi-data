@@ -9,7 +9,8 @@ from slots import ВЕЛИКІ_ПОВЕРХНІ
 
 from .. import тон_пари
 from ..барви_складу import відтінок
-from ..величини.барви_образу import гучний, її_колор_блок, протилежні
+from ..величини.барви_образу import ОДНА_ПРИГЛУШЕНА, гама_барви, гучний, її_колор_блок, протилежні
+from ..відтінки import ВІДТІНКИ
 from ..кольори_схеми import коди_кольору, колір_для_схеми
 from ..намір import прочитати as _намір
 from . import ВИБІР, РЕМОНТ, СКЛАДАННЯ, Слово
@@ -45,6 +46,26 @@ def _три_гучні(д, речі):
                for трійка in combinations(_гучні_коди(речі), 3))
 
 
+def _ролі_схеми(д, _речі):
+    """Схема дня має акцент — свій чи взятої палітри: є що розподілити між основою, підтримкою й акцентом. У її
+    колор-блоці плями рівної ваги (K-PAL-07), тож ролей нема."""
+    if її_колор_блок(д):
+        return False
+    кольори = getattr(д.вхід_схеми.схема, "кольори", None) or {}
+    return bool(кольори.get("акцент") or (кольори.get("взяті") or {}).get("accent"))
+
+
+def _різна_насиченість(д, речі):
+    """Серед речей є і насичені, і приглушені барви, а схема не велить приглушити саме одну з двох (K-PAL-05) і вона не
+    просила колор-блоку: його чисті барви називає K-PAL-07."""
+    схема = д.вхід_схеми.схема
+    if її_колор_блок(д) or схема is None or not схема.кольори or схема.код in ОДНА_ПРИГЛУШЕНА:
+        return False
+    гами = {гама_барви(к) for р in речі if (колір := колір_для_схеми(р)) is not None
+            for к in коди_кольору(колір) if к in ВІДТІНКИ}
+    return {"насичені", "приглушені"} <= гами
+
+
 def _колор_блок(д, _речі):
     return її_колор_блок(д)
 
@@ -71,6 +92,13 @@ def _гучна_протилежна_пара(_д, речі):
           "She asked for colour blocking: two or three clean colour families in large plain areas of roughly equal weight, "
           "with no print; everything else stays quiet.",
           _колор_блок, (СКЛАДАННЯ, РЕМОНТ, ВИБІР)),
+    Слово("K-COMP-03",
+          "Give colours roles: the base on the largest pieces, a neutral or the palette's dark or light as support beside it, the "
+          "accent on the smallest area.",
+          _ролі_схеми, (СКЛАДАННЯ,)),
+    Слово("K-COMP-04",
+          "Keep the colours at one saturation level, all muted or all clear; let only the accent differ, on purpose.",
+          _різна_насиченість, (СКЛАДАННЯ,)),
     Слово("K-COMP-05",
           "Repeat the accent colour at one more separate place, or make it the single deliberate focus; avoid a lone stray "
           "accent.",

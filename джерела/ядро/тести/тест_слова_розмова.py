@@ -7,7 +7,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
 
 from ядро import готові_палітри, під_день, ситуація as ситуація_м, слова_правил, її_барви  # noqa: E402
 from ядро.відтінки import ВІДТІНКИ  # noqa: E402
-from ядро.слова_правил import розмова  # noqa: E402
+from ядро.слова_правил import картка, розмова  # noqa: E402
 from ядро.тести.ситуації import ситуація  # noqa: E402
 from ядро.тести.тест_одне_вікно import ПРОФІЛЬ_ГЛИБОКИЙ, Модель, _виклик, _профіль_ж3, _хід  # noqa: E402
 
@@ -79,6 +79,13 @@ class ЧогоУникати(unittest.TestCase):
 ПАЛЬТО = {"record": {"kind": ["coat"]}, "words": [1, 2]}
 
 
+ЧЕСНІ = {с.код for с in картка.СЛОВА}
+
+
+def _чесні(задача):
+    return {с.код for с in картка.СЛОВА if с.текст in задача["rules"]}
+
+
 def _питання(арг, **екран):
     """Хід із викликом `judge_item` → (задача другого запиту, результат, який бачить модель, усі запити)."""
     модель = Модель(_виклик("judge_item", арг))
@@ -130,6 +137,34 @@ class ВідповідьЗаТемою(unittest.TestCase):
         self.assertEqual(факт["colour_not_known"], ["Спідниця"])
         self.assertEqual(_питання({"topics": ["wardrobe"]})[1]["her_palette_in_wardrobe"], {"not_known": ["her_clothes"]})
         self.assertNotIn("her_palette_in_wardrobe", _питання({"topics": ["buying"]}, гардероб=ШАФА)[1])
+
+    def test_відповідь_про_річ_чи_тему_чесна_тими_самими_словами_що_й_картка(self):
+        """#6914: причина — ознакою речі, без обіцянок. Другий запит `judge_item`; перший не міняється."""
+        self.assertEqual(ЧЕСНІ, {"T6-4", "K-SIG-01"})
+        for назва, арг in (("річ", {"item": ПАЛЬТО}), ("тема", {"topics": ["her_colours"]}),
+                           ("річ і тема", {"item": ПАЛЬТО, "topics": ["buying"]})):
+            with self.subTest(назва):
+                задача, _, модель = _питання(арг)
+                self.assertEqual(_чесні(задача), ЧЕСНІ)
+                self.assertEqual(_чесні(модель.тіла[0]["task"]), set())
+                правила = задача["rules"]
+                межа = [н for н, п in enumerate(правила) if "tool_result.topics" in п]
+                self.assertTrue(all(правила.index(с.текст) < н for с in картка.СЛОВА for н in межа),
+                                "це не слова теми: «use only those that fit» їх не стосується")
+
+    def test_без_речі_й_теми_чесних_слів_нема(self):
+        задача, результат, _ = _питання({})
+        self.assertNotIn("items", результат)
+        self.assertEqual(_чесні(задача), set())
+
+    def test_пошук_і_довідка_їх_не_несуть(self):
+        for інструмент, арг in (("find_item", {"item_type": "coat"}), ("app_help", {})):
+            with self.subTest(інструмент):
+                модель = Модель(_виклик(інструмент, арг))
+                _, збій, _ = _хід({"репліки": [{"хто": "вона", "текст": "Знайди пальто"}], "дата": "2026-12-22",
+                                   "профіль": ПРОФІЛЬ_ГЛИБОКИЙ}, модель, {})
+                assert збій is None, збій
+                self.assertEqual(_чесні(модель.тіла[-1]["task"]), set())
 
     def test_чужої_теми_договір_не_приймає(self):
         from conversation_tools import ІНСТРУМЕНТИ
