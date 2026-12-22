@@ -45,7 +45,7 @@ class СловоКольору(TestCase):
         self.assertIsNone(звірити("чорний"))
 
     def test_дріж_кадру_не_доводить_збігу(self):
-        from колір_простір_перетворення import lab_з_lch
+        from ядро.вимір_кольору import lab_з_lch
         from ядро.слово_кольору import вікно
         from ядро.вжиток_кольору import ДРІЖ_AB, ТОН_ВІД_C, допуск_тону
 

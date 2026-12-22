@@ -8,7 +8,7 @@
 """
 import sys; sys.path.insert(0, ".")
 import колір_річ as КР, колір_тон as КТ, реєстр_константи as Р
-import колір_простір_перетворення as cs
+from ядро import вимір_кольору as cs
 
 assert not {"warm_neutral", "cool_neutral", "темне_буре", "нейві_зона"} & set(Р.C), "коридор у реєстрі"
 # (hex, очікуваний вид за сім'єю чи блоком модуля): None — колір
