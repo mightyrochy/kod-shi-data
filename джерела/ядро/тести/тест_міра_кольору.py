@@ -135,7 +135,7 @@ class ТойСамийКолір(unittest.TestCase):
     def test_червона_сумка_й_темно_червоні_туфлі_повтор(self):
         # vivid_red і deep_red: 5,5 ΔE00
         self.assertEqual(self.повтор("ж-11021@skripka.com.ua", "ж-10710@jecomestudio.com"),
-                         [((1, 2), {"shade": "vivid_red"})])
+                         [((1, 2), {"shade": "vivid_red", "match": "close"})])
 
     def test_далекі_барви_не_повтор(self):
         # vivid_red і deep_purplish_red: 15,2 ΔE00
