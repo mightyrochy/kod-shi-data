@@ -88,7 +88,7 @@ class ТріадаКомплекту(TestCase):
                       for образ in видимі_частини.прочитати(речі)]
         self.assertEqual(len(прочитання), 2)
         рядки = [р for ряд in прочитання for р in ряд]
-        self.assertFalse(any(р.певний for р in рядки if р.частина.річ.слот != "голова"))
+        self.assertFalse(any(р.певний for р in рядки if р.частина.річ.слот != "головний_убір"))
         self.assertTrue(all(р.стани == (True, False, False) for р in рядки))
         сорочки = [р for р in рядки if р.частина.велика]
         self.assertEqual({р.видимі_стани for р in сорочки}, {(None, False, False)})
