@@ -74,22 +74,29 @@
    clip-path ріже й межу, тож кайма малюється окремо — кільцем (evenodd), яке
    лягає над вмістом і не ловить дотиків. Без підтримки evenodd кільце просто
    не малюється (@supports), а форма лишається. */
-.картка,.плитка,.заява,.біб-образ,.рамка,#пал-основа .чип:has(.зразки),button.тихо,.сцн-відкрити,.паспорт,.репліка.ші{
-  --вікно:polygon(var(--ск) 0,calc(100% - var(--ск)) 0,100% var(--ск),100% 100%,0 100%,0 var(--ск));
-  --кайма:polygon(evenodd,var(--ск) 0,calc(100% - var(--ск)) 0,100% var(--ск),100% 100%,0 100%,0 var(--ск),
-    1px calc(var(--ск) + .4px),1px calc(100% - 1px),calc(100% - 1px) calc(100% - 1px),calc(100% - 1px) calc(var(--ск) + .4px),
-    calc(100% - var(--ск) - .4px) 1px,calc(var(--ск) + .4px) 1px);
+:where(.картка,.плитка,.заява,.біб-образ,.рамка,#пал-основа .чип:has(.зразки),button.тихо,.сцн-відкрити,.паспорт,.репліка.ші,
+  .список,.слот,.ф .арка,.біб-мін .арка){--скх:var(--ск);--ску:var(--ск)}
+.картка,.плитка,.заява,.біб-образ,.рамка,#пал-основа .чип:has(.зразки),button.тихо,.сцн-відкрити,.паспорт,.репліка.ші,
+.список,.слот,.ф .арка,.біб-мін .арка{
+  /* зрізи по ширині (--скх) і висоті (--ску): у вікна вони рівні, в арок — частки */
+  --вікно:polygon(var(--скх) 0,calc(100% - var(--скх)) 0,100% var(--ску),100% 100%,0 100%,0 var(--ску));
+  /* зовнішній і внутрішній обводи замикаються кожен у свою першу точку: без цього скісна лівого кута не малюється */
+  --кайма:polygon(evenodd,var(--скх) 0,calc(100% - var(--скх)) 0,100% var(--ску),100% 100%,0 100%,0 var(--ску),var(--скх) 0,
+    1px calc(var(--ску) + .5px),1px calc(100% - 1px),calc(100% - 1px) calc(100% - 1px),calc(100% - 1px) calc(var(--ску) + .5px),
+    calc(100% - var(--скх) - .5px) 1px,calc(var(--скх) + .5px) 1px,1px calc(var(--ску) + .5px));
   position:relative;isolation:isolate;clip-path:var(--вікно)}
 .картка::after,.плитка::after,.заява::after,.біб-образ::after,.рамка::before,#пал-основа .чип:has(.зразки)::after,
-button.тихо::after,.сцн-відкрити::after,.паспорт::after,.репліка.ші::after{
+button.тихо::after,.сцн-відкрити::after,.паспорт::after,.репліка.ші::after,.список::after,.слот::after,.ф .арка::after,.біб-мін .арка::after{
   content:"";position:absolute;inset:0;z-index:3;pointer-events:none;background:var(--кайма-колір,var(--межа))}
 @supports (clip-path:polygon(evenodd,0 0,1px 0,1px 1px)){
   .картка::after,.плитка::after,.заява::after,.біб-образ::after,.рамка::before,#пал-основа .чип:has(.зразки)::after,
-  button.тихо::after,.сцн-відкрити::after,.паспорт::after,.приклад::after,.репліка.ші::after{clip-path:var(--кайма)}
+  button.тихо::after,.сцн-відкрити::after,.паспорт::after,.приклад::after,.репліка.ші::after,
+  .список::after,.слот::after,.ф .арка::after,.біб-мін .арка::after{clip-path:var(--кайма)}
 }
 @supports not (clip-path:polygon(evenodd,0 0,1px 0,1px 1px)){
   .картка::after,.плитка::after,.заява::after,.біб-образ::after,.рамка::before,#пал-основа .чип:has(.зразки)::after,
-  button.тихо::after,.сцн-відкрити::after,.паспорт::after,.приклад::after,.репліка.ші::after{display:none}
+  button.тихо::after,.сцн-відкрити::after,.паспорт::after,.приклад::after,.репліка.ші::after,
+  .список::after,.слот::after,.ф .арка::after,.біб-мін .арка::after{display:none}
 }
 
 /* ── БАЗА ───────────────────────────────────────────────────────────────── */
@@ -397,12 +404,7 @@ html.аркуш-відкрито{overflow:hidden}
 .профіль-шапка h1{font-size:34px;line-height:1.05}
 .профіль-шапка .статус{margin-top:4px}
 #е-огляд .мітка{margin:22px 0 8px}
-.список{--ск:14px;background:var(--аркуш);padding:2px 0;position:relative;isolation:isolate;
-  clip-path:polygon(var(--ск) 0,calc(100% - var(--ск)) 0,100% var(--ск),100% 100%,0 100%,0 var(--ск))}
-.список::after{content:"";position:absolute;inset:0;z-index:3;pointer-events:none;background:var(--межа);
-  clip-path:polygon(evenodd,var(--ск) 0,calc(100% - var(--ск)) 0,100% var(--ск),100% 100%,0 100%,0 var(--ск),
-    1px calc(var(--ск) + .4px),1px calc(100% - 1px),calc(100% - 1px) calc(100% - 1px),calc(100% - 1px) calc(var(--ск) + .4px),
-    calc(100% - var(--ск) - .4px) 1px,calc(var(--ск) + .4px) 1px)}
+.список{--ск:14px;background:var(--аркуш);padding:2px 0}
 .рядок{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr) auto;gap:12px;align-items:center;width:100%;text-align:left;
   background:none;border:0;border-top:1px solid var(--межа);clip-path:none;padding:14px 16px;color:var(--чорнило);font:400 15px/1.35 var(--текст)}
 .список .рядок:first-child{border-top:0}
@@ -423,9 +425,9 @@ html.аркуш-відкрито{overflow:hidden}
 
 /* ── РОЗШИРЕНІ НАЛАШТУВАННЯ ПРОФІЛЮ: сітка необовʼязкових вимірів ──────────── */
 .розширені{display:grid;grid-template-columns:1fr 1fr;gap:10px 22px;margin-top:14px}
-.розширені label{display:grid;grid-template-columns:auto auto 1fr;align-items:baseline;gap:0 8px}
-.розширені span{font:400 13px var(--текст);color:var(--олівець)}
-.розширені input{width:60px;padding:3px 0;font:500 17px/1.2 var(--текст);font-variant-numeric:tabular-nums;text-align:right;
+.розширені label{display:grid;grid-template-columns:minmax(0,7em) auto 1fr;align-items:baseline;align-content:start;gap:0 8px}
+.розширені span{grid-column:1/-1;font:400 13px var(--текст);color:var(--олівець)}
+.розширені input{width:100%;padding:3px 0;font:500 17px/1.2 var(--текст);font-variant-numeric:tabular-nums;text-align:right;
   border-bottom:1px solid var(--межа-темна)}
 .розширені b{font:400 11px var(--текст);color:var(--олівець)}
 .розширені i{grid-column:1/-1;font:400 11px/1.4 var(--текст);font-style:normal;color:var(--олівець);opacity:.8;margin-top:2px}
@@ -446,21 +448,13 @@ html:not([data-режим="старт"]) .лише-старт{display:none}
   background:var(--фактура),var(--папір);clip-path:polygon(9% 0,91% 0,100% 12%,100% 100%,0 100%,0 12%)}
 .сцена .слот-портрет{position:absolute;right:6%;top:0;width:56%;z-index:2}
 .сцена .слот-зріст{position:absolute;left:0;bottom:0;width:37%;z-index:3}
-.слот{position:relative;isolation:isolate;display:block;width:100%;overflow:hidden;cursor:pointer;
-  background:var(--фактура),var(--аркуш);clip-path:var(--вікно)}
-.слот::after{content:"";position:absolute;inset:0;z-index:3;pointer-events:none;background:var(--межа-темна);clip-path:var(--кайма)}
+.слот{display:block;width:100%;overflow:hidden;cursor:pointer;
+  background:var(--фактура),var(--аркуш)}
+.слот{--кайма-колір:var(--межа-темна)}
 /* «арка» — портрет: широке вікно; «полароїд» — повний зріст: високе вікно.
    Імена класів лишаються з v2 — їх ставить код, а форма тепер інша. */
-.слот.арка{aspect-ratio:3/4.1;
-  --вікно:polygon(17% 0,83% 0,100% 15%,100% 100%,0 100%,0 15%);
-  --кайма:polygon(evenodd,17% 0,83% 0,100% 15%,100% 100%,0 100%,0 15%,
-    1px calc(15% + .5px),1px calc(100% - 1px),calc(100% - 1px) calc(100% - 1px),calc(100% - 1px) calc(15% + .5px),
-    calc(83% - .6px) 1px,calc(17% + .6px) 1px)}
-.слот.полароїд{aspect-ratio:3/4.8;
-  --вікно:polygon(15% 0,85% 0,100% 7%,100% 100%,0 100%,0 7%);
-  --кайма:polygon(evenodd,15% 0,85% 0,100% 7%,100% 100%,0 100%,0 7%,
-    1px calc(7% + .5px),1px calc(100% - 1px),calc(100% - 1px) calc(100% - 1px),calc(100% - 1px) calc(7% + .5px),
-    calc(85% - .6px) 1px,calc(15% + .6px) 1px)}
+.слот.арка{aspect-ratio:3/4.1;--скх:17%;--ску:15%}
+.слот.полароїд{aspect-ratio:3/4.8;--скх:15%;--ску:7%}
 .слот img{width:100%;height:100%;object-fit:cover;display:block}
 .слот.полароїд img{object-fit:contain;background:var(--папір)}
 .слот .порожньо{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;
@@ -573,6 +567,7 @@ button.як-слово{min-height:24px;background:none;border:0;padding:0;font:i
 .пілюля select{grid-column:1/-1;min-width:0;width:100%;border:0;padding:2px 0;background:transparent;font:500 15px/1.3 var(--текст)}
 .дрібні{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:6px}
 .візьмемо{display:flex;gap:10px;align-items:flex-start;margin-top:16px;font-size:13.5px;color:var(--олівець)}
+.візьмемо:empty{display:none}
 .візьмемо::before{content:"";width:4px;height:4px;border-radius:50%;background:var(--золото);box-shadow:7px 0 0 var(--золото);
   margin:9px 8px 0 0;flex:0 0 auto}
 
@@ -769,8 +764,7 @@ button.як-слово{min-height:24px;background:none;border:0;padding:0;font:i
    фото (`--фото-тло`), інакше він зливається з аркушем і місця речі не видно. Розмір
    ТВЕРДИЙ, а не у відсотках плитки: силует лежить усередині `<a>` (рядковий елемент),
    і `width:100%` дало б нуль — плитка виходила порожньою. */
-.ф .арка{display:block;width:84px;height:112px;background:var(--фото-тло);
-  border:1px solid var(--межа-темна);clip-path:polygon(20% 0,80% 0,100% 18%,100% 100%,0 100%,0 18%)}
+.ф .арка{display:block;width:84px;height:112px;background:var(--фото-тло);--скх:20%;--ску:18%;--кайма-колір:var(--межа-темна)}
 .річ .н{min-width:0}
 .річ .н a{min-height:24px}
 .річ .н a,.річ .н .назва{color:var(--чорнило);text-decoration:none;font-size:13.5px;line-height:1.3;display:block;
@@ -931,8 +925,7 @@ img.образ{max-width:100%;border:1px solid var(--межа);display:block}
   /* тим самим чорнилом, що й решта полів вибору (`.згода`, повзунки кадру):
      типова синя пташка браузера — єдина холодна пляма на теплому аркуші */
   accent-color:var(--чорнило)}
-.біб-мін .арка{display:block;width:26px;height:36px;background:var(--папір);border:1px solid var(--межа-темна);
-  clip-path:polygon(20% 0,80% 0,100% 18%,100% 100%,0 100%,0 18%)}
+.біб-мін .арка{display:block;width:26px;height:36px;background:var(--папір);--скх:20%;--ску:18%;--кайма-колір:var(--межа-темна)}
 .біб-текст{display:flex;flex-direction:column;gap:2px;min-width:0}
 .біб-текст b{font:500 18px/1.25 var(--дисплей);font-variation-settings:"CONT" 260}
 .біб-текст small{font-size:12px;color:var(--олівець)}
@@ -1352,7 +1345,7 @@ html.mirror-ready .паспорт{margin:0;background:var(--surface);border:1px 
 html.mirror-ready :is(.далі,.головна){background:var(--accent);color:#fffaf0;border:1px solid var(--accent);padding:11px 17px;border-radius:var(--radius);clip-path:none;font:600 1rem/1.25 "Hand Geologica",sans-serif;min-height:44px}
 html.mirror-ready :is(.дії-образів,.ряд) button,html.mirror-ready button.текст,html.mirror-ready button.тихо{min-height:42px;color:var(--accent);font-family:"Hand Geologica",sans-serif}
 html.mirror-ready .ряд-запису>button.studio-primary{color:var(--bg)}
-html.mirror-ready .аркуш{border-radius:var(--radius) var(--radius) 0 0;border:1px solid var(--hair);background:var(--surface);padding-bottom:max(17px,env(safe-area-inset-bottom))}
+html.mirror-ready .аркуш{border-radius:var(--radius) var(--radius) 0 0;border:1px solid var(--hair);background:var(--surface);padding-bottom:max(17px,env(safe-area-inset-bottom));clip-path:none}
 .studio-assessment,.rack-pair{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(13px,2.5vw,34px);align-items:start}
 .studio-assessment{position:relative;border-block:1px solid var(--hair);padding-block:12px}.studio-assessment:before,.rack-pair:before{content:"";position:absolute;left:50%;top:0;bottom:0;width:1px;background:var(--fine)}
 .studio-assessment>.оц-поле{margin:0;border:0!important;padding:0!important}.studio-assessed-items{grid-column:2}.studio-assessment .коробка{min-height:100px}.studio-assessment #оц-фото{margin:9px 0}
@@ -1373,14 +1366,15 @@ html.mirror-ready{--дисплей:"Hand Geologica","Hand Geologica",sans-serif;
 .studio #сц-увага{font-size:.9rem;line-height:1.35;border:0;border-inline-start:3px solid var(--accent);background:var(--wash);padding:10px 13px;margin:0 0 14px;color:var(--ink)}
 .studio #е-огляд .профіль-шапка{padding:0 0 10px;min-height:0}.studio #ог-ініціали{display:none}
 .studio #е-огляд .мітка{font:550 1.25rem/1.18 "Hand Geologica","Hand Geologica",sans-serif;font-variation-settings:var(--hand-axes);text-transform:none;letter-spacing:-.025em;margin-top:15px}
-.studio #е-огляд .список{background:var(--surface);border:1px solid var(--hair);border-radius:var(--radius)}
+/* рамка списку — лише кільце `--кайма`: власний бордюр зріз кутів розриває й двоїть */
+.studio #е-огляд .список{background:var(--surface);--кайма-колір:var(--hair)}
 .studio #е-огляд .рядок{padding:12px 13px;border-top:1px solid var(--fine)}.studio #е-огляд .рядок:first-child{border-top:none}
 .studio #е-огляд .рядок .н b{font:620 1rem/1.2 "Hand Geologica",sans-serif}.studio #е-огляд .рядок .н small{font-size:.84rem;line-height:1.25}
 html.mirror-ready .аркуш .плитка{clip-path:none;overflow:visible;min-height:48px;isolation:isolate;border:0;border-radius:5px;box-shadow:inset 0 0 0 1.5px var(--ink);background:transparent}
 html.mirror-ready .аркуш .плитка::before{display:none}html.mirror-ready .аркуш .плитка.вибр,html.mirror-ready .аркуш .плитка.обрано{background:transparent;color:var(--ink)}
 html.mirror-ready .аркуш .плитка[data-paint]::after{display:block;background:none;clip-path:none}
 html.mirror-ready .аркуш{z-index:60}
-@media(min-width:1000px){html.mirror-ready .аркуш{padding-inline:24px}}
+@media(min-width:1000px){html.mirror-ready .аркуш{padding-inline:24px;border-radius:var(--radius)}}
 
 html[data-hand=klyny] :is(body,.studio-choices button,.studio-prompt,.studio-thread .репліка,#mirror-input #чат-поле){font-variation-settings:"SHRP" 100}
 .studio .studio-brand .hand-wordmark{color:inherit}
@@ -1724,7 +1718,7 @@ html[data-hand=klyny] {
 .pair-feature-group h2 { font-weight:550; border-color:var(--pair-line); }
 .pair-feature-group .studio-text:last-child { border-bottom:0; }
 .pair-feature-group.planned { background:var(--pair-reverse); }
-.pair-app #е-огляд .список { border-color:var(--pair-line); border-radius:var(--pair-panel-radius); background:var(--pair-ground); }
+.pair-app #е-огляд .список { --кайма-колір:var(--pair-line); background:var(--pair-ground); }
 .pair-app .pair-drawer {
   background:var(--pair-drawer); border-color:var(--ink);
   box-shadow:inset 0 4px 0 var(--bg),inset 0 5px 0 var(--pair-line);
@@ -1894,7 +1888,7 @@ html[data-pair-page=mirror] .pair-app #mirror-input #чат-поле { min-heigh
 .pair-intro-art { width:min(100%,560px); min-height:0; max-height:70%; display:flex; justify-content:center; }
 .pair-intro-art>svg { display:block; width:100%; height:auto; max-height:60dvh; }
 .pair-intro-wordmark svg { width:180px; height:auto; }
-#mirror-intro>button { position:absolute; bottom:max(24px,env(safe-area-inset-bottom)); right:24px; min-height:44px; padding:8px 16px; border:0; background:transparent; color:var(--ink); font:inherit; text-decoration:underline; }
+#mirror-intro>button { position:absolute; bottom:max(24px,env(safe-area-inset-bottom)); right:24px; min-height:44px; padding:8px 16px; border:0; background:transparent; color:var(--ink); font:inherit; text-decoration:underline; clip-path:none; }
 
 .pair-profile .pair-image { flex-direction:column; gap:10px; padding:8px; overflow-wrap:normal; font-size:.9rem; }
 .pair-profile .pair-image:has(img) { padding:0; }

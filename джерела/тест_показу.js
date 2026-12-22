@@ -2855,7 +2855,8 @@ async function звіритиПрофільБезПортрета(){
     тест("без портрета двох глибин зі списків достатньо для збереження й старту збирання через ядро",
          ядро === true && w.eval("кольориЄП() && !ФОТО_Є.портрет") && !$("pair-profile-missing").textContent
          && колір.джерело === "слово" && колір.колорит.слово.join() === "skin_depth,hair_depth"
-         && колір.колорит.поля.eye_family === null && колір.колорит.невідомо.eye_family === "hidden",
+         && колір.колорит.поля.eye_family === null && Object.keys(колір.колорит.невідомо).length === 0
+         && !/не видно на фото/.test($("кол-колорит").textContent),
          {списків: вибори.length, ядро, брак: $("pair-profile-missing").textContent, колір});
   } finally { дом.window.close(); }
 }
@@ -5845,7 +5846,7 @@ async function звіритиРедакціюВидалення(){
       обрати(вТон, "unknown");
       await чекатиНа(() => вТон.nextElementSibling.textContent === "твоє слово", "«не знаю» не дійшло до екрана");
       тест("«не знаю»: її виправлення порожнього поля збережено як її слово",
-           w.eval("КОЛІР.колорит.поля.hair_tone") === null && w.eval("КОЛІР.колорит.невідомо.hair_tone") === "hidden"
+           w.eval("КОЛІР.колорит.поля.hair_tone") === null && w.eval("КОЛІР.колорит.невідомо.hair_tone") === undefined
            && вТон.nextElementSibling.textContent === "твоє слово"
            && w.eval("КОЛІР.колорит.слово.includes('skin_undertone')"),
            [w.eval("JSON.stringify(КОЛІР.колорит)")]);

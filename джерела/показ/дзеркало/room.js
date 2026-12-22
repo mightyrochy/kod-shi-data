@@ -106,7 +106,7 @@
       const changed=was!==extra.key;
       Екран.змінити({додатковий:extra.key});offerContext(...(extra.context||[]));document.documentElement.dataset.extra=extra.key;
       const el=node('mirror-extras');el.hidden=false;el.innerHTML=extra.content;
-      headerKey='';setHeading(extra.title,extra.controls||button('face','До образу','назад'));
+      headerKey='';setHeading(extra.title,extra.controls||button('face','До люстерка','назад'));
       sync();
       if(changed||top){setDrawer(false);work.scrollTop=0;work.focus({preventScroll:true});}
       lastScreen=екранЖінки();
