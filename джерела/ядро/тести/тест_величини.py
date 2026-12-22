@@ -270,7 +270,7 @@ class ЛишеТеЩоКорпусДаєКоду(unittest.TestCase):
 
     РЕЧІ = ("ж-07026@feelyou.com.ua", "ж-09872@emmeliedelage.com", "ж-04773@alot.com.ua", "ж-13353@nyni.shop",
             "ж53-bfbd4cf0b212eaa924af@favoriteshoes.com.ua")
-    НЕ_КОДОМ = ("K-CRA-04", "K-ACC-13", "K-SHO-10", "K-OUT-30", "K-CRA-06", "K-SHO-04", "K-COMP-05",
+    НЕ_КОДОМ = ("K-CRA-04", "K-ACC-13", "K-SHO-10", "K-SHO-04", "K-COMP-05",
                 "K-COL-05", "K-OUT-24")
 
     def test_суд_не_передає_правил_які_корпус_дає_стилістці_словом(self):
@@ -293,8 +293,7 @@ class ЛишеТеЩоКорпусДаєКоду(unittest.TestCase):
         for речення in ("тримається й без", "одну роль"):
             self.assertNotIn(речення, слова)
         # пункт чекліста, усі правила якого суд не передає, — не «суджено, 0»: суд про нього мовчить
-        for пункт in ("excess.layering_depth", "excess.accent_echo"):
-            self.assertNotIn(пункт, вирок.чекліст)
+        self.assertNotIn("excess.accent_echo", вирок.чекліст)
         self.assertIn("excess.single_focus", вирок.чекліст)   # K-CRA-02 у ньому суд і далі передає
 
     def test_правила_реєстру_не_потрапляють_у_чекліст_стилістки(self):

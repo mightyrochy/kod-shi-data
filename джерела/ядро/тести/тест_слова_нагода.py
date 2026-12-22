@@ -60,7 +60,7 @@ class СловаНагоди(unittest.TestCase):
     def test_танці_лише_там_де_запис_мовчить(self):
         день = _день(рух="dance")
         self.assertIn("K-PUR-03", _коди(день, _річ("сукня", "dress")))
-        self.assertNotIn("K-PUR-03", _коди(день, _річ("сукня", "dress", stride_room="free")))
+        self.assertNotIn("K-PUR-03", _коди(день, _річ("сукня", "dress", length="above_knee")))
         self.assertNotIn("K-PUR-03", _коди(_день(), _річ("сукня", "dress")))
 
     def test_стиль_який_вона_назвала(self):
@@ -82,6 +82,12 @@ class СловаНагоди(unittest.TestCase):
         self.assertNotIn("K-KOH-03", _коди(_день(намір=намір, письмовий_код="black_tie")))
         self.assertEqual(_коди(_день(намір=намір), вид="опис"), {"K-REG-04"})
         self.assertFalse({"K-KOH-03", "K-CRA-08"} & _коди(_день(намір=(Факт("comfort_first", "форма"),))))
+
+    def test_довжина_рукавички_до_рукава_лише_у_вечірньому_коді(self):
+        рукавички = _річ("рукавички", "gloves")
+        self.assertIn("K-GLV-02", _коди(_день(письмовий_код="black_tie"), рукавички))
+        self.assertNotIn("K-GLV-02", _коди(_день(письмовий_код="cocktail"), рукавички))
+        self.assertNotIn("K-GLV-02", _коди(_день(письмовий_код="black_tie")))
 
     def test_кілька_цілей(self):
         self.assertIn("T8-E.3", _коди(_день(мета="express", мета_зони=Факт(("hips",), "форма"))))
