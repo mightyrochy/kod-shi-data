@@ -35,6 +35,7 @@ class ПовторАкценту(TestCase):
         сірий, сумка = _річ("верх", "medium_gray"), _річ("сумка", "vivid_red")
         self.assertFalse(self.акцент(сірий, сумка))
         self.assertFalse(self.акцент(сумка, _річ("взуття", "vivid_blue")))
+        self.assertFalse(self.акцент(_річ("сумка", "dark_reddish_brown"), _річ("взуття", "dark_reddish_brown")), "бурі")
         self.assertFalse(self.акцент(сумка, _річ("взуття", "vivid_red"), схема=None))
         self.assertFalse(self.акцент(сумка, _річ("взуття", "vivid_red"), схема=Схема("tonal", кольори=кольори_схеми(
             "тональна", 30))))

@@ -117,7 +117,7 @@ class ТріадаКомплекту(TestCase):
     def test_недоведена_барва_смуги_не_дає_ані_збігу_ані_браку(self):
         чорна = {"shade": "black", "share": 0.99}
         смуга = {"shade": "vivid_orange", "share": 0.01}
-        for барви in ([чорна, смуга], [смуга, чорна], [{"shade": "black", "share": 0.6}],
+        for барви in ([чорна, смуга], [смуга, чорна], [{"shade": "black", "share": 0.4}],
                       [{"shade": "black"}, {"shade": "vivid_orange"}],
                       [смуга], [{"shade": "black", "share": 0.2}, {"shade": "medium_gray", "share": 0.3}]):
             for пакування in (False, True):
@@ -129,6 +129,15 @@ class ТріадаКомплекту(TestCase):
                 self.assertTrue(вимір.брак_входу)
                 self.assertFalse(вимір.без_кольору)
                 self.assertIsNone(вимір.факти)
+
+    def test_неназвана_решта_менша_за_головну_барву_полюса_не_несе(self):
+        """Запис каталогу часто каже «чорний 0,9»: шарф чорний, тож третього кольору тріади певно нема (#6768)."""
+        for частка in (0.6, 0.9):
+            шарф = _запис("xx-105", "шарф", мітки_речі={"місце": "шарф", "код": {
+                "kind": "scarf", "colour": [{"shade": "black", "share": частка}]}})
+            вимір = виміряти(tuple(map(річ.читати, (self.верх, self.низ, шарф))), self.день)
+            self.assertFalse(вимір.брак_входу)
+            self.assertEqual(вимір.факти["present"], 2)
 
     def test_одна_родина_для_всіх_барв_частини(self):
         частина = {"kind": "scarf", "colour": [
