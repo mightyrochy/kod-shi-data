@@ -169,7 +169,8 @@ class КольориВеликихРечей(unittest.TestCase):
                          ("K-COL-03", (1, 2), {"scheme": "tonal", "surface": "smooth"}))
         for код, (_, _, факти) in заяви.items():
             if код in величина.КОДИ_КОЛЬОРІВ:
-                self.assertEqual(картка.слова_знахідки(код, факти), величина.СЛОВА[код])
+                self.assertIsNone(картка.слова_знахідки(код, факти))
+                self.assertEqual(картка.слова_знахідки(код, факти, {"scheme": "tonal"}), величина.СЛОВА[код])
 
 
 class КрокАналоговоїСхеми(unittest.TestCase):

@@ -133,14 +133,13 @@ class Ремонт(unittest.TestCase):
 
 
 class Адреса(unittest.TestCase):
-    def test_заява_йде_стилістці_не_жінці_і_речення_картки_є(self):
+    def test_заява_йде_стилістці_а_картка_мовчить(self):
         self.assertEqual(МЕТАДАНІ_ЗАЯВ[КОД], {"recipient": "stylist"})
         self.assertIn("if she asked for this style herself, keeping it is right", ЗАЯВИ[КОД])
         self.assertEqual(величини.ПРАВИЛА[КОД], "K-CRA-09")
         self.assertIn(КОД, величини.З_РЕМОНТОМ)
-        речення = величини.слова(КОД, {"genres": ["gorpcore"]})
-        self.assertIn("костюм", речення)
-        self.assertNotIn("не вона", речення)
+        # оцінка складу без дії — не слова про образ (#6778)
+        self.assertIsNone(величини.слова(КОД, {"genres": ["gorpcore"]}))
 
     def test_суд_каже_заяву_про_образ_цілим_а_в_дні_заняття_мовчить(self):
         речі = [_р("в", "верх", "gorpcore"), _р("н", "низ", "gorpcore"), _р("т", "взуття", "gorpcore", "streetwear")]
