@@ -229,10 +229,11 @@ def домен_із(url):
 
 
 def адреса(url):
-    """Одна адреса для всіх мовних версій тієї самої сторінки; параметри варіанта лишаються."""
+    """Одна адреса для всіх мовних версій тієї самої сторінки; параметри варіанта лишаються, рекламні мітки — ні."""
     ч = urlsplit(url)
     шлях = re.sub(r"^/(?:ua|uk|ru|en)/", "/", ч.path).rstrip("/")
-    return urlunsplit(("https", ч.netloc.lower().removeprefix("www."), шлях, ч.query, ""))
+    return urlunsplit(("https", ч.netloc.lower().removeprefix("www."), шлях,
+                       "&".join(п for п in ч.query.split("&") if not п.startswith(("utm_", "sc_content="))), ""))
 
 
 def одна_версія(адреси, мова):
@@ -292,7 +293,7 @@ def бал_інформації(к):
     if к.get("слот_шлях"): є.append("слот_шлях")
     if к.get("фото"): є.append("фото")
     if len(к.get("фото") or []) >= 2: є.append("фото_2плюс")
-    if к.get("колір") or к.get("колір_hex"): є.append("колір")
+    if к.get("колір") or к.get("колір_hex") or к.get("кольори_варіантів"): є.append("колір")
     if к.get("склад"): є.append("склад")
     if _ТКАНИНА.search(текст): є.append("тканина")
     if к.get("розміри"): є.append("розміри")
@@ -691,6 +692,8 @@ class Виконавець:
                     речі = дані.get("products") if р["сімейство"] == "shopify" and isinstance(дані, dict) else дані
                     if not isinstance(речі, list) or any(not isinstance(p, dict) for p in речі):
                         raise ValueError("хибна структура сторінки JSON API")
+                    if р["сімейство"] == "woo" and ж.woo_рецепт(р["домен"]):
+                        await self._варіації(контекст, корінь, речі)
                     збережена = сторінка(прохід.тека, n, {"речі": речі, "префікс": пр})
                     await asyncio.sleep(self.a.пауза)
                     break
@@ -711,12 +714,11 @@ class Виконавець:
                 л["відкрито"] += 1
                 зап = {"url": к["url"], "дата": datetime.date.today().isoformat()}
                 try:
-                    зап["стан"] = завершити(к)
-                    факти = (ж.факти_shopify(p, корінь) if р["сімейство"] == "shopify" else
-                             ж.факти_woo(p, корінь, ж.woo_рецепт(р["домен"])))
-                    зап.update({"хеш": hashlib.md5(json.dumps(p, sort_keys=True).encode()).hexdigest()[:12],
-                                "бал": к["бал"], "поля_є": к["поля_є"], "картка": к,
-                                "записи": [ж.канонічний_запис(ф, {"домен": р["домен"]}, р["сімейство"]) for ф in факти]})
+                    факти = ж.факти_платформи(р["домен"], p, корінь)[0] or []
+                    кольори = [(ф.get("характеристики") or {}).get("колір") for ф in факти]
+                    к["кольори_варіантів"] = кольори if кольори and all(кольори) else []
+                    зап.update({"стан": завершити(к), "хеш": hashlib.md5(json.dumps(p, sort_keys=True).encode()).hexdigest()[:12],
+                                "бал": к["бал"], "поля_є": к["поля_є"], "картка": к})
                 except Exception as e:  # noqa — одна крива річ не спиняє переліку
                     зап["стан"], зап["помилка"] = "збій", (str(e).splitlines() or [type(e).__name__])[0][:160]
                 self._пиши(прохід, л, зап)
@@ -733,6 +735,33 @@ class Виконавець:
                 return False
         л["нотатка"] += f"межа пагінації {МЕЖА_СТОРІНОК} сторінок за запуск; "
         return False
+
+    async def _варіації(self, контекст, корінь, речі):
+        """Варіації товарів Woo однієї сторінки переліку (`_варіації` у товарі): чий кадр і яка наявність кольору.
+
+        Запити йдуть вкладкою обходу з його паузою; межа часу крамниці спиняє й їх.
+        """
+        import жниварка as ж
+        петля, спинено = asyncio.get_running_loop(), threading.Event()
+
+        class Транспорт:
+            """Синхронний GET для читача варіацій."""
+
+            час_вийшов = staticmethod(спинено.is_set)
+
+            @staticmethod
+            def get(url):
+                try:
+                    код, тіло = asyncio.run_coroutine_threadsafe(self._get(контекст, url, тайм=90_000), петля).result()
+                except Exception as e:  # noqa — читач варіацій сам напише причину
+                    return {"код": 0, "тіло": None, "помилка": str(e)[:80]}
+                time.sleep(self.a.пауза)
+                return {"код": код, "тіло": тіло}
+
+        try:
+            await asyncio.to_thread(ж.woo_варіації, Транспорт, корінь, речі, лог)
+        finally:
+            спинено.set()
 
     def з_каталогу(self, домен):
         """Адреси речей крамниці з каталогу; каталог читається раз на запуск."""

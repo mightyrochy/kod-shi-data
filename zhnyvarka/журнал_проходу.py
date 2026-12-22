@@ -10,6 +10,7 @@ from pathlib import Path
 import re
 import shutil
 import sqlite3
+from urllib.parse import quote
 
 # Сторінку прочитано й про неї є висновок; повторно в цьому колі її не відкривають.
 ЗАВЕРШЕНІ = {"картка", "нижче_порогу", "неповна_розбірка", "російська_назва", "не_картка", "зникла", "поза_переліком"}
@@ -134,3 +135,14 @@ class ЖурналПроходу:
 def відбиток_рецепта(рецепт):
     """Змінений рецепт — інші адреси чи інше читання сторінок, тож коло починають наново; зміна коду кола не чіпає."""
     return hashlib.sha256(json.dumps(рецепт, sort_keys=True, ensure_ascii=False).encode()).hexdigest()
+
+
+def коло_дочитано(корінь, домен):
+    """`ЖурналПроходу.дочитано` готового журналу: лише читання, кола не чіпає."""
+    база = sqlite3.connect("file:%s?mode=ro" % quote(str(Path(корінь) / "проходи" / домен / "черга.sqlite3")), uri=True)
+    try:
+        перелік = база.execute("SELECT значення FROM мета WHERE ключ='перелік'").fetchone()
+        чекають = база.execute("SELECT count(*) FROM черга WHERE стан IN ('PENDING','INFLIGHT')").fetchone()[0]
+    finally:
+        база.close()
+    return перелік == ("є",) and not чекають
