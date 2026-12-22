@@ -10,7 +10,7 @@ import оцінка_образу as оцінка
 from вирок_оцінки import зауваження
 from день_оцінки import підготувати
 from заміни_оцінки import зміни_кроками
-from колір_простір_перетворення import hx
+from ядро.вимір_кольору import hx
 from ядро.річ import з_фото
 from ядро.суд import судити_фото
 

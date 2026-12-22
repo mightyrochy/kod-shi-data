@@ -112,8 +112,8 @@ from statistics import NormalDist
 from колір_тон import RELATIONS, у_коло_художника, тепло
 # структура рис для рішення (`brief`) і голоси рис за колір (`relation_coverage`, `feature_votes`) — тут, а не в
 # `колір_простір_риси` (3.3, К-4): тон судиться силою в дузі цього модуля, а він вищий за риси
-from колір_простір_перетворення import lch
-from колір_простір_стеля import c_max
+from ядро.вимір_кольору import lch
+from ядро.вимір_кольору import c_max
 from колір_простір_риси import spectra_by_feature, resonance
 from колір_простір_надійність import reliability, MIN_TO_EMIT, gate_conclusions, extraction_sanity
 from реєстр_правил import C
@@ -124,7 +124,7 @@ from колір_тон import РЕЄСТР as РЕЄСТР_ТОНУ, з_кола
 from колір_тон import (СІГМА_МЕЖІ, ДУГА_ВІДЛУННЯ, СЕКТОР_КОЛА, ВІКНА_ТОНУ, ВІКНА_ΔH, СІГМА_ΔH,   # визначення відношень
                       МЕЖА_БЛИЗЬКИХ, ПОХИБКА_ТОНУ, ВАГА_ТОНУ_ХРОМИ, КРАЙ_ДУГИ, КІНЕЦЬ_ЗГАСАННЯ, ХРОМА_ПРИГЛУШЕНИХ,
                       ЗАПАС_ПРИГЛУШЕНИХ, ΔH_КРАЮ, МЕЖІ_КАТЕГОРІЙ, КЛІТИНИ_ТОНУ)
-from колір_простір_перетворення import lab_з_lch
+from ядро.вимір_кольору import lab_з_lch
 from колір_тон import сили_сімей, сім_ї_за_силами, тепло_кольору, НЕВІДОМО as НЕВІДОМО_СІМ_Ї   # сім'ї й бік кольору — одне визначення
 from functools import lru_cache
 

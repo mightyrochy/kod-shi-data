@@ -10,7 +10,7 @@
 import sys, pathlib, gzip, json, collections as K
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent.parent))
 import колір_річ as КР, palettes as PAL, verify as V, фід_збагачення as ФЗ
-import колір_простір_перетворення as cs
+from ядро import вимір_кольору as cs
 from ядро.річ import читати
 from ядро.величини.акцент import акцент
 from ядро.величини.схема import Схема

@@ -23,7 +23,7 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 import колір_тон as Т
-from колір_простір_перетворення import lab_з_lch, to_lab
+from ядро.вимір_кольору import lab_з_lch, to_lab
 
 ЗНАЧНА = Т.РЕЄСТР["значна_сила"]["val"]
 ДОПУСК_ПРОМЕНЯ = 0.02      # частка ядра: крок решітки 1 ΔE*ab міняє вузли, що входять у ядро
