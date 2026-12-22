@@ -28,7 +28,7 @@
 import os as _os, sys as _sys
 _sys.path.insert(0, _os.path.dirname(_os.path.dirname(_os.path.abspath(__file__))))
 import copy
-from колір_простір_перетворення import lch, hx
+from ядро.вимір_кольору import lch, hx
 from колір_простір_риси import перерахувати_рису
 import колір_світлота as _КОЛІР
 from profile import Σ, контраст, σ_профілю, аудит

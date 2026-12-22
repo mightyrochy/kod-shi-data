@@ -14,7 +14,7 @@ import sys
 from pathlib import Path
 from unittest import TestCase, mock
 
-from колір_простір_перетворення import lch
+from ядро.вимір_кольору import lch
 from міра_токенів import лічба
 from ядро import задуми, запит, кольори_схеми, поверхні, пул, слова_правил
 from ядро.величини import річ_у_схемі
