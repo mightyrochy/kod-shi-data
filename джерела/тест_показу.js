@@ -2251,6 +2251,68 @@ async function звіритиЗаписСвоєїРечіП(){
   } finally { міст.закрити(); вікна.forEach(w => w.close()); }
 }
 
+async function звіритиГардеробУДоборі(){
+  розділ("#6820. Її гардероб іде в добір, а її річ на картці — з її фото");
+  const {w, d, помилки} = сторінка({url: "https://mightyrochy.github.io/kod-shi-data/показ.html"});
+  try {
+    await чекатиСтарт(w);
+    await w.eval("створитиПрофіль()");
+    const запис = {slot: "top", complete: true, code: {kind: "shirt"}}, кадр = "data:image/jpeg;base64,QUJD";
+    const товар = {url: "https://fixture.invalid/coat", image: "https://fixture.invalid/coat.jpg", hue: "чорний"};
+    const шафа = [
+      {id: "own-1", name: "Моя сорочка", slot: "top", hue: "синя", image: кадр, мітки_речі: запис},
+      {id: "own-2", name: "Моя спідниця", slot: "bottom"},
+      {id: "coat@fixture.invalid", name: "Пальто", catalog: true, ...товар},
+      {id: "bag@fixture.invalid", name: "Сумка", catalog: true, url: "https://fixture.invalid/bag", hue: "чорний"},
+      {id: "gone@fixture.invalid", name: "Шарф", catalog: true, url: "https://fixture.invalid/scarf"}];
+    const каталог = {"coat@fixture.invalid": {id: "coat@fixture.invalid", name: "Пальто", ...товар},
+                     "bag@fixture.invalid": {id: "bag@fixture.invalid", name: "Сумка", url: "https://fixture.invalid/bag", hue: "червоний"}};
+    w.MirrorIndex.get = async id => каталог[id] || null;
+    await w.писатиКв("дзеркало:речі:1:" + w.MirrorRoom.activeProfile(),
+      {version: 1, closet: шафа, saved: [], outfit: {side: 0, sets: [[], []]}, compare: {}});
+    w.__картка = {рука: 1, позиція: 0, вирок: "o1", запис_заміни: {}, речення: {text: [{says: "Образ для дня."}]}, речі: [
+      {ід: "own-1", слот: "верх", назва: "Моя сорочка", фото: [], власна: true, чия: "моя", фото_ід: "own-1", з_гардероба: true},
+      {ід: "coat@fixture.invalid", слот: "верхній_шар", назва: "Пальто", фото: [товар.image], власна: true, чия: "моя", з_гардероба: true},
+      {ід: "own-9", слот: "низ", назва: "Її спідниця з розмови", фото: [], власна: true, чия: "моя", фото_ід: "ф1"},
+      {ід: "boots@fixture.invalid", слот: "взуття", назва: "Черевики", ціна: 900, крамниця: "fixture", фото: []}]};
+    w.eval(`window.__входи = []; модельЯдраП = () => ({}); перекладачкаКарткиЯдраП = () => null;
+      повідомленнямП = async () => ({тексти: {}, записи: []});
+      містП = async (що, дані) => {
+        if (що !== 'ядро' || !['почати', 'заміна'].includes(дані.дія)) return null;
+        window.__входи.push(JSON.parse(JSON.stringify({дія: дані.дія, гардероб: дані.вхід.гардероб})));
+        return дані.дія === 'почати' ? {кінець: true, картки: [window.__картка], відмови: []}
+                                     : {кінець: true, збій: {вид: 'заміни_нема'}, картки: []};
+      };`);
+    await w.eval("зібратиОбразиЯдромП()");
+    await чекатиНа(() => d.querySelectorAll("#к-0 .річ").length === 4, "картка з її речами не намалювалась");
+    const чекали = [{id: "own-1", name: "Моя сорочка", slot: "top", hue: "синя", record: запис, photo: true},
+                    {id: "own-2", name: "Моя спідниця", slot: "bottom", photo: false}, {id: "coat@fixture.invalid", catalog: true}];
+    const входи = () => w.eval("JSON.stringify(window.__входи)");
+    тест("«Зібрати» везе ядру її речі без зображень; річ каталогу — лише ту саму, що нині під цим ідом",
+         JSON.stringify(JSON.parse(входи())) === JSON.stringify([{дія: "почати", гардероб: чекали}]) && !входи().includes("QUJD"), входи());
+    const рядки = [...d.querySelectorAll("#к-0 .річ")].map(р => ({фото: р.querySelector("img")?.getAttribute("src") || "",
+      під: р.querySelector(".під")?.textContent || "", посилання: !!р.querySelector("a"), замінити: !!р.querySelector("button.замін")}));
+    тест("її річ — її фото, «твоя річ», без крамниці й ціни; «замінити» є на обраній стилісткою, а не на названій нею",
+         JSON.stringify(рядки.slice(0, 3)) === JSON.stringify([
+           {фото: кадр, під: "твоя річ", посилання: false, замінити: true},
+           {фото: товар.image, під: "твоя річ", посилання: false, замінити: true},
+           {фото: "", під: "твоя річ", посилання: false, замінити: false}]), рядки);
+    тест("розмова бачить її річ на екрані описом, а річ каталогу — ідом", w.eval(`JSON.stringify(наЕкраніП().map(р => [р.річ, р.вигадана]))`)
+         === JSON.stringify([["", true], ["coat@fixture.invalid", false], ["boots@fixture.invalid", false]]), w.eval("JSON.stringify(наЕкраніП())"));
+    w.eval("П.знімок = П.знімок || {вхід: {}}");
+    d.querySelector("#к-0 button.замін").click();
+    await чекатиНа(() => w.eval("__входи.length") === 2, "заміна її речі не дійшла до ядра");
+    тест("заміна везе той самий гардероб", JSON.stringify(JSON.parse(входи())[1]) === JSON.stringify({дія: "заміна", гардероб: чекали}), входи());
+    await чекатиНа(() => !w.eval("!!чиннаДіяП(П.картки[0])"), "заміна не завершилась");
+    w.Rack.wardrobe = async () => { throw new Error("сховище не відкрилось"); };
+    await w.eval("зібратиОбразиЯдромП()");
+    тест("гардероб не прочитався — образи збираються без нього, а журнал каже чому",
+         JSON.parse(входи()).at(-1).гардероб.length === 0 && w.eval("JSON.stringify(ЗБ.діагноз)").includes("wardrobe · unread"),
+         w.eval("JSON.stringify(ЗБ.діагноз)"));
+    тест("без винятків", помилки.length === 0, помилки);
+  } finally { w.close(); }
+}
+
 async function звіритиКешКопійФото(){
   const {дом,w}=сторінка({url:"https://mightyrochy.github.io/kod-shi-data/показ.html"});
   try{
@@ -3762,6 +3824,12 @@ async function звіритиРедакціюВидалення(){
     process.exitCode = провалів ? 1 : 0;
     return;
   }
+  if (process.argv.includes("--гардероб-у-доборі")){
+    await звіритиГардеробУДоборі();
+    дійшлоДоКінця = true;
+    process.exitCode = провалів ? 1 : 0;
+    return;
+  }
   if (ЛИШЕ_ПОРЯДОК_КАРТОК){
     await звіритиПорядокКартокЯдраП();
     дійшлоДоКінця = true;
@@ -3785,6 +3853,7 @@ async function звіритиРедакціюВидалення(){
   await звіритиПорядокКартокЯдраП();
   await звіритиКодРечіДоФотоП();
   await звіритиЗаписСвоєїРечіП();
+  await звіритиГардеробУДоборі();
   await звіритиПитанняЗКупівліП();
   await звіритиЗбійМоделіНаШляхах();
   розділ("1. СТАРТ БЕЗ ХЕША: повна збірка");
@@ -12059,6 +12128,60 @@ async function звіритиРедакціюВидалення(){
            && нагода().includes("«і вітер» | Твоїми словами"), нагода());
       тест("без винятків", помилки.length === 0, помилки);
     } finally { дом.window.close(); }
+  }
+
+  розділ("6855. КАРТКА ДНЯ: ОДНЕ ЇЇ СЛОВО — ОДИН РЯДОК; «ПРИБРАТИ» ЗНІМАЄ ВСІ ЙОГО ЗАПИСИ");
+  {
+    const {дом, w, помилки} = сторінка({url: "https://mightyrochy.github.io/kod-shi-data/показ.html"});
+    const ядро = ядроПітонаПроцесом();
+    try {
+      await чекатиСтарт(w);
+      /* записана репліка #6826, а «без синтетики» — шість окремих меж, як на картці живого проходу; дві названі речі
+         одним її уривком і третя іншим, щоб прибирання двох не зачепило сусідній номер */
+      const {ситуація, картка} = обєктПітона([
+        'import json',
+        'from ядро.тести.тест_картка_дня_усе_сказане import ЕТАПИ, РЕПЛІКИ, _картка',
+        'from ядро.тести.ситуації import _в, прогнати',
+        'меж = [{"kind": "item", "record": {"fiber": [в]}, "quote": "Без синтетики"} for в in '
+          + '("polyester", "polyamide", "acrylic", "elastane", "polyurethane", "polyethylene")]',
+        'меж.append({"kind": "item", "record": {"print": ["floral"]}, "quote": "без квіточок"})',
+        'річ = lambda в, у: {"record": {"nickname": [в]}, "hers": "no", "quote": у}',
+        'с, збій, _ = прогнати(РЕПЛІКИ, [{"текст": _в({}, stages=ЕТАПИ, refusals=меж, named_items=['
+          + 'річ("trench", "бежевий тренч"), річ("jeans", "бежевий тренч"), річ("longsleeve", "в садок")])}])',
+        'assert збій is None, збій',
+        'print(json.dumps({"ситуація": с.в_json(), "картка": _картка(с)}, ensure_ascii=False))'].join('\n'), null);
+      w.__ядроПітона = ядро.виклик;
+      w.eval(`ПРОФІЛЬ_СТВОРЕНО = true; режим('сценарій');
+        містП = (ім, вхід) => window.__ядроПітона(JSON.stringify(вхід));
+        СИТУАЦІЯ_ЯДРА_П = {розмова: розмоваЯдраП(), ситуація: ${JSON.stringify(ситуація)}, картка: ${JSON.stringify(картка)}};
+        Екран.змінити({сторінка: 'understood'})`);
+      const блоки = () => [...w.document.querySelectorAll('#pair-scene .pair-fact')];
+      const рядки = назва => блоки().filter(р => р.querySelector('small')?.textContent === назва)
+        .map(р => р.querySelector(':scope > div:first-child').textContent + ' ' + р.querySelector('strong').textContent);
+      await чекатиНа(() => блоки().length, 'картка «Моя нагода» не намалювалась');
+      const синтетика = "«Без синтетики» поліестер, поліамід, акрил, еластан, поліуретан, поліетилен";
+      тест("шість меж одного слова — один рядок, інший уривок — окремий",
+           JSON.stringify(рядки("Не хочу")) === JSON.stringify([синтетика, "«без квіточок» з квітковим візерунком"]),
+           рядки("Не хочу"));
+      const записані = JSON.parse(w.eval(`JSON.stringify(рядкиЗаписаногоЯдраП(картаСценаріюЯдраП()).записано)`))
+        .filter(([, текст]) => текст.includes("синтетики"));
+      тест("картка в розмові каже те саме одним рядком", записані.length === 1
+           && записані[0][1] === "«Без синтетики» — поліестер, поліамід, акрил, еластан, поліуретан, поліетилен", записані);
+      const прибрати = async уривок => {
+        блоки().find(р => р.textContent.includes(уривок)).querySelector('[data-ux="pair-core-remove"]').click();
+        await w.eval("ЧЕРГА_РОЗМОВИ_ЯДРА_П");
+      };
+      const поля = () => JSON.parse(w.eval("JSON.stringify(картаСценаріюЯдраП().рядки)"));
+      await прибрати("Без синтетики");
+      тест("один дотик «Прибрати» знімає всі шість, решта меж на місці",
+           JSON.stringify(поля().filter(р => р.поле.startsWith("відмови.")).map(р => р.значення))
+           === JSON.stringify([[{print: ["floral"]}]]), поля());
+      await прибрати("бежевий тренч");
+      тест("«Прибрати» в рядку двох речей знімає обидві й не чіпає третьої",
+           JSON.stringify(поля().filter(р => р.поле.startsWith("названі_речі.")).map(р => р.уривок))
+           === JSON.stringify(["в садок"]), поля());
+      тест("без винятків", помилки.length === 0, помилки);
+    } finally { дом.window.close(); ядро.закрити(); }
   }
 
   розділ("6859. КАРТКА ДНЯ: КОЖНЕ ПОЛЕ МАЄ ЗНАЧЕННЯ СЛОВОМ; ЦІЛА ГРУПА РЕЧЕЙ — ОДНЕ СЛОВО");
