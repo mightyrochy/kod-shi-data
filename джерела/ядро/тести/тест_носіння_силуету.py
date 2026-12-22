@@ -49,4 +49,7 @@ class НосінняСилуету(TestCase):
         як = [{"item": self.низ, "visible_line": "none"}]
         конфлікт = [{"item": self.верх, "visible_line": в} for в in ("defined_waist", "none")]
         for рядки in (як, як + конфлікт, як + конфлікт[::-1]):
-            self.assertFalse(self._склад(рядки)[2])
+            заява, = self._склад(рядки)[2]
+            # Лінії не названо: питання йде стилістці, а вона про «без акценту» не чує.
+            self.assertEqual(заява["значення"]["visible_line"], "not_stated")
+            self.assertNotIn("для_неї", заява)
