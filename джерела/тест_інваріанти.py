@@ -7400,6 +7400,7 @@ class Ядро_ГотовийКаталог(unittest.TestCase):
         return self.модуль.прийняти(self.файл if дані is None else дані, *self.модуль.підпис(self.файл))
 
     def test_з_файла_те_саме_що_з_читання_і_без_читання(self):
+        import gc
         from unittest.mock import patch
         з_читання = self._прочитане()
         self.assertTrue(any(з_читання[1].values()), "у каталозі нема жодного комплекту — частини не перевірено")
@@ -7409,6 +7410,8 @@ class Ядро_ГотовийКаталог(unittest.TestCase):
             with patch.object(self.річ, "читати", side_effect=AssertionError("частини читано наново")):
                 з_файла = self._прочитане()
         self.assertEqual(з_файла, з_читання)
+        # Узятий цілий файл не лишається поза прибиранням сміття: інакше повне прибирання йшло б посеред кожної руки.
+        self.assertEqual(gc.get_freeze_count(), 0)
 
     def test_файл_долетів_посеред_прогріву(self):
         from unittest.mock import patch
