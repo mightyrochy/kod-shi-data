@@ -134,6 +134,19 @@ class ЦінаПідбора(unittest.TestCase):
         self.assertEqual((правило(плаский, д), правило(блок, д)),
                          (("так", None), ("мовчить", "heel_height_unknown_wear_cost")))
 
+    def test_пласка_за_формою_пара_ціни_не_має(self):
+        """K-SHO-16. Записані балетки: форма підбора «none», а висота — 1 см. ДО: порада зважити підбор 1 см, та сама, що
+        й про 9 см; ПІСЛЯ: плоска пара проходить без поради."""
+        from ядро import під_день, правила_речі
+        from ядро.записи_речей import записи
+        from ядро.річ import читати
+
+        ід = "ж-08702@attico.ua"
+        балетки = читати({"id": ід, "слот": "взуття", "мітки_речі": записи()[ід]})
+        self.assertEqual(під_день.каблук(балетки), (1.0, 1.0))
+        правило = dict(правила_речі.ПРАВИЛА)["K-SHO-16"]
+        self.assertEqual(правило(балетки, під_день.день(_день("ж8_зима"))), ("так", None))
+
     def test_факти_ціни_підбора_в_заяві_дня(self):
         """На записаних сценах ціна йде в суд і картку з осі."""
         from ядро import суд, знання
@@ -142,12 +155,12 @@ class ЦінаПідбора(unittest.TestCase):
         профіль = знання.профіль_суду({})
         for сцена, ід, код, факти in (
                 ("ж8_зима", "ж53-33133a25975c320bb763@vittorossi.ua", "heel_cost_on_walk",
-                 {"weather_band": "deep_frost", "heel_source": "photo", "heel_cm_estimate": 10.0,
+                 {"weather_band": "deep_frost", "heel_source": "photo", "heel_cm_estimate": 10.0, "heel_shape": "stiletto",
                   "walk_min": 20, "movement": "walk"}),
                 ("ж7_звичайний_день_кеди", "ж53-fe2644e92401383cc451@vittorossi.ua", "heel_cost_on_walk",
-                 {"weather_band": "cold", "heel_source": "photo", "heel_cm_estimate": 7.5, "movement": "walk"}),
+                 {"weather_band": "cold", "heel_source": "photo", "heel_cm_estimate": 7.5, "heel_shape": "stiletto", "movement": "walk"}),
                 ("ж2_йога_зранку", "ж-09228@favoriteshoes.com.ua", "heel_cost_long_day",
-                 {"weather_band": "cold", "heel_source": "photo", "heel_cm_estimate": 9.0, "movement": "sport"})):
+                 {"weather_band": "cold", "heel_source": "photo", "heel_cm_estimate": 9.0, "heel_shape": "block", "movement": "sport"})):
             # Погоди дня ж7 і ж2 не називають: одна погода з норми листопада — `cold` (#6433), і заява несе її, як ж8
             with self.subTest(сцена=сцена):
                 день = _день(сцена)
@@ -226,7 +239,8 @@ class ЦінаПідбора(unittest.TestCase):
                 заяви = [з for з in вирок.заяви if з.правило == "K-SHO-16"]
                 self.assertEqual(len(заяви), 1)
                 з, = заяви
-                очікувані = {"weather_band": "deep_frost", **висота,
+                форма = каталог[пара.ід]["код"]["heel_shape"]
+                очікувані = {"weather_band": "deep_frost", **висота, "heel_shape": форма,
                              "walk_min": 20, "movement": "walk", "surface": "cobblestones"}
                 self.assertEqual((з.код, з.значення["ремонт"]), ("heel_cost_on_surface", "not_a_ban_her_choice"))
                 self.assertFalse(суд.потребує_ремонту(replace(вирок, заяви=(з,))))
@@ -241,6 +255,7 @@ class ЦінаПідбора(unittest.TestCase):
                 self.assertIn(слова, опис["для_неї"])
                 self.assertIn("ходи, яка триватиме 20 хв", опис["для_неї"])
                 self.assertIn("бруківка", опис["для_неї"])
+                self.assertIn({"stiletto": "може застрягати між каменями", "block": "стоїть стійкіше"}[форма], опис["для_неї"])
                 межа = запит.межа_картки(готова, день, записи=кандидати.записи)
                 запит_опису = запит.запит("опис", кандидати, день, {}, образи=(образ,), вироки={образ.ід: вирок},
                                          без_фото=True, текстова_межа=межа, модель={"мова_картки": "uk"})
@@ -355,7 +370,7 @@ class ЦінаПідбора(unittest.TestCase):
         вирок = суд.судити_річ(пара, день_з_травою, знання.профіль_суду({}))
         self.assertEqual([(з.код, з.значення["факти"]) for з in вирок.заяви if з.правило == "K-SHO-16"],
                          [("heel_cost_on_surface", {"weather_band": "cold", "heel_source": "photo",
-                                                    "heel_cm_estimate": 9.0, "movement": "walk", "surface": "grass"})])
+                                                    "heel_cm_estimate": 9.0, "heel_shape": "block", "movement": "walk", "surface": "grass"})])
 
     def test_пул_той_самий_з_віссю_й_без(self):
         """Правило про ціну пари не відсуває: пул руки 1 зі всіх пар на сценах з ходою — ті самі пари з віссю K-SHO-16
