@@ -111,8 +111,9 @@ def _блиск_удень(д, річ):
           "Give one wearing gesture the pieces allow (front tuck, pushed sleeves, open collar) in worn.words; never three.",
           є(("верх", "верхній_шар"), "kind", *_ЗАПРАВЛЯЮТЬ)),
     Слово("K-VAR-01",
-          "Looks must differ in silhouette, colour idea or mood, not by another bag. In each make one choice that belongs to her "
-          "words, colouring or goal, not neutrals plus an accent anyone would get.",
+          "Looks must differ in silhouette, colour idea or mood, not by a bag. Each needs one choice from her words, colouring or "
+          "goal, not neutrals plus an accent anyone gets. If all is neutral and smooth, add texture, shape, trim or a gesture, "
+          "unless she wants plain.",
           не(_тихо), (СКЛАДАННЯ,)),
     # Нагода.
     Слово("K-KOH-08",

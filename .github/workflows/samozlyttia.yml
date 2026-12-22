@@ -55,7 +55,8 @@ jobs:
     permissions: &prava-zlyttia
       contents: write
       pull-requests: write
-      issues: read
+      # Задачу з «Closes» GitHub закриває від імені того, хто злив: без права запису — мовчки ні (#6799).
+      issues: write
       actions: read
       checks: read
       statuses: read

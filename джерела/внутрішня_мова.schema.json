@@ -5875,6 +5875,11 @@
             "quilted_shell"
            ],
            "description": "Specific kind of fabric."
+          },
+          "max_price": {
+           "type": "integer",
+           "minimum": 1,
+           "description": "Highest price in hryvnias, only when she names a limit; for cheaper than a shown item, below that item's price"
           }
          }
         }
@@ -6916,15 +6921,15 @@
          },
          {
           "const": "catalogue_variants_found",
-          "description": "the catalogue has items that match every code of her description; each is shown with the code's judgement for her (values: count — how many; asked — the codes of her description)"
+          "description": "the catalogue has items that match every code of her description and her price limit; each is shown with the code's judgement for her (values: count — how many; asked — the codes of her description)"
          },
          {
           "const": "catalogue_has_none",
-          "description": "the catalogue has no item that matches every code of her description; nothing similar is offered in its place (values: asked — the codes of her description)"
+          "description": "the search found no item that matches every code of her description and her price limit; nothing similar is offered in its place (values: asked — the codes of her description)"
          },
          {
           "const": "catalogue_records_without_code",
-          "description": "some catalogue items of this kind do not state this feature, so the code cannot tell whether they match and does not show them; the catalogue does not say they lack it (search.without_code: each feature and how many items do not state it)"
+          "description": "some catalogue items of this kind do not state a feature she asked for, so the code cannot tell whether they match and does not show them; the catalogue does not say they lack it (search.not_stated: those features)"
          },
          {
           "const": "her_item_in_every_look",
