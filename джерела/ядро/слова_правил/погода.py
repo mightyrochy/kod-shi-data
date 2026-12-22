@@ -101,12 +101,11 @@ def _серед(ознака):
           "scarf.",
           _серед(_лише_прикраса), (СКЛАДАННЯ, РЕМОНТ)),
     Слово("K-WEA-07",
-          "From hem to shoes tell her own leg layers from the cover of a closed coat. In frost, under trousers not recorded "
-          "as warm, name warm tights or thermal leggings in additions.",
+          "Tell her own leg layers from the cover of a closed coat. In frost, under trousers not recorded as warm, "
+          "name warm tights or thermal leggings in additions.",
           _серед(_вкриває_ноги_в_холод), (СКЛАДАННЯ, РЕМОНТ, ВИБІР)),
     Слово("K-OUT-01",
-          "In frost keep the coat closed and never shorten, open or drape it for proportions: warmth decides its length and "
-          "state.",
+          "In frost warmth, not proportion, sets coat length; keep it closed.",
           усі(_МОРОЗ, є("верхній_шар")), (СКЛАДАННЯ,)),
     Слово("K-OUT-16",
           "Say what each layer adds. Never promise that she will be warm or name a temperature a piece is good for.",
