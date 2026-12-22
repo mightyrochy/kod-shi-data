@@ -77,18 +77,6 @@ def decode(record):
     return розгорнути(record)
 
 
-GARMENT_SLOTS = frozenset(SLOTS[name] for name in ("dress", "top", "bottom", "outerwear", "set"))
-BODY_REFERENCES = {"length": "hem", "sleeve_length": "cuff", "fit": "fit", "fit_zones": "fit",
-                   "rise": "waistband"}
-
-
-def body_evidence(value):
-    """Only the vision pass can say which references are visible on this item."""
-    if not isinstance(value, list):
-        return []
-    return sorted({v for v in value if isinstance(v, str) and v in BODY_REFERENCES.values()})
-
-
 def photo_kind_if_missing(code, slot, photo_kind):
     """Keep a known visual type when the second vocabulary is narrower than the wearing slot."""
     from slots import ДВОСЛОТОВІ_ТИПИ as flexible

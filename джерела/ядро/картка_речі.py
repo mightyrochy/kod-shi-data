@@ -11,6 +11,7 @@
 import json
 from pathlib import Path
 
+from . import читач
 from .поняття import НЕВІДОМО, Факт
 
 ТАБЛИЦЯ = json.loads(Path(__file__).with_name("дані").joinpath("картка_речі.json").read_text(encoding="utf-8"))
@@ -31,7 +32,10 @@ Read the whole description first, then answer with the listed words, copied exac
 
 Answer every question of "everything" and of the one group this item belongs to, and no other group. The description is complete: what it does not mention (a hood, metal, pockets, decoration, a slit) is not there. A plain property it leaves unsaid (thickness, how it closes, how warm) is the usual one for such an item of such a fabric. Leave a question out only if it cannot be asked about this item at all (sleeves of a skirt).
 
-Answer about the item sold, not about what it is worn with. Several garments sold together as a set get one card each."""
+Answer about the item described, not about what it is worn with. Several garments sold together as a set get one card each."""
+
+
+_ЗІ_СЛІВ = """There is no photo of this item: the description is only what its owner said. Answer only what her words say or leave no doubt about, and leave every other question out, the colours too."""
 
 
 def запит_опису(назва):
@@ -46,9 +50,10 @@ def _рядки_питання(питання):
             *([f"  ({пояснення})"] if пояснення else [])]
 
 
-def запит_картки(опис):
-    """Запит до моделі без фото: питання картки й опис."""
-    рядки = [_ВСТУП, "", "## everything", "",
+def запит_картки(опис, *, зі_слів=False, помилка=None):
+    """Запит до моделі без фото: питання картки й опис. `зі_слів` — фото речі нема, а опис — слова жінки; `помилка` — чому
+    не прочитано попередньої відповіді."""
+    рядки = [_ВСТУП, *(["", _ЗІ_СЛІВ] if зі_слів else []), "", "## everything", "",
              'colours — a list, the largest first. Each: {"name": one of the names below, "share": part of the visible '
              'surface from 0 to 1, "on": ' + " | ".join(f'"{м}"' for м in _МІСЦЯ_КОЛЬОРУ) + "}. An item in several colours "
              "with no main one still gets the whole list.", *(f"  {к} = {о['пояснення']}" for к, о in КОЛЬОРИ.items())]
@@ -59,6 +64,7 @@ def запит_картки(опис):
             if питання.get("група") == група:
                 рядки += _рядки_питання(питання)
     рядки += ["", "## description (data)", json.dumps(опис, ensure_ascii=False), "",
+              *([f"Your previous answer could not be used ({помилка}). Give the whole card again.", ""] if помилка else []),
               'Reply with one raw JSON object {"items": [{"type": ..., "colours": [...], ...}]} and nothing else.']
     return "\n".join(рядки)
 
@@ -87,32 +93,21 @@ def _картка(відповідь):
     return картка
 
 
-def _обʼєкт(текст):
-    """Перший цілий JSON-об'єкт із `items` у тексті відповіді."""
-    for місце, знак in enumerate(текст):
-        if знак == "{":
-            try:
-                знайдене, _ = json.JSONDecoder().raw_decode(текст, місце)
-            except ValueError:
-                continue
-            if "items" in знайдене:
-                return знайдене
-    return None
-
-
-def прочитати(відповідь):
+def прочитати(відповідь, *, зі_слів=False):
     """Відповідь моделі → картки речі: одна, а в комплекті — по одній на кожен одяг. Без виду чи кольору картки нема —
-    ValueError, і той, хто питав, питає ще раз."""
+    ValueError, і той, хто питав, питає ще раз. Колір речі без фото може бути невідомий (`зі_слів`)."""
     if isinstance(відповідь, str):
-        відповідь = _обʼєкт(відповідь)
+        відповідь, _, вада = читач.перший_обʼєкт(відповідь)
+        if вада:
+            raise ValueError(вада)
     речі = відповідь.get("items") if isinstance(відповідь, dict) else None
     if not isinstance(речі, list) or not речі or not all(isinstance(р, dict) for р in речі):
-        raise ValueError("у відповіді нема переліку items")
+        raise ValueError("no list \"items\" with the cards")
     картки = [_картка(р) for р in речі]
     for картка in картки:
-        for поле in ("type", "colours"):
+        for поле in ("type",) if зі_слів else ("type", "colours"):
             if поле not in картка:
-                raise ValueError(f"картка без {поле}")
+                raise ValueError(f"a card without a listed word in \"{поле}\"")
     return картки
 
 
