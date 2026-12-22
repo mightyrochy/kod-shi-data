@@ -26,7 +26,7 @@ def річ(*картки, **як):
 
 class КарткаРечі(unittest.TestCase):
     def test_запит_дає_кожен_код_питання_з_його_означенням_у_кодбуці(self):
-        запит = К.запит_картки("A dress.")
+        запит = К.запит_картки("A dress.", крамниця={"name": "Сукня"})
         for ключ, питання in К.ПИТАННЯ.items():
             поле, частина = питання["поле"], питання.get("частина")
             форма = З.ПОЛЯ[поле]["значення"]
@@ -56,7 +56,8 @@ class КарткаРечі(unittest.TestCase):
                 сказано = [код] if питання["скільки"] == "any" else код
                 if "частини" in питання:
                     сказано = [{питання["частини"][0]: код}]
-                решта = {"print_motif": ["floral"]} if поле == "print" and частина != "motif" else {}
+                решта = {"print": {"print_motif": ["floral"]}, "settings": {"settings_what": ["clear_stone"]}}.get(поле, {})
+                решта = {к: в for к, в in решта.items() if к != ключ}
                 код_речі = запис(відповідь(place, "own word", **решта, **{ключ: сказано}))["код"]
                 значення, збій = З.поле_факту(поле, код_речі.get(поле), місце)
                 with self.subTest(питання=ключ, код=код):
@@ -90,6 +91,13 @@ class КарткаРечі(unittest.TestCase):
         self.assertEqual({"sequins", "slit"}, {д["what"] for д in р.код["details"].значення})
         self.assertEqual("free", р.код["stride_room"].значення)
         self.assertEqual("none", р.код["print"].значення)
+
+    def test_слова_крамниці_є_в_запиті_лише_коли_вони_є(self):
+        запит = К.запит_картки("Briefs.", крамниця={"name": "Плавки Goa", "text": None})
+        self.assertIn('{"name": "Плавки Goa"}', запит)
+        self.assertIn("\nshop_season (any)", запит)
+        for слово in ("what the shop says", "\nshop_season (any)"):
+            self.assertNotIn(слово, К.запит_картки("Briefs."))
 
     def test_колір_біля_обличчя_названо_частиною(self):
         кольори = [{"name": "black", "share": 0.6, "on": "body", "at_neck": False},
@@ -127,10 +135,23 @@ class КарткаРечі(unittest.TestCase):
         без_каблука = {к: в for к, в in СУКНЯ.items() if к != "heel_thickness"}
         for зіпсоване in ("no", "{}", {"items": []}, *({"items": [{**СУКНЯ, **зміна}]} for зміна in (
                 {"place": "somewhere"}, {"kind": 0}, {"colours": []}, {"colours": [{"name": "moon", "share": 1}]})),
-                {"items": [без_довжини]}, {"items": [{**СУКНЯ, "warmth": [{"warmth": "light"}]}]}):
+                {"items": [без_довжини]}):
             with self.subTest(зіпсоване=str(зіпсоване)[:60]), self.assertRaises(ValueError):
                 К.прочитати(зіпсоване)
         self.assertTrue(К.прочитати({"items": [без_каблука]}), "каблука в сукні ніхто не питає")
+        остання = К.прочитати({"items": [без_довжини]}, остання=True)
+        self.assertNotIn("length", остання[0], "більше не питаємо — пропущене невідоме, а річ є")
+
+    def test_код_у_зайвій_обгортці_той_самий_код(self):
+        for сказано in ("light", ["light"], [{"warmth": "light"}], [["light"]]):
+            with self.subTest(сказано=сказано):
+                self.assertEqual("light", запис({**СУКНЯ, "warmth": сказано})["код"]["warmth"])
+
+    def test_трикотажна_частина_комплекту_читається(self):
+        р = річ(відповідь("top", "pullover", "cream", construction="knit"),
+                відповідь("bottom", "skirt", "cream", construction="knit"))
+        self.assertEqual((), р.збої)
+        self.assertEqual(["stretch", "stretch"], [ч.код["stretch"].значення for ч in частини(р)])
 
     def test_зі_слів_жінки_решта_може_бути_незнана(self):
         р = річ({"place": "top", "kind": "shirt", "material": "textile"}, зі_слів=True)

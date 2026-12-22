@@ -30,7 +30,11 @@ _ВСТУП = """An app that puts outfits together knows an item only by your an
 
 Judge by the meaning of the code and by everything the description says. If the item has no such thing at all (the sleeve of a skirt, the pattern of a plain item), answer 0. If the item has it but none of the codes is true of it, answer with a few words of your own instead of a code. If the description gives nothing to judge by, answer null.
 
-Answer about the item described, not about what it is worn with. Several garments sold together as a set get one object each."""
+Answer about the item described, not about what it is worn with. Several garments sold together as a set get one object each. One garment shown in several colours, or made of several parts or colours, is one object: take the colour the description names first."""
+
+_КРАМНИЦЯ = ("The name tells what the item is. The rest settles only what a photo does not show: the season, the insulation and "
+             "its filling, how the item fastens, a stated heel or bag size. Whatever can be seen, the colours above all, "
+             "comes from the description.")
 
 _ЗІ_СЛІВ = """There is no photo of this item: the description is only what its owner said. Answer only what her words say or leave no doubt about; answer null to every other question, the colours too."""
 
@@ -69,19 +73,28 @@ def _рядки_виду():
     return рядки
 
 
-def запит_картки(опис, *, зі_слів=False, помилка=None):
-    """Запит до моделі без фото: питання з кодами й опис. `зі_слів` — фото речі нема, а опис — слова жінки; `помилка` —
-    чому не прочитано попередньої відповіді."""
+def _слова_крамниці(крамниця):
+    """Назва, текст і параметри картки крамниці — даними, з межею, про що їх питати."""
+    є = {к: в for к, в in (крамниця or {}).items() if в}
+    return ["## what the shop says (data)", _КРАМНИЦЯ, json.dumps(є, ensure_ascii=False), ""] if є else []
+
+
+def запит_картки(опис, *, крамниця=None, зі_слів=False, помилка=None):
+    """Запит до моделі без фото: питання з кодами й опис. `крамниця` — назва, опис і параметри її картки: з них
+    видно те, чого не видно на фото. `зі_слів` — фото речі нема, а опис — слова жінки; `помилка` — чому не прочитано попередньої
+    відповіді."""
     рядки = [_ВСТУП, *(["", _ЗІ_СЛІВ] if зі_слів else []), "", *_рядки_виду(),
              "colours (any) — What colours is the item, the largest first? Not the lining or anything else hidden when it is "
              'worn. A list of {"name": code, "share": part of the visible surface from 0 to 1, "on": '
              + " | ".join(f'"{м}"' for м in _МІСЦЯ_КОЛЬОРУ)
              + ', "at_neck": true for the colour that lies next to the face, at the neck or collar; false for the others; '
-             "null if the description does not say}.",
+             "null if the description does not say}. A collar or panel of another colour is \"body\"; \"trim\" is only narrow "
+             "edging, piping and stitching.",
              *(f"  {к} = {о['пояснення']}" for к, о in КОЛЬОРИ.items())]
     for ключ, питання in ПИТАННЯ.items():
-        рядки += _рядки_питання(ключ, питання)
-    рядки += ["", "## description (data)", json.dumps(опис, ensure_ascii=False), "",
+        if крамниця or not питання.get("крамниця"):
+            рядки += _рядки_питання(ключ, питання)
+    рядки += ["", *_слова_крамниці(крамниця), "## description (data)", json.dumps(опис, ensure_ascii=False), "",
               *([f"Your previous answer could not be used ({помилка}). Give the whole answer again.", ""] if помилка else []),
               'Reply with one raw JSON object {"items": [{"place": ..., "kind": ..., "colours": [...], ...}]} with every '
               "question and nothing else."]
@@ -134,8 +147,9 @@ def _поле(питання, в):
         return [x if isinstance(x, dict) else {головна: x} for x in пункти
                 if not isinstance(x, dict) or _є(x.get(головна))] or "none"
     if питання["скільки"] == "any":
-        if any(isinstance(x, (dict, list)) for x in пункти):
-            raise ValueError(f"the answer about {поле} is not a list of codes")
+        # {"warmth": "light"} чи ["light"] всередині переліку — той самий код у зайвій обгортці
+        пункти = [в for x in пункти for в in (x.values() if isinstance(x, dict) else x if isinstance(x, list) else (x,))
+                  if isinstance(в, str) and _є(в)]
         return (_проміжок(форма, пункти) if "шкала" in форма else пункти) if пункти else None
     if not пункти:
         # «0» про утеплення — опис його не називає; що його нема, каже лише код `none` словами опису
@@ -181,10 +195,10 @@ def _з_частин(поле, частини):
     return [{головна: в, **решта} for в in частини.get(головна) or ()] or "none"
 
 
-def прочитати(відповідь, *, зі_слів=False):
+def прочитати(відповідь, *, зі_слів=False, остання=False):
     """Відповідь моделі → [поля речі], у комплекті — по одних на кожен одяг. Без місця, виду, кольору чи з пропущеним
     питанням запису нема — ValueError, і той, хто питав, питає ще раз. Слова жінки (`зі_слів`) можуть лишити невідомим
-    усе, крім самої речі."""
+    усе, крім самої речі. `остання` — більше не питаємо: пропущене питання лишається невідомим, а річ не губиться."""
     if isinstance(відповідь, str):
         відповідь, _, вада = читач.перший_обʼєкт(відповідь)
         if вада:
@@ -201,9 +215,10 @@ def прочитати(відповідь, *, зі_слів=False):
             continue
         кольори = _кольори(р.get("colours"))
         if not кольори or кольори[0]["name"] not in КОЛЬОРИ:
-            raise ValueError('the first of "colours" is not one of the listed names')
+            raise ValueError('the first of "colours" is not one of the listed names, written exactly as listed')
         місце = _місце(р)
-        if пропущені := [к for к, п in ПИТАННЯ.items() if к not in р and З.діє(п["поле"], місце)]:
+        if not остання and (пропущені := [к for к, п in ПИТАННЯ.items()
+                                          if к not in р and not п.get("крамниця") and З.діє(п["поле"], місце)]):
             raise ValueError("no answer to: " + ", ".join(пропущені))
     return [_код(р) for р in речі]
 

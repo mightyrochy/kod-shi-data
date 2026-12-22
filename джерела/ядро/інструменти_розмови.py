@@ -180,7 +180,7 @@ def _картка_речі(опис, номер, с, модель):
         if "збій" in (відп or {}) or not isinstance(текст, str):
             return None, ((відп or {}).get("збій") or {}).get("вид") or "no_text"
         try:
-            return картка_речі.прочитати(текст), None
+            return картка_речі.прочитати(текст, остання=спроба == ситуація_м.СПРОБ), None
         except ValueError as збій:
             причина = str(збій)
     return None, причина
