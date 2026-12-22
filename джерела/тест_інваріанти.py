@@ -5002,8 +5002,11 @@ console.log(JSON.stringify(результат));
         її = рука_4.факти[рука_4.адреси_речей["о1"]]
         self.assertEqual((її["label"], її["forms"]["з"], "details" in її), ("сорочка", "сорочку", False), її)
         self.assertEqual(рука_4.мусить_у_тексті, [рука_4.адреси_речей["о1"]])
-        піджак, = (ф for ф in рука_4.факти.values() if ф.get("label") == "Suit blazer")
-        self.assertEqual(піджак["details"], "tailored straight cut, wool twill")
+        піджак, = (н for н, ф in рука_4.факти.items() if ф.get("label") == "Suit blazer")
+        # опис вигаданої речі — окремий факт вигляду (#6412)
+        self.assertEqual([ф["value"] for ф in рука_4.факти.values()
+                          if ф.get("field") == "details" and ф.get("items") == [піджак]],
+                         ["tailored straight cut, wool twill"])
 
     def _межа_чотирьох_речей(self):
         """Межа запиту картки на чотирьох рядках каталогу прогону з їхніми записами (вада 11, вада 14)."""
