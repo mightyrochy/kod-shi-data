@@ -2252,6 +2252,16 @@ def _опис_keep_by():
     "large_items_light_dark_step": "two visible large items are a clear step of lightness apart: side by side the light one "
                                    "looks lighter and the dark one darker than each does alone (values: attention — "
                                    "noticeable or quiet, what she wants today). A fact to weigh, nothing to repair",
+    "scheme_colour_roles": "how the outfit shares out the accent colour of the day's scheme (values: accent — small: the "
+                           "accent sits only on small items while every visible large item is mainly another colour, so "
+                           "base and accent keep their roles, a support; dominant: every visible large item is mainly the "
+                           "accent colour, so it reads as the base and the outfit has no small accent, a fact to weigh, "
+                           "nothing to repair)",
+    "outfit_saturation_split": "among the visible colours that are not neutral, some are strongly saturated and some are "
+                               "muted by their recorded colour names (values: accent — set_apart: the items carrying the "
+                               "accent of the day's scheme are left out of this comparison; none: the outfit has no planned "
+                               "accent to explain the difference). Colours hold together more easily at one level; a "
+                               "difference made on purpose is fine. A fact to weigh, nothing to repair",
     "outfit_tonal_hue_split": "the colour scheme chosen for the day is tonal — one hue on the large items — and the "
                               "large items named are of different hues for certain: two colours of different hue, "
                               "or two neutrals of different families, warm and cool (values: scheme — scheme "
@@ -2759,8 +2769,8 @@ def _опис_keep_by():
     "print_colour_echo": "Visible all-over prints share the listed shade codes.",
     "print_different_scale": "Visible prints differ in scale. Values follow item order.",
     "print_family_separated": "Related prints differ in scale and also in texture, value or chroma.",
-    "print_family_close": "Measurements of the same kind show close scales in related prints. A soft caution.",
-    "print_same_size": "Matching measurements show equal scales. Consider varying the scale.",
+    "print_family_close": "Related prints share one scale class. A soft caution.",
+    "print_same_size": "Prints share one scale class. Consider varying the scale.",
     "print_several_leads": "You assigned the lead to several prints. Consider which should lead.",
     "print_power_clash": "two visible prints have no shared colour (not even a shared colour family) and no scale "
                          "contract, and she did not name a bold intent: the prints compete instead of "
@@ -2768,9 +2778,9 @@ def _опис_keep_by():
     "print_clash_needs_anchor": "two visible prints have no shared colour and no scale contract, and she named a bold "
                                 "intent, but the outfit has no visible solid neutral item to rest the eye on: a "
                                 "deliberate print clash needs a calm solid neutral anchor",
-    "print_mix_no_shared_colour": "a mix of prints with no shared colour falls apart into two separate items "
-                                  "(values: scale_spread — how far the scales are spread, from 0 to 1, when "
-                                  "measured)",
+    "print_mix_no_shared_colour": "two visible prints share no colour, not even a colour family, and she did not "
+                                  "name a bold intent: the mix falls apart into two separate items. Consider a "
+                                  "shared colour thread",
     "print_scale_ratio_not_judged": "the code does not judge whether two prints differ enough in scale: no "
                                     "recognised source gives the ratio (values: scale_ratio — how many times the "
                                     "larger motif exceeds the smaller one, each measured relative to its own photo "
@@ -3984,14 +3994,17 @@ if _спільні:
                                     "point. This is a neutral observation",
     "full_volume_without_visible_line": "both top and bottom carry volume and the reported styling shows no "
                                          "defined waist, closer fit or exposed narrow point. A continuous outline "
-                                         "can be deliberate. Respect her comfort and coverage. No change is required.",
+                                         "can be deliberate. Respect her comfort and coverage. No change is required "
+                                         "(values: visible_line — none: you stated there is none; not_stated: "
+                                         "record in worn the line that makes the volume deliberate, or none)",
     "outfit_visible_hem_at_widest_point": "a visible hem in the outfit crosses the widest line of a zone she named "
                                           "as one she wants to give less emphasis (values: zones — her goal zone codes)",
-    "outfit_visible_division_relative_to_midpoint": "the visible hem of this top divides the silhouette above or "
-                                                    "below the midpoint of her height (values: position — above or "
-                                                    "below)",
+    "outfit_visible_division_relative_to_midpoint": "the break between top and bottom, the visible hem of the top or "
+                                                    "the waistband when the top is tucked in, falls above, at or "
+                                                    "below the midpoint of her height (values: position — above, "
+                                                    "even or below; an even division can read as blocky)",
     "outfit_vertical_creases": "visible pressed creases lead the eye along the trouser legs",
-    "outfit_open_layer_vertical_edges": "the open front edges of the outer layer give the outfit vertical lines",
+    "outfit_open_layer_vertical_edges": "the open front edges of the long outer layer give the outfit vertical lines",
     "outfit_visible_colour_column": "the visible top and bottom agree in hue and lightness to make a continuous "
                                     "colour column",
     "outfit_leg_line_tonal_shoes": "the shoes continue the hue and lightness of the ankle-length or longer bottom",
@@ -4282,6 +4295,7 @@ def визначення_заяв(коди):
     "outfit_styles_pull_apart": dict(recipient="stylist"),
     # Корпус не називає ремонту зіткнення рисунків (R-PRN-05 — soft), тож заява йде стилістці й вирішує вона (рішення
     # ведучої складання й суду, #6578).
+    "print_mix_no_shared_colour": dict(recipient="stylist"),
     "print_power_clash": dict(recipient="stylist"),
     "print_clash_needs_anchor": dict(recipient="stylist"),
 }

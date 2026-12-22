@@ -12,6 +12,7 @@ from ..порівняння_рисунків import зіставити
     "print_family_close": "R-PRN-03",
     "print_same_size": "K-COL-10",
     "print_several_leads": "K-COL-10",
+    "print_mix_no_shared_colour": "K-COL-10",
     "print_power_clash": "R-PRN-05",
     "print_clash_needs_anchor": "R-PRN-05",
 }

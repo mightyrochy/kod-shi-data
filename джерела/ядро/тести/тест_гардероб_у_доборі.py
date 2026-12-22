@@ -106,6 +106,14 @@ class Запит(unittest.TestCase):
                 self.assertEqual(set(її), set(п.гардероб))
                 self.assertEqual("hers marks an item" in з.модель["messages"][0]["content"], bool(гардероб))
 
+    def test_слово_про_її_речі_лише_коли_вони_в_пулі(self):
+        """T6-1.4B з R-USE-08: без її речей у пулі слова нема."""
+        for речі, має in (([_річ("own-1", "dress", "dress")], True), ([], False)):
+            with self.subTest(гардероб=len(речі)):
+                з = запит.запит("складання", _пул(речі)[0], _день(), {}, модель=МОДЕЛЬ)
+                правила = json.loads(з.модель["messages"][0]["content"])["style_rules"]
+                self.assertEqual("T6-1.4B" in {п["id"] for п in правила}, має)
+
     def test_у_тісній_межі_першими_випадають_її_речі(self):
         речі = [_річ(f"own-{і}", "dress", "dress") for і in range(12)]
         п, _ = _пул(речі)
