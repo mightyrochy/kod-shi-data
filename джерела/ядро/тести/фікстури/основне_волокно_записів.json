@@ -48,7 +48,6 @@
      "thickness": "medium",
      "structure": "semi_rigid",
      "print": "none",
-     "trim": "none",
      "details": [
       {
        "what": "pleats"
@@ -157,7 +156,6 @@
      "thickness": "thin",
      "structure": "soft",
      "print": "none",
-     "trim": "none",
      "details": [
       {
        "what": "draping"
@@ -251,7 +249,6 @@
      "thickness": "thin",
      "structure": "soft",
      "print": "none",
-     "trim": "none",
      "details": [
       {
        "what": "draping"
@@ -340,7 +337,6 @@
        "contrast": "high"
       }
      ],
-     "trim": "none",
      "details": "none",
      "front_closure": "closed",
      "fastening": "none",
@@ -443,7 +439,13 @@
      "thickness": "thin",
      "structure": "soft",
      "print": "none",
-     "trim": [
+     "details": [
+      {
+       "what": "pleats"
+      },
+      {
+       "what": "tucks"
+      },
       {
        "what": "piping",
        "where": "sleeves",
@@ -457,14 +459,6 @@
        "count": "one",
        "scale": "micro",
        "motif": "stripes"
-      }
-     ],
-     "details": [
-      {
-       "what": "pleats"
-      },
-      {
-       "what": "tucks"
       }
      ],
      "front_closure": "single_breasted",
@@ -598,21 +592,19 @@
        "contrast": "high"
       }
      ],
-     "trim": [
-      {
-       "what": "bow",
-       "where": "back",
-       "count": "one",
-       "scale": "medium",
-       "motif": "невідомо"
-      }
-     ],
      "details": [
       {
        "what": "gathers"
       },
       {
        "what": "tiers"
+      },
+      {
+       "what": "bow",
+       "where": "back",
+       "count": "one",
+       "scale": "medium",
+       "motif": "невідомо"
       }
      ],
      "front_closure": "closed",

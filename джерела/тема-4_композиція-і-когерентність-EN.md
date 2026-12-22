@@ -105,9 +105,9 @@ This is not an ethical add-on to the professional standard — it **is** the cur
 
 ---
 
-# PART II — The coordination optimum: the one measured claim
+# PART II — The coordination optimum in ratings of outfit colours
 
-This is the only quantitative empirical result in the composition domain, and it is smaller than the corpus claimed.
+Gray et al. tested colour coordination in clothing ensembles. In separate experiments using coloured patches, [Schloss and Palmer (2011)](https://europepmc.org/articles/PMC3037488) asked about pair harmony, pair preference and preference for a figure colour against a background. Those judgments address different questions and do not establish which outfits people prefer.
 
 ## II.1 The source
 
@@ -227,16 +227,16 @@ The body plus clothing is read as one geometric figure. The brain does not evalu
 > **FORCE:** `strong`. `[convention]`. **BREAKS:** deliberate deconstruction under `fashion-forward`. **CHANGES:** rejects candidate sets whose volume distribution is ambiguous — e.g. a full-volume top with a full-volume bottom and no anchor resolves to no letter.
 
 > **K-SIL-02. The rule of thirds.**
-> A horizontal division at 1:2 or 2:1 is more dynamic than 1:1. Division at the midpoint is static and shortens.
-> **Source (run 2, 2026-09-05).** Imogen Lamport, Inside Out Style (2011) `[✓]`: a 1:1 ratio reads blocky and boxy; a 1:2 ratio elongates. **Re-tier: T3 `[sourced]` for the *shape* of the claim**; the number 1:2 remains a `[folkloric constant]` (it derives from the golden mean, which this base bans as a number). Force unchanged. Worked decision: Р-11.
-> **FORCE:** `default`. **BREAKS:** the **golden ratio is explicitly banned as a number** — Φ = 1.618 is a `[folkloric constant]` with no perceptual anchor for garment division. The *shape* of the claim (avoid 50/50, prefer asymmetric) survives; the *number* does not. **CHANGES:** where the belt, hem or colour break is placed — machine-checkable against the body map.
+> An asymmetric division can produce a more dynamic or elongated line. An even division can read as blocky, depending on where the break falls, how the clothes are worn, and the intended silhouette.
+> **Source (run 2, 2026-09-05).** Imogen Lamport, Inside Out Style (2011) `[✓]`, describes an even division as boxier and an asymmetric one as elongating. **T3 `[sourced]` for the practitioner observation**. Worked decision: Р-11.
+> **FORCE:** `default`. **BREAKS:** 1:2 and 2:1 are illustrations, not targets. The golden ratio Φ = 1.618 has no perceptual anchor for garment division. **CHANGES:** consider where the visible belt, hem or colour break falls for the intended silhouette.
 
 > **K-SIL-03. Volume calculus.**
-> Volume × closeness. Full volume both above and below requires an anchor — a defined waist, or exposed narrow points (wrist, ankle, neck). Full closeness everywhere is a separate deliberate silhouette, not a default.
-> **FORCE:** `strong`. `[convention]`. **CHANGES:** the licensing condition for wide-leg + oversized top. Without the rule the pair passes; with it, it passes only with a tuck, belt, or exposed ankle/wrist.
+> When both top and bottom are full, a defined waist, a closer-fitting element or an exposed narrow point (wrist, ankle, neck) can make the volume read as deliberate. Full closeness everywhere is a separate deliberate silhouette, not a default.
+> **FORCE:** `strong`. `[convention]`. **CHANGES:** consider a tuck, belt, or an already visible narrow point where it serves the intended line and respects comfort and coverage.
 
-> **K-SIL-04. Verticals reliably elongate; "horizontals widen" does not hold.**
-> Plackets, creases, open long layers and colour columns elongate. See Part VII.3 for the full stripe evidence — the folk rule is refuted in the mid-body-size regime and reverses at larger sizes.
+> **K-SIL-04. Vertical lines and stripe fields.**
+> Plackets, creases, open long layers and colour columns can suggest length. Part VII.3 distinguishes tests of horizontal versus vertical stripes on figures and mannequins, striped versus plain dresses on photographs of one female model, and ratings from memory after a live encounter. The findings give no general direction for stripe fields or established reversal at larger sizes.
 > **FORCE:** `default` for verticals, `hint` for stripe orientation.
 
 > **K-SIL-05. Visual weight and foundation.**
@@ -245,7 +245,7 @@ The body plus clothing is read as one geometric figure. The brain does not evalu
 > **Run 3 (2026-09-06) — closed for research.** DeLong contains the apparel-body-construct frame, figure–ground, closed/open form, part-to-whole and priority of viewing — and **no** rule of the form *dark / dense / wide = heavier*. The term *visual weight* comes from design theory (Arnheim), not from DeLong; *hair volume as upper mass* has no source at all. **The DeLong citation is therefore moved out of this rule** to K-SIL-01 / K-CRA-02 (garment-body wholeness as "the whole"), with provenance `[—]` (pages not opened) and `[✓]` for the existence of the frame (Roach-Higgins & Eicher 1992). Direction of weight can now come only from measurement (a K-COMP-01-style experiment), not from reading.
 > **WHEN:** any outfit where bottom mass and shoe mass can be compared — no feed carries either, so the rule has no input today. **BREAKS:** unknown, because the source is unread; the sub-claim *hair volume counts as upper mass* has no source at all.
 
-> **K-SIL-06. Scale matching.** Print size, accessory mass and texture coarseness scale with the person's overall scale (height × bone × features). **FORCE:** `strong`. `[convention]`.
+> **K-SIL-06. Relative scale of details.** Compare the size of a print, the visual mass of an accessory or the coarseness of a texture with the other visible details in the outfit. **FORCE:** `strong`. `[convention]`.
 
 > **K-SIL-07. Leg-line lengthening.**
 > High rise; shoes toned to the bottom; nude to bare leg; no break; vertical crease; slit at the narrowest point. **One mechanism: remove horizontal breaks.** An internal colour column (top and bottom at one value under an open layer) is the same mechanism. Practitioners note it is especially effective for H, V and O.
@@ -262,17 +262,17 @@ The body plus clothing is read as one geometric figure. The brain does not evalu
 
 > **K-FIT-03. Termination points.** Every edge — hem, cuff, waistband — is a horizontal line, and the eye reads body width exactly there. Under a flattering intent, do not terminate a garment at the widest point of a zone (bust, hip, calf). This single mechanism generates the length rules for jackets, skirts, crops and boots.
 > **Source (run 2, 2026-09-05).** Imogen Lamport, "Imogen's Three Rules of Horizontal Lines" (2016) `[✓]`, with a client account that states the value of the mechanism: she was given a reason, not just a prohibition on ending jackets at the widest part of the hips. **Re-tier: T3 `[sourced]`.** Worked decision: Р-10.
-> **Premise narrowed — the main substantive edit of run 2.** The base, and the whole popular literature, rests on *horizontal widens*. The opposite is measured for **fields of stripes**: Thompson & Mikellidou, *i-Perception* 2011, 2(1):69–76 `[✓]` — to match a vertically striped square in perceived width, a horizontally striped rectangle must be made about 4.5 % wider; horizontal stripes therefore **slim**. Koutsoumpis, Economou & van der Burg, *Perception* 2021 `[✓]`: horizontal stripes and lower luminance each give a small-to-moderate slimming effect, larger together. Two objects the corpus had merged must be separated:
-> (a) **a single edge** (hem, cuff, waistband, boot shaft) — a horizontal line that points at body width *at that point*. K-FIT-03 holds, `strong`, now sourced.
-> (b) **a field of stripes** across the plane of a garment — not the same object: measurement gives the opposite sign. The claim *horizontal stripes make you look wider* is **deleted as refuted**; K-SIL-04 and K-PRN-01 already stood on this literature and were right.
+> **Premise narrowed.** The experiments in Part VII.3 tested repeated stripes across a surface. A garment edge is a separate composition cue:
+> (a) **a single horizontal edge** — a hem, cuff or colour break that falls at a particular point on a zone.
+> (b) **a field of stripes** across a garment — its apparent-width effect depends on the stimuli and the comparison. The edge rule does not assign a penalty to horizontal stripes.
 > **CHANGES:** *before* — a horizontally striped garment takes a penalty as "widening". *after* — that penalty is removed; the penalty remains only for an edge falling on the widest point of a zone.
 > **FORCE:** `strong`. `[sourced]` for the edge mechanism, machine-checkable against the zone map.
 
 > **K-FIT-04. Rise is the primary leg/torso proportion lever.** The waistband defines where the eye starts the legs. **FORCE:** `strong`.
 
-> **K-FIT-06. Oversized ≠ ill-fitting.** Deliberate volume requires three markers: (a) a clean or constructively dropped shoulder, (b) balance against one close-fitting element, (c) exposed narrow points. Without all three it reads as clothes that are too big.
-> **Voice (run 2, 2026-09-05).** Derek Guy `[✓]`: in oversize what matters is the silhouette as a whole, not volume by itself. This supports the *direction* of the rule; the three-marker test (shoulder / counter-element / narrow point) remains our synthesis.
-> **FORCE:** `strong`. `[convention]`. **CHANGES:** this is the discriminator that lets the system offer oversized items at all rather than filtering them out as fit failures.
+> **K-FIT-06. Oversized ≠ ill-fitting.** Judge deliberate volume in the silhouette as a whole. A clean or intentionally dropped shoulder, a close-fitting element, a visible narrow point or a defined waist may help express the intended volume. Each is optional and does not establish fit on its own.
+> **Voice (run 2, 2026-09-05).** Derek Guy is cited for judging the silhouette as a whole. The exact wording about all-oversized outfits is unverified.
+> **FORCE:** `strong`. `[convention]`. **CHANGES:** allow deliberate volume. Where the wearer wants a clearer line, consider a different edge or way of wearing the garment that preserves comfort and requested coverage.
 
 ---
 
@@ -304,17 +304,17 @@ Colour *on the person* is theme 2. This part covers colour *among the garments*.
 > **FORCE:** `default` — **lowered from `strong`, verification run 2, 2026-09-05.** The warm/cool split of neutrals descends from seasonal colour analysis (the Color Me Beautiful line); under the genealogy rule of theme 6 that is **one voice, not a consensus**. An independent named practitioner (Anuschka Rees) does not divide neutrals by temperature at all. `[convention]`.
 > **BREAKS:** practitioners do not divide neutrals the same way; for a person with a measured neutral b\* the split makes no difference. Do not use family as a filter — only as a prior in the explanation.
 > **Note.** The mechanism *cross-family combination needs a clear value step* is unaffected: it rests on K-COL-01 (T2, Munsell value step), not on the families.
-> **Dark brown is base, not accent (11.10.2026, row 4651).** Below Munsell V 2.5 (L\* 25) ISCC-NBS names every hue 6R…4Y brown, olive or black at any chroma (blocks "dark reddish brown", "dark brown", "deep brown", "dark olive"); MacEvoy: "red and orange become brown". In CIELAB the 6R edge of the dark browns is h ≈ L\* − 3 (10° at L\* 13, 16° at 19, 22° at 25), below the 45° start of the warm corridor, so chocolate (#392018) and oxblood-black shoes (#44171c, "dark reddish brown" 8.5R 1.5/4.2) were counted as accents by K-COL-05. Up to L\* 40 (V ≈ 4) the same edge holds while C\* ≤ 36 (28° at L\* 33, 34° at 40); from C\* 44 the hues below ≈ 48° are oranges — so between L\* 25 and 40 a brown is base within the warm corridor's chroma ceiling (C\* ≤ 34): shoes #6d3d2e and bag #503633 ("moderate", "dark grayish reddish brown") are base, shoes #7f3232 ("dark red") stay an accent. Code: `колір_відношення.акцент` — an accent has a certain hue (τ² ≥ 0.5, so it echoes at least its own twin) and is not a dark brown; K-COL-05 groups accents with hue certainty. The warm corridor of K-COL-06 itself is unchanged.
+> **Dark brown in a palette.** The ISCC–NBS hue name depends on chroma as well as value. A brown or burgundy colour name alone does not determine whether the item plays a base or accent role.
 
 > **K-COL-07. Area split ≈ 60-30-10** (dominant / secondary / accent).
 > **FORCE:** `hint`. `[folkloric constant]` — borrowed from interior design. **No primary source was located in this pass.** It is a default proportion, never a threshold.
 
-> **K-COL-08. Placement is attention control.** Light / bright / shiny / warm advances and enlarges; dark / muted / matte / cool recedes. Put advancing properties where the focus should be.
-> **Mechanism split in two, verification run 2 (2026-09-05), because the halves carry different evidential weight:**
-> (a) **advancing / receding in depth** (warm forward, cool back) = chromatic stereopsis. The effect is real but strongly individual and conditional on a dark surround and bright light — **`hint`**, not the load-bearing part of the rule.
-> (b) **dark / matte reduces perceived size** = irradiation (Helmholtz), measured (Koutsoumpis, Economou & van der Burg, *Perception* 2021) — **T1**, and this is the load-bearing part.
-> **Consequence for wording:** "enlarges" is correctly attributed to **value**, not to warmth.
-> **FORCE:** `strong` for part (b); `hint` for part (a). **CHANGES:** this is how the focus is *placed* rather than merely counted — it connects K-CRA-02 to actual colour assignment per slot.
+> **K-COL-08. Placement is attention control.** Place lightness, brightness, sheen or warmth where it supports the intended focus.
+> **Mechanisms (verification run 2, 2026-09-05):**
+> (a) **Apparent depth** (advancing or receding) = chromatic stereopsis. It varies across observers and viewing conditions. **FORCE:** `hint`.
+> (b) **Apparent width and lightness.** Observers compared widths in photos of one female model in dresses (Koutsoumpis, Economou & van der Burg, *Perception* 2021, Part VII.3). The study tested luminance and included a background comparison. Matte finish was not tested independently.
+> **Consequence for wording:** describe the width result for the luminance comparisons. Treat warmth, shine and matte finish as separate visible properties.
+> **FORCE:** `strong` for using value in composition. **CHANGES:** this is how the focus is *placed* rather than merely counted — it connects K-CRA-02 to actual colour assignment per slot.
 
 > **K-COL-10. Print mixing.** A shared colour thread + different scales + one print dominant. Without a shared colour the mix falls apart. Classic pairs: stripe + floral, dot + check.
 > **FORCE:** `strong`. `[convention]`.
@@ -384,9 +384,9 @@ This was `[convention]` in the corpus. It has a measurement standard.
 > Map: to de-emphasise a zone → skim or stand-away, never cling. To show → cling deliberately.
 > **FORCE:** `strong`. **CHANGES:** this is the largest quiet lever behind "the same garment sits differently," and it interacts hard with coverage vetoes — cling on a zone the person conceals is an automatic reject.
 
-## VII.3 Tone versus pattern — the best-evidenced result in this theme
+## VII.3 Apparent width in stripe, luminance and background comparisons
 
-This is composer instruction #7 ("tone does more than pattern"), one of the six lines identified as actually changing LLM default behaviour. It has real sources, real effect sizes, and a documented sign reversal.
+This evidence informs composer instruction #7 about tone and pattern. The results apply to the stimuli and tasks described below.
 
 **Source A. Thompson P & Mikellidou K (2011), *Applying the Helmholtz illusion to fashion: horizontal stripes won't make you look fatter*, i-Perception 2: 69–76.**
 
@@ -397,47 +397,45 @@ This is composer instruction #7 ("tone does more than pattern"), one of the six 
 | 2D female figure | horizontal-striped had to be **5.8%** broader to match |
 | 3D mannequin photographs (stereoscopic) | horizontal-striped had to be **10.7%** wider to match |
 
-**This corrects the restored R-HELM-02 block**, which asserted the effect is "of order ~4–7%" and rated T1 for abstract figures with T2 for transfer to real bodies. The paper itself carried the effect onto 2D figures and 3D mannequins, and the magnitude **grew** on 3D bodies (10.7%) — it did not shrink. Experiment 1 ran on six observers.
+The percentages cited in the earlier `R-HELM-02` note are reported points of subjective equality for distinct stimuli. Experiment 1 reported six observers. The exact comparisons, percentage bases and sample details have not been rechecked against the primary data. The mannequins do not establish an effect size on wearers.
 
 **Source B. Koutsoumpis A, Economou E & van der Burg E (2021), *Helmholtz Versus Haute Couture: How Horizontal Stripes and Dark Clothes Make You Look Thinner*, Perception 50(9): 741–756.**
 
-The methodologically cleanest test: horizontal stripes against **no stripes** (rather than against vertical, which confounds which orientation causes the effect), on photographs of a real female model, with average stripe luminance controlled.
+Observers compared the apparent widths of dresses in photographs of one female model. Experiment 1 compared the horizontally striped dress with plain dresses, controlling average stripe luminance in the light-green comparison. It did not compare horizontal with vertical stripes.
 
 | Comparison | PSE | t | p | d |
 |---|---|---|---|---|
 | Striped vs light-green dress | 0.09° | t(42) = 3.98 | < .001 | **0.61** |
 | Striped vs **black** dress | 0.03° | t(42) = 1.13 | **.26** | — |
 
-Orientation and luminance each produce a small-to-moderate thinning effect independently; combined, the effect is larger. **But against a black garment, stripes added nothing detectable.** Experiment 3: the thinning effect of garment luminance **grows as the background darkens**.
+The light-green comparison yielded d = 0.61. The black comparison in Experiment 1 did not detect a difference. Experiment 2 reported a difference in a separate striped-versus-plain comparison involving a dark dress. The exact Experiment 2 estimates and any multiple-comparison adjustment are unverified. Experiment 3 tested garment luminance on different backgrounds. A striped or plain dress comparison within one background does not measure how much the effect changes between backgrounds, nor establish how the effect ranks against stripes. Exact Experiment 3 estimates are unverified.
 
-**Source C — the sign flip.** Ashida et al. (2013): for **larger body sizes** horizontal stripes have a **widening** effect, the opposite of Helmholtz. Thompson & Mikellidou's own Experiment 3 found the effect fading on cylinders as they became fatter. Imai (1982), on figures of heavy men, found the vertically striped figure judged thinner by 15.37% (137 participants, SD 9.24%) — supporting the folk belief in that regime.
+**Source C — body size as a possible moderator.** Ashida et al. (2013) report that the effect weakens at larger depicted body sizes and discuss a possible reversal. A weaker effect does not establish a reversal. Thompson & Mikellidou used cylinders of differing widths in a separate comparison. See the source limits in K-PRN-01 below.
 
-> **K-PRN-01. Value is the proportion lever; stripe orientation is a weak conditional modifier.**
-> **WHEN:** always for value; for stripes only on mid-range bodies against a non-dark garment.
-> **FORCE:** value `strong`; stripe orientation `hint`.
+> **K-PRN-01. Value is a proportion cue; stripe effects are conditional.**
+> **WHEN:** when using a visible value difference to support the intended line. Any explanation of stripe effects needs to name the comparison it draws on.
+> **FORCE:** value `strong` as a composition cue; stripe orientation `hint`.
 > **BREAKS:**
-> - Against a dark garment, orientation contributes nothing measurable (p = .26). The two levers are **substitutes at the dark end**, not additive.
-> - The effect **weakens** as body size increases, **with possible reversal** at larger sizes — Ashida, Kuraguchi & Miyoshi (2013), i-Perception 4(5):347–351. Their word is *possible*; the reversal is not established. The 15.37% reversal figure circulating in this literature comes from **Imai (1982), a Japanese-language popular psychology piece** (*Tateshima yokoshima no miekata no nazo*, Psychology 29:12, Tokyo: Saiensusya), reported second-hand through Ashida and never seen by us. **The crossover point is unknown and must not be invented.**
-> - **Large variability across observers** (Ashida 2013), attributed to which features an observer attends to. The effect is unreliable at the individual level — the strongest independent reason to cap it at `hint`.
-> - **Hysteresis by recent exposure** (Ashida 2013): judgements shifted with the order in which fat and thin figures were tested, which the authors read as an effect of the bodies one has been surrounded by. The same outfit reads differently depending on what the observer just looked at. We model nothing like this.
-> - **The literature conflicts — and the conflict has a condition (read 2026-08-24: publisher abstract; the d values via Koutsoumpis et al. 2021, who re-report them; full text paywalled).** Swami V & Harris AS (2012), *The effects of striped clothing on perceptions of body size*, Social Behavior and Personality 40(8): 1239–1244. 120 naive participants had a brief **live interaction** with a female confederate wearing a dress with vertical stripes, horizontal stripes or no stripes, and **afterwards rated her body size from memory** on the Photographic Figure Rating Scale. Horizontal stripes → significantly larger body size than vertical (Cohen's d = 0.63) and than no stripes (d = 0.61); vertical = no stripes. Swami & Harris's own argument against Thompson: in the Helmholtz studies vertical and horizontal stimuli were shown **concurrently**, a perceptual anchor that does not exist when one person is seen alone. Koutsoumpis et al.'s argument back: the judgement was made from memory, participants were never told to attend to the dress, and the paradigm mixes perception with impression. **Reading both together, the sign is not a contradiction but a condition: side-by-side perceptual comparison → horizontal stripes read thinner; a single person seen once in life and judged afterwards → horizontal stripes read wider.** The second regime is how outfits are actually seen. Two consequences for this system: (a) K-PRN-01 stays `hint`, and its direction must be stated **per regime**, never as one sign; (b) **the A/B/C stand compares looks side by side — the comparative regime — so whatever it measures about stripes is not what an observer on the street sees; the stand cannot settle the sign.** The belief the person holds (K-LNG-04) matches the memory regime, which is one more reason not to argue with it.
-> - Background luminance moderates the effect, and we model no background. In a try-on render, the background we choose changes the perceived slimming. **This is an uncontrolled variable inside our own pipeline.**
-> - Thompson & Mikellidou report dependence on duty cycle (stripe width to spacing ratio). This is **in tension** with the theme-2/3 finding that absolute stripe period in centimetres governs perception. **Unresolved — encode neither as settled.**
-> **CHANGES:** without it the composer treats stripes as a proportion tool and value as a colour choice; with it, value structure *is* the proportion tool, stripes are a weak modifier switched off for dark garments and flagged sign-uncertain above an unset body-size threshold.
+> - Koutsoumpis et al. (2021) Experiment 1 found no detectable difference in its striped-versus-plain-black comparison (p = .26). That comparison does not establish equivalence, interchangeability of luminance and stripes, or an effect of orientation.
+> - Ashida, Kuraguchi & Miyoshi (2013), *i-Perception* 4(5):347–351, describe a possible reversal at larger depicted sizes. The reported effect varies with the observer and the order of exposure to stimuli. The crossover point is unknown. Imai (1982), a Japanese-language popular psychology piece, is cited second-hand by Ashida. Its comparison on figures of heavy men, sample and effect estimate are unverified in the original.
+> - Swami & Harris (2012), *The effects of striped clothing on perceptions of body size*, *Social Behavior and Personality* 40(8):1239–1244, used a brief live encounter with a female confederate in a vertically striped, horizontally striped or plain dress, then asked for a size rating from memory. The report describes higher ratings for the horizontal condition than for the vertical or plain conditions. The previously reported sample of 120 and exact d values (0.63 and 0.61, respectively) remain unverified against the full text. This is a different task from concurrent comparison. Memory as the cause of the difference between findings is a hypothesis.
+> - Background luminance can affect apparent width in the photo task. A render's chosen background is not evidence about the conditions in which a wearer will be seen.
+> - Stripe width relative to spacing and absolute stripe period describe different stimulus properties. Their effect on garment judgments is unresolved.
+> **CHANGES:** use visible value structure for the intended composition. Treat stripe direction as a conditional observation and avoid forecasts of a person's apparent size from stripe orientation alone.
 
 ## VII.4 Belief moderates perception — a gate on the explanation layer
 
-**Koutsoumpis A, Economou E, Yao Z-F & Van der Burg E (2026), *When stripes in clothes deceive: Cross-cultural examination of perceptual and belief discrepancies about horizontal stripes in clothes*, PLoS ONE 21(4): e0347495.** Published 30 April 2026 — after the corpus was assembled; absent from it entirely.
+**Reported source:** Koutsoumpis A, Economou E, Yao Z-F & Van der Burg E (2026), *When stripes in clothes deceive: Cross-cultural examination of perceptual and belief discrepancies about horizontal stripes in clothes*, PLoS ONE 21(4): e0347495. The source details, publication date, samples and results are unverified against the original.
 
-Experiment 1 (n = 316; Greece, Netherlands) confirmed the folk belief that horizontal stripes widen is widespread in every country tested. Experiment 2 (n = 419; Greece, Netherlands, Taiwan) added a behavioural width-comparison task. The striped dress was again perceived as thinner. The belief–perception link was **asymmetric**: participants who believed stripes are slimming perceived the striped dress as correspondingly thinner, but for those who believed stripes widen, the belief–perception relation was **not significant**. No cross-cultural difference in this asymmetry.
+In the corpus account, Experiment 1 (n = 316; Greece, Netherlands) asked about beliefs. Experiment 2 (n = 419; Greece, Netherlands, Taiwan) added a behavioural width comparison and is the only experiment described as testing perception. It reports a thinner-looking striped dress and a belief–perception association for participants who believed horizontal stripes make a figure appear thinner. The association was reported as non-significant in the group that believed horizontal stripes make a figure appear wider. The account reports no detected cross-country difference in that pattern.
 
 > **K-LNG-04. Do not argue with the person's pattern beliefs.**
 > **WHEN:** the person states a belief about stripes (or, provisionally, any folk shape rule).
 > **FORCE:** `default`, language layer.
 > **Additional support:** Miyazaki & Ishibashi (2022), i-Perception, document the same belief about striped clothing and body shape in an **1813 Japanese beauty handbook**. The belief is at least two centuries old and predates Western fashion advice entirely — it is not a misconception an app corrects in one sentence.
-> **BREAKS:** tested on stripes only; generalisation to other folk rules is untested.
+> **BREAKS:** the cited comparison is about stripes only, and its evidence on the belief–perception link remains unverified. Generalisation to other folk rules is untested.
 > **Executable form (code, 2026-08-24):** `profile.переконання_принт` routes a stated belief (stripes, checks) into the veto channel — on `ager_brief.xml` the 4 striped items leave the pool, the 58 printed ones stay; an attribute the feed cannot read ("large print") becomes a *preference* for the brief, not a filter, so the system does not widen the person's own limit. `language_gate` bans the correcting sentence itself («насправді … не повнить»).
-> **CHANGES:** the natural move is to correct — *"actually, horizontal stripes don't widen."* The evidence says a stripe-sceptic's belief was never tracking their perception, so correcting them changes nothing they see and costs trust. Route the belief into the **preference/veto channel** instead. This is a concrete edit to explanation templates and to how the brief records pattern preferences.
+> **CHANGES:** respond to the person's stated experience and pattern preference. Record a stated refusal as a veto. The reported study does not determine how the person will see a particular garment.
 
 ---
 
@@ -452,14 +450,14 @@ Shoes are resolved **together with hem length**, not last. Lower-body proportion
 > Heavy bottoms need shoes with visual mass; delicate bottoms need delicate shoes. The gap between hem and shoe at the ankle/calf is a proportion decision, not a residue.
 > **FORCE:** `strong`. `[convention]`.
 
-> **K-SHO-03. Shoes carry a formality level of their own.** A shoe can lift or sink an outfit by a full step. The most common single-item coherence failure is a shoe one register below everything else — which is also, deliberately deployed, the "wrong shoe" move (Part X).
+> **K-SHO-03. Shoes carry a formality level of their own.** Use the same scale as for the other items. A shoe can be the formality outlier of an outfit, either inadvertently or as a deliberate "wrong shoe" move (Part X).
 > **Source (run 2, 2026-09-05).** Allison Bornstein, "Wrong Shoe Theory" `[✓]`: against something sweet, go a little tougher, edgier or sportier. A named practitioner with a stated mechanism (register contrast as a source of interest) and a worked decision (Р-14). **Re-tier: T3 `[sourced]`.** Force unchanged.
 > **BREAKS (added run 2).** Bornstein states the rule *in the opposite direction* — not "the shoe must not fall a step below" but "the shoe is deliberately taken from another register". Both halves are compatible: the failure is an **unintended** drop, the move is a **deliberate** one. Only the unintended case is a finding.
 > **FORCE:** `strong`.
-> **Executable form (code, 2026-08-24):** when the formality outlier of the outfit is the shoe, a finding of its own (*shoe one register below/above the rest*) is issued beside K-KOH-02, force `soft` (T3 convention caps it); the ID was previously only quoted inside K-KOH-02's text as `K-SHO-06`, which no theme defines. **Input:** a shoe slot — absent from both real feeds; fires on the stub-shoe run of `measure_theme4.py --взуття-заглушка`.
+> **Executable form (code, 2026-08-24):** when the formality outlier of the outfit is the shoe, a finding of its own is issued beside K-KOH-02, force `soft` (T3 convention caps it). **Input:** a shoe slot — absent from both real feeds; fires on the stub-shoe run of `measure_theme4.py --взуття-заглушка`.
 
-> **K-SHO-04. Leg-line continuity.** A shoe toned to the leg or to the bottom continues the line; a contrasting shoe cuts it. Toe shape matters: a pointed toe extends the line, a rounded toe truncates it, an ankle strap cuts it at the narrowest point and shortens the leg.
-> **FORCE:** `default`. `[convention]`. **BREAKS:** the measured magnitude of these effects is small (see K-SIL-07) — below our capture resolution. Use as ordering preference, never as a numeric claim to the user.
+> **K-SHO-04. Leg-line continuity.** A visible shoe close in colour to the leg or bottom can continue the line; a contrasting shoe or strap can interrupt it. When visible, a pointed toe can suggest extension and a rounded toe a shorter line. Consider the hem, what will actually show and whether the wearer wants that effect.
+> **FORCE:** `hint`. `[convention]`.
 
 > **K-SHO-05. Boot shaft is a termination point.** A shaft ending at the widest part of the calf is the classic failure. Over-the-knee and ankle boots interact differently with every hem length.
 > **FORCE:** `strong`. Machine-checkable against the zone map.
@@ -482,10 +480,10 @@ A 1–10 working scale. **`[folkloric constant]` — the granularity is ours; no
 |---|---|
 | 1–2 | Athletic, loungewear, beach |
 | 3–4 | Casual (denim, tee, sneakers) |
-| 5–6 | Smart casual (structured knit, tailored bottom, refined shoe) |
-| 7 | Business casual |
-| 8 | Business formal / cocktail |
-| 9 | Black tie |
+| 5–6 | `neat/social` (smart casual); `neat/business` (business casual where usual at that office) |
+| 7 | `smart/business` (such as a business interview or presentation); `smart/social` (cocktail) |
+| 8 | `formal/business` (explicit business formal); Black Tie Optional |
+| 9 | Black Tie |
 | 10 | White tie |
 
 > **K-KOH-02. Formality spread ≤2 steps** across the assembled outfit, unless a high-low move is declared and anchored.
@@ -496,20 +494,18 @@ A 1–10 working scale. **`[folkloric constant]` — the granularity is ours; no
 
 > **K-KOH-05.**
 > - **White tie** — floor-length gown.
-> - **Black tie** — evening dress, floor-length or an impeccable midi.
+> - **Black Tie (9)** — evening dress, floor-length or an impeccable midi. **Black Tie Optional (8)** is a distinct invitation.
 > - **Cocktail** — knee-to-midi dress, heels or elegant footwear.
 > - **Business formal** — suit, restrained colours, closed shoes.
-> - **Business casual** — blazer or structured knit + trousers or skirt; no denim in conservative environments.
-> - **Smart casual** (the most ambiguous) — formula: *tailored bottom OR structured top* + footwear at level 5–6; no athletic items.
+> - **Business casual** — where it is the usual office norm, level 5–6. Examples include a blazer or structured knit with trousers or a skirt. Clarify any written code against the venue's expectations.
+> - **Smart casual** — one example is a tailored bottom or structured top with refined footwear. Use the actual invitation wording and occasion to clarify the expected dress. Dressy casual and semi-formal are not universal equivalents of smart casual or cocktail.
 > - **Casual** — anything except levels 1–2 in public contexts.
 > **FORCE:** `hard` where a code is stated. `[convention]`.
 
-> **K-KOH-06. Modifiers.** Evening +1 · summer/daytime −1 · region and venue shift the base range. Ukrainian market: the baseline sits **higher** than Western sources assume — defined waist and "dressed-up" quality are valued more, casual/oversize less.
-> **FORCE:** `default`. `[convention]`, and a priority item for local calibration.
+> **K-KOH-06. Modifiers.** An evening setting can call for dressier clothes where the occasion scale provides for it. A wedding follows its own invitation and role without an evening increase. Season, daytime, venue and local norms inform the reading of the occasion; evening and summer have no blanket numeric adjustment. Once the required level is known, the host's wording and the person's role can guide how far to dress up within it.
+> **FORCE:** `default`. `[convention]`.
 
-> **K-KOH-07. Risk asymmetry.** With a host or at stakes, err **slightly overdressed**. In creative environments, half a step **under** with one piece of visible quality. Never more than one step off in the direction that reads as disrespect.
-> **Second voice (run 2, 2026-09-05).** To Debrett's (run 1, `[✓]`) is added Flusser `[⚠]`: when the formality of an event is unknown, it is safer to overshoot than to undershoot. Two independent voices (an etiquette authority and a tailoring author) — **T3 `[sourced]`**.
-> **FORCE:** `strong`. `[sourced]`.
+> **K-KOH-07. Item formality for the occasion.** Check whether the formality of each item reaches the stated occasion level.
 
 > **K-KOH-08. Guest taboos.** White at a wedding (unless the couple asked); black at a celebration in cultures that read it as mourning; outshining the host. These are hard vetoes, not preferences.
 > **Source (run 2, 2026-09-05).** Emily Post Institute `[⚠ relayed]` — white at a wedding as one of the coarsest guest errors; the history of black mourning in the Western tradition (a mass norm from 1861) explains the *mechanism* of the second taboo. Provenance is stated honestly: the wording reached us through wedding material, not from emilypost.com directly.
@@ -574,7 +570,7 @@ The hardest layer for people and for models alike: the difference between correc
 > **K-CRA-02. Exactly one focus.** Zero focus → bland. Two or more → busy. The focus is chosen deliberately and placed where the eye should go on **this** body.
 > **Run 2 (2026-09-05).** The mechanism is Gestalt (figure–ground after Rubin) and is academically real; *exactly one focus* is an aesthetic convention, not a consequence of it. Force `strong` stays (P-class convention), the label is sharpened to `[convention]` with the mechanism named. The DeLong frame reference moved here from K-SIL-05 belongs to the "whole" claim, provenance `[—]`.
 
-> **K-CRA-06. Layering has depth rules.** Length gradation (a visible step between layers), thickness gradation (thin under thick), and a functional relationship between layers. Three visible layers is a practical ceiling — `[folkloric constant]`.
+> **K-CRA-06. Layering has depth rules.** Length gradation (a visible step between layers), thickness gradation (thin under thick), and a functional relationship between layers.
 
 > **K-CRA-04. The editing step.** After assembly, remove any element whose removal does not reduce any metric.
 > **FORCE:** `strong`. **Floored:** the edit may not cut below the interest floor. When editing and floor conflict, the resolution is **replacing a loud interest source with a quieter one**, not deletion.
@@ -627,11 +623,11 @@ The authors also note that because people choose their dress more than their fac
 
 **FORCE:** `default`, architectural. It is a review, not a measurement.
 
-## XI.2 Fit is read fast — and the effect is small
+## XI.2 First impressions of tailoring and competence judgments
 
 **Howlett N, Pine K, Orakçıoğlu I, Fletcher B (2013), *The influence of clothing on first impressions: Rapid and positive responses to minor changes in male attire*, Journal of Fashion Marketing and Management 17(1): 38–48.**
 
-308 recruited, 274 analysed (240 women, 68 men; mean age 29.42, SD 11.98). Repeated measures over four images — bespoke/off-the-peg × static/dynamic posture — in random order. Exposure capped at five seconds, floored at three. Suits matched on colour (dark blue) and cloth (herringbone); same shoes, tie and shirt; **face pixellated**; model white, tall, slim, BMI 21. The stated difference: cut and minor tailoring details. 7-point scales.
+Howlett et al. recruited 308 people (240 women and 68 men; mean age 29.42, SD 11.98). The report gives a subset of 274, with the sex breakdown for that subset unverified. Observers saw four photos of one man in random order, with each photo shown for three to five seconds: bespoke or off-the-peg suit, each shown standing and walking towards the camera. The suits matched in dark blue herringbone, with the same shoes, tie and shirt. The man's face was pixellated. The suits differed in cut and minor tailoring details together. Observers rated their impressions on 7-point scales.
 
 | Dimension | F | p | e² |
 |---|---|---|---|
@@ -642,15 +638,14 @@ The authors also note that because people choose their dress more than their fac
 | Flexibility | F(1,271) = 3.00 | **.09** | .01 |
 | Trustworthiness | F(1,270) = 0.21 | **.65** | .00 |
 
-**Corrections to the corpus.** The corpus reports that fit improved confidence, **success** and salary. Success did not reach significance (p = .06); neither did flexibility (p = .09). The corpus omits that **trustworthiness did not move at all**, and omits the effect sizes entirely: e² ≈ .04–.05 — four to five percent of rating variance.
+Confidence, estimated salary and the composite rating differed between suit conditions in the reported analysis. The tests for success, flexibility and trustworthiness did not reach significance (p = .06, .09 and .65). The reported e² values describe the rating comparisons above.
 
 **Perceiver moderation.** Respondent earnings had a main effect across most dimensions, and **higher earners rated both suits less favourably**. Who is looking changes the reading — the same point as Hester & Hehman.
 
-> **K-P0-01. Fit is a gate, not a weighted criterion.**
-> **WHEN:** always, before composition scoring.
-> **FORCE:** `strong` on the architecture (fit is read in seconds, without a face, so it precedes everything). The *number* behind it is small.
-> **BREAKS — posture factor retrieved 2026-08-24 (full text, University of Hertfordshire repository).** The four images were bespoke/off-the-peg × **static (standing, facing the camera) / dynamic (walking towards the camera)**. Result, verbatim in substance: *there were no differences in ratings between the static and dynamic images for each suit, so the two ratings were collapsed into one*. **The fit effect did not depend on static versus moving presentation. On this evidence a static try-on render does not misrepresent the fit signal.** What the 2013 study did *not* test is posture *strength*; the authors raise it as the open question — answered by the follow-up: **Gurney DJ, Howlett N, Pine KJ, Tracey M & Moggridge R (2017), *Dressing up posture: the interactive effects of posture and clothing on competency judgements*, British Journal of Psychology 108(2): 436–451** (manuscript read in full). 86 raters, 4 models (2 m, 2 f, aged 19–22), faces blurred, no time limit; postures strong / neutral / weak (Carney et al. 2010 poses) × casual / smart (women: trouser suit / skirt suit); measures confidence, professionalism, approachability, high salary. **Clothing outweighed posture**: men, suit vs casual η² = .84; posture η² = .42; interaction η² = .08. **The neutral, natural pose was rated highest**, not the expansive *power pose*; a strong pose helped only men in casual clothes; for women the neutral pose won in every clothing condition, most of all in the skirt suit (women in a trouser suit were rated *below* the men on confidence and salary; in a skirt suit *above* them on professionalism, approachability and salary). The authors' conclusion: high-power poses cannot offset casual clothes; dressing smartly is the more reliable lever. **CHANGES for this system:** (1) the try-on render must show a **neutral, natural standing pose** — an expansive pose adds nothing over smart clothes and lowers the reading of a woman in every condition; (2) the register of the clothing (smart vs casual, K-KOH-*) is a larger term than anything the pose contributes, which supports scenario/formality running before composition (K-KOH-09). **Limits:** four models only, all young; competency measures, not attractiveness or *put-together*; still no womenswear fit manipulation. Male formal tailoring only. Womenswear is untested here — the same authors' companion work on female attire concerns provocativeness and found *negative* perceptions for senior women; the direction does not transfer. The manipulation is bespoke vs off-the-peg — cut plus tailoring details, not ease in isolation. Trustworthiness is untouched.
-> **CHANGES:** keeps fit's position at the top of the priority stack; removes our licence to tell the user that better fit transforms how they are seen. Honest phrasing: *reads quickly, without your face.*
+> **K-P0-01. Check practical fit for the wearer.**
+> The wearer's fit and comfort matter to whether the clothes are usable for her day. The short exposure in Howlett et al. describes the rating task and gives no universal priority order for assessing an outfit.
+> **BREAKS:** Howlett et al. detected no rating difference between the standing and walking photos of each suit and pooled them. The study used brief photos of one man and assessed observers' impressions of tailoring. It did not test how garments fit or feel in motion.
+> **Posture and competence:** Gurney DJ, Howlett N, Pine KJ, Tracey M & Moggridge R (2017), *Dressing up posture: the interactive effects of posture and clothing on competency judgements*, *British Journal of Psychology* 108(2):436–451, compared ratings of strong, neutral and weak poses and clothing conditions in photographs of four young models. A neutral pose received higher ratings in some comparisons, with results varying by clothing, model and rating scale. The prior comparison of clothing versus posture concerned men, and the exact sample, estimates and effect-size notation are unverified against the primary manuscript. It supplies no general pose requirement or measure of garment fit or wearer comfort.
 
 ## XI.3 Status register — coarse grain only
 
@@ -668,7 +663,7 @@ The meta-analysis covers 105 effects from 40 studies across 24 articles (N = 3,7
 
 **A note the corpus does not make:** the meta-analysis is co-authored by two of the three parties to the original dispute. That does not invalidate it, but it caps the independent weight it can carry.
 
-**FORCE:** `hint`, direction only. Magnitudes do not survive. **BREAKS:** it concerns the wearer's own cognition, not outfit quality or observer judgement. **It licenses no composition rule at all** — only the comfort veto and the wellbeing framing.
+**FORCE:** `hint`, direction only. **BREAKS:** this work concerns the wearer's cognition. It does not measure outfit quality, observer judgment, fit or comfort, and supplies no composition requirement.
 
 > **K-PER-05. Comfort veto.** Fabrics and silhouettes in which the person is physically or psychologically constrained fail the wearer level even with perfect composition. Constraint is visible from outside. Sensory constraints (will not wear wool against skin, will not wear heels) are **hard and permanent** in the profile.
 > **FORCE:** `hard`, **on the person's authority alone.** The enclothed-cognition literature does not carry this rule and is not cited in support of it: it concerns the wearer's own cognition, not outfit quality or observer judgement, and its meta-analysis is co-authored by two parties to the original dispute. The rule would stand unchanged if that literature vanished.
@@ -690,7 +685,7 @@ Fires when the outfit is overloaded. Any failure is repaired **before** output; 
 5. Formality spread ≤2 steps, or a declared and anchored high-low.
 6. Shine budget respected (≤1–2 surfaces).
 7. Pattern budget respected; print mix has a shared colour thread and differing scales.
-8. Visible layers ≤3.
+8. The visible layers work together in length, thickness and function.
 9. Every accent is echoed at ≥2 points, or is the single focus.
 10. At most one sprezzatura gesture.
 11. No termination point on the widest point of a zone (under a flattering intent).
@@ -698,9 +693,9 @@ Fires when the outfit is overloaded. Any failure is repaired **before** output; 
 13. Genre has a dominant; no leaderless mix.
 14. One trend element, not a full seasonal uniform.
 15. Fabric–silhouette contract holds in every slot.
-16. Scale (print, accessory mass, texture coarseness) matches the person's scale.
+16. Print size, accessory mass and texture coarseness are considered relative to the other visible details.
 
-**Status:** thresholds in items 1, 6, 7, 8, 10 are `[folkloric constant]`. The *structure* is sound; the numbers are conventions awaiting calibration.
+**Status:** thresholds in items 1, 6, 7, 10 are `[folkloric constant]`. The *structure* is sound; the numbers are conventions awaiting calibration.
 
 ## XII.2 The blandness floor (6 points) — **K-SYS-09**
 
@@ -851,19 +846,19 @@ For every one of these, a search for an originating source returns nothing. **Th
 
 **Do not read the presence of a K-ID as verification.** Force tags in classes P and I express judgement, not measurement.
 
-## Sourced — traced to a primary source, numbers verified
+## Studies and source limits
 
 | Claim | Source | Tier | Max force |
 |---|---|---|---|
 | Coordination optimum is mid-range, quadratic | Gray et al. 2014, PLoS ONE 9(7):e102772 | T1 (n=60 stimuli) | `default` |
-| Fit read in ≤5 s without a face; e²≈.04–.05 | Howlett et al. 2013, JFMM 17(1):38–48 | T1 | `strong` (architecture only) |
-| Horizontal stripes thin: 7.1% / 4.5% abstract, 5.8% 2D, 10.7% 3D | Thompson & Mikellidou 2011, i-Perception 2:69–76 | T1 | `hint` |
-| Stripes add nothing over a black garment (p=.26); luminance is the reliable lever; d=0.61 | Koutsoumpis et al. 2021, Perception 50(9):741–756 | T1 | `strong` (value) / `hint` (stripes) |
-| Stripe effect reverses at larger body sizes | Ashida et al. 2013; Imai 1982 | T1 (second-hand) | `hint` |
-| Belief–perception asymmetry on stripes | Koutsoumpis et al. 2026, PLoS ONE 21(4):e0347495 | T1 | `default` (language layer) |
-| Horizontal stripes read *wider* when one person is seen live and judged from memory (d = 0.63 vs vertical, 0.61 vs none) | Swami & Harris 2012, Soc Behav Pers 40(8):1239–1244 | T1 (abstract + secondary report) | `hint` — sign is regime-dependent |
-| Fit effect unchanged between static and walking images | Howlett et al. 2013 (full text) | T1 | `default` (render channel) |
-| Neutral pose rated above power pose; clothing register outweighs posture (η² .84 vs .42) | Gurney et al. 2017, Br J Psychol 108(2):436–451 | T1 (4 models, 86 raters) | `default` (render pose) |
+| Brief ratings of two suits with different cut and tailoring, on photos of one man with the face pixellated | Howlett et al. 2013, JFMM 17(1):38–48 | T1 for that task | `hint` for impressions |
+| Apparent height or width for striped squares, figures and mannequins in specific comparisons; exact percentages unverified | Thompson & Mikellidou 2011, i-Perception 2:69–76 | T1 for those tasks | `hint` |
+| Striped vs plain light-green dress, d = 0.61. Striped vs plain black dress in Experiment 1, p = .26, with no detectable difference in that comparison. Luminance and background are separate study conditions. | Koutsoumpis et al. 2021, Perception 50(9):741–756 | T1 for the photo comparisons | `strong` (value as a composition cue) / `hint` (stripes) |
+| Stripe effects may weaken with larger depicted bodies. Reversal is unverified. | Ashida et al. 2013; Imai 1982 (second-hand) | Stimulus-specific evidence | `hint` |
+| Reported belief–perception asymmetry, unverified against the original | Koutsoumpis et al. 2026, PLoS ONE 21(4):e0347495 | Unverified | K-LNG-04 follows the person's stated preference |
+| Higher size ratings for horizontal stripes in the live-encounter, memory-rating task, as reported in §VII.3 | Swami & Harris 2012, Soc Behav Pers 40(8):1239–1244 | Abstract and secondary report; exact estimates unverified | `hint` |
+| No detected rating difference between the standing and walking photos within each suit condition | Howlett et al. 2013 | T1 for those images | `hint` for impressions |
+| Competence judgments varied with clothing and pose. Exact estimates unverified. | Gurney et al. 2017, Br J Psychol 108(2):436–451 | Ratings of photos | `hint` for impressions |
 | Four dress-inference channels; perceiver is a model term | Hester & Hehman 2023, PSPR 27(4):414–433 | T2 (review) | `default` |
 | Coarse formality shifts wearer behaviour and perceiver physiology | Kraus & Mendes 2014, JEP:Gen 143(6):2330–2340 | T1 | `hint` |
 | Clothing affects the wearer — direction only, post-2015 evidence | Horton, Adam & Galinsky 2025, PSPB 51(2):203–221 | T1 (author-conflicted) | `hint` |
@@ -878,7 +873,7 @@ These are not false. They are the practitioner ground truth, and per the project
 
 ## Folkloric constants — invented numbers, uncalibrated
 
-`chroma budget 1–2` · `shine budget 1–2` · `visible layers ≤3` · `formality spread ≤2 steps` · `formality scale granularity 1–10` · `layout gesture ≈0.5 step` · `60-30-10 area split` · `interest floor ≥1 / ≥2` · `risk budgets 1 / 0–1 / 0–1 / 2–3` · `third piece migrates to accessories above ~26 °C` · `rule of thirds 1:2 / 2:1`.
+`chroma budget 1–2` · `shine budget 1–2` · `formality spread ≤2 steps` · `formality scale granularity 1–10` · `layout gesture ≈0.5 step` · `60-30-10 area split` · `interest floor ≥1 / ≥2` · `risk budgets 1 / 0–1 / 0–1 / 2–3` · `third piece migrates to accessories above ~26 °C` · `rule of thirds 1:2 / 2:1`.
 
 **Every one of these is a threshold a real garment is judged against, and none has been measured.** Until calibrated they are defaults, and the system must not present them to the user as facts.
 
@@ -995,7 +990,7 @@ The distillation of this theme into instructions an LLM stylist actually execute
 4. Give the outfit one readable silhouette and one focal point. Zero focus reads bland; two compete.
 5. Repeated elements group perceptually — repeat a colour, metal or texture at two separated points and the outfit reads as intentional. This is also how you control where the eye divides the body.
 6. Match intensity before matching hue. Closeness in chroma and lightness governs whether two garments agree; the hue relationship is secondary.
-7. **Lightness structure does the proportion work, not pattern.** Stripe direction is a weak effect and disappears entirely against a dark garment. Do not use stripes as a shaping tool.
+7. **Use visible lightness structure to support the intended line.** Treat stripe effects as conditional on the comparison and avoid using stripe direction to predict how wide a person will look.
 8. Pattern scale matters: small prints merge into a solid tone at distance, large blocks stay in contrast. Judge how it reads across a room.
 9. Texture contrast adds interest without adding another colour or pattern focus. Reach for it first when the outfit is too quiet.
 

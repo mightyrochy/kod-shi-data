@@ -11,7 +11,7 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[3] / "джерела"))
 from колір_тон import in_arc, ширина_дуги, дуга_в_дузі
-import colorspace as КП
+import колір_простір_перетворення as КП
 
 до, після = (json.load(gzip.open(ф, "rt", encoding="utf-8")) for ф in sys.argv[1:3])
 f = lambda x: float(x)

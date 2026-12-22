@@ -2,7 +2,7 @@
 from collections import Counter
 
 from . import запис, відтінки
-from .поняття import НЕВІДОМО, НЕ_ПЕВНИЙ
+from .поняття import НЕВІДОМО, НЕ_ПЕВНИЙ, НЕ_СТОСУЄТЬСЯ
 
 
 def _значення(поле):
@@ -14,16 +14,16 @@ _ПРІЗВИСЬКА = frozenset(_значення("nickname")["виведен�
 _ПОЛЯ = {
     "item_type": ("kind", "Garment or accessory kind or a specific nickname from the record."),
     "colour": ("colour", "Main colour: a colour family or a precise shade code from the record."),
-    "length": ("length", "Hem landmark on the body, for example mid_thigh for mini or mid_calf for midi."),
+    "length": ("length", "Landmark on the body at which the hem ends."),
     "cut": ("silhouette", "Shape of the garment."),
     "pattern": ("print", "Motif in the fabric, or none if she expressly asks for a solid item."),
     "texture": ("surface", "Surface relief of the material."),
-    "shine": ("shine", "Reflection of light; for sequins use trim=sequins."),
-    "trim": ("trim", "Added embellishment. Sequins are sequins; rhinestones and other shine are different."),
+    "shine": ("shine", "How much light the surface reflects."),
+    "trim": ("details", "Construction detail or added embellishment. Use its exact code even when it also reflects light."),
     "material": ("material", "Main material."),
     "fabric_type": ("fabric_type", "Specific kind of fabric."),
 }
-_ЧАСТИНИ = {"print": "motif", "trim": "what"}
+_ЧАСТИНИ = {"print": "motif", "details": "what"}
 
 
 def _коди(поле):
@@ -53,7 +53,7 @@ def _відповідає(поле, значення, шукане):
 
 def _прочитати(код, поле, місце):
     значення, збій = запис.поле_запису(поле, код[поле], місце) if поле in код else (None, None)
-    if збій or значення in (НЕВІДОМО, НЕ_ПЕВНИЙ) or isinstance(значення, dict) and НЕ_ПЕВНИЙ in значення:
+    if збій or значення in (НЕВІДОМО, НЕ_ПЕВНИЙ, НЕ_СТОСУЄТЬСЯ) or isinstance(значення, dict) and НЕ_ПЕВНИЙ in значення:
         return None
     return значення
 
@@ -99,3 +99,20 @@ def знайти(каталог, опис):
         if all(збіги.values()):
             варіанти.append(р)
     return варіанти, dict(без_коду)
+
+
+def вигляд(річ):
+    """Ознаки, за якими річ видно й шукають, — {(поле, код)} з її запису; колір — родиною. Чого запис не каже, того нема."""
+    вих = set()
+    for поле, _ in _ПОЛЯ.values():
+        факт = (річ.код or {}).get(поле)
+        значення = факт.значення if факт is not None else None
+        if поле == "kind" or значення in (None, НЕВІДОМО, НЕ_ПЕВНИЙ):
+            continue
+        if поле == "colour" and isinstance(значення, (list, tuple)):
+            значення = відтінки.ВІДТІНКИ[значення[0]["shade"]]["родина"]
+        elif поле in _ЧАСТИНИ and isinstance(значення, (list, tuple)):
+            вих.update((поле, частина.get(_ЧАСТИНИ[поле])) for частина in значення)
+            continue
+        вих.add((поле, str(значення)))
+    return frozenset(вих)

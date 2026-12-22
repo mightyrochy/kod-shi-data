@@ -16,7 +16,7 @@ def головна():
     sys.path.insert(0, str(корінь / "джерела"))
     import bridge as М
     import palettes as П
-    import colorspace as КС
+    import колір_простір_перетворення as КС
     import колір_річ as КР
     import колір_відношення as КВ
     базові = json.loads(gzip.decompress((корінь / "аудит/перевірка/кольори_9858/персони.json.gz").read_bytes()))

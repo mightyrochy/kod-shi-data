@@ -11,7 +11,7 @@ function створитиЗразок(тека, сцени, джерело = __d
   for (const {id, база} of сцени) {
     const місце = path.join(проби, 'нічні/20261112', id);
     fs.mkdirSync(path.join(місце, 'VIDPOVIDI/обмін'), {recursive: true});
-    fs.writeFileSync(path.join(місце, 'повтор.json'), JSON.stringify({версія: 1, жінка: {імʼя: id}, змінні: {}, сід: 3}));
+    fs.writeFileSync(path.join(місце, 'повтор.json'), JSON.stringify({версія: 1, жінка: {імʼя: id}, змінні: {YADRO: '1'}, сід: 3}));
     fs.writeFileSync(path.join(місце, 'база.json'), JSON.stringify(база));
   }
   return проби;

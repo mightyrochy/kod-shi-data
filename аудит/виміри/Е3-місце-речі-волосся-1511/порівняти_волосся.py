@@ -1,11 +1,13 @@
 # Вироки п.4 на фікстурах: python3 порівняти_волосся.py <тека джерел>
 import sys, json, os
 d = os.path.abspath(sys.argv[1]); sys.path.insert(0, d); os.chdir(d)
-import colorspace as cs, face_contrast as KC, face_features as FF, palettes as PL, суд_чеклісти as СЧ
+import face_contrast as KC, face_features as FF, palettes as PL, суд_чеклісти as СЧ
+import колір_простір_перетворення as cs
+import колір_простір_риси
 def F_hex(hair, source="uncontrolled"):
-    F = cs.features(cs.hx("#e8c4a8"), cs.hx(hair[0]), cs.hx("#5a7a8a"), джерело=source)
+    F = колір_простір_риси.features(cs.hx("#e8c4a8"), cs.hx(hair[0]), cs.hx("#5a7a8a"), джерело=source)
     for i, h in enumerate(hair[1:], start=2):
-        F = cs.перерахувати_рису(F, "волосся_%d" % i, cs.hx(h), kind="волосся")
+        F = колір_простір_риси.перерахувати_рису(F, "волосся_%d" % i, cs.hx(h), kind="волосся")
     F["_meta"]["protocol"] = source
     return F
 випадки = {
@@ -16,7 +18,7 @@ def F_hex(hair, source="uncontrolled"):
   "маска: смуга + маса": None,
   "model_hex два голоси": F_hex(["#8a4a2a", "#e0c890"], "model_hex"),
 }
-Fm = F_hex(["#3a2a20"]); Fm = cs.перерахувати_рису(Fm, "волосся_біля_обличчя", cs.hx("#c8a070"), kind="волосся")
+Fm = F_hex(["#3a2a20"]); Fm = колір_простір_риси.перерахувати_рису(Fm, "волосся_біля_обличчя", cs.hx("#c8a070"), kind="волосся")
 Fm["_meta"]["вхід"] = "zones"; випадки["маска: смуга + маса"] = Fm
 for н, F in випадки.items():
     src = F["_meta"]["protocol"]

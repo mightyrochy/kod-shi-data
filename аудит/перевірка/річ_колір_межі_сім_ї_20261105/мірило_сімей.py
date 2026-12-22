@@ -30,7 +30,7 @@ from pathlib import Path
 ДЖЕРЕЛА = КОРІНЬ / "джерела"
 sys.path.insert(0, str(ДЖЕРЕЛА))
 
-import colorspace as КП  # noqa: E402
+import колір_простір_перетворення as КП  # noqa: E402
 import колір_річ as КР  # noqa: E402
 import колір_тон as КТ  # noqa: E402
 import фід_каталог as ФК  # noqa: E402

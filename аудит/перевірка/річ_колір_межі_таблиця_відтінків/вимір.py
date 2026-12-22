@@ -7,7 +7,8 @@
 import hashlib, json, subprocess, sys
 from collections import defaultdict
 sys.path.insert(0, "джерела")
-import palettes as П, colorspace as cs, міст_основи as МО, словник_кольору as СК  # noqa: E402
+import palettes as П, міст_основи as МО, словник_кольору as СК
+import колір_простір_перетворення as cs  # noqa: E402
 ДО = "--до" in sys.argv
 осн, порядок = МО.ґратка_основ()
 сл_родини = {w for w in (dict((к, с) for к, с, _ in СК._ЗАПИСИ).get(к) for к in СК.КОД_СІМ_Ї_МОДУЛЯ.values()) if w}

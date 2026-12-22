@@ -1,0 +1,305 @@
+{
+  "джерело": "#5902, 17782, ж1_оціни_образ_6б, f6203ac54fed19aef1888d1cc8a6461532fbfcea",
+  "фото": [
+    {
+      "ід": "ф1",
+      "ширина": 600,
+      "висота": 800
+    },
+    {
+      "ід": "ф2",
+      "ширина": 600,
+      "висота": 600
+    }
+  ],
+  "питання": {
+    "free_text": "Чи поєднуються ці кольори між собою і чи підійдуть вони мені?",
+    "lang": "uk"
+  },
+  "речі_seed3_39": {
+    "items": [
+      {
+        "photo": "ф1",
+        "name": "Top with front stripe",
+        "slot": "top",
+        "kind": null,
+        "color": "olive",
+        "fabric": null,
+        "cut": null,
+        "length": null,
+        "length_cm": null,
+        "pattern": "solid",
+        "formality": "neat",
+        "in_outfit": true,
+        "frame": {
+          "left": 330,
+          "top": 150,
+          "right": 670,
+          "bottom": 540
+        }
+      },
+      {
+        "photo": "ф2",
+        "name": "Boots",
+        "slot": "shoes",
+        "kind": "boots",
+        "color": "burgundy",
+        "fabric": null,
+        "cut": null,
+        "length": null,
+        "length_cm": null,
+        "pattern": "solid",
+        "formality": "everyday",
+        "in_outfit": true,
+        "frame": {
+          "left": 530,
+          "top": 120,
+          "right": 600,
+          "bottom": 540
+        }
+      },
+      {
+        "photo": "ф2",
+        "name": "Boots",
+        "slot": "shoes",
+        "kind": "boots",
+        "color": "beige",
+        "fabric": null,
+        "cut": null,
+        "length": null,
+        "length_cm": null,
+        "pattern": "solid",
+        "formality": "everyday",
+        "in_outfit": false,
+        "frame": {
+          "left": 100,
+          "top": 120,
+          "right": 470,
+          "bottom": 540
+        }
+      }
+    ]
+  },
+  "оцінка_seed3_41": {
+    "answer": [
+      {
+        "about": {
+          "f6": "no_input"
+        },
+        "says": "I cannot judge whether these colors work together for you because the system has not measured their exact shades, which leaves me uncertain about the harmony of your olive top and burgundy boots."
+      }
+    ],
+    "verdict": "unknown",
+    "works": [
+      {
+        "about": {
+          "f1": "item"
+        },
+        "says": "The silhouette is clean as you have chosen the solid-color boots for your work occasion, but I cannot confirm if the color harmony meets your palette since the measurements are missing."
+      }
+    ],
+    "change": [],
+    "unknown": [
+      {
+        "about": {
+          "f6": "no_input"
+        },
+        "says": "The exact shades and location of your items remain unmeasured, so I cannot fully assess the color balance or how they sit near your face."
+      }
+    ]
+  },
+  "повтор_seed3_42": {
+    "answer": [
+      {
+        "about": {
+          "f7": "known"
+        },
+        "says": "You have chosen burgundy boots, which are the only item in your current outfit."
+      },
+      {
+        "about": {
+          "f6": "no_input"
+        },
+        "says": "Because I cannot see your top or other pieces of clothing in your photos, I do not know how these colors combine or if they will suit you."
+      }
+    ],
+    "verdict": "unknown",
+    "works": [
+      {
+        "about": "formality",
+        "items": [
+          "f2"
+        ],
+        "text": [
+          {
+            "about": {
+              "f4": "known"
+            },
+            "says": "The style of the burgundy boots fits the needs of a work occasion."
+          }
+        ]
+      }
+    ],
+    "change": [
+      {
+        "id": "add_top",
+        "items": [
+          "f2"
+        ],
+        "text": [
+          {
+            "about": {
+              "f5": "known"
+            },
+            "says": "Your current photos show only shoes, but your card mentions a missing top or bottom; please add a piece of clothing so I can check if the colors go together."
+          }
+        ]
+      }
+    ],
+    "unknown": [
+      {
+        "about": {
+          "f6": "no_input"
+        },
+        "says": "The system has no information on color measurements or where the items are located on you, which makes it impossible to judge the full look right now."
+      }
+    ]
+  },
+  "профіль": {
+    "skin": [
+      "#deb295",
+      "#d8a98c",
+      "#e2ba9f"
+    ],
+    "hair": [
+      "#e5cd99"
+    ],
+    "eyes": "#759087",
+    "ring": "#3f4f49"
+  },
+  "день": {
+    "occasion": "work"
+  },
+  "походження_кадрів": "Фігури сцени 6б з аудит/проби/рв6_стенд.js; кадри відтворено з рамок seed3_39.",
+  "кадри": [
+    {
+      "ф1": {
+        "ширина": 84,
+        "висота": 128,
+        "rgb_zlib": "eJzt3ctPGkEAx/H/s2lhl2X10JO1hsI8sWmLNdGe2oSYsot9/Qs++vDaIiTaiw+Upk1t0sR68tyZXaBkBRvZCWyyv+SbyWRdYD7uAsbLnJ91ztPa5cWvy4vfuj9jjWM/NtIkX7o3+t6y7y91824+emM9yr/SJF9ajxU1WSjeWngQVBxrvPrYCTTqpW+4bFbOcemOHSu7dNHl5Xw4J4szTM5yOWOw4Aln4ywyWjlYuXSpsKnIxYlzlSOYE0xsLiyDMWkRvUKbSqtbvNWajeu15YvSJWWHySyVNpGOqajMCe5wkWfCZSKvJkYX78R5OBO25Fl1udW8xG0VZVlKM5Rl/jNGGnoC1TGaISxbYjZhFmMZZtIe955XV0fdmUxkyo9mZWVOVOblk16V0WOkoSfoyT1emWNP79Olebk0Jx7fNXrd49qFepuLfIG61Y2N9Van9uXQaxjLbxzWGwdq9D8fvGkdVTe2C1T9qg3yY6VvQumUSPbF9k59/8zfbXutU7PVWh1v96S+/6O6+bFA7STatz7V9376jWOveWK2WvPUa7Tre9+rmx9gn7oadthhhx122GGHHXbYYYcddthhhx122GGHHfYkBDvssMMOO+ywww477LDDDjvssMMOO+yww56EYIcddthhhx122GGHHXbYYYcddthhhx122JMQ7LDDDjvssMMOO+ywww477LDDDjvssMMOexKCHXbYYU+V/fnWjr935jWOa3q1JnvZPK012n4S7WoxTpFYa9vv3+1/e908fNVqG+14XY3No7dfO2tbyp5Lll3kSsKVywXxbFGsCLnCu62OHiMNPW3gSRZX2MNVLpaLJR5rowSjOUqtJkJYlGbUnU90GRJO6Ogx0tDTuk9yh5Kg0m1G7rDYmwUYjAiHcW0PsqnMkbJjMCrz6vNE74vRnUyf3E/vhKKvhVOSblHOUP2rsPUb4fox0nUnWGE03Gxl2t7BGHf+bVYi7eBIeDz4CujNo0f6Dw8nwY/YwMnhj1jwzOE5ROaJ4T1WDGb334yDNDb6SGRCRx9BCKF4Jesbc7Il6xsT9kmp03nP678S+39EpSanb0/fPa/tRO/GqLc7nPZipsDXuzHqSw97qoI93XZuEZlLT73P+az6guNcbzibnnp77Or/Dv0F/4EXqA==",
+        "ядро": {
+          "ліво": 97,
+          "верх": 97,
+          "право": 903,
+          "низ": 903
+        }
+      },
+      "ф2": {
+        "ширина": 112,
+        "висота": 128,
+        "rgb_zlib": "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",
+        "ядро": {
+          "ліво": 97,
+          "верх": 97,
+          "право": 903,
+          "низ": 903
+        }
+      }
+    },
+    {
+      "ф1": {
+        "ширина": 16,
+        "висота": 128,
+        "rgb_zlib": "eJzt189LwmAcx/F/M0c/nMsff4A03fbsmZeiH3QJnDukm+4QFHbJfhwK0kOUKaURQf5ATSuisFvH3BS3ORcMgjp84cXn8rx5eK5P/7XVB7+p7crHc9OVr893V/azkitheiZMe6xrZ5zyQsAOCUE+NuC3Q9hrx2lITvDqSA77DLFFO4wpjP08Duj85p6JEkyEMHbEE2EImpkdLMsSyNSvK9KGLE2uIq4piVUlsZkWV+LLUWT0mbuenVrtqtWeetvdeXiTTk6X2AUkUMM+Vao5qKeKj+lKO36Qo9n5cS+XGw6a8nU9U30Sc4fQQw899NBDDz300EMPPfTQQw/9H/eluoOGXKxlKh0xZ/nvKzdtBx2l3FLvXxJHx+Y+WbiaartQTOYvlYvyVnaX5rzjnhFCDA5NribICkEOB1g82FHsBPE+hEnEj1hOBdJOi3VOt5kX6ZfoMclqL7E8BmFqGt+w//nZAPw3KEa5QkfnXDk/23PlG/atqL8=",
+        "ядро": {
+          "ліво": 97,
+          "верх": 97,
+          "право": 903,
+          "низ": 903
+        }
+      },
+      "ф2": {
+        "ширина": 21,
+        "висота": 128,
+        "rgb_zlib": "eJzt00FLwzAYxvGDVx1OhqB33aCtzh5EJpKbE8WTFy+KSpW52c+hXdu4ljaxl6VJFf2YtvoJ3t3EB/7k9sublCYSZYQQQgghhBD6H/FM81xHwsTNutgmOhQVzwzPaDDOmzWQZZCpKFVhqmgnz5sdnt9UOv/Iy8/EfJEvnulYqsndxLu48i5viIfXgdBJodjWrrO00l9eI3LzIiteqLOd/cPVzmBzg/bNcxUKxYvq1HIPWu3BOplPxbzm57Z71GqzDo3Hoqynz6QZseH1tnVr9WnTG14mQj+xk4eeM3b2qHz6w/2ad+2xTZ5e/3Iz+cudR3uB6epVGp8N77v2yHaJvH4sNX/32bHXs+jTwcHBwcHBwcHBwcHBwcHB/x7/BgnYnQw=",
+        "ядро": {
+          "ліво": 97,
+          "верх": 97,
+          "право": 903,
+          "низ": 903
+        }
+      }
+    },
+    {
+      "ф1": {
+        "ширина": 84,
+        "висота": 128,
+        "rgb_zlib": "eJzt3dtP21YcB/C/clIaUsW50U7TNHWEOr4d2+GtpeKhKxs8dAmwtetomTQNVsKl3bS2QANrRbkFGmPAcULuCSO87diQDMZAgVwcj5/01dGJldvHv3Ps5OWcbHwzC4FAIBAIpD6R9Mh6Do/IBsWoM7CVUeV0TErHokbFEHguvoXVheR2KZ8o5eKlXMqQGGJPK9GDgrqxOjv8wzc/PesfedZnSJqszqhSRt0sFZJvXo12dX3W0Wnp9Fm9pMVLXjvWHn/4n8dPP99y9hPOemdLk8iJaE6VM4qc393OpeSxsSGSclIswfudnOhEoudy4fTwAu63s/4bSGi/UJpVcQzfLCaVpBoZGuy55bVygocT3Czv0OO8XDjkRMiFkBshJ48IxBPcRdKkusc2/8JVlxbu3ev0km2838PyrkuTK9GxTkrw0KKHFR2s6GJFd/VpuFrV7mIHxXh4bpwXbvgYO8KfW7O6bHdgPuLtNNNG0W00Zf0nvnJ7ulNuGwrH6nxiq5RTf/k5SLEOCtm1cY6OVxwPeKIGvgvXnUbEnV5/90D/nUBfd7Dvrp7uwFFb6dwNnDiO2zrOaL2VKknFpGJG3Y2tfT/Ug8e5Nj2FOozzE3XH05x3+xiiP/Ti0Up68P3O4KJSfRpQblmf4NJ+VpE25u/f577stNZxnP/7cie4acb2YHR84N12YG7t2/B69akfWdJb7ZcqvoPvZ9XFhWlRbCdpG/I3Cl62X+8dCw2+V4Jv1wPzH6tPXe1YrRX9IB8L/frI57OzeIKLTqaGu5hZ7PiSXkwpuV3pu2APSdlYQftiHHJxqM7TvOXsqlxIKtFI+KsHrPd2G6r3Za2V7fjidpBPhp4//uLWJ0JXe3PgrWMv5RIvJoc7fTYkNqnoLWOP4n/i0xNPvKT1CtuvXT27NuanJ4avZN3BDnawgx3sYAc72MEOdrCDHexgBzvYwQ52sIMd7GAHO9jBDnawgx3sYAc72MEOdrCDHexgBzvYwQ52sIMd7GAHO9jBDnawgx3sYAc72MEOdrCDHexgBzvYwQ52sIMd7GAHO9jBbnb7+OC7neBcJBDeqD7/C7vt6+dTQx8SA/NS8E+5+pjazvEOTnBRLNE78mPw9cLD32Ye/j5bfUxtLy9q7aL5m6T4OSV8Sgs3j8KX29OdcmtqOyN4GN7F83YB2RFnv+jLTW3XxjzCrVZ6RnAzglNb4FqoNua2o6ORj+G0tpp95chRRzsz5Q6LThw3e931+X74WQ5OX8+c01YmrzYmt9cUsIMd7JdLOra5n9udmnjqJW2c6Clfhc5J5TsYdqLqZ/+4n1enJvU1mf2uKm6vhL7TBFHLHiutYy/l45OhJx0dFnwnpVnHOWFYgmFwe6g2vT0bl/MJRZGWlxf/WF16s3J+PrxaX52beT3KsZ6GrszfLHs0q2pbJu2lcdS9dGwvrZyVYkopFRLR9TDLuiu/xMxt17dWyahRfcOsc6LtO1NIKpGlWYarZXOZ1rFfYHbg81NMqevLbxntz1cDdyEBO9jBbrRd21ysmFYiKzPaBnCCkxNdhsQ4+87a0gx5m/BR10mDYogdJ7e7FZNXpidGXk49fTk1bEj+Bp5ZzvU=",
+        "ядро": {
+          "ліво": 97,
+          "верх": 97,
+          "право": 903,
+          "низ": 903
+        }
+      },
+      "ф2": {
+        "ширина": 113,
+        "висота": 128,
+        "rgb_zlib": "eJztnetv01YYh/+6MQplDKpmK7QTYVzashamidIL1QSDpE1iJ6FxnEsbx0loWlrRoSG+IChDY2UD1saJUwrUubRJmjJgf8LOsUMH0vZlceTU+kmPjk4U6Zz46fumts95HZc/6gIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAECDcfDiOB9z0r7g9IsEfcd31hB3cOk9RfPAEDjB5Y+5/HGGi7KcQFr9Z+E0xB0MP/CG4qAIGuMqTk5PHBwdk7QOv9aP0CmMPupG+hTHAzOeUNIbSnhC0+7QjDuUJLChGX0hY5Lx6RThaSaUdNK8MP7wGwETEG3sxNDgwPdD340OnR8eHhwZHhgdPD86OKAXI0MDI8MXRobOk/EvDpOXFy6OXmS5sCm/TklWeoOxKz9cPta294zlk9OWvScs+09bPu1u30P6enFKpVsdttvScqJ9f2+XxTvBO3lzKnUH45dstpNHD/Z3tp7pOtDb9Xlf54G+o63fdH6mJ10H+jpbCf2dB3uOHu7/usvjC7rMqNTFCWwwccl25aRlT8+R1p6Olt4v9/Ucoa3u9HTs6+1oOdPRcvqLfb3WDrcvYMrEp0pD1y/b7X1fHew/3t5vPXTuWFv/8bZz1raz1sN6cY5wjAzYftba9q31UB/pd1tZEqVmVMrwUfu1SHz2Run570rmt7z8KJ9ZyslLucxjRX6stVpnp69kPnr50Vvyv79V65CWjvwov/pEWl7y+MOmPI9ieNHmnUrOL/xVer5VkLeL6de0zZC2WtSdbLWYqRak15trr17IHv+kiZVOz918U5Q31qVSbqWiSGUlVVmnra6QwdPlnLSlrJC/3dqq5PFPORtwmWY4RKmdROnczbcb8qaSLudXtnJSJZfaUtIV2tGTcj5dyVOl1Xz2JVVq2ii1X6NK3xXl8kdKJX2hSrWRc6mKkq4W16ZvLJCpGdOdR+0k/ttiliit1JRKjYjSf8JVSb0prc4v3LJ5J6FUL6V/bq7O3fwRSqEUSqHUHEAplDY/UAqlzQ+UQmnzA6VmUnqDKp1i+A+Xns2g17DbJkTpAlEaYfzX1U8iqK0ZVvaNi9Ls/IKW+Ako1StKZ+fn7N4Qw8fVfIdSHaL0wcPFMW+Q/UApw0FpHUo3sn8sP3F4A26/6KB7I6NQWqfS1xvZZ08fO68FWOKTjzl5KNVD6bMlhzfo4uPEp7rjNP7+G3V3Y7hSJ1UqUKW+BJRCKZRC6S4FSqG0+YFSKG1+oBRKmx8ohdLmx8Cbe6mnDzWlDDUZY+gtPij9/2zlpdKrFB+9PsaJLC3Rjbl4gYSr4UJ2r1ISqNuFbDgxa5sQ3HxULdE1Se2zUUrVQJXDsaTdJ7B+TWkUSuukms+E45pSEp9xVSnW8aG0OZVGav+eoLRutvPpcGzW7pti1afHaA8/MVwIlDYhUAqlzQ+UQmnzY+RJVCEzGZuxcRHm/dUTlNYJuSCdEmeucrVtkA51G4/hQkyg1OYTGCjVS2khE4knbT6a+C6OKsVe/Tqp5qVJIWHnplheIErHobQ+1Bv78q2f7lydCKtKRSitW+nKu9Lqg4e/XPEE3eraExJfhygtrd6/f9/uDjE1mTEs59WvdHFxccwdVgv0RHVXOZRCKZRC6a4ESs2k9E05+/ODe2NsmNbp+LU6HeOF7F6ldIpCSnkhcUFxjFyNBmjNI+vDeWl9gbpOcv/V3Xt37Z6Ak9Y7iwwSv84oVTJlRSpvPo8nZxxegaFL+RHDhex+pSvbJfnpk19dbq2YFFFan9Jc7bmmW8W12VkSqAEXj7LcuijnU3Si9Uy1IL98sezlw04uYYKnxxiqdKWSS5P0ryjL1bJ8+85tpzvC+EVX7TeSSL8hP5P0X/wNN4EBkA==",
+        "ядро": {
+          "ліво": 97,
+          "верх": 97,
+          "право": 903,
+          "низ": 903
+        }
+      }
+    }
+  ],
+  "ціле_фото": {
+    "ширина": 48,
+    "висота": 64,
+    "rgb_zlib": "eJztmdlTW3UUx/8Bxyl1qVZZS9EqdBlnfNDp2PHBsT5VfehCWQNFZRu2LGRXcQqtUw2rHWgISOvSTpmpTS2yVSqFAiEgLR3I1uzJzb1ZSUJf6rkhYGgycm+46IOZ+c5NHu45v889v9/vm9+5cVgeOmKK6f8ku1kDclg0K1/Iai2QIhi106rz2s1uRO+2GdYJNUbWE7chei9mciE6SLVJGMykXkKNcP3hkkjUWNvSwm9u4a2K29TIbBKtU2Pg2tzMXbutpYXX2MTu7v7aql8AKsyk2kxlfPChmDn3LbOKfozJzmLUnlwTk53Na6jhn2GEic7k5NBrM/++mZ1VxTjWcLZSMT/hd1qjmziIWsJM8okBwRdFkJMnLOQKaKsq4PDzBHWlnRML3bOGrhlt14wuqFm9ZFotbKji8HK4woK1EAiHx+HyaWN/SJcwI1kkzKz2YubpiQE6K7OWl8sTAkB+iGhsXi7/y+ILY/dg9E6ZolOmDGpaJZ5cENRXsLnZHAEtNIonKGDz86BQd27/4rObYQ2QWjZ+h3Wo/3I18zj/88L1MKE89yXTmgCJKqhptXhyMSIPCFJVM45fvyZZdlqj4BkZ6gWesOJEzwOpgOfmjZ7oeH4fvLoVPL9Kv4/xxHhiPDGeGE+MJ8YT44nxUMMzPi+RP4QzM2AEJdeIpxT/FU/H6J+dU0o4wENNgppSiO8++Nd5cEEXIzhdIayvhNEF+DUo4emKQEMUIWSTPCODvTWsE9AUrPRQ4fnZ3ByoQ7giwoMgVQ3zRNTneeh3yio/ZnKyoQtjcSKMAhOHT0q4wu5kQcfKyoRUZRUfBfodhBQP9I8uRK9Tzk6O98nu9s/JR65e+Q4aZHhAaOtICUKgM4X2H5JAqsmxPvWiHJKT75o1bkTvs1s8qPGxzzUy3FtScYTBPgkFJyUIKS4/Amvmsd8FqSCh26aH5CRhglWCxhk1qjw2g3xysKO9rrv7bJfkDClBSHt73fjoDQ9qgFSQkIoXQYFaOczQd0cjB9TEEF1N/rlWsAhRg9KmJyyDEkLs1NQkgpxW7bIXXfZhhIU6Ee1WkOAwiNamUwx2dPS1tv7W1rah+lrb+s+ft6gfuBAd5TD46ymHSTl1p+C5lLxt8fnbE/PjNtL2xJynX54b6ve6LHYybkNEsAx8bqv8pvSTl14pS91XmrJ3Q5Xv3l+4I3X0px/9SzbMGP1rw8g8RpXfi96SSOCpS1MyihNf31CAlLctQSoSwULaCp5Hfqy3vgGGgIGI8sQlXGSyH20ND2wWcXlVXlwicR7aM0nNuYW+JcRONQ8sSK/L+s3RbNqzyQTnqyQ5o/D5XV8d/tCNGbbCf8B8hO9+cGpHaklyOiGepPSiF9NYb75j0y06YctTiAQ/9za9WTVfs/8t2F8wEBGe4qT0z+L3lKcd0M7JPJSWyG7SeBwm1dRYCcxUwmuEYFZLBPz3hgeotSB70Hyun3phN9HirCzp5AxYb6sWRBkPvrm86LCkM2A+hDZX6JaXihqptaAozCfUEnuYHGotaNV8qvPjSPOsWRCF8wXr2eeynDuaVQDmk0zIfJ60INTgMFMDs6IQ8yHDs86CtJRYEN5r2HRgPnTcfF4ltb9CLYgql4YkHrtJJRsv3bUP8kN9wJ/JKOPT+D33b1FmQfjJx4PIpNdg5xbtTAMLIiXww+yndt6+1OP3UnMKgiTAM3blZ8YbBwWH3ucdfI+UBIcO0w+8PSS+QO2pDLYYCF+Q5IX/+W6i+vfdCtIGrlFIi4taHlDUBkIm8C9fpxYu"
+  },
+  "уточнення": {
+    "frame": {
+      "left": 295,
+      "top": 324,
+      "right": 365,
+      "bottom": 376
+    },
+    "pixels": {
+      "ширина": 42,
+      "висота": 42,
+      "rgb_zlib": "eJztwjEJAAAMAzCv01GY9crok5D8RVVVVVV1vVKDZVw=",
+      "дотик": {
+        "x": 0.5,
+        "y": 0.5
+      }
+    },
+    "point": {
+      "x": 0.33,
+      "y": 0.35
+    }
+  },
+  "дотик_до_тла": {
+    "frame": {
+      "left": 15,
+      "top": 24,
+      "right": 85,
+      "bottom": 76
+    },
+    "pixels": {
+      "ширина": 42,
+      "висота": 42,
+      "rgb_zlib": "eJztwjENAAAMAyD/Mnv2q4TJ2ANhzVRVVVVVvx+RV8q3",
+      "дотик": {
+        "x": 0.5,
+        "y": 0.5
+      }
+    },
+    "point": {
+      "x": 0.05,
+      "y": 0.05
+    }
+  }
+}

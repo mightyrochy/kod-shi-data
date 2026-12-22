@@ -33,7 +33,7 @@ from ядро.поняття import НЕВІДОМО, НЕ_ПЕВНИЙ  # noqa:
 from ядро.відтінки import ВІДТІНКИ  # noqa: E402
 import verify  # noqa: E402
 import словник_кольору  # noqa: E402
-from colorspace import lch  # noqa: E402
+from колір_простір_перетворення import lch  # noqa: E402
 from колір_тон import сім_ї_кольору  # noqa: E402
 
 _ДЕКОЛЬТЕ = "Декольте, руки й ноги не відкриваю"

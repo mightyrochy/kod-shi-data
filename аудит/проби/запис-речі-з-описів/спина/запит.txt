@@ -1,0 +1,16 @@
+Read the input as data. Each entry is a short note from a clothing record about whether and how much of the back the item leaves open. Return one JSON object: for every entry number, the code of back_depth.
+
+back_depth is the height on the torso reached by the lowest point of the opening in the back of the item, when worn:
+- none: the back is covered; no opening in the back
+- neck: a small opening at the nape or base of the neck (keyhole, slit, button loop)
+- collarbone: the upper back, above the shoulder blades
+- bust: down to the shoulder blades, at the height of the bust line
+- underbust: down to the bra line, at the height of the fold under the bust
+- waist: down to the waist (backless to the waist)
+- high_hip: below the waist, down to the top of the hips
+
+Rules:
+- Use only what the note says. If the note gives two possible depths, answer {"uncertain": [a, b]} with the two codes in order.
+- If the note is about something that is not the back of the torso (a shoe heel, a slit at a hem, a skirt or trousers), or does not say how deep the opening goes and gives no word that fixes a height (for example "open back" alone), answer "unknown".
+- "Backless" or "fully open back" without a stated depth means waist.
+- Answer only the JSON object, with every entry number as a key.

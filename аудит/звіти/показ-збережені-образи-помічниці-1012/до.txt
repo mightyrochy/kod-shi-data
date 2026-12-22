@@ -1,0 +1,8 @@
+# ДО: index.html main (збірка 00dd72759), тест_показу.js гілки
+# cd джерела && NODE_PATH=$PWD/node_modules node тест_показу.js ../index.html
+  ✗ стан помічниці несе число збережених образів — плитки «Усіх образів», на дроті `saved_looks` (17753)  →  [null,{"screen":"outfits","profile":{"name":"Марія","profiles_on_phone":2,"created":false,"colours_read":false,"face_answers_of_4":0,"portrait_photo":false,"full_length_photo":false},"case":{"saved":false,"unsaved_changes":true,"passport":"{\"sources\": {\"refusals\": {\"kind\": \"reading\"}, \"precipitation\": {\"kind\": \"reading\"}, \"event\": {\"kind\": \"default\"}}, \"season\": \"winter\"}","confirmed":false},"palette":{},"missing_to_build":["colours","height","shoulders","bust","waist","hips"],"outfits_on_screen":1,"saved_cases":0}]
+ВИКОНАНО ЗВІРОК: 1266 у 94 розділах · ✗ 1 (лише ця)
+
+# дріт стану помічниці на main: міст_помічниця.промпт(…, {екран: сценарій, образів: 0, збережених: 0, збережених_образів: 2})
+state: {"screen": "case", "profile": {}, "case": {}, "palette": {}, "missing_to_build": [], "outfits_on_screen": 0, "saved_cases": 0}
+вхід: []

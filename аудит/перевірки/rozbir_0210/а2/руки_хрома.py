@@ -1,7 +1,8 @@
 """А2: скільки кольору в образі кожної руки — кольорових речей (palettes._хроматична), середня C* і L* речей образу.
 Руки 3–4 — hex, які модель сама написала (вигадані речі); руки 1–2 — виміряний hex речей каталогу. Запуск із джерела/."""
 import json, gzip, glob, os, sys, collections as K
-sys.path.insert(0, "."); import colorspace as cs, palettes as P
+sys.path.insert(0, "."); import palettes as P
+import колір_простір_перетворення as cs
 Т = sys.argv[1] if len(sys.argv) > 1 else os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 МЕТ = ("намисто", "сережки", "кольє", "браслет", "каблучка", "прикраси", "брошка")
 Σ = K.defaultdict(lambda: [0, 0, 0, 0.0])   # рука → [образів, з кольором, кольорових речей, сума C]

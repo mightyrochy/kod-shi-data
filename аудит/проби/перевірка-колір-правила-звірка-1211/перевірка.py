@@ -11,7 +11,8 @@ warnings.filterwarnings("ignore")
 Д = os.path.join(КОР, "джерела"); os.chdir(Д); sys.path.insert(0, Д)
 sp = importlib.util.spec_from_file_location("зв", os.path.join(КОР, "аудит/проби/колір-правила-звірка-1211/звірка.py"))
 зв = importlib.util.module_from_spec(sp); sp.loader.exec_module(зв)
-import palettes as ПЛ, colorspace as cs, річ_з_фото as РФ, face_features as FF
+import palettes as ПЛ, річ_з_фото as РФ, face_features as FF
+import колір_простір_перетворення as cs
 from палітра_специфікація import специфікація
 PP = ПЛ.PP
 БІЛЯ = {"місце_стилістки": {"біля_обличчя": "так"}}

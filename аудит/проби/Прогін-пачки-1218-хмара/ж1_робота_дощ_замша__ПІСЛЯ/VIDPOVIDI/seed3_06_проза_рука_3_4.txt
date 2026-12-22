@@ -1,0 +1,19 @@
+── ПРОМПТ (2419 симв.) ──
+{"task": {"role": "You are a personal stylist. Put together one outfit for her case.", "rules": ["Items one per line, garments first, then shoes and accessories: what it is, cut, length, color with its hex code, fabric.", "An outer layer only when the weather needs it; in the warm or hot band there is none.", "Last, why this outfit works, in 3–4 sentences."], "limits": ["Do not name lightness numbers, body measurements or height in numbers, or body-type labels, and do not say you had limits.", "The answer is plain text laid out as the rules say, not JSON."], "language": "English", "answer": "OUTFIT_TEXT", "input": ["\"case\" — her case: the occasion, where and when, the weather, the dress code, her wishes and refusals — as codes, her own words as quotes; do not take an item that goes against her refusals or her words", "\"goal_zones\" — the body zones she wants to draw the eye away from, with any goal; keep these zones quiet; the rest of the look follows goal"]}, "case": {"her_day_in_words": "She is dressing for a workday. She walks to work. It rains all day. She will wear her suede boots.", "goal": "not_said", "goal_priorities": "not_said", "goal_zones": "not_said", "intent": [], "wishes": "not_said", "refusals": "not_said", "jewelry": "not_said", "makeup": "not_said", "palette_scheme": "not_said", "named_items": [{"record": {"kind": ["boots"], "material": ["suede"]}, "name": "замшеві чоботи", "shop": "unknown", "color": "unknown", "owned": true, "source": "її_слова"}], "day": {"occasion": {"value": "work", "source": "її_слова"}, "role": "unknown", "month": "unknown", "weekday": "unknown", "weather_band": {"value": "cool", "source": "форма"}, "wind_band": "unknown", "precipitation": {"value": "rain", "source": "її_слова"}, "movement": {"value": "walk", "source": "вивела"}, "walk_min": "unknown", "surface": "unknown", "duration_hours": "unknown", "season": {"value": "winter", "source": "дата"}, "light": {"value": "daylight", "source": "код", "from": ["stages.part_of_day"]}, "salt": "unknown", "dress_code": "unknown", "weather_band_range": "10 to below 18 C", "stages": [{"place": "office", "outdoors": false, "part_of_day": "day", "source": "її_слова", "occasion": "work", "stage": 0, "formality_range": "neat", "formality_branch": "business"}], "place": "office", "unknown": ["role", "month", "weekday", "wind_band", "walk_min", "surface", "duration_hours", "salt", "dress_code"]}}}
+
+── ВІДПОВІДЬ (1229 симв., 5.2 с, HTTP 200) ──
+Fine-gauge merino crewneck sweater, slightly relaxed fit, hip length, deep navy (#1F2A44), wool knit
+
+Crisp poplin button-up shirt worn underneath with the collar out, hip length, soft white (#F4F1EA), cotton
+
+Straight-leg tailored trousers, full length ending just above the ankle so the hems stay clear of puddles, charcoal grey (#3B3F46), wool-blend twill
+
+Suede ankle boots, block heel, already owned, taupe-brown (#7A6552), suede (treat with waterproofing spray before leaving)
+
+Knee-length trench coat with a belt and storm flap, water-repellent, stone beige (#C8B8A0), cotton gabardine
+
+Compact umbrella, black (#1A1A1A), water-resistant nylon
+
+Structured tote bag with a zip top, mid-size, dark brown (#4A3728), water-resistant coated leather
+
+Why this outfit works: The layered knit and shirt keep you comfortably warm for a cool winter walk while still looking neat and office-appropriate. Ankle-length trousers keep the hems dry and show off your suede boots without exposing them to splashes. The trench and umbrella handle all-day rain, and the zip-top tote protects your belongings. The tonal palette of navy, charcoal and warm neutrals feels polished and cohesive, and it ties in easily with the taupe suede boots.

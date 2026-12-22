@@ -1,0 +1,26 @@
+ПІСЛЯ — гілка claude/показ-замша-під-дощем, 10.12.2026.
+
+$ cd джерела && python3 -m unittest тест_інваріанти.Е2_ТекстКарткиЯдра.test_ворс_під_дощем_доходить_до_картки
+.
+----------------------------------------------------------------------
+Ran 1 test in 1.206s
+
+OK
+
+$ cd джерела && python3 ../аудит/звіти/показ-замша-під-дощем-1012/проба.py
+pool ['bag', 'boots', 'coat', 'top', 'trousers']
+Вирок
+   K-CRA-04 item_removable_no_metric_drops ('#1·07',) картка {}
+   K-WEA-07 weather_unknown ('#1·01',) невідоме {"weather_band": "cool"}
+   K-WEA-07 weather_unknown ('#1·02',) невідоме {"weather_band": "cool"}
+   K-WEA-05 pile_on_wet_road ('#1·06',) картка {"weather_band": "cool", "precipitation": "rain"}
+   K-WEA-07 shoe_type_unknown ('#1·06',) невідоме {"weather_band": "cool"}
+   K-WEA-07 weather_unknown ('#1·05',) невідоме {"weather_band": "cool"}
+   K-WEA-05 wet_protection_unknown ('#1·07',) невідоме {"weather_band": "cool", "precipitation": "rain"}
+f3 {"state": "item", "slot": "shoes", "label": "взуття", "item_type": "unknown", "color": "коричневий", "material": "шкіра", "surface": "короткий рівний ворс, як у замші, нубуку чи велюру"}
+pile findings [('f-o1-4', 'картка')]
+f3 {"state": "item", "slot": "shoes", "label": "взуття", "item_type": "unknown", "color": "коричневий", "material": "шкіра", "surface": "короткий рівний ворс, як у замші, нубуку чи велюру"}
+f12 {"state": "pile_on_wet_road", "items": ["f3"], "label": "у цієї речі короткий ворс, як у замші чи нубуку: на мокрій чи солоній дорозі він псується, тож перед таким днем її просочують від вологи"}
+f13 {"state": "stylist_choice", "items": ["f3"], "reason": "suede boots waterproofed beforehand", "finding": "f12"}
+
+Останні три рядки — запит картки з прийнятим стилісткою рішенням про знахідку: річ (f3) з ворсом, знахідка (f12) її словами, рішення стилістки (f13) про неї.

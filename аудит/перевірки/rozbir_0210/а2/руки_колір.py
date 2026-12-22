@@ -1,7 +1,8 @@
 """А2: руки 1–2 — колір на етапах (ідеї→ремонт→вибір), «схема вийшла», ΔE обраних речей до цілі слота, слово крамниці проти виміру.
 Запуск із джерела/: python3 ../аудит/перевірки/rozbir_0210/а2/руки_колір.py [тека]"""
 import json, gzip, glob, os, sys, math, collections as K
-sys.path.insert(0, "."); import colorspace as cs, palettes as P
+sys.path.insert(0, "."); import palettes as P
+import колір_простір_перетворення as cs
 Т = sys.argv[1] if len(sys.argv) > 1 and sys.argv[1] != "-v" else os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 МЕТ = ("golden", "silvery", "pearly")
 хр = lambda i: bool(i.get("hex")) and i.get("color") not in МЕТ and P._хроматична(cs.hx(i["hex"]))

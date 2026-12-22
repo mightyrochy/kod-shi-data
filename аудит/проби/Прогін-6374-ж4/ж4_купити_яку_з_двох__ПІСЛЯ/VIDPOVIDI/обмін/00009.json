@@ -1,0 +1,28 @@
+{
+ "версія": 1,
+ "запит": {
+  "model": "claude-sonnet-5-5",
+  "max_tokens": 4000,
+  "messages": [
+   {
+    "role": "user",
+    "content": [
+     {
+      "type": "text",
+      "text": "{\"task\": {\"role\": \"You read the description of an outfit and list its items as data.\", \"rules\": [\"One object per item — garment, shoes, bag, accessory, jewelry — in the order of the description, with its words and hex.\", \"One item carries one thing — of two alternatives list the first; a note in brackets is not an item.\", \"Slot \\\"accessory\\\" is for an item no other slot fits.\", \"\\\"is_outfit\\\" says whether the description is an outfit: no — when in place of items it has a refusal, a question or a note.\"], \"limits\": [\"Rely only on the input: do not invent what it does not contain.\", \"The answer is one JSON object following \\\"answer_schema\\\", without explanations and without ```.\"], \"language\": \"English\", \"answer\": \"ITEM_LIST\", \"answer_schema\": {\"is_outfit\": \"yes|no\", \"items\": [{\"name\": \"<what the item is>\", \"details\": \"<its cut, length and fabric>\", \"slot\": \"top|bottom|dress|set|outerwear|shoes|bag|scarf|headwear|belt|tights|socks|jewelry|earrings|collar_necklace|necklace|brooch|bracelet|ring|glasses|gloves|watch|swimwear|underwear|accessory\", \"color_hex\": \"<#rrggbb or null>\", \"worn\": \"<true, or false when the description says the outfit goes without it>\"}]}, \"input\": [\"\\\"description\\\" — the outfit description\"]}, \"description\": \"Heavy wool overcoat, single-breasted, knee-length to mid-calf, charcoal (#36454F), double-faced wool\\nChunky turtleneck sweater, relaxed fit, hip-length, oatmeal (#D8CBB8), merino wool\\nStraight-leg trousers, high-rise, full-length with a slight break over the boot, dark navy (#1F2A44), wool flannel\\nThermal base layer top, fitted, long-sleeved, thin, ivory (#F2EDE4), merino wool\\nInsulated ankle boots, lug sole, block heel, black (#1A1A1A), waterproof leather with shearling lining\\nWool beanie, close-fitting, cuffed, camel (#B88F5E), cashmere blend\\nLong scarf, oversized, wrapped at the neck, camel and cream (#C8A27A), brushed wool\\nLined gloves, wrist-length, black (#1A1A1A), leather with fleece lining\\nThick socks, calf-length, heather gray (#9A9A9A), merino wool\\n\\nThis outfit works because the layers trap warmth without bulk, which suits deep frost to cold weather. The soft neutrals of oatmeal, camel and ivory against deep navy and charcoal give a calm, cohesive palette that is easy to wear for any occasion. The long coat and straight trousers create one continuous vertical line, keeping the look polished and balanced. Waterproof, lined boots and gloves keep you comfortable and stable on cold, possibly icy ground.\"}"
+     }
+    ]
+   }
+  ],
+  "temperature": 1
+ },
+ "відповідь": {
+  "status": 200,
+  "contentType": "application/json",
+  "headers": {
+   "x-model": "claude:sonnet"
+  },
+  "body": "{\"content\":[{\"type\":\"text\",\"text\":\"{\\\"is_outfit\\\":\\\"yes\\\",\\\"items\\\":[{\\\"name\\\":\\\"Heavy wool overcoat\\\",\\\"details\\\":\\\"single-breasted, knee-length to mid-calf, double-faced wool\\\",\\\"slot\\\":\\\"outerwear\\\",\\\"color_hex\\\":\\\"#36454F\\\",\\\"worn\\\":true},{\\\"name\\\":\\\"Chunky turtleneck sweater\\\",\\\"details\\\":\\\"relaxed fit, hip-length, merino wool\\\",\\\"slot\\\":\\\"top\\\",\\\"color_hex\\\":\\\"#D8CBB8\\\",\\\"worn\\\":true},{\\\"name\\\":\\\"Straight-leg trousers\\\",\\\"details\\\":\\\"high-rise, full-length with a slight break over the boot, wool flannel\\\",\\\"slot\\\":\\\"bottom\\\",\\\"color_hex\\\":\\\"#1F2A44\\\",\\\"worn\\\":true},{\\\"name\\\":\\\"Thermal base layer top\\\",\\\"details\\\":\\\"fitted, long-sleeved, thin, merino wool\\\",\\\"slot\\\":\\\"top\\\",\\\"color_hex\\\":\\\"#F2EDE4\\\",\\\"worn\\\":true},{\\\"name\\\":\\\"Insulated ankle boots\\\",\\\"details\\\":\\\"lug sole, block heel, waterproof leather with shearling lining\\\",\\\"slot\\\":\\\"shoes\\\",\\\"color_hex\\\":\\\"#1A1A1A\\\",\\\"worn\\\":true},{\\\"name\\\":\\\"Wool beanie\\\",\\\"details\\\":\\\"close-fitting, cuffed, cashmere blend\\\",\\\"slot\\\":\\\"headwear\\\",\\\"color_hex\\\":\\\"#B88F5E\\\",\\\"worn\\\":true},{\\\"name\\\":\\\"Long scarf\\\",\\\"details\\\":\\\"oversized, wrapped at the neck, brushed wool, camel and cream\\\",\\\"slot\\\":\\\"scarf\\\",\\\"color_hex\\\":\\\"#C8A27A\\\",\\\"worn\\\":true},{\\\"name\\\":\\\"Lined gloves\\\",\\\"details\\\":\\\"wrist-length, leather with fleece lining\\\",\\\"slot\\\":\\\"gloves\\\",\\\"color_hex\\\":\\\"#1A1A1A\\\",\\\"worn\\\":true},{\\\"name\\\":\\\"Thick socks\\\",\\\"details\\\":\\\"calf-length, merino wool\\\",\\\"slot\\\":\\\"socks\\\",\\\"color_hex\\\":\\\"#9A9A9A\\\",\\\"worn\\\":true}]}\"}],\"usage\":{\"input_tokens\":2189,\"output_tokens\":577},\"stop_reason\":\"end_turn\"}",
+  "секунд": 3.127
+ }
+}

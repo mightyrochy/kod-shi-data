@@ -1,0 +1,79 @@
+"""Шлях підтверджених ознак від запису до відмови й запиту стилістки."""
+import unittest
+from copy import deepcopy
+from dataclasses import replace
+
+from ядро import запит, під_день, річ
+from ядро.записи_речей import вкласти
+from ядро.поняття import Факт, НЕ_ПЕВНИЙ
+from ядро.правила_речі.основа import збіг
+
+
+def _товар(місце, рядки, номери, мірки=None):
+    картка = {"id": "123", "слот": місце, "мірки_крамниці": мірки or {}}
+    запис = {"місце": місце, "код": {"shop_measurements": рядки},
+             "крамниця": ["shop_measurements"], "свідчення": {"shop_measurements": {"рядки": номери}}}
+    копія = deepcopy((картка, запис))
+    товар, = вкласти([картка], {"123": запис})
+    assert копія == (картка, запис)
+    return річ.читати(товар)
+
+
+def _мірки(товар):
+    return запит._рядок(1, товар, {"за": None})["shop_measurements"]
+
+
+class Свідчення(unittest.TestCase):
+    def test_взуття_не_приписувати_всім_розмірам_одне_число(self):
+        рядки = [{"what": "insole_length", "value": 23, "size": "36"},
+                 {"what": "insole_length", "value": 23.5, "size": "37"},
+                 {"what": "platform_height", "value": 2},
+                 {"what": "insole_length", "value": 29, "size": "49"}]
+        товар = _товар("взуття", рядки, [[3], [4], [5]])
+        мірки = _мірки(товар)
+        self.assertEqual(мірки["устілка"], {"by_size": {"36": 23, "37": 23.5}, "value": [23, 23.5],
+                                             "source": "крамниця", "unit": "cm"})
+        self.assertEqual(мірки["платформа"]["value"], 2)
+
+    def test_кілька_значень_без_привязки_до_розміру(self):
+        числа = [23, 23.5, 25.5]
+        рядки = [{"what": "insole_length", "value": в} for в in числа]
+        стара = {"устілка": {"value": 25.5, "source": "крамниця", "unit": "cm"}}
+        товар = _товар("взуття", рядки, [[2], [3], [4]], стара)
+        self.assertEqual(_мірки(товар)["устілка"], {"values": числа, "value": [23, 25.5],
+                                                   "source": "крамниця", "unit": "cm"})
+
+    def test_сумка_лише_підтверджені_рядки(self):
+        рядки = [{"what": "depth", "value": 7, "to_value": 9}, {"what": "width", "value": 25},
+                 {"what": "height", "value": 18}]
+        ширина = {"value": 26, "source": "крамниця", "unit": "cm"}
+        товар = _товар("сумка", рядки, [[3], [4]], {"ширина": ширина})
+        self.assertEqual(_мірки(товар), {"глибина": {"value": [7, 9], "source": "крамниця", "unit": "cm"},
+                                         "ширина": ширина})
+
+    def test_непевні_рядки_не_стають_заявою_крамниці(self):
+        рядки = [{"what": "insole_length", "value": 23, "size": "36"},
+                 {"what": "insole_length", "value": 25, "size": "36"},
+                 {"what": "platform_height", "value": -1}]
+        for номери in ([[2], [3], [4]], [[]], [[True]], [[-1]], [[2], [3], [4], [5]]):
+            self.assertEqual(_мірки(_товар("взуття", рядки, номери)), "unknown")
+
+    def test_відмова_за_обрисом_і_відкритістю(self):
+        пара = _товар("взуття", [], [])
+        код = {"toe_shape": Факт("open", "фото"), "toe_contour": Факт("square", "фото")}
+        пара = replace(пара, код=код)
+        for форма in ("open", "square"):
+            self.assertTrue(під_день.відмова(пара, {"речі": [{"toe_shape": [форма]}]}))
+        self.assertFalse(збіг(пара, {"toe_shape": ["square"], "material": ["suede"]}))
+        межі = Факт(НЕ_ПЕВНИЙ, "фото", межі=("round", "square"))
+        пара = replace(пара, код=dict(код, toe_contour=межі))
+        self.assertFalse(збіг(пара, {"toe_shape": ["square"]}))
+        self.assertTrue(збіг(пара, {"toe_shape": ["round", "square"]}))
+
+    def test_окремий_контур_заміщає_застарілу_форму(self):
+        пара = _товар("взуття", [], [])
+        код = {"toe_shape": Факт("round", "фото"), "toe_contour": Факт("square", "фото")}
+        пара = replace(пара, код=код)
+        self.assertTrue(збіг(пара, {"toe_shape": ["square"]}))
+        self.assertFalse(збіг(пара, {"toe_shape": ["round"]}))
+        self.assertFalse(збіг(пара, {"toe_shape": ["open"]}))

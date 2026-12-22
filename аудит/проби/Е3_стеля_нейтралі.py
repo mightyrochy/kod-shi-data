@@ -29,7 +29,7 @@ def головна():
     sys.path.insert(0, str(Path.cwd()))
     warnings.simplefilter("ignore")
     import колір_річ as КР, палітра_гамут as ПГ, фід_добір as ФД
-    from colorspace import lch
+    from колір_простір_перетворення import lch
     with gzip.open(каталог_шлях, "rb") as ф:
         каталог = pickle.load(ф)
     def розбіжність(lab):

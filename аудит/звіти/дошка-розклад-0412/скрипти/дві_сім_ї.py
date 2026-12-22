@@ -3,7 +3,8 @@
 Запуск: python3 аудит/звіти/дошка-розклад-0412/скрипти/дві_сім_ї.py <шлях до джерела/>"""
 import sys, json, collections as C
 sys.path.insert(0, sys.argv[1]); import os; os.chdir(sys.argv[1])
-import colorspace as cs, palettes as PL, колір_тон as КТ, дріт_моделі as ДМ
+import palettes as PL, колір_тон as КТ, дріт_моделі as ДМ
+import колір_простір_перетворення as cs
 from ядро import відтінки as В
 import вибір_палітри as ВП
 reg = В.ВІДТІНКИ

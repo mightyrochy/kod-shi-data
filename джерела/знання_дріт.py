@@ -7,7 +7,7 @@
 import json as _json
 
 from знання_речі import ВЛАСТИВОСТІ
-from colorspace import hx
+from ядро.вимір_кольору import hx
 import колір_річ as _КР_ТИП
 
 ОПИС = (
@@ -47,15 +47,6 @@ def _повне(річ):
 def _шлях(шлях, ключ):
     """Дописати ключ чи індекс до однозначного JSON Pointer."""
     return шлях + "/" + str(ключ).replace("~", "~0").replace("/", "~1")
-
-
-def додаток_бюджету(промпт):
-    """Уся винесена ціна нового знання лишається всередині чинного cap пулу."""
-    ключі = {поле: {к: р for к, р in (промпт.get(поле) or {}).items()
-                    if к in ("knowledge", "color_range")}
-             for поле in ("pool_keys", "item_keys")}
-    return dict(knowledge_legend=промпт["knowledge_legend"], join=ОПИС,
-                key_descriptions={к: р for к, р in ключі.items() if р})
 
 
 def _типові(секції):

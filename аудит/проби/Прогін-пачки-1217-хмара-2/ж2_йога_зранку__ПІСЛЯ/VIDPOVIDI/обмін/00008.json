@@ -1,0 +1,28 @@
+{
+ "версія": 1,
+ "запит": {
+  "model": "claude-sonnet-5-5",
+  "max_tokens": 4000,
+  "messages": [
+   {
+    "role": "user",
+    "content": [
+     {
+      "type": "text",
+      "text": "{\"task\": {\"role\": \"You read the description of an outfit and list its items as data.\", \"rules\": [\"One object per item — garment, shoes, bag, accessory, jewelry — in the order of the description, with its words and hex.\", \"One item carries one thing — of two alternatives list the first; a note in brackets is not an item.\", \"Slot \\\"accessory\\\" is for an item no other slot fits.\", \"\\\"is_outfit\\\" says whether the description is an outfit: no — when in place of items it has a refusal, a question or a note.\"], \"limits\": [\"Rely only on the input: do not invent what it does not contain.\", \"The answer is one JSON object following \\\"answer_schema\\\", without explanations and without ```.\"], \"language\": \"English\", \"answer\": \"ITEM_LIST\", \"answer_schema\": {\"is_outfit\": \"yes|no\", \"items\": [{\"name\": \"<what the item is>\", \"details\": \"<its cut, length and fabric>\", \"slot\": \"top|bottom|dress|set|outerwear|shoes|bag|scarf|headwear|belt|tights|socks|jewelry|earrings|collar_necklace|necklace|brooch|bracelet|ring|glasses|gloves|watch|swimwear|underwear|accessory\", \"color_hex\": \"<#rrggbb or null>\", \"worn\": \"<true, or false when the description says the outfit goes without it>\"}]}, \"input\": [\"\\\"description\\\" — the outfit description\"]}, \"description\": \"Seamless long-sleeve base top, close-fitting, hip length, deep charcoal (#36393F), stretch merino-blend jersey\\n\\nHigh-waisted full-length leggings, second-skin fit, ankle length, black (#1C1C1E), brushed-interior nylon-elastane\\n\\nZip-front fleece mid layer, relaxed straight cut, hip length, warm oatmeal (#CBB8A0), soft recycled fleece\\n\\nLong quilted puffer coat, straight cut with a hood, mid-calf length, dark navy (#1F2A44), water-repellent recycled nylon with a light down-alternative fill\\n\\nInsulated winter boots, ankle height, grippy sole, easy to slip on and off, dark taupe (#6B5E55), water-resistant suede-look leather with a fleece lining\\n\\nChunky knit beanie, snug fit, warm oatmeal (#CBB8A0), soft wool blend\\n\\nLong scarf, loosely wrapped, deep charcoal (#36393F), brushed wool\\n\\nLined gloves, close fit, wrist length, black (#1C1C1E), touchscreen-friendly softshell\\n\\nThick wool-blend socks, crew length, light gray (#B8BCC2), to wear on the way and swap for bare feet or grip socks in class\\n\\nRoomy tote or duffel for your mat and a change of layers, structured, medium size, dark navy (#1F2A44), coated canvas\\n\\nThis outfit is built for a cold winter morning where you need to stay warm outdoors and then move freely once you are inside. The base top and leggings stay smooth and stretchy for yoga, while the fleece layer and long puffer coat can come off in the studio and go back on afterward to keep you from getting chilled. The dark, calm palette of charcoal, black and navy has soft oatmeal accents that keep the look quiet, cohesive and easy to wear. Boots, hat, scarf and gloves protect against the frost, and everything is simple to remove at the studio door.\"}"
+     }
+    ]
+   }
+  ],
+  "temperature": 1
+ },
+ "відповідь": {
+  "status": 200,
+  "contentType": "application/json",
+  "headers": {
+   "x-model": "claude:sonnet"
+  },
+  "body": "{\"content\":[{\"type\":\"text\",\"text\":\"{\\\"is_outfit\\\":\\\"yes\\\",\\\"items\\\":[{\\\"name\\\":\\\"Seamless base top\\\",\\\"details\\\":\\\"Long-sleeve, close-fitting, hip length, stretch merino-blend jersey\\\",\\\"slot\\\":\\\"top\\\",\\\"color_hex\\\":\\\"#36393F\\\",\\\"worn\\\":true},{\\\"name\\\":\\\"Leggings\\\",\\\"details\\\":\\\"High-waisted, full-length, second-skin fit, ankle length, brushed-interior nylon-elastane\\\",\\\"slot\\\":\\\"bottom\\\",\\\"color_hex\\\":\\\"#1C1C1E\\\",\\\"worn\\\":true},{\\\"name\\\":\\\"Zip-front fleece mid layer\\\",\\\"details\\\":\\\"Relaxed straight cut, hip length, soft recycled fleece\\\",\\\"slot\\\":\\\"top\\\",\\\"color_hex\\\":\\\"#CBB8A0\\\",\\\"worn\\\":true},{\\\"name\\\":\\\"Quilted puffer coat\\\",\\\"details\\\":\\\"Long, straight cut with a hood, mid-calf length, water-repellent recycled nylon with a light down-alternative fill\\\",\\\"slot\\\":\\\"outerwear\\\",\\\"color_hex\\\":\\\"#1F2A44\\\",\\\"worn\\\":true},{\\\"name\\\":\\\"Insulated winter boots\\\",\\\"details\\\":\\\"Ankle height, grippy sole, easy to slip on and off, water-resistant suede-look leather with a fleece lining\\\",\\\"slot\\\":\\\"shoes\\\",\\\"color_hex\\\":\\\"#6B5E55\\\",\\\"worn\\\":true},{\\\"name\\\":\\\"Chunky knit beanie\\\",\\\"details\\\":\\\"Snug fit, soft wool blend\\\",\\\"slot\\\":\\\"headwear\\\",\\\"color_hex\\\":\\\"#CBB8A0\\\",\\\"worn\\\":true},{\\\"name\\\":\\\"Long scarf\\\",\\\"details\\\":\\\"Loosely wrapped, brushed wool\\\",\\\"slot\\\":\\\"scarf\\\",\\\"color_hex\\\":\\\"#36393F\\\",\\\"worn\\\":true},{\\\"name\\\":\\\"Lined gloves\\\",\\\"details\\\":\\\"Close fit, wrist length, touchscreen-friendly softshell\\\",\\\"slot\\\":\\\"gloves\\\",\\\"color_hex\\\":\\\"#1C1C1E\\\",\\\"worn\\\":true},{\\\"name\\\":\\\"Thick wool-blend socks\\\",\\\"details\\\":\\\"Crew length\\\",\\\"slot\\\":\\\"socks\\\",\\\"color_hex\\\":\\\"#B8BCC2\\\",\\\"worn\\\":true},{\\\"name\\\":\\\"Roomy tote\\\",\\\"details\\\":\\\"Structured, medium size, coated canvas\\\",\\\"slot\\\":\\\"bag\\\",\\\"color_hex\\\":\\\"#1F2A44\\\",\\\"worn\\\":true}]}\"}],\"usage\":{\"input_tokens\":2349,\"output_tokens\":680},\"stop_reason\":\"end_turn\"}",
+  "секунд": 3.634
+ }
+}

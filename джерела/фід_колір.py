@@ -8,8 +8,8 @@
 """
 import io, statistics
 from collections import defaultdict
-from colorspace import to_lab, lch, de00
-from колір_образу import нейтраль
+from ядро.вимір_кольору import to_lab, lch, de00
+from колір_річ import нейтраль
 from extract import reject_specular, reject_shadow, zone_stats
 import areas
 

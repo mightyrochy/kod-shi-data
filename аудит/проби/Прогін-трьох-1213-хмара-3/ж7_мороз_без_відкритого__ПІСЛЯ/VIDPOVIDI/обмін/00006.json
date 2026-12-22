@@ -1,0 +1,28 @@
+{
+ "версія": 1,
+ "запит": {
+  "model": "claude-sonnet-5-5",
+  "max_tokens": 4000,
+  "messages": [
+   {
+    "role": "user",
+    "content": [
+     {
+      "type": "text",
+      "text": "{\"task\": {\"role\": \"You are a personal stylist. Put together one outfit for her case.\", \"rules\": [\"Items one per line, garments first, then shoes and accessories: what it is, cut, length, color with its hex code, fabric.\", \"An outer layer only when the weather needs it; in the warm or hot band there is none.\", \"Last, why this outfit works, in 3–4 sentences.\"], \"limits\": [\"Do not name lightness numbers, body measurements or height in numbers, or body-type labels, and do not say you had limits.\", \"The answer is plain text laid out as the rules say, not JSON.\"], \"language\": \"English\", \"answer\": \"OUTFIT_TEXT\", \"input\": [\"\\\"case\\\" — her case: the occasion, where and when, the weather, the dress code, her wishes and refusals — as codes, her own words as quotes; do not take an item that goes against her refusals or her words\", \"\\\"goal_zones\\\" — the body zones she wants to draw the eye away from, with any goal; keep these zones quiet; the rest of the look follows goal\"]}, \"case\": {\"her_day_in_words\": \"She is going to work at the office. She walks to the office. It is minus fifteen outside. It is snowing. She wants a warm, closed look. She asks for winter boots and a coat in the look.\", \"goal\": \"unknown\", \"goal_priorities\": \"unknown\", \"goal_zones\": \"unknown\", \"intent\": [], \"wishes\": \"unknown\", \"refusals\": \"unknown\", \"jewelry\": \"unknown\", \"makeup\": \"unknown\", \"palette_scheme\": \"unknown\", \"named_items\": [{\"record\": {\"kind\": [\"boots\"]}, \"name\": \"unknown\", \"shop\": \"unknown\", \"color\": \"unknown\", \"owned\": false, \"source\": \"її_слова\"}, {\"record\": {\"kind\": [\"coat\"]}, \"name\": \"unknown\", \"shop\": \"unknown\", \"color\": \"unknown\", \"owned\": false, \"source\": \"її_слова\"}], \"day\": {\"occasion\": {\"value\": \"work\", \"source\": \"її_слова\"}, \"role\": \"unknown\", \"month\": \"unknown\", \"weekday\": \"unknown\", \"weather_band\": {\"value\": \"deep_frost\", \"source\": \"її_слова\"}, \"wind_band\": \"unknown\", \"precipitation\": {\"value\": \"snow\", \"source\": \"її_слова\"}, \"formality\": {\"value\": \"neat\", \"source\": \"вивела\"}, \"movement\": {\"value\": \"walk\", \"source\": \"вивела\"}, \"walk_min\": \"unknown\", \"surface\": \"unknown\", \"duration_hours\": \"unknown\", \"season\": {\"value\": \"winter\", \"source\": \"дата\"}, \"formality_range\": {\"value\": \"neat\", \"source\": \"код\", \"from\": [\"formality\"]}, \"light\": \"unknown\", \"salt\": {\"value\": true, \"source\": \"код\", \"from\": [\"weather_band\", \"precipitation\"]}, \"dress_code\": \"unknown\", \"weather_band_range\": \"below -8 C\", \"stages\": [{\"place\": \"office\", \"outdoors\": false, \"part_of_day\": \"unknown\", \"source\": \"її_слова\", \"occasion\": \"work\", \"stage\": 0, \"formality_range\": \"neat\"}], \"place\": \"office\", \"weather_scope\": \"All stated stages are indoors. Assess seasonal fabric separately from outdoor warmth and protection.\", \"unknown\": [\"role\", \"month\", \"weekday\", \"wind_band\", \"walk_min\", \"surface\", \"duration_hours\", \"light\", \"dress_code\"]}}}"
+     }
+    ]
+   }
+  ],
+  "temperature": 1
+ },
+ "відповідь": {
+  "status": 200,
+  "contentType": "application/json",
+  "headers": {
+   "x-model": "claude:sonnet"
+  },
+  "body": "{\"content\":[{\"type\":\"text\",\"text\":\"Fine-knit turtleneck sweater, relaxed straight cut, hip length, cream #E8DFD0, merino wool\\n\\nStraight-leg trousers, high waist, full ankle length, charcoal #3B3F45, wool blend with a soft lining\\n\\nThermal leggings worn under the trousers, fitted, ankle length, black #1C1C1E, merino jersey\\n\\nSingle-breasted coat, straight cut with a wide collar, mid-calf length, camel #B08A5B, dense wool blend with a quilted warm lining\\n\\nWaterproof winter boots, mid-calf height, lace-up with a grippy lugged sole, dark brown #3E2C23, water-repellent leather with a shearling lining\\n\\nThick socks, calf length, heather grey #8A8D91, wool blend\\n\\nBeanie, ribbed, close-fitting, sand #D9CDB8, wool\\n\\nScarf, oversized, long enough to wrap twice, burgundy #6E2A35, lambswool\\n\\nGloves, wrist length, dark brown #3E2C23, leather with a cashmere lining\\n\\nTote bag, structured, shoulder-strap length, dark brown #3E2C23, grained leather\\n\\nWhy this outfit works: Every layer is closed to the neck, wrists and ankles, so the cold and snow have no way in on the walk, and the coat, boots and gloves are all built for deep frost and wet streets. The merino and wool layers insulate well but come off easily, so the turtleneck and trousers alone look neat and polished once you are inside the office. The warm neutral palette of cream, charcoal and camel reads as calm and professional, with the burgundy scarf adding a single point of colour. The leather boots and bag are sturdy enough for salted, slushy pavements and still look put together at a desk.\"}],\"usage\":{\"input_tokens\":2328,\"output_tokens\":1360},\"stop_reason\":\"end_turn\"}",
+  "секунд": 12.438
+ }
+}

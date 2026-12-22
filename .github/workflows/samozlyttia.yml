@@ -1,64 +1,80 @@
 # Самозлиття документа й коду (ядро, «Документ без коду»; договір диспетчера, «Злиття»).
-# Після CI, рецензії, відповіді в треді чи за розкладом прилад з main обходить відкриті PR до main.
+# Завершення CI, вихід з чернетки, мітка «злити», сигнал рецензії й коментар бота будять обхід PR до main.
 # Спільне: автор mightyrochy, гілка цього репозиторію (крім copilot/…), PR готовий до рецензії, перевірки SHA голови
 # завершені з success/skipped. Документ зливається за переліком шляхів. Код поза закритими місцями зливається після
 # розбору тредів ботів, щойно на цьому SHA є рецензія Codex чи Copilot або спливло 30 хв від пізнішого зі старту
 # першого CI цієї голови й останнього виходу з чернетки. Причина відмови — у підсумку job.
 # Мітку «злити» від mightyrochy прилад звіряє з хронологією PR і журналом змін гілки GitHub. Нова голова робить
-# мітку застарілою (дошка 17101). «Рішення» і «злиття» беруть лише прилад з main; дані PR — з API.
-# Рецензії будять рішення окремим сигналом без checkout. Постановку мітки підхоплює наступний обхід.
-# Кожні 15 хвилин також перевіряємо закриті треди й голови, для яких міг сплинути час очікування рецензії.
+# мітку застарілою (дошка 17101). Job «злиття» бере лише прилад з main; дані PR — з API.
+# Розклад лишається запасним сигналом, зокрема для закриття тредів.
 # Злиття — squash з очікуваним SHA. Злиття токеном CI не будить push, тож крок сам викликає zbirka.yml з main до
 # злиття (pered) і комітом злиття (pislia); для коду — повний шлях (kod: true).
 name: самозлиття документа
 
 on:
   workflow_run:
-    workflows: [збірка показу, стенди обгортки, рецензія для самозлиття]
+    workflows: [збірка показу, стенди обгортки, перевіряльник коду, тести приладів, рецензія для самозлиття]
     types: [completed]
+  issue_comment:
+    types: [created]
+  repository_dispatch:
+    types: [samozlyttia-strok]
   schedule:
     - cron: '7,22,37,52 * * * *'
 
 permissions: {}
 
-# Черга — на рівні job, не процесу (наряд CI-самозлиття-черга, 15.11). Група процесу трималась і на час робочих процесів
-# `main` після злиття: 15.11 запуск 43717653213 злив PR о 13:31 і тримав її до 15:12 — його job викликаних процесів
-# чекали раннерів 8–51 хв за десятками збірок PR, а 190 запусків від PR за 13:02–15:14 GitHub скасував у черзі, і
-# жоден документ не злився сам. Тепер групу тримають лише `рішення` (своя) і `злиття` (своя) — по хвилині; job після
-# злиття — поза групами самозлиття (у своїх групах викликаних процесів). У кожній групі один запущений і один
-# очікуваний, новіший очікуваний витісняє старший. Очікуване `рішення` — завжди найновіше, тож після кожного
-# завершення CI на PR рішення стартує не раніше нього й обходить усі відкриті PR. `злиття` йде в порядку рішень
-# (`рішення` по одному), тож витісняє старше злиття лише злиття з новішим рішенням; кандидата, якого вже злито чи
-# змінено, `--злити` пропускає (стан, чернетка й голова звіряються перед злиттям). Запуск від `push` групи не займає:
-# `рішення` пропущено умовою, решту — за `needs`.
+# Черга. Job «злиття» — рішення й squash разом: обхід чекає машини один раз. Зайвий сигнал відсіює умова job: пропущений
+# job ні машини, ні місця в групі не займає. Група — на рівні job, не процесу (наряд CI-самозлиття-черга: група процесу
+# трималась і на час збірок `main` після злиття). У групі один запущений і один очікуваний, новіший очікуваний витісняє
+# старший; подія не губиться, бо кожен обхід читає всі відкриті PR уже після неї. Права запису — лише в job «злиття».
+# Строк рецензії: обхід називає найближчий строк серед PR, що чекають лише на нього (`strok`), і таймер один на всіх:
+# новіший скасовує старший, бо його строк порахований за всіма відкритими PR. Обхід після таймера другого таймера в тому
+# самому запуску не має; якщо PR на строку лишились, він будить новий запуск подією `repository_dispatch` (такі запуски
+# токен CI створює).
 
 jobs:
-  rishennia:
-    name: рішення
-    # Зняття чернетки CI не будить: PR, що вийшов з чернетки, бере найближчий обхід за розкладом (до 15 хв).
+  zlyttia:
+    name: злиття
+    # Відсів сигналу без машини. Голову, мітку, рецензії й треди прилад читає з API сам.
     if: >-
+      github.ref == 'refs/heads/main' && (
       github.event_name == 'schedule' ||
-      github.event.workflow_run.event == 'pull_request' ||
-      github.event.workflow_run.event == 'pull_request_review' ||
-      github.event.workflow_run.event == 'pull_request_review_comment'
-    permissions:
-      contents: read
-      pull-requests: read
+      github.event_name == 'repository_dispatch' ||
+      (github.event_name == 'issue_comment' &&
+      github.event.issue.pull_request && github.event.issue.state == 'open' &&
+      github.event.issue.user.login == 'mightyrochy' && github.event.comment.user.type == 'Bot' &&
+      contains(fromJSON('["chatgpt-codex-connector[bot]","copilot-pull-request-reviewer[bot]"]'), github.event.comment.user.login)) ||
+      (github.event_name == 'workflow_run' && github.event.workflow_run.head_repository.id == github.repository_id &&
+      (contains(fromJSON('["pull_request_review","pull_request_review_comment"]'), github.event.workflow_run.event) ||
+      (github.event.workflow_run.event == 'pull_request' &&
+      (github.event.workflow_run.path != '.github/workflows/samozlyttia-retsenziia.yml' ||
+      (github.event.workflow_run.conclusion == 'skipped' &&
+      (github.event.workflow_run.display_title == 'готово до рецензії' ||
+      (github.event.workflow_run.display_title == 'мітка злити' && github.event.workflow_run.actor.login == 'mightyrochy'))))))))
+    permissions: &prava-zlyttia
+      contents: write
+      pull-requests: write
       issues: read
       actions: read
       checks: read
       statuses: read
-    concurrency:
-      group: самозлиття-рішення
+    concurrency: &cherha-zlyttia
+      group: самозлиття-документа
       cancel-in-progress: false
     runs-on: ubuntu-latest
     timeout-minutes: 10
-    outputs:
-      kandydaty: ${{ steps.rishennia.outputs.kandydaty }}
-      stari: ${{ steps.rishennia.outputs.stari }}
-    steps:
+    outputs: &vykhid-zlyttia
+      strok: ${{ steps.rishennia.outputs.strok }}
+      zlyto: ${{ steps.zlyttia.outputs.zlyto }}
+      kod: ${{ steps.zlyttia.outputs.zlyto_kod }}
+      zlyti: ${{ steps.zlyttia.outputs.zlyti }}
+      pered: ${{ steps.zlyttia.outputs.pered }}
+      pislia: ${{ steps.zlyttia.outputs.pislia }}
+    steps: &kroky-zlyttia
       - uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5 # v4.3.1
         with:
+          ref: ${{ github.sha }}
           persist-credentials: false
           sparse-checkout: |
             джерела/прилади/документ_без_коду.py
@@ -71,41 +87,50 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: python3 -I джерела/прилади/документ_без_коду.py --рішення
 
-  zlyttia:
-    name: злиття
-    needs: rishennia
-    if: (needs.rishennia.outputs.kandydaty != '' && needs.rishennia.outputs.kandydaty != '[]') || (needs.rishennia.outputs.stari != '' && needs.rishennia.outputs.stari != '[]')
-    permissions:
-      contents: write
-      pull-requests: write
-      issues: read
-    concurrency:
-      group: самозлиття-документа
-      cancel-in-progress: false
-    runs-on: ubuntu-latest
-    timeout-minutes: 10
-    outputs:
-      zlyto: ${{ steps.zlyttia.outputs.zlyto }}
-      kod: ${{ steps.zlyttia.outputs.zlyto_kod }}
-      zlyti: ${{ steps.zlyttia.outputs.zlyti }}
-      pered: ${{ steps.zlyttia.outputs.pered }}
-      pislia: ${{ steps.zlyttia.outputs.pislia }}
-    steps:
-      - uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5 # v4.3.1
-        with:
-          persist-credentials: false
-          sparse-checkout: |
-            джерела/прилади/документ_без_коду.py
-            джерела/прилади/запуск_python.py
-          sparse-checkout-cone-mode: false
-
       - name: squash з sha голови
         id: zlyttia
+        if: steps.rishennia.outputs.kandydaty != '[]' || steps.rishennia.outputs.stari != '[]'
         env:
           GH_TOKEN: ${{ github.token }}
-          KANDYDATY: ${{ needs.rishennia.outputs.kandydaty }}
-          STARI: ${{ needs.rishennia.outputs.stari }}
+          KANDYDATY: ${{ steps.rishennia.outputs.kandydaty }}
+          STARI: ${{ steps.rishennia.outputs.stari }}
         run: python3 -I джерела/прилади/документ_без_коду.py --злити
+
+      - name: PR на строку лишились → новий запуск поставить таймер
+        if: github.job == 'zlyttia-pislia' && steps.rishennia.outputs.strok != ''
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh api -X POST "repos/$GITHUB_REPOSITORY/dispatches" -f event_type=samozlyttia-strok
+
+  tajmer:
+    name: злиття · таймер
+    needs: zlyttia
+    if: needs.zlyttia.outputs.strok != ''
+    permissions: {}
+    concurrency:
+      group: самозлиття-таймер
+      cancel-in-progress: true
+    runs-on: ubuntu-latest
+    timeout-minutes: 32
+    steps:
+      - name: дочекатися строку рецензії
+        env:
+          STROK: ${{ needs.zlyttia.outputs.strok }}
+        run: |
+          sekund=$((STROK + 5 - $(date +%s)))
+          if (( sekund > 0 )); then
+            sleep "$sekund"
+          fi
+
+  zlyttia-pislia:
+    name: злиття
+    needs: tajmer
+    permissions: *prava-zlyttia
+    concurrency: *cherha-zlyttia
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    outputs: *vykhid-zlyttia
+    steps: *kroky-zlyttia
 
   # Робочі процеси `main`, які будить push злиття: згортання дошки й публікація.
   # `стенди обгортки` документ не будить (його шляхи для приладу — «ні»; звіряє тест приладу).
@@ -115,7 +140,7 @@ jobs:
     if: needs.zlyttia.outputs.zlyto == 'true'
     # Межа — права всіх job викликаного процесу: публікація, пошук перевіреного дерева й погодження живого. Вужча межа —
     # startup_failure всього процесу без жодного job, навіть коли job викликаного пропущено умовою.
-    permissions:
+    permissions: &prava-zbirka
       contents: write
       actions: read
       pull-requests: read
@@ -125,3 +150,15 @@ jobs:
       pislia: ${{ needs.zlyttia.outputs.pislia }}
       kod: ${{ needs.zlyttia.outputs.kod == 'true' }}
       zlyti: ${{ needs.zlyttia.outputs.zlyti }}
+
+  zbirka-pislia:
+    name: збірка показу після злиття
+    needs: zlyttia-pislia
+    if: needs.zlyttia-pislia.outputs.zlyto == 'true'
+    permissions: *prava-zbirka
+    uses: ./.github/workflows/zbirka.yml
+    with:
+      pered: ${{ needs.zlyttia-pislia.outputs.pered }}
+      pislia: ${{ needs.zlyttia-pislia.outputs.pislia }}
+      kod: ${{ needs.zlyttia-pislia.outputs.kod == 'true' }}
+      zlyti: ${{ needs.zlyttia-pislia.outputs.zlyti }}

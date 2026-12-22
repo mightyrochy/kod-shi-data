@@ -8,7 +8,9 @@
 import hashlib, itertools, json, math, subprocess, sys
 from collections import defaultdict
 sys.path.insert(0, "джерела")
-import palettes as П, colorspace as cs, міст_основи as МО, словник_кольору as СК, колір_образу as КО  # noqa: E402
+import palettes as П, міст_основи as МО, словник_кольору as СК, колір_образу as КО
+import колір_простір_перетворення as cs
+import колір_простір_стеля  # noqa: E402
 import verify as V, колір_тон as КТ  # noqa: E402
 from колір_простір_перетворення import de00  # noqa: E402
 JND = КТ.РЕЄСТР["поріг_помітності"]["val"]
@@ -30,7 +32,7 @@ for сім, в in П.СІМ_Ї.items():
         for L in Ls:
             if L < L_МІН.get(сім, 0.0):
                 continue
-            ст, _ = cs.c_max_поверхня(L, h)
+            ст, _ = колір_простір_стеля.c_max_поверхня(L, h)
             верх = min(МО.МЕЖІ_ПРОСТОРУ_C[1], ст if ст else МО.МЕЖІ_ПРОСТОРУ_C[1], 2500.0 / max(L, 1e-6))
             if верх < МО.МЕЖІ_ПРОСТОРУ_C[0]:
                 continue

@@ -1,7 +1,8 @@
 """Кластери кадру ювелірних речей із кодом металу: слово моделі зору й тон металу за вікном (дерево до кроку 29)."""
 import sys, collections
 sys.path.insert(0, "джерела")
-import palettes as П, фід_каталог as ФК, фід_збагачення as FZ, colorspace as cs  # noqa
+import palettes as П, фід_каталог as ФК, фід_збагачення as FZ
+import колір_простір_перетворення as cs  # noqa
 зб = FZ.читати_збагачення()
 кат = ФК.прочитати_каталог(ФК.каталог_на_диску("каталог_повний.xml"), 0)["каталог"]
 пари = collections.Counter(); прикл = collections.defaultdict(list)

@@ -34,7 +34,8 @@ import внутрішня_мова as ВМ  # noqa: E402
 # цілим); коди кожного бере договір розмови з `ядро/запис.py` (`договір_розмови.коди_поля_запису`)
 ПОЛЯ_ЗАПИСУ = {"kind": None, "nickname": None, "material": None, "fiber": "fiber", "fabric_type": None, "surface": None,
                "shine": None, "sheerness": None, "print": "motif", "length": None, "sleeve_length": None, "fit": None,
-               "shoe_height": None, "heel_shape": None, "toe_shape": None, "metal_tone": None}
+               "shoe_height": None, "heel_shape": None, "toe_shape": None, "metal_tone": None,
+               "register": "style"}
 
 
 def перелік(вузол):
@@ -53,8 +54,6 @@ def main():
         "етап": {"place": перелік(С["place"]), "part_of_day": перелік(С["part_of_day"])},
         "відмови": {д: {"межа": м, "значення": перелік(Р[к])} for д, (м, к) in ВІДМОВИ.items()},
         "річ": {"color_name": перелік(Р["color_name"]), "hers": ["yes", "no"], "поля_запису": ПОЛЯ_ЗАПИСУ},
-        # норма події: те, що нагода вимагає сама (джерело `норма_події`), а не її слово (М2, §6.2)
-        "норми_події": [{"подія": "wedding_guest", "чужий_колір": "near_white", "правило": "K-KOH-08"}],
     }
     with open(ФАЙЛ, "w", encoding="utf-8") as ф:
         json.dump(вих, ф, ensure_ascii=False, indent=1)

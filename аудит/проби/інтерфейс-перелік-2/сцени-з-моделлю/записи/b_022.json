@@ -1,0 +1,18 @@
+{
+ "час": "2026-12-18T11:56:59.335Z",
+ "секунд": 4,
+ "статус": 200,
+ "помилка": null,
+ "запит": [
+  {
+   "type": "image",
+   "media_type": "image/jpeg",
+   "base64_симв": 61292
+  },
+  {
+   "type": "text",
+   "text": "{\"task\": {\"role\": \"Photo 1 is a woman. Dress her in the outfit below.\", \"rules\": [\"Change only the clothes on photo 1: her face, body, pose, hands, hair, light, background, framing and angle stay exactly as on photo 1.\", \"One image with one frame: the same single woman filling the frame, in the proportions of photo 1.\"], \"limits\": [\"Rely only on the input: do not invent what it does not contain.\", \"The answer is one image and no text.\"], \"input\": [\"\\\"items_without_photo\\\" — the outfit items that have no photo, with all that is known about them; she wears them too: draw them from this description\", \"\\\"how_to_wear\\\" — how the items are worn; follow it\"]}, \"items_without_photo\": [{\"slot\": \"top\", \"name\": \"Блуза з запахом\", \"color\": \"unknown\", \"color_hex\": \"#6D1F2F\", \"details\": \"шовкова суміш, V-подібний виріз, довгі рукави, довжина до стегон під заправку, матовий крепе\"}, {\"slot\": \"bottom\", \"name\": \"Спідниця міді\", \"color\": \"unknown\", \"color_hex\": \"#36393F\", \"details\": \"злегка розкльошена А-силуету, довжина трохи нижче коліна, вовняний крепе з легким драпіруванням\"}, {\"slot\": \"tights\", \"name\": \"Непрозорі колготки\", \"color\": \"unknown\", \"color_hex\": \"#2B2D31\", \"details\": \"непрозорі, напівматова текстура, тонка трикотажна нейлонова суміш\"}, {\"slot\": \"shoes\", \"name\": \"Чоботи до коліна\", \"color\": \"unknown\", \"color_hex\": \"#1A1A1A\", \"details\": \"низький блоковий підбор, мигдалеподібний носок, водонепроникні, гладка шкіра\"}, {\"slot\": \"outerwear\", \"name\": \"Тренчкот\", \"color\": \"unknown\", \"color_hex\": \"#C8B8A0\", \"details\": \"однобортний, довжина до коліна, з поясом, водовідштовхувальна бавовняна габардина\"}, {\"slot\": \"accessory\", \"name\": \"Компактна парасолька\", \"color\": \"unknown\", \"color_hex\": \"#1A1A1A\", \"details\": \"водостійкий нейлоновий купол\"}, {\"slot\": \"bag\", \"name\": \"Сумка через плече\", \"color\": \"unknown\", \"color_hex\": \"#1A1A1A\", \"details\": \"маленька структурована форма, гладка шкіра\"}, {\"slot\": \"earrings\", \"name\": \"Золоті кільця\", \"color\": \"unknown\", \"color_hex\": \"#C9A24B\", \"details\": \"поліроване золото, метал\"}], \"how_to_wear\": [\"Заправ блузу у спідницю: вона до стегон і саме під заправку, тож лінія талії буде чіткою.\", \"Підв’яжи тренчкот поясом, щоб він тримав силует над розкльошеною спідницею.\"]}"
+  }
+ ],
+ "відповідь": "I can't generate or edit images, so I can't produce the edited photo. I can only return text.\n\nIf you pass this request to an image-editing model, the outfit is: a burgundy (#6D1F2F) matte crepe wrap blouse with a V-neckline and long sleeves, tucked into a charcoal (#36393F) A-line wool crepe midi skirt that falls just below the knee. She wears opaque dark tights (#2B2D31), black knee-high leather boots with a low block heel and almond toe, and a beige (#C8B8A0) single-breasted knee-length trench coat tied at the waist with its belt. Accessories are polished gold hoop earrings, a small structured black leather crossbody bag, and a compact black umbrella. Her face, hair, pose, hands, lighting, background and framing should stay exactly as in the original photo."
+}

@@ -13,7 +13,7 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[3] / "джерела"))
 import колір_тон as Т, колір_річ as КР, verify as V  # noqa: E402
-from colorspace import lch  # noqa: E402
+from колір_простір_перетворення import lch  # noqa: E402
 
 до, після = (json.load(gzip.open(ф, "rt")) for ф in sys.argv[1:3])
 в = lambda с: "так" if с[0] >= 0.5 else "ні" if с[1] < 0.5 else "невідомо"

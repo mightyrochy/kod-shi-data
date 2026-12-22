@@ -1,0 +1,13 @@
+Blindly read the specified image sheets in /tmp/twoview only. Do not inspect other files, labels, or product records. Four categories dress, top, outer, shoes. For each category each view has 2 sheets, e.g. Adress1.jpg and Adress2.jpg. Each sheet contains 6 items ordered left to right, top then bottom. Sheet 1 is 01-06, sheet 2 is 07-12. Each position always corresponds to the same product across views. Return exactly 48 lines in the assigned file, e.g. dress01 P L B. No explanations. Judge the target garment only. Use ? for a property you cannot establish visually, including obstructed, ambiguous or cropped evidence. Never infer from typical design. Codes in order:
+dress: pattern, sleeves, hem
+top: pattern, sleeves, neckline
+outer: pattern, sleeves, hood
+shoes: toes, back, shaft
+pattern: P plain or solid, M visible repeating motif, print or stripes. Ignore texture and single logos.
+sleeves: N has no sleeves incl straps, S ends at or above elbow, L ends below elbow. Judge garment sleeves, not layers under it.
+hem: A above knee, B knee to lower calf, C ankle or longer. ? if no landmarks or spans categories.
+neckline: V clear V, R round scoop or crew, C shirt or stand collar, O other visible shape.
+hood: H visible hood, X demonstrably no hood.
+toes: O open, C closed.
+back: O open, S rear strap, C enclosed heel.
+shaft: L below ankle, H ankle or higher. Ignore thin straps.

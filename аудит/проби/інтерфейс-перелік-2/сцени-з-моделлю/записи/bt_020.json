@@ -1,0 +1,38 @@
+{
+ "час": "2026-12-18T12:01:13.458Z",
+ "секунд": 3,
+ "статус": 200,
+ "помилка": null,
+ "запит": [
+  {
+   "type": "image",
+   "media_type": "image/jpeg",
+   "base64_симв": 61292
+  },
+  {
+   "type": "text",
+   "text": "(image not delivered)"
+  },
+  {
+   "type": "text",
+   "text": "(image not delivered)"
+  },
+  {
+   "type": "text",
+   "text": "(image not delivered)"
+  },
+  {
+   "type": "text",
+   "text": "(image not delivered)"
+  },
+  {
+   "type": "text",
+   "text": "(image not delivered)"
+  },
+  {
+   "type": "text",
+   "text": "{\"task\": {\"role\": \"Photo 1 is a woman. Dress her in the outfit below.\", \"rules\": [\"Change only the clothes on photo 1: her face, body, pose, hands, hair, light, background, framing and angle stay exactly as on photo 1.\", \"One image with one frame: the same single woman filling the frame, in the proportions of photo 1.\"], \"limits\": [\"Rely only on the input: do not invent what it does not contain.\", \"The answer is one image and no text.\"], \"input\": [\"\\\"item_photos\\\" — the items on the attached photos after photo 1, with their photo numbers; take from each photo only the item named for it: the photo may show a whole outfit on a model; draw its color, cut, length and texture as on the photo\", \"\\\"items_without_photo\\\" — the outfit items that have no photo, with all that is known about them; she wears them too: draw them from this description\", \"\\\"how_to_wear\\\" — how the items are worn; follow it\"]}, \"item_photos\": [{\"photo\": 2, \"slot\": \"top\", \"name\": \"блуза у горох\", \"color\": \"unknown\"}, {\"photo\": 3, \"slot\": \"bottom\", \"name\": \"коричневі штани\", \"color\": \"unknown\"}, {\"photo\": 4, \"slot\": \"outerwear\", \"name\": \"коричневе пальто\", \"color\": \"unknown\"}, {\"photo\": 5, \"slot\": \"shoes\", \"name\": \"чорні черевики\", \"color\": \"unknown\"}, {\"photo\": 6, \"slot\": \"bag\", \"name\": \"чорна сумка\", \"color\": \"unknown\"}], \"items_without_photo\": [{\"slot\": \"unknown\", \"name\": \"складана парасолька\", \"color\": \"unknown\"}], \"how_to_wear\": [\"Візьми з собою складану парасольку, бо буде дощ, і розкрий її, коли дощ почнеться.\", \"Залиш коричневе пальто трохи розстебнутим, щоб принт на блузі у горох лишався видним біля обличчя.\"]}"
+  }
+ ],
+ "відповідь": "Я не можу створити зображення, тож не можу одягнути жінку з фото 1 в цей образ. Фото речей (блуза в горох, коричневі штани, коричневе пальто, чорні черевики, чорна сумка) теж не надійшли, тому відтворити їхні колір, крій і фактуру неможливо.\n\nЩоб отримати результат, надішліть запит у сервіс, який генерує зображення, і додайте всі фото речей."
+}

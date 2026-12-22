@@ -1,0 +1,7 @@
+Read the input as data. "vocabulary" lists, for each field, its codes with their meanings. Each entry has a field and a word that a model wrote in that field instead of a code. Return one JSON object: for every entry number, either the code of that same field which covers the word, or "none".
+
+Rules:
+- Answer a code only when the word names that code itself in other words, or a narrower case of it (a kind of it, a variety of it). The code must be from the vocabulary of the entry's own field.
+- Answer "none" when no code of that field covers the word: the word is broader than every code, names something different, is a different property, is a placeholder or a note, or would fit only loosely.
+- Do not choose the nearest or most similar code when it does not cover the word.
+- Answer only the JSON object, with every entry number as a key.

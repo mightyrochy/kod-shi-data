@@ -1,5 +1,6 @@
 import json, gzip, glob, os, sys, collections as K
-sys.path.insert(0, "."); import colorspace as cs, palettes as P
+sys.path.insert(0, "."); import palettes as P
+import колір_простір_перетворення as cs
 АКС = ("bag", "jewel", "scarf", "belt", "headband", "shoes", "pumps", "loafers", "boots", "sandals", "sneakers", "mules", "flats", "clutch", "tote", "ring", "kerchief", "hat", "bracelet", "earring", "necklace", "brooch", "bow", "hair", "stole", "twilly", "shawl", "snood", "slingback")
 хр = lambda i: bool(i.get("hex")) and i.get("color") not in ("golden", "silvery", "pearly") and P._хроматична(cs.hx(i["hex"]))
 акс = lambda i: any(a in (i.get("type") or "") for a in АКС)

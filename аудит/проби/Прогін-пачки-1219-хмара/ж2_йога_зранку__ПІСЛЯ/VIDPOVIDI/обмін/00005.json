@@ -1,0 +1,28 @@
+{
+ "версія": 1,
+ "запит": {
+  "model": "claude-sonnet-5-5",
+  "max_tokens": 4000,
+  "messages": [
+   {
+    "role": "user",
+    "content": [
+     {
+      "type": "text",
+      "text": "{\"task\": {\"role\": \"You are a personal stylist. Put together one outfit for her case.\", \"rules\": [\"Items one per line, garments first, then shoes and accessories: what it is, cut, length, color with its hex code, fabric.\", \"An outer layer only when the weather needs it; in the warm or hot band there is none.\", \"Last, why this outfit works, in 3–4 sentences.\"], \"limits\": [\"Do not name lightness numbers, body measurements or height in numbers, or body-type labels, and do not say you had limits.\", \"The answer is plain text laid out as the rules say, not JSON.\"], \"language\": \"English\", \"answer\": \"OUTFIT_TEXT\", \"input\": [\"\\\"case\\\" — her case: the occasion, where and when, the weather, the dress code, her wishes and refusals — as codes, her own words as quotes; do not take an item that goes against her refusals or her words\", \"\\\"goal_zones\\\" — the body zones she wants to draw the eye away from, with any goal; keep these zones quiet; the rest of the look follows goal\", \"\\\"person\\\" — facts about her from her photo and measurements, without conclusions: colors in hex (one per measurement), sizes in cm\"]}, \"case\": {\"her_day_in_words\": \"She is going to a yoga session. The yoga session is in the morning.\", \"goal\": \"not_said\", \"goal_priorities\": \"not_said\", \"goal_zones\": \"not_said\", \"intent\": [], \"wishes\": \"not_said\", \"refusals\": \"not_said\", \"jewelry\": \"not_said\", \"makeup\": \"not_said\", \"palette_scheme\": \"not_said\", \"named_items\": [], \"day\": {\"occasion\": {\"value\": \"sport\", \"source\": \"вивела\"}, \"role\": \"unknown\", \"month\": \"unknown\", \"weekday\": \"unknown\", \"weather_band\": {\"value\": \"frost\", \"source\": \"дата\"}, \"wind_band\": \"unknown\", \"precipitation\": \"unknown\", \"movement\": {\"value\": \"sport\", \"source\": \"вивела\"}, \"walk_min\": \"unknown\", \"surface\": \"unknown\", \"duration_hours\": \"unknown\", \"season\": {\"value\": \"winter\", \"source\": \"дата\"}, \"light\": {\"value\": \"daylight\", \"source\": \"код\", \"from\": [\"stages.part_of_day\"]}, \"salt\": \"unknown\", \"dress_code\": \"unknown\", \"weather_band_range\": \"-8 to below 2 C\", \"stages\": [{\"place\": \"sport\", \"outdoors\": \"unknown\", \"part_of_day\": \"morning\", \"source\": \"її_слова\", \"occasion\": \"sport\", \"stage\": 0, \"formality_range\": \"home\"}], \"place\": \"sport\", \"unknown\": [\"role\", \"month\", \"weekday\", \"wind_band\", \"precipitation\", \"walk_min\", \"surface\", \"duration_hours\", \"salt\", \"dress_code\"]}}, \"person\": {\"skin_hex\": \"#b48e77\", \"hair_hex\": \"#716051\", \"eyes_hex\": \"#65663d\", \"height_cm\": 168, \"girths_cm\": {\"shoulders\": 98, \"bust\": 92, \"waist\": 74, \"hips\": 99}}}"
+     }
+    ]
+   }
+  ],
+  "temperature": 1
+ },
+ "відповідь": {
+  "status": 200,
+  "contentType": "application/json",
+  "headers": {
+   "x-model": "claude:sonnet"
+  },
+  "body": "{\"content\":[{\"type\":\"text\",\"text\":\"Fleece-lined thermal leggings, full length to the ankle, charcoal plum #4A3B47, brushed stretch nylon-spandex blend\\nFitted long-sleeve base top, hip length, warm sand #D8C3A5, merino wool blend\\nZip-up fleece mid-layer, relaxed cut, hip length, olive moss #65663D, soft recycled polyester fleece\\nPadded puffer jacket, thigh length, hooded, deep espresso #4B3A2F, water-resistant nylon shell with lightweight down fill\\nGrippy yoga socks, ankle height, heather taupe #A89888, cotton blend with non-slip soles\\nInsulated waterproof ankle boots for the walk there, flat sole, black-brown #2E2622, treated leather with a warm lining\\nKnit beanie, close fit, cocoa #716051, soft wool blend\\nSoft knit scarf, long, cream #E8DCCB, merino wool\\nRoomy tote for the mat and a change of clothes, structured, deep espresso #4B3A2F, coated canvas\\n\\nThis outfit works because the layers peel off easily once she is inside the studio, so she stays warm in the frost on the way and can move freely during practice. The dark leggings stay smooth and opaque through every stretch, while the soft sand top and the olive fleece, which echoes her eye color, bring a gentle glow near her face. The earthy tones sit comfortably with her warm skin and hair, so the whole look feels calm and cohesive, suited to a quiet morning session. The boots, puffer and scarf handle the winter cold outdoors, and the grippy socks are ready for the mat.\"}],\"usage\":{\"input_tokens\":2250,\"output_tokens\":549},\"stop_reason\":\"end_turn\"}",
+  "секунд": 6.548
+ }
+}

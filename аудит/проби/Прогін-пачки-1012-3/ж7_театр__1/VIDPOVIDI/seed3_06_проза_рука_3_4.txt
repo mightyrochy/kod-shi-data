@@ -1,0 +1,19 @@
+── ПРОМПТ (2224 симв.) ──
+{"task": {"role": "You are a personal stylist. Put together one outfit for her case.", "rules": ["Items one per line, garments first, then shoes and accessories: what it is, cut, length, color with its hex code, fabric.", "An outer layer only when the weather needs it; in the warm or hot band there is none.", "Last, why this outfit works, in 3–4 sentences."], "limits": ["Do not name lightness numbers, body measurements or height in numbers, or body-type labels, and do not say you had limits.", "The answer is plain text laid out as the rules say, not JSON."], "language": "English", "answer": "OUTFIT_TEXT", "input": ["\"case\" — her case: the occasion, where and when, the weather, the dress code, her wishes and refusals — as codes, her own words as quotes; do not take an item that goes against her refusals or her words", "\"goal_zones\" — the body zones she wants to draw the eye away from, with any goal; keep these zones quiet; the rest of the look follows goal"]}, "case": {"her_day_in_words": "She is going to the theatre. The performance starts at 19:00 in the evening.", "goal": "unknown", "goal_priorities": "unknown", "goal_zones": "unknown", "intent": [], "wishes": "unknown", "refusals": "unknown", "jewelry": "unknown", "makeup": "unknown", "palette_scheme": "unknown", "named_items": [], "day": {"occasion": {"value": "theatre", "source": "її_слова"}, "role": "unknown", "month": "unknown", "weekday": "unknown", "weather_band": "unknown", "wind_band": "unknown", "precipitation": "unknown", "formality": {"value": [5, 6], "source": "вивела"}, "movement": "unknown", "walk_min": "unknown", "surface": "unknown", "duration_hours": "unknown", "season": {"value": "winter", "source": "дата"}, "formality_range": {"value": [7, 7], "source": "код", "from": ["formality", "stages.part_of_day"]}, "light": {"value": "evening", "source": "код", "from": ["stages.part_of_day"]}, "salt": "unknown", "dress_code": "unknown", "stages": [{"place": "theatre", "outdoors": "unknown", "part_of_day": "evening", "source": "її_слова"}], "place": "theatre", "unknown": ["role", "month", "weekday", "weather_band", "wind_band", "precipitation", "movement", "walk_min", "surface", "duration_hours", "salt", "dress_code"]}}}
+
+── ВІДПОВІДЬ (1097 симв., 4.8 с, HTTP 200) ──
+Black velvet blazer, single-breasted, tailored, hip length, black (#1A1A1A), cotton-blend velvet
+
+Silk-satin camisole, softly draped V-neck, fitted through the bodice, deep emerald (#046307), silk satin
+
+Wide-leg trousers, high waist, full length skimming the shoe, black (#1A1A1A), crepe wool
+
+Pointed-toe block-heel pumps, 6 cm heel, black (#1A1A1A), smooth leather
+
+Structured mini clutch, black (#1A1A1A), leather
+
+Drop earrings, small, polished gold (#C9A24B), metal
+
+Long wool coat, single-breasted, below the knee, charcoal (#36454F), wool-cashmere blend
+
+Why this outfit works: The velvet blazer and emerald satin bring evening richness that suits a 19:00 theatre performance while staying polished, not overdressed. The wide-leg crepe trousers create one long, calm line from waist to floor, and the dark, uniform palette keeps the look quiet and cohesive, with the emerald as the single focal colour near the face. The block heel gives comfort for sitting through a performance and walking to your seat. The wool coat covers the winter evening cold and slips off easily in the cloakroom.

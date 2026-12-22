@@ -1,0 +1,34 @@
+{
+ "час": "2026-12-18T08:10:38.923Z",
+ "секунд": 3.5,
+ "статус": 200,
+ "помилка": null,
+ "запит": [
+  {
+   "type": "image",
+   "media_type": "image/jpeg",
+   "base64_симв": 61292
+  },
+  {
+   "type": "text",
+   "text": "(image not delivered)"
+  },
+  {
+   "type": "text",
+   "text": "(image not delivered)"
+  },
+  {
+   "type": "text",
+   "text": "(image not delivered)"
+  },
+  {
+   "type": "text",
+   "text": "(image not delivered)"
+  },
+  {
+   "type": "text",
+   "text": "{\"task\": {\"role\": \"Photo 1 is a woman. Dress her in the outfit below.\", \"rules\": [\"Change only the clothes on photo 1: her face, body, pose, hands, hair, light, background, framing and angle stay exactly as on photo 1.\", \"One image with one frame: the same single woman filling the frame, in the proportions of photo 1.\"], \"limits\": [\"Rely only on the input: do not invent what it does not contain.\", \"The answer is one image and no text.\"], \"input\": [\"\\\"item_photos\\\" — the items on the attached photos after photo 1, with their photo numbers; take from each photo only the item named for it: the photo may show a whole outfit on a model; draw its color, cut, length and texture as on the photo\", \"\\\"items_without_photo\\\" — the outfit items that have no photo, with all that is known about them; she wears them too: draw them from this description\", \"\\\"how_to_wear\\\" — how the items are worn; follow it\"]}, \"item_photos\": [{\"photo\": 2, \"slot\": \"dress\", \"name\": \"чорна сукня\", \"color\": \"unknown\"}, {\"photo\": 3, \"slot\": \"outerwear\", \"name\": \"чорне пальто\", \"color\": \"unknown\"}, {\"photo\": 4, \"slot\": \"shoes\", \"name\": \"чорні чоботи\", \"color\": \"unknown\"}, {\"photo\": 5, \"slot\": \"bag\", \"name\": \"коричнева сумка\", \"color\": \"unknown\"}], \"items_without_photo\": [{\"slot\": \"unknown\", \"name\": \"складана парасолька, темна\", \"color\": \"unknown\"}], \"how_to_wear\": [\"Залиш чорне пальто розстібнутим, адже його можна так носити, і тоді подол чорної сукні буде видно під ним.\", \"Візьми з собою темну складану парасольку на дощ: вона не додасть образу зайвого кольору.\"]}"
+  }
+ ],
+ "відповідь": "Не можу створити зображення: я працюю лише з текстом і не генерую картинки. Крім того, фото речей 2–5 (сукня, пальто, чоботи, сумка) не надійшли, є лише фото 1.\n\nЩоб отримати результат, надішліть запит у модель, яка генерує зображення, і додайте всі фото речей. Образ при цьому такий: чорна сукня з видимим подолом, розстібнуте чорне пальто, чорні чоботи, коричнева сумка і темна складана парасолька."
+}

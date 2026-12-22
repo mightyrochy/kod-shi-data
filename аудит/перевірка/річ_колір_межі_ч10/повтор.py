@@ -12,7 +12,7 @@ warnings.filterwarnings("ignore")
 тека, вихід = Path(sys.argv[1]).resolve(), Path(sys.argv[2]).resolve()
 sys.path.insert(0, str(тека)); os.chdir(тека)
 import verify as V, міст_основи as МО, surface as S, фід_добір as ФД, фід_збагачення as ФЗ
-import фід_кадр_колір as ФКК, пакет_моделі as ПМ, суд_від_моделі as СВ, colorspace as cs
+import фід_кадр_колір as ФКК, пакет_моделі as ПМ, суд_від_моделі as СВ
 import колір_простір_перетворення as П, колір_річ as КР, суд_палітри as СП
 
 точки = [(і, tuple(lab)) for і, lab, *_ in json.load(gzip.open(ТУТ.parent / "річ_колір_межі_тон_20261105"
@@ -45,7 +45,7 @@ def q_з(в, a=None, b=None, нейтраль=False):
 осн, _ = МО.ґратка_основ()
 плашки = []
 for ключ, (hx, назва) in sorted(осн.items()):
-    L, C, h = cs.lch(cs.hx(hx))
+    L, C, h = П.lch(П.hx(hx))
     с = МО._PS.сім_я_тону(h)
     дуга = с[2] if с else None
     for ім in [назва] + слова:

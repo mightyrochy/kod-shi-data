@@ -15,6 +15,7 @@ import bridge as М
 import palettes as П
 import колір_річ as КР
 import колір_відношення as КВ
+from колір_простір_перетворення import hx
 
 
 def пари_законні(трійка):
@@ -50,7 +51,7 @@ def головна():
         тріада = [П.кінцевий_колір(к) for к in next(п['кольори'] for п in пал['поєднання'] if п['прийом'] == 'тріада')]
         assert len(тріада) == 3 and П.набір_законний(тріада, контраст)[0]
         assert пари_законні(тріада) and ролі_законні(тріада)
-        assert all(tuple(к['lab']) == tuple(П.cs.hx(к['hex'])) for к in тріада)
+        assert all(tuple(к['lab']) == tuple(hx(к['hex'])) for к in тріада)
         assert all(пал['вікна']['L'][0] <= к['L'] <= пал['вікна']['L'][1] for к in тріада)
         екран = json.loads(М.палітри(вхід))
         г = next(г for г in екран['гілки'] if г['схема'] == 'тріада')

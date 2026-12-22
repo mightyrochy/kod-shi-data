@@ -24,7 +24,7 @@ const HEX = ["FFF44F", "FAFA33", "ECDA6E", "DFDC8E", "F4E87C", "FFD700"];
   await p.waitForFunction(() => typeof підняти_міст_показу === "function", null, {timeout: 60000});
   const вих = await p.evaluate(async ([hex, речі]) => {
     /* Python живе у воркері (4.1-Б-3): код іде повідомленням-приладом */
-    return JSON.parse(await приладМостуП({}, "import json, palettes as PS, colorspace as cs, мовний_шар as МШ\n" +
+    return JSON.parse(await приладМостуП({}, "import json, palettes as PS, колір_простір_перетворення as cs, мовний_шар as МШ\n" +
       "json.dumps(dict(hex={h: [МШ._код_кольору(h), PS._назва(cs.hx('#' + h))[0]] for h in " + JSON.stringify(hex) + "},\n" +
       "  речі=[[р['id'], р['крамниця'], PS._hex(tuple(р['lab'])), PS._назва(tuple(р['lab']))[0]] for р in json.loads(" +
       JSON.stringify(JSON.stringify(речі)) + ")]), ensure_ascii=False)"));

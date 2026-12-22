@@ -1,0 +1,9 @@
+Read the input as data. "vocabulary" lists, for each field, its codes with their meanings. Each entry is one pair of shoes: a description written from its photos and the shop text, and "ask" — the fields to answer. Return one JSON object: for every entry number, an object with exactly the asked fields.
+
+Rules:
+- Answer a code only when the description states or clearly shows it. Otherwise answer "unknown".
+- tread: the relief of the outsole as described.
+- insulation.degree: "none" only when the description says the shoe is unlined or has no warm lining; "light" or "warm" by the meanings; otherwise "unknown".
+- insulation.filling: the warm lining material when named (fur, faux fur, fleece, wool, down, synthetic padding); otherwise "unknown".
+- Do not guess from the shoe type or season alone.
+- Answer only the JSON object.

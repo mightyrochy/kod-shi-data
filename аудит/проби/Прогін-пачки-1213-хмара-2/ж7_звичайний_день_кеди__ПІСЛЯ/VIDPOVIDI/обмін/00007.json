@@ -1,0 +1,28 @@
+{
+ "версія": 1,
+ "запит": {
+  "model": "claude-sonnet-5-5",
+  "max_tokens": 4000,
+  "messages": [
+   {
+    "role": "user",
+    "content": [
+     {
+      "type": "text",
+      "text": "{\"task\": {\"role\": \"You are a personal stylist. Put together one outfit for her case.\", \"rules\": [\"Items one per line, garments first, then shoes and accessories: what it is, cut, length, color with its hex code, fabric.\", \"An outer layer only when the weather needs it; in the warm or hot band there is none.\", \"Last, why this outfit works, in 3–4 sentences.\"], \"limits\": [\"Do not name lightness numbers, body measurements or height in numbers, or body-type labels, and do not say you had limits.\", \"The answer is plain text laid out as the rules say, not JSON.\"], \"language\": \"English\", \"answer\": \"OUTFIT_TEXT\", \"input\": [\"\\\"case\\\" — her case: the occasion, where and when, the weather, the dress code, her wishes and refusals — as codes, her own words as quotes; do not take an item that goes against her refusals or her words\", \"\\\"goal_zones\\\" — the body zones she wants to draw the eye away from, with any goal; keep these zones quiet; the rest of the look follows goal\"]}, \"case\": {\"her_day_in_words\": \"She is going for a simple walk with her children in the park. She will first be in the park, then pop into a supermarket. She has white sneakers and wants to wear them.\", \"goal\": \"unknown\", \"goal_priorities\": \"unknown\", \"goal_zones\": \"unknown\", \"intent\": [], \"wishes\": \"unknown\", \"refusals\": \"unknown\", \"jewelry\": \"unknown\", \"makeup\": \"unknown\", \"palette_scheme\": \"unknown\", \"named_items\": [{\"record\": {\"kind\": [\"sneakers\"]}, \"name\": \"білі кеди\", \"shop\": \"unknown\", \"color\": \"white\", \"owned\": true, \"source\": \"її_слова\"}], \"day\": {\"occasion\": {\"value\": \"walk\", \"source\": \"її_слова\"}, \"role\": \"unknown\", \"month\": \"unknown\", \"weekday\": \"unknown\", \"weather_band\": \"unknown\", \"wind_band\": \"unknown\", \"precipitation\": \"unknown\", \"formality\": {\"value\": \"everyday\", \"source\": \"вивела\"}, \"movement\": {\"value\": \"walk\", \"source\": \"вивела\"}, \"walk_min\": \"unknown\", \"surface\": \"unknown\", \"duration_hours\": \"unknown\", \"season\": {\"value\": \"winter\", \"source\": \"дата\"}, \"formality_range\": {\"value\": \"everyday\", \"source\": \"код\", \"from\": [\"formality\"]}, \"light\": \"unknown\", \"salt\": \"unknown\", \"dress_code\": \"unknown\", \"stages\": [{\"place\": \"park\", \"outdoors\": true, \"part_of_day\": \"unknown\", \"source\": \"її_слова\", \"occasion\": \"walk\", \"stage\": 0, \"formality_range\": \"everyday\"}, {\"place\": \"unknown\", \"outdoors\": \"unknown\", \"part_of_day\": \"unknown\", \"source\": \"її_слова\", \"occasion\": \"everyday\", \"stage\": 1, \"formality_range\": \"everyday\"}], \"place\": \"park\", \"unknown\": [\"role\", \"month\", \"weekday\", \"weather_band\", \"wind_band\", \"precipitation\", \"walk_min\", \"surface\", \"duration_hours\", \"light\", \"salt\", \"dress_code\"]}}}"
+     }
+    ]
+   }
+  ],
+  "temperature": 1
+ },
+ "відповідь": {
+  "status": 200,
+  "contentType": "application/json",
+  "headers": {
+   "x-model": "claude:sonnet"
+  },
+  "body": "{\"content\":[{\"type\":\"text\",\"text\":\"Crew-neck sweater, hip length, deep navy (#1F2A44), soft merino-blend knit\\n\\nStraight-leg jeans, full length with a slightly cropped hem to show the sneakers, dark indigo (#2B3A55), stretch denim\\n\\nQuilted puffer coat, mid-thigh length, charcoal (#3A3D42), recycled nylon shell with insulated fill\\n\\nLow-top sneakers, white (#F8F8F6), canvas with a rubber sole (her own pair)\\n\\nCrew socks, mid-calf, heather grey (#8A8D91), thick cotton-wool blend\\n\\nBeanie, snug fit, camel (#B88A5A), ribbed wool knit\\n\\nScarf, long and loosely wrapped, camel (#B88A5A), soft brushed wool\\n\\nCrossbody bag, small, black (#1C1C1E), smooth faux leather, worn hands-free\\n\\nWhy this outfit works: It is made for a winter walk in the park followed by a quick supermarket stop. The puffer coat keeps you warm outside and comes off easily indoors, and the sweater underneath is comfortable enough to wear on its own. Dark, calm colors on the body keep the look quiet and easy to move in with the children, while the white sneakers you wanted give a fresh contrast. The camel hat and scarf add warmth near the face, and the hands-free bag keeps your arms free.\"}],\"usage\":{\"input_tokens\":2234,\"output_tokens\":931},\"stop_reason\":\"end_turn\"}",
+  "секунд": 8.894
+ }
+}

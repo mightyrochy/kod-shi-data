@@ -1,0 +1,28 @@
+{
+ "версія": 1,
+ "запит": {
+  "model": "claude-sonnet-5-5",
+  "max_tokens": 4000,
+  "messages": [
+   {
+    "role": "user",
+    "content": [
+     {
+      "type": "text",
+      "text": "{\"task\": {\"role\": \"You are a personal stylist. Put together one outfit for her case.\", \"rules\": [\"Items one per line, garments first, then shoes and accessories: what it is, cut, length, color with its hex code, fabric.\", \"An outer layer only when the weather needs it; in the warm or hot band there is none.\", \"Last, why this outfit works, in 3–4 sentences.\"], \"limits\": [\"Do not name lightness numbers, body measurements or height in numbers, or body-type labels, and do not say you had limits.\", \"The answer is plain text laid out as the rules say, not JSON.\"], \"language\": \"English\", \"answer\": \"OUTFIT_TEXT\", \"input\": [\"\\\"case\\\" — her case: the occasion, where and when, the weather, the dress code, her wishes and refusals — as codes, her own words as quotes; do not take an item that goes against her refusals or her words\", \"\\\"goal_zones\\\" — the body zones she wants to draw the eye away from, with any goal; keep these zones quiet; the rest of the look follows goal\"]}, \"case\": {\"her_day_in_words\": \"She is dressing for work. She will get there on foot. It will rain all day. She will wear her suede boots.\", \"goal\": \"not_said\", \"goal_priorities\": \"not_said\", \"goal_zones\": \"not_said\", \"intent\": [], \"wishes\": \"not_said\", \"refusals\": \"not_said\", \"jewelry\": \"not_said\", \"makeup\": \"not_said\", \"palette_scheme\": \"not_said\", \"named_items\": [{\"record\": {\"kind\": [\"boots\"], \"material\": [\"suede\"]}, \"name\": \"замшеві чоботи\", \"shop\": \"unknown\", \"color\": \"unknown\", \"owned\": true, \"source\": \"її_слова\"}], \"day\": {\"occasion\": {\"value\": \"work\", \"source\": \"її_слова\"}, \"role\": \"unknown\", \"month\": \"unknown\", \"weekday\": \"unknown\", \"weather_band\": {\"value\": \"cool\", \"source\": \"форма\"}, \"wind_band\": \"unknown\", \"precipitation\": {\"value\": \"rain\", \"source\": \"її_слова\"}, \"formality\": \"unknown\", \"movement\": {\"value\": \"walk\", \"source\": \"вивела\"}, \"walk_min\": \"unknown\", \"surface\": \"unknown\", \"duration_hours\": \"unknown\", \"season\": {\"value\": \"winter\", \"source\": \"дата\"}, \"formality_range\": \"unknown\", \"light\": \"unknown\", \"salt\": \"unknown\", \"dress_code\": \"unknown\", \"weather_band_range\": \"10 to below 18 C\", \"stages\": [{\"place\": \"office\", \"outdoors\": \"unknown\", \"part_of_day\": \"unknown\", \"source\": \"її_слова\", \"occasion\": \"work\"}], \"place\": \"office\", \"unknown\": [\"role\", \"month\", \"weekday\", \"wind_band\", \"formality\", \"walk_min\", \"surface\", \"duration_hours\", \"formality_range\", \"light\", \"salt\", \"dress_code\"]}}}"
+     }
+    ]
+   }
+  ],
+  "temperature": 1
+ },
+ "відповідь": {
+  "status": 200,
+  "contentType": "application/json",
+  "headers": {
+   "x-model": "claude:sonnet"
+  },
+  "body": "{\"content\":[{\"type\":\"text\",\"text\":\"Fitted merino crewneck sweater, regular cut, hip length, deep charcoal #36454F, fine-knit merino wool\\nTailored straight-leg trousers, ankle-grazing length so the hems stay clear of puddles, navy #1F2A44, water-resistant wool-blend twill\\nSuede boots (her own), ankle height, in a tone that sits with navy and charcoal, treated with waterproofing spray beforehand\\nKnee-length trench coat, single-breasted with a belt, storm-proof, olive-khaki #6B6B47, tightly woven water-repellent cotton gabardine with a hood or a detachable storm hood\\nCompact umbrella, full-size canopy, black #1A1A1A, windproof nylon\\nStructured tote bag, medium size, deep brown #4A3426, water-resistant coated leather\\nWool-blend scarf, long, soft and light, muted burgundy #6D2F3A, wool and silk blend\\n\\nThis outfit works because every layer answers the cool, rainy winter walk to the office: the merino keeps you warm without bulk, the trench and umbrella keep the rain off, and the trouser hems stay dry thanks to the ankle-grazing length. The dark, calm palette of charcoal and navy looks polished and professional for work, while the muted burgundy scarf adds a small touch of colour near the face. Your suede boots fit in naturally, since the trousers are cropped to protect them from splashes and the waterproofing spray guards the suede. The coated tote and windproof umbrella finish a practical look that stays neat from the street to the desk.\"}],\"usage\":{\"input_tokens\":2149,\"output_tokens\":526},\"stop_reason\":\"end_turn\"}",
+  "секунд": 5.619
+ }
+}

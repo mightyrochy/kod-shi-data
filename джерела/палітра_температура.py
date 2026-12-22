@@ -27,7 +27,7 @@ assist; голос і утримання — дві різні речі).
 `палітра_*` і не фасад."""
 from колір_простір_надійність import ДЖЕРЕЛО_ФОТО_ТИПОВЕ
 from реєстр_правил import ТИПОВИЙ_НАМІР
-from colorspace import MIN_TO_EMIT
+from колір_простір_надійність import MIN_TO_EMIT
 from колір_тон import дуга_температури
 import face_features as _ОБ
 

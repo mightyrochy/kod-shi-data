@@ -12,7 +12,8 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path.cwd() / "джерела"))
 
-import colorspace as cs  # noqa: E402
+import колір_простір_перетворення as cs
+import колір_простір_риси  # noqa: E402
 import міст_основи as основи  # noqa: E402
 import palettes  # noqa: E402
 import річ_з_фото  # noqa: E402
@@ -50,7 +51,7 @@ def знімок():
     for _ in range(300):
         риси = tuple(rnd.choice(вісь) for вісь in (ШКІРА, ВОЛОССЯ, ОЧІ))
         if риси not in кеш:
-            F = cs.features(*(cs.hx(hex_) for hex_ in риси))
+            F = колір_простір_риси.features(*(cs.hx(hex_) for hex_ in риси))
             палітра = palettes.палітра_практична(F)
             ранг = основи.основи(F)
             членство = {к: річ_з_фото.членство_в_палітрі(lab, палітра)["стан"] for к, lab in точки.items()}

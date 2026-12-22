@@ -1,0 +1,10 @@
+# ПІСЛЯ: гілка claude/показ-збережені-образи-помічниці
+# cd джерела && python3 build_артефакт.py . /tmp/показ_після.html показ-повний   (збірка сама проганяє тест_показу.js по зібраному файлу)
+  тест показу: ВИКОНАНО ЗВІРОК: 1266 у 94 розділах · ПОКАЗ: усе зелене
+
+# cd джерела && python3 -m unittest тест_протоколу
+  ✓ помічниця: стан несе збережені образи (`saved_looks`) окремо від збережених сценаріїв (`saved_cases`) і образів цього збирання, і вхід каже, що кожне з них лічить (17753)
+
+# той самий дріт стану на гілці
+state: {"screen": "case", "profile": {}, "case": {}, "palette": {}, "missing_to_build": [], "outfits_on_screen": 0, "saved_cases": 0, "saved_looks": 2}
+вхід: ['"saved_cases" — how many cases she has saved; a case is not an outfit', '"saved_looks" — how many outfits she has saved', '"outfits_on_screen" — how many outfits the current build has shown her']

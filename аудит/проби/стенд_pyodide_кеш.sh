@@ -25,7 +25,9 @@ mkdir -p "$DIR"
 miss=0
 for f in pyodide.js pyodide.asm.js pyodide.asm.wasm python_stdlib.zip pyodide-lock.json; do
   if [ -s "$DIR/$f" ]; then echo "  = $f уже в кеші ($(wc -c < "$DIR/$f") Б)"; continue; fi
-  if curl -fsSL --max-time 300 -o "$DIR/$f.частина" "$BASE/$f" && [ -s "$DIR/$f.частина" ]; then
+  # `--retry-all-errors` ловить і збій DNS (rc 6): на ранері він бував разовим, і один такий збій
+  # валив шард «записаний живий шлях у Pyodide», а за ним — підсумок записаних сцен (#6055).
+  if curl -fsSL --retry 5 --retry-delay 3 --retry-all-errors --max-time 300 -o "$DIR/$f.частина" "$BASE/$f" && [ -s "$DIR/$f.частина" ]; then
     mv "$DIR/$f.частина" "$DIR/$f"; echo "  + $f стягнуто ($(wc -c < "$DIR/$f") Б)"
   else
     rm -f "$DIR/$f.частина"; echo "  ✗ $f НЕ стягнуто"; miss=$((miss + 1))

@@ -1,0 +1,669 @@
+{
+"vocabulary": {
+"surface_zone": {
+"neckline": "edge of the neck opening or collar",
+"shoulders": "from the neck to the shoulder seam",
+"sleeves": "sleeve from shoulder to cuff, cuff excluded",
+"cuffs": "bottom of the sleeve",
+"front": "front of the torso below the bust",
+"bust": "front at bust level",
+"back": "back side",
+"waist": "waistband or waist line of the item",
+"side": "side seams and sides",
+"hem": "bottom edge of the item",
+"all_over": "evenly over the whole item; vs separate zones: no zone without it",
+"pockets": "on pockets or flaps",
+"toe": "front part of footwear",
+"heel": "heel counter of footwear",
+"shaft": "part of a boot above the ankle",
+"handle": "bag handles or strap",
+"flap": "bag flap",
+"band": "band or ribbon of a hat",
+"ends": "short ends of a scarf or belt",
+"centre": "main element of jewellery",
+"hood": "on the hood",
+"hip": "at the hip",
+"thigh": "on the thigh",
+"edge": "along the edge",
+"vamp": "front of shoe upper"
+},
+"tread": {
+"smooth": "no relief",
+"ridged": "fine relief, not visible from the side",
+"lug": "deep lugs visible from the side"
+},
+"trim.count": {
+"one": "one or two elements",
+"several": "from three to about ten separate elements",
+"scattered": "many small elements with gaps, the zone shows between them",
+"solid": "elements cover the zone with no gaps"
+},
+"trim.motif": {
+"stripes": "lines in one direction; vs check: they do not cross",
+"check": "lines in two directions cross (tartan, houndstooth, gingham); vs geometric: a grid of lines, not shapes",
+"polka_dot": "identical round dots at an even step; vs geometric: circles only",
+"floral": "flowers or petals present; vs botanical: a flower is present",
+"botanical": "leaves, branches, fruit, feathers without a flower",
+"animal_skin": "imitates a recognisable fur or skin (leopard, zebra, snake, croc); vs abstract: the animal is named by the shop or easy to recognise",
+"animals": "whole figures of animals, birds, insects; vs animal_skin: the animal itself is shown",
+"geometric": "regular shapes (diamonds, triangles, circles of different sizes, waves) repeated; vs abstract: shapes are regular and repeat",
+"abstract": "irregular blots and strokes with no recognisable object",
+"ornament": "traditional folk or ethnic pattern (embroidered-shirt motifs, paisley, ikat); vs geometric: a recognisable traditional motif or the shop says so",
+"camouflage": "blotches in military hues; vs abstract: military palette and blot shape",
+"military_issue": "an actual uniform pattern — pixel (MM-14, MM-16) or multicam, named by the shop or recognisable; vs camouflage: uniform pattern, not a fashion motif",
+"monogram": "repeated letters or brand mark as a pattern; vs lettering: no readable text, the mark repeats",
+"lettering": "a readable word or phrase",
+"hearts": "hearts as the main motif",
+"stars": "stars as the main motif",
+"bow": "a bow as a shape or motif",
+"figurative": "people, objects, landscapes, scenes; vs animals and plants: other subject",
+"ukrainian_ethno": "recognisable Ukrainian folk motif; use the evidence of the motif, its technique or shop identification",
+"scalloped": "repeated rounded scallops",
+"logo": "a brand emblem",
+"bird": "bird motif",
+"chevron": "chevron motif"
+}
+},
+"entries": {
+"1500": {
+"field": "surface_zone",
+"word": "hand"
+},
+"1501": {
+"field": "surface_zone",
+"word": "handles"
+},
+"1502": {
+"field": "surface_zone",
+"word": "heel area"
+},
+"1503": {
+"field": "surface_zone",
+"word": "heel counter"
+},
+"1504": {
+"field": "surface_zone",
+"word": "hinge blocks"
+},
+"1505": {
+"field": "surface_zone",
+"word": "hoop"
+},
+"1506": {
+"field": "surface_zone",
+"word": "knee"
+},
+"1507": {
+"field": "surface_zone",
+"word": "knees"
+},
+"1508": {
+"field": "surface_zone",
+"word": "lapels"
+},
+"1509": {
+"field": "surface_zone",
+"word": "quarter"
+},
+"1510": {
+"field": "surface_zone",
+"word": "quarters"
+},
+"1511": {
+"field": "surface_zone",
+"word": "seams"
+},
+"1512": {
+"field": "surface_zone",
+"word": "shafts"
+},
+"1513": {
+"field": "surface_zone",
+"word": "shank"
+},
+"1514": {
+"field": "surface_zone",
+"word": "shoe_straps"
+},
+"1515": {
+"field": "surface_zone",
+"word": "shoes"
+},
+"1516": {
+"field": "surface_zone",
+"word": "side panel"
+},
+"1517": {
+"field": "surface_zone",
+"word": "side panels"
+},
+"1518": {
+"field": "surface_zone",
+"word": "skirt"
+},
+"1519": {
+"field": "surface_zone",
+"word": "sole"
+},
+"1520": {
+"field": "surface_zone",
+"word": "sole_edge"
+},
+"1521": {
+"field": "surface_zone",
+"word": "straps"
+},
+"1522": {
+"field": "surface_zone",
+"word": "the left knee"
+},
+"1523": {
+"field": "surface_zone",
+"word": "thighs"
+},
+"1524": {
+"field": "surface_zone",
+"word": "toe box"
+},
+"1525": {
+"field": "surface_zone",
+"word": "tongue"
+},
+"1526": {
+"field": "surface_zone",
+"word": "topline"
+},
+"1527": {
+"field": "surface_zone",
+"word": "upper"
+},
+"1528": {
+"field": "surface_zone",
+"word": "upper chest"
+},
+"1529": {
+"field": "surface_zone",
+"word": "upper forefoot and midfoot panels"
+},
+"1530": {
+"field": "surface_zone",
+"word": "upper front"
+},
+"1531": {
+"field": "surface_zone",
+"word": "upper straps"
+},
+"1532": {
+"field": "surface_zone",
+"word": "vamp lining"
+},
+"1533": {
+"field": "tread",
+"word": "rubber"
+},
+"1534": {
+"field": "tread",
+"word": "rubber_or_unknown"
+},
+"1535": {
+"field": "trim.count",
+"word": "all_over"
+},
+"1536": {
+"field": "trim.count",
+"word": "four"
+},
+"1537": {
+"field": "trim.count",
+"word": "seven"
+},
+"1538": {
+"field": "trim.count",
+"word": "three"
+},
+"1539": {
+"field": "trim.count",
+"word": "two per shoe"
+},
+"1540": {
+"field": "trim.motif",
+"word": "O-ring"
+},
+"1541": {
+"field": "trim.motif",
+"word": "Versace logo"
+},
+"1542": {
+"field": "trim.motif",
+"word": "X-shaped criss-cross lace panel across the bodice and upper torso"
+},
+"1543": {
+"field": "trim.motif",
+"word": "angular script-like mark"
+},
+"1544": {
+"field": "trim.motif",
+"word": "antique-gold snap buttons in a row from collar down the centre front"
+},
+"1545": {
+"field": "trim.motif",
+"word": "beige-tan edge trim along the front pocket zipper"
+},
+"1546": {
+"field": "trim.motif",
+"word": "bird or wave-like logo"
+},
+"1547": {
+"field": "trim.motif",
+"word": "bit or buckle ornament"
+},
+"1548": {
+"field": "trim.motif",
+"word": "circles"
+},
+"1549": {
+"field": "trim.motif",
+"word": "circular emblem"
+},
+"1550": {
+"field": "trim.motif",
+"word": "circular ring or grommet-like emblem"
+},
+"1551": {
+"field": "trim.motif",
+"word": "contrast lighter topstitching along edges"
+},
+"1552": {
+"field": "trim.motif",
+"word": "copper-coloured rivets at the corners of the two front pockets"
+},
+"1553": {
+"field": "trim.motif",
+"word": "cord"
+},
+"1554": {
+"field": "trim.motif",
+"word": "cross"
+},
+"1555": {
+"field": "trim.motif",
+"word": "cross-stitch"
+},
+"1556": {
+"field": "trim.motif",
+"word": "dark sequined section at the lower left corner of the hem"
+},
+"1557": {
+"field": "trim.motif",
+"word": "decorative buttons"
+},
+"1558": {
+"field": "trim.motif",
+"word": "drawstring aglets"
+},
+"1559": {
+"field": "trim.motif",
+"word": "emblem"
+},
+"1560": {
+"field": "trim.motif",
+"word": "embossed logo near the lower right corner"
+},
+"1561": {
+"field": "trim.motif",
+"word": "embossed monogram below the strap"
+},
+"1562": {
+"field": "trim.motif",
+"word": "flag-like emblem"
+},
+"1563": {
+"field": "trim.motif",
+"word": "flower"
+},
+"1564": {
+"field": "trim.motif",
+"word": "four-lobed clover-like emblem"
+},
+"1565": {
+"field": "trim.motif",
+"word": "frayed or raw edges"
+},
+"1566": {
+"field": "trim.motif",
+"word": "full-length centre front zipper and a diagonal zipper detail with tab across the upper chest on one side"
+},
+"1567": {
+"field": "trim.motif",
+"word": "gold snap tab with a button at each wrist"
+},
+"1568": {
+"field": "trim.motif",
+"word": "gold-tone asymmetric zip"
+},
+"1569": {
+"field": "trim.motif",
+"word": "gold-tone feet at corners of base"
+},
+"1570": {
+"field": "trim.motif",
+"word": "gold-tone rivet on leather tag"
+},
+"1571": {
+"field": "trim.motif",
+"word": "gold-toned buckles and small tabs"
+},
+"1572": {
+"field": "trim.motif",
+"word": "gold-toned rings and clasps at handle attachments"
+},
+"1573": {
+"field": "trim.motif",
+"word": "gold-toned rivets"
+},
+"1574": {
+"field": "trim.motif",
+"word": "gold-toned small side fittings"
+},
+"1575": {
+"field": "trim.motif",
+"word": "heart-like loop pattern"
+},
+"1576": {
+"field": "trim.motif",
+"word": "heart-shaped"
+},
+"1577": {
+"field": "trim.motif",
+"word": "heart-shaped arrangement on the left pocket; scattered arrangement along the outer edge of the right pocket"
+},
+"1578": {
+"field": "trim.motif",
+"word": "heart-shaped suede charm"
+},
+"1579": {
+"field": "trim.motif",
+"word": "hook-and-ring clasp, brushed or antique gold finish"
+},
+"1580": {
+"field": "trim.motif",
+"word": "horsebit"
+},
+"1581": {
+"field": "trim.motif",
+"word": "horsebit-style"
+},
+"1582": {
+"field": "trim.motif",
+"word": "interlocking double-C emblem"
+},
+"1583": {
+"field": "trim.motif",
+"word": "kiltie-style fringed strap"
+},
+"1584": {
+"field": "trim.motif",
+"word": "lace"
+},
+"1585": {
+"field": "trim.motif",
+"word": "lace along the side slit"
+},
+"1586": {
+"field": "trim.motif",
+"word": "large round gold-toned buckle on a brown leather belt worn with the item; belt not part of the item"
+},
+"1587": {
+"field": "trim.motif",
+"word": "lattice"
+},
+"1588": {
+"field": "trim.motif",
+"word": "leaping-cat logo on heel tab"
+},
+"1589": {
+"field": "trim.motif",
+"word": "lighter grey fringed or frayed trim along the top edges of the chest pockets"
+},
+"1590": {
+"field": "trim.motif",
+"word": "logo-like emblem on metal tab"
+},
+"1591": {
+"field": "trim.motif",
+"word": "medallion"
+},
+"1592": {
+"field": "trim.motif",
+"word": "medusa"
+},
+"1593": {
+"field": "trim.motif",
+"word": "metal rings and clasps on handles and strap"
+},
+"1594": {
+"field": "trim.motif",
+"word": "metal snap or button"
+},
+"1595": {
+"field": "trim.motif",
+"word": "metallic or crystal-like accent on the pull tab"
+},
+"1596": {
+"field": "trim.motif",
+"word": "openwork"
+},
+"1597": {
+"field": "trim.motif",
+"word": "ornate raised medallion design"
+},
+"1598": {
+"field": "trim.motif",
+"word": "ornate rounded design"
+},
+"1599": {
+"field": "trim.motif",
+"word": "padlock"
+},
+"1600": {
+"field": "trim.motif",
+"word": "pearl-like beading outlining the front edges, neckline and hem"
+},
+"1601": {
+"field": "trim.motif",
+"word": "penny-style strap"
+},
+"1602": {
+"field": "trim.motif",
+"word": "piping lines on sides"
+},
+"1603": {
+"field": "trim.motif",
+"word": "plain"
+},
+"1604": {
+"field": "trim.motif",
+"word": "polka dot"
+},
+"1605": {
+"field": "trim.motif",
+"word": "pyramid"
+},
+"1606": {
+"field": "trim.motif",
+"word": "raised penny strap with central keeper-style stitched detail"
+},
+"1607": {
+"field": "trim.motif",
+"word": "raised rounded leather strap across the vamp"
+},
+"1608": {
+"field": "trim.motif",
+"word": "rib"
+},
+"1609": {
+"field": "trim.motif",
+"word": "ribbed edge"
+},
+"1610": {
+"field": "trim.motif",
+"word": "ribbon"
+},
+"1611": {
+"field": "trim.motif",
+"word": "ribbon bow at the bust"
+},
+"1612": {
+"field": "trim.motif",
+"word": "ribbon-style bow"
+},
+"1613": {
+"field": "trim.motif",
+"word": "rivet-style detailing where handles join the top edge"
+},
+"1614": {
+"field": "trim.motif",
+"word": "rivets"
+},
+"1615": {
+"field": "trim.motif",
+"word": "round black snap or button fasteners"
+},
+"1616": {
+"field": "trim.motif",
+"word": "round buttons"
+},
+"1617": {
+"field": "trim.motif",
+"word": "rounded hexagonal buttons with pale pearl-like or crystal centres and silver-toned rims"
+},
+"1618": {
+"field": "trim.motif",
+"word": "row of pearl-like beads along the edges of the front patch pockets"
+},
+"1619": {
+"field": "trim.motif",
+"word": "ruffled edge"
+},
+"1620": {
+"field": "trim.motif",
+"word": "scalloped edges"
+},
+"1621": {
+"field": "trim.motif",
+"word": "scalloped eyelash edge"
+},
+"1622": {
+"field": "trim.motif",
+"word": "scalloped eyelash edging"
+},
+"1623": {
+"field": "trim.motif",
+"word": "scalloped eyelash lace"
+},
+"1624": {
+"field": "trim.motif",
+"word": "scalloped eyelash-style border"
+},
+"1625": {
+"field": "trim.motif",
+"word": "scalloped eyelash-style lace edging along the V-neckline"
+},
+"1626": {
+"field": "trim.motif",
+"word": "scalloped eyelash-style lace edging along the hem"
+},
+"1627": {
+"field": "trim.motif",
+"word": "scalloped or picot-style lace edging"
+},
+"1628": {
+"field": "trim.motif",
+"word": "scalloped picot-style border"
+},
+"1629": {
+"field": "trim.motif",
+"word": "scroll"
+},
+"1630": {
+"field": "trim.motif",
+"word": "scrolling"
+},
+"1631": {
+"field": "trim.motif",
+"word": "shearling lining along the collar opening"
+},
+"1632": {
+"field": "trim.motif",
+"word": "silver medallion with emblem"
+},
+"1633": {
+"field": "trim.motif",
+"word": "silver stud or rivet on each tab"
+},
+"1634": {
+"field": "trim.motif",
+"word": "silver studs on the heart-shaped and angular tabs"
+},
+"1635": {
+"field": "trim.motif",
+"word": "silver-toned rectangular buckle on the strap"
+},
+"1636": {
+"field": "trim.motif",
+"word": "silver-toned studs"
+},
+"1637": {
+"field": "trim.motif",
+"word": "silver-toned zipper pull and small silver fitting, not logos"
+},
+"1638": {
+"field": "trim.motif",
+"word": "small branded label inside the lining"
+},
+"1639": {
+"field": "trim.motif",
+"word": "small dark gunmetal studs or rivets on zipper-pocket panels"
+},
+"1640": {
+"field": "trim.motif",
+"word": "small rectangular yellow-orange label stitched at the centre of the neckline"
+},
+"1641": {
+"field": "trim.motif",
+"word": "small red-and-black accent button near top right of front panel"
+},
+"1642": {
+"field": "trim.motif",
+"word": "small snap fasteners closing the funnel collar at the neck"
+},
+"1643": {
+"field": "trim.motif",
+"word": "snowflake"
+},
+"1644": {
+"field": "trim.motif",
+"word": "square grid-like"
+},
+"1645": {
+"field": "trim.motif",
+"word": "square, tapered"
+},
+"1646": {
+"field": "trim.motif",
+"word": "starfish"
+},
+"1647": {
+"field": "trim.motif",
+"word": "stirrup"
+},
+"1648": {
+"field": "trim.motif",
+"word": "stitch line"
+},
+"1649": {
+"field": "trim.motif",
+"word": "stitch lines running from top corners toward base"
+}
+}
+}

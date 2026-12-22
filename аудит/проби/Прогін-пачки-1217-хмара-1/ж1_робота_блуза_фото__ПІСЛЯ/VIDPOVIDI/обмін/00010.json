@@ -1,0 +1,28 @@
+{
+ "версія": 1,
+ "запит": {
+  "model": "claude-sonnet-5-5",
+  "max_tokens": 4000,
+  "messages": [
+   {
+    "role": "user",
+    "content": [
+     {
+      "type": "text",
+      "text": "{\"task\": {\"role\": \"You are a personal stylist. Put together one outfit for her case.\", \"rules\": [\"Items one per line, garments first, then shoes and accessories: what it is, cut, length, color with its hex code, fabric.\", \"An outer layer only when the weather needs it; in the warm or hot band there is none.\", \"Last, why this outfit works, in 3–4 sentences.\"], \"limits\": [\"Do not name lightness numbers, body measurements or height in numbers, or body-type labels, and do not say you had limits.\", \"The answer is plain text laid out as the rules say, not JSON.\"], \"language\": \"English\", \"answer\": \"OUTFIT_TEXT\", \"input\": [\"\\\"case\\\" — her case: the occasion, where and when, the weather, the dress code, her wishes and refusals — as codes, her own words as quotes; do not take an item that goes against her refusals or her words\", \"\\\"goal_zones\\\" — the body zones she wants to draw the eye away from, with any goal; keep these zones quiet; the rest of the look follows goal\", \"\\\"her_items\\\" — her own items; \\\"photo\\\": true — also on the attached photos; they stay in the outfit as they are: build the rest around them, add nothing that takes the place of one of them, give each its own line with its \\\"color_hex\\\" or, when it has none, with no hex\"]}, \"case\": {\"her_day_in_words\": \"She is dressing for work. She wants the look built around her own blouse from the photo. She also wants a two-piece suit in the look.\", \"goal\": \"not_said\", \"goal_priorities\": \"not_said\", \"goal_zones\": \"not_said\", \"intent\": [], \"wishes\": \"not_said\", \"refusals\": \"not_said\", \"jewelry\": \"not_said\", \"makeup\": \"not_said\", \"palette_scheme\": \"not_said\", \"named_items\": [{\"record\": {\"kind\": [\"blouse\"]}, \"name\": \"моєю блузою\", \"shop\": \"unknown\", \"color\": \"unknown\", \"owned\": true, \"source\": \"її_слова\"}, {\"record\": {\"nickname\": [\"suit\"]}, \"name\": \"костюмом-двійкою\", \"shop\": \"unknown\", \"color\": \"unknown\", \"owned\": \"unknown\", \"source\": \"її_слова\"}], \"day\": {\"occasion\": {\"value\": \"work\", \"source\": \"її_слова\"}, \"role\": \"unknown\", \"month\": \"unknown\", \"weekday\": \"unknown\", \"weather_band\": {\"value\": [\"deep_frost\", \"frost\", \"cold\"], \"source\": \"дата\"}, \"wind_band\": \"unknown\", \"precipitation\": \"unknown\", \"formality\": \"unknown\", \"movement\": \"unknown\", \"walk_min\": \"unknown\", \"surface\": \"unknown\", \"duration_hours\": \"unknown\", \"season\": {\"value\": \"winter\", \"source\": \"дата\"}, \"formality_range\": \"unknown\", \"light\": \"unknown\", \"salt\": \"unknown\", \"dress_code\": \"unknown\", \"weather_band_range\": \"below 10 C\", \"stages\": [], \"unknown\": [\"role\", \"month\", \"weekday\", \"wind_band\", \"precipitation\", \"formality\", \"movement\", \"walk_min\", \"surface\", \"duration_hours\", \"formality_range\", \"light\", \"salt\", \"dress_code\"]}}, \"her_items\": [{\"id\": \"її-ф1\", \"name\": \"Pale yellow oversized button-up blouse\", \"description\": \"Pale butter-yellow long-sleeve button-up blouse in a lightweight, softly textured woven fabric with faint tonal vertical stripes. Classic pointed collar, concealed-looking placket with a row of small matching buttons down the front, dropped shoulders, relaxed oversized fit. Long sleeves gathered into buttoned cuffs with slight puffed fullness at the cuff. Curved shirttail hem, slightly longer at the back. Shown on a wooden hanger.\", \"photo\": false}]}"
+     }
+    ]
+   }
+  ],
+  "temperature": 1
+ },
+ "відповідь": {
+  "status": 200,
+  "contentType": "application/json",
+  "headers": {
+   "x-model": "claude:sonnet"
+  },
+  "body": "{\"content\":[{\"type\":\"text\",\"text\":\"Pale butter-yellow oversized button-up blouse, with a pointed collar, dropped shoulders, long cuffed sleeves and a curved shirttail hem, in a lightweight woven fabric with faint tonal stripes (her own, no hex)\\nTailored single-breasted blazer, hip length, slightly relaxed cut, navy #1F2A44, wool twill suiting (the jacket of the two-piece suit)\\nStraight-leg trousers, full length to the top of the shoe, high waist with a clean front, navy #1F2A44, matching wool twill suiting (the trousers of the two-piece suit)\\nLong wrap coat, mid-calf, with a belt and notch lapel, camel #B58B5A, wool-cashmere blend\\nAnkle boots with a low block heel, almond toe, dark brown #4A3326, smooth leather with a warm lining\\nWide scarf, folded loosely at the neck, cream #EFE6D2, soft merino wool\\nGloves, wrist length, dark brown #4A3326, leather with a fine knit lining\\nStructured tote bag, medium size, dark brown #4A3326, grained leather\\n\\nThis outfit keeps her blouse as the focus. Soft butter yellow against deep navy looks fresh and polished, and the navy suit gives the workday a clear, professional frame. The relaxed blouse sits under a tailored blazer, so the look stays comfortable without losing structure. The camel coat, cream scarf and brown leather pieces add warmth for the cold weather, and the lined boots and gloves keep her comfortable on the commute. Every colour stays in one warm, harmonious range, so the whole look reads calm and put together.\"}],\"usage\":{\"input_tokens\":2458,\"output_tokens\":977},\"stop_reason\":\"end_turn\"}",
+  "секунд": 8.706
+ }
+}

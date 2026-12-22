@@ -1,5 +1,6 @@
 import json, sys, random, collections as K; sys.path.insert(0, ".")
-import bridge as B, стенд_знімок as СЗ, colorspace as cs, колір_річ as КР, колір_відношення as КВ
+import bridge as B, стенд_знімок as СЗ, колір_річ as КР, колір_відношення as КВ
+import колір_простір_перетворення as cs
 B.виклик("запити", json.dumps(dict(json.load(open("стенд_вх.json", encoding="utf-8")), сценарій=СЗ.СЦЕНАРІЇ["офіс·18°C"], випадок="офіс"), ensure_ascii=False))
 кат = B.каталог_останнього_пакета()
 U, k = КВ.ПОХИБКА_ТОНУ, КВ.ВАГА_ТОНУ_ХРОМИ

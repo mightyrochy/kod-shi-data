@@ -1,0 +1,28 @@
+{
+ "версія": 1,
+ "запит": {
+  "model": "claude-sonnet-5-5",
+  "max_tokens": 4000,
+  "messages": [
+   {
+    "role": "user",
+    "content": [
+     {
+      "type": "text",
+      "text": "{\"task\": {\"role\": \"You are a personal stylist. Put together one outfit for her case.\", \"rules\": [\"Items one per line, garments first, then shoes and accessories: what it is, cut, length, color with its hex code, fabric.\", \"An outer layer only when the weather needs it; in the warm or hot band there is none.\", \"Last, why this outfit works, in 3–4 sentences.\"], \"limits\": [\"Do not name lightness numbers, body measurements or height in numbers, or body-type labels, and do not say you had limits.\", \"The answer is plain text laid out as the rules say, not JSON.\"], \"language\": \"English\", \"answer\": \"OUTFIT_TEXT\", \"input\": [\"\\\"case\\\" — her case: the occasion, where and when, the weather, the dress code, her wishes and refusals — as codes, her own words as quotes; do not take an item that goes against her refusals or her words\", \"\\\"goal_zones\\\" — the body zones she wants to draw the eye away from, with any goal; keep these zones quiet; the rest of the look follows goal\"]}, \"case\": {\"her_day_in_words\": \"She is dressing for a work day. She gets to work on foot. It rains all day. She will wear her suede boots.\", \"goal\": \"unknown\", \"goal_priorities\": \"unknown\", \"goal_zones\": \"unknown\", \"intent\": [], \"wishes\": \"unknown\", \"refusals\": \"unknown\", \"jewelry\": \"unknown\", \"makeup\": \"unknown\", \"palette_scheme\": \"unknown\", \"named_items\": [{\"record\": {\"kind\": [\"boots\"], \"material\": [\"suede\"]}, \"name\": \"замшеві чоботи\", \"shop\": \"unknown\", \"color\": \"unknown\", \"owned\": true, \"source\": \"її_слова\"}], \"day\": {\"occasion\": {\"value\": \"work\", \"source\": \"її_слова\"}, \"role\": \"unknown\", \"month\": \"unknown\", \"weekday\": \"unknown\", \"weather_band\": {\"value\": \"cool\", \"source\": \"форма\"}, \"wind_band\": \"unknown\", \"precipitation\": {\"value\": \"rain\", \"source\": \"її_слова\"}, \"formality\": {\"value\": \"neat\", \"source\": \"вивела\"}, \"movement\": {\"value\": \"walk\", \"source\": \"вивела\"}, \"walk_min\": \"unknown\", \"surface\": \"unknown\", \"duration_hours\": \"unknown\", \"season\": {\"value\": \"winter\", \"source\": \"дата\"}, \"formality_range\": {\"value\": \"neat\", \"source\": \"код\", \"from\": [\"formality\"]}, \"light\": \"unknown\", \"salt\": \"unknown\", \"dress_code\": \"unknown\", \"weather_band_range\": \"10 to below 18 C\", \"stages\": [{\"place\": \"office\", \"outdoors\": \"unknown\", \"part_of_day\": \"unknown\", \"source\": \"її_слова\", \"occasion\": \"work\", \"stage\": 0, \"formality_range\": \"neat\"}], \"place\": \"office\", \"unknown\": [\"role\", \"month\", \"weekday\", \"wind_band\", \"walk_min\", \"surface\", \"duration_hours\", \"light\", \"salt\", \"dress_code\"]}}}"
+     }
+    ]
+   }
+  ],
+  "temperature": 1
+ },
+ "відповідь": {
+  "status": 200,
+  "contentType": "application/json",
+  "headers": {
+   "x-model": "claude:sonnet"
+  },
+  "body": "{\"content\":[{\"type\":\"text\",\"text\":\"Straight-leg wool-blend trousers, full length to the ankle bone, charcoal grey #3C4048, matte crepe-weave wool blend\\n\\nFine-gauge merino crew-neck sweater, hip-skimming length, cream #EFE6D6, soft merino knit\\n\\nFitted poplin shirt worn under the sweater with the collar showing, classic collar, hip length, white #FFFFFF, cotton poplin\\n\\nSingle-breasted trench coat, knee length, water-repellent, belted, deep navy #1F2A44, tightly woven cotton-blend gabardine with a rain-resistant finish\\n\\nSuede boots (her own), ankle height, chocolate brown #5A3B2A, suede; treat with waterproofing spray before leaving\\n\\nCompact umbrella with a sturdy frame, full-size canopy, navy #1F2A44, water-repellent nylon\\n\\nStructured tote bag, shoulder carry, hip level, dark brown #4A3326, grained leather that wipes clean\\n\\nThin wool scarf, loosely looped at the neck, mid-grey #9A9EA6, soft wool\\n\\nWhy this outfit works: The cool, rainy winter walk to the office calls for a layered, polished look, and the merino sweater over a crisp shirt gives warmth while keeping things neat for work. Full-length trousers stay clear of puddles and sit just over the top of her suede boots, so the boots are protected from the splashes. The water-repellent trench and umbrella keep her dry on foot, and the calm neutral palette of navy, charcoal, cream and brown flows easily with the chocolate suede. The leather tote wipes clean and holds her things so her hands stay free for the umbrella.\"}],\"usage\":{\"input_tokens\":2192,\"output_tokens\":561},\"stop_reason\":\"end_turn\"}",
+  "секунд": 6.338
+ }
+}

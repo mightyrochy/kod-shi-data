@@ -1,8 +1,14 @@
 name: збірка показу
+# Чернетка дістає коротку перевірку (задача #6726): перевірка джерел без збірок, стендів і записаних сцен. Запуск чернетки названо «коротка перевірка
+# чернетки …» — прилад самозлиття повною його не вважає; повна йде на `ready_for_review`.
+run-name: >-
+  ${{ github.event.pull_request.draft &&
+      format('коротка перевірка чернетки · {0}', github.event.pull_request.title) || '' }}
 
 on:
   pull_request:
     branches: [main]
+    types: [opened, synchronize, reopened, ready_for_review]
   push:
     branches: [main]
     paths:
@@ -243,6 +249,7 @@ jobs:
           sparse-checkout-cone-mode: false
           sparse-checkout: |
             /.gitattributes
+            /.github/requirements/
             /джерела/
             /каталог_повний.xml.gz
             /каталог_записи_v1.jsonl.gz
@@ -365,6 +372,21 @@ jobs:
         working-directory: джерела
         run: python3 тест_місця_речі.py
 
+      - name: Python жнив
+        uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065 # v5.6.0
+        id: zhnyva_python
+        with:
+          python-version: '3.12'
+          update-environment: false
+
+      - name: жнива доходять до каталогу (записані сторінки крамниць)
+        working-directory: zhnyvarka
+        env:
+          PYTHON: ${{ steps.zhnyva_python.outputs.python-path }}
+        run: |
+          "$PYTHON" -m pip install --quiet --only-binary=:all: --require-hashes -r ../.github/requirements/читач.txt
+          "$PYTHON" -m unittest -v тест_жнива
+
       - name: міст (50 звірок)
         id: mist
         working-directory: джерела
@@ -402,7 +424,7 @@ jobs:
     permissions:
       contents: read
     needs: zminy
-    if: needs.zminy.outputs.produkt == 'true' && needs.zminy.outputs.perevirenyi_run == ''
+    if: needs.zminy.outputs.produkt == 'true' && needs.zminy.outputs.perevirenyi_run == '' && github.event.pull_request.draft != true
     runs-on: ubuntu-24.04
     steps:
       - uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5 # v4.3.1
@@ -473,7 +495,7 @@ jobs:
     permissions:
       contents: read
     needs: zminy
-    if: (needs.zminy.outputs.produkt == 'true' || needs.zminy.outputs.zapysy == 'true') && needs.zminy.outputs.perevirenyi_run == ''
+    if: (needs.zminy.outputs.produkt == 'true' || needs.zminy.outputs.zapysy == 'true') && needs.zminy.outputs.perevirenyi_run == '' && github.event.pull_request.draft != true
     runs-on: ubuntu-24.04
     steps:
       - uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5 # v4.3.1
@@ -535,7 +557,7 @@ jobs:
     permissions:
       contents: read
     needs: [zminy, pokaz]
-    if: needs.zminy.outputs.produkt == 'true' && needs.zminy.outputs.perevirenyi_run == ''
+    if: needs.zminy.outputs.produkt == 'true' && needs.zminy.outputs.perevirenyi_run == '' && github.event.pull_request.draft != true
     runs-on: ubuntu-24.04
     steps:
       - uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5 # v4.3.1
@@ -610,6 +632,12 @@ jobs:
           git show "${ZBIRKA_5239}:index.html" > "${RUNNER_TEMP}/stend-zapys-5239/index.html"
           git show "${ZBIRKA_5239}:build.txt" > "${RUNNER_TEMP}/stend-zapys-5239/build.txt"
 
+      - name: 'Стенд-шухляда-розмови (#6563): згортання й відкриття без гонки'
+        timeout-minutes: 3
+        run: |
+          # Сторінка-макет у справжньому Chromium (браузер уже стоїть після кроку стенда), без моделі й збірки.
+          NODE_PATH=джерела/node_modules node аудит/проби/тест_стенд_шухляда_розмови.js
+
       - name: 'Стенд-звірки-чинного-шляху (запис #5239)'
         timeout-minutes: 5
         env:
@@ -638,7 +666,7 @@ jobs:
     permissions:
       contents: read
     needs: zminy
-    if: needs.zminy.outputs.produkt == 'true' && needs.zminy.outputs.perevirenyi_run == ''
+    if: needs.zminy.outputs.produkt == 'true' && needs.zminy.outputs.perevirenyi_run == '' && github.event.pull_request.draft != true
     runs-on: ubuntu-24.04
     steps:
       - uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5 # v4.3.1
@@ -658,6 +686,10 @@ jobs:
             /аудит/проби/стенд_pyodide_кеш.sh
             /аудит/проби/Живий-через-міст/стенд/службове/*/обміни.jsonl
             /аудит/проби/Живий-через-міст/с8_мінус_десять_сніг/verdykty-2026-11-20-0057.json
+            /аудит/проби/добір-наново-0612/скрипти/сцени.py
+            /аудит/проби/жінки/*.json
+            /аудит/проби/запис-речі-з-описів/надійно/речі.json
+            /аудит/проби/запис-речі-з-описів/надійно/коди/*.json
 
       - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065 # v5.6.0
         with:
@@ -676,18 +708,22 @@ jobs:
         run: sh аудит/проби/стенд_pyodide_кеш.sh "${RUNNER_TEMP}/pyodide"
 
       - name: нове ядро шляху образу (тести Н1 і Н2; Т34 — у Pyodide з кешу стенда)
-        # Ядро-Н1-каркас: `unittest discover` кириличних імен файлів не бачить — модулі названо явно.
+        # `unittest discover` кириличних імен файлів не бачить — глоб оболонки бере всі тест_*.py, тож новий тест
+        # потрапляє в крок без правки workflow; перелік модулів у журналі кроку друкує сам крок.
         working-directory: джерела
         env:
           PYODIDE: ${{ runner.temp }}/pyodide
-        run: python3 -m unittest -v ядро.тести.тест_ч1_ситуація ядро.тести.тест_ш_протокол ядро.тести.тест_будова ядро.тести.тест_н2 ядро.тести.тест_н3 ядро.тести.тест_н4 ядро.тести.тест_н5 ядро.тести.тест_запис_речі ядро.тести.тест_зведення_запису ядро.тести.тест_одяг_таблиця ядро.тести.тест_силует ядро.тести.тест_величини
+        run: |
+          mods=$(for f in ядро/тести/тест_*.py; do m=${f%.py}; echo "${m//\//.}"; done)
+          echo "модулів: $(echo "$mods" | wc -l)"; echo "$mods"
+          python3 -m unittest -v $mods
 
   bazovyi:
     permissions:
       contents: read
     name: базовий показ main для записаних сцен
     needs: zminy
-    if: (needs.zminy.outputs.produkt == 'true' || needs.zminy.outputs.zapysy == 'true') && needs.zminy.outputs.perevirenyi_run == ''
+    if: (needs.zminy.outputs.produkt == 'true' || needs.zminy.outputs.zapysy == 'true') && needs.zminy.outputs.perevirenyi_run == '' && github.event.pull_request.draft != true
     # Повну збірку базового main кожна з 10 частин записаного живого шляху робила сама (мед 5,2 хв × 10 на запуск —
     # чверть хвилин раннерів тижня 01–08.11, а раннерів 20 на всіх: черга PR). Тепер її робить один джоб паралельно з
     # перевіркою джерел, частини беруть готовий показ (`аудит/перевірка/ci_час_0811/`).
@@ -764,7 +800,7 @@ jobs:
       contents: read
       pull-requests: read
     needs: [zminy, pokaz, bazovyi]
-    if: (needs.zminy.outputs.produkt == 'true' || needs.zminy.outputs.zapysy == 'true') && needs.zminy.outputs.perevirenyi_run == ''
+    if: (needs.zminy.outputs.produkt == 'true' || needs.zminy.outputs.zapysy == 'true') && needs.zminy.outputs.perevirenyi_run == '' && github.event.pull_request.draft != true
     # 3.12.1 (байткод Pyodide) є в versions-manifest лише для 24.04; на 26.04 setup-python падає (прогін 42342674729)
     runs-on: ubuntu-24.04
     timeout-minutes: 40
@@ -919,7 +955,7 @@ jobs:
       contents: read
     name: розділи й контракти
     needs: zminy
-    if: needs.zminy.outputs.produkt == 'true' && needs.zminy.outputs.perevirenyi_run == ''
+    if: needs.zminy.outputs.produkt == 'true' && needs.zminy.outputs.perevirenyi_run == '' && github.event.pull_request.draft != true
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5 # v4.3.1
@@ -937,6 +973,8 @@ jobs:
             /каталог_звіт_v1.json
             /каталог_маніфест_кадрів.json.gz
             /аудит/проби/*.*
+            /аудит/проби/Живий-через-міст/стенд/службове/с5_весілля_сестри/обміни.jsonl
+            /аудит/проби/жінки/
             /аудит/корені/
             /аудит/БЕКЛОГ.md
             /zhnyvarka/
@@ -965,7 +1003,6 @@ jobs:
         working-directory: джерела
         run: |
           python3 прилади/розділи_гейтів.py
-          python3 gate_reach.py --образи
 
       - name: контракти (мають лишатись цілі)
         working-directory: джерела

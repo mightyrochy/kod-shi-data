@@ -1,0 +1,28 @@
+{
+ "версія": 1,
+ "запит": {
+  "model": "claude-sonnet-5-5",
+  "max_tokens": 4000,
+  "messages": [
+   {
+    "role": "user",
+    "content": [
+     {
+      "type": "text",
+      "text": "{\"task\": {\"role\": \"You read the description of an outfit and list its items as data.\", \"rules\": [\"One object per item — garment, shoes, bag, accessory, jewelry — in the order of the description, with its words and hex.\", \"One item carries one thing — of two alternatives list the first; a note in brackets is not an item.\", \"Slot \\\"accessory\\\" is for an item no other slot fits.\", \"\\\"is_outfit\\\" says whether the description is an outfit: no — when in place of items it has a refusal, a question or a note.\"], \"limits\": [\"Rely only on the input: do not invent what it does not contain.\", \"The answer is one JSON object following \\\"answer_schema\\\", without explanations and without ```.\"], \"language\": \"English\", \"answer\": \"ITEM_LIST\", \"answer_schema\": {\"is_outfit\": \"yes|no\", \"items\": [{\"name\": \"<what the item is>\", \"details\": \"<its cut, length and fabric>\", \"slot\": \"top|bottom|dress|set|outerwear|shoes|bag|scarf|headwear|belt|tights|socks|jewelry|earrings|collar_necklace|necklace|brooch|bracelet|ring|glasses|gloves|watch|swimwear|underwear|accessory\", \"color_hex\": \"<#rrggbb or null>\", \"worn\": \"<true, or false when the description says the outfit goes without it>\"}]}, \"input\": [\"\\\"description\\\" — the outfit description\"]}, \"description\": \"Slim-cut trousers, ankle length, charcoal grey (#4A4F57), wool-blend crepe\\n\\nFitted crew-neck knit top, hip length, soft cream (#EFE6D8), fine merino\\n\\nLongline single-breasted blazer, mid-thigh length, deep forest green (#2F4A3A), structured wool blend\\n\\nWaterproof trench coat, knee length, stone beige (#C9B9A3), water-repellent cotton gabardine with a belt\\n\\nAnkle boots (her own), suede, in her existing color\\n\\nCompact umbrella, full size canopy, dark navy (#1F2A44), waterproof nylon\\n\\nLeather tote bag, structured, medium size, cognac (#A0623A), smooth water-resistant leather\\n\\nFine scarf, light wool, sage (#9DAF98), loosely draped\\n\\nWhy this works: The cool, rainy winter day calls for layers, so a merino top, a blazer and a water-repellent trench keep her warm and dry on the walk to the office while looking neat. Slim ankle-length trousers stay clear of puddles, and the dark charcoal tone sits well with her suede boots. The forest green blazer and sage scarf pick up the green of her eyes, while the cream top softens the look near her face and suits her warm skin and light hair. The cognac tote adds a warm accent without fuss, and the umbrella keeps everything dry.\"}"
+     }
+    ]
+   }
+  ],
+  "temperature": 1
+ },
+ "відповідь": {
+  "status": 200,
+  "contentType": "application/json",
+  "headers": {
+   "x-model": "claude:sonnet"
+  },
+  "body": "{\"content\":[{\"type\":\"text\",\"text\":\"{\\\"is_outfit\\\":\\\"yes\\\",\\\"items\\\":[{\\\"name\\\":\\\"Slim-cut trousers\\\",\\\"details\\\":\\\"ankle length, wool-blend crepe\\\",\\\"slot\\\":\\\"bottom\\\",\\\"color_hex\\\":\\\"#4A4F57\\\",\\\"worn\\\":true},{\\\"name\\\":\\\"Fitted crew-neck knit top\\\",\\\"details\\\":\\\"hip length, fine merino\\\",\\\"slot\\\":\\\"top\\\",\\\"color_hex\\\":\\\"#EFE6D8\\\",\\\"worn\\\":true},{\\\"name\\\":\\\"Longline single-breasted blazer\\\",\\\"details\\\":\\\"mid-thigh length, structured wool blend\\\",\\\"slot\\\":\\\"outerwear\\\",\\\"color_hex\\\":\\\"#2F4A3A\\\",\\\"worn\\\":true},{\\\"name\\\":\\\"Waterproof trench coat\\\",\\\"details\\\":\\\"knee length, water-repellent cotton gabardine with a belt\\\",\\\"slot\\\":\\\"outerwear\\\",\\\"color_hex\\\":\\\"#C9B9A3\\\",\\\"worn\\\":true},{\\\"name\\\":\\\"Ankle boots\\\",\\\"details\\\":\\\"suede, her own\\\",\\\"slot\\\":\\\"shoes\\\",\\\"color_hex\\\":null,\\\"worn\\\":true},{\\\"name\\\":\\\"Compact umbrella\\\",\\\"details\\\":\\\"full size canopy, waterproof nylon\\\",\\\"slot\\\":\\\"accessory\\\",\\\"color_hex\\\":\\\"#1F2A44\\\",\\\"worn\\\":true},{\\\"name\\\":\\\"Leather tote bag\\\",\\\"details\\\":\\\"structured, medium size, smooth water-resistant leather\\\",\\\"slot\\\":\\\"bag\\\",\\\"color_hex\\\":\\\"#A0623A\\\",\\\"worn\\\":true},{\\\"name\\\":\\\"Fine scarf\\\",\\\"details\\\":\\\"light wool, loosely draped\\\",\\\"slot\\\":\\\"scarf\\\",\\\"color_hex\\\":\\\"#9DAF98\\\",\\\"worn\\\":true}]}\"}],\"usage\":{\"input_tokens\":2154,\"output_tokens\":469},\"stop_reason\":\"end_turn\"}",
+  "секунд": 2.59
+ }
+}

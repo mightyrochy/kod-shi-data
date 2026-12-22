@@ -1,0 +1,28 @@
+{
+ "версія": 1,
+ "запит": {
+  "model": "claude-sonnet-5-5",
+  "max_tokens": 4000,
+  "messages": [
+   {
+    "role": "user",
+    "content": [
+     {
+      "type": "text",
+      "text": "{\"task\": {\"role\": \"You read the description of an outfit and list its items as data.\", \"rules\": [\"One object per item — garment, shoes, bag, accessory, jewelry — in the order of the description, with its words and hex.\", \"One item carries one thing — of two alternatives list the first; a note in brackets is not an item.\", \"Slot \\\"accessory\\\" is for an item no other slot fits.\", \"\\\"is_outfit\\\" says whether the description is an outfit: no — when in place of items it has a refusal, a question or a note.\"], \"limits\": [\"Rely only on the input: do not invent what it does not contain.\", \"The answer is one JSON object following \\\"answer_schema\\\", without explanations and without ```.\"], \"language\": \"English\", \"answer\": \"ITEM_LIST\", \"answer_schema\": {\"is_outfit\": \"yes|no\", \"items\": [{\"name\": \"<what the item is>\", \"details\": \"<its cut, length and fabric>\", \"slot\": \"top|bottom|dress|set|outerwear|shoes|bag|scarf|headwear|belt|tights|socks|jewelry|earrings|collar_necklace|necklace|brooch|bracelet|ring|glasses|gloves|watch|swimwear|underwear|accessory\", \"color_hex\": \"<#rrggbb or null>\", \"worn\": \"<true, or false when the description says the outfit goes without it>\"}]}, \"input\": [\"\\\"description\\\" — the outfit description\"]}, \"description\": \"Fitted long-sleeve top, cropped to the hip, slim cut, in soft sage green (#8A9A7B), moisture-wicking stretch jersey with a touch of elastane\\n\\nHigh-waisted yoga leggings, full ankle length, in deep charcoal (#3A3D40), brushed four-way stretch nylon-spandex blend with a smooth, opaque finish\\n\\nZip-front track jacket, hip length, relaxed cut, in warm oatmeal (#CDBFAE), lightweight brushed fleece for warming up before class and winding down after\\n\\nGrip yoga socks, ankle length, in warm taupe (#9C8575), cotton blend with non-slip silicone dots on the sole\\n\\nHair tie, simple and flat, in dark brown (#4A3C32), soft fabric-covered elastic\\n\\nWhy this outfit works: A winter morning session calls for warmth while arriving and cooling down, so the fleece jacket comes off once you are moving and goes back on afterward. The high-waisted leggings in deep charcoal stay smooth and secure through every pose, and the stretch fabrics move with you without riding up or restricting. Sage green and oatmeal are soft, earthy tones that sit gently against your warm skin and brown hair, and the eye-catching color stays near your face and top. The grip socks and simple hair tie keep the look calm and practical for a relaxed practice.\"}"
+     }
+    ]
+   }
+  ],
+  "temperature": 1
+ },
+ "відповідь": {
+  "status": 200,
+  "contentType": "application/json",
+  "headers": {
+   "x-model": "claude:sonnet"
+  },
+  "body": "{\"content\":[{\"type\":\"text\",\"text\":\"{\\\"is_outfit\\\":\\\"yes\\\",\\\"items\\\":[{\\\"name\\\":\\\"Fitted long-sleeve top\\\",\\\"details\\\":\\\"cropped to the hip, slim cut, moisture-wicking stretch jersey with a touch of elastane\\\",\\\"slot\\\":\\\"top\\\",\\\"color_hex\\\":\\\"#8A9A7B\\\",\\\"worn\\\":true},{\\\"name\\\":\\\"Yoga leggings\\\",\\\"details\\\":\\\"high-waisted, full ankle length, brushed four-way stretch nylon-spandex blend with a smooth, opaque finish\\\",\\\"slot\\\":\\\"bottom\\\",\\\"color_hex\\\":\\\"#3A3D40\\\",\\\"worn\\\":true},{\\\"name\\\":\\\"Zip-front track jacket\\\",\\\"details\\\":\\\"hip length, relaxed cut, lightweight brushed fleece\\\",\\\"slot\\\":\\\"outerwear\\\",\\\"color_hex\\\":\\\"#CDBFAE\\\",\\\"worn\\\":true},{\\\"name\\\":\\\"Grip yoga socks\\\",\\\"details\\\":\\\"ankle length, cotton blend with non-slip silicone dots on the sole\\\",\\\"slot\\\":\\\"socks\\\",\\\"color_hex\\\":\\\"#9C8575\\\",\\\"worn\\\":true},{\\\"name\\\":\\\"Hair tie\\\",\\\"details\\\":\\\"simple and flat, soft fabric-covered elastic\\\",\\\"slot\\\":\\\"accessory\\\",\\\"color_hex\\\":\\\"#4A3C32\\\",\\\"worn\\\":true}]}\"}],\"usage\":{\"input_tokens\":2145,\"output_tokens\":375},\"stop_reason\":\"end_turn\"}",
+  "секунд": 2.516
+ }
+}

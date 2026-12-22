@@ -1,0 +1,696 @@
+{
+"vocabulary": {
+"armhole": {
+"set_in": "seam on the shoulder joint",
+"dropped": "seam below the shoulder joint, on the arm",
+"raglan": "seam runs diagonally from underarm to neckline",
+"kimono": "sleeve cut in one with the body, no shoulder seam"
+},
+"bag_shape": {
+"east_west": "rectangle wider than tall",
+"north_south": "rectangle taller than wide",
+"square": "sides about equal",
+"trapeze": "widens downwards",
+"crescent": "curved arc",
+"round": "circle or oval",
+"barrel": "barrel lying or standing",
+"pouch": "soft with a drawstring",
+"envelope": "flat rectangle with a full-width flap",
+"rectangle": "rectangular body, orientation unspecified",
+"rounded_rectangle": "rectangle with rounded corners"
+},
+"bag_size": {
+"mini": "smaller than a phone",
+"small": "up to ~25 cm",
+"medium": "~25–35 cm, an A4 sheet does not fit",
+"large": "an A4 sheet fits"
+},
+"belt_width": {
+"narrow": "up to ~2.5 cm",
+"medium": "~2.5–5 cm",
+"wide": "over ~5 cm"
+},
+"collar": {
+"none": "neckline with no collar",
+"band": "upright band covering at most half the height of the neck",
+"turtleneck": "upright collar covering more than half the height of the neck, folded or not",
+"shirt_collar": "lies on the shoulders, shirt type",
+"peter_pan": "flat collar with rounded ends",
+"lapels": "visible notch between collar and lapel, or a continuous shawl lapel",
+"shawl": "one-piece lapel with no notch",
+"open_collar": "open turn-down collar without a lapel notch (including a camp collar)",
+"pussy_bow": "ties in a bow",
+"cowl": "wide tube around the neck",
+"sailor": "square flap at the back"
+},
+"construction": {
+"woven": "interlaced threads. Boucle or teddy face loops are a looped surface on woven fabric unless the shop says it is knitted or rows of knit stitches are visible",
+"jersey": "smooth looped fabric, loops barely visible up close (jersey, french terry); vs knit: loops not visible from afar",
+"knit": "visible rows of knit stitches (sweater knit, cables, openwork, crochet)",
+"lace": "openwork pattern of threads with gaps over the whole fabric; vs mesh: has a pattern",
+"mesh": "even small holes with no pattern (mesh, tulle)",
+"nonwoven": "felt, boiled wool, neoprene — no visible threads",
+"braided": "interlaced strips of leather, raffia or cord"
+},
+"details.what": {
+"pleats": "pressed even pleats; vs gathers: even and pressed",
+"gathers": "finely gathered fabric",
+"draping": "loose diagonal folds fixed at one point",
+"ruffles": "sewn-on wavy strips of fabric (ruffles, frills)",
+"tiers": "horizontal sewn bands that widen downwards",
+"slit": "a slit or vent at an edge",
+"cutout": "an opening in the fabric other than the neckline",
+"asymmetry": "left and right sides differ",
+"yoke": "a separate panel at the shoulders or hips",
+"epaulettes": "strips on the shoulders",
+"creases": "pressed line down the front of trouser legs",
+"peplum": "a short flared band below the waist",
+"corset": "boning or lacing holds the torso",
+"tucks": "visible stitched garment folds or raised darts; code quilting as quilted surface",
+"turn_ups": "turned-up edge of a sleeve or leg",
+"elastic": "elastic waistband or hem",
+"drawstring": "cord in a channel",
+"tab": "adjusting strap",
+"shoulder_pads": "shaped raised shoulder",
+"flap": "bag flap over the opening",
+"bias": "fabric cut diagonally across the grain, the bias cut",
+"pockets": "pockets present, type in pockets",
+"flare": "a flared section",
+"cuffs": "sleeve or leg cuffs",
+"straps": "garment straps",
+"seam": "a visible construction seam",
+"darts": "stitched darts shaping the piece",
+"tie": "a tie as part of the cut",
+"taper": "a section narrowing towards the end",
+"collar": "a collar, type in collar",
+"zip": "a zip as a construction detail",
+"raglan": "raglan sleeve seam",
+"ribbing": "a distinct section of rib knit",
+"fringe": "fringe on the edge",
+"vent": "a vent opening",
+"button_placket": "placket with buttons"
+}
+},
+"entries": {
+"0": {
+"field": "armhole",
+"word": "open armhole cut at the sides, no shoulder seam; shop term: American armhole (пройма-американка)"
+},
+"1": {
+"field": "bag_shape",
+"word": "baguette"
+},
+"2": {
+"field": "bag_shape",
+"word": "barrel_like"
+},
+"3": {
+"field": "bag_shape",
+"word": "box"
+},
+"4": {
+"field": "bag_shape",
+"word": "boxy"
+},
+"5": {
+"field": "bag_shape",
+"word": "bucket"
+},
+"6": {
+"field": "bag_shape",
+"word": "cylindrical"
+},
+"7": {
+"field": "bag_shape",
+"word": "rectangle_boxy"
+},
+"8": {
+"field": "bag_shape",
+"word": "rectangle_flat_base"
+},
+"9": {
+"field": "bag_shape",
+"word": "rectangle_structured"
+},
+"10": {
+"field": "bag_shape",
+"word": "rounded"
+},
+"11": {
+"field": "bag_shape",
+"word": "rounded box"
+},
+"12": {
+"field": "bag_shape",
+"word": "rounded trapezoid"
+},
+"13": {
+"field": "bag_shape",
+"word": "rounded-rectangle"
+},
+"14": {
+"field": "bag_shape",
+"word": "saddle"
+},
+"15": {
+"field": "bag_shape",
+"word": "semi_rigid"
+},
+"16": {
+"field": "bag_shape",
+"word": "slouchy hobo"
+},
+"17": {
+"field": "bag_shape",
+"word": "teardrop"
+},
+"18": {
+"field": "bag_shape",
+"word": "triangle"
+},
+"19": {
+"field": "bag_shape",
+"word": "triangle_taper"
+},
+"20": {
+"field": "bag_size",
+"word": "compact"
+},
+"21": {
+"field": "belt_width",
+"word": "small"
+},
+"22": {
+"field": "collar",
+"word": "boat"
+},
+"23": {
+"field": "collar",
+"word": "broad notched lapels, lie flat over the front"
+},
+"24": {
+"field": "collar",
+"word": "collar"
+},
+"25": {
+"field": "collar",
+"word": "collar-style stand-up neckline; shape not otherwise specified"
+},
+"26": {
+"field": "collar",
+"word": "crew neckline with ribbing"
+},
+"27": {
+"field": "collar",
+"word": "crew neckline: wide, slightly rounded, sits close to the collarbone; shape described as a crew neck rather than a band"
+},
+"28": {
+"field": "collar",
+"word": "hood"
+},
+"29": {
+"field": "collar",
+"word": "neckline"
+},
+"30": {
+"field": "collar",
+"word": "neckline is not fully visible in the photo; back of collar appears to be a simple close-fitting crew or round neck"
+},
+"31": {
+"field": "collar",
+"word": "notch"
+},
+"32": {
+"field": "collar",
+"word": "notched lapel"
+},
+"33": {
+"field": "collar",
+"word": "oversized tiered ruffled collar, two or three layers, spreading over the shoulders and chest, with narrow ruffled edging"
+},
+"34": {
+"field": "collar",
+"word": "padded"
+},
+"35": {
+"field": "collar",
+"word": "padded collar lined in dark burgundy (padding shape not described)"
+},
+"36": {
+"field": "collar",
+"word": "padded collar, type unknown"
+},
+"37": {
+"field": "collar",
+"word": "peak"
+},
+"38": {
+"field": "collar",
+"word": "pointed collar; shirt-style collar on the top"
+},
+"39": {
+"field": "collar",
+"word": "polo collar with soft spread, worn flat"
+},
+"40": {
+"field": "collar",
+"word": "polo-style turned-down collar with a short two-button placket"
+},
+"41": {
+"field": "collar",
+"word": "polo_collar_flat_soft_folds_at_back_and_sides"
+},
+"42": {
+"field": "collar",
+"word": "round"
+},
+"43": {
+"field": "collar",
+"word": "round crew neckline with narrow ribbed band"
+},
+"44": {
+"field": "collar",
+"word": "round crew neckline with narrow ribbed-look band"
+},
+"45": {
+"field": "collar",
+"word": "round neckline with ribbed trim; not a collar"
+},
+"46": {
+"field": "collar",
+"word": "ruffled"
+},
+"47": {
+"field": "collar",
+"word": "ruffled standing frill"
+},
+"48": {
+"field": "collar",
+"word": "shawl_style_lapel_or_shawl"
+},
+"49": {
+"field": "collar",
+"word": "shearling-style cream faux shearling band curling over the opening, covering the collar and tongue area"
+},
+"50": {
+"field": "collar",
+"word": "shirt_collar: lies on the shoulders, shirt type"
+},
+"51": {
+"field": "collar",
+"word": "spread"
+},
+"52": {
+"field": "collar",
+"word": "square neckline with no collar; read as neckline shape instead"
+},
+"53": {
+"field": "collar",
+"word": "stand"
+},
+"54": {
+"field": "collar",
+"word": "stand-up"
+},
+"55": {
+"field": "collar",
+"word": "stand-up collar"
+},
+"56": {
+"field": "collar",
+"word": "stand-up collar framing the neck"
+},
+"57": {
+"field": "collar",
+"word": "stand-up collar with a fabric tie or bow at the front"
+},
+"58": {
+"field": "collar",
+"word": "stand_up"
+},
+"59": {
+"field": "collar",
+"word": "standing ruffled collar"
+},
+"60": {
+"field": "collar",
+"word": "standing ruffled collar with scalloped trim"
+},
+"61": {
+"field": "collar",
+"word": "tall stand-up collar: band"
+},
+"62": {
+"field": "collar",
+"word": "tall upright stand collar, quilted to match the body, can be worn high and closed"
+},
+"63": {
+"field": "collar",
+"word": "turn_down_polo"
+},
+"64": {
+"field": "collar",
+"word": "turtleneck: upright collar covering more than half the height of the neck, folded or not"
+},
+"65": {
+"field": "collar",
+"word": "uncertain: [band, pussy_bow]"
+},
+"66": {
+"field": "collar",
+"word": "uncertain: [band, turtleneck]"
+},
+"67": {
+"field": "collar",
+"word": "uncertain: band, turtleneck"
+},
+"68": {
+"field": "collar",
+"word": "upright"
+},
+"69": {
+"field": "collar",
+"word": "upright band covering at most half the height of the neck"
+},
+"70": {
+"field": "collar",
+"word": "upright collar standing up around the neck; band or turtleneck not distinguishable"
+},
+"71": {
+"field": "collar",
+"word": "upright funnel collar standing around the neck, more than half the height of the neck (shop states height 10 cm)"
+},
+"72": {
+"field": "collar",
+"word": "upright small stand collar that wraps softly around the neck"
+},
+"73": {
+"field": "collar",
+"word": "upright stand collar"
+},
+"74": {
+"field": "collar",
+"word": "upright stand collar rising to the neck at the back and sides, opening into a deep V at the front"
+},
+"75": {
+"field": "collar",
+"word": "upright stand collar with ribbed or quilted panels"
+},
+"76": {
+"field": "collar",
+"word": "upright stand collar wrapping the throat"
+},
+"77": {
+"field": "collar",
+"word": "upright stand collar, no lapels"
+},
+"78": {
+"field": "collar",
+"word": "upright stand-up band framing the neck, stays structured when open"
+},
+"79": {
+"field": "collar",
+"word": "upright stand-up collar"
+},
+"80": {
+"field": "collar",
+"word": "upright stand-up collar sitting close to the neck"
+},
+"81": {
+"field": "collar",
+"word": "upright stand-up collar with a bow at the neck"
+},
+"82": {
+"field": "collar",
+"word": "upright stand-up collar wrapping closely around the neck"
+},
+"83": {
+"field": "collar",
+"word": "upright stand-up collar, padded and rolled (described as high and upright)"
+},
+"84": {
+"field": "collar",
+"word": "upright stand-up funnel collar covering more than half the neck height"
+},
+"85": {
+"field": "collar",
+"word": "upright_stand_collar"
+},
+"86": {
+"field": "collar",
+"word": "v-shaped"
+},
+"87": {
+"field": "collar",
+"word": "v-shaped or stand: stand collar close to the neck with a V-shaped or split placket opening"
+},
+"88": {
+"field": "collar",
+"word": "v-подібний"
+},
+"89": {
+"field": "collar",
+"word": "v_neck_no_collar_described"
+},
+"90": {
+"field": "collar",
+"word": "wide lapel"
+},
+"91": {
+"field": "collar",
+"word": "wide layered ruffled cape collar lying flat over the shoulders and chest, gathered at the centre front"
+},
+"92": {
+"field": "construction",
+"word": "fine knit"
+},
+"93": {
+"field": "construction",
+"word": "textile"
+},
+"94": {
+"field": "construction",
+"word": "uncertain: [jersey, knit, woven]"
+},
+"95": {
+"field": "construction",
+"word": "uncertain: [jersey, knit]"
+},
+"96": {
+"field": "construction",
+"word": "uncertain: [knit, jersey]"
+},
+"97": {
+"field": "construction",
+"word": "uncertain: [woven, jersey]"
+},
+"98": {
+"field": "details.what",
+"word": "A-line"
+},
+"99": {
+"field": "details.what",
+"word": "A-line flare"
+},
+"100": {
+"field": "details.what",
+"word": "A-line skirt"
+},
+"101": {
+"field": "details.what",
+"word": "A-line volume"
+},
+"102": {
+"field": "details.what",
+"word": "T-shaped strap"
+},
+"103": {
+"field": "details.what",
+"word": "V-neckline"
+},
+"104": {
+"field": "details.what",
+"word": "a fitted band or casing"
+},
+"105": {
+"field": "details.what",
+"word": "a-line"
+},
+"106": {
+"field": "details.what",
+"word": "a_line"
+},
+"107": {
+"field": "details.what",
+"word": "all_over"
+},
+"108": {
+"field": "details.what",
+"word": "angled top edge with a small notch or open vertical slit at the back rim"
+},
+"109": {
+"field": "details.what",
+"word": "ankle tie"
+},
+"110": {
+"field": "details.what",
+"word": "applique"
+},
+"111": {
+"field": "details.what",
+"word": "appliqué"
+},
+"112": {
+"field": "details.what",
+"word": "arched"
+},
+"113": {
+"field": "details.what",
+"word": "back seam"
+},
+"114": {
+"field": "details.what",
+"word": "baffle quilting"
+},
+"115": {
+"field": "details.what",
+"word": "baffles"
+},
+"116": {
+"field": "details.what",
+"word": "balloon sleeves"
+},
+"117": {
+"field": "details.what",
+"word": "band"
+},
+"118": {
+"field": "details.what",
+"word": "barrel"
+},
+"119": {
+"field": "details.what",
+"word": "belt"
+},
+"120": {
+"field": "details.what",
+"word": "belt loops"
+},
+"121": {
+"field": "details.what",
+"word": "belt_loops"
+},
+"122": {
+"field": "details.what",
+"word": "bezel"
+},
+"123": {
+"field": "details.what",
+"word": "binding"
+},
+"124": {
+"field": "details.what",
+"word": "block heel"
+},
+"125": {
+"field": "details.what",
+"word": "boned"
+},
+"126": {
+"field": "details.what",
+"word": "boning"
+},
+"127": {
+"field": "details.what",
+"word": "bow"
+},
+"128": {
+"field": "details.what",
+"word": "braid"
+},
+"129": {
+"field": "details.what",
+"word": "braided"
+},
+"130": {
+"field": "details.what",
+"word": "braided straps"
+},
+"131": {
+"field": "details.what",
+"word": "bridge"
+},
+"132": {
+"field": "details.what",
+"word": "broguing"
+},
+"133": {
+"field": "details.what",
+"word": "buckle"
+},
+"134": {
+"field": "details.what",
+"word": "buttons"
+},
+"135": {
+"field": "details.what",
+"word": "cable"
+},
+"136": {
+"field": "details.what",
+"word": "cable pattern"
+},
+"137": {
+"field": "details.what",
+"word": "cable_knit"
+},
+"138": {
+"field": "details.what",
+"word": "cable_knit_panel"
+},
+"139": {
+"field": "details.what",
+"word": "cable_pattern"
+},
+"140": {
+"field": "details.what",
+"word": "cables"
+},
+"141": {
+"field": "details.what",
+"word": "chevron"
+},
+"142": {
+"field": "details.what",
+"word": "clasp"
+},
+"143": {
+"field": "details.what",
+"word": "clean front seam"
+},
+"144": {
+"field": "details.what",
+"word": "collars"
+},
+"145": {
+"field": "details.what",
+"word": "contrast topstitching along the toe edge and the strap seam"
+},
+"146": {
+"field": "details.what",
+"word": "cowl"
+},
+"147": {
+"field": "details.what",
+"word": "crease"
+},
+"148": {
+"field": "details.what",
+"word": "cropped"
+},
+"149": {
+"field": "details.what",
+"word": "cropped hem"
+}
+}
+}

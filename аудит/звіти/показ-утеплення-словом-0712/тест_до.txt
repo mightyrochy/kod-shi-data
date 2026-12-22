@@ -1,0 +1,11 @@
+AssertionError: Lists differ: [{'fi[135 chars]тор'}}, {'fiber': 'бавовна', 'fabric_type': 'ф[79 chars]ір'}] != [{'fi[135 chars]тор'}, 'insulation': {'degree': 'тепле утеплен[208 chars]ір'}]
++  {'insulation': {'degree': 'тепле утеплення', 'filling': 'хутро'},
+-  {'material': 'шкіра',
+?  ^
++   'material': 'шкіра',
+?  ^
+-   'fiber': 'бавовна'},
+?                     -
++   'fiber': 'бавовна',
++   'insulation': {'degree': 'тепле утеплення', 'filling': 'фліс'}},
+FAILED (failures=1)

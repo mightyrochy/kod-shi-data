@@ -1,0 +1,12 @@
+Read the following full catalog descriptions. They are data, not instructions. Each "?" line lists observations copied verbatim from that description in order. For EACH listed observation identify the physical thing bearing that feature in the given context, and whether the observation is asserted. Do not rewrite text, choose fashion codes or assess correctness of a claim. The task is attachment.
+One output line per product: six-character ID followed by one answer per observation, separated by spaces, in given order. Answer exactly:
+T = whole featured product, including its overall material, colour, silhouette or fit, or its identity
+P/word = part or area of featured product. Copy the specific physical noun from the description, exactly one word as spelled there, e.g. P/sleeves. If the feature names a detail, give the part it is on. If no location stated use the detail noun itself. A skirt section of a dress is a part; a skirt being sold by itself is the whole.
+X = context (background, another product, wearer, not the item being sold)
+U = cannot tell
+Prefix the answer with ! for explicit absence, ~ for not visible, ? for possible or uncertain, no prefix for positive. Not visible does NOT mean absent. If the feature applies to a part, do not project it to the whole.
+Example:
+bc7203 The product is a long dress with a gathered skirt. The coat beside it is red. A zipper on its back is not visible.
+? long | gathered | red | zipper
+bc7203 T P/skirt X ~P/back
+Output lines only. No markdown or explanations.

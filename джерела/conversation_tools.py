@@ -21,9 +21,35 @@ import copy
 import re
 
 import slots as _СЛОТИ
-from пошук_речі import ПАРАМЕТРИ_ПОШУКУ
+from ядро.договір_розмови import РІЧ_З_ЇЇ_СЛІВ as _РІЧ_З_ЇЇ_СЛІВ
+from ядро.пошук_покупки import ПАРАМЕТРИ as ПАРАМЕТРИ_ПОШУКУ
 
 ІНСТРУМЕНТИ = {
+    "open_screen": {
+        "робить": "відкрити доступний екран тим самим переходом, що й у меню",
+        "для_моделі": "opens a page from screens (current marks the visible page)",
+        "коли": "she asks to navigate, not for advice or a search. Resolve references from conversation and result",
+        "вхід": {"type": "object", "additionalProperties": False, "required": ["id"], "properties": {
+            "id": {"type": "string", "minLength": 1, "description": "from screens"}}},
+        "переліки": {"id": "screens"},
+        "вихід": {"type": "object", "required": ["done"], "properties": {
+            "done": {"type": "boolean"}, "name": {"type": "string"}}},
+        "показ": "відкритий екран і його назва в розмові або повідомлення про збій",
+        "функція": "openScreen",
+    },
+    "rack_action": {
+        "робить": "дія з переліку поточного екрана",
+        "для_моделі": "uses a listed control on the current page for her occasion, review, wardrobe, shopping or outfit",
+        "коли": "she asks to perform this exact action on the current screen. Names and prices are data. "
+                "A form or confirmation still requires her input. Never claim success in advance",
+        "вхід": {"type": "object", "additionalProperties": False, "required": ["id"], "properties": {
+            "id": {"type": "string", "minLength": 1, "description": "from rack_actions"}}},
+        "переліки": {"id": "rack_actions"},
+        "вихід": {"type": "object", "required": ["done"], "properties": {
+            "done": {"type": "boolean"}, "name": {"type": "string"}, "чекає_підтвердження": {"type": "boolean"}}},
+        "показ": "результат дії, форма, прохання підтвердити або повідомлення про збій",
+        "функція": "runAction",
+    },
     "save_scenario": {
         "робить": "зберегти сценарій цієї розмови в збережені сценарії: новим або оновити відкритий",
         "для_моделі": "saves this case",
@@ -80,10 +106,17 @@ from пошук_речі import ПАРАМЕТРИ_ПОШУКУ
             "done": {"type": "boolean", "description": "чи видалено; виклик дає false з чекає_підтвердження"},
             "чекає_підтвердження": {"type": "boolean",
                                     "description": "спитано: картка з кнопкою «Так, видалити» чекає її дотику"},
-            "name": {"type": "string", "description": "назва сценарію — її ввід; без назви — порожньо"}}},
+            "name": {"type": "string", "description": "назва сценарію — її ввід; без назви — порожньо"},
+            "підтвердження": {"type": "object", "additionalProperties": False, "properties": {
+                "ід": {"type": "string"}, "профіль": {"type": ["string", "null"]},
+                "власник": {"type": ["string", "null"]},
+                "редакція": {"type": ["string", "null"]}, "назва": {"type": "string"},
+                "час": {"type": ["string", "null"]}}},
+            "знайдено": {"type": "boolean"}, "збій": {"type": "string"},
+            "час": {"type": ["string", "null"]}, "ід": {"type": "string"}}},
         "показ": "картка під реплікою: питання «видалити «…» назавжди?» з назвою сценарію й кнопкою «Так, видалити»; "
                  "після її дотику — який сценарій видалено, її назвою чи підписом без назви",
-        "функція": "видалитиЗПідтвердженнямП",
+        "функція": "видалитиСценарій",
     },
     "new_scenario": {
         "робить": "почати новий сценарій: порожній паспорт і нова розмова",
@@ -120,18 +153,60 @@ from пошук_речі import ПАРАМЕТРИ_ПОШУКУ
         "показ": "картка під реплікою: розуміння підтверджено — тим самим підписом, що в кнопки «так»",
         "функція": "підтвердитиРозумінняП",
     },
+    # СУД РЕЧІ, ПОШУК, ДОВІДКА (рішення менеджера 17.12, «одне вікно»; наряд #5663): їх виконує ядро посеред ходу
+    # (`ядро/інструменти_розмови.py`) і віддає результат тій самій моделі розмови — вона відповідає їй сама. Показ
+    # дістає лише картку результату (`частини.результат`), власного виконавця в `інструментомП` у них нема.
+    "judge_item": {
+        "робить": "оцінити для неї річ — з її фото, з її слів чи з образу на екрані — тим самим судом однієї речі, що й добір",
+        "для_моделі": "reads the item from her photos, from her words or from her screen and judges it for her body, "
+                      "colouring and, when asked, her day",
+        "коли": "she asks about a particular item: how it suits her, its colour or cut, whether or which to buy, "
+                "what to wear it with",
+        # Річ береться з самого виклику: фото, її слова про річ — записані моделлю, або ід речей образів на екрані. День
+        # тут не джерело: річ, про яку вона лише питає, днем не записується.
+        "вхід": {"type": "object", "additionalProperties": False, "properties": {
+            "photos": {"type": "array", "items": {"type": "string", "minLength": 1},
+                       "description": "ids of her photos of the item, from photos of her messages"},
+            "item": {**_РІЧ_З_ЇЇ_СЛІВ,
+                     "description": "the item she names in words and has no photo of, written like a named item: "
+                                    "record is what she said it is, colour and hers as she said, words are the "
+                                    "numbers of her words about it"},
+            "screen_items": {"type": "array", "minItems": 1, "items": {"type": "string", "minLength": 1},
+                             "description": "ids from looks_on_screen: the items of the looks she sees now that "
+                                            "she asks about"},
+            "found_items": {"type": "array", "minItems": 1, "items": {"type": "string", "minLength": 1},
+                            "description": "ids from found_items: the items of the cards she sees now that she asks "
+                                           "about, e.g. which of them to buy first; send several to judge them "
+                                           "together"},
+            "for_day": {"type": "boolean", "description": "true only when she asks about it for her day"}}},
+        "переліки": {"screen_items": "looks_on_screen", "found_items": "found_items"},
+        "вихід": {"type": "object", "required": ["done"], "properties": {
+            "done": {"type": "boolean", "description": "чи річ прочитано й оцінено"}}},
+        "показ": "без картки: відповідь моделі з результату суду",
+        "ядро": True,
+    },
     "find_item": {
-        "робить": "знайти в каталозі точні збіги за кодами її опису й оцінити кожен для неї",
-        "для_моделі": "finds and assesses shop items matching all requested codes; use trim=sequins for sequins",
+        "робить": "знайти в каталозі точні збіги за кодами її опису й показати найкращі для неї",
+        "для_моделі": "finds and assesses shop items that match all requested codes",
         "коли": "she asks to find an item in the catalogue",
         "вхід": {"type": "object", "additionalProperties": False, "required": ["item_type"],
                  "properties": ПАРАМЕТРИ_ПОШУКУ},
-        "вихід": {"type": "object", "additionalProperties": False, "required": ["done"], "properties": {
+        "вихід": {"type": "object", "required": ["done"], "properties": {
             "done": {"type": "boolean", "description": "чи пошук відбувся"},
-            "покупка": {"type": "object", "description": "збіги з даними спільного суду й підсумок пошуку"},
-            "catalogue_search": {"type": "object", "description": "заяви про результат пошуку"}}},
-        "показ": "картка під реплікою: фото, назви та ціни збігів; оцінку кожної речі каже стилістка",
-        "функція": "знайтиРічП",
+            "варіанти": {"type": "array", "description": "найкращі для неї зі знайденого, картками: ід, номер, назва, урл, ціна, "
+                                                          "фото"},
+            "решта": {"type": "array", "description": "ід інших знайдених, тим самим порядком: екран знайденого"}}},
+        "показ": "картка під реплікою: фото, назви й ціни речей, які оцінила модель, і дотик до решти; оцінку каже відповідь моделі",
+        "ядро": True,
+    },
+    "app_help": {
+        "робить": "дати моделі довідку застосунку й стан її екрана, щоб вона відповіла, як ним користуватися",
+        "для_моделі": "gives the app guide and the state of her screen",
+        "коли": "she asks how the app works or what she can do in it",
+        "вхід": {"type": "object", "additionalProperties": False, "properties": {}},
+        "вихід": {"type": "object", "required": ["done"], "properties": {"done": {"type": "boolean"}}},
+        "показ": "без картки: відповідь моделі з довідки",
+        "ядро": True,
     },
     # ПАЛІТРА (екран «Палітра»): ті самі входи, що чипи рядів «Гама» й «Основа» з «хай обере стилістка»; без аргументів —
     # лише показати (порахувати, коли ще нема). Ключі — з переліку ходу `palette_options`, як чипи рядів: гами завжди,
@@ -151,7 +226,12 @@ from пошук_речі import ПАРАМЕТРИ_ПОШУКУ
         "вихід": {"type": "object", "additionalProperties": False, "required": ["done"], "properties": {
             "done": {"type": "boolean", "description": "чи палітру пораховано й обрано все назване"},
             "збій": {"type": "string", "description": "чому палітри нема: кольорів профілю нема чи бракує, збій"},
-            "не_обрано": {"type": "array", "description": "частини, чийого ключа вже нема в ряду"}}},
+            "не_обрано": {"type": "array", "items": {"enum": ["base", "gamut"]},
+                          "description": "частини, чийого ключа вже нема в ряду"},
+            "застосовано": {"type": "object", "additionalProperties": False, "properties": {
+                "base": {"type": "string", "minLength": 1},
+                "gamut": {"type": "string", "minLength": 1}},
+                "description": "застосовані ключі названих частин; stylist передає вибір стилістці"}}},
         "показ": "картка під реплікою: та сама стрічка обраного, що на екрані «Палітра», і гама; без кольорів профілю — "
                  "той самий напис, що на екрані",
         "функція": "обратиПалітруП",
@@ -199,38 +279,56 @@ from пошук_речі import ПАРАМЕТРИ_ПОШУКУ
 }
 
 # Переліки цього ходу: ім'я в промпті → ключ входу ендпойнта `мова`, який дає показ (`ходомРозмовиП`), і поля запису.
-ПЕРЕЛІКИ = {"saved_cases": {"вхід": "збережені", "поля": {"id": "ід", "name": "назва", "case": "випадок",
+ПЕРЕЛІКИ = {"screens": {"опис": "pages available through the menu", "вхід": "екрани", "поля": {"id": "ід", "name": "назва", "current": "тут"}},
+            "rack_actions": {"опис": "available actions on this screen, in display order",
+                             "вхід": "дії_речей", "поля": {"id": "ід", "name": "назва"}},
+            "saved_cases": {"вхід": "збережені", "поля": {"id": "ід", "name": "назва", "case": "випадок",
                                                          "date": "час", "open": "відкрито"},
                           "опис": 'her saved cases (name — her title); reason code if unreadable'},
             "profiles": {"вхід": "профілі", "поля": {"id": "ід", "name": "назва", "open": "відкрито"},
                          "опис": 'her profiles (name — her input)'},
-            "saved_looks": {"вхід": "образи", "поля": {"id": "ід", "look": "номер", "case": "випадок", "date": "дата",
+            "saved_looks": {"вхід": "образи", "поля": {"id": "ід", "name": "назва", "worn": "вдягала", "look": "номер", "case": "випадок", "date": "дата",
                                                        "verdict": "вердикт", "open": "відкрито"},
                             "опис": "reason code if unreadable"},
             "looks_on_screen": {"вхід": "на_екрані", "поля": {"id": "ід", "look": "образ", "kind": "слот",
                                                                "name": "назва", "front": "перед_нею"},
                                 "коди": {"kind": "slot"},
                                 "опис": "items of the looks on her screen now (front — the look in front of her)"},
+            "found_items": {"вхід": "знайдене", "поля": {"id": "ід", "name": "назва", "price": "ціна"},
+                            "опис": "shop items on cards in the chat: the last catalogue search (ids are the numbers of "
+                                    "its result) and the items your advice named (ids p1, p2 …)"},
             "palette_options": {"вхід": "палітра", "поля": {"id": "ід", "part": "частина", "name": "мітка",
                                                              "advised": "радимо", "chosen": "обрано"},
                                 "опис": "gamuts and available bases"}}
 
 
-def _вхід(ім, підготувати_основи):
+def _без_посилань(схема):
+    """Схема без `$ref`: форма, що не несе `$defs` (старий мовний шар), бачить запис речі лише як об'єкт."""
+    if isinstance(схема, dict):
+        return {"type": "object"} if "$ref" in схема else {к: _без_посилань(з) for к, з in схема.items()}
+    if isinstance(схема, list):
+        return [_без_посилань(з) for з in схема]
+    return схема
+
+
+def _вхід(ім, підготувати_основи, з_записом=False):
     вхід = ІНСТРУМЕНТИ[ім]["вхід"]
+    if not з_записом:
+        вхід = _без_посилань(вхід)
     if ім != "set_palette" or not підготувати_основи:
         return вхід
     підготовка = {"type": "boolean", "const": True, "description":
-                  "If she asks for a base and no base IDs are listed, send true without base. "
-                  "Include gamut if she also picked a gamut. The app will list base IDs for the same turn."}
+                  "If she asks for a base and no bases are listed, or asks for a base in a different gamut, "
+                  "send true without base. Include gamut if she picked one. The app will list base IDs for this turn."}
     return {**вхід, "properties": {**вхід["properties"], "prepare_base": підготовка}}
 
 
-def схема_виклику(*, підготувати_основи=False):
-    """JSON Schema частини `tool` відповіді ходу: один виклик інструмента з переліку з його аргументами."""
+def схема_виклику(*, підготувати_основи=False, з_записом=False):
+    """JSON Schema частини `tool` відповіді ходу: один виклик інструмента з переліку з його аргументами. `з_записом` —
+    схема ядра, що несе `$defs.item_record` і посилається на нього (запис речі в аргументі `judge_item.item`)."""
     return {"type": "object", "additionalProperties": False, "required": ["name"],
             "description": "one call of a tool listed under Tools in codes, only when her new message asks the app to do it",
-            "oneOf": [{"properties": {"name": {"const": ім}, "args": copy.deepcopy(_вхід(ім, підготувати_основи))}}
+            "oneOf": [{"properties": {"name": {"const": ім}, "args": copy.deepcopy(_вхід(ім, підготувати_основи, з_записом))}}
                       for ім in ІНСТРУМЕНТИ],
             "properties": {"name": {"enum": list(ІНСТРУМЕНТИ)}, "args": {"type": "object"}}}
 
@@ -260,7 +358,7 @@ def коди_для_промпту(*, підготувати_основи=False)
     return tuple(р)
 
 
-_ТИПИ = {"object": dict, "string": str, "boolean": bool, "array": list}
+_ТИПИ = {"object": dict, "string": str, "boolean": bool, "array": list, "integer": int}
 
 
 def _вади_значення(значення, схема, шлях):
@@ -363,8 +461,9 @@ def звірити_переліки(результат, d):
         частина = ІНСТРУМЕНТИ[виклик["name"]].get("частини", {}).get(арг)
         є = [з[ПЕРЕЛІКИ[ім]["поля"]["id"]] for з in _перелік(d, ім)
              if частина is None or з.get(ПЕРЕЛІКИ[ім]["поля"]["part"]) == частина]
-        if ід is not None and ід not in є:
-            вади.append("tool.args.%s: %s is not an id of %s; ids: %s" % (арг, ід, ім, ", ".join(є) or "none"))
+        for один in ід if isinstance(ід, list) else () if ід is None else (ід,):
+            if один not in є:
+                вади.append("tool.args.%s: %s is not an id of %s; ids: %s" % (арг, один, ім, ", ".join(є) or "none"))
     if not вади:
         return результат
     р = dict(результат, частини={к: в for к, в in результат["частини"].items() if к != "tool"})
@@ -384,9 +483,21 @@ def для_ядра(d):
             ід.setdefault(ім, {})[арг] = [з[поля["id"]] for з in _перелік(d, перелік)
                                           if частина is None or з.get(поля.get("part")) == частина]
     палітра = _перелік(d, "palette_options")
-    частини = [о.get("частина") for о in палітра]
-    підготувати_основи = "gamut" in частини and "base" not in частини
+    підготовлено = isinstance(d, dict) and d.get("палітра_підготовлена") is True
+    підготувати_основи = not підготовлено and any(о.get("частина") == "gamut" for о in палітра)
+    # ід речі образу на екрані → ід речі в каталозі: модель бачить лише перший, суд ядра бере річ за другим
+    речі_екрана = {}
+    for з in _перелік(d, "looks_on_screen"):
+        if isinstance(з.get("річ"), str) and з["річ"]:
+            речі_екрана[з["ід"]] = з["річ"]
+        elif з.get("вигадана") is True:   # описана річ без крамниці: каталогу не має, суд бере те, що на картці
+            речі_екрана[з["ід"]] = {"назва": str(з.get("назва") or ""), "слот": з.get("слот"),
+                                    "деталі": str(з.get("деталі") or "")}
+    # знайдене пошуком, що вона бачить: ід у переліку — номер у результаті пошуку, `річ` — ід запису каталогу
+    речі_знайденого = {з["ід"]: з["річ"] for з in _перелік(d, "found_items") if isinstance(з.get("річ"), str) and з["річ"]}
     return {"перелік": list(коди_для_промпту(підготувати_основи=підготувати_основи)[1:]),
-            "схема": схема_виклику(підготувати_основи=підготувати_основи),
-            "переліки": переліки_промпту(d), "ід": ід}
+            "палітра_підготовлена": підготовлено,
+            "схема": схема_виклику(підготувати_основи=підготувати_основи, з_записом=True),
+            "переліки": переліки_промпту(d), "ід": ід, "речі_екрана": речі_екрана,
+            "речі_знайденого": речі_знайденого}
 

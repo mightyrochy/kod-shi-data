@@ -6,7 +6,9 @@ LCh; `палітра_практична` на 300 людях. Однаковий
 python3 -W ignore <шлях>/вимір.py > знімок.json"""
 import json, random, sys, time
 sys.path.insert(0, "джерела")
-import palettes as П, колір_річ as КР, колір_тон as Т, фід_каталог as ФК, verify as V, colorspace as cs  # noqa: E402
+import palettes as П, колір_річ as КР, колір_тон as Т, фід_каталог as ФК, verify as V
+import колір_простір_перетворення as cs
+import колір_простір_риси  # noqa: E402
 from колір_простір_перетворення import lch  # noqa: E402
 т0 = time.time()
 кат = ФК.прочитати_каталог(ФК.каталог_на_диску("каталог_повний.xml"), 0)["каталог"]
@@ -29,7 +31,7 @@ rnd = random.Random(26)
 вол = ["#2a1f1a", "#4b3428", "#6d4c35", "#a07850", "#d2b48c", "#e6cf9a", "#8a3b1f", "#b5562b", "#9a9a9a", "#0f0f10"]
 очі = ["#4a2f1f", "#6b4a2b", "#7fa6c8", "#3d6e9e", "#5f8a5a", "#7b8b6a", "#8a9aa8", "#2e2a28", "#6a7f9a", "#9b8a5a"]
 def палітра():
-    F = cs.features(cs.hx(rnd.choice(шк)), cs.hx(rnd.choice(вол)), cs.hx(rnd.choice(очі)))
+    F = колір_простір_риси.features(cs.hx(rnd.choice(шк)), cs.hx(rnd.choice(вол)), cs.hx(rnd.choice(очі)))
     return json.loads(json.dumps(П.палітра_практична(F), ensure_ascii=False, sort_keys=True, default=str))
 
 

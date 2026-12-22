@@ -1,0 +1,34 @@
+{
+ "час": "2026-12-18T11:56:03.102Z",
+ "секунд": 2.9,
+ "статус": 200,
+ "помилка": null,
+ "запит": [
+  {
+   "type": "image",
+   "media_type": "image/jpeg",
+   "base64_симв": 61292
+  },
+  {
+   "type": "text",
+   "text": "(image not delivered)"
+  },
+  {
+   "type": "text",
+   "text": "(image not delivered)"
+  },
+  {
+   "type": "text",
+   "text": "(image not delivered)"
+  },
+  {
+   "type": "text",
+   "text": "(image not delivered)"
+  },
+  {
+   "type": "text",
+   "text": "{\"task\": {\"role\": \"Photo 1 is a woman. Dress her in the outfit below.\", \"rules\": [\"Change only the clothes on photo 1: her face, body, pose, hands, hair, light, background, framing and angle stay exactly as on photo 1.\", \"One image with one frame: the same single woman filling the frame, in the proportions of photo 1.\"], \"limits\": [\"Rely only on the input: do not invent what it does not contain.\", \"The answer is one image and no text.\"], \"input\": [\"\\\"item_photos\\\" — the items on the attached photos after photo 1, with their photo numbers; take from each photo only the item named for it: the photo may show a whole outfit on a model; draw its color, cut, length and texture as on the photo\", \"\\\"items_without_photo\\\" — the outfit items that have no photo, with all that is known about them; she wears them too: draw them from this description\", \"\\\"how_to_wear\\\" — how the items are worn; follow it\"]}, \"item_photos\": [{\"photo\": 2, \"slot\": \"dress\", \"name\": \"помаранчева сукня\", \"color\": \"unknown\"}, {\"photo\": 3, \"slot\": \"outerwear\", \"name\": \"коричневе пальто\", \"color\": \"unknown\"}, {\"photo\": 4, \"slot\": \"shoes\", \"name\": \"коричневі чоботи\", \"color\": \"unknown\"}, {\"photo\": 5, \"slot\": \"bag\", \"name\": \"коричнева сумка\", \"color\": \"unknown\"}], \"items_without_photo\": [{\"slot\": \"unknown\", \"name\": \"Парасоля\", \"color\": \"unknown\"}], \"how_to_wear\": [\"Візьми парасолю, бо буде дощ.\", \"Тримай коричневе пальто застібнутим, як у цьому образі, і помаранчева сукня все одно буде видно під ним.\"]}"
+  }
+ ],
+ "відповідь": "I can't produce the image. I can only reply with text, and photos 2-5 (the orange dress, brown coat, brown boots and brown bag) didn't come through, so I have no reference for their color, cut, length or texture.\n\nTo get a result, use an image-generation pipeline and resend photos 2-5. The umbrella has no photo, so it would be drawn from its description alone. The brief is to keep the woman in photo 1 unchanged and dress her in the buttoned brown coat over the orange dress, with the boots, the bag, and an umbrella in hand."
+}

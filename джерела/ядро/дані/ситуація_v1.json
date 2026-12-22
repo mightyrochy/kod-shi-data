@@ -194,7 +194,8 @@
     "analogous",
     "muted_complementary",
     "triad",
-    "color_block"
+    "color_block",
+    "stylist_choice"
    ]
   },
   "intent": {
@@ -248,6 +249,10 @@
    "day",
    "evening",
    "night"
+  ],
+  "sun": [
+   "direct_sun",
+   "shade"
   ]
  },
  "відмови": {
@@ -410,14 +415,8 @@
    "shoe_height": null,
    "heel_shape": null,
    "toe_shape": null,
-   "metal_tone": null
+   "metal_tone": null,
+   "register": "style"
   }
- },
- "норми_події": [
-  {
-   "подія": "wedding_guest",
-   "чужий_колір": "near_white",
-   "правило": "K-KOH-08"
-  }
- ]
+ }
 }

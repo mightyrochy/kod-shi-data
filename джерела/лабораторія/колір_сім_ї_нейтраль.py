@@ -20,7 +20,7 @@ from pathlib import Path
 ВХІД = ОСНОВА.ВХІД
 ВИХІД = Path(__file__).with_suffix(".json")
 
-from colorspace import адаптувати_освітлювач
+from ядро.вимір_кольору import адаптувати_освітлювач
 
 
 def зробити_перетворення(бібліотека):

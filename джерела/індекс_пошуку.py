@@ -33,7 +33,8 @@ SLOTS = {
     "намисто":"jewels", "брошка":"jewels", "кольє":"jewels", "комплект":"set", "пояс":"belt",
     "головний_убір":"hat", "рукавички":"gloves", "шкарпетки":"socks", "білизна":"underwear", "окуляри":"eyewear",
 }
-MATERIAL = ("матеріал_родина","склад_основа","матеріал","склад","~склад","~матеріал","матеріал верху","матеріал_верху")
+# `матеріал_родина` тут нема: це стара вгадана родина, що суперечить «Складу» крамниці.
+MATERIAL = ("склад_основа","матеріал","склад","~склад","~матеріал","матеріал верху","матеріал_верху")
 
 # Параметри надходять із XML жниварки, а не створюються модулями рушія.
 # У повному каталозі 23.11.2026: свотч — 619 записів, наявність — 28 012.
@@ -88,12 +89,23 @@ def extract_runtime(package, directory):
             raise ValueError("У пакеті відсутній файл "+name)
 
 
+def _вид_запису(native):
+    """Українське слово виду речі з її запису (`мітки_речі.код.kind`), а не з назви крамниці: вид має одного автора."""
+    from ядро.запис import назва_виду
+    мітки=native.get("мітки_речі") or {}
+    вид=(мітки.get("код") or {}).get("kind")
+    if isinstance(вид,dict):
+        вид=вид.get("value")
+    місце=мітки.get("місце")
+    return назва_виду(вид,місце if isinstance(місце,str) else None) if isinstance(вид,str) else None
+
+
 def tags_for(offer, native, raw_slot, material):
     params=offer["параметри"]
-    fields=[raw_slot, native.get("тип"), native.get("рід_тканини_слово"), native.get("волокно"),material,
+    fields=[raw_slot, _вид_запису(native), native.get("рід_тканини_слово"), native.get("волокно"),material,
             native.get("текстура"),native.get("крій"),native.get("рукав_слово"),native.get("метал"),
             native.get("довжина_рівень"), native.get("візерунок"),native.get("виріз_тип")]
-    fields.extend(params.get(k) for k in ("тип","категорія_магазину","матеріал_родина","сезон","~сезон","~теги (магазин)",
+    fields.extend(params.get(k) for k in ("тип","категорія_магазину","сезон","~сезон","~теги (магазин)",
                                           "силует","довжина","рукав_рівень","посадка","склад","~матеріал"))
     terms={}
     for field in fields:
@@ -201,7 +213,11 @@ def build(html_file, output, module=None):
             with gzip.open(runtime/"каталог_службові_кадри.json.gz","rt",encoding="utf-8") as stream:
                 blocked=json.load(stream)
             native={n["id"]:n for n in prepared}
-            rows=order_rows([prepare(o,native.get(o["id"],{}),blocked) for o in offers])
+            # Речі з військовими знаками нема й на сторінці пошуку (ПРОДУКТ, «Каталог і розбір»; власник 10.12): позначку
+            # ставить сторож `записи_речей.вкласти`, готова база її несе.
+            military=importlib.import_module("ядро.записи_речей").ВІЙСЬКОВІ_ЗНАКИ
+            rows=order_rows([prepare(o,native.get(o["id"],{}),blocked) for o in offers
+                             if native.get(o["id"],{}).get("без_показу")!=military])
             xml_sha=hashlib.sha256(xml.read_bytes()).hexdigest()
         finally:
             sys.path.remove(str(runtime))

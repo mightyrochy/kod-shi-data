@@ -14,7 +14,8 @@ import json, os, sys
 КОРІНЬ = os.path.dirname(os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)))))
 sys.path.insert(0, os.path.join(КОРІНЬ, 'джерела'))
 os.chdir(os.path.join(КОРІНЬ, 'джерела'))
-import аксесуари_носіння as АН, міст_відповіді as М, оцінка_образу as О, внутрішня_мова as ВМ, colorspace as cs
+import аксесуари_носіння as АН, міст_відповіді as М, оцінка_образу as О, внутрішня_мова as ВМ
+import колір_простір_перетворення as cs
 
 СЦЕНИ = [("нічого не назвала", {}), ("бруківка без часу", {"поверхня": "бруківка"}),
          ("сніг з погоди без часу", {"опади": "сніг"}),

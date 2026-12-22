@@ -31,7 +31,7 @@ import numpy as np  # noqa: E402
 import surface as П  # noqa: E402
 import жнива_колір as ЖК  # noqa: E402
 import словник_кольору as СК  # noqa: E402
-import colorspace as CS  # noqa: E402
+import колір_простір_перетворення as CS  # noqa: E402
 
 ДАНІ = "43dd34adee5bf462c70cbdc9f01719da7250719e"
 ТЕКА_ДАНИХ = "аудит/проби/річ_колір_перезбір_0411/"

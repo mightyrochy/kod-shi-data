@@ -5,7 +5,9 @@
 Запуск із кореня дерева (розпакований `джерела/каталог_повний.xml`): python3 -W ignore <шлях> > знімок.json"""
 import json, random, sys, time
 sys.path.insert(0, "джерела")
-import palettes as П, фід_каталог as ФК, colorspace as cs  # noqa: E402
+import palettes as П, фід_каталог as ФК
+import колір_простір_перетворення as cs
+import колір_простір_риси  # noqa: E402
 т0 = time.time()
 кат = ФК.прочитати_каталог(ФК.каталог_на_диску("каталог_повний.xml"), 0)["каталог"]
 записи = {}
@@ -27,7 +29,7 @@ rnd = random.Random(26)
 очі = ["#4a2f1f", "#6b4a2b", "#7fa6c8", "#3d6e9e", "#5f8a5a", "#7b8b6a", "#8a9aa8", "#2e2a28", "#6a7f9a", "#9b8a5a"]
 палітри = []
 for _ in range(300):
-    F = cs.features(cs.hx(rnd.choice(шк)), cs.hx(rnd.choice(вол)), cs.hx(rnd.choice(очі)))
+    F = колір_простір_риси.features(cs.hx(rnd.choice(шк)), cs.hx(rnd.choice(вол)), cs.hx(rnd.choice(очі)))
     пал = П.палітра_практична(F)
     палітри.append(dict(метал=пал.get("метал")))
 json.dump(dict(записів=len(кат), записи=записи, палітри=палітри, секунд=round(time.time() - т0)),

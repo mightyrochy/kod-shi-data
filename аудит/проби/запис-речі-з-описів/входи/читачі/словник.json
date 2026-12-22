@@ -1,0 +1,2849 @@
+{
+  "величини": {
+    "акцент": {
+      "outfit_scheme_accent_absent": "K-PAL-18"
+    },
+    "блиск": {
+      "outfit_lustre_backgrounds_several": "K-MAT-04",
+      "outfit_shine_surfaces": "K-MAT-04"
+    },
+    "кольори": {
+      "outfit_neutrals_cross_family_no_step": "K-COL-06",
+      "outfit_tonal_hue_split": "K-COL-03",
+      "outfit_tonal_texture_uniform": "K-COL-03",
+      "outfit_value_flat": "K-COL-01",
+      "outfit_value_scattered": "K-COL-01"
+    },
+    "макіяж": {
+      "large_item_repeats_makeup_colour": "K-MUA-01"
+    },
+    "метали": {
+      "outfit_metal_tone_unrepeated": "K-CRA-07"
+    },
+    "носіння_верхнього_шару": {
+      "detachable_hood_configuration_axis": "K-OUT-40",
+      "double_breasted_outer_can_be_worn_open": "K-OUT-35"
+    },
+    "ошатність": {
+      "outfit_dressiness_gap": "K-KOH-02",
+      "outfit_dressiness_off_occasion": "K-KOH-01"
+    },
+    "покриття": {
+      "item_opens_vetoed_zone": "K-PC-08"
+    },
+    "прохання": {
+      "her_own_item_missing": "РП-08",
+      "jewellery_metal_not_requested": "K-COL-06-M",
+      "outfit_contains_refused_item": "K-IO-04",
+      "requested_item_missing": "K-IO-04",
+      "she_asked_jewellery_none_in_outfit": "K-COL-06-M",
+      "she_asked_no_jewellery": "K-COL-06-M"
+    },
+    "силует": {
+      "outfit_leg_line_tonal_shoes": "K-SIL-07",
+      "outfit_open_layer_vertical_edges": "K-SIL-04",
+      "outfit_vertical_creases": "K-SIL-04",
+      "outfit_visible_colour_column": "K-SIL-04",
+      "outfit_visible_division_relative_to_midpoint": "K-SIL-02",
+      "outfit_visible_hem_at_widest_point": "K-FIT-03"
+    },
+    "тепло": {
+      "outer_length_state_chosen_for_warmth": "K-OUT-01",
+      "outfit_lighter_than_weather": "K-WEA-01",
+      "outfit_warmer_than_weather": "K-WEA-01"
+    },
+    "третя_річ": {
+      "outfit_dress_alone": "K-SIL-09",
+      "outfit_no_third_piece": "K-CRA-01"
+    },
+    "фокус": {
+      "outfit_multiple_foci": "K-CRA-02",
+      "outfit_no_focus": "K-CRA-02"
+    }
+  },
+  "поля": {
+    "colour": {
+      "де": [
+        "верх",
+        "низ",
+        "сукня",
+        "комплект",
+        "верхній_шар",
+        "взуття",
+        "сумка",
+        "головний_убір",
+        "шарф",
+        "пояс",
+        "сережки",
+        "кольє",
+        "браслет",
+        "каблучка",
+        "брошка",
+        "волосся",
+        "інше"
+      ],
+      "джерела": [
+        "фото"
+      ],
+      "значення": {
+        "реєстр": "відтінки"
+      },
+      "кратність": "кілька",
+      "означення": "Item shades from the core ISCC-NBS register with the share of each."
+    },
+    "construction": {
+      "де": [
+        "верх",
+        "низ",
+        "сукня",
+        "комплект",
+        "верхній_шар",
+        "головний_убір",
+        "шарф",
+        "пояс",
+        "сумка",
+        "взуття",
+        "волосся"
+      ],
+      "джерела": [
+        "фото",
+        "крамниця"
+      ],
+      "значення": {
+        "коди": [
+          "woven",
+          "jersey",
+          "knit",
+          "lace",
+          "mesh",
+          "nonwoven",
+          "braided"
+        ],
+        "межі": {
+          "braided": "interlaced strips of leather, raffia or cord",
+          "jersey": "smooth looped fabric, loops barely visible up close (jersey, french terry); vs knit: loops not visible from afar",
+          "knit": "visible rows of knit stitches (sweater knit, cables, openwork, crochet)",
+          "lace": "openwork pattern of threads with gaps over the whole fabric; vs mesh: has a pattern",
+          "mesh": "even small holes with no pattern (mesh, tulle)",
+          "nonwoven": "felt, boiled wool, neoprene — no visible threads",
+          "woven": "interlaced threads. Boucle or teddy face loops are a looped surface on woven fabric unless the shop says it is knitted or rows of knit stitches are visible"
+        }
+      },
+      "кратність": "одне",
+      "не_певний": "fine smooth jersey or woven fabric seen from afar",
+      "невідомо": "not visible up close and the shop does not say",
+      "означення": "How the textile is made from yarn."
+    },
+    "details": {
+      "де": [
+        "верх",
+        "низ",
+        "сукня",
+        "комплект",
+        "верхній_шар",
+        "взуття",
+        "сумка",
+        "головний_убір",
+        "шарф",
+        "пояс",
+        "сережки",
+        "кольє",
+        "браслет",
+        "каблучка",
+        "брошка",
+        "волосся",
+        "інше"
+      ],
+      "джерела": [
+        "фото",
+        "крамниця"
+      ],
+      "значення": {
+        "назва_замість_об'єкта": "what",
+        "частини": {
+          "what": {
+            "коди": [
+              "pleats",
+              "gathers",
+              "draping",
+              "ruffles",
+              "tiers",
+              "slit",
+              "cutout",
+              "asymmetry",
+              "yoke",
+              "epaulettes",
+              "creases",
+              "peplum",
+              "corset",
+              "tucks",
+              "turn_ups",
+              "elastic",
+              "drawstring",
+              "tab",
+              "shoulder_pads",
+              "flap",
+              "bias"
+            ],
+            "межі": {
+              "asymmetry": "left and right sides differ",
+              "bias": "fabric cut diagonally across the grain, the bias cut",
+              "corset": "boning or lacing holds the torso",
+              "creases": "pressed line down the front of trouser legs",
+              "cutout": "an opening in the fabric other than the neckline",
+              "draping": "loose diagonal folds fixed at one point",
+              "drawstring": "cord in a channel",
+              "elastic": "elastic waistband or hem",
+              "epaulettes": "strips on the shoulders",
+              "flap": "bag flap over the opening",
+              "gathers": "finely gathered fabric",
+              "peplum": "a short flared band below the waist",
+              "pleats": "pressed even pleats; vs gathers: even and pressed",
+              "ruffles": "sewn-on wavy strips of fabric (ruffles, frills)",
+              "shoulder_pads": "shaped raised shoulder",
+              "slit": "a slit or vent at an edge",
+              "tab": "adjusting strap",
+              "tiers": "horizontal sewn bands that widen downwards",
+              "tucks": "visible stitched garment folds or raised darts; code quilting as quilted surface",
+              "turn_ups": "turned-up edge of a sleeve or leg",
+              "yoke": "a separate panel at the shoulders or hips"
+            }
+          },
+          "where": {
+            "коди": [
+              "neckline",
+              "shoulders",
+              "sleeves",
+              "cuffs",
+              "front",
+              "bust",
+              "back",
+              "waist",
+              "side",
+              "hem",
+              "all_over",
+              "pockets",
+              "toe",
+              "heel",
+              "shaft",
+              "handle",
+              "flap",
+              "band",
+              "ends",
+              "centre",
+              "hood",
+              "hip",
+              "thigh"
+            ],
+            "межі": {
+              "all_over": "evenly over the whole item; vs separate zones: no zone without it",
+              "back": "back side",
+              "band": "band or ribbon of a hat",
+              "bust": "front at bust level",
+              "centre": "main element of jewellery",
+              "cuffs": "bottom of the sleeve",
+              "ends": "short ends of a scarf or belt",
+              "flap": "bag flap",
+              "front": "front of the torso below the bust",
+              "handle": "bag handles or strap",
+              "heel": "heel counter of footwear",
+              "hem": "bottom edge of the item",
+              "hip": "at the hip",
+              "hood": "on the hood",
+              "neckline": "edge of the neck opening or collar",
+              "pockets": "on pockets or flaps",
+              "shaft": "part of a boot above the ankle",
+              "shoulders": "from the neck to the shoulder seam",
+              "side": "side seams and sides",
+              "sleeves": "sleeve from shoulder to cuff, cuff excluded",
+              "thigh": "on the thigh",
+              "toe": "front part of footwear",
+              "waist": "waistband or waist line of the item"
+            }
+          }
+        }
+      },
+      "кратність": "кілька",
+      "невідомо": "only part of the item is visible",
+      "означення": "Construction details of the cut — what and where. For bags, record only a flap here. Describe folds that shape a bag under its shape."
+    },
+    "dressiness": {
+      "де": [
+        "верх",
+        "низ",
+        "сукня",
+        "комплект",
+        "верхній_шар",
+        "взуття",
+        "сумка",
+        "головний_убір",
+        "шарф",
+        "пояс",
+        "сережки",
+        "кольє",
+        "браслет",
+        "каблучка",
+        "брошка",
+        "волосся",
+        "інше"
+      ],
+      "джерела": [
+        "фото",
+        "крамниця"
+      ],
+      "значення": {
+        "від_до": true,
+        "коди": [
+          "home",
+          "everyday",
+          "neat",
+          "smart",
+          "formal",
+          "very_smart",
+          "ceremonial"
+        ],
+        "межі": {
+          "ceremonial": "Occasion standard: social — only the strictest written requirement. Item cues: Exceptional fabric, highly deliberate construction or extensive embellishment suited to the strictest protocol.",
+          "everyday": "Occasion standard: the street's: out among strangers, nobody she is with sets a standard. Item cues: Practical matte fabric, easy construction or a sporty cut, with little decorative emphasis.",
+          "formal": "Occasion standard: business — a strict dress code her workplace keeps; social — protocol that the hosts or the place keep. Item cues: Refined fabric, precise structure and a controlled finish suited to a strict dress standard.",
+          "home": "Occasion standard: only her own: nobody outside her household sees her, or the activity sets its own. Item cues: Soft, relaxed construction for rest or functional construction for sport.",
+          "neat": "Occasion standard: business — the usual one of her workplace or of the colleagues she joins as one of them; social — the usual one of the place or the people she joins for her own leisure as one of them. Item cues: Clean lines, fine or smooth fabric and a tidy finish, with little sporting emphasis.",
+          "smart": "Occasion standard: business — her workplace's, one step up because her look is judged there or she represents others; social — the hosts' when they mark an occasion with a reception and she is a guest. Item cues: Refined cut, fabric with visual depth or soft lustre, and restrained, deliberate embellishment.",
+          "very_smart": "Occasion standard: social — only a written requirement for evening dress. Item cues: Pronounced lustre, rich texture or elaborate embellishment suited to a formal evening standard."
+        },
+        "шкала": "ошатність"
+      },
+      "кратність": "одне",
+      "невідомо": "the photo shows no sign of any step (close-up, flat with no texture) and the shop is silent",
+      "означення": "Find the least dressy and most dressy outfits in which this item would be appropriate, using the photo, the shop's words and the occasion standards below. Use as many rungs as the item can be worn in. Give the lowest and highest fitting rungs as one string with the codes joined by an en dash. If the item fits only one rung, use its code for both bounds. Explain the evidence in dressiness_basis."
+    },
+    "drop": {
+      "де": [
+        "сережки",
+        "кольє"
+      ],
+      "джерела": [
+        "фото",
+        "крамниця"
+      ],
+      "значення": {
+        "коди": [
+          "earlobe",
+          "jaw",
+          "neck",
+          "collarbone",
+          "bust",
+          "underbust",
+          "waist"
+        ],
+        "межі": {
+          "bust": "on the fullest line of the bust; above the fold under the bust",
+          "collarbone": "on the collarbones and the notch between them; above the bust line",
+          "earlobe": "on the earlobe; above the jaw",
+          "jaw": "jaw line; below the earlobe, above the neck",
+          "neck": "on the neck, snug or at its base; above the collarbones",
+          "underbust": "on the fold under the bust; above the waist",
+          "waist": "narrowest part of the torso above the navel; above the hip bones"
+        },
+        "шкала": "тіло"
+      },
+      "кратність": "одне",
+      "невідомо": "flat lay with no measurement",
+      "означення": "Where the lowest point of the jewellery sits on the body, on the body scale."
+    },
+    "exposure": {
+      "де": [
+        "верх",
+        "низ",
+        "сукня",
+        "комплект",
+        "верхній_шар",
+        "взуття",
+        "головний_убір",
+        "шарф",
+        "інше"
+      ],
+      "джерела": [
+        "фото",
+        "крамниця"
+      ],
+      "значення": {
+        "частини": {
+          "cutout_where": {
+            "текст": "where the neckline and any cutouts sit on the body"
+          },
+          "midriff_exposure": {
+            "текст": "whether and where the abdomen is exposed"
+          },
+          "open_back": {
+            "текст": "whether and how much of the back is open"
+          },
+          "open_shoulders": {
+            "текст": "whether one or both shoulders are exposed"
+          },
+          "slit_height": {
+            "текст": "where the top of a slit sits on the body; give centimetres only with measurement evidence"
+          }
+        }
+      },
+      "кратність": "одне",
+      "означення": "Body areas an item leaves open. Describe each visible feature that applies, using the intended position on the body."
+    },
+    "extras": {
+      "де": [
+        "верх",
+        "низ",
+        "сукня",
+        "комплект",
+        "верхній_шар",
+        "взуття",
+        "сумка",
+        "головний_убір",
+        "шарф",
+        "пояс",
+        "сережки",
+        "кольє",
+        "браслет",
+        "каблучка",
+        "брошка",
+        "волосся",
+        "інше"
+      ],
+      "джерела": [
+        "крамниця",
+        "фото"
+      ],
+      "значення": {
+        "частини": {
+          "detachable": {
+            "коди": [
+              "yes",
+              "no"
+            ],
+            "межі": {
+              "no": "sewn on",
+              "yes": "detaches"
+            }
+          },
+          "what": {
+            "коди": [
+              "belt",
+              "strap",
+              "chain",
+              "fur_collar",
+              "pouch",
+              "brooch"
+            ],
+            "межі": {
+              "belt": "a belt sold with the garment",
+              "brooch": "included",
+              "chain": "chain handle",
+              "fur_collar": "detachable fur collar",
+              "pouch": "a smaller bag or pouch inside",
+              "strap": "a bag shoulder strap"
+            }
+          }
+        }
+      },
+      "кратність": "кілька",
+      "означення": "What comes with the item or detaches, other than a hood."
+    },
+    "fabric_type": {
+      "де": [
+        "верх",
+        "низ",
+        "сукня",
+        "комплект",
+        "верхній_шар",
+        "головний_убір",
+        "шарф",
+        "пояс",
+        "сумка",
+        "взуття",
+        "волосся"
+      ],
+      "джерела": [
+        "крамниця",
+        "фото"
+      ],
+      "значення": {
+        "коди": [
+          "plain",
+          "denim",
+          "satin",
+          "chiffon",
+          "crepe",
+          "organza",
+          "tulle",
+          "tweed",
+          "boucle",
+          "corduroy",
+          "velvet",
+          "velour",
+          "fleece",
+          "french_terry",
+          "jersey_fine",
+          "coating_wool",
+          "raincoat_fabric",
+          "jacquard",
+          "suiting",
+          "shirting",
+          "flannel",
+          "canvas",
+          "softshell",
+          "membrane",
+          "oxford"
+        ],
+        "межі": {
+          "boucle": "looped yarn on the face",
+          "canvas": "firm, closely woven plain cloth, typically heavier than shirting or Oxford cloth",
+          "chiffon": "thin semi-sheer light, drapes; vs organza: soft",
+          "coating_wool": "dense woollen coat fabric",
+          "corduroy": "pile ribs (wales)",
+          "crepe": "matte with a fine grainy texture, drapes",
+          "denim": "twill with a blue or coloured warp, visible diagonal, fading; vs suiting: diagonal and jeans seams",
+          "flannel": "soft woven fabric with a brushed face; distinguish it from knitted fleece",
+          "fleece": "fluffy synthetic brushed on both sides",
+          "french_terry": "dense jersey with loops or brushing inside, including three-thread French terry (футер 3-нитка)",
+          "jacquard": "pattern made by the weave, not printed",
+          "jersey_fine": "thin smooth jersey",
+          "membrane": "a technical fabric with a membrane layer stated by the shop; shine alone does not show a membrane",
+          "organza": "thin semi-sheer stiffish, holds volume; vs tulle: smooth, not a net",
+          "oxford": "Oxford cloth, a woven basket structure with visible groups of yarns; distinguish it from plain shirting",
+          "plain": "fabric is visible without a distinctive named or recognisable type",
+          "raincoat_fabric": "dense smooth treated fabric (trench, raincoat)",
+          "satin": "smooth with a strong even sheen on the face; vs silky crepe: mirror-like sheen",
+          "shirting": "thin dense smooth (poplin, batiste, oxford)",
+          "softshell": "a flexible technical shell fabric, typically with a woven face and a backing",
+          "suiting": "dense smooth fabric of jackets and trousers, holds a crease",
+          "tulle": "stiff net for volume",
+          "tweed": "woollen with multicoloured flecks and a visible weave",
+          "velour": "short pile on jersey",
+          "velvet": "dense short pile of a woven fabric with deep sheen; vs velour: woven, not jersey"
+        }
+      },
+      "кратність": "одне",
+      "невідомо": "the fabric is indistinct and the shop does not name its type",
+      "означення": "Fabric type named by the shop or identifiable by its visible features."
+    },
+    "fiber": {
+      "де": [
+        "верх",
+        "низ",
+        "сукня",
+        "комплект",
+        "верхній_шар",
+        "головний_убір",
+        "шарф",
+        "пояс",
+        "сумка",
+        "взуття",
+        "волосся"
+      ],
+      "джерела": [
+        "крамниця"
+      ],
+      "значення": {
+        "частини": {
+          "fiber": {
+            "коди": [
+              "cotton",
+              "linen",
+              "wool",
+              "cashmere",
+              "alpaca",
+              "mohair",
+              "angora",
+              "silk",
+              "viscose",
+              "modal",
+              "lyocell",
+              "cupro",
+              "acetate",
+              "polyester",
+              "polyamide",
+              "acrylic",
+              "elastane",
+              "metallic_yarn"
+            ],
+            "межі": {
+              "acetate": "acetate, triacetate",
+              "acrylic": "acrylic",
+              "alpaca": "alpaca",
+              "angora": "angora",
+              "cashmere": "cashmere",
+              "cotton": "cotton",
+              "cupro": "cupro",
+              "elastane": "elastane, spandex, lycra",
+              "linen": "linen",
+              "lyocell": "lyocell, tencel",
+              "metallic_yarn": "lurex, metallic thread",
+              "modal": "modal",
+              "mohair": "mohair",
+              "polyamide": "polyamide, nylon",
+              "polyester": "polyester",
+              "silk": "silk",
+              "viscose": "viscose, rayon, bamboo viscose",
+              "wool": "wool, virgin wool, merino; vs cashmere: cashmere not named"
+            },
+            "синоніми": {
+              "nylon": "polyamide",
+              "polyacrylic": "acrylic",
+              "spandex": "elastane",
+              "tencel": "lyocell"
+            }
+          },
+          "part": {
+            "коди": [
+              "shell",
+              "lining",
+              "trim",
+              "filling"
+            ],
+            "межі": {
+              "filling": "padding",
+              "lining": "layer on the inside",
+              "shell": "face fabric",
+              "trim": "inserts, piping, embroidery"
+            }
+          },
+          "share": {
+            "число": "%"
+          }
+        }
+      },
+      "кратність": "кілька",
+      "невідомо": "the shop gives no composition; fibres are not read from photos",
+      "означення": "Fibre composition as the shop says it — fibre, percentage and part of the item."
+    },
+    "fit": {
+      "де": [
+        "верх",
+        "низ",
+        "сукня",
+        "комплект",
+        "верхній_шар",
+        "взуття",
+        "головний_убір"
+      ],
+      "джерела": [
+        "фото",
+        "крамниця"
+      ],
+      "значення": {
+        "коди": [
+          "tight",
+          "regular",
+          "relaxed",
+          "oversized"
+        ],
+        "межі": {
+          "oversized": "clearly bigger than the body, shoulder seam below the shoulder, extra length and width",
+          "regular": "follows the body without strain, shoulder seam on the shoulder",
+          "relaxed": "noticeable ease, folds from movement",
+          "tight": "snug on the body, outline visible, fabric stretched"
+        }
+      },
+      "кратність": "одне",
+      "невідомо": "on a mannequin or flat with no measurements",
+      "означення": "How much room there is between the item and the body."
+    },
+    "front_closure": {
+      "де": [
+        "верх",
+        "верхній_шар",
+        "сукня"
+      ],
+      "джерела": [
+        "фото",
+        "крамниця"
+      ],
+      "значення": {
+        "коди": [
+          "closed",
+          "single_breasted",
+          "double_breasted",
+          "wrap",
+          "open"
+        ],
+        "межі": {
+          "closed": "front with no opening",
+          "double_breasted": "edges overlap, two rows of buttons",
+          "open": "edges do not meet, no fastening",
+          "single_breasted": "one row of fastening at the centre",
+          "wrap": "one panel overlaps deeply, held by a belt or tie; vs double_breasted: no two rows"
+        }
+      },
+      "кратність": "одне",
+      "невідомо": "the front is not visible",
+      "означення": "How the front edges of a top meet."
+    },
+    "hardware_tones": {
+      "де": [
+        "верх",
+        "низ",
+        "сукня",
+        "комплект",
+        "верхній_шар",
+        "взуття",
+        "сумка",
+        "головний_убір",
+        "шарф",
+        "пояс",
+        "сережки",
+        "кольє",
+        "браслет",
+        "каблучка",
+        "брошка",
+        "волосся",
+        "інше"
+      ],
+      "джерела": [
+        "фото",
+        "крамниця"
+      ],
+      "значення": {
+        "частини": {
+          "part": {
+            "текст": "the hardware part being described"
+          },
+          "tone": {
+            "коди": [
+              "none",
+              "yellow",
+              "white",
+              "rose",
+              "copper",
+              "black",
+              "mixed"
+            ],
+            "межі": {
+              "black": "dark metal (blackening, hematite, black PVD)",
+              "copper": "reddish-brown tone (copper, bronze); vs rose: darker",
+              "mixed": "two metal tones on one item",
+              "none": "the relevant areas are visible and show no metal",
+              "rose": "yellow with a pink cast (rose gold)",
+              "white": "cool silvery tone (silver, white gold, steel, rhodium); vs black: light",
+              "yellow": "warm yellow tone (gold, brass, gilding); vs rose: no pink cast"
+            }
+          }
+        }
+      },
+      "кратність": "кілька",
+      "означення": "Tone of each visible piece of hardware, including buckles, clasps, chains and buttons. Keep the overall tone in metal_tone."
+    },
+    "heel_back": {
+      "де": [
+        "взуття"
+      ],
+      "джерела": [
+        "фото",
+        "крамниця"
+      ],
+      "значення": {
+        "коди": [
+          "closed",
+          "strap",
+          "open"
+        ],
+        "межі": {
+          "closed": "heel counter",
+          "open": "nothing holds the heel",
+          "strap": "strap behind the heel"
+        }
+      },
+      "кратність": "одне",
+      "означення": "What holds the heel."
+    },
+    "heel_cm": {
+      "де": [
+        "взуття"
+      ],
+      "джерела": [
+        "крамниця",
+        "фото"
+      ],
+      "значення": {
+        "число": "см"
+      },
+      "кратність": "одне",
+      "не_певний": "from the photo — a range \"4–6\"",
+      "означення": "Heel height in centimetres; 0 — no heel."
+    },
+    "heel_shape": {
+      "де": [
+        "взуття"
+      ],
+      "джерела": [
+        "фото",
+        "крамниця"
+      ],
+      "значення": {
+        "коди": [
+          "none",
+          "stiletto",
+          "kitten",
+          "block",
+          "cone",
+          "flared",
+          "wedge",
+          "sculpted"
+        ],
+        "межі": {
+          "block": "wide and even",
+          "cone": "narrows downwards, wider than 1 cm at the bottom",
+          "flared": "widens downwards",
+          "kitten": "under 1 cm at the bottom, lower than 7 cm",
+          "none": "flat sole, heel up to 1 cm",
+          "sculpted": "unusual shape",
+          "stiletto": "thin, under 1 cm at the bottom, from 7 cm",
+          "wedge": "one piece with the sole from heel to toe"
+        },
+        "синоніми": {
+          "flat": "none"
+        }
+      },
+      "кратність": "одне",
+      "означення": "Outline of the heel from the side."
+    },
+    "hood": {
+      "де": [
+        "верх",
+        "верхній_шар",
+        "комплект",
+        "сукня"
+      ],
+      "джерела": [
+        "фото",
+        "крамниця"
+      ],
+      "значення": {
+        "коди": [
+          "none",
+          "yes",
+          "detachable"
+        ],
+        "межі": {
+          "detachable": "on a zip or snaps — said or seen",
+          "none": "no hood",
+          "yes": "sewn on"
+        }
+      },
+      "кратність": "одне",
+      "означення": "Whether there is a hood and whether it detaches."
+    },
+    "insulation": {
+      "де": [
+        "верхній_шар",
+        "взуття",
+        "головний_убір",
+        "комплект"
+      ],
+      "джерела": [
+        "крамниця",
+        "фото"
+      ],
+      "значення": {
+        "частини": {
+          "degree": {
+            "коди": [
+              "none",
+              "light",
+              "warm"
+            ],
+            "межі": {
+              "light": "up to ~100 g/m² synthetic, flannel, fleece, thin wool; or the shop says \"demi-season\", even with down",
+              "none": "said \"no insulation\"",
+              "warm": "over ~100 g/m², down, fur, shearling, or the shop says \"winter\"; the shop says \"demi-season\" — light"
+            }
+          },
+          "fill_power": {
+            "число": "in³/oz, as stated by the shop"
+          },
+          "fill_weight_g": {
+            "число": "g of filling, as stated by the shop"
+          },
+          "filling": {
+            "коди": [
+              "down",
+              "synthetic",
+              "wool",
+              "fur",
+              "fleece"
+            ],
+            "межі": {
+              "down": "down or down with feather",
+              "fleece": "brushed lining (flannel, fleece)",
+              "fur": "fur or faux fur on the inside",
+              "synthetic": "synthetic padding, holofiber, thinsulate, Comfortemp",
+              "wool": "woollen padding"
+            }
+          },
+          "loft_cm": {
+            "число": "cm, as stated by the shop"
+          }
+        }
+      },
+      "кратність": "одне",
+      "не_певний": "puffy quilting is visible, no grams or words",
+      "невідомо": "the shop does not say and the photo does not show thickness",
+      "означення": "Insulation — degree and filling."
+    },
+    "kind": {
+      "де": [
+        "верх",
+        "низ",
+        "сукня",
+        "комплект",
+        "верхній_шар",
+        "взуття",
+        "сумка",
+        "головний_убір",
+        "шарф",
+        "пояс",
+        "сережки",
+        "кольє",
+        "браслет",
+        "каблучка",
+        "брошка",
+        "волосся",
+        "інше"
+      ],
+      "джерела": [
+        "фото",
+        "крамниця"
+      ],
+      "значення": {
+        "за_місцем": {
+          "браслет": {
+            "коди": [
+              "chain",
+              "beads",
+              "bangle",
+              "cord"
+            ],
+            "межі": {
+              "bangle": "hoop or cuff, does not bend",
+              "beads": "strung beads",
+              "chain": "links",
+              "cord": "cord or leather strip"
+            },
+            "назви": {
+              "bangle": "жорсткий браслет",
+              "beads": "браслет із намистин",
+              "chain": "браслет-ланцюжок",
+              "cord": "браслет-шнурок"
+            }
+          },
+          "брошка": {
+            "коди": [
+              "brooch"
+            ],
+            "межі": {
+              "brooch": "pinned to clothing, any shape (a flower, rose or bow on a pin is a brooch)"
+            },
+            "назви": {
+              "brooch": "брошка"
+            }
+          },
+          "верх": {
+            "коди": [
+              "t_shirt",
+              "top",
+              "blouse",
+              "shirt",
+              "pullover",
+              "bodysuit"
+            ],
+            "межі": {
+              "blouse": "woven fabric, without the pair \"full-length button placket + shirt collar\"; vs shirt: that pair is missing",
+              "bodysuit": "closed bottom with a crotch fastening; vs top: closed bottom",
+              "pullover": "knitted or dense jersey with cuffs or ribbed hem, front closed (sweater, jumper, sweatshirt, hoodie, turtleneck are nicknames); vs cardigan: solid front",
+              "shirt": "woven, full-length button placket and a shirt collar or band collar; vs jacket: thin fabric, no lapels",
+              "t_shirt": "knit jersey, no full-length opening, has sleeves; vs pullover: thin fabric, no ribbed hem; vs top: has sleeves",
+              "top": "sleeveless or on straps, hem no lower than the hips; vs t_shirt: no sleeve; vs dress: shorter"
+            },
+            "назви": {
+              "blouse": "блуза",
+              "bodysuit": "боді",
+              "pullover": "пуловер",
+              "shirt": "сорочка",
+              "t_shirt": "футболка",
+              "top": "топ"
+            }
+          },
+          "верхній_шар": {
+            "коди": [
+              "jacket",
+              "cardigan",
+              "vest",
+              "coat",
+              "outer_jacket",
+              "cape",
+              "kimono"
+            ],
+            "межі": {
+              "cape": "covers shoulders and arms without a regular sleeve (poncho, cape); vs vest: shoulders covered",
+              "cardigan": "knitted or jersey with an open or opening front edge; vs pullover: open front; vs jacket: knitted fabric",
+              "coat": "outerwear, hem below mid-thigh; vs outer_jacket and jacket: length",
+              "jacket": "tailored from woven fabric, sleeves, shaped shoulder, lapels or lining, hem no lower than mid-thigh; vs outer_jacket: no zip or snaps as main closure, no padding; vs coat: length",
+              "kimono": "light open front with no closure, kimono sleeve cut in one; vs cardigan: woven fabric; vs jacket: no shaped shoulder",
+              "outer_jacket": "outerwear with hem down to mid-thigh, main closure zip or snaps, or leather, trench-type or quilted fabric; vs jacket: these features",
+              "vest": "sleeveless, open or opening front, worn over; vs top: dense tailored fabric or open front"
+            },
+            "назви": {
+              "cape": "накидка",
+              "cardigan": "кардиган",
+              "coat": "пальто",
+              "jacket": "жакет",
+              "kimono": "кімоно",
+              "outer_jacket": "куртка",
+              "vest": "жилет"
+            }
+          },
+          "взуття": {
+            "коди": [
+              "shoes",
+              "loafers",
+              "moccasins",
+              "lace_ups",
+              "sneakers",
+              "plimsolls",
+              "sandals",
+              "mules",
+              "clogs",
+              "flip_flops",
+              "ankle_boots",
+              "boots"
+            ],
+            "межі": {
+              "ankle_boots": "the upper reaches or covers the ankle bone, shaft no higher than the low calf, with laces, a zip, elastic or no fastening; vs lace_ups and other shoes: they leave the ankle bone bare; vs sneakers: a sporty upper and cushioning sole stay sneakers at any height; vs boots: height",
+              "boots": "shaft above the low calf",
+              "clogs": "no back, closed bulky toe, thick rigid sole, the upper ends below the ankle bone; vs ankle_boots: an upper that reaches the ankle bone is ankle_boots (boots above the low calf)",
+              "flip_flops": "open toe, no back, held by a strap or toe post (thongs are a nickname)",
+              "lace_ups": "laced low shoes: the upper ends below the ankle bone and leaves it bare, classic hard sole (oxfords, derbies, brogues); vs ankle_boots: a laced upper that reaches the ankle bone is ankle_boots; vs sneakers: non-sport upper and sole",
+              "loafers": "no fastening, high closed front with a strap or overlay, separate hard sole with a heel, the upper ends below the ankle bone and leaves it bare; vs moccasins: hard sole; vs ankle_boots: an upper that reaches the ankle bone is ankle_boots (boots above the low calf)",
+              "moccasins": "soft upper wraps the foot from below, apron seam around the vamp, no separate heel, the upper ends below the ankle bone and leaves it bare; vs ankle_boots: an upper that reaches the ankle bone is ankle_boots (boots above the low calf), sheepskin ones included",
+              "mules": "closed or half-closed toe, no back, thin sole, the upper ends below the ankle bone (an ankle strap is not the upper); vs clogs: thin sole; vs flip_flops: closed toe; vs ankle_boots: an upper that reaches the ankle bone is ankle_boots (boots above the low calf)",
+              "plimsolls": "flat rubber sole with a rubber foxing, canvas or leather upper",
+              "sandals": "open upper of straps, heel held by a strap or counter; vs flip_flops: heel held",
+              "shoes": "closed toe and heel, the upper ends below the ankle bone and leaves it bare (an ankle strap is not the upper), no overlay on the instep; vs loafers: low cut upper; vs ankle_boots: an upper that reaches the ankle bone is ankle_boots (boots above the low calf)",
+              "sneakers": "sporty upper, thick shaped cushioning sole; vs plimsolls: sole profile"
+            },
+            "назви": {
+              "ankle_boots": "черевики",
+              "boots": "чоботи",
+              "clogs": "сабо",
+              "flip_flops": "шльопанці",
+              "lace_ups": "оксфорди",
+              "loafers": "лофери",
+              "moccasins": "мокасини",
+              "mules": "мюлі",
+              "plimsolls": "кеди",
+              "sandals": "сандалі",
+              "shoes": "туфлі",
+              "sneakers": "кросівки"
+            }
+          },
+          "волосся": {
+            "коди": [
+              "hair_clip",
+              "hairband",
+              "hair_tie",
+              "hairpin",
+              "hair_comb"
+            ],
+            "межі": {
+              "hair_clip": "clamps a strand or holds a bow or other trimming on a clip (snap clip, claw, barrette, clip pin); a hair bow on a barrette or clip is a hair_clip",
+              "hair_comb": "teeth go into the hair",
+              "hair_tie": "elastic loop, plain or with a bow, tails or other trimming (scrunchie is a nickname)",
+              "hairband": "arc over the head",
+              "hairpin": "single hairpin for an updo"
+            },
+            "назви": {
+              "hair_clip": "заколка",
+              "hair_comb": "гребінь",
+              "hair_tie": "резинка для волосся",
+              "hairband": "обруч",
+              "hairpin": "шпилька для волосся"
+            }
+          },
+          "головний_убір": {
+            "коди": [
+              "beanie",
+              "beret",
+              "hat",
+              "bucket_hat",
+              "cap",
+              "headband",
+              "turban",
+              "balaclava"
+            ],
+            "межі": {
+              "balaclava": "covers head and neck with an opening for the face",
+              "beanie": "soft, hugs the head, no brim or peak",
+              "beret": "soft flat round top wider than the band, no brim; vs beanie: flat wider top",
+              "bucket_hat": "soft fabric crown with a downturned brim; vs hat: soft, no shape",
+              "cap": "crown and a peak at the front only",
+              "hat": "crown and a brim all round; vs bucket_hat: holds its shape",
+              "headband": "band around the head, top open (a bow, scrunchie or barrette that holds hair is not a headband)",
+              "turban": "fabric draped or wrapped, covers the top of the head"
+            },
+            "назви": {
+              "balaclava": "балаклава",
+              "beanie": "шапка",
+              "beret": "берет",
+              "bucket_hat": "панама",
+              "cap": "кепка",
+              "hat": "капелюх",
+              "headband": "пов'язка",
+              "turban": "тюрбан"
+            }
+          },
+          "каблучка": {
+            "коди": [
+              "ring"
+            ],
+            "межі": {
+              "ring": "band on a finger"
+            },
+            "назви": {
+              "ring": "каблучка"
+            }
+          },
+          "кольє": {
+            "коди": [
+              "chain",
+              "pendant",
+              "beads",
+              "collar"
+            ],
+            "межі": {
+              "beads": "strung beads, pearls or stones; for spaced beads on a chain, beads take up more length than the exposed chain",
+              "chain": "chain without a pendant or with an element smaller than a button; for spaced beads, the visible chain takes up at least as much length as the beads",
+              "collar": "rigid hoop or solid plates around the neck",
+              "pendant": "chain or cord with one noticeable pendant"
+            },
+            "назви": {
+              "beads": "намисто",
+              "chain": "ланцюжок",
+              "collar": "кольє",
+              "pendant": "кулон"
+            }
+          },
+          "комплект": {
+            "коди": [
+              "set"
+            ],
+            "межі": {
+              "set": "two or more pieces sold as one listing (one price, one card); vs an outfit styled in the photo: the shop sells the parts together (title says suit, set, two-piece, or sizes for several parts)"
+            },
+            "назви": {
+              "set": "комплект"
+            }
+          },
+          "низ": {
+            "коди": [
+              "trousers",
+              "shorts",
+              "skirt"
+            ],
+            "межі": {
+              "shorts": "two legs, hem at the knee or above; vs skirt: has legs (skort is shorts)",
+              "skirt": "one tube with no legs",
+              "trousers": "two legs, hem below the knee; vs shorts: length"
+            },
+            "назви": {
+              "shorts": "шорти",
+              "skirt": "спідниця",
+              "trousers": "штани"
+            }
+          },
+          "пояс": {
+            "коди": [
+              "belt",
+              "chain_belt",
+              "corset_belt",
+              "tie_belt"
+            ],
+            "межі": {
+              "belt": "strip of leather or fabric with a buckle or fastening, no wider than 8 cm",
+              "chain_belt": "metal links",
+              "corset_belt": "wider than 8 cm, hugs the waist, lacing or several fastenings",
+              "tie_belt": "fabric ribbon with no buckle, tied"
+            },
+            "назви": {
+              "belt": "пасок",
+              "chain_belt": "пояс-ланцюг",
+              "corset_belt": "пояс-корсет",
+              "tie_belt": "пояс-зав'язка"
+            }
+          },
+          "сережки": {
+            "коди": [
+              "studs",
+              "hoops",
+              "drops",
+              "cuff_earring"
+            ],
+            "межі": {
+              "cuff_earring": "wraps the edge or cartilage of the ear",
+              "drops": "an element hangs below the lobe",
+              "hoops": "closed or near-closed circle or arc through the lobe",
+              "studs": "sit on the lobe, nothing hangs below it"
+            },
+            "назви": {
+              "cuff_earring": "каф",
+              "drops": "сережки-підвіски",
+              "hoops": "сережки-кільця",
+              "studs": "сережки-гвоздики"
+            }
+          },
+          "сукня": {
+            "коди": [
+              "dress",
+              "jumpsuit"
+            ],
+            "межі": {
+              "dress": "one piece from shoulders or bust down, no legs, hem below the hips; vs top: length; vs jumpsuit: no legs",
+              "jumpsuit": "one piece from the shoulders with legs"
+            },
+            "назви": {
+              "dress": "сукня",
+              "jumpsuit": "комбінезон"
+            }
+          },
+          "сумка": {
+            "коди": [
+              "bag",
+              "clutch",
+              "backpack",
+              "belt_bag"
+            ],
+            "межі": {
+              "backpack": "two shoulder straps for the back",
+              "bag": "has a handle or strap; vs clutch: has a handle or fixed strap",
+              "belt_bag": "strap at the waist or across the chest, small",
+              "clutch": "no handle or fixed strap, carried in the hand (a detachable chain does not change the kind)"
+            },
+            "назви": {
+              "backpack": "рюкзак",
+              "bag": "сумка",
+              "belt_bag": "поясна сумка",
+              "clutch": "клатч"
+            }
+          },
+          "шарф": {
+            "коди": [
+              "scarf",
+              "kerchief",
+              "triangle_scarf",
+              "snood",
+              "tie",
+              "detachable_collar"
+            ],
+            "межі": {
+              "detachable_collar": "a collar without a garment, fastened at the neck",
+              "kerchief": "square or near: sides differ less than twofold",
+              "scarf": "strip, length three or more times the width",
+              "snood": "closed loop",
+              "tie": "narrow strip knotted under a collar",
+              "triangle_scarf": "triangle"
+            },
+            "назви": {
+              "detachable_collar": "знімний комір",
+              "kerchief": "хустка",
+              "scarf": "шарф",
+              "snood": "снуд",
+              "tie": "краватка",
+              "triangle_scarf": "бактус"
+            }
+          },
+          "інше": {
+            "коди": [
+              "gloves",
+              "tights",
+              "socks",
+              "glasses",
+              "watch",
+              "swimsuit",
+              "underwear",
+              "pocket_square"
+            ],
+            "межі": {
+              "glasses": "on the face",
+              "gloves": "on the hands",
+              "pocket_square": "a small folded cloth for the breast pocket of a jacket",
+              "socks": "from foot to calf or knee",
+              "swimsuit": "for water",
+              "tights": "from foot to waist",
+              "underwear": "worn next to the skin",
+              "watch": "on the wrist with a dial"
+            },
+            "назви": {
+              "glasses": "окуляри",
+              "gloves": "рукавички",
+              "pocket_square": "нагрудна хустинка",
+              "socks": "шкарпетки",
+              "swimsuit": "купальник",
+              "tights": "колготи",
+              "underwear": "білизна",
+              "watch": "годинник"
+            }
+          }
+        },
+        "загальні": {
+          "bracelet": "браслет",
+          "earrings": "сережки",
+          "headwear": "головний_убір",
+          "necklace": "кольє",
+          "necklace_chain": "кольє",
+          "necklace_choker": "кольє"
+        },
+        "синоніми": {
+          "ballet_flats": "shoes",
+          "ballet_flats_mary_jane": "shoes",
+          "bermuda_shorts": "shorts",
+          "bike_shorts": "shorts",
+          "blazer": "jacket",
+          "blazer_jacket": "jacket",
+          "blazer_jacket_placeholder": "jacket",
+          "bomber": "outer_jacket",
+          "bomber_jacket": "outer_jacket",
+          "bucket_bag": "bag",
+          "bustier": "top",
+          "claw_clip": "hair_clip",
+          "crossbody": "bag",
+          "derby": "lace_ups",
+          "flats": "shoes",
+          "handle_bag": "bag",
+          "headbands": "headband",
+          "hobo": "bag",
+          "jeans": "trousers",
+          "jogger": "trousers",
+          "leggings": "trousers",
+          "longsleeve": "t_shirt",
+          "longsleeve_tee": "t_shirt",
+          "longsleeve_top": "t_shirt",
+          "monokini": "swimsuit",
+          "mule": "mules",
+          "pants": "trousers",
+          "pants_joggers": "trousers",
+          "pants_trousers": "trousers",
+          "pants_trousers_placeholder": "trousers",
+          "pants_trousers_wide": "trousers",
+          "pants_wide": "trousers",
+          "pants_wide_leg": "trousers",
+          "pants_wide_leg_trousers": "trousers",
+          "puffer": "outer_jacket",
+          "pumps": "shoes",
+          "sabo": "clogs",
+          "scrunchie": "hair_tie",
+          "shawl": "scarf",
+          "shawl_wrap": "scarf",
+          "shirt_dress": "dress",
+          "shoulder_bag": "bag",
+          "sling_back_pump": "shoes",
+          "sling_backs": "shoes",
+          "slingbacks": "shoes",
+          "slip_dress": "dress",
+          "sundress": "dress",
+          "sunglasses": "glasses",
+          "sweater": "pullover",
+          "sweatshirt": "pullover",
+          "sweatshirt_pullover": "pullover",
+          "sweatshirt_top": "pullover",
+          "tote": "bag",
+          "tote_bag": "bag",
+          "trapper_hat": "hat",
+          "trench": "coat",
+          "trench_coat": "coat",
+          "trench_coat_long": "coat",
+          "trench_coat_outer": "coat",
+          "trench_coat_short": "coat",
+          "turtleneck": "pullover",
+          "wide_leg_trousers": "trousers",
+          "wrap_dress": "dress"
+        }
+      },
+      "кратність": "одне",
+      "не_певний": "two neighbouring constructions (pullover or cardigan when the front is hidden)",
+      "невідомо": "the photo shows another item or a logo and the shop's title does not name the item",
+      "означення": "The most specific noun for the type of item sold, independent of its fabric, cut or dressiness. The type is what the listing sells, not what the photo shows it worn on: a trimming or accessory photographed on a garment is still that accessory. Answer with a code from the lists below; when two codes fit, write {\"uncertain\": [a, b]}; when no code of any place fits the item, write \"unknown\"."
+    },
+    "length": {
+      "де": [
+        "верх",
+        "низ",
+        "сукня",
+        "комплект",
+        "верхній_шар"
+      ],
+      "джерела": [
+        "фото",
+        "крамниця",
+        "код"
+      ],
+      "значення": {
+        "коди": [
+          "underbust",
+          "waist",
+          "high_hip",
+          "hip",
+          "mid_thigh",
+          "above_knee",
+          "knee",
+          "below_knee",
+          "mid_calf",
+          "low_calf",
+          "ankle",
+          "foot",
+          "floor"
+        ],
+        "межі": {
+          "above_knee": "about a palm above the kneecap; below mid-thigh",
+          "ankle": "on the ankle bone; above the instep",
+          "below_knee": "about a palm below the kneecap; above the widest part of the calf",
+          "floor": "touches the floor or covers the foot (clothing)",
+          "foot": "below the ankle bone, on the instep (footwear that leaves the ankle bare)",
+          "high_hip": "on the hip bones, where a jeans waistband sits; above the fullest line of the seat",
+          "hip": "on the fullest line of the seat; above mid-thigh",
+          "knee": "on the kneecap, within half a palm of it",
+          "low_calf": "where the calf narrows, a palm above the ankle bone",
+          "mid_calf": "on the widest part of the calf",
+          "mid_thigh": "halfway between crotch and kneecap; two palms or more above the knee",
+          "underbust": "on the fold under the bust; above the waist",
+          "waist": "narrowest part of the torso above the navel; above the hip bones"
+        },
+        "шкала": "тіло"
+      },
+      "кратність": "одне",
+      "не_певний": "the hem is between two landmarks — write the range \"X–Y\"",
+      "невідомо": "the hem is not visible on the body (close-up, flat, tucked) and no garment length in cm",
+      "означення": "Where the hem sits on the body, on the body scale; one landmark or a range of two neighbours."
+    },
+    "lining": {
+      "де": [
+        "верх",
+        "низ",
+        "сукня",
+        "комплект",
+        "верхній_шар",
+        "взуття",
+        "сумка",
+        "головний_убір",
+        "пояс"
+      ],
+      "джерела": [
+        "крамниця",
+        "фото"
+      ],
+      "значення": {
+        "коди": [
+          "none",
+          "partial",
+          "full"
+        ],
+        "межі": {
+          "full": "lining throughout",
+          "none": "said to be unlined, or the inside is visible without one",
+          "partial": "lining in part only"
+        }
+      },
+      "кратність": "одне",
+      "невідомо": "the inside is not visible and the shop is silent",
+      "означення": "Whether there is a layer on the inside."
+    },
+    "material": {
+      "де": [
+        "верх",
+        "низ",
+        "сукня",
+        "комплект",
+        "верхній_шар",
+        "взуття",
+        "сумка",
+        "головний_убір",
+        "шарф",
+        "пояс",
+        "сережки",
+        "кольє",
+        "браслет",
+        "каблучка",
+        "брошка",
+        "волосся",
+        "інше"
+      ],
+      "джерела": [
+        "крамниця",
+        "фото"
+      ],
+      "значення": {
+        "коди": [
+          "textile",
+          "leather",
+          "faux_leather",
+          "fur",
+          "faux_fur",
+          "shearling",
+          "rubber",
+          "plastic",
+          "metal",
+          "glass",
+          "stone",
+          "pearls",
+          "organic",
+          "straw",
+          "suede",
+          "nubuck",
+          "patent_leather"
+        ],
+        "межі": {
+          "faux_fur": "said by the shop",
+          "faux_leather": "eco-leather, PU, leatherette — said by the shop",
+          "fur": "real fur — said by the shop",
+          "glass": "glass or crystal as the base",
+          "leather": "real leather — said by the shop; cannot be told from faux on a photo",
+          "metal": "the base is metal (jewellery, chains, buckle items)",
+          "nubuck": "leather with a fine nap made by sanding the outer grain surface; distinguish it from suede",
+          "organic": "coral, amber, mother-of-pearl, shell, horn, wood; vs stone: of organic origin",
+          "patent_leather": "leather with a smooth, strongly reflective lacquer or patent finish",
+          "pearls": "pearls as the base (pearl necklace)",
+          "plastic": "hard plastic, acetate, resin",
+          "rubber": "solid rubber or plastic film (PVC)",
+          "shearling": "skin with wool inside (sheepskin coat, sheepskin boots); vs fur: wool on the inside, suede or leather face",
+          "stone": "mineral as the base (stone necklace)",
+          "straw": "straw, raffia, wicker, jute",
+          "suede": "leather with a soft, brushed nap made from the flesh side or a split; distinguish it from sanded outer grain",
+          "textile": "woven fabric, knit, lace, mesh, felt"
+        }
+      },
+      "кратність": "одне",
+      "не_певний": "from the photo \"leather or faux leather\", \"fur or faux fur\": only the shop tells them apart",
+      "невідомо": "the photo does not let you recognise the substance and the shop does not say",
+      "означення": "Substance the main part of the item is made of."
+    },
+    "metal_tone": {
+      "де": [
+        "верх",
+        "низ",
+        "сукня",
+        "комплект",
+        "верхній_шар",
+        "взуття",
+        "сумка",
+        "головний_убір",
+        "шарф",
+        "пояс",
+        "сережки",
+        "кольє",
+        "браслет",
+        "каблучка",
+        "брошка",
+        "волосся",
+        "інше"
+      ],
+      "джерела": [
+        "фото",
+        "крамниця"
+      ],
+      "значення": {
+        "коди": [
+          "none",
+          "yellow",
+          "white",
+          "rose",
+          "copper",
+          "black",
+          "mixed"
+        ],
+        "межі": {
+          "black": "dark metal (blackening, hematite, black PVD)",
+          "copper": "reddish-brown tone (copper, bronze); vs rose: darker",
+          "mixed": "two metal tones on one item",
+          "none": "the relevant areas are visible and show no metal",
+          "rose": "yellow with a pink cast (rose gold)",
+          "white": "cool silvery tone (silver, white gold, steel, rhodium); vs black: light",
+          "yellow": "warm yellow tone (gold, brass, gilding); vs rose: no pink cast"
+        }
+      },
+      "кратність": "одне",
+      "невідомо": "hardware or jewellery is obscured or its metal tone cannot be seen",
+      "означення": "Visible tone of the metal of jewellery or hardware (buttons, buckles, zips, chains)."
+    },
+    "neckline": {
+      "де": [
+        "верх",
+        "сукня",
+        "комплект",
+        "верхній_шар"
+      ],
+      "джерела": [
+        "фото",
+        "крамниця"
+      ],
+      "значення": {
+        "частини": {
+          "depth": {
+            "коди": [
+              "neck",
+              "collarbone",
+              "bust",
+              "underbust",
+              "waist"
+            ],
+            "межі": {
+              "bust": "on the fullest line of the bust; above the fold under the bust",
+              "collarbone": "on the collarbones and the notch between them; above the bust line",
+              "neck": "on the neck, snug or at its base; above the collarbones",
+              "underbust": "on the fold under the bust; above the waist",
+              "waist": "narrowest part of the torso above the navel; above the hip bones"
+            },
+            "шкала": "тіло"
+          },
+          "shape": {
+            "коди": [
+              "collar",
+              "round",
+              "v",
+              "u",
+              "square",
+              "boat",
+              "sweetheart",
+              "halter",
+              "one_shoulder",
+              "off_shoulder",
+              "draped"
+            ],
+            "межі": {
+              "boat": "wide and shallow from shoulder to shoulder",
+              "collar": "the collar defines the neckline",
+              "draped": "soft folds on the bust",
+              "halter": "straps meet at the neck",
+              "off_shoulder": "both shoulders bare, edge below the shoulders",
+              "one_shoulder": "one shoulder bare",
+              "round": "an arc",
+              "square": "right angles",
+              "sweetheart": "two arcs over the bust",
+              "u": "a deep arc with straight sides",
+              "v": "a sharp angle"
+            }
+          }
+        }
+      },
+      "кратність": "одне",
+      "невідомо": "the neckline is covered",
+      "означення": "Shape and depth of the neckline."
+    },
+    "nickname": {
+      "де": [
+        "верх",
+        "низ",
+        "сукня",
+        "комплект",
+        "верхній_шар",
+        "взуття",
+        "сумка",
+        "головний_убір",
+        "шарф",
+        "пояс",
+        "сережки",
+        "кольє",
+        "браслет",
+        "каблучка",
+        "брошка",
+        "волосся",
+        "інше"
+      ],
+      "джерела": [
+        "код"
+      ],
+      "значення": {
+        "виведено": [
+          "suit",
+          "jeans",
+          "leggings",
+          "longsleeve",
+          "polo",
+          "hoodie",
+          "sweatshirt",
+          "turtleneck",
+          "sheath",
+          "trench",
+          "puffer",
+          "fur_coat",
+          "sheepskin_coat",
+          "over_knee_boots",
+          "chelsea",
+          "uggs",
+          "heeled_ankle_boots",
+          "heeled_sandals",
+          "pumps",
+          "wrap_scarf",
+          "baseball_cap",
+          "flat_cap"
+        ]
+      },
+      "кратність": "одне",
+      "означення": "A name for people that code derives from the kind and fields."
+    },
+    "parts": {
+      "де": [
+        "комплект"
+      ],
+      "джерела": [
+        "крамниця",
+        "фото"
+      ],
+      "значення": {
+        "речі": true
+      },
+      "кратність": "кілька",
+      "не_певний": "the shop names a part that is not on the photo — write the part, source shop",
+      "невідомо": "parts are neither visible on the photo nor named by the shop",
+      "означення": "Parts of a set, each coded as a separate item with its own kind and fields."
+    },
+    "print": {
+      "де": [
+        "верх",
+        "низ",
+        "сукня",
+        "комплект",
+        "верхній_шар",
+        "головний_убір",
+        "шарф",
+        "пояс",
+        "сумка",
+        "взуття",
+        "волосся"
+      ],
+      "джерела": [
+        "фото",
+        "крамниця"
+      ],
+      "значення": {
+        "частини": {
+          "contrast": {
+            "коди": [
+              "tonal",
+              "moderate",
+              "high"
+            ],
+            "межі": {
+              "high": "light on dark or vice versa, visible from afar",
+              "moderate": "colour difference noticeable but not sharp",
+              "tonal": "the same colour in another texture or shade, visible only up close"
+            }
+          },
+          "density": {
+            "коди": [
+              "dense",
+              "open"
+            ],
+            "межі": {
+              "dense": "motifs are close together and occupy much of the ground",
+              "open": "motifs are spaced apart with substantial ground visible"
+            }
+          },
+          "direction": {
+            "коди": [
+              "vertical",
+              "horizontal",
+              "diagonal",
+              "mixed"
+            ],
+            "межі": {
+              "diagonal": "lines at a clear angle to both hem and side seam",
+              "horizontal": "lines run across the body, parallel to the hem",
+              "mixed": "lines run differently on different parts (sleeve across, body along)",
+              "vertical": "lines run along the body, shoulder to hem"
+            }
+          },
+          "geometry": {
+            "коди": [
+              "curves",
+              "angles",
+              "mixed"
+            ],
+            "межі": {
+              "angles": "angular shapes or straight lines dominate",
+              "curves": "curved lines or rounded motifs dominate",
+              "mixed": "both curved and angular elements are present"
+            }
+          },
+          "motif": {
+            "коди": [
+              "stripes",
+              "check",
+              "polka_dot",
+              "floral",
+              "botanical",
+              "animal_skin",
+              "animals",
+              "geometric",
+              "abstract",
+              "ornament",
+              "camouflage",
+              "military_issue",
+              "monogram",
+              "lettering",
+              "hearts",
+              "stars",
+              "bow",
+              "figurative",
+              "ukrainian_ethno"
+            ],
+            "межі": {
+              "abstract": "irregular blots and strokes with no recognisable object",
+              "animal_skin": "imitates a recognisable fur or skin (leopard, zebra, snake, croc); vs abstract: the animal is named by the shop or easy to recognise",
+              "animals": "whole figures of animals, birds, insects; vs animal_skin: the animal itself is shown",
+              "botanical": "leaves, branches, fruit, feathers without a flower",
+              "bow": "a bow as a shape or motif",
+              "camouflage": "blotches in military hues; vs abstract: military palette and blot shape",
+              "check": "lines in two directions cross (tartan, houndstooth, gingham); vs geometric: a grid of lines, not shapes",
+              "figurative": "people, objects, landscapes, scenes; vs animals and plants: other subject",
+              "floral": "flowers or petals present; vs botanical: a flower is present",
+              "geometric": "regular shapes (diamonds, triangles, circles of different sizes, waves) repeated; vs abstract: shapes are regular and repeat",
+              "hearts": "hearts as the main motif",
+              "lettering": "a readable word or phrase",
+              "military_issue": "an actual uniform pattern — pixel (MM-14, MM-16) or multicam, named by the shop or recognisable; vs camouflage: uniform pattern, not a fashion motif",
+              "monogram": "repeated letters or brand mark as a pattern; vs lettering: no readable text, the mark repeats",
+              "ornament": "traditional folk or ethnic pattern (embroidered-shirt motifs, paisley, ikat); vs geometric: a recognisable traditional motif or the shop says so",
+              "polka_dot": "identical round dots at an even step; vs geometric: circles only",
+              "stars": "stars as the main motif",
+              "stripes": "lines in one direction; vs check: they do not cross",
+              "ukrainian_ethno": "recognisable Ukrainian folk motif; use the evidence of the motif, its technique or shop identification"
+            }
+          },
+          "motif_size_cm": {
+            "число": "cm, using a visible reference or a stated dimension"
+          },
+          "placement": {
+            "коди": [
+              "all_over",
+              "border",
+              "placed",
+              "partial"
+            ],
+            "межі": {
+              "all_over": "repeat over the whole item",
+              "border": "a band along an edge",
+              "partial": "all-over repeat on part of the item only",
+              "placed": "one or a few separate images in a set place"
+            }
+          },
+          "repeat_cm": {
+            "число": "cm between repeat points, using a visible reference or a stated dimension"
+          },
+          "scale": {
+            "коди": [
+              "micro",
+              "small",
+              "medium",
+              "large"
+            ],
+            "межі": {
+              "large": "wider than a palm, over ~8 cm",
+              "medium": "~3–8 cm, from a large button to the width of a palm",
+              "micro": "element up to ~1 cm, smaller than a little fingernail; reads as texture, not a picture, at talking distance",
+              "small": "~1–3 cm, from a shirt button to a large coat button; larger than a little fingernail"
+            }
+          },
+          "stripe_gap_cm": {
+            "число": "cm of the gap between stripes, using a visible reference or a stated dimension"
+          },
+          "stripe_width_cm": {
+            "число": "cm, using a visible reference or a stated dimension"
+          },
+          "technique": {
+            "коди": [
+              "printed",
+              "woven_in",
+              "knitted_in",
+              "dyed"
+            ],
+            "межі": {
+              "dyed": "blurred transitions (tie-dye, gradient, wash)",
+              "knitted_in": "pattern of loops in another colour",
+              "printed": "paint on the surface, the reverse is lighter",
+              "woven_in": "pattern from the weave (jacquard, woven check), same or inverted on both sides"
+            }
+          },
+          "where": {
+            "коди": [
+              "neckline",
+              "shoulders",
+              "sleeves",
+              "cuffs",
+              "front",
+              "bust",
+              "back",
+              "waist",
+              "side",
+              "hem",
+              "all_over",
+              "pockets",
+              "toe",
+              "heel",
+              "shaft",
+              "handle",
+              "flap",
+              "band",
+              "ends",
+              "centre",
+              "hood",
+              "hip",
+              "thigh",
+              "details",
+              "edge"
+            ],
+            "межі": {
+              "all_over": "evenly over the whole item; vs separate zones: no zone without it",
+              "back": "back side",
+              "band": "band or ribbon of a hat",
+              "bust": "front at bust level",
+              "centre": "main element of jewellery",
+              "cuffs": "bottom of the sleeve",
+              "details": "on individual construction details",
+              "edge": "along an edge or binding",
+              "ends": "short ends of a scarf or belt",
+              "flap": "bag flap",
+              "front": "front of the torso below the bust",
+              "handle": "bag handles or strap",
+              "heel": "heel counter of footwear",
+              "hem": "bottom edge of the item",
+              "hip": "at the hip",
+              "hood": "on the hood",
+              "neckline": "edge of the neck opening or collar",
+              "pockets": "on pockets or flaps",
+              "shaft": "part of a boot above the ankle",
+              "shoulders": "from the neck to the shoulder seam",
+              "side": "side seams and sides",
+              "sleeves": "sleeve from shoulder to cuff, cuff excluded",
+              "thigh": "on the thigh",
+              "toe": "front part of footwear",
+              "waist": "waistband or waist line of the item"
+            }
+          }
+        }
+      },
+      "кратність": "кілька",
+      "невідомо": "the photo is blurry or shows only a fragment",
+      "означення": "Pattern made with colour in the fabric itself (printed, woven, colour-knitted or dyed). Code openwork and lace under construction, and stripes on an added insert or waistband under trim. Use botanical for recognisable stylised leaf or branch shapes and abstract when the shapes cannot be recognised. Record motif, technique, scale, line direction (stripes and lines only), placement, contrast."
+    },
+    "purpose": {
+      "де": [
+        "верх",
+        "низ",
+        "сукня",
+        "комплект",
+        "верхній_шар",
+        "взуття",
+        "сумка",
+        "головний_убір",
+        "шарф",
+        "пояс",
+        "сережки",
+        "кольє",
+        "браслет",
+        "каблучка",
+        "брошка",
+        "волосся",
+        "інше"
+      ],
+      "джерела": [
+        "фото"
+      ],
+      "значення": {
+        "коди": [
+          "everyday",
+          "office",
+          "evening",
+          "ceremony",
+          "sport",
+          "resort",
+          "home",
+          "sleep"
+        ],
+        "межі": {
+          "ceremony": "a wedding or other ceremony",
+          "evening": "parties or evening wear",
+          "everyday": "ordinary daily wear",
+          "home": "lounging or wear at home",
+          "office": "work or business wear",
+          "resort": "beach, pool or holiday wear",
+          "sleep": "sleepwear",
+          "sport": "training, sport or physical activity"
+        }
+      },
+      "кратність": "кілька",
+      "невідомо": "the visible design gives too little evidence",
+      "означення": "Your assessment of what the item was designed for, from its type, material and visible design. Keep the shop's stated occasions separate in shop_occasion. Assess purpose for each item even when the shop names a different occasion or none at all."
+    },
+    "rise": {
+      "де": [
+        "низ",
+        "комплект"
+      ],
+      "джерела": [
+        "фото",
+        "крамниця"
+      ],
+      "значення": {
+        "коди": [
+          "high",
+          "mid",
+          "low"
+        ],
+        "межі": {
+          "high": "at the waist or above",
+          "low": "on the hip bones or below",
+          "mid": "between the waist and the hip bones"
+        }
+      },
+      "кратність": "одне",
+      "невідомо": "the waistband is covered by a top",
+      "означення": "Where the top edge of a bottom sits."
+    },
+    "sheerness": {
+      "де": [
+        "верх",
+        "низ",
+        "сукня",
+        "комплект",
+        "верхній_шар",
+        "головний_убір",
+        "шарф",
+        "пояс",
+        "сумка",
+        "взуття",
+        "волосся"
+      ],
+      "джерела": [
+        "фото",
+        "крамниця"
+      ],
+      "значення": {
+        "коди": [
+          "opaque",
+          "semi_sheer",
+          "sheer"
+        ],
+        "межі": {
+          "opaque": "nothing shows through",
+          "semi_sheer": "the body outline or colours beneath show, details do not",
+          "sheer": "details beneath show"
+        }
+      },
+      "кратність": "одне",
+      "невідомо": "nothing under the item on the photo",
+      "означення": "Whether the body or an underlayer shows through the material."
+    },
+    "shine": {
+      "де": [
+        "верх",
+        "низ",
+        "сукня",
+        "комплект",
+        "верхній_шар",
+        "взуття",
+        "сумка",
+        "головний_убір",
+        "шарф",
+        "пояс",
+        "сережки",
+        "кольє",
+        "браслет",
+        "каблучка",
+        "брошка",
+        "волосся",
+        "інше"
+      ],
+      "джерела": [
+        "фото"
+      ],
+      "значення": {
+        "коди": [
+          "matte",
+          "silky",
+          "glossy",
+          "mirror",
+          "sparkly"
+        ],
+        "межі": {
+          "glossy": "crisp highlight in a band",
+          "matte": "no highlights",
+          "mirror": "reflects surroundings (patent, polished metal, metallic)",
+          "silky": "soft diffused highlight",
+          "sparkly": "pinpoint sparks (lurex, sequins, rhinestones all over)"
+        }
+      },
+      "кратність": "одне",
+      "невідомо": "the photo is overexposed or blurry",
+      "означення": "How the surface reflects light."
+    },
+    "shoe_height": {
+      "де": [
+        "взуття"
+      ],
+      "джерела": [
+        "фото",
+        "крамниця"
+      ],
+      "значення": {
+        "коди": [
+          "mid_thigh",
+          "above_knee",
+          "knee",
+          "below_knee",
+          "mid_calf",
+          "low_calf",
+          "ankle",
+          "foot"
+        ],
+        "межі": {
+          "above_knee": "about a palm above the kneecap; below mid-thigh",
+          "ankle": "on the ankle bone; above the instep",
+          "below_knee": "about a palm below the kneecap; above the widest part of the calf",
+          "foot": "below the ankle bone, on the instep (footwear that leaves the ankle bare)",
+          "knee": "on the kneecap, within half a palm of it",
+          "low_calf": "where the calf narrows, a palm above the ankle bone",
+          "mid_calf": "on the widest part of the calf",
+          "mid_thigh": "halfway between crotch and kneecap; two palms or more above the knee"
+        },
+        "шкала": "тіло"
+      },
+      "кратність": "одне",
+      "означення": "How far up the leg the footwear reaches: where the top edge of the shaft sits on the leg, on the body scale (for a shoe without a shaft, the top edge of the upper). Not where the upper meets the sole. Straps and ties are not the upper: a low shoe with an ankle strap is foot. On a photo of the item worn, read the top edge against the leg. Shown without a leg, place the top edge where it sits when worn; a shop shaft height of 36–45 cm ends at the knee."
+    },
+    "shop_season": {
+      "де": [
+        "верх",
+        "низ",
+        "сукня",
+        "комплект",
+        "верхній_шар",
+        "взуття",
+        "сумка",
+        "головний_убір",
+        "шарф",
+        "пояс",
+        "сережки",
+        "кольє",
+        "браслет",
+        "каблучка",
+        "брошка",
+        "волосся",
+        "інше"
+      ],
+      "джерела": [
+        "крамниця"
+      ],
+      "значення": {
+        "коди": [
+          "summer",
+          "spring_autumn",
+          "winter",
+          "all_season"
+        ],
+        "межі": {
+          "all_season": "\"all-season\", \"all year\"",
+          "spring_autumn": "\"demi-season\", \"spring\", \"autumn\"",
+          "summer": "\"summer\"",
+          "winter": "\"winter\""
+        },
+        "синоніми": {
+          "autumn": "spring_autumn",
+          "fall": "spring_autumn"
+        }
+      },
+      "кратність": "кілька",
+      "невідомо": "the shop is silent",
+      "означення": "Season as the shop states it; not judged. Two seasons in the shop's words — a list of both (\"autumn-winter\" — [\"spring_autumn\", \"winter\"])."
+    },
+    "silhouette": {
+      "де": [
+        "верх",
+        "низ",
+        "сукня",
+        "комплект",
+        "верхній_шар"
+      ],
+      "джерела": [
+        "фото",
+        "крамниця"
+      ],
+      "значення": {
+        "коди": [
+          "straight",
+          "fitted",
+          "a_line",
+          "flared",
+          "full",
+          "cocoon",
+          "tapered",
+          "mermaid"
+        ],
+        "межі": {
+          "a_line": "hem evenly wider than hips, with at most two or three soft waves",
+          "cocoon": "widest in the middle, hem narrowed",
+          "fitted": "the waist is visibly narrower than both bust and hips",
+          "flared": "widens downwards, with waves all around the hem",
+          "full": "volume from the waist by gathers, pleats or tulle",
+          "mermaid": "narrow to the knee, sharp flare below",
+          "straight": "side lines nearly parallel; the waist is not visibly narrower than both bust and hips, and the hem is not clearly wider than the hips",
+          "tapered": "narrows downwards"
+        }
+      },
+      "кратність": "одне",
+      "не_певний": "straight or fitted in a non-straight pose",
+      "невідомо": "only part of the item is shown or it is folded",
+      "означення": "Outline of the item by widths at shoulders, waist and hem — not the fit."
+    },
+    "sleeve_length": {
+      "де": [
+        "верх",
+        "сукня",
+        "верхній_шар",
+        "комплект"
+      ],
+      "джерела": [
+        "фото",
+        "крамниця"
+      ],
+      "значення": {
+        "коди": [
+          "straps",
+          "sleeveless",
+          "shoulder",
+          "above_elbow",
+          "elbow",
+          "below_elbow",
+          "wrist",
+          "hand"
+        ],
+        "межі": {
+          "above_elbow": "between mid upper arm and elbow",
+          "below_elbow": "three-quarter: between elbow and wrist, more than a palm above the wrist",
+          "elbow": "at the elbow, within half a palm of it",
+          "hand": "covers part of the hand (extra long)",
+          "shoulder": "fabric hangs over the arm, ending at or above mid upper arm (including a cap or cut-on flutter sleeve)",
+          "sleeveless": "armhole edge at or above the shoulder joint, no fabric hangs over the arm",
+          "straps": "thin shoulder straps",
+          "wrist": "at the wrist or within a palm above it"
+        },
+        "шкала": "рука"
+      },
+      "кратність": "одне",
+      "невідомо": "the arm is covered or out of frame",
+      "означення": "Where the sleeve ends, on the arm scale."
+    },
+    "slot": {
+      "де": [
+        "верх",
+        "низ",
+        "сукня",
+        "комплект",
+        "верхній_шар",
+        "взуття",
+        "сумка",
+        "головний_убір",
+        "шарф",
+        "пояс",
+        "сережки",
+        "кольє",
+        "браслет",
+        "каблучка",
+        "брошка",
+        "волосся",
+        "інше"
+      ],
+      "джерела": [
+        "код"
+      ],
+      "значення": {
+        "виведено": [
+          "верх",
+          "низ",
+          "сукня",
+          "комплект",
+          "верхній_шар",
+          "взуття",
+          "сумка",
+          "головний_убір",
+          "шарф",
+          "пояс",
+          "сережки",
+          "кольє",
+          "браслет",
+          "каблучка",
+          "брошка",
+          "волосся",
+          "інше"
+        ]
+      },
+      "кратність": "одне",
+      "означення": "Outfit slot the item fills."
+    },
+    "sole_material": {
+      "де": [
+        "взуття"
+      ],
+      "джерела": [
+        "крамниця"
+      ],
+      "значення": {
+        "коди": [
+          "leather",
+          "rubber",
+          "polyurethane",
+          "tpr",
+          "eva",
+          "tunit",
+          "neolite",
+          "polymer",
+          "jute"
+        ],
+        "межі": {
+          "eva": "EVA (етиленвінілацетат)",
+          "jute": "braided rope (джут)",
+          "leather": "leather sole (шкіра)",
+          "neolite": "Neolite (неоліт), a synthetic rubber-resin sole; vs rubber: the shop says neolite",
+          "polymer": "the shop says only polymer (полімер) and names no polymer; vs polyurethane, tpr, eva: none of them named",
+          "polyurethane": "PU, TPU (поліуретан, термополіуретан)",
+          "rubber": "rubber (гума, каучук)",
+          "tpr": "TPR, thermoplastic rubber (ТЕП, термоеластопласт, термопластична гума)",
+          "tunit": "tunit (туніт), a rubber-based sole compound; vs rubber: the shop says tunit"
+        }
+      },
+      "кратність": "одне",
+      "невідомо": "the shop is silent",
+      "означення": "Sole material as the shop names it in a parameter, the composition or the description, not from the photo. The shop names two (leather and rubber, or a parameter and the description differ) — uncertain with both."
+    },
+    "surface": {
+      "де": [
+        "верх",
+        "низ",
+        "сукня",
+        "комплект",
+        "верхній_шар",
+        "взуття",
+        "сумка",
+        "головний_убір",
+        "шарф",
+        "пояс",
+        "сережки",
+        "кольє",
+        "браслет",
+        "каблучка",
+        "брошка",
+        "волосся",
+        "інше"
+      ],
+      "джерела": [
+        "фото",
+        "крамниця"
+      ],
+      "значення": {
+        "коди": [
+          "smooth",
+          "ribbed",
+          "short_pile",
+          "fluffy",
+          "looped",
+          "textured",
+          "quilted",
+          "grained",
+          "embossed",
+          "distressed"
+        ],
+        "межі": {
+          "distressed": "worn effect: lighter patches on folds and edges, frayed threads (washed denim); vs smooth: wear patches visible",
+          "embossed": "pressed-in pattern (reptile, croc)",
+          "fluffy": "long fluffy pile (mohair, brushed, fur); vs short_pile: pile uneven and long",
+          "grained": "fine grain on leather or a coating only",
+          "looped": "small loops or curls (boucle, teddy)",
+          "quilted": "stitched seams form puffed sections",
+          "ribbed": "even parallel ribs (rib knit, ribbing, ridged metal such as feather barbs)",
+          "short_pile": "short even pile (suede, nubuck, velvet, velour)",
+          "smooth": "no relief in a clear photo, including fine twill or melange with no visible relief",
+          "textured": "uneven relief with no strict repeat (crinkled, crepe, fine uneven relief on metal)"
+        }
+      },
+      "кратність": "одне",
+      "невідомо": "photo from afar, relief cannot be seen",
+      "означення": "Relief of the material face, the same for textile, leather and metal."
+    },
+    "thickness": {
+      "де": [
+        "верх",
+        "низ",
+        "сукня",
+        "комплект",
+        "верхній_шар",
+        "головний_убір",
+        "шарф",
+        "пояс",
+        "сумка",
+        "взуття",
+        "волосся"
+      ],
+      "джерела": [
+        "фото",
+        "крамниця"
+      ],
+      "значення": {
+        "коди": [
+          "thin",
+          "medium",
+          "thick"
+        ],
+        "межі": {
+          "medium": "ordinary shirting or suiting, medium folds",
+          "thick": "thick edge, large rounded folds (coat fabric, chunky knit, down)",
+          "thin": "small soft folds, paper-thin edge, translucent against light"
+        }
+      },
+      "кратність": "одне",
+      "невідомо": "edges and folds not visible and the shop does not say",
+      "означення": "Thickness of the material at folds and edges."
+    },
+    "toe_shape": {
+      "де": [
+        "взуття"
+      ],
+      "джерела": [
+        "фото",
+        "крамниця"
+      ],
+      "значення": {
+        "коди": [
+          "round",
+          "almond",
+          "pointed",
+          "square",
+          "open"
+        ],
+        "межі": {
+          "almond": "narrowed with a rounded end, described by the shop as slightly tapered",
+          "open": "toes visible",
+          "pointed": "pointed end, described by the shop as pointed",
+          "round": "semicircle, described by the shop as rounded",
+          "square": "straight end"
+        }
+      },
+      "кратність": "одне",
+      "означення": "Toe shape seen from above. With only side-view photos, use the shop’s explicit description or write unknown."
+    },
+    "tread": {
+      "де": [
+        "взуття"
+      ],
+      "джерела": [
+        "фото",
+        "крамниця"
+      ],
+      "значення": {
+        "коди": [
+          "smooth",
+          "ridged",
+          "lug"
+        ],
+        "межі": {
+          "lug": "deep lugs visible from the side",
+          "ridged": "fine relief, not visible from the side",
+          "smooth": "no relief"
+        }
+      },
+      "кратність": "одне",
+      "невідомо": "the bottom or edge of the sole is not visible",
+      "означення": "Relief of the sole bottom."
+    },
+    "trim": {
+      "де": [
+        "верх",
+        "низ",
+        "сукня",
+        "комплект",
+        "верхній_шар",
+        "взуття",
+        "сумка",
+        "головний_убір",
+        "шарф",
+        "пояс",
+        "сережки",
+        "кольє",
+        "браслет",
+        "каблучка",
+        "брошка",
+        "волосся",
+        "інше"
+      ],
+      "джерела": [
+        "фото",
+        "крамниця"
+      ],
+      "значення": {
+        "назва_замість_об'єкта": "what",
+        "частини": {
+          "count": {
+            "коди": [
+              "one",
+              "several",
+              "scattered",
+              "solid"
+            ],
+            "межі": {
+              "one": "one or two elements",
+              "scattered": "many small elements with gaps, the zone shows between them",
+              "several": "from three to about ten separate elements",
+              "solid": "elements cover the zone with no gaps"
+            },
+            "синоніми": {
+              "two": "one"
+            }
+          },
+          "motif": {
+            "коди": [
+              "stripes",
+              "check",
+              "polka_dot",
+              "floral",
+              "botanical",
+              "animal_skin",
+              "animals",
+              "geometric",
+              "abstract",
+              "ornament",
+              "camouflage",
+              "military_issue",
+              "monogram",
+              "lettering",
+              "hearts",
+              "stars",
+              "bow",
+              "figurative",
+              "ukrainian_ethno"
+            ],
+            "межі": {
+              "abstract": "irregular blots and strokes with no recognisable object",
+              "animal_skin": "imitates a recognisable fur or skin (leopard, zebra, snake, croc); vs abstract: the animal is named by the shop or easy to recognise",
+              "animals": "whole figures of animals, birds, insects; vs animal_skin: the animal itself is shown",
+              "botanical": "leaves, branches, fruit, feathers without a flower",
+              "bow": "a bow as a shape or motif",
+              "camouflage": "blotches in military hues; vs abstract: military palette and blot shape",
+              "check": "lines in two directions cross (tartan, houndstooth, gingham); vs geometric: a grid of lines, not shapes",
+              "figurative": "people, objects, landscapes, scenes; vs animals and plants: other subject",
+              "floral": "flowers or petals present; vs botanical: a flower is present",
+              "geometric": "regular shapes (diamonds, triangles, circles of different sizes, waves) repeated; vs abstract: shapes are regular and repeat",
+              "hearts": "hearts as the main motif",
+              "lettering": "a readable word or phrase",
+              "military_issue": "an actual uniform pattern — pixel (MM-14, MM-16) or multicam, named by the shop or recognisable; vs camouflage: uniform pattern, not a fashion motif",
+              "monogram": "repeated letters or brand mark as a pattern; vs lettering: no readable text, the mark repeats",
+              "ornament": "traditional folk or ethnic pattern (embroidered-shirt motifs, paisley, ikat); vs geometric: a recognisable traditional motif or the shop says so",
+              "polka_dot": "identical round dots at an even step; vs geometric: circles only",
+              "stars": "stars as the main motif",
+              "stripes": "lines in one direction; vs check: they do not cross",
+              "ukrainian_ethno": "recognisable Ukrainian folk motif; use the evidence of the motif, its technique or shop identification"
+            }
+          },
+          "scale": {
+            "коди": [
+              "micro",
+              "small",
+              "medium",
+              "large"
+            ],
+            "межі": {
+              "large": "larger than a palm, over ~10 cm",
+              "medium": "from a button to a palm, ~2–10 cm",
+              "micro": "element up to ~1 cm, smaller than a little fingernail; reads as texture, not a picture, at talking distance",
+              "small": "~1–2 cm, shirt-button size; larger than a little fingernail"
+            }
+          },
+          "what": {
+            "коди": [
+              "embroidery",
+              "lace",
+              "applique",
+              "sequins",
+              "beads",
+              "rhinestones",
+              "pearls",
+              "studs",
+              "fringe",
+              "tassels",
+              "feathers",
+              "fur_trim",
+              "bow",
+              "flower",
+              "ribbon",
+              "piping",
+              "topstitching",
+              "logo",
+              "military_insignia",
+              "chain",
+              "buttons"
+            ],
+            "межі": {
+              "applique": "sewn-on shapes of another material",
+              "beads": "small beads; vs pearls: not pearly",
+              "bow": "tied or sewn-on bow",
+              "buttons": "decorative buttons that do not fasten",
+              "chain": "decorative chain",
+              "embroidery": "threads stitched into the fabric as a picture",
+              "feathers": "feathers",
+              "flower": "three-dimensional fabric flower",
+              "fringe": "a row of hanging threads or strips",
+              "fur_trim": "a band of fur on an edge; vs fur material: only the edge",
+              "lace": "lace insert or trim on a non-lace fabric",
+              "logo": "patch, metal plate, embossing, printed brand mark or lettering",
+              "military_insignia": "chevron, shoulder board, patch of the Armed Forces of Ukraine or a unit; vs logo: an army mark, not a brand",
+              "pearls": "pearly balls",
+              "piping": "narrow strip up to 1 cm wide along an edge or seam",
+              "rhinestones": "faceted shiny stones or crystals",
+              "ribbon": "sewn-on strip wider than 1 cm",
+              "sequins": "flat shiny discs",
+              "studs": "metal raised elements, spikes, eyelets",
+              "tassels": "tufts of thread, pompoms",
+              "topstitching": "visible contrast stitching"
+            }
+          },
+          "where": {
+            "коди": [
+              "neckline",
+              "shoulders",
+              "sleeves",
+              "cuffs",
+              "front",
+              "bust",
+              "back",
+              "waist",
+              "side",
+              "hem",
+              "all_over",
+              "pockets",
+              "toe",
+              "heel",
+              "shaft",
+              "handle",
+              "flap",
+              "band",
+              "ends",
+              "centre",
+              "hood",
+              "hip",
+              "thigh"
+            ],
+            "межі": {
+              "all_over": "evenly over the whole item; vs separate zones: no zone without it",
+              "back": "back side",
+              "band": "band or ribbon of a hat",
+              "bust": "front at bust level",
+              "centre": "main element of jewellery",
+              "cuffs": "bottom of the sleeve",
+              "ends": "short ends of a scarf or belt",
+              "flap": "bag flap",
+              "front": "front of the torso below the bust",
+              "handle": "bag handles or strap",
+              "heel": "heel counter of footwear",
+              "hem": "bottom edge of the item",
+              "hip": "at the hip",
+              "hood": "on the hood",
+              "neckline": "edge of the neck opening or collar",
+              "pockets": "on pockets or flaps",
+              "shaft": "part of a boot above the ankle",
+              "shoulders": "from the neck to the shoulder seam",
+              "side": "side seams and sides",
+              "sleeves": "sleeve from shoulder to cuff, cuff excluded",
+              "thigh": "on the thigh",
+              "toe": "front part of footwear",
+              "waist": "waistband or waist line of the item"
+            }
+          }
+        }
+      },
+      "кратність": "кілька",
+      "невідомо": "only part of the item is visible",
+      "означення": "Embellishment added to the fabric — what, where, how many, scale and motif (what embroidery, appliqué or rhinestone bow depicts) where they matter. Fastenings, pockets and collars are their own fields, not trim."
+    },
+    "warmth": {
+      "де": [
+        "верх",
+        "низ",
+        "сукня",
+        "комплект",
+        "верхній_шар",
+        "взуття",
+        "головний_убір",
+        "шарф",
+        "інше"
+      ],
+      "джерела": [
+        "фото",
+        "крамниця"
+      ],
+      "значення": {
+        "від_до": true,
+        "коди": [
+          "light",
+          "medium",
+          "warm"
+        ],
+        "межі": {
+          "light": "thin fabric, light or body shows through, open cut, no lining or padding (summer shirt, chiffon, thin viscose)",
+          "medium": "dense medium-weight fabric: fine jersey, denim, leather, lining with no visible padding; a layer comfortable in spring and autumn",
+          "warm": "thick or bulky fabric, chunky knit, pile, sheepskin, fur, quilting, visible filling or dense lining; an item for the cold"
+        },
+        "шкала": "тепло"
+      },
+      "кратність": "одне",
+      "невідомо": "the fabric is not visible or covered and the shop says nothing about warmth",
+      "означення": "Your warmth estimate for any item worn for coverage, including bottoms, footwear, headwear, scarves, gloves, socks and tights. Use a range on the warmth scale based on coverage, fabric thickness and density, knit, pile, lining, sole and filling where relevant. Assess warmth for each wearable item and for each part of a set. Judge it from the available construction and material evidence, including the photos."
+    },
+    "water_protection": {
+      "де": [
+        "верх",
+        "низ",
+        "сукня",
+        "комплект",
+        "верхній_шар",
+        "взуття",
+        "сумка",
+        "головний_убір",
+        "шарф",
+        "пояс",
+        "сережки",
+        "кольє",
+        "браслет",
+        "каблучка",
+        "брошка",
+        "волосся",
+        "інше"
+      ],
+      "джерела": [
+        "фото"
+      ],
+      "значення": {
+        "коди": [
+          "waterproof",
+          "water_repellent",
+          "not_protected"
+        ],
+        "межі": {
+          "not_protected": "water reaches the wearer or contents through openings or permeable material",
+          "water_repellent": "material and construction shed light rain without sealing out water",
+          "waterproof": "construction and material show a continuous barrier to water, such as moulded rubber boots"
+        }
+      },
+      "кратність": "одне",
+      "невідомо": "neither the material nor the construction can be told from the photos and the shop text, or the item neither covers the body nor carries things (jewellery, belt, hair accessory)",
+      "означення": "Your estimate of how well the item protects against getting wet, based on photos, material, construction, openings and sole if present. Record the shop's claim separately in water_resistance. Assess this for every item that covers the body or carries things — shoe, outer layer, bag, hat, top, bottom, dress, scarf. A known material is already evidence: leather, textile, knit, rubber or plastic always gets an estimate, as not_protected when nothing keeps water out."
+    },
+    "water_resistance": {
+      "де": [
+        "верхній_шар",
+        "взуття",
+        "сумка"
+      ],
+      "джерела": [
+        "крамниця"
+      ],
+      "значення": {
+        "коди": [
+          "waterproof",
+          "water_repellent",
+          "not_protected"
+        ],
+        "межі": {
+          "not_protected": "the shop advises keeping it away from moisture",
+          "water_repellent": "treatment, DWR, \"for drizzle\"",
+          "waterproof": "the shop claims waterproofing or names a barrier such as a waterproof membrane"
+        }
+      },
+      "кратність": "одне",
+      "невідомо": "the shop is silent",
+      "означення": "The shop's explicit statement about protection from water."
+    }
+  },
+  "правила_речі": {
+    "K-FIT-03": "_край",
+    "K-JEW-01": "_край_кольє",
+    "K-KOH-07": "_ошатність",
+    "K-MAT-03": "_сезон_тканини",
+    "K-OUT-20": "_тренч",
+    "K-OUT-38": "_оверсайз",
+    "K-OUT-44": "_сіль",
+    "K-OUT-45": "_замша",
+    "K-PAL-11": "_метал",
+    "K-SHO-16": "_ціна_підбора",
+    "K-WEA-04": "_сезон_взуття",
+    "K-WEA-05": "_вологе",
+    "K-WEA-06": "_підошва",
+    "K-WEA-07": "_тип_і_тепло"
+  },
+  "частковий_запис": {
+    "fabric_type": null,
+    "fiber": "fiber",
+    "fit": null,
+    "heel_shape": null,
+    "kind": null,
+    "length": null,
+    "material": null,
+    "metal_tone": null,
+    "nickname": null,
+    "print": "motif",
+    "sheerness": null,
+    "shine": null,
+    "shoe_height": null,
+    "sleeve_length": null,
+    "surface": null,
+    "toe_shape": null
+  },
+  "шкали": {
+    "ошатність": [
+      "home",
+      "everyday",
+      "neat",
+      "smart",
+      "formal",
+      "very_smart",
+      "ceremonial"
+    ],
+    "рука": [
+      "straps",
+      "sleeveless",
+      "shoulder",
+      "above_elbow",
+      "elbow",
+      "below_elbow",
+      "wrist",
+      "hand"
+    ],
+    "тепло": [
+      "light",
+      "medium",
+      "warm"
+    ],
+    "тіло": [
+      "earlobe",
+      "jaw",
+      "neck",
+      "collarbone",
+      "bust",
+      "underbust",
+      "waist",
+      "high_hip",
+      "hip",
+      "mid_thigh",
+      "above_knee",
+      "knee",
+      "below_knee",
+      "mid_calf",
+      "low_calf",
+      "ankle",
+      "foot",
+      "floor"
+    ]
+  }
+}

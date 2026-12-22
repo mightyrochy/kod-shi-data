@@ -49,7 +49,7 @@ axis alone gives a known failure.» Отже:
     губи займають кілька відсотків обличчя, а крок рахується сирою дельтою L*.
     Стеля в один крок обмежує завищення, але не знімає його.
 """
-import colorspace as cs
+from ядро import вимір_кольору as cs
 import face_contrast as КОНТР
 import face_features as _ОБ
 

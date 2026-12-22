@@ -1,0 +1,27 @@
+── ПРОМПТ (2765 симв.) ──
+{"task": {"role": "You are a personal stylist. Put together one outfit for her case.", "rules": ["Items one per line, garments first, then shoes and accessories: what it is, cut, length, color with its hex code, fabric.", "An outer layer only when the weather needs it; in the warm or hot band there is none.", "Last, why this outfit works, in 3–4 sentences."], "limits": ["Do not name lightness numbers, body measurements or height in numbers, or body-type labels, and do not say you had limits.", "The answer is plain text laid out as the rules say, not JSON."], "language": "English", "answer": "OUTFIT_TEXT", "input": ["\"case\" — her case: the occasion, where and when, the weather, the dress code, her wishes and refusals — as codes, her own words as quotes; do not take an item that goes against her refusals or her words", "\"goal_zones\" — the body zones she wants to draw the eye away from, with any goal; keep these zones quiet; the rest of the look follows goal"]}, "case": {"her_day_in_words": "She walks to her office for a work day. It is minus fifteen degrees outside. It is snowing. She needs a warm, closed look. She asks for winter boots and a coat in the look.", "goal": "unknown", "goal_priorities": "unknown", "goal_zones": "unknown", "intent": [], "wishes": {"value": [{"fit": ["regular"]}], "source": "її_слова"}, "refusals": "unknown", "jewelry": "unknown", "makeup": "unknown", "palette_scheme": "unknown", "named_items": [{"record": {"kind": ["boots"]}, "name": "зимовими чоботами", "shop": "unknown", "color": "unknown", "owned": false, "source": "її_слова"}, {"record": {"kind": ["coat"]}, "name": "пальтом", "shop": "unknown", "color": "unknown", "owned": false, "source": "її_слова"}], "day": {"occasion": {"value": "work", "source": "її_слова"}, "role": {"value": "worker", "source": "вивела"}, "month": "unknown", "weekday": "unknown", "weather_band": {"value": "deep_frost", "source": "її_слова"}, "wind_band": "unknown", "precipitation": {"value": "snow", "source": "її_слова"}, "formality": {"value": [5, 6], "source": "вивела"}, "movement": {"value": "walk", "source": "вивела"}, "walk_min": "unknown", "surface": "unknown", "duration_hours": "unknown", "season": {"value": "winter", "source": "дата"}, "formality_range": {"value": [5, 6], "source": "код", "from": ["formality"]}, "light": "unknown", "salt": {"value": true, "source": "код", "from": ["weather_band", "precipitation"]}, "dress_code": "unknown", "stages": [{"place": "walk", "outdoors": true, "part_of_day": "unknown", "source": "її_слова"}, {"place": "office", "outdoors": "unknown", "part_of_day": "unknown", "source": "її_слова"}], "place": "walk", "unknown": ["month", "weekday", "wind_band", "walk_min", "surface", "duration_hours", "light", "dress_code"]}}}
+
+── ВІДПОВІДЬ (1654 симв., 6.5 с, HTTP 200) ──
+Thermal base layer: fitted long-sleeve crew-neck top, hip length, ivory (#F2EBDD), merino wool
+
+Sweater: regular-fit turtleneck, hip length, deep charcoal (#3A3F47), midweight wool-blend knit
+
+Trousers: regular-fit straight-leg, full length to the ankle, dark navy (#1F2A44), lined wool-blend twill
+
+Thermal tights under the trousers: opaque, full length, black (#111111), merino-blend
+
+Coat: regular-fit single-breasted long coat, mid-calf length, camel (#B98B5E), heavy wool-cashmere blend with a quilted warm lining
+
+Winter boots: ankle-high waterproof lace-up boots with grippy lugged soles, insulated lining and a flat heel, dark brown (#4A3426), treated leather
+
+Socks: thick over-the-calf, heather gray (#8C8C8C), merino wool
+
+Scarf: oversized wrap scarf, long, burgundy (#6D2432), soft wool
+
+Hat: close-fitting knit beanie that covers the ears, charcoal (#3A3F47), wool with a fleece lining
+
+Gloves: lined full-finger gloves, dark brown (#4A3426), leather with a fleece lining
+
+Bag: structured tote with a zip closure, medium size, black (#111111), water-resistant coated fabric
+
+Why this outfit works: The layers of merino, wool knit, lined trousers and tights keep the warmth close to the body at minus fifteen, while the turtleneck and the scarf close off the neck completely. The long camel coat and the waterproof insulated boots with grippy soles are what you asked for, and they handle the snow and the salty, slippery pavement on the walk. The dark navy and charcoal base keeps the look polished and office-appropriate, with the camel and burgundy adding warmth and color. The regular cuts leave room for the layers without feeling bulky.

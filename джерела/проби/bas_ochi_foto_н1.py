@@ -7,7 +7,8 @@
 в поясненні чипа. З теки `джерела`: `python3 проби/bas_ochi_foto_н1.py`."""
 import sys, os, json
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__)))); os.chdir(sys.path[0])
-import bridge as B, colorspace as cs
+import bridge as B
+import колір_простір_надійність as cs
 with open("стенд_вх.json", encoding="utf-8") as файл:
     вх = json.load(файл)
 

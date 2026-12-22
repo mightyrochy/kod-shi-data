@@ -20,7 +20,9 @@ import sys, pathlib, json, collections, os, io, contextlib, itertools, random
 КОРІНЬ = pathlib.Path(__file__).resolve().parents[2]
 код = pathlib.Path(sys.argv[sys.argv.index("--код") + 1]).resolve() if "--код" in sys.argv else КОРІНЬ / "джерела"
 os.chdir(код); sys.path.insert(0, str(код))
-import bridge as B, colorspace as cs, колір_річ as КР, палітра_нейтраль as ПН, формальність as ФМ
+import bridge as B, колір_річ as КР, палітра_нейтраль as ПН, формальність as ФМ
+import колір_простір_перетворення as cs
+import колір_простір_риси
 import фід_каталог as Ф
 import колір_відношення as КВ, face_features as ОБ, bases as БС, міст_основи as МО
 from реєстр_правил import C
@@ -68,7 +70,7 @@ if not ЛИШЕ_ОЧІ:
 for дж in (None, "uncontrolled"):
     бік, темп = collections.Counter(), collections.Counter()
     for о in ОЧІ:
-        F = cs.features(cs.hx(ШК), cs.hx(ВЛ), cs.hx(о), **({"джерело": дж} if дж else {}))
+        F = колір_простір_риси.features(cs.hx(ШК), cs.hx(ВЛ), cs.hx(о), **({"джерело": дж} if дж else {}))
         if дж:   # фото: протокол і позначка фото в `_meta`, як їх ставить шлях фото
             F["_meta"] = dict(F.get("_meta") or {}, from_photo=True, protocol=дж)
         б = ОБ.ознаки(F)["бік_очей"]

@@ -1,0 +1,25 @@
+── ПРОМПТ (2381 симв.) ──
+{"task": {"role": "You are a personal stylist. Put together one outfit for her case.", "rules": ["Items one per line, garments first, then shoes and accessories: what it is, cut, length, color with its hex code, fabric.", "An outer layer only when the weather needs it; in the warm or hot band there is none.", "Last, why this outfit works, in 3–4 sentences."], "limits": ["Do not name lightness numbers, body measurements or height in numbers, or body-type labels, and do not say you had limits.", "The answer is plain text laid out as the rules say, not JSON."], "language": "English", "answer": "OUTFIT_TEXT", "input": ["\"case\" — her case: the occasion, where and when, the weather, the dress code, her wishes and refusals — as codes, her own words as quotes; do not take an item that goes against her refusals or her words", "\"goal_zones\" — the body zones she wants to draw the eye away from, with any goal; keep these zones quiet; the rest of the look follows goal"]}, "case": {"her_day_in_words": "It is minus ten outside. It is snowing. She is going to work. She walks to work for 20 minutes.", "goal": "unknown", "goal_priorities": "unknown", "goal_zones": "unknown", "intent": [], "wishes": "unknown", "refusals": "unknown", "jewelry": "unknown", "makeup": "unknown", "palette_scheme": "unknown", "named_items": [], "day": {"occasion": {"value": "work", "source": "її_слова"}, "role": "unknown", "month": "unknown", "weekday": "unknown", "weather_band": {"value": "deep_frost", "source": "її_слова"}, "wind_band": "unknown", "precipitation": {"value": "snow", "source": "її_слова"}, "formality": {"value": "neat", "source": "вивела"}, "movement": {"value": "walk", "source": "вивела"}, "walk_min": {"value": 20, "source": "її_слова"}, "surface": "unknown", "duration_hours": "unknown", "season": {"value": "winter", "source": "дата"}, "formality_range": {"value": "neat", "source": "код", "from": ["formality"]}, "light": "unknown", "salt": {"value": true, "source": "код", "from": ["weather_band", "precipitation"]}, "dress_code": "unknown", "weather_band_range": "below -8 C", "stages": [{"place": "office", "outdoors": "unknown", "part_of_day": "unknown", "source": "її_слова", "occasion": "work", "stage": 0, "formality_range": "neat"}], "place": "office", "unknown": ["role", "month", "weekday", "wind_band", "surface", "duration_hours", "light", "dress_code"]}}}
+
+── ВІДПОВІДЬ (1544 симв., 6.4 с, HTTP 200) ──
+Fine-knit merino turtleneck, slim fit, hip length, deep burgundy #6D1F2F, 100% extra-fine merino wool
+
+Straight-leg trousers, tailored, full ankle length, charcoal #3A3D42, wool-blend twill, worn over thermal leggings
+
+Thermal base-layer leggings, fitted, ankle length, black #1A1A1A, merino and stretch jersey blend
+
+Long puffer coat, knee-to-mid-calf length, hooded, charcoal black #26282B, water-repellent nylon shell with down fill
+
+Waterproof insulated ankle boots, low block heel, grippy rubber lug sole, black #1C1C1C, treated leather with wool lining
+
+Wool socks, mid-calf, heather gray #8A8D91, merino blend
+
+Knit beanie, snug fit, oatmeal #CBBBA0, wool and cashmere
+
+Long scarf, wrapped twice at the neck, oatmeal #CBBBA0, soft brushed wool
+
+Lined gloves, touchscreen-friendly fingertips, black #1A1A1A, leather with fleece lining
+
+Structured tote, medium size, black #1C1C1C, water-resistant coated canvas
+
+Why this outfit works: At that level of frost and with snow falling, the thermal layer under tailored trousers and a long hooded down coat keeps her warm through a 20-minute walk without looking bulky once the coat is off. The burgundy turtleneck and charcoal trousers read neat and professional at the office, and the rich color gives a warm focal point near the face. The boots have a grippy sole and a waterproof lining, which matters for snowy, salted pavement, and the wool socks keep her feet dry and warm. The oatmeal hat and scarf soften the dark palette and can be taken off at the door, leaving a polished work look.

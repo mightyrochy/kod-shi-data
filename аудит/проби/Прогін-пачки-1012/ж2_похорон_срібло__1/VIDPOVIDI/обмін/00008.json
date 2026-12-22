@@ -1,0 +1,28 @@
+{
+ "версія": 1,
+ "запит": {
+  "model": "claude-sonnet-5-5",
+  "max_tokens": 4000,
+  "messages": [
+   {
+    "role": "user",
+    "content": [
+     {
+      "type": "text",
+      "text": "{\"task\": {\"role\": \"You read the description of an outfit and list its items as data.\", \"rules\": [\"One object per item — garment, shoes, bag, accessory, jewelry — in the order of the description, with its words and hex.\", \"One item carries one thing — of two alternatives list the first; a note in brackets is not an item.\", \"Slot \\\"accessory\\\" is for an item no other slot fits.\", \"\\\"is_outfit\\\" says whether the description is an outfit: no — when in place of items it has a refusal, a question or a note.\"], \"limits\": [\"Rely only on the input: do not invent what it does not contain.\", \"The answer is one JSON object following \\\"answer_schema\\\", without explanations and without ```.\"], \"language\": \"English\", \"answer\": \"ITEM_LIST\", \"answer_schema\": {\"is_outfit\": \"yes|no\", \"items\": [{\"name\": \"<what the item is>\", \"details\": \"<its cut, length and fabric>\", \"slot\": \"top|bottom|dress|set|outerwear|shoes|bag|scarf|headwear|belt|tights|socks|jewelry|earrings|collar_necklace|necklace|brooch|bracelet|ring|glasses|gloves|watch|swimwear|underwear|accessory\", \"color_hex\": \"<#rrggbb or null>\", \"worn\": \"<true, or false when the description says the outfit goes without it>\"}]}, \"input\": [\"\\\"description\\\" — the outfit description\"]}, \"description\": \"Dress: long-sleeved, high round neckline, softly A-line cut, falling just below the knee. Black #1F1F1F, matte wool crepe.\\nTights: opaque, sheer-free, full length. Black #1F1F1F, fine knit.\\nCoat: single-breasted, tailored, straight cut, mid-calf length. Charcoal #33353A, smooth wool with a light cashmere blend.\\nAnkle boots: closed almond toe, low block heel, easy to walk in on cold ground. Black #1A1A1A, matte leather.\\nGloves: slim, wrist length. Black #1A1A1A, soft leather.\\nBag: small structured top-handle bag with a quiet clasp. Black #1A1A1A, grained leather.\\nEarrings: small round studs. Silver #C0C0C0, polished sterling silver.\\nNecklace: fine short chain with a tiny plain pendant, resting just below the collarbone. Silver #C0C0C0, polished sterling silver.\\n\\nWhy this outfit works: Black and charcoal in matte, simple fabrics give the solemn, respectful look a close family mourner needs, and the clean lines keep it calm and dignified. The wool dress and coat keep her warm on a winter morning, and the boots with a low block heel are comfortable for standing and walking outdoors. The silver pieces are delicate and understated, which honors her wish for silver and suits her warm skin and olive eyes without drawing attention. Everything is one quiet, cohesive tone, so she can focus on the day and her family.\"}"
+     }
+    ]
+   }
+  ],
+  "temperature": 1
+ },
+ "відповідь": {
+  "status": 200,
+  "contentType": "application/json",
+  "headers": {
+   "x-model": "claude:sonnet"
+  },
+  "body": "{\"content\":[{\"type\":\"text\",\"text\":\"{\\\"is_outfit\\\":\\\"yes\\\",\\\"items\\\":[{\\\"name\\\":\\\"Dress\\\",\\\"details\\\":\\\"long-sleeved, high round neckline, softly A-line cut, falling just below the knee, matte wool crepe\\\",\\\"slot\\\":\\\"dress\\\",\\\"color_hex\\\":\\\"#1F1F1F\\\",\\\"worn\\\":true},{\\\"name\\\":\\\"Tights\\\",\\\"details\\\":\\\"opaque, sheer-free, full length, fine knit\\\",\\\"slot\\\":\\\"tights\\\",\\\"color_hex\\\":\\\"#1F1F1F\\\",\\\"worn\\\":true},{\\\"name\\\":\\\"Coat\\\",\\\"details\\\":\\\"single-breasted, tailored, straight cut, mid-calf length, smooth wool with a light cashmere blend\\\",\\\"slot\\\":\\\"outerwear\\\",\\\"color_hex\\\":\\\"#33353A\\\",\\\"worn\\\":true},{\\\"name\\\":\\\"Ankle boots\\\",\\\"details\\\":\\\"closed almond toe, low block heel, matte leather\\\",\\\"slot\\\":\\\"shoes\\\",\\\"color_hex\\\":\\\"#1A1A1A\\\",\\\"worn\\\":true},{\\\"name\\\":\\\"Gloves\\\",\\\"details\\\":\\\"slim, wrist length, soft leather\\\",\\\"slot\\\":\\\"gloves\\\",\\\"color_hex\\\":\\\"#1A1A1A\\\",\\\"worn\\\":true},{\\\"name\\\":\\\"Bag\\\",\\\"details\\\":\\\"small structured top-handle bag with a quiet clasp, grained leather\\\",\\\"slot\\\":\\\"bag\\\",\\\"color_hex\\\":\\\"#1A1A1A\\\",\\\"worn\\\":true},{\\\"name\\\":\\\"Earrings\\\",\\\"details\\\":\\\"small round studs, polished sterling silver\\\",\\\"slot\\\":\\\"earrings\\\",\\\"color_hex\\\":\\\"#C0C0C0\\\",\\\"worn\\\":true},{\\\"name\\\":\\\"Necklace\\\",\\\"details\\\":\\\"fine short chain with a tiny plain pendant, resting just below the collarbone, polished sterling silver\\\",\\\"slot\\\":\\\"necklace\\\",\\\"color_hex\\\":\\\"#C0C0C0\\\",\\\"worn\\\":true}]}\"}],\"usage\":{\"input_tokens\":2188,\"output_tokens\":524},\"stop_reason\":\"end_turn\"}",
+  "секунд": 2.876
+ }
+}

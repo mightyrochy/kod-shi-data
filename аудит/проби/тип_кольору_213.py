@@ -12,7 +12,6 @@ import sys
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[2] / "джерела"))
 import колір_річ as КР
-import colorspace as КС
 
 
 def читати(шлях):

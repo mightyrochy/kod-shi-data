@@ -13,7 +13,7 @@ from PIL import Image
 
 ТУТ = Path(__file__).resolve().parent
 sys.path.insert(0, str(ТУТ.parents[2] / "джерела"))
-import colorspace as CS  # noqa: E402
+import колір_простір_перетворення as CS  # noqa: E402
 import surface as П  # noqa: E402
 
 # номер → (x0, y0, x1, y1) частками кадру: однорідна ділянка тієї речі, що названа в назві

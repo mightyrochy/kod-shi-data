@@ -1,6 +1,7 @@
 import gzip,json,os,pathlib,sys
 src=pathlib.Path(sys.argv[1]).resolve(); sys.path.insert(0,str(src)); os.chdir(src)
-import таблиця_каталогу as TK, фід_розбір as FR, colorspace as cs, колір_річ as KR
+import таблиця_каталогу as TK, фід_розбір as FR, колір_річ as KR
+import колір_простір_перетворення as cs
 import палітра_схеми as PS, колір_хрома as CH, палітра_запити as PZ, верхнє_стан as VS
 table=pathlib.Path(sys.argv[2]).resolve(); xml=pathlib.Path(sys.argv[3]).resolve()
 t=json.load(gzip.open(table,'rt',encoding='utf-8')); cat=TK.відновити(t,FR.офери_фіду(str(xml)))['каталог']

@@ -33,6 +33,7 @@ function задачаПромптаП(об){
   /* Рядок 6450: оцінка образу — скелет наприкінці; її схема має «verdict», а допит на її місці — лише «answer»
      з хвостом «now» (ті самі дані: «outfit», «check») — обидва звуться OUTFIT_REVIEW_V1 */
   if (об.answer_schema && об.outfit && об.check && (є('verdict') || об.now)) return 'OUTFIT_REVIEW_V1';
+  if (є('answer') && є('items')) return 'PURCHASE_ANSWER';
   /* речі на фото має схема з «items» і дані «photos» */
   if (є('items') && об.photos) return 'PHOTO_ITEMS';
   if (схема && Object.keys(с).join() === 'update') return 'ХІД_ПЛИТОК';

@@ -12,7 +12,7 @@ from PIL import Image, ImageDraw, ImageFont, ImageOps
 
 ТУТ = Path(__file__).resolve().parent
 sys.path.insert(0, str(ТУТ.parents[2] / "джерела"))
-import colorspace as К
+import колір_простір_перетворення as К
 import surface as П
 
 ЛАТКИ = {

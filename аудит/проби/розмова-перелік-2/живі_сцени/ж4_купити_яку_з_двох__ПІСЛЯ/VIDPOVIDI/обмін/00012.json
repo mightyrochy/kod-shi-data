@@ -1,0 +1,28 @@
+{
+ "версія": 1,
+ "запит": {
+  "model": "claude-sonnet-5-5",
+  "max_tokens": 4000,
+  "messages": [
+   {
+    "role": "user",
+    "content": [
+     {
+      "type": "text",
+      "text": "{\"task\": {\"role\": \"You read the description of an outfit and list its items as data.\", \"rules\": [\"One object per item — garment, shoes, bag, accessory, jewelry — in the order of the description, with its words and hex.\", \"One item carries one thing — of two alternatives list the first; a note in brackets is not an item.\", \"Slot \\\"accessory\\\" is for an item no other slot fits.\", \"\\\"is_outfit\\\" says whether the description is an outfit: no — when in place of items it has a refusal, a question or a note.\"], \"limits\": [\"Rely only on the input: do not invent what it does not contain.\", \"The answer is one JSON object following \\\"answer_schema\\\", without explanations and without ```.\"], \"language\": \"Ukrainian\", \"answer\": \"ITEM_LIST\", \"answer_schema\": {\"is_outfit\": \"yes|no\", \"items\": [{\"name\": \"<what the item is>\", \"details\": \"<its cut, length and fabric>\", \"slot\": \"top|bottom|dress|set|outerwear|shoes|bag|scarf|headwear|belt|tights|socks|jewelry|earrings|collar_necklace|necklace|brooch|bracelet|ring|glasses|gloves|watch|swimwear|underwear|accessory\", \"color_hex\": \"<#rrggbb or null>\", \"worn\": \"<true, or false when the description says the outfit goes without it>\"}]}, \"input\": [\"\\\"description\\\" — the outfit description\"]}, \"description\": \"Merino sweater, relaxed fit with a mock neck, hip length, in deep burgundy (#6D1F2F), fine-gauge merino wool\\nTrousers, high-rise straight leg with a soft front pleat, full length to the ankle bone, in dark charcoal (#33363B), brushed wool flannel\\nWool coat, single-breasted with a straight, softly structured line, knee length, in camel (#B88A55), heavy wool-cashmere blend\\nAnkle boots, block heel about 5 cm, round toe, in dark espresso (#2A1C15), leather with a warm lining and grippy rubber sole\\nScarf, wide and long, draped loosely at the neck, in warm cream (#E9DFCB), soft lambswool\\nGloves, classic wrist length, in dark espresso (#2A1C15), leather with a cashmere lining\\nBeanie, slightly slouchy fold-cuff, in charcoal (#33363B), ribbed merino wool\\nBelt-free tote bag, structured and medium size, in espresso (#2A1C15), smooth leather\\n\\nWhy this outfit works: The deep burgundy, camel and cream are rich, warm tones that suit your dark hair, brown eyes and deep skin, so your face looks bright against the winter grey. The sweater and trousers keep a clean, uninterrupted vertical line, and the straight trousers and knee-length coat add easy balance and a polished finish. Every layer is made for frost: wool, cashmere and a lined boot keep you warm without bulk. The tonal neutrals in the coat, trousers and boots mix easily, so the look suits work, errands or an evening out.\"}"
+     }
+    ]
+   }
+  ],
+  "temperature": 1
+ },
+ "відповідь": {
+  "status": 200,
+  "contentType": "application/json",
+  "headers": {
+   "x-model": "claude:sonnet"
+  },
+  "body": "{\"content\":[{\"type\":\"text\",\"text\":\"{\\\"is_outfit\\\":\\\"yes\\\",\\\"items\\\":[{\\\"name\\\":\\\"Светр з мериносової вовни\\\",\\\"details\\\":\\\"вільного крою, з коміром-стійкою, довжина до стегон, тонка мериносова вовна\\\",\\\"slot\\\":\\\"top\\\",\\\"color_hex\\\":\\\"#6D1F2F\\\",\\\"worn\\\":true},{\\\"name\\\":\\\"Штани\\\",\\\"details\\\":\\\"висока посадка, прямий крій, м'яка складка спереду, повна довжина до щиколотки, начесана вовняна фланель\\\",\\\"slot\\\":\\\"bottom\\\",\\\"color_hex\\\":\\\"#33363B\\\",\\\"worn\\\":true},{\\\"name\\\":\\\"Вовняне пальто\\\",\\\"details\\\":\\\"однобортне, пряма злегка структурована лінія, довжина до коліна, щільна суміш вовни та кашеміру\\\",\\\"slot\\\":\\\"outerwear\\\",\\\"color_hex\\\":\\\"#B88A55\\\",\\\"worn\\\":true},{\\\"name\\\":\\\"Черевики до щиколотки\\\",\\\"details\\\":\\\"блоковий каблук близько 5 см, круглий носок, шкіра з теплою підкладкою та рифленою гумовою підошвою\\\",\\\"slot\\\":\\\"shoes\\\",\\\"color_hex\\\":\\\"#2A1C15\\\",\\\"worn\\\":true},{\\\"name\\\":\\\"Шарф\\\",\\\"details\\\":\\\"широкий і довгий, вільно накинутий на шию, м'яка ягняча вовна\\\",\\\"slot\\\":\\\"scarf\\\",\\\"color_hex\\\":\\\"#E9DFCB\\\",\\\"worn\\\":true},{\\\"name\\\":\\\"Рукавички\\\",\\\"details\\\":\\\"класична довжина до зап'ястя, шкіра з кашеміровою підкладкою\\\",\\\"slot\\\":\\\"gloves\\\",\\\"color_hex\\\":\\\"#2A1C15\\\",\\\"worn\\\":true},{\\\"name\\\":\\\"Шапка-біні\\\",\\\"details\\\":\\\"трохи об'ємна, з відворотом, рубана мериносова вовна\\\",\\\"slot\\\":\\\"headwear\\\",\\\"color_hex\\\":\\\"#33363B\\\",\\\"worn\\\":true},{\\\"name\\\":\\\"Сумка-тоут\\\",\\\"details\\\":\\\"структурована, середнього розміру, гладка шкіра\\\",\\\"slot\\\":\\\"bag\\\",\\\"color_hex\\\":\\\"#2A1C15\\\",\\\"worn\\\":true}]}\"}],\"usage\":{\"input_tokens\":2227,\"output_tokens\":1236},\"stop_reason\":\"end_turn\"}",
+  "секунд": 9.1
+ }
+}

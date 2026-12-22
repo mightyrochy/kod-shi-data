@@ -1,0 +1,688 @@
+{
+"vocabulary": {
+"fastening.means": {
+"buttons": "button through a buttonhole",
+"zip": "teeth with a slider",
+"snaps": "two halves click; vs buttons: no buttonhole",
+"hooks": "metal hook into a loop or bar",
+"laces": "cord through eyelets or loops",
+"ties": "two fabric ends tied; vs laces: no eyelets",
+"buckle": "frame with a prong or catch",
+"velcro": "two strips of hook-and-loop tape",
+"magnet": "hidden magnet; named by the shop or a magnetic snap is visible",
+"lobster_clasp": "clasp with a spring catch",
+"twist_lock": "lock that turns",
+"elastic_gores": "elastic inserts instead of a fastening",
+"post_back": "earring held by a post through the lobe with a back",
+"hook_wire": "hook through the lobe with no back",
+"lever_back": "hinged lever catch of an earring",
+"clip_on": "holds the ear by a clip, no piercing",
+"toggle": "bar through a ring",
+"clip_catch": "hair clip with a latch",
+"claw_clip": "spring-toothed hair claw",
+"drawstring": "a cord drawn through a casing",
+"pin": "a fastening pin",
+"tab": "a fastening tab",
+"clasp": "a clasp of unspecified type",
+"hinge": "hinged fastening",
+"belt": "a belt acting as the closure"
+},
+"fastening.where": {
+"neckline": "edge of the neck opening or collar",
+"shoulders": "from the neck to the shoulder seam",
+"sleeves": "sleeve from shoulder to cuff, cuff excluded",
+"cuffs": "bottom of the sleeve",
+"front": "front of the torso below the bust",
+"bust": "front at bust level",
+"back": "back side",
+"waist": "waistband or waist line of the item",
+"side": "side seams and sides",
+"hem": "bottom edge of the item",
+"all_over": "evenly over the whole item; vs separate zones: no zone without it",
+"pockets": "on pockets or flaps",
+"toe": "front part of footwear",
+"heel": "heel counter of footwear",
+"shaft": "part of a boot above the ankle",
+"handle": "bag handles or strap",
+"flap": "bag flap",
+"band": "band or ribbon of a hat",
+"ends": "short ends of a scarf or belt",
+"centre": "main element of jewellery",
+"ankle": "around the ankle",
+"top": "at the top",
+"vamp": "front of shoe upper",
+"hood": "on the hood",
+"collar": "collar",
+"straps": "on the straps",
+"edge": "along the edge",
+"instep": "over the instep",
+"hip": "hip level"
+},
+"fiber.fiber": {
+"cotton": "cotton",
+"linen": "linen",
+"wool": "wool, virgin wool, merino; vs cashmere: cashmere not named",
+"cashmere": "cashmere",
+"alpaca": "alpaca",
+"mohair": "mohair",
+"angora": "angora",
+"silk": "silk",
+"viscose": "viscose, rayon, bamboo viscose",
+"modal": "modal",
+"lyocell": "lyocell, tencel",
+"cupro": "cupro",
+"acetate": "acetate, triacetate",
+"polyester": "polyester",
+"polyamide": "polyamide, nylon",
+"acrylic": "acrylic",
+"elastane": "elastane, spandex, lycra",
+"metallic_yarn": "lurex, metallic thread",
+"ramie": "ramie bast fibre",
+"hemp": "hemp fibre",
+"polyethylene": "polyethylene fibre",
+"polyurethane": "polyurethane in the shop composition"
+}
+},
+"entries": {
+"900": {
+"field": "fastening.means",
+"word": "frog_buttons"
+},
+"901": {
+"field": "fastening.means",
+"word": "frog_closures"
+},
+"902": {
+"field": "fastening.means",
+"word": "hinge_loop_catch"
+},
+"903": {
+"field": "fastening.means",
+"word": "hinged clasp"
+},
+"904": {
+"field": "fastening.means",
+"word": "hinged latch"
+},
+"905": {
+"field": "fastening.means",
+"word": "hinged_latch"
+},
+"906": {
+"field": "fastening.means",
+"word": "hook-and-loop strap"
+},
+"907": {
+"field": "fastening.means",
+"word": "hook_and_loop"
+},
+"908": {
+"field": "fastening.means",
+"word": "keyhole or tab with a short loop closure"
+},
+"909": {
+"field": "fastening.means",
+"word": "keyhole-style opening"
+},
+"910": {
+"field": "fastening.means",
+"word": "lace_through_eyelets"
+},
+"911": {
+"field": "fastening.means",
+"word": "lacing"
+},
+"912": {
+"field": "fastening.means",
+"word": "latch"
+},
+"913": {
+"field": "fastening.means",
+"word": "lock"
+},
+"914": {
+"field": "fastening.means",
+"word": "lock_clasp"
+},
+"915": {
+"field": "fastening.means",
+"word": "loops"
+},
+"916": {
+"field": "fastening.means",
+"word": "metal clasp"
+},
+"917": {
+"field": "fastening.means",
+"word": "metal_bar_through_flap"
+},
+"918": {
+"field": "fastening.means",
+"word": "pin_back"
+},
+"919": {
+"field": "fastening.means",
+"word": "pull-on"
+},
+"920": {
+"field": "fastening.means",
+"word": "ring"
+},
+"921": {
+"field": "fastening.means",
+"word": "saddle strap"
+},
+"922": {
+"field": "fastening.means",
+"word": "screw_closure"
+},
+"923": {
+"field": "fastening.means",
+"word": "spring-ring clasp"
+},
+"924": {
+"field": "fastening.means",
+"word": "spring_ring"
+},
+"925": {
+"field": "fastening.means",
+"word": "strap"
+},
+"926": {
+"field": "fastening.means",
+"word": "swivel_clasp"
+},
+"927": {
+"field": "fastening.means",
+"word": "tab strap fastening, mechanism not visible"
+},
+"928": {
+"field": "fastening.means",
+"word": "tie_belt"
+},
+"929": {
+"field": "fastening.means",
+"word": "toggles"
+},
+"930": {
+"field": "fastening.means",
+"word": "zipper"
+},
+"931": {
+"field": "fastening.where",
+"word": "ankle strap and instep strap"
+},
+"932": {
+"field": "fastening.where",
+"word": "ankle strap at back"
+},
+"933": {
+"field": "fastening.where",
+"word": "ankle strap at outer side"
+},
+"934": {
+"field": "fastening.where",
+"word": "ankle strap at side"
+},
+"935": {
+"field": "fastening.where",
+"word": "ankle strap at the outer side"
+},
+"936": {
+"field": "fastening.where",
+"word": "ankle strap at the side"
+},
+"937": {
+"field": "fastening.where",
+"word": "ankle strap, outer side"
+},
+"938": {
+"field": "fastening.where",
+"word": "ankle strap, outer side of the foot"
+},
+"939": {
+"field": "fastening.where",
+"word": "ankle straps"
+},
+"940": {
+"field": "fastening.where",
+"word": "ankles"
+},
+"941": {
+"field": "fastening.where",
+"word": "armholes"
+},
+"942": {
+"field": "fastening.where",
+"word": "bag"
+},
+"943": {
+"field": "fastening.where",
+"word": "bag handles or strap"
+},
+"944": {
+"field": "fastening.where",
+"word": "bag mouth"
+},
+"945": {
+"field": "fastening.where",
+"word": "bag opening, top edge"
+},
+"946": {
+"field": "fastening.where",
+"word": "bag rim"
+},
+"947": {
+"field": "fastening.where",
+"word": "bag strap rings"
+},
+"948": {
+"field": "fastening.where",
+"word": "belt"
+},
+"949": {
+"field": "fastening.where",
+"word": "bodice"
+},
+"950": {
+"field": "fastening.where",
+"word": "bottom"
+},
+"951": {
+"field": "fastening.where",
+"word": "bottom seam"
+},
+"952": {
+"field": "fastening.where",
+"word": "buckle or adjuster near the upper left side"
+},
+"953": {
+"field": "fastening.where",
+"word": "centre back"
+},
+"954": {
+"field": "fastening.where",
+"word": "centre chest"
+},
+"955": {
+"field": "fastening.where",
+"word": "centre front"
+},
+"956": {
+"field": "fastening.where",
+"word": "centre seam"
+},
+"957": {
+"field": "fastening.where",
+"word": "chest"
+},
+"958": {
+"field": "fastening.where",
+"word": "chin"
+},
+"959": {
+"field": "fastening.where",
+"word": "collar and cuffs"
+},
+"960": {
+"field": "fastening.where",
+"word": "collar band"
+},
+"961": {
+"field": "fastening.where",
+"word": "concealed side or back fastening"
+},
+"962": {
+"field": "fastening.where",
+"word": "crossbody strap"
+},
+"963": {
+"field": "fastening.where",
+"word": "crossbody strap clasps at the sides"
+},
+"964": {
+"field": "fastening.where",
+"word": "crotch"
+},
+"965": {
+"field": "fastening.where",
+"word": "earlobe"
+},
+"966": {
+"field": "fastening.where",
+"word": "edges"
+},
+"967": {
+"field": "fastening.where",
+"word": "end"
+},
+"968": {
+"field": "fastening.where",
+"word": "ends of crossbody strap"
+},
+"969": {
+"field": "fastening.where",
+"word": "fly"
+},
+"970": {
+"field": "fastening.where",
+"word": "forefoot straps and ankle strap"
+},
+"971": {
+"field": "fastening.where",
+"word": "front pocket"
+},
+"972": {
+"field": "fastening.where",
+"word": "front waist"
+},
+"973": {
+"field": "fastening.where",
+"word": "handles"
+},
+"974": {
+"field": "fastening.where",
+"word": "heel strap, slingback"
+},
+"975": {
+"field": "fastening.where",
+"word": "hinge"
+},
+"976": {
+"field": "fastening.where",
+"word": "inner calf"
+},
+"977": {
+"field": "fastening.where",
+"word": "instep strap"
+},
+"978": {
+"field": "fastening.where",
+"word": "instep strap, outer ankle side"
+},
+"979": {
+"field": "fastening.where",
+"word": "instep strap, outer side"
+},
+"980": {
+"field": "fastening.where",
+"word": "left end"
+},
+"981": {
+"field": "fastening.where",
+"word": "lining"
+},
+"982": {
+"field": "fastening.where",
+"word": "midfoot"
+},
+"983": {
+"field": "fastening.where",
+"word": "one end"
+},
+"984": {
+"field": "fastening.where",
+"word": "one end of a panel"
+},
+"985": {
+"field": "fastening.where",
+"word": "outer side"
+},
+"986": {
+"field": "fastening.where",
+"word": "outer side of X-straps"
+},
+"987": {
+"field": "fastening.where",
+"word": "outer side of ankle strap"
+},
+"988": {
+"field": "fastening.where",
+"word": "outer side of the ankle"
+},
+"989": {
+"field": "fastening.where",
+"word": "outer side of the ankle strap"
+},
+"990": {
+"field": "fastening.where",
+"word": "outer side of the strap"
+},
+"991": {
+"field": "fastening.where",
+"word": "outside of each shoe at the strap"
+},
+"992": {
+"field": "fastening.where",
+"word": "right end"
+},
+"993": {
+"field": "fastening.where",
+"word": "shafts"
+},
+"994": {
+"field": "fastening.where",
+"word": "shoes"
+},
+"995": {
+"field": "fastening.where",
+"word": "shoulder"
+},
+"996": {
+"field": "fastening.where",
+"word": "shoulder strap"
+},
+"997": {
+"field": "fastening.where",
+"word": "side compartments"
+},
+"998": {
+"field": "fastening.where",
+"word": "silhouette upper edge"
+},
+"999": {
+"field": "fastening.where",
+"word": "skirt"
+},
+"1000": {
+"field": "fastening.where",
+"word": "slit"
+},
+"1001": {
+"field": "fastening.where",
+"word": "strap ends"
+},
+"1002": {
+"field": "fastening.where",
+"word": "throat"
+},
+"1003": {
+"field": "fastening.where",
+"word": "top center"
+},
+"1004": {
+"field": "fastening.where",
+"word": "top curve of front"
+},
+"1005": {
+"field": "fastening.where",
+"word": "top edge of body"
+},
+"1006": {
+"field": "fastening.where",
+"word": "top edge of the dome"
+},
+"1007": {
+"field": "fastening.where",
+"word": "top edge of the front panel"
+},
+"1008": {
+"field": "fastening.where",
+"word": "top edge of the main compartment"
+},
+"1009": {
+"field": "fastening.where",
+"word": "top edge, front"
+},
+"1010": {
+"field": "fastening.where",
+"word": "top of the cluster"
+},
+"1011": {
+"field": "fastening.where",
+"word": "top seam"
+},
+"1012": {
+"field": "fastening.where",
+"word": "top seam between the handles"
+},
+"1013": {
+"field": "fastening.where",
+"word": "upper corners"
+},
+"1014": {
+"field": "fastening.where",
+"word": "upper edge"
+},
+"1015": {
+"field": "fastening.where",
+"word": "upper edge of the front panel"
+},
+"1016": {
+"field": "fastening.where",
+"word": "upper left corner"
+},
+"1017": {
+"field": "fastening.where",
+"word": "upper part of body"
+},
+"1018": {
+"field": "fastening.where",
+"word": "upper third of body"
+},
+"1019": {
+"field": "fiber.fiber",
+"word": "PVC (polyvinyl chloride)"
+},
+"1020": {
+"field": "fiber.fiber",
+"word": "artificial leather (штучна шкіра)"
+},
+"1021": {
+"field": "fiber.fiber",
+"word": "bamboo_viscose"
+},
+"1022": {
+"field": "fiber.fiber",
+"word": "cellulose"
+},
+"1023": {
+"field": "fiber.fiber",
+"word": "cellulose_acetate"
+},
+"1024": {
+"field": "fiber.fiber",
+"word": "down"
+},
+"1025": {
+"field": "fiber.fiber",
+"word": "duck down"
+},
+"1026": {
+"field": "fiber.fiber",
+"word": "duck feather"
+},
+"1027": {
+"field": "fiber.fiber",
+"word": "duck_down"
+},
+"1028": {
+"field": "fiber.fiber",
+"word": "duck_feather"
+},
+"1029": {
+"field": "fiber.fiber",
+"word": "eco fur"
+},
+"1030": {
+"field": "fiber.fiber",
+"word": "eco-leather (faux leather, no fibre named)"
+},
+"1031": {
+"field": "fiber.fiber",
+"word": "elastomultiester"
+},
+"1032": {
+"field": "fiber.fiber",
+"word": "faux fur (eurofur)"
+},
+"1033": {
+"field": "fiber.fiber",
+"word": "feather"
+},
+"1034": {
+"field": "fiber.fiber",
+"word": "flannel (байка)"
+},
+"1035": {
+"field": "fiber.fiber",
+"word": "fleece"
+},
+"1036": {
+"field": "fiber.fiber",
+"word": "fleece (байка)"
+},
+"1037": {
+"field": "fiber.fiber",
+"word": "fox fur"
+},
+"1038": {
+"field": "fiber.fiber",
+"word": "fur"
+},
+"1039": {
+"field": "fiber.fiber",
+"word": "goat leather"
+},
+"1040": {
+"field": "fiber.fiber",
+"word": "goose down"
+},
+"1041": {
+"field": "fiber.fiber",
+"word": "goose feather"
+},
+"1042": {
+"field": "fiber.fiber",
+"word": "goose_down"
+},
+"1043": {
+"field": "fiber.fiber",
+"word": "goose_feather_placeholder"
+},
+"1044": {
+"field": "fiber.fiber",
+"word": "lamb_leather"
+},
+"1045": {
+"field": "fiber.fiber",
+"word": "lambswool"
+},
+"1046": {
+"field": "fiber.fiber",
+"word": "leather"
+},
+"1047": {
+"field": "fiber.fiber",
+"word": "leather (natural, no percentage stated)"
+},
+"1048": {
+"field": "fiber.fiber",
+"word": "leather (suede)"
+},
+"1049": {
+"field": "fiber.fiber",
+"word": "marabou feather"
+}
+}
+}

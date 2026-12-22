@@ -1,0 +1,751 @@
+{
+"vocabulary": {
+"shop_measurements.what": {
+"garment_length": "from shoulder or waistband to hem",
+"sleeve_length": "from shoulder to edge",
+"chest": "garment chest circumference",
+"waist": "garment waist circumference",
+"hips": "garment hip circumference",
+"shoulder_width": "garment shoulder width",
+"outseam": "along the side seam",
+"inseam": "inside leg seam length",
+"heel_height": "cm",
+"platform_height": "cm",
+"shaft_height": "cm",
+"shaft_circumference": "cm",
+"insole_length": "cm",
+"height": "of an object (bag, jewellery)",
+"width": "of an object",
+"depth": "of an object",
+"chain_length": "cm",
+"diameter": "cm",
+"model_height": "cm",
+"model_size": "size",
+"head_circumference": "cm around the head where the hat sits",
+"density": "g/m² of the fabric; vs thickness: a shop number, not what is seen",
+"case_thickness": "mm of a watch case from glass to back; vs width: height above the wrist",
+"inside_chest": "inside chest circumference of the garment",
+"outside_chest": "outside chest circumference of the garment",
+"armhole": "armhole depth or circumference, with the measured dimension in method",
+"sleeve_room": "inside sleeve width or circumference, with the measured dimension in method",
+"shoulder_slope": "angle of shoulder slope as stated by the shop",
+"high_hip_circumference": "circumference at the high hip",
+"hem_allowance": "fabric allowance in the hem",
+"seam_allowance": "fabric allowance at the seam",
+"last_width": "width of the shoe last, with the point of measurement",
+"strap_drop": "vertical drop of a strap or handle from the bag, with its reference point",
+"adjust_range": "adjustable length or circumference; value is the lower endpoint and to_value is the upper endpoint",
+"hand_circumference": "hand circumference as listed for the glove",
+"hand_length": "hand length as listed for the glove",
+"glove_length": "length of the glove itself, with its reference point",
+"lug_to_lug": "watch case length from lug to lug",
+"bracelet_projection": "projection of the bracelet or strap beyond the watch case",
+"pendant_height": "height of the pendant itself, apart from the chain drop on the wearer",
+"jewellery_weight": "weight of the listed piece in grams",
+"ring_band_width": "width of the ring band",
+"ring_size": "ring size as stated by the shop, with the sizing system; use size for a letter label"
+},
+"shop_occasion": {
+"everyday": "\"casual\", \"everyday\"",
+"office": "\"business\", \"office\"",
+"evening": "\"evening\", \"cocktail\", \"party\"",
+"ceremony": "\"wedding\", \"prom\", \"ceremony\"",
+"sport": "\"sport\", \"training\"",
+"resort": "\"beach\", \"holiday\"",
+"home": "\"home\", \"sleep\", \"lounge\""
+},
+"shop_season": {
+"summer": "\"summer\"",
+"spring_autumn": "\"demi-season\", \"spring\", \"autumn\"",
+"winter": "\"winter\"",
+"all_season": "\"all-season\", \"all year\""
+},
+"silhouette": {
+"straight": "side lines nearly parallel; the waist is not visibly narrower than both bust and hips, and the hem is not clearly wider than the hips",
+"fitted": "the waist is visibly narrower than both bust and hips",
+"a_line": "hem evenly wider than hips, with at most two or three soft waves",
+"flared": "widens downwards, with waves all around the hem",
+"full": "volume from the waist by gathers, pleats or tulle",
+"cocoon": "widest in the middle, hem narrowed",
+"tapered": "narrows downwards",
+"mermaid": "narrow to the knee, sharp flare below"
+},
+"sleeve_length": {
+"straps": "thin shoulder straps",
+"sleeveless": "armhole edge at or above the shoulder joint, no fabric hangs over the arm",
+"shoulder": "fabric hangs over the arm, ending at or above mid upper arm (including a cap or cut-on flutter sleeve)",
+"above_elbow": "between mid upper arm and elbow",
+"elbow": "at the elbow, within half a palm of it",
+"below_elbow": "three-quarter: between elbow and wrist, more than a palm above the wrist",
+"wrist": "at the wrist or within a palm above it",
+"hand": "covers part of the hand (extra long)"
+},
+"sleeve_shape": {
+"slim": "hugs the arm",
+"straight": "even width, less than one and a half arm widths from elbow to cuff",
+"wide": "at least one and a half arm widths from elbow to cuff",
+"flared": "widens downwards",
+"lantern": "volume gathered at the cuff",
+"puff": "volume at the shoulder",
+"flutter": "short flared piece over the shoulder",
+"batwing": "deep armhole to the waist"
+},
+"sole_material": {
+"leather": "leather sole (шкіра)",
+"rubber": "rubber (гума, каучук)",
+"polyurethane": "PU, TPU (поліуретан, термополіуретан)",
+"tpr": "TPR, thermoplastic rubber (ТЕП, термоеластопласт, термопластична гума)",
+"eva": "EVA (етиленвінілацетат)",
+"tunit": "tunit (туніт), a rubber-based sole compound; vs rubber: the shop says tunit",
+"neolite": "Neolite (неоліт), a synthetic rubber-resin sole; vs rubber: the shop says neolite",
+"polymer": "the shop says only polymer (полімер) and names no polymer; vs polyurethane, tpr, eva: none of them named",
+"jute": "braided rope (джут)"
+},
+"structure": {
+"soft": "falls under its own weight, follows the support",
+"semi_rigid": "keeps its overall shape but creases",
+"rigid": "stands on its own, corners and lines straight"
+},
+"surface": {
+"smooth": "no relief in a clear photo, including fine twill or melange with no visible relief",
+"ribbed": "even parallel ribs (rib knit, ribbing, ridged metal such as feather barbs)",
+"short_pile": "short even pile (suede, nubuck, velvet, velour)",
+"fluffy": "long fluffy pile (mohair, brushed, fur); vs short_pile: pile uneven and long",
+"looped": "small loops or curls (boucle, teddy)",
+"textured": "uneven relief with no strict repeat (crinkled, crepe, fine uneven relief on metal)",
+"quilted": "stitched seams form puffed sections",
+"grained": "fine grain on leather or a coating only",
+"embossed": "pressed-in pattern (reptile, croc)",
+"distressed": "worn effect: lighter patches on folds and edges, frayed threads (washed denim); vs smooth: wear patches visible"
+},
+"surface_zone": {
+"neckline": "edge of the neck opening or collar",
+"shoulders": "from the neck to the shoulder seam",
+"sleeves": "sleeve from shoulder to cuff, cuff excluded",
+"cuffs": "bottom of the sleeve",
+"front": "front of the torso below the bust",
+"bust": "front at bust level",
+"back": "back side",
+"waist": "waistband or waist line of the item",
+"side": "side seams and sides",
+"hem": "bottom edge of the item",
+"all_over": "evenly over the whole item; vs separate zones: no zone without it",
+"pockets": "on pockets or flaps",
+"toe": "front part of footwear",
+"heel": "heel counter of footwear",
+"shaft": "part of a boot above the ankle",
+"handle": "bag handles or strap",
+"flap": "bag flap",
+"band": "band or ribbon of a hat",
+"ends": "short ends of a scarf or belt",
+"centre": "main element of jewellery",
+"hood": "on the hood",
+"hip": "at the hip",
+"thigh": "on the thigh",
+"edge": "along the edge",
+"vamp": "front of shoe upper"
+}
+},
+"entries": {
+"1350": {
+"field": "shop_measurements.what",
+"word": "handle_drop_placeholder"
+},
+"1351": {
+"field": "shop_measurements.what",
+"word": "handle_height"
+},
+"1352": {
+"field": "shop_measurements.what",
+"word": "handle_length"
+},
+"1353": {
+"field": "shop_measurements.what",
+"word": "handles"
+},
+"1354": {
+"field": "shop_measurements.what",
+"word": "hardware_size"
+},
+"1355": {
+"field": "shop_measurements.what",
+"word": "hardware_tones"
+},
+"1356": {
+"field": "shop_measurements.what",
+"word": "hem"
+},
+"1357": {
+"field": "shop_measurements.what",
+"word": "hem_circumference"
+},
+"1358": {
+"field": "shop_measurements.what",
+"word": "hem_width"
+},
+"1359": {
+"field": "shop_measurements.what",
+"word": "inside_leg"
+},
+"1360": {
+"field": "shop_measurements.what",
+"word": "insole_width"
+},
+"1361": {
+"field": "shop_measurements.what",
+"word": "leg_opening"
+},
+"1362": {
+"field": "shop_measurements.what",
+"word": "length"
+},
+"1363": {
+"field": "shop_measurements.what",
+"word": "lining_length"
+},
+"1364": {
+"field": "shop_measurements.what",
+"word": "neck_height"
+},
+"1365": {
+"field": "shop_measurements.what",
+"word": "neckline"
+},
+"1366": {
+"field": "shop_measurements.what",
+"word": "neckline_depth"
+},
+"1367": {
+"field": "shop_measurements.what",
+"word": "neckline_height"
+},
+"1368": {
+"field": "shop_measurements.what",
+"word": "other"
+},
+"1369": {
+"field": "shop_measurements.what",
+"word": "ribbon_length"
+},
+"1370": {
+"field": "shop_measurements.what",
+"word": "rise"
+},
+"1371": {
+"field": "shop_measurements.what",
+"word": "rise_back"
+},
+"1372": {
+"field": "shop_measurements.what",
+"word": "rise_front"
+},
+"1373": {
+"field": "shop_measurements.what",
+"word": "rise_height"
+},
+"1374": {
+"field": "shop_measurements.what",
+"word": "shaft_length"
+},
+"1375": {
+"field": "shop_measurements.what",
+"word": "shorts rise"
+},
+"1376": {
+"field": "shop_measurements.what",
+"word": "shoulder_strap"
+},
+"1377": {
+"field": "shop_measurements.what",
+"word": "shoulder_strap_length"
+},
+"1378": {
+"field": "shop_measurements.what",
+"word": "size"
+},
+"1379": {
+"field": "shop_measurements.what",
+"word": "sizing"
+},
+"1380": {
+"field": "shop_measurements.what",
+"word": "sizing reference"
+},
+"1381": {
+"field": "shop_measurements.what",
+"word": "sizing_system"
+},
+"1382": {
+"field": "shop_measurements.what",
+"word": "skirt_length"
+},
+"1383": {
+"field": "shop_measurements.what",
+"word": "sleeve_width"
+},
+"1384": {
+"field": "shop_measurements.what",
+"word": "slit"
+},
+"1385": {
+"field": "shop_measurements.what",
+"word": "slit_height"
+},
+"1386": {
+"field": "shop_measurements.what",
+"word": "slit_length"
+},
+"1387": {
+"field": "shop_measurements.what",
+"word": "sole_height"
+},
+"1388": {
+"field": "shop_measurements.what",
+"word": "sole_thickness"
+},
+"1389": {
+"field": "shop_measurements.what",
+"word": "sole_thickness_cm"
+},
+"1390": {
+"field": "shop_measurements.what",
+"word": "sole_thickness_height"
+},
+"1391": {
+"field": "shop_measurements.what",
+"word": "sole_thickness_mm"
+},
+"1392": {
+"field": "shop_measurements.what",
+"word": "sole_thickness_placeholder"
+},
+"1393": {
+"field": "shop_measurements.what",
+"word": "strap_length"
+},
+"1394": {
+"field": "shop_measurements.what",
+"word": "temple_length"
+},
+"1395": {
+"field": "shop_measurements.what",
+"word": "thigh_circumference"
+},
+"1396": {
+"field": "shop_measurements.what",
+"word": "underbust"
+},
+"1397": {
+"field": "shop_measurements.what",
+"word": "waistband_relaxed_circumference"
+},
+"1398": {
+"field": "shop_measurements.what",
+"word": "waistband_rest"
+},
+"1399": {
+"field": "shop_measurements.what",
+"word": "weight"
+},
+"1400": {
+"field": "shop_measurements.what",
+"word": "zip_length"
+},
+"1401": {
+"field": "shop_occasion",
+"word": "active_recreation"
+},
+"1402": {
+"field": "shop_occasion",
+"word": "culture"
+},
+"1403": {
+"field": "shop_occasion",
+"word": "date"
+},
+"1404": {
+"field": "shop_occasion",
+"word": "dressy"
+},
+"1405": {
+"field": "shop_occasion",
+"word": "festive"
+},
+"1406": {
+"field": "shop_occasion",
+"word": "formal"
+},
+"1407": {
+"field": "shop_occasion",
+"word": "holiday"
+},
+"1408": {
+"field": "shop_occasion",
+"word": "romantic"
+},
+"1409": {
+"field": "shop_occasion",
+"word": "school"
+},
+"1410": {
+"field": "shop_occasion",
+"word": "smart-casual"
+},
+"1411": {
+"field": "shop_occasion",
+"word": "smart_casual"
+},
+"1412": {
+"field": "shop_occasion",
+"word": "smart_casual_evening"
+},
+"1413": {
+"field": "shop_occasion",
+"word": "special_events"
+},
+"1414": {
+"field": "shop_occasion",
+"word": "special_occasion_placeholder"
+},
+"1415": {
+"field": "shop_occasion",
+"word": "special_occasions"
+},
+"1416": {
+"field": "shop_occasion",
+"word": "swimming"
+},
+"1417": {
+"field": "shop_occasion",
+"word": "travel"
+},
+"1418": {
+"field": "shop_occasion",
+"word": "vacation"
+},
+"1419": {
+"field": "shop_occasion",
+"word": "vacation_resort"
+},
+"1420": {
+"field": "shop_occasion",
+"word": "vacation_unknown"
+},
+"1421": {
+"field": "shop_occasion",
+"word": "work"
+},
+"1422": {
+"field": "shop_season",
+"word": "2023"
+},
+"1423": {
+"field": "shop_season",
+"word": "resort"
+},
+"1424": {
+"field": "silhouette",
+"word": "Wide horizontal outline, gently tapered sides flaring toward the top, flat slightly bowed front and back panels."
+},
+"1425": {
+"field": "silhouette",
+"word": "Wide straight legs with no taper, hem falling almost to the floor"
+},
+"1426": {
+"field": "silhouette",
+"word": "balloon"
+},
+"1427": {
+"field": "silhouette",
+"word": "barrel"
+},
+"1428": {
+"field": "silhouette",
+"word": "boxy"
+},
+"1429": {
+"field": "silhouette",
+"word": "column"
+},
+"1430": {
+"field": "silhouette",
+"word": "columnar"
+},
+"1431": {
+"field": "silhouette",
+"word": "crescent"
+},
+"1432": {
+"field": "silhouette",
+"word": "full through hips and thighs, very wide leg, gently tapering toward the hem"
+},
+"1433": {
+"field": "silhouette",
+"word": "oval"
+},
+"1434": {
+"field": "silhouette",
+"word": "oversized"
+},
+"1435": {
+"field": "silhouette",
+"word": "oversized boxy"
+},
+"1436": {
+"field": "silhouette",
+"word": "rectangular"
+},
+"1437": {
+"field": "silhouette",
+"word": "relaxed A-line flared from the bust"
+},
+"1438": {
+"field": "silhouette",
+"word": "relaxed A-shape"
+},
+"1439": {
+"field": "silhouette",
+"word": "relaxed boxy"
+},
+"1440": {
+"field": "silhouette",
+"word": "relaxed straight wide-leg, boxy through thigh, flared from hip down to floor"
+},
+"1441": {
+"field": "silhouette",
+"word": "semi_fitted"
+},
+"1442": {
+"field": "silhouette",
+"word": "sheath"
+},
+"1443": {
+"field": "silhouette",
+"word": "slim"
+},
+"1444": {
+"field": "silhouette",
+"word": "tall rounded dome tapering slightly toward the base"
+},
+"1445": {
+"field": "silhouette",
+"word": "teardrop"
+},
+"1446": {
+"field": "silhouette",
+"word": "uncertain: straight or fitted in the mauve pair, flared-wide in the red pair"
+},
+"1447": {
+"field": "silhouette",
+"word": "wide"
+},
+"1448": {
+"field": "silhouette",
+"word": "wide and straight"
+},
+"1449": {
+"field": "silhouette",
+"word": "wide hip and thigh, tapering gently to a wide rounded leg"
+},
+"1450": {
+"field": "silhouette",
+"word": "wide leg: straight through thigh and hip, widening gradually from knee to hem"
+},
+"1451": {
+"field": "silhouette",
+"word": "wide rounded"
+},
+"1452": {
+"field": "silhouette",
+"word": "wide-leg straight"
+},
+"1453": {
+"field": "silhouette",
+"word": "wide-to-straight through the leg"
+},
+"1454": {
+"field": "silhouette",
+"word": "wide_leg"
+},
+"1455": {
+"field": "silhouette",
+"word": "wide_leg_palazzo"
+},
+"1456": {
+"field": "sleeve_length",
+"word": "3/4 sleeve ending around the upper arm"
+},
+"1457": {
+"field": "sleeve_length",
+"word": "7/8"
+},
+"1458": {
+"field": "sleeve_length",
+"word": "foot"
+},
+"1459": {
+"field": "sleeve_length",
+"word": "from wrist to below elbow"
+},
+"1460": {
+"field": "sleeve_length",
+"word": "sleeve_length"
+},
+"1461": {
+"field": "sleeve_length",
+"word": "sleeve_length_placeholder"
+},
+"1462": {
+"field": "sleeve_length",
+"word": "sleeve_length_unknown"
+},
+"1463": {
+"field": "sleeve_length",
+"word": "three-quarter length (elbow to below_elbow)"
+},
+"1464": {
+"field": "sleeve_length",
+"word": "three-quarter placeholder"
+},
+"1465": {
+"field": "sleeve_length",
+"word": "three_quarter_wide"
+},
+"1466": {
+"field": "sleeve_shape",
+"word": "balloon"
+},
+"1467": {
+"field": "sleeve_shape",
+"word": "cap"
+},
+"1468": {
+"field": "sleeve_shape",
+"word": "full"
+},
+"1469": {
+"field": "sleeve_shape",
+"word": "trumpet"
+},
+"1470": {
+"field": "sole_material",
+"word": "шкірволон (artificial leather)"
+},
+"1471": {
+"field": "structure",
+"word": "firm base"
+},
+"1472": {
+"field": "structure",
+"word": "structured"
+},
+"1473": {
+"field": "surface",
+"word": "brushed"
+},
+"1474": {
+"field": "surface",
+"word": "distinct"
+},
+"1475": {
+"field": "surface",
+"word": "distinct quilted channels"
+},
+"1476": {
+"field": "surface",
+"word": "distinressed"
+},
+"1477": {
+"field": "surface",
+"word": "fine creasing"
+},
+"1478": {
+"field": "surface",
+"word": "fine pebbled texture"
+},
+"1479": {
+"field": "surface",
+"word": "matte"
+},
+"1480": {
+"field": "surface",
+"word": "matte brushed surface"
+},
+"1481": {
+"field": "surface",
+"word": "matte, slightly textured, linen-like"
+},
+"1482": {
+"field": "surface",
+"word": "sparkly"
+},
+"1483": {
+"field": "surface_zone",
+"word": "all over"
+},
+"1484": {
+"field": "surface_zone",
+"word": "ankle"
+},
+"1485": {
+"field": "surface_zone",
+"word": "base panels and bottom corners"
+},
+"1486": {
+"field": "surface_zone",
+"word": "bodice"
+},
+"1487": {
+"field": "surface_zone",
+"word": "body"
+},
+"1488": {
+"field": "surface_zone",
+"word": "bottom"
+},
+"1489": {
+"field": "surface_zone",
+"word": "bridge emblem plate"
+},
+"1490": {
+"field": "surface_zone",
+"word": "brim"
+},
+"1491": {
+"field": "surface_zone",
+"word": "central panel and tongue"
+},
+"1492": {
+"field": "surface_zone",
+"word": "central part of the upper"
+},
+"1493": {
+"field": "surface_zone",
+"word": "collar"
+},
+"1494": {
+"field": "surface_zone",
+"word": "collar lining"
+},
+"1495": {
+"field": "surface_zone",
+"word": "collar: ribbed"
+},
+"1496": {
+"field": "surface_zone",
+"word": "cuffs: ribbed"
+},
+"1497": {
+"field": "surface_zone",
+"word": "footbed"
+},
+"1498": {
+"field": "surface_zone",
+"word": "front of knees"
+},
+"1499": {
+"field": "surface_zone",
+"word": "front: woven panel; back: woven panel"
+}
+}
+}

@@ -39,7 +39,7 @@ sys.path.insert(0, str(КОРІНЬ / "аудит/проби/річ_колір_�
 sys.path.insert(0, str(КОРІНЬ / "джерела"))
 sys.path.insert(0, str(ТЕКА))
 import блоки  # noqa: E402
-import colorspace as простір  # noqa: E402
+import колір_простір_перетворення as простір  # noqa: E402
 import колір_тон as КТ  # noqa: E402
 from колір_простір_перетворення import lch  # noqa: E402
 from реєстр_правил import C as РЕЄСТР  # noqa: E402

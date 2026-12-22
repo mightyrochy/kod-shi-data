@@ -1,7 +1,8 @@
 import json, glob, os, math, sys
 sys.path.insert(0, ".")
 import feed as F; F.каталог_на_диску('каталог_повний.xml')
-import фід_каталог as ФК, colorspace as cs
+import фід_каталог as ФК
+import колір_простір_перетворення as cs
 кат = {r["id"]: r for r in ФК._прочитати_каталог('каталог_повний.xml', 0)['каталог']}
 КІНД = {"сукня": "dress", "верх": "top", "низ": "bottom", "взуття": "shoes", "сумка": "bag", "верхній_шар": "outerwear", "комплект": "set"}
 def цілі(cell):

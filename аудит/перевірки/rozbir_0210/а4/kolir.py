@@ -1,7 +1,8 @@
 # Колір у ланцюгу: частка образів із ≥1 кольоровою річчю (K-COL-06 нейтраль=None) на кожному кроці
 import json, gzip, os, sys, collections
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), '../../../../джерела'))
-import colorspace as cs, колір_образу as K
+import колір_образу as K
+import колір_простір_перетворення as cs
 R = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..')
 h = lambda x: tuple(int(x[i:i+2], 16) for i in (1, 3, 5))
 def chrom(o):

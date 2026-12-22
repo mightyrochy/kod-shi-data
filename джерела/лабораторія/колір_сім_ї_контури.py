@@ -20,9 +20,8 @@ import sys
 if str(ДЖЕРЕЛА) not in sys.path:
     sys.path.insert(0, str(ДЖЕРЕЛА))
 
-from colorspace import (БІЛІ, _BRADFORD as BRADFORD,
-                       _BRADFORD_ОБЕРНЕНА as BRADFORD_ОБЕРНЕНА,
-                       _множ as множ, from_xyz, lch, у_коло_художника)
+from ядро.вимір_кольору import БІЛІ, BRADFORD, BRADFORD_ОБЕРНЕНА, множ, from_xyz, lch
+from колір_тон import у_коло_художника
 
 
 ВХІД = Path(__file__).with_name("колір_сім_ї_межі.json")
@@ -183,7 +182,7 @@ def породити():
              ("colour/notation/munsell.py", inspect.getfile(munsell)),
              ("colour/notation/datasets/munsell/all.py", inspect.getfile(дані))]
     шляхи += [(назва, ДЖЕРЕЛА / назва) for назва in
-              ("колір_простір_перетворення.py", "колір_простір_риси.py", "колір_простір_реєстр.py")]
+              ("ядро/вимір_кольору.py", "колір_простір_риси.py", "колір_простір_реєстр.py")]
     артефакт = {
         "формат": 1, "версії": ВЕРСІЇ, "походження": походження(шляхи),
         "статус": "Лабораторна апроксимація C-граней; похибка вибіркова, не гарантована; не вхід продукту",

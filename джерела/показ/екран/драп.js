@@ -76,7 +76,7 @@ function чипДрапу(чип, поле, ключ){
       оп.в.forEach(в => {
         const ч = ел('span', 'чип' + (драп[поле] === в.ключ ? ' вибр' : ''));
         if (в.hex){ const з = ел('span', 'зразки'); const i_ = ел('i'); i_.style.background = в.hex; з.appendChild(i_); ч.appendChild(з); }
-        { const тв = document.createTextNode(''); текстЖінціП(тв, в.підпис, undefined, undefined, 'data'); ч.appendChild(тв); }
+        { const тв = document.createTextNode(''); текстЖінціП(тв, в.підпис, undefined, 'data'); ч.appendChild(тв); }
         р.appendChild(чипДрапу(ч, поле, в.ключ));
       });
       тіло.appendChild(р);

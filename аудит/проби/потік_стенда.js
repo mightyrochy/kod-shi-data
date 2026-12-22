@@ -36,9 +36,40 @@ async function початиЗбір(стор, до, дотик, timeout){
   return чекатиЗбір(стор, до, 'старт', timeout);
 }
 
+/* Шухляда розмови пари сама закривається, коли жінка переходить на інший екран чи на телефонну ширину (`setDrawer(false)`
+   у `room.js`: збір, нова сторінка сценарію, режим, зміна `mobile`). Тому «видно? → клацни» — гонка (#6563): кнопка
+   зникає між питанням і дотиком. І «кнопки не видно» — не «шухляда закрита» (#6629): одразу після зміни розміру вікна
+   сторінка вже вузька, а продукт ще не отримав зміну й не закрив шухляду — кнопки нема, шухляда відкрита.
+   Тому чекаємо стану, який ставить сам показ: `html[data-drawer]` (`open`/`closed`, `setDrawer`) і `html[data-pair-page]`.
+   Шухляда лишається відкритою назавжди — і це не помилка — на широкому екрані та на головному екрані (`mirror`); там
+   нічого згортати. На телефонній ширині іншого екрана згорнута шухляда — `data-drawer=closed`; поки вона `open`, а
+   кнопку згортання видно, дотикаємось (дотик ідемпотентний). Ширина — та сама, що `mobile` у `room.js`. Видимість — як
+   у Playwright: є коробка й visibility visible. Дотик і перевірка — в одній сторінці, без розриву між ними. */
+const КНОПКА_ЗГОРТАННЯ = '#mirror-conversation [data-ux="collapse"]';
+const ПЕРЕМИКАЧІ_РОЗМОВИ = '#pair-handle, #ші-пілюля';
+const ПОЛЕ_ЧАТУ = '#чат-поле';
+const ТЕЛЕФОННА_ШИРИНА = '(max-width: 999px)';
+
 async function згорнутиРозмовуПари(стор){
-  const закрити = стор.locator('#mirror-conversation [data-ux="collapse"]');
-  if (await закрити.isVisible()) await закрити.click();
+  await стор.waitForFunction(({кнопка, ширина}) => {
+    const корінь = document.documentElement;
+    if (!matchMedia(ширина).matches || корінь.dataset.pairPage === 'mirror') return true;
+    if (корінь.dataset.drawer === 'closed') return true;
+    const е = document.querySelector(кнопка);
+    if (е && е.getClientRects().length > 0 && getComputedStyle(е).visibility === 'visible') е.click();
+    return false;
+  }, {кнопка: КНОПКА_ЗГОРТАННЯ, ширина: ТЕЛЕФОННА_ШИРИНА}, {polling: 'raf'});
 }
 
-module.exports = {станЗбору, новийЗбір, чекатиЗбір, початиЗбір, згорнутиРозмовуПари};
+async function відкритиРозмовуПари(стор){
+  await стор.waitForFunction(({поле, перемикачі, ширина}) => {
+    const видно = е => !!е && е.getClientRects().length > 0 && getComputedStyle(е).visibility === 'visible';
+    const корінь = document.documentElement;
+    const завждиВідкрита = !matchMedia(ширина).matches || корінь.dataset.pairPage === 'mirror';
+    if (завждиВідкрита || корінь.dataset.drawer === 'open') return видно(document.querySelector(поле));
+    [...document.querySelectorAll(перемикачі)].find(видно)?.click();
+    return false;
+  }, {поле: ПОЛЕ_ЧАТУ, перемикачі: ПЕРЕМИКАЧІ_РОЗМОВИ, ширина: ТЕЛЕФОННА_ШИРИНА}, {polling: 'raf'});
+}
+
+module.exports = {станЗбору, новийЗбір, чекатиЗбір, початиЗбір, згорнутиРозмовуПари, відкритиРозмовуПари};

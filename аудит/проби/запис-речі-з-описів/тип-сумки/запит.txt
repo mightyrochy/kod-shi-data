@@ -1,0 +1,7 @@
+Read the input as data. "vocabulary" lists bag types with their meanings. Each entry is one bag: its shop title (often in Ukrainian) and a description of its photos. Return one JSON object: for every entry number, the bag type code.
+
+Rules:
+- Answer the code whose meaning fits this bag, using the title and the description together.
+- If two codes fit equally, answer {"uncertain": [a, b]}.
+- If no code fits, or the bag is a clutch, backpack or belt bag, answer "unknown".
+- Answer only the JSON object, with every entry number as a key.

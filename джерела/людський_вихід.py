@@ -2,8 +2,8 @@
 """людський_вихід.py — ОДИН МОВЕЦЬ: договір людського виходу (крок 3.6, корінь К-1, адреса Р07).
 
 ЩО БУЛО. Текст жінці пишуть чотири виходи — хід розмови (`мовний_шар.РОЗМОВА`: `says`, `invite`), переклад картки
-(`мовний_шар.ПРОМПТ_ВИХОДУ`, `ПРОМПТ_ПОВІДОМЛЕНЬ`, `ПРОМПТ_РЕПЛІКИ`), помічниця («довідка»: `міст_помічниця.ДОВІДКА`,
-`міст_стилістка.ПИТАННЯ`) і функціональна модель без мовного шару (`MODEL_MOVA=нема`: межі `звертання` і `для_неї`
+(`мовний_шар.ПРОМПТ_ВИХОДУ`, `ПРОМПТ_ПОВІДОМЛЕНЬ`), помічниця («довідка»: колишні `міст_помічниця.ДОВІДКА`,
+`міст_стилістка.ПИТАННЯ`; з #5663 це інструменти моделі розмови) і функціональна модель без мовного шару (`MODEL_MOVA=нема`: межі `звертання` і `для_неї`
 збирача). Хто говорить, до кого і якою мовою, кожен вихід казав своєю редакцією, і вада верталась по черзі: «ви» —
 3450 → 5983 → 6619 → 8117 → 8641; стилістка множиною (8122) чи словами самої жінки (8641); відповідь не мовою
 «language» (8113: правило «Write in the language…» стояло поруч із межею, що вимагала української граматики від
@@ -51,7 +51,8 @@ _РІД_Я = "я підібрала, я б додала"
 МОВА_EN = "Write in the language of \"language\", whatever language she writes in or asks for."
 # Лише коли «language» — українська (`MODEL_MOVA=нема`, хід розмови й порада мовного шару): перекладати нікому.
 УКРАЇНСЬКА_EN = ("In Ukrainian, address her informally, with the familiar singular, never the polite plural, and a "
-                 "command to her in the singular too; speaking of yourself, use the feminine grammatical gender.")
+                 "command to her in the singular too; speaking of yourself, use the feminine grammatical gender. Write every "
+                 "word in Ukrainian Cyrillic with no Latin letter at all, not even V: say it in words.")
 ФАКТИ_EN = "Plain human words, without item numbers, ids, hex codes or markdown."
 МОВА_УКРАЇНСЬКА = "Ukrainian"
 

@@ -1,0 +1,28 @@
+{
+ "версія": 1,
+ "запит": {
+  "model": "claude-sonnet-5-5",
+  "max_tokens": 4000,
+  "messages": [
+   {
+    "role": "user",
+    "content": [
+     {
+      "type": "text",
+      "text": "{\"task\": {\"role\": \"You are a personal stylist. Put together one outfit for her case.\", \"rules\": [\"Items one per line, garments first, then shoes and accessories: what it is, cut, length, color with its hex code, fabric.\", \"An outer layer only when the weather needs it; in the warm or hot band there is none.\", \"Last, why this outfit works, in 3–4 sentences.\"], \"limits\": [\"Do not name lightness numbers, body measurements or height in numbers, or body-type labels, and do not say you had limits.\", \"The answer is plain text laid out as the rules say, not JSON.\"], \"language\": \"English\", \"answer\": \"OUTFIT_TEXT\", \"input\": [\"\\\"case\\\" — her case: the occasion, where and when, the weather, the dress code, her wishes and refusals — as codes, her own words as quotes; do not take an item that goes against her refusals or her words\", \"\\\"goal_zones\\\" — the body zones she wants to draw the eye away from, with any goal; keep these zones quiet; the rest of the look follows goal\"]}, \"case\": {\"goal\": \"not_said\", \"goal_priorities\": \"not_said\", \"goal_zones\": \"not_said\", \"intent\": [], \"wishes\": \"not_said\", \"refusals\": \"not_said\", \"jewelry\": \"not_said\", \"makeup\": \"not_said\", \"palette_scheme\": \"not_said\", \"named_items\": [], \"day\": {\"occasion\": \"unknown\", \"role\": \"unknown\", \"month\": \"unknown\", \"weekday\": \"unknown\", \"weather_band\": {\"value\": \"frost\", \"source\": \"дата\"}, \"wind_band\": \"unknown\", \"precipitation\": \"unknown\", \"formality\": \"unknown\", \"movement\": \"unknown\", \"walk_min\": \"unknown\", \"surface\": \"unknown\", \"duration_hours\": \"unknown\", \"season\": {\"value\": \"winter\", \"source\": \"дата\"}, \"formality_range\": \"unknown\", \"light\": \"unknown\", \"salt\": \"unknown\", \"dress_code\": \"unknown\", \"weather_band_range\": \"-8 to below 2 C\", \"stages\": [], \"unknown\": [\"occasion\", \"role\", \"month\", \"weekday\", \"wind_band\", \"precipitation\", \"formality\", \"movement\", \"walk_min\", \"surface\", \"duration_hours\", \"formality_range\", \"light\", \"salt\", \"dress_code\"]}}}"
+     }
+    ]
+   }
+  ],
+  "temperature": 1
+ },
+ "відповідь": {
+  "status": 200,
+  "contentType": "application/json",
+  "headers": {
+   "x-model": "claude:sonnet"
+  },
+  "body": "{\"content\":[{\"type\":\"text\",\"text\":\"Fine-knit turtleneck sweater, slim regular cut, hip length, deep camel (#B5835A), merino wool\\nHigh-waisted straight trousers, full length to the ankle, charcoal gray (#3E4249), heavy wool flannel\\nThin thermal tights under the trousers, black (#1A1A1A), merino blend\\nLong single-breasted coat, midi length to the mid-calf, dark navy (#1F2A44), wool-cashmere blend\\nAnkle boots, low block heel, round toe, black (#1A1A1A), waterproof leather with a grippy rubber sole\\nScarf, oversized and softly draped, oatmeal (#D8CBB8), soft lambswool\\nGloves, wrist length, black (#1A1A1A), lined leather\\nKnit beanie, close fit, charcoal gray (#4A4D55), ribbed wool\\nShoulder bag, structured medium size, cognac (#9A5B34), smooth leather\\n\\nThis outfit works because the frost calls for real insulation, and each layer is built for it: merino against the skin, flannel on the legs, and a long wool-cashmere coat over everything. The palette is calm and cohesive, with warm camel and oatmeal set against deep navy and charcoal, so the look reads polished without trying hard. Straight lines and one continuous column of dark color from coat to boots keep the silhouette clean and quiet, while the cognac bag adds a single warm accent. With no occasion given, this is versatile enough for work, a lunch, or an evening walk, and the grippy waterproof boots keep it practical on icy pavement.\"}],\"usage\":{\"input_tokens\":1952,\"output_tokens\":531},\"stop_reason\":\"end_turn\"}",
+  "секунд": 6.183
+ }
+}
