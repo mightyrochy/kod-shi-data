@@ -1118,6 +1118,14 @@ class МіткаБезпека(unittest.TestCase):
         self.assertIn("    permissions: {}\n", jobs["tajmer"])
         self.assertNotIn("statuses: write", код)
 
+    def test_злиття_закриває_задачі(self):
+        """#6799: задачу з «Closes» GitHub закриває від імені токена, яким злито; право на це — лише job «злиття»."""
+        with open(os.path.join(КОРІНЬ, ".github/workflows/samozlyttia.yml"), encoding="utf-8") as ф:
+            с = ф.read()
+        self.assertEqual(re.findall(r"(?m)^ +issues: (\w+)$", с), ["write"])
+        права = с.split("\n  zlyttia:\n", 1)[1].split("permissions: &prava-zlyttia\n", 1)[1].split("concurrency:", 1)[0]
+        self.assertRegex(права, r"(?m)^      issues: write$")
+
     def test_збірка_після_злиття_коду(self):
         """Злиття токеном CI викликає збірку на `pislia`, а обидві копії бази беруть спільний SHA."""
         with open(os.path.join(КОРІНЬ, ".github/workflows/samozlyttia.yml"), encoding="utf-8") as ф:

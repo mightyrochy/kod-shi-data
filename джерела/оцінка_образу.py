@@ -546,7 +546,7 @@ _ПОХІДНЕ_ВІД = {"viewing_distance": "occasion", "temperature": "temper
 # Час на ногах (`wear_cost_no_duration*`, K-END-01) — теж її вхід: години події й дорогу пішки пишуть її слова
 # (`duration_h`, `walk_min`), тож питання про них іде на картку (дошка 16281, 16257).
 ВХОДИ_БЕЗ_ПИСАЧА = frozenset({
-    "outer_ease_not_in_feed", "outer_shoulder_not_measured", "item_insole_length_unknown", "shoe_size_not_checked",
+    "outer_ease_not_in_feed", "outer_shoulder_not_measured", "item_insole_length_unknown",
     "leg_proportion_template_crotch",
     "items_register_unknown",
     "dividing_line_item_length_unknown"})

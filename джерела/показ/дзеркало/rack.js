@@ -797,10 +797,27 @@
     })().finally(()=>{if(submit?.isConnected)submit.disabled=false;});
   });
   const repaintArtwork=once(async()=>{if(R.currentExtra()==='compose')await compose();else if(R.currentExtra()==='manual-look')await chosen(chosenSide);else if(R.currentExtra()==='saved'&&selectedRecord)await saved(selectedRecord);else if(режимЕкрана()==='бібліотека')library();});
-  function nativeWorn(id){
+  // Екран малює одразу: гардероб, якого ще не читали, довантажується, і екран перемальовується.
+  function shownRack(){
     const p=R.activeProfile();
     if(p&&!cache.has(p)&&!handles.has(p))load(p).then(()=>{if(R.activeProfile()===p)R.refresh();}).catch(err=>{if(R.activeProfile()===p)R.say(err?.message||unreadable().message);});
-    return !!cache.get(p)?.wornCards?.includes(id);
+    return cache.get(p);
+  }
+  const nativeWorn=id=>!!shownRack()?.wornCards?.includes(id);
+  // Фото речі гардероба за її адресою: в образі ядра стоїть лише адреса.
+  const ownImage=id=>shownRack()?.closet.find(p=>p.id===id&&wardrobeId(p))?.image||'';
+  /* Гардероб для добору образів (`річ_гардероба.для_добору`): своя річ — записом без зображення, річ каталогу з позначкою
+     «Маю цю річ» — ідом, коли під ним той самий товар. Котра придатна, вирішує ядро. */
+  async function wardrobe(){
+    const p=R.activeProfile();
+    if(!p)return [];
+    const rows=await Promise.all((await load(p)).closet.map(async it=>{
+      if(wardrobeId(it))return {...attachedOwn(it),photo:!!it.image};
+      if(!catalogId(it))return null;
+      const now=await I.get(it.id);
+      return now?.id===it.id&&sameThing(it,slim({...now,catalog:true}))?{id:it.id,catalog:true}:null;
+    }));
+    return rows.filter(Boolean);
   }
   async function toggleNativeWorn(id){
     const profile=R.activeProfile();
@@ -853,6 +870,11 @@
       if(page==='occasion')return $('mirror-occasions');
     }
     return null;
+  }
+  // Її речі для поради про шафу: назва, вид, барва й коди запису, без фото.
+  async function ownThings(){
+    const p=R.activeProfile();
+    return p?(await load(p)).closet.map(it=>({name:it.name,slot:it.slot,hue:it.hue,code:it.мітки_речі?.code})):[];
   }
   async function chatActions(words=''){
     offered.clear();
@@ -969,7 +991,7 @@
     }
     return result;
   }
-  window.Rack={found,showFound,leaveReplacement,manualLooks,openManual,purpose:()=>picker,resetScreen,chatActions,runAction,library,repaintArtwork,nativeWorn,toggleNativeWorn:once(toggleNativeWorn),substituteNative:once(substituteNative)};
+  window.Rack={found,showFound,leaveReplacement,manualLooks,openManual,purpose:()=>picker,resetScreen,ownThings,chatActions,runAction,library,repaintArtwork,wardrobe,ownImage,nativeWorn,toggleNativeWorn:once(toggleNativeWorn),substituteNative:once(substituteNative)};
   MirrorOwnRecord.start({profile:R.activeProfile,ready:R.modelReady,own:wardrobeId,show:showRecords,
     read:p=>storage(p).then(d=>takeRecords(p,d)),write:(p,edit)=>storage(p,edit,true).then(d=>takeRecords(p,d))});
 

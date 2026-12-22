@@ -851,9 +851,6 @@ assert set(ПОТРЕБИ) == set(ТАБЛИЦЯ["need"])
                                   "й скажи, чому бракує кольору для її перевірки; жодних порад чи запрошень до дії",
     "card_choice_item_colour_missing": "одне коротке речення на картці образу: назви обрану нею схему й поясни, "
                                        "що колір речі невідомий; жодних порад, назву речі допише екран",
-    # ЗАМІНА-МОВЧИТЬ: заміна відповіла «готово» без речі — раніше жінці не казали нічого
-    "replacement_not_found": "рядок на картці образу біля речі, яку вона позначила на заміну: стилістка "
-                             "не знайшла їй заміни, річ лишилась у образі, а кнопку можна натиснути знову",
     "assembly_refused": "рядок на екрані сценарію, коли образи зібрати не вдалось: що сталось "
                         "і що їй зробити, щоб зібрати",
     # Ч-8: доти екран «Оціни мій образ» ставив рядком те, що кинув код
@@ -1653,17 +1650,9 @@ def _опис_keep_by():
     "no_input_toe_shape": "the cards do not carry the toe shape of shoes, so the code does not know how it "
                           "changes the pair's dressiness",
     # ── ворота розміру (`аксесуари_розмір`) ──────────────────────────────────
-    "shoe_size_not_checked": "the code did not check the pair's size against her foot (values: item — the item: item_id, kind and colour codes)",
-    "hat_size_not_checked": "the code did not check the hat's size against her head (values: item — the item: item_id, kind and colour codes)",
     "frame_size_not_checked": "the code did not check the frame's size against her face (values: item — the item: item_id, kind and colour codes)",
     "watch_size_not_checked": "the code did not check the watch's size against her wrist (values: item — the item: item_id, kind and colour codes)",
     "glove_size_not_checked": "the code did not check the gloves' size against her palm (values: item — the item: item_id, kind and colour codes)",
-    # де вона введе вимір сама — з `її_входи` (поле профілю на екрані), не рядком тут: доти опис
-    # казав «одне з питань анкети», коли анкети нема, а поле вже стояло в «Розширених вимірах»
-    "her_foot_length_unknown": "the code does not know her foot length; she can enter it herself: "
-                               + _ЇВ.де_ввести_en("довжина_стопи_мм"),
-    "her_head_girth_unknown": "the code does not know her head girth; she can enter it herself: "
-                              + _ЇВ.де_ввести_en("голова_см"),
     "her_pupil_distance_unknown": "the code does not know the distance between her pupils",
     "her_wrist_girth_unknown": "the code does not know her wrist girth",
     "her_palm_girth_unknown": "the code does not know her palm girth",
@@ -3889,10 +3878,6 @@ if _спільні:
     'point_input_unknown': 'The referenced checklist point lacks its required input. Do not treat this as a pass.',
     'rule_input_unknown': 'The referenced producer rule lacks input; input and detail identify its missing coded facts and statements carry its context. Source fields name producer references, not conclusions.',
 })
-ЗАЯВИ.update({
-    "replacement_item_not_found": "no replacement of the same kind was found for the item she marked; the item stays in the outfit, the other outfits are unchanged",
-    "replacement_can_try_again": "she can press the replace button on the item again",
-})
 # Е3-одна-величина ч12 (п.2, 06.11): порогу «точного збігу» кольору (K-ACC-10) нема — пара ближча за шум фото
 ЗАЯВИ.update({
     "photo_colour_pair_within_noise": "two colours measured from photos are closer than the photo noise (value: "
@@ -3993,6 +3978,11 @@ if _спільні:
     "lightest_item_on_goal_zone": "the visible item covering the zone she wants to draw attention away from is certainly "
                                   "lighter, by a step of lightness, than every other visible major item, so it pulls "
                                   "the eye there",
+    "brightest_item_on_goal_zone": "the visible item covering the zone she wants to draw attention away from is certainly "
+                                   "the only strongly saturated major item, so its colour pulls the eye there",
+    "shiniest_item_on_goal_zone": "the visible item lying on the zone she wants to draw attention away from has a "
+                                  "pronounced shine and is certainly shinier than every other visible major item, so it "
+                                  "pulls the eye there",
     "legs_without_own_layer": "the legs lack their own layer between the lower garment and the shoes on a day "
                               "that needs outerwear. A closed outer layer may cover the gap",
     "hem_position_unknown": "the item record does not say where the hem falls relative to the widest point of the "
@@ -4046,7 +4036,7 @@ if _спільні:
                               "or sport (values: movement)",
     "freedom_of_movement_unknown": "the item record does not say whether this long skirt or dress leaves room for a full "
                                    "step, or what holds this strapless item up",
-    # K-MAT-06, R-PRN-07, K-FIT-04 — м'які осі добору за її метою: суд складу цих речень не пише (`правила_речі.М_ЯКІ`).
+    # K-MAT-06, R-PRN-07, K-COL-08, K-FIT-04 — м'які осі добору за її метою: суд складу цих речень не пише (`правила_речі.М_ЯКІ`).
     "clings_to_goal_zone": "the item is tight over an area she wants to give less emphasis (values: zones — her goal zone "
                            "codes)",
     "cling_at_goal_zone_unknown": "the item record does not say how closely the item fits over an area she wants to give "
@@ -4055,6 +4045,10 @@ if _спільні:
                           "her goal zone codes)",
     "motif_position_unknown": "the item record does not say where its motif lies relative to an area she wants to give "
                               "less emphasis",
+    "shine_on_goal_zone": "the item has a pronounced shine over an area she wants to give less emphasis (values: zones — "
+                          "her goal zone codes)",
+    "shine_at_goal_zone_unknown": "the item record does not say how shiny the item is, or whether it lies on an area she "
+                                  "wants to give less emphasis",
     "low_rise_against_longer_line": "the waistband of this bottom sits low, below the natural waist, and she asked for a "
                                     "longer line",
     "rise_unknown": "the item record does not give the rise of the bottom",
@@ -4309,7 +4303,7 @@ def визначення_заяв(коди):
 # («дві нейтралі однієї світлоти», «шум світлоти фото», «форма образу без цілі»): у записах стенда й мосту офлайн
 # до неї доходили 43 коди цього виду, з них 24 — такі. Тепер у рядку «неперевіреного» жінці лишається лише заява звідси: те,
 # що вона бачить на своїй речі (колір і крій зі слова крамниці проти фото, підошва на льоду, склад проти солі,
-# довгий поділ у дощ, колір для трауру лише зі слова) чи дасть сама (спосіб носіння, її мірки й розмір). Кожна інша
+# довгий поділ у дощ, колір для трауру лише зі слова) чи дасть сама (спосіб носіння). Кожна інша
 # заява цього виду — журналу (звіт власника), хоч би хто її не вписав: нове правило зі службовим визначенням до
 # неї не дійде, доки його заяву не вписали сюди її словами. Решта видів повідомлень — як були.
 ЇЙ_У_НЕПЕРЕВІРЕНОМУ = frozenset((
@@ -4318,7 +4312,6 @@ def визначення_заяв(коди):
     "cut_not_declared_assumed_regular", "cut_from_photo_shop_differs", "cut_from_shop_photo_differs",
     "sole_grip_unknown_ice", "outer_composition_unknown_salt", "long_hem_rain_ground_unknown",
     "wear_way_not_chosen", "scarf_near_face_way_unknown",
-    "her_foot_length_unknown", "her_head_girth_unknown", "shoe_size_not_checked", "hat_size_not_checked",
     # час на ногах (години події, хвилини пішки) і поверхню вона називає сама: без них ціна каблука — питання
     # K-END-01, і воно — їй, а не журналу (дошка 16281, 16257; рішення менеджера 17.11)
     "wear_cost_no_duration", "wear_cost_no_duration_surface",
