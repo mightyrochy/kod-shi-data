@@ -132,7 +132,8 @@ def _ключі_пулу(колонки):
                           "mark; unknown — its colour is not known"),
         ("palette_colour", "which colours or metal of the palette chosen for today (person.palette, palette_colours and "
                            "base) this item carries; the outfit is meant to be built from them, and an item without this "
-                           "mark is still allowed"),
+                           "mark is still allowed. white tells which white suits her when an item is white, first of "
+                           "all near the face; it does not ask for white items"),
     )
     return {к: опис for к, опис in ключі if к in колонки}
 

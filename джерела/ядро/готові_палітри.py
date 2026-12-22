@@ -35,7 +35,7 @@ _ГАМА_ЯСНОСТІ = {"soft": "приглушені", "mid_chroma": "се�
 _СВІТЛОТА_ОЧЕЙ = {"light": "світлі", "mid_lightness": "середні", "deep": "темні"}
 # K-CON-01, Lamport: щабель сірої шкали — 10 L* (R-MUN-02); до 3 — низький, понад 6 — високий.
 _ЩАБЛІ_LAMPORT = (30.0, 60.0)
-_БІЛІ = ("white", "yellowish_white", "pinkish_white", "greenish_white", "bluish_white", "purplish_white")
+БІЛІ = ("white", "yellowish_white", "pinkish_white", "greenish_white", "bluish_white", "purplish_white")
 # K-PC-01, K-COL-06: теплий білий — молочний, холодний — оптичний.
 _БІЛИЙ_БОКУ = {"warm": "yellowish_white", "cool": "white"}
 _МЕТАЛИ = ("gold", "silver")
@@ -475,7 +475,7 @@ class _Складання:
             чому = _Чому("palette_white_from_undertone", "білий", "підтон", self.вона.підтон_джерело)
         else:
             return None
-        дозволені = [к for к in _БІЛІ if к in self.блоки]
+        дозволені = [к for к in БІЛІ if к in self.блоки]
         return (min(дозволені, key=lambda к: _відстань(порядок, к)), чому) if дозволені else None
 
     def метал(self):
@@ -563,7 +563,7 @@ class _Складання:
             чому.append(_Чому(клас, "схема", "контраст", self.вона.волосся.джерело))
         заміни = self._заміни(схема, {р: к for р, к in кольори.items() if р not in ("білий", "метал")}, гама)
         for роль, знайдене, інші in (
-                ("білий", self.білий(), lambda є: self._за_порою(є, (к for к in _БІЛІ if к in self.блоки and к != є))),
+                ("білий", self.білий(), lambda є: self._за_порою(є, (к for к in БІЛІ if к in self.блоки and к != є))),
                 ("метал", self.метал(), lambda є: [] if self.день.метал else [м for м in _МЕТАЛИ if м != є])):
             if роль in кольори:
                 заміни[роль] = інші(кольори[роль])
