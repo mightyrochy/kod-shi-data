@@ -1,0 +1,125 @@
+{
+ "_": "Прогін пачки 22.12 (main ac5f3150), сцена ж2_похорон_срібло: її репліка й записана відповідь моделі першого ходу.",
+ "репліки": [
+  {
+   "хто": "вона",
+   "текст": "похорон дідуся в четвер зранку, прикраси хочу срібні"
+  }
+ ],
+ "відповідь": {
+  "reply": "Мені дуже шкода, що не стало твого дідуся. Срібло для такого прощання пасує своєю стриманістю. Якщо хочеш, напиши, якою буде погода в четвер зранку, або просто пропусти це.",
+  "need": "case",
+  "facts": {
+   "occasion": {
+    "value": "mourning",
+    "words": [
+     1
+    ]
+   },
+   "role": {
+    "value": "mourner_close",
+    "words": [
+     1,
+     2
+    ],
+    "derived": true
+   },
+   "month": null,
+   "weekday": {
+    "value": "thursday",
+    "words": [
+     3,
+     4
+    ]
+   },
+   "weather_band": null,
+   "precipitation": null,
+   "formality": {
+    "value": "neat",
+    "words": [
+     1
+    ],
+    "derived": true,
+    "branch": "social"
+   },
+   "dress_code": null,
+   "movement": null,
+   "surface": null,
+   "duration_h": null,
+   "walk_min": null,
+   "goal": null,
+   "goal_extra": null,
+   "goal_zones": null,
+   "palette": null,
+   "intent": null
+  },
+  "stages": [
+   {
+    "place": "funeral",
+    "part_of_day": "morning",
+    "occasion": "mourning",
+    "formality": "neat",
+    "formality_branch": "social",
+    "formality_derived": true,
+    "words": [
+     1,
+     5
+    ]
+   }
+  ],
+  "wishes": [
+   {
+    "record": {
+     "kind": [
+      "jewelry"
+     ],
+     "metal_tone": [
+      "white"
+     ]
+    },
+    "words": [
+     6,
+     7,
+     8
+    ]
+   }
+  ],
+  "story": [
+   {
+    "text": "It is her grandfather's funeral.",
+    "about": "occasion",
+    "words": [
+     1,
+     2
+    ]
+   },
+   {
+    "text": "It is on Thursday.",
+    "about": "weekday",
+    "words": [
+     3,
+     4
+    ]
+   },
+   {
+    "text": "It is in the morning.",
+    "about": "stages",
+    "words": [
+     5
+    ]
+   },
+   {
+    "text": "She wants silver jewellery.",
+    "about": "wishes",
+    "words": [
+     6,
+     7,
+     8
+    ]
+   }
+  ],
+  "app_action": {
+   "intent": "not_requested"
+  }
+ }
+}
