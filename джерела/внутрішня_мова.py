@@ -3721,17 +3721,10 @@ _ОПИСИ_КЛІТИНОК = {
     # аксесуари
     "glove_sleeve_length": ("довжини рукавичок і рукавів узгоджені",
                             "glove length and sleeve length are one decision (K-GLV-02)"),
-    "tights_density": ("щільність колгот відповідає щільності решти тканин",
-                       "the density of the tights matches the fabric weight of the day (K-HOS-01)"),
-    "tights_link": ("колготи поєднують взуття з нижньою частиною образу",
-                    "tights are a link of «shoes – leg – bottom», not a separate choice (K-HOS-02)"),
     "jewelry_scale": ("розмір прикрас пасує твоїм рисам",
                       "the scale of the jewelry repeats the scale of her features (K-JEW-02)"),
     "necklace_off_neckline": ("край намиста помітно відділений від краю вирізу",
                               "the edge of a necklace does not coincide with the edge of the neckline (K-JEW-01)"),
-    "accessory_edge_placement": ("край прикраси вдало лежить відносно вигину тіла",
-                                 "the edge of an accessory does not sit on a curve of the body where it can go "
-                                 "elsewhere (K-EDG-01, K-ACC-04)"),
     "price_per_combinations": ("ціна речі виправдана кількістю поєднань із нею",
                                "the price is divided by the combinations the item enters (K-PRC-01)"),
     "repairable_shoes": ("взуття можна ремонтувати й довше носити",
@@ -3770,8 +3763,8 @@ _ОПИСИ_КЛІТИНОК = {
     "B6": "not_same_for_anyone", "B7": "passport_from_talk", "P1": "face_colour_in_windows",
     "P2": "colours_in_her_pairings", "P3": "print_dominant_hers", "P4": "off_palette_has_carrier",
     "P5": "grey_hair_eyes_lead", "P6": "context_keeps_edge_colour", "P7": "face_colour_eye_side",
-    "P8": "scheme_chosen", "P9": "soft_palette_drama_by_lightness", "A1": "glove_sleeve_length", "A2": "tights_density", "A3": "tights_link",
-    "A4": "jewelry_scale", "A5": "necklace_off_neckline", "A6": "accessory_edge_placement",
+    "P8": "scheme_chosen", "P9": "soft_palette_drama_by_lightness", "A1": "glove_sleeve_length",
+    "A4": "jewelry_scale", "A5": "necklace_off_neckline",
     "A7": "price_per_combinations", "A8": "repairable_shoes", "A9": "refusal_reason_physical",
     "A10": "glasses_in_chroma", "A11": "jewelry_kind_asked", "A12": "accent_surfaces_differ",
     "A13": "weather_withstood", "A14": "metal_is_surface", "K-CLR-02": "face_contrast"}
