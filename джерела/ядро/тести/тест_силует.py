@@ -25,7 +25,7 @@ class СилуетКартки(unittest.TestCase):
         if "f1" in опора:
             опора["f1"] = "item"
         відп = {"text": [{"about": опора, "says": "Поділ пальта веде погляд уздовж фігури."}],
-                "advice": [{"about": {"f1": "item"}, "says": "Носи пальто розстебнутим."}], "names": {}, "unknown": []}
+                "advice": [{"about": {"f1": "item"}, "says": "Носи пальто розстебнутим."}], "unknown": []}
         склад = SimpleNamespace(образ="o1", речі=({"н": "coat"},))
         опис = розбір.текст_картки({"текст": json.dumps(відп, ensure_ascii=False)}, межа, склад, 1)
         return межа.факти, опис
@@ -110,9 +110,9 @@ class СилуетКартки(unittest.TestCase):
         порада = {"about": {річ_: "item"}, "says": "Носи пальто розстебнутим."}
 
         def текст(text, advice, перша=None):
-            відп = {"text": text, "advice": advice, "names": {}, "unknown": []}
+            відп = {"text": text, "advice": advice, "unknown": []}
             попередня = None if перша is None else {"текст": json.dumps(
-                {"text": перша[0], "advice": перша[1], "names": {}, "unknown": []}, ensure_ascii=False)}
+                {"text": перша[0], "advice": перша[1], "unknown": []}, ensure_ascii=False)}
             опис = розбір.текст_картки({"текст": json.dumps(відп, ensure_ascii=False)}, межа, склад, 1 + bool(перша),
                                        попередня=попередня)
             return ({де: [р["says"] for р in опис.речення[де]] for де in ("text", "advice")},
