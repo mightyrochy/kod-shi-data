@@ -1,0 +1,28 @@
+{
+ "версія": 1,
+ "запит": {
+  "model": "claude-sonnet-5-5",
+  "max_tokens": 4000,
+  "messages": [
+   {
+    "role": "user",
+    "content": [
+     {
+      "type": "text",
+      "text": "{\"task\": {\"role\": \"You are a personal stylist. Put together one outfit for her case.\", \"rules\": [\"Items one per line, garments first, then shoes and accessories: what it is, cut, length, color with its hex code, fabric.\", \"An outer layer only when the weather needs it; in the warm or hot band there is none.\", \"Last, why this outfit works, in 3–4 sentences.\"], \"limits\": [\"Do not name lightness numbers, body measurements or height in numbers, or body-type labels, and do not say you had limits.\", \"The answer is plain text laid out as the rules say, not JSON.\"], \"language\": \"English\", \"answer\": \"OUTFIT_TEXT\", \"input\": [\"\\\"case\\\" — her case: the occasion, where and when, the weather, the dress code, her wishes and refusals — as codes, her own words as quotes; do not take an item that goes against her refusals or her words\", \"\\\"goal_zones\\\" — the body zones she wants to draw the eye away from, with any goal; keep these zones quiet; the rest of the look follows goal\", \"\\\"person\\\" — facts about her from her photo and measurements, without conclusions: colors in hex (one per measurement), sizes in cm\"]}, \"case\": {\"her_day_in_words\": \"She has a date at a restaurant. It is in the evening, at 19:30.\", \"goal\": \"not_said\", \"goal_priorities\": \"not_said\", \"goal_zones\": \"not_said\", \"intent\": [], \"wishes\": \"not_said\", \"refusals\": \"not_said\", \"jewelry\": \"not_said\", \"makeup\": \"not_said\", \"palette_scheme\": {\"value\": \"triad\", \"source\": \"форма\"}, \"named_items\": [], \"day\": {\"occasion\": {\"value\": \"date\", \"source\": \"її_слова\"}, \"role\": \"unknown\", \"month\": \"unknown\", \"weekday\": \"unknown\", \"weather_band\": {\"value\": \"frost\", \"source\": \"дата\"}, \"wind_band\": \"unknown\", \"precipitation\": \"unknown\", \"movement\": \"unknown\", \"walk_min\": \"unknown\", \"surface\": \"unknown\", \"duration_hours\": \"unknown\", \"season\": {\"value\": \"winter\", \"source\": \"дата\"}, \"light\": {\"value\": \"evening\", \"source\": \"код\", \"from\": [\"stages.part_of_day\"]}, \"salt\": \"unknown\", \"dress_code\": \"unknown\", \"weather_band_range\": \"-8 to below 2 C\", \"stages\": [{\"place\": \"restaurant_casual\", \"outdoors\": \"unknown\", \"part_of_day\": \"evening\", \"source\": \"її_слова\", \"occasion\": \"date\", \"stage\": 0, \"formality_range\": \"smart\", \"formality_branch\": \"social\"}], \"place\": \"restaurant_casual\", \"unknown\": [\"role\", \"month\", \"weekday\", \"wind_band\", \"precipitation\", \"movement\", \"walk_min\", \"surface\", \"duration_hours\", \"salt\", \"dress_code\"]}}, \"person\": {\"skin_hex\": \"#b48e77\", \"hair_hex\": \"#716051\", \"eyes_hex\": \"#65663d\", \"height_cm\": 168, \"girths_cm\": {\"shoulders\": 98, \"bust\": 92, \"waist\": 74, \"hips\": 99}}}"
+     }
+    ]
+   }
+  ],
+  "temperature": 1
+ },
+ "відповідь": {
+  "status": 200,
+  "contentType": "application/json",
+  "headers": {
+   "x-model": "claude:sonnet"
+  },
+  "body": "{\"content\":[{\"type\":\"text\",\"text\":\"Dress: knit midi dress with a softly draped V-neck, long sleeves and a gently defined waist, skirt skimming to mid-calf; deep plum #5E2A4E; fine merino wool.\\n\\nCoat: long wrap coat with a wide shawl collar and tie belt, ending below the dress hem; dark forest green #1F3D2F; dense wool with cashmere and an insulating lining.\\n\\nTights: opaque, full-length; deep plum #4A213E; warm fleece-lined knit.\\n\\nBoots: knee-high, sleek close shaft, almond toe, low block heel with a grippy rubber sole, shaft meeting the dress under the hem; dark chocolate #3B2A22; smooth leather with a warm lining.\\n\\nScarf: long and soft, worn loosely draped; muted ochre #B8862F; cashmere.\\n\\nGloves: wrist-length, slim cut; dark chocolate #3B2A22; leather with cashmere lining.\\n\\nBag: small structured shoulder bag with a short strap; dark forest green #1F3D2F; smooth leather.\\n\\nEarrings: small drops; warm gold #C2A15A; polished gold-tone metal.\\n\\nThe outfit is built on a triad of plum, green and ochre, all softened and deep so they feel rich for a winter evening and sit warmly with your hair, eyes and skin. The draped knit dress is relaxed enough for a casual restaurant yet polished enough to read clearly as a date. Indoors, the V-neck and gold drops bring attention up to your face across the table. On the way there, the long coat, lined boots, fleece tights and cashmere layers keep you warm in the frost without giving up the elegant line.\"}],\"usage\":{\"input_tokens\":2277,\"output_tokens\":557},\"stop_reason\":\"end_turn\"}",
+  "секунд": 5.22
+ }
+}
