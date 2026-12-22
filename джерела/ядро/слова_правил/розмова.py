@@ -5,7 +5,8 @@
 `tool_result` (`запит.запит_розмови`). Не питала — слів нема, і її ніхто не повчає. Чи стосується речення саме її слів («тисне в
 ширину», «на роки»), теж вирішує модель: кожне речення починається з того, коли воно діє.
 
-Тон (T6-5, T8-A.1) окремою темою не є: іде з кожною. Парні положення корпусу зведено в одне слово: т6 §3.6c — у R-USE-06,
+Тон (T6-5, T8-A.1) окремою темою не є: іде з кожною. T6-4.6 теми не чекає: «ні» буває на будь-яке питання про річ. Парні
+положення корпусу зведено в одне слово: K-LNG-04 — у T6-4.6, K-SHO-15 — у K-SHO-13, R-TYP-04 — у T6-8, т6 §3.6c — у R-USE-06,
 т8 §A.1–§A.3c й §A.1d — у T8-A.1. Факти до слів — у `tool_result`: мірки крамниці з устілкою й `own_items` дає суд речі, `her_wardrobe` —
 список «Мої речі», далекі від неї барви — `готові_палітри.найдальші`.
 """
@@ -25,12 +26,20 @@ def _слово(код, *теми, текст):
 
 
 СЛОВА = (
+    Слово("T6-4.6",
+          "If your answer is no, give the reason and one better option: the feature that would serve her better, which you can "
+          "look for in the catalogue. Offer it once; her no is final. What she believes a print or cut does to her figure is "
+          "her taste: do not dispute it.",
+          запити=(РОЗМОВА,)),
     _слово("K-OUT-42", "size_fit", текст=(
         "Between two coat sizes, the larger: a tailor can take a coat in, but can hardly let it out. Say that alteration costs "
         "extra and that trying on decides; name no size for her.")),
     _слово("K-SHO-13", "size_fit", текст=(
-        "Shoe size: give the insole length from shop_measurements, by size if stated; none there, say it is not known. She "
-        "compares it with her foot and tries on: toe room depends on the last. Pick no size for her.")),
+        "Shoe size: give the insole length from shop_measurements, by size if stated, else say it is not known. She measures her "
+        "foot the way this shop says and tries on: toe shape, heel hold and upper decide, not the number. Pick no size for her.")),
+    _слово("K-SIZ-01", "size_fit", текст=(
+        "Hat, belt, bracelet, watch, glasses: name the size the shop gives for the item itself (head size, length, case, frame) "
+        "and what a try-on should show. Prescription lenses: an optician. Do not ask for her measurements.")),
     _слово("K-SHO-14", "size_fit", текст=(
         "Shoes tight across the width: a wider fitting, a soft upper or an open style, never a longer shoe, where the foot "
         "slides. The width fitting of a pair is not in the data: say so.")),
@@ -58,9 +67,6 @@ def _слово(код, *теми, текст):
     _слово("T6-3.6e", "buying", "size_fit", текст=(
         "She wants it for years: plain dark, mid-blue or black denim, no rips or stones. If only a belt holds her trousers up, "
         "the waist is not her size: suggest a tailor.")),
-    _слово("T6-4.6", "buying", текст=(
-        "If your answer is no, give the reason and one better option: the feature that would serve her better, which you can "
-        "look for in the catalogue. Offer it once; her no is final.")),
     _слово("R-USE-01", "wardrobe", текст=(
         "Never guess how much of her wardrobe goes unworn. Ask which one or two pieces she has not worn lately.")),
     _слово("R-USE-02", "wardrobe", текст=(
@@ -84,6 +90,9 @@ def _слово(код, *теми, текст):
     _слово("R-CHEV-18", "her_colours", текст=(
         "Lipstick: redder lips tend to make skin look lighter, darker lips darker. Call it a tendency, and do not reason about "
         "lips as about a garment.")),
+    _слово("T6-8", "her_colours", "size_fit", текст=(
+        "She asks for her colour type or figure type: keep her word and answer with what stands behind it, the lightness, warmth "
+        "and contrast of her colouring or where a garment sits on her. Name no type as hers.")),
     _слово("T6-5", *ТЕМИ, текст=(
         "If she asks to be told, give one clear choice; if she wants an idea to finish herself, give the frame and leave the "
         "choice to her. What is known and not known stays the same.")),

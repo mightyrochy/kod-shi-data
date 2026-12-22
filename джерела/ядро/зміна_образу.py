@@ -75,6 +75,14 @@ def _відмови_дротом(відмови, слоти):
 
 _ПРАВИЛО_ВІДМОВ = ("replacement.refused lists what she has turned down in this outfit and why. The new item should be "
                    "better in exactly that respect.")
+# K-END-02: «муляє» — не «не подобається». Доречне, коли є її слова або чип «зручність».
+_ПРАВИЛО_ФІЗИЧНОГО = ("If she says the old item pinches, slips, catches, is heavy or needs constant adjusting, the new one must "
+                      "lack the feature that causes it; another colour of the same is no answer.")
+
+
+def _правила_причини(слова, відмови):
+    return [*([_ПРАВИЛО_ВІДМОВ] if відмови else []),
+            *([_ПРАВИЛО_ФІЗИЧНОГО] if слова or any("comfort" in в["why"] for в in відмови) else [])]
 
 
 def _відповідники(пул, каталог, образ, слот, відхилені):
@@ -173,7 +181,7 @@ def вибір(образ, пул, рядки, ситуація, профіль,
                       *(["Without the old item the outfit also needs the kind in completing. Choose the two new pieces "
                          "together: also is the number (n) of one item from completing.fits for your candidate."]
                         if пари else []),
-                      *([_ПРАВИЛО_ВІДМОВ] if відмови else []),
+                      *_правила_причини(слова, відмови),
                       "Return a JSON object with the exact number (n) of one candidate, or null if none suits her."],
         },
         "case": запит._випадок(ситуація),
@@ -239,7 +247,7 @@ def вигадана(образ, сід, ситуація, профіль, мо�
             "role": "Describe one new item to replace the indicated piece in the outfit you styled.",
             "rules": ["Keep every other item and follow her request and the kind of item in replacement.",
                       *(["Items in replacement.leaves_with_old go out together with the old one."] if зняті else []),
-                      *([_ПРАВИЛО_ВІДМОВ] if відмови else []),
+                      *_правила_причини(слова, відмови),
                       f"Return is_outfit: yes and {скільки}",
                       "If no replacement suits her, return is_outfit: no and an empty items list."],
         }, модель),
