@@ -8,11 +8,11 @@
 """
 import statistics
 from collections import defaultdict
-from колір_простір_перетворення import lch, de00
-from колір_простір_стеля import c_max
+from ядро.вимір_кольору import lch, de00
+from ядро.вимір_кольору import c_max
 from колір_тон import in_arc as _in_arc
 import колір_тон as _КТ
-from колір_простір_перетворення import lab_з_lch
+from ядро.вимір_кольору import lab_з_lch
 from колір_річ import нейтраль
 import колір_відношення as _КВ
 import колір_річ as _КР

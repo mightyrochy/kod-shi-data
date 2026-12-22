@@ -307,6 +307,128 @@ class Н4(unittest.TestCase):
                                {"name": "looks", "args": {}},
                                {"name": "looks", "args": {"id": "стенд-збережений-2#0"}}])
 
+    def test_підготовка_основи_іншої_гами_і_вибір_із_переліку(self):
+        """#6669: підготовка доступна й за відкритого ряду; після неї ключ — лише з наданого переліку, відкинутий виклик
+        має повний повтор, а відповідь без виклику — слова моделі, не збій."""
+        import conversation_tools
+        from ядро import договір_розмови
+
+        репліка = "Хочу приглушену гаму й сіруватий синій"
+        гами = [{"ід": ід, "частина": "gamut"} for ід in ("середні", "приглушені")]
+        підготовка = {"gamut": "приглушені", "prepare_base": True}
+        вибір = {"gamut": "приглушені", "base": "grayish_blue"}
+
+        def хід(база=None, *, підготовлено=False, історія=()):
+            """Створює той самий хід із переліком, що його надав екран."""
+            перелік = гами + ([{"ід": база, "частина": "base"}] if база else [])
+            return ч1.хід({"репліки": [*історія, *її(репліка)], "дата": "2026-12-20",
+                            "модель": {"вікно": 128_000, "межа_повідомлень": 100_000, "вихід": 1_000},
+                            "інструменти": conversation_tools.для_ядра(
+                                {"палітра": перелік, "палітра_підготовлена": підготовлено})})
+
+        def відповідь(аргументи, слова=(1, 2)):
+            """Формує записану відповідь моделі на прохання про палітру."""
+            return {"текст": json.dumps({"reply": "Гаразд.", "need": "none", "facts": {}, "app_action": {
+                "intent": "requested", "words": list(слова),
+                "tool": {"name": "set_palette", "args": аргументи}}})}
+
+        for база in (None, "moderate_blue"):
+            with self.subTest(база=база):
+                г = хід(база)
+                self.assertEqual(next(г).вид, "розмова")
+                with self.assertRaises(StopIteration) as кінець:
+                    г.send(відповідь(підготовка))
+                _, збій, частини = кінець.exception.value
+                self.assertIsNone(збій)
+                self.assertEqual(частини["tool"]["args"], підготовка)
+
+        for аргументи in (dict(вибір, base="arbitrary_blue"), підготовка, dict(вибір, prepare_base=True)):
+            for виправлено in (True, False):
+                with self.subTest(відкинуто=аргументи, виправлено=виправлено):
+                    г = хід("grayish_blue", підготовлено=True)
+                    next(г)
+                    повтор = json.loads(г.send(відповідь(аргументи)).модель["messages"][0]["content"])
+                    self.assertTrue(повтор["retry"]["rejected"][0]["field"].startswith("app_action"))
+                    with self.assertRaises(StopIteration) as кінець:
+                        г.send(відповідь(вибір if виправлено else аргументи))
+                    _, збій, частини = кінець.exception.value
+                    self.assertEqual(збій is None, виправлено)
+                    self.assertEqual(частини.get("tool"), {"name": "set_palette", "args": вибір} if виправлено else None)
+                    self.assertEqual("основу_не_прийнято" in частини, not виправлено)
+
+        for текст in (json.dumps({"reply": "Раджу сіруватий синій.", "need": "none", "facts": {},
+                                  "app_action": {"intent": "not_requested"}}),
+                      відповідь({"base": "grayish_blue"})["текст"], відповідь({"gamut": "приглушені"})["текст"]):
+            with self.subTest(прийнято=текст):
+                г = хід("grayish_blue", підготовлено=True)
+                next(г)
+                with self.assertRaises(StopIteration) as кінець:
+                    г.send({"текст": текст})
+                _, збій, частини = кінець.exception.value
+                self.assertIsNone(збій)
+                self.assertTrue(частини["reply"])
+                self.assertNotIn("основу_не_прийнято", частини)
+
+        історія = []
+        for і in range(75):
+            історія += її(f"розповідаю далі про свій день номер {і}, " + "і ще трохи слів про погоду та дорогу " * 10)
+            історія.append({"хто": "стилістка", "текст": "Записала."})
+        останні_слова = len(договір_розмови.слова_її(історія).межі) + 1
+        for підготовлено, база, аргументи in ((False, None, підготовка), (False, "moderate_blue", підготовка),
+                                             (True, "grayish_blue", вибір)):
+            with self.subTest(зведення_з_рядом=база):
+                г = хід(база, підготовлено=підготовлено, історія=історія)
+                self.assertEqual(next(г).вид, "зведення")
+                з = г.send({"текст": "Вона розповідала про погоду й дорогу."})
+                self.assertEqual(з.вид, "розмова")
+                self.assertIn("Вона розповідала про погоду й дорогу.", з.модель["messages"][0]["content"])
+                self.assertLessEqual(з.розмір["messages_utf16_units"], 100_000)
+                with self.assertRaises(StopIteration) as кінець:
+                    г.send(відповідь(аргументи, (останні_слова, останні_слова + 1)))
+                _, збій, частини = кінець.exception.value
+                self.assertIsNone(збій)
+                self.assertEqual(частини["tool"]["args"], аргументи)
+
+    def test_підготовлений_хід_палітри_доповнює_записи(self):
+        """Друга відповідь тієї самої репліки дістає вже прийнятий день і записує нові поля (#6671)."""
+        import conversation_tools
+
+        дата = "2026-12-20"
+        репліки = її("Дощ. Беру собаку. Їду на таксі. Хочу приглушену гаму й сірувату основу")
+        початкова = ч1.порожня(дата)
+        гама = {"ід": "приглушені", "частина": "gamut"}
+
+        def хід(день, аргументи, екран, **дані):
+            """Проводить відповідь на тій самій репліці через звичайний читач ядра."""
+            г = ч1.хід({"дата": дата, "репліки": репліки, "ситуація": день.в_json(),
+                        "інструменти": conversation_tools.для_ядра(екран)})
+            з = next(г)
+            в = {"reply": "Гаразд.", "need": "none", "app_action": {
+                "intent": "requested", "words": [7, 8, 9, 10, 11, 12],
+                "tool": {"name": "set_palette", "args": аргументи}}, **дані}
+            with self.assertRaises(StopIteration) as кінець:
+                г.send({"текст": json.dumps(в)})
+            return json.loads(з.модель["messages"][0]["content"]), кінець.exception.value
+
+        опади = {"value": "rain", "words": [1]}
+        опис = [{"text": "She is taking her dog with her.", "about": "other", "words": [2, 3]}]
+        _, (перша, збій, частини) = хід(початкова, {"gamut": "приглушені", "prepare_base": True},
+                                     {"палітра": [гама]}, facts={"precipitation": опади}, story=опис)
+        self.assertIsNone(збій)
+        self.assertTrue(частини["tool"]["args"]["prepare_base"])
+        екран = {"палітра": [гама, {"ід": "grayish_blue", "частина": "base"}], "палітра_підготовлена": True}
+        вибір = {"base": "grayish_blue", "gamut": "приглушені"}
+        рух = {"value": "sit", "words": [4, 5, 6]}
+        for дані in ({"facts": {"movement": рух}}, {"facts": {"movement": рух, "precipitation": опади}, "story": опис}):
+            with self.subTest(повторено="story" in дані):
+                тіло, (друга, збій, частини) = хід(перша, вибір, екран, **дані)
+                self.assertIn("Дощ", json.dumps(тіло["situation_so_far"], ensure_ascii=False))
+                self.assertIsNone(збій)
+                self.assertEqual(друга.сказала["опади"], перша.сказала["опади"])
+                self.assertEqual(друга.сказала["опис_дня"], перша.сказала["опис_дня"])
+                self.assertEqual(друга.сказала["рух"].значення, "sit")
+                self.assertEqual(частини["tool"]["args"], вибір)
+
     def test_ожеледиця_її_словом_поверхня_лід(self):
         """ФАКТИ-ДНЯ п.9 (наряд Суд-наново, тема 10): ризик ожеледиці — факт лише з поверхні Ситуації, а поверхня
         не мала значення для льоду, і «ожеледиця» лишалась тільки в описі дня. Тепер `surface` має код `ice`: договір
@@ -759,8 +881,8 @@ class Н4(unittest.TestCase):
                             "фото": с["фото"], "інструменти": conversation_tools.для_ядра(обмін["екран"])})
                 тіло = next(г).модель["messages"][0]["content"]
                 тіло = json.loads(тіло if isinstance(тіло, str) else тіло[0]["text"])
-                self.assertTrue(any(п.startswith("A thing she names: hers is yes when she speaks of it as a given of "
-                                                 "her day") for п in тіло["task"]["rules"]))
+                self.assertTrue(any("A thing she names: hers is yes when she speaks of it as a given of her day" in п
+                                    for п in тіло["task"]["rules"]))
                 try:
                     г.send({"текст": с["відповідь"]})
                 except StopIteration as кінець:
@@ -1021,9 +1143,10 @@ class Н4(unittest.TestCase):
             репліки += її(f"розповідаю далі про свій день номер {і}, " + "і ще трохи слів про погоду та дорогу " * 10)
             репліки.append({"хто": "стилістка", "текст": "Записала."})
         репліки += її("а ще йду по асфальту")
-        # вікно 12,5 тис. (12 тис., поки правило знака й підтону не доросло до слова форми, #6606): один запит розмови несе й договір тексту їй, потреби й інструментів (наряд
+        # вікно 13 тис. (12 тис., поки правило знака й підтону не доросло до слова форми, #6606; 12,5 — до правил
+        # #6685, #6725 і #6776): один запит розмови несе й договір тексту їй, потреби й інструментів (наряд
         # Розмова-одне-розуміння) — у 8 тис. після зведення лишалось менше за одну репліку
-        модель = {"вікно": 12_500, "вихід": 1_000}
+        модель = {"вікно": 13_000, "вихід": 1_000}
         відповідь = ситуації._в({"surface": {"value": "asphalt", "quote": "по асфальту"}})
         с, збій, запити = прогнати(репліки, [{"текст": "Вона йде на роботу пішки, говорила про погоду й дорогу."},
                                              {"текст": відповідь}], попередня, модель=модель)
@@ -1201,7 +1324,7 @@ class Н4(unittest.TestCase):
 
         речі = [{"ід": "ф1", "назва": "спідниця", "слот": "низ", "закріплена": True, "фото": "ф1", "колір": "синій",
                  "матеріал": "вовна"}]
-        її = знання.її_речі(речі)
+        її = знання.її_речі(ч1.речі_з_фото(ч1.порожня(ситуації.ДАТА), речі, ситуації.ДАТА))
         self.assertEqual(її, ({"id": "її-ф1", "name": "спідниця", "color": "blue", "fabric": "wool",
                               "photo": False},))
         for рука in (3, 4):
