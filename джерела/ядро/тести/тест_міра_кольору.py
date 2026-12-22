@@ -1,5 +1,5 @@
-"""Міра кольору на справжніх записах каталогу (#6919): тон блоку ISCC–NBS — його центр (K-COL-11, K-PAL-04), гучне лічать
-за речами (K-COL-02), спільний тон — L*×C* (R-COL-14), родину білих і сірих каже підтон у назві блоку (K-COL-06)."""
+"""Міра кольору на справжніх записах каталогу (#6919): тон блоку ISCC–NBS — його центр (K-COL-11, K-PAL-04), гучне
+лічать за речами (K-COL-02), спільний тон — L*×C* (R-COL-14), родину білих і сірих каже підтон у назві блоку (K-COL-06)."""
 import json
 import unittest
 from pathlib import Path
@@ -21,11 +21,11 @@ def _речі(*іди):
             for ід in іди]
 
 
-def _заява(код, *іди):
+def _заява(код, *іди, день=None):
     """Адреси речей заяви `код` про цей склад; заяви нема — None. Верхній шар розстебнуто: верх під ним видно."""
     носіння = {"верх": {"visible_under_coat": "yes"}, "верхній_шар": {"unbuttoned": "yes"}}
     видно = {ід: носіння[_ЗАПИСИ[ід]["місце"]] for ід in іди if _ЗАПИСИ[ід]["місце"] in носіння}
-    вимір = барви_образу.виміряти(_речі(*іди), _день(), 0, видно)
+    вимір = барви_образу.виміряти(_речі(*іди), день or _день(), 0, видно)
     return next((set(адреси) for назва, _, адреси, _ in вимір.заяви if назва == код), None)
 
 
@@ -71,6 +71,14 @@ class ГучніРечі(unittest.TestCase):
         іди = (костюм, "ж53-b3549671b7d032fe34c6@welfare.ua", "ж53-85f03f8887bb7073561f@theoriginals.com.ua")
         self.assertEqual(_заява(барви_образу.ГУЧНІ, *іди), set(іди))
 
+    def test_її_тональна_схема_не_вада(self):
+        # deep_purplish_blue двічі й vivid_blue: три гучні речі, та «тон у тон» обрала вона
+        іди = ("ж-00540@brenda.ua", "ж-10110@favoriteshoes.com.ua", "ж-08657@likeangel.com.ua")
+        for автор, очікувано in (("her", None), ("stylist", set(іди))):
+            with self.subTest(автор):
+                день = _день(схема=Схема("tonal", автор=автор))
+                self.assertEqual(_заява(барви_образу.ГУЧНІ, *іди, день=день), очікувано)
+
     def test_темно_бура_не_гучна(self):
         self.assertFalse(барви_образу.гучний("deep_reddish_brown"))
         self.assertTrue(барви_образу.гучний("deep_red"))
@@ -78,14 +86,16 @@ class ГучніРечі(unittest.TestCase):
 
 class СпільнийТон(unittest.TestCase):
     def test_одна_світлота_й_насиченість(self):
-        пара = ("ж-13733@wearme.ua", "ж53-1431b9b64dfc34d914af@25union.com.ua")  # pale_purplish_pink, pale_yellowish_pink
+        # pale_purplish_pink, pale_yellowish_pink
+        пара = ("ж-13733@wearme.ua", "ж53-1431b9b64dfc34d914af@25union.com.ua")
         self.assertEqual(_заява(барви_образу.ТОН, *пара), set(пара))
         пара = ("ж-16746@wearme.ua", "ж-07147@feelyou.com.ua")  # deep_bluish_green, deep_purplish_blue
         self.assertEqual(_заява(барви_образу.ТОН, *пара), set(пара))
 
     def test_різна_світлота_не_спільний_тон(self):
         for пара in (
-                ("ж53-68f43092f6a7042ec6b6@cooshwear.com", "ж53-34266b36602bd7fb5eed@maxa.ua"),  # vivid_red, strong_yellow
+                # vivid_red, strong_yellow
+                ("ж53-68f43092f6a7042ec6b6@cooshwear.com", "ж53-34266b36602bd7fb5eed@maxa.ua"),
                 ("ж-17205@wearme.ua", "ж-08447@cooshwear.com"),  # light_pink, light_yellow
                 ("ж-03036@solmar.com.ua", "ж-05660@vilni.store")):  # pale_blue, dark_grayish_blue
             with self.subTest(пара):
