@@ -45,7 +45,7 @@ class ЗадумТканини(TestCase):
         self.assertEqual([н for н, _ in заяви], [(1,), (2,)])
         for (_, дані), роль in zip(заяви, ("hold_shape", "flow")):
             self.assertEqual(дані["факти"]["material_role"], роль)
-            self.assertIn("ліні", величини.слова("material_role_conflict", дані["факти"]))
+            self.assertIsNone(величини.слова("material_role_conflict", дані["факти"]))  # задум стилістки (#6778)
             self.assertEqual(дані["регістр"], "репліка")
             self.assertFalse(дані["вага"] or дані["сила"] or дані["ремонт"])
         self.assertNotIn("material_role_conflict", величини.З_РЕМОНТОМ)
