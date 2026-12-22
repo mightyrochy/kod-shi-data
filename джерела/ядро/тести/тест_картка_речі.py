@@ -2,7 +2,7 @@
 import json
 import unittest
 
-from ядро import запис as З, картка_речі as К, записи_речей
+from ядро import запис as З, картка_речі as К, записи_речей, під_день
 from ядро.item_record import decode, encode
 from ядро.назва_з_запису import назва
 from ядро.річ import читати, частини
@@ -53,7 +53,7 @@ class КарткаРечі(unittest.TestCase):
             місце = next(м for м in З.ПОЛЯ[поле]["де"] if м != "комплект")
             place = next(к for к, м in К._МІСЦЯ.items() if м == місце)
             for код in форма["коди"]:
-                сказано = [код] if питання["скільки"] == "any" else код
+                сказано = код if питання["скільки"] == "one" else [код]
                 if "частини" in питання:
                     сказано = [{питання["частини"][0]: код}]
                 решта = {"print": {"print_motif": ["floral"]}, "settings": {"settings_what": ["clear_stone"]}}.get(поле, {})
@@ -108,6 +108,25 @@ class КарткаРечі(unittest.TestCase):
                 self.assertEqual((), р.збої)
                 self.assertEqual(чекаємо, [м.get("part") for м in р.код["colour_placements"].значення])
 
+    def test_її_відмова_бачить_сумнів_голі_плечі_й_не_головний_колір_тла(self):
+        верх_чорний = [{"name": "cream", "share": 0.7, "on": "body"}, {"name": "black", "share": 0.3, "on": "body"}]
+        рисунок = [{"name": "cream", "share": 0.7, "on": "body"}, {"name": "black", "share": 0.3, "on": "pattern"}]
+        двічі = [{"name": "black", "share": 0.5, "on": "body"}, {"name": "cream", "share": 0.3, "on": "body"},
+                 {"name": "black", "share": 0.2, "on": "trim"}]
+        великий = {"print_motif": ["floral"], "print_scale": ["medium", "large"]}
+        for відмова, поля, знято in (
+                ({"зона": ["neckline"]}, {"neckline_depth": ["collarbone", "bust"]}, "зона"),
+                ({"зона": ["neckline"]}, {"neckline_depth": "collarbone"}, None),
+                ({"зона": ["shoulders"]}, {"sleeve_length": "strapless", "neckline_shape": "straight"}, "зона"),
+                ({"зона": ["belly"]}, {"length": ["underbust", "waist"]}, "зона"),
+                ({"ознака": ["large_print"]}, великий, "принт"),
+                ({"колір": ["black"]}, {"colours": верх_чорний}, "колір"),
+                ({"колір": ["black"]}, {"colours": рисунок}, None),
+                ({"колір": ["black"]}, {"colours": двічі}, "колір")):
+            with self.subTest(відмова=відмова, поля=поля):
+                р = річ({**відповідь("top", "top"), **поля})
+                self.assertEqual(((), знято), (р.збої, під_день.відмова(р, відмова)))
+
     def test_вид_двох_місць_і_вид_власним_словом_беруть_місце_з_відповіді(self):
         for place, kind, місце in (("bracelet", "chain", "браслет"), ("collar_necklace", "chain", "кольє"),
                                    ("scarf", "shawl", "шарф"), ("top", "skirt", "низ")):
@@ -141,6 +160,10 @@ class КарткаРечі(unittest.TestCase):
         self.assertTrue(К.прочитати({"items": [без_каблука]}), "каблука в сукні ніхто не питає")
         остання = К.прочитати({"items": [без_довжини]}, остання=True)
         self.assertNotIn("length", остання[0], "більше не питаємо — пропущене невідоме, а річ є")
+        свій_колір = К.прочитати({"items": [{**СУКНЯ, "colours": [{"name": "moon", "share": 1}]}]}, остання=True)
+        self.assertEqual("moon", свій_колір[0]["colour"][0]["shade"], "назва поза переліком — слово моделі, а річ є")
+        with self.assertRaises(ValueError):
+            К.прочитати({"items": [{**СУКНЯ, "colours": None}]}, остання=True)
 
     def test_код_у_зайвій_обгортці_той_самий_код(self):
         for сказано in ("light", ["light"], [{"warmth": "light"}], [["light"]]):

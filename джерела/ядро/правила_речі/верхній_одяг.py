@@ -148,7 +148,7 @@ def _рух_рук(річ, д):
     return None
 
 
-_БЕЗ_РУКАВА = frozenset(("straps", "sleeveless"))
+_БЕЗ_РУКАВА = frozenset(("strapless", "straps", "sleeveless"))
 _ВІЛЬНИЙ_КРІЙ = frozenset(("relaxed", "oversized"))
 
 
