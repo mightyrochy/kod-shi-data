@@ -491,12 +491,6 @@
     <p class="підказка" id="обр-межі" style="display:none"></p>
     <!-- ЩО ВОНА ВІДХИЛИЛА ДОТИКОМ І ЯК ЦЕ ПОВЕРНУТИ -->
     <p class="підказка" id="обр-не-ця" style="display:none"><span id="обр-не-ця-текст"></span><button class="текст" id="обр-не-ця-повернути" type="button">Повернути всі</button></p>
-    <div class="дії-образів">
-      <button class="текст" id="обр-змінити" type="button">Змінити сценарій</button>
-      <button class="текст" id="зб-пуск" type="button">Зібрати ще раз</button>
-      <button class="текст" id="до-бібліотеки" type="button">Усі образи ›</button>
-      <button class="текст" id="обр-сценарій" type="button" style="display:none">Відкрити сценарій цього образу</button>
-    </div>
   </div>
   <div class="пейджер" id="пейджер" hidden>
     <button type="button" class="тихо" id="пж-назад" data-крок="-1" aria-label="Попередній образ">‹</button>
@@ -505,9 +499,15 @@
   </div>
   <div id="картки"></div>
   <div class="пейджер" id="пейджер-низ" hidden>
-    <button type="button" class="тихо" id="пж-низ-назад" data-крок="-1" aria-label="Попередній образ">‹ попередній</button>
+    <button type="button" class="тихо" id="пж-низ-назад" data-крок="-1" aria-label="Попередній образ">‹</button>
     <span class="пж-лічба"><span class="пж-н">1 / 4</span><span class="пж-оц"></span><span class="пж-запис" role="status"></span></span>
-    <button type="button" class="тихо" id="пж-низ-далі" data-крок="1" aria-label="Наступний образ">наступний ›</button>
+    <button type="button" class="тихо" id="пж-низ-далі" data-крок="1" aria-label="Наступний образ">›</button>
+  </div>
+  <div class="дії-образів">
+    <button class="текст" id="обр-змінити" type="button">Змінити сценарій</button>
+    <button class="текст" id="зб-пуск" type="button">Зібрати ще раз</button>
+    <button class="текст" id="до-бібліотеки" type="button">Усі образи ›</button>
+    <button class="текст" id="обр-сценарій" type="button" style="display:none">Відкрити сценарій цього образу</button>
   </div>
 </section>
 
