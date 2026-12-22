@@ -8,7 +8,9 @@ from ядро.барви_складу import біля_обличчя, відті
 from ядро.величини import портрет, річ_проти_колориту
 from ядро.річ import читати
 from ядро.слова_правил import барви
+from ядро.тести.картки import відповідь
 from ядро.тести.тест_величина_річ_проти_колориту import _коди, _профіль, _річ, _сукня
+from ядро.тести.тест_картка_речі import річ as картка_речі
 from ядро.тести.тест_слова_барви import М_ЯКЕ, _день
 
 БІЛЯ = ("K-PAL-09", "item_colour_outside_her_palette_near_face")
@@ -34,12 +36,25 @@ class Читач(unittest.TestCase):
         for назва, запис in (("без місця", _двобарвна("black", "vivid_green", part=None)),
                              ("інше місце", _двобарвна("black", "vivid_green", part="skirt")),
                              ("кант коміра", _двобарвна("black", "vivid_green", роль="trim")),
+                             ("вишивка вирізу", _двобарвна("strong_red", "black", роль="motif")),
                              ("комір черевика", _двобарвна("black", "vivid_green", слот="взуття")),
                              ("один колір", _сукня("black", colour_placements=[
                                  {"role": "ground", "part": "collar", "shade": "vivid_green"}]))):
             with self.subTest(назва):
                 річ = читати(запис)
                 self.assertIs(біля_обличчя(річ), річ)
+
+    def test_відповідь_картки(self):
+        """Те, що пише `картка_речі` з `at_neck`: чорна сукня в горох із білим коміром."""
+        кольори = [{"name": "black", "share": 0.8, "on": "body", "at_neck": False},
+                   {"name": "white", "share": 0.12, "on": "pattern", "at_neck": False},
+                   {"name": "cream", "share": 0.08, "on": "body", "at_neck": True}]
+        р = картка_речі({**відповідь("dress", "dress"), "colours": кольори})
+        self.assertEqual(відтінки(біля_обличчя(р)), ("yellowish_white",))
+        for к in кольори:
+            к["at_neck"] = None
+        р = картка_речі({**відповідь("dress", "dress"), "colours": кольори})
+        self.assertIs(біля_обличчя(р), р)
 
     def test_назва_поза_словником_невідома_а_не_колір_решти(self):
         запис = _двобарвна("vivid_green", "black")
