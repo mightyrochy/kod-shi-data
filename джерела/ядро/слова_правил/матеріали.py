@@ -5,6 +5,7 @@ from .. import під_день, фактура
 from ..величини.схема import вхід_схеми
 from ..драбина import НОМЕР
 from ..запис import _основа
+from ..намір import прочитати
 from ..палітра_рисунка import _НА_ВИДУ_ПЛОЩІ, домінанта, колір_її, контраст_її, м_якший_за_неї, різкіший_за_неї
 from ..правила_речі import основа
 from ..рисунок import Рисунок, спостереження
@@ -12,8 +13,9 @@ from ..річ import носії
 from . import ВИБІР, РЕМОНТ, СКЛАДАННЯ, Позначка, Слово, умови
 from .умови import усі
 
-# Тканини, які читаються зимовими (K-MAT-03); літня — льон.
+# Тканини, які читаються зимовими (K-MAT-03), і груба в'язка; літня — льон.
 _ЗИМОВІ = ("tweed", "velvet", "flannel", "chunky_knit")
+_ТЕПЛІ_СМУГИ, _ХОЛОДНІ_СМУГИ = ("hot", "warm"), ("cold", "frost", "deep_frost")
 
 
 def _тканина(річ):
@@ -31,11 +33,19 @@ def _з_льону(річ):
     return _тканина(річ) == "linen" or bool(волокна) and all(волокно == "linen" for волокно, _ in волокна)
 
 
+def _зимова(річ):
+    """Зимова тканина чи груба в'язка: товстий трикотаж із великими петлями або виразним рельєфом."""
+    if _тканина(річ) in _ЗИМОВІ:
+        return True
+    return основа.код(річ, "construction") == "knit" and основа.код(річ, "thickness") == "thick" and (
+        основа.код(річ, "knit_gauge") == "coarse" or фактура.рельєф(річ) == "рельєфне")
+
+
 def _чужа_пора(д, речі):
-    """K-MAT-03: спека поруч із зимовою тканиною чи мороз поруч із льоном."""
-    if д.погода in ("hot", "warm"):
-        return any(_тканина(р) in _ЗИМОВІ for р in речі)
-    if д.погода in ("frost", "deep_frost"):
+    """K-MAT-03: спека поруч із зимовою тканиною чи холод поруч із льоном."""
+    if д.погода in _ТЕПЛІ_СМУГИ:
+        return any(map(_зимова, речі))
+    if д.погода in _ХОЛОДНІ_СМУГИ:
         return any(map(_з_льону, речі))
     return False
 
@@ -57,6 +67,14 @@ def _ошатний_чи_робочий(д, речі):
     if умови.нагода("work", "job_interview")(д, речі) or умови.назвала_стиль("quiet_luxury")(д, речі):
         return True
     return any(основа.щаблі(смуга)[0] >= НОМЕР["smart"] for _, смуга in під_день.смуги_нагоди(д))
+
+
+def _свідома_барва(д, _речі):
+    """Вона сама хоче помітного образу чи обрала насичену гаму."""
+    if прочитати(д.ситуація).помітно:
+        return True
+    схема = вхід_схеми(д.ситуація).схема
+    return схема is not None and схема.її_гама and (схема.кольори or {}).get("гама") == "насичені"
 
 
 def _великі_деталі(_д, речі):
@@ -129,21 +147,24 @@ def _тихий_рисунок(д, річ):
 
 СЛОВА = (
     Слово("K-MAT-03",
-          "Linen and seersucker read summer; tweed, velvet, flannel, chunky knit read cold: off season a mistake even if "
-          "warm enough, except in climate-controlled rooms.", _чужа_пора,
+          "Linen, seersucker read summer; tweed, velvet, flannel, chunky knit read cold: wrong off season even if warm "
+          "enough, except in climate-controlled rooms.", _чужа_пора,
           (СКЛАДАННЯ, РЕМОНТ, ВИБІР)),
     Слово("K-OUT-18",
-          "Similar wool coats: about 60-70% wool or more is usually warmer and keeps shape better. A hint, not a cutoff.",
+          "Among wool coats, 60-70% wool or more is usually warmer, keeps shape; not a cutoff.",
           _два_пальта),
     Слово("T3-17",
-          "Prefer clean finish, matte or deep surface, a complex shade, simple construction; shoes and bag equally cared "
-          "for. Never call a piece expensive or cheap.", _ошатний_чи_робочий),
+          "Prefer clean finish, simple construction, shoes and bag equally cared for. Never call a piece expensive or cheap.",
+          _ошатний_чи_робочий),
+    # т3 §17.4: «Виняток — свідомий колірний statement».
+    Слово("T3-17.4", "Prefer a matte or deep surface and a complex shade.",
+          усі(_ошатний_чи_робочий, умови.не(_свідома_барва))),
     # K-SIL-06 з K-SYS-08, п.16: рисунок, вага аксесуара й грубість фактури — проти решти видимих деталей.
     Слово("K-SIL-06",
-          "Print size, bag or jewellery mass, coarse knit, pile, quilting: in scale together, or one leads on purpose.",
+          "Print, bag, jewellery, coarse knit, pile, quilting: in one scale, or one leads on purpose.",
           _великі_деталі),
     Слово("K-COMP-06",
-          "A quiet look short of interest: texture first, smooth against raised, before another colour or print.",
+          "A quiet look short of interest: texture first, smooth against raised, before colour or print.",
           усі(_тихий_день, _гладке_й_рельєфне), (СКЛАДАННЯ,)),
     Слово("T6-3.4a", "She refused a print: for interest use two or three solid colour blocks from her palette "
           "instead, not a quieter version of that print.", _відмовилась_від_рисунка),
