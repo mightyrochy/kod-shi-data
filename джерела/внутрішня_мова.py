@@ -2148,8 +2148,10 @@ def _опис_keep_by():
                                    "neutral; there is no chroma threshold. Said only when each item there is "
                                    "surely a neutral by its record: an item whose colour may be a colour, an item "
                                    "whose record is silent, an addition from outside the catalogue, and — for the "
-                                   "jewellery places — jewellery she named herself keep it unsaid. Repair: for an "
-                                   "item named, items for the same place whose colour cannot be a neutral, each "
+                                   "jewellery places — jewellery she named herself keep it unsaid. Unsaid "
+                                   "too when the accent colour named by the plan is certainly visible on another "
+                                   "item of the outfit. Repair: for an item named, items for the same place whose "
+                                   "colour cannot be a neutral, each "
                                    "already tried in this outfit; taking one is your choice. An empty place has no "
                                    "repair: adding an item is the stylist's choice, the code does not ask for it",
     "outfit_scheme_accent_absent_no_pool_item": "the colour scheme chosen for the day gives the accent to some "
@@ -2157,7 +2159,9 @@ def _опис_keep_by():
                                                 "and the pool of this hand holds no item for those places whose "
                                                 "colour cannot be a neutral: a shortage of stock in the "
                                                 "catalogue, not a choice against the scheme — do not blame the "
-                                                "selection (values: scheme — scheme code). No repair",
+                                                "selection (values: scheme — scheme code). Unsaid when the "
+                                                "accent colour named by the plan is certainly visible on "
+                                                "another item. No repair",
     "outfit_value_flat": "the large items of the outfit (tops, bottoms, dresses, sets, outer layers) are close "
                          "in lightness and share one surface texture, so the outfit may read flat "
                          "(values: surface — the surface texture code). Close means that the typical lightness of "
