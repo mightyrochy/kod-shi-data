@@ -62,6 +62,19 @@ class Незнане(unittest.TestCase):
         self.assertTrue(_умови(_річ("a", "взуття", kind="ankle_boots"), {"підбор_до_см": 5}))
         self.assertFalse(_умови(_річ("b", "взуття", kind="ankle_boots", heel_shape="none"), {"без_підборів": True}))
 
+    def test_ознака_цілком(self):
+        """#6785: на відмову від будь-якого рисунка річ без запису про рисунок — «запис мовчить»: ні знята, ні чиста;
+        так само «не певний», однотонна вона чи з рисунком."""
+        межі = {"речі": [{"print": ["any"]}]}
+        квіти = [{"motif": "floral"}]
+        for ід, код, знята, мовчить in (("мовчить", {}, False, True), ("однотонна", {"print": "none"}, False, False),
+                                        ("квіти", {"print": квіти}, True, False),
+                                        ("не_певний", {"print": {"uncertain": ["none", квіти]}}, False, True)):
+            with self.subTest(ід):
+                рядок = _річ(ід, kind="t_shirt", **код)
+                self.assertEqual(під_день.відмова(читати(рядок), межі) == "запис", знята)
+                self.assertEqual(bool(_умови(рядок, межі)), мовчить)
+
     def test_інший_вид_не_мовчить(self):
         self.assertFalse(_умови(_річ("a", "низ", kind="trousers"),
                                 {"речі": [{"kind": ["skirt"], "length": ["mid_thigh"]}]}))
