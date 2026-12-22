@@ -2865,6 +2865,60 @@ async function звіритиПрофільБезПортрета(){
    потім свій колір — картка каже її словами: не hex губ (сторож його відкидав, і на місці рядка стояв шаблон збою
    «Підсумок твоєї нагоди не відобразився») і не значення поля «ні». Сходинку віддає підставлений міст `помади` у
    формі ендпойнта (`помада.сходинки`: hex великими, як у даних продукту). */
+async function звіритиСтатусПропозиції(){
+  розділ("Річ із пошуку каталогу: «зараз нема» — тим самим рядком, що в подробицях образу");
+  const {дом,w,d,помилки}=сторінка({url:"https://mightyrochy.github.io/kod-shi-data/показ.html#модель_мови=нема"});
+  try{
+    await чекатиСтарт(w);
+    await w.eval("створитиПрофіль()");
+    const R=w.MirrorRoom, ключ="дзеркало:речі:1:"+R.activeProfile();
+    const адреса=ід=>new URL("https://test.invalid/"+ід).href;
+    const ряд=(ід,барва,доступна)=>[ід+"@test.invalid","Пальто "+ід,"coat","верхній шар","Крамниця",100,"",барва,адреса(ід),[],"","",доступна,"2026-12-01",true];
+    /* Індекс справжній (`MirrorIndex`), підмінено лише файл каталогу. */
+    const rows=[ряд("нема","сірий",false),ряд("є","синій",true),ряд("невідомо","чорний",null),ряд("моя","білий",false)];
+    const файл=JSON.stringify({meta:{count:rows.length},rows});
+    w.fetch=async()=>new Response(файл);
+    const моя={id:"моя@test.invalid",name:"Пальто моя",shop:"Крамниця",slot:"coat",hue:"білий",price:90,url:адреса("моя")};
+    await w.писатиКв(ключ,{version:1,closet:[моя],saved:[],outfit:{name:"",id:"",side:0,sets:[[],[]]},compare:{}});
+    await w.eval("(async()=>{ПРОФІЛЬ_СТВОРЕНО=true;await писатиАктивний();})()");
+    d.querySelector("#mirror-intro[open] button")?.click();
+    R.route("сценарій");
+    const sheet=d.getElementById("mirror-sheet"), вміст=d.getElementById("mirror-sheet-content");
+    const дія=(ім,вузол=d)=>вузол.querySelector('[data-ux="'+ім+'"]');
+    const плитка=ід=>[...d.querySelectorAll('#rack-results [data-ux="rack-item"]')].find(x=>x.dataset.value===ід+"@test.invalid");
+    const рядків=()=>[...вміст.querySelectorAll("small")].filter(x=>x.textContent==="За даними крамниці, зараз нема").length;
+    const тик=()=>new Promise(r=>setTimeout(r,30));
+    await R.openScreen("features");
+    const каталог=()=>дія("catalog",d.getElementById("mirror-extras"));
+    await чекатиНа(каталог,"каталог у Можливостях");
+    каталог().click();
+    await чекатиНа(()=>плитка("моя"),"видача каталогу");
+    async function відкрити(ід){
+      R.close();плитка(ід).click();
+      await чекатиНа(()=>sheet.open&&d.getElementById("mirror-sheet-title").textContent==="Пальто "+ід,"картка «"+ід+"»");
+      await тик();
+    }
+    await відкрити("нема");
+    тест("крамниця каже «нема» — рядок є, один, над посиланням до крамниці",
+      рядків()===1&&вміст.querySelector(".studio-link")?.previousElementSibling?.textContent==="За даними крамниці, зараз нема",вміст.innerHTML);
+    for(const [ід,що] of [["є","є в крамниці"],["невідомо","наявність невідома"],["моя","річ уже в неї"]]){
+      await відкрити(ід);
+      тест(що+" — рядка нема",рядків()===0&&!!вміст.querySelector(".studio-link"),вміст.innerHTML);
+    }
+    await відкрити("нема");
+    дія("rack-own",вміст).click();
+    await чекатиНа(()=>!sheet.open,"додано до гардероба");
+    const своя=(await w.читатиКв(ключ)).closet.find(р=>р.id==="нема@test.invalid");
+    тест("«Маю цю річ» стану крамниці в гардероб не пише",своя?.url===адреса("нема")&&!("available" in своя)&&!("sourceDate" in своя),своя);
+    /* Під тим самим ід крамниця вже продає інший колір: слово про нього речі з екрана не стосується. */
+    const рядокІндексу=w.MirrorIndex.get;
+    w.MirrorIndex.get=async ід=>({...(await рядокІндексу(ід)),hue:"червоний",available:false});
+    await відкрити("є");
+    тест("у каталозі під тим самим ід інший колір — рядка нема",рядків()===0,вміст.innerHTML);
+    тест("без винятків",помилки.length===0,помилки);
+  }finally{дом.window.close();}
+}
+
 async function звіритиРядокУмовП(){
   розділ("15в. РЯДОК ПІДСУМКУ УМОВ — СЛОВАМИ ПЛИТОК, НЕ ЗНАЧЕННЯМИ ПОЛІВ (Е2-текст-жінці, п.14)");
   const {w, d, помилки} = сторінка({url: "https://mightyrochy.github.io/kod-shi-data/показ.html"});
@@ -3612,6 +3666,12 @@ async function звіритиРедакціюВидалення(){
     дійшлоДоКінця = true;
     process.exit(провалів ? 1 : 0);
   }
+  if (process.argv.includes("--статус-пропозиції")){
+    await звіритиСтатусПропозиції();
+    дійшлоДоКінця = true;
+    process.exitCode = провалів ? 1 : 0;
+    return;
+  }
   await звіритиОдинШар();
   await звіритиСлідЗбоюПоказу();
   await звіритиПриміркуЗМертвимФото();
@@ -3620,6 +3680,7 @@ async function звіритиРедакціюВидалення(){
     process.exit(провалів ? 1 : 0);
   }
   await звіритиРядокУмовП();
+  await звіритиСтатусПропозиції();
   await звіритиПорядокКартокЯдраП();
   await звіритиКодРечіДоФотоП();
   await звіритиЗаписСвоєїРечіП();
@@ -7343,6 +7404,25 @@ async function звіритиРедакціюВидалення(){
          Object.keys(перша.заміни).every(р => перша.заміни[р].length && кнопка(d, "палітра-заміни:" + р)),
          $("пал-взята").textContent);
 
+    тест("розгорнута взята — одразу під своєю карткою, решта карток нижче",
+         картки(d)[0].nextElementSibling?.id === "пал-взята" && $("пал-взята").nextElementSibling === картки(d)[1],
+         $("пал-перелік").innerHTML.slice(0, 300));
+    {
+      /* jsdom не розкладає сторінку: місце картки задаємо самі — під розгорнутою іншою вона на 300 нижче. */
+      const робота = $("е-палітра").closest(".studio-work"), ключ = "палітра-готова:" + ПОВНИЙ.готові[1].ід;
+      const рамки = w.Element.prototype.getBoundingClientRect, видимі = w.Element.prototype.getClientRects;
+      w.Element.prototype.getClientRects = () => [1];
+      w.Element.prototype.getBoundingClientRect = function(){
+        const верх = this.dataset?.ключ === ключ && this.previousElementSibling?.id === "пал-взята" ? 500 : 200;
+        return this.dataset?.ключ === ключ ? {top: верх, bottom: верх + 100, height: 100} : {top: 0, bottom: 0, height: 0};
+      };
+      if (робота) робота.scrollTop = 400;
+      картки(d)[1].click();
+      тест("узяла нижчу — робоча область догортається на зсув картки, і та лишається під пальцем",
+           !!робота && робота.scrollTop === 100 && картки(d)[1].nextElementSibling?.id === "пал-взята", робота?.scrollTop);
+      w.Element.prototype.getBoundingClientRect = рамки; w.Element.prototype.getClientRects = видимі;
+      картки(d)[0].click();
+    }
     кнопка(d, "палітра-заміни:акцент").click();
     const чипиЗаміни = () => [...d.querySelectorAll(".пал-заміни .чип")];
     тест("заміни: спершу вісім у порядку ядра, назва й колір — з основ за ключем",
@@ -7420,6 +7500,11 @@ async function звіритиРедакціюВидалення(){
     тест("основа з «Увесь вибір» — уже інша палітра: знімок і барви картки знято",
          !стан(w).вибір.готова && !стан(w).вибір.білий && !стан(w).вибір.метал
          && стан(w).вибір.вибір_кольору.база === інша, стан(w).вибір);
+
+    картки(d)[1].click();
+    await відповісти({w}, {...ПОВНИЙ, готові: ПОВНИЙ.готові.filter(п => п.ід !== ПОВНИЙ.готові[1].ід)});
+    тест("взятої вже нема в переліку — розгорнута стоїть першою",
+         $("пал-взята").nextElementSibling === картки(d)[0] && /Твоя палітра/.test($("пал-взята").textContent), $("пал-перелік").innerHTML.slice(0, 300));
 
     await відповісти({w}, {});
     тест("поля «готові» нема — екран як був: увесь вибір розгорнутий, без збою",
