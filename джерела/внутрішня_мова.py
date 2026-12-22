@@ -3962,7 +3962,8 @@ if _спільні:
                           "her goal zone codes)",
     "motif_position_unknown": "the item record does not say where its motif lies relative to an area she wants to give "
                               "less emphasis",
-    "low_rise_against_longer_line": "the low rise shortens the leg line, and she asked for a longer line",
+    "low_rise_against_longer_line": "the waistband of this bottom sits low, below the natural waist, and she asked for a "
+                                    "longer line",
     "rise_unknown": "the item record does not give the rise of the bottom",
     "sleepwear_off_home": "the item is sleepwear and her day is not at home (values: purpose — the item's purpose "
                           "codes)",

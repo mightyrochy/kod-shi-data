@@ -115,11 +115,12 @@ def _об_ємна_пара(д, речі):
           "For a longer line, build one vertical: an open long layer, pressed creases, or top and bottom in one tone.",
           _вище),
     Слово("K-SIL-07",
-          "For a longer leg, combine several quiet steps: shoes close in tone to the hem, tights or skin, a low vamp, a pointed "
-          "toe. One alone does little.",
+          "For the longer line she asked for, combine several quiet steps: shoes close in tone to the hem, tights or skin, a "
+          "low vamp, a pointed toe. One alone does little.",
           усі(_вище, є("взуття"))),
     Слово("K-FIT-04",
-          "To lengthen her legs let the high or mid waistband show: tuck the top or take one that ends at the waist.",
+          "For the longer line she asked for, let the high or mid waistband show: tuck the top or take one that "
+          "ends at the waist.",
           усі(_вище, є("низ", "rise", "high", "mid"))),
     Слово("K-ACC-02",
           "A belt at the waist marks it and cuts her height. For a longer line take one in the colour of the garment under it, "
