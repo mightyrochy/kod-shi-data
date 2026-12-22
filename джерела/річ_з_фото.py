@@ -44,7 +44,7 @@ import math as _math
 import surface as _ПОВ
 import unicodedata as _ud
 
-import колір_простір_перетворення as cs
+from ядро import вимір_кольору as cs
 import внутрішня_мова as _ВМ
 import brief as _БР   # щаблі ошатності кодами для стилістки (НГ-3)
 import verify as V
