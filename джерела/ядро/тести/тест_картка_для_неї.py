@@ -71,14 +71,11 @@ class КарткаДляНеї(TestCase):
     def test_її_ситуація_її_словами_а_не_кодами(self):
         _, межа = self._межа()
         поля = {ф.get("field") for ф in межа.факти.values()}
-        for службове in ("роль", "день_тижня", "опис_дня", "бажання"):
+        for службове in ("роль", "етапи", "день_тижня", "опис_дня", "бажання"):
             self.assertNotIn(службове, поля)
-        # етап дня — лише її словами: ні коду місця, ні решти полів етапу
-        for ф in межа.факти.values():
-            if ф.get("field") == "етапи":
-                self.assertEqual(ф["value"], {"значення": межа.день[next(н for н, і in межа.факти.items() if і is ф)],
-                                              "джерело": "її_слова"})
         self.assertIn("подія", поля)
+        # нагода й етап — з тих самих слів: один факт, повніший
+        self.assertEqual(list(межа.день.values()), ["похорон дідуся в четвер зранку"])
         self.assertNotIn("mourner_close", json.dumps(межа.факти, ensure_ascii=False))
         self.assertNotIn("thursday", json.dumps(межа.факти, ensure_ascii=False))
 
