@@ -1,11 +1,12 @@
 """Договори Ч2–Ч7. Дані каталогу читаються без моделі, відповіді тестів підставлені."""
 from collections import Counter
+from copy import deepcopy
 from dataclasses import replace
 from pathlib import Path
-from shutil import copyfile
 from tempfile import TemporaryDirectory
 from unittest import TestCase
 from unittest.mock import patch
+import gzip
 import json
 import re
 
@@ -65,7 +66,7 @@ def _колір_запису(слот, lab, **код):
 
 def _вікно_слова(lab):
     """Записане колірне вікно фікстури з точними координатами її зразка."""
-    from колір_простір_перетворення import lch
+    from ядро.вимір_кольору import lch
     from колір_річ import опора_вікна
 
     L, C, h = lch(lab)
@@ -157,7 +158,7 @@ class ПалітраУШтатномуЗапуску(TestCase):
     @patch.dict(пул.ДОБІР, {"підлога": None})   # міряє клас на повному виді, не зріз виду підлогою
     def test_прикраси_для_волосся_дістають_клас_кольору(self):
         """Прикраси у своєму слоті потрапляють у пул понад підлогу й дістають клас кольору для схеми дня."""
-        from колір_простір_перетворення import hx
+        from ядро.вимір_кольору import hx
 
         мітки = {"опис": "Обруч", "місце": "волосся", "джерело_місця": "код", "код": {"kind": "hairband"}}
         основа = {"база_тип": "нейтраль", "база_hex": "#74704c"}
@@ -571,7 +572,7 @@ class ПередачаСуду(TestCase):
         self.assertFalse(суд.потребує_ремонту(лише_утримані))
 
     def test_крок_редагування_бере_тепло_складу_з_величини(self):
-        from колір_простір_перетворення import hx
+        from ядро.вимір_кольору import hx
         from ядро.величини.тепло import тепло
 
         дані = (
@@ -758,17 +759,17 @@ class ПередачаСуду(TestCase):
 
 
 class МежіЧитача(TestCase):
-    def test_битий_контейнер_коміра_зберігає_адресу_і_сусідів(self):
-        for ознаки, поле in (
-            ([], "ознаки_зі_слів"),
-            ({"верхні": ["битий"]}, "ознаки_зі_слів.верхні"),
-            ({"верхні": {"комір": []}}, "ознаки_зі_слів.верхні.комір"),
+    def test_битий_контейнер_запису_зберігає_адресу_і_сусідів(self):
+        for мітки, поле in (
+            ("битий", "мітки_речі"),
+            ({"місце": "верхній_шар", "код": ["битий"]}, "мітки_речі.код"),
+            ({"місце": "верхній_шар", "код": {"collar": {"битий": 1}}}, "мітки_речі.код.collar"),
         ):
             with self.subTest(поле=поле):
-                битий = _запис("coat", "верхній_шар", ознаки_зі_слів=ознаки)
+                битий = _запис("coat", "верхній_шар", мітки_речі=мітки)
                 прочитано = річ.читати(битий)
                 self.assertEqual(прочитано.ід, "coat")
-                self.assertEqual(прочитано.поля["комір"].значення, НЕВІДОМО)
+                self.assertNotIn("collar", прочитано.код)
                 self.assertEqual({(з.вид, з.поле) for з in прочитано.збої}, {("bad_record", поле)})
                 кандидати = пул.зібрати(з_входу({}), 1, 37, [битий, _запис("boots", "взуття")])
                 self.assertEqual(set(_облік(кандидати)), {"boots"})
@@ -790,10 +791,14 @@ class ЗаписІПул(TestCase):
         import таблиця_збирання
         from ядро.записи_речей import вкласти
 
-        архів = _ДЖЕРЕЛА.parent / "каталог_повний.xml.gz"
+        # Речі, які тести називають поіменно, — записані: жнива щотижня міняють і знімають речі живого каталогу
+        записані = (_ДЖЕРЕЛА / "ядро/тести/фікстури/речі_каталогу_н2.xml").read_text(encoding="utf-8")
+        записані = {м[1]: м[0] for м in re.finditer(r'<offer\b[^>]*\bid="([^"]+)".*?</offer>', записані, re.S)}
+        живі = gzip.decompress((_ДЖЕРЕЛА.parent / "каталог_повний.xml.gz").read_bytes()).decode("utf-8")
+        живі = re.sub(r'<offer\b[^>]*\bid="([^"]+)".*?</offer>', lambda м: "" if м[1] in записані else м[0], живі, flags=re.S)
         with TemporaryDirectory() as тека:
-            copyfile(архів, Path(тека) / архів.name)
-            xml = Path(тека) / архів.stem
+            xml = Path(тека) / "каталог_повний.xml"
+            xml.write_text(живі.replace("</offers>", "\n".join(записані.values()) + "</offers>"), encoding="utf-8")
             шлях = фід_каталог.каталог_на_диску(str(xml))
             таблиця = таблиця_збирання.зібрати(шлях, str(_ДЖЕРЕЛА))
             офери = фід_розбір.офери_фіду(шлях)
@@ -852,8 +857,8 @@ class ЗаписІПул(TestCase):
                       for р in опис["ways_to_wear"] if "statements" in р}
         self.assertLessEqual({"raise_collar_free_state", "raise_collar"}, старі_опції[старі[пальто]])
         self.assertIn("scarf_size_unknown", старі_опції[старі[шарф]])
-        без_джерела = записи[пальто].copy()
-        self.assertEqual(без_джерела.pop("комір"), "ревер")
+        без_джерела = deepcopy(записи[пальто])
+        self.assertTrue(без_джерела["мітки_речі"]["код"].pop("collar"))
         # Пул — без смуги дня: пальто o6 на deep_frost не гріє за записом (K-WEA-04, `ядро/під_день`), і пул його не
         # бере; запис і опис — на дні с8.
         без_погоди = Ситуація(день.версія, {к: в for к, в in день.сказала.items() if к != "смуга_погоди"},
@@ -1160,30 +1165,24 @@ class ДоговірН2(TestCase):
         self.assertEqual(без_портрета["scheme_colours"]["accent"], "family_not_known")
         self.assertNotIn("person", без_портрета)
 
-    def test_ч4_комір_і_шарф_без_записаного_носіння(self):
-        """Звіряє факт коміра й опис шарфа без носіння та мірок."""
-        for ознака in ("ревер", None, "без_коміра"):
-            with self.subTest(ознака=ознака):
-                верхні = {"комір": ознака} if ознака else {}
+    def test_ч4_шарф_без_записаного_носіння(self):
+        """Звіряє опис шарфа без носіння та мірок."""
+        for комір in ("lapels", None, "none"):
+            with self.subTest(комір=комір):
+                мітки = {"опис": "Пальто", "місце": "верхній_шар", "джерело_місця": "код", "код": {"collar": комір}}
                 каталог = [*_складений_каталог(),
-                           _запис("coat", "верхній_шар", тип="пальто", ознаки_зі_слів={"верхні": верхні}),
+                           _запис("coat", "верхній_шар", тип="пальто", **({"мітки_речі": мітки} if комір else {})),
                            _запис("scarf", "шарф", тип="шарф_без_уточнення")]
                 self.пул = пул.зібрати(self.день, 1, 37, каталог)
                 self.образ, = розбір.прочитати(
                     _збір(self.пул, "dress", "boots", "coat", "scarf"), "складання", self.пул)
                 адреси = _облік(self.пул)
-                coat = адреси["coat"]
-                факт = self.пул.записи[coat].поля["комір"]
-                self.assertEqual((факт.значення, факт.джерело),
-                                 (ознака or НЕВІДОМО, "крамниця" if ознака else None))
                 with patch.object(знання, "заяви", return_value=()):
                     self.вироки = {self.образ.ід: суд.судити(self.образ, self.день, self.пул, {})}
                 дріт = self._дріт("опис")
                 self.assertNotIn("ways_to_wear", дріт)
                 шарф = next(р for р in дріт["outfit"]["items"] if р["n"] == адреси["scarf"])
                 self.assertTrue({"shop_measurements", "garment_length", "size_chart"}.isdisjoint(шарф))
-        готовий = річ.читати(_запис("coat", "верхній_шар", комір="без_коміра"))
-        self.assertEqual(готовий.поля["комір"].з_чого, ("комір",))
 
     def test_ч4_збіг_вироку_і_стиснення_ремонту(self):
         о = replace(self.образ, ід="o2", номер="o2")
@@ -1598,7 +1597,8 @@ class ДоговірН2(TestCase):
                             self.assertNotIn(ключ, сире)
                         правила = " ".join(дріт["task"]["rules"])
                         self.assertIn("describe the effect of the clothes neutrally", правила)
-                        self.assertEqual(bool(дріт.get("silhouette", {}).get("knowledge")), класи)
+                        self.assertEqual("Use the known cut or length" in правила, класи)
+                        self.assertNotIn("knowledge", дріт.get("silhouette", {}), "правила форми — у style_rules")
                         ціль = дріт.get("silhouette", {}).get("goal_from_her_words", {})
                         self.assertEqual(bool(ціль), джерело == "її_слова")
                         if ціль:

@@ -12,10 +12,12 @@ import gzip
 import json
 import sys
 import unittest
+from dataclasses import replace
 from pathlib import Path
 
 from ядро import під_день, пул, річ, ситуація
 from ядро.правила_речі import постать_і_силует
+from ядро.поняття import Факт
 from ядро.правила_речі.основа import МОВЧИТЬ, НЕ, ТАК
 from ядро.тести import ситуації
 
@@ -258,6 +260,163 @@ class УПулі(unittest.TestCase):
         с = ситуація.правка(_сцена(), "мета_зони", ["hips"], None)
         осі = знання.осі_дня(с, [_річ("ж-01636@emmeliedelage.com")])["ж-01636@emmeliedelage.com"]
         self.assertNotIn("K-FIT-03", осі)
+
+
+def _код(ід, місце, **код):
+    return річ.читати({"id": ід, "слот": місце, "назва": ід, "ціна": 100, "мітки_речі": {"місце": місце, "код": код}})
+
+
+def _дня(профіль=None, **сказала):
+    """День сталої сцени з її відповідями: зони, пріоритети, рух."""
+    from ядро.мірки import профіль_суду
+
+    с = _сцена()
+    с = replace(с, сказала={**с.сказала, **{п: Факт(в, "форма") for п, в in сказала.items()}})
+    return під_день.день(с, профіль=профіль and профіль_суду(профіль))
+
+
+def _осі(р, д):
+    в = під_день.судити(р, д)
+    return в, {код: (вирок, причина) for код, (вирок, причина, _факти) in в.свідчення.items()}
+
+
+class ЧергаЗаЇїМетою(unittest.TestCase):
+    """М'які правила: річ не знята, а йде нижче; без її слова й без запису черга та сама."""
+
+    def _звірити(self, правило, день, випадки):
+        for назва, р, чекаємо in випадки:
+            with self.subTest(правило=правило, випадок=назва):
+                в, осі = _осі(р, день)
+                self.assertEqual(осі.get(правило, (None,))[0], чекаємо)
+                self.assertEqual(правило in [к for к, _ in в.м_які], чекаємо == НЕ)
+                self.assertNotEqual((в.вирок, в.правило), (НЕ, правило))
+                self.assertNotEqual((в.вирок, в.правило), (МОВЧИТЬ, правило), "мовчання запису місця не відбирає")
+                self.assertNotIn(правило, _осі(р, _дня())[1], "без її слова правило мовчить")
+
+    def test_тканина_на_названій_зоні(self):
+        сукня = {"kind": "dress", "length": "knee"}
+        self._звірити("K-MAT-06", _дня(мета_зони=("hips",)), (
+            ("облягає", _код("a", "сукня", fit="tight", silhouette="fitted", **сукня), НЕ),
+            ("від стегон вільна", _код("b", "сукня", fit="tight", silhouette="a_line", **сукня), ТАК),
+            ("вільна", _код("c", "сукня", fit="relaxed", **сукня), ТАК),
+            ("запис мовчить", _код("d", "сукня", **сукня), МОВЧИТЬ),
+            ("зони не вкриває", _код("e", "верх", kind="shirt", fit="tight", length="waist"), None),
+            ("легінси", _код("f", "низ", kind="trousers", fit="tight", silhouette="tapered"), НЕ),
+            ("штани кльош", _код("g", "низ", kind="trousers", fit="tight", silhouette="flared"), МОВЧИТЬ),
+        ))
+        self._звірити("K-MAT-06", _дня(мета_зони=("arms",)), (
+            ("вузький рукав", _код("h", "верх", kind="shirt", sleeve_length="wrist", sleeve_shape="slim"), НЕ),
+            ("ліхтарик", _код("i", "верх", kind="shirt", fit="tight", sleeve_length="wrist", sleeve_shape="lantern"), ТАК),
+            ("без рукава", _код("j", "верх", kind="shirt", fit="tight", sleeve_length="sleeveless"), None),
+        ))
+
+    def test_комплект_судять_його_частини(self):
+        р = _код("k", "комплект", parts=[{"kind": "shirt", "slot": "верх", "fit": "relaxed", "length": "hip"},
+                                         {"kind": "trousers", "slot": "низ", "fit": "tight", "silhouette": "tapered"}])
+        self._звірити("K-MAT-06", _дня(мета_зони=("hips",)), (("вузький низ", р, НЕ),))
+        self._звірити("K-MAT-06", _дня(мета_зони=("bust",)), (("вільний верх", р, ТАК),))
+
+    def test_мотив_на_названій_зоні(self):
+        def верх(ід, **принт):
+            return _код(ід, "верх", kind="t_shirt", length="hip", print=[{"motif": "floral", **принт}])
+
+        self._звірити("R-PRN-07", _дня(мета_зони=("bust",)), (
+            ("мотив на грудях", верх("a", placement="placed", where="bust"), НЕ),
+            ("мотив на рукаві", верх("b", placement="placed", where="sleeves"), ТАК),
+            ("усією річчю", верх("c", placement="all_over"), ТАК),
+            ("без рисунка", _код("d", "верх", kind="t_shirt", print="none"), ТАК),
+            ("де — не сказано", верх("e", placement="placed"), МОВЧИТЬ),
+            ("запис мовчить", _код("f", "верх", kind="t_shirt"), МОВЧИТЬ),
+        ))
+        кайма = [{"motif": "ornament", "placement": "border", "where": "hem"}]
+        self._звірити("R-PRN-07", _дня(мета_зони=("legs",)), (
+            ("кайма на литці", _код("g", "низ", kind="skirt", length="mid_calf", print=кайма), НЕ),
+            ("край невідомий", _код("h", "низ", kind="skirt", print=кайма), МОВЧИТЬ),
+        ))
+
+    def test_посадка_за_довшої_лінії(self):
+        self._звірити("K-FIT-04", _дня(мета_важливо=("taller",)), (
+            ("низька", _код("a", "низ", kind="trousers", rise="low"), НЕ),
+            ("висока", _код("b", "низ", kind="trousers", rise="high"), ТАК),
+            ("запис мовчить", _код("c", "низ", kind="trousers"), МОВЧИТЬ),
+            ("верх", _код("d", "верх", kind="shirt"), None),
+        ))
+
+
+class РухДня(unittest.TestCase):
+    """K-P0-01: її слово про танець, довгу ходьбу чи спорт — межа; виведений рух і мовчання запису нічого не знімають."""
+
+    ВУЗЬКА = {"kind": "dress", "length": "mid_calf", "stride_room": "restricted"}
+
+    def _вісь(self, р, д):
+        в, осі = _осі(р, д)
+        return в, осі.get("K-P0-01")
+
+    def test_вузький_крок_і_верх_що_сповзає_не_беремо(self):
+        сукня = _код("a", "сукня", **self.ВУЗЬКА)
+        бюстьє = _код("b", "верх", kind="top", hold_security="may_slip", sleeve_length="sleeveless",
+                      neckline={"shape": "sweetheart", "depth": "bust"})
+        for рух in ("dance", "walk_a_lot", "sport"):
+            for р, причина in ((сукня, "narrow_step_on_active_day"), (бюстьє, "may_slip_on_active_day")):
+                with self.subTest(рух=рух, ід=р.ід):
+                    в, вісь = self._вісь(р, _дня(рух=рух))
+                    self.assertEqual((в.вирок, вісь), (НЕ, (НЕ, причина)))
+        for рух in ("sit", "walk"):
+            self.assertIsNone(self._вісь(сукня, _дня(рух=рух))[1])
+
+    def test_не_знає_й_мовчить(self):
+        день = _дня(рух="walk_a_lot")
+        в, вісь = self._вісь(_код("c", "сукня", kind="dress", length="ankle"), день)
+        self.assertEqual(вісь, (МОВЧИТЬ, "freedom_of_movement_unknown"))
+        self.assertNotEqual(в.правило, "K-P0-01", "мовчання запису місця не відбирає")
+        self.assertEqual(self._вісь(_код("d", "сукня", kind="dress", length="ankle", silhouette="a_line"), день)[1], (ТАК, None))
+        for назва, р in (
+                ("рукав на плечі тримає верх", _код("e", "верх", kind="shirt", hold_security="may_slip",
+                                                   sleeve_length="wrist")),
+                ("виріз на плечах тримає верх", _код("f", "верх", kind="shirt", hold_security="may_slip",
+                                                    neckline={"shape": "round", "depth": "neck"})),
+                ("у штанів ноги нарізно", _код("g", "низ", kind="trousers", length="ankle", stride_room="restricted")),
+                ("міні кроку не вкорочує", _код("h", "сукня", kind="dress", length="mid_thigh"))):
+            with self.subTest(назва):
+                self.assertEqual(self._вісь(р, день)[1], (ТАК, None))
+
+    def test_комплект_судять_його_частини(self):
+        р = _код("k", "комплект", parts=[{"kind": "shirt", "slot": "верх"},
+                                         {"kind": "skirt", "slot": "низ", "stride_room": "restricted"}])
+        self.assertEqual(self._вісь(р, _дня(рух="walk_a_lot"))[1], (НЕ, "narrow_step_on_active_day"))
+
+    def test_виведений_рух_не_її_слово(self):
+        с = _сцена()
+        с = replace(с, сказала={**с.сказала, "рух": Факт("walk_a_lot", "вивела", "екскурсія")})
+        self.assertIsNone(self._вісь(_код("a", "сукня", **self.ВУЗЬКА), під_день.день(с))[1])
+
+
+class КрайНаЇїЗріст(unittest.TestCase):
+    """K-LEN-01: та сама сукня міді на низькій жінці сягає нижче литки, і K-FIT-03 судить її край, а не край моделі."""
+
+    @staticmethod
+    def _сукня(см=None):
+        р = _код("a", "сукня", kind="dress", length="mid_calf")
+        if см is None:
+            return р
+        мірка = {"value": см, "unit": "cm", "reference": "лінія_плеча", "uncertainty_cm": 9.4}
+        return replace(р, поля={**р.поля, "довжина_виробу": Факт(мірка, "крамниця")})
+
+    def test_край_міняється_з_її_зростом(self):
+        for зріст, см, вирок in ((152, 122, ТАК), (180, 122, НЕ), (180, 85, ТАК), (152, None, НЕ), (None, 122, НЕ)):
+            with self.subTest(зріст=зріст, см=см):
+                день = _дня(зріст and {"зріст": зріст}, мета_зони=("legs",))
+                self.assertEqual(_вісь(self._сукня(см), день)[0], вирок)
+
+    def test_край_лише_коли_певний(self):
+        from ядро.мірка_подолу import край_на_ній
+        from ядро.мірки import профіль_суду
+
+        профіль = профіль_суду({"зріст": 152})
+        self.assertIsNone(край_на_ній(self._сукня(), профіль), "мірки крамниці нема")
+        self.assertIsNone(край_на_ній(self._сукня(122), None), "зросту нема")
+        self.assertEqual(край_на_ній(self._сукня(122), профіль)[0], "low_calf")
+        self.assertIn("mid_calf", край_на_ній(self._сукня(105), профіль))
 
 
 if __name__ == "__main__":

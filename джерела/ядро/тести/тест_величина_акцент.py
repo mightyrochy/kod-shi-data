@@ -130,7 +130,10 @@ class АкцентСхеми(unittest.TestCase):
         заяви = {код: (правило, номери, дані["факти"]) for правило, код, номери, дані
                  in величини.заяви({"т": 1, "с": 2}, ситуація, речі)}
         self.assertEqual(заяви["outfit_scheme_accent_absent"], ("K-PAL-18", (1, 2), {"scheme": "neutrals_plus_accent"}))
-        self.assertEqual(картка.слова_знахідки("outfit_scheme_accent_absent", {"scheme": "neutrals_plus_accent"}),
+        # без її власного вибору схеми брак акценту — розмова суду зі стилісткою, а не картки (#6778)
+        факти = {"scheme": "neutrals_plus_accent"}
+        self.assertIsNone(картка.слова_знахідки("outfit_scheme_accent_absent", факти))
+        self.assertEqual(картка.слова_знахідки("outfit_scheme_accent_absent", факти, {"scheme": "neutrals_plus_accent"}),
                          величина.СЛОВА["outfit_scheme_accent_absent"])
 
 
@@ -329,7 +332,9 @@ class АкцентПорожніхМісць(unittest.TestCase):
         self.assertEqual(величини.З_РЕМОНТОМ & величина.БЕЗ_АКЦЕНТУ, {self.ЗАЯВА})
         for код in величина.БЕЗ_АКЦЕНТУ:
             self.assertEqual(величини.ПРАВИЛА[код], self.ПРАВИЛО)
-            self.assertTrue(картка.слова_знахідки(код, {"scheme": "neutrals_plus_accent"}))
+            факти = {"scheme": "neutrals_plus_accent"}
+            self.assertIsNone(картка.слова_знахідки(код, факти))
+            self.assertTrue(картка.слова_знахідки(код, факти, {"scheme": "neutrals_plus_accent"}))
 
 
 if __name__ == "__main__":

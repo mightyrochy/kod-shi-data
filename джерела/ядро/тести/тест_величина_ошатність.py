@@ -106,11 +106,10 @@ class ОшатністьОбразу(unittest.TestCase):
         self.assertEqual((правило, номери, дані["факти"]["level"], дані["факти"]["direction"], дані["регістр"],
                           дані["ремонт"]), ("K-KOH-01", (3,), ["neat", "neat"], "above", None, None))
 
-    def test_речення_картки_з_того_самого_модуля(self):
-        self.assertEqual(картка.слова_знахідки("outfit_dressiness_off_occasion", {"direction": "below"}),
-                         "образ простіший, ніж зазвичай вдягають на таку нагоду")
-        self.assertEqual(картка.слова_знахідки("outfit_dressiness_gap", {"lower": "everyday"}),
-                         величина.СЛОВА["outfit_dressiness_gap"])
+    def test_картка_про_ошатність_складу_мовчить(self):
+        """Оцінка всього складу без дії — розмова суду зі стилісткою, не картка (#6778)."""
+        self.assertIsNone(картка.слова_знахідки("outfit_dressiness_off_occasion", {"direction": "below"}))
+        self.assertIsNone(картка.слова_знахідки("outfit_dressiness_gap", {"lower": "everyday"}))
 
 
 class РемонтОшатності(unittest.TestCase):

@@ -201,7 +201,9 @@ window.createMirrorPair = function(R) {
   function bindPiecePhotos(root,pieces,card,named=true){
     root.querySelectorAll('[data-pair-piece-photo]').forEach(img=>{
       const p=pieces[Number(img.dataset.pairPiecePhoto)];if(!p)return;
-      підставитиКадрПлитки(img,p);
+      if(named){підставитиКадрПлитки(img,p);return;}
+      // Поки кадр вантажиться, місце порожнє; напис стає окремим рядком лише коли ряд кадрів вичерпано.
+      підставитиКадр(img,p,()=>{const none=document.createElement('div');none.textContent='Фото недоступне';img.replaceWith(none);});
     });
   }
   /* Назва речі в рядку діалогу вже є в його заголовку: з розмітки картки лишаються ціна, крамниця й пояснення; посилання
@@ -273,6 +275,19 @@ window.createMirrorPair = function(R) {
     const nextArt=target.querySelector('[data-reveal-art]');
     if(carryArt&&nextArt&&oldArt!==nextArt)nextArt.replaceWith(oldArt);
     bindPiecePhotos(target,pieces,c);
+  }
+  /* Подробиці відкриті, а каталог відповідає згодом: рядок лягає лише в той самий вміст вікна (закрила й відкрила іншу —
+     старий вузол уже не в документі). Каталог читається щоразу під час відкриття; нічого не пишеться. `same` — чи
+     рядок каталогу досі той самий товар, що на екрані; `before` — вузол вікна, над яким стає рядок (нема — у кінець). */
+  function stockNote(id,before='.pair-inline',same=()=>true){
+    const detail=node('mirror-sheet-content').firstElementChild;
+    MirrorIndex.get(id).then(x=>{
+      // Без `id===` індекс віддав би за базовим ідом чужий варіант тієї самої пропозиції.
+      if(!detail.isConnected||x?.id!==id||x.available!==false||!same(x))return;
+      const line=document.createElement('div'),text=document.createElement('small'),place=detail.querySelector(before);
+      text.textContent='За даними крамниці, зараз нема';line.append(text);
+      if(place)place.before(line);else detail.append(line);
+    }).catch(err=>збійЖінціП(null,'piece_stock_unknown',err));
   }
   function showProduct(){
     testing=false;R.route('образи');
@@ -402,7 +417,7 @@ window.createMirrorPair = function(R) {
     'pair-reload-image':value=>{const c=П?.картки?.[Number(value)];if(c){decodedImages.delete(c);R.refresh();}},
     'pair-without-fitting':value=>{const c=П?.картки?.[Number(value)];if(c){withoutFitting.add(c);R.refresh();node('mirror-look-sides')?.querySelector('.pair-outfit-grid')?.scrollIntoView?.({block:'nearest'});}},
     'pair-fit':value=>{const i=Number(value),card=П?.картки?.[i];if(card){withoutFitting.delete(card);void приміряти(i);}},
-    'pair-piece':value=>{const [i,j]=value.split('|').map(Number),host=node('mirror-look-sides'),p=host._pieces?.[j],html=host._itemDetails?.[j];if(П?.картки?.[i]!==host._card||!p||!html)return;R.dialog(p.назва||'Річ','<div class="pair-piece-detail">'+html+'</div>');bindPiecePhotos(node('mirror-sheet-content'),host._pieces,host._card,false);},
+    'pair-piece':value=>{const [i,j]=value.split('|').map(Number),host=node('mirror-look-sides'),p=host._pieces?.[j],html=host._itemDetails?.[j];if(П?.картки?.[i]!==host._card||!p||!html)return;R.dialog(p.назва||'Річ','<div class="pair-piece-detail">'+html+'</div>');bindPiecePhotos(node('mirror-sheet-content'),host._pieces,host._card,false);if(купівельна(p))stockNote(p.id);},
     'pair-native-replace':value=>{
       R.close();const [i,j]=value.split('|').map(Number),host=node('mirror-look-sides'),p=host._pieces?.[j];
       if(!p||П?.картки?.[i]!==host._card)return;
@@ -578,5 +593,5 @@ window.createMirrorPair = function(R) {
   }
   const dailyShelf=()=>{testingShelf=false;R.route('бібліотека');};
   document.addEventListener('click',event=>{if(event.target.closest('.біб-образ'))openingBlind=testingShelf;},true);
-  return {render,screens,controls,advance,dailyShelf,blindShelf:()=>testingShelf,afterOccasion,stage,enter,handlers,person,relation,bodyPhoto,occasionLabel,swatches,tools};
+  return {render,screens,controls,advance,dailyShelf,blindShelf:()=>testingShelf,afterOccasion,stage,enter,handlers,person,relation,bodyPhoto,occasionLabel,swatches,tools,stockNote};
 };
