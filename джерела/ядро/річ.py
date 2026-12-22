@@ -309,7 +309,7 @@ def _колір_запису(код, запис):
     Кольору в коді нема — лише інтервал слова крамниці (вікно коду кольору), а без вікна — «невідомо»: ні піксельного
     виміру, ні коду слова як відомого кольору тут нема (корінь `Річ-колір-вимір`, «Інваріант ПІСЛЯ»). Рядок каталогу без
     запису читає `_колір`, як і досі."""
-    from . import відтінки as _відтінки
+    from . import відтінки as _відтінки, картка_речі
     from .свідчення_барви import вікно_кольору
 
     слово = запис.get("колір_назва_сира") or запис.get("колір_назва")
@@ -319,9 +319,8 @@ def _колір_запису(код, запис):
     if факт is not None:
         відтінки = [{"код": x["shade"], "частка": x.get("share", 1 if і == 0 else 0)} for і, x in enumerate(факт.значення)]
         колір = _відтінки.факт({"значення": відтінки, "джерело": "фото"}, слово)
-        # поле «Колір» крамниці — лише для слова назви (`назва_з_запису.колір_назви`, #6779)
-        if поле := запис.get("колір_крамниці"):
-            колір.значення["поле_крамниці"] = поле
+        if (назва := факт.значення[0].get("name")) in картка_речі.КОЛЬОРИ:
+            колір.значення.update(картка_речі.точка_кольору(назва), назва=назва)
         return колір
     межі = вікно_кольору(запис.get("колір_слово") or запис)
     if межі:
@@ -466,6 +465,10 @@ def запис_фото(р):
         код = {"kind": вид} if вид and слот in місця_виду(вид) else {}
         запис = {}
     else:
+        # місце каже вона, тож вид іншого місця — помилка картки, а не факт
+        вид = код.get("kind")
+        if р.get("з_гардероба") and isinstance(вид, str) and місця_виду(вид) and слот not in місця_виду(вид):
+            код.pop("kind")
         код = photo_kind_if_missing(код, слот, р.get("вид"))
     if _її_колір(р):
         запис.pop("опис", None)
@@ -522,19 +525,6 @@ def з_фото(р):
     барва = прочитати(вимір)
     річ, виміряно = _читати_кадр(р, барва)
     підпис = {}
-    saved = р.get("мітки_речі")
-    raw = saved.get("raw") if isinstance(saved, dict) else None
-    if isinstance(raw, dict) and "body_evidence" in raw:
-        from .item_record import BODY_REFERENCES, body_evidence
-
-        visible = body_evidence(raw["body_evidence"])
-        labels = {"length": "hem_position", "sleeve_length": "sleeve_endpoint",
-                  "fit": "fit", "rise": "waistband_height"}
-        missing = [label for field, label in labels.items()
-                   if діє(field, річ.слот) and BODY_REFERENCES[field] not in visible
-                   and field not in річ.код]
-        if missing:
-            підпис["unverified_in_photos"] = missing
     if р.get("назва"):
         підпис["name"] = р["назва"]
     if not інша:

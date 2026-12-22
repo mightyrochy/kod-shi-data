@@ -1,5 +1,4 @@
 """Початкові відповіді про основу з журналу каталогу, включно з парою можливих відтінків."""
-import json
 import unittest
 from copy import deepcopy
 
@@ -26,10 +25,9 @@ class МежіОснови(unittest.TestCase):
         self.assertEqual(сире, копія)
 
     def test_гардероб(self):
-        дані = json.dumps({"code": {"kind": "pullover", "colour": ПАЛІТРА}})
-        з = запис.з_опису("A brown pullover with white trim.", дані, "верх")
+        з = {"slot": "top", "code": {"kind": "pullover", "colour": ПАЛІТРА},
+             "description": "A brown pullover with white trim."}
         self.перевірити(річ.читати({"id": "1", "слот": "верх", "мітки_речі": з}))
-        self.assertEqual(з["слова"]["code"]["colour"], ПАЛІТРА)
 
     def test_невідомий_кандидат_не_робить_іншого_певним(self):
         for коди in (["black", "not_a_shade"], ["black", "black"], ["white"]):

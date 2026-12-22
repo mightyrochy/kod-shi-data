@@ -70,19 +70,9 @@ def encode(record):
 
 def decode(record):
     """Old saved items already use the core format."""
-    return _record(record, False) if isinstance(record, dict) and "code" in record else record
-
-
-GARMENT_SLOTS = frozenset(SLOTS[name] for name in ("dress", "top", "bottom", "outerwear", "set"))
-BODY_REFERENCES = {"length": "hem", "sleeve_length": "cuff", "fit": "fit", "fit_zones": "fit",
-                   "rise": "waistband"}
-
-
-def body_evidence(value):
-    """Only the vision pass can say which references are visible on this item."""
-    if not isinstance(value, list):
-        return []
-    return sorted({v for v in value if isinstance(v, str) and v in BODY_REFERENCES.values()})
+    if isinstance(record, dict) and "code" in record:
+        return _record(record, False)
+    return record
 
 
 def photo_kind_if_missing(code, slot, photo_kind):

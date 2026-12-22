@@ -145,6 +145,14 @@ def _відтінок(слово, код):
     return код in БЛОКИ_СЛОВА.get(слово, ())
 
 
+def збіг_тла(річ, код):
+    """Чи має цей колір якась частина тла речі (`colour_placements`), хай і не головна."""
+    факт, слово = (річ.код or {}).get("colour_placements"), СЛОВО.get(код)
+    місця = факт.значення if факт is not None and isinstance(факт.значення, (list, tuple)) else ()
+    return слово is not None and any(м.get("role") == "ground" and _відтінок(слово, м.get("shade")) for м in місця
+                                     if isinstance(м, dict))
+
+
 def збіг_речі(річ, коди):
     """Ті самі основні кольори для відмови, точного прохання та перевірки образу."""
     from .відтінки import ВІДТІНКИ, ділянки_точки

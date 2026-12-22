@@ -180,7 +180,7 @@ def _вкриває(річ, д, зона):
         рукав = можливі_щаблі("рука", кандидати(річ, "sleeve_length")) if річ.слот in _ШАРИ_ТУЛУБА else ()
         if річ.слот in _ШАРИ_ТУЛУБА and not рукав:
             return None
-        вкриті = [щ not in ("straps", "sleeveless") for щ in рукав]
+        вкриті = [щ not in ("strapless", "straps", "sleeveless") for щ in рукав]
     elif річ.слот == "низ" and зона == "hips":
         return True
     elif зона in _ВКРИВАЄ_ВІД and річ.слот in (*_ШАРИ_ТУЛУБА, "низ") and (річ.слот, зона) != ("низ", "belly"):
@@ -350,7 +350,7 @@ def сповзає(річ):
         return False
     форми, рукав = кандидати(річ, "neckline", "shape"), кандидати(річ, "sleeve_length")
     if "off_shoulder" not in форми and (форми and all(ф in _НА_ПЛЕЧАХ for ф in форми)
-                                        or рукав and all(р not in ("straps", "sleeveless") for р in рукав)):
+                                        or рукав and all(р not in ("strapless", "straps", "sleeveless") for р in рукав)):
         return False
     if певно(річ, "hold_security", ("may_slip",)):
         return True
