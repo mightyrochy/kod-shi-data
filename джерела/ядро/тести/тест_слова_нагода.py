@@ -42,6 +42,14 @@ class СловаНагоди(unittest.TestCase):
         знаків = sum(len(json.dumps({"id": с.код, "rule": с.текст})) for с in нагода.СЛОВА if с.код in СПІЛЬНІ)
         self.assertLessEqual(знаків, 800)
 
+    def test_нейтральному_й_гладкому_просить_джерело_інтересу_але_не_тихому_дню(self):
+        def слово(день):
+            return [п["rule"] for п in слова_правил.для("складання", день, ПУЛ) if "neutral and smooth" in п["rule"]]
+
+        речення, = слово(_день())
+        self.assertIn("unless she wants plain", речення)
+        self.assertEqual(слово(_день(мета="conceal")), [])
+
     def test_спільні_мовчать_коли_нема_про_що(self):
         одна = (_річ("сукня", "dress", "classic"),)
         self.assertEqual(_коди(_день(намір=(Факт("comfort_first", "форма"),), мета="conceal"), *одна), set())

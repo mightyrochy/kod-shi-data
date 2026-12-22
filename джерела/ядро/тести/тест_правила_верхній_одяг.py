@@ -356,6 +356,13 @@ class Примірка(unittest.TestCase):
         self.assertIsNone(правило(_шар(**self.ТІСНЕ), м_який))
         self.assertIsNone(правило(_шар(чия="її", **self.ТІСНЕ), мороз), "своє пальто вона вже міряла")
 
+    ПЛЕЧЕ = dict(armhole="set_in", shoulder_position="at_shoulder")
+    # спущене плече, реглан, один із двох невідомий чи непевний — шва на краю плеча не чекаємо
+    БЕЗ_ПЛЕЧА = ({"armhole": "set_in", "shoulder_position": "dropped"}, {"armhole": "raglan"},
+                  {"armhole": "raglan", "shoulder_position": "at_shoulder"}, {"armhole": "set_in"},
+                  {"shoulder_position": "at_shoulder"},
+                  {"armhole": "set_in", "shoulder_position": {"uncertain": ["at_shoulder", "dropped"]}})
+
     def test_рухливий_день_і_плече_лише_перед_купівлею(self):
         рух = _зона(рух=("walk_a_lot",))
         сидить = _зона(рух=("sit",))
@@ -365,17 +372,39 @@ class Примірка(unittest.TestCase):
             self.assertEqual(ПРАВИЛА["K-OUT-07"](жакет, д), (ТАК, "close_cut_limits_arms") if руки else None)
             self.assertEqual(ПРАВИЛА["K-OUT-41"](жакет, д), (ТАК, "set_in_shoulder_hard_to_alter") if плече else None)
         реглан = _шар(kind="coat", armhole="raglan")
-        self.assertIsNone(ПРАВИЛА["K-OUT-41"](реглан, replace(рух, окрема_річ=True)))
+        окрема = replace(рух, окрема_річ=True)
+        self.assertIsNone(ПРАВИЛА["K-OUT-41"](реглан, окрема))
+        # Спущене плече має іншу геометрію: шва на краю плеча там і не має бути; де плече — запис мовчить, порада стоїть.
+        for плече, каже in ((None, True), ("at_shoulder", True), ("dropped", False), ("other", False),
+                            ({"не_певний": ["at_shoulder", "dropped"]}, False)):
+            пальто = _шар(kind="coat", armhole="set_in", **({"shoulder_position": плече} if плече else {}))
+            self.assertEqual(ПРАВИЛА["K-OUT-41"](пальто, окрема) is not None, каже, плече)
 
-    def test_порада_доходить_її_словами(self):
-        тісне = _запис("тісне", "верхній_шар", мітки_речі={"місце": "верхній_шар", "код": {
-            **self.ТІСНЕ, "armhole": "set_in", "warmth": "warm", "construction": "woven",
-            "fiber": [{"part": "shell", "fiber": "wool", "share": 100}]}})
-        вирок = суд.судити_річ(читати(тісне), Ситуація(1, {"смуга_погоди": Факт("frost", "форма")}), {})
-        поради = {з.правило: з.код for з in вирок.заяви if з.код in в.СЛОВА}
-        self.assertEqual(set(поради), {"K-OUT-30", "K-OUT-41"})
-        for код in поради.values():
-            self.assertTrue(картка.слова_знахідки(код, {}))
+    def test_примірка_одним_реченням(self):
+        """#6721: шари, вітер і плече — одне речення з `{річ}`; нема чого перевіряти — None."""
+        пальто = _шар(kind="coat", **self.ПЛЕЧЕ)
+        без_плеча = _шар(kind="coat")
+        плече = "чи шов рукава лежить на краю плеча"
+        очікувані = (
+            (пальто, (), f"якщо примірятимеш {{річ}}, глянь, {плече}"),
+            (пальто, ("close_winter_layer_needs_room",),
+             "якщо примірятимеш {річ}, вдягни знизу те, що справді носитимеш, застебнися і глянь, чи вільно рухатися "
+             f"й {плече}"),
+            (пальто, ("oversize_lets_wind_in",),
+             "якщо примірятимеш {річ}, вдягни знизу теплий шар, який носитимеш у холод, і глянь, чи не задуває "
+             f"й {плече}"),
+            (без_плеча, ("oversize_lets_wind_in",),
+             "якщо примірятимеш {річ}, вдягни знизу теплий шар, який носитимеш у холод, і глянь, чи не задуває"),
+            (без_плеча, (), None),
+            (без_плеча, ("salt_slush_warmer_wears_faster",), None),
+        )
+        for річ, коди, речення in очікувані:
+            with self.subTest(коди=коди, плече=річ is пальто):
+                self.assertEqual(в.речення_примірки(річ, set(коди)), речення)
+        for інший in (self.БЕЗ_ПЛЕЧА):
+            with self.subTest(плече=інший):
+                self.assertIsNone(в.речення_примірки(_шар(kind="coat", **інший), set()))
+        self.assertIsNone(в.речення_примірки(_шар(kind="vest", **self.ПЛЕЧЕ), set()), "лише пальто чи жакет")
 
 
 class Пул(unittest.TestCase):
