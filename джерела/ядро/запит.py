@@ -56,8 +56,8 @@ _ПОЛЯ_РЕЧІ = {
 # (довжина виробу в см і решта мірок поля рядка `мірки_крамниці` доходять, як і доти; паспорт Посадка, п.17), а їхнє
 # джерело — крамницю — раз називають ключі пулу (`_ключі_пулу`; Посадка, п.4). Колонок кодів, їхніх джерел
 # (`sources`) і стислого рядка нема: жоден факт про річ не йде стилістці двічі.
-_КОЛОНКИ = ("n", "price", "kind", "description", "warmth", "dressiness", "register", "scheme_colour", "garment_length",
-            "shop_measurements", "shop_composition", "shop_weather", "notes", "reason")
+_КОЛОНКИ = ("n", "price", "kind", "description", "warmth", "dressiness", "register", "scheme_colour", "palette_colour",
+            "garment_length", "shop_measurements", "shop_composition", "shop_weather", "notes", "reason")
 # Колонки, які рядок пулу несе завжди: номер, ціна, місце й опис — без них речі не назвати, не скласти й не обрати;
 # решта колонок стоїть у запиті, лише коли хоч один надісланий рядок має в ній факт.
 _КОЛОНКИ_ЗАВЖДИ = ("n", "price", "kind", "description")
@@ -130,6 +130,9 @@ def _ключі_пулу(колонки):
                           "scheme (and in her chosen saturation); accent — in the accent family of the scheme; "
                           "neutral — a neutral background colour, which may have a hue; other — a known colour outside the scheme, offered with this "
                           "mark; unknown — its colour is not known"),
+        ("palette_colour", "which colours or metal of the palette chosen for today (person.palette, palette_colours and "
+                           "base) this item carries; the outfit is meant to be built from them, and an item without this "
+                           "mark is still allowed"),
     )
     return {к: опис for к, опис in ключі if к in колонки}
 
@@ -892,6 +895,7 @@ def _рядок(н, річ, кандидат, день=None):
             "warmth": _тепло(річ), "dressiness": _щабель(річ, "dressiness"),
             "register": _реєстр(річ) or "unknown",
             "scheme_colour": КОЛІР_ДРОТОМ.get(колір, "unknown"),
+            "palette_colour": ", ".join(кандидат.get("факти_рангу", {}).get("взяте", ())) or "unknown",
             "garment_length": _значення(річ.поля["довжина_виробу"].значення),
             "shop_measurements": _компактні_мірки(річ) or "unknown",
             "shop_composition": _склад_крамниці(річ) or "unknown",
@@ -1086,7 +1090,8 @@ def _заміни_за_обсягом(черги, вибрані, кандида
             к = кандидати[н]
             if н in закріплені or к.get("за") or к.get("_доза"):
                 continue
-            група = к.get("_ярус"), к.get("факти_рангу", {}).get("колір")
+            факти = к.get("факти_рангу", {})
+            група = к.get("_ярус"), факти.get("колір"), факти.get("взяте")
             (обрано if н in вибрані else резерв).setdefault(група, []).append(н)
         for група in обрано.keys() & резерв.keys():
             довгі = sorted(обрано[група], key=обсяг, reverse=True)
