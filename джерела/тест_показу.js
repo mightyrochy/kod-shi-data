@@ -2212,6 +2212,35 @@ async function звіритиЗаписСвоєїРечіП(){
     await в.w.MirrorOwnRecord.wake();
     тест("Дві вкладки не пишуть двічі", зір.length === доДвох[0] + 1 && коди.length === доДвох[1] + 1, [доДвох, зір.length, коди.length]);
 
+    /* посадка й стан: каже лише вона, поле йде в рядки ядра */
+    в.w.MirrorIndex.get = async () => null;
+    const станРечі = async (назва, позначити) => {
+      await в.гардероб();
+      const вміст = в.d.getElementById("mirror-sheet-content");
+      [...в.d.querySelectorAll('[data-ux="rack-item"]')].find(п => п.textContent.includes(назва)).click();
+      await чекатиНа(() => вміст.querySelector('[data-ux="rack-state"]'), "картка речі");
+      const картка = {текст: вміст.textContent, образ: !!вміст.querySelector('[data-ux="rack-ask-look"]')};
+      вміст.querySelector('[data-ux="rack-state"]').click();
+      await чекатиНа(() => в.d.getElementById("rack-state-form"), "форма стану");
+      const ф = в.d.getElementById("rack-state-form"), поля = [...ф.querySelectorAll("input")];
+      const було = поля.filter(п => п.checked).map(п => п.value);
+      for (const п of поля) п.checked = позначити.includes(п.value);
+      ф.requestSubmit();
+      await чекатиНа(() => !в.d.getElementById("mirror-sheet").open, "стан записано");
+      const річ = (await в.шафа()).find(р => р.name === назва);
+      return {картка, поля: поля.map(п => п.value), було, річ, плитка: в.рядок(річ.id),
+              рядок: (await в.w.Rack.wardrobe()).find(р => р.id === річ.id), порада: (await в.w.Rack.ownThings()).find(р => р.name === назва)};
+    };
+    const сказала = await станРечі("Спільна", ["no", "pilling"]);
+    const слово = р => JSON.stringify([р.fit, р.wear]);
+    тест("«Не сидить» і сліди носіння лежать на речі, видні на плитці й ідуть ядру",
+         сказала.поля.join() === "no,pilling,stretched" && !сказала.було.length && сказала.плитка === "Не сидить · Катишки"
+         && [сказала.річ, сказала.рядок, сказала.порада].every(р => слово(р) === '["no",["pilling"]]') && готова(сказала.річ), сказала);
+    const зняла = await станРечі("Спільна", []);
+    тест("Під річ, що не сидить, образу не пропонуємо; зняла позначки — поля нема",
+         сказала.картка.образ && !зняла.картка.образ && зняла.картка.текст.includes("Не сидить · Катишки") && зняла.було.join() === "no,pilling"
+         && !("fit" in зняла.річ) && !("wear" in зняла.річ) && !("fit" in зняла.рядок) && зняла.плитка === "У гардеробі", зняла);
+
     /* образ під річ із гардероба */
     const [своя] = await в.шафа(), кадрів = зір.length;
     await в.гардероб();

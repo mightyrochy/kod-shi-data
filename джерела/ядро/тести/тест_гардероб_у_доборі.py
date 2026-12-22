@@ -64,6 +64,13 @@ class Добір(unittest.TestCase):
                          {"own-2": "record_incomplete", "own-4": "record_incomplete", "gone@shop": "not_in_catalogue"})
         self.assertIn("own-3", відпали)
 
+    def test_річ_що_не_сидить_не_йде(self):
+        """R-USE-03: її слово «не сидить» прибирає річ, а сліди носіння — ні."""
+        тісна = {**_річ("own-1", "dress", "dress"), "fit": "no"}
+        зношена = {**_річ("own-2", "dress", "dress"), "wear": ["pilling"]}
+        п, відпали = _пул([тісна, зношена, {"id": "dress-3", "catalog": True, "fit": "no"}])
+        self.assertEqual((_її(п), відпали), ({"own-2"}, {"own-1": "does_not_fit", "dress-3": "does_not_fit"}))
+
     def test_не_закриває_нестачі_і_не_займає_дози(self):
         каталог = _каталог(3)
         речі = [_річ(f"own-{і}", "dress", "dress") for і in range(4)]
