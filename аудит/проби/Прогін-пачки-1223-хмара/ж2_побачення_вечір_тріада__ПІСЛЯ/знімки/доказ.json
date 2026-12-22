@@ -1,0 +1,59 @@
+{
+ "формат": 1,
+ "прилад": "рв6_стенд",
+ "run_id": "run-mxz7k8v1-68016379",
+ "почато": "2026-12-22T21:20:45.277Z",
+ "код": {
+  "дерево": "5ecb34326379e54faa9f67c9734ffbb048d9bf0d",
+  "збірка": "a56e553ba6ee1ef8a3c777530e2e07a408b282f0",
+  "відбиток": "597e5c3e05fa",
+  "каталог": null
+ },
+ "режим": {
+  "FOTO": "0",
+  "CHAT_TEXT": "побачення в ресторані ввечері, о 19:30",
+  "SCENA": "ж2_побачення_вечір_тріада",
+  "ZHINKA": "/home/user/kod-shi-data/аудит/проби/жінки/ж2.json",
+  "ZNIMKY": "/home/user/kod-shi-data/аудит/проби/Прогін-пачки-1223-хмара/ж2_побачення_вечір_тріада__ПІСЛЯ/знімки",
+  "ZHYVA": "sonnet",
+  "ZHYVA_BIN": "/home/user/kod-shi-data/аудит/проби/Прогін-пачки-1223-хмара/claude_обгортка.py",
+  "OTSINKA": "0",
+  "VIDPOVIDI": "/home/user/kod-shi-data/аудит/проби/Прогін-пачки-1223-хмара/ж2_побачення_вечір_тріада__ПІСЛЯ/VIDPOVIDI",
+  "CHROMIUM": "/opt/pw-browsers/chromium",
+  "ZVIT_OUT": "/home/user/kod-shi-data/аудит/проби/Прогін-пачки-1223-хмара/ж2_побачення_вечір_тріада__ПІСЛЯ/вердикти.txt",
+  "сід": 3,
+  "сцена": {
+   "id": "ж2_побачення_вечір_тріада",
+   "репліка": "побачення в ресторані ввечері, о 19:30",
+   "режим": "повне",
+   "як": "SCENA"
+  }
+ },
+ "модель": {
+  "стилістка": "claude:sonnet",
+  "мова": null
+ },
+ "входи": {
+  "сторінка": {
+   "шлях": "/tmp/стенд/index.html",
+   "sha256": "3571d7432292dfa5be6ef182bfd9132dbb5fca0c8679e71d5635fba4c482d39a"
+  },
+  "жінка": {
+   "шлях": "/home/user/kod-shi-data/аудит/проби/жінки/ж2.json",
+   "sha256": "fa2020b8a8b854dc01bdbe2c4b0e6ae0ac5bfba9c2bb57b1b40ccab9cb3a41fb"
+  }
+ },
+ "очікувано": {},
+ "факт": {
+  "мережа_фото": "ні"
+ },
+ "подія": null,
+ "кінець": null,
+ "обрив": "кидок: locator.click: Timeout 30000ms exceeded.\nCall log:\n\u001b[2m  - waiting for locator('#пал-схема .чип').filter({ hasText: 'тріад' }).first()\u001b[22m\n\u001b[2m    - locator resolved to <span class=\"чип\" tabindex=\"0\"",
+ "вердикт": {
+  "доведено": false,
+  "чому": [
+   "нема події завершення (кидок: locator.click: Timeout 30000ms exceeded.\nCall log:\n\u001b[2m  - waiting for locator('#пал-схема .чип').filter({ hasText: 'тріад' }).first()\u001b[22m\n\u001b[2m    - locator resolved to <span class=\"чип\" tabindex=\"0\")"
+  ]
+ }
+}
