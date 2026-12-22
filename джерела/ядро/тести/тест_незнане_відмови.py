@@ -104,7 +104,7 @@ class Незнане(unittest.TestCase):
         def річ(відтінок):
             return читати(_річ("a", kind="t_shirt", colour=[{"shade": відтінок, "share": 1.0}]))
         межі = {"колір": ["pink"]}
-        for відтінок in ("strong_pink", "vivid_purplish_red", "deep_purplish_red"):
+        for відтінок in ("strong_pink", "vivid_purplish_red", "strong_purplish_red"):
             with self.subTest(відтінок):
                 self.assertEqual(під_день.відмова(річ(відтінок), межі), "колір")
         self.assertIsNone(під_день.відмова(річ("vivid_red"), межі))
@@ -121,6 +121,10 @@ class Незнане(unittest.TestCase):
                 ("green", (), ("vivid_green", "moderate_olive", "deep_bluish_green"), ("vivid_blue",)),
                 ("blue", (), ("blackish_blue", "very_pale_blue", "deep_bluish_green"), ("vivid_green",)),
                 ("burgundy", (), ("very_dark_red",), ("vivid_red",)),
+                ("orange", (), ("deep_orange", "moderate_reddish_orange", "strong_reddish_orange"),
+                 ("moderate_reddish_brown", "strong_reddish_brown", "light_yellowish_brown", "pale_yellowish_pink")),
+                ("beige", (), ("light_yellowish_brown",), ("moderate_brown",)),
+                ("pink", (), ("deep_purplish_pink",), ("deep_purplish_red",)),
                 ("brown", ("camel",), ("dark_brown",), ("light_yellowish_brown",)),
                 ("navy", ("blue",), ("blackish_blue",), ("vivid_blue",))):
             for відтінок in знімає + лишає:
