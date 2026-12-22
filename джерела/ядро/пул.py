@@ -1,5 +1,6 @@
 """Ч3. Відбір з обліком усіх записів каталогу."""
 from collections import Counter, defaultdict
+from dataclasses import replace
 from functools import partial
 from hashlib import blake2s
 from itertools import islice, zip_longest
@@ -575,6 +576,11 @@ def _з_образу(образу, взяті, прочитані_рядки, г
 # більше, ніж переможців, груп не має — його речі проходять у фінал самі.
 ГРУПА_ТУРНІРУ = 10
 ПЕРЕМОЖЦІВ = 2
+
+
+def без_вимог(пул, види):
+    """Пул образу, з якого вона прибрала `види` словом: ні день, ні раніше побажання їх у цьому образі не вимагають."""
+    return replace(пул, вимоги=tuple(у for у in пул.вимоги if у[0]["kind"] not in види)) if види else пул
 
 
 def групи_турніру(пул, сід):
