@@ -1,6 +1,8 @@
 # Жнива за рецептами (zhnyvarka/виконавець.py) з серверів GitHub: щопонеділка й кнопкою Run workflow.
 # Кожна крамниця — окремий job зі своїм журналом: журнал бере з останнього artifact цього workflow/ref (30 днів),
 # читає далі з місця, де стала, і лишає новий. Збій однієї крамниці решти не спиняє.
+# Далі job «каталог» зводить журнали в каталог і комітить його в main, а збірка показу перевіряє й публікує;
+# червона збірка повертає попередній каталог. Право запису — лише в цих job, у обходу його нема.
 # Крамниці з транспортом «дім» тут не беруться: python3 виконавець.py --транспорт дім на ноутбуці.
 name: жнива
 
@@ -54,7 +56,8 @@ jobs:
     timeout-minutes: 345
     strategy:
       fail-fast: false
-      max-parallel: 12
+      # Решта черги Actions — для PR; повний обхід із шістьма — до 13 годин
+      max-parallel: 6
       matrix:
         shop: ${{ fromJSON(needs.shops.outputs.list) }}
     env:
@@ -94,3 +97,120 @@ jobs:
           path: ${{ runner.temp }}/жнива-журнал/
           if-no-files-found: error
           retention-days: 30
+
+  katalog:
+    name: каталог
+    needs: harvest
+    # Збій крамниці — не причина лишити решту без оновлення: її речі зведення не чіпає.
+    if: ${{ !cancelled() && needs.harvest.result != 'skipped' && github.ref == 'refs/heads/main' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 240
+    permissions:
+      contents: write
+      actions: read
+    outputs:
+      pered: ${{ steps.komit.outputs.pered }}
+      pislia: ${{ steps.komit.outputs.pislia }}
+    steps:
+      - uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5 # v4.3.1
+        with:
+          ref: main
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /.gitattributes
+            /.github/requirements/
+            /zhnyvarka/
+            /джерела/
+            /каталог_*
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065 # v5.6.0
+        with:
+          python-version: "3.12"
+      - run: 'python3 -m pip install --quiet --only-binary=:all: --require-hashes -r .github/requirements/каталог.txt'
+      - name: журнали всіх крамниць
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python3 zhnyvarka/журнал_артефакт.py --усі "${RUNNER_TEMP}/журнали"
+      - name: звести журнали в каталог
+        run: |
+          set -euo pipefail
+          # Три години на виміри нових кадрів; решту домірює наступний запуск
+          python3 zhnyvarka/зведення.py --журнали "${RUNNER_TEMP}/журнали" --звіт "${RUNNER_TEMP}/звіт.txt" --секунд-на-кадри 10800
+          python3 джерела/прилади/власник_кадру.py --писати
+          { echo '```'; cat "${RUNNER_TEMP}/звіт.txt"; echo '```'; } >> "$GITHUB_STEP_SUMMARY"
+      - name: каталог у main
+        id: komit
+        run: |
+          set -euo pipefail
+          git config user.name  "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -u
+          if git diff --cached --quiet; then
+            echo "каталог не змінився — коміту нема" | tee -a "$GITHUB_STEP_SUMMARY"
+            exit 0
+          fi
+          git commit -q -F "${RUNNER_TEMP}/звіт.txt"
+          for sproba in 1 2 3 4 5; do
+            git fetch --no-tags origin refs/heads/main
+            # Хтось змінив ті самі файли каталогу — rebase падає, і main лишається з його версією
+            git rebase -q FETCH_HEAD
+            if git push origin HEAD:refs/heads/main; then
+              { echo "pered=$(git rev-parse HEAD^)"; echo "pislia=$(git rev-parse HEAD)"; } | tee -a "$GITHUB_OUTPUT"
+              exit 0
+            fi
+            echo "push відбито (спроба ${sproba})"
+          done
+          exit 1
+
+  zbirka:
+    name: збірка показу з новим каталогом
+    needs: katalog
+    if: ${{ !cancelled() && needs.katalog.outputs.pislia != '' }}
+    # Межа — права всіх job викликаного процесу; вужча — startup_failure всього запуску
+    permissions:
+      contents: write
+      actions: read
+      pull-requests: read
+    uses: ./.github/workflows/zbirka.yml
+    with:
+      pered: ${{ needs.katalog.outputs.pered }}
+      pislia: ${{ needs.katalog.outputs.pislia }}
+      kod: true
+
+  povernennia:
+    name: повернути попередній каталог
+    needs: [katalog, zbirka]
+    if: ${{ !cancelled() && needs.zbirka.result == 'failure' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    permissions:
+      contents: write
+    env:
+      KATALOG: ${{ needs.katalog.outputs.pislia }}
+    steps:
+      - uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5 # v4.3.1
+        with:
+          ref: main
+          fetch-depth: 0
+          filter: blob:none
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /.gitattributes
+            /каталог_*
+            /джерела/каталог_*
+      - name: повернути коміт каталогу
+        run: |
+          set -euo pipefail
+          git config user.name  "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          for sproba in 1 2 3 4 5; do
+            git fetch --no-tags origin refs/heads/main
+            git checkout -q --detach FETCH_HEAD
+            git revert --no-commit "$KATALOG"
+            git commit -q -m "жнива: збірка з каталогом ${KATALOG} червона — повернуто попередній каталог"
+            if git push origin HEAD:refs/heads/main; then
+              echo "збірка з каталогом ${KATALOG} червона — повернуто попередній" | tee -a "$GITHUB_STEP_SUMMARY"
+              exit 0
+            fi
+            echo "push відбито (спроба ${sproba})"
+          done
+          exit 1

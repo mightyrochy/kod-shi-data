@@ -196,6 +196,7 @@ const ЛИШЕ_НЕ_ЗАПИСАНО = process.argv.includes("--не-запис�
 const ЛИШЕ_ОДИН_ШАР = process.argv.includes("--один-шар");
 const ЛИШЕ_ПРОФІЛЬ_БЕЗ_ПОРТРЕТА = process.argv[2] === "--профіль-без-портрета";
 const ЛИШЕ_МОЇ_ОБРАЗИ = process.argv[2] === "--мої-образи";
+const ЛИШЕ_ЧОГО_НЕМА = process.argv.includes("--чого-нема");
 const ЛИШЕ_СЛІД_ЗБОЮ = process.argv.includes('--слід-збою');
 const ЛИШЕ_РЯДОК_УМОВ = process.argv.includes('--рядок-умов');
 const ЛИШЕ_ЗБІЙ_МОДЕЛІ = process.argv.includes('--збій-моделі');
@@ -2967,6 +2968,44 @@ async function тестМоїхОбразівП(){
   дом.window.close();
 }
 
+/* #6720: «Чого тут нема й чому» — згорнутий рядок із речень `left_out` картки ядра; збережений образ його має, а
+   картка заміни, де пропущеного нема, — ні. */
+async function тестЧогоТутНемаП(){
+  розділ("6720. ЧОГО В ОБРАЗІ НЕМА Й ЧОМУ");
+  const слова = ["Шарфа не додала: комір пальта вже закриває шию.", "Прикрас не додала: під шарами їх не видно."];
+  const речення = {text: [{says: "Пальто з сукнею тримають тепло дорогою."}], advice: [{says: "Застебни пальто."}],
+                   left_out: слова.map(says => ({about: {f8: "left_out"}, kinds: ["scarf"], says}))};
+  const ядро = р => ({рука: 1, версія_ситуації: 1, невідоме: [], речення: р, речі: [
+    {ід: "ж-1@frost.example", слот: "сукня", назва: "Сукня", фото: ["https://frost.example/1.jpg"]},
+    {ід: "ж-3@frost.example", слот: "верхній_шар", назва: "Пальто", фото: ["https://frost.example/3.jpg"]}]});
+  const ід = "пр-6720";
+  const {дом, w, d} = await відкритиПакет({в: "ПОКАЗ-V1", прогін: ід, картки: []});
+  const картка = р => JSON.parse(w.eval("JSON.stringify(карткаЯдраНаЕкранП(" + JSON.stringify(ядро(р)) + ", 1))"));
+  const рядок = () => [...d.querySelectorAll("#к-0 details.розкривач")]
+    .find(е => е.querySelector("summary").textContent === "Чого тут нема й чому");
+  const показати = к => { w.eval("П.картки = [" + JSON.stringify(к) + "]; рендер(); 0"); return рядок(); };
+
+  const є = показати(картка(речення));
+  тест("рядок згорнуто, стоїть одразу під «Чому цей образ» і несе речення про пропущене",
+       !!є && !є.open && є.previousElementSibling?.classList.contains("текст-образу")
+       && JSON.stringify([...є.querySelectorAll(".задум > div")].map(е => е.textContent)) === JSON.stringify(слова), є?.outerHTML);
+  тест("у поясненні й порадах цих речень нема",
+       слова.every(с => d.querySelector("#к-0").textContent.split(с).length === 2), null);
+
+  await w.eval("window.зберегтиОбраз()");
+  const запис = await w.eval(`усіОбрази().then(о => JSON.stringify(о.find(о => о.прогін === "${ід}")?.П.картки[0]))`);
+  const знову = показати(JSON.parse(запис));
+  тест("збережений образ має рядок разом із текстом картки",
+       слова.every(с => знову?.textContent.includes(с)), запис?.slice(0, 200));
+
+  тест("пропущеного нема — рядка нема", !показати(картка({...речення, left_out: []})), null);
+  тест("картка, збережена до цієї зміни, — без рядка", !показати(картка({text: речення.text, advice: речення.advice})), null);
+  показати(картка(речення));
+  w.eval("Object.assign(П.картки[0], " + JSON.stringify(картка({...речення, left_out: []})) + "); перемалюватиКартку(0); 0");
+  тест("після заміни речі картка ядра без пропущеного рядок прибирає", !рядок(), null);
+  дом.window.close();
+}
+
 async function звіритиРедакціюВидалення(){
   const idb = new IDBFactory();
   const а = сторінка({idb, фід: ""});
@@ -3089,6 +3128,12 @@ async function звіритиРедакціюВидалення(){
   }
   if (process.argv.includes("--пропозиція-з-екрана")){
     await звіритиПропозиціюРечіЕкрана();
+    дійшлоДоКінця = true;
+    process.exitCode = провалів ? 1 : 0;
+    return;
+  }
+  if (ЛИШЕ_ЧОГО_НЕМА){
+    await тестЧогоТутНемаП();
     дійшлоДоКінця = true;
     process.exitCode = провалів ? 1 : 0;
     return;
@@ -4587,9 +4632,7 @@ async function звіритиРедакціюВидалення(){
     }
     плитки[0].click();
     {const лист=d.getElementById('mirror-sheet'),назва=плитки[0].getAttribute('aria-label'),копія=лист.cloneNode(true);
-     /* `.назва-плитки` — назва на місці кадру, поки він не відкрився (#6458); коли кадр є, її нема, тож рахуємо без неї. */
-     копія.querySelectorAll('.назва-плитки').forEach(н=>н.remove());
-     тест('діалог речі: назва стоїть один раз — заголовком, не тричі підряд (без назви на місці кадру, що ще не відкрився)',
+     тест('діалог речі: назва стоїть один раз — заголовком, і поки кадр вантажиться',
        копія.textContent.split(назва).length-1===1&&!лист.querySelector('.pair-piece-detail img[alt]:not([alt=""])'),копія.textContent);}
     w.MirrorRoom.close();
     /* Заміна з діалогу — виклик `замінитиРічП(поз, ід)`, а не клік по прихованій кнопці: у виклик лягає позиція картки,
@@ -4677,9 +4720,77 @@ async function звіритиРедакціюВидалення(){
     тест('усі кадри мертві — кадр іде, назва лишається: плитка не порожня',
       !плитки[1].querySelector('img')&&текстПлитки(плитки[1])==='Чорна сумка', плитки[1].innerHTML);
     host.querySelectorAll('[data-ux=pair-piece]')[2].click();
-    тест('діалог речі без кадру показує назву річчю, а не порожнє поле',
-      d.getElementById('mirror-sheet-title').textContent==='Теплі колготки'&&!d.querySelector('#mirror-sheet-content img'),
-      d.getElementById('mirror-sheet-content').innerHTML.slice(0,300));
+    const вміст=d.getElementById('mirror-sheet-content');
+    const недоступне=()=>[...вміст.querySelectorAll('.pair-piece-detail>div')].some(н=>н.textContent==='Фото недоступне');
+    тест('діалог речі без кадру: назва заголовком, на місці кадру — «Фото недоступне» окремим рядком',
+      d.getElementById('mirror-sheet-title').textContent==='Теплі колготки'&&!вміст.querySelector('img')&&недоступне()
+      &&!вміст.textContent.includes('Теплі колготки'),вміст.innerHTML.slice(0,300));
+    w.MirrorRoom.close();
+    плитки[1].click();
+    const великий=вміст.querySelector('img');
+    тест('діалог: кадр вантажиться — на його місці без слів',
+      !!великий&&!недоступне()&&!вміст.textContent.includes('Чорна сумка'),вміст.innerHTML.slice(0,300));
+    Object.defineProperty(великий,'naturalWidth',{value:900,configurable:true});
+    Object.defineProperty(великий,'complete',{value:true,configurable:true});
+    великий.dispatchEvent(new w.Event('load'));
+    тест('діалог: кадр відкрився — він є, напису нема',великий.isConnected&&!недоступне()&&!вміст.textContent.includes('Чорна сумка'),вміст.innerHTML.slice(0,300));
+    w.MirrorRoom.close();
+    плитки[1].click();
+    {const і=вміст.querySelector('img');for(let n=0;n<2;n++)і.dispatchEvent(new w.Event('error'));}
+    тест('діалог: кадр не відкрився — «Фото недоступне» без назви',
+      !вміст.querySelector('img')&&недоступне()&&!вміст.textContent.includes('Чорна сумка'),вміст.innerHTML.slice(0,300));
+    тест('…а на плитці розвороту назва як була',текстПлитки(плитки[1])==='Чорна сумка',плитки[1].innerHTML);
+    w.MirrorRoom.close();
+    тест('без винятків',помилки.length===0,помилки);
+    дом.window.close();
+  }
+
+  розділ("1п-в. ПОДРОБИЦІ РЕЧІ: «ЗАРАЗ НЕМА» — ЛИШЕ КОЛИ ТАК КАЖЕ КРАМНИЦЯ (#6771)");
+  {
+    /* Індекс справжній (`MirrorIndex`), підмінено лише файл каталогу: той самий `fetch`, яким сторінка його бере. */
+    const {w,d,дом,помилки}=сторінка();
+    await чекатиНа(()=>w.MirrorRoom?.available(), 'Люстерко не відкрилося');
+    const ряд=(id,available)=>[id,'Річ','top','верх','Крамниця',100,'','','https://example.com/'+id,[],'','',available,'2026-12-01',true];
+    const rows=[ряд('нема@0',false),ряд('є@0',true),ряд('невідомо@0',null),ряд('варіант@біла',false),ряд('нема@2',false)];
+    const файл=JSON.stringify({meta:{count:rows.length},rows});
+    let відповісти, спроб=0;
+    const чекає=new Promise(r=>{відповісти=r;});
+    w.fetch=async()=>{спроб++;if(спроб===1)throw new Error('мережі нема');await чекає;return new Response(файл);};
+    w.eval(`П={ід:'наявність-6771',картки:[{рука:'1',текст:'Образ',опис:'',речі:[
+      {id:'нема@0',назва:'Нема'},{id:'є@0',назва:'Є'},{id:'невідомо@0',назва:'Невідомо'},{id:'чужа@0',назва:'Не з індексу'},
+      {id:'варіант',назва:'Інший варіант'},{id:'нема@2',назва:'Моя',власна:true},{id:'нема@2',назва:'Без каталогу',без_каталогу:true}
+      ].map(x=>({ціна:100,урл:'https://example.com/x',...x}))}]};
+      Екран.змінити({образ:{поз:0}});
+      document.getElementById('картки').replaceChildren(рендерКартку(0));
+      MirrorRoom.route('образи');`);
+    const host=d.getElementById('mirror-look-sides');
+    await чекатиНа(()=>host.querySelector('[data-ux=pair-piece]'), 'нема плиток комплекту');
+    const плитки=()=>host.querySelectorAll('[data-ux=pair-piece]');
+    const вміст=d.getElementById('mirror-sheet-content');
+    const є=()=>вміст.textContent.includes('За даними крамниці, зараз нема');
+    const тик=()=>new Promise(r=>setTimeout(r,30));
+    const відкрити=async i=>{w.MirrorRoom.close();плитки()[i].click();await тик();};
+    const образ=()=>w.eval('JSON.stringify(П)');
+    const доОбраз=образ();
+    await відкрити(0);
+    тест('індекс не завантажився — подробиці є, рядка й слова про збій нема',
+      d.getElementById('mirror-sheet').open&&вміст.textContent.includes('До крамниці')&&!є()&&спроб===1,вміст.textContent);
+    тест('…а причина лягла в журнал',w.eval("ЖУРНАЛ_ЗБОЇВ_ЖІНЦІ_П.some(з=>з.вид==='piece_stock_unknown'||з.місце==='piece_stock_unknown')"),null);
+    await відкрити(0);
+    w.MirrorRoom.close();
+    await відкрити(1);
+    тест('подробиці відкрилися, поки індекс вантажиться',d.getElementById('mirror-sheet-title').textContent==='Є'&&!є(),вміст.textContent);
+    відповісти();await тик();
+    тест('відповідь про закриту річ, якої нема, чужій речі рядка не кладе',!є(),вміст.textContent);
+    await відкрити(0);
+    тест('крамниця каже «нема» — рядок є, один, дрібний, над кнопками речі',
+      вміст.querySelectorAll('small').length===1&&вміст.querySelector('small').textContent==='За даними крамниці, зараз нема'
+      &&вміст.querySelector('small').parentElement.nextElementSibling?.matches('.pair-inline'),вміст.innerHTML);
+    for(const [i,що] of [[1,'є в крамниці'],[2,'невідомо'],[3,'речі нема в індексі'],[4,'в індексі лише інший варіант'],[5,'її власна річ'],[6,'річ без каталогу']]){
+      await відкрити(i);
+      тест(що+' — рядка нема',d.getElementById('mirror-sheet').open&&!є(),вміст.textContent);
+    }
+    тест('стан каталогу в образ не записано',образ()===доОбраз&&!/available/.test(образ()),образ());
     w.MirrorRoom.close();
     тест('без винятків',помилки.length===0,помилки);
     дом.window.close();
@@ -9426,6 +9537,7 @@ async function звіритиРедакціюВидалення(){
 
   await звіритиПропозиціюРечіЕкрана();
   await тестМоїхОбразівП();
+  await тестЧогоТутНемаП();
 
   розділ("24. ПІКТОГРАМА ШМАТКА ВИПАДКУ — ЗА КЛЮЧЕМ ПОЛЯ (Л-9)");
   {
