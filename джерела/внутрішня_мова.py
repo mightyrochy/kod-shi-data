@@ -2935,9 +2935,9 @@ def _опис_keep_by():
                                     "the length, share_pct — the share as a percentage)",
     "outer_edges_nearly_coincide": "the visible hem under the outer layer ends at the same body level as the outer layer, "
                                    "which looks accidental; a clear difference either way reads as meant. The longer "
-                                   "edge can be hemmed; a shorter one only another item fixes (values: level — that "
-                                   "level; outer_can_be_shortened — no: a down, quilted, fur or shearling layer is not "
-                                   "hemmed)",
+                                   "edge can be hemmed, which on an outer layer moves the pockets, lapels and fastening; a "
+                                   "shorter one only another item fixes (values: level — that level; "
+                                   "outer_can_be_shortened — no: do not advise hemming this outer layer)",
     "shorten_outer_or_other_outer": "shorten the outer layer to a clean difference (this moves the pockets, "
                                     "the lapels and the fastening), or another item in the outer-layer slot",
     "change_bottom_or_other_outer": "change the skirt or the dress, since the outer layer cannot be "
