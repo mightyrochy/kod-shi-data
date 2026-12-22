@@ -75,6 +75,17 @@ class СловаМатеріалів(unittest.TestCase):
         self.assertFalse(слово.коли(день("тональна"), (гладке,)), "контрасту фактур нема з чого взяти")
         self.assertFalse(слово.коли(день(None), (гладке, рельєфне)), "схеми дня нема")
 
+    def test_масштаб_рисунка_аксесуара_й_фактури(self):
+        """K-SIL-06, K-SYS-08 п.16: груба фактура чи великий рисунок — без прикрас у пулі теж."""
+        тонкий = _річ("верх", surface="ribbed", surface_prominence="subtle")
+        грубий = _річ("верх", surface="ribbed", surface_prominence="dominant")
+        квітка = _річ("сукня", print=[{"motif": "floral", "scale": "large"}])
+        дрібний = _річ("сукня", print=[{"motif": "floral", "scale": "small"}])
+        self.assertIn("K-SIL-06", _коди(self.мороз, грубий))
+        self.assertIn("K-SIL-06", _коди(self.мороз, квітка))
+        self.assertNotIn("K-SIL-06", _коди(self.мороз, тонкий, дрібний))
+        self.assertNotIn("K-SIL-06", _коди(self.мороз, _річ("верх", surface="ribbed")), "рельєфу не названо")
+
     def test_відмова_від_рисунка(self):
         без_квітки = replace(self.мороз, відмови={"речі": [{"print": ("floral",)}]})
         self.assertIn("T6-3.4a", _коди(без_квітки))

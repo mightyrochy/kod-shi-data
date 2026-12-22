@@ -743,8 +743,8 @@ class ПередачаСуду(TestCase):
         self.assertNotIn("excess.genre_dominant", пункти)
         self.assertEqual(пункти["excess.layering_depth"], {"стан": "суджено"})
         self.assertEqual(правила["K-CRA-06"], {"стан": "суджено"})
-        self.assertEqual(пункти["context.event_role_known"], {"стан": "немає_входу", "поле": "роль"})
-        self.assertEqual(пункти["excess.host_context_known"], {"стан": "немає_входу", "поле": "господар"})
+        # Роль дня читає сама K-KOH-07 (`правила_речі/ошатність.py`): без ролі вона судить, а не чекає її.
+        self.assertEqual(правила["K-KOH-07"], {"стан": "суджено"})
         self.assertEqual(пункти["excess.single_focus"], {"стан": "немає_входу", "поле": "площа"})
         self.assertEqual(вирок.чекліст["excess.layer_hems_apart"],
                          {"стан": "немає_входу", "поле": "довжина виробу"})
