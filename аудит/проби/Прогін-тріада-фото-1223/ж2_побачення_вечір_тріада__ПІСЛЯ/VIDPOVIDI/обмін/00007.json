@@ -1,0 +1,28 @@
+{
+ "версія": 1,
+ "запит": {
+  "model": "claude-sonnet-5-5",
+  "max_tokens": 4000,
+  "messages": [
+   {
+    "role": "user",
+    "content": [
+     {
+      "type": "text",
+      "text": "{\"task\": {\"role\": \"You are a personal stylist. Put together one outfit for her case.\", \"rules\": [\"Items one per line, garments first, then shoes and accessories: what it is, cut, length, color with its hex code, fabric.\", \"An outer layer only when the weather needs it; in the warm or hot band there is none.\", \"Last, why this outfit works, in 3–4 sentences.\"], \"limits\": [\"Do not name lightness numbers, body measurements or height in numbers, or body-type labels, and do not say you had limits.\", \"The answer is plain text laid out as the rules say, not JSON.\"], \"language\": \"English\", \"answer\": \"OUTFIT_TEXT\", \"input\": [\"\\\"case\\\" — her case: the occasion, where and when, the weather, the dress code, her wishes and refusals — as codes, her own words as quotes; do not take an item that goes against her refusals or her words\", \"\\\"goal_zones\\\" — the body zones she wants to draw the eye away from, with any goal; keep these zones quiet; the rest of the look follows goal\"]}, \"case\": {\"her_day_in_words\": \"She has a date. The date is at a restaurant in the evening, at 19:30.\", \"goal\": \"not_said\", \"goal_priorities\": \"not_said\", \"goal_zones\": \"not_said\", \"intent\": [], \"wishes\": \"not_said\", \"refusals\": \"not_said\", \"jewelry\": \"not_said\", \"makeup\": \"not_said\", \"palette_scheme\": {\"value\": \"triad\", \"source\": \"форма\"}, \"named_items\": [], \"day\": {\"occasion\": {\"value\": \"date\", \"source\": \"її_слова\"}, \"role\": \"unknown\", \"month\": \"unknown\", \"weekday\": \"unknown\", \"weather_band\": {\"value\": \"frost\", \"source\": \"дата\"}, \"wind_band\": \"unknown\", \"precipitation\": \"unknown\", \"movement\": \"unknown\", \"walk_min\": \"unknown\", \"surface\": \"unknown\", \"duration_hours\": \"unknown\", \"season\": {\"value\": \"winter\", \"source\": \"дата\"}, \"light\": {\"value\": \"evening\", \"source\": \"код\", \"from\": [\"stages.part_of_day\"]}, \"salt\": \"unknown\", \"dress_code\": \"unknown\", \"weather_band_range\": \"-8 to below 2 C\", \"stages\": [{\"place\": \"restaurant_casual\", \"outdoors\": \"unknown\", \"part_of_day\": \"evening\", \"source\": \"її_слова\", \"occasion\": \"date\", \"stage\": 0, \"formality_range\": \"smart\", \"formality_branch\": \"social\"}], \"place\": \"restaurant_casual\", \"unknown\": [\"role\", \"month\", \"weekday\", \"wind_band\", \"precipitation\", \"movement\", \"walk_min\", \"surface\", \"duration_hours\", \"salt\", \"dress_code\"]}}}"
+     }
+    ]
+   }
+  ],
+  "temperature": 1
+ },
+ "відповідь": {
+  "status": 200,
+  "contentType": "application/json",
+  "headers": {
+   "x-model": "claude:sonnet"
+  },
+  "body": "{\"content\":[{\"type\":\"text\",\"text\":\"Dress: fitted midi with long sleeves, high draped neckline and softly skimming skirt, ending mid-calf; deep plum #5B2A4E; heavy wool-blend jersey.\\nCoat: long wrap coat with shawl collar and tie belt, ending below the dress hem; dark teal #0F4C5C; brushed wool, worn over the dress for the trip and taken off at the table.\\nTights: opaque, full length; matching plum #4A2340; warm thermal knit with a soft matte finish.\\nBoots: sleek knee-high with an almond toe and low block heel, shaft meeting the dress hem; black #141414; leather with a warm lining and grippy rubber sole.\\nScarf: long and narrow, loosely looped; burnt amber #B5651D; cashmere blend.\\nBag: small structured shoulder bag with a short strap; burnt amber #A85A1C; smooth leather.\\nEarrings: slim drop earrings; warm gold #C9A24B; polished metal.\\nGloves: wrist length, close-fitting; black #141414; leather with cashmere lining.\\n\\nPlum, dark teal and amber make a rich three-color mix that feels festive and suits a winter evening. The draped dress looks polished and romantic at the table while staying relaxed enough for a casual restaurant. The long coat, warm tights and lined boots protect you from the frost on the way there. Gold earrings and amber accents bring a warm glow close to your face and hands.\"}],\"usage\":{\"input_tokens\":2137,\"output_tokens\":488},\"stop_reason\":\"end_turn\"}",
+  "секунд": 4.846
+ }
+}
