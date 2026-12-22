@@ -1,5 +1,5 @@
 """Один запис видимих кольорів і обраної палітри для перевірок теми 2."""
-from dataclasses import dataclass, field
+from dataclasses import dataclass, field, replace
 
 from .відтінки import межі
 
@@ -90,6 +90,44 @@ def кольори(річ):
         return tuple(відтінок(код) for код in коди)
     барва = основна_барва(річ)
     return (барва,) if барва else ()
+
+
+# Роль місця (`colour_placements.role`), що сама несе колір біля шиї. Рисунок лежить на тканині, тож без неї її не заступає;
+# кант, підкладка й фурнітура коміра — теж: поруч із ними видно й саму річ.
+_ТКАНИНА = frozenset(("ground", "panel"))
+
+
+def біля_обличчя(річ):
+    """Річ із тим кольором, який у неї біля обличчя, — одне читання для кожного правила про обличчя (R-COL-10).
+
+    Кольорів кілька — біля шиї той, чиє місце запис називає коміром (`colour_placements`, `part` — `collar`). Тканини біля
+    шиї не названо, колір один чи річ завжди далеко від обличчя — та сама річ. Назва біля шиї поза словником відтінків — колір
+    там невідомий, а не колір решти речі."""
+    from місце_речі import ФАКТИ_СЛОТА
+
+    from .відтінки import ВІДТІНКИ, факт
+    from .поняття import Факт
+
+    код = річ.код or {}
+    місця = код["colour_placements"].значення if "colour_placements" in код else ()
+    if not isinstance(місця, (list, tuple)) or ФАКТИ_СЛОТА["біля_обличчя"].get(річ.слот) == 0:
+        return річ
+    шия = [м for м in місця if isinstance(м, dict) and м.get("part") == "collar" and м.get("role") in _ТКАНИНА | {"motif"}]
+    барви = код["colour"].значення if "colour" in код else ()
+    if not any(м["role"] in _ТКАНИНА for м in шия) or isinstance(барви, (list, tuple)) and len(барви) == 1:
+        return річ
+    поля = {к: в for к, в in річ.поля.items() if к != "світлота_кадру"}
+    частки = {}
+    for м in шия:
+        частки[м.get("shade")] = частки.get(м.get("shade"), 0) + (м.get("share") or 0)
+    if not частки.keys() <= ВІДТІНКИ.keys():
+        return replace(річ, поля={**поля, "колір": Факт()}, код={к: в for к, в in код.items() if к != "colour"})
+    усього = sum(частки.values())
+    ряд = [(к, round(ч / усього, 3) if усього else 1 / len(частки)) for к, ч in sorted(частки.items(), key=lambda п: -п[1])]
+    джерело = код["colour_placements"].джерело
+    return replace(
+        річ, поля={**поля, "колір": факт({"значення": [{"код": к, "частка": ч} for к, ч in ряд], "джерело": джерело}, None)},
+        код={**код, "colour": replace(код["colour_placements"], значення=tuple({"shade": к, "share": ч} for к, ч in ряд))})
 
 
 def обрана(ситуація):

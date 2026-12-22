@@ -62,6 +62,19 @@ class БіляОбличчя(unittest.TestCase):
                          (["Блакитна блуза"], ["Коралова блуза"], ["Зелені штани"]))
         self.assertEqual(факт["near_face_not_known"], ["Чорна сорочка"], "про нейтраль біля обличчя сказано, а не змовчано")
 
+    def test_багатобарвну_судить_колір_біля_шиї(self):
+        """R-COL-10: чорна сукня з блакитним верхом і блакитна з кораловим — за верхом, а не за рештою."""
+        def сукня(назва, тулуб, шия):
+            річ = _річ(назва, "dress", тулуб, шия)
+            річ["code"]["colour"][0]["share"], річ["code"]["colour"][1]["share"] = 0.6, 0.4
+            річ["code"]["colour_placements"] = [{"role": "ground", "shade": тулуб, "share": 0.6},
+                                                {"role": "ground", "part": "collar", "shade": шия, "share": 0.4}]
+            return річ
+
+        факт = звірити([сукня("Блакитний верх", "black", "pale_blue"), сукня("Кораловий верх", "pale_blue", "vivid_pink")],
+                       МʼЯКА, ДЕНЬ)
+        self.assertEqual((факт["near_face"], факт["outside_near_face"]), (["Блакитний верх"], ["Кораловий верх"]))
+
 
 class НеЗнаємо(unittest.TestCase):
     def test_шафи_не_прочитано(self):
