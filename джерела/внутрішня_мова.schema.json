@@ -6719,7 +6719,7 @@
          },
          {
           "const": "heel_cost_on_surface",
-          "description": "relate the heel of this pair to her named surface and any supplied movement or walk duration. heel_cm is the shop's figure; heel_cm_estimate or heel_cm_range with heel_source photo is approximate. If heel_size is given, the shop measured that shoe size only. Leave comfort and the choice to her"
+          "description": "relate the heel of this pair to her named surface and any supplied movement or walk duration: a thin heel_shape (stiletto, kitten) can catch between cobblestones or sink into grass, a wide one (block, wedge, flared) stands steadier. heel_cm is the shop's figure; heel_cm_estimate or heel_cm_range with heel_source photo is approximate. If heel_size is given, the shop measured that shoe size only. Leave comfort and the choice to her"
          },
          {
           "const": "heel_cost_long_walk",
@@ -6727,11 +6727,11 @@
          },
          {
           "const": "heel_cost_long_day",
-          "description": "relate the heel of this pair to the activity named in movement. Use heel_cm as the shop's figure and any height with heel_source photo only as an estimate. If heel_size is given, the shop measured that shoe size only. Leave comfort and the choice to her"
+          "description": "relate the heel of this pair to the activity named in movement: a thin heel_shape (stiletto, kitten) gives little support, a wide one (block, wedge, flared) more. Use heel_cm as the shop's figure and any height with heel_source photo only as an estimate. If heel_size is given, the shop measured that shoe size only. Leave comfort and the choice to her"
          },
          {
           "const": "heel_cost_on_walk",
-          "description": "relate the heel of this pair to her walk, using walk_min if given. Use heel_cm as the shop's figure and any height with heel_source photo only as an estimate. If heel_size is given, the shop measured that shoe size only. Leave comfort and the choice to her"
+          "description": "relate the heel of this pair to her walk, using walk_min if given: a thin heel_shape (stiletto, kitten) gives little support, a wide one (block, wedge, flared) more. Use heel_cm as the shop's figure and any height with heel_source photo only as an estimate. If heel_size is given, the shop measured that shoe size only. Leave comfort and the choice to her"
          },
          {
           "const": "short_step_on_walk",
@@ -6772,6 +6772,10 @@
          {
           "const": "warm_socks_and_less_time_outdoors",
           "description": "the pair is her own choice and stays: warm socks if the pair has room for them, and less time standing outdoors"
+         },
+         {
+          "const": "dense_tights_or_closed_pair",
+          "description": "the pair may stay: dense tights under it and less time standing outdoors, or a closed pair"
          },
          {
           "const": "waterproof_before_wet_day",
@@ -9086,6 +9090,10 @@
           "description": "Related prints share one scale class. A soft caution."
          },
          {
+          "const": "print_family_alike",
+          "description": "Related prints differ in scale, but share the same fabric surface and the same shades. A soft caution."
+         },
+         {
           "const": "print_same_size",
           "description": "Prints share one scale class. Consider varying the scale."
          },
@@ -9375,7 +9383,7 @@
          },
          {
           "const": "outer_edges_nearly_coincide",
-          "description": "the visible hem under the outer layer ends almost where the outer layer ends, which looks accidental; a clear difference either way reads as meant (values: direction — outer_longer: the outer layer can be shortened; outer_shorter: only another item helps; same_level: both end at the same body level; level — that level; gap_cm — the smallest difference by the shop's measurements)"
+          "description": "the visible hem under the outer layer ends at the same body level as the outer layer, which looks accidental; a clear difference either way reads as meant. The longer edge can be hemmed; a shorter one only another item fixes (values: level — that level; outer_can_be_shortened — no: a down, quilted, fur or shearling layer is not hemmed)"
          },
          {
           "const": "shorten_outer_or_other_outer",
@@ -9403,7 +9411,7 @@
          },
          {
           "const": "volume_not_cancelled_by_volume",
-          "description": "a bulky outer layer over a wide bottom or a full dress, with no waist, closer fit or bare leg in sight: the outfit has no clear line anywhere. A calmer bottom or a shorter layer gives it one. A shape she chose on purpose can stay (values: bulk — cut, pile or filling of the layer)"
+          "description": "a bulky outer layer over a wide bottom or a full dress, with no waist, closer fit or bare leg in sight: the outfit has no clear line anywhere. A calmer bottom or a shorter layer gives it one; when the bulk is pile, so does a smoother or shorter pile. A shape she chose on purpose can stay (values: bulk — cut, pile or filling of the layer)"
          },
          {
           "const": "lower_inner_volume_or_shorten_outer",
@@ -10926,6 +10934,10 @@
           "description": "she chose this pair herself; in this frost a closed warm boot or ankle boot keeps feet warmer, and by its record this pair is open, of another kind or not warm (values: weather_band — the day's weather band code)"
          },
          {
+          "const": "open_shoe_in_cold",
+          "description": "by its record this pair leaves the toes or the heel open on a cold day (values: weather_band — the day's weather band code)"
+         },
+         {
           "const": "shoes_type_unknown",
           "description": "the record does not say whether these shoes are a boot or an ankle boot, which a frost day needs (values: weather_band — the day's weather band code)"
          },
@@ -11048,10 +11060,6 @@
          {
           "const": "hem_near_widest_point_of_goal_zone",
           "description": "the possible positions of the hem include the widest point of the area she wants to give less emphasis"
-         },
-         {
-          "const": "outfit_visible_hems_aligned",
-          "description": "both hems are visible and their stated lengths match from the same reference point. This is a neutral observation"
          },
          {
           "const": "full_volume_without_visible_line",
