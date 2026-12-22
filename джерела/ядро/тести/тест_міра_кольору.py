@@ -1,13 +1,15 @@
 """Міра кольору на справжніх записах каталогу (#6919): тон блоку ISCC–NBS — його центр (K-COL-11, K-PAL-04), гучне
-лічать за речами (K-COL-02), спільний тон — L*×C* (R-COL-14), родину білих і сірих каже підтон у назві блоку (K-COL-06)."""
+лічать за речами (K-COL-02), спільний тон — L*×C* (R-COL-14), родину білих і сірих каже підтон у назві блоку (K-COL-06),
+«той самий колір» — ближче за крок Манселла (R-COL-02)."""
 import json
 import unittest
 from pathlib import Path
 
-from ядро import річ, тон_пари
+from ядро import рисунок, річ, тон_пари
 from ядро.барви_складу import відтінок
 from ядро.величини import барви_образу, кольори
 from ядро.величини.схема import Схема
+from ядро.опори import опори
 from ядро.тести.тест_величина_барви_образу import _день
 
 _ЗАПИСИ = json.loads((Path(__file__).with_name("фікстури") / "міра_кольору_6919.json").read_text(
@@ -115,6 +117,29 @@ class РодинаБілого(unittest.TestCase):
                      ("ж-02837@25union.com.ua", "ж53-0dfab0e214b0c056e2b8@theoriginals.com.ua")):
             with self.subTest(пара):
                 self.assertEqual(_вердикт(_БЕЗ_КРОКУ, *пара), "так")
+
+    def test_чорно_кремова_зебра_лишається_гучною(self):
+        for ід in ("ж-14028@wearme.ua", "ж-08863@cooshwear.com"):  # black, yellowish_white
+            with self.subTest(ід):
+                ч, = _речі(ід)
+                запис, = ч.код["print"].значення
+                self.assertFalse(рисунок.приглушений_звіриний(ч, запис))
+
+
+class ТойСамийКолір(unittest.TestCase):
+    def повтор(self, *іди):
+        речі = _речі(*іди)
+        return [(номери, дані["факти"]) for правило, _, номери, дані in опори(
+            речі, {р.ід: н for н, р in enumerate(речі, 1)}, None) if правило == "РП-32"]
+
+    def test_червона_сумка_й_темно_червоні_туфлі_повтор(self):
+        # vivid_red і deep_red: 5,5 ΔE00
+        self.assertEqual(self.повтор("ж-11021@skripka.com.ua", "ж-10710@jecomestudio.com"),
+                         [((1, 2), {"shade": "vivid_red"})])
+
+    def test_далекі_барви_не_повтор(self):
+        # vivid_red і deep_purplish_red: 15,2 ΔE00
+        self.assertEqual(self.повтор("ж-11021@skripka.com.ua", "ж-08926@miraton.ua"), [])
 
 
 if __name__ == "__main__":
