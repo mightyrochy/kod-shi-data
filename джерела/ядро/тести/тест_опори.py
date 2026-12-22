@@ -2,6 +2,8 @@
 from unittest import TestCase
 
 from ядро.відтінки import факт
+from ядро.величини.схема import Схема
+from ядро.кольори_схеми import кольори_схеми
 from ядро.опори import опори
 from ядро.поняття import НЕ_ПЕВНИЙ, Річ
 
@@ -11,8 +13,44 @@ def _річ(слот, код="light_pink"):
     return Річ(слот, слот, поля={"колір": колір})
 
 
-def _опори(*речі, носіння=None):
-    return list(опори(речі, {р.ід: н for н, р in enumerate(речі, 1)}, носіння))
+def _опори(*речі, носіння=None, схема=None):
+    return list(опори(речі, {р.ід: н for н, р in enumerate(речі, 1)}, носіння, схема=схема))
+
+
+class ПовторАкценту(TestCase):
+    """K-COMP-05: акцент плану дня на двох окремих місцях (#6768)."""
+    СХЕМА = Схема("neutrals_plus_accent", кольори=кольори_схеми("нейтрали+акцент", None, сім_я_акценту="red"))
+
+    def акцент(self, *речі, схема=СХЕМА, **к):
+        return [(іди, дані["факти"]) for правило, код, іди, дані in _опори(*речі, схема=схема, **к)
+                if (правило, код) == ("K-COMP-05", "scheme_accent_repeated")]
+
+    def test_два_місця_опора(self):
+        сірий = _річ("верх", "medium_gray")
+        self.assertEqual(self.акцент(сірий, _річ("сумка", "vivid_red"), _річ("взуття", "deep_red")),
+                         [((2, 3), {"families": ["red"]})])
+        self.assertEqual([з[0] for з in self.акцент(_річ("сукня", "vivid_red"), _річ("сумка", "vivid_red"))], [(1, 2)])
+
+    def test_самотній_чужий_чи_без_плану_мовчить(self):
+        сірий, сумка = _річ("верх", "medium_gray"), _річ("сумка", "vivid_red")
+        self.assertFalse(self.акцент(сірий, сумка))
+        self.assertFalse(self.акцент(сумка, _річ("взуття", "vivid_blue")))
+        self.assertFalse(self.акцент(_річ("сумка", "dark_reddish_brown"), _річ("взуття", "dark_reddish_brown")), "бурі")
+        self.assertFalse(self.акцент(сумка, _річ("взуття", "vivid_red"), схема=None))
+        self.assertFalse(self.акцент(сумка, _річ("взуття", "vivid_red"), схема=Схема("tonal", кольори=кольори_схеми(
+            "тональна", 30))))
+
+    def test_невидиме_чи_непевне_місце_не_лічиться(self):
+        сумка, сукня, шар = _річ("сумка", "vivid_red"), _річ("сукня", "vivid_red"), _річ("верхній_шар", "black")
+        self.assertFalse(self.акцент(сумка, сукня, шар))
+        self.assertTrue(self.акцент(сумка, сукня, шар, носіння={"сумка": {"visible_under_coat": "yes"},
+                                                               "сукня": {"visible_under_coat": "yes"}}))
+        колір = факт({"значення": НЕ_ПЕВНИЙ, "межі": ["vivid_red", "vivid_orange"], "джерело": "фото"}, "")
+        self.assertFalse(self.акцент(сумка, Річ("взуття", "взуття", поля={"колір": колір})))
+
+    def test_ті_самі_речі_не_називає_двічі(self):
+        опори_ = _опори(_річ("сумка", "vivid_red"), _річ("взуття", "vivid_red"), схема=self.СХЕМА)
+        self.assertEqual([о[0] for о in опори_], ["K-COMP-05"])
 
 
 class СпільнийВідтінок(TestCase):

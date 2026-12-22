@@ -117,6 +117,18 @@ class ПриміркаНестачі(TestCase):
                 self.assertFalse(any(з.правило == "K-CRA-07" for з in вирок.заяви))
                 self.assertEqual(вирок.чекліст["excess.one_metal"], {"стан": "немає_входу", "поле": "metal_tone"})
 
+    def test_носіння_доповнення_за_назвою_не_складає_вдруге(self):
+        """Прогін 22.12, похорон: «щільні теплі чорні колготки» у worn назвою, а не номером, забракували всі десять
+        образів, і складачка складала їх удруге."""
+        _, сукня, пара = self._добір(self.каталог[:-1])
+        self._почати(сукня, пара)
+        рядок = {"id": "o1", "items": [сукня, пара], "additions": [{"name": "Сережки", "kind": "drops"}],
+                 "worn": [{"item": "Сережки", "near_face": "yes"}, {"item": сукня, "hem_visible": "yes"}]}
+        with self.assertRaises(StopIteration) as кінець:
+            self.обмін.send(_відповідь_з_полями(outfits=[рядок]))
+        образ, = кінець.exception.value[0]
+        self.assertEqual(({"item": "a1", "near_face": "yes"}, {"item": сукня, "hem_visible": "yes"}), образ.носіння)
+
     def test_носіння_за_чужою_адресою_не_дає_примірки(self):
         _, сукня, пара = self._добір(self.каталог[:-1])
         self._почати(сукня, пара)
