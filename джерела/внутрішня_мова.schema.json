@@ -5272,7 +5272,6 @@
             "bag",
             "balaclava",
             "bangle",
-            "baseball_cap",
             "beads",
             "beanie",
             "belt",
@@ -5288,7 +5287,6 @@
             "cardigan",
             "chain",
             "chain_belt",
-            "chelsea",
             "clogs",
             "clutch",
             "coat",
@@ -5299,9 +5297,7 @@
             "detachable_collar",
             "dress",
             "drops",
-            "flat_cap",
             "flip_flops",
-            "fur_coat",
             "glasses",
             "gloves",
             "hair_clip",
@@ -5311,36 +5307,24 @@
             "hairpin",
             "hat",
             "headband",
-            "heeled_ankle_boots",
-            "heeled_sandals",
-            "hoodie",
             "hoops",
             "jacket",
-            "jeans",
             "jumpsuit",
             "kerchief",
             "kimono",
             "lace_ups",
-            "leggings",
             "loafers",
-            "longsleeve",
             "moccasins",
             "mules",
             "outer_jacket",
-            "over_knee_boots",
             "pendant",
             "plimsolls",
             "pocket_square",
-            "polo",
-            "puffer",
             "pullover",
-            "pumps",
             "ring",
             "sandals",
             "scarf",
             "set",
-            "sheath",
-            "sheepskin_coat",
             "shirt",
             "shoes",
             "shorts",
@@ -5349,26 +5333,49 @@
             "snood",
             "socks",
             "studs",
-            "suit",
-            "sweatshirt",
             "swimsuit",
             "t_shirt",
             "tie",
             "tie_belt",
             "tights",
             "top",
-            "trench",
             "triangle_scarf",
             "trousers",
             "turban",
-            "turtleneck",
-            "uggs",
             "underwear",
             "vest",
-            "watch",
-            "wrap_scarf"
+            "watch"
            ],
-           "description": "Garment or accessory kind or a specific nickname from the record."
+           "description": "Garment or accessory kind."
+          },
+          "exact_type": {
+           "type": "string",
+           "enum": [
+            "baseball_cap",
+            "chelsea",
+            "flat_cap",
+            "fur_coat",
+            "heeled_ankle_boots",
+            "heeled_sandals",
+            "hoodie",
+            "jeans",
+            "leggings",
+            "longsleeve",
+            "over_knee_boots",
+            "polo",
+            "puffer",
+            "pumps",
+            "sheath",
+            "sheepskin_coat",
+            "suit",
+            "sweatshirt",
+            "trench",
+            "turtleneck",
+            "uggs",
+            "wrap_scarf",
+            "other"
+           ],
+           "description": "Narrower type she names; other when no code here says it."
           },
           "colour": {
            "type": "string",
@@ -5653,7 +5660,7 @@
             "yellowish_gray",
             "yellowish_white"
            ],
-           "description": "Main colour: a colour family or a precise shade code from the record."
+           "description": "Main colour: a family or a shade."
           },
           "length": {
            "type": "string",
@@ -6942,15 +6949,15 @@
          },
          {
           "const": "catalogue_variants_found",
-          "description": "the catalogue has items that match every code of her description and her price limit; each is shown with the code's judgement for her (values: count — how many; asked — the codes of her description)"
+          "description": "the items have everything she asked for (values: count — how many there are; asked — her request as the search received it)"
+         },
+         {
+          "const": "catalogue_closest_found",
+          "description": "no item is recorded as having everything she asked for; closest lists real shop items of that kind, the closest first (values: asked — her request as the search received it; per item: differs — what she asked for and this item does not have; not_stated — what its record does not say)"
          },
          {
           "const": "catalogue_has_none",
-          "description": "the search found no item that matches every code of her description and her price limit; nothing similar is offered in its place (values: asked — the codes of her description)"
-         },
-         {
-          "const": "catalogue_records_without_code",
-          "description": "some catalogue items of this kind do not state a feature she asked for, so the code cannot tell whether they match and does not show them; the catalogue does not say they lack it (search.not_stated: those features)"
+          "description": "the catalogue has no item of this kind that her refusals allow (values: asked — her request as the search received it; of_kind — how many items of this kind there are)"
          },
          {
           "const": "her_item_in_every_look",
