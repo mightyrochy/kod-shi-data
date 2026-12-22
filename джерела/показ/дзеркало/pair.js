@@ -64,6 +64,10 @@ window.createMirrorPair = function(R) {
       const ops='<div class="pair-inline">'+edit+action('pair-core-remove','Прибрати',r.поле)+'</div>';
       rows.push(row(left,r.виведено?'≈':'=','<small>'+e(r.назва)+'</small>'+(r.значення?'<strong>'+e(r.значення)+'</strong>':'')+ops,r.виведено?'derived':''));
     }
+    /* етап дня без свого рядка поля: редактора нема, тож правка — її словами в чат */
+    for(const r of етапиЯдраСловамиП(card))
+      rows.push(row('«'+e(r.уривок)+'»','=','<small>'+e(r.назва)+'</small>'+(r.значення?'<strong>'+e(r.значення)+'</strong>':'')+
+        '<div class="pair-inline">'+action('pair-correct-words','Змінити',r.уривок)+'</div>'));
     /* сказане поза полями — її словами окремим рядком: воно лишається в ситуації, уточнювати тут нічого */
     const said=[...new Set(card.не_записано||[])];
     if(said.length)rows.push(row(said.map(p=>'«'+e(p)+'»').join(' · '),'=','<small>Твоїми словами</small>','unplaced'));
