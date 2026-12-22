@@ -346,48 +346,49 @@ class ЧергаЗаЇїМетою(unittest.TestCase):
 class РухДня(unittest.TestCase):
     """K-P0-01: її слово про танець, довгу ходьбу чи спорт — межа; виведений рух і мовчання запису нічого не знімають."""
 
-    СПОВЗАЄ = {"kind": "top", "hold_security": "may_slip", "sleeve_length": "sleeveless",
-               "neckline": {"shape": "sweetheart", "depth": "bust"}}
+    ВУЗЬКА = {"kind": "dress", "length": "mid_calf", "stride_room": "restricted"}
 
     def _вісь(self, р, д):
         в, осі = _осі(р, д)
         return в, осі.get("K-P0-01")
 
-    def test_верх_що_сповзає_не_беремо(self):
-        бюстьє = _код("b", "верх", **self.СПОВЗАЄ)
+    def test_вузький_крок_і_верх_що_сповзає_не_беремо(self):
+        сукня = _код("a", "сукня", **self.ВУЗЬКА)
+        бюстьє = _код("b", "верх", kind="top", hold_security="may_slip", sleeve_length="sleeveless",
+                      neckline={"shape": "sweetheart", "depth": "bust"})
         for рух in ("dance", "walk_a_lot", "sport"):
-            with self.subTest(рух=рух):
-                в, вісь = self._вісь(бюстьє, _дня(рух=рух))
-                self.assertEqual((в.вирок, вісь), (НЕ, (НЕ, "may_slip_on_active_day")))
+            for р, причина in ((сукня, "narrow_step_on_active_day"), (бюстьє, "may_slip_on_active_day")):
+                with self.subTest(рух=рух, ід=р.ід):
+                    в, вісь = self._вісь(р, _дня(рух=рух))
+                    self.assertEqual((в.вирок, вісь), (НЕ, (НЕ, причина)))
         for рух in ("sit", "walk"):
-            self.assertIsNone(self._вісь(бюстьє, _дня(рух=рух))[1])
+            self.assertIsNone(self._вісь(сукня, _дня(рух=рух))[1])
 
     def test_не_знає_й_мовчить(self):
         день = _дня(рух="walk_a_lot")
         в, вісь = self._вісь(_код("c", "сукня", kind="dress", length="ankle"), день)
         self.assertEqual(вісь, (МОВЧИТЬ, "freedom_of_movement_unknown"))
         self.assertNotEqual(в.правило, "K-P0-01", "мовчання запису місця не відбирає")
-        self.assertEqual(self._вісь(_код("d", "сукня", kind="dress", length="ankle", silhouette="a_line"), день)[1], (ТАК, None))
+        self.assertEqual(self._вісь(_код("d", "сукня", kind="dress", stride_room="free"), день)[1], (ТАК, None))
         for назва, р in (
                 ("рукав на плечі тримає верх", _код("e", "верх", kind="shirt", hold_security="may_slip",
                                                    sleeve_length="wrist")),
                 ("виріз на плечах тримає верх", _код("f", "верх", kind="shirt", hold_security="may_slip",
                                                     neckline={"shape": "round", "depth": "neck"})),
-                ("у штанів ноги нарізно", _код("g", "низ", kind="trousers", length="ankle")),
+                ("у штанів ноги нарізно", _код("g", "низ", kind="trousers", length="ankle", stride_room="restricted")),
                 ("міні кроку не вкорочує", _код("h", "сукня", kind="dress", length="mid_thigh"))):
             with self.subTest(назва):
                 self.assertEqual(self._вісь(р, день)[1], (ТАК, None))
 
     def test_комплект_судять_його_частини(self):
-        for силует, вісь in (("straight", (МОВЧИТЬ, "freedom_of_movement_unknown")), ("flared", (ТАК, None))):
-            р = _код(силует, "комплект", parts=[{"kind": "shirt", "slot": "верх"},
-                                                {"kind": "skirt", "slot": "низ", "length": "ankle", "silhouette": силует}])
-            self.assertEqual(self._вісь(р, _дня(рух="walk_a_lot"))[1], вісь)
+        р = _код("k", "комплект", parts=[{"kind": "shirt", "slot": "верх"},
+                                         {"kind": "skirt", "slot": "низ", "stride_room": "restricted"}])
+        self.assertEqual(self._вісь(р, _дня(рух="walk_a_lot"))[1], (НЕ, "narrow_step_on_active_day"))
 
     def test_виведений_рух_не_її_слово(self):
         с = _сцена()
         с = replace(с, сказала={**с.сказала, "рух": Факт("walk_a_lot", "вивела", "екскурсія")})
-        self.assertIsNone(self._вісь(_код("a", "верх", **self.СПОВЗАЄ), під_день.день(с))[1])
+        self.assertIsNone(self._вісь(_код("a", "сукня", **self.ВУЗЬКА), під_день.день(с))[1])
 
 
 class КрайНаЇїЗріст(unittest.TestCase):

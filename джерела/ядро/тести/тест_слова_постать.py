@@ -101,10 +101,12 @@ class ПозначкиПостаті(unittest.TestCase):
             with self.subTest(зріст=зріст, довжина=довжина, см=см):
                 self.assertEqual(self._позначки(_день(зріст), сукня(довжина, см)), [слова] if слова else [])
 
-    def test_тримання_без_її_слова_про_рух(self):
+    def test_крок_і_тримання_без_її_слова_про_рух(self):
+        вузька = _річ("сукня", "в", kind="dress", length="ankle", stride_room="restricted")
         бюстьє = _річ("верх", "б", hold_security="may_slip", sleeve_length="sleeveless")
+        self.assertEqual(self._позначки(_день(), вузька), ["narrow hem shortens her step"])
         self.assertEqual(self._позначки(_день(), бюстьє), ["may slip when she moves"])
-        self.assertEqual(self._позначки(_день(рух="sit"), бюстьє), [], "вона лише сидітиме")
+        self.assertEqual(self._позначки(_день(рух="sit"), вузька), [], "вона лише сидітиме")
         self.assertEqual(self._позначки(_день(), _річ("сукня", "н", kind="dress", length="ankle")), [], "запис мовчить")
 
 
