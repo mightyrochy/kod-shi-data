@@ -206,14 +206,14 @@ def _блиск_удень(д, річ):
     Слово("K-COMP-02",
           "One focus per look: her named piece first, where she wants the eye, off a zone she hides."),
     Слово("K-REG-01",
-          "One style leads, another is a quote, unless she asks for a mix; related styles are free.",
+          "One style leads, another is a quote; a mix she asks for and related styles are free.",
           _стиль_не_названо),
     Слово("K-VAR-01",
-          "Looks differ in silhouette, colour idea or mood, not by a bag. A formula is only a start: fit it to her words, "
-          "colouring or goal, and check it is not bland.",
+          "Looks differ in silhouette, colour idea or mood, not by a bag. A formula is a start: fit it to her words, "
+          "colouring or goal, never bland.",
           запити=(СКЛАДАННЯ,)),
     Слово("K-CRA-03",
-          "Tucked and buttoned up is stricter, rolled sleeves or open collar easier: at most one such gesture, toward her "
+          "Tucked and buttoned is stricter, rolled sleeves or open collar easier: at most one gesture, toward her "
           "occasion, in worn.words.",
           усі(_жест_до_речі, є(("верх", "верхній_шар"), "kind", *_ЗАПРАВЛЯЮТЬ))),
     Слово("K-INT-04",
