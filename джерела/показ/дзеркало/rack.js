@@ -300,6 +300,7 @@
     const own=owned(d,p);
     const buttons=itemActions(p,d).map(([key,label,value=id],i)=>b(key,label,'',value,i?'studio-text':'studio-primary'));
     R.dialog(p.name,'<div class="rack-detail">'+photo(p)+'<div><b>'+e(own?'Своя річ':cash(p))+'</b><small>'+e(p.shop||p.slotLabel)+'</small>'+(own?recordLine(p,d,''):'')+(p.hue?'<p>'+e(p.hue)+'</p>':'')+(p.material?'<p>'+e(p.material)+'</p>':'')+(p.url&&p.без_каталогу!==true?'<a class="studio-link" target="_blank" rel="noopener noreferrer" href="'+e(p.url)+'">До крамниці</a>':'')+'</div></div>'+toolsLine(buttons));
+    if(!own&&catalogId(p))R.pair.stockNote(p.id,'.studio-link',x=>sameThing(p,x));
   }
   // Її річ із готовим записом іде в розмову вкладенням: фото вдруге не читають (`речіГардеробаЯдромП`).
   async function askLook(value){
