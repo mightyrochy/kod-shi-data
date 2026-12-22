@@ -4,6 +4,7 @@
 """
 import json
 import unittest
+from types import SimpleNamespace
 
 import вибір_дня
 from фід_каталог import каталог_на_диску
@@ -111,6 +112,14 @@ class ВзятаПалітраВДоборі(unittest.TestCase):
         self.assertEqual((верх[вибір["акцент"]], верх["white"]), (3, 3))
         self.assertGreaterEqual(верх[вибір["база"]], 14)
         self.assertEqual(низ, {вибір["база"]: 17, вибір["акцент"]: 3, "white": 0, "yellowish_white": 0})
+
+    def test_у_дозі_виразних_її_білий_не_веде(self):
+        """Доза одна на всі місця: якби білий вів і в ній, виразних білих верхів стало б більше, ніж речей основи."""
+        речі = [SimpleNamespace(ід=f"{частина}/{н}") for частина in ("base", "white") for н in range(40)]
+        палітра = {р.ід: {"щабель": 0, "веде": р.ід.split("/")[0]} for р in речі}
+        взято, зняті = пул._доза(речі, 30, lambda р: True, {р.ід: (0,) for р in речі}, 37, "bold_dose", палітра)
+        self.assertEqual(взято, 30)
+        self.assertEqual({р.ід.split("/")[0] for р in речі if р.ід not in зняті}, {"base"})
 
     def test_серед_білих_першим_її_білий(self):
         """Далі від обличчя біла річ стоїть там, де її поставила схема, — але спершу того білого, що в палітрі."""
