@@ -41,7 +41,7 @@ class СловаКольоруОбразу(unittest.TestCase):
 
     def test_кожна_схема_має_свої_слова(self):
         for схема, коди in (("тональна", {"K-COL-03"}), ("приглушена_комплементарна", {"K-PAL-05"}),
-                            ("тріада", {"K-PAL-05"}), ("нейтрали+акцент", {"K-COMP-03", "K-COMP-05"}),
+                            ("тріада", {"K-PAL-05"}), ("нейтрали+акцент", {"K-COMP-03"}),
                             ("аналогова", set())):
             with self.subTest(схема):
                 self.assertEqual(_коди(_день(схема), _річ("верх", "white")), коди)
@@ -66,12 +66,6 @@ class СловаКольоруОбразу(unittest.TestCase):
                 коди = _коди(_день(план, схема="колор_блок"), *різні)
                 self.assertIn("K-PAL-07", коди)
                 self.assertFalse(коди & {"K-COMP-03", "K-COMP-04"}, коди)
-
-    def test_три_гучні_кольори_в_пулі(self):
-        self.assertIn("K-COL-02", _коди(_день(), *ГУЧНІ))
-        self.assertNotIn("K-COL-02", _коди(_день(), *ГУЧНІ[:2]))
-        self.assertIn("K-COL-02", _коди(_день(), *ГУЧНІ[:2], _річ("сумка", "vivid_red")), "повтор кольору")
-        self.assertNotIn("K-COL-02", _коди(_день(схема="колор_блок"), *ГУЧНІ), "колор-блок просила вона")
 
     def test_колор_блок_за_її_словом_чи_сміливий(self):
         """K-PAL-07: «Recommended for bold/fashion-forward users or as the bold option» і «High contrast → strong

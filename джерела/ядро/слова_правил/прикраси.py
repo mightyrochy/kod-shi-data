@@ -4,17 +4,21 @@
 
 Пул несе всі види прикрас щодня, тож вузькі умови — це день, її слово чи склад образу (`запити` без складання), а не сама
 наявність речі. Окуляри й годинник бувають лише на її прохання — у пулі чи доповненням, яке назвала стилістка.
+K-ACC-01 складання — разом із K-MEN-19 (робочий день), K-ACC-12 (однобічний акцент) і K-JEW-03 (тихий камінь); у холод
+шарф у ньому не згадано, бо там він тепло, а не прикраса (K-WEA-02, `верхній_шар`). K-CRA-07 — разом із K-PAL-11: метал її
+підтону названо. K-JEW-01 до складання не йде: збіг країв бачить суд (`величини/край_кольє`), і ремонт його знімає.
 Чого тут нема: K-INT-04 — у `нагода`; K-SCL-01 і K-JEW-02 чекають масштабу рис, якого ми не питаємо й не
 оцінюємо (рішення менеджера 21.12); K-EYE-03 і K-FCE-04 — оправи з портрета, якої в профілі ще нема; K-CRA-11 уже в
 договорі картки (`запит.договір_картки`)."""
 from ..правила_речі import основа
+from ..придатність import ТЕПЛО_СМУГИ
 from . import ВИБІР, ОПИС, РЕМОНТ, СКЛАДАННЯ, Позначка, Слово
-from .умови import будь, є, нагода, намір, сказала, усі
+from .умови import будь, є, нагода, намір, погода, сказала, усі
 
 _ПРИКРАСИ = ("прикраси", "сережки", "кольє", "браслет", "каблучка", "брошка")
 _З_МЕТАЛОМ = (*_ПРИКРАСИ, "пояс", "сумка")
 _ПІД_КОЛЬЄ = ("верх", "сукня", "комплект")
-_УСЮДИ = (СКЛАДАННЯ, РЕМОНТ, ВИБІР, ОПИС)
+_ПОРАДА = (ВИБІР, ОПИС)
 _ХУСТКИ = ("kerchief", "triangle_scarf")
 # Тон металу запису → метал портрета (`її_барви.МЕТАЛИ_ПРИКРАС`); рожевий, мідний і чорний корпус підтонові не приписує.
 _МЕТАЛ_ТОНУ = {"yellow": "gold", "white": "silver"}
@@ -59,35 +63,35 @@ def _метал_проти_підтону(д, річ):
     return bool(метали) and тон not in метали
 
 
-def _камені_різні(_д, речі):
-    """Серед прикрас є камінь певно прозорий і камінь певно непрозорий: є з чого обрати легше."""
-    стани = {камінь.get("transparency") for річ in речі if річ.слот in _ПРИКРАСИ
-             for камінь in основа.код(річ, "settings") or () if isinstance(камінь, dict)}
-    return {"transparent", "opaque"} <= стани
-
-
 _ДІЛОВА = будь(нагода("work", "job_interview"), сказала("письмовий_код", "business_casual", "business_formal"))
 
 
+def _аксесуар(д):
+    шарф = "" if погода(*ТЕПЛО_СМУГИ)(д, ()) else " Scarf last."
+    робота = " Work: few, a watch counts; a clear stone on a thin band is quiet." if _ДІЛОВА(д, ()) else ""
+    return ("An accessory fills one gap: colour by her face, waist, focus, a one-sided accent. A weighty bag balances a full "
+            f"hem; a belt needs a fitted or tucked line, not a short torso with no waist.{шарф}{робота}")
+
+
+def _метали(д):
+    метал = " or ".join(_метал_портрета(д))
+    return f"Metal: {f'{метал} for her undertone; ' if метал else ''}one or two tones, each repeated in buckle, bag or jewellery."
+
+
 СЛОВА = (
-    # K-ACC-01 з K-ACC-08 і передумовою пояса (K-ACC-02 каже про неї повніше, коли пояс уже в образі): «навіщо цей аксесуар». Масштаб проти решти деталей — K-SIL-06, `матеріали`.
+    # K-ACC-01 з K-ACC-08 і передумовою пояса (K-ACC-02 каже про неї повніше, коли пояс уже в образі): «навіщо цей
+    # аксесуар». Масштаб проти решти деталей — K-COMP-02, `нагода`.
     Слово("K-ACC-01",
-          "Accessories only fill a gap: face colour, waist, focus, warmth, asymmetry; a weighty bag balances a full hem. "
-          "Scarf last; belt on fitted or tucked lines, not first for a short torso with no waist.",
-          є((*_ПРИКРАСИ, "пояс", "шарф")), (СКЛАДАННЯ,)),
+          _аксесуар, є((*_ПРИКРАСИ, "пояс", "шарф")), (СКЛАДАННЯ,)),
     Слово("K-CRA-07",
-          "One or two metal tones, each repeated: buckle, bag, jewellery.",
-          _два_тони, (СКЛАДАННЯ,)),
+          _метали, _два_тони, (СКЛАДАННЯ,)),
     Слово("K-JEW-01",
           "Necklace clearly above or below the neckline edge.",
-          усі(є("кольє"), є(_ПІД_КОЛЬЄ)), (СКЛАДАННЯ, РЕМОНТ)),
+          усі(є("кольє"), є(_ПІД_КОЛЬЄ)), (РЕМОНТ,)),
     # K-ACC-12 з K-ACC-06.
     Слово("K-ACC-12",
           "One-sided enlivens: scarf or brooch at neck, hair, shoulder, waist, wrist, bag; scarf as top; one bold earring.",
-          будь(є("шарф"), є("брошка")), (СКЛАДАННЯ, РЕМОНТ)),
-    Слово("K-JEW-03",
-          "Transparent stone, thin band: lighter than opaque, wide.",
-          _камені_різні, (СКЛАДАННЯ,)),
+          будь(є("шарф"), є("брошка")), (РЕМОНТ,)),
     Слово("K-CRA-04",
           "Drop an accessory or layer that adds no warmth, cover, use or interest; if the look turns plain, swap in a "
           "quieter one.",
@@ -104,23 +108,26 @@ _ДІЛОВА = будь(нагода("work", "job_interview"), сказала("
     Слово("K-ACC-13",
           "If she wants her accent to read clearer, move or drop the piece that competes with it and say what changes. A repeat "
           "may be deliberate; there is no minus-one rule.",
-          намір("statement")),
+          намір("statement"), (РЕМОНТ, ВИБІР)),
     Слово("K-HAT-02",
           "A brim wider than her cheekbones is a strong horizontal by the face: check in a mirror. Stiff brims read "
           "dressier.",
           є("головний_убір", "brim", "wide"), (РЕМОНТ, ВИБІР)),
     Слово("K-MEN-19",
           "Business: spare jewellery; a watch counts as a piece, a wedding ring does not.",
-          усі(_ДІЛОВА, будь(є(_ПРИКРАСИ), _вид("watch"))), (СКЛАДАННЯ, РЕМОНТ)),
-    # K-EYE-01 з K-EYE-02 і K-EYE-04; K-WCH-01 з K-WCH-02.
+          усі(_ДІЛОВА, будь(є(_ПРИКРАСИ), _вид("watch"))), (РЕМОНТ,)),
+    # K-EYE-01 з K-EYE-02 і K-EYE-04 — що їй звірити на собі: це порада картки, а не вибір речі.
     Слово("K-EYE-01",
           "Glasses: tell her to check frame width, bridge and temple length when trying on, sunglasses also for coverage; leave "
           "lenses to an optician. Frame shape is her taste, echoing or contrasting her features, never advice by face shape.",
-          _вид("glasses"), _УСЮДИ),
+          _вид("glasses"), _ПОРАДА),
     Слово("K-WCH-01",
           "A watch fits by the length between its lugs, not the diameter: she checks they stay within her wrist and the case "
-          "slides under her cuff. A steel bracelet suits satin and crepe, a leather strap linen and cotton.",
-          _вид("watch"), _УСЮДИ),
+          "slides under her cuff.",
+          _вид("watch"), _ПОРАДА),
+    Слово("K-WCH-02",
+          "A watch on a steel bracelet suits satin and crepe, on a leather strap linen and cotton.",
+          _вид("watch"), (СКЛАДАННЯ,)),
 )
 
 ПОЗНАЧКИ = (Позначка("K-PAL-11", "metal against her undertone", _метал_проти_підтону),)

@@ -1,8 +1,14 @@
 """Барви: слова теми 2 корпусу, які залежать від дня, портрета чи її речі. Самі барви рахує `готові_палітри`, видимий колір
-складу — `величини/`; тут — що з цим знанням робити, коли вирішує смак."""
+складу — `величини/`; тут — що з цим знанням робити, коли вирішує смак.
+
+Біля обличчя веде R-COL-17 (вона діє на відстані розмови), а пора року (K-COND-05, «hint») добирає решту її кольорів —
+далі від обличчя; коли схема дня має ролі, пору каже K-COMP-03 (`колір_образу`). R-CHEV-15 і K-COND-05 називають кольори
+палітри, взятої на день; нема кого назвати — слова нема: «її найкращий колір» без імені стилістка вгадувала б."""
 from ..величини.макіяж import є_річ_кольору_губ
-from . import ВИБІР, РЕМОНТ, СКЛАДАННЯ, Позначка, Слово
-from .умови import будь, місце_дня, нагода, намір, своя, сказала, усі, виведено, її_контраст
+from . import ВИБІР, ОПИС, РЕМОНТ, СКЛАДАННЯ, Позначка, Слово
+from ..відтінки import ВІДТІНКИ
+from .умови import (_значення, будь, взяті_кольори, виведено, місце_дня, нагода, намір, не, ролі_схеми, своя, сказала, усі,
+                    її_контраст)
 
 # Її риса ясності, за якої приглушені барви — її (`колір_простір_риси`).
 _М_ЯКА = "soft"
@@ -132,8 +138,64 @@ def _колорит_невідомий(д, _речі):
     return _вікна(д) is None
 
 
-def _контраст_відомий(д, _речі):
-    return bool(її_контраст(д))
+def _контраст_певний(д, _речі):
+    """K-CON-01 велить щось лише низькому й високому контрасту; середній і межа двох класів приймають обидва."""
+    return її_контраст(д) in (["low"], ["high"])
+
+
+def _контраст_образу(д):
+    if її_контраст(д) == ["low"]:
+        return "Her face is low in contrast: keep the light-dark steps between pieces soft and close."
+    return ("Her face is high in contrast: give the outfit one clear light-dark meeting, even if only through jewellery or a "
+            "scarf.")
+
+
+def _глибина_очей(д):
+    """`light`, `deep` чи середина; None — не знаємо. З того самого місця її читає `величини/річ_проти_колориту`."""
+    особа = (getattr(д.ситуація, "план_палітри", None) or {}).get("особа") or {}
+    return ((особа.get("eyes") or {}).get("depth") or {}).get("value")
+
+
+def _світлота_блоку(код):
+    return ВІДТІНКИ[код]["lab"][0]
+
+
+def _кольори_біля_шиї(д):
+    """R-CHEV-15: до двох кольорів взятої палітри, що годяться біля її обличчя. Того, від якого відводять її очі (R-COL-17),
+    серед них нема; перший — ближчий світлотою до того, куди вони ведуть."""
+    from ..величини.річ_проти_колориту import напрям_коду
+
+    if "біля_шиї" not in д.раз_на_день:
+        коди, очі = [к for к in dict.fromkeys(взяті_кольори(д).values()) if напрям_коду(к, д) != "проти"], _глибина_очей(д)
+        if очі in ("light", "deep"):
+            коди.sort(key=_світлота_блоку, reverse=очі == "light")
+        д.раз_на_день["біля_шиї"] = коди[:2]
+    return д.раз_на_день["біля_шиї"]
+
+
+def _біля_шиї(д):
+    return ("Colour acts strongest where cloth touches her neck: make the scarf or high collar "
+            f"{' or '.join(_кольори_біля_шиї(д))}. A colour outside her palette goes into an open neckline.")
+
+
+def за_порою(д):
+    """K-COND-05: котрі з її кольорів ведуть цієї пори року."""
+    return "deeper, warmer" if {"autumn", "winter"}.intersection(_пора(д)) else "lighter" if _пора(д) else None
+
+
+def _палітру_взято(д, _речі):
+    return bool(взяті_кольори(д))
+
+
+def _за_порою(д):
+    """K-COND-05 з іменами: восени й узимку — без найсвітлішого кольору палітри, навесні й улітку — без найтемнішого."""
+    пора = за_порою(д)
+    коди = sorted(dict.fromkeys(взяті_кольори(д).values()), key=_світлота_блоку, reverse=пора == "lighter")
+    return f"Away from her face lead with the {пора} colours of her palette this season: {', '.join(коди[:-1] or коди)}."
+
+
+def _пора(д):
+    return _значення(д.ситуація.виведено["пора_року"])
 
 
 def _є_при_шиї(_д, речі):
@@ -159,31 +221,37 @@ def _до_очей(річ, д):
     return д.раз_на_день[ключ]
 
 
+def _за_очима(д):
+    бік = "warmer" if _глибина_очей(д) == "deep" else "cooler"
+    return (f"Near her face her eyes lead: of two colours take the {бік} one, and the one noted "
+            "\"leans with her eyes\". Her stated taste wins.")
+
+
+# K-PAL-08: колір, якого вимагає нагода чи просить вона сама, а не її палітра.
+_чужий_колір_дня = усі(_колорит_відомий, будь(нагода("mourning"), місце_дня("funeral"), _просила_чужий_колір))
+
 СЛОВА = (
     Слово("K-CON-01",
-          "Match the outfit's light-dark difference to her face (colouring.contrast): low, soft close steps; high, one clear "
-          "light-dark meeting, even if only through jewellery or a scarf; medium or two classes, either works.",
-          _контраст_відомий, (СКЛАДАННЯ, РЕМОНТ)),
+          _контраст_образу, _контраст_певний, (СКЛАДАННЯ, РЕМОНТ)),
     Слово("R-COL-17",
-          "Near her face follow her eyes first: light eyes lean to cooler, lighter, softer colours, dark eyes to warmer, "
-          "deeper, richer ones. Item notes show the lightness and richness part. A leaning, not a ban; her stated taste wins.",
+          _за_очима,
           _є_за_очима, (СКЛАДАННЯ, РЕМОНТ)),
     Слово("R-CHEV-15",
-          "Colour acts strongest where fabric touches the neck. Put her best colour in the scarf or high collar; a colour that is "
-          "hard on her face is easier in an open neckline.",
-          усі(_колорит_відомий, _є_при_шиї), (СКЛАДАННЯ, РЕМОНТ)),
+          _біля_шиї, усі(_колорит_відомий, lambda д, _речі: bool(_кольори_біля_шиї(д)), _є_при_шиї), (СКЛАДАННЯ, РЕМОНТ)),
     Слово("K-COND-05",
-          "One palette all year: in autumn and winter lead with its deeper, warmer colours, in spring and summer with its lighter "
-          "ones.",
-          усі(виведено("пора_року", "autumn", "winter", "spring", "summer"), _колорит_відомий), (СКЛАДАННЯ,)),
+          _за_порою, усі(виведено("пора_року", "autumn", "winter", "spring", "summer"), _колорит_відомий,
+                         _палітру_взято, не(ролі_схеми)), (СКЛАДАННЯ,)),
     Слово("K-IO-03",
-          "Her colouring is unknown: say so. Bold shape and texture, cloth that skims, quiet colour near her face unless she "
-          "named it; never claim a colour flatters her.",
-          _колорит_невідомий),
+          "Her colouring is unknown: let shape, texture and cloth that skims lead, with a quiet colour near her face unless she "
+          "named it.",
+          _колорит_невідомий, (СКЛАДАННЯ, РЕМОНТ)),
+    Слово("K-IO-03-CARD",
+          "Her colouring is unknown: say so where colour is the reason, and never claim a colour flatters her.",
+          _колорит_невідомий, (ВИБІР, ОПИС)),
     Слово("K-ACC-07",
           "A garment outside her colours passes with a scarf in one of hers at the neck, between it and her face; set near_face "
           "on the scarf.",
-          усі(_є_за_вікнами("ні", *_БІЛЯ_ОБЛИЧЧЯ), _хустка_її_кольору), (СКЛАДАННЯ,)),
+          усі(_є_за_вікнами("ні", *_БІЛЯ_ОБЛИЧЧЯ), _хустка_її_кольору, не(_чужий_колір_дня)), (СКЛАДАННЯ,)),
     Слово("K-COND-04",
           "She will be seen from a distance on stage: let the whole silhouette and one large clear colour carry the look; small "
           "echoes of her eye colour will not read.",
@@ -193,9 +261,9 @@ def _до_очей(річ, д):
           "head-to-lips monochrome is the deliberate idea.",
           є_річ_кольору_губ, (СКЛАДАННЯ, РЕМОНТ)),
     Слово("K-PAL-08",
-          "If the occasion or her wish calls for a colour not hers, keep it from her face or break it there with her own white, "
-          "a scarf or metal, and keep her light-dark contrast.",
-          усі(_колорит_відомий, будь(нагода("mourning"), місце_дня("funeral"), _просила_чужий_колір))),
+          "The day calls for a colour that is not hers: keep it from her face, or break it there with her own white, metal or a "
+          "scarf in her colour (near_face).",
+          _чужий_колір_дня),
     Слово("K-PAL-12",
           "She wants impact but her colouring is soft: create drama with light-dark contrast, rich texture and shine, not with "
           "bright saturated colour.",
