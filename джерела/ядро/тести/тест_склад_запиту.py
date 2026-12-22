@@ -30,8 +30,7 @@ class СкладЗапиту(unittest.TestCase):
         каталог, мітки = _пальта(21)
         довге, резерв = "coat-10", "coat-12"  # сід 37: останнє з жеребу й перше поза ним
         мітки[довге]["опис"] = "Black coat. " + "A row of buttons runs down the front. " * 60
-        каталог[10]["мірки_крамниці"] = {"рукав": {"value": 62, "unit": "cm", "source": "крамниця",
-                                                   "name": "Довжина рукава"}}
+        мітки[довге]["код"]["dressiness"] = "neat"
         _захист_від_води(мітки[резерв])
         добір = пул.зібрати(день, 1, 37, записи_речей.вкласти(каталог, мітки))
         адреси = {р.ід: н for н, р in добір.записи.items()}
@@ -46,8 +45,8 @@ class СкладЗапиту(unittest.TestCase):
         початковий, тіло_жеребу = складання()
         self.assertIn(зняти, початковий.номери)
         self.assertNotIn(узяти, початковий.номери)
-        self.assertIn("shop_measurements", тіло_жеребу["pool"]["cols"])
-        self.assertNotIn("shop_weather", тіло_жеребу["pool"]["cols"])
+        self.assertIn("dressiness", тіло_жеребу["pool"]["cols"])
+        self.assertNotIn("shop", тіло_жеребу["pool"]["cols"])
         заміна = (set(початковий.номери) - {зняти}) | {узяти}
         еталон, тіло_заміни = складання(дозволені=заміна)
         # Обидві версії можуть підставити короткий рядок за цієї стелі.
@@ -62,11 +61,11 @@ class СкладЗапиту(unittest.TestCase):
         рядки = [dict(zip(таблиця["cols"], поля, strict=True)) for поля in таблиця["rows"]]
         self.assertCountEqual([ряд["n"] for ряд in рядки], заміна)
         рядки = {ряд["n"]: ряд for ряд in рядки}
-        self.assertIn("shop_weather", таблиця["cols"])
-        self.assertEqual(рядки[узяти]["shop_weather"], {"water_resistance": "water_repellent"})
-        self.assertIn("shop_weather", тіло["pool_keys"])
-        self.assertNotIn("shop_measurements", таблиця["cols"])
-        self.assertNotIn("shop_measurements", тіло["pool_keys"])
+        self.assertIn("shop", таблиця["cols"])
+        self.assertEqual(рядки[узяти]["shop"], "water_repellent")
+        self.assertIn("shop", тіло["pool_keys"])
+        self.assertNotIn("dressiness", таблиця["cols"])
+        self.assertNotIn("dressiness", тіло["pool_keys"])
         self.assertEqual(таблиця["cols"], тіло_заміни["pool"]["cols"])
         self.assertCountEqual(таблиця["rows"], тіло_заміни["pool"]["rows"])
         self.assertEqual(тіло["pool_keys"], тіло_заміни["pool_keys"])
@@ -98,8 +97,8 @@ class СкладЗапиту(unittest.TestCase):
         self.assertCountEqual(запит_обох.номери, обидві)
         тіло_першої = json.loads(запит_першої.модель["messages"][0]["content"])
         тіло_обох = json.loads(запит_обох.модель["messages"][0]["content"])
-        self.assertNotIn("shop_weather", тіло_першої["pool"]["cols"])
-        self.assertIn("shop_weather", тіло_обох["pool"]["cols"])
+        self.assertNotIn("shop", тіло_першої["pool"]["cols"])
+        self.assertIn("shop", тіло_обох["pool"]["cols"])
         межа = запит_першої.розмір["messages_utf16_units"]
         self.assertLess(межа, жереб.розмір["messages_utf16_units"])
         self.assertLess(межа, запит_обох.розмір["messages_utf16_units"])
