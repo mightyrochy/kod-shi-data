@@ -196,6 +196,7 @@ const ЛИШЕ_НЕ_ЗАПИСАНО = process.argv.includes("--не-запис�
 const ЛИШЕ_ОДИН_ШАР = process.argv.includes("--один-шар");
 const ЛИШЕ_ПРОФІЛЬ_БЕЗ_ПОРТРЕТА = process.argv[2] === "--профіль-без-портрета";
 const ЛИШЕ_МОЇ_ОБРАЗИ = process.argv[2] === "--мої-образи";
+const ЛИШЕ_ЧОГО_НЕМА = process.argv.includes("--чого-нема");
 const ЛИШЕ_СЛІД_ЗБОЮ = process.argv.includes('--слід-збою');
 const ЛИШЕ_РЯДОК_УМОВ = process.argv.includes('--рядок-умов');
 const ЛИШЕ_ЗБІЙ_МОДЕЛІ = process.argv.includes('--збій-моделі');
@@ -2845,6 +2846,44 @@ async function тестМоїхОбразівП(){
   дом.window.close();
 }
 
+/* #6720: «Чого тут нема й чому» — згорнутий рядок із речень `left_out` картки ядра; збережений образ його має, а
+   картка заміни, де пропущеного нема, — ні. */
+async function тестЧогоТутНемаП(){
+  розділ("6720. ЧОГО В ОБРАЗІ НЕМА Й ЧОМУ");
+  const слова = ["Шарфа не додала: комір пальта вже закриває шию.", "Прикрас не додала: під шарами їх не видно."];
+  const речення = {text: [{says: "Пальто з сукнею тримають тепло дорогою."}], advice: [{says: "Застебни пальто."}],
+                   left_out: слова.map(says => ({about: {f8: "left_out"}, kinds: ["scarf"], says}))};
+  const ядро = р => ({рука: 1, версія_ситуації: 1, невідоме: [], речення: р, речі: [
+    {ід: "ж-1@frost.example", слот: "сукня", назва: "Сукня", фото: ["https://frost.example/1.jpg"]},
+    {ід: "ж-3@frost.example", слот: "верхній_шар", назва: "Пальто", фото: ["https://frost.example/3.jpg"]}]});
+  const ід = "пр-6720";
+  const {дом, w, d} = await відкритиПакет({в: "ПОКАЗ-V1", прогін: ід, картки: []});
+  const картка = р => JSON.parse(w.eval("JSON.stringify(карткаЯдраНаЕкранП(" + JSON.stringify(ядро(р)) + ", 1))"));
+  const рядок = () => [...d.querySelectorAll("#к-0 details.розкривач")]
+    .find(е => е.querySelector("summary").textContent === "Чого тут нема й чому");
+  const показати = к => { w.eval("П.картки = [" + JSON.stringify(к) + "]; рендер(); 0"); return рядок(); };
+
+  const є = показати(картка(речення));
+  тест("рядок згорнуто, стоїть одразу під «Чому цей образ» і несе речення про пропущене",
+       !!є && !є.open && є.previousElementSibling?.classList.contains("текст-образу")
+       && JSON.stringify([...є.querySelectorAll(".задум > div")].map(е => е.textContent)) === JSON.stringify(слова), є?.outerHTML);
+  тест("у поясненні й порадах цих речень нема",
+       слова.every(с => d.querySelector("#к-0").textContent.split(с).length === 2), null);
+
+  await w.eval("window.зберегтиОбраз()");
+  const запис = await w.eval(`усіОбрази().then(о => JSON.stringify(о.find(о => о.прогін === "${ід}")?.П.картки[0]))`);
+  const знову = показати(JSON.parse(запис));
+  тест("збережений образ має рядок разом із текстом картки",
+       слова.every(с => знову?.textContent.includes(с)), запис?.slice(0, 200));
+
+  тест("пропущеного нема — рядка нема", !показати(картка({...речення, left_out: []})), null);
+  тест("картка, збережена до цієї зміни, — без рядка", !показати(картка({text: речення.text, advice: речення.advice})), null);
+  показати(картка(речення));
+  w.eval("Object.assign(П.картки[0], " + JSON.stringify(картка({...речення, left_out: []})) + "); перемалюватиКартку(0); 0");
+  тест("після заміни речі картка ядра без пропущеного рядок прибирає", !рядок(), null);
+  дом.window.close();
+}
+
 async function звіритиРедакціюВидалення(){
   const idb = new IDBFactory();
   const а = сторінка({idb, фід: ""});
@@ -2955,6 +2994,12 @@ async function звіритиРедакціюВидалення(){
   }
   if (ЛИШЕ_МОЇ_ОБРАЗИ){
     await тестМоїхОбразівП();
+    дійшлоДоКінця = true;
+    process.exitCode = провалів ? 1 : 0;
+    return;
+  }
+  if (ЛИШЕ_ЧОГО_НЕМА){
+    await тестЧогоТутНемаП();
     дійшлоДоКінця = true;
     process.exitCode = провалів ? 1 : 0;
     return;
@@ -4322,6 +4367,47 @@ async function звіритиРедакціюВидалення(){
            && рядкиК.map(р => (р.querySelector(".н .під") || {}).textContent).join("|") === "Варіант 1|Варіант 2"
            && !!рядкиК[0].querySelector("i.арка") && !рядкиК[0].querySelector("img")
            && !/@fixture/.test(бК.textContent), бК && бК.innerHTML.slice(0, 600));
+      /* #6770: номер картки в результаті пошуку — той самий, що напис «Варіант N»; після довгої відповіді стрічка стоїть
+         на її початку. jsdom не верстає, тож вікно стрічки, її висоту й місце відповіді задає тест. */
+      тест("find_item: модель бачить номер картки кожної речі (`catalogue_position`)",
+           JSON.stringify((результатК.items || []).map(х => х.catalogue_position)) === "[1,2]", результатК.items);
+      {
+        const лист = $("mirror-letter"), рамка = w.Element.prototype.getBoundingClientRect, чатС = w.eval("ЧАТ_П");
+        let верхРепліки = 0;
+        for (const [ім, значення] of [["clientHeight", 300], ["scrollHeight", 2000], ["scrollTop", 1700]])
+          Object.defineProperty(лист, ім, {configurable: true, writable: true, value: значення});
+        w.Element.prototype.getBoundingClientRect = function(){
+          if (this === лист) return {top: 100};
+          return this.matches("#чат-стрічка>.репліка:last-child") ? {top: 100 + верхРепліки - лист.scrollTop} : рамка.call(this);
+        };
+        const довжина = чатС.length;
+        const репліка = async (хто, верх) => {
+          верхРепліки = верх; чатС.push({хто, текст: "Репліка.", тема: чатС.at(-1).тема});
+          w.eval("показатиРозмову()"); await пауза(100); return лист.scrollTop;
+        };
+        const довга = await репліка("ші", 1200);
+        лист.dispatchEvent(new w.Event("scroll"));
+        const їїРепліка = await репліка("людина", 1900);
+        лист.scrollTop = 1700;
+        const коротка = await репліка("ші", 1900);
+        лист.scrollTop = 100; лист.dispatchEvent(new w.Event("scroll"));
+        const гортаєСама = await репліка("ші", 1200);
+        тест("довга відповідь — стрічка на її початку; коротка й її репліка — кінець стрічки; гортала вгору — без стрибка",
+             довга === 1192 && їїРепліка === 1700 && коротка === 1700 && гортаєСама === 100,
+             {довга, їїРепліка, коротка, гортаєСама});
+        чатС.length = довжина; w.Element.prototype.getBoundingClientRect = рамка;
+        for (const ім of ["clientHeight", "scrollHeight", "scrollTop"]) delete лист[ім];
+        w.eval("показатиРозмову()"); await пауза(100);
+      }
+      /* #6618: судові (`judge_item.found_items`) йде перелік лише ОСТАННЬОГО пошуку */
+      const знайдене = async () => (await w.eval("екранРозмовиЯдраП")()).знайдене.map(в => [в.ід, в.річ]);
+      const післяПошуку = await знайдене(), чат = w.eval("ЧАТ_П");
+      чат.push({хто: 'ші', текст: 'Нема.', тема: чат.at(-1).тема, інструмент: {tool: 'find_item', done: true, варіанти: []}});
+      const післяПорожнього = await знайдене();
+      чат.pop();
+      тест("знайдене для суду — речі останнього пошуку; порожній останній пошук дає порожній перелік, а не речі давнішого",
+           JSON.stringify(післяПошуку) === JSON.stringify([["1", ідК[0]], ["2", ідК[1]]]) && !післяПорожнього.length,
+           [післяПошуку, післяПорожнього]);
       await w.MirrorRoom.openScreen("rack-found");
       const взятиК=(await w.Rack.chatActions()).find(д=>д.назва.startsWith("Порівняти · Варіант 2"));
       const вибірК=await w.Rack.runAction(взятиК?.ід);
@@ -9316,6 +9402,7 @@ async function звіритиРедакціюВидалення(){
   }
 
   await тестМоїхОбразівП();
+  await тестЧогоТутНемаП();
 
   розділ("24. ПІКТОГРАМА ШМАТКА ВИПАДКУ — ЗА КЛЮЧЕМ ПОЛЯ (Л-9)");
   {
