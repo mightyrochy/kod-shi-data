@@ -4021,11 +4021,6 @@ if _спільні:
                                                      "shoulders or back each count as one zone; close one of them, or "
                                                      "keep it if she wants it so (values: zones — the bare zone codes; "
                                                      "allowed — how many zones the day admits)",
-    # K-KOH-08 — біле на чужому весіллі: одна річ (`правила_речі/гостя.py`) і складене (`величини/біле_на_весіллі.py`).
-    "white_for_a_wedding_guest": "she is a guest at someone else's wedding, and this white dress or set is left to the "
-                                 "bride",
-    "outfit_all_white_for_a_wedding_guest": "she is a guest at someone else's wedding, and both the top and the bottom are "
-                                            "white, which is left to the bride: change one of them",
     # K-KOH-05 — складники письмового дрес-коду, м'яка вісь (`правила_речі/дрес_код.py`).
     "hem_too_short_for_dress_code": "the hem is shorter than the written dress code asks for (values: dress_code — the "
                                     "code)",
