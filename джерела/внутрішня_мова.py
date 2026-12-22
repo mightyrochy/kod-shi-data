@@ -2236,10 +2236,10 @@ def _опис_keep_by():
                          "colour name or an addition from outside the catalogue keeps it unsaid. Repair: for an "
                          "item named, items for the same place that surely remove it, each already tried in this "
                          "outfit; taking one is your choice",
-    "outfit_value_scattered": "at least four visible major colour surfaces are known to stand on separate lightness "
-                              "steps, with a difference of at least 10 on the L* scale between every pair in each "
-                              "confirmed group of four. Separate garments sold together count as separate surfaces "
-                              "and have one item address. The lightness reads as noise (values: none). "
+    "outfit_value_scattered": "at least four visible garments, shoes or bag stand on separate lightness levels, typical "
+                              "lightness at least 10 apart on the L* scale between every pair. Two or three levels are "
+                              "enough; more reads as noise (values: none). Separate garments sold together count "
+                              "separately and have one item address. This is advice: keep it if meant. "
                               "Repair: for an item named, items for the same place that surely remove it, each already "
                               "tried in this outfit; taking one is your choice",
     "outfit_saturated_hues_over_two": "three or more visible items carry a strongly saturated colour, accessories included; a "
@@ -2269,6 +2269,9 @@ def _опис_keep_by():
                            "base and accent keep their roles, a support; dominant: every visible large item is mainly the "
                            "accent colour, so it reads as the base and the outfit has no small accent, a fact to weigh, "
                            "nothing to repair)",
+    "outfit_colour_families_over_three": "the visible colours that are not neutral belong to more than three colour families "
+                                         "(values: families — their codes); up to three read as one palette. A soft "
+                                         "convention, not a fault: keep it if the mix is meant",
     "outfit_saturation_split": "among the visible colours that are not neutral, some are strongly saturated and some are "
                                "muted by their recorded colour names (values: accent — set_apart: the items carrying the "
                                "accent of the day's scheme are left out of this comparison; none: the outfit has no planned "

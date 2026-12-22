@@ -12,7 +12,7 @@ from ..відтінки import ВІДТІНКИ
 from ..кольори_схеми import коди_кольору, колір_для_схеми
 from ..намір import прочитати as _намір
 from . import ВИБІР, РЕМОНТ, СКЛАДАННЯ, Слово
-from .умови import усі
+from .умови import будь, місце_дня, нагода, намір, усі, її_контраст
 
 
 def _схема(*коди):
@@ -56,8 +56,30 @@ def _різна_насиченість(д, речі):
     return {"насичені", "приглушені"} <= гами
 
 
-def _колор_блок(д, _речі):
-    return її_колор_блок(д)
+_жалоба = будь(нагода("mourning"), місце_дня("funeral"))
+_сміливий = намір("statement")
+
+
+def _ясність(д):
+    from ..її_барви import колорит
+
+    риси = д.ситуація.риси_портрета
+    ясність = колорит(риси).get("clarity") if риси else None
+    return {з for з in ясність.values() if isinstance(з, str)} if isinstance(ясність, dict) else set()
+
+
+def _колор_блок(д, речі):
+    """K-PAL-07: її прохання; сміливий намір чи високий контраст рис. М'якому колориту сміливість дає світлота, а не
+    насиченість (K-PAL-12), а її схема, тихий задум і жалоба сильніші. Без прохання радимо, лише коли чистих великих
+    речей двох родин є з чого взяти."""
+    if її_колор_блок(д):
+        return True
+    схема = д.вхід_схеми.схема
+    if схема is not None and схема.її_вибір or _намір(д.ситуація).тихо or _жалоба(д, речі) or "soft" in _ясність(д):
+        return False
+    if not (_сміливий(д, речі) or її_контраст(д) == ["high"]):
+        return False
+    return len({ВІДТІНКИ[к]["родина"] for к in _гучні_коди(р for р in речі if р.слот in ВЕЛИКІ_ПОВЕРХНІ)}) > 1
 
 
 def _намір_уваги(д, _речі):
@@ -72,23 +94,22 @@ def _гучна_протилежна_пара(_д, речі):
 
 СЛОВА = (
     Слово("K-COL-02",
-          "Keep to one or two strongly saturated items per outfit, counting accessories, frames and unnaturally dyed "
-          "hair; the rest neutral or muted.",
+          "At most two strongly saturated items, accessories, frames and vivid dyed hair included; the rest muted.",
           _три_гучні, (СКЛАДАННЯ,)),
     Слово("K-COL-03",
           "One colour family head to toe needs two or three clearly different lightness steps and varied textures; if her "
           "contrast is high, make the steps wide.",
           _схема("tonal"), (СКЛАДАННЯ,)),
     Слово("K-PAL-07",
-          "She asked for colour blocking: two or three clean colour families in large plain areas of roughly equal weight, "
-          "with no print; everything else stays quiet.",
+          "Colour blocking, asked for or as a bold option: two or three clean colour families in large plain areas of equal "
+          "weight, smaller if her contrast is low; no print, the rest quiet.",
           _колор_блок, (СКЛАДАННЯ, РЕМОНТ, ВИБІР)),
     Слово("K-COMP-03",
-          "Give colours roles: the base on the largest pieces, a neutral or the palette's dark or light as support beside it, the "
-          "accent on the smallest area.",
+          "Colour roles: base largest, a neutral or the palette's dark or light beside it, accent smallest; up to three colour "
+          "families, neutrals aside.",
           _ролі_схеми, (СКЛАДАННЯ,)),
     Слово("K-COMP-04",
-          "Keep the colours at one saturation level, all muted or all clear; let only the accent differ, on purpose.",
+          "Match intensity before hue: all muted or all clear, near in lightness; only the accent differs, on purpose.",
           _різна_насиченість, (СКЛАДАННЯ,)),
     Слово("K-COMP-05",
           "Repeat the accent colour at one more separate place, or make it the single deliberate focus; avoid a lone stray "
