@@ -316,15 +316,6 @@ window.createMirrorPair = function(R) {
     document.documentElement.dataset.pairPage=екранЖінки();
     choices.hidden=!inCase||here!=='occasion';host.hidden=!inCase;
     node('pair-chat-welcome').hidden=!inCase||here!=='mirror'||ЧАТ_П.length>0;
-    const finish=node('pair-profile-finish');
-    const profile=!extra&&(mode==='профіль'||mode==='старт')?зрізПрофіляП():null;
-    finish.hidden=!profile||profile.профілі.створено;
-    if(!finish.hidden){
-      const missing=бракПрофілюП(profile).map(item=>item.назва);
-      const hint=node('pair-profile-missing');
-      const message=missing.length?'Ще треба: '+missing.join(', ')+'.':'';
-      if(hint.textContent!==message)текстЖінціП(hint,message);
-    }
     if(inCase){
       const title=here==='understood'?'Моя нагода':here==='occasion'?'Куди збираємось?':'';
       node('mirror-heading').hidden=!title;
@@ -406,11 +397,7 @@ window.createMirrorPair = function(R) {
   }
   function photo(){const field=node('ф-зріст')?.querySelector('input[type=file]');if(field)field.click();else{R.route('профіль',false);відкритиАркушПрофілю('ф-блок');}}
   function afterOccasion(key){if(!key)R.openDrawer(true);}
-  const handlers={'pair-profile-done':async()=>{
-      const from=екранЖінки();
-      if(!await завершитиОнбординг()){відкритиБракПрофілюП();return;}
-      if(екранЖінки()===from)stage('mirror');
-    },...profileActions,'pair-home':()=>stage('mirror'),'pair-occasion':()=>stage('occasion'),'pair-summary':()=>stage('understood'),'pair-photo':photo,'pair-edit':openEdit,'pair-save-case':()=>Екран.відЖінки('збереження-відкрити'),
+  const handlers={...profileActions,'pair-home':()=>stage('mirror'),'pair-occasion':()=>stage('occasion'),'pair-summary':()=>stage('understood'),'pair-photo':photo,'pair-edit':openEdit,'pair-save-case':()=>Екран.відЖінки('збереження-відкрити'),
     'pair-build':()=>{if(режимЕкрана()!=='сценарій')stage('understood');Екран.відЖінки('розуміння-так');if(!R.guard('зб-зібрати'))Екран.відЖінки('зібрати');},'pair-palette':()=>R.route('палітра'),'pair-core-remove':k=>{return правкаЯдромП(k,null).then(()=>R.refresh());},
     'pair-correct-words':слова=>Екран.відЖінки('розуміння-поправити',слова),
     'pair-result':showProduct,'pair-retry-hand':()=>Екран.відЖінки('зібрати-ще'),
