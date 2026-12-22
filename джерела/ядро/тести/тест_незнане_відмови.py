@@ -2,6 +2,7 @@
 import unittest
 
 from ядро import вимоги, відмови, незнане_відмови as нв, під_день, пул, ситуація
+from ядро.item_record import decode, encode
 from ядро.поняття import НЕВІДОМО, Ситуація
 from ядро.правила_речі import основа
 from ядро.річ import читати
@@ -124,6 +125,19 @@ class Незнане(unittest.TestCase):
         self.assertIsNone(під_день.відмова(річ("vivid_red"), межі))
         self.assertIsNone(під_день.відмова(річ("vivid_purplish_red"), межі, бажані=("fuchsia",)))
         self.assertEqual(під_день.відмова(річ("strong_pink"), межі, бажані=("fuchsia",)), "колір")
+
+    def test_родина_в_частині_тла(self):
+        """Бордові рукави чорної сукні — червоне; бордовий рисунок і бордо, яке вона просила, — ні."""
+        def річ(роль):
+            запис = {"місце": "сукня", "опис": "Black dress, burgundy sleeves.", "код": {
+                "kind": "dress", "colour": [{"shade": "black", "share": 0.8}, {"shade": "dark_red", "share": 0.2}],
+                "colour_placements": [{"role": "ground", "shade": "black", "part": "body"},
+                                      {"role": роль, "shade": "dark_red", "part": "sleeve"}]}}
+            return читати({"id": "a", "слот": "сукня", "мітки_речі": decode(encode(запис))})
+        межі = {"колір": ["red"]}
+        self.assertEqual(під_день.відмова(річ("ground"), межі), "колір")
+        self.assertIsNone(під_день.відмова(річ("motif"), межі))
+        self.assertIsNone(під_день.відмова(річ("ground"), межі, бажані=("burgundy",)))
 
     def test_кожен_колір_уся_родина(self):
         """Відмова від кольору — вся родина; відтінок на межі двох знімають обидві; просила сама — лишається (22.12)."""

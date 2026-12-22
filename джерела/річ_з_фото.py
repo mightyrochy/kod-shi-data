@@ -353,8 +353,7 @@ def _довжина_см(в):
 def _канон(о, фото_ід):
     """Один обʼєкт моделі → поля речі за словниками; незнайоме слово — None, не здогад."""
     ош = _БР.число_щабля(о.get("ошатність"))
-    return dict(фото=фото_ід, **({"body_evidence": о["body_evidence"]} if "body_evidence" in о else {}),
-                опис=о["опис"].strip() if isinstance(о.get("опис"), str) else None,
+    return dict(фото=фото_ід, опис=о["опис"].strip() if isinstance(о.get("опис"), str) else None,
                 назва=(" ".join(str(о.get("назва") or "").split())[:80] or None),
                 слот=_слово(о.get("слот"), СЛОТИ_РЕЧІ),
                 вид=(str(о.get("вид")).strip() if str(о.get("вид") or "").strip() in _ВМ.ТАБЛИЦЯ["item_type"] else None),  # код виду
@@ -557,7 +556,7 @@ def фото_речей():
                 # «Оціни мій образ»: вона може показати поруч річ, яку думає вдягти НАТОМІСТЬ (`ядро.образ_з_фото.в_образі`)
                 _ЗП.Поле("outfit", "true: the photos show one outfit she has put together herself",
                          вихід=("items[].in_outfit", "items[].hem_visible", "items[].visible_line", "items[].print_visible"),
-                         вихід_без=("items[].owner", "items[].body_evidence"),
+                         вихід_без=("items[].owner",),
                          як="\"in_outfit\" is true for items worn together in the outfit; false for an item shown as "
                             "an alternative to one of them; \"unknown\" when the photo does not show which of them she "
                             "wears. For a worn garment, hem_visible is yes only if its actual lower edge is visible "
@@ -573,8 +572,6 @@ def фото_речей():
                 # Р-1: на фото її речі стоять і чужі — знімок крамниці на моделі, вбрання, у якому
                 # сфотографовано її спідницю. Свідком «річ її» для коду є саме `owner` (`чи_її`), тож модель має право
                 # сказати «не знаю, чия»; без її слів «mine» не читається зовсім (`речі_з_відповіді_фото`).
-                _ЗП.Поле("caption", "her label for the single item to add to her wardrobe",
-                         як="return only that item, or an empty list if it cannot be identified"),
                 _ЗП.Поле("her_items_in_words", "her own items as she described them in words",
                          як="an item on a photo that is one of those with status \"has\" has owner \"mine\"; any other "
                             "item on her photos — a shop photo on a model, the outfit she wore for the shot — is not "
@@ -586,7 +583,7 @@ def фото_речей():
             ),
             # Причини рядків — «ЧОМУ ЦІ РЯДКИ» над `промпт_речей`: там вони виміряні.
             правила=(
-                ("Unless a caption selects one item, list every garment, pair of shoes, bag, accessory and piece of jewelry "
+                ("List every garment, pair of shoes, bag, accessory and piece of jewelry "
                  "visible on her photos: one "
                  "object per item. A garment under an open jacket is its own item, and so is each pair of shoes."),
                 ("Each photo is a separate picture: \"photo\" is the id from the label right before the image where the "
@@ -603,20 +600,9 @@ def фото_речей():
             вихід="PHOTO_ITEMS",
             скелет={"items": [{
                 "photo": "<photo id>",
-                "body_evidence": "<JSON array of exact codes only, e.g. [\"hem\",\"fit\"] or []. "
-                                 "Use all views of this garment. "
-                                 "Use [] for flat lays, hangers, mannequins and anything not shown on a person. "
-                                 "Only include what is visible as worn: hem (actual lower edge relative to the body), "
-                                 "cuff (sleeve end on the arm), fit (room against the body), waistband (height on the body). "
-                                 "Omit hidden, tucked or cropped references.>",
-                "description": "<Describe this item in detail in English as seen across the photos. A stylist "
-                               "will choose from your words without seeing the images. Write only about the "
-                               "item: not the background, mannequin, model, pose, lighting, which photo shows "
-                               "what, other items worn with it or the caption. Say when something about the "
-                               "item is uncertain or hidden. Describe the shape, seams, proportions and sleeve style "
-                               "even when not worn. Without a visible body reference use garment terms such as "
-                               "long, tapered or flared. Do not claim floor length, wrist length or a close fit "
-                               "from an unworn garment.>",
+                "description": "<Look closely and describe the item in detail, in plain English prose: only this item and "
+                               "only what you see on the photos. A stylist will choose from your words without "
+                               "seeing the images.>",
                 "name": "<short English name, as a shop would call the item>",
                 "slot": "<code from codes.slot>",
                 "kind": "<code from codes.item_type: exact kind read from the item's shape, or null>",
@@ -637,7 +623,7 @@ def фото_речей():
     return ФОТО_РЕЧЕЙ
 
 
-def промпт_фото(фото, власні=None, помилка=None, підпис=None):
+def промпт_фото(фото, власні=None, помилка=None):
     """Промпт задачі «речі з фото» рядком JSON. `фото` — [{ід, ширина, висота}] у порядку
     зображень; `власні` — `own_items` внутрішньої мови цього ходу (перекладач шару);
     `помилка` — причина, з якої попередню відповідь не прочитано (повтор, один)."""
@@ -647,7 +633,7 @@ def промпт_фото(фото, власні=None, помилка=None, пі
          for х in (фото or []) if isinstance(х, dict) and х.get("ід")]
     коди = коди_полів()
     дані = {"photos": ф, "her_items_in_words": [в for в in (власні or []) if isinstance(в, dict)],
-            "codes": {к: коди[к] for к in ("slot", "owner", "item_type")}, "caption": підпис, "format_error": помилка}
+            "codes": {к: коди[к] for к in ("slot", "owner", "item_type")}, "format_error": помилка}
     return _json.dumps(_ЗП.зібрати(фото_речей(), дані), ensure_ascii=False)
 
 
@@ -759,7 +745,6 @@ def речі_з_відповіді_фото(відповідь, фото, дос
     Коди → слова словника (`ключ_поля`); код поза переліком — None і рядок у `незнайомі`, не
     здогад. Далі — той самий `речі_з_json`, що й для виклику 0: ід ставить код, злиття з
     паспортом досі поключове, нове фото без опису не губиться, закріплення — `закріпити`."""
-    from ядро.item_record import GARMENT_SLOTS, body_evidence
     import схема_відповіді as _СВ
     # форма — схема протоколу `РЕЧІ_З_ФОТО`; відповідь під обгорткою чи міткою задачі — розбіжність словами на повтор
     об, причина, нотатки = _СВ.СХЕМИ_ВІДПОВІДІ["РЕЧІ_З_ФОТО"].прочитати(відповідь)
@@ -774,7 +759,6 @@ def речі_з_відповіді_фото(відповідь, фото, дос
         if not isinstance(о, dict):
             незнайомі.append("items[%d]: не обʼєкт" % н)
             continue
-        evidence = body_evidence(о.get("body_evidence"))
         # Старі відповіді мали коди замість опису. Новому описові коди дає окремий текстовий виклик.
         if isinstance(о.get("description"), str) and о["description"].strip():
             о = {к: о.get(к) for к in ("photo", "description", "name", "slot", "kind", "owner", "frame")}
@@ -801,8 +785,6 @@ def речі_з_відповіді_фото(відповідь, фото, дос
             нотатки.append("items[%d].slot_by_kind · model_said=%s · kind=%s · code=%s" % (
                 н, о.get("slot"), о.get("kind"), код_поля("slot", за_видом)))
             р["слот"] = за_видом
-        if р["опис"] and (not р["слот"] or р["слот"] in GARMENT_SLOTS):
-            р["body_evidence"] = evidence
         if isinstance(р["назва"], str) and {_ud.name(ч, "?").split(" ")[0] for ч in р["назва"] if ч.isalpha()} - {"LATIN"}:
             коди = [str(о.get(к)).strip() for к, є in (("color", р["колір"]), ("kind", о.get("kind") in _ВМ.СЛОТ_ТИПУ))
                     if є] or [код_поля("slot", р["слот"])]

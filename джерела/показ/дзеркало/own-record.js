@@ -1,14 +1,12 @@
 "use strict";
 /* Запис її речі в гардеробі робиться сам, без дотику. Черги окремо нема: чекає запису кожна своя річ, у якої його ще
    нема, тож обрив, закрита сторінка й річ зі старої версії — один випадок. Фото йде моделі лише після «Додати» з рядком
-   про це у формі (`describeNotice`). Дорога та сама, що й для каталогу: фото → опис → код за описом → прийом у ядрі. */
+   про це у формі (`describeNotice`). Дорога та сама, що й для каталогу: фото → опис → картка за описом. */
 (() => {
   const PAUSES=[1,10,60,1440].map(minutes=>minutes*60000);
   const REST=5*60000;
   // Модель недоступна взагалі: чекає вся черга, а не ця річ.
   const UNAVAILABLE=new Set(['кредити','ліміт_доби','перевантаження','мережа','доступ']);
-  // Її вид речі — місце запису; «Прикраси» й «Інше» місця не кажуть.
-  const PLACES={top:'top',bottom:'bottom',dress:'dress',coat:'outerwear',shoes:'shoes',bag:'bag'};
   let link,running=false,again=false,resting=false,timer=0;
 
   const recorded=p=>Object.entries(p.мітки_речі?.code??p.мітки_речі?.код??{})
@@ -25,9 +23,12 @@
   async function describe(p){
     const img=new Image();img.src=photoOf(p);await img.decode();
     const photo={ід:'ф1',тип:'image/jpeg',дані:photoOf(p).split(',')[1],ширина:img.naturalWidth,висота:img.naturalHeight};
-    const [it]=(await описРечейЗФотоП([photo],{}, {речі_з_фото:[]},p.name)).речі_з_фото;
-    if(!it.опис)throw Error('photo_items: no description');
-    return {description:it.опис,slot:it.слот||'unknown',raw:{photo_kind:it.вид,body_evidence:it.body_evidence}};
+    const ask=await містП('річ_з_фото',{опис_фото:'опис',підпис_речі:p.name}),placed={};
+    const description=String(await модельРукиП(ask.промпт,[photo],undefined,undefined,placed)??'').trim();
+    // Опис без жодного кадра модель вигадала б: кадр не дійшов — виняток.
+    кадрівНеДійшлоП('own_item',placed.кадри);
+    if(!description)throw Error('own_item: no description');
+    return {description};
   }
   // Без фото про річ відомо лише те, що вона сказала.
   const words=p=>[p.name,p.slotLabel,p.hue].filter(Boolean).join('. ')+'.';
@@ -38,12 +39,8 @@
       // Опис зберігаємо одразу: якщо далі обірветься, фото вдруге не йде.
       await save(profile,p.id,it=>{it.мітки_речі=seen;});
     }
-    const fresh=await записЗаОписомП(seen?.description||words(p),{},PLACES[p.slot]||seen?.slot,
-      seen?.raw?.photo_kind,seen?.raw?.body_evidence);
-    const accepted=await містП('річ_з_фото',{опис_фото:'прийом',записано:fresh,
-      річ_гардероба:{id:p.id,name:p.name,slot:p.slot,photo:!!photoOf(p)}});
-    if(!accepted?.мітки_речі)throw Error('item_record_rejected: '+(accepted?.вади||[accepted?.помилка]).join('; '));
-    await save(profile,p.id,it=>{it.мітки_речі=accepted.мітки_речі;delete it.recordTry;});
+    const card=await записЗаОписомП(seen?.description||words(p),{},!photoOf(p));
+    await save(profile,p.id,it=>{it.мітки_речі=card;delete it.recordTry;});
   }
   const save=(profile,id,edit)=>link.write(profile,d=>{
     const it=d.closet.find(p=>p.id===id);

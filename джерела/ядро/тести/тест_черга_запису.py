@@ -1,6 +1,6 @@
 """Черга, приймання й архів записів речей (`прилади/черга_запису.py`, `ядро/прийом_запису.py`; корінь `Річ-запис-речі`).
 
-Моделі тест не кличе: крок «запис» — заглушка, що віддає справжні записи чинного архіву."""
+Моделі тест не кличе: крок «запис» — заглушка, що віддає записи-картки."""
 import copy
 import gzip
 import json
@@ -9,22 +9,24 @@ import tempfile
 import unittest
 import unittest.mock
 from dataclasses import replace
-from itertools import islice
 from pathlib import Path
 
 import фід_розбір
 import фід_слот
-from ядро import записи_речей
+from ядро import записи_речей, картка_речі
 from ядро.прийом_запису import Читання, Вхід, КрокСпинився, НеЗаписано, вади, записати
+from ядро.тести.картки import відповідь
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[2] / "прилади"))
 import черга_запису as Ч  # noqa: E402
 
 
-def справжні(скільки, умова=lambda запис: True):
-    """Перші записи чинного архіву, які проходять приймання: [(ід, запис)]."""
-    усі = ((ід, запис) for ід, запис, _, чому in записи_речей.рядки_архіву(записи_речей.ФАЙЛ) if not чому)
-    return list(islice(((і, з) for і, з in усі if not з.get("без_показу") and not вади(з, Вхід(і)) and умова(з)), скільки))
+КАРТКА = відповідь("dress", "dress", "green", fabric_type="crepe")
+
+
+def зразок(н):
+    """Запис, як його віддає крок: опис і поля картки."""
+    return картка_речі.запис(f"A green crepe dress, sample {н}.", картка_речі.прочитати({"items": [КАРТКА]}))
 
 
 def річ(ід, *кадри, колір=None, чому_ні=None, є=True):
@@ -33,9 +35,7 @@ def річ(ід, *кадри, колір=None, чому_ні=None, є=True):
 
 
 class ЗАрхівом(unittest.TestCase):
-    @classmethod
-    def setUpClass(cls):
-        cls.зразки = [запис for _, запис in справжні(5)]
+    зразки = [зразок(н) for н in range(5)]
 
     def setUp(self):
         тека = tempfile.TemporaryDirectory()
@@ -166,18 +166,13 @@ class НевідомийВид(unittest.TestCase):
         self.assertEqual(без_слота, {"без розділу": 3})
         рядок = {"id": "Сліпони Vero", "слот": "інше"}
         self.assertEqual(записи_речей.вкласти([рядок], {})[0]["без_показу"], записи_речей.БЕЗ_ЗАПИСУ)
-        (_, запис), = справжні(1, lambda запис: запис.get("місце") == "взуття")
+        взуття = картка_речі.прочитати({"items": [відповідь("shoes", "loafers")]})
+        запис = картка_речі.запис("Black slip-on loafers.", взуття)
         вкладений = записи_речей.вкласти([рядок], {"Сліпони Vero": запис})[0]
         self.assertEqual((вкладений["слот"], вкладений.get("без_показу")), ("взуття", None))
 
 
 class Спроби(ЗАрхівом):
-    def кольору(self, *читання):
-        """Крок, що називає речі ці кольори по черзі."""
-        черга = iter(читання)
-        return lambda _: {**self.зразки[4], "крамниця_каже": {},
-                          "код": {**self.зразки[4]["код"], "colour": [{"shade": next(черга), "share": 1}]}}
-
     def test_незмінна_вада_рівно_два_виклики_за_три_запуски(self):
         поганий = {**self.зразки[4], "опис": ""}
         речі, бачив = [річ("я")], []
@@ -207,19 +202,6 @@ class Спроби(ЗАрхівом):
         архів = Ч.Архів(self.файл)
         self.assertEqual(Ч.стани(речі, архів)["я"], (Ч.НОВА, "ConnectionError: нема мережі"))
         self.assertEqual(архів.спроби["я"]["відповіді"], [])
-
-    def test_два_однакові_читання_кольору_приймаються_а_різні_ні(self):
-        речі = [річ("я", колір="червоний")]
-        _, бачив = self.запуск(речі, self.кольору("black", "dark_gray"))
-        self.assertEqual(бачив, ["я", "я"])
-        self.assertEqual(Ч.стани(речі, Ч.Архів(self.файл))["я"][0], Ч.ПОТРЕБУЄ_ОКА)
-
-        підсумок, бачив = self.запуск(речі, self.кольору("black", "black"), версія="2")
-        self.assertEqual((підсумок.записано, підсумок.збої, бачив), (["я"], {}, ["я", "я"]))
-        архів = Ч.Архів(self.файл)
-        self.assertEqual(архів.записи["я"]["крамниця_каже"], {"colour": [{"shade": "red"}]})
-        self.assertEqual(архів.записи["я"]["код"]["colour"], [{"shade": "black", "share": 1}])
-        self.assertEqual((вади(архів.записи["я"], речі[0].вхід), архів.спроби), ((), {}))
 
     def test_застаріла_що_не_записалась_тримає_чинний_запис(self):
         self.запуск([річ("а")])
@@ -263,7 +245,7 @@ class АрхівЗаписів(ЗАрхівом):
 
     def test_зіпсований_рядок_збій_однієї_речі(self):
         рядки = self.рядки()
-        рядки[1] = рядки[1][:200]
+        рядки[1] = рядки[1][:len(рядки[1]) // 2]
         self.файл.write_bytes(gzip.compress(("\n".join(рядки) + "\n").encode()))
         архів = Ч.Архів(self.файл)
         self.assertEqual((set(архів.записи), list(архів.зіпсовані)), (set("ваг"), ["б"]))
@@ -285,13 +267,7 @@ class АрхівЗаписів(ЗАрхівом):
 
 
 class Приймання(unittest.TestCase):
-    @classmethod
-    def setUpClass(cls):
-        (cls.ід, cls.запис), = справжні(1, lambda з: isinstance(з["код"].get("colour"), list)
-                                        and isinstance(з["код"].get("material"), str))
-
-    def причини(self, вхід=None, **код):
-        return вади({**self.запис, "код": {**self.запис["код"], **код}}, вхід or Вхід(self.ід))
+    ід, запис = "я", зразок(0)
 
     def test_звідки_річ_приймання_не_знає(self):
         каталог = Вхід(self.ід, "Річ", None, ("https://shop.example/1.jpg",), None, {"опис": "Льон"})
@@ -313,11 +289,12 @@ class Приймання(unittest.TestCase):
         self.assertEqual(записати(зламався, Вхід("1")), Читання(None, ("ValueError: не JSON",)))
 
     def test_форма(self):
-        for запис in (None, {}, {"код": []}, {**self.запис, "опис": " "}, {**self.запис, "код": {}}):
-            with self.subTest(запис=str(запис)[:40]):
-                self.assertRegex(вади(запис, Вхід(self.ід))[0], "^форма: ")
-        self.assertRegex(self.причини(heel_cm=-2)[0], "^форма: heel_cm")
-        self.assertRegex(self.причини(блиск="matte")[0], "^форма: блиск")
+        for запис in (None, {}, {"опис": "A dress."}, {**self.запис, "опис": " "}, {**self.запис, "код": []},
+                      {**self.запис, "код": {"kind": "dress"}}, {**self.запис, "без_показу": 1}):
+            with self.subTest(запис=str(запис)[:80]):
+                self.assertRegex(вади(запис)[0], "^форма: ")
+        self.assertEqual(вади(self.запис), ())
+        self.assertEqual(вади({"без_показу": "На кадрах інша річ."}), ())
 
     def test_json_замість_слів(self):
         опис = self.запис["опис"]
@@ -328,25 +305,11 @@ class Приймання(unittest.TestCase):
                 ("слова.code.settings", {"слова": {"code": {"settings": "[]"}}}),
                 ("крамниця_каже.colour.1.shade", {"крамниця_каже": {"colour": [{"shade": 'list: [{"shade": "white"}]'}]}})):
             with self.subTest(зміна=зміна):
-                self.assertEqual(вади({**self.запис, **зміна}, Вхід(self.ід)), (f"форма: {шлях} — JSON замість слів",))
+                self.assertEqual(вади({**self.запис, **зміна}), (f"форма: {шлях} — JSON замість слів",))
         for зміна in ({"опис": опис + " Sizes [36], {s}, [as shown] and 5."}, {"слова": {"code": {"slit": "5"}}},
                       {"збої": ['shop_says.neckline: {"shape": 1}']}):
             with self.subTest(зміна=зміна):
-                self.assertEqual(вади({**self.запис, **зміна}, Вхід(self.ід)), ())
-
-    def test_місце_і_повнота(self):
-        self.assertRegex(вади({**self.запис, "місце": "невідомо", "код": {**self.запис["код"], "kind": "невідомо"}},
-                              Вхід(self.ід))[0], "^(місце|форма): ")
-        код = {п: з for п, з in self.запис["код"].items() if п != "material"}
-        self.assertEqual(вади({**self.запис, "код": код}, Вхід(self.ід)), ("повнота: без відповіді material",))
-
-    def test_колір_проти_проданого_варіанта(self):
-        вхід = Вхід(self.ід, колір="червоний")
-        чорний = [{"shade": "black", "share": 1}]
-        self.assertRegex(self.причини(вхід, colour=чорний)[0], "^колір: .*«червоний»")
-        self.assertEqual(self.причини(вхід, colour=[{"shade": "vivid_red", "share": 1}]), ())
-        свій = {**self.запис, "код": {**self.запис["код"], "colour": чорний}, "крамниця_каже": {"colour": "червоний"}}
-        self.assertEqual(вади(свій, вхід), ())
+                self.assertEqual(вади({**self.запис, **зміна}), ())
 
 
 if __name__ == "__main__":
