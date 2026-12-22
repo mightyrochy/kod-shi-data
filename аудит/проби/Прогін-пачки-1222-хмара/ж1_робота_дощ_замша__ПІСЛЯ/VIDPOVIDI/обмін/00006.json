@@ -1,0 +1,28 @@
+{
+ "версія": 1,
+ "запит": {
+  "model": "claude-sonnet-5-5",
+  "max_tokens": 4000,
+  "messages": [
+   {
+    "role": "user",
+    "content": [
+     {
+      "type": "text",
+      "text": "{\"task\": {\"role\": \"You are a personal stylist. Put together one outfit for her case.\", \"rules\": [\"Items one per line, garments first, then shoes and accessories: what it is, cut, length, color with its hex code, fabric.\", \"An outer layer only when the weather needs it; in the warm or hot band there is none.\", \"Last, why this outfit works, in 3–4 sentences.\"], \"limits\": [\"Do not name lightness numbers, body measurements or height in numbers, or body-type labels, and do not say you had limits.\", \"The answer is plain text laid out as the rules say, not JSON.\"], \"language\": \"English\", \"answer\": \"OUTFIT_TEXT\", \"input\": [\"\\\"case\\\" — her case: the occasion, where and when, the weather, the dress code, her wishes and refusals — as codes, her own words as quotes; do not take an item that goes against her refusals or her words\", \"\\\"goal_zones\\\" — the body zones she wants to draw the eye away from, with any goal; keep these zones quiet; the rest of the look follows goal\"]}, \"case\": {\"her_day_in_words\": \"She is going to work. She is getting there on foot. It is raining all day. Her footwear is her suede boots.\", \"goal\": \"not_said\", \"goal_priorities\": \"not_said\", \"goal_zones\": \"not_said\", \"intent\": [], \"wishes\": \"not_said\", \"refusals\": \"not_said\", \"jewelry\": \"not_said\", \"makeup\": \"not_said\", \"palette_scheme\": \"not_said\", \"named_items\": [{\"record\": {\"kind\": [\"boots\"], \"material\": [\"suede\"]}, \"name\": \"замшеві чоботи\", \"shop\": \"unknown\", \"color\": \"unknown\", \"owned\": true, \"source\": \"її_слова\"}], \"day\": {\"occasion\": {\"value\": \"work\", \"source\": \"її_слова\"}, \"role\": {\"value\": \"worker\", \"source\": \"вивела\"}, \"month\": \"unknown\", \"weekday\": \"unknown\", \"weather_band\": {\"value\": \"cool\", \"source\": \"форма\"}, \"wind_band\": \"unknown\", \"precipitation\": {\"value\": \"rain\", \"source\": \"її_слова\"}, \"formality\": {\"value\": \"neat\", \"source\": \"вивела\"}, \"movement\": {\"value\": \"walk\", \"source\": \"вивела\"}, \"walk_min\": \"unknown\", \"surface\": \"unknown\", \"duration_hours\": \"unknown\", \"season\": {\"value\": \"winter\", \"source\": \"дата\"}, \"formality_range\": {\"value\": \"neat\", \"source\": \"код\", \"from\": [\"formality\", \"occasion\"]}, \"light\": \"unknown\", \"salt\": \"unknown\", \"dress_code\": \"unknown\", \"weather_band_range\": \"10 to below 18 C\", \"formality_branch\": {\"value\": \"business\", \"source\": \"вивела\"}, \"stages\": [], \"unknown\": [\"month\", \"weekday\", \"wind_band\", \"walk_min\", \"surface\", \"duration_hours\", \"light\", \"salt\", \"dress_code\"]}}}"
+     }
+    ]
+   }
+  ],
+  "temperature": 1
+ },
+ "відповідь": {
+  "status": 200,
+  "contentType": "application/json",
+  "headers": {
+   "x-model": "claude:sonnet"
+  },
+  "body": "{\"content\":[{\"type\":\"text\",\"text\":\"Coat: knee-length, single-breasted, gently straight cut with a high collar, deep charcoal (#36393D), water-repellent wool blend.\\n\\nKnit: fine-gauge crew-neck jumper, relaxed but neat, hip length, soft ivory (#EDE6D6), merino wool.\\n\\nTrousers: straight-leg tailored trousers, ankle length so the hems stay clear of puddles, dark navy (#1F2A44), wool-blend twill with a water-resistant finish.\\n\\nBoots: your suede boots, ankle or taller as they are, in their own colour; treat them with a suede water-repellent spray and let it dry fully before you set out.\\n\\nBag: structured top-handle shoulder bag with a zip closure, medium size, dark chocolate (#4A3228), water-resistant coated leather.\\n\\nUmbrella: full-size canopy with a sturdy frame, deep burgundy (#6D2232), water-repellent polyester.\\n\\nEarrings: small smooth hoops, close to the ear, warm gold tone (#C2A15A), gold-plated steel.\\n\\nThe coat and tailored trousers give you a neat, work-ready line, while the soft knit keeps it comfortable through a cool day and a walk. The ankle-length hems and a large umbrella help protect your suede boots, which are the most rain-sensitive part of the outfit; if it is pouring, carry indoor shoes and save the suede for a drier day, or use waterproof overshoes. Charcoal, navy and ivory make a calm base, and the burgundy umbrella adds a cheerful note against a grey sky.\"}],\"usage\":{\"input_tokens\":2202,\"output_tokens\":525},\"stop_reason\":\"end_turn\"}",
+  "секунд": 5.245
+ }
+}

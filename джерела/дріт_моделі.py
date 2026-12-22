@@ -31,7 +31,7 @@ import json as _json
 import re as _re
 
 import внутрішня_мова as _ВМ
-from внутрішня_мова import МЕТАЛ, ТЕМПЕРАТУРА
+from внутрішня_мова import МЕТАЛ
 import brief as _БР  # щаблі ошатності кодами для стилістки (НГ-3)
 import збирач_промптів as _ЗП  # пул складання таблицею (`таблиця`)
 import паспорт_основи as _ПО
@@ -62,40 +62,14 @@ _ДЕТАЛІ = {"з капюшоном": "hood", "з поясом": "belt", "о
            "корсетний": "corset", "на резинці": "elastic_waist", "сорочковий": "shirt_style",
            "з басками": "peplum", "з драпіруванням": "draped", "з запахом": "wrap"}  # пакет_моделі._деталі_речі
 КОНТРАСТ = {"низький": "low", "середній": "medium", "високий": "high"}              # протокол.ЛЮДИНА
-ДЖЕРЕЛО_ТЕМПЕРАТУРИ = {"фото": "photo", "самозвіт": "self_report", "утримано": "withheld"}
 СХЕМА = {"нейтрали+акцент": "neutrals_plus_accent", "тональна": "tonal", "аналогова": "analogous",
           "приглушена_комплементарна": "muted_complementary", "тріада": "triad",
           "колор_блок": "color_block",
           "контраст-мисматч": "contrast_mismatch"}                                 # палітра_схеми.СХЕМИ, МИСМАТЧ
-_ПРИЙОМ = {"перегук_рис": "echo_features", "тон_у_тон": "tone_on_tone", "аналогова": "analogous",
-           "приглушена_комплементарна": "muted_complementary", "нейтраль_плюс_акцент": "neutral_plus_accent",
-           "колор_блок": "color_block", "контраст_як_носій": "contrast_as_carrier",
-           "розміщення": "placement", "принт": "print", "метал": "metal",
-           "драматизація_м_якої": "dramatize_soft", "сивина": "grey_hair"}          # palettes.ПРИЙОМИ
-# СУТЬ ПРИЙОМУ — АНГЛІЙСЬКОЮ (ПР-10, п.12). `palettes.ПРИЙОМИ` пише суть реченням українською
-# (`суть_моделі` / `суть`), і доти воно їхало в англійський промпт складання як є. Тут — та сама
-# суть внутрішньою мовою за кодом прийому; прийом поза переліком лишає свою суть, як доти.
-СУТЬ_ПРИЙОМУ_EN = {
-    "echo_features": "repeat her eye colour as an accent, her hair as a neutral, her skin as her own white",
-    "tone_on_tone": "one colour family, 2–3 visible steps of lightness, different textures",
-    "analogous": "neighbouring families of the palette with a step of lightness between them",
-    "muted_complementary": "a family plus its complement; one of the two muted or small",
-    "neutral_plus_accent": "her neutrals plus one accent; the family of her eyes comes first",
-    "color_block": "2–3 families in equal areas",
-    "contrast_as_carrier": "a colour outside the palette can be worn when the outfit's contrast matches hers",
-    "placement": "palette colours near the face; colours outside it in kinds far from the face (bottom, shoes)",
-    "print": "a print fits when its dominant colour is in the palette and its inner contrast is close to hers",
-    "metal": "metal by colour temperature: warm — gold, cool — silver, neutral — both",
-    "dramatize_soft": "make a soft palette dramatic by lightness contrast, texture and shine, not by chroma",
-    "grey_hair": "re-measure: contrast, depth and chroma soften; grey becomes a neutral; the eyes are the main accent",
-}
 # Хто обрав основу образу (`пакет_моделі`: «основа.джерело»). Різниця «вона обрала сама» /
 # «стилістка обрала» / «код запропонував, вона не міняла» для моделі значуща — явний вибір жінки
 # сильніший за гейт коду, — але їхати вона мусить кодом, а не реченням (п.12).
 import statements as _СТ
-_ОСІ_ПАЛІТРИ = {"глибокі": "deep", "ясні": "clear", "світлі": "light", "мʼякі": "soft", "м'які": "soft",
-                "темні": "dark", "теплі": "warm", "холодні": "cool", "яскраві": "bright",
-                "приглушені": "muted"}
 _ЧИЯ = {"моя": "mine", "хочу купити": "want_to_buy", "невідомо": U}                 # річ_з_фото.ЧИЯ
 _ДЖЕРЕЛО_КОЛЬОРУ_ЇЇ = {"фото жінки": "her_photo", "її слово": "her_word",
                        "слово стилістки": "stylist_word"}                          # річ_з_фото.запис_каталогу
@@ -164,14 +138,6 @@ def код(поле, v):
 def код_переліку(мапа, v):
     """Значення закритого переліку `мапа` → код; поза переліком — як є."""
     return мапа.get(v, v) if isinstance(v, str) else v
-
-
-def колір_з_hex(рядок):
-    """«срібний #c1baac» → «silvery #c1baac»: слово палітри кодом, hex — як є."""
-    м = _re.match(r"^(.*?)\s*(#[0-9a-fA-F]{6})$", str(рядок or "").strip())
-    if not м:
-        return код("color_name", рядок)
-    return ("%s %s" % (код("color_name", м.group(1)), м.group(2))).strip()
 
 
 def _тип(v):
@@ -476,102 +442,6 @@ def випадок(в, день=None):
                   "X — a marked waist; H — straight, no marked waist; HX — waist undetermined by FFIT "
                   "(waist_defined=null; waist_basis explains); O — FFIT Oval/Diamond, waist wider than hips: "
                   "a vertical to the face and legs, quiet middle")
-
-
-def людина(л):
-    """ЛЮДИНА пакета → людина кодами: контраст, підтон, палітра (схема, ролі кольору за
-    слотами, нейтралі й акценти «код #hex», метал, найдальші, поєднання, прийоми), тіло."""
-    if not isinstance(л, dict):
-        return л
-    вих = {}
-    if isinstance(л.get("ознаки_колориту"), dict):
-        вих["colouring"] = л["ознаки_колориту"]
-    if "мета" in л:
-        вих["goal"] = _ВМ.код_або_невідомо("goal", л["мета"])
-    if isinstance(л.get("чому_мети"), dict):
-        вих["goal_reason"] = {"statements": заяви(л["чому_мети"].get("statements"))}
-    if "цитата_мети" in л:
-        вих["goal_quote"] = л["цитата_мети"]
-    if л.get("контраст"):
-        вих["contrast"] = код_переліку(КОНТРАСТ, л["контраст"])
-    if isinstance(л.get("світлота"), dict):
-        вих["lightness"] = {{"шкіра": "skin", "волосся": "hair", "очі": "eyes"}.get(к, к): v
-                            for к, v in л["світлота"].items()}
-    т = л.get("температура")
-    if isinstance(т, dict):
-        вих["undertone"] = {"class": код_переліку(ТЕМПЕРАТУРА, т.get("клас")),
-                            "from": код_переліку(ДЖЕРЕЛО_ТЕМПЕРАТУРИ, т.get("джерело"))}
-    if isinstance(л.get("палітра"), dict):
-        вих["palette"] = палітра(л["палітра"])
-    т = л.get("тіло")
-    if isinstance(т, dict):
-        тіло = {}
-        if т.get("зріст") is not None:
-            тіло["height_cm"] = _число(т["зріст"])
-        if т.get("ярлик"):
-            # «H/X межа» — кодом HX, як у заявах суду (`силует_суд._літери_кодом`)
-            тіло["shape"] = "HX" if т["ярлик"] == "H/X межа" else т["ярлик"]
-        if т.get("зони"):
-            тіло["zones"] = {{"верх_проти_низу": "top_vs_bottom", "талія_виражена": "waist_defined", "талія_підстава": "waist_basis"}.get(к, к):
-                             _число(v) for к, v in т["зони"].items()}
-        вих["body"] = тіло
-    return вих
-
-
-def палітра(п):
-    """Палітра (`ЛЮДИНА.палітра`, `ОПИС_V1.палітра`) → кодами: схема, нейтралі й акценти «код #hex», метал,
-    найдальші, поєднання, прийоми."""
-    if not isinstance(п, dict):
-        return п
-    пал = {}
-    if п.get("схема"):
-        пал["scheme"] = код_переліку(СХЕМА, п["схема"])
-    for к, ключ in (("нейтралі", "neutrals"), ("акценти", "accents")):
-        if п.get(к):
-            пал[ключ] = [колір_з_hex(x) for x in п[к]]
-    if п.get("метал"):
-        пал["metal"] = код_переліку(МЕТАЛ, п["метал"])
-    if п.get("найдальші"):
-        пал["farthest"] = [код_переліку(_ОСІ_ПАЛІТРИ, x.strip()) for x in str(п["найдальші"]).split(",") if x.strip()]
-    if п.get("поєднання"):
-        пал["combinations"] = [dict({"technique": код_переліку(_ПРИЙОМ, x.get("прийом"))} if x.get("прийом") else {},
-                                    colors=[колір_з_hex(к) for к in (x.get("кольори") or [])])
-                               for x in п["поєднання"] if isinstance(x, dict)]
-    if п.get("прийоми"):
-        пал["techniques"] = []
-        for x in п["прийоми"]:
-            if isinstance(x, dict):
-                т = код_переліку(_ПРИЙОМ, x.get("прийом"))
-                суть = СУТЬ_ПРИЙОМУ_EN.get(т) or x.get("суть")
-                пал["techniques"].append(dict({"technique": т}, **({"gist": суть} if суть else {})))
-    # ── ОСНОВА ОБРАЗУ — КОДАМИ, А НЕ УКРАЇНСЬКИМИ КЛЮЧАМИ ──────
-    # Інакше `основа` падала б в «як є» нижче й доїжджала до англійського промпта рук 1–2
-    # словником `{"слово":"хакі","hex":"#a0aa8d","джерело":"стилістка обрала під цей вихід"}`:
-    # ключі кирилицею, значення — фразою коду. Колір пишеться тим самим записом, що нейтралі
-    # й акценти («code #hex»), а хто обрав — кодом із `_ОСНОВУ_ОБРАВ`.
-    if isinstance(п.get("основа"), dict):
-        о = п["основа"]
-        _колір = " ".join(str(x) for x in (о.get("слово"), о.get("hex")) if x)
-        пал["base"] = {к: v for к, v in (("colour", колір_з_hex(_колір) if _колір else None),
-                                         ("chosen_by", _СТ.автор(о.get("джерело")))) if v}
-    for к, v in п.items():                  # поле, якого перелік вище не знає, — як є
-        if к not in ("схема", "нейтралі", "акценти", "метал", "найдальші",
-                     "поєднання", "прийоми", "основа") and v not in (None, "", [], {}):
-            пал[к] = v
-    # СЛОВА КОЛЬОРІВ — КОДАМИ (ПР-10, п.12). `palettes.для_пакета` кладе в `accent_families`,
-    # `neutral_axes` і `wardrobe_season` слова лексикону («м'ятний», «срібний»), бо дописати
-    # переклад у дріт тоді не можна було (К-3); у промпт вони їхали кирилицею. Слово без коду
-    # лишається словом — факт не губиться.
-    _к = lambda w: (код("color_name", w) or w) if isinstance(w, str) else w
-    if isinstance(пал.get("accent_families"), list):
-        пал["accent_families"] = [dict(x, colors=[_к(w) for w in (x.get("colors") or [])])
-                                  if isinstance(x, dict) else x for x in пал["accent_families"]]
-    if isinstance(пал.get("neutral_axes"), list):
-        пал["neutral_axes"] = [dict(x, name=_к(x.get("name"))) if isinstance(x, dict) else x
-                               for x in пал["neutral_axes"]]
-    if isinstance(пал.get("wardrobe_season"), dict):
-        пал["wardrobe_season"] = {с: [_к(w) for w in (v or [])] for с, v in пал["wardrobe_season"].items()}
-    return пал
 
 
 def обмеження(о):
@@ -907,24 +777,6 @@ def _адреси_без_вигляду(значення):
     return значення
 
 
-def палітра_опису(п):
-    """Палітра коду (`palettes.для_пакета`) → те з неї, що опис може сказати жінці: метал, коли бік підтону назвала
-    вона сама (самозвіт), і лише золото чи срібло.
-
-    МЕТАЛ «І ЗОЛОТО, І СРІБЛО» — ТИПОВЕ, НЕ ЇЇ ПАЛІТРА (корінь Е2-опора-пояснення, крок «обставини»). Бік підтону
-    невідомий — метал «обидва» (`palettes._палітра_практична`), і опис казав їй «срібло й золото… у твоїй палітрі»
-    (живий-як-людина-4, с5). Бік із кадру — вивід коду, а не її слово. Найдальші й поєднання — теж вивід палітри
-    складання: їх веде стилістка, опис їх не дістає (доти — фільтр `palette` на дроті палітри: метал, найдальші,
-    поєднання; ОПИС-1)."""
-    if not isinstance(п, dict):
-        return None
-    метал = МЕТАЛ.get(п.get("метал"))
-    джерело = (п.get("axes") or {}).get("source_hue")
-    if метал in ("gold", "silver") and джерело == "self_report":
-        return {"metal": метал, "metal_from": "her_words"}
-    return None
-
-
 def день_її_слів(д):
     """День для опису, що пише жінці: лише факти на її словах (`сценарій.день_кодами`, `provenance` «her_words»).
 
@@ -942,8 +794,8 @@ def день_її_слів(д):
 
 def опис(об):
     """`ОПИС_V1` обʼєктом коду → дані промпта опису: образ (речі з номером, родом і типом кодом, номерами фото),
-    твої оголошені ходи, способи носіння (номером речі), випадок, день лише на її словах, метал, коли бік підтону
-    назвала вона, її межі, чого в образі нема.
+    твої оголошені ходи, способи носіння (номером речі), випадок, день лише на її словах,
+    її межі, чого в образі нема.
 
     НАЗВИ, КРАМНИЦІ Й ВИГЛЯДУ РЕЧІ НА ДРОТІ НЕМА (Е2-вхід-опису-кодами, ПС-22; Е2-опора-пояснення). Назва з крамниці
     («Тренч бежевий подовжений», «Пасок Базовий блакитний») несла вид і колір словами, і модель брала їх
@@ -991,9 +843,6 @@ def опис(об):
                                     **({"statements": заяви(x["заяви"])} if x.get("заяви")
                                        else {"options": x.get("опції")}))
                                for x in об["укладка"] if isinstance(x, dict)]
-    пал = палітра_опису(об.get("палітра"))
-    if пал:
-        вих["palette"] = пал
     # її фігура кодами: ті самі ключі, що `person.body` пакета складання, + заяви
     т = об.get("тіло")
     if isinstance(т, dict) and т:
