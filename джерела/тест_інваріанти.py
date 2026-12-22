@@ -147,7 +147,7 @@ class Е2_СхемаСкладання(unittest.TestCase):
         хибні = {
             "речі": {"items": [адреси[0], 123]},
             "носіння": {"worn": [{"item": адреси[0], "hem_visible": "wrong"}]},
-            "підпис": {"caption": 123},
+            "полюс": {"pole": 123},
         }
         for назва, поля in хибні.items():
             with self.subTest(поле=назва):
@@ -170,14 +170,14 @@ class Е2_СхемаСкладання(unittest.TestCase):
         обмін = руки._обмін("складання", кандидати, день, {}, {}, звіт)
         next(обмін)
         обмін.send(_відповідь(outfits=[
-            {"id": "o1", "items": адреси, "caption": "Valid", "reason": "Extra field"},
-            {"id": "o2", "items": адреси, "caption": 123},
+            {"id": "o1", "items": адреси, "pole": "free", "reason": "Extra field"},
+            {"id": "o2", "items": адреси, "pole": 123},
         ]))
         with self.assertRaises(StopIteration) as результат:
-            обмін.send(_відповідь(outfits=[{"id": "o2", "items": адреси, "caption": 123}]))
+            обмін.send(_відповідь(outfits=[{"id": "o2", "items": адреси, "pole": 123}]))
         образи, *_ = результат.exception.value
         (образ,) = образи
-        self.assertEqual((образ.номер, образ.підпис_en), ("o1", "Valid"))
+        self.assertEqual((образ.номер, образ.полюс), ("o1", "free"))
         self.assertNotIn("reason", образ.в_json())
         self.assertIn("verified_outfits_kept", {рядок.get("заява") for рядок in звіт})
 
