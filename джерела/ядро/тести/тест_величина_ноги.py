@@ -8,12 +8,14 @@ from pathlib import Path
 
 from ядро import величини, під_день, пул, розбір, суд
 from ядро import ситуація as ситуація_м
+from ядро.палітра_дня import портрет_і_палітра
 from ядро.поняття import Збій, Факт, Ситуація
 from ядро.річ import читати, з_фото
 from ядро.тести.тест_н2 import _запис
 from ядро.величини import ноги
 
 _КАТАЛОГ = Path(__file__).with_name("фікстури") / "край_халяви_5949.json"
+_ПРОФІЛЬ = Path(__file__).parents[2] / "фікстури" / "профіль_ж3_с7.json"
 _ВЕРХ = "ж-12267@musthave.ua"
 _НИЖЧЕ_КОЛІНА = "ж-06369@sunwin-store.com"
 _ДО_ЩИКОЛОТКИ = "ж-06595@cultboutique.com.ua"
@@ -149,7 +151,8 @@ class НогиМаютьСвійШар(unittest.TestCase):
 class ЛініяНоги(unittest.TestCase):
     """K-SHO-07, K-SHO-08, K-SHO-11 (тема 10, §II.1, III.2): край взуття ділить ногу лише там, де вона просить довшої
     лінії, ногу над взуттям видно й край певно відрізняється від шкіри чи колготок на крок світлоти."""
-    _ШКІРА = {"skin": {"depth": {"value": "mid_light"}}}
+    # Портрет — той, що його дає день із записаного профілю ж3 (світла шкіра), а не складений у тесті.
+    _ШКІРА = портрет_і_палітра({"профіль": json.loads(_ПРОФІЛЬ.read_text(encoding="utf-8"))}, Ситуація(1))[0]
     _ЧОРНЕ = [{"shade": "black", "share": 1}]
 
     def _річ(self, ід, місце, **код):
@@ -182,9 +185,11 @@ class ЛініяНоги(unittest.TestCase):
             with self.subTest(назва):
                 коди, чекліст = self._суд(self._склад(взуття))
                 self.assertEqual(коди, {код})
+                # умовність, а не вада: стилістка це чує, та ремонт заміни не шукає
+                self.assertNotIn(код, величини.З_РЕМОНТОМ)
 
     def test_низький_виріз_веде_лінію_і_є_лише_опорою(self):
-        for застібка in ("none", [{"means": "buckle", "where": "heel", "visibility": "visible"}]):
+        for застібка in ("none", [{"means": "zip", "where": "back", "visibility": "visible"}]):
             коди, чекліст = self._суд(self._склад(self._туфлі("deep", fastening=застібка)))
             self.assertEqual(коди, {"outfit_leg_line_low_vamp"})
             self.assertEqual(чекліст["K-SHO-07"]["стан"], "суджено")
@@ -197,8 +202,11 @@ class ЛініяНоги(unittest.TestCase):
         мітки = записи()["ж-08684@cooshwear.com"]
         пара = з_фото({"ід": "взуття", "фото": "ф1", "слот": "взуття", "мітки_речі": мітки})
         self.assertEqual(self._суд(self._склад(пара))[0], set())
-        коди, чекліст = self._суд(self._склад(self._туфлі("deep")))
-        self.assertEqual((коди, чекліст["K-SHO-07"]), (set(), {"стан": "немає_входу", "поле": "fastening"}))
+        # пряжку ремінця навколо щиколотки запис ставить і «на п'яті», і «збоку»: ж-08811, ж-08813, ж-08814
+        for застібка in ({}, *({"fastening": [{"means": "buckle", "where": де}]} for де in ("heel", "side"))):
+            with self.subTest(застібка):
+                коди, чекліст = self._суд(self._склад(self._туфлі("deep", **застібка)))
+                self.assertEqual((коди, чекліст["K-SHO-07"]), (set(), {"стан": "немає_входу", "поле": "fastening"}))
 
     def test_без_її_прохання_під_довгим_подолом_й_з_колготками_в_тон_мовчить(self):
         колготи = self._річ("колготи", "інше", kind="tights", sheerness="opaque", colour=self._ЧОРНЕ)
