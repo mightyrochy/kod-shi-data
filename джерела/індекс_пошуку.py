@@ -22,18 +22,19 @@ import tempfile
 from urllib.parse import urlsplit
 import zipfile
 
-from барва_пропозиції import факти_барви_пропозиції
-
 
 MODULES = re.compile(("const\\s+МОДУЛІ_ПОКАЗУ"+r'\s*=\s*"([a-zA-Z0-9+/=]+)"').encode())
+COLORS = re.compile(r"#[a-fA-F0-9]{6}\Z")
 STOP_TAGS = {"одяг", "наявність", "джерело", "приклад", "жіночий", "жіноча", "жіночі", "особливості", "one", "size"}
+COLOR_NO_INFO = {"не названо", "невідомо", "невідомий", "не визначено", "не вказано", "відсутній", "уточнюйте"}
 SLOTS = {
     "верх":"top", "низ":"bottom", "верхній_шар":"coat", "сукня":"dress", "взуття":"shoes",
     "сумка":"bag", "шарф":"scarf", "прикраси":"jewels", "браслет":"jewels", "сережки":"jewels", "каблучка":"jewels",
     "намисто":"jewels", "брошка":"jewels", "кольє":"jewels", "комплект":"set", "пояс":"belt",
     "головний_убір":"hat", "рукавички":"gloves", "шкарпетки":"socks", "білизна":"underwear", "окуляри":"eyewear",
 }
-MATERIAL = ("матеріал_родина","склад_основа","матеріал","склад","~склад","~матеріал","матеріал верху","матеріал_верху")
+# `матеріал_родина` тут нема: це стара вгадана родина, що суперечить «Складу» крамниці.
+MATERIAL = ("склад_основа","матеріал","склад","~склад","~матеріал","матеріал верху","матеріал_верху")
 
 # Параметри надходять із XML жниварки, а не створюються модулями рушія.
 # У повному каталозі 23.11.2026: свотч — 619 записів, наявність — 28 012.
@@ -104,7 +105,7 @@ def tags_for(offer, native, raw_slot, material):
     fields=[raw_slot, _вид_запису(native), native.get("рід_тканини_слово"), native.get("волокно"),material,
             native.get("текстура"),native.get("крій"),native.get("рукав_слово"),native.get("метал"),
             native.get("довжина_рівень"), native.get("візерунок"),native.get("виріз_тип")]
-    fields.extend(params.get(k) for k in ("тип","категорія_магазину","матеріал_родина","сезон","~сезон","~теги (магазин)",
+    fields.extend(params.get(k) for k in ("тип","категорія_магазину","сезон","~сезон","~теги (магазин)",
                                           "силует","довжина","рукав_рівень","посадка","склад","~матеріал"))
     terms={}
     for field in fields:
@@ -132,7 +133,13 @@ def prepare(offer, native, blocked):
     slot=SLOTS.get(original_slot, "other")
     name=text(native.get("назва_показу") or offer.get("назва_показу") or offer["назва"])
     shop=text(offer.get("магазин"))
-    hue,swatch,colour_facts=факти_барви_пропозиції(offer,native)
+    native_hue=text(native.get("колір_назва") or offer.get("колір_назва"))
+    hue="" if native_hue.lower() in COLOR_NO_INFO else native_hue
+    swatch=""
+    for value in (native.get("колір_hex_фото"),params.get("свотч_hex")):
+        if isinstance(value,str) and COLORS.fullmatch(value.strip()):
+            swatch=value.strip().lower()
+            break
     native_price=offer.get("ціна")
     price=None
     if isinstance(native_price,(int,float)) and math.isfinite(native_price) and native_price>0:
@@ -154,7 +161,7 @@ def prepare(offer, native, blocked):
     material=best_material(offer,native)
     harvested=text(params.get("знято"))
     return [identifier,name,slot,original_slot,shop,price,swatch,hue,web_url(offer.get("url")),images,
-            tags_for(offer,native,original_slot,material), material, available, harvested, bool(native), colour_facts]
+            tags_for(offer,native,original_slot,material), material, available, harvested, bool(native)]
 
 
 def order_rows(rows):

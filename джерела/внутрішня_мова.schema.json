@@ -428,6 +428,28 @@
       ]
      },
      "minItems": 1
+    },
+    "register": {
+     "type": "array",
+     "items": {
+      "type": "string",
+      "enum": [
+       "classic",
+       "minimalism",
+       "preppy",
+       "streetwear",
+       "workwear",
+       "athleisure",
+       "romantic",
+       "boho",
+       "rock_grunge",
+       "quiet_luxury",
+       "gorpcore",
+       "dramatic",
+       "ukrainian_ethno"
+      ]
+     },
+     "minItems": 1
     }
    },
    "required": [],
@@ -5056,10 +5078,6 @@
          "type": "object",
          "additionalProperties": false,
          "properties": {
-          "compare_variants": {
-           "type": "boolean",
-           "description": "true to judge the attached comparison as a whole; use this instead of other item sources"
-          },
           "photos": {
            "type": "array",
            "items": {
@@ -5193,6 +5211,15 @@
             "minLength": 1
            },
            "description": "ids from looks_on_screen: the items of the looks she sees now that she asks about"
+          },
+          "found_items": {
+           "type": "array",
+           "minItems": 1,
+           "items": {
+            "type": "string",
+            "minLength": 1
+           },
+           "description": "ids from found_items: the items of the cards she sees now that she asks about, e.g. which of them to buy first; send several to judge them together"
           },
           "for_day": {
            "type": "boolean",
@@ -6023,6 +6050,14 @@
        "description": "пояснення біля плитки схеми; рідкість і вибір називай лише за заявами та їхніми полями"
       },
       {
+       "const": "ready_palette_why",
+       "description": "одне речення на картці готової палітри: чому ці кольори — її. Кольорів не називай: їх видно поруч"
+      },
+      {
+       "const": "ready_palettes_missing",
+       "description": "рядок біля готових палітр: чого про її кольори не знаємо й тому чого в палітрах нема, або чому палітр нема зовсім"
+      },
+      {
        "const": "card_scheme",
        "description": "рядок на картці образу про обіцянку схеми палітри"
       },
@@ -6136,6 +6171,142 @@
          {
           "const": "palette_choice_part",
           "description": "the current state of this palette part: part is scheme, base or saturation; values.value is its actual value, or null while pending; choice is its author. State only this part, do not invent a future choice after it has been made."
+         },
+         {
+          "const": "palette_base_echoes_hair",
+          "description": "the base colour of this ready palette repeats her hair colour"
+         },
+         {
+          "const": "palette_base_grey_hair",
+          "description": "the base is a grey neutral because her hair is grey: it is softer on her than black or brown"
+         },
+         {
+          "const": "palette_base_hair_lightness_undertone",
+          "description": "the base is as light or dark as her hair but without its warm tone, because her skin undertone is cool"
+         },
+         {
+          "const": "palette_base_hair_lightness",
+          "description": "the base is as light or dark as her hair"
+         },
+         {
+          "const": "palette_base_echoes_eyes",
+          "description": "the base repeats her eye colour"
+         },
+         {
+          "const": "palette_base_her_word",
+          "description": "she named the base colour herself"
+         },
+         {
+          "const": "palette_accent_echoes_eyes",
+          "description": "the accent repeats her eye colour"
+         },
+         {
+          "const": "palette_accent_scheme_partner",
+          "description": "the accent is the partner colour that this palette's scheme gives to the base"
+         },
+         {
+          "const": "palette_accent_her_word",
+          "description": "she named the accent colour herself"
+         },
+         {
+          "const": "palette_accent_muted_low_contrast",
+          "description": "the accent is muted because the light-dark contrast of her features is low"
+         },
+         {
+          "const": "palette_accent_muted_opposite",
+          "description": "the accent is muted because the base is already a strong colour of a far family: only one of the two may be loud"
+         },
+         {
+          "const": "palette_saturation_from_clarity",
+          "description": "the accent is as saturated as the colours of her own features"
+         },
+         {
+          "const": "palette_saturation_her_word",
+          "description": "she named the saturation herself"
+         },
+         {
+          "const": "palette_saturation_from_her_base",
+          "description": "the accent is as saturated as the base she named"
+         },
+         {
+          "const": "palette_dark_from_face",
+          "description": "the dark colour is about as dark as the darkest of her features (values.feature: hair, eyes or skin)"
+         },
+         {
+          "const": "palette_light_from_face",
+          "description": "the light colour is about as light as the lightest of her features (values.feature: hair, eyes or skin)"
+         },
+         {
+          "const": "palette_white_her_word",
+          "description": "the white is the one she said suits her"
+         },
+         {
+          "const": "palette_white_either",
+          "description": "she sees no difference between creamy and pure white on herself: either works"
+         },
+         {
+          "const": "palette_white_from_undertone",
+          "description": "the white follows her skin undertone"
+         },
+         {
+          "const": "palette_metal_her_word",
+          "description": "she named the jewellery metal herself"
+         },
+         {
+          "const": "palette_metal_either",
+          "description": "both gold and silver suit her"
+         },
+         {
+          "const": "palette_metal_from_undertone",
+          "description": "the jewellery metal follows her skin undertone"
+         },
+         {
+          "const": "palette_contrast_boundary",
+          "description": "the light-dark contrast of her features is between two levels, so she is offered both a calm one-colour palette and one with an accent"
+         },
+         {
+          "const": "palette_contrast_low",
+          "description": "the light-dark contrast of her features is low and this calm palette repeats it"
+         },
+         {
+          "const": "palette_contrast_high",
+          "description": "the light-dark contrast of her features is high and this palette with an accent repeats it"
+         },
+         {
+          "const": "palette_contrast_lips",
+          "description": "her lip colour today raises the contrast of her face by one step, so the dark (values.role: dark) or light colour of this palette goes one step further"
+         },
+         {
+          "const": "palette_traits_missing",
+          "description": "no ready palette could be put together: too little is known about her colouring"
+         },
+         {
+          "const": "palette_words_conflict",
+          "description": "no ready palette: the scheme and colours she chose do not fit together; changing the scheme or one of the colours helps"
+         },
+         {
+          "const": "palette_ready_partial",
+          "description": "the ready palettes lack some roles because part of her colouring is unknown"
+         },
+         {
+          "const": "palette_eyes_unknown",
+          "description": "her eye colour is unknown, so no accent can repeat it"
+         },
+         {
+          "const": "palette_eyes_without_hue",
+          "description": "her eyes have no single hue, so no accent repeats them"
+         },
+         {
+          "const": "palette_hair_unknown",
+          "description": "her hair colour is unknown, so there is no base from it"
+         },
+         {
+          "const": "palette_hair_changed",
+          "description": "her hair colour has changed and the new one is unknown, so there is no base from it"
+         },
+         {
+          "const": "palette_undertone_unknown",
+          "description": "whether her skin undertone is warm or cool is unknown, so no white and no metal are named; saying which white or metal suits her fills this"
          },
          {
           "const": "goal_default_no_weights",
@@ -6542,6 +6713,14 @@
           "description": "relate the heel of this pair to her walk, using walk_min if given. Use heel_cm as the shop's figure and any height with heel_source photo only as an estimate. If heel_size is given, the shop measured that shoe size only. Leave comfort and the choice to her"
          },
          {
+          "const": "short_step_on_walk",
+          "description": "the length and cut of this item shorten a normal step on a day she walks or moves (values: walk_min). Leave comfort and the choice to her"
+         },
+         {
+          "const": "may_slip_on_walk",
+          "description": "only the fit holds this item in place, so it may slip on a day she walks or moves (values: walk_min). Leave comfort and the choice to her"
+         },
+         {
           "const": "not_a_ban_her_choice",
           "description": "this is not a ban: the choice is hers"
          },
@@ -6568,6 +6747,10 @@
          {
           "const": "impregnate_or_smooth_or_textile",
           "description": "the choice is hers: waterproof it beforehand, or take smooth leather or a textile"
+         },
+         {
+          "const": "warm_socks_and_less_time_outdoors",
+          "description": "the pair is her own choice and stays: warm socks if the pair has room for them, and less time standing outdoors"
          },
          {
           "const": "waterproof_before_wet_day",
@@ -7027,7 +7210,7 @@
          },
          {
           "const": "why_her_undertone",
-          "description": "because it is on the same warm or cool side as her colouring"
+          "description": "the stylist took her undertone into account when choosing the palette. State only this choice context. This reason gives no evidence of a match between her undertone and any item, its visible parts, or the finished outfit"
          },
          {
           "const": "why_her_hair",
@@ -8026,6 +8209,14 @@
           "description": "the accent lies outside her eye colour family (eye_arcs). Echoing the eyes is optional"
          },
          {
+          "const": "print_colour_not_hers",
+          "description": "the main colour of this print lies outside her colour windows (K-PAL-10). Advice only: the print may still be worth it away from her face"
+         },
+         {
+          "const": "print_sharper_than_face",
+          "description": "this is a high-contrast print while the contrast of her face is low (K-PAL-10): a softer print would sit closer to her. Advice only"
+         },
+         {
           "const": "complementary_pair_not_muted",
           "description": "the outfit is led by a pair of opposite colours, and there are more loud colours than the move allows: one of the two should be muted or small (values: hue_gap — the hue spread in degrees, loud — how many are loud, allowed — how many are allowed; soft_palette — true when her palette is soft and both should be muted; on_windows — true when the judgement rests on the windows of colour words, not on a measurement)"
          },
@@ -8147,7 +8338,11 @@
          },
          {
           "const": "outfit_lustre_backgrounds_several",
-          "description": "count is the number of visible surfaces with confirmed soft lustre. Several soft backgrounds compete. Consider a single such background. Alternatives have been tried in this outfit."
+          "description": "count is the number of visible surfaces with confirmed soft lustre. A single soft background is a style habit, not a checked limit. No repair applies."
+         },
+         {
+          "const": "outfit_tonal_relief",
+          "description": "the large garments of this outfit are surely in one hue and lightness. relief: contrast — smooth and raised surfaces meet; same — their relief is alike, so the outfit reads calm and even (K-MAT-04). Information only. No repair applies."
          },
          {
           "const": "outfit_no_third_piece",
@@ -8447,7 +8642,7 @@
          },
          {
           "const": "outfit_contains_refused_item",
-          "description": "the indicated item contradicts a refusal she stated for today (values: refusals — recorded limits, reason — category, request_words — her recorded words)"
+          "description": "the indicated item contradicts a refusal she stated for today (values: refusals — recorded limits, refusal_ids — IDs of individually established violated limits, reason — category, request_words — her recorded words for those limits)"
          },
          {
           "const": "she_asked_jewellery_none_in_outfit",
@@ -8540,6 +8735,10 @@
          {
           "const": "outfit_costume_one_genre",
           "description": "every item of the outfit declares the same genre reference, so the outfit reads as a costume: a genre is quoted by one item on a calm base, not worn as a uniform (values: genres — the register codes every item shares: ukrainian_ethno, gorpcore, rock_grunge, athleisure, streetwear). The code does not know whether she asked for this style: her words of the day are in the request, so if she asked for this style herself, keeping it is right"
+         },
+         {
+          "const": "outfit_styles_pull_apart",
+          "description": "two style registers that pull against each other each hold at least two visible pieces, so neither reads as a quote (values: registers — the codes of the two registers). A convention, not a fault: keep it if it is your one deliberate break, otherwise let one register lead and leave a single piece of the other"
          },
          {
           "const": "outfit_dressiness_gap",
@@ -8995,7 +9194,11 @@
          },
          {
           "const": "outer_will_not_fit_over_bulky",
-          "description": "the outer layer will not fit over the bulky item under it (values: outer — the layer, under — the item under it: item_id, kind — kind code, color — colour code)"
+          "description": "the outer layer has less room than the loose item under it, so when fastened it will bunch the fabric and pull: a closer item under it, a roomier layer, or wear the layer open if the weather allows"
+         },
+         {
+          "const": "thick_layer_under_thin_outer",
+          "description": "a thick item sits under a thin outer layer and will push through it: layers lie well when the thinner one is underneath"
          },
          {
           "const": "thin_fitted_top_under_or_bulky_without_jacket",
@@ -9012,6 +9215,10 @@
          {
           "const": "outer_length_state_chosen_for_warmth",
           "description": "in frost give warmth priority over proportion when choosing outerwear length and closure. Check repair outer_changes by option before changing a layer for appearance. Each pair shows before and after: longest confirmed hem or sleeve, front state, or possible insulation degrees per layer. Null means unknown. These facts alone do not measure warmth"
+         },
+         {
+          "const": "trousers_only_layer_on_legs_in_frost",
+          "description": "the trousers are the only layer on her legs in frost and their record does not prove them warm: warm tights or thermal leggings fit under them, the more so on a long walk. This does not prove that her legs will be cold (values: weather_band — the day's weather band code)"
          },
          {
           "const": "fill_power_without_fill_weight",
@@ -9066,6 +9273,34 @@
           "description": "oversize lets wind in: do not count it as warmth"
          },
          {
+          "const": "close_winter_layer_needs_room",
+          "description": "a close-cut winter outer layer without stretch: whether it closes over the sweater worn under it is known only by trying it on"
+         },
+         {
+          "const": "close_cut_limits_arms",
+          "description": "a close-cut outer layer without stretch on a day with much movement: it sits cleaner and gives the arms less room"
+         },
+         {
+          "const": "raise_and_cross_arms_when_trying",
+          "description": "when trying it on, raise the arms and bring them together in front"
+         },
+         {
+          "const": "set_in_shoulder_hard_to_alter",
+          "description": "a set-in sleeve: the shoulder is the costliest place to alter, so it is checked first when trying on"
+         },
+         {
+          "const": "high_closed_front_across_bust",
+          "description": "she wants less attention on the bust, and this outer layer closes high and flat across it (values: collar — the collar, front_closure — how the front closes)"
+         },
+         {
+          "const": "outer_layer_widens_shoulders",
+          "description": "she wants less attention on the shoulders, and this outer layer adds width there (values: detail — what adds it)"
+         },
+         {
+          "const": "raised_pockets_at_hips",
+          "description": "she wants less attention on the hips, and this outer layer has raised pockets there (values: pockets — their kinds)"
+         },
+         {
           "const": "through_quilting_slightly_colder",
           "description": "through-stitched quilting is slightly colder; a tiebreak only"
          },
@@ -9087,7 +9322,7 @@
          },
          {
           "const": "outer_edges_nearly_coincide",
-          "description": "the edges of the outer layer and of the item under it almost coincide (values: gap_cm — the difference between the edges, direction — outer_longer: the outer layer is longer and this can be altered; outer_shorter: it is shorter and there is no alteration)"
+          "description": "the visible hem under the outer layer ends almost where the outer layer ends, which looks accidental; a clear difference either way reads as meant (values: direction — outer_longer: the outer layer can be shortened; outer_shorter: only another item helps; same_level: both end at the same body level; level — that level; gap_cm — the smallest difference by the shop's measurements)"
          },
          {
           "const": "shorten_outer_or_other_outer",
@@ -9115,7 +9350,7 @@
          },
          {
           "const": "volume_not_cancelled_by_volume",
-          "description": "volume is not cancelled by volume"
+          "description": "a bulky outer layer over a wide bottom or a full dress, with no waist, closer fit or bare leg in sight: the outfit has no clear line anywhere. A calmer bottom or a shorter layer gives it one. A shape she chose on purpose can stay (values: bulk — cut, pile or filling of the layer)"
          },
          {
           "const": "lower_inner_volume_or_shorten_outer",
@@ -9134,8 +9369,8 @@
           "description": "quilting geometry is a visible axis of volume"
          },
          {
-          "const": "double_breasted_outer_can_be_worn_open",
-          "description": "a double-breasted outer layer can be worn open without its belt (values: belt — none or detachable)"
+          "const": "double_breasted_belt_hangs_when_open",
+          "description": "this double-breasted layer is worn open, but its belt is sewn on and will hang loose: fasten the layer or tie the belt"
          },
          {
           "const": "detachable_hood_configuration_axis",
@@ -9167,7 +9402,7 @@
          },
          {
           "const": "jacket_peeks_under_coat",
-          "description": "the jacket peeks out under the coat"
+          "description": "the tailored jacket shows below the outer layer worn over it (values: edge — hem or sleeve). A longer outer layer covers it; a deliberately cropped one can stay"
          },
          {
           "const": "longer_outer_layer",
@@ -10442,10 +10677,6 @@
           "description": "Compare the formality of the fabric and cut (K-MAT-01). Shape retention or flow is a separate question about the intended silhouette (K-MAT-02)."
          },
          {
-          "const": "scale_to_person",
-          "description": "the scale of prints, accessories and textures matches her own scale (K-SIL-06)"
-         },
-         {
           "const": "layer_hems_apart",
           "description": "the hems of the outer layer and of what is under it do not almost coincide (K-OUT-03, K-OUT-04, K-OUT-43)"
          },
@@ -10530,24 +10761,8 @@
           "description": "glove length and sleeve length are one decision (K-GLV-02)"
          },
          {
-          "const": "tights_density",
-          "description": "the density of the tights matches the fabric weight of the day (K-HOS-01)"
-         },
-         {
-          "const": "tights_link",
-          "description": "tights are a link of «shoes – leg – bottom», not a separate choice (K-HOS-02)"
-         },
-         {
-          "const": "jewelry_scale",
-          "description": "the scale of the jewelry repeats the scale of her features (K-JEW-02)"
-         },
-         {
           "const": "necklace_off_neckline",
           "description": "the edge of a necklace does not coincide with the edge of the neckline (K-JEW-01)"
-         },
-         {
-          "const": "accessory_edge_placement",
-          "description": "the edge of an accessory does not sit on a curve of the body where it can go elsewhere (K-EDG-01, K-ACC-04)"
          },
          {
           "const": "price_per_combinations",
@@ -10718,6 +10933,10 @@
           "description": "in this frost (-8 to +2 and below) the closed outfit needs a closed boot or ankle boot, and by its record these shoes are another kind (values: weather_band — the day's weather band code)"
          },
          {
+          "const": "her_pair_cold_in_frost",
+          "description": "she chose this pair herself; in this frost a closed warm boot or ankle boot keeps feet warmer, and by its record this pair is open, of another kind or not warm (values: weather_band — the day's weather band code)"
+         },
+         {
           "const": "shoes_type_unknown",
           "description": "the record does not say whether these shoes are a boot or an ankle boot, which a frost day needs (values: weather_band — the day's weather band code)"
          },
@@ -10798,6 +11017,18 @@
           "description": "the footwear may outweigh the light fabric of the lower garment"
          },
          {
+          "const": "outfit_leg_line_high_vamp",
+          "description": "a closed, high-cut shoe stands out against the visible leg and cuts the longer line she asked for near the ankle"
+         },
+         {
+          "const": "outfit_leg_line_shoe_edge",
+          "description": "the top edge of the boot stands out against the visible leg or tights and divides the longer line she asked for"
+         },
+         {
+          "const": "outfit_leg_line_low_vamp",
+          "description": "the low-cut shoe carries the visible line of the leg towards the toes"
+         },
+         {
           "const": "outfit_boot_shaft_at_widest_calf",
           "description": "the visible top edge of the boot shaft sits at the widest part of the calf"
          },
@@ -10866,8 +11097,60 @@
           "description": "the item leaves more body zones bare than her day calls for: legs, décolleté and shoulders or back each count as one zone, and a day or business setting admits one, an evening two (values: zones — the bare zone codes; allowed — how many zones the day admits)"
          },
          {
+          "const": "outfit_more_exposed_zones_than_the_day_allows",
+          "description": "the outfit's items together leave more body zones bare than her day calls for, though each item alone is fine: legs, décolleté and shoulders or back each count as one zone; close one of them, or keep it if she wants it so (values: zones — the bare zone codes; allowed — how many zones the day admits)"
+         },
+         {
+          "const": "hem_too_short_for_dress_code",
+          "description": "the hem is shorter than the written dress code asks for (values: dress_code — the code)"
+         },
+         {
+          "const": "open_toe_against_dress_code",
+          "description": "the written dress code asks for closed shoes, and these show the toes (values: dress_code — the code)"
+         },
+         {
+          "const": "may_slip_while_dancing",
+          "description": "she will dance, and only the fit holds this item in place, so it may slip"
+         },
+         {
           "const": "narrow_purpose_off_the_occasion",
           "description": "the item is made for one narrow purpose that her day does not name: beach or holiday, home, sport or sleep (values: purpose — the item's purpose codes)"
+         },
+         {
+          "const": "narrow_step_on_active_day",
+          "description": "the hem ends below the knee with a narrow line and no opening, so it shortens her step, and she said the day has dancing, much walking or sport (values: movement)"
+         },
+         {
+          "const": "may_slip_on_active_day",
+          "description": "only the fit holds this strapless item up, and she said the day has dancing, much walking or sport (values: movement)"
+         },
+         {
+          "const": "freedom_of_movement_unknown",
+          "description": "the item record does not say whether this long skirt or dress leaves room for a full step, or what holds this strapless item up"
+         },
+         {
+          "const": "clings_to_goal_zone",
+          "description": "the item is tight over an area she wants to give less emphasis (values: zones — her goal zone codes)"
+         },
+         {
+          "const": "cling_at_goal_zone_unknown",
+          "description": "the item record does not say how closely the item fits over an area she wants to give less emphasis"
+         },
+         {
+          "const": "motif_on_goal_zone",
+          "description": "a separate motif or a border lies on an area she wants to give less emphasis (values: zones — her goal zone codes)"
+         },
+         {
+          "const": "motif_position_unknown",
+          "description": "the item record does not say where its motif lies relative to an area she wants to give less emphasis"
+         },
+         {
+          "const": "low_rise_against_longer_line",
+          "description": "the waistband of this bottom sits low, below the natural waist, and she asked for a longer line"
+         },
+         {
+          "const": "rise_unknown",
+          "description": "the item record does not give the rise of the bottom"
          },
          {
           "const": "sleepwear_off_home",
@@ -11231,6 +11514,10 @@
    "day": "день",
    "evening": "вечір",
    "night": "ніч"
+  },
+  "sun": {
+   "direct_sun": "на сонці",
+   "shade": "у затінку"
   },
   "season": {
    "winter": "зима",

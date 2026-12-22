@@ -372,5 +372,65 @@ class ЦінаПідбора(unittest.TestCase):
                 self.assertEqual(з, без)
 
 
+class ХодаРічЧиТримає(unittest.TestCase):
+    """K-END-01: крок, який вкорочує річ, і річ, що тримається лише посадкою, — порада в день простої ходи; танець і
+    жвавий рух судять K-PUR-03 і K-P0-01."""
+
+    СПІДНИЦЯ = ("низ", {"kind": "skirt", "stride_room": "restricted"})
+    СУКНЯ = ("сукня", {"kind": "dress", "hold_security": "may_slip", "neckline": {"shape": "straight"}})
+    МЮЛІ = ("взуття", {"kind": "mules", "hold_security": "may_slip"})
+
+    def _вирок(self, річ_дня, пішки=40, рух=None):
+        from ядро import під_день, правила_речі
+        from ядро.поняття import Факт, Ситуація
+        from ядро.річ import читати
+
+        місце, код = річ_дня
+        річ = читати({"id": "р", "слот": місце, "назва": "р", "ціна": 1000,
+                      "мітки_речі": {"місце": місце, "код": код}})
+        факти = {п: Факт(в, "форма") for п, в in (("пішки_хв", пішки), ("рух", рух)) if в is not None}
+        вирок = dict(правила_речі.ПРАВИЛА)["K-END-01"](річ, під_день.день(Ситуація(1, факти)))
+        return вирок and вирок[1]
+
+    def test_крок_і_посадка_в_день_простої_ходи(self):
+        for річ, причина in ((self.СПІДНИЦЯ, "short_step_on_walk"), (self.СУКНЯ, "may_slip_on_walk"),
+                             (self.МЮЛІ, "may_slip_on_walk")):
+            with self.subTest(річ[0]):
+                self.assertEqual(self._вирок(річ), причина)
+
+    def test_жвавий_рух_і_танець_судять_інші_правила(self):
+        for рух, пара in (("walk_a_lot", "may_slip_on_walk"), ("sport", "may_slip_on_walk"), ("dance", None)):
+            with self.subTest(рух):
+                self.assertIsNone(self._вирок(self.СПІДНИЦЯ, рух=рух), "одяг — K-P0-01")
+                self.assertIsNone(self._вирок(self.СУКНЯ, рух=рух), "одяг — K-P0-01")
+                self.assertEqual(self._вирок(self.МЮЛІ, рух=рух), пара)
+
+    def test_чобіт_тримає_задник_навіть_коли_запис_каже_інакше(self):
+        self.assertIsNone(self._вирок(("взуття", {"kind": "boots", "hold_security": "may_slip"})))
+
+    def test_без_ходи_вільний_крок_і_мовчання_запису_не_кажуть_нічого(self):
+        for назва, річ, пішки in (("не ходить", self.СПІДНИЦЯ, 0), ("про день нічого", self.СПІДНИЦЯ, None),
+                                  ("крок вільний", ("низ", {"kind": "skirt", "stride_room": "free"}), 40),
+                                  ("штани", ("низ", {"kind": "trousers", "stride_room": "restricted"}), 40),
+                                  ("запис мовчить", ("взуття", {"kind": "mules"}), 40)):
+            with self.subTest(назва):
+                self.assertIsNone(self._вирок(річ, пішки))
+
+    def test_названий_рух_без_хвилин_стан_не_кличе_нестачею_входу(self):
+        from ядро import знання
+        from ядро.поняття import Факт, Ситуація
+
+        ситуація = Ситуація(1, {"рух": Факт("dance", "форма")})
+        стан = знання.стан_правил(ситуація, [], {})["K-END-01"]
+        self.assertNotEqual(стан["стан"], "немає_входу")
+
+    def test_жінка_читає_причину_а_не_код(self):
+        from ядро import картка
+
+        слова = картка.слова_знахідки("short_step_on_walk", {"cost": "short_step_on_walk", "walk_min": 40})
+        self.assertIn("вкорочує крок", слова)
+        self.assertIn("40 хв", слова)
+
+
 if __name__ == "__main__":
     unittest.main()

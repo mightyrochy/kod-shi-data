@@ -196,6 +196,7 @@ const ЛИШЕ_НЕ_ЗАПИСАНО = process.argv.includes("--не-запис�
 const ЛИШЕ_ОДИН_ШАР = process.argv.includes("--один-шар");
 const ЛИШЕ_ПРОФІЛЬ_БЕЗ_ПОРТРЕТА = process.argv[2] === "--профіль-без-портрета";
 const ЛИШЕ_МОЇ_ОБРАЗИ = process.argv[2] === "--мої-образи";
+const ЛИШЕ_ЧОГО_НЕМА = process.argv.includes("--чого-нема");
 const ЛИШЕ_СЛІД_ЗБОЮ = process.argv.includes('--слід-збою');
 const ЛИШЕ_РЯДОК_УМОВ = process.argv.includes('--рядок-умов');
 const ЛИШЕ_ЗБІЙ_МОДЕЛІ = process.argv.includes('--збій-моделі');
@@ -538,374 +539,6 @@ function заДоговоромРозмови(дані, схема){
   return {app_action: {intent: "not_requested"}, ...дані,
           facts: {...Object.fromEntries(схема.properties.facts.required.map(поле => [поле, null])), ...дані.facts}};
 }
-async function звіритиПокупкиДляПорівняння(){
-  const {дом,w,d}=сторінка({url:"https://mightyrochy.github.io/kod-shi-data/показ.html#міст=http://localhost:8787&т=tok-a1&модель_мови=нема"});
-  const ядро=ядроПітонаПроцесом();
-  try{
-    await чекатиСтарт(w);
-    await w.eval("створитиПрофіль()");
-    const R=w.MirrorRoom, ключ="дзеркало:речі:1:"+R.activeProfile();
-    const каталог=["black","yellowish_white","dark_brown"].map((shade,i)=>({
-      id:"compare-"+i+"@variant.test",назва:"Однакова сукня",слот:"сукня",ціна:1000,
-      url:"https://variant.test/dress?variant="+i,мітки_речі:{місце:"сукня",код:{kind:"dress",colour:[{shade,share:1}]}}
-    }));
-    const барви=["чорний","молочний","коричневий"];
-    каталог.forEach((р,i)=>{р.колір_назва=барви[i];р.параметри={};});
-    const докази=new Map();
-    function варіант(р){
-      const k=JSON.stringify(р);
-      if(!докази.has(k))докази.set(k,обєктПітона(
-        "import sys,json; from барва_пропозиції import факти_барви_пропозиції; p=json.loads(sys.argv[1]); print(json.dumps(факти_барви_пропозиції(p,p)))",р));
-      const [hue,color,colourFacts]=докази.get(k);
-      return {id:р.id,name:р.назва,price:р.ціна,slot:"dress",url:р.url,shop:"Крамниця",
-        hue,color,colourFacts,colour_evidence:[hue,color,colourFacts],available:true,inEngine:true};
-    }
-    const дія=ім=>d.querySelector('[data-ux="'+ім+'"]');
-    w.MirrorIndex.get=async id=>{
-      const товар=каталог.find(р=>р.id===id);
-      return товар?варіант(товар):null;
-    };
-    w.MirrorIndex.search=async()=>({results:каталог.map(варіант),total:каталог.length});
-    const тіла=[];
-    w.__містПорівняння=(ім,дані)=>ядро.виклик(JSON.stringify(дані.дія==="розмова"
-      ? {...дані,вхід:{...дані.вхід,каталог}} : дані));
-    w.__модельПорівняння=async з=>{
-      const запит=JSON.parse(з.модель.messages[0].content);
-      тіла.push(запит);
-      if(запит.tool_result) return {текст:"Друга сукня підходить краще."};
-      if(!запит.conversation.at(-1)?.comparison_variants)
-        return {текст:JSON.stringify(заДоговоромРозмови({reply:"Добре.",need:"none"},з.модель.response_format.json_schema.schema))};
-      const хід={reply:"Звірю сукні.",need:"none",app_action:{intent:"requested",
-        quote:"Чи варто купити",tool:{name:"judge_item",args:{compare_variants:true}}}};
-      return {текст:JSON.stringify(заДоговоромРозмови(номериСлів(хід,з),з.модель.response_format.json_schema.schema))};
-    };
-    w.eval("ПРОФІЛЬ_СТВОРЕНО=true; режим('сценарій'); містП=window.__містПорівняння; підняти_міст_показу=async()=>{}; відповідьМоделіЯдруП=window.__модельПорівняння");
-    const стан={version:1,closet:[],saved:[],outfit:{name:"",side:0,sets:[[],[]],id:""},
-      compare:{left:варіант(каталог[0]),right:варіант(каталог[1]),decision:""}};
-    await w.писатиКв(ключ,стан);
-    await R.openScreen("buy");
-    дія("rack-advice").click();
-    await чекатиНа(()=>d.querySelector(".вкладення-порівняння"),"видима пара");
-    тест("Підпис барви пропускає українські апострофи і приховує технічні значення",
-      ["мʼятний","м’ятний","м'ятний"].every(слово=>w.підписБарвиП(слово)===слово) &&
-      ["yellowish_white","pink","unknown","#554433"].every(слово=>!w.підписБарвиП(слово)));
-    тест("Порада про покупку лише готує видиму чернетку до ручного надсилання",тіла.length===0);
-    const поле=d.getElementById("чат-поле");
-    поле.value="Куди зберегти улюблений образ?";
-    поле.dispatchEvent(new w.Event("input",{bubbles:true}));
-    тест("Редагування слів відкликає прикріплену пару",!d.querySelector(".вкладення-порівняння"));
-    await R.openScreen("buy");
-    дія("rack-advice").click();
-    await чекатиНа(()=>d.querySelector(".вкладення-порівняння"),"повторний вибір");
-    R.startWords("Що ще є у гардеробі?");
-    тест("Окремий початок чернетки відкликає прикріплену пару",!d.querySelector(".вкладення-порівняння"));
-    поле.value="";
-    поле.dispatchEvent(new w.Event("input",{bubbles:true}));
-    await R.openScreen("buy");
-    дія("rack-advice").click();
-    await чекатиНа(()=>d.querySelector(".вкладення-порівняння"),"підтверджена пара");
-    w.eval("ФОТО_ВКЛАДЕНІ_П = [{ід:'ф1', тип:'image/jpeg', дані:'AAAA', ширина:60, висота:80}]; показатиРозмову()");
-    await w.eval("слатиЧатП()");
-    тест("Фото й порівняння разом зупиняють надсилання та лишають обидва вкладення",
-      тіла.length===0 && d.querySelector(".вкладення-порівняння")
-      && d.querySelector("#чат-вкладення [data-ключ='ф1']")
-      && d.getElementById("чат-стан").textContent.includes("прибери фото або порівняння"));
-    d.querySelector("#чат-вкладення [data-ключ='ф1'] button").click();
-    await w.eval("слатиЧатП()");
-    const результат=тіла.at(-1)?.tool_result;
-    тест("Суд отримав обидва фактичні варіанти, порада не записала покупку",
-      результат?.items.map(р=>р.side+":"+р.record.colour[0].shade).join()==="left:black,right:yellowish_white"
-      && тіла[0].conversation.at(-1).comparison_variants.map(р=>р.catalogue_colour_label).join()==="чорний,молочний"
-      && !JSON.stringify(тіла).includes("variant.test") && (await w.читатиКв(ключ)).closet.length===0, результат);
-    await R.openScreen("buy");
-    дія("context-question").click();
-    await чекатиНа(()=>d.querySelector(".вкладення-порівняння"),"пара з другого входу");
-    await w.писатиКв(ключ,{...стан,revision:"інша-вкладка",compare:{...стан.compare,right:варіант(каталог[2])}});
-    const було=тіла.length;
-    await w.eval("слатиЧатП()");
-    тест("Підмінена в іншій вкладці пара не рушає до суду",тіла.length===було && !d.querySelector(".вкладення-порівняння"));
-    w.eval("ЧАТ_П = JSON.parse(JSON.stringify(ЧАТ_П.map(реплікаЗФотоП))); новийВвідРозмовиП(); показатиРозмову()");
-    d.querySelector(".порівняння-репліки button").click();
-    await чекатиНа(()=>d.querySelector(".вкладення-порівняння"),"повтор збереженої пари");
-    await w.eval("слатиЧатП()");
-    тест("Явний повтор після збереження лишає праву річ початкової репліки",
-      тіла.at(-1)?.tool_result?.items[1]?.record.colour[0].shade==="yellowish_white");
-    d.querySelector(".порівняння-репліки button").click();
-    await чекатиНа(()=>d.querySelector(".вкладення-порівняння"),"пара перед вибором лише фото");
-    w.eval("ФОТО_ВКЛАДЕНІ_П = [{ід:'ф2', тип:'image/jpeg', дані:'AAAA', ширина:60, висота:80}]; показатиРозмову()");
-    d.querySelector(".вкладення-порівняння button").click();
-    await w.eval("слатиЧатП()");
-    const лишеФото=тіла.at(-1)?.conversation.at(-1);
-    тест("Після відкликання пари надсилається тільки вибране фото",
-      лишеФото?.photos?.join()==="ф2" && !лишеФото.comparison_variants);
-    каталог[1].ціна=1400;
-    d.querySelector(".порівняння-репліки button").click();
-    await чекатиНа(()=>d.getElementById("чат-стан").textContent.includes("актуальні варіанти"),"повтор зі зміненою ціною");
-    тест("Зміна ціни до повтору вимагає переобрання",!d.querySelector(".вкладення-порівняння"));
-    каталог[1].ціна=1000;
-    await w.писатиКв(ключ,стан);
-    const першаПара=w.eval("ЧАТ_П.find(р=>р.порівняння)");
-    for(const [поле,нове] of [["колір_назва","фіолетовий"],["колір_hex_фото","#442288"],["колір_сирий","plum"]]){
-      каталог[1][поле]=нове;
-      await w.Rack.repeatComparison(першаПара);
-      тест("Повтор вимагає переобрання при зміні лише "+поле,!d.querySelector(".вкладення-порівняння"));
-      if(d.querySelector(".вкладення-порівняння"))w.eval("прибратиПорівнянняП()");
-      if(поле==="колір_назва")каталог[1][поле]=барви[1];
-      else delete каталог[1][поле];
-    }
-    await w.Rack.repeatComparison(першаПара);
-    каталог[1].мітки_речі.код.colour[0].shade="dark_brown";
-    const перед=тіла.length;
-    await w.eval("слатиЧатП()");
-    тест("Перед надсиланням перевіряється зміна лише коду барви",
-      тіла.length===перед&&!d.querySelector(".вкладення-порівняння"));
-    await R.openScreen("face");
-    await R.openScreen("buy");
-    for(const ім of ["rack-advice","context-question"]){
-      w.eval("написРозмовиП('')");
-      дія(ім).click();
-      await чекатиНа(()=>d.getElementById("чат-стан").textContent.includes("актуальні варіанти"),ім+" попереджає");
-      тест(ім+" не підміняє правий варіант",!d.querySelector(".вкладення-порівняння"));
-    }
-    тест("Права змінилася, ліву ще можна взяти",!!дія("rack-decide")&&
-      d.getElementById("mirror-extras").textContent.includes("Обери річ у каталозі ще раз"));
-    дія("rack-right").click();
-    дія("rack-compare-store").click();
-    await чекатиНа(()=>d.querySelectorAll('#mirror-extras [data-ux="rack-item"]').length===3,"повторний вибір з каталогу");
-    d.querySelectorAll('#mirror-extras [data-ux="rack-item"]')[1].click();
-    await чекатиНа(()=>дія("rack-use"),"картка для повторного вибору справа");
-    дія("rack-use").click();
-    await чекатиНа(()=>R.currentExtra()==="buy","ще раз обрано праву");
-    тест("Явний вибір актуальної пропозиції записує нову підставу",
-      (await w.читатиКв(ключ)).compare.right.colour_evidence[2]===варіант(каталог[1]).colourFacts);
-    const брати=дія("rack-decide");
-    каталог[0].колір_hex_фото="#553311";
-    брати.click();
-    await чекатиНа(()=>d.getElementById("mirror-sheet").open,"ліва змінила лише hex");
-    тест("Беру не записує стару ліву барву",(await w.читатиКв(ключ)).closet.length===0);
-    R.close();
-    delete каталог[0].колір_hex_фото;
-    каталог[1].колір_hex_фото="#665522";
-    await R.openScreen("buy");
-    дія("rack-decide").click();
-    await чекатиНа(()=>d.getElementById("mirror-extras").textContent.includes("У гардеробі"),"куплено ліву");
-    тест("Зміна тільки правої не блокує купівлю лівої",
-      (await w.читатиКв(ключ)).closet.map(р=>р.id).join()===каталог[0].id);
-
-    const ключБезЦіни="дзеркало:речі:1:перевірка-ціни";
-    каталог[0].ціна=0;
-    каталог[1].ціна=null;
-    await w.писатиКв(ключБезЦіни,{...стан,compare:{
-      left:{...варіант(каталог[0]),price:0},right:{...варіант(каталог[1]),price:null}}});
-    w.eval("АКТИВНИЙ='перевірка-ціни'");
-    await R.openScreen("face");
-    const зІндексу=w.MirrorIndex.get;
-    w.MirrorIndex.get=async id=>{
-      const р=await зІндексу(id);
-      return р&&id===каталог[0].id?{...р,price:null}:р&&id===каталог[1].id&&р.price===null?{...р,price:0}:р;
-    };
-    await R.openScreen("buy");
-    const поверхня=d.getElementById("mirror-extras").textContent;
-    тест("Нуль і відсутня ціна рівнозначні з обох боків у порівнянні",
-      !поверхня.includes("актуальні")&&поверхня.match(/Ціну не вказано/g)?.length===2&&!!дія("rack-decide"),поверхня);
-    поле.value="";
-    поле.dispatchEvent(new w.Event("input",{bubbles:true}));
-    дія("rack-advice").click();
-    await чекатиНа(()=>d.querySelector(".вкладення-порівняння"),"дві речі без ціни");
-    const чернеткаБезЦіни=w.eval("чернеткаПорівнянняП()");
-    тест("Порада не називає відсутню ціну нулем",
-      Object.values(чернеткаБезЦіни.варіанти).every(р=>р.price===null)&&
-      !чернеткаБезЦіни.текст.includes(" за ")&&
-      !d.querySelector(".вкладення-порівняння")?.textContent.includes("0 ₴"),чернеткаБезЦіни);
-    await w.eval("слатиЧатП()");
-    тест("Суд отримує обидві барви без ціни",
-      тіла.at(-1)?.tool_result?.items?.map(р=>р.record.colour[0].shade).join()==="black,dark_brown"&&
-      тіла.findLast(т=>т.conversation?.at(-1).comparison_variants)?.conversation.at(-1).comparison_variants.every(р=>р.price===undefined));
-    const параБезЦіни=w.eval("ЧАТ_П.findLast(р=>р.порівняння)");
-    for(const некоректна of [false,"",-1,NaN,"0",300]){
-      каталог[1].ціна=некоректна;
-      await w.Rack.repeatComparison(параБезЦіни);
-      тест("Відсутня ціна не дорівнює "+String(некоректна),!d.querySelector(".вкладення-порівняння"));
-    }
-    каталог[1].ціна=null;
-    дія("rack-decide").click();
-    await чекатиНа(()=>d.getElementById("mirror-extras").textContent.includes("У гардеробі"),"нуль збережено як відсутність");
-    тест("Беру з давнім нулем записує відсутню ціну",(await w.читатиКв(ключБезЦіни)).closet[0]?.price===null);
-
-  } finally {ядро.закрити();дом.window.close();}
-}
-
-async function звіритиВласніСторониПорівняння(){
-  розділ("Належність і чинність власних сторін порівняння");
-  const {дом,w,d}=сторінка({url:"https://mightyrochy.github.io/kod-shi-data/показ.html#міст=http://localhost:8787&т=tok-a1&модель_мови=нема"});
-  const ядро=ядроПітонаПроцесом();
-  try{
-    await чекатиСтарт(w);
-    await w.eval("створитиПрофіль()");
-    const R=w.MirrorRoom;
-    const ключ="дзеркало:речі:1:"+R.activeProfile();
-    w.eval("ПРОФІЛЬ_СТВОРЕНО=true; режим('сценарій')");
-    const пасок={id:"belt@local.test",name:"Пасок",shop:"local.test",price:1000,
-      url:"https://local.test/belt",hue:"сірий",color:"#666",colour_evidence:["сірий","#666","офер"]};
-    const айворі={id:"scarf@local.test",name:"Хустка 4020rd",shop:"local.test",price:1300,
-      url:"https://local.test/scarf?variant=4020rd",hue:"айворі",color:"#ffe",image:"https://local.test/4020rd.jpg"};
-    const бургунді={...айворі,name:"Хустка 4020bl",url:"https://local.test/scarf?variant=4020bl",
-      hue:"бургунді",color:"#623",image:"https://local.test/4020bl.jpg"};
-    const стан={version:1,revision:"перша",closet:[айворі],saved:[],outfit:{side:0,sets:[[],[]]},
-      compare:{left:пасок,right:айворі,decision:""}};
-    w.MirrorIndex.get=async id=>id===пасок.id?пасок:null;
-    const дія=ім=>d.querySelector('[data-ux="'+ім+'"]');
-    const чернетка=()=>w.eval("чернеткаПорівнянняП()");
-    const очистити=()=>w.eval("прибратиПорівнянняП(); написРозмовиП('')");
-    const бутиВідмові=()=>d.getElementById("чат-стан").textContent.includes("актуальні варіанти");
-    const дочекатисяВибору=()=>чекатиНа(()=>чернетка()||бутиВідмові(),"порада або повідомлення про зміну");
-    async function показати(дані){
-      const профіль="синтетичне-порівняння-"+ ++номер;
-      w.eval("АКТИВНИЙ="+JSON.stringify(профіль));
-      const ключ="дзеркало:речі:1:"+профіль;
-      await w.писатиКв(ключ,дані);
-      await R.openScreen("face");
-      await R.openScreen("buy");
-      return ключ;
-    }
-    let номер=0;
-    await w.писатиКв(ключ,стан);
-    await R.openScreen("buy");
-    дія("rack-advice").click();
-    await чекатиНа(чернетка,"власна копія не залежить від крамниці");
-    тест("Стара копія з підтвердженими ознаками дає пораду",чернетка().варіанти.right.name===айворі.name);
-    const репліка=w.eval("(()=>{const р=JSON.parse(JSON.stringify({хто:'людина',текст:'Чи варто купити?',порівняння:чернеткаПорівнянняП().варіанти}));ЧАТ_П.push(р);return р})()");
-    очистити();
-    await w.Rack.repeatComparison(репліка);
-    тест("Незмінена власна копія під тим самим ідом повторюється",чернетка()?.варіанти.right.name===айворі.name);
-    очистити();
-    const запити=[];
-    w.__містВласноїПари=(ім,дані)=>ядро.виклик(JSON.stringify(дані));
-    w.__модельВласноїПари=async з=>{
-      запити.push(JSON.parse(з.модель.messages[0].content));
-      return {текст:JSON.stringify(заДоговоромРозмови({reply:"Добре.",need:"none"},
-        з.модель.response_format.json_schema.schema))};
-    };
-    w.eval("містП=window.__містВласноїПари; підняти_міст_показу=async()=>{}; відповідьМоделіЯдруП=window.__модельВласноїПари");
-    await w.Rack.repeatComparison(репліка);
-    await w.eval("слатиЧатП()");
-    тест("Запит моделі містить власну річ у поточній та давній репліках без персональних прив’язок",
-      запити[0]?.conversation.filter(р=>р.comparison_variants?.some(в=>в.name===айворі.name)).length===2&&
-      !JSON.stringify(запити).match(/own_id|own_instance|4020rd\.jpg|scarf@local|variant=/));
-    const історія=w.eval("історіяДіалогуП(ЧАТ_П)");
-    тест("Історія для застосунку не містить персональної прив’язки варіанта",
-      !JSON.stringify(історія).match(/own_id|own_instance|4020rd\.jpg|scarf@local/));
-    const безПідстави=JSON.parse(JSON.stringify(репліка));
-    delete безПідстави.порівняння.right.own_instance;
-    w.__стараПара=безПідстави;
-    w.eval("ЧАТ_П.push(window.__стараПара)");
-    await w.Rack.repeatComparison(безПідстави);
-    тест("Старий повтор без достатньої підстави зупиняється",!чернетка()&&бутиВідмові());
-    очистити();
-    await w.писатиКв(ключ,{...стан,revision:"інша",closet:[бургунді]});
-    await w.Rack.repeatComparison(репліка);
-    тест("Повтор не підміняє власну річ під тим самим ідом",!чернетка()&&бутиВідмові());
-    очистити();
-    for(const бік of ["right","left"]){
-      const compare=бік==="right"?стан.compare:{left:айворі,right:пасок,decision:""};
-      const збережений=await показати({...стан,compare,closet:[бургунді]});
-      for(const ім of ["rack-advice","context-question"]){
-        очистити();
-        дія(ім).click();
-        await дочекатисяВибору();
-        тест(ім+" відмовляє, якщо власну річ замінили ("+бік+")",!чернетка()&&бутиВідмові());
-      }
-      if(бік==="right"){
-        дія("rack-decide").click();
-        await чекатиНа(()=>d.getElementById("mirror-extras").textContent.includes("У гардеробі"),"купівля лівої при зміні правої");
-        тест("Зміна власної правої дозволяє взяти окрему ліву", (await w.читатиКв(збережений)).closet.some(р=>р.id===пасок.id));
-      }
-    }
-    const вилучена=await показати({...стан,compare:{...стан.compare,left:{...айворі,owned:true},right:пасок}});
-    await w.писатиКв(вилучена,{...стан,revision:"інша",compare:{...стан.compare,left:{...айворі,owned:true},right:пасок},closet:[]});
-    очистити();
-    дія("rack-advice").click();
-    await дочекатисяВибору();
-    тест("Вилучення власної лівої речі зупиняє пораду",!чернетка()&&бутиВідмові());
-    const поточна=await показати(стан);
-    очистити();
-    дія("context-question").click();
-    await чекатиНа(чернетка,"чинна власна права перед надсиланням");
-    await w.писатиКв(поточна,{...стан,revision:"інша"});
-    await w.eval("слатиЧатП()");
-    тест("Перед надсиланням інша редакція відкликає власну пару",!чернетка()&&бутиВідмові());
-    for(const id of ["own-синтетична","legacy-синтетична"]){
-      const своя={id,name:"Моя хустка",hue:"синя",color:"#459",price:null};
-      await показати({...стан,closet:[своя],compare:{...стан.compare,right:своя}});
-      очистити();
-      дія("rack-advice").click();
-      await дочекатисяВибору();
-      тест(id+" можна порівняти без запиту до магазину",чернетка()?.варіанти.right.owned===true);
-    }
-    const зПримірником={...айворі,instanceId:"примірник-А"};
-    const вибраний=await показати({...стан,closet:[зПримірником],compare:{...стан.compare,right:null}});
-    дія("rack-right").click();
-    дія("rack-compare-own").click();
-    await чекатиНа(()=>дія("rack-item"),"власна річ у гардеробі");
-    дія("rack-item").click();
-    await чекатиНа(()=>дія("rack-use"),"картка власного примірника");
-    дія("rack-use").click();
-    await чекатиНа(()=>R.currentExtra()==="buy"&&дія("rack-advice"),"власний примірник у парі");
-    const вибір=await w.читатиКв(вибраний);
-    тест("Вибір через гардероб зберігає номер примірника",вибір.compare.right?.instanceId===зПримірником.instanceId);
-    очистити();
-    дія("rack-advice").click();
-    await дочекатисяВибору();
-    тест("Порада після вибору примірника з гардероба готується",чернетка()?.варіанти.right.name===айворі.name);
-
-    const get=w.MirrorIndex.get;
-    let почався, відпуститиЗапит;
-    const читання=new Promise(ok=>{почався=ok;});
-    w.MirrorIndex.get=async id=>{
-      await new Promise(ok=>{відпуститиЗапит=ok; почався();});
-      return get(id);
-    };
-    const доНадсилання=w.eval("ЧАТ_П.length");
-    const надсилання=w.eval("слатиЧатП()");
-    await читання;
-    очистити();
-    відпуститиЗапит();
-    await надсилання;
-    w.MirrorIndex.get=get;
-    тест("Відкликання під час асинхронної звірки зупиняє надсилання",
-      !чернетка()&&w.eval("ЧАТ_П.length")===доНадсилання);
-
-    await показати({...стан,compare:{...стан.compare,right:зПримірником},
-      closet:[{...зПримірником,instanceId:"примірник-Б"}]});
-    очистити();
-    дія("rack-advice").click();
-    await дочекатисяВибору();
-    тест("Заміна лише номера примірника вимагає переобрання",!чернетка()&&бутиВідмові());
-    for(const зміна of [{hue:"кремовий"},{shop:"Інше джерело"},{url:"https://local.test/scarf?variant=інший"},{price:900}]){
-      await показати({...стан,closet:[{...айворі,...зміна}]});
-      очистити();
-      дія("rack-advice").click();
-      await дочекатисяВибору();
-      тест("Підпис власної копії перевіряє "+Object.keys(зміна)[0],!чернетка()&&бутиВідмові());
-    }
-    await показати({...стан,closet:[{...айворі,color:"#FFFFEE"}]});
-    очистити();
-    дія("rack-advice").click();
-    await дочекатисяВибору();
-    тест("Еквівалентний свотч власної копії дає ту саму пораду",чернетка()?.варіанти.right.name===айворі.name);
-    for(const [query,доказ] of [["utm_source=лист",false],["variant=",false],["variant=4020rd",true],
-      ["attribute_pa_color=ivory",true],["attribute_=ivory",false]]){
-      const копія={...айворі,url:"https://local.test/scarf?"+query,color:"",image:""};
-      await показати({...стан,closet:[копія],compare:{...стан.compare,right:копія}});
-      очистити();
-      дія("rack-advice").click();
-      await дочекатисяВибору();
-      тест("Підстава старої копії з "+query,доказ?чернетка()?.варіанти.right.name===айворі.name:!чернетка()&&бутиВідмові());
-    }
-
-  }finally{ядро.закрити();дом.window.close();}
-}
-
 async function звіритиЧатМіжЕкранами(){
   розділ("Одна розмова між екранами");
   const {дом, w, d, помилки} = сторінка({url: "https://mightyrochy.github.io/kod-shi-data/показ.html#міст=http://localhost:8787&т=tok-a1&модель_мови=нема"});
@@ -1073,6 +706,358 @@ async function звіритиЧатМіжЕкранами(){
   } finally { ядро.закрити(); дом.window.close(); }
 }
 
+async function звіритиПорадуРучногоОбразу(){
+  розділ("Порада без товару в ручному образі");
+  const {дом,w,d,помилки}=сторінка({url:"https://mightyrochy.github.io/kod-shi-data/показ.html#модель_мови=нема"});
+  try{
+    await чекатиСтарт(w);
+    await w.eval("створитиПрофіль()");
+    const R=w.MirrorRoom, Rack=w.Rack, ключ="дзеркало:речі:1:"+R.activeProfile();
+    const стан=()=>w.читатиКв(ключ);
+    const браслет={id:"bracelet@fixture.invalid",url:"https://fixture.invalid/bracelet?variant=2",price:null,available:true};
+    const попереднєGet=w.MirrorIndex.get.bind(w.MirrorIndex);
+    w.MirrorIndex.get=async id=>id===браслет.id?браслет:попереднєGet(id);
+    const сукня={id:"own-dress",name:"Своя сукня",slot:"сукня"};
+    const старий={id:"old",name:"Старий образ",things:[{id:"a1",name:"Стара парасоля"}]};
+    await w.писатиКв(ключ,{version:1,closet:[сукня,{id:"own-raincoat",name:"Свій дощовик"}],saved:[старий],outfit:{side:0,sets:[[],[]]},compare:{}});
+    w.eval(`ПРОФІЛЬ_СТВОРЕНО=true;
+      П={картки:[{рука:"1",речі:[
+        {id:"dress@fixture.invalid",назва:"Сукня",ціна:3000,слот:"сукня"},
+        {id:"belt@fixture.invalid",назва:"Пасок",ціна:500,слот:"пояс"},
+        {id:"a1",назва:"Парасоля",без_каталогу:true,ціна:null,слот:"інше"},
+        {id:${JSON.stringify(браслет.id)},урл:${JSON.stringify(браслет.url)},назва:"Браслет",ціна:null,слот:"прикраси"}
+      ]}]}; режим("образи")`);
+    d.documentElement.dataset.pairLooks="product";
+    const extra=d.getElementById("mirror-extras"), sheet=d.getElementById("mirror-sheet");
+    const кнопка=(ім,вузол=extra)=>вузол.querySelector('[data-ux="'+ім+'"]');
+    const команда=async(початок,ім="")=>{
+      const меню=await Rack.chatActions();
+      return Rack.runAction(меню.find(а=>а.назва.startsWith(початок)&&а.назва.includes(ім))?.ід);
+    };
+    await Rack.substituteNative("0|0");
+    await команда("Додати до образу","Своя сукня");
+    кнопка("rack-accept-replacement").click();
+    await чекатиНа(()=>R.currentExtra()==="manual-look","прийнято власну сукню");
+    const чернетка=(await стан()).outfit.sets[0];
+    тест("Під час заміни сукні перенесено явну ознаку поради",
+      чернетка.find(p=>p.name==="Парасоля")?.без_каталогу===true&&чернетка[0].id===сукня.id,чернетка);
+    кнопка("rack-save-chosen").click();
+    await чекатиНа(()=>sheet.open,"форма збереження");
+    const форма=d.getElementById("rack-save-form");
+    форма.elements.name.value="Робота"; форма.requestSubmit();
+    await чекатиНа(()=>!sheet.open,"збережено ручний образ");
+    const образ=(await стан()).saved.find(р=>р.name==="Робота");
+    await Rack.openManual("manual:"+образ.id);
+    тест("Після відкриття сума 500 ₴, лише браслет без ціни",
+      extra.textContent.includes("500 ₴ · без ціни 1")&&образ.things.find(p=>p.name==="Парасоля")?.без_каталогу===true,extra.textContent);
+    const меню=await Rack.chatActions();
+    тест("Порада в меню й на картці не продається, браслет можна порівняти",
+      меню.some(а=>а.назва.includes("Парасоля · Порада стилістки"))&&
+      !меню.some(а=>а.назва.startsWith("Порівняти")&&а.назва.includes("Парасоля"))&&
+      меню.some(а=>а.назва.startsWith("Порівняти")&&а.назва.includes("Браслет")),меню);
+    extra.querySelector('[aria-label="Парасоля"]').click();
+    await чекатиНа(()=>sheet.open,"картка поради");
+    тест("На картці немає дії порівняння поради",
+      !кнопка("rack-candidate",sheet)&&!!кнопка("rack-own",sheet),sheet.textContent);
+    R.close();
+    тест("Відкритий образ веде до того самого браслета",extra.querySelector("a.studio-link")?.href===браслет.url);
+    await команда("Порівняти","Браслет");
+    await команда("Беру","Браслет");
+    await Rack.openManual("manual:"+образ.id);
+    тест("Купівля браслета прибирає єдиний товар без ціни, порада зберігається",
+      !extra.textContent.includes("без ціни")&&(await стан()).closet.some(р=>р.id===браслет.id&&р.name==="Браслет"&&р.url===браслет.url&&р.price===null),extra.textContent);
+    await команда("Маю цю річ","Парасоля");
+    const після=await стан();
+    тест("Маю цю річ створює власну парасолю й зберігає походження поради",
+      після.closet.some(р=>р.name==="Парасоля"&&р.без_каталогу!==true)&&
+      після.saved.find(р=>р.id===образ.id).things.find(р=>р.name==="Парасоля")?.без_каталогу===true,після.closet);
+    await Rack.openManual("manual:old");
+    тест("Старій незалежній позиції без ознаки лишається попереднє трактування",
+      extra.textContent.includes("без ціни 1")&&(await Rack.chatActions()).some(а=>а.назва.startsWith("Порівняти")&&а.назва.includes("Стара парасоля")),extra.textContent);
+    await Rack.openManual("manual:"+образ.id);
+    await команда("Редагувати");
+    await команда("Замінити","Парасоля · з гардероба");
+    await команда("Додати до образу","Свій дощовик");
+    кнопка("rack-accept-replacement")?.click();
+    await чекатиНа(()=>R.currentExtra()==="compose","пораду замінено власною річчю");
+    const редагування=await стан();
+    тест("Заміна поради змінює склад чернетки, збережене походження ще на місці",
+      редагування.outfit.sets[0].some(р=>р.name==="Свій дощовик"&&р.без_каталогу!==true)&&
+      !редагування.outfit.sets[0].some(р=>р.name==="Парасоля")&&
+      редагування.saved.find(р=>р.id===образ.id).things.find(р=>р.name==="Парасоля")?.без_каталогу===true,редагування.outfit.sets[0]);
+    await Rack.openManual("manual:"+образ.id);
+    const підтвердження=await команда("Редагувати");
+    if(підтвердження?.чекає_підтвердження)кнопка("rack-confirm-edit",sheet).click();
+    await чекатиНа(()=>R.currentExtra()==="compose","збережена порада знову в редакторі");
+    const товар={id:"umbrella@fixture.invalid",name:"Парасоля з каталогу",shop:"Крамниця",price:700};
+    w.MirrorIndex.search=async()=>({results:[товар],total:1});
+    await команда("Замінити","Парасоля · з каталогу");
+    await команда("Додати до образу",товар.name);
+    кнопка("rack-accept-replacement").click();
+    await чекатиНа(()=>R.currentExtra()==="compose","пораду замінено товаром");
+    const ізТоваром=await стан();
+    тест("Заміна поради на товар із каталогу додає його 700 ₴ до паска",
+      ізТоваром.outfit.sets[0].some(р=>р.id===товар.id&&р.без_каталогу!==true)&&
+      !ізТоваром.outfit.sets[0].some(р=>р.name==="Парасоля")&&/1\s200 ₴/.test(extra.textContent)&&
+      !extra.textContent.includes("без ціни"),extra.textContent);
+    тест("Ручний образ без винятків",!помилки.length,помилки);
+  }finally{дом.window.close();}
+}
+
+async function звіритиПозиціїРучнихОбразів(){
+  розділ("Однакові номери речей у різних ручних образах");
+  const річ = (name, шлях) => ({
+    id:"a1", name, price:120, slot:"other",
+    image:"https://fixture.invalid/"+шлях+".jpg", url:"https://fixture.invalid/"+шлях
+  });
+  const парасоля = річ("Парасоля","umbrella"), колготки = річ("Колготки","tights");
+  for(const [зворотний,єЧернетка] of [[false,false],[true,false],[false,true],[true,true]]){
+    const {дом,w,d,помилки}=сторінка({url:"https://mightyrochy.github.io/kod-shi-data/показ.html#модель_мови=нема"});
+    try{
+      await чекатиСтарт(w);
+      await w.eval("створитиПрофіль()");
+      w.eval("ПРОФІЛЬ_СТВОРЕНО=true; режим('бібліотека')");
+      const R=w.MirrorRoom, Rack=w.Rack, ключ="дзеркало:речі:1:"+R.activeProfile();
+      const стан=()=>w.читатиКв(ключ);
+      const чернетка=[річ("Стороння чернетка","draft"),річ("Другий варіант","other")];
+      const записи=[{id:"rain",name:"Перший образ",things:[парасоля]},
+        {id:"cold",name:"Другий образ",things:[колготки]}];
+      await w.писатиКв(ключ,{version:1,closet:[],saved:зворотний?записи:[...записи].reverse(),
+        outfit:{id:"",name:"",side:0,sets:єЧернетка?чернетка.map(р=>[р]):[[],[]]},compare:{left:null,right:null,decision:""}});
+      const аркуш=d.getElementById("mirror-sheet"), вміст=d.getElementById("mirror-sheet-content");
+      const назва=d.getElementById("mirror-sheet-title");
+      const дія=(ім,вузол=d)=>вузол.querySelector('[data-ux="'+ім+'"]');
+      const меню=async(початок,ім)=> (await Rack.chatActions()).find(д=>д.назва.startsWith(початок)&&д.назва.includes(ім));
+      const картка=()=>[назва.textContent,вміст.querySelector("img")?.src,вміст.querySelector("a")?.href];
+      const таСама=(р)=>картка().join("|")===[р.name,р.image,р.url].join("|");
+      const таСамаПозиція=р=>картка().slice(0,2).join("|")===[р.name,р.image].join("|");
+      const порядок=(зворотний?"парасоля перша на полиці":"колготки перші на полиці")+
+        (єЧернетка?" зі сторонньою чернеткою":" без чернетки");
+
+      for(const запис of записи){
+        await Rack.openManual("manual:"+запис.id);
+        const [р]=запис.things;
+        дія("rack-item").click();
+        await чекатиНа(()=>аркуш.open,"картка збереженої речі");
+        тест(порядок+" · кнопка відкриває "+р.name,таСама(р),картка());
+        R.close();
+      }
+      await Rack.openManual("manual:cold");
+      const перегляд=await меню("Переглянути","Колготки");
+      const відкрито=await Rack.runAction(перегляд?.ід);
+      тест(порядок+" · у розмові назва, фото й посилання відповідають вибраній плитці",
+        перегляд?.назва.includes("Колготки")&&відкрито?.done&&таСама(колготки),[перегляд,картка()]);
+      R.close();
+      if(!єЧернетка){
+        const порівняти=await меню("Порівняти","Колготки");
+        const результат=await Rack.runAction(порівняти?.ід);
+        тест(порядок+" · порівняння бере саме колготки",
+          результат?.done&&(await стан()).compare.left?.name==="Колготки",(await стан()).compare.left?.name);
+        await Rack.openManual("manual:cold");
+        дія("rack-item").click();
+        await чекатиНа(()=>аркуш.open&&дія("rack-add",вміст),"дію додавання до чернетки");
+        дія("rack-add",вміст).click();
+        await чекатиНа(()=>R.currentExtra()==="compose","вибрану річ додано до чернетки");
+        тест(порядок+" · кнопка переносить колготки в чернетку",
+          (await стан()).outfit.sets[0][0]?.name==="Колготки",(await стан()).outfit.sets[0][0]?.name);
+        continue;
+      }
+
+      const мати=await меню("Маю цю річ","Колготки");
+      const додано=await Rack.runAction(мати?.ід);
+      const [копія]=(await стан()).closet;
+      тест(порядок+" · дія «Маю цю річ» у розмові записує другу вибрану річ",
+        додано?.done&&копія?.name===колготки.name&&копія.image===колготки.image&&копія.url===колготки.url,копія);
+      await Rack.openManual("manual:rain");
+      const матиПарасолю=await меню("Маю цю річ","Парасоля");
+      тест(порядок+" · колготки в гардеробі не роблять парасолю своєю",!!матиПарасолю,матиПарасолю);
+      дія("rack-item").click();
+      await чекатиНа(()=>аркуш.open,"картка парасолі для гардероба");
+      дія("rack-own",вміст)?.click();
+      if(дія("rack-own",вміст)&&аркуш.open)await чекатиНа(()=>!аркуш.open,"парасоля у гардеробі");
+      R.close();
+      тест(порядок+" · кнопка додає парасолю окремо від колготок",
+        (await стан()).closet.map(р=>р.name).join("|")==="Парасоля|Колготки",(await стан()).closet.map(р=>р.name));
+
+      const стараПлитка=дія("rack-item").cloneNode(true);
+      const старийХід=await меню("Переглянути","Парасоля");
+      await Rack.openManual("manual:cold");
+      const extra=d.getElementById("mirror-extras");
+      extra.appendChild(стараПлитка);
+      стараПлитка.click();
+      await відпустити();
+      тест(порядок+" · стара кнопка й дія розмови не діють в іншому збереженому образі",
+        !аркуш.open&&!(await Rack.runAction(старийХід?.ід)),картка());
+      стараПлитка.remove();
+      R.close();
+
+      дія("rack-worn").click();
+      await чекатиНа(()=>дія("rack-worn").textContent.includes("Зняти"),"позначку вдягала збережено");
+      дія("rack-item").click();
+      await чекатиНа(()=>аркуш.open,"картка після зміни редакції");
+      тест(порядок+" · після позначки «Вдягала» плитка відкриває колготки",таСама(колготки),картка());
+      R.close();
+
+      await R.openScreen("compose");
+      const другийДодати=[...extra.querySelectorAll('[data-ux="rack-add-side"]')][1];
+      другийДодати.click();
+      await чекатиНа(()=>аркуш.open,"меню джерел другого варіанта");
+      R.close();
+      const іншийВаріант=await меню("Переглянути · Варіант 2","Другий варіант");
+      const відкритоВаріант=await Rack.runAction(іншийВаріант?.ід);
+      тест(порядок+" · чернетка відкриває точну позицію другого варіанта",
+        відкритоВаріант?.done&&таСамаПозиція(чернетка[1]),[іншийВаріант,картка()]);
+      R.close();
+
+      await Rack.openManual("manual:cold");
+      дія("rack-edit-saved").click();
+      await чекатиНа(()=>дія("rack-confirm-edit",вміст),"підтвердження заміни сторонньої чернетки");
+      дія("rack-confirm-edit",вміст).click();
+      await чекатиНа(()=>R.currentExtra()==="compose","відкрита для редагування копія образу");
+      дія("rack-edit").click();
+      await чекатиНа(()=>аркуш.open,"картка речі в редакторі");
+      тест(порядок+" · після редагування відкрито копію колготок",
+        таСамаПозиція(колготки)&&(await стан()).outfit.id==="cold",картка());
+      R.close();
+      const заміна=await меню("Замінити","Колготки");
+      const відкрилоДжерело=await Rack.runAction(заміна?.ід);
+      тест(порядок+" · заміна в меню адресована позиції колготок",
+        відкрилоДжерело?.done&&/з гардероба/.test(заміна?.назва||"")&&R.currentExtra()==="wardrobe",заміна);
+      тест(порядок+" · копія колготок у гардеробі не є новою заміною для своїх колготок",
+        !(await меню("Додати до образу","Колготки")));
+      const запропоновано=await меню("Додати до образу","Парасоля");
+      const перевіркаЗаміни=await Rack.runAction(запропоновано?.ід);
+      тест(порядок+" · іншу річ з тим самим старим номером можна запропонувати як заміну",
+        перевіркаЗаміни?.чекає_підтвердження&&extra.textContent.includes("Колготки")&&extra.textContent.includes("Парасоля")&&
+        (await стан()).outfit.sets[0][0].name==="Колготки",перевіркаЗаміни);
+      if(перевіркаЗаміни?.чекає_підтвердження){
+        дія("rack-keep-piece",extra).click();
+        await чекатиНа(()=>R.currentExtra()==="compose","повернення після скасування заміни");
+        дія("rack-edit",extra).click();
+        await чекатиНа(()=>аркуш.open,"картка після скасування заміни");
+        тест(порядок+" · скасування заміни зберігає чинну плитку колготок",таСамаПозиція(колготки),картка());
+        R.close();
+        const повторнаЗаміна=await меню("Замінити","Колготки");
+        await Rack.runAction(повторнаЗаміна?.ід);
+        const повторнаПарасоля=await меню("Додати до образу","Парасоля");
+        await Rack.runAction(повторнаПарасоля?.ід);
+        дія("rack-accept-replacement",extra).click();
+        await чекатиНа(()=>R.currentExtra()==="compose","прийнята заміна в чернетці");
+        const після=await стан();
+        тест(порядок+" · заміна змінює лише вибрану позицію в чернетці",
+          після.outfit.sets[0][0].name==="Парасоля"&&після.saved.find(з=>з.id==="cold").things[0].name==="Колготки",
+          [після.outfit.sets[0][0].name,після.saved.map(з=>з.things[0].name)]);
+        дія("rack-save-outfit",extra).click();
+        await чекатиНа(()=>d.getElementById("rack-save-form"),"форма збереження зміненого образу");
+        d.getElementById("rack-save-form").requestSubmit();
+        await чекатиНа(()=>!аркуш.open,"образ збережено");
+        await Rack.openManual("manual:cold");
+        дія("rack-item").click();
+        await чекатиНа(()=>аркуш.open,"картка речі після повторного збереження");
+        тест(порядок+" · повторне збереження відкриває парасолю з другого запису",таСама(парасоля),картка());
+      }
+      тест(порядок+" · без винятків",!помилки.length,помилки);
+    }finally{дом.window.close();}
+  }
+}
+
+async function звіритиПропозиціїРучногоОбразу(){
+  розділ("Дві пропозиції під тим самим каталожним ідентифікатором");
+  const {дом,w,d,помилки}=сторінка({url:"https://mightyrochy.github.io/kod-shi-data/показ.html#модель_мови=нема"});
+  try{
+    await чекатиСтарт(w);
+    await w.eval("створитиПрофіль()");
+    const R=w.MirrorRoom, Rack=w.Rack, ключ="дзеркало:речі:1:"+R.activeProfile();
+    const стан=()=>w.читатиКв(ключ);
+    const адреса="https://www.sunwin-store.com/shop/hustinka-zhinocha-z-vovnoyu-yagnyati-ta-kashemirom-zimova-";
+    const основа={id:"ж53-6c1e8a5d377e6f2754a9@sunwin-store.com",name:"Хустинка",price:1300,shop:"sunwin-store.com",
+      image:"https://www.sunwin-store.com/wp-content/uploads/2026/10/4020_burgundy_4.webp"};
+    const давня={...основа,hue:"айворі",url:адреса+"4020rd",image:"https://www.sunwin-store.com/wp-content/uploads/2026/09/4020_ivory_1.webp"};
+    const свіжа={...основа,hue:"бургунді",url:адреса+"4020bl/?attribute_pa_color=burgundi",color:"#812741"};
+    const новийКадр="https://fixture.invalid/another.webp", безАдреси={...основа,image:новийКадр,hue:"невідомий"};
+    const голий={id:"same@fixture.invalid",name:"Пальто",url:"https://fixture.invalid/coat",price:700};
+    // Своя, коли ніщо не доводить іншого кольору: крамниця міняє ціну, фото, назву барви й адресу, а річ лишається.
+    const підстави=[
+      ["same",{...свіжа,hue:"інше слово",price:1600},true],["photo",{...свіжа,image:новийКадр},true],
+      ["photo-page",{...свіжа,url:адреса+"4020bl/",image:новийКадр},true],["short",{...свіжа,url:адреса+"4020bl/",hue:""},true],
+      ["swatch",{...свіжа,image:новийКадр,color:"#ffeeaa"},true],["bare",{...голий,price:900},true],
+      ["unknown",безАдреси,false],["slug",{...свіжа,url:адреса+"4020bl/?attribute_pa_color=aivori",hue:"",image:новийКадр},false],
+      ["recolour",{...свіжа,url:адреса+"4020bl/",hue:"айворі",image:новийКадр},false],
+      ["own",{id:"own-1",name:"Власна блуза"},true],["legacy",{id:"legacy-1",name:"Перенесена річ"},true]
+    ];
+    const збереження=[["old",давня],...підстави];
+    await w.писатиКв(ключ,{version:1,closet:[{...давня},{id:"own-1",name:"Власна блуза"},{id:"legacy-1",name:"Перенесена річ"},{...голий}],
+      saved:збереження.map(([id,р])=>({id,name:id,things:[р]})),
+      outfit:{id:"",name:"",side:0,sets:[[],[давня]]},compare:{}});
+    await w.eval("(async()=>{ПРОФІЛЬ_СТВОРЕНО=true;await писатиАктивний();})()");
+    d.querySelector("#mirror-intro[open] button")?.click();
+    R.route("сценарій");
+    w.MirrorIndex.search=async()=>({results:[свіжа],total:1});
+    const extra=d.getElementById("mirror-extras"), sheet=d.getElementById("mirror-sheet");
+    const дія=(ім,батько=extra)=>батько.querySelector('[data-ux="'+ім+'"]');
+    const відкрити=ід=>Rack.openManual("manual:"+ід);
+    async function картка(){
+      дія("rack-item").click();
+      await чекатиНа(()=>sheet.open,"відкрита картка речі");
+    }
+    const меню=async(...слова)=>(await Rack.chatActions()).find(д=>слова.every(с=>д.назва.includes(с)));
+    const виконати=async(...слова)=>Rack.runAction((await меню(...слова))?.ід);
+    await відкрити("old");
+    await картка();
+    дія("rack-remove-own",sheet).click();
+    дія("rack-delete-own",sheet).click();
+    await чекатиНа(()=>R.currentExtra()==="wardrobe","старий запис вилучено");
+    await R.openScreen("catalog");
+    await чекатиНа(()=>дія("rack-item"),"нова пропозиція у видачі");
+    await картка();
+    дія("rack-own",sheet).click();
+    await чекатиНа(()=>!sheet.open,"нова пропозиція збережена у гардеробі");
+
+    await відкрити("old");
+    тест("У старому образі лишається 1 300 ₴, а чат не пропонує видаляти нову хустинку",
+      /1\s300 ₴/.test(extra.textContent)&&!await меню("Прибрати з гардероба")&&!!await меню("Маю цю річ"),extra.textContent);
+    await картка();
+    тест("Стара картка відкриває старий URL із ціною та без прихованого видалення",
+      дія("rack-own",sheet)&&!дія("rack-remove-own",sheet)&&sheet.querySelector("a")?.href===давня.url&&
+      /1\s300 ₴/.test(sheet.textContent),sheet.textContent);
+    R.close();
+    await виконати("Порівняти","айворі");
+    тест("Стара й нова пропозиції займають різні сторони порівняння",
+      (await стан()).compare.left?.url===давня.url,(await стан()).compare);
+    await R.openScreen("closet");
+    await виконати("Порівняти","бургунді");
+    const пара=(await стан()).compare;
+    тест("Порівняння зберігає обидва варіанти з тим самим ID",
+      пара.left?.url===давня.url&&пара.right?.url===свіжа.url,пара);
+
+    for(const [ід,,своя] of підстави){
+      await відкрити(ід);
+      await картка();
+      тест("Підстава власності · "+ід,!!дія("rack-remove-own",sheet)===своя,sheet.textContent);
+      R.close();
+    }
+    await відкрити("unknown");
+    await виконати("Маю цю річ");
+    const неповна=(await стан()).saved.find(р=>р.id==="unknown").things[0];
+    await відкрити("unknown");
+    тест("Копія іншого кольору без адреси стоїть у гардеробі поруч із новою пропозицією",
+      неповна.hue==="невідомий"&&!!await меню("Прибрати з гардероба")&&!await меню("Маю цю річ")&&
+      (await стан()).closet.filter(р=>р.id===давня.id).length===2,неповна);
+
+    await R.openScreen("compose");
+    await виконати("Замінити","Варіант 2","з гардероба");
+    тест("Інший варіант каталогу доступний як заміна",!!await меню("Додати до образу","бургунді"));
+    await виконати("Додати до образу","бургунді");
+    await виконати("Залишити попередню");
+    await R.openScreen("anchor");
+    await виконати("Зібрати під","бургунді");
+    const варіанти=(await стан()).outfit.sets;
+    тест("Під мою річ додає нову пропозицію до обох варіантів",
+      варіанти[0].some(р=>р.url===свіжа.url)&&варіанти[1].some(р=>р.url===свіжа.url)&&
+      варіанти[1].some(р=>р.url===давня.url)&&!помилки.length,варіанти);
+  }finally{дом.window.close();}
+}
+
 async function звіритиДіїРечей(){
   розділ("Речі, покупки й ручні образи з кнопок та з розмови");
   const {дом,w,d,помилки}=сторінка({url:"https://mightyrochy.github.io/kod-shi-data/показ.html#міст=http://localhost:8787&т=tok-a1&модель_мови=нема"});
@@ -1084,7 +1069,7 @@ async function звіритиДіїРечей(){
     const дія=(ім,батько=d)=>батько.querySelector('[data-ux="'+ім+'"]');
     const екран=ім=>R.currentExtra()===ім;
     const форма=ім=>d.getElementById(ім);
-    const сукня={id:"sku-1",name:"Сукня",shop:"Крамниця",price:1200,slot:"dress"};
+    const сукня={id:"sku-1",name:"Сукня",shop:"Крамниця",price:1200,slot:"dress",url:"https://fixture.invalid/dress?variant=1"};
     const блуза={id:"own-2",name:"Блуза",slot:"top",image:"data:image/jpeg;base64,AAAA"};
     await w.писатиКв(ключ,{version:1,closet:[блуза],outfit:{id:"",side:0,name:"",sets:[[],[]]},
       saved:[],compare:{left:сукня,right:блуза,decision:""}});
@@ -1188,7 +1173,7 @@ async function звіритиДіїРечей(){
     await R.openScreen("closet");
     await сказати("Додай мою річ",л=>л.find(д=>д.name.includes("Додати свою річ")));
     const формаРечі=форма("rack-own-form");
-    формаРечі.elements.name.value="Берет";формаРечі.requestSubmit();
+    формаРечі.elements.name.value="Берет";формаРечі.elements.slot.value="other";формаРечі.requestSubmit();
     await чекатиНа(()=>форма("mirror-extras").textContent.includes("Берет"),"створення власної речі");
     const прибрати=await сказати("Прибери берет",л=>л.find(д=>д.name.includes("Прибрати")&&д.name.includes("Берет")));
     дія("rack-delete-own").click();
@@ -1235,12 +1220,17 @@ async function звіритиДіїРечей(){
 }
 
 async function звіритиОднеРозуміння(){
+  await звіритиСховищеГардероба();
   await звіритиДіїРечей();
+  await звіритиПозиціїРучнихОбразів();
+  await звіритиПропозиціїРучногоОбразу();
+  await звіритиПорадуРучногоОбразу();
   await звіритиЧатМіжЕкранами();
   розділ("ОДНЕ РОЗУМІННЯ: картка — вигляд Ситуації, рука править поле, збирання бере Ситуацію");
   const {дом, w, d, помилки} = сторінка({url: "https://mightyrochy.github.io/kod-shi-data/показ.html"});
   let ядро = null;
   try {
+    await звіритиПовторФотоРозмови();
     await чекатиСтарт(w);
     ядро = ядроПітонаПроцесом();
     w.__ядроПітона = ядро.виклик;
@@ -1283,6 +1273,17 @@ async function звіритиОднеРозуміння(){
       await w.eval("ЧЕРГА_РОЗМОВИ_ЯДРА_П");
       return w.__моделі;
     };
+    const межіПісляПравки = w.eval(`(() => {
+      const до = {'колір:"milky"': 'без молочного', 'колір:"black"': 'без чорного'};
+      const картки = [{ядро: {запис_заміни: {ситуація: {сказала: {відмови: {
+        значення: {колір: ['milky', 'black']}, уривки_умов: до
+      }}}}}}];
+      const результати = Object.entries(до).map(([ід, слова]) =>
+        межіЯдраП(картки, {сказала: {відмови: {уривки_умов: {[ід]: слова}}}}));
+      return [...результати, межіЯдраП(картки, {сказала: {}}), межіЯдраП(картки, null)];
+    })()`);
+    тест("підпис меж образу прибирає зняті умови в обох порядках", JSON.stringify(межіПісляПравки)
+      === JSON.stringify([['без молочного'], ['без чорного'], [], ['без молочного', 'без чорного']]), межіПісляПравки);
     const звіритиНеЗаписано = async () => {
       const крига = {reply: "Зрозуміла.", need: "case", facts: {surface: {value: "помилка", quote: "На дорозі крига"}},
         story: [{text: "She is taking her dog with her.", about: "other", quote: "Беру собаку"}]};
@@ -1444,6 +1445,173 @@ async function звіритиОднеРозуміння(){
          другийЗапит?.palette_options?.length > 30 && другийЗапит.palette_options.at(-1).id === "stylist"
          && другийЗапит.palette_options.length === w.eval("перелікиПалітриП('середні').length"),
          другийЗапит?.palette_options?.length);
+    const іншаОснова = w.__палітра.основи.кольори.find(о => о.гама === "приглушені" && о.сім_я === "blue").ключ;
+    const іншийРяд = "Сьогодні дощ. Беру собаку. Їду на таксі, взуття без підборів. Хочу приглушену гаму й сірувату синю основу";
+    const підготуватиІнший = дія(іншийРяд, "set_palette", {prepare_base: true, gamut: "приглушені"});
+    const записатиІнший = дія(іншийРяд, "set_palette", {base: іншаОснова, gamut: "приглушені"});
+    const першіФакти = {precipitation: {value: "rain", quote: "дощ"}};
+    const першийОпис = [{text: "She is taking her dog with her.", about: "other", quote: "Беру собаку"}];
+    const першаПалітраЗДнем = {...підготуватиІнший, facts: першіФакти, story: першийОпис};
+    const другаПалітраЗДнем = {...записатиІнший, facts: {movement: {value: "sit", quote: "Їду на таксі"}},
+      refusals: [{kind: "feature", value: "heels", quote: "без підборів"}]};
+    w.eval(`window.__вибірДоВідповідей = [];
+      window.__деньДоФактівПалітри = СИТУАЦІЯ_ЯДРА_П;
+      window.__чатДоФактівПалітри = ЧАТ_П.slice();
+      const __палітраВідповідь = відповідьМоделіЯдруП;
+      відповідьМоделіЯдруП = з => {
+        window.__вибірДоВідповідей.push(JSON.stringify(ВИБІР.вибір_кольору));
+        return __палітраВідповідь(з);
+      };`);
+    w.__запитиДоМоделі.length = 0;
+    w.__відповіді.push(першаПалітраЗДнем);
+    const ходівІншого = await сказати(іншийРяд, другаПалітраЗДнем);
+    const [першийРяд, підготовленийРяд] = w.__запитиДоМоделі;
+    const іншийВибір = w.eval("ВИБІР.вибір_кольору");
+    тест("відкрита палітра: підготовка іншої гами дає новий ряд без проміжного запису",
+         ходівІншого === 2 && першийРяд?.palette_options?.some(о => о.part === "base")
+         && !першийРяд.palette_options.some(о => о.id === іншаОснова)
+         && підготовленийРяд?.palette_options?.some(о => о.id === іншаОснова)
+         && w.__вибірДоВідповідей[0] === w.__вибірДоВідповідей[1]
+         && іншийВибір.база === іншаОснова && іншийВибір.насиченість === "приглушені"
+         && іншийВибір.обрала?.base === "conversation" && іншийВибір.обрала?.saturation === "conversation"
+         && w.eval("ЧАТ_П.at(-1).інструмент?.done") === true, {ходівІншого, іншийВибір});
+    const деньПалітри = стан().с;
+    тест("два етапи палітри зберігають факти обох відповідей", деньПалітри.сказала.опади?.значення === "rain" && деньПалітри.сказала.опади?.уривок === "дощ"
+         && деньПалітри.сказала.рух?.значення === "sit" && деньПалітри.сказала.рух?.уривок === "Їду на таксі"
+         && JSON.stringify(деньПалітри.сказала.відмови).includes("без підборів")
+         && деньПалітри.сказала.опис_дня?.значення?.filter(р => р.уривок === "Беру собаку").length === 1
+         && JSON.stringify(підготовленийРяд?.situation_so_far).includes("дощ"),
+         {опади: деньПалітри.сказала.опади,
+           опис: деньПалітри.сказала.опис_дня, відмови: деньПалітри.сказала.відмови});
+
+    w.eval("обратиГамуПалітриП('середні', 'her');");
+    const доЗбоївПалітри = w.eval("JSON.stringify(ВИБІР.вибір_кольору)");
+    const сказано = () => w.eval("ЧАТ_П.at(-1).текст");
+    const неВийшло = w.eval("НЕ_ВИЙШЛО_ЯДРОМ_П");
+    for (const відкинуте of [підготуватиІнший, дія(іншийРяд, "set_palette", {prepare_base: true}),
+                             дія(іншийРяд, "set_palette", {...записатиІнший.app_action.tool.args, prepare_base: true}),
+                             дія(іншийРяд, "set_palette", {base: "arbitrary_blue", gamut: "приглушені"})]){
+      w.__відповіді.push(підготуватиІнший, відкинуте);
+      const ходів = await сказати(іншийРяд, відкинуте);
+      тест("після підготовки відкинутий двічі виклик не записує вибору й не видає слів моделі за успіх",
+           ходів === 3 && w.eval("JSON.stringify(ВИБІР.вибір_кольору)") === доЗбоївПалітри
+           && сказано() === неВийшло && w.eval("ЧАТ_П.at(-1).інструмент?.done") !== true, {ходів, сказано: сказано()});
+      w.__відповіді.push(підготуватиІнший, відкинуте);
+      const ходівПовтору = await сказати(іншийРяд, записатиІнший);
+      тест("повтор після підготовки виправляє відкинутий виклик", ходівПовтору === 3
+           && w.eval("ВИБІР.вибір_кольору.база") === іншаОснова && сказано() === "Добре.", ходівПовтору);
+      w.eval(`ВИБІР.вибір_кольору = ${доЗбоївПалітри}; ВИБІР.смуга = 'середні';`);
+    }
+    /* вона не певна: модель бачить підготовлений ряд і радить словами, нічого не обираючи */
+    const порада = {reply: "З приглушених раджу сіруватий синій.", need: "none"};
+    w.__відповіді.push(дія("А що б ти порадила з приглушених?", "set_palette", {prepare_base: true, gamut: "приглушені"}));
+    const ходівПоради = await сказати("А що б ти порадила з приглушених?", порада);
+    тест("після підготовки модель не обрала — жінка бачить її слова, вибір той самий", ходівПоради === 2
+         && сказано() === порада.reply && w.eval("JSON.stringify(ВИБІР.вибір_кольору)") === доЗбоївПалітри
+         && !w.eval("ЧАТ_П.at(-1).інструмент"), {ходівПоради, сказано: сказано()});
+    /* гама першої відповіді діє, коли друга її не повторила чи назвала ту, до якої основа не належить */
+    for (const [імʼя, args] of [["не повторено", {base: іншаОснова}], ["названо іншу", {base: іншаОснова, gamut: "середні"}]]){
+      w.__відповіді.push(підготуватиІнший);
+      const ходів = await сказати(іншийРяд, дія(іншийРяд, "set_palette", args));
+      const в = w.eval("ВИБІР.вибір_кольору");
+      тест("гаму в другій відповіді " + імʼя + " — діє гама обраної основи", ходів === 2 && в.база === іншаОснова
+           && в.насиченість === "приглушені" && w.eval("ЧАТ_П.at(-1).інструмент?.done") === true, {ходів, в});
+      w.eval(`ВИБІР.вибір_кольору = ${доЗбоївПалітри}; ВИБІР.смуга = 'середні';`);
+    }
+    /* ряд потрібної гами вже відкрито, а модель однаково просить підготувати: той самий ряд, далі вибір */
+    const відкритийРяд = "Хочу оливкову основу з відкритих середніх";
+    for (const args of [{prepare_base: true}, {prepare_base: true, gamut: "середні"}]){
+      w.__відповіді.push(дія(відкритийРяд, "set_palette", args));
+      const ходів = await сказати(відкритийРяд, дія(відкритийРяд, "set_palette", {base: оливкова}));
+      тест("ряд уже відкрито: підготовка йде далі до вибору", ходів === 2
+           && w.eval("ВИБІР.вибір_кольору.база") === оливкова && сказано() === "Добре.", {ходів, сказано: сказано()});
+      w.eval(`ВИБІР.вибір_кольору = ${доЗбоївПалітри}; ВИБІР.смуга = 'середні';`);
+    }
+    const словаПередЗбоєм = "Сьогодні сніг. Беру кота. Хочу приглушену гаму й сірувату синю основу";
+    const зіСнігом = {
+      ...дія(словаПередЗбоєм, "set_palette", {prepare_base: true, gamut: "приглушені"}),
+      facts: {precipitation: {value: "snow", quote: "сніг"}},
+      story: [{text: "She is taking her cat with her.", about: "other", quote: "Беру кота"}],
+    };
+    for (const [друга, запитів, словами] of [
+      [дія(словаПередЗбоєм, "set_palette", {prepare_base: true, gamut: "приглушені"}), 3, неВийшло],
+      [{вид: "кредити", що: "credit balance is too low"}, 3, w.eval("ШАБЛОНИ_ЗБОЮ_П.credits_exhausted")],
+      [{reply: "Гаразд.", need: "none"}, 2, "Гаразд."],
+    ]){
+      await сказати("Опадів не буде", {reply: "Добре.", facts: {precipitation: {value: "none", quote: "Опадів не буде"}}, story: []});
+      w.__відповіді.push(зіСнігом, ...(запитів === 3 ? [друга] : []));
+      const ходів = await сказати(словаПередЗбоєм, друга);
+      const с = стан().с;
+      тест("хід без вибору зберігає факти першої відповіді й каже своє", ходів === запитів && сказано() === словами
+           && с.сказала.опади?.значення === "snow"
+           && с.сказала.опис_дня?.значення?.filter(р => р.уривок === "Беру кота").length === 1
+           && w.eval("ЧАТ_П.at(-1).інструмент?.done") !== true, {ходів, сказано: сказано(), опади: с.сказала.опади});
+    }
+    w.__відповіді.push(першаПалітраЗДнем);
+    await сказати(іншийРяд, {...другаПалітраЗДнем, facts: {...першіФакти, ...другаПалітраЗДнем.facts}, story: першийОпис});
+    const повтореніФакти = стан().с;
+    await сказати("Що записано?", {reply: "Гаразд."});
+    тест("повторений запис палітрового ходу не дублюється і видимий у наступній репліці",
+         повтореніФакти.сказала.опис_дня?.значення?.filter(р => р.уривок === "Беру собаку").length === 1
+         && JSON.stringify(w.__запитиДоМоделі.at(-1)?.situation_so_far).includes("дощ")
+         && !JSON.stringify(w.__запитиДоМоделі.at(-1)?.conversation).includes("prepare_base"), повтореніФакти.сказала.опис_дня);
+    const словаСхеми = "Схему обери сама. Хочу приглушену гаму й сірувату синю основу";
+    const делегувати = {...дія(словаСхеми, "set_palette", {prepare_base: true, gamut: "приглушені"}),
+      facts: {palette: {value: "stylist_choice", quote: "Схему обери сама"}}};
+    for (const друга of [дія(словаСхеми, "set_palette", {base: іншаОснова, gamut: "приглушені"}),
+                         {вид: "обрив", що: "offline"}]){
+      await сказати("Я обираю тональну схему", {reply: "Добре.",
+        facts: {palette: {value: "tonal", quote: "тональну схему"}}});
+      w.eval("обратиГамуПалітриП('середні', 'her');");
+      w.__відповіді.push(делегувати, ...(друга.вид ? [друга] : []));
+      const ходів = await сказати(словаСхеми, друга);
+      тест("делегована схема з першої відповіді знімає старий вибір також після збою", ходів === (друга.вид ? 3 : 2)
+           && стан().с.сказала.схема.значення === "невідомо"
+           && w.eval("ВИБІР.схема") == null, ходів);
+    }
+    const уточненаСхема = словаСхеми + ". Схема хай буде аналогова";
+    w.__відповіді.push({...делегувати, app_action: {...делегувати.app_action, quote: уточненаСхема}});
+    const ходівУточнення = await сказати(уточненаСхема, {
+      ...дія(уточненаСхема, "set_palette", {base: іншаОснова, gamut: "приглушені"}),
+      facts: {palette: {value: "analogous", quote: "Схема хай буде аналогова"}},
+    });
+    тест("явна схема з другої відповіді переважає делегування з першої", ходівУточнення === 2
+         && w.eval("ВИБІР.схема") === "аналогова", ходівУточнення);
+    w.eval("обратиГамуПалітриП('середні', 'her');");
+    w.__відповіді.push({вид: "обрив", що: "offline"}, підготуватиІнший, {вид: "обрив", що: "offline"});
+    const ходівЗПовтором = await сказати(іншийРяд, записатиІнший);
+    тест("обрив на кожному етапі має свій повтор, і вибір записано", ходівЗПовтором === 4
+         && w.eval("ВИБІР.вибір_кольору.база") === іншаОснова && сказано() === "Добре.", ходівЗПовтором);
+    w.eval("обратиГамуПалітриП('середні', 'her');");
+    const цейРяд = "Хочу оливкову основу в середній гамі";
+    const ходівЦьогоРяду = await сказати(цейРяд, дія(цейРяд, "set_palette", {base: оливкова, gamut: "середні"}));
+    тест("основа в показаному ряді записується одразу", ходівЦьогоРяду === 1
+         && w.eval("ВИБІР.вибір_кольору.база") === оливкова, ходівЦьогоРяду);
+    w.eval(`обратиОсновуПалітриП(${JSON.stringify(оливкова)}, 'her');`);
+    const лишеГама = "Хочу приглушену гаму";
+    const попередняОснова = w.eval("ВИБІР.вибір_кольору.база");
+    const ходівГами = await сказати(лишеГама, дія(лишеГама, "set_palette", {gamut: "приглушені"}));
+    тест("зміна лише гами зберігає основу та її ручне авторство", ходівГами === 1
+         && w.eval("ВИБІР.вибір_кольору.база") === попередняОснова
+         && w.eval("ВИБІР.вибір_кольору.обрала.base") === "her", ходівГами);
+    w.eval(`обратиГамуПалітриП('середні', 'her');
+      window.__модельДоЗведення = модельЯдраП;
+      модельЯдраП = () => ({вікно: 128000, межа_повідомлень: 100000, вихід: 1000});
+      for (let i = 0; i < 75; i++) ЧАТ_П.push(
+        {хто: 'людина', текст: 'день ' + i + ' ' + 'і ще трохи слів про погоду та дорогу '.repeat(10)},
+        {хто: 'ші', текст: 'Записала.'});`);
+    w.__відповіді.push("Про погоду й дорогу.", першаПалітраЗДнем, "Про погоду й дорогу.");
+    const довгийХід = await сказати(іншийРяд, записатиІнший);
+    const видиДовгого = w.eval("ЧАТ_П.at(-1).мова_шару[0].види");
+    тест("зведення довгої історії працює на обох етапах", довгийХід === 4
+         && видиДовгого.join() === "зведення,розмова,зведення,розмова"
+         && w.eval("ВИБІР.вибір_кольору.база") === іншаОснова
+         && стан().с.сказала.опис_дня?.значення?.filter(р => р.уривок === "Беру собаку").length === 1, видиДовгого);
+    w.__відповіді.length = 0;
+    w.eval(`ЧАТ_П.splice(0, ЧАТ_П.length, ...window.__чатДоФактівПалітри);
+      модельЯдраП = window.__модельДоЗведення;
+      СИТУАЦІЯ_ЯДРА_П = {...window.__деньДоФактівПалітри,
+        ситуація: {...window.__деньДоФактівПалітри.ситуація, версія: ситуаціяЯдраП().версія}};`);
     const стилістці = "Хай основу обере стилістка, а гама буде приглушена";
     await сказати(стилістці, дія(стилістці, "set_palette", {base: "stylist", gamut: "приглушені"}));
     тест("основу лишено стилістці, обрано приглушену гаму й показано результат",
@@ -1452,8 +1620,8 @@ async function звіритиОднеРозуміння(){
     await сказати("Хочу тональну схему", {reply: "Добре.", facts: {palette: {value: "tonal", quote: "тональну схему"}}});
     тест("названа схема з Ситуації доходить до палітри", w.eval("ВИБІР.схема") === "тональна", w.eval("ВИБІР.схема"));
     /* Її річ на картці (17506): модель записала річ і бажання — картка каже їх її словами, а не мовчить, і «Прибрати»
-       знімає їх з картки й Ситуації, як будь-який рядок. Що це за річ — частковий запис речі, слів для його кодів нема:
-       річ каже її уривок, а словами ядра — лише колір і «твоя річ» (вада 1) */
+       знімає їх з картки й Ситуації, як будь-який рядок. Поруч з уривком — що Люстерко зрозуміло: вид речі словом ядра
+       й колір; без виду рядок «Просиш» стояв порожній (живий прохід 22.12, «хочу сукню») */
     const словаРечі = "Хочу вдягти оцю свою синю сукню, а ще пошукай гарну блузу";
     await сказати(словаРечі, {reply: "Записала: ти хочеш вдягти свою синю сукню.", facts: {},
       named_items: [{record: {kind: ["dress"]}, colour: "blue", hers: "yes", quote: "оцю свою синю сукню"},
@@ -1464,11 +1632,11 @@ async function звіритиОднеРозуміння(){
     const записаноРечі = w.eval("JSON.stringify(рядкиЗаписаногоЯдраП(картаСценаріюЯдраП()))");
     тест("кожна названа річ і кожне бажання — свій рядок («Твоя річ», «Просиш», «Хочеш») її словами й словами ядра, а не «не записано»",
          рядокРечі("названі_речі.0")?.уривок === "оцю свою синю сукню" && рядокРечі("названі_речі.0").назва === "Твоя річ"
-         && рядокРечі("названі_речі.0").значення === "синій"
+         && рядокРечі("названі_речі.0").значення === "сукня, синій"
          && рядокРечі("названі_речі.1")?.уривок === "гарну блузу" && рядокРечі("названі_речі.1").назва === "Просиш"
          && рядокРечі("названі_речі.1").значення === "блуза"
          && рядокРечі("бажання.0")?.уривок === "вдягти оцю свою синю сукню" && рядокРечі("бажання.0").назва === "Хочеш"
-         && рядокРечі("бажання.0").значення === null
+         && рядокРечі("бажання.0").значення === "сукня"
          && !(зРіччю.к.не_записано || []).length && записаноРечі.includes("«оцю свою синю сукню»"),
          {рядки: зРіччю.рядки.map(р => [р.поле, р.назва, р.уривок, р.значення]), не_записано: зРіччю.к.не_записано, записаноРечі});
     const прибратиРіч = d.querySelector('[data-ux="pair-core-remove"][data-value="названі_речі.0"]');
@@ -1685,37 +1853,91 @@ async function звіритиЩабельПлиток(){
   } finally { дом.window.close(); if (ядро) ядро.закрити(); }
 }
 
+/* Справжній міст процесом Python; «закріплені» й «поля» — ядро напряму: речі складу і всі поля запису. */
+function мостомПайтонаП(){
+  const п = require('child_process').spawn('python3', ['-u', '-c',
+    'import sys, json, bridge\n'
+    + 'from ядро.ситуація import з_json\n'
+    + 'from ядро import запис, знання\n'
+    + 'for р in sys.stdin:\n'
+    + '    з = json.loads(р)\n'
+    + '    if з["ім"] == "закріплені":\n'
+    + '        речі = знання.закріплені_речі(з_json(з["дані"]))\n'
+    + '        вих = [{"ід": х.ід, "слот": х.слот, "фото_ід": х.фото_ід, "назва": х.назва, "чия": х.чия} for х in речі]\n'
+    + '    elif з["ім"] == "поля":\n'
+    + '        вих = sorted({п for м in запис.МІСЦЯ for п in запис.поля_моделі(м)})\n'
+    + '    else:\n'
+    + '        вих = json.loads(bridge.виклик(з["ім"], json.dumps(з["дані"], ensure_ascii=False)))\n'
+    + '    print(json.dumps(вих, ensure_ascii=False), flush=True)'],
+    {cwd: __dirname, stdio: ['pipe', 'pipe', 'inherit']});
+  const чекають = [];
+  let буфер = '';
+  п.stdout.setEncoding('utf8');
+  п.stdout.on('data', ш => {
+    буфер += ш;
+    let і;
+    while ((і = буфер.indexOf('\n')) >= 0){ const р = буфер.slice(0, і); буфер = буфер.slice(і + 1); чекають.shift()(JSON.parse(р)); }
+  });
+  return {виклик: (ім, дані) => new Promise(в => { чекають.push(в); п.stdin.write(JSON.stringify({ім, дані}) + '\n'); }),
+          закрити: () => п.kill()};
+}
+
 /* #5873: код її речі з чинного часткового запису (`названі_речі[].запис.kind`) доходить через `власніРечіЯдраП`
    до читача фото (`річ_з_фото`), тримає підтвердження за місцем, не ламає старих записів (`що`/`матеріал`) і
    приводить до `чия: "моя"` у Ситуації та тієї самої `її-ф1` у складі (`знання.закріплені_речі`). */
+async function звіритиПовторФотоРозмови(){
+  for(const режим of ["чинний", "перечитано", "підготовка", "сценарій", "профіль"]){
+    const {дом,w}=сторінка({url:"https://mightyrochy.github.io/kod-shi-data/показ.html#модель_мови=нема"});
+    try{
+      await чекатиСтарт(w);
+      await w.eval("створитиПрофіль()");
+      w.__режимФото=режим;
+      const результат=await w.eval(`(async()=>{
+        const а={хто:'людина',текст:'Поглянь',фото:[{ід:'ф1',дані:'AAAA'},{ід:'ф2',дані:'BBBB'}]};
+        ЧАТ_П=[а];
+        const активний=живийХідП(), кадри=[], міст=[], черга=[['ф1','ф2'],['ф2','ф1']];
+        const змінити=()=>{
+          if(window.__режимФото==='профіль')АКТИВНИЙ='інший-профіль';
+          else новийСценарій(true);
+          ЧАТ_П=[{хто:'людина',текст:'Інший чат',фото:[{ід:'ф1',дані:'CCCC'}]}];
+        };
+        let підготовлено=false;
+        фотоДоСторониП=async ф=>{
+          await Promise.resolve();
+          if(window.__режимФото==='підготовка'&&!підготовлено){підготовлено=true;змінити();}
+          return ф;
+        };
+        модельП_блоки=async (блоки,ім,п,заголовки)=>{
+          кадри.push(блоки.filter(б=>б.type==='image').map(б=>б.source.data));
+          заголовки.кадри={дійшло:кадри.at(-1).length};
+          if(кадри.length===1&&window.__режимФото==='перечитано')
+            ЧАТ_П=[{...а,фото:[{ід:'ф1',дані:'CCCC'}]}];
+          if(кадри.length===1&&['сценарій','профіль'].includes(window.__режимФото))змінити();
+          return [];
+        };
+        містП=async (_,вхід)=>{
+          if(!['розмова','відповідь'].includes(вхід.дія))return {};
+          міст.push(вхід.дія);
+          const іди=черга.shift();
+          return іди?{запити:[{вид:'фото_речі',фото:іди.map(n=>({ід:n,n})),модель:{}}]}:{кінець:true};
+        };
+        await викликРозмовиЯдромП(а,{},активний);
+        return {кадри,міст};
+      })()`);
+      const чинний=["чинний","перечитано"].includes(режим);
+      const очікувані=чинний?[["AAAA","BBBB"],["BBBB","AAAA"]]:
+        режим==="підготовка"?[]:[["AAAA","BBBB"]];
+      тест("Повтор фото · "+режим,JSON.stringify(результат.кадри)===JSON.stringify(очікувані)
+        && результат.міст.join()===(чинний?"розмова,відповідь,відповідь":"розмова"),результат);
+    }finally{дом.window.close();}
+  }
+}
+
 async function звіритиКодРечіДоФотоП(){
+  await звіритиКешКопійФото();
   розділ("#5873. Розмова: код її речі доходить до читача фото");
   const {дом, w, d, помилки} = сторінка({url: "https://mightyrochy.github.io/kod-shi-data/показ.html#міст=http://localhost:8787&т=tok-a1"});
-  const міст = (() => {
-    const п = require('child_process').spawn('python3', ['-u', '-c',
-      'import sys, json, bridge\n'
-      + 'from ядро.ситуація import з_json\n'
-      + 'from ядро import знання\n'
-      + 'for р in sys.stdin:\n'
-      + '    з = json.loads(р)\n'
-      + '    if з["ім"] == "закріплені":\n'
-      + '        речі = знання.закріплені_речі(з_json(з["дані"]))\n'
-      + '        вих = [{"ід": х.ід, "слот": х.слот, "фото_ід": х.фото_ід, "назва": х.назва, "чия": х.чия} for х in речі]\n'
-      + '    else:\n'
-      + '        вих = json.loads(bridge.виклик(з["ім"], json.dumps(з["дані"], ensure_ascii=False)))\n'
-      + '    print(json.dumps(вих, ensure_ascii=False), flush=True)'],
-      {cwd: __dirname, stdio: ['pipe', 'pipe', 'inherit']});
-    const чекають = [];
-    let буфер = '';
-    п.stdout.setEncoding('utf8');
-    п.stdout.on('data', ш => {
-      буфер += ш;
-      let і;
-      while ((і = буфер.indexOf('\n')) >= 0){ const р = буфер.slice(0, і); буфер = буфер.slice(і + 1); чекають.shift()(JSON.parse(р)); }
-    });
-    return {виклик: (ім, дані) => new Promise(в => { чекають.push(в); п.stdin.write(JSON.stringify({ім, дані}) + '\n'); }),
-            закрити: () => п.kill()};
-  })();
+  const міст = мостомПайтонаП();
   try {
     await чекатиСтарт(w);
     /* Записані відповіді Прогін-пачки-1012-3/ж1_робота_блуза_фото__1/VIDPOVIDI/обмін/00001.json і 00002.json */
@@ -1784,7 +2006,7 @@ async function звіритиКодРечіДоФотоП(){
     const нова = додано.речі_з_фото.find(р => р.ід === 'ф2');
     тест("Її річ має запис з опису одним запитом кодування, а попереднє фото не перечитане",
       нова?.мітки_речі?.description === опис && нова.мітки_речі.code.sleeve_length === 'wrist'
-      && нова.мітки_речі.code.print === 'none'
+      && нова.мітки_речі.code.print === 'unknown'   // «none» з тиші опису — «невідомо»
       && запитиФактів.length === 1 && запитиФактів[0].includes(опис) && запитиФактів[0].includes('=== CODEBOOK ===')
       && !/Answer only these fields/.test(запитиФактів[0])
       && додано.речі_з_фото.some(р => р.ід === 'ф1'), додано);
@@ -1801,7 +2023,7 @@ async function звіритиКодРечіДоФотоП(){
     const фактиФото = w.__фактиФото;
     w.__фактиФото = п => { запитиФактів.push(п);
       return JSON.stringify(/Answer only these fields/.test(п) ? {code: {print: 'none'}} : {code: {kind: 'dress', silhouette: 'fitted'}}); };
-    const сукні = await w.eval("речіЗФотоШаромП([{ід:'ф1', тип:'image/jpeg', дані:'AAAA', ширина:620, висота:970}], {own_items: власніРечіЯдраП()}, {речі_з_фото: []}, undefined, true)");
+    const сукні = await w.eval("речіЗФотоШаромП([{ід:'ф1', тип:'image/jpeg', дані:'AAAA', ширина:620, висота:970}], {own_items: власніРечіЯдраП()}, {речі_з_фото: []}, true)");
     const сукня = (сукні.речі_з_фото || []).find(р => р.слот === "сукня");
     тест("#6491: сукня з кадру, яку вона назвала, — її закріплена річ; решта шести речей кадру — не її",
          сукні.речі_з_фото.length === 6 && сукня?.чия === "моя" && сукня.закріплена === true
@@ -1830,56 +2052,264 @@ async function звіритиКодРечіДоФотоП(){
          && JSON.stringify(старіЙНові[1].item_type) === '["pumps","loafers"]'
          && JSON.stringify(старіЙНові[1].fabric) === '["leather","suede"]',
          старіЙНові);
-    const ключ = "дзеркало:речі:1:" + w.MirrorRoom.activeProfile();
-    const своєФото = "data:image/jpeg;base64,AAAA";
-    await w.писатиКв(ключ, {version: 1, closet: [{id: "own-1", name: "Моя блуза", image: своєФото,
-      slot: "top", hue: "лимонний"}, {id: "own-2", name: "Сорочка", image: своєФото, slot: "top"}], outfit: {sets: [[], []]}, saved: [], compare: {}});
-    w.Image = class { naturalWidth = 400; naturalHeight = 600; async decode(){} };
-    const дія = ім => d.querySelector('[data-ux="' + ім + '"]');
-    w.MirrorRoom.route("бібліотека");
-    дія("closet").click();
-    await чекатиНа(() => дія("rack-item"), "показати її збережену річ");
-    дія("rack-item").click();
-    await чекатиНа(() => дія("rack-describe"), "окрема згода на опис фото");
-    відповідьФото = JSON.stringify({items: [{photo: "ф1", name: "Shirt", kind: "shirt", slot: "top", description: опис, body_evidence: ["cuff"]}]});
-    const до = промптиФото.length;
-    for (let крок = 1; крок <= 2; крок++){
-      const кнопка = дія("rack-describe");
-      кнопка.click();
-      await чекатиНа(() => дія("rack-describe") && дія("rack-describe") !== кнопка, "зберегти запис гардеробу");
-    }
-    const [своя] = (await w.читатиКв(ключ)).closet;
-    тест("Гардероб зберігає запис і ручні дані, оновлення за описом не надсилає фото вдруге",
-         промптиФото.length === до + 1 && промптиФото[до].caption === своя.name && запитиФактів.length === 3
-         && своя.мітки_речі?.description === опис && своя.мітки_речі.code.sleeve_length === "wrist"
-         && своя.image === своєФото && своя.hue === "лимонний" && своя.id === "own-1", своя);
-    const flatDescription = "The pale yellow shirt has long sleeves with button cuffs.";
-    w.MirrorRoom.route("бібліотека");
-    дія("closet").click();
-    const hanger = () => d.querySelector('[data-ux="rack-item"][data-value="own-2"]');
-    await чекатиНа(hanger, "show hanger photo");
-    hanger().click();
-    await чекатиНа(() => дія("rack-describe")?.dataset.value === "own-2", "describe the shirt");
-    відповідьФото = JSON.stringify({items: [{photo: "ф1", name: "Shirt", kind: "shirt", slot: "top",
-      description: flatDescription, body_evidence: []}]});
-    const extract = w.__фактиФото;
-    w.__фактиФото = () => { throw Error("temporary failure"); };
-    const describe = async () => {
-      const button = дія("rack-describe");
-      button.click();
-      await чекатиНа(() => дія("rack-describe") && дія("rack-describe") !== button, "save wardrobe record");
-      return (await w.читатиКв(ключ)).closet[1].мітки_речі;
-    };
-    const flat = await describe();
-    w.__фактиФото = extract;
-    const refreshed = await describe();
-    тест("Після збою обробки опису гардероб пам’ятає відсутність орієнтирів і не вгадує зап’ясток",
-         !flat.code && flat.description === flatDescription && flat.raw.body_evidence?.length === 0 &&
-         refreshed.description === flatDescription && refreshed.code?.sleeve_length === "unknown" &&
-         refreshed.raw.code.sleeve_length === "wrist" && refreshed.code.print === "none" &&
-         refreshed.raw.body_evidence.length === 0 && промптиФото.length === до + 2, {flat, refreshed});
     тест("без винятків", помилки.length === 0, помилки);
   } finally { міст.закрити(); дом.window.close(); }
+}
+
+/* #6714: своя річ у гардеробі дістає запис сама — після «Додати», після обриву й одна на дві вкладки; у розмову й суд
+   іде цей запис, а фото вдруге не читають. Сховище — таке, яке пише чинна версія: речі без запису, з самим описом і
+   вже записана. Моделі підставлено, міст справжній. */
+async function звіритиЗаписСвоєїРечіП(){
+  розділ("#6714. Гардероб: додала — і запис уже є");
+  const міст = мостомПайтонаП(), idb = new IDBFactory(), вікна = [];
+  const поля = await міст.виклик("поля");
+  const фото = "data:image/jpeg;base64,AAAA";
+  const кодом = відоме => JSON.stringify({code: {...Object.fromEntries(поля.map(п => [п, "unknown"])), ...відоме},
+                                          basis: Object.fromEntries(Object.keys(відоме).map(п => [п, п === "kind" ? "shirt" : "silence"]))});
+  const зір = [], коди = [], замки = new Map();
+  let модельФото = async ({caption}) => JSON.stringify({items: [{photo: "ф1", name: "item", kind: "shirt", slot: "top",
+    description: "A plain shirt named " + caption + ".", body_evidence: []}]});
+  let модельКоду = async () => кодом({kind: "shirt", material: ["cotton"]});
+  /* замок вкладок, спільний для всіх вікон, як у браузері */
+  const locks = {request(ім, дія){ const крок = (замки.get(ім) || Promise.resolve()).then(дія);
+    замки.set(ім, крок.catch(() => {})); return крок; }};
+  const відкрити = async (база = idb, зЗамком = true) => {
+    const {w, d, помилки} = сторінка({url: "https://mightyrochy.github.io/kod-shi-data/показ.html#міст=http://localhost:8787&т=tok-a1", idb: база});
+    вікна.push(w);
+    if (зЗамком) Object.defineProperty(w.navigator, "locks", {value: locks, configurable: true});
+    w.__міст = (ім, дані) => міст.виклик(ім, дані);
+    w.__зір = async п => { const з = JSON.parse(п); зір.push(з.caption); return модельФото(з); };
+    w.__код = async п => { коди.push(п); return модельКоду(п); };
+    w.Image = class { naturalWidth = 400; naturalHeight = 600; async decode(){} };
+    w.HTMLCanvasElement.prototype.getContext = () => ({fillRect(){}, drawImage(){}});
+    w.HTMLCanvasElement.prototype.toDataURL = () => фото;
+    w.eval("ПРОФІЛЬ_СТВОРЕНО = true; МІСТ_П.токен = 'tok-a1'; містП = (ім, дані) => window.__міст(ім, дані);"
+      + "модельРукиП = (...а) => window.__зір(...а); модельМовиП = (...а) => window.__код(...а);");
+    await чекатиСтарт(w);
+    const ключ = "дзеркало:речі:1:" + w.MirrorRoom.activeProfile();
+    return {w, d, помилки, ключ, шафа: async () => (await w.читатиКв(ключ)).closet,
+      гардероб: async () => { await w.MirrorRoom.openScreen("closet"); return d.getElementById("mirror-extras"); },
+      рядок: ід => d.querySelector('[data-own-record="' + ід + '"]')?.textContent};
+  };
+  /* умова читає сховище, тож чекаємо й на неї саму */
+  const дочекатись = async (умова, опис) => {
+    for (const кінець = Date.now() + 8000; Date.now() < кінець; await пауза(25)) if (await умова()) return;
+    тест("Не дочекались", false, опис);
+  };
+  const готова = р => р?.мітки_речі?.code?.kind === "shirt";
+  try {
+    const а = await відкрити();
+    const записана = {id: "own-3", name: "Записана", image: фото, slot: "top", hue: "", мітки_речі:
+      {description: "old", slot: "top", code: {kind: "blouse", print: "none"}, raw: {}}};
+    await а.w.писатиКв(а.ключ, {version: 1, revision: "r1", saved: [], compare: {left: null, right: null, decision: ""},
+      outfit: {name: "", side: 0, sets: [[], []], id: ""}, closet: [
+        {id: "legacy-1", name: "Стара сорочка", image: фото, slot: "top", hue: "лимонний"},
+        {id: "own-2", name: "Описана", image: фото, slot: "top", мітки_речі: {description: "A described shirt.", slot: "top",
+          raw: {photo_kind: "shirt", body_evidence: []}}},
+        записана, {id: "sku-1@shop", name: "Каталожна", catalog: true, shop: "Shop", image: "", slot: "top"}]});
+    const екран = await а.гардероб();
+    await а.w.MirrorOwnRecord.wake();
+    тест("Доки вона не бачила рядка про фото, старі речі моделі не йдуть, а картка каже, що опису ще нема",
+         !зір.length && !коди.length && а.рядок("legacy-1") === "Опису ще нема" && а.рядок("own-3") === "У гардеробі", [зір, екран.textContent]);
+    а.d.querySelector('[data-ux="rack-new-own"]').click();
+    await чекатиНа(() => а.d.getElementById("rack-own-form"), "форма своєї речі");
+    const текстФорми = а.d.getElementById("rack-own-form").textContent;
+    а.w.MirrorRoom.close();
+    await а.w.MirrorOwnRecord.wake();
+    тест("Форма каже про фото до «Додати», а закрита форма нічого не відправляє",
+         текстФорми.includes("Стилістка побачить фото, щоб описати річ.") && !зір.length && !коди.length, текстФорми);
+
+    let пустити;
+    const звичайний = модельФото;
+    модельФото = async з => { await new Promise(так => { пустити = так; }); return звичайний(з); };
+    const додати = async (вікно, назва, зФото, закрити = false) => {
+      await вікно.гардероб();
+      вікно.d.querySelector('[data-ux="rack-new-own"]').click();
+      await чекатиНа(() => вікно.d.getElementById("rack-own-form"), "форма");
+      const ф = вікно.d.getElementById("rack-own-form"), брати = вікно.w.FormData.prototype.get;
+      ф.elements.name.value = назва; ф.elements.slot.value = "top";
+      вікно.w.FormData.prototype.get = function(ім){ return ім === "image" ? (зФото ? {size: 9, type: "image/png"} : null) : брати.call(this, ім); };
+      вікно.w.URL.createObjectURL = () => "blob:x"; вікно.w.URL.revokeObjectURL = () => {};
+      ф.requestSubmit();
+      if (закрити) вікно.w.MirrorRoom.close();
+      await чекатиНа(() => !вікно.d.getElementById("mirror-sheet").open, "форму закрито");
+      вікно.w.FormData.prototype.get = брати;
+    };
+    await додати(а, "Нова сорочка", true);
+    await чекатиНа(() => пустити, "фото пішло моделі");
+    const [нова] = await а.шафа();
+    тест("Після «Додати» річ одразу в гардеробі, а модель ще працює",
+         нова.name === "Нова сорочка" && !нова.мітки_речі && а.рядок(нова.id) === "Описується…" && зір.join() === "Нова сорочка", [нова, зір]);
+    const показана = а.d.querySelector('[data-own-record="' + нова.id + '"]'), редакція = (await а.w.читатиКв(а.ключ)).revision;
+    модельФото = звичайний; пустити();
+    await дочекатись(async () => (await а.шафа()).slice(0, 3).every(готова), "записи без другого дотику");
+    await чекатиНа(() => показана.textContent === "У гардеробі", "картка готова");
+    const після = await а.w.читатиКв(а.ключ);
+    тест("Запис з'явився без другого дотику; старі речі дістали його теж, а записаної не чіпали",
+         після.closet.slice(0, 3).every(готова) && JSON.stringify(після.closet[3]) === JSON.stringify(записана)
+         && зір.join() === "Нова сорочка,Стара сорочка" && коди.length === 3 && !після.closet[4].мітки_речі, [зір, коди.length, після.closet]);
+    тест("Її назва, вид і барва лишились, редакція гардероба й плитка — ті самі",
+         після.closet[1].name === "Стара сорочка" && після.closet[1].hue === "лимонний" && після.closet[1].slot === "top"
+         && після.revision === редакція && показана.isConnected, після.closet[1]);
+
+    /* без фото: лише назва й вид; «звичайне» моделі фактом не стає */
+    await додати(а, "Льняна сорочка", false);
+    await дочекатись(async () => (await а.шафа())[0].мітки_речі, "запис без фото");
+    const [безФото] = await а.шафа();
+    тест("Без фото запис — з назви та виду, решта невідома",
+         зір.length === 2 && безФото.мітки_речі.description === "Льняна сорочка. Верх." && безФото.мітки_речі.code.material === "unknown"
+         && безФото.мітки_речі.slot === "top", безФото.мітки_речі);
+
+    await додати(а, "Кинута форма", true, true);
+    await дочекатись(async () => { const [р] = await а.шафа(); return р.name === "Кинута форма" && готова(р); }, "річ із закритої форми");
+    тест("Закрила аркуш одразу після «Додати», поки фото читається, — річ однаково в гардеробі", зір.length === 3, зір);
+    зір.pop();
+
+    /* обрив після опису: фото вдруге не йде */
+    модельКоду = () => new Promise(() => {});
+    await додати(а, "Обірвана", true);
+    await дочекатись(async () => (await а.шафа())[0].мітки_речі?.description, "опис збережено до обриву");
+    а.w.close(); замки.clear();
+    модельКоду = async () => кодом({kind: "shirt", sleeve_length: "wrist"});
+    const доПовтору = зір.length, б = await відкрити();
+    await б.w.MirrorOwnRecord.wake();
+    await дочекатись(async () => готова((await б.шафа())[0]), "запис після повторного відкриття");
+    тест("Закрила сторінку — запис доробився при наступному відкритті, фото вдруге не йшло", зір.length === доПовтору, зір);
+    const дороблено = (await б.шафа())[0].мітки_речі;
+    тест("Опис до обриву пам'ятає, що орієнтирів тіла на фото не було: довжина рукава невідома",
+         дороблено.code.sleeve_length === "unknown" && дороблено.raw.code.sleeve_length === "wrist", дороблено);
+
+    /* модель недоступна: річ є, спроб не лічено, повертається мережа — доробляється */
+    модельФото = () => { throw б.w.eval("new ЗбійМоделіП('ліміт_доби', 429, 'model · http=429')"); };
+    await додати(б, "Без моделі", true);
+    await чекатиНа(() => б.d.querySelector("[data-own-record]")?.textContent === "Опису ще нема", "картка без опису");
+    const чекає = (await б.шафа())[0];
+    модельФото = звичайний;
+    б.w.dispatchEvent(new б.w.Event("online"));
+    await дочекатись(async () => готова((await б.шафа())[0]), "запис, коли модель повернулась");
+    тест("Модель недоступна — річ у гардеробі без опису, а коли модель знову є, запис доробився",
+         чекає.name === "Без моделі" && !чекає.recordTry && !чекає.мітки_речі, чекає);
+
+    /* збій однієї речі не тримає іншої */
+    модельФото = async з => { if (з.caption === "Вада") return '{"items": []}'; return звичайний(з); };
+    await додати(б, "Вада", true);
+    await додати(б, "Сусідня", true);
+    await дочекатись(async () => { const [с, в] = await б.шафа(); return готова(с) && в.recordTry; }, "сусідня записана");
+    const вада = (await б.шафа())[1];
+    тест("Збій однієї речі лишає її на потім і не тримає іншої", вада.recordTry.count === 1 && !вада.мітки_речі, вада);
+
+    /* дві вкладки: одна пише, друга бачить готове */
+    модельФото = звичайний;
+    const в = await відкрити();
+    const доДвох = [зір.length, коди.length];
+    await додати(б, "Спільна", true);
+    await Promise.all([б.w.MirrorOwnRecord.wake(), в.w.MirrorOwnRecord.wake()]);
+    await дочекатись(async () => готова((await б.шафа())[0]), "спільна річ");
+    await в.w.MirrorOwnRecord.wake();
+    тест("Дві вкладки не пишуть двічі", зір.length === доДвох[0] + 1 && коди.length === доДвох[1] + 1, [доДвох, зір.length, коди.length]);
+
+    /* образ під річ із гардероба */
+    const [своя] = await в.шафа(), кадрів = зір.length;
+    await в.гардероб();
+    const кнопка = [...в.d.querySelectorAll('[data-ux="rack-item"]')].find(п => п.textContent.includes("Спільна"));
+    кнопка.click();
+    await чекатиНа(() => в.d.querySelector('[data-ux="rack-ask-look"]'), "дія на картці");
+    в.d.querySelector('[data-ux="rack-ask-look"]').click();
+    await чекатиНа(() => в.w.eval("ФОТО_ВКЛАДЕНІ_П.length") === 1, "річ у розмові");
+    const запити = [];
+    в.w.__розмова = async з => { запити.push(з); return {текст: JSON.stringify({reply: "Гаразд.", need: "case", facts: {}, stages: [],
+      named_items: [], story: [], app_action: {intent: "not_requested"}})}; };
+    в.w.eval("відповідьМоделіЯдруП = з => window.__розмова(з)");
+    тест("Слова в полі називають її річ", в.d.getElementById("чат-поле").value === "Збери образ під мою річ «Спільна».",
+         в.d.getElementById("чат-поле").value);
+    await в.w.eval("слатиЧатП()");
+    const ситуація = JSON.parse(в.w.eval("JSON.stringify(ситуаціяЯдраП())"));
+    const [річ] = ситуація?.сказала?.речі_з_фото?.значення || [];
+    const тіло = JSON.parse(запити[0].модель.messages[0].content);
+    тест("У розмову йде готовий запис поруч із кадром, а не нове читання фото",
+         зір.length === кадрів && річ?.з_гардероба === своя.id && річ.закріплена === true
+         && JSON.stringify(річ.мітки_речі) === JSON.stringify(своя.мітки_речі) && (запити[0].фото || []).map(к => к.ід).join() === річ.ід
+         && тіло.her_wardrobe_items?.[0]?.photo === річ.ід, {річ, фото: запити[0].фото, речі: тіло.her_wardrobe_items});
+    const закріплені = await міст.виклик("закріплені", ситуація);
+    тест("Збирання бере її річ із цього запису", закріплені.length === 1 && закріплені[0].слот === "верх" && закріплені[0].чия === "моя", закріплені);
+    const збережена = в.w.eval("JSON.stringify(реплікаЗФотоП(ЧАТ_П.find(р => р.фото)).фото[0].річ)");
+    тест("Після перезавантаження репліка пам'ятає, що річ із гардероба", JSON.parse(збережена).id === своя.id && JSON.parse(збережена).звідки === "гардероб", збережена);
+
+    /* без замка браузера двічі не записано: друга відповідь на вже записану річ відпадає */
+    const база = new IDBFactory(), г = await відкрити(база, false);
+    await г.w.писатиКв(г.ключ, {version: 1, describeNotice: true, saved: [], compare: {}, outfit: {sets: [[], []]},
+      closet: [{id: "own-9", name: "Одна", image: "", slot: "top"}]});
+    const ґ = await відкрити(база, false);
+    let номер = 0;
+    модельКоду = async () => { const мій = ++номер; await new Promise(так => setTimeout(так, мій * 40));
+      return кодом({kind: мій === 1 ? "shirt" : "blouse"}); };
+    await Promise.all([г.w.MirrorOwnRecord.wake(), ґ.w.MirrorOwnRecord.wake()]);
+    await дочекатись(async () => (await г.шафа())[0].мітки_речі, "запис без замка");
+    await new Promise(так => setTimeout(так, 150));
+    тест("Без замка браузера записаної речі вдруге не переписано", готова((await г.шафа())[0]), (await г.шафа())[0].мітки_речі.code.kind);
+    тест("без винятків", [а, б, в, г, ґ].every(x => !x.помилки.length), [а, б, в, г, ґ].map(x => x.помилки));
+  } finally { міст.закрити(); вікна.forEach(w => w.close()); }
+}
+
+async function звіритиКешКопійФото(){
+  const {дом,w}=сторінка({url:"https://mightyrochy.github.io/kod-shi-data/показ.html"});
+  try{
+    const р=await w.eval(`(async()=>{
+      const префікс='A'.repeat(24);
+      const перше={ід:'ф1',тип:'image/jpeg',дані:префікс+'AAAA',ширина:1000,висота:1000};
+      const друге={...перше,ід:'ф2',дані:префікс+'BBBB'};
+      const рівне={...перше,ід:'ф3'};
+      let виклики=0, збій=false;
+      _зменшитиБ64П=async (дані,тип,сторона)=>{
+        виклики++;
+        await Promise.resolve();
+        if(збій)throw Error('синтетичний збій');
+        return {дані:дані.slice(-4)+тип.slice(-3)+сторона,тип:'image/jpeg',ширина:сторона,висота:сторона};
+      };
+      const пара=await Promise.all([перше,друге,рівне].map(ф=>фотоДоСторониП(ф,768)));
+      const післяПари=виклики;
+      const менша=await фотоДоСторониП(перше,512);
+      const png=await фотоДоСторониП({...рівне,тип:'image/png'},768);
+      const повтор=await фотоДоСторониП(перше,768);
+      const післяПовтору=виклики;
+      const зіпсоване={...перше,дані:префікс+'CCCC'};
+      збій=true;
+      const fallback=await Promise.all([зіпсоване,{...зіпсоване,ід:'ф4'}].map(ф=>фотоДоСторониП(ф,768)));
+      збій=false;
+      const відновлено=await фотоДоСторониП(зіпсоване,768);
+      for(let i=0;i<12;i++)await фотоДоСторониП({...перше,дані:префікс+i},768);
+      const передВитісненням=виклики;
+      await фотоДоСторониП(перше,768);
+      const витіснено=виклики===передВитісненням+1;
+      const велике={...перше,дані:'A'.repeat(1024*1024+1)};
+      const передВеликим=виклики;
+      const великийРезультат=await Promise.all([велике,{...велике,ід:'ф5'}].map(ф=>фотоДоСторониП(ф,768)));
+      const великийПовтор=await фотоДоСторониП(велике,768);
+      return {пара,післяПари,менша,png,повтор,післяПовтору,fallback,відновлено,витіснено,
+        одинВеликий:виклики===передВеликим+1 && великийРезультат.map(ф=>ф.ід).join()==='ф1,ф5'
+          && великийПовтор.дані===великийРезультат[1].дані};
+    })()`);
+    тест("Кеш фото розрізняє байти й повертає ід кожного кадру",
+      р.пара.map(ф=>ф.ід+":"+ф.дані).join()==="ф1:AAAApeg768,ф2:BBBBpeg768,ф3:AAAApeg768" && р.післяПари===2,р.пара);
+    тест("Повтор фото використовує копію для того самого MIME і сторони",
+      р.менша.дані==="AAAApeg512" && р.png.дані==="AAAApng768" && р.повтор.дані==="AAAApeg768" && р.післяПовтору===4,р);
+    тест("Збій копії повертає кожен оригінал і дозволяє повторити перетворення",
+      р.fallback.map(ф=>ф.ід).join()==="ф1,ф4" && р.fallback.every(ф=>ф.дані.endsWith("CCCC"))
+      && р.відновлено.дані==="CCCCpeg768",р.fallback);
+    тест("Недавній кеш витісняє записи й повторно використовує велику копію",р.витіснено && р.одинВеликий);
+    /* #6725: сторону кожного кадру називає ядро (`запит.сторони_кадрів`), показ зменшує до неї */
+    const сторони=JSON.parse(await w.eval(`(async()=>{
+      const названі=[];
+      фотоРозмовиП=()=>['ф1','ф2'].map(ід=>({ід,тип:'image/jpeg',дані:'AAAA'}));
+      фотоДоСторониП=async(ф,сторона)=>{названі.push([ф.ід,сторона]);return ф;};
+      модельП_блоки=async()=>'';
+      await відповідьМоделіЯдруП({вид:'розмова',модель:{messages:[{content:'запит'}],max_tokens:10},
+        фото:[{n:'ф1',ід:'ф1',сторона:384},{n:'ф2',ід:'ф2',сторона:768}]});
+      return JSON.stringify(названі);
+    })()`));
+    тест("Кадр її фото зменшується до сторони, яку назвало ядро",
+      JSON.stringify(сторони)==='[["ф1",384],["ф2",768]]',сторони);
+  }finally{дом.window.close();}
 }
 
 async function звіритиДеньОцінки(){
@@ -2025,7 +2455,8 @@ async function звіритиПриміркуЗМертвимФото(){
       w.createImageBitmap = async () => ({width: 1000, height: 1500, close(){}});
       w._мертві = мертві; w._тіло422 = тіло422; w._СИРИЙ = СИРИЙ;
       /* затримка повтору мосту (2 с) у тесті зайва: відповідь заглушки не залежить від часу */
-      w.eval(`{ const _чекати = setTimeout; setTimeout = (ф, мс, ...а) => _чекати(ф, мс >= 1000 ? 0 : мс, ...а); }
+      w.eval(`window._паузи = []; { const _чекати = setTimeout; setTimeout = (ф, мс, ...а) => {
+          if (мс === 2000) _паузи.push(мс); return _чекати(ф, мс >= 1000 ? 0 : мс, ...а); }; }
         читатиКв = async () => new Blob(['photo'], {type:'image/jpeg'});
         блобВБазу = async () => ({тип:'image/jpeg', дані:'AAAA', ширина:40, висота:60});
         фотоДоСторониП = async ф => ф;
@@ -2044,7 +2475,7 @@ async function звіритиПриміркуЗМертвимФото(){
       await w.eval('приміряти(0)');
       const запити = w.eval('_запити.map(з => ({...з}))');
       const мост = w.eval('_мостПримірки.map(в => JSON.parse(JSON.stringify(в)))');
-      return {запити, мост, збої: w.eval('JSON.stringify(ЖУРНАЛ_ЗБОЇВ_ЖІНЦІ_П.slice(-1))'), діагноз: w.eval('ЗБ.діагноз.slice()'), код: w.eval('показПриміркиП(0).код'), примірка: w.eval('JSON.parse(JSON.stringify(П.картки[0].примірка))'),
+      return {паузи: w.eval('_паузи.length'), запити, мост, збої: w.eval('JSON.stringify(ЖУРНАЛ_ЗБОЇВ_ЖІНЦІ_П.slice(-1))'), діагноз: w.eval('ЗБ.діагноз.slice()'), код: w.eval('показПриміркиП(0).код'), примірка: w.eval('JSON.parse(JSON.stringify(П.картки[0].примірка))'),
               картинка: w.eval('П.картки[0].картинка'), помилки: w.eval('ЖУРНАЛ_ЗБОЇВ_ЖІНЦІ_П.length')};
     } finally { дом.window.close(); }
   };
@@ -2065,6 +2496,10 @@ async function звіритиПриміркуЗМертвимФото(){
       && JSON.stringify(мостОстанній.без_фото.map(х => х.назва).sort())
          === JSON.stringify(РЕЧІ.filter((_, і) => мертві.includes(і)).map(х => х.назва).sort())
       && р.примірка.речей === живі.length && р.примірка.без_фото.length === мертві.length, [мостОстанній, р.примірка]);
+    /* перший виклик повторюється раз із паузою (фото могло не дійти випадково), пробні — ні повтору, ні паузи */
+    if (мертві.length === 1)
+      тест('…викликів: перший, його повтор і по одній пробі на адресу до мертвої; пауза одна',
+        р.запити.length === 2 + мертві[0] + 1 && р.паузи === 1, [р.запити.length, р.паузи]);
   }
   /* усі фото речей мертві, її власних нема — примірка була б не про ці речі: скасовано, без жодного платного виклику */
   const всі = await прогін(адреси);
@@ -2256,7 +2691,96 @@ async function звіритиЗбійМоделіНаШляхах(){
   } finally { ядро.закрити(); дом.window.close(); }
 }
 
+async function звіритиДавнюПлиткуОбразу(){
+  const idb = new IDBFactory();
+  const url = "https://mightyrochy.github.io/kod-shi-data/показ.html";
+  const а = сторінка({url,idb}), б = сторінка({url,idb});
+  try{
+    await чекатиСтарт(а.w);
+    await чекатиСтарт(б.w);
+    await б.w.eval("ПРОФІЛЬ_СТВОРЕНО=true; оновитиБібліотеку()");
+    const плиткаЗІнструмента = ід => б.w.eval(`(async()=>{
+      const відповідь=await інструментомП({name:'looks',args:{id:${JSON.stringify(ід)}}},{});
+      const картка=карткаІнструментаП(JSON.parse(JSON.stringify(відповідь)));
+      return {відповідь, плиток:картка.querySelectorAll('.біб-образ').length,
+        фото:картка.querySelector('img')?.src.slice(-4), випадок:картка.querySelector('small')?.textContent};
+    })()`);
+    await а.w.eval(`ПРОФІЛЬ_СТВОРЕНО=true;
+      П={прогін:новийІдПрогону(),знімок:{вхід:{}},картки:['перша','стара'].map((ід,позиція)=>карткаЯдраНаЕкранП({
+        рука:позиція+1,позиція,запис_заміни:{},суд:{носії_основи:[ід]},речі:[{ід,назва:ід,слот:'сукня'}]
+      }))};
+      П.випадок_рядок='Випадок · Давній підпис';
+      П.картки[1].етапи.повернення={символів:27};
+      П.картки[1].картинка='data:image/jpeg;base64,QUFB';
+      рендер(); показатиОбраз(1); ЗАПИС_ОБРАЗУ_П`);
+    const ід = а.w.eval("П.прогін+'#1'");
+    const порожнійКеш = await плиткаЗІнструмента(ід);
+    тест("Відкриття через looks заповнює плитку навіть після порожнього переліку",
+      порожнійКеш.плиток===1 && порожнійКеш.фото==="QUFB" && порожнійКеш.випадок?.includes("Давній підпис")
+      && JSON.stringify(порожнійКеш.відповідь)===JSON.stringify({tool:"looks",done:true,відкрито:true,looks:[ід]}),порожнійКеш);
+    await б.w.eval("оновитиБібліотеку();");
+    б.w.eval("П=null;");
+    const плитка = б.d.getElementById("біб-образ-1");
+    const заміна = await а.w.eval(`
+      перекладачкаКарткиЯдраП=()=>false;
+      містП=async (_,дані)=>{
+        if(дані.дія!=='заміна'||дані.вхід.прибрати!=='стара')throw Error('не та заміна');
+        const к={...П.картки[1].ядро,вирок:'новий-образ',суд:{носії_основи:['заміна']},
+          речі:[{ід:'заміна',назва:'Біла сукня',слот:'сукня'}],речення:{text:[{says:'Тепер біла сукня.',about:{}}]}};
+        return {кінець:true,картки:[к]};
+      };
+      замінитиРічП(1,'стара',{})`);
+    тест("Заміна у вкладці А записана справжнім шляхом", заміна==="замінено", заміна);
+    await а.w.eval(`П.випадок_рядок='Випадок · Чинний підпис';
+      П.картки[1].етапи.повернення={символів:27}; П.картки[1].картинка='data:image/jpeg;base64,QkJC';
+      (async()=>{
+        await зберегтиОбраз();
+        const [запис]=await усіОбрази();
+        await tx(await дб(),'образи','readwrite',s=>s.put({...запис,час:'2000-01-01T00:00:00.000Z'},запис.ключ));
+      })()`);
+    плитка.click();
+    await чекатиНа(()=>б.w.eval("!!П"), "відкрито стару плитку");
+    await б.w.eval("ЗАПИС_ОБРАЗУ_П");
+    const записи = await а.w.eval("усіОбрази()");
+    const побачено = б.w.eval("JSON.stringify(П.картки[1])");
+    const чинна = записи[0].П.картки[1];
+    const картка = JSON.parse(побачено);
+    тест("Стара плитка відкриває чинну позицію й зберігає заміну",
+      картка.речі[0].id==="заміна" && чинна.речі[0].id==="заміна"
+      && JSON.stringify(картка.етапи.суд)===JSON.stringify(чинна.етапи.суд)
+      && б.d.getElementById("к-1").textContent.includes("Тепер біла сукня.")
+      && записи[0].час > "2000-01-01T00:00:00.000Z",
+      {відкрито: картка.речі[0].id, збережено: чинна.речі[0].id, опис: картка.опис, час: записи[0].час});
+    const застарілийКеш = await плиткаЗІнструмента(ід);
+    тест("Копія результату looks показує чинний підпис і кадр за тією самою адресою",
+      застарілийКеш.плиток===1 && застарілийКеш.фото==="QkJC" && застарілийКеш.випадок?.includes("Чинний підпис")
+      && застарілийКеш.відповідь.looks[0]===ід,застарілийКеш);
+    const неправильна = await б.w.eval("відкритиОбразЗаІдП(П.прогін+'#01')");
+    тест("Відкриття приймає лише канонічну позицію",неправильна===null);
+    const перехід = await б.w.eval(`(async()=>{
+      let відпустити; ЗАПИС_ОБРАЗУ_П=new Promise(р=>відпустити=р);
+      const відкриття=відкритиОбразЗаІдП(П.прогін+'#0');
+      режим('сценарій'); відпустити();
+      return [await відкриття,режимЕкрана()];
+    })()`);
+    тест("Затримане відкриття не скасовує новий перехід",перехід[0]===false && перехід[1]==="сценарій",перехід);
+    const плиткаПередЗняттям = б.d.getElementById("біб-образ-1");
+    await а.w.eval("(async()=>tx(await дб(),'образи','readwrite',s=>s.delete(П.прогін)))()");
+    б.w.eval("П=null");
+    плиткаПередЗняттям.click();
+    await новаЧергаОбразів(б.w);
+    тест("Стара плитка видаленого запису не відтворює його",
+      б.w.eval("П===null") && (await а.w.eval("усіОбрази()")).length===0);
+  }finally{а.дом.window.close();б.дом.window.close();}
+}
+async function новаЧергаОбразів(w){
+  await відпустити();
+  await w.eval("ЗАПИС_ОБРАЗУ_П");
+  await w.eval("(async()=>tx(await дб(),'образи','readonly',s=>s.getAll()))()");
+}
+
 async function звіритиПорядокКартокЯдраП(){
+  await звіритиДавнюПлиткуОбразу();
   розділ("ПОРЯДОК КАРТОК ЯДРА — ЗА ПОЗИЦІЄЮ, А НЕ ЗА ПРИХОДОМ (ж8_зима: рука 1 — «Третій образ»)");
   /* Ядро ставить руки на позиції перестановкою за сідом (`ядро/протокол.py`, `_відповідь`), а руки 3–4 без каталогу
      приходять першими. Запис брав картки в порядку приходу, тож рука 1 з позиції 0 ставала третьою. */
@@ -2379,6 +2903,269 @@ async function звіритиРядокУмовП(){
 /* ОДИН ШАР ПОКАЗУ (#6452): оболонка — єдине місце «де жінка зараз». Перехід — одна функція: спершу стан, потім
    малювання, потім шухляда; запізніле завершення дії не перекидає з екрана, куди жінка пішла; вузол «Зберегти й
    продовжити» один і не в аркуші; «Для добору додай…» видно на головному. Телефон — шухляда розмови згортається. */
+async function звіритиФотоЗнімка(){
+  розділ("Фото власної речі зі знімка її прогону");
+  for (const [old, other] of [['QUFB','QkJC'],['QkJC','QUFB']]) {
+    for (const source of ['original','empty','missing','broken']) {
+      const {w,d,помилки}=сторінка();
+      try {
+        await чекатиСтарт(w);
+        await w.eval("створитиПрофіль()");
+        const R=w.MirrorRoom, rack=w.Rack, key="дзеркало:речі:1:"+R.activeProfile();
+        const button=name=>d.querySelector('[data-ux="'+name+'"]');
+        await w.писатиКв(key,{version:1,closet:[{id:'own-1',name:'Свій жакет',slot:'coat'}],saved:[],outfit:{id:"",side:0,name:"",sets:[[],[]]},compare:{left:null,right:null,decision:""}});
+        const chat=value=>[{фото:[{ід:'ф1',тип:'image/jpeg',дані:value}]}];
+        w.eval("ПРОФІЛЬ_СТВОРЕНО=true;ЧАТ_П="+JSON.stringify(chat(old))+";П={в:'ПОКАЗ-V1',профіль:'Тест',розклад:'1',прогін:'A',картки:[карткаЯдраНаЕкранП({рука:1,речі:[{ід:'coat@fixture.invalid',назва:'Жакет',ціна:1200,слот:'верхній_шар'},{ід:'її-ф1',власна:true,фото_ід:'ф1',назва:'Блуза',слот:'верх'}]})]}");
+        if(source!=='missing')w.eval("П.сценарій_знімок="+JSON.stringify({чат:source==='empty'?[]:source==='broken'?{}:chat(old)}));
+        await w.eval("(async()=>{const db=await дб();await tx(db,'образи','readwrite',s=>s.put({ключ:'A',час:new Date().toISOString(),випадок:'Тест',П},'A'));П=null;})()");
+        w.eval("ЧАТ_П="+JSON.stringify(chat(other)));
+        if(!await w.eval("відкритиОбразЗаІдП('A#0')")){
+          тест([source,old,other].join(' / '),false,'Не відкрився A');
+          continue;
+        }
+        let card;
+        try { card=w.eval("речіДляПоказуП(П.картки[0])[1].фото"); }
+        catch(err){ тест([source,old,other].join(' / '),false,err.message); continue; }
+        await rack.substituteNative('0|0');
+        const add=(await rack.chatActions()).find(x=>x.назва.includes('Додати до образу')&&x.назва.includes('Свій жакет'));
+        await rack.runAction(add.ід);
+        button('rack-accept-replacement').click();
+        await чекатиНа(()=>R.currentExtra()==='manual-look','Прийняти');
+        button('rack-save-chosen').click();
+        await чекатиНа(()=>d.getElementById('rack-save-form'),'Форма');
+        const form=d.getElementById('rack-save-form');
+        form.elements.name.value='Контроль';
+        form.requestSubmit();
+        await чекатиНа(()=>button('rack-saved'),'Збережено');
+        button('rack-saved').click();
+        await чекатиНа(()=>R.currentExtra()==='saved','Відкрито');
+        const saved=(await w.читатиКв(key)).saved[0].things.find(p=>p.name==='Блуза');
+        const expected=source==='original'?'data:image/jpeg;base64,'+old:'';
+        const rendered=d.querySelector('#mirror-extras [aria-label="Блуза"] img')?.getAttribute('src')||'';
+        тест([source,old,other].join(' / '),(card||'')===expected&&saved.image===expected&&rendered===expected&&saved.owned===true&&!помилки.length,
+          {card,image:saved.image,rendered,expected,помилки});
+      } finally {w.close();}
+    }
+  }
+}
+
+async function звіритиПриміркуЗнімка(){
+  розділ("Примірка належить початковому прогону");
+  for(const режим of ["original","source-late","missing","pack","profile","screen","prompt","return","previous","failed","replace","card"]){
+    const {дом,w,помилки}=сторінка();
+    try{
+      await чекатиСтарт(w);
+      await w.eval("створитиПрофіль()");
+      w.__режим=режим;
+      w.eval(`
+        const знімокФото = дані => [{фото:[{ід:'ф1',тип:'image/jpeg',дані}]}];
+        const прогінФото = дані => ({в:'ПОКАЗ-V1',прогін:дані,картки:[{рука:1,речі:[
+          {id:'її-ф1',назва:'Блуза',власна:true,фото_ід:'ф1'}]}],
+          сценарій_знімок:{чат:знімокФото(дані),паспорт:{макіяж:{рівень:'нюд'}}}});
+        var початковий = П = прогінФото('QUFB');
+        var інший = прогінФото('QkJC');
+        ЧАТ_П=знімокФото('QkJC');
+        if(__режим==='missing') delete П.сценарій_знімок;
+        if(['previous','failed','replace','card'].includes(__режим)){
+          П.картки[0].картинка='data:image/jpeg;base64,T0xE';
+          П.картки[0].примірка={речей:7,без_фото:['Попередня річ']};
+          П.картки[0].етапи={повернення:{старе:true}};
+        }
+        window.__міст=[]; window.__запити=[]; window.__записи=[]; window.__фотоключі=[];
+        window.__збережені=[]; window.__малювання=[];
+        читатиКв=async ключ=>{ __фотоключі.push(ключ); return new Blob(['photo'],{type:'image/jpeg'}); };
+        блобВБазу=async()=>{
+          if(__режим==='pack') П=інший;
+          if(__режим==='source-late') П.сценарій_знімок={чат:знімокФото('QkJC'),паспорт:{макіяж:{рівень:'яскравий'}}};
+          if(__режим==='profile') АКТИВНИЙ='інший-профіль';
+          if(__режим==='screen') Екран.змінити({додатковий:'wardrobe'});
+          return {тип:'image/jpeg',дані:'Q0ND',ширина:40,висота:60};
+        };
+        фотоДоСторониП=async ф=>ф;
+        підготуватиПоверненняП=()=>null;
+        містП=async (ім,вхід)=>{
+          __міст.push(вхід);
+          if(__режим==='prompt') П=інший;
+          return {промпт:JSON.stringify({makeup:вхід.макіяж})};
+        };
+        модельЗадачіП=async (блоки,_а,_б,_в,заголовки)=>{
+          __запити.push(блоки);
+          заголовки.кадри={дійшло:блоки.filter(б=>б.type==='image').length};
+          if(__режим==='replace'){
+            скинутиКадрПриміркиП(початковий.картки[0]);
+            початковий.картки[0].речі=[{id:'друга',назва:'Заміна'}];
+          }
+          if(__режим==='previous') Екран.змінити({додатковий:'wardrobe'});
+          if(__режим==='failed'){ Екран.змінити({додатковий:'wardrobe'}); throw new Error('synthetic_failure'); }
+          if(__режим==='card') початковий.картки[0]={речі:[{id:'друга',назва:'Заміна'}]};
+          return [{type:'image',source:{media_type:'image/jpeg',data:'RERE'}}];
+        };
+        розмір_картинки=async()=>({ширина:40,висота:60});
+        повернутиЛюдинуП=async (_підготовка,_кадр,макіяж)=>{
+          window.__макіяж=макіяж;
+          if(__режим==='return') П=інший;
+          return {кадр:'data:image/jpeg;base64,RUVF',звіт:{}};
+        };
+        мовоюП=async вхід=>({тексти:вхід,записи:[]});
+        window.зберегтиОбраз=async п=>{ const о=п||П; __записи.push(о.прогін); __збережені.push(о.картки[0].картинка); };
+        показатиТокени=()=>{};
+        /* чи на екрані в мить малювання та картка, якій належить примірка */
+        полотно=показатиПримірку=()=>__малювання.push(П.картки[0]===початковий.картки[0]);
+      `);
+      w.eval("var карткаПочатку=початковий.картки[0]");
+      await w.eval("приміряти(0)");
+      const результат=w.eval(`({
+        фото: __запити[0]?.filter(б=>б.type==='image').map(б=>б.source.data),
+        вхід: __міст[0], записи: __записи, збережені: __збережені, макіяж:window.__макіяж, чужеМалювання: __малювання.includes(false),
+        чинна: карткаПочатку.картинка, інша: інший.картки[0].картинка, нова: початковий.картки[0].картинка,
+        триває: показПриміркиП_стан(карткаПочатку).іде, даніПримірки: карткаПочатку.примірка, звіт: карткаПочатку.етапи?.повернення
+      })`);
+      const кадр="data:image/jpeg;base64,RUVF", старий="data:image/jpeg;base64,T0xE";
+      const тихо=!результат.інша&&!результат.чужеМалювання&&!результат.триває&&!помилки.length;
+      if(["original","source-late","missing","pack","profile","screen","prompt","return","previous"].includes(режим)){
+        const єФото=режим!=="missing";
+        тест("Примірка дійшла у свій прогін і збережена · "+режим,
+          результат.фото?.join()===(єФото?"Q0ND,QUFB":"Q0ND")&&
+          результат.вхід?.без_фото.length===Number(!єФото)&&
+          результат.вхід?.макіяж?.рівень===(єФото?"нюд":undefined)&&
+          результат.макіяж===єФото&&результат.чинна===кадр&&результат.записи.join()==="QUFB,QUFB"&&результат.збережені[0]===кадр&&
+          результат.даніПримірки?.всього===1&&!!результат.звіт&&!результат.звіт.старе&&тихо,результат);
+      }else if(режим==="failed"){
+        тест("Невдала нова примірка зберігає попередній кадр, склад і звіт",
+          результат.чинна===старий&&результат.даніПримірки?.речей===7&&
+          результат.звіт?.старе===true&&!результат.записи.length&&тихо,результат);
+      }else{
+        тест("Склад чи картку замінено під час примірки · "+режим,
+          результат.фото?.join()==="Q0ND,QUFB"&&!результат.записи.length&&тихо&&(режим==="replace"
+            ?!результат.чинна&&!результат.даніПримірки&&!результат.звіт
+            :!результат.нова&&результат.чинна===старий),результат);
+        if(режим==="replace"){
+          w.__режим="restart";
+          await w.eval("приміряти(0)");
+          тест("Після заміни можна приміряти новий склад",w.eval(
+            "__міст[1].без_фото[0].назва==='Заміна'&&__записи.join()==='QUFB,QUFB'&&!!П.картки[0].картинка"));
+        }
+      }
+    }finally{дом.window.close();}
+  }
+}
+
+/* Пішла з прогону й відкрила його знову з «Усіх образів», поки примірка йде: той самий об'єкт, один платний виклик,
+   кадр з'являється сам і лежить у сховищі. */
+async function звіритиПовторнеВідкриттяПриміркиП(){
+  const {дом,w,d,помилки}=сторінка();
+  try{
+    await чекатиСтарт(w);
+    await w.eval("створитиПрофіль()");
+    w.eval(`
+      window.__запити=0;
+      const читати=читатиКв;
+      читатиКв=async ключ=>ключ.startsWith('фото-зріст') ? new Blob(['photo'],{type:'image/jpeg'}) : читати(ключ);
+      блобВБазу=async()=>({тип:'image/jpeg',дані:'Q0ND',ширина:40,висота:60});
+      фотоДоСторониП=async ф=>ф;
+      підготуватиПоверненняП=()=>null;
+      містП=async()=>({промпт:'{}'});
+      const відповідь=new Promise(готово=>{ window.__віддати=готово; });
+      модельЗадачіП=async (_блоки,_а,_б,_в,заголовки)=>{
+        __запити++; заголовки.кадри={дійшло:2}; await відповідь;
+        return [{type:'image',source:{media_type:'image/jpeg',data:'RERE'}}];
+      };
+      розмір_картинки=async()=>({ширина:40,висота:60});
+      const кадр='data:image/jpeg;base64,RUVF';
+      повернутиЛюдинуП=async()=>({кадр,звіт:{символів:кадр.length}});
+      мовоюП=async вхід=>({тексти:вхід,записи:[]});
+      var прогін=П={в:'ПОКАЗ-V1',профіль:'Тест',розклад:'1',прогін:'A',картки:[карткаЯдраНаЕкранП({рука:1,
+        речі:[{ід:'coat@fixture.invalid',назва:'Жакет',ціна:1200,слот:'верхній_шар'}]})]};
+      рендер();
+    `);
+    const йде=w.eval("приміряти(0)");
+    await чекатиНа(()=>w.eval("__запити===1"),"виклик моделі");
+    w.eval("П=null; режим('бібліотека')");
+    const відкрито=await w.eval("відкритиОбразЗаІдП('A#0')");
+    const вДорозі=w.eval("({тойСамий:П===прогін, іде:показПриміркиП(0).іде})");
+    const друга=w.eval("приміряти(0)");
+    w.eval("__віддати()");
+    await Promise.all([йде,друга]);
+    const після=await w.eval(`(async()=>{ await ЗАПИС_ОБРАЗУ_П; return {запитів:__запити, іде:показПриміркиП(0).іде,
+      кадр:П.картки[0].картинка, збережений:(await усіОбрази()).find(о=>о.ключ==='A').П.картки[0].картинка}; })()`);
+    const наЕкрані=d.querySelector('#пол-0 img.образ')?.getAttribute('src');
+    тест("Відкрила прогін, поки йде примірка: вона триває, другої нема, кадр з'являється сам і збережений",
+      !!відкрито&&вДорозі.тойСамий&&вДорозі.іде&&після.запитів===1&&!після.іде&&після.кадр===після.збережений&&
+      після.кадр==="data:image/jpeg;base64,RUVF"&&наЕкрані===після.кадр&&!помилки.length,
+      {відкрито,вДорозі,після,наЕкрані,помилки});
+    await w.eval("відкритиОбразЗаІдП('A#0')");
+    тест("Після примірки відкриття знову читає запис",w.eval("П!==прогін&&П.картки[0].картинка===прогін.картки[0].картинка"));
+  }finally{дом.window.close();}
+}
+
+/* Підпис під кадром лежить у записі образу: відкрила з «Усіх образів» — ті самі слова. Кадр зберігається, не чекаючи
+   мовного шару; готовий підпис дозаписується, якщо образ той самий. */
+async function звіритиПідписПримірки(){
+  розділ('Підпис під кадром примірки переживає перевідкриття (#6761)');
+  for (const режим of ['той_самий', 'пішла', 'заміна', 'свій_кадр']){
+    const {дом, w, d, помилки} = сторінка();
+    try{
+      await чекатиСтарт(w);
+      await w.eval("створитиПрофіль()");
+      w.eval(`
+        const читати=читатиКв;
+        читатиКв=async ключ=>ключ.startsWith('фото-зріст') ? new Blob(['photo'],{type:'image/jpeg'}) : читати(ключ);
+        блобВБазу=async()=>({тип:'image/jpeg',дані:'Q0ND',ширина:40,висота:60});
+        фотоДоСторониП=async ф=>ф;
+        підготуватиПоверненняП=()=>null;
+        містП=async()=>({промпт:'{}'});
+        модельЗадачіП=async (_блоки,_а,_б,_в,заголовки)=>{
+          заголовки.кадри={дійшло:2}; return [{type:'image',source:{media_type:'image/jpeg',data:'RERE'}}];
+        };
+        розмір_картинки=async()=>({ширина:40,висота:60});
+        const кадр='data:image/jpeg;base64,RUVF';
+        повернутиЛюдинуП=async()=>({кадр,звіт:{символів:кадр.length}});
+        const шар=new Promise(готово=>{ window.__мова=готово; });
+        мовоюП=async (вхід,де)=>{ if(де==='try_on'){ window.__шар_чекає=true; await шар; } return {тексти:вхід,записи:[]}; };
+        const картки=()=>[карткаЯдраНаЕкранП({рука:1,
+          речі:[{ід:'coat@fixture.invalid',назва:'Жакет',ціна:1200,фото:'https://shop.example/coat.jpg',слот:'верхній_шар'}]})];
+        var прогін=П={в:'ПОКАЗ-V1',профіль:'Тест',розклад:'1',прогін:'A',картки:картки()};
+        window.__інший={в:'ПОКАЗ-V1',профіль:'Тест',розклад:'1',прогін:'B',картки:картки()};
+        рендер();
+      `);
+      const йде = w.eval("приміряти(0)");
+      await чекатиНа(()=>w.eval("!!window.__шар_чекає"), 'мовний шар');
+      const збережений = ключ => w.eval(`(async()=>{ await ЗАПИС_ОБРАЗУ_П;
+        const з=(await усіОбрази()).find(о=>о.ключ==='${ключ}'); return з ? JSON.stringify(з.П.картки[0]) : null; })()`)
+        .then(т => т && JSON.parse(т));
+      const доШару = await збережений('A');
+      if (режим === 'пішла') await w.eval("(async()=>{ П=window.__інший; рендер(); await ЗАПИС_ОБРАЗУ_П; })()");
+      if (режим === 'заміна') w.eval("прогін.картки[0].речі[0]={id:'нова',назва:'Заміна'}; скинутиКадрПриміркиП(прогін.картки[0])");
+      if (режим === 'свій_кадр') w.eval("поставитиАдресуКартинкиП(0,'https://shop.example/own.jpg')");
+      w.eval("window.__мова()");
+      await йде;
+      const запис = await збережений('A');
+      if (режим === 'той_самий' || режим === 'пішла'){
+        const слова = запис.примірка && запис.примірка.підпис;
+        тест('кадр збережено до мовного шару, підпис дозаписано після · ' + режим,
+          !!доШару.картинка && !доШару.примірка.підпис && /Фото речей модель отримала: 1 з 1/.test(слова || '') && !помилки.length,
+          [доШару.примірка, запис.примірка, помилки]);
+        const інший = await збережений('B');
+        if (режим === 'пішла') тест('чужий образ підпису не дістав', !!інший && !інший.картинка && !інший.примірка, інший);
+        w.eval("П=null; режим('бібліотека')");
+        await w.eval("відкритиОбразЗаІдП('A#0')");
+        const рядок = () => (d.getElementById('прм-0') || {}).textContent;
+        тест('відкритий із бібліотеки образ показує ті самі слова · ' + режим, рядок() === слова, [рядок(), слова]);
+        if (режим === 'той_самий'){
+          /* давній запис: той самий кадр без підпису */
+          await w.eval(`(async()=>{ delete П.картки[0].примірка.підпис; await зберегтиОбраз(); П=null; режим('бібліотека');
+            await відкритиОбразЗаІдП('A#0'); })()`);
+          тест('давній запис без підпису відкривається без слів про нього',
+            w.eval('!!П.картки[0].картинка') && !рядок(), рядок());
+        }
+      }else{
+        тест('під час мовного шару образ змінився — підпис у запис не йде · ' + режим,
+          !(запис.примірка && запис.примірка.підпис) && !помилки.length, [запис.примірка, помилки]);
+      }
+    }finally{ дом.window.close(); }
+  }
+}
+
 async function звіритиОдинШар(){
   розділ("ОДИН ШАР: перехід, шухляда, запізніле завершення, один вузол збереження, увага на головному");
   const url = "https://mightyrochy.github.io/kod-shi-data/показ.html";
@@ -2445,6 +3232,98 @@ async function звіритиОдинШар(){
   }
 }
 
+async function звіритиПропозиціюРечіЕкрана(){
+  розділ("РІЧ З ЕКРАНА Й «ТА САМА РІЧ»");
+  const {дом, w} = await відкритиПакет({в: "ПОКАЗ-V1", картки: []});
+  try {
+    const річ = {ід: "sku", слот: "верх", назва: "Светр", url: "https://example.test/sweater?variant=1",
+                 фото: ["https://example.test/sweater.jpg"], барва: "білий"};
+    const рядки = w.eval(`(() => {
+      П.картки = [${JSON.stringify(річ)}, ${JSON.stringify({...річ, url: "https://example.test/new", барва: undefined})}].map(р =>
+        карткаЯдраНаЕкранП({рука: 1, версія_ситуації: 1, речі: [р]}, 1));
+      режим("образи");
+      return наЕкраніП().map(({ід, річ, url, image, hue}) => ({ід, річ, url, image, hue}));
+    })()`);
+    тест("Річ екрана несе адресу, перший кадр і слово кольору своєї картки", JSON.stringify(рядки) === JSON.stringify([
+      {ід: "0·sku", річ: "sku", url: річ.url, image: річ.фото[0], hue: "білий"},
+      {ід: "1·sku", річ: "sku", url: "https://example.test/new", image: річ.фото[0]}]), рядки);
+    /* ту саму таблицю звіряє ядро (`ядро/тести/тест_одне_вікно.py`) */
+    for (const в of JSON.parse(fs.readFileSync(path.join(__dirname, "ядро/тести/та_сама_річ.json"), "utf8")))
+      тест("та сама річ: " + в.назва, w.таСамаРічКаталогуП(в.а, в.б) === в.та_сама && w.таСамаРічКаталогуП(в.б, в.а) === в.та_сама, в);
+  } finally {
+    дом.window.close();
+  }
+}
+
+async function звіритиСховищеГардероба(){
+  розділ("Сховище гардероба: версія, наявність ключа й перервана транзакція");
+  for(const mode of ['missing','v1','v2','v2-no-revision','race','race-no-revision','race-new-v1','race-missing','abort-read','abort','abort-action','null','undefined']){
+    const {w,d,помилки}=сторінка();
+    try {
+      await чекатиСтарт(w);
+      await w.eval('створитиПрофіль()');
+      const R=w.MirrorRoom, rack=w.Rack, key='дзеркало:речі:1:'+R.activeProfile();
+      const db=await w.дб();
+      const exists=async()=>await w.tx(db,'кв','readonly',store=>store.getKey(key))===key;
+      const v1={version:1,closet:[{id:"own-first",name:"Власна блуза"}],saved:[{id:"first",name:"Перший образ",things:[]}],outfit:{id:"",side:0,name:"",sets:[[],[]]},compare:{left:null,right:null,decision:""},extra:{поле:"залишити"}};
+      const v2={...v1,version:2,revision:"other",future:{поле:"невідоме"}};
+      if(!['missing','race-new-v1'].includes(mode))await w.писатиКв(key,mode==='v2'?v2:mode==='v2-no-revision'?{...v2,revision:undefined}:mode==='null'?null:mode==='undefined'?undefined:v1);
+      w.eval("ПРОФІЛЬ_СТВОРЕНО=true;П={прогін:'test',картки:[{рука:1,речі:[]}]};режим('образи')");
+      if(['v2','v2-no-revision','null','undefined'].includes(mode)){
+        await R.openScreen("closet");
+        тест(mode+" · замість порожнього гардероба повідомлено про збій",
+          R.currentExtra()!=="wardrobe"&&d.getElementById("mirror-sheet").textContent.includes("гардероб"));
+        R.close();
+      }
+      const id=w.eval("ключЗаписуОбразуП(П)+'#0'");
+      if(mode.startsWith('race')){
+        await R.openScreen("closet");
+        if(R.currentExtra()!=="wardrobe")throw Error("Не відкрито гардероб");
+        if(mode==="race-new-v1")await w.писатиКв(key,v1);
+        else if(mode==="race-missing")await w.tx(db,"кв","readwrite",store=>store.delete(key));
+        else await w.писатиКв(key,mode==='race'?v2:{...v2,revision:undefined});
+      }
+      const before=await w.читатиКв(key);
+      const existed=await exists();
+      if(mode.startsWith('abort')){
+        const action=mode==='abort-action';
+        let injected=false;
+        const original=db.transaction.bind(db);
+        db.transaction=function(stores,mode,...args){
+          const t=original(stores,mode,...args);
+          if(stores==='кв'&&mode===(action?'readwrite':'readonly')){
+            const grab=t.objectStore.bind(t);
+            t.objectStore=function(name){
+              const s=grab(name),read=s.get.bind(s);
+              s.get=k=>{const request=read(k);if(k===key){injected=true;t.abort();}return request};
+              return s;
+            };
+          }
+          return t;
+        };
+        let failed=false;
+        try {if(action)await rack.toggleNativeWorn(id);else if(mode==='abort-read')await rack.manualLooks();else await w.читатиКв(key)}catch(e){failed=true; console.log("Збій читання",e.вид||e.message||String(e))}
+        db.transaction=original;
+        тест(action?"Перерване читання у транзакції запису без нового винятку й втрати даних":"Збій читання відхиляє обіцянку",injected&&(action?!failed:failed)&&JSON.stringify(await w.читатиКв(key))===JSON.stringify(before));
+        if(mode==='abort-read')тест("Після збою гардероб можна прочитати повторно",(await rack.manualLooks()).some(v=>v.назва==="Перший образ"));
+        continue;
+      }
+      await rack.toggleNativeWorn(id);
+      const after=await w.читатиКв(key);
+      const known=mode==='v1'||mode==='missing';
+      const ok=known ? after?.version===1&&after.wornCards?.includes(id)&&after.closet.length===Number(existed)&&after.saved.length===Number(existed)&&(!existed||after.extra?.поле==="залишити")
+        : (await exists())===existed&&JSON.stringify(after)===JSON.stringify(before);
+      тест(mode,ok&&!помилки.length,{existed,before:before?.version,after:after?.version,closet:after?.closet?.length,saved:after?.saved?.length,помилки});
+      if(mode==='v2-no-revision'){
+        await w.писатиКв(key,v1);
+        await R.openScreen("closet");
+        тест("Після відновлення v1 гардероб відкривається в тому ж профілі",
+          R.currentExtra()==="wardrobe"&&d.getElementById("mirror-extras").textContent.includes("Власна блуза"));
+      }
+    } finally {w.close()}
+  }
+}
+
 async function тестМоїхОбразівП(){
   розділ("17625. У «МОЇХ ОБРАЗАХ» ВИДНО ВСІ ЧОТИРИ Й ВЕРДИКТ НА ТРЕТІЙ");
   const файл = path.join(__dirname, "фікстури", "мої_образи_а2.json");
@@ -2493,8 +3372,135 @@ async function тестМоїхОбразівП(){
   дом.window.close();
 }
 
+/* #6720: «Чого тут нема й чому» — згорнутий рядок із речень `left_out` картки ядра; збережений образ його має, а
+   картка заміни, де пропущеного нема, — ні. */
+async function тестЧогоТутНемаП(){
+  розділ("6720. ЧОГО В ОБРАЗІ НЕМА Й ЧОМУ");
+  const слова = ["Шарфа не додала: комір пальта вже закриває шию.", "Прикрас не додала: під шарами їх не видно."];
+  const речення = {text: [{says: "Пальто з сукнею тримають тепло дорогою."}], advice: [{says: "Застебни пальто."}],
+                   left_out: слова.map(says => ({about: {f8: "left_out"}, kinds: ["scarf"], says}))};
+  const ядро = р => ({рука: 1, версія_ситуації: 1, невідоме: [], речення: р, речі: [
+    {ід: "ж-1@frost.example", слот: "сукня", назва: "Сукня", фото: ["https://frost.example/1.jpg"]},
+    {ід: "ж-3@frost.example", слот: "верхній_шар", назва: "Пальто", фото: ["https://frost.example/3.jpg"]}]});
+  const ід = "пр-6720";
+  const {дом, w, d} = await відкритиПакет({в: "ПОКАЗ-V1", прогін: ід, картки: []});
+  const картка = р => JSON.parse(w.eval("JSON.stringify(карткаЯдраНаЕкранП(" + JSON.stringify(ядро(р)) + ", 1))"));
+  const рядок = () => [...d.querySelectorAll("#к-0 details.розкривач")]
+    .find(е => е.querySelector("summary").textContent === "Чого тут нема й чому");
+  const показати = к => { w.eval("П.картки = [" + JSON.stringify(к) + "]; рендер(); 0"); return рядок(); };
+
+  const є = показати(картка(речення));
+  тест("рядок згорнуто, стоїть одразу під «Чому цей образ» і несе речення про пропущене",
+       !!є && !є.open && є.previousElementSibling?.classList.contains("текст-образу")
+       && JSON.stringify([...є.querySelectorAll(".задум > div")].map(е => е.textContent)) === JSON.stringify(слова), є?.outerHTML);
+  тест("у поясненні й порадах цих речень нема",
+       слова.every(с => d.querySelector("#к-0").textContent.split(с).length === 2), null);
+
+  await w.eval("window.зберегтиОбраз()");
+  const запис = await w.eval(`усіОбрази().then(о => JSON.stringify(о.find(о => о.прогін === "${ід}")?.П.картки[0]))`);
+  const знову = показати(JSON.parse(запис));
+  тест("збережений образ має рядок разом із текстом картки",
+       слова.every(с => знову?.textContent.includes(с)), запис?.slice(0, 200));
+
+  тест("пропущеного нема — рядка нема", !показати(картка({...речення, left_out: []})), null);
+  тест("картка, збережена до цієї зміни, — без рядка", !показати(картка({text: речення.text, advice: речення.advice})), null);
+  показати(картка(речення));
+  w.eval("Object.assign(П.картки[0], " + JSON.stringify(картка({...речення, left_out: []})) + "); перемалюватиКартку(0); 0");
+  тест("після заміни речі картка ядра без пропущеного рядок прибирає", !рядок(), null);
+  дом.window.close();
+}
+
+async function звіритиРедакціюВидалення(){
+  const idb = new IDBFactory();
+  const а = сторінка({idb, фід: ""});
+  const w = а.w, d = а.d;
+  let б;
+  try {
+    await чекатиСтарт(w);
+    б = сторінка({idb, фід: ""});
+    const інша = б.w;
+    await чекатиСтарт(інша);
+    тест("вкладки відкрили один профіль", w.eval("АКТИВНИЙ") === інша.eval("АКТИВНИЙ"));
+    інша.eval(`window.Date = class extends Date {
+      constructor(...args){ super(...(args.length ? args : ['2026-12-20T12:00:00Z'])); }
+    };`);
+    for (const шлях of ["чат", "список"]) for (const зміна of ["перезбережено", "давній", "профіль", "відсутній", ...(шлях === "чат" ? ["стара картка"] : [])]){
+      const назва = `${шлях} · ${зміна}`;
+      const ціль = await інша.eval("зберегтиСценарій('Синтетична ціль', true)");
+      w.__ціль = ціль.ід;
+      інша.__ціль = ціль.ід;
+      інша.__давній = {...ціль};
+      delete інша.__давній.редакція;
+      delete інша.__давній.час;
+      if (зміна === "давній") await інша.eval(
+        "дб().then(d => tx(d, 'сценарії', 'readwrite', s => s.put(window.__давній, window.__ціль)))");
+      const запис = async () => (await w.eval("усіСценарії()")).find(з => з.ід === ціль.ід);
+      const спитати = () => w.eval(`(async () => {
+        const інструмент = await інструментомП({name:'delete_scenario', args:{id:window.__ціль}}, {});
+        ЧАТ_П.push({хто:'ші', текст:'', інструмент});
+        показатиРозмову();
+        return інструмент;
+      })()`);
+      const уЧаті = р => w.карткаІнструментаП(р).querySelector("button");
+      const уСписку = () => [...d.querySelectorAll("#сцн-список .сцн-геть")]
+        .find(к => к.dataset.ключ === ціль.ід);
+      let кнопка, старе;
+      if (шлях === "чат"){
+        await спитати();
+        const сховище = await w.eval("зберегтиСценарій('Стрічка підтвердження', true)");
+        await w.eval("новийСценарій(true)");
+        await w.eval(`відкритиСценарій(${JSON.stringify(сховище.ід)})`);
+        старе = w.eval("ЧАТ_П.at(-1).інструмент");
+        if (зміна === "стара картка") delete старе.підтвердження;
+        кнопка = уЧаті(старе);
+      } else {
+        await w.eval("оновитиСценарії()");
+        кнопка = уСписку();
+        await кнопка.onclick();
+      }
+      const профіль = w.eval("АКТИВНИЙ");
+      if (зміна === "перезбережено"){
+        інша.eval("ЧАТ_П = [{хто:'людина', текст:'оновлені синтетичні дані'}]");
+        const нове = await інша.eval("зберегтиСценарій('Синтетична ціль', false)");
+        тест(назва + " · оновлення лишило назву й час", нове.час === ціль.час && нове.ід === ціль.ід);
+      }
+      if (зміна === "давній"){
+        інша.__давній.чат = [{хто:"людина", текст:"оновлено старою вкладкою"}];
+        await інша.eval("дб().then(d => tx(d, 'сценарії', 'readwrite', s => s.put(window.__давній, window.__ціль)))");
+      }
+      if (зміна === "відсутній") await інша.eval(
+        "дб().then(d => tx(d, 'сценарії', 'readwrite', s => s.delete(window.__ціль)))");
+      const до = JSON.stringify(await запис());
+      let свіже = шлях === "чат" && зміна === "перезбережено" ? await спитати() : null;
+      тест(назва + " · стара кнопка була видимою", !!кнопка, старе);
+      if (зміна === "профіль") w.eval("АКТИВНИЙ = 'інший-синтетичний-профіль'");
+      const старийДотик = await кнопка?.onclick();
+      const напис = шлях === "чат" ? w.карткаІнструментаП(старе).textContent : d.querySelector("#сцн-стан").textContent;
+      if (зміна === "профіль") w.eval(`АКТИВНИЙ = ${JSON.stringify(профіль)}`);
+      тест(назва + " · старий дотик не змінив запис і пояснив відмову",
+           старийДотик === false && JSON.stringify(await запис()) === до &&
+           (зміна === "відсутній" ? /вже немає|вже нема/.test(напис) : /Це підтвердження вже не діє/.test(напис)) &&
+           (шлях === "список" || (старе.done === false && (!свіже || свіже.чекає_підтвердження))), напис);
+      if (зміна === "відсутній") continue;
+      if (шлях === "чат" && !свіже) свіже = await спитати();
+      if (шлях === "список") await w.eval("оновитиСценарії()");
+      if (шлях === "список") await уСписку()?.onclick();
+      const актуальна = шлях === "чат" ? уЧаті(свіже) : уСписку();
+      const результати = await Promise.all([актуальна?.onclick(), актуальна?.onclick()]);
+      тест(назва + " · дійсне підтвердження видаляє рівно один раз",
+           !(await запис()) && результати.filter(ок => ок === true).length === 1);
+    }
+    тест("видалення редакцій: без винятків", !а.помилки.length && !б.помилки.length, [...а.помилки, ...б.помилки]);
+  } finally { а.дом.window.close(); б?.дом.window.close(); }
+}
+
 (async () => {
   батареяПочалась = true;
+  if (process.argv.includes("--видалення-редакції")){
+    await звіритиРедакціюВидалення();
+    дійшлоДоКінця = true;
+    process.exit(провалів ? 1 : 0);
+  }
   if (ЛИШЕ_ПРОФІЛЬ_БЕЗ_ПОРТРЕТА){
     await звіритиПрофільБезПортрета();
     дійшлоДоКінця = true;
@@ -2505,8 +3511,44 @@ async function тестМоїхОбразівП(){
     дійшлоДоКінця = true;
     process.exit(провалів ? 1 : 0);
   }
+  if (process.argv.includes("--порада-образу")){
+    await звіритиПорадуРучногоОбразу();
+    дійшлоДоКінця = true;
+    process.exitCode = провалів ? 1 : 0;
+    return;
+  }
+  if (process.argv.includes("--позиції-образів")){
+    await звіритиПозиціїРучнихОбразів();
+    await звіритиПропозиціїРучногоОбразу();
+    дійшлоДоКінця = true;
+    process.exitCode = провалів ? 1 : 0;
+    return;
+  }
   if (ЛИШЕ_МОЇ_ОБРАЗИ){
     await тестМоїхОбразівП();
+    дійшлоДоКінця = true;
+    process.exitCode = провалів ? 1 : 0;
+    return;
+  }
+  if (process.argv.includes("--пропозиція-з-екрана")){
+    await звіритиПропозиціюРечіЕкрана();
+    дійшлоДоКінця = true;
+    process.exitCode = провалів ? 1 : 0;
+    return;
+  }
+  if (process.argv.includes("--своя-річ")){
+    await звіритиЗаписСвоєїРечіП();
+    дійшлоДоКінця = true;
+    process.exit(провалів ? 1 : 0);
+  }
+  if (ЛИШЕ_ЧОГО_НЕМА){
+    await тестЧогоТутНемаП();
+    дійшлоДоКінця = true;
+    process.exitCode = провалів ? 1 : 0;
+    return;
+  }
+  if (process.argv.includes("--сховище-гардероба")){
+    await звіритиСховищеГардероба();
     дійшлоДоКінця = true;
     process.exitCode = провалів ? 1 : 0;
     return;
@@ -2517,18 +3559,10 @@ async function тестМоїхОбразівП(){
     process.exitCode = провалів ? 1 : 0;
     return;
   }
-  if (process.argv.includes("--барва-порівняння")){
-    await звіритиПокупкиДляПорівняння();
-    await звіритиВласніСторониПорівняння();
-    дійшлоДоКінця = true;
-    process.exitCode = провалів ? 1 : 0;
-    return;
-  }
   if (ЛИШЕ_ОДНЕ_РОЗУМІННЯ){
+    await звіритиРедакціюВидалення();
     await звіритиОднеРозуміння();
     await звіритиЩабельПлиток();
-    await звіритиПокупкиДляПорівняння();
-    await звіритиВласніСторониПорівняння();
     await звіритиКодРечіДоФотоП();
     дійшлоДоКінця = true;
     console.log(провалів ? ("ВПАЛО " + провалів) : "ОДНЕ РОЗУМІННЯ: усе зелене");
@@ -2564,6 +3598,15 @@ async function тестМоїхОбразівП(){
     дійшлоДоКінця = true;
     process.exit(провалів ? 1 : 0);
   }
+  if (process.argv.includes("--фото-знімка")){
+    await звіритиФотоЗнімка();
+    await звіритиПриміркуЗнімка();
+    await звіритиПовторнеВідкриттяПриміркиП();
+    await звіритиПідписПримірки();
+    дійшлоДоКінця = true;
+    process.exitCode = провалів ? 1 : 0;
+    return;
+  }
   if (ЛИШЕ_ПОРЯДОК_КАРТОК){
     await звіритиПорядокКартокЯдраП();
     дійшлоДоКінця = true;
@@ -2579,6 +3622,7 @@ async function тестМоїхОбразівП(){
   await звіритиРядокУмовП();
   await звіритиПорядокКартокЯдраП();
   await звіритиКодРечіДоФотоП();
+  await звіритиЗаписСвоєїРечіП();
   await звіритиЗбійМоделіНаШляхах();
   розділ("1. СТАРТ БЕЗ ХЕША: повна збірка");
   {
@@ -3643,7 +4687,7 @@ async function тестМоїхОбразівП(){
            подіїЧату.length === 1 && !$("чат-поле").disabled && $("чат-стан").textContent === "", [подіїЧату, $("чат-стан").textContent]);
       /* Видалення з розмови (питає, видаляє її дотик «Так, видалити») тримає розділ ядра «ОДНЕ РОЗУМІННЯ» — шлях, яким
          вона ходить; тут — лише «не знайшла» нижче: сценарій видалено між ходом і викликом. */
-      await w.eval(`видалитиСценарій(${JSON.stringify(безНазви)})`);
+      await w.eval(`(async () => видалитиСценарій(знімокВидаленняП((await усіСценарії()).find(з => з.ід === ${JSON.stringify(безНазви)}))))()`);
       відповіді.push(хідІ("new_scenario"));
       $("чат-поле").value = "почнімо новий сценарій";
       await w.eval("слатиЧатП()");
@@ -3868,6 +4912,47 @@ async function тестМоїхОбразівП(){
            && рядкиК.map(р => (р.querySelector(".н .під") || {}).textContent).join("|") === "Варіант 1|Варіант 2"
            && !!рядкиК[0].querySelector("i.арка") && !рядкиК[0].querySelector("img")
            && !/@fixture/.test(бК.textContent), бК && бК.innerHTML.slice(0, 600));
+      /* #6770: номер картки в результаті пошуку — той самий, що напис «Варіант N»; після довгої відповіді стрічка стоїть
+         на її початку. jsdom не верстає, тож вікно стрічки, її висоту й місце відповіді задає тест. */
+      тест("find_item: модель бачить номер картки кожної речі (`catalogue_position`)",
+           JSON.stringify((результатК.items || []).map(х => х.catalogue_position)) === "[1,2]", результатК.items);
+      {
+        const лист = $("mirror-letter"), рамка = w.Element.prototype.getBoundingClientRect, чатС = w.eval("ЧАТ_П");
+        let верхРепліки = 0;
+        for (const [ім, значення] of [["clientHeight", 300], ["scrollHeight", 2000], ["scrollTop", 1700]])
+          Object.defineProperty(лист, ім, {configurable: true, writable: true, value: значення});
+        w.Element.prototype.getBoundingClientRect = function(){
+          if (this === лист) return {top: 100};
+          return this.matches("#чат-стрічка>.репліка:last-child") ? {top: 100 + верхРепліки - лист.scrollTop} : рамка.call(this);
+        };
+        const довжина = чатС.length;
+        const репліка = async (хто, верх) => {
+          верхРепліки = верх; чатС.push({хто, текст: "Репліка.", тема: чатС.at(-1).тема});
+          w.eval("показатиРозмову()"); await пауза(100); return лист.scrollTop;
+        };
+        const довга = await репліка("ші", 1200);
+        лист.dispatchEvent(new w.Event("scroll"));
+        const їїРепліка = await репліка("людина", 1900);
+        лист.scrollTop = 1700;
+        const коротка = await репліка("ші", 1900);
+        лист.scrollTop = 100; лист.dispatchEvent(new w.Event("scroll"));
+        const гортаєСама = await репліка("ші", 1200);
+        тест("довга відповідь — стрічка на її початку; коротка й її репліка — кінець стрічки; гортала вгору — без стрибка",
+             довга === 1192 && їїРепліка === 1700 && коротка === 1700 && гортаєСама === 100,
+             {довга, їїРепліка, коротка, гортаєСама});
+        чатС.length = довжина; w.Element.prototype.getBoundingClientRect = рамка;
+        for (const ім of ["clientHeight", "scrollHeight", "scrollTop"]) delete лист[ім];
+        w.eval("показатиРозмову()"); await пауза(100);
+      }
+      /* #6618: судові (`judge_item.found_items`) йде перелік лише ОСТАННЬОГО пошуку */
+      const знайдене = async () => (await w.eval("екранРозмовиЯдраП")()).знайдене.map(в => [в.ід, в.річ]);
+      const післяПошуку = await знайдене(), чат = w.eval("ЧАТ_П");
+      чат.push({хто: 'ші', текст: 'Нема.', тема: чат.at(-1).тема, інструмент: {tool: 'find_item', done: true, варіанти: []}});
+      const післяПорожнього = await знайдене();
+      чат.pop();
+      тест("знайдене для суду — речі останнього пошуку; порожній останній пошук дає порожній перелік, а не речі давнішого",
+           JSON.stringify(післяПошуку) === JSON.stringify([["1", ідК[0]], ["2", ідК[1]]]) && !післяПорожнього.length,
+           [післяПошуку, післяПорожнього]);
       await w.MirrorRoom.openScreen("rack-found");
       const взятиК=(await w.Rack.chatActions()).find(д=>д.назва.startsWith("Порівняти · Варіант 2"));
       const вибірК=await w.Rack.runAction(взятиК?.ід);
@@ -3892,6 +4977,82 @@ async function тестМоїхОбразівП(){
       тест("find_item: назву речі дає знак факту, її пише код; латинка моделі — повтор, а не знімання речення",
            (бВ.firstChild.textContent || "").includes("Найкраще підійде Куртка бежева Vitto Rossi Premium: вона легка.")
            && /Ще є чудовий вибір\./.test(останні().текст) && !/canvas/.test(останні().текст), [промпти.length, бВ.textContent, останні().текст]);
+      /* #6780: широкий пошук — кілька карток, і це рівно ті речі, які судила модель; зі старих пошуків у розмову йдуть
+         лише вони; решта знайденого — на екрані за дотиком, частинами. */
+      const каталогШ = Array.from({length: 40}, (_, н) => ({id: `ж-широкий-${н}@fixture.invalid`, назва: "Куртка " + (н + 1),
+        url: "https://fixture.invalid/ш" + н, ціна: 1000 + н, фото: [], мітки_речі: {місце: "верх", код: {kind: "outer_jacket"}}}));
+      w._міст = async (ім, д) => містК(ім, ім === "ядро" && д.дія === "розмова" ? {...д, вхід: {...д.вхід, каталог: каталогШ}} : д);
+      промпти.length = 0;
+      for (const слова of ["покажи куртки", "а ще куртки?"]){
+        відповіді.push(хідІ("find_item", {item_type: "outer_jacket"}), {reply: "Ось куртки."});
+        $("чат-поле").value = слова; await w.eval("слатиЧатП()");
+      }
+      w._міст = містК;
+      const рШ = останні().інструмент, номериШ = (рШ.варіанти || []).map(в => в.номер);
+      const речіШ = (JSON.parse(промпти.at(-1) || "{}").tool_result || {}).items || [];
+      тест("широкий пошук: карток під відповіддю стільки, скільки речей судила модель, з тими самими номерами",
+           номериШ.length > 0 && номериШ.length < 16 && бульбашки().at(-1).querySelectorAll(".змінна-пара").length === номериШ.length
+           && JSON.stringify(речіШ.map(х => х.catalogue_position)) === JSON.stringify(номериШ)
+           && рШ.варіанти.length + (рШ.решта || []).length === каталогШ.length, [номериШ, речіШ.length, (рШ.решта || []).length]);
+      const історіяШ = JSON.parse(w.eval("JSON.stringify(історіяДіалогуП(ЧАТ_П))")).slice(-4);
+      тест("після двох широких пошуків у розмову йдуть лише показані картки: номер, назва, ціна",
+           історіяШ.filter(р => р.результат).every(р => р.результат.items.length === номериШ.length
+             && р.результат.items.every(і => Object.keys(і).sort().join() === "name,number,price"))
+           && JSON.stringify(історіяШ).length < 3000, JSON.stringify(історіяШ).length);
+      {
+        const зКаталогу = w.MirrorIndex.get;
+        w.MirrorIndex.get = async ід => { const р = каталогШ.find(р => р.id === ід); return р && {id: р.id, name: р.назва, price: р.ціна, url: р.url}; };
+        await w.MirrorRoom.openScreen("rack-found");
+        const екран = () => $("rack-found"), плитокШ = () => екран().querySelectorAll(".rack-tile").length, було = плитокШ();
+        const кроки = [];
+        for (let к = 0; к < 5 && екран().querySelector('[data-ux="rack-more"]'); к++){
+          const до = плитокШ();
+          екран().querySelector('[data-ux="rack-more"]').click();
+          await чекатиНа(() => плитокШ() > до, "ще речі зі знайденого");
+          кроки.push(плитокШ() - до);
+        }
+        w.MirrorIndex.get = зКаталогу;
+        тест("екран знайденого: спершу картки відповіді, решта — кнопкою «Ще речі», частинами й до останньої",
+             було === номериШ.length && кроки.length > 1 && плитокШ() === каталогШ.length
+             && екран().querySelectorAll("strong").length === номериШ.length, [було, кроки]);
+        тест("річ крамниці на екрані знайденого підписано крамницею, а не «Своя річ»",
+             [...екран().querySelectorAll(".rack-tile > small")].slice(0, було).every(п => п.textContent === "fixture"), екран().textContent.slice(0, 200));
+        /* екран уже відкритий давнішим пошуком: дотик під новою відповіддю показує його від початку, без шухляди поверх */
+        $("mirror-work").scrollTop = 500;
+        w.Rack.showFound(w.eval("ЧАТ_П").at(-1).інструмент);
+        тест("«Відкрити знайдені речі» при відкритому екрані знайденого показує його від початку", $("mirror-work").scrollTop === 0, $("mirror-work").scrollTop);
+      }
+      /* #6803: товар каталогу, названий у пораді знаком, стоїть під відповіддю тією самою карткою, що й у пошуку, без
+         номера «Варіант»; номери останнього пошуку не зсуваються, а саму річ вона кличе як знайдену — `p1`. */
+      const каталогП = [...каталогВ, {id: "ж-пара@fixture.invalid", назва: "Шарф бежевий Gepur", url: "https://fixture.invalid/шарф",
+        ціна: 690, фото: ["https://fixture.invalid/шарф.jpg"], мітки_речі: {місце: "шарф", код: {kind: "scarf"}}}];
+      w._міст = async (ім, д) => містК(ім, ім === "ядро" && д.дія === "розмова" ? {...д, вхід: {...д.вхід, каталог: каталогП}} : д);
+      відповіді.push(хідІ("find_item", {item_type: "outer_jacket"}), {reply: "Ось куртка."});
+      $("чат-поле").value = "знайди куртку"; await w.eval("слатиЧатП()");
+      промпти.length = 0;
+      const знакПари = () => ((JSON.parse(промпти[1] || "{}").tool_result || {}).pairings || [{}])[0].f || "f0";
+      відповіді.push(хідІ("judge_item", {found_items: ["1"], for_day: false}),
+        {get reply(){ return "Тобі личить. Накинь {" + знакПари() + ":к}."; }});
+      $("чат-поле").value = "чи мені це личить?"; await w.eval("слатиЧатП()");
+      const картки = () => [...бульбашки().at(-1).querySelectorAll(".картка-інструмента .змінна-пара")];
+      тест("#6803: названа в пораді річ каталогу — карткою під відповіддю: фото, назва-посилання, крамниця · ціна",
+           картки().length === 1 && картки()[0].querySelector("a").href === "https://fixture.invalid/%D1%88%D0%B0%D1%80%D1%84"
+           && /Шарф бежевий Gepur/.test(картки()[0].textContent) && /690/.test(картки()[0].textContent)
+           && !!картки()[0].querySelector("img") && !/Варіант/.test(картки()[0].textContent), [останні(), бульбашки().at(-1).textContent]);
+      const знайденеП = (await w.eval("екранРозмовиЯдраП")()).знайдене.map(в => [в.ід, в.річ]);
+      const історіяП = JSON.parse(w.eval("JSON.stringify(історіяДіалогуП(ЧАТ_П))")).at(-1);
+      тест("#6803: номери пошуку не зсунулись, картка поради — `p1` у `found_items` і в історії",
+           JSON.stringify(знайденеП) === JSON.stringify([["1", "ж-тест-3@fixture.invalid"], ["p1", "ж-пара@fixture.invalid"]])
+           && JSON.stringify(історіяП.результат.items) === JSON.stringify([{id: "p1", name: "Шарф бежевий Gepur", price: 690}])
+           && w.Rack.found() !== null, [знайденеП, історіяП]);
+      відповіді.push(хідІ("judge_item", {found_items: ["p1"], for_day: false}), {reply: "Так, бери."});
+      промпти.length = 0;
+      $("чат-поле").value = "а цей шарф мені личить?"; await w.eval("слатиЧатП()");
+      w._міст = містК;
+      const судП = JSON.parse(промпти[1] || "{}").tool_result || {};
+      тест("#6803: «а цей шарф?» — суд саме його; нічого не назвала — картки нема",
+           судП.done === true && судП.items.length === 1 && судП.items[0].name === "Шарф бежевий Gepur"
+           && !("catalogue_position" in судП.items[0]) && !картки().length, судП);
       тест("без винятків", помилки.length === 0, помилки);
     } finally { ядро.закрити(); дом.window.close(); }
   }
@@ -3958,9 +5119,7 @@ async function тестМоїхОбразівП(){
     }
     плитки[0].click();
     {const лист=d.getElementById('mirror-sheet'),назва=плитки[0].getAttribute('aria-label'),копія=лист.cloneNode(true);
-     /* `.назва-плитки` — назва на місці кадру, поки він не відкрився (#6458); коли кадр є, її нема, тож рахуємо без неї. */
-     копія.querySelectorAll('.назва-плитки').forEach(н=>н.remove());
-     тест('діалог речі: назва стоїть один раз — заголовком, не тричі підряд (без назви на місці кадру, що ще не відкрився)',
+     тест('діалог речі: назва стоїть один раз — заголовком, і поки кадр вантажиться',
        копія.textContent.split(назва).length-1===1&&!лист.querySelector('.pair-piece-detail img[alt]:not([alt=""])'),копія.textContent);}
     w.MirrorRoom.close();
     /* Заміна з діалогу — виклик `замінитиРічП(поз, ід)`, а не клік по прихованій кнопці: у виклик лягає позиція картки,
@@ -4048,9 +5207,77 @@ async function тестМоїхОбразівП(){
     тест('усі кадри мертві — кадр іде, назва лишається: плитка не порожня',
       !плитки[1].querySelector('img')&&текстПлитки(плитки[1])==='Чорна сумка', плитки[1].innerHTML);
     host.querySelectorAll('[data-ux=pair-piece]')[2].click();
-    тест('діалог речі без кадру показує назву річчю, а не порожнє поле',
-      d.getElementById('mirror-sheet-title').textContent==='Теплі колготки'&&!d.querySelector('#mirror-sheet-content img'),
-      d.getElementById('mirror-sheet-content').innerHTML.slice(0,300));
+    const вміст=d.getElementById('mirror-sheet-content');
+    const недоступне=()=>[...вміст.querySelectorAll('.pair-piece-detail>div')].some(н=>н.textContent==='Фото недоступне');
+    тест('діалог речі без кадру: назва заголовком, на місці кадру — «Фото недоступне» окремим рядком',
+      d.getElementById('mirror-sheet-title').textContent==='Теплі колготки'&&!вміст.querySelector('img')&&недоступне()
+      &&!вміст.textContent.includes('Теплі колготки'),вміст.innerHTML.slice(0,300));
+    w.MirrorRoom.close();
+    плитки[1].click();
+    const великий=вміст.querySelector('img');
+    тест('діалог: кадр вантажиться — на його місці без слів',
+      !!великий&&!недоступне()&&!вміст.textContent.includes('Чорна сумка'),вміст.innerHTML.slice(0,300));
+    Object.defineProperty(великий,'naturalWidth',{value:900,configurable:true});
+    Object.defineProperty(великий,'complete',{value:true,configurable:true});
+    великий.dispatchEvent(new w.Event('load'));
+    тест('діалог: кадр відкрився — він є, напису нема',великий.isConnected&&!недоступне()&&!вміст.textContent.includes('Чорна сумка'),вміст.innerHTML.slice(0,300));
+    w.MirrorRoom.close();
+    плитки[1].click();
+    {const і=вміст.querySelector('img');for(let n=0;n<2;n++)і.dispatchEvent(new w.Event('error'));}
+    тест('діалог: кадр не відкрився — «Фото недоступне» без назви',
+      !вміст.querySelector('img')&&недоступне()&&!вміст.textContent.includes('Чорна сумка'),вміст.innerHTML.slice(0,300));
+    тест('…а на плитці розвороту назва як була',текстПлитки(плитки[1])==='Чорна сумка',плитки[1].innerHTML);
+    w.MirrorRoom.close();
+    тест('без винятків',помилки.length===0,помилки);
+    дом.window.close();
+  }
+
+  розділ("1п-в. ПОДРОБИЦІ РЕЧІ: «ЗАРАЗ НЕМА» — ЛИШЕ КОЛИ ТАК КАЖЕ КРАМНИЦЯ (#6771)");
+  {
+    /* Індекс справжній (`MirrorIndex`), підмінено лише файл каталогу: той самий `fetch`, яким сторінка його бере. */
+    const {w,d,дом,помилки}=сторінка();
+    await чекатиНа(()=>w.MirrorRoom?.available(), 'Люстерко не відкрилося');
+    const ряд=(id,available)=>[id,'Річ','top','верх','Крамниця',100,'','','https://example.com/'+id,[],'','',available,'2026-12-01',true];
+    const rows=[ряд('нема@0',false),ряд('є@0',true),ряд('невідомо@0',null),ряд('варіант@біла',false),ряд('нема@2',false)];
+    const файл=JSON.stringify({meta:{count:rows.length},rows});
+    let відповісти, спроб=0;
+    const чекає=new Promise(r=>{відповісти=r;});
+    w.fetch=async()=>{спроб++;if(спроб===1)throw new Error('мережі нема');await чекає;return new Response(файл);};
+    w.eval(`П={ід:'наявність-6771',картки:[{рука:'1',текст:'Образ',опис:'',речі:[
+      {id:'нема@0',назва:'Нема'},{id:'є@0',назва:'Є'},{id:'невідомо@0',назва:'Невідомо'},{id:'чужа@0',назва:'Не з індексу'},
+      {id:'варіант',назва:'Інший варіант'},{id:'нема@2',назва:'Моя',власна:true},{id:'нема@2',назва:'Без каталогу',без_каталогу:true}
+      ].map(x=>({ціна:100,урл:'https://example.com/x',...x}))}]};
+      Екран.змінити({образ:{поз:0}});
+      document.getElementById('картки').replaceChildren(рендерКартку(0));
+      MirrorRoom.route('образи');`);
+    const host=d.getElementById('mirror-look-sides');
+    await чекатиНа(()=>host.querySelector('[data-ux=pair-piece]'), 'нема плиток комплекту');
+    const плитки=()=>host.querySelectorAll('[data-ux=pair-piece]');
+    const вміст=d.getElementById('mirror-sheet-content');
+    const є=()=>вміст.textContent.includes('За даними крамниці, зараз нема');
+    const тик=()=>new Promise(r=>setTimeout(r,30));
+    const відкрити=async i=>{w.MirrorRoom.close();плитки()[i].click();await тик();};
+    const образ=()=>w.eval('JSON.stringify(П)');
+    const доОбраз=образ();
+    await відкрити(0);
+    тест('індекс не завантажився — подробиці є, рядка й слова про збій нема',
+      d.getElementById('mirror-sheet').open&&вміст.textContent.includes('До крамниці')&&!є()&&спроб===1,вміст.textContent);
+    тест('…а причина лягла в журнал',w.eval("ЖУРНАЛ_ЗБОЇВ_ЖІНЦІ_П.some(з=>з.вид==='piece_stock_unknown'||з.місце==='piece_stock_unknown')"),null);
+    await відкрити(0);
+    w.MirrorRoom.close();
+    await відкрити(1);
+    тест('подробиці відкрилися, поки індекс вантажиться',d.getElementById('mirror-sheet-title').textContent==='Є'&&!є(),вміст.textContent);
+    відповісти();await тик();
+    тест('відповідь про закриту річ, якої нема, чужій речі рядка не кладе',!є(),вміст.textContent);
+    await відкрити(0);
+    тест('крамниця каже «нема» — рядок є, один, дрібний, над кнопками речі',
+      вміст.querySelectorAll('small').length===1&&вміст.querySelector('small').textContent==='За даними крамниці, зараз нема'
+      &&вміст.querySelector('small').parentElement.nextElementSibling?.matches('.pair-inline'),вміст.innerHTML);
+    for(const [i,що] of [[1,'є в крамниці'],[2,'невідомо'],[3,'речі нема в індексі'],[4,'в індексі лише інший варіант'],[5,'її власна річ'],[6,'річ без каталогу']]){
+      await відкрити(i);
+      тест(що+' — рядка нема',d.getElementById('mirror-sheet').open&&!є(),вміст.textContent);
+    }
+    тест('стан каталогу в образ не записано',образ()===доОбраз&&!/available/.test(образ()),образ());
     w.MirrorRoom.close();
     тест('без винятків',помилки.length===0,помилки);
     дом.window.close();
@@ -4613,8 +5840,10 @@ async function тестМоїхОбразівП(){
          1024 → 204 800, 768 → 153 600, 512 → 102 400, 384 → 76 800, 256 → 51 200 */
       return "data:image/jpeg;base64," + "A".repeat(this.width * 200); };
     const стеля = w.eval("СТЕЛЯ_ЗАПИТУ_П"), запас = w.eval("ЗАПАС_ЗАПИТУ_П");
-    тест("стеля коду — та сама, що в мості (worker.js СТЕЛЯ_ВХОДУ_СИМВ = 400000)",
-         стеля === 400000 && запас > 0, [стеля, запас]);
+    const стеляМоста = Number((/const СТЕЛЯ_ВХОДУ_СИМВ = (\d+);/
+      .exec(fs.readFileSync(path.join(__dirname, "worker_джерело.js"), "utf8")) || [])[1]);
+    тест("межа показу не більша за межу мосту (worker_джерело.js СТЕЛЯ_ВХОДУ_СИМВ)",
+         стеля > 0 && стеля <= стеляМоста && запас > 0, [стеля, стеляМоста, запас]);
     /* та сама формула, що в мості */
     const формула = w.eval("розмірЗапитуП([{role:'user',content:[{type:'text',text:'абв'}]}])");
     тест("розмір рахується так само, як на мості: JSON.stringify(messages).length",
@@ -5703,8 +6932,8 @@ async function тестМоїхОбразівП(){
     w.eval(блокиЧерезЛічбу("_заглушкаКартинки"));
 
     /* Макіяж із поля Ситуації в обох режимах приміряння. */
-    const макіяжЯдра = м => w.eval("СИТУАЦІЯ_ЯДРА_П = {розмова: розмоваЯдраП(), картка: null, ситуація: {сказала: {макіяж: {значення: "
-                                  + JSON.stringify(м) + "}}}};");
+    const макіяжЯдра = м => w.eval("П.сценарій_знімок = {ситуація_ядра: {ситуація: {сказала: {макіяж: {значення: "
+                                  + JSON.stringify(м) + "}}}}};");
     макіяжЯдра({рівень: 'noticeable', губи: '#b7343a'});
     w.eval(""
          + "ПОМАДИ_П = {сходинки: [{ключ:'класична червона', підпис:'класична червона',"
@@ -6044,41 +7273,212 @@ async function тестМоїхОбразівП(){
     тест("без винятків", помилки.length === 0, помилки);
   }
 
-  розділ("8. ПІДТОН: УТРИМАНО ЧЕРЕЗ НАДІЙНІСТЬ ≠ ПОРАХОВАНО Й ВИЙШЛО СЕРЕДИННО (Н-V03-009)");
+  розділ("8. ГОТОВІ ПАЛІТРИ (#6712): узяти цілою, замінити колір, перезавантажити, лишити стилістці; брак і відповідь без поля");
   {
-    const {w, d, помилки} = сторінка({url: "https://mightyrochy.github.io/kod-shi-data/показ.html#міст=http://localhost:8787&т=tok-a1"});
-    await чекатиСтарт(w);
+    /* Відповіді `готові` — зрізані з прикладу #6708 (`аудит/проби/готові-палітри-6708.json`): три її профілі. Основи, з
+       яких екран бере назву й колір заміни, — справжні, з моста `палітри`. Речення з заяв пише мовний шар; тут його
+       заступає заглушка, чий текст однозначно виводиться з ключів заяв. */
+    const ПРИКЛАД = JSON.parse(fs.readFileSync(path.join(__dirname, "фікстури", "готові_палітри_6708.json"), "utf8"));
+    const [ПОВНИЙ, КАРІ, БЕЗ_ПІДТОНУ, БЕЗ_РИС] = Object.values(ПРИКЛАД);
+    const речення = пов => "Заяви " + пов.statements.map(з => [...з.key.slice(2, 8)]
+      .map(c => "абвгдежзиклмнопр"[parseInt(c, 16)]).join("")).join(" ") + ".";
+    const міст = обєктПітона("import sys, bridge; print(bridge.виклик('палітри', sys.argv[1]))", {
+      шкіра: ["#deb295"], волосся: ["#e5cd99"], очі: "#759087", очі_кільце: "#3f4f49", зріст: 168, без_фото: 1});
+    for (const к of ["готові", "готові_брак", "взята"]) delete міст[к];   // їх дає приклад; без нього — відповідь без поля
+    const колір = Object.fromEntries([...міст.основи.нейтралі, ...міст.основи.кольори].map(к => [к.ключ, к]));
+    const rgb = hex => "rgb(" + [1, 3, 5].map(i => parseInt(hex.slice(i, i + 2), 16)).join(", ") + ")";
+    const idb = new IDBFactory();
+    const адреса = "https://mightyrochy.github.io/kod-shi-data/показ.html#міст=http://localhost:8787&т=tok-a1";
+    const відкрити = async (відп, сховище = idb) => {
+      const с = сторінка({url: адреса, idb: сховище});
+      await чекатиСтарт(с.w);
+      с.w._відповідьПалітр = {...міст, ...відп};
+      с.w.eval("window._входиПалітр = []; містП = async (ім, дані) => { if (ім === 'стан_палітри') return {повідомлення: {}};"
+             + " if (ім !== 'палітри') return {}; window._входиПалітр.push(JSON.parse(JSON.stringify(дані)));"
+             + " return JSON.parse(JSON.stringify(window._відповідьПалітр)); };"
+             + "повідомленнямП = async пов => ({записи: [], тексти: Object.fromEntries(Object.entries(пов)"
+             + ".map(([к, п]) => [к, (" + речення.toString() + ")(п)]))});"
+             + "КОЛІР = {шкіра:'#deb295', волосся:'#f1dbaa', очі:'#759087', кільце:null, точки:null};");
+      с.w.eval("режим('палітра')");
+      await с.w.eval("оновитиПалітруП()");
+      return с;
+    };
+    const відповісти = async (с, відп) => { с.w._відповідьПалітр = {...міст, ...відп}; await с.w.eval("оновитиПалітруП()"); };
+    const стан = w => JSON.parse(w.eval("JSON.stringify({вибір: ВИБІР, вхід: зібратиВхід().палітра})"));
+    const картки = d => [...d.querySelectorAll(".пал-готова")];
+    const кнопка = (d, ключ) => d.querySelector('[data-ключ="' + ключ + '"]');
+
+    const {w, d, помилки} = await відкрити(ПОВНИЙ);
     const $ = id => d.getElementById(id);
-    w.eval("КОЛІР = {шкіра:'#deb295', волосся:'#f1dbaa', очі:'#759087', кільце:null, точки:null}");
-    let бік = "not_asserted";
-    w._заглушкаМоста = async (ім) => ім === "стан_палітри" ? {повідомлення: {}} : {
-      основи: {нейтралі: [], кольори: []}, гілки: [], підтон: {клас: бік, самозвіт: бік === "warm"}};
-    w.eval("містП = (...а)=>window._заглушкаМоста(...а);");
+    const [перша] = ПОВНИЙ.готові;
+    тест("чотири картки: назва схеми словом, ролі словами, речення «чому» з шару; увесь вибір згорнутий, поради про підтон нема",
+         картки(d).length === 4 && !$("пал-готові").hidden && $("пал-брак").hidden && $("пал-увесь").open === false && !$("пал-підтон")
+         && картки(d)[0].querySelector(".пал-назва-схеми").textContent === "нейтралі + акцент"
+         && картки(d)[1].querySelector(".пал-назва-схеми").textContent === "тональна"
+         && /основа.*темне.*акцент.*твій білий.*метал/.test(картки(d)[0].textContent)
+         && картки(d)[0].querySelector(".пал-чому").textContent === речення(перша.повідомлення)
+         && картки(d)[1].querySelector(".пал-чому").textContent === речення(ПОВНИЙ.готові[1].повідомлення),
+         [картки(d).map(к => к.textContent), $("пал-увесь").open]);
+    тест("метал — словом, без вигаданого кольору",
+         картки(d)[0].querySelector(".пал-смуга i.словом").textContent === "золото"
+         && !картки(d)[0].querySelector(".пал-смуга i.словом").style.background, картки(d)[0].innerHTML);
 
-    await w.eval("оновитиПалітруП()");
-    const пт = $("пал-підтон");
-    тест("утримано: сказано, ЩО невідоме і ЩО це знімає — без кодів правил",
-         пт.style.display !== "none" && /не стверджуємо/.test(пт.textContent)
-         && /Можеш додати/.test(пт.textContent) && !/K-|R-|P-/.test(пт.textContent), пт.textContent);
-    const кн = пт.querySelector("button");
-    тест("…і кнопка веде рівно туди, де три питання вже стоять — на «Що тобі до лиця» в профілі (v4.1)",
-         !!кн && (кн.onclick(), w.eval("Екран.стан.режим")) === "профіль" && $("др-блок").closest("#аркуш-тіло") !== null
-         && $("аркуш").hidden === false && /до лиця/.test($("аркуш-назва").textContent),
-         [w.eval("Екран.стан.режим"), $("аркуш").hidden, $("аркуш-назва").textContent]);
+    картки(d)[0].click();
+    let с = стан(w);
+    тест("дотик картки пише все з її «вибір» одним записом, автор — вона",
+         с.вибір.схема === "нейтрали+акцент" && с.вибір.вибір_кольору.база === перша.вибір.база
+         && с.вибір.вибір_кольору.база_hex === колір[перша.вибір.база].hex && с.вибір.вибір_кольору.насиченість === "приглушені"
+         && с.вибір.вибір_кольору.обрала.base === "her" && с.вибір.вибір_кольору.обрала.saturation === "her"
+         && с.вибір.сім_я_акценту === "blue" && с.вибір.акцент === "pale_blue" && с.вибір.білий === "yellowish_white"
+         && с.вибір.метал === "gold" && с.вибір.автори.метал === "her", с.вибір);
+    тест("…і лягає в профіль.палітра поруч із вибір_кольору; взята їде мосту як `вибір`",
+         с.вхід.акцент === "pale_blue" && с.вхід.метал === "gold" && с.вхід.вибір_кольору.база === перша.вибір.база
+         && !("готова" in с.вхід) && JSON.stringify(w._входиПалітр.at(-1).вибір) === JSON.stringify(перша.вибір),
+         [с.вхід, w._входиПалітр.at(-1)]);
+    await w.eval("ЧЕРГА_РОЗМОВИ_ЯДРА_П");
+    картки(d)[0].click();
+    тест("другий дотик тієї самої картки вибору не знімає",
+         стан(w).вибір.готова?.ід === перша.ід && картки(d)[0].getAttribute("aria-pressed") === "true", стан(w).вибір);
+    тест("узята розгорнута: «Замінити» в кожній ролі з ключем і переліком",
+         Object.keys(перша.заміни).every(р => перша.заміни[р].length && кнопка(d, "палітра-заміни:" + р)),
+         $("пал-взята").textContent);
 
-    бік = "neutral";
-    await w.eval("оновитиПалітруП()");
-    тест("нейтральний підтон названо і кнопки немає",
-         /Температура — нейтральна/.test($("пал-підтон").textContent)
-         && !/не стверджуємо/.test($("пал-підтон").textContent)
-         && !$("пал-підтон").querySelector("button"), $("пал-підтон").textContent);
+    кнопка(d, "палітра-заміни:акцент").click();
+    const чипиЗаміни = () => [...d.querySelectorAll(".пал-заміни .чип")];
+    тест("заміни: спершу вісім у порядку ядра, назва й колір — з основ за ключем",
+         чипиЗаміни().length === 8 && чипиЗаміни()[0].textContent.includes(колір[перша.заміни.акцент[0]].назва)
+         && !!кнопка(d, "палітра-ще:акцент"), чипиЗаміни().map(ч => ч.textContent));
+    кнопка(d, "палітра-ще:акцент").click();
+    тест("«Ще» показує решту", чипиЗаміни().length === перша.заміни.акцент.length && !кнопка(d, "палітра-ще:акцент"),
+         чипиЗаміни().length);
+    const новий = перша.заміни.акцент.at(-1);
+    кнопка(d, "палітра-замінити:акцент:" + новий).click();
+    с = стан(w);
+    тест("заміна міняє лише свою роль",
+         с.вибір.акцент === новий && !("сім_я_акценту" in с.вибір) && с.вибір.вибір_кольору.база === перша.вибір.база
+         && с.вибір.білий === "yellowish_white" && с.вибір.метал === "gold" && с.вибір.схема === "нейтрали+акцент", с.вибір);
+    тест("палітра із заміною показує справжній колір, а речення з «чому» заміненої ролі зникло з її картки",
+         картки(d)[0].querySelectorAll(".пал-смуга i")[2].style.background === rgb(колір[новий].hex)
+         && $("пал-взята").textContent.includes(колір[новий].назва)
+         && !картки(d)[0].querySelector(".пал-чому") && !!картки(d)[1].querySelector(".пал-чому"),
+         [картки(d)[0].innerHTML, $("пал-взята").textContent]);
 
-    бік = "warm";
-    await w.eval("оновитиПалітруП()");
-    тест("названий бік стоїть словом показу по коду мосту (`warm` → «тепла»)",
-         /Температура — тепла/.test($("пал-підтон").textContent)
-         && /з твоїх відповідей/.test($("пал-підтон").textContent), $("пал-підтон").textContent);
-    тест("без винятків", помилки.length === 0, помилки);
+    await w.eval("ЧЕРГА_РОЗМОВИ_ЯДРА_П");
+    await w.eval("зберегтиЧернетку()");
+    const друга = await відкрити(ПОВНИЙ);
+    await чекатиНа(() => друга.w.eval("!!ВИБІР.готова"), "чернетка не відновила взяту палітру");
+    await друга.w.eval("оновитиПалітруП()");
+    const с2 = стан(друга.w);
+    тест("після перезавантаження вибір той самий",
+         ["схема", "вибір_кольору", "акцент", "білий", "метал", "автори", "готова"]
+           .every(к => JSON.stringify(с2.вибір[к]) === JSON.stringify(стан(w).вибір[к]))
+         && картки(друга.d)[0].getAttribute("aria-pressed") === "true"
+         && друга.d.getElementById("пал-взята").textContent.includes(колір[новий].назва), [с2.вибір, стан(w).вибір]);
+
+    /* `взята` з прикладу: друга жінка взяла першу палітру й замінила акцент. Гаму міняємо, щоб було видно, що вибір
+       її несе. */
+    const взята = {...КАРІ.взята, вибір: {...КАРІ.взята.вибір, гама: "приглушені"}};
+    const акцент = взята.вибір.акцент, [перша2] = КАРІ.готові;
+    await відповісти(друга, {...КАРІ, взята: null});
+    картки(друга.d)[0].click();
+    await чекатиНа(() => !!картки(друга.d)[0].querySelector(".пал-чому"), "речення взятої не намальоване");
+    кнопка(друга.d, "палітра-заміни:акцент").click();
+    кнопка(друга.d, "палітра-замінити:акцент:" + акцент).click();
+    await друга.w.eval("оновитиПалітруП()");
+    тест("`взята: null` — взята палітра лишається, як була після заміни",
+         стан(друга.w).вибір.акцент === акцент && !картки(друга.d)[0].querySelector(".пал-чому")
+         && картки(друга.d)[0].getAttribute("aria-pressed") === "true", картки(друга.d)[0].textContent);
+    await відповісти(друга, {...КАРІ, взята});
+    const взятаВузол = друга.d.getElementById("пал-взята");
+    с = стан(друга.w);
+    тест("`взята` з відповіді: її речення, сім'я акценту й гама — у вибір; заміни — її",
+         картки(друга.d)[0].querySelector(".пал-чому").textContent === речення(взята.повідомлення)
+         && речення(взята.повідомлення) !== речення(перша2.повідомлення)
+         && с.вибір.сім_я_акценту === "red" && с.вибір.вибір_кольору.насиченість === "приглушені"
+         && с.вхід.сім_я_акценту === "red" && взятаВузол.textContent.includes(колір[акцент].назва), [с.вибір, взятаВузол.textContent]);
+    const {темне, ...безТемного} = взята.вибір;
+    await відповісти(друга, {...КАРІ, взята: {...взята, вибір: безТемного}});
+    тест("«Замінити» лише там, де ядро дало ролі ключ у «вибір»",
+         !кнопка(друга.d, "палітра-заміни:темне") && !!кнопка(друга.d, "палітра-заміни:світле"), взятаВузол.textContent);
+    await відповісти(друга, {...КАРІ, взята});
+    кнопка(друга.d, "палітра-заміни:темне").click();
+    const темне2 = взята.заміни.темне[0];
+    кнопка(друга.d, "палітра-замінити:темне:" + темне2).click();
+    тест("заміна темного пишеться поруч з акцентом",
+         стан(друга.w).вибір.темне === темне2 && стан(друга.w).вхід.темне === темне2
+         && стан(друга.w).вибір.акцент === акцент, стан(друга.w).вибір);
+
+    кнопка(друга.d, "палітра-готова-стилістці:").click();
+    const с3 = стан(друга.w);
+    тест("«хай обере стилістка» знімає все, що написала картка",
+         !с3.вибір.готова && !с3.вибір.схема && !с3.вибір.вибір_кольору && !с3.вибір.акцент && !с3.вибір.темне
+         && !с3.вибір.білий && !с3.вибір.метал && !с3.вхід.акцент && друга.d.getElementById("пал-взята").textContent === "", с3);
+
+    картки(d)[1].click();
+    const інша = w.eval("основиПалітриП('середні').find(к => к.ключ !== ВИБІР.вибір_кольору.база).ключ");
+    w.eval("обратиОсновуПалітриП('" + інша + "', 'her', 'середні')");
+    тест("основа з «Увесь вибір» — уже інша палітра: знімок і барви картки знято",
+         !стан(w).вибір.готова && !стан(w).вибір.білий && !стан(w).вибір.метал
+         && стан(w).вибір.вибір_кольору.база === інша, стан(w).вибір);
+
+    await відповісти({w}, {});
+    тест("поля «готові» нема — екран як був: увесь вибір розгорнутий, без збою",
+         $("пал-готові").hidden && $("пал-увесь").open && !$("пал-вибір").hidden && !/Не вдалос/.test($("пал-стан").textContent),
+         [$("пал-готові").hidden, $("пал-увесь").open, $("пал-стан").textContent]);
+
+    const брак = БЕЗ_ПІДТОНУ.готові_брак;
+    await відповісти({w}, БЕЗ_ПІДТОНУ);
+    тест("палітри з неповних рис: картки, під ними речення браку й кнопка в профіль",
+         картки(d).length === 5 && !$("пал-брак").hidden && !$("пал-брак-профіль").hidden && $("пал-увесь").open === false
+         && $("пал-брак-текст").textContent === речення(брак.повідомлення)
+         && !!($("пал-перелік").compareDocumentPosition($("пал-брак")) & 4), $("пал-готові").textContent);
+    $("пал-брак-профіль").click();
+    тест("…бракує лише підтону — кнопка веде в «Що тобі до лиця»",
+         w.eval("Екран.стан.режим") === "профіль" && $("др-блок").closest("#аркуш-тіло") !== null,
+         [w.eval("Екран.стан.режим"), $("аркуш-назва").textContent]);
+    w.eval("режим('палітра')");
+    await відповісти({w}, БЕЗ_РИС);
+    тест("палітр нема: чого бракує, увесь вибір розгорнутий",
+         !$("пал-готові").hidden && картки(d).length === 0 && $("пал-увесь").open
+         && $("пал-брак-текст").textContent === речення(БЕЗ_РИС.готові_брак.повідомлення), $("пал-готові").textContent);
+    $("пал-брак-профіль").click();
+    тест("…кнопка веде в «Мої барви» профілю", $("кол-блок").closest("#аркуш-тіло") !== null, $("аркуш-назва").textContent);
+    w.eval("режим('палітра')");
+    await відповісти({w}, {...БЕЗ_РИС, готові_брак: {...БЕЗ_РИС.готові_брак, риси: []}});
+    тест("брак без рис (суперечність її слів) — речення без кнопки в профіль",
+         !$("пал-брак").hidden && $("пал-брак-профіль").hidden, $("пал-брак").innerHTML);
+
+    /* Її слово про день — справжнім мостом: екран уже показав палітри, а тоді вона каже «срібло». Екран питає міст наново,
+       і метал у нього той самий, що в запиті стилістці. */
+    const третя = await відкрити(ПОВНИЙ, new IDBFactory());
+    третя.w._міст = (ім, дані) => обєктПітона("import sys, json, bridge; а = json.loads(sys.argv[1]); print(bridge.виклик(а['ім'], json.dumps(а['дані'])))", {ім, дані});
+    третя.w.eval("const __заглушка = містП; window._розрахунків = 0; містП = async (ім, дані) => {"
+      + " if (ім !== 'палітри') return __заглушка(ім, дані); window._розрахунків++; return JSON.parse(JSON.stringify(window._міст(ім, JSON.parse(JSON.stringify(дані))))); };"
+      + "КОЛІР.колорит = {поля: {skin_depth: 'light', skin_undertone: 'warm', hair_depth: 'light', hair_tone: 'golden', hair_grey: 'none',"
+      + " eye_family: 'blue', eye_depth: 'light', clarity: 'soft'}, невідомо: {}, слово: []}; КОЛІР.колір_очей = 'blue'; ДРАП.метал = 'золото';");
+    await третя.w.eval("оновитиПалітруП()");
+    const метали = () => [...new Set(картки(третя.d).map(к => к.querySelector(".пал-смуга i.словом").textContent))].join();
+    const доСлова = [метали(), третя.w._розрахунків];
+    третя.w._ситуація = обєктПітона("import json; from ядро.поняття import Ситуація, Факт; "
+      + "print(json.dumps(Ситуація(1, {'прикраси': Факт('silver', 'форма')}).в_json(), ensure_ascii=False))", null);
+    третя.w.eval("прийнятиСитуаціюЯдраП(розмоваЯдраП(), {ситуація: JSON.parse(JSON.stringify(window._ситуація))})");
+    const перемальовано = await чекатиНа(() => метали() === "срібло", "після слова «срібло» екран металу не змінив");
+    const запит = JSON.parse(третя.w.eval("JSON.stringify({дія: 'палітра', вхід: {профіль: вхідСтилісткиП(), каталог: [],"
+      + " ситуація: ситуаціяЯдраП(), дата: датаЯдраП(), модель: модельЯдраП()}})"));
+    const [перший] = третя.w._міст("ядро", запит).запити;
+    const уСтилістки = JSON.parse(перший.модель.messages[0].content).ready_palettes;
+    const наЕкрані = JSON.parse(третя.w.eval("JSON.stringify(ПАЛІТРА.готові.map(г => г.ід + ':' + г.вибір.метал))"));
+    тест("сказала «срібло» після відкриття екрана: міст перераховано, метал на екрані й у стилістки — срібло, палітри ті самі",
+         доСлова[0] === "золото" && перемальовано && третя.w._розрахунків > доСлова[1] && уСтилістки.length >= 3
+         && JSON.stringify(уСтилістки.map(п => п.id + ":" + п.metal)) === JSON.stringify(наЕкрані)
+         && наЕкрані.every(п => /:silver$/.test(п)), [доСлова, метали(), наЕкрані, уСтилістки.map(п => [п.id, п.metal])]);
+    картки(третя.d)[0].click();
+    await третя.w.eval("оновитиПалітруП()");
+    тест("узяла палітру — решта на екрані лишається, і «взята» — саме вона",
+         картки(третя.d).length === наЕкрані.length && третя.w.eval("ПАЛІТРА.взята?.вибір?.база") === третя.w.eval("ПАЛІТРА.готові[0].вибір.база"),
+         [картки(третя.d).length, третя.w.eval("JSON.stringify(ПАЛІТРА.взята)")]);
+    тест("без винятків", помилки.length === 0 && друга.помилки.length === 0 && третя.помилки.length === 0,
+         [помилки, друга.помилки, третя.помилки]);
   }
 
   розділ("9. ЖУРНАЛ ВЕРДИКТУ: КОЛОНКИ ЧОТИРЬОХ РУК (Т-11 кроки 4–5)");
@@ -6339,7 +7739,7 @@ async function тестМоїхОбразівП(){
     w.eval("режим('сценарії')");
     await чекатиНа(() => d.querySelectorAll("#сцн-список .сцн-геть").length === 2, "бібліотека не намалювала дві картки з «видалити»");
     const геть = [...d.querySelectorAll("#сцн-список .сцн-геть")][0];
-    геть.click();
+    await геть.onclick();
     тест("видалення — двома дотиками: перший лише питає", d.querySelectorAll("#сцн-список .сцн-відкрити").length === 2
          && /точно видалити/.test(геть.textContent), геть.textContent);
     геть.click();
@@ -6353,7 +7753,7 @@ async function тестМоїхОбразівП(){
     w.eval("window.__видалитиСценарій = видалитиСценарій; видалитиСценарій = async () => { throw new Error('сховище недоступне'); };");
     try {
       const лишити = d.querySelector("#сцн-список .сцн-геть");
-      лишити.click(); лишити.click();
+      await лишити.onclick(); лишити.click();
       await чекатиНа(() => $("сцн-стан").textContent === w.eval("ШАБЛОНИ_ЗБОЮ_П.not_deleted"), "збій видалення не показано", 3000);
       await new Promise(р => setTimeout(р, 50));
     } finally {
@@ -6378,7 +7778,7 @@ async function тестМоїхОбразівП(){
          && [...d.querySelectorAll("#сцн-список .сцн-відкрити b")].some(б => б.textContent === підписДати)
          && /Сценарій збережено як «Сценарій /.test($("зб-статус").textContent),
          [безНазви && безНазви.назва, $("сц-назва").textContent, $("зб-статус").textContent, підписДати]);
-    await w.eval("видалитиСценарій(" + JSON.stringify(безНазви && безНазви.ід) + ")");
+    await w.eval(`(async () => видалитиСценарій(знімокВидаленняП((await усіСценарії()).find(з => з.ід === ${JSON.stringify(безНазви && безНазви.ід)}))))()`);
 
     /* Чернетка з розмовою, палітрою та Ситуацією переживає перезавантаження. */
     w.eval("режим('сценарій')");
@@ -6778,9 +8178,9 @@ async function тестМоїхОбразівП(){
       const зЇЇРіччю = w.eval('карткаЯдраНаЕкранП(' + JSON.stringify({рука: 1, версія_ситуації: 1, речі: [
         {ід: 'її-ф1', слот: 'верх', назва: 'Блуза', власна: true, чия: 'невідомо', фото_ід: 'ф1', фото: []},
         {ід: 'b', слот: 'сумка', назва: 'Сумка на плече', фото: ['https://example.com/b.jpg']}]}) + ', 1)');
-      const наПоказі = JSON.parse(w.eval(`(() => { const був = П.сценарій_знімок;
-        П.сценарій_знімок = {чат: [{фото: [{ід: 'ф1', тип: 'image/png', дані: 'AAAA'}]}]};
-        try { return JSON.stringify(речіДляПоказуП(${JSON.stringify(зЇЇРіччю)})); } finally { П.сценарій_знімок = був; } })()`));
+      const наПоказі = JSON.parse(w.eval(`(() => { const картка = ${JSON.stringify(зЇЇРіччю)};
+        const прогін = {картки: [картка], сценарій_знімок: {чат: [{фото: [{ід: 'ф1', тип: 'image/png', дані: 'AAAA'}]}]}};
+        return JSON.stringify(речіДляПоказуП(картка, прогін)); })()`));
       тест('17696: її річ з картки ядра — власна з фото_ід і «чия», на показі її знімок; у речі крамниці фото_ід нема',
            зЇЇРіччю.речі[0].фото_ід === 'ф1' && зЇЇРіччю.речі[0].чия === 'невідомо' && зЇЇРіччю.речі[0].власна === true
            && наПоказі[0].фото === 'data:image/png;base64,AAAA' && !('фото_ід' in зЇЇРіччю.речі[1])
@@ -7951,7 +9351,7 @@ async function тестМоїхОбразівП(){
     const {дом, w, d, помилки} = сторінка({url: "https://mightyrochy.github.io/kod-shi-data/показ.html#міст=http://localhost:8787&т=tok-a1&модель_мови=нема"});
     try {
       await чекатиСтарт(w);
-      w.виправленняФото = вх => обєктПітона("import json, sys, оцінка_образу as о; д = json.loads(sys.argv[1]); "
+      w.виправленняФото = вх => обєктПітона("import json, sys; from ядро import образ_з_фото as о; д = json.loads(sys.argv[1]); "
         + "print(json.dumps(о.виправити_речі(д['речі'], д['дії'], д['лічильник'])))", вх);
       await w.eval(`(async () => {
         підняти_міст_показу = async () => true;
@@ -8050,9 +9450,9 @@ async function тестМоїхОбразівП(){
     const {дом, w, d, помилки} = сторінка({url: "https://mightyrochy.github.io/kod-shi-data/показ.html#міст=http://localhost:8787&т=tok-a1"});
     try {
       await чекатиСтарт(w);
-      w.виправленняФото = вх => обєктПітона("import json, sys, оцінка_образу as о; д = json.loads(sys.argv[1]); "
+      w.виправленняФото = вх => обєктПітона("import json, sys; from ядро import образ_з_фото as о; д = json.loads(sys.argv[1]); "
         + "print(json.dumps(о.виправити_речі(д['речі'], д['дії'], д['лічильник'])))", вх);
-      w.довідникФото = обєктПітона("import json, оцінка_образу as о; print(json.dumps(о.довідник_виправлень()))", {});
+      w.довідникФото = обєктПітона("import json; from ядро import образ_з_фото as о; print(json.dumps(о.довідник_виправлень()))", {});
       const записані = Object.fromEntries(Object.entries(ф.a_024_вхід).map(([н, т]) => [т, ф.a_024_відповідь[н]]));
       const відомі = {[кодиРечі]: "Чорна сумка", [дані.slot]: "Сумка", shoes: "Взуття"};
       const надіслано = [];
@@ -8795,7 +10195,9 @@ async function тестМоїхОбразівП(){
     тест("без винятків", помилки.length === 0, помилки);
   }
 
+  await звіритиПропозиціюРечіЕкрана();
   await тестМоїхОбразівП();
+  await тестЧогоТутНемаП();
 
   розділ("24. ПІКТОГРАМА ШМАТКА ВИПАДКУ — ЗА КЛЮЧЕМ ПОЛЯ (Л-9)");
   {
@@ -10346,6 +11748,53 @@ async function тестМоїхОбразівП(){
     тест("без винятків", помилки.length === 0, помилки);
   }
 
+  розділ("6740. ФАКТ З ФОРМИ МАЄ СЛОВО; ОПАДИ БЕЗ ДОЩУ — «СУХО»; ПОРОЖНІЙ ЖУРНАЛ НЕ КАЖЕ «СКОПІЙОВАНО»");
+  {
+    const {дом, w, d, помилки} = сторінка({url: "https://mightyrochy.github.io/kod-shi-data/показ.html"});
+    try {
+      await чекатиСтарт(w);
+      await w.eval("створитиПрофіль()");
+      /* рядки такі, які віддає `картка_сценарію`: етап, де рука правила одне поле, весь з джерелом «форма», а місце в
+         ньому — з її слів («кафе»), плиткою воно не є; плитки місця й опадів порожні */
+      const рядки = JSON.parse(w.eval(`JSON.stringify(рядкиЯдраСловамиП({рядки: [
+        {блок: 'етапи', поле: 'місце', значення: 'cafe', джерело: 'форма', уривок: null},
+        {блок: 'сказала', поле: 'подія', значення: 'theatre', джерело: 'форма', уривок: null},
+        {блок: 'сказала', поле: 'опади', значення: 'none', джерело: 'її_слова', уривок: 'без дощу'},
+        {блок: 'сказала', поле: 'опади', значення: 'none', джерело: 'форма', уривок: null},
+        {блок: 'сказала', поле: 'опади', значення: 'rain', джерело: 'форма', уривок: null}]}).map(р => р.значення))`));
+      тест("факт з форми каже значення з самого факту, а не з плитки", JSON.stringify(рядки.slice(0, 2))
+           === JSON.stringify(["Кафе", "Театр, концерт"]), рядки);
+      тест("опади «нема» — «сухо», дощ — словом плитки", JSON.stringify(рядки.slice(2))
+           === JSON.stringify(["сухо", "сухо", "Дощ"]), рядки);
+      const шматки = JSON.parse(w.eval(`JSON.stringify(шматкиВипадкуП([{текст: 'холодно', ключ: 'смуга_погоди', код: 'cold'},
+        {текст: 'ні', ключ: 'опади', код: 'none'}]).map(ш => ш.текст))`));
+      тест("збережений рядок дня з кодом «ні» читається як «сухо»", шматки.join(" · ") === "холодно · сухо", шматки);
+      w.eval("navigator.clipboard = {writeText: async () => {}}");
+      d.getElementById("ж-пакет").textContent = "";
+      await w.eval("Екран.відЖінки('журнал-копія')");
+      await new Promise(в => setTimeout(в, 100));
+      тест("порожній журнал: «нема чого зберігати», а не «скопійовано»",
+           /Поки нема чого зберігати/.test(d.getElementById("ж-стан").textContent), d.getElementById("ж-стан").textContent);
+      const слова = вид => { w.eval(`П = {картки: [{рука: '1', речі: [], опис: '', як_носити: [], неповний: '', текст: '', питання: [],
+        збій_моделі: '${вид}'}]}`); return w.eval("рендерКартку(0).querySelector('.не-вийшло').textContent"); };
+      тест("пояснення нема через перевантаження: картка не кличе повторити, бо повторити нічим",
+           !/ще раз/i.test(слова('перевантаження')) && !/ще раз/i.test(слова('час')), [слова('перевантаження'), слова('час')]);
+      тест("кредити: слово виду лишається", слова('кредити') === w.eval("ШАБЛОНИ_ЗБОЮ_П.credits_exhausted"), слова('кредити'));
+      w.eval("ПРОФІЛЬ_СТВОРЕНО = true; режим('сценарій')");
+      d.getElementById("чат-голос").textContent = w.eval("ШАБЛОНИ_ЗБОЮ_П.microphone_blocked");
+      w.eval("режим('образи')");
+      тест("напис мікрофона не їде на інший екран", d.getElementById("чат-голос").textContent === "",
+           d.getElementById("чат-голос").textContent);
+      тест("приклади в розширених вимірах видно як приклади", [...d.querySelectorAll("#мр-розширені input")]
+           .every(п => /^напр\. \d+$/.test(п.placeholder)), null);
+      тест("без винятків", помилки.length === 0, помилки);
+    } finally { дом.window.close(); }
+  }
+
+  await звіритиФотоЗнімка();
+  await звіритиПриміркуЗнімка();
+  await звіритиПовторнеВідкриттяПриміркиП();
+  await звіритиПідписПримірки();
   дійшлоДоКінця = true;
   console.log("ВИКОНАНО ЗВІРОК: " + виконано + " у " + розділів + " розділах");
   console.log(провалів ? ("ВПАЛО " + провалів) : "ПОКАЗ: усе зелене");

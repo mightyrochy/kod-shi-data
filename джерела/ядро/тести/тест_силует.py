@@ -25,7 +25,7 @@ class СилуетКартки(unittest.TestCase):
         if "f1" in опора:
             опора["f1"] = "item"
         відп = {"text": [{"about": опора, "says": "Поділ пальта веде погляд уздовж фігури."}],
-                "advice": [{"about": {"f1": "item"}, "says": "Носи пальто розстебнутим."}], "names": {}, "unknown": []}
+                "advice": [{"about": {"f1": "item"}, "says": "Носи пальто розстебнутим."}], "unknown": []}
         склад = SimpleNamespace(образ="o1", речі=({"н": "coat"},))
         опис = розбір.текст_картки({"текст": json.dumps(відп, ensure_ascii=False)}, межа, склад, 1)
         return межа.факти, опис
@@ -74,10 +74,9 @@ class СилуетКартки(unittest.TestCase):
         правило = силует.правила_картки(межа)[0]
         self.assertIn("номер речі код візьме з його items", правило)
         self.assertNotIn("вкажи номери речі", правило)
-        # обов'язкового речення про крій чи край нема, знань силуету в запиті картки нема (#6352)
+        # обов'язкового речення про крій чи край нема (#6352)
         правила = " ".join(силует.правила_картки(межа))
         self.assertNotIn("окреме речення про видиму форму", правила)
-        self.assertNotIn(силует.ЗНАННЯ[0][:30], правила)
         self.assertIn("Її мету силуету", правила)
         self.assertIn("У тексті не називай її мірок", правила)
         self.assertIn("f3", межа.мусить_у_тексті)
@@ -110,9 +109,9 @@ class СилуетКартки(unittest.TestCase):
         порада = {"about": {річ_: "item"}, "says": "Носи пальто розстебнутим."}
 
         def текст(text, advice, перша=None):
-            відп = {"text": text, "advice": advice, "names": {}, "unknown": []}
+            відп = {"text": text, "advice": advice, "unknown": []}
             попередня = None if перша is None else {"текст": json.dumps(
-                {"text": перша[0], "advice": перша[1], "names": {}, "unknown": []}, ensure_ascii=False)}
+                {"text": перша[0], "advice": перша[1], "unknown": []}, ensure_ascii=False)}
             опис = розбір.текст_картки({"текст": json.dumps(відп, ensure_ascii=False)}, межа, склад, 1 + bool(перша),
                                        попередня=попередня)
             return ({де: [р["says"] for р in опис.речення[де]] for де in ("text", "advice")},
@@ -166,7 +165,10 @@ class ДовжинаВерхньогоПоТеплу(unittest.TestCase):
     def test_довжину_верхнього_шару_по_теплу_пропорцією_не_пояснюють(self):
         тепло = ("outer_length_state_chosen_for_warmth", "K-OUT-01",
                  {"weather_band": "frost"}, ("2",))
-        self.assertEqual(self._факти([тепло]), ([("dress", "cut"), ("dress", "length")], [["coat"]]))
+        # саму довжину картка не пояснює (#6778), але класів пальта поруч не несе й без цього речення
+        self.assertEqual(self._факти([тепло]), ([("dress", "cut"), ("dress", "length")], []))
+        розстебнуте = (*тепло[:2], {"weather_band": "frost", "outer_state": "unbuttoned"}, тепло[3])
+        self.assertEqual(self._факти([розстебнуте]), ([("dress", "cut"), ("dress", "length")], [["coat"]]))
         self.assertEqual(self._факти([]), ([("coat", "cut"), ("coat", "length"),
                                             ("dress", "cut"), ("dress", "length")], []))
 

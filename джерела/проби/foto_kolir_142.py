@@ -7,7 +7,7 @@
 import collections, os, subprocess, sys, types
 ТУТ = os.path.dirname(os.path.dirname(os.path.abspath(__file__))); sys.path.insert(0, ТУТ); os.chdir(ТУТ)
 import фід_каталог as FK, фід_збагачення as FZ, verify as V, міст_основи as MO, palettes as PS
-import колір_простір_перетворення as CS
+from ядро import вимір_кольору as CS
 import фід_каталог
 import фід_розбір, фід_фото, фід_варіант as FV
 # ДО — файл main 94a5a47 цілим, а ядро відтоді перейменувало приватні імена (#1565, 23.10: `_СЕП_КОЛЬОРУ` → `СЕП_КОЛЬОРУ`, `V._у_дузі` → `у_дузі`, `слово_варіанта`

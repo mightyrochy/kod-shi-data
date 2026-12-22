@@ -106,11 +106,10 @@ class ОшатністьОбразу(unittest.TestCase):
         self.assertEqual((правило, номери, дані["факти"]["level"], дані["факти"]["direction"], дані["регістр"],
                           дані["ремонт"]), ("K-KOH-01", (3,), ["neat", "neat"], "above", None, None))
 
-    def test_речення_картки_з_того_самого_модуля(self):
-        self.assertEqual(картка.слова_знахідки("outfit_dressiness_off_occasion", {"direction": "below"}),
-                         "образ простіший, ніж зазвичай вдягають на таку нагоду")
-        self.assertEqual(картка.слова_знахідки("outfit_dressiness_gap", {"lower": "everyday"}),
-                         величина.СЛОВА["outfit_dressiness_gap"])
+    def test_картка_про_ошатність_складу_мовчить(self):
+        """Оцінка всього складу без дії — розмова суду зі стилісткою, не картка (#6778)."""
+        self.assertIsNone(картка.слова_знахідки("outfit_dressiness_off_occasion", {"direction": "below"}))
+        self.assertIsNone(картка.слова_знахідки("outfit_dressiness_gap", {"lower": "everyday"}))
 
 
 class РемонтОшатності(unittest.TestCase):
@@ -180,8 +179,10 @@ class РемонтОшатності(unittest.TestCase):
         заява, = (з for з in до.заяви if з.код == self.код)
         self.assertEqual(заява.значення["факти"],
                          {"direction": "below", "level": ["everyday", "everyday"], "occasion": ["neat", "neat"]})
-        self.assertEqual(величини.порівняти(до, після), ((self.код,), (), ()))
-        self.assertEqual(величини.порівняти(до, без_запису), ((self.код,), (), ()))
+        # Верх і низ без пальта в холод легші за погоду до заміни й після неї (K-WEA-01): причина не нова.
+        легше = ("outfit_lighter_than_weather",)
+        self.assertEqual(величини.порівняти(до, після), ((self.код,), легше, ()))
+        self.assertEqual(величини.порівняти(до, без_запису), ((self.код,), легше, ()))
         self.assertEqual(суд.вада_примірки(до, без_запису), "lost_evidence")
         self.assertIsNone(суд.вада_примірки(до, після))
 

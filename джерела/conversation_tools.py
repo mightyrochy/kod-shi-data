@@ -106,10 +106,17 @@ from ядро.пошук_покупки import ПАРАМЕТРИ as ПАРАМ�
             "done": {"type": "boolean", "description": "чи видалено; виклик дає false з чекає_підтвердження"},
             "чекає_підтвердження": {"type": "boolean",
                                     "description": "спитано: картка з кнопкою «Так, видалити» чекає її дотику"},
-            "name": {"type": "string", "description": "назва сценарію — її ввід; без назви — порожньо"}}},
+            "name": {"type": "string", "description": "назва сценарію — її ввід; без назви — порожньо"},
+            "підтвердження": {"type": "object", "additionalProperties": False, "properties": {
+                "ід": {"type": "string"}, "профіль": {"type": ["string", "null"]},
+                "власник": {"type": ["string", "null"]},
+                "редакція": {"type": ["string", "null"]}, "назва": {"type": "string"},
+                "час": {"type": ["string", "null"]}}},
+            "знайдено": {"type": "boolean"}, "збій": {"type": "string"},
+            "час": {"type": ["string", "null"]}, "ід": {"type": "string"}}},
         "показ": "картка під реплікою: питання «видалити «…» назавжди?» з назвою сценарію й кнопкою «Так, видалити»; "
                  "після її дотику — який сценарій видалено, її назвою чи підписом без назви",
-        "функція": "видалитиЗПідтвердженнямП",
+        "функція": "видалитиСценарій",
     },
     "new_scenario": {
         "робить": "почати новий сценарій: порожній паспорт і нова розмова",
@@ -158,7 +165,6 @@ from ядро.пошук_покупки import ПАРАМЕТРИ as ПАРАМ�
         # Річ береться з самого виклику: фото, її слова про річ — записані моделлю, або ід речей образів на екрані. День
         # тут не джерело: річ, про яку вона лише питає, днем не записується.
         "вхід": {"type": "object", "additionalProperties": False, "properties": {
-            "compare_variants": {"type": "boolean", "description": "true to judge the attached comparison as a whole; use this instead of other item sources"},
             "photos": {"type": "array", "items": {"type": "string", "minLength": 1},
                        "description": "ids of her photos of the item, from photos of her messages"},
             "item": {**_РІЧ_З_ЇЇ_СЛІВ,
@@ -168,23 +174,29 @@ from ядро.пошук_покупки import ПАРАМЕТРИ as ПАРАМ�
             "screen_items": {"type": "array", "minItems": 1, "items": {"type": "string", "minLength": 1},
                              "description": "ids from looks_on_screen: the items of the looks she sees now that "
                                             "she asks about"},
+            "found_items": {"type": "array", "minItems": 1, "items": {"type": "string", "minLength": 1},
+                            "description": "ids from found_items: the items of the cards she sees now that she asks "
+                                           "about, e.g. which of them to buy first; send several to judge them "
+                                           "together"},
             "for_day": {"type": "boolean", "description": "true only when she asks about it for her day"}}},
-        "переліки": {"screen_items": "looks_on_screen"},
+        "переліки": {"screen_items": "looks_on_screen", "found_items": "found_items"},
         "вихід": {"type": "object", "required": ["done"], "properties": {
             "done": {"type": "boolean", "description": "чи річ прочитано й оцінено"}}},
         "показ": "без картки: відповідь моделі з результату суду",
         "ядро": True,
     },
     "find_item": {
-        "робить": "знайти в каталозі точні збіги за кодами її опису й оцінити кожен для неї",
+        "робить": "знайти в каталозі точні збіги за кодами її опису й показати найкращі для неї",
         "для_моделі": "finds and assesses shop items that match all requested codes",
         "коли": "she asks to find an item in the catalogue",
         "вхід": {"type": "object", "additionalProperties": False, "required": ["item_type"],
                  "properties": ПАРАМЕТРИ_ПОШУКУ},
         "вихід": {"type": "object", "required": ["done"], "properties": {
             "done": {"type": "boolean", "description": "чи пошук відбувся"},
-            "варіанти": {"type": "array", "description": "знайдені речі для картки: ід, номер, назва, урл, ціна, фото"}}},
-        "показ": "картка під реплікою: фото, назви й ціни кожного збігу; оцінку каже відповідь моделі",
+            "варіанти": {"type": "array", "description": "найкращі для неї зі знайденого, картками: ід, номер, назва, урл, ціна, "
+                                                          "фото"},
+            "решта": {"type": "array", "description": "ід інших знайдених, тим самим порядком: екран знайденого"}}},
+        "показ": "картка під реплікою: фото, назви й ціни речей, які оцінила модель, і дотик до решти; оцінку каже відповідь моделі",
         "ядро": True,
     },
     "app_help": {
@@ -214,7 +226,12 @@ from ядро.пошук_покупки import ПАРАМЕТРИ as ПАРАМ�
         "вихід": {"type": "object", "additionalProperties": False, "required": ["done"], "properties": {
             "done": {"type": "boolean", "description": "чи палітру пораховано й обрано все назване"},
             "збій": {"type": "string", "description": "чому палітри нема: кольорів профілю нема чи бракує, збій"},
-            "не_обрано": {"type": "array", "description": "частини, чийого ключа вже нема в ряду"}}},
+            "не_обрано": {"type": "array", "items": {"enum": ["base", "gamut"]},
+                          "description": "частини, чийого ключа вже нема в ряду"},
+            "застосовано": {"type": "object", "additionalProperties": False, "properties": {
+                "base": {"type": "string", "minLength": 1},
+                "gamut": {"type": "string", "minLength": 1}},
+                "description": "застосовані ключі названих частин; stylist передає вибір стилістці"}}},
         "показ": "картка під реплікою: та сама стрічка обраного, що на екрані «Палітра», і гама; без кольорів профілю — "
                  "той самий напис, що на екрані",
         "функція": "обратиПалітруП",
@@ -277,6 +294,9 @@ from ядро.пошук_покупки import ПАРАМЕТРИ as ПАРАМ�
                                                                "name": "назва", "front": "перед_нею"},
                                 "коди": {"kind": "slot"},
                                 "опис": "items of the looks on her screen now (front — the look in front of her)"},
+            "found_items": {"вхід": "знайдене", "поля": {"id": "ід", "name": "назва", "price": "ціна"},
+                            "опис": "shop items on cards in the chat: the last catalogue search (ids are the numbers of "
+                                    "its result) and the items your advice named (ids p1, p2 …)"},
             "palette_options": {"вхід": "палітра", "поля": {"id": "ід", "part": "частина", "name": "мітка",
                                                              "advised": "радимо", "chosen": "обрано"},
                                 "опис": "gamuts and available bases"}}
@@ -298,8 +318,8 @@ def _вхід(ім, підготувати_основи, з_записом=False
     if ім != "set_palette" or not підготувати_основи:
         return вхід
     підготовка = {"type": "boolean", "const": True, "description":
-                  "If she asks for a base and no base IDs are listed, send true without base. "
-                  "Include gamut if she also picked a gamut. The app will list base IDs for the same turn."}
+                  "If she asks for a base and no bases are listed, or asks for a base in a different gamut, "
+                  "send true without base. Include gamut if she picked one. The app will list base IDs for this turn."}
     return {**вхід, "properties": {**вхід["properties"], "prepare_base": підготовка}}
 
 
@@ -463,17 +483,22 @@ def для_ядра(d):
             ід.setdefault(ім, {})[арг] = [з[поля["id"]] for з in _перелік(d, перелік)
                                           if частина is None or з.get(поля.get("part")) == частина]
     палітра = _перелік(d, "palette_options")
-    частини = [о.get("частина") for о in палітра]
-    підготувати_основи = "gamut" in частини and "base" not in частини
-    # ід речі образу на екрані → ід речі в каталозі: модель бачить лише перший, суд ядра бере річ за другим
+    підготовлено = isinstance(d, dict) and d.get("палітра_підготовлена") is True
+    підготувати_основи = not підготовлено and any(о.get("частина") == "gamut" for о in палітра)
+    # ід речі образу на екрані → річ, як її пам'ятає картка: модель бачить лише ід, суд ядра бере чинний запис, коли це та
+    # сама річ (`та_сама_річ.py`)
     речі_екрана = {}
     for з in _перелік(d, "looks_on_screen"):
         if isinstance(з.get("річ"), str) and з["річ"]:
-            речі_екрана[з["ід"]] = з["річ"]
+            речі_екрана[з["ід"]] = {"id": з["річ"], **{к: з[к] for к in ("url", "image", "hue") if isinstance(з.get(к), str) and з[к]}}
         elif з.get("вигадана") is True:   # описана річ без крамниці: каталогу не має, суд бере те, що на картці
             речі_екрана[з["ід"]] = {"назва": str(з.get("назва") or ""), "слот": з.get("слот"),
                                     "деталі": str(з.get("деталі") or "")}
+    # знайдене пошуком, що вона бачить: ід у переліку — номер у результаті пошуку, `річ` — ід запису каталогу
+    речі_знайденого = {з["ід"]: з["річ"] for з in _перелік(d, "found_items") if isinstance(з.get("річ"), str) and з["річ"]}
     return {"перелік": list(коди_для_промпту(підготувати_основи=підготувати_основи)[1:]),
+            "палітра_підготовлена": підготовлено,
             "схема": схема_виклику(підготувати_основи=підготувати_основи, з_записом=True),
-            "переліки": переліки_промпту(d), "ід": ід, "речі_екрана": речі_екрана}
+            "переліки": переліки_промпту(d), "ід": ід, "речі_екрана": речі_екрана,
+            "речі_знайденого": речі_знайденого}
 
