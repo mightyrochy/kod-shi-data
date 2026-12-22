@@ -80,23 +80,18 @@ class ЧеклістАксесуарів(unittest.TestCase):
                 self.assertEqual(дріт["checklist"]["excess.one_metal"], очікується)
                 self.assertFalse(any(з["код"] == "outfit_metal_tone_unrepeated" for з in картка_.заяви_картки))
 
-    def test_мірка_ременя_не_вказує_де_видно_край_сумки(self):
+    def test_колготки_й_край_сумки_не_пункти_чекліста_а_слово_стилістці(self):
         дріт, _ = self._запит_і_картка([*self.речі, self._зі_запису("ж-08138@welfare.ua")])
-        self.assertEqual(дріт["checklist"]["accessories.accessory_edge_placement"],
-                         _брак("точка й спосіб виміру ременя", "фактичне носіння сумки", "видимий край і рівні тіла"))
-        self.assertEqual(дріт["checklist"]["accessories.glove_sleeve_length"], _нема())
-        self.assertEqual(дріт["checklist"]["accessories.tights_density"], _нема())
+        self.assertFalse({"accessories.accessory_edge_placement", "accessories.tights_density",
+                          "accessories.tights_link", "accessories.glove_sleeve_length"} & set(дріт["checklist"]))
 
-    def test_вид_рукавички_й_оправи_читається_записом(self):
+    def test_вид_оправи_читається_записом(self):
         речі = tuple(річ.читати(self._зі_запису(ід)) for ід in
                      ("ж53-eb51032b81c884853cb7@nyni.shop", "ж53-efd19870990d765bccac@gepur.com"))
         стани = знання.стан_правил(self.день, речі, {})
         пункти = знання.стани_чекліста(self.день, речі, {}, стани)
-        self.assertEqual(пункти["accessories.glove_sleeve_length"],
-                         _брак("shop_measurements.glove_length", "носіння рукавичок і край рукава"))
         self.assertEqual(пункти["accessories.glasses_in_chroma"],
                          _брак("носіння оправи біля обличчя", "видима площа оправи"))
-        self.assertEqual(пункти["accessories.tights_link"], _нема())
 
     def test_відома_неремонтопридатність_і_здогад_про_шов(self):
         for ід, стан in (("ж-10498@cultboutique.com.ua", None),
@@ -114,15 +109,3 @@ class ЧеклістАксесуарів(unittest.TestCase):
         дріт, _ = self._запит_і_картка(self.речі)
         self.assertEqual(дріт["checklist"]["accessories.refusal_reason_physical"], _брак("її досвід носіння"))
 
-    def test_відомі_den_і_колір_не_дають_покривності_колготок(self):
-        чорний = {"shade": "black", "share": 1}
-        взуття = річ.читати(_рядок("взуття", {"місце": "взуття", "код": {"kind": "pumps", "colour": [чорний]}}))
-        низ = річ.читати(_рядок("низ", {"місце": "низ", "код": {"kind": "skirt", "colour": [чорний],
-                                                             "thickness": "medium"}}))
-        колготи = річ.читати(_рядок("колготки", {"місце": "інше", "код": {"kind": "tights", "colour": [чорний],
-                                                                      "denier": 60}}))
-        речі = (колготи, взуття, низ)
-        стани = знання.стан_правил(self.день, речі, {})
-        пункти = знання.стани_чекліста(self.день, речі, {}, стани)
-        self.assertEqual(пункти["accessories.tights_density"], _брак("sheerness", "fiber"))
-        self.assertEqual(пункти["accessories.tights_link"], _брак("sheerness"))
