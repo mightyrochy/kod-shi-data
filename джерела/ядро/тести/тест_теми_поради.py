@@ -1,0 +1,152 @@
+"""Запрошення про те, що в її дні міняє образ (#6765): умова теми, поле сонця етапу, подані теми. Без моделі."""
+import json
+from unittest import TestCase
+
+from ядро import ситуація, теми_поради
+from ядро.поняття import НЕВІДОМО, Етап, Факт
+from ядро.тести.ситуації import _в, прогнати
+
+ЛІТО, ЗИМА = "2026-07-10", "2026-12-22"
+ЗАГАЛЬНІ = {"weather", "movement", "goal"}
+
+
+def день(*етапи, **факти):
+    """День із фактами її слів: `подія="work"` чи готовий `Факт`."""
+    сказала = {п: в if isinstance(в, Факт) else Факт(в, "її_слова", "слово") for п, в in факти.items()}
+    return ситуація.скласти(1, {**сказала, **({"етапи": етапи} if етапи else {})}, ЛІТО)
+
+
+def етап(місце=НЕВІДОМО, **ще):
+    return Етап("слово", місце=місце, **ще)
+
+
+def діють(с):
+    """Теми, про які модель може запросити без жодної умови від неї."""
+    return [т for т in теми_поради.теми(с) if isinstance(т, str)]
+
+
+ПРОГУЛЯНКА = етап("walk", надворі=True)
+# тема → (дні, де вона діє; дні, де її нема)
+ТАБЛИЦЯ = {
+    "direct_sun_or_shade": (
+        [день(ПРОГУЛЯНКА, смуга_погоди="hot"), день(етап("cafe", надворі=True, частина_дня="day"), смуга_погоди="warm")],
+        [день(ПРОГУЛЯНКА, смуга_погоди="cool"), день(етап("office", надворі=False), смуга_погоди="hot"),
+         день(етап("walk", надворі=True, частина_дня="evening"), смуга_погоди="hot"),
+         # надворі ввечері, а вдень у приміщенні — сонця нема на жодному етапі
+         день(етап("office", надворі=False, частина_дня="day"), етап("walk", надворі=True, частина_дня="night"),
+              смуга_погоди="hot"),
+         день(етап("walk", надворі=True, сонце="shade"), смуга_погоди="hot")]),
+    "dancing": (
+        [день(подія="wedding_guest"), день(подія="celebration"), день(етап("club")), день(етап("house_party"))],
+        [день(подія="work"), день(етап("cafe"), подія="date"), день(подія="wedding_guest", рух="dance")]),
+    "hours_on_her_feet_and_the_ground": (
+        [день(подія="work"), день(подія="walk"), день(подія="formal_event")],
+        [день(подія="home"), день(подія="work", рух="sit"), день(подія="work", тривалість=8)]),
+    "invitation_wording_or_requested_colours": (
+        [день(подія="wedding_guest"), день(подія="wedding_guest", роль="guest"), день(подія="formal_event")],
+        [день(подія="wedding_guest", роль="main_person"), день(подія="date"),
+         день(подія="wedding_guest", письмовий_код="cocktail")]),
+    "day_or_evening": (
+        [день(подія="formal_event"), день(етап("restaurant_casual"), подія="date")],
+        [день(подія="work"), день(етап("restaurant_casual", частина_дня="evening"), подія="date")]),
+    "how_long_outdoors_in_the_frost": (
+        [день(ПРОГУЛЯНКА, смуга_погоди="frost"), день(ПРОГУЛЯНКА, смуга_погоди="deep_frost", рух="walk")],
+        [день(ПРОГУЛЯНКА, смуга_погоди="cold"), день(етап("office", надворі=False), смуга_погоди="frost"),
+         день(ПРОГУЛЯНКА, смуга_погоди="frost", тривалість=2)]),
+}
+
+
+class Теми(TestCase):
+    def test_кожна_тема_лише_за_своєю_умовою_і_раз(self):
+        self.assertEqual(set(ТАБЛИЦЯ), {т.код for т in теми_поради.ТЕМИ if not т.загальна})
+        for тема, (є, нема) in ТАБЛИЦЯ.items():
+            for н, с in enumerate(є):
+                with self.subTest(тема, є=н):
+                    # серед умов, що ще не відомі, лишаються лише ті, які справджуються й без її слова
+                    подане = [т for т in теми_поради.теми(с) if тема in (т, т["topic"] if isinstance(т, dict) else т)]
+                    self.assertEqual(len(подане), 1)
+                    self.assertTrue(isinstance(подане[0], str)
+                                    or all("unknown" in коди for коди in подане[0]["when"].values()))
+                    вже = ситуація.replace(с, запропоновано=(тема,))
+                    self.assertNotIn(тема, json.dumps(теми_поради.теми(вже)))
+            for н, с in enumerate(нема):
+                with self.subTest(тема, нема=н):
+                    self.assertNotIn(тема, json.dumps(теми_поради.теми(с)))
+
+    def test_загальна_тема_лише_коли_конкретнішої_нема(self):
+        self.assertFalse(ЗАГАЛЬНІ & set(діють(день(подія="work"))))
+        self.assertEqual(діють(день(подія="home")), ["weather", "movement", "goal"])
+        self.assertEqual(діють(ситуація.порожня(ЗИМА)), ["occasion", "weather", "movement", "goal"])
+
+    def test_порядок_за_вагою_відповіді(self):
+        весілля = [т["topic"] if isinstance(т, dict) else т for т in теми_поради.теми(день(подія="wedding_guest"))]
+        self.assertEqual([т for т in весілля if т in ("dancing", "day_or_evening", "hours_on_her_feet_and_the_ground")
+                          or т.startswith("invitation")],
+                         ["invitation_wording_or_requested_colours", "dancing", "day_or_evening",
+                          "hours_on_her_feet_and_the_ground"])
+
+
+def хід(тексти, до=None, **записи):
+    с, збій, запити = прогнати([{"хто": "вона", "текст": т} for т in тексти], [{"текст": _в(**записи)}], до, ЛІТО)
+    assert збій is None, збій
+    return с, json.loads(запити[0].модель["messages"][0]["content"])
+
+
+СКАЗАЛА = "завтра плюс тридцять, гуляю центром"
+ЦЕНТР = {"place": "walk", "outdoors": True, "quote": "гуляю центром"}
+СПЕКА = {"weather_band": {"value": "hot", "quote": "плюс тридцять"}}
+
+
+class Сонце(TestCase):
+    def test_тема_першої_репліки_йде_з_умовою_а_після_ходу_вже_подана(self):
+        с, тіло = хід([СКАЗАЛА], facts=СПЕКА, stages=[ЦЕНТР])
+        # день ще не записано: умову теми модель звіряє сама
+        self.assertIn({"topic": "direct_sun_or_shade",
+                       "when": {"weather_band": ["warm", "hot"], "outdoors": [True],
+                                "part_of_day": ["morning", "day", "unknown"]}}, тіло["still_unknown"])
+        self.assertIn("direct_sun_or_shade", с.запропоновано)
+        self.assertNotIn("dancing", с.запропоновано)
+        _, далі = хід([СКАЗАЛА, "дякую"], с)
+        self.assertNotIn("direct_sun_or_shade", json.dumps(далі["still_unknown"]))
+
+    def test_доки_нема_нагоди_решта_тем_не_згоряє(self):
+        с, _ = хід(["привіт"])
+        self.assertIsNone(с.запропоновано)
+        self.assertEqual(теми_поради.теми(с)[0], "occasion")
+
+    def _у_тіні(self):
+        с, _ = хід([СКАЗАЛА], facts=СПЕКА, stages=[ЦЕНТР])
+        return хід([СКАЗАЛА, "здебільшого в тіні"], с,
+                   stages=[{"place": "walk", "outdoors": True, "sun": "shade", "words": [4, 5, 6, 7, 8]}])[0]
+
+    def test_відповідь_на_картці_й_у_стилістки(self):
+        from ядро import запит
+
+        с = self._у_тіні()
+        рядок, = [р for р in ситуація.картка_сценарію(с, [])["рядки"] if р["поле"] == "сонце"]
+        self.assertEqual((рядок["значення"], рядок["джерело"], рядок["уривок"]),
+                         ("shade", "її_слова", с.сказала["етапи"][0].уривок))
+        self.assertEqual(запит._день(с)["stages"][0]["sun"], "shade")
+        self.assertEqual(ситуація.з_json(json.loads(json.dumps(с.в_json()))).сказала["етапи"], с.сказала["етапи"])
+
+    def test_прибране_рукою_старе_слово_не_вертає(self):
+        с = ситуація.правка(self._у_тіні(), "сонце", None, ЛІТО)
+        етап_, = с.сказала["етапи"]
+        self.assertEqual((етап_.сонце, етап_.місце, етап_.рукою), (НЕВІДОМО, "walk", ("сонце",)))
+        тексти = [СКАЗАЛА, "здебільшого в тіні", "дякую"]
+        старе, тіло = хід(тексти, с, stages=[{**ЦЕНТР, "sun": "shade"}])
+        self.assertEqual(старе.сказала["етапи"][0].сонце, НЕВІДОМО)
+        self.assertEqual(тіло["situation_so_far"]["stages"][0]["by_hand"], ["sun"])
+        нове, _ = хід([*тексти, "ні, буду на сонці"], старе,
+                      stages=[{**ЦЕНТР, "sun": "direct_sun", "quote": "буду на сонці"}])
+        self.assertEqual(нове.сказала["етапи"][0].сонце, "direct_sun")
+
+    def test_сонце_на_картці_з_того_етапу_про_який_сказано(self):
+        с = день(етап("walk", надворі=True, сонце="direct_sun"), етап("restaurant_casual", надворі=False))
+        рядки = {р["поле"]: р["значення"] for р in ситуація.картка_сценарію(с, [])["рядки"]}
+        self.assertEqual((рядки["місце"], рядки["сонце"]), ("restaurant_casual", "direct_sun"))
+        без = ситуація.правка(с, "сонце", None, ЛІТО)
+        self.assertEqual([е.сонце for е in без.сказала["етапи"]], [НЕВІДОМО, НЕВІДОМО])
+        # місце змінено рукою — сонце того місця з ним іде
+        інше = ситуація.правка(день(етап("park", надворі=True, сонце="shade")), "місце", "cafe", ЛІТО)
+        self.assertEqual(інше.сказала["етапи"][0].сонце, НЕВІДОМО)
