@@ -369,7 +369,7 @@ class РухДня(unittest.TestCase):
         в, вісь = self._вісь(_код("c", "сукня", kind="dress", length="ankle"), день)
         self.assertEqual(вісь, (МОВЧИТЬ, "freedom_of_movement_unknown"))
         self.assertNotEqual(в.правило, "K-P0-01", "мовчання запису місця не відбирає")
-        self.assertEqual(self._вісь(_код("d", "сукня", kind="dress", stride_room="free"), день)[1], (ТАК, None))
+        self.assertEqual(self._вісь(_код("d", "сукня", kind="dress", silhouette="a_line"), день)[1], (ТАК, None))
         for назва, р in (
                 ("рукав на плечі тримає верх", _код("e", "верх", kind="shirt", hold_security="may_slip",
                                                    sleeve_length="wrist")),
