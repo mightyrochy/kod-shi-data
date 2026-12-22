@@ -2819,8 +2819,9 @@ def _опис_keep_by():
     "shorten_outer_layer": "shorten the outer layer",
     "other_item_lower_edge_slot": "another item in the lower-edge slot",
     "volume_not_cancelled_by_volume": "a bulky outer layer over a wide bottom or a full dress, with no waist, closer fit or "
-                                      "bare leg in sight, hides the figure: a calmer bottom or a shorter layer. A shape she "
-                                      "chose on purpose can stay (values: bulk — cut, pile or filling of the layer)",
+                                      "bare leg in sight: the outfit has no clear line anywhere. A calmer bottom or a "
+                                      "shorter layer gives it one. A shape she chose on purpose can stay (values: bulk — "
+                                      "cut, pile or filling of the layer)",
     "lower_inner_volume_or_shorten_outer": "lower the inner volume — straight or narrow jeans, a skirt that "
                                            "follows the figure — or shorten the outer layer and leave the "
                                            "bottom as it is",
