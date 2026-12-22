@@ -4993,6 +4993,37 @@ async function звіритиРедакціюВидалення(){
         w.Rack.showFound(w.eval("ЧАТ_П").at(-1).інструмент);
         тест("«Відкрити знайдені речі» при відкритому екрані знайденого показує його від початку", $("mirror-work").scrollTop === 0, $("mirror-work").scrollTop);
       }
+      /* #6803: товар каталогу, названий у пораді знаком, стоїть під відповіддю тією самою карткою, що й у пошуку, без
+         номера «Варіант»; номери останнього пошуку не зсуваються, а саму річ вона кличе як знайдену — `p1`. */
+      const каталогП = [...каталогВ, {id: "ж-пара@fixture.invalid", назва: "Шарф бежевий Gepur", url: "https://fixture.invalid/шарф",
+        ціна: 690, фото: ["https://fixture.invalid/шарф.jpg"], мітки_речі: {місце: "шарф", код: {kind: "scarf"}}}];
+      w._міст = async (ім, д) => містК(ім, ім === "ядро" && д.дія === "розмова" ? {...д, вхід: {...д.вхід, каталог: каталогП}} : д);
+      відповіді.push(хідІ("find_item", {item_type: "outer_jacket"}), {reply: "Ось куртка."});
+      $("чат-поле").value = "знайди куртку"; await w.eval("слатиЧатП()");
+      промпти.length = 0;
+      const знакПари = () => ((JSON.parse(промпти[1] || "{}").tool_result || {}).pairings || [{}])[0].f || "f0";
+      відповіді.push(хідІ("judge_item", {found_items: ["1"], for_day: false}),
+        {get reply(){ return "Тобі личить. Накинь {" + знакПари() + ":к}."; }});
+      $("чат-поле").value = "чи мені це личить?"; await w.eval("слатиЧатП()");
+      const картки = () => [...бульбашки().at(-1).querySelectorAll(".картка-інструмента .змінна-пара")];
+      тест("#6803: названа в пораді річ каталогу — карткою під відповіддю: фото, назва-посилання, крамниця · ціна",
+           картки().length === 1 && картки()[0].querySelector("a").href === "https://fixture.invalid/%D1%88%D0%B0%D1%80%D1%84"
+           && /Шарф бежевий Gepur/.test(картки()[0].textContent) && /690/.test(картки()[0].textContent)
+           && !!картки()[0].querySelector("img") && !/Варіант/.test(картки()[0].textContent), [останні(), бульбашки().at(-1).textContent]);
+      const знайденеП = (await w.eval("екранРозмовиЯдраП")()).знайдене.map(в => [в.ід, в.річ]);
+      const історіяП = JSON.parse(w.eval("JSON.stringify(історіяДіалогуП(ЧАТ_П))")).at(-1);
+      тест("#6803: номери пошуку не зсунулись, картка поради — `p1` у `found_items` і в історії",
+           JSON.stringify(знайденеП) === JSON.stringify([["1", "ж-тест-3@fixture.invalid"], ["p1", "ж-пара@fixture.invalid"]])
+           && JSON.stringify(історіяП.результат.items) === JSON.stringify([{id: "p1", name: "Шарф бежевий Gepur", price: 690}])
+           && w.Rack.found() !== null, [знайденеП, історіяП]);
+      відповіді.push(хідІ("judge_item", {found_items: ["p1"], for_day: false}), {reply: "Так, бери."});
+      промпти.length = 0;
+      $("чат-поле").value = "а цей шарф мені личить?"; await w.eval("слатиЧатП()");
+      w._міст = містК;
+      const судП = JSON.parse(промпти[1] || "{}").tool_result || {};
+      тест("#6803: «а цей шарф?» — суд саме його; нічого не назвала — картки нема",
+           судП.done === true && судП.items.length === 1 && судП.items[0].name === "Шарф бежевий Gepur"
+           && !("catalogue_position" in судП.items[0]) && !картки().length, судП);
       тест("без винятків", помилки.length === 0, помилки);
     } finally { ядро.закрити(); дом.window.close(); }
   }
@@ -9259,7 +9290,7 @@ async function звіритиРедакціюВидалення(){
     const {дом, w, d, помилки} = сторінка({url: "https://mightyrochy.github.io/kod-shi-data/показ.html#міст=http://localhost:8787&т=tok-a1&модель_мови=нема"});
     try {
       await чекатиСтарт(w);
-      w.виправленняФото = вх => обєктПітона("import json, sys, оцінка_образу as о; д = json.loads(sys.argv[1]); "
+      w.виправленняФото = вх => обєктПітона("import json, sys; from ядро import образ_з_фото as о; д = json.loads(sys.argv[1]); "
         + "print(json.dumps(о.виправити_речі(д['речі'], д['дії'], д['лічильник'])))", вх);
       await w.eval(`(async () => {
         підняти_міст_показу = async () => true;
@@ -9358,9 +9389,9 @@ async function звіритиРедакціюВидалення(){
     const {дом, w, d, помилки} = сторінка({url: "https://mightyrochy.github.io/kod-shi-data/показ.html#міст=http://localhost:8787&т=tok-a1"});
     try {
       await чекатиСтарт(w);
-      w.виправленняФото = вх => обєктПітона("import json, sys, оцінка_образу as о; д = json.loads(sys.argv[1]); "
+      w.виправленняФото = вх => обєктПітона("import json, sys; from ядро import образ_з_фото as о; д = json.loads(sys.argv[1]); "
         + "print(json.dumps(о.виправити_речі(д['речі'], д['дії'], д['лічильник'])))", вх);
-      w.довідникФото = обєктПітона("import json, оцінка_образу as о; print(json.dumps(о.довідник_виправлень()))", {});
+      w.довідникФото = обєктПітона("import json; from ядро import образ_з_фото as о; print(json.dumps(о.довідник_виправлень()))", {});
       const записані = Object.fromEntries(Object.entries(ф.a_024_вхід).map(([н, т]) => [т, ф.a_024_відповідь[н]]));
       const відомі = {[кодиРечі]: "Чорна сумка", [дані.slot]: "Сумка", shoes: "Взуття"};
       const надіслано = [];
