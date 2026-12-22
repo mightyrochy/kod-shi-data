@@ -1826,12 +1826,12 @@ class Річ_МіркиКрамниці(unittest.TestCase):
         тіло = json.loads(запит["модель"]["messages"][0]["content"])
         пул = тіло["pool"]
         рядки = {р["price"]: р for р in (dict(zip(пул["cols"], рядок)) for рядок in пул["rows"])}
-        self.assertIn("garment length 94 cm", рядки[1200]["shop"])
+        self.assertIn("garment length (Довжина виробу) 94 ±9.4 cm from лінія_плеча", рядки[1200]["shop"])
         self.assertIn("garment length", тіло["pool_keys"]["shop"])
         self.assertNotIn("sources", пул["cols"])
-        self.assertEqual(рядки[1300]["shop"], "")
-        self.assertIn("garment length 84 (XS), 85.5 (S) cm", рядки[1400]["shop"])
-        self.assertIn("garment length 84 (XS), 85.5 (S) cm", рядки[1500]["shop"])
+        self.assertEqual(рядки[1300]["shop"], "Довжина рукава 48 cm; Довжина спідниці 60 cm")
+        self.assertIn("garment length (Довжина виробу) 84 (XS), 85.5 (S)", рядки[1400]["shop"])
+        self.assertIn("garment length (Довжина виробу) 84 (XS), 85.5 (S)", рядки[1500]["shop"])
 
     def test_місце_з_фото_й_мірка_крамниці_доходять_в_одному_рядку(self):
         мірка = {"value": 94, "unit": "cm", "source": "крамниця"}
