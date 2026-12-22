@@ -1,39 +1,70 @@
-"""Вироки «річ під день» на 51 речі проти сліпої правди з фото: архів і теки нових записів."""
-import sys; теки=[t for t in sys.argv[1:] if t!='-v']; V='-v' in sys.argv; sys.argv=['x']; sys.path.insert(0,'/tmp/w/п30')
-import os; os.chdir('/tmp/w/п30')
-from вирок import *
-import gzip
-Т='/tmp/w/око/'; R=json.load(open(Т+'речі_ід.json')); О=json.load(open(Т+'правда.json')); іди={x['ід'] for x in R}
-ак=Т+'архів51.json'
-if not os.path.exists(ак):
-    A={}
-    for l in gzip.open('/tmp/w/картка/джерела/каталог_записи_речей_v2.jsonl.gz','rt'):
-        i,z=json.loads(l)
-        if i in іди: A[i]=z
-    json.dump(A,open(ак,'w'),ensure_ascii=False)
-A=json.load(open(ак))
-ДН={'мороз':'мороз −15, сніг','+5 дощ':'+5, дощ','+20 сухо':'+20, сухо','спека':'спека +30','офіс':'офіс, +8','театр':'театр увечері, +8','весілля':'весілля, гостя, +24','похорон':'похорон, +12','пляж':'пляж, +30','прогулянка':'прогулянка, +14'}
-Щ=['home','everyday','neat','smart','formal','very_smart','ceremonial']
-def ш(v,L):
-    if isinstance(v,str) and '–' in v: a,b=v.split('–'); return set(L[L.index(a):L.index(b)+1])
-    return {v} if v in L else set(v) if isinstance(v,list) else set()
-res={}
-for t in ['архів',*теки]:
-    c=collections.Counter(); п=collections.Counter(); дм=collections.Counter()
-    for x in R:
-        try: з=A.get(x['ід']) if t=='архів' else json.load(open(f'{Т}{t}/{x["n"]}.json'))['запис']
-        except FileNotFoundError: з=None
-        if з is None: c['нема']+=1; continue
-        try: р=річ(x['ід'],з,x['назва'])
-        except Exception as e: c['збій']+=1; continue
-        if р.збої: c['збої']+=1
-        o=О[x['n']]
-        for поле,к,L in (('dressiness','dress',Щ),('warmth','warmth',['light','medium','warm'])):
-            if o[к]:
-                a,b=ш(з['код'].get(поле),L),set(o[к]); дм[поле+(' мовчить' if not a else ' спільне' if a&b else ' повз')]+=1; дм[поле+' зайве']+=len(a-b); дм[поле+' бракує']+=len(b-a)
-        for k,н in ДН.items():
-            if o['days'][k]=='межа': continue
-            v=вирок(р,Д[н]); ok=v[0]==o['days'][k]; c['вірно' if ok else 'мовчить' if v[0]=='мовчить' else 'хибне «так»' if v[0]=='так' else 'хибне «не»']+=1
-            if not ok: п[(v[0],k)]+=1
-            if V and not ok and t!='архів': print(t,x['n'],x['назва'][:28],'|',k,'|',v[:2],'|',o['days'][k],'|',з['код'].get('dressiness'),з['код'].get('warmth'),'правда',o['dress'],o['warmth'])
-    print(t,dict(c)); print('   ',dict(дм)); print('   ',п.most_common(9))
+"""Вирок «річ під день» за записом проти того, що окремий агент наосліп назвав із фото (`правда.json`).
+
+З теки `джерела`: python3 ../аудит/проби/запис-речі-з-описів/без-таблиці-слів/під-день/вирок.py"""
+import collections
+import json
+import sys
+from pathlib import Path
+
+sys.path.insert(0, str(Path.cwd()))
+from ядро import записи_речей, під_день  # noqa: E402
+from ядро import ситуація as С  # noqa: E402
+from ядро.поняття import Етап, Факт  # noqa: E402
+from ядро.річ import читати  # noqa: E402
+
+ТУТ = Path(__file__).parent
+
+
+def день(етап, погода, дата="2026-11-20", опади=None):
+    слова = {"етапи": (Етап(уривок="x", ошатність_вивела=True, частина_дня=етап.pop("частина", "day"), **етап),),
+             "смуга_погоди": Факт(погода, "форма")}
+    if опади:
+        слова["опади"] = Факт(опади, "форма")
+    return під_день.день(С.скласти(1, слова, дата))
+
+
+def місто(погода, дата="2026-11-20", опади=None):
+    return день({"місце": "walk", "надворі": True, "подія": "everyday", "ошатність": (3, 4)}, погода, дата, опади)
+
+
+ДНІ = {
+    "мороз": місто("deep_frost", опади="snow"),
+    "+5 дощ": місто("cold", опади="rain"),
+    "+20 сухо": місто("mild", "2026-05-20", "none"),
+    "спека": місто("hot", "2026-07-20", "none"),
+    "офіс": день({"місце": "office", "подія": "work", "ошатність": (5, 6), "гілка_ошатності": "business"}, "cold"),
+    "театр": день({"місце": "theatre", "частина": "evening", "подія": "theatre", "ошатність": (5, 6),
+                   "гілка_ошатності": "social"}, "cold"),
+    "весілля": день({"місце": "wedding", "подія": "wedding_guest", "ошатність": (7, 7), "гілка_ошатності": "social"},
+                    "warm", "2026-08-20"),
+    "похорон": день({"місце": "funeral", "подія": "mourning", "ошатність": (5, 6), "гілка_ошатності": "social"}, "cool"),
+    "пляж": день({"надворі": True, "подія": "travel", "ошатність": (3, 4)}, "hot", "2026-07-20"),
+    "прогулянка": день({"місце": "park", "надворі": True, "подія": "walk", "ошатність": (3, 4)}, "cool"),
+}
+
+
+def прочитати(річ, запис):
+    рядок = {"id": річ["ід"], "слот": запис["місце"], "назва": річ["назва"], "фото": ["https://x.example/a.jpg"],
+             "ціна": 1000.0, "url": "https://x.example/y"}
+    return читати(записи_речей.вкласти([рядок], {річ["ід"]: запис})[0])
+
+
+def лічба(записи, речі, правда):
+    лік = collections.Counter()
+    for річ in речі:
+        прочитана = прочитати(річ, записи[річ["n"]])
+        for назва, д in ДНІ.items():
+            око = правда[річ["n"]]["days"][назва]
+            if око != "межа":
+                каже = під_день.судити(прочитана, д).вирок
+                лік["вірно" if каже == око else f"хибно «{каже}»"] += 1
+    return dict(лік)
+
+
+if __name__ == "__main__":
+    речі = json.loads((ТУТ / "речі.json").read_text())
+    правда = json.loads((ТУТ / "правда.json").read_text())
+    архів = {ід: запис for ід, запис, _, _ in записи_речей.рядки_архіву(записи_речей.ФАЙЛ)}
+    print("архів", лічба({р["n"]: архів[р["ід"]] for р in речі}, речі, правда))
+    for назва, записи in json.loads((ТУТ / "записи.json").read_text()).items():
+        print(назва, лічба(записи, речі, правда))
