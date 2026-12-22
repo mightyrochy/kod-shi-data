@@ -308,10 +308,12 @@
        "stars",
        "bow",
        "figurative",
-       "ukrainian_ethno"
+       "ukrainian_ethno",
+       "any"
       ]
      },
-     "minItems": 1
+     "minItems": 1,
+     "description": "any — only in refusals: she refuses this feature altogether, whatever it is; give this one code instead of listing the values."
     },
     "length": {
      "type": "array",
@@ -394,10 +396,12 @@
        "cone",
        "flared",
        "wedge",
-       "sculpted"
+       "sculpted",
+       "any"
       ]
      },
-     "minItems": 1
+     "minItems": 1,
+     "description": "any — only in refusals: she refuses this feature altogether, whatever it is; give this one code instead of listing the values."
     },
     "toe_shape": {
      "type": "array",
@@ -424,10 +428,12 @@
        "rose",
        "copper",
        "black",
-       "mixed"
+       "mixed",
+       "any"
       ]
      },
-     "minItems": 1
+     "minItems": 1,
+     "description": "any — only in refusals: she refuses this feature altogether, whatever it is; give this one code instead of listing the values."
     },
     "register": {
      "type": "array",
@@ -5219,7 +5225,7 @@
             "type": "string",
             "minLength": 1
            },
-           "description": "ids from found_items: the items of the cards she sees now that she asks about, e.g. which of them to buy first; send several to judge them together"
+           "description": "ids from found_items: the items of the cards she sees now or attached to her message that she asks about, e.g. which of them to buy first; send several to judge them together"
           },
           "for_day": {
            "type": "boolean",
@@ -6959,6 +6965,10 @@
          {
           "const": "her_item_not_in_looks_she_said_no",
           "description": "she said not to use this item in the outfits"
+         },
+         {
+          "const": "her_item_only_asked_about",
+          "description": "she asked about this item of hers, e.g. whether to buy another one instead; it is not put into her outfits until she asks for outfits with it"
          },
          {
           "const": "her_item_slot_unclear",
