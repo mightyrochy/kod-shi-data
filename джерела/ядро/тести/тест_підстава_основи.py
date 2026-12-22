@@ -7,6 +7,8 @@ from ядро import запит, картка, палітра_дня, пул, р
 from ядро.поняття import Вирок, НЕВІДОМО, НЕ_ПЕВНИЙ, Ситуація, СкладКартки
 from ядро.тести.тест_н2 import _відповідь, _запис, _облік
 
+_ВІДЛУННЯ = ("item_echoes_her_eyes", "item_echoes_her_hair", "item_metal_of_her_tone")
+
 
 def _одяг(ід, слот, вид, відтінок):
     колір = [{"shade": відтінок, "share": 1}] if відтінок else "невідомо"
@@ -14,19 +16,22 @@ def _одяг(ід, слот, вид, відтінок):
 
 
 class ПідставаОснови(TestCase):
-    def setUp(self):
+    def _день(self, основа):
         день = Ситуація(1)
         вхід = {"контекст_ядра": {"case": {"occasion": "work"}, "day": {"season": "autumn"}}}
         вибір = вибір_дня.прийняти(вхід, json.dumps({
             "scheme": "tonal", "scheme_reasons": ["why_occasion"],
-            "base": "black", "base_reasons": ["why_weather"],
+            "base": основа, "base_reasons": ["why_weather"],
         }))
         self.assertEqual(вибір["відхилено"], [])
         вхід = палітра_дня.з_вибором(вхід, вибір)
         риси, план = палітра_дня.портрет_і_палітра(вхід, день)
-        self.день = ситуація.з_профілем(день, палітра_дня.з_рішенням(план, вибір), риси)
+        # очі голубі: сім'я барви портрета, з якою звіряється річ-носій
+        план["особа"]["eyes"] = dict(план["особа"].get("eyes") or {}, families=["blue"])
+        return ситуація.з_профілем(день, палітра_дня.з_рішенням(план, вибір), риси)
 
-    def _пройти(self, колір_верху, видимість, носії, *, колір_низу="medium_gray"):
+    def _пройти(self, колір_верху, видимість, носії, *, колір_низу="medium_gray", основа="black", очі=()):
+        self.день = self._день(основа)
         каталог = (
             _одяг("верх", "верх", "shirt", колір_верху),
             _одяг("низ", "низ", "trousers", колір_низу),
@@ -59,39 +64,33 @@ class ПідставаОснови(TestCase):
         без_вироку = склад.в_json()
         без_вироку.pop("суд")
         раніше = запит.межа_картки(СкладКартки.з_json(без_вироку), self.день, записи=кандидати.записи)
-        self.assertFalse(any(ф.get("part") == "base" for ф in раніше.факти.values()))
+        self.assertFalse(any(ф["state"] in _ВІДЛУННЯ for ф in раніше.факти.values()))
         межа = запит.межа_картки(склад, self.день, записи=кандидати.записи)
-        вибори = {ф["state"]: ф for ф in межа.факти.values() if ф["state"].startswith("stylist_chose_")}
-        схема = вибори["stylist_chose_scheme"]
-        self.assertEqual(схема["values"]["scheme"], "tonal")
-        self.assertNotIn("items", схема)
-        self.assertEqual([межа.факти[н]["state"] for н in схема["because"]], ["why_occasion"])
+        # задуму й причин картка не несе — лише здійснене: чия барва справді повторює її очі (#6778)
+        self.assertFalse(any(ф["state"].startswith(("stylist_chose_", "why_")) for ф in межа.факти.values()))
+        повторюють = [і for ф in межа.факти.values() if ф["state"] == "item_echoes_her_eyes" for і in ф["items"]]
+        self.assertCountEqual(повторюють, [межа.реєстр[ід] for ід in очі])
 
-        if носії:
-            основа = вибори["stylist_chose_base"]
-            self.assertEqual(основа["values"]["base"], "чорний")
-            self.assertCountEqual(основа["items"], [межа.реєстр[ід] for ід in носії])
-            self.assertEqual([межа.факти[н]["state"] for н in основа["because"]], ["why_weather"])
-        else:
-            self.assertNotIn("stylist_chose_base", вибори)
-            self.assertFalse(any(ф.get("part") == "base" for ф in межа.факти.values()))
-
-    def test_певні_носії_основи_з_адресами_і_причиною(self):
+    def test_про_очі_картка_каже_лише_про_носія_їхнього_кольору(self):
+        self._пройти("light_blue", "yes", ("верх", "низ"), очі=("верх", "низ"), основа="light_blue",
+                     колір_низу="light_blue")
+        self._пройти("light_blue", "no", ("низ",), очі=("низ",), основа="light_blue", колір_низу="light_blue")
+        # носій чужої барви: збігу нема — картка про очі мовчить
         self._пройти("black", "yes", ("верх", "низ"), колір_низу="black")
-        self._пройти("black", "no", ("низ",), колір_низу="black")
 
-    def test_схема_залишається_без_підтвердження_основи(self):
+    def test_без_певного_носія_про_очі_нема(self):
         for назва, колір, видно in (
             ("кольору нема", None, "yes"),
-            ("дві можливі барви", {"uncertain": ["black", "medium_gray"]}, "yes"),
-            ("річ під пальтом", "black", "no"),
-            ("видимість невідома", "black", None),
+            ("дві можливі барви", {"uncertain": ["light_blue", "medium_gray"]}, "yes"),
+            ("річ під пальтом", "light_blue", "no"),
+            ("видимість невідома", "light_blue", None),
             ("інша нейтраль", "medium_gray", "yes"),
         ):
             with self.subTest(сцена=назва):
-                self._пройти(колір, видно, ())
+                self._пройти(колір, видно, (), основа="light_blue")
 
     def test_лише_видимі_великі_частини_підтверджують_купівлю_комплекту(self):
+        self.день = self._день("black")
         чорний = [{"shade": "black", "share": 1}]
         велика = {"kind": "coat", "colour": чорний}
         сукня = {"kind": "dress", "colour": чорний}
@@ -122,6 +121,4 @@ class ПідставаОснови(TestCase):
                     вирок = Вирок.з_json(json.loads(json.dumps(вирок.в_json())))
                     self.assertEqual(вирок.носії_основи, очікуємо)
                     показ = картка.зібрати(образ, вирок, None, добір, (), ситуація=self.день)
-                    межа = запит.межа_картки(показ, self.день, записи=добір.записи)
-                    основи = [ф["items"] for ф in межа.факти.values() if ф["state"] == "stylist_chose_base"]
-                    self.assertEqual(основи, [[межа.реєстр["одяг"]]] if очікуємо else [])
+                    self.assertCountEqual(показ.суд["носії_основи"], очікуємо)
