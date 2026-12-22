@@ -990,7 +990,7 @@ def _опис_keep_by():
     "scheme_analogous": "neighbouring hues of the colour wheel",
     "scheme_neutrals_accent": "a neutral base and one flash of colour",
     "scheme_muted_complementary": "two opposite colours",
-    "scheme_triad": "three colours on the large items, roughly equal",
+    "scheme_triad": "three distinct visible colours from the chosen families, including on accessories or set parts",
     "same_calm_contrast": "the contrast stays as calm as her own",
     "native_to_her_soft_contrast": "this is the natural home of her soft contrast",
     "both_sides_muted": "both sides are muted",
@@ -1309,8 +1309,10 @@ def _опис_keep_by():
     "outer_layer_and_shoes_for_rain": "an outer layer that covers from the rain, and shoes for a wet road",
     # ── ЇЇ РІЧ З ФОТО НЕ СТАЛА В КОЖНОМУ ОБРАЗІ — ЧОМУ (`річ_з_фото.закріпити`) ──
     # Поле `чому_не_закріплена` несе САМ КОД, як `фід_фото.чому_без_кадру`: речення складає
-    # мовна модель. Чотири стани різні, і мішати їх означало б повернути тишу (п.4).
+    # мовна модель. Стани різні, і мішати їх означало б повернути тишу (п.4).
     "her_item_not_in_looks_she_said_no": "she said not to use this item in the outfits",
+    "her_item_only_asked_about": "she asked about this item of hers, e.g. whether to buy another one instead; it is not put "
+                                 "into her outfits until she asks for outfits with it",
     "her_item_slot_unclear": "what this item is and where its place in an outfit is has not been worked out, "
                              "so it did not go into every outfit; once she names it in words, it does",
     "her_item_not_named_others_in_frame": "this photo has several items and she did not mention this one, so "
@@ -2208,8 +2210,10 @@ def _опис_keep_by():
                                    "neutral; there is no chroma threshold. Said only when each item there is "
                                    "surely a neutral by its record: an item whose colour may be a colour, an item "
                                    "whose record is silent, an addition from outside the catalogue, and — for the "
-                                   "jewellery places — jewellery she named herself keep it unsaid. Repair: for an "
-                                   "item named, items for the same place whose colour cannot be a neutral, each "
+                                   "jewellery places — jewellery she named herself keep it unsaid. Unsaid "
+                                   "too when the accent colour named by the plan is certainly visible on another "
+                                   "item of the outfit. Repair: for an item named, items for the same place whose "
+                                   "colour cannot be a neutral, each "
                                    "already tried in this outfit; taking one is your choice. An empty place has no "
                                    "repair: adding an item is the stylist's choice, the code does not ask for it",
     "outfit_scheme_accent_absent_no_pool_item": "the colour scheme chosen for the day gives the accent to some "
@@ -2217,23 +2221,48 @@ def _опис_keep_by():
                                                 "and the pool of this hand holds no item for those places whose "
                                                 "colour cannot be a neutral: a shortage of stock in the "
                                                 "catalogue, not a choice against the scheme — do not blame the "
-                                                "selection (values: scheme — scheme code). No repair",
-    "outfit_value_flat": "the large items of the outfit (tops, bottoms, dresses, sets, outer layers) sit within one "
-                         "step of lightness for certain and share one surface texture, so the outfit reads flat "
-                         "(values: surface — the surface texture code). A step is a lightness difference of 10 on "
-                         "the L* scale; texture variation rescues one lightness level. Not said when her priority "
-                         "of the day is a longer line, where one tone from head to toe is her goal. Said only when "
-                         "the records make it certain: a colour window wider than the step, a lightness measured "
-                         "from a photo (it varies between frames of one item by more than a step), a silent record "
-                         "or an addition from outside the catalogue keeps it unsaid. Repair: for an item named, "
-                         "items for the same place that surely remove it, each already tried in this outfit; "
-                         "taking one is your choice",
-    "outfit_value_scattered": "the large items of the outfit stand on more than three distinct steps of lightness "
-                              "for certain, each item a step of 10 on the L* scale away from every other, so the "
-                              "lightness reads as noise rather than as two or three steps (values: none). Said "
-                              "only when the records make it certain. Repair: for an item named, items for the "
-                              "same place that surely remove it, each already tried in this outfit; taking one is "
-                              "your choice",
+                                                "selection (values: scheme — scheme code). Unsaid when the "
+                                                "accent colour named by the plan is certainly visible on "
+                                                "another item. No repair",
+    "outfit_value_flat": "the large items of the outfit (tops, bottoms, dresses, sets, outer layers) are close "
+                         "in lightness and share one surface texture, so the outfit may read flat "
+                         "(values: surface — the surface texture code). Close means that the typical lightness of "
+                         "the recorded colour names differs by less than one step, 10 on the L* scale. This is "
+                         "advice, not a limit: if she or you want it so, keep it. Texture variation rescues one "
+                         "lightness level. Not said when one level is the intent: a longer line is her priority of "
+                         "the day, the scheme of the day is tonal, or every large item is black. A record without a "
+                         "colour name or an addition from outside the catalogue keeps it unsaid. Repair: for an "
+                         "item named, items for the same place that surely remove it, each already tried in this "
+                         "outfit; taking one is your choice",
+    "outfit_value_scattered": "at least four visible major colour surfaces are known to stand on separate lightness "
+                              "steps, with a difference of at least 10 on the L* scale between every pair in each "
+                              "confirmed group of four. Separate garments sold together count as separate surfaces "
+                              "and have one item address. The lightness reads as noise (values: none). "
+                              "Repair: for an item named, items for the same place that surely remove it, each already "
+                              "tried in this outfit; taking one is your choice",
+    "outfit_saturated_hues_over_two": "three or more visible items or set parts carry a strongly saturated colour, each of a "
+                                      "different hue for certain, accessories included; a repeat of one hue counts once "
+                                      "(values: families — colour family codes, one per hue). Repair: for an item named, "
+                                      "items for the same place that surely remove it, each already tried in this outfit; "
+                                      "taking one is your choice",
+    "scheme_accent_colour_absent": "the scheme of the day is neutrals plus an accent, and no visible item of this outfit, "
+                                   "accessories included, carries the accent colour, not even in a print (values: families "
+                                   "— the accent colour families of the plan; additions — \"not_checked\" when the outfit also "
+                                   "has additions without a colour record, about which this says nothing, else \"none\"). Do "
+                                   "not tell her that the outfit has this accent. If the outfit reads well without it, keep "
+                                   "it. Repair: for an item named, items for the same place that bring the accent colour, "
+                                   "each already tried in this outfit; taking one is your choice",
+    "large_saturated_opposite_pair": "two visible large items carry strongly saturated colours from opposite sides of the "
+                                     "colour wheel: side by side each makes the other look more vivid, so the pair reads "
+                                     "loud (values: families — colour family codes; attention — noticeable or quiet, what she "
+                                     "wants today). With noticeable it supports the outfit, with quiet it is a remark",
+    "large_items_share_tone": "the visible large items of different hues share one tone: equally light and equally "
+                              "saturated by their recorded colour names (values: families — colour family codes; lightness — "
+                              "light, medium or deep; saturation — vivid, medium or muted). A support: it holds different "
+                              "hues together. Its absence is no fault",
+    "large_items_light_dark_step": "two visible large items are a clear step of lightness apart: side by side the light one "
+                                   "looks lighter and the dark one darker than each does alone (values: attention — "
+                                   "noticeable or quiet, what she wants today). A fact to weigh, nothing to repair",
     "outfit_tonal_hue_split": "the colour scheme chosen for the day is tonal — one hue on the large items — and the "
                               "large items named are of different hues for certain: two colours of different hue, "
                               "or two neutrals of different families, warm and cool (values: scheme — scheme "
@@ -2241,9 +2270,10 @@ def _опис_keep_by():
                               "not judged. Repair: for an item named, items for the same place that surely remove "
                               "it, each already tried in this outfit; taking one is your choice",
     "outfit_analogous_no_value_step": "the colour scheme chosen for the day is analogous, and the named items "
-                                     "are in neighbouring colour families without a distinct step of lightness "
-                                     "between them (values: scheme — analogous). Said only when the records "
-                                     "make it certain. Describe how close the colours are in lightness in this outfit",
+                                     "are in neighbouring colour families and close in lightness: the typical "
+                                     "lightness of their colour names differs by less than one step (values: "
+                                     "scheme — analogous). This is advice: if she or you want it so, keep it. "
+                                     "Describe how close the colours are in lightness in this outfit",
     "outfit_tonal_texture_uniform": "the colour scheme chosen for the day is tonal, where texture variation is "
                                     "obligatory, and all the large items of the outfit share one surface texture "
                                     "by their records (values: scheme — scheme code, surface — the surface "
@@ -2252,10 +2282,11 @@ def _опис_keep_by():
                                     "each already tried in this outfit; taking one is your choice",
     "outfit_neutrals_cross_family_no_step": "the items named are neutrals of different families — one warm (camel, "
                                             "beige, brown, cream, olive, khaki), one cool (black, white, greys, "
-                                            "navy) — within one step of lightness for certain; such a cross-family "
-                                            "combination needs a clear step of lightness (values: none). The family "
-                                            "is a prior for your explanation, not a filter. Said only when the "
-                                            "records make the families and the missing step certain. Repair: for "
+                                            "navy) — close in lightness: the typical lightness of their colour names "
+                                            "differs by less than one step; such a cross-family combination needs a "
+                                            "clear step of lightness (values: none). This is advice: if she or you "
+                                            "want it so, keep it. The family is a prior for your explanation, not a "
+                                            "filter. Repair: for "
                                             "an item named, items for the same place that surely remove it, each "
                                             "already tried in this outfit; taking one is your choice",
     "material_role_conflict": "The observed shape retention and folds of this finished garment contradict "
@@ -2305,6 +2336,9 @@ def _опис_keep_by():
                                       "code, chroma — the accessory's chroma, loud_from — the chroma from "
                                       "which a colour counts as loud)",
     # ГГ-1: опора, не зауваження — відлуння акценту гучним аксесуаром (K-COMP-05)
+    "scheme_accent_repeated": "the accent colour of the day's scheme is seen at two or more separate places of the outfit, so it "
+                              "reads as planned (values: families — colour family codes of the accent). A support. A single "
+                              "accent is not reported: whether it is a deliberate focus is yours to judge",
     "accessories_share_shade": "these visible accessories are linked by a shared shade code (values: shade — "
                                "the recorded colour range). Its role in the outfit is open",
     "accessory_echoes_accent": "a loud accessory in the tone of a loud item of the outfit is the second point of "
@@ -2948,10 +2982,12 @@ def _опис_keep_by():
     "keep_one_coloured_rest_neutral": "keep one hue coloured, with its echo, and make the rest neutral of the same "
                                       "lightness band (values, when the accent is declared: keep — slot codes to "
                                       "keep coloured, quiet — slot codes to make neutral)",
-    "scheme_families_missing_on_big_items": "a required family is missing from the visible outfit. In a triad, "
-                                            "each family needs a large item. In a complementary pair, one family "
-                                            "may be a small accent or muted. Check missing for the absent families "
-                                            "and accessories_only for those seen only on accessories.",
+    "scheme_families_missing_on_big_items": "a required family is missing from the visible outfit. In a triad, visible accessories and "
+                                            "separate set parts can carry families. In a complementary pair, one family "
+                                            "may be a small accent or muted. Check missing for the absent families.",
+    "scheme_complementary_pair_not_muted_for_soft_portrait": "the soft portrait calls for muted colours at both "
+                                                            "poles of the chosen complementary pair, including repeats. "
+                                                            "Items are the visibly unmuted carriers. A suggestion only.",
     "scheme_family_fix": "what to do for the scheme's family (values: family — the family's word; action — "
                          "replace: replace an item in the slot with it, add_layer: add it as a layer, "
                          "rebuild: a separate top and bottom instead of a whole item, elsewhere: it exists "
@@ -3568,7 +3604,7 @@ def _опис_keep_by():
     "shown_before_last_resort": "items with «shown_before» stood in her outfits of the earlier set for this case: "
                                 "take one only when the pool has no other fitting item of the same kind — she "
                                 "asked for variety",
-    "scheme_large_items_carry": "in a triad, each family needs its own large item. In a complementary pair, "
+    "scheme_large_items_carry": "in a triad, each family needs a distinct visible colour on an item or a separate set part. In a complementary pair, "
                                 "one family may be a small accent or muted. Choice her means she chose the scheme.",
     "scheme_needs_colour": "an outfit in which NO item carries colour does not keep this scheme — that is "
                            "blandness, not calm (values: scheme; colour_kinds — the kinds the scheme gives "

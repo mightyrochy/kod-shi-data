@@ -25,7 +25,10 @@
       "Use item numbers from the offered outfits and showcase. Keep the layers and accessories that serve this outfit through her day. Change an item when that change addresses a concrete issue or makes the outfit work better for her. Use each catalogue item in at most two outfits. Her own items are exempt.",
       "A finding with action add offers item numbers in options checked with this outfit for her request. Decide whether to include one in items. If you do, cite that finding. Advice about care or wearing alone calls for no change of items.",
       "Review repair_additions for this outfit. Each offered option comes from the pool for her day and was checked with this same outfit. Check the requested type, warmth and colour against the option. Shop season alone does not establish warmth. Leave the id out if no option fits. In addition_choices, map each addition's id to the exact n you choose from that group's options. Leave additions out of the repair response. Only not_in_catalogue stays by name without a shop link. For no_pool_match and no_outfit_match no option qualified. Leave these groups out and make no claim about shop availability.",
-      "Preserve a scheme she explicitly chose on the large items where her day permits it. Address findings on the same outfit. In deliberate use item for the item number, finding for the applicable finding id, and why for the explanation."
+      {
+        "default": "Preserve a scheme she explicitly chose on the large items where her day permits it. Address findings on the same outfit. In deliberate use item for the item number, finding for the applicable finding id, and why for the explanation.",
+        "triad": "Preserve the triad she explicitly chose across visible items and set parts where her day permits it. Address findings on the same outfit. In deliberate use item for the item number, finding for the applicable finding id, and why for the explanation."
+      }
     ],
     "now": "Return version and outfits in a compact JSON object. For each outfit return its exact offered id, complete items and only the optional fields you use, including addition_choices when you choose an option."
   },

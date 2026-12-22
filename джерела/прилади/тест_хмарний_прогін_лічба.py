@@ -46,6 +46,20 @@ class Лічба(unittest.TestCase):
 
 
 class ЗаписПрогону(unittest.TestCase):
+    def test_поломка_чинна_остання_а_слід_каже_чому_складено_вдруге(self):
+        """Прогін 22.12: підсумок показував першу поломку, яку ядро вже замінило, і причини третього складання не було."""
+        заяви = [{"заява": "hand_2_breakage", "рука": 2, "правила": ["K-PAL-18"], "місця": ["judge"], "пул": {}},
+                 {"заява": "hand_2_breakage_judge", "рука": 2, "правила": ["K-PAL-18"], "суд": []},
+                 {"заява": "hand_2_breakage_retry", "рука": 2, "було": ["K-PAL-18"], "стало": ["K-KOH-02"]},
+                 {"заява": "hand_2_breakage", "рука": 2, "правила": ["K-KOH-02"], "місця": ["pool"], "пул": {"низ": 1}}]
+        with tempfile.TemporaryDirectory() as тимчасова:
+            (Path(тимчасова) / "вихід_збору_seed3.json").write_text(json.dumps({"вироки_ядра": заяви}), encoding="utf-8")
+            поломка = драйвер.поломка_руки_2(тимчасова)
+        self.assertEqual(поломка["правила"], ["K-KOH-02"])
+        self.assertEqual([(з["заява"], з.get("пул"), з.get("суд")) for з in поломка["слід"]],
+                         [("hand_2_breakage", False, None), ("hand_2_breakage_judge", None, False),
+                          ("hand_2_breakage_retry", None, None), ("hand_2_breakage", True, None)])
+
     def test_результат_пише_фактичну_модель(self):
         for жива in (True, False):
             with self.subTest(жива=жива), tempfile.TemporaryDirectory() as тимчасова:

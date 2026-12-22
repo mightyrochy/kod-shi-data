@@ -772,8 +772,9 @@ def договір_картки(межа, мова, збій=None):
     ]
     if any(ф["state"] == ПРИМІРКА_ВЕРХНЬОГО for ф in межа.факти.values()):
         правила.insert(-1, "Умову примірки верхнього одягу передай в одному реченні text з номером знахідки й "
-                            "речі в about. Скажи, що перевірити, якщо вона примірятиме цю річ. Одяг під нею згадай лише як "
-                            "умову примірки. Не перенось це речення в advice.")
+                            "речі в about. Скажи все, що вона має перевірити, якщо примірятиме цю річ. Одяг під нею "
+                            "згадай лише як умову примірки. Не перенось це речення в advice і другого речення про "
+                            "примірку не пиши.")
     if any(ф["state"] in КОДИ_БРАКУ_СХЕМИ for ф in межа.факти.values()):
         правила.insert(-1, "Факт про брак для обраної схеми передай окремим реченням у text і вкажи його номер "
                             "в about. Назви обрану схему та причину. Запроси додати портрет до профілю лише за "
@@ -808,7 +809,7 @@ def договір_картки(межа, мова, збій=None):
             правила.insert(-1, "Речення попередньої відповіді, яких розбіжність не називає, уже прийнято й лишаються "
                                "на картці: надішли лише речення замість відхилених і про факти, яких бракує.")
     стани, заяви = межа.словник_станів({"item": "річ цього складу; назви її за типом чи слотом",
-                                        **dict.fromkeys((ЇЇ_ВИБІР, *_ВІДЛУННЯ), ЗНАХІДКА)})
+                                        **dict.fromkeys((ЇЇ_ВИБІР, ПРИМІРКА_ВЕРХНЬОГО, *_ВІДЛУННЯ), ЗНАХІДКА)})
     return {"role": "Ти стилістка Люстерка.", "rules": правила, "states": стани + заяви}
 
 
@@ -1481,8 +1482,17 @@ def запит(вид, пул, ситуація, профіль, *, образи
     фото = tuple({"n": н, "url": пул.записи[н].фото[0], "токени": 2_000} for н in склад if пул.записи[н].фото
                  ) if вид == "опис" and not без_фото else ()
     поле_пулу = "candidates" if вид in ("ремонт", "вибір") else "pool"
+    правила = _ЗАДАЧІ[вид]["rules"]
+    if вид == "ремонт":
+        from .величини.схема import схема_дня
+
+        схема = схема_дня(ситуація)
+        код_схеми = схема.код if схема else None
+        правила = [правило.get(код_схеми, правило["default"]) if isinstance(правило, dict) else правило
+                   for правило in правила]
+
     тіло = {
-        "version": "1", "task": {"role": _ЗАДАЧІ[вид]["role"], "rules": _ЗАДАЧІ[вид]["rules"] + _ЗАДАЧІ["спільне"]},
+        "version": "1", "task": {"role": _ЗАДАЧІ[вид]["role"], "rules": правила + _ЗАДАЧІ["спільне"]},
         "version_of_day": ситуація.версія, "case": _випадок(ситуація), "day": _день(ситуація),
         "person": _людина(ситуація, профіль, вид),
         поле_пулу: {"cols": колонки, "rows": []}, "required_kinds": пул.обовʼязкові,
@@ -1927,6 +1937,12 @@ def фото_розмови(репліки):
                                for ф in (р.get("фото") or ()) if isinstance(ф, str) and ф))
 
 
+def товари_розмови(репліки):
+    """Ід товарів каталогу, вкладених у її репліки, у порядку розмови."""
+    return tuple(dict.fromkeys(т for р in репліки if isinstance(р, dict) and р.get("хто") == "вона"
+                               for т in (р.get("товари") or ()) if isinstance(т, str) and т))
+
+
 def кадри_чату(сторони):
     """Ід її фото → сторона (`сторони_кадрів`) → кадри запиту: показ бере байти за `ід` і зменшує до `сторона`, підпис
     кадру — `Photo <ід>`."""
@@ -1977,7 +1993,8 @@ def запит_розмови(ситуація, репліки, *, модель=
         нумеровані = договір_розмови.нумеровані(слова, номер)
         фото = [ф for ф in (р.get("фото") or ()) if isinstance(ф, str) and ф]
         return {"who": "her", "text": р.get("текст", ""), **({"words": нумеровані} if нумеровані else {}),
-                **({"photos": фото} if фото else {})}
+                **({"photos": фото} if фото else {}),
+                **({"found_items": list(товари)} if (товари := товари_розмови((р,))) else {})}
 
     тіло = {"task": {"role": роль, "rules": правила,
                      **({} if результат is not None else {"answer_schema": _схема_розмови(інструменти)})},
@@ -1996,6 +2013,16 @@ def запит_розмови(ситуація, репліки, *, модель=
         тіло["her_wardrobe_items"] = речі_гардероба
         правила.append("her_wardrobe_items are her own things she attached from her wardrobe, by the photo id in her "
                        "message. Their records are ready. An item with has_photo false has only its record.")
+    if товари_розмови(репліки[від:]):
+        правила.append(
+            "found_items in her message are the exact shop items she attached to it, in the order her words name them. "
+            "Items with the same name are different items, each with its own id. When she asks about them, request "
+            "judge_item with every item she attached to that message: these ids in found_items and the ids of her "
+            "message's photos, if any, in photos." if результат is None else
+            "An item of tool_result with found_item is the item of found_items she attached under that id; its price is "
+            "what the shop asks now. When two items have the same name, make clear which one you mean by its colour, "
+            "price, shop, or that it is hers, never by an id. A found_item not judged because of other_variant: the shop "
+            "now sells another colour in its place; say so and offer to find one like it.")
     прибрала = ситуація.сказала["прибрала"]
     if прибрала.значення != НЕВІДОМО:
         тіло["removed_by_hand"] = list(прибрала.значення)
