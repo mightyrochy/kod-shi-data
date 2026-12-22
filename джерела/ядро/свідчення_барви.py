@@ -8,7 +8,7 @@
 from dataclasses import dataclass
 from math import ceil, radians, sin
 
-from колір_простір_перетворення import hx, lab_з_lch, lch
+from .вимір_кольору import hx, lab_з_lch, lch
 from колір_тон import in_arc, нормувати, ширина_дуги
 
 
