@@ -18,8 +18,11 @@ from .поняття import НЕВІДОМО, Факт
 ПИТАННЯ = {п["поле"]: п for п in ТАБЛИЦЯ["питання"]}
 КОЛЬОРИ = ТАБЛИЦЯ["кольори"]
 _МІСЦЯ_КОЛЬОРУ = ТАБЛИЦЯ["місця_кольору"]
-_ШКАЛА_ОШАТНОСТІ = ("home", "everyday", "neat", "smart", "formal", "very_smart", "ceremonial")
+_ШКАЛИ = {"dressiness": ("home", "everyday", "neat", "smart", "formal", "very_smart", "ceremonial"),
+          "warmth": ("light", "medium", "warm")}
 _РИСУНОК = ("pattern", "pattern_size", "pattern_contrast", "pattern_place")
+# У чому йдуть по вулиці на роботу: картка каже «вулиця», а роботі така річ не завада.
+_ДОРОГОЮ = ("верхній_шар", "головний_убір", "шарф", "рукавички")
 _ОЦІНКИ = ("dressiness", "warmth", "purpose")
 _БЕЗ_РОЗТЯГУ = ("leather", "patent_leather", "suede", "shearling", "fur", "rubber", "plastic", "metal", "straw")
 
@@ -126,9 +129,9 @@ def _рисунок(картка):
     return [{"motif": м, **спільне} for м in мотиви] or "none"
 
 
-def _щаблі(значення):
-    """Крайні щаблі ошатності місць, куди річ годиться, — одним словом чи «від–до»."""
-    є = sorted(значення, key=_ШКАЛА_ОШАТНОСТІ.index)
+def _щаблі(поле, значення):
+    """Крайні щаблі ошатності місць чи тепла погоди, на які річ годиться, — одним словом чи «від–до»."""
+    є = sorted(значення, key=_ШКАЛИ[поле].index)
     return є[0] if є[0] == є[-1] else f"{є[0]}–{є[-1]}"
 
 
@@ -161,7 +164,7 @@ def _факти_картки(картка):
             for ключ, значення in ф.items():
                 if ключ == "details":
                     деталі += значення if isinstance(значення, list) else [{"what": значення}]
-                elif ключ in ("purpose", "carry", "dressiness", "settings", "bare"):
+                elif ключ in ("purpose", "carry", "dressiness", "warmth", "settings", "bare"):
                     вихід.setdefault(ключ, [])
                     if значення not in вихід[ключ]:
                         вихід[ключ].append(значення)
@@ -170,8 +173,12 @@ def _факти_картки(картка):
     відкрите, розмір = вихід.pop("bare", []), вихід.pop("details_scale", None)
     if "neckline" in картка:
         вихід["exposure"] = {"back_depth": "waist" if "back" in відкрите else "neck"}
-    if "dressiness" in вихід:
-        вихід["dressiness"] = _щаблі(вихід["dressiness"])
+        if "neckline" in відкрите:
+            вихід["neckline"] = {"depth": "bust", **вихід["neckline"]}
+    if вихід.get("slot") in _ДОРОГОЮ and "everyday" in вихід.get("dressiness", ()):
+        вихід["dressiness"].append("neat")
+    for поле in _ШКАЛИ.keys() & вихід.keys():
+        вихід[поле] = _щаблі(поле, вихід[поле])
     if "settings" in вихід:
         вихід["settings"] = [{"what": к} for к in вихід["settings"]]
     if "pattern" in картка:
@@ -186,23 +193,33 @@ def _факти_картки(картка):
         вихід["toe_shape"] = "open"
     elif "toe_contour" in вихід:
         вихід["toe_shape"] = вихід["toe_contour"]
-    вихід["colour"] = _колір([картка])
-    вихід["colour_placements"] = [{"role": _МІСЦЯ_КОЛЬОРУ[к["on"]], "shade": КОЛЬОРИ[к["name"]]["shade"],
-                                   "share": к["share"]} for к in картка.get("colours", ())]
+    if картка.get("colours"):
+        вихід["colour"] = _колір([картка])
+        вихід["colour_placements"] = [{"role": _МІСЦЯ_КОЛЬОРУ[к["on"]], "shade": КОЛЬОРИ[к["name"]]["shade"],
+                                       "share": к["share"]} for к in картка["colours"]]
     return вихід
 
 
 def код(картки):
     """Картки речі → поля, які читають правила. Комплект — вид `set` із частинами; спільне в нього — колір, нагода,
     стиль, оздоба й метал, а крій і довжина є лише в частин."""
-    частини = [_факти_картки(к) for к in картки]
+    from .запис import діє
+
+    # питання спільне для всього одягу («як застібається»), а поле правил стосується не кожного місця
+    частини = [{п: в for п, в in ф.items() if діє(п, ф["slot"])} for ф in map(_факти_картки, картки)]
     if len(частини) == 1:
         return частини[0]
-    вихід = {"slot": "комплект", "kind": "set", "parts": частини, "colour": _колір(картки)}
+    вихід = {"slot": "комплект", "kind": "set", "parts": частини}
+    if колір := _колір(картки):
+        вихід["colour"] = колір
     місця = [м for ф in (_значення(к, "wear_to") for к in картки) for м in ф]
     if місця:
         вихід["purpose"] = list(dict.fromkeys(м["purpose"] for м in місця))
-        вихід["dressiness"] = _щаблі([м["dressiness"] for м in місця])
+        вихід["dressiness"] = _щаблі("dressiness", [м["dressiness"] for м in місця])
+    if not {"верх", "сукня"} & {ч["slot"] for ч in частини}:
+        # Жилет із самим низом носять на тіло: його виріз і пройми відкривають те саме, що й у топа.
+        for жилет in [ч for ч in частини if ч.get("kind") == "vest"][:1]:
+            вихід.update({п: жилет[п] for п in ("neckline", "sleeve_length", "exposure") if п in жилет})
     for поле in ("register", "print", "details", "metal_tone", "material", "fabric_type"):
         значення = [ч[поле] for ч in частини if поле in ч]
         if len(значення) == len(частини) and all(з == значення[0] for з in значення):
@@ -210,7 +227,7 @@ def код(картки):
         elif є := [з for з in значення if isinstance(з, list)]:
             вихід[поле] = list({json.dumps(п, sort_keys=True): п for з in є for п in з}.values())
     if частини[0]["slot"] != частини[-1]["slot"] and any(ч.get("kind") in ("jacket", "vest") for ч in частини) \
-            and len({(ч["colour"][0]["shade"], ч.get("fabric_type")) for ч in частини}) == 1:
+            and len({(ч["colour"][0]["shade"] if "colour" in ч else None, ч.get("fabric_type")) for ч in частини}) == 1:
         вихід["nickname"] = "suit"
     return вихід
 

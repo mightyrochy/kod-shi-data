@@ -124,7 +124,7 @@
   {
    "поле": "wear_to",
    "скільки": "any",
-   "питання": "Where would it look right? Every place that fits, from the plainest to the dressiest.",
+   "питання": "Where would a woman wear it, or arrive in it? Every place that fits, from the plainest to the dressiest.",
    "слова": {
     "sleep": {"факти": {"purpose": "sleep", "dressiness": "home"}},
     "home": {"факти": {"purpose": "home", "dressiness": "home"}},
@@ -132,7 +132,7 @@
     "beach": {"факти": {"purpose": "resort", "dressiness": "everyday"}},
     "street": {"пояснення": "errands, walks, travel", "факти": {"purpose": "everyday", "dressiness": "everyday"}},
     "office": {"пояснення": "ordinary workplace", "факти": {"purpose": "office", "dressiness": "neat"}},
-    "dinner": {"пояснення": "restaurant, theatre, date", "факти": {"purpose": "evening", "dressiness": "neat"}},
+    "dinner": {"пояснення": "restaurant, theatre, date", "факти": {"purpose": "evening", "dressiness": "smart"}},
     "formal meeting": {"пояснення": "court, negotiations, strict office dress code", "факти": {"purpose": "office", "dressiness": "formal"}},
     "celebration": {"пояснення": "guest at a wedding or party", "факти": {"purpose": "ceremony", "dressiness": "smart"}},
     "black tie": {"пояснення": "evening gown or strict dress code", "факти": {"purpose": "evening", "dressiness": "very_smart"}},
@@ -159,13 +159,14 @@
    }
   },
   {
-   "поле": "warmth",
-   "скільки": "one",
-   "питання": "How warm is it to wear? Only for things that cover the body.",
+   "поле": "season",
+   "скільки": "any",
+   "питання": "When is it worn? Usually one answer; not for jewellery and bags.",
    "слова": {
-    "light": {"пояснення": "thin or open", "факти": {"warmth": "light"}},
-    "medium": {"пояснення": "a dense layer without padding", "факти": {"warmth": "medium"}},
-    "warm": {"пояснення": "thick, padded, furry or lined for cold", "факти": {"warmth": "warm"}}
+    "hot days only": {"пояснення": "linen, beachwear, very thin or open things", "факти": {"warmth": "light"}},
+    "all year": {"пояснення": "indoors or under a coat in winter", "факти": {"warmth": "medium"}},
+    "spring and autumn": {"пояснення": "outerwear and boots without lining", "факти": {"warmth": "medium"}},
+    "cold days": {"пояснення": "wool coats, padding, thick knits, fur or lining", "факти": {"warmth": "warm"}}
    }
   },
   {
@@ -232,7 +233,7 @@
     "twill": {"факти": {"material": "textile", "construction": "woven", "fabric_type": "twill", "surface_prominence": "subtle"}},
     "suiting": {"факти": {"material": "textile", "construction": "woven", "fabric_type": "suiting", "surface": "smooth", "surface_prominence": "subtle"}},
     "coat wool": {"факти": {"material": "textile", "construction": "woven", "fabric_type": "coating_wool", "surface": "short_pile", "surface_prominence": "subtle"}},
-    "tweed": {"факти": {"material": "textile", "construction": "woven", "fabric_type": "tweed", "surface": "textured", "surface_prominence": "subtle"}},
+    "tweed": {"факти": {"material": "textile", "construction": "woven", "fabric_type": "tweed", "surface": "textured", "surface_prominence": "distinct"}},
     "boucle": {"факти": {"material": "textile", "construction": "woven", "fabric_type": "boucle", "surface": "looped", "surface_prominence": "distinct"}},
     "flannel": {"факти": {"material": "textile", "construction": "woven", "fabric_type": "flannel", "surface": "short_pile", "surface_prominence": "subtle"}},
     "crepe": {"факти": {"material": "textile", "construction": "woven", "fabric_type": "crepe", "surface_prominence": "subtle"}},
@@ -242,7 +243,7 @@
     "tulle": {"факти": {"material": "textile", "construction": "mesh", "fabric_type": "tulle", "surface_prominence": "subtle"}},
     "mesh": {"факти": {"material": "textile", "construction": "mesh", "surface_prominence": "subtle"}},
     "lace": {"факти": {"material": "textile", "construction": "lace", "surface": "textured", "surface_prominence": "subtle"}},
-    "velvet": {"факти": {"material": "textile", "construction": "woven", "fabric_type": "velvet", "surface": "short_pile", "surface_prominence": "subtle"}},
+    "velvet": {"факти": {"material": "textile", "construction": "woven", "fabric_type": "velvet", "surface": "short_pile", "surface_prominence": "distinct"}},
     "corduroy": {"факти": {"material": "textile", "construction": "woven", "fabric_type": "corduroy", "surface": "ribbed", "surface_prominence": "distinct"}},
     "jacquard": {"факти": {"material": "textile", "construction": "woven", "fabric_type": "jacquard", "surface_prominence": "subtle"}},
     "taffeta": {"факти": {"material": "textile", "construction": "woven", "fabric_type": "taffeta", "surface": "smooth", "surface_prominence": "subtle"}},
@@ -414,7 +415,8 @@
     "strapless": {"факти": {"sleeve_length": "sleeveless"}},
     "straps": {"факти": {"sleeve_length": "straps"}},
     "sleeveless": {"факти": {"sleeve_length": "sleeveless"}},
-    "short": {"пояснення": "cap sleeves too", "факти": {"sleeve_length": "above_elbow"}},
+    "cap": {"пояснення": "barely covers the shoulder", "факти": {"sleeve_length": "shoulder"}},
+    "short": {"пояснення": "of a T-shirt", "факти": {"sleeve_length": "above_elbow"}},
     "elbow": {"факти": {"sleeve_length": "elbow"}},
     "three-quarter": {"факти": {"sleeve_length": "below_elbow"}},
     "long": {"факти": {"sleeve_length": "wrist"}}
@@ -504,9 +506,8 @@
    "група": "clothes",
    "питання": "How close is it to the body?",
    "слова": {
-    "skin-tight": {"факти": {"fit": "tight"}},
-    "close": {"факти": {"fit": "tight"}},
-    "regular": {"факти": {"fit": "regular"}},
+    "tight": {"пояснення": "hugs the body and shows its lines", "факти": {"fit": "tight"}},
+    "regular": {"пояснення": "follows the body with a little room", "факти": {"fit": "regular"}},
     "loose": {"факти": {"fit": "relaxed"}},
     "oversized": {"факти": {"fit": "oversized"}}
    }
@@ -518,7 +519,7 @@
    "питання": "What outline does it make?",
    "слова": {
     "straight": {"факти": {"silhouette": "straight"}},
-    "waisted": {"пояснення": "shaped at the waist", "факти": {"silhouette": "fitted"}},
+    "waisted": {"пояснення": "narrower at the waist, cut that way or clinging", "факти": {"silhouette": "fitted"}},
     "a-line": {"факти": {"silhouette": "a_line"}},
     "full": {"факти": {"silhouette": "full"}},
     "pencil": {"пояснення": "narrow to the hem", "факти": {"silhouette": "tapered"}},
@@ -673,7 +674,7 @@
    "поле": "tread",
    "скільки": "one",
    "група": "shoes",
-   "питання": "What is under the sole?",
+   "питання": "What is under the sole? Only if the description tells; otherwise leave it out.",
    "слова": {
     "smooth": {"факти": {"tread": "smooth"}},
     "light pattern": {"факти": {"tread": "ridged"}},

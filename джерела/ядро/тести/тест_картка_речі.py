@@ -9,7 +9,7 @@ from ядро.річ import читати, частини
 
 СУКНЯ = {"type": "dress", "colours": [{"name": "off-white", "share": 0.9, "on": "body"},
                                       {"name": "gold", "share": 0.1, "on": "metal"}],
-         "wear_to": ["dinner", "celebration"], "fabric": ["satin"], "shine": "soft sheen", "pattern": ["plain"],
+         "wear_to": ["office", "celebration"], "fabric": ["satin"], "shine": "soft sheen", "pattern": ["plain"],
          "decoration": ["sequins"], "decoration_strength": "main feature", "length": "mid-calf", "sleeves": "straps",
          "neckline": "cowl", "bare": ["back", "high slit"], "fit": "close", "walking": "full"}
 
@@ -52,6 +52,14 @@ class КарткаРечі(unittest.TestCase):
             self.assertIn(f"\n{поле} ({питання['скільки']})", запит)
             self.assertIn(" | ".join(питання["слова"]), запит)
         self.assertIn('"A dress."', запит)
+
+    def test_зі_слів_жінки_колір_може_бути_незнаний(self):
+        відповідь = json.dumps({"items": [{"type": "shirt", "fabric": ["linen"]}]})
+        with self.assertRaises(ValueError):
+            К.прочитати(відповідь)
+        запис = К.розгорнути(К.запис("лляна сорочка", К.прочитати(відповідь, зі_слів=True)))
+        р = читати(записи_речей.вкласти([{"id": "р", "слот": None, "фото": ["a"]}], {"р": запис})[0])
+        self.assertEqual(((), "сорочка"), (р.збої, назва(р)["н"]))
 
     def test_річ_доходить_до_правил_і_назви(self):
         р = self.прочитана(СУКНЯ)
