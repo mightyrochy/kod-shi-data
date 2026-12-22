@@ -148,7 +148,8 @@ _ТАЛІЯ = усі(_хоче_лінії_талії, _шар(_об_ємне_б�
           "neck balances them.",
           усі(_просить_стегна, _шар(lambda р: True))),
     # Межу холоду K-OUT-02 бере з K-OUT-01: у мороз довжину вирішує тепло. М'якшої погоди верхній шар — не пальто.
-    Слово("K-OUT-02", "Shorter frame, shorter coat; below-knee suits a tall one, waisted, not belted.", усі(погода("cold", "cool"), _зріст_відомий, _шар(lambda р: певно(р, "kind", ("coat",)))), (СКЛАДАННЯ,)),
+    Слово("K-OUT-02", "Shorter frame, shorter coat; below-knee suits a tall one, waisted, not belted.",
+          усі(погода("cold", "cool"), _зріст_відомий, _шар(lambda р: певно(р, "kind", ("coat",)))), (СКЛАДАННЯ,)),
     Слово("K-OUT-10", "A long plain single-breasted coat worn closed can look like one heavy block: break it with a scarf, a "
           "visible collar or an open front.", усі(_М_ЯКО, _ДОВГЕ_ГЛАДКЕ), (РЕМОНТ, *_НОСІННЯ)),
     Слово("K-OUT-10.cold", "This long plain coat closed can look like one heavy block: break it with a scarf or a visible "

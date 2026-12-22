@@ -3,7 +3,7 @@ import json
 from pathlib import Path
 from unittest import TestCase
 
-from ядро import картка, під_день, слова_правил
+from ядро import картка, запит, під_день, слова_правил
 from ядро.величини import тепло, шар_під_шаром
 from ядро.поняття import Ситуація, Факт
 from ядро.правила_речі import ЧАСТИНИ
@@ -96,6 +96,15 @@ class ШарПідШаром(TestCase):
                 self.assertEqual("hems_meet_at" in факти, каже)
                 self.assertEqual("заради тепла" in (картка.слова_знахідки("outer_length_state_chosen_for_warmth", факти) or ""),
                                  каже)
+
+
+class НосокНаКартці(TestCase):
+    def test_форма_носка_є_фактом_вигляду(self):
+        """K-SHO-12: пояснити вибір пари носком можна лише тоді, коли картка бачить його в записі."""
+        for назва, слово in (("гострий носок", "гострий"), ("хустка", "unknown")):
+            with self.subTest(назва):
+                self.assertIn(слово, запит._ознаки_коду(РЕЧІ[назва])["toe"])
+        self.assertIn("toe", запит.ПОЛЯ_ВИГЛЯДУ)
 
 
 class Слова(TestCase):

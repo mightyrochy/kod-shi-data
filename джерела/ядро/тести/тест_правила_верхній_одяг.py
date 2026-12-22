@@ -144,9 +144,14 @@ class ОтвориОверсайзу(unittest.TestCase):
         return ПРАВИЛА["K-OUT-38"](річ, _день("ж8_зима"))
 
     def test_відкритий_рукав_чи_комір(self):
-        порада = (ТАК, "oversize_lets_wind_in")
-        self.assertEqual(self._каже(sleeve_shape="wide", details="none", collar="turtleneck", hood="none"), порада)
-        self.assertEqual(self._каже(sleeve_shape="straight", collar="lapels", hood="none"), порада)
+        for де, код in (("sleeves", dict(sleeve_shape="wide", details="none", collar="turtleneck", hood="none")),
+                        ("neck", dict(sleeve_shape="straight", collar="lapels", hood="none")),
+                        ("sleeves_and_neck", dict(sleeve_shape="wide", details="none", collar="lapels", hood="none"))):
+            with self.subTest(де=де):
+                self.assertEqual(self._каже(**код), (ТАК, "oversize_lets_wind_in", {"open": де}))
+
+    def test_кофта_під_пальтом_вітру_не_ловить(self):
+        self.assertIsNone(self._каже(kind="cardigan", sleeve_shape="wide", details="none", collar="lapels", hood="none"))
 
     def test_стягнуті_манжети_й_закрита_шия_мовчать(self):
         гумка = [{"what": "elastic", "where": "cuffs"}]
@@ -160,19 +165,23 @@ class ОтвориОверсайзу(unittest.TestCase):
 
 class Оверсайз(unittest.TestCase):
     """K-OUT-38: оверсайз — не теплове рішення там, де верхній шар мусить гріти."""
+    # «Пальто-піджак вовна в кольорі беж» каталогу 22.12
+    ПАЛЬТО = читати(_запис("ж-04827@feelyou.com.ua", "верхній_шар", мітки_речі=json.loads(
+        (Path(__file__).parent / "фікстури" / "верхній_шар_6917.json").read_text(encoding="utf-8"))["речі"]["оверсайз"]["мітки_речі"]))
 
     def test_оверсайз_на_пальтових_смугах_з_умовою(self):
         for сцена, правки in (("ж8_зима", None), ("ж3_мороз_зміна_з_чату", None),
                               ("ж1_робота_дощ_замша", {"смуга_погоди": "cold"})):
             with self.subTest(сцена=сцена):
-                self.assertEqual(_вісь("K-OUT-38", "оверсайз", _день(сцена, правки)),
-                                 (ТАК, "oversize_lets_wind_in"))
+                self.assertEqual(ПРАВИЛА["K-OUT-38"](self.ПАЛЬТО, _день(сцена, правки)),
+                                 (ТАК, "oversize_lets_wind_in", {"open": "neck"}))
+                self.assertIsNone(_вісь("K-OUT-38", "оверсайз", _день(сцена, правки)), "жакет — шар під зимовим")
 
     def test_не_оверсайз_чи_тепла_смуга_не_судяться(self):
         self.assertIsNone(_вісь("K-OUT-38", "синтетичний жакет", _день("ж3_мороз_зміна_з_чату")))
         for сцена, правки in (("ж1_робота_дощ_замша", None), ("ж7_звичайний_день_кеди", {"смуга_погоди": "mild"})):
             with self.subTest(сцена=сцена):
-                self.assertIsNone(_вісь("K-OUT-38", "оверсайз", _день(сцена, правки)))
+                self.assertIsNone(ПРАВИЛА["K-OUT-38"](self.ПАЛЬТО, _день(сцена, правки)))
 
 
 class Сіль(unittest.TestCase):
@@ -180,14 +189,15 @@ class Сіль(unittest.TestCase):
 
     def test_шкіра_вовна_й_дублянка_під_сіллю_з_умовою(self):
         for сцена in ("ж8_зима", "ж3_мороз_зміна_з_чату"):
-            д = _день(сцена)
+            self.assertFalse(_день(сцена, {"смуга_погоди": "deep_frost"}).сіль, "сухий мороз: сіль не летить")
+            д = _день(сцена, {"смуга_погоди": "frost"})
             self.assertTrue(д.сіль)
             for назва in ("шкіряна куртка", "вовняне пальто", "дублянка з ворсом"):
                 with self.subTest(сцена=сцена, річ=назва):
                     self.assertEqual(_вісь("K-OUT-44", назва, д), (ТАК, "salt_slush_warmer_wears_faster"))
 
     def test_вовняна_тканина_без_записаного_складу(self):
-        д = _день("ж8_зима")
+        д = _день("ж8_зима", {"смуга_погоди": "frost"})
         for тканина, склад, очікувано in (("coating_wool", None, True), ("tweed", None, True), ("plain", None, False),
                                           ("coating_wool", "polyester", False)):
             код = {"kind": "coat", "fabric_type": тканина,
@@ -199,7 +209,7 @@ class Сіль(unittest.TestCase):
     def test_екошкіра_синтетика_чи_день_без_солі_не_судяться(self):
         for назва in ("екошкіра з ворсом", "синтетичний жакет", "тренч"):
             with self.subTest(річ=назва):
-                self.assertIsNone(_вісь("K-OUT-44", назва, _день("ж8_зима")))
+                self.assertIsNone(_вісь("K-OUT-44", назва, _день("ж8_зима", {"смуга_погоди": "frost"})))
         дощ = _день("ж1_робота_дощ_замша")
         self.assertFalse(дощ.сіль)
         self.assertIsNone(_вісь("K-OUT-44", "шкіряна куртка", дощ))
@@ -351,7 +361,10 @@ class Примірка(unittest.TestCase):
         мороз, м_який = _зона(смуга_погоди="frost"), _зона(смуга_погоди="mild")
         правило = ПРАВИЛА["K-OUT-30"]
         self.assertEqual(правило(_шар(**self.ТІСНЕ), мороз), (ТАК, "close_winter_layer_needs_room"))
-        for зміни in ({"fit": "relaxed"}, {"fit": "oversized"}, {"stretch": "stretch"}, {"stretch": "невідомо"}):
+        # корпус виймає лише оголошений оверсайз; таблиця припусків — для нееластичного
+        for зміни in ({"fit": "relaxed"}, {"fit": "невідомо"}, {"stretch": "невідомо"}, {"kind": "outer_jacket"}):
+            self.assertIsNotNone(правило(_шар(**{**self.ТІСНЕ, **зміни}), мороз), зміни)
+        for зміни in ({"fit": "oversized"}, {"stretch": "stretch"}, {"kind": "jacket"}):
             self.assertIsNone(правило(_шар(**{**self.ТІСНЕ, **зміни}), мороз), зміни)
         self.assertIsNone(правило(_шар(**self.ТІСНЕ), м_який))
         self.assertIsNone(правило(_шар(чия="її", **self.ТІСНЕ), мороз), "своє пальто вона вже міряла")
@@ -368,7 +381,7 @@ class Примірка(unittest.TestCase):
         сидить = _зона(рух=("sit",))
         жакет = _шар(**{**self.ТІСНЕ, "kind": "jacket", "armhole": "set_in"})
         for д, руки, плече in ((replace(рух, окрема_річ=True), True, True),
-                               (replace(сидить, окрема_річ=True), False, True), (рух, False, False)):
+                               (replace(сидить, окрема_річ=True), False, True), (рух, True, False)):
             self.assertEqual(ПРАВИЛА["K-OUT-07"](жакет, д), (ТАК, "close_cut_limits_arms") if руки else None)
             self.assertEqual(ПРАВИЛА["K-OUT-41"](жакет, д), (ТАК, "set_in_shoulder_hard_to_alter") if плече else None)
         реглан = _шар(kind="coat", armhole="raglan")
@@ -381,21 +394,21 @@ class Примірка(unittest.TestCase):
             self.assertEqual(ПРАВИЛА["K-OUT-41"](пальто, окрема) is not None, каже, плече)
 
     def test_примірка_одним_реченням(self):
-        """#6721: шари, вітер і плече — одне речення з `{річ}`; нема чого перевіряти — None."""
+        """#6721: плече, шари й рух — одне речення з `{річ}`; нема чого перевіряти — None."""
         пальто = _шар(kind="coat", **self.ПЛЕЧЕ)
         без_плеча = _шар(kind="coat", **self.БЕЗ_ПЛЕЧА[0])
-        плече = "чи шов рукава лежить на краю плеча"
+        шари, рух = "close_winter_layer_needs_room", "close_cut_limits_arms"
+        глянь = "глянь, чи шов рукава лежить на краю плеча, бо його переробити найважче"
+        знизу = "вдягни знизу те, що справді носитимеш,"
         очікувані = (
-            (пальто, (), f"якщо примірятимеш {{річ}}, глянь, {плече}"),
-            (_шар(kind="coat", armhole="set_in"), (), f"якщо примірятимеш {{річ}}, глянь, {плече}"),
-            (пальто, ("close_winter_layer_needs_room",),
-             "якщо примірятимеш {річ}, вдягни знизу те, що справді носитимеш, застебнися і глянь, чи вільно рухатися "
-             f"й {плече}"),
-            (пальто, ("oversize_lets_wind_in",),
-             "якщо примірятимеш {річ}, вдягни знизу теплий шар, який носитимеш у холод, і глянь, чи не задуває "
-             f"й {плече}"),
-            (без_плеча, ("oversize_lets_wind_in",),
-             "якщо примірятимеш {річ}, вдягни знизу теплий шар, який носитимеш у холод, і глянь, чи не задуває"),
+            (пальто, (), f"якщо примірятимеш {{річ}}, {глянь}"),
+            (_шар(kind="outer_jacket", armhole="set_in"), (), f"якщо примірятимеш {{річ}}, {глянь}"),
+            (пальто, (шари,), f"якщо примірятимеш {{річ}}, спершу {глянь}, а тоді {знизу} і застебнися: чи вільно рухатися"),
+            (пальто, (шари, рух), f"якщо примірятимеш {{річ}}, спершу {глянь}, а тоді {знизу} застебнися, підніми й зведи "
+                                  "руки: чи вільно рухатися"),
+            (без_плеча, (шари,), f"якщо примірятимеш {{річ}}, {знизу} і застебнися: чи вільно рухатися"),
+            (без_плеча, (рух,), "якщо примірятимеш {річ}, застебнися, підніми й зведи руки: чи вільно рухатися"),
+            (без_плеча, ("oversize_lets_wind_in",), None),
             (без_плеча, (), None),
             (без_плеча, ("salt_slush_warmer_wears_faster",), None),
         )
@@ -421,7 +434,7 @@ class Пул(unittest.TestCase):
         self.assertEqual({р["ід"] for р in добір.речі}, {тренч["id"], "замша"})
         for річ, поради in (
                 (тренч, {"K-OUT-20": "warm_layer_under_or_instead_of_trench"}),
-                (замша, {"K-OUT-38": "measure_winter_outer_over_sweater",
+                (замша, {"K-OUT-38": "cover_wrists_and_neck_not_warmer_than_close",
                          "K-OUT-44": "clean_after_each_outing_or_sturdier_layer",
                          "K-OUT-45": "professional_cleaning_or_suede_spray"})):
             вирок = суд.судити_річ(читати(річ), день, {})
