@@ -111,6 +111,22 @@ class Незнане(unittest.TestCase):
         self.assertIsNone(під_день.відмова(річ("vivid_purplish_red"), межі, бажані=("fuchsia",)))
         self.assertEqual(під_день.відмова(річ("strong_pink"), межі, бажані=("fuchsia",)), "колір")
 
+    def test_кожен_колір_уся_родина(self):
+        """Відмова від кольору — вся родина; відтінок на межі двох знімають обидві; просила сама — лишається (22.12)."""
+        def знято(відтінок, колір, *бажані):
+            річ = читати(_річ("a", kind="t_shirt", colour=[{"shade": відтінок, "share": 1.0}]))
+            return під_день.відмова(річ, {"колір": [колір]}, бажані=бажані) == "колір"
+        for колір, бажані, знімає, лишає in (
+                ("red", (), ("vivid_red", "deep_purplish_red", "very_dark_red"), ("strong_purplish_pink", "strong_pink")),
+                ("green", (), ("vivid_green", "moderate_olive", "deep_bluish_green"), ("vivid_blue",)),
+                ("blue", (), ("blackish_blue", "very_pale_blue", "deep_bluish_green"), ("vivid_green",)),
+                ("burgundy", (), ("very_dark_red",), ("vivid_red",)),
+                ("brown", ("camel",), ("dark_brown",), ("light_yellowish_brown",)),
+                ("navy", ("blue",), ("blackish_blue",), ("vivid_blue",))):
+            for відтінок in знімає + лишає:
+                with self.subTest(колір=колір, відтінок=відтінок):
+                    self.assertEqual(знято(відтінок, колір, *бажані), відтінок in знімає)
+
 
 class ДобірІКартка(unittest.TestCase):
     МЕЖІ = {"речі": [{"fiber": ["wool"]}]}
