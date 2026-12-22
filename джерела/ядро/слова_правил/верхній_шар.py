@@ -20,6 +20,7 @@ _М_ЯКО = погода("cool", "mild", "warm")
 _ВІДКЛАДНИЙ = ("lapels", "shirt_collar", "open_collar")
 _ПИШНИЙ_РУКАВ = ("puff", "lantern")
 # «Довге» пальто — певно нижче коліна: межу K-OUT-10 корпус словом «довге» лишає без числа.
+_КОРОТКЕ = frozenset({"bust", "underbust", "waist"})
 _ДОВГЕ = frozenset({"below_knee", "mid_calf", "low_calf", "ankle", "foot", "floor"})
 
 
@@ -43,13 +44,6 @@ def _прохолодно_чи_вітер(д, _речі):
 
 def _тихо(д, _речі):
     return not _вітер(д)
-
-
-def _довго_надворі(д, _речі):
-    """Вона сама каже, що багато ходить чи що якийсь етап дня надворі."""
-    етапи = д.ситуація.сказала.get("етапи")
-    етапи = етапи if isinstance(етапи, (list, tuple)) else ()
-    return "walk_a_lot" in _факт(д, "рух") or any(getattr(е, "надворі", None) is True for е in етапи)
 
 
 def _зони(д):
@@ -111,6 +105,12 @@ def _жакет(річ):
     return певно(річ, "kind", ("jacket",)) and певно(річ, "collar", ("lapels",))
 
 
+def _короткий_жакет(річ):
+    """K-MEN-02: про куці пропорції є що сказати, коли жакет певно не довший за талію, або він її власний."""
+    рівні = положення(річ, "length")
+    return _жакет(річ) and (річ.чия is not None or bool(рівні) and _КОРОТКЕ.issuperset(рівні))
+
+
 def _сорочка_з_довгим_рукавом(річ):
     return певно(річ, "collar", ("shirt_collar",)) and певно(річ, "sleeve_length", ("wrist", "hand"))
 
@@ -118,9 +118,8 @@ def _сорочка_з_довгим_рукавом(річ):
 _ПИШНИЙ_ПІД_ВУЗЬКИМ = усі(_на(("верх", "сукня"), lambda р: певно(р, "sleeve_shape", _ПИШНИЙ_РУКАВ)), _шар(_вузький_шар))
 
 СЛОВА = (
-    Слово("K-WEA-02", "In frost the coat is the outfit: choose coat, hat, scarf and boots first as one complete look, then "
-          "what is worn indoors beneath it.",
-          усі(погода(*МОРОЗНІ_СМУГИ), _довго_надворі, _шар(lambda р: True)), (СКЛАДАННЯ, ВИБІР)),
+    Слово("K-WEA-02", "In frost the coat is the outfit: choose coat, hat, scarf and boots first.",
+          усі(погода(*МОРОЗНІ_СМУГИ), _шар(lambda р: True)), (СКЛАДАННЯ,)),
     Слово("K-OUT-39", "She wants less focus on her hips: outerwear with defined shoulders, a wide collar or fur trim at the "
           "neck balances them.",
           усі(_просить_стегна, _шар(lambda р: True))),
@@ -146,12 +145,14 @@ _ПИШНИЙ_ПІД_ВУЗЬКИМ = усі(_на(("верх", "сукня"), l
           "transfer.", усі(_М_ЯКО, _ПИШНИЙ_ПІД_ВУЗЬКИМ, _шар(_накинути_можна)), _НОСІННЯ),
     Слово("K-OUT-35", "This double-breasted coat can be worn open only with its belt taken off; otherwise fasten it.",
           усі(_М_ЯКО, _тихо, _шар(_двобортне_з_поясом)), _НОСІННЯ),
-    Слово("K-MEN-02", "If her jacket looks short, high-buttoned and short-lapelled, explain it as one proportion, not three "
-          "faults. A jacket cut cropped by design has no fault.",
-          _шар(lambda р: р.чия is not None and _жакет(р)), (РЕМОНТ, ОПИС)),
-    Слово("K-MEN-04", "Under the blazer let a narrow strip of shirt cuff show, the jacket sleeve ending near the wrist bone "
-          "(push it up if long); tuck the collar points under the lapels unless worn over on purpose.",
+    Слово("K-MEN-02", "Judge a short blazer, high button and short lapels as one fault, not three, and no fault if cropped by "
+          "design; a stiff suit build on a casual blazer looks borrowed.",
+          _шар(_короткий_жакет), (РЕМОНТ, *_НОСІННЯ)),
+    # K-MEN-06 — про манжет: рукав сорочки тримає застебнутий на зап'ясті манжет.
+    Слово("K-MEN-04", "Under the blazer show a narrow strip of shirt cuff, buttoned to hold at the wrist; end the jacket sleeve "
+          "at the wrist bone or push it up; tuck collar points under the lapels unless worn over on purpose.",
           усі(_шар(_жакет), _на(("верх",), _сорочка_з_довгим_рукавом)), _НОСІННЯ),
-    Слово("K-MEN-08", "Worn buttoned, a blazer needs a waistband that meets its button; with this low rise wear the blazer "
-          "open.", усі(_шар(_жакет), _на(("низ",), lambda р: певно(р, "rise", ("low",)))), (РЕМОНТ, *_НОСІННЯ)),
+    Слово("K-MEN-08", "Buttoned, a blazer needs a mid or high waistband that meets its button; with a low rise wear it open.",
+          усі(_шар(_жакет), _на(("низ",), lambda р: певно(р, "rise", ("low",)))),
+          (СКЛАДАННЯ, РЕМОНТ, *_НОСІННЯ)),
 )
