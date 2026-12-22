@@ -6713,6 +6713,14 @@
           "description": "relate the heel of this pair to her walk, using walk_min if given. Use heel_cm as the shop's figure and any height with heel_source photo only as an estimate. If heel_size is given, the shop measured that shoe size only. Leave comfort and the choice to her"
          },
          {
+          "const": "short_step_on_walk",
+          "description": "the length and cut of this item shorten a normal step on a day she walks or moves (values: walk_min). Leave comfort and the choice to her"
+         },
+         {
+          "const": "may_slip_on_walk",
+          "description": "only the fit holds this item in place, so it may slip on a day she walks or moves (values: walk_min). Leave comfort and the choice to her"
+         },
+         {
           "const": "not_a_ban_her_choice",
           "description": "this is not a ban: the choice is hers"
          },
@@ -6739,6 +6747,10 @@
          {
           "const": "impregnate_or_smooth_or_textile",
           "description": "the choice is hers: waterproof it beforehand, or take smooth leather or a textile"
+         },
+         {
+          "const": "warm_socks_and_less_time_outdoors",
+          "description": "the pair is her own choice and stays: warm socks if the pair has room for them, and less time standing outdoors"
          },
          {
           "const": "waterproof_before_wet_day",
@@ -9182,7 +9194,11 @@
          },
          {
           "const": "outer_will_not_fit_over_bulky",
-          "description": "the outer layer will not fit over the bulky item under it (values: outer — the layer, under — the item under it: item_id, kind — kind code, color — colour code)"
+          "description": "the outer layer has less room than the loose item under it, so when fastened it will bunch the fabric and pull: a closer item under it, a roomier layer, or wear the layer open if the weather allows"
+         },
+         {
+          "const": "thick_layer_under_thin_outer",
+          "description": "a thick item sits under a thin outer layer and will push through it: layers lie well when the thinner one is underneath"
          },
          {
           "const": "thin_fitted_top_under_or_bulky_without_jacket",
@@ -9199,6 +9215,10 @@
          {
           "const": "outer_length_state_chosen_for_warmth",
           "description": "in frost give warmth priority over proportion when choosing outerwear length and closure. Check repair outer_changes by option before changing a layer for appearance. Each pair shows before and after: longest confirmed hem or sleeve, front state, or possible insulation degrees per layer. Null means unknown. These facts alone do not measure warmth"
+         },
+         {
+          "const": "trousers_only_layer_on_legs_in_frost",
+          "description": "the trousers are the only layer on her legs in frost and their record does not prove them warm: warm tights or thermal leggings fit under them, the more so on a long walk. This does not prove that her legs will be cold (values: weather_band — the day's weather band code)"
          },
          {
           "const": "fill_power_without_fill_weight",
@@ -9253,6 +9273,34 @@
           "description": "oversize lets wind in: do not count it as warmth"
          },
          {
+          "const": "close_winter_layer_needs_room",
+          "description": "a close-cut winter outer layer without stretch: whether it closes over the sweater worn under it is known only by trying it on"
+         },
+         {
+          "const": "close_cut_limits_arms",
+          "description": "a close-cut outer layer without stretch on a day with much movement: it sits cleaner and gives the arms less room"
+         },
+         {
+          "const": "raise_and_cross_arms_when_trying",
+          "description": "when trying it on, raise the arms and bring them together in front"
+         },
+         {
+          "const": "set_in_shoulder_hard_to_alter",
+          "description": "a set-in sleeve: the shoulder is the costliest place to alter, so it is checked first when trying on"
+         },
+         {
+          "const": "high_closed_front_across_bust",
+          "description": "she wants less attention on the bust, and this outer layer closes high and flat across it (values: collar — the collar, front_closure — how the front closes)"
+         },
+         {
+          "const": "outer_layer_widens_shoulders",
+          "description": "she wants less attention on the shoulders, and this outer layer adds width there (values: detail — what adds it)"
+         },
+         {
+          "const": "raised_pockets_at_hips",
+          "description": "she wants less attention on the hips, and this outer layer has raised pockets there (values: pockets — their kinds)"
+         },
+         {
           "const": "through_quilting_slightly_colder",
           "description": "through-stitched quilting is slightly colder; a tiebreak only"
          },
@@ -9274,7 +9322,7 @@
          },
          {
           "const": "outer_edges_nearly_coincide",
-          "description": "the edges of the outer layer and of the item under it almost coincide (values: gap_cm — the difference between the edges, direction — outer_longer: the outer layer is longer and this can be altered; outer_shorter: it is shorter and there is no alteration)"
+          "description": "the visible hem under the outer layer ends almost where the outer layer ends, which looks accidental; a clear difference either way reads as meant (values: direction — outer_longer: the outer layer can be shortened; outer_shorter: only another item helps; same_level: both end at the same body level; level — that level; gap_cm — the smallest difference by the shop's measurements)"
          },
          {
           "const": "shorten_outer_or_other_outer",
@@ -9302,7 +9350,7 @@
          },
          {
           "const": "volume_not_cancelled_by_volume",
-          "description": "volume is not cancelled by volume"
+          "description": "a bulky outer layer over a wide bottom or a full dress, with no waist, closer fit or bare leg in sight: the outfit has no clear line anywhere. A calmer bottom or a shorter layer gives it one. A shape she chose on purpose can stay (values: bulk — cut, pile or filling of the layer)"
          },
          {
           "const": "lower_inner_volume_or_shorten_outer",
@@ -9321,8 +9369,8 @@
           "description": "quilting geometry is a visible axis of volume"
          },
          {
-          "const": "double_breasted_outer_can_be_worn_open",
-          "description": "a double-breasted outer layer can be worn open without its belt (values: belt — none or detachable)"
+          "const": "double_breasted_belt_hangs_when_open",
+          "description": "this double-breasted layer is worn open, but its belt is sewn on and will hang loose: fasten the layer or tie the belt"
          },
          {
           "const": "detachable_hood_configuration_axis",
@@ -9354,7 +9402,7 @@
          },
          {
           "const": "jacket_peeks_under_coat",
-          "description": "the jacket peeks out under the coat"
+          "description": "the tailored jacket shows below the outer layer worn over it (values: edge — hem or sleeve). A longer outer layer covers it; a deliberately cropped one can stay"
          },
          {
           "const": "longer_outer_layer",
@@ -10713,20 +10761,8 @@
           "description": "glove length and sleeve length are one decision (K-GLV-02)"
          },
          {
-          "const": "tights_density",
-          "description": "the density of the tights matches the fabric weight of the day (K-HOS-01)"
-         },
-         {
-          "const": "tights_link",
-          "description": "tights are a link of «shoes – leg – bottom», not a separate choice (K-HOS-02)"
-         },
-         {
           "const": "necklace_off_neckline",
           "description": "the edge of a necklace does not coincide with the edge of the neckline (K-JEW-01)"
-         },
-         {
-          "const": "accessory_edge_placement",
-          "description": "the edge of an accessory does not sit on a curve of the body where it can go elsewhere (K-EDG-01, K-ACC-04)"
          },
          {
           "const": "price_per_combinations",
@@ -10897,6 +10933,10 @@
           "description": "in this frost (-8 to +2 and below) the closed outfit needs a closed boot or ankle boot, and by its record these shoes are another kind (values: weather_band — the day's weather band code)"
          },
          {
+          "const": "her_pair_cold_in_frost",
+          "description": "she chose this pair herself; in this frost a closed warm boot or ankle boot keeps feet warmer, and by its record this pair is open, of another kind or not warm (values: weather_band — the day's weather band code)"
+         },
+         {
           "const": "shoes_type_unknown",
           "description": "the record does not say whether these shoes are a boot or an ankle boot, which a frost day needs (values: weather_band — the day's weather band code)"
          },
@@ -10975,6 +11015,18 @@
          {
           "const": "outfit_footwear_heavier_than_bottom",
           "description": "the footwear may outweigh the light fabric of the lower garment"
+         },
+         {
+          "const": "outfit_leg_line_high_vamp",
+          "description": "a closed, high-cut shoe stands out against the visible leg and cuts the longer line she asked for near the ankle"
+         },
+         {
+          "const": "outfit_leg_line_shoe_edge",
+          "description": "the top edge of the boot stands out against the visible leg or tights and divides the longer line she asked for"
+         },
+         {
+          "const": "outfit_leg_line_low_vamp",
+          "description": "the low-cut shoe carries the visible line of the leg towards the toes"
          },
          {
           "const": "outfit_boot_shaft_at_widest_calf",
