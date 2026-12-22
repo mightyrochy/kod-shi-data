@@ -301,7 +301,7 @@
     const note=ЧАТ_П.find(n=>n.локальна===form.dataset.id);if(!note){close();return;}
     const words=new FormData(form).get('words').trim();
     if(!words&&!note.фото?.length){form.elements.words.focus();return;}
-    note.текст=words;позначитиЗміну();показатиРозмову();зберегтиЧернетку();close();schedule();
+    note.текст=words;delete note.прочитана;позначитиЗміну();показатиРозмову();зберегтиЧернетку();close();schedule();
   }
   function saveNote(){
     const input=node('чат-поле'),text=input.value.trim(),photos=ФОТО_ВКЛАДЕНІ_П.slice();
