@@ -1,8 +1,14 @@
 name: стенди обгортки
+# Чернетка дістає коротку перевірку (задача #6726): стендів Windows нема. Запуск чернетки названо «коротка перевірка
+# чернетки …» — прилад самозлиття повною його не вважає; повна йде на `ready_for_review`.
+run-name: >-
+  ${{ github.event.pull_request.draft &&
+      format('коротка перевірка чернетки · {0}', github.event.pull_request.title) || '' }}
 
 on:
   pull_request:
     branches: [main]
+    types: [opened, synchronize, reopened, ready_for_review]
     paths:
       - 'аудит/адаптери/gemini/**'
       - 'аудит/проби/перевірити_нічний_маркер.ps1'
@@ -32,6 +38,7 @@ concurrency:
 jobs:
   obhortka_parts:
     name: обгортка — частина ${{ matrix.part }}
+    if: github.event.pull_request.draft != true
     runs-on: windows-latest
     timeout-minutes: 60
     strategy:
@@ -150,7 +157,8 @@ jobs:
   obhortka:
     name: обгортка — Windows PowerShell 5.1
     needs: obhortka_parts
-    if: ${{ always() }}
+    # Не `always()`: скасований новим комітом запуск не стає в чергу за машиною.
+    if: ${{ !cancelled() && github.event.pull_request.draft != true }}
     runs-on: ubuntu-latest
     timeout-minutes: 5
     steps:

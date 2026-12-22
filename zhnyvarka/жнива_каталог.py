@@ -5,19 +5,13 @@ import hashlib
 import json
 from pathlib import Path
 import re
-from urllib.parse import urlsplit, urlunsplit
+from urllib.parse import urlsplit
 import xml.etree.ElementTree as ET
 
 import жниварка as ж
 import складальник as с
+from виконавець import адреса
 from журнал_карток import прочитати
-
-
-def адреса(url):
-    """Зіставляє мовні версії тієї самої картки, зберігаючи параметри варіанта."""
-    ч = urlsplit(url)
-    шлях = re.sub(r"^/(?:ua|uk|ru|en)/", "/", ч.path).rstrip("/")
-    return urlunsplit(("https", ч.netloc.lower().removeprefix("www."), шлях, ч.query, ""))
 
 
 def чужа_мова(url):
