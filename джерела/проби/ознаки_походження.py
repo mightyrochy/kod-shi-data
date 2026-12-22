@@ -3,7 +3,7 @@ import json, pathlib, sys
 К = pathlib.Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(К))
 import face_features as О, міст_вхід as М
-import колір_простір_перетворення as cs
+from ядро import вимір_кольору as cs
 import колір_простір_риси
 
 
