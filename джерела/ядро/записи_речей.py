@@ -63,7 +63,7 @@ def рядки_архіву(файл):
         for байти in потік:
             try:
                 ід, запис_речі = json.loads(байти)
-            except (ValueError, TypeError) as збій:
+            except (ValueError, TypeError, AttributeError, LookupError) as збій:
                 yield _ід_рядка(байти), None, байти, f"рядок не прочитано: {збій}"
                 continue
             if _є_записом(ід, запис_речі):

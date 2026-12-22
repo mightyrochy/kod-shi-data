@@ -153,7 +153,7 @@ UTCI = (1.372, -0.01866, -0.0004849, -0.000009333)
 SE = 0.16
 ДАНІ_UTCI = (0.1, 1.43)
 
-_РУКАВ = {"straps": 0, "sleeveless": 0, "shoulder": 1, "above_elbow": 1, "elbow": 1.5, "below_elbow": 1.5,
+_РУКАВ = {"strapless": 0, "straps": 0, "sleeveless": 0, "shoulder": 1, "above_elbow": 1, "elbow": 1.5, "below_elbow": 1.5,
           "wrist": 2, "hand": 2}
 _ТОВЩИНИ = {"light": ("thin",), "medium": ("thin", "thick"), "warm": ("thick",),
             "thin": ("thin",), "thick": ("thick",)}
