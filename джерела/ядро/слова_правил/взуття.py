@@ -4,12 +4,12 @@
 Колготок у каталозі нема, тож стилістка називає їх доповненням — тут вона дістає, якої щільності й кольору (K-HOS-01,
 K-HOS-02). Край сумки на ремені код не рахує: ні зріст, ні довжина ременя його не дають (K-ACC-04), тож це вибір сумки.
 Виріз туфлі й край халяви проти шкіри судить `величини.ноги`; тут — решта взуття в тон (K-SHO-04, т6 §3.2a)."""
-from . import Позначка, СКЛАДАННЯ, Слово
+from . import ОПИС, Позначка, СКЛАДАННЯ, Слово
 from .умови import будь, є, погода, сказала, усі
 from ..мета_дня import мета_дня
 from ..правила_речі.основа import кандидати
+from ..величини.ноги import ХОЛОДНО_НОГАМ
 
-_СИРОСТІ = ("deep_frost", "frost", "cold", "cool")
 # Подоли штанів, за яких щиколотку між штанами й взуттям видно, і повна довжина.
 _ЗАКОРОТКІ = ("mid_calf", "below_knee")
 _ПОВНІ = ("ankle", "foot", "floor")
@@ -42,8 +42,12 @@ def _враження_чи_дрес_код(д, речі):
     return сказала("намір", *_АКЦЕНТ)(д, речі) or сказала("письмовий_код")(д, речі)
 
 
+def _гострий_носок(_д, речі):
+    return any(р.слот == "взуття" and кандидати(р, "toe_shape") == ("pointed",) for р in речі)
+
+
 def _спідниця_в_холод(д, речі):
-    return погода(*_СИРОСТІ)(д, речі) and будь(є("сукня"), є("низ", "kind", "skirt"))(д, речі)
+    return погода(*ХОЛОДНО_НОГАМ)(д, речі) and будь(є("сукня"), є("низ", "kind", "skirt"))(д, речі)
 
 
 def _щиколотку_видно(д, речі):
@@ -65,6 +69,11 @@ def _штани_в_повну(_д, речі):
           "Toe shape is a quiet cue, not formality: a pointed toe carries the line on, a round or square one ends it and reads "
           "softer or sturdier.",
           усі(_враження_чи_дрес_код, є("взуття", "toe_shape", "pointed", "square", "round", "almond", "open")), (СКЛАДАННЯ,)),
+    # Форми носка факти картки не несуть, а саме вона робить те, про що жінка просила.
+    Слово("K-SHO-12-CARD",
+          "These shoes have a pointed toe and she asked for a longer line: the toe carries the line on. Give that as their reason, "
+          "not as a sign of dressiness.",
+          усі(_довша_лінія, _гострий_носок), (ОПИС,)),
     Слово("K-HOS-01",
           "It is cool and legs show under skirts and dresses: add tights and say why, their weight matching the cloth: sheer "
           "for light or evening fabrics, denser for wool, tweed, knit or thick leather.",

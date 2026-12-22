@@ -9,7 +9,7 @@ from unittest.mock import patch
 from ядро import вимоги, додатки, запит, картка, під_день, придатність, пул, розбір, річ, ситуація, суд
 from ядро.поняття import Етап, Збій, НазванаРіч, Ситуація, Факт
 from ядро.тести import ситуації
-from ядро.тести.величини_спільне import _план
+from ядро.тести.величини_спільне import _план, фактура_запису
 from ядро.тести.тест_н2 import _запис, _збір, _облік
 
 
@@ -57,10 +57,10 @@ class ВимогиДоКартки(TestCase):
         чоботи = _рядок("її-вибір-чобіт", "взуття", "зимовими чоботами", kind="boots", insulation={"degree": "warm"})
         каталог = [_рядок("верх", "верх", kind="sweater", warmth="warm", sleeve_length="wrist"),
                    _рядок("низ", "низ", kind="trousers", warmth="warm"),
-                   _рядок("низ-інша-фактура", "низ", kind="trousers", warmth="warm", surface="ribbed"),
+                   _рядок("низ-інша-фактура", "низ", kind="trousers", warmth="warm", **фактура_запису("ribbed")),
                    _рядок("пальто", "верхній_шар", "пальтом", kind="coat", warmth="warm", sleeve_length="wrist"),
                    _рядок("інше-пальто", "верхній_шар", kind="coat", warmth="warm", sleeve_length="wrist",
-                          surface="ribbed"),
+                          **фактура_запису("ribbed")),
                    чоботи, dict(чоботи, id="інші-чоботи", назва="Інша пара")]
         return день, каталог
 

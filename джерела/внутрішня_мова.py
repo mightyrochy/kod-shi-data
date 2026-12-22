@@ -1650,17 +1650,9 @@ def _опис_keep_by():
     "no_input_toe_shape": "the cards do not carry the toe shape of shoes, so the code does not know how it "
                           "changes the pair's dressiness",
     # ── ворота розміру (`аксесуари_розмір`) ──────────────────────────────────
-    "shoe_size_not_checked": "the code did not check the pair's size against her foot (values: item — the item: item_id, kind and colour codes)",
-    "hat_size_not_checked": "the code did not check the hat's size against her head (values: item — the item: item_id, kind and colour codes)",
     "frame_size_not_checked": "the code did not check the frame's size against her face (values: item — the item: item_id, kind and colour codes)",
     "watch_size_not_checked": "the code did not check the watch's size against her wrist (values: item — the item: item_id, kind and colour codes)",
     "glove_size_not_checked": "the code did not check the gloves' size against her palm (values: item — the item: item_id, kind and colour codes)",
-    # де вона введе вимір сама — з `її_входи` (поле профілю на екрані), не рядком тут: доти опис
-    # казав «одне з питань анкети», коли анкети нема, а поле вже стояло в «Розширених вимірах»
-    "her_foot_length_unknown": "the code does not know her foot length; she can enter it herself: "
-                               + _ЇВ.де_ввести_en("довжина_стопи_мм"),
-    "her_head_girth_unknown": "the code does not know her head girth; she can enter it herself: "
-                              + _ЇВ.де_ввести_en("голова_см"),
     "her_pupil_distance_unknown": "the code does not know the distance between her pupils",
     "her_wrist_girth_unknown": "the code does not know her wrist girth",
     "her_palm_girth_unknown": "the code does not know her palm girth",
@@ -2222,7 +2214,8 @@ def _опис_keep_by():
                                                 "another item. No repair",
     "outfit_value_flat": "the large items of the outfit (tops, bottoms, dresses, sets, outer layers) are close "
                          "in lightness and share one surface texture, so the outfit may read flat "
-                         "(values: surface — the surface texture code). Close means that the typical lightness of "
+                         "(values: surface — the shared texture code; smooth when none of them has a relief that "
+                         "reads in the overall view, whatever its record calls the surface). Close means that the typical lightness of "
                          "the recorded colour names differs by less than one step, 10 on the L* scale. This is "
                          "advice, not a limit: if she or you want it so, keep it. Texture variation rescues one "
                          "lightness level. Not said when one level is the intent: a longer line is her priority of "
@@ -2272,8 +2265,9 @@ def _опис_keep_by():
                                      "Describe how close the colours are in lightness in this outfit",
     "outfit_tonal_texture_uniform": "the colour scheme chosen for the day is tonal, where texture variation is "
                                     "obligatory, and all the large items of the outfit share one surface texture "
-                                    "by their records (values: scheme — scheme code, surface — the surface "
-                                    "texture code). Said only when every large item's record names one texture. "
+                                    "by their records (values: scheme — scheme code, surface — the shared "
+                                    "texture code; smooth when none of them has a relief that reads in the overall "
+                                    "view, whatever its record calls the surface). Said only when every large item's record names one texture. "
                                     "Repair: for an item named, items for the same place of another texture, "
                                     "each already tried in this outfit; taking one is your choice",
     "outfit_neutrals_cross_family_no_step": "the items named are neutrals of different families — one warm (camel, "
@@ -3729,8 +3723,6 @@ if _спільні:
 # кожне правило пункту стоїть у його визначенні). Імена пунктів українською лишаються в
 # обʼєкті коду — для звіту власника (`чекліст_вердикту`).
 _ОПИСИ_КЛІТИНОК = {
-    "event_role_known": ("зрозуміла твоя роль на цій події",
-                         'the role she named at this event is known'),
     "companion_formality_known": ("зрозуміло, наскільки ошатно вдягнеться твоя компанія",
                                   'the companion formalness level from her words is known'),
     "occasion_season_known": ("відома пора року для цієї нагоди",
@@ -3743,8 +3735,6 @@ _ОПИСИ_КЛІТИНОК = {
                               'whether she declared a column of one colour is known'),
     "direct_sun_heat": ("доведеться бути під прямим сонцем",
                         "direct sunlight is known before judging dark close-fitting garments (K-WEA-03)"),
-    "host_context_known": ("нагода вимагає врахувати господарів чи особливу відповідальність",
-                           "whether the event has a host or stakes is known before applying risk asymmetry (K-KOH-07)"),
     "creative_environment_known": ("середовище дає простір для сміливішого образу",
                                    "whether the environment is creative is known before inverting risk asymmetry (K-KOH-07)"),
     # надлишок (K-SYS-08)
@@ -3818,8 +3808,6 @@ _ОПИСИ_КЛІТИНОК = {
                                "the price is divided by the combinations the item enters (K-PRC-01)"),
     "repairable_shoes": ("взуття можна ремонтувати й довше носити",
                          "repairability lengthens the price denominator of the shoes (K-PRC-02)"),
-    "refusal_reason_physical": ("є конкретна причина, через яку річ не підходить",
-                                "a physical reason for a refusal is named, not reduced to taste (K-END-02)"),
     "glasses_in_chroma": ("колір оправи врівноважений іншими кольорами образу",
                           "glasses frames count in the chroma budget as a permanent colour near the face "
                           "(K-FCE-04)"),
@@ -3843,7 +3831,7 @@ _ОПИСИ_КЛІТИНОК = {
 ТЕМИ_КЛІТИНОК = {код: тема for код, (тема, _) in _ОПИСИ_КЛІТИНОК.items()}
 # ід пункту (`суд_чеклісти.ЧЕКЛІСТ_*`, перше поле) → код. Ід унікальні через усі чотири списки;
 # «K-CLR-02» — пункт контрасту біля обличчя, який оцінка образу додає до них сама (ВМ-3б).
-ЧЕКЛІСТ_КОДИ = {24: 'event_role_known', 25: 'companion_formality_known', 26: 'occasion_season_known', 28: 'life_transition_known', 30: 'matching_opaque_tights_known', 31: 'declared_column_known', 22: "host_context_known", 23: "creative_environment_known", 21: "direct_sun_heat", 1: "chroma_budget", 2: "single_focus", 3: "lightness_steps",
+ЧЕКЛІСТ_КОДИ = {25: 'companion_formality_known', 26: 'occasion_season_known', 28: 'life_transition_known', 30: 'matching_opaque_tights_known', 31: 'declared_column_known', 23: "creative_environment_known", 21: "direct_sun_heat", 1: "chroma_budget", 2: "single_focus", 3: "lightness_steps",
     5: "formality_spread", 6: "shine_budget", 7: "print_budget", 8: "layering_depth", 9: "accent_echo",
     11: "hem_off_widest_point", 12: "one_metal", 13: "genre_dominant",
     17: "layer_hems_apart", 18: "repairs_not_opposed", 20: "neutrals_tone_or_step", "B2": "not_median_choice",
@@ -3852,7 +3840,7 @@ _ОПИСИ_КЛІТИНОК = {
     "P2": "colours_in_her_pairings", "P3": "print_dominant_hers", "P4": "off_palette_has_carrier",
     "P5": "grey_hair_eyes_lead", "P7": "face_colour_eye_side",
     "P8": "scheme_chosen", "P9": "soft_palette_drama_by_lightness", "A5": "necklace_off_neckline",
-    "A7": "price_per_combinations", "A8": "repairable_shoes", "A9": "refusal_reason_physical",
+    "A7": "price_per_combinations", "A8": "repairable_shoes",
     "A10": "glasses_in_chroma", "A11": "jewelry_kind_asked", "A12": "accent_surfaces_differ",
     "A13": "weather_withstood", "A14": "metal_is_surface", "K-CLR-02": "face_contrast"}
 _спільні = set(ПУНКТИ_ЧЕКЛІСТА) & set(ЗАЯВИ)
@@ -4311,7 +4299,7 @@ def визначення_заяв(коди):
 # («дві нейтралі однієї світлоти», «шум світлоти фото», «форма образу без цілі»): у записах стенда й мосту офлайн
 # до неї доходили 43 коди цього виду, з них 24 — такі. Тепер у рядку «неперевіреного» жінці лишається лише заява звідси: те,
 # що вона бачить на своїй речі (колір і крій зі слова крамниці проти фото, підошва на льоду, склад проти солі,
-# довгий поділ у дощ, колір для трауру лише зі слова) чи дасть сама (спосіб носіння, її мірки й розмір). Кожна інша
+# довгий поділ у дощ, колір для трауру лише зі слова) чи дасть сама (спосіб носіння). Кожна інша
 # заява цього виду — журналу (звіт власника), хоч би хто її не вписав: нове правило зі службовим визначенням до
 # неї не дійде, доки його заяву не вписали сюди її словами. Решта видів повідомлень — як були.
 ЇЙ_У_НЕПЕРЕВІРЕНОМУ = frozenset((
@@ -4320,7 +4308,6 @@ def визначення_заяв(коди):
     "cut_not_declared_assumed_regular", "cut_from_photo_shop_differs", "cut_from_shop_photo_differs",
     "sole_grip_unknown_ice", "outer_composition_unknown_salt", "long_hem_rain_ground_unknown",
     "wear_way_not_chosen", "scarf_near_face_way_unknown",
-    "her_foot_length_unknown", "her_head_girth_unknown", "shoe_size_not_checked", "hat_size_not_checked",
     # час на ногах (години події, хвилини пішки) і поверхню вона називає сама: без них ціна каблука — питання
     # K-END-01, і воно — їй, а не журналу (дошка 16281, 16257; рішення менеджера 17.11)
     "wear_cost_no_duration", "wear_cost_no_duration_surface",

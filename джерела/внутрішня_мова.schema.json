@@ -7554,14 +7554,6 @@
           "description": "the cards do not carry the toe shape of shoes, so the code does not know how it changes the pair's dressiness"
          },
          {
-          "const": "shoe_size_not_checked",
-          "description": "the code did not check the pair's size against her foot (values: item — the item: item_id, kind and colour codes)"
-         },
-         {
-          "const": "hat_size_not_checked",
-          "description": "the code did not check the hat's size against her head (values: item — the item: item_id, kind and colour codes)"
-         },
-         {
           "const": "frame_size_not_checked",
           "description": "the code did not check the frame's size against her face (values: item — the item: item_id, kind and colour codes)"
          },
@@ -7572,14 +7564,6 @@
          {
           "const": "glove_size_not_checked",
           "description": "the code did not check the gloves' size against her palm (values: item — the item: item_id, kind and colour codes)"
-         },
-         {
-          "const": "her_foot_length_unknown",
-          "description": "the code does not know her foot length; she can enter it herself: tab \"Profile\", row \"Extended measurements\", field \"Foot length\" (mm)"
-         },
-         {
-          "const": "her_head_girth_unknown",
-          "description": "the code does not know her head girth; she can enter it herself: tab \"Profile\", row \"Extended measurements\", field \"Head girth\" (cm)"
          },
          {
           "const": "her_pupil_distance_unknown",
@@ -8331,7 +8315,7 @@
          },
          {
           "const": "outfit_value_flat",
-          "description": "the large items of the outfit (tops, bottoms, dresses, sets, outer layers) are close in lightness and share one surface texture, so the outfit may read flat (values: surface — the surface texture code). Close means that the typical lightness of the recorded colour names differs by less than one step, 10 on the L* scale. This is advice, not a limit: if she or you want it so, keep it. Texture variation rescues one lightness level. Not said when one level is the intent: a longer line is her priority of the day, the scheme of the day is tonal, or every large item is black. A record without a colour name or an addition from outside the catalogue keeps it unsaid. Repair: for an item named, items for the same place that surely remove it, each already tried in this outfit; taking one is your choice"
+          "description": "the large items of the outfit (tops, bottoms, dresses, sets, outer layers) are close in lightness and share one surface texture, so the outfit may read flat (values: surface — the shared texture code; smooth when none of them has a relief that reads in the overall view, whatever its record calls the surface). Close means that the typical lightness of the recorded colour names differs by less than one step, 10 on the L* scale. This is advice, not a limit: if she or you want it so, keep it. Texture variation rescues one lightness level. Not said when one level is the intent: a longer line is her priority of the day, the scheme of the day is tonal, or every large item is black. A record without a colour name or an addition from outside the catalogue keeps it unsaid. Repair: for an item named, items for the same place that surely remove it, each already tried in this outfit; taking one is your choice"
          },
          {
           "const": "outfit_value_scattered",
@@ -8367,7 +8351,7 @@
          },
          {
           "const": "outfit_tonal_texture_uniform",
-          "description": "the colour scheme chosen for the day is tonal, where texture variation is obligatory, and all the large items of the outfit share one surface texture by their records (values: scheme — scheme code, surface — the surface texture code). Said only when every large item's record names one texture. Repair: for an item named, items for the same place of another texture, each already tried in this outfit; taking one is your choice"
+          "description": "the colour scheme chosen for the day is tonal, where texture variation is obligatory, and all the large items of the outfit share one surface texture by their records (values: scheme — scheme code, surface — the shared texture code; smooth when none of them has a relief that reads in the overall view, whatever its record calls the surface). Said only when every large item's record names one texture. Repair: for an item named, items for the same place of another texture, each already tried in this outfit; taking one is your choice"
          },
          {
           "const": "outfit_neutrals_cross_family_no_step",
@@ -10626,10 +10610,6 @@
           "description": "a typology label used as a MECHANISM rather than a vocabulary bridge. Instead: the bridge translated into axes — the label outside, the axes inside"
          },
          {
-          "const": "event_role_known",
-          "description": "the role she named at this event is known"
-         },
-         {
           "const": "companion_formality_known",
           "description": "the companion formalness level from her words is known"
          },
@@ -10652,10 +10632,6 @@
          {
           "const": "direct_sun_heat",
           "description": "direct sunlight is known before judging dark close-fitting garments (K-WEA-03)"
-         },
-         {
-          "const": "host_context_known",
-          "description": "whether the event has a host or stakes is known before applying risk asymmetry (K-KOH-07)"
          },
          {
           "const": "creative_environment_known",
@@ -10780,10 +10756,6 @@
          {
           "const": "repairable_shoes",
           "description": "repairability lengthens the price denominator of the shoes (K-PRC-02)"
-         },
-         {
-          "const": "refusal_reason_physical",
-          "description": "a physical reason for a refusal is named, not reduced to taste (K-END-02)"
          },
          {
           "const": "glasses_in_chroma",
