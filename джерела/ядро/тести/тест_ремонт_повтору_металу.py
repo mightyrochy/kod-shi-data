@@ -78,10 +78,9 @@ class ПовторМеталуВШтатномуСуді(TestCase):
         self.assertEqual((дані["rule"], дані["id"], tuple(дані["items"])), ("K-CRA-07", заява.ід, заява.речі))
         self.assertEqual(дані["values"], заява.значення["факти"])
         self.assertEqual(карткова["речі"], tuple(кандидати.записи[н].ід for н in заява.речі))
-        текст = межа.факти[межа.реєстр[заява.ід]]["label"]
-        self.assertEqual(текст, карткова["для_неї"])
-        self.assertIn("цієї речі", текст.lower())
-        self.assertIn("не повторюється", текст.lower())
+        # суд і ремонт знахідку мають, а картка про неї мовчить: оцінка складу без дії (#6778)
+        self.assertNotIn("для_неї", карткова)
+        self.assertNotIn(заява.ід, межа.реєстр)
         рядки = вхід["fixes"][дані["repair_ref"]] if "repair_ref" in дані else дані.get("repair")
         return заява.речі, tuple((р["item"], tuple(р["options"])) for р in рядки or ())
 

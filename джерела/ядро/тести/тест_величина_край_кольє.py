@@ -58,7 +58,8 @@ class КрайКольєОбразу(unittest.TestCase):
         self.assertNotIsInstance(опис, Збій)
         тіло = json.loads(опис.модель["messages"][0]["content"])
         self.assertTrue(тіло["task"]["statement_codes"][_КОД])
-        self.assertTrue(картка.слова_знахідки(_КОД, заява.значення["факти"]))
+        # дії в збігу країв нема: картка про нього мовчить (#6778)
+        self.assertIsNone(картка.слова_знахідки(_КОД, заява.значення["факти"]))
 
     def test_розділені_краї_записаного_образу_і_схований_край_мовчать(self):
         self.assertEqual(self._заяви(self.записані)[1], [])
