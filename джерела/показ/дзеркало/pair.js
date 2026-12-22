@@ -201,7 +201,9 @@ window.createMirrorPair = function(R) {
   function bindPiecePhotos(root,pieces,card,named=true){
     root.querySelectorAll('[data-pair-piece-photo]').forEach(img=>{
       const p=pieces[Number(img.dataset.pairPiecePhoto)];if(!p)return;
-      підставитиКадрПлитки(img,p);
+      if(named){підставитиКадрПлитки(img,p);return;}
+      // Поки кадр вантажиться, місце порожнє; напис стає окремим рядком лише коли ряд кадрів вичерпано.
+      підставитиКадр(img,p,()=>{const none=document.createElement('div');none.textContent='Фото недоступне';img.replaceWith(none);});
     });
   }
   /* Назва речі в рядку діалогу вже є в його заголовку: з розмітки картки лишаються ціна, крамниця й пояснення; посилання

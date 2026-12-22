@@ -4412,9 +4412,7 @@ async function звіритиРедакціюВидалення(){
     }
     плитки[0].click();
     {const лист=d.getElementById('mirror-sheet'),назва=плитки[0].getAttribute('aria-label'),копія=лист.cloneNode(true);
-     /* `.назва-плитки` — назва на місці кадру, поки він не відкрився (#6458); коли кадр є, її нема, тож рахуємо без неї. */
-     копія.querySelectorAll('.назва-плитки').forEach(н=>н.remove());
-     тест('діалог речі: назва стоїть один раз — заголовком, не тричі підряд (без назви на місці кадру, що ще не відкрився)',
+     тест('діалог речі: назва стоїть один раз — заголовком, і поки кадр вантажиться',
        копія.textContent.split(назва).length-1===1&&!лист.querySelector('.pair-piece-detail img[alt]:not([alt=""])'),копія.textContent);}
     w.MirrorRoom.close();
     /* Заміна з діалогу — виклик `замінитиРічП(поз, ід)`, а не клік по прихованій кнопці: у виклик лягає позиція картки,
@@ -4502,9 +4500,26 @@ async function звіритиРедакціюВидалення(){
     тест('усі кадри мертві — кадр іде, назва лишається: плитка не порожня',
       !плитки[1].querySelector('img')&&текстПлитки(плитки[1])==='Чорна сумка', плитки[1].innerHTML);
     host.querySelectorAll('[data-ux=pair-piece]')[2].click();
-    тест('діалог речі без кадру показує назву річчю, а не порожнє поле',
-      d.getElementById('mirror-sheet-title').textContent==='Теплі колготки'&&!d.querySelector('#mirror-sheet-content img'),
-      d.getElementById('mirror-sheet-content').innerHTML.slice(0,300));
+    const вміст=d.getElementById('mirror-sheet-content');
+    const недоступне=()=>[...вміст.querySelectorAll('.pair-piece-detail>div')].some(н=>н.textContent==='Фото недоступне');
+    тест('діалог речі без кадру: назва заголовком, на місці кадру — «Фото недоступне» окремим рядком',
+      d.getElementById('mirror-sheet-title').textContent==='Теплі колготки'&&!вміст.querySelector('img')&&недоступне()
+      &&!вміст.textContent.includes('Теплі колготки'),вміст.innerHTML.slice(0,300));
+    w.MirrorRoom.close();
+    плитки[1].click();
+    const великий=вміст.querySelector('img');
+    тест('діалог: кадр вантажиться — на його місці без слів',
+      !!великий&&!недоступне()&&!вміст.textContent.includes('Чорна сумка'),вміст.innerHTML.slice(0,300));
+    Object.defineProperty(великий,'naturalWidth',{value:900,configurable:true});
+    Object.defineProperty(великий,'complete',{value:true,configurable:true});
+    великий.dispatchEvent(new w.Event('load'));
+    тест('діалог: кадр відкрився — він є, напису нема',великий.isConnected&&!недоступне()&&!вміст.textContent.includes('Чорна сумка'),вміст.innerHTML.slice(0,300));
+    w.MirrorRoom.close();
+    плитки[1].click();
+    {const і=вміст.querySelector('img');for(let n=0;n<2;n++)і.dispatchEvent(new w.Event('error'));}
+    тест('діалог: кадр не відкрився — «Фото недоступне» без назви',
+      !вміст.querySelector('img')&&недоступне()&&!вміст.textContent.includes('Чорна сумка'),вміст.innerHTML.slice(0,300));
+    тест('…а на плитці розвороту назва як була',текстПлитки(плитки[1])==='Чорна сумка',плитки[1].innerHTML);
     w.MirrorRoom.close();
     тест('без винятків',помилки.length===0,помилки);
     дом.window.close();
