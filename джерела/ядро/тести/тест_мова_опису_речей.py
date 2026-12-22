@@ -56,7 +56,12 @@ class МоваОписуРечей(TestCase):
             for ф in речі:
                 with self.subTest(річ=ф["label"]):
                     self.assertIsNone(_ЛАТИНКА.search(ф["label"]), ф)
-                    self.assertIsNone(_ЛАТИНКА.search(ф["details"]), ф)
+            # опис речі — окремий факт вигляду (#6412)
+            описи = [ф for ф in факти.values() if ф.get("field") == "details"]
+            self.assertEqual(len(описи), len(речі))
+            for ф in описи:
+                with self.subTest(опис=ф["value"]):
+                    self.assertIsNone(_ЛАТИНКА.search(ф["value"]), ф)
 
     def test_перелік_пише_мовою_тексту_картки(self):
         з = запит.запит_без_коду("перелік", 4, 7, ситуації.ситуація("с8"), _ПРОФІЛЬ, опис=_ЗАПИС["проза"],

@@ -112,3 +112,12 @@ function почитиДіюП(ключ, назва){
 }
 function чиннаДіяП(ключ){ return ДІЇ_П.get(ключ) || null; }
 function скасуватиДіюП(ключ){ const д = ДІЇ_П.get(ключ); return !!(д && д.скасувати()); }
+
+/* ДАТА ЖІНЦІ — словами: «22 грудня», з роком лише коли він не теперішній. Дата без часу — місцевий день, а не UTC;
+   те, що датою не читається, лишається як є. */
+function датаСловамиП(час){
+  const т = String(час || ''), д = new Date(/^\d{4}-\d\d-\d\d$/.test(т) ? т + 'T00:00' : т);
+  if (!т || isNaN(д)) return т;
+  const рік = д.getFullYear() === new Date().getFullYear() ? {} : {year: 'numeric'};
+  return д.toLocaleDateString('uk-UA', {day: 'numeric', month: 'long', ...рік}).replace(/\s*р\.$/, '');
+}

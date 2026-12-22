@@ -206,8 +206,9 @@ class ТретяРіч(unittest.TestCase):
         # без рядків носіння речей під шаром суд не знає, чи їх видно, — мовчить
         self.assertNotIn("outfit_no_third_piece", {к for _, к, _, _ in величини.заяви(адреси, ситуація, речі)})
         сукня = tuple(величини.заяви({"с": 1}, ситуація, [_елемент("с", "сукня", **_БЕЗ_ІНТЕРЕСУ)]))
-        self.assertEqual([(правило, код, номери) for правило, код, номери, _ in сукня],
-                         [("K-SIL-09", "outfit_dress_alone", (1,))])
+        # сама сукня на мінус десять — ще й легша за погоду, хоч би яка тепла
+        self.assertEqual({(правило, код, номери) for правило, код, номери, _ in сукня},
+                         {("K-SIL-09", "outfit_dress_alone", (1,)), ("K-WEA-01", "outfit_lighter_than_weather", (1,))})
         self.assertEqual(картка.слова_знахідки("outfit_dress_alone", {}), величина.СЛОВА["outfit_dress_alone"])
         self.assertFalse({"outfit_no_third_piece", "outfit_dress_alone"} & величини.З_РЕМОНТОМ)
 
@@ -248,6 +249,18 @@ class НамірІЗаняттяДня(unittest.TestCase):
             with self.subTest(факти=факти):
                 self.assertEqual(коди(пара, self._день(**факти)), {"outfit_no_third_piece"})
         self.assertEqual(коди(пара, self._день(мета="express")), {"outfit_no_third_piece"})
+
+    def test_названий_мінімалізм_третьої_речі_не_просить(self):
+        """K-CRA-01 BREAKS «deliberate minimalism» — на записах каталогу."""
+        from dataclasses import replace
+        from ядро.тести.тест_слова_нагода import _з_каталогу
+
+        речі = tuple(map(_з_каталогу, ("ж-04516@stolyarchuk.com.ua", "ж-02205@cooshwear.com", "ж-08678@attico.ua")))
+        хоче = lambda стиль: replace(self._день(), бажання=({"source": "wishes", "her_wish": {"register": (стиль,)}},))
+        коди = lambda д: {к for к, *_ in величина.причини(речі, д)[0]}
+        self.assertEqual(коди(self._день()), {"outfit_no_third_piece"})
+        self.assertEqual(коди(хоче("classic")), {"outfit_no_third_piece"})
+        self.assertEqual(коди(хоче("minimalism")), set())
 
     def test_помітний_намір_знімає_кілька_фокусів(self):
         from ядро.величини import фокус

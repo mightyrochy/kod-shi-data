@@ -6,6 +6,7 @@ from unittest import TestCase
 from міст_оцінка import оцінка
 from річ_з_фото import промпт_фото
 from ядро import ситуація
+from ядро.оцінка_фото import слова_знахідки
 
 
 ДАТА = "2026-12-12"
@@ -30,38 +31,29 @@ class ВидимістьПодолуФото(TestCase):
         return json.loads(оцінка({"крок": "суд", "дата": ДАТА, "сценарій_ситуації": день.в_json(), "речі": [річ]}))
 
     def _заяви(self, річ):
-        return [(з["code"], з["item_ids"], з["values"]) for рядок in self._суд(річ)["суд"]["findings"]
-                if рядок["правило"] == "K-FIT-03" for з in рядок["заяви"]]
+        return [(з["код"], з["речі"], з["значення"]["факти"]) for з in self._суд(річ)["суд"]["заяви"]
+                if з["правило"] == "K-FIT-03"]
 
     def test_видимість_подолу_запитує_лише_оцінка(self):
         фото = [{"ід": "ф1"}]
         промпт = json.loads(json.loads(оцінка({"крок": "речі_промпт", "фото": фото}))["промпт"])
         self.assertEqual(промпт["answer_schema"]["items"][0]["hem_visible"], "<yes | no | unknown>")
-        self.assertNotIn("body_evidence", промпт["answer_schema"]["items"][0])
-        for поля in ({}, {"підпис": "сукня"}):
-            with self.subTest(поля=поля):
-                промпт = json.loads(промпт_фото(фото, **поля))
-                self.assertCountEqual(промпт["answer_schema"]["items"][0],
-                                      ("photo", "description", "name", "slot", "kind", "owner", "frame", "body_evidence"))
+        промпт = json.loads(промпт_фото(фото))
+        self.assertCountEqual(промпт["answer_schema"]["items"][0],
+                              ("photo", "description", "name", "slot", "kind", "owner", "frame"))
 
     def test_бачений_поділ_дає_заяву_про_сукню_на_фото(self):
         річ = self._розпізнати({"hem_visible": "yes"})
         self.assertEqual(річ["hem_visible"], "yes")
         self.assertEqual(self._заяви(річ), [(ПОДІЛ, ["ф1"], {"zones": ["legs"]})])
 
-    def test_заява_й_клітинка_в_запиті_оцінки_повязані(self):
+    def test_бачений_поділ_доходить_до_запиту_словами_про_сукню(self):
         суд = self._суд(self._розпізнати({"hem_visible": "yes"}))
-        промпт = json.loads(json.loads(оцінка({"крок": "оцінка_промпт", "суд": суд}))["промпт"])
-        факти = промпт["facts"]
-        знахідка, = (ф for ф in факти.values() if ф.get("rule") == "K-FIT-03")
-        заява, = знахідка["statements"]
-        self.assertEqual((заява["code"], заява["values"]), (ПОДІЛ, {"zones": ["legs"]}))
-        self.assertEqual(знахідка["items"], [промпт["items"][0]["id"]])
-        self.assertEqual(заява["item_ids"], знахідка["items"])
-        self.assertNotIn("what", знахідка)
-        клітинка, = знахідка["because"]
-        self.assertEqual(знахідка["checklist"], [клітинка])
-        self.assertEqual((факти[клітинка]["point"], факти[клітинка]["state"]), ("hem_off_widest_point", "failed"))
+        факти = json.loads(json.loads(оцінка({"крок": "оцінка_промпт", "суд": суд}))["промпт"])["facts"]
+        сукня, = (н for н, ф in факти.items() if ф["state"] == "item")
+        слова = слова_знахідки(ПОДІЛ, {"zones": ["legs"]})
+        self.assertTrue(слова)
+        self.assertEqual([ф["items"] for ф in факти.values() if ф.get("label") == слова], [[сукня]])
 
     def test_відомі_річ_і_довжина_не_засвідчують_видимості_подолу(self):
         for ознаки, видимість in (({}, None), ({"hem_visible": "no"}, "no"),

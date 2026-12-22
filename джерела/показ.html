@@ -42,10 +42,6 @@
     <button type="button" class="pair-directory" data-ux="features">Можливості</button>
    </nav>
    <div id="mirror-heading" class="studio-heading"></div>
-   <div id="pair-profile-finish" hidden>
-    <button type="button" class="studio-primary" data-ux="pair-profile-done" aria-describedby="pair-profile-missing">Зберегти й продовжити</button>
-    <p id="pair-profile-missing" role="status"></p>
-   </div>
    <div id="pair-scene"></div>
    <div id="mirror-occasions" tabindex="-1" hidden>
     <h2 class="studio-prompt"><span id="mirror-prompt-mark" aria-hidden="true"></span>Куди збираємось?</h2>
@@ -53,7 +49,6 @@
     <div id="pair-case-next" class="pair-actions"></div>
    </div>
    <div id="pair-feedback" hidden>
-    <div class="увага" id="сц-увага" hidden></div>
     <div class="статус" id="зб-питання" role="status" hidden>Куди ти йдеш? Обери нагоду — і я зберу образи.</div>
     <div class="статус" id="зб-статус" role="status" aria-live="polite" aria-atomic="true"></div>
    </div>
@@ -83,7 +78,7 @@
     <div class="слот-зріст" id="ф-зріст"></div>
   </div>
   <div class="підпис-фото"><span>На повний зріст — для приміряння</span><span>Портрет — для кольорів</span></div>
-  <p class="підказка" id="ф-підказка-портрета">Щойно додаси портрет, кольори зчитаються самі.<span class="лише-старт"> Без портрета обери свої барви нижче, у «Твоїх кольорах».</span></p>
+  <p class="підказка" id="ф-підказка-портрета">Для портрета стань до вікна вдень, лампу вимкни. Щойно додаси його, кольори зчитаються самі.<span class="лише-старт"> Без портрета обери свої барви нижче, у «Твоїх кольорах».</span></p>
   </div>
   </div>
 
@@ -92,6 +87,7 @@
     <p class="підказка" id="кол-підказка"></p>
     <div id="кол-свотчі"></div>
     <div id="кол-колорит"></div>
+    <p class="підказка" id="кол-світло" hidden>Перезніми портрет при вікні, щоб світло падало на обличчя рівно: тінь чи колір лампи змінює те, що видно.</p>
     <div class="статус" id="кол-стан"></div>
     <div class="ряд"><button id="кол-зчитати" class="тихо" type="button">Зчитати кольори з портрета</button> <button id="кол-повтор" class="тихо" type="button" hidden>Повторити читання кольорів</button></div>
     <details class="розкривач" id="кол-інший-шлях">
@@ -120,9 +116,9 @@
 <section id="е-лице" class="екран">
   <div class="вступ">
     <h1>Що тобі <em>до лиця.</em></h1>
-    <p>З яким полем обличчя живіше? Правильної відповіді нема — є твоя. Можна пропустити й повернутись пізніше.</p>
   </div>
   <div id="др-блок">
+    <p class="підказка">Обирай те, біля чого шкіра рівніша і спершу видно обличчя, а не колір.</p>
     <!-- Якщо знімка нема, жінка, яка взяла кольори через
          чат-помічник, портрета в застосунку не має. Текст пише малювач `драп` (`екран/драп.js`). -->
     <div id="др-нема" class="порожньо-текст"></div>
@@ -180,7 +176,7 @@
       <label><span>Довжина стопи</span><input type="number" id="мр-стопа" inputmode="numeric" placeholder="напр. 245"><b>мм</b>
         <i>стоячи, від пʼятки до найдовшого пальця</i></label>
       <label><span>Обхват голови</span><input type="number" id="мр-голова" inputmode="numeric" placeholder="напр. 56"><b>см</b>
-        <i>приблизно на дюйм вище брів, через потиличну кістку</i></label>
+        <i>на 2–3 см вище брів, через потиличну кістку</i></label>
     </div>
   </details>
 
@@ -189,7 +185,7 @@
   <div class="розділ лише-профіль" id="пф-блок">
     <h2>Налаштування</h2>
     <label class="поле" for="пф-вибір"><span>Чий це профіль</span><select id="пф-вибір"></select></label>
-    <p class="підказка">На одному телефоні може бути кілька людей — у кожної свої фото, обміри й сценарії.</p>
+    <p class="підказка">На одному телефоні може бути кілька людей — у кожної свої фото, обміри й нагоди.</p>
     <div class="ряд"><button class="тихо" id="пф-новий" type="button">Новий профіль</button></div>
   </div>
 </section>
@@ -217,13 +213,9 @@
   </div>
   <div class="мітка">Налаштування</div>
   <div class="список">
-    <button type="button" class="рядок" data-аркуш="пф-блок" data-назва="Налаштування"><span class="н"><b>Люди на цьому телефоні</b><small>кожна зі своїми фото й сценаріями</small></span><span class="прев" id="ог-налаштування"></span></button>
-  </div>
-<details class="заява" id="журнал">
-  <summary>
-    <h3>Вердикти на цьому телефоні<span id="ж-ліч"></span></h3>
-    <p>Відкрий, щоб зберегти їх файлом або скопіювати.</p>
-  </summary>
+    <button type="button" class="рядок" data-аркуш="пф-блок" data-назва="Налаштування"><span class="н"><b>Люди на цьому телефоні</b><small>кожна зі своїми фото й нагодами</small></span><span class="прев" id="ог-налаштування"></span></button>
+  <details id="журнал">
+  <summary class="рядок"><span class="н"><b>Вердикти на цьому телефоні</b><small>зберегти файлом або скопіювати</small></span><span class="прев" id="ж-ліч"></span></summary>
   <div id="ж-список" class="статус"></div>
   <div class="ряд">
     <button class="тихо" id="ж-файл" type="button">Зберегти всі вердикти файлом</button>
@@ -251,6 +243,7 @@
   <div class="статус" id="ж-стан"></div>
   <pre id="ж-пакет" style="display:none"></pre>
 </details>
+  </div>
 </section>
 
 <!-- ── СЦЕНАРІЙ — картка-носій (`#сц-картка`) стоїть схованою: у ній живуть значення полів нагоди й редактори, які
@@ -265,7 +258,7 @@
        переїжджають в аркуш. Дія «Зібрати образи» — всередині картки: при тому,
        до чого належить. -->
   <div class="паспорт" id="сц-картка" hidden>
-    <div class="пс-шапка"><b id="сц-назва">Новий сценарій</b><small id="сц-назва-стан"></small></div>
+    <div class="пс-шапка"><b id="сц-назва">Нова нагода</b><small id="сц-назва-стан"></small></div>
 
     <!-- ЗАПИСАНЕ: рядки з переліку полів запису (малювач `записане-її`): дорога, час на ногах, рух, місяць, година…
          й «Не записано» — її слова, яких код не взяв у жодне поле. Нема що показати — нема рядків. -->
@@ -378,11 +371,11 @@
 
   <!-- форма збереження живе тут схованою і відкривається аркушем знизу -->
   <div class="сц-збер" id="сц-збер-форма" hidden>
-    <label class="поле" for="сц-назва-поле"><span>Назва сценарію</span></label>
+    <label class="поле" for="сц-назва-поле"><span>Назва нагоди</span></label>
     <input type="text" id="сц-назва-поле" placeholder="Назва нагоди">
     <div class="ряд">
       <button class="мал" id="сц-збер-оновити" type="button">Оновити</button>
-      <button class="мал тихо" id="сц-збер-новий" type="button">Зберегти як новий</button>
+      <button class="мал тихо" id="сц-збер-новий" type="button">Зберегти як нову</button>
       <button class="текст" id="сц-збер-скасувати" type="button">скасувати</button>
     </div>
     <div class="статус" id="сц-збер-стан"></div>
@@ -396,11 +389,10 @@
     <h1>Палітра образу.</h1>
     <p id="пал-вступ">Основа — головний колір, на якому стоїть образ. Не знаєш — лиши «хай обере стилістка».</p>
   </div>
-  <!-- готові палітри (ядро, `палітри.готові`) → взята із замінами → увесь вибір -->
+  <!-- готові палітри (ядро, `палітри.готові`; під взятою — `#пал-взята` із замінами) → увесь вибір -->
   <div id="пал-готові" hidden>
     <div id="пал-перелік"></div>
     <div id="пал-брак" hidden><p class="підказка" id="пал-брак-текст"></p><button class="тихо" id="пал-брак-профіль" type="button">Додати в профілі</button></div>
-    <div id="пал-взята"></div>
   </div>
   <div id="mirror-my-colors"></div>
   <div id="пал-картка">
@@ -462,19 +454,19 @@
 <!-- ── ЗБЕРЕЖЕНІ СЦЕНАРІЇ — підекран сценарію. ───────────────────────────── -->
 <section id="е-сценарії" class="екран">
   <div class="вступ">
-    <h1>Збережені сценарії.</h1>
-    <p>Тапни, щоб відкрити: змінити, зберегти як новий або зібрати образи знову.</p>
+    <h1>Збережені нагоди.</h1>
+    <p>Тапни, щоб відкрити: змінити, зберегти як нову або зібрати образи знову.</p>
   </div>
   <div id="сцн-список"></div>
   <div class="статус" id="сцн-стан"></div>
-  <div class="ряд"><button class="тихо" id="сцн-новий" type="button">Новий сценарій</button></div>
+  <div class="ряд"><button class="тихо" id="сцн-новий" type="button">Нова нагода</button></div>
 </section>
 
 <!-- ── ВИМАЛЬОВУЄТЬСЯ ───────────────────────────────────────────────────── -->
 <section id="е-очікування" class="екран">
   <div class="вступ">
     <h1>Тчеться<br>твій образ.</h1>
-    <p id="оч-текст">Перебираємо тисячі речей з українських крамниць.</p>
+    <p id="оч-текст">Перебираю тисячі речей з українських крамниць.</p>
     <p class="підказка" id="оч-зараз"></p>
   </div>
   <div id="mirror-making"></div>
@@ -492,12 +484,6 @@
     <p class="підказка" id="обр-межі" style="display:none"></p>
     <!-- ЩО ВОНА ВІДХИЛИЛА ДОТИКОМ І ЯК ЦЕ ПОВЕРНУТИ -->
     <p class="підказка" id="обр-не-ця" style="display:none"><span id="обр-не-ця-текст"></span><button class="текст" id="обр-не-ця-повернути" type="button">Повернути всі</button></p>
-    <div class="дії-образів">
-      <button class="текст" id="обр-змінити" type="button">Змінити сценарій</button>
-      <button class="текст" id="зб-пуск" type="button">Зібрати ще раз</button>
-      <button class="текст" id="до-бібліотеки" type="button">Усі образи ›</button>
-      <button class="текст" id="обр-сценарій" type="button" style="display:none">Відкрити сценарій цього образу</button>
-    </div>
   </div>
   <div class="пейджер" id="пейджер" hidden>
     <button type="button" class="тихо" id="пж-назад" data-крок="-1" aria-label="Попередній образ">‹</button>
@@ -506,9 +492,15 @@
   </div>
   <div id="картки"></div>
   <div class="пейджер" id="пейджер-низ" hidden>
-    <button type="button" class="тихо" id="пж-низ-назад" data-крок="-1" aria-label="Попередній образ">‹ попередній</button>
+    <button type="button" class="тихо" id="пж-низ-назад" data-крок="-1" aria-label="Попередній образ">‹</button>
     <span class="пж-лічба"><span class="пж-н">1 / 4</span><span class="пж-оц"></span><span class="пж-запис" role="status"></span></span>
-    <button type="button" class="тихо" id="пж-низ-далі" data-крок="1" aria-label="Наступний образ">наступний ›</button>
+    <button type="button" class="тихо" id="пж-низ-далі" data-крок="1" aria-label="Наступний образ">›</button>
+  </div>
+  <div class="дії-образів">
+    <button class="текст" id="обр-змінити" type="button">Змінити нагоду</button>
+    <button class="текст" id="зб-пуск" type="button">Зібрати ще раз</button>
+    <button class="текст" id="до-бібліотеки" type="button">Усі образи ›</button>
+    <button class="текст" id="обр-сценарій" type="button" style="display:none">Відкрити нагоду цього образу</button>
   </div>
 </section>
 
@@ -524,6 +516,10 @@
 </section>
 
 
+
+<!-- ЧОГО БРАКУЄ, ЩОБ ПОРАХУВАТИ: аркуш «попроситиПрофільП» (`екран/профіль.js`) кладе сюди рядок «навіщо» й лише ті
+     блоки профілю, яких бракує, а закрившись — повертає їх на місця. -->
+<div id="пр-брак" hidden><p id="пр-брак-навіщо"></p></div>
 
 <div id="зб-оголошення" class="лише-читач" role="status" aria-live="polite" aria-atomic="true"></div>
 <details id="службове">
@@ -551,7 +547,7 @@
    <div class="pair-chat-tools"><button type="button" data-ux="pair-occasion">Нагода</button><button type="button" data-ux="assess">Оцінити вбрання</button><button type="button" data-ux="features">Усі дії</button></div>
    <div id="pair-chat-context" hidden><button type="button" data-ux="context-question"></button></div>
    <div id="mirror-thread" class="studio-thread">
-    <div id="pair-chat-welcome" class="репліка ші" hidden><strong>Привіт, я Люстерко.</strong><p>Допоможу з образом, стилем і користуванням Люстерком. Запитуй.</p></div>
+    <div id="pair-chat-welcome" class="репліка ші" hidden><strong>Привіт, я Люстерко.</strong><p>Розкажи про свій день — і я складу образи з українських крамниць.</p></div>
     <div id="чат-стрічка"></div>
    </div>
   </div>

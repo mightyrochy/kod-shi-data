@@ -1,6 +1,6 @@
 """Правила приймання каталогу, яким реєстр дав «у код» (#6610): кожне — на записаному вході й виході, без моделі й мережі.
 
-Розбір фіду (R-FEED-01…05, R-FP-05), запис речі (R-FP-01, R-FP-02, R-FP-03, R-FP-06, R-ONT-05, K-CUT-00, R-PRN-09a) і добір
+Розбір фіду (R-FEED-01…05, R-FP-05), запис речі (R-FP-02, R-FP-03, K-CUT-00, R-PRN-09a) і добір
 (Т9-6). Тести розбору читають фікстуру YML, записані на диск у тимчасовий файл."""
 import os
 import tempfile
@@ -9,7 +9,8 @@ import xml.etree.ElementTree as ET
 from unittest.mock import patch
 
 import фід_розбір as фід
-from ядро import запис, покриття_запису, пул, річ, ситуація
+import чистка_каталогу
+from ядро import покриття_запису, пул, річ, ситуація
 from ядро.записи_речей import військові_знаки
 from ядро.поняття import НЕВІДОМО, Факт
 from ядро.тести.тест_н2 import _запис
@@ -64,6 +65,14 @@ class РозбірФіду(unittest.TestCase):
         self.assertEqual(фід.наявність_за_схемою("склад", ()), (True, "available=склад"))
         self.assertEqual(фід.наявність_за_схемою(None, [("stock_quantity", "2")])[0], True)
         self.assertEqual(фід.наявність_за_схемою("true", [("stock_quantity", "0")])[0], False)
+
+    def test_R_FEED_01_ключ_на_речах_різних_місць_не_ключ(self):
+        місце = {"1": "сукня", "2": "верх", "3": "сукня", "4": "сукня", "5": None}
+        офери = [{"id": ід, "group_id": ключ, "ключ_гілка": "vendorCode"}
+                 for ід, ключ in (("1", "зріст 175"), ("2", "зріст 175"), ("3", "A-1"), ("4", "A-1"), ("5", "A-1"))]
+        фід.зняти_ключі_різних_місць(офери, lambda о: місце[о["id"]])
+        self.assertEqual([(о["group_id"], фід.вид_ключа(о["ключ_гілка"])) for о in офери],
+                         [("1", "нерозвʼязаний"), ("2", "нерозвʼязаний"), *[("A-1", "явний")] * 3])
 
     def test_R_FEED_01_ключ_групи_за_гілками(self):
         ключі = {ід: (о["group_id"], фід.вид_ключа(о["ключ_гілка"])) for ід, о in self.за_ід.items()}
@@ -124,35 +133,38 @@ class РозбірФіду(unittest.TestCase):
         self.assertEqual(з, {"найглибша": 5, "розподіл": {1: 1, 5: 1}, "понад_референс": ["А / Б / В / Г / Д"]})
 
 
+class МовніВерсіїСторінки(unittest.TestCase):
+    """Дошка 17992: українська й російська сторінки того самого товару стояли в каталозі двома речами."""
+
+    @staticmethod
+    def _зняті(*адреси):
+        """{знята адреса: лишена}: кадри скрізь різні, тож річ упізнає лише адреса."""
+        каталог = _оферта("<offers>%s</offers>" % "".join(
+            '<offer id="%d"><url>https://fromus.ua%s</url><picture>https://fromus.ua/%d.webp</picture></offer>' % (і, а, і)
+            for і, а in enumerate(адреси)))
+        стала = lambda о: о.findtext("url").removeprefix("https://fromus.ua")
+        return {стала(о): стала(лишена) for о, лишена in чистка_каталогу.всі_двійники(каталог)}
+
+    def test_лишається_українська_версія(self):
+        for інші in (("/f-13/",), ("/ru/f-13/", "/f-13/"), ("/en/f-13/",)):
+            for порядок in ((*інші, "/ua/f-13/"), ("/ua/f-13/", *інші)):
+                with self.subTest(порядок):
+                    self.assertEqual(self._зняті(*порядок), dict.fromkeys(інші, "/ua/f-13/"))
+        self.assertEqual(self._зняті("/en/f-13/", "/f-13/"), {"/en/f-13/": "/f-13/"})
+
+    def test_різні_речі_лишаються(self):
+        for адреси in (("/ua/f-13/", "/f-14/"), ("/ua/f-13/?variant=1", "/f-13/?variant=2"), ("/en/f-13/",),
+                       ("/f-13/", "/f-13/#", "/ua/f-14/")):
+            with self.subTest(адреси):
+                self.assertEqual(self._зняті(*адреси), {})
+
+    def test_кольорів_однієї_адреси_не_зливає(self):
+        адреси = ("/ua/f-13/", "/ua/f-13/", "/f-13/", "/f-13/")
+        каталог = _оферта("<offers>%s</offers>" % "".join("<offer><url>https://a.ua%s</url></offer>" % а for а in адреси))
+        self.assertEqual(чистка_каталогу.мовні_двійники(каталог), [])
+
+
 class ЗаписРечі(unittest.TestCase):
-    def test_R_FP_01_вид_з_ознакою_лягає_в_категорію_а_слово_моделі_лишається(self):
-        р = запис.розібрати('{"code": {"kind": "wrap_dress"}}', "сукня")
-        self.assertEqual(р["код"]["kind"], "dress")
-        self.assertEqual(р["слова"]["code"]["kind"], "wrap_dress")
-        чистий = запис.розібрати('{"code": {"kind": "dress"}}', "сукня")
-        self.assertNotIn("слова", чистий)
-
-    def test_R_ONT_05_частини_одного_предмета_не_сплющуються_в_parts(self):
-        частини = [{"kind": "hood"}, {"kind": "collar"}]
-        р = запис.розібрати('{"code": {"kind": "jacket", "parts": %s}}' % str(частини).replace("'", '"'), "верхній_шар")
-        self.assertTrue(any(з.startswith("parts:") for з in р["збої"]))
-        self.assertEqual(р["слова"]["code"]["parts"], частини)
-        набір = запис.розібрати('{"code": {"parts": [{"kind": "shirt"}, {"kind": "trousers"}]}}', "комплект")
-        self.assertFalse(any(з.startswith("parts:") for з in набір["збої"]))
-
-    def test_R_FP_06_кожен_запит_дозволяє_не_певний_і_нема_в_переліку(self):
-        фото = запис.підказка()
-        self.assertIn("If no code covers it, use your own words", фото)
-        self.assertIn("uncertain", фото)
-        self.assertIn('"unknown"', фото)
-        опис = запис.підказка_кодування("A shirt.", "верх")
-        self.assertIn("write your own word rather than forcing a listed one", опис)
-        self.assertIn('{"uncertain": [first, second]}', опис)
-        self.assertIn('{"unknown": "not said"}', опис)
-        р = запис.розібрати('{"code": {"collar": "mandarin"}}', "верх")      # слово поза переліком не стирається
-        self.assertEqual(р["код"]["collar"], "mandarin")
-        self.assertEqual(р["збої"], [])
-
     def test_R_FP_02_стани_ознаки_й_знаменник_без_незастосовного(self):
         з = {"місце": "сукня", "код": {"shoe_height": НЕВІДОМО, "hood": "none", "collar": {"не_певний": ["band", "shawl"]},
                                        "print": НЕВІДОМО, "length": "knee"}}

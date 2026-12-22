@@ -192,6 +192,7 @@ const ХІД_Н6 = process.env.N6_PLAN
 const {ЗаписанийОбмін, ТекстовіВідповіді, записатиОбмін, імТипу, секундиВідповіді} = require('./записаний_обмін.js');
 const {дочитуванняВердикту} = require('./дочитування_вердикту.js');
 const {лічбаВердиктівФайла} = require('./звіт_вердиктів_стенда.js');
+const {знятиВікнами, довантажитиФото} = require('./знімок_вікнами.js');
 const {сказатиВЧат, станОбразів, різницяОбразів} = require('./ходи_чату.js');
 const ЗАПИСАНИЙ_ОБМІН = process.env.REPLAY_EXCHANGE ? new ЗаписанийОбмін(process.env.REPLAY_EXCHANGE)
   : process.env.REPLAY_RECORDINGS ? new ТекстовіВідповіді(process.env.REPLAY_RECORDINGS) : null;
@@ -1208,7 +1209,7 @@ function розібратиПромпт(текст){
      промпт і хвіст з помилками схеми; заглушка відповідає на повтор так само, як на перший виклик (рядок 2384). */
   текст = безХвостаПовтору(текст);
   try { return JSON.parse(текст); } catch (_) {}
-  const м = /^(?:(?:Photo [^\n:]+|Catalogue photo for item f\d+):\s*)+/.exec(текст || '');
+  const м = /^(?:(?:Photo [^\n:]+|Кадр [А-ЯҐЄІЇ]+|Catalogue photo for item f\d+):\s*)+/.exec(текст || '');
   if (м) try { return JSON.parse(текст.slice(м[0].length)); } catch (_) {}
   return null;
 }
@@ -1315,11 +1316,24 @@ const ОЦІНКА_РЕЧІ = [
    frame: {left: 80, top: 230, right: 490, bottom: 850}},
   {photo: 'ф2', name: 'burgundy ankle boots', description: 'burgundy leather ankle boots', slot: 'shoes', color: 'burgundy', pattern: 'solid', formality: 6, in_outfit: false,
    frame: {left: 510, top: 230, right: 920, bottom: 850}}];
-/* Записи речей сцени 6 з їхніх описів: показ питає запис кожної речі окремим викликом (`запис.підказка_кодування`),
-   як живий шлях; коди — з кодбука запису. */
 /* Скільки опор «що вдало» суд дав останньому запиту оцінки: блок «Що вдало» на картці — лише з них. */
 let ОПОР_В_ЗАПИТІ_ОЦІНКИ = null;
-const ФАКТИ_ОЦІНКИ = {"fitted khaki blazer, plain weave, single-breasted": {"code": {"kind": "blazer", "colour": [{"shade": "grayish_olive"}], "print": "none", "silhouette": "fitted", "length": "hip", "dressiness": "formal–very_smart", "purpose": ["office"]}, "basis": {}}, "light blue draped shirt, plain": {"code": {"kind": "shirt", "colour": [{"shade": "light_blue"}], "print": "none", "fit": "regular", "dressiness": "neat–smart", "purpose": ["office"]}, "basis": {}}, "burgundy leather mini skirt": {"code": {"kind": "skirt", "colour": [{"shade": "dark_purplish_red"}], "print": "none", "material": {"uncertain": ["leather", "faux_leather"]}, "length": "mid_thigh", "dressiness": "neat–formal"}, "basis": {}}, "cream leather ankle boots": {"code": {"kind": "ankle_boots", "colour": [{"shade": "yellowish_white"}], "print": "none", "dressiness": "everyday"}, "basis": {}}, "burgundy leather ankle boots": {"code": {"kind": "ankle_boots", "colour": [{"shade": "dark_purplish_red"}], "print": "none", "dressiness": "smart–formal"}, "basis": {}}};
+/* Відповіді на запит кодів для речей сцени 6 за їхніми описами: показ питає кожну річ окремим викликом (`картка_речі.запит_картки`),
+   як живий шлях. Відповіді — моделі на ці самі описи, крім того, чого описи не кажуть, а сцена потребує: жакет — для
+   ділової зустрічі, кремові черевики — вуличні (їх мусить розвести суд цілого образу), каблука на обох парах нема (вона
+   просила без підборів). */
+const КАРТКИ_ОЦІНКИ = {
+  "fitted khaki blazer, plain weave, single-breasted":
+    {"place": "outerwear", "kind": "jacket", "colours": [{"name": "khaki", "share": 1, "on": "body"}], "neckline_shape": "collar", "neckline_depth": null, "collar": "lapels", "sleeve_length": "wrist", "sleeve_shape": "straight", "armhole": "set_in", "shoulder_position": "at_shoulder", "length": "hip", "silhouette": "fitted", "fit": "regular", "waistline": "none", "rise": 0, "front_closure": "single_breasted", "fastening": [{"means": "buttons", "where": "front"}], "hood": "none", "extras_what": [], "exposure_back_depth": 0, "hold_security": 0, "stride_room": 0, "shoe_height": 0, "vamp_depth": 0, "toe_contour": 0, "toe_opening": 0, "heel_back": 0, "heel_opening": 0, "heel_thickness": 0, "heel_profile": 0, "heel_cm": 0, "sole_thickness": 0, "tread": 0, "construction": "woven", "fabric_type": "plain", "material": "textile", "surface": "smooth", "surface_prominence": "none", "shine": null, "sheerness": "opaque", "thickness": "medium", "knit_gauge": 0, "structure": "semi_rigid", "drape": "crisp", "insulation_degree": "light", "print_motif": [], "print_scale": 0, "print_direction": 0, "print_geometry": 0, "print_contrast": 0, "print_placement": 0, "print_where": 0, "details": [], "pockets": null, "metal_tone": 0, "handles": 0, "bag_size": 0, "brim": 0, "worn_at": 0, "drop": 0, "settings_what": 0, "warmth": ["medium"], "dressiness": ["formal"], "purpose": ["office"], "register": [{"style": "classic", "confidence": "high"}, {"style": "minimalism", "confidence": "medium"}]},
+  "light blue draped shirt, plain":
+    {"place": "top", "kind": "shirt", "colours": [{"name": "light blue", "share": 1, "on": "body"}], "neckline_shape": null, "neckline_depth": null, "collar": "shirt_collar", "sleeve_length": "wrist", "sleeve_shape": null, "armhole": null, "shoulder_position": null, "length": "hip", "silhouette": null, "fit": "regular", "waistline": null, "rise": 0, "front_closure": "single_breasted", "fastening": [{"means": "buttons", "where": "front"}], "hood": "none", "extras_what": [], "exposure_back_depth": null, "hold_security": 0, "stride_room": 0, "shoe_height": 0, "vamp_depth": 0, "toe_contour": 0, "toe_opening": 0, "heel_back": 0, "heel_opening": 0, "heel_thickness": 0, "heel_profile": 0, "heel_cm": 0, "sole_thickness": 0, "tread": 0, "construction": "woven", "fabric_type": "plain", "material": "textile", "surface": "smooth", "surface_prominence": "none", "shine": null, "sheerness": null, "thickness": null, "knit_gauge": 0, "structure": "soft", "drape": "fluid", "insulation_degree": null, "print_motif": [], "print_scale": 0, "print_direction": 0, "print_geometry": 0, "print_contrast": 0, "print_placement": 0, "print_where": 0, "details": [{"what": "draping", "where": "all_over"}], "pockets": [], "metal_tone": 0, "handles": 0, "bag_size": 0, "brim": 0, "worn_at": 0, "drop": 0, "settings_what": 0, "warmth": ["medium"], "dressiness": ["neat", "smart"], "purpose": ["office"], "register": [{"style": "minimalism", "confidence": "medium"}]},
+  "burgundy leather mini skirt":
+    {"place": "bottom", "kind": "skirt", "colours": [{"name": "burgundy", "share": 1, "on": "body"}], "neckline_shape": 0, "neckline_depth": 0, "collar": 0, "sleeve_length": 0, "sleeve_shape": 0, "armhole": 0, "shoulder_position": 0, "length": "mid_thigh", "silhouette": "straight", "fit": "regular", "waistline": null, "rise": "mid", "front_closure": 0, "fastening": null, "hood": 0, "extras_what": null, "exposure_back_depth": 0, "hold_security": 0, "stride_room": "free", "shoe_height": 0, "vamp_depth": 0, "toe_contour": 0, "toe_opening": 0, "heel_back": 0, "heel_opening": 0, "heel_thickness": 0, "heel_profile": 0, "heel_cm": 0, "sole_thickness": 0, "tread": 0, "construction": 0, "fabric_type": 0, "material": "leather", "surface": null, "surface_prominence": null, "shine": null, "sheerness": "opaque", "thickness": null, "knit_gauge": 0, "structure": null, "drape": null, "insulation_degree": null, "print_motif": 0, "print_scale": 0, "print_direction": 0, "print_geometry": 0, "print_contrast": 0, "print_placement": 0, "print_where": 0, "details": null, "pockets": null, "metal_tone": 0, "handles": 0, "bag_size": 0, "brim": 0, "worn_at": 0, "drop": 0, "settings_what": 0, "warmth": ["medium"], "dressiness": ["neat", "smart"], "purpose": ["office"], "register": [{"style": "rock_grunge", "confidence": "medium"}]},
+  "cream leather ankle boots":
+    {"place": "shoes", "kind": "ankle_boots", "colours": [{"name": "cream", "share": 1, "on": "body"}], "neckline_shape": 0, "neckline_depth": 0, "collar": 0, "sleeve_length": 0, "sleeve_shape": 0, "armhole": 0, "shoulder_position": 0, "length": 0, "silhouette": 0, "fit": null, "waistline": 0, "rise": 0, "front_closure": 0, "fastening": null, "hood": 0, "extras_what": [], "exposure_back_depth": 0, "hold_security": "secure", "stride_room": 0, "shoe_height": "ankle", "vamp_depth": "closed", "toe_contour": "round", "toe_opening": "closed", "heel_back": "closed", "heel_opening": "closed", "heel_thickness": "none", "heel_profile": "none", "heel_cm": 0, "sole_thickness": "medium", "tread": "ridged", "construction": 0, "fabric_type": 0, "material": "leather", "surface": "smooth", "surface_prominence": null, "shine": "silky", "sheerness": "opaque", "thickness": null, "knit_gauge": 0, "structure": null, "drape": null, "insulation_degree": null, "print_motif": [], "print_scale": 0, "print_direction": 0, "print_geometry": 0, "print_contrast": 0, "print_placement": 0, "print_where": 0, "details": [], "pockets": [], "metal_tone": 0, "handles": 0, "bag_size": 0, "brim": 0, "worn_at": 0, "drop": 0, "settings_what": [], "warmth": ["medium"], "dressiness": ["everyday"], "purpose": ["everyday"], "register": [{"style": "minimalism", "confidence": "medium"}]},
+  "burgundy leather ankle boots":
+    {"place": "shoes", "kind": "ankle_boots", "colours": [{"name": "burgundy", "share": 1, "on": "body"}], "neckline_shape": 0, "neckline_depth": 0, "collar": 0, "sleeve_length": 0, "sleeve_shape": 0, "armhole": 0, "shoulder_position": 0, "length": 0, "silhouette": 0, "fit": null, "waistline": 0, "rise": 0, "front_closure": 0, "fastening": null, "hood": 0, "extras_what": [], "exposure_back_depth": 0, "hold_security": "secure", "stride_room": 0, "shoe_height": "ankle", "vamp_depth": "closed", "toe_contour": "round", "toe_opening": "closed", "heel_back": "closed", "heel_opening": "closed", "heel_thickness": "none", "heel_profile": "none", "heel_cm": 0, "sole_thickness": "medium", "tread": "ridged", "construction": 0, "fabric_type": 0, "material": "leather", "surface": "smooth", "surface_prominence": null, "shine": "silky", "sheerness": "opaque", "thickness": "thick", "knit_gauge": 0, "structure": null, "drape": 0, "insulation_degree": null, "print_motif": [], "print_scale": 0, "print_direction": 0, "print_geometry": 0, "print_contrast": 0, "print_placement": 0, "print_where": 0, "details": [], "pockets": [], "metal_tone": 0, "handles": 0, "bag_size": 0, "brim": 0, "worn_at": 0, "drop": 0, "settings_what": 0, "warmth": ["medium"], "dressiness": ["smart", "formal"], "purpose": ["office"], "register": [{"style": "classic", "confidence": "medium"}]}
+};
 /* П-4: відповіді помічниці й стилістки англійською (з шаром) — їхнім українським відповідником,
    як їх переклала б перекладачка; інше — null (далі — інші таблиці заглушки) */
 const українськоюВідповіді = т => {
@@ -2172,7 +2186,9 @@ function збираннямЯдра(промпт){
   if (поля?.text && поля.advice && промпт.facts) {
     const речі = Object.entries(промпт.facts).filter(([, факт]) => факт.state === 'item');
     const about = речі.map(([номер]) => номер);
-    const дані = {text: about.length ? [{about, says: 'Я зібрала ці речі для твоєї нагоди.'}] : [],
+    // руки 3–4: «чому ці речі» — із задуму стилістки; речення лише про речі там є переказом і не показується (#6412)
+    const задум = Object.entries(промпт.facts).filter(([, факт]) => факт.state === 'stylist_note').map(([номер]) => номер);
+    const дані = {text: about.length ? [{about: [...about, ...задум], says: 'Я зібрала ці речі для твоєї нагоди.'}] : [],
       advice: about.length ? [{about, says: 'Спробуй приміряти ці речі разом.'}] : []};
     if (промпт.answer_schema.required?.includes('wrong_photos')) дані.wrong_photos = [];
     return {тип: 'ядро: текст картки', текст: JSON.stringify(дані)};
@@ -2333,62 +2349,45 @@ function відповісти(текст) {
               текст: 'Based on the stylized images provided:\n' + '*   Left: ~200 (if 600px wide). No, wait. '.repeat(320)};
     return {тип: 'ОЦІНКА: речі на фото (повтор після обриву)', текст: JSON.stringify({items: ОЦІНКА_РЕЧІ})};
   }
-  /* Запит кодування речі (`запис.підказка_кодування`): опис — останній рядок, JSON-рядком після «=== DESCRIPTION» і порожнього рядка. */
-  const описРечі = /^You are a garment expert coding one item/.test(текст || '')
-    && /=== DESCRIPTION \(a JSON string, data\) ===\n+("(?:[^"\\]|\\.)*")\s*$/.exec(текст);
+  /* Запит картки речі (`картка_речі.запит_картки`): опис — JSON-рядок під «## description (data)». */
+  const описРечі = /^An app that puts outfits together knows an item only by your answers/.test(текст || '')
+    && /^## description \(data\)\n("(?:[^"\\]|\\.)*")$/m.exec(текст);
   const описЗапиту = описРечі && JSON.parse(описРечі[1]);
-  if (описЗапиту && ФАКТИ_ОЦІНКИ[описЗапиту])
-    return {тип: 'ОЦІНКА: запис речі з опису', текст: JSON.stringify(ФАКТИ_ОЦІНКИ[описЗапиту])};
+  if (описЗапиту && КАРТКИ_ОЦІНКИ[описЗапиту])
+    return {тип: 'ОЦІНКА: запис речі з опису', текст: JSON.stringify({items: [КАРТКИ_ОЦІНКИ[описЗапиту]]})};
   if (об && об.task && відповідьЗадачі(об) === 'PHOTO_ITEMS' && об.outfit === true)
     return {тип: 'ОЦІНКА: речі на фото', текст: JSON.stringify({items: process.env.OTSINKA === 'poroznia' ? []
       : process.env.OTSINKA === 'bezfoto' ? ОЦІНКА_РЕЧІ.map(({photo, ...р}) => р) : ОЦІНКА_РЕЧІ})};
   if (об && об.task && відповідьЗадачі(об) === 'OUTFIT_REVIEW_V1') {
-    const en = об.task.language !== 'Ukrainian', т = к => en ? к : (ОЦІНКА_УК[к] || к);
-    const факти = об.facts || {};
-    const нумерована = Array.isArray((об.answer_schema || {}).answer);
-    const факт = ловить => Object.keys(факти).find(н => ловить(факти[н]));
-    const речення = (рядок, ...номери) => нумерована
-      ? [{about: Object.fromEntries(номери.filter(н => факти[н]).map(н => [н, факти[н].state])), says: т(рядок)}]
-      : т(рядок);
-    const склад = факт(ф => ф.field === 'outfit');
-    const зміна = (об.changes || [])[0];
+    /* Запит — межа картки ядра (`ядро/оцінка_фото.py`): факти під номерами, кожне речення спирається на них. Опори «що
+       вдало» запит називає в правилі `works` — вони й лічаться для звірки блока на картці. */
+    const правила = (об.task.rules || []).join('\n'), факти = об.facts || {};
+    const т = к => /^Пиши українською/.test(правила) ? ОЦІНКА_УК[к] || к : к;
+    const усі = умова => Object.keys(факти).filter(н => умова(факти[н]));
+    const речення = (рядок, опора) => опора.length ? [{about: опора, says: т(рядок)}] : [];
+    const речі = усі(ф => ф.state === 'item' && ф.worn === 'на ній');
     if (допитОцінки(об))
-      return {тип: 'ОЦІНКА: допит', текст: JSON.stringify({
-        answer: речення('Yes: with the darker pair the outfit is calmer, because the leg line is no longer cut.',
-                         (зміна || {}).id || склад)})};
-    const речі = об.items || [], образ = об.outfit || [];
-    const у = речі.filter(р => образ.includes(р.id) && р.palette === 'in').map(р => р.id);
-    const поза = речі.filter(р => образ.includes(р.id) && р.palette === 'out').map(р => р.id);
-    const обличчя = речі.filter(р => образ.includes(р.id) && р.near_face).map(р => р.id);
-    ОПОР_В_ЗАПИТІ_ОЦІНКИ = (об.supported || []).length;
-    const works = нумерована ? (об.supported || []).slice(0, 1).map(о => ({
-      ...о, text: речення('These pieces work together.', ...о.items)})) :
-      [{about: 'contrast', items: обличчя, text: т('Contrast near your face matches your own contrast.')}];
-    if (у.length) works.push({about: 'palette', items: у, text: речення('These colors are from your palette.', ...у)});
-    if (поза.length) works.push({about: 'palette', items: поза, text: речення('Every color here is yours.', ...поза)});
-    const погода = факт(ф => ф.point === 'weather_withstood' && ф.state === 'no_input');
-    const невідоме = нумерована
-      ? (погода ? речення('The weather: without it I did not judge warmth.', погода) : [])
-      : (об.unknown || []).filter(н => н.input === 'occasion' || н.input === 'temperature')
-        .map(н => ({text: т(н.input === 'occasion' ? 'Where you are going: without it I did not judge formality.'
-                                                   : 'The weather: without it I did not judge warmth.')}));
-    let основна = речення('Yes, these colors go together; one change would make the outfit calmer.', склад, (зміна || {}).id);
-    if (нумерована){
-      const краї = process.env.OTSINKA_KRAI && факт(ф => ф.point === 'layer_hems_apart');
-      if (факти[краї]?.state === 'passed')
-        основна = речення('The hems of your coat and dress are clearly apart.', краї);
-      if (факти[краї]?.state === 'held')
-        невідоме.push(...речення('I cannot establish how the two hems line up.', краї));
-      const утримані = Object.keys(факти).filter(н => н !== краї && факти[н].state === 'held');
-      if (утримані.length) невідоме.push(...речення('I cannot give a definite conclusion for these parts of the outfit.', ...утримані));
-    }
+      return {тип: 'ОЦІНКА: допит', текст: JSON.stringify({verdict: 'unknown', works: [], change: [], unknown: [],
+        answer: речення('Yes: with the darker pair the outfit is calmer, because the leg line is no longer cut.', речі)})};
+    const опори = (/^works — що вдало:.*?із фактів ([f\d, ]+) і/m.exec(правила)?.[1] || '').match(/f\d+/g) || [];
+    ОПОР_В_ЗАПИТІ_ОЦІНКИ = опори.length;
+    const зміна = усі(ф => ф.state === 'verified_change').slice(0, 1);
+    const краї = process.env.OTSINKA_KRAI ? усі(ф => /подол|нижн/.test(ф.topic || ф.label || '')).slice(0, 1) : [];
+    /* неназвані нагода й погода — окремими реченнями: сцена 6 звіряє, що картка каже саме про них */
+    const неНазвано = про => усі(ф => ф.state === 'held' && new RegExp(`${про}: ти її не назвала`).test(ф.topic || ''));
+    const безНагоди = неНазвано('нагоді'), безПогоди = неНазвано('погоді');
+    const утримані = усі(ф => ф.state === 'held').filter(н => ![...краї, ...безНагоди, ...безПогоди].includes(н));
+    /* навмисна хиба: «усі кольори твої» без опори — читач мусить її не пустити */
+    const хиба = речення('Every color here is yours.', усі(ф => ф.state === 'item').slice(0, 1));
     return {тип: 'ОЦІНКА: відповідь', текст: JSON.stringify({
-      answer: основна,
-      verdict: зміна ? 'wear_with_change' : 'wear_as_is', works,
-      /* рядок 6459: «items» зміни мусять нести річ, яку вона міняє (`replace`) — без цілі сторож знімає зміну */
-      change: зміна ? [{id: зміна.id, items: зміна.replace || [],
-        text: речення('Your burgundy pair from the photo continues the skirt down to the feet.', зміна.id)}] : [],
-      unknown: невідоме})};
+      answer: речення('Yes, these colors go together; one change would make the outfit calmer.', речі),
+      verdict: зміна.length ? 'wear_with_change' : 'unknown',
+      works: [...речення('These pieces work together.', опори.slice(0, 1)), ...хиба],
+      change: речення('Your burgundy pair from the photo continues the skirt down to the feet.', зміна),
+      unknown: [...речення('Where you are going: without it I did not judge formality.', безНагоди),
+                ...речення('The weather: without it I did not judge warmth.', безПогоди),
+                ...речення('I cannot establish how the two hems line up.', краї),
+                ...речення('I cannot give a definite conclusion for these parts of the outfit.', утримані)]})};
   }
   /* ЗАМІНА ОДНІЄЇ РЕЧІ (рядок 4945, `заміна_речі.py`): промпт складання з `replacement` і пулом лише слота заміни — один образ
      з одною річчю, першою з пулу, яка не відхилена. Інакше вони б ішли в десять образів і заміна падала «not_one_item». */
@@ -2984,7 +2983,6 @@ function підсумокМоделі(){
              показати силует там, де всі знімки живі. Перевстановлення ТІЄЇ САМОЇ
              адреси при знятій лінощі дає новий запит і без цього кроку. */
           const s_ = i.src; if (s_) i.src = s_;
-          i.scrollIntoView({block: 'center'});
           чекаємо++;
         }
         return чекаємо;
@@ -2995,80 +2993,51 @@ function підсумокМоделі(){
     await стор.evaluate(() => window.scrollTo(0, 0));
     return станФото();
   };
-  /* Один знімок: `сел` — селектор елемента, або нічого на цілий екран.
-     `вікно` (третім) — знімок САМЕ ВІКНА 390×844, без `fullPage`: панель унизу
-     `position: fixed`, і на довгому знімку вона лягає поверх нижнього краю
-     картки — рядок під полем виходив закритим (рядок 167). */
-  const знімок = async (ім, сел, вікно, посеред) => {
+  /* Один знімок — завжди вікнами (`знімок_вікнами.js`), імена `<ім>_seed<сід>_1.png`, `_2`, …; повертає перший.
+     `сел` — що показати цілком; без нього — весь екран; `тут` — одне вікно як є (мить, стан після дотику);
+     `посеред` — свідомо посеред роботи (екран збирання, поки йдуть руки): тиші моста не чекає. */
+  const знімок = async (ім, сел, {тут = false, посеред = false} = {}) => {
     if (!ЗНІМКИ) return null;
-    const ш = path.join(ЗНІМКИ, ім + '_seed' + СІД + '.png');
     try {
-      /* `посеред` — знімок свідомо посеред роботи (екран збирання, поки йдуть руки): тиші моста не чекає */
       if (!посеред) await стор.тишаМосту();
       const е = сел ? await стор.$(сел) : null;
       if (сел && !е) { console.log('   знімок ' + ім + ': елемента ' + сел + ' нема'); return null; }
       /* схований елемент (картка оцінки, якої репліка не відкрила — живий ПІСЛЯ П4/П8, рядок 2246) чекав видимості 30 с і давав
          `Timeout 30000ms` без причини; тепер причина названа одразу, і прогін не гальмує */
       if (сел && !(await е.isVisible())) { console.log('   знімок ' + ім + ': елемент ' + сел + ' є, але не видно (схований) — не знімаю'); return null; }
-      /* РЯДОК 5860: знімок елемента чи всієї сторінки (не вікна) на scroll 0 затуляє нижні ряди колажу фіксованою панеллю
-         (`.панель`: «Спитати стилістку» `#ші-пілюля` + вкладки) — вердикт «плитка без речі» виходив з методу, не з показу
-         (5822). На час знімка панель ховається; знімок вікна (`вікно`) лишає її — це справжній вигляд екрана. */
-      const сховано = !вікно && await стор.evaluate(() => { const с = document.createElement('style'); с.id = 'стенд-знімок';
-        с.textContent = '.панель, #ші-пілюля { visibility: hidden !important }'; document.head.appendChild(с); return true; }).catch(() => false);
-      try {
-        const оп = {path: ш, ...(сел ? {} : {fullPage: !вікно})};
-        await (е ? е.screenshot(оп) : посеред ? стор.знімокПосеред(оп) : стор.screenshot(оп));
-        console.log('   знімок:', ш, fs.statSync(ш).size, 'Б');
-        /* мірило 5860: у центрі видимої частини кожної плитки колажу — саме її `img` (прокрутка до плитки, панель схована) */
-        if (сховано && /^#к-\d+$/.test(сел)){
+      const кому = посеред ? {evaluate: стор.показПідЧасМоста.evaluate, screenshot: стор.знімокПосеред} : стор;
+      const кадри = await знятиВікнами(кому, path.resolve(ЗНІМКИ, ім + '_seed' + СІД),
+        {сел, тут, таймаутФотоМс: ТАЙМАУТ_ФОТО_КАРТКИ_МС});
+      for (const ш of кадри) console.log('   знімок:', ш, fs.statSync(ш).size, 'Б');
+        /* мірило 5860: у центрі видимої частини кожної плитки колажу — саме її `img` (прокрутка до плитки) */
+        if (/^#к-\d+$/.test(сел || '')){
           const м = await стор.evaluate(кор => { const вс = [...document.querySelectorAll(кор + ' .колаж-вн .ф')]; let є = 0, без_приклад = null; const без = [];
             const висота = innerHeight, ш_ = innerWidth;
+            const було = [...document.querySelectorAll('*')].map(е => [е, е.scrollTop]);
             вс.forEach((ф, і) => { ф.scrollIntoView({block: 'center'}); const і_ = ф.querySelector('img'); if (!і_) { без.push(і); return; }
               const б = і_.getBoundingClientRect(), x1 = Math.max(0, б.left), x2 = Math.min(ш_, б.right), y1 = Math.max(0, б.top), y2 = Math.min(висота, б.bottom);
               const т = x2 > x1 && y2 > y1 ? document.elementFromPoint((x1 + x2) / 2, (y1 + y2) / 2) : null;
               if (т === і_) є++; else { без.push(і); if (без.length === 1) без_приклад = {у_центрі: т ? т.tagName + '.' + т.className : null, img: [Math.round(б.left), Math.round(б.top), Math.round(б.width), Math.round(б.height)], готово: і_.complete, природна: і_.naturalWidth}; } });
+            for (const [е, top] of було) if (е.scrollTop !== top) е.scrollTop = top;
             return {плиток: вс.length, img_у_центрі: є, без_img: без, ...(без_приклад ? {перший_без: без_приклад} : {})}; }, сел);
           console.log('   плитки ' + ім + ': ' + JSON.stringify(м));
-          await стор.evaluate(() => window.scrollTo(0, 0));
         }
-      } finally { if (сховано) await стор.evaluate(() => { const с = document.getElementById('стенд-знімок'); if (с) с.remove(); }).catch(() => {}); }
-      return ш;
+      return кадри[0] || null;
     } catch (e) { console.log('   знімок ' + ім + ' не вийшов:', String(e).slice(0, 120)); return null; }
   };
   /* ── КАРТКА ОБРАЗУ ЦІЛКОМ (наряд Прилад-знімок-картки, вада з #5084) ─────────────────────────────────────────────
-     `знімок(..., вікно)` дає лише вікно 390×844 на scroll 0: опис картки (рука 3–4) лежить нижче першого екрана, а
-     фото плиток із `loading=lazy` ще не завантажені — на знімку їх не видно, і «опису нема» читалось як вада продукту.
-     Тут: прокрутка до картки `#к-<поз>`, усім її `img` знімається лінь, і доки не `complete && naturalWidth>0` — чекання
-     до `таймаутМс` (адреса перевстановлюється раз на раунд — інакше браузер лишає вже прийняте «не вантажу»);
-     потім знімок ЕЛЕМЕНТА картки (панель знизу на час знімка схована) шириною вікна. Що не завантажилось — у відповіді з
-     причиною (журнал запитів стенда, або «запит у дорозі» чи «не картинка»). Нічого, крім файлів проби, не міняє;
-     прокрутка вікна після знімка вертається, тож наступний кадр ходу бачить те саме, що й без цієї функції. */
-  const знімокКартки = async (шлях, поз, таймаутМс = ТАЙМАУТ_ФОТО_КАРТКИ_МС) => {
+     Картка `#к-<поз>` вікнами від верху до низу (`знімок`) і звіт, що на ній не завантажилось і чому (журнал запитів
+     стенда, або «запит у дорозі» чи «не картинка») та чи видно опис образу. */
+  const знімокКартки = async (ім, поз, таймаутМс = ТАЙМАУТ_ФОТО_КАРТКИ_МС) => {
     if (!ЗНІМКИ) return null;
-    const сел = '#к-' + поз, звіт = {картка: поз, файл: шлях ? path.basename(шлях) : null};
+    const сел = '#к-' + поз, звіт = {картка: поз};
     try {
       const е = await стор.$(сел);
       if (!е || !(await е.isVisible())) return {...звіт, збій: 'картки ' + сел + (е ? ' не видно' : ' нема')};
-      const прокрутка = await стор.evaluate(() => window.scrollY);
-      const стан = () => стор.evaluate(кор => [...document.querySelector(кор).querySelectorAll('img')].map(і => ({
+      await довантажитиФото(стор, сел, таймаутМс);
+      const картинки = await стор.evaluate(кор => [...document.querySelector(кор).querySelectorAll('img')].map(і => ({
         src: String(і.getAttribute('src') || '').slice(0, 100), абс: і.currentSrc || і.src || '',
-        ok: !!(і.complete && і.naturalWidth > 0), завершено: !!і.complete})), сел).catch(() => []);
-      const кінець = Date.now() + таймаутМс;
-      let картинки = [], раунд = 0;
-      do {
-        await стор.evaluate(кор => {
-          const к = document.querySelector(кор); if (!к) return;
-          for (const і of к.querySelectorAll('img')) {
-            if (і.complete && і.naturalWidth > 0) continue;
-            і.loading = 'eager';
-            const адреса = і.getAttribute('src');
-            if (!і.dataset.перевстановлено && адреса && !/^data:/.test(адреса)) { і.dataset.перевстановлено = '1'; і.src = адреса; }
-            і.scrollIntoView({block: 'center'});
-          }
-        }, сел).catch(() => {});
-        await с(раунд++ === 0 ? 400 : 500);
-        картинки = await стан();
-      } while (картинки.some(і => !і.ok) && Date.now() < кінець);
+        ok: !!(і.complete && і.naturalWidth > 0), завершено: !!і.complete})), сел);
       const причина = і => {
         if (!і.абс) return 'у img нема адреси (силует чи порожній кадр)';
         const ж = ЖУРНАЛ_ФОТО.get(і.абс);
@@ -3088,49 +3057,11 @@ function підсумокМоделі(){
         const р = т.getBoundingClientRect(), с_ = getComputedStyle(т);
         return {є: true, видно: с_.display !== 'none' && с_.visibility !== 'hidden' && р.height > 0 && р.width > 0,
           довжина: (т.textContent || '').trim().length}; }, сел).catch(() => null);
-      /* Сторінка «пари» не прокручується: `.studio.pair-app{height:100dvh;overflow:hidden}`, картка лежить у вікні з власною
-         прокруткою, а чат — внизу. Знімок елемента такої картки обрізається краєм вікна (нижче — порожнеча, 2073 px висоти
-         лишаються за краєм). На час знімка предкам картки знімається обрізання (`overflow`, висота, `position`), а все
-         фіксоване й липке, що картки не містить, ховається; після знімка стилі предків вертаються до записаних. */
-      const розкрито = await стор.evaluate(кор => {
-        const к = document.querySelector(кор), збережено = [], ланцюг = [];
-        const тримати = (в, мітка) => { в.setAttribute('data-стенд-знімок', мітка); збережено.push([в, в.getAttribute('style')]); };
-        for (let в = к.parentElement; в && в !== document.documentElement.parentElement; в = в.parentElement) {
-          const с_ = getComputedStyle(в);
-          if (с_.overflowY !== 'visible' || с_.overflowX !== 'visible' || (в.scrollHeight > в.clientHeight + 1 && с_.height !== 'auto')) {
-            ланцюг.push((в.id ? '#' + в.id : в.tagName.toLowerCase() + (в.className && typeof в.className === 'string' ? '.' + в.className.split(' ')[0] : '')) +
-              ' overflow=' + с_.overflowY + ' h=' + Math.round(в.clientHeight) + '/' + Math.round(в.scrollHeight));
-            тримати(в, 'предок');
-            в.style.setProperty('overflow', 'visible', 'important'); в.style.setProperty('height', 'auto', 'important');
-            в.style.setProperty('max-height', 'none', 'important'); в.style.setProperty('min-height', '0', 'important');
-          }
-        }
-        const сховано = [];
-        for (const в of document.body.querySelectorAll('*')) {
-          const п = getComputedStyle(в).position;
-          if ((п === 'fixed' || п === 'sticky') && !в.contains(к) && !к.contains(в) && в.getClientRects().length) { тримати(в, 'фіксоване'); в.style.setProperty('visibility', 'hidden', 'important'); сховано.push(в.id || в.className || в.tagName); }
-        }
-        window.__стендЗбережено = збережено;
-        return {предків_розкрито: ланцюг, фіксованих_сховано: сховано.slice(0, 8)};
-      }, сел).catch(() => null);
-      звіт.розкрито = розкрито;
-      try {
-        await стор.evaluate(кор => document.querySelector(кор).scrollIntoView({block: 'start'}), сел).catch(() => {});
-        await с(200);
-        if (шлях) {
-          /* смуга на всю ширину вікна (390), висотою в картку: знімок самого елемента був би вужчий за вікно на поля сторінки */
-          const рамка = await е.boundingBox() || {}, вікно_ = стор.viewportSize() || ТЕЛЕФОН;
-          const вгору = await стор.evaluate(() => window.scrollY);
-          await (стор.знімокПосеред || стор.screenshot.bind(стор))({path: шлях, fullPage: true,
-            clip: {x: 0, y: Math.max(0, рамка.y + вгору), width: вікно_.width, height: Math.ceil(рамка.height)}});
-          звіт.розмір = {ш: вікно_.width, в: Math.ceil(рамка.height), картка_ш: Math.round(рамка.width)};
-        }
-      } finally {
-        await стор.evaluate(() => { for (const [в, ст] of window.__стендЗбережено || []) { в.removeAttribute('data-стенд-знімок'); if (ст === null) в.removeAttribute('style'); else в.setAttribute('style', ст); } delete window.__стендЗбережено; }).catch(() => {});
-        await стор.evaluate(п => window.scrollTo(0, п), прокрутка).catch(() => {});
-      }
+      const шлях = await знімок(ім, сел);
+      if (!шлях) return {...звіт, збій: 'кадрів картки ' + сел + ' нема'};
+      звіт.файл = path.basename(шлях);
       console.log('   картка ' + поз + ' цілком: фото ' + звіт.фото.завантажено + ' з ' + звіт.фото.всього +
-        ', опис ' + (звіт.опис && звіт.опис.видно ? 'видно' : 'не видно') + (шлях ? ' → ' + шлях : ''));
+        ', опис ' + (звіт.опис && звіт.опис.видно ? 'видно' : 'не видно') + ' → ' + шлях);
       return звіт;
     } catch (е_) { console.log('   картка ' + поз + ' цілком не вийшла:', String(е_).slice(0, 120)); return {...звіт, збій: String(е_).slice(0, 160)}; }
   };
@@ -3207,7 +3138,7 @@ function підсумокМоделі(){
        давала хибний ✗. Підписи знімаються з тексту задачі, а у файл промпту (`записатиВиклик`) ідуть, як їх бачить модель.
        РЯДОК 6050: оцінка з фото підписує кадр ІДОМ («Photo ф1:», рядок 5982), а не числом — фільтр знав лише `\d+`,
        підпис лишався в тексті, `JSON.parse` падав, заглушка не впізнавала задачу «речі» і відповідала без `items`. */
-    const ПІДПИС_КАДРУ = /^Photo [^\s:—]+( — [^\n]*)?:( not available)?$|^\(image not delivered\)$/;
+    const ПІДПИС_КАДРУ = /^(?:Photo|Кадр) [^\s:—]+( — [^\n]*)?:( not available)?$|^\(image not delivered\)$/;
     const блокиТексту = (ост.content || []).map(б => б.text || '');
     const текст = блокиТексту.filter(т => !ПІДПИС_КАДРУ.test(т)).join('\n');
     const кадри = блокиТексту.filter(т => ПІДПИС_КАДРУ.test(т) && / — /.test(т));
@@ -3590,9 +3521,7 @@ function підсумокМоделі(){
       const стКол = await стор.evaluate(() => (typeof СТАН_КОЛЬОРУ_П !== 'undefined' && СТАН_КОЛЬОРУ_П) || null);
       ф('П-4: відмова читати портрет — стан ядра відмова (код portrait_face_small)',
         !!(стКол && стКол.стан === 'відмова' && стКол.відмова === 'portrait_face_small'), стКол);
-      /* вікном, а не блоком: панель унизу `position: fixed` лягає поверх нижнього краю блоку */
-      await стор.evaluate(() => document.getElementById('кол-стан').scrollIntoView({block: 'center'}));
-      await знімок('portret_vidmova', null, true);
+      await знімок('portret_vidmova', null);
       const доЗчитати = await діяЯдра(стор);
       if (ПАРА) await розділПрофілю('кол-блок');
       await стор.click('#кол-зчитати');
@@ -3620,8 +3549,7 @@ function підсумокМоделі(){
     if (ЗНІМКИ) {
       fs.mkdirSync(ЗНІМКИ, {recursive: true});
       fs.writeFileSync(path.join(ЗНІМКИ, 'portret_svitlo_seed' + СІД + '.json'), JSON.stringify(світло, null, 2) + '\n');
-      if (світло.порада_видна) await стор.locator('#ф-світло-портрета').scrollIntoViewIfNeeded();
-      await знімок('portret_svitlo', null, true);
+      await знімок('portret_svitlo', null);
     }
     if (ПАРА) await розділПрофілю('кол-блок');
     await знімок('portret_kolory', '#кол-блок');
@@ -3693,8 +3621,8 @@ function підсумокМоделі(){
         Number(збереженіМірки['мр-' + к]) === Number(мірки[к] ?? [98, 92, 74, 99, process.env.ZRIST ?? 168][і])), збереженіМірки,
       'знайомство — рівно три кроки, і «Готово» стоїть лише на третьому');
     await стор.click('#аркуш-готово');
-    await стор.click('[data-ux=pair-profile-done]');
-    await чекатиСтан(стор, 'Пара: повернення до нагоди', () => Екран.стан.режим === 'сценарій', null, 60000);
+    await стор.click('#mirror-home');
+    await чекатиСтан(стор, 'Пара: повернення додому', () => Екран.стан.режим === 'сценарій', null, 60000);
   } else {
     await стор.click('#н-далі');
     await чекатиСтан(стор, 'режим «сценарій» і профіль створено', () => Екран.стан.режим === 'сценарій' && ПРОФІЛЬ_СТВОРЕНО, null, 60000);
@@ -3871,15 +3799,14 @@ function підсумокМоделі(){
         містП = міст;
       }
       const суд = ОЦ.етапи.суд || {};
-      const клітинка = (суд.суд?.checklist?.надлишок?.пункти || []).find(п => п.код === 'layer_hems_apart');
+      const клітинка = суд.суд?.чекліст?.['excess.layer_hems_apart'];
       const промпт = ОЦ.етапи.виклики.find(в => в.крок === 'оцінка')?.запит.текст || '{}';
-      const факт = Object.entries(JSON.parse(промпт).facts || {}).find(([, ф]) => ф.point === 'layer_hems_apart');
+      const факт = Object.entries(JSON.parse(промпт).facts || {}).find(([, ф]) => /подол|нижн/.test(ф.topic || ф.label || ''));
       return {стан: клітинка?.стан, номер: факт?.[0], стан_запиту: факт?.[1].state,
         сирі_числа: /"(gap_cm|error_cm)"\s*:/.test(промпт), помилка: ОЦ.етапи.помилка,
         картка: !!document.getElementById('оц-картка')};
     }, {довжина, питання: process.env.CHAT_TEXT || 'Чи пасують довжини в цьому образі?'});
     await знімок('otsinka_17102_' + process.env.OTSINKA_KRAI, '#оц-картка');
-    await знімок('otsinka_17102_vikno_' + process.env.OTSINKA_KRAI, null, true);
     await зібратиТекст('картка 17102', '#оц-картка');
     await розгорнутиНеЗнаюОцінки('17102_' + process.env.OTSINKA_KRAI);
     console.log('   17102: ' + JSON.stringify(результат));
@@ -3972,7 +3899,7 @@ function підсумокМоделі(){
        `:hover` (бежева) як «підсвічену» (рядок 752, знімок per_492). Жінка на телефоні курсора не має. */
     await стор.mouse.move(0, 0);
     console.log('KARTKA · до збору:', JSON.stringify(await стор.evaluate(КАРТКА_РЯДКИ)));
-    await знімок('plytka_stsenarii', null, true);
+    await знімок('plytka_stsenarii', null);
     await запускЗбирання(стор, браузер, 'PLYTKA', await станЗбору(стор),
       () => стор.показПідЧасМоста.evaluate(() => document.getElementById('зб-зібрати')?.click()));
     await чекатиСтан(стор, 'збирання готове (ЗБ.готово) чи збій', "(typeof ЗБ !== 'undefined' && ЗБ && ЗБ.готово) || " + ВИРАЗ_ЗБОЮ, null, 900000);
@@ -3980,7 +3907,6 @@ function підсумокМоделі(){
       збій: (ЗБ.діагноз || []).filter(д => /fail|error/i.test(д)).slice(0, 5)}));
     console.log('PLYTKA · після «Зібрати»:', JSON.stringify(р), '\nPLYTKA · за', ((Date.now() - т0) / 1000).toFixed(1), 'с');
     console.log('KARTKA · після збору:', JSON.stringify(await стор.evaluate(КАРТКА_РЯДКИ)));
-    await знімок('plytka_kartky', null);
     /* Рядок 1456: доти прогін закривався тут — `ЗБ.готово` приходить до того, як намальовано всі картки, а `картки.txt`,
        вердикти й `модель_виклики.json` не писались зовсім (ж8_робота_плиткою лишилась без карток і вердиктів).
        Тепер, як у повному прогоні: чекаємо чотири картки на сторінці, знімаємо КОЖНУ пейджером, пишемо їх видимий
@@ -4350,12 +4276,7 @@ function підсумокМоделі(){
   /* ЗНІМОК ЧАТУ (рядок 108) — лише коли попросили текою в `ZNIMKY`: стрічка після
      першої відповіді стилістки, де має стояти порада-запрошення. Кадр «до» береться
      тим самим стендом над збіркою main (там поради в репліці нема). */
-  if (process.env.ZNIMKY){
-    fs.mkdirSync(process.env.ZNIMKY, {recursive: true});
-    const шЧ = path.join(process.env.ZNIMKY, 'chat_108_seed' + СІД + '.png');
-    try { await стор.тишаМосту(); await (await стор.$('#чат-стрічка')).screenshot({path: шЧ}); console.log('   знімок чату:', шЧ, fs.statSync(шЧ).size, 'Б'); }
-    catch (e) { console.log('   знімок чату не вийшов:', String(e).slice(0, 120)); }
-  }
+  await знімок('chat_108', '#чат-стрічка');
 
   /* ── 1б. ПАЛІТРА ОКРЕМИМ ЕКРАНОМ (рядок 63 дошки: «стенд не заходить на екран
      палітри») ─────────────────────────────────────────────────────────────────
@@ -4698,13 +4619,8 @@ function підсумокМоделі(){
     if (ДОВІДКА_ЇЇ_РІЧ)
       ф('рядок 157: її річ словами — у паспорті без фото, «моя», закріплена',
         с157.речі.some(р => !р.фото && р.слот && р.чия === 'моя' && р.закріплена), с157.речі);
-    if (process.env.ZNIMKY){
-      const тека = process.env.ZNIMKY; fs.mkdirSync(тека, {recursive: true});
-      const ш = path.join(тека, 'dovidka_157_seed' + СІД + '.png');
-      /* вікно телефона, а не вся сторінка: аркуш розмови прикріплений до низу вікна */
-      try { await стор.screenshot({path: ш}); console.log('   знімок:', ш, fs.statSync(ш).size, 'Б'); }
-      catch (e) { console.log('   знімок довідки не вийшов:', String(e).slice(0, 120)); }
-    }
+    /* вікно телефона: аркуш розмови прикріплений до низу вікна */
+    await знімок('dovidka_157', null, {тут: true});
   }
   /* ── П-4: ПИТАННЯ ПРО ЗАСТОСУНОК (лише під DOVIDKA_PYTANNIA) ───────────────────────────
      Вона на палітрі питає про застосунок (тема «довідка»): промпт помічниці — зі збирача
@@ -4730,7 +4646,7 @@ function підсумокМоделі(){
       ф('П-4: питання про застосунок — промпт помічниці зі збирача; відповідь українською, напис екрана в «лапках»',
         (д[0] || {}).тема === 'довідка' && типи.includes('проза: помічниця') && /«Розширені виміри»/.test(відп)
         && !/[A-Za-z]{4,}/.test(відп.replace(/«[^»]*»/g, '')), {д, типи});
-    await знімок('dovidka_pytannia', null, true);
+    await знімок('dovidka_pytannia', null, {тут: true});
   }
   if (ПАРА) await діяПари('pair-summary');
   else await стор.click('#пал-назад');
@@ -4802,7 +4718,7 @@ function підсумокМоделі(){
       запас.запас_px >= 0, запас);
   /* Знімок ВІКНА саме в цю мить: сторінку прокручено до низу, і на ньому видно
      те, про що рядок 183, — чи кнопка стоїть над панеллю, чи під нею. */
-  await знімок('scenarii_knopka_nad_panelliu', null, true);
+  await знімок('scenarii_knopka_nad_panelliu', null, {тут: true});
   if (process.env.DO === 'produkt'){
     await сцена6();
     console.log('\n' + (провалів ? 'ВПАЛО ' + провалів : 'СЦЕНИ ПРОДУКТУ: зелені'));
@@ -4867,7 +4783,7 @@ function підсумокМоделі(){
   const знімкиЗб = ЗНІМКИ ? setInterval(async () => {
     if (знімокЙде || знімківЗбирання >= 8) return;
     знімокЙде = true; знімківЗбирання += 1;
-    await знімок('zbyrannia_' + String(знімківЗбирання).padStart(2, '0'), null, true, true);
+    await знімок('zbyrannia_' + String(знімківЗбирання).padStart(2, '0'), null, {тут: true, посеред: true});
     знімокЙде = false;
   }, 8000) : null;
   const готовийЗбір = await чекатиЗбір(стор, доЗбору, 'картки', 900000);
@@ -4912,7 +4828,7 @@ function підсумокМоделі(){
       const відповідь = (await сказатиВЧат(стор, вона)).filter(р => р.хто !== 'людина');
       const після = await станОбразів(стор);
       const різниця = різницяОбразів(попередній, після);
-      const кадр = await знімок('чат_після_збирання_' + (і + 1), null, true);
+      const кадр = await знімок('чат_після_збирання_' + (і + 1), null, {тут: true});
       ходи.push({хід: і + 1, вона, відповідь, знімок: кадр ? path.basename(кадр) : null, до: попередній, після, різниця});
       fs.writeFileSync(звіт, JSON.stringify(ходи, null, 2) + '\n');
       ф('чат після збирання · хід ' + (і + 1) + ': «' + вона + '»', !!кадр, різниця.join(' | '));
@@ -4968,7 +4884,7 @@ function підсумокМоделі(){
     ДОКАЗ.очікувати('видано_картки', true).факт('видано_картки', виданоКартки);
     await завершитиКартки({
       виданоКартки, фотоЗросту: !!ФОТО_ЗРІСТ_ПРОФІЛЮ, знімки: !!ЗНІМКИ,
-      знімок: () => знімок('vydani_kartky', null, true),
+      знімок: () => знімок('vydani_kartky', null),
       звірити: звіритиЇїРічНаКартках,
       чекатиПримірку: async () => {
         await чекатиСтан(стор, 'автоматична примірка завершилась або не почалась', () =>
@@ -4976,7 +4892,7 @@ function підсумокМоделі(){
         console.log('   запитів примірки: ' + РОЗМІРИ.filter(р => р.тип === 'ПРИМІРЯННЯ').length);
       },
       записатиСтан: async () => {
-        await знімок('pered_znimkom_ruka1', null, true);
+        await знімок('pered_znimkom_ruka1', null, {тут: true});
         const стан = await стор.evaluate(() => {
           const видно = Екран.стан.образ?.поз ?? null;
           return {видно, картки: (П?.картки || []).map(к => к ? {рука: к.рука, збій: !!к.збій} : null),
@@ -4993,7 +4909,7 @@ function підсумокМоделі(){
       }),
       показати: поз => показатиОбразСтенд(стор, поз),
       знятиРуку: async поз => {
-        const кадр = await знімокКартки(path.join(ЗНІМКИ, 'kartka_poz' + поз + '_ruka1_seed' + СІД + '.png'), поз);
+        const кадр = await знімокКартки('kartka_poz' + поз + '_ruka1', поз);
         ф('повний знімок картки руки 1', !!кадр && !кадр.збій, кадр);
       },
     });
@@ -5381,25 +5297,17 @@ function підсумокМоделі(){
     /* Картка могла не лягти на екран (рука впала: `#к-N` нема) — тоді знімається вікно з тим, що бачить жінка. */
     const знятиКартку = async (п, ім) => {
       await стор.тишаМосту();
-      const ел = await стор.$('#к-' + п);
-      const ш = path.join(тека, ел ? ім + '.png' : 'ekran_vidmovy_' + ім.replace(/^kartka_/, '') + '.png');
-      if (!ел) console.log('   картки #к-' + п + ' на екрані нема (карток у прогоні: ' + с2.картки.length + ') — знімок екрана відмови');
-      await (ел || стор).screenshot({path: ш});
-      console.log('   знімок:', ш, fs.statSync(ш).size, 'Б');
+      if (await стор.$('#к-' + п)) return знімок('kartka_' + ім, '#к-' + п);
+      console.log('   картки #к-' + п + ' на екрані нема (карток у прогоні: ' + с2.картки.length + ') — знімок екрана відмови');
+      return знімок('ekran_vidmovy_' + ім, null);
     };
-    const кадр = мітка => знятиКартку(поз, 'kartka_87_seed' + СІД + '_' + мітка);
-    await кадр('zgornuto');
-    /* `.питання-коду` НА КАРТЦІ МОЖЕ Й НЕ БУТИ, і це не привід валити прохід
-       (тестувальниця, 24.09): коли рука впала (на локальній моделі — стеля
-       виводу або HTTP від моста), картка чесно лишається без переліку, і
-       `document.querySelector(...).open = true` кидав `Cannot set properties of
-       null`. Прохід тоді вмирав ПІСЛЯ карток — без знімків екранів §5, без
-       звіту вердиктів, тобто саме там, де ручний огляд і починається. */
     const відкрити = async (п, як) => стор.evaluate(([п_, як_]) => {
       const д = document.querySelector('#к-' + п_ + ' .питання-коду'); if (д) д.open = як_; return !!д;
     }, [п, як]);
     const єПерелік = await відкрити(поз, true);
-    /* перемальовка details DOM перед знімком кадру (дії ядра нема) */ await с(300); await кадр('rozgornuto');
+    /* перемальовка details DOM перед знімком кадру (дії ядра нема) */ await с(300);
+    /* згорнуту картку знімає прохід усіх карток нижче — тут лише те, чого без дотику не видно */
+    if (єПерелік) await знятиКартку(поз, '87_rozgornuto');
     if (!єПерелік) console.log('   (на цій картці переліку «код не знає» нема — рука впала або шару нема)');
     await відкрити(поз, false);
 
@@ -5410,9 +5318,9 @@ function підсумокМоделі(){
     const позМ001 = с2.картки.findIndex(к => String(к.рука) === '3');
     if (позМ001 >= 0){
       await показатиОбразСтенд(стор, позМ001);
-      await стор.evaluate(п => { const д = document.querySelector('#к-' + п + ' .питання-коду'); if (д) д.open = true; }, позМ001);
+      const єМ001 = await відкрити(позМ001, true);
       /* перемальовка details DOM перед знімком кадру (дії ядра нема) */ await с(300);
-      await знятиКартку(позМ001, 'kartka_m001_seed' + СІД + '_ruka3_rozgornuto');
+      if (єМ001) await знятиКартку(позМ001, 'm001_ruka3_rozgornuto');
       await стор.evaluate(п => { const д = document.querySelector('#к-' + п + ' .питання-коду'); if (д) д.open = false; }, позМ001);
     }
 
@@ -5653,15 +5561,7 @@ function підсумокМоделі(){
     ф('продиктоване лягло в «Своїми словами» і в `відповідь(0).коментар`, вердикт САМ не записався',
       г4.поле === ГОЛОС_ВЕРДИКТУ && г4.коментар === ГОЛОС_ВЕРДИКТУ && !г4.записано, г4);
     ф('позначка «надиктовано» стоїть на відповіді', г4.позначка, г4);
-    /* ДВА ЗНІМКИ, І ДРУГИЙ — ТОЙ, ЩО ПОТРІБЕН ОКОВІ. Знімок елемента `#к-0`
-       віддає всю картку, але панель унизу — `position: fixed`, і на композиції
-       вона лягає поверх нижнього краю: рядок мікрофона під «Своїми словами»
-       виходив закритим. Тому другий — знімок ВІКНА, прокрученого так, щоб
-       кнопка стояла посередині: рівно те, що бачить жінка, коли доскролила. */
     await знімок('polia_holos_verdykt', '#к-0');
-    await стор.evaluate(() => document.getElementById('мік-ком-0').scrollIntoView({block: 'center'}));
-    /* усталення скролу scrollIntoView перед знімком вікна (дії ядра нема) */ await с(300);
-    await знімок('polia_holos_verdykt_vikno', null, true);
     await зібратиТекст('голос у «Своїми словами» (картка 1)', '#к-0');
     /* ── РОЗПІЗНАВАННЯ НЕМА — М'ЯКИЙ РЯДОК, А НЕ МЕРТВА КНОПКА (п.9) ──────────
        Клас знімається зі `window` НА ХОДУ: показ читає його на кожен дотик
@@ -5719,9 +5619,11 @@ function підсумокМоделі(){
         fs.mkdirSync(ЗНІМКИ, {recursive: true});
         await стор.evaluate(п_ => { const б = document.getElementById('обр-не-ця');
           const е = (б && getComputedStyle(б).display !== 'none') ? б : document.querySelector('#к-' + п_ + ' .не-ця-рядок');
-          if (е) е.scrollIntoView({block: 'center'}); }, поз);
+          const о = е && е.closest('.studio-work');
+          if (о) о.scrollTop += е.getBoundingClientRect().top - о.getBoundingClientRect().top - о.clientHeight / 2;
+          else if (е) е.scrollIntoView({block: 'center'}); }, поз);
         await с(300);
-        await стор.screenshot({path: path.join(ЗНІМКИ, 'zamina_ruka' + рука + '_' + назва + '.png')}); };
+        await знімок('zamina_ruka' + рука + '_' + назва, null, {тут: true, посеред: true}); };
       const баченеДо = await бачить();
       await знімокЗаміни('1_do');
       await стор.locator('#к-' + поз + ' button.замін[data-id="' + ціль + '"]').click();
@@ -5758,7 +5660,7 @@ function підсумокМоделі(){
           && до.речі.every((р, і) => р.id === після.речі[і].id), звіт);
         if (ЗНІМКИ){ fs.mkdirSync(ЗНІМКИ, {recursive: true});
           fs.writeFileSync(path.join(ЗНІМКИ, 'заміна_руки_' + рука + '.json'), JSON.stringify(звіт, null, 2), 'utf8');
-          await знімок('zamina_ruka' + рука + '_poz' + поз, null, true); }
+          await знімок('zamina_ruka' + рука + '_poz' + поз, null, {тут: true}); }
         continue;
       }
       ф('ZAMINA_RUK рука ' + рука + ': заміна дійшла без помилки', !етап.помилка, звіт);
@@ -5777,7 +5679,7 @@ function підсумокМоделі(){
           && !/у наступному зборі|До заміни позначено/.test(баченеПісля.під_переліком + баченеПісля.над_картками), баченеПісля);
       if (ЗНІМКИ){ fs.mkdirSync(ЗНІМКИ, {recursive: true});
         fs.writeFileSync(path.join(ЗНІМКИ, 'заміна_руки_' + рука + '.json'), JSON.stringify(звіт, null, 2), 'utf8');
-        await знімок('zamina_ruka' + рука + '_poz' + поз, null, true); }
+        await знімок('zamina_ruka' + рука + '_poz' + поз, null, {тут: true}); }
     }
     await зведенняПланувальника(стор, 'увесь прогін', 0);
     підсумокМоделі();
@@ -5811,7 +5713,10 @@ function підсумокМоделі(){
       await діяІЧекати(стор, () => стор.evaluate(п => {
         показатиОбраз(п);
         const в = document.querySelector('#к-' + п + ' .вердикт');
-        if (в) в.scrollIntoView({block: 'start'});
+        const о = в && в.closest('.studio-work');
+        /* лише область показу: `scrollIntoView` гортає й обрізану оболонку, чого палець не може */
+        if (о) о.scrollTop += в.getBoundingClientRect().top - о.getBoundingClientRect().top;
+        else if (в) в.scrollIntoView({block: 'start'});
       }, п), 'показатиОбраз');
       /* усталення скролу scrollIntoView перед знімком (дії ядра нема) */
       await с(200);
@@ -5837,14 +5742,14 @@ function підсумокМоделі(){
     const доЗаписів = await записів();
     const п0 = першаЖива;
     await показатиВердикт(першаЖива);
-    await знімок('otsin1_1_do_dotyku', null, true);
+    await знімок('otsin1_1_do_dotyku', null, {тут: true});
     const лічбаДо = await лічба();
     const змДо1 = await стор.evaluate(п => (відповідь(п).зміна || 0), першаЖива);
     await стор.click('#к-' + першаЖива + ' .ряд[data-поле="верд"] .чип[data-код="as_is"]');
     await дочекатись(першаЖива, змДо1);
     const після1 = await записів();
     const лічба1 = await лічба();
-    await знімок('otsin1_2_pislia_dotyku_fokus', null, true);
+    await знімок('otsin1_2_pislia_dotyku_fokus', null, {тут: true});
     const фокус = await стор.evaluate(п0 => ({рамка: document.getElementById('ком-' + п0).classList.contains('в-фокус'),
       порада: (document.getElementById('порада-поля-' + п0) || {}).textContent || '',
       кнопка_вимкнена: document.getElementById('зап-' + п0).disabled, статус: (document.getElementById('вст-' + п0) || {}).textContent || ''}), першаЖива);
@@ -5874,7 +5779,7 @@ function підсумокМоделі(){
     await чекатиДіюЯдра(стор, доЗап, 'показатиОбраз', 120000);
     await дочекатись(першаЖива);
     const після2 = await записів(), де2 = await видимі();
-    await знімок('otsin1_3_pislia_zapysu_nastupна', null, true);
+    await знімок('otsin1_3_pislia_zapysu_nastupна', null, {тут: true});
     console.log('   після слів і «Записати вердикт»: записів ' + після2 + ' · видно картку ' + де2 + ' · лічильник «' + await лічба() + '»');
     ф('друга вісь, слова й «Записати вердикт» дописують ТОЙ САМИЙ запис, а не плодять другий', після2 === після1, [після1, після2]);
     ф('«Записати вердикт» веде на наступну неоцінену картку (наступна жива після першої)', де2.join() === String(другаЖива), де2);
@@ -5894,7 +5799,7 @@ function підсумокМоделі(){
     await стор.click('#зап-' + останняЖива, {noWaitAfter: true});
     await дочекатись(останняЖива);
     const фінал = await лічба(), деФінал = await видимі();
-    await знімок('otsin1_4_usi_otsineni', null, true);
+    await знімок('otsin1_4_usi_otsineni', null, {тут: true});
     console.log('   усі картки торкнуто: записів ' + await записів() + ' на ' + всього + ' карток · лічильник «' + фінал + '» · картка на екрані ' + деФінал);
     ф('усі оцінено — «оцінено M з M», один запис на картку', фінал === 'оцінено ' + всього + ' з ' + всього && (await записів()) === всього, [фінал, await записів()]);
     ф('неоцінених нема — лишаємось на місці, без нових екранів', деФінал.join() === String(останняЖива), деФінал);
@@ -6404,21 +6309,15 @@ function підсумокМоделі(){
        (мережі нема за побудовою), під нею має стелю 6 × 2,5 с. */
     const фотоДо = await дотягнутиФото();
     await знімок('ne_tsia_do_poz' + рука1 + '_ruka1', '#к-' + рука1);
-    /* 10.10 (рядок 4120): знімок ВІКНА 390×844 з переліком речей угорі — на довгому знімку картки панель унизу
-       (`position: fixed`) лягає поверх переліку й рядка під ним, і напис дії видно не так, як бачить жінка */
-    const доПерелік = () => стор.evaluate(і => { const с = document.querySelector('#к-' + і + ' .список');
-      if (с) window.scrollTo(0, с.getBoundingClientRect().top + window.scrollY - 90); }, рука1);
-    await доПерелік(); /* усталення скролу scrollTo перед знімком переліку (дії ядра нема) */ await с(200);
     const до_напис = await стор.evaluate(і => { const к = document.querySelector('#к-' + і + ' button.замін');
       const нц = document.querySelector('#к-' + і + ' .не-ця-рядок');
       return {текст: (к || {}).textContent, значок: !!(к && к.querySelector('svg')), натиснуто: (к || {}).getAttribute && к.getAttribute('aria-pressed'),
               пояснення: ((нц || {}).textContent || ''), поясненняВидно: !!(нц && нц.offsetParent)}; }, рука1);
-    await знімок('ne_tsia_perelik_do', null, true);
     const замінДо = await стор.evaluate(і => ((П.картки[і].етапи || {}).заміни || []).length, рука1);
     /* Картка руки 1 перед очима: запис вердикту сцени 4а міг пізніше пересунути екран на наступну неоцінену картку, і
        дотик чекав схованої кнопки 30 с («element is not visible», живий прохід 18.12). */
     await показатиОбразСтенд(стор, рука1);
-    await доПерелік(); await с(200);
+    
     /* Оболонка (`показ/дзеркало/pair.js`, `html[data-pair-looks]`) ховає перелік речей на картці образів: жінка відкриває
        річ з плитки й тисне там «Не ця · замінити», а та клікає ту саму кнопку `#замін-<картка>-<річ>` (pair-native-replace).
        Тому дотик — тим самим кліком по тій самій кнопці, а не Playwright-дотиком по схованому переліку. */
@@ -6436,7 +6335,6 @@ function підсумокМоделі(){
               відповідьБіляРечі: в ? в.textContent : '', відповідьВидно: !!(в && в.offsetParent)};
       function k_svg(х){ return х.querySelector('svg'); }
       function sp_(х){ return х ? getComputedStyle(х).color : null; } }, рука1);
-    await знімок('ne_tsia_perelik_poznacheno', null, true);
     const позначено = await стор.evaluate(і => {
       /* рядок БІЛЯ СПИСКУ РЕЧЕЙ, а не в блоці «Що заважає?»: той `display:none`,
          доки вона не обрала вердикт, тобто в мить тапу його на екрані нема */
@@ -6795,28 +6693,8 @@ function підсумокМоделі(){
        (борг ПЕРЕДАЧА: «Усі образи» з картинками — стенд не прокручує»). Тут те
        саме, що робить палець: прокрутити список і дати браузерові дотягнути кожен
        кадр, перш ніж знімати. Без `ZNIMKY` це просто кілька зайвих мілісекунд. */
-    for (let раунд = 0; раунд < РАУНДІВ_ФОТО; раунд++){
-      const лишилось = await стор.evaluate(() => {
-        let чекаємо = 0;
-        for (const i of document.querySelectorAll('#біб-список .біб-образ img')){
-          if (i.complete && i.naturalWidth > 0) continue;
-          i.loading = 'eager';
-          const s_ = i.src; if (s_) i.src = s_;   /* без пустого `src` посередині — Ф-143, вище */
-          i.scrollIntoView({block: 'center'});
-          чекаємо++;
-        }
-        return чекаємо;
-      });
-      if (!лишилось) break;
-      /* імітація часу мережі: завантаження зовнішніх фотографій крамниць з CDN (дії ядра нема) */ await с(1500);
-    }
-    await стор.evaluate(() => { const сп = document.getElementById('біб-список');
-                                if (сп) сп.scrollIntoView({block: 'start'}); });
-    /* усталення скролу scrollIntoView перед знімком списку (дії ядра нема) */ await с(400);
+    await довантажитиФото(стор, '#біб-список', ТАЙМАУТ_ФОТО_КАРТКИ_МС);
     await знімок('usi_obrazy', '#е-бібліотека');
-    await знімок('usi_obrazy_spysok', '#біб-список');
-    await знімок('usi_obrazy_vikno', null, true);
-    await знімок('usi_obrazy_povnyi', null);
     await зібратиТекст('екран «Усі образи» (бібліотека)', '#е-бібліотека');
     const плитки = await стор.evaluate(() => [...document.querySelectorAll('#біб-список .біб-образ')]
       .map(к => ({підпис: (к.innerText || '').replace(/\s+/g, ' ').trim().slice(0, 120),
@@ -7415,7 +7293,7 @@ function підсумокМоделі(){
                                            /* рядок 3460: перенесена з іншого фото й спір слова з виміром */
                                            ...(р.ід_моделі ? {з: р.ід_моделі} : {}),
                                            ...((р.вимір || {}).спір ? {слово_моделі: р.вимір.спір.модель} : {})})),
-        сцена: с_.сцена || {}, без_входу: (с_.без_входу || []).filter(б => б.input).map(б => б.input),
+        сцена: с_.сцена || {}, не_знаю: (ОЦ.результат?.картка?.не_знаю || []).map(р => р.текст),
         звідки: с_.сцена_звідки || {}, день, екран: е.сценарій_екрана || {},
         /* рішення 15577: рядок сцени картки й підписи полів сцени, узятих з розмови (ті самі словники, що в показі) */
         мета: к ? ((к.querySelector('.мета-рядок') || {}).textContent || '') : '',
@@ -7424,19 +7302,19 @@ function підсумокМоделі(){
           : п === 'смуга_погоди' ? (ВІДЧУТТЯ_П[(с_.сцена || {}).смуга_погоди] || null)
           : п === 'пора' ? (ПОРА_СЛОВОМ_П[(с_.сцена || {}).пора] || null)
           : п === 'опади' ? (ОПАДИ.find(([к]) => к === с_.сцена?.опади)?.[1] || null) : null).filter(Boolean),
-        знахідок: ((с_.суд || {}).findings || []).length,
-        пар: ((с_.суд || {}).findings || []).filter(з => new Set(з.речі || []).size > 1).map(з => з.правило),
+        знахідок: (с_.знахідки || []).length,
+        пар: (с_.знахідки || []).filter(з => new Set(з.речі || []).size > 1).map(з => з.правило),
         зміни: (с_.зміни || []).map(з => ({ід: з.ід, звідки: з.звідки, нова: з.нова, дельта: з.дельта})),
         крамниця: (с_.зміни_звіт || {}).крамниця || null, мс_суду: с_.мс,
-        сторож: ((е.відповідь || {}).сторож || []).map(х => х.де + ' ' + х.чому),
+        відкинуто: ((е.відповідь || {}).відкинуто_до_повтору || (е.відповідь || {}).відкинуто || []).map(х => (х.частина || '') + ' ' + х.чому),
         порядок: к ? [...к.querySelectorAll('.оц-відповідь, h3, details summary, .вердикт .мітка')].map(х => х.textContent.trim().slice(0, 40)) : [],
         згорнуто: !!(к && к.querySelector('details.оц-не-знаю') && !к.querySelector('details.оц-не-знаю').open),
         текст: к ? (к.querySelector('.к-текст') || к).innerText : ''};
     });
     console.log('   оцінка за ' + ((Date.now() - т0) / 1000).toFixed(1) + ' с (суд ' + о6.мс_суду + ' мс): '
       + JSON.stringify({виклики: о6.виклики, образ: о6.образ, запасні: о6.запасні, виміри: о6.виміри, сцена: о6.сцена,
-                        без_входу: о6.без_входу, знахідок: о6.знахідок, пар: о6.пар, зміни: о6.зміни, крамниця: о6.крамниця,
-                        сторож: о6.сторож, порядок: о6.порядок}).slice(0, 3000));
+                        не_знаю: о6.не_знаю, знахідок: о6.знахідок, пар: о6.пар, зміни: о6.зміни, крамниця: о6.крамниця,
+                        відкинуто: о6.відкинуто, порядок: о6.порядок}).slice(0, 3000));
     /* рядок 5740: що вона зробила з переліком — дотики й час до «Так» зі звіту власника (вікно 390×844) */
     console.log('   перелік (5740): ' + JSON.stringify(await стор.evaluate(() => ({
       підтвердження: (ОЦ.етапи || {}).підтвердження || null, карткаВидно: !!document.getElementById('оц-картка'),
@@ -7552,19 +7430,19 @@ function підсумокМоделі(){
         JSON.stringify(о6.сцена[к]) === JSON.stringify(о6.день[к])
         && (о6.день[к] === undefined || о6.звідки[к] === 'situation'))
       && о6.сцена.темп_c == null
-      && (НАГОДИ_СЦЕНИ.some(к => о6.сцена[к]) || о6.без_входу.includes('occasion'))
-      && (о6.сцена.смуга_погоди || о6.без_входу.includes('temperature')),
-      [о6.сцена, о6.звідки, о6.день, о6.екран, о6.без_входу]);
+      && (НАГОДИ_СЦЕНИ.some(к => о6.сцена[к]) || о6.не_знаю.some(т => /куди ти йдеш|where you are going/i.test(т)))
+      && (о6.сцена.смуга_погоди || о6.не_знаю.some(т => /погод|weather/i.test(т))),
+      [о6.сцена, о6.звідки, о6.день, о6.екран, о6.не_знаю]);
     ф('6: образ судиться ЦІЛИМ — є знахідка про кілька речей одразу', о6.пар.length >= 1, о6.пар);
     /* Заглушка навмисно кладе хибне «усі кольори — твої», і сторож мусить його зняти. Жива модель такого не
        пише — вона помиляється в іншому, і тут міряється наслідок, спільний для обох: коли є річ поза палітрою,
        картка не стверджує, що всі кольори в палітрі (зняв це сторож чи моделі й не спало на думку). */
     ф('6: коли є річ поза палітрою, картка НЕ каже «усі кольори — твої» (заглушка: сторож зняв навмисну хибу)',
-      (МОДЕЛЬ_ЖИВА || !о6.виміри.some(в => в.палітра === 'поза палітрою') || о6.сторож.some(х => /palette_not_in/.test(х)))
+      (МОДЕЛЬ_ЖИВА || !о6.виміри.some(в => в.палітра === 'поза палітрою') || о6.відкинуто.some(х => /works_support/.test(х)))
       && !/Усі кольори тут — твої|Every color here is yours/.test(о6.текст)
-      && !(о6.виміри.some(в => в.палітра === 'поза палітрою') && /(усі|всі) кольори[^.]{0,40}(твої|палітр)/i.test(о6.текст)), о6.сторож);
+      && !(о6.виміри.some(в => в.палітра === 'поза палітрою') && /(усі|всі) кольори[^.]{0,40}(твої|палітр)/i.test(о6.текст)), о6.відкинуто);
     /* Спільний суд дає «що вдало» лише засвідченою опорою, а «що змінити» — лише зміною, що пройшла суд: блок є на
-       картці тоді й лише тоді, коли суд його дав (заглушка пише `works` тільки з `supported`). */
+       картці тоді й лише тоді, коли суд його дав (заглушка бере `works` з опор, названих у запиті). */
     const блоки6 = [...((МОДЕЛЬ_ЖИВА || ОПОР_В_ЗАПИТІ_ОЦІНКИ) ? ['Що вдало'] : []),
       ...((о6.зміни.length && !(МОДЕЛЬ_ЖИВА && !о6.порядок.includes('Що змінити'))) ? ['Що змінити'] : []), 'Чого я не знаю', 'Вдягнеш?'];
     ф('6: картка — відповідь першою → «Що вдало» (є опора) → «Що змінити» (є зміна) → «Чого я не знаю» (згорнуто) → «Вдягнеш?»',
@@ -7575,9 +7453,6 @@ function підсумокМоделі(){
     ф('6: на картці нема номерів, hex, кодів правил і ідів фото',
       !НОМЕР.test(о6.текст) && !HEX.test(о6.текст) && !КОД.test(о6.текст) && !ІД_ОЦІНКИ.test(о6.текст), о6.текст.slice(0, 400));
     await знімок('otsinka_kartka', '#оц-картка');
-    await стор.evaluate(() => { const к = document.getElementById('оц-картка'); if (к) к.scrollIntoView(); });
-    /* усталення скролу scrollIntoView перед знімком вікна (дії ядра нема) */ await с(200);
-    await знімок('otsinka_kartka_vikno', null, true);
     await зібратиТекст('картка «Оціни мій образ»', '#оц-картка');
     await розгорнутиНеЗнаюОцінки('6');
     /* вердикт тими самими чипами, що й на картках образів → журнал з етапами */
@@ -7674,8 +7549,16 @@ function підсумокМоделі(){
                 чат: Екран.стан.режим === 'оцінка' ? '' : String((ЧАТ_П[ЧАТ_П.length - 1] || {}).текст || '').slice(0, 300),
                 подія: подія?.джерело ? подія.значення : null, нова_оцінка: ОЦ.ід !== попередня,
                 промпти: ((ОЦ.етапи || {}).виклики || []).filter(в => /^оцінка/.test(в.крок))
-                  .map(в => ({крок: в.крок, без_нагоди: /did not name the occasion/.test(в.запит.текст),
-                              нагода: (/"occasion":\s*"([^"]+)"/.exec(в.запит.текст) || [])[1] || null}))}; }, оцінкаДо6б);
+                  .map(в => {
+                    /* День у запиті — факти картки: нагода стоїть полем «подія» її словами чи підписом плитки, з тим
+                       самим джерелом і уривком, що в Ситуації; неназвана — темою «Не вдалося перевірити». */
+                    const факти = Object.values(JSON.parse(в.запит.текст.slice(в.запит.текст.indexOf('{'))).facts);
+                    const день = факти.find(ф => ф.state === 'known' && ф.field === 'подія')?.value;
+                    const та_сама = !!день?.значення && день.джерело === подія?.джерело
+                      && (день.уривок ?? null) === (подія?.уривок ?? null);
+                    return {крок: в.крок, без_нагоди: факти.some(ф => ф.state === 'held' && /нагоді: ти її не назвала/.test(ф.topic || '')),
+                            нагода: та_сама ? подія.значення : null, слова: день ?? null};
+                  })}; }, оцінкаДо6б);
       console.log('   промпти ОЦІНКА (рядок 2210): ' + JSON.stringify({подія: о6б.подія, промпти: о6б.промпти}));
       console.log('   ' + JSON.stringify({режим: о6б.режим, фото: о6б.фото, питання: о6б.питання,
         речей: о6б.речей, помилка: о6б.помилка}).slice(0, 400));
@@ -7724,7 +7607,6 @@ function підсумокМоделі(){
     await діяІЧекати(стор, () => стор.click('#до-бібліотеки'), 'бібліотека');
     await дотягнутиФото();
     await знімок('usi_obrazy_pislia_prymirky', '#е-бібліотека');
-    await знімок('usi_obrazy_pislia_prymirky_povnyi', null);
     await зібратиТекст('екран «Усі образи» після приміряння', '#е-бібліотека');
     const п2 = await стор.evaluate(() => [...document.querySelectorAll('#біб-список .біб-образ')]
       .map(к => ({підпис: (к.innerText || '').replace(/\s+/g, ' ').trim().slice(0, 90),
@@ -7762,19 +7644,7 @@ function підсумокМоделі(){
          плитки з адресою кадру. Так знімок показує те, що жінка побачить через
          мить, а не перші 400 мс, і в наступного, хто сюди прийде, є числа. */
       if (р === 'бібліотека'){
-        for (let раунд = 0; раунд < РАУНДІВ_ФОТО; раунд++){
-          const лишилось = await стор.evaluate(() => {
-            let чекаємо = 0;
-            for (const i of document.querySelectorAll('#біб-список .біб-образ img')){
-              if (i.complete && i.naturalWidth > 0) continue;
-              i.loading = 'eager'; i.scrollIntoView({block: 'center'}); чекаємо++;
-            }
-            return чекаємо;
-          });
-          if (!лишилось || !ФОТО_КРАМНИЦЬ) break;
-          /* імітація часу мережі: завантаження зовнішніх фотографій крамниць з CDN (дії ядра нема) */ await с(1500);
-        }
-        await стор.evaluate(() => { const сп = document.getElementById('біб-список'); if (сп) сп.scrollIntoView({block: 'start'}); });
+        await довантажитиФото(стор, '#біб-список', ТАЙМАУТ_ФОТО_КАРТКИ_МС);
         const пл = await стор.evaluate(() => [...document.querySelectorAll('#біб-список .біб-образ')].map(к => {
           const і = к.querySelector('img');
           return {образ: ((к.querySelector('b') || {}).textContent || '').trim(),
@@ -7784,13 +7654,6 @@ function підсумокМоделі(){
         console.log('   плитки «Усіх образів»: ' + пл.map(п => п.образ + ' → ' + п.стан).join(' · '));
         for (const п of пл.filter(п => п.стан !== 'кадр' && п.кадр)) console.log('     · ' + п.образ + ' ' + п.стан + ' ' + п.кадр);
       }
-      await знімок('ekran_' + ім, сел);
-      /* ЕКРАН, ЯКИЙ ДОВШИЙ ЗА ЕКРАН (тестувальниця, 24.09). Знімок ЕЛЕМЕНТА бере
-         рівно ту частину, що зараз у вікні: на екрані сценарію рядки «Прикраси»,
-         «Не відкривати», «Палітра» й «Усе правильно?» лишались нижче краю, і в
-         `текст_екранів.txt` вони були, а на знімку — ні. Тобто дивитись очима
-         (CLAUDE.md п.10) було нічого. Другий кадр — усієї сторінки: нижні рядки
-         видно, і видно, що саме стоїть у рядку «Не відкривати». */
       await знімок('ekran_' + ім + '_povnyi', null);
       await зібратиТекст('екран «' + р + '»', сел);
     }

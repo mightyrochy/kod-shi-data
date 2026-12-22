@@ -33,10 +33,7 @@
   }
   function resumeIntro(){
     if(hiddenAt!==null&&Date.now()-hiddenAt>=resumeAfter){
-      if(available()){
-        if(зрізПрофіляП().профілі.створено)pair.stage('mirror');
-        else route('профіль',false);
-      }
+      if(available())pair.stage('mirror');
       playIntro();
     }
     hiddenAt=null;
@@ -104,9 +101,9 @@
     if(Екран.стан.аркуш)закритиАркуш();close();
     if(extra){
       const changed=was!==extra.key;
-      Екран.змінити({додатковий:extra.key});offerContext(extra.context?.[0],extra.context?.[1]);document.documentElement.dataset.extra=extra.key;
+      Екран.змінити({додатковий:extra.key});offerContext(...(extra.context||[]));document.documentElement.dataset.extra=extra.key;
       const el=node('mirror-extras');el.hidden=false;el.innerHTML=extra.content;
-      headerKey='';setHeading(extra.title,extra.controls||button('face','До образу','назад'));
+      headerKey='';setHeading(extra.title,extra.controls||button('face','До люстерка','назад'));
       sync();
       if(changed||top){setDrawer(false);work.scrollTop=0;work.focus({preventScroll:true});}
       lastScreen=екранЖінки();
@@ -122,6 +119,7 @@
     return true;
   }
   const route=(mode,focus=true)=>go({mode,focus});
+  // `words` — питання словами або дія, що готує його сама.
   function offerContext(label='',words=''){
     contextWords=words;const host=node('pair-chat-context'),b=host.querySelector('button');
     host.hidden=!words;if(words)b.textContent=label;
@@ -210,8 +208,7 @@
     scheduled=false;
     if(available()&&!opened){
       opened=true;
-      if(зрізПрофіляП().профілі.створено)pair.stage('mirror');
-      else route('профіль',false);
+      pair.stage('mirror');
       return;
     }
     const mode=режимЕкрана()||'сценарій';document.documentElement.dataset.room=mode;
@@ -235,8 +232,8 @@
     const screen=екранЖінки();
     if(lastScreen!==screen||screen==='mirror')setDrawer(false);
     lastScreen=screen;
-    /* «Для добору додай…» видно на головному й на умовах нагоди; решта рядків відгуку — лише на умовах */
-    feedback.hidden=!inCase||!['mirror','understood'].includes(screen);
+    /* питання нагоди й статус збирання — на умовах нагоди */
+    feedback.hidden=!inCase||screen!=='understood';
     if(mode==='бібліотека'&&!extra){nativeSeals();node('mirror-saved-manual').hidden=pair.blindShelf();if(!pair.blindShelf())window.Rack?.library();}
     const last=ЧАТ_П.at(-1);
     if(last!==lastTurn&&last&&following&&(!mobile.matches||drawerOpen||екранЖінки()==='mirror')){
@@ -304,7 +301,7 @@
     const note=ЧАТ_П.find(n=>n.локальна===form.dataset.id);if(!note){close();return;}
     const words=new FormData(form).get('words').trim();
     if(!words&&!note.фото?.length){form.elements.words.focus();return;}
-    note.текст=words;позначитиЗміну();показатиРозмову();зберегтиЧернетку();close();schedule();
+    note.текст=words;delete note.прочитана;позначитиЗміну();показатиРозмову();зберегтиЧернетку();close();schedule();
   }
   function saveNote(){
     const input=node('чат-поле'),text=input.value.trim(),photos=ФОТО_ВКЛАДЕНІ_П.slice();
@@ -368,7 +365,7 @@
     Екран.малювач('дзеркало-робота',['режим','вхід','крок','запущено','панель','розмова','випадок','сценарій','профілі','мірки','колір','поля','аркуш','збирання','образ','образи','палітра','фото','бібліотека','кошик','заміна','картка','примірка','полотно_картки','статус_збирання','стан_палітри','оцінка'],schedule);
   }
   const handlers={talk:()=>goTalk(),speak:()=>editWords(true),write:()=>editWords(),face:goFace,cases:()=>route('сценарії'),assess:()=>route('оцінка'),library:()=>pair.dailyShelf(),profile:()=>route('профіль'),access,'edit-note':editNote,'save-note':saveNote,hand:k=>{M.set(k);close();},'close-sheet':close,occasion:chooseOccasion,
-    'context-question':()=>{if(contextWords)startWords(contextWords);},'my-colors':personalColors, collapse:()=>{setDrawer(false);node('pair-handle').focus({preventScroll:true});},
+    'context-question':()=>typeof contextWords==='function'?contextWords():contextWords&&startWords(contextWords),'my-colors':personalColors, collapse:()=>{setDrawer(false);node('pair-handle').focus({preventScroll:true});},
     'ask-review':()=>{setDrawer(false);node('оц-питання').focus();},
     themes:showThemes,'body-photo':()=>pair.handlers['pair-photo'](),'take-photo':()=>startWords('Збери образ під мою річ.',true)};
   const pair=window.createMirrorPair({chooseOccasion,startWords,guard,go,node,ik,escape,button,money,tone,dialog,close,route,showExtra,closeExtras,

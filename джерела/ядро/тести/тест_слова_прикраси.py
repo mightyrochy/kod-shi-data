@@ -7,14 +7,16 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
 
 from ядро import під_день, слова_правил  # noqa: E402
-from ядро.поняття import Річ, Факт  # noqa: E402
+from ядро.поняття import НЕ_ПЕВНИЙ, Річ, Факт  # noqa: E402
 from ядро.тести.ситуації import ситуація  # noqa: E402
 
 _ЧАСТИНА = {с.код for с in слова_правил.ЧАСТИНИ["прикраси"].СЛОВА}
 
 
 def _річ(слот, **код):
-    return Річ(ід=f"{слот}-{sorted(код.items())}", слот=слот, код={п: Факт(в, "крамниця") for п, в in код.items()})
+    """Кілька можливих кодів — кортеж: так їх читає `річ.читати` («не певний» з межами)."""
+    return Річ(ід=f"{слот}-{sorted(код.items())}", слот=слот, код={
+        п: Факт(НЕ_ПЕВНИЙ, "крамниця", межі=в) if isinstance(в, tuple) else Факт(в, "крамниця") for п, в in код.items()})
 
 
 def _день(ключ="ж3", план=None, **сказала):
@@ -41,10 +43,16 @@ class СловаПрикрас(unittest.TestCase):
         self.assertIn("K-ACC-01", _коди(_день(), _річ("шарф", kind="scarf")))
         self.assertNotIn("K-ACC-01", _коди(_день(), ВЕРХ, _річ("сумка", kind="bag")))
 
+    def test_передумова_пояса_ще_до_вибору(self):
+        """K-ACC-02: «Before choosing belt width and placement» — тулуб і талія; K-ACC-01: масу низу врівноважує сумка."""
+        слово, = (с["rule"] for с in слова_правил.для("складання", _день(), (_річ("пояс"),)) if с["id"] == "K-ACC-01")
+        self.assertIn("short torso with no waist", слово)
+        self.assertIn("bag balances a full hem", слово)
+
     def test_два_тони_металу(self):
         self.assertIn("K-CRA-07", _коди(_день(), КОЛЬЄ, СЕРЕЖКИ))
         self.assertNotIn("K-CRA-07", _коди(_день(), КОЛЬЄ, _річ("сережки", metal_tone="yellow")))
-        self.assertNotIn("K-CRA-07", _коди(_день(), КОЛЬЄ, _річ("сережки", metal_tone={"не_певний": ["white", "rose"]})))
+        self.assertNotIn("K-CRA-07", _коди(_день(), КОЛЬЄ, _річ("сережки", metal_tone=("white", "rose"))))
         self.assertNotIn("K-CRA-07", _коди(_день(), КОЛЬЄ, _річ("сережки")), "тон невідомий")
 
     def test_кольє_й_виріз(self):
@@ -62,24 +70,42 @@ class СловаПрикрас(unittest.TestCase):
         self.assertIn("K-CRA-12", _коди(_день(), хустка, вид="ремонт"))
         self.assertNotIn("K-CRA-12", _коди(_день(), хустка))
         self.assertNotIn("K-CRA-12", _коди(_день(), _річ("шарф", kind="scarf"), вид="ремонт"))
-        self.assertIn("K-ACC-09", _коди(_день(), брошка, ВЕРХ, вид="вибір"))
+        for вид in ("вибір", "опис"):
+            self.assertIn("K-ACC-09", _коди(_день(), брошка, ВЕРХ, вид=вид))
         self.assertNotIn("K-ACC-09", _коди(_день(), брошка, _річ("верх", thickness="thick"), вид="вибір"))
         self.assertNotIn("K-ACC-09", _коди(_день(), _річ("брошка", material="textile"), ВЕРХ, вид="вибір"))
         self.assertNotIn("K-ACC-09", _коди(_день(), брошка, _річ("верх"), вид="вибір"), "товщина невідома")
         self.assertNotIn("K-ACC-09", _коди(_день(), брошка, ВЕРХ))
 
+    def test_легший_камінь_коли_є_з_чого_обрати(self):
+        прозорий, непрозорий = (_річ("сережки", kind="studs", settings=[{"what": "clear_stone", "transparency": т}])
+                                for т in ("transparent", "opaque"))
+        self.assertIn("K-JEW-03", _коди(_день(), прозорий, непрозорий))
+        self.assertNotIn("K-JEW-03", _коди(_день(), прозорий))
+        self.assertNotIn("K-JEW-03", _коди(_день(), непрозорий, СЕРЕЖКИ), "прозорість не записано")
+
+    def test_зайвий_аксесуар_чи_шар_у_ремонті(self):
+        """K-CRA-04 лічби не називає: зайвим буває і єдиний аксесуар, і шар, за будь-якого наміру."""
+        for зайве in (КОЛЬЄ, _річ("пояс"), _річ("верхній_шар", kind="jacket")):
+            self.assertIn("K-CRA-04", _коди(_день(), зайве, ВЕРХ, вид="ремонт"))
+            self.assertIn("K-CRA-04", _коди(_день(намір=(Факт("statement", "форма"),)), зайве, вид="ремонт"))
+            self.assertNotIn("K-CRA-04", _коди(_день(), зайве))
+        self.assertNotIn("K-CRA-04", _коди(_день(), ВЕРХ, вид="ремонт"))
+
     def test_сильний_акцент_на_її_прохання(self):
         self.assertIn("K-ACC-13", _коди(_день(намір=(Факт("statement", "форма"),))))
-        self.assertNotIn("K-ACC-13", _коди(_день(намір=(Факт("comfort_first", "форма"),))))
+        for намір in ("comfort_first", "fashion_forward", "editorial"):
+            self.assertNotIn("K-ACC-13", _коди(_день(намір=(Факт(намір, "форма"),))), "сміливість — не прохання про акцент")
         self.assertNotIn("K-ACC-13", _коди(_день()))
 
-    def test_широкі_криси_сонячного_чи_ошатного_дня(self):
+    def test_широкі_криси(self):
+        """K-HAT-02: горизонталь біля обличчя є за будь-якої погоди; про примірку — коли капелюх уже в образі."""
         капелюх = _річ("головний_убір", kind="hat", brim="wide")
-        self.assertIn("K-HAT-02", _коди(_день(смуга_погоди="hot"), капелюх))
-        self.assertIn("K-HAT-02", _коди(_день(смуга_погоди="cold", подія="wedding_guest"), капелюх))
-        self.assertNotIn("K-HAT-02", _коди(_день(смуга_погоди="cold", подія="walk"), капелюх))
-        self.assertNotIn("K-HAT-02", _коди(_день(смуга_погоди="hot"), _річ("головний_убір", kind="hat", brim="narrow")))
-        self.assertNotIn("K-HAT-02", _коди(_день(смуга_погоди="hot"), _річ("головний_убір", kind="hat")), "криси невідомі")
+        for день in (_день(смуга_погоди="hot"), _день(смуга_погоди="cold", подія="walk")):
+            self.assertIn("K-HAT-02", _коди(день, капелюх, вид="вибір"))
+            self.assertNotIn("K-HAT-02", _коди(день, капелюх))
+            for криси in ({"brim": "narrow"}, {}):
+                self.assertNotIn("K-HAT-02", _коди(день, _річ("головний_убір", kind="hat", **криси), вид="вибір"))
 
     def test_діловий_день(self):
         self.assertIn("K-MEN-19", _коди(_день(подія="work"), СЕРЕЖКИ))

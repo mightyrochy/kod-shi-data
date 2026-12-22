@@ -3,6 +3,13 @@
   const R=window.MirrorRoom,M=window.MirrorMaterial,I=window.MirrorIndex;
   const e=R.escape,b=R.button,ik=R.ik,$=id=>document.getElementById(id);
   const catalogOptions={top:'Верх',bottom:'Низ',dress:'Сукня',coat:'Верхній шар',shoes:'Взуття',bag:'Сумка',jewels:'Прикраси',other:'Інше'};
+  // Її слово про свою річ: `fit:'no'` — не сидить, `wear` — що з нею сталося. Мовчить — не знаємо, і поля нема.
+  const WEAR={pilling:'Катишки',stretched:'Витягнулось',worn_heels:'Стоптані підбори',scuffed:'Потертості'};
+  const wearOf=slot=>({shoes:['worn_heels','scuffed'],bag:['scuffed'],jewels:[],other:['pilling','stretched','scuffed']})[slot]||['pilling','stretched'];
+  const herWord=p=>({...(p.fit==='no'?{fit:'no'}:{}),...(p.wear?.length?{wear:[...p.wear]}:{})});
+  const herWordLine=p=>[p.fit==='no'?'Не сидить':'',...(p.wear||[]).map(k=>WEAR[k])].filter(Boolean).join(' · ');
+  // Порівняння й образи, збережені з кодом місця замість слова, читаються тією самою таблицею показу.
+  const kindWord=p=>{const w=СЛОТ_НАЗВ_П[p.slotLabel]||p.slotLabel||'';return w.charAt(0).toUpperCase()+w.slice(1);};
   const makeId=()=>globalThis.crypto?.randomUUID?.()||Date.now().toString(36)+Math.random().toString(36).slice(2);
   const safeLink=s=>{try{const u=new URL(s);return ['https:','http:'].includes(u.protocol)?u.href:'';}catch{return '';}};
   const imageUrl=s=>typeof s==='string'&&s.startsWith('data:image/jpeg;base64,')?s:safeLink(s);
@@ -162,7 +169,7 @@
   const owned=(d,p)=>!!p&&(p.owned===true||!!closetItem(d,p));
   function amount(items,d){return items.reduce((s,p)=>{if(owned(d,p)||p.без_каталогу===true)return s;if(typeof p.price==='number')s.sum+=p.price;else s.unknown++;return s;},{sum:0,unknown:0});}
   function receipt(items,d){const a=amount(items,d);return R.money(a.sum)+(a.unknown?' · без ціни '+a.unknown:'');}
-  function photo(p){const src=imageUrl(p?.image);return '<span class="rack-photo">'+(src?'<img alt="'+e(p.name)+'" src="'+e(src)+'" loading="lazy" referrerpolicy="no-referrer">':'')+'<span class="rack-noimage">'+ik('вішак')+'<small>Фото відсутнє</small></span></span>';}
+  function photo(p){const src=imageUrl(p?.image);return '<span class="rack-photo">'+(src?'<img alt="'+e(p.name)+'" src="'+e(src)+'" loading="lazy" referrerpolicy="no-referrer">':'')+'<span class="rack-noimage">'+ik('вішак')+'<small>Фото недоступне</small></span></span>';}
   document.addEventListener('error',ev=>{const im=ev.target;if(im?.tagName==='IMG'&&im.closest('.rack-photo'))im.hidden=true;},true);
   // Чи запис її речі готовий: `own-record.js` міняє цей рядок на місці, коли він готовий.
   function recordLine(p,d,ready){
@@ -212,7 +219,7 @@
     // change() перевіряє редакцію, на якій розв’язали цей вибір.
     return value.startsWith('piece:')?position(d,value).piece:{...p};
   }
-  function tile(p,value=p.id,closet=null){return '<button type="button" class="rack-tile" data-ux="rack-item" data-value="'+e(value)+'">'+photo(p)+'<small>'+e(p.shop||p.slotLabel||'Своя річ')+'</small><b>'+e(p.name)+'</b>'+recordLine(p,closet,closet?'У гардеробі':cash(p))+'</button>';}
+  function tile(p,value=p.id,closet=null){return '<button type="button" class="rack-tile" data-ux="rack-item" data-value="'+e(value)+'">'+photo(p)+'<small>'+e(p.shop||kindWord(p)||'Своя річ')+'</small><b>'+e(p.name)+'</b>'+recordLine(p,closet,closet?herWordLine(p)||'У гардеробі':cash(p))+'</button>';}
   // Однакові назви в різних крамницях можливі. Зберігаємо порядок і номери відповіді.
   let shownSearch,foundRest=[];
   const lastSearch=()=>ЧАТ_П.findLast(r=>r.інструмент?.tool==='find_item')?.інструмент;
@@ -291,27 +298,31 @@
     if(primary[0]==='rack-add')primary[1]+=' · Варіант '+(side+1);
     const list=(primary[0]==='rack-add'&&target.some(q=>sameThing(q,p)))||(primary[0]==='rack-use'&&p.без_каталогу===true)?[]:[primary];
     if(!picker&&p.без_каталогу!==true)list.push(['rack-candidate','Порівняти']);
-    if(inCloset&&wardrobeId(inCloset)&&MirrorOwnRecord.recorded(inCloset))list.push(['rack-ask-look','Попросити образ із цією річчю']);
+    if(inCloset&&inCloset.fit!=='no'&&wardrobeId(inCloset)&&MirrorOwnRecord.recorded(inCloset))list.push(['rack-ask-look','Попросити образ із цією річчю']);
+    if(inCloset)list.push(['rack-state','Посадка й стан',closetValue]);
     list.push(inCloset?['rack-remove-own','Прибрати з гардероба',closetValue]:['rack-own','Маю цю річ']);
     return list;
   }
   async function item(id){
     const ctx=scope(),d=await load(ctx.profile),p=await lookup(id,d);if(!p||!current(ctx))return false;
-    const own=owned(d,p);
+    const own=owned(d,p),word=herWordLine(closetItem(d,p)||{});
     const buttons=itemActions(p,d).map(([key,label,value=id],i)=>b(key,label,'',value,i?'studio-text':'studio-primary'));
-    R.dialog(p.name,'<div class="rack-detail">'+photo(p)+'<div><b>'+e(own?'Своя річ':cash(p))+'</b><small>'+e(p.shop||p.slotLabel)+'</small>'+(own?recordLine(p,d,''):'')+(p.hue?'<p>'+e(p.hue)+'</p>':'')+(p.material?'<p>'+e(p.material)+'</p>':'')+(p.url&&p.без_каталогу!==true?'<a class="studio-link" target="_blank" rel="noopener noreferrer" href="'+e(p.url)+'">До крамниці</a>':'')+'</div></div>'+toolsLine(buttons));
+    R.dialog(p.name,'<div class="rack-detail">'+photo(p)+'<div><b>'+e(own?'Своя річ':cash(p))+'</b><small>'+e(p.shop||kindWord(p))+'</small>'+(own?recordLine(p,d,''):'')+(word?'<p>'+e(word)+'</p>':'')+(p.hue?'<p>'+e(p.hue)+'</p>':'')+(p.material?'<p>'+e(p.material)+'</p>':'')+(p.url&&p.без_каталогу!==true?'<a class="studio-link" target="_blank" rel="noopener noreferrer" href="'+e(p.url)+'">До крамниці</a>':'')+'</div></div>'+toolsLine(buttons));
+    if(!own&&catalogId(p))R.pair.stockNote(p.id,'.studio-link',x=>sameThing(p,x));
+  }
+  const attachedOwn=p=>({id:p.id,name:p.name,slot:p.slot,hue:p.hue,record:p.мітки_речі,...herWord(p)});
+  async function attachedPhoto(p){
+    if(!p.image?.startsWith('data:image/jpeg;base64,'))return {};
+    const img=new Image();img.src=p.image;await img.decode();
+    return {дані:p.image.split(',')[1],ширина:img.naturalWidth,висота:img.naturalHeight};
   }
   // Її річ із готовим записом іде в розмову вкладенням: фото вдруге не читають (`речіГардеробаЯдромП`).
   async function askLook(value){
     const ctx=scope(),d=await load(ctx.profile),p=closetItem(d,await lookup(value,d));
     if(!p||!wardrobeId(p)||!MirrorOwnRecord.recorded(p)||!current(ctx))return false;
-    const photo={};
-    if(p.image?.startsWith('data:image/jpeg;base64,')){
-      const img=new Image();img.src=p.image;await img.decode();
-      if(!current(ctx))return false;
-      Object.assign(photo,{дані:p.image.split(',')[1],ширина:img.naturalWidth,висота:img.naturalHeight});
-    }
-    вкластиРічГардеробаП({id:p.id,name:p.name,slot:p.slot,hue:p.hue,record:p.мітки_речі},photo);
+    const photo=await attachedPhoto(p);
+    if(!current(ctx))return false;
+    вкластиРічГардеробаП(attachedOwn(p),photo);
     R.close();
     R.startWords('Збери образ під мою річ «'+p.name+'».');
     return true;
@@ -450,13 +461,42 @@
     }
     const intro='<div class="rack-pair"'+(left&&right?' data-relation="чи"':'')+'>'+compareHalf(left,'left',taken)+compareHalf(right,'right',own)+'</div>';
     let info='';
-    if(left&&right)info='<div class="rack-summary">'+(note?'<b>'+e(note)+'</b>':'')+(left.slotLabel&&right.slotLabel?'<span>'+e(left.slotLabel+' · '+right.slotLabel)+'</span>':'')+'</div>';
+    if(left&&right)info='<div class="rack-summary">'+(note?'<b>'+e(note)+'</b>':'')+(left.slotLabel&&right.slotLabel?'<span>'+e(kindWord(left)+' · '+kindWord(right))+'</span>':'')+'</div>';
     if(left){
       const actions=[taken?b('closet','У гардеробі','так'):b('rack-decide','Беру','так','Беру','studio-primary')];
       if(!taken)actions.push(decision==='Відкласти'?'<span>Відкладено</span>':b('rack-decide','Відкласти','зберегти','Відкласти'));
       info+=toolsLine([...actions,b('rack-advice','Спитати стилістку','розмова')]);
     }
-    R.showExtra('buy','Купити чи ні?',intro+info,'',left?['Спитати про покупку','Чи варто купити «'+left.name+'»'+(right?', якщо є «'+right.name+'»':'')+'?']:null);
+    R.showExtra('buy','Купити чи ні?',intro+info,'',left?['Спитати про покупку',once(askPurchase)]:null);
+  }
+  // Ціна в крамниці могла змінитися, поки річ лежала в порівнянні. Інший варіант під тим самим ідом ціни не дає.
+  async function currentPrices(ctx){
+    const d=await load(ctx.profile),sides=['left','right'];
+    const fresh=await Promise.all(sides.map(s=>d.compare[s]&&catalogId(d.compare[s])?I.get(d.compare[s].id).catch(()=>null):null));
+    const moved=sides.filter((s,i)=>fresh[i]&&sameThing(d.compare[s],slim({...fresh[i],catalog:true}))&&(fresh[i].price??null)!==(d.compare[s].price??null));
+    if(!moved.length||!current(ctx))return d;
+    const updated=await change(state=>{for(const s of moved)state.compare[s].price=fresh[sides.indexOf(s)].price??null;},ctx.profile,d);
+    if(ctx.screen==='buy'&&current(ctx))await buy(ctx);
+    return updated;
+  }
+  // Питання про покупку несе самі речі екрана, а не лише назви: каталожну — ідом, власну — записом із гардероба.
+  async function askPurchase(){
+    const ctx=scope(),d=await currentPrices(ctx),{left,right}=d.compare;
+    if(!left||!current(ctx))return false;
+    const things=[];
+    for(const side of [left,right].filter(Boolean)){
+      const own=closetItem(d,side),p=own||side;
+      if(catalogId(p))things.push({річ:{звідки:'каталог',id:side.id,name:side.name,price:side.price,shop:side.shop,url:side.url,image:imageUrl(side.image),hue:side.hue,...(own?{owned:true}:{})}});
+      else if(wardrobeId(p)){
+        const фото=await attachedPhoto(p),recorded=MirrorOwnRecord.recorded(p);
+        if(recorded||фото.дані)things.push({фото,...(recorded?{річ:{...attachedOwn(p),звідки:'гардероб',лише_питає:true}}:{})});
+      }
+    }
+    if(!current(ctx))return false;
+    const named=p=>'«'+p.name+'»'+(!owned(d,p)&&typeof p.price==='number'?' за '+cash(p):'');
+    вкластиРечіКупівліП(things);
+    R.startWords('Чи варто купити '+named(left)+(right?(owned(d,right)?', якщо вже маю ':', якщо маю на вибір ')+named(right):'')+'?');
+    return true;
   }
   function compareOptions(){R.dialog('З чим порівняти?','<div class="studio-menu">'+b('rack-compare-own','З моєю річчю','вішак')+b('rack-compare-store','З річчю з каталогу','пошук')+'</div>');}
   function composePart(list,side,d){
@@ -476,7 +516,7 @@
     return items.map((p,i)=>{
       const own=owned(d,p),v=pieceValue(d,'draft',side,i);
       const shop=p.url&&p.без_каталогу!==true?'<a class="studio-link" href="'+e(safeLink(p.url))+'" target="_blank" rel="noopener noreferrer">До крамниці</a>':'';
-      return '<details class="pair-item-details"><summary>'+e(p.name)+'</summary><div class="rack-detail">'+photo(p)+'<div><b>'+e(own?'Моя річ':cash(p))+'</b><small>'+e(p.shop||p.slotLabel)+'</small><p>'+e([p.hue,p.material].filter(Boolean).join(' · '))+'</p>'+shop+'</div></div>'+
+      return '<details class="pair-item-details"><summary>'+e(p.name)+'</summary><div class="rack-detail">'+photo(p)+'<div><b>'+e(own?'Моя річ':cash(p))+'</b><small>'+e(p.shop||kindWord(p))+'</small><p>'+e([p.hue,p.material].filter(Boolean).join(' · '))+'</p>'+shop+'</div></div>'+
         (side!==null?toolsLine([b('rack-replace','Не ця · замінити','оберт',v),b('rack-own-instead','Маю свою','вішак',v)]):'')+'</details>';
     }).join('');
   }
@@ -561,7 +601,7 @@
     if(old.native&&!accept){R.route('образи');return;}
     return [0,1].includes(old.back)?chosen(old.side,ctx):compose(ctx);
   }
-  const saveTargets=new WeakMap();
+  const saveTargets=new WeakMap(),stateTargets=new WeakMap();
   async function saveForm(selected){
     const ctx=scope(),d=await load(ctx.profile);if(!current(ctx))return;
     const s=d.outfit,side=[0,1].includes(selected)?selected:targetSide(d);
@@ -578,7 +618,7 @@
       if(el.dataset.revision!==signature){
         const cards=d.saved.map(v=>'<button type="button" class="rack-saved-card" data-ux="rack-saved" data-value="'+e(v.id)+'">'+M.seal(v.things.map(t=>t.color),v.worn,77)+'<span><b>'+e(v.name)+'</b><small>'+e(v.worn?'Вдягала':receipt(v.things,d))+'</small></span></button>');
         const start=emptyShelf?'<button type="button" class="rack-first-look" data-ux="compose"><span class="rack-first-print" aria-hidden="true">'+Hand.art(M.get(),'welcome')+'</span><span>Зібрати перший образ '+ik('рух',18)+'</span></button>':toolsLine([b('compose','Зібрати вручну','плюс','','studio-primary')]);
-        el.innerHTML=start+toolsLine([b('cases','Мої нагоди','зберегти'),b('closet','Мої речі','вішак')])+(cards.length?'<div class="rack-saved">'+cards.join('')+'</div>':'');
+        el.innerHTML=start+toolsLine([b('cases','Мої нагоди','зберегти')])+(cards.length?'<div class="rack-saved">'+cards.join('')+'</div>':'');
         el.dataset.revision=signature;
       }
       const empty=$('біб-стан');
@@ -642,7 +682,7 @@
     const d=await load(ctx.profile);if(!current(ctx))return;
     const v=d.saved.find(r=>r.id===id);if(!v)return;selectedRecord=id;picker='';
     const first=v.things.find(t=>imageUrl(t.image))||v.things[0];
-    R.showExtra('saved',v.name,R.pair.relation('<div class="pair-eyebrow">Образ</div>'+(first?photo(first):''),'','<div class="pair-eyebrow">Зворот</div>'+reverse(v,d),'pair-record')+
+    R.showExtra('saved',v.name,R.pair.relation('<div class="pair-eyebrow">Образ</div>'+(first?photo(first):''),'','<div class="pair-eyebrow">Про образ</div>'+reverse(v,d),'pair-record')+
       shelf(v.things,d,'saved',id)+details(v.things,d,null)+toolsLine([b('rack-worn',v.worn?'Зняти позначку «Вдягала»':'Позначити «Вдягала»','так',v.id),b('rack-edit-saved','Редагувати','',v.id)]),b('library','Мої образи','назад'),['Спитати про збережений образ','Що можна змінити в образі «'+v.name+'» з речами '+v.things.map(p=>'«'+p.name+'»').join(', ')+'?']);
   }
   const registrations={
@@ -664,7 +704,7 @@
       },ctx.profile);
       if(current(ctx))await buy(ctx);
     },
-    'rack-advice':async()=>{const ctx=scope(),{left,right}= (await load(ctx.profile)).compare;if(current(ctx)&&left)R.startWords('Чи варто купити «'+left.name+'»'+(typeof left.price==='number'?' за '+cash(left):'')+(right?', якщо маю на вибір «'+right.name+'»':'')+'?');},
+    'rack-advice':askPurchase,
     'rack-own':async id=>{const ctx=scope(),use=picker;if(!ctx.profile)return;
       const draft=await load(ctx.profile),p=await lookup(id,draft);if(!p||!current(ctx))return false;
       await change(d=>{
@@ -681,6 +721,15 @@
       else if(ctx.screen==='manual-look')await chosen(chosenSide,ctx);
       else if(ctx.screen==='saved')await saved(selectedRecord,ctx);
       else R.say('Річ у гардеробі.');},
+    'rack-state':value=>{
+      const ctx=scope(),d=cache.get(ctx.profile),pos=d&&position(d,value);
+      if(pos?.source!=='closet')return false;
+      const p=pos.piece,wear=wearOf(p.slot),tick=(name,key,label,on)=>'<label><input type="checkbox" name="'+name+'" value="'+key+'"'+(on?' checked':'')+'>'+label+'</label>';
+      R.dialog('Посадка й стан','<form id="rack-state-form"><p>'+e(p.name)+'</p><div class="rack-which">'+tick('fit','no','Не сидить на мені',p.fit==='no')+'</div><small>Таку річ в образи не беремо.</small>'+
+        (wear.length?'<div role="group" aria-label="Сліди носіння"><p>Сліди носіння</p><div class="rack-which">'+wear.map(k=>tick('wear',k,WEAR[k],p.wear?.includes(k))).join('')+'</div></div>':'')+
+        '<button class="studio-primary" type="submit">Зберегти</button></form>');
+      stateTargets.set($('rack-state-form'),{ctx,d,index:pos.index,use:picker});
+    },
     'rack-remove-own':value=>{
       const d=cache.get(R.activeProfile()),pos=d&&position(d,value);
       if(pos?.source!=='closet')return false;
@@ -733,6 +782,21 @@
   };
   Object.entries(registrations).forEach(([name,fn])=>set(name,fn));
   document.addEventListener('submit',ev=>{
+    if(ev.target.id!=='rack-state-form')return;ev.preventDefault();
+    const form=ev.target,fd=new FormData(form),target=stateTargets.get(form);
+    once(async()=>{
+      if(!target||!current(target.ctx))return;
+      await change(d=>{
+        const p=d.closet[target.index],wear=fd.getAll('wear');
+        if(fd.get('fit')==='no')p.fit='no';else delete p.fit;
+        if(wear.length)p.wear=wear;else delete p.wear;
+      },target.ctx.profile,target.d);
+      if(!current(target.ctx)||$('mirror-sheet').open&&!form.isConnected)return;
+      R.close();
+      if(target.ctx.screen==='wardrobe')await closet(target.use,target.ctx);else R.say('Записано.');
+    })();
+  });
+  document.addEventListener('submit',ev=>{
     if(!['rack-own-form','rack-save-form'].includes(ev.target.id))return;ev.preventDefault();const form=ev.target,fd=new FormData(form),ctx=scope(),pid=ctx.profile,use=picker,occasion=R.pair.occasionLabel();
     const name=String(fd.get('name')).trim();
     if(!name){formError(form.elements.namedItem('name'),'Введи назву.');return;}
@@ -763,10 +827,27 @@
     })().finally(()=>{if(submit?.isConnected)submit.disabled=false;});
   });
   const repaintArtwork=once(async()=>{if(R.currentExtra()==='compose')await compose();else if(R.currentExtra()==='manual-look')await chosen(chosenSide);else if(R.currentExtra()==='saved'&&selectedRecord)await saved(selectedRecord);else if(режимЕкрана()==='бібліотека')library();});
-  function nativeWorn(id){
+  // Екран малює одразу: гардероб, якого ще не читали, довантажується, і екран перемальовується.
+  function shownRack(){
     const p=R.activeProfile();
     if(p&&!cache.has(p)&&!handles.has(p))load(p).then(()=>{if(R.activeProfile()===p)R.refresh();}).catch(err=>{if(R.activeProfile()===p)R.say(err?.message||unreadable().message);});
-    return !!cache.get(p)?.wornCards?.includes(id);
+    return cache.get(p);
+  }
+  const nativeWorn=id=>!!shownRack()?.wornCards?.includes(id);
+  // Фото речі гардероба за її адресою: в образі ядра стоїть лише адреса.
+  const ownImage=id=>shownRack()?.closet.find(p=>p.id===id&&wardrobeId(p))?.image||'';
+  /* Гардероб для добору образів (`річ_гардероба.для_добору`): своя річ — записом без зображення, річ каталогу з позначкою
+     «Маю цю річ» — ідом, коли під ним той самий товар. Котра придатна, вирішує ядро. */
+  async function wardrobe(){
+    const p=R.activeProfile();
+    if(!p)return [];
+    const rows=await Promise.all((await load(p)).closet.map(async it=>{
+      if(wardrobeId(it))return {...attachedOwn(it),photo:!!it.image};
+      if(!catalogId(it))return null;
+      const now=await I.get(it.id);
+      return now?.id===it.id&&sameThing(it,slim({...now,catalog:true}))?{id:it.id,catalog:true,...herWord(it)}:null;
+    }));
+    return rows.filter(Boolean);
   }
   async function toggleNativeWorn(id){
     const profile=R.activeProfile();
@@ -819,6 +900,11 @@
       if(page==='occasion')return $('mirror-occasions');
     }
     return null;
+  }
+  // Її речі для поради про шафу: назва, вид, барва й коди запису, без фото.
+  async function ownThings(){
+    const p=R.activeProfile();
+    return p?(await load(p)).closet.map(it=>({name:it.name,slot:it.slot,hue:it.hue,code:it.мітки_речі?.code,...herWord(it)})):[];
   }
   async function chatActions(words=''){
     offered.clear();
@@ -935,7 +1021,7 @@
     }
     return result;
   }
-  window.Rack={found,showFound,leaveReplacement,manualLooks,openManual,purpose:()=>picker,resetScreen,chatActions,runAction,library,repaintArtwork,nativeWorn,toggleNativeWorn:once(toggleNativeWorn),substituteNative:once(substituteNative)};
+  window.Rack={found,showFound,leaveReplacement,manualLooks,openManual,purpose:()=>picker,resetScreen,ownThings,chatActions,runAction,library,repaintArtwork,wardrobe,ownImage,nativeWorn,toggleNativeWorn:once(toggleNativeWorn),substituteNative:once(substituteNative)};
   MirrorOwnRecord.start({profile:R.activeProfile,ready:R.modelReady,own:wardrobeId,show:showRecords,
     read:p=>storage(p).then(d=>takeRecords(p,d)),write:(p,edit)=>storage(p,edit,true).then(d=>takeRecords(p,d))});
 

@@ -23,6 +23,7 @@ import re
 import slots as _СЛОТИ
 from ядро.договір_розмови import РІЧ_З_ЇЇ_СЛІВ as _РІЧ_З_ЇЇ_СЛІВ
 from ядро.пошук_покупки import ПАРАМЕТРИ as ПАРАМЕТРИ_ПОШУКУ
+from ядро.слова_правил.розмова import ТЕМИ as _ТЕМИ_ПИТАННЯ
 
 ІНСТРУМЕНТИ = {
     "open_screen": {
@@ -161,7 +162,7 @@ from ядро.пошук_покупки import ПАРАМЕТРИ as ПАРАМ�
         "для_моделі": "reads the item from her photos, from her words or from her screen and judges it for her body, "
                       "colouring and, when asked, her day",
         "коли": "she asks about a particular item: how it suits her, its colour or cut, whether or which to buy, "
-                "what to wear it with",
+                "what to wear it with; or asks a general question on one of topics, with no item",
         # Річ береться з самого виклику: фото, її слова про річ — записані моделлю, або ід речей образів на екрані. День
         # тут не джерело: річ, про яку вона лише питає, днем не записується.
         "вхід": {"type": "object", "additionalProperties": False, "properties": {
@@ -175,10 +176,14 @@ from ядро.пошук_покупки import ПАРАМЕТРИ as ПАРАМ�
                              "description": "ids from looks_on_screen: the items of the looks she sees now that "
                                             "she asks about"},
             "found_items": {"type": "array", "minItems": 1, "items": {"type": "string", "minLength": 1},
-                            "description": "ids from found_items: the items of the cards she sees now that she asks "
-                                           "about, e.g. which of them to buy first; send several to judge them "
-                                           "together"},
-            "for_day": {"type": "boolean", "description": "true only when she asks about it for her day"}}},
+                            "description": "ids from found_items: the items of the cards she sees now or attached to her "
+                                           "message that she asks about, e.g. which of them to buy first; send "
+                                           "several to judge them together"},
+            "for_day": {"type": "boolean", "description": "true only when she asks about it for her day"},
+            # Про що питання, крім самої речі: слова корпусу цих тем дістає друга відповідь ходу (#6864)
+            "topics": {"type": "array", "minItems": 1, "items": {"type": "string", "enum": list(_ТЕМИ_ПИТАННЯ)},
+                       "description": "only when she asks about it, not for how an item suits her: "
+                                      + "; ".join(f"{код} ({про})" for код, про in _ТЕМИ_ПИТАННЯ.items())}}},
         "переліки": {"screen_items": "looks_on_screen", "found_items": "found_items"},
         "вихід": {"type": "object", "required": ["done"], "properties": {
             "done": {"type": "boolean", "description": "чи річ прочитано й оцінено"}}},
@@ -186,8 +191,8 @@ from ядро.пошук_покупки import ПАРАМЕТРИ as ПАРАМ�
         "ядро": True,
     },
     "find_item": {
-        "робить": "знайти в каталозі точні збіги за кодами її опису й показати найкращі для неї",
-        "для_моделі": "finds and assesses shop items that match all requested codes",
+        "робить": "знайти в каталозі речі, найближчі до її опису, в межах її ціни й показати найкращі для неї",
+        "для_моделі": "finds and assesses the shop items closest to her request",
         "коли": "she asks to find an item in the catalogue",
         "вхід": {"type": "object", "additionalProperties": False, "required": ["item_type"],
                  "properties": ПАРАМЕТРИ_ПОШУКУ},
@@ -291,12 +296,14 @@ from ядро.пошук_покупки import ПАРАМЕТРИ as ПАРАМ�
                                                        "verdict": "вердикт", "open": "відкрито"},
                             "опис": "reason code if unreadable"},
             "looks_on_screen": {"вхід": "на_екрані", "поля": {"id": "ід", "look": "образ", "kind": "слот",
-                                                               "name": "назва", "front": "перед_нею"},
+                                                               "name": "назва", "front": "перед_нею", "only": "лише"},
                                 "коди": {"kind": "slot"},
                                 "опис": "items of the looks on her screen now (front — the look in front of her)"},
-            "found_items": {"вхід": "знайдене", "поля": {"id": "ід", "name": "назва", "price": "ціна"},
+            "found_items": {"вхід": "знайдене", "поля": {"id": "ід", "name": "назва", "price": "ціна", "shop": "крамниця",
+                                                             "colour": "hue", "hers": "її"},
                             "опис": "shop items on cards in the chat: the last catalogue search (ids are the numbers of "
-                                    "its result) and the items your advice named (ids p1, p2 …)"},
+                                    "its result), the items your advice named (ids p1, p2 …) and the items she attached "
+                                    "to her messages (ids a1, a2 …; hers — she already has it)"},
             "palette_options": {"вхід": "палітра", "поля": {"id": "ід", "part": "частина", "name": "мітка",
                                                              "advised": "радимо", "chosen": "обрано"},
                                 "опис": "gamuts and available bases"}}
@@ -368,6 +375,8 @@ def _вади_значення(значення, схема, шлях):
         return ["%s: must be %s" % (шлях, тип)]
     if "enum" in схема and значення not in схема["enum"]:
         return ["%s: must be one of %s" % (шлях, ", ".join(map(str, схема["enum"])))]
+    if "minimum" in схема and значення < схема["minimum"]:
+        return ["%s: must be at least %s" % (шлях, схема["minimum"])]
     if тип == "string":
         if len(значення.strip()) < схема.get("minLength", 0):
             return ["%s: must not be empty" % шлях]
@@ -485,19 +494,25 @@ def для_ядра(d):
     палітра = _перелік(d, "palette_options")
     підготовлено = isinstance(d, dict) and d.get("палітра_підготовлена") is True
     підготувати_основи = not підготовлено and any(о.get("частина") == "gamut" for о in палітра)
-    # ід речі образу на екрані → ід речі в каталозі: модель бачить лише перший, суд ядра бере річ за другим
+    # ід речі образу на екрані чи товару, вкладеного в її репліку, → річ, як її пам'ятає картка: суд ядра бере чинний
+    # запис, коли це та сама річ (`та_сама_річ.py`); адреси й кадру модель не бачить
+    def з_картки(з):
+        return {"id": з["річ"], **{к: з[к] for к in ("url", "image", "hue") if isinstance(з.get(к), str) and з[к]}}
+
     речі_екрана = {}
     for з in _перелік(d, "looks_on_screen"):
         if isinstance(з.get("річ"), str) and з["річ"]:
-            речі_екрана[з["ід"]] = з["річ"]
+            речі_екрана[з["ід"]] = з_картки(з)
         elif з.get("вигадана") is True:   # описана річ без крамниці: каталогу не має, суд бере те, що на картці
             речі_екрана[з["ід"]] = {"назва": str(з.get("назва") or ""), "слот": з.get("слот"),
                                     "деталі": str(з.get("деталі") or "")}
-    # знайдене пошуком, що вона бачить: ід у переліку — номер у результаті пошуку, `річ` — ід запису каталогу
-    речі_знайденого = {з["ід"]: з["річ"] for з in _перелік(d, "found_items") if isinstance(з.get("річ"), str) and з["річ"]}
+    # знайдене пошуком, назване в пораді й вкладене нею: ід у переліку (номер у результаті пошуку, `pN`, `aN`) → запис
+    речі_знайденого = {з["ід"]: з_картки(з) for з in _перелік(d, "found_items") if isinstance(з.get("річ"), str) and з["річ"]}
     return {"перелік": list(коди_для_промпту(підготувати_основи=підготувати_основи)[1:]),
             "палітра_підготовлена": підготовлено,
             "схема": схема_виклику(підготувати_основи=підготувати_основи, з_записом=True),
             "переліки": переліки_промпту(d), "ід": ід, "речі_екрана": речі_екрана,
-            "речі_знайденого": речі_знайденого}
+            "речі_знайденого": речі_знайденого,
+            # список «Мої речі»; None — не прочитано
+            "гардероб": d.get("гардероб") if isinstance(d, dict) else None}
 

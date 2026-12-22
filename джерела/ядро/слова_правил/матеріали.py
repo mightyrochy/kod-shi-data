@@ -5,13 +5,17 @@ from .. import під_день, фактура
 from ..величини.схема import вхід_схеми
 from ..драбина import НОМЕР
 from ..запис import _основа
-from ..палітра_рисунка import _НА_ВИДУ_ПЛОЩІ, домінанта, колір_її, контраст_її, різкіший_за_неї
+from ..намір import прочитати
+from ..палітра_рисунка import _НА_ВИДУ_ПЛОЩІ, домінанта, колір_її, контраст_її, м_якший_за_неї, різкіший_за_неї
 from ..правила_речі import основа
 from ..рисунок import Рисунок, спостереження
+from ..річ import носії
 from . import ВИБІР, РЕМОНТ, СКЛАДАННЯ, Позначка, Слово, умови
+from .умови import усі
 
-# Тканини, які читаються зимовими (K-MAT-03); літня — льон.
+# Тканини, які читаються зимовими (K-MAT-03), і груба в'язка; літня — льон.
 _ЗИМОВІ = ("tweed", "velvet", "flannel", "chunky_knit")
+_ТЕПЛІ_СМУГИ, _ХОЛОДНІ_СМУГИ = ("hot", "warm"), ("cold", "frost", "deep_frost")
 
 
 def _тканина(річ):
@@ -29,11 +33,19 @@ def _з_льону(річ):
     return _тканина(річ) == "linen" or bool(волокна) and all(волокно == "linen" for волокно, _ in волокна)
 
 
+def _зимова(річ):
+    """Зимова тканина чи груба в'язка: товстий трикотаж із великими петлями або виразним рельєфом."""
+    if _тканина(річ) in _ЗИМОВІ:
+        return True
+    return основа.код(річ, "construction") == "knit" and основа.код(річ, "thickness") == "thick" and (
+        основа.код(річ, "knit_gauge") == "coarse" or фактура.рельєф(річ) == "рельєфне")
+
+
 def _чужа_пора(д, речі):
-    """K-MAT-03: спека поруч із зимовою тканиною чи мороз поруч із льоном."""
-    if д.погода in ("hot", "warm"):
-        return any(_тканина(р) in _ЗИМОВІ for р in речі)
-    if д.погода in ("frost", "deep_frost"):
+    """K-MAT-03: спека поруч із зимовою тканиною чи холод поруч із льоном."""
+    if д.погода in _ТЕПЛІ_СМУГИ:
+        return any(map(_зимова, речі))
+    if д.погода in _ХОЛОДНІ_СМУГИ:
         return any(map(_з_льону, речі))
     return False
 
@@ -51,19 +63,38 @@ def _два_пальта(д, речі):
 
 
 def _ошатний_чи_робочий(д, речі):
-    """Робота чи співбесіда, або хоч один етап дня вимагає `smart` і вище."""
-    if умови.нагода("work", "job_interview")(д, речі):
+    """Робота чи співбесіда, стиль «тихої розкоші» або хоч один етап дня, що вимагає `smart` і вище."""
+    if умови.нагода("work", "job_interview")(д, речі) or умови.назвала_стиль("quiet_luxury")(д, речі):
         return True
     return any(основа.щаблі(смуга)[0] >= НОМЕР["smart"] for _, смуга in під_день.смуги_нагоди(д))
 
 
-def _тиха_схема(д, речі):
-    """K-COMP-06: тональна схема дня, а серед речей є і гладкі, і рельєфні."""
+def _свідома_барва(д, _речі):
+    """Вона сама хоче помітного образу чи обрала насичену гаму."""
+    if прочитати(д.ситуація).помітно:
+        return True
     схема = вхід_схеми(д.ситуація).схема
-    if схема is None or схема.код != "tonal":
-        return False
-    рельєфи = {фактура.рельєф(р) for р in речі}
-    return {"гладке", "рельєфне"} <= рельєфи
+    return схема is not None and схема.її_гама and (схема.кольори or {}).get("гама") == "насичені"
+
+
+def _великі_деталі(_д, речі):
+    """K-SIL-06: серед речей є груба фактура чи великий рисунок — є що порівняти з рештою деталей."""
+    return any(фактура.рельєф(ч) == "рельєфне" or "large" in основа.кандидати(ч, "print", "scale")
+               for р in речі for ч in носії(р))
+
+
+def _тональна(д, _речі):
+    схема = вхід_схеми(д.ситуація).схема
+    return схема is not None and схема.код == "tonal"
+
+
+# K-COMP-06: «in a conservative context» — стриманий день, тихий намір чи стиль, або одноколірна схема.
+_тихий_день = умови.будь(_тональна, умови.тихо, умови.нагода("work", "job_interview", "mourning"),
+                         умови.назвала_стиль("minimalism", "quiet_luxury"))
+
+
+def _гладке_й_рельєфне(_д, речі):
+    return {"гладке", "рельєфне"} <= {фактура.рельєф(р) for р in речі}
 
 
 def _відмовилась_від_рисунка(д, _речі):
@@ -75,9 +106,9 @@ def _відмовилась_від_рисунка(д, _речі):
 def _її_барви(д):
     """(вікна палітри, контраст обличчя) — раз на день: вони не залежать від речі."""
     if "її_рисунок" not in д.раз_на_день:
-        from ..її_барви import вікна_ситуації
+        from ..її_барви import вікна_дня
 
-        д.раз_на_день["її_рисунок"] = (вікна_ситуації(д.ситуація), контраст_її(д.ситуація))
+        д.раз_на_день["її_рисунок"] = (вікна_дня(д), контраст_її(д.ситуація))
     return д.раз_на_день["її_рисунок"]
 
 
@@ -108,16 +139,33 @@ def _різкий_рисунок(д, річ):
     return bool(рисунки) and any(різкіший_за_неї(р, _її_барви(д)[1]) == "так" for р in рисунки)
 
 
+def _тихий_рисунок(д, річ):
+    """Рисунок гучніший бодай в одному місці речі тихим її не робить."""
+    рисунки = _рисунки_на_виду(річ)
+    return bool(рисунки) and all(м_якший_за_неї(р, _її_барви(д)[1]) for р in рисунки)
+
+
 СЛОВА = (
-    Слово("K-MAT-03", "Avoid cloth that reads of the opposite season (tweed, velvet, flannel, chunky knit in heat; linen "
-          "in frost) even if its warmth fits, unless the contrast is deliberate.", _чужа_пора,
+    Слово("K-MAT-03",
+          "Linen, seersucker read summer; tweed, velvet, flannel, chunky knit read cold: wrong off season even if warm "
+          "enough, except in climate-controlled rooms.", _чужа_пора,
           (СКЛАДАННЯ, РЕМОНТ, ВИБІР)),
-    Слово("K-OUT-18", "Between similar wool coats, about 60-70% wool or more usually keeps its shape better. A hint, "
-          "not a cutoff.", _два_пальта),
-    Слово("T3-17", "Prefer clean finish, matte or deep surface and simple construction seen in the description. Never "
-          "call a piece expensive or cheap.", _ошатний_чи_робочий),
-    Слово("K-COMP-06", "When colour stays quiet, add interest through one clearly different texture, smooth against "
-          "raised, before another colour or print.", _тиха_схема),
+    Слово("K-OUT-18",
+          "Among wool coats, 60-70% wool or more is usually warmer, keeps shape; not a cutoff.",
+          _два_пальта),
+    Слово("T3-17",
+          "Prefer clean finish, simple construction, shoes and bag equally cared for. Never call a piece expensive or cheap.",
+          _ошатний_чи_робочий),
+    # т3 §17.4: «Виняток — свідомий колірний statement».
+    Слово("T3-17.4", "Prefer a matte or deep surface and a complex shade.",
+          усі(_ошатний_чи_робочий, умови.не(_свідома_барва))),
+    # K-SIL-06 з K-SYS-08, п.16: рисунок, вага аксесуара й грубість фактури — проти решти видимих деталей.
+    Слово("K-SIL-06",
+          "Print, bag, jewellery, coarse knit, pile, quilting: in one scale, or one leads on purpose.",
+          _великі_деталі),
+    Слово("K-COMP-06",
+          "A quiet look short of interest: texture first, smooth against raised, before colour or print.",
+          усі(_тихий_день, _гладке_й_рельєфне), (СКЛАДАННЯ,)),
     Слово("T6-3.4a", "She refused a print: for interest use two or three solid colour blocks from her palette "
           "instead, not a quieter version of that print.", _відмовилась_від_рисунка),
 )
@@ -125,4 +173,5 @@ def _різкий_рисунок(д, річ):
 ПОЗНАЧКИ = (
     Позначка("K-PAL-10", "off-palette print", _чужий_колір),
     Позначка("K-PAL-10", "print contrast above hers", _різкий_рисунок),
+    Позначка("K-PAL-10", "print softer than her contrast", _тихий_рисунок),
 )
