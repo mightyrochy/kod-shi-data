@@ -60,7 +60,7 @@ class СловаНагоди(unittest.TestCase):
     def test_танці_лише_там_де_запис_мовчить(self):
         день = _день(рух="dance")
         self.assertIn("K-PUR-03", _коди(день, _річ("сукня", "dress")))
-        self.assertNotIn("K-PUR-03", _коди(день, _річ("сукня", "dress", stride_room="free")))
+        self.assertNotIn("K-PUR-03", _коди(день, _річ("сукня", "dress", length="above_knee")))
         self.assertNotIn("K-PUR-03", _коди(_день(), _річ("сукня", "dress")))
 
     def test_стиль_який_вона_назвала(self):
