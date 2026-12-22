@@ -60,6 +60,7 @@ class БіляОбличчя(unittest.TestCase):
         факт = звірити(шафа, МʼЯКА, ДЕНЬ)
         self.assertEqual((факт["near_face"], факт["outside_near_face"], факт["away_from_face"]),
                          (["Блакитна блуза"], ["Коралова блуза"], ["Зелені штани"]))
+        self.assertEqual(факт["near_face_not_known"], ["Чорна сорочка"], "про нейтраль біля обличчя сказано, а не змовчано")
 
 
 class НеЗнаємо(unittest.TestCase):

@@ -96,7 +96,8 @@ def _закриває(барви, роль, придатні):
 
 
 def _місце(річ, вікна, від_обличчя):
-    """Куди веде колір речі: `near_face`, `outside_near_face`, `away_from_face`; None — нейтраль, низ із палітри чи непевно.
+    """Куди веде колір речі: `near_face`, `outside_near_face`, `away_from_face`. Річ, що може бути біля обличчя, а вироку
+    нема (нейтраль, широкий блок), — `near_face_not_known`: замовчану модель радила як придатну. None — низ не поза палітрою.
     `від_обличчя` — чи річ несе її білий або акцент."""
     from .величини.річ_проти_колориту import виміряти_образ
 
@@ -110,8 +111,10 @@ def _місце(річ, вікна, від_обличчя):
         elif читання and all(н.видимість is False and н.вирок == "ні" for н in читання):
             відповіді.add("away_from_face")
         else:
-            відповіді.add(None)
-    return відповіді.pop() if len(відповіді) == 1 else None
+            відповіді.add("near_face_not_known" if any(н.видимість is not False for н in читання) else None)
+    if len(відповіді) == 1:
+        return відповіді.pop()
+    return "near_face_not_known" if відповіді - {None, "away_from_face"} else None
 
 
 def звірити(шафа, профіль, ситуація):
@@ -128,7 +131,7 @@ def звірити(шафа, профіль, ситуація):
     речі = [_річ(рядок, n) for n, рядок in enumerate(шафа, 1)]
     барви = [_барви(рядок, річ) for рядок, річ in zip(шафа, речі)]
     вихід = {ключ: [] for ключ in ("roles_missing", "roles_unclear", "roles_filled", "near_face", "outside_near_face",
-                                   "away_from_face", "colour_not_known", "not_known")}
+                                   "near_face_not_known", "away_from_face", "colour_not_known", "not_known")}
     for роль, (власні, придатні) in ролі.items():
         відповіді = {_закриває(б, роль, придатні) for б in барви if б}
         if "так" in відповіді:
