@@ -10,13 +10,13 @@ from ядро.записи_речей import вкласти
 ФІД = """<yml_catalog><shop><categories><category id="1">сукня</category><category id="2">взуття</category>
 <category id="3">верхній одяг</category></categories><offers>
 <offer id="чоботи"><name>Чоботи жіночі</name><price>100</price><categoryId>2</categoryId>
-<param name="слот">взуття</param><param name="Сезон">Зима</param><param name="Матеріал підкладки">Байка</param>
-<param name="Матеріал підошви">Гума</param></offer>
+<param name="слот">взуття</param><param name="~Сезон">Зима</param><param name="~Матеріал підкладки">Байка</param>
+<param name="~Матеріал підошви">Гума</param></offer>
 <offer id="пальто"><name>Пальто жіноче</name><price>100</price><categoryId>3</categoryId>
-<param name="слот">верхній_шар</param><param name="Утеплювач">Без утеплювача</param>
-<param name="Комір">Стійка</param><param name="Бортність">Двобортне</param></offer>
+<param name="слот">верхній_шар</param><param name="~Утеплювач">Без утеплювача</param>
+<param name="~Комір">Стійка</param><param name="~Бортність">Двобортне</param></offer>
 <offer id="мовчить"><name>Пальто жіноче двобортне</name><price>100</price><categoryId>3</categoryId>
-<param name="слот">верхній_шар</param>
+<param name="слот">верхній_шар</param><param name="силует">прямий</param><param name="бортність">двобортне</param>
 <param name="опис">Двобортне пальто на синтепоні, комір-стійка, пояс, рукав реглан, ґудзики. Сезон зима.</param></offer>
 </offers></shop></yml_catalog>"""
 ВИДИ = {"чоботи": ("взуття", "boots"), "пальто": ("верхній_шар", "coat"), "мовчить": ("верхній_шар", "coat")}
@@ -66,7 +66,7 @@ class ФактКрамниці(TestCase):
         self.assertEqual(мітки["код"]["front_closure"], "double_breasted")
         self.assertIn("front_closure", мітки["крамниця"])
 
-    def test_слова_опису_й_назви_не_факт(self):
+    def test_слова_опису_назви_й_здогад_збирача_не_факт(self):
         рядок = self._речі()["мовчить"]
         self.assertEqual(рядок["мітки_речі"]["код"], {"kind": "coat"})
         self.assertEqual({к for к in рядок if к in ("бортність", "комір", "наповнювач", "пояс", "рукав", "застібка")}, set())
@@ -75,6 +75,9 @@ class ФактКрамниці(TestCase):
         from параметри_крамниці import факти
         self.assertEqual(факти({"утеплювач": "синтепон", "утеплювач_джерело": "опис"}, "верхній_шар"), {})
         self.assertEqual(set(факти({"утеплювач": "синтепон"}, "верхній_шар")), {"insulation"})
+        for видиме in ({"силует": "прямий"}, {"бортність": "двобортне"}, {"комір": "стійка"}):
+            self.assertEqual(факти(видиме, "верхній_шар"), {}, видиме)
+            self.assertTrue(факти({"~" + к: з for к, з in видиме.items()}, "верхній_шар"), видиме)
 
     def test_факти_окремою_колонкою_далі_не_йдуть(self):
         for рядок in self._речі().values():

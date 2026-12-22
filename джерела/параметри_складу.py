@@ -5,7 +5,7 @@ from decimal import Decimal
 from slots import СЛОТИ_КРОЮ_БЕЗ_КОМПЛЕКТУ
 
 
-_ЧАСТИНА = {
+ЧАСТИНА = {
     "склад": "shell", "склад тканини": "shell", "склад пряжі": "shell",
     "склад матеріалу": "shell", "матеріал верху": "shell", "матеріал": "shell",
     "состав": "shell", "composition": "shell",
@@ -83,7 +83,7 @@ def значення_картки(картка, запис):
         if not isinstance(назва, str) or not isinstance(текст, str):
             continue
         назва = назва.replace("_", " ").strip("~: ").casefold()
-        частина = _ЧАСТИНА.get(назва)
+        частина = ЧАСТИНА.get(назва)
         if not частина:
             continue
         if "%" not in текст:
@@ -122,7 +122,7 @@ def без_часток(картка, запис):
         return {}
     частини = {}
     for номер, (назва, текст, джерело) in enumerate(картка["параметри"]):
-        частина = _ЧАСТИНА.get(" ".join(назва.casefold().strip("~: ").split()))
+        частина = ЧАСТИНА.get(" ".join(назва.casefold().strip("~: ").split()))
         if джерело == "к" and частина:
             частини.setdefault(частина, []).append((_КОДИ.get(" ".join(текст.casefold().split()).rstrip(".")), номер))
     волокна = {частина: рядки for частина, рядки in частини.items()
