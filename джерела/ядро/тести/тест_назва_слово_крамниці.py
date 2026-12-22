@@ -15,6 +15,7 @@ from фід_варіант import поле_одного_кольору
 from ядро import додатки, запит, ситуація
 from ядро import назва_з_запису as НЗ
 from ядро.запит import _ознаки_коду
+from ядро.кольори_схеми import НЕЙТРАЛЬ, СХЕМА_АКЦЕНТ, клас_речі, кольори_схеми, нейтраль_речі
 from ядро.річ import читати
 
 
@@ -40,6 +41,37 @@ class СловоКрамниціВНазві(unittest.TestCase):
                 # факт кольору запиту картки — те саме слово, що в назві; код відтінку суду й добору — як був
                 self.assertEqual("молочний", _колір_факту(річ))
                 self.assertEqual("pale_yellow", НЗ.відтінок(річ))
+
+    def test_молочне_записане_рожевим_стає_нейтраллю(self):
+        # пальто ж-05295@bella-bicchi.com, сукня ж53-5602333f4c8bc9e6d004@onebyone.ua: опис «milky cream», «cream»
+        for відтінок, поле, блок in (("pale_yellowish_pink", "молочний", "yellowish_white"),
+                                     ("light_yellowish_pink", "молочний", "yellowish_white"),
+                                     ("pale_yellowish_pink", "кремовий", "yellowish_white"),
+                                     ("light_yellowish_pink", "бежевий", "pale_orange_yellow")):
+            with self.subTest(відтінок=відтінок, поле=поле):
+                річ = _річ(поле, відтінок)
+                self.assertEqual(блок, НЗ.відтінок(річ))
+                self.assertEqual("так", нейтраль_речі(річ).роль)
+                self.assertEqual(НЕЙТРАЛЬ, клас_речі(кольори_схеми(СХЕМА_АКЦЕНТ, None, сім_я_акценту="синя"),
+                                                     річ.поля["колір"]))
+
+    def test_рожеве_лишається_рожевим(self):
+        for поле in ("рожевий", "пудровий", "персиковий", None, "electric leaves", "зелений"):
+            with self.subTest(поле):
+                річ = _річ(поле, "pale_yellowish_pink")
+                self.assertEqual("pale_yellowish_pink", НЗ.відтінок(річ))
+                self.assertEqual("ні", нейтраль_речі(річ).роль)
+        # слово крамниці не робить нейтраллю речі, яка на фото іншого кольору
+        self.assertEqual("vivid_pink", НЗ.відтінок(_річ("молочний", "vivid_pink")))
+        self.assertEqual("moderate_blue", НЗ.відтінок(_річ("бежевий", "moderate_blue")))
+
+    def test_частки_відтінків_зберігаються(self):
+        річ = читати({"id": "р", "слот": "верх", "колір_крамниці": "молочний", "мітки_речі": {"місце": "верх", "код": {
+            "kind": "blouse", "colour": [{"shade": "pale_yellowish_pink", "share": 0.7},
+                                         {"shade": "yellowish_white", "share": 0.2}, {"shade": "black", "share": 0.1}]}}})
+        (перший, частка), (другий, _) = річ.поля["колір"].значення["відтінки"]
+        self.assertEqual(("yellowish_white", "black"), (перший, другий))
+        self.assertAlmostEqual(0.9, частка)
 
     def test_доповнення_з_каталогу_має_одне_слово_в_назві_й_факті(self):
         сумка = {"id": "9185", "слот": "сумка", "url": "https://example.org/9185", "колір_назва": "молочний",
