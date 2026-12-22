@@ -22,10 +22,13 @@ class Припуск(TestCase):
         return "outer_will_not_fit_over_bulky" in заяви, стани["K-OUT-06"]["стан"]
 
     def test_вільне_під_прилеглим_застебнутим(self):
-        """K-OUT-06: прилегле пальто не вміщає дуже вільного светра; звичайний светр і вільне пальто проходять."""
+        """K-OUT-06: прилегле пальто не вміщає дуже вільного светра; шар не прилегліший за светр вміщає його, а на межі
+        між ними таблиця сперечається, і правило не знає."""
         self.assertEqual(self._під(), (True, "суджено"))
-        self.assertEqual(self._під({"fit": "regular"}), (False, "суджено"))
-        self.assertEqual(self._під(fit="relaxed"), (False, "суджено"))
+        self.assertEqual(self._під({"fit": "tight"}), (False, "суджено"))
+        self.assertEqual(self._під(fit="oversized"), (False, "суджено"))
+        self.assertEqual(self._під({"fit": "regular"}), (False, "немає_входу"))
+        self.assertEqual(self._під(fit="relaxed"), (False, "немає_входу"))
 
     def test_розстібнуте_не_судимо(self):
         """K-OUT-36: припуск потрібен лише зведеним полам. Однобортне поза холодом носять відкритим, двобортне — ні."""
@@ -36,7 +39,8 @@ class Припуск(TestCase):
 
     def test_запах_стретч_і_пуховик_поза_драбиною(self):
         """K-OUT-08 і межі таблиці: пояс міняє припуск, тканина тягнеться, об'єм дає наповнювач."""
-        for зміни in ({"front_closure": "wrap", "extras": [{"what": "belt", "detachable": "yes"}]},
+        пояс = [{"what": "belt", "detachable": "yes"}]
+        for зміни in ({"front_closure": "wrap", "extras": пояс}, {"front_closure": "open", "extras": пояс},
                       {"fiber": [{"fiber": "wool", "share": 90}, {"fiber": "elastane", "share": 10}]}, {"construction": "knit"}, {"surface": "quilted"}):
             with self.subTest(зміни=зміни):
                 self.assertEqual(self._під(**зміни), (False, "суджено"))
@@ -99,7 +103,7 @@ class Обсяг(TestCase):
                 ("ворс на спині й рукавах", {"surface_zone": ["back", "sleeves"]}, не_знаємо),
                 ("короткий ворс", {"surface_prominence": "subtle"}, нема), ("гладке", {"surface": "smooth"}, нема),
                 ("приталена", {"silhouette": "fitted"}, нема), ("контур невідомий", {"silhouette": "невідомо"}, не_знаємо),
-                ("тісна", {"fit": "tight"}, нема), ("посадки не знаємо", {"fit": "невідомо"}, не_знаємо)):
+                ("тісна", {"fit": "tight"}, нема), ("посадки не знаємо", {"fit": "невідомо"}, ворс)):
             with self.subTest(назва):
                 self.assertEqual(self._над(**{**шуба, **зміни}), очікуємо)
 
@@ -112,6 +116,15 @@ class Обсяг(TestCase):
                             ("лінію названо", dict(як={"п": {"visible_line": "defined_waist"}}))):
             with self.subTest(назва):
                 self.assertEqual(self._над(**дані), (None, "суджено"))
+
+    def test_оверсайз_верх_видно_лише_між_полами(self):
+        """K-OUT-21: «оверсайз-светр під оверсайз-пальтом» — теж об'єм на об'ємі, поки поли розведено."""
+        речі = [_одяг("п", "верхній_шар", **self._ПУХОВИК),
+                _одяг("в", "верх", kind="pullover", fit="oversized", thickness="medium"),
+                _одяг("н", "низ", kind="trousers", silhouette="straight", fit="regular", length="ankle")]
+        for розстебнуто, очікуємо in (("yes", ({"bulk": "cut"}, ("п", "в"))), ("no", None)):
+            заяви, _ = _заяви(речі, "cool", {"п": {"unbuttoned": розстебнуто}})
+            self.assertEqual(заяви.get("volume_not_cancelled_by_volume"), очікуємо)
 
     def test_непевне_лишається_невідомим(self):
         пояс = _одяг("я", "пояс", kind="belt")

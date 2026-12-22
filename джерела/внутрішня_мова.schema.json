@@ -6726,7 +6726,7 @@
          },
          {
           "const": "heel_cost_on_surface",
-          "description": "relate the heel of this pair to her named surface and any supplied movement or walk duration: a thin heel_shape (stiletto, kitten) can catch between cobblestones or sink into grass, a wide one (block, wedge, flared) stands steadier. heel_cm is the shop's figure; heel_cm_estimate or heel_cm_range with heel_source photo is approximate. If heel_size is given, the shop measured that shoe size only. Leave comfort and the choice to her"
+          "description": "relate the heel of this pair to her named surface, any supplied movement, walk_min and duration_hours of the event: a thin heel_shape (stiletto, kitten) can catch between cobblestones or sink into grass, a wide one (block, wedge, flared) stands steadier. heel_cm is the shop's figure; heel_cm_estimate or heel_cm_range with heel_source photo is approximate. If heel_size is given, the shop measured that shoe size only. Leave comfort and the choice to her"
          },
          {
           "const": "heel_cost_long_walk",
@@ -6734,19 +6734,19 @@
          },
          {
           "const": "heel_cost_long_day",
-          "description": "relate the heel of this pair to the activity named in movement: a thin heel_shape (stiletto, kitten) gives little support, a wide one (block, wedge, flared) more. Use heel_cm as the shop's figure and any height with heel_source photo only as an estimate. If heel_size is given, the shop measured that shoe size only. Leave comfort and the choice to her"
+          "description": "relate the heel of this pair to the activity named in movement and duration_hours of the event, if given: a thin heel_shape (stiletto, kitten) gives little support, a wide one (block, wedge, flared) more. Use heel_cm as the shop's figure and any height with heel_source photo only as an estimate. If heel_size is given, the shop measured that shoe size only. Leave comfort and the choice to her"
          },
          {
           "const": "heel_cost_on_walk",
-          "description": "relate the heel of this pair to her walk, using walk_min if given: a thin heel_shape (stiletto, kitten) gives little support, a wide one (block, wedge, flared) more. Use heel_cm as the shop's figure and any height with heel_source photo only as an estimate. If heel_size is given, the shop measured that shoe size only. Leave comfort and the choice to her"
+          "description": "relate the heel of this pair to her walk, using walk_min and duration_hours if given: a thin heel_shape (stiletto, kitten) gives little support, a wide one (block, wedge, flared) more. Use heel_cm as the shop's figure and any height with heel_source photo only as an estimate. If heel_size is given, the shop measured that shoe size only. Leave comfort and the choice to her"
          },
          {
           "const": "short_step_on_walk",
-          "description": "the length and cut of this item shorten a normal step on a day she walks or moves (values: walk_min). Leave comfort and the choice to her"
+          "description": "the length and cut of this item shorten a normal step on a day she walks or moves (values: walk_min, duration_hours). Leave comfort and the choice to her"
          },
          {
           "const": "may_slip_on_walk",
-          "description": "only the fit holds this item in place, so it may slip on a day she walks or moves (values: walk_min). Leave comfort and the choice to her"
+          "description": "only the fit holds this item in place, so it may slip on a day she walks or moves (values: walk_min, duration_hours). Leave comfort and the choice to her"
          },
          {
           "const": "not_a_ban_her_choice",
@@ -9257,8 +9257,8 @@
           "description": "fit the outer layer over the layers really worn"
          },
          {
-          "const": "measure_winter_outer_over_sweater",
-          "description": "fit a winter outer layer over a sweater, not a T-shirt"
+          "const": "cover_wrists_and_neck_not_warmer_than_close",
+          "description": "do not call it warmer than a closer coat; cover what is open: long gloves for the sleeves, a scarf for the neck"
          },
          {
           "const": "belt_makes_ease_interval",
@@ -9286,7 +9286,7 @@
          },
          {
           "const": "outer_length_state_chosen_for_warmth",
-          "description": "in frost give warmth priority over proportion when choosing outerwear length and closure. Check repair outer_changes by option before changing a layer for appearance. Each pair shows before and after: longest confirmed hem or sleeve, front state, or possible insulation degrees per layer. Null means unknown. These facts alone do not measure warmth"
+          "description": "in frost give warmth priority over proportion when choosing outerwear length and closure. Check repair outer_changes by option before changing a layer for appearance. Each pair shows before and after: longest confirmed hem or sleeve, front state, or possible insulation degrees per layer. Null means unknown. These facts alone do not measure warmth (value: hems_meet_at — the body level where the layer's hem nearly meets the hem under it; the length was chosen for warmth all the same)"
          },
          {
           "const": "trousers_only_layer_on_legs_in_frost",
@@ -9342,11 +9342,11 @@
          },
          {
           "const": "oversize_lets_wind_in",
-          "description": "oversize lets wind in: do not count it as warmth"
+          "description": "oversize lets wind in: do not count it as warmth (values: open — where: sleeves, neck, sleeves_and_neck)"
          },
          {
           "const": "close_winter_layer_needs_room",
-          "description": "a close-cut winter outer layer without stretch: whether it closes over the sweater worn under it is known only by trying it on"
+          "description": "a winter outer layer not sold as oversized: whether it closes over the sweater worn under it is known only by trying it on"
          },
          {
           "const": "close_cut_limits_arms",
@@ -9422,7 +9422,7 @@
          },
          {
           "const": "volume_not_cancelled_by_volume",
-          "description": "a bulky outer layer over a wide bottom or a full dress, with no waist, closer fit or bare leg in sight: the outfit has no clear line anywhere. A calmer bottom or a shorter layer gives it one; when the bulk is pile, so does a smoother or shorter pile. A shape she chose on purpose can stay (values: bulk — cut, pile or filling of the layer)"
+          "description": "a bulky outer layer over a wide bottom, a full dress or an oversized top, with no waist, closer fit or bare leg in sight: the outfit has no clear line anywhere. A calmer item under it or a shorter layer gives it one; when the bulk is pile, so does a smoother or shorter pile. A shape she chose on purpose can stay (values: bulk — cut, pile or filling of the layer)"
          },
          {
           "const": "lower_inner_volume_or_shorten_outer",
@@ -9509,12 +9509,16 @@
           "description": "clean it after every outing; for slush a sturdier outer layer, and keep the wool for dry frost"
          },
          {
+          "const": "silk_scarf_in_snow",
+          "description": "silk spoils in snow: this scarf stays under the coat (values: precipitation)"
+         },
+         {
           "const": "suede_under_salt_no_home_cleaning",
           "description": "salt in slush can stain suede or nubuck"
          },
          {
           "const": "professional_cleaning_or_suede_spray",
-          "description": "follow the maker's care instructions or consult a professional cleaner"
+          "description": "no water or vinegar at home, they leave rings: give it to a professional cleaner"
          },
          {
           "const": "scheme_promised_accent_all_neutral",
