@@ -3,10 +3,9 @@ import json
 from unittest import TestCase
 from unittest.mock import patch
 
-import оцінка_образу
 from міст_оцінка import оцінка
 from річ_з_фото import промпт_фото
-from ядро import поверхні, пул, розбір, суд, запит
+from ядро import оцінка_фото, поверхні, пул, розбір, суд, запит
 from ядро.поняття import Ситуація
 from ядро.тести.тест_н2 import _відповідь, _запис, _облік
 
@@ -131,7 +130,7 @@ class ПротоколРисункаФото(TestCase):
 
     def _суд(self, речі):
         """Повертає спостереження, з якими міст викликав справжній суд."""
-        with patch.object(оцінка_образу, "судити_фото", wraps=оцінка_образу.судити_фото) as виклик:
+        with patch.object(оцінка_фото, "судити_фото", wraps=оцінка_фото.судити_фото) as виклик:
             json.loads(оцінка({"крок": "суд", "дата": "2026-12-12", "речі": речі}))
         виклик.assert_called_once()
         return {з["item"]: з for з in виклик.call_args.kwargs["носіння"]}

@@ -34,7 +34,7 @@ def _перелік(значення):
 
 
 _СЛОВА = {"type": "array", "items": {"type": "integer", "minimum": 1}, "minItems": 1,
-          "description": "Numbers of her words this comes from (her numbered words in conversation)"}
+          "description": "Numbers of her words this comes from"}
 _БУЛЕВЕ = {"type": "boolean"}
 СХЕМУ_СТИЛІСТЦІ = "stylist_choice"
 # `about` речення → поле її Ситуації, яке воно описує.
@@ -192,6 +192,7 @@ _ПОЛЯ = {
     "need": _перелік(ПОТРЕБИ),
     "question": {"type": "string"},
     "facts": _обʼєкт(_ФАКТИ, *_ФАКТИ),
+    "facts_ended": _список(_обʼєкт({"fact": _перелік(ДАНІ["факти"]), "words": _СЛОВА}, "fact", "words")),
     "stages": _список(_обʼєкт({"place": _перелік(ДАНІ["етап"]["place"]), "outdoors": _БУЛЕВЕ,
                                "part_of_day": _перелік(ДАНІ["етап"]["part_of_day"]),
                                "sun": _перелік(ДАНІ["етап"]["sun"]),
@@ -250,10 +251,11 @@ def схема(інструменти=None):
 
 
 # Записи відповіді розмови для читача: кожен факт — свій запис, решта полів — цілим (перелік етапів, меж, речей — увесь
-# чинний перелік цього ходу; опис дня — лише зміна: нові речення `story` і номери записаних, що більше не чинні,
-# `story_ended`).
-ЗАПИСИ = {"reply": ЦІЛЕ, "need": ЦІЛЕ, "question": ЦІЛЕ, "facts": ПОЛЯ, "stages": ЦІЛЕ, "refusals": ЦІЛЕ,
-          "wishes": ЦІЛЕ, "named_items": ЦІЛЕ, "story_ended": ЦІЛЕ, "story": ЦІЛЕ, "app_action": ЦІЛЕ}
+# чинний перелік цього ходу; факт, узятий назад без нового значення, — `facts_ended`; опис дня — лише зміна: нові
+# речення `story` і номери записаних, що більше не чинні, `story_ended`).
+ЗАПИСИ = {"reply": ЦІЛЕ, "need": ЦІЛЕ, "question": ЦІЛЕ, "facts": ПОЛЯ, "facts_ended": ЦІЛЕ, "stages": ЦІЛЕ,
+          "refusals": ЦІЛЕ, "wishes": ЦІЛЕ, "named_items": ЦІЛЕ, "story_ended": ЦІЛЕ, "story": ЦІЛЕ,
+          "app_action": ЦІЛЕ}
 
 
 def межа(інструменти=None):

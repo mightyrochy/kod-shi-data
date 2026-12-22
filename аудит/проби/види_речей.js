@@ -14,10 +14,9 @@ const відповідьЗадачі = об => {
   const в = задачаПромптаП(об);
   return в ? НАЗВИ_EN[в] || в : undefined;
 };
-/* Допит під карткою оцінки — той самий промпт суду зі схемою лише «answer» і хвостом «now»; картка має схему з «verdict».
-   Сам хвіст «now» допиту не доводить: з #2401 його несе й промпт картки (рядок 12158). */
-const допитОцінки = об => !!(об && об.task && відповідьЗадачі(об) === 'OUTFIT_REVIEW_V1' && об.now
-  && !(об.answer_schema && 'verdict' in об.answer_schema));
+/* Допит під карткою — той самий запит оцінки, де серед фактів є вже сказане про цей образ (`said_before`). */
+const допитОцінки = об => !!(об && об.task && відповідьЗадачі(об) === 'OUTFIT_REVIEW_V1'
+  && Object.values(об.facts || {}).some(ф => ф.state === 'said_before'));
 const ВИД_ТИПУ = {сукня: ['evening_dress', 'cocktail_dress', 'sheath_dress', 'sundress', 'jumpsuit'],
   верх: ['t_shirt', 'shirt', 'blouse', 'knitwear', 'sweater', 'hoodie', 'top_garment', 'sportswear'],
   низ: ['jeans', 'skirt', 'trousers', 'shorts', 'leggings'],

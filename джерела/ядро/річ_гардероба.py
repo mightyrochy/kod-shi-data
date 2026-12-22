@@ -59,7 +59,7 @@ def для_добору(гардероб, каталог):
                 if not isinstance(запис, dict) or запис.get("повний_запис") is not True:
                     відпали[ід] = "record_incomplete"
                     continue
-                річ = replace(знання._річ_з_фото(для_розмови(рядок, ід, рядок.get("photo") is True)), фото=())
+                річ = знання._річ_з_фото(для_розмови(рядок, ід, рядок.get("photo") is True))
         except (ValueError, KeyError, TypeError, AttributeError):
             відпали[ід] = "record_unreadable"  # одна зіпсована річ не забирає образів
             continue
