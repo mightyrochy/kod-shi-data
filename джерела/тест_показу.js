@@ -4322,6 +4322,15 @@ async function звіритиРедакціюВидалення(){
            && рядкиК.map(р => (р.querySelector(".н .під") || {}).textContent).join("|") === "Варіант 1|Варіант 2"
            && !!рядкиК[0].querySelector("i.арка") && !рядкиК[0].querySelector("img")
            && !/@fixture/.test(бК.textContent), бК && бК.innerHTML.slice(0, 600));
+      /* #6618: судові (`judge_item.found_items`) йде перелік лише ОСТАННЬОГО пошуку */
+      const знайдене = async () => (await w.eval("екранРозмовиЯдраП")()).знайдене.map(в => [в.ід, в.річ]);
+      const післяПошуку = await знайдене(), чат = w.eval("ЧАТ_П");
+      чат.push({хто: 'ші', текст: 'Нема.', тема: чат.at(-1).тема, інструмент: {tool: 'find_item', done: true, варіанти: []}});
+      const післяПорожнього = await знайдене();
+      чат.pop();
+      тест("знайдене для суду — речі останнього пошуку; порожній останній пошук дає порожній перелік, а не речі давнішого",
+           JSON.stringify(післяПошуку) === JSON.stringify([["1", ідК[0]], ["2", ідК[1]]]) && !післяПорожнього.length,
+           [післяПошуку, післяПорожнього]);
       await w.MirrorRoom.openScreen("rack-found");
       const взятиК=(await w.Rack.chatActions()).find(д=>д.назва.startsWith("Порівняти · Варіант 2"));
       const вибірК=await w.Rack.runAction(взятиК?.ід);
