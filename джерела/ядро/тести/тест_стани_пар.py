@@ -2,6 +2,7 @@
 import unittest
 
 from ядро import річ
+from ядро.тести.величини_спільне import фактура_запису
 from ядро.тести.тест_величина_кольори import _вікно
 from ядро.тести.тест_н2 import _запис
 from ядро.величини import кольори
@@ -9,7 +10,7 @@ from ядро.величини import кольори
 
 def _одяг(ід, слот, вікно=None, фактура="smooth"):
     return річ.читати(_запис(ід, слот, **(вікно or {}),
-                            мітки_речі={"місце": слот, "код": {"surface": фактура}}))
+                            мітки_речі={"місце": слот, "код": фактура_запису(фактура)}))
 
 
 class СтаниПар(unittest.TestCase):
@@ -67,7 +68,7 @@ class СтаниПар(unittest.TestCase):
     def test_дві_поверхні_зі_спільною_адресою(self):
         частини = [
             {"slot": "верх", "kind": "shirt", "surface": "smooth", "colour": [{"shade": "dark_gray", "share": 1}]},
-            {"slot": "низ", "kind": "skirt", "surface": "ribbed", "colour": [{"shade": "light_gray", "share": 1}]},
+            {"slot": "низ", "kind": "skirt", **фактура_запису("ribbed"), "colour": [{"shade": "light_gray", "share": 1}]},
         ]
         комплект = річ.читати(_запис("комплект", "комплект",
                                      мітки_речі={"місце": "комплект", "код": {"parts": частини}}))
