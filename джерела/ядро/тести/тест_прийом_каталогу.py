@@ -9,6 +9,7 @@ import xml.etree.ElementTree as ET
 from unittest.mock import patch
 
 import фід_розбір as фід
+import чистка_каталогу
 from ядро import запис, покриття_запису, пул, річ, ситуація
 from ядро.записи_речей import військові_знаки
 from ядро.поняття import НЕВІДОМО, Факт
@@ -130,6 +131,37 @@ class РозбірФіду(unittest.TestCase):
         self.assertEqual(self.діаг["глибина_категорій"]["найглибша"], 3)
         з = фід.глибина_категорій(["А / Б / В / Г / Д", "А", ""])
         self.assertEqual(з, {"найглибша": 5, "розподіл": {1: 1, 5: 1}, "понад_референс": ["А / Б / В / Г / Д"]})
+
+
+class МовніВерсіїСторінки(unittest.TestCase):
+    """Дошка 17992: українська й російська сторінки того самого товару стояли в каталозі двома речами."""
+
+    @staticmethod
+    def _зняті(*адреси):
+        """{знята адреса: лишена}: кадри скрізь різні, тож річ упізнає лише адреса."""
+        каталог = _оферта("<offers>%s</offers>" % "".join(
+            '<offer id="%d"><url>https://fromus.ua%s</url><picture>https://fromus.ua/%d.webp</picture></offer>' % (і, а, і)
+            for і, а in enumerate(адреси)))
+        стала = lambda о: о.findtext("url").removeprefix("https://fromus.ua")
+        return {стала(о): стала(лишена) for о, лишена in чистка_каталогу.всі_двійники(каталог)}
+
+    def test_лишається_українська_версія(self):
+        for інші in (("/f-13/",), ("/ru/f-13/", "/f-13/"), ("/en/f-13/",)):
+            for порядок in ((*інші, "/ua/f-13/"), ("/ua/f-13/", *інші)):
+                with self.subTest(порядок):
+                    self.assertEqual(self._зняті(*порядок), dict.fromkeys(інші, "/ua/f-13/"))
+        self.assertEqual(self._зняті("/en/f-13/", "/f-13/"), {"/en/f-13/": "/f-13/"})
+
+    def test_різні_речі_лишаються(self):
+        for адреси in (("/ua/f-13/", "/f-14/"), ("/ua/f-13/?variant=1", "/f-13/?variant=2"), ("/en/f-13/",),
+                       ("/f-13/", "/f-13/#", "/ua/f-14/")):
+            with self.subTest(адреси):
+                self.assertEqual(self._зняті(*адреси), {})
+
+    def test_кольорів_однієї_адреси_не_зливає(self):
+        адреси = ("/ua/f-13/", "/ua/f-13/", "/f-13/", "/f-13/")
+        каталог = _оферта("<offers>%s</offers>" % "".join("<offer><url>https://a.ua%s</url></offer>" % а for а in адреси))
+        self.assertEqual(чистка_каталогу.мовні_двійники(каталог), [])
 
 
 class ЗаписРечі(unittest.TestCase):

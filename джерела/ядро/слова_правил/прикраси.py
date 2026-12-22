@@ -9,7 +9,7 @@
 договорі картки (`запит.договір_картки`)."""
 from ..правила_речі import основа
 from . import ВИБІР, ОПИС, РЕМОНТ, СКЛАДАННЯ, Позначка, Слово
-from .умови import будь, є, нагода, сказала, усі
+from .умови import будь, є, нагода, намір, сказала, усі
 
 _ПРИКРАСИ = ("прикраси", "сережки", "кольє", "браслет", "каблучка", "брошка")
 _З_МЕТАЛОМ = (*_ПРИКРАСИ, "пояс", "сумка")
@@ -104,7 +104,7 @@ _ДІЛОВА = будь(нагода("work", "job_interview"), сказала("
     Слово("K-ACC-13",
           "If she wants her accent to read clearer, move or drop the piece that competes with it and say what changes. A repeat "
           "may be deliberate; there is no minus-one rule.",
-          сказала("намір", "statement")),
+          намір("statement")),
     Слово("K-HAT-02",
           "A brim wider than her cheekbones is a strong horizontal by the face: check in a mirror. Stiff brims read "
           "dressier.",
