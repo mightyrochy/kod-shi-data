@@ -186,7 +186,7 @@ def _до_очей(річ, д):
           є_річ_кольору_губ, (СКЛАДАННЯ, РЕМОНТ)),
     Слово("K-PAL-08",
           "If the occasion or her wish calls for a colour not hers, keep it from her face or break it there with her own white, "
-          "a scarf or metal, and keep her natural light-dark contrast.",
+          "a scarf or metal, and keep her light-dark contrast.",
           усі(_колорит_відомий, будь(нагода("mourning"), місце_дня("funeral"), _просила_чужий_колір))),
     Слово("K-PAL-12",
           "She wants impact but her colouring is soft: create drama with light-dark contrast, rich texture and shine, not with "
