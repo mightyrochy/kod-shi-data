@@ -1650,17 +1650,9 @@ def _опис_keep_by():
     "no_input_toe_shape": "the cards do not carry the toe shape of shoes, so the code does not know how it "
                           "changes the pair's dressiness",
     # ── ворота розміру (`аксесуари_розмір`) ──────────────────────────────────
-    "shoe_size_not_checked": "the code did not check the pair's size against her foot (values: item — the item: item_id, kind and colour codes)",
-    "hat_size_not_checked": "the code did not check the hat's size against her head (values: item — the item: item_id, kind and colour codes)",
     "frame_size_not_checked": "the code did not check the frame's size against her face (values: item — the item: item_id, kind and colour codes)",
     "watch_size_not_checked": "the code did not check the watch's size against her wrist (values: item — the item: item_id, kind and colour codes)",
     "glove_size_not_checked": "the code did not check the gloves' size against her palm (values: item — the item: item_id, kind and colour codes)",
-    # де вона введе вимір сама — з `її_входи` (поле профілю на екрані), не рядком тут: доти опис
-    # казав «одне з питань анкети», коли анкети нема, а поле вже стояло в «Розширених вимірах»
-    "her_foot_length_unknown": "the code does not know her foot length; she can enter it herself: "
-                               + _ЇВ.де_ввести_en("довжина_стопи_мм"),
-    "her_head_girth_unknown": "the code does not know her head girth; she can enter it herself: "
-                              + _ЇВ.де_ввести_en("голова_см"),
     "her_pupil_distance_unknown": "the code does not know the distance between her pupils",
     "her_wrist_girth_unknown": "the code does not know her wrist girth",
     "her_palm_girth_unknown": "the code does not know her palm girth",
@@ -4321,7 +4313,7 @@ def визначення_заяв(коди):
 # («дві нейтралі однієї світлоти», «шум світлоти фото», «форма образу без цілі»): у записах стенда й мосту офлайн
 # до неї доходили 43 коди цього виду, з них 24 — такі. Тепер у рядку «неперевіреного» жінці лишається лише заява звідси: те,
 # що вона бачить на своїй речі (колір і крій зі слова крамниці проти фото, підошва на льоду, склад проти солі,
-# довгий поділ у дощ, колір для трауру лише зі слова) чи дасть сама (спосіб носіння, її мірки й розмір). Кожна інша
+# довгий поділ у дощ, колір для трауру лише зі слова) чи дасть сама (спосіб носіння). Кожна інша
 # заява цього виду — журналу (звіт власника), хоч би хто її не вписав: нове правило зі службовим визначенням до
 # неї не дійде, доки його заяву не вписали сюди її словами. Решта видів повідомлень — як були.
 ЇЙ_У_НЕПЕРЕВІРЕНОМУ = frozenset((
@@ -4330,7 +4322,6 @@ def визначення_заяв(коди):
     "cut_not_declared_assumed_regular", "cut_from_photo_shop_differs", "cut_from_shop_photo_differs",
     "sole_grip_unknown_ice", "outer_composition_unknown_salt", "long_hem_rain_ground_unknown",
     "wear_way_not_chosen", "scarf_near_face_way_unknown",
-    "her_foot_length_unknown", "her_head_girth_unknown", "shoe_size_not_checked", "hat_size_not_checked",
     # час на ногах (години події, хвилини пішки) і поверхню вона називає сама: без них ціна каблука — питання
     # K-END-01, і воно — їй, а не журналу (дошка 16281, 16257; рішення менеджера 17.11)
     "wear_cost_no_duration", "wear_cost_no_duration_surface",

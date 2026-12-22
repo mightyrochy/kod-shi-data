@@ -58,6 +58,13 @@ class СловаВзуття(unittest.TestCase):
             self.assertIn("K-SHO-12", _коди(день, ЛОФЕРИ))
             self.assertNotIn("K-SHO-12", _коди(день, _річ("взуття", kind="shoes")), "носка не записано")
 
+    def test_гострий_носок_причиною_на_картці_лише_за_довшої_лінії(self):
+        вища = _день(мета_важливо=("taller",))
+        self.assertIn("K-SHO-12-CARD", _коди(вища, ЛОФЕРИ, вид="опис"))
+        self.assertNotIn("K-SHO-12-CARD", _коди(_день(), ЛОФЕРИ, вид="опис"))
+        self.assertNotIn("K-SHO-12-CARD", _коди(вища, _річ("взуття", kind="shoes", toe_shape="round"), вид="опис"))
+        self.assertNotIn("K-SHO-12-CARD", _коди(вища, _річ("взуття", kind="shoes"), вид="опис"), "носка не записано")
+
     def test_сумка(self):
         self.assertIn("K-ACC-04", _коди(_день(мета_зони=("hips",)), СУМКА))
         self.assertNotIn("K-ACC-04", _коди(_день(), СУМКА))
