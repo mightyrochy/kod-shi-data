@@ -54,8 +54,9 @@ class Зони(unittest.TestCase):
     def test_виріз_до_ключиць_декольте_не_відкриває(self):
         self.assertEqual(в.відкриті_зони(_річ(neckline={"shape": "v", "depth": "collarbone"})), ())
 
-    def test_без_рукава_й_на_одне_плече_відкривають_плечі(self):
-        self.assertEqual(в.відкриті_зони(_річ(sleeve_length="sleeveless")), ("shoulders_back",))
+    def test_бретелі_й_одне_плече_відкривають_плечі_а_край_без_рукава_ні(self):
+        self.assertEqual(в.відкриті_зони(_річ(sleeve_length="straps")), ("shoulders_back",))
+        self.assertEqual(в.відкриті_зони(_річ(sleeve_length="sleeveless")), ())
         self.assertEqual(в.відкриті_зони(_річ(neckline={"shape": "one_shoulder", "depth": "neck"})),
                          ("shoulders_back",))
         self.assertEqual(в.відкриті_зони(_річ(sleeve_length="shoulder")), ())
@@ -134,11 +135,20 @@ class День(unittest.TestCase):
             with self.subTest(для=для):
                 self.assertIsNone(_вирок(_річ(**НОГИ, **ДЕКОЛЬТЕ), для))
 
-    def test_межі_корпусу_спорт_і_названий_дрес_код_правило_не_вмикають(self):
+    def test_межі_корпусу_спорт_пляж_і_вечірній_дрес_код_правило_не_вмикають(self):
         річ = _річ(**НОГИ, **ДЕКОЛЬТЕ)
         self.assertIsNone(_вирок(річ, _ситуація(Етап(уривок="зал", частина_дня="day", місце="sport"))))
         self.assertIsNone(_вирок(річ, _ситуація(ДЕНЬ, подія="sport")))
-        self.assertIsNone(_вирок(річ, _ситуація(ДЕНЬ, письмовий_код=Факт("cocktail", "форма"))))
+        self.assertIsNone(_вирок(річ, _ситуація(Етап(уривок="пляж", частина_дня="day", місце="beach"))))
+        self.assertIsNone(_вирок(річ, _ситуація(ДЕНЬ, письмовий_код=Факт("black_tie", "форма"))))
+
+    def test_код_який_сам_нічого_не_відкриває_ліміту_не_знімає(self):
+        річ = _річ(**НОГИ, **ДЕКОЛЬТЕ)
+        for код, етап, проходить in (("cocktail", ДЕНЬ, False), ("cocktail", ВЕЧІР, True), ("smart_casual", ДЕНЬ, False),
+                                     ("business_formal", ВЕЧІР, False)):
+            with self.subTest(код=код, етап=етап.частина_дня):
+                вирок = _вирок(річ, _ситуація(етап, письмовий_код=Факт(код, "форма")))
+                self.assertEqual(вирок[0] == ТАК, проходить)
 
     def test_названа_нею_річ_і_відкрита_нею_зона_правило_пропускає(self):
         річ = _річ(**НОГИ, **ДЕКОЛЬТЕ)

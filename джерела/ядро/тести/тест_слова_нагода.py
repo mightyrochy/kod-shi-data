@@ -142,6 +142,14 @@ class СловаНагоди(unittest.TestCase):
                                ("жалоба", _день(подія="mourning"), False)):
             with self.subTest(назва):
                 self.assertEqual("K-CRA-03" in _коди(день), є)
+        for назва, день, є in (("formal", _норма("formal"), True), ("very_smart", _норма("very_smart"), True),
+                               ("співбесіда", _норма("formal", подія="job_interview"), True), ("neat", _норма("neat"), False),
+                               ("різні етапи", _норма("neat", "formal"), False), ("щабель невідомий", _день(), False),
+                               ("жалоба", _норма("formal", подія="mourning"), False),
+                               ("храм", _норма("formal", подія="church"), False)):
+            with self.subTest("строго: " + назва):
+                self.assertEqual("K-CRA-03B" in _коди(день), є)
+                self.assertEqual("K-CRA-03B" in _коди(день, _річ("сукня", "dress")), False)
 
     def test_танці_лише_там_де_запис_мовчить(self):
         день = _день(рух="dance")
@@ -253,12 +261,13 @@ class СловаНагоди(unittest.TestCase):
                 self.assertEqual("T6-3.7C" in _коди(день, *речі, вид="опис"), має)
 
     def test_спокійна_зовнішність(self):
-        """T6-3.5: шкіра й волосся однієї глибини — цікаве може нести одяг; яскравий макіяж, тихий чи сміливий намір — ні."""
+        """T6-3.5: контраст обличчя невисокий — цікаве може нести одяг; яскравий макіяж, тихий чи сміливий намір — ні.
+        Певно високий — веде вона, а одяг простіший; на межі з середнім чи без портрета про це мовчимо."""
         from ядро.тести.тест_її_барви import _день as з_портретом, _профіль
 
-        def день(волосся, **сказала):
+        def день(волосся, шкіра="light", **сказала):
             д = _день(**сказала)
-            риси, _ = з_портретом(_профіль(skin_depth="light", hair_depth=волосся))
+            риси, _ = з_портретом(_профіль(skin_depth=шкіра, hair_depth=волосся))
             object.__setattr__(д.ситуація, "риси_портрета", риси)
             return д
 
@@ -270,6 +279,12 @@ class СловаНагоди(unittest.TestCase):
                          ("траур", день("light", подія="mourning"))):
             with self.subTest(назва):
                 self.assertNotIn("T6-3.5", _коди(д))
+        self.assertIn("T6-3.5B", _коди(день("very_deep", "very_light")))
+        for назва, д in (("низький", день("light")), ("на межі", день("very_deep")), ("портрета нема", _день()),
+                         ("сміливо", день("very_deep", "very_light", намір=(Факт("statement", "форма"),))),
+                         ("траур", день("very_deep", "very_light", подія="mourning"))):
+            with self.subTest(назва):
+                self.assertNotIn("T6-3.5B", _коди(д))
 
     def test_позначка_блиску_лише_вдень(self):
         блиск = _річ("сукня", "dress", shine="sparkly")

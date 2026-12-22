@@ -175,7 +175,7 @@ from колір_тон import НАЗВИ_СІМЕЙ as _НАЗВИ_СІМЕЙ
         "theatre": "театр", "job_interview": "співбесіда", "sport": "спорт", "home": "дім",
         "travel": "подорож", "church": "церква", "school": "школа", "museum": "музей"},
     "place": {
-        "home": "дім", "park": "парк", "walk": "прогулянка", "playground": "дитячий_майданчик",
+        "home": "дім", "park": "парк", "beach": "пляж", "walk": "прогулянка", "playground": "дитячий_майданчик",
         "cafe": "кафе", "bar": "бар", "restaurant_casual": "ресторан_районний",
         "restaurant_upscale": "ресторан_високий", "fine_dining": "fine_dining", "club": "клуб",
         "house_party": "домашня_вечірка", "festive_dinner": "святкова_вечеря",
@@ -925,6 +925,8 @@ def _опис_keep_by():
     "palette_accent_muted_low_contrast": "the accent is muted because the light-dark contrast of her features is low",
     "palette_accent_muted_opposite": "the accent is muted because the base is already a strong colour of a far "
                                      "family: only one of the two may be loud",
+    "palette_accent_calmer_than_base": "the accent is calmer because the base is already a vivid colour: only one "
+                                       "colour of a palette may be loud",
     "palette_saturation_from_clarity": "the accent is as saturated as the colours of her own features",
     "palette_saturation_her_word": "she named the saturation herself",
     "palette_saturation_from_her_base": "the accent is as saturated as the base she named",
@@ -2575,14 +2577,16 @@ def _опис_keep_by():
                                      "with another register",
     "outfit_costume_one_genre": "every item of the outfit declares the same genre reference, so the outfit reads as "
                                 "a costume: a genre is quoted by one item on a calm base, not worn as a uniform "
-                                "(values: genres — the register codes every item shares: ukrainian_ethno, gorpcore, "
-                                "rock_grunge, athleisure, streetwear). The code does not know whether she asked for "
+                                "(values: genres — the register codes every item shares). The code does not know whether she asked for "
                                 "this style: her words of the day are in the request, so if she asked for this style "
                                 "herself, keeping it is right",
-    "outfit_styles_pull_apart": "two style registers that pull against each other each hold at least two visible pieces, "
-                                "so neither reads as a quote (values: registers — the codes of the two registers). A "
+    "outfit_styles_pull_apart": "two style registers that pull against each other are both worn, and neither reads as a "
+                                "quote (values: registers — the codes of the two registers). A "
                                 "convention, not a fault: keep it if it is your one deliberate break, otherwise let one "
                                 "register lead and leave a single piece of the other",
+    "outfit_styles_without_a_lead": "every visible item speaks a different style and no two of them belong together, so no "
+                                    "style leads. A convention, not a fault: let one style hold at least two items and the "
+                                    "rest quote it, or keep it if the mix is your deliberate choice",
     # ── ОШАТНІСТЬ СКЛАДЕНОГО ОБРАЗУ (`ядро/величини/ошатність.py`; паспорт Річ-запис-речі, п.17) — рівень образу з
     # проміжків його речей, щаблями драбини; у ядрі заміняють три коди старого рушія нижче ──
     "outfit_dressiness_gap": "the outfit's items share no dressiness step, and their ranges lie more than two "
@@ -4306,6 +4310,7 @@ def визначення_заяв(коди):
     "outfit_costume_one_genre": dict(recipient="stylist"),
     # Таблиця пар теми 13 — звичай без міри (K-REG-05, #6730): вибір, а не вада, тож зважує стилістка.
     "outfit_styles_pull_apart": dict(recipient="stylist"),
+    "outfit_styles_without_a_lead": dict(recipient="stylist"),
     # Корпус не називає ремонту зіткнення рисунків (R-PRN-05 — soft), тож заява йде стилістці й вирішує вона (рішення
     # ведучої складання й суду, #6578).
     "print_mix_no_shared_colour": dict(recipient="stylist"),

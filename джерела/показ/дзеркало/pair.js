@@ -91,10 +91,11 @@ window.createMirrorPair = function(R) {
     let content='<div class="pair-column-titles"><span>Ти сказала</span><span>Люстерко зрозуміло</span></div>';
     if(selected&&!nativeFacts.length)content+=row('<strong>'+e(selected)+'</strong>','=',b('pair-edit',selected,'','нагода','studio-text pair-confirmed'),'key');
     if(nativeFacts.length)content+=nativeFacts.join('');
-    if(utterances.length&&!nativeFacts.length){
-      const note=utterances.at(-1);
-      content+=row('«'+e(note.текст)+'»',note.локальна?'·':'…',note.локальна?'Збережено в нагоді':'Очікує уточнення');
-    }
+    /* сказане, якого модель не читала, стоїть поруч із фактами; прочитане — лише фактами, а поки картка їх не має
+       (хід триває чи нічого не записав) — останньою реплікою */
+    const unread=utterances.filter(неПрочитанаП);
+    for(const note of unread)content+=row('«'+e(note.текст)+'»','·','Збережено в нагоді','unread');
+    if(utterances.length&&!unread.length&&!nativeFacts.length)content+=row('«'+e(utterances.at(-1).текст)+'»','…','Очікує уточнення');
     if(!selected&&!utterances.length&&!nativeFacts.length)content+=row(action('pair-occasion','Обрати нагоду'),'?','Куди збираєшся?');
     const more=fields.filter(([key])=>key!=='нагода').map(([key,title])=>{
       const val=byText('зн-'+key);

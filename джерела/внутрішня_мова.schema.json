@@ -1179,6 +1179,7 @@
      "enum": [
       "home",
       "park",
+      "beach",
       "walk",
       "playground",
       "cafe",
@@ -3698,6 +3699,7 @@
          "enum": [
           "home",
           "park",
+          "beach",
           "walk",
           "playground",
           "cafe",
@@ -5240,10 +5242,11 @@
              "size_fit",
              "buying",
              "wardrobe",
-             "her_colours"
+             "her_colours",
+             "fashion"
             ]
            },
-           "description": "only when she asks about it, not for how an item suits her: size_fit (sizes, fit, alteration, what pinches or slips); buying (whether to buy, worth its price, how long it lasts, shopping); wardrobe (her own clothes: where to start, what lies unworn, what is missing); her_colours (colours to avoid, colour by her face, lipstick, too bright or noticeable)"
+           "description": "only when she asks about it, not for how an item suits her: size_fit (sizes, fit, alteration, what pinches or slips); buying (whether to buy, worth its price, how long it lasts, shopping); wardrobe (her own clothes: where to start, what lies unworn, what is missing); her_colours (colours to avoid, colour by her face, lipstick, too bright or noticeable); fashion (what is in or out of fashion now, not her age)"
           }
          }
         }
@@ -6236,6 +6239,10 @@
          {
           "const": "palette_accent_muted_opposite",
           "description": "the accent is muted because the base is already a strong colour of a far family: only one of the two may be loud"
+         },
+         {
+          "const": "palette_accent_calmer_than_base",
+          "description": "the accent is calmer because the base is already a vivid colour: only one colour of a palette may be loud"
          },
          {
           "const": "palette_saturation_from_clarity",
@@ -8791,11 +8798,15 @@
          },
          {
           "const": "outfit_costume_one_genre",
-          "description": "every item of the outfit declares the same genre reference, so the outfit reads as a costume: a genre is quoted by one item on a calm base, not worn as a uniform (values: genres — the register codes every item shares: ukrainian_ethno, gorpcore, rock_grunge, athleisure, streetwear). The code does not know whether she asked for this style: her words of the day are in the request, so if she asked for this style herself, keeping it is right"
+          "description": "every item of the outfit declares the same genre reference, so the outfit reads as a costume: a genre is quoted by one item on a calm base, not worn as a uniform (values: genres — the register codes every item shares). The code does not know whether she asked for this style: her words of the day are in the request, so if she asked for this style herself, keeping it is right"
          },
          {
           "const": "outfit_styles_pull_apart",
-          "description": "two style registers that pull against each other each hold at least two visible pieces, so neither reads as a quote (values: registers — the codes of the two registers). A convention, not a fault: keep it if it is your one deliberate break, otherwise let one register lead and leave a single piece of the other"
+          "description": "two style registers that pull against each other are both worn, and neither reads as a quote (values: registers — the codes of the two registers). A convention, not a fault: keep it if it is your one deliberate break, otherwise let one register lead and leave a single piece of the other"
+         },
+         {
+          "const": "outfit_styles_without_a_lead",
+          "description": "every visible item speaks a different style and no two of them belong together, so no style leads. A convention, not a fault: let one style hold at least two items and the rest quote it, or keep it if the mix is your deliberate choice"
          },
          {
           "const": "outfit_dressiness_gap",
@@ -11430,6 +11441,7 @@
   "place": {
    "home": "дім",
    "park": "парк",
+   "beach": "пляж",
    "walk": "прогулянка",
    "playground": "дитячий_майданчик",
    "cafe": "кафе",
