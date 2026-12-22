@@ -5219,7 +5219,7 @@
             "type": "string",
             "minLength": 1
            },
-           "description": "ids from found_items: the items of the cards she sees now that she asks about, e.g. which of them to buy first; send several to judge them together"
+           "description": "ids from found_items: the items of the cards she sees now or attached to her message that she asks about, e.g. which of them to buy first; send several to judge them together"
           },
           "for_day": {
            "type": "boolean",
@@ -6959,6 +6959,10 @@
          {
           "const": "her_item_not_in_looks_she_said_no",
           "description": "she said not to use this item in the outfits"
+         },
+         {
+          "const": "her_item_only_asked_about",
+          "description": "she asked about this item of hers, e.g. whether to buy another one instead; it is not put into her outfits until she asks for outfits with it"
          },
          {
           "const": "her_item_slot_unclear",
