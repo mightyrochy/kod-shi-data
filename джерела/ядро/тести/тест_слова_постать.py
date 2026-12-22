@@ -65,9 +65,9 @@ class СловаПостаті(unittest.TestCase):
 
     def test_її_зона(self):
         облягає, смуги = _річ("верх", "о", fit="tight"), _річ("верх", "с", print=[{"motif": "stripes"}])
-        self.assertEqual(_коди(_день(**ЗОНА), облягає, смуги), {"K-BOD-02", "K-MAT-06", "R-HELM-07"})
+        self.assertEqual(_коди(_день(**ЗОНА), облягає, смуги), {"K-BOD-02", "K-MAT-06", "R-HELM-07", "K-COL-08"})
         self.assertEqual(_коди(_день(), облягає, смуги), set())
-        self.assertEqual(_коди(_день(**ЗОНА), _річ("верх")), {"K-BOD-02"})
+        self.assertEqual(_коди(_день(**ЗОНА), _річ("верх")), {"K-BOD-02", "K-COL-08"})
         self.assertEqual(_коди(_день(**ЗОНА), облягає, вид="опис"), {"K-BOD-02"})
 
     def test_довша_лінія(self):
@@ -81,7 +81,7 @@ class СловаПостаті(unittest.TestCase):
     def test_звичайний_день_не_довший_за_800_знаків(self):
         """Без її мети частина додає щонайбільше близько 800 знаків, хоч би які речі були в пулі."""
         загальні = [с for с in постать.СЛОВА if "складання" in с.запити and с.код not in
-                    {"K-BOD-02", "K-MAT-06", "R-HELM-07", "K-BOD-05", "K-SIL-04", "K-SIL-07", "K-FIT-04", "K-ACC-02", "т6 §3.1c"}]
+                    {"K-BOD-02", "K-MAT-06", "R-HELM-07", "K-COL-08", "K-BOD-05", "K-SIL-04", "K-SIL-07", "K-FIT-04", "K-ACC-02", "т6 §3.1c"}]
         self.assertLessEqual(sum(len(с.текст) + 30 for с in загальні), 800)
 
 
