@@ -170,7 +170,7 @@ class ЛініяНоги(unittest.TestCase):
                          **{"colour": self._ЧОРНЕ, **код})
 
     def _чоботи(self, **код):
-        return self._річ("взуття", "взуття", kind="boots", shoe_height="ankle", **{"colour": self._ЧОРНЕ, **код})
+        return self._річ("взуття", "взуття", kind="boots", **{"shoe_height": "ankle", "colour": self._ЧОРНЕ, **код})
 
     def _суд(self, речі, мета=("taller",), портрет=_ШКІРА):
         факти = {"мета_важливо": Факт(мета, "форма")} if мета else {}
@@ -187,6 +187,16 @@ class ЛініяНоги(unittest.TestCase):
                 self.assertEqual(коди, {код})
                 # умовність, а не вада: стилістка це чує, та ремонт заміни не шукає
                 self.assertNotIn(код, величини.З_РЕМОНТОМ)
+
+    def test_кожна_висота_халяви_має_висновок(self):
+        """Край на гомілці ділить ногу на кожній її висоті; високі чоботи гомілки не ділять, і це висновок, а не брак входу."""
+        міні = self._річ("низ", "сукня", kind="dress", length="mid_thigh", colour=self._ЧОРНЕ)
+        for висоти, коди in ((("ankle", "low_calf", "mid_calf", "below_knee"), {"outfit_leg_line_shoe_edge"}),
+                             (("knee", "above_knee"), set())):
+            for висота in висоти:
+                with self.subTest(висота=висота):
+                    стало, чекліст = self._суд(self._склад(self._чоботи(shoe_height=висота), низ=міні))
+                    self.assertEqual((стало, чекліст["K-SHO-08"]["стан"]), (коди, "суджено"))
 
     def test_низький_виріз_веде_лінію_і_є_лише_опорою(self):
         for застібка in ("none", [{"means": "zip", "where": "back", "visibility": "visible"}]):

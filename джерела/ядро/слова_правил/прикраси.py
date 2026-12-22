@@ -70,13 +70,13 @@ _ДІЛОВА = будь(нагода("work", "job_interview"), сказала("
 
 
 СЛОВА = (
-    # K-ACC-01 з K-ACC-08: «навіщо цей аксесуар». Масштаб проти решти деталей — K-SIL-06, `матеріали`.
+    # K-ACC-01 з K-ACC-08 і передумовою пояса (K-ACC-02 каже про неї повніше, коли пояс уже в образі): «навіщо цей аксесуар». Масштаб проти решти деталей — K-SIL-06, `матеріали`.
     Слово("K-ACC-01",
-          "Jewellery, scarf, belt only for what is missing: face colour, waist, focus, warmth, asymmetry, weight against a "
-          "full hem. Scarf last; belt over fitted or tucked lines.",
+          "Accessories only fill a gap: face colour, waist, focus, warmth, asymmetry; a weighty bag balances a full hem. "
+          "Scarf last; belt on fitted or tucked lines, not first for a short torso with no waist.",
           є((*_ПРИКРАСИ, "пояс", "шарф")), (СКЛАДАННЯ,)),
     Слово("K-CRA-07",
-          "One or two metal tones, each repeated on buckle, bag hardware or jewellery.",
+          "One or two metal tones, each repeated: buckle, bag, jewellery.",
           _два_тони, (СКЛАДАННЯ,)),
     Слово("K-JEW-01",
           "Necklace clearly above or below the neckline edge.",
@@ -86,7 +86,7 @@ _ДІЛОВА = будь(нагода("work", "job_interview"), сказала("
           "One-sided enlivens: scarf or brooch at neck, hair, shoulder, waist, wrist, bag; scarf as top; one bold earring.",
           будь(є("шарф"), є("брошка")), (СКЛАДАННЯ, РЕМОНТ)),
     Слово("K-JEW-03",
-          "A transparent stone on a thin band looks lighter than opaque on a wide one.",
+          "Transparent stone, thin band: lighter than opaque, wide.",
           _камені_різні, (СКЛАДАННЯ,)),
     Слово("K-CRA-04",
           "Drop an accessory or layer that adds no warmth, cover, use or interest; if the look turns plain, swap in a "
