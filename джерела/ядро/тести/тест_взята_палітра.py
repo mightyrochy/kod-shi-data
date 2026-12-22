@@ -132,6 +132,18 @@ class ПланВзятоїПалітри(unittest.TestCase):
         self.assertEqual(кс.клас_коду(кольори, "vivid_reddish_orange"), кс.АКЦЕНТ)
         self.assertEqual(кс.клас_коду(кольори, "vivid_blue"), кс.РЕШТА)
 
+    def test_близький_відтінок_несе_взятий_колір_а_інший_тієї_ж_сім_ї_ні(self):
+        """Запис 22.12: до малинового акценту темноволосої спільна сім'я «червоний» приписала теракоту, іржу й персик."""
+        малина = {"взяті": {"accent": "moderate_purplish_red"}}
+
+        def несе(код):
+            return кс.взяте_речі(малина, Факт({"color": код}, "код", з_чого=("колір",)))
+
+        for код in ("moderate_purplish_red", "strong_purplish_red"):
+            self.assertEqual(несе(код), ("accent",), код)
+        for код in ("moderate_reddish_orange", "moderate_reddish_brown", "moderate_yellowish_pink", "moderate_red"):
+            self.assertEqual(несе(код), (), код)
+
     def test_інша_схема_дня_знімає_кольори_складені_під_попередню(self):
         _, п = взяла(профіль(ТЕМНА, СЛОВА), "нейтрали+акцент")
         self.assertEqual(set(день(п, схема="тональна").план_палітри["кольори"]["взяті"]), {"white"})
