@@ -85,9 +85,11 @@ class ПортретВСуді(TestCase):
         self.assertEqual(карткова["речі"], tuple(кандидати.записи[н].ід for н in заява.речі))
         self.assertIn(заява.ід, межа.реєстр, "картка має речення для цієї знахідки")
         текст = межа.факти[межа.реєстр[заява.ід]]["label"]
-        self.assertEqual(текст, карткова["для_неї"])
-        self.assertIn("кольору твоїх очей", текст.lower())
+        self.assertEqual(текст, карткова["для_неї"]["причина"])
+        self.assertIn("колір твоїх очей", текст.lower())
         self.assertEqual(речення, [текст[0].upper() + текст[1:] + "."])
+        # пораду стилістки відповідь не дала — дію каже код у «Як це носити», один раз
+        self.assertEqual(len([р for р in опис.речення["advice"] if карткова["для_неї"]["дія"] in р["says"]]), 1)
         рядки = вхід["fixes"][дріт["repair_ref"]] if "repair_ref" in дріт else дріт.get("repair")
         return заява.речі, tuple((р["item"], tuple(р["options"])) for р in рядки or ())
 
@@ -231,9 +233,11 @@ class ПортретВСуді(TestCase):
         межа = запит.межа_картки(прочитана, день, записи=пул.записи)
         факт = межа.факти[межа.реєстр[підказка.ід]]
         self.assertEqual(факт["items"], [межа.адреси_речей[номер]])
-        self.assertEqual(факт["label"], слова)
+        причина = слова["причина"]
+        self.assertEqual(факт["label"], причина)
         рядки = [р["says"] for р in прочитана.речення["fallback"] if ПІДКАЗКА in р["about"].values()]
-        self.assertEqual(рядки, [слова[0].upper() + слова[1:] + "."])
+        self.assertEqual(рядки, [причина[0].upper() + причина[1:] + "."])
+        self.assertEqual(len([р for р in прочитана.речення["advice"] if слова["дія"] in р["says"]]), 1)
 
         приховано = tuple(dict(н, visible_under_coat="no") if н["item"] == номер else н for н in образ.носіння)
         заміна = розбір.замінити(образ, пул, номер, адреси["коричнева_сукня"], "ремонт")
