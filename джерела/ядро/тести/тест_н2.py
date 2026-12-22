@@ -1597,7 +1597,8 @@ class ДоговірН2(TestCase):
                             self.assertNotIn(ключ, сире)
                         правила = " ".join(дріт["task"]["rules"])
                         self.assertIn("describe the effect of the clothes neutrally", правила)
-                        self.assertEqual(bool(дріт.get("silhouette", {}).get("knowledge")), класи)
+                        self.assertEqual("Use the known cut or length" in правила, класи)
+                        self.assertNotIn("knowledge", дріт.get("silhouette", {}), "правила форми — у style_rules")
                         ціль = дріт.get("silhouette", {}).get("goal_from_her_words", {})
                         self.assertEqual(bool(ціль), джерело == "її_слова")
                         if ціль:

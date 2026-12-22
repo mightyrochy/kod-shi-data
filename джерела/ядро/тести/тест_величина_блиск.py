@@ -217,7 +217,9 @@ class РельєфОбразуВОдинТон(unittest.TestCase):
         сирі = {код: дані for _, код, _, дані in величини.заяви({"в": 1, "н": 2}, _ситуація("everyday"), речі)}
         self.assertEqual(сирі["outfit_tonal_relief"]["факти"], {"relief": "same"})
         self.assertIsNone(сирі["outfit_tonal_relief"]["ремонт"])
-        self.assertIn("спокійно", картка.слова_знахідки("outfit_tonal_relief", {"relief": "same"}))
+        # картка каже, чому гладке поруч із рельєфним, а про близькі фактури мовчить (#6778)
+        self.assertIn("оживляє", картка.слова_знахідки("outfit_tonal_relief", {"relief": "contrast"}))
+        self.assertIsNone(картка.слова_знахідки("outfit_tonal_relief", {"relief": "same"}))
 
 
 if __name__ == "__main__":

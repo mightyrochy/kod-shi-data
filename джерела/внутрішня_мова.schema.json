@@ -428,6 +428,28 @@
       ]
      },
      "minItems": 1
+    },
+    "register": {
+     "type": "array",
+     "items": {
+      "type": "string",
+      "enum": [
+       "classic",
+       "minimalism",
+       "preppy",
+       "streetwear",
+       "workwear",
+       "athleisure",
+       "romantic",
+       "boho",
+       "rock_grunge",
+       "quiet_luxury",
+       "gorpcore",
+       "dramatic",
+       "ukrainian_ethno"
+      ]
+     },
+     "minItems": 1
     }
    },
    "required": [],
@@ -5197,7 +5219,7 @@
             "type": "string",
             "minLength": 1
            },
-           "description": "ids from found_items: the items of the search result she sees now that she asks about, e.g. which of them to buy first; send several to judge them together"
+           "description": "ids from found_items: the items of the cards she sees now that she asks about, e.g. which of them to buy first; send several to judge them together"
           },
           "for_day": {
            "type": "boolean",
@@ -8703,6 +8725,10 @@
           "description": "every item of the outfit declares the same genre reference, so the outfit reads as a costume: a genre is quoted by one item on a calm base, not worn as a uniform (values: genres — the register codes every item shares: ukrainian_ethno, gorpcore, rock_grunge, athleisure, streetwear). The code does not know whether she asked for this style: her words of the day are in the request, so if she asked for this style herself, keeping it is right"
          },
          {
+          "const": "outfit_styles_pull_apart",
+          "description": "two style registers that pull against each other each hold at least two visible pieces, so neither reads as a quote (values: registers — the codes of the two registers). A convention, not a fault: keep it if it is your one deliberate break, otherwise let one register lead and leave a single piece of the other"
+         },
+         {
           "const": "outfit_dressiness_gap",
           "description": "the outfit's items share no dressiness step, and their ranges lie more than two steps apart; the items named sit on either side of the gap (values: lower — the highest step the most casual item reaches; upper — the lowest step the dressiest item starts at). An item set apart on purpose is a deliberate high-low only as a single break, anchored by a repeated colour or an explicit focus, with everything else fitting well: declare it. Repair: for an item named, items for the same place, each already tried in this outfit: swapped in, it closes the gap, or narrows it when no single swap can; taking one is your choice"
          },
@@ -11019,8 +11045,60 @@
           "description": "the item leaves more body zones bare than her day calls for: legs, décolleté and shoulders or back each count as one zone, and a day or business setting admits one, an evening two (values: zones — the bare zone codes; allowed — how many zones the day admits)"
          },
          {
+          "const": "outfit_more_exposed_zones_than_the_day_allows",
+          "description": "the outfit's items together leave more body zones bare than her day calls for, though each item alone is fine: legs, décolleté and shoulders or back each count as one zone; close one of them, or keep it if she wants it so (values: zones — the bare zone codes; allowed — how many zones the day admits)"
+         },
+         {
+          "const": "hem_too_short_for_dress_code",
+          "description": "the hem is shorter than the written dress code asks for (values: dress_code — the code)"
+         },
+         {
+          "const": "open_toe_against_dress_code",
+          "description": "the written dress code asks for closed shoes, and these show the toes (values: dress_code — the code)"
+         },
+         {
+          "const": "may_slip_while_dancing",
+          "description": "she will dance, and only the fit holds this item in place, so it may slip"
+         },
+         {
           "const": "narrow_purpose_off_the_occasion",
           "description": "the item is made for one narrow purpose that her day does not name: beach or holiday, home, sport or sleep (values: purpose — the item's purpose codes)"
+         },
+         {
+          "const": "narrow_step_on_active_day",
+          "description": "the hem ends below the knee with a narrow line and no opening, so it shortens her step, and she said the day has dancing, much walking or sport (values: movement)"
+         },
+         {
+          "const": "may_slip_on_active_day",
+          "description": "only the fit holds this strapless item up, and she said the day has dancing, much walking or sport (values: movement)"
+         },
+         {
+          "const": "freedom_of_movement_unknown",
+          "description": "the item record does not say whether this long skirt or dress leaves room for a full step, or what holds this strapless item up"
+         },
+         {
+          "const": "clings_to_goal_zone",
+          "description": "the item is tight over an area she wants to give less emphasis (values: zones — her goal zone codes)"
+         },
+         {
+          "const": "cling_at_goal_zone_unknown",
+          "description": "the item record does not say how closely the item fits over an area she wants to give less emphasis"
+         },
+         {
+          "const": "motif_on_goal_zone",
+          "description": "a separate motif or a border lies on an area she wants to give less emphasis (values: zones — her goal zone codes)"
+         },
+         {
+          "const": "motif_position_unknown",
+          "description": "the item record does not say where its motif lies relative to an area she wants to give less emphasis"
+         },
+         {
+          "const": "low_rise_against_longer_line",
+          "description": "the waistband of this bottom sits low, below the natural waist, and she asked for a longer line"
+         },
+         {
+          "const": "rise_unknown",
+          "description": "the item record does not give the rise of the bottom"
          },
          {
           "const": "sleepwear_off_home",

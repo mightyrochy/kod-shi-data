@@ -175,9 +175,9 @@ from ядро.пошук_покупки import ПАРАМЕТРИ as ПАРАМ�
                              "description": "ids from looks_on_screen: the items of the looks she sees now that "
                                             "she asks about"},
             "found_items": {"type": "array", "minItems": 1, "items": {"type": "string", "minLength": 1},
-                            "description": "ids from found_items: the items of the search result she sees now that "
-                                           "she asks about, e.g. which of them to buy first; send several to judge "
-                                           "them together"},
+                            "description": "ids from found_items: the items of the cards she sees now that she asks "
+                                           "about, e.g. which of them to buy first; send several to judge them "
+                                           "together"},
             "for_day": {"type": "boolean", "description": "true only when she asks about it for her day"}}},
         "переліки": {"screen_items": "looks_on_screen", "found_items": "found_items"},
         "вихід": {"type": "object", "required": ["done"], "properties": {
@@ -295,7 +295,8 @@ from ядро.пошук_покупки import ПАРАМЕТРИ as ПАРАМ�
                                 "коди": {"kind": "slot"},
                                 "опис": "items of the looks on her screen now (front — the look in front of her)"},
             "found_items": {"вхід": "знайдене", "поля": {"id": "ід", "name": "назва", "price": "ціна"},
-                            "опис": "items of the last catalogue search she sees now (the numbers of its result)"},
+                            "опис": "shop items on cards in the chat: the last catalogue search (ids are the numbers of "
+                                    "its result) and the items your advice named (ids p1, p2 …)"},
             "palette_options": {"вхід": "палітра", "поля": {"id": "ід", "part": "частина", "name": "мітка",
                                                              "advised": "радимо", "chosen": "обрано"},
                                 "опис": "gamuts and available bases"}}
