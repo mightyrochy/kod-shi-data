@@ -396,18 +396,25 @@
     <h1>Палітра образу.</h1>
     <p id="пал-вступ">Основа — головний колір, на якому стоїть образ. Не знаєш — лиши «хай обере стилістка».</p>
   </div>
+  <!-- готові палітри (ядро, `палітри.готові`) → взята із замінами → увесь вибір -->
+  <div id="пал-готові" hidden>
+    <div id="пал-перелік"></div>
+    <div id="пал-брак" hidden><p class="підказка" id="пал-брак-текст"></p><button class="тихо" id="пал-брак-профіль" type="button">Додати в профілі</button></div>
+    <div id="пал-взята"></div>
+  </div>
   <div id="mirror-my-colors"></div>
   <div id="пал-картка">
     <div class="статус" id="пал-стан"></div>
     <div id="пал-порожньо" hidden><button class="тихо" id="пал-кольори" type="button">Додати кольори в профілі</button></div>
     <div id="пал-вибір">
+    <details id="пал-увесь" open><summary>Увесь вибір</summary>
     <div class="розділ"><div class="поле-назва">Гама</div><div class="ряд" id="пал-гама"></div></div>
     <div class="розділ"><div class="поле-назва">Основа</div><div class="ряд" id="пал-основа"></div></div>
     <div class="розділ"><div class="поле-назва">Схема</div><div class="ряд" id="пал-схема"></div>
       <div id="пал-нота" class="підказка"></div>
       <div id="пал-рідші"></div></div>
     <div id="пал-стрічка"></div>
-    <div id="пал-підтон" class="візьмемо" style="display:none"></div>
+    </details>
     </div>
   </div>
 </section>
