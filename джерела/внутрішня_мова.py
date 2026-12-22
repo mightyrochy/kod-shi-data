@@ -3974,8 +3974,6 @@ if _спільні:
     "narrow_purpose_off_the_occasion": "the item is made for one narrow purpose that her day does not name: beach or "
                                        "holiday, home, sport or sleep (values: purpose — the item's purpose codes)",
     # K-P0-01 — межа дня за її словом про рух.
-    "narrow_step_on_active_day": "the hem ends below the knee with a narrow line and no opening, so it shortens her step, "
-                                 "and she said the day has dancing, much walking or sport (values: movement)",
     "may_slip_on_active_day": "only the fit holds this strapless item up, and she said the day has dancing, much walking "
                               "or sport (values: movement)",
     "freedom_of_movement_unknown": "the item record does not say whether this long skirt or dress leaves room for a full "

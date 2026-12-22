@@ -42,12 +42,10 @@ class Танці(unittest.TestCase):
 
     def test_одяг_на_вечорі_з_танцями_судить_одне_правило(self):
         випадки = (
-            (_річ("верх", "pullover", "ж-01738@wearme.ua", hold_security="may_slip", stride_room="free",
+            (_річ("верх", "pullover", "ж-01738@wearme.ua", hold_security="may_slip",
                   sleeve_length="wrist", neckline={"shape": "collar", "depth": "neck"}), None),
             (_річ("верх", "shirt", "сорочка з рукавом", hold_security="may_slip", sleeve_length="wrist"), None),
-            (_річ("низ", "trousers", "ж-05550@alot.com.ua", stride_room="restricted", length="ankle"), None),
-            (_річ("сукня", "dress", "ж-00012@likeangel.com.ua", stride_room="restricted", hold_security="secure",
-                  length="floor", sleeve_length="straps"), "narrow_step_on_active_day"),
+            (_річ("низ", "trousers", "ж-05550@alot.com.ua", length="ankle"), None),
             (_річ("верх", "top", "бюстьє без бретель", hold_security="may_slip", sleeve_length="sleeveless",
                   neckline={"shape": "sweetheart", "depth": "bust"}), "may_slip_on_active_day"),
         )
