@@ -756,7 +756,8 @@ def задача_переліку(задача, модель):
     "Пояснюй цей склад як стилістка. Спирайся лише на facts. У text скажи, під який її день цей образ і чому ці "
     "речі тут для неї. Опора — факти її дня, її слів, її мети, вибору палітри й знахідок коду.",
     "У advice дай хоча б одну конкретну пораду, що робити з річчю цього складу: назви саму річ словом у says з "
-    "її номером у дужках одразу після нього. Поради про носіння сумки не потрібні.")
+    "її номером у дужках одразу після нього. Про сумку — лише коли спосіб її носіння щось міняє "
+    "в цьому образі.")
 
 
 def договір_картки(межа, мова, збій=None, форма=None, слова=False):
@@ -1583,9 +1584,10 @@ def запит(вид, пул, ситуація, профіль, *, образи
         тіло["task"]["rules"].append(
             "Describe styling in worn, one row per relevant item. Record hem_visible and, "
             "with outerwear, visible_under_coat for each garment, scarf and jewellery item; bag, headwear, gloves and "
-            "shoes count as visible unless you write no. When both halves have volume, give visible_line on each "
-            "relevant piece. Record print_visible for items with a single print and print_role for intended roles in "
-            "expressive print pairs. Keep uncertain visibility null. Update worn after a change.")
+            "shoes count as visible unless you write no. When both halves have volume, always give visible_line on the "
+            "piece that shows it, none if there is no line. Record print_visible for items with a single print and "
+            "print_role for intended roles in expressive print pairs. Keep uncertain visibility null. Update worn after "
+            "a change.")
     if вид == "складання":
         тіло["addition_kinds"] = види_доповнень.ВИБІР_ВИДУ
     if її:
@@ -2079,7 +2081,7 @@ def запит_розмови(ситуація, репліки, *, модель=
             **({"tools": list(інструменти["перелік"])} if інструменти.get("перелік") and результат is None else {}),
             **переліки,
             "situation_so_far": _записано(ситуація),
-            "still_unknown": теми_поради.теми(ситуація),
+            "still_unknown": теми_поради.для_моделі(ситуація),
             "conversation": [{**репліка(від + і, р), **_контекст_репліки(р)}
                              for і, р in enumerate(репліки[від:])]}
     if any(р.get("довідка") or р.get("результат") for р in репліки[від:]):
