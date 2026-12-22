@@ -12,6 +12,13 @@ def описи():
     return {'d1':{i:d1[i] for i in ід},'d2':{i:d2[i]['description'] for i in ід}}
 П='Each item below is a written description of a garment or accessory. For each item give the colour of the main body of the item (the colour that covers most of it; for a print, the ground).\n'
 def рамено(а):
+    if а=='G': return рамено('F').replace('If the description does not say the main colour, answer "unknown" for the item.','An item with several colours and no single main one (a multicoloured print, a two-faced scarf) still gets the whole list, the largest first. Answer "unknown" only when the description names no colour of the item at all.')
+    if а=='F': return (рамено('E').replace('write {"name", "share"}:','write {"name", "depth", "clarity", "share"}:')
+      .replace('\nblack: jet','''
+After choosing the name, say how the described colour differs from the plain colour of that name, only where the description itself says so:
+"depth": "lighter", "as named" or "darker"; "clarity": "muted" (muted, dusty, greyed, soft, faded), "as named" or "brighter" (bright, vivid, saturated, rich, clear). A word that is already part of the name is not a difference: a "pale pink" item named "pale pink" is "as named". If the description says nothing more, "as named".
+Names:
+black: jet''',1))
     if а=='E': return ('Each item below is a written description of a garment or accessory. List the colours of the item itself, the main one first: the colour that covers most of it (for a print, the ground), then every other colour the description gives to a motif, panel, trim or visible part. Ignore other garments, the model and the background.\n'
       'For each colour write {"name", "share"}: "share" is the part of the visible surface it covers, 0 to 1. "name" is one name from the list below, copied exactly. After each name are other words for the same colour; choose the name whose words and depth (pale, light, mid, dark) fit what the description says about that part. If the description does not say the main colour, answer "unknown" for the item.\n'
       +'\n'.join(f'{a}: {b}' for a,b,_ in json.load(open(ТУТ/'назви2.json'))))
@@ -32,7 +39,7 @@ def прогін(а,д,прохід,речі,пачка=20):
     ід=sorted(речі,key=lambda i:hash_(i,прохід)); г=рамено(а); з=[]
     for n in range(0,len(ід),пачка):
         ч=ід[n:n+пачка]
-        з.append((ч,г+'\n\nItems:\n'+json.dumps({str(j+1):речі[i] for j,i in enumerate(ч)},ensure_ascii=False)+'\n\nReply with one raw JSON object {"<item number>": '+('[{"name": ..., "share": ...}, ...]' if а=='E' else '"<colour>"')+'} for all items and nothing else.'))
+        з.append((ч,г+'\n\nItems:\n'+json.dumps({str(j+1):речі[i] for j,i in enumerate(ч)},ensure_ascii=False)+'\n\nReply with one raw JSON object {"<item number>": '+('[{"name": ..., "share": ...}, ...]' if а=='E' else '[{"name": ..., "depth": ..., "clarity": ..., "share": ...}, ...]' if а in 'FG' else '"<colour>"')+'} for all items and nothing else.'))
     with ThreadPoolExecutor(6) as p: в=list(p.map(lambda x:виклик(x[1]),з))
     р={}
     for (ч,_),(о,_u) in zip(з,в):
