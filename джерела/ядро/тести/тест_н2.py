@@ -1302,7 +1302,7 @@ class ДоговірН2(TestCase):
         self.assertIn("remove", записаний["properties"])  # ДО: записаний запит пропонував `remove`
         self.assertTrue(відповідь["remove"])
         поля = self._дріт("вибір")["answer_schema"]["properties"]
-        приклад = {"version": "1", "chosen": self.образ.номер, "why": "She asked for this.", "accept": []}
+        приклад = {"version": "1", "chosen": self.образ.номер, "accept": []}
         self.assertLessEqual(set(поля), set(приклад))
         for поле in поля:
             with self.subTest(поле=поле):
@@ -1588,7 +1588,7 @@ class ДоговірН2(TestCase):
                                    мета_зони=Факт(("waist",), джерело, ("талії",)))
                 день = replace(self.день, сказала={**self.день.сказала, **сказала})
                 for вид, адреса in (("складання", "each outfit's caption"), ("ремонт", "each outfit's caption"),
-                                   ("вибір", "why"), ("опис", "text")):
+                                   ("вибір", None), ("опис", "text")):
                     with self.subTest(класи=класи, джерело=джерело, вид=вид):
                         з = запит.запит(вид, кандидати, день, {"мірки": мірки}, образи=(образ,),
                                        вироки={образ.ід: self.вирок})
@@ -1604,14 +1604,15 @@ class ДоговірН2(TestCase):
                             self.assertNotIn(ключ, сире)
                         правила = " ".join(дріт["task"]["rules"])
                         self.assertIn("describe the effect of the clothes neutrally", правила)
-                        self.assertEqual("Use the known cut or length" in правила, класи)
+                        # вибір тексту про образ не пише
+                        self.assertEqual("Use the known cut or length" in правила, класи and адреса is not None)
                         self.assertNotIn("knowledge", дріт.get("silhouette", {}), "правила форми — у style_rules")
                         ціль = дріт.get("silhouette", {}).get("goal_from_her_words", {})
                         self.assertEqual(bool(ціль), джерело == "її_слова")
                         if ціль:
                             self.assertEqual(ціль["goal"]["quote"], сказала["мета"].уривок)
                             self.assertEqual(ціль["goal"]["source"], "her_words")
-                        if класи:
+                        if класи and адреса:
                             self.assertIn(f"explain the silhouette in {адреса}.", правила)
 
     def test_повні_мірки_не_перетворюються_на_тип_фігури(self):
