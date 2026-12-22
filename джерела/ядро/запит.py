@@ -362,10 +362,11 @@ def _людина(ситуація, профіль, вид):
     людина = {"palette": _палітра(ситуація, вид)}
     if вид != "опис":
         людина["body"] = силует.мірки(профіль)
-    from .палітра_дня import портрет_для_стилістки
+    from .палітра_дня import контраст_для_стилістки, портрет_для_стилістки
 
     if портрет := портрет_для_стилістки(ситуація):
-        людина["colouring"] = портрет
+        контраст = контраст_для_стилістки(ситуація) if вид != "опис" else []
+        людина["colouring"] = {**портрет, **({"contrast": контраст} if контраст else {})}
     return людина
 
 
@@ -1063,8 +1064,8 @@ def _образ(образ, вирок, *, опис):
     зауваження, опори = _заяви(вирок, адреси, опис=опис)
     вихід = {"id": образ.номер, "items": вирок.склад, "findings": зауваження,
              "checklist": знання.для_стилістки(вирок.чекліст),
-             "your_declared": [{"item": х["річ"], "finding": х["заява"], "why": х["чому_en"]}
-                               for х in образ.свідомі]}
+             "your_declared": [{к: в for к, в in (("item", х["річ"]), ("finding", х["заява"]), ("why", х["чому_en"]))
+                                if в is not None} for х in образ.свідомі]}
     if опори:
         вихід["supports"] = опори
     if образ.додатки:
@@ -1720,8 +1721,7 @@ def запит(вид, пул, ситуація, профіль, *, образи
         тіло["style_rules"] += слова
     базові_правила = тіло["task"]["rules"]
     ціль_силуету = силует.контекст(ситуація)
-    поле_силуету = {"складання": "each outfit's caption", "ремонт": "each outfit's caption",
-                    "вибір": "why", "опис": "text"}[вид]
+    поле_силуету = {"складання": "each outfit's caption", "ремонт": "each outfit's caption", "опис": "text"}.get(вид)
 
     @cache
     def має_класи(н):
@@ -1740,7 +1740,7 @@ def запит(вид, пул, ситуація, профіль, *, образи
         if текстова_межа:
             return dict(facts=факти)
         правила_запиту = базові_правила
-        if any(має_класи(н) for н in (*її, *видимі)):
+        if поле_силуету and any(має_класи(н) for н in (*її, *видимі)):
             правила_запиту = [*правила_запиту,
                               f"Use the known cut or length of an item to explain the silhouette in {поле_силуету}."]
         if ціль_силуету:
@@ -2099,7 +2099,11 @@ def запит_розмови(ситуація, репліки, *, модель=
             "what the shop asks now. When two items have the same name, make clear which one you mean by its colour, "
             "price, shop, or that it is hers, never by an id. A found_item not judged because of other_variant: the shop "
             "now sells another colour in its place; say so and offer to find one like it.")
-    if теми := (результат or {}).get("topics"):
+    теми = (результат or {}).get("topics")
+    # пояснення про річ чи тему її питання — тими самими словами чесної мови, що й картка; пошук і довідка їх не несуть
+    if теми or результат is not None and результат.get("tool") == "judge_item" and результат.get("items"):
+        правила += [слово["rule"] for слово in слова_правил.для(слова_правил.РОЗМОВА, під_день.день(ситуація), ())]
+    if теми:
         правила.append(
             "tool_result.topics is what her question is about. The rules after this one are for these topics: use only those "
             "that fit what she said, briefly and in your own words, and never lecture her on the rest. What a rule needs and "

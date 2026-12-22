@@ -2,8 +2,8 @@
 Записи одягу — речей каталогу під їхніми ід."""
 import unittest
 
-from ядро import під_день
-from ядро.поняття import Факт, Ситуація
+from ядро import під_день, суд
+from ядро.поняття import Збій, Факт, Ситуація
 from ядро.правила_речі import рух
 from ядро.правила_речі.основа import НЕ, ТАК
 from ядро.річ import читати
@@ -59,6 +59,17 @@ class Танці(unittest.TestCase):
                     self.assertEqual(вирок.свідчення["K-P0-01"][:2], (НЕ, причина) if причина else (ТАК, None))
                     if причина:
                         self.assertEqual(вирок.вирок, НЕ)
+
+    def test_суд_несе_всі_активні_рухи(self):
+        """Рух дня — перелік кодів: заява суду несе всі активні, а суд речі відбувається."""
+        топ = _річ("верх", "top", "бюстьє без бретель", hold_security="may_slip", sleeve_length="sleeveless",
+                   neckline={"shape": "sweetheart", "depth": "bust"})
+        for що, рухи in (("walk_a_lot", ["walk_a_lot"]), (("walk_a_lot", "dance"), ["dance", "walk_a_lot"])):
+            with self.subTest(рух=що):
+                вирок = суд.судити_річ(топ, Ситуація(1, {"рух": Факт(що, "форма", "день")}), {})
+                self.assertNotIsInstance(вирок, Збій)
+                заява = next(з for з in вирок.заяви if з.правило == "K-P0-01")
+                self.assertEqual((заява.код, sorted(заява.значення["факти"]["movement"])), ("may_slip_on_active_day", рухи))
 
 
 if __name__ == "__main__":

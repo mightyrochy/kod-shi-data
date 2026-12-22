@@ -1,10 +1,12 @@
 """Слова й позначки погоди (`слова_правил/погода.py`): у який день і про яку річ вони доходять до стилістки."""
+import json
 import unittest
 from dataclasses import replace
 
-from ядро import під_день, слова_правил
-from ядро.поняття import Етап, НЕВІДОМО, Річ, Факт
+from ядро import запит, пул, під_день, слова_правил, суд
+from ядро.поняття import Етап, Збій, НЕВІДОМО, НазванаРіч, Образ, Річ, Ситуація, Факт
 from ядро.тести.ситуації import ситуація
+from ядро.тести.тест_величина_дощ import _товар
 
 СОНЦЕ, ПРИКРАСА = "hot in direct sun", "decorative, not warm"
 
@@ -131,5 +133,48 @@ class СловаХолоду(unittest.TestCase):
             self.assertLess(sum(len(с["rule"]) for с in слова), 800, смуга)
 
 
-if __name__ == "__main__":
-    unittest.main()
+class ТренчЗаСловомІСудом(unittest.TestCase):
+    """K-OUT-20 (#6895): що радить слово в складанні, те суд приймає, на тих самих складах."""
+    ПАЛЬТО, ШАР = "take a warm coat", "put a warm layer beneath it"
+
+    def _день_і_пул(self, *верхні, названа=None):
+        речі = [_товар("сукня", "сукня", kind="dress", construction="woven", length="knee", warmth="medium"),
+                _товар("светр", "верх", kind="pullover", construction="knit", warmth="warm"),
+                _товар("туфлі", "взуття", kind="shoes")]
+        речі += [_товар(ід, "верхній_шар", kind="coat", front_closure="single_breasted", **код) for ід, код in верхні]
+        факти = {"смуга_погоди": Факт("cold", "форма")}
+        if названа:
+            факти["названі_речі"] = (НазванаРіч(названа, назва=названа, її_річ=False),)
+        день = Ситуація(1, факти)
+        return день, пул.зібрати(день, 1, 37, речі)
+
+    def _слово(self, день, добір):
+        тіло = json.loads(запит.запит("складання", добір, день, {}, без_фото=True).модель["messages"][0]["content"])
+        слово, = (р["rule"] for р in тіло["style_rules"] if р["id"].startswith("K-OUT-20"))
+        return слово
+
+    def _приймає(self, день, добір, *іди):
+        номери = {р.ід: н for н, р in добір.записи.items()}
+        образ = Образ(ід="о1", номер="o1", рука=1, джерело="складання", версія_ситуації=день.версія,
+                      речі=tuple({"н": номери[ід], "ід": ід} for ід in ("сукня", "туфлі", *іди)))
+        return not isinstance(суд.судити(образ, день, добір, {}), Збій)
+
+    ТРЕНЧ = ("тренч", {"fabric_type": "raincoat_fabric", "insulation": "none", "warmth": "light"})
+    ТЕПЛЕ = ("пальто", {"fabric_type": "coating_wool", "warmth": "warm"})
+
+    def test_є_тепле_пальто_слово_радить_його(self):
+        день, добір = self._день_і_пул(self.ТРЕНЧ, self.ТЕПЛЕ)
+        слово = self._слово(день, добір)
+        self.assertIn(self.ПАЛЬТО, слово)
+        self.assertNotIn(self.ШАР, слово)
+        self.assertTrue(self._приймає(день, добір, "пальто"))
+        self.assertFalse(self._приймає(день, добір, "светр", "тренч"))
+
+    def test_тренч_назвала_вона_або_теплого_нема_слово_радить_шар_під_ним(self):
+        for назва, вхід in (("назвала", self._день_і_пул(self.ТРЕНЧ, self.ТЕПЛЕ, названа="тренч")),
+                            ("теплого нема", self._день_і_пул(self.ТРЕНЧ))):
+            with self.subTest(назва):
+                слово = self._слово(*вхід)
+                self.assertIn(self.ШАР, слово)
+                self.assertNotIn(self.ПАЛЬТО, слово)
+                self.assertTrue(self._приймає(*вхід, "светр", "тренч"))
