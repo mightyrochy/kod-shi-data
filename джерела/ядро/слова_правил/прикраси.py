@@ -78,15 +78,15 @@ _СОНЯЧНИЙ_ЧИ_ОШАТНИЙ = будь(
 СЛОВА = (
     # K-ACC-01 з K-ACC-08 і K-SIL-06: «навіщо цей аксесуар».
     Слово("K-ACC-01",
-          "Jewellery, scarf or belt is construction: give each outfit the job it lacks (colour by the face, waist line, "
-          "focus, warmth) in a scale that suits print, bag and knit; none if nothing is missing.",
+          "Jewellery, scarf or belt has a job: give each outfit the one it lacks (colour by the face, waist line, focus, "
+          "warmth), in scale with print, bag and knit; none if nothing is missing.",
           є((*_ПРИКРАСИ, "пояс", "шарф")), (СКЛАДАННЯ, РЕМОНТ)),
     Слово("K-CRA-07",
-          "Repeat one metal tone on buckle, bag hardware and jewellery, or mix two with each repeated; a stray metal reads "
-          "as an accident.",
+          "Repeat one metal tone on buckle, bag hardware and jewellery, or mix two with each repeated; a stray one looks "
+          "accidental.",
           _два_тони, (СКЛАДАННЯ,)),
     Слово("K-JEW-01",
-          "Keep a necklace clearly above or clearly below the neckline edge, never on it; say where in worn.words.",
+          "Keep a necklace clearly above or below the neckline edge, never on it; say where in worn.words.",
           усі(є("кольє"), є(_ПІД_КОЛЬЄ)), (СКЛАДАННЯ, РЕМОНТ)),
     # K-ACC-12 з K-ACC-06.
     Слово("K-ACC-12",
@@ -111,11 +111,11 @@ _СОНЯЧНИЙ_ЧИ_ОШАТНИЙ = будь(
           "habit; there is no minus-one rule.",
           _СМІЛИВА),
     Слово("K-HAT-02",
-          "A wide brim is a strong horizontal by the face and becomes the focus: keep earrings and collar quieter; a stiff "
-          "crown reads dressier than a soft one.",
+          "A wide brim is a strong horizontal by the face and the focus: keep earrings and collar quieter; a stiff crown reads "
+          "dressier.",
           усі(_СОНЯЧНИЙ_ЧИ_ОШАТНИЙ, є("головний_убір", "brim", "wide"))),
     Слово("K-MEN-19",
-          "Business setting: keep jewellery spare; a watch counts as one of the pieces, a wedding ring does not.",
+          "Business: keep jewellery spare; a watch counts as one of the pieces, a wedding ring does not.",
           усі(_ДІЛОВА, будь(є(_ПРИКРАСИ), _вид("watch"))), (СКЛАДАННЯ, РЕМОНТ)),
     # K-EYE-01 з K-EYE-02 і K-EYE-04; K-WCH-01 з K-WCH-02.
     Слово("K-EYE-01",
