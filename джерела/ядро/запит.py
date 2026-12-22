@@ -645,7 +645,8 @@ def межа_картки(картка, ситуація, *, записи=None, 
             межа.день[н] = слова
     # склад із вигаданих речей (руки 3–4): чому ці речі — у тексті, яким стилістка його складала; без нього запит мав
     # самі описи речей, і картка їх переказувала (#6412). Після заміни речі цього тексту нема — нема й факту
-    if any(р.get("вигадана") is True for р in картка.речі) and картка.опис_en:
+    межа.вигадані_речі = any(р.get("вигадана") is True for р in картка.речі)
+    if межа.вигадані_речі and картка.опис_en:
         межа.мусить_у_тексті.append(межа.факт(ЗАДУМ_СТИЛІСТКИ, dict(text=картка.опис_en)))
     # її прохання — її слова й речі цього складу, що його закривають; обов'язковий факт: картка каже, що почула, а
     # коли речей нема — чого в складі для цього нема (#6352)
@@ -1449,7 +1450,9 @@ def _потреби_запиту(пул):
         if "her_wish" not in п:
             тепло = п["kind"] == "outerwear" and пул.виконання.бракує_тепла_верхнього
             вихід.append({"kind": п["kind"],
-                          "why": "the available shell does not establish warmth for this day" if тепло
+                          "why": "the available shell does not warm by itself: it closes this need only over a layer whose "
+                                 "row says warm" if тепло and пул.виконання.плащ_над_теплим
+                          else "the available shell does not establish warmth for this day" if тепло
                           else "the day needs this kind and the pool has no suitable item"})
         elif "name" in п:
             вихід.append({**_прохання(п), "why": "the exact named item could not be included; another item "

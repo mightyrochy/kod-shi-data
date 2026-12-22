@@ -191,8 +191,8 @@ from ядро.слова_правил.розмова import ТЕМИ as _ТЕМ�
         "ядро": True,
     },
     "find_item": {
-        "робить": "знайти в каталозі точні збіги за кодами її опису в межах її ціни й показати найкращі для неї",
-        "для_моделі": "finds and assesses shop items that match all requested codes and her price limit",
+        "робить": "знайти в каталозі речі, найближчі до її опису, в межах її ціни й показати найкращі для неї",
+        "для_моделі": "finds and assesses the shop items closest to her request",
         "коли": "she asks to find an item in the catalogue",
         "вхід": {"type": "object", "additionalProperties": False, "required": ["item_type"],
                  "properties": ПАРАМЕТРИ_ПОШУКУ},

@@ -25,6 +25,7 @@ _ВЕРХНЄ = ("coat", "outer_jacket")
 _ПИШНИЙ_РУКАВ = ("puff", "lantern")
 # «Довге» пальто — певно нижче коліна: межу K-OUT-10 корпус словом «довге» лишає без числа.
 _КОРОТКЕ = frozenset({"bust", "underbust", "waist"})
+_БУДЕННА_ТКАНИНА = ("denim", "corduroy", "flannel", "twill", "french_terry", "jersey_fine", "fleece")
 _ДОВГЕ = frozenset({"below_knee", "mid_calf", "low_calf", "ankle", "foot", "floor"})
 
 
@@ -123,13 +124,24 @@ def _жакет(річ):
 
 
 def _короткий_жакет(річ):
-    """K-MEN-02: про куці пропорції є що сказати, коли жакет певно не довший за талію, або він її власний."""
+    """K-MEN-02: куці пропорції — жакет певно трохи нижче талії або її власний; до талії й вище — уже задуманий крій."""
     рівні = положення(річ, "length")
-    return _жакет(річ) and (річ.чия is not None or bool(рівні) and _КОРОТКЕ.issuperset(рівні))
+    if not _жакет(річ) or рівні and _КОРОТКЕ.issuperset(рівні):
+        return False
+    return річ.чия is not None or рівні == ("high_hip",)
+
+
+def _буденний_жакет(річ):
+    """K-MEN-02: жорстка будова чужа жакетові з буденної тканини; костюмну й ошатну тканину слово не чіпає."""
+    return (_жакет(річ) and not певно(річ, "structure", ("soft",))
+            and (певно(річ, "fabric_type", _БУДЕННА_ТКАНИНА) or певно(річ, "material", ("suede", "faux_suede"))))
 
 
 def _сорочка_з_довгим_рукавом(річ):
-    return певно(річ, "collar", ("shirt_collar",)) and певно(річ, "sleeve_length", ("wrist", "hand"))
+    """Ткана сорочка: трикотажний комір і рукав K-MEN-06 виймає."""
+    return (певно(річ, "collar", ("shirt_collar",)) and певно(річ, "sleeve_length", ("wrist", "hand"))
+            and not set(кандидати(річ, "construction")) & {"knit", "jersey"}
+            and not set(кандидати(річ, "kind")) & {"pullover", "t_shirt"})
 
 
 def _не_вміщає(д, речі):
@@ -188,11 +200,13 @@ _ТАЛІЯ = усі(_хоче_лінії_талії, _шар(_об_ємне_б�
     # K-OUT-08: припуск певний, коли шар тримає пояс, а не ґудзики; у холод під нього лізе товстий светр.
     Слово("K-OUT-08", "A belt, not buttons, closes this coat: it can be loosened over a thick jumper and drawn in over a thin "
           "one.", усі(_ХОЛОД, _шар(_тримає_пояс)), (РЕМОНТ, ОПИС)),
-    Слово("K-MEN-02", "Judge a short blazer, high button and short lapels as one fault, not three, and no fault if cropped by "
-          "design; a stiff suit build on a casual blazer looks borrowed.",
+    Слово("K-MEN-02", "If this blazer looks short, its high button and short lapels are the same fault, not three.",
           _шар(_короткий_жакет), (РЕМОНТ, *_НОСІННЯ)),
-    # K-MEN-06 — про манжет: рукав сорочки тримає застебнутий на зап'ясті манжет.
-    Слово("K-MEN-04", "Under the blazer show a narrow strip of buttoned shirt cuff; end the jacket sleeve "
+    Слово("K-MEN-02.casual", "On this casual cloth a stiff, sharp-shouldered suit build looks borrowed: prefer a softer-built "
+          "blazer.", _шар(_буденний_жакет), (РЕМОНТ, ВИБІР)),
+    Слово("K-MEN-06", "The shirt cuff stays put when it is fastened close to the wrist and the sleeve runs a little longer than "
+          "the arm.", _на(("верх",), _сорочка_з_довгим_рукавом), _НОСІННЯ),
+    Слово("K-MEN-04", "Under the blazer show a narrow strip of shirt cuff; end the jacket sleeve "
           "at the wrist bone or push it up; tuck collar points under the lapels unless worn over on purpose.",
           усі(_шар(_жакет), _на(("верх",), _сорочка_з_довгим_рукавом)), _НОСІННЯ),
     Слово("K-MEN-08", "A blazer's button should meet a mid or high waistband; with a low rise wear it open.",

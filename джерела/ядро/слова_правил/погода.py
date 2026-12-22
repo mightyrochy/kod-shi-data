@@ -70,9 +70,12 @@ def _оболонка(д, річ):
 
 
 def _закриває_верхній(д, річ):
-    """Чи приймуть цього дня склад, де ця річ — єдиний верхній шар. Без пулу цього не знаємо — ні."""
+    """Чи приймуть цього дня склад, де ця річ — єдиний верхній шар; у холод — поверх теплого шару.
+    Без пулу цього не знаємо — ні."""
     if д.виконання is None:
         return False
+    if д.виконання.плащ_над_теплим:
+        return True
     групи = д.виконання.групи.get(СЛОТИ["верхній_шар"], ())
     return not групи or any(річ.ід in група for група in групи)
 
@@ -117,8 +120,8 @@ def _серед(ознака):
           "coat.",
           _оболонка_не_закриває, (СКЛАДАННЯ,)),
     Слово("K-OUT-20.under",
-          "The trench or raincoat may be the outer layer today, but it blocks rain and wind and does not warm: put a warm "
-          "layer beneath it.",
+          "The trench or raincoat may be the outer layer today, but it blocks rain and wind and does not warm: put a layer "
+          "whose row says warm beneath it.",
           _оболонка_закриває, (СКЛАДАННЯ, РЕМОНТ)),
     Слово("K-OUT-24",
           "A shearling suits this wind: its leather side stops the wind, its wool warms; do not promise it keeps rain or wet "
