@@ -43,6 +43,12 @@ class СловаПрикрас(unittest.TestCase):
         self.assertIn("K-ACC-01", _коди(_день(), _річ("шарф", kind="scarf")))
         self.assertNotIn("K-ACC-01", _коди(_день(), ВЕРХ, _річ("сумка", kind="bag")))
 
+    def test_передумова_пояса_ще_до_вибору(self):
+        """K-ACC-02: «Before choosing belt width and placement» — тулуб і талія; K-ACC-01: масу низу врівноважує сумка."""
+        слово, = (с["rule"] for с in слова_правил.для("складання", _день(), (_річ("пояс"),)) if с["id"] == "K-ACC-01")
+        self.assertIn("short torso with no waist", слово)
+        self.assertIn("bag balances a full hem", слово)
+
     def test_два_тони_металу(self):
         self.assertIn("K-CRA-07", _коди(_день(), КОЛЬЄ, СЕРЕЖКИ))
         self.assertNotIn("K-CRA-07", _коди(_день(), КОЛЬЄ, _річ("сережки", metal_tone="yellow")))
