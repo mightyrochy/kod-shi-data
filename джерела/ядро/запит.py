@@ -642,7 +642,7 @@ def мовою_картки(задача, модель):
 # Назву вигаданої речі рук 3–4 дає один автор — перелік руки (і її заміна): та сама стоїть на плитці й у факті тексту
 # картки (#6782)
 ПРАВИЛО_НАЗВИ = ('"name" is a short name of the item with its colour, as a shop tag would print it, starting with a '
-                 'lowercase letter.')
+                 'lowercase letter. It has no possessive word ("your", «ваші»), even when the item is hers.')
 
 
 def задача_переліку(задача, модель):
