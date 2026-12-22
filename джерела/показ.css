@@ -1291,7 +1291,7 @@ html.mirror-ready :is(button,input,select,textarea,h1,h2,h3){font-family:var(--b
 .studio-case-tools{margin-top:24px}.studio-tools{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 18px}
 .studio .studio-tool{display:flex;align-items:center;gap:10px;min-height:54px;padding:10px 0;font-size:.94rem;text-align:left;line-height:1.22;border-bottom:1px solid var(--fine)}.studio-tool .мі-ік{width:20px;height:20px;color:var(--accent)}
 .studio-sheet{width:min(520px,calc(100vw - 24px));padding:22px;max-height:88dvh;overflow:auto;background:var(--surface);border:1.5px solid var(--ink);border-radius:var(--radius);box-shadow:0 16px 58px #241b1a32}
-.studio-sheet::backdrop{background:#251a1890}.studio-sheet-head{margin:0 0 15px}.studio-sheet-head h2{font-size:26px}.studio-sheet-head>button{min-width:44px;height:44px;border:1px solid var(--hair);border-radius:50%;font-size:22px}
+.studio-sheet::backdrop{background:#251a1890}.studio-sheet-head{margin:0 0 15px}.studio-sheet-head h2{font-size:26px}.studio-sheet-head>button{display:grid;place-items:center;flex:none;width:44px;height:44px;padding:0;border:1px solid var(--hair);border-radius:50%;font-size:22px;line-height:1}
 .studio-theme-list{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
 .studio-theme-list button{display:grid;grid-template-rows:1fr auto;overflow:hidden;background:#faf6ea;color:#4b2a1b;border-bottom:1.5px solid currentColor;text-align:left;padding:0}
 .studio-theme-list [data-swatch=vytynanka]{color:#930111}.studio-theme-list [data-swatch=klyny]{color:#2f2b2e;background:#e6e0d0}
