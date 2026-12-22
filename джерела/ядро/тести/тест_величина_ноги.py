@@ -184,9 +184,21 @@ class ЛініяНоги(unittest.TestCase):
                 self.assertEqual(коди, {код})
 
     def test_низький_виріз_веде_лінію_і_є_лише_опорою(self):
+        for застібка in ("none", [{"means": "buckle", "where": "heel", "visibility": "visible"}]):
+            коди, чекліст = self._суд(self._склад(self._туфлі("deep", fastening=застібка)))
+            self.assertEqual(коди, {"outfit_leg_line_low_vamp"})
+            self.assertEqual(чекліст["K-SHO-07"]["стан"], "суджено")
+
+    def test_ремінець_на_щиколотці_не_є_низьким_вирізом(self):
+        """K-SHO-04: ремінець на щиколотці лінію обриває. Записані босоніжки «шкіряні з тонкими ремінцями» (виріз strappy,
+        пряжка на щиколотці) ДО діставали похвалу за довшу лінію; застібки не записано — «не знаю»."""
+        from ядро.записи_речей import записи
+
+        мітки = записи()["ж-08684@cooshwear.com"]
+        пара = з_фото({"ід": "взуття", "фото": "ф1", "слот": "взуття", "мітки_речі": мітки})
+        self.assertEqual(self._суд(self._склад(пара))[0], set())
         коди, чекліст = self._суд(self._склад(self._туфлі("deep")))
-        self.assertEqual(коди, {"outfit_leg_line_low_vamp"})
-        self.assertEqual(чекліст["K-SHO-07"]["стан"], "суджено")
+        self.assertEqual((коди, чекліст["K-SHO-07"]), (set(), {"стан": "немає_входу", "поле": "fastening"}))
 
     def test_без_її_прохання_під_довгим_подолом_й_з_колготками_в_тон_мовчить(self):
         колготи = self._річ("колготи", "інше", kind="tights", sheerness="opaque", colour=self._ЧОРНЕ)

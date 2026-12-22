@@ -14,9 +14,11 @@
   невідомо (`Образ.носіння`). Без верхнього шару видно все.
 - Ознака інтересу (K-CRA-01, гілка 2: «An unusual construction element (cutout, ruffle, sleeve treatment) or
   embellishment (beading, lace, embroidery) built into a two-piece outfit satisfies the rule without adding a
-  layer»): значення запису, які корпус називає (`details`: cutout, ruffles, beads, lace, embroidery), — є;
-  рисунка нема, а в `details` запис каже «none» або лише буденну будову (`БУДЕННІ`: кишеня, шов, розріз, застібка) — нема;
-  поле, про яке запис мовчить, і будь-яке інше значення (зокрема принт: джерело інтересу за K-INT-04) — невідомо:
+  layer»): значення запису, які корпус називає (`details`: cutout, ruffles, beads, lace, embroidery), і решта
+  нашитої оздоби (`ОЗНАКИ_ІНТЕРЕСУ`) — є;
+  рисунка нема, а в `details` запис каже «none» або лише буденну будову (`БУДЕННІ`: кишеня, шов, розріз, застібка, зборка) — нема;
+  поле, про яке запис мовчить, і будь-яке інше значення (драпірування, плісе, яруси, асиметрія — будова, про яку не
+  сказати, чи вона «unusual»; принт: джерело інтересу за K-INT-04) — невідомо:
   переліку «незвичайних» значень корпус не дає, лише приклади. Комплект — своїми частинами. Ознаку несе одяг на виду — великі речі й верхній шар: є — коли вона напевно
   в речі, що напевно на виду; нема — коли кожна така річ, що може бути на виду, каже «none»; сховане під шаром
   образу ознаки не дає («Visibility, not count»).
@@ -59,12 +61,14 @@ from ..річ import носії as носії_речі
                         "брошка"))
 НЕ_ТРЕТІ = frozenset(("взуття",))
 # Ознака інтересу у великій речі (K-CRA-01, гілка 2) — значення запису, які називає корпус: «cutout, ruffle … beading,
-# lace, embroidery»; означення кодів — `дані/мітки_речі.json`.
-ОЗНАКИ_ІНТЕРЕСУ = frozenset(("cutout", "ruffles", "beads", "lace", "embroidery"))
+# lace, embroidery», і коди, що за своїм означенням (`дані/мітки_речі.json`) — така сама оздоба, нашита на тканину.
+ОЗНАКИ_ІНТЕРЕСУ = frozenset(("cutout", "ruffles", "beads", "lace", "embroidery", "sequins", "rhinestones", "pearls",
+                             "applique", "feathers", "fringe", "tassels", "flower", "bow", "fur_trim", "braiding"))
 # Будова, яку має майже кожна річ: за означеннями тих самих кодів вона шиє, застібає й тримає, а не прикрашає.
 БУДЕННІ = frozenset(("none", "pockets", "seam", "darts", "slit", "vent", "stitching", "topstitching", "zip",
                      "button_placket", "fastening", "belt_loops", "waistband", "elastic", "drawstring", "binding", "gussets",
-                     "taper", "panels", "cuffs", "straps", "raglan", "tab", "ribbing"))
+                     "taper", "panels", "cuffs", "straps", "raglan", "tab", "ribbing", "gathers", "tucks", "yoke",
+                     "collar", "creases", "turn_ups", "flap", "tie", "bias", "flare"))
 
 
 @dataclass(frozen=True)
