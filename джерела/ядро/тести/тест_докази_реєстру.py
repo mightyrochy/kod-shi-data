@@ -80,7 +80,7 @@ class ГострийНосок(unittest.TestCase):
 
     def test_складання_й_картка(self):
         self.assertIn("a pointed toe", self._слова("складання", self.ГОСТРІ, мета_важливо=("taller",))["K-SHO-04"])
-        self.assertIn("carries the line on", self._слова("опис", self.ГОСТРІ, мета_важливо=("taller",))["K-SHO-12-CARD"])
+        self.assertIn("toe carries it on", self._слова("опис", self.ГОСТРІ, мета_важливо=("taller",))["K-SHO-12-CARD"])
 
     def test_без_мети_чи_з_круглим_носком_картка_мовчить(self):
         self.assertNotIn("K-SHO-12-CARD", self._слова("опис", self.КРУГЛІ, мета_важливо=("taller",)))
