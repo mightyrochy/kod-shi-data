@@ -238,6 +238,8 @@ html:has(#нова-версія:not([hidden])){scroll-padding-top:56px}
 .чат-вкладення:empty{display:none}
 .вкладення{position:relative;width:64px;height:64px;flex:0 0 auto}
 .вкладення img{width:64px;height:64px;object-fit:cover;display:block;border-radius:6px}
+.вкладення-назва{display:block;height:100%;padding:6px;overflow:hidden;font-size:.75rem;line-height:1.25;overflow-wrap:anywhere;border:1px solid var(--fine);border-radius:6px}
+.фото-репліки .вкладення-назва{height:auto}
 .вкладення button{position:absolute;top:-8px;right:-8px;width:26px;height:26px;padding:0;border-radius:50%;clip-path:none;
   background:var(--чорнило);color:var(--полотно);border:0;display:inline-flex;align-items:center;justify-content:center}
 .вкладення button svg.і{width:14px;height:14px}
@@ -1416,7 +1418,7 @@ html.mirror-ready .заява,html.mirror-ready #сц-увага{clip-path:none}
 .rack-photo img{position:absolute;inset:0;display:block;height:100%;width:100%;object-fit:contain;background:#fff}
 .rack-noimage{display:grid;place-items:center;gap:6px;text-align:center;padding:4px}.rack-noimage small{font-size:.77rem;font-weight:400;color:var(--muted)}.rack-photo:has(img:not([hidden])) .rack-noimage{display:none}
 .rack-outline{aspect-ratio:5/4;border:1px dashed var(--hair);background:transparent}.rack-outline .мі-ік{height:32px;width:32px;color:var(--muted)}
-.rack-detail{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,.9fr);gap:20px;align-items:center;margin:10px 0}.rack-detail>div{min-width:0;overflow-wrap:anywhere}.rack-detail b{font-size:1.16rem}.rack-detail small{margin-top:5px}.rack-detail p{margin:5px 0}.rack-detail .rack-photo{max-height:39dvh}
+.rack-detail{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,.9fr);gap:20px;align-items:center;margin:10px 0}.rack-detail>div{min-width:0;overflow-wrap:anywhere}.rack-detail b{font-size:1.16rem}.rack-detail small{margin-top:5px}.rack-detail p{margin:5px 0}.rack-detail [data-own-record]{display:block;margin-top:5px;color:var(--accent)}.rack-detail .rack-photo{max-height:39dvh}
 .rack-actions{display:flex;flex-wrap:wrap;gap:6px 16px;align-items:center;margin:12px 0 15px}.rack-actions:empty{display:none}
 .rack-pair{isolation:isolate;gap:0;border-block:1px solid var(--hair);background:var(--surface)}
 .rack-pair>section{align-self:stretch;min-width:0;padding:clamp(9px,1.7vw,21px);display:flex;flex-direction:column;gap:8px;overflow-wrap:anywhere}.rack-pair>section+section{border-inline-start:1px solid var(--hair)}.rack-pair :is(h2,h3,p){margin:0;line-height:1.16}.rack-pair h2{font-size:clamp(1.02rem,1.7vw,1.4rem);font-weight:550}.rack-pair h3{font-size:1.06rem;font-weight:600}.rack-pair>section>button{align-self:flex-start;text-align:start}.rack-pair>section>.rack-photo{max-height:35dvh}
