@@ -706,6 +706,104 @@ async function звіритиЧатМіжЕкранами(){
   } finally { ядро.закрити(); дом.window.close(); }
 }
 
+async function звіритиПорадуРучногоОбразу(){
+  розділ("Порада без товару в ручному образі");
+  const {дом,w,d,помилки}=сторінка({url:"https://mightyrochy.github.io/kod-shi-data/показ.html#модель_мови=нема"});
+  try{
+    await чекатиСтарт(w);
+    await w.eval("створитиПрофіль()");
+    const R=w.MirrorRoom, Rack=w.Rack, ключ="дзеркало:речі:1:"+R.activeProfile();
+    const стан=()=>w.читатиКв(ключ);
+    const браслет={id:"bracelet@fixture.invalid",url:"https://fixture.invalid/bracelet?variant=2",price:null,available:true};
+    const попереднєGet=w.MirrorIndex.get.bind(w.MirrorIndex);
+    w.MirrorIndex.get=async id=>id===браслет.id?браслет:попереднєGet(id);
+    const сукня={id:"own-dress",name:"Своя сукня",slot:"сукня"};
+    const старий={id:"old",name:"Старий образ",things:[{id:"a1",name:"Стара парасоля"}]};
+    await w.писатиКв(ключ,{version:1,closet:[сукня,{id:"own-raincoat",name:"Свій дощовик"}],saved:[старий],outfit:{side:0,sets:[[],[]]},compare:{}});
+    w.eval(`ПРОФІЛЬ_СТВОРЕНО=true;
+      П={картки:[{рука:"1",речі:[
+        {id:"dress@fixture.invalid",назва:"Сукня",ціна:3000,слот:"сукня"},
+        {id:"belt@fixture.invalid",назва:"Пасок",ціна:500,слот:"пояс"},
+        {id:"a1",назва:"Парасоля",без_каталогу:true,ціна:null,слот:"інше"},
+        {id:${JSON.stringify(браслет.id)},урл:${JSON.stringify(браслет.url)},назва:"Браслет",ціна:null,слот:"прикраси"}
+      ]}]}; режим("образи")`);
+    d.documentElement.dataset.pairLooks="product";
+    const extra=d.getElementById("mirror-extras"), sheet=d.getElementById("mirror-sheet");
+    const кнопка=(ім,вузол=extra)=>вузол.querySelector('[data-ux="'+ім+'"]');
+    const команда=async(початок,ім="")=>{
+      const меню=await Rack.chatActions();
+      return Rack.runAction(меню.find(а=>а.назва.startsWith(початок)&&а.назва.includes(ім))?.ід);
+    };
+    await Rack.substituteNative("0|0");
+    await команда("Додати до образу","Своя сукня");
+    кнопка("rack-accept-replacement").click();
+    await чекатиНа(()=>R.currentExtra()==="manual-look","прийнято власну сукню");
+    const чернетка=(await стан()).outfit.sets[0];
+    тест("Під час заміни сукні перенесено явну ознаку поради",
+      чернетка.find(p=>p.name==="Парасоля")?.без_каталогу===true&&чернетка[0].id===сукня.id,чернетка);
+    кнопка("rack-save-chosen").click();
+    await чекатиНа(()=>sheet.open,"форма збереження");
+    const форма=d.getElementById("rack-save-form");
+    форма.elements.name.value="Робота"; форма.requestSubmit();
+    await чекатиНа(()=>!sheet.open,"збережено ручний образ");
+    const образ=(await стан()).saved.find(р=>р.name==="Робота");
+    await Rack.openManual("manual:"+образ.id);
+    тест("Після відкриття сума 500 ₴, лише браслет без ціни",
+      extra.textContent.includes("500 ₴ · без ціни 1")&&образ.things.find(p=>p.name==="Парасоля")?.без_каталогу===true,extra.textContent);
+    const меню=await Rack.chatActions();
+    тест("Порада в меню й на картці не продається, браслет можна порівняти",
+      меню.some(а=>а.назва.includes("Парасоля · Порада стилістки"))&&
+      !меню.some(а=>а.назва.startsWith("Порівняти")&&а.назва.includes("Парасоля"))&&
+      меню.some(а=>а.назва.startsWith("Порівняти")&&а.назва.includes("Браслет")),меню);
+    extra.querySelector('[aria-label="Парасоля"]').click();
+    await чекатиНа(()=>sheet.open,"картка поради");
+    тест("На картці немає дії порівняння поради",
+      !кнопка("rack-candidate",sheet)&&!!кнопка("rack-own",sheet),sheet.textContent);
+    R.close();
+    тест("Відкритий образ веде до того самого браслета",extra.querySelector("a.studio-link")?.href===браслет.url);
+    await команда("Порівняти","Браслет");
+    await команда("Беру","Браслет");
+    await Rack.openManual("manual:"+образ.id);
+    тест("Купівля браслета прибирає єдиний товар без ціни, порада зберігається",
+      !extra.textContent.includes("без ціни")&&(await стан()).closet.some(р=>р.id===браслет.id&&р.name==="Браслет"&&р.url===браслет.url&&р.price===null),extra.textContent);
+    await команда("Маю цю річ","Парасоля");
+    const після=await стан();
+    тест("Маю цю річ створює власну парасолю й зберігає походження поради",
+      після.closet.some(р=>р.name==="Парасоля"&&р.без_каталогу!==true)&&
+      після.saved.find(р=>р.id===образ.id).things.find(р=>р.name==="Парасоля")?.без_каталогу===true,після.closet);
+    await Rack.openManual("manual:old");
+    тест("Старій незалежній позиції без ознаки лишається попереднє трактування",
+      extra.textContent.includes("без ціни 1")&&(await Rack.chatActions()).some(а=>а.назва.startsWith("Порівняти")&&а.назва.includes("Стара парасоля")),extra.textContent);
+    await Rack.openManual("manual:"+образ.id);
+    await команда("Редагувати");
+    await команда("Замінити","Парасоля · з гардероба");
+    await команда("Додати до образу","Свій дощовик");
+    кнопка("rack-accept-replacement")?.click();
+    await чекатиНа(()=>R.currentExtra()==="compose","пораду замінено власною річчю");
+    const редагування=await стан();
+    тест("Заміна поради змінює склад чернетки, збережене походження ще на місці",
+      редагування.outfit.sets[0].some(р=>р.name==="Свій дощовик"&&р.без_каталогу!==true)&&
+      !редагування.outfit.sets[0].some(р=>р.name==="Парасоля")&&
+      редагування.saved.find(р=>р.id===образ.id).things.find(р=>р.name==="Парасоля")?.без_каталогу===true,редагування.outfit.sets[0]);
+    await Rack.openManual("manual:"+образ.id);
+    const підтвердження=await команда("Редагувати");
+    if(підтвердження?.чекає_підтвердження)кнопка("rack-confirm-edit",sheet).click();
+    await чекатиНа(()=>R.currentExtra()==="compose","збережена порада знову в редакторі");
+    const товар={id:"umbrella@fixture.invalid",name:"Парасоля з каталогу",shop:"Крамниця",price:700};
+    w.MirrorIndex.search=async()=>({results:[товар],total:1});
+    await команда("Замінити","Парасоля · з каталогу");
+    await команда("Додати до образу",товар.name);
+    кнопка("rack-accept-replacement").click();
+    await чекатиНа(()=>R.currentExtra()==="compose","пораду замінено товаром");
+    const ізТоваром=await стан();
+    тест("Заміна поради на товар із каталогу додає його 700 ₴ до паска",
+      ізТоваром.outfit.sets[0].some(р=>р.id===товар.id&&р.без_каталогу!==true)&&
+      !ізТоваром.outfit.sets[0].some(р=>р.name==="Парасоля")&&/1\s200 ₴/.test(extra.textContent)&&
+      !extra.textContent.includes("без ціни"),extra.textContent);
+    тест("Ручний образ без винятків",!помилки.length,помилки);
+  }finally{дом.window.close();}
+}
+
 async function звіритиПозиціїРучнихОбразів(){
   розділ("Однакові номери речей у різних ручних образах");
   const річ = (name, шлях) => ({
@@ -1126,6 +1224,7 @@ async function звіритиОднеРозуміння(){
   await звіритиДіїРечей();
   await звіритиПозиціїРучнихОбразів();
   await звіритиПропозиціїРучногоОбразу();
+  await звіритиПорадуРучногоОбразу();
   await звіритиЧатМіжЕкранами();
   розділ("ОДНЕ РОЗУМІННЯ: картка — вигляд Ситуації, рука править поле, збирання бере Ситуацію");
   const {дом, w, d, помилки} = сторінка({url: "https://mightyrochy.github.io/kod-shi-data/показ.html"});
@@ -1521,8 +1620,8 @@ async function звіритиОднеРозуміння(){
     await сказати("Хочу тональну схему", {reply: "Добре.", facts: {palette: {value: "tonal", quote: "тональну схему"}}});
     тест("названа схема з Ситуації доходить до палітри", w.eval("ВИБІР.схема") === "тональна", w.eval("ВИБІР.схема"));
     /* Її річ на картці (17506): модель записала річ і бажання — картка каже їх її словами, а не мовчить, і «Прибрати»
-       знімає їх з картки й Ситуації, як будь-який рядок. Що це за річ — частковий запис речі, слів для його кодів нема:
-       річ каже її уривок, а словами ядра — лише колір і «твоя річ» (вада 1) */
+       знімає їх з картки й Ситуації, як будь-який рядок. Поруч з уривком — що Люстерко зрозуміло: вид речі словом ядра
+       й колір; без виду рядок «Просиш» стояв порожній (живий прохід 22.12, «хочу сукню») */
     const словаРечі = "Хочу вдягти оцю свою синю сукню, а ще пошукай гарну блузу";
     await сказати(словаРечі, {reply: "Записала: ти хочеш вдягти свою синю сукню.", facts: {},
       named_items: [{record: {kind: ["dress"]}, colour: "blue", hers: "yes", quote: "оцю свою синю сукню"},
@@ -1533,11 +1632,11 @@ async function звіритиОднеРозуміння(){
     const записаноРечі = w.eval("JSON.stringify(рядкиЗаписаногоЯдраП(картаСценаріюЯдраП()))");
     тест("кожна названа річ і кожне бажання — свій рядок («Твоя річ», «Просиш», «Хочеш») її словами й словами ядра, а не «не записано»",
          рядокРечі("названі_речі.0")?.уривок === "оцю свою синю сукню" && рядокРечі("названі_речі.0").назва === "Твоя річ"
-         && рядокРечі("названі_речі.0").значення === "синій"
+         && рядокРечі("названі_речі.0").значення === "сукня, синій"
          && рядокРечі("названі_речі.1")?.уривок === "гарну блузу" && рядокРечі("названі_речі.1").назва === "Просиш"
          && рядокРечі("названі_речі.1").значення === "блуза"
          && рядокРечі("бажання.0")?.уривок === "вдягти оцю свою синю сукню" && рядокРечі("бажання.0").назва === "Хочеш"
-         && рядокРечі("бажання.0").значення === null
+         && рядокРечі("бажання.0").значення === "сукня"
          && !(зРіччю.к.не_записано || []).length && записаноРечі.includes("«оцю свою синю сукню»"),
          {рядки: зРіччю.рядки.map(р => [р.поле, р.назва, р.уривок, р.значення]), не_записано: зРіччю.к.не_записано, записаноРечі});
     const прибратиРіч = d.querySelector('[data-ux="pair-core-remove"][data-value="названі_речі.0"]');
@@ -1902,7 +2001,7 @@ async function звіритиКодРечіДоФотоП(){
     const нова = додано.речі_з_фото.find(р => р.ід === 'ф2');
     тест("Її річ має запис з опису одним запитом кодування, а попереднє фото не перечитане",
       нова?.мітки_речі?.description === опис && нова.мітки_речі.code.sleeve_length === 'wrist'
-      && нова.мітки_речі.code.print === 'none'
+      && нова.мітки_речі.code.print === 'unknown'   // «none» з тиші опису — «невідомо»
       && запитиФактів.length === 1 && запитиФактів[0].includes(опис) && запитиФактів[0].includes('=== CODEBOOK ===')
       && !/Answer only these fields/.test(запитиФактів[0])
       && додано.речі_з_фото.some(р => р.ід === 'ф1'), додано);
@@ -1994,7 +2093,7 @@ async function звіритиКодРечіДоФотоП(){
     тест("Після збою обробки опису гардероб пам’ятає відсутність орієнтирів і не вгадує зап’ясток",
          !flat.code && flat.description === flatDescription && flat.raw.body_evidence?.length === 0 &&
          refreshed.description === flatDescription && refreshed.code?.sleeve_length === "unknown" &&
-         refreshed.raw.code.sleeve_length === "wrist" && refreshed.code.print === "none" &&
+         refreshed.raw.code.sleeve_length === "wrist" && refreshed.code.print === "unknown" &&
          refreshed.raw.body_evidence.length === 0 && промптиФото.length === до + 2, {flat, refreshed});
     тест("без винятків", помилки.length === 0, помилки);
   } finally { міст.закрити(); дом.window.close(); }
@@ -3236,6 +3335,12 @@ async function звіритиРедакціюВидалення(){
     await звіритиОдинШар();
     дійшлоДоКінця = true;
     process.exit(провалів ? 1 : 0);
+  }
+  if (process.argv.includes("--порада-образу")){
+    await звіритиПорадуРучногоОбразу();
+    дійшлоДоКінця = true;
+    process.exitCode = провалів ? 1 : 0;
+    return;
   }
   if (process.argv.includes("--позиції-образів")){
     await звіритиПозиціїРучнихОбразів();

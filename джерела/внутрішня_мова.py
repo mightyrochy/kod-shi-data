@@ -804,6 +804,9 @@ assert set(ПОТРЕБИ) == set(ТАБЛИЦЯ["need"])
     "palette_stylist_choice": "рядок на екрані «Палітра» про те, що вона лишила стилістці: що "
                               "стилістка обрала під цей вихід і чому, і що обрати інше можна самій",
     "palette_rarer_scheme": "пояснення біля плитки схеми; рідкість і вибір називай лише за заявами та їхніми полями",
+    "ready_palette_why": "одне речення на картці готової палітри: чому ці кольори — її. Кольорів не називай: їх видно поруч",
+    "ready_palettes_missing": "рядок біля готових палітр: чого про її кольори не знаємо й тому чого в палітрах нема, "
+                              "або чому палітр нема зовсім",
     "card_scheme": "рядок на картці образу про обіцянку схеми палітри",
     "card_occasion": "рядок на картці образу про те, що зроблено для цієї нагоди",
     "card_wear_cost": "рядок на картці образу про ціну носіння за цей вихід",
@@ -911,6 +914,49 @@ def _опис_keep_by():
     "palette_choice_part": "the current state of this palette part: part is scheme, base or saturation; "
                            "values.value is its actual value, or null while pending; choice is its author. "
                            "State only this part, do not invent a future choice after it has been made.",
+    # Готові палітри (#6708): підстави кожного кольору й чого бракує; рахує `ядро/готові_палітри.py`.
+    "palette_base_echoes_hair": "the base colour of this ready palette repeats her hair colour",
+    "palette_base_grey_hair": "the base is a grey neutral because her hair is grey: it is softer on her than black or brown",
+    "palette_base_hair_lightness_undertone": "the base is as light or dark as her hair but without its warm tone, "
+                                             "because her skin undertone is cool",
+    "palette_base_hair_lightness": "the base is as light or dark as her hair",
+    "palette_base_echoes_eyes": "the base repeats her eye colour",
+    "palette_base_her_word": "she named the base colour herself",
+    "palette_accent_echoes_eyes": "the accent repeats her eye colour",
+    "palette_accent_scheme_partner": "the accent is the partner colour that this palette's scheme gives to the base",
+    "palette_accent_her_word": "she named the accent colour herself",
+    "palette_accent_muted_low_contrast": "the accent is muted because the light-dark contrast of her features is low",
+    "palette_accent_muted_opposite": "the accent is muted because the base is already a strong colour of a far "
+                                     "family: only one of the two may be loud",
+    "palette_saturation_from_clarity": "the accent is as saturated as the colours of her own features",
+    "palette_saturation_her_word": "she named the saturation herself",
+    "palette_saturation_from_her_base": "the accent is as saturated as the base she named",
+    "palette_dark_from_face": "the dark colour is about as dark as the darkest of her features (values.feature: hair, "
+                              "eyes or skin)",
+    "palette_light_from_face": "the light colour is about as light as the lightest of her features (values.feature: "
+                               "hair, eyes or skin)",
+    "palette_white_her_word": "the white is the one she said suits her",
+    "palette_white_either": "she sees no difference between creamy and pure white on herself: either works",
+    "palette_white_from_undertone": "the white follows her skin undertone",
+    "palette_metal_her_word": "she named the jewellery metal herself",
+    "palette_metal_either": "both gold and silver suit her",
+    "palette_metal_from_undertone": "the jewellery metal follows her skin undertone",
+    "palette_contrast_boundary": "the light-dark contrast of her features is between two levels, so she is offered both "
+                                 "a calm one-colour palette and one with an accent",
+    "palette_contrast_low": "the light-dark contrast of her features is low and this calm palette repeats it",
+    "palette_contrast_high": "the light-dark contrast of her features is high and this palette with an accent repeats it",
+    "palette_contrast_lips": "her lip colour today raises the contrast of her face by one step, so the dark (values.role: "
+                             "dark) or light colour of this palette goes one step further",
+    "palette_traits_missing": "no ready palette could be put together: too little is known about her colouring",
+    "palette_words_conflict": "no ready palette: the scheme and colours she chose do not fit together; changing the "
+                              "scheme or one of the colours helps",
+    "palette_ready_partial": "the ready palettes lack some roles because part of her colouring is unknown",
+    "palette_eyes_unknown": "her eye colour is unknown, so no accent can repeat it",
+    "palette_eyes_without_hue": "her eyes have no single hue, so no accent repeats them",
+    "palette_hair_unknown": "her hair colour is unknown, so there is no base from it",
+    "palette_hair_changed": "her hair colour has changed and the new one is unknown, so there is no base from it",
+    "palette_undertone_unknown": "whether her skin undertone is warm or cool is unknown, so no white and no metal are "
+                                 "named; saying which white or metal suits her fills this",
     # Причини мети (3841): означення тільки на межі моделі, факти лишаються кодами.
     "goal_default_no_weights": "no goal weights were supplied: flatter is the system default, not her choice. "
                                "It assumes she wants to please; this is not neutral or universal (theme-6 1.6)",
@@ -1412,7 +1458,9 @@ def _опис_keep_by():
     # причини стилістки — ті самі коди, що в `вибір_палітри.ПРИЧИНИ` (там — англійською для неї)
     "why_her_contrast": "because it keeps her own light-dark contrast of the face",
     "why_her_eyes": "because it echoes or sets off her eye colour",
-    "why_her_undertone": "because it is on the same warm or cool side as her colouring",
+    "why_her_undertone": "the stylist took her undertone into account when choosing the palette. State only this "
+                         "choice context. This reason gives no evidence of a match between her undertone and any item, "
+                         "its visible parts, or the finished outfit",
     "why_her_hair": "because it suits her hair colour",
     "why_her_metal": "because it suits her jewellery metal today or the metal that suits her",
     "why_goal_flatter": "because the outfit should flatter her",
@@ -2079,6 +2127,10 @@ def _опис_keep_by():
                                         "rests on the windows of colour words, not on a measurement)",
     "separate_lightness_or_one_loud": "separate the colours' lightness, or keep one loud",
     "accent_not_from_eyes": "the accent lies outside her eye colour family (eye_arcs). Echoing the eyes is optional",
+    "print_colour_not_hers": "the main colour of this print lies outside her colour windows (K-PAL-10). "
+                             "Advice only: the print may still be worth it away from her face",
+    "print_sharper_than_face": "this is a high-contrast print while the contrast of her face is low (K-PAL-10): a "
+                               "softer print would sit closer to her. Advice only",
     "complementary_pair_not_muted": "the outfit is led by a pair of opposite colours, and there are more loud "
                                     "colours than the move allows: one of the two should be muted or small "
                                     "(values: hue_gap — the hue spread in degrees, loud — how many are loud, "
@@ -2206,8 +2258,11 @@ def _опис_keep_by():
     "outfit_shine_surfaces": "count is the number of confirmed visible surfaces with pronounced, mirror or "
                              "sparkling shine. This describes visual focus only. No limit or repair applies.",
     "outfit_lustre_backgrounds_several": "count is the number of visible surfaces with confirmed soft lustre. "
-                                         "Several soft backgrounds compete. Consider a single such background. "
-                                         "Alternatives have been tried in this outfit.",
+                                         "A single soft background is a style habit, not a checked limit. No "
+                                         "repair applies.",
+    "outfit_tonal_relief": "the large garments of this outfit are surely in one hue and lightness. relief: "
+                           "contrast — smooth and raised surfaces meet; same — their relief is alike, so the outfit "
+                           "reads calm and even (K-MAT-04). Information only. No repair applies.",
     "outfit_no_third_piece": "fewer than three pieces of this outfit are surely in view — a top and a bottom count "
                              "one each, a dress two, and a third piece is an outer layer, belt, scarf or jewellery; "
                              "besides the large items the outfit has only shoes; an item under the outer layer is "
@@ -3663,8 +3718,6 @@ _ОПИСИ_КЛІТИНОК = {
     "fabric_cut_formality": ("тканина й крій речі однаково ошатні",
                              "Compare the formality of the fabric and cut (K-MAT-01). Shape retention or flow "
                              "is a separate question about the intended silhouette (K-MAT-02)."),
-    "scale_to_person": ("розміри візерунків, прикрас і фактур пасують твоїм рисам",
-                        "the scale of prints, accessories and textures matches her own scale (K-SIL-06)"),
     "layer_hems_apart": ("подоли верхнього й нижнього шарів помітно розходяться",
                          "the hems of the outer layer and of what is under it do not almost coincide "
                          "(K-OUT-03, K-OUT-04, K-OUT-43)"),
@@ -3719,8 +3772,6 @@ _ОПИСИ_КЛІТИНОК = {
                        "the density of the tights matches the fabric weight of the day (K-HOS-01)"),
     "tights_link": ("колготи поєднують взуття з нижньою частиною образу",
                     "tights are a link of «shoes – leg – bottom», not a separate choice (K-HOS-02)"),
-    "jewelry_scale": ("розмір прикрас пасує твоїм рисам",
-                      "the scale of the jewelry repeats the scale of her features (K-JEW-02)"),
     "necklace_off_neckline": ("край намиста помітно відділений від краю вирізу",
                               "the edge of a necklace does not coincide with the edge of the neckline (K-JEW-01)"),
     "accessory_edge_placement": ("край прикраси вдало лежить відносно вигину тіла",
@@ -3758,14 +3809,14 @@ _ОПИСИ_КЛІТИНОК = {
 ЧЕКЛІСТ_КОДИ = {24: 'event_role_known', 25: 'companion_formality_known', 26: 'occasion_season_known', 27: 'wardrobe_known', 28: 'life_transition_known', 29: 'declared_break_known', 30: 'matching_opaque_tights_known', 31: 'declared_column_known', 22: "host_context_known", 23: "creative_environment_known", 21: "direct_sun_heat", 1: "chroma_budget", 2: "single_focus", 3: "lightness_steps", 4: "one_silhouette_letter",
     5: "formality_spread", 6: "shine_budget", 7: "print_budget", 8: "layering_depth", 9: "accent_echo",
     10: "one_sprezzatura", 11: "hem_off_widest_point", 12: "one_metal", 13: "genre_dominant",
-    14: "one_trend_item", 15: "fabric_cut_formality", 16: "scale_to_person", 17: "layer_hems_apart",
+    14: "one_trend_item", 15: "fabric_cut_formality", 17: "layer_hems_apart",
     18: "repairs_not_opposed", 19: "near_face_weight", 20: "neutrals_tone_or_step", "B1": "interest_sources", "B2": "not_median_choice",
     "B3": "not_default_formula", "B4": "texture_adds", "B5": "silhouette_decided",
     "B6": "not_same_for_anyone", "B7": "passport_from_talk", "P1": "face_colour_in_windows",
     "P2": "colours_in_her_pairings", "P3": "print_dominant_hers", "P4": "off_palette_has_carrier",
     "P5": "grey_hair_eyes_lead", "P6": "context_keeps_edge_colour", "P7": "face_colour_eye_side",
     "P8": "scheme_chosen", "P9": "soft_palette_drama_by_lightness", "A1": "glove_sleeve_length", "A2": "tights_density", "A3": "tights_link",
-    "A4": "jewelry_scale", "A5": "necklace_off_neckline", "A6": "accessory_edge_placement",
+    "A5": "necklace_off_neckline", "A6": "accessory_edge_placement",
     "A7": "price_per_combinations", "A8": "repairable_shoes", "A9": "refusal_reason_physical",
     "A10": "glasses_in_chroma", "A11": "jewelry_kind_asked", "A12": "accent_surfaces_differ",
     "A13": "weather_withstood", "A14": "metal_is_surface", "K-CLR-02": "face_contrast"}
