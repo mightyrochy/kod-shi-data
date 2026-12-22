@@ -5230,6 +5230,20 @@
           "for_day": {
            "type": "boolean",
            "description": "true only when she asks about it for her day"
+          },
+          "topics": {
+           "type": "array",
+           "minItems": 1,
+           "items": {
+            "type": "string",
+            "enum": [
+             "size_fit",
+             "buying",
+             "wardrobe",
+             "her_colours"
+            ]
+           },
+           "description": "only when she asks about it, not for how an item suits her: size_fit (sizes, fit, alteration, what pinches or slips); buying (whether to buy, worth its price, how long it lasts, shopping); wardrobe (her own clothes: where to start, what lies unworn, what is missing); her_colours (colours to avoid, colour by her face, lipstick, too bright or noticeable)"
           }
          }
         }
