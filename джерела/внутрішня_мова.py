@@ -1460,7 +1460,9 @@ def _опис_keep_by():
     # причини стилістки — ті самі коди, що в `вибір_палітри.ПРИЧИНИ` (там — англійською для неї)
     "why_her_contrast": "because it keeps her own light-dark contrast of the face",
     "why_her_eyes": "because it echoes or sets off her eye colour",
-    "why_her_undertone": "because it is on the same warm or cool side as her colouring",
+    "why_her_undertone": "the stylist took her undertone into account when choosing the palette. State only this "
+                         "choice context. This reason gives no evidence of a match between her undertone and any item, "
+                         "its visible parts, or the finished outfit",
     "why_her_hair": "because it suits her hair colour",
     "why_her_metal": "because it suits her jewellery metal today or the metal that suits her",
     "why_goal_flatter": "because the outfit should flatter her",
