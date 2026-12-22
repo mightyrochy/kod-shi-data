@@ -128,6 +128,13 @@ class Режим(TestCase):
         self.assertGreater(вк.різниця_тону(а, б), 0)
         self.assertLess(вк.різниця_тону(б, а), 0)
 
+    def test_різниця_тону_через_нуль_іде_коротшою_дугою(self):
+        а, б = вк.lab_з_lch(50, 40, 350), вк.lab_з_lch(50, 40, 10)
+        очікувано = 2 * 40 * math.sin(math.radians(10))
+        self.assertAlmostEqual(вк.різниця_тону(а, б), очікувано, places=6)
+        self.assertAlmostEqual(вк.різниця_тону(б, а), -очікувано, places=6)
+        self.assertGreater(вк.різниця(а, б)["dH"], 0)
+
 
 class Oklab(TestCase):
     """R-COL-08: OKLab для кластерів і переходів."""
