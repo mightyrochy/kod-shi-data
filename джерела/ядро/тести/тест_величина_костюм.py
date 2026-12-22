@@ -6,6 +6,7 @@
 задає заняття, — тиша; ремонт — заміна річчю з відомим реєстром без спільного жанру, міряна образом цілим; заява йде
 стилістці, а не жінці."""
 import unittest
+from dataclasses import replace
 
 from внутрішня_мова import МЕТАДАНІ_ЗАЯВ, ЗАЯВИ
 
@@ -64,6 +65,13 @@ class ЦілийОбразОдногоЖанру(unittest.TestCase):
 
 
 class КоЛиМовчить(unittest.TestCase):
+    def test_стиль_який_вона_назвала_не_костюм_крім_вишиванки(self):
+        for жанр in sorted(величина.ЖАНРИ):
+            with self.subTest(жанр=жанр):
+                день = replace(_день(), бажання=({"source": "wishes", "her_wish": {"register": (жанр,)}},))
+                заяви, _ = _заяви([_р("в", "верх", жанр), _р("н", "низ", жанр)], день)
+                self.assertEqual(set(заяви), {КОД} if жанр == "ukrainian_ethno" else set())
+
     def test_одна_жанрова_річ_на_базі_тиша(self):
         речі = [_р("в", "верх", "classic"), _р("н", "низ", "classic", "minimalism"), _р("т", "взуття", "gorpcore")]
         self.assertEqual(_заяви(речі), ({}, frozenset()))
@@ -133,14 +141,13 @@ class Ремонт(unittest.TestCase):
 
 
 class Адреса(unittest.TestCase):
-    def test_заява_йде_стилістці_не_жінці_і_речення_картки_є(self):
+    def test_заява_йде_стилістці_а_картка_мовчить(self):
         self.assertEqual(МЕТАДАНІ_ЗАЯВ[КОД], {"recipient": "stylist"})
         self.assertIn("if she asked for this style herself, keeping it is right", ЗАЯВИ[КОД])
         self.assertEqual(величини.ПРАВИЛА[КОД], "K-CRA-09")
         self.assertIn(КОД, величини.З_РЕМОНТОМ)
-        речення = величини.слова(КОД, {"genres": ["gorpcore"]})
-        self.assertIn("костюм", речення)
-        self.assertNotIn("не вона", речення)
+        # оцінка складу без дії — не слова про образ (#6778)
+        self.assertIsNone(величини.слова(КОД, {"genres": ["gorpcore"]}))
 
     def test_суд_каже_заяву_про_образ_цілим_а_в_дні_заняття_мовчить(self):
         речі = [_р("в", "верх", "gorpcore"), _р("н", "низ", "gorpcore"), _р("т", "взуття", "gorpcore", "streetwear")]
