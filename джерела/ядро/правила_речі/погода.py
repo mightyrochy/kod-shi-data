@@ -148,10 +148,9 @@ def _сезон_і_будова(річ, д):
         return (ТАК, "open_shoe_in_cold") if її else (НЕ, "item_failed_weather_of_day")
     if її:
         return ТАК, None
-    вирок = _утеплення_і_сезон(річ, д)
-    if вирок[0] == ТАК and д.погода == "cold" and _відкрита_ззаду(річ):
+    if д.погода == "cold" and _відкрита_ззаду(річ) and _утеплення_і_сезон(річ, д) == (ТАК, None):
         return ТАК, "open_shoe_in_cold"
-    return вирок
+    return _утеплення_і_сезон(річ, д)
 
 
 def _утеплення_і_сезон(річ, д):
