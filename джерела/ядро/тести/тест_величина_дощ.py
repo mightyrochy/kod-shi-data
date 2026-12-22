@@ -159,8 +159,8 @@ class ДощУСуді(TestCase):
                 вирок = self._суд(self._образ(добір, "замша"), день, добір)
                 self.assertEqual({з.код for з in вирок.заяви if з.правило == _ПРАВИЛО}, зауваження)
                 поради = {з.правило for з in вирок.заяви}
-                self.assertIn("K-OUT-44", поради)
-                self.assertEqual("K-OUT-45" in поради, опади == "rain")
+                self.assertIn("K-OUT-45", поради)
+                self.assertNotIn("K-OUT-44", поради)
 
     def test_ремонт_за_дощем_і_теплом_потребує_засвідченого_захисту(self):
         день = _день(смуга_погоди="cold")

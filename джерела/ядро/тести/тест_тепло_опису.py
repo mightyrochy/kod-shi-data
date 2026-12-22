@@ -196,7 +196,7 @@ class ТеплоОпису(TestCase):
             ("прилегле в тепло", "warm", {**прилегле, **плече}, (шов,)),
             ("реглан", "cold", dict(відкрите, armhole="raglan", shoulder_position="at_shoulder"), ()),
             ("спущене плече", "cold", dict(відкрите, armhole="set_in", shoulder_position="dropped"), ()),
-            ("плече невідоме", "cold", dict(відкрите, armhole="set_in"), (шов,)),
+            ("плече невідоме", "cold", dict(відкрите, armhole="set_in"), ()),
             ("прилегле в тепло без плеча", "mild", прилегле, ()),
         )
         for назва, смуга, код, частини in випадки:

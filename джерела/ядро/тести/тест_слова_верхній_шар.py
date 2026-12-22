@@ -1,6 +1,7 @@
 """Слова верхнього шару доходять того дня й до того образу, якого стосуються."""
 import sys
 import unittest
+from dataclasses import replace
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
@@ -77,6 +78,22 @@ class СловаВерхньогоШару(unittest.TestCase):
         self._лише("K-OUT-11", [(м_яко, своє, вровень)],
                    [(м_яко, крамниці, вровень), (м_яко, своє, довша), (_день("frost"), своє, вровень), (_день(), своє, вровень)],
                    вид="ремонт")
+
+    def test_слово_про_складений_образ_міряє_так_само_як_суд(self):
+        """Звірка #6942: спосіб носіння складу доходить до слова — інакше K-OUT-11 і K-OUT-33 мовчать там, де суд каже."""
+        def кому(код, погода, спосіб, *речі):
+            ряд = слова_правил.для_образів("ремонт", _день(погода), {"о1": речі, "о2": речі}, {"о1": спосіб})
+            return [с.get("outfits", ["о1", "о2"]) for с in ряд if с["id"] == код]
+
+        пальто = replace(_річ(чия="її", **{**ПАЛЬТО, "length": "knee"}), ід="п")
+        сукня = replace(_річ("сукня", kind="dress", length="knee"), ід="с")
+        видно = {"п": {"hem_visible": "yes"}, "с": {"hem_visible": "yes"}}
+        self.assertEqual(кому("K-OUT-11.cold", "cold", видно, пальто, сукня), [["о1"]])
+        self.assertIn("о1", *кому("K-OUT-11", "cool", видно, пальто, сукня))
+
+        светр = replace(_річ("верх", kind="pullover", fit="oversized"), ід="в")
+        жакет = replace(_річ(**ЖАКЕТ, fit="tight", armhole="set_in", sleeve_shape="slim"), ід="ж")
+        self.assertEqual(кому("K-OUT-33", "cool", {"ж": {"unbuttoned": "no"}}, светр, жакет), [["о1"]])
 
     def test_комір(self):
         """K-OUT-13 і K-OUT-29: висока стійка замість шарфа, відкладний комір можна підняти."""

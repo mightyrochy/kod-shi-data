@@ -229,18 +229,21 @@ class Ворс(unittest.TestCase):
                 self.assertNotIn("K-OUT-45", осі)
                 self.assertNotIn("K-WEA-01-M", осі)
 
-    def test_тільки_волога_з_реагентами_потребує_професійного_чищення(self):
+    def test_замшу_на_солоній_дорозі_чистять_фахівці(self):
         for назва in ("suede", "nubuck"):
             запис = {"місце": "верхній_шар", "код": {"kind": "coat", "material": назва}}
             пальто = читати(_запис("пальто", "верхній_шар", мітки_речі=запис))
-            for опади, сіль, догляд in (("none", True, False), ("snow", True, False),
+            for опади, сіль, догляд in ((None, True, True), ("none", True, True), ("snow", True, True),
                                         ("rain", False, False), ("sleet", False, False),
                                         ("rain", True, True), ("sleet", True, True)):
                 with self.subTest(матеріал=назва, опади=опади, сіль=сіль):
-                    день = Ситуація(1, {"опади": Факт(опади, "форма"), "реагенти": Факт(сіль, "форма")})
-                    осі = під_день.судити(пальто, під_день.день(день)).свідчення
-                    очікувано = (ТАК, "suede_under_salt_no_home_cleaning", {"precipitation": опади, "salt": True})
+                    сказала = {"реагенти": Факт(сіль, "форма"), **({"опади": Факт(опади, "форма")} if опади else {})}
+                    осі = під_день.судити(пальто, під_день.день(Ситуація(1, сказала))).свідчення
+                    очікувано = (ТАК, "suede_under_salt_no_home_cleaning",
+                                 {**({"precipitation": опади} if опади else {}), "salt": True})
                     self.assertEqual(осі.get("K-OUT-45"), очікувано if догляд else None)
+                    # «почисти» без заборони води й оцту замші шкодить: загальної поради про сіль поруч нема
+                    self.assertNotIn("K-OUT-44", осі)
         self.assertIsNone(_вісь("K-OUT-45", "шкіряна куртка", під_день.День(опади="rain", сіль=True)))
 
     def test_злива_виняток_лише_для_прохання_про_замшу_чи_ворс(self):
@@ -435,7 +438,6 @@ class Пул(unittest.TestCase):
         for річ, поради in (
                 (тренч, {"K-OUT-20": "warm_layer_under_or_instead_of_trench"}),
                 (замша, {"K-OUT-38": "cover_wrists_and_neck_not_warmer_than_close",
-                         "K-OUT-44": "clean_after_each_outing_or_sturdier_layer",
                          "K-OUT-45": "professional_cleaning_or_suede_spray"})):
             вирок = суд.судити_річ(читати(річ), день, {})
             for правило, порада in поради.items():

@@ -74,7 +74,10 @@ class НеЗнаємо(unittest.TestCase):
 
     def test_річ_без_кольору_названо(self):
         шафа = [_річ("Сорочка", "top"), {"name": "Лише назва", "slot": "other", "hue": None, "code": None}]
-        self.assertEqual(звірити(шафа, МʼЯКА, ДЕНЬ)["colour_not_known"], ["Сорочка", "Лише назва"])
+        факт = звірити(шафа, МʼЯКА, ДЕНЬ)
+        self.assertEqual(факт["colour_not_known"], ["Сорочка", "Лише назва"])
+        self.assertNotIn("roles_missing", факт, "кольору не знаємо в жодної — ролі непевні, а не відсутні")
+        self.assertIn("base", _ролі(факт, "roles_unclear"))
 
     def test_її_слово_про_колір(self):
         """Запису нема, а вона назвала колір: річ не «без кольору», а роль, яку слово може нести, — непевна."""
