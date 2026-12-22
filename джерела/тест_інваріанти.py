@@ -6228,7 +6228,7 @@ class РішенняПродукту_Опори(unittest.TestCase):
                 self.assertFalse({"accessory_echoes_accent", "accent_echoed"} & (зауваження | set(опори)), вид)
                 self.assertIn("accessories_share_shade", опори, вид)
                 опора = опори["accessories_share_shade"]
-                self.assertEqual(опора["values"], {"shade": "vivid_yellow"}, вид)
+                self.assertEqual(опора["values"], {"shade": "vivid_yellow", "match": "same"}, вид)
                 self.assertCountEqual(опора["items"], жовті, вид)
                 self.assertCountEqual(опора["roles"], [{"item": н, "role": "accessory"} for н in жовті], вид)
                 self.assertFalse({"weight", "repair", "register", "strength"} & set(опора), вид)
