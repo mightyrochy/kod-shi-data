@@ -53,6 +53,7 @@ class СудУПрогоні(unittest.TestCase):
         _, рядки = self._лічба()
         підсумок = прилад.підсумок(рядки)
         self.assertEqual(підсумок["судили_хоч_раз"], ["K-WEA-01", "palette.scheme_chosen"])
+        self.assertEqual(підсумок["суджено_випадків"], 2)
         self.assertEqual(підсумок["лише_нема_чого"], ["K-MAT-02"])
         self.assertEqual(підсумок["без_входу_ніде_не_судили"], [])
 

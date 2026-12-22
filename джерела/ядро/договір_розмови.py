@@ -10,7 +10,7 @@ from pathlib import Path
 
 from внутрішня_мова import ПОТРЕБИ
 from .драбина import ДРАБИНА, ГІЛКИ, ЩАБЛІ
-from .читач import ЦІЛЕ, ПОЛЯ, Межа, Хибне
+from .читач import ЦІЛЕ, ПОЛЯ, БезПропусків, Межа, Хибне
 
 
 with Path(__file__).with_name("дані").joinpath("ситуація_v1.json").open(encoding="utf-8") as _файл:
@@ -40,6 +40,10 @@ _БУЛЕВЕ = {"type": "boolean"}
 # `about` речення → поле її Ситуації, яке воно описує.
 ПОЛЯ_ОПИСУ = {**{к: о["поле"] for к, о in ДАНІ["факти"].items()},
               "refusals": "відмови", "stages": "етапи", "wishes": "бажання", "named_items": "названі_речі"}
+
+
+# Ключ етапу у відповіді → поле етапу, яке жінка ставить і прибирає рукою на картці.
+ПОЛЯ_ЕТАПУ_РУКОЮ = {"place": "місце", "part_of_day": "частина_дня", "sun": "сонце"}
 
 
 def _значення_факту(опис):
@@ -190,22 +194,30 @@ _ПОЛЯ = {
     "facts": _обʼєкт(_ФАКТИ, *_ФАКТИ),
     "stages": _список(_обʼєкт({"place": _перелік(ДАНІ["етап"]["place"]), "outdoors": _БУЛЕВЕ,
                                "part_of_day": _перелік(ДАНІ["етап"]["part_of_day"]),
+                               "sun": _перелік(ДАНІ["етап"]["sun"]),
                                "occasion": _значення_факту(ДАНІ["факти"]["occasion"]),
                                "formality": _перелік(ЩАБЛІ), "formality_branch": _перелік(ГІЛКИ), "formality_derived": _БУЛЕВЕ,
+                               "restated": _список(_перелік(ПОЛЯ_ЕТАПУ_РУКОЮ)),
                                "words": _СЛОВА},
                               "words"), 1),
     "refusals": _відмови(),
     "wishes": _список(_обʼєкт({"record": _ЗАПИС, "words": _СЛОВА}, "record", "words")),
     "named_items": _список(_обʼєкт({"record": _ЗАПИС, "name_words": _СЛОВА, "call_words": _СЛОВА, "shop_words": _СЛОВА,
                                     "colour": _перелік(_РІЧ["color_name"]), "hers": _перелік(_РІЧ["hers"]),
+                                    "item": _рядок(description="The id of the exact thing she means, from "
+                                                               "situation_so_far.items_from_photos, found_items, "
+                                                               "looks_on_screen or an item already recorded"),
                                     "words": _СЛОВА}, "words")),
+    "story_ended": _список({"type": "integer", "minimum": 1}),
     "story": _список(_обʼєкт({"text": _рядок(maxLength=400, description="One short English sentence"),
                                "about": _перелік((*ПОЛЯ_ОПИСУ, "other")), "words": _СЛОВА}, "text", "about", "words")),
 }
 
 # Річ, яку вона називає лише в питанні («а бежевий тренч мені пасуватиме?»): її записує модель у самому виклику
 # інструмента (`conversation_tools`, `judge_item.item`) тією самою формою, що названа річ дня, але в день вона не йде.
-РІЧ_З_ЇЇ_СЛІВ = _ПОЛЯ["named_items"]["items"]
+# Посилання `item` там нема: річ із фото, пошуку й екрана цей інструмент бере своїми аргументами.
+РІЧ_З_ЇЇ_СЛІВ = {**_ПОЛЯ["named_items"]["items"],
+                 "properties": {к: в for к, в in _ПОЛЯ["named_items"]["items"]["properties"].items() if к != "item"}}
 
 
 def вимоги_коментаря():
@@ -221,6 +233,9 @@ def схема(інструменти=None):
     for варіант in виклик.get("oneOf", ()):
         опис = варіант["properties"]
         аргументи = опис["args"]
+        if інструменти.get("палітра_підготовлена") and опис["name"].get("const") == "set_palette":
+            аргументи = БезПропусків(аргументи)  # ряд уже перед моделлю: нова підготовка — хибний виклик, а не журнал
+            опис = {**опис, "args": аргументи}
         обовʼязкові = ["name", "args"] if аргументи.get("required") else ["name"]
         варіанти.append(_обʼєкт(опис, *обовʼязкові))
     наміри = [_обʼєкт({"intent": {"const": "not_requested"}}, "intent")]
@@ -234,10 +249,11 @@ def схема(інструменти=None):
     return {**_обʼєкт(поля, "reply", "facts", "app_action"), "$defs": {ЗАПИС_РЕЧІ: _частковий()}}
 
 
-# Записи відповіді розмови для читача: кожен факт — свій запис, решта полів — цілим (перелік етапів, меж, опису дня —
-# увесь чинний перелік цього ходу).
+# Записи відповіді розмови для читача: кожен факт — свій запис, решта полів — цілим (перелік етапів, меж, речей — увесь
+# чинний перелік цього ходу; опис дня — лише зміна: нові речення `story` і номери записаних, що більше не чинні,
+# `story_ended`).
 ЗАПИСИ = {"reply": ЦІЛЕ, "need": ЦІЛЕ, "question": ЦІЛЕ, "facts": ПОЛЯ, "stages": ЦІЛЕ, "refusals": ЦІЛЕ,
-          "wishes": ЦІЛЕ, "named_items": ЦІЛЕ, "story": ЦІЛЕ, "app_action": ЦІЛЕ}
+          "wishes": ЦІЛЕ, "named_items": ЦІЛЕ, "story_ended": ЦІЛЕ, "story": ЦІЛЕ, "app_action": ЦІЛЕ}
 
 
 def межа(інструменти=None):

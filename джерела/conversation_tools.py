@@ -186,15 +186,17 @@ from ядро.пошук_покупки import ПАРАМЕТРИ as ПАРАМ�
         "ядро": True,
     },
     "find_item": {
-        "робить": "знайти в каталозі точні збіги за кодами її опису й оцінити кожен для неї",
+        "робить": "знайти в каталозі точні збіги за кодами її опису й показати найкращі для неї",
         "для_моделі": "finds and assesses shop items that match all requested codes",
         "коли": "she asks to find an item in the catalogue",
         "вхід": {"type": "object", "additionalProperties": False, "required": ["item_type"],
                  "properties": ПАРАМЕТРИ_ПОШУКУ},
         "вихід": {"type": "object", "required": ["done"], "properties": {
             "done": {"type": "boolean", "description": "чи пошук відбувся"},
-            "варіанти": {"type": "array", "description": "знайдені речі для картки: ід, номер, назва, урл, ціна, фото"}}},
-        "показ": "картка під реплікою: фото, назви й ціни кожного збігу; оцінку каже відповідь моделі",
+            "варіанти": {"type": "array", "description": "найкращі для неї зі знайденого, картками: ід, номер, назва, урл, ціна, "
+                                                          "фото"},
+            "решта": {"type": "array", "description": "ід інших знайдених, тим самим порядком: екран знайденого"}}},
+        "показ": "картка під реплікою: фото, назви й ціни речей, які оцінила модель, і дотик до решти; оцінку каже відповідь моделі",
         "ядро": True,
     },
     "app_help": {
@@ -315,8 +317,8 @@ def _вхід(ім, підготувати_основи, з_записом=False
     if ім != "set_palette" or not підготувати_основи:
         return вхід
     підготовка = {"type": "boolean", "const": True, "description":
-                  "If she asks for a base and no base IDs are listed, send true without base. "
-                  "Include gamut if she also picked a gamut. The app will list base IDs for the same turn."}
+                  "If she asks for a base and no bases are listed, or asks for a base in a different gamut, "
+                  "send true without base. Include gamut if she picked one. The app will list base IDs for this turn."}
     return {**вхід, "properties": {**вхід["properties"], "prepare_base": підготовка}}
 
 
@@ -480,8 +482,8 @@ def для_ядра(d):
             ід.setdefault(ім, {})[арг] = [з[поля["id"]] for з in _перелік(d, перелік)
                                           if частина is None or з.get(поля.get("part")) == частина]
     палітра = _перелік(d, "palette_options")
-    частини = [о.get("частина") for о in палітра]
-    підготувати_основи = "gamut" in частини and "base" not in частини
+    підготовлено = isinstance(d, dict) and d.get("палітра_підготовлена") is True
+    підготувати_основи = not підготовлено and any(о.get("частина") == "gamut" for о in палітра)
     # ід речі образу на екрані → ід речі в каталозі: модель бачить лише перший, суд ядра бере річ за другим
     речі_екрана = {}
     for з in _перелік(d, "looks_on_screen"):
@@ -493,6 +495,7 @@ def для_ядра(d):
     # знайдене пошуком, що вона бачить: ід у переліку — номер у результаті пошуку, `річ` — ід запису каталогу
     речі_знайденого = {з["ід"]: з["річ"] for з in _перелік(d, "found_items") if isinstance(з.get("річ"), str) and з["річ"]}
     return {"перелік": list(коди_для_промпту(підготувати_основи=підготувати_основи)[1:]),
+            "палітра_підготовлена": підготовлено,
             "схема": схема_виклику(підготувати_основи=підготувати_основи, з_записом=True),
             "переліки": переліки_промпту(d), "ід": ід, "речі_екрана": речі_екрана,
             "речі_знайденого": речі_знайденого}

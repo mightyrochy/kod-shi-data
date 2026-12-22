@@ -8,8 +8,8 @@ import math
 import random
 from operator import itemgetter
 from collections import Counter
-import колір_простір_перетворення as CS
-from колір_простір_перетворення import lab_з_lch
+from ядро import вимір_кольору as CS
+from ядро.вимір_кольору import lab_з_lch
 import колір_тон as _КТ
 import verify as V
 from ядро.слово_кольору import слово_сім_ї

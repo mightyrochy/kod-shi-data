@@ -4,7 +4,7 @@
 й не ранжує: він дає стилістці факти й закриті переліки, а звіряє лише те, що можна точно перевірити.
 
 ЛЮДИНА — відомі риси з джерелом і певністю: очі, волосся, шкіра (сім'я тону за визначенням `кольори_схеми`,
-світлота, хрома), підтон, осі світлоти й ясності (R-MUN-05), метал (K-PAL-11: теплий — золото, холодний — срібло,
+світлота, хрома), підтон, осі світлоти й ясності (`ядро/її_барви.колорит`), метал (K-PAL-11: теплий — золото, холодний — срібло,
 нейтральний — обидва; її слово перебиває — підтон уже читає його). Рівнів контрасту, «щілин» і вікон людини нема:
 корпус лишає ці правила прогалинами. Сім'я очей іде першою кандидаткою на акцент (K-PAL-02, K-PAL-06) — як
 порядок підказки, а не відсів.
@@ -19,7 +19,7 @@
 ЩО СТИЛІСТКА НЕ ДАЛА — «не обрано» (`обрала = code_rank`: ні вона, ні стилістка). План дня бере лише відомі частини."""
 import json
 
-from колір_простір_перетворення import hx, lch
+from ядро.вимір_кольору import hx, lch
 
 from ядро import кольори_схеми as кс
 from ядро.відтінки import ВІДТІНКИ
@@ -31,7 +31,7 @@ from ядро.її_барви import колорит, МЕТАЛИ_ПРИКРАС
 # Кожна причина має звірку з фактом входу (`ЗВІРКА_ПРИЧИН`): знята — у `відхилено`.
 ПРИЧИНИ = {
     "why_her_eyes": "echoes a colour family of her eyes in the base or accent",
-    "why_her_undertone": "sits on the warm or cool side of her colouring",
+    "why_her_undertone": "takes her established undertone into account",
     "why_her_hair": "works with the colour of her hair",
     "why_her_metal": "goes with the metal of her jewellery today or the metal that suits her face",
     "why_goal_flatter": "the look should flatter her",
@@ -190,11 +190,12 @@ def перелік(вхід):
     д, повний = колір_профілю({"колір": {**вхід, "кільце": вхід.get("очі_кільце")}})
     риси = features(д, неповний_портрет=not повний)[0]
     випадок, день = _випадок_і_день(вхід)
-    портрет = колорит(риси, самозвіт(нормалізувати_вхід(вхід)))
+    слова = самозвіт(нормалізувати_вхід(вхід))
+    портрет = колорит(риси, слова)
     очі = портрет["eyes"].get("families") or ()
     сім_ї = sorted(кс.СІМ_Ї, key=lambda сім_я: сім_я not in очі)
     return {"її": її, "особа": портрет, "випадок": випадок, "день": день, "схеми": схеми(),
-            "основи": основи(її["гама"], її["схема"]), "сім_ї": сім_ї}
+            "основи": основи(її["гама"], її["схема"]), "сім_ї": сім_ї, "вхід_вікон": (риси, слова)}
 
 
 # ── КРОК 1: ПРОМПТ ──────────────────────────────────────────────────────────
@@ -240,6 +241,8 @@ def _оголошення():
             "Keep fixed.accent_colour as the single accent. For fixed.colour use its stated role in "
             "neutrals_plus_accent and use it as the base in any other scheme. The families of one fixed accent "
             "describe the same colour. Leave its family unchanged and keep the supporting colours neutral.",
+            "Use why_her_undertone for a scheme only as context about an established undertone. In base_reasons, "
+            "it requires a supported match between the base and her undertone side. Keep deliberate contrasts available.",
             "Weigh her colouring along with the occasion, intent, weather, light and what she told you. Treat not_said "
             "as an invitation to decide from the rest of her day. Give why_her_words only for an actual request she made.",
             "Use the scheme order as guidance. Eyes can echo in an accent, hair in a neutral, and skin in her white. "
@@ -315,8 +318,6 @@ def _факт_особи(*назви):
     def перевірка(_ч, _обране, пер):
         for назва in назви:
             риса = пер["особа"].get(назва) or {}
-            if назва == "undertone" and риса.get("class") in ("warm", "cool", "neutral", "olive"):
-                return True, "person_undertone=asserted"
             if назва == "hair" and риса.get("available") is True and риса.get("families") is not None:
                 return True, "person_hair=measured"
         return False, "person_%s=none" % "|".join(назви)
@@ -328,6 +329,39 @@ def _очі(ч, обране, пер):
     очі = set((пер["особа"].get("eyes") or {}).get("families") or ())
     свої = set((обране or {}).get("families") or ())
     return bool(очі & свої), "%s_families=%s · eyes=%s" % (ч, ",".join(sorted(свої)) or "none", ",".join(sorted(очі)) or "none")
+
+
+def підстава_підтону(частина, код, особа, риси, слова):
+    """Схема може врахувати відомий підтон. Для основи потрібен певний збіг її боку."""
+    from колір_тон import у_боках_палітри
+    from ядро.її_барви import вікна
+
+    підтон = особа.get("undertone") or {}
+    клас = підтон.get("class")
+    if підтон.get("available") is not True or клас not in ("warm", "cool", "neutral", "olive"):
+        return False, "person_undertone=unconfirmed"
+    if частина == "scheme":
+        return True, f"person_undertone={клас}"
+
+    if код not in ВІДТІНКИ or кс.нейтраль_коду(код).роль != "ні":
+        return False, f"base={код} · neutral_role"
+    бік = {"warm": "тепла", "cool": "холодна"}.get(клас)
+    if бік is None:
+        return False, f"person_undertone={клас} · no_single_side"
+    палітра = вікна(риси, слова)
+    боки = tuple(палітра.вікна.get("боки_сімей") or ()) if палітра else ()
+    if боки != (бік,):
+        return False, "palette_undertone_side=unconfirmed"
+    протилежний = "холодна" if бік == "тепла" else "тепла"
+    lab = hx(ВІДТІНКИ[код]["hex"])
+    свій = у_боках_палітри(lab, боки)
+    інший = у_боках_палітри(lab, (протилежний,))
+    return свій == "так" and інший == "ні", f"base={код} · palette_side={свій} · opposite_side={інший}"
+
+
+def _підтон(частина, обране, пер):
+    return підстава_підтону(частина, (обране or {}).get("id"), пер["особа"],
+                            *пер.get("вхід_вікон", (None, None)))
 
 
 def _мета(код):
@@ -344,7 +378,7 @@ def _метал(ч, о, пер):
 
 ЗВІРКА_ПРИЧИН = {
     "why_her_eyes": _очі,
-    "why_her_undertone": _факт_особи("undertone"),
+    "why_her_undertone": _підтон,
     "why_her_hair": _факт_особи("hair"),
     "why_her_metal": _метал,
     "why_goal_flatter": _мета("flatter"),
