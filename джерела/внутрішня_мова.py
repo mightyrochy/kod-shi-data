@@ -1145,24 +1145,26 @@ def _опис_keep_by():
                                    "jewellery she wants; once she says \"silver\" or \"gold\", it appears",
     "her_own_choice_kept_as_is": "what she named herself stayed in the selection as it is",
     # ── КАРТКА ОБРАЗУ: ЦІНА НОСІННЯ ЗА ЦЕЙ ВИХІД ─────────────────
-    "heel_cost_on_surface": "relate the heel of this pair to her named surface and any supplied movement or walk "
-                            "duration: a thin heel_shape (stiletto, kitten) can catch between cobblestones or sink into "
-                            "grass, a wide one (block, wedge, flared) stands steadier. heel_cm is the shop's figure; "
+    "heel_cost_on_surface": "relate the heel of this pair to her named surface, any supplied movement, walk_min and "
+                            "duration_hours of the event: a thin heel_shape (stiletto, kitten) can catch between cobblestones "
+                            "or sink into grass, a wide one (block, wedge, flared) stands steadier. heel_cm is the "
+                            "shop's figure; "
                             "heel_cm_estimate or heel_cm_range with heel_source photo is approximate. If heel_size is "
                             "given, the shop measured that shoe size only. Leave comfort and the choice to her",
     "heel_cost_long_walk": "the heel of this pair is a noticeable cost for the feet on a long walk",
-    "heel_cost_long_day": "relate the heel of this pair to the activity named in movement: a thin heel_shape (stiletto, "
-                          "kitten) gives little support, a wide one (block, wedge, flared) more. Use heel_cm as the "
+    "heel_cost_long_day": "relate the heel of this pair to the activity named in movement and duration_hours of the "
+                          "event, if given: a thin heel_shape (stiletto, kitten) gives little support, a wide one "
+                          "(block, wedge, flared) more. Use heel_cm as the "
                           "shop's figure and any height with heel_source photo only as an estimate. If heel_size "
                           "is given, the shop measured that shoe size only. Leave comfort and the choice to her",
-    "heel_cost_on_walk": "relate the heel of this pair to her walk, using walk_min if given: a thin heel_shape (stiletto, "
-                         "kitten) gives little support, a wide one (block, wedge, flared) more. Use heel_cm as the "
+    "heel_cost_on_walk": "relate the heel of this pair to her walk, using walk_min and duration_hours if given: a thin "
+                         "heel_shape (stiletto, kitten) gives little support, a wide one (block, wedge, flared) more. Use heel_cm as the "
                          "shop's figure and any height with heel_source photo only as an estimate. If heel_size "
                          "is given, the shop measured that shoe size only. Leave comfort and the choice to her",
     "short_step_on_walk": "the length and cut of this item shorten a normal step on a day she walks or moves (values: "
-                          "walk_min). Leave comfort and the choice to her",
+                          "walk_min, duration_hours). Leave comfort and the choice to her",
     "may_slip_on_walk": "only the fit holds this item in place, so it may slip on a day she walks or moves (values: "
-                        "walk_min). Leave comfort and the choice to her",
+                        "walk_min, duration_hours). Leave comfort and the choice to her",
     "not_a_ban_her_choice": "this is not a ban: the choice is hers",
     "flat_pair_removes_cost": "a low-heeled pair removes this cost",
     "swap_pair_example": "such a pair, for example: she can take it along and change shoes when she wants",
@@ -2856,7 +2858,8 @@ def _опис_keep_by():
                                   "of the same conflict, and it needs no other item",
     "ease_ladder_off_unbuttoned": "ease ladder does not apply: worn unbuttoned",
     "layer_test_over_real_layers": "fit the outer layer over the layers really worn",
-    "measure_winter_outer_over_sweater": "fit a winter outer layer over a sweater, not a T-shirt",
+    "cover_wrists_and_neck_not_warmer_than_close": "do not call it warmer than a closer coat; cover what is open: long "
+                                                   "gloves for the sleeves, a scarf for the neck",
     "belt_makes_ease_interval": "a belt makes the ease a range: the item passes the ladder of eases at "
                                 "several levels",
     "outer_will_not_fit_over_bulky": "the outer layer has less room than the loose item under it, so when fastened it will "
@@ -2897,9 +2900,10 @@ def _опис_keep_by():
     "wool_below_band_goes_lower": "wool content below the band: ranks lower in the cold",
     "wool_declared_goes_higher": "wool in the composition is declared: in the cold this layer ranks above the "
                                  "rest of its type",
-    "oversize_lets_wind_in": "oversize lets wind in: do not count it as warmth",
-    "close_winter_layer_needs_room": "a close-cut winter outer layer without stretch: whether it closes over the sweater "
-                                     "worn under it is known only by trying it on",
+    "oversize_lets_wind_in": "oversize lets wind in: do not count it as warmth (values: open — where: sleeves, "
+                             "neck, sleeves_and_neck)",
+    "close_winter_layer_needs_room": "a winter outer layer not sold as oversized: whether it closes over the sweater worn "
+                                     "under it is known only by trying it on",
     "close_cut_limits_arms": "a close-cut outer layer without stretch on a day with much movement: it sits cleaner and "
                              "gives the arms less room",
     "raise_and_cross_arms_when_trying": "when trying it on, raise the arms and bring them together in front",
@@ -2931,10 +2935,10 @@ def _опис_keep_by():
     "edge_violation_terminal": "edge conflict terminal: it cannot be lengthened",
     "shorten_outer_layer": "shorten the outer layer",
     "other_item_lower_edge_slot": "another item in the lower-edge slot",
-    "volume_not_cancelled_by_volume": "a bulky outer layer over a wide bottom or a full dress, with no waist, closer fit or "
-                                      "bare leg in sight: the outfit has no clear line anywhere. A calmer bottom or a "
-                                      "shorter layer gives it one. A shape she chose on purpose can stay (values: bulk — "
-                                      "cut, pile or filling of the layer)",
+    "volume_not_cancelled_by_volume": "a bulky outer layer over a wide bottom, a full dress or an oversized top, with no "
+                                      "waist, closer fit or bare leg in sight: the outfit has no clear line anywhere. A "
+                                      "calmer item under it or a shorter layer gives it one. A shape she chose on purpose "
+                                      "can stay (values: bulk — cut, pile or filling of the layer)",
     "lower_inner_volume_or_shorten_outer": "lower the inner volume — straight or narrow jeans, a skirt that "
                                            "follows the figure — or shorten the outer layer and leave the "
                                            "bottom as it is",
@@ -2973,8 +2977,10 @@ def _опис_keep_by():
                                       "faster",
     "clean_after_each_outing_or_sturdier_layer": "clean it after every outing; for slush a sturdier outer "
                                                  "layer, and keep the wool for dry frost",
+    "silk_scarf_in_snow": "silk spoils in snow: this scarf stays under the coat (values: precipitation)",
     "suede_under_salt_no_home_cleaning": "salt in slush can stain suede or nubuck",
-    "professional_cleaning_or_suede_spray": "follow the maker's care instructions or consult a professional cleaner",
+    "professional_cleaning_or_suede_spray": "no water or vinegar at home, they leave rings: give it to a professional "
+                                            "cleaner",
     # ── ОБІЦЯНКА СХЕМИ ПАЛІТРИ (П-6: K-COL-03) ──
     "scheme_promised_accent_all_neutral": "the scheme promises neutrals and an accent, and not one measured "
                                           "item of the outfit carries colour: that is an unfulfilled scheme, "
