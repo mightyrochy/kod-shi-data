@@ -72,7 +72,8 @@ def _гучна_протилежна_пара(_д, речі):
 
 СЛОВА = (
     Слово("K-COL-02",
-          "Keep to one or two strongly saturated items per outfit, accessories too; the rest neutral or muted.",
+          "Keep to one or two strongly saturated items per outfit, counting accessories, frames and unnaturally dyed "
+          "hair; the rest neutral or muted.",
           _три_гучні, (СКЛАДАННЯ,)),
     Слово("K-COL-03",
           "One colour family head to toe needs two or three clearly different lightness steps and varied textures; if her "

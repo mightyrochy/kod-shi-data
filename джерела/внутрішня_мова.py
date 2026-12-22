@@ -2349,8 +2349,9 @@ def _опис_keep_by():
     "scheme_accent_repeated": "the accent colour of the day's scheme is seen at two or more separate places of the outfit, so it "
                               "reads as planned (values: families — colour family codes of the accent). A support. A single "
                               "accent is not reported: whether it is a deliberate focus is yours to judge",
-    "accessories_share_shade": "these visible accessories are linked by one colour, in the same or a barely different "
-                               "shade (values: shade — the recorded colour range). Its role in the outfit is open",
+    "accessories_share_shade": "these visible accessories are linked by one colour (values: shade — the recorded colour range; "
+                               "match — same: that shade on each, close: a neighbouring shade on some). Its role in "
+                               "the outfit is open",
     "accessory_echoes_accent": "a loud accessory in the tone of a loud item of the outfit is the second point of "
                                "the same accent, not a second accent (values: slot — the accessory's slot code, "
                                "accent_slot — slot code of the item it echoes)",
