@@ -32,11 +32,11 @@ import os as _os, sys as _sys
 _sys.path.insert(0, _os.path.dirname(_os.path.dirname(_os.path.abspath(__file__))))
 import math
 import колір_простір_шкіра as cs
-from колір_простір_перетворення import to_lab
+from ядро.вимір_кольору import to_lab
 # Для `features_from_zones` (дописана нижче, Н-small-data-107): вона будує риси
 # простим шляхом і лише ДОДАЄ до них зонні числа, тож кличе ядро, а не дублює.
 from колір_простір_шкіра import КАСТ_ББ, describe
-from колір_простір_перетворення import de00, lch
+from ядро.вимір_кольору import de00, lch
 from колір_простір_риси import features
 from extract import reject_specular, reject_shadow, zone_stats
 

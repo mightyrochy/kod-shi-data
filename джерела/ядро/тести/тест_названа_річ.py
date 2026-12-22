@@ -196,7 +196,7 @@ class НазваЇїСловами(TestCase):
 
 class ЇїВиправлення(TestCase):
     def test_один_запис_після_передачі_на_телефон(self):
-        from ядро import знання
+        from ядро import знання, ситуація as ч1
         from ядро.поняття import Річ
 
         опис = "Black vest."
@@ -206,22 +206,23 @@ class ЇїВиправлення(TestCase):
                                             "code": {"kind": "vest", "colour": [{"shade": "black"}]}}}
         for L, hex_кадру, прийнято in ((5, "#101010", False), (98, "#fafafa", True)):
             знімок = dict(фото, вимір={"lab": [L, 0, 0], "hex": hex_кадру, "придатний": True})
-            річ, = знання._речі_з_фото([знімок])
+            день = ч1.речі_з_фото(ч1.порожня(ситуації.ДАТА), [знімок], ситуації.ДАТА)
+            річ, = знання.закріплені_речі(день)
             збережена = Річ.з_json(json.loads(json.dumps(річ.в_json())))
             описана = знання.опис_закріпленої(збережена)
-            self.assertEqual(знання.її_речі([знімок]), ({"id": річ.ід, **описана},))
+            self.assertEqual(знання.її_речі(день), ({"id": річ.ід, **описана},))
             self.assertEqual((збережена.фото_ід, описана["code"]["kind"], описана["color"]), ("ф1", "shirt", "white"))
             self.assertNotIn(опис, json.dumps(описана))
             self.assertEqual(описана.get("color_hex"), hex_кадру if прийнято else None)
             self.assertEqual(збережена.поля["колір"].джерело, "фото" if прийнято else "її_слова")
 
     def test_опис_відтінку_не_є_виміром(self):
-        from ядро import знання
+        from ядро import знання, ситуація as ч1
 
         опис = "The original description."
         фото = {"ід": "ф1", "слот": "верх", "фото": "ф1", "закріплена": True,
                 "мітки_речі": {"description": опис, "slot": "top",
                                "code": {"kind": "shirt", "colour": [{"shade": "black"}]}}}
-        річ, = знання.її_речі([фото])
+        річ, = знання.її_речі(ч1.речі_з_фото(ч1.порожня(ситуації.ДАТА), [фото], ситуації.ДАТА))
         self.assertEqual(річ["description"], опис)
         self.assertNotIn("color_hex", річ)

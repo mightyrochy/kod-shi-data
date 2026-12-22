@@ -5,7 +5,7 @@ from pathlib import Path
 import unittest
 from unittest.mock import patch
 
-from колір_простір_перетворення import lch
+from ядро.вимір_кольору import lch
 from ядро import картка, кольори_схеми, пул, розбір, річ, суд, запит, під_день, величини
 from ядро.відтінки import ВІДТІНКИ
 from ядро.поняття import Збій, Ситуація, Факт
