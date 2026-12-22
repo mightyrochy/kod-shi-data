@@ -18,10 +18,11 @@ import json
 from dataclasses import dataclass, field
 
 import verify
+from параметри_крамниці import факти as факти_параметрів
 from словник_кольору import КОД_НАЗВИ
 
-from . import запис as З
-from .записи_речей import місце_запису
+from . import читач, запис as З
+from .записи_речей import звести_утеплення, місце_запису
 from .покриття_запису import НЕ_ЗАПИСАНО, стан_поля
 from .поняття import НЕВІДОМО
 
@@ -96,6 +97,92 @@ def _відтінки(запис):
 def _код_слова(слово):
     відоме = verify.слово_крамниці(слово) if слово else None
     return КОД_НАЗВИ.get(відоме["ім"]) if відоме else None
+
+
+# ---------------------------------------------------------------- утеплення: факт крамниці
+_НАПОВНЮВАЧ = З.ПОЛЯ["insulation"]["значення"]["частини"]["filling"]
+УТЕПЛЕННЯ_ЗІ_СЛІВ = "\n".join((
+    "You read a Ukrainian shop's card of one item: its name and its description. You see no photo. Report only what the "
+    "shop itself states about this item's insulation: padding, down, fur, a fleece inside, a brushed (napped) inside "
+    "— Ukrainian «начіс» — or a plain statement that the item is insulated.",
+    "",
+    "Answer with one JSON object and nothing else:",
+    '{"insulation": "yes" | "no" | "not_said" | "contradictory", "degree": "light" | "warm" | "not_said", '
+    '"filling": ' + " | ".join(f'"{к}"' for к in (*_НАПОВНЮВАЧ["коди"], "not_said")) + ', "quote": <string>}',
+    "",
+    '- "yes": the card states that this item is insulated, or names what insulates it.',
+    '- "no": the card states that this item has no insulation. Silence is not "no", and neither is saying that it lacks '
+    "one particular finish, such as a brushed inside.",
+    '- "not_said": the card states neither. The kind of item, its fabric, season or the weather it suits do not by '
+    "themselves state insulation.",
+    '- "contradictory": the card states insulation and also says this item has none, or offers it both with and '
+    "without insulation, or describes it as made for hot or warm weather.",
+    '- "degree": only when the shop says how much. "light": it calls the insulation light or thin, or gives up to '
+    '100 g/m². "warm": it calls the insulation thick or heavy, or gives more than 100 g/m². Otherwise "not_said": '
+    "saying that the item is insulated, or with what, names no degree.",
+    '- "filling": only the material the shop names as the insulation: '
+    + "; ".join(f"{к} — {в}" for к, в in _НАПОВНЮВАЧ["межі"].items()) + ".",
+    '- "quote": one continuous fragment of the name or of the description that states it, copied character for '
+    'character; "" for "not_said".',
+    "- Words about other items (what to wear it with, other models) are not about this item. A description may list "
+    "the versions a model comes in: when the name says which version this card sells, report that one only.",
+))
+
+
+def слова_про_утеплення(вхід, місце, модель):
+    """Що крамниця каже про утеплення назвою й описом картки. Модель — `модель(підказка, повідомлення, фото)` — бачить
+    лише ці два тексти: ні фото, ні параметрів, ні нашого опису. → ({"слова": код `insulation`, "цитата": дослівно}, None);
+    крамниця мовчить — (None, None); відповідь відкинуто — (None, причина). «Суперечить сама собі» — код «невідомо».
+    Цитати, якої в картці нема, відповіді не віримо."""
+    картка = (вхід.назва, вхід.факти.get("опис") or "")
+    if not any(картка):
+        return None, None
+    повідомлення = f"=== NAME ===\n{картка[0]}\n\n=== DESCRIPTION ===\n{картка[1] or '(none)'}"
+    відповідь, _, чому = читач.перший_обʼєкт(модель(УТЕПЛЕННЯ_ЗІ_СЛІВ, повідомлення, ()))
+    if відповідь is None:
+        return None, f"відповідь не прочитано: {чому}"
+    каже = відповідь.get("insulation")
+    if каже == "not_said":
+        return None, None
+    if каже not in ("yes", "no", "contradictory"):
+        return None, f"insulation — {_стисло(каже)}, такої відповіді нема"
+    цитата = відповідь.get("quote")
+    if not isinstance(цитата, str) or len(цитата) < 4 or not any(цитата in текст for текст in картка):
+        return None, f"цитати {_стисло(цитата)} в картці нема"
+    if каже != "yes":
+        return {"слова": "none" if каже == "no" else НЕВІДОМО, "цитата": цитата}, None
+    ступінь, наповнювач = відповідь.get("degree"), відповідь.get("filling")
+    код, збій = З.поле_запису("insulation", {
+        "degree": ступінь if ступінь in ("light", "warm") else {"uncertain": ["light", "warm"]},
+        "filling": наповнювач if наповнювач in _НАПОВНЮВАЧ["коди"] else "unknown"}, місце, повний=True)
+    return (None, збій) if збій else ({"слова": код, "цитата": цитата}, None)
+
+
+def утеплити(запис, вхід, модель):
+    """Крок «запис» кличе на свіжому записі: утеплення — факт крамниці, а не фото. Його дають параметр картки
+    (`параметри_крамниці`) і слова назви та опису (`слова_про_утеплення`), зведені `записи_речей.звести_утеплення`;
+    мовчать обидва — «невідомо». Слова лишаються свідченням запису, і `записи_речей.вкласти` зводить їх із параметром
+    тим самим правилом. Місце без цього поля — запис без змін і без виклику."""
+    місце, _ = місце_запису(None, запис)
+    if not З.діє("insulation", місце):
+        return запис
+    слова, чому = слова_про_утеплення(вхід, місце, модель)
+    параметр = факти_параметрів(вхід.факти.get("параметри"), місце).get("insulation")
+    значення = звести_утеплення(параметр and параметр["значення"], слова and слова["слова"])
+    крамниця = [п for п in запис.get("крамниця") or () if п != "insulation"]
+    свідчення = {п: д for п, д in (запис.get("свідчення") or {}).items() if п != "insulation"}
+    свіжий = {**запис, "код": {**запис["код"], "insulation": НЕВІДОМО if значення is None else значення},
+              "крамниця": крамниця if значення is None else [*крамниця, "insulation"]}
+    for ключ in ("причини", "крамниця_каже"):
+        if "insulation" in (запис.get(ключ) or {}):
+            свіжий[ключ] = {п: в for п, в in запис[ключ].items() if п != "insulation"}
+    if слова:
+        свідчення["insulation"] = слова
+    if свідчення or "свідчення" in запис:
+        свіжий["свідчення"] = свідчення
+    if чому:
+        свіжий["збої"] = [*(запис.get("збої") or ()), f"insulation: слова крамниці — {чому}"]
+    return свіжий
 
 
 # ---------------------------------------------------------------- приймання

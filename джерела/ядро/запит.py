@@ -868,6 +868,8 @@ def _погода_крамниці(річ):
                     вихід["filling"] = наповнювач
                 elif в.get("degree") in ("none", "light", "warm"):
                     вихід[поле] = в["degree"]
+                elif (в.get("degree") or {}) == {НЕ_ПЕВНИЙ: ["light", "warm"]}:
+                    вихід[поле] = "light or warm"
     return вихід
 
 
