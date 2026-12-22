@@ -1010,12 +1010,14 @@ pre{background:var(--аркуш);border:1px solid var(--межа);padding:12px;
 /* Фокус поля й прихованого файлового входу видно на самій дії (4944). */
 input:focus-visible,select:focus-visible,textarea:focus-visible{
   outline:2px solid var(--золото);outline-offset:2px}
-label:has(input:focus-visible),.слот:has(input:focus-visible){
+label:not(.ан):has(input:focus-visible),.слот:has(input:focus-visible){
   outline:2px solid var(--золото);outline-offset:-3px}
 /* фокус ставиться один раз — на обгортці; власне кільце поля всередині неї давало другу рамку поверх першої */
-label:has(input:focus-visible) input:focus-visible,.слот:has(input:focus-visible) input:focus-visible,
-#аркуш label:has(input:focus-visible) input:focus-visible,#аркуш .слот:has(input:focus-visible) input:focus-visible{outline:none}
-.розширені label:has(input:focus-visible){outline-offset:6px}
+label:not(.ан):has(input:focus-visible) input:focus-visible,.слот:has(input:focus-visible) input:focus-visible,
+#аркуш label:not(.ан):has(input:focus-visible) input:focus-visible,#аркуш .слот:has(input:focus-visible) input:focus-visible{outline:none}
+.розширені label:has(input:focus-visible){outline-offset:3px}
+/* обхвати: рядок тісний, тож кільце — лише на самому полі й замість його лінії */
+.ан input:focus-visible{border-bottom-color:transparent;box-shadow:none}
 .лише-читач{position:absolute;width:1px;height:1px;padding:0;margin:-1px;
   overflow:hidden;clip-path:inset(50%);white-space:nowrap;border:0}
 
