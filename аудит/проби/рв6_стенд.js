@@ -1316,11 +1316,24 @@ const ОЦІНКА_РЕЧІ = [
    frame: {left: 80, top: 230, right: 490, bottom: 850}},
   {photo: 'ф2', name: 'burgundy ankle boots', description: 'burgundy leather ankle boots', slot: 'shoes', color: 'burgundy', pattern: 'solid', formality: 6, in_outfit: false,
    frame: {left: 510, top: 230, right: 920, bottom: 850}}];
-/* Записи речей сцени 6 з їхніх описів: показ питає запис кожної речі окремим викликом (`запис.підказка_кодування`),
-   як живий шлях; коди — з кодбука запису. */
 /* Скільки опор «що вдало» суд дав останньому запиту оцінки: блок «Що вдало» на картці — лише з них. */
 let ОПОР_В_ЗАПИТІ_ОЦІНКИ = null;
-const ФАКТИ_ОЦІНКИ = {"fitted khaki blazer, plain weave, single-breasted": {"code": {"kind": "blazer", "colour": [{"shade": "grayish_olive"}], "print": "none", "silhouette": "fitted", "length": "hip", "dressiness": "formal–very_smart", "purpose": ["office"]}, "basis": {}}, "light blue draped shirt, plain": {"code": {"kind": "shirt", "colour": [{"shade": "light_blue"}], "print": "none", "fit": "regular", "dressiness": "neat–smart", "purpose": ["office"]}, "basis": {}}, "burgundy leather mini skirt": {"code": {"kind": "skirt", "colour": [{"shade": "dark_purplish_red"}], "print": "none", "material": {"uncertain": ["leather", "faux_leather"]}, "length": "mid_thigh", "dressiness": "neat–formal"}, "basis": {}}, "cream leather ankle boots": {"code": {"kind": "ankle_boots", "colour": [{"shade": "yellowish_white"}], "print": "none", "dressiness": "everyday"}, "basis": {}}, "burgundy leather ankle boots": {"code": {"kind": "ankle_boots", "colour": [{"shade": "dark_purplish_red"}], "print": "none", "dressiness": "smart–formal"}, "basis": {}}};
+/* Картки речей сцени 6 за їхніми описами: показ просить картку кожної речі окремим викликом (`картка_речі.запит_картки`),
+   як живий шлях. Відповіді — моделі на ці самі описи, крім того, чого описи не кажуть, а сцена потребує: жакет — для
+   ділової зустрічі, кремові черевики — вуличні (їх мусить розвести суд цілого образу), каблука на обох парах нема (вона
+   просила без підборів). */
+const КАРТКИ_ОЦІНКИ = {
+  "fitted khaki blazer, plain weave, single-breasted":
+    {"type": "blazer", "wear_to": ["formal meeting"], "style": "classic", "season": ["spring and autumn"], "pattern": ["plain"], "fabric": ["smooth woven"], "shine": "matte", "decoration": ["nothing"], "decoration_strength": "none", "metal": "none", "thickness": "medium", "see_through": "no", "hang": "firm", "length": "hip", "sleeves": "long", "sleeve_shape": "fitted", "shoulders": "padded", "neckline": "v-neck", "collar": "lapels", "hood": "no", "fit": "regular", "shape": "waisted", "waist": "nothing", "closes": "buttons", "bare": ["nothing special"], "pockets": "yes", "colours": [{"name": "khaki", "share": 1.0, "on": "body"}]},
+  "light blue draped shirt, plain":
+    {"type": "shirt", "wear_to": ["office", "dinner"], "style": "minimal", "season": ["all year"], "pattern": ["plain"], "fabric": ["smooth woven"], "shine": "matte", "decoration": ["nothing"], "decoration_strength": "none", "metal": "none", "thickness": "medium", "see_through": "no", "hang": "soft", "length": "hip", "sleeves": "long", "sleeve_shape": "fitted", "shoulders": "on the shoulder", "neckline": "collar", "collar": "shirt collar", "hood": "no", "fit": "regular", "shape": "straight", "waist": "nothing", "closes": "buttons", "bare": ["nothing special"], "pockets": "no", "colours": [{"name": "light blue", "share": 1.0, "on": "body"}]},
+  "burgundy leather mini skirt":
+    {"type": "skirt", "wear_to": ["office", "dinner"], "style": "rock", "season": ["spring and autumn"], "pattern": ["plain"], "fabric": ["smooth leather"], "shine": "soft sheen", "decoration": ["nothing"], "decoration_strength": "none", "metal": "none", "thickness": "medium", "see_through": "no", "hang": "ordinary", "length": "upper thigh", "fit": "regular", "shape": "straight", "waist": "waist seam", "rise": "mid", "closes": "zip at the back or side", "bare": ["nothing special"], "walking": "full", "pockets": "no", "colours": [{"name": "burgundy", "share": 1.0, "on": "body"}]},
+  "cream leather ankle boots":
+    {"type": "ankle boots", "wear_to": ["street"], "style": "minimal", "season": ["spring and autumn"], "pattern": ["plain"], "fabric": ["smooth leather"], "shine": "soft sheen", "decoration": ["nothing"], "decoration_strength": "none", "metal": "none", "toe": "round", "toes": "covered", "heel_side": "covered", "heel_height": "flat", "heel_shape": "none", "sole": "medium", "shaft": "ankle", "instep": "covered", "holds_foot": "its shape", "colours": [{"name": "cream", "share": 1.0, "on": "body"}]},
+  "burgundy leather ankle boots":
+    {"type": "ankle boots", "wear_to": ["dinner", "formal meeting"], "style": "classic", "season": ["spring and autumn"], "pattern": ["plain"], "fabric": ["smooth leather"], "shine": "soft sheen", "decoration": ["nothing"], "decoration_strength": "none", "metal": "none", "toe": "round", "toes": "covered", "heel_side": "covered", "heel_height": "flat", "heel_shape": "none", "sole": "medium", "shaft": "ankle", "instep": "covered", "holds_foot": "zip", "colours": [{"name": "burgundy", "share": 1.0, "on": "body"}]}
+};
 /* П-4: відповіді помічниці й стилістки англійською (з шаром) — їхнім українським відповідником,
    як їх переклала б перекладачка; інше — null (далі — інші таблиці заглушки) */
 const українськоюВідповіді = т => {
@@ -2334,12 +2347,12 @@ function відповісти(текст) {
               текст: 'Based on the stylized images provided:\n' + '*   Left: ~200 (if 600px wide). No, wait. '.repeat(320)};
     return {тип: 'ОЦІНКА: речі на фото (повтор після обриву)', текст: JSON.stringify({items: ОЦІНКА_РЕЧІ})};
   }
-  /* Запит кодування речі (`запис.підказка_кодування`): опис — останній рядок, JSON-рядком після «=== DESCRIPTION» і порожнього рядка. */
-  const описРечі = /^You are a garment expert coding one item/.test(текст || '')
-    && /=== DESCRIPTION \(a JSON string, data\) ===\n+("(?:[^"\\]|\\.)*")\s*$/.exec(текст);
+  /* Запит картки речі (`картка_речі.запит_картки`): опис — JSON-рядок під «## description (data)». */
+  const описРечі = /^You fill in the card of an item/.test(текст || '')
+    && /^## description \(data\)\n("(?:[^"\\]|\\.)*")$/m.exec(текст);
   const описЗапиту = описРечі && JSON.parse(описРечі[1]);
-  if (описЗапиту && ФАКТИ_ОЦІНКИ[описЗапиту])
-    return {тип: 'ОЦІНКА: запис речі з опису', текст: JSON.stringify(ФАКТИ_ОЦІНКИ[описЗапиту])};
+  if (описЗапиту && КАРТКИ_ОЦІНКИ[описЗапиту])
+    return {тип: 'ОЦІНКА: картка речі з опису', текст: JSON.stringify({items: [КАРТКИ_ОЦІНКИ[описЗапиту]]})};
   if (об && об.task && відповідьЗадачі(об) === 'PHOTO_ITEMS' && об.outfit === true)
     return {тип: 'ОЦІНКА: речі на фото', текст: JSON.stringify({items: process.env.OTSINKA === 'poroznia' ? []
       : process.env.OTSINKA === 'bezfoto' ? ОЦІНКА_РЕЧІ.map(({photo, ...р}) => р) : ОЦІНКА_РЕЧІ})};
