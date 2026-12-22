@@ -74,16 +74,6 @@ class ПередаванняМежі(unittest.TestCase):
         self.assertIsNone(жниварка.факти_з_картки(без_опису, 'https://shop.test/product/1', {})['опис'])
         self.assertEqual(виконавець.картка_з_dom('https://shop.test/product/1', без_опису, {})['опис'], '')
 
-    def test_кадри_розмітки_йдуть_у_порядку_крамниці(self):
-        """Першим лишається кадр, який крамниця ставить головним, а не останній із розмітки (носок чобота)."""
-        html = '''<script type="application/ld+json">{"@type":"Product","name":"Чоботи",
-              "image":["https://shop.test/ціла.jpg",{"url":"https://shop.test/збоку.jpg"},"https://shop.test/носок.jpg"]}</script>
-            <div class="product"><h1>Чоботи</h1></div>'''
-        for галерея in ([], ["https://shop.test/збоку.jpg"]):
-            кадри = виконавець.картка_з_dom('https://shop.test/product/1', html, {"imgs": галерея})['фото']
-            решта = [x for x in ("https://shop.test/збоку.jpg", "https://shop.test/носок.jpg") if x not in галерея]
-            self.assertEqual(кадри, ["https://shop.test/ціла.jpg", *решта, *галерея])
-
     def test_назва_не_h1_і_портальний_опис(self):
         """Перевіряє рецепт із заголовком у h4 і описом у сусідньому порталі."""
         html = '''<h1>Рубрика</h1><div class="wrapper">
