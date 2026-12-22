@@ -317,8 +317,8 @@ def _вхід(ім, підготувати_основи, з_записом=False
     if ім != "set_palette" or not підготувати_основи:
         return вхід
     підготовка = {"type": "boolean", "const": True, "description":
-                  "If she asks for a base and no base IDs are listed, send true without base. "
-                  "Include gamut if she also picked a gamut. The app will list base IDs for the same turn."}
+                  "If she asks for a base and no bases are listed, or asks for a base in a different gamut, "
+                  "send true without base. Include gamut if she picked one. The app will list base IDs for this turn."}
     return {**вхід, "properties": {**вхід["properties"], "prepare_base": підготовка}}
 
 
@@ -482,8 +482,8 @@ def для_ядра(d):
             ід.setdefault(ім, {})[арг] = [з[поля["id"]] for з in _перелік(d, перелік)
                                           if частина is None or з.get(поля.get("part")) == частина]
     палітра = _перелік(d, "palette_options")
-    частини = [о.get("частина") for о in палітра]
-    підготувати_основи = "gamut" in частини and "base" not in частини
+    підготовлено = isinstance(d, dict) and d.get("палітра_підготовлена") is True
+    підготувати_основи = not підготовлено and any(о.get("частина") == "gamut" for о in палітра)
     # ід речі образу на екрані → ід речі в каталозі: модель бачить лише перший, суд ядра бере річ за другим
     речі_екрана = {}
     for з in _перелік(d, "looks_on_screen"):
@@ -495,6 +495,7 @@ def для_ядра(d):
     # знайдене пошуком, що вона бачить: ід у переліку — номер у результаті пошуку, `річ` — ід запису каталогу
     речі_знайденого = {з["ід"]: з["річ"] for з in _перелік(d, "found_items") if isinstance(з.get("річ"), str) and з["річ"]}
     return {"перелік": list(коди_для_промпту(підготувати_основи=підготувати_основи)[1:]),
+            "палітра_підготовлена": підготовлено,
             "схема": схема_виклику(підготувати_основи=підготувати_основи, з_записом=True),
             "переліки": переліки_промпту(d), "ід": ід, "речі_екрана": речі_екрана,
             "речі_знайденого": речі_знайденого}
