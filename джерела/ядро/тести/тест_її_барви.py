@@ -5,7 +5,7 @@
 import copy
 import unittest
 
-from ядро import її_барви, кольори_схеми as кс
+from ядро import її_барви
 from ядро.палітра_дня import портрет_і_палітра
 from ядро.поняття import Ситуація, Факт
 from ядро.тести.тест_одне_вікно import ПРОФІЛЬ_ГЛИБОКИЙ
@@ -28,7 +28,7 @@ class ПравилаВОдномуМісці(unittest.TestCase):
     def test_правила_названі_тут(self):
         self.assertEqual(set(її_барви.ПРАВИЛА.values()),
                          {"K-COND-02", "K-TIME-01", "R-CHEV-04", "R-CHEV-12", "R-MUA-02", "R-MUN-05",
-                          "R-PC-04", "K-PAL-09"})
+                          "R-PC-04", "K-PAL-09", "R-CHEV-15"})
 
 
 class ПідтонКлючОчі(unittest.TestCase):
@@ -138,11 +138,12 @@ class ПортретБезСезону(unittest.TestCase):
 
 class БезхромнаРіч(unittest.TestCase):
     def test_R_CHEV_04_безбарвна_річ_відтінку_не_кидає(self):
-        self.assertFalse(її_барви.кидає_відтінок(кс.Нейтраль("так", None)))
+        for код in ("white", "light_gray", "medium_gray", "dark_gray", "black"):
+            self.assertFalse(її_барви.кидає_відтінок(код), код)
 
     def test_R_CHEV_04_іменна_нейтраль_з_родиною_кидає(self):
-        self.assertTrue(її_барви.кидає_відтінок(кс.Нейтраль("так", "тепла")))
-        self.assertTrue(її_барви.кидає_відтінок(кс.Нейтраль(None, None)))
+        for код in ("light_grayish_yellowish_brown", "dark_blue", "yellowish_white", "vivid_red"):
+            self.assertTrue(її_барви.кидає_відтінок(код), код)
 
 
 class ЯсністьРис(unittest.TestCase):
