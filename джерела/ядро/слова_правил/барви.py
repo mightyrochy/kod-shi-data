@@ -101,6 +101,6 @@ def _чужа_біля_обличчя(дія):
 
 ПОЗНАЧКИ = (
     Позначка("K-PAL-09", "colour outside her palette", _чужа_біля_обличчя(None)),
-    Позначка("K-PAL-09", "colour outside her palette, tints her face more strongly", _чужа_біля_обличчя("дужче")),
-    Позначка("K-PAL-09", "colour outside her palette, tints her face more weakly", _чужа_біля_обличчя("м'якше")),
+    Позначка("K-PAL-09", "off-palette colour, tints her face more", _чужа_біля_обличчя("дужче")),
+    Позначка("K-PAL-09", "off-palette colour, tints her face less", _чужа_біля_обличчя("м'якше")),
 )

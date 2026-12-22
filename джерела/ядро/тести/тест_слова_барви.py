@@ -84,7 +84,7 @@ class СловаБарв(unittest.TestCase):
             return запит._рядок(1, _річ(слот, чужа), {"за": None}, день)["notes"]
 
         позначка, = позначки(_день(риси=М_ЯКЕ), "верх")
-        self.assertTrue(позначка.startswith("colour outside her palette"), позначка)
+        self.assertIn(позначка, {п.текст for п in барви.ПОЗНАЧКИ})
         self.assertEqual(позначки(_день(риси=М_ЯКЕ), "низ"), [])
         self.assertEqual(позначки(_день(), "верх"), [])
 
@@ -101,8 +101,8 @@ class СловаБарв(unittest.TestCase):
             к for к in ВІДТІНКИ if вирок_вікон(_річ("верх", к), вікна_ситуації(день.ситуація)) == "ні"
             and забарвлює_обличчя(_річ("верх", к), риси) == дія))) for дія in ("дужче", "м'якше", None)}
         self.assertEqual(тексти, {
-            "дужче": ["colour outside her palette, tints her face more strongly"],
-            "м'якше": ["colour outside her palette, tints her face more weakly"],
+            "дужче": ["off-palette colour, tints her face more"],
+            "м'якше": ["off-palette colour, tints her face less"],
             None: ["colour outside her palette"]})
         self.assertEqual(забарвлює_обличчя(_річ("верх", "vivid_red"), None), "дужче", "без шкіри — за насиченістю")
 
