@@ -28,7 +28,7 @@ if __name__=='__main__':
             if х['кадри'] and л.get(х['місце'],0)<х['треба']: л[х['місце']]=л.get(х['місце'],0)+1; бер.append(х)
         з=[]
         for о in 'hs':
-            Р.run.м=о; t=time.time(); з+=[(х,о,т) for х,т in zip(бер,e.map(lambda х:зробити(х,о),бер))]; print(о,time.time()-t)
+            Р.run.м=о; t=time.time(); з+=[(х,о,т) for х,т in zip(бер,e.map(lambda х,о=о:зробити(х,о),бер))]; print(о,time.time()-t)
         Р.run.м='h'; list(e.map(коди,з))
     r=random.Random(29); ключ={}; вих=[]
     for х in бер:

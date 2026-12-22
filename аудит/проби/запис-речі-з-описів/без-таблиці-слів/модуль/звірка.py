@@ -1,7 +1,7 @@
 """Записи готового модуля проти еталонів двох вибірок: читаємо поля запису, як правило, а не відповідь моделі."""
 import sys,json
 from collections import Counter,defaultdict
-from прогін import *
+from прогін import О,ТУТ,ф
 import озн,повна
 from ядро import запис as З
 def L(x): return x if isinstance(x,list) else [x]
@@ -11,7 +11,7 @@ def зі_запису(з,ключ):
     сире=к[п]; м=з['місце']
     v,_e=З.поле_факту(п,сире,м)
     if п=='register' or ч and isinstance(v,(list,tuple)): return сире,[x.get(ч or 'style') for x in v if isinstance(x,dict)]
-    if ч: v=v.get(ч) if isinstance(v,dict) else None; 
+    if ч: v=v.get(ч) if isinstance(v,dict) else None
     if isinstance(v,dict) and З.НЕ_ПЕВНИЙ in v: v=list(v[З.НЕ_ПЕВНИЙ])
     f=З.ПОЛЯ[п]['значення']; f=f['частини'][ч] if ч else f
     if isinstance(v,str) and '–' in v: a,b=v.split('–'); v=f['коди'][f['коди'].index(a):f['коди'].index(b)+1]
@@ -32,7 +32,7 @@ if __name__=='__main__':
     Е=json.load(open(О/'еталон.json'))
     for i,e in Е.items():
         for ш,ск,_ in озн.П:
-            м=[k for k,_ in озн.межі(ш)]; nm=lambda X:{('—' if x==0 else '?' if x=='?' else м[x-1]) for x in X}; v=e[озн.ключ(ш)]
+            м=[k for k,_ in озн.межі(ш)]; nm=lambda X,м=м:{('—' if x==0 else '?' if x=='?' else м[x-1]) for x in X}; v=e[озн.ключ(ш)]
             рахуй(i,озн.ключ(ш),nm(v['ok'])|nm(v['must']) if ск=='any' else nm(v),nm(v['must']) if ск=='any' else ())
     for i,e in json.load(open(О/'мітка2/еталон.json')).items():
         for k,ет in e.items():

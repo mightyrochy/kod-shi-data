@@ -10,7 +10,7 @@ for a in sys.argv[1].split(','):
             if not o: Т['ЗБІЙ']['x']+=1; continue
             for ш,ск,_ in озн.П:
                 м=[k for k,_ in озн.межі(ш)]; e=Е[i][озн.ключ(ш)]
-                nm=lambda L:{('—' if x==0 else '?' if x=='?' else м[x-1]) for x in L}
+                nm=lambda L,м=м:{('—' if x==0 else '?' if x=='?' else м[x-1]) for x in L}
                 в=o[ш]; дано={x for x in в if x!='—' and not x.startswith('?')}
                 if ск=='any':
                     must,ok=nm(e['must']),nm(e['ok'])|nm(e['must'])

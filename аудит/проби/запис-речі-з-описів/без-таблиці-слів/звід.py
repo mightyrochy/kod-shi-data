@@ -10,7 +10,7 @@ for a in 'VKCP':
         м=[k for k,_ in озн.межі(ш)]; c=Counter()
         for i in I:
             if not діє(ш.split('.')[0],озн.Н[i]['місце']) or ш=='stride_room' and озн.Н[i]['місце'] not in('низ','сукня'): continue
-            e=Е[i][озн.ключ(ш)]; nm=lambda L:{('—' if x==0 else '?' if x=='?' else м[x-1]) for x in L}
+            e=Е[i][озн.ключ(ш)]; nm=lambda L,м=м:{('—' if x==0 else '?' if x=='?' else м[x-1]) for x in L}
             for n in (1,2):
                 в=озн.крок((i,a,n))[ш]; д={x for x in в if x!='—' and not x.startswith('?')}
                 ok=nm(e['ok'])|nm(e['must']) if ск=='any' else nm(e); нема=ok&{'—','?'}; зн=ok-{'—','?'}
