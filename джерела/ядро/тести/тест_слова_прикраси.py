@@ -7,14 +7,16 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
 
 from ядро import під_день, слова_правил  # noqa: E402
-from ядро.поняття import Річ, Факт  # noqa: E402
+from ядро.поняття import НЕ_ПЕВНИЙ, Річ, Факт  # noqa: E402
 from ядро.тести.ситуації import ситуація  # noqa: E402
 
 _ЧАСТИНА = {с.код for с in слова_правил.ЧАСТИНИ["прикраси"].СЛОВА}
 
 
 def _річ(слот, **код):
-    return Річ(ід=f"{слот}-{sorted(код.items())}", слот=слот, код={п: Факт(в, "крамниця") for п, в in код.items()})
+    """Кілька можливих кодів — кортеж: так їх читає `річ.читати` («не певний» з межами)."""
+    return Річ(ід=f"{слот}-{sorted(код.items())}", слот=слот, код={
+        п: Факт(НЕ_ПЕВНИЙ, "крамниця", межі=в) if isinstance(в, tuple) else Факт(в, "крамниця") for п, в in код.items()})
 
 
 def _день(ключ="ж3", план=None, **сказала):
@@ -44,7 +46,7 @@ class СловаПрикрас(unittest.TestCase):
     def test_два_тони_металу(self):
         self.assertIn("K-CRA-07", _коди(_день(), КОЛЬЄ, СЕРЕЖКИ))
         self.assertNotIn("K-CRA-07", _коди(_день(), КОЛЬЄ, _річ("сережки", metal_tone="yellow")))
-        self.assertNotIn("K-CRA-07", _коди(_день(), КОЛЬЄ, _річ("сережки", metal_tone={"не_певний": ["white", "rose"]})))
+        self.assertNotIn("K-CRA-07", _коди(_день(), КОЛЬЄ, _річ("сережки", metal_tone=("white", "rose"))))
         self.assertNotIn("K-CRA-07", _коди(_день(), КОЛЬЄ, _річ("сережки")), "тон невідомий")
 
     def test_кольє_й_виріз(self):
