@@ -72,6 +72,9 @@ class СловаМатеріалів(unittest.TestCase):
         self.assertNotIn("K-OUT-18", _коди(self.мороз, пальто("б", 50), вид="опис"))
         self.assertNotIn("K-OUT-18", _коди(self.мороз, пальто("б", вид="jacket"), вид="опис"))
         self.assertNotIn("K-OUT-18", _коди(self.мороз, пальто("б", частка=None), вид="опис"), "частки не названо")
+        for частка, є in (("невідомо", False), ({"не_певний": [50, 100]}, False), ({"не_певний": [70, 100]}, True)):
+            with self.subTest(частка=частка):
+                self.assertEqual("K-OUT-18" in _коди(self.мороз, пальто("б", частка), вид="опис"), є)
 
     def test_чиста_обробка_на_робочий_чи_ошатний_день(self):
         self.assertIn("T3-17", _коди(self.мороз))
