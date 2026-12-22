@@ -11,7 +11,7 @@ from ядро.слова_правил import нагода
 from ядро.тести.тест_н2 import _запис
 
 ФІКСТУРА = json.loads(Path(__file__).with_name("фікстури").joinpath("корпус_ґ_6921.json").read_text(encoding="utf-8"))
-СПІЛЬНІ = {"K-COMP-02", "K-CRA-03", "K-VAR-01"}
+СПІЛЬНІ = {"K-COMP-02", "K-CRA-03", "K-VAR-01", "K-INT-04"}
 
 
 def _річ(слот, вид, *реєстри, **код):
@@ -46,11 +46,25 @@ class СловаНагоди(unittest.TestCase):
 
     def test_нейтральному_й_гладкому_просить_джерело_інтересу_але_не_тихому_дню(self):
         def слово(день):
-            return [п["rule"] for п in слова_правил.для("складання", день, ПУЛ) if "neutral and smooth" in п["rule"]]
+            return [п["rule"] for вид in ("складання", "ремонт") for п in слова_правил.для(вид, день, ПУЛ)
+                    if п["id"] == "K-INT-04"]
 
-        речення, = слово(_день())
-        self.assertIn("unless she wants plain", речення)
+        складання, ремонт = слово(_день())
+        self.assertEqual(складання, ремонт)
+        self.assertIn("fashion-forward two, one being shape or register", складання)
         self.assertEqual(слово(_день(мета="conceal")), [])
+
+    def test_образ_із_джерелом_інтересу_про_нього_не_чує(self):
+        """K-INT-04 — мінімум: рисунок, рельєф, барва чи оздоба в одязі вже є ним; сміливому наміру треба двох."""
+        верх, низ = (_річ(с, в, print="none", surface_prominence="none") for с, в in (("верх", "shirt"), ("низ", "trousers")))
+        рубчик = _річ("низ", "skirt", surface_prominence="distinct")
+        мереживо = _річ("верх", "blouse", details=[{"what": "lace"}])
+        for речі, є in (((верх, низ), True), ((верх, рубчик), False), ((мереживо, низ), False),
+                        ((верх, низ, мереживо), True), ((_річ("взуття", "boots"),), False)):
+            with self.subTest([р.ід for р in речі]):
+                self.assertEqual("K-INT-04" in _коди(_день(), *речі, вид="ремонт"), є)
+        сміливий = _день(намір=(Факт("fashion_forward", "форма"),))
+        self.assertIn("K-INT-04", _коди(сміливий, верх, рубчик, вид="ремонт"))
 
     def test_спільні_мовчать_коли_нема_про_що(self):
         одна = (_річ("сукня", "dress", "classic"),)

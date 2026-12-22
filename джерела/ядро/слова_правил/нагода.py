@@ -1,18 +1,22 @@
 """Її стиль і нагода: слова тем 3–6, 12 і 13 корпусу, які кодом не рахуються (#6730).
 
 Спільне для кожного образу — три речення: один задум із ведучим стилем (K-COMP-02; у ньому ж K-CRA-02, K-REG-01, K-KOH-04 і
-т3 §8), один жест носіння (K-CRA-03) і різні образи з вибором саме для неї (K-VAR-01; у ньому ж K-SYS-09 і K-INT-04).
+т3 §8), один жест носіння (K-CRA-03) і різні образи з вибором саме для неї (K-VAR-01; у ньому ж K-SYS-09). Мінімум
+інтересу (K-INT-04) — коли вона не просить тихого, а образ може лишитися без жодного джерела.
 Решта приходить лише того дня, про який говорить: рідкісна подія, дрес-код, танці, стиль чи намір, які вона назвала сама.
 Події, перевірок чи ключів заради рідкісного дня код не заводить: звичай знає стилістка, а слово нагадує межу.
 
 Чого тут нема: слів про три слова її профілю (т6 §1.3, §4.7) і про «не хочу виглядати як…» (т6 §1.5a) — такого поля нема;
 K-REG-03 — довіра до стилю стоїть у рядку речі; K-REG-04 (мода без джерела) — у «Чесній мові картки» (`картка.py`); т6 §3.5 про
 контрастні риси — міри контрасту корпус не дає, а яскравий макіяж веде `барви.py`."""
+from ..барви_складу import відтінки
+from ..величини.третя_річ import інтерес_речі
 from ..відтінки import ВІДТІНКИ
-from ..кольори_схеми import гама_коду, світлота_коду
+from ..кольори_схеми import гама_коду, нейтраль_коду, світлота_коду
 from ..правила_речі.рух import танцює
 from ..правила_речі.реєстри import реєстри_запису
 from ..правила_речі.основа import кандидати, смуга, щаблі
+from ..фактура import рельєф
 from . import ВИБІР, ОПИС, РЕМОНТ, СКЛАДАННЯ, Позначка, Слово
 from .барви import _помітний_макіяж
 from .умови import _значення, будь, є, місце_дня, нагода, назвала_стиль, не, сказала, тихо, усі
@@ -33,6 +37,22 @@ def _різні_стилі(_д, речі):
     """Чи є дві речі з певними стилями, які не мають спільного."""
     стилі = {frozenset(с) for р in речі if (с := _реєстри(р))}
     return any(а.isdisjoint(б) for а in стилі for б in стилі)
+
+
+def _має_інтерес(річ):
+    """K-INT-04: оздоба, рисунок, рельєф чи барва, що не нейтраль. Чого запис не каже, за джерело не беремо."""
+    return (інтерес_речі(річ) == "так" or any(п != "none" for п in кандидати(річ, "print"))
+            or рельєф(річ) == "рельєфне" or any(нейтраль_коду(к).роль == "ні" for к in відтінки(річ)))
+
+
+def _без_інтересу(_д, речі):
+    """Чи може образ із цих речей лишитися без джерела інтересу: на кожному місці одягу є річ без нього. У складеному
+    образі річ на місці одна, тож це каже, що джерела в одязі нема зовсім."""
+    місця = {}
+    for р in речі:
+        if р.слот in _ОДЯГ:
+            місця[р.слот] = місця.get(р.слот) or not _має_інтерес(р)
+    return bool(місця) and all(місця.values())
 
 
 def _вечір(д, _речі):
@@ -123,10 +143,13 @@ def _блиск_удень(д, річ):
           "Give one wearing gesture the pieces allow (front tuck, pushed sleeves, open collar) in worn.words; never three.",
           є(("верх", "верхній_шар"), "kind", *_ЗАПРАВЛЯЮТЬ)),
     Слово("K-VAR-01",
-          "Looks must differ in silhouette, colour idea or mood, not by a bag. Each needs one choice from her words, colouring or "
-          "goal, not neutrals plus an accent anyone gets. If all is neutral and smooth, add texture, shape, trim or a gesture, "
-          "unless she wants plain.",
+          "Looks differ in silhouette, colour idea or mood, not by a bag. Each has one choice from her words, colouring or "
+          "goal, not just neutrals plus an accent.",
           не(тихо), (СКЛАДАННЯ,)),
+    Слово("K-INT-04",
+          "A look needs interest: texture, shape, colour, craft, register, accessory, gesture; fashion-forward two, one "
+          "being shape or register.",
+          усі(не(тихо), будь(сказала("намір", *_СМІЛИВІ), _без_інтересу)), (СКЛАДАННЯ, РЕМОНТ)),
     Слово("K-COMP-07",
           "She wants a quiet look. A proven formula (one-colour column in varied texture, neutrals with one calm accent) is only "
           "a start: adapt it to her and her day and check it is not bland.",
