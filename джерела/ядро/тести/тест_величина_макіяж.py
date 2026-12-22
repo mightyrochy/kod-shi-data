@@ -3,7 +3,7 @@ import json
 from dataclasses import replace
 from unittest import TestCase
 
-from колір_простір_перетворення import hx
+from ядро.вимір_кольору import hx
 from ядро import величини, запит, картка, пул, розбір, суд, під_день
 from ядро.поняття import Ситуація, Факт
 from ядро.тести.тест_н2 import _запис, _збір

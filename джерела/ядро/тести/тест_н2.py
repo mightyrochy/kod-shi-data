@@ -3,10 +3,10 @@ from collections import Counter
 from copy import deepcopy
 from dataclasses import replace
 from pathlib import Path
-from shutil import copyfile
 from tempfile import TemporaryDirectory
 from unittest import TestCase
 from unittest.mock import patch
+import gzip
 import json
 import re
 
@@ -66,7 +66,7 @@ def _колір_запису(слот, lab, **код):
 
 def _вікно_слова(lab):
     """Записане колірне вікно фікстури з точними координатами її зразка."""
-    from колір_простір_перетворення import lch
+    from ядро.вимір_кольору import lch
     from колір_річ import опора_вікна
 
     L, C, h = lch(lab)
@@ -158,7 +158,7 @@ class ПалітраУШтатномуЗапуску(TestCase):
     @patch.dict(пул.ДОБІР, {"підлога": None})   # міряє клас на повному виді, не зріз виду підлогою
     def test_прикраси_для_волосся_дістають_клас_кольору(self):
         """Прикраси у своєму слоті потрапляють у пул понад підлогу й дістають клас кольору для схеми дня."""
-        from колір_простір_перетворення import hx
+        from ядро.вимір_кольору import hx
 
         мітки = {"опис": "Обруч", "місце": "волосся", "джерело_місця": "код", "код": {"kind": "hairband"}}
         основа = {"база_тип": "нейтраль", "база_hex": "#74704c"}
@@ -572,7 +572,7 @@ class ПередачаСуду(TestCase):
         self.assertFalse(суд.потребує_ремонту(лише_утримані))
 
     def test_крок_редагування_бере_тепло_складу_з_величини(self):
-        from колір_простір_перетворення import hx
+        from ядро.вимір_кольору import hx
         from ядро.величини.тепло import тепло
 
         дані = (
@@ -791,10 +791,14 @@ class ЗаписІПул(TestCase):
         import таблиця_збирання
         from ядро.записи_речей import вкласти
 
-        архів = _ДЖЕРЕЛА.parent / "каталог_повний.xml.gz"
+        # Речі, які тести називають поіменно, — записані: жнива щотижня міняють і знімають речі живого каталогу
+        записані = (_ДЖЕРЕЛА / "ядро/тести/фікстури/речі_каталогу_н2.xml").read_text(encoding="utf-8")
+        записані = {м[1]: м[0] for м in re.finditer(r'<offer\b[^>]*\bid="([^"]+)".*?</offer>', записані, re.S)}
+        живі = gzip.decompress((_ДЖЕРЕЛА.parent / "каталог_повний.xml.gz").read_bytes()).decode("utf-8")
+        живі = re.sub(r'<offer\b[^>]*\bid="([^"]+)".*?</offer>', lambda м: "" if м[1] in записані else м[0], живі, flags=re.S)
         with TemporaryDirectory() as тека:
-            copyfile(архів, Path(тека) / архів.name)
-            xml = Path(тека) / архів.stem
+            xml = Path(тека) / "каталог_повний.xml"
+            xml.write_text(живі.replace("</offers>", "\n".join(записані.values()) + "</offers>"), encoding="utf-8")
             шлях = фід_каталог.каталог_на_диску(str(xml))
             таблиця = таблиця_збирання.зібрати(шлях, str(_ДЖЕРЕЛА))
             офери = фід_розбір.офери_фіду(шлях)
