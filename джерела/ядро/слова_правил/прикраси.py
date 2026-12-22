@@ -76,10 +76,10 @@ _СОНЯЧНИЙ_ЧИ_ОШАТНИЙ = будь(
 
 
 СЛОВА = (
-    # K-ACC-01 з K-ACC-08 і K-SIL-06: «навіщо цей аксесуар».
+    # K-ACC-01 з K-ACC-08: «навіщо цей аксесуар». Масштаб проти решти деталей — K-SIL-06, `матеріали`.
     Слово("K-ACC-01",
           "Jewellery, scarf or belt has a job: give each outfit the one it lacks (colour by the face, waist line, focus, "
-          "warmth), in scale with print, bag and knit; none if none is lacking.",
+          "warmth); none if none is lacking.",
           є((*_ПРИКРАСИ, "пояс", "шарф")), (СКЛАДАННЯ, РЕМОНТ)),
     Слово("K-CRA-07",
           "Repeat one metal tone on buckle, bag hardware and jewellery, or mix two with each repeated; a stray one looks "

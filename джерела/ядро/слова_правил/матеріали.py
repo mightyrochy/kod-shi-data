@@ -8,6 +8,7 @@ from ..запис import _основа
 from ..палітра_рисунка import _НА_ВИДУ_ПЛОЩІ, домінанта, колір_її, контраст_її, різкіший_за_неї
 from ..правила_речі import основа
 from ..рисунок import Рисунок, спостереження
+from ..річ import носії
 from . import ВИБІР, РЕМОНТ, СКЛАДАННЯ, Позначка, Слово, умови
 
 # Тканини, які читаються зимовими (K-MAT-03); літня — льон.
@@ -55,6 +56,12 @@ def _ошатний_чи_робочий(д, речі):
     if умови.нагода("work", "job_interview")(д, речі):
         return True
     return any(основа.щаблі(смуга)[0] >= НОМЕР["smart"] for _, смуга in під_день.смуги_нагоди(д))
+
+
+def _великі_деталі(_д, речі):
+    """K-SIL-06: серед речей є груба фактура чи великий рисунок — є що порівняти з рештою деталей."""
+    return any(фактура.рельєф(ч) == "рельєфне" or "large" in основа.кандидати(ч, "print", "scale")
+               for р in речі for ч in носії(р))
 
 
 def _тиха_схема(д, речі):
@@ -116,6 +123,10 @@ def _різкий_рисунок(д, річ):
           "not a cutoff.", _два_пальта),
     Слово("T3-17", "Prefer clean finish, matte or deep surface and simple construction seen in the description. Never "
           "call a piece expensive or cheap.", _ошатний_чи_робочий),
+    # K-SIL-06 з K-SYS-08, п.16: рисунок, вага аксесуара й грубість фактури — проти решти видимих деталей.
+    Слово("K-SIL-06", "Weigh print size, the mass of a bag or jewellery and the coarseness of a knit, pile or quilting "
+          "against the other visible details: they should relate in scale, or one should lead on purpose.",
+          _великі_деталі),
     Слово("K-COMP-06", "When colour stays quiet, add interest through one clearly different texture, smooth against "
           "raised, before another colour or print.", _тиха_схема),
     Слово("T6-3.4a", "She refused a print: for interest use two or three solid colour blocks from her palette "
