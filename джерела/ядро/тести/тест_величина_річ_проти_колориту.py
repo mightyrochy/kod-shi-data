@@ -6,7 +6,7 @@ import copy
 from dataclasses import replace
 from unittest import TestCase
 
-from колір_простір_перетворення import lab_з_lch
+from ядро.вимір_кольору import lab_з_lch
 
 from ядро import покупка, ситуація, суд
 from ядро.величини import річ_проти_колориту
