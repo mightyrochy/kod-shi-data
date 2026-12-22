@@ -5,7 +5,7 @@ import json
 import math
 from pathlib import Path
 
-from .поняття import Збій, НЕВІДОМО, НЕ_ПЕВНИЙ, Річ, Факт
+from .поняття import Збій, НЕВІДОМО, НЕ_ПЕВНИЙ, НЕ_СТОСУЄТЬСЯ, Річ, Факт
 from .запис import діє
 from .рисунок import мотив
 
@@ -489,7 +489,11 @@ def запис_фото(р):
         запис.pop("опис", None)
         for field in ("colour", "colour_name", "colour_placements", "colour_regions", "colour_evidence"):
             код.pop(field, None)
-    запис.update(місце=слот, код=код)
+    # «не стосується» — не факт про річ: судові й стилістці таку клітинку не передають, і в частині комплекту теж.
+    if isinstance(код.get("parts"), list):
+        код["parts"] = [{п: в for п, в in ч.items() if в != НЕ_СТОСУЄТЬСЯ} if isinstance(ч, dict) else ч
+                        for ч in код["parts"]]
+    запис.update(місце=слот, код={п: в for п, в in код.items() if в != НЕ_СТОСУЄТЬСЯ})
     return запис
 
 
