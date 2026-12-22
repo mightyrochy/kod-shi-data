@@ -5312,15 +5312,20 @@ async function звіритиРедакціюВидалення(){
       тест("Список «Мої речі» йде в розмову назвою й кодами; не прочитаний — невідомий",
            Array.isArray(шафа) && шафа.every(р => "name" in р && !("photo" in р) && !("image" in р)) && безШафи === null,
            [шафа, безШафи]);
-      /* #6618: судові (`judge_item.found_items`) йде перелік лише ОСТАННЬОГО пошуку */
+      /* #6978: образ вона збирає по речі, тож наступний пошук не забирає карток попереднього: вони кличуться як `pN`,
+         тим самим ід, що в історії розмови; номери «Варіант N» — лише останнього пошуку */
       const знайдене = async () => (await w.eval("екранРозмовиЯдраП")()).знайдене.map(в => [в.ід, в.річ]);
       const післяПошуку = await знайдене(), чат = w.eval("ЧАТ_П");
-      чат.push({хто: 'ші', текст: 'Нема.', тема: чат.at(-1).тема, інструмент: {tool: 'find_item', done: true, варіанти: []}});
-      const післяПорожнього = await знайдене();
+      чат.push({хто: 'ші', текст: 'Ось.', тема: чат.at(-1).тема, інструмент: {tool: 'find_item', done: true,
+        варіанти: [{id: "ж-тест-3@fixture.invalid", назва: "Джинси", ціна: 700, номер: 1}]}});
+      const післяНового = await знайдене();
+      const уСтрічці = w.eval("історіяДіалогуП(ЧАТ_П)").flatMap(р => (р.результат?.items || []).map(т => [т.number, т.id]));
       чат.pop();
-      тест("знайдене для суду — речі останнього пошуку; порожній останній пошук дає порожній перелік, а не речі давнішого",
-           JSON.stringify(післяПошуку) === JSON.stringify([["1", ідК[0]], ["2", ідК[1]]]) && !післяПорожнього.length,
-           [післяПошуку, післяПорожнього]);
+      тест("наступний пошук не забирає карток попереднього: вони лишаються за тим самим ід, що в історії розмови",
+           JSON.stringify(післяПошуку) === JSON.stringify([["1", ідК[0]], ["2", ідК[1]]])
+           && JSON.stringify(післяНового) === JSON.stringify([["1", "ж-тест-3@fixture.invalid"], ["p1", ідК[0]], ["p2", ідК[1]]])
+           && JSON.stringify(уСтрічці.slice(-3)) === JSON.stringify([[1, "p1"], [2, "p2"], [1, undefined]]),
+           [післяПошуку, післяНового, уСтрічці]);
       await w.MirrorRoom.openScreen("rack-found");
       const взятиК=(await w.Rack.chatActions()).find(д=>д.назва.startsWith("Порівняти · Варіант 2"));
       const вибірК=await w.Rack.runAction(взятиК?.ід);
@@ -5363,9 +5368,9 @@ async function звіритиРедакціюВидалення(){
            && JSON.stringify(речіШ.map(х => х.catalogue_position)) === JSON.stringify(номериШ)
            && рШ.варіанти.length + (рШ.решта || []).length === каталогШ.length, [номериШ, речіШ.length, (рШ.решта || []).length]);
       const історіяШ = JSON.parse(w.eval("JSON.stringify(історіяДіалогуП(ЧАТ_П))")).slice(-4);
-      тест("після двох широких пошуків у розмову йдуть лише показані картки: номер, назва, ціна",
+      тест("після двох широких пошуків у розмову йдуть лише показані картки: номер, назва, ціна й ід, за яким їх кличуть",
            історіяШ.filter(р => р.результат).every(р => р.результат.items.length === номериШ.length
-             && р.результат.items.every(і => Object.keys(і).sort().join() === "name,number,price"))
+             && р.результат.items.every(і => Object.keys(і).filter(к => к !== "id").sort().join() === "name,number,price"))
            && JSON.stringify(історіяШ).length < 3000, JSON.stringify(історіяШ).length);
       {
         const зКаталогу = w.MirrorIndex.get;
@@ -5409,11 +5414,13 @@ async function звіритиРедакціюВидалення(){
            && !!картки()[0].querySelector("img") && !/Варіант/.test(картки()[0].textContent), [останні(), бульбашки().at(-1).textContent]);
       const знайденеП = (await w.eval("екранРозмовиЯдраП")()).знайдене.map(в => [в.ід, в.річ]);
       const історіяП = JSON.parse(w.eval("JSON.stringify(історіяДіалогуП(ЧАТ_П))")).at(-1);
-      тест("#6803: номери пошуку не зсунулись, картка поради — `p1` у `found_items` і в історії",
-           JSON.stringify(знайденеП) === JSON.stringify([["1", "ж-тест-3@fixture.invalid"], ["p1", "ж-пара@fixture.invalid"]])
-           && JSON.stringify(історіяП.результат.items) === JSON.stringify([{id: "p1", name: "Шарф бежевий Gepur", price: 690}])
+      const ідШ = знайденеП.at(-1)[0];
+      тест("#6803: номери пошуку не зсунулись, картка поради — `pN`, той самий у `found_items` і в історії",
+           JSON.stringify(знайденеП.filter(([ід]) => !ід.startsWith("p"))) === JSON.stringify([["1", "ж-тест-3@fixture.invalid"]])
+           && ідШ.startsWith("p") && знайденеП.at(-1)[1] === "ж-пара@fixture.invalid"
+           && JSON.stringify(історіяП.результат.items) === JSON.stringify([{id: ідШ, name: "Шарф бежевий Gepur", price: 690}])
            && w.Rack.found() !== null, [знайденеП, історіяП]);
-      відповіді.push(хідІ("judge_item", {found_items: ["p1"], for_day: false}), {reply: "Так, бери."});
+      відповіді.push(хідІ("judge_item", {found_items: [ідШ], for_day: false}), {reply: "Так, бери."});
       промпти.length = 0;
       $("чат-поле").value = "а цей шарф мені личить?"; await w.eval("слатиЧатП()");
       w._міст = містК;
