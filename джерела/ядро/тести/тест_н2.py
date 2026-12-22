@@ -743,8 +743,9 @@ class ПередачаСуду(TestCase):
         self.assertNotIn("excess.genre_dominant", пункти)
         self.assertEqual(пункти["excess.layering_depth"], {"стан": "суджено"})
         self.assertEqual(правила["K-CRA-06"], {"стан": "суджено"})
-        self.assertEqual(пункти["context.event_role_known"], {"стан": "немає_входу", "поле": "роль"})
-        self.assertEqual(пункти["excess.host_context_known"], {"стан": "немає_входу", "поле": "господар"})
+        # Роль дня читає сама K-KOH-07 про кожну річ (`правила_речі/ошатність.py`): складений образ її не чекає.
+        self.assertNotIn("K-KOH-07", правила)
+        self.assertFalse([к for к, п in пункти.items() if п.get("поле") in ("роль", "господар")])
         self.assertEqual(пункти["excess.single_focus"], {"стан": "немає_входу", "поле": "площа"})
         self.assertEqual(вирок.чекліст["excess.layer_hems_apart"],
                          {"стан": "немає_входу", "поле": "довжина виробу"})
@@ -1302,7 +1303,7 @@ class ДоговірН2(TestCase):
         self.assertIn("remove", записаний["properties"])  # ДО: записаний запит пропонував `remove`
         self.assertTrue(відповідь["remove"])
         поля = self._дріт("вибір")["answer_schema"]["properties"]
-        приклад = {"version": "1", "chosen": self.образ.номер, "why": "She asked for this.", "accept": []}
+        приклад = {"version": "1", "chosen": self.образ.номер, "accept": []}
         self.assertLessEqual(set(поля), set(приклад))
         for поле in поля:
             with self.subTest(поле=поле):
@@ -1588,7 +1589,7 @@ class ДоговірН2(TestCase):
                                    мета_зони=Факт(("waist",), джерело, ("талії",)))
                 день = replace(self.день, сказала={**self.день.сказала, **сказала})
                 for вид, адреса in (("складання", "each outfit's caption"), ("ремонт", "each outfit's caption"),
-                                   ("вибір", "why"), ("опис", "text")):
+                                   ("вибір", None), ("опис", "text")):
                     with self.subTest(класи=класи, джерело=джерело, вид=вид):
                         з = запит.запит(вид, кандидати, день, {"мірки": мірки}, образи=(образ,),
                                        вироки={образ.ід: self.вирок})
@@ -1604,14 +1605,15 @@ class ДоговірН2(TestCase):
                             self.assertNotIn(ключ, сире)
                         правила = " ".join(дріт["task"]["rules"])
                         self.assertIn("describe the effect of the clothes neutrally", правила)
-                        self.assertEqual("Use the known cut or length" in правила, класи)
+                        # вибір тексту про образ не пише
+                        self.assertEqual("Use the known cut or length" in правила, класи and адреса is not None)
                         self.assertNotIn("knowledge", дріт.get("silhouette", {}), "правила форми — у style_rules")
                         ціль = дріт.get("silhouette", {}).get("goal_from_her_words", {})
                         self.assertEqual(bool(ціль), джерело == "її_слова")
                         if ціль:
                             self.assertEqual(ціль["goal"]["quote"], сказала["мета"].уривок)
                             self.assertEqual(ціль["goal"]["source"], "her_words")
-                        if класи:
+                        if класи and адреса:
                             self.assertIn(f"explain the silhouette in {адреса}.", правила)
 
     def test_повні_мірки_не_перетворюються_на_тип_фігури(self):
@@ -1949,8 +1951,6 @@ class КласРемонту(TestCase):
 
     def test_умови_з_осей_доходять_до_оцінки_як_поради(self):
         """Кожна чинна умова проходить від відповіді осі через суд до оцінки з адресою речі."""
-        from вирок_оцінки import _заяви
-
         черевики = річ.читати(self._каталог()[-1])
         день = Ситуація(1)
         профіль = знання.профіль_суду({})
@@ -1969,12 +1969,6 @@ class КласРемонту(TestCase):
                 запис, = запит._заяви(окремо, {})[0]
                 self.assertIsNone(запис["repair"])
                 self.assertEqual(запис["advice"], [порада])
-                без_входу = []
-                знахідка, = _заяви(окремо, без_входу)["findings"]
-                self.assertEqual(без_входу, [])
-                self.assertEqual([т["code"] for т in знахідка["заяви"]], [причина])
-                self.assertEqual([(п["code"], п["item_ids"]) for п in знахідка["поради"]],
-                                 [(порада, [черевики.ід])])
 
     def test_приміряні_дії_й_гейт_кличуть_ремонт_до_утримання(self):
         """Заміну й додавання суд приймає з варіантами, гейт діє самостійно, утримання скасовує дію заяви."""

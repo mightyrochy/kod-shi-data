@@ -1958,7 +1958,7 @@
              "minimum": 1
             },
             "minItems": 1,
-            "description": "Numbers of her words this comes from (her numbered words in conversation)"
+            "description": "Numbers of her words this comes from"
            }
           },
           "required": [
@@ -2042,7 +2042,7 @@
              "minimum": 1
             },
             "minItems": 1,
-            "description": "Numbers of her words this comes from (her numbered words in conversation)"
+            "description": "Numbers of her words this comes from"
            }
           },
           "required": [
@@ -2076,7 +2076,7 @@
              "minimum": 1
             },
             "minItems": 1,
-            "description": "Numbers of her words this comes from (her numbered words in conversation)"
+            "description": "Numbers of her words this comes from"
            }
           },
           "required": [
@@ -2102,7 +2102,7 @@
              "minimum": 1
             },
             "minItems": 1,
-            "description": "Numbers of her words this comes from (her numbered words in conversation)"
+            "description": "Numbers of her words this comes from"
            },
            "max_cm": {
             "type": "number",
@@ -2136,7 +2136,7 @@
              "minimum": 1
             },
             "minItems": 1,
-            "description": "Numbers of her words this comes from (her numbered words in conversation)"
+            "description": "Numbers of her words this comes from"
            }
           },
           "required": [
@@ -2165,7 +2165,7 @@
            "minimum": 1
           },
           "minItems": 1,
-          "description": "Numbers of her words this comes from (her numbered words in conversation)"
+          "description": "Numbers of her words this comes from"
          }
         },
         "required": [
@@ -5105,7 +5105,7 @@
               "minimum": 1
              },
              "minItems": 1,
-             "description": "Numbers of her words this comes from (her numbered words in conversation)"
+             "description": "Numbers of her words this comes from"
             },
             "call_words": {
              "type": "array",
@@ -5114,7 +5114,7 @@
               "minimum": 1
              },
              "minItems": 1,
-             "description": "Numbers of her words this comes from (her numbered words in conversation)"
+             "description": "Numbers of her words this comes from"
             },
             "shop_words": {
              "type": "array",
@@ -5123,7 +5123,7 @@
               "minimum": 1
              },
              "minItems": 1,
-             "description": "Numbers of her words this comes from (her numbered words in conversation)"
+             "description": "Numbers of her words this comes from"
             },
             "colour": {
              "type": "string",
@@ -5200,7 +5200,7 @@
               "minimum": 1
              },
              "minItems": 1,
-             "description": "Numbers of her words this comes from (her numbered words in conversation)"
+             "description": "Numbers of her words this comes from"
             }
            },
            "required": [
@@ -8315,7 +8315,7 @@
          },
          {
           "const": "outfit_value_flat",
-          "description": "the large items of the outfit (tops, bottoms, dresses, sets, outer layers) are close in lightness and share one surface texture, so the outfit may read flat (values: surface — the surface texture code). Close means that the typical lightness of the recorded colour names differs by less than one step, 10 on the L* scale. This is advice, not a limit: if she or you want it so, keep it. Texture variation rescues one lightness level. Not said when one level is the intent: a longer line is her priority of the day, the scheme of the day is tonal, or every large item is black. A record without a colour name or an addition from outside the catalogue keeps it unsaid. Repair: for an item named, items for the same place that surely remove it, each already tried in this outfit; taking one is your choice"
+          "description": "the large items of the outfit (tops, bottoms, dresses, sets, outer layers) are close in lightness and share one surface texture, so the outfit may read flat (values: surface — the shared texture code; smooth when none of them has a relief that reads in the overall view, whatever its record calls the surface). Close means that the typical lightness of the recorded colour names differs by less than one step, 10 on the L* scale. This is advice, not a limit: if she or you want it so, keep it. Texture variation rescues one lightness level. Not said when one level is the intent: a longer line is her priority of the day, the scheme of the day is tonal, or every large item is black. A record without a colour name or an addition from outside the catalogue keeps it unsaid. Repair: for an item named, items for the same place that surely remove it, each already tried in this outfit; taking one is your choice"
          },
          {
           "const": "outfit_value_scattered",
@@ -8351,7 +8351,7 @@
          },
          {
           "const": "outfit_tonal_texture_uniform",
-          "description": "the colour scheme chosen for the day is tonal, where texture variation is obligatory, and all the large items of the outfit share one surface texture by their records (values: scheme — scheme code, surface — the surface texture code). Said only when every large item's record names one texture. Repair: for an item named, items for the same place of another texture, each already tried in this outfit; taking one is your choice"
+          "description": "the colour scheme chosen for the day is tonal, where texture variation is obligatory, and all the large items of the outfit share one surface texture by their records (values: scheme — scheme code, surface — the shared texture code; smooth when none of them has a relief that reads in the overall view, whatever its record calls the surface). Said only when every large item's record names one texture. Repair: for an item named, items for the same place of another texture, each already tried in this outfit; taking one is your choice"
          },
          {
           "const": "outfit_neutrals_cross_family_no_step",
@@ -10610,10 +10610,6 @@
           "description": "a typology label used as a MECHANISM rather than a vocabulary bridge. Instead: the bridge translated into axes — the label outside, the axes inside"
          },
          {
-          "const": "event_role_known",
-          "description": "the role she named at this event is known"
-         },
-         {
           "const": "companion_formality_known",
           "description": "the companion formalness level from her words is known"
          },
@@ -10636,10 +10632,6 @@
          {
           "const": "direct_sun_heat",
           "description": "direct sunlight is known before judging dark close-fitting garments (K-WEA-03)"
-         },
-         {
-          "const": "host_context_known",
-          "description": "whether the event has a host or stakes is known before applying risk asymmetry (K-KOH-07)"
          },
          {
           "const": "creative_environment_known",
@@ -10766,10 +10758,6 @@
           "description": "repairability lengthens the price denominator of the shoes (K-PRC-02)"
          },
          {
-          "const": "refusal_reason_physical",
-          "description": "a physical reason for a refusal is named, not reduced to taste (K-END-02)"
-         },
-         {
           "const": "glasses_in_chroma",
           "description": "glasses frames count in the chroma budget as a permanent colour near the face (K-FCE-04)"
          },
@@ -10788,10 +10776,6 @@
          {
           "const": "metal_is_surface",
           "description": "the metal of the jewelry is the surface of the item, not a rim on fabric or a stone setting (K-COL-06-M, K-CRA-07)"
-         },
-         {
-          "const": "face_contrast",
-          "description": "the lightness jump near her face matches her own contrast (K-CLR-02)"
          },
          {
           "const": "gloves_slot",

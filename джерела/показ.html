@@ -42,10 +42,6 @@
     <button type="button" class="pair-directory" data-ux="features">Можливості</button>
    </nav>
    <div id="mirror-heading" class="studio-heading"></div>
-   <div id="pair-profile-finish" hidden>
-    <button type="button" class="studio-primary" data-ux="pair-profile-done" aria-describedby="pair-profile-missing">Зберегти й продовжити</button>
-    <p id="pair-profile-missing" role="status"></p>
-   </div>
    <div id="pair-scene"></div>
    <div id="mirror-occasions" tabindex="-1" hidden>
     <h2 class="studio-prompt"><span id="mirror-prompt-mark" aria-hidden="true"></span>Куди збираємось?</h2>
@@ -53,7 +49,6 @@
     <div id="pair-case-next" class="pair-actions"></div>
    </div>
    <div id="pair-feedback" hidden>
-    <div class="увага" id="сц-увага" hidden></div>
     <div class="статус" id="зб-питання" role="status" hidden>Куди ти йдеш? Обери нагоду — і я зберу образи.</div>
     <div class="статус" id="зб-статус" role="status" aria-live="polite" aria-atomic="true"></div>
    </div>
@@ -180,7 +175,7 @@
       <label><span>Довжина стопи</span><input type="number" id="мр-стопа" inputmode="numeric" placeholder="напр. 245"><b>мм</b>
         <i>стоячи, від пʼятки до найдовшого пальця</i></label>
       <label><span>Обхват голови</span><input type="number" id="мр-голова" inputmode="numeric" placeholder="напр. 56"><b>см</b>
-        <i>приблизно на дюйм вище брів, через потиличну кістку</i></label>
+        <i>на 2–3 см вище брів, через потиличну кістку</i></label>
     </div>
   </details>
 
@@ -524,6 +519,10 @@
 
 
 
+<!-- ЧОГО БРАКУЄ, ЩОБ ПОРАХУВАТИ: аркуш «попроситиПрофільП» (`екран/профіль.js`) кладе сюди рядок «навіщо» й лише ті
+     блоки профілю, яких бракує, а закрившись — повертає їх на місця. -->
+<div id="пр-брак" hidden><p id="пр-брак-навіщо"></p></div>
+
 <div id="зб-оголошення" class="лише-читач" role="status" aria-live="polite" aria-atomic="true"></div>
 <details id="службове">
   <summary>Службове</summary>
@@ -550,7 +549,7 @@
    <div class="pair-chat-tools"><button type="button" data-ux="pair-occasion">Нагода</button><button type="button" data-ux="assess">Оцінити вбрання</button><button type="button" data-ux="features">Усі дії</button></div>
    <div id="pair-chat-context" hidden><button type="button" data-ux="context-question"></button></div>
    <div id="mirror-thread" class="studio-thread">
-    <div id="pair-chat-welcome" class="репліка ші" hidden><strong>Привіт, я Люстерко.</strong><p>Допоможу з образом, стилем і користуванням Люстерком. Запитуй.</p></div>
+    <div id="pair-chat-welcome" class="репліка ші" hidden><strong>Привіт, я Люстерко.</strong><p>Розкажи про свій день — і я складу образи з українських крамниць.</p></div>
     <div id="чат-стрічка"></div>
    </div>
   </div>

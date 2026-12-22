@@ -153,7 +153,7 @@ window.MirrorIndex = (() => {
   // Одна перестановка на відкриття. Наступні порції читають той самий список.
   function shelfRows(db, slot, seed) {
     if (db.shelf?.seed===seed && db.shelf.slot===slot) return db.shelf.rows;
-    const rows=slot ? db.rows.filter(row=>slot===row[2] || slot===row[3]) : db.rows.slice();
+    const rows=slot ? db.rows.filter(row=>slot===row[2]) : db.rows.slice();
     let state=seed;
     for (let i=rows.length-1;i>0;i--) {
       // Mulberry32 із 32-бітним станом і перемішування Фішера—Єйтса.
