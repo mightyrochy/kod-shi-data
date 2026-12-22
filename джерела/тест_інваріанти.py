@@ -2481,7 +2481,7 @@ class Фото_МежаОцінки(unittest.TestCase):
         промпт = запит(до)
         self.assertEqual(носіння(промпт), [на_ній, запасна, непевна])
         # чесна мова картки доходить і до оцінки, і лише вона: порад корпусу оцінка не дає (#6894, #6847)
-        self.assertEqual([п["id"] for п in промпт["style_rules"]], ["T6-4", "K-SIG-01"])
+        self.assertEqual([п["id"] for п in промпт["style_rules"]], ["T6-4", "K-SIG-01", "R-PP-01"])
         self.assertEqual(нагода(промпт), [{"значення": "Робота", "джерело": "прочитано з її слів"}])
         self.assertNotIn("верх чи низ", str([ф for ф in промпт["facts"].values() if ф.get("field") == "not_in_photo"]))
         for вердикт in ("wear_as_is", "do_not_wear"):
