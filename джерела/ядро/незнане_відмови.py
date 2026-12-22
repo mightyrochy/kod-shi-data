@@ -124,8 +124,11 @@ def _принт(річ, ознака):
 
 def _коди(в, частина):
     """Коди, які допускає значення поля."""
+    from .запис import коди_проміжку
+
     код = в.get(частина) if частина and isinstance(в, dict) else в
-    return код.get(НЕ_ПЕВНИЙ, ()) if isinstance(код, dict) else (код,)
+    варіанти = код.get(НЕ_ПЕВНИЙ, ()) if isinstance(код, dict) else (код,)
+    return [щ for к in варіанти for щ in (коди_проміжку(к) if isinstance(к, str) else (к,))]
 
 
 def _називає(в, коди, частина):

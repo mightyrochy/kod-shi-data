@@ -1,8 +1,8 @@
 """Її відмова, про яку запис речі мовчить: така річ чекає нестачі, а картка каже, чого не знаємо."""
 import unittest
 
-from ядро import відмови, незнане_відмови as нв, під_день, пул, ситуація
-from ядро.поняття import Ситуація
+from ядро import вимоги, відмови, незнане_відмови as нв, під_день, пул, ситуація
+from ядро.поняття import НЕВІДОМО, Ситуація
 from ядро.річ import читати
 from ядро.тести.тест_вимоги_дня import _рядок
 
@@ -35,6 +35,19 @@ class Незнане(unittest.TestCase):
         self.assertEqual(_умови(_річ("b", kind="t_shirt", exposure="none"), межі), [])
         self.assertEqual(_умови(_річ("c", kind="t_shirt", exposure={"open_back": "none", "midriff_exposure": "bare"}),
                                 межі), [])
+
+    def test_довжина_проміжком_між_двома_щаблями(self):
+        міні = {"length": ["high_hip", "hip", "mid_thigh"]}
+        for довжина, знято, чекає, проханню_ні in (
+                ("hip–mid_thigh", "запис", [], False),
+                ("mid_thigh–above_knee", None, [("речі", міні)], False),
+                ({"не_певний": ["hip–mid_thigh", "above_knee"]}, None, [("речі", міні)], False),
+                ("knee–mid_calf", None, [], True)):
+            with self.subTest(довжина=довжина):
+                рядок = _річ("a", "сукня", kind="dress", length=довжина)
+                self.assertEqual((знято, чекає, проханню_ні), (
+                    під_день.відмова(читати(рядок), {"речі": [міні]}), _умови(рядок, {"речі": [міні]}),
+                    вимоги._неможливий_збіг(читати(рядок), міні, НЕВІДОМО, ())))
 
     def test_вовна(self):
         межі = {"речі": [{"fiber": ["wool"]}]}
