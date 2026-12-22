@@ -43,6 +43,21 @@ class Незнане(unittest.TestCase):
         self.assertFalse(_умови(_річ("c", kind="sweater", fiber=[{"fiber": "wool", "percent": 100}]), межі))
         self.assertFalse(_умови(_річ("d", "сумка", kind="bag", material="leather"), межі))
 
+    def test_не_певний_між_переліками(self):
+        """Кандидат «не певного» складеного поля — перелік складових: «або без малюнка, або квіти» — ми не знаємо."""
+        квіти, смуги = [{"motif": "floral"}], [{"motif": "stripes"}]
+        межі = {"речі": [{"print": ["floral"]}]}
+        for ід, кандидати, мовчить in (("a", ["none", квіти], True), ("b", [смуги, квіти], True),
+                                       ("c", ["none", смуги], False), ("d", [смуги + квіти, "none"], True)):
+            with self.subTest(кандидати=кандидати):
+                рядок = _річ(ід, kind="t_shirt", print={"uncertain": кандидати})
+                self.assertEqual(bool(_умови(рядок, межі)), мовчить)
+        вовна, бавовна = [{"fiber": "wool", "percent": 100}], [{"fiber": "cotton", "percent": 100}]
+        for ід, кандидати, мовчить in (("e", [вовна, бавовна], True), ("f", [бавовна, [{"fiber": "linen"}]], False)):
+            with self.subTest(кандидати=кандидати):
+                рядок = _річ(ід, kind="sweater", fiber={"uncertain": кандидати})
+                self.assertEqual(bool(_умови(рядок, {"речі": [{"fiber": ["wool"]}]})), мовчить)
+
     def test_підбор_що_перетинає_межу(self):
         self.assertTrue(_умови(_річ("a", "взуття", kind="ankle_boots"), {"підбор_до_см": 5}))
         self.assertFalse(_умови(_річ("b", "взуття", kind="ankle_boots", heel_shape="none"), {"без_підборів": True}))
