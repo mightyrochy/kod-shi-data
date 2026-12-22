@@ -22,7 +22,7 @@ from .поняття import НЕВІДОМО
 
 _СВЯТО = ("wedding_guest", "celebration")
 _НА_НОГАХ = ("work", "walk", "travel", "museum", "school", "church", "formal_event", *_СВЯТО)
-_З_НОШЕЮ = ("school", "travel", "walk", "park", "playground", "long_transit", "flight")
+_З_НОШЕЮ = ("school", "travel", "walk", "park", "playground")
 НЕВІДОМЕ = "unknown"
 
 
@@ -37,25 +37,25 @@ class Тема:
 
 НАГОДА = "occasion"
 ТЕМИ = (
-    Тема("invitation_wording_or_requested_colours", "how dressy everything is and which colours stay out",
+    Тема("invitation_wording_or_requested_colours", "dressiness, colours",
          ("письмовий_код",), {"occasion": ("wedding_guest", "formal_event"),
                               "role": ("guest", "close_family", "acquaintance", "speaker", НЕВІДОМЕ)}),
-    Тема("how_long_outdoors_in_the_frost", "how warm the outerwear, layers and shoes must be", ("тривалість",),
+    Тема("how_long_outdoors_in_the_frost", "warmth", ("тривалість",),
          {"weather_band": ("frost", "deep_frost"), "outdoors": (True,)}),
-    Тема("direct_sun_or_shade", "whether dark close-fitting items suit the heat", ("сонце",),
+    Тема("direct_sun_or_shade", "dark tight items", ("сонце",),
          {"weather_band": ("warm", "hot"), "outdoors": (True,), "part_of_day": ("morning", "day", НЕВІДОМЕ)}),
-    Тема("dancing", "heel height and how freely the skirt or trousers let her move", ("рух",),
+    Тема("dancing", "heels, leg room", ("рух",),
          {"occasion_or_place": (*_СВЯТО, "club", "house_party", "wedding")}),
-    Тема("day_or_evening", "how much shine and which evening pieces suit", ("частина_дня",),
+    Тема("day_or_evening", "shine", ("частина_дня",),
          {"occasion": (*_СВЯТО, "formal_event", "date")}),
-    Тема("hours_on_her_feet_and_the_ground", "heel height and how narrow the skirt may be", ("рух", "тривалість"),
+    Тема("hours_on_her_feet_and_the_ground", "heels, narrow skirt", ("рух", "тривалість"),
          {"occasion_or_place": _НА_НОГАХ}),
-    Тема("what_she_carries_or_who_she_leads_by_the_hand", "the bag, free hands and the shoes", (),
+    Тема("carrying_or_leading", "bag, free hands", (),
          {"occasion_or_place": _З_НОШЕЮ}),
-    Тема("weather", "layers, fabrics and shoes", ("смуга_погоди",), загальна=True),
-    Тема("what_she_will_not_wear", "which items are never offered", ("відмови",), загальна=True),
-    Тема("movement", "shoes and how comfortable the cut must be", ("рух", "пішки_хв"), загальна=True),
-    Тема("goal", "what the looks accent or cover", ("мета",), загальна=True),
+    Тема("weather", "layers, fabrics", ("смуга_погоди",), загальна=True),
+    Тема("will_not_wear", "what is left out", ("відмови",), загальна=True),
+    Тема("movement", "shoes, cut", ("рух", "пішки_хв"), загальна=True),
+    Тема("goal", "accent or cover", ("мета",), загальна=True),
 )
 _ПОЛЯ_ДНЯ = {"weather_band": "смуга_погоди", "role": "роль"}
 _ПОЛЯ_ЕТАПУ = {"outdoors": "надворі", "part_of_day": "частина_дня"}
@@ -140,14 +140,14 @@ def теми(ситуація):
 
 
 def для_моделі(ситуація):
-    """Теми цього ходу так, як їх несе запит: кожна з тим, що змінить її відповідь (`changes`)."""
+    """Теми цього ходу так, як їх несе запит: кожна з тим, що змінить її відповідь (`for`)."""
     міняє = {т.код: т.міняє for т in ТЕМИ}
 
     def запис(тема):
         if тема == НАГОДА:
             return тема
         тема = {"topic": тема} if isinstance(тема, str) else тема
-        return {"topic": тема["topic"], "changes": міняє[тема["topic"]], **тема}
+        return {"topic": тема["topic"], "for": міняє[тема["topic"]], **тема}
 
     return [запис(т) for т in теми(ситуація)]
 

@@ -7,7 +7,7 @@ from ядро.поняття import НЕВІДОМО, Етап, Факт
 from ядро.тести.ситуації import _в, прогнати
 
 ЛІТО, ЗИМА = "2026-07-10", "2026-12-22"
-ЗАГАЛЬНІ = {"weather", "what_she_will_not_wear", "movement", "goal"}
+ЗАГАЛЬНІ = {"weather", "will_not_wear", "movement", "goal"}
 
 
 def день(*етапи, **факти):
@@ -53,7 +53,7 @@ def діють(с):
         [день(ПРОГУЛЯНКА, смуга_погоди="frost"), день(ПРОГУЛЯНКА, смуга_погоди="deep_frost", рух="walk")],
         [день(ПРОГУЛЯНКА, смуга_погоди="cold"), день(етап("office", надворі=False), смуга_погоди="frost"),
          день(ПРОГУЛЯНКА, смуга_погоди="frost", тривалість=2)]),
-    "what_she_carries_or_who_she_leads_by_the_hand": (
+    "carrying_or_leading": (
         [день(подія="school"), день(подія="travel"), день(ПРОГУЛЯНКА), день(етап("playground"))],
         [день(подія="home"), день(подія="work"), день(етап("office"))]),
 }
@@ -78,17 +78,17 @@ class Теми(TestCase):
 
     def test_загальна_тема_лише_коли_конкретнішої_нема(self):
         self.assertFalse(ЗАГАЛЬНІ & set(діють(день(подія="work"))))
-        self.assertEqual(діють(день(подія="home")), ["weather", "what_she_will_not_wear", "movement", "goal"])
+        self.assertEqual(діють(день(подія="home")), ["weather", "will_not_wear", "movement", "goal"])
         self.assertEqual(діють(ситуація.порожня(ЗИМА)),
-                         ["occasion", "weather", "what_she_will_not_wear", "movement", "goal"])
+                         ["occasion", "weather", "will_not_wear", "movement", "goal"])
 
     def test_чого_не_вдягне_лише_коли_нема_жодної_відмови(self):
         відмова = Факт((), "її_слова", "без обмежень")
-        self.assertNotIn("what_she_will_not_wear", діють(день(подія="home", відмови=відмова)))
+        self.assertNotIn("will_not_wear", діють(день(подія="home", відмови=відмова)))
 
     def test_запит_каже_що_змінить_відповідь(self):
         for т in теми_поради.для_моделі(день(подія="wedding_guest")):
-            self.assertTrue(т["changes"], т["topic"])
+            self.assertTrue(т["for"], т["topic"])
 
     def test_порядок_за_вагою_відповіді(self):
         весілля = [т["topic"] if isinstance(т, dict) else т for т in теми_поради.теми(день(подія="wedding_guest"))]
@@ -113,7 +113,7 @@ class Сонце(TestCase):
     def test_тема_першої_репліки_йде_з_умовою_а_після_ходу_вже_подана(self):
         с, тіло = хід([СКАЗАЛА], facts=СПЕКА, stages=[ЦЕНТР])
         # день ще не записано: умову теми модель звіряє сама
-        self.assertIn({"topic": "direct_sun_or_shade", "changes": "whether dark close-fitting items suit the heat",
+        self.assertIn({"topic": "direct_sun_or_shade", "for": "dark tight items",
                        "when": {"weather_band": ["warm", "hot"], "outdoors": [True],
                                 "part_of_day": ["morning", "day", "unknown"]}}, тіло["still_unknown"])
         self.assertIn("direct_sun_or_shade", с.запропоновано)
