@@ -1377,7 +1377,7 @@ _ЛИШЕ_КРАМНИЦЯ = {"fiber", "metal", "lining", "insulation", "shop_se
                    "heel_cm", "pile_height_mm", "denier", "fineness", "plating"}
 _СЛОВА_ШКАЛ = {
     "sleeve_length": {"long": "wrist", "long_sleeves": "wrist", "short": "shoulder–above_elbow",
-                      "three_quarter": "below_elbow", "three-quarter": "below_elbow", "3/4": "below_elbow", "strapless": "sleeveless"},
+                      "three_quarter": "below_elbow", "three-quarter": "below_elbow", "3/4": "below_elbow", "strapless": "straps"},
     "length": {"mini": "mid_thigh–above_knee", "midi": "below_knee–mid_calf", "maxi": "ankle–floor",
                "mid_hip": "hip", "above the knee": "above_knee"},
 }
