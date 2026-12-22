@@ -334,6 +334,33 @@ class ЧергаЗаЇїМетою(unittest.TestCase):
             ("край невідомий", _код("h", "низ", kind="skirt", print=кайма), МОВЧИТЬ),
         ))
 
+    def test_блиск_на_названій_зоні(self):
+        def низ(ід, **код):
+            return _код(ід, "низ", kind="trousers", **код)
+
+        self._звірити("K-COL-08", _дня(мета_зони=("hips",)), (
+            ("паєтки", низ("a", shine="sparkly"), НЕ),
+            ("атлас", низ("b", shine="glossy"), НЕ),
+            ("м'який полиск", низ("c", shine="silky"), ТАК),
+            ("матове", низ("d", shine="matte"), ТАК),
+            ("запис мовчить", низ("e"), МОВЧИТЬ),
+            ("блискучий верх зони не вкриває", _код("f", "верх", kind="shirt", length="waist", shine="glossy"), None),
+            ("довжина верху невідома", _код("g", "верх", kind="shirt", shine="glossy"), МОВЧИТЬ),
+        ))
+        self._звірити("K-COL-08", _дня(мета_зони=("neckline",)), (
+            ("кольє в декольте", _код("h", "кольє", shine="glossy", drop="collarbone"), НЕ),
+            ("кольє до талії", _код("i", "кольє", shine="glossy", drop="waist"), None),
+            ("край кольє невідомий", _код("j", "кольє", shine="glossy"), МОВЧИТЬ),
+            ("сережки", _код("k", "сережки", shine="glossy"), None),
+        ))
+        self._звірити("K-COL-08", _дня(мета_зони=("belly",)), (
+            ("пояс на талії", _код("l", "пояс", shine="mirror", worn_at="waist"), НЕ),))
+
+    def test_блиск_який_вона_просила(self):
+        р = _код("a", "низ", kind="skirt", shine="sparkly")
+        self.assertEqual(_осі(р, _день(["hips"]))[1]["K-COL-08"][0], НЕ)
+        self.assertNotIn("K-COL-08", _осі(р, _день(["hips"], бажання=[{"shine": ["sparkly"]}]))[1])
+
     def test_посадка_за_довшої_лінії(self):
         self._звірити("K-FIT-04", _дня(мета_важливо=("taller",)), (
             ("низька", _код("a", "низ", kind="trousers", rise="low"), НЕ),
