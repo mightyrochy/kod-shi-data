@@ -416,7 +416,7 @@ class ДоповненняПісляРемонту(TestCase):
                 порада = {"about": list(названі.values()),
                           "says": f"Вдягни щільні колготи ({названі['not_in_catalogue']}) з білими літніми "
                                   f"шкарпетками ({названі['catalogue']})."}
-                дані = {"text": [порада], "advice": [порада], "names": {}}
+                дані = {"text": [порада], "advice": [порада]}
             return {"текст": json.dumps(дані, ensure_ascii=False)}
 
         відповідь.без_коду = True
