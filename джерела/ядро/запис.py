@@ -7,6 +7,7 @@
 складене — об'єкт частин (кілька — перелік об'єктів), колір — перелік `{"shade", "share"}`.
 """
 import json
+from collections.abc import Mapping
 from functools import lru_cache
 from math import isclose
 from pathlib import Path
@@ -923,6 +924,15 @@ def наслідок_кроку(код):
         return крок
     записане = код.get("stride_room")
     return записане if записане in НАСЛІДКИ["stride_room"] else НЕВІДОМО
+
+
+def без_наслідків(код):
+    """Клітинки без наслідків (`НАСЛІДКИ`), і в частинах комплекту теж, — для запиту судові й стилістці: записане слово
+    про наслідок читає лише код, вони його не дістають."""
+    вихід = {п: в for п, в in код.items() if п not in НАСЛІДКИ}
+    if isinstance(вихід.get("parts"), (list, tuple)):  # значення факту — кортеж, клітинка запису — список
+        вихід["parts"] = [без_наслідків(ч) if isinstance(ч, Mapping) else ч for ч in вихід["parts"]]
+    return вихід
 
 
 def вивести(код, місце_речі):

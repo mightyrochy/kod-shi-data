@@ -5,7 +5,7 @@ from pathlib import Path
 
 from .мірки import профіль_суду as профіль_суду
 from .палітра_дня import портрет_і_палітра
-from .запис import діє
+from .запис import без_наслідків, діє
 from .місце_речі import ДОБІР, СЛОТИ
 from .пам_запиту import раз
 from .поняття import НЕВІДОМО, НЕ_ПЕВНИЙ
@@ -810,8 +810,8 @@ def опис_закріпленої(річ, без_кадрів=True):
     if "name" not in опис and "record" not in опис and річ.назва != НЕВІДОМО:
         опис["name"] = річ.назва
     if "description" not in опис and (річ.фото_ід or "record" not in опис):
-        факти = {к: для_слів(к, ф) for к, ф in річ.код.items()
-                 if ф.значення not in (НЕВІДОМО, НЕ_ПЕВНИЙ) and ф.джерело != "код"}
+        факти = без_наслідків({к: для_слів(к, ф) for к, ф in річ.код.items()
+                               if ф.значення not in (НЕВІДОМО, НЕ_ПЕВНИЙ) and ф.джерело != "код"})
         if факти:
             опис["code"] = encode({"код": факти})["code"]
     опис["photo"] = bool(річ.фото_ід) and not без_кадрів
