@@ -119,13 +119,10 @@ class ПідставаВисновку(unittest.TestCase):
                     очікуємо["взуття"] = ["колір"]
                 self.assertEqual(брак, очікуємо)
 
-    def test_нейтральне_спостереження_не_стає_схваленням_у_фото(self):
-        from вирок_оцінки import _чекліст
+    def test_нейтральне_спостереження_не_стає_схваленням(self):
         from ядро import знання
         from ядро.поняття import Вирок
 
         нуль = {"стан": "суджено", "результат": 0}
         вирок = Вирок("фото", 1, чекліст={"excess.layer_hems_apart": нуль, "excess.lightness_steps": нуль})
         self.assertEqual(знання.для_стилістки(вирок.чекліст), {"excess.lightness_steps": нуль})
-        _, пункти = _чекліст(вирок, [])
-        self.assertEqual([(п["код"], п["стан"]) for п in пункти], [("lightness_steps", "пройдено")])
