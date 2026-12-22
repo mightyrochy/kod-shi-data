@@ -30,9 +30,6 @@ function задачаПромптаП(об){
   const с = договір?.properties ?? договір;
   const схема = !!(с && typeof с === 'object' && !Array.isArray(с));
   const є = к => схема && к in с;
-  /* Рядок 6450: оцінка образу — скелет наприкінці; її схема має «verdict», а допит на її місці — лише «answer»
-     з хвостом «now» (ті самі дані: «outfit», «check») — обидва звуться OUTFIT_REVIEW_V1 */
-  if (об.answer_schema && об.outfit && об.check && (є('verdict') || об.now)) return 'OUTFIT_REVIEW_V1';
   if (є('answer') && є('items')) return 'PURCHASE_ANSWER';
   /* речі на фото має схема з «items» і дані «photos» */
   if (є('items') && об.photos) return 'PHOTO_ITEMS';

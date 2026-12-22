@@ -411,7 +411,7 @@ async function клікЗБібліотеки() {
       }
       показатиПрофіль();
     });
-    await дія('pair-profile-done');
+    await стор.evaluate(() => завершитиОнбординг());
     await стор.waitForFunction(() => document.documentElement.dataset.pairPage === 'mirror');
     await стор.evaluate(async () => {
       const речі = ['a', 'b', 'c'].map((id, i) => ({id, name: ['Сорочка', 'Спідниця', 'Штани'][i],
