@@ -74,6 +74,8 @@ class КарткаДляНеї(TestCase):
         for службове in ("роль", "етапи", "день_тижня", "опис_дня", "бажання"):
             self.assertNotIn(службове, поля)
         self.assertIn("подія", поля)
+        # нагода й етап — з тих самих слів: один факт, повніший
+        self.assertEqual(list(межа.день.values()), ["похорон дідуся в четвер зранку"])
         self.assertNotIn("mourner_close", json.dumps(межа.факти, ensure_ascii=False))
         self.assertNotIn("thursday", json.dumps(межа.факти, ensure_ascii=False))
 
