@@ -54,7 +54,8 @@ class ЧитанняФотоРечіВРозмові(unittest.TestCase):
             def __call__(self, з):
                 if з.вид in черги:
                     self.запити.append(з)
-                    return {"текст": черги[з.вид].pop(0)}
+                    відповідь = черги[з.вид].pop(0)
+                    return відповідь if isinstance(відповідь, dict) else {"текст": відповідь}
                 return super().__call__(з)
         модель = Модель(в._виклик("judge_item", {"photos": ["ф1"], "for_day": False}))
         вхід = {"репліки": в.РЕПЛІКИ, "ситуація": None, "дата": "2026-12-14", "профіль": в._профіль_ж3()}
@@ -90,7 +91,7 @@ class ЧитанняФотоРечіВРозмові(unittest.TestCase):
         self.assertEqual(self._види(модель).count("фото_речі"), 2)
         self.assertNotIn("картка_речі", self._види(модель))
         self.assertEqual({к: з for к, з in модель.результат.items() if к != "tool"},
-                         {"done": False, "reason": "no_item_read", "photos": ["ф1"]})
+                         {"done": False, "reason": "record_failed", "photos": ["ф1"]})
         self.assertTrue(частини["журнал_інструмента"]["фото_збої"])
 
     def test_ціла_відповідь_лишається_одним_запитом(self):
@@ -117,8 +118,18 @@ class ЧитанняФотоРечіВРозмові(unittest.TestCase):
     def test_двічі_зламана_картка_не_третя_спроба_а_названа_причина(self):
         модель, _, частини = self._хід(картка_речі=["{}", "ще раз не JSON"])
         self.assertEqual(self._види(модель).count("картка_речі"), 2)
-        self.assertIs(модель.результат.get("done"), False, модель.результат)
+        self.assertEqual((модель.результат["done"], модель.результат["reason"]), (False, "record_failed"))
         self.assertTrue(частини["журнал_інструмента"]["фото_збої"])
+
+    def test_винне_фото_лише_коли_на_ньому_нема_речі(self):
+        """18047: придатне фото, відповідь про яке застосунок не розібрав, називали нечітким."""
+        нема_речі, *_ = self._хід(фото_речі=[self._речі()])
+        self.assertEqual(нема_речі.результат["reason"], "no_item_read")
+        for збій, причина in ({"вид": "обрив"}, "record_failed"), ({"вид": "кадри_не_дійшли"}, "photo_not_seen"):
+            with self.subTest(збій=збій):
+                модель, *_ = self._хід(фото_речі=[{"збій": збій}])
+                self.assertEqual((модель.результат["reason"], модель.результат["photos"]), (причина, ["ф1"]))
+                self.assertEqual([ф["ід"] for ф in модель.запити[-1].фото], ["ф1"], "друга відповідь бачить саме фото")
 
 
 if __name__ == "__main__":
