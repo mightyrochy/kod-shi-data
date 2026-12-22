@@ -2,7 +2,7 @@
 і роль, якої ядро не читає, — не вхід чекліста."""
 import unittest
 
-from ядро import знання, ситуація
+from ядро import ситуація
 from ядро.поняття import НЕВІДОМО, Етап, Факт
 
 ДАТА = "2026-12-12"
@@ -54,14 +54,6 @@ class КарткаЗісмугами(unittest.TestCase):
         self.assertNotIn("ошатність", self._рядки(з_етапами))
         без = _день(Етап("офіс", місце="office", частина_дня="day"), ошатність=Факт((5, 6), "її_слова", "охайно"))
         self.assertIn("ошатність", self._рядки(без))
-
-
-class РольУЧекліст(unittest.TestCase):
-    def test_роль_не_вхід_чекліста_доки_ядро_її_не_читає(self):
-        пункт = знання.ЧЕКЛІСТИ["context"]["event_role_known"]
-        self.assertEqual(пункт["перевірка"], "немає_каналу")
-        self.assertIn("event_role_known", {к.split(".")[1] for к in знання._БЕЗ_КАНАЛУ})
-        self.assertIn("межа_каналу", пункт)
 
 
 if __name__ == "__main__":

@@ -33,10 +33,7 @@
   }
   function resumeIntro(){
     if(hiddenAt!==null&&Date.now()-hiddenAt>=resumeAfter){
-      if(available()){
-        if(зрізПрофіляП().профілі.створено)pair.stage('mirror');
-        else route('профіль',false);
-      }
+      if(available())pair.stage('mirror');
       playIntro();
     }
     hiddenAt=null;
@@ -211,8 +208,7 @@
     scheduled=false;
     if(available()&&!opened){
       opened=true;
-      if(зрізПрофіляП().профілі.створено)pair.stage('mirror');
-      else route('профіль',false);
+      pair.stage('mirror');
       return;
     }
     const mode=режимЕкрана()||'сценарій';document.documentElement.dataset.room=mode;
@@ -236,8 +232,8 @@
     const screen=екранЖінки();
     if(lastScreen!==screen||screen==='mirror')setDrawer(false);
     lastScreen=screen;
-    /* «Для добору додай…» видно на головному й на умовах нагоди; решта рядків відгуку — лише на умовах */
-    feedback.hidden=!inCase||!['mirror','understood'].includes(screen);
+    /* питання нагоди й статус збирання — на умовах нагоди */
+    feedback.hidden=!inCase||screen!=='understood';
     if(mode==='бібліотека'&&!extra){nativeSeals();node('mirror-saved-manual').hidden=pair.blindShelf();if(!pair.blindShelf())window.Rack?.library();}
     const last=ЧАТ_П.at(-1);
     if(last!==lastTurn&&last&&following&&(!mobile.matches||drawerOpen||екранЖінки()==='mirror')){

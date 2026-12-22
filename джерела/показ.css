@@ -1367,7 +1367,6 @@ html.mirror-ready{--дисплей:"Hand Geologica","Hand Geologica",sans-serif;
 .studio #сц-картка .пс-дія{display:flex;flex-wrap:wrap;align-items:center;gap:5px 12px;padding:12px 0;border-top:1px solid var(--hair)}
 .studio #сц-картка .пс-дія #зб-зібрати{width:auto;flex:1;min-width:126px}
 .studio #сц-картка #зб-питання[hidden]{display:none}
-.studio #сц-увага{font-size:.9rem;line-height:1.35;border:0;border-inline-start:3px solid var(--accent);background:var(--wash);padding:10px 13px;margin:0 0 14px;color:var(--ink)}
 .studio #е-огляд .профіль-шапка{padding:0 0 10px;min-height:0}.studio #ог-ініціали{display:none}
 .studio #е-огляд .мітка{font:550 1.25rem/1.18 "Hand Geologica","Hand Geologica",sans-serif;font-variation-settings:var(--hand-axes);text-transform:none;letter-spacing:-.025em;margin-top:15px}
 /* рамка списку — лише кільце `--кайма`: власний бордюр зріз кутів розриває й двоїть */
@@ -1383,7 +1382,7 @@ html.mirror-ready .аркуш{z-index:60}
 html[data-hand=klyny] :is(body,.studio-choices button,.studio-prompt,.studio-thread .репліка,#mirror-input #чат-поле){font-variation-settings:"SHRP" 100}
 .studio .studio-brand .hand-wordmark{color:inherit}
 html.mirror-ready .паспорт::after,html.mirror-ready .заява::after{display:none}
-html.mirror-ready .заява,html.mirror-ready #сц-увага{clip-path:none}
+html.mirror-ready .заява{clip-path:none}
 .studio .studio-theme-list button,.studio-sheet .studio-theme-list button{clip-path:none}
 @supports not (grid-template-columns:subgrid){
  @media(max-width:999px){.studio .studio-style{grid-template-columns:minmax(116px,.95fr) minmax(80px,1.05fr);grid-template-rows:55px 43px}}
@@ -1564,8 +1563,6 @@ html .studio.pair-app .studio-work{display:block;height:auto;grid-row:2;grid-col
 .pair-review-read h3{margin:0 0 12px;font-size:1rem}.pair-read-empty{font-size:.85rem;color:var(--muted)}.pair-review-read:has(#оц-речі:not([hidden]):not(:empty)) .pair-read-empty{display:none}
 html[data-room=сценарій] #mirror-native,html[data-pair-looks=compare] :is(#картки,#горталка){display:none}
 #pair-feedback :empty{margin:0}
-/* Головний екран бачить лише «Для добору додай…» (`#сц-увага`); питання й статус збирання — на умовах нагоди. */
-html[data-pair-page="mirror"] #pair-feedback>:not(#сц-увага){display:none}
 .pair-drawer{position:relative;z-index:8;display:flex;flex-direction:column;min-width:0;min-height:0;background:var(--bg);border-top:1.5px solid var(--ink);padding:0 var(--pair-pad) max(6px,env(safe-area-inset-bottom))}
 .studio #pair-handle{display:flex;justify-content:center;align-items:center;gap:8px;min-height:40px;width:100%;padding:5px;line-height:1.2;color:var(--muted)}
 #pair-handle i{display:block;background:var(--hair);width:24px;height:3px;border-radius:8px;flex:none}
@@ -1739,12 +1736,6 @@ html[data-hand=klyny] {
 #pair-handle i { background:var(--ink); opacity:.65; }
 .pair-drawer .studio-thread .репліка.вона { background:var(--pair-ground); }
 .pair-drawer .pair-chat-tools button { border-color:var(--pair-line); border-radius:20px; }
-.pair-app #сц-увага {
-  display:flex; align-items:center; gap:15px; margin:18px 0 0; padding:11px 13px;
-  border:1px solid var(--hair); border-radius:var(--pair-panel-radius);
-  background:var(--pair-reverse); font-size:.875rem; line-height:1.4; font-weight:400;
-}
-.pair-app #сц-увага:empty { display:none; }
 #mirror-occasions .studio-prompt { display:none; }
 /* пляма обраної плитки виступає на 20px, а поле сторінки — 17px: обрізаємо по краю екрана, щоб сторінка не їхала вбік */
 #mirror-occasions { margin-inline:-17px; padding-inline:17px; overflow-x:clip; }
@@ -1838,18 +1829,12 @@ html[data-pair-page=mirror] :is(#pair-handle,.pair-chat-head [data-ux=collapse],
 html[data-pair-page=mirror] .pair-app #mirror-input #чат-поле { min-height:70px; }
 .pair-app .pair-mast { grid-template-columns:minmax(110px,1fr) minmax(60px,120px) auto; }
 .pair-my { white-space:nowrap; }
-#pair-profile-finish { position:sticky; top:0; z-index:2; padding-block:8px; background:var(--bg); }
-#pair-profile-finish[hidden] { display:none; }
-#pair-profile-finish button {
-  width:100%; min-height:49px; padding:9px 15px; white-space:nowrap; clip-path:none;
-  border:1px solid var(--ink); border-radius:26px; background:var(--ink); color:var(--bg);
-  font:500 1rem/1.2 var(--body-font);
-}
-[data-hand=vytynanka] #pair-profile-finish button { border-radius:2px 17px; background:var(--accent); border-color:var(--accent); }
-[data-hand=klyny] #pair-profile-finish button { border-radius:0; background:var(--accent); border-color:var(--accent); }
-#pair-profile-missing { margin:6px 0 0; font-size:.85rem; }
-#pair-profile-missing:empty { margin:0; }
-#mirror-work:has(#pair-profile-finish:not([hidden])) #пф-стан { display:none; }
+/* аркуш «чого бракує»: повний зріст для рахунку не потрібен — лише портрет, із якого читаються кольори */
+#пр-брак-навіщо { margin:0 0 12px; }
+#пр-брак :is(#ф-зріст,.підпис-фото>span:first-child,.площина) { display:none; }
+#пр-брак .сцена { aspect-ratio:auto; }
+#пр-брак .слот-портрет { position:relative; right:auto; width:min(56%,240px); margin:0 auto; }
+#пр-брак .підпис-фото { justify-content:center; }
 .pair-profile-intro > button { font-size:1.2rem; margin-bottom:16px; text-align:left; }
 .pair-profile .pair-image { width:100%; min-width:0; }
 .pair-profile .pair-image:has(img) { height:240px; aspect-ratio:auto; }
@@ -1934,7 +1919,10 @@ html[data-pair-looks=product] .pair-app #картки .картка:has(>.кол
 .pair-result-record { display:flex; align-items:center; flex-wrap:wrap; gap:14px; padding:16px; background:var(--wash); }
 .pair-result-record .hand-seal { width:64px; height:64px; }
 html[data-pair-looks=product] .pair-app #картки .полотно { display:none; }
-html[data-pair-looks=product] .pair-app #е-образи:not(:has(.pair-fitted)) #картки :is(.ряд:has([id^="прмк-"]),[id^="прм-"]) { display:none; }
+/* про кадр примірки каже місце під ним (`.pair-under-frame`); у картці це вдруге не стоїть */
+html[data-pair-looks=product] .pair-app #картки :is(.ряд:has([id^="прмк-"]),[id^="прм-"],[id^="річ-"],.ряд[data-поле="річ"]) { display:none; }
+.pair-under-frame { display:grid; justify-items:start; gap:8px; margin-top:8px; }
+.pair-under-frame .статус { margin:0; }
 .кол-ознака{display:grid;grid-template-columns:104px 1fr auto;gap:8px 12px;align-items:center;margin-top:8px}
 .кол-ознака-назва{font-size:13px;color:var(--олівець);line-height:1.3}
 .кол-ознака select{min-width:0;width:100%;border:0;border-bottom:1px solid var(--олівець);padding:4px 24px 4px 0;background-color:transparent;font:500 15px/1.3 var(--текст)}
