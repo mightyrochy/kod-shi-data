@@ -1442,7 +1442,7 @@ def _свідчення_вдалого(суд_):
     с = суд_.get("суд") or {}
     for з in (*с.get("supports", ()), *с.get("details", ())):
         коди = {_код_заяви(заява) for заява in _заяви(з, "заяви") or ()}
-        if "accessories_share_shade" in коди:
+        if коди.intersection(("accessories_share_shade", "scheme_accent_repeated", "large_items_share_tone")):
             yield "colors_together", з["речі"]
         if коди.intersection(("outfit_vertical_creases", "outfit_open_layer_vertical_edges",
                               "outfit_visible_colour_column", "outfit_leg_line_tonal_shoes")):

@@ -2174,6 +2174,22 @@ def _опис_keep_by():
                               "and have one item address. The lightness reads as noise (values: none). "
                               "Repair: for an item named, items for the same place that surely remove it, each already "
                               "tried in this outfit; taking one is your choice",
+    "outfit_saturated_hues_over_two": "three or more visible items or set parts carry a strongly saturated colour, each of a "
+                                      "different hue for certain, accessories included; a repeat of one hue counts once "
+                                      "(values: families — colour family codes, one per hue). Repair: for an item named, "
+                                      "items for the same place that surely remove it, each already tried in this outfit; "
+                                      "taking one is your choice",
+    "large_saturated_opposite_pair": "two visible large items carry strongly saturated colours from opposite sides of the "
+                                     "colour wheel: side by side each makes the other look more vivid, so the pair reads "
+                                     "loud (values: families — colour family codes; attention — noticeable or quiet, what she "
+                                     "wants today). With noticeable it supports the outfit, with quiet it is a remark",
+    "large_items_share_tone": "the visible large items of different hues share one tone: equally light and equally "
+                              "saturated by their recorded colour names (values: families — colour family codes; lightness — "
+                              "light, medium or deep; saturation — vivid, medium or muted). A support: it holds different "
+                              "hues together. Its absence is no fault",
+    "large_items_light_dark_step": "two visible large items are a clear step of lightness apart: side by side the light one "
+                                   "looks lighter and the dark one darker than each does alone (values: attention — "
+                                   "noticeable or quiet, what she wants today). A fact to weigh, nothing to repair",
     "outfit_tonal_hue_split": "the colour scheme chosen for the day is tonal — one hue on the large items — and the "
                               "large items named are of different hues for certain: two colours of different hue, "
                               "or two neutrals of different families, warm and cool (values: scheme — scheme "
@@ -2242,6 +2258,9 @@ def _опис_keep_by():
                                       "code, chroma — the accessory's chroma, loud_from — the chroma from "
                                       "which a colour counts as loud)",
     # ГГ-1: опора, не зауваження — відлуння акценту гучним аксесуаром (K-COMP-05)
+    "scheme_accent_repeated": "the accent colour of the day's scheme is seen at two or more separate places of the outfit, so it "
+                              "reads as planned (values: families — colour family codes of the accent). A support. A single "
+                              "accent is not reported: whether it is a deliberate focus is yours to judge",
     "accessories_share_shade": "these visible accessories are linked by a shared shade code (values: shade — "
                                "the recorded colour range). Its role in the outfit is open",
     "accessory_echoes_accent": "a loud accessory in the tone of a loud item of the outfit is the second point of "
