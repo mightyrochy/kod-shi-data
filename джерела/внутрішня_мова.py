@@ -1159,6 +1159,10 @@ def _опис_keep_by():
     "heel_cost_on_walk": "relate the heel of this pair to her walk, using walk_min if given. Use heel_cm as the "
                          "shop's figure and any height with heel_source photo only as an estimate. If heel_size "
                          "is given, the shop measured that shoe size only. Leave comfort and the choice to her",
+    "short_step_on_walk": "the length and cut of this item shorten a normal step on a day she walks or moves (values: "
+                          "walk_min). Leave comfort and the choice to her",
+    "may_slip_on_walk": "only the fit holds this item in place, so it may slip on a day she walks or moves (values: "
+                        "walk_min). Leave comfort and the choice to her",
     "not_a_ban_her_choice": "this is not a ban: the choice is hers",
     "flat_pair_removes_cost": "a low-heeled pair removes this cost",
     "swap_pair_example": "such a pair, for example: she can take it along and change shoes when she wants",
@@ -1176,6 +1180,8 @@ def _опис_keep_by():
                                        "or a textile",
     # Розщеплення змішаних кодів (Е3-заміна-з-перевіркою): суддя без пулу кандидатів не називає заміни; лишається
     # порада без заміни. Змішані коди, з яких розщеплено нові (тут і нижче), — без емітента.
+    "warm_socks_and_less_time_outdoors": "the pair is her own choice and stays: warm socks if the pair has room for them, "
+                                         "and less time standing outdoors",
     "waterproof_before_wet_day": "not in this weather untreated: waterproof it beforehand, three times with full "
                                  "drying in between",
     # ── ЇЇ ВЛАСНА РІЧ: ЧИ ПІДІЙДЕ (`річ_з_фото.вердикт`) ─────────────────────
@@ -2808,8 +2814,11 @@ def _опис_keep_by():
     "measure_winter_outer_over_sweater": "fit a winter outer layer over a sweater, not a T-shirt",
     "belt_makes_ease_interval": "a belt makes the ease a range: the item passes the ladder of eases at "
                                 "several levels",
-    "outer_will_not_fit_over_bulky": "the outer layer will not fit over the bulky item under it (values: outer — the "
-                                     "layer, under — the item under it: item_id, kind — kind code, color — colour code)",
+    "outer_will_not_fit_over_bulky": "the outer layer has less room than the loose item under it, so when fastened it will "
+                                     "bunch the fabric and pull: a closer item under it, a roomier layer, or wear the layer "
+                                     "open if the weather allows",
+    "thick_layer_under_thin_outer": "a thick item sits under a thin outer layer and will push through it: layers lie well "
+                                    "when the thinner one is underneath",
     "thin_fitted_top_under_or_bulky_without_jacket": "under a fitted layer a thin top that follows the figure "
                                                      "(a shirt, a fine knit), or the bulky jumper without the "
                                                      "jacket, or with a loose cut on top",
@@ -2822,6 +2831,10 @@ def _опис_keep_by():
                                            "a layer for appearance. Each pair shows before and after: longest confirmed "
                                            "hem or sleeve, front state, or possible insulation degrees per layer. "
                                            "Null means unknown. These facts alone do not measure warmth",
+    "trousers_only_layer_on_legs_in_frost": "the trousers are the only layer on her legs in frost and their record does "
+                                            "not prove them warm: warm tights or thermal leggings fit under them, the "
+                                            "more so on a long walk. This does not prove that her legs will be cold "
+                                            "(values: weather_band — the day's weather band code)",
     "fill_power_without_fill_weight": "fill power without fill weight is no warmth measure",
     "ask_fill_weight_or_ignore_fill_power": "ask for the weight of the filling, or do not use fill power in "
                                             "the decision at all",
@@ -2840,6 +2853,19 @@ def _опис_keep_by():
     "wool_declared_goes_higher": "wool in the composition is declared: in the cold this layer ranks above the "
                                  "rest of its type",
     "oversize_lets_wind_in": "oversize lets wind in: do not count it as warmth",
+    "close_winter_layer_needs_room": "a close-cut winter outer layer without stretch: whether it closes over the sweater "
+                                     "worn under it is known only by trying it on",
+    "close_cut_limits_arms": "a close-cut outer layer without stretch on a day with much movement: it sits cleaner and "
+                             "gives the arms less room",
+    "raise_and_cross_arms_when_trying": "when trying it on, raise the arms and bring them together in front",
+    "set_in_shoulder_hard_to_alter": "a set-in sleeve: the shoulder is the costliest place to alter, so it is checked "
+                                     "first when trying on",
+    "high_closed_front_across_bust": "she wants less attention on the bust, and this outer layer closes high and flat "
+                                     "across it (values: collar — the collar, front_closure — how the front closes)",
+    "outer_layer_widens_shoulders": "she wants less attention on the shoulders, and this outer layer adds width there "
+                                    "(values: detail — what adds it)",
+    "raised_pockets_at_hips": "she wants less attention on the hips, and this outer layer has raised pockets there "
+                              "(values: pockets — their kinds)",
     "through_quilting_slightly_colder": "through-stitched quilting is slightly colder; a tiebreak only",
     "outer_warmth_note": "a note about the warmth of the outer layer (values: note — the text of the note)",
     "long_item_on_short_height_ranked": "a long item on a petite height: the length goes into the ranking, "
@@ -2847,10 +2873,11 @@ def _опис_keep_by():
     "shorter_outer_or_fitted_version": "a shorter outer layer, or this one fitted at the waist",
     "outer_length_share_of_height": "the outer layer's length as a share of her height (values: length_cm — "
                                     "the length, share_pct — the share as a percentage)",
-    "outer_edges_nearly_coincide": "the edges of the outer layer and of the item under it almost coincide "
-                                   "(values: gap_cm — the difference between the edges, direction — "
-                                   "outer_longer: the outer layer is longer and this can be altered; "
-                                   "outer_shorter: it is shorter and there is no alteration)",
+    "outer_edges_nearly_coincide": "the visible hem under the outer layer ends almost where the outer layer ends, which "
+                                   "looks accidental; a clear difference either way reads as meant (values: direction — "
+                                   "outer_longer: the outer layer can be shortened; outer_shorter: only another item "
+                                   "helps; same_level: both end at the same body level; level — that level; gap_cm — "
+                                   "the smallest difference by the shop's measurements)",
     "shorten_outer_or_other_outer": "shorten the outer layer to a clean difference (this moves the pockets, "
                                     "the lapels and the fastening), or another item in the outer-layer slot",
     "change_bottom_or_other_outer": "change the skirt or the dress, since the outer layer cannot be "
@@ -2859,7 +2886,10 @@ def _опис_keep_by():
     "edge_violation_terminal": "edge conflict terminal: it cannot be lengthened",
     "shorten_outer_layer": "shorten the outer layer",
     "other_item_lower_edge_slot": "another item in the lower-edge slot",
-    "volume_not_cancelled_by_volume": "volume is not cancelled by volume",
+    "volume_not_cancelled_by_volume": "a bulky outer layer over a wide bottom or a full dress, with no waist, closer fit or "
+                                      "bare leg in sight: the outfit has no clear line anywhere. A calmer bottom or a "
+                                      "shorter layer gives it one. A shape she chose on purpose can stay (values: bulk — "
+                                      "cut, pile or filling of the layer)",
     "lower_inner_volume_or_shorten_outer": "lower the inner volume — straight or narrow jeans, a skirt that "
                                            "follows the figure — or shorten the outer layer and leave the "
                                            "bottom as it is",
@@ -2867,8 +2897,8 @@ def _опис_keep_by():
                        "the pile)",
     "smoother_pile_if_width_unwanted": "a smoother pile if the width is unwanted",
     "quilting_geometry_visible_axis": "quilting geometry is a visible axis of volume",
-    "double_breasted_outer_can_be_worn_open": "a double-breasted outer layer can be worn open without its belt "
-                                           "(values: belt — none or detachable)",
+    "double_breasted_belt_hangs_when_open": "this double-breasted layer is worn open, but its belt is sewn on and will "
+                                            "hang loose: fasten the layer or tie the belt",
     "detachable_hood_configuration_axis": "a detachable hood is a configuration choice",
     "remove_hood_when_no_volume_needed": "remove the hood when shoulder volume is not wanted",
     "shoulder_levers_vs_her_widest": "the outer layer's levers at the shoulders against the place where she "
@@ -2881,7 +2911,8 @@ def _опис_keep_by():
                                                     "fullest point",
     "front_shelf_across_bust_deeper_v": "the front lies as a shelf across the bust, so a deeper V is needed: "
                                         "a lower fastening or a revere",
-    "jacket_peeks_under_coat": "the jacket peeks out under the coat",
+    "jacket_peeks_under_coat": "the tailored jacket shows below the outer layer worn over it (values: edge — hem or "
+                               "sleeve). A longer outer layer covers it; a deliberately cropped one can stay",
     "longer_outer_layer": "a longer outer layer: a short coat over tailoring fails by construction",
     "outer_shoulder_off_body": "the outer layer's shoulder does not meet the body (values: direction — wider: "
                                "wider, still repairable; narrower: narrower, with no repair)",
@@ -3749,15 +3780,8 @@ _ОПИСИ_КЛІТИНОК = {
                                         "a soft palette is made dramatic by lightness contrast, texture and "
                                         "shine, not by chroma (K-PAL-12)"),
     # аксесуари
-    "tights_density": ("щільність колгот відповідає щільності решти тканин",
-                       "the density of the tights matches the fabric weight of the day (K-HOS-01)"),
-    "tights_link": ("колготи поєднують взуття з нижньою частиною образу",
-                    "tights are a link of «shoes – leg – bottom», not a separate choice (K-HOS-02)"),
     "necklace_off_neckline": ("край намиста помітно відділений від краю вирізу",
                               "the edge of a necklace does not coincide with the edge of the neckline (K-JEW-01)"),
-    "accessory_edge_placement": ("край прикраси вдало лежить відносно вигину тіла",
-                                 "the edge of an accessory does not sit on a curve of the body where it can go "
-                                 "elsewhere (K-EDG-01, K-ACC-04)"),
     "price_per_combinations": ("ціна речі виправдана кількістю поєднань із нею",
                                "the price is divided by the combinations the item enters (K-PRC-01)"),
     "repairable_shoes": ("взуття можна ремонтувати й довше носити",
@@ -3787,7 +3811,7 @@ _ОПИСИ_КЛІТИНОК = {
 ТЕМИ_КЛІТИНОК = {код: тема for код, (тема, _) in _ОПИСИ_КЛІТИНОК.items()}
 # ід пункту (`суд_чеклісти.ЧЕКЛІСТ_*`, перше поле) → код. Ід унікальні через усі чотири списки;
 # «K-CLR-02» — пункт контрасту біля обличчя, який оцінка образу додає до них сама (ВМ-3б).
-ЧЕКЛІСТ_КОДИ = {24: 'event_role_known', 25: 'companion_formality_known', 26: 'occasion_season_known', 28: 'life_transition_known', 30: 'matching_opaque_tights_known', 31: 'declared_column_known', 22: "host_context_known", 23: "creative_environment_known", 21: "direct_sun_heat", 1: "chroma_budget", 2: "single_focus", 3: "lightness_steps", 
+ЧЕКЛІСТ_КОДИ = {24: 'event_role_known', 25: 'companion_formality_known', 26: 'occasion_season_known', 28: 'life_transition_known', 30: 'matching_opaque_tights_known', 31: 'declared_column_known', 22: "host_context_known", 23: "creative_environment_known", 21: "direct_sun_heat", 1: "chroma_budget", 2: "single_focus", 3: "lightness_steps",
     5: "formality_spread", 6: "shine_budget", 7: "print_budget", 8: "layering_depth", 9: "accent_echo",
     11: "hem_off_widest_point", 12: "one_metal", 13: "genre_dominant",
     17: "layer_hems_apart", 18: "repairs_not_opposed", 20: "neutrals_tone_or_step", "B2": "not_median_choice",
@@ -3795,8 +3819,7 @@ _ОПИСИ_КЛІТИНОК = {
     "B6": "not_same_for_anyone", "B7": "passport_from_talk", "P1": "face_colour_in_windows",
     "P2": "colours_in_her_pairings", "P3": "print_dominant_hers", "P4": "off_palette_has_carrier",
     "P5": "grey_hair_eyes_lead", "P7": "face_colour_eye_side",
-    "P8": "scheme_chosen", "P9": "soft_palette_drama_by_lightness", "A2": "tights_density", "A3": "tights_link",
-    "A5": "necklace_off_neckline", "A6": "accessory_edge_placement",
+    "P8": "scheme_chosen", "P9": "soft_palette_drama_by_lightness", "A5": "necklace_off_neckline",
     "A7": "price_per_combinations", "A8": "repairable_shoes", "A9": "refusal_reason_physical",
     "A10": "glasses_in_chroma", "A11": "jewelry_kind_asked", "A12": "accent_surfaces_differ",
     "A13": "weather_withstood", "A14": "metal_is_surface", "K-CLR-02": "face_contrast"}
@@ -3874,6 +3897,9 @@ if _спільні:
                       "weather_band — the day's weather band code)",
     "shoes_not_boots": "in this frost (-8 to +2 and below) the closed outfit needs a closed boot or ankle boot, and by "
                        "its record these shoes are another kind (values: weather_band — the day's weather band code)",
+    "her_pair_cold_in_frost": "she chose this pair herself; in this frost a closed warm boot or ankle boot keeps feet "
+                              "warmer, and by its record this pair is open, of another kind or not warm (values: "
+                              "weather_band — the day's weather band code)",
     "shoes_type_unknown": "the record does not say whether these shoes are a boot or an ankle boot, which a frost day "
                           "needs (values: weather_band — the day's weather band code)",
     "shoes_warmth_unknown": "the record does not say whether these shoes warm in this deep frost: neither insulation "
@@ -3921,6 +3947,11 @@ if _спільні:
     "outfit_hem_reaches_shoes": "the lower hem meets or covers the footwear edge",
     "outfit_footwear_lighter_than_bottom": "the footwear may look too delicate for the weight and texture of the lower garment",
     "outfit_footwear_heavier_than_bottom": "the footwear may outweigh the light fabric of the lower garment",
+    "outfit_leg_line_high_vamp": "a closed, high-cut shoe stands out against the visible leg and cuts the longer line "
+                                 "she asked for near the ankle",
+    "outfit_leg_line_shoe_edge": "the top edge of the boot stands out against the visible leg or tights and divides "
+                                 "the longer line she asked for",
+    "outfit_leg_line_low_vamp": "the low-cut shoe carries the visible line of the leg towards the toes",
     "outfit_boot_shaft_at_widest_calf": "the visible top edge of the boot shaft sits at the widest part of the calf",
     "palette_base_missing_on_big_items": "the base colour chosen for the outfit is certainly on none of its visible major "
                                          "items",
