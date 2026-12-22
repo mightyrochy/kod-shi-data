@@ -1,0 +1,28 @@
+{
+ "версія": 1,
+ "запит": {
+  "model": "claude-sonnet-5-5",
+  "max_tokens": 4000,
+  "messages": [
+   {
+    "role": "user",
+    "content": [
+     {
+      "type": "text",
+      "text": "{\"task\": {\"role\": \"You are a personal stylist. Put together one outfit for her case.\", \"rules\": [\"Items one per line, garments first, then shoes and accessories: what it is, cut, length, color with its hex code, fabric.\", \"An outer layer only when the weather needs it; in the warm or hot band there is none.\", \"Last, why this outfit works, in 3–4 sentences.\"], \"limits\": [\"Do not name lightness numbers, body measurements or height in numbers, or body-type labels, and do not say you had limits.\", \"The answer is plain text laid out as the rules say, not JSON.\"], \"language\": \"English\", \"answer\": \"OUTFIT_TEXT\", \"input\": [\"\\\"case\\\" — her case: the occasion, where and when, the weather, the dress code, her wishes and refusals — as codes, her own words as quotes; do not take an item that goes against her refusals or her words\", \"\\\"goal_zones\\\" — the body zones she wants to draw the eye away from, with any goal; keep these zones quiet; the rest of the look follows goal\", \"\\\"person\\\" — facts about her from her photo and measurements, without conclusions: colors in hex (one per measurement), sizes in cm\"]}, \"case\": {\"her_day_in_words\": \"She has yoga in the morning.\", \"goal\": \"not_said\", \"goal_priorities\": \"not_said\", \"goal_zones\": \"not_said\", \"intent\": [], \"wishes\": \"not_said\", \"refusals\": \"not_said\", \"jewelry\": \"not_said\", \"makeup\": \"not_said\", \"palette_scheme\": \"not_said\", \"named_items\": [], \"day\": {\"occasion\": {\"value\": \"sport\", \"source\": \"її_слова\"}, \"role\": \"unknown\", \"month\": \"unknown\", \"weekday\": \"unknown\", \"weather_band\": {\"value\": \"frost\", \"source\": \"дата\"}, \"wind_band\": \"unknown\", \"precipitation\": \"unknown\", \"movement\": {\"value\": \"sport\", \"source\": \"вивела\"}, \"walk_min\": \"unknown\", \"surface\": \"unknown\", \"duration_hours\": \"unknown\", \"season\": {\"value\": \"winter\", \"source\": \"дата\"}, \"light\": {\"value\": \"daylight\", \"source\": \"код\", \"from\": [\"stages.part_of_day\"]}, \"salt\": \"unknown\", \"dress_code\": \"unknown\", \"weather_band_range\": \"-8 to below 2 C\", \"stages\": [{\"place\": \"sport\", \"outdoors\": \"unknown\", \"part_of_day\": \"morning\", \"source\": \"її_слова\", \"occasion\": \"sport\", \"stage\": 0, \"formality_range\": \"home\"}], \"place\": \"sport\", \"unknown\": [\"role\", \"month\", \"weekday\", \"wind_band\", \"precipitation\", \"walk_min\", \"surface\", \"duration_hours\", \"salt\", \"dress_code\"]}}, \"person\": {\"skin_hex\": \"#b48e77\", \"hair_hex\": \"#716051\", \"eyes_hex\": \"#65663d\", \"height_cm\": 168, \"girths_cm\": {\"shoulders\": 98, \"bust\": 92, \"waist\": 74, \"hips\": 99}}}"
+     }
+    ]
+   }
+  ],
+  "temperature": 1
+ },
+ "відповідь": {
+  "status": 200,
+  "contentType": "application/json",
+  "headers": {
+   "x-model": "claude:sonnet"
+  },
+  "body": "{\"content\":[{\"type\":\"text\",\"text\":\"Base top: fitted crew-neck long-sleeve training top, hip length, deep teal #1F5C5B, moisture-wicking brushed jersey.\\n\\nLeggings: high-rise, close-fitting, full length, dark charcoal #33363A, brushed thermal stretch knit.\\n\\nMid layer: relaxed half-zip pullover with a stand collar, high-hip length, warm oatmeal #CDBFA8, soft grid fleece.\\n\\nCoat: straight hooded puffer with a two-way zip, mid-calf length, deep olive #4A4F2E, water-resistant shell with insulated fill.\\n\\nSocks: ribbed crew socks, mid-calf length, charcoal #33363A, merino blend.\\n\\nBoots: insulated lace-up winter boots with a lugged grip sole, ankle height, dark brown #4B3629, waterproof leather.\\n\\nHat: close-fitting ribbed beanie with a turned cuff, covering the ears, warm oatmeal #CDBFA8, merino wool.\\n\\nGloves: slim knit gloves, wrist length, dark charcoal #33363A, wool blend.\\n\\nScarf: medium-width wrap scarf, chest length, muted rust #9A5236, soft brushed wool.\\n\\nBag: roomy zip-top tote with shoulder straps, medium-large size, dark brown #4B3629, water-resistant nylon.\\n\\nThis outfit lets you go to yoga in freezing weather already dressed to practise: take off the outer pieces and you are ready in the teal top and leggings, which move with you. The fleece and long puffer hold warmth on the way there and afterwards, while the grippy boots help on icy ground. Deep teal, olive and rust echo the warmth of your hair and eyes, and the oatmeal near your face keeps the darker winter shades soft.\"}],\"usage\":{\"input_tokens\":2242,\"output_tokens\":601},\"stop_reason\":\"end_turn\"}",
+  "секунд": 5.63
+ }
+}
