@@ -74,10 +74,11 @@ def _слово(код, *теми, текст):
         "What her wardrobe lacks: in her_wardrobe look for neutral basics, solid colours, prints and textures, and name the "
         "class with none; equal shares are not needed. No her_wardrobe: say you do not know her clothes and ask for a few.")),
     _слово("K-PAL-17", "wardrobe", текст=(
-        "What her wardrobe lacks by colour: her_palette_in_wardrobe.roles_missing are the roles of her palette that none of "
-        "her saved pieces fills; name one or two as the next useful piece, not as a fault. near_face pieces suit her by the "
-        "face; an away_from_face colour is fine low down; for outside_near_face, put a near_face colour between it and her "
-        "face. For roles_unclear, colour_not_known and not_known, say it is not known.")),
+        "What her wardrobe lacks by colour: roles_missing in her_palette_in_wardrobe; name one or two as the next useful "
+        "piece, not as a fault. For roles_unclear, colour_not_known and not_known, say it is not known.")),
+    _слово("K-PAL-17.face", "wardrobe", текст=(
+        "Which of her clothes to wear by the face: near_face pieces suit her there; away_from_face colours are fine low "
+        "down; with outside_near_face, put a near_face colour between it and her face. The rest is not judged.")),
     _слово("K-PAL-14", "her_colours", текст=(
         "What to avoid: name furthest_colours as the furthest from her own, not forbidden; away from the face, in a skirt or "
         "shoes, she can wear them. A trait in not_known: say that side is not known.")),

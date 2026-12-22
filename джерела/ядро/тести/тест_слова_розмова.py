@@ -17,7 +17,7 @@ from ядро.тести.тест_одне_вікно import ПРОФІЛЬ_ГЛ
 ПОЛОЖЕННЯ = {
     "size_fit": {"K-OUT-42", "K-SHO-13", "K-SHO-14", "K-END-02", "T6-3.6b", "T6-3.6f", "T6-3.6e"},
     "buying": {"R-USE-05", "R-USE-06", "R-USE-09", "T6-3.6d", "T6-3.6e", "T6-4.6"},
-    "wardrobe": {"R-USE-01", "R-USE-02", "R-USE-08", "T6-3.6a", "K-PAL-17"},
+    "wardrobe": {"R-USE-01", "R-USE-02", "R-USE-08", "T6-3.6a", "K-PAL-17", "K-PAL-17.face"},
     "her_colours": {"K-PAL-14", "R-CHEV-08.face", "R-CHEV-02", "R-CHEV-18"}}
 
 
