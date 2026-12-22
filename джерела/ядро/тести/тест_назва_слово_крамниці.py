@@ -7,10 +7,12 @@
 import os
 import tempfile
 import unittest
+from types import SimpleNamespace
 from xml.sax.saxutils import escape
 
 import фід_каталог
 from фід_варіант import поле_одного_кольору
+from ядро import додатки, запит, ситуація
 from ядро import назва_з_запису as НЗ
 from ядро.запит import _ознаки_коду
 from ядро.річ import читати
@@ -38,6 +40,19 @@ class СловоКрамниціВНазві(unittest.TestCase):
                 # факт кольору запиту картки — те саме слово, що в назві; код відтінку суду й добору — як був
                 self.assertEqual("молочний", _колір_факту(річ))
                 self.assertEqual("pale_yellow", НЗ.відтінок(річ))
+
+    def test_доповнення_з_каталогу_має_одне_слово_в_назві_й_факті(self):
+        сумка = {"id": "9185", "слот": "сумка", "url": "https://example.org/9185", "колір_назва": "молочний",
+                 "колір_крамниці": "молочний", "мітки_речі": {"місце": "сумка", "код": {
+                     "kind": "bag", "colour": [{"shade": "pale_yellow", "share": 1.0}]}}}
+        група = додатки.Група("a1", {"name": "сумка", "kind": "bag"}, frozenset({"bag"}), "offered",
+                              (("o1.a1-1", сумка),))
+        товар, = додатки.вибрати((група,), {"a1": "o1.a1-1"})
+        self.assertEqual("pale_yellow", товар["опора_опису"]["colour"])  # стилістці — код, як був
+        склад = SimpleNamespace(речі=[товар], заяви_картки=(), дія_для_вибору=None, свідомі=(), невідоме=(), рука=1)
+        межа = запит.межа_картки(склад, ситуація.порожня("2026-12-22"))
+        факт, = [ф for ф in межа.факти.values() if ф["state"] == "item"]
+        self.assertEqual(("молочна сумка", "молочний"), (факт["label"], факт["colour"]))
 
     def test_слово_зводиться_до_прикметника_з_відмінками(self):
         for поле in ("milk", "айворі", "молоко"):
