@@ -1,0 +1,110 @@
+"""Її відмова, про яку запис речі мовчить: така річ чекає нестачі, а картка каже, чого не знаємо."""
+import unittest
+
+from ядро import відмови, незнане_відмови as нв, під_день, пул, ситуація
+from ядро.поняття import Ситуація
+from ядро.річ import читати
+from ядро.тести.тест_вимоги_дня import _рядок
+
+ДАТА = "2026-12-21"
+
+
+def _річ(ід, місце="верх", **код):
+    return _рядок(ід, місце, **код)
+
+
+def _день(межі):
+    факт = відмови.факт(межі, {ід: "її слова" for ід, _, _ in відмови.умови(межі)})
+    return ситуація.скласти(1, {"відмови": факт}, ДАТА)
+
+
+def _умови(рядок, межі):
+    return [у[1:] for у in нв.незнане(читати(рядок), межі)]
+
+
+class Незнане(unittest.TestCase):
+    def test_виріз(self):
+        межі = {"зона": ["neckline"]}
+        self.assertEqual(_умови(_річ("a", kind="t_shirt"), межі), [("зона", "neckline")])
+        self.assertEqual(_умови(_річ("b", kind="t_shirt", neckline={"shape": "round", "depth": "collarbone"}), межі), [])
+        self.assertEqual(_умови(_річ("c", "взуття", kind="ankle_boots"), межі), [])
+
+    def test_закрита_спина_відома(self):
+        межі = {"зона": ["back"]}
+        self.assertEqual(_умови(_річ("a", kind="t_shirt"), межі), [("зона", "back")])
+        self.assertEqual(_умови(_річ("b", kind="t_shirt", exposure="none"), межі), [])
+        self.assertEqual(_умови(_річ("c", kind="t_shirt", exposure={"open_back": "none", "midriff_exposure": "bare"}),
+                                межі), [])
+
+    def test_вовна(self):
+        межі = {"речі": [{"fiber": ["wool"]}]}
+        self.assertTrue(_умови(_річ("a", kind="sweater"), межі))
+        self.assertFalse(_умови(_річ("b", kind="sweater", fiber=[{"fiber": "cotton", "percent": 100}]), межі))
+        self.assertFalse(_умови(_річ("c", kind="sweater", fiber=[{"fiber": "wool", "percent": 100}]), межі))
+        self.assertFalse(_умови(_річ("d", "сумка", kind="bag", material="leather"), межі))
+
+    def test_підбор_що_перетинає_межу(self):
+        self.assertTrue(_умови(_річ("a", "взуття", kind="ankle_boots"), {"підбор_до_см": 5}))
+        self.assertFalse(_умови(_річ("b", "взуття", kind="ankle_boots", heel_shape="none"), {"без_підборів": True}))
+
+    def test_інший_вид_не_мовчить(self):
+        self.assertFalse(_умови(_річ("a", "низ", kind="trousers"),
+                                {"речі": [{"kind": ["skirt"], "length": ["mid_thigh"]}]}))
+
+
+class ДобірІКартка(unittest.TestCase):
+    МЕЖІ = {"речі": [{"fiber": ["wool"]}]}
+    БАВОВНА = [{"fiber": "cotton", "percent": 100}]
+
+    def _пул(self, чистих, мовчазних=5):
+        каталог = ([_річ(f"ч{i}", kind="t_shirt", fiber=self.БАВОВНА) for i in range(чистих)]
+                   + [_річ(f"м{i}", kind="t_shirt") for i in range(мовчазних)]
+                   + [_річ("вовна", kind="t_shirt", fiber=[{"fiber": "wool", "percent": 100}])])
+        return пул.зібрати(_день(self.МЕЖІ), 1, 7, каталог)
+
+    def test_мовчазна_чекає_нестачі(self):
+        іди = {р["ід"] for р in self._пул(пул._ПІДЛОГА).речі}
+        self.assertEqual(іди, {f"ч{i}" for i in range(пул._ПІДЛОГА)})
+
+    def test_бракує_чистих_ідуть_усі_мовчазні_після_них(self):
+        добір = self._пул(3)
+        іди = [р["ід"] for р in добір.речі]
+        self.assertNotIn("вовна", іди)
+        self.assertEqual({р["ід"] for р in добір.речі if р["_ярус"] == пул._НЕ_ЗНАЄ_ВІДМОВИ}, {f"м{i}" for i in range(5)})
+        self.assertEqual({і[0] for і in іди[:3]}, {"ч"})
+
+    def test_картка_каже_чого_не_знає(self):
+        добір = self._пул(0, 1)
+        річ = next(iter(добір.записи.values()))
+        рядки = нв.для_картки(річ, добір.осі_речей[річ.ід], відмови.уривки(_день(self.МЕЖІ).сказала["відмови"]))
+        self.assertEqual(рядки, ({"код": нв.ПРИЧИНА, "річ": "м0", "тема": "склад тканини",
+                                  "значення": {"her_refusal": "її слова"}},))
+
+    def test_картка_й_її_запит(self):
+        from ядро import запит, картка, розбір, суд
+        from ядро.тести.тест_н2 import _збір
+
+        день = Ситуація(1, {"відмови": _день(self.МЕЖІ).сказала["відмови"]})
+        добір = пул.зібрати(день, 1, 7, [
+            _річ("сукня", "сукня", kind="dress"), _річ("пара", "взуття", kind="shoes", material="leather")])
+        образ, = розбір.прочитати(_збір(добір, "сукня", "пара"), "складання", добір)
+        готова = картка.зібрати(образ, суд.судити(образ, день, добір, {}), None, добір, {}, ситуація=день)
+        свої = [р for р in готова.невідоме if р["код"] == нв.ПРИЧИНА]
+        self.assertEqual([(р["річ"], р["тема"]) for р in свої], [("сукня", "склад тканини")])
+        факти = [ф for ф in запит.межа_картки(готова, день).факти.values() if ф.get("code") == нв.ПРИЧИНА]
+        self.assertEqual([(ф["topic"], ф["values"], len(ф["items"])) for ф in факти],
+                         [("склад тканини", {"her_refusal": "її слова"}, 1)])
+
+    def test_суд_речі_називає_модель_чого_не_знає(self):
+        from ядро import покупка
+
+        вхід = {"ситуація": _день(self.МЕЖІ).в_json(), "дата": ДАТА}
+        речі = покупка.оцінити(вхід, [_річ("а", kind="t_shirt"), _річ("б", kind="t_shirt", fiber=self.БАВОВНА)])
+        брак = [[б for б in р["missing"] if б["input"] == нв.ПРИЧИНА] for р in речі["покупка"]["items"]]
+        self.assertEqual(брак, [[{"input": нв.ПРИЧИНА, "refusal": {"kind": "item", "value": {"fiber": ["wool"]}},
+                                  "her_words": "її слова"}], []])
+
+    def test_без_відмови_мовчання_нічого_не_міняє(self):
+        річ = читати(_річ("м", kind="t_shirt"))
+        вирок = під_день.судити(річ, під_день.день(ситуація.скласти(1, {}, ДАТА)))
+        self.assertFalse(вирок.не_знає_відмови)
