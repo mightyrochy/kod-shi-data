@@ -236,8 +236,7 @@ def оцінити(вхід, рядки, кадри=(), *, каталог=(), з
             дані["source"] = "her_words"
         речі.append(дані)
     фото = [{"photo": ф, "items": [адреси[к.ід] for к in кандидати if ф in к.фото]} for ф in кадри]
-    непрочитані = [{"photo": ф["photo"], "reason": "No garment record was obtained from this photo"}
-                   for ф in фото if not ф["items"]]
+    непрочитані = [{"photo": ф["photo"]} for ф in фото if not ф["items"]]
     випадок = {**запит._день(день), **запит._випадок(день)}
     її = запит._людина(день, профіль, "складання")
     if кандидати and all(к.слот != НЕВІДОМО and not силует.одяг(к) for к in кандидати):
