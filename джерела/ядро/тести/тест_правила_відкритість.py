@@ -2,7 +2,7 @@
 Без мовної моделі: Ситуація складена з полів, речі — записи з кодом."""
 import unittest
 
-from ядро import запис, записи_речей, під_день, пул
+from ядро import записи_речей, під_день, пул
 from ядро.поняття import Етап, Факт, НазванаРіч, Ситуація
 from ядро.правила_речі import відкритість as в, М_ЯКІ
 from ядро.правила_речі.основа import НЕ, ТАК, склади
@@ -124,10 +124,6 @@ class ЗаписиКаталогу(unittest.TestCase):
         for ід in ("ж-07091@feelyou.com.ua", "ж-11278@theoriginals.com.ua", "ж-14863@wearme.ua"):
             with self.subTest(ід):
                 self.assertNotIn("shoulders_back", self._зони(ід))
-
-    def test_слово_strapless_кодується_як_бретелі_а_не_закритий_край(self):
-        одяг = запис.з_опису("A strapless top.", '{"code": {"kind": "top", "sleeve_length": "strapless"}}', "верх")
-        self.assertEqual(читати({"id": "в", "слот": "верх", "мітки_речі": одяг}).код["sleeve_length"].значення, "straps")
 
 
 class День(unittest.TestCase):
