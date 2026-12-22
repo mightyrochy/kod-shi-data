@@ -3828,15 +3828,10 @@ _ОПИСИ_КЛІТИНОК = {
     "metal_is_surface": ("метал утворює поверхню прикраси",
                          "the metal of the jewelry is the surface of the item, not a rim on fabric or a stone "
                          "setting (K-COL-06-M, K-CRA-07)"),
-    # пункт оцінки «Оціни мій образ» (`оцінка_образу._контраст_обличчя`), не чекліста суду: суд
-    # образу віддає лише порушення K-CLR-02, а «в межах» оцінка робить пунктом сама (ВМ-3б)
-    "face_contrast": ("перехід від світлого до темного біля обличчя відповідає твоєму контрасту",
-                      "the lightness jump near her face matches her own contrast (K-CLR-02)"),
 }
 ПУНКТИ_ЧЕКЛІСТА = {код: визначення for код, (_, визначення) in _ОПИСИ_КЛІТИНОК.items()}
 ТЕМИ_КЛІТИНОК = {код: тема for код, (тема, _) in _ОПИСИ_КЛІТИНОК.items()}
-# ід пункту (`суд_чеклісти.ЧЕКЛІСТ_*`, перше поле) → код. Ід унікальні через усі чотири списки;
-# «K-CLR-02» — пункт контрасту біля обличчя, який оцінка образу додає до них сама (ВМ-3б).
+# ід пункту (`суд_чеклісти.ЧЕКЛІСТ_*`, перше поле) → код. Ід унікальні через усі чотири списки.
 ЧЕКЛІСТ_КОДИ = {25: 'companion_formality_known', 26: 'occasion_season_known', 28: 'life_transition_known', 30: 'matching_opaque_tights_known', 31: 'declared_column_known', 23: "creative_environment_known", 21: "direct_sun_heat", 1: "chroma_budget", 2: "single_focus", 3: "lightness_steps",
     5: "formality_spread", 6: "shine_budget", 7: "print_budget", 8: "layering_depth", 9: "accent_echo",
     11: "hem_off_widest_point", 12: "one_metal", 13: "genre_dominant",
@@ -3848,7 +3843,7 @@ _ОПИСИ_КЛІТИНОК = {
     "P8": "scheme_chosen", "P9": "soft_palette_drama_by_lightness", "A5": "necklace_off_neckline",
     "A7": "price_per_combinations", "A8": "repairable_shoes",
     "A10": "glasses_in_chroma", "A11": "jewelry_kind_asked", "A12": "accent_surfaces_differ",
-    "A13": "weather_withstood", "A14": "metal_is_surface", "K-CLR-02": "face_contrast"}
+    "A13": "weather_withstood", "A14": "metal_is_surface"}
 _спільні = set(ПУНКТИ_ЧЕКЛІСТА) & set(ЗАЯВИ)
 if _спільні:
     raise KeyError("код пункту чекліста збігся з кодом заяви: %s" % sorted(_спільні))

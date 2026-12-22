@@ -654,7 +654,7 @@ def площі_схеми(речі, сім_ї, тіло=None, за_ід=None):
         if not проф:
             continue
         в, н = r.get("верх_см"), r.get("низ_см")
-        if в is None or н is None or r.get("край_джерело") == "дефолт слота":
+        if в is None or н is None:
             дефолтних += 1
         if в is None or н is None:
             в, н = _краї_слота(сл, H)
