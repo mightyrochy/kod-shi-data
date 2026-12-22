@@ -744,7 +744,6 @@ class ПередачаСуду(TestCase):
         self.assertEqual(правила["K-CRA-06"], {"стан": "суджено"})
         self.assertEqual(пункти["context.event_role_known"], {"стан": "немає_входу", "поле": "роль"})
         self.assertEqual(пункти["excess.host_context_known"], {"стан": "немає_входу", "поле": "господар"})
-        self.assertEqual(пункти["accessories.tights_density"], {"стан": "нема_чого"})
         self.assertEqual(пункти["excess.single_focus"], {"стан": "немає_входу", "поле": "площа"})
         self.assertEqual(вирок.чекліст["excess.layer_hems_apart"],
                          {"стан": "немає_входу", "поле": "довжина виробу"})

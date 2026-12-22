@@ -1159,6 +1159,10 @@ def _опис_keep_by():
     "heel_cost_on_walk": "relate the heel of this pair to her walk, using walk_min if given. Use heel_cm as the "
                          "shop's figure and any height with heel_source photo only as an estimate. If heel_size "
                          "is given, the shop measured that shoe size only. Leave comfort and the choice to her",
+    "short_step_on_walk": "the length and cut of this item shorten a normal step on a day she walks or moves (values: "
+                          "walk_min). Leave comfort and the choice to her",
+    "may_slip_on_walk": "only the fit holds this item in place, so it may slip on a day she walks or moves (values: "
+                        "walk_min). Leave comfort and the choice to her",
     "not_a_ban_her_choice": "this is not a ban: the choice is hers",
     "flat_pair_removes_cost": "a low-heeled pair removes this cost",
     "swap_pair_example": "such a pair, for example: she can take it along and change shoes when she wants",
@@ -3799,15 +3803,8 @@ _ОПИСИ_КЛІТИНОК = {
     # аксесуари
     "glove_sleeve_length": ("довжини рукавичок і рукавів узгоджені",
                             "glove length and sleeve length are one decision (K-GLV-02)"),
-    "tights_density": ("щільність колгот відповідає щільності решти тканин",
-                       "the density of the tights matches the fabric weight of the day (K-HOS-01)"),
-    "tights_link": ("колготи поєднують взуття з нижньою частиною образу",
-                    "tights are a link of «shoes – leg – bottom», not a separate choice (K-HOS-02)"),
     "necklace_off_neckline": ("край намиста помітно відділений від краю вирізу",
                               "the edge of a necklace does not coincide with the edge of the neckline (K-JEW-01)"),
-    "accessory_edge_placement": ("край прикраси вдало лежить відносно вигину тіла",
-                                 "the edge of an accessory does not sit on a curve of the body where it can go "
-                                 "elsewhere (K-EDG-01, K-ACC-04)"),
     "price_per_combinations": ("ціна речі виправдана кількістю поєднань із нею",
                                "the price is divided by the combinations the item enters (K-PRC-01)"),
     "repairable_shoes": ("взуття можна ремонтувати й довше носити",
@@ -3846,8 +3843,8 @@ _ОПИСИ_КЛІТИНОК = {
     "B6": "not_same_for_anyone", "B7": "passport_from_talk", "P1": "face_colour_in_windows",
     "P2": "colours_in_her_pairings", "P3": "print_dominant_hers", "P4": "off_palette_has_carrier",
     "P5": "grey_hair_eyes_lead", "P6": "context_keeps_edge_colour", "P7": "face_colour_eye_side",
-    "P8": "scheme_chosen", "P9": "soft_palette_drama_by_lightness", "A1": "glove_sleeve_length", "A2": "tights_density", "A3": "tights_link",
-    "A5": "necklace_off_neckline", "A6": "accessory_edge_placement",
+    "P8": "scheme_chosen", "P9": "soft_palette_drama_by_lightness", "A1": "glove_sleeve_length",
+    "A5": "necklace_off_neckline",
     "A7": "price_per_combinations", "A8": "repairable_shoes", "A9": "refusal_reason_physical",
     "A10": "glasses_in_chroma", "A11": "jewelry_kind_asked", "A12": "accent_surfaces_differ",
     "A13": "weather_withstood", "A14": "metal_is_surface", "K-CLR-02": "face_contrast"}
@@ -3975,6 +3972,11 @@ if _спільні:
     "outfit_hem_reaches_shoes": "the lower hem meets or covers the footwear edge",
     "outfit_footwear_lighter_than_bottom": "the footwear may look too delicate for the weight and texture of the lower garment",
     "outfit_footwear_heavier_than_bottom": "the footwear may outweigh the light fabric of the lower garment",
+    "outfit_leg_line_high_vamp": "a closed, high-cut shoe stands out against the visible leg and cuts the longer line "
+                                 "she asked for near the ankle",
+    "outfit_leg_line_shoe_edge": "the top edge of the boot stands out against the visible leg or tights and divides "
+                                 "the longer line she asked for",
+    "outfit_leg_line_low_vamp": "the low-cut shoe carries the visible line of the leg towards the toes",
     "outfit_boot_shaft_at_widest_calf": "the visible top edge of the boot shaft sits at the widest part of the calf",
     "palette_base_missing_on_big_items": "the base colour chosen for the outfit is certainly on none of its visible major "
                                          "items",
