@@ -1179,6 +1179,7 @@
      "enum": [
       "home",
       "park",
+      "beach",
       "walk",
       "playground",
       "cafe",
@@ -3698,6 +3699,7 @@
          "enum": [
           "home",
           "park",
+          "beach",
           "walk",
           "playground",
           "cafe",
@@ -8767,11 +8769,15 @@
          },
          {
           "const": "outfit_costume_one_genre",
-          "description": "every item of the outfit declares the same genre reference, so the outfit reads as a costume: a genre is quoted by one item on a calm base, not worn as a uniform (values: genres — the register codes every item shares: ukrainian_ethno, gorpcore, rock_grunge, athleisure, streetwear). The code does not know whether she asked for this style: her words of the day are in the request, so if she asked for this style herself, keeping it is right"
+          "description": "every item of the outfit declares the same genre reference, so the outfit reads as a costume: a genre is quoted by one item on a calm base, not worn as a uniform (values: genres — the register codes every item shares). The code does not know whether she asked for this style: her words of the day are in the request, so if she asked for this style herself, keeping it is right"
          },
          {
           "const": "outfit_styles_pull_apart",
-          "description": "two style registers that pull against each other each hold at least two visible pieces, so neither reads as a quote (values: registers — the codes of the two registers). A convention, not a fault: keep it if it is your one deliberate break, otherwise let one register lead and leave a single piece of the other"
+          "description": "two style registers that pull against each other are both worn, and neither reads as a quote (values: registers — the codes of the two registers). A convention, not a fault: keep it if it is your one deliberate break, otherwise let one register lead and leave a single piece of the other"
+         },
+         {
+          "const": "outfit_styles_without_a_lead",
+          "description": "every visible item speaks a different style and no two of them belong together, so no style leads. A convention, not a fault: let one style hold at least two items and the rest quote it, or keep it if the mix is your deliberate choice"
          },
          {
           "const": "outfit_dressiness_gap",
@@ -11078,6 +11084,14 @@
           "description": "the outfit's items together leave more body zones bare than her day calls for, though each item alone is fine: legs, décolleté and shoulders or back each count as one zone; close one of them, or keep it if she wants it so (values: zones — the bare zone codes; allowed — how many zones the day admits)"
          },
          {
+          "const": "white_for_a_wedding_guest",
+          "description": "she is a guest at someone else's wedding, and this white dress or set is left to the bride"
+         },
+         {
+          "const": "outfit_all_white_for_a_wedding_guest",
+          "description": "she is a guest at someone else's wedding, and both the top and the bottom are white, which is left to the bride: change one of them"
+         },
+         {
           "const": "hem_too_short_for_dress_code",
           "description": "the hem is shorter than the written dress code asks for (values: dress_code — the code)"
          },
@@ -11402,6 +11416,7 @@
   "place": {
    "home": "дім",
    "park": "парк",
+   "beach": "пляж",
    "walk": "прогулянка",
    "playground": "дитячий_майданчик",
    "cafe": "кафе",

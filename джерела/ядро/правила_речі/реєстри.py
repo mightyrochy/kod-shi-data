@@ -28,6 +28,12 @@ from .основа import код
 ДОВІРА = ("high", "medium", "low")
 СМІЛИВИЙ = ("dramatic", "high")
 
+# Стилі-сусіди: їх корпус змішує вільно (тема 13, ч. III, «когерентні» пари).
+СУСІДИ = frozenset(map(frozenset, (
+    ("classic", "minimalism"), ("classic", "quiet_luxury"), ("classic", "preppy"), ("preppy", "workwear"),
+    ("workwear", "boho"), ("streetwear", "athleisure"), ("streetwear", "gorpcore"), ("minimalism", "quiet_luxury"),
+    ("ukrainian_ethno", "boho"), ("ukrainian_ethno", "classic"))))
+
 ПРАВИЛА = ()
 
 
@@ -39,6 +45,11 @@ def реєстри_запису(річ):
         if isinstance(стиль, dict) and стиль.get("style") in РЕЄСТРИ and стиль.get("confidence") in ДОВІРА:
             пари.append((стиль["style"], стиль["confidence"]))
     return tuple(пари)
+
+
+def чужі(а, б):
+    """Два набори стилів не мають ні спільного, ні сусідів."""
+    return bool(а and б) and not any(х == у or frozenset((х, у)) in СУСІДИ for х in а for у in б)
 
 
 def названі_стилі(д):

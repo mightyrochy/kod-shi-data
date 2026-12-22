@@ -12,7 +12,7 @@ K-REG-03 — довіра до стилю стоїть у рядку речі; K
 контрастні риси чекає одного читання її контрасту (#6915), а яскравий макіяж веде `барви.py`; лінії тіла (т3 §12) не знаємо."""
 from ..драбина import смуга_щабля
 from ..правила_речі.рух import танцює
-from ..правила_речі.реєстри import реєстри_запису
+from ..правила_речі.реєстри import реєстри_запису, чужі
 from ..правила_речі.основа import кандидати, смуга, щаблі
 from . import ВИБІР, ОПИС, РЕМОНТ, СКЛАДАННЯ, Позначка, Слово
 from .барви import _помітний_макіяж
@@ -25,11 +25,6 @@ _ВЕЧІРНІ_КОДИ = ("black_tie_optional", "black_tie", "creative_black_t
 _КОДИ_ЗІ_СКЛАДНИКАМИ = ("white_tie", "black_tie", "creative_black_tie", "cocktail", "business_formal", "smart_casual",
                         "dressy_casual", "business_casual")
 _ЗАПРАВЛЯЮТЬ = ("shirt", "blouse", "pullover", "t_shirt", "cardigan", "jacket")
-# Стилі-сусіди: їх корпус змішує вільно (тема 13, ч. III, «когерентні» пари).
-_СУСІДИ = frozenset(map(frozenset, (
-    ("classic", "minimalism"), ("classic", "quiet_luxury"), ("classic", "preppy"), ("preppy", "workwear"),
-    ("workwear", "boho"), ("streetwear", "athleisure"), ("streetwear", "gorpcore"), ("minimalism", "quiet_luxury"),
-    ("ukrainian_ethno", "boho"), ("ukrainian_ethno", "classic"))))
 _жалоба = будь(нагода("mourning"), місце_дня("funeral"))
 _храм = будь(нагода("church"), місце_дня("church_service"))
 # Де норма не лишає місця свідомому зламу: код названо, жалоба чи храм.
@@ -46,22 +41,17 @@ def _реєстри(річ):
     return {стиль for стиль, довіра in реєстри_запису(річ) if довіра != "low"}
 
 
-def _чужі(а, б):
-    """Два набори стилів не мають ні спільного, ні сусідів."""
-    return bool(а and б) and not any(х == у or frozenset((х, у)) in _СУСІДИ for х in а for у in б)
-
-
 def _чужі_стилі(_д, речі):
     """Чи є дві речі, чиї певні стилі одне одному чужі."""
     стилі = {frozenset(с) for р in речі if (с := _реєстри(р))}
-    return any(_чужі(а, б) for а in стилі for б in стилі)
+    return any(чужі(а, б) for а in стилі for б in стилі)
 
 
 def _взуття_іншого_стилю(_д, речі):
     """Стиль взуття певно чужий кожній речі одягу зі стилем."""
     взуття = [с for р in речі if р.слот == "взуття" and (с := _реєстри(р))]
     одяг = [с for р in речі if р.слот in _ОДЯГ and (с := _реєстри(р))]
-    return bool(одяг) and any(all(_чужі(с, о) for о in одяг) for с in взуття)
+    return bool(одяг) and any(all(чужі(с, о) for о in одяг) for с in взуття)
 
 
 def _є_вишите_вбрання(_д, речі):
