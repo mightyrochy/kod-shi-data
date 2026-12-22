@@ -2169,13 +2169,11 @@ function збираннямЯдра(промпт){
     if (поля?.chosen)
       return {тип: 'ядро: вибір', текст: JSON.stringify({version: '1', chosen: промпт.verdict[0]?.id})};
   }
-  if (поля?.text && поля.advice && поля.names && промпт.facts) {
+  if (поля?.text && поля.advice && промпт.facts) {
     const речі = Object.entries(промпт.facts).filter(([, факт]) => факт.state === 'item');
     const about = речі.map(([номер]) => номер);
-    const names = Object.fromEntries(речі.filter(([, факт]) => факт.needs_name)
-      .map(([номер, факт]) => [номер, факт.label]));
     const дані = {text: about.length ? [{about, says: 'Я зібрала ці речі для твоєї нагоди.'}] : [],
-      advice: about.length ? [{about, says: 'Спробуй приміряти ці речі разом.'}] : [], names};
+      advice: about.length ? [{about, says: 'Спробуй приміряти ці речі разом.'}] : []};
     if (промпт.answer_schema.required?.includes('wrong_photos')) дані.wrong_photos = [];
     return {тип: 'ядро: текст картки', текст: JSON.stringify(дані)};
   }
@@ -2639,7 +2637,10 @@ function відповісти(текст) {
         const сег = ч.split(',').map(с => с.trim());
         const hex = (ч.match(/#[0-9a-fA-F]{6}/) || [])[0] || null;
         const свій = її.find(р_ => р_.name && ч.toLowerCase().includes(String(р_.name).toLowerCase()));
-        items.push({name: сег[0], details: сег.slice(1).filter(с => !/#[0-9a-fA-F]{6}/.test(с)).join(', ') || null,
+        /* задача просить українські назви (`task.language`) — заглушка відповідає ними, як модель */
+        const мовою = т => об.task.language === 'Ukrainian' ? українськоюРуки34(т) : т;
+        const деталі = сег.slice(1).filter(с => !/#[0-9a-fA-F]{6}/.test(с)).join(', ');
+        items.push({name: мовою(сег[0]), details: деталі ? мовою(деталі) : null,
                     slot: КОД_СЛОТА_СТУБ(ч), color_hex: hex, own: свій ? свій.id : null});
       }
     }
@@ -3213,9 +3214,9 @@ function підсумокМоделі(){
     const промптФайлу = кадри.length ? кадри.join('\n') + '\n\n' + текст : текст;
     const фото = (ост.content || []).filter(б => б.type === 'image').length;
     const запит = розібратиПромпт(текст);
-    if ((запит?.version_of_day !== undefined && запит.answer_schema) || (запит?.facts && запит.answer_schema?.properties?.names)){
+    if ((запит?.version_of_day !== undefined && запит.answer_schema) || (запит?.facts && запит.answer_schema?.properties?.text && запит.answer_schema.properties.advice)){
       const поля = запит.answer_schema.properties || {};
-      const крок = поля.names ? 'текст картки' : !запит.verdict ? 'складання' : поля.outfits ? 'ремонт' : 'вибір';
+      const крок = поля.text && поля.advice ? 'текст картки' : !запит.verdict ? 'складання' : поля.outfits ? 'ремонт' : 'вибір';
       запитиЯдра.push({крок, фото, фото_в_запиті: (запит.photos || []).length,
         розмір: текст.length, схема: запит.answer_schema.type,
         вето: запит.case?.refusals?.value?.без_підборів === true,

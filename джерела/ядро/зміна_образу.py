@@ -103,7 +103,7 @@ def вибір(образ, пул, рядки, ситуація, профіль,
 def вигадана(образ, сід, ситуація, профіль, модель, стара, слот, слова, спроба, збій):
     """Просить руку 3 або 4 описати одну нову річ у складі, який вона вже запропонувала."""
     тіло = {
-        "task": запит.мовою_картки({
+        "task": запит.задача_переліку({
             "role": "Describe one new item to replace the indicated piece in the outfit you styled.",
             "rules": ["Keep every other item and follow her request and the kind of item in replacement.",
                       "Return is_outfit: yes and exactly one new worn item. It must not be her own.",
