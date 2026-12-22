@@ -3,7 +3,8 @@
 
 - K-WEA-03 — «garment L* below ~55 and fit class cling», «same colour, looser cut … first and lighter colour, same cut
   second». Число 55 корпус сам зве неперевіреним (T4), тож воно лише ставить позначку й нічого не знімає. Чи буде жінка на
-  прямому сонці, у Ситуації поля нема: слово віддає це її словам, а позначка каже тільки про річ.
+  прямому сонці, каже етап її дня (`Етап.сонце`): у затінку правило мовчить, а де вона не сказала, слово віддає це
+  стилістці.
 - K-WEA-07 — «панчішне під штанами може зігрівати незалежно від того, чи його видно»: у мороз під штани, яких запис не
   засвідчує теплими, — теплі колготки чи термобілизна. Свій шар ніг — не те саме, що захист застебнутого пальта.
 - K-WEA-08 — «шовкова хустка взимку під пальтом цілком носиться — вона просто не виконує теплової функції».
@@ -31,18 +32,21 @@ def _світлота(річ):
     return точка[0] if точка else None
 
 
-def _спека_вдень(д):
-    """Спека, а надворі вона не лише ввечері чи вночі. Частини дня не сказала — сонце можливе."""
+def _сонце_можливе(д):
+    """Спека, і вона сказала про пряме сонце або не сказала, що сонця не буде: затінок на кожному денному етапі надворі чи
+    надворі лише ввечері й уночі. Частини дня не сказала — сонце можливе."""
     if д.погода != "hot":
         return False
     етапи = д.ситуація.сказала["етапи"] if д.ситуація is not None else ()
-    надворі = [е for е in етапи if е.надворі is not False] if isinstance(етапи, tuple) else ()
-    return not надворі or any(е.частина_дня not in ("evening", "night") for е in надворі)
+    етапи = етапи if isinstance(етапи, tuple) else ()
+    надворі = [е for е in етапи if е.надворі is not False]
+    return (not надворі or any(е.сонце == "direct_sun" for е in етапи)
+            or any(е.частина_дня not in ("evening", "night") and е.сонце != "shade" for е in надворі))
 
 
 def _гріє_на_сонці(д, річ):
     крій = річ.код.get("fit")
-    if not (_спека_вдень(д) and річ.слот in ПІД_ВЕРХНІМ and крій is not None and крій.значення == "tight"):
+    if not (річ.слот in ПІД_ВЕРХНІМ and крій is not None and крій.значення == "tight") or not _сонце_можливе(д):
         return False
     світлота = _світлота(річ)
     return світлота is not None and світлота < ТЕМНЕ_НА_СОНЦІ
@@ -66,8 +70,8 @@ def _серед(ознака):
 )
 СЛОВА = (
     Слово("K-WEA-03",
-          "Only if her words put her in direct sun: instead of a piece noted hot in direct sun take the same dark colour in a "
-          "looser cut, or a lighter colour in the close cut.",
+          "Only if her words or the sun of a stage put her in direct sun: instead of a piece noted hot in direct sun take the "
+          "same dark colour in a looser cut, or a lighter colour in the close cut.",
           _серед(_гріє_на_сонці)),
     Слово("K-WEA-08",
           "In the cold a light scarf or kerchief is decoration under the coat. Where her neck needs protection, choose a warm "
