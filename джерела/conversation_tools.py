@@ -175,9 +175,9 @@ from ядро.пошук_покупки import ПАРАМЕТРИ as ПАРАМ�
                              "description": "ids from looks_on_screen: the items of the looks she sees now that "
                                             "she asks about"},
             "found_items": {"type": "array", "minItems": 1, "items": {"type": "string", "minLength": 1},
-                            "description": "ids from found_items: the items of the search result she sees now that "
-                                           "she asks about, e.g. which of them to buy first; send several to judge "
-                                           "them together"},
+                            "description": "ids from found_items: the items of the cards she sees now that she asks "
+                                           "about, e.g. which of them to buy first; send several to judge them "
+                                           "together"},
             "for_day": {"type": "boolean", "description": "true only when she asks about it for her day"}}},
         "переліки": {"screen_items": "looks_on_screen", "found_items": "found_items"},
         "вихід": {"type": "object", "required": ["done"], "properties": {
@@ -295,7 +295,8 @@ from ядро.пошук_покупки import ПАРАМЕТРИ as ПАРАМ�
                                 "коди": {"kind": "slot"},
                                 "опис": "items of the looks on her screen now (front — the look in front of her)"},
             "found_items": {"вхід": "знайдене", "поля": {"id": "ід", "name": "назва", "price": "ціна"},
-                            "опис": "items of the last catalogue search she sees now (the numbers of its result)"},
+                            "опис": "shop items on cards in the chat: the last catalogue search (ids are the numbers of "
+                                    "its result) and the items your advice named (ids p1, p2 …)"},
             "palette_options": {"вхід": "палітра", "поля": {"id": "ід", "part": "частина", "name": "мітка",
                                                              "advised": "радимо", "chosen": "обрано"},
                                 "опис": "gamuts and available bases"}}
@@ -484,11 +485,12 @@ def для_ядра(d):
     палітра = _перелік(d, "palette_options")
     підготовлено = isinstance(d, dict) and d.get("палітра_підготовлена") is True
     підготувати_основи = not підготовлено and any(о.get("частина") == "gamut" for о in палітра)
-    # ід речі образу на екрані → ід речі в каталозі: модель бачить лише перший, суд ядра бере річ за другим
+    # ід речі образу на екрані → річ, як її пам'ятає картка: модель бачить лише ід, суд ядра бере чинний запис, коли це та
+    # сама річ (`та_сама_річ.py`)
     речі_екрана = {}
     for з in _перелік(d, "looks_on_screen"):
         if isinstance(з.get("річ"), str) and з["річ"]:
-            речі_екрана[з["ід"]] = з["річ"]
+            речі_екрана[з["ід"]] = {"id": з["річ"], **{к: з[к] for к in ("url", "image", "hue") if isinstance(з.get(к), str) and з[к]}}
         elif з.get("вигадана") is True:   # описана річ без крамниці: каталогу не має, суд бере те, що на картці
             речі_екрана[з["ід"]] = {"назва": str(з.get("назва") or ""), "слот": з.get("слот"),
                                     "деталі": str(з.get("деталі") or "")}

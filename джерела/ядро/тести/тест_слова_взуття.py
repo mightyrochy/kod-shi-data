@@ -1,0 +1,77 @@
+"""Слова взуття, панчіх і сумок (`слова_правил/взуття.py`) доходять того дня й до тих речей, яких стосуються."""
+import sys
+import unittest
+from dataclasses import replace
+from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
+
+from ядро import під_день, слова_правил  # noqa: E402
+from ядро.поняття import Річ, Факт  # noqa: E402
+from ядро.тести.ситуації import ситуація  # noqa: E402
+
+
+def _річ(слот, **код):
+    return Річ(ід=f"{слот}-{sorted(код.items())}", слот=слот, код={п: Факт(в, "крамниця") for п, в in код.items()},
+               поля={"колір": Факт()})
+
+
+def _день(**сказала):
+    с = ситуація("ж3")
+    # Намір — поле «по ходах»: перелік фактів, а не один факт.
+    с = replace(с, сказала={**с.сказала, **{п: (Факт(в, "форма"),) if п == "намір" else Факт(в, "форма")
+                                             for п, в in сказала.items()}})
+    return під_день.день(с)
+
+
+def _коди(день, *речі, вид="складання"):
+    return {п["id"] for п in слова_правил.для(вид, день, речі)}
+
+
+ЛОФЕРИ = _річ("взуття", kind="shoes", toe_shape="pointed", shoe_height="foot")
+СУМКА = _річ("сумка", kind="bag", carry=("crossbody",), bag_size="large")
+СУКНЯ = _річ("сукня", kind="dress", length="knee")
+ПОВНІ_ШТАНИ = _річ("низ", kind="trousers", length="floor")
+КОРОТКІ_ШТАНИ = _річ("низ", kind="trousers", length="mid_calf")
+
+
+class СловаВзуття(unittest.TestCase):
+    def test_довша_лінія_і_взуття_в_тон(self):
+        self.assertIn("K-SHO-04", _коди(_день(мета_важливо=("taller",)), ЛОФЕРИ))
+        self.assertNotIn("K-SHO-04", _коди(_день(), ЛОФЕРИ))
+        self.assertNotIn("K-SHO-04", _коди(_день(мета_важливо=("taller",)), СУКНЯ))
+
+    def test_колготки_в_холод_під_спідницею_й_носки_під_закороткими_штанами(self):
+        холод, тепло = _день(смуга_погоди="cool"), _день(смуга_погоди="warm")
+        self.assertLessEqual({"K-HOS-01", "K-HOS-02"}, _коди(холод, СУКНЯ))
+        self.assertFalse({"K-HOS-01", "K-HOS-02"} & _коди(тепло, СУКНЯ))
+        self.assertIn("K-HOS-02", _коди(тепло, КОРОТКІ_ШТАНИ))
+        self.assertNotIn("K-HOS-01", _коди(холод, ПОВНІ_ШТАНИ))
+
+    def test_край_повних_штанів_і_носок(self):
+        self.assertIn("K-MEN-05", _коди(_день(), ПОВНІ_ШТАНИ))
+        self.assertNotIn("K-MEN-05", _коди(_день(), КОРОТКІ_ШТАНИ))
+
+    def test_форма_носка_лише_коли_важить_враження_чи_дрес_код(self):
+        self.assertNotIn("K-SHO-12", _коди(_день(), ЛОФЕРИ), "звичайний день")
+        for день in (_день(намір="statement"), _день(письмовий_код="cocktail")):
+            self.assertIn("K-SHO-12", _коди(день, ЛОФЕРИ))
+            self.assertNotIn("K-SHO-12", _коди(день, _річ("взуття", kind="shoes")), "носка не записано")
+
+    def test_сумка(self):
+        self.assertIn("K-ACC-04", _коди(_день(мета_зони=("hips",)), СУМКА))
+        self.assertNotIn("K-ACC-04", _коди(_день(), СУМКА))
+        названа = _день(бажання=({"kind": "bag"},))
+        self.assertIn("K-ACC-05", _коди(названа, СУМКА))
+        self.assertNotIn("K-ACC-05", _коди(_день(), СУМКА))
+        self.assertEqual(слова_правил.позначки(названа, СУМКА), ["large bag"])
+        self.assertEqual(слова_правил.позначки(_день(), СУМКА), [])
+
+    def test_звичайний_день_дістає_небагато(self):
+        тексти = слова_правил.для("складання", _день(), (ЛОФЕРИ, СУМКА, СУКНЯ, ПОВНІ_ШТАНИ))
+        частина = {с.код for с in слова_правил.ЧАСТИНИ["взуття"].СЛОВА}
+        self.assertLessEqual(sum(len(п["rule"]) for п in тексти if п["id"] in частина), 800)
+
+
+if __name__ == "__main__":
+    unittest.main()

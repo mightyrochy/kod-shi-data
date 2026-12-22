@@ -31,7 +31,7 @@ import json as _json
 import re as _re
 
 import внутрішня_мова as _ВМ
-from внутрішня_мова import МЕТАЛ, ТЕМПЕРАТУРА
+from внутрішня_мова import МЕТАЛ
 import brief as _БР  # щаблі ошатності кодами для стилістки (НГ-3)
 import збирач_промптів as _ЗП  # пул складання таблицею (`таблиця`)
 import паспорт_основи as _ПО
@@ -47,7 +47,6 @@ import сценарій as _ПОГОДА  # смуга вітру й сіль н
 import знання_речі as _ЗН
 import palettes as _ПЛ
 import колір_річ as _КР_ТИП
-import пара_взуття as _ПАРА  # каблук і підошва пари — одне визначення (Річ-запис-речі п.7)
 
 U = _ВМ.UNKNOWN
 
@@ -63,40 +62,14 @@ _ДЕТАЛІ = {"з капюшоном": "hood", "з поясом": "belt", "о
            "корсетний": "corset", "на резинці": "elastic_waist", "сорочковий": "shirt_style",
            "з басками": "peplum", "з драпіруванням": "draped", "з запахом": "wrap"}  # пакет_моделі._деталі_речі
 КОНТРАСТ = {"низький": "low", "середній": "medium", "високий": "high"}              # протокол.ЛЮДИНА
-ДЖЕРЕЛО_ТЕМПЕРАТУРИ = {"фото": "photo", "самозвіт": "self_report", "утримано": "withheld"}
 СХЕМА = {"нейтрали+акцент": "neutrals_plus_accent", "тональна": "tonal", "аналогова": "analogous",
           "приглушена_комплементарна": "muted_complementary", "тріада": "triad",
           "колор_блок": "color_block",
           "контраст-мисматч": "contrast_mismatch"}                                 # палітра_схеми.СХЕМИ, МИСМАТЧ
-_ПРИЙОМ = {"перегук_рис": "echo_features", "тон_у_тон": "tone_on_tone", "аналогова": "analogous",
-           "приглушена_комплементарна": "muted_complementary", "нейтраль_плюс_акцент": "neutral_plus_accent",
-           "колор_блок": "color_block", "контраст_як_носій": "contrast_as_carrier",
-           "розміщення": "placement", "принт": "print", "метал": "metal",
-           "драматизація_м_якої": "dramatize_soft", "сивина": "grey_hair"}          # palettes.ПРИЙОМИ
-# СУТЬ ПРИЙОМУ — АНГЛІЙСЬКОЮ (ПР-10, п.12). `palettes.ПРИЙОМИ` пише суть реченням українською
-# (`суть_моделі` / `суть`), і доти воно їхало в англійський промпт складання як є. Тут — та сама
-# суть внутрішньою мовою за кодом прийому; прийом поза переліком лишає свою суть, як доти.
-СУТЬ_ПРИЙОМУ_EN = {
-    "echo_features": "repeat her eye colour as an accent, her hair as a neutral, her skin as her own white",
-    "tone_on_tone": "one colour family, 2–3 visible steps of lightness, different textures",
-    "analogous": "neighbouring families of the palette with a step of lightness between them",
-    "muted_complementary": "a family plus its complement; one of the two muted or small",
-    "neutral_plus_accent": "her neutrals plus one accent; the family of her eyes comes first",
-    "color_block": "2–3 families in equal areas",
-    "contrast_as_carrier": "a colour outside the palette can be worn when the outfit's contrast matches hers",
-    "placement": "palette colours near the face; colours outside it in kinds far from the face (bottom, shoes)",
-    "print": "a print fits when its dominant colour is in the palette and its inner contrast is close to hers",
-    "metal": "metal by colour temperature: warm — gold, cool — silver, neutral — both",
-    "dramatize_soft": "make a soft palette dramatic by lightness contrast, texture and shine, not by chroma",
-    "grey_hair": "re-measure: contrast, depth and chroma soften; grey becomes a neutral; the eyes are the main accent",
-}
 # Хто обрав основу образу (`пакет_моделі`: «основа.джерело»). Різниця «вона обрала сама» /
 # «стилістка обрала» / «код запропонував, вона не міняла» для моделі значуща — явний вибір жінки
 # сильніший за гейт коду, — але їхати вона мусить кодом, а не реченням (п.12).
 import statements as _СТ
-_ОСІ_ПАЛІТРИ = {"глибокі": "deep", "ясні": "clear", "світлі": "light", "мʼякі": "soft", "м'які": "soft",
-                "темні": "dark", "теплі": "warm", "холодні": "cool", "яскраві": "bright",
-                "приглушені": "muted"}
 _ЧИЯ = {"моя": "mine", "хочу купити": "want_to_buy", "невідомо": U}                 # річ_з_фото.ЧИЯ
 _ДЖЕРЕЛО_КОЛЬОРУ_ЇЇ = {"фото жінки": "her_photo", "її слово": "her_word",
                        "слово стилістки": "stylist_word"}                          # річ_з_фото.запис_каталогу
@@ -105,8 +78,6 @@ _РЕГІСТР_ЗНАХІДКИ = {"гейт": "gate", "репліка": "remar
 # що несе рядок діагнозу `structural_blocker=`, щоб дріт і звіт не розійшлись кодами)
 БЛОКЕР = {v: к for к, v in _ВМ.ТАБЛИЦЯ["structural_blocker"].items()}
 _БІК = {"розвести": "apart", "звести": "together", "—": "none"}
-_ДЖЕРЕЛО_КРАЮ = {"слово": "word", "річ": "item_data",
-                 "виріб": "shop_cm"}    # composer `край_джерело`; «виріб» — довжина виробу в см від крамниці (Ф-9)
 # Поля випадку (протокол.ВИПАДОК), які «день» (`сценарій.день_кодами`) уже несе кодами:
 # коли день є, у випадку їх нема — ті самі факти двічі різними словами модель читала б як два.
 # Частина дня з паспорта — ключем «пора».
@@ -167,14 +138,6 @@ def код(поле, v):
 def код_переліку(мапа, v):
     """Значення закритого переліку `мапа` → код; поза переліком — як є."""
     return мапа.get(v, v) if isinstance(v, str) else v
-
-
-def колір_з_hex(рядок):
-    """«срібний #c1baac» → «silvery #c1baac»: слово палітри кодом, hex — як є."""
-    м = _re.match(r"^(.*?)\s*(#[0-9a-fA-F]{6})$", str(рядок or "").strip())
-    if not м:
-        return код("color_name", рядок)
-    return ("%s %s" % (код("color_name", м.group(1)), м.group(2))).strip()
 
 
 def _тип(v):
@@ -254,113 +217,6 @@ def день_на_дріт(д, невідоме=False):
         return д
     ф = д["formality"]
     return dict(д, formality={к: ошатність_словом(v) for к, v in ф.items()})
-
-
-# ── ОСІ РЕЧІ: ЗОНА ЧИСЛАМИ, А НЕ РЕЧЕННЯМ ───────────────────────────────────────
-def осі(зона, рч=None):
-    """`graph.зона(рч)` → осі речі внутрішньою мовою: світлота (L*) і звідки вона, край
-    виробу в см від підлоги і звідки він, ошатність щаблями (`щаблі`, НГ-3), смуга °C тканини, каблук.
-
-    Доти ці самі числа їхали реченням `graph.зона_словами` («світлота 73–73 (фото без
-    виміряного розкиду — точка); край 82–92 см від підлоги (слово); форм. 3–6; тканина на
-    2–18 °C; крій relaxed») у кожній речі пулу — 16 % токенів пакета складання. Крій
-    у реченні повторював поле речі й сюди не йде."""
-    з, р, вих = зона or {}, рч or {}, {}
-    к = з.get("колір")
-    if к and к.get("L"):
-        вих["L"] = [round(к["L"][0]), round(к["L"][1])]
-        # кадр картки іншого кольору: світлота — межі слова крамниці й кадру разом
-        # (`фід_кадр_колір.вікно_з_кадром`), а не лише слова
-        вих["L_from"] = ("word_or_photo" if (р.get("кадр_кольору") or {}).get("стан") == "інший_колір"
-                         else "model_hex" if р.get("джерело_кольору") == "модель"
-                         else "word" if р.get("джерело_кольору") == "назва_вікно" or str(к.get("джерело") or "").startswith("слово")
-                         else ("photo" if к.get("розкид") is not None else "photo_point"))
-    кр = з.get("край")
-    if кр and кр.get("см"):
-        вих["hem_cm"] = [round(кр["см"][0]), round(кр["см"][1])]
-        вих["hem_from"] = код_переліку(_ДЖЕРЕЛО_КРАЮ, кр.get("джерело"))
-    ф = з.get("формальність")
-    if ф and ф.get("інтервал"):
-        вих["formality"] = щаблі(ф["інтервал"])
-    с = з.get("сезон")
-    if с and с.get("смуга"):
-        вих["fabric_bands"] = list(с["смуга"])
-    if р.get("слот") == "взуття":
-        # «каблук є» — одне визначення пари (`пара_взуття.каблук`: запис старший за здогад із назви), те саме, що
-        # читають суд і відбір пулу за її проханням
-        є = _ПАРА.каблук(р)[0]
-        вих["heel"] = "none" if є is False else (U if є is None else "yes")
-        # Вид і клас каблука: коди картки старші за слово назви (`пара_взуття.вид`, `клас`); картка й назва мовчать —
-        # ключа нема, картка каже словами поза таблицею — `not_read` (Річ-запис-речі п.7, крок 2: шпилька `ж-09146`
-        # доходила до стилістки як «каблук є, висота невідома»)
-        вид, клас = _ПАРА.вид(р)[0], _ПАРА.клас(р)[0]
-        if вид:
-            вих["heel_shape"] = _коди(вид)
-        elif вих["heel"] != "none" and _невідомо(р, "вид") != U:
-            вих["heel_shape"] = "not_read"
-        if клас:
-            вих["heel_height"] = _коди(клас)
-        # смуга крамниці «до 4 см (або без підборів)» при `heel: none` — теж факт запису й їде (110 пар
-        # каталогу); `unknown` — лише паре, що має чи може мати каблук
-        висота = висота_каблука(р)
-        if висота == U:
-            висота = _невідомо(р, "висота")
-        if висота != U or вих["heel"] != "none":
-            вих["heel_cm"] = висота
-        # підошва: коди картки й основа зі слів картки про підошву — одним переліком (`пара_взуття.підошва`)
-        коди = _ПАРА.підошва(р)[0]
-        вих["sole"] = _коди(коди) if коди else _невідомо(р, "підошва")
-        # платформа — ознака підошви, не каблук (рішення 17.11): висота словом крамниці (дошка 16174), а без висоти —
-        # що картка платформу назвала; ключ — лише коли картка її називає
-        пл = _ПАРА.платформа(р)
-        if пл and пл.get("shop"):
-            вих["platform_height" if пл["of"] == "platform" else "sole_height"] = пл["shop"]
-        elif пл:
-            вих["platform"] = "yes"
-        # нових ключів, яких картка не називає, у рядку нема (шапка каже: нема ключа — `unknown`): `unknown` на кожній
-        # парі пулу коштував би ~2–3 % входу (повтор записаних входів, лічба п.7)
-        if р.get("сезон_пари"):
-            вих["wear_season"] = _коди(р["сезон_пари"])
-        elif _невідомо(р, "сезон") != U:
-            вих["wear_season"] = "not_read"
-        if р.get("підкладка_коди"):
-            вих["lining"] = _коди(р["підкладка_коди"])
-        elif _невідомо(р, "підкладка") != U:
-            вих["lining"] = "not_read"
-    return вих
-
-
-def _коди(коди):
-    """Один код — рядком, кілька — списком (крамниця назвала кілька)."""
-    return коди[0] if len(коди) == 1 else list(коди)
-
-
-def _невідомо(р, ознака):
-    """`not_read` — картка називає ознаку словами, яких таблиця читань не має (`картка_не_прочитано` запису);
-    інакше `unknown` — картка ознаки не називає."""
-    return "not_read" if ознака in (р.get("картка_не_прочитано") or ()) else U
-
-
-def _см(v):
-    ч = round(float(v), 1)
-    return int(ч) if ч == int(ч) else ч
-
-
-def висота_каблука(р):
-    """Висота каблука пари з тих самих полів запису, які судить код (K-SHO-16 — `аксесуари_носіння`,
-    стеля комфорту — `пара_взуття.висота_від`): число крамниці `каблук_см` → одне число см; смуга її
-    фільтра (`каблук_від`/`каблук_до`, `каблук_клас`) → [від, до], null — бік, якого смуга не має; ні
-    того, ні того — `unknown` (Річ-запис-речі п.7, 16.11.2026).
-
-    Доти рядок моделі мав лише `heel: yes` зі слів назви, а число й смуга лежали в записі й не їхали: з 218
-    пар каталогу з каблуком від 10 см 214 доходили до моделі так само, як угги на 3 см."""
-    h = _ПАРА.висота(р)[0]              # число запису — те саме, що судить K-SHO-16 (`пара_взуття.висота`)
-    if h is not None and h > 0:
-        return _см(h)
-    с = _ПАРА.смуга(р)
-    if с:
-        return [None if с[0] is None else _см(с[0]), None if с[1] is None else _см(с[1])]
-    return U
 
 
 # ── РІЧ ────────────────────────────────────────────────────────────────────────
@@ -464,23 +320,7 @@ _СЛОВО_ПРИ_ВИМІРІ = {"color": "hex"}
     "hex": "hex of the colour: measured on the photo, or the middle of the shop word's range when `L_from` is word",
     "scheme": "the colour scheme the item fits",
     "also_in": "the same model also comes in these colours",
-    # Річ-запис-речі п.7 (16.11.2026): висота й підошва взуття — з запису (`осі`), раз на пакет, лише коли є
-    "heel_cm": "heel height in cm as the shop gives it: one number, or the shop's band [from, to], null — the side "
-               "the band leaves open",
-    "sole": "the sole's material or form as the shop names it",
-    "platform": "yes — the shop names a platform sole (a sole, not a heel); its height is not named",
-    "platform_height": "the platform's height in the shop's own words",
-    "sole_height": "the sole's height in the shop's own words",
-    "wear_season": "seasons the shop names for wearing the pair; *_collection — only the collection's season is named",
-    "lining": "the lining as the shop names it; none — the shop says unlined",
 }
-# Два стани «нема коду» для ознак взуття (`heel_shape`, `heel_cm`, `sole`, `wear_season`, `lining`): шапка пояснює їх
-# один раз, коли хоч одна така ознака в переліку є (Річ-запис-речі п.7, дошка 15879: легенда казала «крамниця не
-# називає» й тоді, коли картка називала словами, яких код не читав)
-КЛЮЧІ_ВЗУТТЯ = ("heel_shape", "heel_cm", "sole", "wear_season", "lining")
-СТАНИ_ВЗУТТЯ = ("shoe unknown|not_read", ("for heel_shape, heel_cm, sole, wear_season, lining: `unknown` or the key "
-                "absent from a shoe row — the shop's card does not name it; `not_read` — the card names it in words "
-                "not yet coded"))
 
 
 # Пара «від…до» з однаковими кінцями — одне число: у більшості речей пулу `L` — [a, a], і друге
@@ -602,102 +442,6 @@ def випадок(в, день=None):
                   "X — a marked waist; H — straight, no marked waist; HX — waist undetermined by FFIT "
                   "(waist_defined=null; waist_basis explains); O — FFIT Oval/Diamond, waist wider than hips: "
                   "a vertical to the face and legs, quiet middle")
-
-
-def людина(л):
-    """ЛЮДИНА пакета → людина кодами: контраст, підтон, палітра (схема, ролі кольору за
-    слотами, нейтралі й акценти «код #hex», метал, найдальші, поєднання, прийоми), тіло."""
-    if not isinstance(л, dict):
-        return л
-    вих = {}
-    if isinstance(л.get("ознаки_колориту"), dict):
-        вих["colouring"] = л["ознаки_колориту"]
-    if "мета" in л:
-        вих["goal"] = _ВМ.код_або_невідомо("goal", л["мета"])
-    if isinstance(л.get("чому_мети"), dict):
-        вих["goal_reason"] = {"statements": заяви(л["чому_мети"].get("statements"))}
-    if "цитата_мети" in л:
-        вих["goal_quote"] = л["цитата_мети"]
-    if л.get("контраст"):
-        вих["contrast"] = код_переліку(КОНТРАСТ, л["контраст"])
-    if isinstance(л.get("світлота"), dict):
-        вих["lightness"] = {{"шкіра": "skin", "волосся": "hair", "очі": "eyes"}.get(к, к): v
-                            for к, v in л["світлота"].items()}
-    т = л.get("температура")
-    if isinstance(т, dict):
-        вих["undertone"] = {"class": код_переліку(ТЕМПЕРАТУРА, т.get("клас")),
-                            "from": код_переліку(ДЖЕРЕЛО_ТЕМПЕРАТУРИ, т.get("джерело"))}
-    if isinstance(л.get("палітра"), dict):
-        вих["palette"] = палітра(л["палітра"])
-    т = л.get("тіло")
-    if isinstance(т, dict):
-        тіло = {}
-        if т.get("зріст") is not None:
-            тіло["height_cm"] = _число(т["зріст"])
-        if т.get("ярлик"):
-            # «H/X межа» — кодом HX, як у заявах суду (`силует_суд._літери_кодом`)
-            тіло["shape"] = "HX" if т["ярлик"] == "H/X межа" else т["ярлик"]
-        if т.get("зони"):
-            тіло["zones"] = {{"верх_проти_низу": "top_vs_bottom", "талія_виражена": "waist_defined", "талія_підстава": "waist_basis"}.get(к, к):
-                             _число(v) for к, v in т["зони"].items()}
-        вих["body"] = тіло
-    return вих
-
-
-def палітра(п):
-    """Палітра (`ЛЮДИНА.палітра`, `ОПИС_V1.палітра`) → кодами: схема, нейтралі й акценти «код #hex», метал,
-    найдальші, поєднання, прийоми."""
-    if not isinstance(п, dict):
-        return п
-    пал = {}
-    if п.get("схема"):
-        пал["scheme"] = код_переліку(СХЕМА, п["схема"])
-    for к, ключ in (("нейтралі", "neutrals"), ("акценти", "accents")):
-        if п.get(к):
-            пал[ключ] = [колір_з_hex(x) for x in п[к]]
-    if п.get("метал"):
-        пал["metal"] = код_переліку(МЕТАЛ, п["метал"])
-    if п.get("найдальші"):
-        пал["farthest"] = [код_переліку(_ОСІ_ПАЛІТРИ, x.strip()) for x in str(п["найдальші"]).split(",") if x.strip()]
-    if п.get("поєднання"):
-        пал["combinations"] = [dict({"technique": код_переліку(_ПРИЙОМ, x.get("прийом"))} if x.get("прийом") else {},
-                                    colors=[колір_з_hex(к) for к in (x.get("кольори") or [])])
-                               for x in п["поєднання"] if isinstance(x, dict)]
-    if п.get("прийоми"):
-        пал["techniques"] = []
-        for x in п["прийоми"]:
-            if isinstance(x, dict):
-                т = код_переліку(_ПРИЙОМ, x.get("прийом"))
-                суть = СУТЬ_ПРИЙОМУ_EN.get(т) or x.get("суть")
-                пал["techniques"].append(dict({"technique": т}, **({"gist": суть} if суть else {})))
-    # ── ОСНОВА ОБРАЗУ — КОДАМИ, А НЕ УКРАЇНСЬКИМИ КЛЮЧАМИ ──────
-    # Інакше `основа` падала б в «як є» нижче й доїжджала до англійського промпта рук 1–2
-    # словником `{"слово":"хакі","hex":"#a0aa8d","джерело":"стилістка обрала під цей вихід"}`:
-    # ключі кирилицею, значення — фразою коду. Колір пишеться тим самим записом, що нейтралі
-    # й акценти («code #hex»), а хто обрав — кодом із `_ОСНОВУ_ОБРАВ`.
-    if isinstance(п.get("основа"), dict):
-        о = п["основа"]
-        _колір = " ".join(str(x) for x in (о.get("слово"), о.get("hex")) if x)
-        пал["base"] = {к: v for к, v in (("colour", колір_з_hex(_колір) if _колір else None),
-                                         ("chosen_by", _СТ.автор(о.get("джерело")))) if v}
-    for к, v in п.items():                  # поле, якого перелік вище не знає, — як є
-        if к not in ("схема", "нейтралі", "акценти", "метал", "найдальші",
-                     "поєднання", "прийоми", "основа") and v not in (None, "", [], {}):
-            пал[к] = v
-    # СЛОВА КОЛЬОРІВ — КОДАМИ (ПР-10, п.12). `palettes.для_пакета` кладе в `accent_families`,
-    # `neutral_axes` і `wardrobe_season` слова лексикону («м'ятний», «срібний»), бо дописати
-    # переклад у дріт тоді не можна було (К-3); у промпт вони їхали кирилицею. Слово без коду
-    # лишається словом — факт не губиться.
-    _к = lambda w: (код("color_name", w) or w) if isinstance(w, str) else w
-    if isinstance(пал.get("accent_families"), list):
-        пал["accent_families"] = [dict(x, colors=[_к(w) for w in (x.get("colors") or [])])
-                                  if isinstance(x, dict) else x for x in пал["accent_families"]]
-    if isinstance(пал.get("neutral_axes"), list):
-        пал["neutral_axes"] = [dict(x, name=_к(x.get("name"))) if isinstance(x, dict) else x
-                               for x in пал["neutral_axes"]]
-    if isinstance(пал.get("wardrobe_season"), dict):
-        пал["wardrobe_season"] = {с: [_к(w) for w in (v or [])] for с, v in пал["wardrobe_season"].items()}
-    return пал
 
 
 def обмеження(о):
@@ -1033,24 +777,6 @@ def _адреси_без_вигляду(значення):
     return значення
 
 
-def палітра_опису(п):
-    """Палітра коду (`palettes.для_пакета`) → те з неї, що опис може сказати жінці: метал, коли бік підтону назвала
-    вона сама (самозвіт), і лише золото чи срібло.
-
-    МЕТАЛ «І ЗОЛОТО, І СРІБЛО» — ТИПОВЕ, НЕ ЇЇ ПАЛІТРА (корінь Е2-опора-пояснення, крок «обставини»). Бік підтону
-    невідомий — метал «обидва» (`palettes._палітра_практична`), і опис казав їй «срібло й золото… у твоїй палітрі»
-    (живий-як-людина-4, с5). Бік із кадру — вивід коду, а не її слово. Найдальші й поєднання — теж вивід палітри
-    складання: їх веде стилістка, опис їх не дістає (доти — фільтр `palette` на дроті палітри: метал, найдальші,
-    поєднання; ОПИС-1)."""
-    if not isinstance(п, dict):
-        return None
-    метал = МЕТАЛ.get(п.get("метал"))
-    джерело = (п.get("axes") or {}).get("source_hue")
-    if метал in ("gold", "silver") and джерело == "self_report":
-        return {"metal": метал, "metal_from": "her_words"}
-    return None
-
-
 def день_її_слів(д):
     """День для опису, що пише жінці: лише факти на її словах (`сценарій.день_кодами`, `provenance` «her_words»).
 
@@ -1068,8 +794,8 @@ def день_її_слів(д):
 
 def опис(об):
     """`ОПИС_V1` обʼєктом коду → дані промпта опису: образ (речі з номером, родом і типом кодом, номерами фото),
-    твої оголошені ходи, способи носіння (номером речі), випадок, день лише на її словах, метал, коли бік підтону
-    назвала вона, її межі, чого в образі нема.
+    твої оголошені ходи, способи носіння (номером речі), випадок, день лише на її словах,
+    її межі, чого в образі нема.
 
     НАЗВИ, КРАМНИЦІ Й ВИГЛЯДУ РЕЧІ НА ДРОТІ НЕМА (Е2-вхід-опису-кодами, ПС-22; Е2-опора-пояснення). Назва з крамниці
     («Тренч бежевий подовжений», «Пасок Базовий блакитний») несла вид і колір словами, і модель брала їх
@@ -1117,9 +843,6 @@ def опис(об):
                                     **({"statements": заяви(x["заяви"])} if x.get("заяви")
                                        else {"options": x.get("опції")}))
                                for x in об["укладка"] if isinstance(x, dict)]
-    пал = палітра_опису(об.get("палітра"))
-    if пал:
-        вих["palette"] = пал
     # її фігура кодами: ті самі ключі, що `person.body` пакета складання, + заяви
     т = об.get("тіло")
     if isinstance(т, dict) and т:
