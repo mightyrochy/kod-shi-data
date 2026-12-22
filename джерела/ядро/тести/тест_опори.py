@@ -61,7 +61,7 @@ class СпільнийВідтінок(TestCase):
                    "сукня": {"visible_under_coat": "yes"}}
         опора, = _опори(*речі, носіння=носіння)
         self.assertEqual(опора[:3], ("РП-32", "accessories_share_shade", (1, 4)))
-        self.assertEqual(опора[3]["факти"], {"shade": "light_pink"})
+        self.assertEqual(опора[3]["факти"], {"shade": "light_pink", "match": "same"})
         носіння["сумка"]["visible_under_coat"] = "no"
         self.assertFalse(_опори(*речі, носіння=носіння))
 
@@ -71,6 +71,14 @@ class СпільнийВідтінок(TestCase):
         сережки = Річ("сережки", "сережки", поля={"колір": колір})
         self.assertFalse(_опори(сумка, сумка, _річ("взуття", "deep_pink"), сережки))
         self.assertFalse(_опори(_річ("сумка", "dark_gray"), _річ("взуття", "dark_gray")))
+
+    def test_R_COL_02_різні_блоки_близькі_а_не_одні(self):
+        from ядро.оцінка_фото import СЛОВА as слова_фото
+
+        опора, = _опори(_річ("сумка", "moderate_yellow"), _річ("взуття", "grayish_yellow"))
+        self.assertEqual(опора[3]["факти"]["match"], "close")
+        поле, слова = слова_фото["accessories_share_shade"]
+        self.assertNotIn("одного", слова[опора[3]["факти"][поле]])
 
     def test_повтор_у_рисунку(self):
         for частка in (0, 0.1):
