@@ -4456,6 +4456,38 @@ async function звіритиРедакціюВидалення(){
            && рядкиК.map(р => (р.querySelector(".н .під") || {}).textContent).join("|") === "Варіант 1|Варіант 2"
            && !!рядкиК[0].querySelector("i.арка") && !рядкиК[0].querySelector("img")
            && !/@fixture/.test(бК.textContent), бК && бК.innerHTML.slice(0, 600));
+      /* #6770: номер картки в результаті пошуку — той самий, що напис «Варіант N»; після довгої відповіді стрічка стоїть
+         на її початку. jsdom не верстає, тож вікно стрічки, її висоту й місце відповіді задає тест. */
+      тест("find_item: модель бачить номер картки кожної речі (`catalogue_position`)",
+           JSON.stringify((результатК.items || []).map(х => х.catalogue_position)) === "[1,2]", результатК.items);
+      {
+        const лист = $("mirror-letter"), рамка = w.Element.prototype.getBoundingClientRect, чатС = w.eval("ЧАТ_П");
+        let верхРепліки = 0;
+        for (const [ім, значення] of [["clientHeight", 300], ["scrollHeight", 2000], ["scrollTop", 1700]])
+          Object.defineProperty(лист, ім, {configurable: true, writable: true, value: значення});
+        w.Element.prototype.getBoundingClientRect = function(){
+          if (this === лист) return {top: 100};
+          return this.matches("#чат-стрічка>.репліка:last-child") ? {top: 100 + верхРепліки - лист.scrollTop} : рамка.call(this);
+        };
+        const довжина = чатС.length;
+        const репліка = async (хто, верх) => {
+          верхРепліки = верх; чатС.push({хто, текст: "Репліка.", тема: чатС.at(-1).тема});
+          w.eval("показатиРозмову()"); await пауза(100); return лист.scrollTop;
+        };
+        const довга = await репліка("ші", 1200);
+        лист.dispatchEvent(new w.Event("scroll"));
+        const їїРепліка = await репліка("людина", 1900);
+        лист.scrollTop = 1700;
+        const коротка = await репліка("ші", 1900);
+        лист.scrollTop = 100; лист.dispatchEvent(new w.Event("scroll"));
+        const гортаєСама = await репліка("ші", 1200);
+        тест("довга відповідь — стрічка на її початку; коротка й її репліка — кінець стрічки; гортала вгору — без стрибка",
+             довга === 1192 && їїРепліка === 1700 && коротка === 1700 && гортаєСама === 100,
+             {довга, їїРепліка, коротка, гортаєСама});
+        чатС.length = довжина; w.Element.prototype.getBoundingClientRect = рамка;
+        for (const ім of ["clientHeight", "scrollHeight", "scrollTop"]) delete лист[ім];
+        w.eval("показатиРозмову()"); await пауза(100);
+      }
       /* #6618: судові (`judge_item.found_items`) йде перелік лише ОСТАННЬОГО пошуку */
       const знайдене = async () => (await w.eval("екранРозмовиЯдраП")()).знайдене.map(в => [в.ід, в.річ]);
       const післяПошуку = await знайдене(), чат = w.eval("ЧАТ_П");

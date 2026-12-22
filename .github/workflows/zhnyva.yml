@@ -1,11 +1,10 @@
-# Жнива за рецептами (виконавець.py) з серверів GitHub — запуск із телефона: Actions → «жнива» → Run workflow.
-# Журнал сирих HTML карток, наявні API-записи, черга й звіти — RUNNER_TEMP → artifact цього workflow/ref (30 днів).
-# Давню гілку zhnyva-data не змінюємо й не приймаємо як новий checkpoint. Копій кадрів тут немає.
-# Магазини з транспортом «дім» тут не беруться: python3 виконавець.py --транспорт дім на ноутбуці.
+# Жнива за рецептами (zhnyvarka/виконавець.py) з серверів GitHub: щопонеділка й кнопкою Run workflow.
+# Кожна крамниця — окремий job зі своїм журналом: журнал бере з останнього artifact цього workflow/ref (30 днів),
+# читає далі з місця, де стала, і лишає новий. Збій однієї крамниці решти не спиняє.
+# Крамниці з транспортом «дім» тут не беруться: python3 виконавець.py --транспорт дім на ноутбуці.
 name: жнива
 
 on:
-  # Повний щотижневий прохід (усі крамниці, без стелі); невідповідний ланцюжок збереження дає явний skip.
   schedule:
     - cron: "17 3 * * 1"
   workflow_dispatch:
@@ -14,22 +13,10 @@ on:
         description: "усі — або домени через кому"
         type: string
         default: усі
-      transport:
-        description: "http,браузер (з дата-центру) — не змінювати без потреби"
-        type: string
-        default: "http,браузер"
       ceiling:
-        description: "карток на магазин за запуск (0 — без межі)"
+        description: "карток на крамницю за запуск (0 — без межі)"
         type: string
         default: "0"
-      seconds:
-        description: "бюджет секунд на магазин"
-        type: string
-        default: "900"
-      parallel:
-        description: "магазинів одночасно (1–4)"
-        type: string
-        default: "3"
 
 permissions:
   contents: read
@@ -40,33 +27,39 @@ concurrency:
   cancel-in-progress: false
 
 jobs:
-  schedule-readiness:
-    if: github.event_name == 'schedule'
+  shops:
     runs-on: ubuntu-latest
     timeout-minutes: 10
     outputs:
-      ready: ${{ steps.readiness.outputs.ready }}
+      list: ${{ steps.list.outputs.list }}
     steps:
       - uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5 # v4.3.1
       - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065 # v5.6.0
         with:
           python-version: "3.12"
-      - run: 'python3 -m pip install --quiet --only-binary=:all: PyYAML==6.0.3'
-      - name: готовність безпечного журналу з #1366
-        id: readiness
-        run: python3 zhnyvarka/розклад.py
+      - name: перелік крамниць
+        id: list
+        working-directory: zhnyvarka
+        env:
+          HARVEST_SHOPS: ${{ inputs.shops || 'усі' }}
+        run: |
+          set -euo pipefail
+          list="$(python3 виконавець.py --крамниці-json --магазини "$HARVEST_SHOPS")"
+          echo "list=${list}" | tee -a "$GITHUB_OUTPUT"
+
   harvest:
-    needs: schedule-readiness
-    if: always() && (github.event_name == 'workflow_dispatch' || (github.event_name == 'schedule' && needs.schedule-readiness.outputs.ready == 'true'))
-    env:
-      HARVEST_SHOPS: ${{ github.event_name == 'schedule' && 'усі' || inputs.shops }}
-      HARVEST_TRANSPORT: ${{ github.event_name == 'schedule' && 'http,браузер' || inputs.transport }}
-      HARVEST_CEILING: ${{ github.event_name == 'schedule' && '0' || inputs.ceiling }}
-      HARVEST_SECONDS: ${{ github.event_name == 'schedule' && '900' || inputs.seconds }}
-      HARVEST_PARALLEL: ${{ github.event_name == 'schedule' && '3' || inputs.parallel }}
-      HARVEST_PAUSE: ${{ github.event_name == 'schedule' && '0.8' || '0.8' }}
+    needs: shops
+    name: ${{ matrix.shop }}
     runs-on: ubuntu-latest
-    timeout-minutes: 340
+    timeout-minutes: 345
+    strategy:
+      fail-fast: false
+      max-parallel: 12
+      matrix:
+        shop: ${{ fromJSON(needs.shops.outputs.list) }}
+    env:
+      HARVEST_SHOP: ${{ matrix.shop }}
+      HARVEST_CEILING: ${{ inputs.ceiling || '0' }}
     steps:
       - uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5 # v4.3.1
       - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065 # v5.6.0
@@ -77,51 +70,27 @@ jobs:
         # 12114: apt-get без тайм-ауту кроку висів до тайм-ауту job; зелені кроки — до 400 с
         timeout-minutes: 10
         run: bash .github/scripts/zalezhnosti-brauzera.sh python3 -m playwright
-      - name: відновити журнал цього workflow/ref поза git
+      - name: відновити журнал крамниці поза git
         id: restore
         env:
           GH_TOKEN: ${{ github.token }}
         run: python3 zhnyvarka/журнал_артефакт.py
       - name: жнива
-        id: harvest
         working-directory: zhnyvarka
         env:
           JOURNAL_ROOT: ${{ runner.temp }}/жнива-журнал
         run: |
           set -euo pipefail
-          python3 виконавець.py --журнал "$JOURNAL_ROOT" --без-огляду --рецепти рецепти.tsv \
-            --магазини "$HARVEST_SHOPS" --транспорт "$HARVEST_TRANSPORT" \
-            --стеля "$HARVEST_CEILING" --секунд-на-магазин "$HARVEST_SECONDS" --паралельно "$HARVEST_PARALLEL" --пауза "$HARVEST_PAUSE" \
+          # 18 900 с — із запасом на встановлення й запис журналу до межі job
+          python3 виконавець.py --журнал "$JOURNAL_ROOT" --без-огляду --магазини "$HARVEST_SHOP" \
+            --стеля "$HARVEST_CEILING" --секунд-на-магазин 18900 --пауза 0.8 \
             2>&1 | tee "$JOURNAL_ROOT/жнива_лог.txt"
-          cat "$JOURNAL_ROOT/зведення_жнив.tsv"
-      - name: діагностика каталогу після жнив
-        if: always()
-        continue-on-error: true
-        run: |
-          # Цей виконавець не складає нового каталогу: вимір позначено як знімок checkout.
-          python3 джерела/прилади/звіт_після_жнив.py --вихід zhnyvarka \
-            --каталог каталог_повний.xml.gz --стан "${{ steps.harvest.outcome }}; каталог — знімок checkout"
-      - name: зберегти діагностику прогону
-        if: always()
-        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
-        with:
-          name: zhnyva-diagnostics
-          path: |
-            zhnyvarka/діагностика_каталогу.*
-            zhnyvarka/звіт_жнив.md
-          if-no-files-found: warn
-          retention-days: 30
-      - name: зберегти журнал і частковий прогрес поза git
+          tail -n 1 "$JOURNAL_ROOT/зведення_жнив.tsv" >> "$GITHUB_STEP_SUMMARY"
+      - name: зберегти журнал крамниці поза git
         if: always() && steps.restore.outcome == 'success'
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
         with:
           name: ${{ steps.restore.outputs.artifact }}
-          path: |
-            ${{ runner.temp }}/жнива-журнал/ідентичність.json
-            ${{ runner.temp }}/жнива-журнал/проходи/
-            ${{ runner.temp }}/жнива-журнал/сирі/
-            ${{ runner.temp }}/жнива-журнал/зведення_жнив.tsv
-            ${{ runner.temp }}/жнива-журнал/жнива_лог.txt
+          path: ${{ runner.temp }}/жнива-журнал/
           if-no-files-found: error
           retention-days: 30
-          compression-level: 9
