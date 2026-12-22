@@ -124,6 +124,8 @@ def _форма(запис):
         return ("форма: крок не віддав запису з кодом",)
     if запис.get("повтор"):
         return (f"форма: {запис['повтор']}",)
+    if замість_слів := json_замість_слів(запис):
+        return замість_слів
     без_показу = запис.get("без_показу")
     if без_показу:
         return () if isinstance(без_показу, str) else ("форма: без_показу — не речення",)
@@ -135,6 +137,39 @@ def _форма(запис):
     збої = (З.поле_запису(п, в, запис.get("місце"), повний=True)[1]
             for п, в in запис["код"].items() if п not in З.ВИВЕДЕНІ)
     return tuple(f"форма: {збій}" for збій in збої if збій)
+
+
+def json_замість_слів(запис):
+    """Тексти запису, у яких замість слів чи коду стоїть JSON: увесь текст — об'єкт чи список, або об'єкт вставлено між
+    слів. Стилістка прочитала б його як опис. `збої` не дивимось: вони цитують відповідь моделі."""
+    return tuple(f"форма: {'.'.join(шлях)} — JSON замість слів" for шлях, текст in _тексти(запис) if _несе_json(текст))
+
+
+def _тексти(о, шлях=()):
+    if isinstance(о, dict):
+        for к, в in о.items():
+            if шлях or к != "збої":
+                yield from _тексти(в, (*шлях, str(к)))
+    elif isinstance(о, (list, tuple)):
+        for н, в in enumerate(о, 1):
+            yield from _тексти(в, (*шлях, str(н)))
+    elif isinstance(о, str):
+        yield шлях, о
+
+
+def _несе_json(текст):
+    if "{" not in текст and "[" not in текст:
+        return False
+    return isinstance(_json(текст, json.loads), (dict, list)) or any(
+        _json(текст[місце:], lambda т: json.JSONDecoder().raw_decode(т)[0])
+        for місце, знак in enumerate(текст) if знак == "{")
+
+
+def _json(текст, розбір):
+    try:
+        return розбір(текст)
+    except ValueError:
+        return None
 
 
 def _без_відповіді(код, місце):
