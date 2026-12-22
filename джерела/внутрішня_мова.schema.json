@@ -5230,6 +5230,20 @@
           "for_day": {
            "type": "boolean",
            "description": "true only when she asks about it for her day"
+          },
+          "topics": {
+           "type": "array",
+           "minItems": 1,
+           "items": {
+            "type": "string",
+            "enum": [
+             "size_fit",
+             "buying",
+             "wardrobe",
+             "her_colours"
+            ]
+           },
+           "description": "only when she asks about it, not for how an item suits her: size_fit (sizes, fit, alteration, what pinches or slips); buying (whether to buy, worth its price, how long it lasts, shopping); wardrobe (her own clothes: where to start, what lies unworn, what is missing); her_colours (colours to avoid, colour by her face, lipstick, too bright or noticeable)"
           }
          }
         }
@@ -5875,6 +5889,11 @@
             "quilted_shell"
            ],
            "description": "Specific kind of fabric."
+          },
+          "max_price": {
+           "type": "integer",
+           "minimum": 1,
+           "description": "Highest price in hryvnias, only when she names a limit; for cheaper than a shown item, below that item's price"
           }
          }
         }
@@ -6912,15 +6931,15 @@
          },
          {
           "const": "catalogue_variants_found",
-          "description": "the catalogue has items that match every code of her description; each is shown with the code's judgement for her (values: count — how many; asked — the codes of her description)"
+          "description": "the catalogue has items that match every code of her description and her price limit; each is shown with the code's judgement for her (values: count — how many; asked — the codes of her description)"
          },
          {
           "const": "catalogue_has_none",
-          "description": "the catalogue has no item that matches every code of her description; nothing similar is offered in its place (values: asked — the codes of her description)"
+          "description": "the search found no item that matches every code of her description and her price limit; nothing similar is offered in its place (values: asked — the codes of her description)"
          },
          {
           "const": "catalogue_records_without_code",
-          "description": "some catalogue items of this kind do not state this feature, so the code cannot tell whether they match and does not show them; the catalogue does not say they lack it (search.without_code: each feature and how many items do not state it)"
+          "description": "some catalogue items of this kind do not state a feature she asked for, so the code cannot tell whether they match and does not show them; the catalogue does not say they lack it (search.not_stated: those features)"
          },
          {
           "const": "her_item_in_every_look",
@@ -7535,14 +7554,6 @@
           "description": "the cards do not carry the toe shape of shoes, so the code does not know how it changes the pair's dressiness"
          },
          {
-          "const": "shoe_size_not_checked",
-          "description": "the code did not check the pair's size against her foot (values: item — the item: item_id, kind and colour codes)"
-         },
-         {
-          "const": "hat_size_not_checked",
-          "description": "the code did not check the hat's size against her head (values: item — the item: item_id, kind and colour codes)"
-         },
-         {
           "const": "frame_size_not_checked",
           "description": "the code did not check the frame's size against her face (values: item — the item: item_id, kind and colour codes)"
          },
@@ -7553,14 +7564,6 @@
          {
           "const": "glove_size_not_checked",
           "description": "the code did not check the gloves' size against her palm (values: item — the item: item_id, kind and colour codes)"
-         },
-         {
-          "const": "her_foot_length_unknown",
-          "description": "the code does not know her foot length; she can enter it herself: tab \"Profile\", row \"Extended measurements\", field \"Foot length\" (mm)"
-         },
-         {
-          "const": "her_head_girth_unknown",
-          "description": "the code does not know her head girth; she can enter it herself: tab \"Profile\", row \"Extended measurements\", field \"Head girth\" (cm)"
          },
          {
           "const": "her_pupil_distance_unknown",
@@ -11023,6 +11026,14 @@
           "description": "the visible item covering the zone she wants to draw attention away from is certainly lighter, by a step of lightness, than every other visible major item, so it pulls the eye there"
          },
          {
+          "const": "brightest_item_on_goal_zone",
+          "description": "the visible item covering the zone she wants to draw attention away from is certainly the only strongly saturated major item, so its colour pulls the eye there"
+         },
+         {
+          "const": "shiniest_item_on_goal_zone",
+          "description": "the visible item lying on the zone she wants to draw attention away from has a pronounced shine and is certainly shinier than every other visible major item, so it pulls the eye there"
+         },
+         {
           "const": "legs_without_own_layer",
           "description": "the legs lack their own layer between the lower garment and the shoes on a day that needs outerwear. A closed outer layer may cover the gap"
          },
@@ -11125,6 +11136,14 @@
          {
           "const": "motif_position_unknown",
           "description": "the item record does not say where its motif lies relative to an area she wants to give less emphasis"
+         },
+         {
+          "const": "shine_on_goal_zone",
+          "description": "the item has a pronounced shine over an area she wants to give less emphasis (values: zones — her goal zone codes)"
+         },
+         {
+          "const": "shine_at_goal_zone_unknown",
+          "description": "the item record does not say how shiny the item is, or whether it lies on an area she wants to give less emphasis"
          },
          {
           "const": "low_rise_against_longer_line",
