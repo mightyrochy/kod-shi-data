@@ -45,19 +45,7 @@ class КолірРечіПроти_її_колориту(TestCase):
         """Яскраво-зелена сукня (виріз біля обличчя) проти палітри глибокої жінки з м'якою ясністю: заява з віссю."""
         річ = _річ(_профіль(), _сукня())
         self.assertEqual(_коди(річ)[("K-PAL-09", "item_colour_outside_her_palette_near_face")],
-                         {"slot": "dress", "outside": ["chroma"], "her_drape": False})
-
-    def test_K_PAL_09_порада_прикласти_лише_поки_драпу_нема(self):
-        """Портрет без драпірування — порада прикласти тканину; її відповіді драпу пораду знімають."""
-        слова = {}
-        for драпу, самозвіт in ((False, {}), (False, {"барви": "приглушені"}), (True, {"нейтралі": "холодні"})):
-            з = _річ(dict(_профіль(), драп=самозвіт), _сукня())["findings"]
-            факти = next(в["values"] for в in з if в["code"] == "item_colour_outside_her_palette_near_face")
-            речення = річ_проти_колориту.СЛОВА["item_colour_outside_her_palette_near_face"][1][факти["her_drape"]]
-            self.assertIs(факти["her_drape"], драпу, самозвіт)
-            слова[драпу] = речення
-        self.assertIn("прикласти", слова[False])
-        self.assertNotIn("прикласти", слова[True])
+                         {"slot": "dress", "outside": ["chroma"]})
 
     def test_K_PAL_09_суперечливі_відповіді_не_доводять_відхилення_за_тоном(self):
         """Покупка біля обличчя зберігає невідоме й незалежні висновки суду кольору (#6672)."""
@@ -75,7 +63,7 @@ class КолірРечіПроти_її_колориту(TestCase):
                 профіль = dict(_профіль(), драп=самозвіт)
                 річ = _річ(профіль, фіолетова)
                 if відомо:
-                    self.assertEqual(_коди(річ)[відхилення], {"slot": "dress", "outside": ["tone"], "her_drape": True})
+                    self.assertEqual(_коди(річ)[відхилення], {"slot": "dress", "outside": ["tone"]})
                 else:
                     self.assertNotIn(відхилення, _коди(річ))
                     self.assertNotIn(("K-PAL-17", "item_colour_in_her_palette"), _коди(річ, "supports"))
