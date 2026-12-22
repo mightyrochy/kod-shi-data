@@ -72,6 +72,7 @@ _ГАМИ = {"насичені": _ПОВНА_ХРОМА,
          "середні": ("moderate", "light", "very_light", "dark", "very_dark"),
          "приглушені": ("grayish", "pale", "light_grayish", "very_pale", "dark_grayish", "blackish")}
 _ГАМА_БЕЗ_МОДИФІКАТОРА = {"brownish_orange": "насичені", "brownish_pink": "приглушені"}
+_СІРИЙ_РЯД = frozenset(("white", "light_gray", "medium_gray", "dark_gray", "black"))
 _МОДИФІКАТОРИ_ЗА_ДОВЖИНОЮ = sorted(МОДИФІКАТОРИ, key=len, reverse=True)
 
 
@@ -82,6 +83,14 @@ def сім_я_родини(родина):
 
 def _модифікатор(код):
     return next((м for м in _МОДИФІКАТОРИ_ЗА_ДОВЖИНОЮ if код[:len(м) + 1] == м + "_"), None)
+
+
+def тон_коду(код):
+    """Тон блоку ISCC без модифікатора («pale_purplish_blue» → «purplish_blue»); у сірого ряду — «gray»."""
+    if код in _СІРИЙ_РЯД:
+        return "gray"
+    м = _модифікатор(код)
+    return код[len(м) + 1:] if м else код
 
 
 @lru_cache(maxsize=None)
