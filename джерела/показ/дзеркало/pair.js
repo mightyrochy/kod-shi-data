@@ -61,7 +61,7 @@ window.createMirrorPair = function(R) {
       const left=r.виведено&&(said||from)?'<small>Люстерко вивело з</small> '+(said||e(from)):said||(r.форма?'Твій вибір':null);
       if(!left)continue;
       const edit=coreEditor[r.поле]?action('pair-edit','Змінити',coreEditor[r.поле]):r.уривок?action('pair-correct-words','Змінити',r.уривок):'';
-      const ops='<div class="pair-inline">'+edit+action('pair-core-remove','Прибрати',r.поле)+'</div>';
+      const ops='<div class="pair-inline">'+edit+action('pair-core-remove','Прибрати',r.поля.join('\n'))+'</div>';
       rows.push(row(left,r.виведено?'≈':'=','<small>'+e(r.назва)+'</small>'+(r.значення?'<strong>'+e(r.значення)+'</strong>':'')+ops,r.виведено?'derived':''));
     }
     /* етап дня без свого рядка поля: редактора нема, тож правка — її словами в чат */
@@ -402,7 +402,9 @@ window.createMirrorPair = function(R) {
   function photo(){const field=node('ф-зріст')?.querySelector('input[type=file]');if(field)field.click();else{R.route('профіль',false);відкритиАркушПрофілю('ф-блок');}}
   function afterOccasion(key){if(!key)R.openDrawer(true);}
   const handlers={...profileActions,'pair-home':()=>stage('mirror'),'pair-occasion':()=>stage('occasion'),'pair-summary':()=>stage('understood'),'pair-photo':photo,'pair-edit':openEdit,'pair-save-case':()=>Екран.відЖінки('збереження-відкрити'),
-    'pair-build':()=>{if(режимЕкрана()!=='сценарій')stage('understood');Екран.відЖінки('розуміння-так');if(!R.guard('зб-зібрати'))Екран.відЖінки('зібрати');},'pair-palette':()=>R.route('палітра'),'pair-core-remove':k=>{return правкаЯдромП(k,null).then(()=>R.refresh());},
+    'pair-build':()=>{if(режимЕкрана()!=='сценарій')stage('understood');Екран.відЖінки('розуміння-так');if(!R.guard('зб-зібрати'))Екран.відЖінки('зібрати');},'pair-palette':()=>R.route('палітра'),'pair-core-remove':k=>{
+      /* записи рядка прибирають з кінця: номер `бажання.<n>`/`названі_речі.<n>` зсуває лише наступні */
+      return Promise.all(k.split('\n').reverse().map(поле=>правкаЯдромП(поле,null))).then(()=>R.refresh());},
     'pair-correct-words':слова=>Екран.відЖінки('розуміння-поправити',слова),
     'pair-result':showProduct,'pair-retry-hand':()=>Екран.відЖінки('зібрати-ще'),
     'pair-reverse':pos=>{if(!П?.картки?.[Number(pos)])return;const key=cardKey(П,Number(pos));reverseKey=reverseKey===key?'':key;nativeVariants();},
@@ -521,8 +523,9 @@ window.createMirrorPair = function(R) {
         if(key==='pair-goal')control(el,'Бажана увага · '+el.textContent,()=>{
           invoke();return полеВипадкуП('сц-мета')===value;
         });
-        if(key==='pair-core-remove')control(el,'Прибрати умову · '+value,async()=>{
-          await invoke();return !рядкиЯдраСловамиП(картаСценаріюЯдраП()||{}).some(r=>r.поле===value);
+        if(key==='pair-core-remove')control(el,'Прибрати умову · '+value.split('\n').join(', '),async()=>{
+          await invoke();const поля=value.split('\n');
+          return !рядкиЯдраСловамиП(картаСценаріюЯдраП()||{}).some(r=>r.поля.some(поле=>поля.includes(поле)));
         });
       }
       return;
