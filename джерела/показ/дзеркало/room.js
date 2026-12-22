@@ -94,7 +94,8 @@
      малюється, потім шухляда розмови стає як належить новому екрану. Ніхто інший не міняє «де жінка зараз»:
      `route` (режим), `pair.stage` (сторінка сценарію) і `showExtra` (додатковий екран) — тонкі виклики цієї функції.
      `mode` — режим логіки (`режим()`), `page` — сторінка сценарію, `extra` — додатковий екран із вмістом, `focus` — на
-     початок екрана й фокус на робочу частину, `top` — лише на початок. */
+     початок екрана й фокус на робочу частину, `top` — лише на початок; додатковий екран із `top` відкривається від початку
+     й тоді, коли він уже відкритий з іншим вмістом. */
   function go({mode='',page='',extra=null,focus=false,top=false}={}){
     if(!available())return false;
     if(mode&&режимЕкрана()==='очікування'&&зрізЗбиранняП().зайнято){say('Триває збирання образу.');return false;}
@@ -107,7 +108,7 @@
       const el=node('mirror-extras');el.hidden=false;el.innerHTML=extra.content;
       headerKey='';setHeading(extra.title,extra.controls||button('face','До образу','назад'));
       sync();
-      if(changed){setDrawer(false);work.scrollTop=0;work.focus({preventScroll:true});}
+      if(changed||top){setDrawer(false);work.scrollTop=0;work.focus({preventScroll:true});}
       lastScreen=екранЖінки();
       return true;
     }
