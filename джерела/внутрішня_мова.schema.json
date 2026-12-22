@@ -8053,6 +8053,14 @@
           "description": "the accent lies outside her eye colour family (eye_arcs). Echoing the eyes is optional"
          },
          {
+          "const": "print_colour_not_hers",
+          "description": "the main colour of this print lies outside her colour windows (K-PAL-10). Advice only: the print may still be worth it away from her face"
+         },
+         {
+          "const": "print_sharper_than_face",
+          "description": "this is a high-contrast print while the contrast of her face is low (K-PAL-10): a softer print would sit closer to her. Advice only"
+         },
+         {
           "const": "complementary_pair_not_muted",
           "description": "the outfit is led by a pair of opposite colours, and there are more loud colours than the move allows: one of the two should be muted or small (values: hue_gap — the hue spread in degrees, loud — how many are loud, allowed — how many are allowed; soft_palette — true when her palette is soft and both should be muted; on_windows — true when the judgement rests on the windows of colour words, not on a measurement)"
          },
@@ -8174,7 +8182,11 @@
          },
          {
           "const": "outfit_lustre_backgrounds_several",
-          "description": "count is the number of visible surfaces with confirmed soft lustre. Several soft backgrounds compete. Consider a single such background. Alternatives have been tried in this outfit."
+          "description": "count is the number of visible surfaces with confirmed soft lustre. A single soft background is a style habit, not a checked limit. No repair applies."
+         },
+         {
+          "const": "outfit_tonal_relief",
+          "description": "the large garments of this outfit are surely in one hue and lightness. relief: contrast — smooth and raised surfaces meet; same — their relief is alike, so the outfit reads calm and even (K-MAT-04). Information only. No repair applies."
          },
          {
           "const": "outfit_no_third_piece",
@@ -10473,10 +10485,6 @@
           "description": "Compare the formality of the fabric and cut (K-MAT-01). Shape retention or flow is a separate question about the intended silhouette (K-MAT-02)."
          },
          {
-          "const": "scale_to_person",
-          "description": "the scale of prints, accessories and textures matches her own scale (K-SIL-06)"
-         },
-         {
           "const": "layer_hems_apart",
           "description": "the hems of the outer layer and of what is under it do not almost coincide (K-OUT-03, K-OUT-04, K-OUT-43)"
          },
@@ -10567,10 +10575,6 @@
          {
           "const": "tights_link",
           "description": "tights are a link of «shoes – leg – bottom», not a separate choice (K-HOS-02)"
-         },
-         {
-          "const": "jewelry_scale",
-          "description": "the scale of the jewelry repeats the scale of her features (K-JEW-02)"
          },
          {
           "const": "necklace_off_neckline",
@@ -11314,6 +11318,10 @@
    "day": "день",
    "evening": "вечір",
    "night": "ніч"
+  },
+  "sun": {
+   "direct_sun": "на сонці",
+   "shade": "у затінку"
   },
   "season": {
    "winter": "зима",
