@@ -18,6 +18,7 @@ from ядро.прийом_запису import Читання, Вхід, Кро�
 from ядро.тести.картки import відповідь
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[2] / "прилади"))
+import крок_за_підпискою as К  # noqa: E402
 import черга_запису as Ч  # noqa: E402
 
 
@@ -264,6 +265,30 @@ class АрхівЗаписів(ЗАрхівом):
                 рядки[1] = збитий
                 self.файл.write_bytes(gzip.compress("\n".join(рядки).encode()))
                 self.assertEqual(set(записи_речей.записи()), set("ваг"))
+
+
+class ЗаПідпискою(unittest.TestCase):
+    """Що відповідь `claude -p` означає для черги (`прилади/крок_за_підпискою.py`)."""
+
+    def потік(self, *події):
+        return "\n".join(["не подія", *(json.dumps(п) for п in події)])
+
+    def test_відповідь(self):
+        потік = self.потік({"type": "rate_limit_event", "rate_limit_info": {"status": "allowed_warning"}},
+                           {"type": "result", "is_error": False, "result": "A skirt."})
+        self.assertEqual(К.відповідь_моделі(потік), "A skirt.")
+
+    def test_вичерпаний_ліміт_і_відхилений_вхід_спиняють_чергу(self):
+        for події in ([{"type": "rate_limit_event", "rate_limit_info": {"status": "rejected"}},
+                       {"type": "result", "is_error": True, "result": "limit"}],
+                      [{"type": "result", "is_error": True, "api_error_status": 401, "result": "login"}]):
+            with self.assertRaises(КрокСпинився):
+                К.відповідь_моделі(self.потік(*події))
+
+    def test_збій_одного_виклику_лишає_речі_наступний_запуск(self):
+        for події in ([], [{"type": "result", "is_error": True, "api_error_status": 529, "result": "overloaded"}]):
+            читання = записати(lambda _, п=події: К.відповідь_моделі(self.потік(*п)), Вхід("а"))
+            self.assertEqual((читання.запис, читання.спроба), (None, False))
 
 
 class Приймання(unittest.TestCase):
