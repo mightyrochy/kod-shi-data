@@ -131,7 +131,7 @@ def запит_картки(опис, *, крамниця=None, зі_слів=Fa
              + " | ".join(f'"{м}"' for м in _МІСЦЯ_КОЛЬОРУ)
              + ', "at_neck": true for the colour that lies next to the face, at the neck or collar; false for the others; '
              "null if the description does not say}. A collar or panel of another colour is \"body\"; \"trim\" is only narrow "
-             "edging, piping and stitching.",
+             "edging, piping and stitching; \"belt\" and \"handle\" are the item's own belt and a bag's handle or strap.",
              *(f"  {к} = {о['пояснення']}" for к, о in КОЛЬОРИ.items())]
     for ключ, питання in ПИТАННЯ.items():
         if крамниця or not питання.get("крамниця"):
@@ -168,7 +168,7 @@ def _кольори(в):
     усього = sum(частки)
     return [{"shade": КОЛЬОРИ[к["name"]]["shade"] if к["name"] in КОЛЬОРИ else к["name"], "name": к["name"],
              **({"share": round(ч / max(усього, 1), 3)} if усього else {}),
-             "role": _МІСЦЯ_КОЛЬОРУ.get(к.get("on"), "ground"),
+             **_МІСЦЯ_КОЛЬОРУ.get(к.get("on"), _МІСЦЯ_КОЛЬОРУ["body"]),
              **({"part": "collar"} if len(кольори) > 1 and к.get("at_neck") is True else {})} for к, ч in zip(кольори, частки)]
 
 
