@@ -4,7 +4,7 @@ import sys
 from unittest.mock import patch
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 import face_features as Ф
-import колір_простір_перетворення as С
+from ядро import вимір_кольору as С
 import колір_простір_риси
 import вибір_дня as В
 
