@@ -56,8 +56,8 @@ _ПОЛЯ_РЕЧІ = {
 # що про річ каже крамниця: склад, погода, мірки (`_слова_крамниці`; паспорт Посадка, п.17). Що це слова крамниці, раз
 # називають ключі пулу (`_ключі_пулу`; Посадка, п.4). Колонок кодів і їхніх джерел (`sources`) нема: жоден факт про
 # річ не йде стилістці двічі.
-_КОЛОНКИ = ("n", "price", "kind", "description", "warmth", "dressiness", "register", "scheme_colour", "shop",
-            "notes", "reason")
+_КОЛОНКИ = ("n", "price", "kind", "description", "warmth", "dressiness", "register", "scheme_colour", "palette_colour",
+            "shop", "notes", "reason")
 # Колонки, які рядок пулу несе завжди: номер, ціна, місце й опис — без них речі не назвати, не скласти й не обрати;
 # решта колонок стоїть у запиті, лише коли хоч один надісланий рядок має в ній факт.
 _КОЛОНКИ_ЗАВЖДИ = ("n", "price", "kind", "description")
@@ -128,6 +128,10 @@ def _ключі_пулу(колонки):
                           "scheme (and in her chosen saturation); accent — in the accent family of the scheme; "
                           "neutral — a neutral background colour, which may have a hue; other — a known colour outside the scheme, offered with this "
                           "mark; unknown — its colour is not known"),
+        ("palette_colour", "which colours or metal of the palette chosen for today (person.palette, palette_colours and "
+                           "base) this item carries; the outfit is meant to be built from them, and an item without this "
+                           "mark is still allowed. white tells which white suits her when an item is white, first of "
+                           "all near the face; it does not ask for white items"),
     )
     return {к: опис for к, опис in ключі if к in колонки}
 
@@ -951,6 +955,7 @@ def _рядок(н, річ, кандидат, день=None):
             "warmth": _тепло(річ), "dressiness": _щабель(річ, "dressiness"),
             "register": _реєстр(річ) or "unknown",
             "scheme_colour": КОЛІР_ДРОТОМ.get(колір, "unknown"),
+            "palette_colour": ", ".join(кандидат.get("факти_рангу", {}).get("взяте", ())) or "unknown",
             "shop": _слова_крамниці(річ),
             "notes": слова_правил.позначки(день, річ) if день is not None else [],
             "reason": кандидат["за"] or {"code": "no_reason"}}
