@@ -1,0 +1,28 @@
+{
+ "версія": 1,
+ "запит": {
+  "model": "claude-sonnet-5-5",
+  "max_tokens": 4000,
+  "messages": [
+   {
+    "role": "user",
+    "content": [
+     {
+      "type": "text",
+      "text": "{\"task\": {\"role\": \"You are a personal stylist. Put together one outfit for her case.\", \"rules\": [\"Items one per line, garments first, then shoes and accessories: what it is, cut, length, color with its hex code, fabric.\", \"An outer layer only when the weather needs it; in the warm or hot band there is none.\", \"Last, why this outfit works, in 3–4 sentences.\"], \"limits\": [\"Do not name lightness numbers, body measurements or height in numbers, or body-type labels, and do not say you had limits.\", \"The answer is plain text laid out as the rules say, not JSON.\"], \"language\": \"English\", \"answer\": \"OUTFIT_TEXT\", \"input\": [\"\\\"case\\\" — her case: the occasion, where and when, the weather, the dress code, her wishes and refusals — as codes, her own words as quotes; do not take an item that goes against her refusals or her words\", \"\\\"goal_zones\\\" — the body zones she wants to draw the eye away from, with any goal; keep these zones quiet; the rest of the look follows goal\", \"\\\"person\\\" — facts about her from her photo and measurements, without conclusions: colors in hex (one per measurement), sizes in cm\"]}, \"case\": {\"her_day_in_words\": \"It is minus ten degrees outside. It is snowing. She is going to work. She is walking there for 20 minutes.\", \"goal\": \"not_said\", \"goal_priorities\": \"not_said\", \"goal_zones\": \"not_said\", \"intent\": [], \"wishes\": \"not_said\", \"refusals\": \"not_said\", \"jewelry\": \"not_said\", \"makeup\": \"not_said\", \"palette_scheme\": \"not_said\", \"named_items\": [], \"day\": {\"occasion\": {\"value\": \"work\", \"source\": \"її_слова\"}, \"role\": \"unknown\", \"month\": \"unknown\", \"weekday\": \"unknown\", \"weather_band\": {\"value\": \"deep_frost\", \"source\": \"її_слова\"}, \"wind_band\": \"unknown\", \"precipitation\": {\"value\": \"snow\", \"source\": \"її_слова\"}, \"movement\": {\"value\": \"walk\", \"source\": \"її_слова\"}, \"walk_min\": {\"value\": 20, \"source\": \"її_слова\"}, \"surface\": \"unknown\", \"duration_hours\": \"unknown\", \"season\": {\"value\": \"winter\", \"source\": \"дата\"}, \"light\": \"unknown\", \"salt\": \"unknown\", \"dress_code\": \"unknown\", \"weather_band_range\": \"below -8 C\", \"stages\": [{\"place\": \"walk\", \"outdoors\": true, \"part_of_day\": \"unknown\", \"source\": \"її_слова\"}, {\"place\": \"office\", \"outdoors\": \"unknown\", \"part_of_day\": \"unknown\", \"source\": \"її_слова\", \"occasion\": \"work\", \"stage\": 1, \"formality_range\": \"neat\", \"formality_branch\": \"business\"}], \"place\": \"office\", \"unknown\": [\"role\", \"month\", \"weekday\", \"wind_band\", \"surface\", \"duration_hours\", \"light\", \"salt\", \"dress_code\"]}}, \"person\": {\"skin_hex\": \"#caa38d\", \"hair_hex\": \"#221f1c\", \"eyes_hex\": \"#472911\", \"height_cm\": 154, \"girths_cm\": {\"shoulders\": 90, \"bust\": 84, \"waist\": 64, \"hips\": 88}}}"
+     }
+    ]
+   }
+  ],
+  "temperature": 1
+ },
+ "відповідь": {
+  "status": 200,
+  "contentType": "application/json",
+  "headers": {
+   "x-model": "claude:sonnet"
+  },
+  "body": "{\"content\":[{\"type\":\"text\",\"text\":\"Dress: knit sheath with a crew neck, long sleeves and a lightly defined waist, ending just below the knee, deep burgundy (#6e1f2f), heavyweight merino wool.\\nThermal tights: opaque and fleece-lined, black (#17151a), brushed thermal knit.\\nCoat: long, straight, slightly fitted down coat with a hood and high zip collar, ending at mid-calf, deep forest green (#1f3d34), water-repellent shell with down fill.\\nBoots: flat, close-fitting knee-high winter boots with a round toe and deep-tread rubber sole, black (#141214), waterproof leather with shearling lining.\\nOffice shoes: closed-toe pumps with a low block heel, carried in your bag to change into, black (#141214), smooth leather.\\nScarf: long rectangular scarf, wrapped twice and tucked into the collar, soft cream (#eadfce), brushed wool and cashmere.\\nHat: close-fitting beanie pulled over the ears, soft cream (#eadfce), ribbed merino wool.\\nGloves: wrist-covering insulated gloves, black (#17151a), leather with a wool lining.\\nBag: structured top-handle tote with a shoulder strap and zip closure, large enough for your office shoes, black (#141214), water-resistant grained leather.\\nEarrings: small huggie hoops, warm gold (#c9a45c), gold-plated metal.\\n\\nThis outfit keeps you warm and dry for a 20-minute walk in deep frost and snow, with the hooded down coat, lined boots and thermal layers doing the heavy work. Indoors, you take off the outerwear and change shoes, leaving a neat, polished knit dress that suits a business office. The burgundy and forest green give rich color that sets off your dark hair and warm brown eyes, while the cream scarf and hat bring soft light near your face. The long, clean lines of the dress and coat look streamlined and intentional, even with winter layers.\"}],\"usage\":{\"input_tokens\":2305,\"output_tokens\":660},\"stop_reason\":\"end_turn\"}",
+  "секунд": 5.969
+ }
+}
