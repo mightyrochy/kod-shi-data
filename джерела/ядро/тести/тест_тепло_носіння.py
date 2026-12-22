@@ -29,8 +29,7 @@ class НосінняВМороз(TestCase):
             with self.subTest(носіння=носіння):
                 (_, факти, слова, _), = _висновки("deep_frost", носіння)
                 self.assertEqual(факти, {"weather_band": "deep_frost"})
-                self.assertIn("тепло", слова)
-                self.assertNotIn("обрала", слова)
+                self.assertIsNone(слова)  # загальне правило довжини — не про цей образ (#6778)
 
     def test_пояснення_суду_доходить_до_запиту_картки(self):
         from dataclasses import replace
