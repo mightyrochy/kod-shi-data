@@ -357,11 +357,11 @@ class Примірка(unittest.TestCase):
         self.assertIsNone(правило(_шар(чия="її", **self.ТІСНЕ), мороз), "своє пальто вона вже міряла")
 
     ПЛЕЧЕ = dict(armhole="set_in", shoulder_position="at_shoulder")
-    # спущене плече, реглан, один із двох невідомий чи непевний — шва на краю плеча не чекаємо
+    # спущене чи непевне плече, реглан, невідомий рукав — шва на краю плеча не чекаємо
     БЕЗ_ПЛЕЧА = ({"armhole": "set_in", "shoulder_position": "dropped"}, {"armhole": "raglan"},
-                  {"armhole": "raglan", "shoulder_position": "at_shoulder"}, {"armhole": "set_in"},
+                  {"armhole": "raglan", "shoulder_position": "at_shoulder"},
                   {"shoulder_position": "at_shoulder"},
-                  {"armhole": "set_in", "shoulder_position": {"uncertain": ["at_shoulder", "dropped"]}})
+                  {"armhole": "set_in", "shoulder_position": {"не_певний": ["at_shoulder", "dropped"]}})
 
     def test_рухливий_день_і_плече_лише_перед_купівлею(self):
         рух = _зона(рух=("walk_a_lot",))
@@ -383,10 +383,11 @@ class Примірка(unittest.TestCase):
     def test_примірка_одним_реченням(self):
         """#6721: шари, вітер і плече — одне речення з `{річ}`; нема чого перевіряти — None."""
         пальто = _шар(kind="coat", **self.ПЛЕЧЕ)
-        без_плеча = _шар(kind="coat")
+        без_плеча = _шар(kind="coat", **self.БЕЗ_ПЛЕЧА[0])
         плече = "чи шов рукава лежить на краю плеча"
         очікувані = (
             (пальто, (), f"якщо примірятимеш {{річ}}, глянь, {плече}"),
+            (_шар(kind="coat", armhole="set_in"), (), f"якщо примірятимеш {{річ}}, глянь, {плече}"),
             (пальто, ("close_winter_layer_needs_room",),
              "якщо примірятимеш {річ}, вдягни знизу те, що справді носитимеш, застебнися і глянь, чи вільно рухатися "
              f"й {плече}"),
@@ -401,9 +402,9 @@ class Примірка(unittest.TestCase):
         for річ, коди, речення in очікувані:
             with self.subTest(коди=коди, плече=річ is пальто):
                 self.assertEqual(в.речення_примірки(річ, set(коди)), речення)
-        for інший in (self.БЕЗ_ПЛЕЧА):
+        for інший in self.БЕЗ_ПЛЕЧА:
             with self.subTest(плече=інший):
-                self.assertIsNone(в.речення_примірки(_шар(kind="coat", **інший), set()))
+                self.assertIsNone(в.речення_примірки(_шар(**{"kind": "coat", **інший}), set()))
         self.assertIsNone(в.речення_примірки(_шар(kind="vest", **self.ПЛЕЧЕ), set()), "лише пальто чи жакет")
 
 
