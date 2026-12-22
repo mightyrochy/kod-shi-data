@@ -168,6 +168,7 @@ async def _каталог_ядра_а(вхід):
     """Прогрів каталогу ядра (`протокол.каталог_кроками`) у воркері: між частинами — `asyncio.sleep(0)`, і наступне
     повідомлення воркера (її репліка, «Зібрати») починається, не чекаючи кінця прогріву (вада 10)."""
     import asyncio
+    from ядро import готовий_каталог
     from ядро.протокол import каталог_кроками
 
     кроки = каталог_кроками(вхід)
@@ -175,5 +176,5 @@ async def _каталог_ядра_а(вхід):
         try:
             next(кроки)
         except StopIteration as кінець:
-            return _json.dumps(кінець.value, ensure_ascii=False)
+            return _json.dumps({**кінець.value, "файл": готовий_каталог.стан()}, ensure_ascii=False)
         await asyncio.sleep(0)

@@ -17,7 +17,7 @@
 
 Прогін (з теки `джерела`):  python3 -m unittest -v тест_інваріанти     (~20 с, офлайн)
 """
-import sys, os, json, re, subprocess, tempfile, unittest
+import sys, os, json, re, shutil, subprocess, tempfile, unittest
 
 ТУТ = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, ТУТ)
@@ -7362,6 +7362,98 @@ class Інтерфейс_СловоВидуНеКод(unittest.TestCase):
                 self.assertEqual(індекс_пошуку.prepare(офер, native, {})[3], слово)
 
 
+class Ядро_ГотовийКаталог(unittest.TestCase):
+    """#6984: телефон бере прочитаний каталог файлом — ті самі речі й частини, що дає читання, без читання; не той файл
+    не береться; байти файла не залежать від `PYTHONHASHSEED` і теки."""
+
+    @classmethod
+    def setUpClass(cls):
+        from ядро import готовий_каталог, пул, протокол, річ
+        cls.модуль, cls.пул, cls.річ = готовий_каталог, пул, річ
+        cls.рядки = протокол._каталог({"каталог": фід_каталог.каталог_на_диску(КАТАЛОГ)})
+        cls.файл = готовий_каталог.скласти(cls.рядки)
+
+    def setUp(self):
+        from unittest.mock import patch
+        for мапа in (self.пул._ПРОЧИТАНИЙ, self.річ._ЧАСТИНИ):
+            латка = patch.dict(мапа)
+            латка.start()
+            self.addCleanup(латка.stop)
+        for назва, значення in (("_ДЖЕРЕЛО", None), ("_СТАН", "not_received")):
+            латка = patch.object(self.модуль, назва, значення)
+            латка.start()
+            self.addCleanup(латка.stop)
+        self._забути()
+
+    def _забути(self):
+        """Новий Python телефона: ні прочитаного, ні частин."""
+        self.пул._ПРОЧИТАНИЙ.update(каталог=None, речі=[], усі=None, за_ід={}, види=set())
+        self.річ._ЧАСТИНИ.clear()
+
+    def _прочитане(self):
+        пари = self.пул.прочитаний_каталог(self.рядки)
+        частини = {р.ід: self.річ.частини(р) for _, р in пари}
+        return [р for _, р in пари], частини, set(self.пул._ПРОЧИТАНИЙ["види"])
+
+    def _прийняти(self, дані=None, сума=None):
+        import hashlib
+        дані = self.файл if дані is None else дані
+        return self.модуль.прийняти(дані, сума or hashlib.sha256(self.файл).hexdigest())
+
+    def test_з_файла_те_саме_що_з_читання_і_без_читання(self):
+        from unittest.mock import patch
+        з_читання = self._прочитане()
+        self.assertTrue(any(з_читання[1].values()), "у каталозі нема жодного комплекту — частини не перевірено")
+        self._забути()
+        self.assertEqual(self._прийняти(), "ready")
+        with patch.object(self.пул, "читати", side_effect=AssertionError("каталог читано наново")):
+            with patch.object(self.річ, "читати", side_effect=AssertionError("частини читано наново")):
+                з_файла = self._прочитане()
+        self.assertEqual(з_файла, з_читання)
+
+    def test_файл_долетів_посеред_прогріву(self):
+        from unittest.mock import patch
+        з_читання = self._прочитане()
+        self._забути()
+        перші = self.модуль.ПОРЦІЯ + 7
+        self.assertEqual(self.пул.дочитати_каталог(self.рядки, перші), перші)
+        self.assertEqual(self._прийняти(), "ready")
+        with patch.object(self.пул, "читати", side_effect=AssertionError("каталог читано наново")):
+            з_файла = self._прочитане()
+        self.assertEqual(з_файла, з_читання)
+
+    def test_чужий_чи_обрізаний_файл_не_береться(self):
+        for назва, дані in (("обрізаний", self.файл[:-100]), ("чужий", b"not a catalog")):
+            with self.subTest(назва), self.assertWarns(UserWarning):
+                self.assertEqual(self._прийняти(дані), "sha256_mismatch")
+        self.assertEqual(len(self.пул.прочитаний_каталог(self.рядки)), len(self.рядки))
+
+    def test_файл_іншого_каталогу_відкинуто_і_каталог_прочитано(self):
+        self.assertEqual(self._прийняти(), "ready")
+        інший = self.рядки[1:]
+        with self.assertWarns(UserWarning):
+            речі = self.пул.прочитаний_каталог(інший)
+        self.assertEqual([р.ід for _, р in речі], [р["id"] for р in інший])
+        self.assertTrue(self.модуль.стан().startswith("rejected"), self.модуль.стан())
+
+    def test_ті_самі_байти_за_іншого_PYTHONHASHSEED_і_в_іншій_теці(self):
+        код = ("import os, sys, hashlib\n"
+               "sys.path.insert(0, sys.argv[1]); os.chdir(sys.argv[1])\n"
+               "import фід_каталог\nfrom ядро import готовий_каталог, протокол\n"
+               "print(hashlib.sha256(готовий_каталог.скласти(протокол._каталог({'каталог': фід_каталог.каталог_на_диску(sys.argv[2])}))).hexdigest())")
+        тут = os.path.dirname(os.path.abspath(__file__))
+        суми = []
+        with tempfile.TemporaryDirectory() as тека:
+            копія = os.path.join(тека, "інша тека")
+            shutil.copytree(тут, копія, symlinks=True,
+                            ignore=shutil.ignore_patterns("node_modules", "__pycache__", "каталог_повний.xml*"))
+            for сід, корінь in (("1", тут), ("2", копія)):
+                р = subprocess.run([sys.executable, "-c", код, корінь, КАТАЛОГ], capture_output=True, text=True,
+                                   encoding="utf-8", env=dict(os.environ, PYTHONHASHSEED=сід), check=True)
+                суми.append(р.stdout.strip())
+        self.assertEqual(суми[0], суми[1])
+
+
 ТЕСТИ = (
     Ядро_ОбіцянкаОбраноїСхеми.test_сімʼю_схеми_ремонтує_річ_того_самого_місця_з_пулу,
     Ядро_РічУСхемі.test_колір_поза_схемою_однаковий_у_вироку_примірці_й_картці,
@@ -7587,6 +7679,11 @@ class Інтерфейс_СловоВидуНеКод(unittest.TestCase):
     Розмова_ФотоНеОбриваєРозмову.test_довга_розмова_після_зведення_дає_запит_а_не_збій,
     Розмова_ФотоНеОбриваєРозмову.test_читання_пʼяти_фото_ділиться_на_запити_з_повним_кадром,
     Інтерфейс_СловоВидуНеКод.test_рядок_індексу_несе_слово_а_не_код,
+    Ядро_ГотовийКаталог.test_з_файла_те_саме_що_з_читання_і_без_читання,
+    Ядро_ГотовийКаталог.test_файл_долетів_посеред_прогріву,
+    Ядро_ГотовийКаталог.test_чужий_чи_обрізаний_файл_не_береться,
+    Ядро_ГотовийКаталог.test_файл_іншого_каталогу_відкинуто_і_каталог_прочитано,
+    Ядро_ГотовийКаталог.test_ті_самі_байти_за_іншого_PYTHONHASHSEED_і_в_іншій_теці,
 )
 
 
