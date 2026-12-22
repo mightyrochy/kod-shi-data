@@ -3,17 +3,21 @@
 import copy
 import gzip
 import json
+import tempfile
 import unittest
 from pathlib import Path
 
+import фід_добір
+import фід_розбір
 from ядро import під_день, пул, річ, слова_правил
 from ядро.величини import барви_образу, кольори
 from ядро.величини.схема import Схема
 from ядро.поняття import НЕ_ПЕВНИЙ, Етап, Факт, Ситуація
 from ядро.правила_речі import ошатність, призначення
-from ядро.правила_речі.основа import НЕ, ТАК
+from ядро.правила_речі.основа import НЕ, ТАК, код
 from ядро.тести import ситуації
 from ядро.тести.тест_величина_барви_образу import _день as _день_барв
+from ядро.тести.тест_правила_реєстри import _день as _день_ошатний
 from ядро.тести.тест_слова_взуття import _день as _день_мети
 
 with gzip.open(Path(__file__).with_name("фікстури") / "речі_доказів_реєстру.json.gz", "rt", encoding="utf-8") as _файл:
@@ -127,6 +131,46 @@ class КолірЗНазвиСлабший(unittest.TestCase):
         рядок = copy.deepcopy(РЯДКИ[self.ІД])
         del рядок["мітки_речі"]["код"]["colour"]
         self.assertIn(річ.читати(рядок).поля["колір"].значення, (НЕ_ПЕВНИЙ, "невідомо"))
+
+
+class КрійРазомІзТканиною(unittest.TestCase):
+    """K-MAT-01: два однобортні жакети з лацканами. Костюмний сягає ошатної нагоди, джинсовий — ні."""
+
+    def test_джинсовий_жакет_не_стає_ошатним_від_крою(self):
+        джинс, костюм = _речі("ж-11283@theoriginals.com.ua", "ж-02757@sunwin-store.com")
+        for поле in ("kind", "collar", "front_closure"):
+            self.assertEqual(код(джинс, поле), код(костюм, поле), поле)
+        день, правило = _день_ошатний("formal"), dict(ошатність.ПРАВИЛА)["K-KOH-07"]
+        self.assertEqual(правило(джинс, день)[:2], (НЕ, "below_event_level"))
+        self.assertEqual(правило(костюм, день), (ТАК, None))
+
+
+class ОдинДизайнОдинГолос(unittest.TestCase):
+    """R-FEED-06: дві пропозиції одного чорного дизайну дають словникові кольорів один голос, а не два."""
+
+    ДВІЧІ = ("ж-00262@25union.com.ua", "ж-00268@25union.com.ua")
+    ІНШІ = ("ж-00302@ricamare.com.ua", "ж-00344@vovk.com")
+
+    def test_розміри_голосу_не_множать(self):
+        рядки = [РЯДКИ[ід] for ід in (*self.ДВІЧІ, *self.ІНШІ)]
+        self.assertEqual(len({р["group_id"] for р in рядки}), 3)
+        self.assertEqual(фід_добір.лексикон(рядки)["чорний"]["n"], 3)
+        self.assertEqual(фід_добір.лексикон(рядки[:3]), {}, "двох дизайнів для слова замало")
+
+
+class СловникиКрамницьВідкриті(unittest.TestCase):
+    """R-ONT-12: слово кольору чи розміру, якого словник не знає, лишається таким, як його дала крамниця."""
+
+    def test_незнайоме_слово_не_губиться(self):
+        параметри = {"колір": "пильна троянда", "розмір": "42-44 oversize"}
+        поля = "".join(f'<param name="{назва}">{слово}</param>' for назва, слово in параметри.items())
+        with tempfile.TemporaryDirectory() as тека:
+            шлях = Path(тека) / "фід.xml"
+            шлях.write_text('<yml_catalog><shop><categories><category id="2">Сукні</category></categories><offers>'
+                            f'<offer id="1" available="true"><name>Сукня</name><categoryId>2</categoryId>{поля}'
+                            '</offer></offers></shop></yml_catalog>', encoding="utf-8")
+            (оферта,), _ = фід_розбір.читати_yml(str(шлях), показ=False)
+        self.assertEqual((оферта["колір_назва"], оферта["параметри"]), ("пильна троянда", параметри))
 
 
 if __name__ == "__main__":
