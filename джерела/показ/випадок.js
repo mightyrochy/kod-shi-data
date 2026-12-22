@@ -347,10 +347,10 @@ function написиДовідкиП(){
   const плитки = с => (с || []).filter(х => х && х.плитка).map(х => х.підпис);
   const безСтилістки = с => с.filter(х => х[0] !== СТИЛІСТКА_КЛЮЧ).map(х => х[1]);
   return {
-    tab_case: 'Сценарій', tab_outfits: 'Образи', tab_review: 'Оцінити', tab_profile: 'Профіль',
+    tab_case: 'Нагода', tab_outfits: 'Образи', tab_review: 'Оцінити', tab_profile: 'Профіль',
     all_outfits: 'Усі образи ›',
-    back: 'Назад', next: 'Далі', logo: 'люстерко', new_case_rail: 'Новий сценарій', saved: 'Збережені',
-    new_case: 'Новий', delete: 'видалити', done: 'Готово', send: 'Надіслати',
+    back: 'Назад', next: 'Далі', logo: 'люстерко', new_case_rail: 'Нова нагода', saved: 'Збережені',
+    new_case: 'Нова', delete: 'видалити', done: 'Готово', send: 'Надіслати',
     step_about: 'Про тебе', read_colours: 'Зчитати кольори з портрета',
     other_way: 'Інший шлях — через будь-який чат-помічник', step_face: 'Що тобі до лиця',
     no_difference: 'не бачу різниці', step_figure: 'Фігура',
@@ -363,16 +363,16 @@ function написиДовідкиП(){
     stylist_chooses: СТИЛІСТКА_СЛОВО, own_shade: 'свій відтінок', row_jewelry: 'Прикраси',
     jewelry: безСтилістки(ПРИКРАСИ_П), row_dont_want: 'Не хочу', zones: ЗОНИ_ВЕТО_П.map(зонаЛюдині),
     row_palette: 'Палітра', all_right: 'Усе правильно?', yes: 'так', fix: 'поправити',
-    build: 'Зібрати образи', to_profile: 'До профілю', save_case: 'Зберегти сценарій', update: 'Оновити',
-    save_as_new: 'Зберегти як новий', your_item: 'твоя річ', item_from_photo: 'річ з фото',
+    build: 'Зібрати образи', to_profile: 'До профілю', save_case: 'Зберегти нагоду', update: 'Оновити',
+    save_as_new: 'Зберегти як нову', your_item: 'твоя річ', item_from_photo: 'річ з фото',
     record_verdict: 'Записати вердикт', gamut_options: ГАМИ,
-    to_case: '← До сценарію', total: 'Разом', why_look: 'Чому цей образ',
+    to_case: '← До нагоди', total: 'Разом', why_look: 'Чому цей образ',
     how_to_wear: 'Як це носити', try_on: 'Приміряти на себе', will_wear: 'Вдягнеш?',
     wear_options: ВЕРДИКТ_П.map(ч => ч.ярлик),
     yours_or_pretty: 'Це саме твоє — чи просто гарний образ?', verdict_question: ПИТАННЯ_ПОЛЯ_П.start,
     aspects_plus: АСПЕКТИ_МІТКА_П.plus, aspects_minus: АСПЕКТИ_МІТКА_П.minus,
-    aspect_options: АСПЕКТИ_ВЕРДИКТУ_П.map(ч => ч.ярлик), not_this: ЗАМІНА_П.дія, change_case: 'Змінити сценарій',
-    build_again: 'Зібрати ще раз', open_case: 'Відкрити сценарій цього образу',
+    aspect_options: АСПЕКТИ_ВЕРДИКТУ_П.map(ч => ч.ярлик), not_this: ЗАМІНА_П.дія, change_case: 'Змінити нагоду',
+    build_again: 'Зібрати ще раз', open_case: 'Відкрити нагоду цього образу',
     copy_verdicts: 'Скопіювати всі вердикти', latest_outfits: '← Останні образи'};
 }
 /* Довідка з написами на місцях ключів: напис — у «лапках», перелік — через кому. Ключ без
