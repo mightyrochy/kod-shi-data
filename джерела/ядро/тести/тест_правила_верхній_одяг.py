@@ -372,7 +372,13 @@ class Примірка(unittest.TestCase):
             self.assertEqual(ПРАВИЛА["K-OUT-07"](жакет, д), (ТАК, "close_cut_limits_arms") if руки else None)
             self.assertEqual(ПРАВИЛА["K-OUT-41"](жакет, д), (ТАК, "set_in_shoulder_hard_to_alter") if плече else None)
         реглан = _шар(kind="coat", armhole="raglan")
-        self.assertIsNone(ПРАВИЛА["K-OUT-41"](реглан, replace(рух, окрема_річ=True)))
+        окрема = replace(рух, окрема_річ=True)
+        self.assertIsNone(ПРАВИЛА["K-OUT-41"](реглан, окрема))
+        # Спущене плече має іншу геометрію: шва на краю плеча там і не має бути; де плече — запис мовчить, порада стоїть.
+        for плече, каже in ((None, True), ("at_shoulder", True), ("dropped", False), ("other", False),
+                            ({"не_певний": ["at_shoulder", "dropped"]}, False)):
+            пальто = _шар(kind="coat", armhole="set_in", **({"shoulder_position": плече} if плече else {}))
+            self.assertEqual(ПРАВИЛА["K-OUT-41"](пальто, окрема) is not None, каже, плече)
 
     def test_примірка_одним_реченням(self):
         """#6721: шари, вітер і плече — одне речення з `{річ}`; нема чого перевіряти — None."""

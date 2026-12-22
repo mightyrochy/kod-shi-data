@@ -54,6 +54,25 @@ class Коротка(unittest.TestCase):
         self.assertFalse(так, чому)
         self.assertIn("повної на голові ще нема", чому)
 
+    def гонка(self, **повна):
+        """#6699: повний запуск (зняття чернетки) заведено на секунду раніше за короткий (пуш) — його id менший."""
+        п = self.після_чернетки()
+        короткі = [з for з in п["запуски"] if з["path"] == д.ОБОВЯЗКОВІ[0]]
+        п["запуски"] += [dict(з, id=з["id"] - 1, display_title=п["pr"]["title"], **повна) for з in короткі]
+        return self.рішення(п)
+
+    def test_новіша_коротка_не_заступає_повну(self):
+        так, чому = self.гонка()
+        self.assertTrue(так, чому)
+
+    def test_новіша_коротка_не_виручає_повну(self):
+        for стан, висновок, причина in (("completed", "cancelled", "cancelled"), ("completed", "failure", "failure"),
+                                        ("in_progress", None, "ще йде")):
+            with self.subTest(причина):
+                так, чому = self.гонка(status=стан, conclusion=висновок)
+                self.assertFalse(так, чому)
+                self.assertIn(причина, чому)
+
     def test_повна_на_тій_самій_голові(self):
         п = self.після_чернетки()
         повні = [dict(з, id=з["id"] + 1, display_title=п["pr"]["title"])
@@ -102,6 +121,15 @@ class Процеси(unittest.TestCase):
                     " ".join(р.strip() for р in назва[1].splitlines()),
                     "${{ github.event.pull_request.draft && format('" + д.КОРОТКА
                     + " · {0}', github.event.pull_request.title) || '' }}")
+
+    def test_коротка_не_скасовує_повну(self):
+        # Два запуски однієї голови (пуш у чернетку й зняття чернетки) — у різних групах concurrency.
+        суфікс = "format('{0}{1}', github.ref, github.event.pull_request.draft && '-чернетка' || '')"
+        for ім_я, текст in self.тексти.items():
+            if not ВАЖКІ.get(ім_я):
+                continue
+            with self.subTest(ім_я):
+                self.assertRegex(текст, r"(?m)^concurrency:\n  group: .*" + re.escape(суфікс))
 
     def test_новий_коміт_скасовує_попередній_запуск_гілки(self):
         for ім_я, текст in self.тексти.items():
