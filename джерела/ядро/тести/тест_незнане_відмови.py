@@ -1,8 +1,10 @@
 """Її відмова, про яку запис речі мовчить: така річ чекає нестачі, а картка каже, чого не знаємо."""
 import unittest
 
-from ядро import відмови, незнане_відмови as нв, під_день, пул, ситуація
-from ядро.поняття import Ситуація
+from ядро import вимоги, відмови, незнане_відмови as нв, під_день, пул, ситуація
+from ядро.item_record import decode, encode
+from ядро.поняття import НЕВІДОМО, Ситуація
+from ядро.правила_речі import основа
 from ядро.річ import читати
 from ядро.тести.тест_вимоги_дня import _рядок
 
@@ -78,6 +80,84 @@ class Незнане(unittest.TestCase):
     def test_інший_вид_не_мовчить(self):
         self.assertFalse(_умови(_річ("a", "низ", kind="trousers"),
                                 {"речі": [{"kind": ["skirt"], "length": ["mid_thigh"]}]}))
+
+
+    def test_довжина_проміжком(self):
+        """«Без коротких спідниць»: 118 із 372 коротких проходили — поділ записано проміжком чи коротшим щаблем."""
+        межі = {"речі": [{"kind": ["skirt"], "length": ["mid_thigh", "above_knee"]}]}
+        for поділ, знята, мовчить in (("mid_thigh", True, False), ("mid_thigh–above_knee", True, False),
+                                      ("hip–mid_thigh", True, False), ("hip", True, False),
+                                      ("above_knee–knee", False, True), ({"uncertain": ["knee", "above_knee"]}, False, True),
+                                      ("knee", False, False), ("below_knee–mid_calf", False, False)):
+            with self.subTest(поділ):
+                рядок = _річ("с", "низ", kind="skirt", length=поділ)
+                self.assertEqual(під_день.відмова(читати(рядок), межі) == "запис", знята)
+                self.assertEqual(bool(_умови(рядок, межі)), мовчить)
+
+    def test_проміжок_це_кожен_щабель(self):
+        """Названо обидва краї проміжку — певно; названо лише середину — не виключено (#6994)."""
+        річ = _річ("с", "сукня", kind="dress", length="above_knee–below_knee")
+        for довжини, знята, мовчить, неможливо in ((["above_knee", "below_knee"], True, False, False),
+                                                   (["knee"], False, True, False),
+                                                   (["above_knee", "knee"], False, True, False),
+                                                   (["ankle"], False, False, True)):
+            with self.subTest(довжини):
+                межа = {"length": довжини}
+                self.assertEqual(основа.збіг(читати(річ), межа), знята)
+                self.assertEqual(bool(_умови(річ, {"речі": [межа]})), мовчить)
+                self.assertEqual(вимоги._неможливий_збіг(читати(річ), межа, НЕВІДОМО, ()), неможливо)
+
+    def test_коротше_лише_там_де_поділ(self):
+        """Довга туніка їй не до вподоби — коротший верх лишається; «без міді» коротких спідниць не бере."""
+        self.assertIsNone(під_день.відмова(читати(_річ("a", kind="shirt", length="hip")),
+                                           {"речі": [{"length": ["mid_thigh"]}]}))
+        self.assertIsNone(під_день.відмова(читати(_річ("b", "низ", kind="skirt", length="mid_thigh")),
+                                           {"речі": [{"length": ["below_knee", "mid_calf"]}]}))
+
+    def test_рожеве_вся_родина(self):
+        """«Без рожевого» знімає й фуксію, і малинове (рішення менеджера 22.12); фуксію, яку вона просила, — ні."""
+        def річ(відтінок):
+            return читати(_річ("a", kind="t_shirt", colour=[{"shade": відтінок, "share": 1.0}]))
+        межі = {"колір": ["pink"]}
+        for відтінок in ("strong_pink", "vivid_purplish_red", "strong_purplish_red"):
+            with self.subTest(відтінок):
+                self.assertEqual(під_день.відмова(річ(відтінок), межі), "колір")
+        self.assertIsNone(під_день.відмова(річ("vivid_red"), межі))
+        self.assertIsNone(під_день.відмова(річ("vivid_purplish_red"), межі, бажані=("fuchsia",)))
+        self.assertEqual(під_день.відмова(річ("strong_pink"), межі, бажані=("fuchsia",)), "колір")
+
+    def test_родина_в_частині_тла(self):
+        """Бордові рукави чорної сукні — червоне; бордовий рисунок і бордо, яке вона просила, — ні."""
+        def річ(роль):
+            запис = {"місце": "сукня", "опис": "Black dress, burgundy sleeves.", "код": {
+                "kind": "dress", "colour": [{"shade": "black", "share": 0.8}, {"shade": "dark_red", "share": 0.2}],
+                "colour_placements": [{"role": "ground", "shade": "black", "part": "body"},
+                                      {"role": роль, "shade": "dark_red", "part": "sleeve"}]}}
+            return читати({"id": "a", "слот": "сукня", "мітки_речі": decode(encode(запис))})
+        межі = {"колір": ["red"]}
+        self.assertEqual(під_день.відмова(річ("ground"), межі), "колір")
+        self.assertIsNone(під_день.відмова(річ("motif"), межі))
+        self.assertIsNone(під_день.відмова(річ("ground"), межі, бажані=("burgundy",)))
+
+    def test_кожен_колір_уся_родина(self):
+        """Відмова від кольору — вся родина; відтінок на межі двох знімають обидві; просила сама — лишається (22.12)."""
+        def знято(відтінок, колір, *бажані):
+            річ = читати(_річ("a", kind="t_shirt", colour=[{"shade": відтінок, "share": 1.0}]))
+            return під_день.відмова(річ, {"колір": [колір]}, бажані=бажані) == "колір"
+        for колір, бажані, знімає, лишає in (
+                ("red", (), ("vivid_red", "deep_purplish_red", "very_dark_red"), ("strong_purplish_pink", "strong_pink")),
+                ("green", (), ("vivid_green", "moderate_olive", "deep_bluish_green"), ("vivid_blue",)),
+                ("blue", (), ("blackish_blue", "very_pale_blue", "deep_bluish_green"), ("vivid_green",)),
+                ("burgundy", (), ("very_dark_red",), ("vivid_red",)),
+                ("orange", (), ("deep_orange", "moderate_reddish_orange", "strong_reddish_orange"),
+                 ("moderate_reddish_brown", "strong_reddish_brown", "light_yellowish_brown", "pale_yellowish_pink")),
+                ("beige", (), ("light_yellowish_brown",), ("moderate_brown",)),
+                ("pink", (), ("deep_purplish_pink",), ("deep_purplish_red",)),
+                ("brown", ("camel",), ("dark_brown",), ("light_yellowish_brown",)),
+                ("navy", ("blue",), ("blackish_blue",), ("vivid_blue",))):
+            for відтінок in знімає + лишає:
+                with self.subTest(колір=колір, відтінок=відтінок):
+                    self.assertEqual(знято(відтінок, колір, *бажані), відтінок in знімає)
 
 
 class ДобірІКартка(unittest.TestCase):
