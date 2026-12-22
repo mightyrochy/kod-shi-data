@@ -1,8 +1,6 @@
 """English item records shared by the browser catalogue and saved wardrobe."""
 from slots import КЛЮЧІ as SLOT_NAMES
 
-from .картка_речі import розгорнути
-
 SLOTS = {**SLOT_NAMES, "hair_accessory": "волосся", "other": "інше"}
 SOURCES = {"photo": "фото", "code": "код", "catalogue": "каталог", "shop": "крамниця"}
 STATES = {"unknown": "невідомо", "uncertain": "не_певний", "not_applicable": "не_стосується"}
@@ -11,7 +9,7 @@ KEYS = {
     "complete": "повний_запис", "from_shop": "крамниця", "shop_says": "крамниця_каже",
     "part_sources": "джерела_частин", "shop_evidence": "підстави_крамниці",
     "errors": "збої", "why": "причини", "raw": "слова", "calls": "викликів",
-    "part_records": "частини_запису", "shop_measurements": "мірки_крамниці", "card": "картка_речі",
+    "part_records": "частини_запису", "shop_measurements": "мірки_крамниці",
 }
 
 
@@ -67,14 +65,14 @@ def _record(record, encode):
 
 
 def encode(record):
-    return _record(record, True) if isinstance(record, dict) and ("код" in record or "картка_речі" in record) else record
+    return _record(record, True) if isinstance(record, dict) and "код" in record else record
 
 
 def decode(record):
     """Old saved items already use the core format."""
-    if isinstance(record, dict) and ("code" in record or "card" in record):
-        record = _record(record, False)
-    return розгорнути(record)
+    if isinstance(record, dict) and "code" in record:
+        return _record(record, False)
+    return record
 
 
 def photo_kind_if_missing(code, slot, photo_kind):

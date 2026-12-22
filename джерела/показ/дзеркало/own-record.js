@@ -9,8 +9,7 @@
   const UNAVAILABLE=new Set(['кредити','ліміт_доби','перевантаження','мережа','доступ']);
   let link,running=false,again=false,resting=false,timer=0;
 
-  // `code` — записи, зроблені до картки речі.
-  const recorded=p=>!!p.мітки_речі?.card||Object.entries(p.мітки_речі?.code??p.мітки_речі?.код??{})
+  const recorded=p=>Object.entries(p.мітки_речі?.code??p.мітки_речі?.код??{})
     .some(([field,value])=>!['slot','місце'].includes(field)&&!['unknown','невідомо'].includes(value));
   const waits=p=>link.own(p)&&!recorded(p);
   const photoOf=p=>p.image?.startsWith('data:image/jpeg;base64,')?p.image:'';

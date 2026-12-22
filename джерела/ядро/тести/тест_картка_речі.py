@@ -1,4 +1,4 @@
-"""Картка речі: таблиця слів, читання відповіді й шлях запису до правил, назви та суду."""
+"""Картка речі: запит із кодбука, читання відповіді й шлях запису до правил, назви та суду."""
 import json
 import unittest
 
@@ -6,90 +6,132 @@ from ядро import запис as З, картка_речі as К, записи
 from ядро.item_record import decode, encode
 from ядро.назва_з_запису import назва
 from ядро.річ import читати, частини
+from ядро.тести.картки import відповідь
 
-СУКНЯ = {"type": "dress", "colours": [{"name": "off-white", "share": 0.9, "on": "body"},
-                                      {"name": "gold", "share": 0.1, "on": "metal"}],
-         "wear_to": ["office", "celebration"], "fabric": ["satin"], "shine": "soft sheen", "pattern": ["plain"],
-         "decoration": ["sequins"], "decoration_strength": "main feature", "length": "mid-calf", "sleeves": "straps",
-         "neckline": "cowl", "bare": ["back", "high slit"], "fit": "close", "walking": "full"}
+СУКНЯ = відповідь(
+    "dress", "dress", "off-white", fabric_type="satin", shine="silky", length="mid_calf", sleeve_length="straps",
+    neckline_shape="draped", neckline_depth="just above the bust", exposure_back_depth="waist", fit="tight",
+    dressiness=["smart", "very_smart"], purpose=["evening", "for a garden party"],
+    details=[{"what": "sequins", "where": "all_over"}, {"what": "slit", "where": "side"}],
+    colours=[{"name": "off-white", "share": 0.9, "on": "body"}, {"name": "gold", "share": 0.1, "on": "metal"}])
+
+
+def запис(*картки, зі_слів=False):
+    return К.запис("An item.", К.прочитати(json.dumps({"items": list(картки)}), зі_слів=зі_слів))
+
+
+def річ(*картки, **як):
+    return читати(записи_речей.вкласти([{"id": "р", "слот": None, "фото": ["a"]}], {"р": запис(*картки, **як)})[0])
 
 
 class КарткаРечі(unittest.TestCase):
-    def прочитана(self, *картки):
-        запис = К.запис("A dress.", К.прочитати(json.dumps({"items": list(картки)})))
-        return читати(записи_речей.вкласти([{"id": "р", "слот": None, "фото": ["a"]}], {"р": К.розгорнути(запис)})[0])
-
-    def test_кожне_слово_дає_правилам_значення_яке_вони_знають(self):
-        службові = {"motif", "scale", "contrast", "placement", "bare", "details_scale"}
-        for питання in К.ПИТАННЯ.values():
-            for слово, опис in питання["слова"].items():
-                for поле, значення in опис.get("факти", {}).items():
-                    if поле in службові:
-                        continue
-                    if поле == "details" and isinstance(значення, str):
-                        значення = [{"what": значення}]
-                    with self.subTest(питання=питання["поле"], слово=слово, поле=поле):
-                        self.assertIn(поле, З.ПОЛЯ)
-                        if поле not in З.ВИВЕДЕНІ:
-                            self.assertIsNone(З.поле_запису(поле, значення, "інше", повний=True)[1])
-                            self.assertNotEqual("невідомо", З.поле_запису(поле, значення, "інше", повний=True)[0])
-
-    def test_види_й_кольори_мають_місце_та_назву(self):
-        for слово, опис in К.ПИТАННЯ["type"]["слова"].items():
-            with self.subTest(слово=слово):
-                self.assertIn(опис["факти"]["slot"], З.МІСЦЯ)
-                if "kind" in опис["факти"]:
-                    self.assertIn(опис["факти"]["slot"], З.місця_виду(опис["факти"]["kind"]))
-        for слово in К.КОЛЬОРИ:
-            with self.subTest(колір=слово):
-                р = self.прочитана({"type": "coat", "colours": [{"name": слово, "share": 1, "on": "body"}]})
-                self.assertTrue(назва(р)["н"].endswith("пальто"))
-                self.assertNotEqual("пальто", назва(р)["н"])
-
-    def test_запит_ставить_кожне_питання_й_кожне_слово(self):
+    def test_запит_дає_кожен_код_питання_з_його_означенням_у_кодбуці(self):
         запит = К.запит_картки("A dress.")
-        for поле, питання in К.ПИТАННЯ.items():
-            self.assertIn(f"\n{поле} ({питання['скільки']})", запит)
-            self.assertIn(" | ".join(питання["слова"]), запит)
+        for ключ, питання in К.ПИТАННЯ.items():
+            поле, частина = питання["поле"], питання.get("частина")
+            форма = З.ПОЛЯ[поле]["значення"]
+            if частина or "частини" in питання:
+                форма = форма["частини"][частина or питання["частини"][0]]
+            with self.subTest(питання=ключ):
+                self.assertIn(f"\n{ключ} ({питання['скільки']}) — ", запит)
+                for код in форма.get("коди", ()):
+                    self.assertIn(f"\n  {код}", запит)
+                    self.assertIn((форма.get("межі") or {}).get(код, код), запит)
+        for назва_кольору in К.КОЛЬОРИ:
+            self.assertIn(f"\n  {назва_кольору} = ", запит)
         self.assertIn('"A dress."', запит)
 
-    def test_зі_слів_жінки_колір_може_бути_незнаний(self):
-        відповідь = json.dumps({"items": [{"type": "shirt", "fabric": ["linen"]}]})
-        with self.assertRaises(ValueError):
-            К.прочитати(відповідь)
-        запис = К.розгорнути(К.запис("лляна сорочка", К.прочитати(відповідь, зі_слів=True)))
-        р = читати(записи_речей.вкласти([{"id": "р", "слот": None, "фото": ["a"]}], {"р": запис})[0])
-        self.assertEqual(((), "сорочка"), (р.збої, назва(р)["н"]))
+    def test_кожен_код_доходить_до_правил_таким_як_обраний(self):
+        """Між відповіддю моделі й полем правила перекладу нема."""
+        for ключ, питання in К.ПИТАННЯ.items():
+            поле, частина = питання["поле"], питання.get("частина")
+            if ключ in ("heel_cm", "stride_room"):  # число; «вільний крок» читач бере лише з крою (`запис.наслідок_кроку`)
+                continue
+            форма = З.ПОЛЯ[поле]["значення"]
+            if частина or "частини" in питання:
+                форма = форма["частини"][частина or питання["частини"][0]]
+            місце = next(м for м in З.ПОЛЯ[поле]["де"] if м != "комплект")
+            place = next(к for к, м in К._МІСЦЯ.items() if м == місце)
+            for код in форма["коди"]:
+                сказано = [код] if питання["скільки"] == "any" else код
+                if "частини" in питання:
+                    сказано = [{питання["частини"][0]: код}]
+                решта = {"print_motif": ["floral"]} if поле == "print" and частина != "motif" else {}
+                код_речі = запис(відповідь(place, "own word", **решта, **{ключ: сказано}))["код"]
+                значення, збій = З.поле_факту(поле, код_речі.get(поле), місце)
+                with self.subTest(питання=ключ, код=код):
+                    self.assertIsNone(збій)
+                    if код != "none":
+                        self.assertIn(f'"{код}"', json.dumps(значення, ensure_ascii=False))
+
+    def test_власне_слово_моделі_лишається_в_записі_а_правило_мовчить(self):
+        записане = запис(СУКНЯ)
+        self.assertEqual("just above the bust", записане["код"]["neckline"]["depth"])
+        self.assertIn("for a garden party", записане["код"]["purpose"])
+        р = річ(СУКНЯ)
+        self.assertEqual({"shape": "draped"}, р.код["neckline"].значення)
+        self.assertEqual(("evening",), р.код["purpose"].значення)
+
+    def test_кольори_мають_назву_й_точку(self):
+        for слово in К.КОЛЬОРИ:
+            with self.subTest(колір=слово):
+                р = річ(відповідь("outerwear", "coat", слово))
+                self.assertTrue(назва(р)["н"].endswith("пальто"))
+                self.assertNotEqual("пальто", назва(р)["н"])
+                self.assertEqual(tuple(К.КОЛЬОРИ[слово]["lab"]), р.поля["колір"].значення["lab"])
 
     def test_річ_доходить_до_правил_і_назви(self):
-        р = self.прочитана(СУКНЯ)
-        self.assertEqual(((), "сукня", "A dress."), (р.збої, р.слот, р.опис))
+        р = річ(СУКНЯ)
+        self.assertEqual(((), "сукня", "An item."), (р.збої, р.слот, р.опис))
         self.assertEqual("молочна сукня", назва(р)["н"])
-        self.assertEqual((5, 7), р.поля["ошатність"].значення)
+        self.assertEqual("smart–very_smart", р.код["dressiness"].значення)
         self.assertEqual("mid_calf", р.код["length"].значення)
         self.assertEqual("waist", р.код["exposure"].значення["back_depth"])
         self.assertEqual({"sequins", "slit"}, {д["what"] for д in р.код["details"].значення})
-        self.assertEqual(tuple(К.КОЛЬОРИ["off-white"]["lab"]), р.поля["колір"].значення["lab"])
+        self.assertEqual("free", р.код["stride_room"].значення)
+        self.assertEqual("none", р.код["print"].значення)
 
-    def test_комплект_має_картку_на_кожен_одяг(self):
-        жакет = {"type": "blazer", "colours": [{"name": "navy", "share": 1, "on": "body"}], "fabric": ["suiting"]}
-        р = self.прочитана(жакет, {**жакет, "type": "trousers", "length": "ankle"})
-        self.assertEqual(("комплект", "suit"), (р.слот, р.код["nickname"].значення))
+    def test_вид_двох_місць_і_вид_власним_словом_беруть_місце_з_відповіді(self):
+        for place, kind, місце in (("bracelet", "chain", "браслет"), ("collar_necklace", "chain", "кольє"),
+                                   ("scarf", "shawl", "шарф"), ("top", "skirt", "низ")):
+            with self.subTest(place=place, kind=kind):
+                self.assertEqual(місце, річ(відповідь(place, kind)).слот)
+
+    def test_підбор_на_око_має_форму_й_висоту(self):
+        р = річ(відповідь("shoes", "shoes", heel_cm=[8, 9], heel_thickness="thin", heel_profile="tapered",
+                          toe_contour="pointed", toe_opening="closed", heel_back="closed"))
+        self.assertEqual(("stiletto", "pointed", "pumps"),
+                         tuple(р.код[п].значення for п in ("heel_shape", "toe_shape", "nickname")))
+        self.assertEqual((8, 9), р.код["heel_cm"].межі)
+
+    def test_комплект_має_відповіді_на_кожен_одяг(self):
+        спільне = {"fabric_type": "suiting", "dressiness": ["neat", "smart"]}
+        р = річ(відповідь("outerwear", "jacket", "navy", **спільне),
+                відповідь("bottom", "trousers", "navy", length="ankle", **{**спільне, "dressiness": ["formal"]}))
+        self.assertEqual(("комплект", "suit", "neat–formal"),
+                         (р.слот, р.код["nickname"].значення, р.код["dressiness"].значення))
         self.assertEqual(["верхній_шар", "низ"], [ч.слот for ч in частини(р)])
         self.assertEqual("ankle", частини(р)[1].код["length"].значення)
 
-    def test_зайві_слова_не_проходять_а_без_виду_чи_кольору_картки_нема(self):
-        картка, = К.прочитати({"items": [{**СУКНЯ, "length": "somewhere", "pattern": ["plain", "clouds"]}]})
-        self.assertNotIn("length", картка)
-        self.assertEqual(["plain"], картка["pattern"])
-        for зіпсоване in ("no", "{}", {"items": []}, {"items": [{"type": "dress"}]}, {"items": [{**СУКНЯ, "type": "x"}]}):
-            with self.subTest(зіпсоване=зіпсоване), self.assertRaises(ValueError):
+    def test_без_речі_кольору_чи_відповіді_запису_нема(self):
+        без_довжини = {к: в for к, в in СУКНЯ.items() if к != "length"}
+        без_каблука = {к: в for к, в in СУКНЯ.items() if к != "heel_thickness"}
+        for зіпсоване in ("no", "{}", {"items": []}, *({"items": [{**СУКНЯ, **зміна}]} for зміна in (
+                {"place": "somewhere"}, {"kind": 0}, {"colours": []}, {"colours": [{"name": "moon", "share": 1}]})),
+                {"items": [без_довжини]}, {"items": [{**СУКНЯ, "warmth": [{"warmth": "light"}]}]}):
+            with self.subTest(зіпсоване=str(зіпсоване)[:60]), self.assertRaises(ValueError):
                 К.прочитати(зіпсоване)
+        self.assertTrue(К.прочитати({"items": [без_каблука]}), "каблука в сукні ніхто не питає")
 
-    def test_гардероб_зберігає_опис_і_картку_а_поля_рахує_читач(self):
-        збережене = encode(К.запис("A dress.", К.прочитати({"items": [СУКНЯ]})))
-        self.assertEqual({"description", "card"}, set(збережене))
-        self.assertEqual("dress", decode(json.loads(json.dumps(збережене)))["код"]["kind"])
+    def test_зі_слів_жінки_решта_може_бути_незнана(self):
+        р = річ({"place": "top", "kind": "shirt", "material": "textile"}, зі_слів=True)
+        self.assertEqual(((), "сорочка"), (р.збої, назва(р)["н"]))
+
+    def test_гардероб_зберігає_запис_тієї_самої_форми_що_каталог(self):
+        записане = запис(СУКНЯ)
+        збережене = json.loads(json.dumps(encode(записане)))
+        self.assertEqual({"slot", "slot_source", "description", "code", "complete", "from_shop"}, set(збережене))
+        self.assertEqual(записане, decode(збережене))
 
 
 if __name__ == "__main__":

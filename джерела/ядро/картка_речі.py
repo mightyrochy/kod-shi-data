@@ -1,44 +1,38 @@
 """Картка речі: як річ каталогу чи гардероба стає записом.
 
 1. Модель дивиться на фото й описує річ словами (`запит_опису`). Опис читає стилістка.
-2. Модель без фото заповнює за описом картку (`запит_картки`): відповіді — слова зі списків, якими речі звуть у житті.
-3. Що кожне слово означає для правил — довжину на тілі, точку кольору, ошатність — каже таблиця
-   `дані/картка_речі.json`, одна для всіх речей. Вона ж складає запит, тож питання й значення не розходяться.
+2. Та сама модель без фото читає опис і на кожне питання відповідає кодом кодбука `дані/мітки_речі.json`
+   (`запит_картки`). Під кожним варіантом стоїть його означення — те саме, за яким код читає правило, — тож між словами
+   опису й полем правила нема проміжного словника. Не підходить жоден код — модель пише кілька власних слів: у записі
+   вони лишаються, а правило на них мовчить.
+3. Відповіді стають записом тієї самої форми, що й в архіві каталогу (`запис`): його читає `річ.читати`.
 
-У записі лежать опис і слова картки; факти рахує `факти` під час читання. Склад, підкладку, сезон і сантиметри картка не
-питає: їх каже крамниця (`параметри_крамниці.py`).
+Питання — `дані/картка_речі.json`. Колір модель називає звичним словом (`КОЛЬОРИ`), рахунок ведеться за Lab цього слова.
+Склад, підкладку, сезон і сантиметри картка не питає: їх каже крамниця (`параметри_крамниці.py`).
 """
 import json
 from pathlib import Path
 
-from . import читач
-from .поняття import НЕВІДОМО, Факт
+from . import запис as З, читач
+from .item_record import SLOT_CODES
+from .поняття import НЕВІДОМО, НЕ_ПЕВНИЙ
 
 ТАБЛИЦЯ = json.loads(Path(__file__).with_name("дані").joinpath("картка_речі.json").read_text(encoding="utf-8"))
-ПИТАННЯ = {п["поле"]: п for п in ТАБЛИЦЯ["питання"]}
+ПИТАННЯ = {f"{п['поле']}_{п['частина']}" if "частина" in п else п["поле"]: п for п in ТАБЛИЦЯ["питання"]}
 КОЛЬОРИ = ТАБЛИЦЯ["кольори"]
 _МІСЦЯ_КОЛЬОРУ = ТАБЛИЦЯ["місця_кольору"]
-_ШКАЛИ = {"dressiness": ("home", "everyday", "neat", "smart", "formal", "very_smart", "ceremonial"),
-          "warmth": ("light", "medium", "warm")}
-_РИСУНОК = ("pattern", "pattern_size", "pattern_contrast", "pattern_place")
-# У чому йдуть по вулиці на роботу: картка каже «вулиця», а роботі така річ не завада.
-_ДОРОГОЮ = ("верхній_шар", "головний_убір", "шарф", "рукавички")
-_ОЦІНКИ = ("dressiness", "warmth", "purpose")
-_БЕЗ_РОЗТЯГУ = ("leather", "patent_leather", "suede", "shearling", "fur", "rubber", "plastic", "metal", "straw")
+_МІСЦЯ = {SLOT_CODES[місце]: місце for місце in З.МІСЦЯ if місце != "комплект"}
 
 ЗАПИТ_ОПИСУ = ("Look closely at the photos and describe in detail the item named in the caption. Describe only this item "
                "and only what you see. Write in English, in plain prose.")
 
-_ВСТУП = """You fill in the card of an item of clothing or an accessory from its description. An app that puts outfits together knows the item only by this card.
+_ВСТУП = """An app that puts outfits together knows an item only by your answers. Read the whole description of the item, then answer each question with the code that is true of this item. "one": the single closest code. "any": a list of all the codes that are true, in brackets even when there is one.
 
-Read the whole description first, then answer with the listed words, copied exactly, the way a person who sells clothes would say it about this item. "one": the single best answer. "any": a list of all that are true.
+Judge by the meaning of the code and by everything the description says. If the item has no such thing at all (the sleeve of a skirt, the pattern of a plain item), answer 0. If the item has it but none of the codes is true of it, answer with a few words of your own instead of a code. If the description gives nothing to judge by, answer null.
 
-Answer every question of "everything" and of the one group this item belongs to, and no other group. The description is complete: what it does not mention (a hood, metal, pockets, decoration, a slit) is not there. A plain property it leaves unsaid (thickness, how it closes, how warm) is the usual one for such an item of such a fabric. Leave a question out only if it cannot be asked about this item at all (sleeves of a skirt).
+Answer about the item described, not about what it is worn with. Several garments sold together as a set get one object each."""
 
-Answer about the item described, not about what it is worn with. Several garments sold together as a set get one card each."""
-
-
-_ЗІ_СЛІВ = """There is no photo of this item: the description is only what its owner said. Answer only what her words say or leave no doubt about, and leave every other question out, the colours too."""
+_ЗІ_СЛІВ = """There is no photo of this item: the description is only what its owner said. Answer only what her words say or leave no doubt about; answer null to every other question, the colours too."""
 
 
 def запит_опису(назва):
@@ -46,105 +40,204 @@ def запит_опису(назва):
     return f"{ЗАПИТ_ОПИСУ}\n\nCaption: {назва}"
 
 
-def _рядки_питання(питання):
-    слова = питання["слова"]
-    пояснення = "; ".join(f"{с} = {о['пояснення']}" for с, о in слова.items() if "пояснення" in о)
-    return [f"{питання['поле']} ({питання['скільки']}) — {питання['питання']}", "  " + " | ".join(слова),
-            *([f"  ({пояснення})"] if пояснення else [])]
+def _коди(форма):
+    """Варіанти відповіді з означеннями — рядок на код."""
+    межі = форма.get("межі") or {}
+    return [f"  {к} = {межі[к]}" if межі.get(к, к) != к else f"  {к}" for к in форма["коди"]]
+
+
+def _рядки_питання(ключ, питання):
+    форма, частина = З.ПОЛЯ[питання["поле"]]["значення"], питання.get("частина")
+    початок = f"{ключ} ({питання['скільки']}) — {питання['питання']}"
+    if частина:
+        return [початок, *_коди(форма["частини"][частина])]
+    if "частини" not in питання:
+        return [початок, *(_коди(форма) if "коди" in форма else ())]
+    головна, *решта = питання["частини"]
+    обʼєкт = ", ".join(f'"{ч}": code' for ч in питання["частини"])
+    рядки = [f"{початок} A list of {{{обʼєкт}}}.", *_коди(форма["частини"][головна])]
+    return рядки + [f"  {ч}: " + ", ".join(форма["частини"][ч]["коди"]) for ч in решта]
+
+
+def _рядки_виду():
+    види = З.ПОЛЯ["kind"]["значення"]["за_місцем"]
+    рядки = ["place (one) — What is the item, by where it is worn?",
+             *(f"  {код} = {З.ВИЗНАЧЕННЯ['місця_en'][місце]}" for код, місце in _МІСЦЯ.items()),
+             "kind (one) — What exactly is it? A code listed under its place."]
+    for код, місце in _МІСЦЯ.items():
+        рядки += [f"  [{код}]", *_коди(види[місце])]
+    return рядки
 
 
 def запит_картки(опис, *, зі_слів=False, помилка=None):
-    """Запит до моделі без фото: питання картки й опис. `зі_слів` — фото речі нема, а опис — слова жінки; `помилка` — чому
-    не прочитано попередньої відповіді."""
-    рядки = [_ВСТУП, *(["", _ЗІ_СЛІВ] if зі_слів else []), "", "## everything", "",
-             'colours — a list, the largest first. Each: {"name": one of the names below, "share": part of the visible '
-             'surface from 0 to 1, "on": ' + " | ".join(f'"{м}"' for м in _МІСЦЯ_КОЛЬОРУ) + "}. An item in several colours "
-             "with no main one still gets the whole list.", *(f"  {к} = {о['пояснення']}" for к, о in КОЛЬОРИ.items())]
-    for група, заголовок in ((None, None), *ТАБЛИЦЯ["групи"].items()):
-        if заголовок:
-            рядки += ["", f"## {заголовок}", ""]
-        for питання in ПИТАННЯ.values():
-            if питання.get("група") == група:
-                рядки += _рядки_питання(питання)
+    """Запит до моделі без фото: питання з кодами й опис. `зі_слів` — фото речі нема, а опис — слова жінки; `помилка` —
+    чому не прочитано попередньої відповіді."""
+    рядки = [_ВСТУП, *(["", _ЗІ_СЛІВ] if зі_слів else []), "", *_рядки_виду(),
+             "colours (any) — What colours is the item, the largest first? A list of {\"name\": code, \"share\": part of the "
+             'visible surface from 0 to 1, "on": ' + " | ".join(f'"{м}"' for м in _МІСЦЯ_КОЛЬОРУ) + "}.",
+             *(f"  {к} = {о['пояснення']}" for к, о in КОЛЬОРИ.items())]
+    for ключ, питання in ПИТАННЯ.items():
+        рядки += _рядки_питання(ключ, питання)
     рядки += ["", "## description (data)", json.dumps(опис, ensure_ascii=False), "",
-              *([f"Your previous answer could not be used ({помилка}). Give the whole card again.", ""] if помилка else []),
-              'Reply with one raw JSON object {"items": [{"type": ..., "colours": [...], ...}]} and nothing else.']
+              *([f"Your previous answer could not be used ({помилка}). Give the whole answer again.", ""] if помилка else []),
+              'Reply with one raw JSON object {"items": [{"place": ..., "kind": ..., "colours": [...], ...}]} with every '
+              "question and nothing else."]
     return "\n".join(рядки)
 
 
-def _кольори(відповідь):
-    кольори = []
-    for к in відповідь if isinstance(відповідь, list) else ():
-        if not isinstance(к, dict) or к.get("name") not in КОЛЬОРИ:
-            continue
-        частка = к.get("share")
-        частка = min(max(float(частка), 0), 1) if type(частка) in (int, float) else 0
-        кольори.append({"name": к["name"], "share": частка, "on": к["on"] if к.get("on") in _МІСЦЯ_КОЛЬОРУ else "body"})
-    return кольори
+# ---------------------------------------------------------------- відповідь → поля кодбука
+def _є(в):
+    """Чи сказано щось: 0, null, порожнє й `none` кажуть, що ознаки нема."""
+    return в not in (None, 0, "0", "", "none") and в != [] and not isinstance(в, bool)
 
 
-def _картка(відповідь):
-    картка = {}
-    for поле, питання in ПИТАННЯ.items():
-        дано = відповідь.get(поле)
-        слова = [с for с in dict.fromkeys(с for с in (дано if isinstance(дано, list) else [дано]) if isinstance(с, str))
-                 if с in питання["слова"]]
-        if слова:
-            картка[поле] = слова if питання["скільки"] == "any" else слова[0]
+def _пункти(в):
+    return [x for x in (в if isinstance(в, list) else [в]) if _є(x)]
+
+
+def _проміжок(форма, в):
+    """Кілька щаблів шкали — її проміжок; власні слова лишаються словами."""
+    щаблі = [к for к in форма["коди"] if к in в]
+    if not щаблі:
+        return ", ".join(map(str, в))
+    return щаблі[0] if len(щаблі) == 1 else f"{щаблі[0]}–{щаблі[-1]}"
+
+
+def _кольори(в):
+    """Кольори картки → відтінки кодбука з назвою картки. Назва поза переліком лишається словом моделі."""
+    кольори = [к for к in (в if isinstance(в, list) else ()) if isinstance(к, dict) and isinstance(к.get("name"), str)]
+    частки = [к.get("share") if type(к.get("share")) in (int, float) and к["share"] > 0 else 0 for к in кольори]
+    усього = sum(частки)
+    return [{"shade": КОЛЬОРИ[к["name"]]["shade"] if к["name"] in КОЛЬОРИ else к["name"], "name": к["name"],
+             **({"share": round(ч / max(усього, 1), 3)} if усього else {}),
+             "role": _МІСЦЯ_КОЛЬОРУ.get(к.get("on"), "ground")} for к, ч in zip(кольори, частки)]
+
+
+def _поле(питання, в):
+    """Відповідь на одне питання → значення поля чи його частини; None — про поле не сказано нічого."""
+    поле, частина = питання["поле"], питання.get("частина")
+    форма = З.ПОЛЯ[поле]["значення"]
+    if частина:
+        форма = форма["частини"][частина]
+    if поле == "heel_cm":
+        межі = в if isinstance(в, list) else [в]
+        if not 1 <= len(межі) <= 2 or not all(type(x) in (int, float) for x in межі):
+            return None
+        return межі[0] if межі[0] == межі[-1] else {НЕ_ПЕВНИЙ: межі}
+    пункти = _пункти(в)
+    if "частини" in питання:
+        головна = питання["частини"][0]
+        return [x if isinstance(x, dict) else {головна: x} for x in пункти
+                if not isinstance(x, dict) or _є(x.get(головна))] or "none"
+    if питання["скільки"] == "any":
+        if any(isinstance(x, (dict, list)) for x in пункти):
+            raise ValueError(f"the answer about {поле} is not a list of codes")
+        return (_проміжок(форма, пункти) if "шкала" in форма else пункти) if пункти else None
+    if not пункти:
+        # «0» про утеплення — опис його не називає; що його нема, каже лише код `none` словами опису
+        return "none" if "none" in форма["коди"] and (в == "none" or not частина) else None
+    return пункти[0] if len(пункти) == 1 else пункти
+
+
+def _місце(відповідь):
+    """Місце речі: вид точніший за відповідь про місце, а вид двох місць (ланцюжок) чи власним словом її лишає."""
+    місце, місця = _МІСЦЯ[відповідь["place"]], З.місця_виду(відповідь["kind"])
+    return місце if місце in місця or not місця else місця[0]
+
+
+def _код(відповідь):
+    """Відповіді про одну річ → {поле кодбука: значення}."""
+    місце = _місце(відповідь)
+    код, частинами = {"kind": відповідь["kind"]}, {}
     if кольори := _кольори(відповідь.get("colours")):
-        картка["colours"] = кольори
-    return картка
+        код["colour"] = [{к: в for к, в in x.items() if к != "role"} for x in кольори]
+        код["colour_placements"] = [{к: x[к] for к in ("role", "shade", "share") if к in x} for x in кольори]
+    for ключ, питання in ПИТАННЯ.items():
+        поле, частина = питання["поле"], питання.get("частина")
+        if відповідь.get(ключ) is None or not З.діє(поле, місце):
+            continue
+        значення = _поле(питання, відповідь[ключ])
+        if частина:
+            частинами.setdefault(поле, {})[частина] = значення
+        elif значення is not None:
+            код[поле] = значення
+    for поле, частини in частинами.items():
+        if з := _з_частин(поле, частини):
+            код[поле] = з
+    виведене = {п: в for п, в in З.вивести(код, місце).items() if в != НЕВІДОМО}
+    return {**код, **виведене, "slot": місце}
+
+
+def _з_частин(поле, частини):
+    """Відповіді на питання про частини одного поля → його значення: для переліку — по пункту на кожен код головної частини."""
+    головна = next(iter(З.ПОЛЯ[поле]["значення"]["частини"]))
+    if З.ПОЛЯ[поле]["кратність"] != "кілька":
+        return {ч: в for ч, в in частини.items() if в is not None}
+    решта = {ч: в for ч, в in частини.items() if ч != головна and в is not None and в != "none"}
+    return [{головна: в, **решта} for в in частини.get(головна) or ()] or "none"
 
 
 def прочитати(відповідь, *, зі_слів=False):
-    """Відповідь моделі → картки речі: одна, а в комплекті — по одній на кожен одяг. Без виду чи кольору картки нема —
-    ValueError, і той, хто питав, питає ще раз. Колір речі без фото може бути невідомий (`зі_слів`)."""
+    """Відповідь моделі → [поля речі], у комплекті — по одних на кожен одяг. Без місця, виду, кольору чи з пропущеним
+    питанням запису нема — ValueError, і той, хто питав, питає ще раз. Слова жінки (`зі_слів`) можуть лишити невідомим
+    усе, крім самої речі."""
     if isinstance(відповідь, str):
         відповідь, _, вада = читач.перший_обʼєкт(відповідь)
         if вада:
             raise ValueError(вада)
     речі = відповідь.get("items") if isinstance(відповідь, dict) else None
     if not isinstance(речі, list) or not речі or not all(isinstance(р, dict) for р in речі):
-        raise ValueError("no list \"items\" with the cards")
-    картки = [_картка(р) for р in речі]
-    for картка in картки:
-        for поле in ("type",) if зі_слів else ("type", "colours"):
-            if поле not in картка:
-                raise ValueError(f"a card without a listed word in \"{поле}\"")
-    return картки
+        raise ValueError('no list "items" with the answers')
+    for р in речі:
+        if р.get("place") not in _МІСЦЯ:
+            raise ValueError('"place" is not one of the listed codes')
+        if not isinstance(р.get("kind"), str) or not _є(р["kind"]):
+            raise ValueError('no "kind"')
+        if зі_слів:
+            continue
+        кольори = _кольори(р.get("colours"))
+        if not кольори or кольори[0]["name"] not in КОЛЬОРИ:
+            raise ValueError('the first of "colours" is not one of the listed names')
+        місце = _місце(р)
+        if пропущені := [к for к, п in ПИТАННЯ.items() if к not in р and З.діє(п["поле"], місце)]:
+            raise ValueError("no answer to: " + ", ".join(пропущені))
+    return [_код(р) for р in речі]
 
 
-def _значення(картка, поле):
-    """Факти слів, якими відповіла картка на питання `поле`."""
-    дано = картка.get(поле, [])
-    return [ПИТАННЯ[поле]["слова"].get(с, {}).get("факти", {}) for с in (дано if isinstance(дано, list) else [дано])]
-
-
-def _рисунок(картка):
-    спільне = {}
-    for поле in _РИСУНОК[1:]:
-        for ф in _значення(картка, поле):
-            спільне.update(ф)
-    мотиви = [ф["motif"] for ф in _значення(картка, "pattern") if ф]
-    return [{"motif": м, **спільне} for м in мотиви] or "none"
-
-
-def _щаблі(поле, значення):
-    """Крайні щаблі ошатності місць чи тепла погоди, на які річ годиться, — одним словом чи «від–до»."""
-    є = sorted(значення, key=_ШКАЛИ[поле].index)
-    return є[0] if є[0] == є[-1] else f"{є[0]}–{є[-1]}"
-
-
-def _колір(картки):
-    """Кольори карток разом: частки кожної картки важать порівну."""
+# ---------------------------------------------------------------- поля → запис
+def _разом(коди):
+    """Комплект: вид `set` із частинами. Спільні в нього — колір, нагода, стиль, рисунок, оздоба й метал, а крій і
+    довжина є лише в частин."""
+    комплект = {"slot": "комплект", "kind": "set", "parts": коди}
     вага = {}
-    for картка in картки:
-        for к in картка.get("colours", ()):
-            пункт = вага.setdefault(КОЛЬОРИ[к["name"]]["shade"], [к["name"], 0])
-            пункт[1] += к["share"] / len(картки)
-    усього = max(sum(ч for _, ч in вага.values()), 1)
-    return [{"shade": в, "share": round(ч / усього, 3), "name": н}
-            for в, (н, ч) in sorted(вага.items(), key=lambda п: -п[1][1])]
+    for код in коди:
+        for к in код.get("colour", ()):
+            пункт = вага.setdefault(к["shade"], {**к, "share": 0})
+            пункт["share"] += к.get("share", 1 / len(код["colour"])) / len(коди)
+    if вага:
+        комплект["colour"] = [{**к, "share": round(к["share"], 3)} for к in sorted(вага.values(), key=lambda к: -к["share"])]
+    if not {"верх", "сукня"} & {ч["slot"] for ч in коди}:
+        # Жилет із самим низом носять на тіло: його виріз і пройми відкривають те саме, що й у топа.
+        for жилет in [ч for ч in коди if ч.get("kind") == "vest"][:1]:
+            комплект.update({п: жилет[п] for п in ("neckline", "sleeve_length", "exposure") if п in жилет})
+    for поле in ("dressiness", "purpose", "register", "print", "details", "metal_tone", "material", "fabric_type"):
+        значення = [ч[поле] for ч in коди if поле in ч]
+        if len(значення) == len(коди) and all(з == значення[0] for з in значення):
+            комплект[поле] = значення[0]
+        elif поле == "dressiness" and значення:
+            межі = [м for м in (З.можливі_щаблі("ошатність", з) for з in значення) if м]
+            if межі:
+                комплект[поле] = _проміжок(З.ПОЛЯ[поле]["значення"], [щ for м in межі for щ in м])
+        elif є := [з for з in значення if isinstance(з, list)]:
+            комплект[поле] = list({json.dumps(п, sort_keys=True): п for з in є for п in з}.values())
+    комплект.update({п: в for п, в in З.вивести(комплект, "комплект").items() if п != "slot"})
+    return комплект
+
+
+def запис(опис, коди):
+    """Запис речі тієї самої форми, що в архіві каталогу: опис для стилістки й поля для правил."""
+    код = коди[0] if len(коди) == 1 else _разом(коди)
+    return {"місце": код["slot"], "джерело_місця": "код", "опис": опис, "код": код, "повний_запис": True, "крамниця": []}
 
 
 def точка_кольору(назва):
@@ -153,104 +246,3 @@ def точка_кольору(назва):
 
     lab = tuple(КОЛЬОРИ[назва]["lab"])
     return {"lab": lab, "hex": hex_з_lab(lab), "L": round(lch(lab)[0])}
-
-
-def _факти_картки(картка):
-    from .запис import вільний_крок
-
-    вихід, деталі = {}, []
-    for поле in ПИТАННЯ:
-        if поле in _РИСУНОК:
-            continue
-        for ф in _значення(картка, поле):
-            for ключ, значення in ф.items():
-                if ключ == "details":
-                    деталі += значення if isinstance(значення, list) else [{"what": значення}]
-                elif ключ in ("purpose", "carry", "dressiness", "warmth", "settings", "bare"):
-                    вихід.setdefault(ключ, [])
-                    if значення not in вихід[ключ]:
-                        вихід[ключ].append(значення)
-                else:
-                    вихід.setdefault(ключ, значення)
-    відкрите, розмір = вихід.pop("bare", []), вихід.pop("details_scale", None)
-    if "neckline" in картка:
-        вихід["exposure"] = {"back_depth": "waist" if "back" in відкрите else "neck"}
-        if "neckline" in відкрите:
-            вихід["neckline"] = {"depth": "bust", **вихід["neckline"]}
-    if вихід.get("slot") in _ДОРОГОЮ and "everyday" in вихід.get("dressiness", ()):
-        вихід["dressiness"].append("neat")
-    for поле in _ШКАЛИ.keys() & вихід.keys():
-        вихід[поле] = _щаблі(поле, вихід[поле])
-    if "settings" in вихід:
-        вихід["settings"] = [{"what": к} for к in вихід["settings"]]
-    if "pattern" in картка:
-        вихід["print"] = _рисунок(картка)
-    if "decoration" in картка or деталі:
-        вихід["details"] = list({д["what"]: {**д, **({"scale": розмір} if розмір else {})} for д in деталі}.values()) or "none"
-    if вихід.get("construction") in ("jersey", "knit"):
-        вихід["stretch"] = "stretch"
-    elif вихід.get("material") in _БЕЗ_РОЗТЯГУ:
-        вихід["stretch"] = "no_stretch"
-    if вихід.get("toe_opening") == "open":
-        вихід["toe_shape"] = "open"
-    elif "toe_contour" in вихід:
-        вихід["toe_shape"] = вихід["toe_contour"]
-    if вільний_крок(вихід) == "free":  # ногавиці й край над коліном кроку не тримають, хай яка вузька річ
-        вихід["stride_room"] = "free"
-    if картка.get("colours"):
-        вихід["colour"] = _колір([картка])
-        вихід["colour_placements"] = [{"role": _МІСЦЯ_КОЛЬОРУ[к["on"]], "shade": КОЛЬОРИ[к["name"]]["shade"],
-                                       "share": к["share"]} for к in картка["colours"]]
-    return вихід
-
-
-def код(картки):
-    """Картки речі → поля, які читають правила. Комплект — вид `set` із частинами; спільне в нього — колір, нагода,
-    стиль, оздоба й метал, а крій і довжина є лише в частин."""
-    from .запис import діє
-
-    # питання спільне для всього одягу («як застібається»), а поле правил стосується не кожного місця
-    частини = [{п: в for п, в in ф.items() if діє(п, ф["slot"])} for ф in map(_факти_картки, картки)]
-    if len(частини) == 1:
-        return частини[0]
-    вихід = {"slot": "комплект", "kind": "set", "parts": частини}
-    if колір := _колір(картки):
-        вихід["colour"] = колір
-    місця = [м for ф in (_значення(к, "wear_to") for к in картки) for м in ф]
-    if місця:
-        вихід["purpose"] = list(dict.fromkeys(м["purpose"] for м in місця))
-        вихід["dressiness"] = _щаблі("dressiness", [м["dressiness"] for м in місця])
-    if not {"верх", "сукня"} & {ч["slot"] for ч in частини}:
-        # Жилет із самим низом носять на тіло: його виріз і пройми відкривають те саме, що й у топа.
-        for жилет in [ч for ч in частини if ч.get("kind") == "vest"][:1]:
-            вихід.update({п: жилет[п] for п in ("neckline", "sleeve_length", "exposure") if п in жилет})
-    for поле in ("register", "print", "details", "metal_tone", "material", "fabric_type"):
-        значення = [ч[поле] for ч in частини if поле in ч]
-        if len(значення) == len(частини) and all(з == значення[0] for з in значення):
-            вихід[поле] = значення[0]
-        elif є := [з for з in значення if isinstance(з, list)]:
-            вихід[поле] = list({json.dumps(п, sort_keys=True): п for з in є for п in з}.values())
-    if частини[0]["slot"] != частини[-1]["slot"] and any(ч.get("kind") in ("jacket", "vest") for ч in частини) \
-            and len({(ч["colour"][0]["shade"] if "colour" in ч else None, ч.get("fabric_type")) for ч in частини}) == 1:
-        вихід["nickname"] = "suit"
-    return вихід
-
-
-def запис(опис, картки):
-    """Те, що зберігаємо про річ: її опис і слова картки."""
-    return {"опис": опис, "картка_речі": картки}
-
-
-def розгорнути(збережене):
-    """Збережений запис → він же з полями для правил. Запис давнього архіву й уже розгорнутий повертається, як є."""
-    if not isinstance(збережене, dict) or "картка_речі" not in збережене or "код" in збережене:
-        return збережене
-    поля = код(збережене["картка_речі"])
-    return {**збережене, "місце": поля.get("slot", НЕВІДОМО), "код": поля, "повний_запис": True,
-            "крамниця": list(збережене.get("крамниця") or ()), "джерело_місця": "код"}
-
-
-def факти(поля, крамниця=()):
-    """Поля картки → {поле: Факт}. Поле, яке назвала крамниця, має джерело «крамниця»."""
-    return {п: Факт(в, "крамниця" if п in крамниця else "модель_каталогу" if п in _ОЦІНКИ else "фото")
-            for п, в in поля.items() if в != НЕВІДОМО}

@@ -13,6 +13,7 @@ from pathlib import Path
 
 from ядро import ситуація
 from ядро.поняття import Збій
+from ядро.тести.картки import відповідь
 
 ДЖЕРЕЛА = os.path.normpath(os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", ".."))
 СУКНЯ = "ж-00514@dolcedonna"   # зелена сукня міді Гуера — запис каталогу давнім кодом
@@ -20,10 +21,10 @@ from ядро.поняття import Збій
 ОПИС_СУКНІ = {"id": "1", "name": "Зелена сукня", "photos": ["ф1"],
               "description": "A matte green crepe dress: shirt collar, v-neck, waist seam, A-line mid-calf skirt, "
                              "flared three-quarter sleeves."}
-КАРТКА_СУКНІ = {"type": "dress", "colours": [{"name": "green", "share": 1, "on": "body"}],
-                "wear_to": ["street", "office"], "fabric": ["crepe"], "shine": "matte", "pattern": ["plain"],
-                "length": "mid-calf", "sleeves": "three-quarter", "sleeve_shape": "flared", "neckline": "v-neck",
-                "collar": "shirt collar", "fit": "regular", "shape": "a-line", "waist": "waist seam"}
+КАРТКА_СУКНІ = відповідь("dress", "dress", "green", purpose=["office"], dressiness=["neat", "smart"],
+                         fabric_type="crepe", shine="matte", length="mid_calf", sleeve_length="below_elbow",
+                         sleeve_shape="flared", neckline_shape="v", collar="shirt_collar", fit="regular",
+                         silhouette="a_line", waistline="natural", details=[{"what": "waist_seam", "where": "waist"}])
 ФАКТИ = ("occasion", "role", "month", "weekday", "weather_band", "precipitation", "formality", "dress_code",
          "movement", "surface", "duration_h", "walk_min", "goal", "goal_extra", "goal_zones", "palette", "intent")
 РЕПЛІКИ = [{"хто": "вона", "текст": "Що скажеш про цю сукню? Чи буде вона мені личити?", "фото": ["ф1"]}]

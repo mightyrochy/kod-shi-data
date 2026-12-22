@@ -43,6 +43,12 @@ const обєктПітона = (код, дані) => {
 /* Поля правил із запису речі (`мітки_речі`) — тим самим читанням, що й ядро: показ карток не тлумачить. */
 const поляЗапису = мітки => обєктПітона('import sys, json; from ядро.item_record import decode; '
   + 'print(json.dumps(decode(json.loads(sys.argv[1]))["код"]))', мітки);
+/* Відповідь моделі на запит картки: названо `решта`, про інше — «ознаки нема» (як `ядро/тести/картки.py`). */
+const ПИТАННЯ_КАРТКИ = JSON.parse(fs.readFileSync(path.join(__dirname, "ядро/дані/картка_речі.json"), "utf8")).питання
+  .map(п => п.частина ? п.поле + "_" + п.частина : п.поле);
+const річКартки = (place, kind, колір, решта = {}) => ({place, kind,
+  ...Object.fromEntries(ПИТАННЯ_КАРТКИ.map(п => [п, 0])),
+  ...(колір ? {colours: [{name: колір, share: 1, on: "body"}]} : {}), ...решта});
 const моваПітона = д => обєктПітона('import sys, мовний_шар; print(мовний_шар.мова(sys.argv[1]))', д);
 /* Письмо перекладу міряє Python (`мовний_шар.письмо_шару`, наряд #6591): заглушка шару, що віддає готові тексти, додає до них
    вердикт справжнього Python — залишки латинки, чужу мову, — як це робить міст. */
@@ -1999,16 +2005,14 @@ async function звіритиКодРечіДоФотоП(){
     відповідьФото = JSON.stringify({items: [{photo: "ф2", name: "Yellow shirt", slot: "top", kind: "shirt",
       description: опис, owner: "mine"}]});
     const запитиКарток = [];
-    /* Один запит картки на річ, без фото: відповідь — слова зі списків, поля правил рахує код. */
-    const картка = (type, решта) => JSON.stringify({items: [{type, colours: [{name: "pale yellow", share: 1, on: "body"}],
-                                                            ...решта}]});
-    w.__карткаФото = п => { запитиКарток.push(п); return картка("shirt", {sleeves: "long"}); };
+    /* Один запит картки на річ, без фото: відповідь — коди кодбука, вони ж поля запису. */
+    const картка = (place, kind, решта) => JSON.stringify({items: [річКартки(place, kind, "pale yellow", решта)]});
+    w.__карткаФото = п => { запитиКарток.push(п); return картка("top", "shirt", {sleeve_length: "wrist"}); };
     w.eval('модельМовиП = async п => window.__карткаФото(п)');
     const додано = await w.eval("речіЗФотоШаромП([{ід:'ф2', тип:'image/jpeg', дані:'AAAA', ширина:768, висота:1024}], {own_items: власніРечіЯдраП()}, {речі_з_фото: речіЗФотоСитуаціїП()})");
     const нова = додано.речі_з_фото.find(р => р.ід === 'ф2');
     тест("Її річ має запис з опису одним запитом картки, а попереднє фото не перечитане",
-      нова?.мітки_речі?.description === опис && нова.мітки_речі.card?.[0]?.sleeves === 'long'
-      && поляЗапису(нова.мітки_речі).sleeve_length === 'wrist'
+      нова?.мітки_речі?.description === опис && поляЗапису(нова.мітки_речі).sleeve_length === 'wrist'
       && запитиКарток.length === 1 && запитиКарток[0].includes(опис)
       && додано.речі_з_фото.some(р => р.ід === 'ф1'), додано);
     /* #6491: «оцю свою синю сукню» + фото з шести речей (прохід через міст 18.12). Вид її запису («dress») — не код
@@ -2022,7 +2026,7 @@ async function звіритиКодРечіДоФотоП(){
     відповідьФото = прохід.відповідь_фото;
     const доСукні = запитиКарток.length;
     const карткаФото = w.__карткаФото;
-    w.__карткаФото = п => { запитиКарток.push(п); return картка("dress", {shape: "waisted"}); };
+    w.__карткаФото = п => { запитиКарток.push(п); return картка("dress", "dress", {silhouette: "fitted"}); };
     const сукні = await w.eval("речіЗФотоШаромП([{ід:'ф1', тип:'image/jpeg', дані:'AAAA', ширина:620, висота:970}], {own_items: власніРечіЯдраП()}, {речі_з_фото: []}, true)");
     const сукня = (сукні.речі_з_фото || []).find(р => р.слот === "сукня");
     тест("#6491: сукня з кадру, яку вона назвала, — її закріплена річ; решта шести речей кадру — не її",
@@ -2062,12 +2066,11 @@ async function звіритиЗаписСвоєїРечіП(){
   розділ("#6714. Гардероб: додала — і запис уже є");
   const міст = мостомПайтонаП(), idb = new IDBFactory(), вікна = [];
   const фото = "data:image/jpeg;base64,AAAA";
-  const картка = (type, решта = {}, колір = "white") => JSON.stringify({items: [{type,
-    ...(колір ? {colours: [{name: колір, share: 1, on: "body"}]} : {}), ...решта}]});
+  const картка = (решта = {}, колір = "white") => JSON.stringify({items: [річКартки("top", "shirt", колір, решта)]});
   const зір = [], коди = [], замки = new Map();
   let модельФото = async ({caption}) => "A plain shirt named " + caption + ".";
   /* без фото модель кольору не каже — картка без нього чинна */
-  let модельКоду = async п => картка("shirt", {}, п.includes("There is no photo") ? null : "white");
+  let модельКоду = async п => картка({}, п.includes("There is no photo") ? null : "white");
   /* замок вкладок, спільний для всіх вікон, як у браузері */
   const locks = {request(ім, дія){ const крок = (замки.get(ім) || Promise.resolve()).then(дія);
     замки.set(ім, крок.catch(() => {})); return крок; }};
@@ -2099,7 +2102,7 @@ async function звіритиЗаписСвоєїРечіП(){
     for (const кінець = Date.now() + 8000; Date.now() < кінець; await пауза(25)) if (await умова()) return;
     тест("Не дочекались", false, опис);
   };
-  const готова = р => р?.мітки_речі?.card?.[0]?.type === "shirt";
+  const готова = р => р?.мітки_речі?.code?.kind === "shirt" && !!р.мітки_речі.complete;
   try {
     const а = await відкрити();
     const записана = {id: "own-3", name: "Записана", image: фото, slot: "top", hue: "", мітки_речі:
@@ -2163,7 +2166,7 @@ async function звіритиЗаписСвоєїРечіП(){
     тест("Без фото запис — з назви та виду, решта невідома",
          зір.length === 2 && безФото.мітки_речі.description === "Льняна сорочка. Верх."
          && коди.at(-1).includes("There is no photo") && !коди[0].includes("There is no photo")
-         && !("colours" in безФото.мітки_речі.card[0]) && !("colour" in поляЗапису(безФото.мітки_речі)) && !("material" in поляЗапису(безФото.мітки_речі))
+         && !("colour" in поляЗапису(безФото.мітки_речі)) && !("material" in поляЗапису(безФото.мітки_речі))
          && безФото.мітки_речі.slot === "top", безФото.мітки_речі);
 
     await додати(а, "Кинута форма", true, true);
@@ -2177,7 +2180,7 @@ async function звіритиЗаписСвоєїРечіП(){
     await додати(а, "Обірвана", true);
     await дочекатись(async () => (await а.шафа())[0].мітки_речі?.description, "опис збережено до обриву");
     а.w.close(); замки.clear();
-    модельКоду = async () => картка("shirt", {sleeves: "long"});
+    модельКоду = async () => картка({sleeve_length: "wrist"});
     const доПовтору = зір.length, б = await відкрити();
     await б.w.MirrorOwnRecord.wake();
     await дочекатись(async () => готова((await б.шафа())[0]), "запис після повторного відкриття");
@@ -2185,7 +2188,7 @@ async function звіритиЗаписСвоєїРечіП(){
     const дороблено = (await б.шафа())[0].мітки_речі;
     тест("Картка після обриву зроблена за збереженим описом",
          дороблено.description === "A plain shirt named Обірвана." && коди.at(-1).includes(дороблено.description)
-         && дороблено.card[0].sleeves === "long", дороблено);
+         && дороблено.code.sleeve_length === "wrist", дороблено);
 
     /* зламана картка — один повтор із причиною */
     let зламано = 0;
@@ -2266,7 +2269,7 @@ async function звіритиЗаписСвоєїРечіП(){
     await Promise.all([г.w.MirrorOwnRecord.wake(), ґ.w.MirrorOwnRecord.wake()]);
     await дочекатись(async () => (await г.шафа())[0].мітки_речі, "запис без замка");
     await new Promise(так => setTimeout(так, 150));
-    тест("Без замка браузера записаної речі вдруге не переписано", готова((await г.шафа())[0]), (await г.шафа())[0].мітки_речі.card);
+    тест("Без замка браузера записаної речі вдруге не переписано", готова((await г.шафа())[0]), (await г.шафа())[0].мітки_речі.code);
     тест("без винятків", [а, б, в, г, ґ].every(x => !x.помилки.length), [а, б, в, г, ґ].map(x => x.помилки));
   } finally { міст.закрити(); вікна.forEach(w => w.close()); }
 }
@@ -2407,9 +2410,10 @@ async function звіритиДеньОцінки(){
       {photo: "ф1", name: "Black trousers", kind: "trousers", slot: "bottom", in_outfit: true}];
     const фотоРечі = JSON.stringify({items: описи.map(р => ({...р, description: р.name}))});
     const картки = [
-      {type: "blazer", colours: [{name: "green", share: 0.7, on: "body"}, {name: "white", share: 0.3, on: "pattern"}],
-       pattern: ["stripes"], pattern_place: "all over", pattern_contrast: "clear"},
-      {type: "trousers", colours: [{name: "black", share: 1, on: "body"}], pattern: ["plain"]}];
+      річКартки("outerwear", "jacket", null, {
+        colours: [{name: "green", share: 0.7, on: "body"}, {name: "white", share: 0.3, on: "pattern"}],
+        print_motif: ["stripes"], print_placement: "all_over", print_contrast: "moderate"}),
+      річКартки("bottom", "trousers", "black")];
     const барви = [[{shade: "strong_yellowish_green", share: 0.7, name: "green"}, {shade: "white", share: 0.3, name: "white"}],
                    [{shade: "black", share: 1, name: "black"}]];
     const принти = [[{motif: "stripes", placement: "all_over", contrast: "moderate"}], "none"];
@@ -2491,7 +2495,7 @@ async function звіритиДеньОцінки(){
       тест("#5313: зі старою гілкою без обраної палітри суд називає брак кольорів схеми",
            зауваженняПринту(безВибору).length === 0 && бракПалітри(безВибору, "кольори схеми"), безВибору.без_входу);
       const безКольору = JSON.parse(JSON.stringify(вхідСуду));
-      delete безКольору.речі[0].мітки_речі.card[0].colours;
+      delete безКольору.речі[0].мітки_речі.code.colour;
       const непевний = оцінкаПітона(безКольору);
       тест("#5313: коли невідома основна барва принту, суд утримує висновок про палітру",
            непевний.без_входу.some(з => з.input === "color_measure" && з.items.includes("ф1"))
@@ -9907,9 +9911,9 @@ async function звіритиРедакціюВидалення(){
     /* На одному кадрі готовий запис, застарілий і непрочитаний. Інше фото не обране. */
     мост.length = 0;
     обрати($("оц-нагода"), "");
-    const карткаШтанів = колір => [{type: "trousers", colours: [{name: колір, share: 1, on: "body"}]}];
+    const штани = shade => ({kind: "trousers", colour: [{shade, share: 1}]});
     const перша = {ід: "ф7", фото: "ф7", опис: "A", слот: "верх", виправлено: ["слот"],
-      мітки_речі: {description: "A", slot: "bottom", card: карткаШтанів("black")}};
+      мітки_речі: {description: "A", slot: "bottom", code: штани("black"), complete: true}};
     const друга = {ід: "ф7·2", фото: "ф7", опис: "B", в_образі: false, слот: "верх", вид: "A", мітки_речі: перша.мітки_речі};
     const третя = {...друга, ід: "ф7·3", опис: "C"};
     const чужа = {...перша, ід: "ф1", фото: "ф1"};
@@ -9928,7 +9932,7 @@ async function звіритиРедакціюВидалення(){
       /* B: перша відповідь зламаної форми — міст дає причину, крок запису повертає запит моделі з нею; C: зламана щоразу —
          після одного повтору запису нема, зовнішнього повтору в показі нема. */
       if (дані.опис_речі === "C") return {причина: 'no list "items" with the cards'};
-      return повторB ? {мітки_речі: {description: дані.опис_речі, slot: "bottom", card: карткаШтанів("green")}}
+      return повторB ? {мітки_речі: {description: дані.опис_речі, slot: "bottom", code: штани("vivid_green"), complete: true}}
                      : {причина: 'no list "items" with the cards'};
     };
     w.eval("СИТУАЦІЯ_ЯДРА_П = {розмова: розмоваЯдраП(), ситуація: {сказала: {речі_з_фото: {значення: window.__речі}}}}");

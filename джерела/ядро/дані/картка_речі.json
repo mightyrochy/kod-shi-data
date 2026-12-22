@@ -1,1184 +1,142 @@
 {
  "питання": [
-  {
-   "поле": "type",
-   "скільки": "one",
-   "питання": "What is it?",
-   "слова": {
-    "t-shirt": {"факти": {"slot": "верх", "kind": "t_shirt"}},
-    "long-sleeve top": {"факти": {"slot": "верх", "kind": "t_shirt", "nickname": "longsleeve"}},
-    "polo": {"факти": {"slot": "верх", "kind": "t_shirt", "nickname": "polo"}},
-    "top": {"факти": {"slot": "верх", "kind": "top"}},
-    "crop top": {"факти": {"slot": "верх", "kind": "top"}},
-    "camisole": {"факти": {"slot": "верх", "kind": "top"}},
-    "corset top": {"факти": {"slot": "верх", "kind": "top", "details": [{"what": "corset"}]}},
-    "blouse": {"факти": {"slot": "верх", "kind": "blouse"}},
-    "shirt": {"факти": {"slot": "верх", "kind": "shirt"}},
-    "bodysuit": {"факти": {"slot": "верх", "kind": "bodysuit"}},
-    "sweater": {"факти": {"slot": "верх", "kind": "pullover"}},
-    "turtleneck": {"факти": {"slot": "верх", "kind": "pullover", "nickname": "turtleneck"}},
-    "sweatshirt": {"факти": {"slot": "верх", "kind": "pullover", "nickname": "sweatshirt"}},
-    "hoodie": {"факти": {"slot": "верх", "kind": "pullover", "nickname": "hoodie"}},
-    "trousers": {"факти": {"slot": "низ", "kind": "trousers"}},
-    "jeans": {"факти": {"slot": "низ", "kind": "trousers", "nickname": "jeans"}},
-    "leggings": {"факти": {"slot": "низ", "kind": "trousers", "nickname": "leggings"}},
-    "joggers": {"факти": {"slot": "низ", "kind": "trousers"}},
-    "shorts": {"факти": {"slot": "низ", "kind": "shorts"}},
-    "skort": {"пояснення": "shorts that look like a skirt", "факти": {"slot": "низ", "kind": "shorts"}},
-    "skirt": {"факти": {"slot": "низ", "kind": "skirt"}},
-    "dress": {"факти": {"slot": "сукня", "kind": "dress"}},
-    "jumpsuit": {"факти": {"slot": "сукня", "kind": "jumpsuit"}},
-    "blazer": {"факти": {"slot": "верхній_шар", "kind": "jacket"}},
-    "vest": {"факти": {"slot": "верхній_шар", "kind": "vest"}},
-    "cardigan": {"факти": {"slot": "верхній_шар", "kind": "cardigan"}},
-    "kimono": {"факти": {"slot": "верхній_шар", "kind": "kimono"}},
-    "robe": {"пояснення": "worn at home", "факти": {"slot": "верхній_шар", "kind": "kimono"}},
-    "jacket": {"факти": {"slot": "верхній_шар", "kind": "outer_jacket"}},
-    "denim jacket": {"факти": {"slot": "верхній_шар", "kind": "outer_jacket"}},
-    "leather jacket": {"факти": {"slot": "верхній_шар", "kind": "outer_jacket"}},
-    "bomber": {"факти": {"slot": "верхній_шар", "kind": "outer_jacket"}},
-    "parka": {"факти": {"slot": "верхній_шар", "kind": "outer_jacket"}},
-    "puffer": {"факти": {"slot": "верхній_шар", "kind": "outer_jacket", "nickname": "puffer"}},
-    "coat": {"факти": {"slot": "верхній_шар", "kind": "coat"}},
-    "trench coat": {"факти": {"slot": "верхній_шар", "kind": "coat", "nickname": "trench"}},
-    "raincoat": {"факти": {"slot": "верхній_шар", "kind": "coat"}},
-    "fur coat": {"факти": {"slot": "верхній_шар", "kind": "coat", "nickname": "fur_coat"}},
-    "sheepskin coat": {"факти": {"slot": "верхній_шар", "kind": "coat", "nickname": "sheepskin_coat"}},
-    "cape": {"факти": {"slot": "верхній_шар", "kind": "cape"}},
-    "pumps": {"факти": {"slot": "взуття", "kind": "shoes", "nickname": "pumps"}},
-    "slingbacks": {"факти": {"slot": "взуття", "kind": "shoes"}},
-    "ballet flats": {"факти": {"slot": "взуття", "kind": "shoes"}},
-    "loafers": {"факти": {"slot": "взуття", "kind": "loafers"}},
-    "moccasins": {"факти": {"slot": "взуття", "kind": "moccasins"}},
-    "lace-ups": {"факти": {"slot": "взуття", "kind": "lace_ups"}},
-    "sneakers": {"факти": {"slot": "взуття", "kind": "sneakers"}},
-    "canvas plimsolls": {"факти": {"slot": "взуття", "kind": "plimsolls"}},
-    "sandals": {"факти": {"slot": "взуття", "kind": "sandals"}},
-    "mules": {"факти": {"slot": "взуття", "kind": "mules"}},
-    "clogs": {"факти": {"slot": "взуття", "kind": "clogs"}},
-    "flip-flops": {"факти": {"slot": "взуття", "kind": "flip_flops"}},
-    "ankle boots": {"факти": {"slot": "взуття", "kind": "ankle_boots"}},
-    "chelsea boots": {"факти": {"slot": "взуття", "kind": "ankle_boots", "nickname": "chelsea"}},
-    "sheepskin boots": {"факти": {"slot": "взуття", "kind": "ankle_boots", "nickname": "uggs"}},
-    "boots": {"факти": {"slot": "взуття", "kind": "boots"}},
-    "over-the-knee boots": {"факти": {"slot": "взуття", "kind": "boots", "nickname": "over_knee_boots"}},
-    "tote": {"факти": {"slot": "сумка", "kind": "bag", "bag_type": "tote"}},
-    "shopper": {"факти": {"slot": "сумка", "kind": "bag", "bag_type": "shopper"}},
-    "shoulder bag": {"факти": {"slot": "сумка", "kind": "bag"}},
-    "crossbody bag": {"факти": {"slot": "сумка", "kind": "bag", "bag_type": "crossbody"}},
-    "handbag": {"факти": {"slot": "сумка", "kind": "bag"}},
-    "bucket bag": {"факти": {"slot": "сумка", "kind": "bag", "bag_type": "bucket"}},
-    "clutch": {"факти": {"slot": "сумка", "kind": "clutch"}},
-    "backpack": {"факти": {"slot": "сумка", "kind": "backpack"}},
-    "belt bag": {"факти": {"slot": "сумка", "kind": "belt_bag"}},
-    "beanie": {"факти": {"slot": "головний_убір", "kind": "beanie"}},
-    "beret": {"факти": {"slot": "головний_убір", "kind": "beret"}},
-    "hat": {"факти": {"slot": "головний_убір", "kind": "hat"}},
-    "bucket hat": {"факти": {"slot": "головний_убір", "kind": "bucket_hat"}},
-    "baseball cap": {"факти": {"slot": "головний_убір", "kind": "cap", "nickname": "baseball_cap"}},
-    "flat cap": {"факти": {"slot": "головний_убір", "kind": "cap", "nickname": "flat_cap"}},
-    "warm headband": {"факти": {"slot": "головний_убір", "kind": "headband"}},
-    "turban": {"факти": {"slot": "головний_убір", "kind": "turban"}},
-    "balaclava": {"факти": {"slot": "головний_убір", "kind": "balaclava"}},
-    "scarf": {"факти": {"slot": "шарф", "kind": "scarf"}},
-    "shawl": {"факти": {"slot": "шарф", "kind": "scarf", "nickname": "wrap_scarf"}},
-    "neckerchief": {"факти": {"slot": "шарф", "kind": "kerchief"}},
-    "triangle scarf": {"факти": {"slot": "шарф", "kind": "triangle_scarf"}},
-    "snood": {"факти": {"slot": "шарф", "kind": "snood"}},
-    "tie": {"факти": {"slot": "шарф", "kind": "tie"}},
-    "detachable collar": {"факти": {"slot": "шарф", "kind": "detachable_collar"}},
-    "belt": {"факти": {"slot": "пояс", "kind": "belt"}},
-    "chain belt": {"факти": {"slot": "пояс", "kind": "chain_belt"}},
-    "corset belt": {"факти": {"slot": "пояс", "kind": "corset_belt"}},
-    "sash": {"пояснення": "a soft belt to tie", "факти": {"slot": "пояс", "kind": "tie_belt"}},
-    "stud earrings": {"факти": {"slot": "сережки", "kind": "studs"}},
-    "hoop earrings": {"факти": {"slot": "сережки", "kind": "hoops"}},
-    "drop earrings": {"факти": {"slot": "сережки", "kind": "drops"}},
-    "ear cuff": {"факти": {"slot": "сережки", "kind": "cuff_earring"}},
-    "chain necklace": {"факти": {"slot": "кольє", "kind": "chain"}},
-    "pendant necklace": {"факти": {"slot": "кольє", "kind": "pendant"}},
-    "bead necklace": {"факти": {"slot": "кольє", "kind": "beads"}},
-    "collar necklace": {"пояснення": "sits close to the neck", "факти": {"slot": "кольє", "kind": "collar"}},
-    "chain bracelet": {"факти": {"slot": "браслет", "kind": "chain"}},
-    "bead bracelet": {"факти": {"slot": "браслет", "kind": "beads"}},
-    "bangle": {"факти": {"slot": "браслет", "kind": "bangle"}},
-    "cord bracelet": {"факти": {"slot": "браслет", "kind": "cord"}},
-    "ring": {"факти": {"slot": "каблучка", "kind": "ring"}},
-    "brooch": {"факти": {"slot": "брошка", "kind": "brooch"}},
-    "hair clip": {"факти": {"slot": "волосся", "kind": "hair_clip"}},
-    "hair band": {"факти": {"slot": "волосся", "kind": "hairband"}},
-    "hair tie": {"факти": {"slot": "волосся", "kind": "hair_tie"}},
-    "hairpin": {"факти": {"slot": "волосся", "kind": "hairpin"}},
-    "hair comb": {"факти": {"slot": "волосся", "kind": "hair_comb"}},
-    "gloves": {"факти": {"slot": "рукавички", "kind": "gloves"}},
-    "tights": {"факти": {"slot": "інше", "kind": "tights"}},
-    "socks": {"факти": {"slot": "інше", "kind": "socks"}},
-    "glasses": {"факти": {"slot": "інше", "kind": "glasses"}},
-    "watch": {"факти": {"slot": "інше", "kind": "watch"}},
-    "swimwear": {"факти": {"slot": "інше", "kind": "swimsuit"}},
-    "underwear": {"факти": {"slot": "інше", "kind": "underwear"}},
-    "pocket square": {"факти": {"slot": "інше", "kind": "pocket_square"}},
-    "something else": {"факти": {"slot": "інше"}}
-   }
-  },
-  {
-   "поле": "wear_to",
-   "скільки": "any",
-   "питання": "Where would a woman wear it, or arrive in it? Every place that fits, from the plainest to the dressiest.",
-   "слова": {
-    "sleep": {"факти": {"purpose": "sleep", "dressiness": "home"}},
-    "home": {"факти": {"purpose": "home", "dressiness": "home"}},
-    "sport": {"факти": {"purpose": "sport", "dressiness": "home"}},
-    "beach": {"факти": {"purpose": "resort", "dressiness": "everyday"}},
-    "street": {"пояснення": "errands, walks, travel", "факти": {"purpose": "everyday", "dressiness": "everyday"}},
-    "office": {"пояснення": "ordinary workplace", "факти": {"purpose": "office", "dressiness": "neat"}},
-    "dinner": {"пояснення": "restaurant, theatre, date", "факти": {"purpose": "evening", "dressiness": "smart"}},
-    "formal meeting": {"пояснення": "court, negotiations, strict office dress code", "факти": {"purpose": "office", "dressiness": "formal"}},
-    "celebration": {"пояснення": "guest at a wedding or party", "факти": {"purpose": "ceremony", "dressiness": "smart"}},
-    "black tie": {"пояснення": "evening gown or strict dress code", "факти": {"purpose": "evening", "dressiness": "very_smart"}},
-    "wedding": {"пояснення": "the bride herself", "факти": {"purpose": "ceremony", "dressiness": "ceremonial"}}
-   }
-  },
-  {
-   "поле": "style",
-   "скільки": "one",
-   "питання": "Which style is it closest to?",
-   "слова": {
-    "classic": {"факти": {"register": [{"style": "classic"}]}},
-    "minimal": {"факти": {"register": [{"style": "minimalism"}]}},
-    "preppy": {"факти": {"register": [{"style": "preppy"}]}},
-    "street": {"факти": {"register": [{"style": "streetwear"}]}},
-    "workwear": {"факти": {"register": [{"style": "workwear"}]}},
-    "sporty": {"факти": {"register": [{"style": "athleisure"}]}},
-    "romantic": {"факти": {"register": [{"style": "romantic"}]}},
-    "boho": {"факти": {"register": [{"style": "boho"}]}},
-    "rock": {"факти": {"register": [{"style": "rock_grunge"}]}},
-    "outdoor": {"факти": {"register": [{"style": "gorpcore"}]}},
-    "glamorous": {"факти": {"register": [{"style": "dramatic"}]}},
-    "ukrainian folk": {"факти": {"register": [{"style": "ukrainian_ethno"}]}}
-   }
-  },
-  {
-   "поле": "season",
-   "скільки": "any",
-   "питання": "When is it worn? Usually one answer; not for jewellery and bags.",
-   "слова": {
-    "hot days only": {"пояснення": "linen, beachwear, very thin or open things", "факти": {"warmth": "light"}},
-    "all year": {"пояснення": "indoors or under a coat in winter", "факти": {"warmth": "medium"}},
-    "spring and autumn": {"пояснення": "outerwear and boots without lining", "факти": {"warmth": "medium"}},
-    "cold days": {"пояснення": "wool coats, padding, thick knits, fur or lining", "факти": {"warmth": "warm"}}
-   }
-  },
-  {
-   "поле": "pattern",
-   "скільки": "any",
-   "питання": "What pattern is on it?",
-   "слова": {
-    "plain": {"пояснення": "one colour; texture is not a pattern"},
-    "stripes": {"факти": {"motif": "stripes"}},
-    "check": {"факти": {"motif": "check"}},
-    "dots": {"факти": {"motif": "polka_dot"}},
-    "flowers": {"факти": {"motif": "floral"}},
-    "leaves": {"факти": {"motif": "botanical"}},
-    "animal skin": {"факти": {"motif": "animal_skin"}},
-    "animals": {"факти": {"motif": "animals"}},
-    "geometric": {"факти": {"motif": "geometric"}},
-    "paisley": {"факти": {"motif": "ornament"}},
-    "abstract": {"факти": {"motif": "abstract"}},
-    "lettering": {"факти": {"motif": "lettering"}},
-    "hearts": {"факти": {"motif": "hearts"}},
-    "stars": {"факти": {"motif": "stars"}},
-    "picture": {"факти": {"motif": "figurative"}},
-    "camouflage": {"факти": {"motif": "camouflage"}},
-    "folk ornament": {"факти": {"motif": "ukrainian_ethno"}},
-    "colour blocks": {},
-    "melange": {},
-    "ombre": {}
-   }
-  },
-  {
-   "поле": "pattern_size",
-   "скільки": "one",
-   "питання": "How big are the motifs? (only when there is a pattern)",
-   "слова": {
-    "small": {"пояснення": "up to a coin", "факти": {"scale": "small"}},
-    "medium": {"пояснення": "up to a palm", "факти": {"scale": "medium"}},
-    "large": {"пояснення": "bigger than a palm", "факти": {"scale": "large"}}
-   }
-  },
-  {
-   "поле": "pattern_contrast",
-   "скільки": "one",
-   "питання": "How strongly does the pattern stand out from its ground? (only when there is a pattern)",
-   "слова": {
-    "quiet": {"пояснення": "tone on tone", "факти": {"contrast": "tonal"}},
-    "clear": {"факти": {"contrast": "moderate"}},
-    "strong": {"пояснення": "dark on light or bright on bright", "факти": {"contrast": "high"}}
-   }
-  },
-  {
-   "поле": "pattern_place",
-   "скільки": "one",
-   "питання": "Where is the pattern? (only when there is a pattern)",
-   "слова": {"all over": {"факти": {"placement": "all_over"}}, "part of it": {"факти": {"placement": "partial"}}}
-  },
-  {
-   "поле": "fabric",
-   "скільки": "any",
-   "питання": "What is the outside made of, by its look? The main fabric first, then any other that covers a visible part.",
-   "слова": {
-    "smooth woven": {"пояснення": "plain cotton, viscose or polyester cloth", "факти": {"material": "textile", "construction": "woven", "surface": "smooth", "surface_prominence": "subtle"}},
-    "linen": {"факти": {"material": "textile", "construction": "woven", "fabric_type": "linen", "surface": "textured", "surface_prominence": "subtle"}},
-    "denim": {"факти": {"material": "textile", "construction": "woven", "fabric_type": "denim", "surface_prominence": "subtle"}},
-    "twill": {"факти": {"material": "textile", "construction": "woven", "fabric_type": "twill", "surface_prominence": "subtle"}},
-    "suiting": {"факти": {"material": "textile", "construction": "woven", "fabric_type": "suiting", "surface": "smooth", "surface_prominence": "subtle"}},
-    "coat wool": {"факти": {"material": "textile", "construction": "woven", "fabric_type": "coating_wool", "surface": "short_pile", "surface_prominence": "subtle"}},
-    "tweed": {"факти": {"material": "textile", "construction": "woven", "fabric_type": "tweed", "surface": "textured", "surface_prominence": "distinct"}},
-    "boucle": {"факти": {"material": "textile", "construction": "woven", "fabric_type": "boucle", "surface": "looped", "surface_prominence": "distinct"}},
-    "flannel": {"факти": {"material": "textile", "construction": "woven", "fabric_type": "flannel", "surface": "short_pile", "surface_prominence": "subtle"}},
-    "crepe": {"факти": {"material": "textile", "construction": "woven", "fabric_type": "crepe", "surface_prominence": "subtle"}},
-    "satin": {"факти": {"material": "textile", "construction": "woven", "fabric_type": "satin", "surface": "smooth", "surface_prominence": "subtle"}},
-    "chiffon": {"факти": {"material": "textile", "construction": "woven", "fabric_type": "chiffon", "surface": "smooth", "surface_prominence": "subtle"}},
-    "organza": {"факти": {"material": "textile", "construction": "woven", "fabric_type": "organza", "surface": "smooth", "surface_prominence": "subtle"}},
-    "tulle": {"факти": {"material": "textile", "construction": "mesh", "fabric_type": "tulle", "surface_prominence": "subtle"}},
-    "mesh": {"факти": {"material": "textile", "construction": "mesh", "surface_prominence": "subtle"}},
-    "lace": {"факти": {"material": "textile", "construction": "lace", "surface": "textured", "surface_prominence": "subtle"}},
-    "velvet": {"факти": {"material": "textile", "construction": "woven", "fabric_type": "velvet", "surface": "short_pile", "surface_prominence": "distinct"}},
-    "corduroy": {"факти": {"material": "textile", "construction": "woven", "fabric_type": "corduroy", "surface": "ribbed", "surface_prominence": "distinct"}},
-    "jacquard": {"факти": {"material": "textile", "construction": "woven", "fabric_type": "jacquard", "surface_prominence": "subtle"}},
-    "taffeta": {"факти": {"material": "textile", "construction": "woven", "fabric_type": "taffeta", "surface": "smooth", "surface_prominence": "subtle"}},
-    "sequin cloth": {"факти": {"material": "textile", "details": [{"what": "sequins", "where": "all_over"}], "surface_prominence": "subtle"}},
-    "t-shirt jersey": {"факти": {"material": "textile", "construction": "jersey", "fabric_type": "jersey_fine", "surface": "smooth", "surface_prominence": "subtle"}},
-    "smooth stretch knit": {"факти": {"material": "textile", "construction": "jersey", "surface": "smooth", "surface_prominence": "subtle"}},
-    "ribbed knit": {"факти": {"material": "textile", "construction": "knit", "fabric_type": "rib_knit", "surface": "ribbed", "surface_prominence": "subtle"}},
-    "fine knit": {"факти": {"material": "textile", "construction": "knit", "fabric_type": "fine_knit", "knit_gauge": "fine", "surface_prominence": "subtle"}},
-    "chunky knit": {"факти": {"material": "textile", "construction": "knit", "fabric_type": "chunky_knit", "knit_gauge": "coarse", "surface": "textured", "surface_prominence": "distinct"}},
-    "cable knit": {"факти": {"material": "textile", "construction": "knit", "fabric_type": "cable_knit", "surface": "textured", "surface_prominence": "distinct", "details": [{"what": "cable"}]}},
-    "fluffy knit": {"пояснення": "mohair, angora", "факти": {"material": "textile", "construction": "knit", "surface": "fluffy", "surface_prominence": "subtle"}},
-    "crochet": {"факти": {"material": "textile", "construction": "knit", "surface": "textured", "details": [{"what": "openwork"}], "surface_prominence": "subtle"}},
-    "sweatshirt fabric": {"факти": {"material": "textile", "construction": "jersey", "fabric_type": "french_terry", "surface_prominence": "subtle"}},
-    "fleece": {"факти": {"material": "textile", "construction": "jersey", "fabric_type": "fleece", "surface": "short_pile", "surface_prominence": "subtle"}},
-    "teddy": {"факти": {"material": "textile", "surface": "looped", "surface_prominence": "distinct"}},
-    "quilted cloth": {"факти": {"material": "textile", "construction": "woven", "surface": "quilted", "surface_prominence": "distinct"}},
-    "puffer nylon": {"факти": {"material": "textile", "construction": "woven", "fabric_type": "quilted_shell", "surface": "quilted", "surface_prominence": "distinct"}},
-    "raincoat fabric": {"факти": {"material": "textile", "construction": "woven", "fabric_type": "raincoat_fabric", "surface": "smooth", "surface_prominence": "subtle"}},
-    "sportswear fabric": {"факти": {"material": "textile", "surface": "smooth", "surface_prominence": "subtle"}},
-    "canvas": {"факти": {"material": "textile", "construction": "woven", "fabric_type": "canvas", "surface_prominence": "subtle"}},
-    "felt": {"факти": {"material": "textile", "construction": "nonwoven", "surface_prominence": "subtle"}},
-    "smooth leather": {"пояснення": "or leather look", "факти": {"material": "leather", "surface": "smooth", "surface_prominence": "subtle"}},
-    "grained leather": {"пояснення": "or leather look", "факти": {"material": "leather", "surface": "grained", "surface_prominence": "subtle"}},
-    "patent leather": {"пояснення": "or patent look", "факти": {"material": "patent_leather", "surface": "smooth", "surface_prominence": "subtle"}},
-    "reptile leather": {"пояснення": "crocodile or snake look", "факти": {"material": "leather", "surface": "embossed", "surface_prominence": "distinct"}},
-    "suede": {"факти": {"material": "suede", "surface": "short_pile", "surface_prominence": "subtle"}},
-    "sheepskin": {"факти": {"material": "shearling", "surface": "fluffy", "surface_prominence": "distinct"}},
-    "fur": {"пояснення": "or fur look", "факти": {"material": "fur", "surface": "fluffy", "surface_prominence": "dominant"}},
-    "straw": {"факти": {"material": "straw", "surface": "textured", "surface_prominence": "subtle"}},
-    "rubber": {"факти": {"material": "rubber", "surface_prominence": "subtle"}},
-    "plastic": {"факти": {"material": "plastic", "surface_prominence": "subtle"}},
-    "metal": {"факти": {"material": "metal", "surface_prominence": "subtle"}},
-    "pearls": {"факти": {"material": "pearls", "surface_prominence": "subtle"}},
-    "stone": {"факти": {"material": "stone", "surface_prominence": "subtle"}},
-    "glass": {"факти": {"material": "glass", "surface_prominence": "subtle"}},
-    "wood, shell or bone": {"факти": {"material": "organic", "surface_prominence": "subtle"}}
-   }
-  },
-  {
-   "поле": "shine",
-   "скільки": "one",
-   "питання": "How does its surface take light?",
-   "слова": {
-    "matte": {"факти": {"shine": "matte"}},
-    "soft sheen": {"пояснення": "satin, polished leather", "факти": {"shine": "silky"}},
-    "glossy": {"пояснення": "patent, polished metal", "факти": {"shine": "glossy"}},
-    "mirror": {"пояснення": "metallic, like foil", "факти": {"shine": "mirror"}},
-    "sparkly": {"пояснення": "sequins, glitter, lurex", "факти": {"shine": "sparkly"}}
-   }
-  },
-  {
-   "поле": "decoration",
-   "скільки": "any",
-   "питання": "What decorates it?",
-   "слова": {
-    "nothing": {},
-    "embroidery": {"факти": {"details": "embroidery"}},
-    "sequins": {"факти": {"details": "sequins"}},
-    "beads": {"факти": {"details": "beads"}},
-    "rhinestones": {"факти": {"details": "rhinestones"}},
-    "pearls": {"факти": {"details": "pearls"}},
-    "studs": {"факти": {"details": "studs"}},
-    "lace": {"факти": {"details": "lace"}},
-    "ruffles": {"факти": {"details": "ruffles"}},
-    "pleats": {"факти": {"details": "pleats"}},
-    "gathers": {"факти": {"details": "gathers"}},
-    "draping": {"факти": {"details": "draping"}},
-    "bow": {"факти": {"details": "bow"}},
-    "ribbons or ties": {"факти": {"details": "ribbon"}},
-    "fringe": {"факти": {"details": "fringe"}},
-    "tassels": {"факти": {"details": "tassels"}},
-    "feathers": {"факти": {"details": "feathers"}},
-    "fur trim": {"факти": {"details": "fur_trim"}},
-    "cut-outs": {"факти": {"details": "cutout"}},
-    "applique": {"факти": {"details": "applique"}},
-    "fabric flower": {"факти": {"details": "flower"}},
-    "logo": {"факти": {"details": "logo"}},
-    "chain": {"факти": {"details": "chain"}},
-    "buckle": {"факти": {"details": "buckle"}},
-    "decorative buttons": {"факти": {"details": "buttons"}},
-    "contrast trim": {"факти": {"details": "piping"}},
-    "contrast stitching": {"факти": {"details": "topstitching"}},
-    "rips": {},
-    "military insignia": {"пояснення": "badges or patches of an army", "факти": {"details": "military_insignia"}}
-   }
-  },
-  {
-   "поле": "decoration_strength",
-   "скільки": "one",
-   "питання": "How much does the decoration call attention?",
-   "слова": {
-    "none": {},
-    "quiet": {"пояснення": "small or tone on tone", "факти": {"details_scale": "small"}},
-    "noticeable": {"факти": {"details_scale": "medium"}},
-    "main feature": {"пояснення": "the first thing you would mention", "факти": {"details_scale": "large"}}
-   }
-  },
-  {
-   "поле": "metal",
-   "скільки": "one",
-   "питання": "What colour is its metal?",
-   "слова": {
-    "none": {"факти": {"metal_tone": "none"}},
-    "gold": {"факти": {"metal_tone": "yellow"}},
-    "silver": {"факти": {"metal_tone": "white"}},
-    "rose gold": {"факти": {"metal_tone": "rose"}},
-    "bronze": {"факти": {"metal_tone": "copper"}},
-    "dark metal": {"факти": {"metal_tone": "black"}},
-    "mixed": {"факти": {"metal_tone": "mixed"}}
-   }
-  },
-  {
-   "поле": "thickness",
-   "скільки": "one",
-   "група": "clothes",
-   "питання": "How thick is the cloth?",
-   "слова": {
-    "thin": {"факти": {"thickness": "thin"}},
-    "medium": {"факти": {"thickness": "medium"}},
-    "thick": {"факти": {"thickness": "thick"}}
-   }
-  },
-  {
-   "поле": "see_through",
-   "скільки": "one",
-   "група": "clothes",
-   "питання": "Can you see through it?",
-   "слова": {
-    "no": {"факти": {"sheerness": "opaque"}},
-    "slightly": {"факти": {"sheerness": "semi_sheer"}},
-    "yes": {"факти": {"sheerness": "sheer"}}
-   }
-  },
-  {
-   "поле": "hang",
-   "скільки": "one",
-   "група": "clothes",
-   "питання": "How does it hold itself?",
-   "слова": {
-    "soft": {"пояснення": "drapes and falls in folds", "факти": {"drape": "fluid", "structure": "soft"}},
-    "ordinary": {"факти": {"drape": "medium"}},
-    "firm": {"пояснення": "stiff, tailored, padded or moulded", "факти": {"drape": "crisp", "structure": "semi_rigid"}}
-   }
-  },
-  {
-   "поле": "length",
-   "скільки": "one",
-   "група": "clothes",
-   "питання": "Where does it end on the body?",
-   "слова": {
-    "above the waist": {"факти": {"length": "underbust"}},
-    "waist": {"факти": {"length": "waist"}},
-    "hip": {"факти": {"length": "hip"}},
-    "upper thigh": {"пояснення": "mini, shorts", "факти": {"length": "mid_thigh"}},
-    "above the knee": {"факти": {"length": "above_knee"}},
-    "knee": {"факти": {"length": "knee"}},
-    "below the knee": {"пояснення": "classic midi", "факти": {"length": "below_knee"}},
-    "mid-calf": {"факти": {"length": "mid_calf"}},
-    "ankle": {"пояснення": "maxi, full-length trousers", "факти": {"length": "ankle"}},
-    "floor": {"факти": {"length": "floor"}}
-   }
-  },
-  {
-   "поле": "sleeves",
-   "скільки": "one",
-   "група": "clothes",
-   "питання": "How long are the sleeves?",
-   "слова": {
-    "strapless": {"факти": {"sleeve_length": "sleeveless"}},
-    "straps": {"факти": {"sleeve_length": "straps"}},
-    "sleeveless": {"факти": {"sleeve_length": "sleeveless"}},
-    "cap": {"пояснення": "barely covers the shoulder", "факти": {"sleeve_length": "shoulder"}},
-    "short": {"пояснення": "of a T-shirt", "факти": {"sleeve_length": "above_elbow"}},
-    "elbow": {"факти": {"sleeve_length": "elbow"}},
-    "three-quarter": {"факти": {"sleeve_length": "below_elbow"}},
-    "long": {"факти": {"sleeve_length": "wrist"}}
-   }
-  },
-  {
-   "поле": "sleeve_shape",
-   "скільки": "one",
-   "група": "clothes",
-   "питання": "What shape are the sleeves?",
-   "слова": {
-    "fitted": {"факти": {"sleeve_shape": "slim"}},
-    "straight": {"факти": {"sleeve_shape": "straight"}},
-    "puffed": {"факти": {"sleeve_shape": "puff"}},
-    "full": {"пояснення": "bishop, balloon, lantern", "факти": {"sleeve_shape": "lantern"}},
-    "flared": {"пояснення": "bell", "факти": {"sleeve_shape": "flared"}},
-    "batwing": {"факти": {"sleeve_shape": "batwing"}}
-   }
-  },
-  {
-   "поле": "shoulders",
-   "скільки": "one",
-   "група": "clothes",
-   "питання": "How do the shoulders sit?",
-   "слова": {
-    "on the shoulder": {"факти": {"shoulder_position": "at_shoulder", "armhole": "set_in"}},
-    "dropped": {"факти": {"shoulder_position": "dropped", "armhole": "dropped"}},
-    "raglan": {"факти": {"shoulder_position": "no_seam", "armhole": "raglan"}},
-    "padded": {"пояснення": "sharp, built-up", "факти": {"shoulder_position": "at_shoulder", "armhole": "set_in", "details": [{"what": "shoulder_pads", "where": "shoulders"}]}},
-    "bare": {"пояснення": "off the shoulder or strapless"},
-    "one-shoulder": {}
-   }
-  },
-  {
-   "поле": "neckline",
-   "скільки": "one",
-   "група": "clothes",
-   "питання": "What is the neckline?",
-   "слова": {
-    "round": {"факти": {"neckline": {"shape": "round"}}},
-    "scoop": {"факти": {"neckline": {"shape": "u"}}},
-    "v-neck": {"факти": {"neckline": {"shape": "v"}}},
-    "deep v": {"факти": {"neckline": {"shape": "v", "depth": "bust"}}},
-    "square": {"факти": {"neckline": {"shape": "square"}}},
-    "boat": {"факти": {"neckline": {"shape": "boat"}}},
-    "high neck": {"пояснення": "closed at the base of the neck or a little higher", "факти": {"neckline": {"shape": "round", "depth": "neck"}}},
-    "turtleneck": {"факти": {"neckline": {"shape": "collar", "depth": "neck"}, "collar": "turtleneck"}},
-    "halter": {"факти": {"neckline": {"shape": "halter"}}},
-    "sweetheart": {"факти": {"neckline": {"shape": "sweetheart"}}},
-    "straight across": {"факти": {"neckline": {"shape": "straight"}}},
-    "cowl": {"факти": {"neckline": {"shape": "draped"}}},
-    "asymmetric": {"факти": {"neckline": {"shape": "one_shoulder"}}},
-    "off-shoulder": {"факти": {"neckline": {"shape": "off_shoulder"}}},
-    "collar": {"пояснення": "the collar makes the neckline", "факти": {"neckline": {"shape": "collar"}}}
-   }
-  },
-  {
-   "поле": "collar",
-   "скільки": "one",
-   "група": "clothes",
-   "питання": "What collar?",
-   "слова": {
-    "none": {"факти": {"collar": "none"}},
-    "shirt collar": {"пояснення": "polo too", "факти": {"collar": "shirt_collar"}},
-    "lapels": {"факти": {"collar": "lapels"}},
-    "shawl collar": {"факти": {"collar": "shawl"}},
-    "stand-up collar": {"факти": {"collar": "band"}},
-    "high collar": {"пояснення": "turtleneck, funnel", "факти": {"collar": "turtleneck"}},
-    "bow collar": {"факти": {"collar": "pussy_bow"}},
-    "round flat collar": {"факти": {"collar": "peter_pan"}}
-   }
-  },
-  {
-   "поле": "hood",
-   "скільки": "one",
-   "група": "clothes",
-   "питання": "Is there a hood?",
-   "слова": {
-    "no": {"факти": {"hood": "none"}},
-    "yes": {"факти": {"hood": "yes"}},
-    "detachable": {"факти": {"hood": "detachable"}}
-   }
-  },
-  {
-   "поле": "fit",
-   "скільки": "one",
-   "група": "clothes",
-   "питання": "How close is it to the body?",
-   "слова": {
-    "tight": {"пояснення": "hugs the body and shows its lines", "факти": {"fit": "tight"}},
-    "regular": {"пояснення": "follows the body with a little room", "факти": {"fit": "regular"}},
-    "loose": {"факти": {"fit": "relaxed"}},
-    "oversized": {"факти": {"fit": "oversized"}}
-   }
-  },
-  {
-   "поле": "shape",
-   "скільки": "one",
-   "група": "clothes",
-   "питання": "What outline does it make?",
-   "слова": {
-    "straight": {"факти": {"silhouette": "straight"}},
-    "waisted": {"пояснення": "narrower at the waist, cut that way or clinging", "факти": {"silhouette": "fitted"}},
-    "a-line": {"факти": {"silhouette": "a_line"}},
-    "full": {"факти": {"silhouette": "full"}},
-    "pencil": {"пояснення": "narrow to the hem", "факти": {"silhouette": "tapered"}},
-    "tapered": {"пояснення": "trousers narrowing to the ankle", "факти": {"silhouette": "tapered"}},
-    "flared": {"пояснення": "from the knee", "факти": {"silhouette": "flared"}},
-    "wide": {"факти": {"silhouette": "wide"}},
-    "cocoon": {"факти": {"silhouette": "cocoon"}}
-   }
-  },
-  {
-   "поле": "waist",
-   "скільки": "one",
-   "група": "clothes",
-   "питання": "What happens at the waist?",
-   "слова": {
-    "nothing": {"факти": {"waistline": "none"}},
-    "waist seam": {"факти": {"waistline": "natural"}},
-    "belt": {"пояснення": "belt or tie", "факти": {"waistline": "natural", "extras": [{"what": "belt"}]}},
-    "elastic": {"пояснення": "or drawstring", "факти": {"waistline": "natural"}},
-    "empire": {"пояснення": "seam under the bust", "факти": {"waistline": "empire"}},
-    "dropped": {"пояснення": "seam on the hips", "факти": {"waistline": "dropped"}}
-   }
-  },
-  {
-   "поле": "rise",
-   "скільки": "one",
-   "група": "clothes",
-   "питання": "Where does its waistband sit? (trousers, skirts, shorts)",
-   "слова": {"low": {"факти": {"rise": "low"}}, "mid": {"факти": {"rise": "mid"}}, "high": {"факти": {"rise": "high"}}}
-  },
-  {
-   "поле": "closes",
-   "скільки": "one",
-   "група": "clothes",
-   "питання": "How does it close?",
-   "слова": {
-    "does not open": {"факти": {"front_closure": "closed"}},
-    "buttons": {"факти": {"front_closure": "single_breasted", "fastening": [{"means": "buttons"}]}},
-    "double-breasted": {"факти": {"front_closure": "double_breasted", "fastening": [{"means": "buttons"}]}},
-    "zip in front": {"факти": {"front_closure": "single_breasted", "fastening": [{"means": "zip"}]}},
-    "zip at the back or side": {"факти": {"front_closure": "closed", "fastening": [{"means": "zip"}]}},
-    "wrap": {"факти": {"front_closure": "wrap"}},
-    "hooks or ties": {"факти": {"front_closure": "single_breasted"}},
-    "hangs open": {"факти": {"front_closure": "open"}}
-   }
-  },
-  {
-   "поле": "bare",
-   "скільки": "any",
-   "група": "clothes",
-   "питання": "Which skin does it leave open by design?",
-   "слова": {
-    "nothing special": {},
-    "back": {"факти": {"bare": "back"}},
-    "deep neckline": {"факти": {"bare": "neckline"}},
-    "shoulders": {"факти": {"bare": "shoulders"}},
-    "belly": {"факти": {"bare": "belly"}},
-    "high slit": {"факти": {"bare": "slit", "details": [{"what": "slit", "where": "hem"}]}},
-    "sides or cut-outs": {"факти": {"bare": "cutouts", "details": [{"what": "cutout"}]}}
-   }
-  },
-  {
-   "поле": "walking",
-   "скільки": "one",
-   "група": "clothes",
-   "питання": "How long a step does it allow? (skirts, dresses, long coats)",
-   "слова": {
-    "short": {"пояснення": "tight around the knees or calves, with no slit, wrap or stretch", "факти": {"stride_room": "restricted"}},
-    "full": {"факти": {"stride_room": "free"}}
-   }
-  },
-  {
-   "поле": "pockets",
-   "скільки": "one",
-   "група": "clothes",
-   "питання": "Are there pockets?",
-   "слова": {
-    "no": {"факти": {"pockets": "none"}},
-    "yes": {"факти": {"pockets": [{"count": "one_or_two"}]}},
-    "large outside pockets": {"факти": {"pockets": [{"kind": "patch", "count": "one_or_two"}]}}
-   }
-  },
-  {
-   "поле": "toe",
-   "скільки": "one",
-   "група": "shoes",
-   "питання": "What shape is the toe?",
-   "слова": {
-    "round": {"факти": {"toe_contour": "round"}},
-    "almond": {"факти": {"toe_contour": "almond"}},
-    "pointed": {"факти": {"toe_contour": "pointed"}},
-    "square": {"факти": {"toe_contour": "square"}}
-   }
-  },
-  {
-   "поле": "toes",
-   "скільки": "one",
-   "група": "shoes",
-   "питання": "Are the toes covered?",
-   "слова": {"covered": {"факти": {"toe_opening": "closed"}}, "open": {"факти": {"toe_opening": "open"}}}
-  },
-  {
-   "поле": "heel_side",
-   "скільки": "one",
-   "група": "shoes",
-   "питання": "What is at the back of the foot?",
-   "слова": {
-    "covered": {"факти": {"heel_back": "closed", "heel_opening": "closed"}},
-    "strap": {"факти": {"heel_back": "strap", "heel_opening": "open"}},
-    "open": {"факти": {"heel_back": "open", "heel_opening": "open"}}
-   }
-  },
-  {
-   "поле": "heel_height",
-   "скільки": "one",
-   "група": "shoes",
-   "питання": "How high is the heel?",
-   "слова": {
-    "flat": {"пояснення": "under 2 cm", "факти": {"heel_height_by_eye": 1}},
-    "low": {"пояснення": "2 to 4", "факти": {"heel_height_by_eye": 3}},
-    "mid": {"пояснення": "5 to 7", "факти": {"heel_height_by_eye": 6}},
-    "high": {"пояснення": "8 and more", "факти": {"heel_height_by_eye": 9}}
-   }
-  },
-  {
-   "поле": "heel_shape",
-   "скільки": "one",
-   "група": "shoes",
-   "питання": "What heel?",
-   "слова": {
-    "none": {"факти": {"heel_shape": "none"}},
-    "block": {"пояснення": "cuban too", "факти": {"heel_shape": "block"}},
-    "stiletto": {"пояснення": "thin", "факти": {"heel_shape": "stiletto"}},
-    "kitten": {"пояснення": "thin and low", "факти": {"heel_shape": "kitten"}},
-    "cone": {"факти": {"heel_shape": "cone"}},
-    "wedge": {"факти": {"heel_shape": "wedge"}},
-    "sculpted": {"пояснення": "unusual form", "факти": {"heel_shape": "sculpted"}}
-   }
-  },
-  {
-   "поле": "sole",
-   "скільки": "one",
-   "група": "shoes",
-   "питання": "How thick is the sole?",
-   "слова": {
-    "thin": {"факти": {"sole_thickness": "thin"}},
-    "medium": {"факти": {"sole_thickness": "medium"}},
-    "thick": {"пояснення": "chunky or platform", "факти": {"sole_thickness": "thick"}}
-   }
-  },
-  {
-   "поле": "tread",
-   "скільки": "one",
-   "група": "shoes",
-   "питання": "What is under the sole? Only if the description tells; otherwise leave it out.",
-   "слова": {
-    "smooth": {"факти": {"tread": "smooth"}},
-    "light pattern": {"факти": {"tread": "ridged"}},
-    "deep tread": {"факти": {"tread": "lug"}}
-   }
-  },
-  {
-   "поле": "shaft",
-   "скільки": "one",
-   "група": "shoes",
-   "питання": "How high does the shoe come?",
-   "слова": {
-    "below the ankle": {"факти": {"shoe_height": "foot"}},
-    "ankle": {"факти": {"shoe_height": "ankle"}},
-    "mid-calf": {"факти": {"shoe_height": "mid_calf"}},
-    "knee": {"факти": {"shoe_height": "knee"}},
-    "over the knee": {"факти": {"shoe_height": "above_knee"}}
-   }
-  },
-  {
-   "поле": "instep",
-   "скільки": "one",
-   "група": "shoes",
-   "питання": "How open is the top of the foot?",
-   "слова": {
-    "covered": {"факти": {"vamp": {"depth": "closed"}}},
-    "partly open": {"факти": {"vamp": {"depth": "moderate"}}},
-    "low-cut": {"факти": {"vamp": {"depth": "deep"}}},
-    "straps only": {"факти": {"vamp": {"depth": "strappy"}}}
-   }
-  },
-  {
-   "поле": "holds_foot",
-   "скільки": "one",
-   "група": "shoes",
-   "питання": "What keeps the shoe on?",
-   "слова": {
-    "its shape": {"пояснення": "closed at the back, no fastening", "факти": {"hold_security": "secure", "fastening": "none"}},
-    "laces": {"факти": {"hold_security": "secure", "fastening": [{"means": "laces"}]}},
-    "strap": {"факти": {"hold_security": "secure", "fastening": [{"means": "buckle"}]}},
-    "zip": {"факти": {"hold_security": "secure", "fastening": [{"means": "zip"}]}},
-    "elastic": {"факти": {"hold_security": "secure", "fastening": [{"means": "elastic_gores"}]}},
-    "nothing": {"пояснення": "open at the back, slips on", "факти": {"hold_security": "may_slip", "fastening": "none"}}
-   }
-  },
-  {
-   "поле": "bag_size",
-   "скільки": "one",
-   "група": "bags",
-   "питання": "How big is the bag?",
-   "слова": {
-    "small": {"пояснення": "phone and wallet", "факти": {"bag_size": "small"}},
-    "medium": {"пояснення": "a book", "факти": {"bag_size": "medium"}},
-    "large": {"пояснення": "a laptop", "факти": {"bag_size": "large"}}
-   }
-  },
-  {
-   "поле": "carried",
-   "скільки": "any",
-   "група": "bags",
-   "питання": "How is it carried?",
-   "слова": {
-    "in the hand": {"факти": {"carry": "in_hand"}},
-    "on the forearm": {"факти": {"carry": "in_hand"}},
-    "on the shoulder": {"факти": {"carry": "on_shoulder"}},
-    "across the body": {"факти": {"carry": "crossbody"}},
-    "on the back": {"факти": {"carry": "on_back"}},
-    "on the waist": {"факти": {"carry": "on_waist"}}
-   }
-  },
-  {
-   "поле": "bag_body",
-   "скільки": "one",
-   "група": "bags",
-   "питання": "Does the bag keep its shape?",
-   "слова": {"soft": {"факти": {"structure": "soft"}}, "firm": {"факти": {"structure": "semi_rigid"}}}
-  },
-  {
-   "поле": "jewel_size",
-   "скільки": "one",
-   "група": "jewellery",
-   "питання": "How big is the piece?",
-   "слова": {
-    "delicate": {"факти": {"jewellery_scale": "small"}},
-    "medium": {"факти": {"jewellery_scale": "medium"}},
-    "statement": {"факти": {"jewellery_scale": "large"}}
-   }
-  },
-  {
-   "поле": "jewel_stones",
-   "скільки": "any",
-   "група": "jewellery",
-   "питання": "What is set in it?",
-   "слова": {
-    "nothing": {},
-    "clear stones": {"факти": {"settings": "clear_stone"}},
-    "coloured stones": {"факти": {"settings": "coloured_stone"}},
-    "pearls": {"факти": {"settings": "pearls"}},
-    "enamel": {"факти": {"settings": "enamel"}},
-    "beads": {"факти": {"settings": "beads"}},
-    "shell or amber": {"факти": {"settings": "organic"}}
-   }
-  },
-  {
-   "поле": "hangs_to",
-   "скільки": "one",
-   "група": "jewellery",
-   "питання": "Where does it lie on the wearer? (necklaces, earrings)",
-   "слова": {
-    "on the ear": {"факти": {"drop": "earlobe"}},
-    "to the jaw": {"факти": {"drop": "jaw"}},
-    "to the shoulder": {"факти": {"drop": "neck"}},
-    "at the throat": {"факти": {"drop": "neck"}},
-    "collarbone": {"факти": {"drop": "collarbone"}},
-    "chest": {"факти": {"drop": "bust"}},
-    "below the chest": {"факти": {"drop": "underbust"}}
-   }
-  },
-  {
-   "поле": "scarf_size",
-   "скільки": "one",
-   "група": "other accessories",
-   "питання": "How big is the scarf? (scarves)",
-   "слова": {
-    "small square": {"факти": {"scarf_width": "narrow"}},
-    "narrow": {"факти": {"scarf_width": "narrow"}},
-    "wide": {"факти": {"scarf_width": "medium"}},
-    "shawl-size": {"факти": {"scarf_width": "wide"}}
-   }
-  },
-  {
-   "поле": "brim",
-   "скільки": "one",
-   "група": "other accessories",
-   "питання": "Is there a brim? (hats)",
-   "слова": {
-    "none": {"факти": {"brim": "none"}},
-    "narrow": {"факти": {"brim": "narrow"}},
-    "wide": {"факти": {"brim": "wide"}}
-   }
-  },
-  {
-   "поле": "worn_on",
-   "скільки": "one",
-   "група": "other accessories",
-   "питання": "Where is the belt worn? (belts)",
-   "слова": {
-    "waist": {"факти": {"worn_at": "waist"}},
-    "hips": {"факти": {"worn_at": "hip"}},
-    "under the bust": {"факти": {"worn_at": "underbust"}}
-   }
-  }
+  {"поле": "neckline", "частина": "shape", "скільки": "one", "питання": "What line does the neckline make?"},
+  {"поле": "neckline", "частина": "depth", "скільки": "one", "питання": "How low does the front neckline go, at its lowest point?"},
+  {"поле": "collar", "скільки": "one", "питання": "What collar or lapels go around the neckline?"},
+  {"поле": "sleeve_length", "скільки": "one", "питання": "Where does the sleeve end?"},
+  {"поле": "sleeve_shape", "скільки": "one", "питання": "What is the outline of the sleeve?"},
+  {"поле": "armhole", "скільки": "one", "питання": "How does the sleeve join the body?"},
+  {"поле": "shoulder_position", "скільки": "one", "питання": "Where does the shoulder seam sit by design?"},
+  {"поле": "length", "скільки": "one", "питання": "Where does the lower edge of the item end on the body?"},
+  {"поле": "silhouette", "скільки": "one", "питання": "What is the outline of the item?"},
+  {"поле": "fit", "скільки": "one", "питання": "How much room is there between the item and the body?"},
+  {"поле": "waistline", "скільки": "one", "питання": "Where does the cut of the item mark the waist?"},
+  {"поле": "rise", "скільки": "one", "питання": "Where does the top edge of a bottom sit?"},
+  {"поле": "front_closure", "скільки": "one", "питання": "How do the front edges of a top or an outer layer meet?"},
+  {"поле": "fastening", "скільки": "any", "питання": "What does the item fasten with, and where?", "частини": ["means", "where"]},
+  {"поле": "hood", "скільки": "one", "питання": "Is there a hood, and does it come off?"},
+  {"поле": "extras", "частина": "what", "скільки": "any", "питання": "What comes with the item or detaches from it, other than a hood?"},
+  {"поле": "exposure", "частина": "back_depth", "скільки": "one", "питання": "How far down does the back leave the skin bare?"},
+  {"поле": "hold_security", "скільки": "one", "питання": "What holds a strapless upper in place, or the foot in the shoe?"},
+  {"поле": "stride_room", "скільки": "one", "питання": "Does a skirt or dress leave room for a normal step?"},
+  {"поле": "shoe_height", "скільки": "one", "питання": "Where on the leg does the top edge of the footwear sit? Straps and ties are not the upper: a low shoe with an ankle strap ends at the foot."},
+  {"поле": "vamp", "частина": "depth", "скільки": "one", "питання": "How far does the upper open the instep?"},
+  {"поле": "toe_contour", "скільки": "one", "питання": "What is the outline of the toe seen from above, open toes included?"},
+  {"поле": "toe_opening", "скільки": "one", "питання": "Are the toes bare?"},
+  {"поле": "heel_back", "скільки": "one", "питання": "What holds the heel of the foot?"},
+  {"поле": "heel_opening", "скільки": "one", "питання": "Is the back of the foot bare?"},
+  {"поле": "heel_thickness", "скільки": "one", "питання": "How thick is the heel where it meets the ground?"},
+  {"поле": "heel_profile", "скільки": "one", "питання": "What is the outline of the heel from the side?"},
+  {"поле": "heel_cm", "скільки": "one", "питання": "How high is the heel in centimetres, as the description gives it? A number or [from, to]; 0 for a flat sole."},
+  {"поле": "sole_thickness", "скільки": "one", "питання": "How thick is the sole under the toe?"},
+  {"поле": "tread", "скільки": "one", "питання": "What is the bottom of the sole like?"},
+  {"поле": "construction", "скільки": "one", "питання": "How is the textile made from yarn?"},
+  {"поле": "fabric_type", "скільки": "one", "питання": "What fabric is it?"},
+  {"поле": "material", "скільки": "one", "питання": "What substance is the main part made of?"},
+  {"поле": "surface", "скільки": "one", "питання": "What is the relief of its face?"},
+  {"поле": "surface_prominence", "скільки": "one", "питання": "How strongly does that relief show?"},
+  {"поле": "shine", "скільки": "one", "питання": "How does the surface reflect light?"},
+  {"поле": "sheerness", "скільки": "one", "питання": "Does the body or an underlayer show through the material?"},
+  {"поле": "thickness", "скільки": "one", "питання": "How thick is the material at folds and edges?"},
+  {"поле": "knit_gauge", "скільки": "one", "питання": "How coarse are the stitches of a knit?"},
+  {"поле": "structure", "скільки": "one", "питання": "Does the item keep its shape without a body?"},
+  {"поле": "drape", "скільки": "one", "питання": "How does the material hang and fold?"},
+  {"поле": "insulation", "частина": "degree", "скільки": "one", "питання": "How much insulation is there?"},
+  {"поле": "print", "частина": "motif", "скільки": "any", "питання": "What is the pattern made with colour in the fabric itself? Openwork, lace, quilting, studs, rhinestones and sequins are not a pattern."},
+  {"поле": "print", "частина": "scale", "скільки": "one", "питання": "How large is the pattern?"},
+  {"поле": "print", "частина": "direction", "скільки": "one", "питання": "Which way do its lines run?"},
+  {"поле": "print", "частина": "geometry", "скільки": "one", "питання": "Is it drawn with curves or with angles?"},
+  {"поле": "print", "частина": "contrast", "скільки": "one", "питання": "How strongly does it stand out from its ground?"},
+  {"поле": "print", "частина": "placement", "скільки": "one", "питання": "How much of the item does it cover?"},
+  {"поле": "print", "частина": "where", "скільки": "one", "питання": "Where on the item is it mainly?"},
+  {"поле": "details", "скільки": "any", "питання": "What details of cut and what decoration does it have, and where? Fastenings, pockets and collars have their own questions.", "частини": ["what", "where"]},
+  {"поле": "pockets", "скільки": "any", "питання": "What visible pockets does it have, and where?", "частини": ["kind", "where"]},
+  {"поле": "metal_tone", "скільки": "one", "питання": "What tone is the visible metal of the jewellery or hardware?"},
+  {"поле": "handles", "скільки": "any", "питання": "How is the bag carried?", "частини": ["kind"]},
+  {"поле": "bag_size", "скільки": "one", "питання": "How large is the body of the bag?"},
+  {"поле": "brim", "скільки": "one", "питання": "How wide is the brim of the hat?"},
+  {"поле": "worn_at", "скільки": "any", "питання": "Where on the body is the belt worn?"},
+  {"поле": "drop", "скільки": "one", "питання": "Where does the lowest point of the jewellery sit on the body?"},
+  {"поле": "settings", "частина": "what", "скільки": "any", "питання": "What stones, pearls or enamel does the jewellery have?"},
+  {"поле": "warmth", "скільки": "any", "питання": "How warm is it? All that fit."},
+  {"поле": "dressiness", "скільки": "any", "питання": "How dressy does it look? All that fit."},
+  {"поле": "purpose", "скільки": "any", "питання": "What was it designed for?"},
+  {"поле": "register", "скільки": "any", "питання": "What styles does it belong to? One to three.", "частини": ["style", "confidence"]}
  ],
- "групи": {
-  "clothes": "clothes — garments for the body, lingerie, swimwear",
-  "shoes": "shoes",
-  "bags": "bags",
-  "jewellery": "jewellery and watches",
-  "other accessories": "other accessories — scarves, hats, belts, gloves, tights, socks, glasses, hair pieces"
- },
+ "місця_кольору": {"body": "ground", "pattern": "motif", "trim": "trim", "metal": "hardware"},
  "кольори": {
   "black": {"пояснення": "jet, ink, near-black", "uk": "чорний", "lab": [10, 1, -1], "shade": "black"},
-  "washed black": {
-   "пояснення": "faded or grey-cast black, black denim gone grey",
-   "uk": "чорно-сірий",
-   "lab": [24, 1, -2],
-   "shade": "dark_gray"
-  },
+  "washed black": {"пояснення": "faded or grey-cast black, black denim gone grey", "uk": "чорно-сірий", "lab": [24, 1, -2], "shade": "dark_gray"},
   "charcoal": {"пояснення": "dark grey, graphite, anthracite", "uk": "графітовий", "lab": [29, 1, -3], "shade": "dark_gray"},
-  "mid grey": {
-   "пояснення": "medium grey, heather grey, plain grey with no depth named, steel",
-   "uk": "сірий",
-   "lab": [58, 0, -1],
-   "shade": "medium_gray"
-  },
+  "mid grey": {"пояснення": "medium grey, heather grey, plain grey with no depth named, steel", "uk": "сірий", "lab": [58, 0, -1], "shade": "medium_gray"},
   "light grey": {"пояснення": "pale grey, silver-grey, dove", "uk": "світло-сірий", "lab": [76, 0, -1], "shade": "light_gray"},
   "blue-grey": {"пояснення": "slate, grey-blue", "uk": "сіро-синій", "lab": [50, -2, -9], "shade": "bluish_gray"},
-  "white": {
-   "пояснення": "pure white, bright white, optic white, snow",
-   "uk": "білий",
-   "lab": [95, 0, -1],
-   "shade": "white"
-  },
-  "off-white": {
-   "пояснення": "milky, milk white, pearl white, cream-white, chalk",
-   "uk": "молочний",
-   "lab": [93, 0, 2],
-   "shade": "yellowish_white"
-  },
-  "cream": {
-   "пояснення": "ivory, ecru, soft cream, vanilla, champagne-cream",
-   "uk": "кремовий",
-   "lab": [90, 1, 8],
-   "shade": "yellowish_white"
-  },
-  "light beige": {
-   "пояснення": "pale beige, oatmeal, light sand, nude-cream, champagne",
-   "uk": "світло-бежевий",
-   "lab": [83, 3, 13],
-   "shade": "yellowish_gray"
-  },
-  "beige": {
-   "пояснення": "beige with no depth named, sand, stone, nude beige",
-   "uk": "бежевий",
-   "lab": [73, 4, 16],
-   "shade": "light_grayish_yellowish_brown"
-  },
-  "dark beige": {
-   "пояснення": "deep beige, beige-brown, dark sand",
-   "uk": "темно-бежевий",
-   "lab": [60, 6, 18],
-   "shade": "light_grayish_yellowish_brown"
-  },
-  "greige": {
-   "пояснення": "grey-beige, light taupe, mushroom",
-   "uk": "сіро-бежевий",
-   "lab": [68, 3, 9],
-   "shade": "light_brownish_gray"
-  },
-  "taupe": {
-   "пояснення": "grey-brown, warm taupe",
-   "uk": "сіро-коричневий",
-   "lab": [54, 5, 11],
-   "shade": "light_grayish_brown"
-  },
+  "white": {"пояснення": "pure white, bright white, optic white, snow", "uk": "білий", "lab": [95, 0, -1], "shade": "white"},
+  "off-white": {"пояснення": "milky, milk white, pearl white, cream-white, chalk", "uk": "молочний", "lab": [93, 0, 2], "shade": "yellowish_white"},
+  "cream": {"пояснення": "ivory, ecru, soft cream, vanilla, champagne-cream", "uk": "кремовий", "lab": [90, 1, 8], "shade": "yellowish_white"},
+  "light beige": {"пояснення": "pale beige, oatmeal, light sand, nude-cream, champagne", "uk": "світло-бежевий", "lab": [83, 3, 13], "shade": "yellowish_gray"},
+  "beige": {"пояснення": "beige with no depth named, sand, stone, nude beige", "uk": "бежевий", "lab": [73, 4, 16], "shade": "light_grayish_yellowish_brown"},
+  "dark beige": {"пояснення": "deep beige, beige-brown, dark sand", "uk": "темно-бежевий", "lab": [60, 6, 18], "shade": "light_grayish_yellowish_brown"},
+  "greige": {"пояснення": "grey-beige, light taupe, mushroom", "uk": "сіро-бежевий", "lab": [68, 3, 9], "shade": "light_brownish_gray"},
+  "taupe": {"пояснення": "grey-brown, warm taupe", "uk": "сіро-коричневий", "lab": [54, 5, 11], "shade": "light_grayish_brown"},
   "dark taupe": {"пояснення": "deep grey-brown", "uk": "темно-сіро-коричневий", "lab": [37, 5, 9], "shade": "grayish_brown"},
-  "camel": {
-   "пояснення": "tan, light caramel, camel-beige",
-   "uk": "світло-коричневий",
-   "lab": [62, 12, 27],
-   "shade": "light_yellowish_brown"
-  },
-  "caramel": {
-   "пояснення": "cognac, tan-brown, amber brown",
-   "uk": "карамельний",
-   "lab": [47, 20, 34],
-   "shade": "moderate_yellowish_brown"
-  },
-  "mocha": {
-   "пояснення": "latte, cappuccino, milk chocolate, light or soft brown, cocoa",
-   "uk": "кавовий",
-   "lab": [45, 10, 16],
-   "shade": "grayish_yellowish_brown"
-  },
-  "brown": {
-   "пояснення": "mid brown, medium brown, walnut, plain brown with no depth named",
-   "uk": "коричневий",
-   "lab": [35, 14, 17],
-   "shade": "moderate_brown"
-  },
-  "reddish brown": {
-   "пояснення": "mahogany, chestnut, red-brown",
-   "uk": "червоно-коричневий",
-   "lab": [31, 23, 19],
-   "shade": "moderate_reddish_brown"
-  },
-  "chocolate": {
-   "пояснення": "dark brown, deep brown, dark chocolate",
-   "uk": "шоколадний",
-   "lab": [23, 10, 9],
-   "shade": "dark_brown"
-  },
-  "espresso": {
-   "пояснення": "very dark brown, black-brown",
-   "uk": "темно-шоколадний",
-   "lab": [14, 5, 5],
-   "shade": "dark_grayish_brown"
-  },
-  "rust": {
-   "пояснення": "brick, terracotta, copper, burnt orange-brown",
-   "uk": "теракотовий",
-   "lab": [43, 36, 37],
-   "shade": "dark_reddish_orange"
-  },
-  "burnt orange": {
-   "пояснення": "dark orange",
-   "uk": "темно-помаранчевий",
-   "lab": [54, 42, 52],
-   "shade": "strong_reddish_orange"
-  },
-  "orange": {
-   "пояснення": "tangerine, bright orange",
-   "uk": "помаранчевий",
-   "lab": [66, 46, 70],
-   "shade": "strong_orange"
-  },
-  "peach": {
-   "пояснення": "apricot, light orange-pink",
-   "uk": "персиковий",
-   "lab": [83, 15, 20],
-   "shade": "light_yellowish_pink"
-  },
+  "camel": {"пояснення": "tan, light caramel, camel-beige", "uk": "світло-коричневий", "lab": [62, 12, 27], "shade": "light_yellowish_brown"},
+  "caramel": {"пояснення": "cognac, tan-brown, amber brown", "uk": "карамельний", "lab": [47, 20, 34], "shade": "moderate_yellowish_brown"},
+  "mocha": {"пояснення": "latte, cappuccino, milk chocolate, light or soft brown, cocoa", "uk": "кавовий", "lab": [45, 10, 16], "shade": "grayish_yellowish_brown"},
+  "brown": {"пояснення": "mid brown, medium brown, walnut, plain brown with no depth named", "uk": "коричневий", "lab": [35, 14, 17], "shade": "moderate_brown"},
+  "reddish brown": {"пояснення": "mahogany, chestnut, red-brown", "uk": "червоно-коричневий", "lab": [31, 23, 19], "shade": "moderate_reddish_brown"},
+  "chocolate": {"пояснення": "dark brown, deep brown, dark chocolate", "uk": "шоколадний", "lab": [23, 10, 9], "shade": "dark_brown"},
+  "espresso": {"пояснення": "very dark brown, black-brown", "uk": "темно-шоколадний", "lab": [14, 5, 5], "shade": "dark_grayish_brown"},
+  "rust": {"пояснення": "brick, terracotta, copper, burnt orange-brown", "uk": "теракотовий", "lab": [43, 36, 37], "shade": "dark_reddish_orange"},
+  "burnt orange": {"пояснення": "dark orange", "uk": "темно-помаранчевий", "lab": [54, 42, 52], "shade": "strong_reddish_orange"},
+  "orange": {"пояснення": "tangerine, bright orange", "uk": "помаранчевий", "lab": [66, 46, 70], "shade": "strong_orange"},
+  "peach": {"пояснення": "apricot, light orange-pink", "uk": "персиковий", "lab": [83, 15, 20], "shade": "light_yellowish_pink"},
   "coral": {"пояснення": "salmon, orange-pink", "uk": "кораловий", "lab": [66, 45, 30], "shade": "deep_yellowish_pink"},
   "yellow": {"пояснення": "bright yellow, sunflower", "uk": "жовтий", "lab": [86, 2, 70], "shade": "brilliant_yellow"},
-  "pale yellow": {
-   "пояснення": "butter, lemon sorbet, pastel yellow",
-   "uk": "блідо-жовтий",
-   "lab": [91, -3, 28],
-   "shade": "pale_yellow"
-  },
-  "lemon": {
-   "пояснення": "clear light yellow, lemon yellow",
-   "uk": "лимонний",
-   "lab": [88, -8, 52],
-   "shade": "light_greenish_yellow"
-  },
-  "neon yellow": {
-   "пояснення": "acid yellow, fluorescent yellow",
-   "uk": "кислотно-жовтий",
-   "lab": [92, -18, 85],
-   "shade": "brilliant_greenish_yellow"
-  },
+  "pale yellow": {"пояснення": "butter, lemon sorbet, pastel yellow", "uk": "блідо-жовтий", "lab": [91, -3, 28], "shade": "pale_yellow"},
+  "lemon": {"пояснення": "clear light yellow, lemon yellow", "uk": "лимонний", "lab": [88, -8, 52], "shade": "light_greenish_yellow"},
+  "neon yellow": {"пояснення": "acid yellow, fluorescent yellow", "uk": "кислотно-жовтий", "lab": [92, -18, 85], "shade": "brilliant_greenish_yellow"},
   "mustard": {"пояснення": "ochre, dark yellow", "uk": "гірчичний", "lab": [66, 12, 57], "shade": "dark_orange_yellow"},
   "gold": {"пояснення": "gold tone, golden metal", "uk": "золотистий", "lab": [72, 5, 40], "shade": "moderate_yellow"},
-  "rose gold": {
-   "пояснення": "rose-gold tone, pinkish gold metal",
-   "uk": "рожево-золотистий",
-   "lab": [74, 15, 17],
-   "shade": "moderate_yellowish_pink"
-  },
-  "silver": {
-   "пояснення": "silver tone, steel or chrome metal",
-   "uk": "сріблястий",
-   "lab": [78, 0, 1],
-   "shade": "light_gray"
-  },
-  "bright red": {
-   "пояснення": "red, scarlet, vivid red, plain red with no depth named",
-   "uk": "червоний",
-   "lab": [45, 67, 43],
-   "shade": "strong_red"
-  },
-  "orange-red": {
-   "пояснення": "coral-red, tomato, red with orange in it",
-   "uk": "червоно-помаранчевий",
-   "lab": [55, 60, 48],
-   "shade": "vivid_reddish_orange"
-  },
+  "rose gold": {"пояснення": "rose-gold tone, pinkish gold metal", "uk": "рожево-золотистий", "lab": [74, 15, 17], "shade": "moderate_yellowish_pink"},
+  "silver": {"пояснення": "silver tone, steel or chrome metal", "uk": "сріблястий", "lab": [78, 0, 1], "shade": "light_gray"},
+  "bright red": {"пояснення": "red, scarlet, vivid red, plain red with no depth named", "uk": "червоний", "lab": [45, 67, 43], "shade": "strong_red"},
+  "orange-red": {"пояснення": "coral-red, tomato, red with orange in it", "uk": "червоно-помаранчевий", "lab": [55, 60, 48], "shade": "vivid_reddish_orange"},
   "deep red": {"пояснення": "dark red, crimson, cherry", "uk": "темно-червоний", "lab": [33, 50, 25], "shade": "deep_red"},
-  "burgundy": {
-   "пояснення": "wine, bordeaux, oxblood, marsala, maroon",
-   "uk": "бордовий",
-   "lab": [22, 27, 8],
-   "shade": "dark_red"
-  },
+  "burgundy": {"пояснення": "wine, bordeaux, oxblood, marsala, maroon", "uk": "бордовий", "lab": [22, 27, 8], "shade": "dark_red"},
   "raspberry": {"пояснення": "deep pink-red, berry", "uk": "малиновий", "lab": [40, 55, 12], "shade": "strong_purplish_red"},
-  "fuchsia": {
-   "пояснення": "magenta, cyclamen, purple-pink",
-   "uk": "фуксієвий",
-   "lab": [48, 70, -10],
-   "shade": "vivid_purplish_red"
-  },
-  "hot pink": {
-   "пояснення": "bright pink, vivid pink, neon pink",
-   "uk": "яскраво-рожевий",
-   "lab": [65, 56, -4],
-   "shade": "deep_purplish_pink"
-  },
-  "pink": {
-   "пояснення": "mid pink, bubblegum, candy pink, plain pink with no depth named",
-   "uk": "рожевий",
-   "lab": [76, 28, 0],
-   "shade": "moderate_purplish_pink"
-  },
-  "pale pink": {
-   "пояснення": "light pink, baby pink, soft pink, blush",
-   "uk": "блідо-рожевий",
-   "lab": [85, 12, 2],
-   "shade": "pale_purplish_pink"
-  },
+  "fuchsia": {"пояснення": "magenta, cyclamen, purple-pink", "uk": "фуксієвий", "lab": [48, 70, -10], "shade": "vivid_purplish_red"},
+  "hot pink": {"пояснення": "bright pink, vivid pink, neon pink", "uk": "яскраво-рожевий", "lab": [65, 56, -4], "shade": "deep_purplish_pink"},
+  "pink": {"пояснення": "mid pink, bubblegum, candy pink, plain pink with no depth named", "uk": "рожевий", "lab": [76, 28, 0], "shade": "moderate_purplish_pink"},
+  "pale pink": {"пояснення": "light pink, baby pink, soft pink, blush", "uk": "блідо-рожевий", "lab": [85, 12, 2], "shade": "pale_purplish_pink"},
   "powder pink": {"пояснення": "nude pink, pink-beige, powder", "uk": "пудровий", "lab": [82, 9, 8], "shade": "pale_pink"},
-  "dusty rose": {
-   "пояснення": "dusty pink, muted pink, old rose",
-   "uk": "попелясто-рожевий",
-   "lab": [68, 20, 7],
-   "shade": "moderate_pink"
-  },
-  "mauve": {
-   "пояснення": "dusty purple-pink, grey-pink",
-   "uk": "сіро-рожевий",
-   "lab": [60, 16, -1],
-   "shade": "light_grayish_purplish_red"
-  },
+  "dusty rose": {"пояснення": "dusty pink, muted pink, old rose", "uk": "попелясто-рожевий", "lab": [68, 20, 7], "shade": "moderate_pink"},
+  "mauve": {"пояснення": "dusty purple-pink, grey-pink", "uk": "сіро-рожевий", "lab": [60, 16, -1], "shade": "light_grayish_purplish_red"},
   "lilac": {"пояснення": "lavender, light purple", "uk": "ліловий", "lab": [75, 14, -17], "shade": "very_light_purple"},
   "purple": {"пояснення": "violet, bright purple", "uk": "фіолетовий", "lab": [40, 38, -38], "shade": "strong_violet"},
-  "plum": {
-   "пояснення": "aubergine, dark purple, eggplant",
-   "uk": "сливовий",
-   "lab": [25, 24, -8],
-   "shade": "dark_reddish_purple"
-  },
-  "ice blue": {
-   "пояснення": "very pale blue, blue-white",
-   "uk": "льодово-блакитний",
-   "lab": [90, -3, -5],
-   "shade": "very_pale_blue"
-  },
-  "light blue": {
-   "пояснення": "sky blue, baby blue, powder blue, pastel blue",
-   "uk": "блакитний",
-   "lab": [78, -4, -16],
-   "shade": "very_pale_blue"
-  },
+  "plum": {"пояснення": "aubergine, dark purple, eggplant", "uk": "сливовий", "lab": [25, 24, -8], "shade": "dark_reddish_purple"},
+  "ice blue": {"пояснення": "very pale blue, blue-white", "uk": "льодово-блакитний", "lab": [90, -3, -5], "shade": "very_pale_blue"},
+  "light blue": {"пояснення": "sky blue, baby blue, powder blue, pastel blue", "uk": "блакитний", "lab": [78, -4, -16], "shade": "very_pale_blue"},
   "periwinkle": {"пояснення": "cornflower, lavender blue", "uk": "барвінковий", "lab": [66, 3, -29], "shade": "light_blue"},
-  "blue": {
-   "пояснення": "mid blue, plain blue with no depth named",
-   "uk": "синій",
-   "lab": [50, 2, -35],
-   "shade": "moderate_blue"
-  },
-  "cobalt": {
-   "пояснення": "royal blue, electric blue, vivid blue",
-   "uk": "яскраво-синій",
-   "lab": [31, 18, -52],
-   "shade": "strong_purplish_blue"
-  },
-  "dusty blue": {
-   "пояснення": "steel blue, muted blue, grey-toned blue",
-   "uk": "сіро-блакитний",
-   "lab": [58, -4, -15],
-   "shade": "pale_blue"
-  },
-  "light denim": {
-   "пояснення": "light blue denim, pale wash",
-   "uk": "світло-джинсовий",
-   "lab": [69, -2, -13],
-   "shade": "pale_blue"
-  },
-  "mid denim": {
-   "пояснення": "mid blue denim, medium indigo wash",
-   "uk": "джинсовий",
-   "lab": [42, 0, -22],
-   "shade": "moderate_blue"
-  },
+  "blue": {"пояснення": "mid blue, plain blue with no depth named", "uk": "синій", "lab": [50, 2, -35], "shade": "moderate_blue"},
+  "cobalt": {"пояснення": "royal blue, electric blue, vivid blue", "uk": "яскраво-синій", "lab": [31, 18, -52], "shade": "strong_purplish_blue"},
+  "dusty blue": {"пояснення": "steel blue, muted blue, grey-toned blue", "uk": "сіро-блакитний", "lab": [58, -4, -15], "shade": "pale_blue"},
+  "light denim": {"пояснення": "light blue denim, pale wash", "uk": "світло-джинсовий", "lab": [69, -2, -13], "shade": "pale_blue"},
+  "mid denim": {"пояснення": "mid blue denim, medium indigo wash", "uk": "джинсовий", "lab": [42, 0, -22], "shade": "moderate_blue"},
   "dark denim": {"пояснення": "dark indigo, raw denim", "uk": "темно-джинсовий", "lab": [20, 2, -14], "shade": "dark_blue"},
-  "navy": {
-   "пояснення": "dark blue, midnight, deep navy",
-   "uk": "темно-синій",
-   "lab": [14, 3, -10],
-   "shade": "dark_blue"
-  },
-  "teal": {
-   "пояснення": "petrol, dark blue-green",
-   "uk": "темно-бірюзовий",
-   "lab": [33, -19, -13],
-   "shade": "dark_greenish_blue"
-  },
-  "turquoise": {
-   "пояснення": "bright blue-green, bright turquoise",
-   "uk": "бірюзовий",
-   "lab": [66, -34, -17],
-   "shade": "brilliant_greenish_blue"
-  },
-  "aqua": {
-   "пояснення": "pale aqua, light turquoise, pale blue-green",
-   "uk": "світло-бірюзовий",
-   "lab": [84, -18, -9],
-   "shade": "very_light_greenish_blue"
-  },
+  "navy": {"пояснення": "dark blue, midnight, deep navy", "uk": "темно-синій", "lab": [14, 3, -10], "shade": "dark_blue"},
+  "teal": {"пояснення": "petrol, dark blue-green", "uk": "темно-бірюзовий", "lab": [33, -19, -13], "shade": "dark_greenish_blue"},
+  "turquoise": {"пояснення": "bright blue-green, bright turquoise", "uk": "бірюзовий", "lab": [66, -34, -17], "shade": "brilliant_greenish_blue"},
+  "aqua": {"пояснення": "pale aqua, light turquoise, pale blue-green", "uk": "світло-бірюзовий", "lab": [84, -18, -9], "shade": "very_light_greenish_blue"},
   "mint": {"пояснення": "pale mint, light aqua-green", "uk": "м'ятний", "lab": [87, -13, 4], "shade": "very_pale_green"},
-  "sage": {
-   "пояснення": "grey-green, muted green, pistachio grey",
-   "uk": "шавлієвий",
-   "lab": [68, -9, 11],
-   "shade": "grayish_yellow_green"
-  },
+  "sage": {"пояснення": "grey-green, muted green, pistachio grey", "uk": "шавлієвий", "lab": [68, -9, 11], "shade": "grayish_yellow_green"},
   "olive": {"пояснення": "olive green, moss", "uk": "оливковий", "lab": [42, -5, 20], "shade": "grayish_olive"},
-  "khaki": {
-   "пояснення": "light olive, khaki-beige, military green-brown",
-   "uk": "хакі",
-   "lab": [56, -1, 20],
-   "shade": "light_grayish_olive"
-  },
-  "dark olive": {
-   "пояснення": "deep olive, dark khaki",
-   "uk": "темно-оливковий",
-   "lab": [29, -3, 12],
-   "shade": "grayish_olive"
-  },
-  "lime": {
-   "пояснення": "yellow-green, pistachio, bright light green",
-   "uk": "салатовий",
-   "lab": [78, -25, 48],
-   "shade": "brilliant_yellow_green"
-  },
-  "green": {
-   "пояснення": "mid green, grass, plain green with no depth named",
-   "uk": "зелений",
-   "lab": [52, -38, 22],
-   "shade": "strong_yellowish_green"
-  },
-  "bright green": {
-   "пояснення": "kelly green, vivid or saturated green, neon green",
-   "uk": "яскраво-зелений",
-   "lab": [57, -55, 37],
-   "shade": "strong_yellowish_green"
-  },
-  "emerald": {
-   "пояснення": "jewel green, deep bright green",
-   "uk": "смарагдовий",
-   "lab": [38, -32, 9],
-   "shade": "dark_yellowish_green"
-  },
+  "khaki": {"пояснення": "light olive, khaki-beige, military green-brown", "uk": "хакі", "lab": [56, -1, 20], "shade": "light_grayish_olive"},
+  "dark olive": {"пояснення": "deep olive, dark khaki", "uk": "темно-оливковий", "lab": [29, -3, 12], "shade": "grayish_olive"},
+  "lime": {"пояснення": "yellow-green, pistachio, bright light green", "uk": "салатовий", "lab": [78, -25, 48], "shade": "brilliant_yellow_green"},
+  "green": {"пояснення": "mid green, grass, plain green with no depth named", "uk": "зелений", "lab": [52, -38, 22], "shade": "strong_yellowish_green"},
+  "bright green": {"пояснення": "kelly green, vivid or saturated green, neon green", "uk": "яскраво-зелений", "lab": [57, -55, 37], "shade": "strong_yellowish_green"},
+  "emerald": {"пояснення": "jewel green, deep bright green", "uk": "смарагдовий", "lab": [38, -32, 9], "shade": "dark_yellowish_green"},
   "dark green": {"пояснення": "forest, bottle green, pine", "uk": "темно-зелений", "lab": [27, -15, 6], "shade": "dark_green"}
- },
- "місця_кольору": {"body": "ground", "pattern": "motif", "trim": "trim", "metal": "hardware"}
+ }
 }
