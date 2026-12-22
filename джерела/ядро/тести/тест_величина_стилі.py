@@ -55,6 +55,9 @@ class Стилі(unittest.TestCase):
         self.assertIsNotNone(self._вирок(речі)[0])
         self.assertEqual(self._вирок(речі, _день(погода="frost")), (None, False))
         self.assertEqual(self._вирок(речі, _день(опади="rain")), (None, False))
+        for вид, сварка in (("ankle_boots", False), ("sneakers", True)):
+            взуті = (*речі[1:3], _р("в", "верх", "classic"), _р("т", "взуття", "gorpcore", kind=вид))
+            self.assertEqual(self._вирок(взуті, _день(погода="cold"))[0] is not None, сварка, вид)
 
     def test_не_знає_коли_другу_річ_дав_би_лише_непевний_запис(self):
         for річ in (_р("с", "сумка"), _р("с", "сумка", "gorpcore", довіра="low")):
