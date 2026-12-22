@@ -821,8 +821,22 @@ const пнг = байтів => {
   }
 
   console.log("5. СТЕЛІ");
-  в = await зап({model:"claude-sonnet-5", messages:[{role:"user", content:"x".repeat(400001)}]});
-  тест("запит понад стелю входу → 413", в.status === 413, в.status);
+  /* розмір — `JSON.stringify(messages).length`, тож обгортку повідомлення віднімаємо */
+  const запитНа = n => { const порожнє = JSON.stringify([{role:"user", content:""}]).length;
+    return {model:"claude-sonnet-5", messages:[{role:"user", content:"x".repeat(n - порожнє)}]}; };
+  відповідач = () => new Response(JSON.stringify({content:[{type:"text", text:"ок"}], stop_reason:"end_turn",
+      usage:{input_tokens:5, output_tokens:1}}), {status:200});
+  for (const n of [480000, 600000]){
+    const до = вихідні.length;
+    в = await зап(запитНа(n));
+    тест("запит на " + n + " симв доходить до провайдера", в.status === 200 && вихідні.length > до, в.status);
+  }
+  const доВідмови = вихідні.length;
+  в = await зап(запитНа(600001));
+  тест("запит понад 600000 симв → 413, до провайдера не йде",
+       в.status === 413 && /600001 .*600000/.test(await в.text()) && вихідні.length === доВідмови, в.status);
+  в = await М.fetch(new Request("https://w.workers.dev/", {method:"GET"}), env);
+  тест("сторінка мосту називає його межу", /приймає цей міст: 600000 знаків/.test(await в.text()), в.status);
   в = await зап({model:"claude-sonnet-5", messages:[]}, {});
   const env3 = {...env}; delete env3.ANTHROPIC_API_KEY;
   в = await М.fetch(new Request("https://w.workers.dev/", {method:"POST",
