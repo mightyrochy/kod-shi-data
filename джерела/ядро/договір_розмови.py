@@ -10,7 +10,7 @@ from pathlib import Path
 
 from внутрішня_мова import ПОТРЕБИ
 from .драбина import ДРАБИНА, ГІЛКИ, ЩАБЛІ
-from .читач import ЦІЛЕ, ПОЛЯ, Межа, Хибне
+from .читач import ЦІЛЕ, ПОЛЯ, БезПропусків, Межа, Хибне
 
 
 with Path(__file__).with_name("дані").joinpath("ситуація_v1.json").open(encoding="utf-8") as _файл:
@@ -190,6 +190,9 @@ _ПОЛЯ = {
     "wishes": _список(_обʼєкт({"record": _ЗАПИС, "words": _СЛОВА}, "record", "words")),
     "named_items": _список(_обʼєкт({"record": _ЗАПИС, "name_words": _СЛОВА, "call_words": _СЛОВА, "shop_words": _СЛОВА,
                                     "colour": _перелік(_РІЧ["color_name"]), "hers": _перелік(_РІЧ["hers"]),
+                                    "item": _рядок(description="The id of the exact thing she means, from "
+                                                               "situation_so_far.items_from_photos, found_items, "
+                                                               "looks_on_screen or an item already recorded"),
                                     "words": _СЛОВА}, "words")),
     "story_ended": _список({"type": "integer", "minimum": 1}),
     "story": _список(_обʼєкт({"text": _рядок(maxLength=400, description="One short English sentence"),
@@ -198,7 +201,9 @@ _ПОЛЯ = {
 
 # Річ, яку вона називає лише в питанні («а бежевий тренч мені пасуватиме?»): її записує модель у самому виклику
 # інструмента (`conversation_tools`, `judge_item.item`) тією самою формою, що названа річ дня, але в день вона не йде.
-РІЧ_З_ЇЇ_СЛІВ = _ПОЛЯ["named_items"]["items"]
+# Посилання `item` там нема: річ із фото, пошуку й екрана цей інструмент бере своїми аргументами.
+РІЧ_З_ЇЇ_СЛІВ = {**_ПОЛЯ["named_items"]["items"],
+                 "properties": {к: в for к, в in _ПОЛЯ["named_items"]["items"]["properties"].items() if к != "item"}}
 
 
 def вимоги_коментаря():
@@ -214,6 +219,9 @@ def схема(інструменти=None):
     for варіант in виклик.get("oneOf", ()):
         опис = варіант["properties"]
         аргументи = опис["args"]
+        if інструменти.get("палітра_підготовлена") and опис["name"].get("const") == "set_palette":
+            аргументи = БезПропусків(аргументи)  # ряд уже перед моделлю: нова підготовка — хибний виклик, а не журнал
+            опис = {**опис, "args": аргументи}
         обовʼязкові = ["name", "args"] if аргументи.get("required") else ["name"]
         варіанти.append(_обʼєкт(опис, *обовʼязкові))
     наміри = [_обʼєкт({"intent": {"const": "not_requested"}}, "intent")]
