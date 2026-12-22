@@ -48,6 +48,25 @@ class Основа(unittest.TestCase):
         return знайдені[0] if знайдені else None
 
 
+class РодиниКольору(Основа):
+    ТРИ = tuple(_річ(м, к) for м, к in (("верх", "grayish_red"), ("низ", "grayish_blue"), ("сумка", "grayish_green")))
+
+    def test_понад_три_родини_підказка(self):
+        """K-COMP-03: «≤3 colour families, neutrals counted softly»."""
+        жовта = _річ("взуття", "vivid_yellow")
+        код, факти, іди, особливе = self.заява(self.міряти(*self.ТРИ, жовта), б.РОДИНИ)
+        self.assertEqual((факти, іди), ({"families": ["red", "blue", "green", "yellow"]},
+                                        ("верх", "низ", "сумка", "взуття")))
+        self.assertIn(код, б.ПІДКАЗКИ)
+        for назва, речі, день in (
+                ("три родини", self.ТРИ, None),
+                ("нейтраль не родина", (*self.ТРИ, _річ("взуття", "black")), None),
+                ("та сама родина", (*self.ТРИ, _річ("взуття", "vivid_red")), None),
+                ("колор-блок просила вона", (*self.ТРИ, жовта), _день(просила="колор_блок"))):
+            with self.subTest(назва):
+                self.assertIsNone(self.заява(self.міряти(*речі, день=день), б.РОДИНИ))
+
+
 class ГучніРечі(Основа):
     def стан(self, *речі, **к):
         вимір = self.міряти(*речі, **к)

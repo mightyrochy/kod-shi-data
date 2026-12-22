@@ -4951,8 +4951,11 @@ console.log(JSON.stringify(результат));
         її = рука_4.факти[рука_4.адреси_речей["о1"]]
         self.assertEqual((її["label"], її["forms"]["з"], "details" in її), ("сорочка", "сорочку", False), її)
         self.assertEqual(рука_4.мусить_у_тексті, [рука_4.адреси_речей["о1"]])
-        піджак, = (ф for ф in рука_4.факти.values() if ф.get("label") == "Suit blazer")
-        self.assertEqual(піджак["details"], "tailored straight cut, wool twill")
+        піджак, = (н for н, ф in рука_4.факти.items() if ф.get("label") == "Suit blazer")
+        # опис вигаданої речі — окремий факт вигляду (#6412)
+        self.assertEqual([ф["value"] for ф in рука_4.факти.values()
+                          if ф.get("field") == "details" and ф.get("items") == [піджак]],
+                         ["tailored straight cut, wool twill"])
 
     def _межа_чотирьох_речей(self):
         """Межа запиту картки на чотирьох рядках каталогу прогону з їхніми записами (вада 11, вада 14)."""
@@ -6498,12 +6501,16 @@ class Ядро_ПоляФормиВСитуації(unittest.TestCase):
     def test_макіяж_доходить_до_стилістки(self):
         """Дошка 17714: плитка макіяжу доходила до суду (K-MUA-01), а запит складання з нею й без неї різнився лише
         `version_of_day` (проба доставки плитки, #5588). R-MUA-04 — «дати їх до оцінки стилістці»: рівень і колір губ
-        стоять у `case` запиту складання, решта запиту та сама."""
+        стоять у `case` запиту складання, а насичені губи додають ще слово R-MUA-04; решта запиту та сама."""
         база, макіяж = self.запити[None], self.запити["макіяж"]
         self.assertEqual(база["case"]["makeup"], "not_said")
         self.assertEqual(макіяж["case"]["makeup"]["value"], {"level": "noticeable", "lips": "#b0203a"})
-        self.assertEqual({к: в for к, в in макіяж.items() if к not in ("case", "version_of_day")},
-                         {к: в for к, в in база.items() if к not in ("case", "version_of_day")})
+        окремо = ("case", "version_of_day", "style_rules")
+        self.assertEqual({к: в for к, в in макіяж.items() if к not in окремо},
+                         {к: в for к, в in база.items() if к not in окремо})
+        self.assertNotIn("R-MUA-04", [п["id"] for п in база["style_rules"]])
+        self.assertIn("R-MUA-04", [п["id"] for п in макіяж["style_rules"]])
+        self.assertEqual([п for п in макіяж["style_rules"] if п["id"] != "R-MUA-04"], база["style_rules"])
         self.assertEqual({к: в for к, в in макіяж["case"].items() if к != "makeup"},
                          {к: в for к, в in база["case"].items() if к != "makeup"})
 
