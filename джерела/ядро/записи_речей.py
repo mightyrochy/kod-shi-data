@@ -40,6 +40,26 @@ def _доповнити_плечі(записи, відповіді):
             _плечі(ч, поля, відповіді)
 
 
+def _відкрити_плечі(записи, відповіді):
+    """Крій, що лишає плечі голими, — за прочитаним описом речі (відбиток опису → код): кодувальник ставив `sleeveless` і
+    бандо, і тонким бретелям, а форму «спущені плечі» чи «халтер» губив за коміром. Виправляє лише верх тіла без рукава."""
+    for р in записи.values():
+        опис = р.get("опис")
+        if not isinstance(опис, str):
+            continue
+        коди = відповіді.get(hashlib.sha256(опис.encode()).hexdigest())
+        if not коди:
+            continue
+        склад = р["код"].get("parts")
+        for код in (р["код"], *(склад if isinstance(склад, list) else ())):
+            if код.get("sleeve_length") != "sleeveless":
+                continue
+            if "sleeve_length" in коди:
+                код["sleeve_length"] = коди["sleeve_length"]
+            elif isinstance(код.get("neckline"), dict):
+                код["neckline"] = {**код["neckline"], "shape": коди["neckline.shape"]}
+
+
 def _ід_рядка(байти):
     """Ід речі з початку рядка, решту якого не прочитати; не вийшло — None."""
     try:
@@ -84,9 +104,10 @@ def записи():
                     print(f"архів записів: {ід or f'рядок {номер}'} — {чому}", file=sys.stderr)
                 else:
                     усі[ід] = запис_речі
-            шлях = Path(__file__).with_name("дані") / "плечові_шви.json"
-            with шлях.open(encoding="utf-8") as файл:
-                _доповнити_плечі(усі, json.load(файл))
+            for назва, доповнити in (("плечові_шви", _доповнити_плечі), ("відкриті_плечі", _відкрити_плечі)):
+                шлях = Path(__file__).with_name("дані") / f"{назва}.json"
+                with шлях.open(encoding="utf-8") as файл:
+                    доповнити(усі, json.load(файл))
             _ЗАПИСИ = усі
         else:
             _ЗАПИСИ = {}

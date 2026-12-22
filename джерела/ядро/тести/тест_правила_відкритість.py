@@ -2,7 +2,7 @@
 Без мовної моделі: Ситуація складена з полів, речі — записи з кодом."""
 import unittest
 
-from ядро import під_день, пул
+from ядро import записи_речей, під_день, пул
 from ядро.поняття import Етап, Факт, НазванаРіч, Ситуація
 from ядро.правила_речі import відкритість as в, М_ЯКІ
 from ядро.правила_речі.основа import НЕ, ТАК, склади
@@ -101,6 +101,29 @@ class Зони(unittest.TestCase):
         self.assertEqual(в.відкриті_зони(комплект), ("legs", "decollete"))
         для = _ситуація(Етап(уривок="в офісі", частина_дня="day", місце="office"), подія="work")
         self.assertEqual(_вирок(комплект, для)[:2], (НЕ, ПРИЧИНА))
+
+
+class ЗаписиКаталогу(unittest.TestCase):
+    """Справжні записи: голі плечі — від крою (бандо, тонкі бретелі, халтер, спущені), а не від самого «без рукава»."""
+
+    @staticmethod
+    def _зони(ід):
+        запис_ = записи_речей.записи()[ід]
+        return в.відкриті_зони(читати({"id": ід, "слот": запис_["місце"], "мітки_речі": запис_}))
+
+    def test_бандо_й_тонкі_бретелі_з_вирізом_дві_зони(self):
+        for ід in ("ж-00387@cooshwear.com", "ж-00178@likeangel.com.ua", "ж-00159@diadia.ua", "ж-00254@vilni.store"):
+            with self.subTest(ід):
+                self.assertEqual(self._зони(ід), ("decollete", "shoulders_back"))
+
+    def test_халтер_і_спущені_плечі_за_описом(self):
+        self.assertEqual(self._зони("ж53-bb3fe972200f7280e90e@twice.com.ua"), ("legs", "shoulders_back"))
+        self.assertEqual(self._зони("ж-15102@wearme.ua"), ("decollete", "shoulders_back"))
+
+    def test_закрита_річ_без_рукава_плечей_не_відкриває(self):
+        for ід in ("ж-07091@feelyou.com.ua", "ж-11278@theoriginals.com.ua", "ж-14863@wearme.ua"):
+            with self.subTest(ід):
+                self.assertNotIn("shoulders_back", self._зони(ід))
 
 
 class День(unittest.TestCase):
