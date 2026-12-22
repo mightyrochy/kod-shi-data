@@ -302,7 +302,8 @@ from ядро.слова_правил.розмова import ТЕМИ as _ТЕМ�
             "found_items": {"вхід": "знайдене", "поля": {"id": "ід", "name": "назва", "price": "ціна", "shop": "крамниця",
                                                              "colour": "hue", "hers": "її"},
                             "опис": "shop items on cards in the chat: the last catalogue search (ids are the numbers of "
-                                    "its result), the items your advice named (ids p1, p2 …) and the items she attached "
+                                    "its result), the items your advice named and those of the searches before the last "
+                                    "one (ids p1, p2 …, the same as in result of that message) and the items she attached "
                                     "to her messages (ids a1, a2 …; hers — she already has it)"},
             "palette_options": {"вхід": "палітра", "поля": {"id": "ід", "part": "частина", "name": "мітка",
                                                              "advised": "радимо", "chosen": "обрано"},
