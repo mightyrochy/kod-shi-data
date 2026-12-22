@@ -7,7 +7,8 @@ from unittest.mock import patch
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 
-from оцінка_образу import виправити_речі, суд as оцінити
+from оцінка_образу import суд as оцінити
+from ядро.образ_з_фото import виправити_речі
 from річ_з_фото import ганяти
 from ядро import суд
 from ядро.поняття import Вирок, Заява, Збій, Ситуація
