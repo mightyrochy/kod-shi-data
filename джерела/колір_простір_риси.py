@@ -29,8 +29,8 @@ VALUE_REL, `dominant_axis`, `density`, `підтон_риси`, `поля_рис
 (1535–1546); коментар про другий вхід (лабораторія), `brief`, `feature_votes`
 (1655–1701). Коментарі-провенанси переїхали разом із кодом.
 
-РЕБРА. Імпортує `колір_простір_реєстр` (REGISTRY, `tier`), `колір_простір_перетворення`
-(`lch`, `hx`, `soft`), `колір_простір_стеля` (`c_max`), `колір_простір_шкіра`
+РЕБРА. Імпортує `колір_простір_реєстр` (REGISTRY, `tier`), `ядро.вимір_кольору`
+(`lch`, `hx`, `soft`, `c_max`), `колір_простір_шкіра`
 (`describe`, `skin_pos`, `hair_photo_uncertainty`, ACHROMATIC_C, якір підтону,
 `вісь_підтону_двостороння`) і `колір_простір_надійність` (`reliability`, MIN_TO_EMIT,
 `gate_conclusions`, `extraction_sanity`); `face_contrast` — ліниво всередині
@@ -40,8 +40,8 @@ from колір_тон import (RELATIONS, _КОЛО, _лінійно, у_кол�
     з_кола_художника, зсув_на_колі, доповнення, тепло, центри_відношення,
     дуга_кола, arc, in_arc, перетин_дуг, кругова_скв)
 from колір_простір_реєстр import REGISTRY, tier
-from колір_простір_перетворення import lch, hx, soft
-from колір_простір_стеля import c_max
+from ядро.вимір_кольору import lch, hx, soft
+from ядро.вимір_кольору import c_max
 from колір_простір_шкіра import (describe, skin_pos, hair_photo_uncertainty, ACHROMATIC_C,
     ЦЕНТР_ПІДТОНУ, РОЗКИД_ПІДТОНУ, МЕЖА_КЛАСУ_ПІДТОНУ, вісь_підтону_двостороння)
 from колір_простір_надійність import (ДЖЕРЕЛО_ФОТО_ТИПОВЕ, ДЖЕРЕЛО_ПРОТОКОЛ, reliability, MIN_TO_EMIT,
