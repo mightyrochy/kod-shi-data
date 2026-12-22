@@ -5106,6 +5106,15 @@ async function звіритиРедакціюВидалення(){
         for (const ім of ["clientHeight", "scrollHeight", "scrollTop"]) delete лист[ім];
         w.eval("показатиРозмову()"); await пауза(100);
       }
+      /* #6864: «чого бракує в шафі?» — розмова дістає список «Мої речі»; не прочитано — null, а не порожня шафа */
+      const читатиСвої = w.Rack.ownThings;
+      const шафа = (await w.eval("екранРозмовиЯдраП")()).гардероб;
+      w.Rack.ownThings = async () => { throw new Error("проба"); };
+      const безШафи = (await w.eval("екранРозмовиЯдраП")()).гардероб;
+      w.Rack.ownThings = читатиСвої;
+      тест("Список «Мої речі» йде в розмову назвою й кодами; не прочитаний — невідомий",
+           Array.isArray(шафа) && шафа.every(р => "name" in р && !("photo" in р) && !("image" in р)) && безШафи === null,
+           [шафа, безШафи]);
       /* #6618: судові (`judge_item.found_items`) йде перелік лише ОСТАННЬОГО пошуку */
       const знайдене = async () => (await w.eval("екранРозмовиЯдраП")()).знайдене.map(в => [в.ід, в.річ]);
       const післяПошуку = await знайдене(), чат = w.eval("ЧАТ_П");

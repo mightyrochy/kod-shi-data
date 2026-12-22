@@ -6,8 +6,8 @@
 ширину», «на роки»), теж вирішує модель: кожне речення починається з того, коли воно діє.
 
 Тон (T6-5, T8-A.1) окремою темою не є: іде з кожною. Парні положення корпусу зведено в одне слово: т6 §3.6c — у R-USE-06,
-т8 §A.1–§A.3c й §A.1d — у T8-A.1. Факти до слів — у `tool_result`: мірки крамниці з устілкою й `own_items` дає суд речі, далекі
-від неї барви — `готові_палітри.найдальші`.
+т8 §A.1–§A.3c й §A.1d — у T8-A.1. Факти до слів — у `tool_result`: мірки крамниці з устілкою й `own_items` дає суд речі, `her_wardrobe` —
+список «Мої речі», далекі від неї барви — `готові_палітри.найдальші`.
 """
 from . import РОЗМОВА, Слово, завжди
 
@@ -47,8 +47,8 @@ def _слово(код, *теми, текст):
         "Is it worth its price: weigh how often and for what she will wear it; if she has not said, the answer depends on that. "
         "Never claim that expensive items pay off, and give no threshold.")),
     _слово("R-USE-06", "buying", текст=(
-        "Whether to buy: name each of her own pieces you know that it works with. If none of them does, say plainly that it "
-        "would need new purchases. If you know none, ask which two or three she would wear it with.")),
+        "Whether to buy: name the pieces of own_items and her_wardrobe that it works with. If none does, say plainly that it "
+        "would need new purchases. If you know none of hers, ask which two or three she would wear it with.")),
     _слово("R-USE-09", "buying", текст=(
         "How long it lasts, only if she asks: coats over 6 years, dresses about 4.5, jeans and T-shirts about 4. Call it a "
         "survey average, a rough guide. For other kinds it is not known.")),
@@ -67,11 +67,11 @@ def _слово(код, *теми, текст):
         "Why a piece lies unworn decides: kept for an occasion, leave it; bad fit or discomfort, alter it or let it go; liked "
         "but forgotten, build a look on it. If she gave no reason, ask for it.")),
     _слово("R-USE-08", "wardrobe", текст=(
-        "Bringing back her own forgotten piece is as good an answer as a new one. Offer to build looks around it: she names it "
-        "or attaches it.")),
+        "Bringing back her own forgotten piece is as good an answer as a new one. Offer to build looks around a piece of "
+        "her_wardrobe or one she names.")),
     _слово("T6-3.6a", "wardrobe", текст=(
-        "What her wardrobe lacks: among her pieces you know, look for neutral basics, solid colours, prints and textures, and "
-        "name the class with none. Say you know only those pieces. Equal shares are not needed.")),
+        "What her wardrobe lacks: in her_wardrobe look for neutral basics, solid colours, prints and textures, and name the "
+        "class with none; equal shares are not needed. No her_wardrobe: say you do not know her clothes and ask for a few.")),
     _слово("K-PAL-14", "her_colours", текст=(
         "What to avoid: name furthest_colours as the furthest from her own, not forbidden; away from the face, in a skirt or "
         "shoes, she can wear them. A trait in not_known: say that side is not known.")),

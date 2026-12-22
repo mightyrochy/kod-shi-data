@@ -23,6 +23,7 @@ import re
 import slots as _СЛОТИ
 from ядро.договір_розмови import РІЧ_З_ЇЇ_СЛІВ as _РІЧ_З_ЇЇ_СЛІВ
 from ядро.пошук_покупки import ПАРАМЕТРИ as ПАРАМЕТРИ_ПОШУКУ
+from ядро.слова_правил.розмова import ТЕМИ as _ТЕМИ_ПИТАННЯ
 
 ІНСТРУМЕНТИ = {
     "open_screen": {
@@ -161,7 +162,7 @@ from ядро.пошук_покупки import ПАРАМЕТРИ as ПАРАМ�
         "для_моделі": "reads the item from her photos, from her words or from her screen and judges it for her body, "
                       "colouring and, when asked, her day",
         "коли": "she asks about a particular item: how it suits her, its colour or cut, whether or which to buy, "
-                "what to wear it with",
+                "what to wear it with; or asks a general question on one of topics, with no item",
         # Річ береться з самого виклику: фото, її слова про річ — записані моделлю, або ід речей образів на екрані. День
         # тут не джерело: річ, про яку вона лише питає, днем не записується.
         "вхід": {"type": "object", "additionalProperties": False, "properties": {
@@ -178,7 +179,11 @@ from ядро.пошук_покупки import ПАРАМЕТРИ as ПАРАМ�
                             "description": "ids from found_items: the items of the cards she sees now or attached to her "
                                            "message that she asks about, e.g. which of them to buy first; send "
                                            "several to judge them together"},
-            "for_day": {"type": "boolean", "description": "true only when she asks about it for her day"}}},
+            "for_day": {"type": "boolean", "description": "true only when she asks about it for her day"},
+            # Про що питання, крім самої речі: слова корпусу цих тем дістає друга відповідь ходу (#6864)
+            "topics": {"type": "array", "minItems": 1, "items": {"type": "string", "enum": list(_ТЕМИ_ПИТАННЯ)},
+                       "description": "only when she asks about it, not for how an item suits her: "
+                                      + "; ".join(f"{код} ({про})" for код, про in _ТЕМИ_ПИТАННЯ.items())}}},
         "переліки": {"screen_items": "looks_on_screen", "found_items": "found_items"},
         "вихід": {"type": "object", "required": ["done"], "properties": {
             "done": {"type": "boolean", "description": "чи річ прочитано й оцінено"}}},
@@ -505,5 +510,7 @@ def для_ядра(d):
             "палітра_підготовлена": підготовлено,
             "схема": схема_виклику(підготувати_основи=підготувати_основи, з_записом=True),
             "переліки": переліки_промпту(d), "ід": ід, "речі_екрана": речі_екрана,
-            "речі_знайденого": речі_знайденого}
+            "речі_знайденого": речі_знайденого,
+            # список «Мої речі»; None — не прочитано
+            "гардероб": d.get("гардероб") if isinstance(d, dict) else None}
 

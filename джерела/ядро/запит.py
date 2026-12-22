@@ -1969,7 +1969,7 @@ def запит_розмови(ситуація, репліки, *, модель=
     профіль для поради (`her_profile`: палітра, колорит, мірки — те саме, що бачить складання). `результат` — що
     повернув інструмент, який модель покликала першою відповіддю цього ходу (`інструменти_розмови`): тоді той самий
     запит із `tool_result`, без договору відповіді: її відповідь — звичайний текст їй, код читає його цілим — вона відповідає з результату сама, у тому самому ході."""
-    from . import договір_розмови, межа_розмови, теми_поради
+    from . import договір_розмови, межа_розмови, під_день, теми_поради
 
     інструменти = інструменти or {}
     задача = _ЗАДАЧІ["розмова"]
@@ -2023,6 +2023,13 @@ def запит_розмови(ситуація, репліки, *, модель=
             "what the shop asks now. When two items have the same name, make clear which one you mean by its colour, "
             "price, shop, or that it is hers, never by an id. A found_item not judged because of other_variant: the shop "
             "now sells another colour in its place; say so and offer to find one like it.")
+    if теми := (результат or {}).get("topics"):
+        правила.append(
+            "tool_result.topics is what her question is about. The rules after this one are for these topics: use only those "
+            "that fit what she said, briefly and in your own words, and never lecture her on the rest. What a rule needs and "
+            "you do not have is not known: say so. Without items in tool_result she asked in general: answer that question "
+            "first; the judge_item rules about an item do not apply.")
+        правила += [слово["rule"] for слово in слова_правил.для_тем(теми, під_день.день(ситуація))]
     прибрала = ситуація.сказала["прибрала"]
     if прибрала.значення != НЕВІДОМО:
         тіло["removed_by_hand"] = list(прибрала.значення)

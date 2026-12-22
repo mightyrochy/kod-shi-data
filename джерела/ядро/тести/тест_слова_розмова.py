@@ -9,7 +9,7 @@ from ядро import готові_палітри, під_день, ситуац�
 from ядро.відтінки import ВІДТІНКИ  # noqa: E402
 from ядро.слова_правил import розмова  # noqa: E402
 from ядро.тести.ситуації import ситуація  # noqa: E402
-from ядро.тести.тест_одне_вікно import ПРОФІЛЬ_ГЛИБОКИЙ, _профіль_ж3  # noqa: E402
+from ядро.тести.тест_одне_вікно import ПРОФІЛЬ_ГЛИБОКИЙ, Модель, _виклик, _профіль_ж3, _хід  # noqa: E402
 
 ДЕНЬ = під_день.день(ситуація("ж3"))
 ТОН = {"T6-5", "T8-A.1"}
@@ -71,6 +71,63 @@ class ЧогоУникати(unittest.TestCase):
 
     def test_без_портрета_не_знаємо(self):
         self.assertEqual(_найдальші({})[1], {"not_known": ["depth", "clarity", "undertone"]})
+
+
+ШАФА = [{"name": "Моя сорочка", "slot": "top", "hue": "синій",
+         "code": {"kind": "shirt", "print": "none", "surface": "unknown", "material": "cotton"}},
+        {"name": "Спідниця", "slot": "bottom", "hue": None}]
+ПАЛЬТО = {"record": {"kind": ["coat"]}, "words": [1, 2]}
+
+
+def _питання(арг, **екран):
+    """Хід із викликом `judge_item` → (задача другого запиту, результат, який бачить модель, усі запити)."""
+    модель = Модель(_виклик("judge_item", арг))
+    _, збій, _ = _хід({"репліки": [{"хто": "вона", "текст": "Вовняне пальто мені брати?"}], "дата": "2026-12-22",
+                       "профіль": ПРОФІЛЬ_ГЛИБОКИЙ}, модель, екран)
+    assert збій is None, збій
+    return модель.тіла[1]["task"], модель.результат, модель
+
+
+class ВідповідьЗаТемою(unittest.TestCase):
+    """#6864: на її питання модель дістає слова корпусу з фактами до них; не питала — запит той самий, що був."""
+
+    def _слова(self, задача):
+        свої = {с.текст: с.код for с in розмова.СЛОВА}
+        return {свої[п] for п in задача["rules"] if п in свої}
+
+    def test_сама_тема_без_речі(self):
+        задача, результат, модель = _питання({"topics": ["her_colours"]})
+        self.assertEqual(self._слова(задача), ПОЛОЖЕННЯ["her_colours"] | ТОН)
+        self.assertEqual((результат["done"], результат["topics"]), (True, ["her_colours"]))
+        self.assertEqual(результат["furthest_colours"]["furthest"], {"depth": "light", "clarity": "clear"})
+        self.assertNotIn("items", результат)
+        self.assertEqual(self._слова(модель.тіла[0]["task"]), set(), "перший запит слів не несе")
+        self.assertEqual(len(модель.запити), 2)
+
+    def test_річ_і_тема_разом(self):
+        задача, результат, _ = _питання({"item": ПАЛЬТО, "topics": ["buying"]}, гардероб=ШАФА)
+        self.assertEqual(self._слова(задача), ПОЛОЖЕННЯ["buying"] | ТОН)
+        self.assertEqual(len(результат["items"]), 1)
+        self.assertEqual([р["name"] for р in результат["her_wardrobe"]], ["Моя сорочка", "Спідниця"])
+
+    def test_без_теми_запит_той_самий(self):
+        задача, результат, _ = _питання({"item": ПАЛЬТО}, гардероб=ШАФА)
+        self.assertEqual(self._слова(задача), set())
+        self.assertFalse(any("tool_result.topics" in п for п in задача["rules"]))
+        self.assertFalse({"topics", "her_wardrobe", "furthest_colours"} & set(результат))
+
+    def test_шафа_несе_лише_відоме(self):
+        _, результат, _ = _питання({"topics": ["wardrobe"]}, гардероб=ШАФА)
+        сорочка, спідниця = ({к: в for к, в in р.items() if к != "f"} for р in результат["her_wardrobe"])
+        self.assertEqual(сорочка, {"name": "Моя сорочка", "place": "top", "kind": "shirt", "print": "none", "colour": "синій"})
+        self.assertEqual(спідниця, {"name": "Спідниця", "place": "bottom"})
+        self.assertNotIn("her_wardrobe", _питання({"topics": ["wardrobe"]})[1], "не прочитано — не порожня шафа")
+
+    def test_чужої_теми_договір_не_приймає(self):
+        from conversation_tools import ІНСТРУМЕНТИ
+
+        теми = ІНСТРУМЕНТИ["judge_item"]["вхід"]["properties"]["topics"]
+        self.assertEqual(теми["items"]["enum"], list(розмова.ТЕМИ))
 
 
 if __name__ == "__main__":
