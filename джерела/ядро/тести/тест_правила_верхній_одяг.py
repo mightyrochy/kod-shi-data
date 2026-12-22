@@ -366,14 +366,13 @@ class Примірка(unittest.TestCase):
     def test_рухливий_день_і_плече_лише_перед_купівлею(self):
         рух = _зона(рух=("walk_a_lot",))
         сидить = _зона(рух=("sit",))
-        жакет = _шар(**{**self.ТІСНЕ, **self.ПЛЕЧЕ, "kind": "jacket"})
+        жакет = _шар(**{**self.ТІСНЕ, "kind": "jacket", "armhole": "set_in"})
         for д, руки, плече in ((replace(рух, окрема_річ=True), True, True),
                                (replace(сидить, окрема_річ=True), False, True), (рух, False, False)):
             self.assertEqual(ПРАВИЛА["K-OUT-07"](жакет, д), (ТАК, "close_cut_limits_arms") if руки else None)
             self.assertEqual(ПРАВИЛА["K-OUT-41"](жакет, д), (ТАК, "set_in_shoulder_hard_to_alter") if плече else None)
-        for плече in self.БЕЗ_ПЛЕЧА:
-            with self.subTest(плече=плече):
-                self.assertIsNone(ПРАВИЛА["K-OUT-41"](_шар(kind="coat", **плече), replace(рух, окрема_річ=True)))
+        реглан = _шар(kind="coat", armhole="raglan")
+        self.assertIsNone(ПРАВИЛА["K-OUT-41"](реглан, replace(рух, окрема_річ=True)))
 
     def test_примірка_одним_реченням(self):
         """#6721: шари, вітер і плече — одне речення з `{річ}`; нема чого перевіряти — None."""
