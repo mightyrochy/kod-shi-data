@@ -175,7 +175,7 @@ from колір_тон import НАЗВИ_СІМЕЙ as _НАЗВИ_СІМЕЙ
         "theatre": "театр", "job_interview": "співбесіда", "sport": "спорт", "home": "дім",
         "travel": "подорож", "church": "церква", "school": "школа", "museum": "музей"},
     "place": {
-        "home": "дім", "park": "парк", "walk": "прогулянка", "playground": "дитячий_майданчик",
+        "home": "дім", "park": "парк", "beach": "пляж", "walk": "прогулянка", "playground": "дитячий_майданчик",
         "cafe": "кафе", "bar": "бар", "restaurant_casual": "ресторан_районний",
         "restaurant_upscale": "ресторан_високий", "fine_dining": "fine_dining", "club": "клуб",
         "house_party": "домашня_вечірка", "festive_dinner": "святкова_вечеря",
@@ -925,6 +925,8 @@ def _опис_keep_by():
     "palette_accent_muted_low_contrast": "the accent is muted because the light-dark contrast of her features is low",
     "palette_accent_muted_opposite": "the accent is muted because the base is already a strong colour of a far "
                                      "family: only one of the two may be loud",
+    "palette_accent_calmer_than_base": "the accent is calmer because the base is already a vivid colour: only one "
+                                       "colour of a palette may be loud",
     "palette_saturation_from_clarity": "the accent is as saturated as the colours of her own features",
     "palette_saturation_her_word": "she named the saturation herself",
     "palette_saturation_from_her_base": "the accent is as saturated as the base she named",
@@ -2242,9 +2244,9 @@ def _опис_keep_by():
                               "and have one item address. The lightness reads as noise (values: none). "
                               "Repair: for an item named, items for the same place that surely remove it, each already "
                               "tried in this outfit; taking one is your choice",
-    "outfit_saturated_hues_over_two": "three or more visible items or set parts carry a strongly saturated colour, each of a "
-                                      "different hue for certain, accessories included; a repeat of one hue counts once "
-                                      "(values: families — colour family codes, one per hue). Repair: for an item named, "
+    "outfit_saturated_hues_over_two": "three or more visible items carry a strongly saturated colour, accessories included; a "
+                                      "repeated colour counts again, a set in one colour counts once (values: families — "
+                                      "colour family codes, one per item). Repair: for an item named, "
                                       "items for the same place that surely remove it, each already tried in this outfit; "
                                       "taking one is your choice",
     "scheme_accent_colour_absent": "the scheme of the day is neutrals plus an accent, and no visible item of this outfit, "
@@ -2258,10 +2260,9 @@ def _опис_keep_by():
                                      "colour wheel: side by side each makes the other look more vivid, so the pair reads "
                                      "loud (values: families — colour family codes; attention — noticeable or quiet, what she "
                                      "wants today). With noticeable it supports the outfit, with quiet it is a remark",
-    "large_items_share_tone": "the visible large items of different hues share one tone: equally light and equally "
-                              "saturated by their recorded colour names (values: families — colour family codes; lightness — "
-                              "light, medium or deep; saturation — vivid, medium or muted). A support: it holds different "
-                              "hues together. Its absence is no fault",
+    "large_items_share_tone": "the visible large items of different hues share one tone: nearly equally light and equally "
+                              "saturated by their recorded colours (values: families — colour family codes). A support: it "
+                              "holds different hues together. Its absence is no fault",
     "large_items_light_dark_step": "two visible large items are a clear step of lightness apart: side by side the light one "
                                    "looks lighter and the dark one darker than each does alone (values: attention — "
                                    "noticeable or quiet, what she wants today). A fact to weigh, nothing to repair",
@@ -2352,8 +2353,9 @@ def _опис_keep_by():
     "scheme_accent_repeated": "the accent colour of the day's scheme is seen at two or more separate places of the outfit, so it "
                               "reads as planned (values: families — colour family codes of the accent). A support. A single "
                               "accent is not reported: whether it is a deliberate focus is yours to judge",
-    "accessories_share_shade": "these visible accessories are linked by a shared shade code (values: shade — "
-                               "the recorded colour range). Its role in the outfit is open",
+    "accessories_share_shade": "these visible accessories are linked by one colour (values: shade — the recorded colour range; "
+                               "match — same: that shade on each, close: a neighbouring shade on some). Its role in "
+                               "the outfit is open",
     "accessory_echoes_accent": "a loud accessory in the tone of a loud item of the outfit is the second point of "
                                "the same accent, not a second accent (values: slot — the accessory's slot code, "
                                "accent_slot — slot code of the item it echoes)",
@@ -2577,14 +2579,16 @@ def _опис_keep_by():
                                      "with another register",
     "outfit_costume_one_genre": "every item of the outfit declares the same genre reference, so the outfit reads as "
                                 "a costume: a genre is quoted by one item on a calm base, not worn as a uniform "
-                                "(values: genres — the register codes every item shares: ukrainian_ethno, gorpcore, "
-                                "rock_grunge, athleisure, streetwear). The code does not know whether she asked for "
+                                "(values: genres — the register codes every item shares). The code does not know whether she asked for "
                                 "this style: her words of the day are in the request, so if she asked for this style "
                                 "herself, keeping it is right",
-    "outfit_styles_pull_apart": "two style registers that pull against each other each hold at least two visible pieces, "
-                                "so neither reads as a quote (values: registers — the codes of the two registers). A "
+    "outfit_styles_pull_apart": "two style registers that pull against each other are both worn, and neither reads as a "
+                                "quote (values: registers — the codes of the two registers). A "
                                 "convention, not a fault: keep it if it is your one deliberate break, otherwise let one "
                                 "register lead and leave a single piece of the other",
+    "outfit_styles_without_a_lead": "every visible item speaks a different style and no two of them belong together, so no "
+                                    "style leads. A convention, not a fault: let one style hold at least two items and the "
+                                    "rest quote it, or keep it if the mix is your deliberate choice",
     # ── ОШАТНІСТЬ СКЛАДЕНОГО ОБРАЗУ (`ядро/величини/ошатність.py`; паспорт Річ-запис-речі, п.17) — рівень образу з
     # проміжків його речей, щаблями драбини; у ядрі заміняють три коди старого рушія нижче ──
     "outfit_dressiness_gap": "the outfit's items share no dressiness step, and their ranges lie more than two "
@@ -2779,7 +2783,7 @@ def _опис_keep_by():
     "print_quiet_background": "You used this fine or low-contrast pattern as background.",
     "print_no_lead": "Only supporting roles were assigned. Consider which print should lead.",
     "print_shapes_echo_keep": "Visible prints echo curved or angular forms. This describes shape only.",
-    "print_colour_echo": "Visible all-over prints share the listed shade codes.",
+    "print_colour_echo": "Visible all-over prints share a colour, the same or nearly so: the listed shade codes.",
     "print_different_scale": "Visible prints differ in scale. Values follow item order.",
     "print_family_separated": "Related prints differ in scale and also in texture, value or chroma.",
     "print_family_close": "Related prints share one scale class. A soft caution.",
@@ -4314,6 +4318,7 @@ def визначення_заяв(коди):
     "outfit_costume_one_genre": dict(recipient="stylist"),
     # Таблиця пар теми 13 — звичай без міри (K-REG-05, #6730): вибір, а не вада, тож зважує стилістка.
     "outfit_styles_pull_apart": dict(recipient="stylist"),
+    "outfit_styles_without_a_lead": dict(recipient="stylist"),
     # Корпус не називає ремонту зіткнення рисунків (R-PRN-05 — soft), тож заява йде стилістці й вирішує вона (рішення
     # ведучої складання й суду, #6578).
     "print_mix_no_shared_colour": dict(recipient="stylist"),

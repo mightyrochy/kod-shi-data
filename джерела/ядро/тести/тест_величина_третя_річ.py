@@ -250,6 +250,18 @@ class НамірІЗаняттяДня(unittest.TestCase):
                 self.assertEqual(коди(пара, self._день(**факти)), {"outfit_no_third_piece"})
         self.assertEqual(коди(пара, self._день(мета="express")), {"outfit_no_third_piece"})
 
+    def test_названий_мінімалізм_третьої_речі_не_просить(self):
+        """K-CRA-01 BREAKS «deliberate minimalism» — на записах каталогу."""
+        from dataclasses import replace
+        from ядро.тести.тест_слова_нагода import _з_каталогу
+
+        речі = tuple(map(_з_каталогу, ("ж-04516@stolyarchuk.com.ua", "ж-02205@cooshwear.com", "ж-08678@attico.ua")))
+        хоче = lambda стиль: replace(self._день(), бажання=({"source": "wishes", "her_wish": {"register": (стиль,)}},))
+        коди = lambda д: {к for к, *_ in величина.причини(речі, д)[0]}
+        self.assertEqual(коди(self._день()), {"outfit_no_third_piece"})
+        self.assertEqual(коди(хоче("classic")), {"outfit_no_third_piece"})
+        self.assertEqual(коди(хоче("minimalism")), set())
+
     def test_помітний_намір_знімає_кілька_фокусів(self):
         from ядро.величини import фокус
 

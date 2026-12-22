@@ -263,6 +263,8 @@ class Прохання:
                             for п in self.усі if not п.get("own"))
         self.за_місцем = defaultdict(list)
         self.без_місця = frozenset(i for i, п in enumerate(self.усі) if п["source"] == "wishes" and _місце(п) is None)
+        # K-REG-02: стиль, який вона назвала про весь образ («хочу classic»), а не про саму річ («сукню бохо»).
+        self.стиль_образу = frozenset(i for i in self.без_місця if self.усі[i]["her_wish"].get("register"))
         self.вимоги = []
         self.звірка = день.звірка
         for i, п in enumerate(self.усі):
@@ -289,6 +291,14 @@ class Прохання:
         окремі, збіги = self.за_місцем.get(річ.слот), self.звірка.збіги(річ)
         підстава = next((_за(self.усі[і]) for і in збіги if not окремі or і in окремі), None)
         return підстава, len(self.без_місця.intersection(збіги))
+
+    def чужий_стиль(self, річ):
+        """K-REG-02: чи запис певно каже інший стиль, ніж той, який вона назвала про весь образ: така річ може бути цитатою."""
+        from .правила_речі.реєстри import реєстри_запису
+        from .річ import носії
+
+        return bool(self.стиль_образу) and not self.стиль_образу.intersection(self.звірка.збіги(річ)) and any(
+            довіра != "low" for частина in носії(річ) for _, довіра in реєстри_запису(частина))
 
     def завершити(self, записи, допустимі, її):
         """Рішення про день вже надійшло з осями, а відповідники — з добору."""
