@@ -218,6 +218,8 @@ from колір_тон import НАЗВИ_СІМЕЙ as _НАЗВИ_СІМЕЙ
                   "tension_node": "вузол"},
     # Частину дня передає мовна модель; код не перетворює годину.
     "part_of_day": {"morning": "ранок", "day": "день", "evening": "вечір", "night": "ніч"},
+    # Де вона буде надворі в теплий день: з її слів (`Етап.сонце`, K-WEA-03)
+    "sun": {"direct_sun": "на сонці", "shade": "у затінку"},
     # Пора року з дати: вхідний факт її дня для всіх рук — `сценарій.пора_року`
     "season": {"winter": "зима", "spring": "весна", "summer": "літо", "autumn": "осінь"},
     # Місяць події з її слів: дата, місяць чи свято одного місяця («новорічний корпоратив» — грудень).
@@ -475,7 +477,7 @@ def код(поле, ключ_ядра):
 
 
 # Поле картки ситуації ядра → таблиця кодів, якою його значення читає модель і показ (наряд Розмова-діє-на-образ).
-ПОЛЯ_КОДІВ_ЯДРА = {"подія": "occasion", "місце": "place", "частина_дня": "part_of_day", "опади": "precipitation",
+ПОЛЯ_КОДІВ_ЯДРА = {"подія": "occasion", "місце": "place", "частина_дня": "part_of_day", "сонце": "sun", "опади": "precipitation",
                    "день_тижня": "weekday", "рух": "movement", "поверхня": "surface", "місяць": "month",
                    "пора_року": "season", "макіяж": "makeup_level", "схема": "palette_scheme",
                    "письмовий_код": "dress_code"}
@@ -3668,8 +3670,6 @@ _ОПИСИ_КЛІТИНОК = {
     "fabric_cut_formality": ("тканина й крій речі однаково ошатні",
                              "Compare the formality of the fabric and cut (K-MAT-01). Shape retention or flow "
                              "is a separate question about the intended silhouette (K-MAT-02)."),
-    "scale_to_person": ("розміри візерунків, прикрас і фактур пасують твоїм рисам",
-                        "the scale of prints, accessories and textures matches her own scale (K-SIL-06)"),
     "layer_hems_apart": ("подоли верхнього й нижнього шарів помітно розходяться",
                          "the hems of the outer layer and of what is under it do not almost coincide "
                          "(K-OUT-03, K-OUT-04, K-OUT-43)"),
@@ -3724,8 +3724,6 @@ _ОПИСИ_КЛІТИНОК = {
                        "the density of the tights matches the fabric weight of the day (K-HOS-01)"),
     "tights_link": ("колготи поєднують взуття з нижньою частиною образу",
                     "tights are a link of «shoes – leg – bottom», not a separate choice (K-HOS-02)"),
-    "jewelry_scale": ("розмір прикрас пасує твоїм рисам",
-                      "the scale of the jewelry repeats the scale of her features (K-JEW-02)"),
     "necklace_off_neckline": ("край намиста помітно відділений від краю вирізу",
                               "the edge of a necklace does not coincide with the edge of the neckline (K-JEW-01)"),
     "accessory_edge_placement": ("край прикраси вдало лежить відносно вигину тіла",
@@ -3763,14 +3761,14 @@ _ОПИСИ_КЛІТИНОК = {
 ЧЕКЛІСТ_КОДИ = {24: 'event_role_known', 25: 'companion_formality_known', 26: 'occasion_season_known', 27: 'wardrobe_known', 28: 'life_transition_known', 29: 'declared_break_known', 30: 'matching_opaque_tights_known', 31: 'declared_column_known', 22: "host_context_known", 23: "creative_environment_known", 21: "direct_sun_heat", 1: "chroma_budget", 2: "single_focus", 3: "lightness_steps", 4: "one_silhouette_letter",
     5: "formality_spread", 6: "shine_budget", 7: "print_budget", 8: "layering_depth", 9: "accent_echo",
     10: "one_sprezzatura", 11: "hem_off_widest_point", 12: "one_metal", 13: "genre_dominant",
-    14: "one_trend_item", 15: "fabric_cut_formality", 16: "scale_to_person", 17: "layer_hems_apart",
+    14: "one_trend_item", 15: "fabric_cut_formality", 17: "layer_hems_apart",
     18: "repairs_not_opposed", 19: "near_face_weight", 20: "neutrals_tone_or_step", "B1": "interest_sources", "B2": "not_median_choice",
     "B3": "not_default_formula", "B4": "texture_adds", "B5": "silhouette_decided",
     "B6": "not_same_for_anyone", "B7": "passport_from_talk", "P1": "face_colour_in_windows",
     "P2": "colours_in_her_pairings", "P3": "print_dominant_hers", "P4": "off_palette_has_carrier",
     "P5": "grey_hair_eyes_lead", "P6": "context_keeps_edge_colour", "P7": "face_colour_eye_side",
     "P8": "scheme_chosen", "P9": "soft_palette_drama_by_lightness", "A1": "glove_sleeve_length", "A2": "tights_density", "A3": "tights_link",
-    "A4": "jewelry_scale", "A5": "necklace_off_neckline", "A6": "accessory_edge_placement",
+    "A5": "necklace_off_neckline", "A6": "accessory_edge_placement",
     "A7": "price_per_combinations", "A8": "repairable_shoes", "A9": "refusal_reason_physical",
     "A10": "glasses_in_chroma", "A11": "jewelry_kind_asked", "A12": "accent_surfaces_differ",
     "A13": "weather_withstood", "A14": "metal_is_surface", "K-CLR-02": "face_contrast"}
