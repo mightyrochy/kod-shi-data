@@ -124,7 +124,9 @@ window.createMirrorPair = function(R) {
     const bar=node('пал-стрічка'),strip=bar?.querySelector('.стрічка'),caption=bar?.querySelector('.стрічка-підпис')?.textContent||'';
     const chosen=!!strip?.querySelector('i[style]');
     const note=chosen||strip?.classList.contains('очікує-тону')?'<small>'+e(caption)+'</small>':'<span>Ще не обрано</span>';
-    place(host,relation(label('Твої барви',swatches(family())+action('my-colors','Виправити')),'·',label('Барви образу',(chosen?strip.outerHTML:'')+note),'pair-palette')+'<div class="pair-actions">'+(chosen?action('pair-build','Зібрати з цими','',true):action('my-colors','Додати барви'))+action('pair-summary','Моя нагода')+'</div>');
+    /* одна дія про її барви на стан: є — «Виправити» під ними, бракує — «Додати барви» */
+    const є=кольориЄП();
+    place(host,relation(label('Твої барви',swatches(family())+(є?action('my-colors','Виправити'):'')),'·',label('Барви образу',(chosen?strip.outerHTML:'')+note),'pair-palette')+'<div class="pair-actions">'+(є?'':action('my-colors','Додати барви'))+(chosen?action('pair-build','Зібрати з цими','',true):'')+action('pair-summary','Моя нагода')+'</div>');
   }
   let reveal=null, pendingBuild=null, buildStarted=0, freshPack=null, freshProfile='';
   const buildingCards=new WeakSet(),decodedImages=new WeakMap();
@@ -218,6 +220,9 @@ window.createMirrorPair = function(R) {
   }
   /* Назва стоїть поруч із кадром завжди — підписом плитки чи заголовком діалогу, — тож `alt` порожній, а знімок, що не
      відкрився, каже лише «Фото недоступне». */
+  /* У вигаданої речі (руки 3–4) фото не буває: замість кадру — деталі з її запису, без рамки. */
+  const безФото=p=>p.вигадана===true&&!p.власна&&!кадриРечі(p).length;
+  const деталіРечі=(p,tag,cls)=>p.деталі_жінці?'<'+tag+(cls?' class="'+cls+'"':'')+'>'+e(p.деталі_жінці)+'</'+tag+'>':'';
   function pieceImage(j,cls=''){
     return '<img class="'+cls+'" data-pair-piece-photo="'+j+'" alt="">';
   }
@@ -248,7 +253,7 @@ window.createMirrorPair = function(R) {
     if(target.hidden)return;
     const fitted=photoURL(кадрПоказуП(c)),pieces=речіДляПоказуП(c),key=cardKey(П,i);
     const кадрРечі=p=>кадриРечі(p).find(photoURL);
-    const tiles=pieces.map((p,j)=>'<button type="button" data-ux="pair-piece" data-value="'+i+'|'+j+'" aria-label="'+e(p.назва||'Річ')+'"><div>'+pieceImage(j)+'</div><span>'+e(p.назва||'Річ')+'</span></button>').join('');
+    const tiles=pieces.map((p,j)=>'<button type="button" data-ux="pair-piece" data-value="'+i+'|'+j+'" aria-label="'+e(p.назва||'Річ')+'">'+(безФото(p)?'':'<div>'+pieceImage(j)+'</div>')+'<span>'+e(p.назва||'Річ')+'</span>'+(безФото(p)?деталіРечі(p,'span','підказка'):'')+'</button>').join('');
     const fitState=показПриміркиП(i);
     const fitting=fitState.іде||(freshLooks()&&!fitted&&awaitsFitting(c,i));
     if(fitting)buildingCards.add(c);
@@ -289,7 +294,7 @@ window.createMirrorPair = function(R) {
       const shop=/^https?:\/\//i.test(p.урл||'')?'<a class="studio-link" href="'+e(p.урл)+'" target="_blank" rel="noopener noreferrer">До крамниці</a>':'';
       const replace=!testing&&замінюванаРічП(p);
       const native=node('к-'+i)?.querySelectorAll('.список>.річ .н')[j]?.innerHTML;
-      return pieceImage(j,'pair-swap-photo')+(withoutName(native)||((typeof p.ціна==='number'?'<small>'+e(money(p.ціна))+'</small>':'')+shop))+(!testing?'<div class="pair-inline">'+(replace?action('pair-native-replace','Не ця · замінити',i+'|'+j):'')+action('pair-own-piece','Маю свою',i+'|'+j)+'</div>':'');
+      return (безФото(p)?деталіРечі(p,'p'):pieceImage(j,'pair-swap-photo'))+(withoutName(native)||((typeof p.ціна==='number'?'<small>'+e(money(p.ціна))+'</small>':'')+shop))+(!testing?'<div class="pair-inline">'+(replace?action('pair-native-replace','Не ця · замінити',i+'|'+j):'')+action('pair-own-piece','Маю свою',i+'|'+j)+'</div>':'');
     });
     const oldArt=reveal?.host;
     const carryArt=oldArt?.isConnected&&(target._card===c||node('mirror-making')?.contains(oldArt));
