@@ -4053,6 +4053,14 @@ if _спільні:
                                     "code)",
     "open_toe_against_dress_code": "the written dress code asks for closed shoes, and these show the toes (values: "
                                    "dress_code — the code)",
+    "straps_or_low_neckline_at_work": "business casual, the usual office norm, takes no thin straps and no décolleté "
+                                      "(values: zones — what the item shows)",
+    # K-OCC-01 — похорон і жалоба (`правила_речі/нагода.py`): велика площина — межа дня, решта — м'яка вісь.
+    "large_bright_or_light_area_in_mourning": "for a funeral or mourning the clothes are dark and quiet, and a large part "
+                                              "of this item is bright or light (values: area — bright or light)",
+    "not_quiet_in_mourning": "for a funeral or mourning the look is dark and quiet, and this item is bright, light or "
+                             "boldly patterned",
+    "shine_near_face_in_mourning": "for a funeral or mourning nothing shines near the face, and this item does",
     # Танці — корпус, тема 6 §3.7a (`правила_речі/рух.py`).
     "may_slip_while_dancing": "she will dance, and only the fit holds this item in place, so it may slip",
     # K-PUR-01 — виняток продукту про вузьке призначення: м'яка вісь (`правила_речі.М_ЯКІ`), суд складу цього речення поки не
