@@ -32,12 +32,12 @@ class ПорадаРаз(TestCase):
     def test_тема_дається_раз_а_нагоду_питають_поки_нема(self):
         день = ситуація.порожня("2026-12-18")
         самі = lambda с: [т for т in теми_поради.теми(с) if isinstance(т, str)]  # noqa: E731
-        self.assertEqual(самі(день), ["occasion", "weather", "movement", "goal"])
+        self.assertEqual(самі(день), ["occasion", "weather", "what_she_will_not_wear", "movement", "goal"])
         # нагоду питають, поки її нема, і запропонованою вона не стає
         вдома = ситуація.правка(день, "подія", "home", "2026-12-18")
         self.assertEqual(теми_поради.подані(день, день), ())
-        self.assertEqual(теми_поради.подані(день, вдома), ("weather", "movement", "goal"))
-        вже = Ситуація(1, {}, {}, запропоновано=("weather", "movement", "goal"))
+        self.assertEqual(теми_поради.подані(день, вдома), ("weather", "what_she_will_not_wear", "movement", "goal"))
+        вже = Ситуація(1, {}, {}, запропоновано=("weather", "what_she_will_not_wear", "movement", "goal"))
         self.assertEqual(самі(вже), ["occasion"])
 
     def test_хід_без_нового_не_повторює_раніше_дане(self):
@@ -47,17 +47,16 @@ class ПорадаРаз(TestCase):
         з1, день1, збій = _хід(день, репліки, вістка)
         self.assertIsNone(збій)
         self.assertEqual(json.loads(з1.модель["messages"][0]["content"])["still_unknown"][0], "occasion")
-        self.assertEqual(set(день1.запропоновано), {"weather", "movement", "goal"})
+        self.assertEqual(set(день1.запропоновано), {"weather", "what_she_will_not_wear", "movement", "goal"})
         репліки2 = [*репліки, {"хто": "ші", "текст": "Записала."}, {"хто": "вона", "текст": "Яка сукня краща?"}]
         з2, день2, _ = _хід(день1, репліки2, вістка)
         тіло2 = json.loads(з2.модель["messages"][0]["content"])
-        self.assertNotIn("weather", тіло2["still_unknown"])
-        self.assertNotIn("movement", тіло2["still_unknown"])
-        self.assertNotIn("goal", тіло2["still_unknown"])
+        подані = [т if isinstance(т, str) else т["topic"] for т in тіло2["still_unknown"]]
+        self.assertFalse({"weather", "what_she_will_not_wear", "movement", "goal"} & set(подані))
 
     def test_названа_потім_тема_записується_як_завжди(self):
-        день = Ситуація(1, {}, {}, запропоновано=("weather", "movement", "goal"))
-        self.assertEqual(день.в_json()["запропоновано"], ["weather", "movement", "goal"])
+        день = Ситуація(1, {}, {}, запропоновано=("weather", "what_she_will_not_wear", "movement", "goal"))
+        self.assertEqual(день.в_json()["запропоновано"], ["weather", "what_she_will_not_wear", "movement", "goal"])
         вона = Ситуація(1, {"пішки_хв": Факт(30, "її_слова", "піших пів години")}, {},
                         запропоновано=("movement",))
         self.assertNotIn("movement", теми_поради.теми(вона))

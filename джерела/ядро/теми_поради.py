@@ -3,7 +3,8 @@
 Тема — дані: чого бракує (`бракує` — поля, з яких не записано жодного) і в який день це важить (`коли`: ключ дня з
 відповіді розмови → коди; «unknown» серед кодів — важить і тоді, коли поля вона не назвала). Відому умову звіряє код.
 Невідому тема несе моделі в `when`: остання репліка ще не записана, коли код складає запит, тож день «плюс тридцять,
-гуляю центром» знає лише модель. Слова запрошення пише вона, код її слів не читає.
+гуляю центром» знає лише модель. Слова запрошення пише вона, код її слів не читає. Що відповідь змінить (`міняє`),
+тема каже моделі, щоб запрошення назвало користь (#6913).
 
 Порядок — за тим, скільки образу міняє відповідь:
 - запрошення — письмовий код задає рівень усього образу (K-KOH-05, `hard`), прохання про колір знімає цілі кольори
@@ -12,20 +13,23 @@
 - сонце — у спеку знімає темне облягле, а не весь образ (K-WEA-03);
 - танці — взуття й свобода низу (т6 §3.7a);
 - день чи вечір — блиск і вечірні речі; рівень весілля від вечора не росте (K-KOH-06);
-- скільки на ногах і по чому — підбор і вузький низ (K-END-01).
-Загальні теми (погода, рух, мета) — після них: лише там, де конкретнішої для її дня нема."""
+- скільки на ногах і по чому — підбор і вузький низ (K-END-01);
+- що нестиме чи кого веде за руку — сумка, вільні руки й взуття (K-KOH-09).
+Загальні теми (погода, чого вона не вдягне, рух, мета) — після них: лише там, де конкретнішої для її дня нема."""
 from dataclasses import dataclass, field
 
 from .поняття import НЕВІДОМО
 
 _СВЯТО = ("wedding_guest", "celebration")
 _НА_НОГАХ = ("work", "walk", "travel", "museum", "school", "church", "formal_event", *_СВЯТО)
+_З_НОШЕЮ = ("school", "travel", "walk", "park", "playground", "long_transit", "flight")
 НЕВІДОМЕ = "unknown"
 
 
 @dataclass(frozen=True)
 class Тема:
     код: str
+    міняє: str
     бракує: tuple
     коли: dict = field(default_factory=dict)
     загальна: bool = False
@@ -33,19 +37,25 @@ class Тема:
 
 НАГОДА = "occasion"
 ТЕМИ = (
-    Тема("invitation_wording_or_requested_colours", ("письмовий_код",),
-         {"occasion": ("wedding_guest", "formal_event"),
-          "role": ("guest", "close_family", "acquaintance", "speaker", НЕВІДОМЕ)}),
-    Тема("how_long_outdoors_in_the_frost", ("тривалість",),
+    Тема("invitation_wording_or_requested_colours", "how dressy everything is and which colours stay out",
+         ("письмовий_код",), {"occasion": ("wedding_guest", "formal_event"),
+                              "role": ("guest", "close_family", "acquaintance", "speaker", НЕВІДОМЕ)}),
+    Тема("how_long_outdoors_in_the_frost", "how warm the outerwear, layers and shoes must be", ("тривалість",),
          {"weather_band": ("frost", "deep_frost"), "outdoors": (True,)}),
-    Тема("direct_sun_or_shade", ("сонце",),
+    Тема("direct_sun_or_shade", "whether dark close-fitting items suit the heat", ("сонце",),
          {"weather_band": ("warm", "hot"), "outdoors": (True,), "part_of_day": ("morning", "day", НЕВІДОМЕ)}),
-    Тема("dancing", ("рух",), {"occasion_or_place": (*_СВЯТО, "club", "house_party", "wedding")}),
-    Тема("day_or_evening", ("частина_дня",), {"occasion": (*_СВЯТО, "formal_event", "date")}),
-    Тема("hours_on_her_feet_and_the_ground", ("рух", "тривалість"), {"occasion_or_place": _НА_НОГАХ}),
-    Тема("weather", ("смуга_погоди",), загальна=True),
-    Тема("movement", ("рух", "пішки_хв"), загальна=True),
-    Тема("goal", ("мета",), загальна=True),
+    Тема("dancing", "heel height and how freely the skirt or trousers let her move", ("рух",),
+         {"occasion_or_place": (*_СВЯТО, "club", "house_party", "wedding")}),
+    Тема("day_or_evening", "how much shine and which evening pieces suit", ("частина_дня",),
+         {"occasion": (*_СВЯТО, "formal_event", "date")}),
+    Тема("hours_on_her_feet_and_the_ground", "heel height and how narrow the skirt may be", ("рух", "тривалість"),
+         {"occasion_or_place": _НА_НОГАХ}),
+    Тема("what_she_carries_or_who_she_leads_by_the_hand", "the bag, free hands and the shoes", (),
+         {"occasion_or_place": _З_НОШЕЮ}),
+    Тема("weather", "layers, fabrics and shoes", ("смуга_погоди",), загальна=True),
+    Тема("what_she_will_not_wear", "which items are never offered", ("відмови",), загальна=True),
+    Тема("movement", "shoes and how comfortable the cut must be", ("рух", "пішки_хв"), загальна=True),
+    Тема("goal", "what the looks accent or cover", ("мета",), загальна=True),
 )
 _ПОЛЯ_ДНЯ = {"weather_band": "смуга_погоди", "role": "роль"}
 _ПОЛЯ_ЕТАПУ = {"outdoors": "надворі", "part_of_day": "частина_дня"}
@@ -127,6 +137,19 @@ def теми(ситуація):
     return ([НАГОДА] if без_нагоди(ситуація) else []) + [
         {"topic": т.код, "when": {к: list(коди) for к, коди in решта.items()}} if решта else т.код
         for т, решта in відкриті if т.код not in було and not (т.загальна and є_своя)]
+
+
+def для_моделі(ситуація):
+    """Теми цього ходу так, як їх несе запит: кожна з тим, що змінить її відповідь (`changes`)."""
+    міняє = {т.код: т.міняє for т in ТЕМИ}
+
+    def запис(тема):
+        if тема == НАГОДА:
+            return тема
+        тема = {"topic": тема} if isinstance(тема, str) else тема
+        return {"topic": тема["topic"], "changes": міняє[тема["topic"]], **тема}
+
+    return [запис(т) for т in теми(ситуація)]
 
 
 def подані(до, після):
