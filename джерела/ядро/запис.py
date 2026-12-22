@@ -891,12 +891,12 @@ def _відкритість(код):
     elif форма in (None, "unknown", НЕВІДОМО) and код.get("toe_contour") in контури:
         код["toe_shape"] = код["toe_contour"]
     # Чи відкрита п'ята — наслідок того, що її тримає (`heel_back`). Коли це невідомо чи кандидати по обидва боки,
-    # лишається сказане про п'яту прямо.
+    # лишається сказане про п'яту прямо; пряме «open» лишається й при закритому заднику.
     задник = _коди_клітинки(код.get("heel_back"))
-    if задник == {"closed"}:
-        код["heel_opening"] = "closed"
-    elif задник and задник <= {"strap", "open"}:
+    if задник and задник <= {"strap", "open"}:
         код["heel_opening"] = "open"
+    elif задник == {"closed"} and код.get("heel_opening") != "open":
+        код["heel_opening"] = "closed"
     if код.get("heel_opening") == "open" and код.get("heel_back") in (None, НЕВІДОМО):
         # Відкрита п’ята не свідчить, чи є ремінець. Обидва варіанти відкриті для погоди.
         код["heel_back"] = {НЕ_ПЕВНИЙ: ["open", "strap"]}

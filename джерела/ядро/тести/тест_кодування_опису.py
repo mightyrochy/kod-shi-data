@@ -67,6 +67,8 @@ class СтоВідповідейБезВтрат(unittest.TestCase):
                 отримане = р["код"][поле]
                 if в in ("none", "unknown") and _питання_не_стоїть(р, поле):
                     continue
+                if поле == "heel_opening" and збережене["код"].get("heel_back") == "strap":
+                    очікуване = "open"  # наслідок `heel_back` (`запис._відкритість`)
                 if в == "none" and збережене["підстава"].get(поле) == "silence":
                     очікуване = НЕВІДОМО  # «нема» з тиші опису (`запис.застосувати_мовчання`)
                 if isinstance(в, str) and "–" in в:

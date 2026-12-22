@@ -1798,6 +1798,8 @@ class Річ_НаслідокКодом(unittest.TestCase):
                     ({"heel_back": "strap"}, ("open", "код")),
                     ({"heel_back": "open", "heel_opening": "closed"}, ("open", "код")),
                     ({"heel_back": "closed", "heel_opening": "closed"}, ("closed", "фото")),
+                    ({"heel_back": "closed", "heel_opening": "open"}, ("open", "фото")),
+                    ({"heel_back": "closed", "heel_opening": "невідомо"}, ("closed", "код")),
                     ({"heel_opening": "closed"}, ("closed", "фото")),  # задник невідомий — сказане про п'яту лишається
                     ({}, None)):
                 with self.subTest(повний=повний, код=код):
