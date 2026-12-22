@@ -79,7 +79,7 @@ def _відмови_дротом(відмови, слоти):
 
 
 _ПРАВИЛО_ВІДМОВ = ("replacement.refused lists what she has turned down in this outfit and why. The new item should be "
-                   "better in exactly that respect.")
+                   "better in exactly that respect, unless replacement.wish asks otherwise: her latest words win.")
 # K-END-02: «муляє» — не «не подобається». Доречне, коли є її слова або чип «зручність».
 _ПРАВИЛО_ФІЗИЧНОГО = ("If she says the old item pinches, slips, catches, is heavy or needs constant adjusting, the new one must "
                       "lack the feature that causes it; another colour of the same is no answer.")
