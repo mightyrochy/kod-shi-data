@@ -28,7 +28,7 @@ import zlib
 if str(ДЖЕРЕЛА) not in sys.path:
     sys.path.insert(0, str(ДЖЕРЕЛА))
 
-from колір_простір_перетворення import from_xyz, to_rgb
+from ядро.вимір_кольору import from_xyz, to_rgb
 
 МОДУЛЬ = ДЖЕРЕЛА / "колір_тон.py"
 ВИХІД = Path(__file__).with_suffix(".json")
@@ -292,7 +292,7 @@ def коробка():
 def у_полі_sRGB(L, a, b):
     """Маска вузлів, ближчих до гамуту sRGB за поле: відстань до Lab обрізаного sRGB."""
     import numpy as np
-    from колір_простір_перетворення import to_lab
+    from ядро.вимір_кольору import to_lab
     поле = РЕЄСТР["поле_sRGB"]["val"]
     маска = np.zeros(L.shape, dtype=bool)
     for i in range(L.size):
@@ -695,7 +695,7 @@ def походження():
     from colour.notation import munsell
     шляхи = [("колір_сім_ї_вікна.md", МЕЖІ.ТАБЛИЦЯ), ("ISCC-NBS_вікна.txt", МЕЖІ.КЛІТИНКИ),
              (Path(__file__).name, Path(__file__)), ("колір_сім_ї_контури.py", Path(ОСНОВА.__file__)),
-             ("колір_простір_перетворення.py", ДЖЕРЕЛА / "колір_простір_перетворення.py"),
+             ("ядро/вимір_кольору.py", ДЖЕРЕЛА / "ядро/вимір_кольору.py"),
              ("colour/notation/munsell.py", Path(inspect.getfile(munsell)))]
     return [{"файл": назва, "sha256_lf": hashlib.sha256(Path(шлях).read_text(encoding="utf-8").encode()).hexdigest()}
             for назва, шлях in шляхи]

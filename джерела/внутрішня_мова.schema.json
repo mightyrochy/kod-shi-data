@@ -5190,6 +5190,15 @@
            },
            "description": "ids from looks_on_screen: the items of the looks she sees now that she asks about"
           },
+          "found_items": {
+           "type": "array",
+           "minItems": 1,
+           "items": {
+            "type": "string",
+            "minLength": 1
+           },
+           "description": "ids from found_items: the items of the search result she sees now that she asks about, e.g. which of them to buy first; send several to judge them together"
+          },
           "for_day": {
            "type": "boolean",
            "description": "true only when she asks about it for her day"
@@ -6019,6 +6028,14 @@
        "description": "пояснення біля плитки схеми; рідкість і вибір називай лише за заявами та їхніми полями"
       },
       {
+       "const": "ready_palette_why",
+       "description": "одне речення на картці готової палітри: чому ці кольори — її. Кольорів не називай: їх видно поруч"
+      },
+      {
+       "const": "ready_palettes_missing",
+       "description": "рядок біля готових палітр: чого про її кольори не знаємо й тому чого в палітрах нема, або чому палітр нема зовсім"
+      },
+      {
        "const": "card_scheme",
        "description": "рядок на картці образу про обіцянку схеми палітри"
       },
@@ -6132,6 +6149,142 @@
          {
           "const": "palette_choice_part",
           "description": "the current state of this palette part: part is scheme, base or saturation; values.value is its actual value, or null while pending; choice is its author. State only this part, do not invent a future choice after it has been made."
+         },
+         {
+          "const": "palette_base_echoes_hair",
+          "description": "the base colour of this ready palette repeats her hair colour"
+         },
+         {
+          "const": "palette_base_grey_hair",
+          "description": "the base is a grey neutral because her hair is grey: it is softer on her than black or brown"
+         },
+         {
+          "const": "palette_base_hair_lightness_undertone",
+          "description": "the base is as light or dark as her hair but without its warm tone, because her skin undertone is cool"
+         },
+         {
+          "const": "palette_base_hair_lightness",
+          "description": "the base is as light or dark as her hair"
+         },
+         {
+          "const": "palette_base_echoes_eyes",
+          "description": "the base repeats her eye colour"
+         },
+         {
+          "const": "palette_base_her_word",
+          "description": "she named the base colour herself"
+         },
+         {
+          "const": "palette_accent_echoes_eyes",
+          "description": "the accent repeats her eye colour"
+         },
+         {
+          "const": "palette_accent_scheme_partner",
+          "description": "the accent is the partner colour that this palette's scheme gives to the base"
+         },
+         {
+          "const": "palette_accent_her_word",
+          "description": "she named the accent colour herself"
+         },
+         {
+          "const": "palette_accent_muted_low_contrast",
+          "description": "the accent is muted because the light-dark contrast of her features is low"
+         },
+         {
+          "const": "palette_accent_muted_opposite",
+          "description": "the accent is muted because the base is already a strong colour of a far family: only one of the two may be loud"
+         },
+         {
+          "const": "palette_saturation_from_clarity",
+          "description": "the accent is as saturated as the colours of her own features"
+         },
+         {
+          "const": "palette_saturation_her_word",
+          "description": "she named the saturation herself"
+         },
+         {
+          "const": "palette_saturation_from_her_base",
+          "description": "the accent is as saturated as the base she named"
+         },
+         {
+          "const": "palette_dark_from_face",
+          "description": "the dark colour is about as dark as the darkest of her features (values.feature: hair, eyes or skin)"
+         },
+         {
+          "const": "palette_light_from_face",
+          "description": "the light colour is about as light as the lightest of her features (values.feature: hair, eyes or skin)"
+         },
+         {
+          "const": "palette_white_her_word",
+          "description": "the white is the one she said suits her"
+         },
+         {
+          "const": "palette_white_either",
+          "description": "she sees no difference between creamy and pure white on herself: either works"
+         },
+         {
+          "const": "palette_white_from_undertone",
+          "description": "the white follows her skin undertone"
+         },
+         {
+          "const": "palette_metal_her_word",
+          "description": "she named the jewellery metal herself"
+         },
+         {
+          "const": "palette_metal_either",
+          "description": "both gold and silver suit her"
+         },
+         {
+          "const": "palette_metal_from_undertone",
+          "description": "the jewellery metal follows her skin undertone"
+         },
+         {
+          "const": "palette_contrast_boundary",
+          "description": "the light-dark contrast of her features is between two levels, so she is offered both a calm one-colour palette and one with an accent"
+         },
+         {
+          "const": "palette_contrast_low",
+          "description": "the light-dark contrast of her features is low and this calm palette repeats it"
+         },
+         {
+          "const": "palette_contrast_high",
+          "description": "the light-dark contrast of her features is high and this palette with an accent repeats it"
+         },
+         {
+          "const": "palette_contrast_lips",
+          "description": "her lip colour today raises the contrast of her face by one step, so the dark (values.role: dark) or light colour of this palette goes one step further"
+         },
+         {
+          "const": "palette_traits_missing",
+          "description": "no ready palette could be put together: too little is known about her colouring"
+         },
+         {
+          "const": "palette_words_conflict",
+          "description": "no ready palette: the scheme and colours she chose do not fit together; changing the scheme or one of the colours helps"
+         },
+         {
+          "const": "palette_ready_partial",
+          "description": "the ready palettes lack some roles because part of her colouring is unknown"
+         },
+         {
+          "const": "palette_eyes_unknown",
+          "description": "her eye colour is unknown, so no accent can repeat it"
+         },
+         {
+          "const": "palette_eyes_without_hue",
+          "description": "her eyes have no single hue, so no accent repeats them"
+         },
+         {
+          "const": "palette_hair_unknown",
+          "description": "her hair colour is unknown, so there is no base from it"
+         },
+         {
+          "const": "palette_hair_changed",
+          "description": "her hair colour has changed and the new one is unknown, so there is no base from it"
+         },
+         {
+          "const": "palette_undertone_unknown",
+          "description": "whether her skin undertone is warm or cool is unknown, so no white and no metal are named; saying which white or metal suits her fills this"
          },
          {
           "const": "goal_default_no_weights",
@@ -7023,7 +7176,7 @@
          },
          {
           "const": "why_her_undertone",
-          "description": "because it is on the same warm or cool side as her colouring"
+          "description": "the stylist took her undertone into account when choosing the palette. State only this choice context. This reason gives no evidence of a match between her undertone and any item, its visible parts, or the finished outfit"
          },
          {
           "const": "why_her_hair",
@@ -8022,6 +8175,14 @@
           "description": "the accent lies outside her eye colour family (eye_arcs). Echoing the eyes is optional"
          },
          {
+          "const": "print_colour_not_hers",
+          "description": "the main colour of this print lies outside her colour windows (K-PAL-10). Advice only: the print may still be worth it away from her face"
+         },
+         {
+          "const": "print_sharper_than_face",
+          "description": "this is a high-contrast print while the contrast of her face is low (K-PAL-10): a softer print would sit closer to her. Advice only"
+         },
+         {
           "const": "complementary_pair_not_muted",
           "description": "the outfit is led by a pair of opposite colours, and there are more loud colours than the move allows: one of the two should be muted or small (values: hue_gap — the hue spread in degrees, loud — how many are loud, allowed — how many are allowed; soft_palette — true when her palette is soft and both should be muted; on_windows — true when the judgement rests on the windows of colour words, not on a measurement)"
          },
@@ -8143,7 +8304,11 @@
          },
          {
           "const": "outfit_lustre_backgrounds_several",
-          "description": "count is the number of visible surfaces with confirmed soft lustre. Several soft backgrounds compete. Consider a single such background. Alternatives have been tried in this outfit."
+          "description": "count is the number of visible surfaces with confirmed soft lustre. A single soft background is a style habit, not a checked limit. No repair applies."
+         },
+         {
+          "const": "outfit_tonal_relief",
+          "description": "the large garments of this outfit are surely in one hue and lightness. relief: contrast — smooth and raised surfaces meet; same — their relief is alike, so the outfit reads calm and even (K-MAT-04). Information only. No repair applies."
          },
          {
           "const": "outfit_no_third_piece",
@@ -10438,10 +10603,6 @@
           "description": "Compare the formality of the fabric and cut (K-MAT-01). Shape retention or flow is a separate question about the intended silhouette (K-MAT-02)."
          },
          {
-          "const": "scale_to_person",
-          "description": "the scale of prints, accessories and textures matches her own scale (K-SIL-06)"
-         },
-         {
           "const": "layer_hems_apart",
           "description": "the hems of the outer layer and of what is under it do not almost coincide (K-OUT-03, K-OUT-04, K-OUT-43)"
          },
@@ -10532,10 +10693,6 @@
          {
           "const": "tights_link",
           "description": "tights are a link of «shoes – leg – bottom», not a separate choice (K-HOS-02)"
-         },
-         {
-          "const": "jewelry_scale",
-          "description": "the scale of the jewelry repeats the scale of her features (K-JEW-02)"
          },
          {
           "const": "necklace_off_neckline",
@@ -11227,6 +11384,10 @@
    "day": "день",
    "evening": "вечір",
    "night": "ніч"
+  },
+  "sun": {
+   "direct_sun": "на сонці",
+   "shade": "у затінку"
   },
   "season": {
    "winter": "зима",

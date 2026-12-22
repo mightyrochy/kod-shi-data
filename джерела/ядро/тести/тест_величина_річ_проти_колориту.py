@@ -6,7 +6,7 @@ import copy
 from dataclasses import replace
 from unittest import TestCase
 
-from колір_простір_перетворення import lab_з_lch
+from ядро.вимір_кольору import lab_з_lch
 
 from ядро import покупка, ситуація, суд
 from ядро.величини import річ_проти_колориту
@@ -46,6 +46,31 @@ class КолірРечіПроти_її_колориту(TestCase):
         річ = _річ(_профіль(), _сукня())
         self.assertEqual(_коди(річ)[("K-PAL-09", "item_colour_outside_her_palette_near_face")],
                          {"slot": "dress", "outside": ["chroma"]})
+
+    def test_K_PAL_09_суперечливі_відповіді_не_доводять_відхилення_за_тоном(self):
+        """Покупка біля обличчя зберігає невідоме й незалежні висновки суду кольору (#6672)."""
+        відхилення = ("K-PAL-09", "item_colour_outside_her_palette_near_face")
+        фіолетова = _сукня("light_violet")
+        варіанти = (
+            ({}, False),
+            ({"метал": "золото", "білий": "вершковий", "нейтралі": "холодні"}, False),
+            ({"метал": "срібло", "білий": "оптичний", "нейтралі": "теплі"}, False),
+            ({"метал": "золото", "білий": "оптичний"}, False),
+            ({"метал": "золото", "білий": "вершковий", "нейтралі": "теплі"}, True),
+        )
+        for самозвіт, відомо in варіанти:
+            with self.subTest(самозвіт=самозвіт):
+                профіль = dict(_профіль(), драп=самозвіт)
+                річ = _річ(профіль, фіолетова)
+                if відомо:
+                    self.assertEqual(_коди(річ)[відхилення], {"slot": "dress", "outside": ["tone"]})
+                else:
+                    self.assertNotIn(відхилення, _коди(річ))
+                    self.assertNotIn(("K-PAL-17", "item_colour_in_her_palette"), _коди(річ, "supports"))
+                    self.assertIn("колір речі", {м["input"] for м in річ["missing"]})
+                for відтінок, вісь in (("vivid_green", "chroma"), ("pale_greenish_yellow", "lightness")):
+                    певне = _річ(профіль, _сукня(відтінок))
+                    self.assertIn(вісь, _коди(певне)[відхилення]["outside"])
 
     def test_клас_очей_веде_колір_напрямом_а_не_вироком(self):
         """Глибокі очі: насичений колір — за їхнім класом (опора), світлота середня — напряму не дає."""

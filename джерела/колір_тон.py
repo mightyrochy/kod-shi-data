@@ -26,7 +26,7 @@ import operator as _операції
 import re
 import zlib
 
-from колір_простір_перетворення import lch, lab_з_lch
+from ядро.вимір_кольору import lch, lab_з_lch, de_ab
 
 
 RELATIONS = {"analogous":(0,30), "complementary":(180,30), "split":(150,22),
@@ -638,7 +638,7 @@ def око_розрізняє(lab1, lab2, похибка=0.0):
 
     Поріг той самий, що ділить «тон не визначений» у `тепло_кольору` і ядро `сили_сімей`: «не розрізняє» —
     одне визначення, а не друге число поруч."""
-    return math.dist(lab1, lab2) > math.hypot(РЕЄСТР["поріг_помітності"]["val"], float(похибка or 0.0))
+    return de_ab(lab1, lab2) > math.hypot(РЕЄСТР["поріг_помітності"]["val"], float(похибка or 0.0))
 
 
 def _тепло_на_колі(θ):

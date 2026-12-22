@@ -51,10 +51,19 @@
   sheet.addEventListener('close',()=>{if(sheet.open)return;if(originator?.isConnected)originator.focus({preventScroll:true});originator=null;});
   sheet.addEventListener('click',ev=>{if(ev.target===sheet){const r=sheet.getBoundingClientRect();if(ev.clientX<r.left||ev.clientX>r.right||ev.clientY<r.top||ev.clientY>r.bottom)close();}});
   function say(text){node('mirror-chat-status').textContent=text;}
+  /* Де стояти біля найновішої репліки: відповідь стилістки — з її початку, а коротку, що влазить у вікно, видно разом
+     із кінцем стрічки (поле вводу під нею); її репліка — кінець. Вона «тримається кінця» (`following`), поки не гортала
+     вище за це місце. */
+  function latestTop(letter){
+    const end=letter.scrollHeight-letter.clientHeight;
+    const last=letter.querySelector('#чат-стрічка>.репліка:last-child');
+    if(!last?.classList.contains('ші'))return end;
+    return Math.min(end,letter.scrollTop+last.getBoundingClientRect().top-letter.getBoundingClientRect().top-8);
+  }
   function showLatest(){
     requestAnimationFrame(()=>{
       const letter=node('mirror-letter');
-      if(letter.clientHeight)letter.scrollTop=letter.scrollHeight;
+      if(letter.clientHeight)letter.scrollTop=latestTop(letter);
     });
   }
   function setDrawer(open,focus=false){
@@ -85,7 +94,8 @@
      малюється, потім шухляда розмови стає як належить новому екрану. Ніхто інший не міняє «де жінка зараз»:
      `route` (режим), `pair.stage` (сторінка сценарію) і `showExtra` (додатковий екран) — тонкі виклики цієї функції.
      `mode` — режим логіки (`режим()`), `page` — сторінка сценарію, `extra` — додатковий екран із вмістом, `focus` — на
-     початок екрана й фокус на робочу частину, `top` — лише на початок. */
+     початок екрана й фокус на робочу частину, `top` — лише на початок; додатковий екран із `top` відкривається від початку
+     й тоді, коли він уже відкритий з іншим вмістом. */
   function go({mode='',page='',extra=null,focus=false,top=false}={}){
     if(!available())return false;
     if(mode&&режимЕкрана()==='очікування'&&зрізЗбиранняП().зайнято){say('Триває збирання образу.');return false;}
@@ -98,7 +108,7 @@
       const el=node('mirror-extras');el.hidden=false;el.innerHTML=extra.content;
       headerKey='';setHeading(extra.title,extra.controls||button('face','До образу','назад'));
       sync();
-      if(changed){setDrawer(false);work.scrollTop=0;work.focus({preventScroll:true});}
+      if(changed||top){setDrawer(false);work.scrollTop=0;work.focus({preventScroll:true});}
       lastScreen=екранЖінки();
       return true;
     }
@@ -338,7 +348,7 @@
     handle.addEventListener('touchend',ev=>{if(y===null)return;const delta=ev.changedTouches[0].clientY-y;y=null;
       if(Math.abs(delta)>25){lastSwipe=Date.now();setDrawer(delta<0);}},{passive:true});
     handle.addEventListener('click',ev=>{if(Date.now()-lastSwipe<400)ev.stopImmediatePropagation();},true);
-    letter.addEventListener('scroll',()=>{if(letter.clientHeight)following=letter.scrollHeight-letter.scrollTop-letter.clientHeight<75;},{passive:true});
+    letter.addEventListener('scroll',()=>{if(letter.clientHeight)following=letter.scrollTop>latestTop(letter)-75;},{passive:true});
     for(const id of ['ф-зріст','ф-портрет'])if(node(id))new MutationObserver(schedule).observe(node(id),{subtree:true,childList:true,attributes:true,attributeFilter:['src']});
     document.addEventListener('keydown',ev=>{if(ev.key==='Escape'&&drawerOpen&&!sheet.open&&!Екран.стан.аркуш){setDrawer(false);handle.focus({preventScroll:true});}});
     document.addEventListener('click',protectModel,true);
