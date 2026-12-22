@@ -1582,7 +1582,8 @@ def запит(вид, пул, ситуація, профіль, *, образи
     if вид in ("складання", "ремонт"):
         тіло["task"]["rules"].append(
             "Describe styling in worn, one row per relevant item. Record hem_visible and, "
-            "with outerwear, visible_under_coat for each item. When both halves have volume, give visible_line on each "
+            "with outerwear, visible_under_coat for each garment, scarf and jewellery item; bag, headwear, gloves and "
+            "shoes count as visible unless you write no. When both halves have volume, give visible_line on each "
             "relevant piece. Record print_visible for items with a single print and print_role for intended roles in "
             "expressive print pairs. Keep uncertain visibility null. Update worn after a change.")
     if вид == "складання":
