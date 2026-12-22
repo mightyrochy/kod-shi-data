@@ -2259,6 +2259,16 @@ def _опис_keep_by():
     "large_items_light_dark_step": "two visible large items are a clear step of lightness apart: side by side the light one "
                                    "looks lighter and the dark one darker than each does alone (values: attention — "
                                    "noticeable or quiet, what she wants today). A fact to weigh, nothing to repair",
+    "scheme_colour_roles": "how the outfit shares out the accent colour of the day's scheme (values: accent — small: the "
+                           "accent sits only on small items while every visible large item is mainly another colour, so "
+                           "base and accent keep their roles, a support; dominant: every visible large item is mainly the "
+                           "accent colour, so it reads as the base and the outfit has no small accent, a fact to weigh, "
+                           "nothing to repair)",
+    "outfit_saturation_split": "among the visible colours that are not neutral, some are strongly saturated and some are "
+                               "muted by their recorded colour names (values: accent — set_apart: the items carrying the "
+                               "accent of the day's scheme are left out of this comparison; none: the outfit has no planned "
+                               "accent to explain the difference). Colours hold together more easily at one level; a "
+                               "difference made on purpose is fine. A fact to weigh, nothing to repair",
     "outfit_tonal_hue_split": "the colour scheme chosen for the day is tonal — one hue on the large items — and the "
                               "large items named are of different hues for certain: two colours of different hue, "
                               "or two neutrals of different families, warm and cool (values: scheme — scheme "
