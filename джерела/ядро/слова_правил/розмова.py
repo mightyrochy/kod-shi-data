@@ -6,7 +6,8 @@
 ширину», «на роки»), теж вирішує модель: кожне речення починається з того, коли воно діє.
 
 Тон (T8-A.1) окремою темою не є: іде з кожною. T6-4.6 і T6-5 теми не чекають: «ні» і «скажи, що взяти» бувають у
-будь-якому питанні про річ. Парні
+будь-якому питанні про річ. Моду (K-REG-04, K-SYS-07) вона питає прямо, тож брак свіжих відомостей кажемо раз — на
+відміну від спільного K-SIG-01, де відмови не оголошуємо. Парні
 положення корпусу зведено в одне слово: K-LNG-04 — у T6-4.6, K-SHO-15 — у K-SHO-13, R-TYP-04 — у T6-8, т6 §3.6c — у R-USE-06,
 т8 §A.1–§A.3c й §A.1d — у T8-A.1. Факти до слів — у `tool_result`: мірки крамниці з устілкою й `own_items` дає суд речі, `her_wardrobe` —
 список «Мої речі», `her_palette_in_wardrobe` — той самий список проти її палітри (`шафа_і_палітра`), далекі від неї барви —
@@ -106,9 +107,9 @@ def _слово(код, *теми, текст):
         "Lipstick: redder lips tend to make skin look lighter, darker lips darker. Call it a tendency, and do not reason about "
         "lips as about a garment.")),
     _слово("K-REG-04", "fashion", текст=(
-        "What is in fashion: begin with what would serve her: one or two cuts, colours or items, why they suit her or her day, "
-        "what to wear them with. You have no fresh word on fashion and may then say so briefly; call nothing current, "
-        "popular, timeless or outdated.")),
+        "Fashion: begin with what would serve her: a cut, colour or item or two, why they suit her or her day, "
+        "what to wear them with. Then do say once, briefly, that you have no fresh word on fashion: she asked. Call nothing "
+        "current, popular, timeless or outdated.")),
     _слово("T6-8", "her_colours", "size_fit", текст=(
         "She asks for her colour type or figure type: keep her word and answer with what stands behind it, the lightness, warmth "
         "and contrast of her colouring or where a garment sits on her. Name no type as hers.")),
