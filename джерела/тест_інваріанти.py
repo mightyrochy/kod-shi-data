@@ -2844,9 +2844,69 @@ vm.runInContext(fs.readFileSync('показ/розмова_ядра.js', 'utf8')
                     self.assertEqual(журнал["без_коду"], {"trim": 1})
                     # 17816: модель розмови дістає брак коду разом із «нема» — щоб не сказати «у каталозі нема»,
                     # коли каталог лише не каже ознаки; #6770: є збіги — лічби не дістає
-                    self.assertEqual(дані["search"].get("without_code"), None if очікувані else {"trim": 1})
+                    # #6827: модель дістає назви ознак, а не число записів
+                    self.assertEqual(дані["search"].get("not_stated"), None if очікувані else ["trim"])
                     (self.assertNotIn if очікувані else self.assertIn)("catalogue_records_without_code",
                                                                        дані["statement_codes"])
+
+    @staticmethod
+    def _пальта():
+        """Записаний вхід #6827: пальта бежеве й темно-коричневе, чорна куртка, пальто без кольору в записі, пальто без
+        ціни і річ без виду."""
+        речі = (("т1", "coat", "light_yellowish_brown", 2800.0), ("т2", "coat", "dark_brown", 4200.0),
+                ("к1", "jacket", "black", 1500.0), ("т3", "coat", None, 2500.0),
+                ("т4", "coat", "dark_brown", 0.0), ("х1", None, "strong_brown", 900.0))
+        return [{"id": f"{ід}@shop.example", "назва": ід, "слот": "верхній_шар", "ціна": ціна,
+                 "фото": [f"https://shop.example/{ід}.jpg"],
+                 "мітки_речі": {"місце": "верхній_шар",
+                                "код": {**({"kind": вид} if вид else {}), **({"colour": [{"shade": колір}]} if колір else {})}}}
+                for ід, вид, колір, ціна in речі]
+
+    def _знайти_пальто(self, **опис):
+        from conversation_tools import прийняти_виклик
+        from ядро import інструменти_розмови, ситуація
+
+        інструмент, вади = прийняти_виклик({"name": "find_item", "args": {"item_type": "coat", **опис}})
+        self.assertFalse(вади)
+        вхід = {"дата": self._ДАТА, "каталог": self._пальта(), "профіль": {"мірки": self._ТІЛА[0]}}
+        дані, картка, _ = інструменти_розмови._пошук(інструмент["args"], ситуація.порожня(self._ДАТА), вхід)
+        return дані, [в["id"].partition("@")[0] for в in картка["варіанти"]]
+
+    def test_пошук_без_точного_збігу_каже_що_ближче(self):
+        # #6827: «пошукай карамельне пальто» → «нема» без глухого кута: що є без кожної з названих ознак
+        дані, картки = self._знайти_пальто(colour="strong_orange_yellow")
+        self.assertEqual(картки, [], "подібного замість просимого картками не показуємо")
+        пошук = дані["search"]
+        self.assertEqual(пошук["result"], "catalogue_has_none")
+        self.assertEqual(пошук["closer"], [{"without": "colour", "found": 4, "values": ["brown"]}])
+        # запис без виду («461») до моделі не йде; брак названої ознаки — без числа
+        self.assertEqual(пошук["not_stated"], ["colour"])
+        self.assertNotIn("without_code", пошук)
+
+    def test_пошук_без_точного_збігу_і_без_жодної_заміни_каже_чи_є_такі_речі(self):
+        дані, _ = self._знайти_пальто(colour="vivid_green", max_price=100)
+        self.assertEqual(дані["search"]["of_kind"], 4)
+        self.assertNotIn("closer", дані["search"])
+
+    def test_пошук_відбирає_за_ціною_картки_а_речі_без_ціни_рахує_окремо(self):
+        дані, картки = self._знайти_пальто(max_price=3000)
+        self.assertCountEqual(картки, ["т1", "т3"])
+        self.assertEqual((дані["search"]["count"], дані["search"]["without_price"]), (2, 1))
+        дані, картки = self._знайти_пальто(colour="dark_brown", max_price=3000)
+        self.assertEqual(картки, [])
+        self.assertEqual(дані["search"]["without_price"], 1)
+        self.assertEqual(дані["search"]["closer"], [
+            {"without": "colour", "found": 2, "values": ["brown"]},
+            {"without": "max_price", "found": 2, "lowest_price": 4200}])
+
+    def test_межа_ціни_додатне_число(self):
+        from conversation_tools import прийняти_виклик
+
+        for погана in (0, -5, "3000", True):
+            виклик, вади = прийняти_виклик({"name": "find_item",
+                                            "args": {"item_type": "coat", "max_price": погана}})
+            self.assertNotIn("max_price", виклик["args"], repr(погана))
+            self.assertTrue(вади, repr(погана))
 
     def test_фото_зберігає_невідоме_й_двозначне_місце(self):
         кадри = ["ф1", "ф2", "ф3"]
@@ -7110,6 +7170,10 @@ class Розмова_ФотоНеОбриваєРозмову(unittest.TestCase)
     Купівля_Ядро.test_опис_покупки_без_фото_йде_до_того_самого_суду,
     Купівля_Ядро.test_край_зі_скрина_крамниці_судиться_для_двох_тіл,
     Купівля_Ядро.test_пошук_показує_тільки_збіги_за_кодами_і_судить_кожен,
+    Купівля_Ядро.test_пошук_без_точного_збігу_каже_що_ближче,
+    Купівля_Ядро.test_пошук_без_точного_збігу_і_без_жодної_заміни_каже_чи_є_такі_речі,
+    Купівля_Ядро.test_пошук_відбирає_за_ціною_картки_а_речі_без_ціни_рахує_окремо,
+    Купівля_Ядро.test_межа_ціни_додатне_число,
     Купівля_Ядро.test_фото_зберігає_невідоме_й_двозначне_місце,
     Купівля_Ядро.test_межа_погоди_й_ошатності_доходить_до_моделі_розмови,
     Купівля_Ядро.test_власна_річ_і_її_фото_лишаються_в_наступному_ході,
