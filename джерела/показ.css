@@ -1615,7 +1615,7 @@ html[data-pair-page="mirror"] #pair-feedback>:not(#сц-увага){display:none
 [data-hand=vytynanka] :is(.pair-spread:not(.pair-hand-frame),.rack-pair,.studio-assessment){border-top:3px double var(--pigment)}
 [data-hand=kahlia] :is(.pair-spread:not(.pair-hand-frame),.rack-pair,.studio-assessment){border-top:3px double var(--ink);border-bottom:3px double var(--hair)}
 [data-hand=klyny] :is(.pair-spread:not(.pair-hand-frame),.rack-pair,.studio-assessment){border-top:3px solid var(--accent)}
-.pair-swap-photo{display:block;height:100px;max-width:100%;object-fit:contain}.pair-worn-card .біб-текст:after{content:"Вдягала";font-size:.77rem;color:var(--accent)}
+.pair-swap-photo{display:block;height:100px;max-width:100%;object-fit:contain}.pair-replacement small+.pair-swap-photo{margin-top:18px}.pair-worn-card .біб-текст:after{content:"Вдягала";font-size:.77rem;color:var(--accent)}
 
 .studio .pair-variant-lead{display:grid;width:100%;padding:0;gap:7px;text-align:left;align-content:start;overflow-wrap:anywhere}
 .pair-variant-lead .rack-photo{height:clamp(135px,40vw,240px);width:100%;aspect-ratio:auto;background:var(--wash)}
