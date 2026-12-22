@@ -19,7 +19,7 @@ import sys, pathlib, json
 _К = pathlib.Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(_К))
 import bridge as B, status as СТ
-import колір_простір_перетворення as КС
+from ядро import вимір_кольору as КС
 import фід_каталог as Ф
 
 with open(_К / "стенд_вх.json", encoding="utf-8") as файл:
