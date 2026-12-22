@@ -91,10 +91,14 @@ window.createMirrorPair = function(R) {
     let content='<div class="pair-column-titles"><span>Ти сказала</span><span>Люстерко зрозуміло</span></div>';
     if(selected&&!nativeFacts.length)content+=row('<strong>'+e(selected)+'</strong>','=',b('pair-edit',selected,'','нагода','studio-text pair-confirmed'),'key');
     if(nativeFacts.length)content+=nativeFacts.join('');
-    if(utterances.length&&!nativeFacts.length){
-      const note=utterances.at(-1);
-      content+=row('«'+e(note.текст)+'»',note.локальна?'·':'…',note.локальна?'Збережено в нагоді':'Очікує уточнення');
-    }
+    /* Репліки без фактів стоять поруч із фактами; з якої факти взято, каже ядро (`взяті_репліки`). Картка без цього
+       переліку записана давнішим ядром: при фактах реплік вона не повторює. */
+    const taken=card?.взяті_репліки;
+    /* репліка ходу, що ще йде, поруч із фактами не стає: чи взято з неї факт, скаже відповідь, а новий рядок посеред
+       ходу перемалював би екран, кнопки якого хід саме називає моделі */
+    const asking=nativeFacts.length&&СТАН_РОЗМОВИ_П.хід?ЧАТ_П.findLast(n=>n.хто==='людина'):null;
+    if(taken||!nativeFacts.length)content+=utterances.filter(n=>n!==asking&&!taken?.includes(n.текст))
+      .map(n=>row('«'+e(n.текст)+'»',n.локальна?'·':'…',n.локальна?'Збережено в нагоді':'Очікує уточнення')).join('');
     if(!selected&&!utterances.length&&!nativeFacts.length)content+=row(action('pair-occasion','Обрати нагоду'),'?','Куди збираєшся?');
     const more=fields.filter(([key])=>key!=='нагода').map(([key,title])=>{
       const val=byText('зн-'+key);
