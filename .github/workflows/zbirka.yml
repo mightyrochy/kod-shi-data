@@ -51,8 +51,10 @@ permissions:
 # Виклик самозлиття — своя черга: у черзі `main` новий запуск витіснив би очікувану збірку push, а легкий шлях виклику
 # не збирає її джерел. Повний виклик після коду (`kod`) — своя група: легкий виклик документа не витісняє повну збірку
 # (черга групи тримає один запуск і одного очікуваного; очікуваний новіший бере вже весь main злитого).
+# Коротка перевірка чернетки — своя група: GitHub заводить запуски пушу й зняття чернетки в довільному порядку, і
+# короткий, заведений пізніше, скасовував би повний (#6811).
 concurrency:
-  group: збірка-показу-${{ github.event_name == 'pull_request' && github.ref || inputs.pislia && (inputs.kod && 'kod' || 'dokument') || 'main' }}
+  group: збірка-показу-${{ github.event_name == 'pull_request' && format('{0}{1}', github.ref, github.event.pull_request.draft && '-чернетка' || '') || inputs.pislia && (inputs.kod && 'kod' || 'dokument') || 'main' }}
   cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 
 jobs:
