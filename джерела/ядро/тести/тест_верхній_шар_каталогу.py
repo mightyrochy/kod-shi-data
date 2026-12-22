@@ -34,7 +34,7 @@ class ПравилаРечі(TestCase):
             with self.subTest(назва):
                 вирок = ПРАВИЛА["K-OUT-38"](РЕЧІ[назва], холод)
                 self.assertEqual(вирок, ("так", "oversize_lets_wind_in", {"open": де}))
-                речення = картка.слова_знахідки(*вирок[1:])
+                речення = картка.слова_знахідки(*вирок[1:])["дія"]
                 self.assertEqual([с for с in ("рукавички", "шарф") if с in речення], list(чим))
         self.assertIsNone(ПРАВИЛА["K-OUT-38"](РЕЧІ["вузьке пальто"], холод))
 
@@ -54,7 +54,7 @@ class ПравилаРечі(TestCase):
 
         self.assertEqual([каже(погода=п) for п in ("frost", "deep_frost")], [True, False])
         self.assertTrue(каже(погода="deep_frost", реагенти=True))
-        self.assertIn("одразу після виходу", картка.слова_знахідки("salt_slush_warmer_wears_faster", {}))
+        self.assertIn("одразу після виходу", картка.слова_знахідки("salt_slush_warmer_wears_faster", {})["дія"])
 
     def test_шовк_у_сніг(self):
         """K-WEA-08: мокрий шовк втрачає вигляд; у суху погоду хустка просто прикраса."""
