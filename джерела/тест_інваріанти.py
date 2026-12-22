@@ -7448,10 +7448,8 @@ class Ядро_ГотовийКаталог(unittest.TestCase):
         частини = {р.ід: self.річ.частини(р) for _, р in пари}
         return [р for _, р in пари], частини, set(self.пул._ПРОЧИТАНИЙ["види"])
 
-    def _прийняти(self, дані=None, сума=None):
-        import hashlib
-        дані = self.файл if дані is None else дані
-        return self.модуль.прийняти(дані, сума or hashlib.sha256(self.файл).hexdigest())
+    def _прийняти(self, дані=None):
+        return self.модуль.прийняти(self.файл if дані is None else дані, *self.модуль.підпис(self.файл))
 
     def test_з_файла_те_саме_що_з_читання_і_без_читання(self):
         from unittest.mock import patch
@@ -7476,10 +7474,20 @@ class Ядро_ГотовийКаталог(unittest.TestCase):
         self.assertEqual(з_файла, з_читання)
 
     def test_чужий_чи_обрізаний_файл_не_береться(self):
-        for назва, дані in (("обрізаний", self.файл[:-100]), ("чужий", b"not a catalog")):
+        import gzip, pickle
+        чужий = gzip.compress(pickle.dumps(len(self.рядки)))
+        довший = gzip.compress(gzip.decompress(self.файл) + b"x")
+        from unittest.mock import patch
+        for назва, дані in (("обрізаний", self.файл[:-100]), ("не gzip", b"not a catalog"), ("чужий", чужий),
+                            ("довший за вшитий розмір", довший)):
             with self.subTest(назва), self.assertWarns(UserWarning):
-                self.assertEqual(self._прийняти(дані), "sha256_mismatch")
+                with patch.object(self.модуль.pickle, "Unpickler", side_effect=AssertionError("чужий файл у pickle")):
+                    self.assertRegex(self._прийняти(дані), "^(sha256_mismatch|unreadable)")
         self.assertEqual(len(self.пул.прочитаний_каталог(self.рядки)), len(self.рядки))
+
+    def test_те_саме_стиснення_іншим_zlib_приймається(self):
+        import gzip
+        self.assertEqual(self._прийняти(gzip.compress(gzip.decompress(self.файл), compresslevel=1)), "ready")
 
     def test_файл_іншого_каталогу_відкинуто_і_каталог_прочитано(self):
         self.assertEqual(self._прийняти(), "ready")
@@ -7740,6 +7748,7 @@ class Ядро_ГотовийКаталог(unittest.TestCase):
     Ядро_ГотовийКаталог.test_з_файла_те_саме_що_з_читання_і_без_читання,
     Ядро_ГотовийКаталог.test_файл_долетів_посеред_прогріву,
     Ядро_ГотовийКаталог.test_чужий_чи_обрізаний_файл_не_береться,
+    Ядро_ГотовийКаталог.test_те_саме_стиснення_іншим_zlib_приймається,
     Ядро_ГотовийКаталог.test_файл_іншого_каталогу_відкинуто_і_каталог_прочитано,
     Ядро_ГотовийКаталог.test_ті_самі_байти_за_іншого_PYTHONHASHSEED_і_в_іншій_теці,
 )
