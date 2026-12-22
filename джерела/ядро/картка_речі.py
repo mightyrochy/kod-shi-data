@@ -26,6 +26,17 @@ _МІСЦЯ = {SLOT_CODES[місце]: місце for місце in З.МІСЦ�
 ЗАПИТ_ОПИСУ = ("Look closely at the photos and describe in detail the item named in the caption. Describe only this item "
                "and only what you see. Write in English, in plain prose.")
 
+_ЗАПИТ_ОПИСІВ = """The numbered photos are a shop's gallery of one item sold in several colours. The shop does not say which photo shows which colour.
+
+Caption: {назва}
+Colours on sale, in the shop's own words:
+{кольори}
+
+1. For every photo say which of these colours the item has in it. Look only at this item, not at what is worn with it. The shop's colour names can be fanciful, so weigh each photo against the whole list and against the other photos. Photos given the same number must show the same shade. Answer null when the photo shows none of the listed colours, shows several at once, or two names fit equally well. Some colours may have no photo.
+2. Then take the colours that have a photo one by one. For each, look closely at its photos and describe in detail the item in them, as if you had been shown no other. Describe only this item and only what you see. Write in English, in plain prose, two or three paragraphs.
+
+Reply with JSON only: {{"photos": [{{"photo": 1, "looks": "the item's colour as you see it", "colour": 2 or null}}, ...], "descriptions": {{"2": "...", ...}}}}"""
+
 _ВСТУП = """An app that puts outfits together knows an item only by your answers. Read the whole description of the item, then answer each question with the code that is true of this item. "one": the single closest code. "one or two": the same, but when the truth lies between two neighbouring codes, or the description leaves both open, a list of the two. "any": a list of all the codes that are true, in brackets even when there is one.
 
 Judge by the meaning of the code and by everything the description says. If the item has no such thing at all (the sleeve of a skirt, the pattern of a plain item), answer 0. If the item has it but none of the codes is true of it, answer with a few words of your own instead of a code. If the description gives nothing to judge by, answer null.
@@ -42,6 +53,37 @@ _ЗІ_СЛІВ = """There is no photo of this item: the description is only what
 def запит_опису(назва):
     """Текст поруч із фото: опис словами. `назва` лише показує, котра річ на фото продається."""
     return f"{ЗАПИТ_ОПИСУ}\n\nCaption: {назва}"
+
+
+def запит_описів(назва, кольори):
+    """Текст після пронумерованих кадрів товару, якому крамниця дала одну галерею на всі кольори: котрий колір на кожному
+    кадрі й опис речі в кожному кольорі, який видно."""
+    перелік = "\n".join(f"{н}. {колір}" for н, колір in enumerate(кольори, 1))
+    return _ЗАПИТ_ОПИСІВ.format(назва=назва, кольори=перелік)
+
+
+def прочитати_описи(відповідь, кольори, кадрів):
+    """Відповідь на `запит_описів` → {колір: (номери кадрів, опис)} лише для кольорів, які видно. Пропущений кадр, чужий
+    номер чи колір із кадром без опису — ValueError."""
+    дані, _, вада = читач.перший_обʼєкт(відповідь)
+    if вада:
+        raise ValueError(вада)
+    фото, описи = дані.get("photos"), дані.get("descriptions")
+    if not isinstance(фото, list) or not isinstance(описи, dict) or not all(isinstance(ф, dict) for ф in фото):
+        raise ValueError('no "photos" or "descriptions"')
+    if len(фото) != кадрів or not all(any(ф.get("photo") == н for ф in фото) for н in range(1, кадрів + 1)):
+        raise ValueError(f"every photo from 1 to {кадрів} must be listed once")
+    if any(ф.get("colour") not in (None, *range(1, len(кольори) + 1)) for ф in фото):
+        raise ValueError('"colour" is not a number from the list')
+    чий = {ф["photo"]: ф.get("colour") for ф in фото}
+    вихід = {}
+    for н, колір in enumerate(кольори, 1):
+        кадри, опис = tuple(к for к in sorted(чий) if чий[к] == н), описи.get(str(н))
+        if кадри and (not isinstance(опис, str) or not опис or опис.isspace()):
+            raise ValueError(f"no description for colour {н}")
+        if кадри:
+            вихід[колір] = кадри, опис
+    return вихід
 
 
 def _коди(форма):
