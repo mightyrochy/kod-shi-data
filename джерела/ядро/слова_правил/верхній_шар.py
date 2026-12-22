@@ -7,17 +7,21 @@
 from сценарій import МОРОЗНІ_СМУГИ, СИЛЬНИЙ_ВІТЕР
 
 from .. import придатність
-from ..величини.носіння_верхнього_шару import є_пояс
+from ..величини import краї_шарів, шар_під_шаром
+from ..величини.носіння_верхнього_шару import _пояс_не_знімається, є_пояс
 from ..мета_дня import мета_дня
-from ..правила_речі.основа import певно, положення, розгорнути
+from ..правила_речі.основа import кандидати, певно, положення, розгорнути
 from . import ВИБІР, ОПИС, РЕМОНТ, СКЛАДАННЯ, Слово
-from .умови import погода, усі
+from .умови import будь, не, погода, усі
 
 _НОСІННЯ = (ВИБІР, ОПИС)
 _ШАР = "верхній_шар"
 # Поли розводять, коли тепла вистачає й так (K-OUT-01, K-OUT-32: «не мороз»; холод — застібнуто, `стан_піл`).
 _М_ЯКО = погода("cool", "mild", "warm")
+_ХОЛОД = погода("cold", *МОРОЗНІ_СМУГИ)
 _ВІДКЛАДНИЙ = ("lapels", "shirt_collar", "open_collar")
+_ЛАЦКАНИ = ("lapels", "shawl")
+_ВЕРХНЄ = ("coat", "outer_jacket")
 _ПИШНИЙ_РУКАВ = ("puff", "lantern")
 # «Довге» пальто — певно нижче коліна: межу K-OUT-10 корпус словом «довге» лишає без числа.
 _КОРОТКЕ = frozenset({"bust", "underbust", "waist"})
@@ -30,20 +34,8 @@ def _факт(д, поле):
     return () if факт is None else розгорнути(факт.значення)
 
 
-def _вітер(д):
+def _вітер(д, _речі=()):
     return СИЛЬНИЙ_ВІТЕР in _факт(д, "смуга_вітру")
-
-
-def _вітер_чи_холод(д, _речі):
-    return _вітер(д) or д.погода in (*МОРОЗНІ_СМУГИ, "cold")
-
-
-def _прохолодно_чи_вітер(д, _речі):
-    return д.погода == "cool" or д.погода == "mild" and _вітер(д)
-
-
-def _тихо(д, _речі):
-    return not _вітер(д)
 
 
 def _зони(д):
@@ -73,23 +65,47 @@ def _однобортне(річ):
     return певно(річ, "front_closure", ("single_breasted",))
 
 
+def _зріст_відомий(д, _речі):
+    """Її зріст відомий: межі високої й невисокої корпус лишає спірними, тож числа слово не каже."""
+    return isinstance(д.профіль, dict) and bool(д.профіль.get("зріст"))
+
+
+def _без_шарфа(_д, речі):
+    return not any(р.слот == "шарф" for р in речі)
+
+
 def _довге_гладке(річ):
-    """K-OUT-10: довге однобортне пальто без рисунка й пояса — одне суцільне полотно."""
-    рівні = положення(річ, "length")
+    """K-OUT-10: довге однобортне пальто без рисунка, пояса й лацканів — одне суцільне полотно."""
+    рівні, комір = положення(річ, "length"), кандидати(річ, "collar")
     return (певно(річ, "kind", ("coat",)) and _однобортне(річ) and певно(річ, "print", ("none",))
-            and є_пояс(річ) is False and bool(рівні) and _ДОВГЕ.issuperset(рівні))
+            and є_пояс(річ) is False and bool(рівні) and _ДОВГЕ.issuperset(рівні)
+            and bool(комір) and not set(комір) & set(_ЛАЦКАНИ))
+
+
+def _свій_шар_сперечається(д, речі):
+    """K-OUT-11: край її власного пальта збігся з подолом під ним (K-OUT-03), а замінити його нічим."""
+    свої = {р.ід for р in речі if р.слот == _ШАР and р.чия is not None}
+    return bool(свої) and any(іди[0] in свої for _, іди in краї_шарів.виміряти(речі, д, вдягнено=д.вдягнено).близькі)
 
 
 def _плащ_із_поясом(річ):
     return є_пояс(річ) is True and (певно(річ, "nickname", ("trench",)) or придатність.лише_захист(річ))
 
 
-def _двобортне_з_поясом(річ):
-    return певно(річ, "front_closure", ("double_breasted",)) and є_пояс(річ) is True
+def _двобортне(пояс):
+    """K-OUT-35: двобортний шар, чий пояс `пояс(річ)` — чи його нема."""
+    return _шар(lambda р: певно(р, "front_closure", ("double_breasted",)) and пояс(р))
 
 
-def _прямий_стьобаний(річ):
-    return (певно(річ, "surface", ("quilted",)) and певно(річ, "silhouette", ("straight",)) and є_пояс(річ) is False)
+def _об_ємне_без_талії(річ):
+    """K-OUT-26: пуховик чи інша об'ємна верхня річ, у якої нема ні пояса, ні приталеного контуру."""
+    контур = кандидати(річ, "silhouette")
+    return (певно(річ, "kind", _ВЕРХНЄ) and (певно(річ, "surface", ("quilted",)) or певно(річ, "fit", ("oversized",)))
+            and bool(контур) and "fitted" not in контур and є_пояс(річ) is False)
+
+
+def _тримає_пояс(річ):
+    return певно(річ, "front_closure", ("wrap", "open")) and є_пояс(річ) is True
 
 
 def _вузький_шар(річ):
@@ -97,8 +113,9 @@ def _вузький_шар(річ):
 
 
 def _накинути_можна(річ):
-    """K-OUT-33: плече тримає лише вшивний рукав із лацканами."""
-    return певно(річ, "armhole", ("set_in",)) and певно(річ, "collar", ("lapels",))
+    """K-OUT-33: на плечах тримається пальто чи жакет зі вшивним рукавом і відкладним коміром; м'який пуховик — ні."""
+    return (певно(річ, "kind", ("coat", "jacket")) and певно(річ, "armhole", ("set_in",))
+            and певно(річ, "collar", _ВІДКЛАДНИЙ) and not певно(річ, "surface", ("quilted",)))
 
 
 def _жакет(річ):
@@ -115,7 +132,15 @@ def _сорочка_з_довгим_рукавом(річ):
     return певно(річ, "collar", ("shirt_collar",)) and певно(річ, "sleeve_length", ("wrist", "hand"))
 
 
+def _не_вміщає(д, речі):
+    """K-OUT-06: під застебнутим шаром річ, яка в нього не влазить."""
+    вимір = шар_під_шаром.виміряти(речі, д, вдягнено=д.вдягнено)
+    return any(код == шар_під_шаром._ТІСНО for код, *_ in вимір.заяви)
+
+
 _ПИШНИЙ_ПІД_ВУЗЬКИМ = усі(_на(("верх", "сукня"), lambda р: певно(р, "sleeve_shape", _ПИШНИЙ_РУКАВ)), _шар(_вузький_шар))
+_ДОВГЕ_ГЛАДКЕ = усі(_без_шарфа, _шар(_довге_гладке))
+_ТАЛІЯ = усі(_хоче_лінії_талії, _шар(_об_ємне_без_талії))
 
 СЛОВА = (
     Слово("K-WEA-02", "In frost the coat is the outfit: choose coat, hat, scarf and boots first.",
@@ -123,36 +148,54 @@ _ПИШНИЙ_ПІД_ВУЗЬКИМ = усі(_на(("верх", "сукня"), l
     Слово("K-OUT-39", "She wants less focus on her hips: outerwear with defined shoulders, a wide collar or fur trim at the "
           "neck balances them.",
           усі(_просить_стегна, _шар(lambda р: True))),
+    # Межу холоду K-OUT-02 бере з K-OUT-01: у мороз довжину вирішує тепло. М'якшої погоди верхній шар — не пальто.
+    Слово("K-OUT-02", "Shorter frame, shorter coat; below-knee suits a tall one, waisted, not belted.",
+          усі(погода("cold", "cool"), _зріст_відомий, _шар(lambda р: певно(р, "kind", ("coat",)))), (СКЛАДАННЯ,)),
     Слово("K-OUT-10", "A long plain single-breasted coat worn closed can look like one heavy block: break it with a scarf, a "
-          "visible collar or an open front.", усі(_М_ЯКО, _шар(_довге_гладке)), (РЕМОНТ, *_НОСІННЯ)),
-    Слово("K-OUT-11", "Her own coat may clash with the hem or volume beneath it. Before replacing anything, change how it is "
-          "worn: open it or belt it.",
-          усі(_М_ЯКО, _шар(lambda р: р.чия is not None), _на(("сукня", "низ"), lambda р: True)), (РЕМОНТ,)),
-    Слово("K-OUT-13", "The high collar of this outer layer already shields the neck: close it to the top, and skip the scarf "
-          "or keep it thin.",
-          усі(_вітер_чи_холод, _шар(lambda р: певно(р, "collar", ("turtleneck",)))), (РЕМОНТ, *_НОСІННЯ)),
+          "visible collar or an open front.", усі(_М_ЯКО, _ДОВГЕ_ГЛАДКЕ), (РЕМОНТ, *_НОСІННЯ)),
+    Слово("K-OUT-10.cold", "This long plain coat closed can look like one heavy block: break it with a scarf or a visible "
+          "collar.", усі(_ХОЛОД, _ДОВГЕ_ГЛАДКЕ), (РЕМОНТ, *_НОСІННЯ)),
+    Слово("K-OUT-11", "Her own coat ends level with the hem under it. Before replacing anything, change how it is worn: open, "
+          "or belted tightly at the waist.", усі(_М_ЯКО, _свій_шар_сперечається), (РЕМОНТ,)),
+    Слово("K-OUT-11.cold", "Her own coat ends level with the hem under it. Before replacing anything, belt it tightly at the "
+          "waist; it stays closed in the cold.", усі(_ХОЛОД, _свій_шар_сперечається), (РЕМОНТ,)),
+    Слово("K-OUT-13", "The high collar of this outer layer already shields the neck from the wind: close it to the top, and "
+          "skip the scarf or keep it thin.",
+          усі(_вітер, _шар(lambda р: певно(р, "collar", ("turtleneck",)))), (РЕМОНТ, *_НОСІННЯ)),
     Слово("K-OUT-19", "Knot the trench belt rather than buckling it neatly; when the trench is worn open, tie the belt at "
           "the back.", усі(_М_ЯКО, _шар(_плащ_із_поясом)), _НОСІННЯ),
-    Слово("K-OUT-26", "This straight puffer regains a waist with a belt over it, if the padding is thin or medium; skip it "
-          "on a very thick one.",
-          усі(_хоче_лінії_талії, _шар(_прямий_стьобаний)), (РЕМОНТ, *_НОСІННЯ)),
-    Слово("K-OUT-29", "Optional styling: turn the coat collar up for a livelier line and some neck cover.",
-          усі(_прохолодно_чи_вітер, _шар(lambda р: певно(р, "kind", ("coat",)) and певно(р, "collar", _ВІДКЛАДНИЙ))),
+    Слово("K-OUT-19.cold", "Knot the trench belt rather than buckling it neatly.", усі(_ХОЛОД, _шар(_плащ_із_поясом)), _НОСІННЯ),
+    Слово("K-OUT-26", "This bulky layer has no waist: put a belt over it, unless the padding is very thick, or wear it open for "
+          "a longer, narrower line.", усі(_М_ЯКО, _ТАЛІЯ), (РЕМОНТ, *_НОСІННЯ)),
+    Слово("K-OUT-26.cold", "This bulky layer has no waist: put a belt over it, unless the padding is very thick.",
+          усі(_ХОЛОД, _ТАЛІЯ), (РЕМОНТ, *_НОСІННЯ)),
+    Слово("K-OUT-29", "Optional: turn the coat collar up for a livelier line and some neck cover.",
+          усі(будь(_ХОЛОД, погода("cool", "mild")), _без_шарфа,
+              _шар(lambda р: певно(р, "kind", _ВЕРХНЄ) and певно(р, "collar", (*_ВІДКЛАДНИЙ, "turtleneck")))),
           _НОСІННЯ),
     Слово("K-OUT-32", "Puffy sleeves do not fit into this slim outer layer: take a roomier one or a cape.",
           _ПИШНИЙ_ПІД_ВУЗЬКИМ, (РЕМОНТ, *_НОСІННЯ)),
-    Слово("K-OUT-33", "Its set-in shoulders and lapels let this coat be draped over the shoulders, only for a short, mild "
-          "transfer.", усі(_М_ЯКО, _ПИШНИЙ_ПІД_ВУЗЬКИМ, _шар(_накинути_можна)), _НОСІННЯ),
-    Слово("K-OUT-35", "This double-breasted coat can be worn open only with its belt taken off; otherwise fasten it.",
-          усі(_М_ЯКО, _тихо, _шар(_двобортне_з_поясом)), _НОСІННЯ),
+    Слово("K-OUT-33", "What is under this layer does not fit its sleeves or body: it can be draped over the shoulders instead, "
+          "only for a short, mild transfer; a double-breasted one holds best.",
+          усі(_М_ЯКО, будь(_ПИШНИЙ_ПІД_ВУЗЬКИМ, _не_вміщає), _шар(_накинути_можна)), (РЕМОНТ, *_НОСІННЯ)),
+    Слово("K-OUT-35", "This double-breasted layer can be worn open only with its belt taken off; otherwise fasten it.",
+          усі(_М_ЯКО, не(_вітер), _двобортне(lambda р: є_пояс(р) is True and not _пояс_не_знімається(р))), _НОСІННЯ),
+    Слово("K-OUT-35.fixed", "The belt of this double-breasted layer does not come off: keep it fastened, an open front would "
+          "leave the belt hanging.",
+          усі(_М_ЯКО, _двобортне(_пояс_не_знімається)), _НОСІННЯ),
+    Слово("K-OUT-35.beltless", "This double-breasted layer has no belt, so it may also be worn open.",
+          усі(_М_ЯКО, не(_вітер), _двобортне(lambda р: є_пояс(р) is False)), _НОСІННЯ),
+    # K-OUT-08: припуск певний, коли шар тримає пояс, а не ґудзики; у холод під нього лізе товстий светр.
+    Слово("K-OUT-08", "A belt, not buttons, closes this coat: it can be loosened over a thick jumper and drawn in over a thin "
+          "one.", усі(_ХОЛОД, _шар(_тримає_пояс)), (РЕМОНТ, ОПИС)),
     Слово("K-MEN-02", "Judge a short blazer, high button and short lapels as one fault, not three, and no fault if cropped by "
           "design; a stiff suit build on a casual blazer looks borrowed.",
           _шар(_короткий_жакет), (РЕМОНТ, *_НОСІННЯ)),
     # K-MEN-06 — про манжет: рукав сорочки тримає застебнутий на зап'ясті манжет.
-    Слово("K-MEN-04", "Under the blazer show a narrow strip of shirt cuff, buttoned to hold at the wrist; end the jacket sleeve "
+    Слово("K-MEN-04", "Under the blazer show a narrow strip of buttoned shirt cuff; end the jacket sleeve "
           "at the wrist bone or push it up; tuck collar points under the lapels unless worn over on purpose.",
           усі(_шар(_жакет), _на(("верх",), _сорочка_з_довгим_рукавом)), _НОСІННЯ),
-    Слово("K-MEN-08", "Buttoned, a blazer needs a mid or high waistband that meets its button; with a low rise wear it open.",
+    Слово("K-MEN-08", "A blazer's button should meet a mid or high waistband; with a low rise wear it open.",
           усі(_шар(_жакет), _на(("низ",), lambda р: певно(р, "rise", ("low",)))),
           (СКЛАДАННЯ, РЕМОНТ, *_НОСІННЯ)),
 )

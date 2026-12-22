@@ -121,9 +121,11 @@ class СловаХолоду(unittest.TestCase):
         self.assertNotIn("K-OUT-20", _коди(_день("cold"), self.ПАЛЬТО))
 
     def test_вітер_лише_коли_вона_сказала(self):
-        self.assertIn("K-OUT-24", _коди(_день("frost", смуга_вітру="strong"), self.ПАЛЬТО))
-        self.assertNotIn("K-OUT-24", _коди(_день("frost"), self.ПАЛЬТО))
-        self.assertNotIn("K-OUT-24", _коди(_день("warm", смуга_вітру="strong"), self.ПАЛЬТО))
+        дублянка = _річ("верхній_шар", kind="coat", material="shearling", warmth="warm")
+        self.assertIn("K-OUT-24", _коди(_день("frost", смуга_вітру="strong"), дублянка))
+        self.assertNotIn("K-OUT-24", _коди(_день("frost"), дублянка))
+        self.assertNotIn("K-OUT-24", _коди(_день("warm", смуга_вітру="strong"), дублянка))
+        self.assertNotIn("K-OUT-24", _коди(_день("frost", смуга_вітру="strong"), self.ПАЛЬТО), "вітер стримує шкіра")
 
     def test_обсяг_слів_погоди_звичайного_дня(self):
         з_погоди = {с.код for с in слова_правил.ЧАСТИНИ["погода"].СЛОВА}
