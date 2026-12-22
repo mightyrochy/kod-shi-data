@@ -356,10 +356,10 @@ def картка_з_dom(url, html, dom, факти=None):
     текст = dom.get("text") or ""
     опис = факти.get("опис") or ""
     фото = [urljoin(url, x) for x in dom.get("imgs") or []]
-    if ld.get("image"):
-        for x in (ld["image"] if isinstance(ld["image"], list) else [ld["image"]]):
-            if isinstance(x, str) and x not in фото: фото.insert(0, x)
-            elif isinstance(x, dict) and x.get("url") and x["url"] not in фото: фото.insert(0, x["url"])
+    # кадри розмітки, яких нема в галереї, — попереду й у порядку крамниці: першим вона ставить кадр, де річ видно цілою
+    розмітка = ld.get("image") if isinstance(ld.get("image"), list) else [ld.get("image")]
+    розмітка = [x.get("url") if isinstance(x, dict) else x for x in розмітка]
+    фото = [x for x in dict.fromkeys(розмітка) if isinstance(x, str) and x and x not in фото] + фото
     if o.get("og:image") and o["og:image"] not in фото:
         фото.insert(0, urljoin(url, o["og:image"]))
     розміри = sorted({(s["р"] + (" нема" if s.get("нема") else "")) for s in dom.get("sizes") or []})

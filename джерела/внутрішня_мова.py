@@ -1280,15 +1280,14 @@ def _опис_keep_by():
                               "missing — colour_measure: neither a measurement nor a shop colour word places it "
                               "on one side; a photo of the item in daylight lets it be judged)",
     # ── «ЗНАЙДИ МЕНІ ТАКУ»: ПОШУК У КАТАЛОЗІ (`find_item`, `ядро.інструменти_розмови`) ──
-    "catalogue_variants_found": "the catalogue has items that match every code of her description; each is shown "
-                                "with the code's judgement for her (values: count — how many; asked — the codes "
-                                "of her description)",
-    "catalogue_has_none": "the catalogue has no item that matches every code of her description; nothing similar "
-                          "is offered in its place (values: asked — the codes of her description)",
-    "catalogue_records_without_code": "some catalogue items of this kind do not state this feature, so the code "
-                                      "cannot tell whether they match and does not show them; the catalogue does "
-                                      "not say they lack it (search.without_code: each feature and how many items "
-                                      "do not state it)",
+    "catalogue_variants_found": "the catalogue has items that match every code of her description and her price "
+                                "limit; each is shown with the code's judgement for her (values: count — how many; "
+                                "asked — the codes of her description)",
+    "catalogue_has_none": "the search found no item that matches every code of her description and her price limit; "
+                          "nothing similar is offered in its place (values: asked — the codes of her description)",
+    "catalogue_records_without_code": "some catalogue items of this kind do not state a feature she asked for, so "
+                                      "the code cannot tell whether they match and does not show them; the catalogue "
+                                      "does not say they lack it (search.not_stated: those features)",
     # ── ЇЇ РІЧ НА КАРТЦІ: ЧИМ РЕШТА ОБРАЗУ ЇЇ ПОМʼЯКШУЄ (`річ_з_фото.помʼякшення`) ──
     "her_item_in_every_look": "she chose this item herself, so it stands in every outfit",
     "colour_unknown_rest_not_matched": "this item's colour is unknown, as neither a photo measured it nor "
@@ -3987,6 +3986,11 @@ if _спільні:
     "lightest_item_on_goal_zone": "the visible item covering the zone she wants to draw attention away from is certainly "
                                   "lighter, by a step of lightness, than every other visible major item, so it pulls "
                                   "the eye there",
+    "brightest_item_on_goal_zone": "the visible item covering the zone she wants to draw attention away from is certainly "
+                                   "the only strongly saturated major item, so its colour pulls the eye there",
+    "shiniest_item_on_goal_zone": "the visible item lying on the zone she wants to draw attention away from has a "
+                                  "pronounced shine and is certainly shinier than every other visible major item, so it "
+                                  "pulls the eye there",
     "legs_without_own_layer": "the legs lack their own layer between the lower garment and the shoes on a day "
                               "that needs outerwear. A closed outer layer may cover the gap",
     "hem_position_unknown": "the item record does not say where the hem falls relative to the widest point of the "
@@ -4040,7 +4044,7 @@ if _спільні:
                               "or sport (values: movement)",
     "freedom_of_movement_unknown": "the item record does not say whether this long skirt or dress leaves room for a full "
                                    "step, or what holds this strapless item up",
-    # K-MAT-06, R-PRN-07, K-FIT-04 — м'які осі добору за її метою: суд складу цих речень не пише (`правила_речі.М_ЯКІ`).
+    # K-MAT-06, R-PRN-07, K-COL-08, K-FIT-04 — м'які осі добору за її метою: суд складу цих речень не пише (`правила_речі.М_ЯКІ`).
     "clings_to_goal_zone": "the item is tight over an area she wants to give less emphasis (values: zones — her goal zone "
                            "codes)",
     "cling_at_goal_zone_unknown": "the item record does not say how closely the item fits over an area she wants to give "
@@ -4049,6 +4053,10 @@ if _спільні:
                           "her goal zone codes)",
     "motif_position_unknown": "the item record does not say where its motif lies relative to an area she wants to give "
                               "less emphasis",
+    "shine_on_goal_zone": "the item has a pronounced shine over an area she wants to give less emphasis (values: zones — "
+                          "her goal zone codes)",
+    "shine_at_goal_zone_unknown": "the item record does not say how shiny the item is, or whether it lies on an area she "
+                                  "wants to give less emphasis",
     "low_rise_against_longer_line": "the waistband of this bottom sits low, below the natural waist, and she asked for a "
                                     "longer line",
     "rise_unknown": "the item record does not give the rise of the bottom",

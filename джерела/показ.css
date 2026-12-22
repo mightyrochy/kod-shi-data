@@ -165,18 +165,11 @@ svg.і{width:22px;height:22px;stroke:currentColor;fill:none;stroke-width:1.5;str
 .ряд{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:10px 0}
 /* ряди текстових дій переносяться рядами, а напис кнопки не ламається на кілька рядків */
 :is(.ряд,.дії-образів,.rack-actions,.пс-дія)>button.текст{white-space:nowrap}
-/* «Записати вердикт» нічого не накриває: смуга кнопки є другим рядком сітки форми, усі керування гортаються над нею,
-   а вона не рухається з їхнім вмістом (на телефоні й на ПК однаково). */
+/* «Записати вердикт» стоїть після всіх керувань і нічого не накриває: форма гортається разом зі сторінкою. */
 :root{--смуга-запису:calc(var(--панель-у-вікні, 0px) + 60px)}
 html{scroll-padding-bottom:var(--смуга-запису)}
 /* липкий напис «Є новіша версія» (`#нова-версія`, угорі) теж не накриває того, що браузер доводить до видимого */
 html:has(#нова-версія:not([hidden])){scroll-padding-top:56px}
-.форма-вердикту{
-  display:grid;grid-template:minmax(0,1fr) auto / minmax(0,1fr);
-  max-block-size:var(--висота-вердикту, calc(100vh - var(--панель-у-вікні, 0px)));
-  max-block-size:var(--висота-вердикту, calc(100dvh - var(--панель-у-вікні, 0px)));
-}
-.керування-вердикту{display:block;overflow:auto;min-block-size:0}
 #сц-мета-зони-плитки[hidden]{display:none}
 .мітка{font:500 20px/1.25 var(--дисплей);font-variation-settings:"CONT" 260;margin:22px 0 8px}
 
@@ -260,7 +253,7 @@ html:has(#нова-версія:not([hidden])){scroll-padding-top:56px}
 .оц-річ .оц-кр{width:16px;height:16px;border-radius:50%;border:1px solid var(--межа-темна);flex:0 0 auto}
 .оц-річ .оц-назва{flex:1 1 auto;min-width:0;font-size:14px;line-height:1.3;overflow-wrap:anywhere}
 .оц-річ .оц-замість{flex:0 0 auto;font-size:12px;color:var(--олівець)}
-/* «Так, оцінюй» стоїть ПІСЛЯ переліку речей і не липне (вада 15984, той самий механізм, що в `.ряд-запису`): липка кнопка
+/* «Так, оцінюй» стоїть ПІСЛЯ переліку речей і не липне (вада 15984): липка кнопка
    лягала на нижні рядки переліку, який жінка читає, щоб підтвердити, — довгий перелік на першому екрані втрачав рядок
    під кнопкою. Підтвердити перелік, якого не дочитала, не можна, тож кнопка там, де перелік кінчається; над нижньою
    панеллю її тримає відступ сторінки (`відступПідПанель`), а до видимого її доводить браузер із `scroll-padding`. */
@@ -737,8 +730,8 @@ button.як-слово{min-height:24px;background:none;border:0;padding:0;font:i
 /* ── КАРТКА ОБРАЗУ: вікно Кричевського. Колаж — плаский аркуш із вирізаним
       краєм (витинанка), без нахилу й тіні. Колір біля фото — лише лінією. ─ */
 #картки{display:block;margin:0;padding:0}
-/* `clip`, а не лише `hidden`: обрізає так само, але картка не стає власною областю гортання, і «Записати вердикт»
-   (`.ряд-запису`) не в області гортання картки, а не картки (вада 12); `hidden` — для браузерів без `clip` */
+/* `clip`, а не лише `hidden`: обрізає так само, але картка не стає власною областю гортання (`scrollIntoView` гортає й
+   `hidden`); `hidden` — для браузерів без `clip` */
 .картка{--ск:18px;background:var(--аркуш);margin:14px 0 6px;padding:0 0 18px;overflow:hidden;overflow:clip}
 #картки .картка[hidden]{display:none}
 #картки .картка:not([hidden]){animation:нанизати .34s cubic-bezier(.2,.7,.2,1) both}
@@ -896,7 +889,6 @@ img.образ{max-width:100%;border:1px solid var(--межа);display:block}
 /* один образ на екран: гортання, лічба, стрілки */
 .пейджер{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:12px 0 4px}
 .пейджер[hidden]{display:none}
-.пейджер button{min-height:44px;width:auto;height:auto;padding:10px 14px;font:500 14px/1 var(--текст)}
 .пейджер button:disabled{opacity:.3}
 .пейджер span{font:500 13px var(--текст);font-variant-numeric:tabular-nums;color:var(--олівець);min-width:44px;text-align:center}
 .пейджер .пж-лічба{display:flex;flex-direction:column;align-items:center;gap:3px}
@@ -905,9 +897,9 @@ img.образ{max-width:100%;border:1px solid var(--межа);display:block}
 .пейджер .пж-оц:empty{display:none}
 .пейджер .пж-запис{font-size:12px;color:var(--чорнило)}
 .пейджер .пж-запис:empty{display:none}
-#пейджер button{width:44px;height:44px;padding:0;font:400 24px/1 var(--дисплей);border-radius:50%;clip-path:none;
+.пейджер button.тихо{width:44px;height:44px;padding:0;font:400 24px/1 var(--дисплей);border-radius:50%;clip-path:none;
   border:1px solid var(--межа-темна);--кайма-колір:transparent}
-#пейджер button::after{display:none}
+.пейджер button.тихо::after{display:none}
 #пейджер-низ{margin:4px 0 24px}
 
 /* ── БІБЛІОТЕКА: ряд малих вікон ──────────────────────────────────────── */
@@ -1359,6 +1351,7 @@ html.mirror-ready .паспорт{margin:0;background:var(--surface);border:1px 
 .mirror-ready .ряд-паспорта span,.mirror-ready .ряд-паспорта b{font-family:"Hand Geologica",sans-serif;overflow-wrap:anywhere}
 html.mirror-ready :is(.далі,.головна){background:var(--accent);color:#fffaf0;border:1px solid var(--accent);padding:11px 17px;border-radius:var(--radius);clip-path:none;font:600 1rem/1.25 "Hand Geologica",sans-serif;min-height:44px}
 html.mirror-ready :is(.дії-образів,.ряд) button,html.mirror-ready button.текст,html.mirror-ready button.тихо{min-height:42px;color:var(--accent);font-family:"Hand Geologica",sans-serif}
+html.mirror-ready .ряд-запису>button.studio-primary{color:var(--bg)}
 html.mirror-ready .аркуш{border-radius:var(--radius) var(--radius) 0 0;border:1px solid var(--hair);background:var(--surface);padding-bottom:max(17px,env(safe-area-inset-bottom))}
 .studio-assessment,.rack-pair{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(13px,2.5vw,34px);align-items:start}
 .studio-assessment{position:relative;border-block:1px solid var(--hair);padding-block:12px}.studio-assessment:before,.rack-pair:before{content:"";position:absolute;left:50%;top:0;bottom:0;width:1px;background:var(--fine)}
@@ -1445,7 +1438,7 @@ html.mirror-ready .заява,html.mirror-ready #сц-увага{clip-path:none}
 .rack-print{justify-content:space-between;background:transparent;padding:16px 4px;border-block:1.5px solid var(--ink)}
 .rack-print>svg{max-width:110px;max-height:110px}
 /* Both leaves are the work surface. Conversation is an independent drawer. */
-.studio.pair-app{--pair-pad:clamp(17px,4vw,36px);width:100%;height:100dvh;min-height:0;grid-template: auto minmax(0,1fr) auto / minmax(0,1fr);overflow:hidden}
+.studio.pair-app{--pair-pad:clamp(17px,4vw,36px);width:100%;height:100dvh;min-height:0;grid-template: auto minmax(0,1fr) auto / minmax(0,1fr);overflow:hidden;overflow:clip}
 html .studio.pair-app .studio-work{display:block;height:auto;grid-row:2;grid-column:1;min-width:0}
 .pair-app .studio-main-in{width:min(100%,770px);margin:0 auto;padding:0 var(--pair-pad) clamp(26px,6vh,68px)}
 /* Шапка тримає авторський малюнок у природних пропорціях. */
@@ -1916,9 +1909,11 @@ html[data-pair-page=mirror] .pair-app #mirror-input #чат-поле { min-heigh
 .pair-app :is(.pair-progress,.pair-outfit) .pair-person-photo>img { position:absolute; inset:0; }
 .pair-progress-art { flex:1; min-height:180px; }
 .pair-app .pair-outfit-grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:6px; align-content:start; }
-.pair-app .pair-outfit-grid button { display:grid; place-items:center; min-width:0; min-height:44px; padding:0; aspect-ratio:1; background:var(--surface); overflow:hidden; border:1px solid var(--hair); border-radius:var(--radius); }
+.pair-app .pair-outfit-grid button { display:flex; flex-direction:column; min-width:0; min-height:44px; padding:0; background:none; }
+.pair-app .pair-outfit-grid button>div { display:grid; grid-template:minmax(0,1fr) / minmax(0,1fr); place-items:center; width:100%; aspect-ratio:3/4; background:var(--surface); overflow:hidden; border:1px solid var(--hair); border-radius:var(--radius); }
 .pair-app .pair-outfit-grid img { display:block; width:100%; height:100%; object-fit:contain; }
-.pair-app .pair-outfit-grid span { padding:6px; font-size:.8rem; }
+.pair-app .pair-outfit-grid button>div>div { padding:6px; font-size:.8rem; font-weight:400; line-height:1.25; color:var(--muted); }
+.pair-app .pair-outfit-grid span { padding:5px 2px 0; font-size:.8rem; font-weight:400; line-height:1.25; text-align:center; overflow-wrap:anywhere; }
 .pair-app .pair-reverse-pieces { grid-template-columns:repeat(3,minmax(0,1fr)); margin-block:12px; }
 .pair-piece-detail .pair-swap-photo { width:100%; height:min(45vh,350px); }
 /* У звичайному перегляді речі відкриваються з плиток. Ховається колаж із плитками речей (`.колаж-вн`); поле з одним описом
