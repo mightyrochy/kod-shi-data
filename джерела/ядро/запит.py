@@ -1755,7 +1755,7 @@ def запит(вид, пул, ситуація, профіль, *, образи
         тіло["style_rules"] += слова
     базові_правила = тіло["task"]["rules"]
     ціль_силуету = силует.контекст(ситуація)
-    поле_силуету = {"складання": "each outfit's caption", "ремонт": "each outfit's caption", "опис": "text"}.get(вид)
+    поле_силуету = {"складання": "each outfit's caption", "ремонт": "each caption you write", "опис": "text"}.get(вид)
 
     @cache
     def має_класи(н):
