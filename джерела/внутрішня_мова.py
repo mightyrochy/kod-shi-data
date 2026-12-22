@@ -1289,14 +1289,14 @@ def _опис_keep_by():
                               "missing — colour_measure: neither a measurement nor a shop colour word places it "
                               "on one side; a photo of the item in daylight lets it be judged)",
     # ── «ЗНАЙДИ МЕНІ ТАКУ»: ПОШУК У КАТАЛОЗІ (`find_item`, `ядро.інструменти_розмови`) ──
-    "catalogue_variants_found": "the catalogue has items that match every code of her description and her price "
-                                "limit; each is shown with the code's judgement for her (values: count — how many; "
-                                "asked — the codes of her description)",
-    "catalogue_has_none": "the search found no item that matches every code of her description and her price limit; "
-                          "nothing similar is offered in its place (values: asked — the codes of her description)",
-    "catalogue_records_without_code": "some catalogue items of this kind do not state a feature she asked for, so "
-                                      "the code cannot tell whether they match and does not show them; the catalogue "
-                                      "does not say they lack it (search.not_stated: those features)",
+    "catalogue_variants_found": "the items have everything she asked for (values: count — how many there are; asked — "
+                                "her request as the search received it)",
+    "catalogue_closest_found": "no item is recorded as having everything she asked for; closest lists real shop items "
+                               "of that kind, the closest first (values: asked — her request as the search received "
+                               "it; per item: differs — what she asked for and this item does not have; not_stated — "
+                               "what its record does not say)",
+    "catalogue_has_none": "the catalogue has no item of this kind that her refusals allow (values: asked — her request "
+                          "as the search received it; of_kind — how many items of this kind there are)",
     # ── ЇЇ РІЧ НА КАРТЦІ: ЧИМ РЕШТА ОБРАЗУ ЇЇ ПОМʼЯКШУЄ (`річ_з_фото.помʼякшення`) ──
     "her_item_in_every_look": "she chose this item herself, so it stands in every outfit",
     "colour_unknown_rest_not_matched": "this item's colour is unknown, as neither a photo measured it nor "
