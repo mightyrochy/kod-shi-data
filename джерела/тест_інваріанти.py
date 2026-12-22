@@ -2715,12 +2715,16 @@ vm.runInContext(fs.readFileSync('показ/розмова_ядра.js', 'utf8')
                 self.assertTrue(all(р["findings"] or р["supports"] or р["missing"] for р in дані["items"]))
                 self.assertEqual(дані["search"]["result"], "catalogue_variants_found" if очікувані else "catalogue_has_none")
                 self.assertNotIn("shop.example", json.dumps(дані))
+                # #6770: номер картки («Варіант N») — у кожній речі результату, тим самим числом, що на картці
+                self.assertEqual([р.get("catalogue_position") for р in дані["items"]],
+                                 [в["номер"] for в in картка["варіанти"]])
                 if "trim" in опис:
                     self.assertEqual(журнал["без_коду"], {"trim": 1})
                     # 17816: модель розмови дістає брак коду разом із «нема» — щоб не сказати «у каталозі нема»,
-                    # коли каталог лише не каже ознаки
-                    self.assertEqual(дані["search"]["without_code"], {"trim": 1})
-                    self.assertIn("catalogue_records_without_code", дані["statement_codes"])
+                    # коли каталог лише не каже ознаки; #6770: є збіги — лічби не дістає
+                    self.assertEqual(дані["search"].get("without_code"), None if очікувані else {"trim": 1})
+                    (self.assertNotIn if очікувані else self.assertIn)("catalogue_records_without_code",
+                                                                       дані["statement_codes"])
 
     def test_фото_зберігає_невідоме_й_двозначне_місце(self):
         кадри = ["ф1", "ф2", "ф3"]
