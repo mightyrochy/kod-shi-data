@@ -18,7 +18,7 @@ import sys, os
 from collections import Counter, defaultdict
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)) or ".")
 import verify as V, trace as TR
-import колір_простір_перетворення as cs
+from ядро import вимір_кольору as cs
 import колір_простір_риси
 from палітра_запити import запит_у_фід
 from палітра_специфікація import специфікація
@@ -26,7 +26,7 @@ import фід_розбір
 import фід_добір
 import колір_річ as _КОЛІР   # Н-02-01, сесія 4
 import колір_тон as _КТ   # середина дуги — визначення в `колір_тон`
-from колір_простір_перетворення import lab_з_lch as _lab   # LCh → Lab — визначення в модулі перетворення
+from ядро.вимір_кольору import lab_з_lch as _lab   # LCh → Lab — визначення в модулі перетворення
 
 import фід_каталог as _Ф0
 СХЕМИ = ("нейтрали+акцент", "тональна", "аналогова", "приглушена_комплементарна")
