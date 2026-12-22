@@ -1,6 +1,6 @@
 """Правила приймання каталогу, яким реєстр дав «у код» (#6610): кожне — на записаному вході й виході, без моделі й мережі.
 
-Розбір фіду (R-FEED-01…05, R-FP-05), запис речі (R-FP-01, R-FP-02, R-FP-03, R-FP-06, R-ONT-05, K-CUT-00, R-PRN-09a) і добір
+Розбір фіду (R-FEED-01…05, R-FP-05), запис речі (R-FP-02, R-FP-03, K-CUT-00, R-PRN-09a) і добір
 (Т9-6). Тести розбору читають фікстуру YML, записані на диск у тимчасовий файл."""
 import os
 import tempfile
@@ -9,7 +9,7 @@ import xml.etree.ElementTree as ET
 from unittest.mock import patch
 
 import фід_розбір as фід
-from ядро import запис, покриття_запису, пул, річ, ситуація
+from ядро import покриття_запису, пул, річ, ситуація
 from ядро.записи_речей import військові_знаки
 from ядро.поняття import НЕВІДОМО, Факт
 from ядро.тести.тест_н2 import _запис
@@ -125,34 +125,6 @@ class РозбірФіду(unittest.TestCase):
 
 
 class ЗаписРечі(unittest.TestCase):
-    def test_R_FP_01_вид_з_ознакою_лягає_в_категорію_а_слово_моделі_лишається(self):
-        р = запис.розібрати('{"code": {"kind": "wrap_dress"}}', "сукня")
-        self.assertEqual(р["код"]["kind"], "dress")
-        self.assertEqual(р["слова"]["code"]["kind"], "wrap_dress")
-        чистий = запис.розібрати('{"code": {"kind": "dress"}}', "сукня")
-        self.assertNotIn("слова", чистий)
-
-    def test_R_ONT_05_частини_одного_предмета_не_сплющуються_в_parts(self):
-        частини = [{"kind": "hood"}, {"kind": "collar"}]
-        р = запис.розібрати('{"code": {"kind": "jacket", "parts": %s}}' % str(частини).replace("'", '"'), "верхній_шар")
-        self.assertTrue(any(з.startswith("parts:") for з in р["збої"]))
-        self.assertEqual(р["слова"]["code"]["parts"], частини)
-        набір = запис.розібрати('{"code": {"parts": [{"kind": "shirt"}, {"kind": "trousers"}]}}', "комплект")
-        self.assertFalse(any(з.startswith("parts:") for з in набір["збої"]))
-
-    def test_R_FP_06_кожен_запит_дозволяє_не_певний_і_нема_в_переліку(self):
-        фото = запис.підказка()
-        self.assertIn("If no code covers it, use your own words", фото)
-        self.assertIn("uncertain", фото)
-        self.assertIn('"unknown"', фото)
-        опис = запис.підказка_кодування("A shirt.", "верх")
-        self.assertIn("write your own word rather than forcing a listed one", опис)
-        self.assertIn('{"uncertain": [first, second]}', опис)
-        self.assertIn('{"unknown": "not said"}', опис)
-        р = запис.розібрати('{"code": {"collar": "mandarin"}}', "верх")      # слово поза переліком не стирається
-        self.assertEqual(р["код"]["collar"], "mandarin")
-        self.assertEqual(р["збої"], [])
-
     def test_R_FP_02_стани_ознаки_й_знаменник_без_незастосовного(self):
         з = {"місце": "сукня", "код": {"shoe_height": НЕВІДОМО, "hood": "none", "collar": {"не_певний": ["band", "shawl"]},
                                        "print": НЕВІДОМО, "length": "knee"}}

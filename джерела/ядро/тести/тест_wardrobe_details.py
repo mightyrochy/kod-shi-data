@@ -1,8 +1,7 @@
 """A partial mention of a wardrobe item must not erase its richer observations."""
-import json
 import unittest
 
-from міст_річ import річ_з_фото as bridge
+from ядро.item_record import encode
 from ядро import знання as knowledge, ситуація as situation
 from ядро.поняття import НазванаРіч as Named, Ситуація as Scenario, НЕ_ПЕВНИЙ as UNCERTAIN
 from ядро.рисунок import мотив as pattern_label
@@ -12,13 +11,14 @@ DESCRIPTION = "Small, high-contrast flowers scattered over a black shirt dress."
 FLORAL = {"motif": "floral", "scale": "small", "contrast": "high", "placement": "all_over"}
 
 
-def combine(patterns, motifs):
-    answer = {"code": {"kind": "dress", "print": patterns}}
-    response = bridge({"опис_фото": "факти", "опис_речі": DESCRIPTION, "місце_речі": "dress",
-                       "відповідь_моделі": json.dumps(answer)})
+def her_photo(code):
     photo = {"ід": "f1", "фото": "f1", "слот": "сукня", "закріплена": True,
-             "мітки_речі": json.loads(response)["мітки_речі"]}
-    state = situation.речі_з_фото(Scenario(1, {}), [photo], None)
+             "мітки_речі": encode({"місце": "сукня", "опис": DESCRIPTION, "код": code})}
+    return situation.речі_з_фото(Scenario(1, {}), [photo], None)
+
+
+def combine(patterns, motifs):
+    state = her_photo({"kind": "dress", "print": patterns})
     original, = knowledge.закріплені_речі(state)
     statement = Named("my dress", запис={"kind": ("dress",), "print": motifs}, її_річ=True)
     said = dict(state.сказала, названі_речі=(statement,))
@@ -57,3 +57,11 @@ class WardrobeDetails(unittest.TestCase):
     def test_bare_agreement_preserves_the_owners_words(self):
         _, item = combine([{"motif": "floral"}], ("floral",))
         self.assertEqual(item.код["print"].джерело, "її_слова")
+
+    def test_owner_can_supply_a_length_without_a_worn_photo(self):
+        state = her_photo({"kind": "dress", "sleeve_length": "wrist"})
+        statement = Named("my knee-length dress", запис={"kind": ("dress",), "length": ("knee",)}, її_річ=True)
+        said = dict(state.сказала, названі_речі=(statement,))
+        item, = knowledge.закріплені_речі(situation.скласти(2, said, None))
+        self.assertEqual(item.код["length"].значення, "knee")
+        self.assertEqual(item.код["length"].джерело, "її_слова")

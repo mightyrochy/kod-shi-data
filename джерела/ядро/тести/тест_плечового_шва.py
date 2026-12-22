@@ -1,9 +1,8 @@
 """Передача фактів про плечовий шов з каталогу й гардероба."""
 import hashlib
-import json
 import unittest
 
-from ядро import запис, записи_речей, річ
+from ядро import записи_речей, річ
 
 
 class ПлечовийШов(unittest.TestCase):
@@ -26,7 +25,7 @@ class ПлечовийШов(unittest.TestCase):
     def test_гардероб_отримує_ті_самі_коди(self):
         дані = {"kind": "shirt", "shoulder_position": {"uncertain": ["at_shoulder", "dropped"]},
                 "shoulder_symmetry": "asymmetric"}
-        одяг = запис.з_опису("A shirt.", json.dumps({"code": дані}), "верх")
+        одяг = {"slot": "top", "code": дані, "description": "A shirt."}
         р = річ.читати({"id": "в", "слот": "верх", "мітки_речі": одяг})
         self.assertEqual(р.код["shoulder_position"].межі, ("at_shoulder", "dropped"))
         self.assertEqual(р.код["shoulder_symmetry"].значення, "asymmetric")

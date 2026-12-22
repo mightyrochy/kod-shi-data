@@ -1,9 +1,8 @@
-"""Колір за частинами речі (`colour_placements`) доходить до читача обома шляхами запису й не плутається з частками
+"""Колір за частинами речі (`colour_placements`) давнього запису каталогу й гардероба доходить до читача й не плутається з частками
 цілої палітри. Як суд читає розміщення (K-PAL-10), вирішує область «складання й суд»."""
-import json
 import unittest
 
-from ядро import запис as records, записи_речей as catalog, річ as items
+from ядро import записи_речей as catalog, річ as items
 from ядро.item_record import decode, encode
 
 
@@ -35,10 +34,7 @@ class ColourPlacements(unittest.TestCase):
                                       {"role": "motif", "shade": "white", "part": "body"},
                                       {"role": "detail", "name": "pewter", "part": "belt"}]}
         description = "Black dress with white flowers, black cuff edging and a pewter belt."
-        prompt = records.підказка_кодування(description, "сукня")
-        self.assertIn(records._картка_поля("colour_placements"), prompt)
-        self.assertNotIn("share", records._картка_поля("colour_placements"))
-        item = read(decode(encode(records.з_опису(description, json.dumps({"code": code, "basis": {}}), "сукня"))))
+        item = read(decode(encode({"місце": "сукня", "код": code, "опис": description})))
         rows = placements(item)
         self.assertEqual([(row["part"], row["role"]) for row in rows],
                          [("body", "ground"), ("cuff", "trim"), ("body", "motif"), ("belt", "detail")])

@@ -2,7 +2,7 @@
 import json
 import unittest
 
-from ядро import запис
+from ядро import запис, картка_речі
 from ядро.item_record import SLOT_CODES, decode, encode
 
 
@@ -29,7 +29,7 @@ class ItemRecord(unittest.TestCase):
         self.assertEqual(decode(source), source)
 
     def test_distinguish_bracelet_from_necklace_when_model_supplies_slot(self):
-        text = json.dumps({"code": {"parts": [{"slot": "bracelet", "kind": "chain"},
-                                             {"slot": "collar_necklace", "kind": "chain"}]}})
-        record = запис.з_опису("A matching necklace and bracelet.", text, "комплект")
+        cards = [{"type": t, "colours": [{"name": "gold", "share": 1, "on": "body"}]}
+                 for t in ("chain bracelet", "chain necklace")]
+        record = decode(картка_речі.запис("A matching necklace and bracelet.", cards))
         self.assertEqual([p["slot"] for p in encode(record)["code"]["parts"]], ["bracelet", "collar_necklace"])

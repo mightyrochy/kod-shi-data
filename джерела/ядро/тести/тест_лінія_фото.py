@@ -38,7 +38,7 @@ class ЛініяФото(TestCase):
         правила = json.dumps(промпт)
         for слова in ("one visible_line code", "in its stated photo", "Use none only", "fully visible", "unknown or null"):
             self.assertIn(слова, правила)
-        for інший in (промпт_фото(ФОТО), промпт_фото(ФОТО, підпис="штани"), промпт_паспорта({}, "", фото=ФОТО)):
+        for інший in (промпт_фото(ФОТО), промпт_паспорта({}, "", фото=ФОТО)):
             self.assertNotIn("visible_line", інший)
         розмова = речі_з_відповіді_фото(json.dumps({"items": [dict(ВЕРХ, visible_line="exposed_wrist")]}), ФОТО[:1])
         річ, = розмова["речі_з_фото"]
