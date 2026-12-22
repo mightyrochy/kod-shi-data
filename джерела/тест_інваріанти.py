@@ -1730,6 +1730,83 @@ class Річ_ЗаписКоду(unittest.TestCase):
                 self.assertEqual({к: опис[к] for к in поля & опис.keys()}, матеріал)
 
 
+class Річ_НаслідокКодом(unittest.TestCase):
+    """Наслідок інших клітинок запису рахує код, коли запис читають (#6627): давнє слово моделі читач не бере."""
+
+    @staticmethod
+    def крок(місце, повний=True, **код):
+        from ядро import річ as Р
+        from ядро.тести.тест_н2 import _запис
+
+        річ = Р.читати(_запис("крок", місце, мітки_речі={"місце": місце, "повний_запис": повний, "крамниця": [],
+                                                         "код": код}))
+        факт = річ.код.get("stride_room")
+        return (факт.значення, факт.джерело) if факт else None, річ
+
+    def test_відповідь_з_клітинок_а_не_зі_слова_моделі(self):
+        вузька = {"kind": "skirt", "length": "mid_calf", "silhouette": "straight"}
+        for повний in (True, False):
+            for місце, код, очікуване in (
+                    ("низ", {"kind": "trousers", "length": "ankle"}, "free"),
+                    ("сукня", {"kind": "dress", "length": "above_knee", "silhouette": "fitted"}, "free"),
+                    ("сукня", {"kind": "dress", "length": "floor", "silhouette": "a_line"}, "free"),
+                    ("низ", dict(вузька, details=[{"what": "slit", "where": "back"}]), "free"),
+                    ("низ", вузька, None),  # відсутність розрізу в `details` не доводить, що його нема
+                    ("низ", dict(вузька, details=[{"what": "pleats", "where": "bust"}]), None),
+                    ("низ", {"kind": "skirt"}, None)):
+                with self.subTest(повний=повний, код=код):
+                    крок, річ = self.крок(місце, повний, stride_room="restricted", **код)
+                    self.assertEqual(крок, (очікуване, "код") if очікуване else None)
+                    self.assertEqual(річ.збої, ())
+
+    def test_частина_комплекту_з_давнім_словом_читається_й_рахується(self):
+        from ядро import річ as Р
+
+        частини = [{"slot": "низ", "kind": "trousers", "length": "ankle", "stride_room": "restricted"},
+                   {"slot": "верх", "kind": "shirt", "stride_room": "free"}]
+        for повний in (True, False):
+            with self.subTest(повний=повний):
+                крок, комплект = self.крок("комплект", повний, kind="set", parts=частини, stride_room="free")
+                self.assertIsNone(крок)  # комплект — не одна річ: крок кажуть частини
+                self.assertEqual(комплект.збої, ())
+                низ, верх = Р.частини(комплект)
+                self.assertEqual(низ.код["stride_room"].значення, "free")
+                self.assertNotIn("stride_room", верх.код)
+
+    def test_відкрита_пʼята_випливає_з_задника(self):
+        from ядро import річ as Р
+        from ядро.тести.тест_н2 import _запис
+
+        def пʼята(повний, **код):
+            річ = Р.читати(_запис("пʼята", "взуття", мітки_речі={"місце": "взуття", "повний_запис": повний,
+                                                                "крамниця": [], "код": {"kind": "sandals", **код}}))
+            self.assertEqual(річ.збої, ())
+            факт = річ.код.get("heel_opening")
+            return (факт.значення, факт.джерело) if факт else None
+
+        for повний in (True, False):
+            for код, очікуване in (
+                    ({"heel_back": "closed"}, ("closed", "код")),
+                    ({"heel_back": "strap"}, ("open", "код")),
+                    ({"heel_back": "open", "heel_opening": "closed"}, ("open", "код")),
+                    ({"heel_back": "closed", "heel_opening": "closed"}, ("closed", "фото")),
+                    ({"heel_back": "closed", "heel_opening": "open"}, ("open", "фото")),
+                    ({"heel_back": "closed", "heel_opening": "невідомо"}, ("closed", "код")),
+                    ({"heel_opening": "closed"}, ("closed", "фото")),  # задник невідомий — сказане про п'яту лишається
+                    ({}, None)):
+                with self.subTest(повний=повний, код=код):
+                    self.assertEqual(пʼята(повний, **код), очікуване)
+
+    def test_модель_поля_не_пише(self):
+        from ядро import запис as З
+
+        self.assertNotIn("Room for a normal step", З.кодбук("низ"))
+        відповідь = json.dumps({"code": {"kind": "skirt", "length": "mid_calf", "silhouette": "straight",
+                                         "stride_room": "restricted"}}, ensure_ascii=False)
+        запис = З.з_опису("A straight midi skirt.", відповідь, "низ")
+        self.assertEqual(запис["код"]["stride_room"], "невідомо")
+
+
 class Річ_ТеплоВерхньогоІзЗапису(unittest.TestCase):
     """У запиті складання верхній одяг відповідає смузі погоди за записом (п.16).
     Кожне читання з вибірки проходить запис і добір окремою річчю. Запис без ознак
@@ -6927,6 +7004,10 @@ class Розмова_ФотоНеОбриваєРозмову(unittest.TestCase)
     Річ_ЗаписКоду.test_вільне_слово_в_записі_а_добір_читає_відомі_факти,
     Річ_ЗаписКоду.test_одне_читання_кладе_в_код_лише_значення_моделі_з_переліку,
     Річ_ЗаписКоду.test_матеріал_в_описі_походить_із_запису_речі,
+    Річ_НаслідокКодом.test_відповідь_з_клітинок_а_не_зі_слова_моделі,
+    Річ_НаслідокКодом.test_частина_комплекту_з_давнім_словом_читається_й_рахується,
+    Річ_НаслідокКодом.test_модель_поля_не_пише,
+    Річ_НаслідокКодом.test_відкрита_пʼята_випливає_з_задника,
     Річ_ТеплоВерхньогоІзЗапису.test_записи_вибірки_дають_тепло_як_написала_модель,
     Річ_ТеплоВерхньогоІзЗапису.test_на_мороз_верхній_шар_закриває_тепло_запису_а_не_тип,
     Річ_ТеплоВерхньогоІзЗапису.test_на_холод_закриває_й_середнє,
