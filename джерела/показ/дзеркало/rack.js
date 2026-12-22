@@ -203,11 +203,11 @@
     if(!result?.done||!result.варіанти?.length||!ЧАТ_П.some(r=>r.інструмент===result))return false;
     picker='';
     shownSearch=result;
-    shown=result.варіанти.map(p=>slim({id:p.id,name:p.назва,price:p.ціна,url:p.урл,image:p.фото}));
+    shown=result.варіанти.map(p=>slim({id:p.id,name:p.назва,shop:крамниця(p.id),price:p.ціна,url:p.урл,image:p.фото}));
     foundRest=[...(result.решта||[])];
     const grid=shown.map((p,i)=>'<div><strong>Варіант '+(i+1)+'</strong>'+tile(p)+'</div>').join('');
-    R.showExtra('found','Знайдені в розмові речі','<div id="rack-found"><div class="rack-grid">'+grid+'</div>'+
-      (foundRest.length?b('rack-more','Ще речі','плюс'):'')+'</div>',b('catalog','Каталог','пошук'));
+    R.go({top:true,extra:{key:'found',title:'Знайдені в розмові речі',controls:b('catalog','Каталог','пошук'),
+      content:'<div id="rack-found"><div class="rack-grid">'+grid+'</div>'+(foundRest.length?b('rack-more','Ще речі','плюс'):'')+'</div>'}});
   }
   // Решта знайденого — частинами, у порядку пошуку. Номера «Варіант» не має: його знає лише розмова про показані картки.
   async function moreFound(){
