@@ -1306,8 +1306,10 @@ def _опис_keep_by():
     "outer_layer_and_shoes_for_rain": "an outer layer that covers from the rain, and shoes for a wet road",
     # ── ЇЇ РІЧ З ФОТО НЕ СТАЛА В КОЖНОМУ ОБРАЗІ — ЧОМУ (`річ_з_фото.закріпити`) ──
     # Поле `чому_не_закріплена` несе САМ КОД, як `фід_фото.чому_без_кадру`: речення складає
-    # мовна модель. Чотири стани різні, і мішати їх означало б повернути тишу (п.4).
+    # мовна модель. Стани різні, і мішати їх означало б повернути тишу (п.4).
     "her_item_not_in_looks_she_said_no": "she said not to use this item in the outfits",
+    "her_item_only_asked_about": "she asked about this item of hers, e.g. whether to buy another one instead; it is not put "
+                                 "into her outfits until she asks for outfits with it",
     "her_item_slot_unclear": "what this item is and where its place in an outfit is has not been worked out, "
                              "so it did not go into every outfit; once she names it in words, it does",
     "her_item_not_named_others_in_frame": "this photo has several items and she did not mention this one, so "
