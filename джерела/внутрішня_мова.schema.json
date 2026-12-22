@@ -6207,7 +6207,7 @@
          },
          {
           "const": "scheme_triad",
-          "description": "three colours on the large items, roughly equal"
+          "description": "three distinct visible colours from the chosen families, including on accessories or set parts"
          },
          {
           "const": "same_calm_contrast",
@@ -8115,7 +8115,7 @@
          },
          {
           "const": "outfit_value_scattered",
-          "description": "the large items of the outfit stand on more than three distinct steps of lightness for certain, each item a step of 10 on the L* scale away from every other, so the lightness reads as noise rather than as two or three steps (values: none). Said only when the records make it certain. Repair: for an item named, items for the same place that surely remove it, each already tried in this outfit; taking one is your choice"
+          "description": "at least four visible major colour surfaces are known to stand on separate lightness steps, with a difference of at least 10 on the L* scale between every pair in each confirmed group of four. Separate garments sold together count as separate surfaces and have one item address. The lightness reads as noise (values: none). Repair: for an item named, items for the same place that surely remove it, each already tried in this outfit; taking one is your choice"
          },
          {
           "const": "outfit_tonal_hue_split",
@@ -9227,7 +9227,11 @@
          },
          {
           "const": "scheme_families_missing_on_big_items",
-          "description": "a required family is missing from the visible outfit. In a triad, each family needs a large item. In a complementary pair, one family may be a small accent or muted. Check missing for the absent families and accessories_only for those seen only on accessories."
+          "description": "a required family is missing from the visible outfit. In a triad, visible accessories and separate set parts can carry families. In a complementary pair, one family may be a small accent or muted. Check missing for the absent families."
+         },
+         {
+          "const": "scheme_complementary_pair_not_muted_for_soft_portrait",
+          "description": "the soft portrait calls for muted colours at both poles of the chosen complementary pair, including repeats. Items are the visibly unmuted carriers. A suggestion only."
          },
          {
           "const": "scheme_family_fix",
@@ -10179,7 +10183,7 @@
          },
          {
           "const": "scheme_large_items_carry",
-          "description": "in a triad, each family needs its own large item. In a complementary pair, one family may be a small accent or muted. Choice her means she chose the scheme."
+          "description": "in a triad, each family needs a distinct visible colour on an item or a separate set part. In a complementary pair, one family may be a small accent or muted. Choice her means she chose the scheme."
          },
          {
           "const": "scheme_needs_colour",

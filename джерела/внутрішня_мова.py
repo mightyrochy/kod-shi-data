@@ -942,7 +942,7 @@ def _опис_keep_by():
     "scheme_analogous": "neighbouring hues of the colour wheel",
     "scheme_neutrals_accent": "a neutral base and one flash of colour",
     "scheme_muted_complementary": "two opposite colours",
-    "scheme_triad": "three colours on the large items, roughly equal",
+    "scheme_triad": "three distinct visible colours from the chosen families, including on accessories or set parts",
     "same_calm_contrast": "the contrast stays as calm as her own",
     "native_to_her_soft_contrast": "this is the natural home of her soft contrast",
     "both_sides_muted": "both sides are muted",
@@ -2168,12 +2168,12 @@ def _опис_keep_by():
                          "or an addition from outside the catalogue keeps it unsaid. Repair: for an item named, "
                          "items for the same place that surely remove it, each already tried in this outfit; "
                          "taking one is your choice",
-    "outfit_value_scattered": "the large items of the outfit stand on more than three distinct steps of lightness "
-                              "for certain, each item a step of 10 on the L* scale away from every other, so the "
-                              "lightness reads as noise rather than as two or three steps (values: none). Said "
-                              "only when the records make it certain. Repair: for an item named, items for the "
-                              "same place that surely remove it, each already tried in this outfit; taking one is "
-                              "your choice",
+    "outfit_value_scattered": "at least four visible major colour surfaces are known to stand on separate lightness "
+                              "steps, with a difference of at least 10 on the L* scale between every pair in each "
+                              "confirmed group of four. Separate garments sold together count as separate surfaces "
+                              "and have one item address. The lightness reads as noise (values: none). "
+                              "Repair: for an item named, items for the same place that surely remove it, each already "
+                              "tried in this outfit; taking one is your choice",
     "outfit_tonal_hue_split": "the colour scheme chosen for the day is tonal — one hue on the large items — and the "
                               "large items named are of different hues for certain: two colours of different hue, "
                               "or two neutrals of different families, warm and cool (values: scheme — scheme "
@@ -2856,10 +2856,12 @@ def _опис_keep_by():
     "keep_one_coloured_rest_neutral": "keep one hue coloured, with its echo, and make the rest neutral of the same "
                                       "lightness band (values, when the accent is declared: keep — slot codes to "
                                       "keep coloured, quiet — slot codes to make neutral)",
-    "scheme_families_missing_on_big_items": "a required family is missing from the visible outfit. In a triad, "
-                                            "each family needs a large item. In a complementary pair, one family "
-                                            "may be a small accent or muted. Check missing for the absent families "
-                                            "and accessories_only for those seen only on accessories.",
+    "scheme_families_missing_on_big_items": "a required family is missing from the visible outfit. In a triad, visible accessories and "
+                                            "separate set parts can carry families. In a complementary pair, one family "
+                                            "may be a small accent or muted. Check missing for the absent families.",
+    "scheme_complementary_pair_not_muted_for_soft_portrait": "the soft portrait calls for muted colours at both "
+                                                            "poles of the chosen complementary pair, including repeats. "
+                                                            "Items are the visibly unmuted carriers. A suggestion only.",
     "scheme_family_fix": "what to do for the scheme's family (values: family — the family's word; action — "
                          "replace: replace an item in the slot with it, add_layer: add it as a layer, "
                          "rebuild: a separate top and bottom instead of a whole item, elsewhere: it exists "
@@ -3476,7 +3478,7 @@ def _опис_keep_by():
     "shown_before_last_resort": "items with «shown_before» stood in her outfits of the earlier set for this case: "
                                 "take one only when the pool has no other fitting item of the same kind — she "
                                 "asked for variety",
-    "scheme_large_items_carry": "in a triad, each family needs its own large item. In a complementary pair, "
+    "scheme_large_items_carry": "in a triad, each family needs a distinct visible colour on an item or a separate set part. In a complementary pair, "
                                 "one family may be a small accent or muted. Choice her means she chose the scheme.",
     "scheme_needs_colour": "an outfit in which NO item carries colour does not keep this scheme — that is "
                            "blandness, not calm (values: scheme; colour_kinds — the kinds the scheme gives "
