@@ -1,9 +1,10 @@
 """Її стиль і нагода: слова тем 3–6, 12 і 13 корпусу, які кодом не рахуються (#6730).
 
-Спільне для кожного образу — два речення: один фокус із ведучим стилем (K-COMP-02; у ньому ж K-CRA-02, K-REG-01, K-KOH-04 і
-т3 §8) і різні образи з вибором саме для неї, де формула — лише початок (K-VAR-01; у ньому ж K-SYS-09, K-INT-04 і K-COMP-07).
-Жест носіння — одне слово: він зсуває ошатність (K-CRA-05) і щонайбільше один (K-CRA-03). Вечір щабля в словах не додає: норму
-вечора вже дає `драбина.смуга_норми` (K-KOH-06). K-MEN-13 — чоловіче правило, жінці його не кажемо.
+Спільне для кожного образу — два речення: один фокус (K-COMP-02; у ньому ж K-CRA-02 і т3 §8) і різні образи з вибором саме
+для неї, де формула — лише початок (K-VAR-01; у ньому ж K-SYS-09, K-INT-04 і K-COMP-07). Ведучий стиль (K-REG-01; у ньому ж
+K-KOH-04) — лише там, де стилі речей чужі. Жест носіння — одне слово: він зсуває ошатність (K-CRA-05) і щонайбільше один
+(K-CRA-03). Вечір щабля в словах не додає: норму вечора вже дає `драбина.смуга_норми` (K-KOH-06). K-MEN-13 — чоловіче правило,
+жінці його не кажемо.
 Решта приходить лише того дня, про який говорить: рідкісна подія, дрес-код, танці, стиль чи намір, які вона назвала сама.
 Події, перевірок чи ключів заради рідкісного дня код не заводить: звичай знає стилістка, а слово нагадує межу.
 
@@ -14,18 +15,19 @@ from ..відтінки import ВІДТІНКИ
 from ..драбина import смуга_щабля
 from ..кольори_схеми import гама_коду, світлота_коду
 from ..правила_речі.рух import танцює
-from ..правила_речі.реєстри import реєстри_запису
-from ..правила_речі.основа import кандидати, смуга, щаблі
+from ..правила_речі.основа import кандидати, розгорнути, смуга, щаблі
+from ..правила_речі.реєстри import названі_стилі, реєстри_запису
+from ..річ import носії
 from . import ВИБІР, ОПИС, РЕМОНТ, СКЛАДАННЯ, Позначка, Слово
 from .барви import _помітний_макіяж
-from .умови import _значення, будь, є, місце_дня, нагода, назвала_стиль, не, сказала, тихо, усі
+from .умови import _значення, будь, є, місце_дня, нагода, назвала_стиль, намір, не, сказала, тихо, усі
 
 _НА_СКЛАДЕНОМУ = (РЕМОНТ, ВИБІР)
 _ОДЯГ = ("верх", "низ", "сукня", "комплект", "верхній_шар")
 _СМІЛИВІ = ("statement", "editorial", "fashion_forward")
 _ВЕЧІРНІ_КОДИ = ("black_tie_optional", "black_tie", "creative_black_tie", "white_tie")
-_КОДИ_ЗІ_СКЛАДНИКАМИ = ("white_tie", "black_tie", "creative_black_tie", "cocktail", "business_formal", "smart_casual",
-                        "dressy_casual", "business_casual")
+# Коди, для яких K-KOH-05 називає вбрання; решту (black tie optional, festive, semi-formal…) каже лише слово господаря.
+_КОДИ_ЗІ_СКЛАДНИКАМИ = ("white_tie", "black_tie", "cocktail", "business_formal", "smart_casual", "business_casual")
 _ЗАПРАВЛЯЮТЬ = ("shirt", "blouse", "pullover", "t_shirt", "cardigan", "jacket")
 # Стилі-сусіди: їх корпус змішує вільно (тема 13, ч. III, «когерентні» пари).
 _СУСІДИ = frozenset(map(frozenset, (
@@ -34,6 +36,13 @@ _СУСІДИ = frozenset(map(frozenset, (
     ("ukrainian_ethno", "boho"), ("ukrainian_ethno", "classic"))))
 _жалоба = будь(нагода("mourning"), місце_дня("funeral"))
 _храм = будь(нагода("church"), місце_дня("church_service"))
+
+
+def _хоче_стиль(*стилі):
+    """Вона назвала стиль, і день його приймає: за жалоби барви й настрій дає K-OCC-01."""
+    return усі(назвала_стиль(*стилі), не(_жалоба))
+
+
 # Де норма не лишає місця свідомому зламу: код названо, жалоба чи храм.
 _СУВОРО = будь(сказала("письмовий_код"), _жалоба, _храм)
 # Свято, де вона не господиня; на своєму святі й на своєму весіллі заборон гості нема.
@@ -59,15 +68,20 @@ def _чужі_стилі(_д, речі):
     return any(_чужі(а, б) for а in стилі for б in стилі)
 
 
-def _взуття_іншого_стилю(_д, речі):
-    """Стиль взуття певно чужий кожній речі одягу зі стилем."""
-    взуття = [с for р in речі if р.слот == "взуття" and (с := _реєстри(р))]
+def _взуття_іншого_стилю(д, речі):
+    """Стиль взуття певно чужий кожній речі одягу зі стилем. Назвала стиль вона — лише взуття того самого стилю: інше її
+    стиль може й забороняти («Never heels» спорт-шику), і захищати його нема чого."""
+    названі = названі_стилі(д)
+    взуття = [с for р in речі if р.слот == "взуття" and (с := _реєстри(р)) and (not названі or названі & с)]
     одяг = [с for р in речі if р.слот in _ОДЯГ and (с := _реєстри(р))]
     return bool(одяг) and any(all(_чужі(с, о) for о in одяг) for с in взуття)
 
 
 def _є_вишите_вбрання(_д, речі):
-    return any(р.слот in _ОДЯГ and "ukrainian_ethno" in _реєстри(р) for р in речі)
+    """Одяг українського етностилю, чий запис певно каже вишивку: сам стиль мають і лосини з друком."""
+    return any(р.слот in _ОДЯГ and "ukrainian_ethno" in _реєстри(р)
+               and any(розгорнути(деталь, "what") == ("embroidery",)
+                       for н in носії(р) for деталь in кандидати(н, "details") if isinstance(деталь, dict)) for р in речі)
 
 
 def _кросівки_задано(д, речі):
@@ -80,15 +94,17 @@ def _кросівки_задано(д, речі):
 
 
 def _жест_до_речі(д, речі):
-    """K-CRA-03 і K-CRA-05: жест носіння зсуває ошатність, тож він до речі, де норма дня буденна чи охайна або етапи дня різні
-    за ошатністю. Спорт, строга нагода, жалоба й храм його не просять."""
+    """K-CRA-03 і K-CRA-05: жест носіння зсуває ошатність, і він щонайбільше один у кожному образі. Не просять його спорт,
+    строга нагода, жалоба й храм — коли такий увесь день; невідомий щабель мовчати не велить."""
     from ..під_день import смуги_нагоди
 
-    межі = {щаблі(с) for _, с in смуги_нагоди(д)}
-    if not межі or _жалоба(д, речі) or _храм(д, речі):
+    if _жалоба(д, речі) or _храм(д, речі):
         return False
-    низ, верх = щаблі(смуга_щабля("everyday"))[0], щаблі(смуга_щабля("neat"))[1]
-    return len(межі) > 1 or all(низ <= м[0] and м[1] <= верх for м in межі)
+    етапи = _значення(д.ситуація.сказала["етапи"])
+    спорт = all("sport" in (е.подія, е.місце) for е in етапи) if етапи else нагода("sport")(д, речі)
+    межі = [щаблі(с) for _, с in смуги_нагоди(д)]
+    строго = щаблі(смуга_щабля("formal"))[0]
+    return not спорт and not (межі and all(низ >= строго for низ, _ in межі))
 
 
 def _кілька_цілей(д, _речі):
@@ -157,21 +173,22 @@ def _блиск_удень(д, річ):
 СЛОВА = (
     # Спільне для кожного образу.
     Слово("K-COMP-02",
-          "One focus per look, her named piece first, where she wants the eye, off a zone she hides. One style leads, "
-          "another is a quote; neighbours (classic, minimalism) and a mix she asks for are free.",
+          "One focus per look: her named piece first, where she wants the eye, off a zone she hides."),
+    Слово("K-REG-01",
+          "One style leads, another a quote; related styles and a mix she asks for are free.",
           _чужі_стилі),
     Слово("K-VAR-01",
-          "Looks differ in silhouette, colour idea or mood, not by a bag. A formula (neutrals plus an accent) is a start: "
+          "Looks differ in silhouette, colour idea or mood, not by a bag. A formula (neutrals plus accent) is a start: "
           "fit it to her words, colouring or goal. If all is smooth and neutral, add texture or shape.",
           запити=(СКЛАДАННЯ,)),
     Слово("K-CRA-03",
-          "Wearing shifts formality: tucked and buttoned is stricter, rolled sleeves or an open collar easier. At most one such "
-          "gesture, toward her occasion, in worn.words; two read careless.",
+          "Wearing shifts formality: tucked and buttoned stricter, rolled sleeves or open collar easier. At most one gesture, "
+          "toward her occasion, in worn.words; two read careless.",
           усі(_жест_до_речі, є(("верх", "верхній_шар"), "kind", *_ЗАПРАВЛЯЮТЬ))),
     Слово("T6-3.5",
           "Her own colouring is soft, so the clothes may carry the interest: one texture, shape or palette colour worth looking "
           "at.",
-          усі(_м_який_контраст, не(_помітний_макіяж), не(тихо), не(сказала("намір", *_СМІЛИВІ)), не(_жалоба)),
+          усі(_м_який_контраст, не(_помітний_макіяж), не(тихо), не(намір(*_СМІЛИВІ)), не(_жалоба)),
           (СКЛАДАННЯ,)),
     # Нагода.
     Слово("K-KOH-08",
@@ -187,10 +204,13 @@ def _блиск_удень(д, річ):
           "is said, offer a removable layer or a scarf.",
           _храм),
     Слово("K-KOH-05",
-          "Her code: white tie, floor length; black tie, floor length or impeccable midi; cocktail, knee to midi, heels or elegant "
-          "shoes; business formal, suit, restrained colours, closed shoes; smart or business casual, one tailored piece. The "
-          "host's words win.",
+          "White tie: floor length. Black tie: floor length or impeccable midi. Cocktail: knee to midi, heels or elegant shoes. "
+          "Business formal: suit, restrained colours, closed shoes. Business casual: one tailored piece; smart casual: the same "
+          "with refined shoes.",
           сказала("письмовий_код", *_КОДИ_ЗІ_СКЛАДНИКАМИ)),
+    Слово("K-KOH-05B",
+          "The host's words about dress win.",
+          сказала("письмовий_код")),
     Слово("T5-5",
           "The invitation says festive: bring one colour of the season, as close to her palette as it comes.",
           сказала("письмовий_код", "festive")),
@@ -209,7 +229,7 @@ def _блиск_удень(д, річ):
     Слово("T6-3.3",
           "If her shoes are trainers by need or her own choice, do not pull the rest into sportswear: build dressier pieces she "
           "likes around them, so that the shoes look chosen.",
-          усі(_кросівки_задано, не(назвала_стиль("athleisure")), не(нагода("sport")))),
+          усі(_кросівки_задано, не(назвала_стиль("athleisure", "streetwear", "gorpcore")), не(нагода("sport")))),
     Слово("T6-3.2B",
           "Shoes from another register, such as trainers with tailoring or heels with denim, can read as her intention and add "
           "character. Do not replace them for that alone.",
@@ -231,15 +251,15 @@ def _блиск_удень(д, річ):
     Слово("K-KOH-03",
           "If you break the register, do it once, for example trainers with tailoring: repeat that piece elsewhere or let it be the "
           "focus, keep the rest impeccable, put it in deliberate and say why.",
-          усі(сказала("намір", *_СМІЛИВІ), не(_СУВОРО))),
+          усі(намір(*_СМІЛИВІ), не(_СУВОРО))),
     Слово("K-CRA-08",
           "She asked for a current look: put one clearly current piece on a lasting base. A whole outfit in this season's shapes "
           "dates fast and reads as costume.",
-          сказала("намір", "fashion_forward")),
+          намір("fashion_forward")),
     Слово("T3-22",
           "For her bold look you may borrow one move: take a piece away, hold volume off the body, soften tailoring, borrow from "
           "menswear, show the construction, or add one debatable piece.",
-          усі(сказала("намір", *_СМІЛИВІ), не(_СУВОРО)), (СКЛАДАННЯ,)),
+          усі(намір(*_СМІЛИВІ), не(_СУВОРО)), (СКЛАДАННЯ,)),
     Слово("T8-E.3",
           "She named several aims: serve all of them in each look; none outranks another unless she said so. If they clash, say "
           "what you gave up and why.",
@@ -248,60 +268,60 @@ def _блиск_удень(д, річ):
     Слово("K-REG-10",
           "She wants classic: structured top, straight or slightly tapered leg, matte cloth, precise fit, quiet colours and one "
           "accent. Chunky trainers only as the single quote; no cargo, graphic print or technical fabric.",
-          назвала_стиль("classic")),
+          _хоче_стиль("classic")),
     Слово("R-SYN-02",
           "Her style should last: large pieces whole in form, without arbitrary detail; anything trendy goes into one small piece.",
-          назвала_стиль("classic", "minimalism", "quiet_luxury"), (СКЛАДАННЯ,)),
+          _хоче_стиль("classic", "minimalism", "quiet_luxury"), (СКЛАДАННЯ,)),
     Слово("K-REG-11",
           "She wants minimalism: few pieces, clean lines, smooth cloth, hardly any shine, at most one accent colour, but a "
           "clear difference in texture or lightness. No loud print, ruffles or sequins.",
-          назвала_стиль("minimalism")),
+          _хоче_стиль("minimalism")),
     Слово("K-REG-12",
           "She wants preppy: one or two preppy pieces mixed with plain ones, never the full school-uniform set.",
-          назвала_стиль("preppy")),
+          _хоче_стиль("preppy")),
     Слово("K-REG-13",
           "She wants streetwear: trainers are the focus, a roomy top goes over a wide or a slim bottom, graphics and logos belong. "
           "No oxfords, pumps or classic coat over a hoodie unless declared.",
-          назвала_стиль("streetwear")),
+          _хоче_стиль("streetwear")),
     Слово("K-REG-14",
-          "She wants workwear: straight relaxed cut, no waist shaping; denim, canvas, flannel or corduroy; solid shoes. No shine, "
-          "silk, thin wool or pointed toes.",
-          назвала_стиль("workwear")),
+          "She wants workwear: straight relaxed cut, no waist shaping, working pockets; denim, canvas, flannel or corduroy in "
+          "indigo, khaki, brown, ecru or rust; solid shoes. No shine, silk, thin wool or pointed toes.",
+          _хоче_стиль("workwear")),
     Слово("K-REG-15",
-          "She wants athleisure: a close bottom with a loose top or a full track suit, technical trainers. Never heels or a wool "
-          "coat; on a dressy occasion only one sporty piece.",
-          назвала_стиль("athleisure")),
+          "She wants athleisure: a close bottom with a loose top or a full track suit, neutrals and one bright accent, technical "
+          "trainers. Never heels; parka or puffer, not a wool coat. On a dressy occasion only one sporty piece.",
+          _хоче_стиль("athleisure")),
     Слово("K-REG-16",
           "She wants romantic: soft drape, lace or satin, light powdery colours, a soft waist; size any flower to the other visible "
           "details. No chunky trainers, cargo or technical fabric.",
-          назвала_стиль("romantic")),
+          _хоче_стиль("romantic")),
     Слово("K-REG-17",
           "She wants boho: loose long layers, natural texture, earthy colours, several jewellery pieces; move or drop one only if it "
           "fights the accent she wants. No structured blazer, chrome shine or pointed toe.",
-          назвала_стиль("boho")),
+          _хоче_стиль("boho")),
     Слово("K-REG-18",
           "She wants rock: dark colours, leather or denim, rough texture and heavy shoes lead. No pastel, silk, pumps or preppy "
           "neatness, and not every piece from the costume.",
-          назвала_стиль("rock_grunge")),
+          _хоче_стиль("rock_grunge")),
     Слово("K-REG-19",
-          "She wants quiet luxury: fine material, precise fit, tone on tone, smooth texture. No visible logo, synthetic shine, loud "
-          "print or trend piece as the focus.",
-          назвала_стиль("quiet_luxury")),
+          "She wants quiet luxury: fine material, precise fit, smooth texture, tone on tone in beige, cream, camel, navy, grey or "
+          "white. No visible logo, synthetic shine, loud print or trend piece as the focus.",
+          _хоче_стиль("quiet_luxury")),
     Слово("K-REG-20",
           "She wants gorpcore: a roomy shell or fleece over a functional bottom, trail shoes, earthy colours and one signal accent. "
           "No tailoring, romantic pieces or pumps.",
-          назвала_стиль("gorpcore")),
+          _хоче_стиль("gorpcore")),
     Слово("K-REG-21",
           "She wants drama: structured lines, big scale, black and one strong accent; no pastel, small print or soft drape. "
           "On a low-contrast face use texture and scale, not black on white.",
-          назвала_стиль("dramatic")),
+          _хоче_стиль("dramatic")),
     Слово("K-REG-22",
           "She wants Ukrainian ethno: one embroidered piece on a plain modern base; boho, classic or minimalist pieces go with it.",
-          назвала_стиль("ukrainian_ethno"), (СКЛАДАННЯ,)),
+          _хоче_стиль("ukrainian_ethno"), (СКЛАДАННЯ,)),
     Слово("K-MEN-24",
           "The embroidered Ukrainian piece is this outfit's one focus: plain modern base, minimal other jewellery, no folk-costume "
           "set.",
-          _є_вишите_вбрання, (*_НА_СКЛАДЕНОМУ, ОПИС)),
+          усі(_є_вишите_вбрання, не(_жалоба)), (*_НА_СКЛАДЕНОМУ, ОПИС)),
 )
 ПОЗНАЧКИ = (
     Позначка("K-KOH-06", "evening shine by day", _блиск_удень),
