@@ -28,24 +28,24 @@ class Погода(unittest.TestCase):
         рядок = кандидат(доказ)
         self.assertEqual(рядок["warmth"], "medium–warm")
         self.assertEqual(рядок["description"], "Long black wool coat.")
-        self.assertEqual(рядок["shop_weather"], {"season": ["spring_autumn"], "insulation": "none"})
+        self.assertEqual(рядок["shop"], "season spring_autumn; no insulation")
         колонки = запит._колонки_з_фактом(запит._КОЛОНКИ, [рядок])
-        self.assertIn("shop_weather", запит._ключі_пулу(колонки))
-        self.assertEqual(кандидат(доказ, джерела=[])["shop_weather"], "unknown")
+        self.assertIn("shop", запит._ключі_пулу(колонки))
+        self.assertEqual(кандидат(доказ, джерела=[])["shop"], "")
 
     def test_немає_свідчення_або_інше_значення(self):
         for доказ in ({}, {"shop_season": {"параметри": []}},
                       {"insulation": {"параметри": [[1, "Наповнювач", "пух"]], "інше_значення": "down"}},
                       {"water_resistance": {"про": "немає_заяви"}}):
             рядок = кандидат(доказ)
-            self.assertNotIn("shop_weather", запит._колонки_з_фактом(запит._КОЛОНКИ, [рядок]))
+            self.assertNotIn("shop", запит._колонки_з_фактом(запит._КОЛОНКИ, [рядок]))
 
     def test_захист_і_наповнювач_без_виведеного_ступеня(self):
         доказ = {"water_resistance": {"цитата": "water repellent"},
                  "insulation": {"параметри": [[12, "Наповнювач", "синтепон"]], "ступінь_за": "shop_season"}}
         утеплення = {"filling": "synthetic", "degree": "warm"}
         рядок = кандидат(доказ, утеплення=утеплення, вода="water_repellent")
-        self.assertEqual(рядок["shop_weather"], {"water_resistance": "water_repellent", "filling": "synthetic"})
+        self.assertEqual(рядок["shop"], "filling synthetic; water_repellent")
 
     def test_у_повідомленні_стилістці(self):
         доказ = {"insulation": {"параметри": [[36, "~Утеплювач", "без утеплювача"]]}}
@@ -58,8 +58,8 @@ class Погода(unittest.TestCase):
         таблиця = тіло["pool"]
         рядок, = таблиця["rows"]
         поля = dict(zip(таблиця["cols"], рядок, strict=True))
-        self.assertEqual(поля["shop_weather"], {"insulation": "none"})
-        self.assertIn("shop_weather", тіло["pool_keys"])
+        self.assertEqual(поля["shop"], "no insulation")
+        self.assertIn("shop", тіло["pool_keys"])
         self.assertEqual(поля["description"], "Long black wool coat.")
         self.assertNotIn("~Утеплювач", str(рядок))
 
@@ -78,7 +78,7 @@ class МіркиТекстуКартки(unittest.TestCase):
         сукня = {"місце": "сукня", "код": код, "опис": "Long black dress.", "крамниця": ["shop_measurements"]}
         товар, = записи_речей.вкласти([{"id": "1", "слот": "сукня", "фото_ід": "1"}], {"1": сукня})
         рядок = запит._рядок(1, річ.читати(json.loads(json.dumps(товар))), {"за": None})
-        self.assertEqual((рядок["shop_measurements"], рядок["garment_length"]), ("unknown", "unknown"))
+        self.assertEqual(рядок["shop"], "")
 
     def test_мірка_від_коду_йде_з_назвою_крамниці_і_точкою(self):
         мірки = {"довжина_виробу": {"value": 120, "unit": "cm", "source": "крамниця", "name": "Довжина виробу",
@@ -89,7 +89,5 @@ class МіркиТекстуКартки(unittest.TestCase):
         товар, = записи_речей.вкласти([{"id": "1", "слот": "сукня", "фото_ід": "1", "мірки_крамниці": мірки}],
                                       {"1": сукня})
         рядок = запит._рядок(1, річ.читати(json.loads(json.dumps(товар))), {"за": None})
-        self.assertEqual(рядок["garment_length"]["name"], "Довжина виробу")
-        self.assertEqual(рядок["shop_measurements"], {"рукав": мірки["рукав"]})
-        колонки = запит._колонки_з_фактом(запит._КОЛОНКИ, [рядок])
-        self.assertIn("name", запит._ключі_пулу(колонки)["shop_measurements"])
+        self.assertEqual(рядок["shop"], "garment length (Довжина виробу) 120 ±3 cm from шийний_хребець; "
+                                        "Довжина рукава від горловини 63 cm from горловина")

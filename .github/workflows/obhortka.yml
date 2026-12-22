@@ -31,8 +31,9 @@ on:
 permissions:
   contents: read
 
+# Коротка перевірка чернетки — своя група, щоб не скасувати повну (#6811; пояснення — у zbirka.yml).
 concurrency:
-  group: стенди-обгортки-${{ github.event_name == 'pull_request' && github.ref || 'main' }}
+  group: стенди-обгортки-${{ github.event_name == 'pull_request' && format('{0}{1}', github.ref, github.event.pull_request.draft && '-чернетка' || '') || 'main' }}
   cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 
 jobs:
