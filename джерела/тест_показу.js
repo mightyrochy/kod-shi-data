@@ -9101,7 +9101,7 @@ async function звіритиРедакціюВидалення(){
     const {дом, w, d, помилки} = сторінка({url: "https://mightyrochy.github.io/kod-shi-data/показ.html#міст=http://localhost:8787&т=tok-a1&модель_мови=нема"});
     try {
       await чекатиСтарт(w);
-      w.виправленняФото = вх => обєктПітона("import json, sys, оцінка_образу as о; д = json.loads(sys.argv[1]); "
+      w.виправленняФото = вх => обєктПітона("import json, sys; from ядро import образ_з_фото as о; д = json.loads(sys.argv[1]); "
         + "print(json.dumps(о.виправити_речі(д['речі'], д['дії'], д['лічильник'])))", вх);
       await w.eval(`(async () => {
         підняти_міст_показу = async () => true;
@@ -9200,9 +9200,9 @@ async function звіритиРедакціюВидалення(){
     const {дом, w, d, помилки} = сторінка({url: "https://mightyrochy.github.io/kod-shi-data/показ.html#міст=http://localhost:8787&т=tok-a1"});
     try {
       await чекатиСтарт(w);
-      w.виправленняФото = вх => обєктПітона("import json, sys, оцінка_образу as о; д = json.loads(sys.argv[1]); "
+      w.виправленняФото = вх => обєктПітона("import json, sys; from ядро import образ_з_фото as о; д = json.loads(sys.argv[1]); "
         + "print(json.dumps(о.виправити_речі(д['речі'], д['дії'], д['лічильник'])))", вх);
-      w.довідникФото = обєктПітона("import json, оцінка_образу as о; print(json.dumps(о.довідник_виправлень()))", {});
+      w.довідникФото = обєктПітона("import json; from ядро import образ_з_фото as о; print(json.dumps(о.довідник_виправлень()))", {});
       const записані = Object.fromEntries(Object.entries(ф.a_024_вхід).map(([н, т]) => [т, ф.a_024_відповідь[н]]));
       const відомі = {[кодиРечі]: "Чорна сумка", [дані.slot]: "Сумка", shoes: "Взуття"};
       const надіслано = [];
