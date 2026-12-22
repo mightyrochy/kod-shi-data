@@ -42,3 +42,21 @@ class ВідПалітриДоКартки(TestCase):
         день.план_палітри["особа"]["eyes"]["families"].append("yellow")
         збіг = суд.судити(образ, день, пул, {})
         self.assertNotIn("accent_not_from_eyes", {з.код for з in збіг.заяви})
+
+
+class РисунокІЇїБарви(TestCase):
+    """K-PAL-10 у суді образу: з портретом рисунок судиться, а розбіжність називається зауваженням без заміни."""
+
+    def test_з_портретом_суд_має_вхід_і_називає_розбіжність(self):
+        from ядро.тести.тест_палітра_рисунка import _з_портретом
+
+        день = _з_портретом()
+        верх = одяг("а", "верх")
+        верх["мітки_речі"]["код"].update(print=[_ПРИНТ], colour=[{"shade": "vivid_red", "share": 1.0}])
+        пул, образ = скласти(день, (верх, одяг("б", "низ", "black")), "а", "б")
+        вирок = суд.судити(образ, день, пул, {})
+        self.assertNotIsInstance(вирок, Збій)
+        self.assertEqual(вирок.чекліст["palette.print_dominant_hers"]["стан"], "суджено")
+        коди = {з.код for з in вирок.заяви if з.правило == "K-PAL-10"}
+        self.assertEqual(коди, {"print_colour_not_hers", "print_sharper_than_face"})
+        self.assertEqual(вирок.чекліст["palette.print_dominant_hers"]["результат"], 2)

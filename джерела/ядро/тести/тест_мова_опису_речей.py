@@ -54,8 +54,8 @@ class МоваОписуРечей(TestCase):
             речі = [ф for ф in факти.values() if ф["state"] == "item"]
             self.assertEqual(len(речі), len(_ЗАПИС["перелік_стало"]["items"]))
             for ф in речі:
-                with self.subTest(річ=ф["item_type"]):
-                    self.assertIsNone(_ЛАТИНКА.search(ф["item_type"]), ф)
+                with self.subTest(річ=ф["label"]):
+                    self.assertIsNone(_ЛАТИНКА.search(ф["label"]), ф)
                     self.assertIsNone(_ЛАТИНКА.search(ф["details"]), ф)
 
     def test_перелік_пише_мовою_тексту_картки(self):

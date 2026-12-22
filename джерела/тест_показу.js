@@ -2001,7 +2001,7 @@ async function звіритиКодРечіДоФотоП(){
     const нова = додано.речі_з_фото.find(р => р.ід === 'ф2');
     тест("Її річ має запис з опису одним запитом кодування, а попереднє фото не перечитане",
       нова?.мітки_речі?.description === опис && нова.мітки_речі.code.sleeve_length === 'wrist'
-      && нова.мітки_речі.code.print === 'none'
+      && нова.мітки_речі.code.print === 'unknown'   // «none» з тиші опису — «невідомо»
       && запитиФактів.length === 1 && запитиФактів[0].includes(опис) && запитиФактів[0].includes('=== CODEBOOK ===')
       && !/Answer only these fields/.test(запитиФактів[0])
       && додано.речі_з_фото.some(р => р.ід === 'ф1'), додано);
@@ -2093,7 +2093,7 @@ async function звіритиКодРечіДоФотоП(){
     тест("Після збою обробки опису гардероб пам’ятає відсутність орієнтирів і не вгадує зап’ясток",
          !flat.code && flat.description === flatDescription && flat.raw.body_evidence?.length === 0 &&
          refreshed.description === flatDescription && refreshed.code?.sleeve_length === "unknown" &&
-         refreshed.raw.code.sleeve_length === "wrist" && refreshed.code.print === "none" &&
+         refreshed.raw.code.sleeve_length === "wrist" && refreshed.code.print === "unknown" &&
          refreshed.raw.body_evidence.length === 0 && промптиФото.length === до + 2, {flat, refreshed});
     тест("без винятків", помилки.length === 0, помилки);
   } finally { міст.закрити(); дом.window.close(); }
