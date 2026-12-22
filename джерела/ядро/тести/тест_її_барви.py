@@ -145,6 +145,19 @@ class БезхромнаРіч(unittest.TestCase):
         self.assertTrue(її_барви.кидає_відтінок(кс.Нейтраль(None, None)))
 
 
+class ЯсністьРис(unittest.TestCase):
+    def test_K_TIME_01_ясність_з_коду_колориту_одна_для_осі_й_основи(self):
+        """Ясність рис — одне місце: вісь `palettes.осі` бере її звідси; з коду колориту — число, яке дає код ясності."""
+        import palettes
+
+        риси, план = _день(_профіль(clarity="clear"))
+        ясність = її_барви.ясність_рис(риси)
+        self.assertIsNotNone(ясність)
+        поз = palettes.осі(риси, самозвіт=план["самозвіт"])["позиція"]["chroma"]
+        self.assertGreater(поз, palettes.осі(_день(_профіль(clarity="soft"))[0])["позиція"]["chroma"])
+        self.assertGreater(ясність, її_барви.ясність_рис(_день(_профіль(clarity="soft"))[0]))
+
+
 class РЧ17ЧитаєТойСамийКолорит(unittest.TestCase):
     def test_R_COL_17_особа_з_плану_дня_і_колорит_ядра_збігаються(self):
         риси, план = _день(_профіль())

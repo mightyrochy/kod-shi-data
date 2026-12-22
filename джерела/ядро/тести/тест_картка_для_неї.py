@@ -74,6 +74,8 @@ class КарткаДляНеї(TestCase):
         for службове in ("роль", "етапи", "день_тижня", "опис_дня", "бажання"):
             self.assertNotIn(службове, поля)
         self.assertIn("подія", поля)
+        # нагода й етап — з тих самих слів: один факт, повніший
+        self.assertEqual(list(межа.день.values()), ["похорон дідуся в четвер зранку"])
         self.assertNotIn("mourner_close", json.dumps(межа.факти, ensure_ascii=False))
         self.assertNotIn("thursday", json.dumps(межа.факти, ensure_ascii=False))
 
@@ -212,7 +214,7 @@ class КарткаДляНеї(TestCase):
         день = next(н for н, ф in межа.факти.items() if ф.get("field") == "подія")
         відп = {"text": [{"about": [сукня, крій, довжина], "says": "Сіра сукня приталена й сягає міді."},
                          {"about": [день], "says": "Це образ на похорон дідуся."}],
-                "advice": [{"about": [сукня], "says": "Носи сукню з пасок."}], "names": {}, "unknown": []}
+                "advice": [{"about": [сукня], "says": "Носи сукню з пасок."}], "unknown": []}
         опис = розбір.текст_картки({"текст": json.dumps(відп, ensure_ascii=False)}, межа, показ, 1)
         self.assertNotIsInstance(опис, Збій)
         показані = [р["says"] for р in опис.речення["text"]]
