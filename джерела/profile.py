@@ -27,9 +27,9 @@
 """
 import math
 from колір_простір_надійність import ДЖЕРЕЛО_ПРОТОКОЛ
-from колір_простір_стеля import c_max
+from ядро.вимір_кольору import c_max
 from колір_простір_надійність import reliability, MIN_TO_EMIT
-from колір_простір_перетворення import de00
+from ядро.вимір_кольору import de00
 from колір_простір_шкіра import describe
 import palettes as O
 import сценарій as _ПОГОДА
