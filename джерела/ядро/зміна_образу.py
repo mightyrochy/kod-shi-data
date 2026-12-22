@@ -56,7 +56,7 @@ def вибір(образ, пул, рядки, ситуація, профіль,
 
     тіло = {
         "task": {
-            "role": "Choose one catalogue replacement for the indicated item in the outfit you styled.",
+            "role": "Choose one replacement for the indicated item in the outfit you styled.",
             "rules": ["Keep every other item in the outfit. Consider her request, the day and how the pieces work together.",
                       силует.ПРАВИЛО_МЕТИ, силует.ПРАВИЛО_МІРОК,
                       "Return a JSON object with the exact number (n) of one candidate, or null if none suits her."],
@@ -68,7 +68,7 @@ def вибір(образ, пул, рядки, ситуація, профіль,
         "replacement": {"old": стара, "kind": СЛОТИ[слот], "wish": слова or None},
         "outfit": {"cols": колонки, "rows": [рядок(н) for н in склад]},
         "candidates": {"cols": колонки},
-        "item_keys": запит._ключі_пулу(колонки),
+        "item_keys": запит._ключі_пулу(колонки, any(н in пул.гардероб for н in сирі)),
         "answer_schema": розбір.схема("заміна"),
     }
     if її:
