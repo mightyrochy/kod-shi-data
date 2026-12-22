@@ -82,7 +82,7 @@ def _об_ємна_пара(д, речі):
           "add height, lift or volume.",
           _є(("низ", "сукня"), _край_спідниці), (СКЛАДАННЯ, РЕМОНТ)),
     Слово("K-SIL-09",
-          "A dress or jumpsuit alone is dressed, not styled: add a layer, structured accessory or hem-toned shoes.",
+          "A dress or jumpsuit alone looks unstyled: add a layer, structured accessory or hem-toned shoes.",
           є("сукня"), (СКЛАДАННЯ,)),
     Слово("K-FIT-06",
           "Oversized is a choice, not a misfit. One clearer line, such as a slim piece, a bare wrist or ankle, or a waist, can "
@@ -125,7 +125,7 @@ def _об_ємна_пара(д, речі):
           "ends at the waist.",
           усі(_вище, є("низ", "rise", "high", "mid"))),
     Слово("K-ACC-02",
-          "Belt only over a fitted or tucked line. Short torso or undefined waist: scarf, layer or jewellery first unless "
+          "Belt only over a fitted or tucked line. Short torso with an undefined waist: scarf, layer or jewellery first unless "
           "she wants a belt. On the hips it shortens the leg; for a longer line match it to the garment.",
           є("пояс"), (РЕМОНТ, ВИБІР)),
     Слово("т6 §3.1c",

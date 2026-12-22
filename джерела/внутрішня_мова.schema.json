@@ -8349,7 +8349,7 @@
          },
          {
           "const": "outfit_value_scattered",
-          "description": "at least four visible major colour surfaces are known to stand on separate lightness steps, with a difference of at least 10 on the L* scale between every pair in each confirmed group of four. Separate garments sold together count as separate surfaces and have one item address. The lightness reads as noise (values: none). Repair: for an item named, items for the same place that surely remove it, each already tried in this outfit; taking one is your choice"
+          "description": "at least four visible garments, shoes or bag stand on separate lightness levels, typical lightness at least 10 apart on the L* scale between every pair. Two or three levels are enough; more reads as noise (values: none). Separate garments sold together count separately and have one item address. This is advice: keep it if meant. Repair: for an item named, items for the same place that surely remove it, each already tried in this outfit; taking one is your choice"
          },
          {
           "const": "outfit_saturated_hues_over_two",
@@ -8374,6 +8374,10 @@
          {
           "const": "scheme_colour_roles",
           "description": "how the outfit shares out the accent colour of the day's scheme (values: accent — small: the accent sits only on small items while every visible large item is mainly another colour, so base and accent keep their roles, a support; dominant: every visible large item is mainly the accent colour, so it reads as the base and the outfit has no small accent, a fact to weigh, nothing to repair)"
+         },
+         {
+          "const": "outfit_colour_families_over_three",
+          "description": "the visible colours that are not neutral belong to more than three colour families (values: families — their codes); up to three read as one palette. A soft convention, not a fault: keep it if the mix is meant"
          },
          {
           "const": "outfit_saturation_split",
@@ -9109,7 +9113,7 @@
          },
          {
           "const": "print_family_alike",
-          "description": "Related prints differ in scale, but share the same fabric surface and the same shades. A soft caution."
+          "description": "Related prints differ in scale, but share the same fabric surface and the same shades in the same shares. A soft caution."
          },
          {
           "const": "print_same_size",
@@ -9434,14 +9438,6 @@
          {
           "const": "lower_inner_volume_or_shorten_outer",
           "description": "lower the inner volume — straight or narrow jeans, a skirt that follows the figure — or shorten the outer layer and leave the bottom as it is"
-         },
-         {
-          "const": "pile_adds_width",
-          "description": "the pile of the outer layer adds width beyond the cut (values: pile — the word for the pile)"
-         },
-         {
-          "const": "smoother_pile_if_width_unwanted",
-          "description": "a smoother pile if the width is unwanted"
          },
          {
           "const": "quilting_geometry_visible_axis",

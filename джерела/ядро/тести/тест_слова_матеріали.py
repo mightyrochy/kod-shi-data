@@ -9,6 +9,7 @@ from types import SimpleNamespace
 sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
 
 from ядро import під_день, річ, слова_правил  # noqa: E402
+from ядро.поняття import Факт  # noqa: E402
 from ядро.тести.ситуації import ситуація  # noqa: E402
 from ядро.тести.тест_палітра_рисунка import _з_портретом  # noqa: E402
 
@@ -29,6 +30,8 @@ class СловаМатеріалів(unittest.TestCase):
     def setUp(self):
         self.мороз = під_день.день(ситуація("с8"))  # deep_frost, робота
         self.спека = replace(self.мороз, погода="hot")
+        записи = json.loads(Path(__file__).with_name("фікстури").joinpath("правила_на_записах_v1.json").read_text("utf-8"))
+        self.записи = {н: річ.читати(з) for н, з in записи["речі"].items()}
 
     def test_тканина_чужої_пори(self):
         твід = _річ("верхній_шар", fabric_type="tweed")
@@ -42,6 +45,14 @@ class СловаМатеріалів(unittest.TestCase):
         self.assertNotIn("K-MAT-03", _коди(self.мороз, твід))
         self.assertNotIn("K-MAT-03", _коди(self.спека, льон))
         self.assertNotIn("K-MAT-03", _коди(self.мороз, суміш), "суміш із льоном — не лляна річ")
+        холодно = replace(self.мороз, погода="cold")
+        self.assertIn("K-MAT-03", _коди(холодно, льон), "льон читається літом і в +5")
+        self.assertNotIn("K-MAT-03", _коди(replace(self.мороз, погода="cool"), льон))
+        груба = self.записи["груба_вʼязка"]
+        self.assertIn("K-MAT-03", _коди(self.спека, груба), "коду chunky_knit каталог не має — є товщина й петлі")
+        self.assertNotIn("K-MAT-03", _коди(холодно, груба))
+        self.assertNotIn("K-MAT-03", _коди(self.спека, _річ("верх", construction="knit", thickness="thin",
+                                                            knit_gauge="coarse")), "ажур літній")
         self.assertNotIn("K-MAT-03", _коди(replace(self.мороз, погода="невідомо"), льон))
 
     def test_два_вовняні_пальта_з_часткою(self):
@@ -62,6 +73,22 @@ class СловаМатеріалів(unittest.TestCase):
         self.assertNotIn("T3-17", _коди(буденний))
         self.assertIn("T3-17", _коди(replace(буденний, нагода=(7, 8))))
         self.assertNotIn("T3-17", _коди(replace(буденний, нагода=None)), "нагоди не названо")
+
+    def test_свідомий_колірний_хід_не_приглушують(self):
+        """т3 §17.4: «Виняток — свідомий колірний statement»."""
+        self.assertIn("T3-17.4", _коди(self.мороз))
+        сміливий = replace(self.мороз, ситуація=replace(self.мороз.ситуація, сказала={
+            **self.мороз.ситуація.сказала, "намір": (Факт("statement", "форма"),)}))
+        насичений = під_день.день(ситуація("с8"))
+        план = {"дані": {"scheme": "контрастна"}, "кольори": {"гама": "насичені"},
+                "вибір_схеми": {"обрала": {"saturation": "her"}}}
+        object.__setattr__(насичений.ситуація, "план_палітри", план)
+        for день in (сміливий, насичений):
+            коди = _коди(день)
+            self.assertIn("T3-17", коди)
+            self.assertNotIn("T3-17.4", коди)
+        план["вибір_схеми"]["обрала"]["saturation"] = "stylist"
+        self.assertIn("T3-17.4", _коди(насичений), "гаму обрала не вона")
 
     def test_фактура_в_тихій_схемі(self):
         гладке = _річ("верх", surface="smooth", surface_prominence="none")

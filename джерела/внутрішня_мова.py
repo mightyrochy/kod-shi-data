@@ -2238,10 +2238,10 @@ def _опис_keep_by():
                          "colour name or an addition from outside the catalogue keeps it unsaid. Repair: for an "
                          "item named, items for the same place that surely remove it, each already tried in this "
                          "outfit; taking one is your choice",
-    "outfit_value_scattered": "at least four visible major colour surfaces are known to stand on separate lightness "
-                              "steps, with a difference of at least 10 on the L* scale between every pair in each "
-                              "confirmed group of four. Separate garments sold together count as separate surfaces "
-                              "and have one item address. The lightness reads as noise (values: none). "
+    "outfit_value_scattered": "at least four visible garments, shoes or bag stand on separate lightness levels, typical "
+                              "lightness at least 10 apart on the L* scale between every pair. Two or three levels are "
+                              "enough; more reads as noise (values: none). Separate garments sold together count "
+                              "separately and have one item address. This is advice: keep it if meant. "
                               "Repair: for an item named, items for the same place that surely remove it, each already "
                               "tried in this outfit; taking one is your choice",
     "outfit_saturated_hues_over_two": "three or more visible items carry a strongly saturated colour, accessories included; a "
@@ -2271,6 +2271,9 @@ def _опис_keep_by():
                            "base and accent keep their roles, a support; dominant: every visible large item is mainly the "
                            "accent colour, so it reads as the base and the outfit has no small accent, a fact to weigh, "
                            "nothing to repair)",
+    "outfit_colour_families_over_three": "the visible colours that are not neutral belong to more than three colour families "
+                                         "(values: families — their codes); up to three read as one palette. A soft "
+                                         "convention, not a fault: keep it if the mix is meant",
     "outfit_saturation_split": "among the visible colours that are not neutral, some are strongly saturated and some are "
                                "muted by their recorded colour names (values: accent — set_apart: the items carrying the "
                                "accent of the day's scheme are left out of this comparison; none: the outfit has no planned "
@@ -2787,7 +2790,8 @@ def _опис_keep_by():
     "print_different_scale": "Visible prints differ in scale. Values follow item order.",
     "print_family_separated": "Related prints differ in scale and also in texture, value or chroma.",
     "print_family_close": "Related prints share one scale class. A soft caution.",
-    "print_family_alike": "Related prints differ in scale, but share the same fabric surface and the same shades. A soft caution.",
+    "print_family_alike": "Related prints differ in scale, but share the same fabric surface and the same shades in the same "
+                          "shares. A soft caution.",
     "print_same_size": "Prints share one scale class. Consider varying the scale.",
     "print_several_leads": "You assigned the lead to several prints. Consider which should lead.",
     "print_power_clash": "two visible prints have no shared colour (not even a shared colour family) and no scale "
@@ -2950,9 +2954,6 @@ def _опис_keep_by():
     "lower_inner_volume_or_shorten_outer": "lower the inner volume — straight or narrow jeans, a skirt that "
                                            "follows the figure — or shorten the outer layer and leave the "
                                            "bottom as it is",
-    "pile_adds_width": "the pile of the outer layer adds width beyond the cut (values: pile — the word for "
-                       "the pile)",
-    "smoother_pile_if_width_unwanted": "a smoother pile if the width is unwanted",
     "quilting_geometry_visible_axis": "quilting geometry is a visible axis of volume",
     "double_breasted_belt_hangs_when_open": "this double-breasted layer is worn open, but its belt is sewn on and will "
                                             "hang loose: fasten the layer or tie the belt",

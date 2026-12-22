@@ -296,7 +296,7 @@ from ядро.слова_правил.розмова import ТЕМИ as _ТЕМ�
                                                        "verdict": "вердикт", "open": "відкрито"},
                             "опис": "reason code if unreadable"},
             "looks_on_screen": {"вхід": "на_екрані", "поля": {"id": "ід", "look": "образ", "kind": "слот",
-                                                               "name": "назва", "front": "перед_нею"},
+                                                               "name": "назва", "front": "перед_нею", "only": "лише"},
                                 "коди": {"kind": "slot"},
                                 "опис": "items of the looks on her screen now (front — the look in front of her)"},
             "found_items": {"вхід": "знайдене", "поля": {"id": "ід", "name": "назва", "price": "ціна", "shop": "крамниця",
