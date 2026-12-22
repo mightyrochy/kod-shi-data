@@ -1,5 +1,6 @@
 """Барви: слова теми 2 корпусу, які залежать від дня, портрета чи її речі. Самі барви рахує `готові_палітри`, видимий колір
 складу — `величини/`; тут — що з цим знанням робити, коли вирішує смак."""
+from ..величини.макіяж import є_річ_кольору_губ
 from . import ВИБІР, РЕМОНТ, СКЛАДАННЯ, Позначка, Слово
 from .умови import будь, є, місце_дня, нагода, своя, сказала, усі
 
@@ -50,7 +51,7 @@ def _м_яка(д, _речі):
 
 def _помітний_макіяж(д, _речі):
     макіяж = д.ситуація.сказала["макіяж"].значення
-    return isinstance(макіяж, dict) and макіяж.get("рівень") == "яскравий"
+    return isinstance(макіяж, dict) and макіяж.get("рівень") == "bold"
 
 
 СЛОВА = (
@@ -62,6 +63,10 @@ def _помітний_макіяж(д, _речі):
           "She will be seen from a distance on stage: let the whole silhouette and one large clear colour carry the look; small "
           "echoes of her eye colour will not read.",
           будь(сказала("роль", "speaker"), місце_дня("conference", "presentation"))),
+    Слово("K-MUA-01",
+          "Do not repeat her exact lip colour on a large garment; use a neighbouring shade or a small echo, unless a "
+          "head-to-lips monochrome is the deliberate idea.",
+          є_річ_кольору_губ, (СКЛАДАННЯ, РЕМОНТ)),
     Слово("K-PAL-08",
           "If the occasion demands a colour that is not hers, keep it away from her face or break it there with her own white, a "
           "scarf or metal, and keep her natural light-dark contrast.",
