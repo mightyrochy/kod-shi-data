@@ -5219,7 +5219,7 @@
             "type": "string",
             "minLength": 1
            },
-           "description": "ids from found_items: the items of the cards she sees now that she asks about, e.g. which of them to buy first; send several to judge them together"
+           "description": "ids from found_items: the items of the cards she sees now or attached to her message that she asks about, e.g. which of them to buy first; send several to judge them together"
           },
           "for_day": {
            "type": "boolean",
@@ -6382,7 +6382,7 @@
          },
          {
           "const": "scheme_triad",
-          "description": "three colours on the large items, roughly equal"
+          "description": "three distinct visible colours from the chosen families, including on accessories or set parts"
          },
          {
           "const": "same_calm_contrast",
@@ -6959,6 +6959,10 @@
          {
           "const": "her_item_not_in_looks_she_said_no",
           "description": "she said not to use this item in the outfits"
+         },
+         {
+          "const": "her_item_only_asked_about",
+          "description": "she asked about this item of hers, e.g. whether to buy another one instead; it is not put into her outfits until she asks for outfits with it"
          },
          {
           "const": "her_item_slot_unclear",
@@ -8298,19 +8302,39 @@
          },
          {
           "const": "outfit_scheme_accent_absent",
-          "description": "the colour scheme chosen for the day gives the accent to some places of the outfit, and the outfit carries no colour accent there: either no item of the outfit stands in those places, or every item in them is a neutral for certain (values: scheme — scheme code; pool — \"held\" only when this judgement saw the pool of the hand and it held an item for those places whose colour cannot be a neutral, so keeping none is a choice against the scheme, not a shortage of stock; absent when the judgement had no pool and says nothing about it). An accent is a colour that cannot be a neutral; there is no chroma threshold. Said only when each item there is surely a neutral by its record: an item whose colour may be a colour, an item whose record is silent, an addition from outside the catalogue, and — for the jewellery places — jewellery she named herself keep it unsaid. Repair: for an item named, items for the same place whose colour cannot be a neutral, each already tried in this outfit; taking one is your choice. An empty place has no repair: adding an item is the stylist's choice, the code does not ask for it"
+          "description": "the colour scheme chosen for the day gives the accent to some places of the outfit, and the outfit carries no colour accent there: either no item of the outfit stands in those places, or every item in them is a neutral for certain (values: scheme — scheme code; pool — \"held\" only when this judgement saw the pool of the hand and it held an item for those places whose colour cannot be a neutral, so keeping none is a choice against the scheme, not a shortage of stock; absent when the judgement had no pool and says nothing about it). An accent is a colour that cannot be a neutral; there is no chroma threshold. Said only when each item there is surely a neutral by its record: an item whose colour may be a colour, an item whose record is silent, an addition from outside the catalogue, and — for the jewellery places — jewellery she named herself keep it unsaid. Unsaid too when the accent colour named by the plan is certainly visible on another item of the outfit. Repair: for an item named, items for the same place whose colour cannot be a neutral, each already tried in this outfit; taking one is your choice. An empty place has no repair: adding an item is the stylist's choice, the code does not ask for it"
          },
          {
           "const": "outfit_scheme_accent_absent_no_pool_item",
-          "description": "the colour scheme chosen for the day gives the accent to some places of the outfit, the outfit carries no colour accent there, and the pool of this hand holds no item for those places whose colour cannot be a neutral: a shortage of stock in the catalogue, not a choice against the scheme — do not blame the selection (values: scheme — scheme code). No repair"
+          "description": "the colour scheme chosen for the day gives the accent to some places of the outfit, the outfit carries no colour accent there, and the pool of this hand holds no item for those places whose colour cannot be a neutral: a shortage of stock in the catalogue, not a choice against the scheme — do not blame the selection (values: scheme — scheme code). Unsaid when the accent colour named by the plan is certainly visible on another item. No repair"
          },
          {
           "const": "outfit_value_flat",
-          "description": "the large items of the outfit (tops, bottoms, dresses, sets, outer layers) sit within one step of lightness for certain and share one surface texture, so the outfit reads flat (values: surface — the surface texture code). A step is a lightness difference of 10 on the L* scale; texture variation rescues one lightness level. Not said when her priority of the day is a longer line, where one tone from head to toe is her goal. Said only when the records make it certain: a colour window wider than the step, a lightness measured from a photo (it varies between frames of one item by more than a step), a silent record or an addition from outside the catalogue keeps it unsaid. Repair: for an item named, items for the same place that surely remove it, each already tried in this outfit; taking one is your choice"
+          "description": "the large items of the outfit (tops, bottoms, dresses, sets, outer layers) are close in lightness and share one surface texture, so the outfit may read flat (values: surface — the surface texture code). Close means that the typical lightness of the recorded colour names differs by less than one step, 10 on the L* scale. This is advice, not a limit: if she or you want it so, keep it. Texture variation rescues one lightness level. Not said when one level is the intent: a longer line is her priority of the day, the scheme of the day is tonal, or every large item is black. A record without a colour name or an addition from outside the catalogue keeps it unsaid. Repair: for an item named, items for the same place that surely remove it, each already tried in this outfit; taking one is your choice"
          },
          {
           "const": "outfit_value_scattered",
-          "description": "the large items of the outfit stand on more than three distinct steps of lightness for certain, each item a step of 10 on the L* scale away from every other, so the lightness reads as noise rather than as two or three steps (values: none). Said only when the records make it certain. Repair: for an item named, items for the same place that surely remove it, each already tried in this outfit; taking one is your choice"
+          "description": "at least four visible major colour surfaces are known to stand on separate lightness steps, with a difference of at least 10 on the L* scale between every pair in each confirmed group of four. Separate garments sold together count as separate surfaces and have one item address. The lightness reads as noise (values: none). Repair: for an item named, items for the same place that surely remove it, each already tried in this outfit; taking one is your choice"
+         },
+         {
+          "const": "outfit_saturated_hues_over_two",
+          "description": "three or more visible items or set parts carry a strongly saturated colour, each of a different hue for certain, accessories included; a repeat of one hue counts once (values: families — colour family codes, one per hue). Repair: for an item named, items for the same place that surely remove it, each already tried in this outfit; taking one is your choice"
+         },
+         {
+          "const": "scheme_accent_colour_absent",
+          "description": "the scheme of the day is neutrals plus an accent, and no visible item of this outfit, accessories included, carries the accent colour, not even in a print (values: families — the accent colour families of the plan; additions — \"not_checked\" when the outfit also has additions without a colour record, about which this says nothing, else \"none\"). Do not tell her that the outfit has this accent. If the outfit reads well without it, keep it. Repair: for an item named, items for the same place that bring the accent colour, each already tried in this outfit; taking one is your choice"
+         },
+         {
+          "const": "large_saturated_opposite_pair",
+          "description": "two visible large items carry strongly saturated colours from opposite sides of the colour wheel: side by side each makes the other look more vivid, so the pair reads loud (values: families — colour family codes; attention — noticeable or quiet, what she wants today). With noticeable it supports the outfit, with quiet it is a remark"
+         },
+         {
+          "const": "large_items_share_tone",
+          "description": "the visible large items of different hues share one tone: equally light and equally saturated by their recorded colour names (values: families — colour family codes; lightness — light, medium or deep; saturation — vivid, medium or muted). A support: it holds different hues together. Its absence is no fault"
+         },
+         {
+          "const": "large_items_light_dark_step",
+          "description": "two visible large items are a clear step of lightness apart: side by side the light one looks lighter and the dark one darker than each does alone (values: attention — noticeable or quiet, what she wants today). A fact to weigh, nothing to repair"
          },
          {
           "const": "outfit_tonal_hue_split",
@@ -8318,7 +8342,7 @@
          },
          {
           "const": "outfit_analogous_no_value_step",
-          "description": "the colour scheme chosen for the day is analogous, and the named items are in neighbouring colour families without a distinct step of lightness between them (values: scheme — analogous). Said only when the records make it certain. Describe how close the colours are in lightness in this outfit"
+          "description": "the colour scheme chosen for the day is analogous, and the named items are in neighbouring colour families and close in lightness: the typical lightness of their colour names differs by less than one step (values: scheme — analogous). This is advice: if she or you want it so, keep it. Describe how close the colours are in lightness in this outfit"
          },
          {
           "const": "outfit_tonal_texture_uniform",
@@ -8326,7 +8350,7 @@
          },
          {
           "const": "outfit_neutrals_cross_family_no_step",
-          "description": "the items named are neutrals of different families — one warm (camel, beige, brown, cream, olive, khaki), one cool (black, white, greys, navy) — within one step of lightness for certain; such a cross-family combination needs a clear step of lightness (values: none). The family is a prior for your explanation, not a filter. Said only when the records make the families and the missing step certain. Repair: for an item named, items for the same place that surely remove it, each already tried in this outfit; taking one is your choice"
+          "description": "the items named are neutrals of different families — one warm (camel, beige, brown, cream, olive, khaki), one cool (black, white, greys, navy) — close in lightness: the typical lightness of their colour names differs by less than one step; such a cross-family combination needs a clear step of lightness (values: none). This is advice: if she or you want it so, keep it. The family is a prior for your explanation, not a filter. Repair: for an item named, items for the same place that surely remove it, each already tried in this outfit; taking one is your choice"
          },
          {
           "const": "material_role_conflict",
@@ -8387,6 +8411,10 @@
          {
           "const": "accessory_spends_chroma_budget",
           "description": "a loud accessory is not a trimming: its chroma spends from the accent budget even though there is no area behind it (values: slot — slot code, chroma — the accessory's chroma, loud_from — the chroma from which a colour counts as loud)"
+         },
+         {
+          "const": "scheme_accent_repeated",
+          "description": "the accent colour of the day's scheme is seen at two or more separate places of the outfit, so it reads as planned (values: families — colour family codes of the accent). A support. A single accent is not reported: whether it is a deliberate focus is yours to judge"
          },
          {
           "const": "accessories_share_shade",
@@ -9466,7 +9494,11 @@
          },
          {
           "const": "scheme_families_missing_on_big_items",
-          "description": "a required family is missing from the visible outfit. In a triad, each family needs a large item. In a complementary pair, one family may be a small accent or muted. Check missing for the absent families and accessories_only for those seen only on accessories."
+          "description": "a required family is missing from the visible outfit. In a triad, visible accessories and separate set parts can carry families. In a complementary pair, one family may be a small accent or muted. Check missing for the absent families."
+         },
+         {
+          "const": "scheme_complementary_pair_not_muted_for_soft_portrait",
+          "description": "the soft portrait calls for muted colours at both poles of the chosen complementary pair, including repeats. Items are the visibly unmuted carriers. A suggestion only."
          },
          {
           "const": "scheme_family_fix",
@@ -10418,7 +10450,7 @@
          },
          {
           "const": "scheme_large_items_carry",
-          "description": "in a triad, each family needs its own large item. In a complementary pair, one family may be a small accent or muted. Choice her means she chose the scheme."
+          "description": "in a triad, each family needs a distinct visible colour on an item or a separate set part. In a complementary pair, one family may be a small accent or muted. Choice her means she chose the scheme."
          },
          {
           "const": "scheme_needs_colour",
