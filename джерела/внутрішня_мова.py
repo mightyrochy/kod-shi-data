@@ -2158,16 +2158,16 @@ def _опис_keep_by():
                                                 "colour cannot be a neutral: a shortage of stock in the "
                                                 "catalogue, not a choice against the scheme — do not blame the "
                                                 "selection (values: scheme — scheme code). No repair",
-    "outfit_value_flat": "the large items of the outfit (tops, bottoms, dresses, sets, outer layers) sit within one "
-                         "step of lightness for certain and share one surface texture, so the outfit reads flat "
-                         "(values: surface — the surface texture code). A step is a lightness difference of 10 on "
-                         "the L* scale; texture variation rescues one lightness level. Not said when her priority "
-                         "of the day is a longer line, where one tone from head to toe is her goal. Said only when "
-                         "the records make it certain: a colour window wider than the step, a lightness measured "
-                         "from a photo (it varies between frames of one item by more than a step), a silent record "
-                         "or an addition from outside the catalogue keeps it unsaid. Repair: for an item named, "
-                         "items for the same place that surely remove it, each already tried in this outfit; "
-                         "taking one is your choice",
+    "outfit_value_flat": "the large items of the outfit (tops, bottoms, dresses, sets, outer layers) are close "
+                         "in lightness and share one surface texture, so the outfit may read flat "
+                         "(values: surface — the surface texture code). Close means that the typical lightness of "
+                         "the recorded colour names differs by less than one step, 10 on the L* scale. This is "
+                         "advice, not a limit: if she or you want it so, keep it. Texture variation rescues one "
+                         "lightness level. Not said when one level is the intent: a longer line is her priority of "
+                         "the day, the scheme of the day is tonal, or every large item is black. A record without a "
+                         "colour name or an addition from outside the catalogue keeps it unsaid. Repair: for an "
+                         "item named, items for the same place that surely remove it, each already tried in this "
+                         "outfit; taking one is your choice",
     "outfit_value_scattered": "at least four visible major colour surfaces are known to stand on separate lightness "
                               "steps, with a difference of at least 10 on the L* scale between every pair in each "
                               "confirmed group of four. Separate garments sold together count as separate surfaces "
@@ -2197,9 +2197,10 @@ def _опис_keep_by():
                               "not judged. Repair: for an item named, items for the same place that surely remove "
                               "it, each already tried in this outfit; taking one is your choice",
     "outfit_analogous_no_value_step": "the colour scheme chosen for the day is analogous, and the named items "
-                                     "are in neighbouring colour families without a distinct step of lightness "
-                                     "between them (values: scheme — analogous). Said only when the records "
-                                     "make it certain. Describe how close the colours are in lightness in this outfit",
+                                     "are in neighbouring colour families and close in lightness: the typical "
+                                     "lightness of their colour names differs by less than one step (values: "
+                                     "scheme — analogous). This is advice: if she or you want it so, keep it. "
+                                     "Describe how close the colours are in lightness in this outfit",
     "outfit_tonal_texture_uniform": "the colour scheme chosen for the day is tonal, where texture variation is "
                                     "obligatory, and all the large items of the outfit share one surface texture "
                                     "by their records (values: scheme — scheme code, surface — the surface "
@@ -2208,10 +2209,11 @@ def _опис_keep_by():
                                     "each already tried in this outfit; taking one is your choice",
     "outfit_neutrals_cross_family_no_step": "the items named are neutrals of different families — one warm (camel, "
                                             "beige, brown, cream, olive, khaki), one cool (black, white, greys, "
-                                            "navy) — within one step of lightness for certain; such a cross-family "
-                                            "combination needs a clear step of lightness (values: none). The family "
-                                            "is a prior for your explanation, not a filter. Said only when the "
-                                            "records make the families and the missing step certain. Repair: for "
+                                            "navy) — close in lightness: the typical lightness of their colour names "
+                                            "differs by less than one step; such a cross-family combination needs a "
+                                            "clear step of lightness (values: none). This is advice: if she or you "
+                                            "want it so, keep it. The family is a prior for your explanation, not a "
+                                            "filter. Repair: for "
                                             "an item named, items for the same place that surely remove it, each "
                                             "already tried in this outfit; taking one is your choice",
     "material_role_conflict": "The observed shape retention and folds of this finished garment contradict "
