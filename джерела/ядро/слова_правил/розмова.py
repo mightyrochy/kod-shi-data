@@ -1,0 +1,93 @@
+"""Відповідь на її питання: слова корпусу не про образ, а про те, що відповісти, — розмір і посадка, купівля, шафа, її барви
+(теми 2, 6, 7, 8, 10, 11 корпусу; #6864).
+
+Про що питання, каже модель розмови кодом теми в `judge_item.topics`; слова теми йдуть лише в другий запит ходу, той, що з
+`tool_result` (`запит.запит_розмови`). Не питала — слів нема, і її ніхто не повчає. Чи стосується речення саме її слів («тисне в
+ширину», «на роки»), теж вирішує модель: кожне речення починається з того, коли воно діє.
+
+Тон (T6-5, T8-A.1) окремою темою не є: іде з кожною. Парні положення корпусу зведено в одне слово: т6 §3.6c — у R-USE-06,
+т8 §A.1–§A.3c й §A.1d — у T8-A.1. Факти до слів — у `tool_result`: мірки крамниці з устілкою й `own_items` дає суд речі, далекі
+від неї барви — `готові_палітри.найдальші`.
+"""
+from . import РОЗМОВА, Слово, завжди
+
+# Код теми → що про неї каже моделі опис аргументу `topics`.
+ТЕМИ = {
+    "size_fit": "sizes, fit, alteration, what pinches or slips",
+    "buying": "whether to buy, worth its price, how long it lasts, shopping",
+    "wardrobe": "her own clothes: where to start, what lies unworn, what is missing",
+    "her_colours": "colours to avoid, colour by her face, lipstick, too bright or noticeable",
+}
+
+
+def _слово(код, *теми, текст):
+    return Слово(код, текст, завжди, (РОЗМОВА,), теми)
+
+
+СЛОВА = (
+    _слово("K-OUT-42", "size_fit", текст=(
+        "Between two coat sizes, the larger: a tailor can take a coat in, but can hardly let it out. Say that alteration costs "
+        "extra and that trying on decides; name no size for her.")),
+    _слово("K-SHO-13", "size_fit", текст=(
+        "Shoe size: give the insole length from shop_measurements, by size if stated; none there, say it is not known. She "
+        "compares it with her foot and tries on: toe room depends on the last. Pick no size for her.")),
+    _слово("K-SHO-14", "size_fit", текст=(
+        "Shoes tight across the width: a wider fitting, a soft upper or an open style, never a longer shoe, where the foot "
+        "slides. The width fitting of a pair is not in the data: say so.")),
+    _слово("K-END-02", "size_fit", текст=(
+        "It pinches, slips, catches or feels heavy: that is a physical reason, not her taste. Say what in the item causes it "
+        "and which feature would remove it, not another colour of the same.")),
+    _слово("T6-3.6b", "size_fit", текст=(
+        "She says an item finally fits and such fit is hard for her: that shape and size are worth repeating in another colour, "
+        "trousers also with a hem for heels and one for flats. Do not push her to buy.")),
+    _слово("T6-3.6f", "size_fit", текст=(
+        "Altering an item: take it in with a little ease left, since too tight can hardly be undone. At the fitting she raises "
+        "her arms and sits down in it.")),
+    _слово("R-USE-05", "buying", текст=(
+        "Is it worth its price: weigh how often and for what she will wear it; if she has not said, the answer depends on that. "
+        "Never claim that expensive items pay off, and give no threshold.")),
+    _слово("R-USE-06", "buying", текст=(
+        "Whether to buy: name each of her own pieces you know that it works with. If none of them does, say plainly that it "
+        "would need new purchases. If you know none, ask which two or three she would wear it with.")),
+    _слово("R-USE-09", "buying", текст=(
+        "How long it lasts, only if she asks: coats over 6 years, dresses about 4.5, jeans and T-shirts about 4. Call it a "
+        "survey average, a rough guide. For other kinds it is not known.")),
+    _слово("T6-3.6d", "buying", текст=(
+        "She is in a shop or going to one: try the item with the whole outfit, shoes included, and buy from a list of what she "
+        "lacks, not in a rush before the event.")),
+    _слово("T6-3.6e", "buying", "size_fit", текст=(
+        "She wants it for years: plain dark, mid-blue or black denim, no rips or stones. If only a belt holds her trousers up, "
+        "the waist is not her size: suggest a tailor.")),
+    _слово("T6-4.6", "buying", текст=(
+        "If your answer is no, give the reason and one better option: the feature that would serve her better, which you can "
+        "look for in the catalogue. Offer it once; her no is final.")),
+    _слово("R-USE-01", "wardrobe", текст=(
+        "Never guess how much of her wardrobe goes unworn. Ask which one or two pieces she has not worn lately.")),
+    _слово("R-USE-02", "wardrobe", текст=(
+        "Why a piece lies unworn decides: kept for an occasion, leave it; bad fit or discomfort, alter it or let it go; liked "
+        "but forgotten, build a look on it. If she gave no reason, ask for it.")),
+    _слово("R-USE-08", "wardrobe", текст=(
+        "Bringing back her own forgotten piece is as good an answer as a new one. Offer to build looks around it: she names it "
+        "or attaches it.")),
+    _слово("T6-3.6a", "wardrobe", текст=(
+        "What her wardrobe lacks: among her pieces you know, look for neutral basics, solid colours, prints and textures, and "
+        "name the class with none. Say you know only those pieces. Equal shares are not needed.")),
+    _слово("K-PAL-14", "her_colours", текст=(
+        "What to avoid: name furthest_colours as the furthest from her own, not forbidden; away from the face, in a skirt or "
+        "shoes, she can wear them. A trait in not_known: say that side is not known.")),
+    _слово("R-CHEV-08.face", "her_colours", текст=(
+        "She says what she wants for her face, such as fresher, warmer or less red: the colour nearest the face serves that "
+        "wish. Say which way it is meant to work, and call no other colour wrong for her.")),
+    _слово("R-CHEV-02", "her_colours", текст=(
+        "How a colour acts on her skin: a garment by the face can shift skin away from its own hue; how strongly is not known. "
+        "Never promise that a complementary colour freshens skin.")),
+    _слово("R-CHEV-18", "her_colours", текст=(
+        "Lipstick: redder lips tend to make skin look lighter, darker lips darker. Call it a tendency, and do not reason about "
+        "lips as about a garment.")),
+    _слово("T6-5", *ТЕМИ, текст=(
+        "If she asks to be told, give one clear choice; if she wants an idea to finish herself, give the frame and leave the "
+        "choice to her. What is known and not known stays the same.")),
+    _слово("T8-A.1", *ТЕМИ, текст=(
+        "She fears standing out or asks if it is too much: name what draws the eye and how to quiet it, and add that we usually "
+        "overrate how much others notice. No numbers, no promises.")),
+)
