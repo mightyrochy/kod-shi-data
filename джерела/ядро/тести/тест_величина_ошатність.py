@@ -180,8 +180,10 @@ class РемонтОшатності(unittest.TestCase):
         заява, = (з for з in до.заяви if з.код == self.код)
         self.assertEqual(заява.значення["факти"],
                          {"direction": "below", "level": ["everyday", "everyday"], "occasion": ["neat", "neat"]})
-        self.assertEqual(величини.порівняти(до, після), ((self.код,), (), ()))
-        self.assertEqual(величини.порівняти(до, без_запису), ((self.код,), (), ()))
+        # Верх і низ без пальта в холод легші за погоду до заміни й після неї (K-WEA-01): причина не нова.
+        легше = ("outfit_lighter_than_weather",)
+        self.assertEqual(величини.порівняти(до, після), ((self.код,), легше, ()))
+        self.assertEqual(величини.порівняти(до, без_запису), ((self.код,), легше, ()))
         self.assertEqual(суд.вада_примірки(до, без_запису), "lost_evidence")
         self.assertIsNone(суд.вада_примірки(до, після))
 
