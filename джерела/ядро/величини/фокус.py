@@ -13,6 +13,7 @@ Itti і Koch (2001), doi:10.1038/35058500, показують залежніст
 
 from .. import поверхні
 from ..поняття import НЕВІДОМО, НЕ_ПЕВНИЙ
+from ..рисунок import СПЕРЕДУ
 
 ЧЕРГА = 75
 НЕМА = "outfit_no_focus"
@@ -29,7 +30,7 @@ def _мотив(рисунок):
         return None
     мотив = принт.get("motif")
     if (принт.get("placement") == "placed" and принт.get("contrast") == "high" and принт.get("scale") == "large"
-            and принт.get("where") == "front" and isinstance(мотив, str) and мотив not in ("none", НЕВІДОМО, НЕ_ПЕВНИЙ)):
+            and принт.get("where") in СПЕРЕДУ and isinstance(мотив, str) and мотив not in ("none", НЕВІДОМО, НЕ_ПЕВНИЙ)):
         return мотив
     return None
 

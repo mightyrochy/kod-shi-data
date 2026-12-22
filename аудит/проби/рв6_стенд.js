@@ -2173,7 +2173,9 @@ function збираннямЯдра(промпт){
   if (поля?.text && поля.advice && промпт.facts) {
     const речі = Object.entries(промпт.facts).filter(([, факт]) => факт.state === 'item');
     const about = речі.map(([номер]) => номер);
-    const дані = {text: about.length ? [{about, says: 'Я зібрала ці речі для твоєї нагоди.'}] : [],
+    // руки 3–4: «чому ці речі» — із задуму стилістки; речення лише про речі там є переказом і не показується (#6412)
+    const задум = Object.entries(промпт.facts).filter(([, факт]) => факт.state === 'stylist_note').map(([номер]) => номер);
+    const дані = {text: about.length ? [{about: [...about, ...задум], says: 'Я зібрала ці речі для твоєї нагоди.'}] : [],
       advice: about.length ? [{about, says: 'Спробуй приміряти ці речі разом.'}] : []};
     if (промпт.answer_schema.required?.includes('wrong_photos')) дані.wrong_photos = [];
     return {тип: 'ядро: текст картки', текст: JSON.stringify(дані)};
