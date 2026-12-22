@@ -57,9 +57,16 @@ assert set(_НА_ДРОТІ) == set(кс.СХЕМИ)
 _НЕМА = (None, "", [], {}, "unknown", "невідомо", "not_said")
 
 
-def схеми():
-    """П'ять схем K-COL-03 у порядку надійності корпусу — кодами, без рангу."""
-    return [_НА_ДРОТІ[с] for с in кс.СХЕМИ]
+def _схемі_досить(схема, тон):
+    """K-COL-03: аналогову, приглушену комплементарну й тріаду будують від тону основи; без нього вони кольорів не мають."""
+    return схема in (кс.СХЕМА_АКЦЕНТ, "тональна") or bool(тон)
+
+
+def схеми(її=None):
+    """Схеми K-COL-03 у порядку надійності корпусу — кодами, без рангу. До основи, яку лишила вона, — лише ті, що
+    на ній складаються; схему, названу нею, не чіпаємо."""
+    барва = її["барва"] if її and not її["схема"] else None
+    return [_НА_ДРОТІ[с] for с in кс.СХЕМИ if not барва or _схемі_досить(с, барва["тон"] is not None)]
 
 
 def _гама_дротом(код):
@@ -89,7 +96,7 @@ def _перешкода_основі(блок, схема, гама):
     if not блок["families"]:
         if not блок["neutral"]:
             return "base_without_hue"
-        if схема and схема not in (кс.СХЕМА_АКЦЕНТ, "тональна"):
+        if схема and not _схемі_досить(схема, блок["families"]):
             return "neutral_base_outside_scheme"
     смуга = _ГАМА_КОД.get(гама)
     if смуга and not блок["neutral"] and блок["saturation"] != смуга:
@@ -201,7 +208,7 @@ def перелік(вхід):
     випадок, день = _випадок_і_день(вхід)
     слова = самозвіт(нормалізувати_вхід(вхід))
     портрет = колорит(риси, слова)
-    return {"її": її, "готові": вхід.get("готові") or [], "особа": портрет, "випадок": випадок, "день": день, "схеми": схеми(),
+    return {"її": її, "готові": вхід.get("готові") or [], "особа": портрет, "випадок": випадок, "день": день, "схеми": схеми(її),
             "основи": основи(її["гама"], її["схема"]), "сім_ї": list(кс.СІМ_Ї), "вхід_вікон": (риси, слова)}
 
 
@@ -234,8 +241,8 @@ def _оголошення():
                                       "which role comes from which of her traits or words, as a code from ready_reasons",
                     без="No palette could be built from what is known about her."),
             ЗП.Поле("ready_reasons", "meaning of the codes in ready_palettes"),
-            ЗП.Поле("schemes", "the five colour schemes, in the corpus order of reliability: the first is the most "
-                               "reliable", треба=True),
+            ЗП.Поле("schemes", "the colour schemes open to you, in the corpus order of reliability: the first is the "
+                               "most reliable", треба=True),
             ЗП.Поле("bases", "base colours (the main colour of the look): id (the ISCC-NBS colour block, its English "
                              "name), families (the hue families of the wheel; empty: no hue), lightness L* 0-100, "
                              "saturation band from the block name (any: ungraded), \"neutral\" — true for the neutrals "
@@ -539,6 +546,11 @@ def прийняти(вхід, відповідь=None, без_моделі=None
             обрала["base"] = ХТО_СТИЛІСТКА
             причини["base"] = _причини(об.get("base_reasons"), "base", блок, пер, відхилено)
     обрала.setdefault("base", ХТО_ВОНА if "base" not in лишила else ХТО_КОД)
+    if обрала["scheme"] == ХТО_СТИЛІСТКА and not готова:
+        тон = (її["барва"] or {}).get("тон") is not None if "base" not in лишила else (основа or {}).get("families")
+        if not _схемі_досить(схема, тон):
+            відхилено.append("scheme_requires_base_hue:%s · taken=none" % _НА_ДРОТІ[схема])
+            схема, обрала["scheme"] = None, ХТО_КОД
 
     # СІМ'Я АКЦЕНТУ (лише «нейтралі + акцент»)
     сім_я = її["сім_я_акценту"]

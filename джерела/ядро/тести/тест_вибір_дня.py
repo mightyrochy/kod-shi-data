@@ -119,6 +119,30 @@ class ПрийманняВідповіді(unittest.TestCase):
         р = _крок2(_вхід(), scheme="analogous", base="dark_blue")
         self.assertEqual(р["вибір"]["вибір_кольору"]["база"], "dark_blue")
 
+    def test_схеми_що_живе_тоном_основи_нема_до_основи_без_тону(self):
+        біла = {"вибір_кольору": {"база": "white", "база_hex": ВІДТІНКИ["white"]["hex"], "обрала": {"base": "her"}}}
+        синя = {"вибір_кольору": {"база": "strong_blue", "база_hex": ВІДТІНКИ["strong_blue"]["hex"],
+                                  "обрала": {"base": "her"}}}
+        self.assertEqual(json.loads(ВД.промпт(біла)["промпт"])["schemes"], ["neutrals_plus_accent", "tonal"])
+        self.assertEqual(ВД.схеми(ВД._її(синя)), ВД.схеми())
+
+        def прийнято(вхід, **модель):
+            р = ВД.прийняти(вхід, json.dumps(модель))
+            return р["вибір"]["схема"], р["вибір"]["обрала"]["scheme"], р["відхилено"]
+        for код in ("analogous", "muted_complementary", "triad"):
+            with self.subTest(схема=код):
+                відмова = "scheme_requires_base_hue:%s · taken=none" % код
+                # основа її; обидві від стилістки, і основу відхилено
+                for вхід, модель in ((біла, {}), ({}, {"base": "white"})):
+                    схема, автор, відхилено = прийнято(вхід, scheme=код, saturation="medium", **модель)
+                    self.assertEqual((схема, автор), (None, "code_rank"))
+                    self.assertIn(відмова, відхилено)
+                своя = ВД._З_ДРОТУ[код]
+                self.assertEqual(прийнято(синя, scheme=код, saturation="vivid"), (своя, "stylist", []))
+                self.assertEqual(прийнято({}, scheme=код, base="strong_blue", saturation="vivid"), (своя, "stylist", []))
+                # названу нею схему не чіпаємо
+                self.assertEqual(прийнято({**біла, "схема": своя}, saturation="medium")[:2], (своя, "her"))
+
     def test_сім_я_акценту_лише_для_нейтралей_з_акцентом(self):
         р = _крок2(_вхід(), scheme="neutrals_plus_accent", base="black", accent="red")
         self.assertEqual((р["вибір"]["сім_я_акценту"], р["вибір"]["обрала"]["accent"]), ("red", "stylist"))
