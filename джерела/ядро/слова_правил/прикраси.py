@@ -90,8 +90,8 @@ _СОНЯЧНИЙ_ЧИ_ОШАТНИЙ = будь(
           усі(є("кольє"), є(_ПІД_КОЛЬЄ)), (СКЛАДАННЯ, РЕМОНТ)),
     # K-ACC-12 з K-ACC-06.
     Слово("K-ACC-12",
-          "One-sided placing enlivens a plain look: a scarf or brooch at neck, hair, waist, bag or one shoulder, or one bold "
-          "earring. Say where in worn.words.",
+          "One-sided enlivens a plain look: a scarf or brooch at neck, hair, waist, bag or shoulder, or one bold earring. Say "
+          "where in worn.words.",
           будь(є("шарф"), є("брошка")), (СКЛАДАННЯ, РЕМОНТ)),
     Слово("K-JEW-03",
           "To show yet stay quiet: a transparent stone on a thin band looks lighter than an opaque one of its size.",
