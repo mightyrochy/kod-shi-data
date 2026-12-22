@@ -8,6 +8,7 @@
 Чого тут нема: слів про три слова її профілю (т6 §1.3, §4.7) і про «не хочу виглядати як…» (т6 §1.5a) — такого поля нема;
 K-REG-03 — довіра до стилю стоїть у рядку речі; K-REG-04 (мода без джерела) — у «Чесній мові картки» (`картка.py`); т6 §3.5 про
 контрастні риси — міри контрасту корпус не дає, а яскравий макіяж веде `барви.py`."""
+from ..відтінки import ВІДТІНКИ
 from ..правила_речі.рух import танцює
 from ..правила_речі.реєстри import реєстри_запису
 from ..правила_речі.основа import кандидати, смуга, щаблі
@@ -84,19 +85,21 @@ def _чорний_костюм(_д, речі):
     return any(р.слот == "комплект" and "classic" in _реєстри(р) and чорна(р) for р in речі)
 
 
-_БІЛІ = ("white", "yellowish_white", "pinkish_white", "greenish_white", "bluish_white", "purplish_white")
+# Білі й світлі коди словника (т6 §3.7): уся ділянка коду не темніша за світло-сірий, а барва не насичена.
+_СВІТЛІ = frozenset(код for код, в in ВІДТІНКИ.items() if в["межі"][0] >= ВІДТІНКИ["light_gray"]["межі"][0]
+                    and not код.startswith(("vivid_", "brilliant_", "strong_", "moderate_")))
 _де_їдять = будь(
     нагода("wedding_guest", "celebration"),
     місце_дня("house_party", "festive_dinner", "wedding", "restaurant_casual", "restaurant_upscale", "fine_dining", "bar"))
 
 
-def _біле_вбрання(_д, речі):
-    """Велика річ, яку за столом не знімають, а її колір — один із білих (`відтінки.ВІДТІНКИ`)."""
-    def біла(р):
+def _світле_вбрання(_д, речі):
+    """Велика річ, яку за столом не знімають, — біла чи світла."""
+    def світла(р):
         колір = р.поля["колір"].значення if "колір" in р.поля else None
-        return isinstance(колір, dict) and колір.get("color") in _БІЛІ
+        return isinstance(колір, dict) and колір.get("color") in _СВІТЛІ
 
-    return any(р.слот in ("сукня", "комплект", "верх", "низ") and біла(р) for р in речі)
+    return any(р.слот in ("сукня", "комплект", "верх", "низ") and світла(р) for р in речі)
 
 
 def _блиск_удень(д, річ):
@@ -184,8 +187,9 @@ def _блиск_удень(д, річ):
           "depth add texture, not another colour or focus.",
           _ошатна_сукня, (*_НА_СКЛАДЕНОМУ, ОПИС)),
     Слово("T6-3.7C",
-          "A white main garment goes where people eat and drink: one advice sentence may suggest a stain-remover pen in her bag.",
-          усі(_де_їдять, _біле_вбрання), (ОПИС,)),
+          "A white or light main garment goes where people eat and drink: one advice sentence may suggest a stain-remover pen "
+          "in her bag.",
+          усі(_де_їдять, _світле_вбрання, є("сумка")), (ОПИС,)),
     # Її намір.
     Слово("K-KOH-03",
           "If you break the register, do it once, for example trainers with tailoring: echo that piece elsewhere, keep the rest "
