@@ -102,30 +102,30 @@ def _код_слова(слово):
 # ---------------------------------------------------------------- утеплення: факт крамниці
 _НАПОВНЮВАЧ = З.ПОЛЯ["insulation"]["значення"]["частини"]["filling"]
 УТЕПЛЕННЯ_ЗІ_СЛІВ = "\n".join((
-    "You read a Ukrainian shop's card of one item: its name and its description. You see no photo. Report only what the "
+    ("You read a Ukrainian shop's card of one item: its name and its description. You see no photo. Report only what the "
     "shop itself states about this item's insulation: padding, down, fur, a fleece inside, a brushed (napped) inside "
-    "— Ukrainian «начіс» — or a plain statement that the item is insulated.",
+    "— Ukrainian «начіс» — or a plain statement that the item is insulated."),
     "",
     "Answer with one JSON object and nothing else:",
     '{"insulation": "yes" | "no" | "not_said" | "contradictory", "degree": "light" | "warm" | "not_said", '
     '"filling": ' + " | ".join(f'"{к}"' for к in (*_НАПОВНЮВАЧ["коди"], "not_said")) + ', "quote": <string>}',
     "",
     '- "yes": the card states that this item is insulated, or names what insulates it.',
-    '- "no": the card states that this item has no insulation. Silence is not "no", and neither is saying that it lacks '
-    "one particular finish, such as a brushed inside.",
-    '- "not_said": the card states neither. The kind of item, its fabric, season or the weather it suits do not by '
-    "themselves state insulation.",
-    '- "contradictory": the card states insulation and also says this item has none, or offers it both with and '
-    "without insulation, or describes it as made for hot or warm weather.",
-    '- "degree": only when the shop says how much. "light": it calls the insulation light or thin, or gives up to '
+    ('- "no": the card states that this item has no insulation. Silence is not "no", and neither is saying that it lacks '
+    "one particular finish, such as a brushed inside."),
+    ('- "not_said": the card states neither. The kind of item, its fabric, season or the weather it suits do not by '
+    "themselves state insulation."),
+    ('- "contradictory": the card states insulation and also says this item has none, or offers it both with and '
+    "without insulation, or describes it as made for hot or warm weather."),
+    ('- "degree": only when the shop says how much. "light": it calls the insulation light or thin, or gives up to '
     '100 g/m². "warm": it calls the insulation thick or heavy, or gives more than 100 g/m². Otherwise "not_said": '
-    "saying that the item is insulated, or with what, names no degree.",
+    "saying that the item is insulated, or with what, names no degree."),
     '- "filling": only the material the shop names as the insulation: '
     + "; ".join(f"{к} — {в}" for к, в in _НАПОВНЮВАЧ["межі"].items()) + ".",
-    '- "quote": one continuous fragment of the name or of the description that states it, copied character for '
-    'character; "" for "not_said".',
-    "- Words about other items (what to wear it with, other models) are not about this item. A description may list "
-    "the versions a model comes in: when the name says which version this card sells, report that one only.",
+    ('- "quote": one continuous fragment of the name or of the description that states it, copied character for '
+    'character; "" for "not_said".'),
+    ("- Words about other items (what to wear it with, other models) are not about this item. A description may list "
+    "the versions a model comes in: when the name says which version this card sells, report that one only."),
 ))
 
 
