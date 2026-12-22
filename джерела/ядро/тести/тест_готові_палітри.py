@@ -6,7 +6,7 @@ import copy
 import unittest
 
 import внутрішня_мова as вм
-from колір_простір_перетворення import de00
+from ядро.вимір_кольору import de00
 from ядро import готові_палітри as гп, кольори_схеми as кс
 from ядро.відтінки import ВІДТІНКИ
 from ядро.поняття import Ситуація, Факт

@@ -22,9 +22,8 @@ from dataclasses import dataclass, field
 from functools import lru_cache
 from typing import NamedTuple
 
-from колір_простір_перетворення import de00, hx, lch
-
 from . import кольори_схеми as кс
+from .вимір_кольору import de00, hx, lch
 from .відтінки import ВІДТІНКИ
 from .сказане import НЕМА as _НЕМА
 
