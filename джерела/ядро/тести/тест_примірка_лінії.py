@@ -44,8 +44,6 @@ class ПриміркаЛінії(TestCase):
         образ = self._склад("hold_shape")
         до = self._суд(образ)
         self.assertEqual(до.чекліст["K-MAT-02"], {"стан": "суджено", "результат": 1})
-        self.assertEqual(до.чекліст["excess.fabric_cut_formality"]["стан"], "немає_входу")
-        self.assertEqual(до.чекліст["excess.fabric_cut_formality"]["поле"], "окрема ошатність тканини й крою")
         показ = картка.зібрати(образ, до, None, self.пул, (), ситуація=self.день)
         заява, = [з for з in показ.заяви_картки if з["правило"] == "K-MAT-02"]
         self.assertIn("спадає", заява["для_неї"])

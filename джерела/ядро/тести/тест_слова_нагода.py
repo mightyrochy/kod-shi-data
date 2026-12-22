@@ -83,6 +83,12 @@ class СловаНагоди(unittest.TestCase):
         self.assertEqual(_коди(_день(намір=намір), вид="опис"), {"K-REG-04"})
         self.assertFalse({"K-KOH-03", "K-CRA-08"} & _коди(_день(намір=(Факт("comfort_first", "форма"),))))
 
+    def test_довжина_рукавички_до_рукава_лише_у_вечірньому_коді(self):
+        рукавички = _річ("рукавички", "gloves")
+        self.assertIn("K-GLV-02", _коди(_день(письмовий_код="black_tie"), рукавички))
+        self.assertNotIn("K-GLV-02", _коди(_день(письмовий_код="cocktail"), рукавички))
+        self.assertNotIn("K-GLV-02", _коди(_день(письмовий_код="black_tie")))
+
     def test_кілька_цілей(self):
         self.assertIn("T8-E.3", _коди(_день(мета="express", мета_зони=Факт(("hips",), "форма"))))
         self.assertNotIn("T8-E.3", _коди(_день(мета="express")))
