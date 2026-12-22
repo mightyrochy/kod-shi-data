@@ -17,7 +17,7 @@ from ядро.тести.тест_одне_вікно import ПРОФІЛЬ_ГЛ
 ПОЛОЖЕННЯ = {
     "size_fit": {"K-OUT-42", "K-SHO-13", "K-SHO-14", "K-SIZ-01", "K-END-02", "T6-3.6b", "T6-3.6f", "T6-3.6e", "T6-8"},
     "buying": {"R-USE-05", "R-USE-06", "R-USE-09", "T6-3.6d", "T6-3.6e"},
-    "wardrobe": {"R-USE-01", "R-USE-02", "R-USE-08", "T6-3.6a"},
+    "wardrobe": {"R-USE-01", "R-USE-02", "R-USE-08", "T6-3.6a", "K-PAL-17", "K-PAL-17.face"},
     "her_colours": {"K-PAL-14", "R-CHEV-08.face", "R-CHEV-02", "R-CHEV-18", "T6-8"}}
 БЕЗ_ТЕМИ = {"T6-4.6"}  # «ні» з кращим варіантом: на будь-яке питання про річ
 
@@ -144,6 +144,14 @@ class ВідповідьЗаТемою(unittest.TestCase):
         """K-SHO-15: загальне правило суду речі не сперечається зі словом про розмір пари."""
         задача, *_ = _питання({"item": ПАЛЬТО, "topics": ["size_fit"]})
         self.assertTrue(any("needs a try-on unless she asks about size or fit" in п for п in задача["rules"]))
+
+    def test_шафа_проти_її_палітри(self):
+        """K-PAL-17: ролі, яких у записах нема, і місце кольору — фактом; купівля цього факту не несе."""
+        факт = _питання({"topics": ["wardrobe"]}, гардероб=ШАФА)[1]["her_palette_in_wardrobe"]
+        self.assertEqual(факт["not_known"], ["palette_white"], "підтону фото не каже")
+        self.assertEqual(факт["colour_not_known"], ["Спідниця"])
+        self.assertEqual(_питання({"topics": ["wardrobe"]})[1]["her_palette_in_wardrobe"], {"not_known": ["her_clothes"]})
+        self.assertNotIn("her_palette_in_wardrobe", _питання({"topics": ["buying"]}, гардероб=ШАФА)[1])
 
     def test_відповідь_про_річ_чи_тему_чесна_тими_самими_словами_що_й_картка(self):
         """#6914: причина — ознакою речі, без обіцянок. Другий запит `judge_item`; перший не міняється."""

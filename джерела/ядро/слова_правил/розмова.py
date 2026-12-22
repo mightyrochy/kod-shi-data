@@ -8,7 +8,8 @@
 Тон (T6-5, T8-A.1) окремою темою не є: іде з кожною. T6-4.6 теми не чекає: «ні» буває на будь-яке питання про річ. Парні
 положення корпусу зведено в одне слово: K-LNG-04 — у T6-4.6, K-SHO-15 — у K-SHO-13, R-TYP-04 — у T6-8, т6 §3.6c — у R-USE-06,
 т8 §A.1–§A.3c й §A.1d — у T8-A.1. Факти до слів — у `tool_result`: мірки крамниці з устілкою й `own_items` дає суд речі, `her_wardrobe` —
-список «Мої речі», далекі від неї барви — `готові_палітри.найдальші`.
+список «Мої речі», `her_palette_in_wardrobe` — той самий список проти її палітри (`шафа_і_палітра`), далекі від неї барви —
+`готові_палітри.найдальші`.
 """
 from . import РОЗМОВА, Слово, завжди
 
@@ -78,6 +79,13 @@ def _слово(код, *теми, текст):
     _слово("T6-3.6a", "wardrobe", текст=(
         "What her wardrobe lacks: in her_wardrobe look for neutral basics, solid colours, prints and textures, and name the "
         "class with none; equal shares are not needed. No her_wardrobe: say you do not know her clothes and ask for a few.")),
+    _слово("K-PAL-17", "wardrobe", текст=(
+        "What her wardrobe lacks by colour: roles_missing in her_palette_in_wardrobe; name one or two as the next useful "
+        "piece, not as a fault. Always add what is not known: roles_unclear, colour_not_known, not_known.")),
+    _слово("K-PAL-17.face", "wardrobe", текст=(
+        "By the face only near_face pieces are known to suit her. near_face_not_known: say it is not known, never that they "
+        "suit. outside_near_face: put a near_face or roles_missing colour between it and her face. away_from_face: fine low "
+        "down.")),
     _слово("K-PAL-14", "her_colours", текст=(
         "What to avoid: name furthest_colours as the furthest from her own, not forbidden; away from the face, in a skirt or "
         "shoes, she can wear them. A trait in not_known: say that side is not known.")),

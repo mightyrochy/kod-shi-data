@@ -88,6 +88,21 @@ class Обсяг(TestCase):
         self.assertEqual(self._над(fit="relaxed"), (({"bulk": "filling"}, ("п", "н")), "суджено"))
         self.assertEqual(self._над(fit="relaxed", surface="fluffy", surface_prominence="distinct"), (({"bulk": "pile"}, ("п", "н")), "суджено"))
 
+    def test_ворс_обʼємний_за_звичайної_посадки(self):
+        """K-OUT-22: ширина — крій плюс ворс. Оздоба ворсом, приталений контур і гладке пальто об'єму не дають."""
+        шуба = dict(fit="regular", surface="fluffy", surface_prominence="dominant", surface_zone="all_over")
+        ворс, нема, не_знаємо = (({"bulk": "pile"}, ("п", "н")), "суджено"), (None, "суджено"), (None, "немає_входу")
+        for назва, зміни, очікуємо in (
+                ("шуба", {}, ворс), ("букле", {"surface": "looped", "surface_prominence": "distinct"}, ворс),
+                ("хутряний комір", {"surface_zone": "neckline"}, нема),
+                ("комір на вільному пальті", {"surface_zone": "neckline", "fit": "relaxed", "thickness": "medium"}, нема),
+                ("ворс на спині й рукавах", {"surface_zone": ["back", "sleeves"]}, не_знаємо),
+                ("короткий ворс", {"surface_prominence": "subtle"}, нема), ("гладке", {"surface": "smooth"}, нема),
+                ("приталена", {"silhouette": "fitted"}, нема), ("контур невідомий", {"silhouette": "невідомо"}, не_знаємо),
+                ("тісна", {"fit": "tight"}, нема), ("посадки не знаємо", {"fit": "невідомо"}, не_знаємо)):
+            with self.subTest(назва):
+                self.assertEqual(self._над(**{**шуба, **зміни}), очікуємо)
+
     def test_два_розвʼязки_й_видима_лінія(self):
         """Вужчий низ, коротший шар, відкрита нога, названа лінія — об'єм уже врівноважено."""
         for назва, дані in (("вужчий низ", dict(низ={"silhouette": "straight", "fit": "regular"})),
