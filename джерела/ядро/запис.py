@@ -874,7 +874,7 @@ def _порожнє_слово(в):
 
 def _відкритість(код):
     """Одна проєкція для опису, скриншота покупки та вже збережених ознак."""
-    if not any(п in код for п in ("toe_opening", "toe_contour", "heel_opening")):
+    if not any(п in код for п in ("toe_opening", "toe_contour", "heel_opening", "heel_back")):
         return код
     код = dict(код)
     # Попередні запити про відкриті пальці перевіряють toe_shape=open.
@@ -890,6 +890,13 @@ def _відкритість(код):
         код["toe_shape"] = код.get("toe_contour") if код.get("toe_contour") in контури else НЕВІДОМО
     elif форма in (None, "unknown", НЕВІДОМО) and код.get("toe_contour") in контури:
         код["toe_shape"] = код["toe_contour"]
+    # Чи відкрита п'ята — наслідок того, що її тримає (`heel_back`). Коли це невідомо чи кандидати по обидва боки,
+    # лишається сказане про п'яту прямо.
+    задник = _коди_клітинки(код.get("heel_back"))
+    if задник == {"closed"}:
+        код["heel_opening"] = "closed"
+    elif задник and задник <= {"strap", "open"}:
+        код["heel_opening"] = "open"
     if код.get("heel_opening") == "open" and код.get("heel_back") in (None, НЕВІДОМО):
         # Відкрита п’ята не свідчить, чи є ремінець. Обидва варіанти відкриті для погоди.
         код["heel_back"] = {НЕ_ПЕВНИЙ: ["open", "strap"]}
@@ -1322,6 +1329,7 @@ def факти(запис):
     код = запис.get("код") if isinstance(запис, dict) else None
     if not isinstance(код, dict):
         return {}
+    записане = код.get("heel_opening")
     код = _відкритість(код)
     крамниця = set(запис.get("крамниця") or ())
     вихід = {}
@@ -1331,6 +1339,8 @@ def факти(запис):
         з_чого = ()
         if поле in ВИВЕДЕНІ:
             джерело, з_чого = "код", _З_ЧОГО[поле]
+        elif поле == "heel_opening" and з != записане:
+            джерело, з_чого = "код", ("heel_back",)
         elif поле in ОЦІНКИ:
             джерело = "модель_каталогу"
         elif поле in крамниця:

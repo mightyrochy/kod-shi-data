@@ -77,7 +77,33 @@ def клітинки(код):
         f" · {', '.join(деталі)}" if деталі else "")
 
 
+def інші():
+    """`heel_opening` проти `heel_back` і `metal_tone` проти тонів названих частин (`hardware_tones`) — збережені клітинки."""
+    п, м = collections.Counter(), collections.Counter()
+    with gzip.open(КОРІНЬ / "каталог_записи_речей_v2.jsonl.gz", "rt", encoding="utf-8") as ф:
+        for рядок in ф:
+            р = json.loads(рядок)[1]
+            код = р.get("код") or {}
+            if р.get("місце") == "взуття":
+                стало = запис._відкритість(код).get("heel_opening")
+                п[(json.dumps(код.get("heel_back"), ensure_ascii=False), str(код.get("heel_opening")), str(стало))] += 1
+            частини = код.get("hardware_tones")
+            тони = {ч.get("tone") for ч in частини if isinstance(ч, dict) and isinstance(ч.get("tone"), str)
+                    } - {"none", "невідомо", "unknown"} if isinstance(частини, list) else set()
+            if тони:
+                з_частин = "mixed" if len(тони) > 1 or "mixed" in тони else next(iter(тони))
+                є = код.get("metal_tone")
+                є = є if isinstance(є, str) else "нема клітинки" if є is None else "не певний"
+                м["збіг" if є == з_частин else є if є in ("none", "невідомо", "нема клітинки", "не певний") else "інший тон"] += 1
+    print("| heel_back | heel_opening записане | читається | речей |\n|---|---|---|---|")
+    for (задник, було_, стало), n in п.most_common():
+        print(f"| {задник} | {було_} | {стало} | {n} |")
+    print(f"\nmetal_tone проти hardware_tones ({sum(м.values())} речей із названими тонами): {dict(м.most_common())}")
+
+
 def main():
+    if "--inshi" in sys.argv:
+        return інші()
     рядки = collections.defaultdict(list)
     for ід, р in речі():
         рядки[(запис.вільний_крок(р["код"]), рядок_правила(р["код"]))].append((ід, р))
