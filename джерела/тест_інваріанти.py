@@ -6549,12 +6549,16 @@ class Ядро_ПоляФормиВСитуації(unittest.TestCase):
     def test_макіяж_доходить_до_стилістки(self):
         """Дошка 17714: плитка макіяжу доходила до суду (K-MUA-01), а запит складання з нею й без неї різнився лише
         `version_of_day` (проба доставки плитки, #5588). R-MUA-04 — «дати їх до оцінки стилістці»: рівень і колір губ
-        стоять у `case` запиту складання, решта запиту та сама."""
+        стоять у `case` запиту складання, а насичені губи додають ще слово R-MUA-04; решта запиту та сама."""
         база, макіяж = self.запити[None], self.запити["макіяж"]
         self.assertEqual(база["case"]["makeup"], "not_said")
         self.assertEqual(макіяж["case"]["makeup"]["value"], {"level": "noticeable", "lips": "#b0203a"})
-        self.assertEqual({к: в for к, в in макіяж.items() if к not in ("case", "version_of_day")},
-                         {к: в for к, в in база.items() if к not in ("case", "version_of_day")})
+        окремо = ("case", "version_of_day", "style_rules")
+        self.assertEqual({к: в for к, в in макіяж.items() if к not in окремо},
+                         {к: в for к, в in база.items() if к not in окремо})
+        self.assertNotIn("R-MUA-04", [п["id"] for п in база["style_rules"]])
+        self.assertIn("R-MUA-04", [п["id"] for п in макіяж["style_rules"]])
+        self.assertEqual([п for п in макіяж["style_rules"] if п["id"] != "R-MUA-04"], база["style_rules"])
         self.assertEqual({к: в for к, в in макіяж["case"].items() if к != "makeup"},
                          {к: в for к, в in база["case"].items() if к != "makeup"})
 
