@@ -3,7 +3,7 @@ import re
 
 from ядро import запис
 from ядро.поняття import НЕВІДОМО
-from .взуття import _ЧИСЛО, _назва, _см
+from параметри_взуття import _ЧИСЛО, _назва, _см
 
 
 def _число(в):
