@@ -45,7 +45,7 @@ function малюватиЗаміну(поз){
     if (!рядок) return;
     const старий = рядок.querySelector('.заміни-нема'), речення = з.нема[String(кн.dataset.id)];
     if (старий) старий.remove();
-    if (речення != null) рядок.appendChild(елЖінціП('div', 'заміни-нема', речення, 'replacement_not_found'));
+    if (речення != null) рядок.appendChild(елЖінціП('div', 'заміни-нема', підписЗНазвоюП(реченняЗаміниП('нема', речення)), 'replacement_not_found'));
   });
   вузол.querySelectorAll('.ф[data-id]').forEach(ф =>
     ф.classList.toggle('замінити', !!ф.dataset.id && річПозначенаЗаміноюП(поз, ф.dataset.id)));

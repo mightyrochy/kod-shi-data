@@ -869,6 +869,11 @@
     }
     return null;
   }
+  // Її речі для поради про шафу: назва, вид, барва й коди запису, без фото.
+  async function ownThings(){
+    const p=R.activeProfile();
+    return p?(await load(p)).closet.map(it=>({name:it.name,slot:it.slot,hue:it.hue,code:it.мітки_речі?.code})):[];
+  }
   async function chatActions(words=''){
     offered.clear();
     const ctx=scope(),host=surface(),turn=++ticket;
@@ -984,7 +989,7 @@
     }
     return result;
   }
-  window.Rack={found,showFound,leaveReplacement,manualLooks,openManual,purpose:()=>picker,resetScreen,chatActions,runAction,library,repaintArtwork,wardrobe,ownImage,nativeWorn,toggleNativeWorn:once(toggleNativeWorn),substituteNative:once(substituteNative)};
+  window.Rack={found,showFound,leaveReplacement,manualLooks,openManual,purpose:()=>picker,resetScreen,ownThings,chatActions,runAction,library,repaintArtwork,wardrobe,ownImage,nativeWorn,toggleNativeWorn:once(toggleNativeWorn),substituteNative:once(substituteNative)};
   MirrorOwnRecord.start({profile:R.activeProfile,ready:R.modelReady,own:wardrobeId,show:showRecords,
     read:p=>storage(p).then(d=>takeRecords(p,d)),write:(p,edit)=>storage(p,edit,true).then(d=>takeRecords(p,d))});
 
