@@ -851,9 +851,6 @@ assert set(ПОТРЕБИ) == set(ТАБЛИЦЯ["need"])
                                   "й скажи, чому бракує кольору для її перевірки; жодних порад чи запрошень до дії",
     "card_choice_item_colour_missing": "одне коротке речення на картці образу: назви обрану нею схему й поясни, "
                                        "що колір речі невідомий; жодних порад, назву речі допише екран",
-    # ЗАМІНА-МОВЧИТЬ: заміна відповіла «готово» без речі — раніше жінці не казали нічого
-    "replacement_not_found": "рядок на картці образу біля речі, яку вона позначила на заміну: стилістка "
-                             "не знайшла їй заміни, річ лишилась у образі, а кнопку можна натиснути знову",
     "assembly_refused": "рядок на екрані сценарію, коли образи зібрати не вдалось: що сталось "
                         "і що їй зробити, щоб зібрати",
     # Ч-8: доти екран «Оціни мій образ» ставив рядком те, що кинув код
@@ -3881,10 +3878,6 @@ if _спільні:
     'point_input_unknown': 'The referenced checklist point lacks its required input. Do not treat this as a pass.',
     'rule_input_unknown': 'The referenced producer rule lacks input; input and detail identify its missing coded facts and statements carry its context. Source fields name producer references, not conclusions.',
 })
-ЗАЯВИ.update({
-    "replacement_item_not_found": "no replacement of the same kind was found for the item she marked; the item stays in the outfit, the other outfits are unchanged",
-    "replacement_can_try_again": "she can press the replace button on the item again",
-})
 # Е3-одна-величина ч12 (п.2, 06.11): порогу «точного збігу» кольору (K-ACC-10) нема — пара ближча за шум фото
 ЗАЯВИ.update({
     "photo_colour_pair_within_noise": "two colours measured from photos are closer than the photo noise (value: "
@@ -3985,6 +3978,11 @@ if _спільні:
     "lightest_item_on_goal_zone": "the visible item covering the zone she wants to draw attention away from is certainly "
                                   "lighter, by a step of lightness, than every other visible major item, so it pulls "
                                   "the eye there",
+    "brightest_item_on_goal_zone": "the visible item covering the zone she wants to draw attention away from is certainly "
+                                   "the only strongly saturated major item, so its colour pulls the eye there",
+    "shiniest_item_on_goal_zone": "the visible item lying on the zone she wants to draw attention away from has a "
+                                  "pronounced shine and is certainly shinier than every other visible major item, so it "
+                                  "pulls the eye there",
     "legs_without_own_layer": "the legs lack their own layer between the lower garment and the shoes on a day "
                               "that needs outerwear. A closed outer layer may cover the gap",
     "hem_position_unknown": "the item record does not say where the hem falls relative to the widest point of the "
@@ -4038,7 +4036,7 @@ if _спільні:
                               "or sport (values: movement)",
     "freedom_of_movement_unknown": "the item record does not say whether this long skirt or dress leaves room for a full "
                                    "step, or what holds this strapless item up",
-    # K-MAT-06, R-PRN-07, K-FIT-04 — м'які осі добору за її метою: суд складу цих речень не пише (`правила_речі.М_ЯКІ`).
+    # K-MAT-06, R-PRN-07, K-COL-08, K-FIT-04 — м'які осі добору за її метою: суд складу цих речень не пише (`правила_речі.М_ЯКІ`).
     "clings_to_goal_zone": "the item is tight over an area she wants to give less emphasis (values: zones — her goal zone "
                            "codes)",
     "cling_at_goal_zone_unknown": "the item record does not say how closely the item fits over an area she wants to give "
@@ -4047,6 +4045,10 @@ if _спільні:
                           "her goal zone codes)",
     "motif_position_unknown": "the item record does not say where its motif lies relative to an area she wants to give "
                               "less emphasis",
+    "shine_on_goal_zone": "the item has a pronounced shine over an area she wants to give less emphasis (values: zones — "
+                          "her goal zone codes)",
+    "shine_at_goal_zone_unknown": "the item record does not say how shiny the item is, or whether it lies on an area she "
+                                  "wants to give less emphasis",
     "low_rise_against_longer_line": "the waistband of this bottom sits low, below the natural waist, and she asked for a "
                                     "longer line",
     "rise_unknown": "the item record does not give the rise of the bottom",
