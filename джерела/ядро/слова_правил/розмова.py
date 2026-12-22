@@ -33,8 +33,8 @@ def _слово(код, *теми, текст):
           "her taste: do not dispute it.",
           запити=(РОЗМОВА,)),
     _слово("K-OUT-42", "size_fit", текст=(
-        "Between two coat sizes, the larger: a tailor can take a coat in, but can hardly let it out. Say that alteration costs "
-        "extra and that trying on decides; name no size for her.")),
+        "Between two clothing sizes, coats above all, the larger: a tailor can take in, but hardly let out. Say that "
+        "alteration costs extra and that trying on decides; name no size for her.")),
     _слово("K-SHO-13", "size_fit", текст=(
         "Shoe size: give the insole length from shop_measurements, by size if stated, else say it is not known. She measures her "
         "foot the way this shop says and tries on: toe shape, heel hold and upper decide, not the number. Pick no size for her.")),
