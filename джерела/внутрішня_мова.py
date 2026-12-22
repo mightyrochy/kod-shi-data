@@ -2240,9 +2240,9 @@ def _опис_keep_by():
                               "and have one item address. The lightness reads as noise (values: none). "
                               "Repair: for an item named, items for the same place that surely remove it, each already "
                               "tried in this outfit; taking one is your choice",
-    "outfit_saturated_hues_over_two": "three or more visible items or set parts carry a strongly saturated colour, each of a "
-                                      "different hue for certain, accessories included; a repeat of one hue counts once "
-                                      "(values: families — colour family codes, one per hue). Repair: for an item named, "
+    "outfit_saturated_hues_over_two": "three or more visible items carry a strongly saturated colour, accessories included; a "
+                                      "repeated colour counts again, a set in one colour counts once (values: families — "
+                                      "colour family codes, one per item). Repair: for an item named, "
                                       "items for the same place that surely remove it, each already tried in this outfit; "
                                       "taking one is your choice",
     "scheme_accent_colour_absent": "the scheme of the day is neutrals plus an accent, and no visible item of this outfit, "
@@ -2256,10 +2256,9 @@ def _опис_keep_by():
                                      "colour wheel: side by side each makes the other look more vivid, so the pair reads "
                                      "loud (values: families — colour family codes; attention — noticeable or quiet, what she "
                                      "wants today). With noticeable it supports the outfit, with quiet it is a remark",
-    "large_items_share_tone": "the visible large items of different hues share one tone: equally light and equally "
-                              "saturated by their recorded colour names (values: families — colour family codes; lightness — "
-                              "light, medium or deep; saturation — vivid, medium or muted). A support: it holds different "
-                              "hues together. Its absence is no fault",
+    "large_items_share_tone": "the visible large items of different hues share one tone: nearly equally light and equally "
+                              "saturated by their recorded colours (values: families — colour family codes). A support: it "
+                              "holds different hues together. Its absence is no fault",
     "large_items_light_dark_step": "two visible large items are a clear step of lightness apart: side by side the light one "
                                    "looks lighter and the dark one darker than each does alone (values: attention — "
                                    "noticeable or quiet, what she wants today). A fact to weigh, nothing to repair",
@@ -2350,8 +2349,9 @@ def _опис_keep_by():
     "scheme_accent_repeated": "the accent colour of the day's scheme is seen at two or more separate places of the outfit, so it "
                               "reads as planned (values: families — colour family codes of the accent). A support. A single "
                               "accent is not reported: whether it is a deliberate focus is yours to judge",
-    "accessories_share_shade": "these visible accessories are linked by a shared shade code (values: shade — "
-                               "the recorded colour range). Its role in the outfit is open",
+    "accessories_share_shade": "these visible accessories are linked by one colour (values: shade — the recorded colour range; "
+                               "match — same: that shade on each, close: a neighbouring shade on some). Its role in "
+                               "the outfit is open",
     "accessory_echoes_accent": "a loud accessory in the tone of a loud item of the outfit is the second point of "
                                "the same accent, not a second accent (values: slot — the accessory's slot code, "
                                "accent_slot — slot code of the item it echoes)",
@@ -2779,10 +2779,11 @@ def _опис_keep_by():
     "print_quiet_background": "You used this fine or low-contrast pattern as background.",
     "print_no_lead": "Only supporting roles were assigned. Consider which print should lead.",
     "print_shapes_echo_keep": "Visible prints echo curved or angular forms. This describes shape only.",
-    "print_colour_echo": "Visible all-over prints share the listed shade codes.",
+    "print_colour_echo": "Visible all-over prints share a colour, the same or nearly so: the listed shade codes.",
     "print_different_scale": "Visible prints differ in scale. Values follow item order.",
     "print_family_separated": "Related prints differ in scale and also in texture, value or chroma.",
     "print_family_close": "Related prints share one scale class. A soft caution.",
+    "print_family_alike": "Related prints differ in scale, but share the same fabric surface and the same shades. A soft caution.",
     "print_same_size": "Prints share one scale class. Consider varying the scale.",
     "print_several_leads": "You assigned the lead to several prints. Consider which should lead.",
     "print_power_clash": "two visible prints have no shared colour (not even a shared colour family) and no scale "
@@ -2935,7 +2936,8 @@ def _опис_keep_by():
     "other_item_lower_edge_slot": "another item in the lower-edge slot",
     "volume_not_cancelled_by_volume": "a bulky outer layer over a wide bottom or a full dress, with no waist, closer fit or "
                                       "bare leg in sight: the outfit has no clear line anywhere. A calmer bottom or a "
-                                      "shorter layer gives it one. A shape she chose on purpose can stay (values: bulk — "
+                                      "shorter layer gives it one; when the bulk is pile, so does a smoother or shorter "
+                                      "pile. A shape she chose on purpose can stay (values: bulk — "
                                       "cut, pile or filling of the layer)",
     "lower_inner_volume_or_shorten_outer": "lower the inner volume — straight or narrow jeans, a skirt that "
                                            "follows the figure — or shorten the outer layer and leave the "
