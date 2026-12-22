@@ -3,7 +3,7 @@ from dataclasses import replace
 import json
 from unittest import TestCase
 
-from .. import зміна_образу, пул, розбір, руки
+from .. import зміна_образу, пул, розбір, руки, суд
 from ..поняття import Збій, Образ, Ситуація
 from .тест_вимоги_дня import _рядок
 from .тест_н2 import _відповідь
@@ -116,3 +116,26 @@ class ЗамінаНаІншийВид(TestCase):
         слова = далі.модель["messages"][0]["content"]
         self.assertEqual([назва in слова for назва in ("Трикотажна сукня", "сірі шкарпетки", "ботильйони", "гольф", "сірі штани")],
                          [True, True, True, False, False])
+
+    def test_під_пальтом_річ_із_зауваженням_кольорів_є_чим_замінити(self):
+        """Живий прохід 22.12: «спідниця не моє, хочу там штани» — і жодні з 2005 штанів не підійшли. Шоколадний верх і
+        чорні спідниця з жакетом мають зауваження кольорів, а чи видно нову річ під шаром, ніхто не записав."""
+        def річ(ід, слот, вид, барва):
+            запис = _рядок(ід, слот, вид)
+            запис["мітки_речі"]["код"]["colour"] = [{"shade": барва, "share": 1}]
+            return запис
+
+        каталог = [річ(*р) for р in (
+            ("knit-1", "верх", "pullover", "deep_brown"), ("knit-2", "верх", "pullover", "deep_brown"),
+            ("skirt-1", "низ", "skirt", "black"), ("trousers-1", "низ", "trousers", "black"),
+            ("jacket-1", "верхній_шар", "jacket", "black"), ("jacket-2", "верхній_шар", "jacket", "black"),
+            ("shoes-1", "взуття", "shoes", "white"))]
+        видно = [{"item": ід, "visible_under_coat": "yes"} for ід in ("knit-1", "skirt-1")]
+        склад = ("knit-1", "skirt-1", "jacket-1", "shoes-1")
+        образ, день, добір, _ = _образ(склад, каталог, носіння=видно)
+        self.assertIn("outfit_neutrals_cross_family_no_step", {з.код for з in суд.судити(образ, день, добір, {}).заяви})
+        for стара, нова in (("skirt-1", "trousers-1"), ("knit-1", "knit-2"), ("jacket-1", "jacket-2")):
+            with self.subTest(стара=стара):
+                запит, _, номери = _заміна(склад, стара, None, каталог, носіння=видно)
+                self.assertNotIsInstance(запит, Збій)
+                self.assertEqual(запит.номери, (номери[нова],))
