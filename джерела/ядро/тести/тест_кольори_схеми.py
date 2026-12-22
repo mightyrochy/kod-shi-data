@@ -21,7 +21,7 @@ def не_певна(*коди):
 
 
 def тон(код):
-    from колір_простір_перетворення import lch
+    from ядро.вимір_кольору import lch
 
     return lch(tuple(ВІДТІНКИ[код]["lab"]))[2]
 
