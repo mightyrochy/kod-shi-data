@@ -2,8 +2,8 @@
 з полем `register`, день — смуга етапів.
 
 Перевіряє: увесь образ одного жанру корпусу — заява про образ цілим; одна жанрова річ на базі, чужі жанри, база й
-`dramatic` — тиша; річ без реєстру (і доповнення без запису) глушить усю величину; впевненість не вживається; одяг, що
-задає заняття, — тиша; ремонт — заміна річчю з відомим реєстром без спільного жанру, міряна образом цілим; заява йде
+`dramatic` — тиша; дві речі — ще не костюм; припущення запису (low), річ без реєстру й доповнення без запису — «не знаю»;
+одяг, що задає заняття, — тиша; ремонт — заміна річчю з відомим реєстром без спільного жанру, міряна образом цілим; заява йде
 стилістці, а не жінці."""
 import unittest
 from dataclasses import replace
@@ -14,6 +14,7 @@ from ядро import величини, під_день, річ as запис_р�
 from ядро.поняття import Факт, Ситуація
 from ядро.величини import костюм as величина
 from ядро.тести.величини_спільне import _день, _ситуація
+from ядро.тести.тест_слова_нагода import _з_каталогу
 
 КОД = "outfit_costume_one_genre"
 
@@ -45,15 +46,17 @@ class ЦілийОбразОдногоЖанру(unittest.TestCase):
                 self.assertEqual(заяви, {КОД: ({"genres": [жанр]}, ("в", "н", "т"))})
                 self.assertFalse(невідомі)
 
-    def test_впевненість_не_вживається(self):
-        речі = [_р("в", "верх", "gorpcore", довіра="low"), _р("н", "низ", "gorpcore", довіра="high")]
-        self.assertEqual(set(_заяви(речі)[0]), {КОД})
+    def test_припущення_запису_костюма_не_доводить(self):
+        решта = [_р("н", "низ", "gorpcore", довіра="high"), _р("т", "взуття", "gorpcore")]
+        self.assertEqual(set(_заяви([_р("в", "верх", "gorpcore"), *решта])[0]), {КОД})
+        self.assertEqual(_заяви([_р("в", "верх", "gorpcore", довіра="low"), *решта]), ({}, frozenset({КОД})))
 
     def test_спільний_жанр_лише_той_що_несе_кожна_річ(self):
         речі = [_р("в", "верх", "streetwear", "gorpcore"), _р("н", "низ", "gorpcore", "athleisure"),
                 _р("т", "взуття", "gorpcore")]
         self.assertEqual(_заяви(речі)[0][КОД][0], {"genres": ["gorpcore"]})
-        речі = [_р("в", "верх", "streetwear", "gorpcore"), _р("н", "низ", "streetwear", "gorpcore")]
+        речі = [_р("в", "верх", "streetwear", "gorpcore"), _р("н", "низ", "streetwear", "gorpcore"),
+                _р("т", "взуття", "streetwear", "gorpcore")]
         self.assertEqual(_заяви(речі)[0][КОД][0], {"genres": ["gorpcore", "streetwear"]})
 
     def test_комплект_читається_своїми_частинами(self):
@@ -61,7 +64,16 @@ class ЦілийОбразОдногоЖанру(unittest.TestCase):
             "місце": "комплект", "повний_запис": True, "код": {"kind": "set", "parts": [
                 {"slot": "верх", "kind": "top", "register": [{"style": "athleisure", "confidence": "high"}]},
                 {"slot": "низ", "kind": "pants", "register": [{"style": "athleisure", "confidence": "high"}]}]}}})
-        self.assertEqual(_заяви([комплект, _р("т", "взуття", "athleisure")])[0][КОД][0], {"genres": ["athleisure"]})
+        решта = [_р("т", "взуття", "athleisure"), _р("с", "сумка", "athleisure")]
+        self.assertEqual(_заяви([комплект, *решта])[0][КОД][0], {"genres": ["athleisure"]})
+
+    def test_записи_каталогу(self):
+        """Чотири речі бохо — костюм; дві речі athleisure — ні: «every element» двома речами не повторюється."""
+        бохо = [_з_каталогу(і) for і in ("ж-00381@vilni.store", "ж-08704@emmeliedelage.com", "ж-07788@nyni.shop",
+                                        "ж53-1bdb8074f93b877fb13c@diadia.ua")]
+        self.assertEqual(_заяви(бохо)[0][КОД][0], {"genres": ["boho"]})
+        пара = [_з_каталогу(і) for і in ("ж-01949@alot.com.ua", "ж-09966@favoriteshoes.com.ua")]
+        self.assertEqual(_заяви(пара), ({}, frozenset()))
 
 
 class КоЛиМовчить(unittest.TestCase):
@@ -69,7 +81,7 @@ class КоЛиМовчить(unittest.TestCase):
         for жанр in sorted(величина.ЖАНРИ):
             with self.subTest(жанр=жанр):
                 день = replace(_день(), бажання=({"source": "wishes", "her_wish": {"register": (жанр,)}},))
-                заяви, _ = _заяви([_р("в", "верх", жанр), _р("н", "низ", жанр)], день)
+                заяви, _ = _заяви([_р("в", "верх", жанр), _р("н", "низ", жанр), _р("т", "взуття", жанр)], день)
                 self.assertEqual(set(заяви), {КОД} if жанр == "ukrainian_ethno" else set())
 
     def test_одна_жанрова_річ_на_базі_тиша(self):
@@ -87,18 +99,20 @@ class КоЛиМовчить(unittest.TestCase):
         # погоди не знаємо — «не знаю», а не зауваження
         self.assertEqual(_заяви(речі, день(погода="unknown", опади="unknown")), ({}, frozenset({КОД})))
         # речі, які від негоди не захищають, лишаються стилем і в холод
-        звичайні = [_р("н", "низ", "gorpcore"), _р("т", "взуття", "gorpcore", kind="sneakers")]
+        звичайні = [_р("н", "низ", "gorpcore"), _р("т", "взуття", "gorpcore", kind="sneakers"),
+                    _р("с", "сумка", "gorpcore")]
         self.assertEqual(set(_заяви(звичайні, день(погода="cold"))[0]), {КОД})
         # захист не ховає іншого спільного жанру
-        self.assertEqual(_заяви([_р("п", "верхній_шар", "gorpcore", "streetwear"), _р("н", "низ", "streetwear")],
+        self.assertEqual(_заяви([_р("п", "верхній_шар", "gorpcore", "streetwear"), _р("н", "низ", "streetwear"),
+                                 _р("т", "взуття", "streetwear")],
                                 день(погода="cold"))[0][КОД][0], {"genres": ["streetwear"]})
 
     def test_чужі_жанри_тиша(self):
         речі = [_р("в", "верх", "streetwear"), _р("н", "низ", "gorpcore"), _р("т", "взуття", "athleisure")]
         self.assertEqual(_заяви(речі), ({}, frozenset()))
 
-    def test_база_і_жанри_поза_переліком_корпусу_тиша(self):
-        for код in ("classic", "minimalism", "quiet_luxury", "preppy", "workwear", "boho", "romantic", "dramatic"):
+    def test_спокійна_база_й_dramatic_тиша(self):
+        for код in ("classic", "minimalism", "quiet_luxury", "dramatic"):
             with self.subTest(код=код):
                 речі = [_р("в", "верх", код), _р("н", "низ", код), _р("т", "взуття", код)]
                 self.assertEqual(_заяви(речі), ({}, frozenset()))
@@ -108,12 +122,12 @@ class КоЛиМовчить(unittest.TestCase):
         заяви, невідомі = _заяви(речі)
         self.assertEqual(заяви, {})
         self.assertEqual(невідомі, frozenset({КОД}))  # зауваження не прибрано, а сховано: «невідомо»
-        self.assertEqual(_заяви([_р("в", "верх"), _р("н", "низ")]), ({}, frozenset({КОД})))
+        self.assertEqual(_заяви([_р("в", "верх"), _р("н", "низ"), _р("т", "взуття")]), ({}, frozenset({КОД})))
         # слово моделі поза кодами реєстрів і запис без довіри реєстру не дають
-        self.assertEqual(_заяви([_р("в", "верх", "casual"), _р("н", "низ", "casual")])[0], {})
+        self.assertEqual(_заяви([_р(м, м, "casual") for м in ("верх", "низ", "взуття")])[0], {})
 
     def test_доповнення_без_запису_не_заявляє_нічого(self):
-        речі = [_р("в", "верх", "rock_grunge"), _р("н", "низ", "rock_grunge")]
+        речі = [_р("в", "верх", "rock_grunge"), _р("н", "низ", "rock_grunge"), _р("т", "взуття", "rock_grunge")]
         self.assertEqual(set(_заяви(речі)[0]), {КОД})
         заяви, невідомі = _заяви(речі, поза_каталогом=1)
         self.assertEqual((заяви, невідомі), ({}, frozenset({КОД})))
@@ -173,10 +187,6 @@ class Адреса(unittest.TestCase):
                                 in величини.заяви(адреси, _ситуація(щабель), речі) if код == КОД]
         self.assertEqual(заяви("everyday"), [("K-CRA-09", (1, 2, 3), {"genres": ["gorpcore"]})])
         self.assertEqual(заяви("home"), [])
-
-    def test_жанри_лише_ті_що_корпус_сам_зве_цитатою(self):
-        self.assertEqual(величина.ЖАНРИ, frozenset(("ukrainian_ethno", "gorpcore", "rock_grunge", "athleisure",
-                                                      "streetwear")))
 
 
 if __name__ == "__main__":

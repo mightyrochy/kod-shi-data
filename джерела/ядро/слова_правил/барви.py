@@ -2,7 +2,7 @@
 складу — `величини/`; тут — що з цим знанням робити, коли вирішує смак."""
 from ..величини.макіяж import є_річ_кольору_губ
 from . import ВИБІР, РЕМОНТ, СКЛАДАННЯ, Позначка, Слово
-from .умови import будь, є, місце_дня, нагода, своя, сказала, усі, виведено
+from .умови import будь, є, місце_дня, нагода, намір, своя, сказала, усі, виведено, її_контраст
 
 # Її риса ясності, за якої приглушені барви — її (`колір_простір_риси`).
 _М_ЯКА = "soft"
@@ -65,11 +65,7 @@ def _колорит_невідомий(д, _речі):
 
 
 def _контраст_відомий(д, _речі):
-    from ..палітра_дня import контраст_для_стилістки
-
-    if "контраст_її" not in д.раз_на_день:
-        д.раз_на_день["контраст_її"] = контраст_для_стилістки(д.ситуація)
-    return bool(д.раз_на_день["контраст_її"])
+    return bool(її_контраст(д))
 
 
 def _є_при_шиї(_д, речі):
@@ -135,7 +131,7 @@ def _до_очей(річ, д):
     Слово("K-PAL-12",
           "She wants impact but her colouring is soft: create drama with light-dark contrast, rich texture and shine, not with "
           "bright saturated colour.",
-          усі(сказала("намір", "statement", "editorial", "fashion_forward"), _м_яка)),
+          усі(намір("statement", "editorial", "fashion_forward"), _м_яка)),
     Слово("K-PAL-16",
           "A borderline colour becomes hers beside muted pieces on her own warm or cool side; do not surround it with the "
           "opposite side.",

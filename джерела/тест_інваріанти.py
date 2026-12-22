@@ -1329,7 +1329,7 @@ class Ядро_ЧасткаКрамниці(unittest.TestCase):
     def _зріз(self):
         """Наряд Добір-наново, «Будова», п.3: вікно, коли ріже запит, бере види по черзі — по речі з голови кожного.
 
-        Крамниця тримає всі 32 браслети пулу, інша — 133 сукні: 158 у фікстурі за вирахуванням 25, що відкривають зон більше за ліміт
+        Крамниця тримає всі 32 браслети пулу, інша — 143 сукні: 158 у фікстурі за вирахуванням 15, що відкривають зон більше за ліміт
         дня (K-KOH-10, м'яка вісь — вони поза пулом, доки без них не менше підлоги; #6418) (з фікстури прибрано десять речей, яких записи кроку 6
         #5657 уже не вважають браслетом чи сукнею: сім — «невідомо», дві сукні — верх, один — без місця).
         Місця виду в зрізаному запиті не залежать ні від
@@ -1373,7 +1373,7 @@ class Ядро_ЧасткаКрамниці(unittest.TestCase):
         помітно = з_метою("express")
         тихо = з_метою("conceal")
         повний, межа_повного = частки(помітно)
-        self.assertEqual(повний, {"bracelet": 32, "dress": 133})
+        self.assertEqual(повний, {"bracelet": 32, "dress": 143})
         тло, _ = частки(тихо)
         звично, межа_звичного = частки(запис["ситуація"])
         записи = записи_речей.вкласти(каталог)
@@ -2481,7 +2481,7 @@ class Фото_МежаОцінки(unittest.TestCase):
         промпт = запит(до)
         self.assertEqual(носіння(промпт), [на_ній, запасна, непевна])
         # чесна мова картки доходить і до оцінки, і лише вона: порад корпусу оцінка не дає (#6894, #6847)
-        self.assertEqual([п["id"] for п in промпт["style_rules"]], ["T6-4", "K-SIG-01"])
+        self.assertEqual([п["id"] for п in промпт["style_rules"]], ["T6-4", "K-SIG-01", "R-PP-01"])
         self.assertEqual(нагода(промпт), [{"значення": "Робота", "джерело": "прочитано з її слів"}])
         self.assertNotIn("верх чи низ", str([ф for ф in промпт["facts"].values() if ф.get("field") == "not_in_photo"]))
         for вердикт in ("wear_as_is", "do_not_wear"):
@@ -6282,7 +6282,7 @@ class РішенняПродукту_Опори(unittest.TestCase):
                 self.assertFalse({"accessory_echoes_accent", "accent_echoed"} & (зауваження | set(опори)), вид)
                 self.assertIn("accessories_share_shade", опори, вид)
                 опора = опори["accessories_share_shade"]
-                self.assertEqual(опора["values"], {"shade": "vivid_yellow"}, вид)
+                self.assertEqual(опора["values"], {"shade": "vivid_yellow", "match": "same"}, вид)
                 self.assertCountEqual(опора["items"], жовті, вид)
                 self.assertCountEqual(опора["roles"], [{"item": н, "role": "accessory"} for н in жовті], вид)
                 self.assertFalse({"weight", "repair", "register", "strength"} & set(опора), вид)

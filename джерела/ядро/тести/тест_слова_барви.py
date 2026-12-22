@@ -137,6 +137,8 @@ class СловаБарв(unittest.TestCase):
             with self.subTest(код):
                 self.assertEqual([забарвлює_обличчя(_річ("верх", код, **п), риси) for п in (гольф, {}, виріз)],
                                  [у_гольфі, звичайна, у_вирізі])
+        for глибина in ("underbust", "waist"):
+            self.assertIsNone(забарвлює_обличчя(_річ("верх", "vivid_red", neckline={"depth": глибина}), риси), глибина)
         self.assertIsNone(забарвлює_обличчя(_річ("верх", "black", **гольф), риси), "безбарвна відтінку не кидає")
 
     def test_слово_про_дотик_коли_є_що_вдягти_до_шиї(self):

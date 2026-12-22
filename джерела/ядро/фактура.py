@@ -12,6 +12,7 @@ _ОЗДОБА = frozenset(("neckline", "hood", "cuffs", "hem", "edge", "pockets"
 # R-TEX-02: «0 matte · 1 soft lustre · 2 pronounced · 3 mirror or sequin» за класом запису (`shine`).
 РІВНІ_БЛИСКУ = {"matte": 0, "silky": 1, "glossy": 2, "mirror": 3, "sparkly": 3}
 ВИРАЖЕНИЙ_БЛИСК = 2
+_БЛИСКУЧИЙ_МАТЕРІАЛ = ("metal", "patent_leather")
 
 
 def рівні_блиску(класи):
@@ -20,9 +21,32 @@ def рівні_блиску(класи):
     return frozenset(РІВНІ_БЛИСКУ[к] for к in класи) if класи <= РІВНІ_БЛИСКУ.keys() else frozenset()
 
 
+def _складові(річ, поле):
+    значення = код(річ, поле)
+    return [с for с in значення if isinstance(с, dict)] if isinstance(значення, (list, tuple)) else []
+
+
+def _блискучий_матеріал(річ):
+    """Чи напевно зроблено річ із того, що корпус лічить блиском: метал, лак, атлас, люрекс, суцільні паєтки."""
+    if код(річ, "material") in _БЛИСКУЧИЙ_МАТЕРІАЛ or код(річ, "fabric_type") == "satin":
+        return True
+    return any(н.get("fiber") == "metallic_yarn" and н.get("part") == "shell" for н in _складові(річ, "fiber")) or any(
+        д.get("what") == "sequins" and д.get("where") == "all_over" for д in _складові(річ, "details"))
+
+
+def блиск_речі(річ, класи=None):
+    """Можливі щаблі блиску речі: K-MAT-04 лічить блиском і сам матеріал («metal, sequins, patent, satin, lurex»), тож
+    його м'який відсвіт — уже виражений блиск; матове лишається матовим. `класи` — блиск видимої ділянки, коли він
+    не той, що в записі речі."""
+    рівні = рівні_блиску(кандидати(річ, "shine") if класи is None else класи)
+    if 1 in рівні and 0 not in рівні and _блискучий_матеріал(річ):
+        return frozenset(max(щ, ВИРАЖЕНИЙ_БЛИСК) for щ in рівні)
+    return рівні
+
+
 def блищить(річ):
     """Чи має річ виражений блиск: True / False; None — запис мовчить або вагається."""
-    рівні = рівні_блиску(кандидати(річ, "shine"))
+    рівні = блиск_речі(річ)
     if not рівні:
         return None
     return True if min(рівні) >= ВИРАЖЕНИЙ_БЛИСК else False if max(рівні) < ВИРАЖЕНИЙ_БЛИСК else None

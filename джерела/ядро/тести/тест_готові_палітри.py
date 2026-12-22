@@ -336,6 +336,94 @@ class ЧогоНеЗнаємо(unittest.TestCase):
         self.assertIn("palette_eyes_unknown", {р["код"] for р in в["готові_брак"]["риси"]})
 
 
+def _прогону(шкіра, волосся, очі, глибина_очей, **інше):
+    return {"skin_depth": шкіра, "skin_undertone": "neutral", "hair_depth": волосся, "hair_tone": "neutral",
+            "hair_grey": "none", "eye_family": очі, "eye_depth": глибина_очей, "clarity": "mid_chroma", **інше}
+
+
+# Портрети п'яти жінок із записаних прогонів 12.* — ті самі поля колориту.
+ПРОГОНИ = {"ж1": _прогону("mid_light", "light", "green", "mid_lightness"),
+           "ж2": _прогону("mid_light", "mid_deep", "olive", "mid_lightness"),
+           "ж4": _прогону("very_deep", "very_deep", "brown", "deep"),
+           "ж7": _прогону("very_light", "light", "blue", "light"),
+           "ж8": _прогону("light", "very_deep", "brown", "deep")}
+ПОМАДА = {"рівень": "bold", "губи": "#870b31"}
+
+
+def склад(палітра):
+    return {р: к for р, к in кольори(палітра).items() if р not in ("білий", "метал")}
+
+
+class ЦілаПалітра(unittest.TestCase):
+    """#6931: межі K-PAL-15, K-PAL-05 і K-CLR-03 на портретах прогонів."""
+
+    def test_K_PAL_05_вся_родина_основи_приглушена_проти_протилежного(self):
+        """ж1: бліда зелена й `moderate_green` стояли проти `moderate_purplish_red` — обидві родини не приглушені."""
+        бачено = 0
+        for ж, поля in ПРОГОНИ.items():
+            for г in палітри(профіль(поля))["готові"]:
+                к = склад(г)
+                if г["вибір"]["схема"] in гп._ПРОТИЛЕЖНІ and гп._гучний(к["акцент"]):
+                    бачено += 1
+                    self.assertFalse([х for р, х in к.items() if р != "акцент" and гп._гучний(х)], (ж, г["ід"]))
+        self.assertGreater(бачено, 1)
+
+    def test_K_PAL_15_гучний_колір_один(self):
+        """`strong_green` з `deep_greenish_blue` стояли разом у ясних зеленооких і блакитнооких."""
+        бачено = 0
+        for очі in ("green", "blue"):
+            for глибина in ("light", "mid_lightness", "deep"):
+                for волосся in ("very_light", "light", "very_deep"):
+                    for г in палітри(профіль(_прогону("light", волосся, очі, глибина, clarity="clear")))["готові"]:
+                        гучні = [к for к in склад(г).values() if кс.гама_барви(к) == "насичені"]
+                        self.assertLessEqual(len(гучні), 1, г["ід"])
+                        бачено += len(гучні)
+        self.assertGreater(бачено, 20)
+
+    def test_K_PAL_15_насиченість_за_її_словом_не_лічимо(self):
+        """Насичену гаму вона назвала сама — два гучні кольори тоді її вибір (K-COL-02)."""
+        р = _портрет(профіль(_прогону("light", "light", "green", "mid_lightness")))
+        в = гп.зібрати(р.риси, р.самозвіт, гп.День(гама="насичені", схема="аналогова"))["готові"]
+        self.assertTrue(any(sum(кс.гама_барви(к) == "насичені" for к in склад(г).values()) > 1 for г in в))
+
+    def test_K_PAL_15_до_її_гучної_основи_акцент_тихіший(self):
+        р = _портрет(профіль(ПРОГОНИ["ж8"]))
+        готові = гп.зібрати(р.риси, р.самозвіт, гп.День(схема="аналогова", основа="vivid_red"))["готові"]
+        self.assertTrue(готові)
+        for г in готові:
+            self.assertNotEqual(кс.гама_барви(склад(г)["акцент"]), "насичені")
+            self.assertIn("palette_accent_calmer_than_base", {ч["код"] for ч in г["чому"]})
+
+    def test_K_PAL_15_розмах_світлоти_за_класом_контрасту(self):
+        """ж7, низький контраст: тріада мала розмах 58 L*, з помадою — 73."""
+        for ж, сказане in (("ж2", {}), ("ж7", {}), ("ж7", {"макіяж": ПОМАДА})):
+            п = профіль(ПРОГОНИ[ж])
+            self.assertEqual(гп.класи_контрасту(_портрет(п).риси), ("низький",))
+            готові = палітри(п, **сказане)["готові"]
+            self.assertGreaterEqual(len(готові), гп.НАЙМЕНШЕ)
+            for г in готові:
+                L = [гп._L(к) for к in склад(г).values()]
+                self.assertLessEqual(max(L) - min(L), 45, (ж, г["ід"]))
+
+    def test_K_CLR_03_помада_зсуває_палітру_не_далі_кроку(self):
+        """ж1 з вишневою помадою: темне стрибало з `olive_gray` (36) на чорне (13)."""
+        зсунуто = 0
+        for ж, поля in ПРОГОНИ.items():
+            п = профіль(поля)
+            без = {г["ід"]: склад(г) for г in палітри(п)["готові"]}
+            for г in палітри(п, макіяж=ПОМАДА)["готові"]:
+                роль = [ч["роль"] for ч in г["чому"] if ч["код"] == "palette_contrast_lips"]
+                self.assertLessEqual(len(роль), 1)
+                if г["ід"] not in без:
+                    continue
+                зміна = {р: abs(гп._L(к) - гп._L(без[г["ід"]][р])) for р, к in склад(г).items()
+                         if р in без[г["ід"]] and к != без[г["ід"]][р]}
+                self.assertEqual(set(зміна), set(роль), (ж, г["ід"]))
+                self.assertTrue(all(в < 15 for в in зміна.values()), (ж, г["ід"], зміна))
+                зсунуто += len(зміна)
+        self.assertGreater(зсунуто, 2)
+
+
 class ФормаЙЦілість(unittest.TestCase):
     def test_палітр_три_пʼять_різних_сталих_і_за_надійністю_схеми(self):
         for поля in (СВІТЛА, ТЕМНА, ЗЕЛЕНООКА):
