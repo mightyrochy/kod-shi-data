@@ -5939,6 +5939,16 @@ async function звіритиРедакціюВидалення(){
            && w.eval("ПОЛЯ_ПРОФІЛЮ_ОЦІНКИ.includes('колорит') && !ПОЛЯ_ПРОФІЛЮ_ОЦІНКИ.includes('портрет_вимір')")
            && !("портрет_вимір" in w.eval("вхідПалітри()")),
            [w.eval("JSON.stringify(Object.keys(вхідПалітри()))")]);
+      тест("жодна ознака не пояснена світлом — поради перезняти нема", $("кол-світло").hidden === true, $("кол-світло").hidden);
+      w.модельП = async () => ВІДП({skin_undertone: null, clarity: null, unknown: {skin_undertone: "light", clarity: "light"}});
+      $("кол-зчитати").click();
+      await чекатиНа(() => !$("кол-світло").hidden && !$("кол-зчитати").disabled, "порада про світло не з'явилась");
+      тест("дві ознаки не прочитано через світло — порада перезняти стоїть один раз під переліком",
+           $("кол-колорит").nextElementSibling === $("кол-світло") && /при вікні/.test($("кол-світло").textContent),
+           $("кол-світло").textContent);
+      w.модельП = async () => ВІДП({hair_tone: null, hair_grey: "full", unknown: {hair_tone: "grey"}});
+      $("кол-зчитати").click();
+      await чекатиНа(() => $("кол-світло").hidden && !$("кол-зчитати").disabled, "порада про світло лишилась");
       const шкірДо = w.eval("КОЛІР.шкіра");
       const вПідтон = вибори().find(в => в.dataset.поле === "skin_undertone");
       вПідтон.value = "cool"; вПідтон.dispatchEvent(new w.Event("change", {bubbles: true}));
