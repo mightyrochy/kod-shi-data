@@ -18,8 +18,8 @@ from ядро.тести.величини_спільне import _день, _си
 КОД = "outfit_costume_one_genre"
 
 
-def _р(ід, слот, *реєстри, довіра="medium", чия=None):
-    код = {"register": [{"style": с, "confidence": довіра} for с in реєстри]} if реєстри else {}
+def _р(ід, слот, *реєстри, довіра="medium", чия=None, **поля):
+    код = {**({"register": [{"style": с, "confidence": довіра} for с in реєстри]} if реєстри else {}), **поля}
     р = запис_речі.читати({"id": ід, "слот": слот, "назва": ід, "ціна": 100,
                            "мітки_речі": {"місце": слот, "повний_запис": True, "код": код}})
     return р if чия is None else type(р)(**{**р.__dict__, "чия": чия})
@@ -75,6 +75,23 @@ class КоЛиМовчить(unittest.TestCase):
     def test_одна_жанрова_річ_на_базі_тиша(self):
         речі = [_р("в", "верх", "classic"), _р("н", "низ", "classic", "minimalism"), _р("т", "взуття", "gorpcore")]
         self.assertEqual(_заяви(речі), ({}, frozenset()))
+
+    def test_захист_від_холоду_й_дощу_не_костюм(self):
+        # K-REG-20: куртка, фліс і черевики в холод чи дощ — захист; теплого сухого дня ті самі речі — костюм
+        речі = [_р("в", "верх", "gorpcore", fabric_type="fleece"), _р("н", "низ", "gorpcore", fabric_type="softshell"),
+                _р("п", "верхній_шар", "gorpcore"), _р("т", "взуття", "gorpcore", kind="ankle_boots")]
+        день = lambda **к: replace(_день(), **{"погода": "mild", "опади": "none", **к})
+        self.assertEqual(set(_заяви(речі, день())[0]), {КОД})
+        self.assertEqual(_заяви(речі, день(погода="cold")), ({}, frozenset()))
+        self.assertEqual(_заяви(речі, день(опади="rain")), ({}, frozenset()))
+        # погоди не знаємо — «не знаю», а не зауваження
+        self.assertEqual(_заяви(речі, день(погода="unknown", опади="unknown")), ({}, frozenset({КОД})))
+        # речі, які від негоди не захищають, лишаються стилем і в холод
+        звичайні = [_р("н", "низ", "gorpcore"), _р("т", "взуття", "gorpcore", kind="sneakers")]
+        self.assertEqual(set(_заяви(звичайні, день(погода="cold"))[0]), {КОД})
+        # захист не ховає іншого спільного жанру
+        self.assertEqual(_заяви([_р("п", "верхній_шар", "gorpcore", "streetwear"), _р("н", "низ", "streetwear")],
+                                день(погода="cold"))[0][КОД][0], {"genres": ["streetwear"]})
 
     def test_чужі_жанри_тиша(self):
         речі = [_р("в", "верх", "streetwear"), _р("н", "низ", "gorpcore"), _р("т", "взуття", "athleisure")]

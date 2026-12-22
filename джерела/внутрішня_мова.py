@@ -2214,7 +2214,8 @@ def _опис_keep_by():
                                                 "another item. No repair",
     "outfit_value_flat": "the large items of the outfit (tops, bottoms, dresses, sets, outer layers) are close "
                          "in lightness and share one surface texture, so the outfit may read flat "
-                         "(values: surface — the surface texture code). Close means that the typical lightness of "
+                         "(values: surface — the shared texture code; smooth when none of them has a relief that "
+                         "reads in the overall view, whatever its record calls the surface). Close means that the typical lightness of "
                          "the recorded colour names differs by less than one step, 10 on the L* scale. This is "
                          "advice, not a limit: if she or you want it so, keep it. Texture variation rescues one "
                          "lightness level. Not said when one level is the intent: a longer line is her priority of "
@@ -2264,8 +2265,9 @@ def _опис_keep_by():
                                      "Describe how close the colours are in lightness in this outfit",
     "outfit_tonal_texture_uniform": "the colour scheme chosen for the day is tonal, where texture variation is "
                                     "obligatory, and all the large items of the outfit share one surface texture "
-                                    "by their records (values: scheme — scheme code, surface — the surface "
-                                    "texture code). Said only when every large item's record names one texture. "
+                                    "by their records (values: scheme — scheme code, surface — the shared "
+                                    "texture code; smooth when none of them has a relief that reads in the overall "
+                                    "view, whatever its record calls the surface). Said only when every large item's record names one texture. "
                                     "Repair: for an item named, items for the same place of another texture, "
                                     "each already tried in this outfit; taking one is your choice",
     "outfit_neutrals_cross_family_no_step": "the items named are neutrals of different families — one warm (camel, "
@@ -3721,8 +3723,6 @@ if _спільні:
 # кожне правило пункту стоїть у його визначенні). Імена пунктів українською лишаються в
 # обʼєкті коду — для звіту власника (`чекліст_вердикту`).
 _ОПИСИ_КЛІТИНОК = {
-    "event_role_known": ("зрозуміла твоя роль на цій події",
-                         'the role she named at this event is known'),
     "companion_formality_known": ("зрозуміло, наскільки ошатно вдягнеться твоя компанія",
                                   'the companion formalness level from her words is known'),
     "occasion_season_known": ("відома пора року для цієї нагоди",
@@ -3735,8 +3735,6 @@ _ОПИСИ_КЛІТИНОК = {
                               'whether she declared a column of one colour is known'),
     "direct_sun_heat": ("доведеться бути під прямим сонцем",
                         "direct sunlight is known before judging dark close-fitting garments (K-WEA-03)"),
-    "host_context_known": ("нагода вимагає врахувати господарів чи особливу відповідальність",
-                           "whether the event has a host or stakes is known before applying risk asymmetry (K-KOH-07)"),
     "creative_environment_known": ("середовище дає простір для сміливішого образу",
                                    "whether the environment is creative is known before inverting risk asymmetry (K-KOH-07)"),
     # надлишок (K-SYS-08)
@@ -3810,8 +3808,6 @@ _ОПИСИ_КЛІТИНОК = {
                                "the price is divided by the combinations the item enters (K-PRC-01)"),
     "repairable_shoes": ("взуття можна ремонтувати й довше носити",
                          "repairability lengthens the price denominator of the shoes (K-PRC-02)"),
-    "refusal_reason_physical": ("є конкретна причина, через яку річ не підходить",
-                                "a physical reason for a refusal is named, not reduced to taste (K-END-02)"),
     "glasses_in_chroma": ("колір оправи врівноважений іншими кольорами образу",
                           "glasses frames count in the chroma budget as a permanent colour near the face "
                           "(K-FCE-04)"),
@@ -3830,7 +3826,7 @@ _ОПИСИ_КЛІТИНОК = {
 ПУНКТИ_ЧЕКЛІСТА = {код: визначення for код, (_, визначення) in _ОПИСИ_КЛІТИНОК.items()}
 ТЕМИ_КЛІТИНОК = {код: тема for код, (тема, _) in _ОПИСИ_КЛІТИНОК.items()}
 # ід пункту (`суд_чеклісти.ЧЕКЛІСТ_*`, перше поле) → код. Ід унікальні через усі чотири списки.
-ЧЕКЛІСТ_КОДИ = {24: 'event_role_known', 25: 'companion_formality_known', 26: 'occasion_season_known', 28: 'life_transition_known', 30: 'matching_opaque_tights_known', 31: 'declared_column_known', 22: "host_context_known", 23: "creative_environment_known", 21: "direct_sun_heat", 1: "chroma_budget", 2: "single_focus", 3: "lightness_steps",
+ЧЕКЛІСТ_КОДИ = {25: 'companion_formality_known', 26: 'occasion_season_known', 28: 'life_transition_known', 30: 'matching_opaque_tights_known', 31: 'declared_column_known', 23: "creative_environment_known", 21: "direct_sun_heat", 1: "chroma_budget", 2: "single_focus", 3: "lightness_steps",
     5: "formality_spread", 6: "shine_budget", 7: "print_budget", 8: "layering_depth", 9: "accent_echo",
     11: "hem_off_widest_point", 12: "one_metal", 13: "genre_dominant",
     17: "layer_hems_apart", 18: "repairs_not_opposed", 20: "neutrals_tone_or_step", "B2": "not_median_choice",
@@ -3839,7 +3835,7 @@ _ОПИСИ_КЛІТИНОК = {
     "P2": "colours_in_her_pairings", "P3": "print_dominant_hers", "P4": "off_palette_has_carrier",
     "P5": "grey_hair_eyes_lead", "P7": "face_colour_eye_side",
     "P8": "scheme_chosen", "P9": "soft_palette_drama_by_lightness", "A5": "necklace_off_neckline",
-    "A7": "price_per_combinations", "A8": "repairable_shoes", "A9": "refusal_reason_physical",
+    "A7": "price_per_combinations", "A8": "repairable_shoes",
     "A10": "glasses_in_chroma", "A11": "jewelry_kind_asked", "A12": "accent_surfaces_differ",
     "A13": "weather_withstood", "A14": "metal_is_surface"}
 _спільні = set(ПУНКТИ_ЧЕКЛІСТА) & set(ЗАЯВИ)
