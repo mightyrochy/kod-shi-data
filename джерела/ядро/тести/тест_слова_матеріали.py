@@ -97,8 +97,8 @@ class ПозначкаРисунка(unittest.TestCase):
 
     def test_чужий_колір_і_різкий_рисунок(self):
         м_яка = self._день()
-        self.assertIn("loud print for her face", _позначки(м_яка, self._верх("vivid_red")))
-        self.assertNotIn("loud print for her face", _позначки(м_яка, self._верх("vivid_red", "tonal")))
+        self.assertIn("print contrast above hers", _позначки(м_яка, self._верх("vivid_red")))
+        self.assertNotIn("print contrast above hers", _позначки(м_яка, self._верх("vivid_red", "tonal")))
         кольори = [_позначки(м_яка, self._верх(б, "tonal")) for б in ("vivid_red", "light_pink")]
         self.assertIn(["off-palette print"], кольори)
         self.assertIn([], кольори, "колір з її палітри позначки не має")

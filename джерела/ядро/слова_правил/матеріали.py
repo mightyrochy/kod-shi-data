@@ -124,5 +124,5 @@ def _різкий_рисунок(д, річ):
 
 ПОЗНАЧКИ = (
     Позначка("K-PAL-10", "off-palette print", _чужий_колір),
-    Позначка("K-PAL-10", "loud print for her face", _різкий_рисунок),
+    Позначка("K-PAL-10", "print contrast above hers", _різкий_рисунок),
 )
