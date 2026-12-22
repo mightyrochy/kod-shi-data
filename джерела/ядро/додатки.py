@@ -143,7 +143,8 @@ def вибрати(пропозиції, вибір, зайняті=()):
             слот = next(iter(місця)) if len(місця) == 1 else НЕВІДОМО
             коди = sorted(ЗАПИС_ВИДУ[к][1] for к in група.види) if слот != НЕВІДОМО else []
             вихід.append(dict(н=номер, ід=номер, назва=назване["name"], слот=слот, без_каталогу=True,
-                              url=None, фото=(), вид_доповнення=підпис, коди_виду=коди))
+                              url=None, фото=(), вид_доповнення=підпис, коди_виду=коди,
+                              **({"ознаки": dict(назване["must_match"])} if назване.get("must_match") else {})))
     if залишок:
         raise ValueError("addition_choices: unknown addition")
     return tuple(вихід)
