@@ -125,10 +125,20 @@ window.createMirrorPair = function(R) {
     const note=chosen||strip?.classList.contains('очікує-тону')?'<small>'+e(caption)+'</small>':'<span>Ще не обрано</span>';
     place(host,relation(label('Твої барви',swatches(family())+action('my-colors','Виправити')),'·',label('Барви образу',(chosen?strip.outerHTML:'')+note),'pair-palette')+'<div class="pair-actions">'+(chosen?action('pair-build','Зібрати з цими','',true):action('my-colors','Додати барви'))+action('pair-summary','Моя нагода')+'</div>');
   }
-  let reveal=null, pendingBuild=null, buildStarted=0, freshPack=null;
+  let reveal=null, pendingBuild=null, buildStarted=0, freshPack=null, freshProfile='';
   const buildingCards=new WeakSet(),decodedImages=new WeakMap();
-  const fittingAttempts=new WeakSet();
+  const fittingAttempts=new WeakMap();
   const automaticFittingCard=c=>c&&!c.збій&&c.речі?.length;
+  // Щойно зібрана пачка цього профілю: вихід у профіль чи на інший екран її не старить, новий збір — замінює.
+  // Збережений запис відкривається копією, тож свіжим не стає.
+  const freshLooks=()=>!testing&&(pendingBuild||freshPack===П&&freshProfile===АКТИВНИЙ);
+  // Чи чекає образ свіжої пачки на самочинну примірку. «Нема фото» спробою не є: доки фото нема, про це каже стан
+  // примірки, а коли фото з'явилось (змінився слот) — образ приміряється сам.
+  const awaitsFitting=(card,index)=>{
+    const {іде,код}=показПриміркиП(index);
+    return automaticFittingCard(card)&&!кадрПоказуП(card)&&!іде&&код!=='нема_фото'&&
+      (!fittingAttempts.has(card)||показПриміркиП_стан(card).код==='нема_фото'&&fittingAttempts.get(card)!==ЗМІНА_ФОТО_П);
+  };
   function waitView(){
     const s=зрізЗбиранняП(),failed=s.готово&&!s.успіх;
     const target=node('mirror-making');if(!target)return;
@@ -140,17 +150,17 @@ window.createMirrorPair = function(R) {
     if(mode==='очікування'&&s.є&&!s.готово){
       pendingBuild=Number(s.почато)||Date.now();buildStarted=pendingBuild;freshPack=null;
     }
-    if(mode==='образи'&&!extra&&(pendingBuild||freshPack===П)&&!testing){
+    if(mode==='образи'&&!extra&&freshLooks()){
       const pack=typeof П!=='undefined'?П:null;
       const index=Number(Екран.стан.образ?.поз||0);
       const card=pack?.картки?.[index];
       if(automaticFittingCard(card)){
-        freshPack=pack;pendingBuild=null;
-        if(!кадрПоказуП(card)&&!fittingAttempts.has(card)&&!показПриміркиП(index).іде){
-          buildingCards.add(card);fittingAttempts.add(card);void приміряти(index,{автоматично:true});
+        freshPack=pack;freshProfile=АКТИВНИЙ;pendingBuild=null;
+        if(awaitsFitting(card,index)){
+          buildingCards.add(card);fittingAttempts.set(card,ЗМІНА_ФОТО_П);void приміряти(index,{автоматично:true});
         }
       }
-    }else if(!['очікування','образи'].includes(mode)){pendingBuild=null;freshPack=null;}
+    }else if(!['очікування','образи'].includes(mode))pendingBuild=null;
     const art=!extra&&(mode==='очікування'?node('mirror-making'):mode==='образи'?node('mirror-look-sides'):null)?.querySelector('[data-reveal-art]');
     if(reveal&&(reveal.host!==art||reveal.theme!==M.get())){reveal.stop();reveal=null;}
     if(art&&!reveal){
@@ -193,8 +203,9 @@ window.createMirrorPair = function(R) {
     const next=діяПриміркиП(index,false);
     const retry=frame==='error'?action('pair-reload-image','Спробувати ще раз',String(index),true):
       action(next.ux,next.напис,String(index),true);
-    return '<div class="pair-fitting-placeholder"><p'+(track?' role="alert"':'')+'>'+
-      e(frame==='error'?'Не вдалося відкрити зображення.':словаПриміркиП(index)||ШАБЛОНИ_ЗБОЮ_П.tryon_not_ready)+'</p>'+retry+'</div>';
+    // Примірки не починали — слів нема, стоїть лише кнопка.
+    const words=frame==='error'?'Не вдалося відкрити зображення.':словаПриміркиП(index);
+    return '<div class="pair-fitting-placeholder">'+(words?'<p'+(track?' role="alert"':'')+'>'+e(words)+'</p>':'')+retry+'</div>';
   }
   /* Усе про показаний кадр — одразу під ним: слова стану, «та сама річ?» і дія. Ті самі вузли картки в продукті
      сховані (`показ.css`); сліпий перегляд читає картку цілою. */
@@ -238,7 +249,7 @@ window.createMirrorPair = function(R) {
     const кадрРечі=p=>кадриРечі(p).find(photoURL);
     const tiles=pieces.map((p,j)=>'<button type="button" data-ux="pair-piece" data-value="'+i+'|'+j+'" aria-label="'+e(p.назва||'Річ')+'"><div>'+pieceImage(j)+'</div><span>'+e(p.назва||'Річ')+'</span></button>').join('');
     const fitState=показПриміркиП(i);
-    const fitting=fitState.іде||(!testing&&(pendingBuild||freshPack===П)&&!fittingAttempts.has(c)&&!fitted&&automaticFittingCard(c));
+    const fitting=fitState.іде||(freshLooks()&&!fitted&&awaitsFitting(c,i));
     if(fitting)buildingCards.add(c);
     const picture=fittingPicture(c,i,fitted,fitting,fitState,target._card===c);
     const colors=pieces.map(x=>tone(x.hex)).filter(Boolean),worn=!!window.Rack?.nativeWorn(key);
