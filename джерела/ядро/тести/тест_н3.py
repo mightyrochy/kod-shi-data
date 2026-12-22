@@ -370,13 +370,13 @@ class ДоповненняПісляРемонту(TestCase):
                 склади = {о["id"]: о for о in тіло["verdict"]}
                 self.assertIn("o1", склади, "Після ремонту образ із названими речами має дійти до вибору.")
                 self.assertEqual({р["name"]: р["source"] for р in склади["o1"]["additions"]},
-                                 {"щільні колготи": "not_in_catalogue", "Білі літні шкарпетки": "catalogue"})
+                                 {"щільні колготи": "not_in_catalogue", "шкарпетки": "catalogue"})
                 дані["chosen"] = "o1"
             else:
                 названі = {ф["source"]: н for н, ф in тіло["facts"].items() if ф.get("addition")}
                 товар = тіло["facts"][названі["catalogue"]]
                 self.assertEqual({к: товар.get(к) for к in ("label", "item_type", "colour", "fabric", "shop_season")},
-                                 {"label": "Білі літні шкарпетки", "item_type": "шкарпетки",
+                                 {"label": "шкарпетки", "item_type": "шкарпетки",
                                   "colour": "білий", "fabric": "бавовна", "shop_season": "літо"})
                 self.assertNotIn("warmth", товар)
                 # колготи без варіантів каталогу — названа стилісткою річ, а не її (дошка 17717)

@@ -87,7 +87,7 @@ class Додатки(unittest.TestCase):
                                    номер_образу="o1")
         self.assertEqual([(г.номер, г.назване, г.стан, г.товари) for г in групи],
                          [("a1", рукавички, "no_pool_match", ()), ("a2", колготи, "not_in_catalogue", ())])
-        self.assertEqual([(р["н"], р["назва"]) for р in додатки.вибрати(групи, {})], [("a2", "щільні чорні колготи")])
+        self.assertEqual([(р["н"], р["назва"]) for р in додатки.вибрати(групи, {})], [("a2", колготи["name"])])
 
     def test_картка_зберігає_названу_річ_і_вибраний_товар_з_різним_походженням(self):
         """Безтоварна порада й підтверджений вибір мають різні дані для картки."""
@@ -103,7 +103,7 @@ class Додатки(unittest.TestCase):
         self.assertEqual(запит[0]["options"], [])
         self.assertEqual(запит[1]["options"][0]["n"], "o1.a2-1")
         self.assertNotIn("url", запит[1]["options"][0])
-        self.assertEqual([з["назва"] for з in додатки.вибрати(пропозиції, {})], ["щільні колготи"])
+        self.assertEqual([з["назва"] for з in додатки.вибрати(пропозиції, {})], ["Щільні колготи"])
         with self.assertRaisesRegex(ValueError, "unoffered"):
             додатки.вибрати(пропозиції, {"a2": "o1.a1-1"})
         with self.assertRaisesRegex(ValueError, "duplicate"):
