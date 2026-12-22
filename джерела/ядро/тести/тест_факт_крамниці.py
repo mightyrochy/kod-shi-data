@@ -1,0 +1,81 @@
+"""Параметр крамниці з назвою доходить до правила одним шляхом: фід → запис речі → Річ (Річ-запис-речі, п.8)."""
+from os.path import join
+from tempfile import TemporaryDirectory
+from unittest import TestCase
+
+import фід_каталог
+from ядро import придатність, річ
+from ядро.записи_речей import вкласти
+
+ФІД = """<yml_catalog><shop><categories><category id="1">сукня</category><category id="2">взуття</category>
+<category id="3">верхній одяг</category></categories><offers>
+<offer id="чоботи"><name>Чоботи жіночі</name><price>100</price><categoryId>2</categoryId>
+<param name="слот">взуття</param><param name="Сезон">Зима</param><param name="Матеріал підкладки">Байка</param>
+<param name="Матеріал підошви">Гума</param></offer>
+<offer id="пальто"><name>Пальто жіноче</name><price>100</price><categoryId>3</categoryId>
+<param name="слот">верхній_шар</param><param name="Утеплювач">Без утеплювача</param>
+<param name="Комір">Стійка</param><param name="Бортність">Двобортне</param></offer>
+<offer id="мовчить"><name>Пальто жіноче двобортне</name><price>100</price><categoryId>3</categoryId>
+<param name="слот">верхній_шар</param>
+<param name="опис">Двобортне пальто на синтепоні, комір-стійка, пояс, рукав реглан, ґудзики. Сезон зима.</param></offer>
+</offers></shop></yml_catalog>"""
+ВИДИ = {"чоботи": ("взуття", "boots"), "пальто": ("верхній_шар", "coat"), "мовчить": ("верхній_шар", "coat")}
+
+
+def _записи(**коди):
+    """Записи трьох речей фіду; `коди` — що каже фото, крім виду."""
+    return {ід: {"опис": "Річ", "місце": місце, "джерело_місця": "код", "крамниця": [],
+                 "код": {"kind": вид, **коди.get(ід, {})}} for ід, (місце, вид) in ВИДИ.items()}
+
+
+class ФактКрамниці(TestCase):
+    @classmethod
+    def setUpClass(cls):
+        with TemporaryDirectory() as тека:
+            шлях = join(тека, "фід.xml")
+            with open(шлях, "w", encoding="utf-8") as файл:
+                файл.write(ФІД)
+            cls.рядки = фід_каталог.прогін(шлях, [], ліміт_фото=0, кеш=join(тека, "кеш.json"))["каталог"]
+
+    def _речі(self, **коди):
+        return {р["id"]: р for р in вкласти(self.рядки, _записи(**коди))}
+
+    def test_невидиме_й_невідоме_дає_крамниця_з_назвою_параметра(self):
+        рядок = self._речі()["чоботи"]
+        код = річ.читати(рядок).код
+        self.assertEqual(код["insulation"].значення, {"filling": "fleece", "degree": "warm"})
+        self.assertEqual((код["shop_season"].значення, код["sole_material"].значення), (("winter",), "rubber"))
+        for поле in ("insulation", "shop_season", "sole_material"):
+            self.assertEqual(код[поле].джерело, "крамниця", поле)
+        self.assertEqual(рядок["мітки_речі"]["підстави_крамниці"]["insulation"], ["parameters[матеріал підкладки]"])
+        self.assertEqual(річ.читати(рядок).поля["підошва"].значення, ("rubber",))
+
+    def test_сказане_без_утеплювача_доходить_до_правила_тепла(self):
+        self.assertEqual(придатність.ступені_утеплення(річ.читати(self._речі()["пальто"])), ("none",))
+
+    def test_крамниця_й_фото_суперечать_видно_обидва_джерела(self):
+        мітки = self._речі(пальто={"collar": "lapels"})["пальто"]["мітки_речі"]
+        self.assertEqual((мітки["код"]["collar"], мітки["крамниця_каже"]["collar"]), ("lapels", "band"))
+        self.assertNotIn("collar", мітки["крамниця"])
+        самі = self._речі(пальто={"collar": "band"})["пальто"]["мітки_речі"]
+        self.assertNotIn("collar", самі.get("крамниця_каже", {}))
+
+    def test_вагання_фото_розв_язує_крамниця(self):
+        мітки = self._речі(пальто={"front_closure": {"не_певний": ["single_breasted", "double_breasted"]}})
+        мітки = мітки["пальто"]["мітки_речі"]
+        self.assertEqual(мітки["код"]["front_closure"], "double_breasted")
+        self.assertIn("front_closure", мітки["крамниця"])
+
+    def test_слова_опису_й_назви_не_факт(self):
+        рядок = self._речі()["мовчить"]
+        self.assertEqual(рядок["мітки_речі"]["код"], {"kind": "coat"})
+        self.assertEqual({к for к in рядок if к in ("бортність", "комір", "наповнювач", "пояс", "рукав", "застібка")}, set())
+
+    def test_слово_збирача_з_опису_не_факт(self):
+        from параметри_крамниці import факти
+        self.assertEqual(факти({"утеплювач": "синтепон", "утеплювач_джерело": "опис"}, "верхній_шар"), {})
+        self.assertEqual(set(факти({"утеплювач": "синтепон"}, "верхній_шар")), {"insulation"})
+
+    def test_факти_окремою_колонкою_далі_не_йдуть(self):
+        for рядок in self._речі().values():
+            self.assertNotIn("факти_крамниці", рядок)
