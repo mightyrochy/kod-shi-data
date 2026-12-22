@@ -17,7 +17,7 @@ from ядро.тести.тест_одне_вікно import ПРОФІЛЬ_ГЛ
 ПОЛОЖЕННЯ = {
     "size_fit": {"K-OUT-42", "K-SHO-13", "K-SHO-14", "K-END-02", "T6-3.6b", "T6-3.6f", "T6-3.6e"},
     "buying": {"R-USE-05", "R-USE-06", "R-USE-09", "T6-3.6d", "T6-3.6e", "T6-4.6"},
-    "wardrobe": {"R-USE-01", "R-USE-02", "R-USE-08", "T6-3.6a"},
+    "wardrobe": {"R-USE-01", "R-USE-02", "R-USE-08", "T6-3.6a", "K-PAL-17"},
     "her_colours": {"K-PAL-14", "R-CHEV-08.face", "R-CHEV-02", "R-CHEV-18"}}
 
 
@@ -122,6 +122,14 @@ class ВідповідьЗаТемою(unittest.TestCase):
         self.assertEqual(сорочка, {"name": "Моя сорочка", "place": "top", "kind": "shirt", "print": "none", "colour": "синій"})
         self.assertEqual(спідниця, {"name": "Спідниця", "place": "bottom"})
         self.assertNotIn("her_wardrobe", _питання({"topics": ["wardrobe"]})[1], "не прочитано — не порожня шафа")
+
+    def test_шафа_проти_її_палітри(self):
+        """K-PAL-17: ролі, яких у записах нема, і місце кольору — фактом; купівля цього факту не несе."""
+        факт = _питання({"topics": ["wardrobe"]}, гардероб=ШАФА)[1]["her_palette_in_wardrobe"]
+        self.assertEqual(факт["not_known"], ["palette_white"], "підтону фото не каже")
+        self.assertEqual(факт["colour_not_known"], ["Спідниця"])
+        self.assertEqual(_питання({"topics": ["wardrobe"]})[1]["her_palette_in_wardrobe"], {"not_known": ["her_clothes"]})
+        self.assertNotIn("her_palette_in_wardrobe", _питання({"topics": ["buying"]}, гардероб=ШАФА)[1])
 
     def test_чужої_теми_договір_не_приймає(self):
         from conversation_tools import ІНСТРУМЕНТИ
