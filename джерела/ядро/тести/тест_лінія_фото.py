@@ -4,10 +4,10 @@ import json
 from unittest import TestCase
 from unittest.mock import patch
 
-import оцінка_образу
 from міст_оцінка import оцінка
 from паспорт_нагоди import промпт_паспорта
 from річ_з_фото import промпт_фото, речі_з_відповіді_фото
+from ядро import оцінка_фото
 from ядро.лінія_носіння import коди_лінії
 
 
@@ -25,7 +25,7 @@ class ЛініяФото(TestCase):
         return вихід["речі"]
 
     def _суд(self, речі, **вхід):
-        with patch.object(оцінка_образу, "судити_фото", wraps=оцінка_образу.судити_фото) as суд:
+        with patch.object(оцінка_фото, "судити_фото", wraps=оцінка_фото.судити_фото) as суд:
             вихід = json.loads(оцінка({"крок": "суд", "дата": "2026-12-12", "речі": речі, **вхід}))
         суд.assert_called_once()
         return вихід, {з["item"]: з for з in суд.call_args.kwargs["носіння"]}
@@ -96,9 +96,13 @@ class ЛініяФото(TestCase):
         self.assertEqual(вихід["межа_образу"]["без_місця"], ["ф1·2"])
         self.assertEqual(вихід["межа_образу"]["уточнити"], ["ф1·2"])
         self.assertEqual(вихід["образ"], ["ф1"])
-        self.assertEqual(вихід["не_на_фото"], [])
+        self.assertEqual(вихід["нема_на_фото"], [])
         запит = json.loads(оцінка({"крок": "оцінка_промпт", "суд": вихід}))
-        self.assertNotIn("not_in_photo", json.loads(запит["промпт"]))
+        факти = json.loads(запит["промпт"])["facts"]
+        self.assertNotIn("not_in_photo", [ф.get("field") for ф in факти.values()])
+        # без місця річ зветься «річ», а не кодом «невідомо»
+        self.assertEqual(факти["f2"]["label"], "річ")
+        self.assertNotIn('"невідомо"', запит["промпт"])
 
     def test_спостереження_скидається_зі_зміною_кадру_або_носіння(self):
         речі = self._речі(dict(ВЕРХ, visible_line="exposed_wrist"), НИЗ)
