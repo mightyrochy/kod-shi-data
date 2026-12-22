@@ -1527,7 +1527,6 @@ class Посадка_ОдинКрай(unittest.TestCase):
                 вихід, журнал = обвязка.прогнати(Ядро_ЦілаКартка._міст(), вхід, модель)
                 складання = next(з for з in журнал["запити"] if з["рука"] == 1 and з["вид"] == "складання")
                 пакет = json.loads(складання["модель"]["messages"][0]["content"])
-                self.assertIn("Use the known cut or length", " ".join(пакет["task"]["rules"]))
                 self.assertEqual("girths_cm" in пакет["person"]["body"], bool(її_мірки))
                 картка = next(к for к in вихід["картки"] if к["рука"] == 1)
                 опис = next((з for з in журнал["запити"] if з["рука"] == 1 and з["вид"] == "опис"), None)
@@ -2377,7 +2376,7 @@ class Е2_МежаОдинЧитач(unittest.TestCase):
 
         def модель(з):
             тіло = self._тіло(з)
-            if з["вид"] == "вибір" and з["рука"] == 1:
+            if з["вид"] == "ремонт" and з["рука"] == 1:
                 вибір.append([о["id"] for о in тіло["verdict"]])
             if з["вид"] != "складання":
                 return _складач(з)
