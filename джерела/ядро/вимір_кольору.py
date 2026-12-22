@@ -205,10 +205,12 @@ def d_ok(lab1, lab2):
 
 def різниця_тону(lab1, lab2):
     """ΔH* — різниця тону, яку бачить око: 2·√(C₁·C₂)·sin(Δh/2). R-COL-03: тон окремою віссю L*C*h. Для безбарвного
-    (C* = 0) тону нема, різниця нуль."""
+    (C* = 0) тону нема, різниця нуль. Знак — напрям коротшої дуги від першого до другого, і через 0° теж."""
     _, C1, h1 = lch(lab1)
     _, C2, h2 = lch(lab2)
-    return 2 * math.sqrt(C1 * C2) * math.sin(math.radians(h2 - h1) / 2)
+    dh = h2 - h1
+    dh -= 360 if dh > 180 else (-360 if dh < -180 else 0)
+    return 2 * math.sqrt(C1 * C2) * math.sin(math.radians(dh) / 2)
 
 
 def різниця(lab1, lab2, kL=1):
