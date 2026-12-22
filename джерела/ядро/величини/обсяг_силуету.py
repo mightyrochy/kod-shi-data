@@ -113,7 +113,7 @@ def виміряти(речі, день, поза_каталогом=0, вдяг
             варіанти = _крій(п.річ)
             if not варіанти or any(fit in ("tight", "regular") or silhouette == "fitted"
                                    for fit, silhouette in варіанти):
-                return Вимір("немає_входу", "видиме прилягання шару")
+                return Вимір("немає_входу", "visible_line" if не_сказано else "видиме прилягання шару")
 
     адреси = tuple(dict.fromkeys((верх.ід, низ.ід)))
     факти = {"visible_line": "not_stated" if не_сказано else "none"}
