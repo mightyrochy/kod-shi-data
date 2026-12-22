@@ -84,7 +84,7 @@ class ТеплоОпису(TestCase):
             ({"warmth": "light–warm"}, "light–warm", {}),  # тепло-діапазон у запит картки не йде (#6352)
             ({"warmth": {"uncertain": ["light", "medium–warm"]}}, "light or medium–warm",
              {"warmth": {"value": "непевно", "range": ["дає мало тепла", {"min": "середній рівень тепла", "max": "тепла річ"}]}}),
-            ({"warmth": "warm", "fabric_type": "raincoat_fabric"}, "shell only, no confirmed insulating function",
+            ({"warmth": "medium", "fabric_type": "raincoat_fabric"}, "shell only, no confirmed insulating function",
              {"warmth": "захисний шар без підтвердженого тепла"}),
         )
         for код, тепло_пулу, очікувані in випадки:

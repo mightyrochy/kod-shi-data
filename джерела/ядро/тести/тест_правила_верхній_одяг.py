@@ -107,12 +107,14 @@ class ТренчЗаБудовою(unittest.TestCase):
         self.assertTrue(self._захист(fiber=None))   # «склад без вовни або не оголошений»
         self.assertTrue(self._захист(details=None))  # бавовна з поясом
         self.assertTrue(self._захист(details=None, extras=None, insulation="none"))
+        self.assertTrue(self._захист(insulation="none", warmth="medium–warm"))
 
     def test_вовна_утеплення_й_пальтова_тканина_гріють(self):
         for код in ({"fiber": [{"part": "shell", "fiber": "wool", "share": 70}]}, {"fabric_type": "coating_wool"},
                     {"insulation": {"degree": "warm"}}, {"insulation": {"degree": "light"}}, {"warmth": "warm"},
                     {"surface": "short_pile"}, {"kind": "outer_jacket"},
-                    {"fabric_type": "raincoat_fabric", "insulation": {"degree": {"не_певний": ["light", "warm"]}}}):
+                    {"fabric_type": "raincoat_fabric", "insulation": {"degree": "light"}},
+                    {"fabric_type": "raincoat_fabric", "warmth": "medium–warm"}):
             with self.subTest(код=код):
                 self.assertFalse(self._захист(**код))
 

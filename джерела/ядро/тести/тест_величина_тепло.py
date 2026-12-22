@@ -182,7 +182,7 @@ class ТеплоОбразу(unittest.TestCase):
         self.assertEqual(величина.тепло([_сукня(), _туфлі(), _пальто()], _погода("frost")).бік, "lighter")
 
     def test_плащова_оболонка_дає_те_саме_свідчення_тепла_що_й_її_відсутність(self):
-        плащ = _одяг("п", "верхній_шар", kind="coat", fabric_type="raincoat_fabric", warmth="warm")
+        плащ = _одяг("п", "верхній_шар", kind="coat", fabric_type="raincoat_fabric", warmth="medium")
         светр = _одяг("в", "верх", construction="knit", sleeve_length="wrist", warmth="warm")
         основа = [_сукня(warmth="warm"), светр, _туфлі()]
         день = _погода("frost")
@@ -197,7 +197,7 @@ class ТеплоОбразу(unittest.TestCase):
         self.assertEqual(величина.тепло([*основа, плащ], фото), величина.тепло(основа, фото))
 
     def test_та_сама_межа_для_частини_комплекту_з_вовною_або_утепленням(self):
-        плащ = {"kind": "coat", "fabric_type": "raincoat_fabric", "warmth": "warm"}
+        плащ = {"kind": "coat", "fabric_type": "raincoat_fabric", "warmth": "medium"}
         сукня = {"kind": "dress", "construction": "woven", "sleeve_length": "sleeveless", "length": "knee",
                  "warmth": "light"}
         комплект = _одяг("к", "комплект", parts=[плащ, сукня])
@@ -205,10 +205,11 @@ class ТеплоОбразу(unittest.TestCase):
         self.assertIsNone(величина.тепло_речі(_одяг("к", "комплект", parts=[плащ])))
         self.assertEqual(величина.тепло_речі(_одяг("к", "комплект")), (0.0, inf))
 
-        for виняток in ({"fiber": [{"fiber": "wool", "part": "shell", "share": 100}]},
+        # «Пальто зимове з плащівки»: тепло «warm», про утеплення запис мовчить — тепла річ не втрачає.
+        for виняток in ({}, {"fiber": [{"fiber": "wool", "part": "shell", "share": 100}]},
                         {"insulation": {"degree": "warm"}}):
             with self.subTest(виняток=виняток):
-                теплий = {**плащ, **виняток}
+                теплий = {**плащ, "warmth": "warm", **виняток}
                 self.assertEqual(величина.тепло_речі(_одяг("п", "верхній_шар", **теплий)), (0.55, 0.70))
                 self.assertEqual(величина.тепло_речі(_одяг("к", "комплект", parts=[теплий])), (0.55, 0.70))
 
