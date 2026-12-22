@@ -2659,6 +2659,16 @@ async function звіритиСлідЗбоюПоказу(){
       додатиФото?.textContent.trim() === 'Додати фото' && відкритоДодавання
       && w.eval('ЖУРНАЛ_ВИКЛИКІВ_П.length') === викликівДоФото, [примірка.textContent, відкритоДодавання]);
 
+    /* #6898: фото додано — `нема_фото` перестає бути правдою, кнопка каже те, що зробить */
+    w.eval("читатиКв = async () => new Blob(['ф'], {type:'image/jpeg'});");
+    await w.eval('оновитиФотоП()');
+    await чекатиНа(()=>примірка.querySelector('[data-ux=pair-fit]'), 'кнопка після доданого фото', 4000);
+    тест('#6898: фото додано — старого напису нема, кнопка «Приміряти образ», а не «Повторити примірку»',
+      w.eval('показПриміркиП(0).код') === '' && !/Немає фото на повний зріст/.test(примірка.textContent)
+      && примірка.querySelector('[data-ux=pair-fit]').textContent.trim() === 'Приміряти образ', примірка.textContent);
+    w.eval("читатиКв = async () => null;");
+    await w.eval('оновитиФотоП()');
+
     let відповідей503 = 0, відповідейЯдру = 0;
     w._503 = async ()=>{ відповідей503++; return new Response('busy', {status:503}); };
     w._сценаВибору = async (ім, в)=>{
@@ -5599,6 +5609,14 @@ async function звіритиРедакціюВидалення(){
     тест('ранній готовий кадр не обриває видимий малюнок',lastArt.isConnected&&!d.querySelector('.pair-result-hero .pair-fitted img'));
     await чекатиНа(()=>d.querySelector('.pair-result-hero .pair-fitted img'),'немає готового кадру');
     тест('перед появою кадру малюнок завершений',lastArt.dataset.reveal==='1');
+    w.eval(`П.картки[0].примірка={режим:'за фото'};ПОКАЗ_ПРИМІРКИ_П.set(П.картки[0],{іде:false,код:'підпис',підпис:'Підпис під кадром'});показатиПримірку(0);`);
+    await new Promise(r=>setTimeout(r,30));
+    const підКадром=d.querySelector('.pair-result-hero .pair-fitted')?.nextElementSibling;
+    тест('#6898: слова кадру, «та сама річ?» і дія — одразу під кадром',
+      !!підКадром&&/Підпис під кадром/.test(підКадром.textContent)&&/Це та сама річ/.test(підКадром.textContent)
+      &&підКадром.querySelectorAll('.ряд[data-поле="річ"] .чип').length===2
+      &&підКадром.querySelector('[data-ux=pair-fit]')?.textContent.trim()==='Приміряти на себе'
+      &&d.querySelectorAll('#річ-0').length<=1, підКадром?.textContent);
     тест('готовий кадр — перший у результаті, без звичайного фото',d.getElementById('е-образи').firstElementChild.id==='mirror-look-sides'
       &&!d.querySelector('#mirror-look-sides .pair-person-photo'));
     w.MirrorRoom.route('сценарій');await new Promise(r=>setTimeout(r,30));

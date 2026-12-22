@@ -175,7 +175,7 @@ window.createMirrorPair = function(R) {
     img.onerror=()=>settle('error');img.src=url;
     return entry.state;
   }
-  function fittingPicture(card,index,fitted,fitting,fitState,fitMessage,continuing){
+  function fittingPicture(card,index,fitted,fitting,fitState,continuing){
     const track=!testing&&buildingCards.has(card);
     const frame=track&&fitted&&!fitting?imageState(card,fitted):null;
     const art=reveal?.host;
@@ -188,13 +188,21 @@ window.createMirrorPair = function(R) {
     }
     if(fitted&&(!track||frame==='ready')){
       buildingCards.delete(card);
-      return '<div class="pair-image pair-fitted">'+image(fitted,'Приміряний образ')+'</div>';
+      return '<div class="pair-image pair-fitted">'+image(fitted,'Приміряний образ')+'</div>'+(testing?'':underFrame(card,index));
     }
-    const noPhoto=fitState.код==='нема_фото'&&!bodyPhoto();
+    const next=діяПриміркиП(index,false);
     const retry=frame==='error'?action('pair-reload-image','Спробувати ще раз',String(index),true):
-      action(noPhoto?'pair-photo':'pair-fit',noPhoto?'Додати фото':track?'Повторити примірку':'Приміряти образ',String(index),true);
+      action(next.ux,next.напис,String(index),true);
     return '<div class="pair-fitting-placeholder"><p'+(track?' role="alert"':'')+'>'+
-      e(frame==='error'?'Не вдалося відкрити зображення.':fitMessage||ШАБЛОНИ_ЗБОЮ_П.tryon_not_ready)+'</p>'+retry+'</div>';
+      e(frame==='error'?'Не вдалося відкрити зображення.':словаПриміркиП(index)||ШАБЛОНИ_ЗБОЮ_П.tryon_not_ready)+'</p>'+retry+'</div>';
+  }
+  /* Усе про показаний кадр — одразу під ним: слова стану, «та сама річ?» і дія. Ті самі вузли картки в продукті
+     сховані (`показ.css`); сліпий перегляд читає картку цілою. */
+  function underFrame(card,index){
+    const words=словаПриміркиП(index),next=діяПриміркиП(index,true);
+    return '<div class="pair-under-frame">'+(words?'<div class="статус" role="status">'+e(words)+'</div>':'')+
+      (card.примірка?.режим==='за фото'?'<div data-pair-same-piece="'+index+'"></div>':'')+
+      action(next.ux,next.напис,String(index))+'</div>';
   }
   /* Назва стоїть поруч із кадром завжди — підписом плитки чи заголовком діалогу, — тож `alt` порожній, а знімок, що не
      відкрився, каже лише «Фото недоступне». */
@@ -229,10 +237,10 @@ window.createMirrorPair = function(R) {
     const fitted=photoURL(кадрПоказуП(c)),pieces=речіДляПоказуП(c),key=cardKey(П,i);
     const кадрРечі=p=>кадриРечі(p).find(photoURL);
     const tiles=pieces.map((p,j)=>'<button type="button" data-ux="pair-piece" data-value="'+i+'|'+j+'" aria-label="'+e(p.назва||'Річ')+'"><div>'+pieceImage(j)+'</div><span>'+e(p.назва||'Річ')+'</span></button>').join('');
-    const fitState=показПриміркиП(i),fitMessage=node('прм-'+i)?.textContent||'';
+    const fitState=показПриміркиП(i);
     const fitting=fitState.іде||(!testing&&(pendingBuild||freshPack===П)&&!fittingAttempts.has(c)&&!fitted&&automaticFittingCard(c));
     if(fitting)buildingCards.add(c);
-    const picture=fittingPicture(c,i,fitted,fitting,fitState,fitMessage,target._card===c);
+    const picture=fittingPicture(c,i,fitted,fitting,fitState,target._card===c);
     const colors=pieces.map(x=>tone(x.hex)).filter(Boolean),worn=!!window.Rack?.nativeWorn(key);
     const entry=БІБЛІОТЕКА_П.плитки.find(x=>x.ід===key),group=entry&&БІБЛІОТЕКА_П.групи.find(g=>g.плитки?.some(x=>x.ід===key));
     const відмоваПродукту=!testing&&П.картки.find(card=>String(card?.рука)==='1'&&card.збій)?.збій;
@@ -281,6 +289,8 @@ window.createMirrorPair = function(R) {
     const nextArt=target.querySelector('[data-reveal-art]');
     if(carryArt&&nextArt&&oldArt!==nextArt)nextArt.replaceWith(oldArt);
     bindPiecePhotos(target,pieces);
+    const question=target.querySelector('[data-pair-same-piece]');
+    if(question)question.replaceChildren(...питанняТієїСамоїРечі(i,''));
   }
   /* Подробиці відкриті, а каталог відповідає згодом: рядок лягає лише в той самий вміст вікна (закрила й відкрила іншу —
      старий вузол уже не в документі). Каталог читається щоразу під час відкриття; нічого не пишеться. `same` — чи
