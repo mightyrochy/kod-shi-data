@@ -162,6 +162,22 @@ class СказанеВзятеНазад(TestCase):
         self.assertEqual(тексти(с), ["Her office party is on Friday.", "It is in a restaurant at 19:00."])
         self.assertEqual(не_записано, ["в ресторан на 19:00"])
 
+    def test_знятий_етап_не_вертається_її_словами(self):
+        """Жива розмова 22.12: «піду пішки» стояло й етапом дня; «пішки не йду» зняло поле й етап, а картка далі
+        показувала «піду пішки хвилин двадцять» рядком «Твоїми словами»."""
+        етапи = [{"place": "walk", "outdoors": True, "quote": "піду пішки хвилин двадцять"},
+                 {"place": "restaurant_casual", "quote": "в ресторан на 19:00"}]
+        було, збій, _ = прогнати(вона(СВЯТО), [{"текст": _в(
+            {"walk_min": _ф(20, "піду пішки хвилин двадцять")}, stages=етапи,
+            story=речення([("She will go on foot, about twenty minutes.", "walk_min", "піду пішки хвилин двадцять")]))}])
+        self.assertIsNone(збій)
+        с, збій, _, поля, не_записано = self.хід_після(
+            [_в(facts_ended=[{"fact": "walk_min", "quote": "пішки не йду"}], stages=етапи[1:],
+                story_ended=[1])], було, "і пішки не йду, подруга забере")
+        self.assertIsNone(збій)
+        self.assertNotIn("пішки_хв", поля)
+        self.assertEqual(не_записано, [])
+
     def test_нове_значення_сильніше_за_зняте(self):
         с, _, _, поля, _ = self.хід_після(
             [_в({"weekday": _ф("saturday", "на суботу")}, facts_ended=[{"fact": "weekday", "quote": "перенесли"}])],
