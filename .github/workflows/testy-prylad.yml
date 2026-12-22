@@ -15,6 +15,9 @@ on:
       - 'AGENTS.md'
       - '.claude/хуки/**'
       - '.github/workflows/testy-prylad.yml'
+      # Їх читає `тест_чернетка.py`.
+      - '.github/workflows/zbirka.yml'
+      - '.github/workflows/obhortka.yml'
 
 permissions:
   contents: read
