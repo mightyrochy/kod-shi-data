@@ -249,14 +249,18 @@ window.createMirrorPair = function(R) {
     let recent='';
     const cacheKey=АКТИВНИЙ+'/'+key+'/',saved=seenGarments;
     pieces.forEach(p=>saved.set(cacheKey+p.id,{...p,фото:кадрРечі(p),фото_усі:[]}));
-    const swap=(c.етапи?.заміни||[]).filter(x=>x.нова).at(-1);
+    /* Заміна сукні на штани додає й верх, назад — знімає: з кожного боку стільки речей, скільки змінилось. Картка,
+       збережена раніше, тримає одну нову річ (`нова`). */
+    const swap=(c.етапи?.заміни||[]).filter(x=>x.нові?.length||x.нова).at(-1);
     if(swap){
-      const old=saved.get(cacheKey+swap.ід),next=pieces.find(p=>p.id===swap.нова);
-      if(old===undefined&&String(swap.ід).includes('@')){
-        saved.set(cacheKey+swap.ід,null);
-        MirrorIndex.get(swap.ід).then(p=>{if(p){saved.set(cacheKey+swap.ід,{id:swap.ід,назва:p.name,фото:p.image,ціна:p.price});R.refresh();}}).catch(()=>{});
-      }
-      if(next&&old)recent=relation(label('Була',itemPreview(old)),'→',label('Тепер',itemPreview(next)),'pair-replacement');
+      const gone=swap.зняті||[swap.ід],came=swap.нові||[swap.нова];
+      gone.filter(id=>saved.get(cacheKey+id)===undefined&&String(id).includes('@')).forEach(id=>{
+        saved.set(cacheKey+id,null);
+        MirrorIndex.get(id).then(p=>{if(p){saved.set(cacheKey+id,{id,назва:p.name,фото:p.image,ціна:p.price});R.refresh();}}).catch(()=>{});
+      });
+      const old=gone.map(id=>saved.get(cacheKey+id)).filter(Boolean),next=pieces.filter(p=>came.includes(p.id));
+      if(next.length&&old.length)recent=relation(label(old.length>1?'Були':'Була',old.map(itemPreview).join('')),'→',
+        label('Тепер',next.map(itemPreview).join('')),'pair-replacement');
     }
     function itemPreview(p){return image(кадрРечі(p),p.назва||'Річ','pair-swap-photo')+'<strong>'+e(p.назва||'Річ')+'</strong>'+(typeof p.ціна==='number'?'<small>'+e(money(p.ціна))+'</small>':'');}
     const itemRows=pieces.map((p,j)=>{
