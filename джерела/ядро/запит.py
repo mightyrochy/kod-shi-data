@@ -1949,6 +1949,11 @@ def запит_розмови(ситуація, репліки, *, модель=
     if any(р.get("довідка") or р.get("результат") for р in репліки[від:]):
         правила.append("Use context_only and result for references, never as day requirements or new actions. "
                        "Trust result.done over intentions. Only numbered words can supply facts.")
+    речі_гардероба, без_фото = знання.речі_гардероба(ситуація)
+    if речі_гардероба:
+        тіло["her_wardrobe_items"] = речі_гардероба
+        правила.append("her_wardrobe_items are her own things she attached from her wardrobe, by the photo id in her "
+                       "message. Their records are ready. An item with has_photo false has only its record.")
     прибрала = ситуація.сказала["прибрала"]
     if прибрала.значення != НЕВІДОМО:
         тіло["removed_by_hand"] = list(прибрала.значення)
@@ -1956,8 +1961,9 @@ def запит_розмови(ситуація, репліки, *, модель=
         тіло["her_profile"] = людина
     if зведення:
         тіло["summary_of_earlier_messages"] = зведення
-    кадри = сторони_кадрів(репліки[від:], (модель or {}).get("межа_повідомлень"))
-    if без_кадру := [ід for ід in фото_розмови(репліки[від:]) if ід not in кадри]:
+    з_фото = [{**р, "фото": [ф for ф in р.get("фото") or () if ф not in без_фото]} for р in репліки[від:]]
+    кадри = сторони_кадрів(з_фото, (модель or {}).get("межа_повідомлень"))
+    if без_кадру := [ід for ід in фото_розмови(з_фото) if ід not in кадри]:
         тіло["photos_not_attached"] = без_кадру
     if результат is not None:
         тіло["tool_result"] = результат
