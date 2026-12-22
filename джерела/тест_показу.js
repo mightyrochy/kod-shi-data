@@ -4483,10 +4483,10 @@ async function звіритиРедакціюВидалення(){
              було === номериШ.length && кроки.length > 1 && плитокШ() === каталогШ.length
              && екран().querySelectorAll("strong").length === номериШ.length, [було, кроки]);
         тест("річ крамниці на екрані знайденого підписано крамницею, а не «Своя річ»",
-             [...екран().querySelectorAll(".rack-tile small")].slice(0, було).every(п => п.textContent === "fixture"), екран().textContent.slice(0, 200));
+             [...екран().querySelectorAll(".rack-tile > small")].slice(0, було).every(п => п.textContent === "fixture"), екран().textContent.slice(0, 200));
         /* екран уже відкритий давнішим пошуком: дотик під новою відповіддю показує його від початку, без шухляди поверх */
         $("mirror-work").scrollTop = 500;
-        w.Rack.showFound(останні().інструмент);
+        w.Rack.showFound(w.eval("ЧАТ_П").at(-1).інструмент);
         тест("«Відкрити знайдені речі» при відкритому екрані знайденого показує його від початку", $("mirror-work").scrollTop === 0, $("mirror-work").scrollTop);
       }
       тест("без винятків", помилки.length === 0, помилки);
