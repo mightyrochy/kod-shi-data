@@ -11040,6 +11040,14 @@
           "description": "the visible item covering the zone she wants to draw attention away from is certainly lighter, by a step of lightness, than every other visible major item, so it pulls the eye there"
          },
          {
+          "const": "brightest_item_on_goal_zone",
+          "description": "the visible item covering the zone she wants to draw attention away from is certainly the only strongly saturated major item, so its colour pulls the eye there"
+         },
+         {
+          "const": "shiniest_item_on_goal_zone",
+          "description": "the visible item lying on the zone she wants to draw attention away from has a pronounced shine and is certainly shinier than every other visible major item, so it pulls the eye there"
+         },
+         {
           "const": "legs_without_own_layer",
           "description": "the legs lack their own layer between the lower garment and the shoes on a day that needs outerwear. A closed outer layer may cover the gap"
          },
@@ -11142,6 +11150,14 @@
          {
           "const": "motif_position_unknown",
           "description": "the item record does not say where its motif lies relative to an area she wants to give less emphasis"
+         },
+         {
+          "const": "shine_on_goal_zone",
+          "description": "the item has a pronounced shine over an area she wants to give less emphasis (values: zones — her goal zone codes)"
+         },
+         {
+          "const": "shine_at_goal_zone_unknown",
+          "description": "the item record does not say how shiny the item is, or whether it lies on an area she wants to give less emphasis"
          },
          {
           "const": "low_rise_against_longer_line",

@@ -12,7 +12,7 @@ from ..барви_складу import відтінок
 from ..величини.барви_образу import гучний, її_колор_блок, протилежні
 from ..кольори_схеми import коди_кольору, колір_для_схеми
 from ..намір import прочитати as _намір
-from . import ВИБІР, СКЛАДАННЯ, Слово
+from . import ВИБІР, РЕМОНТ, СКЛАДАННЯ, Слово
 from .умови import усі
 
 
@@ -45,6 +45,10 @@ def _три_гучні(д, речі):
                for трійка in combinations(_гучні_коди(речі), 3))
 
 
+def _колор_блок(д, _речі):
+    return її_колор_блок(д)
+
+
 def _намір_уваги(д, _речі):
     задум = _намір(д.ситуація)
     return задум.тихо or задум.помітно
@@ -63,6 +67,10 @@ def _гучна_протилежна_пара(_д, речі):
           "One colour family head to toe needs two or three clearly different lightness steps and varied textures; if her "
           "contrast is high, make the steps wide.",
           _схема("tonal"), (СКЛАДАННЯ,)),
+    Слово("K-PAL-07",
+          "She asked for colour blocking: two or three clean colour families in large plain areas of roughly equal weight, "
+          "with no print; everything else stays quiet.",
+          _колор_блок, (СКЛАДАННЯ, РЕМОНТ, ВИБІР)),
     Слово("K-COMP-05",
           "Repeat the accent colour at one more separate place, or make it the single deliberate focus; avoid a lone stray "
           "accent.",
