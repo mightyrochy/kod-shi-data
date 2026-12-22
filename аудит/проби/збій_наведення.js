@@ -128,7 +128,7 @@ module.exports = function збійНаведення(вид){
     }), ф.id);
     крок('після збирання', стан);
     await стор.evaluate(() => { const е = document.getElementById('зб-статус'); if (е) е.scrollIntoView({block: 'center'}); }).catch(() => {});
-    await з.знімок('zbij_katalog_pislia', null, true, true);
+    await з.знімок('zbij_katalog_pislia', null, {тут: true, посеред: true});
     const бита = (стан.база.речі || []).some(р => Object.keys(ф.поля).every(к => JSON.stringify(р[к]) === JSON.stringify(ф.поля[к])));
     /* власник: причина в діагнозі прогону чи питання на картці; жінка: рядок відмови в статусі збирання */
     const власнику = стан.діагноз.some(р => /unreadable/.test(р)) || стан.питання.length > 0
@@ -193,20 +193,20 @@ module.exports = function збійНаведення(вид){
     await пауза(15000);
     const посеред = await екран(сир, '#сц-губи-стан');
     крок('15 с після зупинки моста', {зупинено_за_с: зупинено, ...посеред});
-    await з.знімок('zbij_pomady_1_poseredyni', null, true, true);
+    await з.знімок('zbij_pomady_1_poseredyni', null, {тут: true, посеред: true});
     const за = await чекати(сир, () => !!ПОМАДИ_ЗБІЙ_П || !!ПОМАДИ_П, null, 420000);
     const від_дотику = Math.round((Date.now() - т0) / 1000);
     const збій = await екран(стор, '#сц-губи-стан');
     крок('після сторожа виклику', {за_с: за, від_дотику_с: від_дотику, збій_помад: await стор.evaluate(() => ПОМАДИ_ЗБІЙ_П && {вид: ПОМАДИ_ЗБІЙ_П.вид,
       причина: String((ПОМАДИ_ЗБІЙ_П.причина && ПОМАДИ_ЗБІЙ_П.причина.message) || ПОМАДИ_ЗБІЙ_П.причина).slice(0, 200)}), ...збій});
-    await з.знімок('zbij_pomady_2_zbii', null, true, true);
+    await з.знімок('zbij_pomady_2_zbii', null, {тут: true, посеред: true});
     /* перемальовування: аркуш закрито й відкрито знову */
     await стор.click('#аркуш-готово').catch(() => {});
     if (!(await стор.locator('[data-редактор="ред-макіяж"]').isVisible())) await стор.click('#сц-ще').catch(() => {});
     await стор.click('[data-редактор="ред-макіяж"]').catch(() => {});
     const наново = await екран(стор, '#сц-губи-стан');
     крок('після перемальовування', наново);
-    await з.знімок('zbij_pomady_3_peremaliovano', null, true, true);
+    await з.знімок('zbij_pomady_3_peremaliovano', null, {тут: true, посеред: true});
     /* відновлення: воркер більше не закривається, той самий вибір ще раз — міст піднімається наново */
     await стор.evaluate(() => { Worker.prototype.postMessage = window.__пост_воркера; });
     await плитка(до.макіяж === 'помітний' ? 'помітний' : 'яскравий');
@@ -215,7 +215,7 @@ module.exports = function збійНаведення(вид){
     const після = await екран(стор, '#сц-губи-стан');
     const відтінків = await стор.evaluate(() => (ПОМАДИ_П && ПОМАДИ_П.сходинки || []).length);
     крок('після відновлення', {за_с: відн, відтінків, перезапусків: await стор.evaluate(() => ПЕРЕЗАПУСКІВ_ВОРКЕРА_П), ...після});
-    await з.знімок('zbij_pomady_4_vidnovleno', null, true, true);
+    await з.знімок('zbij_pomady_4_vidnovleno', null, {тут: true, посеред: true});
     await стор.click('#аркуш-готово').catch(() => {});
     const каже = т => /не порахувались/.test(т || '');
     const рахує = т => /рахуються/.test(т || '');
@@ -249,18 +249,18 @@ module.exports = function збійНаведення(вид){
     крок('до', до);
     await зламатиЧитання(стор);
     const б = await бібліотека(); const бЕ = await екран(стор, '#біб-стан');
-    await з.знімок('zbij_skhovyshche_1_biblioteka', null, true, true);
+    await з.знімок('zbij_skhovyshche_1_biblioteka', null, {тут: true, посеред: true});
     const сц = await збережені();
     await стор.setViewportSize({width: 1280, height: 900});
     await пауза(800);
     const рейка = await екран(стор, '#бік');
-    await з.знімок('zbij_skhovyshche_2_reika_1280', null, true, true);
+    await з.знімок('zbij_skhovyshche_2_reika_1280', null, {тут: true, посеред: true});
     await стор.setViewportSize({width: 390, height: 844});
     крок('збій читання', {бібліотека: б, тривога: бЕ.тривога, збережені: сц, рейка: рейка.текст, журнал: бЕ.журнал});
     await відновитиЧитання(стор);
     const після = {бібліотека: await бібліотека(), збережені: await збережені()};
     крок('після відновлення', після);
-    await з.знімок('zbij_skhovyshche_3_vidnovleno', null, true, true);
+    await з.знімок('zbij_skhovyshche_3_vidnovleno', null, {тут: true, посеред: true});
     const бТак = /не відкрил/.test(б.напис) && !/Ще порожньо/.test(б.напис);
     const сТак = сц.збій === true && /не прочитались/.test(сц.рейка + ' ' + сц.екран + ' ' + (рейка.текст || '') + ' ' + JSON.stringify(бЕ.тривога));
     const відн = після.бібліотека.плиток === до.бібліотека.плиток && до.бібліотека.плиток > 0;
@@ -330,14 +330,14 @@ module.exports = function збійНаведення(вид){
     await тягнути(0.8);
     const збій = {пам_ять: await стор.evaluate(() => ({...КАДР})), запис: await сирийЗапис(стор, 'кв', 'кадр'), ...(await екран(стор, '#збій-панель'))};
     крок('запис кадру скасовано', збій);
-    await з.знімок('zbij_kadr_1_ne_zbereglos', null, true, true);
+    await з.знімок('zbij_kadr_1_ne_zbereglos', null, {тут: true, посеред: true});
     await стор.evaluate(() => { IDBObjectStore.prototype.put = window.__пут; });
     const зрозуміло = стор.getByRole('button', {name: 'Зрозуміло', exact: true});
     if (await зрозуміло.isVisible().catch(() => false)) await зрозуміло.click();
     await тягнути(0.3);
     const після = {пам_ять: await стор.evaluate(() => ({...КАДР})), запис: await сирийЗапис(стор, 'кв', 'кадр'), ...(await екран(стор))};
     крок('після відновлення', після);
-    await з.знімок('zbij_kadr_2_vidnovleno', null, true, true);
+    await з.знімок('zbij_kadr_2_vidnovleno', null, {тут: true, посеред: true});
     await стор.click('#аркуш-готово').catch(() => {});
     const видно = збій.тривога.some(т => /Не збереглось/.test(т));
     const розійшлось = JSON.stringify(збій.запис) !== JSON.stringify(збій.пам_ять);
