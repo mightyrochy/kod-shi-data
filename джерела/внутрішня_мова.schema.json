@@ -9094,6 +9094,10 @@
           "description": "Related prints share one scale class. A soft caution."
          },
          {
+          "const": "print_family_alike",
+          "description": "Related prints differ in scale, but share the same fabric surface and the same shades. A soft caution."
+         },
+         {
           "const": "print_same_size",
           "description": "Prints share one scale class. Consider varying the scale."
          },
@@ -9411,7 +9415,7 @@
          },
          {
           "const": "volume_not_cancelled_by_volume",
-          "description": "a bulky outer layer over a wide bottom or a full dress, with no waist, closer fit or bare leg in sight: the outfit has no clear line anywhere. A calmer bottom or a shorter layer gives it one. A shape she chose on purpose can stay (values: bulk — cut, pile or filling of the layer)"
+          "description": "a bulky outer layer over a wide bottom or a full dress, with no waist, closer fit or bare leg in sight: the outfit has no clear line anywhere. A calmer bottom or a shorter layer gives it one; when the bulk is pile, so does a smoother or shorter pile. A shape she chose on purpose can stay (values: bulk — cut, pile or filling of the layer)"
          },
          {
           "const": "lower_inner_volume_or_shorten_outer",

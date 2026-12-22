@@ -2783,6 +2783,7 @@ def _опис_keep_by():
     "print_different_scale": "Visible prints differ in scale. Values follow item order.",
     "print_family_separated": "Related prints differ in scale and also in texture, value or chroma.",
     "print_family_close": "Related prints share one scale class. A soft caution.",
+    "print_family_alike": "Related prints differ in scale, but share the same fabric surface and the same shades. A soft caution.",
     "print_same_size": "Prints share one scale class. Consider varying the scale.",
     "print_several_leads": "You assigned the lead to several prints. Consider which should lead.",
     "print_power_clash": "two visible prints have no shared colour (not even a shared colour family) and no scale "
@@ -2935,7 +2936,8 @@ def _опис_keep_by():
     "other_item_lower_edge_slot": "another item in the lower-edge slot",
     "volume_not_cancelled_by_volume": "a bulky outer layer over a wide bottom or a full dress, with no waist, closer fit or "
                                       "bare leg in sight: the outfit has no clear line anywhere. A calmer bottom or a "
-                                      "shorter layer gives it one. A shape she chose on purpose can stay (values: bulk — "
+                                      "shorter layer gives it one; when the bulk is pile, so does a smoother or shorter "
+                                      "pile. A shape she chose on purpose can stay (values: bulk — "
                                       "cut, pile or filling of the layer)",
     "lower_inner_volume_or_shorten_outer": "lower the inner volume — straight or narrow jeans, a skirt that "
                                            "follows the figure — or shorten the outer layer and leave the "
