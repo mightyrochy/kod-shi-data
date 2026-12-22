@@ -1,4 +1,5 @@
 """Слова й позначки частини «матеріали й рисунки»: де правило доречне, де мовчить і де входу нема."""
+import json
 import sys
 import unittest
 from dataclasses import replace
@@ -115,6 +116,16 @@ class ПозначкаРисунка(unittest.TestCase):
         кольори = [_позначки(м_яка, self._верх(б, "tonal")) for б in ("vivid_red", "light_pink")]
         self.assertIn(["off-palette print"], кольори)
         self.assertIn([], кольори, "колір з її палітри позначки не має")
+
+    def test_тихий_рисунок_за_високого_її_контрасту(self):
+        """K-PAL-10: «internal contrast ≈ the person's contrast» — друга крайність; запис каталогу, а не вигадані поля."""
+        записи = json.loads(Path(__file__).with_name("фікстури").joinpath("правила_на_записах_v1.json").read_text("utf-8"))
+        тихий, різкий = (річ.читати(записи["речі"][н]) for н in ("горох_тихий", "зебра_різка"))
+        позначка = "print softer than her contrast"
+        контрастна = self._день("very_light", "deep")
+        self.assertIn(позначка, _позначки(контрастна, тихий))
+        self.assertNotIn(позначка, _позначки(контрастна, різкий))
+        self.assertNotIn(позначка, _позначки(self._день(), тихий))
 
     def test_мовчить(self):
         м_яка = self._день()

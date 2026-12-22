@@ -71,18 +71,18 @@ def _об_ємна_пара(д, речі):
           "One clear shape: wide over narrow, narrow over wide, straight, waisted or cocoon; mix two only to deconstruct.",
           _об_ємна_пара),
     Слово("K-SIL-03",
-          "Volume on both halves wants one line: waist, fitted piece, bare wrist, ankle or neck; record it in visible_line.",
+          "Volume on both halves wants one line: waist, fitted piece, bare wrist, ankle, neck; record it in visible_line.",
           _об_ємна_пара),
     Слово("K-MAT-02",
-          "Structured cloth holds shape (A, V, sharp waist), fluid cloth falls (column, soft waist, bias): never swap. Set "
+          "Structured cloth holds shape (A, V, sharp waist), fluid falls (column, soft waist, bias): never swap. Set "
           "material_role on the shaping piece.",
           _є(("верх", "низ", "сукня", "верхній_шар"), _поведінка), (СКЛАДАННЯ, РЕМОНТ)),
     Слово("K-SIL-10",
-          "Midi ends at the calf's narrowest, ankle bare or slim boot to the hem, never a shaft mid-calf. Mini: legs are "
-          "the focus. Maxi: add height, lift or volume.",
-          _є(("низ", "сукня"), _край_спідниці)),
+          "Midi ends at the calf's narrowest, ankle bare or slim boot to the hem, no shaft mid-calf. Mini: legs lead. Maxi: "
+          "add height, lift or volume.",
+          _є(("низ", "сукня"), _край_спідниці), (СКЛАДАННЯ, РЕМОНТ)),
     Слово("K-SIL-09",
-          "A dress or jumpsuit alone looks dressed, not styled: add a layer, structured accessory or hem-toned shoes.",
+          "A dress or jumpsuit alone is dressed, not styled: add a layer, structured accessory or hem-toned shoes.",
           є("сукня"), (СКЛАДАННЯ,)),
     Слово("K-FIT-06",
           "Oversized is a choice, not a misfit. One clearer line, such as a slim piece, a bare wrist or ankle, or a waist, can "

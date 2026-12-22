@@ -5,7 +5,7 @@ from .. import під_день, фактура
 from ..величини.схема import вхід_схеми
 from ..драбина import НОМЕР
 from ..запис import _основа
-from ..палітра_рисунка import _НА_ВИДУ_ПЛОЩІ, домінанта, колір_її, контраст_її, різкіший_за_неї
+from ..палітра_рисунка import _НА_ВИДУ_ПЛОЩІ, домінанта, колір_її, контраст_її, м_якший_за_неї, різкіший_за_неї
 from ..правила_речі import основа
 from ..рисунок import Рисунок, спостереження
 from ..річ import носії
@@ -121,23 +121,30 @@ def _різкий_рисунок(д, річ):
     return bool(рисунки) and any(різкіший_за_неї(р, _її_барви(д)[1]) == "так" for р in рисунки)
 
 
+def _тихий_рисунок(д, річ):
+    """Рисунок гучніший бодай в одному місці речі тихим її не робить."""
+    рисунки = _рисунки_на_виду(річ)
+    return bool(рисунки) and all(м_якший_за_неї(р, _її_барви(д)[1]) for р in рисунки)
+
+
 СЛОВА = (
     Слово("K-MAT-03",
           "Linen and seersucker read summer; tweed, velvet, flannel, chunky knit read cold: off season a mistake even if "
           "warm enough, except in climate-controlled rooms.", _чужа_пора,
           (СКЛАДАННЯ, РЕМОНТ, ВИБІР)),
-    Слово("K-OUT-18", "Between similar wool coats, about 60-70% wool or more is usually warmer and keeps shape better. "
-          "A hint, not a cutoff.", _два_пальта),
+    Слово("K-OUT-18",
+          "Similar wool coats: about 60-70% wool or more is usually warmer and keeps shape better. A hint, not a cutoff.",
+          _два_пальта),
     Слово("T3-17",
           "Prefer clean finish, matte or deep surface, a complex shade, simple construction; shoes and bag equally cared "
           "for. Never call a piece expensive or cheap.", _ошатний_чи_робочий),
     # K-SIL-06 з K-SYS-08, п.16: рисунок, вага аксесуара й грубість фактури — проти решти видимих деталей.
     Слово("K-SIL-06",
-          "Keep print size, bag or jewellery mass and coarse knit, pile or quilting in scale with the other details, or let "
-          "one lead on purpose.",
+          "Print size, bag or jewellery mass, coarse knit, pile, quilting: in scale together, or one leads on purpose.",
           _великі_деталі),
     Слово("K-COMP-06",
-          "A quiet look short of interest: texture first, smooth against raised, before another colour or print.", усі(_тихий_день, _гладке_й_рельєфне)),
+          "A quiet look short of interest: texture first, smooth against raised, before another colour or print.",
+          усі(_тихий_день, _гладке_й_рельєфне), (СКЛАДАННЯ,)),
     Слово("T6-3.4a", "She refused a print: for interest use two or three solid colour blocks from her palette "
           "instead, not a quieter version of that print.", _відмовилась_від_рисунка),
 )
@@ -145,4 +152,5 @@ def _різкий_рисунок(д, річ):
 ПОЗНАЧКИ = (
     Позначка("K-PAL-10", "off-palette print", _чужий_колір),
     Позначка("K-PAL-10", "print contrast above hers", _різкий_рисунок),
+    Позначка("K-PAL-10", "print softer than her contrast", _тихий_рисунок),
 )

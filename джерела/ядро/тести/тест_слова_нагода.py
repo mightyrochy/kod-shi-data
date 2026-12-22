@@ -51,7 +51,7 @@ class СловаНагоди(unittest.TestCase):
 
         складання, ремонт = слово(_день())
         self.assertEqual(складання, ремонт)
-        self.assertIn("fashion-forward one two, one of them shape or register", складання)
+        self.assertIn("fashion-forward two, one being shape or register", складання)
         self.assertEqual(слово(_день(мета="conceal")), [])
 
     def test_образ_із_джерелом_інтересу_про_нього_не_чує(self):

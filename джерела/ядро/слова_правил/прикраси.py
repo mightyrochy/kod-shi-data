@@ -72,26 +72,25 @@ _ДІЛОВА = будь(нагода("work", "job_interview"), сказала("
 СЛОВА = (
     # K-ACC-01 з K-ACC-08: «навіщо цей аксесуар». Масштаб проти решти деталей — K-SIL-06, `матеріали`.
     Слово("K-ACC-01",
-          "Jewellery, scarf or belt only for what the look lacks: face colour, waist, focus, warmth, asymmetry, weight "
-          "against a full hem. Scarf last; belt over a fitted or tucked line.",
-          є((*_ПРИКРАСИ, "пояс", "шарф")), (СКЛАДАННЯ, РЕМОНТ)),
+          "Jewellery, scarf, belt only for what is missing: face colour, waist, focus, warmth, asymmetry, weight against a "
+          "full hem. Scarf last; belt over fitted or tucked lines.",
+          є((*_ПРИКРАСИ, "пояс", "шарф")), (СКЛАДАННЯ,)),
     Слово("K-CRA-07",
-          "One or two metal tones, each repeated on buckle, bag hardware or jewellery; a stray one looks accidental.",
+          "One or two metal tones, each repeated on buckle, bag hardware or jewellery.",
           _два_тони, (СКЛАДАННЯ,)),
     Слово("K-JEW-01",
           "Necklace clearly above or below the neckline edge.",
           усі(є("кольє"), є(_ПІД_КОЛЬЄ)), (СКЛАДАННЯ, РЕМОНТ)),
     # K-ACC-12 з K-ACC-06.
     Слово("K-ACC-12",
-          "One-sided enlivens: scarf or brooch at neck, hair, shoulder, waist, wrist, bag; scarf as a top; one bold "
-          "earring.",
+          "One-sided enlivens: scarf or brooch at neck, hair, shoulder, waist, wrist, bag; scarf as top; one bold earring.",
           будь(є("шарф"), є("брошка")), (СКЛАДАННЯ, РЕМОНТ)),
     Слово("K-JEW-03",
-          "A transparent stone on a thin band looks lighter than an opaque one on a wide band.",
+          "A transparent stone on a thin band looks lighter than opaque on a wide one.",
           _камені_різні, (СКЛАДАННЯ,)),
     Слово("K-CRA-04",
           "Drop an accessory or layer that adds no warmth, cover, use or interest; if the look turns plain, swap in a "
-          "quieter one instead.",
+          "quieter one.",
           є((*_ПРИКРАСИ, "пояс", "шарф", "верхній_шар")), (РЕМОНТ,)),
     Слово("K-CRA-12",
           "A scarf's size decides the tie: 90 cm wraps the head, 70 ties at the hairline, 100 covers shoulders, narrow "

@@ -143,12 +143,12 @@ def _блиск_удень(д, річ):
           "Give one wearing gesture the pieces allow (front tuck, pushed sleeves, open collar) in worn.words; never three.",
           є(("верх", "верхній_шар"), "kind", *_ЗАПРАВЛЯЮТЬ)),
     Слово("K-VAR-01",
-          "Looks must differ in silhouette, colour idea or mood, not by a bag. Each needs one choice from her words, colouring or "
-          "goal, not neutrals plus an accent anyone gets.",
+          "Looks differ in silhouette, colour idea or mood, not by a bag. Each has one choice from her words, colouring or "
+          "goal, not just neutrals plus an accent.",
           не(тихо), (СКЛАДАННЯ,)),
     Слово("K-INT-04",
-          "A look needs interest: texture, shape, colour, craft, register, accessory or gesture; a fashion-forward one two, "
-          "one of them shape or register.",
+          "A look needs interest: texture, shape, colour, craft, register, accessory, gesture; fashion-forward two, one "
+          "being shape or register.",
           усі(не(тихо), будь(сказала("намір", *_СМІЛИВІ), _без_інтересу)), (СКЛАДАННЯ, РЕМОНТ)),
     Слово("K-COMP-07",
           "She wants a quiet look. A proven formula (one-colour column in varied texture, neutrals with one calm accent) is only "
