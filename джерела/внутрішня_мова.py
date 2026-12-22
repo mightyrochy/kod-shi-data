@@ -1388,6 +1388,12 @@ def _опис_keep_by():
                                   "the face",
     "lipstick_cooler_than_undertone": "the shade is cooler than her undertone",
     "lipstick_warmer_than_undertone": "the shade is warmer than her undertone",
+    "lipstick_brighter_than_her_palette": "the shade is more saturated than the colours of her palette, the same palette "
+                                          "her clothes are chosen from",
+    "lipstick_softer_than_her_palette": "the shade is more muted than the colours of her palette, the same palette her "
+                                        "clothes are chosen from",
+    "lipstick_tone_outside_her_palette": "her palette, the same one her clothes are chosen from, takes this colour family "
+                                         "in the other version, warmer or cooler than this shade",
     "lipstick_too_loud_for_olive_skin": "muted shades suit her olive skin, and this one is too loud",
     "lipstick_too_much_white_pigment": "on her skin this is already a statement, not a nude: too much white "
                                        "pigment",
