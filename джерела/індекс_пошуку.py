@@ -39,6 +39,7 @@ MATERIAL = ("склад_основа","матеріал","склад","~скла
 # Параметри надходять із XML жниварки, а не створюються модулями рушія.
 # У повному каталозі 23.11.2026: свотч — 619 записів, наявність — 28 012.
 ЗОВНІШНІ_ВХОДИ = {
+    "слоти_називний": "таблиця показу `прилади/експорт_показу.py` (ТАБЛИЦІ): назви місць речі, одні для сторінки й індексу",
     "свотч_hex": "param XML: магазинний свотч #rrggbb; запасний після виміряного колір_hex_фото",
     "наявність": "param XML: значення нема виключає товар; інакше зберігається тристановий available парсера",
 }
@@ -98,6 +99,16 @@ def _вид_запису(native):
         вид=вид.get("value")
     місце=мітки.get("місце")
     return назва_виду(вид,місце if isinstance(місце,str) else None) if isinstance(вид,str) else None
+
+
+def слово_виду(native, місце):
+    """Слово, яке вона читає про вид речі: вид із запису, а коли його нема — назва місця з таблиці показу
+    (`слоти_називний`); місця поза таблицею (крамниця не назвала розділу) не називаємо."""
+    прилади=str(Path(__file__).resolve().parent/"прилади")
+    if прилади not in sys.path:
+        sys.path.append(прилади)
+    from експорт_показу import ТАБЛИЦІ
+    return _вид_запису(native) or ТАБЛИЦІ["слоти_називний"].get(місце, "")
 
 
 def tags_for(offer, native, raw_slot, material):
@@ -160,7 +171,7 @@ def prepare(offer, native, blocked):
         available=False
     material=best_material(offer,native)
     harvested=text(params.get("знято"))
-    return [identifier,name,slot,original_slot,shop,price,swatch,hue,web_url(offer.get("url")),images,
+    return [identifier,name,slot,слово_виду(native,original_slot),shop,price,swatch,hue,web_url(offer.get("url")),images,
             tags_for(offer,native,original_slot,material), material, available, harvested, bool(native)]
 
 

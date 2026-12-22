@@ -4,7 +4,7 @@ import unittest
 from pathlib import Path
 
 from ядро import запит, знання, картка, пул, річ, розбір, суд
-from ядро.поняття import Збій, Ситуація, Факт
+from ядро.поняття import Збій, Ситуація
 from ядро.тести.тест_н2 import _збір
 
 
@@ -104,8 +104,8 @@ class ЧеклістАксесуарів(unittest.TestCase):
                 else:
                     self.assertEqual(дріт["checklist"]["accessories.repairable_shoes"], стан)
 
-    def test_дорога_живить_час_від_дня_але_досвід_її(self):
-        self.день = Ситуація(1, {"пішки_хв": Факт(20, "форма")})
+    def test_чекліст_не_чекає_досвіду_носіння_якого_ніхто_не_пише(self):
+        """K-END-02: чому річ не підійшла, вона каже словами заміни; в образі, який ще складають, такого входу нема."""
         дріт, _ = self._запит_і_картка(self.речі)
-        self.assertEqual(дріт["checklist"]["accessories.refusal_reason_physical"], _брак("її досвід носіння"))
+        self.assertFalse([к for к, стан in дріт["checklist"].items() if "досвід носіння" in стан.get("поле", "")])
 
