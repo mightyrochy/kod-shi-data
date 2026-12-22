@@ -2307,8 +2307,8 @@ async function звіритиГардеробУДоборі(){
     w.Rack.wardrobe = async () => { throw new Error("сховище не відкрилось"); };
     await w.eval("зібратиОбразиЯдромП()");
     тест("гардероб не прочитався — образи збираються без нього, а журнал каже чому",
-         JSON.parse(входи()).at(-1).гардероб.length === 0 && w.eval("JSON.stringify(П.діагноз)").includes("wardrobe · unread"),
-         w.eval("JSON.stringify(П.діагноз)"));
+         JSON.parse(входи()).at(-1).гардероб.length === 0 && w.eval("JSON.stringify(ЗБ.діагноз)").includes("wardrobe · unread"),
+         w.eval("JSON.stringify(ЗБ.діагноз)"));
     тест("без винятків", помилки.length === 0, помилки);
   } finally { w.close(); }
 }
