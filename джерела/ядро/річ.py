@@ -470,7 +470,7 @@ def _її_колір(р):
 def запис_фото(р):
     """Застосовує її виправлення перед судом та перед запитом до стилістки."""
     from .item_record import decode, photo_kind_if_missing
-    from .запис import зведений_вид, місця_виду
+    from .запис import НАСЛІДКИ, зведений_вид, місця_виду
 
     слот = р.get("слот")
     запис = dict(decode(р.get("мітки_речі")) or {})
@@ -485,9 +485,10 @@ def запис_фото(р):
         запис.pop("опис", None)
         for field in ("colour", "colour_name", "colour_placements", "colour_regions", "colour_evidence"):
             код.pop(field, None)
-    # «не стосується» — не факт про річ: судові й стилістці таку клітинку не передають, і в частині комплекту теж.
+    # «не стосується» — не факт про річ: судові й стилістці таку клітинку не передають, і в частині комплекту теж. Давнього
+    # слова моделі про наслідок (`запис.НАСЛІДКИ`) в частині — теж.
     if isinstance(код.get("parts"), list):
-        код["parts"] = [{п: в for п, в in ч.items() if в != НЕ_СТОСУЄТЬСЯ} if isinstance(ч, dict) else ч
+        код["parts"] = [{п: в for п, в in ч.items() if в != НЕ_СТОСУЄТЬСЯ and п not in НАСЛІДКИ} if isinstance(ч, dict) else ч
                         for ч in код["parts"]]
     запис.update(місце=слот, код={п: в for п, в in код.items() if в != НЕ_СТОСУЄТЬСЯ})
     return запис
