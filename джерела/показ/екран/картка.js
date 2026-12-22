@@ -556,6 +556,14 @@ function рендерКартку(поз){
       (видБезФото || 'card_description_without_photos') + '_failed'));
   const дія = рядокДіїВиборуКарткиП(к);
   if (дія) кт.appendChild(елЖінціП('p', 'не-вийшло', дія, 'card_choice_missing_input'));
+  /* Чого стилістка свідомо не додала й чому (`left_out` тексту картки ядра, #6720): нема речень — нема рядка. */
+  const пропущене = (к.речення_ядра?.left_out || []).map(р => р.says).filter(т => String(т || '').trim());
+  if (пропущене.length){
+    const дт = ел('details', 'розкривач'); дт.appendChild(ел('summary', null, 'Чого тут нема й чому'));
+    const сп = ел('div', 'задум');
+    пропущене.forEach(т => сп.appendChild(елЖінціП('div', null, т, 'card_statement_failed')));
+    дт.appendChild(сп); кт.appendChild(дт);
+  }
   /* збій моделі вже названо одним шаблоном — порожні рядки «Як це носити» не множать його своїм */
   if (к.збій_моделі) задум = задум.filter(р => String(р || '').trim());
   if (задум.length){

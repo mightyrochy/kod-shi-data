@@ -5196,6 +5196,15 @@
            },
            "description": "ids from looks_on_screen: the items of the looks she sees now that she asks about"
           },
+          "found_items": {
+           "type": "array",
+           "minItems": 1,
+           "items": {
+            "type": "string",
+            "minLength": 1
+           },
+           "description": "ids from found_items: the items of the search result she sees now that she asks about, e.g. which of them to buy first; send several to judge them together"
+          },
           "for_day": {
            "type": "boolean",
            "description": "true only when she asks about it for her day"
