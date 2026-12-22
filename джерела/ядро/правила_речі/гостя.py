@@ -62,7 +62,7 @@ def _біле(річ, д):
         return None
     стан = біла(річ)
     if стан is None:
-        return МОВЧИТЬ, "colour_unknown"
+        return МОВЧИТЬ, None
     return (НЕ, "white_for_a_wedding_guest") if стан and not обрала(річ, д) else (ТАК, None)
 
 

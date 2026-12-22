@@ -72,7 +72,7 @@ def _головний(наміри):
 
 def _уривки(факт):
     уривки = getattr(факт, "уривок", None) or ()
-    return [у.casefold() for у in ((уривки,) if isinstance(уривки, str) else уривки) if у]
+    return [у for у in ((уривки,) if isinstance(уривки, str) else уривки) if у]
 
 
 def _про_зону(день):

@@ -1125,8 +1125,9 @@ class ДоговірН2(TestCase):
             # Навіть у старому записі з «нормою події» відомі тільки названі нагода й роль.
             self.assertEqual(з["day"]["occasion"], {"value": "wedding", "source": "її_слова"})
             self.assertEqual(з["day"]["role"], {"value": "guest", "source": "її_слова"})
-            self.assertNotIn("K-KOH-08", текст)
             self.assertNotIn("near_white", текст)
+            # Біле на весіллі (K-KOH-08) судить лише кольори речей: у цих записах кольору нема, тож і зауваження нема.
+            self.assertNotIn("_for_a_wedding_guest", текст)
 
     def test_правило_без_входу_не_як_діюче(self):
         """Т19. Правило без входу не є вимогою: у сандалів каблука не записано (Н4: вхід речі K-SHO-16 — каблук)."""
