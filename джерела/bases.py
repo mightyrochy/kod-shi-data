@@ -55,7 +55,6 @@ import палітра_нейтраль as _ПН
 import колір_річ as _КР   # нейтраль чи колір — одне визначення (`колір_річ.нейтраль`, K-COL-06 роллю за сім'ями модуля)
 import face_contrast as KC
 import face_features as _ОБ
-import palettes as _PAL
 from ядро import її_барви
 import trace as СЛ
 
