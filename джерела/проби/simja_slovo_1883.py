@@ -9,7 +9,7 @@
 import json, os, sys, tempfile
 ТУТ = os.path.dirname(os.path.dirname(os.path.abspath(__file__))); sys.path.insert(0, ТУТ); os.chdir(ТУТ)
 import bridge as B, verify as V
-import колір_простір_перетворення as cs
+from ядро import вимір_кольору as cs
 import фід_каталог as Ф
 with open("проби/simja_slovo_1883.json", encoding="utf-8") as ф:
     з = json.load(ф)
