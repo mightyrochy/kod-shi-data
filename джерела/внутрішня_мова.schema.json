@@ -6719,7 +6719,7 @@
          },
          {
           "const": "heel_cost_on_surface",
-          "description": "relate the heel of this pair to her named surface and any supplied movement or walk duration. heel_cm is the shop's figure; heel_cm_estimate or heel_cm_range with heel_source photo is approximate. If heel_size is given, the shop measured that shoe size only. Leave comfort and the choice to her"
+          "description": "relate the heel of this pair to her named surface and any supplied movement or walk duration: a thin heel_shape (stiletto, kitten) can catch between cobblestones or sink into grass, a wide one (block, wedge, flared) stands steadier. heel_cm is the shop's figure; heel_cm_estimate or heel_cm_range with heel_source photo is approximate. If heel_size is given, the shop measured that shoe size only. Leave comfort and the choice to her"
          },
          {
           "const": "heel_cost_long_walk",
@@ -6727,11 +6727,11 @@
          },
          {
           "const": "heel_cost_long_day",
-          "description": "relate the heel of this pair to the activity named in movement. Use heel_cm as the shop's figure and any height with heel_source photo only as an estimate. If heel_size is given, the shop measured that shoe size only. Leave comfort and the choice to her"
+          "description": "relate the heel of this pair to the activity named in movement: a thin heel_shape (stiletto, kitten) gives little support, a wide one (block, wedge, flared) more. Use heel_cm as the shop's figure and any height with heel_source photo only as an estimate. If heel_size is given, the shop measured that shoe size only. Leave comfort and the choice to her"
          },
          {
           "const": "heel_cost_on_walk",
-          "description": "relate the heel of this pair to her walk, using walk_min if given. Use heel_cm as the shop's figure and any height with heel_source photo only as an estimate. If heel_size is given, the shop measured that shoe size only. Leave comfort and the choice to her"
+          "description": "relate the heel of this pair to her walk, using walk_min if given: a thin heel_shape (stiletto, kitten) gives little support, a wide one (block, wedge, flared) more. Use heel_cm as the shop's figure and any height with heel_source photo only as an estimate. If heel_size is given, the shop measured that shoe size only. Leave comfort and the choice to her"
          },
          {
           "const": "short_step_on_walk",
@@ -6772,6 +6772,10 @@
          {
           "const": "warm_socks_and_less_time_outdoors",
           "description": "the pair is her own choice and stays: warm socks if the pair has room for them, and less time standing outdoors"
+         },
+         {
+          "const": "dense_tights_or_closed_pair",
+          "description": "the pair may stay: dense tights under it and less time standing outdoors, or a closed pair"
          },
          {
           "const": "waterproof_before_wet_day",
@@ -7116,6 +7120,18 @@
          {
           "const": "lipstick_warmer_than_undertone",
           "description": "the shade is warmer than her undertone"
+         },
+         {
+          "const": "lipstick_brighter_than_her_palette",
+          "description": "the shade is more saturated than the colours of her palette, the same palette her clothes are chosen from"
+         },
+         {
+          "const": "lipstick_softer_than_her_palette",
+          "description": "the shade is more muted than the colours of her palette, the same palette her clothes are chosen from"
+         },
+         {
+          "const": "lipstick_tone_outside_her_palette",
+          "description": "her palette, the same one her clothes are chosen from, takes this colour family in the other version, warmer or cooler than this shade"
          },
          {
           "const": "lipstick_too_loud_for_olive_skin",
@@ -9071,11 +9087,11 @@
          },
          {
           "const": "print_family_close",
-          "description": "Measurements of the same kind show close scales in related prints. A soft caution."
+          "description": "Related prints share one scale class. A soft caution."
          },
          {
           "const": "print_same_size",
-          "description": "Matching measurements show equal scales. Consider varying the scale."
+          "description": "Prints share one scale class. Consider varying the scale."
          },
          {
           "const": "print_several_leads",
@@ -9091,7 +9107,7 @@
          },
          {
           "const": "print_mix_no_shared_colour",
-          "description": "a mix of prints with no shared colour falls apart into two separate items (values: scale_spread — how far the scales are spread, from 0 to 1, when measured)"
+          "description": "two visible prints share no colour, not even a colour family, and she did not name a bold intent: the mix falls apart into two separate items. Consider a shared colour thread"
          },
          {
           "const": "print_scale_ratio_not_judged",
@@ -9363,7 +9379,7 @@
          },
          {
           "const": "outer_edges_nearly_coincide",
-          "description": "the visible hem under the outer layer ends almost where the outer layer ends, which looks accidental; a clear difference either way reads as meant (values: direction — outer_longer: the outer layer can be shortened; outer_shorter: only another item helps; same_level: both end at the same body level; level — that level; gap_cm — the smallest difference by the shop's measurements)"
+          "description": "the visible hem under the outer layer ends at the same body level as the outer layer, which looks accidental; a clear difference either way reads as meant. The longer edge can be hemmed; a shorter one only another item fixes (values: level — that level; outer_can_be_shortened — no: a down, quilted, fur or shearling layer is not hemmed)"
          },
          {
           "const": "shorten_outer_or_other_outer",
@@ -10914,6 +10930,10 @@
           "description": "she chose this pair herself; in this frost a closed warm boot or ankle boot keeps feet warmer, and by its record this pair is open, of another kind or not warm (values: weather_band — the day's weather band code)"
          },
          {
+          "const": "open_shoe_in_cold",
+          "description": "by its record this pair leaves the toes or the heel open on a cold day (values: weather_band — the day's weather band code)"
+         },
+         {
           "const": "shoes_type_unknown",
           "description": "the record does not say whether these shoes are a boot or an ankle boot, which a frost day needs (values: weather_band — the day's weather band code)"
          },
@@ -11038,12 +11058,8 @@
           "description": "the possible positions of the hem include the widest point of the area she wants to give less emphasis"
          },
          {
-          "const": "outfit_visible_hems_aligned",
-          "description": "both hems are visible and their stated lengths match from the same reference point. This is a neutral observation"
-         },
-         {
           "const": "full_volume_without_visible_line",
-          "description": "both top and bottom carry volume and the reported styling shows no defined waist, closer fit or exposed narrow point. A continuous outline can be deliberate. Respect her comfort and coverage. No change is required."
+          "description": "both top and bottom carry volume and the reported styling shows no defined waist, closer fit or exposed narrow point. A continuous outline can be deliberate. Respect her comfort and coverage. No change is required (values: visible_line — none: you stated there is none; not_stated: record in worn the line that makes the volume deliberate, or none)"
          },
          {
           "const": "outfit_visible_hem_at_widest_point",
@@ -11051,7 +11067,7 @@
          },
          {
           "const": "outfit_visible_division_relative_to_midpoint",
-          "description": "the visible hem of this top divides the silhouette above or below the midpoint of her height (values: position — above or below)"
+          "description": "the break between top and bottom, the visible hem of the top or the waistband when the top is tucked in, falls above, at or below the midpoint of her height (values: position — above, even or below; an even division can read as blocky)"
          },
          {
           "const": "outfit_vertical_creases",
@@ -11059,7 +11075,7 @@
          },
          {
           "const": "outfit_open_layer_vertical_edges",
-          "description": "the open front edges of the outer layer give the outfit vertical lines"
+          "description": "the open front edges of the long outer layer give the outfit vertical lines"
          },
          {
           "const": "outfit_visible_colour_column",

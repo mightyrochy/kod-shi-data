@@ -1146,14 +1146,17 @@ def _опис_keep_by():
     "her_own_choice_kept_as_is": "what she named herself stayed in the selection as it is",
     # ── КАРТКА ОБРАЗУ: ЦІНА НОСІННЯ ЗА ЦЕЙ ВИХІД ─────────────────
     "heel_cost_on_surface": "relate the heel of this pair to her named surface and any supplied movement or walk "
-                            "duration. heel_cm is the shop's figure; heel_cm_estimate or heel_cm_range with "
-                            "heel_source photo is approximate. If heel_size is given, the shop measured that "
-                            "shoe size only. Leave comfort and the choice to her",
+                            "duration: a thin heel_shape (stiletto, kitten) can catch between cobblestones or sink into "
+                            "grass, a wide one (block, wedge, flared) stands steadier. heel_cm is the shop's figure; "
+                            "heel_cm_estimate or heel_cm_range with heel_source photo is approximate. If heel_size is "
+                            "given, the shop measured that shoe size only. Leave comfort and the choice to her",
     "heel_cost_long_walk": "the heel of this pair is a noticeable cost for the feet on a long walk",
-    "heel_cost_long_day": "relate the heel of this pair to the activity named in movement. Use heel_cm as the "
+    "heel_cost_long_day": "relate the heel of this pair to the activity named in movement: a thin heel_shape (stiletto, "
+                          "kitten) gives little support, a wide one (block, wedge, flared) more. Use heel_cm as the "
                           "shop's figure and any height with heel_source photo only as an estimate. If heel_size "
                           "is given, the shop measured that shoe size only. Leave comfort and the choice to her",
-    "heel_cost_on_walk": "relate the heel of this pair to her walk, using walk_min if given. Use heel_cm as the "
+    "heel_cost_on_walk": "relate the heel of this pair to her walk, using walk_min if given: a thin heel_shape (stiletto, "
+                         "kitten) gives little support, a wide one (block, wedge, flared) more. Use heel_cm as the "
                          "shop's figure and any height with heel_source photo only as an estimate. If heel_size "
                          "is given, the shop measured that shoe size only. Leave comfort and the choice to her",
     "short_step_on_walk": "the length and cut of this item shorten a normal step on a day she walks or moves (values: "
@@ -1179,6 +1182,8 @@ def _опис_keep_by():
     # порада без заміни. Змішані коди, з яких розщеплено нові (тут і нижче), — без емітента.
     "warm_socks_and_less_time_outdoors": "the pair is her own choice and stays: warm socks if the pair has room for them, "
                                          "and less time standing outdoors",
+    "dense_tights_or_closed_pair": "the pair may stay: dense tights under it and less time standing outdoors, or a closed "
+                                   "pair",
     "waterproof_before_wet_day": "not in this weather untreated: waterproof it beforehand, three times with full "
                                  "drying in between",
     # ── ЇЇ ВЛАСНА РІЧ: ЧИ ПІДІЙДЕ (`річ_з_фото.вердикт`) ─────────────────────
@@ -1388,6 +1393,12 @@ def _опис_keep_by():
                                   "the face",
     "lipstick_cooler_than_undertone": "the shade is cooler than her undertone",
     "lipstick_warmer_than_undertone": "the shade is warmer than her undertone",
+    "lipstick_brighter_than_her_palette": "the shade is more saturated than the colours of her palette, the same palette "
+                                          "her clothes are chosen from",
+    "lipstick_softer_than_her_palette": "the shade is more muted than the colours of her palette, the same palette her "
+                                        "clothes are chosen from",
+    "lipstick_tone_outside_her_palette": "her palette, the same one her clothes are chosen from, takes this colour family "
+                                         "in the other version, warmer or cooler than this shade",
     "lipstick_too_loud_for_olive_skin": "muted shades suit her olive skin, and this one is too loud",
     "lipstick_too_much_white_pigment": "on her skin this is already a statement, not a nude: too much white "
                                        "pigment",
@@ -2769,8 +2780,8 @@ def _опис_keep_by():
     "print_colour_echo": "Visible all-over prints share the listed shade codes.",
     "print_different_scale": "Visible prints differ in scale. Values follow item order.",
     "print_family_separated": "Related prints differ in scale and also in texture, value or chroma.",
-    "print_family_close": "Measurements of the same kind show close scales in related prints. A soft caution.",
-    "print_same_size": "Matching measurements show equal scales. Consider varying the scale.",
+    "print_family_close": "Related prints share one scale class. A soft caution.",
+    "print_same_size": "Prints share one scale class. Consider varying the scale.",
     "print_several_leads": "You assigned the lead to several prints. Consider which should lead.",
     "print_power_clash": "two visible prints have no shared colour (not even a shared colour family) and no scale "
                          "contract, and she did not name a bold intent: the prints compete instead of "
@@ -2778,9 +2789,9 @@ def _опис_keep_by():
     "print_clash_needs_anchor": "two visible prints have no shared colour and no scale contract, and she named a bold "
                                 "intent, but the outfit has no visible solid neutral item to rest the eye on: a "
                                 "deliberate print clash needs a calm solid neutral anchor",
-    "print_mix_no_shared_colour": "a mix of prints with no shared colour falls apart into two separate items "
-                                  "(values: scale_spread — how far the scales are spread, from 0 to 1, when "
-                                  "measured)",
+    "print_mix_no_shared_colour": "two visible prints share no colour, not even a colour family, and she did not "
+                                  "name a bold intent: the mix falls apart into two separate items. Consider a "
+                                  "shared colour thread",
     "print_scale_ratio_not_judged": "the code does not judge whether two prints differ enough in scale: no "
                                     "recognised source gives the ratio (values: scale_ratio — how many times the "
                                     "larger motif exceeds the smaller one, each measured relative to its own photo "
@@ -2907,11 +2918,11 @@ def _опис_keep_by():
     "shorter_outer_or_fitted_version": "a shorter outer layer, or this one fitted at the waist",
     "outer_length_share_of_height": "the outer layer's length as a share of her height (values: length_cm — "
                                     "the length, share_pct — the share as a percentage)",
-    "outer_edges_nearly_coincide": "the visible hem under the outer layer ends almost where the outer layer ends, which "
-                                   "looks accidental; a clear difference either way reads as meant (values: direction — "
-                                   "outer_longer: the outer layer can be shortened; outer_shorter: only another item "
-                                   "helps; same_level: both end at the same body level; level — that level; gap_cm — "
-                                   "the smallest difference by the shop's measurements)",
+    "outer_edges_nearly_coincide": "the visible hem under the outer layer ends at the same body level as the outer layer, "
+                                   "which looks accidental; a clear difference either way reads as meant. The longer "
+                                   "edge can be hemmed; a shorter one only another item fixes (values: level — that "
+                                   "level; outer_can_be_shortened — no: a down, quilted, fur or shearling layer is not "
+                                   "hemmed)",
     "shorten_outer_or_other_outer": "shorten the outer layer to a clean difference (this moves the pockets, "
                                     "the lapels and the fastening), or another item in the outer-layer slot",
     "change_bottom_or_other_outer": "change the skirt or the dress, since the outer layer cannot be "
@@ -3921,6 +3932,8 @@ if _спільні:
     "her_pair_cold_in_frost": "she chose this pair herself; in this frost a closed warm boot or ankle boot keeps feet "
                               "warmer, and by its record this pair is open, of another kind or not warm (values: "
                               "weather_band — the day's weather band code)",
+    "open_shoe_in_cold": "by its record this pair leaves the toes or the heel open on a cold day (values: weather_band — "
+                         "the day's weather band code)",
     "shoes_type_unknown": "the record does not say whether these shoes are a boot or an ankle boot, which a frost day "
                           "needs (values: weather_band — the day's weather band code)",
     "shoes_warmth_unknown": "the record does not say whether these shoes warm in this deep frost: neither insulation "
@@ -3990,18 +4003,19 @@ if _спільні:
                             "area she wants to give less emphasis",
     "hem_near_widest_point_of_goal_zone": "the possible positions of the hem include the widest point of the "
                                          "area she wants to give less emphasis",
-    "outfit_visible_hems_aligned": "both hems are visible and their stated lengths match from the same reference "
-                                    "point. This is a neutral observation",
     "full_volume_without_visible_line": "both top and bottom carry volume and the reported styling shows no "
                                          "defined waist, closer fit or exposed narrow point. A continuous outline "
-                                         "can be deliberate. Respect her comfort and coverage. No change is required.",
+                                         "can be deliberate. Respect her comfort and coverage. No change is required "
+                                         "(values: visible_line — none: you stated there is none; not_stated: "
+                                         "record in worn the line that makes the volume deliberate, or none)",
     "outfit_visible_hem_at_widest_point": "a visible hem in the outfit crosses the widest line of a zone she named "
                                           "as one she wants to give less emphasis (values: zones — her goal zone codes)",
-    "outfit_visible_division_relative_to_midpoint": "the visible hem of this top divides the silhouette above or "
-                                                    "below the midpoint of her height (values: position — above or "
-                                                    "below)",
+    "outfit_visible_division_relative_to_midpoint": "the break between top and bottom, the visible hem of the top or "
+                                                    "the waistband when the top is tucked in, falls above, at or "
+                                                    "below the midpoint of her height (values: position — above, "
+                                                    "even or below; an even division can read as blocky)",
     "outfit_vertical_creases": "visible pressed creases lead the eye along the trouser legs",
-    "outfit_open_layer_vertical_edges": "the open front edges of the outer layer give the outfit vertical lines",
+    "outfit_open_layer_vertical_edges": "the open front edges of the long outer layer give the outfit vertical lines",
     "outfit_visible_colour_column": "the visible top and bottom agree in hue and lightness to make a continuous "
                                     "colour column",
     "outfit_leg_line_tonal_shoes": "the shoes continue the hue and lightness of the ankle-length or longer bottom",
@@ -4292,6 +4306,7 @@ def визначення_заяв(коди):
     "outfit_styles_pull_apart": dict(recipient="stylist"),
     # Корпус не називає ремонту зіткнення рисунків (R-PRN-05 — soft), тож заява йде стилістці й вирішує вона (рішення
     # ведучої складання й суду, #6578).
+    "print_mix_no_shared_colour": dict(recipient="stylist"),
     "print_power_clash": dict(recipient="stylist"),
     "print_clash_needs_anchor": dict(recipient="stylist"),
 }
