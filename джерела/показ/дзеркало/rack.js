@@ -648,11 +648,11 @@
   }
   // Переносимо образ стилістки в ручний комплект лише після вибору й прийняття заміни.
   async function substituteNative(value){
-    const [pos,j]=value.split('|').map(Number),card=typeof П!=='undefined'&&П?.картки?.[pos];
+    const [pos,j]=value.split('|').map(Number),pack=П,card=pack?.картки?.[pos];
     if(!card?.речі?.[j]||режимЕкрана()!=='образи')return false;
     const ctx=scope(),d=await load(ctx.profile);
-    if(!current(ctx)||card!==П?.картки?.[pos]||document.documentElement.dataset.pairLooks==='blind')return false;
-    const native=речіДляПоказуП(card).map((p,i)=>slim({
+    if(!current(ctx)||pack!==П||card!==pack.картки?.[pos]||document.documentElement.dataset.pairLooks==='blind')return false;
+    const native=речіДляПоказуП(card,pack).map((p,i)=>slim({
       id:p.id||'piece-'+i,name:p.назва||'Річ',price:p.ціна,shop:p.id?.includes('@')?крамниця(p.id):'',
       slot:p.слот,owned:p.власна,image:кадриРечі(p)[0]||'',color:p.hex,url:p.урл}));
     replace={side:0,id:native[j].id,profile:ctx.profile,back:0,native,draft:JSON.stringify(d.outfit)};
