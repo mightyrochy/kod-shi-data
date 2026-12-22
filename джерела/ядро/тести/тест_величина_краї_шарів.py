@@ -19,7 +19,9 @@ _ПУНКТ = "excess.layer_hems_apart"
 _ПРАВИЛА = ("K-OUT-03", "K-OUT-04", "K-OUT-43")
 # Записані речі: зимовий пуховик, шуба з екохутра, дублянка, лляний тренч.
 ВКОРОТИТИ = {"ж-04770@bella-bicchi.com": "no", "ж-04766@honchstudio.com": "no",
-             "ж53-a7f5e7e96102bc4a3eda@theoriginals.com.ua": "no", "ж-04756@alot.com.ua": "yes"}
+             "ж53-a7f5e7e96102bc4a3eda@theoriginals.com.ua": "no", "ж-04756@alot.com.ua": "yes",
+             # пуховик, дублянка й шуба, яких запис прямо не називає (повторна звірка)
+             **dict.fromkeys(("ж-04792@feelyou.com.ua", "ж-04760@sezone.ua", "ж-05095@brenda.ua", "ж-15759@wearme.ua"), "no")}
 
 
 def _мітка(рядок, **зміни):
@@ -100,7 +102,8 @@ class КраїШарів(TestCase):
         self.assertFalse([з for з in склад.заяви_картки if з["код"] == _БЛИЗЬКО and "для_неї" in з])
         вибір = запит.запит("вибір", добір, день, {}, образи=(образ,), вироки={образ.ід: вирок})
         тіло = json.loads(вибір.модель["messages"][0]["content"])
-        self.assertIn("can be hemmed", тіло["task"]["statement_codes"][_БЛИЗЬКО])
+        for частина in ("can be hemmed", "moves the pockets, lapels and fastening"):
+            self.assertIn(частина, тіло["task"]["statement_codes"][_БЛИЗЬКО])
         знахідка, = [з for з in тіло["verdict"][0]["findings"] if з["code"] == _БЛИЗЬКО]
         self.assertEqual(знахідка["values"]["outer_can_be_shortened"], "yes")
 
@@ -169,7 +172,8 @@ class КраїШарів(TestCase):
             заяви, _ = краї_шарів.причини(речі, None, вимір=вимір)
             return краї_шарів.стани(вимір)["K-OUT-03"], [(код, ф, іди) for код, ф, іди, _ in заяви]
 
-        близько = [(_БЛИЗЬКО, {"level": "mid_calf", "outer_can_be_shortened": "yes"}, ("п", "с"))]
+        # тканини цей запис не каже, тож підшивати не радимо
+        близько = [(_БЛИЗЬКО, {"level": "mid_calf", "outer_can_be_shortened": "no"}, ("п", "с"))]
         суджено = {"стан": "суджено"}
         self.assertEqual(стан("mid_calf", "mid_calf"), (суджено, близько))
         self.assertEqual(стан("mid_calf", "mid_calf", "skirt"), (суджено, близько))

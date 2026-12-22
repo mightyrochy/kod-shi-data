@@ -155,6 +155,9 @@ class ВідповідьЗаТемою(unittest.TestCase):
         сорочка, спідниця = ({к: в for к, в in р.items() if к != "f"} for р in результат["her_wardrobe"])
         self.assertEqual(сорочка, {"name": "Моя сорочка", "place": "top", "kind": "shirt", "print": "none", "colour": "синій"})
         self.assertEqual(спідниця, {"name": "Спідниця", "place": "bottom"})
+        _, результат, _ = _питання({"topics": ["wardrobe"]}, гардероб=[{**ШАФА[0], "fit": "no", "wear": ["pilling"]}])
+        річ, = результат["her_wardrobe"]
+        self.assertEqual((річ["does_not_fit_her"], річ["wear_she_confirmed"]), (True, ["pilling"]))
         self.assertNotIn("her_wardrobe", _питання({"topics": ["wardrobe"]})[1], "не прочитано — не порожня шафа")
 
     def test_мірки_її_тіла_лише_до_одягу(self):
