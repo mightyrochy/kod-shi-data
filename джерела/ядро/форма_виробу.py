@@ -14,10 +14,11 @@ class Форма:
 
     @property
     def поведінка(self):
-        """Лише узгоджені крайні описи свідчать про певну поведінку. Форма подолу сама її не визначає."""
+        """Лише узгоджені описи свідчать про певну поведінку. Форма подолу сама її не визначає. Форму тримає і
+        жорстка, і напівжорстка річ («keeps its overall shape») з чіткими краями: K-MAT-02 каже «structured fabrics»."""
         if self.тримкість == "soft" and self.складки == "fluid":
             return "flow"
-        if self.тримкість == "rigid" and self.складки == "crisp":
+        if self.тримкість in ("semi_rigid", "rigid") and self.складки == "crisp":
             return "hold_shape"
         return None
 
