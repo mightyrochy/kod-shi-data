@@ -199,7 +199,9 @@ class СезонВзуття(unittest.TestCase):
                 названа = НазванаРіч("взуття з відкритим носком" if "toe_shape" in запис else "взуття", запис=запис)
                 день = Ситуація(1, {"смуга_погоди": Факт("frost", "форма"), "названі_речі": (названа,)})
                 вирок = під_день.судити(пара, під_день.день(день))
-                self.assertIn(("K-WEA-04", стан, None if стан == "так" else "item_failed_weather_of_day"), вирок.осі)
+                # її пара лишається, та в мороз суд радить, як іти в ній тепліше
+                self.assertIn(("K-WEA-04", стан, "her_pair_cold_in_frost" if стан == "так" else
+                               "item_failed_weather_of_day"), вирок.осі)
 
     def test_прохання_відкритого_носка_закриває_взуття_на_мороз(self):
         """Без назви товару й крамниці дозволена пара виконує її прохання й загальну вимогу дня."""
@@ -229,7 +231,7 @@ class СезонВзуття(unittest.TestCase):
                 with patch.object(вимоги, "_підходить", side_effect=AssertionError("повторна звірка")):
                     пара = добір.записи[_облік(добір)[чоботи["id"]]]
                     вісь = під_день.судити(пара, з_пулу).осі
-                    self.assertIn(("K-WEA-04", "так", None), вісь)
+                    self.assertIn(("K-WEA-04", "так", "her_pair_cold_in_frost"), вісь)
                     self.assertNotIsInstance(суд.судити(образ, день, добір, {}), Збій)
                 пропуск = розбір.прочитати(_збір(добір, сукня["id"]), "складання", добір)
                 self.assertIsInstance(пропуск, Збій)
@@ -575,6 +577,25 @@ class ВзуттяВМорозЗаТеплом(unittest.TestCase):
         self.assertEqual(придатність.причина(self._пара(warmth={"не_певний": ["medium", "warm"]},
                                                         insulation={"degree": "none"}), "deep_frost"),
                          "shoes_not_warm")
+
+    def test_її_пара_в_мороз_лишається_з_порадою(self):
+        # ж7_звичайний_день_кеди (прогін 21.12): її кеди в мороз — без жодного слова про тепло.
+        from ядро.правила_речі.погода import _сезон_і_будова
+
+        def вісь(пара, погода, її=True):
+            названа = {"source": "named_items", "name": "пара", "item_id": "пара", "her_wish": {}}
+            return _сезон_і_будова(пара, під_день.День(погода=погода, бажання=(названа,) if її else ()))
+
+        кеди = self._пара(kind="sneakers")
+        self.assertEqual(вісь(кеди, "frost"), ("так", "her_pair_cold_in_frost"))
+        self.assertEqual(вісь(кеди, "frost", її=False), ("не", "shoes_not_boots"))
+        self.assertEqual(вісь(self._пара(warmth="light"), "deep_frost"), ("так", "her_pair_cold_in_frost"))
+        # тепла пара, невідоме тепло й день без морозу поради не мають
+        for пара, погода in ((self._пара(), "frost"), (self._пара(warmth="warm"), "deep_frost"),
+                             (self._пара(), "deep_frost"), (кеди, "mild")):
+            with self.subTest(погода=погода, пара=пара.код):
+                self.assertEqual(вісь(пара, погода), ("так", None))
+
 
 class ЛегкаХусткаВХолод(unittest.TestCase):
     """K-WEA-08, тема 10: «шовкова хустка взимку під пальтом цілком носиться — вона просто не виконує теплової

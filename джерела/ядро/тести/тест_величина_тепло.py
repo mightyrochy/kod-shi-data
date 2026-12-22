@@ -313,6 +313,35 @@ class ТеплоОбразу(unittest.TestCase):
         self.assertNotIn(код, величини._причини([пальто], _погода("cold"))[0])
         self.assertNotIn(код, величини._причини([], _погода("frost"))[0])
 
+    def test_мороз_радить_шар_під_штани_яких_запис_не_засвідчує_теплими(self):
+        # ж7_мороз_без_відкритого, рука 2 (прогін 21.12): −15, штани класичні medium–warm без ступеня утеплення.
+        код = "trousers_only_layer_on_legs_in_frost"
+        def штани(**поля):
+            return _одяг("ш", "низ", **{"kind": "trousers", "construction": "woven", "length": "ankle",
+                                        "warmth": "medium–warm", **поля})
+        def каже(*речі, погода="deep_frost"):
+            return величини._причини([_пальто(warmth="warm"), *речі], _погода(погода))[0].get(код)
+
+        self.assertEqual(каже(штани()), ({"weather_band": "deep_frost"}, ("ш",)))
+        self.assertIsNotNone(каже(_одяг("ш", "сукня", kind="jumpsuit", warmth="medium"), погода="frost"))
+        self.assertIsNotNone(каже(штани(), _одяг("н", "інше", kind="socks")))
+        # запис каже про тепло сам
+        self.assertIsNone(каже(штани(warmth="warm")))
+        # утеплення комплекту — одне на всі частини
+        частини = [{"kind": "sweatshirt", "warmth": "medium"},
+                   {"kind": "trousers", "warmth": "medium"}]
+        self.assertIsNotNone(каже(_одяг("ш", "комплект", kind="set", parts=частини)))
+        self.assertIsNone(каже(_одяг("ш", "комплект", kind="set", parts=частини, insulation={"degree": "warm"})))
+        # шар під штанами вже є або може бути
+        for вид in ("tights", "underwear", "невідомо"):
+            with self.subTest(вид=вид):
+                self.assertIsNone(каже(штани(), _одяг("н", "інше", kind=вид)))
+        # не мороз, не штани
+        self.assertIsNone(каже(штани(), погода="cold"))
+        self.assertIsNone(каже(_одяг("ш", "низ", kind="skirt", warmth="medium")))
+        self.assertEqual(величини.ПРАВИЛА[код], "K-WEA-07")
+        self.assertIn(код, величина.ПІДКАЗКИ)
+
     def test_речення_картки_тепла(self):
         self.assertEqual(величини.слова("outfit_lighter_than_weather", {"weather_band": ["cold"]}),
                          "образ легший, ніж зазвичай вдягають у таку погоду")

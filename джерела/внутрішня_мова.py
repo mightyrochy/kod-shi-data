@@ -1128,6 +1128,8 @@ def _опис_keep_by():
                                        "or a textile",
     # Розщеплення змішаних кодів (Е3-заміна-з-перевіркою): суддя без пулу кандидатів не називає заміни; лишається
     # порада без заміни. Змішані коди, з яких розщеплено нові (тут і нижче), — без емітента.
+    "warm_socks_and_less_time_outdoors": "the pair is her own choice and stays: warm socks if the pair has room for them, "
+                                         "and less time standing outdoors",
     "waterproof_before_wet_day": "not in this weather untreated: waterproof it beforehand, three times with full "
                                  "drying in between",
     # ── ЇЇ ВЛАСНА РІЧ: ЧИ ПІДІЙДЕ (`річ_з_фото.вердикт`) ─────────────────────
@@ -2767,6 +2769,10 @@ def _опис_keep_by():
                                            "a layer for appearance. Each pair shows before and after: longest confirmed "
                                            "hem or sleeve, front state, or possible insulation degrees per layer. "
                                            "Null means unknown. These facts alone do not measure warmth",
+    "trousers_only_layer_on_legs_in_frost": "the trousers are the only layer on her legs in frost and their record does "
+                                            "not prove them warm: warm tights or thermal leggings fit under them, the "
+                                            "more so on a long walk. This does not prove that her legs will be cold "
+                                            "(values: weather_band — the day's weather band code)",
     "fill_power_without_fill_weight": "fill power without fill weight is no warmth measure",
     "ask_fill_weight_or_ignore_fill_power": "ask for the weight of the filling, or do not use fill power in "
                                             "the decision at all",
@@ -3865,6 +3871,9 @@ if _спільні:
                       "weather_band — the day's weather band code)",
     "shoes_not_boots": "in this frost (-8 to +2 and below) the closed outfit needs a closed boot or ankle boot, and by "
                        "its record these shoes are another kind (values: weather_band — the day's weather band code)",
+    "her_pair_cold_in_frost": "she chose this pair herself; in this frost a closed warm boot or ankle boot keeps feet "
+                              "warmer, and by its record this pair is open, of another kind or not warm (values: "
+                              "weather_band — the day's weather band code)",
     "shoes_type_unknown": "the record does not say whether these shoes are a boot or an ankle boot, which a frost day "
                           "needs (values: weather_band — the day's weather band code)",
     "shoes_warmth_unknown": "the record does not say whether these shoes warm in this deep frost: neither insulation "

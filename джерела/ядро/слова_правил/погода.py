@@ -4,6 +4,8 @@
 - K-WEA-03 — «garment L* below ~55 and fit class cling», «same colour, looser cut … first and lighter colour, same cut
   second». Число 55 корпус сам зве неперевіреним (T4), тож воно лише ставить позначку й нічого не знімає. Чи буде жінка на
   прямому сонці, у Ситуації поля нема: слово віддає це її словам, а позначка каже тільки про річ.
+- K-WEA-07 — «панчішне під штанами може зігрівати незалежно від того, чи його видно»: у мороз під штани, яких запис не
+  засвідчує теплими, — теплі колготки чи термобілизна. Свій шар ніг — не те саме, що захист застебнутого пальта.
 - K-WEA-08 — «шовкова хустка взимку під пальтом цілком носиться — вона просто не виконує теплової функції».
 - K-OUT-01 — у мороз довжину й стан верхнього шару вирішує тепло, а не пропорції; складене перевіряє `величини/тепло.py`.
 - K-OUT-16 — тепло речі не обіцяє, що тепло буде їй.
@@ -50,6 +52,10 @@ def _лише_прикраса(д, річ):
     return д.погода in ТЕПЛО_СМУГИ and прикраса_шиї(річ, д.погода)
 
 
+def _вкриває_ноги_в_холод(д, річ):
+    return д.погода in ТЕПЛО_СМУГИ and річ.слот in ("низ", "сукня", "комплект")
+
+
 def _серед(ознака):
     return lambda д, речі: any(ознака(д, р) for р in речі)
 
@@ -67,6 +73,10 @@ def _серед(ознака):
           "In the cold a light scarf or kerchief is decoration under the coat. Where her neck needs protection, choose a warm "
           "scarf.",
           _серед(_лише_прикраса), (СКЛАДАННЯ, РЕМОНТ)),
+    Слово("K-WEA-07",
+          "From hem to shoes tell her own leg layers from the cover of a closed coat. In frost, under trousers not recorded "
+          "as warm, name warm tights or thermal leggings in additions.",
+          _серед(_вкриває_ноги_в_холод), (СКЛАДАННЯ, РЕМОНТ, ВИБІР)),
     Слово("K-OUT-01",
           "In frost keep the coat closed and never shorten, open or drape it for proportions: warmth decides its length and "
           "state.",
