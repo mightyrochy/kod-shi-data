@@ -9,7 +9,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
 import портрет_вхід  # noqa: E402
 from ядро import запит, під_день, ситуація as ситуація_м, слова_правил  # noqa: E402
 from ядро.відтінки import ВІДТІНКИ  # noqa: E402
-from ядро.її_барви import вирок_вікон, вікна_ситуації  # noqa: E402
+from ядро.її_барви import вирок_вікон, вікна_ситуації, забарвлює_обличчя  # noqa: E402
 from ядро.поняття import Річ, Факт  # noqa: E402
 from ядро.слова_правил import барви  # noqa: E402
 from ядро.тести.ситуації import ситуація  # noqa: E402
@@ -83,9 +83,28 @@ class СловаБарв(unittest.TestCase):
         def позначки(день, слот):
             return запит._рядок(1, _річ(слот, чужа), {"за": None}, день)["notes"]
 
-        self.assertEqual(позначки(_день(риси=М_ЯКЕ), "верх"), ["colour outside her palette"])
+        позначка, = позначки(_день(риси=М_ЯКЕ), "верх")
+        self.assertTrue(позначка.startswith("colour outside her palette"), позначка)
         self.assertEqual(позначки(_день(риси=М_ЯКЕ), "низ"), [])
         self.assertEqual(позначки(_день(), "верх"), [])
+
+    def test_позначка_каже_як_сильно_барва_діє_на_обличчя(self):
+        """R-CHEV-13 і R-CHEV-19: насичена й однаково світла зі шкірою діє дужче, приглушена й далека світлотою — м'якше;
+        коли ознаки сперечаються, позначка лишається без напряму."""
+        день = _день(риси=М_ЯКЕ)   # глибока шкіра
+        риси = день.ситуація.риси_портрета
+        for код, дія in (("vivid_red", "дужче"), ("pale_blue", "м'якше"), ("vivid_yellow", None), ("grayish_red", None),
+                         ("black", None)):
+            with self.subTest(код):
+                self.assertEqual(забарвлює_обличчя(_річ("верх", код), риси), дія)
+        тексти = {дія: слова_правил.позначки(день, _річ("верх", next(
+            к for к in ВІДТІНКИ if вирок_вікон(_річ("верх", к), вікна_ситуації(день.ситуація)) == "ні"
+            and забарвлює_обличчя(_річ("верх", к), риси) == дія))) for дія in ("дужче", "м'якше", None)}
+        self.assertEqual(тексти, {
+            "дужче": ["colour outside her palette, tints her face more strongly"],
+            "м'якше": ["colour outside her palette, tints her face more weakly"],
+            None: ["colour outside her palette"]})
+        self.assertEqual(забарвлює_обличчя(_річ("верх", "vivid_red"), None), "дужче", "без шкіри — за насиченістю")
 
     def test_памʼять_дня_не_міняє_вироку(self):
         """Вирок на день береться з пам'яті за кольором: він той самий, що й порахований для кожної речі окремо."""
