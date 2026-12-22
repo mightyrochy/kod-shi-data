@@ -11,7 +11,7 @@ import face_contrast as _KC
 import колорит_коду as _КК
 import місце_речі as _МР
 import словник_кольору as _СК
-from колір_простір_перетворення import hx
+from ядро.вимір_кольору import hx
 from колір_простір_надійність import ДЖЕРЕЛО_ФОТО_ТИПОВЕ, reliability, надійність_контрасту, MIN_TO_EMIT
 
 _КЕШ = OrderedDict()

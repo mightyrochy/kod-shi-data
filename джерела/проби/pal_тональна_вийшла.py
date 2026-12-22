@@ -3,7 +3,7 @@
 import sys, pathlib
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent.parent))
 import палітра_для_моделі as Б
-from колір_простір_перетворення import hx, lch
+from ядро.вимір_кольору import hx, lch
 
 ціль, _ = Б.колір_слота(dict(L=[2, 18], C=[14.0, 34.0], дуга_тону=(110.0, 134.0)))
 L, C, h = lch(hx(ціль))

@@ -201,7 +201,9 @@ window.createMirrorPair = function(R) {
   function bindPiecePhotos(root,pieces,card,named=true){
     root.querySelectorAll('[data-pair-piece-photo]').forEach(img=>{
       const p=pieces[Number(img.dataset.pairPiecePhoto)];if(!p)return;
-      підставитиКадрПлитки(img,p);
+      if(named){підставитиКадрПлитки(img,p);return;}
+      // Поки кадр вантажиться, місце порожнє; напис стає окремим рядком лише коли ряд кадрів вичерпано.
+      підставитиКадр(img,p,()=>{const none=document.createElement('div');none.textContent='Фото недоступне';img.replaceWith(none);});
     });
   }
   /* Назва речі в рядку діалогу вже є в його заголовку: з розмітки картки лишаються ціна, крамниця й пояснення; посилання
@@ -273,6 +275,19 @@ window.createMirrorPair = function(R) {
     const nextArt=target.querySelector('[data-reveal-art]');
     if(carryArt&&nextArt&&oldArt!==nextArt)nextArt.replaceWith(oldArt);
     bindPiecePhotos(target,pieces,c);
+  }
+  /* Подробиці відкриті, а каталог відповідає згодом: рядок лягає лише в той самий вміст вікна (закрила й відкрила іншу —
+     старий вузол уже не в документі). Каталог читається щоразу під час відкриття; в образ нічого не пишеться. */
+  function stockNote(p){
+    if(!купівельна(p))return;
+    const detail=node('mirror-sheet-content').firstElementChild;
+    MirrorIndex.get(p.id).then(x=>{
+      // Без `id===` індекс віддав би за базовим ідом чужий варіант тієї самої пропозиції.
+      if(!detail.isConnected||x?.id!==p.id||x.available!==false)return;
+      const line=document.createElement('div'),text=document.createElement('small');
+      text.textContent='За даними крамниці, зараз нема';line.append(text);
+      detail.insertBefore(line,detail.querySelector(':scope>.pair-inline'));
+    }).catch(err=>збійЖінціП(null,'piece_stock_unknown',err));
   }
   function showProduct(){
     testing=false;R.route('образи');
@@ -402,7 +417,7 @@ window.createMirrorPair = function(R) {
     'pair-reload-image':value=>{const c=П?.картки?.[Number(value)];if(c){decodedImages.delete(c);R.refresh();}},
     'pair-without-fitting':value=>{const c=П?.картки?.[Number(value)];if(c){withoutFitting.add(c);R.refresh();node('mirror-look-sides')?.querySelector('.pair-outfit-grid')?.scrollIntoView?.({block:'nearest'});}},
     'pair-fit':value=>{const i=Number(value),card=П?.картки?.[i];if(card){withoutFitting.delete(card);void приміряти(i);}},
-    'pair-piece':value=>{const [i,j]=value.split('|').map(Number),host=node('mirror-look-sides'),p=host._pieces?.[j],html=host._itemDetails?.[j];if(П?.картки?.[i]!==host._card||!p||!html)return;R.dialog(p.назва||'Річ','<div class="pair-piece-detail">'+html+'</div>');bindPiecePhotos(node('mirror-sheet-content'),host._pieces,host._card,false);},
+    'pair-piece':value=>{const [i,j]=value.split('|').map(Number),host=node('mirror-look-sides'),p=host._pieces?.[j],html=host._itemDetails?.[j];if(П?.картки?.[i]!==host._card||!p||!html)return;R.dialog(p.назва||'Річ','<div class="pair-piece-detail">'+html+'</div>');bindPiecePhotos(node('mirror-sheet-content'),host._pieces,host._card,false);stockNote(p);},
     'pair-native-replace':value=>{
       R.close();const [i,j]=value.split('|').map(Number),host=node('mirror-look-sides'),p=host._pieces?.[j];
       if(!p||П?.картки?.[i]!==host._card)return;

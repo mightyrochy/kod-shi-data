@@ -14,7 +14,7 @@
 import ast, collections, os, re, sys
 ТУТ = os.path.dirname(os.path.dirname(os.path.abspath(__file__))); sys.path.insert(0, ТУТ); os.chdir(ТУТ)
 import фід_розбір as FR, фід_збагачення as FZ, verify as V
-import колір_простір_перетворення as CS
+from ядро import вимір_кольору as CS
 import фід_каталог
 from ядро import вжиток_кольору as ВК
 from фід_власник_кадру import запис as _власник
