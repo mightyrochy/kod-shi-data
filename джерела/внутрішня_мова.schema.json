@@ -8339,7 +8339,7 @@
          },
          {
           "const": "outfit_saturated_hues_over_two",
-          "description": "three or more visible items or set parts carry a strongly saturated colour, each of a different hue for certain, accessories included; a repeat of one hue counts once (values: families — colour family codes, one per hue). Repair: for an item named, items for the same place that surely remove it, each already tried in this outfit; taking one is your choice"
+          "description": "three or more visible items carry a strongly saturated colour, accessories included; a repeated colour counts again, a set in one colour counts once (values: families — colour family codes, one per item). Repair: for an item named, items for the same place that surely remove it, each already tried in this outfit; taking one is your choice"
          },
          {
           "const": "scheme_accent_colour_absent",
@@ -8351,7 +8351,7 @@
          },
          {
           "const": "large_items_share_tone",
-          "description": "the visible large items of different hues share one tone: equally light and equally saturated by their recorded colour names (values: families — colour family codes; lightness — light, medium or deep; saturation — vivid, medium or muted). A support: it holds different hues together. Its absence is no fault"
+          "description": "the visible large items of different hues share one tone: nearly equally light and equally saturated by their recorded colours (values: families — colour family codes). A support: it holds different hues together. Its absence is no fault"
          },
          {
           "const": "large_items_light_dark_step",
@@ -8447,7 +8447,7 @@
          },
          {
           "const": "accessories_share_shade",
-          "description": "these visible accessories are linked by a shared shade code (values: shade — the recorded colour range). Its role in the outfit is open"
+          "description": "these visible accessories are linked by one colour (values: shade — the recorded colour range; match — same: that shade on each, close: a neighbouring shade on some). Its role in the outfit is open"
          },
          {
           "const": "accessory_echoes_accent",
@@ -9075,7 +9075,7 @@
          },
          {
           "const": "print_colour_echo",
-          "description": "Visible all-over prints share the listed shade codes."
+          "description": "Visible all-over prints share a colour, the same or nearly so: the listed shade codes."
          },
          {
           "const": "print_different_scale",
