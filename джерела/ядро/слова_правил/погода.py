@@ -13,8 +13,8 @@
 - K-OUT-20 — плащова оболонка захищає, а не гріє: «теплий шар під неї або тепле пальто». Котре з двох, вирішує той
   самий перелік, за яким читач і суд приймають склад (`Виконання.групи`): тренч закриває верхній шар дня, лише коли він її
   власний чи названий нею або теплого верхнього в пулі нема. Інакше склад із самим тренчем відхилять, і слово радить пальто.
-- K-OUT-24 — «шкіра стримує вітер, а утеплювач гріє». Ознаки вітрозахисту запис ще не має (#6473), тож правило доходить
-  словом і лише тоді, коли вона сказала про сильний вітер у холод."""
+- K-OUT-24 — «у дублянки шкіра стримує вітер, а утеплювач гріє»: слово — лише про дублянку, за сильного вітру в холод, і
+  без обіцянки захисту від дощу чи мокрого снігу, якого тип речі не засвідчує."""
 from ..відтінки import ВІДТІНКИ
 from ..місце_речі import СЛОТИ
 from ..правила_речі.погода import прикраса_шиї
@@ -37,11 +37,13 @@ def _світлота(річ):
 
 def _сонце_можливе(д):
     """Спека, і вона сказала про пряме сонце або не сказала, що сонця не буде: затінок на кожному денному етапі надворі чи
-    надворі лише ввечері й уночі. Частини дня не сказала — сонце можливе."""
-    if д.погода != "hot":
+    надворі лише ввечері й уночі. Частини дня не сказала — сонце можливе. У тепло сонця не припускаємо: лише її слово."""
+    if д.погода not in ("hot", "warm"):
         return False
     етапи = д.ситуація.сказала["етапи"] if д.ситуація is not None else ()
     етапи = етапи if isinstance(етапи, tuple) else ()
+    if д.погода == "warm":
+        return any(е.сонце == "direct_sun" and е.надворі is not False for е in етапи)
     надворі = [е for е in етапи if е.надворі is not False]
     return (not надворі or any(е.сонце == "direct_sun" for е in етапи)
             or any(е.частина_дня not in ("evening", "night") and е.сонце != "shade" for е in надворі))
@@ -68,9 +70,12 @@ def _оболонка(д, річ):
 
 
 def _закриває_верхній(д, річ):
-    """Чи приймуть цього дня склад, де ця річ — єдиний верхній шар. Без пулу цього не знаємо — ні."""
+    """Чи приймуть цього дня склад, де ця річ — єдиний верхній шар; у холод — поверх теплого шару.
+    Без пулу цього не знаємо — ні."""
     if д.виконання is None:
         return False
+    if д.виконання.плащ_над_теплим:
+        return True
     групи = д.виконання.групи.get(СЛОТИ["верхній_шар"], ())
     return not групи or any(річ.ід in група for група in групи)
 
@@ -97,15 +102,14 @@ def _серед(ознака):
           "same dark colour in a looser cut, or a lighter colour in the close cut.",
           _серед(_гріє_на_сонці)),
     Слово("K-WEA-08",
-          "In the cold a light scarf or kerchief is decoration under the coat. Where her neck needs protection, choose a warm "
-          "scarf.",
+          "In the cold a light scarf only decorates, under the coat; where her neck needs cover, choose a warm one.",
           _серед(_лише_прикраса), (СКЛАДАННЯ, РЕМОНТ)),
     Слово("K-WEA-07",
-          "Tell her own leg layers from the cover of a closed coat. In frost, under trousers not recorded as warm, "
-          "name warm tights or thermal leggings in additions.",
+          "A closed coat is not a leg layer: in frost, under trousers not recorded as warm, name warm tights or thermal "
+          "leggings in additions.",
           _серед(_вкриває_ноги_в_холод), (СКЛАДАННЯ, РЕМОНТ, ВИБІР)),
     Слово("K-OUT-01",
-          "In frost warmth, not proportion, sets coat length; keep it closed.",
+          "In frost warmth, not proportion, sets coat length; keep it closed, and do not call an oversized coat warmer.",
           усі(_МОРОЗ, є("верхній_шар")), (СКЛАДАННЯ,)),
     Слово("K-OUT-16",
           "Say what each layer adds. Never promise that she will be warm or name a temperature a piece is good for.",
@@ -116,11 +120,11 @@ def _серед(ознака):
           "coat.",
           _оболонка_не_закриває, (СКЛАДАННЯ,)),
     Слово("K-OUT-20.under",
-          "The trench or raincoat may be the outer layer today, but it blocks rain and wind and does not warm: put a warm "
-          "layer beneath it.",
+          "The trench or raincoat may be the outer layer today, but it blocks rain and wind and does not warm: put a layer "
+          "whose row says warm beneath it.",
           _оболонка_закриває, (СКЛАДАННЯ, РЕМОНТ)),
     Слово("K-OUT-24",
-          "In strong wind a dense outer shell stops the wind and the filling warms; thickness alone does not protect. Only the "
-          "shop's own words prove a windproof shell.",
-          усі(погода(*ТЕПЛО_СМУГИ), сказала("смуга_вітру", "strong"), є("верхній_шар"))),
+          "A shearling suits this wind: its leather side stops the wind, its wool warms; do not promise it keeps rain or wet "
+          "snow out.",
+          усі(погода(*ТЕПЛО_СМУГИ), сказала("смуга_вітру", "strong"), є("верхній_шар", "material", "shearling"))),
 )

@@ -342,6 +342,7 @@
      "items": {
       "type": "string",
       "enum": [
+       "strapless",
        "straps",
        "sleeveless",
        "shoulder",
@@ -1179,6 +1180,7 @@
      "enum": [
       "home",
       "park",
+      "beach",
       "walk",
       "playground",
       "cafe",
@@ -3698,6 +3700,7 @@
          "enum": [
           "home",
           "park",
+          "beach",
           "walk",
           "playground",
           "cafe",
@@ -5240,10 +5243,11 @@
              "size_fit",
              "buying",
              "wardrobe",
-             "her_colours"
+             "her_colours",
+             "fashion"
             ]
            },
-           "description": "only when she asks about it, not for how an item suits her: size_fit (sizes, fit, alteration, what pinches or slips); buying (whether to buy, worth its price, how long it lasts, shopping); wardrobe (her own clothes: where to start, what lies unworn, what is missing); her_colours (colours to avoid, colour by her face, lipstick, too bright or noticeable)"
+           "description": "only when she asks about it, not for how an item suits her: size_fit (sizes, fit, alteration, what pinches or slips); buying (whether to buy, worth its price, how long it lasts, shopping); wardrobe (her own clothes: where to start, what lies unworn, what is missing); her_colours (colours to avoid, colour by her face, lipstick, too bright or noticeable); fashion (what is in or out of fashion now, not her age)"
           }
          }
         }
@@ -5269,7 +5273,6 @@
             "bag",
             "balaclava",
             "bangle",
-            "baseball_cap",
             "beads",
             "beanie",
             "belt",
@@ -5285,7 +5288,6 @@
             "cardigan",
             "chain",
             "chain_belt",
-            "chelsea",
             "clogs",
             "clutch",
             "coat",
@@ -5296,9 +5298,7 @@
             "detachable_collar",
             "dress",
             "drops",
-            "flat_cap",
             "flip_flops",
-            "fur_coat",
             "glasses",
             "gloves",
             "hair_clip",
@@ -5308,36 +5308,24 @@
             "hairpin",
             "hat",
             "headband",
-            "heeled_ankle_boots",
-            "heeled_sandals",
-            "hoodie",
             "hoops",
             "jacket",
-            "jeans",
             "jumpsuit",
             "kerchief",
             "kimono",
             "lace_ups",
-            "leggings",
             "loafers",
-            "longsleeve",
             "moccasins",
             "mules",
             "outer_jacket",
-            "over_knee_boots",
             "pendant",
             "plimsolls",
             "pocket_square",
-            "polo",
-            "puffer",
             "pullover",
-            "pumps",
             "ring",
             "sandals",
             "scarf",
             "set",
-            "sheath",
-            "sheepskin_coat",
             "shirt",
             "shoes",
             "shorts",
@@ -5346,26 +5334,49 @@
             "snood",
             "socks",
             "studs",
-            "suit",
-            "sweatshirt",
             "swimsuit",
             "t_shirt",
             "tie",
             "tie_belt",
             "tights",
             "top",
-            "trench",
             "triangle_scarf",
             "trousers",
             "turban",
-            "turtleneck",
-            "uggs",
             "underwear",
             "vest",
-            "watch",
-            "wrap_scarf"
+            "watch"
            ],
-           "description": "Garment or accessory kind or a specific nickname from the record."
+           "description": "Garment or accessory kind."
+          },
+          "exact_type": {
+           "type": "string",
+           "enum": [
+            "baseball_cap",
+            "chelsea",
+            "flat_cap",
+            "fur_coat",
+            "heeled_ankle_boots",
+            "heeled_sandals",
+            "hoodie",
+            "jeans",
+            "leggings",
+            "longsleeve",
+            "over_knee_boots",
+            "polo",
+            "puffer",
+            "pumps",
+            "sheath",
+            "sheepskin_coat",
+            "suit",
+            "sweatshirt",
+            "trench",
+            "turtleneck",
+            "uggs",
+            "wrap_scarf",
+            "other"
+           ],
+           "description": "Narrower type she names; other: no code for it."
           },
           "colour": {
            "type": "string",
@@ -5650,7 +5661,7 @@
             "yellowish_gray",
             "yellowish_white"
            ],
-           "description": "Main colour: a colour family or a precise shade code from the record."
+           "description": "Main colour: a family or a shade."
           },
           "length": {
            "type": "string",
@@ -6238,6 +6249,10 @@
           "description": "the accent is muted because the base is already a strong colour of a far family: only one of the two may be loud"
          },
          {
+          "const": "palette_accent_calmer_than_base",
+          "description": "the accent is calmer because the base is already a vivid colour: only one colour of a palette may be loud"
+         },
+         {
           "const": "palette_saturation_from_clarity",
           "description": "the accent is as saturated as the colours of her own features"
          },
@@ -6719,7 +6734,7 @@
          },
          {
           "const": "heel_cost_on_surface",
-          "description": "relate the heel of this pair to her named surface and any supplied movement or walk duration: a thin heel_shape (stiletto, kitten) can catch between cobblestones or sink into grass, a wide one (block, wedge, flared) stands steadier. heel_cm is the shop's figure; heel_cm_estimate or heel_cm_range with heel_source photo is approximate. If heel_size is given, the shop measured that shoe size only. Leave comfort and the choice to her"
+          "description": "relate the heel of this pair to her named surface, any supplied movement, walk_min and duration_hours of the event: a thin heel_shape (stiletto, kitten) can catch between cobblestones or sink into grass, a wide one (block, wedge, flared) stands steadier. heel_cm is the shop's figure; heel_cm_estimate or heel_cm_range with heel_source photo is approximate. If heel_size is given, the shop measured that shoe size only. Leave comfort and the choice to her"
          },
          {
           "const": "heel_cost_long_walk",
@@ -6727,19 +6742,19 @@
          },
          {
           "const": "heel_cost_long_day",
-          "description": "relate the heel of this pair to the activity named in movement: a thin heel_shape (stiletto, kitten) gives little support, a wide one (block, wedge, flared) more. Use heel_cm as the shop's figure and any height with heel_source photo only as an estimate. If heel_size is given, the shop measured that shoe size only. Leave comfort and the choice to her"
+          "description": "relate the heel of this pair to the activity named in movement and duration_hours of the event, if given: a thin heel_shape (stiletto, kitten) gives little support, a wide one (block, wedge, flared) more. Use heel_cm as the shop's figure and any height with heel_source photo only as an estimate. If heel_size is given, the shop measured that shoe size only. Leave comfort and the choice to her"
          },
          {
           "const": "heel_cost_on_walk",
-          "description": "relate the heel of this pair to her walk, using walk_min if given: a thin heel_shape (stiletto, kitten) gives little support, a wide one (block, wedge, flared) more. Use heel_cm as the shop's figure and any height with heel_source photo only as an estimate. If heel_size is given, the shop measured that shoe size only. Leave comfort and the choice to her"
+          "description": "relate the heel of this pair to her walk, using walk_min and duration_hours if given: a thin heel_shape (stiletto, kitten) gives little support, a wide one (block, wedge, flared) more. Use heel_cm as the shop's figure and any height with heel_source photo only as an estimate. If heel_size is given, the shop measured that shoe size only. Leave comfort and the choice to her"
          },
          {
           "const": "short_step_on_walk",
-          "description": "the length and cut of this item shorten a normal step on a day she walks or moves (values: walk_min). Leave comfort and the choice to her"
+          "description": "the length and cut of this item shorten a normal step on a day she walks or moves (values: walk_min, duration_hours). Leave comfort and the choice to her"
          },
          {
           "const": "may_slip_on_walk",
-          "description": "only the fit holds this item in place, so it may slip on a day she walks or moves (values: walk_min). Leave comfort and the choice to her"
+          "description": "only the fit holds this item in place, so it may slip on a day she walks or moves (values: walk_min, duration_hours). Leave comfort and the choice to her"
          },
          {
           "const": "not_a_ban_her_choice",
@@ -6935,15 +6950,15 @@
          },
          {
           "const": "catalogue_variants_found",
-          "description": "the catalogue has items that match every code of her description and her price limit; each is shown with the code's judgement for her (values: count — how many; asked — the codes of her description)"
+          "description": "the items have everything she asked for (values: count — how many there are; asked — her request as the search received it)"
+         },
+         {
+          "const": "catalogue_closest_found",
+          "description": "no item is recorded as having everything she asked for; closest lists real shop items of that kind, the closest first (values: asked — her request as the search received it; per item: differs — what she asked for and this item does not have; not_stated — what its record does not say)"
          },
          {
           "const": "catalogue_has_none",
-          "description": "the search found no item that matches every code of her description and her price limit; nothing similar is offered in its place (values: asked — the codes of her description)"
-         },
-         {
-          "const": "catalogue_records_without_code",
-          "description": "some catalogue items of this kind do not state a feature she asked for, so the code cannot tell whether they match and does not show them; the catalogue does not say they lack it (search.not_stated: those features)"
+          "description": "the catalogue has no item of this kind that her refusals allow (values: asked — her request as the search received it; of_kind — how many items of this kind there are)"
          },
          {
           "const": "her_item_in_every_look",
@@ -8335,11 +8350,11 @@
          },
          {
           "const": "outfit_value_scattered",
-          "description": "at least four visible major colour surfaces are known to stand on separate lightness steps, with a difference of at least 10 on the L* scale between every pair in each confirmed group of four. Separate garments sold together count as separate surfaces and have one item address. The lightness reads as noise (values: none). Repair: for an item named, items for the same place that surely remove it, each already tried in this outfit; taking one is your choice"
+          "description": "at least four visible garments, shoes or bag stand on separate lightness levels, typical lightness at least 10 apart on the L* scale between every pair. Two or three levels are enough; more reads as noise (values: none). Separate garments sold together count separately and have one item address. This is advice: keep it if meant. Repair: for an item named, items for the same place that surely remove it, each already tried in this outfit; taking one is your choice"
          },
          {
           "const": "outfit_saturated_hues_over_two",
-          "description": "three or more visible items or set parts carry a strongly saturated colour, each of a different hue for certain, accessories included; a repeat of one hue counts once (values: families — colour family codes, one per hue). Repair: for an item named, items for the same place that surely remove it, each already tried in this outfit; taking one is your choice"
+          "description": "three or more visible items carry a strongly saturated colour, accessories included; a repeated colour counts again, a set in one colour counts once (values: families — colour family codes, one per item). Repair: for an item named, items for the same place that surely remove it, each already tried in this outfit; taking one is your choice"
          },
          {
           "const": "scheme_accent_colour_absent",
@@ -8351,7 +8366,7 @@
          },
          {
           "const": "large_items_share_tone",
-          "description": "the visible large items of different hues share one tone: equally light and equally saturated by their recorded colour names (values: families — colour family codes; lightness — light, medium or deep; saturation — vivid, medium or muted). A support: it holds different hues together. Its absence is no fault"
+          "description": "the visible large items of different hues share one tone: nearly equally light and equally saturated by their recorded colours (values: families — colour family codes). A support: it holds different hues together. Its absence is no fault"
          },
          {
           "const": "large_items_light_dark_step",
@@ -8360,6 +8375,10 @@
          {
           "const": "scheme_colour_roles",
           "description": "how the outfit shares out the accent colour of the day's scheme (values: accent — small: the accent sits only on small items while every visible large item is mainly another colour, so base and accent keep their roles, a support; dominant: every visible large item is mainly the accent colour, so it reads as the base and the outfit has no small accent, a fact to weigh, nothing to repair)"
+         },
+         {
+          "const": "outfit_colour_families_over_three",
+          "description": "the visible colours that are not neutral belong to more than three colour families (values: families — their codes); up to three read as one palette. A soft convention, not a fault: keep it if the mix is meant"
          },
          {
           "const": "outfit_saturation_split",
@@ -8447,7 +8466,7 @@
          },
          {
           "const": "accessories_share_shade",
-          "description": "these visible accessories are linked by a shared shade code (values: shade — the recorded colour range). Its role in the outfit is open"
+          "description": "these visible accessories are linked by one colour (values: shade — the recorded colour range; match — same: that shade on each, close: a neighbouring shade on some). Its role in the outfit is open"
          },
          {
           "const": "accessory_echoes_accent",
@@ -8791,11 +8810,15 @@
          },
          {
           "const": "outfit_costume_one_genre",
-          "description": "every item of the outfit declares the same genre reference, so the outfit reads as a costume: a genre is quoted by one item on a calm base, not worn as a uniform (values: genres — the register codes every item shares: ukrainian_ethno, gorpcore, rock_grunge, athleisure, streetwear). The code does not know whether she asked for this style: her words of the day are in the request, so if she asked for this style herself, keeping it is right"
+          "description": "every item of the outfit declares the same genre reference, so the outfit reads as a costume: a genre is quoted by one item on a calm base, not worn as a uniform (values: genres — the register codes every item shares). The code does not know whether she asked for this style: her words of the day are in the request, so if she asked for this style herself, keeping it is right"
          },
          {
           "const": "outfit_styles_pull_apart",
-          "description": "two style registers that pull against each other each hold at least two visible pieces, so neither reads as a quote (values: registers — the codes of the two registers). A convention, not a fault: keep it if it is your one deliberate break, otherwise let one register lead and leave a single piece of the other"
+          "description": "two style registers that pull against each other are both worn, and neither reads as a quote (values: registers — the codes of the two registers). A convention, not a fault: keep it if it is your one deliberate break, otherwise let one register lead and leave a single piece of the other"
+         },
+         {
+          "const": "outfit_styles_without_a_lead",
+          "description": "every visible item speaks a different style and no two of them belong together, so no style leads. A convention, not a fault: let one style hold at least two items and the rest quote it, or keep it if the mix is your deliberate choice"
          },
          {
           "const": "outfit_dressiness_gap",
@@ -9075,7 +9098,7 @@
          },
          {
           "const": "print_colour_echo",
-          "description": "Visible all-over prints share the listed shade codes."
+          "description": "Visible all-over prints share a colour, the same or nearly so: the listed shade codes."
          },
          {
           "const": "print_different_scale",
@@ -9088,6 +9111,10 @@
          {
           "const": "print_family_close",
           "description": "Related prints share one scale class. A soft caution."
+         },
+         {
+          "const": "print_family_alike",
+          "description": "Related prints differ in scale, but share the same fabric surface and the same shades in the same shares. A soft caution."
          },
          {
           "const": "print_same_size",
@@ -9242,8 +9269,8 @@
           "description": "fit the outer layer over the layers really worn"
          },
          {
-          "const": "measure_winter_outer_over_sweater",
-          "description": "fit a winter outer layer over a sweater, not a T-shirt"
+          "const": "cover_wrists_and_neck_not_warmer_than_close",
+          "description": "do not call it warmer than a closer coat; cover what is open: long gloves for the sleeves, a scarf for the neck"
          },
          {
           "const": "belt_makes_ease_interval",
@@ -9271,7 +9298,7 @@
          },
          {
           "const": "outer_length_state_chosen_for_warmth",
-          "description": "in frost give warmth priority over proportion when choosing outerwear length and closure. Check repair outer_changes by option before changing a layer for appearance. Each pair shows before and after: longest confirmed hem or sleeve, front state, or possible insulation degrees per layer. Null means unknown. These facts alone do not measure warmth"
+          "description": "in frost give warmth priority over proportion when choosing outerwear length and closure. Check repair outer_changes by option before changing a layer for appearance. Each pair shows before and after: longest confirmed hem or sleeve, front state, or possible insulation degrees per layer. Null means unknown. These facts alone do not measure warmth (value: hems_meet_at — the body level where the layer's hem nearly meets the hem under it; the length was chosen for warmth all the same)"
          },
          {
           "const": "trousers_only_layer_on_legs_in_frost",
@@ -9327,11 +9354,11 @@
          },
          {
           "const": "oversize_lets_wind_in",
-          "description": "oversize lets wind in: do not count it as warmth"
+          "description": "oversize lets wind in: do not count it as warmth (values: open — where: sleeves, neck, sleeves_and_neck)"
          },
          {
           "const": "close_winter_layer_needs_room",
-          "description": "a close-cut winter outer layer without stretch: whether it closes over the sweater worn under it is known only by trying it on"
+          "description": "a winter outer layer not sold as oversized: whether it closes over the sweater worn under it is known only by trying it on"
          },
          {
           "const": "close_cut_limits_arms",
@@ -9379,7 +9406,7 @@
          },
          {
           "const": "outer_edges_nearly_coincide",
-          "description": "the visible hem under the outer layer ends at the same body level as the outer layer, which looks accidental; a clear difference either way reads as meant. The longer edge can be hemmed; a shorter one only another item fixes (values: level — that level; outer_can_be_shortened — no: a down, quilted, fur or shearling layer is not hemmed)"
+          "description": "the visible hem under the outer layer ends at the same body level as the outer layer, which looks accidental; a clear difference either way reads as meant. The longer edge can be hemmed, which on an outer layer moves the pockets, lapels and fastening; a shorter one only another item fixes (values: level — that level; outer_can_be_shortened — no: do not advise hemming this outer layer)"
          },
          {
           "const": "shorten_outer_or_other_outer",
@@ -9407,19 +9434,11 @@
          },
          {
           "const": "volume_not_cancelled_by_volume",
-          "description": "a bulky outer layer over a wide bottom or a full dress, with no waist, closer fit or bare leg in sight: the outfit has no clear line anywhere. A calmer bottom or a shorter layer gives it one. A shape she chose on purpose can stay (values: bulk — cut, pile or filling of the layer)"
+          "description": "a bulky outer layer over a wide bottom, a full dress or an oversized top, with no waist, closer fit or bare leg in sight: the outfit has no clear line anywhere. A calmer item under it or a shorter layer gives it one; when the bulk is pile, so does a smoother or shorter pile. A shape she chose on purpose can stay (values: bulk — cut, pile or filling of the layer)"
          },
          {
           "const": "lower_inner_volume_or_shorten_outer",
           "description": "lower the inner volume — straight or narrow jeans, a skirt that follows the figure — or shorten the outer layer and leave the bottom as it is"
-         },
-         {
-          "const": "pile_adds_width",
-          "description": "the pile of the outer layer adds width beyond the cut (values: pile — the word for the pile)"
-         },
-         {
-          "const": "smoother_pile_if_width_unwanted",
-          "description": "a smoother pile if the width is unwanted"
          },
          {
           "const": "quilting_geometry_visible_axis",
@@ -9494,12 +9513,16 @@
           "description": "clean it after every outing; for slush a sturdier outer layer, and keep the wool for dry frost"
          },
          {
+          "const": "silk_scarf_in_snow",
+          "description": "silk spoils in snow: this scarf stays under the coat (values: precipitation)"
+         },
+         {
           "const": "suede_under_salt_no_home_cleaning",
           "description": "salt in slush can stain suede or nubuck"
          },
          {
           "const": "professional_cleaning_or_suede_spray",
-          "description": "follow the maker's care instructions or consult a professional cleaner"
+          "description": "no water or vinegar at home, they leave rings: give it to a professional cleaner"
          },
          {
           "const": "scheme_promised_accent_all_neutral",
@@ -11426,6 +11449,7 @@
   "place": {
    "home": "дім",
    "park": "парк",
+   "beach": "пляж",
    "walk": "прогулянка",
    "playground": "дитячий_майданчик",
    "cafe": "кафе",

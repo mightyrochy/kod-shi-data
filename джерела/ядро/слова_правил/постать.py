@@ -39,14 +39,10 @@ def _смуги(річ):
     return "stripes" in кандидати(річ, "print", "motif")
 
 
-def _край_міді(річ):
+def _край_спідниці(річ):
+    """Спідниця чи сукня міні, міді або максі: довжина до коліна застережень корпусу не має."""
     край = положення(річ, "length")
-    return певно(річ, "kind", ("skirt", "dress")) and bool(край) and set(край) <= {"below_knee", "mid_calf", "low_calf"}
-
-
-def _халява(річ):
-    верх = положення(річ, "shoe_height")
-    return bool(верх) and _МІСЦЕ[верх[-1]] <= _МІСЦЕ["low_calf"]
+    return певно(річ, "kind", ("skirt", "dress")) and bool(край) and "knee" not in край and "above_knee" not in край
 
 
 def _укорочені_штани(річ):
@@ -72,20 +68,22 @@ def _об_ємна_пара(д, речі):
 
 СЛОВА = (
     Слово("K-SIL-01",
-          "Let the outfit read as one clear shape: wide over narrow, narrow over wide, straight, waisted or cocoon.",
+          "One clear shape: wide over narrow, narrow over wide, straight, waisted or cocoon; mix two only to deconstruct.",
           _об_ємна_пара),
     Слово("K-SIL-03",
-          "If top and bottom are both voluminous, show one clear line, such as a tuck, a belt, a bare wrist or ankle, and "
-          "record it in visible_line.",
+          "Volume on both halves wants one line: waist, fitted piece, bare wrist, ankle, neck; record it in visible_line.",
           _об_ємна_пара),
     Слово("K-MAT-02",
-          "If the look relies on one garment holding a sharp line or falling softly, choose it by its recorded structure and "
-          "drape and set its material_role.",
+          "Structured cloth holds shape (A, V, sharp waist), fluid falls (column, soft waist, bias): never swap. Set "
+          "material_role on the shaping piece.",
           _є(("верх", "низ", "сукня", "верхній_шар"), _поведінка), (СКЛАДАННЯ, РЕМОНТ)),
     Слово("K-SIL-10",
-          "A midi hem depends on its shoe: show the narrow ankle, or let a tall slim boot meet the hem. Avoid a shaft that "
-          "ends mid-calf just below the hem.",
-          усі(_є(("низ", "сукня"), _край_міді), _є(("взуття",), _халява))),
+          "Midi ends at the calf's narrowest, ankle bare or slim boot to the hem, no shaft mid-calf. Mini: legs lead. Maxi: "
+          "add height, lift or volume.",
+          _є(("низ", "сукня"), _край_спідниці), (СКЛАДАННЯ, РЕМОНТ)),
+    Слово("K-SIL-09",
+          "A dress or jumpsuit alone looks unstyled: add a layer, structured accessory or hem-toned shoes.",
+          є("сукня"), (СКЛАДАННЯ,)),
     Слово("K-FIT-06",
           "Oversized is a choice, not a misfit. One clearer line, such as a slim piece, a bare wrist or ankle, or a waist, can "
           "make it look intended. None is required: keep her comfort and coverage.",
@@ -116,20 +114,20 @@ def _об_ємна_пара(д, речі):
           "shoe tone. Never cite an ideal leg proportion.",
           _вище, _УСІ),
     Слово("K-SIL-04",
-          "For a longer line, build one vertical: an open long layer, pressed creases, or top and bottom in one tone.",
+          "For a longer line, build one vertical: an open long layer, a placket, pressed creases, or top and bottom in one tone.",
           _вище),
     Слово("K-SIL-07",
-          "For the longer line she asked for, combine several quiet steps: shoes close in tone to the hem, tights or skin, a "
-          "low vamp, a pointed toe. One alone does little.",
+          "For the longer line she asked for, remove breaks: shoes close in tone to the hem, tights or skin, a low vamp, a "
+          "pointed toe, trousers that do not crumple on the shoe, a slit where the leg is narrowest. One alone does little.",
           усі(_вище, є("взуття"))),
     Слово("K-FIT-04",
           "For the longer line she asked for, let the high or mid waistband show: tuck the top or take one that "
           "ends at the waist.",
           усі(_вище, є("низ", "rise", "high", "mid"))),
     Слово("K-ACC-02",
-          "A belt at the waist marks it and cuts her height. For a longer line take one in the colour of the garment under it, "
-          "or none.",
-          усі(_вище, є("пояс", "worn_at", "waist"))),
+          "Belt only over a fitted or tucked line. Short torso with an undefined waist: scarf, layer or jewellery first unless "
+          "she wants a belt. On the hips it shortens the leg; for a longer line match it to the garment.",
+          є("пояс"), (РЕМОНТ, ВИБІР)),
     Слово("т6 §3.1c",
           "Full-length trousers that fall to the shoe keep her line unbroken; a cropped leg interrupts it, so choose it only on "
           "purpose.",

@@ -4,12 +4,12 @@
 
 Пул несе всі види прикрас щодня, тож вузькі умови — це день, її слово чи склад образу (`запити` без складання), а не сама
 наявність речі. Окуляри й годинник бувають лише на її прохання — у пулі чи доповненням, яке назвала стилістка.
-Чого тут нема: K-INT-04 веде «Її стиль і нагода»; K-SCL-01 і K-JEW-02 чекають масштабу рис, якого ми не питаємо й не
+Чого тут нема: K-INT-04 — у `нагода`; K-SCL-01 і K-JEW-02 чекають масштабу рис, якого ми не питаємо й не
 оцінюємо (рішення менеджера 21.12); K-EYE-03 і K-FCE-04 — оправи з портрета, якої в профілі ще нема; K-CRA-11 уже в
 договорі картки (`запит.договір_картки`)."""
 from ..правила_речі import основа
 from . import ВИБІР, ОПИС, РЕМОНТ, СКЛАДАННЯ, Позначка, Слово
-from .умови import будь, є, нагода, назвала_стиль, не, погода, сказала, тихо, усі
+from .умови import будь, є, нагода, намір, сказала, усі
 
 _ПРИКРАСИ = ("прикраси", "сережки", "кольє", "браслет", "каблучка", "брошка")
 _З_МЕТАЛОМ = (*_ПРИКРАСИ, "пояс", "сумка")
@@ -66,65 +66,60 @@ def _камені_різні(_д, речі):
     return {"transparent", "opaque"} <= стани
 
 
-_СМІЛИВА = сказала("намір", "statement", "editorial", "fashion_forward")
 _ДІЛОВА = будь(нагода("work", "job_interview"), сказала("письмовий_код", "business_casual", "business_formal"))
-# Сонячний чи ошатний день (K-HAT-02).
-_СОНЯЧНИЙ_ЧИ_ОШАТНИЙ = будь(
-    погода("warm", "hot"), нагода("wedding_guest", "formal_event", "theatre", "celebration"),
-    сказала("письмовий_код", "semi_formal", "festive", "cocktail", "black_tie_optional", "black_tie",
-            "creative_black_tie", "white_tie"))
 
 
 СЛОВА = (
-    # K-ACC-01 з K-ACC-08: «навіщо цей аксесуар». Масштаб проти решти деталей — K-SIL-06, `матеріали`.
+    # K-ACC-01 з K-ACC-08 і передумовою пояса (K-ACC-02 каже про неї повніше, коли пояс уже в образі): «навіщо цей аксесуар». Масштаб проти решти деталей — K-SIL-06, `матеріали`.
     Слово("K-ACC-01",
-          "Jewellery, scarf or belt has a job: give each outfit the one it lacks (colour by the face, waist line, focus, "
-          "warmth); none if none is lacking.",
-          є((*_ПРИКРАСИ, "пояс", "шарф")), (СКЛАДАННЯ, РЕМОНТ)),
+          "Accessories only fill a gap: face colour, waist, focus, warmth, asymmetry; a weighty bag balances a full hem. "
+          "Scarf last; belt on fitted or tucked lines, not first for a short torso with no waist.",
+          є((*_ПРИКРАСИ, "пояс", "шарф")), (СКЛАДАННЯ,)),
     Слово("K-CRA-07",
-          "Repeat one metal tone on buckle, bag hardware and jewellery, or mix two with each repeated; a stray one looks "
-          "accidental.",
+          "One or two metal tones, each repeated: buckle, bag, jewellery.",
           _два_тони, (СКЛАДАННЯ,)),
     Слово("K-JEW-01",
-          "Keep a necklace clearly above or below the neckline edge, never on it; say where in worn.words.",
+          "Necklace clearly above or below the neckline edge.",
           усі(є("кольє"), є(_ПІД_КОЛЬЄ)), (СКЛАДАННЯ, РЕМОНТ)),
     # K-ACC-12 з K-ACC-06.
     Слово("K-ACC-12",
-          "One-sided enlivens a plain look: a scarf or brooch at neck, hair, waist, bag or shoulder, or one bold earring. Say "
-          "where in worn.words.",
+          "One-sided enlivens: scarf or brooch at neck, hair, shoulder, waist, wrist, bag; scarf as top; one bold earring.",
           будь(є("шарф"), є("брошка")), (СКЛАДАННЯ, РЕМОНТ)),
     Слово("K-JEW-03",
-          "To show yet stay quiet: a transparent stone on a thin band looks lighter than an opaque one of its size.",
-          усі(будь(тихо, назвала_стиль("minimalism", "quiet_luxury")), _камені_різні), (СКЛАДАННЯ,)),
+          "Transparent stone, thin band: lighter than opaque, wide.",
+          _камені_різні, (СКЛАДАННЯ,)),
     Слово("K-CRA-04",
-          "Drop an accessory or layer that adds no warmth, cover, use or interest; if the look turns plain, swap a loud one "
-          "for a quieter one.",
-          усі(є((*_ПРИКРАСИ, "пояс", "шарф"), скільки=3), не(_СМІЛИВА), не(назвала_стиль("boho"))), (РЕМОНТ,)),
+          "Drop an accessory or layer that adds no warmth, cover, use or interest; if the look turns plain, swap in a "
+          "quieter one.",
+          є((*_ПРИКРАСИ, "пояс", "шарф", "верхній_шар")), (РЕМОНТ,)),
     Слово("K-CRA-12",
-          "Tie a kerchief only as its size allows; when the size is not stated, offer a neck knot as an option.",
+          "A scarf's size decides the tie: 90 cm wraps the head, 70 ties at the hairline, 100 covers shoulders, narrow "
+          "suits neck, hair, wrist, bag. Offer options with trade-offs; one knot is quiet, two bold. Size unknown: a neck "
+          "knot.",
           є("шарф", "kind", *_ХУСТКИ), (РЕМОНТ, ВИБІР)),
     Слово("K-ACC-09",
-          "Pin a metal brooch through a seam, fold, lapel or second layer, so it does not drag thin cloth.",
+          "Pin a metal brooch through a seam, fold, lapel or second layer, so it does not drag thin cloth; on thin knit use a "
+          "magnet.",
           усі(є("брошка", "material", "metal"), є(_ПІД_КОЛЬЄ, "thickness", "thin")), (РЕМОНТ, ВИБІР, ОПИС)),
     Слово("K-ACC-13",
-          "She wants one strong accent: keep it and quiet only the pieces that compete with it. Do not strip jewellery by "
-          "habit; there is no minus-one rule.",
-          _СМІЛИВА),
+          "If she wants her accent to read clearer, move or drop the piece that competes with it and say what changes. A repeat "
+          "may be deliberate; there is no minus-one rule.",
+          намір("statement")),
     Слово("K-HAT-02",
-          "A wide brim is a strong horizontal by the face and the focus: keep earrings and collar quieter; a stiff crown reads "
+          "A brim wider than her cheekbones is a strong horizontal by the face: check in a mirror. Stiff brims read "
           "dressier.",
-          усі(_СОНЯЧНИЙ_ЧИ_ОШАТНИЙ, є("головний_убір", "brim", "wide"))),
+          є("головний_убір", "brim", "wide"), (РЕМОНТ, ВИБІР)),
     Слово("K-MEN-19",
-          "Business: keep jewellery spare; a watch counts as one of the pieces, a wedding ring does not.",
+          "Business: spare jewellery; a watch counts as a piece, a wedding ring does not.",
           усі(_ДІЛОВА, будь(є(_ПРИКРАСИ), _вид("watch"))), (СКЛАДАННЯ, РЕМОНТ)),
     # K-EYE-01 з K-EYE-02 і K-EYE-04; K-WCH-01 з K-WCH-02.
     Слово("K-EYE-01",
-          "Glasses: tell her to check the frame width and temple length when trying on, and leave lenses to an optician. Frame "
-          "shape is her taste, contrasting or echoing her features; never advise by face shape.",
+          "Glasses: tell her to check frame width, bridge and temple length when trying on, sunglasses also for coverage; leave "
+          "lenses to an optician. Frame shape is her taste, echoing or contrasting her features, never advice by face shape.",
           _вид("glasses"), _УСЮДИ),
     Слово("K-WCH-01",
-          "A watch fits by the length between its lugs, not the diameter: she checks the lugs stay within her wrist; a slim "
-          "case slides under a buttoned cuff for dressy wear.",
+          "A watch fits by the length between its lugs, not the diameter: she checks they stay within her wrist and the case "
+          "slides under her cuff. A steel bracelet suits satin and crepe, a leather strap linen and cotton.",
           _вид("watch"), _УСЮДИ),
 )
 

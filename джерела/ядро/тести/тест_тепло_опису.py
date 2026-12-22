@@ -99,11 +99,10 @@ class ТеплоОпису(TestCase):
         каталог = [
             _товар("dress", "Сукня", "сукня", kind="dress", fit="oversized"),
             _товар("shoes", "Туфлі", "взуття", kind="shoes"),
-            _товар("first", "Перше пальто", "верхній_шар", kind="coat", fit="oversized", warmth="warm",
-                   collar="lapels", hood="none"),
-            _товар("next", "Друга куртка", "верхній_шар", kind="outer_jacket", fit="oversized",
-                   warmth="warm", collar="lapels", hood="none"),
-            _товар("other", "Третє пальто", "верхній_шар", kind="coat", warmth="warm"),
+            _товар("first", "Перше пальто", "верхній_шар", kind="coat", fit="regular", warmth="warm"),
+            _товар("next", "Друга куртка", "верхній_шар", kind="outer_jacket", fit="regular",
+                   warmth="warm"),
+            _товар("other", "Третє пальто", "верхній_шар", kind="coat", fit="oversized", warmth="warm"),
         ]
         добір = пул.зібрати(день, 1, 37, каталог)
         н = _облік(добір)
@@ -190,13 +189,14 @@ class ТеплоОпису(TestCase):
         шов = "чи шов рукава лежить на краю плеча"
         випадки = (
             ("прилегле", "cold", прилегле, ("застебнися", "чи вільно рухатися")),
+            ("посадки не знаємо", "cold", {}, ("застебнися", "чи вільно рухатися")),
             ("прилегле з плечем", "cold", {**прилегле, **плече}, ("застебнися", "чи вільно рухатися", шов)),
-            ("оверсайз", "cold", відкрите, ("чи не задуває",)),
-            ("вшивний рукав", "cold", плече, (шов,)),
+            ("оверсайз", "cold", відкрите, ()),
+            ("вшивний рукав", "cold", {**відкрите, **плече}, (шов,)),
             ("прилегле в тепло", "warm", {**прилегле, **плече}, (шов,)),
-            ("реглан", "cold", dict(armhole="raglan", shoulder_position="at_shoulder"), ()),
-            ("спущене плече", "cold", dict(armhole="set_in", shoulder_position="dropped"), ()),
-            ("плече невідоме", "cold", dict(armhole="set_in"), (шов,)),
+            ("реглан", "cold", dict(відкрите, armhole="raglan", shoulder_position="at_shoulder"), ()),
+            ("спущене плече", "cold", dict(відкрите, armhole="set_in", shoulder_position="dropped"), ()),
+            ("плече невідоме", "cold", dict(відкрите, armhole="set_in"), ()),
             ("прилегле в тепло без плеча", "mild", прилегле, ()),
         )
         for назва, смуга, код, частини in випадки:
@@ -249,7 +249,9 @@ class ТеплоОпису(TestCase):
         спущене = читати(_товар("shirt", "Сорочка", "верх", **dict(плече, kind="shirt", shoulder_position="dropped")))
         капелюх = читати(_товар("hat", "Капелюх", "головний_убір", kind="hat", structure="semi_rigid"))
         шапка = читати(_товар("beanie", "Шапка", "головний_убір", kind="beanie", structure="semi_rigid"))
+        кепка = читати(_товар("cap", "Кепка", "головний_убір", kind="cap", structure="semi_rigid"))
         for назва, речі_, ід, частина in (
+                ("кепка з твердою тулією", (кепка,), "cap", "чи не тисне на чоло"),
                 ("сорочка", (сорочка,), "shirt", "чи шов рукава лежить на краю плеча"),
                 ("капелюх довший за сорочку", (сорочка, капелюх), "hat", "чи не тисне на чоло"),
                 ("пальто перше", (капелюх, пальто), "coat", "чи шов рукава"),
@@ -277,7 +279,7 @@ class ТеплоОпису(TestCase):
                 день = ситуація.скласти(1, {"смуга_погоди": Факт(смуга, "форма")}, None)
                 вирок = суд.судити_річ(пальто, день, {})
                 поради = [п for з in вирок.заяви if з.правило == "K-OUT-38" for п in з.поради]
-                self.assertEqual("measure_winter_outer_over_sweater" in поради, очікуємо)
+                self.assertEqual("cover_wrists_and_neck_not_warmer_than_close" in поради, очікуємо)
 
 
 class ПружністьПухуБезВаги(TestCase):

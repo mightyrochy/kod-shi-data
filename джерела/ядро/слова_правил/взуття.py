@@ -5,14 +5,15 @@
 K-HOS-02). Край сумки на ремені код не рахує: ні зріст, ні довжина ременя його не дають (K-ACC-04), тож це вибір сумки.
 Виріз туфлі й край халяви проти шкіри судить `величини.ноги`; тут — решта взуття в тон (K-SHO-04, т6 §3.2a)."""
 from . import ОПИС, Позначка, РЕМОНТ, СКЛАДАННЯ, Слово
-from .умови import будь, є, погода, сказала, усі
+from .умови import будь, є, намір, погода, сказала, усі
 from ..мета_дня import мета_дня
-from ..правила_речі.основа import кандидати
+from ..правила_речі.основа import кандидати, положення
 from ..величини.ноги import ХОЛОДНО_НОГАМ
 
 # Подоли штанів, за яких щиколотку між штанами й взуттям видно, і повна довжина.
 _ЗАКОРОТКІ = ("mid_calf", "below_knee")
 _ПОВНІ = ("foot", "floor")
+_ХОВАЄ_ХАЛЯВУ = {"ankle", *_ПОВНІ}
 _СТЕГНА = "hips"
 _АКЦЕНТ = ("statement", "editorial", "fashion_forward")
 
@@ -32,13 +33,13 @@ def _сумку_названо(д, _речі):
     if any(місце(п.get("her_wish") or {}) == "сумка" or {"bag_size", "carry"} & set(п.get("her_wish") or {})
            for п in д.бажання):
         return True
-    return сказала("намір", *_АКЦЕНТ)(д, _речі)
+    return намір(*_АКЦЕНТ)(д, _речі)
 
 
 def _враження_чи_дрес_код(д, речі):
     """Форма носка — ознака враження, а не ошатність: говорити про неї є сенс, коли вона сама просить помітний образ чи
     назвала письмову вимогу до одягу. Довшу лінію з гострим носком каже K-SHO-04."""
-    return сказала("намір", *_АКЦЕНТ)(д, речі) or сказала("письмовий_код")(д, речі)
+    return намір(*_АКЦЕНТ)(д, речі) or сказала("письмовий_код")(д, речі)
 
 
 def _гострий_носок(_д, речі):
@@ -60,9 +61,10 @@ def _штани_в_повну(_д, речі):
 
 
 def _ботильйони_під_спідницею(д, речі):
-    """Халява, що кінчається на щиколотці, ділить видиму ногу: її край зводять колготки."""
-    return _спідниця_в_холод(д, речі) and any(р.слот == "взуття" and кандидати(р, "shoe_height") == ("ankle",)
-                                              for р in речі)
+    """Халява, що кінчається на щиколотці, ділить ногу, видиму під подолом: її край зводять колготки."""
+    return (_спідниця_в_холод(д, речі) and any(р.слот == "взуття" and кандидати(р, "shoe_height") == ("ankle",) for р in речі)
+            and any(р.слот in ("сукня", "низ") and (рівні := set(положення(р, "length"))) and not рівні & _ХОВАЄ_ХАЛЯВУ
+                    for р in речі))
 
 
 СЛОВА = (
@@ -74,24 +76,24 @@ def _ботильйони_під_спідницею(д, речі):
           "Toe shape is a quiet cue, not formality: a pointed toe carries the line on, a round or square one ends it and reads "
           "softer or sturdier.",
           усі(_враження_чи_дрес_код, є("взуття", "toe_shape", "pointed", "square", "round", "almond", "open")), (СКЛАДАННЯ,)),
-    # Форми носка факти картки не несуть, а саме вона робить те, про що жінка просила.
+    # Форму носка картка бачить фактом `toe`; тут — що вона робить для лінії, про яку жінка просила.
     Слово("K-SHO-12-CARD",
-          "These shoes have a pointed toe and she asked for a longer line: the toe carries the line on. Give that as their reason, "
-          "not as a sign of dressiness.",
+          "She asked for a longer line and the pointed toe carries it on: give that as the reason for the shoes, not as a sign of "
+          "dressiness.",
           усі(_довша_лінія, _гострий_носок), (ОПИС,)),
     Слово("K-HOS-01",
-          "It is cool and legs show under skirts and dresses: add tights and say why, their weight matching the cloth: sheer "
-          "for light or evening fabrics, denser for wool, tweed, knit or thick leather.",
+          "Legs show under skirts and dresses in the cool: add tights, say why; sheer for light or evening cloth, denser for "
+          "wool, knit or thick leather.",
           _спідниця_в_холод, (СКЛАДАННЯ,)),
     Слово("K-HOS-02",
-          "Tights toned to the shoes lengthen the leg, toned to the clothes they calm the look, a contrasting pair is an accent. "
-          "A sock under cropped trousers continues the trousers.",
+          "Tights in the shoe's tone lengthen the leg, in the clothes' tone calm the look, contrasting are an accent. "
+          "Socks continue cropped trousers.",
           будь(_спідниця_в_холод, _щиколотку_видно), (СКЛАДАННЯ,)),
     Слово("K-HOS-02-FIX",
           "An ankle boot cuts the leg under a skirt: before changing the pair, add opaque tights in the boot's own colour.",
           _ботильйони_під_спідницею, (РЕМОНТ,)),
     Слово("K-MEN-05",
-          "Full trousers: a wide leg falls over the shoe, a narrow one ends clean; for long walks, one soft fold.",
+          "A wide trouser leg falls over the shoe, a narrow one ends clean; for long walks, one soft fold.",
           _штани_в_повну, (СКЛАДАННЯ,)),
     Слово("K-ACC-04",
           "A long-strap bag draws a line where its bottom lands: she wants the eye away from her hips, so prefer a short drop "

@@ -121,9 +121,11 @@ class СловаХолоду(unittest.TestCase):
         self.assertNotIn("K-OUT-20", _коди(_день("cold"), self.ПАЛЬТО))
 
     def test_вітер_лише_коли_вона_сказала(self):
-        self.assertIn("K-OUT-24", _коди(_день("frost", смуга_вітру="strong"), self.ПАЛЬТО))
-        self.assertNotIn("K-OUT-24", _коди(_день("frost"), self.ПАЛЬТО))
-        self.assertNotIn("K-OUT-24", _коди(_день("warm", смуга_вітру="strong"), self.ПАЛЬТО))
+        дублянка = _річ("верхній_шар", kind="coat", material="shearling", warmth="warm")
+        self.assertIn("K-OUT-24", _коди(_день("frost", смуга_вітру="strong"), дублянка))
+        self.assertNotIn("K-OUT-24", _коди(_день("frost"), дублянка))
+        self.assertNotIn("K-OUT-24", _коди(_день("warm", смуга_вітру="strong"), дублянка))
+        self.assertNotIn("K-OUT-24", _коди(_день("frost", смуга_вітру="strong"), self.ПАЛЬТО), "вітер стримує шкіра")
 
     def test_обсяг_слів_погоди_звичайного_дня(self):
         з_погоди = {с.код for с in слова_правил.ЧАСТИНИ["погода"].СЛОВА}
@@ -135,14 +137,17 @@ class СловаХолоду(unittest.TestCase):
 
 class ТренчЗаСловомІСудом(unittest.TestCase):
     """K-OUT-20 (#6895): що радить слово в складанні, те суд приймає, на тих самих складах."""
-    ПАЛЬТО, ШАР = "take a warm coat", "put a warm layer beneath it"
+    ПАЛЬТО, ШАР = "take a warm coat", "put a layer whose row says warm beneath it"
 
-    def _день_і_пул(self, *верхні, названа=None):
+    def _день_і_пул(self, *верхні, названа=None, смуга="cold"):
         речі = [_товар("сукня", "сукня", kind="dress", construction="woven", length="knee", warmth="medium"),
                 _товар("светр", "верх", kind="pullover", construction="knit", warmth="warm"),
-                _товар("туфлі", "взуття", kind="shoes")]
+                _товар("легший", "верх", kind="pullover", construction="knit", warmth="medium"),
+                _товар("без тепла", "верх", kind="pullover", construction="knit"),
+                _товар("туфлі", "взуття", **({"kind": "boots", "warmth": "warm", "shoe_height": "ankle"} if смуга == "frost"
+                                             else {"kind": "shoes"}))]
         речі += [_товар(ід, "верхній_шар", kind="coat", front_closure="single_breasted", **код) for ід, код in верхні]
-        факти = {"смуга_погоди": Факт("cold", "форма")}
+        факти = {"смуга_погоди": Факт(смуга, "форма")}
         if названа:
             факти["названі_речі"] = (НазванаРіч(названа, назва=названа, її_річ=False),)
         день = Ситуація(1, факти)
@@ -162,8 +167,24 @@ class ТренчЗаСловомІСудом(unittest.TestCase):
     ТРЕНЧ = ("тренч", {"fabric_type": "raincoat_fabric", "insulation": "none", "warmth": "light"})
     ТЕПЛЕ = ("пальто", {"fabric_type": "coating_wool", "warmth": "warm"})
 
-    def test_є_тепле_пальто_слово_радить_його(self):
-        день, добір = self._день_і_пул(self.ТРЕНЧ, self.ТЕПЛЕ)
+    def test_у_холод_плащ_над_теплим_шаром_знахідка_а_не_вето(self):
+        """Корпус (т11:447): плащ поверх светра в холод носять масово. Гріє лише шар, чиє тепло певне."""
+        вхід = self._день_і_пул(self.ТРЕНЧ, self.ТЕПЛЕ)
+        слово = self._слово(*вхід)
+        self.assertIn(self.ШАР, слово)
+        self.assertNotIn(self.ПАЛЬТО, слово)
+        for верх, приймає in (("светр", True), ("легший", False), ("без тепла", False)):
+            with self.subTest(верх):
+                self.assertIs(self._приймає(*вхід, верх, "тренч"), приймає)
+        без_пальта = self._день_і_пул(self.ТРЕНЧ)[1]
+        for верх, нестача in (("светр", []), ("легший", ["outerwear"])):
+            номери = {р.ід: н for н, р in без_пальта.записи.items()}
+            рядки = [{"н": номери[ід], "ід": ід} for ід in (верх, "тренч")]
+            self.assertEqual([б["вид"] for б in без_пальта.виконання.нестача_на_картці(рядки, без_пальта.записи)
+                              if б.get("вид") == "outerwear"], нестача)
+
+    def test_у_мороз_слово_радить_тепле_пальто(self):
+        день, добір = self._день_і_пул(self.ТРЕНЧ, self.ТЕПЛЕ, смуга="frost")
         слово = self._слово(день, добір)
         self.assertIn(self.ПАЛЬТО, слово)
         self.assertNotIn(self.ШАР, слово)

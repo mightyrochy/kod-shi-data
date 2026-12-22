@@ -1,42 +1,22 @@
-"""Запис речі — один модуль (корінь `Річ-запис-речі`, наряд `Запис-речі-код-виконання`): фото й слова крамниці → код
-і вільний опис.
+"""Поля запису речі, якими говорять правила: визначення (`дані/мітки_речі.json`), читання значень і те, що з полів виводить
+код (місце, прізвисько, розтяжність, спосіб носіння).
 
-Визначення — `дані/мітки_речі.json`. Запис зберігає відомі коди й вільні значення моделі. Читачі використовують
-значення, які знають за визначенням. Вільний опис англійською читають стилістка в рядку кандидата (`запит._рядок`)
-й суддя (наряд `Каталог-прохід-Haiku`, слово власника 03.12 08:12).
-
-Каталог і гардероб читають вільний опис та окрему відповідь про факти через з_опису.
-Оцінки для добору дає модель. Місце, прізвисько, розтяжність і спосіб носіння виводить код.
-Окремий сценарій «Хочу купити» зберігає запит до зору зі скриншотами.
+Поля пише `картка_речі.py`, а в давнього архіву — попередній запит; форма запису одна, і читач (`поле_факту`, `факти`)
+бере з неї те, що знає за визначенням.
 Значення в коді: код переліку, число, рядок «від–до» шкали, `{"не_певний": [кандидати]}`, «невідомо» (`НЕВІДОМО`),
 складене — об'єкт частин (кілька — перелік об'єктів), колір — перелік `{"shade", "share"}`.
-Модель пише `unknown` і `{"uncertain": [...]}`; читач зводить їх до станів ядра.
 """
 import json
 from functools import lru_cache
 from math import isclose
 from pathlib import Path
 
-from . import читач
-from .item_record import BODY_REFERENCES, GARMENT_SLOTS, internal_slot, photo_kind_if_missing
-from .драбина import ДРАБИНА
+from .item_record import internal_slot
 from .поняття import НЕВІДОМО, НЕ_ПЕВНИЙ, НЕ_СТОСУЄТЬСЯ, Факт
 
 with Path(__file__).with_name("дані").joinpath("мітки_речі.json").open(encoding="utf-8") as _файл:
     ВИЗНАЧЕННЯ = json.load(_файл)
 
-
-def _означення_ошатності(ознаки):
-    """Спільні норми щаблів нагоди й ознаки тканини, крою та оздоби без речей-прикладів (паспорт, пп.17 і 28)."""
-    означення = {}
-    for щ in ДРАБИНА:
-        норми = "; ".join(f"{н.гілка} — {н.опис}" if н.гілка else н.опис for н in щ.норми)
-        означення[щ.код] = f"Occasion standard: {норми}. Item cues: {ознаки[щ.код]}"
-    return означення
-
-
-_ОШАТНІСТЬ = ВИЗНАЧЕННЯ["поля"]["dressiness"]["значення"]
-_ОШАТНІСТЬ["межі"] = _означення_ошатності(_ОШАТНІСТЬ["межі"])
 
 _ПОЛЯ_ФАЙЛУ = ВИЗНАЧЕННЯ["поля"]
 ПОЛЯ = {п: _ПОЛЯ_ФАЙЛУ[п] for п in dict.fromkeys((*ВИЗНАЧЕННЯ["поля_спочатку"], *_ПОЛЯ_ФАЙЛУ))}
@@ -46,11 +26,8 @@ _ПОЛЯ_ФАЙЛУ = ВИЗНАЧЕННЯ["поля"]
 # Наслідки інших клітинок, що їх давні записи зберігають словом моделі: код рахує їх із клітинок, а з давніх слів бере
 # лише названі тут — ті, яких жодна клітинка не доводить, — і лише там, де сам відповіді не має (`наслідок_кроку`).
 НАСЛІДКИ = {"stride_room": ("restricted",)}
-_ПОРЯДОК = {п: і for і, п in enumerate(_ПОЛЯ_ФАЙЛУ)}
 _СТАНИ = (НЕВІДОМО, "unknown", "uncertain")
 _НЕМА = ("none",)
-_ДЖЕРЕЛА = ("фото", "крамниця")
-ВОВНА = ("wool", "cashmere", "alpaca", "mohair", "angora")
 ТКАНІ = ("woven", "lace", "mesh", "nonwoven", "braided")
 
 
@@ -65,12 +42,6 @@ def _місця(місце):
 def діє(поле, місце):
     """Чи стосується поле речі цього місця; місце «не певний» (`{"не_певний": [...]}`) — хоч одного з кандидатів."""
     return поле in ПОЛЯ and any(м in ПОЛЯ[поле]["де"] for м in _місця(місце))
-
-
-def поля_моделі(місце):
-    """Поля, які модель пише для речі місця, у порядку визначення. Місце None — річ, чийого місця ще нема (її фото):
-    усі поля моделі, а яке з них діє, скаже вид (`записати`)."""
-    return tuple(п for п, о in ПОЛЯ.items() if п not in ВИВЕДЕНІ and (місце is None or місце in о["де"]))
 
 
 def місце_частини(частина):
@@ -112,202 +83,7 @@ def назва_виду(вид, місце=None):
     return None
 
 
-# ---------------------------------------------------------------- підказка
-СИСТЕМНИЙ = ("You write the code record of one clothing or accessory item from a Ukrainian online shop for a styling "
-             "app. Record everything you can tell about this item from the photos and the shop information. "
-             "Answer with raw JSON only, no code fence, no commentary.")
-
-
-def _коди_тексту(сп, відступ):
-    """Рядки картки зі значеннями поля та їхніми означеннями."""
-    if "за_місцем" in сп:
-        означення = {}
-        for група in сп["за_місцем"].values():
-            for код in група["коди"]:
-                означення.setdefault(код, []).append(група["межі"][код])
-        return [f"{відступ}- {код}: {'; '.join(dict.fromkeys(межі))}" for код, межі in означення.items()]
-    if "коди" in сп:
-        return [f"{відступ}- {к}: {сп['межі'][к]}" if сп["межі"].get(к) else f"{відступ}- {к}" for к in сп["коди"]]
-    if "число" in сп:
-        return [f"{відступ}a number ({сп['число']}); between two — {{\"uncertain\": [from, to]}}"]
-    if "текст" in сп:
-        пояснення = сп["текст"]
-        return [f"{відступ}free text ({пояснення})" if isinstance(пояснення, str) else f"{відступ}free text"]
-    return []
-
-
-def _картка_поля(поле):
-    """Пояснює моделі одне поле спільної картки запису."""
-    о = ПОЛЯ[поле]
-    сп = о["значення"]
-    форма = "several" if о["кратність"] == "кілька" else "one"
-    if поле == "dressiness":
-        форма = 'range "from–to" on the scale below'
-    elif сп.get("від_до"):
-        форма = "range \"from–to\" on the scale below, or one step"
-    elif "шкала" in сп:
-        форма += " step of the scale below, \"from–to\" when it falls between two"
-    джерела = " or ".join({"фото": "photo", "крамниця": "shop's words", "код": "photo"}[д] for д in о["джерела"]
-                          if д != "код" or len(о["джерела"]) == 1)
-    т = [f"### {поле} ({форма}; from {джерела})", о["означення"]]
-    if о.get("невідомо"):
-        т.append(f"unknown: {о['невідомо']}")
-    if о.get("не_певний"):
-        т.append(f"uncertain: {о['не_певний']}")
-    if "речі" in сп:
-        т.append('For a set, include a separate object for every part sold together. Fill in its kind, warmth, '
-                 'length, fit and all other fields by the same rules as for the whole item.')
-    elif "реєстр" in сп:
-        from . import відтінки
-        т.append('A list of {"shade": <code>}, the main shade first. Include all visible shades of the item. Only codes from '
-                 "this register; no exact code — the nearest listed one. Shade codes by hue family — " + "; ".join(f"{р}: " + ", ".join(к) for р, к in відтінки.групи().items()) + ".")
-    elif "частини" in сп:
-        т.append(("A list of objects" if форма == "several" else "An object") + " with parts: "
-                 + ", ".join(сп["частини"]) + ". Unknown part: \"unknown\".")
-        for ч, чсп in сп["частини"].items():
-            т.append(f"  {ч}:")
-            т += _коди_тексту(чсп, "  ")
-    else:
-        т += _коди_тексту(сп, "")
-    return "\n".join(т)
-
-
-_З_ПРОПУСКАМИ = (
-    '- Fill in every field for every item. Use "none" for a feature the item lacks or a property that does not '
-    'apply, and "unknown" when the information is missing. Write "none" for an empty list.',
-)
-
-_БЕЗ_ПРОПУСКІВ = (
-    '- No silent gaps. Every field of the FIELDS list that can apply to this kind of item stands in "code" with '
-    'a value, "none" or "unknown", in the order of the CHECKLIST in the item message. Leave out only a field that '
-    'cannot apply to this kind of item at all (shoe_height for a dress, handles for a skirt). A field you skip is '
-    'read as "not looked at", not as "nothing there". Write "none" for an empty list.',
-    '- A set: "parts" lists every piece sold together, each with its own kind and slot; each part is read '
-    'separately afterwards.',
-    '- "why": for every field you write as "unknown" or "none", give one short reason (at most 10 words): what '
-    'you looked at and why it shows nothing, e.g. "back not visible, shop silent", "no pocket on the visible '
-    'front", "shop gives no air-permeability data". Fields with a value need no reason.',
-    '- water_protection is your estimate, not a shop claim: give it for every item whose material and '
-    'construction you can see or read. Untreated textile or knit, suede, straw, open or woven structure — '
-    'not_protected; smooth leather, coated or tightly woven synthetic with closed seams — water_repellent; '
-    'moulded rubber or sealed construction — waterproof. Write "unknown" only when the material or construction '
-    'is hidden, and say what is hidden in "why".',
-)
-
-
-@lru_cache(maxsize=2)
-def підказка(без_пропусків=False):
-    """Спільний системний текст із усіма полями запису, також префікс кешу моделі. `без_пропусків` — запис речі
-    (`записати`: відтворення давніх проб): кожне поле, що стосується речі, у відповіді (значення, «none» чи «unknown» з
-    причиною в `why`), а не мовчки пропущене (крок 4а наряду #5657); зоровий запит покупки (`фото_покупки`) бере
-    текст без цього — його відповідь має власну схему.
-
-    Т9-8: кожен запит несе весь словник (`ВИЗНАЧЕННЯ`) і свою схему відповіді з `unknown`/`uncertain`; слово поза словником
-    лишається в записі (`розібрати`), а не відкидається. Вимір на ≥200 речах — міра цього правила, окремий від коду."""
-    в = ВИЗНАЧЕННЯ
-    стани = в["стани_en"]
-    why = '"why": {<field>: <short reason>}, ' if без_пропусків else ""
-    т = [СИСТЕМНИЙ, "",
-         "=== ANSWER ===",
-         '{"code": {<field>: <value>}, ' + why +
-         '"from_shop": [<fields whose value comes from the shop\'s words>], '
-         '"shop_says": {<visible field>: <the shop\'s value when it differs from the photo>}, '
-         '"description": <text>}',
-         "",
-         "=== RULES ===",
-         "- " + в["фото_і_крамниця_en"],
-         "- Read the shop's title, description, attributes and size table before filling the fields. Use explicit "
-         "product type, fabric name, construction details, embellishment, pockets and fastenings when the photos do not "
-         "clearly contradict them. Mark the fields taken from the shop in from_shop. If a clear photo contradicts "
-         "the shop, keep the photo's value and record the shop's value in shop_says.",
-         "- In details, pockets and fastening, include each explicitly stated feature of this item, even when "
-         "hidden in the photos. For shop_season, include only the seasons named by the shop. In shop_measurements, "
-         "use garment measurements, keeping model height and model size separate. Do not use the model's body "
-         "measurements or treat a half-circumference as a circumference. Copy actual size labels, not units, "
-         "and leave size unknown when the shop gives none.",
-         "- For a set, include every part explicitly sold together in the shop listing, even if hidden under another "
-         "part in the photos. Do not include items used only for styling.",
-         "- Assess warmth, dressiness and dressiness_basis for each part of a set as well as for the set. "
-         "For every shoe with a shaft, read shoe_height from the upper edge against the leg at its worn position.",
-         "- Record all stated fibres and percentages separately for the shell and lining in fiber. Fill in shine "
-         "and surface from the visible finish, using close and overall views when available.",
-         "- In shop_measurements, keep garment length, model_height and model_size as separate measurements. "
-         "For shoes, include each stated measurement with its reference points and method. Use toe_shape, "
-         "heel_back, vamp and shoe_straps to record how much of the foot is exposed.",
-         "- Describe each handle and strap in handles so its carrying use can be read. Fill in belt_width and "
-         "scarf_width when known. For headwear and gloves, record structure and warmth, with brim for headwear. "
-         "For jewellery, include chain_length in shop_measurements when stated, the worn drop in drop, and the "
-         "fastening type in fastening.means.",
-         "- Use a listed code when it fits. When the item is a narrower case of a listed code, write "
-         "{\"value\": <code>, \"exact\": <your word>}. If no code covers it, use your own words for the value or "
-         "part of a value. "
-         "Use numbers for measurements and the listed steps for the warmth and dressiness ranges. "
-         "Apply the colour register as specified in its field card.",
-         f'- "unknown": {стани["unknown"]}.',
-         f'- uncertain: {стани["uncertain"]}.',
-         f'- "none": {стани["none"]}. Visible and absent (no print, no embellishment, no hood, no straps) is "none", never '
-         '"unknown". Use "none" only if the shop explicitly states absence or the relevant area is visible and the '
-         'feature is absent. An obscured, out-of-frame or indistinct area with no explicit shop statement is "unknown".',
-         '- Use the same value format for "shop_says" as for that field (colour — a shade list).',
-         "- A field of kind \"several\" takes a list. Use the range format in each field card. For warmth, use one code "
-         "when the signs fit that step alone, or a \"from–to\" range when they fit two neighbouring steps.",
-         *(_БЕЗ_ПРОПУСКІВ if без_пропусків else _З_ПРОПУСКАМИ),
-         f'- "description": {в["опис_en"]}',
-         "",
-         "=== FIELDS ==="]
-    for поле in поля_моделі(None):
-        т += [_картка_поля(поле), ""]
-    return "\n".join(т[:-1]) + "\n"
-
-
-def текст_повтору(причина):
-    """Вказівка моделі на повтор зламаної форми відповіді запису (англійською, як промпт). Модель не бачить своєї першої
-    відповіді, тож каже їй лише причину й форму. Єдиний текст повтору для запису з фото, окремих полів і запису за
-    описом."""
-    return (f"Your previous answer could not be read: {причина}. Answer again as one complete raw JSON object in the "
-            "same form.")
-
-
-def повідомлення(слова_крамниці, фото_шт, таблиця=None, частина=None, помилка=None):
-    """Текст користувача: слова крамниці й таблиця мірок; фото додає виклик моделі. `частина` — (вид, номер, з скількох):
-    читання однієї частини комплекту, як окремої речі (`записати`). `помилка` — причина зламаної форми попередньої
-    відповіді: повтор цього самого запиту (`прочитати_з_повтором`)."""
-    т = [f"Shop words{', size table' if таблиця else ''} and {фото_шт} photo(s) of one item follow.", "",
-         "=== SHOP WORDS ===", слова_крамниці or "(none)"]
-    if таблиця:
-        т += ["", "=== SIZE TABLE (from the shop; rows separated by ';') ===", таблиця]
-    if частина:
-        вид, номер, всього = частина
-        т += ["", "=== THIS ITEM ===",
-              f'The listing sells a set. Describe only part {номер} of {всього}, a "{вид}", as one ordinary item: '
-              'write "code", "why" and "description" for this piece alone, not for the set, and do not write "parts". '
-              "The other pieces show only how it is worn."]
-    т += ["", "=== CHECKLIST ===",
-          'Write every field below in "code", in this order, with a value, "none" or "unknown"; leave out only a field '
-          "that cannot apply to this kind of item at all. "
-          'Give a reason in "why" for each "unknown" and "none".',
-          ", ".join(("kind", *(п for п in поля_моделі(None) if п != "kind")))]
-    if помилка:
-        т += ["", "=== FORMAT ERROR ===", текст_повтору(помилка)]
-    return "\n".join(т)
-
-
 # ---------------------------------------------------------------- повтор зламаної форми
-
-
-def прочитати_з_повтором(запитати, місце):
-    """Виклик моделі й розбір запису в один крок: (запис, скільки викликів). `запитати(помилка)` — один виклик моделі,
-    `помилка` — None на першому. Відповідь зламаної форми (`розібрати` кладе причину в `повтор`) повертається тій самій
-    моделі один раз: це новий виклик тим самим запитом із причиною. Модель не бачить першої відповіді й читає наново;
-    зламану відповідь відкинуто цілою, тож у кожного поля лишається один автор, а нових полів поверх неї нема. Повтор у
-    записі лишає рядок `збої` (що спрацювало й чому); повтор, що теж не прочитався, лишає причину в `повтор`."""
-    запис = розібрати(запитати(None), місце)
-    причина = запис.get("повтор")
-    if not причина:
-        return запис, 1
-    повтор = розібрати(запитати(причина), місце)
-    повтор["збої"].append(f"*: зламана форма: прочитано ще раз тим самим запитом ({причина})")
-    return повтор, 2
 
 
 # ---------------------------------------------------------------- перевірка значень
@@ -437,7 +213,7 @@ def _шкала(сп, в):
         if сп["шкала"] == "тіло":
             # Місця на тілі кодувальниця називає й знизу вгору (`ankle–low_calf`): той самий проміжок, порядок не значущий.
             а, б = б, а
-        elif сп["шкала"] != "рука" or коди[б] not in ("straps", "sleeveless"):
+        elif сп["шкала"] != "рука" or коди[б] not in ("strapless", "straps", "sleeveless"):
             raise _Поза(f"«від» вище за «до»: {в!r}")
         else:
             # Архівні діапазони руки могли починатися біля плеча й закінчуватися бретелями або відсутністю рукава.
@@ -594,8 +370,8 @@ def _колір(в, повний):
     пункти = в if isinstance(в, list) else [в]
     if not пункти:
         raise _Поза("порожній перелік")
-    відп = [{"код": x.get("shade"), "частка": x.get("share")} if isinstance(x, dict) else {"код": x, "частка": None}
-            for x in пункти]
+    відп = [{"код": x.get("shade"), "частка": x.get("share"), "назва": x.get("name")} if isinstance(x, dict)
+            else {"код": x, "частка": None, "назва": None} for x in пункти]
     for x in відп:
         if _стан(x["частка"]):
             x["частка"] = None  # частки модель не знає — відтінок без частки
@@ -613,7 +389,13 @@ def _колір(в, повний):
     мітка, збій = відтінки.перевірити({"в": відп}, "фото")
     if збій:
         raise _Поза(збій)
-    return [{"shade": x["код"], "share": x["частка"]} for x in мітка["значення"]]
+    назви = {відтінки.блок(x["код"]): x["назва"] for x in reversed(відп)}
+    return [{"shade": x["код"], "share": x["частка"], **_назва_кольору(назви[x["код"]])} for x in мітка["значення"]]
+
+
+def _назва_кольору(назва):
+    """Звичне слово, яким картка назвала колір (`картка_речі.КОЛЬОРИ`): точніше за блок відтінку."""
+    return {"name": назва} if isinstance(назва, str) else {}
 
 
 def _колір_як_названо(відтінки, відп):
@@ -626,7 +408,7 @@ def _колір_як_названо(відтінки, відп):
             raise _Поза(f"частка {частка!r} поза [0; 1]")
         той = next((у for у in вихід if у["shade"] == назва), None)
         if той is None:
-            вихід.append({"shade": назва, **({"share": частка} if частка is not None else {})})
+            вихід.append({"shade": назва, **({"share": частка} if частка is not None else {}), **_назва_кольору(x["назва"])})
         elif частка is not None:
             той["share"] = round(той.get("share", 0) + частка, 4)
     return вихід
@@ -646,8 +428,8 @@ def _частина_комплекту(в, повний):
         raise _Поза(f"вид частини {в['kind']!r} поза видами місць")
     код, збої = {}, []
     for поле, x in в.items():
-        if поле == "slot" or поле in НАСЛІДКИ:
-            continue
+        if поле == "slot" or поле in НАСЛІДКИ or поле in ВИВЕДЕНІ and поле not in ОСІ_ВИВЕДЕНОГО:
+            continue  # виведене частини рахує той самий код, що й виведене речі (`вивести`)
         значення, збій = поле_запису(поле, x, місце, повний=повний)
         if збій:
             збої.append(збій)
@@ -908,81 +690,6 @@ def _відкритість(код):
     return код
 
 
-def причина_форми(сире, чому, ключі):
-    """Чи відповідь моделі має форму запису: перший JSON-об'єкт (`читач.перший_обʼєкт`, `чому` — його причина, коли
-    об'єкта нема) і хоч один із `ключі` об'єктом. Нема — причина англійською, як промпт, для повтору; є — None. Єдине
-    місце, де форма відповіді запису визнається зламаною: `розібрати` і `з_опису` кладуть причину в запис як `повтор`, а
-    хто викликає модель, повторює запит із нею один раз (`прочитати_з_повтором`, `міст_річ`)."""
-    if сире is None:
-        return чому or "no JSON object in the answer"
-    if any(isinstance(сире.get(к), dict) for к in ключі):
-        return None
-    назва = " or ".join(f'"{к}"' for к in ключі)
-    return f"the answer has no {назва} object"
-
-
-def розібрати(текст, місце):
-    """Відповідь моделі → повний запис із кодом, джерелами, описом і збоями форми. Зламана форма (`причина_форми`) —
-    причина в `повтор`."""
-    # Той самий читач, що на інших межах (`ядро.читач`): перший JSON-обʼєкт; огорожа й текст довкола — не вада.
-    сире, _журнал, чому = читач.перший_обʼєкт(текст)
-    повтор = причина_форми(сире, чому, ("code",))
-    if сире is None:
-        return {"місце": місце, "код": {}, "крамниця": [], "крамниця_каже": {}, "опис": НЕВІДОМО,
-                "збої": [f"*: не JSON: {чому}"], "повтор": повтор}
-    код, збої, слова = {}, [], {}
-    for поле, в in (сире.get("code") if isinstance(сире.get("code"), dict) else {}).items():
-        значення, збій = поле_запису(поле, в, місце, повний=True)
-        if збій:
-            збої.append(збій)
-        if значення is not None:
-            код[поле] = значення
-        if поле == "colour" and isinstance(в, list) and isinstance(значення, dict) and НЕ_ПЕВНИЙ in значення:
-            слова.setdefault("code", {})[поле] = в
-        if isinstance(в, dict) and set(в) == {"value", "exact"}:
-            слова.setdefault("code", {})[поле] = в
-        if в == "uncertain" or ((збій or значення is None) and поле != "parts" and not _порожнє_слово(в)):
-            слова.setdefault("code", {})[поле] = в  # слово моделі, яке не лягло у форму поля, не губиться (п.7 паспорта)
-        # R-FP-01 [default]: категорія й ознака — окремі осі. Назва виду, що вже несе ознаку (`wrap_dress`, `slip_dress`),
-        # зводиться до коду виду (`dress`), а ознака не губиться: слово моделі лишається в `слова.code.kind`.
-        if поле == "kind" and isinstance(в, str) and isinstance(значення, str) and в != значення:
-            слова.setdefault("code", {})[поле] = в
-        # R-ONT-05 [soft]: `parts` — частини КОМПЛЕКТУ (місце «комплект» або `kind: set`), не частини одного предмета. Комір, капюшон, кишені речі — прямі поля
-        # (`collar`, `hood`, `pockets`, `neckline`, `details`). Перелік `parts` на речі не-комплекті не сплющує її в
-        # комплект: частини лишаються словом моделі в `слова.code.parts`, а збій називає причину.
-        if (поле == "parts" and місце != "комплект" and сире["code"].get("kind") != "set"
-                and not _порожнє_слово(в) and в != "none"):
-            збої.append("parts: частини одного предмета не сплющують у parts — комір, капюшон, кишені йдуть прямими полями")
-            слова.setdefault("code", {})[поле] = в
-    код = _відкритість(код)
-    з_крамниці = [п for п in сире.get("from_shop") or [] if isinstance(п, str) and п in код
-                  and "крамниця" in ПОЛЯ[п]["джерела"]] if isinstance(сире.get("from_shop"), list) else []
-    крамниця = sorted({*з_крамниці, *(п for п in код if "фото" not in ПОЛЯ[п]["джерела"] and п not in ВИВЕДЕНІ)},
-                      key=_ПОРЯДОК.__getitem__)
-    каже = {}
-    for поле, в in (сире.get("shop_says") if isinstance(сире.get("shop_says"), dict) else {}).items():
-        значення, збій = поле_запису(поле, в, місце, повний=True)
-        if збій:
-            збої.append(f"shop_says.{збій}")
-            if not _порожнє_слово(в):
-                слова.setdefault("shop_says", {})[поле] = в  # слово крамниці у відповіді моделі лишається як є
-        elif значення not in (None, НЕВІДОМО) and значення != код.get(поле):
-            каже[поле] = значення
-    опис = сире.get("description")
-    запис = {"місце": місце, "код": код, "повний_запис": True, "крамниця": крамниця, "крамниця_каже": каже,
-             "опис": опис if isinstance(опис, str) and опис and not опис.isspace() else НЕВІДОМО, "збої": збої}
-    # Причина «невідомо»/«none» — слово моделі про те, що вона дивилась і не знайшла: поле без значення без неї — пропуск.
-    причини = {п: р for п, р in (сире.get("why") if isinstance(сире.get("why"), dict) else {}).items()
-               if п in код and isinstance(р, str) and р and not р.isspace()}
-    if причини:
-        запис["причини"] = причини
-    if слова:
-        запис["слова"] = слова
-    if повтор:
-        запис["повтор"] = повтор
-    return запис
-
-
 # ---------------------------------------------------------------- виведення
 def _зн(код, поле):
     """Відоме значення поля; None — нема, «невідомо», «не певний»."""
@@ -1086,13 +793,6 @@ def _умови_прізвиська(к):
         "baseball_cap": lambda: вид == "cap" and _зн(к, "structure") == "soft",
         "flat_cap": lambda: вид == "cap" and _зн(к, "structure") == "rigid",
     }
-
-
-# Поля, які читають умови прізвиська (`_умови_прізвиська`): прізвиськом річ зве вона й картка, тож переклад опису
-# пише й їх. Тест звіряє перелік з умовами.
-ПОЛЯ_ПРІЗВИСЬКА = ("kind", "fabric_type", "material", "colour", "extras", "fastening", "fit", "construction",
-                   "sleeve_length", "collar", "hood", "silhouette", "length", "front_closure", "insulation",
-                   "shoe_height", "heel_shape", "heel_cm", "scarf_width", "structure")
 
 
 def прізвисько(код):
@@ -1248,85 +948,6 @@ def вивести(код, місце_речі):
 
 
 # ---------------------------------------------------------------- запис
-def _місце_відповіді(код):
-    """Місце речі без місця — з виду її відповіді (`місце`): вид одного місця — воно; кольє чи браслет без довжини на
-    тілі та «не певний» між видами різних місць — `{"не_певний": [місця]}`; виду нема — «невідомо»."""
-    вид = код.get("kind")
-    if isinstance(вид, dict) and НЕ_ПЕВНИЙ in вид:
-        де = tuple(dict.fromkeys(м for к in вид[НЕ_ПЕВНИЙ] for м in місця_виду(к)))
-        return де[0] if len(де) == 1 else {НЕ_ПЕВНИЙ: list(де)} if де else НЕВІДОМО
-    return місце(код)
-
-
-def _прочитати_частину(модель, слова_крамниці, фото, таблиця, частина, слот):
-    """Одна частина комплекту — окремий виклик тим самим запитом, кадрами й текстом крамниці, що й річ (наряд #5657, крок
-    4а, рішення менеджера 10.12): відповідь — запис речі. Зламана форма — одне нове читання тим самим запитом із причиною (`прочитати_з_повтором`);
-    огризок (чотири поля й менше) — одне нове читання; разом не більше двох викликів. Поля частини беруться лише з цієї
-    відповіді: з рівня набору в частину код нічого не переносить (п.7 паспорта)."""
-    місце = слот if слот in МІСЦЯ else None
-
-    def запитати(помилка):
-        return модель(підказка(True), повідомлення(слова_крамниці, len(фото), таблиця, частина, помилка), фото)
-    запис, викликів = прочитати_з_повтором(запитати, місце)
-    if викликів == 1 and len(запис["код"]) <= 4:
-        запис, викликів = розібрати(запитати(None), місце), 2
-    return запис, викликів
-
-
-def записати(місце_речі, слова_крамниці, фото, модель, таблиця=None):
-    """Фото й слова крамниці → запис {місце, код, крамниця, крамниця_каже, опис, збої, джерело_місця, викликів}.
-
-    Окремий вхід для скриншотів купівлі й відтворення давніх проб. Каталог
-    і речі гардеробу збирає `з_опису`. Тут модель бачить фото й називає
-    частини комплекту, які потім читає окремо."""
-    запис, запис_викликів = прочитати_з_повтором(
-        lambda помилка: модель(підказка(True), повідомлення(слова_крамниці, len(фото), таблиця, None, помилка), фото),
-        місце_речі)
-    код = запис["код"]
-    запис["викликів"] = запис_викликів
-    частини = код.get("parts")
-    if isinstance(частини, list) and частини and all(isinstance(ч, dict) for ч in частини):
-        нові, опис_частин = [], []
-        for н, ч in enumerate(частини, 1):
-            вид = ч.get("kind") if isinstance(ч.get("kind"), str) else "part"
-            чит, спроб = _прочитати_частину(модель, слова_крамниці, фото, таблиця, (вид, н, len(частини)), ч.get("slot"))
-            запис["викликів"] += спроб
-            if not чит["код"]:  # частина не прочиталась: лишається вид і місце з першого читання, збій — у запису
-                запис["збої"].append(f"parts[{н}]: частину не прочитано: {'; '.join(чит['збої'])[:200]}")
-                нові.append(ч)
-                опис_частин.append(None)
-                continue
-            запис["збої"] += [f"parts[{н}].{з}" for з in чит["збої"]]
-            слот = ч.get("slot") if ч.get("slot") in МІСЦЯ else _місце_відповіді(чит["код"])
-            слот = слот if isinstance(слот, str) else НЕВІДОМО
-            нові.append({"slot": слот, **чит["код"]})
-            if чит.get("слова"):
-                запис.setdefault("слова", {}).setdefault("parts", {})[str(н)] = чит["слова"]
-            опис_частин.append({"опис": чит["опис"], **({"причини": чит["причини"]} if чит.get("причини") else {}),
-                                **({"крамниця_каже": чит["крамниця_каже"]} if чит.get("крамниця_каже") else {})})
-        код["parts"] = нові
-        запис["частини_запису"] = опис_частин
-    return _завершити(запис, місце_речі)
-
-
-def з_готового(сирий, місце_речі=None):
-    """Запис із відповіді, яку модель уже віддала й читач перевірив за схемою (`фото_покупки`): розбір без нового виклику
-    моделі й без повтору — форму тут уже перевірено. `сирий` — готовий запис речі (словник)."""
-    запис = розібрати(json.dumps(сирий, ensure_ascii=False), місце_речі)
-    запис["викликів"] = 0
-    return _завершити(запис, місце_речі)
-
-
-def _завершити(запис, місце_речі):
-    """Місце речі, його джерело й виведені поля коду: спільний кінець `записати` і `з_готового`."""
-    код = запис["код"]
-    без_місця = місце_речі is None
-    if без_місця:
-        місце_речі = _місце_відповіді(код)
-        запис["місце"] = місце_речі
-    запис["джерело_місця"] = "код" if без_місця or місце(код) == місце_речі else "каталог"
-    запис["код"].update(вивести(код, місце_речі))
-    return запис
 
 
 # Відповіді, з яких код виводить поле, що його читають правила: правило читає форму, а питають її осі.
@@ -1373,82 +994,14 @@ def факти(запис):
 # не відбудовується зі списку кодів, навіть коли відповідь про факти порожня.
 ОЦІНКИ = ("dressiness", "warmth", "purpose", "water_protection")
 _ЗАКРИТІ_ШКАЛИ = frozenset(ПОЛЯ[п]["значення"]["шкала"] for п in ОЦІНКИ if "шкала" in ПОЛЯ[п]["значення"])
-_ЛИШЕ_КРАМНИЦЯ = {"fiber", "metal", "lining", "insulation", "shop_season", "shop_measurements",
-                   "heel_cm", "pile_height_mm", "denier", "fineness", "plating"}
-_СЛОВА_ШКАЛ = {
-    "sleeve_length": {"long": "wrist", "long_sleeves": "wrist", "short": "shoulder–above_elbow",
-                      "three_quarter": "below_elbow", "three-quarter": "below_elbow", "3/4": "below_elbow", "strapless": "sleeveless"},
-    "length": {"mini": "mid_thigh–above_knee", "midi": "below_knee–mid_calf", "maxi": "ankle–floor",
-               "mid_hip": "hip", "above the knee": "above_knee"},
-}
 
 
-def _видиме(поле):
-    return поле in ПОЛЯ and "фото" in ПОЛЯ[поле]["джерела"] and поле not in _ЛИШЕ_КРАМНИЦЯ
-
-
-# Поле запису, з якого річ (`річ.читати`) бере поле, що його читає правило (`правила.json`, «річ»).
-_ПОЛЕ_ЗАПИСУ_РЕЧІ = {"колір": "colour", "візерунок": "print", "ошатність": "dressiness", "тип": "kind",
-                     "крій": "silhouette", "каблук": "heel_cm", "довжина": "length"}
 with Path(__file__).with_name("дані").joinpath("правила.json").open(encoding="utf-8") as _файл:
     _ПРАВИЛА = json.load(_файл)
 # Поля, які читають осі пулу й суду однієї речі (`правила_речі`) і величини складу, хоч рядка в `правила.json` вони не
 # мають: їх пише прилад `прилади/поля_правил_ядра.py`, проганяючи правила на справжніх записах каталогу.
 with Path(__file__).with_name("дані").joinpath("поля_правил_ядра.json").open(encoding="utf-8") as _файл:
     _ПОЛЯ_ОСЕЙ = json.load(_файл)
-
-
-@lru_cache(maxsize=2 * (len(МІСЦЯ) + 1))
-def поля_правил(місце):
-    """Поля запису, які читають правила корпусу про річ цього місця, — ті, що модель може назвати з опису (поля
-    кодбука місця, `кодбук`): рядки `правила.json` («код» і «річ») і поля, які справді читають осі `правила_речі` та
-    величини складу (`дані/поля_правил_ядра.json`)."""
-    можна = set(_поля_кодбука(місце))
-    поля = []
-    for правило in _ПРАВИЛА.values():
-        слоти = правило.get("слоти")
-        if слоти and місце not in слоти:
-            continue
-        for поле in (*(правило.get("код") or ()), *(_ПОЛЕ_ЗАПИСУ_РЕЧІ.get(п) for п in правило.get("річ") or ())):
-            поля.extend(п for п in ОСІ_ВИВЕДЕНОГО.get(поле, (поле,)) if п in можна and п not in поля)
-    поля.extend(п for поле in _ПОЛЯ_ОСЕЙ.get(місце, ()) for п in ОСІ_ВИВЕДЕНОГО.get(поле, (поле,))
-                if п in можна and п not in поля)
-    return tuple(field for field in поля if not (місце == "комплект" and field == "length"))
-
-
-def _derive(record):
-    code = record["код"]
-    for field in ВИВЕДЕНІ:
-        code.pop(field, None)
-    code.update(вивести(code, record.get("місце")))
-
-
-# ---------------------------------------------------------------- мовчання опису
-# Модель кодує з тексту й фото не бачить, тож коли опис про ознаку мовчить, «нема» їй узяти нізвідки: для тієї самої речі
-# в іншому кольорі вона казала то «none», то «невідомо» (корінь `Річ-запис-речі`, #6626). Правило одне на всі поля:
-#   «none», яке модель сама підписала підставою «silence» (`слова.basis`), — «невідомо»;
-#   `умова` поля в таблиці (`дані/мітки_речі.json`: питання стоїть лише за певної відповіді іншої клітинки — `lapel_type`,
-#       коли комір з лацканами) не виконана — «не стосується», окремий стан, не «none» й не «невідомо»;
-#   «none» словами опису, «none» без підстави й значення моделі лишаються.
-# Слів опису код не читає (п.12 `аудит/ПРОДУКТ.md`): що опис мовчав, каже підстава моделі. Комплект: кожну частину кодує
-# свій `з_опису`, тож правило діє в ній само.
-_МОВЧАННЯ = "silence"
-
-
-def _листки(в):
-    if isinstance(в, dict):
-        for частина in в.values():
-            yield from _листки(частина)
-    elif isinstance(в, (list, tuple)):
-        for частина in в:
-            yield from _листки(частина)
-    else:
-        yield в
-
-
-def _без_значення(в):
-    """Значення в клітинці нема: кожна її частина — «none», «невідомо» чи «не стосується»."""
-    return all(л in (None, _НЕМА[0], НЕВІДОМО, НЕ_СТОСУЄТЬСЯ) for л in _листки(в))
 
 
 def _коди_клітинки(в):
@@ -1461,400 +1014,6 @@ def _коди_клітинки(в):
         частини = [_коди_клітинки(к) for к in в[НЕ_ПЕВНИЙ]]
         return set().union(*частини) if частини and all(ч is not None for ч in частини) else None
     return None
-
-
-def умова_виконана(код, умова):
-    """True — питання стоїть, False — не стоїть, None — за наявними клітинками не сказати (клітинки умови нема, вона
-    «невідомо» чи кандидати по обидва боки). Умова — `{"поле": <клітинка>, "коди": [<коди, за яких питання стоїть>]}`."""
-    коди = _коди_клітинки(код.get(умова["поле"]))
-    if коди is None or коди & {НЕВІДОМО, НЕ_СТОСУЄТЬСЯ}:
-        return None
-    дозволені = set(умова["коди"])
-    if коди <= дозволені:
-        return True
-    return False if not коди & дозволені else None
-
-
-def застосувати_мовчання(запис):
-    """Правило мовчання в клітинках запису, які модель заповнила (`з_опису`). Міняє `код`, `причини`, `слова.basis`."""
-    код = запис["код"]
-    причини = запис.get("причини", {})
-    підстави = запис.get("слова", {}).get("basis", {})
-    for поле in [п for п, рядок in підстави.items() if рядок == _МОВЧАННЯ]:
-        if поле in код and _без_значення(код[поле]):
-            код[поле] = НЕВІДОМО
-            del підстави[поле]  # підстава є лише в відповіді-значенні
-    # Умови читають клітинки після першого правила: «none» з тиші в полі умови нічого про неї не каже.
-    for поле, в in list(код.items()):
-        умова = ПОЛЯ.get(поле, {}).get("умова")
-        if умова and _без_значення(в) and умова_виконана(код, умова) is False:
-            код[поле] = НЕ_СТОСУЄТЬСЯ
-            причини.pop(поле, None)
-            підстави.pop(поле, None)
-    for ключ, де in (("причини", запис), ("basis", запис.get("слова", {}))):
-        if ключ in де and not де[ключ]:
-            del де[ключ]
-
-
-# ---------------------------------------------------------------- кодування опису
-# Одна модель, що не бачить фото, читає опис і кодбук місця речі й відповідає на кожне питання таблиці. Каталог і гардероб
-# кодують однаково (корінь `Річ-запис-речі`, п.1; крок #6500). Ні назви моделі, ні речень про окремі випадки тут нема:
-# що значить поле й де його межі, каже його картка в `дані/мітки_речі.json`.
-ЗАПИТ_КОДУВАННЯ = """You are a garment expert coding one item for a styling app. You get its description, written by someone who looked at the shop's photos; you do not see the photos. Below is the codebook: every question about this kind of item, with its definition and its values.
-
-Answer every question as an expert who has read and understood the whole description. Work each answer out from everything it says about the item - its kind, cut, lengths, widths, materials and construction - and from what an expert knows follows from them, not only from sentences that use the codebook's words. Choose the value whose definition fits. If no listed value fits, write your own word rather than forcing a listed one; if two fit, answer {"uncertain": [first, second]}.
-
-The description is meant to be complete for what the photos show. Where it describes a part and mentions no such feature there, the feature is absent ("none"); a property it does not mention is the ordinary one for such an item. The basis of such an answer is the word "silence".
-
-Three answers are not values:
-- {"unknown": "hidden"} - the description says this part is not visible, or only the shop can know it (measurements, composition);
-- {"unknown": "not said"} - the part is visible, but neither the description nor expert knowledge settles the question;
-- "n/a" - the question has no meaning for this kind of item.
-
-Return raw JSON {"code": {field: answer}, "basis": {field: the words of the description the answer stands on, or "silence"}}, with every field of the codebook in its order; no basis for an answer that is not a value."""
-
-_ПРО_ОРІЄНТИРИ = ('Visible references on the worn garment: {}. Only record length with hem, an arm endpoint with cuff, '
-                  'fit or fit_zones with fit, and rise with waistband; without its reference the answer is '
-                  '{{"unknown": "hidden"}}. Straps and sleeveless are visible without an arm endpoint. A style word '
-                  'alone does not locate a garment on a body.')
-
-
-def _поля_кодбука(місце):
-    """Поля, про які питають річ цього місця: усе, що модель може закрити з опису. Поза кодбуком лише слова крамниці
-    (`_ЛИШЕ_КРАМНИЦЯ`) і виведене кодом (`ВИВЕДЕНІ`). Місце None — річ, чийого місця ще нема: усі поля."""
-    return tuple(п for п in поля_моделі(місце) if _видиме(п))
-
-
-@lru_cache(maxsize=len(МІСЦЯ) + 1)
-def кодбук(місце=None, без=()):
-    """Кодбук місця: картка кожного поля, його означення, межі значень і умова «невідомо», в порядку таблиці. `без` —
-    поля, яких кодувальниці не питають, бо їхнє значення код бере з опису (`значення_з_рядків`)."""
-    return "\n\n".join(_картка_поля(поле) for поле in _поля_кодбука(місце) if поле not in без)
-
-
-def кодбук_полів(поля):
-    """Кодбук названих полів у порядку таблиці, незалежно від місця речі."""
-    невідомі = [п for п in поля if п not in ПОЛЯ]
-    if невідомі:
-        raise ValueError(f"поля поза таблицею: {невідомі}")
-    return "\n\n".join(_картка_поля(п) for п in ПОЛЯ if п in set(поля))
-
-
-def _рядки_шкали(поле):
-    """{точний рядок опису: значення запису} для поля-шкали: щабель («light») і «від to до» («neat to very smart») у
-    тому написанні, яким описувачка кінчає опис. Слова код не тлумачить: рядок або є дослівно, або його нема."""
-    коди = ШКАЛИ[ПОЛЯ[поле]["значення"]["шкала"]]
-    назва = {"warmth": "Warmth", "dressiness": "Dressiness"}[поле]
-    слово = {к: "very smart" if к == "very_smart" else к for к in коди}
-    вихід = {f"{назва}: {слово[к]}": к for к in коди}
-    if ПОЛЯ[поле]["значення"].get("від_до"):
-        вихід.update({f"{назва}: {слово[а]} to {слово[б]}": f"{а}–{б}" for і, а in enumerate(коди) for б in коди[і + 1:]})
-    return вихід
-
-
-def значення_з_рядків(опис, місце_речі=None):
-    """{поле: (значення, рядок опису)} для рядків опису «Warmth: …» і «Dressiness: …», які в ньому стоять дослівно: щабель
-    шкали чи «від to до». Рядка, якого нема, чи такого, що ніяк не читається (чи їх два різні), код не бере, і про поле
-    питають кодувальницю. Значення дорівнює рядкові опису: кодувальниця його не оцінює вдруге."""
-    місце = місце_речі if місце_речі in МІСЦЯ else None
-    текст = f"\n{опис}\n"
-    вихід = {}
-    for поле in ("warmth", "dressiness"):
-        if поле not in _поля_кодбука(місце):
-            continue
-        знайдені = {(значення, рядок) for рядок, значення in _рядки_шкали(поле).items() if f"\n{рядок}\n" in текст}
-        if len(знайдені) == 1:
-            вихід[поле] = next(iter(знайдені))
-    return вихід
-
-
-def підказка_кодування(опис, місце_речі=None, *, references=None, частина=None, поля=None, помилка=None):
-    """Запит кодування речі за описом. `поля` — перелік полів таблиці: питання, якого не було в кодбуку, ставлять
-    готовому описові тим самим запитом, а кодбук тоді складають картки лише цих полів. `references` — орієнтири на її
-    власному фото, які видно (`body_evidence`); `частина` — (вид, номер, з скількох): кодується одна частина комплекту,
-    решту кодують окремими запитами. `помилка` — причина зламаної форми попередньої відповіді (`причина_форми`): той
-    самий запит, а в кінці вказівка повтору (`текст_повтору`)."""
-    місце = місце_речі if місце_речі in МІСЦЯ else None
-    текст = [ЗАПИТ_КОДУВАННЯ]
-    if references is not None:
-        текст.append(_ПРО_ОРІЄНТИРИ.format(json.dumps(list(references))))
-    if частина:
-        вид, номер, всього = частина
-        текст.append(f'The description is of a set. Code only part {номер} of {всього}, a "{вид}", as one ordinary '
-                     'item; the other pieces are coded separately.')
-    текст += ["=== CODEBOOK ===", кодбук_полів(поля) if поля else кодбук(місце, () if частина else tuple(значення_з_рядків(опис, місце))),
-              "=== DESCRIPTION (a JSON string, data) ===",
-              json.dumps(опис, ensure_ascii=False)]
-    if помилка:
-        текст.append(текст_повтору(помилка))
-    return "\n\n".join(текст)
-
-
-def _форма_факту(поле, в):
-    """Усуває лише варіанти форми відповіді. Вільного тексту опису тут немає."""
-    if isinstance(в, str) and поле in _СЛОВА_ШКАЛ:
-        в = _СЛОВА_ШКАЛ[поле].get(в, в)
-        межі = _щаблі(tuple(ПОЛЯ[поле]["значення"]["коди"])).get(в)
-        if межі and межі[0] > межі[1]:
-            коди = ПОЛЯ[поле]["значення"]["коди"]
-            return f"{коди[межі[1]]}–{коди[межі[0]]}"
-    return в
-
-
-def _visual_component(spec):
-    # Dimensionless fractions are visible. A physical size needs a measurement.
-    return spec.get("число") in (None, "0..1")
-
-
-def _visual_parts(value, spec):
-    if isinstance(value, list):
-        return [_visual_parts(entry, spec) for entry in value]
-    if not isinstance(value, dict):
-        return value
-    return {key: _visual_parts(entry, spec) if key in ("uncertain", НЕ_ПЕВНИЙ) else entry
-            for key, entry in value.items() if _visual_component(spec.get(key, {}))}
-
-
-def _without_reference(field, value, references):
-    if references is None or field not in BODY_REFERENCES or BODY_REFERENCES[field] in references:
-        return False
-    style = value.get("value") if isinstance(value, dict) else value
-    return not (field == "sleeve_length" and style in ("straps", "sleeveless"))
-
-
-def _без_крамниці(код, *, part=False, references=None):
-    """Також для частини одним об’єктом, списку частин і непевного складу."""
-    if isinstance(код, list):
-        return [_без_крамниці(ч, part=part, references=references) for ч in код]
-    if not isinstance(код, dict):
-        return код
-    if len(код) == 1 and next(iter(код)) in ("uncertain", НЕ_ПЕВНИЙ):
-        return {п: _без_крамниці(в, part=part, references=references) for п, в in код.items()}
-    вихід = {}
-    for п, в in код.items():
-        if not _видиме(п) and not (part and п == "slot"):
-            continue
-        if п == "material":
-            # A different JSON shape cannot make natural leather or fur identifiable from pixels.
-            material, _ = поле_факту(п, в, "інше")
-            for pair in (["leather", "faux_leather"], ["fur", "faux_fur"]):
-                if material in pair:
-                    в = {"uncertain": pair}
-        if п in ПОЛЯ and "частини" in ПОЛЯ[п]["значення"]:
-            в = _visual_parts(в, ПОЛЯ[п]["значення"]["частини"])
-        if п == "parts":
-            # A reference for the whole set cannot identify which piece it belongs to.
-            в = _без_крамниці(в, part=True, references=[] if references is not None else None)
-        if _without_reference(п, в, references):
-            в = "unknown"
-        вихід[п] = в
-    return вихід
-
-
-def _json_форми(код):
-    """Розгортає цілі JSON-об'єкти й масиви лише в складених полях словника.
-
-    Текст, скаляри й невідомі поля лишаються як є. Це форма, а не нове свідчення:
-    обмеження джерел застосовується вже після розгортання, також усередині комплекту.
-    """
-    def не_json(в):
-        raise ValueError(в)
-
-    def значення(в, сп, кілька=False):
-        if isinstance(в, str) and (кілька or any(к in сп for к in ("частини", "речі", "реєстр"))):
-            try:
-                чит = json.loads(в, parse_constant=не_json)
-            except (ValueError, RecursionError):
-                return в
-            if isinstance(чит, dict) and any(к in сп for к in ("частини", "речі", "реєстр")):
-                в = чит
-            elif isinstance(чит, list) and (кілька or any(к in сп for к in ("частини", "речі", "реєстр"))):
-                в = чит
-        if "речі" in сп:
-            if isinstance(в, list):
-                return [значення(ч, сп) for ч in в]
-            if isinstance(в, dict):
-                return _json_форми(в)
-        if "частини" in сп:
-            if isinstance(в, list):
-                пункти = []
-                for ч in в:
-                    розгорнуте = значення(ч, сп)
-                    if isinstance(ч, str) and isinstance(розгорнуте, list):
-                        пункти.extend(розгорнуте)
-                    else:
-                        пункти.append(розгорнуте)
-                return пункти
-            if isinstance(в, dict):
-                return {к: значення(ч, сп["частини"][к]) if к in сп["частини"] else ч
-                        for к, ч in в.items()}
-        return в
-
-    return {п: значення(в, ПОЛЯ[п]["значення"], ПОЛЯ[п]["кратність"] == "кілька") if п in ПОЛЯ else в
-            for п, в in код.items()}
-
-
-# Три відповіді, що не є значенням, — як їх пише кодувальниця (`ЗАПИТ_КОДУВАННЯ`) і як їх зберігає запис: значення поля
-# стоїть «невідомо» (читач бачить те саме, що й досі), а причина лежить у `причини[поле]`.
-ПРИЧИНИ_НЕВІДОМО = ("hidden", "not_said", "not_applicable")
-_СЛОВА_ПРИЧИН = {"hidden": "hidden", "not said": "not_said", "not_said": "not_said", "n/a": "not_applicable",
-                 "not applicable": "not_applicable", "not_applicable": "not_applicable"}
-
-
-def причина_невідомого(в):
-    """Відповідь кодувальниці про поле → причина, коли це не значення: `{"unknown": "hidden"}` — «не видно або знає лише
-    крамниця», `{"unknown": "not said"}` — «опис мовчить», `"n/a"` — «не стосується»; інакше None («unknown» без причини
-    й саме значення причини не мають)."""
-    слово = в.get("unknown") if isinstance(в, dict) and len(в) == 1 else в if isinstance(в, str) else None
-    return _СЛОВА_ПРИЧИН.get(слово) if isinstance(слово, str) else None
-
-
-def _згорнути_не_відповіді(в, знайдені):
-    """Не-відповіді кодувальниці (`причина_невідомого`) на будь-якій глибині → «unknown»; їхні причини — у `знайдені`.
-    Поле, де нічого іншого нема, лишається з причиною, а частина об'єкта — частиною «невідомо»."""
-    if (причина := причина_невідомого(в)):
-        знайдені.append(причина)
-        return "unknown"
-    if isinstance(в, dict):
-        return {к: _згорнути_не_відповіді(x, знайдені) for к, x in в.items()}
-    if isinstance(в, list):
-        return [_згорнути_не_відповіді(x, знайдені) for x in в]
-    return в
-
-
-def _підстави(відповідь, код, причини):
-    """Підстава кожної відповіді з `basis`: слова опису або «silence». Не-відповідь підстави не має."""
-    підстава = відповідь.get("basis") if isinstance(відповідь.get("basis"), dict) else {}
-    return {п: в for п, в in підстава.items()
-            if п in код and п not in причини and код[п] != НЕВІДОМО and isinstance(в, (str, list, dict)) and в}
-
-
-def з_опису(опис, відповідь, місце_речі=None, *, references=None, частина=False):
-    """Запис кодування: відповідь кодувальниці `{"code": …, "basis": …}` (`підказка_кодування`) → запис речі. Поля, яких
-    вона не мала писати (слова крамниці, виведене кодом), у запис не потрапляють, а слово моделі про них лежить у `слова`."""
-    дані, _, причина = читач.перший_обʼєкт(відповідь)
-    повтор = причина_форми(дані, причина, ("code",))
-    дані = дані or {}
-    сирий_код = dict(дані["code"]) if isinstance(дані.get("code"), dict) else {}
-    причини = {}
-    з_рядків = {} if частина else значення_з_рядків(опис, місце_речі)  # два рядки опису — про цілу річ, не про її частину
-    сирий_код.update({поле: значення for поле, (значення, _) in з_рядків.items()})
-    for поле, в in сирий_код.items():
-        знайдені = []
-        сирий_код[поле] = в = _згорнути_не_відповіді(в, знайдені)
-        порожнє = в == "unknown" or (isinstance(в, dict) and bool(в) and all(x == "unknown" for x in в.values()))
-        if порожнє:
-            сирий_код[поле] = "unknown"  # об'єкт, де нема жодної відомої частини, — те саме «невідомо», а не збій форми
-            if знайдені and len(set(знайдені)) == 1:
-                причини[поле] = знайдені[0]
-    код = _json_форми(сирий_код)
-    змінені = {п: в for п, в in сирий_код.items() if в != код[п]}
-    додаткові = {п: в for п, в in код.items() if п not in ПОЛЯ}
-    visible = _без_крамниці(код, references=references)
-    змінені.update({key: сирий_код[key] for key in visible if visible[key] != код[key]})
-    причини.update({key: "hidden" for key in visible if visible[key] == "unknown" and код[key] != "unknown"})
-    код = visible
-    запис = розібрати(json.dumps({"code": {п: _форма_факту(п, в) for п, в in код.items()}, "why": причини,
-                                  "description": опис}, ensure_ascii=False), місце_речі)
-    if повтор:
-        запис["повтор"] = повтор
-    if змінені or додаткові:
-        запис.setdefault("слова", {}).setdefault("code", {}).update({**змінені, **додаткові})
-    код = запис["код"]
-    if not код:
-        запис["збої"].append(причина or "Немає фактів про річ")
-    дані = {**дані, "basis": {**(дані["basis"] if isinstance(дані.get("basis"), dict) else {}),
-                               **{поле: рядок for поле, (_, рядок) in з_рядків.items()}}}
-    if (підстави := _підстави(дані, код, запис.get("причини", {}))):
-        запис.setdefault("слова", {})["basis"] = підстави
-    місце_коду = _місце_відповіді(код)
-    місце_речі = місце_речі or місце_коду
-    if місце_речі == "комплект" and "length" in код:
-        # A jacket and trousers can each have a hem. A single response has no named owner.
-        запис.setdefault("слова", {}).setdefault("code", {})["length"] = сирий_код["length"]
-        код.pop("length")
-    запис["місце"] = місце_речі
-    запис["джерело_місця"] = "код" if місце_речі == місце_коду else "каталог"
-    застосувати_мовчання(запис)
-    _derive(запис)
-    _validate_colour(запис)
-    return запис
-
-
-МАКС_ЧАСТИН = 8  # частин комплекту, які кодують окремими запитами; решта лишається видом і місцем
-
-
-def _частини_комплекту(запис, опис, відповіді_частин, references):
-    """Частини комплекту, названі першою відповіддю, кодують окремо: кожна — запит її місця з тим самим описом. Повертає
-    частини, чиїх відповідей ще нема, `(вид, номер, з скількох, місце)`; відповідь, яка є, лягає в частину тим самим
-    розбором, що й річ. Полів частини з рівня набору код не переносить."""
-    частини = запис["код"].get("parts")
-    if not (isinstance(частини, list) and частини and all(isinstance(ч, dict) for ч in частини)):
-        return ()
-    чекає, нові, пояснення = [], [], []
-    for номер, ч in enumerate(частини, 1):
-        пояснення.append({})
-        вид = ч.get("kind") if isinstance(ч.get("kind"), str) else "part"
-        місце = ч["slot"] if ч.get("slot") in МІСЦЯ else None
-        if номер > МАКС_ЧАСТИН:
-            запис["збої"].append(f"parts[{номер}]: частину не прочитано: у комплекті понад {МАКС_ЧАСТИН} частин")
-            нові.append(ч)
-            continue
-        if відповіді_частин is None:
-            чекає.append((вид, номер, len(частини), місце))
-            нові.append(ч)
-            continue
-        відповідь = відповіді_частин[номер - 1] if номер <= len(відповіді_частин) else None
-        if not isinstance(відповідь, str) or not відповідь:
-            запис["збої"].append(f"parts[{номер}]: частину не прочитано: відповіді нема")
-            нові.append(ч)
-            continue
-        чит = з_опису(опис, відповідь, місце, references=[] if references is not None else None, частина=True)
-        if not чит["код"]:
-            запис["збої"].append(f"parts[{номер}]: частину не прочитано: {'; '.join(чит['збої'])[:200]}")
-            нові.append(ч)
-            continue
-        запис["збої"] += [f"parts[{номер}].{з}" for з in чит["збої"]]
-        слот = місце if місце else _місце_відповіді(чит["код"])
-        # Виведені поля частини код рахує, коли читає її (`річ.частини`): у запис набору вони не йдуть.
-        нові.append({"slot": слот if isinstance(слот, str) else НЕВІДОМО,
-                     **{п: в for п, в in чит["код"].items() if п not in ВИВЕДЕНІ}})
-        if чит.get("слова"):
-            запис.setdefault("слова", {}).setdefault("parts", {})[str(номер)] = чит["слова"]
-        if чит.get("причини"):
-            пояснення[-1] = {"причини": чит["причини"]}
-    запис["код"]["parts"] = нові
-    if any(пояснення):
-        запис["частини_запису"] = пояснення
-    return tuple(чекає)
-
-
-def record_description(description, answer, slot=None, *, photo_kind=None, references=None, part_answers=None):
-    """Запис речі з відповіді кодувальниці: (запис, частини комплекту, яких ще не закодовано). Каталог і гардероб — той самий
-    шлях. Відповідь одна: порожнє поле — відповідь «не видно», «опис мовчить» чи «не стосується», а не привід питати вдруге;
-    запитів більше за один лише тоді, коли річ — комплект, і тоді вони про його частини, а не про той самий опис."""
-    if slot is not None and slot not in GARMENT_SLOTS:
-        references = None
-    record = з_опису(description, answer, slot, references=references)
-    if record.get("повтор"):
-        return record, ()  # зламану форму повторюють (`причина_форми`): запису нема, частин теж
-    if references is not None:
-        record.setdefault("слова", {})["body_evidence"] = references
-    place = record.get("місце")
-    if isinstance(photo_kind, str) and any(
-            field not in ВИВЕДЕНІ and value != НЕВІДОМО for field, value in record["код"].items()):
-        record["код"] = photo_kind_if_missing(record["код"], place, photo_kind)
-        record.setdefault("слова", {})["photo_kind"] = photo_kind
-        _derive(record)
-    return record, _частини_комплекту(record, description, part_answers, references)
-
-
-def _validate_colour(record):
-    """Колір основи з іншої родини, ніж слово опису про неї, — «невідомо»; відповідь моделі лежить у `слова`."""
-    code = record["код"]
-    if колір_суперечить_слову(code):
-        record.setdefault("слова", {}).setdefault("code", {}).setdefault("colour", code["colour"])
-        code["colour"] = НЕВІДОМО
 
 
 @lru_cache(maxsize=1)
