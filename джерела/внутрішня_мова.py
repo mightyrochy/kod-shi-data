@@ -2560,6 +2560,10 @@ def _опис_keep_by():
                                 "rock_grunge, athleisure, streetwear). The code does not know whether she asked for "
                                 "this style: her words of the day are in the request, so if she asked for this style "
                                 "herself, keeping it is right",
+    "outfit_styles_pull_apart": "two style registers that pull against each other each hold at least two visible pieces, "
+                                "so neither reads as a quote (values: registers — the codes of the two registers). A "
+                                "convention, not a fault: keep it if it is your one deliberate break, otherwise let one "
+                                "register lead and leave a single piece of the other",
     # ── ОШАТНІСТЬ СКЛАДЕНОГО ОБРАЗУ (`ядро/величини/ошатність.py`; паспорт Річ-запис-речі, п.17) — рівень образу з
     # проміжків його речей, щаблями драбини; у ядрі заміняють три коди старого рушія нижче ──
     "outfit_dressiness_gap": "the outfit's items share no dressiness step, and their ranges lie more than two "
@@ -4011,10 +4015,41 @@ if _спільні:
                                               "décolleté and shoulders or back each count as one zone, and a day or "
                                               "business setting admits one, an evening two (values: zones — the bare "
                                               "zone codes; allowed — how many zones the day admits)",
+    "outfit_more_exposed_zones_than_the_day_allows": "the outfit's items together leave more body zones bare than her day "
+                                                     "calls for, though each item alone is fine: legs, décolleté and "
+                                                     "shoulders or back each count as one zone; close one of them, or "
+                                                     "keep it if she wants it so (values: zones — the bare zone codes; "
+                                                     "allowed — how many zones the day admits)",
+    # K-KOH-05 — складники письмового дрес-коду, м'яка вісь (`правила_речі/дрес_код.py`).
+    "hem_too_short_for_dress_code": "the hem is shorter than the written dress code asks for (values: dress_code — the "
+                                    "code)",
+    "open_toe_against_dress_code": "the written dress code asks for closed shoes, and these show the toes (values: "
+                                   "dress_code — the code)",
+    # Танці — корпус, тема 6 §3.7a (`правила_речі/рух.py`).
+    "may_slip_while_dancing": "she will dance, and only the fit holds this item in place, so it may slip",
     # K-PUR-01 — виняток продукту про вузьке призначення: м'яка вісь (`правила_речі.М_ЯКІ`), суд складу цього речення поки не
     # пише; сон поза домом — межа.
     "narrow_purpose_off_the_occasion": "the item is made for one narrow purpose that her day does not name: beach or "
                                        "holiday, home, sport or sleep (values: purpose — the item's purpose codes)",
+    # K-P0-01 — межа дня за її словом про рух.
+    "narrow_step_on_active_day": "the hem ends below the knee with a narrow line and no opening, so it shortens her step, "
+                                 "and she said the day has dancing, much walking or sport (values: movement)",
+    "may_slip_on_active_day": "only the fit holds this strapless item up, and she said the day has dancing, much walking "
+                              "or sport (values: movement)",
+    "freedom_of_movement_unknown": "the item record does not say whether this long skirt or dress leaves room for a full "
+                                   "step, or what holds this strapless item up",
+    # K-MAT-06, R-PRN-07, K-FIT-04 — м'які осі добору за її метою: суд складу цих речень не пише (`правила_речі.М_ЯКІ`).
+    "clings_to_goal_zone": "the item is tight over an area she wants to give less emphasis (values: zones — her goal zone "
+                           "codes)",
+    "cling_at_goal_zone_unknown": "the item record does not say how closely the item fits over an area she wants to give "
+                                  "less emphasis",
+    "motif_on_goal_zone": "a separate motif or a border lies on an area she wants to give less emphasis (values: zones — "
+                          "her goal zone codes)",
+    "motif_position_unknown": "the item record does not say where its motif lies relative to an area she wants to give "
+                              "less emphasis",
+    "low_rise_against_longer_line": "the waistband of this bottom sits low, below the natural waist, and she asked for a "
+                                    "longer line",
+    "rise_unknown": "the item record does not give the rise of the bottom",
     "sleepwear_off_home": "the item is sleepwear and her day is not at home (values: purpose — the item's purpose "
                           "codes)",
     "dressiness_unknown": "the item record does not give a dressiness level to compare with the occasion",
@@ -4250,6 +4285,8 @@ def визначення_заяв(коди):
     # Її слова дня бачить стилістка в запиті й сама зважує, чи жінка просила такий стиль (рішення ведучої складання й
     # суду, #6544; так само т6 §3.7a): жінці код цього не каже, бо не знає, чи вона просила.
     "outfit_costume_one_genre": dict(recipient="stylist"),
+    # Таблиця пар теми 13 — звичай без міри (K-REG-05, #6730): вибір, а не вада, тож зважує стилістка.
+    "outfit_styles_pull_apart": dict(recipient="stylist"),
     # Корпус не називає ремонту зіткнення рисунків (R-PRN-05 — soft), тож заява йде стилістці й вирішує вона (рішення
     # ведучої складання й суду, #6578).
     "print_power_clash": dict(recipient="stylist"),

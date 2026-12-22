@@ -6,6 +6,7 @@
 задає заняття, — тиша; ремонт — заміна річчю з відомим реєстром без спільного жанру, міряна образом цілим; заява йде
 стилістці, а не жінці."""
 import unittest
+from dataclasses import replace
 
 from внутрішня_мова import МЕТАДАНІ_ЗАЯВ, ЗАЯВИ
 
@@ -64,6 +65,13 @@ class ЦілийОбразОдногоЖанру(unittest.TestCase):
 
 
 class КоЛиМовчить(unittest.TestCase):
+    def test_стиль_який_вона_назвала_не_костюм_крім_вишиванки(self):
+        for жанр in sorted(величина.ЖАНРИ):
+            with self.subTest(жанр=жанр):
+                день = replace(_день(), бажання=({"source": "wishes", "her_wish": {"register": (жанр,)}},))
+                заяви, _ = _заяви([_р("в", "верх", жанр), _р("н", "низ", жанр)], день)
+                self.assertEqual(set(заяви), {КОД} if жанр == "ukrainian_ethno" else set())
+
     def test_одна_жанрова_річ_на_базі_тиша(self):
         речі = [_р("в", "верх", "classic"), _р("н", "низ", "classic", "minimalism"), _р("т", "взуття", "gorpcore")]
         self.assertEqual(_заяви(речі), ({}, frozenset()))

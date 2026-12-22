@@ -1626,10 +1626,9 @@ def запит(вид, пул, ситуація, профіль, *, образи
             return dict(facts=факти)
         правила_запиту = базові_правила
         if any(має_класи(н) for н in (*її, *видимі)):
-            тіло["silhouette"] = {**ціль_силуету, "knowledge": силует.ЗНАННЯ}
             правила_запиту = [*правила_запиту,
                               f"Use the known cut or length of an item to explain the silhouette in {поле_силуету}."]
-        elif ціль_силуету:
+        if ціль_силуету:
             тіло["silhouette"] = ціль_силуету
         else:
             тіло.pop("silhouette", None)
@@ -1959,6 +1958,11 @@ def запит_розмови(ситуація, репліки, *, модель=
     if any(р.get("довідка") or р.get("результат") for р in репліки[від:]):
         правила.append("Use context_only and result for references, never as day requirements or new actions. "
                        "Trust result.done over intentions. Only numbered words can supply facts.")
+    речі_гардероба, без_фото = знання.речі_гардероба(ситуація)
+    if речі_гардероба:
+        тіло["her_wardrobe_items"] = речі_гардероба
+        правила.append("her_wardrobe_items are her own things she attached from her wardrobe, by the photo id in her "
+                       "message. Their records are ready. An item with has_photo false has only its record.")
     прибрала = ситуація.сказала["прибрала"]
     if прибрала.значення != НЕВІДОМО:
         тіло["removed_by_hand"] = list(прибрала.значення)
@@ -1966,8 +1970,9 @@ def запит_розмови(ситуація, репліки, *, модель=
         тіло["her_profile"] = людина
     if зведення:
         тіло["summary_of_earlier_messages"] = зведення
-    кадри = сторони_кадрів(репліки[від:], (модель or {}).get("межа_повідомлень"))
-    if без_кадру := [ід for ід in фото_розмови(репліки[від:]) if ід not in кадри]:
+    з_фото = [{**р, "фото": [ф for ф in р.get("фото") or () if ф not in без_фото]} for р in репліки[від:]]
+    кадри = сторони_кадрів(з_фото, (модель or {}).get("межа_повідомлень"))
+    if без_кадру := [ід for ід in фото_розмови(з_фото) if ід not in кадри]:
         тіло["photos_not_attached"] = без_кадру
     if результат is not None:
         тіло["tool_result"] = результат
@@ -2160,7 +2165,7 @@ def _запит_відбору(вид, пул, ситуація, профіль,
                              "missing_input": "The rule could not be applied with the available inputs."},
     }
     тіло["task"]["rules"].extend((силует.ПРАВИЛО_МЕТИ, силует.ПРАВИЛО_МІРОК))
-    if контекст := силует.контекст(ситуація, класи=any(силует.ознаки(пул.записи[н]) for н in номери)):
+    if контекст := силует.контекст(ситуація):
         тіло["silhouette"] = контекст
     пари = відомі_пари.підказки(пул, (*номери, *пул.її_речі), ситуація, зламані)
     if пари:
