@@ -153,6 +153,18 @@ class Етап(_ЗУривком):
     # True — щабель етапу вивела модель з норми його нагоди (`formality_derived`): його смугу рахує норма; None — щабель
     # сказала вона сама чи його задала письмова вимога: смуга етапу — він сам.
     ошатність_вивела: bool | None = field(default=None, metadata={"пропустити_none": True})
+    # Поля етапу, які вона поставила чи прибрала рукою; решта — її слова з уривком. None при джерелі «форма» — увесь етап
+    # поставлено рукою (так записано до #6763).
+    рукою: tuple | None = field(default=None, metadata={"пропустити_none": True})
+
+    def __post_init__(self):
+        super().__post_init__()
+        if self.рукою is not None:
+            object.__setattr__(self, "рукою", tuple(self.рукою) or None)
+
+    def джерело_поля(self, поле):
+        """Хто записав це поле етапу: її рука чи те саме джерело, що й увесь етап."""
+        return "форма" if поле in (self.рукою or ()) else self.джерело
 
 
 @dataclass(frozen=True)

@@ -64,8 +64,8 @@ class Ч1_Ситуація(unittest.TestCase):
             {"place": "museum", "part_of_day": "day", "quote": "спершу виставка"},
             {"place": "restaurant_upscale", "part_of_day": "evening", "quote": "вечеря буде ввечері"}]})
         self.assertIsNone(збій)
-        self.assertEqual([(е.місце, е.частина_дня, е.джерело) for е in с2.сказала["етапи"]],
-                         [("cafe", "day", "форма"), ("restaurant_upscale", "evening", "її_слова")])
+        self.assertEqual([(е.місце, е.джерело_поля("місце"), е.частина_дня, е.джерело) for е in с2.сказала["етапи"]],
+                         [("cafe", "форма", "day", "її_слова"), ("restaurant_upscale", "її_слова", "evening", "її_слова")])
 
     def test_смуга_дня_й_етапу_передають_відомий_контекст_драбині(self):
         from dataclasses import replace
