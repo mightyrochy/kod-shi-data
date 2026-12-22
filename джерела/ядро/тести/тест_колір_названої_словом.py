@@ -3,7 +3,7 @@
 import json
 from unittest import TestCase
 
-from колір_простір_перетворення import lch
+from ядро.вимір_кольору import lch
 from ядро import кольори_схеми, пул, розбір, суд, картка, слово_кольору
 from ядро.відтінки import ВІДТІНКИ
 from ядро.поняття import НЕ_ПЕВНИЙ, НЕВІДОМО, НазванаРіч, Ситуація
