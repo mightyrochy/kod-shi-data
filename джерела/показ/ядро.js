@@ -54,7 +54,7 @@ async function перекластиРеченняЯдраП(кя){
   const вхід = {}, рядки = {};
   const названі = (кя.речі || []).filter(р => р.вигадана === true && р.назва_жінці);
   for (const р of названі) вхід['name.' + р.ід] = р.назва_жінці;
-  const розділи = ['text', 'advice', 'action', 'unknown', 'fallback'];
+  const розділи = ['text', 'advice', 'left_out', 'action', 'unknown', 'fallback'];
   for (const де of розділи){
     рядки[де] = (речення[де] || []).map((р, і) => {
       if ((де !== 'fallback' || !речення.text?.length)
