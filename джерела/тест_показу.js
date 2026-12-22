@@ -4399,6 +4399,45 @@ async function звіритиРедакціюВидалення(){
       тест("find_item: назву речі дає знак факту, її пише код; латинка моделі — повтор, а не знімання речення",
            (бВ.firstChild.textContent || "").includes("Найкраще підійде Куртка бежева Vitto Rossi Premium: вона легка.")
            && /Ще є чудовий вибір\./.test(останні().текст) && !/canvas/.test(останні().текст), [промпти.length, бВ.textContent, останні().текст]);
+      /* #6780: широкий пошук — кілька карток, і це рівно ті речі, які судила модель; зі старих пошуків у розмову йдуть
+         лише вони; решта знайденого — на екрані за дотиком, частинами. */
+      const каталогШ = Array.from({length: 40}, (_, н) => ({id: `ж-широкий-${н}@fixture.invalid`, назва: "Куртка " + (н + 1),
+        url: "https://fixture.invalid/ш" + н, ціна: 1000 + н, фото: [], мітки_речі: {місце: "верх", код: {kind: "outer_jacket"}}}));
+      w._міст = async (ім, д) => містК(ім, ім === "ядро" && д.дія === "розмова" ? {...д, вхід: {...д.вхід, каталог: каталогШ}} : д);
+      промпти.length = 0;
+      for (const слова of ["покажи куртки", "а ще куртки?"]){
+        відповіді.push(хідІ("find_item", {item_type: "outer_jacket"}), {reply: "Ось куртки."});
+        $("чат-поле").value = слова; await w.eval("слатиЧатП()");
+      }
+      w._міст = містК;
+      const рШ = останні().інструмент, номериШ = (рШ.варіанти || []).map(в => в.номер);
+      const речіШ = (JSON.parse(промпти.at(-1) || "{}").tool_result || {}).items || [];
+      тест("широкий пошук: карток під відповіддю стільки, скільки речей судила модель, з тими самими номерами",
+           номериШ.length > 0 && номериШ.length < 16 && бульбашки().at(-1).querySelectorAll(".змінна-пара").length === номериШ.length
+           && JSON.stringify(речіШ.map(х => х.catalogue_position)) === JSON.stringify(номериШ)
+           && рШ.варіанти.length + (рШ.решта || []).length === каталогШ.length, [номериШ, речіШ.length, (рШ.решта || []).length]);
+      const історіяШ = JSON.parse(w.eval("JSON.stringify(історіяДіалогуП(ЧАТ_П))")).slice(-4);
+      тест("після двох широких пошуків у розмову йдуть лише показані картки: номер, назва, ціна",
+           історіяШ.filter(р => р.результат).every(р => р.результат.items.length === номериШ.length
+             && р.результат.items.every(і => Object.keys(і).sort().join() === "name,number,price"))
+           && JSON.stringify(історіяШ).length < 3000, JSON.stringify(історіяШ).length);
+      {
+        const зКаталогу = w.MirrorIndex.get;
+        w.MirrorIndex.get = async ід => { const р = каталогШ.find(р => р.id === ід); return р && {id: р.id, name: р.назва, price: р.ціна, url: р.url}; };
+        await w.MirrorRoom.openScreen("rack-found");
+        const екран = () => $("rack-found"), плитокШ = () => екран().querySelectorAll(".rack-tile").length, було = плитокШ();
+        const кроки = [];
+        for (let к = 0; к < 5 && екран().querySelector('[data-ux="rack-more"]'); к++){
+          const до = плитокШ();
+          екран().querySelector('[data-ux="rack-more"]').click();
+          await чекатиНа(() => плитокШ() > до, "ще речі зі знайденого");
+          кроки.push(плитокШ() - до);
+        }
+        w.MirrorIndex.get = зКаталогу;
+        тест("екран знайденого: спершу картки відповіді, решта — кнопкою «Ще речі», частинами й до останньої",
+             було === номериШ.length && кроки.length > 1 && плитокШ() === каталогШ.length
+             && екран().querySelectorAll("strong").length === номериШ.length, [було, кроки]);
+      }
       тест("без винятків", помилки.length === 0, помилки);
     } finally { ядро.закрити(); дом.window.close(); }
   }
