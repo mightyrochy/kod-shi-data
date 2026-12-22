@@ -74,7 +74,7 @@ class СловаПравил(unittest.TestCase):
             with self.subTest(с.код):
                 self.assertTrue(с.текст.isascii() and с.текст.endswith("."), с.текст)
                 self.assertLessEqual(len(с.текст), 260)
-                self.assertTrue(set(с.запити) <= {"складання", "ремонт", "вибір", "опис", "відбір"})
+                self.assertTrue(set(с.запити) <= {"складання", "ремонт", "вибір", "опис", "відбір", "розмова"})
                 self.assertIsInstance(с.коли(self.мороз, ()), bool)
         for п in слова_правил.ПОЗНАЧКИ:
             with self.subTest(п.код):

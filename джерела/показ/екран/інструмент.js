@@ -123,12 +123,10 @@ function карткаІнструментаП(р){
     плиткиОбразівП(к, р);
   }
   else if (р.tool === 'looks' && р.знайдено === false) збійЖінціП(к, 'look_not_found', 'tool_failed: ' + р.tool);
-  else if (р.tool === 'change_look' && (р.result === 'прибрано' || р.result === 'неповний' || р.done))
+  else if (р.tool === 'change_look' && (['прибрано', 'неповний', 'нема'].includes(р.result) || р.done))
     /* ті самі слова, що під карткою (`РЕЧЕННЯ_ЗАМІНИ_П`), лише з номером образу попереду */
-    текстЖінціП(к, підписЗНазвоюП(реченняЗаміниП(р.result === 'прибрано' || р.result === 'неповний' ? р.result : 'замінено',
-                                                 {стара: р.old || '', нова: р.new || ''}, р.look)), 'replacement_failed');
-  else if (р.tool === 'change_look' && р.result === 'нема')
-    збійЖінціП(к, 'replacement_not_found', 'tool_failed: change_look not_found');
+    текстЖінціП(к, підписЗНазвоюП(реченняЗаміниП(['прибрано', 'неповний', 'нема'].includes(р.result) ? р.result : 'замінено',
+                                                 р.підсумок || {стара: р.old || '', нова: р.new || ''}, р.look)), 'replacement_failed');
   else if (р.tool === 'switch_profile' && р.збій === 'profile_not_found')
     збійЖінціП(к, 'profile_not_found', 'tool_failed: ' + р.tool);
   else if (р.tool === 'switch_profile' && р.збій === 'profile_switch_blocked')
