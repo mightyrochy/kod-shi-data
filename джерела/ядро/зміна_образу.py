@@ -123,7 +123,8 @@ def вибір(образ, пул, рядки, ситуація, профіль,
         тіло["candidates"]["rows"] = [рядок(н) for н in видимі]
         потрібні = tuple(н for н in другі if any(н in пари[в] for в in видимі))
         if пари:
-            тіло["completing"].update(rows=[рядок(н) for н in потрібні], fits={н: list(пари[н]) for н in видимі})
+            тіло["completing"]["rows"] = [рядок(н) for н in потрібні]
+            тіло["completing"]["fits"] = {н: list(пари[н]) for н in видимі}
         if зняті:
             тіло["replacement"]["leaves_with_old"] = {н: зняті[н] for н in видимі if н in зняті}
         if контекст := силует.контекст(ситуація):
