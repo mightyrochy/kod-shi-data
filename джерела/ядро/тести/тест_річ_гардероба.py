@@ -4,7 +4,7 @@ import unittest
 from unittest.mock import patch
 
 from міст_річ import річ_з_фото as міст
-from ядро import запис as З, знання, протокол, силует, ситуація
+from ядро import запис as З, знання, протокол, річ as річ_ядра, силует, ситуація
 from ядро.поняття import НЕВІДОМО, Ситуація
 from ядро.тести import обвязка
 from ядро.тести.ситуації import ДАТА
@@ -127,6 +127,19 @@ class УОбразі(unittest.TestCase):
         річ, = self._речі(*_у_розмову(_запис({"kind": "shirt", "length": "hip"})))
         self.assertEqual((річ.фото, річ.фото_ід), ((), "ф1"))
         self.assertEqual(силует.ознаки(річ), {"length": {"value": "стегно", "source": "фото"}})
+
+    def test_частини_комплекту_тримають_крій_і_край_із_фото(self):
+        комплект = _запис({"kind": "set", "parts": [
+            {"slot": "top", "kind": "shirt", "silhouette": "a_line", "length": "hip"},
+            {"slot": "bottom", "kind": "trousers", "silhouette": "wide", "length": "ankle"}]}, місце="set")
+        for фото, чекаємо in ((True, [("верх", ("a_line", "фото"), ("стегно", "фото")),
+                                      ("низ", ("wide", "фото"), ("щиколотка", "фото"))]),
+                              (False, [(с, (НЕВІДОМО, None), (НЕВІДОМО, None)) for с in ("верх", "низ")])):
+            with self.subTest(фото=фото), patch.dict(річ_ядра._ЧАСТИНИ, clear=True):
+                річ, = self._речі(*_у_розмову(комплект, фото, slot="set"))
+                self.assertEqual((річ.фото, bool(річ.фото_ід)), ((), фото))
+                self.assertEqual([(ч.слот, *((ч.поля[п].значення, ч.поля[п].джерело) for п in ("крій", "довжина")))
+                                  for ч in річ_ядра.частини(річ)], чекаємо)
 
 
 if __name__ == "__main__":
