@@ -1,0 +1,28 @@
+{
+ "версія": 1,
+ "запит": {
+  "model": "claude-sonnet-5-5",
+  "max_tokens": 4000,
+  "messages": [
+   {
+    "role": "user",
+    "content": [
+     {
+      "type": "text",
+      "text": "{\"task\": {\"role\": \"You read the description of an outfit and list its items as data.\", \"rules\": [\"One object per item — garment, shoes, bag, accessory, jewelry — in the order of the description, with its words and hex.\", \"One item carries one thing — of two alternatives list the first; a note in brackets is not an item.\", \"Slot \\\"accessory\\\" is for an item no other slot fits.\", \"\\\"is_outfit\\\" says whether the description is an outfit: no — when in place of items it has a refusal, a question or a note.\", \"\\\"name\\\" is a short name of the item with its colour, as a shop tag would print it, starting with a lowercase letter. It has no possessive word (\\\"your\\\", «ваші»), even when the item is hers.\"], \"limits\": [\"Rely only on the input: do not invent what it does not contain.\", \"The answer is one JSON object following \\\"answer_schema\\\", without explanations and without ```.\"], \"language\": \"Ukrainian\", \"answer\": \"ITEM_LIST\", \"answer_schema\": {\"is_outfit\": \"yes|no\", \"items\": [{\"name\": \"<what the item is>\", \"details\": \"<its cut, length and fabric>\", \"slot\": \"top|bottom|dress|set|outerwear|shoes|bag|scarf|headwear|belt|tights|socks|jewelry|earrings|collar_necklace|necklace|brooch|bracelet|ring|glasses|gloves|watch|swimwear|underwear|accessory\", \"color_hex\": \"<#rrggbb or null>\", \"worn\": \"<true, or false when the description says the outfit goes without it>\"}]}, \"input\": [\"\\\"description\\\" — the outfit description\"]}, \"description\": \"Dress: knit midi dress with a softly draped V-neck, long sleeves and a gently defined waist, skirt skimming to mid-calf; deep plum #5E2A4E; fine merino wool.\\n\\nCoat: long wrap coat with a wide shawl collar and tie belt, ending below the dress hem; dark forest green #1F3D2F; dense wool with cashmere and an insulating lining.\\n\\nTights: opaque, full-length; deep plum #4A213E; warm fleece-lined knit.\\n\\nBoots: knee-high, sleek close shaft, almond toe, low block heel with a grippy rubber sole, shaft meeting the dress under the hem; dark chocolate #3B2A22; smooth leather with a warm lining.\\n\\nScarf: long and soft, worn loosely draped; muted ochre #B8862F; cashmere.\\n\\nGloves: wrist-length, slim cut; dark chocolate #3B2A22; leather with cashmere lining.\\n\\nBag: small structured shoulder bag with a short strap; dark forest green #1F3D2F; smooth leather.\\n\\nEarrings: small drops; warm gold #C2A15A; polished gold-tone metal.\\n\\nThe outfit is built on a triad of plum, green and ochre, all softened and deep so they feel rich for a winter evening and sit warmly with your hair, eyes and skin. The draped knit dress is relaxed enough for a casual restaurant yet polished enough to read clearly as a date. Indoors, the V-neck and gold drops bring attention up to your face across the table. On the way there, the long coat, lined boots, fleece tights and cashmere layers keep you warm in the frost without giving up the elegant line.\"}"
+     }
+    ]
+   }
+  ],
+  "temperature": 1
+ },
+ "відповідь": {
+  "status": 200,
+  "contentType": "application/json",
+  "headers": {
+   "x-model": "claude:sonnet"
+  },
+  "body": "{\"content\":[{\"type\":\"text\",\"text\":\"{\\\"is_outfit\\\":\\\"yes\\\",\\\"items\\\":[{\\\"name\\\":\\\"сливова трикотажна сукня міді\\\",\\\"details\\\":\\\"трикотажна сукня міді з м’яко драпірованим V-подібним вирізом, довгими рукавами та делікатно окресленою талією, спідниця до середини литки; тонка вовна мериносів\\\",\\\"slot\\\":\\\"dress\\\",\\\"color_hex\\\":\\\"#5E2A4E\\\",\\\"worn\\\":\\\"true\\\"},{\\\"name\\\":\\\"темно-зелене довге пальто на запах\\\",\\\"details\\\":\\\"довге пальто на запах із широким шалевим коміром і поясом, нижче подолу сукні; щільна вовна з кашеміром та утепленою підкладкою\\\",\\\"slot\\\":\\\"outerwear\\\",\\\"color_hex\\\":\\\"#1F3D2F\\\",\\\"worn\\\":\\\"true\\\"},{\\\"name\\\":\\\"сливові теплі колготки\\\",\\\"details\\\":\\\"непрозорі колготки повної довжини; теплий трикотаж із флісовою підкладкою\\\",\\\"slot\\\":\\\"tights\\\",\\\"color_hex\\\":\\\"#4A213E\\\",\\\"worn\\\":\\\"true\\\"},{\\\"name\\\":\\\"темно-шоколадні високі чоботи\\\",\\\"details\\\":\\\"чоботи до коліна з вузькою гладкою халявою, мигдалеподібним носком, низьким стійким підбором і нековзною гумовою підошвою, халява заходить під поділ сукні; гладка шкіра з теплою підкладкою\\\",\\\"slot\\\":\\\"shoes\\\",\\\"color_hex\\\":\\\"#3B2A22\\\",\\\"worn\\\":\\\"true\\\"},{\\\"name\\\":\\\"приглушено-вохристий кашеміровий шарф\\\",\\\"details\\\":\\\"довгий м’який шарф, вільно задрапірований; кашемір\\\",\\\"slot\\\":\\\"scarf\\\",\\\"color_hex\\\":\\\"#B8862F\\\",\\\"worn\\\":\\\"true\\\"},{\\\"name\\\":\\\"темно-шоколадні шкіряні рукавички\\\",\\\"details\\\":\\\"вузькі рукавички до зап’ястя; шкіра з кашеміровою підкладкою\\\",\\\"slot\\\":\\\"gloves\\\",\\\"color_hex\\\":\\\"#3B2A22\\\",\\\"worn\\\":\\\"true\\\"},{\\\"name\\\":\\\"темно-зелена сумка через плече\\\",\\\"details\\\":\\\"невелика структурована сумка на плече з коротким ремінцем; гладка шкіра\\\",\\\"slot\\\":\\\"bag\\\",\\\"color_hex\\\":\\\"#1F3D2F\\\",\\\"worn\\\":\\\"true\\\"},{\\\"name\\\":\\\"теплі золотисті сережки-краплі\\\",\\\"details\\\":\\\"маленькі сережки-краплі; полірований метал золотистого тону\\\",\\\"slot\\\":\\\"earrings\\\",\\\"color_hex\\\":\\\"#C2A15A\\\",\\\"worn\\\":\\\"true\\\"}]}\"}],\"usage\":{\"input_tokens\":2367,\"output_tokens\":780},\"stop_reason\":\"end_turn\"}",
+  "секунд": 5.223
+ }
+}
