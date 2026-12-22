@@ -61,6 +61,9 @@ class СловаБарв(unittest.TestCase):
         self.assertIn("K-PAL-08", _коди(просила, чужа))
         self.assertNotIn("K-PAL-08", _коди(просила, _річ("низ", "vivid_red", shine="matte")), "низ від обличчя далеко")
         self.assertNotIn("K-PAL-08", _коди(звичайний, чужа), "кольору вона не просила")
+        без_речі = replace(звичайний, бажання=({"source": "wishes", "her_wish": {}, "color": "red"},))
+        self.assertIn("K-PAL-08", _коди(без_речі, чужа), "«усі в червоному»")
+        self.assertNotIn("K-PAL-08", _коди(без_речі, _річ("верх", "vivid_blue")), "червоного серед речей нема")
 
     def test_губи_вже_акцент(self):
         self.assertIn("R-MUA-04", _коди(_день(макіяж={"рівень": "bold"})))
