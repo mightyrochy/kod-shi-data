@@ -57,14 +57,16 @@ class ЗамінаНаІншийВид(TestCase):
                 далі = хід.send({"текст": json.dumps({"item": номери["trousers-1"], "also": номери["shirt-1"]})})
                 self.assertEqual(далі.вид, "опис")
 
-    def test_сукня_замість_штанів_знімає_верх_під_нею(self):
-        запит, хід, номери = _заміна(("blouse-1", "trousers-1", "shoes-1"), "trousers-1", "сукня")
-        тіло = _тіло(запит)
-        self.assertEqual(тіло["replacement"]["leaves_with_old"],
-                         {номери[ід]: [номери["blouse-1"]] for ід in ("dress-1", "dress-2")})
-        self.assertNotIn("completing", тіло)
-        self.assertEqual(тіло["answer_schema"]["required"], ["item"])
-        self.assertEqual(хід.send({"текст": json.dumps({"item": номери["dress-1"]})}).вид, "опис")
+    def test_сукня_замість_штанів_чи_спідниці_знімає_верх_під_нею(self):
+        for стара, каталог in (("trousers-1", КАТАЛОГ), ("skirt-1", [*КАТАЛОГ, _рядок("skirt-1", "низ", "skirt")])):
+            with self.subTest(стара=стара):
+                запит, хід, номери = _заміна(("blouse-1", стара, "shoes-1"), стара, "сукня", каталог)
+                тіло = _тіло(запит)
+                self.assertEqual(тіло["replacement"]["leaves_with_old"],
+                                 {номери[ід]: [номери["blouse-1"]] for ід in ("dress-1", "dress-2")})
+                self.assertNotIn("completing", тіло)
+                self.assertEqual(тіло["answer_schema"]["required"], ["item"])
+                self.assertEqual(хід.send({"текст": json.dumps({"item": номери["dress-1"]})}).вид, "опис")
 
     def test_шар_що_був_зі_старою_річчю_лишається(self):
         """Сорочка під сукнею — її задум: на місці сукні стають штани, а другого верху образ не просить."""
