@@ -189,9 +189,9 @@ def _блиск_удень(д, річ):
           "depth add texture, not another colour or focus.",
           _ошатна_сукня, (*_НА_СКЛАДЕНОМУ, ОПИС)),
     Слово("T6-3.7C",
-          "A white or light main garment goes where people eat and drink: one advice sentence may suggest a stain-remover pen "
-          "in her bag.",
-          усі(_де_їдять, _світле_вбрання, є("сумка")), (ОПИС,)),
+          "A white or light main garment goes out for the evening or where people eat and drink: one advice sentence may "
+          "suggest a stain-remover pen in her bag.",
+          усі(будь(_вечір, _де_їдять), _світле_вбрання, є("сумка")), (ОПИС,)),
     # Її гардероб: її забута річ — така ж добра відповідь, як нова (R-USE-08); «спершу своє» нема — рішення #6820.
     Слово("T6-1.4B",
           "Items priced \"hers\" are already in her wardrobe. A look built on one of them is as good an answer as a new one. When "
