@@ -1990,8 +1990,8 @@ def факти_з_картки(html_текст, url, селектори=None):
     if альт:
         ф["мова_альт"] = канонічна(альт.group(1), url)
     # ── DOM: h1, крихти, характеристики, розміри, галерея, ціна з розмітки ────
-    if BeautifulSoup is None:
-        return ф
+    if BeautifulSoup is None:                         # без нього картка мовчки лишалась без назви, і поріг не проходила жодна
+        raise RuntimeError("нема beautifulsoup4: сторінку речі читати нічим")
     try:
         суп = BeautifulSoup(т, ПАРСЕР_HTML)
     except Exception as e:                            # noqa
@@ -3850,7 +3850,7 @@ def main(argv=None):
         % (ВЕРСІЯ, sys.version.split()[0], ПАРСЕР_HTML, "curl_cffi" if (_curl and not a.без_маскування) else "нема",
            a.режим, len(магазини), стеля, хв_магазин, СЛОВНИКИ_ЗВІДКИ))
     if BeautifulSoup is None:
-        лог("!! beautifulsoup4 не встановлено — картки читатимуться лише з JSON-LD/meta (без характеристик, розмірів, галереї)")
+        raise SystemExit("нема beautifulsoup4: сторінки речей читати нічим")
     транспорт = Транспорт(пауза=a.пауза, ігнорувати_robots=a.ігнорувати_robots, лог=лог,
                           не_маскуватись=a.без_маскування, дедлайн=дедлайн)
     лічба_слотів = collections.Counter()      # спільна на прогін: наступні магазини добирають рідкі слоти
