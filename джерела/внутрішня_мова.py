@@ -2781,7 +2781,8 @@ def _опис_keep_by():
     "print_different_scale": "Visible prints differ in scale. Values follow item order.",
     "print_family_separated": "Related prints differ in scale and also in texture, value or chroma.",
     "print_family_close": "Related prints share one scale class. A soft caution.",
-    "print_family_alike": "Related prints differ in scale, but share the same fabric surface and the same shades. A soft caution.",
+    "print_family_alike": "Related prints differ in scale, but share the same fabric surface and the same shades in the same "
+                          "shares. A soft caution.",
     "print_same_size": "Prints share one scale class. Consider varying the scale.",
     "print_several_leads": "You assigned the lead to several prints. Consider which should lead.",
     "print_power_clash": "two visible prints have no shared colour (not even a shared colour family) and no scale "
@@ -2940,9 +2941,6 @@ def _опис_keep_by():
     "lower_inner_volume_or_shorten_outer": "lower the inner volume — straight or narrow jeans, a skirt that "
                                            "follows the figure — or shorten the outer layer and leave the "
                                            "bottom as it is",
-    "pile_adds_width": "the pile of the outer layer adds width beyond the cut (values: pile — the word for "
-                       "the pile)",
-    "smoother_pile_if_width_unwanted": "a smoother pile if the width is unwanted",
     "quilting_geometry_visible_axis": "quilting geometry is a visible axis of volume",
     "double_breasted_belt_hangs_when_open": "this double-breasted layer is worn open, but its belt is sewn on and will "
                                             "hang loose: fasten the layer or tie the belt",
