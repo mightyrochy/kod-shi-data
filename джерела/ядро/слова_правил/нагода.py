@@ -1,10 +1,12 @@
 """Її стиль і нагода: слова тем 3–6, 12 і 13 корпусу, які кодом не рахуються (#6730).
 
-Спільне для кожного образу — два речення: один фокус (K-COMP-02; у ньому ж K-CRA-02 і т3 §8) і різні образи з вибором саме
-для неї, де формула — лише початок (K-VAR-01; у ньому ж K-SYS-09 і K-COMP-07). Ведучий стиль (K-REG-01; у ньому ж
-K-KOH-04) — лише там, де стилі речей чужі. Жест носіння — одне слово: він зсуває ошатність (K-CRA-05) і щонайбільше один
+Спільне для кожного образу — два речення: один фокус (K-COMP-02; у ньому ж K-CRA-02, т3 §8, масштаб деталей K-SIL-06 і
+акцент двічі або фокусом, K-COMP-05) і різні образи з вибором саме для неї, де формула — лише початок (K-VAR-01; у ньому
+ж K-SYS-09 і K-COMP-07). Ведучий стиль (K-REG-01; у ньому ж K-KOH-04) — лише там, де стилі речей чужі. Жест носіння — одне слово: він зсуває ошатність (K-CRA-05) і щонайбільше один
 (K-CRA-03). Вечір щабля в словах не додає: норму вечора вже дає `драбина.смуга_норми` (K-KOH-06). K-MEN-13 — чоловіче правило,
-жінці його не кажемо. Мінімум інтересу (K-INT-04) — коли вона не просить тихого, а образ може лишитися без жодного джерела.
+жінці його не кажемо. Мінімум інтересу (K-INT-04; у ньому ж «спершу фактура», K-COMP-06) — коли вона не
+просить тихого, а образ може лишитися без жодного джерела; інакше те саме речення під T6-3.5 — коли тихі її риси, або
+коли день тихий, а серед речей є і гладке, і рельєфне.
 Решта приходить лише того дня, про який говорить: рідкісна подія, дрес-код, танці, стиль чи намір, які вона назвала сама.
 Події, перевірок чи ключів заради рідкісного дня код не заводить: звичай знає стилістка, а слово нагадує межу.
 
@@ -81,6 +83,29 @@ def _без_інтересу(_д, речі):
         if р.слот in _ОДЯГ:
             місця[р.слот] = місця.get(р.слот) or not _має_інтерес(р)
     return bool(місця) and all(місця.values())
+
+
+def _інтерес(д):
+    if намір(*_СМІЛИВІ)(д, ()):
+        return ("Give the look two sources of interest, one of them shape or register; the other may be texture, colour, "
+                "craft, an accessory or a gesture.")
+    решта = ("then shape or craft, before colour or print" if _тихий_день(д, ())
+             else "then shape, a palette colour, craft or an accessory")
+    return f"Give the look one thing worth looking at: texture first, smooth against raised, {решта}."
+
+
+def _гладке_й_рельєфне(_д, речі):
+    return {"гладке", "рельєфне"} <= {рельєф(р) for р in речі}
+
+
+def _тональна(д, _речі):
+    схема = д.вхід_схеми.схема
+    return схема is not None and схема.код == "tonal"
+
+
+# K-COMP-06: «in a conservative context» — стриманий день, тихий намір чи стиль, або одноколірна схема.
+_тихий_день = будь(_тональна, тихо, нагода("work", "job_interview", "mourning"),
+                   назвала_стиль("minimalism", "quiet_luxury"))
 
 
 def _вечір(д, _речі):
@@ -195,16 +220,19 @@ def _блиск_удень(д, річ):
     return bool(блиск) and блиск <= фокус
 
 
+_мало_інтересу = усі(не(тихо), будь(намір(*_СМІЛИВІ), _без_інтересу))
+
 СЛОВА = (
     # Спільне для кожного образу.
     Слово("K-COMP-02",
-          "One focus per look: her named piece first, where she wants the eye, off a zone she hides."),
+          "One focus per look: her named piece first, where she wants the eye. Print, bag, jewellery and coarse texture keep one "
+          "scale around it; an accent colour is that focus or comes twice."),
     Слово("K-REG-01",
           "One style leads, another is a quote; a mix she asks for and related styles are free.",
           _стиль_не_названо),
     Слово("K-VAR-01",
-          "Looks differ in silhouette, colour idea or mood, not by a bag. A formula is a start: fit it to her words, "
-          "colouring or goal, never bland.",
+          "Make the looks differ in silhouette, colour idea or mood, not by a bag; fit any formula to her words, colouring or "
+          "goal.",
           запити=(СКЛАДАННЯ,)),
     Слово("K-CRA-03",
           "Tucked and buttoned is stricter, rolled sleeves or open collar easier: at most one gesture, toward her "
@@ -214,13 +242,12 @@ def _блиск_удень(д, річ):
           "A strict occasion: tucked and buttoned is stricter, so say it in worn.words; no careless gesture.",
           усі(_вбрання_носять_по_різному, _строгий_день)),
     Слово("K-INT-04",
-          "A look needs interest: texture, shape, colour, craft, register, accessory, gesture; fashion-forward two, one "
-          "being shape or register.",
-          усі(не(тихо), будь(намір(*_СМІЛИВІ), _без_інтересу)), (СКЛАДАННЯ, РЕМОНТ)),
+          _інтерес, _мало_інтересу, (СКЛАДАННЯ, РЕМОНТ)),
     Слово("T6-3.5",
-          "Her own colouring is soft, so the clothes may carry the interest: one texture, shape or palette colour worth looking "
-          "at.",
-          усі(_спокійна, не(_помітний_макіяж), не(тихо), не(намір(*_СМІЛИВІ)), не(жалоба)),
+          _інтерес,
+          усі(не(_мало_інтересу),
+              будь(усі(_тихий_день, _гладке_й_рельєфне),
+                   усі(_спокійна, не(_помітний_макіяж), не(тихо), не(намір(*_СМІЛИВІ)), не(жалоба)))),
           (СКЛАДАННЯ,)),
     Слово("T6-3.5B",
           "Her own colouring is striking, so she can be the focus: let the clothes support her with simple shapes, not compete.",
