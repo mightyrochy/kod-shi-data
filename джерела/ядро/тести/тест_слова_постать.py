@@ -1,0 +1,114 @@
+"""Слова й позначки постаті (`слова_правил/постать.py`) доходять за її метою й за речами, яких стосуються."""
+import sys
+import unittest
+from dataclasses import replace
+from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
+
+from ядро import запит, під_день, слова_правил  # noqa: E402
+from ядро.мірки import профіль_суду  # noqa: E402
+from ядро.поняття import Річ, Факт  # noqa: E402
+from ядро.слова_правил import постать  # noqa: E402
+from ядро.тести.ситуації import ситуація  # noqa: E402
+
+ЗОНА, ВИЩЕ = {"мета_зони": ("belly",)}, {"мета_важливо": ("taller",)}
+СВОЇ = {с.код for с in постать.СЛОВА}
+
+
+def _річ(слот, ід="р", довжина_см=None, **код):
+    мірка = {"value": довжина_см, "unit": "cm", "reference": "лінія_плеча", "uncertainty_cm": 9.4}
+    return Річ(ід=ід, слот=слот, код={п: Факт(в, "фото") for п, в in код.items()},
+               поля={"довжина_виробу": Факт(мірка, "крамниця")} if довжина_см else {})
+
+
+def _день(зріст=None, **сказала):
+    с = ситуація("ж3")
+    с = replace(с, сказала={**с.сказала, **{п: Факт(в, "форма") for п, в in сказала.items()}})
+    return під_день.день(с, профіль=зріст and профіль_суду({"зріст": зріст}))
+
+
+def _коди(день, *речі, вид="складання"):
+    return СВОЇ & {п["id"] for п in слова_правил.для(вид, день, речі)}
+
+
+ШИРОКИЙ_ВЕРХ = _річ("верх", "в", kind="shirt", fit="oversized", silhouette="straight")
+ШИРОКИЙ_НИЗ = _річ("низ", "н", kind="trousers", fit="relaxed", silhouette="wide", rise="high", length="floor")
+
+
+class СловаПостаті(unittest.TestCase):
+    def test_одна_форма_лише_коли_обидві_половини_об_ємні(self):
+        self.assertEqual(_коди(_день(), ШИРОКИЙ_ВЕРХ, ШИРОКИЙ_НИЗ), {"K-SIL-01", "K-SIL-03"})
+        self.assertEqual(_коди(_день(), ШИРОКИЙ_ВЕРХ, _річ("низ", kind="skirt", fit="regular", silhouette="straight")), set())
+        self.assertEqual(_коди(_день(), ШИРОКИЙ_ВЕРХ, _річ("низ", kind="skirt")), set(), "крою запис не каже")
+
+    def test_комплект_несе_обидві_половини(self):
+        частини = [{"kind": "shirt", "slot": "верх", "fit": "oversized", "silhouette": "straight"},
+                   {"kind": "trousers", "slot": "низ", "fit": "relaxed", "silhouette": "wide"}]
+        self.assertIn("K-SIL-01", _коди(_день(), _річ("комплект", parts=частини)))
+
+    def test_задум_тканини_за_відомою_поведінкою(self):
+        тверда = {"silhouette": "a_line", "structure": "rigid", "drape": "crisp"}
+        self.assertEqual(_коди(_день(), _річ("низ", **тверда)), {"K-MAT-02"})
+        self.assertEqual(_коди(_день(), _річ("низ", silhouette="a_line")), set())
+
+    def test_міді_й_халява(self):
+        міді, чоботи = _річ("низ", "м", kind="skirt", length="mid_calf"), _річ("взуття", "ч", shoe_height="knee")
+        self.assertEqual(_коди(_день(), міді, чоботи), {"K-SIL-10"})
+        self.assertEqual(_коди(_день(), міді, _річ("взуття", "т", shoe_height="foot")), set())
+        self.assertEqual(_коди(_день(), _річ("низ", "ш", kind="trousers", length="mid_calf"), чоботи), set())
+
+    def test_складений_образ(self):
+        for вид in ("ремонт", "вибір"):
+            self.assertLessEqual({"K-FIT-06", "т6 §3.1a"}, _коди(_день(), ШИРОКИЙ_ВЕРХ, ШИРОКИЙ_НИЗ, вид=вид))
+        self.assertEqual(_коди(_день(), _річ("верх", fit="tight"), ШИРОКИЙ_НИЗ, вид="вибір"), set())
+
+    def test_її_зона(self):
+        облягає, смуги = _річ("верх", "о", fit="tight"), _річ("верх", "с", print=[{"motif": "stripes"}])
+        self.assertEqual(_коди(_день(**ЗОНА), облягає, смуги), {"K-BOD-02", "K-MAT-06", "R-HELM-07"})
+        self.assertEqual(_коди(_день(), облягає, смуги), set())
+        self.assertEqual(_коди(_день(**ЗОНА), _річ("верх")), {"K-BOD-02"})
+        self.assertEqual(_коди(_день(**ЗОНА), облягає, вид="опис"), {"K-BOD-02"})
+
+    def test_довша_лінія(self):
+        речі = (_річ("низ", "а", kind="trousers", rise="high", length="mid_calf"), _річ("взуття", "б"),
+                _річ("пояс", "в", worn_at="waist"))
+        self.assertEqual(_коди(_день(**ВИЩЕ), *речі),
+                         {"K-BOD-05", "K-SIL-04", "K-SIL-07", "K-FIT-04", "K-ACC-02", "т6 §3.1c"})
+        self.assertEqual(_коди(_день(), *речі), set())
+        self.assertEqual(_коди(_день(**ВИЩЕ), _річ("низ", "г")), {"K-BOD-05", "K-SIL-04"})
+
+    def test_звичайний_день_не_довший_за_800_знаків(self):
+        """Без її мети частина додає щонайбільше близько 800 знаків, хоч би які речі були в пулі."""
+        загальні = [с for с in постать.СЛОВА if "складання" in с.запити and с.код not in
+                    {"K-BOD-02", "K-MAT-06", "R-HELM-07", "K-BOD-05", "K-SIL-04", "K-SIL-07", "K-FIT-04", "K-ACC-02", "т6 §3.1c"}]
+        self.assertLessEqual(sum(len(с.текст) + 30 for с in загальні), 800)
+
+
+class ПозначкиПостаті(unittest.TestCase):
+    def _позначки(self, день, річ):
+        return запит._рядок(1, річ, {"за": None}, день)["notes"]
+
+    def test_край_на_її_зріст(self):
+        def сукня(довжина, см):
+            return _річ("сукня", f"{довжина}{см}", см, kind="dress", length=довжина)
+
+        for зріст, довжина, см, слова in (
+                (152, "mid_calf", 122, "on her the hem falls below the calf"),
+                (180, "floor", 95, "hem higher on her than on the model"),
+                (166, "hip", 75, "on her the hem falls hip to knee"),
+                (180, "mid_calf", 122, None), (None, "mid_calf", 122, None), (152, "mid_calf", None, None)):
+            with self.subTest(зріст=зріст, довжина=довжина, см=см):
+                self.assertEqual(self._позначки(_день(зріст), сукня(довжина, см)), [слова] if слова else [])
+
+    def test_крок_і_тримання_без_її_слова_про_рух(self):
+        вузька = _річ("сукня", "в", kind="dress", length="ankle", stride_room="restricted")
+        бюстьє = _річ("верх", "б", hold_security="may_slip", sleeve_length="sleeveless")
+        self.assertEqual(self._позначки(_день(), вузька), ["narrow hem shortens her step"])
+        self.assertEqual(self._позначки(_день(), бюстьє), ["may slip when she moves"])
+        self.assertEqual(self._позначки(_день(рух="sit"), вузька), [], "вона лише сидітиме")
+        self.assertEqual(self._позначки(_день(), _річ("сукня", "н", kind="dress", length="ankle")), [], "запис мовчить")
+
+
+if __name__ == "__main__":
+    unittest.main()

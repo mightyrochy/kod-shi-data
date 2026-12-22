@@ -96,9 +96,10 @@ class ТеплоОпису(TestCase):
         каталог = [
             _товар("dress", "Сукня", "сукня", kind="dress", fit="oversized"),
             _товар("shoes", "Туфлі", "взуття", kind="shoes"),
-            _товар("first", "Перше пальто", "верхній_шар", kind="coat", fit="oversized", warmth="warm"),
+            _товар("first", "Перше пальто", "верхній_шар", kind="coat", fit="oversized", warmth="warm",
+                   collar="lapels", hood="none"),
             _товар("next", "Друга куртка", "верхній_шар", kind="outer_jacket", fit="oversized",
-                   warmth="warm"),
+                   warmth="warm", collar="lapels", hood="none"),
             _товар("other", "Третє пальто", "верхній_шар", kind="coat", warmth="warm"),
         ]
         добір = пул.зібрати(день, 1, 37, каталог)
@@ -179,9 +180,12 @@ class ТеплоОпису(TestCase):
     def test_умова_примірки_не_залежить_від_наявності_оцінки_тепла(self):
         from ядро.річ import читати
 
-        пальто = читати(_товар("coat", "Пальто", "верхній_шар", kind="coat", fit="oversized"))
-        for смуга, очікуємо in (("cold", True), ("mild", False)):
-            день = ситуація.скласти(1, {"смуга_погоди": Факт(смуга, "форма")}, None)
-            вирок = суд.судити_річ(пальто, день, {})
-            поради = [п for з in вирок.заяви if з.правило == "K-OUT-38" for п in з.поради]
-            self.assertEqual("measure_winter_outer_over_sweater" in поради, очікуємо)
+        # Комір певно відкритий, капюшона нема — вітер має де зайти; запис про них мовчить — поради нема (K-OUT-38).
+        відкрита = {"collar": "lapels", "hood": "none"}
+        for шия, смуга, очікуємо in ((відкрита, "cold", True), (відкрита, "mild", False), ({}, "cold", False)):
+            with self.subTest(шия=шия, смуга=смуга):
+                пальто = читати(_товар("coat", "Пальто", "верхній_шар", kind="coat", fit="oversized", **шия))
+                день = ситуація.скласти(1, {"смуга_погоди": Факт(смуга, "форма")}, None)
+                вирок = суд.судити_річ(пальто, день, {})
+                поради = [п for з in вирок.заяви if з.правило == "K-OUT-38" for п in з.поради]
+                self.assertEqual("measure_winter_outer_over_sweater" in поради, очікуємо)
