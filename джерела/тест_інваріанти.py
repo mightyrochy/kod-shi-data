@@ -1735,7 +1735,8 @@ class Річ_ЗаписКоду(unittest.TestCase):
 
 
 class Річ_НаслідокКодом(unittest.TestCase):
-    """Наслідок інших клітинок запису рахує код, коли запис читають (#6627): давнє слово моделі читач не бере."""
+    """Наслідок інших клітинок запису рахує код, коли запис читають (#6627). Давнє слово моделі читач бере лише там, де
+    клітинки мовчать, і лише «restricted»: на ньому стоїть межа K-P0-01 у день танців і довгої ходи (#6704)."""
 
     @staticmethod
     def крок(місце, повний=True, **код):
@@ -1757,11 +1758,13 @@ class Річ_НаслідокКодом(unittest.TestCase):
                     ("низ", dict(вузька, details=[{"what": "slit", "where": "back"}]), "free"),
                     ("низ", вузька, None),  # відсутність розрізу в `details` не доводить, що його нема
                     ("низ", dict(вузька, details=[{"what": "pleats", "where": "bust"}]), None),
-                    ("низ", {"kind": "skirt"}, None)):
+                    ("низ", {"kind": "skirt"}, None)):  # тоді діє записане «restricted», а записане «free» — ні
                 with self.subTest(повний=повний, код=код):
                     крок, річ = self.крок(місце, повний, stride_room="restricted", **код)
-                    self.assertEqual(крок, (очікуване, "код") if очікуване else None)
+                    self.assertEqual(крок, (очікуване, "код") if очікуване else ("restricted", "фото"))
                     self.assertEqual(річ.збої, ())
+                    self.assertEqual(self.крок(місце, повний, stride_room="free", **код)[0],
+                                     (очікуване, "код") if очікуване else None)
 
     def test_частина_комплекту_з_давнім_словом_читається_й_рахується(self):
         from ядро import річ as Р
@@ -1769,9 +1772,14 @@ class Річ_НаслідокКодом(unittest.TestCase):
         частини = [{"slot": "низ", "kind": "trousers", "length": "ankle", "stride_room": "restricted"},
                    {"slot": "верх", "kind": "shirt", "stride_room": "free"}]
         for повний in (True, False):
+            олівець = {"slot": "низ", "kind": "skirt", "length": "mid_calf", "stride_room": "restricted"}
+            спідниця = Р.частини(self.крок("комплект", повний, kind="set", parts=[олівець, частини[1]])[1])[0]
+            self.assertEqual(спідниця.код["stride_room"].значення, "restricted")
+            for слово in ("free", "restricted"):
+                with self.subTest(повний=повний, слово=слово):
+                    крок, комплект = self.крок("комплект", повний, kind="set", parts=частини, stride_room=слово)
+                    self.assertIsNone(крок)  # комплект — не одна річ: крок кажуть частини
             with self.subTest(повний=повний):
-                крок, комплект = self.крок("комплект", повний, kind="set", parts=частини, stride_room="free")
-                self.assertIsNone(крок)  # комплект — не одна річ: крок кажуть частини
                 self.assertEqual(комплект.збої, ())
                 низ, верх = Р.частини(комплект)
                 self.assertEqual(низ.код["stride_room"].значення, "free")
