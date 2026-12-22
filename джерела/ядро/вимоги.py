@@ -185,7 +185,7 @@ def _неможливий_збіг(річ, запис, крамниця, міс�
         варіанти = тони_металу(річ) if поле == "metal_tone" else основа.кандидати(річ, поле)
         if поле == "material" and set(коди) & set(основа.ШКІРА_З_ВОРСОМ) and any(в in основа.ШКІРА for в in варіанти):
             continue
-        if варіанти and all(not set(основа.краї(в)).intersection(коди) and not основа.каже_й(річ, поле, в).intersection(коди) for в in варіанти):
+        if варіанти and all(not set(основа.коди_проміжку(в)).intersection(коди) and not основа.каже_й(річ, поле, в).intersection(коди) for в in варіанти):
             return True
     return bool(кольори(прохання or {})) and not колір_без_міри(прохання) and збіг_речі(річ, кольори(прохання)).суперечить
 
