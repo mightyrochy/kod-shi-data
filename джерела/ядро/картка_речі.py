@@ -73,7 +73,7 @@ def запит_картки(опис, *, зі_слів=False, помилка=Non
     """Запит до моделі без фото: питання з кодами й опис. `зі_слів` — фото речі нема, а опис — слова жінки; `помилка` —
     чому не прочитано попередньої відповіді."""
     рядки = [_ВСТУП, *(["", _ЗІ_СЛІВ] if зі_слів else []), "", *_рядки_виду(),
-             "colours (any) — What colours is the item, the largest first? A list of {\"name\": code, \"share\": part of the "
+             "colours (any) — What colours is the item, the largest first? Not the lining or anything else hidden when it is worn. A list of {\"name\": code, \"share\": part of the "
              'visible surface from 0 to 1, "on": ' + " | ".join(f'"{м}"' for м in _МІСЦЯ_КОЛЬОРУ) + "}.",
              *(f"  {к} = {о['пояснення']}" for к, о in КОЛЬОРИ.items())]
     for ключ, питання in ПИТАННЯ.items():
