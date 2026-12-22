@@ -9,6 +9,7 @@
 K-REG-03 — довіра до стилю стоїть у рядку речі; K-REG-04 (мода без джерела) — у «Чесній мові картки» (`картка.py`); т6 §3.5 про
 контрастні риси — міри контрасту корпус не дає, а яскравий макіяж веде `барви.py`."""
 from ..відтінки import ВІДТІНКИ
+from ..кольори_схеми import гама_коду, світлота_коду
 from ..правила_речі.рух import танцює
 from ..правила_речі.реєстри import реєстри_запису
 from ..правила_речі.основа import кандидати, смуга, щаблі
@@ -85,9 +86,10 @@ def _чорний_костюм(_д, речі):
     return any(р.слот == "комплект" and "classic" in _реєстри(р) and чорна(р) for р in речі)
 
 
-# Білі й світлі коди словника (т6 §3.7): уся ділянка коду не темніша за світло-сірий, а барва не насичена.
+# Білі й світлі коди словника (т6 §3.7): слово коду не темне й не насичене, а вся його ділянка не темніша за світло-сірий —
+# «світло-коричневий» чи «світло-оливковий» світлим вбранням не є.
 _СВІТЛІ = frozenset(код for код, в in ВІДТІНКИ.items() if в["межі"][0] >= ВІДТІНКИ["light_gray"]["межі"][0]
-                    and not код.startswith(("vivid_", "brilliant_", "strong_", "moderate_")))
+                    and світлота_коду(код) in ("світлі", None) and гама_коду(код) != "насичені")
 _де_їдять = будь(
     нагода("wedding_guest", "celebration"),
     місце_дня("house_party", "festive_dinner", "wedding", "restaurant_casual", "restaurant_upscale", "fine_dining", "bar"))
@@ -190,6 +192,11 @@ def _блиск_удень(д, річ):
           "A white or light main garment goes where people eat and drink: one advice sentence may suggest a stain-remover pen "
           "in her bag.",
           усі(_де_їдять, _світле_вбрання, є("сумка")), (ОПИС,)),
+    # Її гардероб: її забута річ — така ж добра відповідь, як нова (R-USE-08); «спершу своє» нема — рішення #6820.
+    Слово("T6-1.4B",
+          "Items priced \"hers\" are already in her wardrobe. A look built on one of them is as good an answer as a new one. When "
+          "you add shop items to it, prefer those that also go with her other pieces here.",
+          lambda _д, речі: any(р.з_гардероба for р in речі), (СКЛАДАННЯ,)),
     # Її намір.
     Слово("K-KOH-03",
           "If you break the register, do it once, for example trainers with tailoring: echo that piece elsewhere, keep the rest "
