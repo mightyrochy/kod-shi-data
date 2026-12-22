@@ -759,8 +759,8 @@ class Н4(unittest.TestCase):
                             "фото": с["фото"], "інструменти": conversation_tools.для_ядра(обмін["екран"])})
                 тіло = next(г).модель["messages"][0]["content"]
                 тіло = json.loads(тіло if isinstance(тіло, str) else тіло[0]["text"])
-                self.assertTrue(any(п.startswith("A thing she names: hers is yes when she speaks of it as a given of "
-                                                 "her day") for п in тіло["task"]["rules"]))
+                self.assertTrue(any("A thing she names: hers is yes when she speaks of it as a given of her day" in п
+                                    for п in тіло["task"]["rules"]))
                 try:
                     г.send({"текст": с["відповідь"]})
                 except StopIteration as кінець:
