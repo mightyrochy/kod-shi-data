@@ -362,10 +362,11 @@ def _людина(ситуація, профіль, вид):
     людина = {"palette": _палітра(ситуація, вид)}
     if вид != "опис":
         людина["body"] = силует.мірки(профіль)
-    from .палітра_дня import портрет_для_стилістки
+    from .палітра_дня import контраст_для_стилістки, портрет_для_стилістки
 
     if портрет := портрет_для_стилістки(ситуація):
-        людина["colouring"] = портрет
+        контраст = контраст_для_стилістки(ситуація) if вид != "опис" else []
+        людина["colouring"] = {**портрет, **({"contrast": контраст} if контраст else {})}
     return людина
 
 
@@ -2098,7 +2099,11 @@ def запит_розмови(ситуація, репліки, *, модель=
             "what the shop asks now. When two items have the same name, make clear which one you mean by its colour, "
             "price, shop, or that it is hers, never by an id. A found_item not judged because of other_variant: the shop "
             "now sells another colour in its place; say so and offer to find one like it.")
-    if теми := (результат or {}).get("topics"):
+    теми = (результат or {}).get("topics")
+    # пояснення про річ чи тему її питання — тими самими словами чесної мови, що й картка; пошук і довідка їх не несуть
+    if теми or результат is not None and результат.get("tool") == "judge_item" and результат.get("items"):
+        правила += [слово["rule"] for слово in слова_правил.для(слова_правил.РОЗМОВА, під_день.день(ситуація), ())]
+    if теми:
         правила.append(
             "tool_result.topics is what her question is about. The rules after this one are for these topics: use only those "
             "that fit what she said, briefly and in your own words, and never lecture her on the rest. What a rule needs and "
