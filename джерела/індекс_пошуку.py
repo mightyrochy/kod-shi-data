@@ -100,6 +100,16 @@ def _вид_запису(native):
     return назва_виду(вид,місце if isinstance(місце,str) else None) if isinstance(вид,str) else None
 
 
+def слово_виду(native, місце):
+    """Слово, яке вона читає про вид речі: вид із запису, а коли його нема — назва місця з таблиці показу
+    (`слоти_називний`); місця поза таблицею (крамниця не назвала розділу) не називаємо."""
+    прилади=str(Path(__file__).resolve().parent/"прилади")
+    if прилади not in sys.path:
+        sys.path.append(прилади)
+    from експорт_показу import ТАБЛИЦІ
+    return _вид_запису(native) or ТАБЛИЦІ["слоти_називний"].get(місце, "")
+
+
 def tags_for(offer, native, raw_slot, material):
     params=offer["параметри"]
     fields=[raw_slot, _вид_запису(native), native.get("рід_тканини_слово"), native.get("волокно"),material,
@@ -160,7 +170,7 @@ def prepare(offer, native, blocked):
         available=False
     material=best_material(offer,native)
     harvested=text(params.get("знято"))
-    return [identifier,name,slot,original_slot,shop,price,swatch,hue,web_url(offer.get("url")),images,
+    return [identifier,name,slot,слово_виду(native,original_slot),shop,price,swatch,hue,web_url(offer.get("url")),images,
             tags_for(offer,native,original_slot,material), material, available, harvested, bool(native)]
 
 
