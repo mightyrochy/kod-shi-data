@@ -64,7 +64,7 @@ class СловаНагоди(unittest.TestCase):
         """K-COMP-07 і K-SYS-09: і тихий день дістає те саме застереження."""
         for день in (_день(), _день(мета="conceal")):
             речення, = [п["rule"] for п in слова_правил.для("складання", день, ПУЛ) if п["id"] == "K-VAR-01"]
-            self.assertIn("is a start", речення)
+            self.assertIn("only a start", речення)
 
     def test_провідний_стиль_лише_коли_стилі_чужі(self):
         """K-REG-01: класику з мінімалізмом корпус змішує вільно, а кросівки athleisure під класичними штанами — цитата."""
@@ -84,6 +84,8 @@ class СловаНагоди(unittest.TestCase):
             with self.subTest(код=код):
                 self.assertIn(код, _коди(день))
                 self.assertNotIn(код, _коди(_день(подія="work")))
+        self.assertIn("K-KOH-08B", _коди(_день(подія="wedding_guest")))
+        self.assertNotIn("K-KOH-08B", _коди(_день(подія="celebration")), "біле заборонене лише на весіллі")
         for роль in ("host", "main_person"):
             self.assertNotIn("K-KOH-08", _коди(_день(подія="celebration", роль=роль)))
 
@@ -108,7 +110,7 @@ class СловаНагоди(unittest.TestCase):
     def test_жест_носіння_один_у_кожному_дні_крім_строгого_й_спорту(self):
         """K-CRA-03 і K-CRA-05: невідомий щабель і ошатний вечір слово дістають; спорт, строга норма, жалоба й храм — ні."""
         слово, = [с for с in нагода.СЛОВА if с.код == "K-CRA-03"]
-        self.assertIn("At most one", слово.текст)
+        self.assertIn("at most one", слово.текст)
         йога, вечеря = Етап(уривок="йога", місце="sport"), Етап(уривок="вечеря", місце="restaurant_casual")
         for назва, день, є in (("neat", _норма("neat"), True), ("побачення", _норма("smart", подія="date"), True),
                                ("різні етапи", _норма("neat", "formal"), True), ("щабель невідомий", _день(), True),
@@ -133,7 +135,9 @@ class СловаНагоди(unittest.TestCase):
                  "dramatic": {"K-REG-21"}, "ukrainian_ethno": {"K-REG-22"}}
         for стиль, коди in слова.items():
             with self.subTest(стиль=стиль):
-                self.assertEqual(_коди(_день(стиль)) - НА_ПУЛІ, коди)
+                є = _коди(_день(стиль))
+                self.assertEqual(є - НА_ПУЛІ, коди)
+                self.assertNotIn("K-REG-01", є, "веде названий нею")
                 self.assertFalse(_коди(_день(стиль, подія="mourning")) & коди, "барви жалоби дає K-OCC-01")
 
     def test_вишита_річ_у_складеному_образі(self):

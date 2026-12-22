@@ -47,6 +47,7 @@ def _хоче_стиль(*стилі):
 _СУВОРО = будь(сказала("письмовий_код"), _жалоба, _храм)
 # Свято, де вона не господиня; на своєму святі й на своєму весіллі заборон гості нема.
 _ГОСТЯ = ("guest", "close_family", "acquaintance")
+_весілля = будь(нагода("wedding_guest"), місце_дня("wedding"))
 _у_гостях = будь(
     нагода("wedding_guest"),
     усі(сказала("роль", *_ГОСТЯ), будь(нагода("celebration", "formal_event"), місце_дня("wedding"))),
@@ -66,6 +67,11 @@ def _чужі_стилі(_д, речі):
     """Чи є дві речі, чиї певні стилі одне одному чужі."""
     стилі = {frozenset(с) for р in речі if (с := _реєстри(р))}
     return any(_чужі(а, б) for а in стилі for б in стилі)
+
+
+def _стиль_не_названо(д, речі):
+    """K-REG-01: стилі чужі, а котрий веде — не сказано. Названий нею веде сам, і чуже йому каже слово його картки."""
+    return not названі_стилі(д) and _чужі_стилі(д, речі)
 
 
 def _взуття_іншого_стилю(д, речі):
@@ -175,15 +181,15 @@ def _блиск_удень(д, річ):
     Слово("K-COMP-02",
           "One focus per look: her named piece first, where she wants the eye, off a zone she hides."),
     Слово("K-REG-01",
-          "One style leads, another a quote; related styles and a mix she asks for are free.",
-          _чужі_стилі),
+          "One style leads, another is a quote, unless she asks for a mix; related styles are free.",
+          _стиль_не_названо),
     Слово("K-VAR-01",
-          "Looks differ in silhouette, colour idea or mood, not by a bag. A formula (neutrals plus accent) is a start: "
-          "fit it to her words, colouring or goal. If all is smooth and neutral, add texture or shape.",
+          "Looks differ in silhouette, colour idea or mood, not by a bag. A formula is only a start: fit it to her words, "
+          "colouring or goal. If all is smooth and neutral, add texture or shape.",
           запити=(СКЛАДАННЯ,)),
     Слово("K-CRA-03",
-          "Wearing shifts formality: tucked and buttoned stricter, rolled sleeves or open collar easier. At most one gesture, "
-          "toward her occasion, in worn.words; two read careless.",
+          "Tucked and buttoned up is stricter, rolled sleeves or open collar easier: at most one such gesture, toward her "
+          "occasion, in worn.words.",
           усі(_жест_до_речі, є(("верх", "верхній_шар"), "kind", *_ЗАПРАВЛЯЮТЬ))),
     Слово("T6-3.5",
           "Her own colouring is soft, so the clothes may carry the interest: one texture, shape or palette colour worth looking "
@@ -192,9 +198,11 @@ def _блиск_удень(д, річ):
           (СКЛАДАННЯ,)),
     # Нагода.
     Слово("K-KOH-08",
-          "As a guest: no white or ivory as the main colour at a wedding; at any celebration do not outshine the hosts, nor "
-          "wear all black where it reads as mourning. Their wording wins.",
+          "As a guest: do not outshine the hosts, nor wear all black where it reads as mourning.",
           _у_гостях, (СКЛАДАННЯ, РЕМОНТ, ВИБІР, ОПИС)),
+    Слово("K-KOH-08B",
+          "At a wedding, no white or ivory as the main colour unless the couple asks.",
+          усі(_у_гостях, _весілля), (СКЛАДАННЯ, РЕМОНТ, ВИБІР, ОПИС)),
     Слово("K-OCC-01",
           "Funeral or mourning: quiet clothes in black or another dark shade, no large bright or pale areas, no shine near the "
           "face. Follow the family's custom; if she says the loss is distant or long past, this eases. Never question her timing.",
@@ -270,7 +278,7 @@ def _блиск_удень(д, річ):
           "accent. Chunky trainers only as the single quote; no cargo, graphic print or technical fabric.",
           _хоче_стиль("classic")),
     Слово("R-SYN-02",
-          "Her style should last: large pieces whole in form, without arbitrary detail; anything trendy goes into one small piece.",
+          "Her style should last: large pieces whole in form, no arbitrary detail; trend only in one small piece.",
           _хоче_стиль("classic", "minimalism", "quiet_luxury"), (СКЛАДАННЯ,)),
     Слово("K-REG-11",
           "She wants minimalism: few pieces, clean lines, smooth cloth, hardly any shine, at most one accent colour, but a "
