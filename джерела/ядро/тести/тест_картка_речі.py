@@ -91,6 +91,15 @@ class КарткаРечі(unittest.TestCase):
         self.assertEqual("free", р.код["stride_room"].значення)
         self.assertEqual("none", р.код["print"].значення)
 
+    def test_колір_біля_обличчя_названо_частиною(self):
+        кольори = [{"name": "black", "share": 0.6, "on": "body", "at_neck": False},
+                   {"name": "cream", "share": 0.4, "on": "body", "at_neck": True}]
+        for один, чекаємо in ((False, [None, "collar"]), (True, [None])):
+            with self.subTest(один=один):
+                р = річ({**відповідь("dress", "dress"), "colours": кольори[:1] if один else кольори})
+                self.assertEqual((), р.збої)
+                self.assertEqual(чекаємо, [м.get("part") for м in р.код["colour_placements"].значення])
+
     def test_вид_двох_місць_і_вид_власним_словом_беруть_місце_з_відповіді(self):
         for place, kind, місце in (("bracelet", "chain", "браслет"), ("collar_necklace", "chain", "кольє"),
                                    ("scarf", "shawl", "шарф"), ("top", "skirt", "низ")):

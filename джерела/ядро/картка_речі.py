@@ -73,8 +73,11 @@ def запит_картки(опис, *, зі_слів=False, помилка=Non
     """Запит до моделі без фото: питання з кодами й опис. `зі_слів` — фото речі нема, а опис — слова жінки; `помилка` —
     чому не прочитано попередньої відповіді."""
     рядки = [_ВСТУП, *(["", _ЗІ_СЛІВ] if зі_слів else []), "", *_рядки_виду(),
-             "colours (any) — What colours is the item, the largest first? Not the lining or anything else hidden when it is worn. A list of {\"name\": code, \"share\": part of the "
-             'visible surface from 0 to 1, "on": ' + " | ".join(f'"{м}"' for м in _МІСЦЯ_КОЛЬОРУ) + "}.",
+             "colours (any) — What colours is the item, the largest first? Not the lining or anything else hidden when it is "
+             'worn. A list of {"name": code, "share": part of the visible surface from 0 to 1, "on": '
+             + " | ".join(f'"{м}"' for м in _МІСЦЯ_КОЛЬОРУ)
+             + ', "at_neck": true for the colour that lies next to the face, at the neck or collar; false for the others; '
+             "null if the description does not say}.",
              *(f"  {к} = {о['пояснення']}" for к, о in КОЛЬОРИ.items())]
     for ключ, питання in ПИТАННЯ.items():
         рядки += _рядки_питання(ключ, питання)
@@ -110,7 +113,8 @@ def _кольори(в):
     усього = sum(частки)
     return [{"shade": КОЛЬОРИ[к["name"]]["shade"] if к["name"] in КОЛЬОРИ else к["name"], "name": к["name"],
              **({"share": round(ч / max(усього, 1), 3)} if усього else {}),
-             "role": _МІСЦЯ_КОЛЬОРУ.get(к.get("on"), "ground")} for к, ч in zip(кольори, частки)]
+             "role": _МІСЦЯ_КОЛЬОРУ.get(к.get("on"), "ground"),
+             **({"part": "collar"} if len(кольори) > 1 and к.get("at_neck") is True else {})} for к, ч in zip(кольори, частки)]
 
 
 def _поле(питання, в):
@@ -150,8 +154,8 @@ def _код(відповідь):
     місце = _місце(відповідь)
     код, частинами = {"kind": відповідь["kind"]}, {}
     if кольори := _кольори(відповідь.get("colours")):
-        код["colour"] = [{к: в for к, в in x.items() if к != "role"} for x in кольори]
-        код["colour_placements"] = [{к: x[к] for к in ("role", "shade", "share") if к in x} for x in кольори]
+        код["colour"] = [{к: в for к, в in x.items() if к not in ("role", "part")} for x in кольори]
+        код["colour_placements"] = [{к: x[к] for к in ("role", "part", "shade", "share") if к in x} for x in кольори]
     for ключ, питання in ПИТАННЯ.items():
         поле, частина = питання["поле"], питання.get("частина")
         if відповідь.get(ключ) is None or not З.діє(поле, місце):
