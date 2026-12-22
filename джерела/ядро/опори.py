@@ -76,6 +76,9 @@ def опори(речі, адреси, вдягнено, *, вигляд=None, �
         for код, частка in колір.значення.get("відтінки", ()):
             if частка != 0:
                 носії.setdefault(код, []).append(адреси[річ.ід])
-    for код, номери in _спільні_барви({к: н for к, н in носії.items() if нейтраль_коду(к).роль == "ні"}).items():
+    барвні = {к: н for к, н in носії.items() if нейтраль_коду(к).роль == "ні"}
+    for код, номери in _спільні_барви(барвні).items():
         if not акцентні.issuperset(номери):
-            yield _опора("РП-32", "accessories_share_shade", dict.fromkeys(sorted(номери), "accessory"), {"shade": код})
+            збіг = "same" if номери <= set(барвні[код]) else "close"
+            yield _опора("РП-32", "accessories_share_shade", dict.fromkeys(sorted(номери), "accessory"),
+                         {"shade": код, "match": збіг})
