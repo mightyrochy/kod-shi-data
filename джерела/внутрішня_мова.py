@@ -3034,7 +3034,8 @@ def _опис_keep_by():
                                   "(lightness, chroma, family side; the numbers are a hint)",
     "item_colour_outside_her_palette_near_face": "the item's colour lies outside the windows of her practitioner "
                                                  "palette and the item sits at the neckline (values: slot, outside "
-                                                 "- lightness, chroma, tone), every possible shade of the recorded "
+                                                 "- lightness, chroma, tone; her_drape - whether she has already "
+                                                 "compared fabrics at her face), every possible shade of the recorded "
                                                  "colour being outside the windows. The windows are a hint without "
                                                  "draping (K-PAL-01), not a verdict that it does not suit her",
     "item_colour_outside_her_palette_far_from_face": "support: the item's colour lies outside the windows of her "
