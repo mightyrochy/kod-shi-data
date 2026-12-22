@@ -191,8 +191,8 @@ from ядро.слова_правил.розмова import ТЕМИ as _ТЕМ�
         "ядро": True,
     },
     "find_item": {
-        "робить": "знайти в каталозі точні збіги за кодами її опису й показати найкращі для неї",
-        "для_моделі": "finds and assesses shop items that match all requested codes",
+        "робить": "знайти в каталозі точні збіги за кодами її опису в межах її ціни й показати найкращі для неї",
+        "для_моделі": "finds and assesses shop items that match all requested codes and her price limit",
         "коли": "she asks to find an item in the catalogue",
         "вхід": {"type": "object", "additionalProperties": False, "required": ["item_type"],
                  "properties": ПАРАМЕТРИ_ПОШУКУ},
@@ -375,6 +375,8 @@ def _вади_значення(значення, схема, шлях):
         return ["%s: must be %s" % (шлях, тип)]
     if "enum" in схема and значення not in схема["enum"]:
         return ["%s: must be one of %s" % (шлях, ", ".join(map(str, схема["enum"])))]
+    if "minimum" in схема and значення < схема["minimum"]:
+        return ["%s: must be at least %s" % (шлях, схема["minimum"])]
     if тип == "string":
         if len(значення.strip()) < схема.get("minLength", 0):
             return ["%s: must not be empty" % шлях]

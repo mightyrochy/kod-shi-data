@@ -20,7 +20,7 @@ def _товар(місце, рядки, номери, мірки=None):
 
 
 def _мірки(товар):
-    return запит._рядок(1, товар, {"за": None})["shop_measurements"]
+    return запит._компактні_мірки(товар)
 
 
 class Свідчення(unittest.TestCase):
@@ -34,6 +34,8 @@ class Свідчення(unittest.TestCase):
         self.assertEqual(мірки["устілка"], {"by_size": {"36": 23, "37": 23.5}, "value": [23, 23.5],
                                              "source": "крамниця", "unit": "cm"})
         self.assertEqual(мірки["платформа"]["value"], 2)
+        self.assertCountEqual(запит._слова_крамниці(товар).split("; "),
+                              ["устілка 23 (36), 23.5 (37) cm", "платформа 2 cm"])
 
     def test_кілька_значень_без_привязки_до_розміру(self):
         числа = [23, 23.5, 25.5]
@@ -42,6 +44,7 @@ class Свідчення(unittest.TestCase):
         товар = _товар("взуття", рядки, [[2], [3], [4]], стара)
         self.assertEqual(_мірки(товар)["устілка"], {"values": числа, "value": [23, 25.5],
                                                    "source": "крамниця", "unit": "cm"})
+        self.assertEqual(запит._слова_крамниці(товар), "устілка 23, 23.5, 25.5 cm")
 
     def test_сумка_лише_підтверджені_рядки(self):
         рядки = [{"what": "depth", "value": 7, "to_value": 9}, {"what": "width", "value": 25},
@@ -50,13 +53,14 @@ class Свідчення(unittest.TestCase):
         товар = _товар("сумка", рядки, [[3], [4]], {"ширина": ширина})
         self.assertEqual(_мірки(товар), {"глибина": {"value": [7, 9], "source": "крамниця", "unit": "cm"},
                                          "ширина": ширина})
+        self.assertCountEqual(запит._слова_крамниці(товар).split("; "), ["глибина 7–9 cm", "ширина 26 cm"])
 
     def test_непевні_рядки_не_стають_заявою_крамниці(self):
         рядки = [{"what": "insole_length", "value": 23, "size": "36"},
                  {"what": "insole_length", "value": 25, "size": "36"},
                  {"what": "platform_height", "value": -1}]
         for номери in ([[2], [3], [4]], [[]], [[True]], [[-1]], [[2], [3], [4], [5]]):
-            self.assertEqual(_мірки(_товар("взуття", рядки, номери)), "unknown")
+            self.assertEqual(_мірки(_товар("взуття", рядки, номери)), {})
 
     def test_відмова_за_обрисом_і_відкритістю(self):
         пара = _товар("взуття", [], [])
