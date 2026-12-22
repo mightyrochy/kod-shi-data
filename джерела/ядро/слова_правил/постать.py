@@ -102,6 +102,10 @@ def _об_ємна_пара(д, речі):
     Слово("K-MAT-06",
           "Over the area she wants to downplay, choose cloth that skims or falls free, not cloth that clings.",
           усі(_зона, є(None, "fit", "tight"))),
+    Слово("K-COL-08",
+          "The eye goes to the lightest, brightest and shiniest piece: put it away from the area she wants to downplay, and "
+          "keep that area darker, matte and calm.",
+          _зона, (СКЛАДАННЯ, РЕМОНТ, ВИБІР)),
     Слово("R-HELM-07",
           "Do not claim that vertical stripes slim or horizontal ones widen. Judge their direction, spacing and contrast "
           "against the ground, and promise no effect on her shape.",
