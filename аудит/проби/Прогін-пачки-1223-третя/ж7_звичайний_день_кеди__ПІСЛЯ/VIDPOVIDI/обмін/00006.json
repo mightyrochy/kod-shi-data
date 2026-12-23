@@ -1,0 +1,28 @@
+{
+ "версія": 1,
+ "запит": {
+  "model": "sonnet",
+  "max_tokens": 4000,
+  "messages": [
+   {
+    "role": "user",
+    "content": [
+     {
+      "type": "text",
+      "text": "{\"task\": {\"role\": \"You are a personal stylist. Put together one outfit for her case.\", \"rules\": [\"Items one per line, garments first, then shoes and accessories: what it is, cut, length, color with its hex code, fabric.\", \"An outer layer only when the weather needs it; in the warm or hot band there is none.\", \"Last, why this outfit works, in 3–4 sentences.\"], \"limits\": [\"Do not name lightness numbers, body measurements or height in numbers, or body-type labels, and do not say you had limits.\", \"The answer is plain text laid out as the rules say, not JSON.\"], \"language\": \"English\", \"answer\": \"OUTFIT_TEXT\", \"input\": [\"\\\"case\\\" — her case: the occasion, where and when, the weather, the dress code, her wishes and refusals — as codes, her own words as quotes; do not take an item that goes against her refusals or her words\", \"\\\"goal_zones\\\" — the body zones she wants to draw the eye away from, with any goal; keep these zones quiet; the rest of the look follows goal\", \"\\\"person\\\" — facts about her from her photo and measurements, without conclusions: colors in hex (one per measurement), sizes in cm\"]}, \"case\": {\"her_day_in_words\": \"She is just going for a walk with her children in the park. She will also pop into a supermarket. She has white sneakers and wants to go in them.\", \"goal\": \"not_said\", \"goal_priorities\": \"not_said\", \"goal_zones\": \"not_said\", \"intent\": [], \"wishes\": \"not_said\", \"refusals\": \"not_said\", \"jewelry\": \"not_said\", \"makeup\": \"not_said\", \"palette_scheme\": \"not_said\", \"named_items\": [{\"record\": {\"kind\": [\"plimsolls\"]}, \"name\": \"білі кеди\", \"shop\": \"unknown\", \"color\": \"white\", \"owned\": true, \"source\": \"її_слова\"}], \"day\": {\"occasion\": {\"value\": \"walk\", \"source\": \"її_слова\"}, \"role\": \"unknown\", \"month\": \"unknown\", \"weekday\": \"unknown\", \"weather_band\": {\"value\": \"frost\", \"source\": \"дата\"}, \"wind_band\": \"unknown\", \"precipitation\": \"unknown\", \"movement\": {\"value\": \"walk\", \"source\": \"вивела\"}, \"walk_min\": \"unknown\", \"surface\": \"unknown\", \"duration_hours\": \"unknown\", \"season\": {\"value\": \"winter\", \"source\": \"дата\"}, \"light\": \"unknown\", \"salt\": \"unknown\", \"dress_code\": \"unknown\", \"weather_band_range\": \"-8 to below 2 C\", \"stages\": [{\"place\": \"park\", \"outdoors\": true, \"part_of_day\": \"unknown\", \"source\": \"її_слова\", \"occasion\": \"walk\", \"stage\": 0, \"formality_range\": \"everyday\"}, {\"place\": \"unknown\", \"outdoors\": \"unknown\", \"part_of_day\": \"unknown\", \"source\": \"її_слова\", \"occasion\": \"everyday\", \"stage\": 1, \"formality_range\": \"everyday\"}], \"place\": \"park\", \"unknown\": [\"role\", \"month\", \"weekday\", \"wind_band\", \"precipitation\", \"walk_min\", \"surface\", \"duration_hours\", \"light\", \"salt\", \"dress_code\"]}}, \"person\": {\"skin_hex\": \"#e5bfad\", \"hair_hex\": \"#c4b3a4\", \"eyes_hex\": \"#9093bd\", \"height_cm\": 160, \"girths_cm\": {\"shoulders\": 100, \"bust\": 98, \"waist\": 88, \"hips\": 100}}}"
+     }
+    ]
+   }
+  ],
+  "temperature": 1
+ },
+ "відповідь": {
+  "status": 200,
+  "contentType": "application/json",
+  "headers": {
+   "x-model": "claude:sonnet"
+  },
+  "body": "{\"content\":[{\"type\":\"text\",\"text\":\"Thermal top: close-fitting, crew neck, long sleeves, hip length, soft ivory (#EEE8DC), merino wool\\nSweater: relaxed straight cut, rounded neck, high hip length, dusty periwinkle blue (#8289AE), wool and alpaca blend\\nTrousers: straight leg, mid-to-high rise, comfortable waistband, ankle length reaching the top of the sneakers, deep blue-grey (#3F4658), fleece-lined stretch twill\\nPuffer coat: straight cut with a little room, high collar and hood, two-way zip, mid-thigh length, warm taupe (#8E7D70), water-resistant shell with down or synthetic insulation\\nSneakers: your own white sneakers, low-top, lace-up, white (#F5F4F0), your existing pair\\nSocks: thick, warm, mid-calf length, blue-grey (#4B5266), merino wool blend\\nBeanie: ribbed with a folded cuff, covering the ears, soft ivory (#EEE8DC), wool\\nScarf: medium width, long enough to wrap once, dusty periwinkle blue (#8289AE), soft wool\\nGloves: close-fitting, wrist-covering cuff, deep blue-grey (#3F4658), fleece-lined knit\\nCrossbody bag: small, soft rectangular shape, worn over the coat at hip level, warm taupe (#8E7D70), water-resistant nylon\\n\\nThe layers keep you warm in the frosty park, and you can unzip the coat or take off the hat and gloves in the supermarket. The periwinkle near your face picks up the color of your eyes, while ivory and taupe sit softly with your light hair and skin. Your white sneakers look intentional because the ivory beanie echoes them, and the straight trousers and crossbody bag leave you free to bend, walk and hold little hands. If it is icy or slushy, check that the soles have a good grip, since canvas sneakers can get cold and wet quickly.\"}],\"usage\":{\"input_tokens\":2388,\"output_tokens\":948},\"stop_reason\":\"end_turn\"}",
+  "секунд": 7.967
+ }
+}

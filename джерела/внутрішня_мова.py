@@ -2885,13 +2885,15 @@ def _опис_keep_by():
                                   "item_id, kind — kind code, color — colour code)",
     "open_neckline_on_top_or_one_high_neck": "an item with an open neckline on top (a cardigan, a jacket, a "
                                              "V-neck), or keep only one high neckline",
-    "outer_length_state_chosen_for_warmth": "in frost give warmth priority over proportion when choosing outerwear "
+    "outer_length_state_chosen_for_warmth": "in cold and frost give warmth priority over proportion when choosing outerwear "
                                            "length and closure. Check repair outer_changes by option before changing "
                                            "a layer for appearance. Each pair shows before and after: longest confirmed "
                                            "hem or sleeve, front state, or possible insulation degrees per layer. "
                                            "Null means unknown. These facts alone do not measure warmth "
-                                           "(value: hems_meet_at — the body level where the layer's hem nearly meets "
-                                           "the hem under it; the length was chosen for warmth all the same)",
+                                           "(values: hems_meet_at — the body level where the layer's hem nearly meets "
+                                           "the hem under it; hem_on_goal_zones — the zones she wants less attention "
+                                           "on where the layer's hem falls; the length was chosen for warmth all the "
+                                           "same)",
     "trousers_only_layer_on_legs_in_frost": "the trousers are the only layer on her legs in frost and their record does "
                                             "not prove them warm: warm tights or thermal leggings fit under them, the "
                                             "more so on a long walk. This does not prove that her legs will be cold "
@@ -3972,8 +3974,6 @@ if _спільні:
 ЗАЯВИ.update({
     "day_kind_unavailable": "the catalogue has no item of a kind the day requires (values: case — which kind and "
                             "whether the shell is unproven warm enough)",
-    "weather_from_date": "she did not name the weather, so the outfit is built for the weather usual for this month "
-                         "(values: band — the weather band code the day was built for)",
 })
 # Правила дня в суді (`знання.ПРАВИЛА_ДНЯ`, осі `ядро/під_день`): причина, чому річ не тримає погоду дня за записом,
 # — тим самим кодом, яким добір її знімає; «невідомо» — утримана заява, яку закриває слово про річ чи день.

@@ -5660,7 +5660,7 @@
           "item": {
            "type": "string",
            "minLength": 1,
-           "description": "from looks_on_screen: the item she wants changed (front look unless she names another)"
+           "description": "from looks_on_screen: the item she wants changed (front look unless she names another); with add — any item of the look"
           },
           "wish": {
            "type": "string",
@@ -5672,10 +5672,11 @@
            "type": "string",
            "enum": [
             "replace",
+            "add",
             "remove",
             "undo"
            ],
-           "description": "remove means take the item out with no new item; undo — put the look back as it was before its last change, when she wants that and its items have undo true; omit or use replace for a swap"
+           "description": "remove means take the item out with no new item; undo — put the look back as it was before its last change, when she wants that and its items have undo true; add — her_thing joins the look and nothing is taken out, when she names nothing it should stand instead of; omit or use replace for a swap"
           },
           "slot": {
            "type": "string",
@@ -5711,7 +5712,7 @@
           "her_thing": {
            "type": "string",
            "minLength": 1,
-           "description": "from her_things: her own thing she wants put in its place"
+           "description": "from her_things: her own thing she wants in the look"
           }
          }
         }
@@ -8985,7 +8986,7 @@
          },
          {
           "const": "outer_length_state_chosen_for_warmth",
-          "description": "in frost give warmth priority over proportion when choosing outerwear length and closure. Check repair outer_changes by option before changing a layer for appearance. Each pair shows before and after: longest confirmed hem or sleeve, front state, or possible insulation degrees per layer. Null means unknown. These facts alone do not measure warmth (value: hems_meet_at — the body level where the layer's hem nearly meets the hem under it; the length was chosen for warmth all the same)"
+          "description": "in cold and frost give warmth priority over proportion when choosing outerwear length and closure. Check repair outer_changes by option before changing a layer for appearance. Each pair shows before and after: longest confirmed hem or sleeve, front state, or possible insulation degrees per layer. Null means unknown. These facts alone do not measure warmth (values: hems_meet_at — the body level where the layer's hem nearly meets the hem under it; hem_on_goal_zones — the zones she wants less attention on where the layer's hem falls; the length was chosen for warmth all the same)"
          },
          {
           "const": "trousers_only_layer_on_legs_in_frost",
@@ -10670,10 +10671,6 @@
          {
           "const": "day_kind_unavailable",
           "description": "the catalogue has no item of a kind the day requires (values: case — which kind and whether the shell is unproven warm enough)"
-         },
-         {
-          "const": "weather_from_date",
-          "description": "she did not name the weather, so the outfit is built for the weather usual for this month (values: band — the weather band code the day was built for)"
          },
          {
           "const": "not_protected_from_wet",

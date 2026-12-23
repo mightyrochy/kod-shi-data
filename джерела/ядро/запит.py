@@ -18,7 +18,7 @@ from . import (виразність, види_доповнень, відомі_�
 from . import назва_з_запису
 from .драбина import ДРАБИНА, один_щабель, щабель_смуги
 from .поняття import Факт, Запит, Збій, НЕВІДОМО, НЕ_КАЗАЛА, НЕ_ПЕВНИЙ
-from .картка import ЇЇ_ВИБІР, ПОЛЯ_ДНЯ, ПРИМІРКА, РУКА_ФОТО, значення_для_картки, слова_дня
+from .картка import ЇЇ_ВИБІР, ПОЛЯ_ДНЯ, РУКА_ФОТО, значення_для_картки, слова_дня
 from .вимоги import Звірка, бажання as _бажання_дня, колір_без_міри
 from .пул import ДОБІР, СЛОТИ, черга_слота
 from .розмір_частин import МіраЧастин
@@ -679,15 +679,6 @@ def межа_картки(картка, ситуація, *, записи=None, 
                 речі = [і for і in речі if і not in про_очі]
                 if not речі:
                     continue
-            if з["код"] == ПРИМІРКА:
-                предмети = [межа.факти[межа.реєстр[ід]] for ід in речі if ід in межа.реєстр]
-                if len(предмети) != 1:
-                    continue
-                предмет, = предмети
-                назва = предмет.get("label")
-                річ = (предмет.get("forms") or {}).get("з") or (
-                    f"«{назва}»" if назва else "річ із цього образу")
-                слова = слова.format(річ=річ)
             межа.реєстр[з["ід"]] = н = межа.знахідка(з["код"], слова, речі)
             if з["код"] == ЇЇ_ВИБІР:
                 її_вибір = н
@@ -794,11 +785,6 @@ def договір_картки(межа, мова, збій=None, форма=No
            "своїми словами про названу річ. Самих правил не згадуй: в about — лише номери facts."] if слова else []),
         _МАРКЕР_КАРТКИ,
     ]
-    if any(ф["state"] == ПРИМІРКА for ф in межа.факти.values()):
-        правила.insert(-1, "Умову примірки речі передай в одному реченні text з номером знахідки й "
-                            "речі в about. Скажи все, що вона має перевірити, якщо примірятиме цю річ. Одяг під нею "
-                            "згадай лише як умову примірки. Не перенось це речення в advice і другого речення про "
-                            "примірку не пиши.")
     if any(ф["state"] in КОДИ_БРАКУ_СХЕМИ for ф in межа.факти.values()):
         правила.insert(-1, "Факт про брак для обраної схеми передай окремим реченням у text і вкажи його номер "
                             "в about. Назви обрану схему та причину. Запроси додати портрет до профілю лише за "
@@ -817,8 +803,8 @@ def договір_картки(межа, мова, збій=None, форма=No
     if "warmth" in є:
         правила.insert(-1, "У warmth оцінено тепло окремої речі. Збережи межі й непевність оцінки. "
                             "Про тепло всього образу кажи лише за висновком про всі шари.")
-    # K-OUT-16: теплої достатності з виду речей не доводять. Погода з дати (`weather_from_date`) приходить без ознак
-    # тепла речей, і саме там картка обіцяла «допоможуть залишатися в теплі» (прогін 19.12, ж7; дошка 17970).
+    # K-OUT-16: теплої достатності з виду речей не доводять. Без названої погоди ознак тепла речей у фактах нема, і саме
+    # там картка обіцяла «допоможуть залишатися в теплі» (прогін 19.12, ж7; дошка 17970).
     правила.insert(-1, "Не обіцяй, що їй буде тепло, що вона не змерзне чи що ноги не мерзнутимуть. "
                         "Про холод кажи, що це за річ і що вона закриває чи який утеплювач має, коли це є у facts.")
     if є and any(межа.факти[н].get("field") in _ПОГОДА_ДНЯ for н in межа.день):
@@ -833,7 +819,7 @@ def договір_картки(межа, мова, збій=None, форма=No
             правила.insert(-1, "Речення попередньої відповіді, яких розбіжність не називає, уже прийнято й лишаються "
                                "на картці: надішли лише речення замість відхилених і про факти, яких бракує.")
     стани, заяви = межа.словник_станів({**стани_форми,
-                                        **dict.fromkeys((ЇЇ_ВИБІР, ПРИМІРКА, *_ВІДЛУННЯ), ЗНАХІДКА)})
+                                        **dict.fromkeys((ЇЇ_ВИБІР, *_ВІДЛУННЯ), ЗНАХІДКА)})
     return {"role": "Ти стилістка Люстерка.", "rules": правила, "states": стани + заяви}
 
 
@@ -2118,14 +2104,29 @@ def запит_розмови(ситуація, репліки, *, модель=
             "she names a thing of her own, look for it there by meaning, not by the same words («мої штани» — the trousers "
             "of the list). If it is there: a thing she will wear, or wants the looks to go with, stands in named_items with "
             "item its id; for her question about it request judge_item with her_things; to put it into a look she sees request change_look "
-            "with her_thing, and nothing of it in named_items: the app may find it unfit for the weather, so reply only says "
-            "that you are trying it on in that look. If several fit her words, ask which.")
+            "with her_thing, and nothing of it in named_items (her cardigan, blazer or vest goes instead of the one the look already "
+            "has: replace with that item; else add); reply only says that you are trying it on in that look. If several "
+            "fit her words, ask which.")
+        if any("unfit_for_weather" in р for р in переліки["her_things"]):
+            правила.append(
+                "A thing with unfit_for_weather is never put into a look: that day she would freeze (cold) or be too hot "
+                "(heat) in it. When she asks to put it on, do not request change_look and never promise to try it on: say in "
+                "reply that you will not put it in and why, and name what of the look or of her_things does instead.")
     if результат is None and "last_looks" in переліки:
         правила.append(
             "last_looks are the looks made for her last, and the app has the record of each item: never say you cannot see "
             "them and never ask for their photos. When she asks about them or an item of them (will she get wet, is it warm "
             "enough, does it suit her), request judge_item with look_items; about rain or cold with no item named — the "
-            "outerwear and the shoes of the looks.")
+            "outerwear and the shoes. changed marks the look she last changed herself: when she names no look, «те, що ми "
+            "вибрали» is that one — request its items only.")
+    if (результат or {}).get("tool") == "judge_item" and any(р.get("in_looks") for р in результат.get("items") or ()):
+        правила.append(
+            "in_looks of an item is the number of the look it belongs to, the same as look in the lists. Speak of the look with "
+            "changed: true as the one she chose; when items of several looks are judged, say for each look apart, and never "
+            "give one look the items of another.")
+    if (результат or {}).get("tool") == "find_item" and інструменти.get("поле_пошуку"):
+        правила.append("She is on the shop search page: the found items stand right under your answer, and those beyond the "
+                       "cards open there with the button «Ще речі»; the button «Відкрити знайдені речі» is not on this page.")
     if результат is None and інструменти.get("поле_пошуку"):
         правила.append(
             "She typed her latest message into the shop search field: it is a request to find this item in the shops now, so "

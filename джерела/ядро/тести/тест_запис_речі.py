@@ -2045,7 +2045,7 @@ class КолірДавньогоПроходу(unittest.TestCase):
         for ід, вид, слово in (("ж-12393@musthave.ua", "scarf", "шарф"), ("ж-12277@musthave.ua", "pullover", "пуловер")):
             головний = max(записи()[ід]["код"]["colour"], key=lambda ч: ч["share"])["shade"]
             self.assertEqual(головний, "light_gray", ід)
-            self.assertEqual(Н.назва_речі({"kind": Факт(вид, "фото")}, слово, головний)["н"], f"сірий {слово}")
+            self.assertEqual(Н.назва_речі({"kind": Факт(вид, "фото")}, слово, головний)["н"], f"світло-сірий {слово}")
 
 
 class МісцеРукавичок(unittest.TestCase):
