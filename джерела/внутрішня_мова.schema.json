@@ -5796,9 +5796,10 @@
            "type": "string",
            "enum": [
             "replace",
-            "remove"
+            "remove",
+            "undo"
            ],
-           "description": "remove means take the item out with no new item; omit or use replace for a swap"
+           "description": "remove means take the item out with no new item; undo — put the look back as it was before its last change, when she wants that and its items have undo true; omit or use replace for a swap"
           },
           "slot": {
            "type": "string",
