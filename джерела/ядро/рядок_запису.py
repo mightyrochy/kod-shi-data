@@ -10,7 +10,7 @@ from .запис import лицьові_тканини
 
 _ПІДКЛАДКА = {"full": "fully lined", "partial": "partly lined", "none": "unlined"}
 _ВОДА = {"waterproof": "waterproof", "water_repellent": "water_repellent", "not_protected": "not protected from water"}
-_ШКАЛИ = ("рівень", "гріє")
+_ШКАЛИ = ("dressiness", "warms")
 
 
 def опис(запис):
@@ -28,9 +28,9 @@ def легенда():
                  for ч in о.get("частини", (о,))]
     звичне = "; ".join(f"{назва} — {ч['звичне']}" for назва, ч in відповіді
                        if "звичне" in ч and "звичне_до_редакції" not in ч)
-    return ("what is seen in the item's photos, in Ukrainian. Lines д are its details (where, what, how noticeable: "
-            "name), lines к its colours (where, how much, colour, family, lightness, saturation, temperature: exact "
-            "name), the rest are answers as question answer. a / b lies between a and b, ? is not known. Scales — "
+    return ("what is seen in the item's photos. Lines d are its details (what at where, how noticeable: name), "
+            "lines c its colours (where, how much, plain name, family, lightness, purity, undertone: exact name), "
+            "the rest are answers as question answer. a / b lies between a and b, ? is not known. Scales — "
             f"{шкали}. Left out because it is usual — {звичне}. For fibre content use shop")
 
 
