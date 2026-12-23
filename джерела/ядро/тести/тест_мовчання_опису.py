@@ -29,9 +29,9 @@ class РічІЧитачі(unittest.TestCase):
 
     def test_пошук_покупки(self):
         вид = self.рядок["мітки_речі"]["код"]["kind"]
-        точні, (знахідка,), лічба = пошук_покупки.знайти([self.рядок], {"item_type": вид, "pattern": "none"})
-        self.assertEqual((точні, знахідка.інше, знахідка.не_сказано), ([], (), ("pattern",)))
-        self.assertEqual(лічба["без_коду"], {"pattern": 1})
+        точні, (знахідка,), лічба = пошук_покупки.знайти([self.рядок], {"record": {"kind": [вид], "print": ["none"]}})
+        self.assertEqual((точні, знахідка.інше, знахідка.не_сказано), ([], (), ("print",)))
+        self.assertEqual(лічба["без_коду"], {"print": 1})
 
     def test_покриття_запису(self):
         стани = [покриття_запису.стан_поля(self.запис, п) for п in ("lapel_type", "hood", "fastening")]

@@ -199,7 +199,7 @@ from ядро.слова_правил.розмова import ТЕМИ as _ТЕМ�
         "робить": "знайти в каталозі речі, найближчі до її опису, в межах її ціни й показати найкращі для неї",
         "для_моделі": "finds and assesses the shop items closest to her request",
         "коли": "she asks to find an item in the catalogue",
-        "вхід": {"type": "object", "additionalProperties": False, "required": ["item_type"],
+        "вхід": {"type": "object", "additionalProperties": False, "required": ["record"],
                  "properties": ПАРАМЕТРИ_ПОШУКУ},
         "вихід": {"type": "object", "required": ["done"], "properties": {
             "done": {"type": "boolean", "description": "чи пошук відбувся"},
@@ -329,7 +329,9 @@ def _без_посилань(схема):
     if isinstance(схема, dict) and схема.get("$ref", "").endswith("/" + _НОМЕРИ_СЛІВ):
         return _СЛОВА
     if isinstance(схема, dict):
-        return {"type": "object"} if "$ref" in схема else {к: _без_посилань(з) for к, з in схема.items()}
+        if "$ref" in схема:
+            return {"type": "array" if "/properties/" in схема["$ref"] else "object"}
+        return {к: _без_посилань(з) for к, з in схема.items()}
     if isinstance(схема, list):
         return [_без_посилань(з) for з in схема]
     return схема

@@ -5253,121 +5253,249 @@
          "type": "object",
          "additionalProperties": false,
          "required": [
-          "item_type"
+          "record"
          ],
          "properties": {
-          "item_type": {
-           "type": "string",
-           "enum": [
-            "ankle_boots",
-            "backpack",
-            "bag",
-            "balaclava",
-            "bangle",
-            "beads",
-            "beanie",
-            "belt",
-            "belt_bag",
-            "beret",
-            "blouse",
-            "bodysuit",
-            "boots",
-            "brooch",
-            "bucket_hat",
-            "cap",
-            "cape",
-            "cardigan",
-            "chain",
-            "chain_belt",
-            "clogs",
-            "clutch",
-            "coat",
-            "collar",
-            "cord",
-            "corset_belt",
-            "cuff_earring",
-            "detachable_collar",
-            "dress",
-            "drops",
-            "flip_flops",
-            "glasses",
-            "gloves",
-            "hair_clip",
-            "hair_comb",
-            "hair_tie",
-            "hairband",
-            "hairpin",
-            "hat",
-            "headband",
-            "hoops",
-            "jacket",
-            "jumpsuit",
-            "kerchief",
-            "kimono",
-            "lace_ups",
-            "loafers",
-            "moccasins",
-            "mules",
-            "outer_jacket",
-            "pendant",
-            "plimsolls",
-            "pocket_square",
-            "pullover",
-            "ring",
-            "sandals",
-            "scarf",
-            "set",
-            "shirt",
-            "shoes",
-            "shorts",
-            "skirt",
-            "sneakers",
-            "snood",
-            "socks",
-            "studs",
-            "swimsuit",
-            "t_shirt",
-            "tie",
-            "tie_belt",
-            "tights",
-            "top",
-            "triangle_scarf",
-            "trousers",
-            "turban",
-            "underwear",
-            "vest",
-            "watch"
+          "record": {
+           "type": "object",
+           "additionalProperties": false,
+           "required": [
+            "kind"
            ],
-           "description": "Garment or accessory kind."
-          },
-          "exact_type": {
-           "type": "string",
-           "enum": [
-            "baseball_cap",
-            "chelsea",
-            "flat_cap",
-            "fur_coat",
-            "heeled_ankle_boots",
-            "heeled_sandals",
-            "hoodie",
-            "jeans",
-            "leggings",
-            "longsleeve",
-            "over_knee_boots",
-            "polo",
-            "puffer",
-            "pumps",
-            "sheath",
-            "sheepskin_coat",
-            "suit",
-            "sweatshirt",
-            "trench",
-            "turtleneck",
-            "uggs",
-            "wrap_scarf",
-            "other"
-           ],
-           "description": "Narrower type she names; other: no code for it."
+           "properties": {
+            "kind": {
+             "type": "array"
+            },
+            "nickname": {
+             "type": "array"
+            },
+            "material": {
+             "type": "array"
+            },
+            "fiber": {
+             "type": "array"
+            },
+            "fabric_type": {
+             "type": "array"
+            },
+            "surface": {
+             "type": "array"
+            },
+            "shine": {
+             "type": "array"
+            },
+            "sheerness": {
+             "type": "array"
+            },
+            "print": {
+             "type": "array",
+             "items": {
+              "type": "string",
+              "enum": [
+               "none",
+               "stripes",
+               "check",
+               "polka_dot",
+               "floral",
+               "botanical",
+               "animal_skin",
+               "animals",
+               "geometric",
+               "abstract",
+               "ornament",
+               "camouflage",
+               "military_issue",
+               "monogram",
+               "lettering",
+               "hearts",
+               "stars",
+               "bow",
+               "figurative",
+               "ukrainian_ethno",
+               "any"
+              ]
+             },
+             "minItems": 1,
+             "description": "none — a plain item; any — with a print, whatever it is."
+            },
+            "length": {
+             "type": "array"
+            },
+            "sleeve_length": {
+             "type": "array"
+            },
+            "fit": {
+             "type": "array"
+            },
+            "shoe_height": {
+             "type": "array"
+            },
+            "heel_shape": {
+             "type": "array"
+            },
+            "toe_shape": {
+             "type": "array"
+            },
+            "metal_tone": {
+             "type": "array"
+            },
+            "register": {
+             "type": "array"
+            },
+            "silhouette": {
+             "type": "array",
+             "items": {
+              "type": "string",
+              "enum": [
+               "straight",
+               "fitted",
+               "a_line",
+               "flared",
+               "full",
+               "cocoon",
+               "tapered",
+               "mermaid",
+               "wide"
+              ]
+             },
+             "minItems": 1,
+             "description": "Shape of the garment."
+            },
+            "details": {
+             "type": "array",
+             "items": {
+              "type": "string",
+              "enum": [
+               "none",
+               "pleats",
+               "gathers",
+               "draping",
+               "ruffles",
+               "tiers",
+               "slit",
+               "cutout",
+               "asymmetry",
+               "yoke",
+               "epaulettes",
+               "creases",
+               "peplum",
+               "corset",
+               "tucks",
+               "turn_ups",
+               "elastic",
+               "drawstring",
+               "tab",
+               "shoulder_pads",
+               "flap",
+               "bias",
+               "pockets",
+               "flare",
+               "cuffs",
+               "straps",
+               "seam",
+               "darts",
+               "tie",
+               "taper",
+               "collar",
+               "zip",
+               "raglan",
+               "ribbing",
+               "fringe",
+               "vent",
+               "button_placket",
+               "perforations",
+               "panels",
+               "belt_loops",
+               "openwork",
+               "pull_tab",
+               "baffles",
+               "waistband",
+               "cable",
+               "godet",
+               "binding",
+               "gussets",
+               "embroidery",
+               "lace",
+               "applique",
+               "sequins",
+               "beads",
+               "rhinestones",
+               "pearls",
+               "studs",
+               "tassels",
+               "feathers",
+               "fur_trim",
+               "bow",
+               "flower",
+               "ribbon",
+               "piping",
+               "topstitching",
+               "logo",
+               "military_insignia",
+               "chain",
+               "buttons",
+               "buckle",
+               "rivets",
+               "lettering",
+               "eyelets",
+               "braiding",
+               "stitching",
+               "fastening",
+               "hardware"
+              ]
+             },
+             "minItems": 1,
+             "description": "Construction detail or added embellishment. Use its exact code even when it also reflects light."
+            },
+            "warmth": {
+             "type": "array",
+             "items": {
+              "type": "string",
+              "enum": [
+               "light",
+               "medium",
+               "warm"
+              ]
+             },
+             "minItems": 1,
+             "description": "How warm the item is: warm for a winter or insulated one."
+            },
+            "collar": {
+             "type": "array",
+             "items": {
+              "type": "string",
+              "enum": [
+               "none",
+               "band",
+               "turtleneck",
+               "shirt_collar",
+               "peter_pan",
+               "lapels",
+               "shawl",
+               "open_collar",
+               "pussy_bow",
+               "cowl",
+               "sailor"
+              ]
+             },
+             "minItems": 1,
+             "description": "Kind of collar."
+            },
+            "hood": {
+             "type": "array",
+             "items": {
+              "type": "string",
+              "enum": [
+               "none",
+               "yes",
+               "detachable"
+              ]
+             },
+             "minItems": 1,
+             "description": "Whether it has a hood."
+            }
+           },
+           "description": "the item she looks for, with every quality she names that has a code. Several codes in one field are alternatives: when her word fits several kinds, give them all"
           },
           "colour": {
            "type": "string",
@@ -5450,243 +5578,9 @@
            ],
            "description": "Main colour. brown, red, orange, yellow, olive, green, blue, violet and pink mean any shade of it; every other name is that colour alone."
           },
-          "length": {
-           "type": "string",
-           "enum": [
-            "underbust",
-            "waist",
-            "high_hip",
-            "hip",
-            "mid_thigh",
-            "above_knee",
-            "knee",
-            "below_knee",
-            "mid_calf",
-            "low_calf",
-            "ankle",
-            "foot",
-            "floor"
-           ],
-           "description": "Landmark on the body at which the hem ends."
-          },
-          "cut": {
-           "type": "string",
-           "enum": [
-            "straight",
-            "fitted",
-            "a_line",
-            "flared",
-            "full",
-            "cocoon",
-            "tapered",
-            "mermaid",
-            "wide"
-           ],
-           "description": "Shape of the garment."
-          },
-          "pattern": {
-           "type": "string",
-           "enum": [
-            "none",
-            "stripes",
-            "check",
-            "polka_dot",
-            "floral",
-            "botanical",
-            "animal_skin",
-            "animals",
-            "geometric",
-            "abstract",
-            "ornament",
-            "camouflage",
-            "military_issue",
-            "monogram",
-            "lettering",
-            "hearts",
-            "stars",
-            "bow",
-            "figurative",
-            "ukrainian_ethno"
-           ],
-           "description": "Motif in the fabric, or none if she expressly asks for a solid item."
-          },
-          "texture": {
-           "type": "string",
-           "enum": [
-            "smooth",
-            "ribbed",
-            "short_pile",
-            "fluffy",
-            "looped",
-            "textured",
-            "quilted",
-            "grained",
-            "embossed",
-            "distressed"
-           ],
-           "description": "Surface relief of the material."
-          },
-          "shine": {
-           "type": "string",
-           "enum": [
-            "matte",
-            "silky",
-            "glossy",
-            "mirror",
-            "sparkly"
-           ],
-           "description": "How much light the surface reflects."
-          },
-          "trim": {
-           "type": "string",
-           "enum": [
-            "none",
-            "pleats",
-            "gathers",
-            "draping",
-            "ruffles",
-            "tiers",
-            "slit",
-            "cutout",
-            "asymmetry",
-            "yoke",
-            "epaulettes",
-            "creases",
-            "peplum",
-            "corset",
-            "tucks",
-            "turn_ups",
-            "elastic",
-            "drawstring",
-            "tab",
-            "shoulder_pads",
-            "flap",
-            "bias",
-            "pockets",
-            "flare",
-            "cuffs",
-            "straps",
-            "seam",
-            "darts",
-            "tie",
-            "taper",
-            "collar",
-            "zip",
-            "raglan",
-            "ribbing",
-            "fringe",
-            "vent",
-            "button_placket",
-            "perforations",
-            "panels",
-            "belt_loops",
-            "openwork",
-            "pull_tab",
-            "baffles",
-            "waistband",
-            "cable",
-            "godet",
-            "binding",
-            "gussets",
-            "embroidery",
-            "lace",
-            "applique",
-            "sequins",
-            "beads",
-            "rhinestones",
-            "pearls",
-            "studs",
-            "tassels",
-            "feathers",
-            "fur_trim",
-            "bow",
-            "flower",
-            "ribbon",
-            "piping",
-            "topstitching",
-            "logo",
-            "military_insignia",
-            "chain",
-            "buttons",
-            "buckle",
-            "rivets",
-            "lettering",
-            "eyelets",
-            "braiding",
-            "stitching",
-            "fastening",
-            "hardware"
-           ],
-           "description": "Construction detail or added embellishment. Use its exact code even when it also reflects light."
-          },
-          "material": {
-           "type": "string",
-           "enum": [
-            "textile",
-            "leather",
-            "faux_leather",
-            "fur",
-            "faux_fur",
-            "shearling",
-            "rubber",
-            "plastic",
-            "metal",
-            "glass",
-            "stone",
-            "pearls",
-            "organic",
-            "straw",
-            "suede",
-            "nubuck",
-            "patent_leather"
-           ],
-           "description": "Main material."
-          },
-          "fabric_type": {
-           "type": "string",
-           "enum": [
-            "plain",
-            "denim",
-            "satin",
-            "chiffon",
-            "crepe",
-            "organza",
-            "tulle",
-            "tweed",
-            "boucle",
-            "corduroy",
-            "velvet",
-            "velour",
-            "fleece",
-            "french_terry",
-            "jersey_fine",
-            "coating_wool",
-            "raincoat_fabric",
-            "jacquard",
-            "suiting",
-            "shirting",
-            "flannel",
-            "canvas",
-            "softshell",
-            "membrane",
-            "oxford",
-            "twill",
-            "taffeta",
-            "batiste",
-            "tapestry",
-            "muslin",
-            "bengaline",
-            "chambray",
-            "linen",
-            "voile",
-            "rib_knit",
-            "fine_knit",
-            "chunky_knit",
-            "cable_knit",
-            "waffle_knit",
-            "quilted_shell"
-           ],
-           "description": "Specific kind of fabric."
+          "type_without_code": {
+           "type": "boolean",
+           "description": "true when she names a narrower type (a bomber) that no nickname code says"
           },
           "max_price": {
            "type": "integer",
