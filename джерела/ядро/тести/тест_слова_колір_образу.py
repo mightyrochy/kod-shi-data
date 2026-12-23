@@ -10,7 +10,8 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
 
 import портрет_вхід  # noqa: E402
 from ядро import під_день, ситуація as ситуація_м, слова_правил  # noqa: E402
-from ядро.кольори_схеми import кольори_схеми  # noqa: E402
+from ядро.відтінки import ВІДТІНКИ  # noqa: E402
+from ядро.кольори_схеми import кольори_схеми, несе_полюс  # noqa: E402
 from ядро.поняття import Факт  # noqa: E402
 from ядро.слова_правил import колір_образу, умови  # noqa: E402
 from ядро.тести.ситуації import ситуація  # noqa: E402
@@ -61,6 +62,18 @@ class СловаКольоруОбразу(unittest.TestCase):
             with self.subTest(схема):
                 self.assertEqual(_коди(_день(схема), _річ("верх", "white")), коди)
 
+    def test_тріада_обіцяє_кожен_колір_який_є_чим_поставити(self):
+        """Дошка 18081: синьо-зеленого обраної тріади бракувало у 19 з 20 запропонованих образів."""
+        день = _день("тріада")
+        групи = день.вхід_схеми.схема.кольори["групи"]
+        коди = [next(к for к in ВІДТІНКИ if несе_полюс({"color": к}, г) and not any(
+            несе_полюс({"color": к}, інша) for інша in групи if інша != г)) for г in групи]
+        речі = [_річ(слот, к) for слот, к in zip(("верх", "низ", "шарф"), коди)]
+        self.assertIn("K-COL-03-ALL", _коди(день, *речі))
+        for без in range(3):
+            self.assertNotIn("K-COL-03-ALL", _коди(день, *(р for і, р in enumerate(речі) if і != без)))
+        self.assertNotIn("K-COL-03-ALL", _коди(_день("аналогова"), *речі))
+
     def test_одна_сімʼя_й_низький_контраст_одним_реченням(self):
         """K-COL-03 просить кроків світлоти, K-CON-01 за низького контрасту — близьких: каже це одне слово, а не два навстіч."""
         for риси, кроки, контраст in ((СВІТЛЕ, "close lightness steps", False), (ЯСНЕ, "steps she can see", True)):
@@ -94,7 +107,7 @@ class СловаКольоруОбразу(unittest.TestCase):
 
         def слово(речі):
             return next(п["rule"] for п in слова_правил.для("складання", день, речі) if п["id"] == "K-COMP-03")
-        self.assertIn("moderate_green on purpose: small or one large piece, not every large one", слово(речі))
+        self.assertIn("in every outfit accent moderate_green on purpose: small or one large piece, not every large one", слово(речі))
         акцентні = {р.слот for р in умови.несуть_акцент(день, речі)}
         self.assertIn("верхній_шар", акцентні)
         self.assertIn("(here only outerwear", слово(речі))
