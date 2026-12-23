@@ -83,7 +83,10 @@ class СловаМатеріалів(unittest.TestCase):
 
         for волокна, є in (((("cashmere", 100),), True), ((("alpaca", 75), ("wool", 25)), True),
                            ((("wool", 50), ("cashmere", 50)), True), ((("mohair", 40), ("alpaca", 30)), True),
-                           ((("cashmere", 30), ("polyamide", 70)), False), ((("angora", 100),), False)):
+                           ((("cashmere", 30), ("polyamide", 70)), False), ((("angora", 100),), False),
+                           # дві тканини в одному записі: вовни 80 зі 200 названих — пальто не переважно вовняне
+                           ((("wool", 40), ("polyester", 60), ("wool", 40), ("cotton", 60)), False),
+                           ((("alpaca", 70), ("wool", 30), ("wool", 50), ("polyamide", 50)), True)):
             with self.subTest(волокна):
                 self.assertEqual("K-OUT-18" in _коди(self.мороз, пальто(*волокна), вид="опис"), є)
 
