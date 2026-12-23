@@ -4,8 +4,9 @@ from tempfile import TemporaryDirectory
 from unittest import TestCase
 
 import фід_каталог
-from ядро import придатність, річ
+from ядро import записи_таблиці, придатність, річ
 from ядро.записи_речей import вкласти
+from ядро.тести.записи_проб import збережений
 
 ФІД = """<yml_catalog><shop><categories><category id="1">сукня</category><category id="2">взуття</category>
 <category id="3">верхній одяг</category></categories><offers>
@@ -51,7 +52,9 @@ class ФактКрамниці(TestCase):
         self.assertEqual(річ.читати(рядок).поля["підошва"].значення, ("rubber",))
 
     def test_сказане_без_утеплювача_доходить_до_правила_тепла(self):
-        self.assertEqual(придатність.ступені_утеплення(річ.читати(self._речі()["пальто"])), ("none",))
+        рядок = next(р for р in self.рядки if р["id"] == "пальто")
+        пальто = записи_таблиці.вкласти(рядок, збережений("місце верхній шар | вид пальто | гріє ?"), рядок)
+        self.assertIs(придатність.утеплена(річ.читати(пальто)), False)
 
     def test_видиме_каже_запис_а_не_параметр(self):
         """Комір і бортність крамниця назвала параметрами: їх читає модель поруч із фото."""

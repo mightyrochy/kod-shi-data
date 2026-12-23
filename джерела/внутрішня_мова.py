@@ -2715,8 +2715,8 @@ def _опис_keep_by():
                                          "weather_band — the temperature, layers — layers the map asks for"
                                          ")",
     # K-WEA-01 — у мокрий день крамниця прямо заперечує захист кожного наявного верхнього шару.
-    "no_rain_layer_on_rainy_day": "the day has wet precipitation, and the shop explicitly says that each outer layer "
-                                  "in the outfit lacks protection from precipitation (values: precipitation — the "
+    "no_rain_layer_on_rainy_day": "the day has wet precipitation, and no outer layer in the outfit keeps water out: "
+                                  "each of them gets wet by its record (values: precipitation — the "
                                   "precipitation code, outer_moisture — no)",
     "possible_rain_no_rain_layer": "rain is only possible, and no outer layer of the look keeps it off (values: "
                                    "precipitation — the precipitation code)",
@@ -4069,7 +4069,7 @@ if _спільні:
                                       "(values: zones — what the item shows)",
     # K-OCC-01 — похорон і жалоба (`правила_речі/нагода.py`): велика площина — межа дня, решта — м'яка вісь.
     "large_bright_or_light_area_in_mourning": "for a funeral or mourning the clothes are dark and quiet, and a large part "
-                                              "of this item is bright or light (values: area — bright or light)",
+                                              "of this item is bright or light",
     "not_quiet_in_mourning": "for a funeral or mourning the look is dark and quiet, and this item is not dark, or a "
                              "light, bright or boldly patterned part of it stands out",
     "shine_near_face_in_mourning": "for a funeral or mourning nothing shines near the face, and this item does",
