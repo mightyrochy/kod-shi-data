@@ -307,7 +307,7 @@ _чужий_колір_дня = усі(_колорит_відомий, будь(
     Слово("R-CHEV-11",
           "Her own piece is a muted colour: if it looks faded, revive it with a clearly contrasting neighbour in hue or "
           "lightness rather than replacing it.",
-          своя(_БІЛЯ_ОБЛИЧЧЯ + ("низ",), _приглушена)),
+          своя(_БІЛЯ_ОБЛИЧЧЯ + ("низ",), _приглушена), (СКЛАДАННЯ, РЕМОНТ)),
     Слово("R-CHEV-16",
           "A glossy saturated fabric right under the face throws its own colour onto chin and neck. If that tint is unwelcome, "
           "take the matte version or open the neckline.",

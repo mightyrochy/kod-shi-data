@@ -15,9 +15,8 @@ K-REG-03 — довіра до стилю стоїть у рядку речі; K
 яскравий макіяж (т6 §3.5) веде `барви.py`; лінії тіла (т3 §12) не знаємо."""
 from ..барви_складу import відтінки
 from ..величини.третя_річ import інтерес_речі
-from ..відтінки import ВІДТІНКИ
 from ..драбина import смуга_щабля
-from ..кольори_схеми import гама_коду, нейтраль_коду, світлота_коду
+from ..кольори_схеми import нейтраль_коду
 from ..правила_речі.рух import танцює
 from ..правила_речі.основа import кандидати, розгорнути, смуга, щаблі
 from ..правила_речі.реєстри import названі_стилі, реєстри_запису, чужі
@@ -114,12 +113,6 @@ _тихий_день = будь(_тональна, тихо, нагода("work"
                    назвала_стиль("minimalism", "quiet_luxury"))
 
 
-def _вечір(д, _речі):
-    from .. import драбина
-
-    return any(драбина.вечір(е.частина_дня) for е in _значення(д.ситуація.сказала["етапи"]))
-
-
 def _взуття_іншого_стилю(д, речі):
     """Стиль взуття певно чужий кожній речі одягу зі стилем. Назвала стиль вона — лише взуття того самого стилю: інше її
     стиль може й забороняти («Never heels» спорт-шику), і захищати його нема чого."""
@@ -199,24 +192,6 @@ def _танець_невідомо(д, речі):
         or р.слот == "взуття" and not кандидати(р, "hold_security") for р in речі)
 
 
-# Білі й світлі коди словника (т6 §3.7): слово коду не темне й не насичене, а вся його ділянка не темніша за світло-сірий —
-# «світло-коричневий» чи «світло-оливковий» світлим вбранням не є.
-_СВІТЛІ = frozenset(код for код, в in ВІДТІНКИ.items() if в["межі"][0] >= ВІДТІНКИ["light_gray"]["межі"][0]
-                    and світлота_коду(код) in ("світлі", None) and гама_коду(код) != "насичені")
-_де_їдять = будь(
-    нагода("wedding_guest", "celebration"),
-    місце_дня("house_party", "festive_dinner", "wedding", "restaurant_casual", "restaurant_upscale", "fine_dining", "bar"))
-
-
-def _світле_вбрання(_д, речі):
-    """Велика річ, яку за столом не знімають, — біла чи світла."""
-    def світла(р):
-        колір = р.поля["колір"].значення if "колір" in р.поля else None
-        return isinstance(колір, dict) and колір.get("color") in _СВІТЛІ
-
-    return any(р.слот in ("сукня", "комплект", "верх", "низ") and світла(р) for р in речі)
-
-
 def _блиск_удень(д, річ):
     """K-KOH-06: певно дзеркальний чи іскристий одяг або іскристі взуття й сумка при денному світлі."""
     if д.ситуація.виведено["світло"].значення != "daylight":
@@ -243,10 +218,10 @@ _мало_інтересу = усі(не(тихо), будь(намір(*_СМІ
     Слово("K-CRA-03",
           "Tucked and buttoned is stricter, rolled sleeves or open collar easier: at most one gesture, toward her "
           "occasion, in worn.words.",
-          усі(_вбрання_носять_по_різному, не(_строгий_день))),
+          усі(_вбрання_носять_по_різному, не(_строгий_день)), (РЕМОНТ,)),
     Слово("K-CRA-03B",
           "A strict occasion: tucked and buttoned is stricter, so say it in worn.words; no careless gesture.",
-          усі(_вбрання_носять_по_різному, _строгий_день)),
+          усі(_вбрання_носять_по_різному, _строгий_день), (РЕМОНТ,)),
     Слово("K-INT-04",
           _інтерес, _мало_інтересу, (СКЛАДАННЯ, РЕМОНТ)),
     Слово("T6-3.5",
@@ -261,14 +236,18 @@ _мало_інтересу = усі(не(тихо), будь(намір(*_СМІ
     # Нагода.
     Слово("K-KOH-08",
           "As a guest: do not outshine the hosts, nor wear all black where it reads as mourning.",
-          _у_гостях, (СКЛАДАННЯ, РЕМОНТ, ВИБІР, ОПИС)),
+          _у_гостях),
     Слово("K-KOH-08B",
           "At a wedding, no white or ivory as the main colour unless the couple asks.",
-          усі(_у_гостях, _весілля), (СКЛАДАННЯ, РЕМОНТ, ВИБІР, ОПИС)),
+          усі(_у_гостях, _весілля)),
     Слово("K-OCC-01",
           "Funeral or mourning: dark, quiet colours, scarf and bag too; no shine near the face. Follow the family's custom; if "
           "she says the loss is distant or long past, this eases. Never question her timing.",
-          жалоба, (СКЛАДАННЯ, РЕМОНТ, ВИБІР, ОПИС)),
+          жалоба),
+    Слово("K-OCC-01-CARD",
+          "Funeral or mourning: follow the family's custom; if she says the loss is distant or long past, this eases. Never "
+          "question her timing.",
+          жалоба, (ОПИС,)),
     Слово("T5-1",
           "Some services ask for a covered head, shoulders or arms, or other shoes. Follow what she or the hosts said; if nothing "
           "is said, offer a removable layer or a scarf.",
@@ -294,7 +273,7 @@ _мало_інтересу = усі(не(тихо), будь(намір(*_СМІ
           нагода("job_interview", "date", "formal_event")),
     Слово("K-PUR-03",
           "She will dance: every look must let her step wide and raise her arms. Where stride_room or hold_security is unknown, "
-          "check the photo and say you are not sure.",
+          "do not claim the look allows it.",
           _танець_невідомо),
     Слово("T6-3.3",
           "If her shoes are trainers by need or her own choice, do not pull the rest into sportswear: build dressier pieces she "
@@ -305,13 +284,12 @@ _мало_інтересу = усі(не(тихо), будь(намір(*_СМІ
           "character. Do not replace them for that alone.",
           усі(_взуття_іншого_стилю, не(_СУВОРО)), _НА_СКЛАДЕНОМУ),
     Слово("T6-3.4C",
-          "The dress is dressier than her day: bring it down with simple hair, calm makeup and plainer jewellery and shoes; for "
-          "depth add texture, not another colour or focus.",
-          _ошатніша_сукня, (*_НА_СКЛАДЕНОМУ, ОПИС)),
-    Слово("T6-3.7C",
-          "A white or light main garment goes out for the evening or where people eat and drink: one advice sentence may "
-          "suggest a stain-remover pen in her bag.",
-          усі(будь(_вечір, _де_їдять), _світле_вбрання, є("сумка")), (ОПИС,)),
+          "The dress is dressier than her day: bring it down with plainer jewellery and shoes; for depth add texture, not "
+          "another colour or focus.",
+          _ошатніша_сукня, (РЕМОНТ,)),
+    Слово("T6-3.4C-CARD",
+          "The dress is dressier than her day: advise simple hair and calm makeup to bring it down.",
+          _ошатніша_сукня, (ОПИС,)),
     # Її гардероб (R-USE-08; рішення менеджера 23.12, #7033): її річ стоїть там, де пасує до решти образу; строкатий образ
     # зі свого гірший за гарний із двома покупками. Каталог на її місці лишається: без нього стилістка писала «теплий
     # светр» словом. Коли вона не хоче купувати, своє сильніше, а докуповують лише те, чого бракує.
@@ -328,7 +306,7 @@ _мало_інтересу = усі(не(тихо), будь(намір(*_СМІ
     Слово("K-KOH-03",
           "If you break the register, do it once, for example trainers with tailoring: repeat that piece elsewhere or let it be the "
           "focus, keep the rest impeccable, put it in deliberate and say why.",
-          усі(намір(*_СМІЛИВІ), не(_СУВОРО))),
+          усі(намір(*_СМІЛИВІ), не(_СУВОРО)), (СКЛАДАННЯ, РЕМОНТ)),
     Слово("K-CRA-08",
           "She asked for a current look: put one clearly current piece on a lasting base. A whole outfit in this season's shapes "
           "dates fast and reads as costume.",
@@ -340,7 +318,10 @@ _мало_інтересу = усі(не(тихо), будь(намір(*_СМІ
     Слово("T8-E.3",
           "She named several aims: serve all of them in each look; none outranks another unless she said so. If they clash, say "
           "what you gave up and why.",
-          _кілька_цілей, (СКЛАДАННЯ, РЕМОНТ, ВИБІР, ОПИС)),
+          _кілька_цілей),
+    Слово("T8-E.3-CARD",
+          "She named several aims; none outranks another unless she said so. If they clash, say what you gave up and why.",
+          _кілька_цілей, (ОПИС,)),
     # Стиль, який вона назвала сама (K-REG-02): силует, матеріал, барви й несумісне картки стилю теми 13.
     Слово("K-REG-10",
           "She wants classic: structured top, straight or slightly tapered leg, matte cloth, precise fit, quiet colours and one "

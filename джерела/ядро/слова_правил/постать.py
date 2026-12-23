@@ -18,7 +18,7 @@ from . import ВИБІР, ОПИС, РЕМОНТ, СКЛАДАННЯ, Позна
 from .умови import будь, не, погода, є, усі
 
 _МІСЦЕ = {код: номер for номер, код in enumerate(ШКАЛИ["тіло"])}
-_ПРИЧИНА = (ВИБІР, ОПИС)
+_ПРИЧИНА = (ВИБІР, ОПИС)  # причину вибору картка бере фактом, тож межі її слів — і там
 
 
 def _факти(д):
@@ -79,7 +79,7 @@ def _об_ємна_пара(д, речі):
     Слово("т6 §3.1a",
           "A loose top over a mid- or high-rise bottom may be tucked at the front only: it shows the waist and keeps the drape. "
           "Do not promise longer legs.",
-          усі(є("верх", "fit", "relaxed", "oversized"), є("низ", "rise", "mid", "high")), (РЕМОНТ, ВИБІР)),
+          усі(є("верх", "fit", "relaxed", "oversized"), є("низ", "rise", "mid", "high")), (РЕМОНТ,)),
     # Її зона.
     Слово("K-BOD-02",
           "Work from her measurements and stated aim, never a body-type label. For the area she named choose one route: volume "
@@ -97,7 +97,7 @@ def _об_ємна_пара(д, речі):
     Слово("K-BOD-05",
           "For a longer line, name where the vertical starts and where it breaks in this outfit, using the known rise, hem and "
           "shoe tone. Never cite an ideal leg proportion.",
-          _вище, _ПРИЧИНА),
+          _вище, (ОПИС,)),
     Слово("K-SIL-04",
           "Longer line, her wish: one vertical (open long layer, placket, creases or one tone), a mid or high waistband showing, "
           "full-length trousers, shoes close in tone to the hem, tights or skin with a low vamp, pointed toe and no ankle strap.",
@@ -105,7 +105,7 @@ def _об_ємна_пара(д, речі):
     Слово("K-ACC-02",
           "Belt only over a fitted or tucked line. Short torso with an undefined waist: scarf, layer or jewellery first unless "
           "she wants a belt. On the hips it shortens the leg; for a longer line match it to the garment.",
-          є("пояс"), (РЕМОНТ, ВИБІР)),
+          є("пояс"), (РЕМОНТ,)),
 )
 
 
