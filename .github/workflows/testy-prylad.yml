@@ -6,7 +6,7 @@ name: тести приладів
 
 on:
   pull_request:
-    branches: [main]
+    branches: [main, 'claude/перехід-**']
     paths:
       - 'джерела/**'
       - 'аудит/проби/**'
