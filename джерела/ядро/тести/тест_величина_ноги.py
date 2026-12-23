@@ -166,8 +166,8 @@ class ЛініяНоги(unittest.TestCase):
         return речі
 
     def _туфлі(self, виріз, **код):
-        return self._річ("взуття", "взуття", kind="shoes", shoe_height="foot", vamp={"depth": виріз, "shape": "round"},
-                         **{"colour": self._ЧОРНЕ, **код})
+        return self._річ("взуття", "взуття", **{"kind": "shoes", "shoe_height": "foot",
+                                                "vamp": {"depth": виріз, "shape": "round"}, "colour": self._ЧОРНЕ, **код})
 
     def _чоботи(self, **код):
         return self._річ("взуття", "взуття", kind="boots", **{"shoe_height": "ankle", "colour": self._ЧОРНЕ, **код})
@@ -203,6 +203,16 @@ class ЛініяНоги(unittest.TestCase):
             коди, чекліст = self._суд(self._склад(self._туфлі("deep", fastening=застібка)))
             self.assertEqual(коди, {"outfit_leg_line_low_vamp"})
             self.assertEqual(чекліст["K-SHO-07"]["стан"], "суджено")
+
+    def test_плетені_ремені_без_відомого_місця_не_є_низьким_вирізом(self):
+        """Ремені на всю стопу без застібки запис пише deep/strappy (сабо, замшеві шльопанці) — де вони лягають, невідомо.
+        У в'єтнамках місце ремінців відоме: між пальцями (тема 10, §III.2: «thongs» — низький виріз)."""
+        for вид, застібка in (("mules", "none"), ("sandals", [{"means": "buckle", "where": "back"}])):
+            with self.subTest(вид):
+                коди, чекліст = self._суд(self._склад(self._туфлі("strappy", kind=вид, fastening=застібка)))
+                self.assertEqual((коди, чекліст["K-SHO-07"]), (set(), {"стан": "немає_входу", "поле": "fastening"}))
+        коди, _ = self._суд(self._склад(self._туфлі("strappy", kind="flip_flops", fastening="none")))
+        self.assertEqual(коди, {"outfit_leg_line_low_vamp"})
 
     def test_ремінець_на_щиколотці_не_є_низьким_вирізом(self):
         """K-SHO-04: ремінець на щиколотці лінію обриває. Записані босоніжки «шкіряні з тонкими ремінцями» (виріз strappy,
