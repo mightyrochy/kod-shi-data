@@ -19,6 +19,7 @@ from ядро.тести import ситуації
 from ядро.питання_речі import РЕДАКЦІЯ
 from ядро.поняття import Етап, Заява, НазванаРіч, Ситуація, Збій, Факт, НЕВІДОМО, НЕ_ПЕВНИЙ
 from ядро.тести import обвязка
+from ядро.тести.записи_проб import збережений
 
 _ДЖЕРЕЛА = Path(__file__).resolve().parents[2]
 
@@ -1700,7 +1701,7 @@ class ДоговірН2(TestCase):
             пакет = дріт["pool"]
             by_n = {р[пакет["cols"].index("n")]: р for р in пакет["rows"]}
             self.assertNotIn("heel", пакет["cols"])
-            self.assertEqual(by_n[self.адреси["sandals"]][пакет["cols"].index("description")], "unknown")
+            self.assertEqual(by_n[self.адреси["sandals"]][пакет["cols"].index("record")], "unknown")
 
     def test_картка_лише_з_розібраних_полів(self):
         """Т48. Рядок поза JSON об'єктом не стає текстом картки: читач бере лише об'єкт, текст довкола — у журнал,

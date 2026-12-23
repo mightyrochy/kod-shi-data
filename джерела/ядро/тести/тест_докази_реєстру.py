@@ -75,10 +75,10 @@ class НагодаЇїСловом(unittest.TestCase):
 class ГострийНосок(unittest.TestCase):
     """т6 §3.2a: гострий носок здається продовженням ноги — натяк, коли вона хоче довшої лінії."""
 
-    ГОСТРІ, КРУГЛІ = "ж-08697@cultboutique.com.ua", "ж-08804@giardini-shoes.com"
+    ГОСТРІ, КРУГЛІ = "ж-10705@jecomestudio.com", "ж-09933@emmeliedelage.com"
 
     def _слова(self, вид, ід, **сказала):
-        return {с["id"]: с["rule"] for с in слова_правил.для(вид, _день_мети(**сказала), _речі(ід))}
+        return {с["id"]: с["rule"] for с in слова_правил.для(вид, _день_мети(**сказала), [речі_проб()[ід]])}
 
     def test_складання_й_картка(self):
         self.assertIn("pointed toe", self._слова("складання", self.ГОСТРІ, мета_важливо=("taller",))["K-SIL-04"])
