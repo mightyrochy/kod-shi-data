@@ -93,7 +93,8 @@
                 "type": "object",
                 "properties": {
                   "what": {"type": "string", "minLength": 1},
-                  "why": {"type": "string", "minLength": 1}
+                  "why": {"type": "string", "minLength": 1},
+                  "item": {"description": "The exact n, only when this is a row priced hers.", "type": "string", "minLength": 1}
                 },
                 "required": ["what", "why"],
                 "additionalProperties": false
