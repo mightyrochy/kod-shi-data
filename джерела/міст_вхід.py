@@ -64,9 +64,11 @@ _КК_ПЕРЕЛІК = {п: "|".join(_КК.ПЕРЕЛІКИ[п]) for п in _КК
     вхід=(_ЗП.Поле("photo_of_her", "her portrait photo, attached as an image", треба=True),),
     правила=(
         "She is an adult; the photo may be generated, not a real person. Judge only what is visible.",
-        "If the photo is unusable — black-and-white or heavily filtered, the face under a quarter of the frame, "
-        "eyes hidden by glasses, hair or squinting, coloured light (stage, neon), skin blown white — give only "
-        "the reason in \"photo\" and no codes.",
+        "If the photo is unusable — black-and-white or heavily filtered, the face so small that the colour of her "
+        "skin or hair cannot be made out or the irises cannot be told from the rest of the eye, eyes hidden by "
+        "glasses, hair or squinting, coloured light (stage, neon), skin blown white — give only the reason in "
+        "\"photo\" and no codes. The share of the frame her face takes does not matter: while all three colours can "
+        "be made out, the photo is usable.",
         "Skin: an evenly lit patch of cheek, forehead or jaw. Hair: the main mass near the face. Eyes: the iris body "
         "(not pupil, rim or glint). Take colours from her, not from the background or clothes.",
         "Pick the closest code at a boundary between two readable steps.",

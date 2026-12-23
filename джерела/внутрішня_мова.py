@@ -982,7 +982,8 @@ def _опис_keep_by():
                       "from the weights or the system default (values: zones, goal)",
     # ── портрет, з якого кольори не читаються (П-4, `міст_вхід.ПРИЧИНИ_ПОРТРЕТА`) ─────
     "portrait_black_white": "the photo is black-and-white or under a heavy filter: it carries no true colours",
-    "portrait_face_small": "the face takes less than a quarter of the frame",
+    "portrait_face_small": "the face is so small in the photo that the colour of her skin, hair or eyes cannot be "
+                           "made out: a photo taken closer makes them readable",
     "portrait_eyes_hidden": "the eyes are covered by glasses or hair, or squinted",
     "portrait_coloured_light": "the photo has coloured light (stage, neon) that tints the skin",
     "portrait_overexposed": "the photo is overexposed: the skin is blown out to white",
@@ -1263,8 +1264,8 @@ def _опис_keep_by():
     "recedes_zone": "dark, muted and matte surfaces recede: the item does not draw the eye to the part of her "
                     "figure it covers",
     "colour_profile_needs_portrait": "her colours were not read, so the item's colour is not checked against her "
-                                     "palette or her face: a portrait in daylight, face at least a quarter of the "
-                                     "frame, makes it possible (values: reason — why the photo was not read, when "
+                                     "palette or her face: a portrait in daylight, close enough to see the colours "
+                                     "of her skin, hair and eyes, makes it possible (values: reason — why the photo was not read, when "
                                      "it was refused)",
     "her_item_candidate_to_buy": "she is deciding whether to buy this item: it is compared with the others she "
                                  "is choosing between, not put into her outfits",
