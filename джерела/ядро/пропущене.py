@@ -30,17 +30,17 @@ _МІСЦЯ = tuple(dict.fromkeys(СЛОТИ[місце] for місце, _ in З
 
 # Вона не хоче купувати всього нового (`купівля = own_first`): своє сильніше, докуповують лише те, чого бракує, та
 # строкатий образ зі свого гірший за гарний із двома покупками (менеджер 23.12, #7033).
-_НЕ_КУПУВАТИ = "She has things of her own and does not want to buy everything new. "
-_ЛИШЕ_ПОТРІБНЕ = "Take from the shops only what her day needs and she does not have; leave out extras she could do without. "
+_НЕ_КУПУВАТИ = "She has things of her own and does not want to buy everything new."
+_ЛИШЕ_ПОТРІБНЕ = "Take from the shops only what her day needs and she does not have; leave out extras she could do without."
 СВОЄ_ПЕРШЕ = {
     "складання": _НЕ_КУПУВАТИ + (
-        "Rows priced hers come first: build each outfit around them, and wherever one of hers suits her day and goes with "
+        " Rows priced hers come first: build each outfit around them, and wherever one of hers suits her day and goes with "
         "the rest of the outfit, she wears it, not a shop item of the same kind. ") + _ЛИШЕ_ПОТРІБНЕ + (
-        "Hers still has to belong: an outfit that clashes serves her worse than one with two purchases."),
+        " Hers still has to belong: an outfit that clashes serves her worse than one with two purchases."),
     "ремонт": _НЕ_КУПУВАТИ + (
-        "Among the offered outfits weigh how much of it is already hers. Where a row priced hers can stand and goes with "
+        " Among the offered outfits weigh how much of it is already hers. Where a row priced hers can stand and goes with "
         "the rest, put it in place of the shop item; that a shop item is calmer, neater or roomier is not reason enough. "
-        ) + _ЛИШЕ_ПОТРІБНЕ.strip()}
+        ) + _ЛИШЕ_ПОТРІБНЕ}
 
 
 def своє_перше(ситуація):
