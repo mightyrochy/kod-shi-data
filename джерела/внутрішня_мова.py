@@ -2254,7 +2254,7 @@ def _опис_keep_by():
                                       "items for the same place that surely remove it, each already tried in this outfit; "
                                       "taking one is your choice",
     "scheme_accent_colour_absent": "the scheme of the day is neutrals plus an accent, and no visible item of this outfit, "
-                                   "accessories included, carries the accent colour, not even in a print (values: families "
+                                   "accessories included, nor one under the coat carries the accent colour, not even in a print (values: families "
                                    "— the accent colour families of the plan; additions — \"not_checked\" when the outfit also "
                                    "has additions without a colour record, about which this says nothing, else \"none\"). Do "
                                    "not tell her that the outfit has this accent. If the outfit reads well without it, keep "
@@ -2271,10 +2271,11 @@ def _опис_keep_by():
                                    "looks lighter and the dark one darker than each does alone (values: attention — "
                                    "noticeable or quiet, what she wants today). A fact to weigh, nothing to repair",
     "scheme_colour_roles": "how the outfit shares out the accent colour of the day's scheme (values: accent — small: the "
-                           "accent sits only on small items while every visible large item is mainly another colour, so "
-                           "base and accent keep their roles, a support; dominant: every visible large item is mainly the "
-                           "accent colour, so it reads as the base and the outfit has no small accent, a fact to weigh, "
-                           "nothing to repair)",
+                           "accent sits only on small items while every large item is mainly another colour, so "
+                           "base and accent keep their roles, a support; one_large: the accent is the main colour of one "
+                           "large item beside large items of other colours, one deliberate accent, a support; dominant: "
+                           "each of several large items is mainly the accent colour, so it reads as the base and no "
+                           "longer as an accent, a fact to weigh, nothing to repair)",
     "outfit_colour_families_over_three": "the visible colours that are not neutral belong to more than three colour families "
                                          "(values: families — their codes); up to three read as one palette. A soft "
                                          "convention, not a fault: keep it if the mix is meant",
