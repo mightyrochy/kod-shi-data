@@ -12,6 +12,7 @@ from functools import partial
 
 from ..правила_речі.основа import кандидати, розгорнути, склад
 from ..запис import межі_шкали
+from ..застібка import незастібна
 from ..поняття import НЕ_ПЕВНИЙ
 
 _КОД = "item_opens_vetoed_zone"
@@ -106,9 +107,11 @@ def _стан_краю(зона, місце, поле, як):
     if місце in ("шарф", "пояс", "комплект"):
         return None
     непрозоре = _певні(поле("sheerness"), ("opaque",))
-    відкритий_перед = як.get("unbuttoned") == "yes" or _певні(поле("front_closure"), ("open",))
+    відкритий_перед = як.get("unbuttoned") == "yes" or незастібна(поле)
     if зона in ("neckline", "belly") and відкритий_перед:
         return "не_затуляє"
+    if зона in ("neckline", "belly") and як.get("unbuttoned") != "no" and _певні(поле("front_closure"), ("open",)):
+        return None   # на фото розстебнуто, а носити можна й застебнутим
     if зона == "neckline":
         край = _край("тіло", поле("neckline", "depth"), "collarbone", "bust")
         край = None if край is None else not край

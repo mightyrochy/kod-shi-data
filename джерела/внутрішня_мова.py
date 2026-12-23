@@ -3964,8 +3964,11 @@ if _спільні:
                             "nor the shop season nor warmth is known (values: weather_band — the day's weather band "
                             "code)",
     "outerwear_not_closed": "in this frost this outer layer does not close the outfit: by its kind it is neither a "
-                            "coat nor an outer jacket, or its front edges do not meet (values: weather_band — the "
+                            "coat nor an outer jacket, or it has no fastening at all (values: weather_band — the "
                             "day's weather band code)",
+    "outerwear_closure_unknown": "this outer layer is worn open in the photo and the record names no front fastening, so "
+                                 "whether it closes in this frost is unknown (values: weather_band — the day's weather "
+                                 "band code)",
     "outerwear_warmth_unknown": "the record does not say how warm this outer layer is, and its type alone does not show "
                                 "it, so whether it is warm enough for this band is unknown (values: weather_band — the "
                                 "day's weather band code)",

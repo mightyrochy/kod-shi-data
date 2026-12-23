@@ -196,6 +196,7 @@ def _нема_на_фото(речі, межа, смуга):
 ТЕМИ = {
     "shoes_warmth_unknown": "тепло цього взуття", "shoes_type_unknown": "вид цього взуття",
     "wet_protection_unknown": "захист цієї речі від вологи", "outerwear_warmth_unknown": "тепло верхнього одягу",
+    "outerwear_closure_unknown": "чи застібається цей верхній одяг",
     "type_unknown": "вид верхнього одягу", "weather_unknown": "відповідність цієї речі погоді",
     "dressiness_unknown": "ошатність цієї речі", "metal_tone_unknown": "тон металу цієї прикраси",
     "necklace_drop_unknown": "довжину намиста щодо вирізу", "rise_unknown": "посадку цієї речі",

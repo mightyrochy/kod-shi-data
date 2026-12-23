@@ -43,12 +43,18 @@ class НосінняВерхньогоШару(unittest.TestCase):
                 self.assertIs(є_пояс(річ), є)
 
     def test_стан_піл(self):
-        """Слово стилістки, далі мороз (K-OUT-01), далі будова застібки (K-OUT-09); без запису — невідомо."""
+        """Слово стилістки, далі мороз (K-OUT-01), далі будова застібки (K-OUT-09); без запису — невідомо. Куртку, на фото
+        розстебнуту, у мороз застібають, коли є чим (#7108)."""
+        зіп, пояс = [{"means": "zip", "where": "front"}], [{"means": "ties", "where": "waist"}]
         for застібка, смуга, слово, стан in (
                 ("single_breasted", "cool", None, "open"), ("single_breasted", "frost", None, "closed"),
                 ("single_breasted", "frost", "yes", "open"), ("double_breasted", "cool", None, "closed"),
                 ("double_breasted", "cool", "yes", "open"), ("wrap", "mild", None, "closed"),
-                ("open", "frost", None, "open"), ("невідомо", "cool", None, None), ("невідомо", "cold", None, "closed")):
+                (("open", "none"), "frost", None, "open"), (("open", зіп), "frost", None, "closed"),
+                (("open", зіп), "cool", None, "open"), (("open", пояс), "frost", None, None),
+                (("open", "невідомо"), "frost", None, None), (("open", "невідомо"), "frost", "yes", "open"),
+                ("невідомо", "cool", None, None), ("невідомо", "cold", None, "closed")):
             with self.subTest(застібка=застібка, смуга=смуга, слово=слово):
-                річ = _одяг("п", "верхній_шар", kind="coat", front_closure=застібка)
+                перед, чим = застібка if isinstance(застібка, tuple) else (застібка, "невідомо")
+                річ = _одяг("п", "верхній_шар", kind="coat", front_closure=перед, fastening=чим)
                 self.assertEqual(стан_піл(річ, {"unbuttoned": слово}, _погода(смуга)), стан)

@@ -357,7 +357,7 @@ def _верхній_у_холод(річ, смуга):
         if межі is None:
             return МОВЧИТЬ, "outerwear_warmth_unknown"
         return None if придатність.тепло_закриває(межі, "cold") else (НЕ, "outerwear_not_warm")
-    if причина in ("outerwear_warmth_unknown", "type_unknown"):
+    if причина in ("outerwear_warmth_unknown", "outerwear_closure_unknown", "type_unknown"):
         return МОВЧИТЬ, причина
     return (НЕ, причина) if причина else (ТАК, None)
 
