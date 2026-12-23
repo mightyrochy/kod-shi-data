@@ -2,6 +2,7 @@
 Моделей тест не кличе."""
 import json
 import unittest
+from unittest.mock import patch
 
 from ядро import величини, запит, картка, пул, річ, розбір, суд
 from ядро.відтінки import межі as межі_відтінків
@@ -321,6 +322,22 @@ class КольориВеликихРечей(unittest.TestCase):
         її = [речі[0], _барва("н", "низ", "vivid_yellow", "smooth", чия="photo")]
         self.assertEqual({ід for ід, _ in величини.варіанти(її, _день_схеми("тональна"), заміни, сід=3).get(
             "outfit_tonal_texture_uniform", ())}, set())
+
+    def test_заміни_не_шукає_коли_решта_образу_невідома(self):
+        """Дощ 23.12 (#7119): через її черевики без кольору код приміряв 12 496 замін, і не допомогла жодна."""
+        код = "outfit_neutrals_cross_family_no_step"
+        заміни = {str(і): _барва(f"з{і}", "низ", "vivid_yellow", "smooth") for і in range(30)}
+        вдягнено = {"в": {"item": "в", "visible_under_coat": "yes"}, "п": {"item": "п", "unbuttoned": "yes"}}
+        for колір_пальта, шукає in (("vivid_yellow", True), (None, False)):
+            речі = [_барва("в", "верх", "black", "smooth"), _барва("н", "низ", "dark_brown", "smooth"),
+                    _барва("п", "верхній_шар", колір_пальта, "smooth", чия="photo")]
+            with self.subTest(колір_пальта=колір_пальта), patch.object(
+                    величини, "_міра_причини", wraps=величини._міра_причини) as міряння:
+                варіанти = величини.варіанти(речі, _день_схеми("тріада"), заміни, сід=3, вдягнено=вдягнено)
+                міряно = [в for в in міряння.call_args_list if в.args[0] == код]
+                self.assertTrue(міряно)   # причина є: без неї заміни не шукали б і так
+                self.assertEqual(len(міряно) > 2, шукає)
+                self.assertEqual(код in варіанти, шукає)
 
     def test_заява_суду_правилом_корпусу_і_речення_картки(self):
         ситуація = _ситуація("everyday")
