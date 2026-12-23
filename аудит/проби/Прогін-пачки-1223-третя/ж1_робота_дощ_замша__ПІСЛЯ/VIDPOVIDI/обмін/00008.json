@@ -1,0 +1,28 @@
+{
+ "версія": 1,
+ "запит": {
+  "model": "sonnet",
+  "max_tokens": 4000,
+  "messages": [
+   {
+    "role": "user",
+    "content": [
+     {
+      "type": "text",
+      "text": "{\"task\": {\"role\": \"You read the description of an outfit and list its items as data.\", \"rules\": [\"One object per item — garment, shoes, bag, accessory, jewelry — in the order of the description, with its words and hex.\", \"One item carries one thing — of two alternatives list the first; a note in brackets is not an item.\", \"Slot \\\"accessory\\\" is for an item no other slot fits.\", \"\\\"is_outfit\\\" says whether the description is an outfit: no — when in place of items it has a refusal, a question or a note.\", \"\\\"name\\\" is a short name of the item with its colour, as a shop tag would print it, starting with a lowercase letter. It has no possessive word (\\\"your\\\", «ваші»), even when the item is hers.\"], \"limits\": [\"Rely only on the input: do not invent what it does not contain.\", \"The answer is one JSON object following \\\"answer_schema\\\", without explanations and without ```.\"], \"language\": \"Ukrainian\", \"answer\": \"ITEM_LIST\", \"answer_schema\": {\"is_outfit\": \"yes|no\", \"items\": [{\"name\": \"<what the item is>\", \"details\": \"<its cut, length and fabric>\", \"slot\": \"top|bottom|dress|set|outerwear|shoes|bag|scarf|headwear|belt|tights|socks|jewelry|earrings|collar_necklace|necklace|brooch|bracelet|ring|glasses|gloves|watch|swimwear|underwear|accessory\", \"color_hex\": \"<#rrggbb or null>\", \"worn\": \"<true, or false when the description says the outfit goes without it>\"}]}, \"input\": [\"\\\"description\\\" — the outfit description\"]}, \"description\": \"Fine-knit sweater: relaxed-fitted cut with a crew neck, hip length, deep teal #24565A, merino wool\\nTrousers: straight cut with a pressed crease, ankle length so the hems stay clear of puddles, dark chocolate #46332B, wool-blend twill\\nTrench coat: single-breasted with a belt and storm collar, knee length, warm stone #9C8B75, water-repellent cotton gabardine\\nBoots: your suede boots, in their own cut, height and color, suede\\nBag: structured top-handle tote with a zip closure and shoulder strap, medium size, dark brown #3E2B23, water-resistant grained leather\\nUmbrella: full-size with a curved handle, long length, deep teal #24565A, water-repellent polyester\\nEarrings: small rounded hoops, close to the lobe, soft gold #C6A15B, gold-plated brass\\n\\nThe deep teal brings out your green eyes and gives a clear, polished contrast with your light hair near the face. Chocolate and stone keep the look warm and office-neat, while the straight, creased trousers feel smart and are easy to walk in. The trench and umbrella shield you from the all-day rain, and the ankle-length hems won't soak up water. Treat your boots with a suede water-repellent spray and let it dry before you head out, because wet pavements can easily mark suede.\"}"
+     }
+    ]
+   }
+  ],
+  "temperature": 1
+ },
+ "відповідь": {
+  "status": 200,
+  "contentType": "application/json",
+  "headers": {
+   "x-model": "claude:sonnet"
+  },
+  "body": "{\"content\":[{\"type\":\"text\",\"text\":\"{\\\"is_outfit\\\":\\\"yes\\\",\\\"items\\\":[{\\\"name\\\":\\\"джемпер із тонкої вовни, темний бірюзовий\\\",\\\"details\\\":\\\"вільний крій, круглий виріз, довжина до стегон, вовна меринос\\\",\\\"slot\\\":\\\"top\\\",\\\"color_hex\\\":\\\"#24565A\\\",\\\"worn\\\":true},{\\\"name\\\":\\\"штани зі стрілками, темний шоколад\\\",\\\"details\\\":\\\"прямий крій із запрасованою стрілкою, довжина до щиколоток, вовняна суміш саржевого переплетення\\\",\\\"slot\\\":\\\"bottom\\\",\\\"color_hex\\\":\\\"#46332B\\\",\\\"worn\\\":true},{\\\"name\\\":\\\"тренч, теплий кам'яний\\\",\\\"details\\\":\\\"однобортний, з поясом і коміром-стійкою від негоди, довжина до колін, водовідштовхувальний бавовняний габардин\\\",\\\"slot\\\":\\\"outerwear\\\",\\\"color_hex\\\":\\\"#9C8B75\\\",\\\"worn\\\":true},{\\\"name\\\":\\\"замшеві черевики\\\",\\\"details\\\":\\\"власний крій, висота й колір, замша\\\",\\\"slot\\\":\\\"shoes\\\",\\\"color_hex\\\":null,\\\"worn\\\":true},{\\\"name\\\":\\\"структурована сумка-тоут, темно-коричнева\\\",\\\"details\\\":\\\"з верхньою ручкою, застібкою-блискавкою та плечовим ременем, середній розмір, водостійка зерниста шкіра\\\",\\\"slot\\\":\\\"bag\\\",\\\"color_hex\\\":\\\"#3E2B23\\\",\\\"worn\\\":true},{\\\"name\\\":\\\"парасоля, темна бірюзова\\\",\\\"details\\\":\\\"повнорозмірна, із вигнутою ручкою, довга, водовідштовхувальний поліестер\\\",\\\"slot\\\":\\\"accessory\\\",\\\"color_hex\\\":\\\"#24565A\\\",\\\"worn\\\":true},{\\\"name\\\":\\\"невеликі сережки-кільця, м'яке золото\\\",\\\"details\\\":\\\"округлі, щільно біля мочки, позолочена латунь\\\",\\\"slot\\\":\\\"earrings\\\",\\\"color_hex\\\":\\\"#C6A15B\\\",\\\"worn\\\":true}]}\"}],\"usage\":{\"input_tokens\":2252,\"output_tokens\":592},\"stop_reason\":\"end_turn\"}",
+  "секунд": 4.331
+ }
+}
