@@ -2,7 +2,7 @@
 import unittest
 
 from ядро import питання_речі as таблиця
-from ядро.річ_таблиці import Крамниця
+from ядро.річ_таблиці import Волокно, Крамниця
 from ядро.тести.тест_річ_таблиці import записи
 from ядро.умови_речі import ДАНІ, ЗОНИ, Збіг, звірити, порушує, слова, тема
 from читання_запису import прочитати
@@ -96,7 +96,7 @@ class Прохання(unittest.TestCase):
 
     def test_дані_крамниці(self):
         светр = "місце верх | вид светр"
-        суміш = (("shell", "wool", 70), ("shell", "polyamide", 30), ("lining", "silk", 100))
+        суміш = (Волокно("shell", "wool", 70), Волокно("shell", "polyamide", 30), Волокно("lining", "silk", 100))
         self.assertIs(звірити(річ(светр, склад=суміш), {"склад": ["wool"]}), ТАК)
         self.assertIs(звірити(річ(светр, склад=суміш), {"склад": ["silk"]}), НІ)
         self.assertIs(порушує(річ(светр, склад=суміш), "речі", {"склад": ["polyester", "polyamide"]}), МЕЖА)
