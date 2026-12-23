@@ -5,7 +5,6 @@ import re
 import unittest
 from pathlib import Path
 from types import SimpleNamespace
-from unittest.mock import patch
 
 from ядро import запит, питання_речі, під_день, пул, правила_речі
 from ядро.драбина import смуга_щабля
@@ -183,9 +182,7 @@ class НазванийСтиль(unittest.TestCase):
         def зріз(*бажання):
             ситуація = self._ситуація(*бажання)
             п = пул.зібрати(ситуація, 1, 6918, речі)
-            # Колонка стилю в запиті ще знає лише старі слова довіри (`запит._реєстр`, #5652).
-            with patch.dict(запит._ДОВІРА_ДРОТОМ, ясно="high"):
-                тіло = json.loads(запит.запит("складання", п, ситуація, {}).модель["messages"][0]["content"])
+            тіло = json.loads(запит.запит("складання", п, ситуація, {}).модель["messages"][0]["content"])
             надіслано = [п.записи[р[0]].ід for р in тіло["pool"]["rows"]]
             return len(надіслано), len(бохо.intersection(надіслано))
 
