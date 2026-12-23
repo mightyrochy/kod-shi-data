@@ -37,6 +37,12 @@ _КОДИ_ЗІ_СКЛАДНИКАМИ = ("white_tie", "black_tie", "cocktail", "
 _ЗАПРАВЛЯЮТЬ = ("shirt", "blouse", "pullover", "t_shirt", "cardigan", "jacket")
 _храм = будь(нагода("church"), місце_дня("church_service"))
 
+_не_купує = сказала("купівля", "own_first")
+
+
+def _її_речі(_д, речі):
+    return any(р.з_гардероба for р in речі)
+
 
 def _хоче_стиль(*стилі):
     """Вона назвала стиль, і день його приймає: за жалоби барви й настрій дає K-OCC-01."""
@@ -306,11 +312,18 @@ _мало_інтересу = усі(не(тихо), будь(намір(*_СМІ
           "A white or light main garment goes out for the evening or where people eat and drink: one advice sentence may "
           "suggest a stain-remover pen in her bag.",
           усі(будь(_вечір, _де_їдять), _світле_вбрання, є("сумка")), (ОПИС,)),
-    # Її гардероб: її забута річ — така ж добра відповідь, як нова (R-USE-08); «спершу своє» нема — рішення #6820.
+    # Її гардероб (R-USE-08; рішення менеджера 23.12, #7033): її річ стоїть там, де пасує до решти образу; строкатий образ
+    # зі свого гірший за гарний із двома покупками. Каталог на її місці лишається: без нього стилістка писала «теплий
+    # светр» словом. Коли вона не хоче купувати, своє сильніше, а докуповують лише те, чого бракує.
     Слово("T6-1.4B",
-          "Items priced \"hers\" are already in her wardrobe. A look built on one of them is as good an answer as a new one. When "
-          "you add shop items to it, prefer those that also go with her other pieces here.",
-          lambda _д, речі: any(р.з_гардероба for р in речі), (СКЛАДАННЯ,)),
+          "Items priced \"hers\" are in her wardrobe. Build the looks on them: for each kind take one of hers whenever it is "
+          "warm enough and matches the look in colour and style; else a shop item that also suits her other pieces. Keep "
+          "nothing that makes a look patchy.",
+          усі(_її_речі, не(_не_купує)), (СКЛАДАННЯ,)),
+    Слово("T6-1.4C",
+          "She does not want to buy new things. Items priced \"hers\" are in her wardrobe: for each kind take one of hers "
+          "whenever it suits the day and goes with the look, and a shop item only where none of hers does.",
+          усі(_її_речі, _не_купує), (СКЛАДАННЯ,)),
     # Її намір.
     Слово("K-KOH-03",
           "If you break the register, do it once, for example trainers with tailoring: repeat that piece elsewhere or let it be the "
