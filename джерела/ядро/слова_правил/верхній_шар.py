@@ -11,6 +11,7 @@ from ..величини import краї_шарів, шар_під_шаром
 from ..величини.носіння_верхнього_шару import _пояс_не_знімається, є_пояс
 from ..мета_дня import мета_дня
 from ..правила_речі.основа import кандидати, певно, положення, розгорнути
+from ..правила_речі.погода import прикраса_шиї
 from . import ВИБІР, ОПИС, РЕМОНТ, СКЛАДАННЯ, Слово
 from .умови import будь, не, погода, усі
 
@@ -158,18 +159,32 @@ def _не_вміщає(д, речі):
 
 _ПИШНИЙ_ПІД_ВУЗЬКИМ = усі(_на(("верх", "сукня"), lambda р: певно(р, "sleeve_shape", _ПИШНИЙ_РУКАВ)), _шар(_вузький_шар))
 _ДОВГЕ_ГЛАДКЕ = усі(_без_шарфа, _шар(_довге_гладке))
+
+
+def _легкий_шарф(д, речі):
+    """K-WEA-08: серед речей є шарф, який цього холодного дня лише прикрашає."""
+    return д.погода in придатність.ТЕПЛО_СМУГИ and any(прикраса_шиї(р, д.погода) for р in речі)
+
+
+def _тепло_першим(д):
+    if д.погода in МОРОЗНІ_СМУГИ:
+        return ("In frost the coat is the outfit: choose a warm coat worn closed, hat, warm scarf and boots first. Warmth, not "
+                "proportion, sets the coat's length; a light scarf only decorates.")
+    return "In the cold a scarf is warmth first: a light one only decorates, so where her neck needs cover take a warm one."
+
+
 _ТАЛІЯ = усі(_хоче_лінії_талії, _шар(_об_ємне_без_талії))
 
 СЛОВА = (
-    Слово("K-WEA-02", "In frost the coat is the outfit: choose coat, hat, scarf and boots first.",
-          усі(погода(*МОРОЗНІ_СМУГИ), _шар(lambda р: True)), (СКЛАДАННЯ,)),
+    # K-WEA-02 з K-WEA-08 і K-OUT-01: у холод шарф — тепло, а не прикраса; у мороз довжину пальта вирішує теж воно.
+    Слово("K-WEA-02", _тепло_першим, усі(будь(погода(*МОРОЗНІ_СМУГИ), _легкий_шарф), _шар(lambda р: True)), (СКЛАДАННЯ,)),
     Слово("K-OUT-39", "She wants less focus on her hips: outerwear with defined shoulders, a wide collar or fur trim at the "
           "neck balances them.",
           усі(_просить_стегна, _шар(lambda р: True))),
     # Розмір секцій каже опис речі, який стилістка бачить; напрям стьожки корпус лишає спірним. Вужчі секції стискають
     # наповнювач (K-OUT-17), тож тепло перше.
     Слово("K-OUT-25", "She wants less focus on an area this layer covers: among quilted coats warm enough for the day, narrow "
-          "sections add less volume than big puffy ones. Do not argue from the direction of the stitching.",
+          "sections add less volume than big puffy ones.",
           усі(_просить_менше_об_єму, _шар(lambda р: певно(р, "surface", ("quilted",)))), (СКЛАДАННЯ, РЕМОНТ, ВИБІР)),
     # Межу холоду K-OUT-02 бере з K-OUT-01: у мороз довжину вирішує тепло. М'якшої погоди верхній шар — не пальто.
     Слово("K-OUT-02", "Shorter frame, shorter coat; below-knee suits a tall one, waisted, not belted.",

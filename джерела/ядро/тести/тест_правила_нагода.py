@@ -162,9 +162,11 @@ class НижчийЯрус(unittest.TestCase):
 
 
 class Слово(unittest.TestCase):
-    def test_складання_не_повторює_того_що_вже_зробив_код(self):
+    def test_складання_каже_те_чого_добір_не_тримає(self):
+        """Вето добору — про одяг: шарф, сумку й блиск біля обличчя веде слово, а площ одягу воно не переповідає."""
         слово, = [с["rule"] for с in слова_правил.для("складання", _похорон(), ()) if с["id"] == "K-OCC-01"]
-        self.assertNotIn("dark", слово)
+        self.assertIn("dark, quiet colours, scarf and bag too", слово)
+        self.assertNotIn("areas", слово)
         self.assertIn("no shine near the face", слово)
 
 

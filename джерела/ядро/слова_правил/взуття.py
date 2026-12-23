@@ -2,8 +2,10 @@
 корпус його каже; на звичайний день з них доходять два-три речення.
 
 Колготок у каталозі нема, тож стилістка називає їх доповненням — тут вона дістає, якої щільності й кольору (K-HOS-01,
-K-HOS-02). Край сумки на ремені код не рахує: ні зріст, ні довжина ременя його не дають (K-ACC-04), тож це вибір сумки.
-Виріз туфлі й край халяви проти шкіри судить `величини.ноги`; тут — решта взуття в тон (K-SHO-04, т6 §3.2a)."""
+K-HOS-02); у тому ж слові — теплий шар ніг під штанами в мороз (K-WEA-07). K-SHO-01, край і взуття — один вибір, тема 10
+розписує за довжиною й вагою тканини низу (II.2, K-SHO-02, K-SHO-10): це й каже слово «т10 §II.2». Довшу лінію взуттям
+(K-SHO-04) веде K-SIL-04 (`постать`). Край сумки на ремені код не рахує: ні зріст, ні довжина ременя його не дають (K-ACC-04), тож це вибір сумки.
+Виріз туфлі й край халяви проти шкіри судить `величини.ноги`."""
 from . import ОПИС, Позначка, РЕМОНТ, СКЛАДАННЯ, Слово
 from .умови import будь, є, намір, погода, сказала, усі
 from ..мета_дня import мета_дня
@@ -38,7 +40,7 @@ def _сумку_названо(д, _речі):
 
 def _враження_чи_дрес_код(д, речі):
     """Форма носка — ознака враження, а не ошатність: говорити про неї є сенс, коли вона сама просить помітний образ чи
-    назвала письмову вимогу до одягу. Довшу лінію з гострим носком каже K-SHO-04."""
+    назвала письмову вимогу до одягу. Довшу лінію з гострим носком каже K-SIL-04."""
     return намір(*_АКЦЕНТ)(д, речі) or сказала("письмовий_код")(д, речі)
 
 
@@ -50,14 +52,14 @@ def _спідниця_в_холод(д, речі):
     return погода(*ХОЛОДНО_НОГАМ)(д, речі) and будь(є("сукня"), є("низ", "kind", "skirt"))(д, речі)
 
 
+def _ноги_в_холод(д, речі):
+    """K-HOS-01 і K-WEA-07: спідниця чи сукня в прохолоду або штани (і комплект) у мороз."""
+    return _спідниця_в_холод(д, речі) or усі(погода("frost", "deep_frost"), є(("низ", "комплект")))(д, речі)
+
+
 def _щиколотку_видно(д, речі):
     return any(р.слот == "низ" and кандидати(р, "kind") == ("trousers",)
                and set(кандидати(р, "length")) & set(_ЗАКОРОТКІ) for р in речі)
-
-
-def _штани_в_повну(_д, речі):
-    return any(р.слот == "низ" and кандидати(р, "kind") == ("trousers",)
-               and set(кандидати(р, "length")) & set(_ПОВНІ) for р in речі)
 
 
 def _ботильйони_під_спідницею(д, речі):
@@ -68,10 +70,6 @@ def _ботильйони_під_спідницею(д, речі):
 
 
 СЛОВА = (
-    Слово("K-SHO-04",
-          "She wants a longer line: prefer a visible shoe close in tone to her leg or the bottom, a pointed toe and a low "
-          "vamp; an ankle strap, a high vamp, a standing-out boot edge or a sharply contrasting shoe cuts it.",
-          усі(_довша_лінія, є("взуття")), (СКЛАДАННЯ,)),
     Слово("K-SHO-12",
           "Toe shape is a quiet cue, not formality: a pointed toe carries the line on, a round or square one ends it and reads "
           "softer or sturdier.",
@@ -82,19 +80,19 @@ def _ботильйони_під_спідницею(д, речі):
           "dressiness.",
           усі(_довша_лінія, _гострий_носок), (ОПИС,)),
     Слово("K-HOS-01",
-          "Legs show under skirts and dresses in the cool: add tights, say why; sheer for light or evening cloth, denser for "
-          "wool, knit or thick leather.",
-          _спідниця_в_холод, (СКЛАДАННЯ,)),
+          "Legs, in additions: under a skirt or dress name tights, sheer for light cloth, dense for wool, knit or leather, in "
+          "the shoe's tone to lengthen or the clothes' to calm; in frost, warm tights under trousers not recorded as warm.",
+          _ноги_в_холод, (СКЛАДАННЯ,)),
     Слово("K-HOS-02",
-          "Tights in the shoe's tone lengthen the leg, in the clothes' tone calm the look, contrasting are an accent. "
-          "Socks continue cropped trousers.",
-          будь(_спідниця_в_холод, _щиколотку_видно), (СКЛАДАННЯ,)),
+          "Under cropped trousers the socks show: let them continue the trousers or the shoes in tone.",
+          _щиколотку_видно, (СКЛАДАННЯ,)),
     Слово("K-HOS-02-FIX",
           "An ankle boot cuts the leg under a skirt: before changing the pair, add opaque tights in the boot's own colour.",
           _ботильйони_під_спідницею, (РЕМОНТ,)),
-    Слово("K-MEN-05",
-          "A wide trouser leg falls over the shoe, a narrow one ends clean; for long walks, one soft fold.",
-          _штани_в_повну, (СКЛАДАННЯ,)),
+    Слово("т10 §II.2",
+          "Hem and shoes are one choice: a clean gap or a clean meeting, no accidental strip. Well above the knee, flats or an "
+          "ankle boot. Heavy cloth takes a shoe with weight, light cloth a light one.",
+          усі(є("взуття"), є(("низ", "сукня", "комплект"))), (СКЛАДАННЯ,)),
     Слово("K-ACC-04",
           "A long-strap bag draws a line where its bottom lands: she wants the eye away from her hips, so prefer a short drop "
           "or a hand-held bag to one ending at the hips.",

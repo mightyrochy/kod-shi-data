@@ -57,14 +57,14 @@ class СловаНагоди(unittest.TestCase):
         день = _день(подія="everyday")
         self.assertEqual(_коди(день), НА_ПУЛІ)
         self.assertEqual(_коди(день, _річ("сукня", "dress", "classic", details=[{"what": "lace"}])), СПІЛЬНІ)
-        знаків = sum(len(json.dumps({"id": с.код, "rule": с.текст})) for с in нагода.СЛОВА if с.код in НА_ПУЛІ)
+        знаків = sum(len(json.dumps({"id": с.код, "rule": с.мовити(день)})) for с in нагода.СЛОВА if с.код in НА_ПУЛІ)
         self.assertLessEqual(знаків, 850)
 
     def test_формула_лише_початок_у_кожному_дні(self):
         """K-COMP-07 і K-SYS-09: і тихий день дістає те саме застереження."""
         for день in (_день(), _день(мета="conceal")):
             речення, = [п["rule"] for п in слова_правил.для("складання", день, ПУЛ) if п["id"] == "K-VAR-01"]
-            self.assertIn("is a start", речення)
+            self.assertIn("fit any formula to her words", речення)
 
     def test_провідний_стиль_лише_коли_стилі_чужі(self):
         """K-REG-01: класику з мінімалізмом корпус змішує вільно, а кросівки athleisure під класичними штанами — цитата."""
@@ -82,7 +82,9 @@ class СловаНагоди(unittest.TestCase):
 
         складання, ремонт = слово(_день())
         self.assertEqual(складання, ремонт)
-        self.assertIn("fashion-forward two, one being shape or register", складання)
+        self.assertIn("one thing worth looking at", складання)
+        сміливе, _ = слово(_день(намір=(Факт("fashion_forward", "форма"),)))
+        self.assertIn("two sources of interest, one of them shape or register", сміливе)
         self.assertEqual(слово(_день(мета="conceal")), [])
 
     def test_образ_із_джерелом_інтересу_про_нього_не_чує(self):
@@ -96,6 +98,32 @@ class СловаНагоди(unittest.TestCase):
                 self.assertEqual("K-INT-04" in _коди(_день(), *речі, вид="ремонт"), є)
         сміливий = _день(намір=(Факт("fashion_forward", "форма"),))
         self.assertIn("K-INT-04", _коди(сміливий, верх, рубчик, вид="ремонт"))
+
+    def test_фактура_першою_в_тихій_схемі(self):
+        """K-COMP-06: в одноколірному чи стриманому дні гладке поруч із рельєфним; самого лише гладкого мало."""
+        гладке = _річ("верх", "blouse", surface="smooth", surface_prominence="none")
+        рельєфне = _річ("низ", "skirt", surface="ribbed", surface_prominence="distinct")
+
+        def день(схема=None, **сказала):
+            д = _день(**сказала)
+            object.__setattr__(д.ситуація, "план_палітри", {"дані": {"scheme": схема}})
+            return д
+
+        def слово(д, *речі):
+            return [п["rule"] for п in слова_правил.для("складання", д, речі) if п["id"] == "T6-3.5"]
+        for назва, д in (("одноколірна", день("тональна")), ("робота", день(подія="work"))):
+            with self.subTest(назва):
+                речення, = слово(д, гладке, рельєфне)
+                self.assertIn("texture first, smooth against raised", речення)
+                self.assertIn("before colour or print", речення)
+        self.assertEqual(слово(день("нейтрали+акцент"), гладке, рельєфне), [])
+        self.assertEqual(слово(день("тональна"), гладке), [], "контрасту фактур нема з чого взяти")
+
+    def test_масштаб_деталей_і_акцент_у_слові_про_фокус(self):
+        """K-SIL-06 і K-COMP-05 — частина одного фокусу."""
+        фокус, = [п["rule"] for п in слова_правил.для("складання", _день(), ПУЛ) if п["id"] == "K-COMP-02"]
+        self.assertIn("keep one scale", фокус)
+        self.assertIn("comes twice", фокус)
 
     def test_подія(self):
         for код, день in (("K-KOH-08", _день(подія="wedding_guest")),
@@ -271,14 +299,16 @@ class СловаНагоди(unittest.TestCase):
             object.__setattr__(д.ситуація, "риси_портрета", риси)
             return д
 
-        self.assertIn("T6-3.5", _коди(день("light")))
-        self.assertNotIn("T6-3.5", _коди(_день()), "портрета нема")
+        цікаві = (_річ("верх", "blouse", details=[{"what": "lace"}]),)
+        self.assertIn("T6-3.5", _коди(день("light"), *цікаві))
+        self.assertFalse({"T6-3.5", "K-INT-04"} <= _коди(день("light")), "те саме речення двічі не йде")
+        self.assertNotIn("T6-3.5", _коди(_день(), *цікаві), "портрета нема")
         for назва, д in (("контраст", день("very_deep")), ("тихо", день("light", мета="conceal")),
                          ("сміливо", день("light", намір=(Факт("statement", "форма"),))),
                          ("губи", день("light", макіяж={"рівень": "bold"})),
                          ("траур", день("light", подія="mourning"))):
             with self.subTest(назва):
-                self.assertNotIn("T6-3.5", _коди(д))
+                self.assertNotIn("T6-3.5", _коди(д, *цікаві))
         self.assertIn("T6-3.5B", _коди(день("very_deep", "very_light")))
         for назва, д in (("низький", день("light")), ("на межі", день("very_deep")), ("портрета нема", _день()),
                          ("сміливо", день("very_deep", "very_light", намір=(Факт("statement", "форма"),))),

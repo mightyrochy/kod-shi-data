@@ -279,14 +279,13 @@ def _склади(назва, ситуація, профіль, пул):
 
 
 def _носіння(речі, жереб):
-    """Як стилістка могла б сказати, що вдягнено ({адреса: річ}): видимий край, лінія, задум тканини, розстебнутий шар —
+    """Як стилістка могла б сказати, що вдягнено ({адреса: річ}): видимий край, лінія, розстебнутий шар —
     жеребом, а третина відповідей — «не певна», як у схемі відповіді."""
     є_шар = any(р.слот == "верхній_шар" for р in речі.values())
     рядки = []
     for н, річ in речі.items():
         рядок = {"item": н, "hem_visible": жереб.choice(("yes", "no", None)),
-                 "visible_line": жереб.choice(("defined_waist", "none", "none", None)),
-                 "material_role": жереб.choice(("hold_shape", "flow", None))}
+                 "visible_line": жереб.choice(("defined_waist", "none", "none", None))}
         if є_шар:
             рядок["unbuttoned" if річ.слот == "верхній_шар" else "visible_under_coat"] = жереб.choice(("yes", "yes", None))
         рядки.append({к: в for к, в in рядок.items() if в is not None})
