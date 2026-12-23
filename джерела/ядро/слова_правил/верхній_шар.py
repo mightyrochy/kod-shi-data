@@ -8,9 +8,9 @@ from сценарій import МОРОЗНІ_СМУГИ, СИЛЬНИЙ_ВІТЕ�
 
 from .. import придатність
 from ..величини import краї_шарів, шар_під_шаром
-from ..величини.носіння_верхнього_шару import _пояс_не_знімається, є_пояс
+from ..величини.носіння_верхнього_шару import є_пояс
 from ..мета_дня import мета_дня
-from ..правила_речі.основа import кандидати, певно, положення, розгорнути
+from ..правила_речі.основа import кандидати, код, певно, положення, розгорнути
 from ..правила_речі.погода import прикраса_шиї
 from . import ВИБІР, ОПИС, РЕМОНТ, СКЛАДАННЯ, Слово
 from .умови import будь, не, погода, усі
@@ -110,6 +110,23 @@ def _об_ємне_без_талії(річ):
     контур = кандидати(річ, "silhouette")
     return (певно(річ, "kind", _ВЕРХНЄ) and (певно(річ, "surface", ("quilted",)) or певно(річ, "fit", ("oversized",)))
             and bool(контур) and "fitted" not in контур and є_пояс(річ) is False)
+
+
+def _наповнювач(*названо):
+    """K-OUT-27: стьобаний верхній шар, чий наповнювач запис каже одним із `названо`; без них — не каже зовсім.
+
+    Наповнювач у волокнах складу теж рахуємо названим: крамниця його не змовчала, хоч запис і не звів його до слова. Шар без
+    підкладки наповнювача не має: стьобані в нього лише вставки."""
+    def так(річ):
+        if not певно(річ, "surface", ("quilted",)) or not set(кандидати(річ, "kind")) & {*_ВЕРХНЄ, "vest"}:
+            return False
+        наповнювач = set(кандидати(річ, "insulation", "filling"))
+        if названо:
+            return bool(наповнювач) and наповнювач <= set(названо)
+        склад = код(річ, "fiber")
+        return not наповнювач and not певно(річ, "lining", ("none",)) and not any(
+            isinstance(ч, dict) and ч.get("part") == "filling" for ч in (склад if isinstance(склад, (tuple, list)) else ()))
+    return так
 
 
 def _тримає_пояс(річ):
@@ -217,12 +234,14 @@ _ТАЛІЯ = усі(_хоче_лінії_талії, _шар(_об_ємне_б�
           "only for a short, mild transfer; a double-breasted one holds best.",
           усі(_М_ЯКО, будь(_ПИШНИЙ_ПІД_ВУЗЬКИМ, _не_вміщає), _шар(_накинути_можна)), (РЕМОНТ, *_НОСІННЯ)),
     Слово("K-OUT-35", "This double-breasted layer can be worn open only with its belt taken off; otherwise fasten it.",
-          усі(_М_ЯКО, не(_вітер), _двобортне(lambda р: є_пояс(р) is True and not _пояс_не_знімається(р))), _НОСІННЯ),
-    Слово("K-OUT-35.fixed", "The belt of this double-breasted layer does not come off: keep it fastened, an open front would "
-          "leave the belt hanging.",
-          усі(_М_ЯКО, _двобортне(_пояс_не_знімається)), _НОСІННЯ),
+          усі(_М_ЯКО, не(_вітер), _двобортне(lambda р: є_пояс(р) is True)), _НОСІННЯ),
     Слово("K-OUT-35.beltless", "This double-breasted layer has no belt, so it may also be worn open.",
           усі(_М_ЯКО, не(_вітер), _двобортне(lambda р: є_пояс(р) is False)), _НОСІННЯ),
+    # K-OUT-27: «пуховик» у назві ще не означає пуху; засвідчений пух слова не потребує.
+    Слово("K-OUT-27", "The shop does not say what fills this quilted layer. Never call it down, even if its name does; say in "
+          "one sentence that the shop does not name the filling.", _шар(_наповнювач()), (ОПИС,)),
+    Слово("K-OUT-27.synthetic", "This quilted layer has a synthetic filling: call it synthetic, never down.",
+          _шар(_наповнювач("synthetic")), (ОПИС,)),
     # K-OUT-08: припуск певний, коли шар тримає пояс, а не ґудзики; у холод під нього лізе товстий светр.
     Слово("K-OUT-08", "A belt, not buttons, closes this coat: it can be loosened over a thick jumper and drawn in over a thin "
           "one.", усі(_ХОЛОД, _шар(_тримає_пояс)), (РЕМОНТ, ОПИС)),

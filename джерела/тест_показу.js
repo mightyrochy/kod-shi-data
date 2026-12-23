@@ -2084,7 +2084,7 @@ async function звіритиЗаписСвоєїРечіП(){
     if (зЗамком) Object.defineProperty(w.navigator, "locks", {value: locks, configurable: true});
     w.__міст = (ім, дані) => міст.виклик(ім, дані);
     w.__зір = async (п, кадри, історія, стан, вміщення) => {
-      const caption = п.split("\nCaption: ")[1];
+      const caption = п.split("do not mention the name: ")[1];
       зір.push(caption);
       if (вміщення) вміщення.кадри = {надіслано: кадри.length, дійшло: кадри.length, жодного: false};
       return модельФото({caption});

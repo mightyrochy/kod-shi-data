@@ -2952,8 +2952,6 @@ def _опис_keep_by():
                                            "follows the figure — or shorten the outer layer and leave the "
                                            "bottom as it is",
     "quilting_geometry_visible_axis": "quilting geometry is a visible axis of volume",
-    "double_breasted_belt_hangs_when_open": "this double-breasted layer is worn open, but its belt is sewn on and will "
-                                            "hang loose: fasten the layer or tie the belt",
     "detachable_hood_configuration_axis": "a detachable hood is a configuration choice",
     "remove_hood_when_no_volume_needed": "remove the hood when shoulder volume is not wanted",
     "shoulder_levers_vs_her_widest": "the outer layer's levers at the shoulders against the place where she "

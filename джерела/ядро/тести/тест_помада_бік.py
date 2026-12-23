@@ -82,5 +82,34 @@ class ПомадаЗЇїПалітри(unittest.TestCase):
                          & {"lipstick_warmer_than_undertone", "lipstick_cooler_than_undertone"})
 
 
+class ПомадаПротиШкіри(unittest.TestCase):
+    """R-MUA-03: «a deliberate lightness/chroma contrast against the complexion»; «a warm brick or orange red … sits
+    particularly well on golden and olive complexions»; оливі заважає «a bright carnation pink», а не тепла червона."""
+
+    @staticmethod
+    def _поділ(глибина, підтон, **самозвіт):
+        поля = {"skin_depth": глибина, "skin_undertone": підтон, "hair_depth": "deep", "hair_tone": "neutral",
+                "eye_family": "brown", "eye_depth": "deep", "clarity": "mid_chroma"}
+        return ПомадаЗЇїПалітри()._поділ((поля, самозвіт))
+
+    def test_цегляна_добра_золотавій_й_оливковій(self):
+        for глибина, підтон in (("mid_deep", "warm"), ("mid_light", "olive"), ("mid_deep", "olive")):
+            with self.subTest(глибина=глибина, підтон=підтон):
+                радимо, чому = self._поділ(глибина, підтон, метал="золото")
+                self.assertLessEqual({"цегляна", "світла теракота"}, set(радимо), чому)
+
+    def test_оливі_гучна_лише_яскрава_рожева(self):
+        for глибина in ("mid_light", "mid_deep"):
+            _, чому = self._поділ(глибина, "olive")
+            self.assertEqual({к for к, код in чому.items() if код == "lipstick_too_loud_for_olive_skin"} & {
+                "яскраво-рожева", "ягідна", "цегляна", "класична червона"}, {"яскраво-рожева", "ягідна"})
+
+    def test_нюд_кольору_шкіри_кроку_не_дає(self):
+        """Близька і світлотою, і насиченістю — лишається у решті."""
+        радимо, чому = self._поділ("light", "neutral")
+        self.assertNotIn("нюд", радимо)
+        self.assertIn(чому["нюд"], ("lipstick_too_close_to_skin", "lipstick_lighter_than_skin"))
+
+
 if __name__ == "__main__":
     unittest.main()
