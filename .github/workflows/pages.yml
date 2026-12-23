@@ -4,6 +4,8 @@
 # новий push у `main` (медіана — раз на 4,6 хв) скасовував незакінчену збірку: до сайта доходило 28 запусків зі 179.
 # Тут сайт — лише його файли (`джерела/прилади/сайт_pages.py`: продукт, сторінки власника й тестувальниць, ~170 МБ),
 # без Jekyll, і черга без скасування:
+#  - прочитаний каталог (`каталог_прочитаний.bin`, #6984) у git не лежить: запуск складає його з `index.html` свого
+#    коміту, звіряє з вшитим у неї sha256 і кладе в артефакт поруч з нею;
 #  - один запуск за раз; новий чекає, поки йде поточний (`cancel-in-progress: false`), а з кількох, що чекають, лишається
 #    найновіший — він розгортає голову `main`, у якій є все попереднє, тож жоден коміт сайта не губиться;
 #  - запуск розгортає, лише коли вміст сайта на його коміті інший, ніж той, що сайт віддає зараз (відбиток
@@ -94,8 +96,10 @@ jobs:
     name: розгорнути сайт
     needs: chy-treba
     if: needs.chy-treba.outputs.treba == 'true'
-    runs-on: ubuntu-latest
-    timeout-minutes: 20
+    # Той самий образ, що в job `pokaz` (`zbirka.yml`), який рахує sha256 прочитаного каталогу для сторінки: вміст
+    # залежить від libm, а CPython 3.12.1 у setup-python є лише для 24.04.
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
     permissions:
       contents: read
       pages: write
@@ -111,6 +115,8 @@ jobs:
           filter: blob:none
           sparse-checkout: |
             /джерела/прилади/сайт_pages.py
+            /джерела/прочитаний_каталог.py
+            /джерела/build_байткод.py
             /.github/scripts/pages-artifact.cjs
             *.html
             *.htm
@@ -122,12 +128,43 @@ jobs:
         run: |
           set -euo pipefail
           cp .github/scripts/pages-artifact.cjs "${RUNNER_TEMP}/pages-artifact.cjs"
+          mkdir "${RUNNER_TEMP}/katalog"
+          cp джерела/прочитаний_каталог.py джерела/build_байткод.py "${RUNNER_TEMP}/katalog/"
           python3 -I джерела/прилади/сайт_pages.py --одиниці HEAD | tee -a "$GITHUB_STEP_SUMMARY"
           python3 -I джерела/прилади/сайт_pages.py --шаблони HEAD > "${RUNNER_TEMP}/shablony"
           VIDBYTOK=$(python3 -I джерела/прилади/сайт_pages.py --відбиток HEAD)
           git sparse-checkout set --no-cone --stdin < "${RUNNER_TEMP}/shablony"
           printf '%s %s\n' "${VIDBYTOK}" "${GITHUB_SHA}" > pages_vidbytok.txt
           echo "файлів: $(find . -path ./.git -prune -o -type f -print | wc -l), $(du -sh --exclude=.git . | cut -f1); відбиток ${VIDBYTOK}" | tee -a "$GITHUB_STEP_SUMMARY"
+
+      - name: компілятор прочитаного каталогу
+        id: pyc_python
+        continue-on-error: true
+        timeout-minutes: 5
+        uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065 # v5.6.0
+        with:
+          python-version: '3.12.1'
+          update-environment: false
+
+      # Не склався чи sha256 не той, що в сторінці, — сайт іде без файла: сторінка тоді читає каталог сама.
+      - name: прочитаний каталог поруч зі сторінкою
+        env:
+          LYUSTERKO_PYC_PYTHON: ${{ steps.pyc_python.outputs.python-path }}
+        run: |
+          set -euo pipefail
+          TEKA="${RUNNER_TEMP}/katalog"
+          if timeout 8m python3 "${TEKA}/прочитаний_каталог.py" index.html "${TEKA}/каталог_прочитаний.bin" > "${TEKA}/zhurnal" 2>&1; then
+            mv "${TEKA}/каталог_прочитаний.bin" .
+            echo "$(tail -n 1 "${TEKA}/zhurnal") · за ${SECONDS} с" | tee -a "$GITHUB_STEP_SUMMARY"
+          else
+            KOD=$?
+            {
+              echo "прочитаний каталог не складено (код ${KOD}, ${SECONDS} с) — сайт викладається без нього:"
+              echo '```'
+              sed '/^[[:space:]]/d' "${TEKA}/zhurnal" | cut -c1-300 | tail -n 8
+              echo '```'
+            } | tee -a "$GITHUB_STEP_SUMMARY"
+          fi
 
       - id: pakunok
         uses: actions/upload-pages-artifact@7b1f4a764d45c48632c6b24a0339c27f5614fb0b # v4.0.0
