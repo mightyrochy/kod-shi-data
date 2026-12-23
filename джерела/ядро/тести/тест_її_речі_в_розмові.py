@@ -2,6 +2,8 @@
 import json
 import unittest
 
+import conversation_tools
+
 from ядро import знання, ситуація
 from ядро.поняття import НЕВІДОМО
 from ядро.тести.ситуації import ДАТА
@@ -62,6 +64,31 @@ class ЇїРечіВРозмові(unittest.TestCase):
         річ, = модель.результат["items"]
         self.assertEqual((річ["name"], річ["hers"], річ["record"]["kind"]), ("Жовта сорочка", True, "shirt"))
         self.assertFalse(частини["результат"].get("названі"), "своя річ не показується товаром")
+
+
+class АргументБезПереліку(unittest.TestCase):
+    """Аргумент, що посилається на перелік, модель бачить лише тоді, коли в переліку щось є (#7033)."""
+
+    def _аргументи(self, екран, ім):
+        дані = conversation_tools.для_ядра(екран)
+        форма = next(ф["properties"] for ф in дані["схема"]["oneOf"] if ф["properties"]["name"]["const"] == ім)
+        рядок = next(р for р in дані["перелік"] if р.startswith(f"- {ім}: "))
+        return set(форма["args"]["properties"]), рядок
+
+    def test_без_її_речей_і_образів_аргументів_про_них_нема(self):
+        є, рядок = self._аргументи({}, "judge_item")
+        self.assertFalse({"screen_items", "found_items", "her_things"} & є)
+        self.assertNotIn("her_things", рядок)
+        self.assertIn("for_day", є)
+
+    def test_з_її_річчю_аргумент_стоїть(self):
+        є, рядок = self._аргументи({"гардероб": [{"ід": "h1", "name": "жовта сорочка", "kind": "shirt"}]}, "judge_item")
+        self.assertIn("her_things", є)
+        self.assertNotIn("screen_items", є)
+        self.assertIn("ids from her_things", рядок)
+
+    def test_обов_язковий_аргумент_лишається(self):
+        self.assertIn("item", self._аргументи({}, "change_look")[0])
 
 
 if __name__ == "__main__":
