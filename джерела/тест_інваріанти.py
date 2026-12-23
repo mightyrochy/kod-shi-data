@@ -3983,7 +3983,7 @@ class Е2_ТекстКарткиЯдра(unittest.TestCase):
                 "accent_place": "clothing"}))
             вхід = палітра_дня.з_вибором(вхід, вибір)
             риси, план = палітра_дня.портрет_і_палітра(вхід, день)
-            план["особа"].update(eyes={"families": ["blue"]}, hair={"families": ["yellow"]})
+            план["особа"].update(eyes={"family": "blue", "families": ["blue"]}, hair={"families": ["yellow"]})
             план = палітра_дня.з_рішенням(план, вибір)
             if волосся:  # причину «волосся» вибір приймає лише з профілем волосся — тут вписуємо її в план самі
                 план["повідомлення"]["statements"].append({"code": "why_her_hair", "source": "model", "part": "scheme"})

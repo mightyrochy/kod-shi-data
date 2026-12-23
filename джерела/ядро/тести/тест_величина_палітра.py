@@ -2,9 +2,12 @@
 from unittest import TestCase
 
 from ядро import величини, суд
+from ядро.величини.палітра import повторює
 from ядро.поняття import Збій
+from ядро.річ import читати
 from ядро.тести.тест_величина_обіцянка_схеми import _ситуація, одяг, скласти
 from ядро.тести.тест_палітра_рисунка import _ПРИНТ
+from ядро.її_барви import її_риси
 
 
 def _склад():
@@ -42,6 +45,32 @@ class ВідПалітриДоКартки(TestCase):
         день.план_палітри["особа"]["eyes"]["families"].append("yellow")
         збіг = суд.судити(образ, день, пул, {})
         self.assertNotIn("accent_not_from_eyes", {з.код for з in збіг.заяви})
+
+    def test_повторює_рису_лише_головна_барва_речі_з_тією_самою_назвою(self):
+        """Прогін #7048: ж7 із блакитними очима картка казала про коричневий капелюх «повторює колір твоїх очей» (синя
+        смужка), про блакитні штани — «колір твого волосся». Карим очам рожеве — теж не їхнє (#7072, дошка 18077)."""
+        def річ(*барви):
+            return читати({"id": "р", "слот": "верх", "ціна": 1, "назва": "р", "мітки_речі": {"місце": "верх", "код": {
+                "kind": "blouse", "colour": [{"shade": к, "share": ч} for к, ч in барви]}}})
+
+        def особа(очі, сім_ї, волосся=()):
+            return {"eyes": {"family": очі, "families": сім_ї}, "hair": {"families": list(волосся)}}
+
+        блакитні, карі, оливкові = (її_риси(особа(*о))["eyes"] for о in (
+            ("blue", ["blue"]), ("brown", ["orange"]), ("olive", ["yellow"])))
+        for риса, барви, так in (
+                (блакитні, [("pale_blue", 1)], True),
+                (блакитні, [("dark_yellowish_brown", 0.7), ("vivid_blue", 0.2), ("light_bluish_gray", 0.1)], False),
+                (карі, [("deep_yellowish_pink", 1)], False), (карі, [("deep_reddish_brown", 1)], True),
+                (оливкові, [("moderate_yellow", 1)], False), (оливкові, [("dark_olive", 1)], True)):
+            self.assertEqual(повторює(річ(*барви), риса), так, (риса, барви))
+        русяве = {"волосся": {"L": 42.0, "a": 4.0, "b": 11.0, "C": 11.7, "h": 70.0}}
+        волосся = її_риси(особа("blue", ["blue"], ("orange", "yellow")), русяве)["hair"]
+        self.assertEqual(волосся[0], "brown")
+        self.assertFalse(повторює(річ(("pale_blue", 0.6), ("light_grayish_yellowish_brown", 0.3)), волосся))
+        self.assertFalse(повторює(річ(("deep_yellowish_pink", 1)), волосся))
+        self.assertTrue(повторює(річ(("moderate_brown", 1)), волосся))
+        self.assertNotIn("eyes", її_риси(особа("grey", [])))
 
 
 class РисунокІЇїБарви(TestCase):
