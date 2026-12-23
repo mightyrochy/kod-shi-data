@@ -5,7 +5,8 @@
 переліком чи пропуск (`НЕ_ЗНАЄМО`), питання до цієї речі не стоїть (`НЕ_ПИТАЛИ`). Пропущене й слова поза переліками —
 у `вади`: про них модель питають ще раз.
 """
-from dataclasses import dataclass, field
+from dataclasses import dataclass, field, fields
+from typing import NamedTuple
 
 from . import питання_речі as таблиця
 
@@ -17,6 +18,7 @@ from . import питання_речі as таблиця
 ПРОПУЩЕНО = "пропущено"
 ПОЗА_ПЕРЕЛІКОМ = "слово поза переліком"
 НЕ_ПРОЧИТАНО = "рядок не прочитано"
+ДВІ_ВІДПОВІДІ = "дві різні відповіді"
 
 КОМПЛЕКТ = "комплект"
 ІНШЕ = "інше"
@@ -170,38 +172,113 @@ class Рядок(_Відповіді):
         return super()._звичне(опис)
 
 
+class Волокно(NamedTuple):
+    """Волокно складу крамниці: частина речі, код волокна, частка у відсотках (None — частки не названо)."""
+    частина: str
+    волокно: str
+    частка: float | None = None
+
+
+# Коди крамниці, які приймає `Крамниця`; `none` — крамниця прямо каже, що цього в речі нема.
+КОДИ_КРАМНИЦІ = {
+    "частина": ("shell", "lining", "trim", "filling"),
+    "волокно": ("cotton", "linen", "wool", "cashmere", "alpaca", "mohair", "angora", "silk", "viscose", "modal", "lyocell",
+                "cupro", "acetate", "polyester", "polyamide", "acrylic", "elastane", "metallic_yarn", "ramie", "hemp",
+                "polyethylene", "polyurethane"),
+    "наповнювач": ("none", "down", "synthetic", "wool", "fur", "fleece"),
+    "підкладка": ("none", "partial", "full"),
+    "сезон": ("summer", "spring_autumn", "winter", "all_season"),
+    "водостійкість": ("waterproof", "water_repellent", "not_protected"),
+    "підошва": ("leather", "rubber", "polyurethane", "tpr", "eva", "tunit", "neolite", "polymer", "jute"),
+}
+
+
 @dataclass(frozen=True)
 class Крамниця:
-    """Точні дані крамниці поруч із записом: старші за сходинку моделі, їх вона не вгадує. Наповнюють читачі параметрів
-    крамниці своїми кодами; None чи порожньо — крамниця не каже."""
-    склад: tuple = ()  # волокна з частками, за частинами речі
-    наповнювач: object = None
-    підкладка: object = None
-    сезон: object = None
-    водостійкість: object = None
-    підбор_см: object = None
-    підошва: object = None
-    ден: object = None
-    мірки: dict = field(default_factory=dict)  # назва мірки → сантиметри
+    """Точні дані крамниці поруч із записом: старші за сходинку моделі, їх вона не вгадує. None чи порожньо — крамниця не
+    каже. Чужий вид чи код — ValueError тут, а не мовчання в правилі."""
+    склад: tuple = ()  # Волокно, …
+    наповнювач: str | None = None
+    підкладка: str | None = None
+    сезон: tuple = ()  # коди: крамниця може назвати кілька
+    водостійкість: str | None = None
+    підбор_см: float | None = None  # точна висота; 0 — підбора нема
+    підбор_до_см: float | None = None  # лише верхня межа, коли точної нема: «до 4 см», «4–6 см»
+    підошва: tuple = ()  # коди: крамниця може назвати кілька матеріалів
+    ден: float | None = None
+    мірки: dict = field(default_factory=dict)  # назва → {"value": см чи [від, до], "unit": "cm", …}
+
+    def __post_init__(self):
+        for поле in ("наповнювач", "підкладка", "водостійкість"):
+            if getattr(self, поле) is not None:
+                self._код(поле, getattr(self, поле))
+        for поле in ("сезон", "підошва", "склад"):
+            self._вид(поле, isinstance(getattr(self, поле), tuple))
+        for поле in ("сезон", "підошва"):
+            for код in getattr(self, поле):
+                self._код(поле, код)
+        for волокно in self.склад:
+            self._вид("склад", isinstance(волокно, Волокно) and _число(волокно.частка))
+            self._код("частина", волокно.частина)
+            self._код("волокно", волокно.волокно)
+        for поле in ("підбор_см", "підбор_до_см", "ден"):
+            self._вид(поле, _число(getattr(self, поле)))
+        self._вид("мірки", isinstance(self.мірки, dict) and all(
+            isinstance(м, dict) and {"value", "unit"} <= set(м) for м in self.мірки.values()))
+
+    def в_json(self):
+        """Лише те, що крамниця каже; назад — `з_json`."""
+        return {п.name: [list(р) if isinstance(р, tuple) else р for р in в] if isinstance(в, tuple) else в
+                for п in fields(self) if (в := getattr(self, п.name)) not in (None, (), {})}
+
+    @classmethod
+    def з_json(кл, дані):
+        дані = {к: tuple(в) if isinstance(в, list) else в for к, в in дані.items()}
+        return кл(**{**дані, "склад": tuple(Волокно(*в) for в in дані.get("склад", ()))})
+
+    def _код(self, поле, код):
+        if not isinstance(код, str) or код not in КОДИ_КРАМНИЦІ[поле]:
+            raise ValueError(f"крамниця, {поле}: коду {код!r} нема")
+
+    def _вид(self, поле, гаразд):
+        if not гаразд:
+            raise ValueError(f"крамниця, {поле}: чужий вид {getattr(self, поле)!r}")
+
+
+def _число(значення):
+    return значення is None or type(значення) in (int, float) and значення >= 0
 
 
 @dataclass(frozen=True)
 class ЗаписРечі(_Відповіді):
     """Річ для правил. `річ["край"]`, `річ["виріз.низ"]` — відповіді; списки — `деталі`, `кольори`, `матеріали`,
-    `рисунки`; `речі` — речі комплекту, кожна така сама `ЗаписРечі`; `крамниця` — її точні дані. `рядки` — запис моделі
-    дослівно."""
+    `рисунки`; `речі` — речі комплекту, кожна така сама `ЗаписРечі`; `крамниця` — її точні дані. `рядки` й `доповнення` —
+    слова моделі дослівно: з них `читання_запису.зі_збереженого` складає річ наново."""
     рядки: str
     редакція: int
     сказане: dict
     списки: dict
     # Матеріал («шкіра», «хутро») → чи він натуральний.
     походження: dict = field(default_factory=dict)
-    стилі: tuple = ()
+    стилі: tuple = ()  # (стиль, «ясно» | «трохи» | None — сили не сказано)
     ще: str = ""
     речі: tuple = ()
     ціле: "ЗаписРечі | None" = field(default=None, repr=False, compare=False)
     вади_рядків: tuple = ()
     крамниця: Крамниця = Крамниця()
+    доповнення: str = ""
+    номер: int | None = None  # місце серед речей комплекту, від 0
+    номери_фото: tuple = ()  # на яких із поданих фото є саме ця річ, від 1; порожньо — модель номерів не назвала
+
+    def в_json(self):
+        """Збережений запис — та сама форма, що й у каталозі. Річ комплекту — запис цілого й її номер."""
+        if self.номер is not None:
+            return {**self.ціле.в_json(), "річ": self.номер}
+        дані = {"редакція": self.редакція, "рядки": self.рядки}
+        for ключ, значення in (("доповнення", self.доповнення), ("крамниця", self.крамниця.в_json())):
+            if значення:
+                дані[ключ] = значення
+        return дані
 
     @property
     def місця(self):
