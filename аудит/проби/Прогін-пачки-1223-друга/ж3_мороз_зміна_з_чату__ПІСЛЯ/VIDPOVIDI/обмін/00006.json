@@ -1,0 +1,28 @@
+{
+ "версія": 1,
+ "запит": {
+  "model": "claude-sonnet-5-5",
+  "max_tokens": 4000,
+  "messages": [
+   {
+    "role": "user",
+    "content": [
+     {
+      "type": "text",
+      "text": "{\"task\": {\"role\": \"You are a personal stylist. Put together one outfit for her case.\", \"rules\": [\"Items one per line, garments first, then shoes and accessories: what it is, cut, length, color with its hex code, fabric.\", \"An outer layer only when the weather needs it; in the warm or hot band there is none.\", \"Last, why this outfit works, in 3–4 sentences.\"], \"limits\": [\"Do not name lightness numbers, body measurements or height in numbers, or body-type labels, and do not say you had limits.\", \"The answer is plain text laid out as the rules say, not JSON.\"], \"language\": \"English\", \"answer\": \"OUTFIT_TEXT\", \"input\": [\"\\\"case\\\" — her case: the occasion, where and when, the weather, the dress code, her wishes and refusals — as codes, her own words as quotes; do not take an item that goes against her refusals or her words\", \"\\\"goal_zones\\\" — the body zones she wants to draw the eye away from, with any goal; keep these zones quiet; the rest of the look follows goal\"]}, \"case\": {\"her_day_in_words\": \"She is going to work at the office. She is walking there, 20 minutes on foot. It is minus eight outside. It is snowing.\", \"goal\": \"not_said\", \"goal_priorities\": \"not_said\", \"goal_zones\": \"not_said\", \"intent\": [], \"wishes\": \"not_said\", \"refusals\": \"not_said\", \"jewelry\": \"not_said\", \"makeup\": \"not_said\", \"palette_scheme\": \"not_said\", \"named_items\": [], \"day\": {\"occasion\": {\"value\": \"work\", \"source\": \"її_слова\"}, \"role\": \"unknown\", \"month\": \"unknown\", \"weekday\": \"unknown\", \"weather_band\": {\"value\": \"frost\", \"source\": \"її_слова\"}, \"wind_band\": \"unknown\", \"precipitation\": {\"value\": \"snow\", \"source\": \"її_слова\"}, \"movement\": {\"value\": \"walk\", \"source\": \"вивела\"}, \"walk_min\": {\"value\": 20, \"source\": \"її_слова\"}, \"surface\": \"unknown\", \"duration_hours\": \"unknown\", \"season\": {\"value\": \"winter\", \"source\": \"дата\"}, \"light\": \"unknown\", \"salt\": {\"value\": true, \"source\": \"код\", \"from\": [\"weather_band\", \"precipitation\"]}, \"dress_code\": \"unknown\", \"weather_band_range\": \"-8 to below 2 C\", \"stages\": [{\"place\": \"office\", \"outdoors\": \"unknown\", \"part_of_day\": \"unknown\", \"source\": \"її_слова\", \"occasion\": \"work\", \"stage\": 0, \"formality_range\": \"neat\", \"formality_branch\": \"business\"}], \"place\": \"office\", \"unknown\": [\"role\", \"month\", \"weekday\", \"wind_band\", \"surface\", \"duration_hours\", \"light\", \"dress_code\"]}}}"
+     }
+    ]
+   }
+  ],
+  "temperature": 1
+ },
+ "відповідь": {
+  "status": 200,
+  "contentType": "application/json",
+  "headers": {
+   "x-model": "claude:sonnet"
+  },
+  "body": "{\"content\":[{\"type\":\"text\",\"text\":\"Fine-knit roll-neck jumper, slim but not tight, hip length, warm ivory (#EDE6D6), merino wool\\nStraight tailored trousers with a mid rise, full length ending just above the boot sole, charcoal (#3B3D40), wool flannel with a thermal lining\\nSingle-breasted blazer, softly structured, hip length, deep navy (#1F2A44), wool blend\\nLong insulated coat with a hood and two-way zip, straight cut, mid-calf length, dark camel (#8C6A45), water-repellent wool-blend shell with down or synthetic fill\\nWaterproof ankle boots, round toe, low block heel, deep rubber lug sole, warm lining, dark chocolate (#3E2A22), treated leather\\nWarm socks, mid-calf length, charcoal (#3B3D40), merino wool\\nWide scarf, long rectangle, burgundy (#6E2233), brushed wool\\nClose-fitting beanie, fold-up brim, burgundy (#6E2233), wool\\nGloves, wrist length, dark chocolate (#3E2A22), leather with wool lining\\nStructured shoulder tote with a zip top, medium size, dark chocolate (#3E2A22), water-resistant grained leather\\n\\nThe long hooded coat and lined trousers keep you warm on a snowy 20-minute walk, and the lugged, waterproof boots give you grip and keep out slush and road salt. Indoors, the blazer, roll-neck and tailored trousers make a neat, business-ready outfit once the coat comes off. Ivory near the face brightens the navy and charcoal, while the burgundy scarf and hat add a warm accent against the winter street.\"}],\"usage\":{\"input_tokens\":2152,\"output_tokens\":563},\"stop_reason\":\"end_turn\"}",
+  "секунд": 5.088
+ }
+}
