@@ -103,7 +103,7 @@
     for(const it of cache.get(p)?.closet||[]){
       const saved=state.closet.find(q=>q.id===it.id);
       if(!saved||!wardrobeId(it))continue;
-      for(const field of ['мітки_речі','recordTry'])
+      for(const field of ['запис','recordTry'])
         if(saved[field])it[field]=saved[field];else delete it[field];
     }
     return state;
@@ -353,7 +353,7 @@
     R.dialog(p.name,'<div class="rack-detail">'+photo(p)+'<div><b>'+e(own?'Своя річ':cash(p))+'</b><small>'+e(p.shop||kindWord(p))+'</small>'+(own?recordLine(p,d,''):'')+(word?'<p>'+e(word)+'</p>':'')+(p.hue?'<p>'+e(p.hue)+'</p>':'')+(p.material?'<p>'+e(p.material)+'</p>':'')+(p.url&&p.без_каталогу!==true?'<a class="studio-link" target="_blank" rel="noopener noreferrer" href="'+e(p.url)+'">До крамниці</a>':'')+'</div></div>'+toolsLine(buttons));
     if(!own&&catalogId(p))R.pair.stockNote(p.id,'.studio-link',x=>sameThing(p,x));
   }
-  const attachedOwn=p=>({id:p.id,name:p.name,slot:p.slot,hue:p.hue,record:p.мітки_речі,...herWord(p)});
+  const attachedOwn=p=>({id:p.id,name:p.name,slot:p.slot,hue:p.hue,record:p.запис,...herWord(p)});
   async function attachedPhoto(p){
     if(!p.image?.startsWith('data:image/jpeg;base64,'))return {};
     const img=new Image();img.src=p.image;await img.decode();
