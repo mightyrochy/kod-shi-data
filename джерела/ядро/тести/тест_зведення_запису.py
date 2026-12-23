@@ -6,6 +6,9 @@ import unittest
 from ядро import відтінки, запис
 from ядро.питання_речі import РЕДАКЦІЯ
 from ядро.поняття import НЕВІДОМО, НЕ_ПЕВНИЙ
+from ядро.тести.записи_проб import збережений
+
+САБО = збережений("місце взуття | вид сабо | взуття верх кінчається стопа; п'ята відкрита | гріє добре")
 
 
 class ЧитанняВзуттяЙКольору(unittest.TestCase):
@@ -35,8 +38,8 @@ class ЧитанняВзуттяЙКольору(unittest.TestCase):
         from ядро import під_день, річ
         from ядро.правила_речі import погода
 
-        код = {"kind": "clogs", "heel_opening": "open", "insulation": {"degree": "warm"}}
-        пара = річ.читати({"id": "сабо", "слот": "взуття", "мітки_речі": self.пара(код)})
+        код = {"kind": "clogs", "heel_opening": "open"}
+        пара = річ.читати({"id": "сабо", "слот": "взуття", "мітки_речі": self.пара(код), "запис": САБО})
         self.assertEqual(погода._сезон_і_будова(пара, під_день.День(погода="frost")),
                          ("не", "item_failed_weather_of_day"))
         self.assertEqual(пара.код["heel_back"].межі, ("open", "strap"))
@@ -48,8 +51,8 @@ class ЧитанняВзуттяЙКольору(unittest.TestCase):
         мороз = під_день.День(погода="frost")
         for фіксація in ("closed", {НЕ_ПЕВНИЙ: ["closed", "strap"]}):
             with self.subTest(задник=фіксація):
-                код = {"kind": "clogs", "heel_opening": "open", "heel_back": фіксація, "insulation": {"degree": "warm"}}
-                пара = річ.читати({"id": "сабо", "слот": "взуття", "мітки_речі": self.пара(код)})
+                код = {"kind": "clogs", "heel_opening": "open", "heel_back": фіксація}
+                пара = річ.читати({"id": "сабо", "слот": "взуття", "мітки_речі": self.пара(код), "запис": САБО})
                 self.assertEqual(пара.код["heel_opening"].значення, "open")
                 self.assertEqual(погода._сезон_і_будова(пара, мороз), ("не", "item_failed_weather_of_day"))
 

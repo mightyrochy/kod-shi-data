@@ -16,17 +16,19 @@ class НосінняПримірки(TestCase):
     def setUp(self):
         self.день = Ситуація(1, {"смуга_погоди": Факт("cool", "форма")})
         self.каталог = [
-            _річ("item-top", "верх", kind="pullover", fit="oversized", silhouette="straight",
-                 construction="knit", sleeve_length="elbow", warmth="light"),
-            _річ("item-bottom", "низ", kind="trousers", fit="relaxed", silhouette="wide",
-                 construction="woven", length="ankle", warmth="light"),
+            _річ("item-top", "верх", kind="pullover", fit="oversized", silhouette="straight"),
+            _річ("item-bottom", "низ", kind="trousers", fit="relaxed", silhouette="wide"),
             # Оболонка закриває потрібне місце, але не усуває зауваження про тепло.
-            _річ("item-coat", "верхній_шар", kind="coat", fabric_type="raincoat_fabric"),
+            _річ("item-coat", "верхній_шар", kind="coat"),
             _річ("item-shoes", "взуття", kind="shoes"),
             _річ("item-boots", "взуття", kind="boots"),
         ]
-        for річ_, рядки in zip(self.каталог, ("місце верх | вид светр | обсяг верх об'ємно; талія просторо",
-                                              "місце низ | вид штани | обсяг стегна просторо | донизу розширюється")):
+        for річ_, рядки in zip(self.каталог, (
+                "місце верх | вид светр | обсяг верх об'ємно; талія просторо | рукав лікоть | гріє трохи",
+                "місце низ | вид штани | обсяг стегна просторо | донизу розширюється | край щиколотка | гріє трохи",
+                "місце верхній шар | вид пальто | матеріал плащова; де зверху",
+                "місце взуття | вид туфлі | взуття верх кінчається стопа",
+                "місце взуття | вид чоботи | взуття верх кінчається під коліном")):
             річ_["запис"] = {"редакція": РЕДАКЦІЯ, "рядки": рядки}
         self.добір = пул.зібрати(self.день, 1, 37, self.каталог)
         адреси = _облік(self.добір)

@@ -9320,7 +9320,7 @@
          },
          {
           "const": "no_rain_layer_on_rainy_day",
-          "description": "the day has wet precipitation, and the shop explicitly says that each outer layer in the outfit lacks protection from precipitation (values: precipitation — the precipitation code, outer_moisture — no)"
+          "description": "the day has wet precipitation, and no outer layer in the outfit keeps water out: each of them gets wet by its record (values: precipitation — the precipitation code, outer_moisture — no)"
          },
          {
           "const": "possible_rain_no_rain_layer",
@@ -11480,7 +11480,7 @@
          },
          {
           "const": "large_bright_or_light_area_in_mourning",
-          "description": "for a funeral or mourning the clothes are dark and quiet, and a large part of this item is bright or light (values: area — bright or light)"
+          "description": "for a funeral or mourning the clothes are dark and quiet, and a large part of this item is bright or light"
          },
          {
           "const": "not_quiet_in_mourning",
