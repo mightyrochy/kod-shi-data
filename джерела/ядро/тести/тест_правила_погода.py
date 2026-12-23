@@ -695,6 +695,7 @@ class ЇїСловоПроПаруВзимку(unittest.TestCase):
                    # зимові лише за крамницею чи за ступенем без наповнення
                    self._запис("човники", "shoes", shop_season=["winter"]),
                    self._запис("ступінь", "loafers", insulation={"degree": "warm"}),
+                   self._запис("шпилька", "shoes", heel_shape="stiletto", **хутро),
                    self._запис("мюлі", "mules", **хутро),
                    self._запис("чи_сабо", {"не_певний": ["loafers", "clogs"]}, **хутро),
                    self._запис("носок", "loafers", **{**хутро, "toe_shape": "open"})]
