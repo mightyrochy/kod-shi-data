@@ -6320,7 +6320,8 @@ class РішенняПродукту_Опори(unittest.TestCase):
                 if "candidates" in тіло:
                     кол = тіло["candidates"]["cols"]
                     види.update({р[кол.index("n")]: р[кол.index("kind")] for р in тіло["candidates"]["rows"]})
-        self.assertEqual(sorted(етапи), ["вибір", "ремонт"], "сцена без ремонту чи вибору — мірило не перевірене")
+        # Ремонт і є вибором: опору стилістка читає в тому самому виклику, де обирає образ.
+        self.assertEqual(sorted(етапи), ["ремонт"], "сцена без ремонту — мірило не перевірене")
         for вирок in етапи["ремонт"]:
             розрив, = [з for з in вирок["findings"] if з["code"] == "outfit_dressiness_gap"]
             self.assertTrue(розрив["repair"], "розрив ошатності не має заміни")
