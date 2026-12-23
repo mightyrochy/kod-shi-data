@@ -1582,12 +1582,15 @@ def запит(вид, пул, ситуація, профіль, *, образи
     }
     if вид in ("складання", "ремонт"):
         тіло["task"]["rules"].append(
-            "Describe styling in worn, one row per relevant item. Record hem_visible and, "
-            "with outerwear, visible_under_coat for each garment, scarf and jewellery item; bag, headwear, gloves and "
-            "shoes count as visible unless you write no. When both halves have volume, always give visible_line on the "
+            "In worn record only how a piece is worn that the items do not tell: item and the fields you know. Give "
+            "hem_visible for a garment under outerwear or tucked in and, with outerwear, visible_under_coat for each "
+            "garment and necklace. Bag, headwear, gloves, shoes, scarf and earrings count as visible, scarf and earrings "
+            "also as near her face, unless you write no. When both halves have volume, always give visible_line on the "
             "piece that shows it, none if there is no line. Record print_visible for items with a single print and "
-            "print_role for intended roles in expressive print pairs. Keep uncertain visibility null. Update worn after "
-            "a change.")
+            "print_role for intended roles in expressive print pairs. Leave out a field you are unsure of; write no "
+            "null." + (" Update worn after a change. In words say, in Ukrainian and in a few words, how to wear the two "
+                       "or three pieces of this outfit where it matters: tucked in, tied, buttoned."
+                       if вид == "ремонт" else ""))
     if вид == "складання":
         тіло["addition_kinds"] = види_доповнень.ВИБІР_ВИДУ
     if її:
