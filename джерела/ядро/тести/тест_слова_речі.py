@@ -6,7 +6,8 @@ from pathlib import Path
 from types import SimpleNamespace
 
 from читання_запису import прочитати
-from ядро import запит, картка, назва_речі, питання_речі, примірка, силует, ситуація, слова_запису, факти_речі
+from ядро import (запит, картка, назва_речі, питання_речі, примірка, річ_гардероба, силует, ситуація, слова_запису,
+                  факти_речі)
 from ядро.поняття import Річ, Ситуація, Факт
 from ядро.річ_таблиці import Волокно, КОДИ_КРАМНИЦІ, Крамниця
 from ядро.тести.записи_проб import РЕДАКЦІЇ
@@ -40,6 +41,13 @@ class Назва(unittest.TestCase):
     def test_колір_не_прикметник_стоїть_після_речі(self):
         н = _назва("c base, main, khaki, olive: khaki\nplace outer layer | kind coat")
         self.assertEqual((н["н"], н["м"]), ("пальто кольору хакі", "пальті кольору хакі"))
+
+    def test_слово_крамниці_впізнає_колір_запису(self):
+        """Її «темно-синій» і код `navy` — той самий колір (`річ_гардероба._колір_не_той`)."""
+        річ = _річ("c base, main, navy, blue, dark, clear, cool: navy\nplace top | kind sweater")
+        self.assertEqual(назва_речі.колір(річ), "темно-синій")
+        self.assertFalse(річ_гардероба._колір_не_той(річ, "темно-синій"))
+        self.assertTrue(річ_гардероба._колір_не_той(річ, "червоний"))
 
     def test_колір_поза_переліком_зветься_родиною(self):
         річ = _річ("c base, main, other: oxblood, red, dark: oxblood\nplace top | kind shirt")
