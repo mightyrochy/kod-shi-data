@@ -83,7 +83,7 @@ def блок(t,в):
     if D: r['деталі']=D
     if K: r['кольори']=K
     return r
-def доставити(r,м,в):
+def доставити(r,м,в,частина=False):
     м=м if isinstance(м,str) else (м or ['?'])[0]
     for q,(до,_) in Q.items():
         if q in r: continue
@@ -92,7 +92,7 @@ def доставити(r,м,в):
         if є:
             if q=='як носять': r[q]=['як верхній одяг'] if м=='верхній шар' else ['на тіло']
             elif q in ЗВ: r[q]=ЗВ[q]
-            else: в['брак '+q]+=1
+            elif not (частина and q in('рівень','характер','призначення','голос','стиль')): в['брак '+q]+=1
     for m in r.get('матеріал',[]) if isinstance(r.get('матеріал'),list) else []: m.setdefault('де','зверху')
     if isinstance(r.get('блиск'),dict): r['блиск'].setdefault('іскриться','ні');r['блиск'].setdefault('де','по всій речі')
     return r
@@ -108,7 +108,7 @@ def читати(шлях):
                 r.setdefault('призначення',['звичайне'])
                 for q in('рівень','характер','голос'):
                     if q not in r: в['брак цілого '+q]+=1
-                r['речі']=[доставити(блок(y,в),блок(y,C.Counter()).get('місце'),в) for y in ч[1:]]
+                r['речі']=[доставити(блок(y,в),блок(y,C.Counter()).get('місце'),в,True) for y in ч[1:]]
                 for p in r['речі']:
                     for q in ЦІЛЕ: p.pop(q,None) if q in('характер','призначення') else None
             else: доставити(r,r.get('місце'),в)
