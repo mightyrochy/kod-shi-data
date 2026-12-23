@@ -61,7 +61,7 @@ class ВідПалітриДоКартки(TestCase):
         for риса, барви, так in (
                 (блакитні, [("pale_blue", 1)], True),
                 (блакитні, [("dark_yellowish_brown", 0.7), ("vivid_blue", 0.2), ("light_bluish_gray", 0.1)], False),
-                (карі, [("deep_yellowish_pink", 1)], False), (карі, [("deep_reddish_brown", 1)], True),
+                (карі, [("deep_yellowish_pink", 1)], False), (карі, [("deep_reddish_brown", 1)], False),
                 (оливкові, [("moderate_yellow", 1)], False), (оливкові, [("dark_olive", 1)], True)):
             self.assertEqual(повторює(річ(*барви), риса), так, (риса, барви))
         русяве = {"волосся": {"L": 42.0, "a": 4.0, "b": 11.0, "C": 11.7, "h": 70.0}}

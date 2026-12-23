@@ -291,12 +291,13 @@ class АкцентЯкийМожнаВдягнути(unittest.TestCase):
         self.assertGreater(min(від_очей.values()), 5, від_очей)
         self.assertTrue(партнерів)
 
-    def test_карим_очам_радять_темний_червоно_бурий(self):
-        """229 речей каталогу, яких доти карооким не радили: словник кладе цей бурий до червоних."""
+    def test_карим_очам_бордо_не_подано_як_їхній_колір(self):
+        """`deep_reddish_brown` в описах речей — бордовий; карі повторює тепліший `dark_reddish_brown`."""
         акценти = {кольори(г).get("акцент"): {ч["код"] for ч in г["чому"] if ч["роль"] == "акцент"}
                    for волосся in ("light", "mid_deep", "very_deep") for ясність in ("soft", "mid_chroma", "clear")
                    for г in self.готові(_прогону("light", волосся, "brown", "deep", clarity=ясність))}
-        self.assertIn("palette_accent_echoes_eyes", акценти.get("deep_reddish_brown", ()))
+        self.assertNotIn("palette_accent_echoes_eyes", акценти.get("deep_reddish_brown", ()))
+        self.assertIn("palette_accent_echoes_eyes", акценти.get("dark_reddish_brown", ()))
 
     def test_гучніший_акцент_очей_не_робить_гучними_партнерів(self):
         """ж2: очі оливкові, контраст низький. Приглушеного оливкового акценту нема — оливкова там нейтраль, — тож до

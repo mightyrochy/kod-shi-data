@@ -46,11 +46,12 @@ class СімїТону(unittest.TestCase):
         self.assertEqual(к.тони_блоку("moderate_brown"), {"orange"})
         self.assertEqual(к.тони_блоку("dark_olive_green"), {"yellow", "yellow_green"})
 
-    def test_назва_барви_те_слово_яке_каже_сам_блок(self):
-        """#7072: темний червоно-бурий словник кладе до червоних; на колі він там і лишається, а назва його — бурий."""
-        self.assertEqual({код: к.назва_барви(код) for код, б in ВІДТІНКИ.items() if к.назва_барви(код) != б["родина"]},
-                         {"deep_reddish_brown": "brown"})
-        self.assertEqual(к.тони_блоку("deep_reddish_brown"), {"red"})
+    def test_бордо_карих_очей_не_повторює_а_червонувато_бурі_повторюють(self):
+        """#7072: з 229 речей, чия головна барва — `deep_reddish_brown`, записи звуть лише бордовими 124, лише бурими — 20."""
+        self.assertEqual({код: к.повторює_рису(код, "brown", {"orange"}) for код in (
+            "deep_reddish_brown", "dark_reddish_brown", "moderate_reddish_brown", "deep_yellowish_pink")},
+            {"deep_reddish_brown": False, "dark_reddish_brown": True, "moderate_reddish_brown": True,
+             "deep_yellowish_pink": False})
 
 
 class Нейтраль(unittest.TestCase):
