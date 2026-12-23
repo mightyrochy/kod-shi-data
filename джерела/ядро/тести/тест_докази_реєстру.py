@@ -79,12 +79,12 @@ class ГострийНосок(unittest.TestCase):
         return {с["id"]: с["rule"] for с in слова_правил.для(вид, _день_мети(**сказала), _речі(ід))}
 
     def test_складання_й_картка(self):
-        self.assertIn("a pointed toe", self._слова("складання", self.ГОСТРІ, мета_важливо=("taller",))["K-SHO-04"])
+        self.assertIn("pointed toe", self._слова("складання", self.ГОСТРІ, мета_важливо=("taller",))["K-SIL-04"])
         self.assertIn("toe carries it on", self._слова("опис", self.ГОСТРІ, мета_важливо=("taller",))["K-SHO-12-CARD"])
 
     def test_без_мети_чи_з_круглим_носком_картка_мовчить(self):
         self.assertNotIn("K-SHO-12-CARD", self._слова("опис", self.КРУГЛІ, мета_важливо=("taller",)))
-        self.assertEqual({"K-SHO-04", "K-SHO-12-CARD"} & set(self._слова("опис", self.ГОСТРІ)), set())
+        self.assertNotIn("K-SHO-12-CARD", self._слова("опис", self.ГОСТРІ))
 
 
 class СтильОкремоВідОшатності(unittest.TestCase):

@@ -72,13 +72,19 @@ if _бвідкинуто:
 '''
 
 
+def інтерпретатор(заданий=None):
+    """CPython 3.12.1 — Python телефона (Pyodide): заданий, з `LYUSTERKO_PYC_PYTHON` чи знайдений."""
+    python = заданий or os.environ.get("LYUSTERKO_PYC_PYTHON")
+    if not python:
+        python = sys.executable if sys.version_info[:3] == (3, 12, 1) else shutil.which("python3.12")
+    if not python:
+        raise RuntimeError("байткод: CPython 3.12.1 недоступний; задайте LYUSTERKO_PYC_PYTHON")
+    return python
+
+
 def скомпілювати(модулі, компілятор=None):
     """Повертає свіжі checked-hash .pyc та маніфест SHA для цих самих байтів .py."""
-    компілятор = компілятор or os.environ.get("LYUSTERKO_PYC_PYTHON")
-    if not компілятор:
-        компілятор = sys.executable if sys.version_info[:3] == (3, 12, 1) else shutil.which("python3.12")
-    if not компілятор:
-        raise RuntimeError("байткод: CPython 3.12.1 недоступний; задайте LYUSTERKO_PYC_PYTHON")
+    компілятор = інтерпретатор(компілятор)
     вхід = {і: base64.b64encode(д).decode("ascii") for і, д in sorted(модулі.items())}
     процес = subprocess.run([компілятор, "-I", "-X", "utf8", "-c", _КОМПІЛЯТОР],
         input=json.dumps(вхід), capture_output=True, text=True, encoding="utf-8", check=False)
