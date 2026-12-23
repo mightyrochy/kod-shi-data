@@ -6,7 +6,9 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
 
+from читання_запису import прочитати  # noqa: E402
 from ядро import запит, під_день, слова_правил  # noqa: E402
+from ядро.питання_речі import РЕДАКЦІЯ  # noqa: E402
 from ядро.мірки import профіль_суду  # noqa: E402
 from ядро.поняття import Річ, Факт  # noqa: E402
 from ядро.слова_правил import постать  # noqa: E402
@@ -32,20 +34,33 @@ def _коди(день, *речі, вид="складання"):
     return СВОЇ & {п["id"] for п in слова_правил.для(вид, день, речі)}
 
 
-ШИРОКИЙ_ВЕРХ = _річ("верх", "в", kind="shirt", fit="oversized", silhouette="straight")
-ШИРОКИЙ_НИЗ = _річ("низ", "н", kind="trousers", fit="relaxed", silhouette="wide", rise="high", length="floor")
+# Крій за таблицею: об'єм половини силуету читається із запису.
+_КРІЙ_ВЕРХУ = "місце верх | вид сорочка | обсяг верх об'ємно; талія просторо"
+_КРІЙ_НИЗУ = "місце низ | вид штани | обсяг стегна просторо | донизу розширюється"
+
+
+def _із_кроєм(річ, рядки):
+    return replace(річ, запис=прочитати(рядки, РЕДАКЦІЯ))
+
+
+ШИРОКИЙ_ВЕРХ = _із_кроєм(_річ("верх", "в", kind="shirt", fit="oversized", silhouette="straight"), _КРІЙ_ВЕРХУ)
+ШИРОКИЙ_НИЗ = _із_кроєм(_річ("низ", "н", kind="trousers", fit="relaxed", silhouette="wide", rise="high",
+                              length="floor"), _КРІЙ_НИЗУ)
 
 
 class СловаПостаті(unittest.TestCase):
     def test_одна_форма_лише_коли_обидві_половини_об_ємні(self):
         self.assertEqual(_коди(_день(), ШИРОКИЙ_ВЕРХ, ШИРОКИЙ_НИЗ), {"K-SIL-01"})
-        self.assertEqual(_коди(_день(), ШИРОКИЙ_ВЕРХ, _річ("низ", kind="skirt", fit="regular", silhouette="straight")), set())
+        прямий = _із_кроєм(_річ("низ", kind="skirt", fit="regular", silhouette="straight"),
+                           "місце низ | вид спідниця | обсяг стегна прямо | донизу рівно")
+        self.assertEqual(_коди(_день(), ШИРОКИЙ_ВЕРХ, прямий), set())
         self.assertEqual(_коди(_день(), ШИРОКИЙ_ВЕРХ, _річ("низ", kind="skirt")), set(), "крою запис не каже")
 
     def test_комплект_несе_обидві_половини(self):
         частини = [{"kind": "shirt", "slot": "верх", "fit": "oversized", "silhouette": "straight"},
                    {"kind": "trousers", "slot": "низ", "fit": "relaxed", "silhouette": "wide"}]
-        self.assertIn("K-SIL-01", _коди(_день(), _річ("комплект", parts=частини)))
+        крій = f"місце комплект | вид комплект\n+\n{_КРІЙ_ВЕРХУ}\n+\n{_КРІЙ_НИЗУ}"
+        self.assertIn("K-SIL-01", _коди(_день(), _із_кроєм(_річ("комплект", parts=частини), крій)))
 
     def test_край_спідниці(self):
         """K-SIL-10: міні, міді й максі — кожна має своє застереження; довжина до коліна його не має."""
