@@ -9099,6 +9099,14 @@
           "description": "when trying it on, raise the arms and bring them together in front"
          },
          {
+          "const": "close_cut_limits_chest_shoulders",
+          "description": "a close-cut sleeveless outer layer without stretch on a day with much movement: it sits cleaner and gives the chest and shoulders less room"
+         },
+         {
+          "const": "breathe_in_and_roll_shoulders_when_trying",
+          "description": "when trying it on, fasten it, breathe in deeply and bring the shoulders forward"
+         },
+         {
           "const": "set_in_shoulder_hard_to_alter",
           "description": "a set-in sleeve: the shoulder is the costliest place to alter, so it is checked first when trying on"
          },
@@ -10696,7 +10704,11 @@
          },
          {
           "const": "outerwear_not_closed",
-          "description": "in this frost this outer layer does not close the outfit: by its kind it is neither a coat nor an outer jacket, or its front edges do not meet (values: weather_band — the day's weather band code)"
+          "description": "in this frost this outer layer does not close the outfit: by its kind it is neither a coat nor an outer jacket, or it has no fastening at all (values: weather_band — the day's weather band code)"
+         },
+         {
+          "const": "outerwear_closure_unknown",
+          "description": "this outer layer is worn open in the photo and the record names no front fastening, so whether it closes in this frost is unknown (values: weather_band — the day's weather band code)"
          },
          {
           "const": "outerwear_warmth_unknown",

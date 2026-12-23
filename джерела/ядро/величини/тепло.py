@@ -32,10 +32,12 @@
   стверджує й ремонту не просить.
 """
 from dataclasses import dataclass, replace
+from functools import partial
 from math import inf
 
 from сценарій import МЕЖІ_СМУГ, МОРОЗНІ_СМУГИ, ПАЛЬТОВІ_СМУГИ
 
+from ..застібка import незастібна
 from ..поняття import НЕВІДОМО
 from ..правила_речі import основа
 from ..правила_речі.постать_і_силует import зони_по_теплу
@@ -222,9 +224,11 @@ def _родини(місце, вид, поле):
         return {"вуличний"}
     if (місце, вид) == ("верхній_шар", "jacket"):
         # рядки піджаків — без утеплення; утеплена (чи, можливо, утеплена) — рядка нема
-        return {{"single_breasted": "піджак_однобортний", "double_breasted": "піджак_двобортний"}.get(з, "верхній_без_рядка")
-                for з in поле("front_closure") or ("single_breasted", "double_breasted", "open")} | (
-                    {"верхній_без_рядка"} if set(поле("insulation_degree")) & {"light", "warm"} else set())
+        ряди = {{"single_breasted": "піджак_однобортний", "double_breasted": "піджак_двобортний"}.get(з, "верхній_без_рядка")
+                for з in поле("front_closure") or ("single_breasted", "double_breasted", "open")}
+        if set(поле("front_closure")) == {"open"} and (без := незастібна(поле)) is not True:
+            ряди = {"піджак_однобортний"} | (ряди if без is None else set())   # на фото розстебнутий
+        return ряди | ({"верхній_без_рядка"} if set(поле("insulation_degree")) & {"light", "warm"} else set())
     if місце == "верхній_шар":
         return {"верхній_без_рядка"}
     if місце == "низ":
@@ -345,10 +349,9 @@ def _стан_піл(річ, як):
     """Фактичне носіння має першість. Наявність застібки не свідчить, що нею скористались."""
     if як.get("unbuttoned") in ("yes", "no"):
         return "unbuttoned" if як["unbuttoned"] == "yes" else "closed"
-    перед = set(основа.кандидати(річ, "front_closure"))
-    if перед in ({"closed"}, {"open"}):
-        return next(iter(перед))
-    return None
+    if set(основа.кандидати(річ, "front_closure")) == {"closed"}:
+        return "closed"
+    return "open" if незастібна(partial(основа.кандидати, річ)) else None
 
 
 @dataclass(frozen=True)

@@ -18,8 +18,10 @@ K-OUT-06 — припуск крайнього шару має вміщати п
 звичайної посадки теж, доки контур не приталений. Об'ємний силует, який вона просила сама, не чіпаємо.
 """
 from dataclasses import dataclass
+from functools import partial
 
 from .. import поверхні
+from ..застібка import незастібна
 from ..запис import ШКАЛИ
 from ..лінія_носіння import лінія
 from ..придатність import лише_захист
@@ -77,7 +79,7 @@ def _поза_таблицею(шар):
     return (певно(шар, "stretch", ("stretch",)) or певно(шар, "construction", ("knit", "jersey"))
             or певно(шар, "surface", ("quilted",))
             or певно(шар, "front_closure", ("wrap",)) and є_пояс(шар) is not False
-            or певно(шар, "front_closure", ("open",)) and є_пояс(шар) is True)
+            or незастібна(partial(кандидати, шар)) is not False and є_пояс(шар) is True)
 
 
 def _тісно(шар, під, поли):

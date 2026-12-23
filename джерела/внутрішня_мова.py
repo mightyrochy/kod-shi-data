@@ -2922,6 +2922,10 @@ def _опис_keep_by():
     "close_cut_limits_arms": "a close-cut outer layer without stretch on a day with much movement: it sits cleaner and "
                              "gives the arms less room",
     "raise_and_cross_arms_when_trying": "when trying it on, raise the arms and bring them together in front",
+    "close_cut_limits_chest_shoulders": "a close-cut sleeveless outer layer without stretch on a day with much movement: it "
+                                        "sits cleaner and gives the chest and shoulders less room",
+    "breathe_in_and_roll_shoulders_when_trying": "when trying it on, fasten it, breathe in deeply and bring the shoulders "
+                                                 "forward",
     "set_in_shoulder_hard_to_alter": "a set-in sleeve: the shoulder is the costliest place to alter, so it is checked "
                                      "first when trying on",
     "high_closed_front_across_bust": "she wants less attention on the bust, and this outer layer closes high and flat "
@@ -3960,8 +3964,11 @@ if _спільні:
                             "nor the shop season nor warmth is known (values: weather_band — the day's weather band "
                             "code)",
     "outerwear_not_closed": "in this frost this outer layer does not close the outfit: by its kind it is neither a "
-                            "coat nor an outer jacket, or its front edges do not meet (values: weather_band — the "
+                            "coat nor an outer jacket, or it has no fastening at all (values: weather_band — the "
                             "day's weather band code)",
+    "outerwear_closure_unknown": "this outer layer is worn open in the photo and the record names no front fastening, so "
+                                 "whether it closes in this frost is unknown (values: weather_band — the day's weather "
+                                 "band code)",
     "outerwear_warmth_unknown": "the record does not say how warm this outer layer is, and its type alone does not show "
                                 "it, so whether it is warm enough for this band is unknown (values: weather_band — the "
                                 "day's weather band code)",
