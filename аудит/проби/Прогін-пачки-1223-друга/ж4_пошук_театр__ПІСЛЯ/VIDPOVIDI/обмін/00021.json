@@ -1,0 +1,117 @@
+{
+ "версія": 1,
+ "запит": {
+  "model": "claude-sonnet-5-5",
+  "max_tokens": 4000,
+  "messages": [
+   {
+    "role": "user",
+    "content": [
+     {
+      "type": "text",
+      "text": "Catalogue photo for item f1:"
+     },
+     {
+      "type": "image",
+      "source": {
+       "type": "url",
+       "url": "https://25union.com.ua/image/cache/wp/gj/tovar/501-suknja-midi-z-aktsentom-na-taliji-celine/temna-slyva/14-999x999.webp"
+      }
+     },
+     {
+      "type": "text",
+      "text": "Catalogue photo for item f2:"
+     },
+     {
+      "type": "image",
+      "source": {
+       "type": "url",
+       "url": "https://cultboutique.com.ua/files/resized/products/img_6102-copy_3.2400x2400w.jpg"
+      }
+     },
+     {
+      "type": "text",
+      "text": "Catalogue photo for item f3:"
+     },
+     {
+      "type": "image",
+      "source": {
+       "type": "url",
+       "url": "https://cultboutique.com.ua/files/resized/products/img_5756-copy_2.2400x2400w.jpg"
+      }
+     },
+     {
+      "type": "text",
+      "text": "Catalogue photo for item f4:"
+     },
+     {
+      "type": "image",
+      "source": {
+       "type": "url",
+       "url": "https://feelyou.com.ua/wp-content/uploads/2026/10/temna-vyshnia-4.jpg"
+      }
+     },
+     {
+      "type": "text",
+      "text": "Catalogue photo for item f5:"
+     },
+     {
+      "type": "image",
+      "source": {
+       "type": "url",
+       "url": "https://morandi.ua/wp-content/uploads/2025/10/1-1.jpg"
+      }
+     },
+     {
+      "type": "text",
+      "text": "Catalogue photo for item f6:"
+     },
+     {
+      "type": "image",
+      "source": {
+       "type": "url",
+       "url": "https://morandi.ua/wp-content/uploads/2024/10/111-7.jpg"
+      }
+     },
+     {
+      "type": "text",
+      "text": "Catalogue photo for item f7:"
+     },
+     {
+      "type": "image",
+      "source": {
+       "type": "url",
+       "url": "https://images.theoriginals.com.ua/cache/webp/catalog/product_photo/84233/komplekt-iz-zolota-iz-serg-kolca-i-podveski-1-700x500.webp"
+      }
+     },
+     {
+      "type": "text",
+      "text": "Catalogue photo for item f8:"
+     },
+     {
+      "type": "image",
+      "source": {
+       "type": "url",
+       "url": "https://images.theoriginals.com.ua/cache/catalog/product_photo/87384/kozhanye-perchatki-s-mehom-1-700x500.jpg"
+      }
+     },
+     {
+      "type": "text",
+      "text": "{\"task\":{\"role\":\"Ти стилістка Люстерка.\",\"rules\":[\"Пиши українською, від першої особи, звертайся на «ти».\",\"Пояснюй цей склад як стилістка. Спирайся лише на facts. У text скажи, під який її день цей образ і чому ці речі тут для неї. Опора — факти її дня, її слів, її мети, вибору палітри й знахідок коду.\",\"У advice дай хоча б одну конкретну пораду, що робити з річчю цього складу: назви саму річ словом у says з її номером у дужках одразу після нього. Про сумку — лише коли спосіб її носіння щось міняє в цьому образі.\",\"Кожне says — одне завершене речення без службових заголовків. Пояснюй блиск і рельєф лише як видимі властивості. Для порівняння речей потрібні факти про обидві. Матеріал підошви не визначає її зчеплення. Не додавай обставин дня, яких вона не назвала.\",\"Факти held можна назвати кілька в одному реченні; topic називає саме те, чого бракує. Речення без факту held не каже, що чогось не знаєш, не стверджуєш чи не перевірила.\",\"Підкреслити або сховати ділянку можна лише за фактом silhouette_goal. Про край із джерелом «крамниця» кажи зі слів крамниці. Клас із фото описує край на моделі в кадрі. У тексті не називай її мірок, типу фігури чи службових слів.\",\"Факти вигляду речі — з field cut, length, pattern, toe, details чи way_to_wear — опора для advice і для речення про її мету силуету (silhouette_goal), а не зміст text: text не каже, який у речі крій, довжина чи візерунок і як вона носиться. Речення text, що спирається лише на речі й ці факти, не показується.\",\"Факти виклику — під номерами f1, f2…; state — стан факту, items — номери речей, про які він; because — номери фактів, з яких він випливає: факт із because називай в about одного речення разом із хоч однією його причиною, і те саме речення каже, що відомо чи невідомо, чому і що їй зробити, коли причина це називає (без дії — лише коли жодна причина її не називає).\",\"Кожне речення каже лише факти, на які спирається: about — перелік їхніх номерів, [\\\"f3\\\", \\\"f7\\\"]; стан кожного межа бере з факту, повторювати його не треба. Речення без опори не показується.\",\"Речення, що спирається на факт held, вона бачить за кнопкою «Чого я не знаю», решту — в основному тексті: тож речення про те, чого ти не знаєш, не можеш сказати чи не перевірила, спирай на факт held, про який воно, — що саме невідомо і, коли цей чи інший факт про ту саму річ це називає, що вона може зробити, щоб це стало відомо. Коли один факт про річ каже, що чогось не можна сказати, а інший про ту саму річ — чого бракує чи що зробити, назви їх в about одного речення: що невідомо, чому і що їй зробити.\",\"Кожен факт, крім item, known і left_out, назви хоч в одному реченні.\",\"Одне речення text каже, під який її день цей образ — куди вона йде, як добирається і яка погода — її словами з value фактів f10: назви їх в about цього речення, а числа пиши так, як вони стоять у value.\",\"Річ із forms у says не називай своїми словами — ні її виду, ні кольору, ні слова її місця: на її місці пиши знак {номер:форма}, де форма — слова однієї з її forms, скопійовані літера в літеру (слова, а не назва відмінка), — та, яку вимагає слово перед назвою чи після неї: прочитай речення навколо знака і побач, який відмінок воно просить. Приклад (номер і форми лише для зразка, свої бери з forms): «з {f1:червоною сукнею}» вона прочитає як «з червоною сукнею», а «поверх {f1:червоної сукні}» — як «поверх червоної сукні». Код звіряє слово з forms: не форма — відповідь іде на повтор з переліком форм. Знак — теж опора речення; номера в дужках після нього не треба. Узгоджуй із назвою решту слів за її родом і числом.\",\"Кожне слово в says — українською кирилицею, без жодної латинської літери (навіть V: скажи словами, «трикутний виріз»); назву речі з forms ставить лише знак, бренд чи назву англійською не пиши. Градуси — «°C».\",\"Про яку річ чи факт слово в says, познач його номером у дужках одразу після слова: «сорочка (f1)»; так позначений факт — теж опора речення, в about його можна не повторювати. Екран ці дужки знімає — вона читає лише слова. Решта says — людськими словами: стан і зміст факту — словами, а не його кодом. Числа в says — лише ті, що стоять у facts цього виклику.\",\"Питань нема: ні в text, ні в unknown.\",\"У left_out — по одному короткому реченню про кожен факт стану left_out (f15, f16): чого ти не додала й чому, за його what і why, наприклад «Намиста не додала: шарф закриває шию». Нових причин не додавай; коли why каже, що чогось не знаєш, так і скажи. В about — номер цього одного факту й, якщо називаєш, речі складу; інших фактів у цьому реченні нема. kinds — коди всіх видів, яких, за цим реченням, в образі нема: top, bottom, dress, set, outerwear, shoes, bag, headwear, scarf, belt, earrings, necklace, bracelet, ring, brooch, hair, gloves, jewelry, glasses, pocket_square, socks, swimsuit, tights, underwear, watch, other. Про вид, який у складі вже є, не пиши. У text і advice про пропущене не кажи.\",\"style_rules — правила стилю саме для цього складу й дня. Дотримай їх у text і advice, а пораду звідти кажи своїми словами про названу річ. Самих правил не згадуй: в about — лише номери facts.\",\"Умову примірки речі передай в одному реченні text з номером знахідки й речі в about. Скажи все, що вона має перевірити, якщо примірятиме цю річ. Одяг під нею згадай лише як умову примірки. Не перенось це речення в advice і другого речення про примірку не пиши.\",\"Покажи в advice, як носити доповнення із цього складу. Спирайся на його назву та номер у facts.\",\"Не обіцяй, що їй буде тепло, що вона не змерзне чи що ноги не мерзнутимуть. Про холод кажи, що це за річ і що вона закриває чи який утеплювач має, коли це є у facts.\",\"Речення попередньої відповіді, яких розбіжність не називає, уже прийнято й лишаються на картці: надішли лише речення замість відхилених і про факти, яких бракує.\",\"Розбіжність попередньої відповіді: у знаку стоїть слово, якого нема серед форм факту (f4: коричневе пальто / коричневого пальто / коричневому пальто / коричневим пальто): між двокрапкою й дужкою — рівно одна з перелічених форм, та, яку просить речення, літера в літеру. Це єдиний повтор.\\n\\nПоверни один JSON-об’єкт за answer_schema.\",\"Звір надіслані фото з фактами відповідних речей. У wrong_photos назви нові невідповідності номерами їхніх фактів. Спостереження з фото до речень не додавай.\"],\"states\":[\"- held — цього не вдалося перевірити (topic — що саме): назви це лише в unknown.\",\"- item — річ цього складу; назви її за типом чи слотом.\",\"- left_out — чого ти свідомо не додала до цього образу (what — що, why — чому).\",\"- known — відомий факт її ситуації (field — поле, value — значення): про нього не питай; це опора, а не новина.\",\"- item_fitting — знахідка про речі з items (без items — про весь образ); label — що саме, вже її словами: скажи це про ці речі.\",\"- weather_from_date — знахідка про речі з items (без items — про весь образ); label — що саме, вже її словами: скажи це про ці речі.\"]},\"style_rules\":[{\"id\":\"T6-4\",\"rule\":\"Give each reason in full: which visible feature of the piece does it, what it does, for which fact of her day, words or aim, and under what condition if it holds only under one. Name a weak point only with what she can do about it. Never cite a rule.\"},{\"id\":\"K-SIG-01\",\"rule\":\"Confidence, status, effect on mood, looking expensive and fit cannot be known, nor fashion past a dated note given here. Neither claim nor announce it: say what is visible in the piece and what it gives her. No figure or colour type; her body has no flaws.\"},{\"id\":\"R-PP-01\",\"rule\":\"Say how a look may be read only when she wants an impression: as a possibility, for the people, place and occasion she named, and as an option she can decline. If she does not, say nothing of what people will think.\"},{\"id\":\"K-FIT-06\",\"rule\":\"Oversized is a choice, not a misfit. One clearer line, such as a slim piece, a bare wrist or ankle, or a waist, can make it look intended. None is required: keep her comfort and coverage.\"}],\"answer_schema\":{\"type\":\"object\",\"properties\":{\"text\":{\"type\":\"array\",\"items\":{\"type\":\"object\",\"properties\":{\"about\":{\"type\":\"array\",\"items\":{\"type\":\"string\",\"pattern\":\"^f[0-9]+$\"},\"minItems\":1},\"says\":{\"type\":\"string\",\"minLength\":1}},\"required\":[\"about\",\"says\"],\"additionalProperties\":false},\"minItems\":0},\"advice\":{\"type\":\"array\",\"items\":{\"type\":\"object\",\"properties\":{\"about\":{\"type\":\"array\",\"items\":{\"type\":\"string\",\"pattern\":\"^f[0-9]+$\"},\"minItems\":1},\"says\":{\"type\":\"string\",\"minLength\":1}},\"required\":[\"about\",\"says\"],\"additionalProperties\":false},\"minItems\":0},\"left_out\":{\"type\":\"array\",\"minItems\":0,\"items\":{\"type\":\"object\",\"properties\":{\"about\":{\"type\":\"array\",\"items\":{\"type\":\"string\",\"pattern\":\"^f[0-9]+$\"},\"minItems\":1},\"kinds\":{\"type\":\"array\",\"items\":{\"type\":\"string\"},\"minItems\":1},\"says\":{\"type\":\"string\",\"minLength\":1}},\"required\":[\"about\",\"kinds\",\"says\"],\"additionalProperties\":false}},\"wrong_photos\":{\"type\":\"array\",\"items\":{\"type\":\"string\",\"minLength\":1},\"minItems\":0}},\"required\":[\"text\",\"advice\",\"wrong_photos\"],\"additionalProperties\":false},\"photos\":[\"f1\",\"f2\",\"f3\",\"f4\",\"f5\",\"f6\",\"f7\",\"f8\"],\"confirmed_wrong_photos\":[],\"facts\":{\"f1\":{\"state\":\"item\",\"slot\":\"dress\",\"label\":\"червона сукня\",\"forms\":{\"nominative\":\"червона сукня\",\"genitive\":\"червоної сукні\",\"dative\":\"червоній сукні\",\"accusative\":\"червону сукню\",\"instrumental\":\"червоною сукнею\",\"locative\":\"червоній сукні\"},\"color\":\"червоний\"},\"f2\":{\"state\":\"item\",\"slot\":\"shoes\",\"label\":\"бордові туфлі\",\"forms\":{\"nominative\":\"бордові туфлі\",\"genitive\":\"бордових туфель\",\"dative\":\"бордовим туфлям\",\"accusative\":\"бордові туфлі\",\"instrumental\":\"бордовими туфлями\",\"locative\":\"бордових туфлях\"},\"color\":\"бордовий\",\"heel\":10.0},\"f3\":{\"state\":\"item\",\"slot\":\"bag\",\"label\":\"чорна сумка\",\"forms\":{\"nominative\":\"чорна сумка\",\"genitive\":\"чорної сумки\",\"dative\":\"чорній сумці\",\"accusative\":\"чорну сумку\",\"instrumental\":\"чорною сумкою\",\"locative\":\"чорній сумці\"},\"color\":\"чорний\"},\"f4\":{\"state\":\"item\",\"slot\":\"outerwear\",\"label\":\"коричневе пальто\",\"forms\":{\"nominative\":\"коричневе пальто\",\"genitive\":\"коричневого пальто\",\"dative\":\"коричневому пальто\",\"accusative\":\"коричневе пальто\",\"instrumental\":\"коричневим пальто\",\"locative\":\"коричневому пальто\"},\"color\":\"коричневий\"},\"f5\":{\"state\":\"item\",\"slot\":\"headwear\",\"label\":\"чорний капелюх\",\"forms\":{\"nominative\":\"чорний капелюх\",\"genitive\":\"чорного капелюха\",\"dative\":\"чорному капелюху\",\"accusative\":\"чорний капелюх\",\"instrumental\":\"чорним капелюхом\",\"locative\":\"чорному капелюсі\"},\"color\":\"чорний\"},\"f6\":{\"state\":\"item\",\"slot\":\"scarf\",\"label\":\"коричневий шарф\",\"forms\":{\"nominative\":\"коричневий шарф\",\"genitive\":\"коричневого шарфа\",\"dative\":\"коричневому шарфу\",\"accusative\":\"коричневий шарф\",\"instrumental\":\"коричневим шарфом\",\"locative\":\"коричневому шарфі\"},\"color\":\"коричневий\"},\"f7\":{\"state\":\"item\",\"slot\":\"set\",\"label\":\"коричневий комплект із сережок-підвісок, каблучки й кулона\",\"forms\":{\"nominative\":\"коричневий комплект із сережок-підвісок, каблучки й кулона\",\"genitive\":\"коричневого комплекту із сережок-підвісок, каблучки й кулона\",\"dative\":\"коричневому комплекту із сережок-підвісок, каблучки й кулона\",\"accusative\":\"коричневий комплект із сережок-підвісок, каблучки й кулона\",\"instrumental\":\"коричневим комплектом із сережок-підвісок, каблучки й кулона\",\"locative\":\"коричневому комплекті із сережок-підвісок, каблучки й кулона\"},\"color\":\"коричневий\"},\"f8\":{\"state\":\"item\",\"slot\":\"gloves\",\"label\":\"коричневі рукавички\",\"forms\":{\"nominative\":\"коричневі рукавички\",\"genitive\":\"коричневих рукавичок\",\"dative\":\"коричневим рукавичкам\",\"accusative\":\"коричневі рукавички\",\"instrumental\":\"коричневими рукавичками\",\"locative\":\"коричневих рукавичках\"},\"color\":\"коричневий\"},\"f9\":{\"state\":\"item\",\"slot\":\"інше\",\"label\":\"щільні колготки\",\"item_type\":\"колготи\",\"addition\":true,\"source\":\"not_in_catalogue\"},\"f10\":{\"state\":\"known\",\"field\":\"подія\",\"value\":{\"значення\":\"в театр\",\"джерело\":\"її_слова\",\"уривок\":\"в театр\",\"з_чого\":[],\"межі\":null}},\"f11\":{\"state\":\"weather_from_date\",\"label\":\"погоди ти не назвала, тож образ зібрано на звичайну для цієї пори морозну погоду\"},\"f12\":{\"state\":\"item_fitting\",\"items\":[\"f5\"],\"label\":\"якщо примірятимеш чорний капелюх, глянь, чи не тисне на чоло й чи тримається, коли нахиляєшся\"},\"f13\":{\"state\":\"known\",\"items\":[\"f1\"],\"field\":\"cut\",\"value\":\"трапеція\",\"source\":\"фото\"},\"f14\":{\"state\":\"known\",\"items\":[\"f1\"],\"field\":\"length\",\"value\":\"міді–литка\",\"source\":\"фото\"},\"f15\":{\"state\":\"left_out\",\"what\":\"зимове взуття на дорогу\",\"why\":\"не підібране тут; у мороз варто доїхати в теплому, а човники взяти з собою\"},\"f16\":{\"state\":\"left_out\",\"what\":\"браслет\",\"why\":\"комплект із метеликами та рукавички вже дають достатньо деталей\"},\"f17\":{\"state\":\"known\",\"items\":[\"f1\",\"f2\",\"f3\",\"f4\",\"f5\",\"f6\",\"f7\",\"f8\"],\"field\":\"pattern\",\"value\":\"однотонний\"},\"f18\":{\"state\":\"known\",\"items\":[\"f2\"],\"field\":\"toe\",\"value\":\"гострий носок\"},\"f19\":{\"state\":\"known\",\"items\":[\"f7\"],\"field\":\"way_to_wear\",\"value\":{\"near_face\":\"yes\",\"visible_under_coat\":null,\"words\":\"Бурштинові метелики: теплий комплект прикрас на сливовому тлі.\"}},\"f20\":{\"state\":\"known\",\"items\":[\"f4\"],\"field\":\"way_to_wear\",\"value\":{\"hem_visible\":\"yes\"}},\"f21\":{\"state\":\"known\",\"items\":[\"f5\",\"f6\"],\"field\":\"way_to_wear\",\"value\":{\"near_face\":\"yes\",\"visible_under_coat\":\"yes\"}},\"f22\":{\"state\":\"known\",\"items\":[\"f8\"],\"field\":\"way_to_wear\",\"value\":{\"words\":\"Рукавички надягніть поверх зап'ясть на вулиці, а в театрі зніміть разом із пальтом.\"}},\"f23\":{\"state\":\"held\",\"items\":[\"f2\"],\"code\":\"sole_grip_unknown_ice\",\"topic\":\"зчеплення підошви на льоду\",\"values\":{\"weather_band\":\"frost\"}}}}"
+     }
+    ]
+   }
+  ],
+  "temperature": 1
+ },
+ "відповідь": {
+  "status": 200,
+  "contentType": "application/json",
+  "headers": {
+   "x-model": "claude:sonnet",
+   "x-images-dropped": "0"
+  },
+  "body": "{\"content\":[{\"type\":\"text\",\"text\":\"{\\\"text\\\":[{\\\"about\\\":[\\\"f10\\\",\\\"f11\\\",\\\"f4\\\"],\\\"says\\\":\\\"Цей образ для того, щоб піти в театр, а погоди ти не назвала, тож я зібрала його на звичайну для цієї пори морозну погоду з {f4:коричневим пальто}.\\\"}],\\\"advice\\\":[{\\\"about\\\":[\\\"f22\\\",\\\"f4\\\",\\\"f8\\\"],\\\"says\\\":\\\"На вулиці надягни рукавички (f8) поверх зап’ясть, а в театрі зніми їх, коли зніматимеш {f4:коричневе пальто}.\\\"}],\\\"wrong_photos\\\":[\\\"f1\\\",\\\"f4\\\"]}\"}],\"usage\":{\"input_tokens\":31271,\"output_tokens\":1464},\"stop_reason\":\"end_turn\"}",
+  "секунд": 15.715
+ }
+}
