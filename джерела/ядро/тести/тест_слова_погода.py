@@ -74,6 +74,24 @@ class ТемнеНаСонці(unittest.TestCase):
                 self.assertEqual(слова_правил.позначки(день, self.ОБЛЯГЛЕ), [СОНЦЕ] if діє else [])
 
 
+class ШариТорса(unittest.TestCase):
+    """K-WEA-01: у мороз кардиган — під пальтом, тонкий верх — під теплішим; слово є, лише коли є такий шар."""
+
+    def test_лише_в_мороз_і_лише_коли_такий_шар_є(self):
+        кардиган = _річ("верхній_шар", kind="cardigan", warmth="medium")
+        футболка = _річ("верх", kind="t_shirt", warmth="light", sleeve_length="wrist")
+        пальто = _річ("верхній_шар", kind="coat", warmth="warm")
+        светр = _річ("верх", kind="pullover", warmth="warm")
+        for вид in ("складання", "ремонт"):
+            for смуга in ("frost", "deep_frost"):
+                for річ in (кардиган, футболка):
+                    with self.subTest(вид=вид, смуга=смуга, річ=річ.ід):
+                        self.assertIn("K-WEA-01.layers", _коди(_день(смуга), пальто, светр, річ, вид=вид))
+                self.assertNotIn("K-WEA-01.layers", _коди(_день(смуга), пальто, светр, вид=вид))
+            for смуга in ("cold", "mild"):
+                self.assertNotIn("K-WEA-01.layers", _коди(_день(смуга), пальто, кардиган, футболка, вид=вид))
+
+
 class ШарНіг(unittest.TestCase):
     """K-WEA-07: під штани в мороз — теплі колготки; слово доходить у холод і лише коли є що вкривати ноги."""
 
