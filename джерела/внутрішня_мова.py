@@ -238,6 +238,8 @@ from колір_тон import НАЗВИ_СІМЕЙ as _НАЗВИ_СІМЕЙ
     # м/с код не знає (корінь Е2-смуга-погоди, крок вітру).
     "wind_band": {к: к for к in ("calm", "moderate", "strong")},
     "intent": {к: к for к in _НАМІРИ},
+    # «Не хочу все нове купувати»: ключі ядра — слова, якими картка дня каже це їй.
+    "shopping": {"own_first": "спершу_твої_речі", "new_welcome": "нове_можна"},
     # ── МЕТА — ДВІ ОСІ ─────────────────────
     # `goal` — лише вісь УВАГИ: тихо (conceal) / звично (flatter) / помітно (express), один вибір.
     # `goal_extra` — «що ще важливо», кілька разом: довша лінія (taller; до 15.10 — четверта мета
@@ -480,7 +482,7 @@ def код(поле, ключ_ядра):
 ПОЛЯ_КОДІВ_ЯДРА = {"подія": "occasion", "місце": "place", "частина_дня": "part_of_day", "сонце": "sun", "опади": "precipitation",
                    "день_тижня": "weekday", "рух": "movement", "поверхня": "surface", "місяць": "month",
                    "пора_року": "season", "макіяж": "makeup_level", "схема": "palette_scheme",
-                   "письмовий_код": "dress_code"}
+                   "письмовий_код": "dress_code", "купівля": "shopping"}
 
 
 def код_або_невідомо(поле, ключ_ядра):
@@ -1186,6 +1188,8 @@ def _опис_keep_by():
     # порада без заміни. Змішані коди, з яких розщеплено нові (тут і нижче), — без емітента.
     "warm_socks_and_less_time_outdoors": "the pair is her own choice and stays: warm socks if the pair has room for them, "
                                          "and less time standing outdoors",
+    "dry_ground_and_less_time_outdoors": "the pair may stay: wear it on dry ground and spend little time outdoors, or take "
+                                         "a boot or an ankle boot",
     "dense_tights_or_closed_pair": "the pair may stay: dense tights under it and less time standing outdoors, or a closed "
                                    "pair",
     "waterproof_before_wet_day": "not in this weather untreated: waterproof it beforehand, three times with full "
@@ -2250,7 +2254,7 @@ def _опис_keep_by():
                                       "items for the same place that surely remove it, each already tried in this outfit; "
                                       "taking one is your choice",
     "scheme_accent_colour_absent": "the scheme of the day is neutrals plus an accent, and no visible item of this outfit, "
-                                   "accessories included, carries the accent colour, not even in a print (values: families "
+                                   "accessories included, nor one under the coat carries the accent colour, not even in a print (values: families "
                                    "— the accent colour families of the plan; additions — \"not_checked\" when the outfit also "
                                    "has additions without a colour record, about which this says nothing, else \"none\"). Do "
                                    "not tell her that the outfit has this accent. If the outfit reads well without it, keep "
@@ -2267,10 +2271,11 @@ def _опис_keep_by():
                                    "looks lighter and the dark one darker than each does alone (values: attention — "
                                    "noticeable or quiet, what she wants today). A fact to weigh, nothing to repair",
     "scheme_colour_roles": "how the outfit shares out the accent colour of the day's scheme (values: accent — small: the "
-                           "accent sits only on small items while every visible large item is mainly another colour, so "
-                           "base and accent keep their roles, a support; dominant: every visible large item is mainly the "
-                           "accent colour, so it reads as the base and the outfit has no small accent, a fact to weigh, "
-                           "nothing to repair)",
+                           "accent sits only on small items while every large item is mainly another colour, so "
+                           "base and accent keep their roles, a support; one_large: the accent is the main colour of one "
+                           "large item beside large items of other colours, one deliberate accent, a support; dominant: "
+                           "each of several large items is mainly the accent colour, so it reads as the base and no "
+                           "longer as an accent, a fact to weigh, nothing to repair)",
     "outfit_colour_families_over_three": "the visible colours that are not neutral belong to more than three colour families "
                                          "(values: families — their codes); up to three read as one palette. A soft "
                                          "convention, not a fault: keep it if the mix is meant",
@@ -3942,6 +3947,9 @@ if _спільні:
     "her_pair_cold_in_frost": "she chose this pair herself; in this frost a closed warm boot or ankle boot keeps feet "
                               "warmer, and by its record this pair is open, of another kind or not warm (values: "
                               "weather_band — the day's weather band code)",
+    "low_warm_pair_in_frost": "by its record this pair is warm inside but low: in this frost it suits dry ground and a "
+                              "short time outdoors, after boots and ankle boots (values: weather_band — the day's "
+                              "weather band code)",
     "open_shoe_in_cold": "by its record this pair leaves the toes or the heel open on a cold day (values: weather_band — "
                          "the day's weather band code)",
     "shoes_type_unknown": "the record does not say whether these shoes are a boot or an ankle boot, which a frost day "
