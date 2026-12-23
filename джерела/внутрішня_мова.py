@@ -2715,8 +2715,8 @@ def _опис_keep_by():
                                          "weather_band — the temperature, layers — layers the map asks for"
                                          ")",
     # K-WEA-01 — у мокрий день крамниця прямо заперечує захист кожного наявного верхнього шару.
-    "no_rain_layer_on_rainy_day": "the day has wet precipitation, and the shop explicitly says that each outer layer "
-                                  "in the outfit lacks protection from precipitation (values: precipitation — the "
+    "no_rain_layer_on_rainy_day": "the day has wet precipitation, and no outer layer in the outfit keeps water out: "
+                                  "each of them gets wet by its record (values: precipitation — the "
                                   "precipitation code, outer_moisture — no)",
     "possible_rain_no_rain_layer": "rain is only possible, and no outer layer of the look keeps it off (values: "
                                    "precipitation — the precipitation code)",
