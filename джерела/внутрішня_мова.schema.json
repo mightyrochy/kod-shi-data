@@ -6582,6 +6582,10 @@
           "description": "the pair is her own choice and stays: warm socks if the pair has room for them, and less time standing outdoors"
          },
          {
+          "const": "dry_ground_and_less_time_outdoors",
+          "description": "the pair may stay: wear it on dry ground and spend little time outdoors, or take a boot or an ankle boot"
+         },
+         {
           "const": "dense_tights_or_closed_pair",
           "description": "the pair may stay: dense tights under it and less time standing outdoors, or a closed pair"
          },
@@ -10736,6 +10740,10 @@
          {
           "const": "her_pair_cold_in_frost",
           "description": "she chose this pair herself; in this frost a closed warm boot or ankle boot keeps feet warmer, and by its record this pair is open, of another kind or not warm (values: weather_band — the day's weather band code)"
+         },
+         {
+          "const": "low_warm_pair_in_frost",
+          "description": "by its record this pair is warm inside but low: in this frost it suits dry ground and a short time outdoors, after boots and ankle boots (values: weather_band — the day's weather band code)"
          },
          {
           "const": "open_shoe_in_cold",
