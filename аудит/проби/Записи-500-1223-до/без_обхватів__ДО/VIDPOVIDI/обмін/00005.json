@@ -1,0 +1,28 @@
+{
+ "версія": 1,
+ "запит": {
+  "model": "sonnet",
+  "max_tokens": 4000,
+  "messages": [
+   {
+    "role": "user",
+    "content": [
+     {
+      "type": "text",
+      "text": "{\"task\": {\"role\": \"You are a personal stylist. Put together one outfit for her case.\", \"rules\": [\"Items one per line, garments first, then shoes and accessories: what it is, cut, length, color with its hex code, fabric.\", \"An outer layer only when the weather needs it; in the warm or hot band there is none.\", \"Last, why this outfit works, in 3–4 sentences.\"], \"limits\": [\"Do not name lightness numbers, body measurements or height in numbers, or body-type labels, and do not say you had limits.\", \"The answer is plain text laid out as the rules say, not JSON.\"], \"language\": \"English\", \"answer\": \"OUTFIT_TEXT\", \"input\": [\"\\\"case\\\" — her case: the occasion, where and when, the weather, the dress code, her wishes and refusals — as codes, her own words as quotes; do not take an item that goes against her refusals or her words\", \"\\\"goal_zones\\\" — the body zones she wants to draw the eye away from, with any goal; keep these zones quiet; the rest of the look follows goal\", \"\\\"person\\\" — facts about her from her photo and measurements, without conclusions: colors in hex (one per measurement), sizes in cm\"]}, \"case\": {\"her_day_in_words\": \"It is an ordinary working day at the office. It is frosty outside, minus twelve degrees.\", \"goal\": \"not_said\", \"goal_priorities\": \"not_said\", \"goal_zones\": \"not_said\", \"intent\": [], \"wishes\": \"not_said\", \"refusals\": \"not_said\", \"jewelry\": \"not_said\", \"makeup\": \"not_said\", \"palette_scheme\": \"not_said\", \"named_items\": [], \"day\": {\"occasion\": {\"value\": \"work\", \"source\": \"її_слова\"}, \"role\": {\"value\": \"worker\", \"source\": \"вивела\"}, \"month\": \"unknown\", \"weekday\": \"unknown\", \"weather_band\": {\"value\": \"deep_frost\", \"source\": \"її_слова\"}, \"wind_band\": \"unknown\", \"precipitation\": \"unknown\", \"movement\": \"unknown\", \"walk_min\": \"unknown\", \"surface\": \"unknown\", \"duration_hours\": \"unknown\", \"season\": {\"value\": \"winter\", \"source\": \"дата\"}, \"light\": \"unknown\", \"salt\": \"unknown\", \"dress_code\": \"unknown\", \"weather_band_range\": \"below -8 C\", \"stages\": [{\"place\": \"office\", \"outdoors\": false, \"part_of_day\": \"unknown\", \"source\": \"її_слова\", \"occasion\": \"work\", \"stage\": 0, \"formality_range\": \"neat\", \"formality_branch\": \"business\"}], \"place\": \"office\", \"unknown\": [\"month\", \"weekday\", \"wind_band\", \"precipitation\", \"movement\", \"walk_min\", \"surface\", \"duration_hours\", \"light\", \"salt\", \"dress_code\"]}}, \"person\": {\"skin_hex\": \"#caa38d\", \"hair_hex\": \"#221f1c\", \"eyes_hex\": \"#472911\"}}"
+     }
+    ]
+   }
+  ],
+  "temperature": 1
+ },
+ "відповідь": {
+  "status": 200,
+  "contentType": "application/json",
+  "headers": {
+   "x-model": "claude:sonnet"
+  },
+  "body": "{\"content\":[{\"type\":\"text\",\"text\":\"Base top: a fine-gauge turtleneck, slim but not tight, hip length, worn tucked in, warm ivory (#EFE6D6), merino wool.\\nTrousers: straight-leg tailored trousers with a mid-high waist and a pressed crease, full length, deep charcoal (#33343A), wool flannel, with thin thermal tights underneath for the trip.\\nBlazer: single-breasted, softly structured with notched lapels, hip length, dark chocolate brown (#3F2A20), wool tweed.\\nOuter layer: a long wrap coat with a generous collar, mid-calf length, camel (#B08A62), dense wool, with a quilted insulating lining.\\nShoes for the commute: ankle boots with a low block heel and a grippy rubber sole, snug at the ankle, dark brown (#3B2A22), leather with shearling lining.\\nOffice shoes: pointed-toe loafers, low heel, black-brown (#241C19), smooth leather, carried in a bag and changed into indoors.\\nScarf: a wide, long scarf, deep burgundy (#6B1F2E), cashmere blend.\\nHat: a close-fitting ribbed beanie, dark chocolate (#3F2A20), wool.\\nGloves: wrist-length gloves, dark brown (#3B2A22), leather with a cashmere lining.\\nBag: a structured tote roomy enough for the loafers, cognac (#7A4A2B), leather.\\nEarrings: small polished hoops, gold tone (#C9A45C), metal.\\n\\nThe warm ivory at your neck gives a soft, bright frame against your dark hair and brown eyes, while the chocolate, camel and burgundy echo the warmth in your colouring. The tailored trousers and blazer read neat and businesslike for an ordinary office day. The layers, lined coat, warm boots and accessories protect you in the frost, and you can shed the outer pieces indoors and stay comfortable.\"}],\"usage\":{\"input_tokens\":2191,\"output_tokens\":650},\"stop_reason\":\"end_turn\"}",
+  "секунд": 5.631
+ }
+}
