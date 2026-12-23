@@ -184,7 +184,7 @@ _ТАЛІЯ = усі(_хоче_лінії_талії, _шар(_об_ємне_б�
     # Розмір секцій каже опис речі, який стилістка бачить; напрям стьожки корпус лишає спірним. Вужчі секції стискають
     # наповнювач (K-OUT-17), тож тепло перше.
     Слово("K-OUT-25", "She wants less focus on an area this layer covers: among quilted coats warm enough for the day, narrow "
-          "sections add less volume than big puffy ones. Do not argue from the direction of the stitching.",
+          "sections add less volume than big puffy ones.",
           усі(_просить_менше_об_єму, _шар(lambda р: певно(р, "surface", ("quilted",)))), (СКЛАДАННЯ, РЕМОНТ, ВИБІР)),
     # Межу холоду K-OUT-02 бере з K-OUT-01: у мороз довжину вирішує тепло. М'якшої погоди верхній шар — не пальто.
     Слово("K-OUT-02", "Shorter frame, shorter coat; below-knee suits a tall one, waisted, not belted.",
