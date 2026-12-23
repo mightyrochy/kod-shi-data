@@ -1,0 +1,28 @@
+{
+ "версія": 1,
+ "запит": {
+  "model": "sonnet",
+  "max_tokens": 4000,
+  "messages": [
+   {
+    "role": "user",
+    "content": [
+     {
+      "type": "text",
+      "text": "{\"task\": {\"role\": \"You read the description of an outfit and list its items as data.\", \"rules\": [\"One object per item — garment, shoes, bag, accessory, jewelry — in the order of the description, with its words and hex.\", \"One item carries one thing — of two alternatives list the first; a note in brackets is not an item.\", \"Slot \\\"accessory\\\" is for an item no other slot fits.\", \"\\\"is_outfit\\\" says whether the description is an outfit: no — when in place of items it has a refusal, a question or a note.\", \"\\\"name\\\" is a short name of the item with its colour, as a shop tag would print it, starting with a lowercase letter. It has no possessive word (\\\"your\\\", «ваші»), even when the item is hers.\"], \"limits\": [\"Rely only on the input: do not invent what it does not contain.\", \"The answer is one JSON object following \\\"answer_schema\\\", without explanations and without ```.\"], \"language\": \"Ukrainian\", \"answer\": \"ITEM_LIST\", \"answer_schema\": {\"is_outfit\": \"yes|no\", \"items\": [{\"name\": \"<what the item is>\", \"details\": \"<its cut, length and fabric>\", \"slot\": \"top|bottom|dress|set|outerwear|shoes|bag|scarf|headwear|belt|tights|socks|jewelry|earrings|collar_necklace|necklace|brooch|bracelet|ring|glasses|gloves|watch|swimwear|underwear|accessory\", \"color_hex\": \"<#rrggbb or null>\", \"own\": \"<id from her_items or null>\", \"worn\": \"<true, or false when the description says the outfit goes without it>\"}]}, \"input\": [\"\\\"description\\\" — the outfit description\", \"\\\"her_items\\\" — her own items; an item of the description that is one of them gets its id in \\\"own\\\"\"]}, \"description\": \"Сукня міді з акцентом на талії Celin темна слива: close-fitting round-neck bodice with three-quarter puffed raglan sleeves and a defined waistband, A-line, mid-calf, deep plum, fine textured knit\\n\\nOuter layer: long tailored wrap coat with a soft shawl collar, falling below the dress hem, charcoal grey (#36363A), wool-cashmere blend\\n\\nТуфлі Casadei сині: pointed-toe stiletto pumps with a slim high heel, saturated medium-dark blue, patent leather\\n\\nСумка жіноча Phoenix: compact structured baguette shoulder bag with a flap and gold-tone turn-lock, black, smooth leather\\n\\nTights: semi-sheer, full length, black (#1C1B1D), fine nylon\\n\\nWinter boots for the journey: sleek knee-high boots with a low block heel and grippy sole, worn to the theatre and swapped for the pumps inside, black (#141414), leather with warm lining\\n\\nEarrings: small polished drops, warm gold (#C9A24A), gold-plated metal\\n\\nThe plum knit dress is elegant and comfortable for an evening in your seat, with its soft sleeves and marked waist giving it a festive shape. The blue patent pumps add a rich jewel-tone accent that sits beautifully beside plum, while the black bag keeps the look composed. Gold earrings pick up the bag's clasp, and the long coat and boots carry you through the frost before you change into your pumps.\", \"her_items\": [{\"id\": \"ж-00048@25union.com.ua\", \"name\": \"Сукня міді з акцентом на талії Celin темна слива\"}, {\"id\": \"ж-08697@cultboutique.com.ua\", \"name\": \"Туфлі Casadei сині\"}, {\"id\": \"ж-07776@cultboutique.com.ua\", \"name\": \"Сумка жіноча Phoenix\"}]}"
+     }
+    ]
+   }
+  ],
+  "temperature": 1
+ },
+ "відповідь": {
+  "status": 200,
+  "contentType": "application/json",
+  "headers": {
+   "x-model": "claude:sonnet"
+  },
+  "body": "{\"content\":[{\"type\":\"text\",\"text\":\"{\\\"is_outfit\\\":\\\"yes\\\",\\\"items\\\":[{\\\"name\\\":\\\"сукня міді темна слива\\\",\\\"details\\\":\\\"приталений ліф із круглим вирізом, пишні рукави реглан три чверті, виразний пояс, А-силует, довжина до середини литки, тонкий фактурний трикотаж\\\",\\\"slot\\\":\\\"dress\\\",\\\"color_hex\\\":null,\\\"own\\\":\\\"ж-00048@25union.com.ua\\\",\\\"worn\\\":true},{\\\"name\\\":\\\"пальто на запах графітово-сіре\\\",\\\"details\\\":\\\"довге кроєне пальто на запах із м’яким шалевим коміром, довше за подол сукні, суміш вовни й кашеміру\\\",\\\"slot\\\":\\\"outerwear\\\",\\\"color_hex\\\":\\\"#36363a\\\",\\\"own\\\":null,\\\"worn\\\":true},{\\\"name\\\":\\\"туфлі-шпильки насичено-сині\\\",\\\"details\\\":\\\"гострий носок, тонкий високий підбор-шпилька, лакована шкіра\\\",\\\"slot\\\":\\\"shoes\\\",\\\"color_hex\\\":null,\\\"own\\\":\\\"ж-08697@cultboutique.com.ua\\\",\\\"worn\\\":true},{\\\"name\\\":\\\"сумка-багет чорна\\\",\\\"details\\\":\\\"компактна структурована сумка на плече з клапаном і золотистим поворотним замком, гладка шкіра\\\",\\\"slot\\\":\\\"bag\\\",\\\"color_hex\\\":null,\\\"own\\\":\\\"ж-07776@cultboutique.com.ua\\\",\\\"worn\\\":true},{\\\"name\\\":\\\"колготки чорні напівпрозорі\\\",\\\"details\\\":\\\"напівпрозорі, повної довжини, тонкий нейлон\\\",\\\"slot\\\":\\\"tights\\\",\\\"color_hex\\\":\\\"#1c1b1d\\\",\\\"own\\\":null,\\\"worn\\\":true},{\\\"name\\\":\\\"чоботи зимові чорні\\\",\\\"details\\\":\\\"лаконічні чоботи до коліна на низькому блочному підборі з нековзною підошвою, шкіра з теплою підкладкою; для дороги, у театрі їх змінюють на туфлі\\\",\\\"slot\\\":\\\"shoes\\\",\\\"color_hex\\\":\\\"#141414\\\",\\\"own\\\":null,\\\"worn\\\":true},{\\\"name\\\":\\\"сережки-краплі теплого золота\\\",\\\"details\\\":\\\"маленькі поліровані краплі, метал із золотим покриттям\\\",\\\"slot\\\":\\\"earrings\\\",\\\"color_hex\\\":\\\"#c9a24a\\\",\\\"own\\\":null,\\\"worn\\\":true}]}\"}],\"usage\":{\"input_tokens\":2481,\"output_tokens\":692},\"stop_reason\":\"end_turn\"}",
+  "секунд": 4.747
+ }
+}

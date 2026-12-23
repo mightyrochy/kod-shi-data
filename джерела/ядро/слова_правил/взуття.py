@@ -97,7 +97,7 @@ def _ботильйони_під_спідницею(д, речі):
           "Under cropped trousers the socks show: let them continue the trousers or the shoes in tone.",
           _щиколотку_видно, (СКЛАДАННЯ,)),
     Слово("K-HOS-02-FIX",
-          "An ankle boot cuts a bare leg: before changing the pair, add opaque tights in the boot's own colour.",
+          "An ankle boot cuts a bare leg, but tights join the two: do not change the pair for that.",
           _ботильйони_під_спідницею, (РЕМОНТ,)),
     Слово("т10 §II.2",
           "Hem and shoes are one choice: a clean gap or a clean meeting, no accidental strip. Well above the knee, flats or an "

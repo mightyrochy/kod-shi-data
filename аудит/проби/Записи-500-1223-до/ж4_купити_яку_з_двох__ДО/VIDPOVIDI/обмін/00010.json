@@ -1,0 +1,28 @@
+{
+ "версія": 1,
+ "запит": {
+  "model": "sonnet",
+  "max_tokens": 4000,
+  "messages": [
+   {
+    "role": "user",
+    "content": [
+     {
+      "type": "text",
+      "text": "{\"task\": {\"role\": \"You are a personal stylist. Put together one outfit for her case.\", \"rules\": [\"Items one per line, garments first, then shoes and accessories: what it is, cut, length, color with its hex code, fabric.\", \"An outer layer only when the weather needs it; in the warm or hot band there is none.\", \"Last, why this outfit works, in 3–4 sentences.\"], \"limits\": [\"Do not name lightness numbers, body measurements or height in numbers, or body-type labels, and do not say you had limits.\", \"The answer is plain text laid out as the rules say, not JSON.\"], \"language\": \"English\", \"answer\": \"OUTFIT_TEXT\", \"input\": [\"\\\"case\\\" — her case: the occasion, where and when, the weather, the dress code, her wishes and refusals — as codes, her own words as quotes; do not take an item that goes against her refusals or her words\", \"\\\"goal_zones\\\" — the body zones she wants to draw the eye away from, with any goal; keep these zones quiet; the rest of the look follows goal\", \"\\\"person\\\" — facts about her from her photo and measurements, without conclusions: colors in hex (one per measurement), sizes in cm\", \"\\\"her_items\\\" — her own items; \\\"photo\\\": true — also on the attached photos; they stay in the outfit as they are: build the rest around them, add nothing that takes the place of one of them, give each its own line with its \\\"color_hex\\\" or, when it has none, with no hex\"]}, \"case\": {\"her_day_in_words\": \"She wants looks put together with the black skirt from her photo. They are going to a café.\", \"goal\": \"not_said\", \"goal_priorities\": \"not_said\", \"goal_zones\": \"not_said\", \"intent\": [], \"wishes\": \"not_said\", \"refusals\": \"not_said\", \"jewelry\": \"not_said\", \"makeup\": \"not_said\", \"palette_scheme\": \"not_said\", \"named_items\": [{\"record\": {\"kind\": [\"skirt\"]}, \"name\": \"цією спідницею\", \"shop\": \"unknown\", \"color\": \"black\", \"owned\": \"unknown\", \"source\": \"її_слова\", \"in_every_outfit\": true}], \"day\": {\"occasion\": \"unknown\", \"role\": \"unknown\", \"month\": \"unknown\", \"weekday\": \"unknown\", \"weather_band\": {\"value\": \"frost\", \"source\": \"дата\"}, \"wind_band\": \"unknown\", \"precipitation\": \"unknown\", \"formality\": \"unknown\", \"movement\": \"unknown\", \"walk_min\": \"unknown\", \"surface\": \"unknown\", \"duration_hours\": \"unknown\", \"season\": {\"value\": \"winter\", \"source\": \"дата\"}, \"formality_range\": \"unknown\", \"light\": \"unknown\", \"salt\": \"unknown\", \"dress_code\": \"unknown\", \"weather_band_range\": \"-8 to below 2 C\", \"stages\": [{\"place\": \"cafe\", \"outdoors\": \"unknown\", \"part_of_day\": \"unknown\", \"source\": \"її_слова\"}], \"place\": \"cafe\", \"unknown\": [\"occasion\", \"role\", \"month\", \"weekday\", \"wind_band\", \"precipitation\", \"formality\", \"movement\", \"walk_min\", \"surface\", \"duration_hours\", \"formality_range\", \"light\", \"salt\", \"dress_code\"]}}, \"person\": {\"skin_hex\": \"#573c33\", \"hair_hex\": \"#221f1c\", \"eyes_hex\": \"#472911\", \"height_cm\": 165, \"girths_cm\": {\"shoulders\": 112, \"bust\": 114, \"waist\": 104, \"hips\": 114}}, \"her_items\": [{\"id\": \"її-ф1·2\", \"name\": \"Чорна спідниця-олівець\", \"description\": \"A black, high-waisted pencil skirt with a straight, fitted silhouette that ends just below the knees. It has a clean waistband area and a plain, uncluttered front. The fabric looks matte, opaque and fairly structured.\", \"photo\": false}]}"
+     }
+    ]
+   }
+  ],
+  "temperature": 1
+ },
+ "відповідь": {
+  "status": 200,
+  "contentType": "application/json",
+  "headers": {
+   "x-model": "claude:sonnet"
+  },
+  "body": "{\"content\":[{\"type\":\"text\",\"text\":\"Sweater: fine-gauge turtleneck, gently skimming fit, hip length, worn with a smooth front half-tuck, emerald green #0F6B4F, merino wool\\nSkirt (yours): high-waisted pencil cut, straight and fitted, just below the knee, black, matte structured fabric\\nTights: opaque thermal, full length, black #141414, fleece-lined knit\\nCoat: single-breasted with notched lapels, straight cut, mid-calf length, camel #B8875A, wool-cashmere blend with a warm lining\\nBoots: knee-high, almond toe, low block heel, grippy sole, black #151313, leather with warm lining\\nScarf: long and wide, worn loosely with the ends hanging down the front, warm ivory #EFE6D2, soft wool\\nGloves: wrist length, slim fit, dark chocolate #3B2720, lined leather\\nBag: structured medium shoulder bag, dark chocolate #3B2720, smooth leather\\nEarrings: medium polished hoops, gold #C9A24B, gold-plated metal\\n\\nEmerald, camel and gold bring rich warmth and clear contrast next to your deep skin and dark hair, while ivory adds light near your face. Black tights and tall boots carry the line of your skirt downward, so the lower half looks sleek and stays warm. The long, straight coat frames the outfit and protects you from the frost, and indoors at the café the turtleneck and skirt still look polished on their own.\"}],\"usage\":{\"input_tokens\":2500,\"output_tokens\":840},\"stop_reason\":\"end_turn\"}",
+  "секунд": 7.215
+ }
+}

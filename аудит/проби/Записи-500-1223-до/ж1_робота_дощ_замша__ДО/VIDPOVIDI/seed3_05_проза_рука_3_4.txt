@@ -1,0 +1,21 @@
+── ПРОМПТ (2696 симв.) ──
+{"task": {"role": "You are a personal stylist. Put together one outfit for her case.", "rules": ["Items one per line, garments first, then shoes and accessories: what it is, cut, length, color with its hex code, fabric.", "An outer layer only when the weather needs it; in the warm or hot band there is none.", "Last, why this outfit works, in 3–4 sentences."], "limits": ["Do not name lightness numbers, body measurements or height in numbers, or body-type labels, and do not say you had limits.", "The answer is plain text laid out as the rules say, not JSON."], "language": "English", "answer": "OUTFIT_TEXT", "input": ["\"case\" — her case: the occasion, where and when, the weather, the dress code, her wishes and refusals — as codes, her own words as quotes; do not take an item that goes against her refusals or her words", "\"goal_zones\" — the body zones she wants to draw the eye away from, with any goal; keep these zones quiet; the rest of the look follows goal", "\"person\" — facts about her from her photo and measurements, without conclusions: colors in hex (one per measurement), sizes in cm"]}, "case": {"her_day_in_words": "She is going to work. She is getting there on foot. It will rain all day. Her footwear will be her suede boots.", "goal": "not_said", "goal_priorities": "not_said", "goal_zones": "not_said", "intent": [], "wishes": "not_said", "refusals": "not_said", "jewelry": "not_said", "makeup": "not_said", "palette_scheme": "not_said", "named_items": [{"record": {"kind": ["boots"], "material": ["suede"]}, "name": "замшеві чоботи", "shop": "unknown", "color": "unknown", "owned": true, "source": "її_слова"}], "day": {"occasion": {"value": "work", "source": "її_слова"}, "role": "unknown", "month": "unknown", "weekday": "unknown", "weather_band": {"value": "cool", "source": "форма"}, "wind_band": "unknown", "precipitation": {"value": "rain", "source": "її_слова"}, "formality": {"value": "neat", "source": "вивела"}, "movement": {"value": "walk", "source": "вивела"}, "walk_min": "unknown", "surface": "unknown", "duration_hours": "unknown", "season": {"value": "winter", "source": "дата"}, "formality_range": {"value": "neat", "source": "код", "from": ["formality", "occasion"]}, "light": "unknown", "salt": "unknown", "dress_code": "unknown", "weather_band_range": "10 to below 18 C", "formality_branch": {"value": "business", "source": "вивела"}, "stages": [], "unknown": ["role", "month", "weekday", "wind_band", "walk_min", "surface", "duration_hours", "light", "salt", "dress_code"]}}, "person": {"skin_hex": "#b48e77", "hair_hex": "#c4b3a4", "eyes_hex": "#4a6b4b", "height_cm": 168, "girths_cm": {"shoulders": 98, "bust": 92, "waist": 74, "hips": 99}}}
+
+── ВІДПОВІДЬ (1320 симв., 7.5 с, HTTP 200) ──
+Blouse: relaxed straight-cut blouse with a soft V-neck and long sleeves, hip length, worn tucked in, soft ivory #EDE6D8, matte viscose twill
+
+Trousers: mid-rise straight-leg trousers, ankle length so the hems stay clear of puddles and fall just over the boot tops, deep navy #25324A, water-resistant stretch twill
+
+Jacket: single-breasted, lightly shaped blazer, high-hip length, muted forest green #46604C, wool blend
+
+Raincoat: single-breasted trench with a hood and a tie belt, knee length, warm stone #A8977F, water-repellent cotton blend
+
+Boots: your suede boots in their own color, treated with a water-repellent suede spray before you leave
+
+Bag: structured shoulder bag with a zip top, medium size, dark chocolate #4A332A, water-resistant grained leather
+
+Umbrella: compact windproof umbrella, short folding length, deep navy #25324A, water-repellent polyester
+
+Earrings: small smooth hoops, close to the ear, soft gold #C2A46B, gold-plated metal
+
+The hooded trench and umbrella keep you dry on your walk, while the ankle-length trousers keep wet fabric away from your suede boots. The blazer and blouse give you a neat, businesslike look once your coat is off, with enough warmth for a cool day. Forest green picks up your green eyes, and ivory with warm stone sits softly beside your light hair and complexion.
