@@ -13,7 +13,7 @@ from . import питання_речі, річ, умови_речі
 from .вимоги import місця
 from .договір_розмови import ЗАПИС_ПОСИЛАННЯ
 from .поняття import НЕВІДОМО
-from .річ_таблиці import КОМПЛЕКТ, СПИСКИ
+from .річ_таблиці import ІНШЕ, КОМПЛЕКТ, СПИСКИ
 from .умови_речі import Збіг
 
 # Відповіді, за якими річ видно: їх несе рядок найближчої речі, і ними різняться картки знайденого (`вигляд`).
@@ -23,7 +23,7 @@ _ПРО_ЦЕ = ("вид", "місце")
 ПОЗА_СЛОВНИКОМ = "beyond_record"
 ПАРАМЕТРИ = {
     "record": {**ЗАПИС_ПОСИЛАННЯ,
-               "description": "the item she looks for: вид or місце, and every quality she names that has a key"},
+               "description": "the item she looks for: вид or місце when she names one, and every quality she names that has a key"},
     ПОЗА_СЛОВНИКОМ: {"type": "boolean", "description": "true when she names a type or a quality that no key of the "
                                                        "record says"},
     # Межа ціни — не відповідь запису, а число з її слів: відбирається за ціною картки.
@@ -50,10 +50,10 @@ _ПОПЕРЕДУ = ("max_price", ПОЗА_СЛОВНИКОМ)
 
 def _прочитати_опис(опис):
     """Аргументи `find_item` → (умови виду, решта умов — за питаннями, межа ціни чи None, чи є слово поза словником). Слово
-    поза переліком чи опис без виду й місця — `ValueError`."""
+    поза переліком чи порожній опис — `ValueError`. Виду вона могла й не назвати («щось червоне з шовку»)."""
     запис = опис.get("record") if isinstance(опис, dict) else None
-    if not isinstance(запис, dict) or not any(запис.get(к) for к in _ПРО_ЦЕ):
-        raise ValueError("find_item: record.вид or record.місце is required")
+    if not isinstance(запис, dict) or not запис:
+        raise ValueError("find_item: name at least one key of record")
     for ключ, названі in запис.items():
         if not названі or ключ != умови_речі.СКЛАД and not set(названі) <= set(умови_речі.СЛОВНИК.get(ключ, ())):
             raise ValueError(f"find_item: unsupported value for record.{ключ}")
@@ -96,10 +96,10 @@ def знайти(каталог, опис):
         if де and р.get("слот") not in (None, НЕВІДОМО, *де):
             continue
         запис = річ.читати(р).запис
-        if запис is None or умови_речі.звірити(запис, про_це) < Збіг.МЕЖА:
+        if запис is None or про_це and умови_речі.звірити(запис, про_це) < Збіг.МЕЖА:
             без_коду["вид"] += запис is None
             continue
-        if КОМПЛЕКТ in запис.місця and not комплект:
+        if КОМПЛЕКТ in запис.місця and про_це and not комплект:  # просила спідницю, а не костюм із нею
             continue
         стан = {ключ: _КОШТУЄ[умови_речі.звірити(запис, умови)] for ключ, умови in ознаки.items()}
         ціна = _ціна(р)
@@ -130,7 +130,7 @@ def _слова(запис, ключ):
     for ч in запис.речі or (запис,):
         носії = ч.списки.get(опис["питання"], ()) if опис["питання"] in СПИСКИ else None
         for в in [ч[ключ]] if носії is None else [п[опис["частина"]] for п in носії]:
-            вихід += в.слова if в.знаємо else ()
+            вихід += [с for с in в.слова if с != ІНШЕ] if в.знаємо else ()
     return tuple(dict.fromkeys(вихід))
 
 
