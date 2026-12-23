@@ -450,6 +450,20 @@ class ХодаРічЧиТримає(unittest.TestCase):
             with self.subTest(річ[0]):
                 self.assertEqual(self._вирок(річ), причина)
 
+    def test_вузький_крок_який_вона_просила_не_ціна(self):
+        from dataclasses import replace
+
+        from ядро import під_день, правила_речі
+        from ядро.поняття import Факт, Ситуація
+
+        день = під_день.день(Ситуація(1, {"пішки_хв": Факт(40, "форма")}))
+        for крок, причина in (("вузький", None), ("вільний", "short_step_on_walk")):
+            with self.subTest(крок):
+                прохання = {"source": "wishes", "her_wish": {"вид": ("спідниця",), "крок": (крок,)}}
+                вирок = dict(правила_речі.ПРАВИЛА)["K-END-01"](self._річ(self.СПІДНИЦЯ),
+                                                               replace(день, бажання=(прохання,)))
+                self.assertEqual(вирок and вирок[1], причина)
+
     def test_жвавий_рух_і_танець_судять_інші_правила(self):
         for рух, пара in (("walk_a_lot", "may_slip_on_walk"), ("sport", "may_slip_on_walk"), ("dance", None)):
             with self.subTest(рух):

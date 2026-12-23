@@ -4,10 +4,10 @@ import json
 from unittest import TestCase
 from unittest.mock import patch
 
-from ядро import знання, картка_речі, під_день, протокол, ситуація as ч1, фото_покупки
+from ядро import знання, під_день, протокол, ситуація as ч1, фото_покупки
 from ядро.поняття import НЕВІДОМО
 from ядро.тести import обвязка, ситуації
-from ядро.тести.картки import відповідь
+from ядро.тести.картки import відповідь, давня_покупка
 from ядро.тести.тест_н2 import _запис
 from ядро.тести.тест_н3 import _складач
 
@@ -23,15 +23,14 @@ from ядро.тести.тест_н3 import _складач
 
 
 def _речі():
-    def річ(ід, кадр, назва, опис, тип, **картка):
-        коди = картка_речі.прочитати({"items": [відповідь("top", тип, "beige", **картка)]})
-        return фото_покупки.готова({"id": ід, "name": назва, "photos": [кадр], "description": опис}, коди)
+    def річ(кадр, назва, опис, тип, **картка):
+        return давня_покупка(назва, [кадр], відповідь("top", тип, "beige", **картка), опис)
 
     return фото_покупки.речі([
-        річ("1", "ф1", "Бежева блуза з квадратним вирізом", "A beige crepe blouse with a square neckline.", "blouse",
+        річ("ф1", "Бежева блуза з квадратним вирізом", "A beige crepe blouse with a square neckline.", "blouse",
             neckline_shape="square", sleeve_length="wrist", fit="relaxed", dressiness=["neat", "smart"],
             purpose=["office"]),
-        річ("2", "ф2", "Бежевий топ із халтером", "A beige sleeveless satin halter top.", "top",
+        річ("ф2", "Бежевий топ із халтером", "A beige sleeveless satin halter top.", "top",
             neckline_shape="halter", sleeve_length="sleeveless", dressiness=["smart"], purpose=["evening"])], КАДРИ)["речі"]
 
 

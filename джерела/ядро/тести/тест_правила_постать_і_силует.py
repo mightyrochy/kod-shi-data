@@ -200,7 +200,7 @@ class УПулі(unittest.TestCase):
         """Порівнює ід реальних речей у пулі після плитки мети й після її прямого прохання."""
         випадки = (
             ("hips", "ж-03179@vilni.store", "ж-05067@wearme.ua", "hem_at_widest_point_of_goal_zone",
-             {"вид": ["накидка"], "склад": ["wool"]}, "вовняне пончо", "vilni.store"),
+             {"вид": ["накидка"], "склад": ["вовна"]}, "вовняне пончо", "vilni.store"),
             ("legs", "ж-00017@gepur.com", "ж-05559@ricamare.com.ua", "hem_at_widest_point_of_goal_zone",
              {"вид": ["сукня"], "край": ["найширше місце литки"]}, "сукню міді", "gepur.com"),
             ("bust", "ж-16545@wearme.ua", "ж-13893@wearme.ua", "neckline_edge_at_widest_point_of_goal_zone",
