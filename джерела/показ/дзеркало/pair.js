@@ -253,7 +253,9 @@ window.createMirrorPair = function(R) {
     if(target.hidden)return;
     const fitted=photoURL(кадрПоказуП(c)),pieces=речіДляПоказуП(c),key=cardKey(П,i);
     const кадрРечі=p=>кадриРечі(p).find(photoURL);
-    const tiles=pieces.map((p,j)=>'<button type="button" data-ux="pair-piece" data-value="'+i+'|'+j+'" aria-label="'+e(p.назва||'Річ')+'">'+(безФото(p)?'':'<div>'+pieceImage(j)+'</div>')+'<span>'+e(p.назва||'Річ')+'</span>'+(безФото(p)?деталіРечі(p,'span','підказка'):'')+'</button>').join('');
+    // Та сама умова, що в «твоя річ» картки (`картка.js`): «річ з фото», яка не її, підпису не дістає.
+    const її=p=>p.власна&&p.чия==='моя';
+    const tiles=pieces.map((p,j)=>'<button type="button" data-ux="pair-piece" data-value="'+i+'|'+j+'" aria-label="'+e((p.назва||'Річ')+(її(p)?', твоя':''))+'">'+(безФото(p)?'':'<div>'+pieceImage(j)+'</div>')+'<span>'+e(p.назва||'Річ')+'</span>'+(її(p)?'<small>твоя</small>':'')+(безФото(p)?деталіРечі(p,'span','підказка'):'')+'</button>').join('');
     const fitState=показПриміркиП(i);
     const fitting=fitState.іде||(freshLooks()&&!fitted&&awaitsFitting(c,i));
     if(fitting)buildingCards.add(c);
