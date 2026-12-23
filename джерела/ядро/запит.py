@@ -16,6 +16,7 @@ from .мета_дня import ДЖЕРЕЛО_ДРОТОМ
 from . import (виразність, види_доповнень, відомі_пари, додатки, задуми, знання, придатність, пропущене, розбір, силует,
                слова_правил)
 from . import назва_з_запису
+from .запис import лицьові_тканини
 from .драбина import ДРАБИНА, один_щабель, щабель_смуги
 from .поняття import Факт, Запит, Збій, НЕВІДОМО, НЕ_КАЗАЛА, НЕ_ПЕВНИЙ
 from .картка import ЇЇ_ВИБІР, ПОЛЯ_ДНЯ, РУКА_ФОТО, значення_для_картки, слова_дня
@@ -854,13 +855,18 @@ def _число(значення):
 
 
 def _волокна(пункти):
-    """Волокна за частинами речі: верх без підпису, решта — з назвою частини; частка й частина — де відомі."""
+    """Волокна за частинами речі: верх без підпису, решта — з назвою частини; частка й частина — де відомі. Друга й
+    дальші тканини верху — окремо від головної."""
     частини = {}
-    for п in пункти if isinstance(пункти, (list, tuple)) else ():
+    пункти = пункти if isinstance(пункти, (list, tuple)) else ()
+    інші = [п for тканина in лицьові_тканини(пункти)[1:] for п in тканина]
+    for п in пункти:
         if not isinstance(п, dict) or not isinstance(п.get("fiber"), str) or п["fiber"] == НЕВІДОМО:
             continue
         частка, частина = (None if п.get(к) in (None, НЕВІДОМО) or isinstance(п[к], dict) else п[к]
                            for к in ("share", "part"))
+        if any(п is і for і in інші):
+            частина = "other fabric"
         частини.setdefault(частина or "part not stated", []).append(
             п["fiber"] if частка is None else f"{_число(частка)}% {п['fiber']}")
     верх = частини.pop("shell", None)
@@ -2155,6 +2161,20 @@ def запит_розмови(ситуація, репліки, *, модель=
             "enough, does it suit her), request judge_item with look_items; about rain or cold with no item named — the "
             "outerwear and the shoes. changed marks the look she last changed herself: when she names no look, «те, що ми "
             "вибрали» is that one — request its items only.")
+    if результат is None and переліки.keys() & {"looks_on_screen", "last_looks"}:
+        # Погоди вона не назвала — образи складено на звичайну для дати (`Ситуація.смуга_погоди_дня`). Без неї модель на
+        # «буде холодно» записувала «холодно» поверх морозу й казала, що образи складено без цієї погоди.
+        погода = ситуація.смуга_погоди_дня
+        звичайна = погода is not ситуація.сказала["смуга_погоди"] and погода.значення != НЕВІДОМО and під_день.надворі(ситуація)
+        if звичайна:
+            тіло["usual_weather"] = _значення(погода.значення)
+        правила.append(
+            ("She has not named the weather, so the looks are put together for usual_weather, the band usual for her date. "
+             if звичайна else "")
+            + f"When {'usual_weather' if звичайна else 'the recorded weather_band'} already covers her general word (it is "
+              "frost and she says it will be cold; it is hot and she says it will be warm), she repeats it: weather_band stays "
+              "null, and the looks already count that weather. A temperature, or words that it will be milder or colder than "
+              "that, is a new value.")
     if (результат or {}).get("tool") == "judge_item" and any(р.get("in_looks") for р in результат.get("items") or ()):
         правила.append(
             "in_looks of an item is the number of the look it belongs to, the same as look in the lists. Speak of the look with "
