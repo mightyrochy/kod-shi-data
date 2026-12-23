@@ -6,7 +6,7 @@ import sys
 from functools import lru_cache
 from pathlib import Path
 
-from . import місце_речі, запис
+from . import записи_таблиці, місце_речі, запис
 
 ФАЙЛ = Path(__file__).resolve().parents[1] / "каталог_записи_речей_v2.jsonl.gz"
 ФІД_ВАНТАЖУ = Path("каталог_brief.xml")
@@ -369,6 +369,8 @@ def вкласти(каталог, джерело=None):
             вихід.append(рядок)
             continue
         ід, факти = рядок.get("id"), рядок.get("факти_крамниці")
+        if джерело is None and (новий := записи_таблиці.записи().get(ід)):
+            рядок = записи_таблиці.вкласти(рядок, новий)
         if факти is not None:
             рядок = {к: в for к, в in рядок.items() if к != "факти_крамниці"}
         запис_речі = decode(рядок.get("мітки_речі") or за_ід.get(ід))
