@@ -66,7 +66,7 @@ class КрайНаЗоніУХолод(TestCase):
     @staticmethod
     def _заяви(смуга, зони=("hips",), вдягнено=None, носіння=(), warmth="warm"):
         пальто = _одяг("п", "верхній_шар", kind="coat", warmth=warmth, length="hip", sleeve_length="wrist",
-                       front_closure="single_breasted")
+                       front_closure="single_breasted", рядки="край найширше місце стегон")
         штани = _одяг("ш", "низ", kind="trousers", length="ankle", warmth="warm")
         день = Ситуація(1, {"смуга_погоди": Факт(смуга, "форма"), "мета_зони": Факт(зони, "форма")})
         носіння = (*носіння, *({"item": н, **в} for н, в in (вдягнено or {}).items()))
