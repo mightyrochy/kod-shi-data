@@ -1,0 +1,28 @@
+{
+ "версія": 1,
+ "запит": {
+  "model": "sonnet",
+  "max_tokens": 4000,
+  "messages": [
+   {
+    "role": "user",
+    "content": [
+     {
+      "type": "text",
+      "text": "{\"task\": {\"role\": \"You are a personal stylist. Put together one outfit for her case.\", \"rules\": [\"Items one per line, garments first, then shoes and accessories: what it is, cut, length, color with its hex code, fabric.\", \"An outer layer only when the weather needs it; in the warm or hot band there is none.\", \"Last, why this outfit works, in 3–4 sentences.\"], \"limits\": [\"Do not name lightness numbers, body measurements or height in numbers, or body-type labels, and do not say you had limits.\", \"The answer is plain text laid out as the rules say, not JSON.\"], \"language\": \"English\", \"answer\": \"OUTFIT_TEXT\", \"input\": [\"\\\"case\\\" — her case: the occasion, where and when, the weather, the dress code, her wishes and refusals — as codes, her own words as quotes; do not take an item that goes against her refusals or her words\", \"\\\"goal_zones\\\" — the body zones she wants to draw the eye away from, with any goal; keep these zones quiet; the rest of the look follows goal\", \"\\\"person\\\" — facts about her from her photo and measurements, without conclusions: colors in hex (one per measurement), sizes in cm\"]}, \"case\": {\"her_day_in_words\": \"She is going to work at the office. She is walking there for 20 minutes. It is minus eight outside. It is snowing.\", \"goal\": \"not_said\", \"goal_priorities\": \"not_said\", \"goal_zones\": \"not_said\", \"intent\": [], \"wishes\": \"not_said\", \"refusals\": \"not_said\", \"jewelry\": \"not_said\", \"makeup\": \"not_said\", \"palette_scheme\": \"not_said\", \"named_items\": [], \"day\": {\"occasion\": {\"value\": \"work\", \"source\": \"її_слова\"}, \"role\": {\"value\": \"worker\", \"source\": \"вивела\"}, \"month\": \"unknown\", \"weekday\": \"unknown\", \"weather_band\": {\"value\": \"frost\", \"source\": \"її_слова\"}, \"wind_band\": \"unknown\", \"precipitation\": {\"value\": \"snow\", \"source\": \"її_слова\"}, \"movement\": {\"value\": \"walk\", \"source\": \"вивела\"}, \"walk_min\": {\"value\": 20, \"source\": \"її_слова\"}, \"surface\": \"unknown\", \"duration_hours\": \"unknown\", \"season\": {\"value\": \"winter\", \"source\": \"дата\"}, \"light\": \"unknown\", \"salt\": {\"value\": true, \"source\": \"код\", \"from\": [\"weather_band\", \"precipitation\"]}, \"dress_code\": \"unknown\", \"weather_band_range\": \"-8 to below 2 C\", \"stages\": [{\"place\": \"office\", \"outdoors\": \"unknown\", \"part_of_day\": \"unknown\", \"source\": \"її_слова\", \"occasion\": \"work\", \"stage\": 0, \"formality_range\": \"neat\", \"formality_branch\": \"business\"}], \"place\": \"office\", \"unknown\": [\"month\", \"weekday\", \"wind_band\", \"surface\", \"duration_hours\", \"light\", \"dress_code\"]}}, \"person\": {\"skin_hex\": \"#caa38d\", \"hair_hex\": \"#221f1c\", \"eyes_hex\": \"#5d6088\", \"height_cm\": 168, \"girths_cm\": {\"shoulders\": 98, \"bust\": 92, \"waist\": 74, \"hips\": 99}}}"
+     }
+    ]
+   }
+  ],
+  "temperature": 1
+ },
+ "відповідь": {
+  "status": 200,
+  "contentType": "application/json",
+  "headers": {
+   "x-model": "claude:sonnet"
+  },
+  "body": "{\"content\":[{\"type\":\"text\",\"text\":\"Coat: straight, slightly relaxed insulated wool coat with a hood and stand collar, mid-calf length, deep navy #1f2a44, water-repellent wool blend with down-fill lining\\nKnit: fine-gauge turtleneck, softly fitted, hip length, worn tucked in, dusty periwinkle #7b7fa6, merino wool\\nBlazer: single-breasted, lightly shaped at the waist, hip length, charcoal #36393f, wool flannel\\nTrousers: mid-rise straight leg with a pressed crease, full length ending just above the heel, charcoal #36393f, wool flannel\\nBase layer: close-fitting thermal leggings under the trousers, ankle length, black #17171a, merino wool\\nBoots: lace-up ankle boots with a rounded toe, low block heel and deep-tread rubber sole, black #17171a, waterproof leather with warm lining\\nSocks: mid-calf, charcoal #36393f, merino wool\\nScarf: long rectangular scarf, chest length when wrapped, soft ivory #e8e2d6, wool and cashmere\\nGloves: close-fitting, wrist length with a longer cuff, black #17171a, leather with cashmere lining\\nBag: structured shoulder tote with a zip top, medium size, dark espresso #2e211d, water-resistant grained leather\\nOffice shoes, carried in the bag: pointed-toe loafers, low heel, black #17171a, smooth leather\\n\\nThis outfit keeps you warm and dry on a snowy walk, with a long hooded coat, merino layers and boots that grip and can handle salted pavements. At the office, the charcoal blazer and trousers make a neat, businesslike suit once you change into your loafers. The periwinkle turtleneck picks up the blue of your eyes, while the ivory scarf brings light to your face against the navy coat. The long, clean lines and calm colors keep everything polished even over warm layers.\"}],\"usage\":{\"input_tokens\":2300,\"output_tokens\":647},\"stop_reason\":\"end_turn\"}",
+  "секунд": 5.543
+ }
+}

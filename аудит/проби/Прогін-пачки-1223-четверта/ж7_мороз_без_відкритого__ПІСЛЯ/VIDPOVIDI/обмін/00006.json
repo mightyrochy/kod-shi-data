@@ -1,0 +1,28 @@
+{
+ "версія": 1,
+ "запит": {
+  "model": "sonnet",
+  "max_tokens": 4000,
+  "messages": [
+   {
+    "role": "user",
+    "content": [
+     {
+      "type": "text",
+      "text": "{\"task\": {\"role\": \"You are a personal stylist. Put together one outfit for her case.\", \"rules\": [\"Items one per line, garments first, then shoes and accessories: what it is, cut, length, color with its hex code, fabric.\", \"An outer layer only when the weather needs it; in the warm or hot band there is none.\", \"Last, why this outfit works, in 3–4 sentences.\"], \"limits\": [\"Do not name lightness numbers, body measurements or height in numbers, or body-type labels, and do not say you had limits.\", \"The answer is plain text laid out as the rules say, not JSON.\"], \"language\": \"English\", \"answer\": \"OUTFIT_TEXT\", \"input\": [\"\\\"case\\\" — her case: the occasion, where and when, the weather, the dress code, her wishes and refusals — as codes, her own words as quotes; do not take an item that goes against her refusals or her words\", \"\\\"goal_zones\\\" — the body zones she wants to draw the eye away from, with any goal; keep these zones quiet; the rest of the look follows goal\"]}, \"case\": {\"her_day_in_words\": \"She is going to the office for work. She is going there on foot. It is minus fifteen outside. It is snowing. She needs a warm, covered-up look. She wants the look to include winter boots and a coat.\", \"goal\": \"not_said\", \"goal_priorities\": \"not_said\", \"goal_zones\": \"not_said\", \"intent\": [], \"wishes\": \"not_said\", \"refusals\": \"not_said\", \"jewelry\": \"not_said\", \"makeup\": \"not_said\", \"palette_scheme\": \"not_said\", \"named_items\": [{\"record\": {\"kind\": [\"boots\"]}, \"name\": \"зимовими чоботами\", \"shop\": \"unknown\", \"color\": \"unknown\", \"owned\": false, \"source\": \"її_слова\"}, {\"record\": {\"kind\": [\"coat\"]}, \"name\": \"пальтом\", \"shop\": \"unknown\", \"color\": \"unknown\", \"owned\": false, \"source\": \"її_слова\"}], \"day\": {\"occasion\": {\"value\": \"work\", \"source\": \"її_слова\"}, \"role\": \"unknown\", \"month\": \"unknown\", \"weekday\": \"unknown\", \"weather_band\": {\"value\": \"deep_frost\", \"source\": \"її_слова\"}, \"wind_band\": \"unknown\", \"precipitation\": {\"value\": \"snow\", \"source\": \"її_слова\"}, \"movement\": {\"value\": \"walk\", \"source\": \"вивела\"}, \"walk_min\": \"unknown\", \"surface\": \"unknown\", \"duration_hours\": \"unknown\", \"season\": {\"value\": \"winter\", \"source\": \"дата\"}, \"light\": \"unknown\", \"salt\": \"unknown\", \"dress_code\": \"unknown\", \"weather_band_range\": \"below -8 C\", \"stages\": [{\"place\": \"office\", \"outdoors\": \"unknown\", \"part_of_day\": \"unknown\", \"source\": \"її_слова\", \"occasion\": \"work\", \"stage\": 0, \"formality_range\": \"neat\", \"formality_branch\": \"business\"}], \"place\": \"office\", \"unknown\": [\"role\", \"month\", \"weekday\", \"wind_band\", \"walk_min\", \"surface\", \"duration_hours\", \"light\", \"salt\", \"dress_code\"]}}}"
+     }
+    ]
+   }
+  ],
+  "temperature": 1
+ },
+ "відповідь": {
+  "status": 200,
+  "contentType": "application/json",
+  "headers": {
+   "x-model": "claude:sonnet"
+  },
+  "body": "{\"content\":[{\"type\":\"text\",\"text\":\"Turtleneck sweater, slim fit with a high folded collar, hip length, warm ivory (#EFE6D8), fine merino wool\\nBlazer, softly tailored single-breasted cut, hip length, deep navy (#1F2A44), wool flannel\\nTrousers, straight leg with a mid rise and pressed crease, full length, deep navy (#1F2A44), heavyweight wool flannel\\nThermal leggings worn under the trousers, close fit, ankle length, black (#141414), merino wool jersey\\nCoat, straight roomy cut with a high collar, hood and two-way front zip, mid-calf length, dark camel (#8C6A45), water-repellent wool blend with insulated quilted lining\\nWinter boots, round toe with a low block heel and deep-tread non-slip sole, mid-calf height, dark chocolate (#3B2A22), waterproof leather with shearling lining\\nSocks, ribbed, mid-calf length, charcoal (#3A3A3C), thick merino wool\\nHat, close-fitting beanie with a turned-up cuff that covers the ears, dark chocolate (#3B2A22), cashmere blend\\nScarf, wide rectangle wrapped twice, long, muted burgundy (#6E2B34), brushed wool\\nGloves, fitted with a long cuff that tucks under the sleeves, wrist-covering length, dark chocolate (#3B2A22), leather with cashmere lining\\nBag, structured zip-top shoulder tote, medium size, dark chocolate (#3B2A22), water-resistant grained leather\\n\\nThe long insulated coat, thermal layer and covered neck, head and hands keep you warm on a snowy walk in hard frost. Waterproof boots with a deep tread give you a steadier step on snow. At the office, you can take off your outerwear and be left in a neat navy suit with a soft ivory turtleneck that looks polished and still feels warm. Camel, chocolate and burgundy add warmth to the navy and tie the whole look together.\"}],\"usage\":{\"input_tokens\":2269,\"output_tokens\":836},\"stop_reason\":\"end_turn\"}",
+  "секунд": 7.134
+ }
+}
