@@ -1,0 +1,128 @@
+{
+ "версія": 1,
+ "запит": {
+  "model": "sonnet",
+  "max_tokens": 4000,
+  "messages": [
+   {
+    "role": "user",
+    "content": [
+     {
+      "type": "text",
+      "text": "Catalogue photo for item f2:"
+     },
+     {
+      "type": "image",
+      "source": {
+       "type": "url",
+       "url": "https://www.sunwin-store.com/wp-content/uploads/2026/08/2859_chocolate_1.webp"
+      }
+     },
+     {
+      "type": "text",
+      "text": "Catalogue photo for item f3:"
+     },
+     {
+      "type": "image",
+      "source": {
+       "type": "url",
+       "url": "https://yulashop.com.ua/content/images/5/1254x1254l80bl0/zhinoche-palto-pidzhak-blazer-80-virgin-wool-yula-11428292880496.webp"
+      }
+     },
+     {
+      "type": "text",
+      "text": "Catalogue photo for item f4:"
+     },
+     {
+      "type": "image",
+      "source": {
+       "type": "url",
+       "url": "https://dolcedonna.com.ua/image/cache/catalog/products/3913/1-1000x1500.webp"
+      }
+     },
+     {
+      "type": "text",
+      "text": "Catalogue photo for item f5:"
+     },
+     {
+      "type": "image",
+      "source": {
+       "type": "url",
+       "url": "https://www.miraton.ua/upload/webp_cache/1740x2280q90-000221057_1_.webp"
+      }
+     },
+     {
+      "type": "text",
+      "text": "Catalogue photo for item f6:"
+     },
+     {
+      "type": "image",
+      "source": {
+       "type": "url",
+       "url": "https://favoriteshoes.com.ua/upload/catalog/25300/25298/s_eff46dbd-9b01-11f1-8e8e-04d4c4497b92_eff46dbf-9b01-11f1-8e8e-04d4c4497b92.jpeg"
+      }
+     },
+     {
+      "type": "text",
+      "text": "Catalogue photo for item f7:"
+     },
+     {
+      "type": "image",
+      "source": {
+       "type": "url",
+       "url": "https://cdn.shopify.com/s/files/1/0635/3138/5029/files/275_11zon_c4bbc571-427c-460d-8eca-a103c4e9c951.webp?v=1739447660"
+      }
+     },
+     {
+      "type": "text",
+      "text": "Catalogue photo for item f8:"
+     },
+     {
+      "type": "image",
+      "source": {
+       "type": "url",
+       "url": "https://diadia.ua/image/cachewebp/catalog/2025-10/27-10/D15920004_1-750x1000.webp"
+      }
+     },
+     {
+      "type": "text",
+      "text": "Catalogue photo for item f9:"
+     },
+     {
+      "type": "image",
+      "source": {
+       "type": "url",
+       "url": "https://images.theoriginals.com.ua/cache/catalog/product_photo/87384/kozhanye-perchatki-s-mehom-1-700x500.jpg"
+      }
+     },
+     {
+      "type": "text",
+      "text": "Catalogue photo for item f10:"
+     },
+     {
+      "type": "image",
+      "source": {
+       "type": "url",
+       "url": "https://www.miraton.ua/upload/iblock/176/aisbmea0ujum2lfau8mfy5s3tns100lo/000213411_1_.resize1.jpg"
+      }
+     },
+     {
+      "type": "text",
+      "text": "{\"task\":{\"role\":\"Ти стилістка Люстерка.\",\"rules\":[\"Пиши українською, від першої особи, звертайся на «ти».\",\"Пояснюй цей склад як стилістка. Спирайся лише на facts. У text скажи, під який її день цей образ і чому ці речі тут для неї. Опора — факти її дня, її слів, її мети, вибору палітри й знахідок коду.\",\"У advice дай хоча б одну конкретну пораду, що робити з річчю цього складу: назви саму річ словом у says з її номером у дужках одразу після нього. Про сумку — лише коли спосіб її носіння щось міняє в цьому образі.\",\"Кожне says — одне завершене речення без службових заголовків. Пояснюй блиск і рельєф лише як видимі властивості. Для порівняння речей потрібні факти про обидві. Матеріал підошви не визначає її зчеплення. Не додавай обставин дня, яких вона не назвала.\",\"Факти held можна назвати кілька в одному реченні; topic називає саме те, чого бракує. Речення без факту held не каже, що чогось не знаєш, не стверджуєш чи не перевірила.\",\"Підкреслити або сховати ділянку можна лише за фактом silhouette_goal. Про край із джерелом «крамниця» кажи зі слів крамниці. Клас із фото описує край на моделі в кадрі. У тексті не називай її мірок, типу фігури чи службових слів.\",\"Факти вигляду речі — з field cut, length, pattern, toe, details чи way_to_wear — опора для advice і для речення про її мету силуету (silhouette_goal), а не зміст text: text не каже, який у речі крій, довжина чи візерунок і як вона носиться. Речення text, що спирається лише на речі й ці факти, не показується.\",\"Факти виклику — під номерами f1, f2…; state — стан факту, items — номери речей, про які він; because — номери фактів, з яких він випливає: факт із because називай в about одного речення разом із хоч однією його причиною, і те саме речення каже, що відомо чи невідомо, чому і що їй зробити, коли причина це називає (без дії — лише коли жодна причина її не називає).\",\"Кожне речення каже лише факти, на які спирається: about — перелік їхніх номерів, [\\\"f3\\\", \\\"f7\\\"]; стан кожного межа бере з факту, повторювати його не треба. Речення без опори не показується.\",\"Речення, що спирається на факт held, вона бачить за кнопкою «Чого я не знаю», решту — в основному тексті: тож речення про те, чого ти не знаєш, не можеш сказати чи не перевірила, спирай на факт held, про який воно, — що саме невідомо і, коли цей чи інший факт про ту саму річ це називає, що вона може зробити, щоб це стало відомо. Коли один факт про річ каже, що чогось не можна сказати, а інший про ту саму річ — чого бракує чи що зробити, назви їх в about одного речення: що невідомо, чому і що їй зробити.\",\"Кожен факт, крім item, known і left_out, назви хоч в одному реченні. Її власну річ (f1) назви в text тим, що про неї відомо з фактів.\",\"Одне речення text каже, під який її день цей образ — куди вона йде, як добирається і яка погода — її словами з value фактів f12: назви їх в about цього речення, а числа пиши так, як вони стоять у value.\",\"Річ із forms у says не називай своїми словами — ні її виду, ні кольору, ні слова її місця: на її місці пиши знак {номер:форма}, де форма — слова однієї з її forms, скопійовані літера в літеру (слова, а не назва відмінка), — та, яку вимагає слово перед назвою чи після неї: прочитай речення навколо знака і побач, який відмінок воно просить. Приклад (номер і форми лише для зразка, свої бери з forms): «з {f1:чорною спідницею}» вона прочитає як «з чорною спідницею», а «поверх {f1:чорної спідниці}» — як «поверх чорної спідниці». Код звіряє слово з forms: не форма — відповідь іде на повтор з переліком форм. Знак — теж опора речення; номера в дужках після нього не треба. Узгоджуй із назвою решту слів за її родом і числом.\",\"Кожне слово в says — українською кирилицею, без жодної латинської літери (навіть V: скажи словами, «трикутний виріз»); назву речі з forms ставить лише знак, бренд чи назву англійською не пиши. Градуси — «°C».\",\"Про яку річ чи факт слово в says, познач його номером у дужках одразу після слова: «сорочка (f1)»; так позначений факт — теж опора речення, в about його можна не повторювати. Екран ці дужки знімає — вона читає лише слова. Решта says — людськими словами: стан і зміст факту — словами, а не його кодом. Числа в says — лише ті, що стоять у facts цього виклику.\",\"Питань нема: ні в text, ні в unknown.\",\"У left_out — по одному короткому реченню про кожен факт стану left_out (f18, f19): чого ти не додала й чому, за його what і why, наприклад «Намиста не додала: шарф закриває шию». Нових причин не додавай; коли why каже, що чогось не знаєш, так і скажи. В about — номер цього одного факту й, якщо називаєш, речі складу; інших фактів у цьому реченні нема. kinds — коди всіх видів, яких, за цим реченням, в образі нема: top, bottom, dress, set, outerwear, shoes, bag, headwear, scarf, belt, earrings, necklace, bracelet, ring, brooch, hair, gloves, jewelry, glasses, pocket_square, socks, swimsuit, tights, underwear, watch, other. Про вид, який у складі вже є, не пиши. У text і advice про пропущене не кажи.\",\"style_rules — правила стилю саме для цього складу й дня. Дотримай їх у text і advice, а пораду звідти кажи своїми словами про названу річ. Самих правил не згадуй: в about — лише номери facts.\",\"Покажи в advice, як носити доповнення із цього складу. Спирайся на його назву та номер у facts.\",\"Не обіцяй, що їй буде тепло, що вона не змерзне чи що ноги не мерзнутимуть. Про холод кажи, що це за річ і що вона закриває чи який утеплювач має, коли це є у facts.\",\"Поверни один JSON-об’єкт за answer_schema.\",\"Звір надіслані фото з фактами відповідних речей. У wrong_photos назви нові невідповідності номерами їхніх фактів. Спостереження з фото до речень не додавай.\"],\"states\":[\"- item — річ цього складу; назви її за типом чи слотом.\",\"- left_out — чого ти свідомо не додала до цього образу (what — що, why — чому; hers true — це її власна річ).\",\"- known — відомий факт її ситуації (field — поле, value — значення): про нього не питай; це опора, а не новина.\"]},\"style_rules\":[{\"id\":\"K-OUT-08\",\"rule\":\"A belt, not buttons, closes this coat: it can be loosened over a thick jumper and drawn in over a thin one.\"},{\"id\":\"T6-4\",\"rule\":\"Give each reason in full: which visible feature of the piece does it, what it does, for which fact of her day, words or aim, and under what condition if it holds only under one. Name a weak point only with what she can do about it. Never cite a rule.\"},{\"id\":\"K-SIG-01\",\"rule\":\"Confidence, status, effect on mood, looking expensive and fit cannot be known, nor fashion past a dated note given here. Neither claim nor announce it: say what is visible in the piece and what it gives her. No figure or colour type; her body has no flaws.\"},{\"id\":\"R-PP-01\",\"rule\":\"Say how a look may be read only when she wants an impression: as a possibility, for the people, place and occasion she named, and as an option she can decline. If she does not, say nothing of what people will think.\"},{\"id\":\"K-OUT-18\",\"rule\":\"This coat is mostly wool, which usually keeps warmth and shape better: a reason to give, not a guarantee.\"}],\"answer_schema\":{\"type\":\"object\",\"properties\":{\"text\":{\"type\":\"array\",\"items\":{\"type\":\"object\",\"properties\":{\"about\":{\"type\":\"array\",\"items\":{\"type\":\"string\",\"pattern\":\"^f[0-9]+$\"},\"minItems\":1},\"says\":{\"type\":\"string\",\"minLength\":1}},\"required\":[\"about\",\"says\"],\"additionalProperties\":false},\"minItems\":0},\"advice\":{\"type\":\"array\",\"items\":{\"type\":\"object\",\"properties\":{\"about\":{\"type\":\"array\",\"items\":{\"type\":\"string\",\"pattern\":\"^f[0-9]+$\"},\"minItems\":1},\"says\":{\"type\":\"string\",\"minLength\":1}},\"required\":[\"about\",\"says\"],\"additionalProperties\":false},\"minItems\":0},\"left_out\":{\"type\":\"array\",\"minItems\":0,\"items\":{\"type\":\"object\",\"properties\":{\"about\":{\"type\":\"array\",\"items\":{\"type\":\"string\",\"pattern\":\"^f[0-9]+$\"},\"minItems\":1},\"kinds\":{\"type\":\"array\",\"items\":{\"type\":\"string\"},\"minItems\":1},\"says\":{\"type\":\"string\",\"minLength\":1}},\"required\":[\"about\",\"kinds\",\"says\"],\"additionalProperties\":false}},\"wrong_photos\":{\"type\":\"array\",\"items\":{\"type\":\"string\",\"minLength\":1},\"minItems\":0}},\"required\":[\"text\",\"advice\",\"wrong_photos\"],\"additionalProperties\":false},\"photos\":[\"f2\",\"f3\",\"f4\",\"f5\",\"f6\",\"f7\",\"f8\",\"f9\",\"f10\"],\"confirmed_wrong_photos\":[],\"facts\":{\"f1\":{\"state\":\"item\",\"slot\":\"bottom\",\"label\":\"чорна спідниця\",\"forms\":{\"nominative\":\"чорна спідниця\",\"genitive\":\"чорної спідниці\",\"dative\":\"чорній спідниці\",\"accusative\":\"чорну спідницю\",\"instrumental\":\"чорною спідницею\",\"locative\":\"чорній спідниці\"},\"color\":\"чорний\"},\"f2\":{\"state\":\"item\",\"slot\":\"top\",\"label\":\"темний пуловер\",\"forms\":{\"nominative\":\"темний пуловер\",\"genitive\":\"темного пуловера\",\"dative\":\"темному пуловеру\",\"accusative\":\"темний пуловер\",\"instrumental\":\"темним пуловером\",\"locative\":\"темному пуловері\"},\"color\":\"темний\"},\"f3\":{\"state\":\"item\",\"slot\":\"outerwear\",\"label\":\"темно-сіре пальто\",\"forms\":{\"nominative\":\"темно-сіре пальто\",\"genitive\":\"темно-сірого пальто\",\"dative\":\"темно-сірому пальто\",\"accusative\":\"темно-сіре пальто\",\"instrumental\":\"темно-сірим пальто\",\"locative\":\"темно-сірому пальто\"},\"color\":\"темно-сірий\"},\"f4\":{\"state\":\"item\",\"slot\":\"outerwear\",\"label\":\"чорне пальто\",\"forms\":{\"nominative\":\"чорне пальто\",\"genitive\":\"чорного пальто\",\"dative\":\"чорному пальто\",\"accusative\":\"чорне пальто\",\"instrumental\":\"чорним пальто\",\"locative\":\"чорному пальто\"},\"color\":\"чорний\"},\"f5\":{\"state\":\"item\",\"slot\":\"shoes\",\"label\":\"темні черевики\",\"forms\":{\"nominative\":\"темні черевики\",\"genitive\":\"темних черевиків\",\"dative\":\"темним черевикам\",\"accusative\":\"темні черевики\",\"instrumental\":\"темними черевиками\",\"locative\":\"темних черевиках\"},\"color\":\"темний\",\"heel\":6.0},\"f6\":{\"state\":\"item\",\"slot\":\"bag\",\"label\":\"темна сумка\",\"forms\":{\"nominative\":\"темна сумка\",\"genitive\":\"темної сумки\",\"dative\":\"темній сумці\",\"accusative\":\"темну сумку\",\"instrumental\":\"темною сумкою\",\"locative\":\"темній сумці\"},\"color\":\"темний\"},\"f7\":{\"state\":\"item\",\"slot\":\"headwear\",\"label\":\"графітовий берет\",\"forms\":{\"nominative\":\"графітовий берет\",\"genitive\":\"графітового берета\",\"dative\":\"графітовому берету\",\"accusative\":\"графітовий берет\",\"instrumental\":\"графітовим беретом\",\"locative\":\"графітовому береті\"},\"color\":\"графітовий\"},\"f8\":{\"state\":\"item\",\"slot\":\"scarf\",\"label\":\"чорний шарф\",\"forms\":{\"nominative\":\"чорний шарф\",\"genitive\":\"чорного шарфа\",\"dative\":\"чорному шарфу\",\"accusative\":\"чорний шарф\",\"instrumental\":\"чорним шарфом\",\"locative\":\"чорному шарфі\"},\"color\":\"чорний\"},\"f9\":{\"state\":\"item\",\"slot\":\"gloves\",\"label\":\"шоколадні рукавички\",\"forms\":{\"nominative\":\"шоколадні рукавички\",\"genitive\":\"шоколадних рукавичок\",\"dative\":\"шоколадним рукавичкам\",\"accusative\":\"шоколадні рукавички\",\"instrumental\":\"шоколадними рукавичками\",\"locative\":\"шоколадних рукавичках\"},\"color\":\"шоколадний\"},\"f10\":{\"state\":\"item\",\"slot\":\"earrings\",\"label\":\"сережки-гвоздики\",\"forms\":{\"nominative\":\"сережки-гвоздики\",\"genitive\":\"сережок-гвоздиків\",\"dative\":\"сережкам-гвоздикам\",\"accusative\":\"сережки-гвоздики\",\"instrumental\":\"сережками-гвоздиками\",\"locative\":\"сережках-гвоздиках\"},\"color\":\"бордовий\"},\"f11\":{\"state\":\"item\",\"slot\":\"інше\",\"label\":\"теплі щільні колготки\",\"item_type\":\"колготи\",\"addition\":true,\"source\":\"not_in_catalogue\"},\"f12\":{\"state\":\"known\",\"field\":\"етапи\",\"value\":{\"значення\":\"йдемо в кафе\",\"джерело\":\"її_слова\",\"уривок\":\"йдемо в кафе\"}},\"f13\":{\"state\":\"known\",\"field\":\"ошатність\",\"value\":{\"значення\":\"Охайне\",\"джерело\":\"вивела\",\"уривок\":\"йдемо в кафе\",\"з_чого\":[],\"межі\":null,\"гілка_ошатності\":\"social\"}},\"f14\":{\"state\":\"known\",\"items\":[\"f1\"],\"field\":\"cut\",\"value\":\"прямий\",\"source\":\"фото\"},\"f15\":{\"state\":\"known\",\"items\":[\"f1\"],\"field\":\"length\",\"value\":\"нижче коліна\",\"source\":\"фото\"},\"f16\":{\"state\":\"known\",\"items\":[\"f2\"],\"field\":\"cut\",\"value\":\"приталений\",\"source\":\"фото\"},\"f17\":{\"state\":\"known\",\"items\":[\"f2\"],\"field\":\"length\",\"value\":\"стегно\",\"source\":\"фото\"},\"f18\":{\"state\":\"left_out\",\"what\":\"кольє\",\"why\":\"високий комір топа вже оформлює шию\"},\"f19\":{\"state\":\"left_out\",\"what\":\"яскравий шарф\",\"why\":\"акцент уже тримають коричневі речі\"},\"f20\":{\"state\":\"known\",\"items\":[\"f1\",\"f2\",\"f3\",\"f4\",\"f5\",\"f7\",\"f8\",\"f9\"],\"field\":\"pattern\",\"value\":\"однотонний\"},\"f21\":{\"state\":\"known\",\"items\":[\"f5\"],\"field\":\"toe\",\"value\":\"квадратний носок\"},\"f22\":{\"state\":\"known\",\"items\":[\"f2\"],\"field\":\"way_to_wear\",\"value\":{\"words\":\"Шоколадний комір біля обличчя й коричневі черевики тримають образ у теплій гамі. Топ заправити.\",\"near_face\":\"yes\",\"hem_visible\":\"no\",\"visible_under_coat\":\"no\"}},\"f23\":{\"state\":\"known\",\"items\":[\"f3\"],\"field\":\"way_to_wear\",\"value\":{\"words\":\"Жакет для кафе, під пальтом він ще й гріє.\",\"hem_visible\":\"yes\",\"visible_under_coat\":\"no\"}},\"f24\":{\"state\":\"known\",\"items\":[\"f1\"],\"field\":\"way_to_wear\",\"value\":{\"hem_visible\":\"yes\",\"visible_under_coat\":null}},\"f25\":{\"state\":\"known\",\"items\":[\"f4\"],\"field\":\"way_to_wear\",\"value\":{\"hem_visible\":\"yes\"}},\"f26\":{\"state\":\"known\",\"items\":[\"f8\"],\"field\":\"way_to_wear\",\"value\":{\"near_face\":\"yes\",\"hem_visible\":\"yes\",\"visible_under_coat\":\"yes\"}},\"f27\":{\"state\":\"known\",\"items\":[\"f10\"],\"field\":\"way_to_wear\",\"value\":{\"near_face\":\"yes\",\"visible_under_coat\":null}}}}"
+     }
+    ]
+   }
+  ],
+  "temperature": 1
+ },
+ "відповідь": {
+  "status": 200,
+  "contentType": "application/json",
+  "headers": {
+   "x-model": "claude:sonnet",
+   "x-images-dropped": "2"
+  },
+  "body": "{\"content\":[{\"type\":\"text\",\"text\":\"{\\\"text\\\":[{\\\"about\\\":[\\\"f12\\\",\\\"f13\\\"],\\\"says\\\":\\\"Цей образ я зібрала під твоє «йдемо в кафе» і зробила його охайним.\\\"},{\\\"about\\\":[\\\"f12\\\",\\\"f3\\\",\\\"f4\\\",\\\"f23\\\"],\\\"says\\\":\\\"Для кафе в мене тут {f3:темно-сіре пальто} як жакет: коли знімеш {f4:чорне пальто}, образ лишиться зібраним.\\\"}],\\\"advice\\\":[{\\\"about\\\":[\\\"f4\\\",\\\"f3\\\"],\\\"says\\\":\\\"Носи {f4:чорне пальто} поверх {f3:темно-сірого пальто} і регулюй пояс: послаб його, якщо під ним об’ємно, або затягни тугіше поверх тонкого шару.\\\"},{\\\"about\\\":[\\\"f2\\\",\\\"f22\\\"],\\\"says\\\":\\\"Заправ {f2:темний пуловер} усередину, щоб лінія талії лишалася чіткою.\\\"},{\\\"about\\\":[\\\"f8\\\",\\\"f26\\\"],\\\"says\\\":\\\"Пов’яжи {f8:чорний шарф} так, щоб він лежав біля обличчя, а кінці лиши на видноті.\\\"},{\\\"about\\\":[\\\"f7\\\",\\\"f10\\\",\\\"f27\\\"],\\\"says\\\":\\\"Коли вдягатимеш {f7:графітовий берет}, відкрий вуха, щоб {f10:сережки-гвоздики} було видно біля обличчя.\\\"},{\\\"about\\\":[\\\"f9\\\",\\\"f6\\\"],\\\"says\\\":\\\"У кафе зніми {f9:шоколадні рукавички} й поклади в {f6:темну сумку}, щоб не лишити їх на столику.\\\"},{\\\"about\\\":[\\\"f11\\\",\\\"f1\\\"],\\\"says\\\":\\\"Під {f1:чорну спідницю} вдягни теплі щільні колготки (f11).\\\"}],\\\"left_out\\\":[{\\\"about\\\":[\\\"f18\\\",\\\"f2\\\"],\\\"kinds\\\":[\\\"necklace\\\"],\\\"says\\\":\\\"Кольє не додала: високий комір, який має {f2:темний пуловер}, уже оформлює шию.\\\"}],\\\"wrong_photos\\\":[]}\"}],\"usage\":{\"input_tokens\":21806,\"output_tokens\":2404},\"stop_reason\":\"end_turn\"}",
+  "секунд": 23.109
+ }
+}
