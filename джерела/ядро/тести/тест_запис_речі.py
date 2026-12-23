@@ -1912,6 +1912,22 @@ class КодЗУточненням(unittest.TestCase):
         self.assertEqual(придатність.основне_волокно(р), "wool")
         self.assertEqual(під_день.відмова(р, {"речі": ({"fiber": ("wool",)},)}), "запис")
 
+    def test_дві_тканини_верху_нарізно(self):
+        """#6704, 23.12: пальто 90 % вовни й 10 % кашеміру з поліамідним жилетом читалось вовняним лише наполовину."""
+        def склад(*пункти):
+            return [{"fiber": в, "share": ч, "part": "shell"} for в, ч in пункти]
+
+        пальто = склад(("wool", 90), ("cashmere", 10), ("polyamide", 100))
+        self.assertEqual([[в["fiber"] for в in т] for т in запис.лицьові_тканини(пальто)],
+                         [["wool", "cashmere"], ["polyamide"]])
+        self.assertEqual(запис._основа({"fiber": пальто}), [("wool", 90), ("cashmere", 10)])
+        self.assertEqual(запит._волокна(пальто), ["90% wool, 10% cashmere", "other fabric: 100% polyamide"])
+        # сума понад 100, яку поділом не пояснити, — хиба чисел крамниці, а не друга тканина
+        for один in (склад(("viscose", 65), ("polyester", 35), ("elastane", 5)), склад(("wool", 50)),
+                     склад(("silk", 33.3), ("cotton", 66.6)), [{"fiber": "wool", "part": "shell"}]):
+            self.assertEqual(запис.лицьові_тканини(один), [один])
+        self.assertEqual(запис.лицьові_тканини([]), [])
+
     def test_уточнення_без_коду_не_код(self):
         значення, _ = запис.поле_факту("fabric_type", {"value": "gabardin", "exact": "x"}, "низ")
         self.assertIsNone(значення)
