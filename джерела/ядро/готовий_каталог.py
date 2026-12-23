@@ -19,7 +19,6 @@ import hashlib
 import io
 import pickle
 import warnings
-from dataclasses import fields
 
 from . import річ as _річ
 from .прибирання import збирач_спить
@@ -53,9 +52,9 @@ def _спільні():
             нове = {копія(к): копія(в) for к, в in о.items()}
         elif вид is Факт or вид is Річ:
             нове = object.__new__(вид)
-            # лише поля: порахованого з запису (`за_річчю`) файл не несе
-            for поле in fields(вид):
-                нове.__dict__[копія(поле.name)] = копія(о.__dict__[поле.name])
+            for к, в in о.__dict__.items():
+                if к in вид.__dataclass_fields__:  # порахованого з запису (`за_річчю`) файл не несе
+                    нове.__dict__[копія(к)] = копія(в)
             if вид is Факт:
                 нове = факти.setdefault(tuple(map(id, нове.__dict__.values())), нове)
         else:
