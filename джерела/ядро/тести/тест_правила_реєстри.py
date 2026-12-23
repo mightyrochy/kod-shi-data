@@ -60,8 +60,8 @@ class Словник(unittest.TestCase):
         self.assertEqual(реєстри.реєстри_запису(Річ("р", "сукня")), ())
 
     def test_чужі_стилі_без_картки_чужості_не_доводять(self):
-        self.assertTrue(реєстри.чужі({"класика"}, {"вуличний"}))
-        for а, б in (({"класика"}, {"мінімалізм"}), ({"класика", "рок"}, {"вуличний", "рок"}), (set(), {"рок"})):
+        self.assertTrue(реєстри.чужі({"classic"}, {"streetwear"}))
+        for а, б in (({"classic"}, {"minimalism"}), ({"classic", "rock"}, {"streetwear", "rock"}), (set(), {"rock"})):
             self.assertFalse(реєстри.чужі(а, б))
 
     def test_записи_проб_мають_стиль(self):
@@ -147,8 +147,8 @@ class НазванийСтиль(unittest.TestCase):
     чужий стиль цитати — вже відповідь «стиль»."""
 
     def test_названі_стилі_це_слова_її_бажань(self):
-        день = SimpleNamespace(бажання=({"her_wish": {"стиль": ["бохо", "вінтаж"]}}, {"her_wish": {"вид": ["сукня"]}}))
-        self.assertEqual(реєстри.названі_стилі(день), {"бохо"})
+        день = SimpleNamespace(бажання=({"her_wish": {"style": ["boho", "vintage"]}}, {"her_wish": {"kind": ["dress"]}}))
+        self.assertEqual(реєстри.названі_стилі(день), {"boho"})
         self.assertEqual(реєстри.названі_стилі(SimpleNamespace(бажання=())), frozenset())
 
     def _ситуація(self, *бажання):
@@ -168,7 +168,7 @@ class НазванийСтиль(unittest.TestCase):
         return [п.записи[н].ід for н in пул.черга_слота(кандидати, list(кандидати), п.сід)]
 
     def test_названий_стиль_перший_а_решта_лишається(self):
-        черга = self._черга(self._ситуація({"record": {"стиль": ["бохо"]}, "quote": "хочу бохо"}))
+        черга = self._черга(self._ситуація({"record": {"style": ["boho"]}, "quote": "хочу бохо"}))
         self.assertEqual(черга[0], "бохо")
         self.assertEqual(set(черга), {"класика", "бохо", "може", "німа"})
 
@@ -195,8 +195,8 @@ class НазванийСтиль(unittest.TestCase):
             return len(надіслано), len(бохо.intersection(надіслано))
 
         речі, бохо = каталог()
-        self.assertEqual(зріз({"record": {"стиль": ["класика"]}, "quote": "хочу бохо"}), (20, 2))
-        self.assertEqual(зріз({"record": {"вид": ["сукня"], "стиль": ["класика"]}, "quote": "хочу бохо"}), (20, 0))
+        self.assertEqual(зріз({"record": {"style": ["classic"]}, "quote": "хочу бохо"}), (20, 2))
+        self.assertEqual(зріз({"record": {"kind": ["dress"], "style": ["classic"]}, "quote": "хочу бохо"}), (20, 0))
 
     def test_цитата_не_витісняє_ні_названого_ні_дози_ні_чужого_ярусу(self):
         стиль = {"_без_місця": 1, "за": {"code": "her_wish", "from": ("wishes", "register")}}

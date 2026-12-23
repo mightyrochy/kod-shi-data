@@ -16,7 +16,7 @@ from ядро.тести import обвязка, ситуації
 _ФІКСТУРА = json.loads((Path(__file__).with_name("фікстури") / "її_сукня_фото_1218.json")
                        .read_text(encoding="utf-8"))
 # Її слова про сукню фікстури словами таблиці речі: так їх дає читачу фото `own_items` і так вони лежать у ситуації.
-_ЗАПИС_СУКНІ = {"kind": ["dress"], "colours.family": ["синій"]}
+_ЗАПИС_СУКНІ = {"kind": ["dress"], "colours.family": ["blue"]}
 _ВЛАСНІ = [{"name": _ФІКСТУРА["власні"][0]["name"], "status": "has", "record": _ЗАПИС_СУКНІ}]
 _СИНЯ = "\nc base, main, blue, blue, dark, clear, cool: синій"
 
@@ -92,6 +92,6 @@ class ЇЇРічОдна(TestCase):
         import річ_з_фото
 
         види = питання_речі.слова("kind")
-        без_слота = [к for к in види if not річ_з_фото._слоти_її_речі({"record": {"вид": [к]}})]
+        без_слота = [к for к in види if not річ_з_фото._слоти_її_речі({"record": {"kind": [к]}})]
         self.assertEqual(без_слота, [])
         self.assertEqual(len(види), 144)

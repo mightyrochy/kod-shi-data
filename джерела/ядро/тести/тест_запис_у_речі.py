@@ -20,7 +20,7 @@ class Місце(unittest.TestCase):
                          ["сукня", "головний_убір", "шарф", "верхній_шар"])
 
     def test_кілька_місць_і_вид_для_сну(self):
-        for рядки, слот in (("place underwear and sleepwear / bottom | kind trousers", "bottom"), ("place top / outer layer", "top"),
+        for рядки, слот in (("place underwear and sleepwear / bottom | kind trousers", "низ"), ("place top / outer layer", "верх"),
                             ("place underwear and sleepwear | kind pyjamas", "комплект"),
                             ("place underwear and sleepwear | kind briefs", "інше"), ("kind dress", НЕВІДОМО)):
             with self.subTest(рядки):

@@ -97,10 +97,10 @@ class Вузька(unittest.TestCase):
         self.assertIsNone(_вирок(Річ("р", "верх"), _ситуація(РОБОТА)))
 
     def test_названа_нею_річ_правило_пропускає(self):
-        for прохання in ({}, {"призначення": ["beach and water"]}):
+        for прохання in ({}, {"purpose": ["beach and water"]}):
             self.assertEqual(_вирок(_річ("resort"), _ситуація(РОБОТА), прохання=прохання), (ТАК, None))
-        self.assertEqual(_вирок(_річ("resort"), _ситуація(РОБОТА), прохання={"вид": ["топ"]})[:2], (НЕ, ПРИЧИНА))
-        self.assertEqual(_вирок(_річ("home"), _ситуація(РОБОТА), прохання={"рівень": ["домашнє"]}), (ТАК, None))
+        self.assertEqual(_вирок(_річ("resort"), _ситуація(РОБОТА), прохання={"kind": ["cami or bandeau"]})[:2], (НЕ, ПРИЧИНА))
+        self.assertEqual(_вирок(_річ("home"), _ситуація(РОБОТА), прохання={"dressiness": ["home"]}), (ТАК, None))
 
 
 class Сон(unittest.TestCase):
@@ -165,7 +165,7 @@ class Купальник(unittest.TestCase):
             self.assertEqual(_вирок(_купальник(), ситуація, "K-PUR-04"), (ТАК, None))
 
     def test_на_її_прохання_в_будь_який_день(self):
-        for прохання in ({}, {"місце": ["swimwear"]}, {"вид": ["one-piece swimsuit"]}):
+        for прохання in ({}, {"place": ["swimwear"]}, {"kind": ["one-piece swimsuit"]}):
             for код in ("K-PUR-04", "K-PUR-01"):
                 self.assertEqual(_вирок(_купальник(), _ситуація(РОБОТА), код, прохання), (ТАК, None))
 

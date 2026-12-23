@@ -394,7 +394,7 @@ class СезонВзуття(unittest.TestCase):
                 self.assertNotIsInstance(зріз, Збій)
                 self.assertIn(_облік(добір)[пара.ід], зріз.номери)
                 тіло = json.loads(зріз.модель["messages"][0]["content"])
-                self.assertEqual(тіло["her_wishes"], [{"kind": "shoes", "record": {"вид": ["чоботи"]},
+                self.assertEqual(тіло["her_wishes"], [{"kind": "shoes", "record": {"kind": ["tall boots"]},
                                                        "shop": пара.крамниця}])
                 self.assertEqual([п["kind"] for п in тіло["needed"]], ["outerwear"])
                 прочитане = розбір.прочитати(_збір(добір, сукня["id"], пара.ід), "складання", добір,

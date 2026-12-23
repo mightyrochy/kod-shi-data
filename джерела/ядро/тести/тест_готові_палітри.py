@@ -453,13 +453,13 @@ class ЇїСловоЙДень(unittest.TestCase):
         п = профіль(ЗЕЛЕНООКА)
         без = set(блоки_коду("black"))
         self.assertTrue(без & {к for г in палітри(п)["готові"] for к in кольори(г).values()})
-        в = палітри(п, відмови={"речі": [{"colours.family": ["чорний"]}]})
+        в = палітри(п, відмови={"речі": [{"colours.family": ["black"]}]})
         self.assertTrue(в["готові"])
         for г in в["готові"]:
             self.assertFalse(без & set(кольори(г).values()))
             self.assertFalse(без & {к for перелік in г["заміни"].values() for к in перелік})
         # Чорне взуття — межа взуття, а не її палітри.
-        self.assertEqual(палітри(п, відмови={"речі": [{"place": ["взуття"], "colours.family": ["чорний"]}]}), палітри(п))
+        self.assertEqual(палітри(п, відмови={"речі": [{"place": ["shoes"], "colours.family": ["black"]}]}), палітри(п))
 
     def test_її_білий_сильніший_за_підтон(self):
         в = палітри(профіль(ТЕМНА, {"метал": "срібло", "білий": "вершковий"}))

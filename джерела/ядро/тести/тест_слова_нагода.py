@@ -266,11 +266,11 @@ class СловаНагоди(unittest.TestCase):
         self.assertNotIn("K-PUR-03", _коди(_день(), _річ("dress | stride ?")))
 
     def test_стиль_який_вона_назвала(self):
-        слова = {"класика": {"K-REG-10", "R-SYN-02"}, "мінімалізм": {"K-REG-11", "R-SYN-02"}, "преппі": {"K-REG-12"},
-                 "вуличний": {"K-REG-13"}, "робітничий": {"K-REG-14"}, "спортивний": {"K-REG-15"},
-                 "романтичний": {"K-REG-16"}, "бохо": {"K-REG-17"}, "рок": {"K-REG-18"},
-                 "тиха розкіш": {"K-REG-19", "R-SYN-02"}, "похідний": {"K-REG-20"},
-                 "драматичний": {"K-REG-21"}, "український етно": {"K-REG-22"}}
+        слова = {"classic": {"K-REG-10", "R-SYN-02"}, "minimalism": {"K-REG-11", "R-SYN-02"}, "preppy": {"K-REG-12"},
+                 "streetwear": {"K-REG-13"}, "workwear": {"K-REG-14"}, "sporty": {"K-REG-15"},
+                 "romantic": {"K-REG-16"}, "boho": {"K-REG-17"}, "rock": {"K-REG-18"},
+                 "quiet luxury": {"K-REG-19", "R-SYN-02"}, "outdoor": {"K-REG-20"},
+                 "dramatic": {"K-REG-21"}, "ukrainian ethno": {"K-REG-22"}}
         for стиль, коди in слова.items():
             with self.subTest(стиль=стиль):
                 є = _коди(_день(стиль))
@@ -329,13 +329,13 @@ class СловаНагоди(unittest.TestCase):
 
     def test_багато_ходить_і_кросівки(self):
         self.assertIn("T6-3.3", _коди(_день(рух="walk_a_lot")))
-        for стиль in ("спортивний", "вуличний", "похідний"):
+        for стиль in ("sporty", "streetwear", "outdoor"):
             self.assertNotIn("T6-3.3", _коди(_день(стиль, рух="walk_a_lot")), "кросівки там свої")
         self.assertNotIn("T6-3.3", _коди(_день(рух="walk_a_lot"), _річ("shoes | kind loafers")))
         кросівки = _з_проби(КРОСІВКИ)
         self.assertNotIn("T6-3.3", _коди(_день(подія="work"), кросівки))
         self.assertIn("T6-3.3", _коди(_день(подія="work"), replace(кросівки, чия="її")), "її власна пара")
-        названі = replace(_день(подія="work"), бажання=({"source": "wishes", "her_wish": {"kind": ["кеди"]}},))
+        названі = replace(_день(подія="work"), бажання=({"source": "wishes", "her_wish": {"kind": ["plimsolls"]}},))
         self.assertIn("T6-3.3", _коди(названі, кросівки), "вона їх назвала")
 
     def test_взуття_іншого_стилю_не_вада(self):

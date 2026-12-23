@@ -112,10 +112,10 @@ class СловаМатеріалів(unittest.TestCase):
         self.assertIn(матове, _слово(насичений, "T3-17"), "гаму обрала не вона")
 
     def test_відмова_від_рисунка(self):
-        без_квітки = replace(self.мороз, відмови={"речі": [{"pattern.what": ["квіти"]}]})
+        без_квітки = replace(self.мороз, відмови={"речі": [{"pattern.what": ["floral"]}]})
         self.assertIn("T6-3.4a", _коди(без_квітки))
         self.assertNotIn("T6-3.4a", _коди(self.мороз))
-        квіткові_черевики = replace(self.мороз, відмови={"речі": [{"pattern.what": ["квіти"], "kind": ["черевики"]}]})
+        квіткові_черевики = replace(self.мороз, відмови={"речі": [{"pattern.what": ["floral"], "kind": ["flat ankle boots"]}]})
         self.assertNotIn("T6-3.4a", _коди(квіткові_черевики), "відмова від однієї речі — не від рисунка")
 
 

@@ -144,7 +144,7 @@ class ПрозореЙПроріз(unittest.TestCase):
                 self.assertEqual(_вирок(речі[ід], _ситуація(self.РОБОТА, подія="work"))[:2], (НЕ, ПРИЧИНА))
 
     def test_прозоре_яке_вона_попросила_зон_не_додає(self):
-        self.assertEqual(_вирок(self._верх("see-through sheer"), _ситуація(ДЕНЬ), {"просвічує": ["sheer"]}), (ТАК, None))
+        self.assertEqual(_вирок(self._верх("see-through sheer"), _ситуація(ДЕНЬ), {"see-through": ["sheer"]}), (ТАК, None))
 
 
 class День(unittest.TestCase):
@@ -196,10 +196,10 @@ class День(unittest.TestCase):
 
     def test_названа_нею_річ_і_відкрита_нею_зона_правило_пропускає(self):
         річ = _річ(НОГИ, ДЕКОЛЬТЕ)
-        for прохання in ({}, {"край": ["mid-thigh"]}, {"виріз.низ": ["bust", "waist"]}):
+        for прохання in ({}, {"hem": ["mid-thigh"]}, {"neckline.lowest": ["bust", "waist"]}):
             with self.subTest(прохання=прохання):
                 self.assertEqual(_вирок(річ, _ситуація(ДЕНЬ), прохання), (ТАК, None))
-        self.assertEqual(_вирок(річ, _ситуація(ДЕНЬ), {"вид": ["сукня"]})[:2], (НЕ, ПРИЧИНА))
+        self.assertEqual(_вирок(річ, _ситуація(ДЕНЬ), {"kind": ["dress"]})[:2], (НЕ, ПРИЧИНА))
 
     def test_не_сукня_верх_без_низу_ліміт_не_порушує(self):
         самий_верх = _річ(ДЕКОЛЬТЕ, СПИНА, місце="верх")

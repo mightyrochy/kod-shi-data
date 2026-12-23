@@ -5,7 +5,7 @@ from unittest import TestCase
 from .. import під_день, ситуація
 from . import ситуації
 
-ПІДБОРИ = {"взуття.підбор": ["танкетка", "стійкий", "вузький донизу", "шпилька"]}
+ПІДБОРИ = {"shoe.heel": ["wedge", "block", "tapered", "stiletto"]}
 
 
 def _день(**поля):

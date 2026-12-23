@@ -72,7 +72,7 @@ class Свідчення(unittest.TestCase):
             _нова("heeled sandals", "shoe toes open; toe shape square")))
         for умови in ({"shoe.toes": ["open"]}, носок):
             self.assertTrue(під_день.відмова(пара, {"речі": [умови]}))
-        self.assertFalse(під_день.відмова(пара, {"речі": [{**носок, "material.what": ["замша"]}]}))
+        self.assertFalse(під_день.відмова(пара, {"речі": [{**носок, "material.what": ["suede"]}]}))
         self.assertFalse(збіг(пара, {"toe_shape": ["square"], "material": ["suede"]}))
         межі = Факт(НЕ_ПЕВНИЙ, "фото", межі=("round", "square"))
         пара = replace(пара, код={"toe_contour": межі})

@@ -58,8 +58,8 @@ class ЗрізВимог(TestCase):
                 with self.subTest(вид=вид, частина=частина):
                     з, тіло = self._зріз(вид, п, self.день, дозволені=частина)
                     self.assertEqual(set(з.номери), частина if є else частина | {перше})
-                    self.assertEqual(тіло["her_wishes"], [{"kind": "outerwear", "record": {"вид": ["пальто"]}}])
-                    self.assertEqual([р["record"] for р in тіло["needed"]], [{"вид": ["чоботи"]}])
+                    self.assertEqual(тіло["her_wishes"], [{"kind": "outerwear", "record": {"kind": ["coat"]}}])
+                    self.assertEqual([р["record"] for р in тіло["needed"]], [{"kind": ["tall boots"]}])
 
     def test_відсутні_у_фіналі_види_повертаються_тільки_в_межах_вимог(self):
         """Фінал не містить жодного номера двох обов'язкових місць. Від кожного потрібен один."""

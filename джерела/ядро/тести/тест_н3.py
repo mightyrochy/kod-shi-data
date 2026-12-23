@@ -629,7 +629,7 @@ class ЇЇРічУРуках12(TestCase):
                      for з in журнал["запити"] if з["вид"] == "складання"}
         self.assertEqual(sorted(складання), [1, 2])
         for рука, тіло in складання.items():
-            self.assertEqual(тіло["her_items"], [{"n": "її-с1", "record": {"вид": ["кеди"], "кольори.родина": ["білий"]},
+            self.assertEqual(тіло["her_items"], [{"n": "її-с1", "record": {"kind": ["plimsolls"], "colours.family": ["white"]},
                                                   "photo": False}], рука)
             self.assertNotIn("pumps", json.dumps(тіло["pool"], ensure_ascii=False))
         картка, = [к for відп in журнал["відповіді"] for к in відп.get("картки", ()) if к["рука"] == 1]
@@ -687,14 +687,14 @@ class ЇЇРічУРуках12(TestCase):
         сказала = dict(с.сказала)
         матеріали = ("raincoat fabric", "leather", "rubber", "plastic")
         сказала["названі_речі"] = (
-            НазванаРіч("мій вовняний светр", запис={"kind": ("sweater",), "composition": ("вовна",)}, її_річ=True),
+            НазванаРіч("мій вовняний светр", запис={"kind": ("sweater",), "composition": ("wool",)}, її_річ=True),
             НазванаРіч("свої шкіряні бежеві черевики", запис={
                 "kind": ("flat ankle boots",), "material.what": ("leather",), "origin": ("natural", "imitation"),
                 "colours.family": ("beige",)}, її_річ=True),
             НазванаРіч("свою сумку з чогось", запис={"kind": ("bag",), "material.what": матеріали}, її_річ=True))
         светр, черевики, сумка = знання.закріплені_речі(ч1.скласти(с.версія, сказала, "2026-08-01"))
         self.assertEqual([р.збої for р in (светр, черевики, сумка)], [(), (), ()])
-        self.assertIs(звірити(светр.запис, {"composition": ["вовна"]}), Збіг.ТАК)
+        self.assertIs(звірити(светр.запис, {"composition": ["wool"]}), Збіг.ТАК)
         for походження in ("natural", "imitation"):
             self.assertIs(звірити(черевики.запис, {"material.what": ["leather"], "origin": [походження]}), Збіг.МЕЖА)
         self.assertIs(звірити(черевики.запис, {"colours.family": ["beige"]}), Збіг.ТАК)
@@ -719,14 +719,14 @@ class ЇЇРічУРуках12(TestCase):
             return [(р.ід, р.слот) for р in знання.закріплені_речі(
                 ч1.речі_з_фото(нова, list(фото), ситуації.ДАТА) if фото else нова)]
         кеди = НазванаРіч("свої білі кеди", запис={"kind": ("plimsolls",)}, її_річ=True)
-        self.assertEqual(з(НазванаРіч("білі кеди", запис={"вид": ("plimsolls",)}, її_річ=НЕВІДОМО),
-                           НазванаРіч("кеди чи туфлі", запис={"вид": ("plimsolls", "pumps")}, її_річ=False)), [])
+        self.assertEqual(з(НазванаРіч("білі кеди", запис={"kind": ("plimsolls",)}, її_річ=НЕВІДОМО),
+                           НазванаРіч("кеди чи туфлі", запис={"kind": ("plimsolls", "pumps")}, її_річ=False)), [])
         self.assertEqual(з(НазванаРіч("свою сумку", її_річ=True)), [])
         self.assertEqual(з(кеди, НазванаРіч("свої лофери", запис={"kind": ("loafers",)}, її_річ=True)),
                          [("її-с2", "взуття")])
         блуза, = json.loads((Path(__file__).with_name("фікстури") / "її_блуза_ж1.json")
                             .read_text(encoding="utf-8"))["речі"]
-        self.assertEqual(з(НазванаРіч("свою сорочку", запис={"вид": ("shirt",)}, її_річ=True), кеди, фото=[блуза]),
+        self.assertEqual(з(НазванаРіч("свою сорочку", запис={"kind": ("shirt",)}, її_річ=True), кеди, фото=[блуза]),
                          [("її-ф1", "верх"), ("її-с2", "взуття")])
 
 

@@ -31,9 +31,9 @@ class Словник(unittest.TestCase):
         self.assertEqual(set(ДАНІ["зона_темою"]), set(ЗОНИ))
 
     def test_нема_можна_попросити_там_де_порожнє_це_каже(self):
-        self.assertIn("нема", слова("metal"))
-        self.assertEqual(слова("рисунок"), ("нема", "є"))
-        self.assertNotIn("нема", слова("hem"))
+        self.assertIn("none", слова("metal"))
+        self.assertEqual(слова("pattern"), ("none", "any"))
+        self.assertNotIn("none", слова("hem"))
 
 
 class Прохання(unittest.TestCase):
@@ -42,14 +42,14 @@ class Прохання(unittest.TestCase):
         self.assertIs(звірити(р, {"hem": ["knee", "below knee"]}), ТАК)
         self.assertIs(звірити(р, {"hem": ["knee"]}), МЕЖА)
         self.assertIs(звірити(р, {"hem": ["ankle"]}), НІ)
-        self.assertIs(звірити(р, {"sleeve": ["лікоть"]}), НЕ_ЗНАЄМО)
+        self.assertIs(звірити(р, {"sleeve": ["elbow"]}), НЕ_ЗНАЄМО)
         self.assertIs(звірити(р, {}), НЕ_ЗНАЄМО)
-        self.assertIs(звірити(None, {"край": ["коліно"]}), НЕ_ЗНАЄМО)
+        self.assertIs(звірити(None, {"hem": ["knee"]}), НЕ_ЗНАЄМО)
 
     def test_питання_не_до_цієї_речі_це_ні_а_давніший_запис_не_знаємо(self):
-        self.assertIs(звірити(річ("place bag | kind tote"), {"hem": ["коліно"]}), НІ)
-        self.assertIs(звірити(річ("place bag | kind tote", 1), {"fit.belly": ["облягає"]}), НІ)
-        self.assertIs(звірити(річ("place dress | kind dress", 1), {"fit.belly": ["облягає"]}), НЕ_ЗНАЄМО)
+        self.assertIs(звірити(річ("place bag | kind tote"), {"hem": ["knee"]}), НІ)
+        self.assertIs(звірити(річ("place bag | kind tote", 1), {"fit.belly": ["fitted"]}), НІ)
+        self.assertIs(звірити(річ("place dress | kind dress", 1), {"fit.belly": ["fitted"]}), НЕ_ЗНАЄМО)
         взуття = річ("place shoes | kind plimsolls | shoe heel none")
         self.assertIs(звірити(взуття, {"shoe.heel height": ["5–8"]}), НІ)
         self.assertIs(звірити(річ("place shoes | kind pumps"), {"shoe.heel height": ["5–8"]}), НЕ_ЗНАЄМО)
@@ -76,15 +76,15 @@ class Прохання(unittest.TestCase):
         меланж = річ("place top | kind sweater\npattern melange; name сірий меланж")
         мовчить = річ("place dress | kind dress")
         for р, нема in ((гладка, ТАК), (квіти, НІ), (меланж, ТАК), (мовчить, НЕ_ЗНАЄМО)):
-            self.assertIs(звірити(р, {"рисунок": ["нема"]}), нема)
-        self.assertIs(порушує(квіти, "речі", {"рисунок": ["є"]}), ТАК)
+            self.assertIs(звірити(р, {"pattern": ["none"]}), нема)
+        self.assertIs(порушує(квіти, "речі", {"pattern": ["any"]}), ТАК)
         self.assertIs(порушує(квіти, "речі", {"pattern.size": ["large"]}), ТАК)
-        self.assertIs(порушує(гладка, "речі", {"pattern.size": ["великий"]}), НІ)
-        self.assertIs(порушує(мовчить, "речі", {"pattern.size": ["великий"]}), НЕ_ЗНАЄМО)
+        self.assertIs(порушує(гладка, "речі", {"pattern.size": ["large"]}), НІ)
+        self.assertIs(порушує(мовчить, "речі", {"pattern.size": ["large"]}), НЕ_ЗНАЄМО)
 
     def test_нема_металу(self):
-        self.assertIs(звірити(річ("place bag | kind tote | metal none"), {"metal": ["нема"]}), ТАК)
-        self.assertIs(звірити(річ("place bag | kind tote | metal gold"), {"metal": ["нема"]}), НІ)
+        self.assertIs(звірити(річ("place bag | kind tote | metal none"), {"metal": ["none"]}), ТАК)
+        self.assertIs(звірити(річ("place bag | kind tote | metal gold"), {"metal": ["none"]}), НІ)
 
     def test_комплект(self):
         костюм = річ("place set | kind trouser suit\n+\nplace top | kind blazer\n" + колір("black")
@@ -104,16 +104,16 @@ class Прохання(unittest.TestCase):
             for ключ in ("material.what", "details.what"):
                 self.assertIs(звірити(р, {"kind": ["skirt"], ключ: ["sequins"]}), ТАК)
                 self.assertIs(порушує(р, "речі", {ключ: ["sequins"]}), ТАК)
-        self.assertIs(звірити(тканина, {"details.what": ["sequins"], "details.where": ["талія"]}), НІ)
+        self.assertIs(звірити(тканина, {"details.what": ["sequins"], "details.where": ["waist"]}), НІ)
         self.assertIs(звірити(оздоба, {"material.what": ["linen"]}), НІ)
 
     def test_дані_крамниці(self):
         светр = "place top | kind sweater"
         суміш = (Волокно("shell", "wool", 70), Волокно("shell", "polyamide", 30), Волокно("lining", "silk", 100))
-        self.assertIs(звірити(річ(светр, склад=суміш), {"composition": ["вовна"]}), ТАК)
-        self.assertIs(звірити(річ(светр, склад=суміш), {"composition": ["шовк"]}), НІ)
-        self.assertIs(порушує(річ(светр, склад=суміш), "речі", {"composition": ["поліестер", "поліамід"]}), МЕЖА)
-        self.assertIs(порушує(річ(светр), "речі", {"composition": ["поліамід"]}), НЕ_ЗНАЄМО)
+        self.assertIs(звірити(річ(светр, склад=суміш), {"composition": ["wool"]}), ТАК)
+        self.assertIs(звірити(річ(светр, склад=суміш), {"composition": ["silk"]}), НІ)
+        self.assertIs(порушує(річ(светр, склад=суміш), "речі", {"composition": ["polyester", "polyamide"]}), МЕЖА)
+        self.assertIs(порушує(річ(светр), "речі", {"composition": ["polyamide"]}), НЕ_ЗНАЄМО)
         туфлі = "place shoes | kind pumps | shoe heel block; heel height 3–5"
         self.assertIs(звірити(річ(туфлі, підбор_см=7), {"shoe.heel height": ["5–8"]}), ТАК)
         self.assertIs(звірити(річ(туфлі, підбор_см=5), {"shoe.heel height": ["5–8"]}), МЕЖА)
@@ -160,7 +160,7 @@ class Відмови(unittest.TestCase):
         self.assertIs(порушує(міні, "зона", "arms"), НІ)
         self.assertIs(порушує(міні, "зона", "back"), НЕ_ЗНАЄМО)
         self.assertEqual(тема(міні, "зона", "back"), "чи закрита спина")
-        self.assertEqual(тема(міні, "речі", {"place": ["dress"], "shine.amount": ["дзеркальне"]}), "блиск речі")
+        self.assertEqual(тема(міні, "речі", {"place": ["dress"], "shine.amount": ["mirror"]}), "блиск речі")
         self.assertIs(порушує(річ("place bag | kind tote"), "зона", "arms"), НІ)
 
     def test_кожна_відповідь_звіряється_на_справжніх_записах(self):

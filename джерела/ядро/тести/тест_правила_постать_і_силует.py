@@ -136,7 +136,7 @@ class КрайНаЗоні(unittest.TestCase):
                 self.assertIsNone(_вісь(_річ("сукня міді", місце, "widest calf"), д))
 
     def test_річ_яку_вона_сама_попросила_з_тим_краєм_під_день(self):
-        д = _день(["hips"], {"край": ["widest hips"]})
+        д = _день(["hips"], {"hem": ["widest hips"]})
         self.assertEqual(_вісь(_річ("куртка"), д), (ТАК, None))
 
 
@@ -200,11 +200,11 @@ class УПулі(unittest.TestCase):
         """Порівнює ід реальних речей у пулі після плитки мети й після її прямого прохання."""
         випадки = (
             ("hips", "ж-03179@vilni.store", "ж-05067@wearme.ua", "hem_at_widest_point_of_goal_zone",
-             {"вид": ["накидка"], "склад": ["вовна"]}, "вовняне пончо", "vilni.store"),
+             {"kind": ["cape"], "composition": ["wool"]}, "вовняне пончо", "vilni.store"),
             ("legs", "ж-00017@gepur.com", "ж-05559@ricamare.com.ua", "hem_at_widest_point_of_goal_zone",
-             {"вид": ["сукня"], "край": ["найширше місце литки"]}, "сукню міді", "gepur.com"),
+             {"kind": ["dress"], "hem": ["widest calf"]}, "сукню міді", "gepur.com"),
             ("bust", "ж-16545@wearme.ua", "ж-13893@wearme.ua", "neckline_edge_at_widest_point_of_goal_zone",
-             {"вид": ["сарафан"], "матеріал.що": ["шкіра"], "справжнє": ["штучне"]}, "сарафан з екошкіри", "wearme.ua"),
+             {"kind": ["sundress"], "material.what": ["leather"], "origin": ["imitation"]}, "сарафан з екошкіри", "wearme.ua"),
         )
         початок = _сцена()
         база = {р["ід"] for р in пул.зібрати(початок, 1, 3, self.каталог).речі}
@@ -387,7 +387,7 @@ class ЧергаЗаЇїМетою(unittest.TestCase):
     def test_блиск_який_вона_просила(self):
         р = _за("a", "низ", вид="skirt", блиск="shiny; sparkles yes")
         self.assertEqual(_осі(р, _день(["hips"]))[1]["K-COL-08"][0], НЕ)
-        self.assertNotIn("K-COL-08", _осі(р, _день(["hips"], {"блиск.іскриться": ["yes"]}))[1])
+        self.assertNotIn("K-COL-08", _осі(р, _день(["hips"], {"shine.sparkles": ["yes"]}))[1])
 
     def test_посадка_за_довшої_лінії(self):
         self._звірити("K-FIT-04", _дня(мета_важливо=("taller",)), (

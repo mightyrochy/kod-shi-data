@@ -62,7 +62,7 @@ class Незнане(unittest.TestCase):
         self.assertEqual(_умови(_річ("c", рядки=" | back closed\nskin shown belly"), межі), [])
 
     def test_вовна(self):
-        вовна = {"composition": ["вовна"]}, {"material.what": ["wool suiting", "wool coating"]}
+        вовна = {"composition": ["wool"]}, {"material.what": ["wool suiting", "wool coating"]}
         мовчить, бавовна, вовняна = (
             _річ("a", "sweater"),
             _річ("b", "sweater", "\nmaterial woven cotton or viscose; where outside", склад=("cotton",)),
@@ -99,7 +99,7 @@ class Незнане(unittest.TestCase):
     def test_ознака_цілком(self):
         """#6785: на відмову від будь-якого рисунка річ без запису про рисунок — «запис мовчить»: ні знята, ні чиста;
         так само «не певний», однотонна вона чи з рисунком."""
-        межі = {"речі": [{"рисунок": ["є"]}]}
+        межі = {"речі": [{"pattern": ["any"]}]}
         for ід, рядки, знята, мовчить in (("мовчить", "", False, True), ("однотонна", " | pattern none", False, False),
                                           ("floral", "\npattern what floral", True, False),
                                           ("не_певний", "\npattern ?", False, True)):

@@ -36,8 +36,8 @@ class WardrobeDetails(unittest.TestCase):
         original, item = combine([FLORAL], {"pattern.what": ("floral",)})
         self.assertEqual(item.фото_ід, "f1")
         self.assertEqual(item.запис.списки["pattern"], original.запис.списки["pattern"])
-        self.assertEqual(patterns(item), [{"рисунок.що": ("floral",), "рисунок.розмір": ("small",),
-                                           "рисунок.контраст": ("sharp",), "рисунок.де": ("all over",)}])
+        self.assertEqual(patterns(item), [{"pattern.what": ("floral",), "pattern.size": ("small",),
+                                           "pattern.contrast": ("sharp",), "pattern.where": ("all over",)}])
         description = knowledge.опис_закріпленої(item)
         self.assertEqual(description["description"], DESCRIPTION)
         self.assertEqual(description["record"], original.запис.рядки)

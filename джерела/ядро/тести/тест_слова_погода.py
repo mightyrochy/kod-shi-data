@@ -138,7 +138,7 @@ class ШарНіг(unittest.TestCase):
         сукня = річ_запису("place dress | kind dress | hem knee")
         for смуга in ХОЛОДНО_НОГАМ:
             день = _день(смуга)
-            без = replace(день, відмови={"речі": ({"kind": ("колготки",)},)})
+            без = replace(день, відмови={"речі": ({"kind": ("tights",)},)})
             for вид in ("ремонт", "вибір"):
                 with self.subTest(смуга=смуга, вид=вид):
                     self.assertIn("K-WEA-07", _коди(день, сукня, вид=вид))

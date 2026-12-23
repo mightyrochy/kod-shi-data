@@ -15,7 +15,7 @@ from ядро.тести.величини_спільне import _план
 # Барва запису за відтінком старого коду: родина, світлота, тепло.
 _БАРВИ = {"black": ("black", "very dark"), "yellowish_white": ("white", "very light", "warm"),
           "vivid_red": ("red",), "vivid_blue": ("blue",), "vivid_green": ("green",), "medium_gray": ("grey",),
-          "light_gray": ("сірий", "світлий"), "dark_gray": ("grey", "dark"), "strong_yellow": ("yellow",)}
+          "light_gray": ("grey", "light"), "dark_gray": ("grey", "dark"), "strong_yellow": ("yellow",)}
 _МІСЦЯ = {"dress": ("dress", "dress"), "shoes": ("shoes", "pumps"), "sandals": ("shoes", "heeled sandals"),
           "boots": ("shoes", "tall boots"), "jeans": ("bottom", "jeans"), "trousers": ("bottom", "trousers"),
           "skirt": ("bottom", "skirt"), "jacket": ("outer layer", "blazer"), "bag": ("bag", "bag"),
@@ -129,8 +129,8 @@ class СкладВимог(TestCase):
         """Ширше прохання про той самий вид — не окрема вимога; прохання з власною ознакою лишається."""
         молочна = НазванаРіч("молочну сукню", її_річ=False, запис={**СУКНЯ, **МОЛОЧНИЙ})
         чорна = річ.читати(_рядок("a", "сукня", "dress", відтінок="black"))
-        for запис, лишається in ((СУКНЯ, False), ({"kind": ("сукня", "спідниця")}, False),
-                                 ({**СУКНЯ, "material.what": ("атлас, шовк",)}, True), ({"kind": ("skirt",)}, True)):
+        for запис, лишається in ((СУКНЯ, False), ({"kind": ("dress", "skirt")}, False),
+                                 ({**СУКНЯ, "material.what": ("satin or silk",)}, True), ({"kind": ("skirt",)}, True)):
             with self.subTest(запис=запис):
                 день = Ситуація(1, {"названі_речі": (молочна,), "бажання": Факт((запис,), "її_слова", ("сукню",))})
                 умови = вимоги.бажання(день)
@@ -179,8 +179,8 @@ class СкладВимог(TestCase):
             заяви[ід] = [п[1].get("request_words") for п in причини if п[0] == "requested_item_missing"]
         self.assertEqual(заяви, {"чорна": [], "молочна": [], "червона": [(слова,)]})
         прохання = [запит._прохання(п) for п, _ in добір.вимоги if "her_wish" in п]
-        self.assertIn('"any_of_colours": [{"кольори.родина": ["чорний"]}, '
-                      '{"кольори.родина": ["білий"], "кольори.тепло": ["теплий"]}]',
+        self.assertIn('"any_of_colours": [{"colours.family": ["black"]}, '
+                      '{"colours.family": ["white"], "colours.undertone": ["warm"]}]',
                       json.dumps(прохання, ensure_ascii=False))
 
     def test_срібні_босоніжки_лишають_вид_а_колір_невідомим(self):

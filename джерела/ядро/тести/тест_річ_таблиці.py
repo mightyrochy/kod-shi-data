@@ -83,7 +83,7 @@ class Стани(unittest.TestCase):
         давній, новий = річ(рядки, 1), річ(рядки)
         self.assertEqual((давній["shoulder"].стан, давній["shoulder"].слова), (ЗВИЧНЕ, ("natural",)))
         self.assertEqual(давній["photos show"].стан, НЕ_ПИТАЛИ)
-        self.assertNotIn("рисунок", {в.ключ for в in давній.вади})
+        self.assertNotIn("pattern", {в.ключ for в in давній.вади})
         self.assertEqual((новий["shoulder"].стан, новий["photos show"].стан), (НЕ_ЗНАЄМО, НЕ_ЗНАЄМО))
         self.assertLessEqual({"shoulder", "photos show", "pattern"}, {в.ключ for в in новий.вади})
 
@@ -128,7 +128,7 @@ class Порівняння(unittest.TestCase):
 
 class Читання(unittest.TestCase):
     def test_списки(self):
-        р = річ("d slit at side / front, main: високий розріз\nd elastic at bottom edge, seen : зблизька: гумка\n"
+        р = річ("d slit at side / front, main: високий розріз\nd elastic at bottom edge, up close: гумка\n"
                 "c base, main, khaki, olive / green, medium, muted, warm: теплий хакі\n"
                 "c trim, small, black: чорний кант\n"
                 "place bottom | kind trousers | material leather | material fur; where inside | origin leather imitation\n"
@@ -149,10 +149,10 @@ class Читання(unittest.TestCase):
 
     def test_слово_поза_переліком_не_стає_відповіддю(self):
         р = річ("place shoes | kind other: чешки | shoe toe shape клиноподібний; toes closed | щось дивне")
-        self.assertEqual((р["kind"].слова, р["kind"].своє), (("інше",), ("чешки",)))
+        self.assertEqual((р["kind"].слова, р["kind"].своє), (("other",), ("чешки",)))
         self.assertEqual(р["shoe.toe shape"].стан, НЕ_ЗНАЄМО)
         вади = {(в.ключ, в.чому, в.слово) for в in р.вади}
-        self.assertIn(("взуття.носок", ПОЗА_ПЕРЕЛІКОМ, "клиноподібний"), вади)
+        self.assertIn(("shoe.toe shape", ПОЗА_ПЕРЕЛІКОМ, "клиноподібний"), вади)
         self.assertIn(("", НЕ_ПРОЧИТАНО, "щось дивне"), вади)
         self.assertIn(("shoe.sole", ПРОПУЩЕНО, ""), вади)
 
@@ -191,7 +191,7 @@ class Читання(unittest.TestCase):
     def test_стиль_без_сили_перепитуємо(self):
         р = річ("place top | kind cami or bandeau | style rock clearly / boho")
         self.assertEqual(р.стилі, (("rock", "clearly"), ("boho", None)))
-        self.assertIn(("стиль", ПРОПУЩЕНО, "бохо"), {(в.ключ, в.чому, в.слово) for в in р.вади})
+        self.assertIn(("style", ПРОПУЩЕНО, "boho"), {(в.ключ, в.чому, в.слово) for в in р.вади})
 
     def test_доповнення_заступає_лише_те_чого_бракувало(self):
         рядки = ("d pleats at край, at once: дрібні\nd манжетик at cuff, at once: білий\nc base, main, blue: синій\n"
@@ -229,7 +229,7 @@ class СправжніЗаписи(unittest.TestCase):
                 self.assertEqual("set" in р.місця, bool(р.речі))
                 for р_ in р.речі or (р,):
                     # 541: перша «+» — чернетка моделі про обидві речі разом, з двома місцями й двома видами.
-                    двічі = ("вид", ДВІ_ВІДПОВІДІ) in {(в.ключ, в.чому) for в in р_.вади}
+                    двічі = ("kind", ДВІ_ВІДПОВІДІ) in {(в.ключ, в.чому) for в in р_.вади}
                     self.assertTrue(р_["kind"].знаємо or двічі and номер[-1] == "541")
 
     def test_читач_розуміє_рядки(self):
@@ -280,7 +280,7 @@ class ТеСамеПитанняДвічі(unittest.TestCase):
         рядки = "place bag | kind bag\nshine amount matte; where all over | shine amount shiny; where all over"
         р = річ(рядки)
         self.assertEqual((р["shine.amount"].стан, р["shine.where"].слова), (НЕ_ЗНАЄМО, ("all over",)))
-        self.assertEqual([в.слово for в in р.вади if в.чому == ДВІ_ВІДПОВІДІ], ["матове / блищить"])
+        self.assertEqual([в.слово for в in р.вади if в.чому == ДВІ_ВІДПОВІДІ], ["matte / shiny"])
         після = прочитати(рядки, таблиця.РЕДАКЦІЯ, доповнення="shine amount matte; where small areas")
         self.assertEqual((після["shine.amount"].слова, після["shine.where"].слова), (("matte",), ("all over",)))
         self.assertNotIn(ДВІ_ВІДПОВІДІ, {в.чому for в in після.вади})

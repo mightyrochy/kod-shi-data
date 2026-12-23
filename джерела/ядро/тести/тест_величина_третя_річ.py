@@ -291,11 +291,11 @@ class НамірІЗаняттяДня(unittest.TestCase):
         речі = tuple(map(_з_каталогу, ("ж-04516@stolyarchuk.com.ua", "ж-02205@cooshwear.com", "ж-08678@attico.ua")))
         # Ознак інтересу в записі цих речей нема; взуття третьої речі не дає.
         речі = tuple(_із_записом(р) if р.слот in _ВИДИ else р for р in речі)
-        хоче = lambda стиль: replace(self._день(), бажання=({"source": "wishes", "her_wish": {"стиль": (стиль,)}},))
+        хоче = lambda стиль: replace(self._день(), бажання=({"source": "wishes", "her_wish": {"style": (стиль,)}},))
         коди = lambda д: {к for к, *_ in величина.причини(речі, д)[0]}
         self.assertEqual(коди(self._день()), {"outfit_no_third_piece"})
-        self.assertEqual(коди(хоче("класика")), {"outfit_no_third_piece"})
-        self.assertEqual(коди(хоче("мінімалізм")), set())
+        self.assertEqual(коди(хоче("classic")), {"outfit_no_third_piece"})
+        self.assertEqual(коди(хоче("minimalism")), set())
 
     def test_помітний_намір_знімає_кілька_фокусів(self):
         from ядро.величини import фокус
@@ -320,7 +320,7 @@ class ДеталіЙОздобаОднимПолем(unittest.TestCase):
     def test_оборки_й_вишивка_в_одному_переліку_обидві_ознаки_інтересу(self):
         from ядро import питання_речі
 
-        що, = (ч["слова"] for ч in питання_речі.ПИТАННЯ["details"]["частини"] if ч["частина"] == "що")
+        що, = (ч["слова"] for ч in питання_речі.ПИТАННЯ["details"]["частини"] if ч["частина"] == "what")
         self.assertLessEqual(set(величина.ОЗНАКИ_ІНТЕРЕСУ) | set(величина.БУДЕННІ), set(що))
         for деталі in (("ruffle",), ("embroidery",), ("ruffle", "embroidery")):
             with self.subTest(деталі=деталі):

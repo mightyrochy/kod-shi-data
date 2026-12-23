@@ -60,7 +60,7 @@ class ЦілийОбразОдногоЖанру(unittest.TestCase):
         self.assertEqual(_заяви(речі)[0][КОД][0], {"genres": ["outdoor"]})
         речі = [_р("в", "верх", "streetwear", "outdoor"), _р("н", "низ", "streetwear", "outdoor"),
                 _р("т", "взуття", "streetwear", "outdoor")]
-        self.assertEqual(_заяви(речі)[0][КОД][0], {"genres": ["streetwear", "outdoor"]})
+        self.assertEqual(_заяви(речі)[0][КОД][0], {"genres": ["outdoor", "streetwear"]})
 
     def test_стиль_комплекту_спільний_його_речам(self):
         комплект = річ_запису("place set | kind matching set | style sporty clearly\n+\nplace top | kind cami or bandeau\n+\n"
@@ -81,9 +81,9 @@ class КоЛиМовчить(unittest.TestCase):
     def test_стиль_який_вона_назвала_не_костюм_крім_вишиванки(self):
         for жанр in sorted(величина.ЖАНРИ):
             with self.subTest(жанр=жанр):
-                день = replace(_день(), бажання=({"source": "wishes", "her_wish": {"стиль": (жанр,)}},))
+                день = replace(_день(), бажання=({"source": "wishes", "her_wish": {"style": (жанр,)}},))
                 заяви, _ = _заяви([_р("в", "верх", жанр), _р("н", "низ", жанр), _р("т", "взуття", жанр)], день)
-                self.assertEqual(set(заяви), {КОД} if жанр == "український етно" else set())
+                self.assertEqual(set(заяви), {КОД} if жанр == "ukrainian ethno" else set())
 
     def test_одна_жанрова_річ_на_базі_тиша(self):
         речі = [_р("в", "верх", "classic"), _р("н", "низ", "classic", "minimalism"), _р("т", "взуття", "outdoor")]
@@ -167,7 +167,7 @@ class Ремонт(unittest.TestCase):
     def test_заява_має_ремонт_у_судовому_форматі(self):
         заміни = {"1": _р("з1", "верх", "classic")}
         речі = self._речі()
-        сирі = [("K-CRA-09", КОД, (1, 2, 3), {"факти": {"genres": ["похідний"]}})]
+        сирі = [("K-CRA-09", КОД, (1, 2, 3), {"факти": {"genres": ["outdoor"]}})]
         вихід = величини.з_ремонтом(сирі, {"в": 1, "н": 2, "т": 3}, речі, заміни, 3, _день())
         self.assertEqual(вихід[0][3]["ремонт"], [{"item": 1, "options": ["1"]}])
 
@@ -179,7 +179,7 @@ class Адреса(unittest.TestCase):
         self.assertEqual(величини.ПРАВИЛА[КОД], "K-CRA-09")
         self.assertIn(КОД, величини.З_РЕМОНТОМ)
         # оцінка складу без дії — не слова про образ (#6778)
-        self.assertIsNone(величини.слова(КОД, {"genres": ["похідний"]}))
+        self.assertIsNone(величини.слова(КОД, {"genres": ["outdoor"]}))
 
     def test_суд_каже_заяву_про_образ_цілим_а_в_дні_заняття_мовчить(self):
         речі = [_р("в", "верх", "outdoor"), _р("н", "низ", "outdoor"), _р("т", "взуття", "outdoor", "streetwear")]

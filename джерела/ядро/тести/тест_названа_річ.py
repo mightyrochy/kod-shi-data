@@ -105,19 +105,19 @@ class НазванаРічДоКартки(TestCase):
         каталог = [*self.каталог, інша_крамниця, інша_тканина]
         названа = НазванаРіч("Dedoce", назва="Dedoce", її_річ=False)
         for прохання in (названа, replace(названа, крамниця="bella-bicchi.com"),
-                         replace(названа, запис={"composition": ("бавовна",)})):
+                         replace(названа, запис={"composition": ("cotton",)})):
             with self.subTest(прохання=прохання):
                 день = Ситуація(1, {"названі_речі": (прохання,)})
                 добір, тіло, _ = self._добір(день, каталог)
                 self.assertFalse(добір.бажані)
                 self.assertEqual([п["name"] for п in тіло["needed"] if "name" in п], ["Dedoce"])
-        точна = replace(названа, крамниця="bella-bicchi.com", запис={"composition": ("бавовна",)})
+        точна = replace(названа, крамниця="bella-bicchi.com", запис={"composition": ("cotton",)})
         добір, _, _ = self._добір(Ситуація(1, {"названі_речі": (точна,)}), каталог)
         self.assertEqual([п["item_id"] for п in добір.бажані], [_КАТАЛОЖНА_СУКНЯ])
 
         день = Ситуація(1, {"бажання": Факт(({"kind": ("dress",)},), "її_слова", "хочу сукню")})
         добір, тіло, _ = self._добір(день)
-        self.assertEqual(тіло["her_wishes"], [{"kind": "dress", "record": {"вид": ["сукня"]}}])
+        self.assertEqual(тіло["her_wishes"], [{"kind": "dress", "record": {"kind": ["dress"]}}])
         self._картка(день, добір, _ІНША_СУКНЯ)
 
 
@@ -145,7 +145,7 @@ class ВласнаРічПісляЗаміни(TestCase):
             тіло = json.loads(виклик["модель"]["messages"][0]["content"])
             if виклик["вид"] == "заміна":
                 self.assertEqual(тіло["her_items"], [{"n": чоботи, "name": "замшеві чоботи", "photo": False,
-                                                       "record": {"вид": ["чоботи"], "матеріал.що": ["замша"]}}])
+                                                       "record": {"kind": ["tall boots"], "material.what": ["suede"]}}])
                 self.assertIn(запит._ЇЇ_РЕЧІ, тіло["task"]["rules"])
                 self.assertEqual([р[0] for р in тіло["outfit"]["rows"]], [адреси[сукня], адреси[сумка]])
                 self.assertEqual([р[0] for р in тіло["candidates"]["rows"]], [адреси[інша_сумка]])
@@ -184,7 +184,7 @@ class НазваЇїСловами(TestCase):
         from ядро.тести.тест_н4 import її
 
         слова = "на роботу пішки, увесь день дощ, взуття — замшеві чоботи"
-        відповідь = ситуації._в(named_items=[{"record": {"вид": ["чоботи"], "матеріал.що": ["замша"]},
+        відповідь = ситуації._в(named_items=[{"record": {"kind": ["tall boots"], "material.what": ["suede"]},
                                              "call": "замшеві чоботи", "quote": "замшеві чоботи"}])
         с, збій, _ = ситуації.прогнати(її(слова), [{"текст": відповідь}])
         self.assertIsNone(збій)
@@ -193,7 +193,7 @@ class НазваЇїСловами(TestCase):
                          (НЕВІДОМО, "замшеві чоботи", "замшеві чоботи"))
         self.assertEqual(запит._випадок(с)["named_items"][0]["name"], "замшеві чоботи")
         self.assertEqual(знання.описи_закріплених(с), {}, "бажання без підтвердження власності не займає місця")
-        її_відповідь = ситуації._в(named_items=[{"record": {"вид": ["чоботи"], "матеріал.що": ["замша"]},
+        її_відповідь = ситуації._в(named_items=[{"record": {"kind": ["tall boots"], "material.what": ["suede"]},
                                                 "call": "замшеві чоботи", "quote": "замшеві чоботи", "hers": "yes"}])
         власна, збій, _ = ситуації.прогнати(її(слова), [{"текст": її_відповідь}])
         self.assertIsNone(збій)

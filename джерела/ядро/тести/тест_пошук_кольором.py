@@ -58,7 +58,7 @@ class ПошукКольором(unittest.TestCase):
 
     def test_рядок_найближчої_речі_каже_колір_словами(self):
         for кольори, назви in (((колір("white", "very light"), СИНЯ), ["white", "blue"]), ((ДЖИНСОВА,), ["blue"])):
-            self.assertEqual(П.рядок_речі(читати(річ("т", *кольори)).запис)["кольори.родина"], назви)
+            self.assertEqual(П.рядок_речі(читати(річ("т", *кольори)).запис)["colours.family"], назви)
 
 
 def взуття(ід, вид, підбор, тепло):
@@ -78,14 +78,14 @@ class ПошукЇїСловами(unittest.TestCase):
                 взуття("черевики", "flat ankle boots", "none", "well"),
                 взуття("підбор", "tall boots", "block", "well"),
                 взуття("голі", "tall boots", "none", "not at all")]
-        точні, ближчі = self.знайти(речі, вид=["tall boots", "flat ankle boots"], гріє=["well"], **{"shoe.heel": ["none"]})
-        self.assertEqual(точні, ["теплі", "flat ankle boots"], "слова одного ключа — варіанти: підходить кожне")
-        self.assertEqual(ближчі, {"підбор": (("shoe.heel",), ()), "голі": (("гріє",), ())})
+        точні, ближчі = self.знайти(речі, **{"kind": ["tall boots", "flat ankle boots"], "warms": ["well"], "shoe.heel": ["none"]})
+        self.assertEqual(точні, ["теплі", "черевики"], "слова одного ключа — варіанти: підходить кожне")
+        self.assertEqual(ближчі, {"підбор": (("shoe.heel",), ()), "голі": (("warms",), ())})
 
     def test_рисунок_хоч_який(self):
         речі = [річ("горох", СИНЯ, ще="\npattern dots; name горох"), річ("гладка", СИНЯ, ще=" | pattern none")]
-        self.assertEqual(self.знайти(речі, вид=["blouse"], рисунок=["є"]), (["горох"], {"гладка": (("рисунок",), ())}))
-        self.assertEqual(self.знайти(речі, вид=["blouse"], рисунок=["нема"])[0], ["гладка"])
+        self.assertEqual(self.знайти(речі, kind=["blouse"], pattern=["any"]), (["горох"], {"гладка": (("pattern",), ())}))
+        self.assertEqual(self.знайти(речі, kind=["blouse"], pattern=["none"])[0], ["гладка"])
 
     def test_поля_спільні_з_розмовою(self):
         self.assertEqual(П.ПАРАМЕТРИ["record"]["$ref"], ЗАПИС_ПОСИЛАННЯ["$ref"])

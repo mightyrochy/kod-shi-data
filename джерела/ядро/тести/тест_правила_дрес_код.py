@@ -56,7 +56,7 @@ class ДресКод(unittest.TestCase):
         self.assertEqual(_вирок(закрите, "business_formal"), (ТАК, None))
         self.assertIsNone(_вирок(відкрите, "cocktail"))
         self.assertIsNone(_вирок("place shoes | kind pumps", "business_formal"))
-        self.assertEqual(_вирок(відкрите, "business_formal", **{"взуття.пальці": ["відкриті"]}), (ТАК, None))
+        self.assertEqual(_вирок(відкрите, "business_formal", **{"shoe.toes": ["open"]}), (ТАК, None))
 
 
 def _на_роботі(річ, *, код=None, **етап):

@@ -21,7 +21,7 @@ _ПУНКТ = "accessories.necklace_off_neckline"
 
 def _рядки(місце, край):
     """Запис за таблицею: кольє звисає до `край`, виріз одягу кінчається на `край`; None — запис про це мовчить."""
-    вид = {"верх": "blouse", "кольє": "кольє", "низ": "trousers", "взуття": "flat ankle boots"}[місце]
+    вид = {"верх": "blouse", "кольє": "necklace", "низ": "trousers", "взуття": "flat ankle boots"}[місце]
     поля = ({"кольє": f" | jewellery hangs to {край}", "верх": f" | neckline shape round; lowest {край}"}[місце]
             if край else "")
     return f"place {місце_слота(місце)} | kind {вид}{поля}"

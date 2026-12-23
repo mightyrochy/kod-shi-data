@@ -126,29 +126,29 @@ class Обсяг(TestCase):
 
     def test_ворс_обʼємний_за_звичайної_посадки(self):
         """K-OUT-22: ширина — крій плюс ворс. Оздоба ворсом, приталений контур і гладке пальто об'єму не дають."""
-        шуба = dict(обсяг="top straight; waist straight", поверхня="fluffy", рельєф="strong")
+        шуба = {"fit": "top straight; waist straight", "surface": "fluffy", "relief": "strong"}
         комір = "wool coating; where outside | material fur; where trim"
         ворс, нема, не_знаємо = (({"bulk": "pile"}, ("п", "н")), "суджено"), (None, "суджено"), (None, "немає_входу")
         for назва, зміни, очікуємо in (
-                ("шуба", {}, ворс), ("букле", {"поверхня": "looped", "рельєф": "visible"}, ворс),
+                ("шуба", {}, ворс), ("букле", {"surface": "looped", "relief": "visible"}, ворс),
                 ("хутро", {"material": "fur; where outside", "surface": "", "relief": "visible"}, ворс),
                 ("начісана вовна", {"material": "wool coating; where outside", "relief": "visible"}, не_знаємо),
                 ("хутряний комір", {"material": комір, "surface": "smooth"}, нема),
                 ("комір на вільному пальті", {"material": комір, "surface": "smooth", "thickness": "medium",
                                               "fit": "top loose; waist straight"}, нема),
-                ("короткий ворс", {"рельєф": "faint"}, нема), ("гладке", {"поверхня": "smooth"}, нема),
-                ("приталена", {"обсяг": "top straight; waist fitted"}, нема),
-                ("контур невідомий", {"обсяг": "top straight"}, не_знаємо),
-                ("тісна", {"обсяг": "top fitted; waist straight"}, нема),
-                ("посадки не знаємо", {"обсяг": "waist straight"}, ворс)):
+                ("короткий ворс", {"relief": "faint"}, нема), ("гладке", {"surface": "smooth"}, нема),
+                ("приталена", {"fit": "top straight; waist fitted"}, нема),
+                ("контур невідомий", {"fit": "top straight"}, не_знаємо),
+                ("тісна", {"fit": "top fitted; waist straight"}, нема),
+                ("посадки не знаємо", {"fit": "waist straight"}, ворс)):
             with self.subTest(назва):
                 self.assertEqual(self._над(**{**шуба, **зміни}), очікуємо)
 
     def test_два_розвʼязки_й_видима_лінія(self):
         """Вужчий низ, коротший шар, відкрита нога, названа лінія — об'єм уже врівноважено."""
-        for назва, дані in (("вужчий низ", dict(низ={"обсяг": "hips straight", "донизу": "even"})),
+        for назва, дані in (("вужчий низ", dict(низ={"fit": "hips straight", "toward hem": "even"})),
                             ("короткий шар", dict(край="waist")),
-                            ("ногу видно", dict(низ={"вид": "skirt", "край": "above knee"})),
+                            ("ногу видно", dict(низ={"kind": "skirt", "hem": "above knee"})),
                             ("низ сховано", dict(край="floor")),
                             ("лінію названо", dict(як={"п": {"visible_line": "defined_waist"}}))):
             with self.subTest(назва):
@@ -163,9 +163,9 @@ class Обсяг(TestCase):
             self.assertEqual(заяви.get("volume_not_cancelled_by_volume"), очікуємо)
 
     def test_непевне_лишається_невідомим(self):
-        пояс = _річ("я", "пояс", вид="пояс")
+        пояс = _річ("я", "пояс", вид="belt")
         for назва, дані in (("край на стегнах", dict(край="widest hips")),
-                            ("низ без крою", dict(низ={"обсяг": "", "донизу": ""})),
+                            ("низ без крою", dict(низ={"fit": "", "toward hem": ""})),
                             ("пояс без слова", dict(ще=(пояс,))), ("відкрите над прилеглим верхом", dict(смуга="cool"))):
             with self.subTest(назва):
                 self.assertEqual(self._над(**дані), (None, "немає_входу"))
@@ -181,12 +181,12 @@ class РемонтОднієюЗаміною(TestCase):
     """Ремонт дає лише адреса, заміна якої сама прибирає причину: інакше код даремно міряє весь пул."""
 
     def test_дві_вільні_речі_під_пальтом(self):
-        вільна = dict(вид="cardigan", обсяг="top voluminous", товщина="medium")
-        пальто, верх = _пальто(), _верх(**{**вільна, "вид": "sweater"})
+        вільна = {"kind": "cardigan", "fit": "top voluminous", "thickness": "medium"}
+        пальто, верх = _пальто(), _верх(**{**вільна, "kind": "sweater"})
         for кофта, смуга, очікуємо in (
                 (None, "frost", [False, True]), (вільна, "frost", [False, False]),
-                ({**вільна, "обсяг": ""}, "frost", [False, False]),
-                ({**вільна, "обсяг": "top straight"}, "frost", [False, True]), (вільна, "cool", [True, False])):
+                ({**вільна, "fit": ""}, "frost", [False, False]),
+                ({**вільна, "fit": "top straight"}, "frost", [False, True]), (вільна, "cool", [True, False])):
             with self.subTest(кофта=кофта, смуга=смуга):
                 речі = [пальто, верх, *([_річ("к", "outer layer", **кофта)] if кофта else [])]
                 вдягнено = {"п": {"unbuttoned": "no"}}

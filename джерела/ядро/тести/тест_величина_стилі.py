@@ -24,7 +24,7 @@ def _р(ід, слот, *стилів, сила="clearly", вид=None, ще=(),
 
 
 def _день(стиль=None, намір=None, погода="mild", опади="none"):
-    бажання = ({"source": "wishes", "her_wish": {"стиль": [стиль]}},) if стиль else ()
+    бажання = ({"source": "wishes", "her_wish": {"style": [стиль]}},) if стиль else ()
     сказала = {"намір": (Факт(намір, "форма"),)} if намір else {}
     return під_день.День(погода=погода, опади=опади, бажання=бажання, ситуація=Ситуація(1, сказала))
 
@@ -47,7 +47,7 @@ class Стилі(unittest.TestCase):
         return стилі.стани(стилі.виміряти(речі, день or _день()))["K-REG-05"]["стан"]
 
     def test_дві_на_дві_сперечаються(self):
-        self.assertEqual(self._вирок(ДВА_НА_ДВА), ((["класика", "похідний"], {"в", "н", "т", "с"}), False))
+        self.assertEqual(self._вирок(ДВА_НА_ДВА), ((["classic", "outdoor"], {"в", "н", "т", "с"}), False))
         self.assertEqual(self._стан(ДВА_НА_ДВА), "суджено")
 
     def test_одна_річ_другого_стилю_цитата(self):
@@ -58,7 +58,7 @@ class Стилі(unittest.TestCase):
         верх, туфлі, воркер = (речі_проб()[ід] for ід in (
             "ж53-b1059e8cb28fe2f3ce60@likeangel.com.ua", "ж-09242@cultboutique.com.ua", "ж-09168@emmeliedelage.com"))
         self.assertEqual(self._вирок((верх, туфлі, воркер)),
-                         ((["романтичний", "робітничий"], {верх.ід, туфлі.ід, воркер.ід}), False))
+                         ((["romantic", "workwear"], {верх.ід, туфлі.ід, воркер.ід}), False))
         self.assertEqual(self._вирок((верх, туфлі, воркер), _день(намір="statement")), (None, False))
         self.assertEqual(self._вирок((верх, воркер)), (None, False))
 
@@ -77,7 +77,7 @@ class Стилі(unittest.TestCase):
         self.assertEqual(self._без_ведучого((*речі, _р("с", "сумка", "romantic", сила="slightly"))), ([], True))
         self.assertEqual(self._без_ведучого(речі, поза=1), ([], True))
         # Веде стиль, який назвала вона; сміливий намір і заявлена еклектика — теж не вада.
-        for день in (_день(стиль="бохо"), _день(намір="statement")):
+        for день in (_день(стиль="boho"), _день(намір="statement")):
             self.assertEqual(self._без_ведучого(речі, день), ([], False))
         self.assertEqual(self._без_ведучого((*речі, _р("с", "сумка", "dramatic"))), ([], False))
 
@@ -88,9 +88,9 @@ class Стилі(unittest.TestCase):
         self.assertEqual(self._вирок((*ДВА_НА_ДВА[:3], _р("с", "сумка", "outdoor", "classic"))), (None, False))
 
     def test_стиль_який_вона_назвала_і_помітний_намір_знімають_питання(self):
-        self.assertEqual(self._вирок(ДВА_НА_ДВА, _день(стиль="похідний")), (None, False))
+        self.assertEqual(self._вирок(ДВА_НА_ДВА, _день(стиль="outdoor")), (None, False))
         self.assertEqual(self._вирок(ДВА_НА_ДВА, _день(намір="statement")), (None, False))
-        self.assertIsNotNone(self._вирок(ДВА_НА_ДВА, _день(стиль="бохо"))[0])
+        self.assertIsNotNone(self._вирок(ДВА_НА_ДВА, _день(стиль="boho"))[0])
 
     def test_захист_від_холоду_й_дощу_не_стиль(self):
         речі = (_р("т", "взуття", "classic"), _р("с", "сумка", "classic"), _р("ш", "головний_убір", "outdoor"),
