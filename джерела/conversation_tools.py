@@ -291,6 +291,26 @@ from ядро.слова_правил.розмова import ТЕМИ as _ТЕМ�
         "показ": "картка під реплікою з результатом зміни чи причиною відмови",
         "функція": "замінитиРічП",
     },
+    # Те саме, що форма «Посадка й стан» речі в гардеробі: про посадку й сліди носіння знає лише вона.
+    "mark_her_thing": {
+        "робить": "записати в її річ сказане про неї: сидить чи ні, які сліди носіння",
+        "для_моделі": "writes into her thing what she says of it: whether it fits her, what wear it shows",
+        "коли": "she says that a thing of her_things does not fit her (too tight, too big, rubs, uncomfortable) or fits again, "
+                "or how worn it is. Her request is not needed: saying it is enough",
+        "вхід": {"type": "object", "additionalProperties": False, "required": ["id"], "properties": {
+            "id": {"type": "string", "minLength": 1, "description": "from her_things"},
+            "fit": {"type": "string", "enum": ["no", "yes"]},
+            "wear": {"type": "array", "items": {"type": "string", "enum": ["pilling", "stretched", "worn_heels", "scuffed"]},
+                     "description": "every sign of wear the thing has now, with those already in her_things; [] when none is left"}}},
+        "переліки": {"id": "her_things"},
+        "вихід": {"type": "object", "additionalProperties": False, "required": ["done"], "properties": {
+            "done": {"type": "boolean", "description": "чи записано"},
+            "name": {"type": "string", "description": "назва речі — її ввід"},
+            "fit": {"type": "string", "description": "що записано про посадку: no | yes; не казала — поля нема"},
+            "wear": {"type": "array", "description": "які сліди носіння тепер записано; не казала — поля нема"}}},
+        "показ": "картка під реплікою: що записано про річ і чи йде вона в образи",
+        "функція": "Rack.markThing",
+    },
 }
 
 # Переліки цього ходу: ім'я в промпті → ключ входу ендпойнта `мова`, який дає показ (`ходомРозмовиП`), і поля запису.
@@ -321,8 +341,9 @@ from ядро.слова_правил.розмова import ТЕМИ as _ТЕМ�
                                     "one (ids p1, p2 …, the same as in result of that message) and the items she attached "
                                     "to her messages (ids a1, a2 …; hers — she already has it)"},
             "her_things": {"вхід": "гардероб", "поля": {"id": "ід", "name": "name", "kind": "kind", "colour": "hue",
-                                                         "fit": "fit"},
-                           "опис": "her own things in the app (name — her words; fit no — it does not fit her)"},
+                                                         "fit": "fit", "wear": "wear"},
+                           "опис": "her own things in the app (name — her words; fit no — it does not fit her; "
+                                   "wear — the signs of wear she named)"},
             "palette_options": {"вхід": "палітра", "поля": {"id": "ід", "part": "частина", "name": "мітка",
                                                              "advised": "радимо", "chosen": "обрано"},
                                 "опис": "gamuts and available bases"}}

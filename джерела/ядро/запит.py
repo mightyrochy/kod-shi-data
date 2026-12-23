@@ -28,6 +28,7 @@ from .величини import ПРО_ВИБІР, _вдягнено
 from .величини.метали import ТОН_ЇЇ_МЕТАЛУ, тони_металу
 from .величини.палітра import повторює
 from .величини.схема import ЇЇ_АВТОРИ
+from .її_барви import її_риси
 
 НАРЯД = None
 with Path(__file__).with_name("дані").joinpath("запити.json").open(encoding="utf-8") as _файл:
@@ -523,9 +524,10 @@ def _відлуння_її_барв(межа, картка, ситуація, з
     план = ситуація.план_палітри or {}
     причини = {з["code"] for з in (план.get("повідомлення") or {}).get("statements", ())}
     особа = план.get("особа") or {}
-    риси = [(_ВІДЛУННЯ_ОЧЕЙ, (особа.get("eyes") or {}).get("families"))]
+    її = її_риси(особа, getattr(ситуація, "риси_портрета", None))
+    риси = [(_ВІДЛУННЯ_ОЧЕЙ, її.get("eyes"))]
     if "why_her_hair" in причини:
-        риси.append(("item_echoes_her_hair", (особа.get("hair") or {}).get("families")))
+        риси.append(("item_echoes_her_hair", її.get("hair")))
     її_тони = set()
     if "why_her_metal" in причини:
         сьогодні = знання.метал_її_прикрас(ситуація)
@@ -537,8 +539,8 @@ def _відлуння_її_барв(межа, картка, ситуація, з
             continue
         колір = запис.поля.get("колір")
         if колір is not None and колір.значення not in (НЕВІДОМО, НЕ_ПЕВНИЙ):
-            for код, сім_ї in риси:
-                if сім_ї and повторює(запис, set(сім_ї)):
+            for код, риса in риси:
+                if риса and повторює(запис, риса):
                     межа.знахідка(код, _ВІДЛУННЯ[код], (ід,))
                     if код == _ВІДЛУННЯ_ОЧЕЙ:
                         про_очі.add(ід)
@@ -2106,7 +2108,11 @@ def запит_розмови(ситуація, репліки, *, модель=
             "item its id; for her question about it request judge_item with her_things; to put it into a look she sees request change_look "
             "with her_thing, and nothing of it in named_items (her cardigan, blazer or vest goes instead of the one the look already "
             "has: replace with that item; else add); reply only says that you are trying it on in that look. If several "
-            "fit her words, ask which.")
+            "fit her words, ask which. When she says that one of them does not fit her or how worn it is, request "
+            "mark_her_thing, even if she only mentions it: it is about the thing and not about the day, so nothing of it in "
+            "refusals, wishes, named_items or facts. reply says that a thing that does not fit no longer goes into looks, and "
+            "when it stands in a look on her screen, offers to put another there. A thing with fit no does not go into looks: "
+            "never offer it, and when she asks for it, say it is marked as not fitting her and ask whether it fits now.")
         if any("unfit_for_weather" in р for р in переліки["her_things"]):
             правила.append(
                 "A thing with unfit_for_weather is never put into a look: that day she would freeze (cold) or be too hot "

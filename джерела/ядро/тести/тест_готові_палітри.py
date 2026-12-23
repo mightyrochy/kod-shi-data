@@ -133,6 +133,20 @@ class ПалітраЇї(unittest.TestCase):
         self.assertIn("gray", в["готові"][0]["вибір"]["база"])
         self.assertIn(("основа", "palette_base_grey_hair", "волосся"), риси(в))
 
+    def test_K_PAL_01_певно_теплій_сірої_основи_не_радять(self):
+        """Тепла нейтраль тієї самої світлоти; сіра — коли підтон невідомий чи холодний, волосся сиве або її слово."""
+        def основи(драп, день=гп.День(), **зміни):
+            р = _портрет(профіль({**СВІТЛА, "eye_family": "brown", "hair_tone": "golden", **зміни}, драп))
+            return {кольори(г)["основа"] for г in гп.зібрати(р.риси, р.самозвіт, день)["готові"]}
+
+        for волосся in ("light", "mid_light", "mid_deep", "deep"):
+            теплі = основи({"метал": "золото"}, hair_depth=волосся)
+            self.assertFalse(теплі & кс.СІРИЙ_РЯД, (волосся, теплі))
+            self.assertGreater(len(теплі), 1)
+            for драп, зміни in (({}, {}), ({"метал": "срібло"}, {}), ({"метал": "золото"}, {"hair_grey": "full"})):
+                self.assertTrue(основи(драп, hair_depth=волосся, **зміни) & кс.СІРИЙ_РЯД, (волосся, драп, зміни))
+        self.assertEqual(основи({"метал": "золото"}, гп.День(основа="dark_gray")), {"dark_gray"})
+
     def test_K_CON_01_на_межі_контрасту_обидві_гілки(self):
         межа = профіль({**СВІТЛА, "skin_depth": "very_light", "eye_family": "brown", "eye_depth": "mid_lightness"})
         вона = гп._Вона(_портрет(межа).риси, {})
@@ -256,6 +270,55 @@ class АкцентЯкийМожнаВдягнути(unittest.TestCase):
                 self.assertIn(родина, без.values(), (очі, глибина, ясність, схема))
             бурих += "brown" in з.values()
         self.assertGreater(бурих, 5)
+
+    def test_повторює_її_очі_лише_барва_з_тією_самою_назвою(self):
+        """#7072: 13 із 85 акцентів «від очей» карооких були рожеві, оливкових — здебільшого жовті, а бірюзових очей —
+        блакитні. Схему за колом така барва тримає, та очей не повторює: підстава тоді — схема."""
+        назва = {"brown": "brown", "olive": "olive", "green": "green", "blue": "blue", "turquoise": "blue_green"}
+        від_очей, партнерів = {очі: 0 for очі in назва}, 0
+        for очі, глибина, волосся, ясність in itertools.product(назва, ("light", "mid_lightness", "deep"),
+                                                               ("light", "very_deep"), ("soft", "clear")):
+            готові = self.готові(_прогону("light", волосся, очі, глибина, clarity=ясність))
+            self.assertGreaterEqual(len(готові), гп.НАЙМЕНШЕ, (очі, глибина, волосся, ясність))
+            for г in готові:
+                к = кольори(г)
+                for ч in г["чому"]:
+                    if ч["код"] in ("palette_accent_echoes_eyes", "palette_base_echoes_eyes"):
+                        self.assertEqual(кс.назва_барви(к[ч["роль"]]), назва[очі], (очі, г["ід"]))
+                        від_очей[очі] += ч["роль"] == "акцент"
+                    партнерів += (ч["код"] == "palette_accent_scheme_partner"
+                                  and кс.назва_барви(к["акцент"]) in ("pink", "red"))
+        self.assertGreater(min(від_очей.values()), 5, від_очей)
+        self.assertTrue(партнерів)
+
+    def test_карим_очам_бордо_не_подано_як_їхній_колір(self):
+        """`deep_reddish_brown` в описах речей — бордовий; карі повторює тепліший `dark_reddish_brown`."""
+        акценти = {кольори(г).get("акцент"): {ч["код"] for ч in г["чому"] if ч["роль"] == "акцент"}
+                   for волосся in ("light", "mid_deep", "very_deep") for ясність in ("soft", "mid_chroma", "clear")
+                   for г in self.готові(_прогону("light", волосся, "brown", "deep", clarity=ясність))}
+        self.assertNotIn("palette_accent_echoes_eyes", акценти.get("deep_reddish_brown", ()))
+        self.assertIn("palette_accent_echoes_eyes", акценти.get("dark_reddish_brown", ()))
+
+    def test_гучніший_акцент_очей_не_робить_гучними_партнерів(self):
+        """ж2: очі оливкові, контраст низький. Приглушеного оливкового акценту нема — оливкова там нейтраль, — тож до
+        нейтралі йде глибокий оливково-зелений, а не жовтий; партнери решти схем лишаються приглушеними."""
+        акценти = {г["вибір"]["схема"]: кольори(г).get("акцент") for г in self.готові(ПРОГОНИ["ж2"])}
+        self.assertEqual(акценти.pop(кс.СХЕМА_АКЦЕНТ), "deep_olive_green")
+        партнери = [кс.гама_коду(к) for к in акценти.values() if к]
+        self.assertTrue(партнери)
+        self.assertEqual(set(партнери), {"приглушені"})
+
+    def test_рожевий_карооким_коли_назвала_вона_і_підстава_її_слово(self):
+        рожевих, р = 0, _портрет(профіль(_прогону("light", "mid_deep", "brown", "mid_lightness")))
+        with patch.object(кольори_каталогу, "лічба", lambda: self.лічба):
+            готові = гп.зібрати(р.риси, р.самозвіт, гп.День(сім_я_акценту="red"))["готові"]
+        for г in готові:
+            підстави = {ч["код"] for ч in г["чому"] if ч["роль"] == "акцент"}
+            if кс.назва_барви(кольори(г).get("акцент") or "black") in ("pink", "red"):
+                рожевих += 1
+                self.assertIn("palette_accent_her_word", підстави)
+                self.assertNotIn("palette_accent_echoes_eyes", підстави)
+        self.assertTrue(рожевих)
 
     def test_палітра_без_повтору_акценту_іде_після_решти(self):
         пізніх = 0

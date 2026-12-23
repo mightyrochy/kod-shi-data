@@ -46,6 +46,13 @@ class СімїТону(unittest.TestCase):
         self.assertEqual(к.тони_блоку("moderate_brown"), {"orange"})
         self.assertEqual(к.тони_блоку("dark_olive_green"), {"yellow", "yellow_green"})
 
+    def test_бордо_карих_очей_не_повторює_а_червонувато_бурі_повторюють(self):
+        """#7072: з 229 речей, чия головна барва — `deep_reddish_brown`, записи звуть лише бордовими 124, лише бурими — 20."""
+        self.assertEqual({код: к.повторює_рису(код, "brown", {"orange"}) for код in (
+            "deep_reddish_brown", "dark_reddish_brown", "moderate_reddish_brown", "deep_yellowish_pink")},
+            {"deep_reddish_brown": False, "dark_reddish_brown": True, "moderate_reddish_brown": True,
+             "deep_yellowish_pink": False})
+
 
 class Нейтраль(unittest.TestCase):
     def test_ахроматичні_блоки_й_нижче_воріт_тону(self):
