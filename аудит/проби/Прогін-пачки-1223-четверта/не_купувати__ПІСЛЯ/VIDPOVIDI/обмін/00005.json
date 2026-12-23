@@ -1,0 +1,28 @@
+{
+ "версія": 1,
+ "запит": {
+  "model": "claude-sonnet-5-5",
+  "max_tokens": 4000,
+  "messages": [
+   {
+    "role": "user",
+    "content": [
+     {
+      "type": "text",
+      "text": "{\"task\": {\"role\": \"You are a personal stylist. Put together one outfit for her case.\", \"rules\": [\"Items one per line, garments first, then shoes and accessories: what it is, cut, length, color with its hex code, fabric.\", \"An outer layer only when the weather needs it; in the warm or hot band there is none.\", \"Last, why this outfit works, in 3–4 sentences.\"], \"limits\": [\"Do not name lightness numbers, body measurements or height in numbers, or body-type labels, and do not say you had limits.\", \"The answer is plain text laid out as the rules say, not JSON.\"], \"language\": \"English\", \"answer\": \"OUTFIT_TEXT\", \"input\": [\"\\\"case\\\" — her case: the occasion, where and when, the weather, the dress code, her wishes and refusals — as codes, her own words as quotes; do not take an item that goes against her refusals or her words\", \"\\\"goal_zones\\\" — the body zones she wants to draw the eye away from, with any goal; keep these zones quiet; the rest of the look follows goal\", \"\\\"person\\\" — facts about her from her photo and measurements, without conclusions: colors in hex (one per measurement), sizes in cm\"]}, \"case\": {\"her_day_in_words\": \"It is an ordinary day. She is going for a walk around the city and to a coffee shop. It is minus five outside. She does not want to buy everything new.\", \"goal\": \"not_said\", \"goal_priorities\": \"not_said\", \"goal_zones\": \"not_said\", \"intent\": [], \"shopping\": {\"value\": \"own_first\", \"source\": \"її_слова\"}, \"wishes\": \"not_said\", \"refusals\": \"not_said\", \"jewelry\": \"not_said\", \"makeup\": \"not_said\", \"palette_scheme\": \"not_said\", \"named_items\": [], \"day\": {\"occasion\": {\"value\": \"everyday\", \"source\": \"її_слова\"}, \"role\": \"unknown\", \"month\": \"unknown\", \"weekday\": \"unknown\", \"weather_band\": {\"value\": \"frost\", \"source\": \"її_слова\"}, \"wind_band\": \"unknown\", \"precipitation\": \"unknown\", \"movement\": {\"value\": \"walk\", \"source\": \"вивела\"}, \"walk_min\": \"unknown\", \"surface\": \"unknown\", \"duration_hours\": \"unknown\", \"season\": {\"value\": \"winter\", \"source\": \"дата\"}, \"light\": \"unknown\", \"salt\": \"unknown\", \"dress_code\": \"unknown\", \"weather_band_range\": \"-8 to below 2 C\", \"stages\": [{\"place\": \"walk\", \"outdoors\": true, \"part_of_day\": \"unknown\", \"source\": \"її_слова\", \"occasion\": \"walk\", \"stage\": 0, \"formality_range\": \"everyday\"}, {\"place\": \"cafe\", \"outdoors\": false, \"part_of_day\": \"unknown\", \"source\": \"її_слова\", \"occasion\": \"everyday\", \"stage\": 1, \"formality_range\": \"everyday\"}], \"place\": \"cafe\", \"unknown\": [\"role\", \"month\", \"weekday\", \"wind_band\", \"precipitation\", \"walk_min\", \"surface\", \"duration_hours\", \"light\", \"salt\", \"dress_code\"]}}, \"person\": {\"skin_hex\": \"#caa38d\", \"hair_hex\": \"#221f1c\", \"eyes_hex\": \"#472911\", \"height_cm\": 154, \"girths_cm\": {\"shoulders\": 90, \"bust\": 84, \"waist\": 64, \"hips\": 88}}}"
+     }
+    ]
+   }
+  ],
+  "temperature": 1
+ },
+ "відповідь": {
+  "status": 200,
+  "contentType": "application/json",
+  "headers": {
+   "x-model": "claude:sonnet"
+  },
+  "body": "{\"content\":[{\"type\":\"text\",\"text\":\"Cream turtleneck sweater, slim fit with a fold-over neck, hip length, warm ivory (#EDE3D1), merino wool; wear a thermal top underneath if you have one.\\nStraight-leg trousers, high rise with a clean front, ankle-bone length, dark chocolate (#3E2A20), heavyweight wool blend with thermal tights underneath.\\nTailored padded coat, softly fitted with a stand collar and concealed closure, just above the knee, warm camel (#A87B52), water-resistant shell with down or synthetic filling.\\nAnkle boots, rounded toe with a low block heel and grippy lug sole, ankle height and sitting under the trouser hem, dark chocolate (#3E2A20), leather with a warm lining.\\nKnit beanie, close-fitting with a small turned cuff, ear-covering length, dark chocolate (#3E2A20), wool.\\nScarf, long and narrow, worn looped once with the ends tucked into the coat, terracotta (#A9553B), soft wool.\\nGloves, fitted, wrist length, dark chocolate (#3E2A20), leather with a knit lining.\\nCrossbody bag, small and structured with an adjustable strap, hip level, cognac (#8A4B2A), leather.\\n\\nThis outfit keeps you warm on a frosty walk, and once you take off the coat and scarf in the coffee shop, the sweater and trousers still look pulled together. The warm ivory near your face sets off your dark hair and warm eyes, while terracotta adds a gentle glow to your skin. Matching the trousers and boots in chocolate creates one continuous, easy line. Start with what you already own, since any dark trousers, light knit and warm coat in similar shades will work, and buy only what is missing.\"}],\"usage\":{\"input_tokens\":2348,\"output_tokens\":588},\"stop_reason\":\"end_turn\"}",
+  "секунд": 5.283
+ }
+}

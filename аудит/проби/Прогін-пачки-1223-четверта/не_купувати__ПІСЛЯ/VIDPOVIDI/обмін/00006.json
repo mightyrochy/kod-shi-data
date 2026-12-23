@@ -1,0 +1,28 @@
+{
+ "версія": 1,
+ "запит": {
+  "model": "claude-sonnet-5-5",
+  "max_tokens": 4000,
+  "messages": [
+   {
+    "role": "user",
+    "content": [
+     {
+      "type": "text",
+      "text": "{\"task\": {\"role\": \"You are a personal stylist. Put together one outfit for her case.\", \"rules\": [\"Items one per line, garments first, then shoes and accessories: what it is, cut, length, color with its hex code, fabric.\", \"An outer layer only when the weather needs it; in the warm or hot band there is none.\", \"Last, why this outfit works, in 3–4 sentences.\"], \"limits\": [\"Do not name lightness numbers, body measurements or height in numbers, or body-type labels, and do not say you had limits.\", \"The answer is plain text laid out as the rules say, not JSON.\"], \"language\": \"English\", \"answer\": \"OUTFIT_TEXT\", \"input\": [\"\\\"case\\\" — her case: the occasion, where and when, the weather, the dress code, her wishes and refusals — as codes, her own words as quotes; do not take an item that goes against her refusals or her words\", \"\\\"goal_zones\\\" — the body zones she wants to draw the eye away from, with any goal; keep these zones quiet; the rest of the look follows goal\"]}, \"case\": {\"her_day_in_words\": \"It is an ordinary day. She is going for a walk around the city and to a coffee shop. It is minus five outside. She does not want to buy everything new.\", \"goal\": \"not_said\", \"goal_priorities\": \"not_said\", \"goal_zones\": \"not_said\", \"intent\": [], \"shopping\": {\"value\": \"own_first\", \"source\": \"її_слова\"}, \"wishes\": \"not_said\", \"refusals\": \"not_said\", \"jewelry\": \"not_said\", \"makeup\": \"not_said\", \"palette_scheme\": \"not_said\", \"named_items\": [], \"day\": {\"occasion\": {\"value\": \"everyday\", \"source\": \"її_слова\"}, \"role\": \"unknown\", \"month\": \"unknown\", \"weekday\": \"unknown\", \"weather_band\": {\"value\": \"frost\", \"source\": \"її_слова\"}, \"wind_band\": \"unknown\", \"precipitation\": \"unknown\", \"movement\": {\"value\": \"walk\", \"source\": \"вивела\"}, \"walk_min\": \"unknown\", \"surface\": \"unknown\", \"duration_hours\": \"unknown\", \"season\": {\"value\": \"winter\", \"source\": \"дата\"}, \"light\": \"unknown\", \"salt\": \"unknown\", \"dress_code\": \"unknown\", \"weather_band_range\": \"-8 to below 2 C\", \"stages\": [{\"place\": \"walk\", \"outdoors\": true, \"part_of_day\": \"unknown\", \"source\": \"її_слова\", \"occasion\": \"walk\", \"stage\": 0, \"formality_range\": \"everyday\"}, {\"place\": \"cafe\", \"outdoors\": false, \"part_of_day\": \"unknown\", \"source\": \"її_слова\", \"occasion\": \"everyday\", \"stage\": 1, \"formality_range\": \"everyday\"}], \"place\": \"cafe\", \"unknown\": [\"role\", \"month\", \"weekday\", \"wind_band\", \"precipitation\", \"walk_min\", \"surface\", \"duration_hours\", \"light\", \"salt\", \"dress_code\"]}}}"
+     }
+    ]
+   }
+  ],
+  "temperature": 1
+ },
+ "відповідь": {
+  "status": 200,
+  "contentType": "application/json",
+  "headers": {
+   "x-model": "claude:sonnet"
+  },
+  "body": "{\"content\":[{\"type\":\"text\",\"text\":\"Top: fine-knit turtleneck, slim but not tight, hip length, warm ivory (#EDE6D6), merino wool.\\n\\nMid layer: crew-neck cardigan, relaxed straight cut, hip length, oatmeal (#C8B99E), wool blend.\\n\\nBottom: straight-leg jeans, mid-rise, full length, dark indigo (#263450), thick cotton denim, with thin thermal tights in black (#1C1C1C) underneath.\\n\\nOuter layer: insulated puffer coat with a hood, straight cut, mid-thigh to knee length, deep olive (#4A4E34), water-resistant shell with down or synthetic fill.\\n\\nShoes: lace-up ankle boots with a thick grippy sole, ankle length, chocolate brown (#4B3226), leather with a warm lining.\\n\\nSocks: ribbed socks, mid-calf, charcoal (#3A3A3C), wool blend.\\n\\nScarf: long wide scarf, loosely wrapped, chest length with ends hanging, terracotta (#B5623F), soft wool.\\n\\nHat: ribbed beanie, close fit with a turned-up cuff, oatmeal (#C8B99E), wool.\\n\\nGloves: simple knit gloves, wrist length, chocolate brown (#4B3226), wool with a warm lining.\\n\\nBag: medium crossbody, soft rectangular shape, worn at the hip over the coat, cognac brown (#8A4B2A), leather.\\n\\nThe layers keep you warm on a frosty walk, and once you're in the coffee shop you can take off the coat and still look put together in the ivory and oatmeal knits. Dark jeans and sturdy boots are comfortable for city streets, while the terracotta scarf adds a cheerful spot of colour near your face. These are everyday basics, so start with what you already own and buy only what is missing for warmth.\"}],\"usage\":{\"input_tokens\":2209,\"output_tokens\":621},\"stop_reason\":\"end_turn\"}",
+  "секунд": 5.28
+ }
+}
