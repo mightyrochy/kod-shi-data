@@ -2306,9 +2306,6 @@ def _опис_keep_by():
                                             "filter. Repair: for "
                                             "an item named, items for the same place that surely remove it, each "
                                             "already tried in this outfit; taking one is your choice",
-    "material_role_conflict": "The observed shape retention and folds of this finished garment contradict "
-                              "the material_role you assigned. Revise the intended line. This concerns the intended "
-                              "effect only, not garment quality or fit on her body.",
     "outfit_shine_surfaces": "count is the number of confirmed visible surfaces with pronounced, mirror or "
                              "sparkling shine. This describes visual focus only. No limit or repair applies.",
     "outfit_lustre_backgrounds_several": "count is the number of visible surfaces with confirmed soft lustre. "

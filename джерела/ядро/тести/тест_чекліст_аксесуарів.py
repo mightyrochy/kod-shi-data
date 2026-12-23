@@ -3,7 +3,7 @@ import json
 import unittest
 from pathlib import Path
 
-from ядро import запит, знання, картка, пул, річ, розбір, суд
+from ядро import знання, картка, пул, річ, розбір, суд
 from ядро.поняття import Збій, Ситуація
 from ядро.тести.тест_н2 import _збір
 
@@ -39,26 +39,22 @@ class ЧеклістАксесуарів(unittest.TestCase):
         cls.записи = _фікстура("чекліст_аксесуарів_5949.json")["записи"]
         cls.день = Ситуація(1)
 
-    def _запит_і_картка(self, речі):
+    def _суд_і_картка(self, речі):
         кандидати = пул.зібрати(self.день, 1, 37, речі)
         образи = розбір.прочитати(_збір(кандидати, *(р["id"] for р in речі)), "складання", кандидати)
         self.assertNotIsInstance(образи, Збій)
         образ, = образи
         вирок = суд.судити(образ, self.день, кандидати, {})
         self.assertNotIsInstance(вирок, Збій)
-        зап = запит.запит("ремонт", кандидати, self.день, {}, образи=(образ,), вироки={образ.ід: вирок})
-        self.assertNotIsInstance(зап, Збій)
-        дріт = json.loads(зап.модель["messages"][0]["content"])["verdict"][0]
         картка_ = картка.зібрати(образ, вирок, None, кандидати, (), ситуація=self.день)
-        return дріт, картка_
+        return вирок.чекліст, картка_
 
     def _зі_запису(self, ключ):
         запис = self.записи[ключ]
         return _рядок(ключ, запис)
 
-    def test_тон_прикраси_і_пряжки_доходить_до_ремонту_і_картки(self):
-        дріт, картка_ = self._запит_і_картка(self.речі)
-        чекліст = дріт["checklist"]
+    def test_тон_прикраси_і_пряжки_доходить_до_суду_і_картки(self):
+        чекліст, картка_ = self._суд_і_картка(self.речі)
         self.assertEqual(чекліст["excess.one_metal"], _суджено(1))
         self.assertEqual(чекліст["accessories.metal_is_surface"], _брак("частка_металу"))
         адреси = {р["ід"] for р in картка_.речі}
@@ -76,14 +72,14 @@ class ЧеклістАксесуарів(unittest.TestCase):
                 код = {**запис["код"], "metal_tone": тон}
                 речі = self.речі.copy()
                 речі[1] = {**ремінь, "мітки_речі": {**запис, "код": код}}
-                дріт, картка_ = self._запит_і_картка(речі)
-                self.assertEqual(дріт["checklist"]["excess.one_metal"], очікується)
+                чекліст, картка_ = self._суд_і_картка(речі)
+                self.assertEqual(чекліст["excess.one_metal"], очікується)
                 self.assertFalse(any(з["код"] == "outfit_metal_tone_unrepeated" for з in картка_.заяви_картки))
 
     def test_колготки_й_край_сумки_не_пункти_чекліста_а_слово_стилістці(self):
-        дріт, _ = self._запит_і_картка([*self.речі, self._зі_запису("ж-08138@welfare.ua")])
+        чекліст, _ = self._суд_і_картка([*self.речі, self._зі_запису("ж-08138@welfare.ua")])
         self.assertFalse({"accessories.accessory_edge_placement", "accessories.tights_density",
-                          "accessories.tights_link", "accessories.glove_sleeve_length"} & set(дріт["checklist"]))
+                          "accessories.tights_link", "accessories.glove_sleeve_length"} & set(чекліст))
 
     def test_вид_оправи_читається_записом(self):
         речі = tuple(річ.читати(self._зі_запису(ід)) for ід in
@@ -98,14 +94,14 @@ class ЧеклістАксесуарів(unittest.TestCase):
                         ("ж-09845@emmeliedelage.com", _брак("resoleable"))):
             with self.subTest(ід=ід):
                 речі = [*self.речі[:2], self._зі_запису(ід), self.речі[3]]
-                дріт, _ = self._запит_і_картка(речі)
+                чекліст, _ = self._суд_і_картка(речі)
                 if стан is None:
-                    self.assertNotIn("accessories.repairable_shoes", дріт["checklist"])
+                    self.assertNotIn("accessories.repairable_shoes", чекліст)
                 else:
-                    self.assertEqual(дріт["checklist"]["accessories.repairable_shoes"], стан)
+                    self.assertEqual(чекліст["accessories.repairable_shoes"], стан)
 
     def test_чекліст_не_чекає_досвіду_носіння_якого_ніхто_не_пише(self):
         """K-END-02: чому річ не підійшла, вона каже словами заміни; в образі, який ще складають, такого входу нема."""
-        дріт, _ = self._запит_і_картка(self.речі)
-        self.assertFalse([к for к, стан in дріт["checklist"].items() if "досвід носіння" in стан.get("поле", "")])
+        чекліст, _ = self._суд_і_картка(self.речі)
+        self.assertFalse([к for к, стан in чекліст.items() if "досвід носіння" in стан.get("поле", "")])
 

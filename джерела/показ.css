@@ -587,6 +587,8 @@ button.як-слово{min-height:24px;background:none;border:0;padding:0;font:i
 /* ── ВИТИНАНКА ОБМІРІВ: аркуш, у якому вирізано людину в її ж пропорціях.
       Кольори бере з токенів (JS підставляє var(--…)). ───────────────────── */
 .крокі{position:relative;margin-top:6px}
+/* в аркуші силует не росте з його шириною: під ним мають бути видні розмір і «не знаю» (#7035) */
+#аркуш-тіло .крокі{max-width:380px;margin-inline:auto}
 .крокі svg{width:100%;height:auto;display:block}
 /* анотації лягають лише на висоту витинанки (360×380), а не на блок стопи й голови під нею */
 .анотації{position:absolute;left:56%;top:0;width:44%;aspect-ratio:.44/1.0556}
@@ -1860,6 +1862,7 @@ html[data-pair-page=mirror] .pair-app #mirror-input #чат-поле { min-heigh
 .pair-app #е-огляд :is([data-аркуш="ф-блок"],[data-аркуш="проф-блок"]) { display:none; }
 .pair-app #е-огляд .рядок:has(#ог-кольори) { border-top:0; }
 .pair-app #ог-мірки small { display:block; margin:6px 0 0; }
+#ог-мірки .її-розмір::before{content:" · "}
 .pair-app #ог-мірки small:not(:empty)::before { content:"Зріст · "; }
 .pair-app #ог-мірки small:not(:empty)::after { content:" см"; }
 .pair-app #ог-кольори .зразки { gap:6px; }
