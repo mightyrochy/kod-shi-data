@@ -1,0 +1,28 @@
+{
+ "версія": 1,
+ "запит": {
+  "model": "claude-sonnet-5-5",
+  "max_tokens": 4000,
+  "messages": [
+   {
+    "role": "user",
+    "content": [
+     {
+      "type": "text",
+      "text": "{\"task\": {\"role\": \"You read the description of an outfit and list its items as data.\", \"rules\": [\"One object per item — garment, shoes, bag, accessory, jewelry — in the order of the description, with its words and hex.\", \"One item carries one thing — of two alternatives list the first; a note in brackets is not an item.\", \"Slot \\\"accessory\\\" is for an item no other slot fits.\", \"\\\"is_outfit\\\" says whether the description is an outfit: no — when in place of items it has a refusal, a question or a note.\", \"\\\"name\\\" is a short name of the item with its colour, as a shop tag would print it, starting with a lowercase letter. It has no possessive word (\\\"your\\\", «ваші»), even when the item is hers.\"], \"limits\": [\"Rely only on the input: do not invent what it does not contain.\", \"The answer is one JSON object following \\\"answer_schema\\\", without explanations and without ```.\"], \"language\": \"Ukrainian\", \"answer\": \"ITEM_LIST\", \"answer_schema\": {\"is_outfit\": \"yes|no\", \"items\": [{\"name\": \"<what the item is>\", \"details\": \"<its cut, length and fabric>\", \"slot\": \"top|bottom|dress|set|outerwear|shoes|bag|scarf|headwear|belt|tights|socks|jewelry|earrings|collar_necklace|necklace|brooch|bracelet|ring|glasses|gloves|watch|swimwear|underwear|accessory\", \"color_hex\": \"<#rrggbb or null>\", \"worn\": \"<true, or false when the description says the outfit goes without it>\"}]}, \"input\": [\"\\\"description\\\" — the outfit description\"]}, \"description\": \"Dress: relaxed A-line shirt dress with short sleeves, a soft collar, a button front and a self-tie belt, midi length, terracotta (#C0674A), lightweight linen\\nSandals: flat slingback sandals with two slim straps and a cushioned footbed, tan (#B08560), smooth leather\\nBag: medium crossbody with a soft rounded shape and an adjustable strap, natural straw (#D2B48C), woven raffia with tan leather trim\\nSunglasses: softly rounded frames, tortoiseshell brown (#6B4226), acetate with UV-protective lenses\\nEarrings: small open hoops, warm gold (#C9A24B), polished gold-plated brass\\n\\nThis is an easy one-piece outfit for a hot city day, with breathable linen and a loose shape that lets air move around you. The short sleeves and midi length give some cover from the sun while staying cool, and you can loosen or tie the belt as you like. Terracotta brings warmth and character, while the tan, straw and gold tones sit close to it and keep the look calm and pulled together. Flat sandals and a crossbody keep you comfortable and leave your hands free.\"}"
+     }
+    ]
+   }
+  ],
+  "temperature": 1
+ },
+ "відповідь": {
+  "status": 200,
+  "contentType": "application/json",
+  "headers": {
+   "x-model": "claude:sonnet"
+  },
+  "body": "{\"content\":[{\"type\":\"text\",\"text\":\"{\\\"is_outfit\\\":\\\"yes\\\",\\\"items\\\":[{\\\"name\\\":\\\"теракотова сукня-сорочка\\\",\\\"details\\\":\\\"вільна сукня-сорочка А-силуету з короткими рукавами, м’яким коміром, застібкою на ґудзики спереду та поясом на зав’язку, довжина міді, легкий льон\\\",\\\"slot\\\":\\\"dress\\\",\\\"color_hex\\\":\\\"#C0674A\\\",\\\"worn\\\":\\\"true\\\"},{\\\"name\\\":\\\"пісочно-коричневі сандалі зі слінгбеком\\\",\\\"details\\\":\\\"пласкі сандалі з відкритою п’яткою на ремінці, двома тонкими ремінцями та м’якою устілкою, гладка шкіра\\\",\\\"slot\\\":\\\"shoes\\\",\\\"color_hex\\\":\\\"#B08560\\\",\\\"worn\\\":\\\"true\\\"},{\\\"name\\\":\\\"солом’яна сумка кросбоді\\\",\\\"details\\\":\\\"середня сумка м’якої округлої форми з регульованим ременем, плетена рафія з оздобленням із рудувато-коричневої шкіри\\\",\\\"slot\\\":\\\"bag\\\",\\\"color_hex\\\":\\\"#D2B48C\\\",\\\"worn\\\":\\\"true\\\"},{\\\"name\\\":\\\"черепахово-коричневі сонцезахисні окуляри\\\",\\\"details\\\":\\\"м’яко заокруглена оправа, ацетат, лінзи з УФ-захистом\\\",\\\"slot\\\":\\\"glasses\\\",\\\"color_hex\\\":\\\"#6B4226\\\",\\\"worn\\\":\\\"true\\\"},{\\\"name\\\":\\\"теплі золотисті сережки-кільця\\\",\\\"details\\\":\\\"маленькі відкриті кільця, полірована позолочена латунь\\\",\\\"slot\\\":\\\"earrings\\\",\\\"color_hex\\\":\\\"#C9A24B\\\",\\\"worn\\\":\\\"true\\\"}]}\"}],\"usage\":{\"input_tokens\":2177,\"output_tokens\":504},\"stop_reason\":\"end_turn\"}",
+  "секунд": 3.939
+ }
+}
