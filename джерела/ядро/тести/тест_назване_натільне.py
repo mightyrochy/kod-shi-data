@@ -10,9 +10,9 @@ def _назване(вид, **ознаки):
 
 
 class НазванеНатільне(unittest.TestCase):
-    РЕЧІ = (_одяг("сукня", "сукня", kind="dress", dressiness="everyday", metal_tone="none"),
-            _одяг("сережки", "сережки", kind="studs", dressiness="everyday", metal_tone="white"),
-            _одяг("сумка", "сумка", kind="bag", dressiness="everyday", metal_tone="yellow"))
+    РЕЧІ = (_одяг("сукня", "сукня", kind="dress", metal_tone="none", рядки="рівень буденне"),
+            _одяг("сережки", "сережки", kind="studs", metal_tone="white", рядки="рівень буденне"),
+            _одяг("сумка", "сумка", kind="bag", metal_tone="yellow", рядки="рівень буденне"))
 
     @staticmethod
     def _суд(*речі):
