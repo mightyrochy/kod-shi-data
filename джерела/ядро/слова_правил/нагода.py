@@ -318,8 +318,8 @@ _мало_інтересу = усі(не(тихо), будь(намір(*_СМІ
           "attention; use the signal only if it serves what she wants today.",
           нагода("job_interview", "date", "formal_event")),
     Слово("K-PUR-03",
-          "She will dance: every look must let her step wide and raise her arms. Where a record does not know the "
-          "stride or the hold, do not claim the look allows it.",
+          "She will dance: every look must let her step wide and raise her arms. Where stride or hold is unknown, do not "
+          "claim the look allows it.",
           _танець_невідомо),
     Слово("T6-3.3",
           "If her shoes are trainers by need or her own choice, do not pull the rest into sportswear: build dressier pieces she "
