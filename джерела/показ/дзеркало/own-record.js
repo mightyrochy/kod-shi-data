@@ -1,7 +1,8 @@
 "use strict";
 /* Запис її речі в гардеробі робиться сам, без дотику. Черги окремо нема: чекає запису кожна своя річ, у якої його ще
    нема, тож обрив, закрита сторінка й річ зі старої версії — один випадок. Фото йде моделі лише після «Додати» з рядком
-   про це у формі (`describeNotice`). Дорога та сама, що й для каталогу: фото → опис → картка за описом. */
+   про це у формі (`describeNotice`). Запис — рядки моделі дослівно (`записатиРечіП`): читає їх ядро. Старий запис
+   (`мітки_речі`) лишається поруч: повернеться старий код — річ не доведеться описувати знову. */
 (() => {
   const PAUSES=[1,10,60,1440].map(minutes=>minutes*60000);
   const REST=5*60000;
@@ -9,8 +10,7 @@
   const UNAVAILABLE=new Set(['кредити','ліміт_доби','перевантаження','мережа','доступ']);
   let link,running=false,again=false,resting=false,timer=0;
 
-  const recorded=p=>Object.entries(p.мітки_речі?.code??p.мітки_речі?.код??{})
-    .some(([field,value])=>!['slot','місце'].includes(field)&&!['unknown','невідомо'].includes(value));
+  const recorded=p=>!!p.запис?.рядки;
   const waits=p=>link.own(p)&&!recorded(p);
   const photoOf=p=>p.image?.startsWith('data:image/jpeg;base64,')?p.image:'';
 
@@ -20,27 +20,12 @@
     console.warn('own record · no navigator.locks');
     return work();
   }
-  async function describe(p){
-    const img=new Image();img.src=photoOf(p);await img.decode();
-    const photo={ід:'ф1',тип:'image/jpeg',дані:photoOf(p).split(',')[1],ширина:img.naturalWidth,висота:img.naturalHeight};
-    const ask=await містП('річ_з_фото',{опис_фото:'опис',підпис_речі:p.name}),placed={};
-    const description=String(await модельРукиП(ask.промпт,[photo],undefined,undefined,placed)??'').trim();
-    // Опис без жодного кадра модель вигадала б: кадр не дійшов — виняток.
-    кадрівНеДійшлоП('own_item',placed.кадри);
-    if(!description)throw Error('own_item: no description');
-    return {description};
-  }
-  // Без фото про річ відомо лише те, що вона сказала.
-  const words=p=>[p.name,p.slotLabel,p.hue].filter(Boolean).join('. ')+'.';
   async function record(profile,p){
-    let seen=p.мітки_речі;
-    if(photoOf(p)&&!seen?.description){
-      seen=await describe(p);
-      // Опис зберігаємо одразу: якщо далі обірветься, фото вдруге не йде.
-      await save(profile,p.id,it=>{it.мітки_речі=seen;});
-    }
-    const card=await записЗаОписомП(seen?.description||words(p),{},!photoOf(p));
-    await save(profile,p.id,it=>{it.мітки_речі=card;delete it.recordTry;});
+    const data=photoOf(p).split(',')[1],words=[p.slotLabel,p.hue].filter(Boolean).join(', ');
+    const thing={ід:p.id,назва:p.name,...(words?{слова:words}:{}),фото:data?['ф1']:[]};
+    const written=(await записатиРечіП([thing],data?{ф1:{тип:'image/jpeg',дані:data}}:{})).записи[p.id];
+    if(!written?.рядки)throw Error('own_item: no record');
+    await save(profile,p.id,it=>{it.запис=written;delete it.recordTry;});
   }
   const save=(profile,id,edit)=>link.write(profile,d=>{
     const it=d.closet.find(p=>p.id===id);
