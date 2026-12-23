@@ -370,6 +370,42 @@ class ЧергаЗаЇїМетою(unittest.TestCase):
         ))
 
 
+class КрайТеплогоВерхньогоШару(unittest.TestCase):
+    """K-OUT-01 (тема 11): у холод довжина теплого верхнього шару поступається теплу — нижчий ярус, а не «ні»."""
+
+    ТЕПЛЕ = {"kind": "coat", "warmth": "warm", "sleeve_length": "wrist", "front_closure": "single_breasted"}
+
+    @staticmethod
+    def _у_погоду(смуга, зони=("hips",)):
+        return replace(_дня(мета_зони=зони), погода=смуга)
+
+    def test_теплий_шар_лишається_нижчим_ярусом(self):
+        for смуга in ("cold", "frost", "deep_frost"):
+            for зона, край in (("hips", "hip"), ("legs", "mid_calf")):
+                with self.subTest(смуга=смуга, зона=зона):
+                    в, осі = _осі(_код("п", "верхній_шар", length=край, **self.ТЕПЛЕ), self._у_погоду(смуга, (зона,)))
+                    self.assertNotEqual(в.вирок, НЕ)
+                    self.assertEqual(осі["K-FIT-03"][0], ТАК)
+                    self.assertIn("K-FIT-03-M", [к for к, _ in в.м_які])
+        # край деінде — яруса не втрачає
+        в, _ = _осі(_код("п", "верхній_шар", length="knee", **self.ТЕПЛЕ), self._у_погоду("frost"))
+        self.assertNotIn("K-FIT-03-M", [к for к, _ in в.м_які])
+
+    def test_решта_як_була(self):
+        тепле = _код("п", "верхній_шар", length="hip", **self.ТЕПЛЕ)
+        легке = _код("л", "верхній_шар", length="hip", kind="jacket", warmth="light")
+        сукня = _код("с", "сукня", length="hip", kind="dress", warmth="warm")
+        for назва, р, смуга in (("теплий день", тепле, "mild"), ("прохолодно", тепле, "cool"), ("нетеплий", легке, "frost"),
+                                ("сукня", сукня, "frost")):
+            with self.subTest(назва):
+                self.assertEqual(_вісь(р, self._у_погоду(смуга)), (НЕ, "hem_at_widest_point_of_goal_zone"))
+                self.assertIsNone(постать_і_силует._край_по_теплу(р, self._у_погоду(смуга)))
+
+    def test_виріз_тепло_не_виправдовує(self):
+        р = _код("п", "верхній_шар", length="hip", neckline={"shape": "square", "depth": "bust"}, **self.ТЕПЛЕ)
+        self.assertEqual(_вісь(р, self._у_погоду("frost", ("hips", "bust"))), (НЕ, постать_і_силует.ВИРІЗ))
+
+
 class РухДня(unittest.TestCase):
     """K-P0-01: її слово про танець, довгу ходьбу чи спорт — межа; виведений рух і мовчання запису нічого не знімають."""
 
