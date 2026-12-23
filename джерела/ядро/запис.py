@@ -751,6 +751,20 @@ def місце(код):
     return {НЕ_ПЕВНИЙ: list(де)} if де else НЕВІДОМО
 
 
+_ПИШНИЙ_НИЗ = ("tiers", "ruffles", "flare", "pleats", "gathers")
+_НЕ_НА_СПІДНИЦІ = ("sleeves", "cuffs", "shoulders", "neckline", "bust", "yoke", "collar", "waist", "back", "front")
+_КИШЕНІ = ("patch", "welt", "flap", "in_seam", "slant", "kangaroo")
+_ШТАНИ_А_НЕ_ЛОСИНИ = ("pockets", "drawstring", "pleats")
+
+
+def _деталі(код):
+    """Деталі запису парами (що, де); слово поза кодом читаємо за його найближчим кодом (`value`)."""
+    def слово(в):
+        return в.get("value") if isinstance(в, dict) else в
+    деталі = код.get("details")
+    return [(слово(д.get("what")), слово(д.get("where"))) for д in деталі if isinstance(д, dict)] if isinstance(деталі, list) else []
+
+
 def _умови_прізвиська(к):
     вид, різн, мат = _зн(к, "kind"), _зн(к, "fabric_type"), _зн(к, "material")
 
@@ -765,10 +779,19 @@ def _умови_прізвиська(к):
                 and all(в is not None and в == кольори[0] for в in кольори))
 
     def не_лосини():
-        """Відомий крій каже, що штанина йде від ноги: кльош, широка чи пряма зі стрілкою. Невідомий лосин не знімає."""
+        """Відомий крій каже, що штанина йде від ноги (кльош, широка чи пряма), або запис називає те, чого в лосин нема:
+        кишені, кулісу, складки (R-FP-07). Невідоме лосин не знімає."""
         силует = _зн(к, "silhouette")
         return (силует in ("flared", "wide", "a_line", "full") or _є(к, "details", "flare")
-                or силует == "straight" and _є(к, "details", "creases"))
+                or силует == "straight" and _є(к, "details", "creases")
+                or any(що in _ШТАНИ_А_НЕ_ЛОСИНИ for що, _ in _деталі(к))
+                or _є(к, "pockets", _КИШЕНІ, "kind"))
+
+    def не_футляр():
+        """Футляр іде вузько від плеча до подолу. Запах, яруси, волан, плісе чи кльош спідниці — інший фасон, хоч верх і
+        приталений (R-FP-07). Збірка на рукаві чи плечі футляра не знімає; де вона, невідомо — прізвиська не даємо."""
+        return (_зн(к, "front_closure") == "wrap" or _є(к, "details", "wrap")
+                or any(що in _ПИШНИЙ_НИЗ and де not in _НЕ_НА_СПІДНИЦІ for що, де in _деталі(к)))
     return {
         "suit": lambda: вид == "set" and костюм(),
         "jeans": lambda: вид == "trousers" and різн == "denim",
@@ -783,7 +806,7 @@ def _умови_прізвиська(к):
         "turtleneck": lambda: вид == "pullover" and _зн(к, "collar") == "turtleneck",
         "sheath": lambda: вид == "dress" and _зн(к, "silhouette") in ("straight", "fitted")
                           and _зн(к, "fit") in ("tight", "regular")
-                          and _між("тіло", _зн(к, "length"), "above_knee", "below_knee"),
+                          and _між("тіло", _зн(к, "length"), "above_knee", "below_knee") and not не_футляр(),
         "trench": lambda: вид == "coat" and різн == "raincoat_fabric" and _зн(к, "front_closure") == "double_breasted"
                          and _є(к, "extras", "belt"),
         "puffer": lambda: вид in ("outer_jacket", "coat") and isinstance(_зн(к, "insulation"), dict)

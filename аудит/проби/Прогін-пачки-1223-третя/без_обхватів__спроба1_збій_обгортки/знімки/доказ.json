@@ -1,0 +1,63 @@
+{
+ "формат": 1,
+ "прилад": "рв6_стенд",
+ "run_id": "run-mxzsxfd7-6ed6d8d6",
+ "почато": "2026-12-23T07:18:52.171Z",
+ "код": {
+  "дерево": "803d2bfeffb562c972b8f8b36336660a0e58be9b",
+  "збірка": "8b76908db5965926e2e5e71aefe81f184a3a3474",
+  "відбиток": "0137c63ff147",
+  "каталог": null
+ },
+ "режим": {
+  "FOTO": "1",
+  "CHAT_TEXT": "Звичайний робочий день в офісі, надворі мороз мінус дванадцять",
+  "SCENA": "ж8_зима",
+  "ZHINKA": "/home/user/kod-shi-data/аудит/проби/жінки/ж8.json",
+  "ZNIMKY": "/home/user/kod-shi-data/аудит/проби/Прогін-пачки-1223-третя/без_обхватів__ПІСЛЯ/знімки",
+  "ZHYVA": "sonnet",
+  "ZHYVA_BIN": "/home/user/kod-shi-data/аудит/проби/Прогін-пачки-1223-третя/claude_обгортка.py",
+  "OTSINKA": "0",
+  "VIDPOVIDI": "/home/user/kod-shi-data/аудит/проби/Прогін-пачки-1223-третя/без_обхватів__ПІСЛЯ/VIDPOVIDI",
+  "ZHYVA_EFFORT": "low",
+  "CHROMIUM": "/opt/pw-browsers/chromium",
+  "BEZ_OBHVATIV": "1",
+  "ZVIT_OUT": "/home/user/kod-shi-data/аудит/проби/Прогін-пачки-1223-третя/без_обхватів__ПІСЛЯ/вердикти.txt",
+  "сід": 3,
+  "сцена": {
+   "id": "ж8_зима",
+   "репліка": "на вулиці мінус десять і сніг, йду на роботу пішки 20 хвилин",
+   "режим": "повне",
+   "як": "SCENA"
+  }
+ },
+ "модель": {
+  "стилістка": "claude:sonnet",
+  "мова": null
+ },
+ "входи": {
+  "сторінка": {
+   "шлях": "/tmp/стенд/index.html",
+   "sha256": "4ffee4389df6c32ead984c333f2441bf50b2b6c2ed3c686d3ffd9c1bd85607a8"
+  },
+  "жінка": {
+   "шлях": "/home/user/kod-shi-data/аудит/проби/жінки/ж8.json",
+   "sha256": "44d857dac0f1ab2f74c90ddf4f2a54166e1f6fa3ff4561e7c06b0b85832d97cc"
+  }
+ },
+ "очікувано": {
+  "мережа_фото": "так"
+ },
+ "факт": {
+  "мережа_фото": "так"
+ },
+ "подія": null,
+ "кінець": null,
+ "обрив": "кидок: page.click: Timeout 30000ms exceeded.\nCall log:\n\u001b[2m  - waiting for locator('#аркуш-готово')\u001b[22m\n\u001b[2m    - locator resolved to <button type=\"button\" id=\"аркуш-готово\" class=\"далі готово\">Готово</butt",
+ "вердикт": {
+  "доведено": false,
+  "чому": [
+   "нема події завершення (кидок: page.click: Timeout 30000ms exceeded.\nCall log:\n\u001b[2m  - waiting for locator('#аркуш-готово')\u001b[22m\n\u001b[2m    - locator resolved to <button type=\"button\" id=\"аркуш-готово\" class=\"далі готово\">Готово</butt)"
+  ]
+ }
+}

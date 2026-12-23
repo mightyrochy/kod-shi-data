@@ -647,6 +647,25 @@ class ВідмоваЙБажанняЗапису(unittest.TestCase):
                 річ_ = річ.читати({"id": "ш", "слот": "низ", "назва": назва, "мітки_речі": {"місце": "низ", "код": код}})
                 self.assertEqual(збіг(річ_, {"nickname": ("leggings",)}), лосини)
 
+    def test_прізвиська_не_дає_те_чого_фасон_не_має(self):
+        """R-FP-07: лосини без кишень і куліси, футляр без запаху, ярусів, волана чи плісе спідниці."""
+        лосини = {"kind": "trousers", "fit": "tight", "construction": "jersey", "silhouette": "fitted"}
+        футляр = {"kind": "dress", "fit": "regular", "silhouette": "fitted", "length": "knee"}
+        for назва, код, очікую in (
+                ("ж53-6159d76af5 куліса", {**лосини, "details": [{"what": "drawstring", "where": "waist"}]}, None),
+                ("ж53-19547fd414 кишені", {**лосини, "pockets": [{"kind": "slant", "where": "front"}]}, None),
+                ("кишень запис не знає", {**лосини, "pockets": НЕВІДОМО}, "leggings"),
+                ("ж-01333 яруси", {**футляр, "details": [{"what": "tiers", "where": "skirt"}]}, None),
+                ("ж-15526 запах", {**футляр, "front_closure": "wrap"}, None),
+                ("ж-00144 розширення внизу", {**футляр, "details": [{"what": "flare", "where": "hem"}]}, None),
+                ("слово моделі з найближчим кодом",
+                 {**футляр, "details": [{"what": {"value": "ruffles", "exact": "flounce"}, "where": "hem"}]}, None),
+                ("складка, а де — невідомо", {**футляр, "details": [{"what": "pleats", "where": НЕВІДОМО}]}, None),
+                ("збірка на рукаві", {**футляр, "details": [{"what": "gathers", "where": "sleeves"}]}, "sheath"),
+                ("про деталі мовчить", {**футляр, "details": НЕВІДОМО}, "sheath")):
+            with self.subTest(назва):
+                self.assertEqual(запис.прізвисько(код), очікую)
+
     def test_складене_поле_збігається_частиною_складової(self):
         """Рецензія Codex #5393: волокно й принт запис каже переліком складових (`[{"fiber": "wool", "share": 50}, …]`),
         а частковий запис — кодами частини (`fiber`, `motif`). «Без вовни» знімає суміш із вовною, «без смужки» —
@@ -2026,7 +2045,7 @@ class КолірДавньогоПроходу(unittest.TestCase):
         for ід, вид, слово in (("ж-12393@musthave.ua", "scarf", "шарф"), ("ж-12277@musthave.ua", "pullover", "пуловер")):
             головний = max(записи()[ід]["код"]["colour"], key=lambda ч: ч["share"])["shade"]
             self.assertEqual(головний, "light_gray", ід)
-            self.assertEqual(Н.назва_речі({"kind": Факт(вид, "фото")}, слово, головний)["н"], f"сірий {слово}")
+            self.assertEqual(Н.назва_речі({"kind": Факт(вид, "фото")}, слово, головний)["н"], f"світло-сірий {слово}")
 
 
 class МісцеРукавичок(unittest.TestCase):
