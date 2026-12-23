@@ -742,7 +742,7 @@ class ВідмоваЙБажанняЗапису(unittest.TestCase):
         def пара(ід, мірка_см=None, фото=None, **код):
             форми = {"none": "нема", "block": "стійкий"}
             форма, висота = код.get("heel_shape"), код.get("heel_cm")
-            фото = фото or [*([f"взуття підбор " + " / ".join(
+            фото = фото or [*(["взуття підбор " + " / ".join(
                 форми[ф] for ф in (форма["uncertain"] if isinstance(форма, dict) else [форма]))] if форма else [])]
             if висота is not None:
                 межі = висота["uncertain"] if isinstance(висота, dict) else [висота, висота]
