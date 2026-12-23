@@ -2122,6 +2122,12 @@ def запит_розмови(ситуація, репліки, *, модель=
             "them and never ask for their photos. When she asks about them or an item of them (will she get wet, is it warm "
             "enough, does it suit her), request judge_item with look_items; about rain or cold with no item named — the "
             "outerwear and the shoes of the looks.")
+    if результат is None and інструменти.get("поле_пошуку"):
+        правила.append(
+            "She typed her latest message into the shop search field: it is a request to find this item in the shops now, so "
+            "request find_item, even when it is only a name of a thing. It is not about her day: record nothing of it in "
+            "named_items, wishes, refusals or facts, and ask nothing about her plans. When it names no kind of item, request "
+            "nothing and ask in one short sentence what kind of item to look for.")
     if товари_розмови(репліки[від:]):
         правила.append(
             "found_items in her message are the exact shop items she attached to it, in the order her words name them. "

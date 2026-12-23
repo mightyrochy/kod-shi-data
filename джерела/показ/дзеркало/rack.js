@@ -201,7 +201,8 @@
   }
   async function lookup(value,d){
     const choice=visiblePiece(d,value);
-    if(!choice||R.currentExtra()!=='found')return choice;
+    // Плитка знайденого (`foundGrid`) несе лише те, що на картці розмови: решту дає запис каталогу.
+    if(!choice||!$('rack-found'))return choice;
     const own=closetItem(d,choice);
     if(own)return own;
     if(wardrobeId(choice))return null;
@@ -229,15 +230,22 @@
     return {ід:'rack-found',назва:'Знайдені в розмові речі',тут:R.currentExtra()==='found'&&
       result===shownSearch};
   }
+  // Сітка знайденого пошуком: картки «Варіант N», за ними речі, які стилістка назвала понад них, і «Ще речі».
+  function foundGrid(result){
+    shownSearch=result;
+    const card=p=>slim({id:p.id,name:p.назва,shop:крамниця(p.id),price:p.ціна,url:p.урл,image:p.фото});
+    const variants=(result.варіанти||[]).map(card),ids=new Set(variants.map(p=>p.id));
+    const named=(result.названі||[]).filter(p=>!ids.has(p.id)).map(card);
+    shown=[...variants,...named];
+    foundRest=(result.решта||[]).filter(id=>!named.some(p=>p.id===id));
+    const grid=variants.map((p,i)=>'<div><strong>Варіант '+(i+1)+'</strong>'+tile(p)+'</div>').join('')+named.map(p=>tile(p)).join('');
+    return '<div id="rack-found"><div class="rack-grid">'+grid+'</div>'+(foundRest.length?b('rack-more','Ще речі','плюс'):'')+'</div>';
+  }
   function showFound(result=lastSearch()){
     if(!result?.done||!result.варіанти?.length||!ЧАТ_П.some(r=>r.інструмент===result))return false;
     picker='';
-    shownSearch=result;
-    shown=result.варіанти.map(p=>slim({id:p.id,name:p.назва,shop:крамниця(p.id),price:p.ціна,url:p.урл,image:p.фото}));
-    foundRest=[...(result.решта||[])];
-    const grid=shown.map((p,i)=>'<div><strong>Варіант '+(i+1)+'</strong>'+tile(p)+'</div>').join('');
     R.go({top:true,extra:{key:'found',title:'Знайдені в розмові речі',controls:b('catalog','Каталог','пошук'),
-      content:'<div id="rack-found"><div class="rack-grid">'+grid+'</div>'+(foundRest.length?b('rack-more','Ще речі','плюс'):'')+'</div>'}});
+      content:foundGrid(result)}});
   }
   // Решта знайденого — частинами, у порядку пошуку. Номера «Варіант» не має: його знає лише розмова про показані картки.
   async function moreFound(){
@@ -258,32 +266,60 @@
   }
   function catalogTitle(){return ({left:'Річ із крамниці',right:'Друга річ',set:'Річ до образу',anchor:'Під одну річ'})[picker]||'Каталог';}
   function pickerBack(){return picker==='left'||picker==='right'?'buy':picker==='set'?'compose':picker==='anchor'?'anchor':'face';}
-  let shelfSeed;
+  // Полиця — перегляд каталогу без слів: миттєво й без моделі. Слова з поля — прохання до стилістки (`search`).
+  let shelfSeed,looking;
   function searchPage(purpose=''){
     shelfSeed=globalThis.crypto.getRandomValues(new Uint32Array(1))[0];
     picker=purpose;query='';offset=0;shown=[];
-    R.showExtra('catalog',catalogTitle(),'<form id="rack-search" class="rack-search">'+ik('пошук')+'<label for="rack-query" class="rack-sr">Пошук речі</label><input type="search" enterkeyhint="search" id="rack-query" value="'+e(query)+'" placeholder="Назва, барва, ціна"><button class="studio-primary" type="submit">Знайти</button></form><div id="rack-results" aria-live="polite"></div>',b(pickerBack(),'Назад','назад'));
-    return find(false);
+    R.showExtra('catalog',catalogTitle(),'<form id="rack-search" class="rack-search">'+ik('пошук')+'<label for="rack-query" class="rack-sr">Пошук речі</label><input type="search" enterkeyhint="search" id="rack-query" value="" placeholder="Назва, барва, ціна"><button class="studio-primary" type="submit">Знайти</button></form><div id="rack-results" aria-live="polite"></div>',b(pickerBack(),'Назад','назад'));
+    return browseShelf(false);
   }
-  async function find(more){
+  async function browseShelf(more){
     const ticket=++seq,div=$('rack-results');if(!div)return;
-    if(!more){offset=0;shown=[];div.textContent='Шукаю…';}
+    if(!more){offset=0;shown=[];div.innerHTML='<p>Шукаю…</p>';}
     try{
-      const result=await I.search(query,{offset:more?offset:0,limit:18,seed:shelfSeed});
+      const result=await I.shelf({offset:more?offset:0,limit:18,seed:shelfSeed});
       if(ticket!==seq||!div.isConnected)return false;
       const fresh=result.results.map(p=>slim({...p,catalog:true}));fresh.forEach(p=>products.set(p.id,p));shown=more?[...shown,...fresh]:fresh;total=result.total;offset=shown.length;
-      if(!shown.length){div.innerHTML='<p>Нічого не знайдено.</p>';return;}
+      if(!shown.length){div.innerHTML='<p>Каталог порожній.</p>';return;}
       let grid=div.querySelector('.rack-grid');
       if(!more||!grid){div.innerHTML='<p class="rack-count">'+new Intl.NumberFormat('uk-UA').format(total)+' · ціни каталогу</p><div class="rack-grid"></div>';grid=div.querySelector('.rack-grid');}
       grid.insertAdjacentHTML('beforeend',fresh.map(p=>tile(p)).join(''));div.querySelector('[data-ux="rack-more"]')?.remove();if(offset<total)div.insertAdjacentHTML('beforeend',b('rack-more','Ще речі','плюс'));
     }catch{if(ticket===seq&&div.isConnected)div.innerHTML='<p>Каталог недоступний.</p>'+b('rack-retry','Повторити','оберт');return false;}
   }
-  function search(words){
-    $('rack-query').value=words;
+  // Чому ходу розмови не було; «Спробувати ще» — коли повтор може вдатись.
+  const NO_TURN={без_моста:['Нема доступу до стилістки, тож пошукати нема кому. Відкрий Люстерко з посилання, яке дав власник.',true],
+    зайнято:['Стилістка ще відповідає на попереднє.',true],
+    вичерпано:['Повідомлення в цій розмові вичерпано. Почни нову розмову.',false]};
+  // Її слова з поля йдуть ходом розмови, і модель кличе пошук; на місці сітки — відповідь стилістки й знайдене.
+  async function search(words){
     query=words.trim();
-    return find(false);
+    $('rack-query').value=words;
+    if(!query)return browseShelf(false);
+    const div=$('rack-results'),button=$('rack-search').querySelector('button[type=submit]');
+    if(looking===div)return false;
+    const ticket=++seq;looking=div;button.disabled=true;shown=[];div.innerHTML='<p>Шукаю…</p>';
+    let turn;
+    try{turn=await шукатиХодомРозмовиП(query);}
+    finally{if(looking===div)looking=null;button.disabled=false;}
+    if(!turn||ticket!==seq||!div.isConnected)return false;
+    const retry=b('rack-retry','Спробувати ще','оберт');
+    div.textContent='';
+    if(turn.чому){
+      const [text,again]=NO_TURN[turn.чому];
+      div.innerHTML='<p>'+e(text)+'</p>'+(again?retry:'');
+      return false;
+    }
+    if(String(turn.текст||'').trim())текстЖінціП(div.appendChild(document.createElement('p')),turn.текст,'chat_reply_failed');
+    const result=turn.інструмент;
+    if(result?.tool==='find_item'){
+      if(result.done&&(result.варіанти?.length||result.названі?.length))div.insertAdjacentHTML('beforeend',foundGrid(result));
+    }else if(result){const card=карткаІнструментаП(result);if(card)div.appendChild(card);}
+    const failed=turn.не_вийшло||result?.tool==='find_item'&&!result.done;
+    if(failed)div.insertAdjacentHTML('beforeend',retry);
+    return !failed;
   }
-  document.addEventListener('submit',ev=>{if(ev.target.id==='rack-search'){ev.preventDefault();search($('rack-query').value);}});
+  document.addEventListener('submit',ev=>{if(ev.target.id==='rack-search'){ev.preventDefault();once(search)($('rack-query').value);}});
   // Картка і чат пропонують ті самі дії в поточному режимі вибору.
   function targetSide(d){
     return d.outfit.side ?? 0;
@@ -687,7 +723,7 @@
   }
   const registrations={
     'rack-found':()=>showFound(),catalog:()=>searchPage(),anchor:()=>closet('anchor'),buy:()=>buy(),closet:()=>closet(),compose:()=>compose(),
-    'rack-scan':()=>searchPage(picker||''),'rack-more':()=>R.currentExtra()==='found'?moreFound():find(true),'rack-retry':()=>find(false),'rack-item':item,'rack-new-own':ownForm,'rack-import':importOwn,'rack-ask-look':askLook,
+    'rack-scan':()=>searchPage(picker||''),'rack-more':()=>$('rack-found')?moreFound():browseShelf(true),'rack-retry':()=>search(query),'rack-item':item,'rack-new-own':ownForm,'rack-import':importOwn,'rack-ask-look':askLook,
     'rack-use':id=>compareUse(id,picker==='right'?'right':'left',scope()),
     'rack-candidate':id=>compareUse(id,'',scope()),
     'rack-left':()=>searchPage('left'),'rack-right':compareOptions,'rack-compare-own':()=>closet('right'),'rack-compare-store':()=>searchPage('right'),
@@ -913,7 +949,7 @@
         ...(row&&(row.catalog||MirrorOwnRecord.recorded(it))?{ід:'h'+(n+1),kind:[].concat(code?.kind||it.slot)[0],запис:row}:{})};
     });
   }
-  async function chatActions(words=''){
+  async function chatActions(){
     offered.clear();
     const ctx=scope(),host=surface(),turn=++ticket;
     if(!ctx.profile||!host)return [];
@@ -933,9 +969,6 @@
       R.pair.controls(host,(el,name,run,kind,valid)=>offer(el,'screen','',name,run,kind,valid));
       if(!card)return menu;
     }
-    if(ctx.screen==='catalog'&&words.trim()){
-      offer($('rack-query'),'rack-search','','Шукати в каталозі за цим повідомленням',()=>search(words));
-    }
     function sources(button,value,label){
       for(const [source,from] of [['closet','з гардероба'],['catalog','з каталогу']]){
         const run=button.dataset.ux==='rack-add-side'?()=>setPicker(Number(value),ctx,source):()=>replacePiece(value,ctx,source);
@@ -945,6 +978,8 @@
     for(const button of host.querySelectorAll('button[data-ux]:not(:disabled)')){
       const {ux:key,value=''}=button.dataset;
       if(button.closest('[hidden]'))continue;
+      /* повтор пошуку словами — новий хід розмови: посеред ходу його не почати, і модель шукає сама (`find_item`) */
+      if(key==='rack-retry'&&query)continue;
       if(key==='take-photo'||key==='rack-advice'){
         const label=key==='take-photo'?'Підготувати питання про мою річ із фото':'Підготувати питання про покупку';
         offer(button,key,value,label,async()=>{
@@ -954,7 +989,7 @@
         },'чернетка');
       }else if(key==='rack-item'){
         const p=visiblePiece(d,value);if(!p)continue;
-        const n=ctx.screen==='found'?shown.findIndex(it=>it.id===value)+1:0;
+        const n=$('rack-found')?shown.findIndex(it=>it.id===value)+1:0;
         const title=[n&&n<=shownSearch.варіанти.length?'Варіант '+n:'',p.name,p.shop,p.hue,owned(d,p)?'Моя річ':cash(p)].filter(Boolean).join(' · ');
         offer(button,key,value,'Переглянути · '+title);
         for(const [action,label,target=value] of itemActions(p,d))
@@ -1013,7 +1048,7 @@
     const sheet=$('mirror-sheet').open;
     const after=cache.get(op.ctx.profile);
     if(!sheet&&after===op.d&&current(op.ctx)&&op.host.contains(op.button)
-      &&!['pair-reverse','rack-search','rack-more','rack-retry'].includes(op.action))return null;
+      &&!['pair-reverse','rack-more','rack-retry'].includes(op.action))return null;
     if(['rack-retry','rack-more'].includes(op.action)&&$('rack-results')?.querySelector('[data-ux="rack-retry"]'))return null;
     const pending=sheet&&$('mirror-sheet-content').querySelector('[data-ux="rack-delete-own"],[data-ux="rack-confirm-edit"],[data-ux="rack-copy-native"]');
     const form=sheet&&!!$('mirror-sheet-content').querySelector('form');
