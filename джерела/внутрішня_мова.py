@@ -4020,7 +4020,8 @@ if _спільні:
                                   "pronounced shine and is certainly shinier than every other visible major item, so it "
                                   "pulls the eye there",
     "legs_without_own_layer": "the legs lack their own layer between the lower garment and the shoes on a day "
-                              "that needs outerwear. A closed outer layer may cover the gap",
+                              "that needs outerwear; in frost sheer tights are not such a layer. A closed outer layer may "
+                              "cover the gap",
     "hem_position_unknown": "the item record does not say where the hem falls relative to the widest point of the "
                             "area she wants to give less emphasis",
     "hem_near_widest_point_of_goal_zone": "the possible positions of the hem include the widest point of the "
