@@ -61,6 +61,7 @@ class НосінняВерхньогоШару(unittest.TestCase):
         """Слово стилістки, далі мороз (K-OUT-01), далі будова застібки (K-OUT-09); без запису — невідомо. Куртку, на фото
         розстебнуту, у мороз застібають, коли є чим (#7108)."""
         зіп, пояс = [{"means": "zip", "where": "front"}], [{"means": "ties", "where": "waist"}]
+        поли = {"single_breasted": "однобортна", "double_breasted": "двобортна", "wrap": "на запах"}
         for застібка, смуга, слово, стан in (
                 ("single_breasted", "cool", None, "open"), ("single_breasted", "frost", None, "closed"),
                 ("single_breasted", "frost", "yes", "open"), ("double_breasted", "cool", None, "closed"),
@@ -71,5 +72,7 @@ class НосінняВерхньогоШару(unittest.TestCase):
                 ("невідомо", "cool", None, None), ("невідомо", "cold", None, "closed")):
             with self.subTest(застібка=застібка, смуга=смуга, слово=слово):
                 перед, чим = застібка if isinstance(застібка, tuple) else (застібка, "невідомо")
-                річ = _одяг("п", "верхній_шар", kind="coat", front_closure=перед, fastening=чим)
+                як = поли.get(перед) or ("не сходиться" if чим == "none" else "однобортна" if чим is зіп else "?")
+                річ = _одяг("п", "верхній_шар", kind="coat", front_closure=перед, fastening=чим,
+                            рядки=f"застібка поли {як}")
                 self.assertEqual(стан_піл(річ, {"unbuttoned": слово}, _погода(смуга)), стан)
