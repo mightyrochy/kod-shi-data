@@ -2125,6 +2125,20 @@ def запит_розмови(ситуація, репліки, *, модель=
             "enough, does it suit her), request judge_item with look_items; about rain or cold with no item named — the "
             "outerwear and the shoes. changed marks the look she last changed herself: when she names no look, «те, що ми "
             "вибрали» is that one — request its items only.")
+    if результат is None and переліки.keys() & {"looks_on_screen", "last_looks"}:
+        # Погоди вона не назвала — образи складено на звичайну для дати (`Ситуація.смуга_погоди_дня`). Без неї модель на
+        # «буде холодно» записувала «холодно» поверх морозу й казала, що образи складено без цієї погоди.
+        погода = ситуація.смуга_погоди_дня
+        звичайна = погода is not ситуація.сказала["смуга_погоди"] and погода.значення != НЕВІДОМО and під_день.надворі(ситуація)
+        if звичайна:
+            тіло["usual_weather"] = _значення(погода.значення)
+        правила.append(
+            ("She has not named the weather, so the looks are put together for usual_weather, the band usual for her date. "
+             if звичайна else "")
+            + f"When {'usual_weather' if звичайна else 'the recorded weather_band'} already covers her general word (it is "
+              "frost and she says it will be cold; it is hot and she says it will be warm), she repeats it: weather_band stays "
+              "null, and the looks already count that weather. A temperature, or words that it will be milder or colder than "
+              "that, is a new value.")
     if (результат or {}).get("tool") == "judge_item" and any(р.get("in_looks") for р in результат.get("items") or ()):
         правила.append(
             "in_looks of an item is the number of the look it belongs to, the same as look in the lists. Speak of the look with "
