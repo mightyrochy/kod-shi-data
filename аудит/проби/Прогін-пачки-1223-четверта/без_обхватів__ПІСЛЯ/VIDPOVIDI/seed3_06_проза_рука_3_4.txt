@@ -1,0 +1,31 @@
+── ПРОМПТ (2201 симв.) ──
+{"task": {"role": "You are a personal stylist. Put together one outfit for her case.", "rules": ["Items one per line, garments first, then shoes and accessories: what it is, cut, length, color with its hex code, fabric.", "An outer layer only when the weather needs it; in the warm or hot band there is none.", "Last, why this outfit works, in 3–4 sentences."], "limits": ["Do not name lightness numbers, body measurements or height in numbers, or body-type labels, and do not say you had limits.", "The answer is plain text laid out as the rules say, not JSON."], "language": "English", "answer": "OUTFIT_TEXT", "input": ["\"case\" — her case: the occasion, where and when, the weather, the dress code, her wishes and refusals — as codes, her own words as quotes; do not take an item that goes against her refusals or her words", "\"goal_zones\" — the body zones she wants to draw the eye away from, with any goal; keep these zones quiet; the rest of the look follows goal"]}, "case": {"her_day_in_words": "It is an ordinary working day at the office. It is frosty outside, minus twelve degrees.", "goal": "not_said", "goal_priorities": "not_said", "goal_zones": "not_said", "intent": [], "wishes": "not_said", "refusals": "not_said", "jewelry": "not_said", "makeup": "not_said", "palette_scheme": "not_said", "named_items": [], "day": {"occasion": {"value": "work", "source": "її_слова"}, "role": {"value": "worker", "source": "вивела"}, "month": "unknown", "weekday": "unknown", "weather_band": {"value": "deep_frost", "source": "її_слова"}, "wind_band": "unknown", "precipitation": "unknown", "movement": "unknown", "walk_min": "unknown", "surface": "unknown", "duration_hours": "unknown", "season": {"value": "winter", "source": "дата"}, "light": "unknown", "salt": "unknown", "dress_code": "unknown", "weather_band_range": "below -8 C", "stages": [{"place": "office", "outdoors": false, "part_of_day": "unknown", "source": "її_слова", "occasion": "work", "stage": 0, "formality_range": "neat", "formality_branch": "business"}], "place": "office", "unknown": ["month", "weekday", "wind_band", "precipitation", "movement", "walk_min", "surface", "duration_hours", "light", "salt", "dress_code"]}}}
+
+── ВІДПОВІДЬ (1765 симв., 6.2 с, HTTP 200) ──
+Jumper: fine-gauge turtleneck, close but easy fit, hip length, worn tucked, warm ivory (#EFE8DA), merino wool.
+
+Trousers: straight wide-ish leg with a high waist and pressed crease, full length, deep charcoal (#36383C), wool flannel with a soft lining.
+
+Blazer: single-breasted, softly structured, mid-hip length, camel (#B08A5E), wool.
+
+Coat: long wrap coat with a tie belt and tall collar, mid-calf length, dark chocolate (#4A3228), thick wool and cashmere over an insulating quilted lining.
+
+Base layer: thin thermal leggings under the trousers, full length, black (#1C1C1C), merino wool.
+
+Boots: ankle boots with a sleek round toe, low block heel and lugged sole, shaft under the trouser hem, dark brown (#3F2A20), leather with shearling lining.
+
+Socks: warm crew socks, mid-calf, charcoal (#3A3C40), wool blend.
+
+Belt: slim with a small buckle, dark brown (#3F2A20), smooth leather.
+
+Scarf: large rectangular, long, muted burgundy (#6E2E38), brushed wool.
+
+Hat: close-fitting ribbed beanie, covering the ears, muted burgundy (#6E2E38), cashmere.
+
+Gloves: fitted, wrist length, dark brown (#3F2A20), leather with wool lining.
+
+Bag: structured top-handle tote with a shoulder strap, medium size, dark brown (#3F2A20), grained leather.
+
+Earrings: small smooth hoops, short, soft gold (#C5A467), gold-plated metal.
+
+This outfit is built for a hard frost outside and a warm office inside: the coat, thermal layer and lined boots come into their own on the way, and indoors the turtleneck and blazer keep you comfortable and polished. Ivory, charcoal and camel make a calm, businesslike base that reads neat without feeling stiff. Burgundy in the scarf and hat adds a lively winter accent, while the repeated dark brown ties the boots, belt, gloves and bag together.
