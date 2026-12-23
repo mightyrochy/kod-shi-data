@@ -101,7 +101,7 @@ def сцена(д):
     заяви = вих_зб["вироки_ядра"]
     скл = [к for к in збір if к["вид"] == "складання"]
     день = скл[0]["п"]["day"]
-    о["день"] = {"нагода": день["occasion"]["value"] if isinstance(день["occasion"], dict) else день["occasion"], "смуга": день["weather_band"]["value"],
+    о["день"] = {"нагода": день["occasion"]["value"] if isinstance(день["occasion"], dict) else день["occasion"], "смуга": день["weather_band"]["value"] if isinstance(день.get("weather_band"), dict) else день.get("weather_band"),
                  "діапазон": день.get("weather_band_range"), "опади": день.get("precipitation", {}) if isinstance(день.get("precipitation"), str) else день.get("precipitation", {}).get("value")}
     о["приписів_складання"] = [sum(1 for р in к["п"]["style_rules"] if р.get("rule")) for к in скл]
     фк = фото_карток(д)
