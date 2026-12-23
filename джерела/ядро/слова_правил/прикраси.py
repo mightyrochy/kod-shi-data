@@ -12,35 +12,31 @@ K-ACC-01 складання — разом із K-MEN-19 (робочий ден�
 оцінюємо (рішення менеджера 21.12); K-EYE-03 і K-FCE-04 — оправи з портрета, якої в профілі ще нема; K-CRA-11 уже в
 договорі картки (`запит.договір_картки`)."""
 from ..величини.схема import її_обране
-from ..правила_речі import основа
 from ..придатність import ТЕПЛО_СМУГИ
 from . import ОПИС, РЕМОНТ, СКЛАДАННЯ, Позначка, Слово
-from .умови import будь, жалоба, є, нагода, намір, погода, сказала, тихо, усі
+from .умови import будь, жалоба, є, є_пункт, запис, нагода, намір, погода, певно, сказала, тихо, усі
 
 _ПРИКРАСИ = ("прикраси", "сережки", "кольє", "браслет", "каблучка", "брошка")
 _З_МЕТАЛОМ = (*_ПРИКРАСИ, "пояс", "сумка")
 _ПІД_КОЛЬЄ = ("верх", "сукня", "комплект")
 _ПОРАДА = (ОПИС,)
-_ХУСТКИ = ("kerchief", "triangle_scarf")
-# Тон металу запису → метал портрета (`її_барви.МЕТАЛИ_ПРИКРАС`); рожевий, мідний і чорний корпус підтонові не приписує.
-_МЕТАЛ_ТОНУ = {"yellow": "gold", "white": "silver"}
+_ХУСТКИ = ("хустка", "бандана")
+# Метал запису → метал портрета (`її_барви.МЕТАЛИ_ПРИКРАС`); рожевого, мідного й темного корпус підтонові не приписує.
+_МЕТАЛ_ПОРТРЕТА = {"золотий": "gold", "срібний": "silver"}
 
 
 def _два_тони(_д, речі):
     """Серед прикрас, поясів і сумок є два певні тони металу: є що повторити чи змішати."""
-    тони = set()
-    for річ in речі:
-        тон = основа.код(річ, "metal_tone") if річ.слот in _З_МЕТАЛОМ else None
-        if тон in ("yellow", "white", "rose", "copper", "black"):
-            тони.add(тон)
-    return len(тони) >= 2
+    return len({тон for річ in речі if річ.слот in _З_МЕТАЛОМ for тон in запис(річ)["метал"].слова}) >= 2
 
 
-def _вид(*коди):
-    """Серед речей є річ виду з `коди` (годинник, окуляри: місця «інше», якого в переліку місць запису нема)."""
-    def умова(_д, речі):
-        return any(основа.код(річ, "kind") in коди for річ in речі)
-    return умова
+def _на_місці(місце):
+    """Серед речей є річ цього місця таблиці: годинник чи окуляри, яких серед місць ядра нема."""
+    return lambda _д, речі: any(місце in запис(річ).місця for річ in речі)
+
+
+def _металева_брошка(_д, речі):
+    return any(р.слот == "брошка" and є_пункт(запис(р).матеріали, "метал", де=("зверху",)) for р in речі)
 
 
 def _метал_портрета(д):
@@ -60,9 +56,11 @@ def _метал_портрета(д):
 def _метал_проти_підтону(д, річ):
     if річ.слот not in _ПРИКРАСИ:
         return False
-    тон = _МЕТАЛ_ТОНУ.get(основа.код(річ, "metal_tone"))
-    метали = _метал_портрета(д) if тон else ()
-    return bool(метали) and тон not in метали
+    свої = {_МЕТАЛ_ПОРТРЕТА.get(тон) for тон in запис(річ)["метал"].слова}
+    if not свої or None in свої:
+        return False
+    метали = _метал_портрета(д)
+    return bool(метали) and свої.isdisjoint(метали)
 
 
 _ДІЛОВА = будь(нагода("work", "job_interview"), сказала("письмовий_код", "business_casual", "business_formal"))
@@ -111,11 +109,11 @@ def _метали(д):
           "A scarf's size decides the tie: 90 cm wraps the head, 70 ties at the hairline, 100 covers shoulders, narrow "
           "suits neck, hair, wrist, bag. Offer options with trade-offs; one knot is quiet, two bold. Size unknown: a neck "
           "knot.",
-          є("шарф", "kind", *_ХУСТКИ), (РЕМОНТ,)),
+          є("шарф", "вид", *_ХУСТКИ), (РЕМОНТ,)),
     Слово("K-ACC-09",
           "Pin a metal brooch through a seam, fold, lapel or second layer, so it does not drag thin cloth; on thin knit use a "
           "magnet.",
-          усі(є("брошка", "material", "metal"), є(_ПІД_КОЛЬЄ, "thickness", "thin")), (РЕМОНТ, ОПИС)),
+          усі(_металева_брошка, є(_ПІД_КОЛЬЄ, "товщина", "тонка")), (РЕМОНТ, ОПИС)),
     Слово("K-ACC-13",
           "If she wants her accent to read clearer, move or drop the piece that competes with it and say what changes. A repeat "
           "may be deliberate; there is no minus-one rule.",
@@ -123,22 +121,22 @@ def _метали(д):
     Слово("K-HAT-02",
           "A brim wider than her cheekbones is a strong horizontal by the face: check in a mirror. Stiff brims read "
           "dressier.",
-          є("головний_убір", "brim", "wide"), (РЕМОНТ,)),
+          є("головний_убір", "доповнення.криси", "широкі"), (РЕМОНТ,)),
     Слово("K-MEN-19",
           "Business: spare jewellery; a watch counts as a piece, a wedding ring does not.",
-          усі(_ДІЛОВА, будь(є(_ПРИКРАСИ), _вид("watch"))), (РЕМОНТ,)),
+          усі(_ДІЛОВА, будь(є(_ПРИКРАСИ), _на_місці("годинник"))), (РЕМОНТ,)),
     # K-EYE-01 з K-EYE-02 і K-EYE-04 — що їй звірити на собі: це порада картки, а не вибір речі.
     Слово("K-EYE-01",
           "Glasses: tell her to check frame width, bridge and temple length when trying on, sunglasses also for coverage; leave "
           "lenses to an optician. Frame shape is her taste, echoing or contrasting her features, never advice by face shape.",
-          _вид("glasses"), _ПОРАДА),
+          _на_місці("окуляри"), _ПОРАДА),
     Слово("K-WCH-01",
           "A watch fits by the length between its lugs, not the diameter: she checks they stay within her wrist and the case "
           "slides under her cuff.",
-          _вид("watch"), _ПОРАДА),
+          _на_місці("годинник"), _ПОРАДА),
     Слово("K-WCH-02",
           "A watch on a steel bracelet suits satin and crepe, on a leather strap linen and cotton.",
-          _вид("watch"), (СКЛАДАННЯ,)),
+          _на_місці("годинник"), (СКЛАДАННЯ,)),
 )
 
 ПОЗНАЧКИ = (Позначка("K-PAL-11", "metal against her undertone", _метал_проти_підтону),)
