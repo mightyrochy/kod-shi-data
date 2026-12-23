@@ -2566,7 +2566,7 @@ class ЇЇПроханняВиду(TestCase):
                          (("shoes", "scarf"), ({"kind": "scarf", "her_wish": self.ХУСТКА},), ()))
         тіло = json.loads(запит.запит("складання", добір, день, {}).модель["messages"][0]["content"])
         self.assertEqual(тіло["required_kinds"], ["shoes", "scarf"])
-        self.assertEqual(тіло["her_wishes"], [{"kind": "scarf", "record": {"kind": ["kerchief"]}}])
+        self.assertEqual(тіло["her_wishes"], [{"kind": "scarf", "record": {"вид": ["хустка"]}}])
         self.assertIn(запит._ЇЇ_ПРОХАННЯ, тіло["task"]["rules"])
         кол = тіло["pool"]["cols"].index("reason")
         причини = {р[0]: р[кол] for р in тіло["pool"]["rows"]}
@@ -2586,7 +2586,7 @@ class ЇЇПроханняВиду(TestCase):
         self.assertEqual((добір.обовʼязкові, добір.бажані, добір.потрібні),
                          (("shoes",), (), ({"kind": "scarf", "her_wish": self.ХУСТКА},)))
         тіло = json.loads(запит.запит("складання", добір, день, {}).модель["messages"][0]["content"])
-        self.assertEqual(тіло["needed"], [{"kind": "scarf", "record": {"kind": ["kerchief"]},
+        self.assertEqual(тіло["needed"], [{"kind": "scarf", "record": {"вид": ["хустка"]},
                                            "why": "she asked for it, and no pool item of this kind matches it for "
                                                   "this day"}])
         self.assertNotIn("her_wishes", тіло)

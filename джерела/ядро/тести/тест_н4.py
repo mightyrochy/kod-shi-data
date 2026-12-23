@@ -171,17 +171,17 @@ class Н4(unittest.TestCase):
         self.assertEqual(текст.count('"short_pile"'), 1)
         відповідь = ситуації.повна_відповідь({
             "reply": "Записала.", "need": "case", "facts": {},
-            "refusals": [{"kind": "item", "record": {"material": ["leather", "faux_leather"], "surface": ["short_pile"]},
+            "refusals": [{"kind": "item", "record": {"матеріал.що": ["замша"]},
                           "words": [1]}],
-            "wishes": [{"record": {"nickname": ["chelsea"]}, "words": [2]}, {"record": {"kind": ["spaceship"]},
+            "wishes": [{"record": {"вид": ["челсі"]}, "words": [2]}, {"record": {"kind": ["spaceship"]},
                                                                            "words": [3]}],
-            "named_items": [{"record": {"kind": ["coat"], "nickname": ["trench"]}, "hers": "yes", "words": [4]}]})
+            "named_items": [{"record": {"вид": ["тренч"]}, "hers": "yes", "words": [4]}]})
         прочитане = читач.читати(json.dumps(відповідь, ensure_ascii=False), межа)
         self.assertEqual(прочитане.прийняті["refusals"],
-                         [{"kind": "item", "record": {"material": ["leather", "faux_leather"], "surface": ["short_pile"]},
+                         [{"kind": "item", "record": {"матеріал.що": ["замша"]},
                            "words": [1]}])
         self.assertEqual(прочитане.прийняті["named_items"],
-                         [{"record": {"kind": ["coat"], "nickname": ["trench"]}, "hers": "yes", "words": [4]}])
+                         [{"record": {"вид": ["тренч"]}, "hers": "yes", "words": [4]}])
         self.assertNotIn("wishes", прочитане.прийняті)
         self.assertEqual([(в.ключ, в.поле, в.чому) for в in прочитане.відкинуті],
                          [("wishes", "wishes[1].record.kind[0]", "value 'spaceship' is not in the list")])
@@ -219,7 +219,7 @@ class Н4(unittest.TestCase):
         self.assertEqual(с.сказала["подія"].значення, "mourning")
 
         # Поле, де названо не всі коди, — чинний запис: «срібні» — white серед семи тонів металу.
-        срібні = json.dumps({**json.loads(текст), "wishes": [{"record": {"metal_tone": ["white"]}, "words": [6, 7, 8]}]},
+        срібні = json.dumps({**json.loads(текст), "wishes": [{"record": {"метал": ["срібний"]}, "words": [6, 7, 8]}]},
                             ensure_ascii=False)
         нове, _, прочитане = ч1.розібрати(срібні, репліки)
         self.assertEqual(прочитане.відкинуті, ())
@@ -861,9 +861,9 @@ class Н4(unittest.TestCase):
         (рядок поля з уривком кожної речі), а не мовчить; у «Не записано» сказаного вже в полях нема."""
         слова = "Хочу вдягти оцю свою синю сукню на роботу"
         відповідь = ситуації._в({"occasion": ситуації._ф("work", "на роботу")},
-                                named_items=[{"record": {"kind": ["dress"]}, "colour": "blue", "hers": "yes",
+                                named_items=[{"record": {"вид": ["сукня"], "кольори.родина": ["синій"]}, "hers": "yes",
                                               "quote": "оцю свою синю сукню"}],
-                                wishes=[{"record": {"kind": ["dress"]}, "quote": "вдягти оцю свою синю сукню"}])
+                                wishes=[{"record": {"вид": ["сукня"]}, "quote": "вдягти оцю свою синю сукню"}])
         с, збій, _ = прогнати(її(слова), [{"текст": відповідь}])
         self.assertIsNone(збій)
         картка = ч1.картка_сценарію(с, її(слова))
@@ -886,7 +886,7 @@ class Н4(unittest.TestCase):
         знову, збій, _ = прогнати(далі, [{"текст": відповідь}], прибрано)
         self.assertIsNone(збій)
         self.assertEqual(знову.сказала["названі_речі"], НЕВІДОМО)
-        свіжа = ситуації._в({}, named_items=[{"record": {"kind": ["dress"]}, "colour": "blue", "hers": "yes",
+        свіжа = ситуації._в({}, named_items=[{"record": {"вид": ["сукня"], "кольори.родина": ["синій"]}, "hers": "yes",
                                               "quote": "свою синю сукню"}])
         знову, збій, _ = прогнати(її(слова) + її("Таки свою синю сукню"), [{"текст": свіжа}], прибрано)
         self.assertIsNone(збій)

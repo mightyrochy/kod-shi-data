@@ -103,7 +103,7 @@ class ЧогоУникати(unittest.TestCase):
 ШАФА = [{"name": "Моя сорочка", "slot": "top", "hue": "синій",
          "code": {"kind": "shirt", "print": "none", "surface": "unknown", "material": "cotton"}},
         {"name": "Спідниця", "slot": "bottom", "hue": None}]
-ПАЛЬТО = {"record": {"kind": ["coat"]}, "words": [1, 2]}
+ПАЛЬТО = {"record": {"вид": ["пальто"]}, "words": [1, 2]}
 
 
 ЧЕСНІ = {с.код for с in картка.СЛОВА}
@@ -220,7 +220,7 @@ class ВідповідьЗаТемою(unittest.TestCase):
         self.assertEqual(_чесні(задача), set())
 
     def test_пошук_і_довідка_їх_не_несуть(self):
-        for інструмент, арг in (("find_item", {"record": {"kind": ["coat"]}}), ("app_help", {})):
+        for інструмент, арг in (("find_item", {"record": {"вид": ["пальто"]}}), ("app_help", {})):
             with self.subTest(інструмент):
                 модель = Модель(_виклик(інструмент, арг))
                 _, збій, _ = _хід({"репліки": [{"хто": "вона", "текст": "Знайди пальто"}], "дата": "2026-12-22",

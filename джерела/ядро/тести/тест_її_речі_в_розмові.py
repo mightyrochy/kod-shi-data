@@ -29,7 +29,7 @@ def _вхід(слова, **решта):
 def _названа(**поля):
     відповідь = json.loads(_виклик("judge_item", {}))
     відповідь.update(need="case", app_action={"intent": "not_requested"},
-                     named_items=[{"record": {"kind": ["trousers"]}, "hers": "yes", "words": [1, 2], **поля}])
+                     named_items=[{"record": {"вид": ["штани"]}, "hers": "yes", "words": [1, 2], **поля}])
     return json.dumps(відповідь, ensure_ascii=False)
 
 
@@ -115,7 +115,7 @@ class ЇїРечіВРозмові(unittest.TestCase):
 
     def test_на_сторінці_пошуку_не_кличе_кнопки_чату(self):
         for поле in (True, False):
-            модель = Модель(_виклик("find_item", {"record": {"kind": ["skirt"]}}))
+            модель = Модель(_виклик("find_item", {"record": {"вид": ["спідниця"]}}))
             from ядро.тести.тест_н2 import _запис as каталожна
 
             _хід(_вхід("спідниця", каталог=[каталожна("k1", "низ", фото=["https://example.com/k1"], тип="спідниця")]), модель,

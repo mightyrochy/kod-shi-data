@@ -139,7 +139,7 @@ class НазванийСтиль(unittest.TestCase):
         return [п.записи[н].ід for н in пул.черга_слота(кандидати, list(кандидати), п.сід)], під_день.день(ситуація)
 
     def test_названий_стиль_перший_а_решта_лишається(self):
-        черга, день = self._черга(self._ситуація({"record": {"register": ["boho"]}, "quote": "хочу бохо"}))
+        черга, день = self._черга(self._ситуація({"record": {"стиль": ["бохо"]}, "quote": "хочу бохо"}))
         self.assertEqual(реєстри.названі_стилі(день), {"boho"})
         self.assertEqual(черга[0], "бохо")
         self.assertEqual(set(черга), {"класика", "бохо", "може", "німа"})
@@ -166,8 +166,8 @@ class НазванийСтиль(unittest.TestCase):
             return len(надіслано), len(бохо.intersection(надіслано))
 
         речі, бохо = каталог()
-        self.assertEqual(зріз({"record": {"register": ["classic"]}, "quote": "хочу бохо"}), (20, 2))
-        self.assertEqual(зріз({"record": {"kind": ["dress"], "register": ["classic"]}, "quote": "хочу бохо"}), (20, 0))
+        self.assertEqual(зріз({"record": {"стиль": ["класика"]}, "quote": "хочу бохо"}), (20, 2))
+        self.assertEqual(зріз({"record": {"вид": ["сукня"], "стиль": ["класика"]}, "quote": "хочу бохо"}), (20, 0))
 
     def test_цитата_не_витісняє_ні_названого_ні_дози_ні_чужого_ярусу(self):
         стиль = {"_без_місця": 1, "за": {"code": "her_wish", "from": ("wishes", "register")}}

@@ -627,7 +627,7 @@ class ЇЇРічУРуках12(TestCase):
                      for з in журнал["запити"] if з["вид"] == "складання"}
         self.assertEqual(sorted(складання), [1, 2])
         for рука, тіло in складання.items():
-            self.assertEqual(тіло["her_items"], [{"n": "її-с1", "record": {"kind": ["plimsolls"]}, "color": "white",
+            self.assertEqual(тіло["her_items"], [{"n": "її-с1", "record": {"вид": ["кеди"]}, "color": "white",
                                                   "photo": False}], рука)
             self.assertNotIn("pumps", json.dumps(тіло["pool"], ensure_ascii=False))
         картка, = [к for відп in журнал["відповіді"] for к in відп.get("картки", ()) if к["рука"] == 1]
