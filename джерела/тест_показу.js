@@ -10710,7 +10710,9 @@ async function звіритиРедакціюВидалення(){
          && d.querySelector('#к-0 .список > .річ').textContent.includes(ПРИМІРКА), [збережено, межі()]);
     w.eval(`(() => {
       П = {в: 'ПОКАЗ-V1', профіль: 'Тест', розклад: '1', прогін: новийІдПрогону(), картки: [
-        карткаЯдраНаЕкранП({рука: 1, речі: [{ід: 'coat@fixture.invalid', слот: 'верхній_шар', назва: 'Пальто'}]}, 1,
+        карткаЯдраНаЕкранП({рука: 1, речі: [{ід: 'coat@fixture.invalid', слот: 'верхній_шар', назва: 'Пальто'}],
+          заяви_картки: [{code: 'weather_from_date', values: {band: 'frost'}, item_ids: []},
+                         {code: 'item_fitting', values: {what: 'чи шов рукава лежить на краю плеча'}, item_ids: ['coat@fixture.invalid']}]}, 1,
           {text: [{says: ${JSON.stringify(СТАРЕ)}, about: {f1: 'item'}}], advice: []})]};
       delete П.картки[0].ядро.про_погоду; рендер(false);
     })()`);
