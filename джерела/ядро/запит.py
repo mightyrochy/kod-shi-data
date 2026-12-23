@@ -2134,6 +2134,9 @@ def запит_розмови(ситуація, репліки, *, модель=
             "in_looks of an item is the number of the look it belongs to, the same as look in the lists. Speak of the look with "
             "changed: true as the one she chose; when items of several looks are judged, say for each look apart, and never "
             "give one look the items of another.")
+    if (результат or {}).get("tool") == "find_item" and інструменти.get("поле_пошуку"):
+        правила.append("She is on the shop search page: the found items stand right under your answer, and those beyond the "
+                       "cards open there with the button «Ще речі»; the button «Відкрити знайдені речі» is not on this page.")
     if результат is None and інструменти.get("поле_пошуку"):
         правила.append(
             "She typed her latest message into the shop search field: it is a request to find this item in the shops now, so "

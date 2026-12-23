@@ -101,6 +101,17 @@ class ЇїРечіВРозмові(unittest.TestCase):
                 self.assertEqual(any("unfit_for_weather" in п for п in тіло["task"]["rules"]), bool(чекаємо))
 
 
+    def test_на_сторінці_пошуку_не_кличе_кнопки_чату(self):
+        for поле in (True, False):
+            модель = Модель(_виклик("find_item", {"record": {"kind": ["skirt"]}}))
+            from ядро.тести.тест_н2 import _запис as каталожна
+
+            _хід(_вхід("спідниця", каталог=[каталожна("k1", "низ", фото=["https://example.com/k1"], тип="спідниця")]), модель,
+                 {"поле_пошуку": поле})
+            with self.subTest(поле=поле):
+                self.assertEqual(any("shop search page" in п for п in модель.тіла[1]["task"]["rules"]), поле)
+
+
 class АргументБезПереліку(unittest.TestCase):
     """Аргумент, що посилається на перелік, модель бачить лише тоді, коли в переліку щось є (#7033)."""
 
