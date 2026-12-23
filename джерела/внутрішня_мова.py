@@ -3974,8 +3974,6 @@ if _спільні:
 ЗАЯВИ.update({
     "day_kind_unavailable": "the catalogue has no item of a kind the day requires (values: case — which kind and "
                             "whether the shell is unproven warm enough)",
-    "weather_from_date": "she did not name the weather, so the outfit is built for the weather usual for this month "
-                         "(values: band — the weather band code the day was built for)",
 })
 # Правила дня в суді (`знання.ПРАВИЛА_ДНЯ`, осі `ядро/під_день`): причина, чому річ не тримає погоду дня за записом,
 # — тим самим кодом, яким добір її знімає; «невідомо» — утримана заява, яку закриває слово про річ чи день.
