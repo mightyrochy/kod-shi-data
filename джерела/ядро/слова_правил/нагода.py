@@ -306,12 +306,13 @@ _мало_інтересу = усі(не(тихо), будь(намір(*_СМІ
           "A white or light main garment goes out for the evening or where people eat and drink: one advice sentence may "
           "suggest a stain-remover pen in her bag.",
           усі(будь(_вечір, _де_їдять), _світле_вбрання, є("сумка")), (ОПИС,)),
-    # Її гардероб: її придатна річ закриває своє місце (#7033; R-USE-08). Каталог на цьому місці лишається: коли її річ
-    # до образу не йде, стилістка бере товар, а не пише «теплий светр» словом.
+    # Її гардероб (R-USE-08; рішення менеджера 23.12, #7033): її річ стоїть там, де пасує до решти образу; строкатий образ
+    # зі свого гірший за гарний із двома покупками. Каталог на її місці лишається: без нього стилістка писала «теплий
+    # светр» словом.
     Слово("T6-1.4B",
-          "Items priced \"hers\" are already in her wardrobe. Build every look on them: for each kind take one of hers whenever "
-          "it suits the day and goes with the look, and a shop item only where none of hers does. Choose shop items that also "
-          "go with her other pieces here.",
+          "Items priced \"hers\" are in her wardrobe. Build the looks on them: for each kind take one of hers whenever it is "
+          "warm enough and matches the look in colour and style; else a shop item that also suits her other pieces. Keep "
+          "nothing that makes a look patchy.",
           lambda _д, речі: any(р.з_гардероба for р in речі), (СКЛАДАННЯ,)),
     # Її намір.
     Слово("K-KOH-03",
