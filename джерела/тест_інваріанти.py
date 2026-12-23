@@ -3603,9 +3603,9 @@ class Суд_СтильовіРеєстри(unittest.TestCase):
                 self.assertIsInstance(вихід, Запит)
                 тіло = json.loads(вихід.модель["messages"][0]["content"])
                 вихід_суду, = тіло["verdict"]
-                стан = вихід_суду["checklist"]
-                self.assertNotIn("excess.genre_dominant", стан)
-                self.assertIn(("excess.formality_spread", {"стан": "суджено", "результат": 0}), стан.items())
+                self.assertNotIn("checklist", вихід_суду)
+                self.assertNotIn("excess.genre_dominant", вирок.чекліст)
+                self.assertIn(("excess.formality_spread", {"стан": "суджено", "результат": 0}), вирок.чекліст.items())
                 self.assertFalse({"K-KOH-04", "K-REG-01"} & {з["rule"] for з in вихід_суду["findings"]})
         # Сід записаної сцени с7.
         жереб = знання.жереб_поломок(день, 178637, {}, кандидати)

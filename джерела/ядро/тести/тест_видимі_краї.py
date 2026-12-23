@@ -186,7 +186,7 @@ class ВидиміКраї(TestCase):
         сумка = _одяг("bag", "сумка", kind="bag", print="none")
         інша_сумка = _одяг("bag2", "сумка", kind="bag", print="none")
         день = _день("legs", "bust")
-        чинне = {"item": "1", "near_face": "yes", "material_role": "flow"}
+        чинне = {"item": "1", "near_face": "yes"}
         під_шаром = dict(чинне, visible_under_coat="yes", hem_visible="yes",
                          print_visible="yes", print_role="lead")
 
