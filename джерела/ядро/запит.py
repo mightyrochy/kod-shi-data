@@ -2118,14 +2118,29 @@ def запит_розмови(ситуація, репліки, *, модель=
             "she names a thing of her own, look for it there by meaning, not by the same words («мої штани» — the trousers "
             "of the list). If it is there: a thing she will wear, or wants the looks to go with, stands in named_items with "
             "item its id; for her question about it request judge_item with her_things; to put it into a look she sees request change_look "
-            "with her_thing, and nothing of it in named_items: the app may find it unfit for the weather, so reply only says "
-            "that you are trying it on in that look. If several fit her words, ask which.")
+            "with her_thing, and nothing of it in named_items (her cardigan, blazer or vest goes instead of the one the look already "
+            "has: replace with that item; else add); reply only says that you are trying it on in that look. If several "
+            "fit her words, ask which.")
+        if any("unfit_for_weather" in р for р in переліки["her_things"]):
+            правила.append(
+                "A thing with unfit_for_weather is never put into a look: that day she would freeze (cold) or be too hot "
+                "(heat) in it. When she asks to put it on, do not request change_look and never promise to try it on: say in "
+                "reply that you will not put it in and why, and name what of the look or of her_things does instead.")
     if результат is None and "last_looks" in переліки:
         правила.append(
             "last_looks are the looks made for her last, and the app has the record of each item: never say you cannot see "
             "them and never ask for their photos. When she asks about them or an item of them (will she get wet, is it warm "
             "enough, does it suit her), request judge_item with look_items; about rain or cold with no item named — the "
-            "outerwear and the shoes of the looks.")
+            "outerwear and the shoes. changed marks the look she last changed herself: when she names no look, «те, що ми "
+            "вибрали» is that one — request its items only.")
+    if (результат or {}).get("tool") == "judge_item" and any(р.get("in_looks") for р in результат.get("items") or ()):
+        правила.append(
+            "in_looks of an item is the number of the look it belongs to, the same as look in the lists. Speak of the look with "
+            "changed: true as the one she chose; when items of several looks are judged, say for each look apart, and never "
+            "give one look the items of another.")
+    if (результат or {}).get("tool") == "find_item" and інструменти.get("поле_пошуку"):
+        правила.append("She is on the shop search page: the found items stand right under your answer, and those beyond the "
+                       "cards open there with the button «Ще речі»; the button «Відкрити знайдені речі» is not on this page.")
     if результат is None and інструменти.get("поле_пошуку"):
         правила.append(
             "She typed her latest message into the shop search field: it is a request to find this item in the shops now, so "
