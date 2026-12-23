@@ -1,0 +1,28 @@
+{
+ "версія": 1,
+ "запит": {
+  "model": "sonnet",
+  "max_tokens": 4000,
+  "messages": [
+   {
+    "role": "user",
+    "content": [
+     {
+      "type": "text",
+      "text": "{\"task\": {\"role\": \"You are a personal stylist. Put together one outfit for her case.\", \"rules\": [\"Items one per line, garments first, then shoes and accessories: what it is, cut, length, color with its hex code, fabric.\", \"An outer layer only when the weather needs it; in the warm or hot band there is none.\", \"Last, why this outfit works, in 3–4 sentences.\"], \"limits\": [\"Do not name lightness numbers, body measurements or height in numbers, or body-type labels, and do not say you had limits.\", \"The answer is plain text laid out as the rules say, not JSON.\"], \"language\": \"English\", \"answer\": \"OUTFIT_TEXT\", \"input\": [\"\\\"case\\\" — her case: the occasion, where and when, the weather, the dress code, her wishes and refusals — as codes, her own words as quotes; do not take an item that goes against her refusals or her words\", \"\\\"goal_zones\\\" — the body zones she wants to draw the eye away from, with any goal; keep these zones quiet; the rest of the look follows goal\", \"\\\"person\\\" — facts about her from her photo and measurements, without conclusions: colors in hex (one per measurement), sizes in cm\"]}, \"case\": {\"her_day_in_words\": \"She has yoga in the morning.\", \"goal\": \"not_said\", \"goal_priorities\": \"not_said\", \"goal_zones\": \"not_said\", \"intent\": [], \"wishes\": \"not_said\", \"refusals\": \"not_said\", \"jewelry\": \"not_said\", \"makeup\": \"not_said\", \"palette_scheme\": \"not_said\", \"named_items\": [], \"day\": {\"occasion\": {\"value\": \"sport\", \"source\": \"вивела\"}, \"role\": \"unknown\", \"month\": \"unknown\", \"weekday\": \"unknown\", \"weather_band\": {\"value\": \"frost\", \"source\": \"дата\"}, \"wind_band\": \"unknown\", \"precipitation\": \"unknown\", \"movement\": {\"value\": \"sport\", \"source\": \"вивела\"}, \"walk_min\": \"unknown\", \"surface\": \"unknown\", \"duration_hours\": \"unknown\", \"season\": {\"value\": \"winter\", \"source\": \"дата\"}, \"light\": {\"value\": \"daylight\", \"source\": \"код\", \"from\": [\"stages.part_of_day\"]}, \"salt\": \"unknown\", \"dress_code\": \"unknown\", \"weather_band_range\": \"-8 to below 2 C\", \"stages\": [{\"place\": \"sport\", \"outdoors\": \"unknown\", \"part_of_day\": \"morning\", \"source\": \"її_слова\", \"occasion\": \"sport\", \"stage\": 0, \"formality_range\": \"home\"}], \"place\": \"sport\", \"unknown\": [\"role\", \"month\", \"weekday\", \"wind_band\", \"precipitation\", \"walk_min\", \"surface\", \"duration_hours\", \"salt\", \"dress_code\"]}}, \"person\": {\"skin_hex\": \"#b48e77\", \"hair_hex\": \"#716051\", \"eyes_hex\": \"#65663d\", \"height_cm\": 168, \"girths_cm\": {\"shoulders\": 98, \"bust\": 92, \"waist\": 74, \"hips\": 99}}}"
+     }
+    ]
+   }
+  ],
+  "temperature": 1
+ },
+ "відповідь": {
+  "status": 200,
+  "contentType": "application/json",
+  "headers": {
+   "x-model": "claude:sonnet"
+  },
+  "body": "{\"content\":[{\"type\":\"text\",\"text\":\"Top: fitted long-sleeve crew-neck base layer, hip length, deep olive (#4F5338), brushed stretch jersey.\\nBottoms: high-waisted yoga leggings, full ankle length, dark chocolate (#3E302A), brushed four-way-stretch knit.\\nMid layer: relaxed half-zip sweatshirt with a stand collar, high-hip length, warm oatmeal (#CBBBA4), cotton-blend fleece.\\nOuter layer: straight-cut hooded puffer coat, mid-calf length, deep forest green (#2F4638), matte water-resistant shell with insulated filling.\\nShoes: lace-up insulated winter ankle boots with grippy soles, ankle height, dark brown (#4A3528), water-resistant nubuck with warm lining.\\nSocks: soft ribbed socks, mid-calf length, oatmeal (#CBBBA4), merino wool blend.\\nHat: close-fitting ribbed beanie with a turned-up cuff, caramel (#9A6A45), merino wool.\\nScarf: medium-width wrap scarf, chest length, caramel (#9A6A45), soft brushed wool.\\nGloves: fitted knit gloves, wrist length, dark chocolate (#3E302A), wool blend.\\nBag: roomy shoulder tote with a separate yoga mat strap, hip length on the shoulder, dark olive (#4A4B32), sturdy water-resistant canvas.\\n\\nThe stretchy base and leggings move with you through every pose, while the half-zip comes off easily when you start to warm up. The long puffer, insulated boots and wool accessories protect you from the frost on the way there and back. Olive, forest green and warm browns echo your eyes and hair, and the oatmeal and caramel add soft light to the darker pieces.\"}],\"usage\":{\"input_tokens\":2241,\"output_tokens\":611},\"stop_reason\":\"end_turn\"}",
+  "секунд": 5.344
+ }
+}
