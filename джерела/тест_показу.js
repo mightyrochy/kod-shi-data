@@ -550,6 +550,146 @@ function заДоговоромРозмови(дані, схема){
   return {app_action: {intent: "not_requested"}, ...дані,
           facts: {...Object.fromEntries(схема.properties.facts.required.map(поле => [поле, null])), ...дані.facts}};
 }
+/* ПОЛЕ «ЗНАЙТИ» = ХІД РОЗМОВИ (#7060). Справжнє ядро й договір, записані лише відповіді моделі: її слова з поля йдуть
+   ходом з ознакою поля, пошук виконує ядро, на місці сітки — відповідь і знайдене; без пошуку чи без моделі — слова. */
+async function звіритиПошукПолемП(){
+  розділ("«ЗНАЙТИ РІЧ»: слова з поля — хід розмови, знайдене — на екрані каталогу (#7060)");
+  const {дом, w, d, помилки} = сторінка({url: "https://mightyrochy.github.io/kod-shi-data/показ.html#міст=http://localhost:8787&т=tok-a1&модель_мови=нема"});
+  const ядро = ядроПітонаПроцесом();
+  try{
+    await чекатиСтарт(w);
+    await w.eval("створитиПрофіль()");
+    const $ = id => d.getElementById(id);
+    const адреса = н => "https://fixture.invalid/ч" + н;
+    const іди = [1, 2].map(н => "ч-" + н + "@fixture.invalid");
+    const рядки = іди.map((ід, н) => [ід, "Черевики " + (н + 1), "shoes", "взуття", "fixture", 1500 + н, "", "чорні", адреса(н), [], "", "", true, "2026-12-01", true]);
+    const файл = JSON.stringify({meta: {count: рядки.length}, rows: рядки});
+    w.fetch = async () => new Response(файл);
+    const каталог = іди.map((ід, н) => ({id: ід, назва: "Черевики " + (н + 1), url: адреса(н), ціна: 1500 + н, фото: [],
+      мітки_речі: {місце: "взуття", код: {kind: "ankle_boots"}}}));
+    const запити = [], відповіді = [];
+    let затримка = null;
+    const ПОШУК = {name: "find_item", args: {record: {kind: ["ankle_boots"]}}};
+    w.__міст = async (ім, дані) => {
+      if (ім !== "ядро") return {};
+      return ядро.виклик(JSON.stringify(дані.дія === "розмова" ? {...дані, вхід: {...дані.вхід, каталог}} : дані));
+    };
+    w.__модель = async з => {
+      const тіло = JSON.parse(з.модель.messages[0].content);
+      запити.push(тіло);
+      if (затримка){ const чекати = затримка; затримка = null; await чекати; }
+      const р = відповіді[0];
+      if (!р) throw new Error("Немає відповіді в тесті пошуку");
+      if (р.збій) return {збій: {вид: р.збій, що: "проба"}};
+      відповіді.shift();
+      if (тіло.tool_result) return {текст: р.reply};
+      const quote = тіло.conversation.filter(р => р.words).at(-1)?.text;
+      const дані = {reply: р.reply, need: р.tool ? "item" : "none",
+        ...(р.tool ? {app_action: {intent: "requested", quote, tool: р.tool}} : {})};
+      return {текст: JSON.stringify(заДоговоромРозмови(номериСлів(дані, з), з.модель.response_format.json_schema.schema))};
+    };
+    w.eval("ПРОФІЛЬ_СТВОРЕНО = true; містП = window.__міст; підняти_міст_показу = async () => {}; відповідьМоделіЯдруП = window.__модель;");
+    d.querySelector("#mirror-intro[open] button")?.click();
+    w.MirrorRoom.route("сценарій");
+    await w.MirrorRoom.openScreen("features");
+    const екран = () => $("mirror-extras");
+    await чекатиНа(() => екран().querySelector('[data-ux="catalog"]'), "каталог у Можливостях");
+    екран().querySelector('[data-ux="catalog"]').click();
+    const плитки = () => [...d.querySelectorAll('#rack-results [data-ux="rack-item"]')];
+    await чекатиНа(() => плитки().length === 2, "полиця каталогу");
+    тест("полиця без слів — одразу, без моделі", запити.length === 0, запити.length);
+    const результати = () => $("rack-results");
+    const повтор = () => результати().querySelector('[data-ux="rack-retry"]');
+    const знайти = слова => {
+      $("rack-query").value = слова;
+      $("rack-search").dispatchEvent(new w.Event("submit", {bubbles: true, cancelable: true}));
+    };
+    const вільно = () => чекатиНа(() => !w.eval("СТАН_РОЗМОВИ_П.хід") && результати().textContent !== "Шукаю…", "кінець ходу пошуку");
+
+    $("чат-поле").value = "чернетка в чаті";
+    let відпуститиМодель;
+    затримка = new Promise(ок => відпуститиМодель = ок);
+    відповіді.push({reply: "Шукаю.", tool: ПОШУК}, {reply: "Знайшла дві пари."});
+    знайти("теплі чобітки без підборів");
+    await чекатиНа(() => запити.length === 1, "слова з поля дійшли до моделі ходом розмови", 4000);
+    тест("поки шукаємо — «Шукаю…» на місці сітки, «Знайти» закрита",
+         результати().textContent === "Шукаю…" && $("rack-search").querySelector("button").disabled, результати().innerHTML);
+    const ПРАВИЛО = /She typed her latest message into the shop search field: it is a request to find this item in the shops now, so request find_item/;
+    тест("запит несе її слова й правило поля пошуку",
+         ПРАВИЛО.test(запити[0]?.task.rules.join("\n")) && запити[0].conversation.at(-1).text === "теплі чобітки без підборів",
+         запити[0]?.task.rules.slice(-2));
+    відпуститиМодель();
+    await вільно();
+    тест("знайдене — плитками «Варіант N» на екрані каталогу, над ними відповідь стилістки, слова лишились у полі",
+         w.MirrorRoom.currentExtra() === "catalog" && плитки().map(п => п.dataset.value).join() === іди.join()
+         && [...результати().querySelectorAll("strong")].map(x => x.textContent).join("|") === "Варіант 1|Варіант 2"
+         && результати().firstElementChild.textContent === "Знайшла дві пари." && !повтор()
+         && $("rack-query").value === "теплі чобітки без підборів" && !$("rack-search").querySelector("button").disabled,
+         результати().innerHTML);
+    const стрічка = () => JSON.parse(w.eval("JSON.stringify(ЧАТ_П)"));
+    тест("хід ліг у розмову реплікою й відповіддю з пошуком; чернетка чату ціла",
+         стрічка().at(-2).текст === "теплі чобітки без підборів" && стрічка().at(-1).інструмент?.tool === "find_item"
+         && $("чат-поле").value === "чернетка в чаті" && w.MirrorRoom.screens().some(с => с.ід === "rack-found"), стрічка().slice(-2));
+
+    відповіді.push({reply: "Яку саме річ пошукати на випускний?"});
+    знайти("на випускний");
+    await вільно();
+    тест("вид речі не названо — на місці сітки питання стилістки, не порожній екран",
+         результати().textContent === "Яку саме річ пошукати на випускний?" && !плитки().length && !повтор(), результати().innerHTML);
+    тест("вона пам’ятає, що шукала: попередній пошук у розмові з результатом",
+         запити.at(-1).conversation.some(р => р.result?.tool === "find_item" && р.result.items?.length === 2), запити.at(-1).conversation);
+
+    відповіді.push({збій: "ліміт_доби"});
+    знайти("черевики");
+    await вільно();
+    тест("модель не відповіла — сказано, що саме, і «Спробувати ще»; слова в полі",
+         результати().textContent.includes(w.eval("ШАБЛОНИ_ЗБОЮ_П.model_daily_limit")) && !!повтор()
+         && $("rack-query").value === "черевики", результати().innerHTML);
+    відповіді.length = 0;
+    w.eval("for (const к in ЗАЧИНЕНО_ДО_П) delete ЗАЧИНЕНО_ДО_П[к]");
+    відповіді.push({reply: "Шукаю.", tool: ПОШУК}, {reply: "Ось черевики."});
+    повтор()?.click();
+    await чекатиНа(() => плитки().length === 2, "повтор знайшов");
+    тест("«Спробувати ще» шле ті самі слова новим ходом", запити.at(-2).conversation.at(-1).text === "черевики", запити.at(-2).conversation.at(-1));
+
+    /* вибір речі під порівняння — тією самою новою сіткою */
+    екран().insertAdjacentHTML("beforeend", '<button type="button" data-ux="rack-left">проба</button>');
+    екран().querySelector('[data-ux="rack-left"]').click();
+    await чекатиНа(() => плитки().length === 2 && !результати().querySelector("strong"), "полиця для порівняння");
+    відповіді.push({reply: "Шукаю.", tool: ПОШУК}, {reply: "Є дві пари."});
+    знайти("черевики чорні");
+    await чекатиНа(() => результати().querySelector("strong"), "знайдене для порівняння");
+    await вільно();
+    const другий = плитки()[1];
+    другий?.click();
+    await чекатиНа(() => $("mirror-sheet").open, "картка знайденої речі");
+    $("mirror-sheet-content").querySelector('[data-ux="rack-use"]')?.click();
+    await чекатиНа(() => w.MirrorRoom.currentExtra() === "buy", "порівняння");
+    const пара = await w.читатиКв("дзеркало:речі:1:" + w.MirrorRoom.activeProfile());
+    тест("зі знайденого річ стає в порівняння, з місцем речі з каталогу",
+         пара?.compare.left?.id === іди[1] && пара.compare.left.slot === "shoes", пара?.compare.left);
+
+    const чатДо = запити.length;
+    відповіді.push({reply: "Добре."});
+    $("чат-поле").value = "дякую";
+    await w.eval("слатиЧатП()");
+    тест("репліка з чату правила поля пошуку не несе", запити.length > чатДо && !ПРАВИЛО.test(запити.at(-1).task.rules.join("\n")), запити.at(-1).task.rules.at(-1));
+
+    w.eval("МІСТ_П.токен = ''");
+    w.MirrorRoom.route("сценарій");
+    await w.MirrorRoom.openScreen("features");
+    екран().querySelector('[data-ux="catalog"]').click();
+    await чекатиНа(() => плитки().length === 2, "полиця без доступу");
+    const безДоступу = запити.length;
+    знайти("черевики");
+    await чекатиНа(() => повтор(), "слова про доступ");
+    тест("без доступу до стилістки — сказано, що саме, і «Спробувати ще»; модель не кличеться",
+         /Нема доступу до стилістки/.test(результати().textContent) && запити.length === безДоступу
+         && $("rack-query").value === "черевики", результати().innerHTML);
+    тест("без винятків", помилки.length === 0, помилки);
+  }finally{ ядро.закрити(); дом.window.close(); }
+}
+
 async function звіритиЧатМіжЕкранами(){
   розділ("Одна розмова між екранами");
   const {дом, w, d, помилки} = сторінка({url: "https://mightyrochy.github.io/kod-shi-data/показ.html#міст=http://localhost:8787&т=tok-a1&модель_мови=нема"});
@@ -801,7 +941,7 @@ async function звіритиПорадуРучногоОбразу(){
     if(підтвердження?.чекає_підтвердження)кнопка("rack-confirm-edit",sheet).click();
     await чекатиНа(()=>R.currentExtra()==="compose","збережена порада знову в редакторі");
     const товар={id:"umbrella@fixture.invalid",name:"Парасоля з каталогу",shop:"Крамниця",price:700};
-    w.MirrorIndex.search=async()=>({results:[товар],total:1});
+    w.MirrorIndex.shelf=async()=>({results:[товар],total:1});
     await команда("Замінити","Парасоля · з каталогу");
     await команда("Додати до образу",товар.name);
     кнопка("rack-accept-replacement").click();
@@ -1003,7 +1143,7 @@ async function звіритиПропозиціїРучногоОбразу(){
     await w.eval("(async()=>{ПРОФІЛЬ_СТВОРЕНО=true;await писатиАктивний();})()");
     d.querySelector("#mirror-intro[open] button")?.click();
     R.route("сценарій");
-    w.MirrorIndex.search=async()=>({results:[свіжа],total:1});
+    w.MirrorIndex.shelf=async()=>({results:[свіжа],total:1});
     const extra=d.getElementById("mirror-extras"), sheet=d.getElementById("mirror-sheet");
     const дія=(ім,батько=extra)=>батько.querySelector('[data-ux="'+ім+'"]');
     const відкрити=ід=>Rack.openManual("manual:"+ід);
@@ -3863,6 +4003,11 @@ async function звіритиРедакціюВидалення(){
     process.exitCode = провалів ? 1 : 0;
     return;
   }
+  if (process.argv.includes("--пошук-полем")){
+    await звіритиПошукПолемП();
+    дійшлоДоКінця = true;
+    process.exit(провалів ? 1 : 0);
+  }
   if (process.argv.includes("--купівля")){
     await звіритиПитанняЗКупівліП();
     дійшлоДоКінця = true;
@@ -3971,6 +4116,7 @@ async function звіритиРедакціюВидалення(){
   await звіритиСловоЗамістьКодуП();
   await звіритиГардеробУДоборі();
   await звіритиПитанняЗКупівліП();
+  await звіритиПошукПолемП();
   await звіритиЗбійМоделіНаШляхах();
   розділ("МІРКИ: образи збирають і без обхватів (#7035)");
   for (const випадок of [
@@ -5378,7 +5524,7 @@ async function звіритиРедакціюВидалення(){
       const вчора = {записи: [{П: {картки: [{речі: [{id: "ч-1@a.com", назва: "Чоботи", слот: "взуття", урл: "https://a.com/1", барва: "чорна"},
                                                       {id: "own-7", назва: "Сорочка", слот: "верх", власна: true}]}, {збій: true}]}}]};
       w.__вчора = вчора;
-      const зВчора = (await w.eval("екранРозмовиЯдраП('', __вчора)")).останні_образи;
+      const зВчора = (await w.eval("екранРозмовиЯдраП(__вчора)")).останні_образи;
       const безБібліотеки = (await w.eval("екранРозмовиЯдраП()")).останні_образи;
       тест("Коли образів на екрані нема, розмова дістає речі останнього збору без її власних (#7033)",
            JSON.stringify(зВчора.map(р => [р.ід, р.річ, р.образ, р.url])) === '[["0·ч-1@a.com","ч-1@a.com",1,"https://a.com/1"]]'
