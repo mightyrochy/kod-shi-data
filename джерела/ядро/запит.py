@@ -52,10 +52,10 @@ _ПОЛЯ_РЕЧІ = {
 # колір речі є для схеми дня, чому річ у доборі й одним рядком `shop` усе, що про річ каже крамниця: склад, погода,
 # мірки (`_слова_крамниці`; паспорт Посадка, п.17). Що це слова крамниці, раз називають ключі пулу (`_ключі_пулу`;
 # Посадка, п.4). Жоден факт про річ не йде стилістці двічі.
-_КОЛОНКИ = ("n", "price", "kind", "description", "scheme_colour", "palette_colour", "shop", "notes", "reason")
+_КОЛОНКИ = ("n", "price", "kind", "record", "scheme_colour", "palette_colour", "shop", "notes", "reason")
 # Колонки, які рядок пулу несе завжди: номер, ціна, місце й опис — без них речі не назвати, не скласти й не обрати;
 # решта колонок стоїть у запиті, лише коли хоч один надісланий рядок має в ній факт.
-_КОЛОНКИ_ЗАВЖДИ = ("n", "price", "kind", "description")
+_КОЛОНКИ_ЗАВЖДИ = ("n", "price", "kind", "record")
 _ПОРОЖНЄ_РЯДКА = ("unknown", "", {"code": "no_reason"}, {}, [])
 # Позначка речі її гардероба в рядку кандидата — на місці ціни, якої в неї нема.
 _ЇЇ_ЦІНА = "hers"
@@ -90,9 +90,7 @@ def _прохання(прохання, номер=None):
 
 def _її_речі_у_запиті(тіло, пул, номери, *, складання=False):
     """Везе її сталі речі окремо від рядків вибору."""
-    тіло["her_items"] = [{"n": н, **знання.опис_закріпленої(р),
-                          **({} if р.запис is None else {"description": рядок_запису.опис(р.запис)})}
-                         for н in номери for р in (пул.записи[н],)]
+    тіло["her_items"] = [{"n": н, **знання.опис_закріпленої(пул.записи[н])} for н in номери]
     тіло["task"]["rules"].append(_ЇЇ_РЕЧІ + (_ЇЇ_РЕЧІ_СКЛАД if складання else ""))
 
 
@@ -103,7 +101,7 @@ def _ключі_пулу(колонки, з_гардеробом=False):
         *([("price", f"{_ЇЇ_ЦІНА} marks an item from her own wardrobe: " + (
             "a candidate like the rest, you decide whether to use it. Other values are shop prices"))]
           if з_гардеробом else ()),
-        ("description", рядок_запису.легенда()),
+        ("record", рядок_запису.легенда()),
         ("shop", "what the shop itself states about the item; empty or absent means the shop does not say. Fibres "
                  "come first: the shell without a label, then lining, trim or filling by name. Then lining, sole, the "
                  "shop's season, filling, water resistance, heel and denier: use these alongside гріє, which does "
@@ -897,7 +895,7 @@ def _рядок(н, річ, кандидат, день=None):
     факти = кандидат.get("факти_рангу", {})
     полюси = ", ".join(map(_полюс_дротом, факти.get("полюси", ())))
     return {"n": н, "price": _ЇЇ_ЦІНА if річ.з_гардероба else _значення(річ.ціна), "kind": СЛОТИ[річ.слот],
-            "description": рядок_запису.опис(річ.запис) or "unknown",
+            "record": рядок_запису.опис(річ.запис) or "unknown",
             "scheme_colour": КОЛІР_ДРОТОМ.get(факти.get("колір"), "unknown") + (f": {полюси}" if полюси else ""),
             "palette_colour": ", ".join(факти.get("взяте", ())) or "unknown",
             "shop": _слова_крамниці(річ),
@@ -1706,7 +1704,7 @@ def запит(вид, пул, ситуація, профіль, *, образи
             # Ті самі рядки, що `текст` поклав у тіло (`сирий`): стиснуті раз на річ, а не на кожну пробу підгонки.
             з_фактом_усі = frozenset().union(*map(з_фактом, видимі))
             поля = tuple(к for к in колонки if к in _КОЛОНКИ_ЗАВЖДИ or к in з_фактом_усі)
-            взяти = itemgetter(*поля)  # «n», «price», «kind», «description» завжди є: колонок щонайменше дві
+            взяти = itemgetter(*поля)  # «n», «price», «kind», «record» завжди є: колонок щонайменше дві
             результат[поле_пулу] = {"cols": поля, "rows": [list(взяти(стиснений(н))) for н in видимі]}
             з_гардеробом = any(н in пул.гардероб for н in видимі)
             if вид in ("складання", "ремонт", "вибір"):
