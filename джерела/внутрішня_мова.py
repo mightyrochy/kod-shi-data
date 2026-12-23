@@ -1186,6 +1186,8 @@ def _опис_keep_by():
     # порада без заміни. Змішані коди, з яких розщеплено нові (тут і нижче), — без емітента.
     "warm_socks_and_less_time_outdoors": "the pair is her own choice and stays: warm socks if the pair has room for them, "
                                          "and less time standing outdoors",
+    "dry_ground_and_less_time_outdoors": "the pair may stay: wear it on dry ground and spend little time outdoors, or take "
+                                         "a boot or an ankle boot",
     "dense_tights_or_closed_pair": "the pair may stay: dense tights under it and less time standing outdoors, or a closed "
                                    "pair",
     "waterproof_before_wet_day": "not in this weather untreated: waterproof it beforehand, three times with full "
@@ -3942,6 +3944,9 @@ if _спільні:
     "her_pair_cold_in_frost": "she chose this pair herself; in this frost a closed warm boot or ankle boot keeps feet "
                               "warmer, and by its record this pair is open, of another kind or not warm (values: "
                               "weather_band — the day's weather band code)",
+    "low_warm_pair_in_frost": "by its record this pair is warm inside but low: in this frost it suits dry ground and a "
+                              "short time outdoors, after boots and ankle boots (values: weather_band — the day's "
+                              "weather band code)",
     "open_shoe_in_cold": "by its record this pair leaves the toes or the heel open on a cold day (values: weather_band — "
                          "the day's weather band code)",
     "shoes_type_unknown": "the record does not say whether these shoes are a boot or an ankle boot, which a frost day "
