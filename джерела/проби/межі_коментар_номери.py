@@ -40,8 +40,8 @@ def перевірити():
     р = виклик(перша_відповідь=перша, відповідь_моделі=відповідь)
     assert [п["id"] for п in р["внутрішня"]["about_items"]] == [речі[1]["id"]]
     assert "about_items.id=3" in виклик(помилка_формату="about_items.id=3")["промпт"]
-    вимоги = {"refusals": [{"kind": "feature", "value": "heels", "words": [99]}],
-              "wishes": [{"record": {"kind": ["sneakers"]}, "words": [4, 5]}]}
+    вимоги = {"refusals": [{"kind": "item", "record": {"взуття.підбор": ["шпилька"]}, "words": [99]}],
+              "wishes": [{"record": {"вид": ["кросівки"]}, "words": [4, 5]}]}
     р = виклик(слова="Без підборів. Хочу білі кросівки.",
               відповідь_моделі=json.dumps({"requirements": вимоги}))
     assert р["внутрішня"]["requirements"] == {"wishes": вимоги["wishes"]}
