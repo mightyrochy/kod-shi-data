@@ -79,11 +79,12 @@ class ШарНіг(unittest.TestCase):
 
     def test_у_холод_про_низ_сукню_й_комплект(self):
         for слот in ("низ", "сукня", "комплект"):
-            for вид in ("складання", "ремонт", "вибір"):
+            for вид, код in (("складання", "K-HOS-01"), ("ремонт", "K-WEA-07"), ("вибір", "K-WEA-07")):
                 with self.subTest(слот=слот, вид=вид):
-                    self.assertIn("K-WEA-07", _коди(_день("frost"), _річ(слот), вид=вид))
-        self.assertNotIn("K-WEA-07", _коди(_день("frost"), _річ("верх")))
-        self.assertNotIn("K-WEA-07", _коди(_день("mild"), _річ("низ")))
+                    річ = _річ(слот, **({"kind": "dress", "length": "knee"} if слот == "сукня" else {}))
+                    self.assertIn(код, _коди(_день("frost"), річ, вид=вид))
+                    self.assertNotIn(код, _коди(_день("frost"), _річ("верх"), вид=вид))
+                    self.assertNotIn(код, _коди(_день("mild"), річ, вид=вид))
 
 
 class ЛегкийШарф(unittest.TestCase):
@@ -96,8 +97,13 @@ class ЛегкийШарф(unittest.TestCase):
                 день = _день(смуга)
                 self.assertEqual(слова_правил.позначки(день, хустка), [ПРИКРАСА])
                 self.assertEqual(слова_правил.позначки(день, теплий), [])
-                self.assertIn("K-WEA-08", _коди(день, хустка, теплий))
-                self.assertNotIn("K-WEA-08", _коди(день, теплий))
+                self.assertIn("K-WEA-08", _коди(день, хустка, теплий, вид="ремонт"))
+                self.assertNotIn("K-WEA-08", _коди(день, теплий, вид="ремонт"))
+                # До складання те саме каже слово про тепло, коли є верхній шар, під який обирають шарф.
+                пальто = _річ("верхній_шар", kind="coat")
+                слово, = (п["rule"] for п in слова_правил.для("складання", день, (пальто, хустка)) if п["id"] == "K-WEA-02")
+                self.assertIn("only decorates", слово)
+                self.assertEqual("K-WEA-02" in _коди(день, пальто, теплий), смуга != "cold")
 
     def test_улітку_чи_без_запису_тепла_мовчить(self):
         self.assertEqual(слова_правил.позначки(_день("warm"), _річ("шарф", warmth="light")), [])
@@ -108,9 +114,11 @@ class СловаХолоду(unittest.TestCase):
     ПАЛЬТО = _річ("верхній_шар", kind="coat", warmth="warm")
 
     def test_мороз(self):
-        self.assertIn("K-OUT-01", _коди(_день("frost"), self.ПАЛЬТО))
-        self.assertNotIn("K-OUT-01", _коди(_день("frost"), _річ("верх")))
-        self.assertNotIn("K-OUT-01", _коди(_день("cool"), self.ПАЛЬТО))
+        """K-OUT-01 — у K-WEA-02: у мороз довжину пальта вирішує тепло."""
+        слово, = (п["rule"] for п in слова_правил.для("складання", _день("frost"), (self.ПАЛЬТО,)) if п["id"] == "K-WEA-02")
+        self.assertIn("Warmth, not proportion, sets the coat's length", слово)
+        self.assertNotIn("K-WEA-02", _коди(_день("frost"), _річ("верх")))
+        self.assertNotIn("K-WEA-02", _коди(_день("cool"), self.ПАЛЬТО))
         self.assertIn("K-OUT-16", _коди(_день("frost"), вид="вибір"))
         self.assertNotIn("K-OUT-16", _коди(_день("mild"), вид="вибір"))
 
