@@ -49,12 +49,20 @@ class СловаВзуття(unittest.TestCase):
         self.assertFalse({"K-HOS-01", "K-HOS-02"} & _коди(тепло, СУКНЯ))
         self.assertIn("K-HOS-02", _коди(тепло, КОРОТКІ_ШТАНИ))
         self.assertNotIn("K-HOS-01", _коди(холод, ПОВНІ_ШТАНИ))
+        for низ in (_річ("низ", kind="shorts", length="mid_thigh"), _річ("низ", kind="skirt"),
+                    _річ("комплект", kind="set", parts=({"slot": "верхній_шар", "kind": "jacket"},
+                                                        {"slot": "низ", "kind": "shorts"}))):
+            self.assertIn("K-HOS-01", _коди(холод, низ), "голі ноги однакові під кожним коротким низом")
+            self.assertNotIn("K-HOS-01", _коди(тепло, низ))
+        self.assertNotIn("K-HOS-01", _коди(холод, _річ("комплект", kind="set", parts=(
+            {"slot": "верхній_шар", "kind": "jacket"}, {"slot": "низ", "kind": "trousers"}))))
         self.assertIn("K-HOS-01", _коди(_день(смуга_погоди="frost"), ПОВНІ_ШТАНИ), "K-WEA-07: теплий шар під штанами в мороз")
 
     def test_ботильйони_під_спідницею_рятують_колготки(self):
         """K-HOS-02: спершу колготки в тон пари, а вже потім інша пара."""
         холод, ботильйони = _день(смуга_погоди="cold"), _річ("взуття", kind="ankle_boots", shoe_height="ankle")
-        self.assertIn("K-HOS-02-FIX", _коди(холод, СУКНЯ, ботильйони, вид="ремонт"))
+        for низ in (СУКНЯ, _річ("низ", kind="shorts", length="mid_thigh")):
+            self.assertIn("K-HOS-02-FIX", _коди(холод, низ, ботильйони, вид="ремонт"))
         for день, речі in ((холод, (СУКНЯ, ЛОФЕРИ)), (холод, (ПОВНІ_ШТАНИ, ботильйони)),
                            *((холод, (_річ("сукня", kind="dress", **д), ботильйони))    # край халяви під подолом
                              for д in ({"length": "floor"}, {"length": "ankle"}, {})),
