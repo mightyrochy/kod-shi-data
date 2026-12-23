@@ -33,8 +33,11 @@ def _перелік(значення):
     return {"type": "string", "enum": list(значення)}
 
 
-_СЛОВА = {"type": "array", "items": {"type": "integer", "minimum": 1}, "minItems": 1,
-          "description": "Numbers of her words this comes from"}
+# Номери її слів стоять майже в кожному записі: форму модель бачить раз (`$defs`), решта місць на неї посилаються.
+НОМЕРИ_СЛІВ = "her_words"
+_НОМЕРИ = {"type": "array", "items": {"type": "integer", "minimum": 1}, "minItems": 1}
+СЛОВА = {**_НОМЕРИ, "description": "Numbers of her words this comes from"}
+_СЛОВА = {"$ref": "#/$defs/" + НОМЕРИ_СЛІВ}
 _БУЛЕВЕ = {"type": "boolean"}
 СХЕМУ_СТИЛІСТЦІ = "stylist_choice"
 # `about` речення → поле її Ситуації, яке воно описує.
@@ -51,7 +54,7 @@ def _значення_факту(опис):
         return _перелік(код for щабель in ДРАБИНА for норма in щабель.норми for код in норма.вимоги)
     вид = опис["вид"]
     if вид == "перелік":
-        return _перелік(опис["значення"])
+        return {**_перелік(опис["значення"]), **({"description": опис["опис"]} if "опис" in опис else {})}
     if вид == "список":
         return _список(_перелік(опис["значення"]), 1)
     if вид == "число":
@@ -221,9 +224,13 @@ _ПОЛЯ = {
                  "properties": {к: в for к, в in _ПОЛЯ["named_items"]["items"]["properties"].items() if к != "item"}}
 
 
+def _спільне():
+    return {ЗАПИС_РЕЧІ: _частковий(), НОМЕРИ_СЛІВ: СЛОВА}
+
+
 def вимоги_коментаря():
     """Коментар до картки доповнює лише її відмови та побажання за договором розмови."""
-    return {**_обʼєкт({к: _ПОЛЯ[к] for к in ("refusals", "wishes")}), "$defs": {ЗАПИС_РЕЧІ: _частковий()}}
+    return {**_обʼєкт({к: _ПОЛЯ[к] for к in ("refusals", "wishes")}), "$defs": _спільне()}
 
 
 def схема(інструменти=None):
@@ -243,11 +250,11 @@ def схема(інструменти=None):
     if варіанти:
         наміри.append(_обʼєкт({
             "intent": {"const": "requested"},
-            "words": {**_СЛОВА, "description": "Numbers of her words asking for this action, from her latest message"},
+            "words": {**_НОМЕРИ, "description": "Numbers of her words asking for this action, from her latest message"},
             "tool": {"oneOf": варіанти},
         }, "intent", "words", "tool"))
     поля["app_action"] = {"oneOf": наміри}
-    return {**_обʼєкт(поля, "reply", "facts", "app_action"), "$defs": {ЗАПИС_РЕЧІ: _частковий()}}
+    return {**_обʼєкт(поля, "reply", "facts", "app_action"), "$defs": _спільне()}
 
 
 # Записи відповіді розмови для читача: кожен факт — свій запис, решта полів — цілим (перелік етапів, меж, речей — увесь
