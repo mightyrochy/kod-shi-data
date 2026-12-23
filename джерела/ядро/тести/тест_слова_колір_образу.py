@@ -86,7 +86,7 @@ class СловаКольоруОбразу(unittest.TestCase):
                     названі = взяті.intersection(re.findall(r"[a-z_]+", слова[код]))
                     self.assertTrue(названі, слова[код])
                     self.assertFalse(названі - є, слова[код])
-                    self.assertLessEqual(len(слова[код]), слова_правил.НАЙДОВШЕ)
+                self.assertLessEqual(max(map(len, слова.values())), слова_правил.НАЙДОВШЕ)
 
     def test_ролі_акцент_навмисний_і_там_де_він_є(self):
         """K-COMP-03 і K-COMP-05: акцент — дрібна річ чи одна велика; рідкісний названо з його місцями, відсутнього не просимо."""
