@@ -569,6 +569,7 @@ async function звіритиПошукПолемП(){
       мітки_речі: {місце: "взуття", код: {kind: "ankle_boots"}}}));
     const запити = [], відповіді = [];
     let затримка = null;
+    const ПОШУК = {name: "find_item", args: {record: {kind: ["ankle_boots"]}}};
     w.__міст = async (ім, дані) => {
       if (ім !== "ядро") return {};
       return ядро.виклик(JSON.stringify(дані.дія === "розмова" ? {...дані, вхід: {...дані.вхід, каталог}} : дані));
@@ -608,7 +609,7 @@ async function звіритиПошукПолемП(){
     $("чат-поле").value = "чернетка в чаті";
     let відпуститиМодель;
     затримка = new Promise(ок => відпуститиМодель = ок);
-    відповіді.push({reply: "Шукаю.", tool: {name: "find_item", args: {item_type: "ankle_boots"}}}, {reply: "Знайшла дві пари."});
+    відповіді.push({reply: "Шукаю.", tool: ПОШУК}, {reply: "Знайшла дві пари."});
     знайти("теплі чобітки без підборів");
     await чекатиНа(() => запити.length === 1, "слова з поля дійшли до моделі ходом розмови", 4000);
     тест("поки шукаємо — «Шукаю…» на місці сітки, «Знайти» закрита",
@@ -646,7 +647,7 @@ async function звіритиПошукПолемП(){
          && $("rack-query").value === "черевики", результати().innerHTML);
     відповіді.length = 0;
     w.eval("for (const к in ЗАЧИНЕНО_ДО_П) delete ЗАЧИНЕНО_ДО_П[к]");
-    відповіді.push({reply: "Шукаю.", tool: {name: "find_item", args: {item_type: "ankle_boots"}}}, {reply: "Ось черевики."});
+    відповіді.push({reply: "Шукаю.", tool: ПОШУК}, {reply: "Ось черевики."});
     повтор()?.click();
     await чекатиНа(() => плитки().length === 2, "повтор знайшов");
     тест("«Спробувати ще» шле ті самі слова новим ходом", запити.at(-2).conversation.at(-1).text === "черевики", запити.at(-2).conversation.at(-1));
@@ -655,7 +656,7 @@ async function звіритиПошукПолемП(){
     екран().insertAdjacentHTML("beforeend", '<button type="button" data-ux="rack-left">проба</button>');
     екран().querySelector('[data-ux="rack-left"]').click();
     await чекатиНа(() => плитки().length === 2 && !результати().querySelector("strong"), "полиця для порівняння");
-    відповіді.push({reply: "Шукаю.", tool: {name: "find_item", args: {item_type: "ankle_boots"}}}, {reply: "Є дві пари."});
+    відповіді.push({reply: "Шукаю.", tool: ПОШУК}, {reply: "Є дві пари."});
     знайти("черевики чорні");
     await чекатиНа(() => результати().querySelector("strong"), "знайдене для порівняння");
     await вільно();
