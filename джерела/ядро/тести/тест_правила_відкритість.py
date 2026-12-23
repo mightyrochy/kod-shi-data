@@ -103,6 +103,74 @@ class Зони(unittest.TestCase):
         self.assertEqual(_вирок(комплект, для)[:2], (НЕ, ПРИЧИНА))
 
 
+class ПрозореЙПроріз(unittest.TestCase):
+    """Прозора тканина й проріз відкривають зони (#7023). Записи — з каталогу, лише поля, які читає правило."""
+
+    ГОЛЬФ = {"kind": "pullover", "sheerness": "sheer", "lining": "none", "neckline": {"shape": "collar", "depth": "neck"},
+             "sleeve_length": "wrist", "exposure": "none"}  # ж-16401 «Гольф сітка»
+    ГІПЮР = {"sheerness": "sheer", "lining": "невідомо", "neckline": {"shape": "round", "depth": "neck"},
+             "sleeve_length": "wrist", "length": "mid_calf"}  # ж53-9a16b3c9 «Вечірня сукня з гіпюром»: сітка на чохлі
+    АЛІСА = {"sheerness": "sheer", "lining": "none", "neckline": {"shape": "round", "depth": "neck"},
+             "sleeve_length": "sleeveless", "length": "ankle"}  # ж-00503 «Сукня ALICE напівпрозора»: білизну видно
+    РОБОТА = Етап(уривок="в офісі", частина_дня="day", місце="office")
+
+    def _верх(self, **код):
+        return _річ(слот="верх", **{**self.ГОЛЬФ, **код})
+
+    def test_прозорий_верх_відкриває_дві_зони_офіс_ні_вечір_так(self):
+        гольф = self._верх()
+        self.assertEqual(в.відкриті_зони(гольф), ("decollete", "shoulders_back"))
+        self.assertEqual(_вирок(гольф, _ситуація(self.РОБОТА, подія="work"))[:2], (НЕ, ПРИЧИНА))
+        self.assertEqual(_вирок(гольф, _ситуація(ВЕЧІР, подія="date"))[0], ТАК)
+
+    def test_напівпрозоре_підкладка_й_незнана_прозорість_зони_не_відкривають(self):
+        for код in ({"sheerness": "semi_sheer"}, {"sheerness": {"не_певний": ["semi_sheer", "sheer"]}},
+                    {"sheerness": "невідомо"}, {"lining": "full"}, {"lining": "partial"},
+                    {"lining": {"не_певний": ["partial", "full"]}}):
+            with self.subTest(код=код):
+                self.assertEqual(в.відкриті_зони(self._верх(**код)), ())
+        self.assertEqual(len(в.відкриті_зони(self._верх(lining="невідомо"))), 2)
+
+    def test_сукня_відкриває_лише_з_певним_без_підкладки(self):
+        """`sheer` сукні без слова про підкладку — здебільшого рукав, вставка чи верхній шар на чохлі."""
+        self.assertEqual(в.відкриті_зони(_річ(**self.ГІПЮР)), ())
+        self.assertEqual(в.відкриті_зони(_річ(**self.АЛІСА)), ("legs", "decollete", "shoulders_back"))
+        self.assertEqual(_вирок(_річ(**self.АЛІСА), _ситуація(ВЕЧІР, подія="date"))[:2], (НЕ, ПРИЧИНА))
+
+    def test_одна_зона_прозора_спідниця_дозволена_й_в_офісі(self):
+        спідниця = _річ(слот="низ", kind="skirt", sheerness="sheer", lining="none", length="ankle")
+        self.assertEqual(в.відкриті_зони(спідниця), ("legs",))
+        self.assertEqual(_вирок(спідниця, _ситуація(self.РОБОТА, подія="work"))[0], ТАК)
+
+    def test_комплект_за_прозорістю_частини_а_без_неї_за_цілим(self):
+        топ, низ = {"slot": "верх", "kind": "top"}, {"slot": "низ", "kind": "skirt"}
+        ціле = _річ(слот="комплект", kind="set", sheerness="sheer", parts=[топ, низ])
+        self.assertEqual(в.відкриті_зони(ціле), ("decollete", "shoulders_back"))
+        for прозора, чекаємо in ((топ, ("decollete", "shoulders_back")), (низ, ())):
+            частини = [{**ч, "sheerness": "sheer" if ч is прозора else "opaque"} for ч in (топ, низ)]
+            with self.subTest(прозора=прозора["slot"]):
+                self.assertEqual(в.відкриті_зони(_річ(слот="комплект", kind="set", sheerness="semi_sheer",
+                                                      parts=частини)), чекаємо)
+
+    def test_проріз_відкриває_зону_на_якій_він_є(self):
+        def виріз(де, **код):
+            return self._верх(sheerness="opaque", details=[{"what": "cutout", "where": де}], **код)
+
+        for де, зони in (("bust", ("decollete",)), ("chest", ("decollete",)), ("shoulders", ("shoulders_back",)),
+                         ({"value": "bust", "exact": "під грудьми"}, ("decollete",)), ("neckline", ()), ("waist", ()),
+                         ("невідомо", ())):
+            with self.subTest(де=де):
+                self.assertEqual(в.відкриті_зони(виріз(де, exposure="невідомо")), зони)
+        self.assertEqual(в.відкриті_зони(виріз("shoulders", exposure={"open_shoulders": "none"})), ())
+        # ж-02859 «Топ на одне плече Sara»: проріз на грудях і голе плече — дві зони, для офісу забагато
+        сара = виріз("bust", neckline={"shape": "one_shoulder", "depth": "collarbone"}, exposure="невідомо")
+        self.assertEqual(_вирок(сара, _ситуація(self.РОБОТА, подія="work"))[:2], (НЕ, ПРИЧИНА))
+
+    def test_прозоре_яке_вона_попросила_зон_не_додає(self):
+        бажана = _ситуація(ДЕНЬ, бажання=Факт(({"sheerness": ("sheer",)},), "її_слова", ("прозоре",)))
+        self.assertEqual(_вирок(self._верх(), бажана)[0], ТАК)
+
+
 class День(unittest.TestCase):
     """Ліміт зон дня: день і діловий контекст — одна, вечір — дві."""
 

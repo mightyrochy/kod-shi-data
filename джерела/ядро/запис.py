@@ -763,11 +763,17 @@ def _умови_прізвиська(к):
         кольори = [_зн(x, "colour") if "colour" in x else колір for x in ч]
         return (len(тканини) == 1 and not тканини.intersection((None, "plain", "none"))
                 and all(в is not None and в == кольори[0] for в in кольори))
+
+    def не_лосини():
+        """Відомий крій каже, що штанина йде від ноги: кльош, широка чи пряма зі стрілкою. Невідомий лосин не знімає."""
+        силует = _зн(к, "silhouette")
+        return (силует in ("flared", "wide", "a_line", "full") or _є(к, "details", "flare")
+                or силует == "straight" and _є(к, "details", "creases"))
     return {
         "suit": lambda: вид == "set" and костюм(),
         "jeans": lambda: вид == "trousers" and різн == "denim",
         "leggings": lambda: вид == "trousers" and _зн(к, "fit") == "tight"
-                            and _зн(к, "construction") in ("jersey", "knit"),
+                            and _зн(к, "construction") in ("jersey", "knit") and not не_лосини(),
         "longsleeve": lambda: вид == "t_shirt" and _зн(к, "sleeve_length") in ("wrist", "hand"),
         "polo": lambda: вид == "t_shirt" and _зн(к, "collar") == "shirt_collar" and any(
             isinstance(x, dict) and x.get("means") == "buttons" and x.get("where") == "neckline"

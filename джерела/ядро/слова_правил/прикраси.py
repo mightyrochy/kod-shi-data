@@ -10,6 +10,7 @@ K-ACC-01 складання — разом із K-MEN-19 (робочий ден�
 Чого тут нема: K-INT-04 — у `нагода`; K-SCL-01 і K-JEW-02 чекають масштабу рис, якого ми не питаємо й не
 оцінюємо (рішення менеджера 21.12); K-EYE-03 і K-FCE-04 — оправи з портрета, якої в профілі ще нема; K-CRA-11 уже в
 договорі картки (`запит.договір_картки`)."""
+from ..величини.схема import її_обране
 from ..правила_речі import основа
 from ..придатність import ТЕПЛО_СМУГИ
 from . import ВИБІР, ОПИС, РЕМОНТ, СКЛАДАННЯ, Позначка, Слово
@@ -73,6 +74,11 @@ def _аксесуар(д):
             f"hem; a belt needs a fitted or tucked line, not a short torso with no waist.{шарф}{робота}")
 
 
+def _її_акцент(д, _речі):
+    """K-ACC-13: акцентний колір дня вона обрала в палітрі сама; обраний стилісткою — не її прохання."""
+    return "accent" in її_обране(д.ситуація)
+
+
 def _метали(д):
     метал = " or ".join(_метал_портрета(д))
     return f"Metal: {f'{метал} for her undertone; ' if метал else ''}one or two tones, each repeated in buckle, bag or jewellery."
@@ -108,7 +114,7 @@ def _метали(д):
     Слово("K-ACC-13",
           "If she wants her accent to read clearer, move or drop the piece that competes with it and say what changes. A repeat "
           "may be deliberate; there is no minus-one rule.",
-          намір("statement"), (РЕМОНТ, ВИБІР)),
+          будь(намір("statement"), _її_акцент), (РЕМОНТ, ВИБІР)),
     Слово("K-HAT-02",
           "A brim wider than her cheekbones is a strong horizontal by the face: check in a mirror. Stiff brims read "
           "dressier.",
