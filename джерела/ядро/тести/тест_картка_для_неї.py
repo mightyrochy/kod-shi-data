@@ -7,7 +7,9 @@ from unittest.mock import patch
 from ядро import картка, пул, розбір, руки, суд, запит
 from ядро import ситуація
 from ядро.поняття import Факт, Збій
+from ядро.річ_таблиці import Волокно, Крамниця
 from ядро.тести import ситуації
+from ядро.тести.записи_проб import збережений
 from ядро.тести.тест_н2 import _запис, _збір
 
 _ФІКСТУРИ = Path(__file__).with_name("фікстури")
@@ -95,8 +97,12 @@ class КарткаДляНеї(TestCase):
         self.assertNotIn("Знання", правила)
 
     def test_тканина_й_тепло_лише_коли_в_дні_є_погода(self):
-        ознаки = ("fabric_type", "fiber", "material", "warmth", "sole", "insulation")
-        _, межа = self._межа()
+        ознаки = ("fiber", "material", "surface", "warmth", "sole", "insulation")
+        вовняна = {**self.речі[0], "запис": збережений(
+            "місце сукня | вид сукня | край коліно | гріє помірно\nматеріал вовна костюмна; де зверху",
+            Крамниця(склад=(Волокно("shell", "wool", 43), Волокно("shell", "polyamide", 53))))}
+        склад = [вовняна, *self.речі[1:3], self.срібні]
+        _, межа = self._межа(склад=склад)
         for ф in self._речі_запиту(межа):
             self.assertEqual([о for о in ознаки if о in ф], [], ф["label"])
         правила = " ".join(запит.договір_картки(межа, "uk")["rules"])
@@ -107,7 +113,7 @@ class КарткаДляНеї(TestCase):
                                       for п, з in self.день.в_json()["сказала"].items()
                                       if п in ("подія",) and isinstance(з, dict)},
                                      "смуга_погоди": Факт("cold", "форма")}, None)
-        _, межа = self._межа(день)
+        _, межа = self._межа(день, склад)
         є = {о for ф in self._речі_запиту(межа) for о in ознаки if о in ф}
         self.assertTrue({"fiber", "material", "warmth"} <= є, є)
         for ф in self._речі_запиту(межа):

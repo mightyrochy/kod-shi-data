@@ -4,6 +4,7 @@ import unittest
 from ядро import картка_речі, пошук_покупки as П
 from ядро.договір_розмови import ЧАСТИНИ_ЗАПИСУ
 from ядро.річ import читати
+from ядро.тести.записи_проб import збережений
 
 
 def річ(ід, *кольори):
@@ -46,9 +47,10 @@ class ПошукКольором(unittest.TestCase):
             self.assertEqual(П.коди_вигляду(читати(річ("т", *кольори)).код)["colour"], назви)
 
 
-def взуття(ід, вид, підбор, тепло):
+def взуття(ід, вид, підбор, гріє):
     return {"id": ід, "слот": "взуття", "мітки_речі": {"місце": "взуття", "повний_запис": True, "код": {
-        "kind": вид, "heel_shape": підбор, "insulation": тепло, "material": "leather"}}}
+        "kind": вид, "heel_shape": підбор, "material": "leather"}},
+            "запис": збережений(f"місце взуття | гріє {гріє}")}
 
 
 class ПошукЇїСловами(unittest.TestCase):
@@ -60,10 +62,10 @@ class ПошукЇїСловами(unittest.TestCase):
         return [з.рядок["id"] for з in точні], {з.рядок["id"]: (з.інше, з.не_сказано) for з in ближчі}
 
     def test_теплі_чобітки_без_підборів(self):
-        речі = [взуття("теплі", "boots", "none", {"degree": "warm", "material": "fur"}),
-                взуття("черевики", "ankle_boots", "none", {"degree": "warm", "material": "fur"}),
-                взуття("підбор", "boots", "block", {"degree": "warm", "material": "fur"}),
-                взуття("голі", "boots", "none", "none")]
+        речі = [взуття("теплі", "boots", "none", "добре"),
+                взуття("черевики", "ankle_boots", "none", "добре"),
+                взуття("підбор", "boots", "block", "добре"),
+                взуття("голі", "boots", "none", "не гріє")]
         точні, ближчі = self.знайти(речі, kind=["boots", "ankle_boots"], warmth=["warm"], heel_shape=["none"])
         self.assertEqual(точні, ["теплі", "черевики"], "коди одного поля — варіанти: підходить кожен")
         self.assertEqual(ближчі, {"підбор": (("heel_shape",), ()), "голі": (("warmth",), ())})
