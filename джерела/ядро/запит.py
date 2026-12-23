@@ -2134,6 +2134,12 @@ def запит_розмови(ситуація, репліки, *, модель=
             "in_looks of an item is the number of the look it belongs to, the same as look in the lists. Speak of the look with "
             "changed: true as the one she chose; when items of several looks are judged, say for each look apart, and never "
             "give one look the items of another.")
+    if результат is None and інструменти.get("поле_пошуку"):
+        правила.append(
+            "She typed her latest message into the shop search field: it is a request to find this item in the shops now, so "
+            "request find_item, even when it is only a name of a thing. It is not about her day: record nothing of it in "
+            "named_items, wishes, refusals or facts, and ask nothing about her plans. When it names no kind of item, request "
+            "nothing and ask in one short sentence what kind of item to look for.")
     if товари_розмови(репліки[від:]):
         правила.append(
             "found_items in her message are the exact shop items she attached to it, in the order her words name them. "
