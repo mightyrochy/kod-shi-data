@@ -2,6 +2,7 @@
 import unittest
 
 from ядро import картка_речі, пошук_покупки as П
+from ядро.договір_розмови import ЧАСТИНИ_ЗАПИСУ
 from ядро.річ import читати
 
 
@@ -16,7 +17,7 @@ def новий(назва):
 
 class ПошукКольором(unittest.TestCase):
     def знайти(self, колір, *речі):
-        точні, ближчі, _ = П.знайти(речі, {"item_type": "blouse", "colour": колір})
+        точні, ближчі, _ = П.знайти(речі, {"record": {"kind": ["blouse"]}, "colour": колір})
         return [з.рядок["id"] for з in точні], [з.рядок["id"] for з in sorted(ближчі, key=lambda з: з.близькість)]
 
     def test_модель_має_лише_звичні_назви(self):
@@ -43,6 +44,46 @@ class ПошукКольором(unittest.TestCase):
     def test_рядок_найближчої_речі_каже_колір_звичною_назвою(self):
         for кольори, назви in (((новий("cream"), новий("navy")), ["cream", "navy"]), (({"shade": "dark_blue"},), ["dark denim"])):
             self.assertEqual(П.коди_вигляду(читати(річ("т", *кольори)).код)["colour"], назви)
+
+
+def взуття(ід, вид, підбор, тепло):
+    return {"id": ід, "слот": "взуття", "мітки_речі": {"місце": "взуття", "повний_запис": True, "код": {
+        "kind": вид, "heel_shape": підбор, "insulation": тепло, "material": "leather"}}}
+
+
+class ПошукЇїСловами(unittest.TestCase):
+    """#7060: шукана річ — той самий частковий запис, що й названа в розмові. «Теплі чобітки без підборів» пошук доти
+    брав за всі чоботи: ні тепла, ні підборів його власний словник не мав."""
+
+    def знайти(self, речі, **запис):
+        точні, ближчі, _ = П.знайти(речі, {"record": запис})
+        return [з.рядок["id"] for з in точні], {з.рядок["id"]: (з.інше, з.не_сказано) for з in ближчі}
+
+    def test_теплі_чобітки_без_підборів(self):
+        речі = [взуття("теплі", "boots", "none", {"degree": "warm", "material": "fur"}),
+                взуття("черевики", "ankle_boots", "none", {"degree": "warm", "material": "fur"}),
+                взуття("підбор", "boots", "block", {"degree": "warm", "material": "fur"}),
+                взуття("голі", "boots", "none", "none")]
+        точні, ближчі = self.знайти(речі, kind=["boots", "ankle_boots"], warmth=["warm"], heel_shape=["none"])
+        self.assertEqual(точні, ["теплі", "черевики"], "коди одного поля — варіанти: підходить кожен")
+        self.assertEqual(ближчі, {"підбор": (("heel_shape",), ()), "голі": (("warmth",), ())})
+
+    def test_рисунок_хоч_який(self):
+        def блуза(ід, рисунок):
+            р = річ(ід, новий("navy"))
+            р["мітки_речі"]["код"]["print"] = рисунок
+            return р
+        речі = [блуза("горох", [{"motif": "polka_dot"}]), блуза("гладка", "none")]
+        self.assertEqual(self.знайти(речі, kind=["blouse"], print=["any"]), (["горох"], {"гладка": (("print",), ())}))
+        self.assertEqual(self.знайти(речі, kind=["blouse"], print=["none"])[0], ["гладка"])
+
+    def test_поля_спільні_з_розмовою(self):
+        запис = П.ПАРАМЕТРИ["record"]["properties"]
+        self.assertEqual({п for п, с in запис.items() if "$ref" in с}, set(ЧАСТИНИ_ЗАПИСУ) - {"print"})
+
+    def test_код_поза_словником_не_шукається(self):
+        with self.assertRaises(ValueError):
+            self.знайти([], kind=["boots"], warmth=["тепла"])
 
 
 if __name__ == "__main__":
