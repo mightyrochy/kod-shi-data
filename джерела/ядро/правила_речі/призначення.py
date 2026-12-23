@@ -35,6 +35,7 @@ from сценарій import ЛІТНІ_СМУГИ
 from ..поняття import НЕ_ПЕВНИЙ, НЕВІДОМО
 from .дрес_код import лише_діловий
 from .основа import НЕ, ТАК, кандидати, просить
+from .реєстри import самі_ознаки
 
 with Path(__file__).parent.parent.joinpath("дані", "призначення_нагоди.json").open(encoding="utf-8") as _файл:
     МАПА = json.load(_файл)
@@ -106,8 +107,7 @@ def _просила(річ, д, призначення):
 def _просила_ознаку(річ, д):
     """Чи назвала вона цю річ або її ознаку («блискучу сукню»): самий вид («сукню») чи стиль вечірнього не просить."""
     прохання = [д.бажання[і] for і in д.звірка.названа(річ)]
-    return any(п["source"] == "named_items" or "color" in п or set(п["her_wish"]) - {"kind", "register"}
-               for п in прохання)
+    return any(п["source"] == "named_items" or "color" in п or самі_ознаки(п) for п in прохання)
 
 
 def _вузьке_призначення(річ, д):
