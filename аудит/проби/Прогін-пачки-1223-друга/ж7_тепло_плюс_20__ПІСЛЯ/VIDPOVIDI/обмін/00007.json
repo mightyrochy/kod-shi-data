@@ -1,0 +1,28 @@
+{
+ "версія": 1,
+ "запит": {
+  "model": "claude-sonnet-5-5",
+  "max_tokens": 4000,
+  "messages": [
+   {
+    "role": "user",
+    "content": [
+     {
+      "type": "text",
+      "text": "{\"task\": {\"role\": \"You read the description of an outfit and list its items as data.\", \"rules\": [\"One object per item — garment, shoes, bag, accessory, jewelry — in the order of the description, with its words and hex.\", \"One item carries one thing — of two alternatives list the first; a note in brackets is not an item.\", \"Slot \\\"accessory\\\" is for an item no other slot fits.\", \"\\\"is_outfit\\\" says whether the description is an outfit: no — when in place of items it has a refusal, a question or a note.\", \"\\\"name\\\" is a short name of the item with its colour, as a shop tag would print it, starting with a lowercase letter. It has no possessive word (\\\"your\\\", «ваші»), even when the item is hers.\"], \"limits\": [\"Rely only on the input: do not invent what it does not contain.\", \"The answer is one JSON object following \\\"answer_schema\\\", without explanations and without ```.\"], \"language\": \"Ukrainian\", \"answer\": \"ITEM_LIST\", \"answer_schema\": {\"is_outfit\": \"yes|no\", \"items\": [{\"name\": \"<what the item is>\", \"details\": \"<its cut, length and fabric>\", \"slot\": \"top|bottom|dress|set|outerwear|shoes|bag|scarf|headwear|belt|tights|socks|jewelry|earrings|collar_necklace|necklace|brooch|bracelet|ring|glasses|gloves|watch|swimwear|underwear|accessory\", \"color_hex\": \"<#rrggbb or null>\", \"worn\": \"<true, or false when the description says the outfit goes without it>\"}]}, \"input\": [\"\\\"description\\\" — the outfit description\"]}, \"description\": \"Top: fine-gauge short-sleeved sweater, relaxed but neat cut with a soft V-neck, hip length with the front lightly tucked, dusty periwinkle (#8C93B8), cotton-modal knit\\nTrousers: straight-leg, mid-rise with a smooth flat front, ankle length, soft navy (#3B4560), cotton twill with a little stretch\\nLight layer: unlined collarless overshirt, straight cut, worn open, high-hip length, light greige (#C9C0B6), cotton-linen blend\\nShoes: low-profile leather sneakers with a cushioned sole and rounded toe, soft off-white (#E9E5DE), smooth leather with suede details\\nBag: small curved crossbody on an adjustable strap, resting at the hip, cool taupe (#8E817A), pebbled leather\\nEarrings: small smooth hoops, silver tone (#C0C2C6), polished metal\\nSunglasses: softly rounded frame, translucent grey-taupe (#A39A94), acetate with grey lenses\\n\\nThe periwinkle sweater picks up the colour of your eyes, while the greige overshirt echoes your hair, so the palette feels soft and connected. Navy trousers give the lighter shades a calm base and are practical for a day out in the city. The open layer is easy to take off and carry if the sun feels warm, and the cushioned sneakers and crossbody keep you comfortable and hands-free while you walk.\"}"
+     }
+    ]
+   }
+  ],
+  "temperature": 1
+ },
+ "відповідь": {
+  "status": 200,
+  "contentType": "application/json",
+  "headers": {
+   "x-model": "claude:sonnet"
+  },
+  "body": "{\"content\":[{\"type\":\"text\",\"text\":\"{\\\"is_outfit\\\":\\\"yes\\\",\\\"items\\\":[{\\\"name\\\":\\\"припорошений барвінковий светр із коротким рукавом\\\",\\\"details\\\":\\\"тонка в'язка з бавовни з модалом, вільний, але охайний крій, м'який V-подібний виріз, довжина до стегон, перед злегка заправлений\\\",\\\"slot\\\":\\\"top\\\",\\\"color_hex\\\":\\\"#8c93b8\\\",\\\"worn\\\":\\\"true\\\"},{\\\"name\\\":\\\"приглушено-темно-сині прямі штани\\\",\\\"details\\\":\\\"середня посадка, гладкий рівний перед, довжина до щиколоток, бавовняний твіл з невеликим стретчем\\\",\\\"slot\\\":\\\"bottom\\\",\\\"color_hex\\\":\\\"#3b4560\\\",\\\"worn\\\":\\\"true\\\"},{\\\"name\\\":\\\"світлий бежево-сірий овершот без коміра\\\",\\\"details\\\":\\\"без підкладки, прямий крій, носиться розстебнутим, довжина до верху стегон, суміш бавовни та льону\\\",\\\"slot\\\":\\\"outerwear\\\",\\\"color_hex\\\":\\\"#c9c0b6\\\",\\\"worn\\\":\\\"true\\\"},{\\\"name\\\":\\\"м'які молочно-білі шкіряні кросівки\\\",\\\"details\\\":\\\"низький профіль, амортизуюча підошва, округлий носок, гладка шкіра із замшевими деталями\\\",\\\"slot\\\":\\\"shoes\\\",\\\"color_hex\\\":\\\"#e9e5de\\\",\\\"worn\\\":\\\"true\\\"},{\\\"name\\\":\\\"холодна сіро-коричнева сумка кросбоді\\\",\\\"details\\\":\\\"невелика вигнута, регульований ремінь, на рівні стегна, зерниста шкіра\\\",\\\"slot\\\":\\\"bag\\\",\\\"color_hex\\\":\\\"#8e817a\\\",\\\"worn\\\":\\\"true\\\"},{\\\"name\\\":\\\"сріблясті сережки-кільця\\\",\\\"details\\\":\\\"маленькі гладкі кільця з полірованого металу\\\",\\\"slot\\\":\\\"earrings\\\",\\\"color_hex\\\":\\\"#c0c2c6\\\",\\\"worn\\\":\\\"true\\\"},{\\\"name\\\":\\\"напівпрозорі сіро-коричневі сонцезахисні окуляри\\\",\\\"details\\\":\\\"м'яко заокруглена оправа з ацетату, сірі лінзи\\\",\\\"slot\\\":\\\"glasses\\\",\\\"color_hex\\\":\\\"#a39a94\\\",\\\"worn\\\":\\\"true\\\"}]}\"}],\"usage\":{\"input_tokens\":2277,\"output_tokens\":662},\"stop_reason\":\"end_turn\"}",
+  "секунд": 4.686
+ }
+}
