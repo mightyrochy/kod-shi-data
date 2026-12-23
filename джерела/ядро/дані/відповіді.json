@@ -122,22 +122,22 @@
                     ]
                   },
                   "visible_line": {
-                    "description": "If the upper and lower halves both have volume, record one line visible as worn on each of the relevant pieces, including visible outer layers and belts. Use none only if all these lines are known to be absent on that piece. Use null when uncertain or obscured.",
+                    "description": "If the upper and lower halves both have volume, record one line visible as worn on each of the relevant pieces, including visible outer layers and belts. Use none only if all these lines are known to be absent on that piece.",
                     "type": ["string", "null"],
                     "enum": ["defined_waist", "closer_fit", "exposed_wrist", "exposed_neck", "exposed_ankle", "none", null]
                   },
                   "hem_visible": {
-                    "description": "Is this item's hem visible as worn in this outfit? Leave unknown when uncertain.",
+                    "description": "Is this item's hem visible as worn in this outfit?",
                     "type": ["string", "null"],
                     "enum": ["yes", "no", null]
                   },
                   "print_visible": {
-                    "description": "For an item with a single print, record whether the print itself is visible as worn in this outfit. Use null when uncertain.",
+                    "description": "For an item with a single print, record whether the print itself is visible as worn in this outfit.",
                     "type": ["string", "null"],
                     "enum": ["yes", "no", null]
                   },
                   "print_role": {
-                    "description": "In an expressive print pair, record the styling role you intend for this item's single visible print. Otherwise omit or use null.",
+                    "description": "In an expressive print pair, record the styling role you intend for this item's single visible print. Otherwise omit.",
                     "type": ["string", "null"],
                     "enum": ["lead", "support", "background", null]
                   },
