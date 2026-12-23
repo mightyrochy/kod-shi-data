@@ -22,7 +22,8 @@ for (const п of ['VIDPOVIDI', 'знімки']) fs.mkdirSync(path.join(ТЕКА,
 const ф = ім => path.join(ТЕКА, ім);
 const зараз = () => new Date().toISOString().slice(11, 19);
 const журнал = о => fs.appendFileSync(ф('хід.jsonl'), JSON.stringify({utc: зараз(), день: +ДЕНЬ, ...о}) + '\n');
-let номер = fs.readdirSync(ф('VIDPOVIDI')).length, кадр = fs.readdirSync(ф('знімки')).length, уПольоті = 0;
+const останній = д => Math.max(0, ...fs.readdirSync(ф(д)).map(і => parseInt(і, 10) || 0));
+let номер = останній('VIDPOVIDI'), кадр = останній('знімки'), уПольоті = 0;
 
 /* Годинник сторінки й воркера ядра (той самий прийом, що `календарПовтору` у `рв6_стенд.js`). */
 function календар({зсув, код}){
