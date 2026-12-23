@@ -7,12 +7,13 @@ from ядро.поняття import Збій, Річ, Ситуація, Факт
 from ядро.правила_речі import рух
 from ядро.правила_речі.основа import НЕ, ТАК
 from ядро.річ import читати
-from ядро.тести.записи_проб import речі_проб, річ_запису
-from ядро.тести.тест_н2 import _запис
+from ядро.тести.записи_проб import речі_проб, рядок_запису, річ_запису
+
+БЮСТЬЄ = "місце верх | вид топ | рукав без бретель | виріз форма серцем; низ верх грудей | тримається може сповзти"
 
 
-def _річ(слот, вид, ід="р", **код):
-    return читати(_запис(ід, слот, мітки_речі={"місце": слот, "код": {"kind": вид, **код}}))
+def _річ(рядки, ід="р"):
+    return читати(рядок_запису(ід, рядки))
 
 
 def _пара(тримається):
@@ -49,14 +50,12 @@ class Танці(unittest.TestCase):
 
     def test_одяг_на_вечорі_з_танцями_судить_одне_правило(self):
         випадки = (
-            (_річ("верх", "pullover", "ж-01738@wearme.ua", hold_security="may_slip", stride_room="free",
-                  sleeve_length="wrist", neckline={"shape": "collar", "depth": "neck"}), None),
-            (_річ("верх", "shirt", "сорочка з рукавом", hold_security="may_slip", sleeve_length="wrist"), None),
-            (_річ("низ", "trousers", "ж-05550@alot.com.ua", stride_room="restricted", length="ankle"), None),
-            (_річ("сукня", "dress", "ж-00012@likeangel.com.ua", stride_room="restricted", hold_security="secure",
-                  length="floor", sleeve_length="straps"), "narrow_step_on_active_day"),
-            (_річ("верх", "top", "бюстьє без бретель", hold_security="may_slip", sleeve_length="sleeveless",
-                  neckline={"shape": "sweetheart", "depth": "bust"}), "may_slip_on_active_day"),
+            (_річ("місце верх | вид светр | рукав зап'ясток | виріз форма круглий; низ шия | тримається може сповзти",
+                  "светр"), None),
+            (_річ("місце низ | вид штани | край щиколотка | крок вузький", "штани"), None),
+            (_річ("місце сукня | край підлога | рукав бретелі | крок вузький | тримається певно", "вузька сукня"),
+             "narrow_step_on_active_day"),
+            (_річ(БЮСТЬЄ, "бюстьє"), "may_slip_on_active_day"),
         )
         for що in ("dance", ("walk", "dance")):
             for річ, причина in випадки:
@@ -69,8 +68,7 @@ class Танці(unittest.TestCase):
 
     def test_суд_несе_всі_активні_рухи(self):
         """Рух дня — перелік кодів: заява суду несе всі активні, а суд речі відбувається."""
-        топ = _річ("верх", "top", "бюстьє без бретель", hold_security="may_slip", sleeve_length="sleeveless",
-                   neckline={"shape": "sweetheart", "depth": "bust"})
+        топ = _річ(БЮСТЬЄ)
         for що, рухи in (("walk_a_lot", ["walk_a_lot"]), (("walk_a_lot", "dance"), ["dance", "walk_a_lot"])):
             with self.subTest(рух=що):
                 вирок = суд.судити_річ(топ, Ситуація(1, {"рух": Факт(що, "форма", "день")}), {})
