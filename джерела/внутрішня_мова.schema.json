@@ -5660,7 +5660,7 @@
           "item": {
            "type": "string",
            "minLength": 1,
-           "description": "from looks_on_screen: the item she wants changed (front look unless she names another)"
+           "description": "from looks_on_screen: the item she wants changed (front look unless she names another); with add — any item of the look"
           },
           "wish": {
            "type": "string",
@@ -5672,10 +5672,11 @@
            "type": "string",
            "enum": [
             "replace",
+            "add",
             "remove",
             "undo"
            ],
-           "description": "remove means take the item out with no new item; undo — put the look back as it was before its last change, when she wants that and its items have undo true; omit or use replace for a swap"
+           "description": "remove means take the item out with no new item; undo — put the look back as it was before its last change, when she wants that and its items have undo true; add — her_thing joins the look and nothing is taken out, when she names nothing it should stand instead of; omit or use replace for a swap"
           },
           "slot": {
            "type": "string",
@@ -5711,7 +5712,7 @@
           "her_thing": {
            "type": "string",
            "minLength": 1,
-           "description": "from her_things: her own thing she wants put in its place"
+           "description": "from her_things: her own thing she wants in the look"
           }
          }
         }

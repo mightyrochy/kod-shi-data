@@ -263,26 +263,28 @@ from ядро.слова_правил.розмова import ТЕМИ as _ТЕМ�
     },
     # Кнопка й розмова ведуть через ту саму дію над образом перед нею.
     "change_look": {
-        "робить": "замінити або прибрати одну річ образу на екрані; решта речей і решта образів лишаються",
-        "для_моделі": "replaces or removes one item of a look on her screen; the rest of that look and other looks stay",
+        "робить": "замінити чи прибрати одну річ образу на екрані або поставити в нього її річ; решта речей і решта образів лишаються",
+        "для_моделі": "replaces or removes one item of a look on her screen, or puts her own thing into it; the rest of that look and other looks stay",
         "коли": "she asks to change, swap, replace or remove an item in a look she sees. Use remove for taking it off "
                 "without a substitute (e.g. «прибери шарф»). Changes about her day are case facts.",
         "вхід": {"type": "object", "additionalProperties": False, "required": ["item", "wish"], "properties": {
             "item": {"type": "string", "minLength": 1,
-                     "description": "from looks_on_screen: the item she wants changed (front look unless she names another)"},
+                     "description": "from looks_on_screen: the item she wants changed (front look unless she names another); "
+                                    "with add — any item of the look"},
             "wish": {"type": "string", "minLength": 1, "maxLength": 300,
                      "description": "her exact words asking for the change"},
-            "action": {"type": "string", "enum": ["replace", "remove", "undo"],
+            "action": {"type": "string", "enum": ["replace", "add", "remove", "undo"],
                        "description": "remove means take the item out with no new item; undo — put the look back as it was before "
-                                      "its last change, when she wants that and its items have undo true; omit or use replace for a swap"},
+                                      "its last change, when she wants that and its items have undo true; add — her_thing joins the look and nothing is taken out, "
+                                      "when she names nothing it should stand instead of; omit or use replace for a swap"},
             "slot": {"type": "string", "enum": list(_СЛОТИ.КЛЮЧІ),
                      "description": "kind of the new item only when she asks to swap to a different kind"},
             "her_thing": {"type": "string", "minLength": 1,
-                          "description": "from her_things: her own thing she wants put in its place"}}},
+                          "description": "from her_things: her own thing she wants in the look"}}},
         "переліки": {"item": "looks_on_screen", "her_thing": "her_things"},
         "вихід": {"type": "object", "additionalProperties": False, "required": ["done"], "properties": {
             "done": {"type": "boolean", "description": "чи змінено образ"},
-            "result": {"type": "string", "description": "замінено | прибрано | повернуто | нема | неповний | не_на_погоду | збій"},
+            "result": {"type": "string", "description": "замінено | прибрано | повернуто | нема | неповний | не_на_погоду | не_стає | збій"},
             "look": {"type": "integer", "description": "номер образу на екрані"},
             "old": {"type": "string", "description": "назва речі, яку вона попросила змінити"},
             "new": {"type": "string", "description": "назва нової речі"}}},
@@ -307,9 +309,11 @@ from ядро.слова_правил.розмова import ТЕМИ as _ТЕМ�
                                                                "name": "назва", "front": "перед_нею", "only": "лише", "undo": "повернути"},
                                 "коди": {"kind": "slot"},
                                 "опис": "items of the looks on her screen now (front — the look in front of her)"},
-            "last_looks": {"вхід": "останні_образи", "поля": {"id": "ід", "look": "образ", "kind": "слот", "name": "назва"},
+            "last_looks": {"вхід": "останні_образи", "поля": {"id": "ід", "look": "образ", "kind": "слот", "name": "назва",
+                                                               "changed": "змінений"},
                            "коди": {"kind": "slot"},
-                           "опис": "items of the looks made for her last; they are not on her screen now"},
+                           "опис": "items of the looks made for her last; they are not on her screen now "
+                                   "(changed — the look she last changed herself)"},
             "found_items": {"вхід": "знайдене", "поля": {"id": "ід", "name": "назва", "price": "ціна", "shop": "крамниця",
                                                              "colour": "hue", "hers": "її"},
                             "опис": "shop items on cards in the chat: the last catalogue search (ids are the numbers of "
@@ -539,6 +543,8 @@ def для_ядра(d):
             "схема": схема_виклику(підготувати_основи=підготувати_основи, з_записом=True, порожні=порожні),
             "переліки": переліки, "ід": ід, "речі_екрана": речі_екрана,
             "речі_знайденого": речі_знайденого,
+            # запис дня образу перед нею: у ньому, а не в новій репліці, її річ стає в образ
+            "день_образу": d.get("день_образу") if isinstance(d, dict) else None,
             # список «Мої речі»; None — не прочитано
             "гардероб": d.get("гардероб") if isinstance(d, dict) else None}
 
