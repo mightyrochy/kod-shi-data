@@ -2107,7 +2107,9 @@ def запит_розмови(ситуація, репліки, *, модель=
             "her_things are the things she has added to the app: you know each of them, so never ask her for its photo. When "
             "she names a thing of her own, look for it there by meaning, not by the same words («мої штани» — the trousers "
             "of the list). If it is there: a thing she will wear, or wants the looks to go with, stands in named_items with "
-            "item its id; for her question about it request judge_item with her_things. If several fit her words, ask which.")
+            "item its id; for her question about it request judge_item with her_things; to put it into a look she sees request change_look "
+            "with her_thing, and nothing of it in named_items: the app may find it unfit for the weather, so reply only says "
+            "that you are trying it on in that look. If several fit her words, ask which.")
     if результат is None and "last_looks" in переліки:
         правила.append(
             "last_looks are the looks made for her last, and the app has the record of each item: never say you cannot see "
