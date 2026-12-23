@@ -1897,6 +1897,9 @@ def запис_каталогу(річ):
              закріплена=bool(річ.get("закріплена")))
     if isinstance(річ.get("мітки_речі"), dict):
         з["мітки_речі"] = річ["мітки_речі"]
+    if isinstance(річ.get("запис"), dict):
+        from ядро.річ import запис_за_її_словом
+        з["запис"] = запис_за_її_словом(річ)
     if lab or _КР.межі_кольору(вим) is not None:
         з.update(lab=tuple(lab) if lab else None,
                  hex=(_КР.hex_кольору(вим) or cs.hex_з_lab(tuple(lab))) if lab else None,
