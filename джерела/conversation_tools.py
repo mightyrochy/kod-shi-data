@@ -355,7 +355,8 @@ def _без_посилань(схема):
         return _СЛОВА
     if isinstance(схема, dict):
         if "$ref" in схема:
-            return {"type": "array" if "/properties/" in схема["$ref"] else "object"}
+            return {"type": "array" if "/properties/" in схема["$ref"] else "object",
+                    **{к: з for к, з in схема.items() if к != "$ref"}}
         return {к: _без_посилань(з) for к, з in схема.items()}
     if isinstance(схема, list):
         return [_без_посилань(з) for з in схема]
