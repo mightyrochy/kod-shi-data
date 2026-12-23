@@ -9,7 +9,7 @@ from functools import lru_cache
 from math import log
 from typing import NamedTuple
 
-from . import запис, відтінки
+from . import запис, відтінки, картка_речі
 from .вимір_кольору import de00
 from .поняття import НЕВІДОМО, НЕ_ПЕВНИЙ, НЕ_СТОСУЄТЬСЯ
 
@@ -22,7 +22,8 @@ _ВИДИ_МІСЦЯ = {місце: frozenset(види["коди"]) for місц
 _ПОЛЯ = {
     "item_type": ("kind", "Garment or accessory kind."),
     "exact_type": ("nickname", "Narrower type she names; other: no code for it."),
-    "colour": ("colour", "Main colour: a family or a shade."),
+    "colour": ("colour", "Main colour. brown, red, orange, yellow, olive, green, blue, violet and pink mean any shade of it; "
+                         "every other name is that colour alone."),
     "length": ("length", "Landmark on the body at which the hem ends."),
     "cut": ("silhouette", "Shape of the garment."),
     "pattern": ("print", "Motif in the fabric, or none if she expressly asks for a solid item."),
@@ -32,6 +33,9 @@ _ПОЛЯ = {
     "material": ("material", "Main material."),
     "fabric_type": ("fabric_type", "Specific kind of fabric."),
 }
+# Колір шукають звичною назвою, як його й записано, або цілою родиною, коли відтінку вона не назвала. Родин, яких жінка
+# словом не каже, серед них нема: на сіре, чорне, бірюзове й лаймове є назви.
+_ЦІЛІ_РОДИНИ = відтінки.РОДИНИ - {"achromatic", "blue_green", "yellow_green"}
 ІНШИЙ_ТИП = "other"   # вужчий вид, якого жоден код не каже (бомбер): запис мовчить про нього в кожній речі
 _ЧАСТИНИ = {"print": "motif", "details": "what"}
 
@@ -42,7 +46,7 @@ def _коди(поле):
     if поле == "nickname":
         return [*sorted(_значення(поле)["виведено"]), ІНШИЙ_ТИП]
     if поле == "colour":
-        return sorted(відтінки.РОДИНИ | відтінки.ВІДТІНКИ.keys())
+        return [*картка_речі.КОЛЬОРИ, *sorted(_ЦІЛІ_РОДИНИ - картка_речі.КОЛЬОРИ.keys())]
     сп = _значення(поле)
     if поле in _ЧАСТИНИ:
         return ["none", *сп["частини"][_ЧАСТИНИ[поле]]["коди"]]
@@ -66,25 +70,36 @@ def _коди_ознаки(поле, значення):
     return (значення,)
 
 
+def _lab(колір):
+    """Точка записаного кольору: за звичною назвою, а в давньому записі, що її не має, — за відтінком."""
+    назва = колір.get("name")
+    return tuple((картка_речі.КОЛЬОРИ[назва] if назва in картка_речі.КОЛЬОРИ else відтінки.ВІДТІНКИ[колір["shade"]])["lab"])
+
+
 @lru_cache(maxsize=None)
-def _різниця(а, б):
-    return de00(tuple(відтінки.ВІДТІНКИ[а]["lab"]), tuple(відтінки.ВІДТІНКИ[б]["lab"]))
+def _різниця(lab, назва):
+    return de00(lab, tuple(картка_речі.КОЛЬОРИ[назва]["lab"]))
 
 
-def _межа_кольору():
-    """Той самий колір для ока — та сама межа, що в опори «той самий колір на аксесуарах» (РП-32)."""
-    import реєстр_правил
+@lru_cache(maxsize=None)
+def _назви_відтінка(код):
+    """Звичні назви, до яких належить відтінок давнього запису, найближча перша; нема такої — найближча з усіх."""
+    назви = [н for н, к in картка_речі.КОЛЬОРИ.items() if к["shade"] == код]
+    lab = tuple(відтінки.ВІДТІНКИ[код]["lab"])
+    return tuple(sorted(назви or картка_речі.КОЛЬОРИ, key=lambda н: _різниця(lab, н)))[:len(назви) or 1]
 
-    return реєстр_правил.C["крок_ΔE00"]
+
+def _назви(колір):
+    """Звичні назви записаного кольору: своя, а в давньому записі — ті, до яких належить його відтінок."""
+    return (колір["name"],) if колір.get("name") in картка_речі.КОЛЬОРИ else _назви_відтінка(колір["shade"])
 
 
 def _відповідає(поле, значення, шукане):
-    """Чи код дає запитану ознаку напевне. Відтінок — той самий чи такий, якого око від нього не відрізнить."""
+    """Чи код дає запитану ознаку напевне. Колір — та сама назва; сусідню показує відстань (`_звірити`)."""
     if поле == "colour" and isinstance(значення, list):
-        основний = значення[0]["shade"]
-        if шукане in відтінки.РОДИНИ:
-            return відтінки.ВІДТІНКИ[основний]["родина"] == шукане
-        return _різниця(основний, шукане) < _межа_кольору()
+        if шукане in _ЦІЛІ_РОДИНИ:
+            return відтінки.ВІДТІНКИ[значення[0]["shade"]]["родина"] == шукане
+        return шукане in _назви(значення[0])
     if поле in _ЧАСТИНИ and isinstance(значення, list):
         return any(частина.get(_ЧАСТИНИ[поле]) == шукане for частина in значення)
     return значення == шукане
@@ -148,8 +163,8 @@ def _звірити(код, місце, опис, ціна):
             continue
         значення = _прочитати(код, поле, місце)
         стан[ключ] = None if значення is None else _відповідає(поле, значення, шукане)
-        if ключ == "colour" and стан[ключ] is False and шукане in відтінки.ВІДТІНКИ:
-            різниця = round(_різниця(значення[0]["shade"], шукане))
+        if ключ == "colour" and стан[ключ] is False and шукане not in _ЦІЛІ_РОДИНИ:
+            різниця = round(_різниця(_lab(значення[0]), шукане))
     return стан, різниця
 
 
@@ -214,7 +229,7 @@ def коди_вигляду(код):
         if поле in ("kind", "nickname") or значення in (None, НЕВІДОМО, НЕ_ПЕВНИЙ):
             continue
         if поле == "colour" and isinstance(значення, (list, tuple)):
-            вих[ключ] = [к["shade"] for к in значення]
+            вих[ключ] = list(dict.fromkeys(_назви(к)[0] for к in значення))
         else:
             коди = [str(к) for к in _коди_ознаки(поле, значення) if к not in (None, НЕВІДОМО, "none")]
             if коди:
