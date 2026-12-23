@@ -196,7 +196,7 @@ class ЗаписРечі(_Відповіді):
     списки: dict
     # Матеріал («шкіра», «хутро») → чи він натуральний.
     походження: dict = field(default_factory=dict)
-    стилі: tuple = ()
+    стилі: tuple = ()  # (стиль, «ясно» | «трохи» | None — сили не сказано)
     ще: str = ""
     речі: tuple = ()
     ціле: "ЗаписРечі | None" = field(default=None, repr=False, compare=False)
