@@ -1,0 +1,25 @@
+── ПРОМПТ (2819 симв.) ──
+{"task": {"role": "You are a personal stylist. Put together one outfit for her case.", "rules": ["Items one per line, garments first, then shoes and accessories: what it is, cut, length, color with its hex code, fabric.", "An outer layer only when the weather needs it; in the warm or hot band there is none.", "Last, why this outfit works, in 3–4 sentences."], "limits": ["Do not name lightness numbers, body measurements or height in numbers, or body-type labels, and do not say you had limits.", "The answer is plain text laid out as the rules say, not JSON."], "language": "English", "answer": "OUTFIT_TEXT", "input": ["\"case\" — her case: the occasion, where and when, the weather, the dress code, her wishes and refusals — as codes, her own words as quotes; do not take an item that goes against her refusals or her words", "\"goal_zones\" — the body zones she wants to draw the eye away from, with any goal; keep these zones quiet; the rest of the look follows goal", "\"person\" — facts about her from her photo and measurements, without conclusions: colors in hex (one per measurement), sizes in cm"]}, "case": {"her_day_in_words": "She is simply going for a walk in the park with her children. She will also pop into a supermarket. She has white canvas sneakers and wants to go in them.", "goal": "not_said", "goal_priorities": "not_said", "goal_zones": "not_said", "intent": [], "wishes": "not_said", "refusals": "not_said", "jewelry": "not_said", "makeup": "not_said", "palette_scheme": "not_said", "named_items": [{"record": {"kind": ["plimsolls"]}, "name": "білі кеди", "shop": "unknown", "color": "white", "owned": true, "source": "її_слова"}], "day": {"occasion": {"value": "walk", "source": "її_слова"}, "role": "unknown", "month": "unknown", "weekday": "unknown", "weather_band": {"value": "frost", "source": "дата"}, "wind_band": "unknown", "precipitation": "unknown", "movement": {"value": "walk", "source": "вивела"}, "walk_min": "unknown", "surface": "unknown", "duration_hours": "unknown", "season": {"value": "winter", "source": "дата"}, "light": "unknown", "salt": "unknown", "dress_code": "unknown", "weather_band_range": "-8 to below 2 C", "stages": [{"place": "park", "outdoors": true, "part_of_day": "unknown", "source": "її_слова", "occasion": "walk", "stage": 0, "formality_range": "everyday"}, {"place": "unknown", "outdoors": "unknown", "part_of_day": "unknown", "source": "її_слова", "occasion": "everyday", "stage": 1, "formality_range": "everyday"}], "place": "park", "unknown": ["role", "month", "weekday", "wind_band", "precipitation", "walk_min", "surface", "duration_hours", "light", "salt", "dress_code"]}}, "person": {"skin_hex": "#e5bfad", "hair_hex": "#c4b3a4", "eyes_hex": "#9093bd", "height_cm": 160, "girths_cm": {"shoulders": 100, "bust": 98, "waist": 88, "hips": 100}}}
+
+── ВІДПОВІДЬ (1574 симв., 8.7 с, HTTP 200) ──
+Thermal top: fitted, crew neck, long sleeves, hip length, soft white (#F1EEE8), merino wool jersey
+
+Sweater: relaxed straight cut, high folded neck, hip length, dusty periwinkle (#8F94BC), wool and alpaca knit
+
+Trousers: straight leg, mid rise, ankle length, deep indigo (#2F3A56), thick stretch denim with fleece lining
+
+Puffer coat: straight cut with a hood and two-way zip, mid-thigh length, smoky blue-grey (#66728A), water-repellent nylon with down filling
+
+Sneakers: your white canvas pair, low-top lace-up, ankle height, white (#F4F2EC), cotton canvas with rubber sole
+
+Socks: ribbed thermal, mid-calf length, deep indigo (#2F3A56), merino wool blend
+
+Beanie: close fit with a turned-up cuff, covering the ears, oatmeal (#CFC3B2), wool knit
+
+Scarf: long rectangle, wrapped once with the ends tucked in, pale lavender-grey (#C5C3D3), brushed wool
+
+Gloves: fitted, wrist-covering, smoky blue-grey (#66728A), wool knit with fleece lining
+
+Crossbody bag: small rounded rectangle, worn across the coat on an adjustable strap, warm taupe (#9A8576), water-resistant nylon
+
+The periwinkle sweater picks up the blue of your eyes, while the oatmeal and lavender-grey near your face sit softly with your light hair. Thin merino, a wool knit and a down coat keep you warm outdoors and are easy to unzip in the supermarket, and the crossbody leaves your hands free for the children. Your white sneakers look fresh against the indigo, but canvas lets in cold and damp, so wear them with the thermal socks on dry, cleared paths and keep the walk shorter if your feet start to chill.
