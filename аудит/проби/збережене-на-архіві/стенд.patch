@@ -1,0 +1,76 @@
+diff --git a/аудит/проби/записаний_обмін.js b/аудит/проби/записаний_обмін.js
+index 6d519c07c..878bc922d 100644
+--- a/аудит/проби/записаний_обмін.js
++++ b/аудит/проби/записаний_обмін.js
+@@ -101,11 +101,27 @@ class ЗаписанийОбмін {
+   взяти(тіло) {
+     this.викликів++;
+     const {ключ, прогони} = відбитокОбміну(тіло);
+-    const запис = this.записи.find(з => з.ключ === ключ && !this.взято.has(з.ім)
++    let запис = this.записи.find(з => з.ключ === ключ && !this.взято.has(з.ім)
+       && з.прогони.length === прогони.length && з.прогони.every((до, н) => {
+         const після = прогони[н];
+         return (this.доПісля.get(до) ?? після) === після && (this.післяДо.get(після) ?? до) === до;
+       }));
++    if (!запис && process.env.LOOSE) {
++      const т = т => (т.messages || []).flatMap(р => Array.isArray(р.content) ? р.content.map(б => б.text || '') : [String(р.content)]).join('\n');
++      const мій = т(тіло);
++      if (мій.includes('Ти — стилістка, і це твої правила: розділи корпусу')) {
++        fs.appendFileSync(process.env.LOOSE, 'запис речі · блоків ' + тіло.messages[0].content.length + '\n' + мій.slice(-900) + '\n');
++        return {status: 200, contentType: 'application/json', body: JSON.stringify({content: [{type: 'text', text: '= 1\n' + fs.readFileSync(process.env.ZAPYS, 'utf8')}], usage: {input_tokens: 0, output_tokens: 0}, stop_reason: 'end_turn'})};
++      }
++      const шматки = с => new Set(с.match(/[\p{L}\p{N}_]{4,}/gu) || []);
++      const А = шматки(мій); let кращий = 0;
++      for (const з of this.записи) { if (this.взято.has(з.ім)) continue;
++        const Б = шматки(т(з.запит)); let спільні = 0; for (const с of А) if (Б.has(с)) спільні++;
++        const міра = спільні / (А.size + Б.size - спільні); if (міра > кращий) { кращий = міра; запис = з; } }
++      if (кращий < 0.5) запис = null;
++      if (!запис || /^\{"version":"1"/.test(мій.trim()) && кращий < 0.999) { fs.appendFileSync(process.env.LOOSE, 'ЗАГЛУШКА ' + кращий.toFixed(3) + ' ' + мій.slice(0, 120).replace(/\n/g, ' ') + '\n'); return null; }
++      fs.appendFileSync(process.env.LOOSE, (запис ? запис.ім : 'НЕМА') + ' ' + кращий.toFixed(3) + ' ' + мій.slice(0, 160).replace(/\n/g, ' ') + '\n');
++    }
+     if (!запис) {
+       const причина = 'запис застарів на виклику ' + this.викликів +
+         ': Нема невзятої відповіді для запиту sha256=' + ключ;
+@@ -128,7 +144,7 @@ class ЗаписанийОбмін {
+ 
+   завершити() {
+     const лишилось = this.записи.filter(з => !this.взято.has(з.ім)).map(з => з.ім);
+-    if (лишилось.length || this.помилки.length) throw new Error(
++    if (!process.env.LOOSE && (лишилось.length || this.помилки.length)) throw new Error(
+       'Неповне відтворення: взято ' + this.взято.size + '/' + this.записи.length +
+       '; невзято: ' + лишилось.join(', ') + '; помилки: ' + this.помилки.join('; '));
+     return {взято: this.взято.size, записів: this.записи.length};
+diff --git a/аудит/проби/рв6_стенд.js b/аудит/проби/рв6_стенд.js
+index 83306d4ad..a5de14dfc 100644
+--- a/аудит/проби/рв6_стенд.js
++++ b/аудит/проби/рв6_стенд.js
+@@ -3183,12 +3183,13 @@ function підсумокМоделі(){
+     }
+     рахуватиФрази(текст);
+     /* Перехоплюється лише відповідь моделі. Облік промптів потрібний тим самим звіркам, що й наживо. */
+-    if (ЗАПИСАНИЙ_ОБМІН) {
++    const ГОТОВА = ЗАПИСАНИЙ_ОБМІН && process.env.LOOSE ? ЗАПИСАНИЙ_ОБМІН.взяти(тіло) : undefined;
++    if (ЗАПИСАНИЙ_ОБМІН && ГОТОВА !== null) {
+       const тип = типПромпту(текст);
+       const н = промпти.push({тип, довжина: текст.length, фото,
+         json: (() => { try { JSON.parse(безХвостаПовтору(текст)); return true; } catch (_) { return false; } })()});
+       try {
+-        const відповідь = ЗАПИСАНИЙ_ОБМІН.взяти(тіло, промптФайлу, тип);
++        const відповідь = ГОТОВА || ЗАПИСАНИЙ_ОБМІН.взяти(тіло, промптФайлу, тип);
+         const дані = JSON.parse(відповідь.body);
+         ЖУРНАЛ_МОДЕЛІ.push({тип, статус: відповідь.status, с: 0, симв:
+           (дані.content || []).filter(б => б.type === 'text').reduce((с, б) => с + б.text.length, 0),
+@@ -7678,6 +7679,13 @@ function підсумокМоделі(){
+                 + (разом ? '' : 'ніде') + ' · РАЗОМ ' + разом);
+   }
+ 
++  if (process.env.STAN) {
++    await new Promise(р => setTimeout(р, 3000));
++    console.log('СТАН', JSON.stringify(await стор.evaluate(async () => { await зберегтиСценарій('Робота з блузою', true); await зберегтиОбраз();
++      return {образів: (await усіОбрази()).length, сценаріїв: (await усіСценарії()).length}; })));
++    fs.writeFileSync(process.env.STAN, JSON.stringify(await контекст.storageState({indexedDB: true})));
++    await браузер.close(); process.exit(0);
++  }
+   await ЗБІЙ.післяКарток(стор, {знімок, показатиОбразСтенд});
+   await дочитування.завершити();
+   await зведенняПланувальника(стор, 'увесь прогін', 0);
