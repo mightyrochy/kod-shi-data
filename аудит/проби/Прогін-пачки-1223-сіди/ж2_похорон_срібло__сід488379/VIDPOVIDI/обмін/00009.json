@@ -1,0 +1,28 @@
+{
+ "версія": 1,
+ "запит": {
+  "model": "sonnet",
+  "max_tokens": 4000,
+  "messages": [
+   {
+    "role": "user",
+    "content": [
+     {
+      "type": "text",
+      "text": "{\"task\": {\"role\": \"You read the description of an outfit and list its items as data.\", \"rules\": [\"One object per item — garment, shoes, bag, accessory, jewelry — in the order of the description, with its words and hex.\", \"One item carries one thing — of two alternatives list the first; a note in brackets is not an item.\", \"Slot \\\"accessory\\\" is for an item no other slot fits.\", \"\\\"is_outfit\\\" says whether the description is an outfit: no — when in place of items it has a refusal, a question or a note.\", \"\\\"name\\\" is a short name of the item with its colour, as a shop tag would print it, starting with a lowercase letter. It has no possessive word (\\\"your\\\", «ваші»), even when the item is hers.\"], \"limits\": [\"Rely only on the input: do not invent what it does not contain.\", \"The answer is one JSON object following \\\"answer_schema\\\", without explanations and without ```.\"], \"language\": \"Ukrainian\", \"answer\": \"ITEM_LIST\", \"answer_schema\": {\"is_outfit\": \"yes|no\", \"items\": [{\"name\": \"<what the item is>\", \"details\": \"<its cut, length and fabric>\", \"slot\": \"top|bottom|dress|set|outerwear|shoes|bag|scarf|headwear|belt|tights|socks|jewelry|earrings|collar_necklace|necklace|brooch|bracelet|ring|glasses|gloves|watch|swimwear|underwear|accessory\", \"color_hex\": \"<#rrggbb or null>\", \"worn\": \"<true, or false when the description says the outfit goes without it>\"}]}, \"input\": [\"\\\"description\\\" — the outfit description\"]}, \"description\": \"Dress: a fitted-but-easy sheath with a high round neckline and long sleeves, knee to just below the knee, black (#141414), heavyweight wool crepe.\\n\\nCoat: a single-breasted straight coat with a notched collar, mid-calf length, black (#17171a), dense wool-cashmere.\\n\\nTights: opaque, full length, black (#111111), warm fleece-lined knit.\\n\\nBoots: sleek round-toe boots with a low block heel and a grippy sole, knee height, black (#121212), smooth leather with a warm lining.\\n\\nScarf: a plain long scarf worn tucked into the coat, deep charcoal (#33353a), soft wool.\\n\\nGloves: simple close-fitting gloves, wrist length, black (#151515), leather with a wool lining.\\n\\nBag: a small structured shoulder bag with no prominent hardware, compact size, black (#161616), matte leather.\\n\\nEarrings: small plain studs, close to the ear, silver (#c0c2c6), polished silver.\\n\\nPendant: a small simple disc on a fine chain, short length resting at the neckline over the dress, silver (#c0c2c6), polished silver.\\n\\nThis outfit is quiet and respectful, with clean lines and matte fabrics that keep the attention on the farewell. The long coat, lined boots, warm tights, scarf and gloves will keep you comfortable through a freezing winter morning outdoors, and the dress still looks composed once the coat comes off indoors. The small silver studs and pendant give you the silver you wanted in a gentle, understated way. I'm very sorry about your grandfather.\"}"
+     }
+    ]
+   }
+  ],
+  "temperature": 1
+ },
+ "відповідь": {
+  "status": 200,
+  "contentType": "application/json",
+  "headers": {
+   "x-model": "claude:sonnet"
+  },
+  "body": "{\"content\":[{\"type\":\"text\",\"text\":\"{\\\"is_outfit\\\":\\\"yes\\\",\\\"items\\\":[{\\\"name\\\":\\\"чорна сукня-футляр\\\",\\\"details\\\":\\\"прилягаючий, але вільний крій, високий круглий виріз і довгі рукави, довжина від коліна до трохи нижче коліна, щільний вовняний креп\\\",\\\"slot\\\":\\\"dress\\\",\\\"color_hex\\\":\\\"#141414\\\",\\\"worn\\\":true},{\\\"name\\\":\\\"чорне пряме пальто\\\",\\\"details\\\":\\\"однобортне, комір із виїмками, довжина до середини литки, щільна вовна з кашеміром\\\",\\\"slot\\\":\\\"outerwear\\\",\\\"color_hex\\\":\\\"#17171a\\\",\\\"worn\\\":true},{\\\"name\\\":\\\"чорні теплі колготки\\\",\\\"details\\\":\\\"непрозорі, повної довжини, теплий трикотаж із флісовим утепленням\\\",\\\"slot\\\":\\\"tights\\\",\\\"color_hex\\\":\\\"#111111\\\",\\\"worn\\\":true},{\\\"name\\\":\\\"чорні шкіряні чоботи\\\",\\\"details\\\":\\\"лаконічні, круглий носок, низький стійкий каблук і неслизька підошва, висота до коліна, гладка шкіра з теплою підкладкою\\\",\\\"slot\\\":\\\"shoes\\\",\\\"color_hex\\\":\\\"#121212\\\",\\\"worn\\\":true},{\\\"name\\\":\\\"темно-графітовий вовняний шарф\\\",\\\"details\\\":\\\"простий довгий, заправлений у пальто, м'яка вовна\\\",\\\"slot\\\":\\\"scarf\\\",\\\"color_hex\\\":\\\"#33353a\\\",\\\"worn\\\":true},{\\\"name\\\":\\\"чорні шкіряні рукавички\\\",\\\"details\\\":\\\"прості, щільно прилеглі, до зап'ястя, шкіра з вовняною підкладкою\\\",\\\"slot\\\":\\\"gloves\\\",\\\"color_hex\\\":\\\"#151515\\\",\\\"worn\\\":true},{\\\"name\\\":\\\"чорна структурована сумка через плече\\\",\\\"details\\\":\\\"невелика, компактна, без помітної фурнітури, матова шкіра\\\",\\\"slot\\\":\\\"bag\\\",\\\"color_hex\\\":\\\"#161616\\\",\\\"worn\\\":true},{\\\"name\\\":\\\"срібні сережки-гвоздики\\\",\\\"details\\\":\\\"маленькі гладкі, близько до вуха, поліроване срібло\\\",\\\"slot\\\":\\\"earrings\\\",\\\"color_hex\\\":\\\"#c0c2c6\\\",\\\"worn\\\":true},{\\\"name\\\":\\\"срібна підвіска з диском\\\",\\\"details\\\":\\\"маленький простий диск на тонкому ланцюжку, коротка довжина біля вирізу поверх сукні, поліроване срібло\\\",\\\"slot\\\":\\\"necklace\\\",\\\"color_hex\\\":\\\"#c0c2c6\\\",\\\"worn\\\":true}]}\"}],\"usage\":{\"input_tokens\":2337,\"output_tokens\":745},\"stop_reason\":\"end_turn\"}",
+  "секунд": 4.954
+ }
+}
