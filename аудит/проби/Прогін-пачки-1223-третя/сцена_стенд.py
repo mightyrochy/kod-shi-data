@@ -29,8 +29,9 @@ def вставити(де, чим):
     const видно = await стор.locator('#мр-без').isVisible();
     console.log('БЕЗ ОБХВАТІВ · кнопка #мр-без видна: ' + видно + (видно ? ' · «' + await стор.locator('#мр-без').textContent() + '»' : ''));
     if (видно) await стор.click('#мр-без');
-    if (await стор.locator('#аркуш-готово').isVisible()) await стор.click('#аркуш-готово');
-    if (ПАРА && await стор.locator('#mirror-home').isVisible()) await стор.click('#mirror-home');
+    await стор.waitForTimeout(3000);
+    await стор.click('#аркуш-готово', {timeout: 3000}).catch(() => {});
+    if (ПАРА) await стор.click('#mirror-home', {timeout: 3000}).catch(() => {});
     await чекатиСтан(стор, 'без обхватів: повернення додому', () => Екран.стан.режим === 'сценарій', null, 60000);
     console.log('БЕЗ ОБХВАТІВ · мірки профілю: ' + await стор.evaluate(() => JSON.stringify(міркиПрофіляП())));
   } else if (ПАРА){
