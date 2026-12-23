@@ -52,6 +52,12 @@ class СловаТем(unittest.TestCase):
         self.assertEqual(len(коди), len(set(коди)))
 
 
+    def test_устілка_без_розміру_і_в_чому_міряти(self):
+        слово = next(с["rule"] for с in слова_правил.для_тем(("size_fit",), ДЕНЬ) if с["id"] == "K-SHO-13")
+        self.assertIn("socks or tights", слово)
+        self.assertIn("names no size for it", слово)
+
+
 class ЧогоУникати(unittest.TestCase):
     """K-PAL-14: найдальше від неї — протилежний бік її осей, і лише те, що й палітра зве не її."""
 
