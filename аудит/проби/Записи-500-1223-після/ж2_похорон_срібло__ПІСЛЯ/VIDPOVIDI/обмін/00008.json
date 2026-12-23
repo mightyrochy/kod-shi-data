@@ -1,0 +1,28 @@
+{
+ "версія": 1,
+ "запит": {
+  "model": "sonnet",
+  "max_tokens": 4000,
+  "messages": [
+   {
+    "role": "user",
+    "content": [
+     {
+      "type": "text",
+      "text": "{\"task\": {\"role\": \"You read the description of an outfit and list its items as data.\", \"rules\": [\"One object per item — garment, shoes, bag, accessory, jewelry — in the order of the description, with its words and hex.\", \"One item carries one thing — of two alternatives list the first; a note in brackets is not an item.\", \"Slot \\\"accessory\\\" is for an item no other slot fits.\", \"\\\"is_outfit\\\" says whether the description is an outfit: no — when in place of items it has a refusal, a question or a note.\", \"\\\"name\\\" is a short name of the item with its colour, as a shop tag would print it, starting with a lowercase letter. It has no possessive word (\\\"your\\\", «ваші»), even when the item is hers.\"], \"limits\": [\"Rely only on the input: do not invent what it does not contain.\", \"The answer is one JSON object following \\\"answer_schema\\\", without explanations and without ```.\"], \"language\": \"Ukrainian\", \"answer\": \"ITEM_LIST\", \"answer_schema\": {\"is_outfit\": \"yes|no\", \"items\": [{\"name\": \"<what the item is>\", \"details\": \"<its cut, length and fabric>\", \"slot\": \"top|bottom|dress|set|outerwear|shoes|bag|scarf|headwear|belt|tights|socks|jewelry|earrings|collar_necklace|necklace|brooch|bracelet|ring|glasses|gloves|watch|swimwear|underwear|accessory\", \"color_hex\": \"<#rrggbb or null>\", \"worn\": \"<true, or false when the description says the outfit goes without it>\"}]}, \"input\": [\"\\\"description\\\" — the outfit description\"]}, \"description\": \"Coat: single-breasted, straight cut, mid-calf length, black (#111111), dense wool with a warm lining.\\nDress: long-sleeved, high round neck, softly straight cut, below-the-knee length, black (#141414), fine wool knit.\\nTights: opaque thermal, full length, black (#151515), fleece-lined knit.\\nBoots: knee-high, sleek rounded toe, low block heel with a grippy sole, black (#0F0F0F), smooth water-resistant leather.\\nScarf: long rectangular wrap, worn close at the neck and large enough to cover the head if wished, charcoal (#36363A), wool and cashmere.\\nGloves: slim, wrist length, black (#121212), leather with a wool lining.\\nBag: small structured top-handle bag, compact, black (#101010), matte leather.\\nEarrings: small plain studs, close to the ear, silver (#C0C0C0), polished silver.\\nPendant: small smooth disc on a fine chain, short length, silver (#C4C4C8), satin-finish silver.\\n\\nAll black with a touch of charcoal is quiet and respectful, fitting for saying goodbye to your grandfather as one of his close family. The long coat, wool dress, lined tights and boots keep you warm through a frosty winter morning, including any time spent standing outdoors. Your silver stays small and understated, giving a gentle light near the face without drawing attention.\"}"
+     }
+    ]
+   }
+  ],
+  "temperature": 1
+ },
+ "відповідь": {
+  "status": 200,
+  "contentType": "application/json",
+  "headers": {
+   "x-model": "claude:sonnet"
+  },
+  "body": "{\"content\":[{\"type\":\"text\",\"text\":\"{\\\"is_outfit\\\":\\\"yes\\\",\\\"items\\\":[{\\\"name\\\":\\\"чорне пальто\\\",\\\"details\\\":\\\"однобортне, прямого крою, довжина до середини литки, щільна вовна з теплою підкладкою\\\",\\\"slot\\\":\\\"outerwear\\\",\\\"color_hex\\\":\\\"#111111\\\",\\\"worn\\\":\\\"true\\\"},{\\\"name\\\":\\\"чорна сукня\\\",\\\"details\\\":\\\"з довгими рукавами та високим круглим вирізом, м'якого прямого крою, нижче коліна, тонкий вовняний трикотаж\\\",\\\"slot\\\":\\\"dress\\\",\\\"color_hex\\\":\\\"#141414\\\",\\\"worn\\\":\\\"true\\\"},{\\\"name\\\":\\\"чорні термоколготки\\\",\\\"details\\\":\\\"непрозорі, повної довжини, трикотаж із флісовою підкладкою\\\",\\\"slot\\\":\\\"tights\\\",\\\"color_hex\\\":\\\"#151515\\\",\\\"worn\\\":\\\"true\\\"},{\\\"name\\\":\\\"чорні чоботи\\\",\\\"details\\\":\\\"до коліна, з акуратним округлим носком, на низькому стійкому підборі з нековзною підошвою, гладка водовідштовхувальна шкіра\\\",\\\"slot\\\":\\\"shoes\\\",\\\"color_hex\\\":\\\"#0F0F0F\\\",\\\"worn\\\":\\\"true\\\"},{\\\"name\\\":\\\"графітовий шарф\\\",\\\"details\\\":\\\"довгий прямокутний, пов'язаний близько до шиї, достатньо великий, щоб за бажання накрити голову, вовна та кашемір\\\",\\\"slot\\\":\\\"scarf\\\",\\\"color_hex\\\":\\\"#36363A\\\",\\\"worn\\\":\\\"true\\\"},{\\\"name\\\":\\\"чорні рукавички\\\",\\\"details\\\":\\\"вузькі, довжиною до зап'ястя, шкіра з вовняною підкладкою\\\",\\\"slot\\\":\\\"gloves\\\",\\\"color_hex\\\":\\\"#121212\\\",\\\"worn\\\":\\\"true\\\"},{\\\"name\\\":\\\"чорна сумка з верхньою ручкою\\\",\\\"details\\\":\\\"маленька структурована, компактна, матова шкіра\\\",\\\"slot\\\":\\\"bag\\\",\\\"color_hex\\\":\\\"#101010\\\",\\\"worn\\\":\\\"true\\\"},{\\\"name\\\":\\\"срібні сережки-цвяшки\\\",\\\"details\\\":\\\"маленькі гладкі, прилягають до вуха, поліроване срібло\\\",\\\"slot\\\":\\\"earrings\\\",\\\"color_hex\\\":\\\"#C0C0C0\\\",\\\"worn\\\":\\\"true\\\"},{\\\"name\\\":\\\"срібний кулон\\\",\\\"details\\\":\\\"маленький гладкий диск на тонкому ланцюжку, коротка довжина, срібло з сатиновою обробкою\\\",\\\"slot\\\":\\\"necklace\\\",\\\"color_hex\\\":\\\"#C4C4C8\\\",\\\"worn\\\":\\\"true\\\"}]}\"}],\"usage\":{\"input_tokens\":2265,\"output_tokens\":874},\"stop_reason\":\"end_turn\"}",
+  "секунд": 5.854
+ }
+}
