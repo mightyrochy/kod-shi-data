@@ -237,10 +237,13 @@
     if(mode==='бібліотека'&&!extra){nativeSeals();node('mirror-saved-manual').hidden=pair.blindShelf();if(!pair.blindShelf())window.Rack?.library();}
     const last=ЧАТ_П.at(-1);
     /* Запитала з поля згорнутої шухляди — відповідь відкриває її сама: інакше «Думаю…» зникає, і на екрані нічого нема.
-       Зміну образу каже його картка, а на іншому екрані, куди вона вже перейшла, шухляда не вискакує. */
+       Що сталось із заміною, каже рядок під переліком речей картки, тож підводимо до нього; на іншому екрані, куди вона
+       вже перейшла, шухляда не вискакує. */
     if(askedFrom&&last!==lastTurn&&last?.хто==='ші'){
-      const onCard=last.інструмент?.tool==='change_look'&&last.інструмент.підсумок;
-      if(mobile.matches&&askedFrom===screen&&!onCard)setDrawer(true);
+      const change=last.інструмент?.tool==='change_look'&&last.інструмент.підсумок?last.інструмент:null;
+      const row=change&&screen==='образи'?document.querySelector('#к-'+(change.look-1)+' .не-ця-рядок'):null;
+      if(mobile.matches&&row?.textContent.trim())requestAnimationFrame(()=>row.scrollIntoView?.({block:'center'}));
+      else if(mobile.matches&&askedFrom===screen)setDrawer(true);
       askedFrom='';
     }
     if(last!==lastTurn&&last&&following&&(!mobile.matches||drawerOpen||екранЖінки()==='mirror')){
