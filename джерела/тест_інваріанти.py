@@ -115,7 +115,7 @@ class Е2_ВтратаСлова(unittest.TestCase):
         відповідь = повна_відповідь({
             "reply": "Записала.", "need": "case",
             "story": [{"text": "I want something structured.", "about": "other", "quote": "Хочу щось зі структурою"}],
-            "refusals": [{"kind": "color_name", "value": "yellow", "quote": "тільки не жовте"}],
+            "refusals": [{"kind": "item", "record": {"кольори.родина": ["жовтий"]}, "quote": "тільки не жовте"}],
         })
         хід = виклик("ядро", {"дія": "розмова", "вхід": {"репліки": репліки}})
         (питання,) = хід["запити"]
@@ -131,7 +131,7 @@ class Е2_ВтратаСлова(unittest.TestCase):
                                                {"хто": "вона", "текст": "Що мені вдягти?"}])
         текст_запиту = наступний.модель["messages"][0]["content"]
         self.assertIn("I want something structured.", текст_запиту)
-        self.assertIn("yellow", текст_запиту)
+        self.assertIn("жовтий", json.dumps(json.loads(текст_запиту)["situation_so_far"], ensure_ascii=False))
 
 
 class Е2_СхемаСкладання(unittest.TestCase):
