@@ -60,32 +60,17 @@ def вставити(де, чим):
         for (let i = 0; i < 4; i++){
           await показатиОбразСтенд(стор, i);
           await стор.waitForTimeout(8000);
-          /* #7114: чому фото не намальовані — і, коли не намальовані, ті самі байти з тієї самої адреси в `data:` */
-          const стан = await стор.evaluate(к => [...document.querySelectorAll('#к-' + к + ' img')].map(і => ({src: і.currentSrc || і.src,
-            complete: і.complete, w: і.naturalWidth, lazy: і.loading, видно: !!і.getClientRects().length})), i);
-          console.log('ФОТО ДО ПІДСТАНОВКИ ' + i + ': ' + JSON.stringify({всього: стан.length, намальовано: стан.filter(x => x.complete && x.w > 0).length,
-            complete_без_розміру: стан.filter(x => x.complete && !x.w).length, не_complete: стан.filter(x => !x.complete).length,
-            сховані: стан.filter(x => !x.видно).length}));
-          const байти = {};
-          for (const х of стан){
-            if ((х.complete && х.w > 0) || !/^https?:/.test(х.src) || байти[х.src] !== undefined) continue;
-            try{
-              const в = await стор.context().request.get(х.src, {timeout: 20000});
-              байти[х.src] = в.ok() ? 'data:' + String(в.headers()['content-type'] || 'image/jpeg').split(';')[0] + ';base64,' + (await в.body()).toString('base64') : null;
-            }catch(e){ байти[х.src] = null; }
-          }
-          const підставлено = await стор.evaluate(async ({к, байти}) => {
-            let н = 0;
-            for (const і of document.querySelectorAll('#к-' + к + ' img')){
-              const д = байти[і.currentSrc || і.src];
-              if (!д) continue;
-              і.removeAttribute('srcset'); і.loading = 'eager'; і.src = д;
-              try{ await і.decode(); н++; }catch(e){}
-            }
-            return н;
-          }, {к: i, байти});
-          console.log('ФОТО ПІДСТАНОВЛЕНО ' + i + ': ' + підставлено + ' · адрес без байтів ' + Object.values(байти).filter(x => !x).length);
-          const кадр = await знімокКартки('kartka_vsi_poz' + i, i);
+          /* #7114: після розмови пара показує речі не на картці (там `.список` і колаж сховані), а в панелі
+             `#mirror-look-sides` — знімається вона; чого крамниця не віддала, лишається ненамальованим. */
+          await довантажитиФото(стор, '#mirror-look-sides', 30000);
+          const кадр = await стор.evaluate(() => {
+            const п = document.querySelector('#mirror-look-sides');
+            const і = п && !п.hidden ? [...п.querySelectorAll('[data-ux=pair-piece] img')] : [];
+            return {панель: !!п && !п.hidden, плиток: п ? п.querySelectorAll('[data-ux=pair-piece]').length : 0, картинок: і.length,
+              намальовано: і.filter(x => x.complete && x.naturalWidth > 0).length,
+              речі: п ? [...п.querySelectorAll('[data-ux=pair-piece]')].map(x => x.getAttribute('aria-label')) : []};
+          });
+          await знімок('para_vsi_poz' + i, '#mirror-look-sides');
           console.log('КАРТКА ' + i + ' після згортання чату: ' + JSON.stringify(кадр));
         }
       }catch(e){ console.log('КАРТКИ після згортання чату не зняті: ' + e.message.split('\\n')[0]); }
