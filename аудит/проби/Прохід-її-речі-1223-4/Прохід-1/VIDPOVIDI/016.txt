@@ -1,0 +1,26 @@
+── ЗАПИТ (3057 симв., фото 0) ──
+{"task": {"role": "You are a personal stylist. Put together one outfit for her case.", "rules": ["Items one per line, garments first, then shoes and accessories: what it is, cut, length, color with its hex code, fabric.", "An outer layer only when the weather needs it; in the warm or hot band there is none.", "Last, why this outfit works, in 3–4 sentences."], "limits": ["Do not name lightness numbers, body measurements or height in numbers, or body-type labels, and do not say you had limits.", "The answer is plain text laid out as the rules say, not JSON."], "language": "English", "answer": "OUTFIT_TEXT", "input": ["\"case\" — her case: the occasion, where and when, the weather, the dress code, her wishes and refusals — as codes, her own words as quotes; do not take an item that goes against her refusals or her words", "\"goal_zones\" — the body zones she wants to draw the eye away from, with any goal; keep these zones quiet; the rest of the look follows goal"]}, "case": {"her_day_in_words": "The day in question is tomorrow. She is at the office until six. At seven she goes to the theatre with a friend. Afterwards they will sit in a cafe for a while. She will not have time to stop at home. It is freezing. She walks to the theatre, about twenty minutes. She wants nothing tight on her belly. She wants no heels. She wants no sparkles. She does not want to buy everything new, since she has her own things.", "goal": {"value": "conceal", "source": "вивела"}, "goal_priorities": "not_said", "goal_zones": {"value": ["belly"], "source": "вивела"}, "intent": [], "shopping": {"value": "own_first", "source": "її_слова"}, "wishes": "not_said", "refusals": {"value": {"речі": [{"fit": ["tight"]}, {"shine": ["sparkly"]}], "без_підборів": true}, "source": "її_слова"}, "jewelry": "not_said", "makeup": "not_said", "palette_scheme": "not_said", "named_items": [], "day": {"occasion": {"value": "theatre", "source": "її_слова"}, "role": "unknown", "month": "unknown", "weekday": {"value": "tomorrow", "source": "її_слова"}, "weather_band": {"value": "frost", "source": "її_слова"}, "wind_band": "unknown", "precipitation": "unknown", "movement": {"value": "walk", "source": "вивела"}, "walk_min": {"value": 20, "source": "її_слова"}, "surface": "unknown", "duration_hours": "unknown", "season": {"value": "winter", "source": "дата"}, "light": "unknown", "salt": "unknown", "dress_code": "unknown", "weather_band_range": "-8 to below 2 C", "stages": [{"place": "office", "outdoors": "unknown", "part_of_day": "day", "source": "її_слова", "occasion": "work", "stage": 0, "formality_range": "neat", "formality_branch": "business"}, {"place": "theatre", "outdoors": "unknown", "part_of_day": "evening", "source": "її_слова", "occasion": "theatre", "stage": 1, "formality_range": "smart", "formality_branch": "social"}, {"place": "cafe", "outdoors": "unknown", "part_of_day": "evening", "source": "її_слова"}], "place": "theatre", "unknown": ["role", "month", "wind_band", "precipitation", "surface", "duration_hours", "light", "salt", "dress_code"]}}}
+── ВІДПОВІДЬ (HTTP 200, 8.8 с) ──
+Trousers: straight wide leg with a flat front and soft, relaxed waistband, full length to the top of the foot, deep charcoal (#33353A), wool-blend flannel
+
+Top: relaxed, softly draping jumper with an open V-neck, worn untucked, ending at the high hip, deep teal (#14555A), fine merino knit
+
+Jacket: unstructured, straight-cut blazer worn open, ending below the hips, charcoal (#33353A), matte wool blend
+
+Coat: straight, unbelted, insulated or double-faced coat with a high collar, mid-calf length, dark navy (#1F2A3C), dense wool
+
+Boots: flat ankle boots with a rounded toe and grippy rubber sole, ankle height under the trouser hem, black (#1C1B1B), matte leather with warm lining
+
+Socks: warm ribbed socks, mid-calf, charcoal (#33353A), merino wool
+
+Scarf: long rectangular scarf, loosely looped with the ends hanging inside or over the open coat, warm ivory (#E9E1D1), brushed wool
+
+Hat: simple close beanie with a turned-up brim, covering the ears, warm ivory (#E9E1D1), soft wool
+
+Gloves: plain wrist-length gloves, black (#1C1B1B), lined leather or thick wool
+
+Earrings: small rounded studs or short drops, ear length, muted terracotta (#A8604A), matte ceramic or enamel
+
+Bag: medium soft shoulder bag that holds your office things, carried with the strap long enough to sit at the hip, dark chocolate (#44302A), matte leather
+
+Why this works: The open jacket and dark trousers make long, calm lines through the middle, while the soft jumper skims without clinging. The teal V-neck, earrings and ivory scarf bring attention up to your face. It is neat enough for the office, polished enough for the theatre and comfortable in the cafe, with warm layers and steady flat boots for your walk in the frost. Start with the trousers, jumper, coat and boots you already own, and add only what is missing.
