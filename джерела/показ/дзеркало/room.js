@@ -9,7 +9,7 @@
   const money = amount => new Intl.NumberFormat('uk-UA',{maximumFractionDigits:2}).format(amount)+' ₴';
   const tone = v => typeof v === 'string' && /^#[\da-f]{3}([\da-f]{3})?$/i.test(v) ? v : '';
   const sheet = node('mirror-sheet'), work=node('mirror-work');
-  let following=true, lastTurn=null, drawerOpen=false;
+  let following=true, lastTurn=null, drawerOpen=false, askedFrom='';
   let contextWords='', originator=null, pageMode='', lastScreen='', headerKey='', scheduled=false, other=false;
   const extraKey=()=>Екран.стан.додатковий;
   const titles={'сценарій':'Образ','профіль':'Мій профіль','старт':'Мій профіль','оцінка':'Оцінити вбрання','сценарії':'Мої нагоди','образи':'Образ','бібліотека':'Мої образи','палітра':'Барви','очікування':'Збираю образи'};
@@ -236,6 +236,13 @@
     feedback.hidden=!inCase||screen!=='understood';
     if(mode==='бібліотека'&&!extra){nativeSeals();node('mirror-saved-manual').hidden=pair.blindShelf();if(!pair.blindShelf())window.Rack?.library();}
     const last=ЧАТ_П.at(-1);
+    /* Запитала з поля згорнутої шухляди — відповідь відкриває її сама: інакше «Думаю…» зникає, і на екрані нічого нема.
+       Зміну образу каже його картка, а на іншому екрані, куди вона вже перейшла, шухляда не вискакує. */
+    if(askedFrom&&last!==lastTurn&&last?.хто==='ші'){
+      const onCard=last.інструмент?.tool==='change_look'&&last.інструмент.підсумок;
+      if(mobile.matches&&askedFrom===screen&&!onCard)setDrawer(true);
+      askedFrom='';
+    }
     if(last!==lastTurn&&last&&following&&(!mobile.matches||drawerOpen||екранЖінки()==='mirror')){
       showLatest();
     }
@@ -337,7 +344,7 @@
       const size=new ResizeObserver(()=>decorateChoices());size.observe(node('mirror-choices'));size.observe(node('аркуш'));size.observe(node('pair-scene'));size.observe(node('пал-картка'));
     }
     const handle=node('pair-handle'),letter=node('mirror-letter');
-    node('чат-слати').addEventListener('click',()=>{following=true;});
+    node('чат-слати').addEventListener('click',()=>{following=true;askedFrom=mobile.matches&&!drawerOpen?екранЖінки():'';});
     handle.addEventListener('click',()=>{if(mobile.matches)setDrawer(!drawerOpen);});
     node('pair-curtain').addEventListener('click',()=>setDrawer(false));
     let y=null,lastSwipe=0;
