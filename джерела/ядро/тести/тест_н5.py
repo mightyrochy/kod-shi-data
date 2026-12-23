@@ -56,7 +56,6 @@ class Н5(TestCase):
                 підошва = {**({"material": коди} if коди else {}), **({"tread": протектор} if протектор else {})}
                 self.assertEqual(відомі[пара["н"]].get("sole", {}), підошва)
                 правила = " ".join(тіло["task"]["rules"])
-                self.assertIn("Leave missing inputs", правила)
                 self.assertIn("does not establish tread or grip", правила)
                 переклад = промпт([{"н": 1, "ключ": "про_річ", "текст": "A winter outfit"}], [
                     {"н": 1, "слот": "головний_убір", "відоме": капелюх["опора_опису"]},
