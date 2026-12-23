@@ -75,6 +75,18 @@ class СловаМатеріалів(unittest.TestCase):
             with self.subTest(частка=частка):
                 self.assertEqual("K-OUT-18" in _коди(self.мороз, пальто("б", частка), вид="опис"), є)
 
+    def test_усі_вовняні_волокна_разом(self):
+        """K-OUT-18: кашемір, альпака й мохер — теж вовна; частки вовняних волокон складаються."""
+        def пальто(*волокна):
+            склад = [{"fiber": в, "share": ч, "part": "shell"} for в, ч in волокна]
+            return _річ("верхній_шар", kind="coat", fiber=склад)
+
+        for волокна, є in (((("cashmere", 100),), True), ((("alpaca", 75), ("wool", 25)), True),
+                           ((("wool", 50), ("cashmere", 50)), True), ((("mohair", 40), ("alpaca", 30)), True),
+                           ((("cashmere", 30), ("polyamide", 70)), False), ((("angora", 100),), False)):
+            with self.subTest(волокна):
+                self.assertEqual("K-OUT-18" in _коди(self.мороз, пальто(*волокна), вид="опис"), є)
+
     def test_чиста_обробка_на_робочий_чи_ошатний_день(self):
         self.assertIn("T3-17", _коди(self.мороз))
         буденний = replace(_буденний(), нагода=(3, 4), нагоди=())
