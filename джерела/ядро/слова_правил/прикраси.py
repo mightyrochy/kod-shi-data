@@ -14,13 +14,13 @@ K-ACC-01 складання — разом із K-MEN-19 (робочий ден�
 from ..величини.схема import її_обране
 from ..правила_речі import основа
 from ..придатність import ТЕПЛО_СМУГИ
-from . import ВИБІР, ОПИС, РЕМОНТ, СКЛАДАННЯ, Позначка, Слово
+from . import ОПИС, РЕМОНТ, СКЛАДАННЯ, Позначка, Слово
 from .умови import будь, жалоба, є, нагода, намір, погода, сказала, тихо, усі
 
 _ПРИКРАСИ = ("прикраси", "сережки", "кольє", "браслет", "каблучка", "брошка")
 _З_МЕТАЛОМ = (*_ПРИКРАСИ, "пояс", "сумка")
 _ПІД_КОЛЬЄ = ("верх", "сукня", "комплект")
-_ПОРАДА = (ВИБІР, ОПИС)
+_ПОРАДА = (ОПИС,)
 _ХУСТКИ = ("kerchief", "triangle_scarf")
 # Тон металу запису → метал портрета (`її_барви.МЕТАЛИ_ПРИКРАС`); рожевий, мідний і чорний корпус підтонові не приписує.
 _МЕТАЛ_ТОНУ = {"yellow": "gold", "white": "silver"}
@@ -111,19 +111,19 @@ def _метали(д):
           "A scarf's size decides the tie: 90 cm wraps the head, 70 ties at the hairline, 100 covers shoulders, narrow "
           "suits neck, hair, wrist, bag. Offer options with trade-offs; one knot is quiet, two bold. Size unknown: a neck "
           "knot.",
-          є("шарф", "kind", *_ХУСТКИ), (РЕМОНТ, ВИБІР)),
+          є("шарф", "kind", *_ХУСТКИ), (РЕМОНТ,)),
     Слово("K-ACC-09",
           "Pin a metal brooch through a seam, fold, lapel or second layer, so it does not drag thin cloth; on thin knit use a "
           "magnet.",
-          усі(є("брошка", "material", "metal"), є(_ПІД_КОЛЬЄ, "thickness", "thin")), (РЕМОНТ, ВИБІР, ОПИС)),
+          усі(є("брошка", "material", "metal"), є(_ПІД_КОЛЬЄ, "thickness", "thin")), (РЕМОНТ, ОПИС)),
     Слово("K-ACC-13",
           "If she wants her accent to read clearer, move or drop the piece that competes with it and say what changes. A repeat "
           "may be deliberate; there is no minus-one rule.",
-          будь(намір("statement"), _її_акцент), (РЕМОНТ, ВИБІР)),
+          будь(намір("statement"), _її_акцент), (РЕМОНТ,)),
     Слово("K-HAT-02",
           "A brim wider than her cheekbones is a strong horizontal by the face: check in a mirror. Stiff brims read "
           "dressier.",
-          є("головний_убір", "brim", "wide"), (РЕМОНТ, ВИБІР)),
+          є("головний_убір", "brim", "wide"), (РЕМОНТ,)),
     Слово("K-MEN-19",
           "Business: spare jewellery; a watch counts as a piece, a wedding ring does not.",
           усі(_ДІЛОВА, будь(є(_ПРИКРАСИ), _вид("watch"))), (РЕМОНТ,)),

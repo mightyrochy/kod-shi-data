@@ -93,11 +93,12 @@ class ШариТорса(unittest.TestCase):
 
 
 class ШарНіг(unittest.TestCase):
-    """K-WEA-07: під штани в мороз — теплі колготки; слово доходить у холод і лише коли є що вкривати ноги."""
+    """K-WEA-07: у складанні стилістка називає колготки (K-HOS-01), і під штани в мороз; у ремонті й виборі назвати їх
+    нема де, тож слово лише береже короткий низ."""
 
     def test_у_холод_про_низ_сукню_й_комплект(self):
         for слот in ("низ", "сукня", "комплект"):
-            for вид, код in (("складання", "K-HOS-01"), ("ремонт", "K-WEA-07"), ("вибір", "K-WEA-07")):
+            for вид, код in (("складання", "K-HOS-01"), *((в, "K-WEA-07") for в in ("ремонт", "вибір") if слот == "сукня")):
                 with self.subTest(слот=слот, вид=вид):
                     річ = _річ(слот, **({"kind": "dress", "length": "knee"} if слот == "сукня" else {}))
                     self.assertIn(код, _коди(_день("frost"), річ, вид=вид))
@@ -137,8 +138,6 @@ class СловаХолоду(unittest.TestCase):
         self.assertIn("Warmth, not proportion, sets the coat's length", слово)
         self.assertNotIn("K-WEA-02", _коди(_день("frost"), _річ("верх")))
         self.assertNotIn("K-WEA-02", _коди(_день("cool"), self.ПАЛЬТО))
-        self.assertIn("K-OUT-16", _коди(_день("frost"), вид="вибір"))
-        self.assertNotIn("K-OUT-16", _коди(_день("mild"), вид="вибір"))
 
     def test_плащ_у_холод(self):
         плащ = _річ("верхній_шар", kind="coat", fabric_type="raincoat_fabric", insulation="none")

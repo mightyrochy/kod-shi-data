@@ -85,11 +85,11 @@ class СловаПрикрас(unittest.TestCase):
         self.assertIn("K-CRA-12", _коди(_день(), хустка, вид="ремонт"))
         self.assertNotIn("K-CRA-12", _коди(_день(), хустка))
         self.assertNotIn("K-CRA-12", _коди(_день(), _річ("шарф", kind="scarf"), вид="ремонт"))
-        for вид in ("вибір", "опис"):
+        for вид in ("ремонт", "опис"):
             self.assertIn("K-ACC-09", _коди(_день(), брошка, ВЕРХ, вид=вид))
-        self.assertNotIn("K-ACC-09", _коди(_день(), брошка, _річ("верх", thickness="thick"), вид="вибір"))
-        self.assertNotIn("K-ACC-09", _коди(_день(), _річ("брошка", material="textile"), ВЕРХ, вид="вибір"))
-        self.assertNotIn("K-ACC-09", _коди(_день(), брошка, _річ("верх"), вид="вибір"), "товщина невідома")
+        self.assertNotIn("K-ACC-09", _коди(_день(), брошка, _річ("верх", thickness="thick"), вид="ремонт"))
+        self.assertNotIn("K-ACC-09", _коди(_день(), _річ("брошка", material="textile"), ВЕРХ, вид="ремонт"))
+        self.assertNotIn("K-ACC-09", _коди(_день(), брошка, _річ("верх"), вид="ремонт"), "товщина невідома")
         self.assertNotIn("K-ACC-09", _коди(_день(), брошка, ВЕРХ))
 
     def test_легший_камінь_коли_є_з_чого_обрати(self):
@@ -117,24 +117,23 @@ class СловаПрикрас(unittest.TestCase):
 
     def test_сильний_акцент_на_її_прохання(self):
         """K-ACC-13: котра річ сперечається з акцентом, видно на складеному."""
-        for вид in ("ремонт", "вибір"):
-            self.assertIn("K-ACC-13", _коди(_день(намір=(Факт("statement", "форма"),)), вид=вид))
-            for намір in ("comfort_first", "fashion_forward", "editorial"):
-                self.assertNotIn("K-ACC-13", _коди(_день(намір=(Факт(намір, "форма"),)), вид=вид),
-                                 "сміливість — не прохання про акцент")
-            self.assertNotIn("K-ACC-13", _коди(_день(), вид=вид))
-            for автор, є in (("her", True), ("conversation", True), ("stylist", False)):
-                план = {"поля_дроту": {"accent_colour": {"colour": "red #c0202a", "chosen_by": автор}}}
-                self.assertEqual("K-ACC-13" in _коди(_день(план=план), вид=вид), є, автор)
+        self.assertIn("K-ACC-13", _коди(_день(намір=(Факт("statement", "форма"),)), вид="ремонт"))
+        for намір in ("comfort_first", "fashion_forward", "editorial"):
+            self.assertNotIn("K-ACC-13", _коди(_день(намір=(Факт(намір, "форма"),)), вид="ремонт"),
+                             "сміливість — не прохання про акцент")
+        self.assertNotIn("K-ACC-13", _коди(_день(), вид="ремонт"))
+        for автор, є in (("her", True), ("conversation", True), ("stylist", False)):
+            план = {"поля_дроту": {"accent_colour": {"colour": "red #c0202a", "chosen_by": автор}}}
+            self.assertEqual("K-ACC-13" in _коди(_день(план=план), вид="ремонт"), є, автор)
 
     def test_широкі_криси(self):
         """K-HAT-02: горизонталь біля обличчя є за будь-якої погоди; про примірку — коли капелюх уже в образі."""
         капелюх = _річ("головний_убір", kind="hat", brim="wide")
         for день in (_день(смуга_погоди="hot"), _день(смуга_погоди="cold", подія="walk")):
-            self.assertIn("K-HAT-02", _коди(день, капелюх, вид="вибір"))
+            self.assertIn("K-HAT-02", _коди(день, капелюх, вид="ремонт"))
             self.assertNotIn("K-HAT-02", _коди(день, капелюх))
             for криси in ({"brim": "narrow"}, {}):
-                self.assertNotIn("K-HAT-02", _коди(день, _річ("головний_убір", kind="hat", **криси), вид="вибір"))
+                self.assertNotIn("K-HAT-02", _коди(день, _річ("головний_убір", kind="hat", **криси), вид="ремонт"))
 
     def test_діловий_день(self):
         """K-MEN-19: до складання — в K-ACC-01, на складеному — своїм словом."""
@@ -149,10 +148,9 @@ class СловаПрикрас(unittest.TestCase):
     def test_окуляри_й_годинник_лише_коли_вони_тут(self):
         окуляри, годинник = _річ("інше", kind="glasses"), _річ("інше", kind="watch")
         # Що звірити на собі, каже картка; ремінець під фактуру обирає складання.
-        for вид in ("вибір", "опис"):
-            self.assertIn("K-EYE-01", _коди(_день(), окуляри, вид=вид))
-            self.assertIn("K-WCH-01", _коди(_день(), годинник, вид=вид))
-            self.assertFalse(_коди(_день(), _річ("інше", kind="tights"), вид=вид) & {"K-EYE-01", "K-WCH-01"})
+        self.assertIn("K-EYE-01", _коди(_день(), окуляри, вид="опис"))
+        self.assertIn("K-WCH-01", _коди(_день(), годинник, вид="опис"))
+        self.assertFalse(_коди(_день(), _річ("інше", kind="tights"), вид="опис") & {"K-EYE-01", "K-WCH-01"})
         self.assertEqual(_коди(_день(), окуляри, годинник), {"K-WCH-02"})
 
     def test_запит_звичайного_дня_в_межах(self):

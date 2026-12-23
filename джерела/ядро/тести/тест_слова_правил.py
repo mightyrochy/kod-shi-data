@@ -1,4 +1,5 @@
 """Слова корпусу стилістці (`ядро/слова_правил`): правило доходить у запит, коли воно до речі, і мовчить, коли ні."""
+import re
 import sys
 import unittest
 from dataclasses import replace
@@ -7,7 +8,7 @@ from unittest.mock import patch
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
 
-from ядро import запит, під_день, слова_правил  # noqa: E402
+from ядро import запит, під_день, розбір, слова_правил  # noqa: E402
 from ядро.слова_правил import умови  # noqa: E402
 from ядро.поняття import Річ  # noqa: E402
 from ядро.слова_правил import Позначка, Слово  # noqa: E402
@@ -86,6 +87,45 @@ class СловаПравил(unittest.TestCase):
         for п in слова_правил.ПОЗНАЧКИ:
             with self.subTest(п.код):
                 self.assertTrue(п.текст.isascii() and len(п.текст) <= 40, п.текст)
+
+    def test_слово_називає_лише_поле_яке_відповідь_має(self):
+        """Дошка 17969: ремонт і вибір дістали «name in additions…», а складання — «in worn.words», хоч відповідь цього
+        поля не має."""
+        for с in слова_правил.СЛОВА:
+            for вид in set(с.запити) & set(ПОЛЯ_ВІДПОВІДІ):
+                with self.subTest(с.код, вид=вид):
+                    self.assertEqual(_названі_поля(с.текст) - ПОЛЯ_ВІДПОВІДІ[вид], set())
+        self.assertEqual(_названі_поля("Name it in additions, say it in worn.words, in the shoe's tone."),
+                         {"additions", "worn.words"})
+
+
+def _поля(схема, перед=""):
+    for назва, поле in (схема.get("properties") or {}).items():
+        yield перед + назва
+        yield from _поля(поле.get("items") or поле, f"{перед}{назва}.")
+
+
+def _поля_відповіді(вид):
+    """Поля відповіді на запит `вид`; поля образу — без «outfits.», як їх називає завдання."""
+    return {п.removeprefix("outfits.") for п in _поля(розбір.схема(вид))}
+
+
+ПОЛЯ_ВІДПОВІДІ = {вид: _поля_відповіді(вид) for вид in ("складання", "ремонт", "вибір", "опис")}
+УСІ_ПОЛЯ = set().union(*ПОЛЯ_ВІДПОВІДІ.values())
+
+
+def _рядки(код):
+    for стала in код.co_consts:
+        if isinstance(стала, str):
+            yield стала
+        elif hasattr(стала, "co_consts"):
+            yield from _рядки(стала)
+
+
+def _названі_поля(текст):
+    """Поля, які слово називає «in <поле>»; у слова, складеного кодом, — з рядків його функції."""
+    рядки = _рядки(текст.__code__) if callable(текст) else (текст,)
+    return {п for р in рядки for п in re.findall(r"\bin ([a-z_]+(?:\.[a-z_]+)*)", р)} & УСІ_ПОЛЯ
 
 
 if __name__ == "__main__":
