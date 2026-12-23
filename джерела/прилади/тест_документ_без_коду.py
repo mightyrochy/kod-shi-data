@@ -1043,6 +1043,63 @@ class Мітка(unittest.TestCase):
         self.assertNotIn("commit_message", put[2])
 
 
+class ГілкаПереходу(unittest.TestCase):
+    """#7148: PR у `claude/перехід-…` самозлиття не бере, PR «гілка переходу → main» не зливає й за міткою."""
+
+    ГОЛОВА_З, МІТКА_О = Мітка.ГОЛОВА_З, Мітка.МІТКА_О
+    ГІЛКА = "claude/перехід-речі"
+    ПРИЧИНА = "гілка переходу: зливає диспетчер після слова менеджера"
+
+    @classmethod
+    def setUpClass(cls):
+        Мітка.setUpClass.__func__(cls)
+
+    def стан(self, зміна=None):
+        return Мітка.стан(self, зміна)
+
+    def у_гілку(self, п):
+        п["pr"]["base"]["ref"] = self.ГІЛКА
+
+    def з_гілки(self, п):
+        п["pr"]["head"]["ref"] = self.ГІЛКА
+        п["активність"][0]["ref"] = f"refs/heads/{self.ГІЛКА}"
+
+    def test_pr_у_гілку_переходу_не_кандидат(self):
+        запити = []
+
+        class Запис(ОбхідAPI):
+            def усі(self, шлях, *а, **к):
+                запити.append(шлях)
+                return [] if "/pulls?" in шлях else super().усі(шлях, *а, **к)
+
+        д.обійти(Запис(self.стан()))
+        self.assertEqual(запити, [f"/repos/{д.РЕПОЗИТОРІЙ}/pulls?state=open&base=main"])
+        п = self.стан(self.у_гілку)
+        так, чому, _ = д.рішення_мітка(ОбхідAPI(п), 3584, п["pr"], п["запуски"], п["check_runs"], п["статуси"])
+        self.assertFalse(так, чому)
+        self.assertIn(f"база {self.ГІЛКА}", чому)
+
+    def test_pr_з_гілки_переходу_не_зливається_й_за_міткою(self):
+        п = self.стан(self.з_гілки)
+        self.assertEqual([(так, чому) for _, _, так, чому, _ in д.обійти(ОбхідAPI(п))], [(False, self.ПРИЧИНА)])
+        for спосіб in ("мітка", "код"):
+            with self.subTest(спосіб=спосіб):
+                api = ФальшивийAPI(п["pr"], (200, {"merged": True, "sha": "c" * 40}, ""), п)
+                злито, _, рядки = д.злити(api, [{"номер": 3584, "голова": п["pr"]["head"]["sha"], "спосіб": спосіб}])
+                self.assertEqual(злито, [])
+                self.assertIn(self.ПРИЧИНА, рядки[0])
+
+    def test_документ_з_гілки_переходу_не_зливається(self):
+        п = copy.deepcopy(self.база)
+        п["pr"]["head"]["ref"] = self.ГІЛКА
+        self.assertEqual(д.рішення_pr(п["pr"], п["файли"], п["запуски"], п["check_runs"], п["статуси"]),
+                         (False, self.ПРИЧИНА))
+
+    def test_звичайний_pr_зливається_як_раніше(self):
+        п = self.стан()
+        self.assertEqual([(так, с) for _, _, так, _, с in д.обійти(ОбхідAPI(п))], [(True, "мітка")])
+
+
 class ХронологіїМітки(unittest.TestCase):
     """Зняті з API хронології #5170 і #5188. Моменти мітки #5188 додаємо для відтворення гонки з пушем."""
 
