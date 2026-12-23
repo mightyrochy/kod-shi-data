@@ -11,20 +11,16 @@ from pathlib import Path
 from внутрішня_мова import КОДИ_БРАКУ_СХЕМИ
 from межа_текстів import ЗАДУМ_СТИЛІСТКИ, ЗНАХІДКА, НОСІЇ_АКЦЕНТУ, ВІДОМЕ, ПРОХАННЯ, ІдУТілі, Межа, пояснити_повтор
 from сценарій import МЕЖІ_СМУГ, МЕЖІ_СМУГ_ДЛЯ_МОДЕЛІ
-from .придатність import тепло_стилістці as _тепло, щабель_стилістці as _щабель
 from .мета_дня import ДЖЕРЕЛО_ДРОТОМ
 from . import (виразність, відомі_пари, додатки, докупити, задуми, знання, придатність, пропущене, розбір, силует,
                слова_правил)
 from . import назва_з_запису, рядок_запису, факти_речі
-from .запис import лицьові_тканини
 from .драбина import ДРАБИНА, один_щабель, щабель_смуги
 from .поняття import Факт, Запит, Збій, НЕВІДОМО, НЕ_КАЗАЛА, НЕ_ПЕВНИЙ
 from .картка import ЇЇ_ВИБІР, ПОЛЯ_ДНЯ, РУКА_ФОТО, значення_для_картки, слова_дня
 from .вимоги import Звірка, бажання as _бажання_дня, колір_без_міри
 from .пул import ДОБІР, СЛОТИ, черга_слота
 from .розмір_частин import МіраЧастин
-from .правила_речі.реєстри import реєстри_запису
-from .річ import носії as носії_речі
 from .величини import ПРО_ВИБІР, _вдягнено
 from .величини.метали import ТОН_ЇЇ_МЕТАЛУ, тони_металу
 from .величини.палітра import повторює
@@ -52,14 +48,11 @@ _ПОЛЯ_РЕЧІ = {
     "водостійкість": "water_resistant", "утеплення": "insulation", "тепло_шару": "layer_warmth",
     "мірки_крамниці": "shop_measurements",
 }
-# Кандидат стилістці — опис речі (наряд Запис-речі-читачі-кодів, «Запит стилістці — опис речі»; власник 03.12 08:12
-# UTC): номер, ціна, місце й повний опис запису англійською, а з коду — лише те, чого опис не каже: тепло й ошатність
-# щаблями тих шкал запису (`запис.ШКАЛИ`), чим колір речі є для схеми дня, чому річ у доборі й одним рядком `shop` усе,
-# що про річ каже крамниця: склад, погода, мірки (`_слова_крамниці`; паспорт Посадка, п.17). Що це слова крамниці, раз
-# називають ключі пулу (`_ключі_пулу`; Посадка, п.4). Колонок кодів і їхніх джерел (`sources`) нема: жоден факт про
-# річ не йде стилістці двічі.
-_КОЛОНКИ = ("n", "price", "kind", "description", "warmth", "dressiness", "register", "scheme_colour", "palette_colour",
-            "shop", "notes", "reason")
+# Кандидат стилістці: номер, ціна, місце, запис речі дослівно (`рядок_запису.опис`) і лише те, чого запис не каже: чим
+# колір речі є для схеми дня, чому річ у доборі й одним рядком `shop` усе, що про річ каже крамниця: склад, погода,
+# мірки (`_слова_крамниці`; паспорт Посадка, п.17). Що це слова крамниці, раз називають ключі пулу (`_ключі_пулу`;
+# Посадка, п.4). Жоден факт про річ не йде стилістці двічі.
+_КОЛОНКИ = ("n", "price", "kind", "description", "scheme_colour", "palette_colour", "shop", "notes", "reason")
 # Колонки, які рядок пулу несе завжди: номер, ціна, місце й опис — без них речі не назвати, не скласти й не обрати;
 # решта колонок стоїть у запиті, лише коли хоч один надісланий рядок має в ній факт.
 _КОЛОНКИ_ЗАВЖДИ = ("n", "price", "kind", "description")
@@ -103,32 +96,17 @@ def _її_речі_у_запиті(тіло, пул, номери, *, склад
     тіло["task"]["rules"].append(_ЇЇ_РЕЧІ + (_ЇЇ_РЕЧІ_СКЛАД if складання else ""))
 
 
-def _ключі_пулу(колонки, з_гардеробом=False, *, записи=()):
-    """Що означають колонки рядка кандидата: щаблі шкал — назвами, порядком шкали запису (`запис.ШКАЛИ`); слова про
-    нагоду й сезон в описі — слова крамниці, тепло й ошатність — лише шкали поруч (паспорт Річ-запис-речі, рішення
-    03.12 (7)); шкали — назвою щабля, не числом (власник 28.09)."""
-    from .запис import ШКАЛИ
-
-    за_таблицею = any(р.запис is not None for р in записи)
+def _ключі_пулу(колонки, з_гардеробом=False):
+    """Що означають колонки рядка кандидата; як читати сам запис речі, каже `рядок_запису.легенда`."""
     ключі = (
         ("n", "exact item number"),
         *([("price", f"{_ЇЇ_ЦІНА} marks an item from her own wardrobe: " + (
             "a candidate like the rest, you decide whether to use it. Other values are shop prices"))]
           if з_гардеробом else ()),
-        ("description", рядок_запису.легенда() if за_таблицею else
-                        "visual description only. Treat fabric guesses as appearance. For composition use shop. "
-                        "Use the warmth and dressiness columns for estimates"),
-        ("warmth", "the item's warmth: " + " < ".join(ШКАЛИ["тепло"]) + "; a–b is a range, a or b is uncertain; "
-                   "an item without this scale (shoes, hats) shows its insulation instead: none, light or warm"),
-        ("dressiness", "the item's dressiness: " + " < ".join(ШКАЛИ["ошатність"])
-                       + "; a–b is a range, a or b is uncertain"),
-        ("register", "the style registers the model read from the photo and the item evidence, each as code:confidence "
-                     "(h high, m medium, l low); a signal about the item's style, not a rule or a match to the "
-                     "occasion"),
+        ("description", рядок_запису.легенда()),
         ("shop", "what the shop itself states about the item; empty or absent means the shop does not say. Fibres "
-                 "come first: the shell without a label, then lining, trim or filling by name. Then material (a fibre "
-                 "shell is textile unless another material is named), lining, sole, metal, the shop's season, "
-                 "insulation, filling and water resistance: use these alongside the warmth estimate, and warmth does "
+                 "come first: the shell without a label, then lining, trim or filling by name. Then lining, sole, the "
+                 "shop's season, filling, water resistance, heel and denier: use these alongside гріє, which does "
                  "not establish rain protection. Then measurements under the shop's own names: a number before a size "
                  "in brackets is for that size, a list without sizes is not tied to sizes, and from is where it is "
                  "measured from. A sleeve, from the waist, to the waist or front-top length is a part of the item, "
@@ -861,76 +839,8 @@ def _ознаки_коду(річ):
             "toe": назва_з_запису.слово_запису("toe_shape", код(річ, "toe_shape")) or "unknown"}
 
 
-def _від_крамниці(річ, поле):
-    """Відоме значення поля запису, яке каже крамниця; модельне, невідоме й «не певне» — `None`."""
-    факт = (річ.код or {}).get(поле)
-    if факт is None or факт.джерело != "крамниця" or факт.значення in (НЕВІДОМО, НЕ_ПЕВНИЙ):
-        return None
-    return факт.значення
-
-
 def _число(значення):
     return f"{round(значення, 2):g}" if isinstance(значення, (int, float)) else str(значення)
-
-
-def _волокна(пункти):
-    """Волокна за частинами речі: верх без підпису, решта — з назвою частини; частка й частина — де відомі. Друга й
-    дальші тканини верху — окремо від головної."""
-    частини = {}
-    пункти = пункти if isinstance(пункти, (list, tuple)) else ()
-    інші = [п for тканина in лицьові_тканини(пункти)[1:] for п in тканина]
-    for п in пункти:
-        if not isinstance(п, dict) or not isinstance(п.get("fiber"), str) or п["fiber"] == НЕВІДОМО:
-            continue
-        частка, частина = (None if п.get(к) in (None, НЕВІДОМО) or isinstance(п[к], dict) else п[к]
-                           for к in ("share", "part"))
-        if any(п is і for і in інші):
-            частина = "other fabric"
-        частини.setdefault(частина or "part not stated", []).append(
-            п["fiber"] if частка is None else f"{_число(частка)}% {п['fiber']}")
-    верх = частини.pop("shell", None)
-    return ([", ".join(верх)] if верх else []) + [f"{частина}: {', '.join(вв)}" for частина, вв in частини.items()]
-
-
-_ПІДКЛАДКА = {"full": "fully lined", "partial": "partly lined", "none": "unlined"}
-
-
-def _склад_крамниці(річ):
-    """Склад речі зі слів крамниці (`_від_крамниці`): волокна, матеріал, підкладка, підошва, метал."""
-    вихід = _волокна(_від_крамниці(річ, "fiber"))
-    матеріал = _від_крамниці(річ, "material")
-    if isinstance(матеріал, str) and not (матеріал == "textile" and вихід and ":" not in вихід[0]):
-        вихід.append(матеріал)
-    if isinstance(підкладка := _від_крамниці(річ, "lining"), str):
-        вихід.append(_ПІДКЛАДКА.get(підкладка, f"lining {підкладка}"))
-    if isinstance(підошва := _від_крамниці(річ, "sole_material"), str):
-        вихід.append(f"{підошва} sole")
-    if isinstance(метал := _від_крамниці(річ, "metal"), str):
-        вихід.append("no metal" if метал == "none" else f"metal {метал}")
-    return вихід
-
-
-def _погода_крамниці(річ):
-    """Лише підтверджені параметри та заяви. Ступінь, обчислений за сезоном, не повторюємо за крамницею."""
-    вихід = []
-    for поле in ("shop_season", "insulation", "water_resistance"):
-        в = _від_крамниці(річ, поле)
-        if в is None or not річ.код[поле].з_чого:
-            continue
-        if поле == "shop_season" and isinstance(в, (list, tuple)) and в:
-            вихід.append("season " + ", ".join(в))
-        elif поле == "water_resistance" and в in ("waterproof", "water_repellent", "not_protected"):
-            вихід.append("not protected from water" if в == "not_protected" else в)
-        elif поле == "insulation":
-            наповнювач = в.get("filling") if isinstance(в, dict) else None
-            ступінь = в.get("degree") if isinstance(в, dict) else в
-            if isinstance(наповнювач, str) and наповнювач not in (НЕВІДОМО, НЕ_ПЕВНИЙ, "none"):
-                вихід.append(f"filling {наповнювач}")
-            elif ступінь == "none":
-                вихід.append("no insulation")
-            elif isinstance(в, dict) and ступінь in ("light", "warm"):
-                вихід.append(f"{ступінь} insulation")
-    return вихід
 
 
 def _мірка_словами(назва, мірка):
@@ -969,8 +879,7 @@ def _мірки_словами(річ):
 
 def _слова_крамниці(річ):
     """Усе, що про річ каже крамниця, — одним рядком; нічого — порожньо."""
-    слова = ((*_склад_крамниці(річ), *_погода_крамниці(річ)) if річ.запис is None
-             else рядок_запису.слова_крамниці(річ.запис.крамниця))
+    слова = () if річ.запис is None else рядок_запису.слова_крамниці(річ.запис.крамниця)
     return "; ".join((*слова, *_мірки_словами(річ)))
 
 
@@ -983,40 +892,12 @@ def _полюс_дротом(сім_ї):
     return "/".join(сім_ї)
 
 
-_ДОВІРА_ДРОТОМ = {"high": "h", "medium": "m", "low": "l"}
-
-
-def _реєстр(річ):
-    """Реєстри запису речі й частин її комплекту — «код:довіра» через кому (K-REG-03: сигнал, не ворота); лише коди
-    реєстрів корпусу, слова моделі поза ними й записи без довіри — ні (`правила_речі.реєстри.реєстри_запису`)."""
-    пари = dict.fromkeys(п for частина in носії_речі(річ) for п in реєстри_запису(частина))
-    return ",".join(f"{стиль}:{_ДОВІРА_ДРОТОМ[довіра]}" for стиль, довіра in пари)
-
-
-def _опис_рядка(річ):
-    """Опис запису. Річ гардероба, чий опис суперечить її слову про колір, опису не має: тоді — відоме про неї полями."""
-    if річ.опис != НЕВІДОМО or not річ.з_гардероба:
-        return _значення(річ.опис)
-    відоме = знання.опис_закріпленої(річ)
-    відоме.pop("photo", None)
-    return відоме or "unknown"
-
-
-def _опис_і_шкали(річ):
-    """Опис речі; тепло, ошатність і стилі окремо — лише поки запису за новою таблицею нема: у ньому вони є."""
-    if річ.запис is not None:
-        return {"description": рядок_запису.опис(річ.запис)}
-    return {"description": _опис_рядка(річ), "warmth": _тепло(річ), "dressiness": _щабель(річ, "dressiness"),
-            "register": _реєстр(річ) or "unknown"}
-
-
 def _рядок(н, річ, кандидат, день=None):
     """Кандидат стилістці: опис запису речі й лише те, чого опис не каже (`_КОЛОНКИ`); без дня позначок про неї нема."""
     факти = кандидат.get("факти_рангу", {})
     полюси = ", ".join(map(_полюс_дротом, факти.get("полюси", ())))
-    шкали = _опис_і_шкали(річ)
     return {"n": н, "price": _ЇЇ_ЦІНА if річ.з_гардероба else _значення(річ.ціна), "kind": СЛОТИ[річ.слот],
-            **{к: шкали.get(к, "unknown") for к in ("description", "warmth", "dressiness", "register")},
+            "description": рядок_запису.опис(річ.запис) or "unknown",
             "scheme_colour": КОЛІР_ДРОТОМ.get(факти.get("колір"), "unknown") + (f": {полюси}" if полюси else ""),
             "palette_colour": ", ".join(факти.get("взяте", ())) or "unknown",
             "shop": _слова_крамниці(річ),
@@ -1829,7 +1710,7 @@ def запит(вид, пул, ситуація, профіль, *, образи
             результат[поле_пулу] = {"cols": поля, "rows": [list(взяти(стиснений(н))) for н in видимі]}
             з_гардеробом = any(н in пул.гардероб for н in видимі)
             if вид in ("складання", "ремонт", "вибір"):
-                результат["pool_keys" if вид == "складання" else "item_keys"] = _ключі_пулу(поля, з_гардеробом, записи=речі)
+                результат["pool_keys" if вид == "складання" else "item_keys"] = _ключі_пулу(поля, з_гардеробом)
             if вид == "ремонт" and з_гардеробом:
                 правила_запиту = [*правила_запиту, пропущене.ПРО_ЇЇ_РЕЧІ]
             if повний_пул and пул.бажані:
@@ -2456,7 +2337,7 @@ def _запит_відбору(вид, пул, ситуація, профіль,
         поле: ({"cols": колонки, "groups": {ключ: рядки(нн) for ключ, нн in групи.items()}} if вид == "турнір"
                else {"cols": колонки, "rows": рядки(номери)}),
         "answer_schema": розбір.схема(вид),
-        "pool_keys": _ключі_пулу(колонки, any(н in пул.гардероб for н in номери), записи=записи),
+        "pool_keys": _ключі_пулу(колонки, any(н in пул.гардероб for н in номери)),
         "knowledge_legend": {"unknown": "The value is missing. Make no claim about it.",
                              "uncertain": "Only the supplied interval or bounds are known.",
                              "not_said": _ЛЕГЕНДА_НЕ_КАЗАЛА},
