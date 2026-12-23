@@ -22,14 +22,15 @@ _ФАЙЛ_ПРАВИЛ = Path(__file__).parent / "ядро/дані/правил
 ЗОВНІШНІ_ВХОДИ = {"вступ": "`ядро/дані/правила_запису.json`: слова перед розділами корпусу"}
 _ПРАВИЛА = json.loads(_ФАЙЛ_ПРАВИЛ.read_text(encoding="utf-8"))
 _РОЗДІЛИТИ = "\n\n"
-ЩЕ_РАЗ = ("Ці речі ти вже записала. Подивись на фото ще раз і напиши лише те, чого бракує: рядок `=` з номером, далі "
-           "самі ці питання з відповіддю точно словом із переліку. Ні — «нема», не видно — «?». Пункт списку — рядок "
-           "`д`, `к`, `матеріал` чи `рисунок` — напиши цілим, із тією самою назвою. Про річ комплекту — після рядка `+` "
-           "з її номером, про колір товару — після рядка `~` з його словом. Фото стоїть не там — напиши цілими рядки `фото` "
-           "кожного кольору, де воно має бути й де не має, і рядок `чужі фото`. Решти не повторюй.")
+ЩЕ_РАЗ = ("You have already recorded these items. Look at the photos once more and write only what is missing: the line `=` with "
+           "the number, then just these questions, each answered with the exact word from its list. No — \"none\", cannot be "
+           "seen — \"?\". A list entry — a `d`, `c`, `material` or `pattern` line — write whole, with the same name. About an "
+           "item of a set — after the line `+` with its number, about a colour of a product — after the line `~` with its "
+           "word. A photo stands in the wrong place — write in full the `photos` lines of every colour where it should and "
+           "should not be, and the line `other photos`. Do not repeat the rest.")
 
-_ЇЇ_РІЧ = "Це річ із гардероба жінки: слів крамниці нема, назву дала вона."
-_БЕЗ_ФОТО = "Фото нема. Пиши те, що сказано про річ словами чи прямо з них випливає, а решту питань — «?»."
+_ЇЇ_РІЧ = "This item is from the woman's own wardrobe: there are no shop's words, she named it herself."
+_БЕЗ_ФОТО = "There are no photos. Write what the words say about the item or directly imply, and \"?\" for the other questions."
 
 
 class ПравилаЗмінились(ValueError):
@@ -50,7 +51,7 @@ class Річ:
 
     @property
     def звати(self):
-        return f"{'Товар' if self.кольори else 'Річ'} {self.номер}"
+        return f"{'Product' if self.кольори else 'Item'} {self.номер}"
 
 
 @lru_cache(maxsize=1)
@@ -85,15 +86,15 @@ def зі_сталою(блоки):
 
 def підписані(кадри, чиї=""):
     """Кожне фото під своїм номером: на лічбі фото самою чергою модель збивається."""
-    return [блок for н, кадр in enumerate(кадри, 1) for блок in (текст(f"{чиї}, фото {н}:" if чиї else f"Фото {н}:"), кадр)]
+    return [блок for н, кадр in enumerate(кадри, 1) for блок in (текст(f"{чиї}, photo {н}:" if чиї else f"Photo {н}:"), кадр)]
 
 
 def _про_річ(річ, ще=""):
     """Слова про річ і її фото. Чого не сказано, того рядка нема."""
     рядки = [f"{річ.звати}. {річ.назва}", річ.її and _ЇЇ_РІЧ,
-             річ.кольори and f"Кольори товару: {json.dumps(річ.кольори, ensure_ascii=False)}",
-             річ.слова and f"{'Її слова' if річ.її else 'Слова крамниці'}: {річ.слова}",
-             річ.параметри and f"Параметри: {json.dumps(річ.параметри, ensure_ascii=False)}", ще,
+             річ.кольори and f"Colours of the product: {json.dumps(річ.кольори, ensure_ascii=False)}",
+             річ.слова and f"{'Her words' if річ.її else 'The shop\'s words'}: {річ.слова}",
+             річ.параметри and f"Parameters: {json.dumps(річ.параметри, ensure_ascii=False)}", ще,
              not річ.кадри and _БЕЗ_ФОТО]
     return [текст("\n".join(filter(None, рядки))), *підписані(річ.кадри, річ.звати)]
 
@@ -101,7 +102,7 @@ def _про_річ(річ, ще=""):
 def запит(речі):
     """Своя частина запиту на порцію речей: блоки виклику після сталої частини."""
     блоки = [блок for річ in речі for блок in _про_річ(річ)]
-    return [*блоки, текст(f"Запиши всі речі: {', '.join(р.номер for р in речі)}.")]
+    return [*блоки, текст(f"Record all the items: {', '.join(р.номер for р in речі)}.")]
 
 
 def прийняти(відповідь, речі):
@@ -117,14 +118,14 @@ def бракує(річ, запис):
     прочитане = зі_збереженого(запис)
     зайві = [н for н in прочитане.номери_фото if not 1 <= н <= len(річ.кадри)]
     return "; ".join([*_вади_словами(прочитане.вади),
-                      *(f"`на фото` — фото {н} у цієї речі нема" for н in зайві)])
+                      *(f"`photos show` — this item has no photo {н}" for н in зайві)])
 
 
 def _бракує_товару(товар):
     """Розкладка фото, далі чого бракує всім кольорам — раз, далі чого бракує одному."""
     вади = {слово: _вади_словами(зі_збереженого(к.запис).вади) for слово, к in товар.кольори.items() if к.запис}
     спільні = [в for в in next(iter(вади.values()), ()) if all(в in свої for свої in вади.values())]
-    свої = [f"колір «{слово}»: {в}" for слово, чого in вади.items() for в in чого if в not in спільні]
+    свої = [f"colour «{слово}»: {в}" for слово, чого in вади.items() for в in чого if в not in спільні]
     return [*товар.вади, *спільні, *свої]
 
 
@@ -133,23 +134,23 @@ def _вади_словами(вади):
     for вада in вади:
         if not вада.ключ:  # рядок не за формою: про що він, невідомо, а решту питань перевірено окремо
             continue
-        де = f"річ комплекту {вада.річ}, " if вада.річ else ""
+        де = f"item {вада.річ} of the set, " if вада.річ else ""
         питання = f"{де}`{вада.ключ.replace('.', ' ')}`"
         if вада.чому == ПРОПУЩЕНО:
-            чого.append(f"{питання}{вада.слово and f' у «{вада.слово}»'} — нема відповіді")
+            чого.append(f"{питання}{вада.слово and f' of «{вада.слово}»'} — no answer")
         elif вада.чому == НЕ_ПРОЧИТАНО:
-            чого.append(f"{питання} — «{вада.слово}» не за формою")
+            чого.append(f"{питання} — «{вада.слово}» does not follow the form")
         elif вада.чому == ДВІ_ВІДПОВІДІ:
-            чого.append(f"{питання} — дві різні відповіді: {вада.слово}")
+            чого.append(f"{питання} — two different answers: {вада.слово}")
         else:
-            чого.append(f"{питання} — слова «{вада.слово}» нема в переліку")
+            чого.append(f"{питання} — the word «{вада.слово}» is not in the list")
     return чого
 
 
 def повторний_запит(речі, записи):
     """Блоки другого, останнього запиту: лише речі з фото, у записі яких чогось бракує. None — питати нема про що."""
     блоки = [блок for річ in речі if річ.кадри and річ.номер in записи and (чого := бракує(річ, записи[річ.номер]))
-             for блок in _про_річ(річ, f"Твій запис:\n{записи[річ.номер]['рядки']}\nБракує: {чого}")]
+             for блок in _про_річ(річ, f"Your record:\n{записи[річ.номер]['рядки']}\nMissing: {чого}")]
     return [*блоки, текст(ЩЕ_РАЗ)] if блоки else None
 
 
