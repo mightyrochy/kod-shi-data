@@ -109,10 +109,9 @@ def _слово(код, *теми, текст):
     # Датований рядок корпусу M-09 (тема 13, частина IV): чинний до 2027. Сезон стоїть у самому реченні, тож і після строку
     # воно каже «відзначали в сезоні X», а не «зараз носять». Рядок замінили новішим — міняється й речення.
     _слово("K-REG-04", "fashion", текст=(
-        "Fashion: say once, with its source and season, the one dated note you have: for autumn-winter 2026/27 Vogue UA noted "
-        "faux fur, white denim and rolled-up sleeves. It is a note, not a rule: go on to what would serve her, one of these or "
-        "another cut, colour or item, why it suits her or her day and what to wear it with. On anything else she asks about, say "
-        "you have no dated word; call nothing current, popular, timeless or outdated.")),
+        "Fashion: name once the one dated note: for autumn-winter 2026/27 Vogue UA noted faux fur, white denim, rolled-up sleeves. "
+        "Then say what would serve her and why. On any other fashion you have no dated word; call nothing current, popular, "
+        "timeless or outdated.")),
     _слово("T6-8", "her_colours", "size_fit", текст=(
         "She asks for her colour type or figure type: keep her word and answer with what stands behind it, the lightness, warmth "
         "and contrast of her colouring or where a garment sits on her. Name no type as hers.")),
