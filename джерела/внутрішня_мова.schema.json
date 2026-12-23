@@ -5717,6 +5717,47 @@
          }
         }
        }
+      },
+      {
+       "properties": {
+        "name": {
+         "const": "mark_her_thing"
+        },
+        "args": {
+         "type": "object",
+         "additionalProperties": false,
+         "required": [
+          "id"
+         ],
+         "properties": {
+          "id": {
+           "type": "string",
+           "minLength": 1,
+           "description": "from her_things"
+          },
+          "fit": {
+           "type": "string",
+           "enum": [
+            "no",
+            "yes"
+           ]
+          },
+          "wear": {
+           "type": "array",
+           "items": {
+            "type": "string",
+            "enum": [
+             "pilling",
+             "stretched",
+             "worn_heels",
+             "scuffed"
+            ]
+           },
+           "description": "every sign of wear the thing has now, with those already in her_things; [] when none is left"
+          }
+         }
+        }
+       }
       }
      ],
      "properties": {
@@ -5736,7 +5777,8 @@
         "app_help",
         "set_palette",
         "looks",
-        "change_look"
+        "change_look",
+        "mark_her_thing"
        ]
       },
       "args": {

@@ -7,6 +7,13 @@
   const WEAR={pilling:'Катишки',stretched:'Витягнулось',worn_heels:'Стоптані підбори',scuffed:'Потертості'};
   const wearOf=slot=>({shoes:['worn_heels','scuffed'],bag:['scuffed'],jewels:[],other:['pilling','stretched','scuffed']})[slot]||['pilling','stretched'];
   const herWord=p=>({...(p.fit==='no'?{fit:'no'}:{}),...(p.wear?.length?{wear:[...p.wear]}:{})});
+  // Записати її слово: сказане замінює давніше, про що не казала — лишається. Слідів, яких у такої речі не буває, не пишемо.
+  function setHerWord(p,{fit,wear}){
+    if(fit==='no')p.fit='no';else if(fit==='yes')delete p.fit;
+    if(!wear)return;
+    const signs=wearOf(p.slot).filter(k=>wear.includes(k));
+    if(signs.length)p.wear=signs;else delete p.wear;
+  }
   const herWordLine=p=>[p.fit==='no'?'Не сидить':'',...(p.wear||[]).map(k=>WEAR[k])].filter(Boolean).join(' · ');
   // Порівняння й образи, збережені з кодом місця замість слова, читаються тією самою таблицею показу.
   const kindWord=p=>{const w=СЛОТ_НАЗВ_П[p.slotLabel]||p.slotLabel||'';return w.charAt(0).toUpperCase()+w.slice(1);};
@@ -823,9 +830,7 @@
     once(async()=>{
       if(!target||!current(target.ctx))return;
       await change(d=>{
-        const p=d.closet[target.index],wear=fd.getAll('wear');
-        if(fd.get('fit')==='no')p.fit='no';else delete p.fit;
-        if(wear.length)p.wear=wear;else delete p.wear;
+        setHerWord(d.closet[target.index],{fit:fd.get('fit')==='no'?'no':'yes',wear:fd.getAll('wear')});
       },target.ctx.profile,target.d);
       if(!current(target.ctx)||$('mirror-sheet').open&&!form.isConnected)return;
       R.close();
@@ -949,6 +954,17 @@
         ...(row&&(row.catalog||MirrorOwnRecord.recorded(it))?{ід:'h'+(n+1),kind:[].concat(code?.kind||it.slot)[0],запис:row}:{})};
     });
   }
+  // «Ця спідниця тисне», сказане в розмові, — те саме, що форма «Посадка й стан». Повертає річ, як її записано, а
+  // null — речі за номером уже нема чи нема що записати.
+  async function markThing(id,said){
+    const ctx=scope(),thing=(await ownThings()).find(p=>p.ід===id);
+    if(!thing||!said.fit&&!said.wear)return null;
+    const same=p=>p.id===thing.запис.id;
+    const d=await change(d=>setHerWord(d.closet.find(same),said),ctx.profile);
+    if(current(ctx)&&ctx.screen==='wardrobe'&&!$('mirror-sheet').open)await closet(picker,ctx);
+    const p=d.closet.find(same);
+    return {name:p.name,...(said.fit?{fit:p.fit||'yes'}:{}),...(said.wear?{wear:p.wear||[],signs:(p.wear||[]).map(k=>WEAR[k].toLowerCase())}:{})};
+  }
   async function chatActions(){
     offered.clear();
     const ctx=scope(),host=surface(),turn=++ticket;
@@ -1063,7 +1079,7 @@
     }
     return result;
   }
-  window.Rack={found,showFound,leaveReplacement,manualLooks,openManual,purpose:()=>picker,resetScreen,ownThings,chatActions,runAction,library,repaintArtwork,wardrobe,ownImage,nativeWorn,toggleNativeWorn:once(toggleNativeWorn),substituteNative:once(substituteNative)};
+  window.Rack={found,showFound,leaveReplacement,manualLooks,openManual,purpose:()=>picker,resetScreen,ownThings,markThing,chatActions,runAction,library,repaintArtwork,wardrobe,ownImage,nativeWorn,toggleNativeWorn:once(toggleNativeWorn),substituteNative:once(substituteNative)};
   MirrorOwnRecord.start({profile:R.activeProfile,ready:R.modelReady,own:wardrobeId,show:showRecords,
     read:p=>storage(p).then(d=>takeRecords(p,d)),write:(p,edit)=>storage(p,edit,true).then(d=>takeRecords(p,d))});
 
