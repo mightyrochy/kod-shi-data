@@ -2,11 +2,13 @@
 import json
 from pathlib import Path
 import statistics
+from types import SimpleNamespace
 import unittest
 
 from ядро import клітинка_кольору as К
 from ядро.відтінки import ВІДТІНКИ
 from ядро.вимір_кольору import de00
+from ядро.кольори_схеми import несе_відтінок
 
 # [назва, родина, світлота, чистота, тепло, Lab]: відповіді стилістки в пробах #6704 на речах, чий колір виміряно з фото.
 _ВИМІРЯНІ = json.loads(Path(__file__).with_name("дані").joinpath("колір_словами.json").read_text(encoding="utf-8"))
@@ -14,6 +16,12 @@ _ВИМІРЯНІ = json.loads(Path(__file__).with_name("дані").joinpath("к
 
 def _найближчий(lab):
     return min(ВІДТІНКИ, key=lambda код: de00(tuple(lab), tuple(ВІДТІНКИ[код]["lab"])))
+
+
+def _рядок(родина, світлота=(), чистота=(), тепло=()):
+    """Рядок `кольори` запису: у кожній частині — слова відповіді."""
+    частини = {"родина": родина, "світлота": світлота, "чистота": чистота, "тепло": тепло}
+    return {ч: SimpleNamespace(слова=tuple(с or ())) for ч, с in частини.items()}
 
 
 class Клітинка(unittest.TestCase):
@@ -54,6 +62,37 @@ class Клітинка(unittest.TestCase):
             відстані.append(de00(К.точка(родина, світлота, чистота, тепло), tuple(lab)))
         self.assertLessEqual(len(далі), 3, далі)
         self.assertLess(statistics.median(відстані), 7)
+
+
+class НесеВідтінок(unittest.TestCase):
+    def test_словами_несе_свій_відтінок(self):
+        """Бордова річ, описана лише словами, — бордова: одна відповідь означає кілька відтінків, і це не «не знаю»."""
+        for код in ВІДТІНКИ:
+            self.assertTrue(несе_відтінок(код, _рядок(*(слова[:1] for слова in К.клітинка(код)))), код)
+
+    def test_словами_чужого_не_несе(self):
+        бордова = _рядок(("червоний",), ("темний",), ("приглушений",), ("холодний",))
+        for чужий in ("dark_green", "dark_blue", "vivid_red", "black"):
+            self.assertIs(несе_відтінок(чужий, бордова), False, чужий)
+
+    def test_без_родини_не_знаємо(self):
+        self.assertIsNone(несе_відтінок("dark_red", _рядок((), ("темний",))))
+        self.assertIsNone(несе_відтінок("dark_red"))
+
+    def test_вимір_старший_за_слова(self):
+        сині = _рядок(("синій",), ("темний",))
+        self.assertTrue(несе_відтінок("dark_red", сині, lab=ВІДТІНКИ["dark_red"]["lab"]))
+        self.assertFalse(несе_відтінок("dark_blue", сині, lab=ВІДТІНКИ["dark_red"]["lab"]))
+
+    def test_нейтраль_лише_до_нейтралі(self):
+        self.assertFalse(несе_відтінок("black", lab=ВІДТІНКИ["dark_gray"]["lab"]))
+        self.assertFalse(несе_відтінок("light_gray", lab=ВІДТІНКИ["pale_blue"]["lab"]))
+
+    def test_слова_й_вимір_тих_самих_речей(self):
+        """Те, що каже вимір, слова тієї самої речі здебільшого підтверджують або лишають непевним."""
+        ні = [назва for назва, *слова, lab in _ВИМІРЯНІ
+              if несе_відтінок(_найближчий(lab), _рядок(*слова)) is False]
+        self.assertLess(len(ні), len(_ВИМІРЯНІ) / 4, ні)
 
 
 if __name__ == "__main__":

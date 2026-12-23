@@ -7,7 +7,7 @@ name: перевіряльник коду
 
 on:
   pull_request:
-    branches: [main]
+    branches: [main, 'claude/перехід-**']
     paths:
       - 'джерела/**/*.py'
       - '.github/ruff-правила.txt'
