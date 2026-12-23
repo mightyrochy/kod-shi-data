@@ -1,0 +1,28 @@
+{
+ "версія": 1,
+ "запит": {
+  "model": "claude-sonnet-5-5",
+  "max_tokens": 4000,
+  "messages": [
+   {
+    "role": "user",
+    "content": [
+     {
+      "type": "text",
+      "text": "{\"task\": {\"role\": \"You are a personal stylist. Put together one outfit for her case.\", \"rules\": [\"Items one per line, garments first, then shoes and accessories: what it is, cut, length, color with its hex code, fabric.\", \"An outer layer only when the weather needs it; in the warm or hot band there is none.\", \"Last, why this outfit works, in 3–4 sentences.\"], \"limits\": [\"Do not name lightness numbers, body measurements or height in numbers, or body-type labels, and do not say you had limits.\", \"The answer is plain text laid out as the rules say, not JSON.\"], \"language\": \"English\", \"answer\": \"OUTFIT_TEXT\", \"input\": [\"\\\"case\\\" — her case: the occasion, where and when, the weather, the dress code, her wishes and refusals — as codes, her own words as quotes; do not take an item that goes against her refusals or her words\", \"\\\"goal_zones\\\" — the body zones she wants to draw the eye away from, with any goal; keep these zones quiet; the rest of the look follows goal\"]}, \"case\": {\"her_day_in_words\": \"She has yoga. The yoga is in the morning.\", \"goal\": \"not_said\", \"goal_priorities\": \"not_said\", \"goal_zones\": \"not_said\", \"intent\": [], \"wishes\": \"not_said\", \"refusals\": \"not_said\", \"jewelry\": \"not_said\", \"makeup\": \"not_said\", \"palette_scheme\": \"not_said\", \"named_items\": [], \"day\": {\"occasion\": {\"value\": \"sport\", \"source\": \"її_слова\"}, \"role\": \"unknown\", \"month\": \"unknown\", \"weekday\": \"unknown\", \"weather_band\": {\"value\": \"frost\", \"source\": \"дата\"}, \"wind_band\": \"unknown\", \"precipitation\": \"unknown\", \"movement\": {\"value\": \"sport\", \"source\": \"вивела\"}, \"walk_min\": \"unknown\", \"surface\": \"unknown\", \"duration_hours\": \"unknown\", \"season\": {\"value\": \"winter\", \"source\": \"дата\"}, \"light\": {\"value\": \"daylight\", \"source\": \"код\", \"from\": [\"stages.part_of_day\"]}, \"salt\": \"unknown\", \"dress_code\": \"unknown\", \"weather_band_range\": \"-8 to below 2 C\", \"stages\": [{\"place\": \"sport\", \"outdoors\": \"unknown\", \"part_of_day\": \"morning\", \"source\": \"її_слова\", \"occasion\": \"sport\", \"stage\": 0, \"formality_range\": \"home\"}], \"place\": \"sport\", \"unknown\": [\"role\", \"month\", \"weekday\", \"wind_band\", \"precipitation\", \"walk_min\", \"surface\", \"duration_hours\", \"salt\", \"dress_code\"]}}}"
+     }
+    ]
+   }
+  ],
+  "temperature": 1
+ },
+ "відповідь": {
+  "status": 200,
+  "contentType": "application/json",
+  "headers": {
+   "x-model": "claude:sonnet"
+  },
+  "body": "{\"content\":[{\"type\":\"text\",\"text\":\"Sports bra: soft racerback with medium support, cropped, deep plum (#5B2A4E), recycled nylon-elastane jersey\\nYoga top: close-fitting long-sleeve crew neck with thumbholes, hip length, dusty rose (#B8838A), stretch modal blend\\nLeggings: high-rise with a wide flat waistband, full length, deep plum (#5B2A4E), matte brushed nylon-elastane\\nWarm pants: relaxed pull-on joggers with cuffed ankles, worn over the leggings for the trip, full length, charcoal (#3A3A3D), cotton fleece\\nMid layer: loose zip-front hoodie, hip length, oatmeal (#D8CCB8), brushed cotton fleece\\nOuter layer: hooded puffer coat with a two-way zip, knee length, charcoal (#3A3A3D), water-resistant nylon with down or synthetic fill\\nShoes: insulated slip-on winter boots with a grippy sole, ankle height, black (#1C1C1C), water-resistant nylon and rubber\\nSocks: warm crew socks, mid-calf, oatmeal (#D8CCB8), merino wool blend\\nHat: ribbed beanie with a turned-up cuff, close fit, dusty rose (#B8838A), merino wool\\nScarf: soft wrap scarf, medium length, oatmeal (#D8CCB8), wool blend\\nGloves: knit gloves with touchscreen tips, wrist length, charcoal (#3A3A3D), fleece-lined wool\\nBag: roomy tote with outside straps for a yoga mat, medium size, black (#1C1C1C), water-resistant canvas\\n\\nThe close, stretchy base moves with you and stays in place through bends and inversions. The warm layers and boots protect you on a frosty morning and come off quickly when you arrive. Plum and dusty rose give the practice set a soft, pulled-together feel, while oatmeal and charcoal keep the winter layers calm and easy to combine.\"}],\"usage\":{\"input_tokens\":2106,\"output_tokens\":858},\"stop_reason\":\"end_turn\"}",
+  "секунд": 6.82
+ }
+}
