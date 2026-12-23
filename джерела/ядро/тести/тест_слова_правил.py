@@ -62,6 +62,11 @@ class СловаПравил(unittest.TestCase):
             self.assertEqual(запит._рядок(1, верх, {"за": None}, лід)["notes"], [])
             self.assertEqual(запит._рядок(1, взуття, {"за": None}, replace(self.мороз, лід=False))["notes"], [])
 
+    def _англійське_й_коротке(self, код, текст):
+        with self.subTest(код, текст=текст):
+            self.assertTrue(текст.isascii() and текст.endswith("."), текст)
+            self.assertLessEqual(len(текст), 260)
+
     def test_кожне_слово_корпусу(self):
         """Правило названо раз, речення — англійське й коротке: запит складання вже на межі вікна."""
         from ядро.знання import ПРАВИЛА
@@ -69,11 +74,19 @@ class СловаПравил(unittest.TestCase):
         коди = [с.код for с in слова_правил.СЛОВА]
         self.assertEqual(sorted(коди), sorted(set(коди)))
         самі = {код for код, п in ПРАВИЛА.items() if "опис" in п and not п.get("не_передавати")}
-        self.assertFalse(самі.intersection(коди), "те саме правило має слова ще й у дані/правила.json")
+        # K-PAL-04 вже має слово, а рядок чекліста прибере #5652; доти текст в обох місцях той самий.
+        перехідні = {"K-PAL-04"}
         for с in слова_правил.СЛОВА:
+            if с.код in перехідні & самі:
+                self.assertEqual(с.текст, ПРАВИЛА[с.код]["опис"])
+        self.assertFalse(самі.intersection(коди) - перехідні, "те саме правило має слова ще й у дані/правила.json")
+        for с in слова_правил.СЛОВА:
+            for день in (self.мороз, self.кафе) if callable(с.текст) else ():
+                if с.коли(день, ()):
+                    self._англійське_й_коротке(с.код, с.мовити(день))
             with self.subTest(с.код):
-                self.assertTrue(с.текст.isascii() and с.текст.endswith("."), с.текст)
-                self.assertLessEqual(len(с.текст), 260)
+                if not callable(с.текст):
+                    self._англійське_й_коротке(с.код, с.текст)
                 self.assertTrue(set(с.запити) <= {"складання", "ремонт", "вибір", "опис", "відбір", "розмова"})
                 self.assertIsInstance(с.коли(self.мороз, ()), bool)
         for п in слова_правил.ПОЗНАЧКИ:
