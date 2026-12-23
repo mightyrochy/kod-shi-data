@@ -103,7 +103,7 @@ async function міст(r){
 }
 
 (async () => {
-  const контекст = await chromium.launchPersistentContext(ПРОФІЛЬ, {headless: true, executablePath: '/opt/pw-browsers/chromium',
+  const контекст = await chromium.launchPersistentContext(ПРОФІЛЬ, {headless: true, executablePath: '/opt/pw-browsers/chromium', args: ['--disable-breakpad'],
     proxy: process.env.HTTPS_PROXY ? {server: process.env.HTTPS_PROXY, bypass: 'localhost,127.0.0.1'} : undefined,
     ignoreHTTPSErrors: true, viewport: {width: 390, height: 844}, deviceScaleFactor: 2, isMobile: true, hasTouch: true,
     locale: 'uk-UA', timezoneId: 'Europe/Kyiv', acceptDownloads: true});
@@ -146,9 +146,16 @@ async function міст(r){
   const xy = async (x, y, що) => { журнал({торкнула: що || [x, y]}); await стор.touchscreen.tap(x, y); await спати(700); };
   const пиши = async (вибір, текст) => { журнал({написала: текст}); const л = (typeof вибір === 'string' ? стор.locator(вибір) : вибір).filter({visible: true}).first(); await л.tap(); await л.fill(текст); await спати(300); };
   const фото = async (вибір, файл) => { журнал({фото: Array.isArray(файл) ? файл.map(х => path.basename(х)) : path.basename(файл)}); await стор.locator(вибір).first().setInputFiles(файл); await спати(700); };
-  /* Гортання пальцем: свайп через CDP, щоб гортався той блок, що під пальцем. */
+  /* Гортання пальцем — справжні дотики через CDP: гортається той блок, що під пальцем (synthesizeScrollGesture тут мовчить). */
   const cdp = await контекст.newCDPSession(стор);
-  const гортай = async (dy, x = 195, y = 450, dx = 0) => { await cdp.send('Input.synthesizeScrollGesture', {x, y, xDistance: -dx, yDistance: -dy, speed: 2500, gestureSourceType: 'touch'}); await спати(400); };
+  const гортай = async (dy, x = 195, y = dy > 0 ? 600 : 250, dx = 0) => {
+    for (let лишилось = Math.max(Math.abs(dy), Math.abs(dx)), знак = Math.sign(dy || dx); лишилось > 0;) {
+      const хід = Math.min(лишилось, 340); лишилось -= хід;
+      await cdp.send('Input.dispatchTouchEvent', {type: 'touchStart', touchPoints: [{x, y}]});
+      for (let к = 20; к <= хід; к += 20) { await cdp.send('Input.dispatchTouchEvent', {type: 'touchMove', touchPoints: [dx ? {x: x - знак * к, y} : {x, y: y - знак * к}]}); await спати(16); }
+      await спати(120); await cdp.send('Input.dispatchTouchEvent', {type: 'touchEnd', touchPoints: []}); await спати(450);
+    }
+  };
   const ходи = {стор, т, xy, пиши, фото, з, екран, гортай, чекай, спати, журнал, уПольоті: () => уПольоті, контекст};
   const т0 = Date.now();
   журнал({відкрила: 'застосунок', годинник: ГОДИННИК});
