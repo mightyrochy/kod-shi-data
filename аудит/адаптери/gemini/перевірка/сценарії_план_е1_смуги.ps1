@@ -29,7 +29,7 @@ try {
         $script:StateDir = Join-Path $case 'state'; $script:SlotDir = Join-Path $case 'slots'
         foreach ($d in @($case, $script:StateDir, $script:SlotDir, $OutDir, $OutboxDir, "$case/runs")) { [void][IO.Directory]::CreateDirectory($d) }
         $script:Limits = @{slots = @{codex = 4; agy = 4; claude = 4}; claude_laptop = @()}
-        $model = $(if ($lane -eq 'claude') { 'cc-claude-sonnet-5-5-medium' } else { 'gemini-3.8-flash-high' })
+        $model = $(if ($lane -eq 'claude') { 'cc-claude-sonnet-5-6-medium' } else { 'gemini-3.8-flash-high' })
         $script:Lines = New-Object Collections.ArrayList
         $script:Models = 0
         $script:PlanError = 'AUTO_PAGES'

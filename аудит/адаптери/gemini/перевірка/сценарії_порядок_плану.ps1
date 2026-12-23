@@ -91,7 +91,7 @@ try {
         # `аудит/ПЕРЕВІРКА.md`, розділ 3: першу сцену плану — окремою позначкою (`s1`), решту — наступною спробою того
         # самого наряду без `s1`, без повтору першої. ДО: умови `s1` не було, план ішов усіма сценами одразу.
         $slug = 'автоживий-' + $build
-        $marker = { param($Cond) ConvertTo-Marker ("refs/remotes/origin/gemini-queue/$slug/cc-claude-sonnet-5-5-medium/1/$Cond`t$build`t1") }
+        $marker = { param($Cond) ConvertTo-Marker ("refs/remotes/origin/gemini-queue/$slug/cc-claude-sonnet-5-6-medium/1/$Cond`t$build`t1") }
         Check '3 позначка gpu-p1-s1 — за форматом, gpu-s2 і s1-s1 — ні' ((& $marker 'gpu-p1-s1').Valid -and (& $marker 'gpu-p1-s1').Gpu -and
             -not (& $marker 'gpu-s2').Valid -and -not (& $marker 's1-s1').Valid)
         $json = { param($Text) ConvertFrom-Json ([regex]::Match($Text, '(?m)^ПЛАН ЖИВОГО — ДАНІ \(JSON\):\r?\n(\{.*\})\r?$').Groups[1].Value) }
@@ -156,7 +156,7 @@ try {
     Scenario '5 s1 поза смугою Claude' {
         # Відмова до старту тим самим шляхом, що NOT_ON_MAIN і NO_TASK_FILE: код у стані запуску, причина — у RunCodes.
         Check '5 s1 у смузі agy чи Codex — S1_NOT_CLAUDE; у cc-… і без s1 — без відмови' ((Get-CondLaneRefusal 'gpu-p1-s1' 'gemini-3.8-flash-high') -ceq 'S1_NOT_CLAUDE' -and
-            (Get-CondLaneRefusal 's1' 'gpt-5.5-codex') -ceq 'S1_NOT_CLAUDE' -and (Get-CondLaneRefusal 'gpu-p1-s1' 'cc-claude-sonnet-5-5-medium') -ceq '' -and
+            (Get-CondLaneRefusal 's1' 'gpt-5.5-codex') -ceq 'S1_NOT_CLAUDE' -and (Get-CondLaneRefusal 'gpu-p1-s1' 'cc-claude-sonnet-5-6-medium') -ceq '' -and
             (Get-CondLaneRefusal 'gpu-p1' 'gemini-3.8-flash-high') -ceq '')
         $runText = [IO.File]::ReadAllText((Join-Path $SourceDir 'gemini_run.ps1'), $utf)
         Check '5 gemini_run відмовляє до старту (після NO_TASK_FILE, до читання наряду), причина й код — у RunCodes і CauseOfCode' (

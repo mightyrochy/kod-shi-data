@@ -11,7 +11,7 @@
 H=$(cd "$(dirname "$0")" && pwd); . "$H/середовище.sh"; PW="${PWSH:-pwsh}"; SRC="${SRC:-$(cd "$H/.." && pwd)}"
 MODE="${LANES_MODE:-pislia}"; HOLD="${FAKE_HOLD:-8}"; BAD=0
 export GIT_AUTHOR_NAME=t GIT_AUTHOR_EMAIL=t@x GIT_COMMITTER_NAME=t GIT_COMMITTER_EMAIL=t@x
-CX=gpt-6.1-sol-high; AG=gemini-3.8-flash-high; AQ=gemini-4-argon-high; CC=cc-claude-sonnet-5-5-medium
+CX=gpt-6.1-sol-high; AG=gemini-3.8-flash-high; AQ=gemini-4-argon-high; CC=cc-claude-sonnet-5-6-medium
 chk() { if eval "$2"; then echo "  ✓ $1"; else echo "  ✗ $1"; BAD=1; fi; }
 setup() { W="${TMPDIR:-/tmp}/smuhy/$1"; rm -rf "$W"; mkdir -p "$W"/{fake,gr,gout,cr,cout,pub,gh,lanes}
   git init -q --bare "$W/origin.git"; git clone -q "$W/origin.git" "$W/seed" 2>/dev/null

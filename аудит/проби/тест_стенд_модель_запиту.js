@@ -248,18 +248,18 @@ exports.chromium = {
   console.log('✔ MODEL+MODEL_MOVA: розмова ядра (qwen) → Qwen, мовний шар (mamaylm) → MamayLM, стилістка (qwen) → Qwen');
 
   /* 2. Без MODEL, лише MODEL_MOVA: у LM Studio йде лише запит, який продукт адресує MODEL_MOVA;
-        запит розмови ядра з іншою моделлю (claude-sonnet-5-5) лишається в заглушці, а не їде на MamayLM. */
+        запит розмови ядра з іншою моделлю (claude-sonnet-5-6) лишається в заглушці, а не їде на MamayLM. */
   const об2 = await прогнатиСтенд(
     {MODEL_MOVA: MAMAY},
-    [запитРозмовиЯдра('claude-sonnet-5-5'), запитМовногоШару(MAMAY)],
+    [запитРозмовиЯдра('claude-sonnet-5-6'), запитМовногоШару(MAMAY)],
   );
   assert.equal(об2.прийняті.length, 1,
     `без MODEL на сервер моделі мав піти лише запит MODEL_MOVA, а пішло ${об2.прийняті.length}`);
   assert.equal(об2.відповіді[0].headers['x-model'], 'stub-rv6',
-    `без MODEL розмова ядра з model=claude-sonnet-5-5 мала йти в заглушку, а x-model=${об2.відповіді[0].headers['x-model']}`);
+    `без MODEL розмова ядра з model=claude-sonnet-5-6 мала йти в заглушку, а x-model=${об2.відповіді[0].headers['x-model']}`);
   assert.equal(об2.прийняті[0].model, MAMAY);
   assert.equal(об2.відповіді[1].headers['x-model'], MAMAY);
-  console.log('✔ лише MODEL_MOVA: розмова ядра (claude-sonnet-5-5) → заглушка, мовний шар (mamaylm) → MamayLM');
+  console.log('✔ лише MODEL_MOVA: розмова ядра (claude-sonnet-5-6) → заглушка, мовний шар (mamaylm) → MamayLM');
 
   /* 3. MODEL_MOVA=нема: запит із тілом qwen іде на основну модель, не на вимкнений шар. */
   const об3 = await прогнатиСтенд(
