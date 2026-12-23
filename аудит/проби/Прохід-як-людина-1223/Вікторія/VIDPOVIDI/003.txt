@@ -1,0 +1,759 @@
+── ЗАПИТ (50172 симв., фото 0) ──
+An app that puts outfits together knows an item only by your answers. Read the whole description of the item, then answer each question with the code that is true of this item. "one": the single closest code. "one or two": the same, but when the truth lies between two neighbouring codes, or the description leaves both open, a list of the two. "any": a list of all the codes that are true, in brackets even when there is one.
+
+Judge by the meaning of the code and by everything the description says. If the item has no such thing at all (the sleeve of a skirt, the pattern of a plain item), answer 0. If the item has it but none of the codes is true of it, answer with a few words of your own instead of a code. If the description gives nothing to judge by, answer null.
+
+Answer about the item described, not about what it is worn with. Several garments sold together as a set get one object each. One garment shown in several colours, or made of several parts or colours, is one object: take the colour the description names first.
+
+place (one) — What is the item, by where it is worn?
+  top = top garment (t-shirt, top, blouse, shirt, pullover, bodysuit)
+  bottom = bottom garment (trousers, skirt, shorts)
+  dress = dress or jumpsuit
+  outerwear = outer layer (jacket, coat, cardigan, vest)
+  shoes = footwear
+  bag = bag
+  headwear = headwear
+  scarf = scarf or shawl
+  belt = belt
+  earrings = earrings
+  collar_necklace = necklace
+  bracelet = bracelet
+  ring = ring
+  brooch = brooch
+  hair_accessory = hair accessory
+  gloves = gloves or mittens
+  other = other accessory
+kind (one) — What exactly is it? A code listed under its place.
+  [top]
+  t_shirt = knit jersey, no full-length opening, has sleeves; vs pullover: thin fabric, no ribbed hem; vs top: has sleeves
+  top = sleeveless or on straps, hem no lower than the hips; vs t_shirt: no sleeve; vs dress: shorter
+  blouse = woven fabric, without the pair "full-length button placket + shirt collar"; vs shirt: that pair is missing
+  shirt = woven, full-length button placket and a shirt collar or band collar; vs jacket: thin fabric, no lapels
+  pullover = knitted or dense jersey with cuffs or ribbed hem, front closed (sweater, jumper, sweatshirt, hoodie, turtleneck are nicknames); vs cardigan: solid front
+  bodysuit = closed bottom with a crotch fastening; vs top: closed bottom
+  [bottom]
+  trousers = two legs, hem below the knee; vs shorts: length
+  shorts = two legs, hem at the knee or above; vs skirt: has legs (skort is shorts)
+  skirt = one tube with no legs
+  [dress]
+  dress = one piece from shoulders or bust down, no legs, hem below the hips; vs top: length; vs jumpsuit: no legs
+  jumpsuit = one piece from the shoulders with legs
+  [outerwear]
+  jacket = tailored from woven fabric, sleeves, shaped shoulder, lapels or lining, hem no lower than mid-thigh; vs outer_jacket: no zip or snaps as main closure, no padding; vs coat: length
+  cardigan = knitted or jersey with an open or opening front edge; vs pullover: open front; vs jacket: knitted fabric
+  vest = sleeveless, open or opening front, worn over; vs top: dense tailored fabric or open front
+  coat = outerwear, hem below mid-thigh; vs outer_jacket and jacket: length
+  outer_jacket = outerwear with hem down to mid-thigh, main closure zip or snaps, or leather, trench-type or quilted fabric; vs jacket: these features
+  cape = covers shoulders and arms without a regular sleeve (poncho, cape); vs vest: shoulders covered
+  kimono = light open front with no closure, kimono sleeve cut in one; vs cardigan: woven fabric; vs jacket: no shaped shoulder
+  [shoes]
+  shoes = closed toe and heel, the upper ends below the ankle bone and leaves it bare (an ankle strap is not the upper), no overlay on the instep; vs loafers: low cut upper; vs ankle_boots: an upper that reaches the ankle bone is ankle_boots (boots above the low calf)
+  loafers = no fastening, high closed front with a strap or overlay, separate hard sole with a heel, the upper ends below the ankle bone and leaves it bare; vs moccasins: hard sole; vs ankle_boots: an upper that reaches the ankle bone is ankle_boots (boots above the low calf)
+  moccasins = soft upper wraps the foot from below, apron seam around the vamp, no separate heel, the upper ends below the ankle bone and leaves it bare; vs ankle_boots: an upper that reaches the ankle bone is ankle_boots (boots above the low calf), sheepskin ones included
+  lace_ups = laced low shoes: the upper ends below the ankle bone and leaves it bare, classic hard sole (oxfords, derbies, brogues); vs ankle_boots: a laced upper that reaches the ankle bone is ankle_boots; vs sneakers: non-sport upper and sole
+  sneakers = sporty upper, thick shaped cushioning sole; vs plimsolls: sole profile
+  plimsolls = flat rubber sole with a rubber foxing, canvas or leather upper
+  sandals = open upper of straps, heel held by a strap or counter; vs flip_flops: heel held
+  mules = closed or half-closed toe, no back, thin sole, the upper ends below the ankle bone (an ankle strap is not the upper); vs clogs: thin sole; vs flip_flops: closed toe; vs ankle_boots: an upper that reaches the ankle bone is ankle_boots (boots above the low calf)
+  clogs = no back, closed bulky toe, thick rigid sole, the upper ends below the ankle bone; vs ankle_boots: an upper that reaches the ankle bone is ankle_boots (boots above the low calf)
+  flip_flops = open toe, no back, held by a strap or toe post (thongs are a nickname)
+  ankle_boots = the upper reaches or covers the ankle bone, shaft no higher than the low calf, with laces, a zip, elastic or no fastening; vs lace_ups and other shoes: they leave the ankle bone bare; vs sneakers: a sporty upper and cushioning sole stay sneakers at any height; vs boots: height
+  boots = shaft above the low calf
+  [bag]
+  bag = has a handle or strap; vs clutch: has a handle or fixed strap
+  clutch = no handle or fixed strap, carried in the hand (a detachable chain does not change the kind)
+  backpack = two shoulder straps for the back
+  belt_bag = strap at the waist or across the chest, small
+  [headwear]
+  beanie = soft, hugs the head, no brim or peak
+  beret = soft flat round top wider than the band, no brim; vs beanie: flat wider top
+  hat = crown and a brim all round; vs bucket_hat: holds its shape
+  bucket_hat = soft fabric crown with a downturned brim; vs hat: soft, no shape
+  cap = crown and a peak at the front only
+  headband = band around the head, top open (a bow, scrunchie or barrette that holds hair is not a headband)
+  turban = fabric draped or wrapped, covers the top of the head
+  balaclava = covers head and neck with an opening for the face
+  [scarf]
+  scarf = strip, length three or more times the width
+  kerchief = square or near: sides differ less than twofold
+  triangle_scarf = triangle
+  snood = closed loop
+  tie = narrow strip knotted under a collar
+  detachable_collar = a collar without a garment, fastened at the neck
+  [belt]
+  belt = strip of leather or fabric with a buckle or fastening, no wider than 8 cm
+  chain_belt = metal links
+  corset_belt = wider than 8 cm, hugs the waist, lacing or several fastenings
+  tie_belt = fabric ribbon with no buckle, tied
+  [earrings]
+  studs = sit on the lobe, nothing hangs below it
+  hoops = closed or near-closed circle or arc through the lobe
+  drops = an element hangs below the lobe
+  cuff_earring = wraps the edge or cartilage of the ear
+  [collar_necklace]
+  chain = chain without a pendant or with an element smaller than a button; for spaced beads, the visible chain takes up at least as much length as the beads
+  pendant = chain or cord with one noticeable pendant
+  beads = strung beads, pearls or stones; for spaced beads on a chain, beads take up more length than the exposed chain
+  collar = rigid hoop or solid plates around the neck
+  [bracelet]
+  chain = links
+  beads = strung beads
+  bangle = hoop or cuff, does not bend
+  cord = cord or leather strip
+  [ring]
+  ring = band on a finger
+  [brooch]
+  brooch = pinned to clothing, any shape (a flower, rose or bow on a pin is a brooch)
+  [hair_accessory]
+  hair_clip = clamps a strand or holds a bow or other trimming on a clip (snap clip, claw, barrette, clip pin); a hair bow on a barrette or clip is a hair_clip
+  hairband = arc over the head
+  hair_tie = elastic loop, plain or with a bow, tails or other trimming (scrunchie is a nickname)
+  hairpin = single hairpin for an updo
+  hair_comb = teeth go into the hair
+  [gloves]
+  gloves = on the hands
+  [other]
+  tights = from foot to waist
+  socks = from foot to calf or knee
+  glasses = on the face
+  watch = on the wrist with a dial
+  swimsuit = for water
+  underwear = worn next to the skin
+  pocket_square = a small folded cloth for the breast pocket of a jacket
+colours (any) — What colours is the item, the largest first? Not the lining or anything else hidden when it is worn. A list of {"name": code, "share": part of the visible surface from 0 to 1, "on": "body" | "pattern" | "trim" | "belt" | "handle" | "metal", "at_neck": true for the colour that lies next to the face, at the neck or collar; false for the others; null if the description does not say}. A collar or panel of another colour is "body"; "trim" is only narrow edging, piping and stitching; "belt" and "handle" are the item's own belt and a bag's handle or strap.
+  black = jet, ink, near-black
+  washed black = faded or grey-cast black, black denim gone grey
+  charcoal = dark grey, graphite, anthracite
+  mid grey = medium grey, heather grey, plain grey with no depth named, steel
+  light grey = pale grey, silver-grey, dove
+  blue-grey = slate, grey-blue
+  white = pure white, bright white, optic white, snow
+  off-white = milky, milk white, pearl white, cream-white, chalk
+  cream = ivory, ecru, soft cream, vanilla, champagne-cream
+  light beige = pale beige, oatmeal, light sand, nude-cream, champagne
+  beige = beige with no depth named, sand, stone, nude beige
+  dark beige = deep beige, beige-brown, dark sand
+  greige = grey-beige, light taupe, mushroom
+  taupe = grey-brown, warm taupe
+  dark taupe = deep grey-brown
+  camel = tan, light caramel, camel-beige
+  caramel = cognac, tan-brown, amber brown
+  mocha = latte, cappuccino, milk chocolate, light or soft brown, cocoa
+  brown = mid brown, medium brown, walnut, plain brown with no depth named
+  reddish brown = mahogany, chestnut, red-brown
+  chocolate = dark brown, deep brown, dark chocolate
+  espresso = very dark brown, black-brown
+  rust = brick, terracotta, copper, burnt orange-brown
+  burnt orange = dark orange
+  orange = tangerine, bright orange
+  peach = apricot, light orange-pink
+  coral = salmon, orange-pink
+  yellow = bright yellow, sunflower
+  pale yellow = butter, lemon sorbet, pastel yellow
+  lemon = clear light yellow, lemon yellow
+  neon yellow = acid yellow, fluorescent yellow
+  mustard = ochre, dark yellow
+  gold = gold tone, golden metal
+  rose gold = rose-gold tone, pinkish gold metal
+  silver = silver tone, steel or chrome metal
+  bright red = red, scarlet, vivid red, plain red with no depth named
+  orange-red = coral-red, tomato, red with orange in it
+  deep red = dark red, crimson, cherry
+  burgundy = wine, bordeaux, oxblood, marsala, maroon
+  raspberry = deep pink-red, berry
+  fuchsia = magenta, cyclamen, purple-pink
+  hot pink = bright pink, vivid pink, neon pink
+  pink = mid pink, bubblegum, candy pink, plain pink with no depth named
+  pale pink = light pink, baby pink, soft pink, blush
+  powder pink = nude pink, pink-beige, powder
+  dusty rose = dusty pink, muted pink, old rose
+  mauve = dusty purple-pink, grey-pink
+  lilac = lavender, light purple
+  purple = violet, bright purple
+  plum = aubergine, dark purple, eggplant
+  ice blue = very pale blue, blue-white
+  light blue = sky blue, baby blue, powder blue, pastel blue
+  periwinkle = cornflower, lavender blue
+  blue = mid blue, plain blue with no depth named
+  cobalt = royal blue, electric blue, vivid blue
+  dusty blue = steel blue, muted blue, grey-toned blue
+  light denim = light blue denim, pale wash
+  mid denim = mid blue denim, medium indigo wash
+  dark denim = dark indigo, raw denim
+  navy = dark blue, midnight, deep navy
+  teal = petrol, dark blue-green
+  turquoise = bright blue-green, bright turquoise
+  aqua = pale aqua, light turquoise, pale blue-green
+  mint = pale mint, light aqua-green
+  sage = grey-green, muted green, pistachio grey
+  olive = olive green, moss
+  khaki = light olive, khaki-beige, military green-brown
+  dark olive = deep olive, dark khaki
+  lime = yellow-green, pistachio, bright light green
+  green = mid green, grass, plain green with no depth named
+  bright green = kelly green, vivid or saturated green, neon green
+  emerald = jewel green, deep bright green
+  dark green = forest, bottle green, pine
+neckline_shape (one) — What line does the neckline make? With both shoulders bare and sleeves on the arms it is off_shoulder, even when the edge is straight. An upper that closes around the neck and is cut away to the armpits, leaving the shoulders bare, is halter, even when its edge is round or it has a high collar.
+  collar = the collar defines the neckline
+  round = an arc
+  v = a sharp angle
+  u = a deep arc with straight sides
+  square = right angles
+  boat = wide and shallow from shoulder to shoulder
+  sweetheart = two arcs over the bust
+  halter = straps or the front itself close around the neck, cut away so that both shoulders are bare
+  one_shoulder = one shoulder bare
+  off_shoulder = both shoulders bare, edge below the shoulders
+  draped = soft folds on the bust
+  straight = a straight horizontal top edge
+neckline_depth (one or two) — How low does the front neckline go, at its lowest point? A straight or square edge at the level of the armpits is collarbone and bust. On a jacket or coat, the point where the closed fronts meet.
+  neck = on the neck, snug or at its base; above the collarbones
+  collarbone = on the collarbones and the notch between them; above the bust line
+  bust = on the fullest line of the bust; above the fold under the bust
+  underbust = on the fold under the bust; above the waist
+  waist = narrowest part of the torso above the navel; above the hip bones
+collar (one) — What collar or lapels go around the neckline? A polo collar is shirt_collar.
+  none = neckline with no collar
+  band = upright band or stand collar covering at most half the height of the neck
+  turtleneck = upright collar covering more than half the height of the neck, folded or not, including a funnel collar
+  shirt_collar = lies on the shoulders, shirt type
+  peter_pan = flat collar with rounded ends
+  lapels = visible notch between collar and lapel
+  shawl = one-piece lapel with no notch
+  open_collar = open turn-down collar without a lapel notch (including a camp collar)
+  pussy_bow = ties in a bow
+  cowl = wide tube around the neck
+  sailor = square flap at the back
+sleeve_length (one) — Where does the sleeve end? With nothing over the shoulders it is strapless. The sleeve of an ordinary T-shirt is above_elbow; shoulder is for cap and flutter sleeves.
+  strapless = nothing goes over the shoulders or arms: a bandeau, a tube top, a corset with no straps
+  straps = thin shoulder straps
+  sleeveless = armhole edge at or above the shoulder joint, no fabric hangs over the arm
+  shoulder = fabric hangs over the arm, ending at or above mid upper arm (including a cap or cut-on flutter sleeve)
+  above_elbow = between mid upper arm and elbow
+  elbow = at the elbow, within half a palm of it
+  below_elbow = three-quarter: between elbow and wrist, more than a palm above the wrist
+  wrist = at the wrist or within a palm above it
+  hand = covers part of the hand (extra long)
+sleeve_shape (one) — What is the outline of the sleeve? A full sleeve gathered into a cuff is lantern.
+  slim = hugs the arm
+  straight = even width, less than one and a half arm widths from elbow to cuff
+  wide = at least one and a half arm widths from elbow to cuff
+  flared = widens downwards
+  lantern = volume gathered at the cuff
+  puff = volume at the shoulder
+  flutter = short flared piece over the shoulder
+  batwing = deep armhole to the waist
+armhole (one) — How does the sleeve join the body?
+  set_in = seam on the shoulder joint
+  dropped = seam below the shoulder joint, on the arm
+  raglan = seam runs diagonally from underarm to neckline
+  kimono = sleeve cut in one with the body, no shoulder seam
+shoulder_position (one) — Where does the shoulder seam sit by design? A garment that leaves the shoulders bare has no_seam.
+  at_shoulder = at the natural shoulder point
+  dropped = beyond the shoulder point down the arm
+  other = explicit different position, e.g. moved inward
+  no_seam = explicitly no conventional shoulder seam
+  different_sides = the left and right seams occupy different positions
+length (one or two) — Where does the lower edge of the item end on the body? A cropped top is underbust and waist unless the description says exactly where it ends. A mini skirt, mini dress or short shorts end at mid_thigh.
+  underbust = on the fold under the bust; above the waist
+  waist = narrowest part of the torso above the navel; above the hip bones
+  high_hip = on the hip bones, where a jeans waistband sits; above the fullest line of the seat
+  hip = on the fullest line of the seat; above mid-thigh
+  mid_thigh = halfway between crotch and kneecap; two palms or more above the knee
+  above_knee = about a palm above the kneecap; below mid-thigh
+  knee = on the kneecap, within half a palm of it
+  below_knee = about a palm below the kneecap; above the widest part of the calf
+  mid_calf = on the widest part of the calf
+  low_calf = where the calf narrows, a palm above the ankle bone
+  ankle = on the ankle bone; above the instep
+  foot = below the ankle bone, on the instep (footwear that leaves the ankle bare)
+  floor = touches the floor or covers the foot (clothing)
+silhouette (one) — What is the outline of the item?
+  straight = side lines nearly parallel; the waist is not visibly narrower than both bust and hips, and the hem is not clearly wider than the hips
+  fitted = the waist is visibly narrower than both bust and hips
+  a_line = hem evenly wider than hips, with at most two or three soft waves
+  flared = widens downwards, with waves all around the hem
+  full = volume from the waist by gathers, pleats or tulle
+  cocoon = widest in the middle, hem narrowed
+  tapered = narrows downwards
+  mermaid = narrow to the knee, sharp flare below
+  wide = wide all the way down, not narrowing; vs flared: no widening towards the hem
+fit (one) — How much room is there between the item and the body?
+  tight = snug on the body, outline visible, fabric stretched
+  regular = follows the body without strain (fitted), shoulder seam on the shoulder
+  relaxed = noticeable ease, folds from movement
+  oversized = clearly bigger than the body, shoulder seam below the shoulder, extra length and width
+waistline (one) — Where does the cut of the item mark the waist? A belt or gathers at the waist mark it as natural, a peplum or flounce that starts at the hips as dropped.
+  empire = under the bust
+  natural = at the natural waist
+  dropped = at the hips
+  none = no waist seam, belt, drawstring or elastic, even if fitted
+rise (one) — Where does the top edge of a bottom sit?
+  high = at the waist or above
+  mid = between the waist and the hip bones
+  low = on the hip bones or below
+front_closure (one) — How do the front edges of a top or an outer layer meet? A coat that a belt holds shut is wrap, not open.
+  closed = front with no opening
+  single_breasted = one row of fastening down the front, centred or asymmetric: buttons, zip or snaps
+  double_breasted = edges overlap, two rows of buttons
+  wrap = one panel overlaps deeply, held by a belt or tie; vs double_breasted: no two rows
+  open = edges do not meet, no fastening
+fastening (any) — What does the item fasten with, and where? An elastic waistband is a detail, not a fastening; elastic_gores are the inserts of a shoe. A short placket at the neck is neckline. A list of {"means": code, "where": code}.
+  buttons = button through a buttonhole
+  zip = teeth with a slider
+  snaps = two halves click; vs buttons: no buttonhole
+  hooks = metal hook into a loop or bar
+  laces = cord through eyelets or loops
+  ties = two fabric ends tied; vs laces: no eyelets
+  buckle = frame with a prong or catch
+  velcro = two strips of hook-and-loop tape
+  magnet = hidden magnet; named by the shop or a magnetic snap is visible
+  lobster_clasp = clasp with a spring catch
+  twist_lock = lock that turns
+  elastic_gores = elastic inserts instead of a fastening
+  post_back = earring held by a post through the lobe with a back
+  hook_wire = hook through the lobe with no back
+  lever_back = hinged lever catch of an earring
+  clip_on = holds the ear by a clip, no piercing
+  toggle = bar through a ring
+  clip_catch = hair clip with a latch
+  claw_clip = spring-toothed hair claw
+  drawstring = a cord drawn through a casing
+  pin = a fastening pin
+  tab = a fastening tab
+  clasp = a clasp of unspecified type
+  hinge = hinged fastening
+  belt = a belt acting as the closure
+  where: neckline, shoulders, sleeves, cuffs, front, bust, back, waist, side, hem, all_over, pockets, toe, heel, shaft, handle, flap, band, ends, centre, ankle, top, vamp, hood, collar, straps, edge, instep, hip
+hood (one) — Is there a hood, and does it come off?
+  none = no hood
+  yes = sewn on
+  detachable = on a zip or snaps — said or seen
+extras_what (any) — What comes with the item or detaches from it, other than a hood? A belt of the same fabric counts.
+  belt = a belt sold with the garment
+  strap = a bag shoulder strap
+  chain = chain handle
+  fur_collar = detachable fur collar
+  pouch = a smaller bag or pouch inside
+  brooch = included
+exposure_back_depth (one or two) — How far down does the back leave the skin bare? A closed back is neck; a bandeau, a corset or another upper with nothing over the shoulders is bust; an item that does not go over the back at all: 0.
+  neck = the back opening ends at the nape or base of the neck
+  collarbone = the back opening ends on the upper back, above the shoulder blades
+  bust = the back opening reaches the shoulder blades, at the height of the bust line
+  underbust = the back opening reaches the bra line, at the height of the fold under the bust
+  waist = the back opening reaches the waist
+  high_hip = the back opening goes below the waist, to the top of the hips
+hold_security (one) — What holds a strapless upper in place, or the foot in the shoe?
+  secure = straps, a closure, a waistband, elastic, a stay or grip, or a closed heel counter hold it in place in normal movement
+  may_slip = only the fit holds it: a strapless upper without stay or grip, an open or backless heel without a strap, a loose band
+stride_room (one) — Does a skirt or dress leave room for a normal step?
+  free = nothing in the length and cut limits a normal step: the hem ends above the knee, or the width, flare, pleats or a slit open for the step
+  restricted = the hem ends below the knee with a narrow, straight line and no slit or pleat that opens: the step is shortened
+shoe_height (one) — Where on the leg does the top edge of the footwear sit? Straps and ties are not the upper: a low shoe with an ankle strap ends at the foot.
+  mid_thigh = halfway between crotch and kneecap; two palms or more above the knee
+  above_knee = about a palm above the kneecap; below mid-thigh
+  knee = on the kneecap, within half a palm of it
+  below_knee = about a palm below the kneecap; above the widest part of the calf
+  mid_calf = on the widest part of the calf
+  low_calf = where the calf narrows, a palm above the ankle bone
+  ankle = on the ankle bone; above the instep
+  foot = below the ankle bone, on the instep (footwear that leaves the ankle bare)
+vamp_depth (one) — How far does the upper open the instep?
+  closed = the upper covers the instep up to the ankle or laces; vs moderate: no instep skin visible
+  moderate = the upper edge crosses the instep, its lower part shows; vs deep: toe bases not visible
+  deep = the upper edge goes down to the toe bases, the gap between them shows; vs moderate: toe bases visible
+  strappy = no solid upper, straps hold the foot; vs deep: no solid toe
+toe_contour (one) — What is the outline of the toe seen from above, open toes included?
+  round = rounded
+  almond = almond-shaped
+  pointed
+  square = square end
+toe_opening (one) — Are the toes bare?
+  open = toes exposed, including peep toe
+  closed = the front covers the toes
+heel_back (one) — What holds the heel of the foot?
+  closed = heel counter
+  strap = strap behind the heel
+  open = nothing holds the heel
+heel_opening (one) — Is the back of the foot bare?
+  open = heel exposed, including a slingback
+  closed = the back covers the heel
+heel_thickness (one) — How thick is the heel where it meets the ground?
+  none = no separate heel: a flat sole or a wedge
+  thin = about 1 cm across or less
+  medium = between thin and thick
+  thick = about as wide as the heel of the foot
+heel_profile (one) — What is the outline of the heel from the side?
+  none = a flat sole, no heel
+  straight = the same width from top to ground
+  tapered = narrows towards the ground
+  flared = widens towards the ground
+  waisted = narrows in the middle and widens again at the ground
+  wedge = one piece with the sole from heel to toe
+heel_cm (one) — How high is the heel in centimetres? A number or [from, to]; 0 for a flat sole. If the description has no number, give the range its words mean: a high heel is [8, 11], a medium one [5, 7], a low one [2, 4].
+sole_thickness (one) — How thick is the sole under the toe?
+  thin = up to 1 cm
+  medium = 1–3 cm
+  thick = over 3 cm (platform)
+tread (one) — What is the bottom of the sole like?
+  smooth = no relief
+  ridged = fine relief, not visible from the side
+  lug = deep lugs visible from the side
+construction (one) — How is the textile made from yarn?
+  woven = interlaced threads. Boucle or teddy face loops are a looped surface on woven fabric unless the shop says it is knitted or rows of knit stitches are visible
+  jersey = smooth looped fabric, loops barely visible up close (jersey, french terry); vs knit: loops not visible from afar
+  knit = visible rows of knit stitches (sweater knit, cables, openwork, crochet)
+  lace = openwork pattern of threads with gaps over the whole fabric; vs mesh: has a pattern
+  mesh = even small holes with no pattern (mesh, tulle)
+  nonwoven = felt, boiled wool, neoprene — no visible threads
+  braided = interlaced strips of leather, raffia or cord
+fabric_type (one) — What fabric is it?
+  plain = fabric is visible without a distinctive named or recognisable type
+  denim = twill with a blue or coloured warp, visible diagonal, fading; vs suiting: diagonal and jeans seams
+  satin = smooth with a strong even sheen on the face; vs silky crepe: mirror-like sheen
+  chiffon = thin semi-sheer light, drapes; vs organza: soft
+  crepe = matte with a fine grainy texture, drapes
+  organza = thin semi-sheer stiffish, holds volume; vs tulle: smooth, not a net
+  tulle = stiff net for volume
+  tweed = woollen with multicoloured flecks and a visible weave
+  boucle = looped yarn on the face
+  corduroy = pile ribs (wales)
+  velvet = dense short pile of a woven fabric with deep sheen; vs velour: woven, not jersey
+  velour = short pile on jersey
+  fleece = fluffy synthetic brushed on both sides
+  french_terry = dense jersey with loops or brushing inside, including three-thread French terry (футер 3-нитка)
+  jersey_fine = thin smooth jersey
+  coating_wool = dense woollen coat fabric
+  raincoat_fabric = dense smooth treated fabric (trench, raincoat)
+  jacquard = pattern made by the weave, not printed
+  suiting = dense smooth fabric of jackets and trousers, holds a crease
+  shirting = thin dense smooth (poplin, batiste, oxford)
+  flannel = soft woven fabric with a brushed face; distinguish it from knitted fleece
+  canvas = firm, closely woven plain cloth, typically heavier than shirting or Oxford cloth
+  softshell = a flexible technical shell fabric, typically with a woven face and a backing
+  membrane = a technical fabric with a membrane layer stated by the shop; shine alone does not show a membrane
+  oxford = Oxford cloth, a woven basket structure with visible groups of yarns; distinguish it from plain shirting
+  twill = twill weave with diagonal ribs
+  taffeta = crisp smooth taffeta
+  batiste = lightweight fine batiste
+  tapestry = tapestry fabric
+  muslin = light muslin
+  bengaline = ribbed bengaline
+  chambray = plain-weave chambray
+  linen = linen fabric named as such, without any inference about fibre percentages
+  voile = fine sheer voile
+  rib_knit = knit with clear vertical ribs (ribbed sweater, rib-knit dress)
+  fine_knit = thin smooth sweater knit with small even stitches
+  chunky_knit = thick knit of heavy yarn with large stitches
+  cable_knit = knit with raised twisted cables
+  waffle_knit = knit with a small square waffle texture
+  quilted_shell = smooth synthetic shell stitched into padded sections (puffer, quilted jacket)
+material (one) — What substance is the main part made of?
+  textile = woven fabric, knit, lace, mesh, felt
+  leather = real leather — said by the shop; cannot be told from faux on a photo
+  faux_leather = eco-leather, PU, leatherette — said by the shop
+  fur = real fur — said by the shop
+  faux_fur = said by the shop
+  shearling = skin with wool inside (sheepskin coat, sheepskin boots); vs fur: wool on the inside, suede or leather face
+  rubber = solid rubber or plastic film (PVC)
+  plastic = hard plastic, acetate, resin
+  metal = the base is metal (jewellery, chains, buckle items)
+  glass = glass or crystal as the base
+  stone = mineral as the base (stone necklace)
+  pearls = pearls as the base (pearl necklace)
+  organic = coral, amber, mother-of-pearl, shell, horn, wood; vs stone: of organic origin
+  straw = straw, raffia, wicker, jute
+  suede = leather with a soft, brushed nap made from the flesh side or a split; distinguish it from sanded outer grain
+  nubuck = leather with a fine nap made by sanding the outer grain surface; distinguish it from suede
+  patent_leather = leather with a smooth, strongly reflective lacquer or patent finish
+surface (one) — What is the relief of its face? Raised embroidery, crinkled cloth and openwork are relief; a fine even knit is smooth.
+  smooth = no relief in a clear photo, including fine twill or melange with no visible relief
+  ribbed = even parallel ribs (rib knit, ribbing, ridged metal such as feather barbs)
+  short_pile = short even pile (suede, nubuck, velvet, velour)
+  fluffy = long fluffy pile (mohair, brushed, fur); vs short_pile: pile uneven and long
+  looped = small loops or curls (boucle, teddy)
+  textured = uneven relief with no strict repeat (crinkled, crepe, fine uneven relief on metal)
+  quilted = stitched seams form puffed sections
+  grained = fine grain on leather or a coating only
+  embossed = pressed-in pattern (reptile, croc)
+  distressed = worn effect: lighter patches on folds and edges, frayed threads (washed denim); vs smooth: wear patches visible
+surface_prominence (one) — How strongly does that relief show?
+  none = smooth surface, no relief
+  subtle = slight relief mainly legible in close view
+  distinct = relief clearly visible without controlling the whole appearance
+  dominant = relief defines how the item reads in the overall view
+shine (one) — How does the surface reflect light?
+  matte = no highlights
+  silky = soft diffused highlight
+  glossy = crisp highlight in a band
+  mirror = reflects surroundings (patent, polished metal, metallic)
+  sparkly = pinpoint sparks (lurex, sequins, rhinestones all over)
+sheerness (one) — Does the body or an underlayer show through the material?
+  opaque = nothing shows through
+  semi_sheer = the body outline or colours beneath show, details do not
+  sheer = details beneath show
+thickness (one) — How thick is the material at folds and edges?
+  thin = small soft folds, paper-thin edge, translucent against light
+  medium = ordinary shirting or suiting, medium folds
+  thick = thick edge, large rounded folds (coat fabric, chunky knit, down)
+knit_gauge (one) — How coarse are the stitches of a knit?
+  coarse = large, plainly visible loops or stitches in a chunky knit
+  fine = small, closely spaced loops or stitches in a fine knit
+structure (one) — Does the item keep its shape without a body?
+  soft = falls under its own weight, follows the support
+  semi_rigid = keeps its overall shape but creases
+  rigid = stands on its own, corners and lines straight
+drape (one) — How does the material hang and fold?
+  fluid = falls in soft flowing folds and follows movement
+  medium = drapes with some body and forms moderate folds
+  crisp = holds defined edges or sharp folds and stands away from the body
+insulation_degree (one) — How much insulation is there? A single layer of cloth, a low shoe or an open shoe with no fur, fleece or padding named has none. For a boot or a padded piece whose inside is not described: null.
+  none = said "no insulation"
+  light = up to ~100 g/m² synthetic, flannel, fleece, thin wool; or the shop says "demi-season", even with down
+  warm = over ~100 g/m², down, fur, shearling, or the shop says "winter"; the shop says "demi-season" — light
+print_motif (any) — What is the pattern made with colour in the fabric itself? Openwork, lace, quilting, studs, rhinestones and sequins are not a pattern. A brand name or words on a cord, label, strap or sole are the detail logo, not a pattern.
+  stripes = lines in one direction; vs check: they do not cross
+  check = lines in two directions cross (tartan, houndstooth, gingham); vs geometric: a grid of lines, not shapes
+  polka_dot = identical round dots at an even step; vs geometric: circles only
+  floral = flowers or petals present; vs botanical: a flower is present
+  botanical = leaves, branches, fruit, feathers without a flower
+  animal_skin = imitates a recognisable fur or skin (leopard, zebra, snake, croc); vs abstract: the animal is named by the shop or easy to recognise
+  animals = whole figures of animals, birds, insects; vs animal_skin: the animal itself is shown
+  geometric = regular shapes (diamonds, triangles, circles of different sizes, waves) repeated; vs abstract: shapes are regular and repeat
+  abstract = irregular blots and strokes with no recognisable object
+  ornament = traditional folk or ethnic pattern (embroidered-shirt motifs, paisley, ikat); vs geometric: a recognisable traditional motif or the shop says so
+  camouflage = blotches in military hues; vs abstract: military palette and blot shape
+  military_issue = an actual uniform pattern — pixel (MM-14, MM-16) or multicam, named by the shop or recognisable; vs camouflage: uniform pattern, not a fashion motif
+  monogram = repeated letters or brand mark as a pattern; vs lettering: no readable text, the mark repeats
+  lettering = a readable word or phrase
+  hearts = hearts as the main motif
+  stars = stars as the main motif
+  bow = a bow as a shape or motif
+  figurative = people, objects, landscapes, scenes; vs animals and plants: other subject
+  ukrainian_ethno = recognisable Ukrainian folk motif; use the evidence of the motif, its technique or shop identification
+print_scale (one or two) — How large is one element of the pattern on the item? A scene or a single picture over the whole item is large.
+  micro = element up to ~1 cm, smaller than a little fingernail; reads as texture, not a picture, at talking distance
+  small = ~1–3 cm, from a shirt button to a large coat button; larger than a little fingernail
+  medium = ~3–8 cm, from a large button to the width of a palm
+  large = wider than a palm, over ~8 cm
+print_geometry (one) — Is it drawn with curves or with angles?
+  curves = curved lines or rounded motifs dominate
+  angles = angular shapes or straight lines dominate
+  mixed = both curved and angular elements are present
+print_contrast (one) — How strongly does it stand out from its ground?
+  tonal = the same colour in another texture or shade, visible only up close
+  moderate = colour difference noticeable but not sharp
+  high = light on dark or vice versa, visible from afar
+print_placement (one) — How much of the item does it cover?
+  all_over = repeat over the whole item
+  border = a band along an edge
+  placed = one or a few separate images in a set place
+  partial = all-over repeat on part of the item only
+print_where (one) — Where on the item is it mainly?
+  neckline = edge of the neck opening or collar
+  shoulders = from the neck to the shoulder seam
+  sleeves = sleeve from shoulder to cuff, cuff excluded
+  cuffs = bottom of the sleeve
+  front = front of the torso below the bust
+  bust = front at bust level
+  back = back side
+  waist = waistband or waist line of the item
+  side = side seams and sides
+  hem = bottom edge of the item
+  all_over = evenly over the whole item; vs separate zones: no zone without it
+  pockets = on pockets or flaps
+  toe = front part of footwear
+  heel = heel counter of footwear
+  shaft = part of a boot above the ankle
+  handle = bag handles or strap
+  flap = bag flap
+  band = band or ribbon of a hat
+  ends = short ends of a scarf or belt
+  centre = main element of jewellery
+  hood = on the hood
+  hip = at the hip
+  thigh = on the thigh
+  details = on individual construction details
+  edge = along an edge or binding
+  sole = on the sole
+  vamp = front of shoe upper
+  bodice = bodice of a garment
+  skirt = skirt section
+  collar
+  straps = on the straps
+details (any) — What details of cut and what decoration does it have, and where? Fastenings, pockets and collars have their own questions. A list of {"what": code, "where": code}.
+  pleats = pressed even pleats; vs gathers: even and pressed
+  gathers = finely gathered fabric
+  draping = loose diagonal folds fixed at one point
+  ruffles = sewn-on wavy strips of fabric (ruffles, frills)
+  tiers = horizontal sewn bands that widen downwards
+  slit = a slit or vent at an edge
+  cutout = an opening in the fabric other than the neckline
+  asymmetry = left and right sides differ
+  yoke = a separate panel at the shoulders or hips
+  epaulettes = strips on the shoulders
+  creases = pressed line down the front of trouser legs
+  peplum = a short flared band below the waist
+  corset = boning or lacing holds the torso
+  tucks = visible stitched garment folds or raised darts; code quilting as quilted surface
+  turn_ups = turned-up edge of a sleeve or leg
+  elastic = elastic waistband or hem
+  drawstring = cord in a channel
+  tab = adjusting strap
+  shoulder_pads = shaped raised shoulder
+  flap = bag flap over the opening
+  bias = fabric cut diagonally across the grain, the bias cut
+  pockets = pockets present, type in pockets
+  flare = a flared section
+  cuffs = sleeve or leg cuffs
+  straps = garment straps
+  seam = a visible construction seam
+  darts = stitched darts shaping the piece
+  tie = a tie as part of the cut
+  taper = a section narrowing towards the end
+  collar = a collar, type in collar
+  zip = a zip as a construction detail; visible zip trim
+  raglan = raglan sleeve seam
+  ribbing = a distinct section of rib knit
+  fringe = fringe on the edge; a row of hanging threads or strips
+  vent = a vent opening
+  button_placket = placket with buttons
+  perforations = rows of small punched holes
+  panels = separately cut panels sewn together as a visible design
+  belt_loops = loops for a belt at the waistband
+  openwork = open pattern of holes in knit or fabric; vs cutout: a pattern, not single openings
+  pull_tab = loop or tab to pull on a shoe or zip; vs tab: not an adjusting strap
+  baffles = stitched compartments of a quilted padded garment
+  waistband = a separate band at the waist
+  cable = cable-knit plaits
+  godet = triangular inserts that flare a hem
+  binding = fabric strip folded over an edge
+  gussets = inserted pieces that add room at a seam
+  embroidery = threads stitched into the fabric as a picture
+  lace = lace insert or trim on a non-lace fabric
+  applique = sewn-on shapes of another material
+  sequins = flat shiny discs
+  beads = small beads; vs pearls: not pearly
+  rhinestones = faceted shiny stones or crystals
+  pearls = pearly balls
+  studs = metal raised elements, spikes, eyelets
+  tassels = tufts of thread, pompoms
+  feathers
+  fur_trim = a band of fur on an edge; vs fur material: only the edge
+  bow = tied or sewn-on bow
+  flower = three-dimensional fabric flower
+  ribbon = sewn-on strip wider than 1 cm
+  piping = narrow strip up to 1 cm wide along an edge or seam
+  topstitching = visible contrast stitching
+  logo = patch, metal plate, embossing, printed brand mark or lettering
+  military_insignia = chevron, shoulder board, patch of the Armed Forces of Ukraine or a unit; vs logo: an army mark, not a brand
+  chain = decorative chain
+  buttons = decorative buttons that do not fasten
+  buckle = buckle used as trim
+  rivets = metal rivets
+  lettering = decorative lettering
+  eyelets = reinforced decorative holes
+  braiding = decorative braid
+  stitching = visible decorative stitching
+  fastening = visible decorative fastening with no more specific code
+  hardware = visible decorative hardware without a more specific form
+  where: neckline, shoulders, sleeves, cuffs, front, bust, back, waist, side, hem, all_over, pockets, toe, heel, shaft, handle, flap, band, ends, centre, hood, hip, thigh, skirt, vamp, edge, bodice, ankle, collar, chest, top, instep, legs, straps, sole, knee, armhole, crown, brim, tongue, footbed, belt
+pockets (any) — What visible pockets does it have, and where? One entry for each pocket or pair, with its closest kind. On a coat or jacket the pockets at the level of the hips are hip. A list of {"kind": code, "where": code}.
+  patch = sewn on top
+  welt = a slit in the fabric without a flap
+  flap = slit or patch pocket with a flap on top
+  in_seam = hidden in the side seam
+  slant = front slanted trouser pocket
+  kangaroo = one large front pocket with two openings
+  where: neckline, shoulders, sleeves, cuffs, front, bust, back, waist, side, hem, all_over, pockets, toe, heel, shaft, handle, flap, band, ends, centre, hip, thigh, chest, inside
+metal_tone (one) — What tone is the visible metal of the jewellery or hardware? Zips, buckles, rings, eyelets and the rims of buttons count.
+  none = the relevant areas are visible and show no metal
+  yellow = warm yellow tone (gold, brass, gilding); vs rose: no pink cast
+  white = cool silvery tone (silver, white gold, steel, rhodium); vs black: light
+  rose = yellow with a pink cast (rose gold)
+  copper = reddish-brown tone (copper, bronze); vs rose: darker
+  black = dark metal (blackening, hematite, black PVD)
+  mixed = two metal tones on one item
+handles (any) — How is the bag carried? A short chain held in the hand is top_handle. A bag with no handle or strap: 0. A list of {"kind": code}.
+  top_handle = in the hand or in the crook of the elbow
+  shoulder = on the shoulder under the arm
+  crossbody = long strap across the body
+  chain = a chain long enough to hang from the shoulder
+bag_size (one) — How large is the body of the bag?
+  mini = smaller than a phone
+  small = up to ~25 cm
+  medium = ~25–35 cm, an A4 sheet does not fit
+  large = an A4 sheet fits
+brim (one) — How wide is the brim of the hat?
+  none = no brim
+  narrow = up to ~5 cm
+  medium = ~5–10 cm
+  wide = over ~10 cm
+worn_at (any) — Where on the body is the belt worn?
+  underbust = on the fold under the bust; above the waist
+  waist = narrowest part of the torso above the navel; above the hip bones
+  high_hip = on the hip bones, where a jeans waistband sits; above the fullest line of the seat
+  hip = on the fullest line of the seat; above mid-thigh
+drop (one) — Where does the lowest point of the jewellery sit on the body?
+  earlobe = on the earlobe; above the jaw
+  jaw = jaw line; below the earlobe, above the neck
+  neck = on the neck, snug or at its base; above the collarbones
+  collarbone = on the collarbones and the notch between them; above the bust line
+  bust = on the fullest line of the bust; above the fold under the bust
+  underbust = on the fold under the bust; above the waist
+  waist = narrowest part of the torso above the navel; above the hip bones
+settings_what (any) — What stones, pearls or enamel does the jewellery have?
+  clear_stone = colourless faceted (diamond, cubic zirconia, crystal)
+  coloured_stone = coloured faceted or cabochon
+  pearls
+  enamel = coloured glassy coating
+  beads = strung balls of glass, wood, stone
+  organic = coral, amber, mother-of-pearl
+settings_transparency (one) — Does light pass through its stones?
+  transparent = light and a clear image can pass through the stone
+  translucent = some light passes through but not a clear image
+  opaque = the stone does not transmit visible light
+warmth (any) — How warm is it? All that fit: when it lies between two codes, give both. A shirt, a thin knit or a dress with sleeves, a closed shoe with no lining named are both light and medium; an open summer piece is only light.
+  light = thin fabric, light or body shows through, open cut, no lining or padding
+  medium = dense medium-weight fabric or lining with no visible padding; comfortable in spring and autumn
+  warm = thick or bulky fabric, chunky knit, pile, sheepskin, fur, quilting, visible filling or dense lining; for the cold
+dressiness (any) — Which of these occasions does it suit, when the rest of the outfit is right? List every one: from the lowest at which it does not look overdressed to the highest at which it does not look too plain. One piece usually suits several: a blazer goes with jeans on the street and with a suit to a strict office; a fine plain knit, shoe, bag, coat or jewel goes from the street to a reception. A dress of simple cloth starts at everyday, however pretty its cut. Only a piece that sets the whole tone by itself suits one or two: sportswear, or a dress made for the evening, with a train, a floor-length sheer panel or rich cloth, which starts at smart. Shine or sequins alone do not make a short dress very_smart: it is smart.
+  home = At home or for training only. Soft, relaxed construction for rest or functional construction for sport.
+  everyday = Out on the street, among strangers. Practical matte fabric, easy construction or a sporty cut, with little decorative emphasis.
+  neat = The usual office, a cafe, a visit. Clean lines, fine or smooth fabric and a tidy finish, with little sporting emphasis.
+  smart = A guest at a reception or a cocktail party, a job interview. Refined cut, fabric with visual depth or soft lustre, and restrained, deliberate embellishment.
+  formal = A strict business dress code or protocol. Refined fabric, precise structure and a controlled finish suited to a strict dress standard.
+  very_smart = Evening dress required in writing (black tie), such as a floor-length gown. Pronounced lustre, rich texture or elaborate embellishment suited to a formal evening standard.
+  ceremonial = White tie only. Exceptional fabric, highly deliberate construction or extensive embellishment suited to the strictest protocol.
+purpose (any) — What was it designed for? All that fit.
+  everyday = ordinary daily wear
+  office = work or business wear
+  evening = parties or evening wear
+  ceremony = a wedding or other ceremony
+  sport = training, sport or physical activity
+  resort = beach, pool or holiday wear
+  home = lounging or wear at home
+  sleep = sleepwear
+register (any) — What styles does it belong to? One to three. A list of {"style": code, "confidence": code}.
+  classic = sartorial tailoring, structured cuts and classic footwear
+  minimalism = minimalist or Scandinavian restraint, clean lines and little ornament
+  preppy = Ivy and campus clothing such as polos, pleated skirts and collegiate knits
+  streetwear = casual urban clothing such as oversized graphic tees, hoodies and sneakers
+  workwear = Americana and utilitarian work clothing in denim, canvas or sturdy flannel
+  athleisure = sportswear worn as a style register, including track cuts and leggings
+  romantic = delicate fabrics, drape, florals, lace or ruffles
+  boho = loose layered cuts with craft details, fringe, crochet or folk references
+  rock_grunge = rock or grunge references such as biker construction, heavy boots or purposeful distressing
+  quiet_luxury = restrained styling where refined materials and finish provide the emphasis
+  gorpcore = outdoor technical clothing and functional trail details
+  dramatic = strong visual emphasis from bold proportions, line or contrast
+  ukrainian_ethno = recognisable Ukrainian folk motifs, materials or garment construction
+  confidence: high, medium, low
+
+## description (data)
+"These are straight, long trousers in a deep aubergine shade, a muted brownish-plum, made from what looks like a sturdy denim or cotton twill with a slightly washed, faded effect. The colour is subtly uneven, with lighter reddish-mauve highlights along the seams, pocket edges, fly and hems, and a fine woven texture visible across the surface.\n\nThe waist appears to sit at about mid-rise and is finished cleanly, seemingly without a separate raised waistband across the front. Belt loops are set at the top edge. The front fastens with a single dark button above a zip fly with a topstitched placket.\n\nThe styling follows a classic five-pocket jeans design at the front, with two curved front pockets and a small coin pocket set within one of them, on the left side of the picture. The pockets and seams are finished with tonal stitching.\n\nThe legs fall in a straight, fairly relaxed, wide line from the hips to the hem, with little to no tapering. They are full length, and the hems are turned and stitched, with slight puckering and wear-like fading along the edges. Side seams and inner seams are neatly stitched and show the same lighter washed accents. Only the front is visible, so the back details cannot be seen."
+
+Reply with one raw JSON object {"items": [{"place": ..., "kind": ..., "colours": [...], ...}]} with every question and nothing else.
+── ВІДПОВІДЬ (HTTP 200, 12.3 с) ──
+{"items":[{"place":"bottom","kind":"trousers","colours":[{"name":"plum","share":1,"on":"body","at_neck":false}],"neckline_shape":0,"neckline_depth":0,"collar":0,"sleeve_length":0,"sleeve_shape":0,"armhole":0,"shoulder_position":0,"length":["ankle","floor"],"silhouette":"straight","fit":"relaxed","waistline":"none","rise":"mid","front_closure":0,"fastening":[{"means":"buttons","where":"front"},{"means":"zip","where":"front"}],"hood":0,"extras_what":0,"exposure_back_depth":0,"hold_security":0,"stride_room":0,"shoe_height":0,"vamp_depth":0,"toe_contour":0,"toe_opening":0,"heel_back":0,"heel_opening":0,"heel_thickness":0,"heel_profile":0,"heel_cm":0,"sole_thickness":0,"tread":0,"construction":"woven","fabric_type":"denim","material":"textile","surface":"distressed","surface_prominence":"subtle","shine":"matte","sheerness":"opaque","thickness":"medium","knit_gauge":0,"structure":"semi_rigid","drape":"medium","insulation_degree":"none","print_motif":0,"print_scale":0,"print_geometry":0,"print_contrast":0,"print_placement":0,"print_where":0,"details":[{"what":"belt_loops","where":"waist"},{"what":"pockets","where":"front"},{"what":"stitching","where":"front"},{"what":"stitching","where":"pockets"},{"what":"stitching","where":"hem"},{"what":"seam","where":"side"}],"pockets":[{"kind":"slant","where":"front"},{"kind":"patch","where":"front"}],"metal_tone":null,"handles":0,"bag_size":0,"brim":0,"worn_at":0,"drop":0,"settings_what":0,"settings_transparency":0,"warmth":["medium"],"dressiness":["everyday","neat"],"purpose":["everyday"],"register":[{"style":"streetwear","confidence":"medium"},{"style":"minimalism","confidence":"low"}]}]}
