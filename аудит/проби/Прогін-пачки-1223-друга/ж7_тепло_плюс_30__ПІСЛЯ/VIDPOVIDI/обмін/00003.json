@@ -1,0 +1,28 @@
+{
+ "версія": 1,
+ "запит": {
+  "model": "sonnet",
+  "max_tokens": 4000,
+  "messages": [
+   {
+    "role": "user",
+    "content": [
+     {
+      "type": "text",
+      "text": "{\"task\": {\"role\": \"You are a personal stylist. Put together one outfit for her case.\", \"rules\": [\"Items one per line, garments first, then shoes and accessories: what it is, cut, length, color with its hex code, fabric.\", \"An outer layer only when the weather needs it; in the warm or hot band there is none.\", \"Last, why this outfit works, in 3–4 sentences.\"], \"limits\": [\"Do not name lightness numbers, body measurements or height in numbers, or body-type labels, and do not say you had limits.\", \"The answer is plain text laid out as the rules say, not JSON.\"], \"language\": \"English\", \"answer\": \"OUTFIT_TEXT\", \"input\": [\"\\\"case\\\" — her case: the occasion, where and when, the weather, the dress code, her wishes and refusals — as codes, her own words as quotes; do not take an item that goes against her refusals or her words\", \"\\\"goal_zones\\\" — the body zones she wants to draw the eye away from, with any goal; keep these zones quiet; the rest of the look follows goal\", \"\\\"person\\\" — facts about her from her photo and measurements, without conclusions: colors in hex (one per measurement), sizes in cm\"]}, \"case\": {\"her_day_in_words\": \"It is an ordinary day in the city. It is hot outside, +30 °C.\", \"goal\": \"not_said\", \"goal_priorities\": \"not_said\", \"goal_zones\": \"not_said\", \"intent\": [], \"wishes\": \"not_said\", \"refusals\": \"not_said\", \"jewelry\": \"not_said\", \"makeup\": \"not_said\", \"palette_scheme\": \"not_said\", \"named_items\": [], \"day\": {\"occasion\": {\"value\": \"everyday\", \"source\": \"її_слова\"}, \"role\": \"unknown\", \"month\": \"unknown\", \"weekday\": \"unknown\", \"weather_band\": {\"value\": \"hot\", \"source\": \"її_слова\"}, \"wind_band\": \"unknown\", \"precipitation\": \"unknown\", \"movement\": \"unknown\", \"walk_min\": \"unknown\", \"surface\": \"unknown\", \"duration_hours\": \"unknown\", \"season\": {\"value\": \"winter\", \"source\": \"дата\"}, \"light\": \"unknown\", \"salt\": \"unknown\", \"dress_code\": \"unknown\", \"weather_band_range\": \"26 C and above\", \"stages\": [{\"place\": \"unknown\", \"outdoors\": true, \"part_of_day\": \"unknown\", \"source\": \"її_слова\", \"occasion\": \"everyday\", \"stage\": 0, \"formality_range\": \"everyday\"}], \"unknown\": [\"role\", \"month\", \"weekday\", \"wind_band\", \"precipitation\", \"movement\", \"walk_min\", \"surface\", \"duration_hours\", \"light\", \"salt\", \"dress_code\"]}}, \"person\": {\"skin_hex\": \"#e5bfad\", \"hair_hex\": \"#c4b3a4\", \"eyes_hex\": \"#9093bd\", \"height_cm\": 160, \"girths_cm\": {\"shoulders\": 100, \"bust\": 98, \"waist\": 88, \"hips\": 100}}}"
+     }
+    ]
+   }
+  ],
+  "temperature": 1
+ },
+ "відповідь": {
+  "status": 200,
+  "contentType": "application/json",
+  "headers": {
+   "x-model": "claude:sonnet"
+  },
+  "body": "{\"content\":[{\"type\":\"text\",\"text\":\"Dress: sleeveless A-line shirt dress with an open notched collar, button front, softly skimming waist and loose tie belt, ending just above the knee, soft periwinkle blue (#8F9BC4), lightweight linen-cotton blend\\nSandals: flat two-strap slides with an open toe and cushioned footbed, low profile, light taupe (#B9A797), smooth leather\\nBag: small curved crossbody with a slim adjustable strap, worn at the hip, mushroom beige (#A8988A), soft grained leather\\nSunglasses: softly rounded frames, medium size, translucent grey-taupe (#A39A96), acetate with grey lenses\\nEarrings: small open hoops, close to the lobe, soft silver (#C5C7CB), polished sterling silver\\n\\nThe periwinkle echoes your eyes, while the taupe and mushroom accents sit gently beside your hair, so the whole look feels fresh and harmonious. A breathable, sleeveless dress with an easy shape lets air move around you in the heat. The open collar and above-the-knee hem give a light, long line, and the flat sandals and crossbody keep you comfortable and hands-free around the city.\"}],\"usage\":{\"input_tokens\":2220,\"output_tokens\":554},\"stop_reason\":\"end_turn\"}",
+  "секунд": 5.534
+ }
+}
