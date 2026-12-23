@@ -1,0 +1,28 @@
+{
+ "версія": 1,
+ "запит": {
+  "model": "claude-sonnet-5-5",
+  "max_tokens": 4000,
+  "messages": [
+   {
+    "role": "user",
+    "content": [
+     {
+      "type": "text",
+      "text": "{\"task\": {\"role\": \"You are a personal stylist. Put together one outfit for her case.\", \"rules\": [\"Items one per line, garments first, then shoes and accessories: what it is, cut, length, color with its hex code, fabric.\", \"An outer layer only when the weather needs it; in the warm or hot band there is none.\", \"Last, why this outfit works, in 3–4 sentences.\"], \"limits\": [\"Do not name lightness numbers, body measurements or height in numbers, or body-type labels, and do not say you had limits.\", \"The answer is plain text laid out as the rules say, not JSON.\"], \"language\": \"English\", \"answer\": \"OUTFIT_TEXT\", \"input\": [\"\\\"case\\\" — her case: the occasion, where and when, the weather, the dress code, her wishes and refusals — as codes, her own words as quotes; do not take an item that goes against her refusals or her words\", \"\\\"goal_zones\\\" — the body zones she wants to draw the eye away from, with any goal; keep these zones quiet; the rest of the look follows goal\"]}, \"case\": {\"her_day_in_words\": \"She is simply going for a walk with the children in the park. She will also pop into a supermarket. She has white canvas sneakers and wants to wear them.\", \"goal\": \"not_said\", \"goal_priorities\": \"not_said\", \"goal_zones\": \"not_said\", \"intent\": [], \"wishes\": \"not_said\", \"refusals\": \"not_said\", \"jewelry\": \"not_said\", \"makeup\": \"not_said\", \"palette_scheme\": \"not_said\", \"named_items\": [{\"record\": {\"kind\": [\"plimsolls\"]}, \"name\": \"білі кеди\", \"shop\": \"unknown\", \"color\": \"white\", \"owned\": true, \"source\": \"її_слова\"}], \"day\": {\"occasion\": {\"value\": \"walk\", \"source\": \"її_слова\"}, \"role\": \"unknown\", \"month\": \"unknown\", \"weekday\": \"unknown\", \"weather_band\": {\"value\": \"frost\", \"source\": \"дата\"}, \"wind_band\": \"unknown\", \"precipitation\": \"unknown\", \"movement\": {\"value\": \"walk\", \"source\": \"вивела\"}, \"walk_min\": \"unknown\", \"surface\": \"unknown\", \"duration_hours\": \"unknown\", \"season\": {\"value\": \"winter\", \"source\": \"дата\"}, \"light\": \"unknown\", \"salt\": \"unknown\", \"dress_code\": \"unknown\", \"weather_band_range\": \"-8 to below 2 C\", \"stages\": [{\"place\": \"park\", \"outdoors\": true, \"part_of_day\": \"unknown\", \"source\": \"її_слова\", \"occasion\": \"walk\", \"stage\": 0, \"formality_range\": \"everyday\"}, {\"place\": \"unknown\", \"outdoors\": \"unknown\", \"part_of_day\": \"unknown\", \"source\": \"її_слова\", \"occasion\": \"everyday\", \"stage\": 1, \"formality_range\": \"everyday\"}], \"place\": \"park\", \"unknown\": [\"role\", \"month\", \"weekday\", \"wind_band\", \"precipitation\", \"walk_min\", \"surface\", \"duration_hours\", \"light\", \"salt\", \"dress_code\"]}}}"
+     }
+    ]
+   }
+  ],
+  "temperature": 1
+ },
+ "відповідь": {
+  "status": 200,
+  "contentType": "application/json",
+  "headers": {
+   "x-model": "claude:sonnet"
+  },
+  "body": "{\"content\":[{\"type\":\"text\",\"text\":\"Thermal top: fitted crew neck with long sleeves, hip length, ivory (#F2EDE3), merino wool\\nSweater: relaxed crew neck, hip length, dusty blue (#7F9BB3), lambswool\\nTrousers: straight leg with a soft lining, full length to the top of the sneakers, dark indigo (#2B3550), fleece-lined cotton denim\\nPuffer coat: easy straight cut with a hood and two-way zip, mid-calf length, deep olive (#4F5438), water-repellent nylon with down filling\\nSneakers: your white canvas pair, low-top lace-up, ankle height, white (#F5F5F2), cotton canvas with rubber sole\\nSocks: ribbed, mid-calf length, oatmeal (#CDBFA8), thick merino wool\\nInsoles: thin thermal inserts cut to fit the sneakers, full foot length, grey (#8A8A8A), wool felt with an insulating foil base\\nBeanie: ribbed with a turned-up cuff, covering the ears, cream (#EDE6D6), wool\\nScarf: long rectangular wrap, mid-torso length when looped, cream (#EDE6D6), wool\\nGloves: close-fitting with touchscreen fingertips, wrist length with ribbed cuffs, chocolate brown (#4A342A), fleece-lined wool\\nBag: compact crossbody with a zip top, sitting at the hip, chocolate brown (#4A342A), water-resistant nylon\\n\\nThe long coat and warm layers keep you comfortable while you stand and watch the children, and you can simply unzip the coat in the supermarket. Cream at the neck and head picks up the white of your sneakers, so they look like a deliberate part of the winter outfit against the olive and indigo. The crossbody leaves both hands free for the children and the shopping. Canvas soaks through quickly and can slip, so wear these sneakers when the paths are dry and clear, and switch to waterproof boots with a good grip if there is snow, slush or ice.\"}],\"usage\":{\"input_tokens\":2242,\"output_tokens\":989},\"stop_reason\":\"end_turn\"}",
+  "секунд": 8.081
+ }
+}
