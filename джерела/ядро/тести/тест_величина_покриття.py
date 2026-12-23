@@ -5,6 +5,7 @@ from pathlib import Path
 
 from ядро import запит, картка, під_день, пул, розбір, ситуація, суд, величини
 from ядро.поняття import Збій, Ситуація
+from ядро.тести.величини_спільне import _одяг
 from ядро.тести.тест_н2 import _запис, _облік, _збір
 
 _КОД = "item_opens_vetoed_zone"
@@ -123,6 +124,20 @@ class Покриття(unittest.TestCase):
         self.assertEqual(заяви("талія", "піджак-без-поля", носіння=застебнуто("піджак-без-поля")), ([], None))
         self.assertEqual(величини.покриття.СЛОВА[_КОД][1]["back"],
                          "У цьому образі відкрита спина, а ти просила її прикрити.")
+
+    def test_розстебнута_на_фото_куртка_ще_не_відкриває(self):
+        """#7108: відкриває лише перед без жодної застібки; що застібається, судимо за словом стилістки."""
+        сукня = _одяг("с", "сукня", kind="dress", sheerness="opaque", neckline=[{"shape": "v", "depth": "bust"}])
+        с = ситуація.правка(Ситуація(1), "вето", ["neckline"], "2026-12-06")
+        for чим, слово, є, певно in (("none", None, True, True), ([{"means": "zip", "where": "front"}], None, False, None),
+                                     ([{"means": "zip", "where": "front"}], "yes", True, True), ("невідомо", None, False, None)):
+            with self.subTest(чим=чим, слово=слово):
+                шар = _одяг("ш", "верхній_шар", kind="coat", sheerness="opaque", front_closure="open", fastening=чим,
+                            neckline=[{"shape": "crew", "depth": "neck"}])
+                входи = {_КОД: False}
+                заяви = величини.заяви({"с": "1", "ш": "2"}, с, (сукня, шар), носіння=[{"item": "2", "unbuttoned": слово}],
+                                       входи=входи)
+                self.assertEqual((_КОД in [код for _, код, _, _ in заяви], входи[_КОД]), (є, певно))
 
 
 if __name__ == "__main__":
