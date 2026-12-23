@@ -47,8 +47,8 @@ class ПротоколРисунка(TestCase):
         схема = json.loads(промпт.модель["messages"][0]["content"])["answer_schema"]
         носіння = схема["properties"]["outfits"]["items"]["properties"]["worn"]["items"]
         self.assertEqual(носіння["required"], ["item"])
-        self.assertEqual(носіння["properties"]["print_visible"]["enum"], ["yes", "no", None])
-        self.assertEqual(носіння["properties"]["print_role"]["enum"], ["lead", "support", "background", None])
+        self.assertEqual(носіння["properties"]["print_visible"]["enum"], ["yes", "no"])
+        self.assertEqual(носіння["properties"]["print_role"]["enum"], ["lead", "support", "background"])
 
         образ = self._образ(носіння=[self.як])
         self.assertEqual(образ.носіння, (self.як,))
