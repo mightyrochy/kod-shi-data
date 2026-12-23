@@ -87,8 +87,8 @@ class СловаПостаті(unittest.TestCase):
         self.assertEqual(_коди(_день(**ВИЩЕ), *речі), {"K-SIL-04"})
         self.assertEqual(_коди(_день(), *речі), set())
         слово, = (с["rule"] for с in слова_правил.для("складання", _день(**ВИЩЕ), речі) if с["id"] == "K-SIL-04")
-        for частина in ("one vertical", "waistband showing", "full-length trousers", "close in tone to the hem", "pointed toe",
-                        "no ankle strap"):
+        for частина in ("one vertical", "waistband showing", "full-length trousers", "no break", "slit at leg's narrowest",
+                        "close in tone to the hem", "pointed toe", "no ankle strap"):
             self.assertIn(частина, слово, "K-SIL-07, K-FIT-04, K-SHO-04 і т6 §3.1c зведено сюди")
         self.assertEqual(_коди(_день(**ВИЩЕ), *речі, вид="опис"), {"K-BOD-05"})
 

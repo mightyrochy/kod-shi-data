@@ -99,8 +99,9 @@ def _об_ємна_пара(д, речі):
           "shoe tone. Never cite an ideal leg proportion.",
           _вище, _ПРИЧИНА),
     Слово("K-SIL-04",
-          "Longer line, her wish: one vertical (open long layer, placket, creases or one tone), a mid or high waistband showing, "
-          "full-length trousers, shoes close in tone to the hem, tights or skin with a low vamp, pointed toe and no ankle strap.",
+          "For a longer line: one vertical (open long layer, placket, crease, one tone), mid/high waistband showing, full-length "
+          "trousers, no break; slit at leg's narrowest; shoes close in tone to the hem, tights or skin; low vamp, pointed toe, "
+          "no ankle strap.",
           _вище),
     Слово("K-ACC-02",
           "Belt only over a fitted or tucked line. Short torso with an undefined waist: scarf, layer or jewellery first unless "
