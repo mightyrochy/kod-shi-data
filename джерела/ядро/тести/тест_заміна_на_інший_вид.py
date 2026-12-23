@@ -44,7 +44,7 @@ class ЗамінаНаІншийВид(TestCase):
         for рука in (1, 2):
             with self.subTest(рука=рука):
                 запит, хід, номери = _заміна(("dress-1", "shoes-1", "jacket-1"), "dress-1", "низ", рука=рука,
-                                             носіння=[{"item": "dress-1", "material_role": "flow"}])
+                                             носіння=[{"item": "dress-1", "words": "з паском"}])
                 тіло = _тіло(запит)
                 верхи = {номери["blouse-1"], номери["shirt-1"]}
                 self.assertEqual(тіло["completing"]["kind"], "top")

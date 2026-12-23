@@ -33,9 +33,6 @@ class ПараРисунків(TestCase):
             добір = пул.зібрати(день, 1, 3, речі)
             тіло = json.loads(запит.запит("складання", добір, день, {}).модель["messages"][0]["content"])
             self.assertEqual([п["value"] for п in тіло["case"]["intent"]], [намір] if намір else [])
-            правило, = (п["rule"] for п in тіло["style_rules"] if п["id"] == "K-COL-10")
-            self.assertIn("fashion_forward", правило)
-            self.assertIn("solid neutral", правило)
 
     def test_дві_клітинки_одного_класу_близькі_за_масштабом(self):
         """R-PRN-03: обидві small, тож «≥ ×2» між ними нема; домінанту стилістка не назвала."""

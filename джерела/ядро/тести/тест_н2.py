@@ -320,9 +320,7 @@ class ПортретУШтатномуСуді(TestCase):
                 for з in _рука1(обміни["запити"]):
                     if з["вид"] == "складання":
                         тіло = json.loads(з["модель"]["messages"][0]["content"])
-                        # K-COL-02 лічить видимі насичені тони складеного образу, площі більше не питає.
-                        self.assertFalse([п for п in тіло["style_rules"]
-                                          if п["id"] == "K-COL-02" and п.get("missing_input")])
+                        self.assertFalse([п for п in тіло["style_rules"] if п.get("missing_input")])
                 # ДО: ["складання", "ремонт", "вибір", "опис"] — ремонт кликала сирота акценту K-COL-05
                 self.assertEqual([з["вид"] for з in _рука1(обміни["запити"])], ["складання", "ремонт", "опис"])
                 к, = [к for к in фінал["картки"] if к["рука"] == 1]
@@ -1157,9 +1155,11 @@ class ДоговірН2(TestCase):
             self.assertNotIn("near_white", текст)
 
     def test_правило_без_входу_не_як_діюче(self):
-        """Т19. Правило без входу не є вимогою: у сандалів каблука не записано (Н4: вхід речі K-SHO-16 — каблук)."""
-        рядок = next(з for з in self._дріт("складання")["style_rules"] if з["id"] == "K-SHO-16")
-        self.assertEqual(рядок, {"id": "K-SHO-16", "missing_input": "каблук"})
+        """Т19. Правило без входу до стилістки не йде: у сандалів каблука не записано, вимоги про нього нема."""
+        for вид in ("складання", "ремонт", "вибір", "опис"):
+            for рядок in self._дріт(вид).get("style_rules", ()):
+                self.assertNotEqual(рядок["id"], "K-SHO-16")
+                self.assertNotIn("missing_input", рядок)
 
     def test_факт_з_читачем_є_в_запиті(self):
         """Т20. Факти дня, у тому числі другий етап, доїжджають."""
@@ -1239,13 +1239,8 @@ class ДоговірН2(TestCase):
                     запис, = образ["findings"]
                     self.assertEqual(дріт["fixes"][запис["repair_ref"]], дія)
                     self.assertEqual(запис["items"], [адреса])
-                    звіт = вироки[образ["id"]].чекліст
-                    видимі = {**дріт["set"]["shared_checklist"], **образ["checklist"]}
-                    пропуски = {f"{г}.{к}" for г, пункти in знання.ЧЕКЛІСТИ.items()
-                                for к, п in пункти.items() if п["перевірка"] == "немає_каналу"}
-                    self.assertTrue(пропуски.intersection(звіт))
-                    self.assertEqual(видимі, {к: в for к, в in звіт.items() if к not in пропуски})
-                    self.assertNotIn("not_run_everywhere", дріт)
+                    self.assertNotIn("checklist", образ)
+                self.assertNotIn("shared_checklist", дріт["set"])
         вироки[о.ід] = replace(вироки[о.ід], склад=())
         збій = запит.запит("ремонт", self.пул, self.день, {}, образи=(о,), вироки=вироки)
         self.assertEqual((збій.вид, збій.поле), ("схема", "verdict"))
@@ -2813,9 +2808,9 @@ class ЗауваженняУКожномуОбразі(TestCase):
             return {"id": ід, "code": код, "values": values or {}, "items": речі, "rule": "K-X", "repair": None}
 
         тіло = {"set": {}, "verdict": [
-            {"id": "o1", "checklist": {}, "findings": [заява("f-o1-1", "sole_grip_unknown_ice", ["її-с1"]),
+            {"id": "o1", "findings": [заява("f-o1-1", "sole_grip_unknown_ice", ["її-с1"]),
                                                       заява("f-o1-2", "outfit_dressiness_gap", ["#1"])]},
-            {"id": "o2", "checklist": {}, "findings": [заява("f-o2-1", "sole_grip_unknown_ice", ["її-с1"])]}]}
+            {"id": "o2", "findings": [заява("f-o2-1", "sole_grip_unknown_ice", ["її-с1"])]}]}
         запит._спільне_образів(тіло)
         позначені = {з["id"] for о in тіло["verdict"] for з in о["findings"] if з.get("in_every_outfit")}
         self.assertEqual(позначені, {"f-o1-1", "f-o2-1"})
