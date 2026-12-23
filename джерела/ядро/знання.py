@@ -876,45 +876,20 @@ def _має_вид(річ, умови):
     return "вид" in умови and звірити(річ.запис, {"вид": умови["вид"]}) >= Збіг.МЕЖА
 
 
-def _merge_photo_facts(photo, spoken, named):
-    """Keep the full observation when a single component is merely confirmed.
-
-    The owner's partial statement stays in the caption. Never credit her with
-    details from the photograph, or assign a detail to another component.
-    """
-    from .договір_розмови import ЧАСТИНИ_ЗАПИСУ
-
-    merged = dict(photo)
-    for field, fact in spoken.items():
-        if field not in named:
-            continue
-        component = ЧАСТИНИ_ЗАПИСУ.get(field)
-        if field in photo and component:
-            previous = photo[field].значення
-            current = fact.значення
-            if isinstance(previous, tuple) and isinstance(current, tuple) and previous != current:
-                part = current[0] if len(current) == 1 else None
-                if (isinstance(part, dict) and component in part
-                        and any(isinstance(entry, dict) and part.items() <= entry.items() for entry in previous)):
-                    continue
-        merged[field] = fact
-    return merged
-
-
 def _названі_нею(ситуація, з_фото, посилання):
     """Її речі з фото (`з_фото`) і ті, які вона назвала словами як свої (`названі_речі`, `її_річ` — так). Названа словами —
     `Річ`, чий запис складено лише з її слів (`умови_речі.з_її_слів`); місця не назвала — річ не закріплена: добір
     піднімає схожі (`пул._за`). Пізніша на зайнятому місці перекриває ранішу, як у речей з фото (`зайняте.перетин`).
 
     Названа на тому самому місці, що її річ з фото, — та сама річ («образ із моєю блузою з фото»): вигляд, кадр і колір
-    лишаються з фото, а чого фото не каже так, як вона, — за нею (`умови_речі.поверх`). Місце, яке її річ з фото лише
+    лишаються з фото, а чого фото не каже так, як вона, — за нею (`умови_речі.поверх`); назва — з цього запису. Місце, яке її річ з фото лише
     перекриває (сукня з фото, названа спідниця), — за фото.
 
     Ід названої словами — «її-с<номер у названі_речі>»; фото нема, «чия» — «моя» (вона сказала, що річ її); назва — її
     назва речі, інакше вид, який вона назвала, інакше її слова про річ."""
     from dataclasses import replace
 
-    from . import умови_речі
+    from . import назва_речі, умови_речі
     from .назва_з_запису import слово_місця
     from .річ import з_її_слів
 
@@ -932,7 +907,10 @@ def _названі_нею(ситуація, з_фото, посилання):
                   **({"name": н.підпис} if н.підпис != НЕВІДОМО else {})}
         if річ_фото is not None:
             запис = умови_речі.поверх(річ_фото.запис, умови) if річ_фото.запис else None
-            фото[на_місці[місце]] = replace(річ_фото, запис=запис, назва=назва or річ_фото.назва, чия="моя",
+            # Її слово стоїть у відмінку речення («з моєю блузою»), а картка називає річ.
+            із_запису = назва_речі.назва(запис, за_місцем=False) if запис else None
+            фото[на_місці[місце]] = replace(річ_фото, запис=запис, чия="моя",
+                                            назва=із_запису["н"] if із_запису else назва or річ_фото.назва,
                                             підпис_її=підпис)
             continue
         назва = назва or (н.підпис if н.підпис != НЕВІДОМО else слово_місця(місце))
