@@ -4071,6 +4071,8 @@ if _спільні:
     # пише; сон поза домом — межа.
     "narrow_purpose_off_the_occasion": "the item is made for one narrow purpose that her day does not name: beach or "
                                        "holiday, home, sport or sleep (values: purpose — the item's purpose codes)",
+    "evening_only_on_a_workday": "the item is recorded for evening or ceremony only, and every part of her day is work "
+                                 "(values: purpose — the item's purpose codes)",
     # K-P0-01 — межа дня за її словом про рух.
     "narrow_step_on_active_day": "the hem ends below the knee with a narrow line and no opening, so it shortens her step, "
                                  "and she said the day has dancing, much walking or sport (values: movement)",

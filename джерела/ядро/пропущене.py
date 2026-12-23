@@ -51,7 +51,7 @@ def своє_перше(ситуація):
 # Чому день не пустив її речі: вісь суду дня → слова факту. Осі, якої тут нема, картка не пояснює.
 _ВІДМОВА, _НАГОДА = "she asked not to wear things like this", "it does not suit where she goes that day"
 _ЧОМУ = {"її_відмова": _ВІДМОВА, **dict.fromkeys(
-    ("K-OCC-01", "K-OCC-01-M", "K-KOH-05", "K-KOH-10", "K-KOH-07"), _НАГОДА), **dict.fromkeys(
+    ("K-OCC-01", "K-OCC-01-M", "K-KOH-05", "K-KOH-10", "K-KOH-07", "K-PUR-01"), _НАГОДА), **dict.fromkeys(
     ("K-WEA-05", "K-WEA-08", "K-WEA-01-M", "K-WEA-06", "K-OUT-20"), "it does not suit that day's weather"),
          "R-PRN-07": "its pattern sits right where she wants no attention"}
 
