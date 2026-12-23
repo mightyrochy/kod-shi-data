@@ -1,0 +1,28 @@
+{
+ "версія": 1,
+ "запит": {
+  "model": "sonnet",
+  "max_tokens": 4000,
+  "messages": [
+   {
+    "role": "user",
+    "content": [
+     {
+      "type": "text",
+      "text": "{\"task\": {\"role\": \"You are a personal stylist. Put together one outfit for her case.\", \"rules\": [\"Items one per line, garments first, then shoes and accessories: what it is, cut, length, color with its hex code, fabric.\", \"An outer layer only when the weather needs it; in the warm or hot band there is none.\", \"Last, why this outfit works, in 3–4 sentences.\"], \"limits\": [\"Do not name lightness numbers, body measurements or height in numbers, or body-type labels, and do not say you had limits.\", \"The answer is plain text laid out as the rules say, not JSON.\"], \"language\": \"English\", \"answer\": \"OUTFIT_TEXT\", \"input\": [\"\\\"case\\\" — her case: the occasion, where and when, the weather, the dress code, her wishes and refusals — as codes, her own words as quotes; do not take an item that goes against her refusals or her words\", \"\\\"goal_zones\\\" — the body zones she wants to draw the eye away from, with any goal; keep these zones quiet; the rest of the look follows goal\", \"\\\"person\\\" — facts about her from her photo and measurements, without conclusions: colors in hex (one per measurement), sizes in cm\"]}, \"case\": {\"her_day_in_words\": \"She wants a look for a walk around the city. It is +20 °C outside.\", \"goal\": \"not_said\", \"goal_priorities\": \"not_said\", \"goal_zones\": \"not_said\", \"intent\": [], \"wishes\": \"not_said\", \"refusals\": \"not_said\", \"jewelry\": \"not_said\", \"makeup\": \"not_said\", \"palette_scheme\": \"not_said\", \"named_items\": [], \"day\": {\"occasion\": {\"value\": \"walk\", \"source\": \"її_слова\"}, \"role\": \"unknown\", \"month\": \"unknown\", \"weekday\": \"unknown\", \"weather_band\": {\"value\": \"mild\", \"source\": \"її_слова\"}, \"wind_band\": \"unknown\", \"precipitation\": \"unknown\", \"movement\": {\"value\": \"walk\", \"source\": \"вивела\"}, \"walk_min\": \"unknown\", \"surface\": \"unknown\", \"duration_hours\": \"unknown\", \"season\": {\"value\": \"winter\", \"source\": \"дата\"}, \"light\": \"unknown\", \"salt\": \"unknown\", \"dress_code\": \"unknown\", \"weather_band_range\": \"18 to below 22 C\", \"stages\": [{\"place\": \"walk\", \"outdoors\": true, \"part_of_day\": \"unknown\", \"source\": \"її_слова\", \"occasion\": \"walk\", \"stage\": 0, \"formality_range\": \"everyday\"}], \"place\": \"walk\", \"unknown\": [\"role\", \"month\", \"weekday\", \"wind_band\", \"precipitation\", \"walk_min\", \"surface\", \"duration_hours\", \"light\", \"salt\", \"dress_code\"]}}, \"person\": {\"skin_hex\": \"#e5bfad\", \"hair_hex\": \"#c4b3a4\", \"eyes_hex\": \"#9093bd\", \"height_cm\": 160, \"girths_cm\": {\"shoulders\": 100, \"bust\": 98, \"waist\": 88, \"hips\": 100}}}"
+     }
+    ]
+   }
+  ],
+  "temperature": 1
+ },
+ "відповідь": {
+  "status": 200,
+  "contentType": "application/json",
+  "headers": {
+   "x-model": "claude:sonnet"
+  },
+  "body": "{\"content\":[{\"type\":\"text\",\"text\":\"Top: fine-gauge short-sleeved sweater, relaxed but neat cut with a soft V-neck, hip length with the front lightly tucked, dusty periwinkle (#8C93B8), cotton-modal knit\\nTrousers: straight-leg, mid-rise with a smooth flat front, ankle length, soft navy (#3B4560), cotton twill with a little stretch\\nLight layer: unlined collarless overshirt, straight cut, worn open, high-hip length, light greige (#C9C0B6), cotton-linen blend\\nShoes: low-profile leather sneakers with a cushioned sole and rounded toe, soft off-white (#E9E5DE), smooth leather with suede details\\nBag: small curved crossbody on an adjustable strap, resting at the hip, cool taupe (#8E817A), pebbled leather\\nEarrings: small smooth hoops, silver tone (#C0C2C6), polished metal\\nSunglasses: softly rounded frame, translucent grey-taupe (#A39A94), acetate with grey lenses\\n\\nThe periwinkle sweater picks up the colour of your eyes, while the greige overshirt echoes your hair, so the palette feels soft and connected. Navy trousers give the lighter shades a calm base and are practical for a day out in the city. The open layer is easy to take off and carry if the sun feels warm, and the cushioned sneakers and crossbody keep you comfortable and hands-free while you walk.\"}],\"usage\":{\"input_tokens\":2234,\"output_tokens\":694},\"stop_reason\":\"end_turn\"}",
+  "секунд": 6.363
+ }
+}

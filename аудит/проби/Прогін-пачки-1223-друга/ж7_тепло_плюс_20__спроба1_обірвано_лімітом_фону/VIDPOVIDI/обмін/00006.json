@@ -1,0 +1,28 @@
+{
+ "версія": 1,
+ "запит": {
+  "model": "sonnet",
+  "max_tokens": 4000,
+  "messages": [
+   {
+    "role": "user",
+    "content": [
+     {
+      "type": "text",
+      "text": "{\"task\": {\"role\": \"You read the description of an outfit and list its items as data.\", \"rules\": [\"One object per item — garment, shoes, bag, accessory, jewelry — in the order of the description, with its words and hex.\", \"One item carries one thing — of two alternatives list the first; a note in brackets is not an item.\", \"Slot \\\"accessory\\\" is for an item no other slot fits.\", \"\\\"is_outfit\\\" says whether the description is an outfit: no — when in place of items it has a refusal, a question or a note.\", \"\\\"name\\\" is a short name of the item with its colour, as a shop tag would print it, starting with a lowercase letter. It has no possessive word (\\\"your\\\", «ваші»), even when the item is hers.\"], \"limits\": [\"Rely only on the input: do not invent what it does not contain.\", \"The answer is one JSON object following \\\"answer_schema\\\", without explanations and without ```.\"], \"language\": \"Ukrainian\", \"answer\": \"ITEM_LIST\", \"answer_schema\": {\"is_outfit\": \"yes|no\", \"items\": [{\"name\": \"<what the item is>\", \"details\": \"<its cut, length and fabric>\", \"slot\": \"top|bottom|dress|set|outerwear|shoes|bag|scarf|headwear|belt|tights|socks|jewelry|earrings|collar_necklace|necklace|brooch|bracelet|ring|glasses|gloves|watch|swimwear|underwear|accessory\", \"color_hex\": \"<#rrggbb or null>\", \"worn\": \"<true, or false when the description says the outfit goes without it>\"}]}, \"input\": [\"\\\"description\\\" — the outfit description\"]}, \"description\": \"Blouse-weight knit top: fine-gauge crew-neck sweater, relaxed fit, hip length, warm cream (#F1E8D8), cotton.\\nTrousers: straight-leg, mid-rise, ankle length, deep indigo (#2F3E5C), soft cotton twill.\\nShoes: low-profile leather sneakers with a rounded toe, off-white (#EDEAE3), smooth leather.\\nBag: small crossbody with an adjustable strap, cognac (#9A5B32), grained leather.\\nScarf: small square neckerchief, loosely knotted, muted terracotta (#B5654A), cotton-silk blend.\\n\\nThis outfit suits a city walk at a mild temperature, with a light long-sleeved knit that is comfortable without an extra layer. The straight trousers and cushioned flat sneakers let you move freely and keep your feet at ease on pavement. Cream and indigo make a calm, fresh base, while the cognac and terracotta accents add warmth and a finished feel. The crossbody keeps your hands free so you can simply enjoy the stroll.\"}"
+     }
+    ]
+   }
+  ],
+  "temperature": 1
+ },
+ "відповідь": {
+  "status": 200,
+  "contentType": "application/json",
+  "headers": {
+   "x-model": "claude:sonnet"
+  },
+  "body": "{\"content\":[{\"type\":\"text\",\"text\":\"{\\\"is_outfit\\\":\\\"yes\\\",\\\"items\\\":[{\\\"name\\\":\\\"кремовий трикотажний джемпер\\\",\\\"details\\\":\\\"тонкої в’язки, з круглим вирізом, вільного крою, довжиною до стегон, бавовна; щільність як у блузи\\\",\\\"slot\\\":\\\"top\\\",\\\"color_hex\\\":\\\"#f1e8d8\\\",\\\"worn\\\":\\\"true\\\"},{\\\"name\\\":\\\"прямі штани кольору глибокого індиго\\\",\\\"details\\\":\\\"прямий крій, середня посадка, довжина до щиколоток, м’який бавовняний твіл\\\",\\\"slot\\\":\\\"bottom\\\",\\\"color_hex\\\":\\\"#2f3e5c\\\",\\\"worn\\\":\\\"true\\\"},{\\\"name\\\":\\\"молочно-білі шкіряні кеди\\\",\\\"details\\\":\\\"низький профіль, округлий носок, гладка шкіра\\\",\\\"slot\\\":\\\"shoes\\\",\\\"color_hex\\\":\\\"#edeae3\\\",\\\"worn\\\":\\\"true\\\"},{\\\"name\\\":\\\"коньячна сумка кросбоді\\\",\\\"details\\\":\\\"маленька, з регульованим ременем, зерниста шкіра\\\",\\\"slot\\\":\\\"bag\\\",\\\"color_hex\\\":\\\"#9a5b32\\\",\\\"worn\\\":\\\"true\\\"},{\\\"name\\\":\\\"приглушено-теракотова шийна хустка\\\",\\\"details\\\":\\\"маленька квадратна, вільно зав’язана, суміш бавовни та шовку\\\",\\\"slot\\\":\\\"scarf\\\",\\\"color_hex\\\":\\\"#b5654a\\\",\\\"worn\\\":\\\"true\\\"}]}\"}],\"usage\":{\"input_tokens\":2157,\"output_tokens\":422},\"stop_reason\":\"end_turn\"}",
+  "секунд": 3.706
+ }
+}
