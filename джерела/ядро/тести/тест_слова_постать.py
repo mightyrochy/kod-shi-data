@@ -49,7 +49,9 @@ class СловаПостаті(unittest.TestCase):
     def test_комплект_несе_обидві_половини(self):
         частини = [{"kind": "shirt", "slot": "верх", "fit": "oversized", "silhouette": "straight"},
                    {"kind": "trousers", "slot": "низ", "fit": "relaxed", "silhouette": "wide"}]
-        self.assertIn("K-SIL-01", _коди(_день(), _річ("місце комплект | вид комплект", parts=частини)))
+        крій = ("місце комплект | вид комплект\n+\nмісце верх | вид сорочка | обсяг верх об'ємно; талія просторо\n+\n"
+                "місце низ | вид штани | обсяг стегна просторо | донизу розширюється")
+        self.assertIn("K-SIL-01", _коди(_день(), _річ(крій, parts=частини)))
 
     def test_комплект_відповідає_своїми_речами(self):
         костюм = _річ("місце комплект | вид брючний костюм\n+\nмісце верхній шар | вид жакет | обсяг верх об'ємно\n+\n"
@@ -116,16 +118,16 @@ class ПозначкиПостаті(unittest.TestCase):
         return запит._рядок(1, річ, {"за": None}, день)["notes"]
 
     def test_край_на_її_зріст(self):
-        def сукня(довжина, см):
-            return _річ("місце сукня", f"{довжина}{см}", см, kind="dress", length=довжина)
+        def сукня(край, см):
+            return _річ(f"місце сукня | край {край}", f"{край}{см}", см)
 
-        for зріст, довжина, см, слова in (
-                (152, "mid_calf", 122, "on her the hem falls below the calf"),
-                (180, "floor", 95, "hem higher on her than on the model"),
-                (166, "hip", 75, "on her the hem falls hip to knee"),
-                (180, "mid_calf", 122, None), (None, "mid_calf", 122, None), (152, "mid_calf", None, None)):
-            with self.subTest(зріст=зріст, довжина=довжина, см=см):
-                self.assertEqual(self._позначки(_день(зріст), сукня(довжина, см)), [слова] if слова else [])
+        for зріст, край, см, слова in (
+                (152, "найширше місце литки", 122, "on her the hem falls below the calf"),
+                (180, "підлога", 95, "hem higher on her than on the model"),
+                (166, "найширше місце стегон", 75, "on her the hem falls hip to knee"),
+                (180, "найширше місце литки", 122, None), (None, "найширше місце литки", 122, None), (152, "найширше місце литки", None, None)):
+            with self.subTest(зріст=зріст, край=край, см=см):
+                self.assertEqual(self._позначки(_день(зріст), сукня(край, см)), [слова] if слова else [])
 
     def test_крок_і_тримання_без_її_слова_про_рух(self):
         вузька = _річ("місце сукня | край щиколотка | крок вузький", "в", kind="dress", length="ankle", stride_room="restricted")
